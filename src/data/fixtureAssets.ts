@@ -721,6 +721,20 @@ export const FIXTURE_ASSET_PRESETS: FixtureAssetPreset[] = [
     sourceNote: '販売店掲載寸法 幅954×奥行419×高さ1800mm',
   },
   {
+    id: 'ikea-stig-10498419-black-63',
+    category: 'furniture',
+    label: 'STIG カウンターチェア（黒・座面高630mm）',
+    manufacturer: 'IKEA',
+    model: 'STIG 104.984.19',
+    kind: 'chair',
+    widthMm: 400,
+    depthMm: 420,
+    heightMm: 900,
+    color: '#292929',
+    sourceUrl: 'https://www.ikea.com/jp/ja/p/stig-bar-stool-with-backrest-counter-height-black-black-10498419/',
+    sourceNote: '公式外形400×420×900mm・座面360×340mm・座面高630mm。家庭用、椅子単体。荷重・積重ね・業務用設置未認証。',
+  },
+  {
     id: 'ikea-sandsberg-chair-80605430-black',
     category: 'furniture',
     label: 'スタッキングチェア（ブラック）',
@@ -840,6 +854,7 @@ export interface AssetRenderProfile {
 }
 
 const ASSET_RENDER_PROFILES: Record<string, AssetRenderProfile> = {
+  'ikea-stig-10498419-black-63': { shapeKey: 'chair-counter-high', placementMode: 'floor' },
   'lixil-ybc-s40s-dv-s826-bw1': { shapeKey: 'toilet-tankless-closed', placementMode: 'floor' },
   'toto-ls705-nw1': { shapeKey: 'washbasin-vessel', placementMode: 'surface' },
   'teraoka-web3800p-g3-customer104': { shapeKey: 'pos-compact', placementMode: 'surface' },

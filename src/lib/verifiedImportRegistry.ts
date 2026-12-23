@@ -19,6 +19,7 @@ export interface VerifiedNativeAsset extends VerifiedImportManifest {
 const refrigerator = { presetId: 'hoshizaki-hr75bt3', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 750, depth: 650, height: 1910 }), placementMode: 'floor' as const };
 const stove = { presetId: 'maruzen-m822e', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 600, depth: 320, height: 164 }), placementMode: 'surface' as const };
 const showcase = { presetId: 'hoshizaki-ssb48dt', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 485, depth: 450, height: 1410 }), placementMode: 'floor' as const };
+const stig = { presetId: 'ikea-stig-10498419-black-63', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 400, depth: 420, height: 900 }), placementMode: 'floor' as const };
 const satisClosed = { presetId: 'lixil-ybc-s40s-dv-s826-bw1', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 400, depth: 650, height: 542 }), placementMode: 'floor' as const };
 const totoVessel = { presetId: 'toto-ls705-nw1', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 400, depth: 400, height: 125 }), placementMode: 'surface' as const };
 const mobileCounter = { presetId: 'storeexpress-61-809-53-2-white', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 900, depth: 450, height: 920 }), placementMode: 'floor' as const };
@@ -36,6 +37,10 @@ const teraoka104 = { presetId: 'teraoka-web3800p-g3-customer104', revision: '0.1
 const panasonicLX = { presetId: 'panasonic-cslx903d2', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 799, depth: 385, height: 295 }), placementMode: 'wall' as const };
 const common = { fidelity: Object.freeze({ dimensions: 'manufacturer-listing-verified' }), coordinateSystem: Object.freeze({ anchor: 'support-plane-centered' }) };
 const VERIFIED_NATIVE_ASSETS: readonly VerifiedNativeAsset[] = Object.freeze([
+  // Household counter chair; external geometry, not load or use certification.
+  Object.freeze({ ...common, ...stig, lod: 'near' as const, byteLength: 71160, sha256: '851bf9cbb55fddce05c43d798f744b0d4d9a8f8730d6ea9799c0b778bc384c5c' }),
+  Object.freeze({ ...common, ...stig, lod: 'mid' as const, byteLength: 41952, sha256: 'ec1198ecb28132a662481fceb6683b4b4c241e77a4359f10777732d70e4735e0' }),
+  Object.freeze({ ...common, ...stig, lod: 'far' as const, byteLength: 15928, sha256: 'a37051aa74259002685b4ee7e2c34f0907256ebd9160f974403e90970a09ed8e' }),
   // Fixed closed-lid tankless exterior. No plumbing, operation or clearance certification.
   Object.freeze({ ...common, ...satisClosed, lod: 'near' as const, byteLength: 58576, sha256: 'a1f02d5aee77971a5946b86f71fc57985a7f671c19022636035783541df1f796' }),
   Object.freeze({ ...common, ...satisClosed, lod: 'mid' as const, byteLength: 24008, sha256: '08ff7c15c7a58df19bd4acad74f8e2b087b80794a294965e2b69027fd268c068' }),

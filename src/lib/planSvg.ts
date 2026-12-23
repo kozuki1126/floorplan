@@ -763,6 +763,9 @@ function fixtureSymbolSvg(fixture: Fixture, sx: (m: number) => number, sy: (m: n
   if (fixture.kind === 'plant') {
     return [open, `<circle cx="${cx}" cy="${cy}" r="${Math.min(width, depth) * 0.34}"/>`, `<line x1="${cx - width * 0.25}" y1="${cy}" x2="${cx + width * 0.25}" y2="${cy}"/>`, `<line x1="${cx}" y1="${cy - depth * 0.25}" x2="${cx}" y2="${cy + depth * 0.25}"/>`, close];
   }
+  if (symbol === 'chair-counter-high') {
+    return [open, `<rect data-role="fixture-counter-seat" x="${x+width*.05}" y="${y+depth*.15}" width="${width*.9}" height="${depth*(340/420)}" rx="${radius*.7}"/>`, `<path d="M${x+width*.06},${y+depth*.08} Q${cx},${y} ${x+width*.94},${y+depth*.08}"/>`, close];
+  }
   if (fixture.kind === 'chair') {
     // The drawing footprint is the authored chair envelope; local +Y is the back.
     return [open,

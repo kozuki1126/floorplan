@@ -20,7 +20,7 @@ import type {
   ZoneKind,
 } from '../types';
 import { formatArea, zoneArea } from '../lib/geometry';
-import { FLOOR_WALL_GAPS_MM, isFloorFixtureAlignmentReference, type FloorFixtureReferenceDatum, canPreciselyNudgeFixture, fixturePlacementBaseElevation, fixturePlacementMode, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable } from '../lib/fixturePlacement';
+import { FLOOR_WALL_GAPS_MM, measureFloorFixturePair, isFloorFixtureAlignmentReference, type FloorFixtureReferenceDatum, canPreciselyNudgeFixture, fixturePlacementBaseElevation, fixturePlacementMode, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable } from '../lib/fixturePlacement';
 import { createZoneShapePreset2D, type ZoneShapePreset2D } from '../lib/zoneShapePresets2D';
 import { LengthInput } from './LengthInput';
 import { formatLengthInput, type LengthInputUnit } from '../lib/units';
@@ -198,6 +198,10 @@ export function Inspector({
   const openingHostLocked = Boolean(openingHostWall?.locked);
   const openingEffectivelyLocked = Boolean(opening?.locked || openingHostLocked);
   const [repeatCount, setRepeatCount] = useState(3);
+  const [measureFixtureId,setMeasureFixtureId]=useState('');
+  const measurementReferences=fixture?fixtures.filter(reference=>isFloorFixtureAlignmentReference(fixture,reference)&&isFloorFixtureAlignmentReference(reference,fixture)):[];
+  const measurementReference=measurementReferences.find(reference=>reference.id===measureFixtureId);
+  const measurement=fixture&&measurementReference?measureFloorFixturePair(fixture,measurementReference):null;
   const [floorReferenceId,setFloorReferenceId]=useState('');
   const [floorReferenceDatum,setFloorReferenceDatum]=useState<FloorFixtureReferenceDatum>('x-center');
   const floorReferences=fixture?fixtures.filter(reference=>isFloorFixtureAlignmentReference(fixture,reference)):[];
@@ -665,6 +669,23 @@ export function Inspector({
           ) : fixture.supportFixtureId ? (
             <p className="hint" role="status">支持什器を確認できません。設置先を見直してください。</p>
           ) : null}
+          {selectedCount===1&&measurementReferences.length>0&&(
+            <div className="property-fields" aria-label="什器間の図面測定">
+              <label className="field"><span>測定対象什器</span>
+                <select aria-label="測定対象什器" value={measurementReference?.id??''} onChange={event=>setMeasureFixtureId(event.target.value)}>
+                  <option value="">測定対象を選択</option>
+                  {measurementReferences.map(reference=><option key={reference.id} value={reference.id}>{reference.name}（中心 X{mm(reference.x+reference.width/2)} / Y{mm(reference.y+reference.depth/2)}mm / {reference.id.slice(-6)}）</option>)}
+                </select>
+              </label>
+              {measurement&&<div className="field-grid" role="status" aria-label="什器間測定結果">
+                <span>外形最短距離</span><strong>{measurement.gap>0&&measurement.gap<.0001?'< 0.1':formatLengthInput(measurement.gap,'mm')} mm</strong>
+                <span>外形関係</span><strong>{measurement.relation==='overlapping'?'重なり':measurement.relation==='touching'?'接触':'離隔あり'}</strong>
+                <span>中心間距離</span><strong>{formatLengthInput(measurement.centerDistance,'mm')} mm</strong>
+                <span>中心差（対象−選択）</span><strong>X {formatLengthInput(measurement.centerDx,'mm')} / Y {formatLengthInput(measurement.centerDy,'mm')} mm</strong>
+              </div>}
+              <small className="hint">回転後の矩形外形を図面上で測定（同階床置きのみ）。設計値のみで、他の障害物・通行・施工安全性は確認しません。設計データは変更されません。</small>
+            </div>
+          )}
           <fieldset className="property-fields" disabled={readOnly || fixture.locked} aria-disabled={readOnly || fixture.locked}>
           <label className="field">
             <span>名称</span>

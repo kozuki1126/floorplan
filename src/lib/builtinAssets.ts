@@ -1,3 +1,5 @@
+import stigNearUrl from '../assets/builtin/ikea-stig-10498419-black-63-v0.1.1-near.glb?inline';
+import stigFarUrl from '../assets/builtin/ikea-stig-10498419-black-63-v0.1.1-far.glb?inline';
 import satisClosedNearUrl from '../assets/builtin/lixil-ybc-s40s-dv-s826-bw1-v0.1.0-near.glb?inline';
 import satisClosedFarUrl from '../assets/builtin/lixil-ybc-s40s-dv-s826-bw1-v0.1.0-far.glb?inline';
 import totoVesselNearUrl from '../assets/builtin/toto-ls705-nw1-v0.1.1-near.glb?inline';
@@ -58,6 +60,8 @@ function record(presetId:string,lod:VerifiedNativeAsset['lod'],name:string,url:s
   };
 }
 const records=Object.freeze([
+  record('ikea-stig-10498419-black-63','near','STIG 104.984.19（組込・実寸カウンターチェア）',stigNearUrl,'0.1.1'),
+  record('ikea-stig-10498419-black-63','far','STIG 104.984.19（組込・軽量カウンターチェア）',stigFarUrl,'0.1.1'),
   record('lixil-ybc-s40s-dv-s826-bw1','near','SATIS S（組込・閉蓋固定モデル）',satisClosedNearUrl),
   record('lixil-ybc-s40s-dv-s826-bw1','far','SATIS S（組込・閉蓋軽量モデル）',satisClosedFarUrl),
   record('toto-ls705-nw1','near','LS705#NW1（組込・実寸独自モデル・要支持面）',totoVesselNearUrl),

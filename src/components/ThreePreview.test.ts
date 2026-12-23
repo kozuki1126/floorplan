@@ -62,6 +62,7 @@ import {
   createSanitaryEnvelopeGeometry,
   createFastDiningTableGeometry,
   isKnownMeasuredChairProxy,
+  isKnownMeasuredHighChairProxy,
   setFastFixtureFrontIndicatorsVisible,
   createDetailedExportScene,
   createArchitecturalAlbedoTexture,
@@ -2218,6 +2219,22 @@ describe('ThreePreview production LOD', () => {
     expect(imported.position.y).toBeCloseTo(3.5);
     expect(imported.position.z).toBeCloseTo(5 + 0.5 - project.depth / 2);
     disposeTree(modelRoot);
+  });
+
+  it('uses a separate measured STIG counter-height proxy with exact envelope and seat height, no substitution',()=>{
+    const project=createDefaultProject('restaurant');
+    const chair={...createFixture('chair',2,2,'active'),id:'stig',width:.4,depth:.42,height:.9,color:'#18191a',assetPresetId:'ikea-stig-10498419-black-63',shapeKey:'chair-counter-high' as const,placementMode:'floor' as const};
+    expect(isKnownMeasuredHighChairProxy(chair)).toBe(true);
+    expect(isKnownMeasuredHighChairProxy({...chair,height:1.05})).toBe(false);expect(isKnownMeasuredHighChairProxy({...chair,assetPresetId:'unknown'})).toBe(false);
+    const batch=createFastFixtureBatch([chair],project,[],false),mesh=batch.getObjectByName('Fixture_FastBatch_Bodies_chair-counter-high') as THREE.InstancedMesh;
+    expect(mesh.count).toBe(1);expect(mesh.userData.fastMeasuredProxyFixtureIds).toEqual([chair.id]);expect(mesh.userData.importedAssetVerifiedSha256).toBeUndefined();
+    expect(mesh.geometry.boundingBox!.min.toArray()).toEqual([-.5,-.5,-.5]);expect(mesh.geometry.boundingBox!.max.toArray()).toEqual([.5,.5,.5]);
+    const pos=mesh.geometry.getAttribute('position');const seatTop:number[]=[];
+    for(let i=0;i<pos.count;i++)if(Math.abs(pos.getY(i)-.2)<1e-5&&Math.abs(pos.getZ(i))>.35)seatTop.push(pos.getX(i));
+    expect(Math.max(...seatTop)-Math.min(...seatTop)).toBeCloseTo(.9,5);
+    const matrix=new THREE.Matrix4();mesh.getMatrixAt(0,matrix);expect(new THREE.Vector3().setFromMatrixPosition(matrix).y).toBeCloseTo(.45);
+    const cap=createFastFixtureBatch(Array.from({length:30},(_,i)=>({...chair,id:'stig-'+i})),project,[],false);expect((cap.getObjectByName(mesh.name) as THREE.InstancedMesh).count).toBe(24);
+    disposeTree(batch);disposeTree(cap);
   });
 
   it('uses bounded measured sanitary proxies without a fictitious tank or unsupported vessel admission',()=>{
@@ -7406,6 +7423,8 @@ describe('published native-scale original model assets', () => {
     ['', 'toto-ls705-nw1-v0.1.1-near.glb', 'toto-ls705-nw1', .4, .4, .125, 'surface'],
     ['', 'lixil-ybc-s40s-dv-s826-bw1-v0.1.0-far.glb', 'lixil-ybc-s40s-dv-s826-bw1', .4, .65, .542, 'floor'],
     ['', 'lixil-ybc-s40s-dv-s826-bw1-v0.1.0-near.glb', 'lixil-ybc-s40s-dv-s826-bw1', .4, .65, .542, 'floor'],
+    ['', 'ikea-stig-10498419-black-63-v0.1.1-far.glb', 'ikea-stig-10498419-black-63', .4, .42, .9, 'floor'],
+    ['', 'ikea-stig-10498419-black-63-v0.1.1-near.glb', 'ikea-stig-10498419-black-63', .4, .42, .9, 'floor'],
   ] as const)('authenticates archived %s / %s and retains native scale', async (archive, member, presetId, width, depth, height, placementMode) => {
     const explicitRevision=/-v(\d+\.\d+\.\d+)-(?:near|far)\.glb$/.exec(member)?.[1];
     const buffer = archive ? await originalGlb(archive, member) : await (await getBuiltinAssetBlob(builtinAssetForPreset(presetId,member.endsWith('-near.glb')?'near':'far',explicitRevision)!.storageKey))!.arrayBuffer();
@@ -7456,7 +7475,7 @@ describe('published native-scale original model assets', () => {
         expect((base.material as THREE.MeshLambertMaterial).emissive.getHex()).toBe(0);
         expect(base.geometry.getAttribute('color')).toBe(before.get(base)!.geometry.getAttribute('color'));
       }
-      expect(imported.userData.fastBuiltinDraws).toBe(presetId==='hoshizaki-hr75bt3'&&manifest?.lod==='far'?4:({ 'hoshizaki-hr75bt3':25, 'maruzen-m822e':15, 'tanico-tre-pr-150':2, 'tanico-tre-wt180nb':2, 'hoshizaki-ssb48dt':26, 'maruzen-bsm1-126rn':3, 'ikea-sandsberg-09420394-black':3, 'ikea-sandsberg-chair-80605430-black':3, 'teraoka-web3800p-g3-customer104':4, 'hoshizaki-rts120std':6, 'okamura-63y6am-za75':1, 'tanico-tic-a2cpi':4, 'ikea-norden-70422394-white-one-leaf':2, 'storeexpress-61-809-53-2-white':3, 'toto-ls705-nw1':1, 'lixil-ybc-s40s-dv-s826-bw1':3 })[presetId]);
+      expect(imported.userData.fastBuiltinDraws).toBe(presetId==='hoshizaki-hr75bt3'&&manifest?.lod==='far'?4:({ 'hoshizaki-hr75bt3':25, 'maruzen-m822e':15, 'tanico-tre-pr-150':2, 'tanico-tre-wt180nb':2, 'hoshizaki-ssb48dt':26, 'maruzen-bsm1-126rn':3, 'ikea-sandsberg-09420394-black':3, 'ikea-sandsberg-chair-80605430-black':3, 'teraoka-web3800p-g3-customer104':4, 'hoshizaki-rts120std':6, 'okamura-63y6am-za75':1, 'tanico-tic-a2cpi':4, 'ikea-norden-70422394-white-one-leaf':2, 'storeexpress-61-809-53-2-white':3, 'toto-ls705-nw1':1, 'lixil-ybc-s40s-dv-s826-bw1':3, 'ikea-stig-10498419-black-63':2 })[presetId]);
       expect(imported.userData.fastBuiltinTransparentMeshes).toBe(presetId==='hoshizaki-ssb48dt'||presetId==='hoshizaki-rts120std'?2:0);
       expect(imported.userData.fastBuiltinRenderTriangles).toBe(presetId==='hoshizaki-ssb48dt'?272:presetId==='hoshizaki-rts120std'?308:imported.userData.importedAssetRenderedTriangleCount);
       expect(imported.userData.fastBuiltinBytes).toBe(buffer.byteLength);
@@ -7482,7 +7501,7 @@ describe('work-mode lighting and inactive-level context readability',()=>{
   it('adds only a small neutral local fill to the two authenticated black preview finish colors without mutating source',()=>{
     const color=new THREE.Color().setRGB(.022,.024,.025),before=color.toArray();
     const chair='ikea-sandsberg-chair-80605430-black',table='ikea-sandsberg-09420394-black';
-    for(const id of [chair,table]){const off=fastBuiltinPreviewEmissive(color,id,false),on=fastBuiltinPreviewEmissive(color,id,true);expect(on.r-off.r).toBeCloseTo(.006);expect(on.g-off.g).toBeCloseTo(.006);expect(on.b-off.b).toBeCloseTo(.006);}
+    for(const id of [chair,table,'ikea-stig-10498419-black-63']){const off=fastBuiltinPreviewEmissive(color,id,false),on=fastBuiltinPreviewEmissive(color,id,true);expect(on.r-off.r).toBeCloseTo(.006);expect(on.g-off.g).toBeCloseTo(.006);expect(on.b-off.b).toBeCloseTo(.006);}
     for(const id of ['hoshizaki-hr75bt3','hoshizaki-ssb48dt','unverified'])expect(fastBuiltinPreviewEmissive(color,id,true).toArray()).toEqual(fastBuiltinPreviewEmissive(color,id,false).toArray());
     const bright=new THREE.Color().setRGB(.5,.55,.6);expect(fastBuiltinPreviewEmissive(bright,chair,true).toArray()).toEqual(fastBuiltinPreviewEmissive(bright,chair,false).toArray());expect(color.toArray()).toEqual(before);
   });

@@ -2747,6 +2747,7 @@ const FAST_BUILTIN_PREVIEW_SPECS = Object.freeze([
   { presetId: 'storeexpress-61-809-53-2-white', lod: 'far' as const, revision: '0.1.0', triangles: 368, draws: 3 },
   { presetId: 'toto-ls705-nw1', lod: 'far' as const, revision: '0.1.1', triangles: 384, draws: 1 },
   { presetId: 'lixil-ybc-s40s-dv-s826-bw1', lod: 'far' as const, revision: '0.1.0', triangles: 372, draws: 3 },
+  { presetId: 'ikea-stig-10498419-black-63', lod: 'far' as const, revision: '0.1.1', triangles: 320, draws: 2 },
 ]);
 
 /** Only a canonical linked bundled asset can request an optional fast preview; document metadata
@@ -11298,7 +11299,7 @@ const FAST_DINING_TABLE_LIMIT_PER_LEVEL = 24;
 /** One unit tabletop preserves the fixture's W/D/H exactly. Tucked chairs are visual context,
  * not additional authored fixtures, clearances or seat records. A single colored static mesh
  * per table kind gives independent readable components without a draw per chair or leg. */
-export function createFastDiningTableGeometry(kind: 'table2' | 'table4' | 'counter' | 'chair'): THREE.BufferGeometry {
+export function createFastDiningTableGeometry(kind: 'table2' | 'table4' | 'counter' | 'chair' | 'chair-counter-high'): THREE.BufferGeometry {
   const parts: THREE.BufferGeometry[] = [];
   const box = (width: number, height: number, depth: number, x: number, y: number, z: number, shade: number, yaw = 0, offsetX = 0, offsetZ = 0) => {
     const part = new THREE.BoxGeometry(width,height,depth);
@@ -11319,6 +11320,13 @@ export function createFastDiningTableGeometry(kind: 'table2' | 'table4' | 'count
     box(.90,.72,.72,0,.05,0,.60);
     box(.82,.19,.70,0,-.405,0,.28);
     for(const x of [-.225,.225])box(.42,.64,.025,x,.025,-.365,.78);
+  } else if(kind==='chair-counter-high'){
+    // Measured STIG envelope and seat ratio 630/900; proxy frame/footrest illustrative only.
+    // Four feet and upper back reach exact unit bounds, with no attached counter.
+    box(.9,.045,340/420,0,.1775,0,.86);
+    box(.88,.30,.08,0,.35,.46,.62);
+    for(const x of [-.465,.465])for(const z of [-.465,.465])box(.07,.6775,.07,x,-.16125,z,.38);
+    box(.86,.04,.06,0,-.19,-.42,.48);
   } else if(kind==='chair'){
     box(1,.075,.92,0,.03,-.04,.82);
     box(.88,.43,.09,0,.285,.455,.65);
@@ -11354,6 +11362,16 @@ export function isKnownMeasuredChairProxy(fixture: Fixture): boolean {
   return near(fixture.width,width)&&near(fixture.depth,depth)&&near(fixture.height??FIXTURE_KINDS.chair.height,height);
 }
 
+/** STIG 63 cm only; do not substitute another stool height, model or mounting mode. */
+export function isKnownMeasuredHighChairProxy(fixture:Fixture):boolean{
+  const presetId='ikea-stig-10498419-black-63';
+  const manifest=builtinManifestForPreset(presetId,'far','0.1.1');
+  if(fixture.kind!=='chair'||fixture.assetPresetId!==presetId||!manifest
+    ||manifest.fidelity.dimensions!=='manufacturer-listing-verified'||manifest.coordinateSystem.anchor!=='support-plane-centered'
+    ||manifest.placementMode!=='floor'||fixturePlacementMode(fixture)!=='floor')return false;
+  const {width,depth,height}=manifest.dimensionsMm;
+  return [[fixture.width,width],[fixture.depth,depth],[fixture.height??FIXTURE_KINDS.chair.height,height]].every(([v,mm])=>Number.isFinite(v)&&Math.abs(v*1000-mm)<=1+1e-9);
+}
 type SanitaryEnvelopeShape='washbasin-vessel'|'toilet-tankless-closed';
 /** Unit envelope proxy, not manufacturer appearance or plumbing. Closed toilet has no
  * separate cistern or open bowl; basin has a simple open well and no fittings. */
@@ -11379,7 +11397,7 @@ function knownMeasuredSanitaryProxy(fixture:Fixture,fixtures:Fixture[]):Sanitary
   if(vessel&&!hasGroundedGeometricSupport(fixture,fixtures))return null;
   return vessel?'washbasin-vessel':'toilet-tankless-closed';
 }
-/** Up to nine draw units per level: ordinary body/outline, four shared furniture and
+/** Up to ten draw units per level: ordinary body/outline, five shared furniture and
  * two explicit measured sanitary batches, plus editing front cue. All share 24 enriched cap. */
 export function createFastFixtureBatch(
   fixtures: Fixture[],
@@ -11393,8 +11411,9 @@ export function createFastFixtureBatch(
   if (fixtures.length === 0) return root;
 
   const measuredChairIds=new Set(fixtures.filter(isKnownMeasuredChairProxy).map(f=>f.id));
+  const measuredHighChairIds=new Set(fixtures.filter(isKnownMeasuredHighChairProxy).map(f=>f.id));
   const sanitary=new Map(fixtures.flatMap(f=>{const shape=knownMeasuredSanitaryProxy(f,fixtures);return shape?[[f.id,shape] as const]:[];}));
-  const measured=(id:string)=>measuredChairIds.has(id)||sanitary.has(id);
+  const measured=(id:string)=>measuredChairIds.has(id)||measuredHighChairIds.has(id)||sanitary.has(id);
   const enriched = new Set(fixtures.filter(f => measured(f.id)||((f.kind==='table2'||f.kind==='table4'||f.kind==='counter'||f.kind==='chair') && !f.assetPresetId && !f.shapeKey))
     .sort((a,b)=>Number(measured(b.id))-Number(measured(a.id))||a.id.localeCompare(b.id)).slice(0,FAST_DINING_TABLE_LIMIT_PER_LEVEL).map(f=>f.id));
   const boxFixtures = fixtures.filter(f=>!enriched.has(f.id));
@@ -11456,13 +11475,13 @@ export function createFastFixtureBatch(
   updateFastFixtureBatchMesh(bodies,fixtures,project,ceilings);
   updateFastFixtureBatchMesh(outlines,fixtures,project,ceilings);
   }
-  for(const kind of ['table2','table4','counter','chair'] as const) {
-    const dining=fixtures.filter(f=>f.kind===kind&&enriched.has(f.id));
+  for(const kind of ['table2','table4','counter','chair','chair-counter-high'] as const) {
+    const dining=fixtures.filter(f=>enriched.has(f.id)&&(kind==='chair-counter-high'?measuredHighChairIds.has(f.id):f.kind===kind&&!measuredHighChairIds.has(f.id)));
     if(!dining.length)continue;
     const body=new THREE.InstancedMesh(createFastDiningTableGeometry(kind),new THREE.MeshBasicMaterial({color:'#ffffff',vertexColors:true,toneMapped:false}),dining.length);
     body.name=`${FAST_FIXTURE_BODY_NAME}_${kind}`;body.castShadow=true;body.receiveShadow=true;body.frustumCulled=false;
     body.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-    body.userData={selectableType:'fixture',fastFixtureBatch:true,fixtureIds:dining.map(f=>f.id),hiddenFixtureIds:[],fastFurnitureKind:kind,fastMeasuredProxyFixtureIds:dining.filter(f=>measuredChairIds.has(f.id)).map(f=>f.id),fastDiningTableKind:kind==='table2'||kind==='table4'?kind:undefined,fastDiningSeatCount:kind==='table4'?4:kind==='table2'?2:kind==='chair'?1:0,semanticColorFloor:.42,semanticColorCeiling:.72};
+    body.userData={selectableType:'fixture',fastFixtureBatch:true,fixtureIds:dining.map(f=>f.id),hiddenFixtureIds:[],fastFurnitureKind:kind,fastMeasuredProxyFixtureIds:dining.filter(f=>measuredChairIds.has(f.id)||measuredHighChairIds.has(f.id)).map(f=>f.id),fastDiningTableKind:kind==='table2'||kind==='table4'?kind:undefined,fastDiningSeatCount:kind==='table4'?4:kind==='table2'?2:kind==='chair'||kind==='chair-counter-high'?1:0,semanticColorFloor:.42,semanticColorCeiling:.72};
     root.add(body);updateFastFixtureBatchMesh(body,fixtures,project,ceilings);
   }
   for(const shape of ['washbasin-vessel','toilet-tankless-closed'] as const){
@@ -12630,6 +12649,10 @@ function buildProfiledFixture(
   floorContacts: boolean,
   contactShadowBudget: ContactShadowBudget,
 ): boolean {
+  if(shapeKey==='chair-counter-high'){
+    const stool=new THREE.Mesh(createFastDiningTableGeometry('chair-counter-high'),new THREE.MeshStandardMaterial({color:'#222426',vertexColors:true,roughness:.8,metalness:0}));
+    stool.scale.set(w,h,d);stool.position.y=h/2;add(stool);return true;
+  }
   if(shapeKey==='washbasin-vessel'||shapeKey==='toilet-tankless-closed'){
     const bowl=new THREE.Mesh(createSanitaryEnvelopeGeometry(shapeKey),new THREE.MeshStandardMaterial({color:'#f5f5ef',roughness:.28,metalness:0}));
     bowl.scale.set(w,h,d);add(bowl);return true;
@@ -16489,7 +16512,7 @@ export function createImportedFixtureRoot(
 export function fastBuiltinPreviewEmissive(color:THREE.Color,presetId:string,enableDarkFill=true):THREE.Color {
   const emissive=color.clone().multiplyScalar(.08);
   const luminance=.2126*color.r+.7152*color.g+.0722*color.b;
-  if(enableDarkFill&&(presetId==='ikea-sandsberg-09420394-black'||presetId==='ikea-sandsberg-chair-80605430-black')&&luminance<=.035)emissive.addScalar(.006);
+  if(enableDarkFill&&(presetId==='ikea-sandsberg-09420394-black'||presetId==='ikea-sandsberg-chair-80605430-black'||presetId==='ikea-stig-10498419-black-63')&&luminance<=.035)emissive.addScalar(.006);
   return emissive;
 }
 

@@ -1,6 +1,6 @@
 import {parseSvg,type SvgNode} from './svgCanvasRenderer';
-export interface ElevationNativeLine {x1:number;y1:number;x2:number;y2:number;width:number;}
-export interface ElevationNativeRect {x:number;y:number;w:number;h:number;width:number;paint:'S'|'FD';fill:'white'|'dark';stroke?:'wall-outline'|'mount-outline';dash?:number[];}
+export interface ElevationNativeLine {x1:number;y1:number;x2:number;y2:number;width:number;stroke?:'fl-datum';dash?:number[];}
+export interface ElevationNativeRect {x:number;y:number;w:number;h:number;width:number;paint:'S'|'FD';fill:'white'|'dark';stroke?:'wall-outline'|'mount-outline';dash?:number[];beforeLines?:boolean;}
 export function splitWallElevationVectors(svg:string):{rasterSvg:string;lines:ElevationNativeLine[];rects:ElevationNativeRect[]}|null{
   let root:SvgNode;try{root=parseSvg(svg);}catch{return null;}const a=root.attributes;
   if(a.width!=='420mm'||a.height!=='297mm'||a.viewBox!=='0 0 420 297'||a['data-profile']!=='authored-wall-elevation-preview'||a.transform||a.style)return null;
@@ -10,7 +10,7 @@ export function splitWallElevationVectors(svg:string):{rasterSvg:string;lines:El
   const close=(x:number,y:number,tol=1e-6)=>Number.isFinite(x)&&Number.isFinite(y)&&Math.abs(x-y)<=tol;
   const allowed=(n:SvgNode,keys:string[])=>Object.keys(n.attributes).every(k=>keys.includes(k));
   const den=Number(a['data-scale-denominator']);if(![20,50,100,200,500,1000,2000,5000,10000].includes(den))return null;
-  let meta:{lengthMm:number;heightMm:number;denominator:number};
+  let meta:{lengthMm:number;heightMm:number;denominator:number;baseFlMm:number};
   try{const node=root.children.find(n=>n.name==='metadata');meta=JSON.parse(node?.children[0]?.text??'');}catch{return null;}
   if(meta.denominator!==den||!Number.isFinite(meta.lengthMm)||!Number.isFinite(meta.heightMm))return null;
   const face=one(root.children,'wall-face');if(!face)return null;
@@ -74,6 +74,46 @@ export function splitWallElevationVectors(svg:string):{rasterSvg:string;lines:El
     });
     if(index!==boxes.length||changed!==safeIndices.size)return null;
     rasterSvg=shifted;
+  }
+  // Optional native datum and face edge; their original paint order is preserved.
+  const recognizedGroups=root.children.filter(n=>n.name==='g').every(n=>n===g||(['elevation-scale-bar','wall-detail-schedule'].includes(n.attributes['data-role']??'')&&!n.attributes.transform&&!n.attributes.style));
+  const rootRoles=new Set(['paper-border','wall-face','wall-opening','wall-mounted-reference','elevation-title-block']);
+  const recognizedRoot=root.children.every(n=>n.name==='metadata'||n.name==='text'||n.name==='g'||(n.name==='line'&&n===fl)||(n.name==='rect'&&(rootRoles.has(n.attributes['data-role']??'')||(!n.attributes['data-role']&&n.attributes.width==='420'&&n.attributes.height==='297'&&n.attributes.fill==='white'))));
+  const texts=root.children.flatMap(n=>n.name==='text'?[n]:n.name==='g'?n.children.filter(c=>c.name==='text'):[]);
+  const textBounds=(n:SvgNode)=>{
+    if(n.children.some(c=>c.name!=='#text'))return null;
+    const tx=numeric(n,'x'),ty=numeric(n,'y'),fs=numeric(n,'font-size');
+    if(![tx,ty,fs].every(Number.isFinite)||fs<=0)return null;
+    const width=Array.from(n.children.map(c=>c.text).join('')).length*fs;
+    const left=n.attributes['text-anchor']==='middle'?tx-width/2:n.attributes['text-anchor']==='end'?tx-width:tx;
+    const right=left+width,top=ty-fs,bottom=ty+fs*.35;
+    if(!n.attributes.transform)return {left,right,top,bottom};
+    if(n.attributes.transform!==`rotate(-90 ${tx} ${ty})`)return null;
+    return {left:tx+top-ty,right:tx+bottom-ty,top:ty-(right-tx),bottom:ty-(left-tx)};
+  };
+  const tb=texts.map(textBounds),gap=.6;
+  const datumValid=Boolean(fl)&&recognizedGroups&&recognizedRoot&&tb.every(b=>b!==null)&&boxes.every(b=>[b.x,b.y,b.w,b.h].every(Number.isFinite)&&b.w>0&&b.h>0)&&Number.isFinite(meta.baseFlMm)
+    &&fl!.name==='line'&&!fl!.children.length&&allowed(fl!,['data-role','x1','y1','x2','y2','stroke','stroke-width','stroke-dasharray'])
+    &&fl!.attributes.stroke==='#777'&&fl!.attributes['stroke-width']==='.18'&&fl!.attributes['stroke-dasharray']==='1.5 1'
+    &&close(numeric(fl!,'x1'),x-9)&&close(numeric(fl!,'x2'),x+w+9)&&close(numeric(fl!,'y2'),flY)
+    &&close(flY,y+h+meta.baseFlMm/den,.5/den+1e-6)
+    &&boxes.every(b=>flY<b.y-gap||flY>b.y+b.h+gap)
+    &&tb.every(b=>b===null||b.right<x-9-gap||b.left>x+w+9+gap||b.bottom<flY-gap||b.top>flY+gap);
+  if(datumValid){
+    const removedDatum=rasterSvg.replace(/<line data-role="fl-datum"[^>]*\/>/g,'');
+    if(removedDatum===rasterSvg)return null;
+    rasterSvg=removedDatum;
+    lines.push({x1:x-9,y1:flY,x2:x+w+9,y2:flY,width:.18,stroke:'fl-datum',dash:[1.5,1]});
+    const inside=(left:number,right:number,top:number,bottom:number)=>left>=x+gap&&right<=x+w-gap&&top>=y+gap&&bottom<=y+h-gap;
+    const outside=(left:number,right:number,top:number,bottom:number)=>right<=x-gap||left>=x+w+gap||bottom<=y-gap||top>=y+h+gap;
+    const faceSafe=face.name==='rect'&&!face.children.length&&allowed(face,['data-role','x','y','width','height','fill','stroke','stroke-width'])&&face.attributes.fill==='#f6f6f6'&&face.attributes.stroke==='#222'&&face.attributes['stroke-width']==='.5'
+      &&boxes.every(b=>inside(b.x,b.x+b.w,b.y,b.y+b.h))
+      &&tb.every(b=>b!==null&&(inside(b.left,b.right,b.top,b.bottom)||outside(b.left,b.right,b.top,b.bottom)));
+    if(faceSafe){
+      const shifted=rasterSvg.replace(/<rect data-role="wall-face"[^>]*>/,tag=>tag.replace(' stroke="#222"',' stroke="none"'));
+      if(shifted===rasterSvg)return null;
+      rasterSvg=shifted;rects.push({x,y,w,h,width:.5,paint:'S',fill:'white',stroke:'wall-outline',beforeLines:true});
+    }
   }
   return {rasterSvg,lines,rects};
 }

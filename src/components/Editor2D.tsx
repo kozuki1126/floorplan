@@ -3941,6 +3941,9 @@ function FixturePlanSymbol({ fixture, scale }: { fixture: Fixture; scale: number
       <rect x={x + inset} y={y + inset} width={width - inset * 2} height={depth - inset * 2} rx={1 / scale} />
     </g>;
   }
+  if (symbol === 'chair-counter-high') {
+    return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}><rect x={x+width*.05} y={y+depth*.15} width={width*.9} height={depth*(340/420)} rx={markerRadius*.7}/><path d={`M${x+width*.06},${y+depth*.08} Q${cx},${y} ${x+width*.94},${y+depth*.08}`}/></g>;
+  }
   if (fixture.kind === 'chair') {
     return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
       <rect x={x + inset} y={y + inset} width={width - inset * 2} height={depth - inset * 2} rx={markerRadius * .45} />

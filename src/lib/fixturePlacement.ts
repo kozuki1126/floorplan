@@ -1,7 +1,7 @@
 import { FIXTURE_KINDS } from '../data/fixtures';
 import { resolveAssetRenderProfile } from '../data/fixtureAssets';
 import type { Ceiling, Fixture, FixturePlacementMode, Level, Opening, Point, Wall } from '../types';
-import { fixturePolygon, polygonArea, polygonInsidePolygon, polygonIntersectionArea } from './geometry';
+import { convexPolygonsOverlap, pointToPolygonBoundaryDistance, fixturePolygon, polygonArea, polygonInsidePolygon, polygonIntersectionArea } from './geometry';
 import { placeOpeningOnWall } from './openingGeometry2D';
 
 export function fixturePlacementMode(fixture: Fixture): FixturePlacementMode {
@@ -31,6 +31,22 @@ export function isFloorFixtureAlignmentReference(fixture:Fixture,reference:Fixtu
     &&[reference.x,reference.y,reference.rotation,reference.width,reference.depth].every(Number.isFinite)
     &&reference.width>0&&reference.depth>0;
 }
+/** Exact 2D rectangular envelope comparison. No installation or navigation clearance claim. */
+export function measureFloorFixturePair(fixture:Fixture,reference:Fixture):{
+  gap:number; relation:'separated'|'touching'|'overlapping'; centerDx:number; centerDy:number; centerDistance:number;
+}|null {
+  if(!isFloorFixtureAlignmentReference(fixture,reference)||!isFloorFixtureAlignmentReference(reference,fixture))return null;
+  const a=fixturePolygon(fixture),b=fixturePolygon(reference);
+  const overlapping=convexPolygonsOverlap(a,b,1e-9);
+  // Do not use polygonDistance's 0.1mm contact tolerance for the ruler.
+  const minimum=overlapping?0:Math.min(...a.map(p=>pointToPolygonBoundaryDistance(p,b)),...b.map(p=>pointToPolygonBoundaryDistance(p,a)));
+  const centerDx=reference.x+reference.width/2-(fixture.x+fixture.width/2);
+  const centerDy=reference.y+reference.depth/2-(fixture.y+fixture.depth/2);
+  const centerDistance=Math.hypot(centerDx,centerDy);
+  if(![minimum,centerDx,centerDy,centerDistance].every(Number.isFinite))return null;
+  return {gap:minimum<=1e-9?0:minimum,relation:overlapping?'overlapping':minimum<=1e-9?'touching':'separated',centerDx,centerDy,centerDistance};
+}
+
 /** Align one drawing-axis datum of true rotated footprint; the reference never moves. */
 export function planFloorFixtureReferenceAlignment(fixture:Fixture,fixtures:readonly Fixture[],reference:Fixture,datum:FloorFixtureReferenceDatum):Partial<Fixture>|null {
   if(!canPreciselyNudgeFixture(fixture,fixtures)||!isFloorFixtureAlignmentReference(fixture,reference)

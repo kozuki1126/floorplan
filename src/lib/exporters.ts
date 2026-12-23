@@ -1640,14 +1640,18 @@ export async function wallElevationPdfBlob(floorplan:FloorplanDocument,levelId:s
       if(i)pdf.addPage('a3','landscape');
       pdf.addImage(canvas.toDataURL('image/jpeg',0.98),'JPEG',0,0,420,297);
       if(page.split){
-        pdf.setDrawColor(34,34,34);
-        for(const l of page.split.lines){pdf.setLineWidth(l.width);pdf.line(l.x1,l.y1,l.x2,l.y2);}
-        for(const r of page.split.rects){
+        const drawRect=(r:NonNullable<typeof page.split>['rects'][number])=>{
           if(r.stroke==='mount-outline')pdf.setDrawColor(51,68,85);else pdf.setDrawColor(34,34,34);
-          pdf.setLineDashPattern(r.dash??[],0);
-          pdf.setLineWidth(r.width);if(r.paint==='FD'){if(r.fill==='white')pdf.setFillColor(255,255,255);else pdf.setFillColor(34,34,34);}
+          pdf.setLineDashPattern(r.dash??[],0);pdf.setLineWidth(r.width);
+          if(r.paint==='FD'){if(r.fill==='white')pdf.setFillColor(255,255,255);else pdf.setFillColor(34,34,34);}
           pdf.rect(r.x,r.y,r.w,r.h,r.paint);
+        };
+        page.split.rects.filter(r=>r.beforeLines).forEach(drawRect);
+        for(const l of page.split.lines){
+          if(l.stroke==='fl-datum')pdf.setDrawColor(119,119,119);else pdf.setDrawColor(34,34,34);
+          pdf.setLineDashPattern(l.dash??[],0);pdf.setLineWidth(l.width);pdf.line(l.x1,l.y1,l.x2,l.y2);
         }
+        page.split.rects.filter(r=>!r.beforeLines).forEach(drawRect);
         pdf.setLineDashPattern([],0);
       }
     }finally{URL.revokeObjectURL(url);}

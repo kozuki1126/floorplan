@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Fixture, Level, Opening, Wall } from '../types';
-import { applyFixturePatch, findSupportFixture, fixtureMountingHeight, fixturePlacementBaseElevation, isValidFixtureSupport, normalizeFixtureSupportGraph, hasValidWallFixtureHost, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureWallGap, planFloorFixtureReferenceAlignment } from './fixturePlacement';
+import { applyFixturePatch, findSupportFixture, fixtureMountingHeight, fixturePlacementBaseElevation, isValidFixtureSupport, normalizeFixtureSupportGraph, hasValidWallFixtureHost, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureWallGap, planFloorFixtureReferenceAlignment, measureFloorFixturePair } from './fixturePlacement';
 
 function makeFixture(patch: Partial<Fixture> & Pick<Fixture, 'id'>): Fixture {
   const { id, ...rest } = patch;
@@ -316,5 +316,25 @@ describe('explicit floor fixture reference datum alignment',()=>{
     const child=makeFixture({id:'child',supportFixtureId:item.id});
     expect(planFloorFixtureReferenceAlignment(item,[item,reference,child],reference,'x-center')).toBeNull();
     expect(planFloorFixtureReferenceAlignment({...item,locked:true},[item,reference],reference,'x-center')).toBeNull();
+  });
+});
+
+
+describe('read-only floor fixture oriented envelope ruler',()=>{
+  const item=makeFixture({id:'a',x:0,y:0,width:1,depth:1});
+  it('measures edge/corner gap, center delta, contact, and overlap',()=>{
+    const target={...item,id:'b',x:2,y:2,locked:true};
+    expect(measureFloorFixturePair(item,target)).toEqual({gap:Math.SQRT2,relation:'separated',centerDx:2,centerDy:2,centerDistance:Math.hypot(2,2)});
+    expect(measureFloorFixturePair(item,{...target,x:1,y:0})?.relation).toBe('touching');
+    expect(measureFloorFixturePair(item,{...target,x:.95,y:0})).toMatchObject({gap:0,relation:'overlapping'});
+    expect(measureFloorFixturePair(item,{...target,x:1.00005,y:0})?.gap).toBeCloseTo(.00005,12);
+  });
+  it('measures rotated true corners against a flat edge and rejects non-floor/self/cross-level',()=>{
+    const a={...item,rotation:45};const b={...item,id:'b',x:2,y:0};
+    expect(measureFloorFixturePair(a,b)?.gap).toBeCloseTo(2-(.5+Math.SQRT1_2),12);
+    expect(measureFloorFixturePair(a,a)).toBeNull();
+    expect(measureFloorFixturePair({...a,placementMode:'surface'},b)).toBeNull();
+    expect(measureFloorFixturePair(a,{...b,levelId:'other'})).toBeNull();
+    expect(measureFloorFixturePair(a,{...b,phase:'demolish'})).toBeNull();
   });
 });

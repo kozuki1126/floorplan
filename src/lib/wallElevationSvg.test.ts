@@ -43,6 +43,19 @@ describe('authored wall elevation preview',()=>{
     expect(withWindow.rasterSvg).toMatch(/data-opening-id="window-contained"[^>]+fill="#fff" stroke="none"/);
     expect(withWindow.rasterSvg).toMatch(/data-role="wall-mounted-reference"[^>]+fill="#e8eef2" stroke="none"/);
     expect(withWindow.rasterSvg).toContain('W800</text>');
+    expect(withWindow.lines.filter(l=>l.stroke==='fl-datum')).toHaveLength(0);
+    expect(withWindow.rasterSvg).toContain('data-role="fl-datum"');
+    const originalOpenings=doc.openings; doc.openings=[contained];
+    const free=splitWallElevationVectors(buildWallElevationSvg(doc,wall.id,snapped!.hostWallSide!))!;
+    doc.openings=originalOpenings;
+    expect(free.lines.filter(l=>l.stroke==='fl-datum')).toHaveLength(1);
+    expect(free.rects.filter(r=>r.beforeLines)).toHaveLength(1);
+    expect(free.rasterSvg).not.toContain('data-role="fl-datum"');
+    expect(free.rasterSvg).toMatch(/data-role="wall-face"[^>]+fill="#f6f6f6" stroke="none"/);
+    const datum=free.lines.find(l=>l.stroke==='fl-datum')!;
+    expect(datum.x2-datum.x1).toBeCloseTo(98,6);
+    expect(datum.width).toBe(.18);expect(datum.dash).toEqual([1.5,1]);
+
     doc.fixtures[0]!.wallMountBaseElevation=oldBase;
     doc.openings.pop();
 

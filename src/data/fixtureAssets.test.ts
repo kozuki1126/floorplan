@@ -53,3 +53,10 @@ it('treats the Web3800P G3 10.4 customer display as an explicit counter-standing
   expect(resolveAssetRenderProfile(p.id)).toEqual({shapeKey:'pos-compact',placementMode:'surface'});
   expect(p.model).not.toBe(FIXTURE_ASSET_PRESETS.find(p=>p.id==='teraoka-web3800p')?.model);
 });
+
+it('keeps the household STIG counter chair distinct from dining chairs',()=>{
+  const p=FIXTURE_ASSET_PRESETS.find(p=>p.id==='ikea-stig-10498419-black-63')!;
+  expect([p.kind,p.widthMm,p.depthMm,p.heightMm]).toEqual(['chair',400,420,900]);
+  expect(p.sourceNote).toContain('座面高630mm');
+  expect(resolveAssetRenderProfile(p.id)).toEqual({shapeKey:'chair-counter-high',placementMode:'floor'});
+});
