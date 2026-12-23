@@ -1,0 +1,8 @@
+      // YG TONE MAP TRIAL: glTF linear base color retained. Isolate AgX shadow response from
+      // global ACES on only these three dark polymer roles; the yellow belt is an exact control.
+      if(spec.presetId==='yamazaki-yg41lpc'&&['Black HDPE post proxy','Black molded HDPE base proxy','Dark molded PA head proxy'].includes(source.name)){
+        material.onBeforeCompile=shader=>{
+          shader.fragmentShader=shader.fragmentShader.replace('#include <tonemapping_fragment>','#if defined( TONE_MAPPING )\ngl_FragColor.rgb = AgXToneMapping( gl_FragColor.rgb );\n#endif');
+        };
+        material.customProgramCacheKey=()=> 'yg-agx-tone-v1';
+      }

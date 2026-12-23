@@ -1,0 +1,33 @@
+
+ RUN  v4.1.10 /tmp/floorplan-20261223/repo
+
+ ❯ src/components/ThreePreview.test.ts (281 tests | 1 failed) 12782ms
+     × keeps MBRC empty twenty-tier rail cart measured envelope with clear center 32ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/ThreePreview.test.ts > ThreePreview production LOD > keeps MBRC empty twenty-tier rail cart measured envelope with clear center
+AssertionError: expected [ { distance: 0.5, …(7) }, …(3) ] to have a length of +0 but got 4
+
+- Expected
++ Received
+
+- 0
++ 4
+
+ ❯ src/components/ThreePreview.test.ts:2575:110
+    2573|     for(let i=0;i<20;i++){
+    2574|       const y=-.5+220/1705+i*73/1705;
+    2575|       expect(new THREE.Raycaster(new THREE.Vector3(0,y,-1),new THREE.V…
+       |                                                                                                              ^
+    2576|       for(const x of [-.426,.426])expect(new THREE.Raycaster(new THREE…
+    2577|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 83 passed (84)
+      Tests  1 failed | 1481 passed (1482)
+   Start at  23:54:44
+   Duration  42.86s (transform 9.83s, setup 0ms, import 28.50s, tests 34.39s, environment 17ms)
+

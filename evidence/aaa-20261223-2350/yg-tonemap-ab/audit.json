@@ -1,0 +1,230 @@
+{
+  "sceneSha256": "0e1072780a707aa12282c6b3b92a85b298d4a36b2ae730a50b6a5058f272586b",
+  "currentSourceB": "20a06e141e344126144ded77267e34a3df371cb64748b439861f0bb2d5846792",
+  "sourceColorEvidence": {
+    "glTFLinearBaseColorFactors": [
+      {
+        "name": "Black HDPE post proxy",
+        "factors": [
+          0.03099999949336052,
+          0.03500000014901161,
+          0.03799999877810478,
+          1
+        ],
+        "metalness": 0,
+        "roughness": 0.4300000071525574
+      },
+      {
+        "name": "Black molded HDPE base proxy",
+        "factors": [
+          0.023000000044703484,
+          0.027000000700354576,
+          0.029999999329447746,
+          1
+        ],
+        "metalness": 0,
+        "roughness": 0.550000011920929
+      },
+      {
+        "name": "Dark molded PA head proxy",
+        "factors": [
+          0.017000000923871994,
+          0.019999999552965164,
+          0.02199999988079071,
+          1
+        ],
+        "metalness": 0,
+        "roughness": 0.44999998807907104
+      },
+      {
+        "name": "FY fluorescent yellow polyester belt proxy",
+        "factors": [
+          0.7799999713897705,
+          0.7599999904632568,
+          0.02500000037252903,
+          1
+        ],
+        "metalness": 0,
+        "roughness": 0.7200000286102295
+      }
+    ],
+    "GLTFLoader": "materialParams.color.setRGB(array[0],array[1],array[2],LinearSRGBColorSpace) ; not double-decoded sRGB",
+    "fastMaterial": "Lambert clone source.color*(1-.18*metalness); all YG metallicFactor0; baseline emissive=.08*source.color; no new textures",
+    "rendererTone": "THREE.ACESFilmicToneMapping, exposure1.08*.88=.9504; beauty hemi .17 sun2.24 fill .13",
+    "BlenderReference": "Cycles studio source render script explicitly exposure -0.65 stops; own camera/lighting and view transform not explicitly assigned by script. Not same reference exposure, illuminance or tone mapper proven. Do not equate with actual app.",
+    "neutralApproximation": "Neutral linear samples through published in-repo Three scalar shader rational fit and AgX sigmoid approximation, ignoring near-neutral matrix roundoff. Diagnostic only, not actual pixels.",
+    "samples": [
+      {
+        "neutralLinearIn": 0.001,
+        "ACESApprox8bit": 0.0,
+        "AgXApprox8bit": 0.32
+      },
+      {
+        "neutralLinearIn": 0.003,
+        "ACESApprox8bit": 0.67,
+        "AgXApprox8bit": 1.97
+      },
+      {
+        "neutralLinearIn": 0.005,
+        "ACESApprox8bit": 2.28,
+        "AgXApprox8bit": 5.12
+      },
+      {
+        "neutralLinearIn": 0.01,
+        "ACESApprox8bit": 7.39,
+        "AgXApprox8bit": 16.73
+      },
+      {
+        "neutralLinearIn": 0.02,
+        "ACESApprox8bit": 19.38,
+        "AgXApprox8bit": 35.11
+      },
+      {
+        "neutralLinearIn": 0.03,
+        "ACESApprox8bit": 29.72,
+        "AgXApprox8bit": 48.54
+      },
+      {
+        "neutralLinearIn": 0.05,
+        "ACESApprox8bit": 47.67,
+        "AgXApprox8bit": 68.0
+      },
+      {
+        "neutralLinearIn": 0.1,
+        "ACESApprox8bit": 83.33,
+        "AgXApprox8bit": 97.96
+      }
+    ]
+  },
+  "actual": {
+    "pixels": 921600,
+    "changed": 15998,
+    "ge6": 14031,
+    "maxRGBDelta": 17,
+    "A2PNGExact": true,
+    "AEqualsPreviousRejectedTrialBaseline": true,
+    "extentYX": [
+      [
+        168,
+        418
+      ],
+      [
+        522,
+        548
+      ]
+    ],
+    "ROIs": {
+      "head": {
+        "xywh": [
+          479,
+          188,
+          13,
+          32
+        ],
+        "AmeanRGB": 1.9495192307692308,
+        "BmeanRGB": 4.478365384615385,
+        "maxDelta": 7
+      },
+      "belt": {
+        "xywh": [
+          466,
+          193,
+          2,
+          11
+        ],
+        "AmeanRGB": 131.0,
+        "BmeanRGB": 131.0,
+        "maxDelta": 0
+      },
+      "post": {
+        "xywh": [
+          479,
+          260,
+          14,
+          150
+        ],
+        "AmeanRGB": 5.183809523809524,
+        "BmeanRGB": 11.523968253968254,
+        "maxDelta": 12
+      },
+      "base": {
+        "xywh": [
+          479,
+          483,
+          30,
+          15
+        ],
+        "AmeanRGB": 10.285185185185185,
+        "BmeanRGB": 21.60962962962963,
+        "maxDelta": 14
+      },
+      "recess": {
+        "xywh": [
+          446,
+          475,
+          8,
+          6
+        ],
+        "AmeanRGB": 11.868055555555555,
+        "BmeanRGB": 23.381944444444443,
+        "maxDelta": 15
+      },
+      "floor": {
+        "xywh": [
+          570,
+          570,
+          70,
+          40
+        ],
+        "AmeanRGB": 104.48916666666666,
+        "BmeanRGB": 104.48916666666666,
+        "maxDelta": 0
+      },
+      "background": {
+        "xywh": [
+          365,
+          220,
+          70,
+          40
+        ],
+        "AmeanRGB": 67.33333333333333,
+        "BmeanRGB": 67.33333333333333,
+        "maxDelta": 0
+      }
+    },
+    "metrics": {
+      "a": {
+        "fastBuiltinReadyCount": "1",
+        "fastBuiltinFailedCount": "0",
+        "fastBuiltinTriangles": "476",
+        "drawCalls": "19",
+        "renderedTriangles": "2240",
+        "enhancementUploadTextureCount": "3",
+        "fastBuiltinProofWebglError": "0",
+        "cameraFrameSafe": "false"
+      },
+      "b": {
+        "fastBuiltinReadyCount": "1",
+        "fastBuiltinFailedCount": "0",
+        "fastBuiltinTriangles": "476",
+        "drawCalls": "19",
+        "renderedTriangles": "2240",
+        "enhancementUploadTextureCount": "3",
+        "fastBuiltinProofWebglError": "0",
+        "cameraFrameSafe": "false"
+      },
+      "a2": {
+        "fastBuiltinReadyCount": "1",
+        "fastBuiltinFailedCount": "0",
+        "fastBuiltinTriangles": "476",
+        "drawCalls": "19",
+        "renderedTriangles": "2240",
+        "enhancementUploadTextureCount": "3",
+        "fastBuiltinProofWebglError": "0",
+        "cameraFrameSafe": "false"
+      }
+    }
+  },
+  "errors": [],
+  "decision": "reject material-local AgX, maintain uniform renderer tone mapping; cap still near-black, diagnostic proves tone response contributes, not asset error proof."
+}
