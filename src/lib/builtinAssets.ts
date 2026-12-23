@@ -1,3 +1,5 @@
+import ticA2NearUrl from '../assets/builtin/tanico-tic-a2cpi-v0.1.1-near.glb?inline';
+import ticA2FarUrl from '../assets/builtin/tanico-tic-a2cpi-v0.1.1-far.glb?inline';
 import okamura63NearUrl from '../assets/builtin/okamura-63y6am-za75-v0.1.2-near.glb?inline';
 import okamura63FarUrl from '../assets/builtin/okamura-63y6am-za75-v0.1.2-far.glb?inline';
 import rtsNearUrl from '../assets/builtin/hoshizaki-rts120std-v0.1.1-near.glb?inline';
@@ -48,6 +50,8 @@ function record(presetId:string,lod:VerifiedNativeAsset['lod'],name:string,url:s
   };
 }
 const records=Object.freeze([
+  record('tanico-tic-a2cpi','near','TIC-A2CPI（組込・実寸独自モデル・要支持面）',ticA2NearUrl),
+  record('tanico-tic-a2cpi','far','TIC-A2CPI（組込・軽量独自モデル・要支持面）',ticA2FarUrl),
   record('okamura-63y6am-za75','near','63Y6AM ZA75（組込・実寸独自モデル）',okamura63NearUrl),
   record('okamura-63y6am-za75','far','63Y6AM ZA75（組込・軽量独自モデル）',okamura63FarUrl),
   record('hoshizaki-rts120std','near','RTS-120STD（組込・実寸独自モデル）',rtsNearUrl),
