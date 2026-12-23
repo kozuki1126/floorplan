@@ -124,3 +124,10 @@ it('lists CR-44 full handle envelope separately from the 100mm deck with no supp
   expect(p.sourceNote).toContain('載置先対象外');
   expect(resolveAssetRenderProfile(p.id)).toEqual({shapeKey:'rice-cart-low',placementMode:'floor'});
 });
+
+it('lists BDS-156 fixed closed cupboard nominal envelope without load or operation claims',()=>{
+  const p=FIXTURE_ASSET_PRESETS.find(p=>p.id==='maruzen-bds156')!;
+  expect([p.kind,p.widthMm,p.depthMm,p.heightMm]).toEqual(['custom',1500,600,1800]);
+  expect(p.sourceNote).toContain('脚高150mm');
+  expect(resolveAssetRenderProfile(p.id)).toEqual({shapeKey:'dish-cupboard-closed',placementMode:'floor'});
+});

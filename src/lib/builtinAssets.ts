@@ -1,3 +1,5 @@
+import dishCupboardNearUrl from '../assets/builtin/maruzen-bds156-v0.1.1-near.glb?inline';
+import dishCupboardFarUrl from '../assets/builtin/maruzen-bds156-v0.1.1-far.glb?inline';
 import riceCartNearUrl from '../assets/builtin/maruzen-cr44-v0.1.3-near.glb?inline';
 import riceCartFarUrl from '../assets/builtin/maruzen-cr44-v0.1.3-far.glb?inline';
 import fryerNearUrl from '../assets/builtin/maruzen-mef5tae-v0.1.2-near.glb?inline';
@@ -78,6 +80,8 @@ function record(presetId:string,lod:VerifiedNativeAsset['lod'],name:string,url:s
   };
 }
 const records=Object.freeze([
+  record('maruzen-bds156','near','BDS-156（組込・実寸食器棚・閉引戸）',dishCupboardNearUrl,'0.1.1'),
+  record('maruzen-bds156','far','BDS-156（組込・軽量食器棚）',dishCupboardFarUrl,'0.1.1'),
   record('maruzen-cr44','near','CR-44（組込・全高150・天板100）',riceCartNearUrl,'0.1.3'),
   record('maruzen-cr44','far','CR-44（組込・軽量・載置先対象外）',riceCartFarUrl,'0.1.3'),
   record('maruzen-mef5tae','near','MEF-5TAE（組込・実寸空槽）',fryerNearUrl,'0.1.2'),

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Fixture, Level, Opening, Wall } from '../types';
-import { applyFixturePatch, findSupportFixture, fixtureMountingHeight, fixturePlacementBaseElevation, isValidFixtureSupport, normalizeFixtureSupportGraph, hasValidWallFixtureHost, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureWallGap, planFloorFixtureReferenceAlignment, measureFloorFixturePair, hasValidCeilingPanelHost, ceilingPanelHostElevation, measureFloorFixtureWall, measureSurfaceFixtureSupport, planSurfaceFixtureEdgeAlignment, measureSurfaceSiblingSpacing, planSurfaceFixtureSideDuplicate, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, isSupportFixture, isVisualOnlyRiceCart, hasGroundedGeometricSupport } from './fixturePlacement';
+import { applyFixturePatch, findSupportFixture, fixtureMountingHeight, fixturePlacementBaseElevation, isValidFixtureSupport, normalizeFixtureSupportGraph, hasValidWallFixtureHost, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureWallGap, planFloorFixtureReferenceAlignment, measureFloorFixturePair, hasValidCeilingPanelHost, ceilingPanelHostElevation, measureFloorFixtureWall, measureSurfaceFixtureSupport, planSurfaceFixtureEdgeAlignment, measureSurfaceSiblingSpacing, planSurfaceFixtureSideDuplicate, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, isSupportFixture, isVisualOnlyRiceCart, hasGroundedGeometricSupport, planSupportedFixtureRotationGesture } from './fixturePlacement';
 
 function makeFixture(patch: Partial<Fixture> & Pick<Fixture, 'id'>): Fixture {
   const { id, ...rest } = patch;
@@ -533,5 +533,24 @@ describe('CR-44 visual-only cart support fail closed',()=>{
     const counter={...cart,assetPresetId:undefined,kind:'counter' as const};
     expect(isSupportFixture(counter)).toBe(true);expect(fixturePlacementBaseElevation(child,[counter,child],3)).toBe(.15);
     expect(cart.height).toBe(.15);
+  });
+});
+
+
+describe('gesture base supported rotation',()=>{
+  const support=makeFixture({id:'support',kind:'counter',x:1,y:1,width:1.8,depth:.8,height:.85,rotation:30});
+  const child=makeFixture({id:'hmn',placementMode:'surface',supportFixtureId:support.id,x:1.689,y:1.162,width:.422,depth:.476,height:.337,rotation:30,fixtureTypeId:'hmn-type'});
+  const sibling={...child,id:'peer',x:child.x+.445*Math.cos(Math.PI/6),y:child.y+.445*Math.sin(Math.PI/6)};
+  const base=[support,child,sibling];
+  it('rejects collision with the gesture-start fixture array reference unchanged',()=>{
+    const result=planSupportedFixtureRotationGesture(base,child.id,child.levelId,60);
+    expect(result.status).toBe('rejected');expect(result.fixtures).toBe(base);
+    expect(planSupportedFixtureRotationGesture(base,child.id,child.levelId,30)).toEqual({status:'unchanged',fixtures:base});
+  });
+  it('accepts only original child rotation and never implicitly reassigns supports',()=>{
+    const result=planSupportedFixtureRotationGesture(base,child.id,child.levelId,210);
+    expect(result.status).toBe('accepted');expect(result.fixtures[1]).toEqual({...child,rotation:210});
+    expect(result.fixtures[0]).toBe(support);expect(result.fixtures[2]).toBe(sibling);expect(base[1]).toBe(child);
+    expect(planSupportedFixtureRotationGesture(base,support.id,support.levelId,60).status).toBe('not-applicable');
   });
 });

@@ -671,11 +671,16 @@ export function dxfBlob(floorplan: FloorplanDocument, options: Pick<PlanSvgOptio
     const segmentCount = closed ? points.length : Math.max(0, points.length - 1);
     for (let index = 0; index < segmentCount; index += 1) line(layer, points[index], points[(index + 1) % points.length]);
   }
-  const text = (layer: string, x: number, y: number, height: number, value: string, fallback: string) => {
+  const text = (layer: string, x: number, y: number, height: number, value: string, fallback: string, alignment?:{center:true;rotation:0|90}) => {
+    const label=dxfAsciiText(value,fallback);
     // The standard ASCII font's cap height is DXF group 40; reserve 1.5x
-    // for ascent, avoiding dependence on a particular CAD font renderer.
-    recordUpperY(Number(fy(y).toFixed(3))+1.5*Number(height.toFixed(3)));
-    push(0, 'TEXT', 8, layer, 10, x.toFixed(3), 20, fy(y).toFixed(3), 30, 0, 40, height.toFixed(3), 1, dxfAsciiText(value, fallback));
+    // for ascent, or a conservative half advance for rotated centered text.
+    // This keeps the independently placed title above even short dimensions.
+    recordUpperY(Number(fy(y).toFixed(3))+1.5*Number(height.toFixed(3))*(alignment?.rotation===90?Math.max(1,label.length/2):1));
+    push(0, 'TEXT', 8, layer, 10, x.toFixed(3), 20, fy(y).toFixed(3), 30, 0, 40, height.toFixed(3), 1, label);
+    // R12 baseline-centered TEXT: authoritative second alignment point.
+    // Keep the first point equal, too, for lightweight readers.
+    if(alignment)push(50,alignment.rotation,72,1,11,x.toFixed(3),21,fy(y).toFixed(3),31,0,73,0);
   };
 
   const footprintResolution = resolveProjectFootprintRegions2D(project, levelId);
@@ -724,13 +729,19 @@ export function dxfBlob(floorplan: FloorplanDocument, options: Pick<PlanSvgOptio
     line('DIMENSION', { x: minX, y: horizontalY }, { x: maxX, y: horizontalY });
     line('DIMENSION', { x: minX - tick, y: horizontalY + tick }, { x: minX + tick, y: horizontalY - tick });
     line('DIMENSION', { x: maxX - tick, y: horizontalY + tick }, { x: maxX + tick, y: horizontalY - tick });
-    text('DIMENSION', (minX + maxX) / 2 - 0.65, horizontalY - 0.12, 0.2, `WIDTH ${Math.round((maxX - minX) * 1_000)} MM`, 'WIDTH');
+    const widthLabel=`WIDTH ${Math.round((maxX - minX) * 1_000)} MM`;
+    // If a short dimension's text reaches its end ticks, keep the baseline
+    // outside the entire tick lane rather than shifting the measured line.
+    const widthGap=widthLabel.length*.15+tick>=(maxX-minX)/2?Math.max(.12,tick+.12):.12;
+    text('DIMENSION', (minX + maxX) / 2, horizontalY - widthGap, 0.2, widthLabel, 'WIDTH',{center:true,rotation:0});
     line('DIMENSION', { x: minX, y: minY }, { x: verticalX - tick, y: minY });
     line('DIMENSION', { x: minX, y: maxY }, { x: verticalX - tick, y: maxY });
     line('DIMENSION', { x: verticalX, y: minY }, { x: verticalX, y: maxY });
     line('DIMENSION', { x: verticalX - tick, y: minY - tick }, { x: verticalX + tick, y: minY + tick });
     line('DIMENSION', { x: verticalX - tick, y: maxY - tick }, { x: verticalX + tick, y: maxY + tick });
-    text('DIMENSION', verticalX - 0.55, (minY + maxY) / 2, 0.2, `DEPTH ${Math.round((maxY - minY) * 1_000)} MM`, 'DEPTH');
+    // Bottom-to-top reading direction; the whole line of text stays left
+    // of the dimension and its outer ticks, not inside the plan footprint.
+    text('DIMENSION', verticalX - Math.max(.22,tick+.12), (minY + maxY) / 2, 0.2, `DEPTH ${Math.round((maxY - minY) * 1_000)} MM`, 'DEPTH',{center:true,rotation:90});
   }
   if (level) {
     const facadeResult = deriveFacadeDesign({

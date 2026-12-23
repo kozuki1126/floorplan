@@ -1156,3 +1156,39 @@ it('places the CAD project title above all emitted dimension lines and annotatio
     expect(other.map(t=>t.value)).toContain(shifted?'WIDTH 7000 MM':'WIDTH 10000 MM');
   }
 });
+
+
+it('uses R12 centered alignment and rotated depth outside the dimension ticks at unchanged geometry',async()=>{
+  for(const [frontage,depth] of [[10,7.5],[1.8,2.1],[45,35]] as const){
+    const project={...createDefaultProject('retail'),frontage,depth,footprint:undefined,shellPolygon:undefined};
+    const doc=makeDocument(project,[],[],[]);
+    const source=await dxfBlob(doc).text(),tokens=source.split(/\r\n/);
+    const labels:Map<string,string>[]=[];
+    for(let i=0;i<tokens.length-1;i+=2){
+      if(tokens[i]!=='0'||tokens[i+1]!=='TEXT')continue;
+      const fields=new Map<string,string>();
+      for(let j=i+2;j<tokens.length-1&&tokens[j]!=='0';j+=2)fields.set(tokens[j]!,tokens[j+1]!);
+      if(fields.get('8')==='DIMENSION')labels.push(fields);
+    }
+    const width=labels.find(m=>m.get('1')?.startsWith('WIDTH '))!;
+    const length=labels.find(m=>m.get('1')?.startsWith('DEPTH '))!;
+    expect(width.get('1')).toBe(`WIDTH ${Math.round(frontage*1000)} MM`);
+    expect(length.get('1')).toBe(`DEPTH ${Math.round(depth*1000)} MM`);
+    for(const item of [width,length]){
+      expect(item.get('72')).toBe('1');expect(item.get('73')).toBe('0');
+      expect(item.get('10')).toBe(item.get('11'));expect(item.get('20')).toBe(item.get('21'));
+    }
+    expect(width.get('50')).toBe('0');expect(length.get('50')).toBe('90');
+    expect(Number(width.get('11'))).toBeCloseTo(frontage/2,3);
+    expect(Number(length.get('21'))).toBeCloseTo(depth/2,3);
+    const lines=dxfLines(source).filter(l=>l.layer==='DIMENSION');
+    const horizontal=lines.find(l=>l.y1===l.y2&&Math.abs(l.x2-l.x1-frontage)<.001)!;
+    const vertical=lines.find(l=>l.x1===l.x2&&Math.abs(l.y2-l.y1+depth)<.001)!;
+    expect(lines).toHaveLength(10);
+    expect(Number(width.get('21'))-horizontal.y1).toBeGreaterThanOrEqual(.12-.001);
+    expect(vertical.x1-Number(length.get('11'))).toBeGreaterThanOrEqual(.22-.001);
+    expect(Number(length.get('11'))).toBeLessThan(Math.min(...lines.flatMap(l=>[l.x1,l.x2]))-.10);
+    expect(horizontal.x1).toBe(0);expect(horizontal.x2).toBe(frontage);
+    expect(vertical.y1).toBe(depth);expect(vertical.y2).toBe(0);
+  }
+});

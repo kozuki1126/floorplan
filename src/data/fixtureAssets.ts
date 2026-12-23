@@ -33,6 +33,14 @@ export const ASSET_CATEGORY_ORDER: AssetCategory[] = ['pos', 'kitchen', 'refrige
 
 export const FIXTURE_ASSET_PRESETS: FixtureAssetPreset[] = [
   {
+    id: 'maruzen-bds156', category: 'kitchen',
+    label: 'BDS-156 ステンレス食器棚（四引戸・閉状態）',
+    manufacturer: 'マルゼン', model: 'BDS-156', kind: 'custom',
+    widthMm: 1500, depthMm: 600, heightMm: 1800, color: '#aeb7ba',
+    sourceUrl: 'https://www.maruzen-kitchen.co.jp/pdf/syouninzu/BDS-.pdf#page=1',
+    sourceNote: 'メーカー承認図01467の公称1500×600×1800mm・脚高150mm・上下開口750mm。四引戸閉状態の独自外観。開閉・耐荷重・転倒防止・衛生・施工未認証。',
+  },
+  {
     id: 'maruzen-cr44', category: 'kitchen',
     label: 'CR-44 炊飯カート（天板高100・全高150・載置先対象外）',
     manufacturer: 'マルゼン', model: 'CR-44', kind: 'custom',
@@ -968,6 +976,7 @@ export interface AssetRenderProfile {
 }
 
 const ASSET_RENDER_PROFILES: Record<string, AssetRenderProfile> = {
+  'maruzen-bds156': { shapeKey: 'dish-cupboard-closed', placementMode: 'floor' },
   'maruzen-cr44': { shapeKey: 'rice-cart-low', placementMode: 'floor' },
   'maruzen-mef5tae': { shapeKey: 'fryer-counter', placementMode: 'surface' },
   'yamato-uds211w10-min168': { shapeKey: 'digital-scale-counter', placementMode: 'surface' },

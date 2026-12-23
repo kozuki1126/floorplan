@@ -479,6 +479,19 @@ export function planSurfaceFixtureInPlaceRotation(source:Fixture,fixtures:Fixtur
   return candidate;
 }
 
+/** Resolve protected rotation from gesture-start data only; an interim preview must
+ * never become authority for the support ID, position, or sibling relationships. */
+export function planSupportedFixtureRotationGesture(baseFixtures:Fixture[],fixtureId:string,levelId:string,rotation:number):{
+  status:'not-applicable'|'rejected'|'unchanged'|'accepted';fixtures:Fixture[];
+} {
+  const source=baseFixtures.find(item=>item.id===fixtureId&&item.levelId===levelId);
+  if(!source||!isSurfacePlaceable(source)||!source.supportFixtureId)return {status:'not-applicable',fixtures:baseFixtures};
+  if(rotation===source.rotation)return {status:'unchanged',fixtures:baseFixtures};
+  const candidate=planSurfaceFixtureInPlaceRotation(source,baseFixtures,rotation);
+  if(!candidate)return {status:'rejected',fixtures:baseFixtures};
+  return {status:'accepted',fixtures:baseFixtures.map(item=>item.id===source.id?candidate:item)};
+}
+
 /** 保存・import境界で不正な支持参照を安全に解除する。座標は勝手に変更しない。 */
 export function normalizeFixtureSupportGraph(fixtures: Fixture[]): Fixture[] {
   let next = fixtures;

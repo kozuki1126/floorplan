@@ -1216,9 +1216,13 @@ export function Editor2D({
       ? `建物外形編集 / X ${cursor.x.toFixed(2)}m / Y ${cursor.y.toFixed(2)}m`
       : '建物外形編集 / 頂点ドラッグ・辺中央＋・Alt+頂点削除';
     if (footprintDraft) return `${footprintDraft.mode === 'outer' ? '外周' : '穴'} · ${footprintDraft.points.length}点`;
-    if (rotationFixtureId) return '回転モード: 連続プレビュー / 30°確定';
+    if (rotationFixtureId) {
+      const rotating=fixtures.find(item=>item.id===rotationFixtureId);
+      return rotating?.supportFixtureId&&fixturePlacementMode(rotating)==='surface'
+        ? '台上回転: 支持面・重なり確認 / 30°確定' : '回転モード: 連続プレビュー / 30°確定';
+    }
     return cursor ? `移動モード / X ${cursor.x.toFixed(2)}m / Y ${cursor.y.toFixed(2)}m` : '移動モード';
-  }, [footprintDraft, interactionMode, readOnly, rotationFixtureId, shellEditMode]);
+  }, [fixtures, footprintDraft, interactionMode, readOnly, rotationFixtureId, shellEditMode]);
 
   const writeCursorStatus = useCallback((cursor: { x: number; y: number } | null) => {
     cursorReadoutRef.current?.setCursor(cursor);
@@ -2293,6 +2297,15 @@ export function Editor2D({
         onWheel={handleWheel}
         onPointerDown={handleBackgroundPointerDown}
         onPointerMove={handlePointerMove}
+        onDoubleClick={(event)=>{
+          // Pointer capture can retarget a native double click to the SVG after the two
+          // pointer-up events; recover only the actual fixture under that exact point.
+          // Rect handlers already stop propagation, so this is a fallback, not a second toggle.
+          if(readOnly)return;
+          const element=document.elementFromPoint(event.clientX,event.clientY)?.closest('[data-editor-entity="fixture"]');
+          const fixture=fixtures.find(item=>element?.id===editorEntityDomId('fixture',item.id));
+          if(fixture&&!fixture.locked)handleFixtureDoubleClick(event,fixture);
+        }}
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerCancel}
         onPointerLeave={() => {
@@ -4053,6 +4066,15 @@ function FixturePlanSymbol({ fixture, scale }: { fixture: Fixture; scale: number
     </g>;
   }
 
+  if (symbol === 'dish-cupboard-closed') {
+    return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
+      <rect x={x+width*.034} y={y+depth*.035} width={width*.932} height={depth*.93} rx={markerRadius*.3}/>
+      <line x1={x+width*.04} y1={y+depth*.11} x2={x+width*.96} y2={y+depth*.11}/>
+      <line x1={cx} y1={y+depth*.035} x2={cx} y2={y+depth*.11}/>
+      <line x1={x+width*.17} y1={y+depth*.075} x2={x+width*.42} y2={y+depth*.075}/>
+      <line x1={x+width*.58} y1={y+depth*.075} x2={x+width*.83} y2={y+depth*.075}/>
+    </g>;
+  }
   if (symbol === 'rice-cart-low') {
     return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
       <rect x={x+width*.035} y={y+depth*.035} width={width*.93} height={depth*.93} rx={markerRadius*.3}/>

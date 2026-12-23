@@ -36,7 +36,7 @@ import {
 import { validateAndStoreAssetFile } from './lib/assetValidation';
 import { builtinAssetForPreset, builtinManifestForPreset, isBuiltinAssetStorageKey } from './lib/builtinAssets';
 import { authenticateVerifiedNativeAsset, hasVerifiedNativeAssetByteLength, type VerifiedNativeAsset } from './lib/verifiedImportRegistry';
-import { fixtureHeight, fixturePlacementMode, applyFixturePatch, detachChildren, hasGroundedGeometricSupport, hasValidWallFixtureHost, isSupportFixture, isSurfacePlaceable, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureWallGap, planFloorFixtureReferenceAlignment, type FloorFixtureReferenceDatum, planSurfaceFixtureEdgeAlignment, type SurfaceAlignMode, planSurfaceFixtureSideDuplicate, type SurfaceDuplicateSide, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, placeFixtureOnSupport } from './lib/fixturePlacement';
+import { fixtureHeight, fixturePlacementMode, applyFixturePatch, detachChildren, hasGroundedGeometricSupport, hasValidWallFixtureHost, isSupportFixture, isSurfacePlaceable, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureWallGap, planFloorFixtureReferenceAlignment, type FloorFixtureReferenceDatum, planSurfaceFixtureEdgeAlignment, type SurfaceAlignMode, planSurfaceFixtureSideDuplicate, type SurfaceDuplicateSide, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, planSupportedFixtureRotationGesture, placeFixtureOnSupport } from './lib/fixturePlacement';
 import { findFreeFixturePlacement, type FixturePlacementContext, type FixturePlacementResult } from './lib/fixtureAutoPlacement';
 import { normalizeLevelPatch, selectionLevelId, type LevelEntityCollections } from './lib/levels';
 import {
@@ -665,6 +665,7 @@ export default function App() {
   const workspaceRef = useRef<HTMLElement>(null);
   const splitCleanupRef = useRef<(() => void) | null>(null);
   const gestureBaseRef = useRef<HistoryState | null>(null);
+  const protectedSurfaceRotationRef = useRef<string|null>(null);
   const topologyExecutorRef = useRef<PlanTopology2DAsyncExecutor | null>(null);
   const topologyRequestRevisionRef = useRef(0);
   const assetImportInFlightRef = useRef(false);
@@ -771,6 +772,8 @@ export default function App() {
       // Session storage is only a convenience; the current in-memory mode remains authoritative.
     }
     if (interactionMode === 'viewing') {
+      if(protectedSurfaceRotationRef.current&&gestureBaseRef.current)dispatch({type:'transient',next:gestureBaseRef.current});
+      protectedSurfaceRotationRef.current=null;
       gestureBaseRef.current = null;
       topologyRequestRevisionRef.current += 1;
       topologyExecutorRef.current?.dispose();
@@ -1335,13 +1338,32 @@ export default function App() {
     topologyRequestRevisionRef.current += 1;
     topologyExecutorRef.current?.cancelActive('superseded by a new gesture');
     setTopologyPending(false);
+    protectedSurfaceRotationRef.current = null;
     gestureBaseRef.current = presentRef.current;
   }, [activeLevelIsLocked]);
 
   const endGesture = useCallback(async (finalUpdate?: GestureFinalUpdate) => {
     const base = gestureBaseRef.current;
     gestureBaseRef.current = null;
+    const protectedRotationId=protectedSurfaceRotationRef.current;
+    protectedSurfaceRotationRef.current=null;
     const requestRevision = ++topologyRequestRevisionRef.current;
+    // Pure rotation of a supported appliance must be evaluated against pointer-down state.
+    // A pointer cancellation must not commit the last preview, even if that preview fit.
+    if(base&&protectedRotationId&&!finalUpdate){
+      dispatch({type:'transient',next:base});return;
+    }
+    if(base&&finalUpdate&&Object.keys(finalUpdate.patch).length===1&&finalUpdate.patch.rotation!==undefined){
+      const result=planSupportedFixtureRotationGesture(base.fixtures,finalUpdate.fixtureId,resolvedActiveLevelId,finalUpdate.patch.rotation);
+      if(result.status!=='not-applicable'){
+        if(result.status==='accepted'){
+          dispatch({type:'commitFrom',base,next:{...base,fixtures:result.fixtures}});return;
+        }
+        dispatch({type:'transient',next:base});
+        if(result.status==='rejected')await showAlert({title:'指定角で台上回転できません',message:'天板外形、支持関係、同じ天板上の他機器の位置を確認してください。',impact:'ドラッグ前の中心・寸法・回転・支持面に戻しました。',recovery:'回転角度を変えるか、台上の空きを確保してください。',tone:'warning'});
+        return;
+      }
+    }
     let next = finalUpdate
       ? { ...presentRef.current, fixtures: applyFixturePatch(presentRef.current.fixtures, finalUpdate.fixtureId, finalUpdate.patch, resolvedActiveLevelId) }
       : presentRef.current;
@@ -1488,6 +1510,17 @@ export default function App() {
 
   const updateFixtureTransient = useCallback((id: string, patch: Partial<Fixture>) => {
     if (activeLevelIsLocked()) return;
+    const base=gestureBaseRef.current;
+    if(base&&Object.keys(patch).length===1&&patch.rotation!==undefined){
+      // Supported equipment previews only grid angles that retain the original authored host.
+      const snapped=((Math.round(patch.rotation/30)*30)%360+360)%360;
+      const result=planSupportedFixtureRotationGesture(base.fixtures,id,resolvedActiveLevelId,snapped);
+      if(result.status!=='not-applicable'){
+        protectedSurfaceRotationRef.current=id;
+        const next=result.status==='accepted'?{...base,fixtures:result.fixtures}:base;
+        dispatch({type:'transient',next});return;
+      }
+    }
     dispatch({
       type: 'transient',
       next: {

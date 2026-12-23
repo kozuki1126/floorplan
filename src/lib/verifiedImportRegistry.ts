@@ -19,6 +19,7 @@ export interface VerifiedNativeAsset extends VerifiedImportManifest {
 const refrigerator = { presetId: 'hoshizaki-hr75bt3', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 750, depth: 650, height: 1910 }), placementMode: 'floor' as const };
 const stove = { presetId: 'maruzen-m822e', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 600, depth: 320, height: 164 }), placementMode: 'surface' as const };
 const showcase = { presetId: 'hoshizaki-ssb48dt', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 485, depth: 450, height: 1410 }), placementMode: 'floor' as const };
+const dishCupboard = { presetId: 'maruzen-bds156', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 1500, depth: 600, height: 1800 }), placementMode: 'floor' as const };
 const riceCart = { presetId: 'maruzen-cr44', revision: '0.1.3', dimensionsMm: Object.freeze({ width: 450, depth: 450, height: 150 }), placementMode: 'floor' as const };
 const fryer = { presetId: 'maruzen-mef5tae', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 300, depth: 420, height: 200 }), placementMode: 'surface' as const };
 const digitalScale = { presetId: 'yamato-uds211w10-min168', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 248, depth: 270, height: 168 }), placementMode: 'surface' as const };
@@ -46,6 +47,10 @@ const teraoka104 = { presetId: 'teraoka-web3800p-g3-customer104', revision: '0.1
 const panasonicLX = { presetId: 'panasonic-cslx903d2', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 799, depth: 385, height: 295 }), placementMode: 'wall' as const };
 const common = { fidelity: Object.freeze({ dimensions: 'manufacturer-listing-verified' }), coordinateSystem: Object.freeze({ anchor: 'support-plane-centered' }) };
 const VERIFIED_NATIVE_ASSETS: readonly VerifiedNativeAsset[] = Object.freeze([
+  // BDS-156 fixed four closed doors and 150mm legs, no operation or support claim.
+  Object.freeze({ ...common, ...dishCupboard, lod: 'near' as const, byteLength: 100076, sha256: '6df0d5fb3c4bc67a19019746ca6a9a693c32f61da558054fd4691fcd391fe908' }),
+  Object.freeze({ ...common, ...dishCupboard, lod: 'mid' as const, byteLength: 69736, sha256: '4880d77971a3700b8d4e67136a3adb1c5e9d6d7af44724ffa49ffecf09edb2af' }),
+  Object.freeze({ ...common, ...dishCupboard, lod: 'far' as const, byteLength: 37660, sha256: '93c4549c8ae6f258c84a95af4eb4b05225569b8af672b8d7894b819c7f9d5f91' }),
   // CR-44 nominal full envelope including handle; deck H100 is NOT an admitted support.
   Object.freeze({ ...common, ...riceCart, lod: 'near' as const, byteLength: 60076, sha256: '070f9e8d39db90f7e852889a9b55656f2b19a7f318d6e170bde2c4a6e2d73a25' }),
   Object.freeze({ ...common, ...riceCart, lod: 'mid' as const, byteLength: 46600, sha256: '2269b0870fba33d716d9f5616bbafa9042a745921899bd477e8dee6d690bb103' }),

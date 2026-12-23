@@ -394,7 +394,8 @@ export type FixtureShapeKey =
   | 'water-dispenser-counter'
   | 'digital-scale-counter'
   | 'fryer-counter'
-  | 'rice-cart-low';
+  | 'rice-cart-low'
+  | 'dish-cupboard-closed';
 
 export type FixturePlacementMode = 'floor' | 'surface' | 'ceiling' | 'wall';
 
