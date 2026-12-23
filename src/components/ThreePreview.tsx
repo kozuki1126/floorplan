@@ -18,6 +18,7 @@ import { createGltfCompatibleMaterial, exportDrawableDataTexture } from '../lib/
 import { deduplicateEmbeddedGlbImages } from '../lib/glbImageDedup';
 import { snapFixturePosition, snapRectPosition } from '../lib/magnetSnap';
 import { getAssetBlob } from '../lib/assetStore';
+import { builtinAssetForPreset } from '../lib/builtinAssets';
 import { authenticateVerifiedNativeAsset, type VerifiedNativeAsset } from '../lib/verifiedImportRegistry';
 import { verifiedImportedFixtureScale } from '../lib/verifiedImportScale';
 import { levelElevation, levelHeight, levelWorldY } from '../lib/levels';
@@ -2703,7 +2704,7 @@ export type FixtureImportRequest = {
   asset?: AssetModel;
 };
 
-/** Fast LOD is a strict fixture draw budget: imported models are never loaded or cloned. */
+/** Ordinary fast LOD never loads arbitrary GLB imports. Bounded bundled native previews use a separate admission path. */
 export function fixtureImportRequestsForLod(
   renderLod: RenderLod,
   fixtures: Fixture[],
@@ -2720,6 +2721,35 @@ export function fixtureImportRequestsForLod(
   }).sort((first, second) => first.fixture.id.localeCompare(second.fixture.id)
     || first.type.id.localeCompare(second.type.id)
     || (first.asset?.id ?? '').localeCompare(second.asset?.id ?? ''));
+}
+
+export const FAST_BUILTIN_PREVIEW_BUDGET = Object.freeze({ models: 2, bytes: 384 * 1024, triangles: 5_000, draws: 40 });
+const FAST_BUILTIN_PREVIEW_SPECS = Object.freeze([
+  { presetId: 'hoshizaki-hr75bt3', lod: 'near' as const, triangles: 4_700, draws: 25 },
+  { presetId: 'maruzen-m822e', lod: 'far' as const, triangles: 244, draws: 15 },
+]);
+
+/** Only a canonical linked bundled asset can request an optional fast preview; document metadata
+ * is never authentication. Actual bytes must still pass the existing SHA-256 and native-scale gate. */
+export function fastBuiltinFixtureImportRequests(fixtures: Fixture[], fixtureTypes: FixtureTypeDefinition[], assets: AssetModel[], activeLevelId: string): FixtureImportRequest[] {
+  const candidates = fixtureImportRequestsForLod('detailed', fixtures.filter(fixture => fixture.levelId === activeLevelId), fixtureTypes, assets);
+  const result: FixtureImportRequest[] = [];
+  const selectedPresets = new Set<string>();
+  let bytes = 0, triangles = 0, draws = 0;
+  for (const request of candidates) {
+    const spec = FAST_BUILTIN_PREVIEW_SPECS.find(item => {
+      const linked = builtinAssetForPreset(item.presetId);
+      const selected = request.asset;
+      return !!linked && !!selected && selected.id === linked.id && selected.storageKey === linked.storageKey
+        && selected.byteLength === linked.byteLength && selected.mimeType === linked.mimeType;
+    });
+    if (!spec || selectedPresets.has(spec.presetId)) continue;
+    const asset = builtinAssetForPreset(spec.presetId, spec.lod);
+    if (!asset || result.length >= FAST_BUILTIN_PREVIEW_BUDGET.models || bytes + asset.byteLength > FAST_BUILTIN_PREVIEW_BUDGET.bytes
+      || triangles + spec.triangles > FAST_BUILTIN_PREVIEW_BUDGET.triangles || draws + spec.draws > FAST_BUILTIN_PREVIEW_BUDGET.draws) continue;
+    result.push({ ...request, asset }); selectedPresets.add(spec.presetId); bytes += asset.byteLength; triangles += spec.triangles; draws += spec.draws;
+  }
+  return result;
 }
 
 /** Scene rebuild key: intentionally excludes active-level and descriptive/lock metadata. */
@@ -2964,6 +2994,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
   const [releasedQualityStateKey, setReleasedQualityStateKey] = useState(qualityStateKey);
   const [enhancedQualityStateKey, setEnhancedQualityStateKey] = useState(() => initialProgressiveDetailed ? '' : qualityStateKey);
   const [coreSceneReadyKey, setCoreSceneReadyKey] = useState('');
+  const [fastBuiltinGeneration, setFastBuiltinGeneration] = useState(0);
   const [retainedFailureKey, setRetainedFailureKey] = useState('');
   const singlePassDetailedRequested = shouldBuildDetailedSceneInSinglePass(renderingPolicy);
   const progressiveCoreRequested = renderingPolicy.intent === 'viewing'
@@ -3626,6 +3657,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
           );
         }
         if (pending.stage === 'fast') {
+          if (pending.renderingPolicy.intent === 'viewing') setFastBuiltinGeneration(generation => generation + 1);
           publishDeferredFallbackNotice();
           scheduleDeferredDetailedUpgrade(pending.key);
         }
@@ -3937,6 +3969,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
         );
       }
       if (stage === 'fast') {
+        if (sceneRenderingPolicy.intent === 'viewing') setFastBuiltinGeneration(generation => generation + 1);
         publishDeferredFallbackNotice();
         scheduleDeferredDetailedUpgrade(qualityStateKey);
       }
@@ -4787,6 +4820,12 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
     invalidateRef.current();
   }, [activeProject]);
 
+  const fastBuiltinReady = allocatedSceneRenderingPolicy.intent === 'viewing'
+    && allocatedSceneRenderingPolicy.renderLod === 'fast' && allocatedSceneViewSettings.layers.fixtures
+    && !allocatedSceneRenderingPolicy.reasons.includes('low-memory-cap')
+    && !allocatedSceneRenderingPolicy.reasons.includes('fixture-density-fast-lod')
+    && committedQualityStateKey === qualityStateKey && releasedQualityStateKey === qualityStateKey;
+  const fastBuiltinRefresh = fastBuiltinReady ? `${activeLevelId}:${fastBuiltinGeneration}` : '';
   useEffect(() => {
     let cancelled = false;
     const loadedImportedRoots: THREE.Group[] = [];
@@ -4806,10 +4845,12 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
       invalidateRef.current();
     };
     refreshLevelPresentation();
-    const requestedImports = allocatedSceneViewSettings.layers.fixtures && allocatedSceneRenderingPolicy.features.importedModels
-      ? fixtureImportRequestsForLod(allocatedSceneRenderingPolicy.renderLod, fixtures, fixtureTypes, assets)
-      : [];
-    const importRequests = requestedImports
+    const requestedImports = fastBuiltinReady
+      ? fastBuiltinFixtureImportRequests(fixtures, fixtureTypes, assets, activeLevelId)
+      : allocatedSceneViewSettings.layers.fixtures && allocatedSceneRenderingPolicy.features.importedModels
+        ? fixtureImportRequestsForLod(allocatedSceneRenderingPolicy.renderLod, fixtures, fixtureTypes, assets)
+        : [];
+    const importRequests = fastBuiltinReady ? requestedImports : requestedImports
       .filter(({ asset }, ordinal) => shouldCreateRenderingResource(allocatedSceneRenderingPolicy, {
         kind: 'imported-model',
         ordinal,
@@ -4822,6 +4863,14 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
       canvas.dataset.importedModelBudgetSkippedCount = String(requestedImports.length - importRequests.length);
       canvas.dataset.importedModelByteBudget = String(allocatedSceneRenderingPolicy.budgets.maxSingleEnhancementBytes);
       canvas.dataset.importedModelTriangleCount = '0';
+      canvas.dataset.fastBuiltinRequestedCount = String(fastBuiltinReady ? importRequests.length : 0);
+      canvas.dataset.fastBuiltinReadyCount = '0';
+      canvas.dataset.fastBuiltinFailedCount = '0';
+      canvas.dataset.fastBuiltinTriangles = '0';
+      canvas.dataset.fastBuiltinDraws = '0';
+      canvas.dataset.fastBuiltinBytes = '0';
+      delete canvas.dataset.fastBuiltinVariant;
+      delete canvas.dataset.fastBuiltinProofRenderMs;
     }
     const skippedByBudget = requestedImports.length - importRequests.length;
     setImportBudgetFeedback(skippedByBudget > 0 ? {
@@ -4837,6 +4886,10 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
       if (!asset) throw new Error(`GLB asset is unavailable for fixture type: ${type.id}`);
       const source = await getCachedGltfScene(gltfCacheRef.current, asset);
       if (cancelled) return;
+      if (fastBuiltinReady) {
+        const verified = verifiedNativeScenes.get(source);
+        if (!verified || builtinAssetForPreset(verified.presetId, verified.lod)?.storageKey !== asset.storageKey) throw new Error('Fast built-in authentication mismatch');
+      }
       const latestFixture = fixturesRef.current.find((item) => item.id === fixture.id) ?? fixture;
       const currentProject = projectRef.current;
       const importedRoot = createImportedFixtureRoot(
@@ -4852,6 +4905,43 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
       );
       if (cancelled || modelRootRef.current !== root) {
         disposeObject(importedRoot);
+        return;
+      }
+      if (fastBuiltinReady) {
+        const renderer = rendererRef.current, camera = cameraRef.current, scene = sceneRef.current;
+        try {
+          if (!renderer || !camera || !scene || pendingQualityFrameRef.current || qualityStateKeyRef.current !== qualityStateKey) throw new Error('Fast core not committed');
+          prepareFastBuiltinPreview(importedRoot);
+          // Compile the isolated unlit preview against the already committed scene before changing
+          // any visible proxy. The high-quality pipeline and its milestones are not modified.
+          await renderer.compileAsync(importedRoot, camera, scene);
+          if (cancelled || modelRootRef.current !== root || pendingQualityFrameRef.current || qualityStateKeyRef.current !== qualityStateKey) {
+            disposeObject(importedRoot); return;
+          }
+          attachImportedFixtureRootDeterministically(root, importedRoot);
+          applySectionBox(importedRoot, sectionBoxRef.current, currentProject);
+          if (!setProceduralFixtureProxyVisibility(root, fixture.id, false)) throw new Error('Measured proxy unavailable');
+          refreshLevelPresentation();
+          // One successful exact live frame is required. A throw restores the proxy before paint.
+          const renderStartedAt = performance.now();
+          renderer.render(scene, camera);
+          renderer.domElement.dataset.fastBuiltinProofRenderMs = (performance.now() - renderStartedAt).toFixed(1);
+          loadedImportedRoots.push(importedRoot);
+          renderer.domElement.dataset.fastBuiltinVariant = 'authenticated-native-unlit';
+          renderer.domElement.dataset.fastBuiltinReadyCount = String(loadedImportedRoots.length);
+          renderer.domElement.dataset.fastBuiltinTriangles = String(loadedImportedRoots.reduce((n, item) => n + Number(item.userData.importedAssetRenderedTriangleCount), 0));
+          renderer.domElement.dataset.fastBuiltinDraws = String(loadedImportedRoots.reduce((n, item) => n + Number(item.userData.fastBuiltinDraws), 0));
+          renderer.domElement.dataset.fastBuiltinBytes = String(loadedImportedRoots.reduce((n, item) => n + Number(item.userData.fastBuiltinBytes), 0));
+        } catch (error) {
+          if (importedRoot.parent === root) {
+            unregisterLevelPresentationRoot(levelPresentationRef.current, importedRoot);
+            root.remove(importedRoot);
+            setProceduralFixtureProxyVisibility(root, fixture.id, true);
+            updateRetainedFixtureTransforms(root, fixturesRef.current, projectRef.current, levels, ceilingsRef.current);
+            refreshLevelPresentation();
+          }
+          disposeObject(importedRoot); throw error;
+        }
         return;
       }
       attachImportedFixtureRootDeterministically(root, importedRoot);
@@ -4879,9 +4969,10 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
     })).then((results) => {
       if (cancelled) return;
       const failed = results.filter((result) => result.status === 'rejected').length;
+      if (fastBuiltinReady) { if (canvas) canvas.dataset.fastBuiltinFailedCount = String(failed); return; }
       if (failed > 0) throw new Error(`${failed} GLB fixture asset(s) could not be decoded.`);
     });
-    const cancelReadiness = sceneReadiness.track(work, { onCancel: () => { cancelled = true; } });
+    const cancelReadiness = fastBuiltinReady ? () => undefined : sceneReadiness.track(work, { onCancel: () => { cancelled = true; } });
     return () => {
       cancelled = true;
       cancelReadiness();
@@ -4890,9 +4981,12 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
         if (importedRoot.parent === root) root.remove(importedRoot);
         disposeObject(importedRoot);
       });
-      if (modelRootRef.current === root) resetProceduralFixtureProxyVisibility(root);
+      if (modelRootRef.current === root) {
+        resetProceduralFixtureProxyVisibility(root);
+        if (fastBuiltinReady) updateRetainedFixtureTransforms(root, fixturesRef.current, projectRef.current, levels, ceilingsRef.current);
+      }
     };
-  }, [assets, fixtureTypes, fixtureGeometrySignature, allocatedSceneViewSettings.layers.fixtures, levels, ceilings, sceneReadiness, allocatedSceneRenderingPolicy]);
+  }, [assets, fixtureTypes, fixtureGeometrySignature, allocatedSceneViewSettings.layers.fixtures, levels, ceilings, sceneReadiness, allocatedSceneRenderingPolicy, fastBuiltinReady, fastBuiltinRefresh]);
 
   useEffect(() => {
     const root = modelRootRef.current;
@@ -15990,6 +16084,39 @@ export function createImportedFixtureRoot(
     importedRoot.add(frontAlignment);
   } else importedRoot.add(object);
   return importedRoot;
+}
+
+/** A fast preview owns only its replacement unlit materials. Shared parsed source geometry and
+ * materials remain immutable so the detail/GLB paths retain their exact original appearance. */
+export function prepareFastBuiltinPreview(root: THREE.Group): void {
+  const spec = FAST_BUILTIN_PREVIEW_SPECS.find(item => root.userData.importedAssetVerifiedPresetId === item.presetId && root.userData.importedAssetVerifiedLod === item.lod);
+  const asset = spec && builtinAssetForPreset(spec.presetId, spec.lod);
+  if (!spec || !asset || root.userData.importedAssetScalePolicy !== 'manufacturer-envelope-native' || root.userData.importedAssetRenderedTriangleCount > spec.triangles) throw new Error('Fast built-in triangle or identity budget');
+  const meshes: THREE.Mesh[] = [];
+  let draws = 0;
+  const sources = new Set<THREE.Material>();
+  root.traverse(object => {
+    if (!(object instanceof THREE.Mesh)) return;
+    if (object instanceof THREE.SkinnedMesh || object instanceof THREE.InstancedMesh) throw new Error('Fast built-in requires static mesh');
+    const materials = Array.isArray(object.material) ? object.material : [object.material];
+    if (Array.isArray(object.material)) throw new Error('Fast built-in requires single-material primitives');
+    for (const material of materials) {
+      if (!(material instanceof THREE.MeshStandardMaterial) || material.transparent || material.opacity !== 1
+        || Object.values(material).some(value => value instanceof THREE.Texture)) throw new Error('Fast built-in requires opaque texture-free materials');
+      sources.add(material);
+    }
+    meshes.push(object); draws++;
+  });
+  if (draws === 0 || draws > spec.draws || sources.size > 4) throw new Error('Fast built-in draw or material budget');
+  const unlit = new Map<THREE.Material, THREE.MeshBasicMaterial>();
+  for (const mesh of meshes) {
+    const source = mesh.material as THREE.MeshStandardMaterial;
+    let material = unlit.get(source);
+    if (!material) { material = new THREE.MeshBasicMaterial({ color: source.color.clone(), side: source.side, toneMapped: false }); unlit.set(source, material); }
+    mesh.material = material; mesh.castShadow = false; mesh.receiveShadow = false;
+  }
+  root.userData.fastBuiltinDraws = draws;
+  root.userData.fastBuiltinBytes = asset.byteLength;
 }
 
 export type ImportedAssetRenderAudit = Readonly<{

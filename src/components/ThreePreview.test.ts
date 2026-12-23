@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { readFile } from 'node:fs/promises';
 import JSZip from 'jszip';
 import { authenticateVerifiedNativeAsset } from '../lib/verifiedImportRegistry';
+import { builtinAssetForPreset } from '../lib/builtinAssets';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import * as THREE from 'three';
@@ -91,6 +92,8 @@ import {
   exportGlbFromStaging,
   fastFixtureDisplayColor,
   fixtureImportRequestsForLod,
+  fastBuiltinFixtureImportRequests,
+  prepareFastBuiltinPreview,
   fixtureUsesDistributedContactShadows,
   fitCameraForBounds,
   hasRetainableStoreModel,
@@ -7010,6 +7013,21 @@ describe('first live GPU-program telemetry', () => {
   });
 });
 
+describe('bounded built-in native viewing previews', () => {
+  it('admits only canonical linked bundles on the active floor and selects one HR near plus one stove far', () => {
+    const hr = builtinAssetForPreset('hoshizaki-hr75bt3')!;
+    const stove = builtinAssetForPreset('maruzen-m822e')!;
+    const custom: AssetModel = { ...hr, id:'custom', storageKey:'custom' };
+    const types: FixtureTypeDefinition[] = [hr, stove, custom].map((asset, index) => ({id:'t'+index,name:'fixture',width:1,depth:1,height:1,assetModelId:asset.id,frontClearance:0,sideClearance:0,utilities:[]}));
+    const all = [0,1,0,2,1].map((type,index) => ({ ...createFixture('custom', 1+index, 1, index===4?'inactive':'active'),id:'f'+index,fixtureTypeId:'t'+type }));
+    const requests = fastBuiltinFixtureImportRequests(all,types,[hr,stove,custom],'active');
+    expect(requests.map(request=>[request.fixture.id, request.asset?.storageKey])).toEqual([['f0',hr.storageKey],['f1',builtinAssetForPreset('maruzen-m822e','far')?.storageKey]]);
+    expect(requests.reduce((n,request)=>n+(request.asset?.byteLength??0),0)).toBe(296628);
+    expect(fixtureImportRequestsForLod('fast',all,types,[hr,stove,custom])).toEqual([]);
+    expect(fastBuiltinFixtureImportRequests(all,types,[{...hr,byteLength:hr.byteLength+1},stove,custom],'active').map(request=>request.fixture.id)).toEqual(['f1']);
+  });
+});
+
 describe('published native-scale original model assets', () => {
   async function originalGlb(archive: string, member: string): Promise<ArrayBuffer> {
     const zip = await JSZip.loadAsync(await readFile(new URL('../../assets/pilots/' + archive, import.meta.url)));
@@ -7047,6 +7065,17 @@ describe('published native-scale original model assets', () => {
     expect(wrapper.rotation.y).toBeCloseTo(Math.PI);
     const front=new THREE.Vector3(0,0,1).applyQuaternion(wrapper.quaternion);
     expect(front.z).toBeCloseTo(-1);
+    if(presetId==='hoshizaki-hr75bt3'||member.endsWith('-far.glb')){
+      const originalMaterials = new Set<THREE.Material>();
+      source.traverse(obj=>{if(obj instanceof THREE.Mesh&&!Array.isArray(obj.material)) originalMaterials.add(obj.material);});
+      prepareFastBuiltinPreview(imported);
+      expect(imported.userData.fastBuiltinDraws).toBe(presetId==='hoshizaki-hr75bt3'?25:15);
+      expect(imported.userData.fastBuiltinBytes).toBe(buffer.byteLength);
+      imported.traverse(obj=>{if(obj instanceof THREE.Mesh){expect(obj.material).toBeInstanceOf(THREE.MeshBasicMaterial);expect(obj.castShadow).toBe(false);expect(obj.receiveShadow).toBe(false);expect(originalMaterials.has(obj.material as THREE.Material)).toBe(false);}});
+      expect([...originalMaterials].every(material=>material instanceof THREE.MeshStandardMaterial)).toBe(true);
+      expect(imported.userData.importedAssetUniformScaleMicrounits).toBe(1000000);
+    }
+
     const modified=buffer.slice(0); const bytes = new Uint8Array(modified); bytes[bytes.length-1] ^= 1;
     expect(await authenticateVerifiedNativeAsset(modified)).toBeNull();
     // Spoofed extras and an identical filename are not credentials.

@@ -1,0 +1,163 @@
+{
+  "distSha256": "2dfc932e200855532ff4d7d206ddde0dfbae1d20665b04f0b6852c37928e1f78",
+  "environment": "VM Chromium SwiftShader; actual offline-file or local web UI and GLB export",
+  "urlType": "file",
+  "finalDocAssets": [
+    {
+      "byteLength": 293728,
+      "id": "builtin-hoshizaki-ssb48dt-0.1.0-near-b037ca420223",
+      "mimeType": "model/gltf-binary",
+      "name": "SSB-48DT（組込・実寸独自モデル）",
+      "storageKey": "builtin:hoshizaki-ssb48dt-0.1.0-near-b037ca420223",
+      "updatedAt": "2026-12-23T00:00:00.000Z"
+    }
+  ],
+  "fixture": [
+    {
+      "assetPresetId": "hoshizaki-ssb48dt",
+      "color": "#73a8c4",
+      "depth": 0.45,
+      "fixtureTypeId": "type_fix_mxznqw8r_31ufo",
+      "height": 1.41,
+      "id": "fix_mxznqw8r_31ufo",
+      "kind": "fridge",
+      "levelId": "level_ground",
+      "locked": false,
+      "manufacturer": "ホシザキ",
+      "model": "SSB-48DT",
+      "name": "小形冷蔵ショーケース",
+      "placementMode": "floor",
+      "rotation": 0,
+      "shapeKey": "showcase-glass",
+      "sourceUrl": "https://www.hoshizaki.co.jp/p/ssb/lineup.html",
+      "width": 0.485,
+      "x": 5.75,
+      "y": 9.05
+    }
+  ],
+  "fixtureType": [
+    {
+      "assetModelId": "builtin-hoshizaki-ssb48dt-0.1.0-near-b037ca420223",
+      "depth": 0.45,
+      "frontClearance": 0.9,
+      "height": 1.41,
+      "id": "type_fix_mxznqw8r_31ufo",
+      "manufacturer": "ホシザキ",
+      "model": "SSB-48DT",
+      "name": "小形冷蔵ショーケース",
+      "sideClearance": 0.1,
+      "utilities": [],
+      "width": 0.485
+    }
+  ],
+  "directAttachPass": true,
+  "nativeNodes": [
+    {
+      "name": "Imported_SSB-48DT_組込_実寸独自モデル__fix_mxznqw8r_31ufo",
+      "extras": {
+        "selectableType": "fixture",
+        "selectableId": "fix_mxznqw8r_31ufo",
+        "importedAssetId": "builtin-hoshizaki-ssb48dt-0.1.0-near-b037ca420223",
+        "levelId": "level_ground",
+        "levelElevation": 0,
+        "importedAssetTransformAuditVersion": "imported-fixture-transform-v1",
+        "importedAssetSourceUnit": "m",
+        "importedAssetTargetUnit": "mm",
+        "importedAssetRenderableMeshCount": 79,
+        "importedAssetSourceVertexCount": 6866,
+        "importedAssetRenderedTriangleCount": 4096,
+        "importedAssetSourceBoundsMm": {
+          "minX": -243,
+          "minY": 0,
+          "minZ": -225,
+          "maxX": 243,
+          "maxY": 1410,
+          "maxZ": 225
+        },
+        "importedAssetSourceSizeMm": {
+          "width": 485,
+          "height": 1410,
+          "depth": 450
+        },
+        "importedAssetFittedSizeMm": {
+          "width": 485,
+          "height": 1410,
+          "depth": 450
+        },
+        "importedAssetTargetEnvelopeMm": {
+          "width": 485,
+          "height": 1410,
+          "depth": 450
+        },
+        "importedAssetUniformScaleMicrounits": 1000000,
+        "importedAssetScalePolicy": "manufacturer-envelope-native",
+        "importedAssetVerifiedPresetId": "hoshizaki-ssb48dt",
+        "importedAssetVerifiedSha256": "b037ca42022340a29cb941a582c0b482fdbf49d8fd679fed89d4f1214079fb9d",
+        "importedAssetVerifiedLod": "near",
+        "importedAssetFrontCorrectionMilliDegrees": 180000,
+        "importedAssetInstallationStatus": "unverified",
+        "importedAssetAppearanceStatus": "illustrative-unverified",
+        "importedAssetPlacementBaseElevationMm": 0,
+        "importedAssetWorldBaseElevationMm": 0,
+        "importedAssetRotationMilliDegrees": 0
+      }
+    }
+  ],
+  "blendMaterials": [
+    null,
+    null,
+    "FacadeMaterial_facade-pbr-v1_porcelain_glass_neutral",
+    "FacadeSignGlow_facade-signage-0x41b4p02avqnm",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "FacadeMaterial_facade-pbr-v1_porcelain_glass_neutral",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "Illustrative clear tinted glass"
+  ],
+  "nativePass": true,
+  "exportBytes": 21472916,
+  "recordedFrames": 17,
+  "errors": []
+}

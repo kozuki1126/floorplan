@@ -34,18 +34,22 @@ with sync_playwright() as p:
    try:session.send('Page.screencastFrameAck',{'sessionId':e['sessionId']})
    except:pass
   session.on('Page.screencastFrame',frame);session.send('Page.startScreencast',{'format':'jpeg','quality':80,'maxWidth':1280,'maxHeight':720,'everyNthFrame':1})
-  page.wait_for_timeout(1000);page.screenshot(path=str(out/'editing.png'),timeout=15000);r['captures'].append({'name':'editing',**state()})
+  page.wait_for_timeout(1000);page.get_by_role('button',name='正面表示',exact=True).click(timeout=15000);page.wait_for_timeout(1000);r['captures'].append({'name':'editing',**state()})
+  def cap(n):
+   data=session.send('Page.captureScreenshot',{'format':'png','captureBeyondViewport':False,'fromSurface':True});(out/(n+'.png')).write_bytes(base64.b64decode(data['data']))
+  cap('editing')
   page.locator('button[data-group-value="viewing"]').click(timeout=15000)
   for _ in range(20):
    page.wait_for_timeout(1000);now=state();r['polls'].append(now)
    data=now['canvasData'];(out/'receipt.json').write_text(json.dumps(r,ensure_ascii=False,indent=2))
    if now['panel']=='retained':break
    if data.get('renderedQualityKey','').startswith('viewing:') and now['panel']=='ready' and not now['feedback']:
-    page.wait_for_timeout(1800);break
-  page.screenshot(path=str(out/'viewing.png'),timeout=15000);r['captures'].append({'name':'viewing',**state()})
-  canvas.screenshot(path=str(out/'viewing-canvas.png'),timeout=15000)
+    page.wait_for_timeout(3500);break
+  cap('viewing');r['captures'].append({'name':'viewing',**state()})
+  page.get_by_role('button',name='上面表示',exact=True).click(timeout=10000);page.wait_for_timeout(1200);cap('viewing-top');r['captures'].append({'name':'viewing-top',**state()})
+  page.get_by_role('button',name='正面表示',exact=True).click(timeout=10000);page.wait_for_timeout(1200)
   page.locator('button[data-group-value="editing"]').click(timeout=10000)
-  page.wait_for_timeout(1800);page.screenshot(path=str(out/'back-editing.png'),timeout=15000);r['captures'].append({'name':'back-editing',**state()})
+  page.wait_for_timeout(1800);cap('back-editing');r['captures'].append({'name':'back-editing',**state()})
   session.send('Page.stopScreencast')
  except Exception as e:
   r['errors'].append(str(e));print(str(e),flush=True)
