@@ -496,6 +496,15 @@ describe('plan SVG export', () => {
       });
       expect(svg.match(/data-role="vertical-outer-dimension"/g)).toHaveLength(2);
       expect(svg).toContain('data-role="stair-direction-arrow"');
+      expect(svg).not.toContain('<text data-role="stair-direction-label"');
+      const direction = svg.match(/<tspan data-role="stair-direction-label" data-direction-placement="external-callout" data-travel="(up|down|both)">([^<]+)<\/tspan>/g);
+      expect(direction).toHaveLength(1);
+      expect(direction?.[0]).toMatch(/ST01 (UP|DN|UP\/DN)/);
+      const expectedTravel = svg === upperSvg ? 'down' : 'up';
+      expect(direction?.[0]).toContain(`data-travel="${expectedTravel}"`);
+      expect(direction?.[0]).toContain(expectedTravel === 'down' ? 'ST01 DN' : 'ST01 UP');
+      expect(svg.match(/data-role="stair-direction-label"/g)).toHaveLength(1);
+      expect(svg).toContain('data-role="stair-direction-arrowhead"');
       expect(svg).toContain('data-role="elevator-door-clear-opening"');
     }
     expect(groundSvg).toContain('data-role="stair-guard"');
@@ -622,6 +631,8 @@ describe('plan SVG export', () => {
     expect(middleSvg).toContain('data-role="stair-direction-arrowhead" data-travel="up"');
     expect(middleSvg).toContain('data-role="stair-direction-arrowhead" data-travel="down"');
     expect(middleSvg).toContain('ST01 UP/DN · 1F / 3F');
+    expect(middleSvg).not.toContain('<text data-role="stair-direction-label"');
+    expect(middleSvg).toContain('<tspan data-role="stair-direction-label" data-direction-placement="external-callout" data-travel="both">ST01 UP/DN · 1F / 3F</tspan>');
     expect(middleSvg).toContain(`data-geometry-id="${elevatorGeometry?.kind === 'elevator' && elevatorGeometry.stopKind === 'served' ? elevatorGeometry.lobby.id : ''}"`);
     expect(middleSvg).toContain('data-role="elevator-front-clearance"');
     expect(middleSvg).toContain('EV02 UP/DN · 1F / 3F');
@@ -646,6 +657,8 @@ describe('plan SVG export', () => {
     const reverseSvg = buildPlanSvg(floorplan({ levels, verticalConnections: [reverse], zones: [], fixtures: [] }), { levelId: 'level-middle' });
     expect(reverseSvg).toContain('data-vertical-kind="stair" data-travel="down"');
     expect(reverseSvg).toContain('ST01 DN · 1F');
+    expect(reverseSvg).not.toContain('<text data-role="stair-direction-label"');
+    expect(reverseSvg).toContain('<tspan data-role="stair-direction-label" data-direction-placement="external-callout" data-travel="down">ST01 DN · 1F</tspan>');
     expect(reverseSvg).toContain('data-role="stair-direction-arrowhead" data-travel="down"');
     expect(reverseSvg).not.toContain('data-role="stair-direction-arrowhead" data-travel="up"');
   });

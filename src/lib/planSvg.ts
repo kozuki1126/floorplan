@@ -1455,6 +1455,10 @@ export function buildPlanSvg(document: FloorplanDocument, options: PlanSvgOption
       const destinationLabel = verticalPlanDestinationLabel(geometry);
       const passThrough = geometry.kind === 'elevator' && geometry.stopKind === 'pass-through';
       const annotationTitle = passThrough ? `${mark} SHAFT · 通過階` : `${mark} ${geometry.travelLabel}${destinationLabel ? ` · ${destinationLabel}` : ''}`;
+      // Preserve graphic direction and move the one readable text label to the external card.
+      const annotationTitleMarkup = geometry.kind === 'stair'
+        ? `<tspan data-role="stair-direction-label" data-direction-placement="external-callout" data-travel="${travel}">${esc(annotationTitle)}</tspan>`
+        : esc(annotationTitle);
       // Expand compact external text only within the existing card. Geometry and schedule remain authoritative.
       const annotationFontSize = (text: string, min: number, max: number) =>
         Math.max(min, Math.min(max, (annotationWidth - 14) / Math.max(1, estimateScheduleTextWidth(text, 1))));
@@ -1464,7 +1468,7 @@ export function buildPlanSvg(document: FloorplanDocument, options: PlanSvgOption
         `<path data-role="vertical-annotation-leader-knockout" d="M ${centerX} ${annotationAnchorY} L ${centerX} ${annotationElbowY} L ${annotationCenterX} ${annotationEdgeY}" fill="none" stroke="#fffef9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`,
         `<path data-role="vertical-annotation-leader" data-vertical-annotation-for="${esc(connection.id)}" data-annotation-rank="${annotationRank}" d="M ${centerX} ${annotationAnchorY} L ${centerX} ${annotationElbowY} L ${annotationCenterX} ${annotationEdgeY}" fill="none" stroke="${connection.kind === 'stair' ? '#725b36' : '#315b53'}" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>`,
         `<rect data-role="vertical-annotation-background" data-vertical-annotation-for="${esc(connection.id)}" x="${annotationCenterX - annotationWidth / 2}" y="${annotationTop}" width="${annotationWidth}" height="${annotationHeight}" rx="4" fill="#fffef9" fill-opacity="0.97" stroke="${connection.kind === 'stair' ? '#725b36' : '#315b53'}" stroke-width="1"/>`,
-        `<text data-role="vertical-annotation-title" x="${annotationCenterX}" y="${annotationTop + 14}" text-anchor="middle" font-size="${annotationTitleSize}" font-weight="bold" fill="${connection.kind === 'stair' ? '#574327' : '#315b53'}" stroke="none">${esc(annotationTitle)}</text>`,
+        `<text data-role="vertical-annotation-title" x="${annotationCenterX}" y="${annotationTop + 14}" text-anchor="middle" font-size="${annotationTitleSize}" font-weight="bold" fill="${connection.kind === 'stair' ? '#574327' : '#315b53'}" stroke="none">${annotationTitleMarkup}</text>`,
         `<text data-role="vertical-annotation-detail" x="${annotationCenterX}" y="${annotationTop + 28}" text-anchor="middle" font-size="${annotationDetailSize}" fill="#4c5c55" stroke="none"><tspan data-role="vertical-outer-dimension" data-dimension-placement="external-callout">${compactOuterDimension}</tspan></text>`,
       ];
       if (geometry.kind === 'elevator') {
@@ -1503,9 +1507,6 @@ export function buildPlanSvg(document: FloorplanDocument, options: PlanSvgOption
         const px = (millimetres: number) => originX + millimetres / 1_000 * scale;
         const py = (millimetres: number) => originY + millimetres / 1_000 * scale;
         const arrowPoints = geometry.direction.path.map((arrowPoint) => ({ x: px(arrowPoint.xMm), y: py(arrowPoint.yMm) }));
-        const directionLabelPoint = geometry.intermediateLanding?.center
-          ?? geometry.direction.path[Math.floor((geometry.direction.path.length - 1) / 2)]
-          ?? geometry.point;
         parts.push(
           `<g data-vertical-connection-id="${esc(connection.id)}" data-vertical-kind="stair" data-travel="${travel}" data-mark="${mark}" data-vertical-design-id="${esc(geometry.designId ?? '')}" data-served-level-id="${esc(geometry.levelId)}" data-segment-id="${esc(geometry.segmentId)}" data-layout="${geometry.flights.length === 1 ? 'straight' : 'u-return'}" data-rotation-mdeg="${geometry.envelope.rotationMilliDegrees}">`,
           `<title>${esc(connection.name)} · ${geometry.travelLabel} · ${esc(outerSpecification)} · ${esc(constructionSpecification)}</title>`,
@@ -1524,7 +1525,6 @@ export function buildPlanSvg(document: FloorplanDocument, options: PlanSvgOption
           }),
           `<polyline data-role="stair-direction-arrow" data-travel="${travel}" data-fold="${geometry.flights.length === 1 ? 'straight' : 'u-return'}" points="${arrowPoints.map((arrowPoint) => `${arrowPoint.x},${arrowPoint.y}`).join(' ')}" fill="none" stroke="#5f4929" stroke-width="2" stroke-linejoin="round"/>`,
           ...geometry.direction.arrowheads.map((head) => `<polygon data-role="stair-direction-arrowhead" data-travel="${head.travel}" points="${head.polygon.map((headPoint) => `${px(headPoint.xMm)},${py(headPoint.yMm)}`).join(' ')}" fill="#5f4929" stroke="none"/>`),
-          `<text data-role="stair-direction-label" x="${px(directionLabelPoint.xMm)}" y="${py(directionLabelPoint.yMm) + 4}" text-anchor="middle" font-size="11" font-weight="bold" fill="#574327" stroke="none">${mark} ${geometry.travelLabel}</text>`,
           ...annotationMarkup,
           `</g>`,
         );

@@ -15,6 +15,8 @@ export interface VerifiedNativeAsset extends VerifiedImportManifest {
 const refrigerator = { presetId: 'hoshizaki-hr75bt3', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 750, depth: 650, height: 1910 }), placementMode: 'floor' as const };
 const stove = { presetId: 'maruzen-m822e', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 600, depth: 320, height: 164 }), placementMode: 'surface' as const };
 const showcase = { presetId: 'hoshizaki-ssb48dt', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 485, depth: 450, height: 1410 }), placementMode: 'floor' as const };
+const rack = { presetId: 'tanico-tre-pr-150', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 1500, depth: 600, height: 1850 }), placementMode: 'floor' as const };
+const worktableNB = { presetId: 'tanico-tre-wt180nb', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 1800, depth: 600, height: 850 }), placementMode: 'floor' as const };
 const common = { fidelity: Object.freeze({ dimensions: 'manufacturer-listing-verified' }), coordinateSystem: Object.freeze({ anchor: 'support-plane-centered' }) };
 const VERIFIED_NATIVE_ASSETS: readonly VerifiedNativeAsset[] = Object.freeze([
   Object.freeze({ ...common, ...refrigerator, lod: 'near' as const, byteLength: 268784, sha256: '705859afede9bd4b42c32b9048cc81c8ebddc19dcbd5c41d8772f8fe9fc181ff' }),
@@ -24,6 +26,12 @@ const VERIFIED_NATIVE_ASSETS: readonly VerifiedNativeAsset[] = Object.freeze([
   Object.freeze({ ...common, ...showcase, lod: 'near' as const, byteLength: 293728, sha256: 'b037ca42022340a29cb941a582c0b482fdbf49d8fd679fed89d4f1214079fb9d' }),
   Object.freeze({ ...common, ...showcase, lod: 'mid' as const, byteLength: 84944, sha256: '3740fa8c8fca130fa365f963e8b43ce274836dd6e35dbad4b0c685dcd523d5e6' }),
   Object.freeze({ ...common, ...showcase, lod: 'far' as const, byteLength: 37968, sha256: '9b1dc4afd65f14c62e1b513325bc3f16dc8cb5a33bdcf6a69c610bd0158b07c4' }),
+  Object.freeze({ ...common, ...rack, lod: 'near' as const, byteLength: 338364, sha256: 'cd173f5ecf9caad79791ed41acd4003247dc1605e4e1ae4f8fedc3b65194df35' }),
+  Object.freeze({ ...common, ...rack, lod: 'mid' as const, byteLength: 120912, sha256: '5ee875ee71f931d16ed3be5027c1f87382cc2a968ec18a47acbe1c62669e92d1' }),
+  Object.freeze({ ...common, ...rack, lod: 'far' as const, byteLength: 57020, sha256: '5e0043acb196d7f4f962dafd7f250464fb9005350718947c97a1ebe45a249378' }),
+  Object.freeze({ ...common, ...worktableNB, lod: 'near' as const, byteLength: 189684, sha256: '6da7a17a2970de848137fb943520c35833c4efc4cc9151174485ab0caecb11c7' }),
+  Object.freeze({ ...common, ...worktableNB, lod: 'mid' as const, byteLength: 68296, sha256: '3524601a2cef1359fac9497f1000f79cc9af391d7d025580b6b75af3fe4a9c6c' }),
+  Object.freeze({ ...common, ...worktableNB, lod: 'far' as const, byteLength: 41912, sha256: 'cca9b6726e5d8eeffc66e6aa4bf0047a467a470b48f26cc03dd0ef9ac1ae630d' }),
 ]);
 /** Only hash sizes that might be known. Until then arbitrary GLBs use legacy free-fit. */
 export async function authenticateVerifiedNativeAsset(buffer: ArrayBuffer): Promise<VerifiedNativeAsset | null> {

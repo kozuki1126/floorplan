@@ -4871,6 +4871,8 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
       canvas.dataset.fastBuiltinBytes = '0';
       delete canvas.dataset.fastBuiltinVariant;
       delete canvas.dataset.fastBuiltinProofRenderMs;
+      delete canvas.dataset.fastBuiltinProofWebglError;
+      delete canvas.dataset.fastBuiltinProofContextLost;
     }
     const skippedByBudget = requestedImports.length - importRequests.length;
     setImportBudgetFeedback(skippedByBudget > 0 ? {
@@ -4912,7 +4914,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
         try {
           if (!renderer || !camera || !scene || pendingQualityFrameRef.current || qualityStateKeyRef.current !== qualityStateKey) throw new Error('Fast core not committed');
           prepareFastBuiltinPreview(importedRoot);
-          // Compile the isolated unlit preview against the already committed scene before changing
+          // Compile the isolated lightweight lit preview against the already committed scene before changing
           // any visible proxy. The high-quality pipeline and its milestones are not modified.
           await renderer.compileAsync(importedRoot, camera, scene);
           if (cancelled || modelRootRef.current !== root || pendingQualityFrameRef.current || qualityStateKeyRef.current !== qualityStateKey) {
@@ -4924,10 +4926,19 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
           refreshLevelPresentation();
           // One successful exact live frame is required. A throw restores the proxy before paint.
           const renderStartedAt = performance.now();
+          const context = renderer.getContext();
+          if (context.isContextLost()) throw new Error('Fast built-in WebGL context lost');
           renderer.render(scene, camera);
+          // WebGL can report an invalid draw without throwing a JavaScript exception. Treat that
+          // as a failed optional preview (not a GPU/pixel certification), restoring the proxy.
+          const glError = context.getError();
+          const lost = context.isContextLost();
+          renderer.domElement.dataset.fastBuiltinProofWebglError = String(glError);
+          renderer.domElement.dataset.fastBuiltinProofContextLost = String(lost);
           renderer.domElement.dataset.fastBuiltinProofRenderMs = (performance.now() - renderStartedAt).toFixed(1);
+          if (lost || glError !== context.NO_ERROR || renderer.info.render.calls <= 0) throw new Error('Fast built-in WebGL proof failed');
           loadedImportedRoots.push(importedRoot);
-          renderer.domElement.dataset.fastBuiltinVariant = 'authenticated-native-unlit';
+          renderer.domElement.dataset.fastBuiltinVariant = 'authenticated-native-lambert';
           renderer.domElement.dataset.fastBuiltinReadyCount = String(loadedImportedRoots.length);
           renderer.domElement.dataset.fastBuiltinTriangles = String(loadedImportedRoots.reduce((n, item) => n + Number(item.userData.importedAssetRenderedTriangleCount), 0));
           renderer.domElement.dataset.fastBuiltinDraws = String(loadedImportedRoots.reduce((n, item) => n + Number(item.userData.fastBuiltinDraws), 0));
@@ -9551,6 +9562,9 @@ function* createStoreModelBuildJobs(input: StoreModelBuildInput): IterableIterat
     if (selected || !current.presentationView) helperRoot.add(outline);
     else disposeObject(outline);
 
+    // Full-height legacy partitions belong to the wall layer, not the spaces layer.
+    // Keep the zone floor/outline above, but do not fall through to a low boundary for an enclosed room.
+    if (ZONE_KINDS[zone.kind]?.enclosed && !viewSettings.layers.walls) return;
     if (zone.polygon && zone.polygon.length >= 3) {
       if (!ZONE_KINDS[zone.kind]?.enclosed || !zoneUsesGeneratedWallArchitecture(zone, walls, project)) {
         addZoneEdgeWalls(modelRoot, zone, project, ZONE_KINDS[zone.kind]?.enclosed ? current.wallHeight : 0.1, ZONE_KINDS[zone.kind]?.enclosed ? selected ? '#2c625b' : partitionVisualColor(zone.kind) : '#51766f');
@@ -16086,7 +16100,7 @@ export function createImportedFixtureRoot(
   return importedRoot;
 }
 
-/** A fast preview owns only its replacement unlit materials. Shared parsed source geometry and
+/** A fast preview owns only its replacement lightweight lit materials. Shared parsed source geometry and
  * materials remain immutable so the detail/GLB paths retain their exact original appearance. */
 export function prepareFastBuiltinPreview(root: THREE.Group): void {
   const spec = FAST_BUILTIN_PREVIEW_SPECS.find(item => root.userData.importedAssetVerifiedPresetId === item.presetId && root.userData.importedAssetVerifiedLod === item.lod);
@@ -16108,11 +16122,21 @@ export function prepareFastBuiltinPreview(root: THREE.Group): void {
     meshes.push(object); draws++;
   });
   if (draws === 0 || draws > spec.draws || sources.size > 4) throw new Error('Fast built-in draw or material budget');
-  const unlit = new Map<THREE.Material, THREE.MeshBasicMaterial>();
+  const lit = new Map<THREE.Material, THREE.MeshLambertMaterial>();
   for (const mesh of meshes) {
     const source = mesh.material as THREE.MeshStandardMaterial;
-    let material = unlit.get(source);
-    if (!material) { material = new THREE.MeshBasicMaterial({ color: source.color.clone(), side: source.side, toneMapped: false }); unlit.set(source, material); }
+    let material = lit.get(source);
+    if (!material) {
+      // Preserve authored color separation and normals. A restrained diffuse response for the
+      // metallic panels avoids a flat white silhouette without introducing specular shaders/maps.
+      const metallic = THREE.MathUtils.clamp(source.metalness, 0, 1);
+      material = new THREE.MeshLambertMaterial({
+        color: source.color.clone().multiplyScalar(1 - 0.18 * metallic),
+        emissive: source.color.clone().multiplyScalar(0.08),
+        side: source.side, toneMapped: true,
+      });
+      lit.set(source, material);
+    }
     mesh.material = material; mesh.castShadow = false; mesh.receiveShadow = false;
   }
   root.userData.fastBuiltinDraws = draws;

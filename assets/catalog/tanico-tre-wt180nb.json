@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "assetId": "tanico-tre-wt180nb",
+  "revision": "0.1.0",
+  "manufacturer": "タニコー",
+  "model": "TRE-WT-180NB",
+  "category": "kitchen",
+  "status": "candidate-unintegrated",
+  "dimensionsMm": {
+    "width": 1800,
+    "depth": 600,
+    "height": 850
+  },
+  "dimensionDefinition": "Manufacturer-listed backguard-free worktable exterior.",
+  "worktopHeightMm": 850,
+  "backguardMm": {
+    "height": 0,
+    "depth": 0,
+    "included": false
+  },
+  "geometryEnvelopeMm": {
+    "width": 1800,
+    "depth": 600,
+    "height": 850
+  },
+  "geometryEnvelopeEvidence": "Catalog-listed exact no-backguard variant; not identical to existing TRE-WT-180 preset.",
+  "coordinateSystem": {
+    "unit": "meter",
+    "blenderUp": "+Z",
+    "blenderFront": "-Y",
+    "gltfUp": "+Y",
+    "gltfFront": "+Z",
+    "anchor": "footprint-centered-bottom"
+  },
+  "source": {
+    "url": "https://www.tanico.co.jp/catalog/PDF/sougou/88.pdf?20250401=#page=1",
+    "checkedDate": "2026-12-23",
+    "evidenceType": "manufacturer-product-catalog",
+    "verifiedFields": [
+      "manufacturer",
+      "model",
+      "dimensionsMm",
+      "worktopSheetThicknessMm",
+      "backguard height/depth",
+      "removableSlatPanelNominals",
+      "materialClass"
+    ]
+  },
+  "features": {
+    "materialClass": "SUS430",
+    "worktopSheetThicknessMm": 1.2,
+    "removableSlatPanelNominals": {
+      "250mm": 2,
+      "350mm": 3
+    },
+    "drawerCount": 0
+  },
+  "placement": {
+    "mode": "floor",
+    "serviceClearanceMm": null,
+    "installationCertified": false
+  },
+  "fidelity": {
+    "dimensions": "manufacturer-listing-verified",
+    "appearance": "original-illustrative-unverified",
+    "installation": "unverified"
+  },
+  "rights": {
+    "geometry": "Independent procedural model, no manufacturer CAD or drawings embedded.",
+    "textures": "None; original numeric PBR constants.",
+    "thirdPartyImages": false,
+    "manufacturerLogo": false,
+    "manufacturerEndorsement": false,
+    "distributionReview": "pending before public asset release"
+  },
+  "unverified": [
+    "leg quantity and precise positions",
+    "apron thickness/depth",
+    "slat pattern and support geometry",
+    "load rating and installation conditions"
+  ],
+  "qaTargets": {
+    "envelopeToleranceMm": 1,
+    "maxFileBytes": 1048576,
+    "maxMaterials": 5,
+    "lodTriangles": {
+      "near": 12000,
+      "mid": 3000,
+      "far": 500
+    }
+  },
+  "integration": {
+    "app": false,
+    "renderReview": false,
+    "drawingOutput": false,
+    "autoScalingForbidden": true
+  }
+}

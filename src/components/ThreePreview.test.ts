@@ -5473,6 +5473,29 @@ describe('ThreePreview interaction rendering policy integration', () => {
     disposeTree(helperRoot);
   });
 
+  it('hides enclosed inferred walls when walls are disabled while retaining spaces and open-zone boundaries', () => {
+    const project=createDefaultProject('restaurant');
+    const level:Level={id:'active',name:'Ground',elevation:0,height:project.ceilingHeight,locked:false};
+    const rectangle:Zone={id:'rect',name:'ClosedRect',kind:'kitchen',levelId:'active',x:1,y:1,width:2,depth:2,color:'#88aaa2',locked:false,required:true,notes:''};
+    const polygon:Zone={...rectangle,id:'poly',name:'ClosedPoly',x:4,polygon:[{x:4,y:1},{x:6,y:1},{x:6,y:3},{x:4,y:3}]};
+    const open:Zone={...polygon,id:'open',name:'OpenPoly',kind:'dining',x:7,polygon:[{x:7,y:1},{x:9,y:1},{x:9,y:3},{x:7,y:3}]};
+    const openRect:Zone={...rectangle,id:'openRect',name:'OpenRect',kind:'dining',x:1,y:4};
+    const base=presentationSettings();
+    for(const walls of [false,true]){
+      const policy=deriveRenderingPolicy({intent:'editing',viewSettings:{...base,template:'work',layers:{...base.layers,walls,spaces:true}},fixtureCount:0,requestedLod:'fast'});
+      const model=new THREE.Group(),helper=new THREE.Group();
+      buildStackedStoreModel(model,helper,project,[level],'active',[rectangle,polygon,open,openRect],[],[],[],[],[],DEFAULT_MATERIALS,policy.effectiveViewSettings,policy.renderLod,1,()=>new THREE.MeshStandardMaterial(),policy);
+      expect(Boolean(model.getObjectByName('ClosedRect_BackPartition'))).toBe(walls);
+      expect(Boolean(model.getObjectByName('ClosedPoly_PolygonEdge_0'))).toBe(walls);
+      expect(model.getObjectByName('ClosedRect_BoundaryBack')).toBeUndefined();
+      expect(model.getObjectByName('Zone_ClosedRect')).toBeDefined();
+      expect(model.getObjectByName('Zone_ClosedPoly')).toBeDefined();
+      expect(model.getObjectByName('OpenPoly_PolygonEdge_0')).toBeDefined();
+      expect(model.getObjectByName('OpenRect_BoundaryBack')).toBeDefined();
+      disposeTree(model);disposeTree(helper);
+    }
+  });
+
   it('recognizes complete generated architecture around a concave L-shaped zone', () => {
     const project = createDefaultProject('restaurant');
     const room: Zone = {
@@ -7068,10 +7091,12 @@ describe('published native-scale original model assets', () => {
     if(presetId==='hoshizaki-hr75bt3'||member.endsWith('-far.glb')){
       const originalMaterials = new Set<THREE.Material>();
       source.traverse(obj=>{if(obj instanceof THREE.Mesh&&!Array.isArray(obj.material)) originalMaterials.add(obj.material);});
+      const before = new Map<THREE.Mesh, { geometry:THREE.BufferGeometry; normal:THREE.BufferAttribute | THREE.InterleavedBufferAttribute }>();
+      imported.traverse(obj=>{if(obj instanceof THREE.Mesh)before.set(obj,{geometry:obj.geometry,normal:obj.geometry.getAttribute('normal')});});
       prepareFastBuiltinPreview(imported);
       expect(imported.userData.fastBuiltinDraws).toBe(presetId==='hoshizaki-hr75bt3'?25:15);
       expect(imported.userData.fastBuiltinBytes).toBe(buffer.byteLength);
-      imported.traverse(obj=>{if(obj instanceof THREE.Mesh){expect(obj.material).toBeInstanceOf(THREE.MeshBasicMaterial);expect(obj.castShadow).toBe(false);expect(obj.receiveShadow).toBe(false);expect(originalMaterials.has(obj.material as THREE.Material)).toBe(false);}});
+      imported.traverse(obj=>{if(obj instanceof THREE.Mesh){expect(obj.material).toBeInstanceOf(THREE.MeshLambertMaterial);expect(obj.geometry).toBe(before.get(obj)?.geometry);expect(obj.geometry.getAttribute('normal')).toBe(before.get(obj)?.normal);expect(Object.values(obj.material).some(value=>value instanceof THREE.Texture)).toBe(false);expect(obj.castShadow).toBe(false);expect(obj.receiveShadow).toBe(false);expect(originalMaterials.has(obj.material as THREE.Material)).toBe(false);}});
       expect([...originalMaterials].every(material=>material instanceof THREE.MeshStandardMaterial)).toBe(true);
       expect(imported.userData.importedAssetUniformScaleMicrounits).toBe(1000000);
     }

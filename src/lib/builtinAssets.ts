@@ -1,3 +1,5 @@
+import worktableNBUrl from '../assets/builtin/tanico-tre-wt180nb-v0.1.0-near.glb?inline';
+import rackUrl from '../assets/builtin/tanico-tre-pr-150-v0.1.0-near.glb?inline';
 import showcaseUrl from '../assets/builtin/hoshizaki-ssb48dt-v0.1.0-near.glb?inline';
 import refrigeratorUrl from '../assets/builtin/hoshizaki-hr75bt3-v0.1.0-near.glb?inline';
 import stoveUrl from '../assets/builtin/maruzen-m822e-v0.1.1-near.glb?inline';
@@ -26,6 +28,10 @@ const records=Object.freeze([
   record('maruzen-m822e','far','M-822E（組込・軽量独自モデル）',stoveFarUrl),
   // Transparent showcase is a native export candidate; no far viewport LOD is bundled yet.
   record('hoshizaki-ssb48dt','near','SSB-48DT（組込・実寸独自モデル）',showcaseUrl),
+  // The rack is native export/detail only until its real viewport path is reviewed.
+  record('tanico-tre-pr-150','near','TRE-PR-150（組込・実寸独自モデル）',rackUrl),
+  // No-backguard variant: the legacy TRE-WT-180 is not the same physical envelope.
+  record('tanico-tre-wt180nb','near','TRE-WT-180NB（組込・実寸独自モデル）',worktableNBUrl),
 ]);
 export function builtinAssetForPreset(presetId:string, lod:VerifiedNativeAsset['lod']='near'):AssetModel|null {
   return records.find(r=>r.manifest.presetId===presetId&&r.manifest.lod===lod)?.asset??null;
