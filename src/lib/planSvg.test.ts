@@ -1170,6 +1170,25 @@ describe('plan SVG export', () => {
     expect(Math.hypot(endScreen.x - core.x, endScreen.y - core.y)).toBeCloseTo(radius, 1);
   });
 
+  it('wraps a long opening schedule name without moving the plan geometry or losing dimensions', () => {
+    const wall: Wall = { id: 'schedule-wall', name: '壁', levelId: LEVEL_ID, start: { x: 0.5, y: 4 }, end: { x: 9.5, y: 4 }, thickness: 0.16, height: 3, baseOffset: 0, phase: 'new', locked: false };
+    const opening: Opening = { id: 'schedule-window', name: '登録窓', kind: 'window', hostWallId: wall.id, offset: 2.2, width: 1.2, height: 1.05, sillHeight: 0.8, handing: 'left', operation: 'fixed', locked: false };
+    const longName = '客席側自然採光用断熱複層ガラス固定窓東面一階';
+    const svg = buildPlanSvg(floorplan({ walls: [wall], openings: [{ ...opening, name: longName }] }));
+    const baseline = buildPlanSvg(floorplan({ walls: [wall], openings: [opening] }));
+    const row = svg.match(/<text data-opening-schedule-row="W01"[^>]+>[\s\S]*?<\/text>/)?.[0] ?? '';
+    expect(row).toContain(longName);
+    expect(row).toContain('1200×1050 @2200 / SL800 FIX');
+    expect(Number(row.match(/data-line-count="(\d+)"/)?.[1])).toBeGreaterThan(1);
+    const right = Number(row.match(/data-safe-right="([^"]+)"/)?.[1]);
+    for (const line of row.matchAll(/data-estimated-width="([^"]+)" x="([^"]+)"/g)) expect(Number(line[1]) + Number(line[2])).toBeLessThanOrEqual(right + 0.01);
+    const bottom = Number(row.match(/data-row-bottom="([^"]+)"/)?.[1]);
+    const nextHeader = Number(svg.match(/<g id="vertical-connection-schedule"[^>]*>\s*<text[^>]+ y="([^"]+)"/)?.[1]);
+    expect(bottom).toBeLessThan(nextHeader - 14);
+    expect(svg.match(/data-scale-denominator="[^"]+"/)?.[0]).toBe(baseline.match(/data-scale-denominator="[^"]+"/)?.[0]);
+    expect(svg.match(/<line data-role="frontage-dimension-line"[^>]+>/)?.[0]).toBe(baseline.match(/<line data-role="frontage-dimension-line"[^>]+>/)?.[0]);
+  });
+
   it('keeps dense tags and labels collision-free and fits 12 openings plus 8 ceilings in the schedule', () => {
     const stressWall: Wall = {
       id: 'stress_wall', name: '建具集中壁', levelId: LEVEL_ID, start: { x: 0.5, y: 4 }, end: { x: 9.5, y: 4 },
@@ -1621,4 +1640,15 @@ it('draws the guide pole circular base without a deployed belt',()=>{
   expect(base).toBeDefined();
   const val=(k:string)=>Number(base?.match(new RegExp(' '+k+'="([^"]+)"'))?.[1]);
   expect(val('rx')).toBeGreaterThan(0);expect(val('rx')).toBeCloseTo(val('ry'),6);
+});
+
+it('draws a blank sign C octagonal base and physical upper cover aspect',()=>{
+  const p:Fixture={...fixture,id:'yo-test',kind:'custom',phase:'new',name:'YO-52L-PC',assetPresetId:'yamazaki-yo52lpc',shapeKey:'sign-brilliant-c-blank',placementMode:'floor',width:.460,depth:.300,height:.680,rotation:180};
+  const svg=buildPlanSvg(floorplan({zones:[],fixtures:[p]}));
+  const base=svg.match(/<polygon data-role="fixture-sign-c-base" points="([^"]+)"/)?.[1];
+  expect(base?.trim().split(' ')).toHaveLength(8);
+  const top=svg.match(/<rect data-role="fixture-sign-c-top"[^>]+>/)?.[0];
+  expect(top).toBeDefined();
+  const val=(k:string)=>Number(top?.match(new RegExp(' '+k+'="([^"]+)"'))?.[1]);
+  expect(val('width')/val('height')).toBeCloseTo(450/55,6);
 });

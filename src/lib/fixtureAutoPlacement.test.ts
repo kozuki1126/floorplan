@@ -3,7 +3,7 @@ import { createWall } from '../data/architecture';
 import { createFixture } from '../data/fixtures';
 import { createDefaultProject } from '../data/templates';
 import type { Fixture, Level, StoreProject, VerticalConnection, Zone } from '../types';
-import { findFreeFixturePlacement, planExactFloorFixtureCenter, planExactFloorFixtureHeading, planExactSupportAssemblyCenter, planExactSupportAssemblyHeading, planPreciseFloorFixtureHeading, parsePreciseFloorHeading, type FixturePlacementContext } from './fixtureAutoPlacement';
+import { findFreeFixturePlacement, planExactFloorFixtureCenter, planExactFloorFixtureHeading, planExactSupportAssemblyCenter, planExactSupportAssemblyHeading, planPreciseFloorFixtureHeading, planPreciseSupportAssemblyHeading, parsePreciseFloorHeading, type FixturePlacementContext } from './fixtureAutoPlacement';
 import { fixturePolygon, polygonInsideProjectFootprint, polygonIntersectionArea } from './geometry';
 
 const LEVELS: Level[] = [
@@ -205,5 +205,25 @@ describe('precise standalone floor heading',()=>{
   expect(planPreciseFloorFixtureHeading(source,37.125,context({fixtures:[source],levels:LEVELS.map(l=>({...l,locked:true}))}))).toMatchObject({ok:false,reason:'invalid'});
   expect(planPreciseFloorFixtureHeading(source,37.125,context({fixtures:[source,{...source,id:'child',placementMode:'surface',supportFixtureId:source.id}]}))).toMatchObject({ok:false,reason:'invalid'});
   expect(planPreciseFloorFixtureHeading({...source,x:-.2},37.125,context({fixtures:[source]}))).toMatchObject({ok:false,reason:'outside'});
+ });
+});
+
+describe('precise grounded support assembly heading',()=>{
+ const support={...createFixture('counter',2,2),id:'support',rotation:30,width:1.8,depth:.8,height:.85,x:1.1,y:1.6};
+ const radians=Math.PI/6;
+ const child={...createFixture('custom',2.3,2),id:'child',placementMode:'surface' as const,supportFixtureId:support.id,width:.4,depth:.2,height:.3,x:2+.3*Math.cos(radians)-.2,y:2+.3*Math.sin(radians)-.1,rotation:35.123456};
+ it('preserves relative offset and unrounded child yaw at 37.125° exact',()=>{
+  const initial=JSON.stringify([support,child]);const result=planPreciseSupportAssemblyHeading(support,37.125,context({fixtures:[support,child]}));expect(result.ok).toBe(true);
+  if(result.ok){expect(result.fixture).toEqual({...support,rotation:37.125});const after=result.assembly?.[1];const a=37.125*Math.PI/180;expect(after?.x).toBeCloseTo(2+.3*Math.cos(a)-.2,12);expect(after?.y).toBeCloseTo(2+.3*Math.sin(a)-.1,12);expect(after?.rotation).toBeCloseTo(child.rotation+7.125,12);expect(after).toMatchObject({supportFixtureId:support.id,width:.4,depth:.2,height:.3});}
+  expect(JSON.stringify([support,child])).toBe(initial);
+ });
+ it('blocks collision, child and level locks, overhang, nesting and invalid decimal input',()=>{
+  const check=(fixtures:Fixture[],angle=89.999)=>planPreciseSupportAssemblyHeading(support,angle,context({fixtures}));
+  expect(check([support,child,{...support,id:'block',x:1.8,y:2.6,width:.4,depth:.4,rotation:0}])).toMatchObject({ok:false,reason:'fixture'});
+  expect(check([support,{...child,locked:true}],37.125)).toMatchObject({ok:false,reason:'invalid'});
+  expect(check([support,{...child,x:3.5}],37.125)).toMatchObject({ok:false,reason:'invalid'});
+  expect(check([support,child,{...child,id:'nested',supportFixtureId:child.id}],37.125)).toMatchObject({ok:false,reason:'invalid'});
+  expect(check([support,child],37.1251)).toMatchObject({ok:false,reason:'invalid'});
+  expect(planPreciseSupportAssemblyHeading(support,37.125,context({fixtures:[support,child],levels:LEVELS.map(l=>({...l,locked:true}))}))).toMatchObject({ok:false,reason:'invalid'});
  });
 });

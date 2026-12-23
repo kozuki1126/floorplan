@@ -205,8 +205,9 @@ export function parsePreciseFloorHeading(input:string):number|null {
   return Number.isFinite(numeric)&&numeric>=0&&numeric<=360?numeric:null;
 }
 /** Standalone floor only, precision up to .001°; a full turn is canonical 0°. */
+function validPreciseHeading(rotation:number):boolean {return Number.isFinite(rotation)&&rotation>=0&&rotation<=360&&Math.abs(rotation*1000-Math.round(rotation*1000))<=1e-7;}
 export function planPreciseFloorFixtureHeading(source:Fixture,rotation:number,context:FixturePlacementContext):ExactFloorCenterResult {
-  if(!Number.isFinite(rotation)||rotation<0||rotation>360||Math.abs(rotation*1000-Math.round(rotation*1000))>1e-7
+  if(!validPreciseHeading(rotation)
     ||!context.levels.some(level=>level.id===context.levelId&&!level.locked))return {ok:false,reason:'invalid'};
   const candidate={...source,rotation:rotation===360?0:rotation};
   const result=planExactFloorFixtureCenter(candidate,{x:source.x+source.width/2,y:source.y+source.depth/2},context);
@@ -231,6 +232,13 @@ export function planExactSupportAssemblyHeading(source:Fixture,rotation:number,c
   return planExactSupportAssemblyPose(source,{x:source.x+source.width/2,y:source.y+source.depth/2},rotation,context);
 }
 
+/** Same-centre precise heading for direct grounded support assembly. Child yaw
+ * follows the exact delta, rather than independently rounding authored angles. */
+export function planPreciseSupportAssemblyHeading(source:Fixture,rotation:number,context:FixturePlacementContext):ExactFloorCenterResult {
+  if(!validPreciseHeading(rotation))return {ok:false,reason:'invalid'};
+  return planExactSupportAssemblyPose(source,{x:source.x+source.width/2,y:source.y+source.depth/2},rotation===360?0:rotation,context);
+}
+
 function planExactSupportAssemblyPose(source:Fixture,center:Point,rotation:number,context:FixturePlacementContext):ExactFloorCenterResult {
   const children=context.fixtures.filter(item=>item.supportFixtureId===source.id);
   const level=context.levels.find(item=>item.id===context.levelId&&!item.locked);
@@ -239,7 +247,7 @@ function planExactSupportAssemblyPose(source:Fixture,center:Point,rotation:numbe
   if(ids.size!==children.length||ids.has(source.id)||context.fixtures.some(item=>item.supportFixtureId&&ids.has(item.supportFixtureId)))return {ok:false,reason:'invalid'};
   const candidate={...source,rotation};
   const isolated={...context,fixtures:context.fixtures.filter(item=>!ids.has(item.id))};
-  const floor=rotation!==source.rotation?planExactFloorFixtureHeading(source,rotation,isolated):planExactFloorFixtureCenter(candidate,center,isolated);
+  const floor=rotation!==source.rotation?planPreciseFloorFixtureHeading(source,rotation,isolated):planExactFloorFixtureCenter(candidate,center,isolated);
   if(!floor.ok)return floor;
   const dx=floor.fixture.x-source.x,dy=floor.fixture.y-source.y;
   const angleDelta=rotation-source.rotation,angle=angleDelta*Math.PI/180,c=Math.cos(angle),s=Math.sin(angle);
@@ -247,7 +255,8 @@ function planExactSupportAssemblyPose(source:Fixture,center:Point,rotation:numbe
   const moved=children.map(child=>{
     if(angleDelta===0)return {...child,x:child.x+dx,y:child.y+dy};
     const localX=child.x+child.width/2-oldX,localY=child.y+child.depth/2-oldY;
-    return {...child,x:center.x+localX*c-localY*s-child.width/2,y:center.y+localX*s+localY*c-child.depth/2,rotation:((child.rotation+angleDelta)%360+360)%360};
+    const yaw=child.rotation+angleDelta;
+    return {...child,x:center.x+localX*c-localY*s-child.width/2,y:center.y+localX*s+localY*c-child.depth/2,rotation:yaw>=0&&yaw<360?yaw:((yaw%360)+360)%360};
   });
   const next=context.fixtures.map(item=>item.id===source.id?floor.fixture:moved.find(child=>child.id===item.id)??item);
   for(const child of children){

@@ -19,6 +19,7 @@ export interface VerifiedNativeAsset extends VerifiedImportManifest {
 const refrigerator = { presetId: 'hoshizaki-hr75bt3', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 750, depth: 650, height: 1910 }), placementMode: 'floor' as const };
 const stove = { presetId: 'maruzen-m822e', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 600, depth: 320, height: 164 }), placementMode: 'surface' as const };
 const showcase = { presetId: 'hoshizaki-ssb48dt', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 485, depth: 450, height: 1410 }), placementMode: 'floor' as const };
+const brilliantSign = { presetId: 'yamazaki-yo52lpc', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 460, depth: 300, height: 680 }), placementMode: 'floor' as const };
 const guidePole = { presetId: 'yamazaki-yg41lpc', revision: '0.1.3', dimensionsMm: Object.freeze({ width: 406, depth: 406, height: 972 }), placementMode: 'floor' as const };
 const umbrellaStand = { presetId: 'yamazaki-ya97lidbl', revision: '0.1.3', dimensionsMm: Object.freeze({ width: 972, depth: 208, height: 540 }), placementMode: 'floor' as const };
 const openDustCart = { presetId: 'yamazaki-ca387000xmb', revision: '0.1.3', dimensionsMm: Object.freeze({ width: 710, depth: 660, height: 950 }), placementMode: 'floor' as const };
@@ -57,6 +58,10 @@ const teraoka104 = { presetId: 'teraoka-web3800p-g3-customer104', revision: '0.1
 const panasonicLX = { presetId: 'panasonic-cslx903d2', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 799, depth: 385, height: 295 }), placementMode: 'wall' as const };
 const common = { fidelity: Object.freeze({ dimensions: 'manufacturer-listing-verified' }), coordinateSystem: Object.freeze({ anchor: 'support-plane-centered' }) };
 const VERIFIED_NATIVE_ASSETS: readonly VerifiedNativeAsset[] = Object.freeze([
+  // Sign C body only: optional printed panel absent, no wind/installation claim.
+  Object.freeze({ ...common, ...brilliantSign, lod: 'near' as const, byteLength: 51832, sha256: 'b7a991afef01e7bcfe03785c17a97d10bc7865d2b43653465a6df7d4c92ab943' }),
+  Object.freeze({ ...common, ...brilliantSign, lod: 'mid' as const, byteLength: 34228, sha256: '517302b40ded08533b4f9f4d21040019f05d312bd1616060efd51766b8928d32' }),
+  Object.freeze({ ...common, ...brilliantSign, lod: 'far' as const, byteLength: 32400, sha256: '8abcd6ff2ec778a9fe4f7b676264c589064eebef6130766d2665dc860e471886' }),
   // Guide pole fixed stowed belt exterior; no crowd-control or installation claim.
   Object.freeze({ ...common, ...guidePole, lod: 'near' as const, byteLength: 99548, sha256: 'edccc222d1950119b744c0e75a240b1b8c94e3732c69290bbe259c82089d46a8' }),
   Object.freeze({ ...common, ...guidePole, lod: 'mid' as const, byteLength: 59152, sha256: '01e398e203b2c38b481a0740202b8facfdcd8aa114bc7b4f0851b28fbd588ae2' }),

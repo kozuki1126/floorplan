@@ -1,3 +1,5 @@
+import brilliantSignNearUrl from '../assets/builtin/yamazaki-yo52lpc-v0.1.2-near.glb?inline';
+import brilliantSignFarUrl from '../assets/builtin/yamazaki-yo52lpc-v0.1.2-far.glb?inline';
 import guidePoleNearUrl from '../assets/builtin/yamazaki-yg41lpc-v0.1.3-near.glb?inline';
 import guidePoleFarUrl from '../assets/builtin/yamazaki-yg41lpc-v0.1.3-far.glb?inline';
 import umbrellaStandNearUrl from '../assets/builtin/yamazaki-ya97lidbl-v0.1.3-near.glb?inline';
@@ -100,6 +102,8 @@ function record(presetId:string,lod:VerifiedNativeAsset['lod'],name:string,url:s
   };
 }
 const records=Object.freeze([
+  record('yamazaki-yo52lpc','near','YO-52L-PC（組込・面板なし）',brilliantSignNearUrl,'0.1.2'),
+  record('yamazaki-yo52lpc','far','YO-52L-PC（組込・軽量・面板なし）',brilliantSignFarUrl,'0.1.2'),
   record('yamazaki-yg41lpc','near','YG-41L-PC（組込・ベルト収納）',guidePoleNearUrl,'0.1.3'),
   record('yamazaki-yg41lpc','far','YG-41L-PC（組込・軽量・ベルト収納）',guidePoleFarUrl,'0.1.3'),
   record('yamazaki-ya97lidbl','near','P-24（組込・青・空）',umbrellaStandNearUrl,'0.1.3'),

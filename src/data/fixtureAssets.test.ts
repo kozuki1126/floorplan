@@ -201,3 +201,10 @@ it('lists the fixed retracted YG guide pole only',()=>{
   expect(p.sourceNote).toContain('収納状態のみ表示');
   expect(resolveAssetRenderProfile(p.id)).toEqual({shapeKey:'guide-pole-belt-stowed',placementMode:'floor'});
 });
+
+it('lists the C sign body without an optional panel',()=>{
+  const p=FIXTURE_ASSET_PRESETS.find(p=>p.id==='yamazaki-yo52lpc')!;
+  expect([p.kind,p.widthMm,p.depthMm,p.heightMm]).toEqual(['custom',460,300,680]);
+  expect(p.sourceNote).toContain('別売表示面板は含めず');
+  expect(resolveAssetRenderProfile(p.id)).toEqual({shapeKey:'sign-brilliant-c-blank',placementMode:'floor'});
+});

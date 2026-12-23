@@ -33,6 +33,14 @@ export const ASSET_CATEGORY_ORDER: AssetCategory[] = ['pos', 'kitchen', 'refrige
 
 export const FIXTURE_ASSET_PRESETS: FixtureAssetPreset[] = [
   {
+    id: 'yamazaki-yo52lpc', category: 'display',
+    label: 'YO-52L-PC SブリリアントサインC（本体・面板なし）',
+    manufacturer: '山崎産業', model: 'YO-52L-PC', kind: 'custom',
+    widthMm: 460, depthMm: 300, heightMm: 680, color: '#a8afb3',
+    sourceUrl: 'https://product.yamazaki-sangyo.co.jp/product/4903180191963',
+    sourceNote: 'メーカー公称460×300×680mm、PE本体・アルミ上部。対応C型資料の上部450×55mm。別売表示面板は含めず、取付凹面・閉注水口・成形溝は独自近似。支持先対象外。注水・耐風・安定・施工未認証。',
+  },
+  {
     id: 'yamazaki-yg41lpc', category: 'furniture',
     label: 'YG-41L-PC ガイドポール（注水型・ベルト収納）',
     manufacturer: '山崎産業', model: 'YG-41L-PC', kind: 'custom',
@@ -1056,6 +1064,7 @@ export interface AssetRenderProfile {
 }
 
 const ASSET_RENDER_PROFILES: Record<string, AssetRenderProfile> = {
+  'yamazaki-yo52lpc': { shapeKey: 'sign-brilliant-c-blank', placementMode: 'floor' },
   'yamazaki-yg41lpc': { shapeKey: 'guide-pole-belt-stowed', placementMode: 'floor' },
   'yamazaki-ya97lidbl': { shapeKey: 'umbrella-stand-octo-open', placementMode: 'floor' },
   'yamazaki-ca387000xmb': { shapeKey: 'x-frame-dust-cart-open', placementMode: 'floor' },

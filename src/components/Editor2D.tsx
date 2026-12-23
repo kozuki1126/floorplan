@@ -4083,6 +4083,13 @@ function FixturePlanSymbol({ fixture, scale }: { fixture: Fixture; scale: number
     </g>;
   }
 
+  if (symbol === 'sign-brilliant-c-blank') {
+    const outline=[[-59,-150],[59,-150],[230,-63],[230,63],[59,150],[-59,150],[-230,63],[-230,-63]];
+    return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
+      <polygon points={outline.map(([dx,dy])=>`${cx+width*dx/460},${cy+depth*dy/300}`).join(' ')}/>
+      <rect x={cx-width*225/460} y={cy-depth*27.5/300} width={width*450/460} height={depth*55/300}/>
+    </g>;
+  }
   if (symbol === 'guide-pole-belt-stowed') {
     return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
       <ellipse cx={cx} cy={cy} rx={width*.5} ry={depth*.5}/>
