@@ -1,0 +1,124 @@
+{
+  "distSha256": "f44ac3af21228f9fbc8e5700a0c981f6d1b7cf8e5d157ade56e9318c9429becf",
+  "sceneSha256": "d33e2ac753cb79f2370c779d38fb91ce530ebc039a4ec8073f26c47ab17d877b",
+  "errors": [],
+  "captures": [
+    {
+      "name": "overview-selected",
+      "focusEnabled": true,
+      "lock": "false",
+      "wholeSafe": "true",
+      "selectedFitId": null,
+      "selectedSafe": null,
+      "reason": "preset",
+      "native": "1"
+    },
+    {
+      "name": "focused-diw",
+      "focusEnabled": true,
+      "lock": "false",
+      "wholeSafe": "false",
+      "selectedFitId": "qa-diw",
+      "selectedSafe": "true",
+      "reason": "selected-fixture-fit",
+      "native": "1"
+    },
+    {
+      "name": "lock-overview",
+      "focusEnabled": false,
+      "lock": "true",
+      "wholeSafe": "true",
+      "selectedFitId": null,
+      "selectedSafe": null,
+      "reason": "overview-lock",
+      "native": "1"
+    },
+    {
+      "name": "home",
+      "focusEnabled": true,
+      "lock": "false",
+      "wholeSafe": "true",
+      "selectedFitId": null,
+      "selectedSafe": null,
+      "reason": "home",
+      "native": "1"
+    }
+  ],
+  "targetFixtureId": "qa-diw",
+  "targetName": "DIW-30A-P 冷水ディスペンサー",
+  "environment": "actual VM SwiftShader, selection fit is camera-only",
+  "selected2D": "true",
+  "native": "1",
+  "documentEqual": true,
+  "export": {
+    "sha256": "0c1254829376262690ce364e315ef434e5d96b944a9a797e8d7359759a4ded45",
+    "bytes": 2101740,
+    "nativeCount": 1,
+    "allNear": true,
+    "diw": {
+      "selectableType": "fixture",
+      "selectableId": "qa-diw",
+      "importedAssetId": "builtin-hoshizaki-diw30ap-0.1.2-near-9fd9e5c311f3",
+      "levelId": "level_ground",
+      "levelElevation": 0,
+      "importedAssetTransformAuditVersion": "imported-fixture-transform-v1",
+      "importedAssetSourceUnit": "m",
+      "importedAssetTargetUnit": "mm",
+      "importedAssetRenderableMeshCount": 4,
+      "importedAssetSourceVertexCount": 2745,
+      "importedAssetRenderedTriangleCount": 1860,
+      "importedAssetSourceBoundsMm": {
+        "minX": -130,
+        "minY": 0,
+        "minZ": -250,
+        "maxX": 130,
+        "maxY": 660,
+        "maxZ": 250
+      },
+      "importedAssetSourceSizeMm": {
+        "width": 260,
+        "height": 660,
+        "depth": 500
+      },
+      "importedAssetFittedSizeMm": {
+        "width": 260,
+        "height": 660,
+        "depth": 500
+      },
+      "importedAssetTargetEnvelopeMm": {
+        "width": 260,
+        "height": 660,
+        "depth": 500
+      },
+      "importedAssetUniformScaleMicrounits": 1000000,
+      "importedAssetScalePolicy": "manufacturer-envelope-native",
+      "importedAssetVerifiedPresetId": "hoshizaki-diw30ap",
+      "importedAssetVerifiedSha256": "9fd9e5c311f38768a970e5696de872cb1aa07c303d5b7a01de091b4e93863cea",
+      "importedAssetVerifiedLod": "near",
+      "importedAssetFrontCorrectionMilliDegrees": 180000,
+      "importedAssetInstallationStatus": "unverified",
+      "importedAssetAppearanceStatus": "illustrative-unverified",
+      "importedAssetPlacementBaseElevationMm": 850,
+      "importedAssetWorldBaseElevationMm": 850,
+      "importedAssetRotationMilliDegrees": 180000
+    }
+  },
+  "pass": true,
+  "frameDurationsSeconds": [
+    0.06331515312194824,
+    0.04,
+    0.06666398048400879,
+    0.04,
+    0.04999685287475586,
+    1.6832671165466309,
+    0.8332998752593994,
+    0.21665716171264648,
+    0.7166378498077393,
+    0.2166590690612793,
+    0.04,
+    0.6999719142913818,
+    0.18332719802856445,
+    1
+  ],
+  "frames": 14
+}
