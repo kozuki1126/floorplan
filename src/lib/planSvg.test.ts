@@ -62,6 +62,69 @@ function floorplan(overrides: Partial<FloorplanDocument> = {}): FloorplanDocumen
   return { ...makeDocument(project, [zone], [fixture], []), ...overrides };
 }
 
+
+// Internal drawing contract, not a JIS conformity assertion.
+function auditOverallPrintDimensions(svg: string, expected: { frontage: number; depth: number }): string[] {
+  const issues: string[] = [];
+  const attr = (tag: string, key: string) => tag.match(new RegExp(`(?:^|\\s)${key}="([^"]*)"`))?.[1];
+  const numeric = (tag: string, key: string): number => {
+    const value = attr(tag, key);
+    return value && value.trim() !== '' ? Number(value) : NaN;
+  };
+  const oneRole = (element: 'text' | 'line', role: string) => {
+    const tags = Array.from(svg.matchAll(new RegExp(`<${element}\\b[^>]*>`, 'g')), (m) => m[0])
+      .filter((t) => attr(t, "data-role") === role);
+    if (tags.length !== 1) issues.push(role + ': cardinality');
+    return tags.length === 1 ? tags[0] : undefined;
+  };
+  const root = svg.match(/<svg\b[^>]*>/)?.[0] ?? '';
+  if (attr(root, 'width') !== '420mm' || attr(root, 'height') !== '297mm' || attr(root, 'viewBox') !== '0 0 1400 990') return ['sheet geometry'];
+  const denominator = numeric(root, 'data-scale-denominator');
+  if (attr(root, 'data-scale-mode') !== 'jis' || !Number.isFinite(denominator) || denominator <= 0 || attr(root, 'data-scale-label') !== `1:${denominator}`) return ['scaled profile'];
+  const mmPerSvg = 420 / 1400;
+  for (const axis of ['frontage', 'depth'] as const) {
+    const role = `${axis}-dimension`;
+    const tt = oneRole('text', role);
+    const line = oneRole('line', role + '-line');
+    if (tt) {
+      if (attr(tt, 'data-dimension-unit') !== 'mm' || numeric(tt, 'data-dimension-value-mm') !== expected[axis]) issues.push(role+': dimension metadata');
+      const start = svg.indexOf(tt) + tt.length, end = svg.indexOf('</text>', start);
+      const label = axis === 'frontage' ? '外形幅' : '外形奥行';
+      if (end < 0 || svg.slice(start, end) !== `${label} ${expected[axis]}`) issues.push(role + ': visible dimension');
+      const size = numeric(tt, 'font-size') * mmPerSvg;
+      if (!Number.isFinite(size) || size < 4 - 1e-9) issues.push(role + ': declared font size');
+    }
+    if (line) {
+      const dx = numeric(line, 'x2') - numeric(line, 'x1'), dy = numeric(line, 'y2') - numeric(line, 'y1');
+      const span = Math.hypot(dx,dy)*mmPerSvg;
+      if (!Number.isFinite(span) || Math.abs(span - expected[axis] / denominator) > .1) issues.push(role + ': printed span');
+      if (Math.abs(axis === 'frontage' ? dy : dx) > 1e-6) issues.push(role + ': orientation');
+    }
+  }
+  return issues;
+}
+
+describe('A3 overall-dimension print contract', () => {
+  const expected = { frontage: 10_000, depth: 8_000 };
+  it('checks physical scale, explicit font size, and visible mm values', () => {
+    expect(auditOverallPrintDimensions(buildPlanSvg(floorplan()), expected)).toEqual([]);
+  });
+  it('detects undersized lettering and misleading labels', () => {
+    const svg = buildPlanSvg(floorplan());
+    const small = svg.replace(/(<text data-role="frontage-dimension"[^>]*?font-size=")[^"]+/, (_all, prefix: string) => prefix + '9.5');
+    expect(small).not.toBe(svg);
+    expect(auditOverallPrintDimensions(small, expected)).toContain('frontage-dimension: declared font size');
+    expect(auditOverallPrintDimensions(svg.replace('外形幅 10000</text>', '外形幅 9999</text>'), expected)).toContain('frontage-dimension: visible dimension');
+  });
+  it('detects broken scale and line span', () => {
+    const svg = buildPlanSvg(floorplan());
+    const shortened = svg.replace(/(<line data-role="frontage-dimension-line"[^>]*?x2=")([^"]+)/, (_all, prefix: string, x2: string) => prefix + (Number(x2)-10));
+    expect(shortened).not.toBe(svg);
+    expect(auditOverallPrintDimensions(shortened, expected)).toContain('frontage-dimension: printed span');
+    expect(auditOverallPrintDimensions(buildPlanSvg(floorplan(), {drawingScaleMode:'fit'}), expected)).toContain('scaled profile');
+  });
+});
+
 interface SvgRectMeta { x: number; y: number; width: number; depth: number }
 
 function overlapArea(a: SvgRectMeta, b: SvgRectMeta): number {

@@ -1,4 +1,4 @@
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { formatLengthInput, parseLengthExpression } from '../lib/units';
 
 interface LengthInputProps {
@@ -12,16 +12,17 @@ export function LengthInput({ value, onCommit, min, title = 'm・cm・mmと四�
   const [text, setText] = useState(() => formatLengthInput(value));
   const [invalid, setInvalid] = useState(false);
   const errorId = useId();
-  useEffect(() => setText(formatLengthInput(value)), [value]);
-  const commit = () => {
-    const parsed = parseLengthExpression(text);
-    if (parsed === null) {
-      setInvalid(true);
-      setText(formatLengthInput(value));
-      return;
-    }
+  const dirty = useRef(false);
+  useEffect(() => { dirty.current = false; setText(formatLengthInput(value)); }, [value]);
+  const commit = (raw: string) => {
+    if (!dirty.current) return;
+    dirty.current = false;
+    const parsed = parseLengthExpression(raw);
+    setText(formatLengthInput(value));
+    if (parsed === null) { setInvalid(true); return; }
     setInvalid(false);
-    onCommit(min === undefined ? parsed : Math.max(min, parsed));
+    const next = min === undefined ? parsed : Math.max(min, parsed);
+    if (next !== value) onCommit(next);
   };
   return <>
     <input
@@ -31,9 +32,22 @@ export function LengthInput({ value, onCommit, min, title = 'm・cm・mmと四�
       inputMode="decimal"
       aria-invalid={invalid}
       aria-errormessage={invalid ? errorId : undefined}
-      onChange={(event) => { setInvalid(false); setText(event.target.value); }}
-      onBlur={commit}
-      onKeyDown={(event) => { if (event.key === 'Enter') event.currentTarget.blur(); if (event.key === 'Escape') { setInvalid(false); setText(formatLengthInput(value)); event.currentTarget.blur(); } }}
+      onChange={(event) => { dirty.current = true; setInvalid(false); setText(event.currentTarget.value); }}
+      onBlur={(event) => commit(event.currentTarget.value)}
+      onKeyDown={(event) => {
+        if (event.nativeEvent.isComposing) return;
+        if (event.key === 'Enter') {
+          event.preventDefault();
+          event.currentTarget.blur();
+        } else if (event.key === 'Escape') {
+          event.preventDefault();
+          event.stopPropagation();
+          dirty.current = false;
+          setInvalid(false);
+          setText(formatLengthInput(value));
+          event.currentTarget.blur();
+        }
+      }}
     />
     {invalid && <span id={errorId} className="sr-only" role="alert">長さの入力形式が正しくありません。元の値へ戻しました。</span>}
   </>;
