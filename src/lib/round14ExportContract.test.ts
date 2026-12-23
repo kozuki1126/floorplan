@@ -98,7 +98,7 @@ it('splits actual plan dimension strokes exactly once and emits native PDF paths
   const root=parseSvg(buildPlanSvg(document,{levelId:'level_ground',drawingScaleMode:'jis'}));
   const snapshot=JSON.stringify(root),split=splitOverallDimensionsForPdf(root);
   expect(split).not.toBeNull();expect(split!.vectorLines).toHaveLength(10);
-  expect(split!.vectorLabels.map(l=>l.text)).toEqual(['0','5m']);
+  expect(split!.vectorLabels.map(l=>l.text)).toEqual(['0','5m','1','2','3','4']);
   const japanese=splitOverallDimensionsForPdf(root,true)!;
   const jpLabels=japanese.vectorLabels.filter(l=>l.font==='draft-jp');
   expect(jpLabels.map(l=>l.text)).toEqual(['外形幅 12000','外形奥行 16000','▼ 道路・入口側']);
@@ -151,6 +151,13 @@ it('splits actual plan dimension strokes exactly once and emits native PDF paths
   });
   expect(bar.children.some(n=>n.attributes['data-role']==='scale-bar-start-label'||n.attributes['data-role']==='scale-bar-end-label')).toBe(false);
   const originalBar=root.children.find(n=>n.attributes['data-role']==='scale-bar')!;
+  expect(bar.children.filter(n=>n.attributes['data-role']==='scale-bar-intermediate-label')).toHaveLength(0);
+  const nativeIntermediate=split!.vectorLabels.slice(2);
+  nativeIntermediate.forEach((label,i)=>{expect(label.xMm).toBeCloseTo(scaleRects[i+1]!.xMm,6);expect(label.yMm).toBeCloseTo(split!.vectorLabels[0]!.yMm,6);});
+  const shiftedMark={...originalBar,children:originalBar.children.map(n=>n.attributes['data-role']==='scale-bar-intermediate-label'&&n.attributes['data-meter-mark']==='2'?{...n,attributes:{...n.attributes,x:String(Number(n.attributes.x)+1)}}:n)};
+  const shiftedSplit=splitOverallDimensionsForPdf({...root,children:root.children.map(n=>n===originalBar?shiftedMark:n)})!;
+  expect(shiftedSplit.vectorLabels).toHaveLength(0);expect(shiftedSplit.vectorRects.filter(r=>r.fillRgb)).toHaveLength(0);
+  expect(shiftedSplit.rasterRoot.children.find(n=>n.attributes['data-role']==='scale-bar')?.children.filter(n=>n.attributes['data-role']==='scale-bar-intermediate-label')).toHaveLength(4);
   const badBar={...originalBar,children:originalBar.children.map(n=>n.attributes['data-role']==='scale-bar-segment'&&n.attributes['data-segment-index']==='2'?{...n,attributes:{...n.attributes,fill:'#ff0000'}}:n)};
   const badSplit=splitOverallDimensionsForPdf({...root,children:root.children.map(n=>n===originalBar?badBar:n)})!;
   expect(badSplit.vectorRects.filter(r=>r.fillRgb)).toHaveLength(0);expect(badSplit.vectorLabels).toHaveLength(0);
@@ -207,7 +214,7 @@ it('splits actual plan dimension strokes exactly once and emits native PDF paths
   const frameScale=72/25.4;
   [frame.xMm*frameScale,(297-frame.yMm)*frameScale,frame.widthMm*frameScale,-frame.heightMm*frameScale].forEach((v,j)=>expect(Number(nativeFrame[0]![j+1])).toBeCloseTo(v,2));
   const textBlocks=[...page.matchAll(/\bBT\b[\s\S]*?\bET\b/g)];
-  expect(textBlocks).toHaveLength(2);
+  expect(textBlocks).toHaveLength(6);
   textBlocks.forEach((m,i)=>{
     const label=split!.vectorLabels[i]!;
     expect(m[0]).toContain(`(${label.text}) Tj`);

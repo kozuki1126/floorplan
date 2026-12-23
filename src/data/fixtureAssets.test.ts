@@ -257,3 +257,10 @@ it('lists the open top fitting room with the separately sold curtain absent',()=
   expect(p.sourceNote).toContain('別売カーテンなし');
   expect(resolveAssetRenderProfile(p.id)).toEqual({shapeKey:'fitting-room-curtainless-open-top',placementMode:'floor'});
 });
+
+it('lists mirrored shoe-fitting stool as a visual floor display, not a dining table',()=>{
+  const p=FIXTURE_ASSET_PRESETS.find(p=>p.id==='storeexpress-61-139-7-1-shoe-mirror-stool')!;
+  expect([p.kind,p.widthMm,p.depthMm,p.heightMm]).toEqual(['custom',760,355,400]);
+  expect(p.sourceNote).toContain('鏡面280×310mm');
+  expect(resolveAssetRenderProfile(p.id)).toEqual({shapeKey:'shoe-mirror-stool-dual-ended',placementMode:'floor'});
+});

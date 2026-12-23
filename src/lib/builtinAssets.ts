@@ -1,3 +1,5 @@
+import shoeMirrorStoolNearUrl from '../assets/builtin/storeexpress-61-139-7-1-shoe-mirror-stool-v0.1.1-near.glb?inline';
+import shoeMirrorStoolFarUrl from '../assets/builtin/storeexpress-61-139-7-1-shoe-mirror-stool-v0.1.1-far.glb?inline';
 import fittingRoomNearUrl from '../assets/builtin/storeexpress-61-427-34-1-white-curtainless-v0.1.3-near.glb?inline';
 import fittingRoomFarUrl from '../assets/builtin/storeexpress-61-427-34-1-white-curtainless-v0.1.3-far.glb?inline';
 import garmentRackNearUrl from '../assets/builtin/storeexpress-61-818-91-2-black-min1160-v0.1.2-near.glb?inline';
@@ -117,6 +119,8 @@ function record(presetId:string,lod:VerifiedNativeAsset['lod'],name:string,url:s
   };
 }
 const records=Object.freeze([
+  record('storeexpress-61-139-7-1-shoe-mirror-stool','near','61-139-7-1（組込・双方向鏡）',shoeMirrorStoolNearUrl,'0.1.1'),
+  record('storeexpress-61-139-7-1-shoe-mirror-stool','far','61-139-7-1（組込・軽量）',shoeMirrorStoolFarUrl,'0.1.1'),
   record('storeexpress-61-427-34-1-white-curtainless','near','61-427-34-1（組込・詳細床質感）',fittingRoomNearUrl,'0.1.3'),
   record('storeexpress-61-427-34-1-white-curtainless','far','61-427-34-1（組込・軽量）',fittingRoomFarUrl,'0.1.3'),
   record('storeexpress-61-818-91-2-black-min1160','near','61-818-91-2（組込・最低高固定）',garmentRackNearUrl,'0.1.2'),

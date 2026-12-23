@@ -4083,6 +4083,12 @@ function FixturePlanSymbol({ fixture, scale }: { fixture: Fixture; scale: number
     </g>;
   }
 
+  if (symbol === 'shoe-mirror-stool-dual-ended') {
+    return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
+      <rect x={cx-width*160/760} y={cy-depth*150/355} width={width*320/760} height={depth*300/355} rx={Math.min(width,depth)*14/355}/>
+      {[-1,1].map(d=><rect key={d} x={cx+width*(d*255-89)/760} y={cy-depth*140/355} width={width*178/760} height={depth*280/355}/>)}
+    </g>;
+  }
   if (symbol === 'fitting-room-curtainless-open-top') {
     return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
       <path d={`M ${x+width*60/870},${y} H ${x} V ${y+depth} H ${x+width} V ${y} H ${x+width*810/870}`}/>

@@ -806,6 +806,9 @@ function fixtureSymbolSvg(fixture: Fixture, sx: (m: number) => number, sy: (m: n
   if (fixture.kind === 'sofa') {
     return [open, `<rect x="${x + inset}" y="${y + inset}" width="${Math.max(1, width - inset * 2)}" height="${Math.max(1, depth - inset * 2)}" rx="${Math.min(width, depth) * 0.14}"/>`, `<line x1="${cx}" y1="${y + inset}" x2="${cx}" y2="${y + depth - inset}"/>`, `<line x1="${x + inset}" y1="${y + depth * 0.3}" x2="${x + width - inset}" y2="${y + depth * 0.3}"/>`, close];
   }
+  if (symbol === 'shoe-mirror-stool-dual-ended') {
+    return [open,`<rect data-role="fixture-shoe-stool-seat" x="${cx-width*160/760}" y="${cy-depth*150/355}" width="${width*320/760}" height="${depth*300/355}" rx="${Math.min(width,depth)*14/355}"/>`,...[-1,1].map(d=>`<rect data-role="fixture-shoe-stool-end-mirror" x="${cx+width*(d*255-89)/760}" y="${cy-depth*140/355}" width="${width*178/760}" height="${depth*280/355}"/>`),close];
+  }
   if (symbol === 'fitting-room-curtainless-open-top') {
     return [open,`<path data-role="fixture-fitting-room-open-walls" d="M ${x+width*60/870},${y} H ${x} V ${y+depth} H ${x+width} V ${y} H ${x+width*810/870}"/>`,`<rect data-role="fixture-fitting-room-stage" x="${x+width*25/870}" y="${y+depth*37.5/900}" width="${width*820/870}" height="${depth*825/900}"/>`,close];
   }
@@ -2228,6 +2231,10 @@ export function buildPlanSvg(document: FloorplanDocument, options: PlanSvgOption
     ...Array.from({ length: scaleSegments }, (_, index) => `<rect data-role="scale-bar-segment" data-segment-index="${index}" x="${scaleBarX + index * scaleSegmentWidth}" y="${scaleBarY}" width="${scaleSegmentWidth}" height="9" fill="${index % 2 === 0 ? '#26342f' : '#ffffff'}" stroke="#26342f" stroke-width="1.2"/>`),
     `<text data-role="scale-bar-start-label" x="${scaleBarX}" y="${scaleBarY + 25}" text-anchor="middle" font-size="${MIN_PRINT_TEXT}" fill="#354249">0</text>`,
     `<text data-role="scale-bar-end-label" x="${scaleBarX + scaleBarMeters * scale}" y="${scaleBarY + 25}" text-anchor="middle" font-size="${MIN_PRINT_TEXT}" fill="#354249">${scaleBarMeters}m</text>`,
+    // One-metre marks only in the dedicated sheet margin with enough print
+    // separation. The full physical bar and its alternating fills are unchanged.
+    ...(facadeUsesBottomRail && scaleBarMeters === 5 && scaleSegmentWidth >= 30
+      ? [1, 2, 3, 4].map(meter => `<text data-role="scale-bar-intermediate-label" data-meter-mark="${meter}" x="${scaleBarX + meter * scale}" y="${scaleBarY + 25}" text-anchor="middle" font-size="${MIN_PRINT_TEXT}" fill="#354249">${meter}</text>`) : []),
     `</g>`,
   );
 

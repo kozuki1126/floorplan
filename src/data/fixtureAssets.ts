@@ -33,6 +33,14 @@ export const ASSET_CATEGORY_ORDER: AssetCategory[] = ['pos', 'kitchen', 'refrige
 
 export const FIXTURE_ASSET_PRESETS: FixtureAssetPreset[] = [
   {
+    id: 'storeexpress-61-139-7-1-shoe-mirror-stool', category: 'display',
+    label: '61-139-7-1 靴売場用ミラー付きスツール（黒座面）',
+    manufacturer: 'ストア・エキスプレス', model: '61-139-7-1', kind: 'custom',
+    widthMm: 760, depthMm: 355, heightMm: 400, color: '#252629',
+    sourceUrl: 'https://www.store-express.com/shop/g/g61-139-7-1/',
+    sourceNote: '公称760×355×400mm、鏡面280×310mm、クローム鋼・黒合成皮革座面。左右鏡・傾き・部材は独自近似。鏡は反射近似のみ。支持先対象外。光学・耐荷重・人間工学・施工未認証。',
+  },
+  {
     id: 'storeexpress-61-427-34-1-white-curtainless', category: 'display',
     label: '61-427-34-1 木製フィッティングルーム（白・カーテンなし）',
     manufacturer: 'ストア・エキスプレス', model: '61-427-34-1', kind: 'custom',
@@ -1120,6 +1128,7 @@ export interface AssetRenderProfile {
 }
 
 const ASSET_RENDER_PROFILES: Record<string, AssetRenderProfile> = {
+  'storeexpress-61-139-7-1-shoe-mirror-stool': { shapeKey: 'shoe-mirror-stool-dual-ended', placementMode: 'floor' },
   'storeexpress-61-427-34-1-white-curtainless': { shapeKey: 'fitting-room-curtainless-open-top', placementMode: 'floor' },
   'storeexpress-61-818-91-2-black-min1160': { shapeKey: 'garment-rack-h-base-min1160', placementMode: 'floor' },
   'yamato-sl20-red-darkgray-folded': { shapeKey: 'shopping-basket-perforated-folded', placementMode: 'surface' },

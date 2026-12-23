@@ -134,8 +134,8 @@ function splitScaleLabels(root: SvgNode): { rasterRoot:SvgNode; vectorLabels:Pdf
   if(!allowed(bar.attributes,['data-role','data-annotation-rail','aria-label']))return unchanged;
   const get=(role:string)=>bar.children.filter(n=>n.attributes['data-role']===role);
   const starts=get('scale-bar-start-label'),ends=get('scale-bar-end-label');
-  const segments=get('scale-bar-segment'),titles=get('scale-bar-title');
-  if(starts.length!==1||ends.length!==1||titles.length!==1||!(segments.length===2||segments.length===5)||bar.children.length!==segments.length+3)return unchanged;
+  const segments=get('scale-bar-segment'),titles=get('scale-bar-title'),intermediates=get('scale-bar-intermediate-label');
+  if(starts.length!==1||ends.length!==1||titles.length!==1||!(segments.length===2||segments.length===5)||!(intermediates.length===0||intermediates.length===4)||bar.children.length!==segments.length+3+intermediates.length)return unchanged;
   const sx=PLAN_SVG_PHYSICAL_SIZE.widthMm/PLAN_SVG_SIZE.width;
   const sy=PLAN_SVG_PHYSICAL_SIZE.heightMm/PLAN_SVG_SIZE.height;
   const vectorLabels:PdfScaleLabel[]=[];
@@ -159,6 +159,16 @@ function splitScaleLabels(root: SvgNode): { rasterRoot:SvgNode; vectorLabels:Pdf
     if(i>0&&Math.abs(Number(a.x)-Number(segments[i-1]!.attributes.x)-Number(segments[i-1]!.attributes.width))>0.001)return unchanged;
   }
   if(![first.x,first.y,last.x,last.width].every(finite)||Math.abs(start.xMm-Number(first.x)*sx)>0.001||Math.abs(end.xMm-(Number(last.x)+Number(last.width))*sx)>0.001||Math.abs(start.yMm-(Number(first.y)+25)*sy)>0.001||Math.abs(end.yMm-start.yMm)>0.001)return unchanged;
+  if(intermediates.length){
+    if(bar.attributes['data-annotation-rail']!=='top-sheet-margin'||end.text!=='5m'||segments.length!==5||(end.xMm-start.xMm)/5<9-1e-6)return unchanged;
+    for(const [i,node] of intermediates.entries()){
+      const a=node.attributes,mark=String(i+1);
+      if(node.name!=='text'||!allowed(a,['data-role','data-meter-mark','x','y','text-anchor','font-size','fill'])||a['data-meter-mark']!==mark||a['text-anchor']!=='middle'||a['font-size']!=='14'||a.fill!==starts[0]!.attributes.fill||!finite(a.x)||!finite(a.y)||node.children.length!==1||node.children[0]!.name!=='#text'||node.children[0]!.text!==mark)return unchanged;
+      const xMm=Number(a.x)*sx,yMm=Number(a.y)*sy;
+      if(Math.abs(xMm-(start.xMm+(end.xMm-start.xMm)*(i+1)/5))>0.001||Math.abs(xMm-Number(segments[i+1]!.attributes.x)*sx)>0.001||Math.abs(yMm-start.yMm)>0.001)return unchanged;
+      vectorLabels.push({text:mark,xMm,yMm,fontSizePt:start.fontSizePt,rgb:start.rgb});
+    }
+  }
   const vectorRects:PdfScaleRect[]=[];
   // Only the dedicated clear sheet margin has verified stacking order.
   const moveRects=bar.attributes['data-annotation-rail']==='top-sheet-margin';
@@ -174,7 +184,7 @@ function splitScaleLabels(root: SvgNode): { rasterRoot:SvgNode; vectorLabels:Pdf
       vectorRects.push({xMm:x*sx,yMm:y*sy,widthMm:w*sx,heightMm:h*sy,strokeWidthMm:1.2*sx,fillRgb:toRgb(a.fill!),strokeRgb:toRgb(a.stroke!)});
     }
   }
-  const cleanBar={...bar,children:bar.children.filter(n=>n!==starts[0]&&n!==ends[0]&&(!moveRects||!segments.includes(n)))};
+  const cleanBar={...bar,children:bar.children.filter(n=>n!==starts[0]&&n!==ends[0]&&!intermediates.includes(n)&&(!moveRects||!segments.includes(n)))};
   return { rasterRoot:{...root,children:root.children.map(n=>n===bar?cleanBar:n)}, vectorLabels,vectorRects };
 }
 

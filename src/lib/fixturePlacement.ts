@@ -173,6 +173,42 @@ export function isVisualOnlyGarmentRack(fixture:Fixture):boolean {return fixture
 export const VISUAL_ONLY_FITTING_ROOM_PRESET_ID='storeexpress-61-427-34-1-white-curtainless';
 export function isVisualOnlyFittingRoom(fixture:Fixture):boolean {return fixture.assetPresetId===VISUAL_ONLY_FITTING_ROOM_PRESET_ID||String(fixture.shapeKey)==='fitting-room-curtainless-open-top';}
 
+export const VISUAL_ONLY_SHOE_MIRROR_STOOL_PRESET_ID='storeexpress-61-139-7-1-shoe-mirror-stool';
+export function isVisualOnlyShoeMirrorStool(fixture:Fixture):boolean {return fixture.assetPresetId===VISUAL_ONLY_SHOE_MIRROR_STOOL_PRESET_ID||String(fixture.shapeKey)==='shoe-mirror-stool-dual-ended';}
+
+/** Read-only 2D local ±X end reference. Clip neighbour polygons to the
+ * longitudinal strip (local ±depth/2) before measuring along X. No ray/visibility
+ * or validated user clearance; walls and architectural blockers aren't included. */
+export function measureFixtureLongitudinalEndClearance(source:Fixture,fixtures:readonly Fixture[]){
+  if(fixturePlacementMode(source)!=='floor'||source.phase==='demolish'||source.supportFixtureId||source.hostWallId
+    ||![source.x,source.y,source.width,source.depth,source.rotation].every(Number.isFinite)||source.width<=0||source.depth<=0)return null;
+  const cx=source.x+source.width/2,cy=source.y+source.depth/2,rad=source.rotation*Math.PI/180,c=Math.cos(rad),s=Math.sin(rad);
+  const local=(p:Point):Point=>({x:(p.x-cx)*c+(p.y-cy)*s,y:-(p.x-cx)*s+(p.y-cy)*c});
+  const clip=(poly:Point[],limit:number,above:boolean):Point[]=>{
+    const out:Point[]=[];if(!poly.length)return out;
+    const within=(p:Point)=>above?p.y>=limit:p.y<=limit;
+    for(let i=0;i<poly.length;i++){const a=poly[i],b=poly[(i+1)%poly.length],aIn=within(a),bIn=within(b);
+      if(aIn)out.push(a);
+      if(aIn!==bIn){const t=(limit-a.y)/(b.y-a.y);out.push({x:a.x+(b.x-a.x)*t,y:limit});}
+    }return out;
+  };
+  const candidates=fixtures.filter(peer=>isFloorFixtureAlignmentReference(source,peer)).map(peer=>{
+    const strip=clip(clip(fixturePolygon(peer).map(local),-source.depth/2,true),source.depth/2,false);
+    return strip.length?{peer,min:Math.min(...strip.map(p=>p.x)),max:Math.max(...strip.map(p=>p.x))}:null;
+  }).filter((v):v is NonNullable<typeof v>=>v!==null);
+  const normalize=(a:number)=>((a%360)+360)%360;
+  return ([-1,1] as const).map(sign=>{
+    const end=sign*source.width/2;
+    const nearest=candidates.map(({peer,min,max})=>{
+      const reaches=sign===1?max>=end-1e-9:min<=end+1e-9;
+      if(!reaches)return null;
+      const raw=sign===1?min-end:end-max;
+      return {id:peer.id,name:peer.name,gap:raw<=1e-9?0:raw,relation:raw< -1e-9?'crosses-end' as const:raw<=1e-9?'touching-end' as const:'separated' as const};
+    }).filter((v):v is NonNullable<typeof v>=>v!==null).sort((a,b)=>a.gap-b.gap||Number(b.relation==='crosses-end')-Number(a.relation==='crosses-end')||a.id.localeCompare(b.id))[0]??null;
+    return {sign,heading:normalize(source.rotation+(sign===1?0:180)),point:{x:cx+c*end,y:cy+s*end},nearest};
+  });
+}
+
 export const COLD_WORKTABLE_PRESET_ID='hoshizaki-rt120mncgml';
 export function isColdWorktableFixture(fixture:Fixture):boolean {
   return fixture.assetPresetId===COLD_WORKTABLE_PRESET_ID||String(fixture.shapeKey)==='cold-worktable-closed';
@@ -181,7 +217,7 @@ export function isColdWorktableFixture(fixture:Fixture):boolean {
  * body/deck D600 excludes 26mm front handle protrusion. Exact ID/dimensions only. */
 export type FixtureSupportPlane={x:number;y:number;width:number;depth:number;rotation:number;height:number;strict:boolean};
 export function fixtureSupportPlane(fixture:Fixture):FixtureSupportPlane|null {
-  if(isVisualOnlyRiceCart(fixture)||isVisualOnlyHandwashStand(fixture)||isVisualOnlyWastebin(fixture)||isVisualOnlyTeaDispenser(fixture)||isVisualOnlyKnifeCabinet(fixture)||isVisualOnlyDishDispenser(fixture)||isVisualOnlyXCart(fixture)||isVisualOnlyUmbrellaStand(fixture)||isVisualOnlyGuidePole(fixture)||isVisualOnlySign(fixture)||isVisualOnlyBakeryCart(fixture)||isVisualOnlySupportChair(fixture)||isVisualOnlyThreeSeatBench(fixture)||isVisualOnlyShoppingCart(fixture)||isVisualOnlyFoldedBasket(fixture)||isVisualOnlyGarmentRack(fixture)||isVisualOnlyFittingRoom(fixture)||fixture.phase==='demolish')return null;
+  if(isVisualOnlyRiceCart(fixture)||isVisualOnlyHandwashStand(fixture)||isVisualOnlyWastebin(fixture)||isVisualOnlyTeaDispenser(fixture)||isVisualOnlyKnifeCabinet(fixture)||isVisualOnlyDishDispenser(fixture)||isVisualOnlyXCart(fixture)||isVisualOnlyUmbrellaStand(fixture)||isVisualOnlyGuidePole(fixture)||isVisualOnlySign(fixture)||isVisualOnlyBakeryCart(fixture)||isVisualOnlySupportChair(fixture)||isVisualOnlyThreeSeatBench(fixture)||isVisualOnlyShoppingCart(fixture)||isVisualOnlyFoldedBasket(fixture)||isVisualOnlyGarmentRack(fixture)||isVisualOnlyFittingRoom(fixture)||isVisualOnlyShoeMirrorStool(fixture)||fixture.phase==='demolish')return null;
   const mode=fixturePlacementMode(fixture);
   if(mode==='wall'||mode==='ceiling')return null;
   if(isColdWorktableFixture(fixture)){

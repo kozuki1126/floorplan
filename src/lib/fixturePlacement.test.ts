@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Fixture, Level, Opening, Wall } from '../types';
-import { applyFixturePatch, findSupportFixture, fixtureMountingHeight, fixturePlacementBaseElevation, isValidFixtureSupport, normalizeFixtureSupportGraph, hasValidWallFixtureHost, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureWallGap, planFloorFixtureReferenceAlignment, measureFloorFixturePair, hasValidCeilingPanelHost, ceilingPanelHostElevation, measureFloorFixtureWall, measureSurfaceFixtureSupport, planSurfaceFixtureEdgeAlignment, measureSurfaceSiblingSpacing, planSurfaceFixtureSideDuplicate, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, isSupportFixture, isVisualOnlyRiceCart, hasGroundedGeometricSupport, planSupportedFixtureRotationGesture, planSurfaceFixtureLocalNudge, fixtureSupportPlane, placeFixtureOnSupport, coldWorktableDeckOverlay, isVisualOnlyHandwashStand, isVisualOnlyWastebin, isVisualOnlyTeaDispenser, isVisualOnlyKnifeCabinet, isVisualOnlyDishDispenser, isVisualOnlyXCart, isVisualOnlyUmbrellaStand, isVisualOnlyGuidePole, isVisualOnlySign, isVisualOnlyBakeryCart, isVisualOnlySupportChair, isVisualOnlyThreeSeatBench, isVisualOnlyShoppingCart, isVisualOnlyFoldedBasket, isVisualOnlyGarmentRack, isVisualOnlyFittingRoom, parseFloorWallGapMm, measureFixtureAuthoredEnvelope } from './fixturePlacement';
+import { applyFixturePatch, findSupportFixture, fixtureMountingHeight, fixturePlacementBaseElevation, isValidFixtureSupport, normalizeFixtureSupportGraph, hasValidWallFixtureHost, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureWallGap, planFloorFixtureReferenceAlignment, measureFloorFixturePair, hasValidCeilingPanelHost, ceilingPanelHostElevation, measureFloorFixtureWall, measureSurfaceFixtureSupport, planSurfaceFixtureEdgeAlignment, measureSurfaceSiblingSpacing, planSurfaceFixtureSideDuplicate, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, isSupportFixture, isVisualOnlyRiceCart, hasGroundedGeometricSupport, planSupportedFixtureRotationGesture, planSurfaceFixtureLocalNudge, fixtureSupportPlane, placeFixtureOnSupport, coldWorktableDeckOverlay, isVisualOnlyHandwashStand, isVisualOnlyWastebin, isVisualOnlyTeaDispenser, isVisualOnlyKnifeCabinet, isVisualOnlyDishDispenser, isVisualOnlyXCart, isVisualOnlyUmbrellaStand, isVisualOnlyGuidePole, isVisualOnlySign, isVisualOnlyBakeryCart, isVisualOnlySupportChair, isVisualOnlyThreeSeatBench, isVisualOnlyShoppingCart, isVisualOnlyFoldedBasket, isVisualOnlyGarmentRack, isVisualOnlyFittingRoom, isVisualOnlyShoeMirrorStool, measureFixtureLongitudinalEndClearance, parseFloorWallGapMm, measureFixtureAuthoredEnvelope } from './fixturePlacement';
 
 function makeFixture(patch: Partial<Fixture> & Pick<Fixture, 'id'>): Fixture {
   const { id, ...rest } = patch;
@@ -773,4 +773,34 @@ it('curtainless fitting room has no support plane even with forged counter metad
  for(const candidate of [room,{...room,shapeKey:'worktable-open' as const},{...room,assetPresetId:undefined,shapeKey:'fitting-room-curtainless-open-top' as Fixture['shapeKey']}]){
   expect(isVisualOnlyFittingRoom(candidate)).toBe(true);expect(fixtureSupportPlane(candidate)).toBeNull();expect(isValidFixtureSupport([candidate,child],child,candidate)).toBe(false);expect(normalizeFixtureSupportGraph([candidate,child])[1].supportFixtureId).toBeUndefined();
  }
+});
+
+it('shoe mirror stool must not act as equipment support, even with conflicting metadata',()=>{
+ const stool=makeFixture({id:'stool',kind:'counter',assetPresetId:'storeexpress-61-139-7-1-shoe-mirror-stool'});
+ const child=makeFixture({id:'load',placementMode:'surface',supportFixtureId:stool.id,width:.1,depth:.1});
+ for(const candidate of [stool,{...stool,shapeKey:'worktable-open' as const},{...stool,assetPresetId:undefined,shapeKey:'shoe-mirror-stool-dual-ended' as Fixture['shapeKey']}]){
+  expect(isVisualOnlyShoeMirrorStool(candidate)).toBe(true);expect(fixtureSupportPlane(candidate)).toBeNull();expect(isValidFixtureSupport([candidate,child],child,candidate)).toBe(false);expect(normalizeFixtureSupportGraph([candidate,child])[1].supportFixtureId).toBeUndefined();
+ }
+});
+it('measures local strip projection for both rotated ends, ignoring off-strip and other-level peers',()=>{
+ const source=makeFixture({id:'source',x:2,y:2,width:1,depth:.5,rotation:37.125,placementMode:'floor'});
+ const rad=source.rotation*Math.PI/180,c=Math.cos(rad),s=Math.sin(rad),cx=2.5,cy=2.25;
+ const peer=(id:string,x:number,y:number,overrides:Partial<Fixture>={})=>makeFixture({id,name:id,placementMode:'floor',x:cx+x*c-y*s-.1,y:cy+x*s+y*c-.1,width:.2,depth:.2,rotation:37.125,levelId:source.levelId,...overrides});
+ const before=JSON.stringify(source);
+ const refs=[source,peer('plus',.7234,0),peer('minus',-.9,0,{locked:true}),peer('off-strip',.65,.5),peer('upstairs',.65,0,{levelId:'other'}),peer('removed',.65,0,{phase:'demolish'}),peer('surface',.65,0,{placementMode:'surface'})];
+ const m=measureFixtureLongitudinalEndClearance(source,refs)!;
+ expect(m[0].heading).toBeCloseTo(217.125,12);expect(m[1].heading).toBeCloseTo(37.125,12);expect(m[1].point.x).toBeCloseTo(cx+c*.5,12);expect(m[1].point.y).toBeCloseTo(cy+s*.5,12);
+ expect(m[0].nearest?.id).toBe('minus');expect(m[0].nearest?.gap).toBeCloseTo(.3,12);
+ expect(m[1].nearest?.id).toBe('plus');expect(m[1].nearest?.gap).toBeCloseTo(.1234,12);
+ expect(measureFixtureLongitudinalEndClearance(source,[source,peer('cross',.53,0)])![1].nearest).toMatchObject({gap:0,relation:'crosses-end'});
+ expect(measureFixtureLongitudinalEndClearance(source,[source,peer('touch',.6,0)])![1].nearest).toMatchObject({gap:0,relation:'touching-end'});
+ expect(measureFixtureLongitudinalEndClearance(source,[source])!.every(end=>end.nearest===null)).toBe(true);
+ expect(measureFixtureLongitudinalEndClearance({...source,rotation:NaN},refs)).toBeNull();
+ expect(JSON.stringify(source)).toBe(before);
+});
+it('strip clipping excludes the nearest projected vertex outside transverse span',()=>{
+ const source=makeFixture({id:'source',x:0,y:0,width:1,depth:.2,rotation:0,placementMode:'floor'});
+ const peer=makeFixture({id:'diagonal',x:1.5,y:.1,width:.4,depth:.4,rotation:45,placementMode:'floor'});
+ const m=measureFixtureLongitudinalEndClearance(source,[source,peer])!;
+ expect(m[1].nearest?.gap).toBeCloseTo(1.2-.4/Math.sqrt(2)+.1-.5,12);
 });

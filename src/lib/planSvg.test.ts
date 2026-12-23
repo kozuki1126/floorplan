@@ -1542,6 +1542,13 @@ describe('derived grayscale drawing preview', () => {
 });
 
 describe('dedicated top margin scale-bar', () => {
+  it('does not crowd intermediate metre numbers at a compressed print scale', () => {
+    const svg=buildPlanSvg(floorplan({ project: { ...project, frontage: 120, depth: 160 } }));
+    expect(Number(svg.match(/data-scale-denominator="([^"]+)"/)?.[1])).toBeGreaterThanOrEqual(200);
+    expect(svg).toContain('data-role="scale-bar-start-label"');
+    expect(svg).toContain('data-role="scale-bar-end-label"');
+    expect(svg).not.toContain('data-role="scale-bar-intermediate-label"');
+  });
   it.each([[10, 8], [12, 16]] as const)('keeps callouts clear at %sm × %sm without changing its physical length', (frontage, depth) => {
     const svg = buildPlanSvg(floorplan({ project: { ...project, frontage, depth } }));
     expect(svg).toContain('data-role="facade-design-label" data-annotation-rail="bottom-exterior"');
@@ -1562,6 +1569,13 @@ describe('dedicated top margin scale-bar', () => {
     const denominator = Number(svg.match(/data-scale-denominator="([^"]+)"/)?.[1]);
     expect(segmentWidths).toHaveLength(5);
     expect(segmentWidths.reduce((sum,x)=>sum+x,0) * 420/1400).toBeCloseTo(5000/denominator,6);
+    const marks=[...svg.matchAll(/data-role="scale-bar-intermediate-label" data-meter-mark="(\d+)" x="([^"]+)" y="([^"]+)"[^>]*>(\d+)<\/text>/g)];
+    expect(marks.map(m=>m[1])).toEqual(['1','2','3','4']);
+    marks.forEach((m,i)=>{
+      expect(m[4]).toBe(m[1]);
+      expect(Number(m[2])-roleNumber('scale-bar-start-label','x')).toBeCloseTo((i+1)*1000/denominator/(420/1400),6);
+      expect(Number(m[3])).toBe(startLabelY);
+    });
   });
 });
 
@@ -1818,4 +1832,11 @@ it('draws fitting room three open walls and stage without a curtain',()=>{
   const svg=buildPlanSvg(floorplan({zones:[],fixtures:[p]}));
   expect(svg.match(/<path data-role="fixture-fitting-room-open-walls"[^>]+>/g)).toHaveLength(1);
   expect(svg.match(/<rect data-role="fixture-fitting-room-stage"[^>]+>/g)).toHaveLength(1);
+});
+
+it('draws shoe-fitting stool center cushion and two distinct end mirrors',()=>{
+  const p:Fixture={...fixture,id:'shoe-test',kind:'custom',phase:'new',name:'61-139-7-1',assetPresetId:'storeexpress-61-139-7-1-shoe-mirror-stool',shapeKey:'shoe-mirror-stool-dual-ended',placementMode:'floor',width:.760,depth:.355,height:.400,rotation:180};
+  const svg=buildPlanSvg(floorplan({zones:[],fixtures:[p]}));
+  expect(svg.match(/<rect data-role="fixture-shoe-stool-seat"[^>]+>/g)).toHaveLength(1);
+  expect(svg.match(/<rect data-role="fixture-shoe-stool-end-mirror"[^>]+>/g)).toHaveLength(2);
 });
