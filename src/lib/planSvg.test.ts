@@ -1472,3 +1472,28 @@ it('does not assume rectangular witness origins for an L-shaped shell',()=>{
   expect(svg).not.toContain('data-role="frontage-dimension-witness"');
   expect(svg).not.toContain('data-role="depth-dimension-witness"');
 });
+
+it('prints an actual table-only footprint and standalone rotated chair without implied seats',()=>{
+  const exact: Fixture={...fixture,id:'exact-table',name:'SANDSBERG',kind:'table4',assetPresetId:'ikea-sandsberg-09420394-black',x:1,y:1,width:1.1,depth:0.67,rotation:0,phase:'new'};
+  const chair: Fixture={...fixture,id:'standalone-chair',name:'椅子',kind:'chair',x:4,y:3,width:0.39,depth:0.47,height:0.77,rotation:37,phase:'new'};
+  const svg=buildPlanSvg(floorplan({zones:[],fixtures:[exact,chair]}));
+  expect(svg).toContain('data-role="fixture-table-only-top" data-fixture-id="exact-table"');
+  expect(svg).not.toContain('data-role="fixture-bundled-seat"');
+  expect(svg).toContain('data-role="fixture-chair-seat" data-fixture-id="standalone-chair"');
+  expect(svg).toContain('data-role="fixture-chair-back"');
+  const scale=Number(svg.match(/data-scale-svg-units-per-meter="([^"]+)"/)?.[1]);
+  for(const f of [exact,chair]){
+    const points=svg.match(new RegExp(`<polygon points="([^"]+)"[^>]*data-fixture-id="${f.id}"`))?.[1];
+    expect(points).toBeTruthy();
+    const vertices=points!.split(' ').map(p=>p.split(',').map(Number));
+    expect(vertices).toHaveLength(4);
+    const distance=(a:number[],b:number[])=>Math.hypot(a[0]!-b[0]!,a[1]!-b[1]!)/scale;
+    const edges=[distance(vertices[0]!,vertices[1]!),distance(vertices[1]!,vertices[2]!)].sort((a,b)=>a-b);
+    const expected=[f.width,f.depth].sort((a,b)=>a-b);
+    edges.forEach((value,i)=>expect(value).toBeCloseTo(expected[i]!,5));
+  }
+  const generic={...exact,id:'generic-table',assetPresetId:undefined,name:'一般4人テーブル'};
+  const legacy=buildPlanSvg(floorplan({zones:[],fixtures:[generic]}));
+  expect(legacy.match(/data-role="fixture-bundled-seat"/g)).toHaveLength(4);
+  expect(legacy).not.toContain('data-role="fixture-table-only-top"');
+});

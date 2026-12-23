@@ -1,3 +1,4 @@
+import { isTableOnlyFixture } from '../data/fixtures';
 import { forwardRef, useCallback, useEffect, useId, useImperativeHandle, useMemo, useRef, useState } from 'react';
 import type { FormEvent as ReactFormEvent, KeyboardEvent as ReactKeyboardEvent, PointerEvent as ReactPointerEvent, WheelEvent as ReactWheelEvent } from 'react';
 import { Crosshair, Grid3X3, Magnet, ZoomIn, ZoomOut } from 'lucide-react';
@@ -3910,6 +3911,17 @@ function FixturePlanSymbol({ fixture, scale }: { fixture: Fixture; scale: number
   const markerRadius = Math.max(1.5 / scale, Math.min(width, depth) * 0.08);
   const symbol = fixture.shapeKey ?? fixture.kind;
 
+  if (isTableOnlyFixture(fixture)) {
+    return <g pointerEvents="none" aria-hidden="true" opacity={0.72} {...shared}>
+      <rect x={x + inset} y={y + inset} width={width - inset * 2} height={depth - inset * 2} rx={1 / scale} />
+    </g>;
+  }
+  if (fixture.kind === 'chair') {
+    return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
+      <rect x={x + inset} y={y + inset} width={width - inset * 2} height={depth - inset * 2} rx={markerRadius * .45} />
+      <rect x={x + inset} y={y + depth * .76} width={width - inset * 2} height={depth * .12} rx={1 / scale} />
+    </g>;
+  }
   if (fixture.kind === 'table2' || fixture.kind === 'table4' || symbol === 'table-light') {
     const sideSeatW = Math.max(3 / scale, width * 0.14);
     const sideSeatD = Math.max(4 / scale, depth * 0.32);

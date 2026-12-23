@@ -38,3 +38,11 @@ describe('manufacturer drainboard sink variants', () => {
     expect(new Set(FIXTURE_ASSET_PRESETS.map(p=>p.id)).size).toBe(FIXTURE_ASSET_PRESETS.length);
   });
 });
+
+it('keeps the independent chair SKU and table-only SKU separate',()=>{
+  const p=FIXTURE_ASSET_PRESETS.find(p=>p.id==='ikea-sandsberg-chair-80605430-black')!;
+  expect(p.kind).toBe('chair');
+  expect(p.model).toContain('806.054.30');
+  expect([p.widthMm,p.depthMm,p.heightMm]).toEqual([390,470,770]);
+  expect(p.sourceNote).toContain('座面高450mm');
+});

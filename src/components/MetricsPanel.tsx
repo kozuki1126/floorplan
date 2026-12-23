@@ -28,7 +28,7 @@ export function MetricsPanel({ project, zones, fixtures, analysis, scope, onScop
       sub: `売場 ${formatArea(m.salesFloorArea)}`,
     },
     isFood
-      ? { icon: <Armchair size={16} />, label: '想定席数', value: `${m.seats}席`, sub: `席什器 ${formatArea(m.seatArea)}` }
+      ? { icon: <Armchair size={16} />, label: '想定席数', value: `${m.seats}席`, sub: `明示椅子 ${m.explicitChairSeats}席 / その他推計 ${m.seats - m.explicitChairSeats}席` }
       : {
         icon: <ScanLine size={16} />,
         label: 'レジ台数',

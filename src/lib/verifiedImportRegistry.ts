@@ -24,8 +24,12 @@ const worktableNB = { presetId: 'tanico-tre-wt180nb', revision: '0.1.0', dimensi
 // Manufacturer product table plus individual drawing verify the no-backguard RN envelope; R is separate.
 const sinkRN = { presetId: 'maruzen-bsm1-126rn', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 1200, depth: 600, height: 800 }), placementMode: 'floor' as const };
 const sandsberg = { presetId: 'ikea-sandsberg-09420394-black', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 1100, depth: 670, height: 750 }), placementMode: 'floor' as const };
+const sandsbergChair = { presetId: 'ikea-sandsberg-chair-80605430-black', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 390, depth: 470, height: 770 }), placementMode: 'floor' as const };
 const common = { fidelity: Object.freeze({ dimensions: 'manufacturer-listing-verified' }), coordinateSystem: Object.freeze({ anchor: 'support-plane-centered' }) };
 const VERIFIED_NATIVE_ASSETS: readonly VerifiedNativeAsset[] = Object.freeze([
+  Object.freeze({ ...common, ...sandsbergChair, lod: 'near' as const, byteLength: 135500, sha256: 'f9c8f76d7a5fa2f428a572e2b0d3f607be81441ce35d5a6db41a66f6c38a30db' }),
+  Object.freeze({ ...common, ...sandsbergChair, lod: 'mid' as const, byteLength: 48836, sha256: 'b5d022f5d418154b1ba0749044ec2214e2546ac34e1534bd4399511ea5b90726' }),
+  Object.freeze({ ...common, ...sandsbergChair, lod: 'far' as const, byteLength: 26396, sha256: 'bf789ca7a83375441781f3625d96c74c2a62fdc06e19035e907d3ee9431f0dab' }),
   Object.freeze({ ...common, ...sandsberg, lod: 'near' as const, byteLength: 147788, sha256: '1cf0bf4f93e24a33be7ae2eb0ad6fb3a6b01020afe38c7373099c29613d60ea3' }),
   Object.freeze({ ...common, ...sandsberg, lod: 'mid' as const, byteLength: 36432, sha256: 'bde287b6429fac3330da7553fa26c9e88c9fd55b73dccfe58734b53467efa5ae' }),
   Object.freeze({ ...common, ...sandsberg, lod: 'far' as const, byteLength: 14848, sha256: '7cf72586468b62571d3728280c74cf556880704f42864ef2efcbb9daba71870c' }),

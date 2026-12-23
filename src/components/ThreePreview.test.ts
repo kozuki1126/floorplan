@@ -60,6 +60,7 @@ import {
   createCandidateCompilationScene,
   createFastFixtureBatch,
   createFastDiningTableGeometry,
+  setFastFixtureFrontIndicatorsVisible,
   createDetailedExportScene,
   createArchitecturalAlbedoTexture,
   createArchitecturalFloorPresentationMap,
@@ -2213,6 +2214,21 @@ describe('ThreePreview production LOD', () => {
     const dense=createFastFixtureBatch(Array.from({length:30},(_,i)=>({...table4,id:'table-'+String(i).padStart(2,'0')})),project);
     expect((dense.getObjectByName('Fixture_FastBatch_Bodies_table4') as THREE.InstancedMesh).count).toBe(24);
     expect((dense.getObjectByName('Fixture_FastBatch_Bodies') as THREE.InstancedMesh).count).toBe(6);disposeTree(dense);
+  });
+
+  it('uses bounded counter and standalone chair meshes within exact envelopes and suppresses viewing arrows without losing selection',()=>{
+    const project=createDefaultProject('retail');
+    for(const [kind,triangles] of [['counter',60],['chair',72]] as const){const geometry=createFastDiningTableGeometry(kind);expect(geometry.index!.count/3).toBe(triangles);expect(geometry.boundingBox!.max.x).toBeCloseTo(.5);expect(geometry.boundingBox!.max.y).toBeCloseTo(.5);expect(geometry.boundingBox!.max.z).toBeCloseTo(.5);expect(geometry.boundingBox!.min.x).toBeCloseTo(-.5);expect(geometry.boundingBox!.min.y).toBeCloseTo(-.5);expect(geometry.boundingBox!.min.z).toBeCloseTo(-.5);geometry.dispose();}
+    const counter={...createFixture('counter',1,1,'active'),id:'counter'};
+    const chair={...createFixture('chair',3,1,'active'),id:'chair'};
+    const batch=createFastFixtureBatch([counter,chair],project,[],false);
+    const cues=batch.getObjectByName('Fixture_FastBatch_FrontIndicators')!;
+    const counterBody=batch.getObjectByName('Fixture_FastBatch_Bodies_counter') as THREE.InstancedMesh;
+    const chairBody=batch.getObjectByName('Fixture_FastBatch_Bodies_chair') as THREE.InstancedMesh;
+    expect(cues.visible).toBe(false);expect(counterBody.userData.fastDiningSeatCount).toBe(0);expect(chairBody.userData.fastDiningSeatCount).toBe(1);
+    expect(resolveSelectionFromIntersection({object:chairBody,instanceId:0})).toEqual({type:'fixture',id:'chair'});
+    expect(setFastFixtureFrontIndicatorsVisible(batch,true)).toBe(true);expect(cues.visible).toBe(true);
+    expect(setFastFixtureFrontIndicatorsVisible(batch,false)).toBe(true);expect(cues.visible).toBe(false);disposeTree(batch);
   });
 
   it('resolves a surface appliance support across split table/body batches and restores hidden table instances',()=>{
@@ -7138,6 +7154,12 @@ describe('practical bounded native viewport priority', () => {
     const allSeven=fastBuiltinFixtureImportRequests([...fixtures,sinkFixture,ikeaFixture],[...types,sinkType,ikeaType],[...assets,sink,ikea],'active');
     expect(allSeven).toHaveLength(7);expect(allSeven.reduce((n,r)=>n+(r.asset?.byteLength??0),0)).toBe(199488);
     expect(allSeven.at(-1)?.asset?.storageKey).toBe(builtinAssetForPreset('ikea-sandsberg-09420394-black','far')?.storageKey);
+    const chair=builtinAssetForPreset('ikea-sandsberg-chair-80605430-black')!;
+    const chairType={...types[0],id:'chair-type',assetModelId:chair.id};
+    const chairFixture={...fixtures[0],id:'chair-fixture',kind:'chair' as const,fixtureTypeId:chairType.id,assetPresetId:'ikea-sandsberg-chair-80605430-black'};
+    const allEight=fastBuiltinFixtureImportRequests([...fixtures,sinkFixture,ikeaFixture,chairFixture],[...types,sinkType,ikeaType,chairType],[...assets,sink,ikea,chair],'active');
+    expect(allEight).toHaveLength(8);expect(allEight.reduce((n,r)=>n+(r.asset?.byteLength??0),0)).toBe(225884);
+    expect(allEight.at(-1)?.asset?.storageKey).toBe(builtinAssetForPreset('ikea-sandsberg-chair-80605430-black','far')?.storageKey);
     // The authoritative detailed/export path continues using the original linked near media.
     expect(fixtureImportRequestsForLod('detailed',fixtures,types,assets).map(r=>r.asset?.id)).toEqual(assets.map(asset=>asset.id));
   });
@@ -7168,6 +7190,7 @@ describe('published native-scale original model assets', () => {
     ['ssb48dt-v0.1.0.zip', 'assets/pilots/ssb48dt/hoshizaki-ssb48dt-far.glb', 'hoshizaki-ssb48dt', 0.485, 0.45, 1.41, 'floor'],
     ['', 'maruzen-bsm1-126rn-far.glb', 'maruzen-bsm1-126rn', 1.2, 0.6, 0.8, 'floor'],
     ['', 'ikea-sandsberg-09420394-black-far.glb', 'ikea-sandsberg-09420394-black', 1.1, 0.67, 0.75, 'floor'],
+    ['', 'ikea-sandsberg-chair-80605430-black-far.glb', 'ikea-sandsberg-chair-80605430-black', 0.39, 0.47, 0.77, 'floor'],
   ] as const)('authenticates archived %s / %s and retains native scale', async (archive, member, presetId, width, depth, height, placementMode) => {
     const buffer = archive ? await originalGlb(archive, member) : await (await getBuiltinAssetBlob(builtinAssetForPreset(presetId,'far')!.storageKey))!.arrayBuffer();
     const manifest = await authenticateVerifiedNativeAsset(buffer);
@@ -7201,7 +7224,7 @@ describe('published native-scale original model assets', () => {
       const before = new Map<THREE.Mesh, { geometry:THREE.BufferGeometry; normal:THREE.BufferAttribute | THREE.InterleavedBufferAttribute; material:THREE.Material; renderOrder:number }>();
       imported.traverse(obj=>{if(obj instanceof THREE.Mesh&&!Array.isArray(obj.material))before.set(obj,{geometry:obj.geometry,normal:obj.geometry.getAttribute('normal'),material:obj.material,renderOrder:obj.renderOrder});});
       prepareFastBuiltinPreview(imported);
-      expect(imported.userData.fastBuiltinDraws).toBe(presetId==='hoshizaki-hr75bt3'&&manifest?.lod==='far'?4:({ 'hoshizaki-hr75bt3':25, 'maruzen-m822e':15, 'tanico-tre-pr-150':2, 'tanico-tre-wt180nb':2, 'hoshizaki-ssb48dt':26, 'maruzen-bsm1-126rn':3, 'ikea-sandsberg-09420394-black':3 })[presetId]);
+      expect(imported.userData.fastBuiltinDraws).toBe(presetId==='hoshizaki-hr75bt3'&&manifest?.lod==='far'?4:({ 'hoshizaki-hr75bt3':25, 'maruzen-m822e':15, 'tanico-tre-pr-150':2, 'tanico-tre-wt180nb':2, 'hoshizaki-ssb48dt':26, 'maruzen-bsm1-126rn':3, 'ikea-sandsberg-09420394-black':3, 'ikea-sandsberg-chair-80605430-black':3 })[presetId]);
       expect(imported.userData.fastBuiltinTransparentMeshes).toBe(presetId==='hoshizaki-ssb48dt'?2:0);
       expect(imported.userData.fastBuiltinRenderTriangles).toBe(presetId==='hoshizaki-ssb48dt'?272:imported.userData.importedAssetRenderedTriangleCount);
       expect(imported.userData.fastBuiltinBytes).toBe(buffer.byteLength);

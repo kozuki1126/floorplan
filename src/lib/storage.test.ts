@@ -739,3 +739,10 @@ describe('document migration', () => {
     expect(createInitialDocumentRepairProposal(geometryEdited)).toBeNull();
   });
 });
+
+
+it('round trips independent physical chairs without converting them to generic custom fixtures', () => {
+  const document=makeDocument(createDefaultProject('restaurant'),[],[{id:'chair-one',name:'椅子',kind:'chair',levelId:'level_ground',x:1,y:2,width:.48,depth:.52,height:.85,rotation:0,color:'#8c7157',locked:false}],[]);
+  const restored=parseDocument(JSON.stringify(document));
+  expect(restored?.fixtures[0]).toMatchObject({id:'chair-one',kind:'chair',width:.48,depth:.52,height:.85});
+});

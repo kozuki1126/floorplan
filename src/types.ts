@@ -347,6 +347,7 @@ export interface ViewSettings {
 export type FixtureKind =
   | 'table2'
   | 'table4'
+  | 'chair'
   | 'counter'
   | 'shelf'
   | 'rack'

@@ -1,4 +1,5 @@
 import { storeTypeLabel, zoneKindLabel } from '../data/templates';
+import { isTableOnlyFixture } from '../data/fixtures';
 import { OBSTACLE_KINDS } from '../data/obstacles';
 import type { Ceiling, Fixture, FloorplanDocument, Opening, Point, ProjectPhase, VerticalConnection, Wall, Zone } from '../types';
 import { findZoneLabelCenter, fixtureBounds, fixturePolygon, formatArea, orientedSegmentRect, pointInPolygon, polygonArea, polygonBounds, polygonCentroid, projectFootprintRegions, rectInsidePolygon, resolveProjectFootprintRegions2D, shellArea, zoneArea, zonePolygon, type ProjectFootprintRegion2D, type Rect } from './geometry';
@@ -755,21 +756,30 @@ function fixtureSymbolSvg(fixture: Fixture, sx: (m: number) => number, sy: (m: n
   if (fixture.kind === 'plant') {
     return [open, `<circle cx="${cx}" cy="${cy}" r="${Math.min(width, depth) * 0.34}"/>`, `<line x1="${cx - width * 0.25}" y1="${cy}" x2="${cx + width * 0.25}" y2="${cy}"/>`, `<line x1="${cx}" y1="${cy - depth * 0.25}" x2="${cx}" y2="${cy + depth * 0.25}"/>`, close];
   }
+  if (fixture.kind === 'chair') {
+    // The drawing footprint is the authored chair envelope; local +Y is the back.
+    return [open,
+      `<rect data-role="fixture-chair-seat" data-fixture-id="${esc(fixture.id)}" x="${x + inset}" y="${y + inset}" width="${Math.max(1,width - 2*inset)}" height="${Math.max(1,depth - 2*inset)}" rx="${Math.min(width,depth)*0.1}"/>`,
+      `<line data-role="fixture-chair-back" x1="${x + inset}" y1="${y + depth - inset}" x2="${x + width - inset}" y2="${y + depth - inset}" stroke-width="1.3"/>`, close];
+  }
+  if (isTableOnlyFixture(fixture)) {
+    return [open, `<rect data-role="fixture-table-only-top" data-fixture-id="${esc(fixture.id)}" x="${x+1}" y="${y+1}" width="${width-2}" height="${depth-2}" rx="1"/>`, close];
+  }
   if (fixture.kind === 'table2' || fixture.kind === 'table4' || symbol === 'table-light') {
     const sideSeatW = Math.max(3, width * 0.14);
     const sideSeatD = Math.max(4, depth * 0.32);
     const tableParts = [
       open,
       `<rect x="${x + width * 0.16}" y="${y + depth * 0.18}" width="${width * 0.68}" height="${depth * 0.64}" rx="${Math.min(width, depth) * 0.12}"/>`,
-      `<rect x="${x + inset * 0.35}" y="${cy - sideSeatD / 2}" width="${sideSeatW}" height="${sideSeatD}" rx="2"/>`,
-      `<rect x="${x + width - inset * 0.35 - sideSeatW}" y="${cy - sideSeatD / 2}" width="${sideSeatW}" height="${sideSeatD}" rx="2"/>`,
+      `<rect data-role="fixture-bundled-seat" x="${x + inset * 0.35}" y="${cy - sideSeatD / 2}" width="${sideSeatW}" height="${sideSeatD}" rx="2"/>`,
+      `<rect data-role="fixture-bundled-seat" x="${x + width - inset * 0.35 - sideSeatW}" y="${cy - sideSeatD / 2}" width="${sideSeatW}" height="${sideSeatD}" rx="2"/>`,
     ];
     if (fixture.kind === 'table4') {
       const endSeatW = Math.max(4, width * 0.28);
       const endSeatD = Math.max(3, depth * 0.14);
       tableParts.push(
-        `<rect x="${cx - endSeatW / 2}" y="${y + inset * 0.35}" width="${endSeatW}" height="${endSeatD}" rx="2"/>`,
-        `<rect x="${cx - endSeatW / 2}" y="${y + depth - inset * 0.35 - endSeatD}" width="${endSeatW}" height="${endSeatD}" rx="2"/>`,
+        `<rect data-role="fixture-bundled-seat" x="${cx - endSeatW / 2}" y="${y + inset * 0.35}" width="${endSeatW}" height="${endSeatD}" rx="2"/>`,
+        `<rect data-role="fixture-bundled-seat" x="${cx - endSeatW / 2}" y="${y + depth - inset * 0.35 - endSeatD}" width="${endSeatW}" height="${endSeatD}" rx="2"/>`,
       );
     }
     return [...tableParts, close];
@@ -1360,7 +1370,7 @@ export function buildPlanSvg(document: FloorplanDocument, options: PlanSvgOption
     const notchB = transform(frontHalf, frontY);
     const phaseStroke = fixture.phase === 'demolish' ? '#bd4f49' : '#4a443a';
     parts.push(
-      `<polygon points="${points}" fill="${safeColor(fixture.color, '#a7a094')}" fill-opacity="0.88" stroke="${phaseStroke}"${fixture.phase === 'demolish' ? ' stroke-dasharray="7 4"' : ''}/>`,
+      `<polygon points="${points}" fill="${safeColor(fixture.color, '#a7a094')}" fill-opacity="0.88" stroke="${phaseStroke}"${fixture.phase === 'demolish' ? ' stroke-dasharray="7 4"' : ''} data-fixture-id="${esc(fixture.id)}" data-fixture-kind="${fixture.kind}"/>`,
       `<line x1="${notchA.x}" y1="${notchA.y}" x2="${notchB.x}" y2="${notchB.y}" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1.5"/>`,
       ...fixtureSymbolSvg(fixture, sx, sy, scale),
     );

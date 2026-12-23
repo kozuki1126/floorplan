@@ -29,6 +29,7 @@ export interface FixtureKindMeta {
 export const FIXTURE_KINDS: Record<FixtureKind, FixtureKindMeta> = {
   table2: { label: '2人テーブル', width: 0.7, depth: 0.7, height: 0.72, color: '#b98d5f', unitPriceYen: 30000, seats: 2 },
   table4: { label: '4人テーブル', width: 1.2, depth: 0.8, height: 0.72, color: '#a97e52', unitPriceYen: 45000, seats: 4 },
+  chair: { label: '椅子', width: 0.48, depth: 0.52, height: 0.85, color: '#8c7157', unitPriceYen: 12000, seats: 1 },
   counter: { label: 'カウンター', width: 1.8, depth: 0.6, height: 0.95, color: '#8d7355', unitPriceYen: 120000, seats: 3 },
   shelf: { label: '陳列棚', width: 1.8, depth: 0.6, height: 1.5, color: '#7d8a96', unitPriceYen: 60000, seats: 0 },
   rack: { label: 'ハンガーラック', width: 1.5, depth: 0.6, height: 1.4, color: '#9a8fb0', unitPriceYen: 25000, seats: 0 },
@@ -48,6 +49,7 @@ export const FIXTURE_KINDS: Record<FixtureKind, FixtureKindMeta> = {
 export const FIXTURE_PALETTE: FixtureKind[] = [
   'table2',
   'table4',
+  'chair',
   'sofa',
   'counter',
   'shelf',
@@ -63,6 +65,12 @@ export const FIXTURE_PALETTE: FixtureKind[] = [
   'aircon',
   'custom',
 ];
+
+/** This exact retail SKU is the table alone: the nominal 4-person description is not supplied chairs.
+ * Legacy generic table kinds and aliases retain their planning capacity. */
+export function isTableOnlyFixture(fixture: Pick<Fixture, 'kind' | 'assetPresetId'>): boolean {
+  return (fixture.kind === 'table2' || fixture.kind === 'table4') && fixture.assetPresetId === 'ikea-sandsberg-09420394-black';
+}
 
 export function fixtureKindLabel(kind: FixtureKind): string {
   return FIXTURE_KINDS[kind]?.label ?? kind;

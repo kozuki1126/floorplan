@@ -27,6 +27,8 @@ export interface CostLine {
 export interface Metrics {
   area: AreaBreakdown;
   seats: number;
+  /** Individually authored floor chairs in a customer dining zone, not inferred table capacity. */
+  explicitChairSeats: number;
   seatArea: number;
   registers: number;
   registerLoad: number | null;
@@ -63,6 +65,7 @@ export function computeMetrics(
 
   const seatingFixtures = customerSeatFixtures(zones, fixtures);
   const seats = customerSeatCapacity(zones, fixtures);
+  const explicitChairSeats = seatingFixtures.filter(fixture => fixture.kind === 'chair').length;
   const seatArea = seatingFixtures
     .reduce((sum, fixture) => sum + fixture.width * fixture.depth, 0);
   const registers = fixtures.filter((fixture) => fixture.kind === 'register').length;
@@ -91,6 +94,7 @@ export function computeMetrics(
       circulationRatio: total > 0 ? circulation / total : 0,
     },
     seats,
+    explicitChairSeats,
     seatArea,
     registers,
     registerLoad,

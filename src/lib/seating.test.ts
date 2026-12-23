@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createFixture } from '../data/fixtures';
+import { createFixture, isTableOnlyFixture } from '../data/fixtures';
 import type { Zone } from '../types';
 import { customerSeatCapacity, customerSeatFixtures, fixtureSeatCapacity } from './seating';
 
@@ -38,5 +38,28 @@ describe('customer seating semantics', () => {
     expect(fixtureSeatCapacity(ceilingTable)).toBe(0);
     expect(customerSeatFixtures([dining], [degenerate, sliver, ceilingTable])).toEqual([]);
     expect(customerSeatCapacity([dining], [degenerate, sliver, ceilingTable])).toBe(0);
+  });
+});
+
+
+describe('explicit chair and table-only seating', () => {
+  it('counts chairs once, excludes exact table-only SKU and replaces nearby implicit seats', () => {
+    const dining=area('dining','dining',0);
+    const exact={...createFixture('table4',2,2),assetPresetId:'ikea-sandsberg-09420394-black'};
+    const generic=createFixture('table4',2,2);
+    const chair=createFixture('chair',2,2.7);
+    const distant=createFixture('chair',.5,.5);
+    expect(isTableOnlyFixture(exact)).toBe(true);
+    expect(fixtureSeatCapacity(exact)).toBe(0);
+    expect(fixtureSeatCapacity(chair)).toBe(1);
+    expect(fixtureSeatCapacity({...chair,width:.39,depth:.47,height:.77})).toBe(1);
+    expect(customerSeatCapacity([dining],[exact,{...chair,width:.39,depth:.47,height:.77}])).toBe(1);
+    expect(customerSeatCapacity([dining],[exact,chair,distant])).toBe(2);
+    expect(customerSeatCapacity([dining],[generic])).toBe(4);
+    expect(customerSeatCapacity([dining],[generic,chair])).toBe(4);
+    expect(customerSeatCapacity([dining],[generic,chair,distant])).toBe(5);
+    expect(customerSeatCapacity([dining],[exact,{...chair,phase:'demolish'}])).toBe(0);
+    expect(customerSeatCapacity([dining],[{...generic,phase:'demolish'},chair])).toBe(1);
+    expect(customerSeatCapacity([dining],[generic,{...chair,levelId:'other'}])).toBe(4);
   });
 });

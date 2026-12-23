@@ -8,7 +8,7 @@ import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeom
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { clone as cloneSkinnedObject } from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { ZONE_KINDS } from '../data/templates';
-import { FIXTURE_KINDS } from '../data/fixtures';
+import { FIXTURE_KINDS, isTableOnlyFixture } from '../data/fixtures';
 import { resolveAssetRenderProfile } from '../data/fixtureAssets';
 import { OBSTACLE_KINDS } from '../data/obstacles';
 import { pointInPolygon, shellPolygon, snapValue, zoneArea, zoneCentroid, zonePolygon } from '../lib/geometry';
@@ -2723,7 +2723,7 @@ export function fixtureImportRequestsForLod(
     || (first.asset?.id ?? '').localeCompare(second.asset?.id ?? ''));
 }
 
-export const FAST_BUILTIN_PREVIEW_BUDGET = Object.freeze({ models: 7, bytes: 384 * 1024, triangles: 5_000, draws: 100 });
+export const FAST_BUILTIN_PREVIEW_BUDGET = Object.freeze({ models: 8, bytes: 384 * 1024, triangles: 5_000, draws: 100 });
 // Measured opaque, texture-free GLB primitive counts only. Small equipment takes priority over
 // the much denser refrigerator. The refrigerator keeps its existing near LOD when it fits.
 const FAST_BUILTIN_PREVIEW_SPECS = Object.freeze([
@@ -2736,6 +2736,7 @@ const FAST_BUILTIN_PREVIEW_SPECS = Object.freeze([
   // Last priority: two separately sorted double-sided BLEND sheets each require two passes.
   { presetId: 'hoshizaki-ssb48dt', lod: 'far' as const, revision: '0.1.0', triangles: 272, draws: 26 },
   { presetId: 'ikea-sandsberg-09420394-black', lod: 'far' as const, revision: '0.1.0', triangles: 156, draws: 3 },
+  { presetId: 'ikea-sandsberg-chair-80605430-black', lod: 'far' as const, revision: '0.1.0', triangles: 440, draws: 3 },
 ]);
 
 /** Only a canonical linked bundled asset can request an optional fast preview; document metadata
@@ -3144,6 +3145,8 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
   interactionModeRef.current = interactionMode;
 
   useEffect(() => sceneReadiness.subscribe(setSceneReadinessStatus), [sceneReadiness]);
+  // Also update a retained fast root when a detailed requested view falls back to the same scene.
+  useEffect(()=>{const root=modelRootRef.current;if(root&&setFastFixtureFrontIndicatorsVisible(root,interactionMode==='editing'))invalidateRef.current();},[interactionMode]);
 
   useEffect(() => {
     if (!interactionModeTransitionTiming || interactionModeTransitionTiming.to !== interactionMode) {
@@ -9643,7 +9646,7 @@ function* createStoreModelBuildJobs(input: StoreModelBuildInput): IterableIterat
   if (viewSettings.layers.fixtures && renderLod === 'fast') {
     yield {
       id: `level:${levelId}:fixtures:fast-batch`,
-      run: () => { modelRoot.add(createFastFixtureBatch(fixtures, project, ceilings)); },
+      run: () => { modelRoot.add(createFastFixtureBatch(fixtures, project, ceilings, renderingPolicy?.intent !== 'viewing')); },
     };
   } else if (viewSettings.layers.fixtures) for (const fixture of fixtures) yield {
     id: `level:${levelId}:fixture:${fixture.id}`,
@@ -11138,7 +11141,7 @@ const FAST_DINING_TABLE_LIMIT_PER_LEVEL = 24;
 /** One unit tabletop preserves the fixture's W/D/H exactly. Tucked chairs are visual context,
  * not additional authored fixtures, clearances or seat records. A single colored static mesh
  * per table kind gives independent readable components without a draw per chair or leg. */
-export function createFastDiningTableGeometry(kind: 'table2' | 'table4'): THREE.BufferGeometry {
+export function createFastDiningTableGeometry(kind: 'table2' | 'table4' | 'counter' | 'chair'): THREE.BufferGeometry {
   const parts: THREE.BufferGeometry[] = [];
   const box = (width: number, height: number, depth: number, x: number, y: number, z: number, shade: number, yaw = 0, offsetX = 0, offsetZ = 0) => {
     const part = new THREE.BoxGeometry(width,height,depth);
@@ -11154,6 +11157,16 @@ export function createFastDiningTableGeometry(kind: 'table2' | 'table4'): THREE.
     part.translate(x,y,z); part.rotateY(yaw); part.translate(offsetX,0,offsetZ);
     parts.push(part);
   };
+  if(kind==='counter'){
+    box(1,.09,1,0,.455,0,1);
+    box(.90,.72,.72,0,.05,0,.60);
+    box(.82,.19,.70,0,-.405,0,.28);
+    for(const x of [-.225,.225])box(.42,.64,.025,x,.025,-.365,.78);
+  } else if(kind==='chair'){
+    box(1,.075,.92,0,.03,-.04,.82);
+    box(.88,.43,.09,0,.285,.455,.65);
+    for(const x of [-.39,.39])for(const z of [-.36,.36])box(.065,.4925,.065,x,-.25375,z,.28);
+  } else {
   box(1,.085,1,0,.4575,0,1);
   for(const x of [-.38,.38])for(const z of [-.35,.35])box(.075,.915,.075,x,-.0425,z,.27);
   const seats = kind==='table4' ? [[0,-.57,Math.PI],[0,.57,0],[-.57,0,-Math.PI/2],[.57,0,Math.PI/2]] : [[-.57,0,-Math.PI/2],[.57,0,Math.PI/2]];
@@ -11163,26 +11176,28 @@ export function createFastDiningTableGeometry(kind: 'table2' | 'table4'): THREE.
     box(seatWidth,.32,.055,0,.24,.125,.53,yaw,x,z);
     for(const dx of [-seatWidth*.32,seatWidth*.32])box(.055,.52,.075,dx,-.24,.02,.25,yaw,x,z);
   }
+  }
   const merged=mergeGeometries(parts,false);
   parts.forEach(part=>part.dispose());
-  if(!merged)throw new Error('Fast dining table geometry merge failed');
+  if(!merged)throw new Error('Fast semantic furniture geometry merge failed');
   merged.computeBoundingBox();merged.computeBoundingSphere();
   return merged;
 }
 
-/** Up to five draw units per level: ordinary body/outline, at most two table batches, and
- * the shared front cue. Dense scenes retain bounded complexity with excess tables as boxes. */
+/** Up to seven draw units per level: ordinary body/outline, four shared semantic furniture
+ * batches and the editing-only front cue. Excess enriched items remain boxes. */
 export function createFastFixtureBatch(
   fixtures: Fixture[],
   project: StoreProject,
   ceilings: Ceiling[] = [],
+  showFrontIndicators = true,
 ): THREE.Group {
   const root = new THREE.Group();
   root.name = 'Fixture_FastBatch';
   root.userData = { fastFixtureBatchRoot: true };
   if (fixtures.length === 0) return root;
 
-  const enriched = new Set(fixtures.filter(f => (f.kind==='table2'||f.kind==='table4') && !f.assetPresetId && !f.shapeKey)
+  const enriched = new Set(fixtures.filter(f => (f.kind==='table2'||f.kind==='table4'||f.kind==='counter'||f.kind==='chair') && !f.assetPresetId && !f.shapeKey)
     .sort((a,b)=>a.id.localeCompare(b.id)).slice(0,FAST_DINING_TABLE_LIMIT_PER_LEVEL).map(f=>f.id));
   const boxFixtures = fixtures.filter(f=>!enriched.has(f.id));
   const allFixtureIds = fixtures.map(fixture=>fixture.id);
@@ -11243,13 +11258,13 @@ export function createFastFixtureBatch(
   updateFastFixtureBatchMesh(bodies,fixtures,project,ceilings);
   updateFastFixtureBatchMesh(outlines,fixtures,project,ceilings);
   }
-  for(const kind of ['table2','table4'] as const) {
+  for(const kind of ['table2','table4','counter','chair'] as const) {
     const dining=fixtures.filter(f=>f.kind===kind&&enriched.has(f.id));
     if(!dining.length)continue;
     const body=new THREE.InstancedMesh(createFastDiningTableGeometry(kind),new THREE.MeshBasicMaterial({color:'#ffffff',vertexColors:true,toneMapped:false}),dining.length);
     body.name=`${FAST_FIXTURE_BODY_NAME}_${kind}`;body.castShadow=true;body.receiveShadow=true;body.frustumCulled=false;
     body.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-    body.userData={selectableType:'fixture',fastFixtureBatch:true,fixtureIds:dining.map(f=>f.id),hiddenFixtureIds:[],fastDiningTableKind:kind,fastDiningSeatCount:kind==='table4'?4:2,semanticColorFloor:.42,semanticColorCeiling:.72};
+    body.userData={selectableType:'fixture',fastFixtureBatch:true,fixtureIds:dining.map(f=>f.id),hiddenFixtureIds:[],fastFurnitureKind:kind,fastDiningTableKind:kind==='table2'||kind==='table4'?kind:undefined,fastDiningSeatCount:kind==='table4'?4:kind==='table2'?2:kind==='chair'?1:0,semanticColorFloor:.42,semanticColorCeiling:.72};
     root.add(body);updateFastFixtureBatchMesh(body,fixtures,project,ceilings);
   }
   const frontGeometry = new THREE.BufferGeometry();
@@ -11273,6 +11288,7 @@ export function createFastFixtureBatch(
     fixtures.length,
   );
   frontIndicators.name = FAST_FIXTURE_FRONT_NAME;
+  frontIndicators.visible = showFrontIndicators;
   frontIndicators.renderOrder = 4;
   frontIndicators.frustumCulled = false;
   frontIndicators.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
@@ -11288,6 +11304,10 @@ export function createFastFixtureBatch(
   root.add(frontIndicators);
   updateFastFixtureBatchMesh(frontIndicators, fixtures, project, ceilings);
   return root;
+}
+
+export function setFastFixtureFrontIndicatorsVisible(root: THREE.Object3D, visible:boolean): boolean {
+  let changed=false;root.traverse(object=>{if(object.userData.fastFixtureFrontIndicator===true&&object.visible!==visible){object.visible=visible;changed=true;}});return changed;
 }
 
 function updateFastFixtureBatchMesh(
@@ -11688,15 +11708,26 @@ function buildFixtureMesh(
       const chairs: Array<[number, number, number]> = fixture.kind === 'table4'
         ? [[0, -d / 2 - 0.27, Math.PI], [0, d / 2 + 0.27, 0], [-w / 2 - 0.27, 0, -Math.PI / 2], [w / 2 + 0.27, 0, Math.PI / 2]]
         : [[-w / 2 - 0.27, 0, -Math.PI / 2], [w / 2 + 0.27, 0, Math.PI / 2]];
-      chairs.forEach(([x, z, yaw], index) => addDiningChair(group, x, z, yaw, upholstery, pedestal, index, floorContacts, contactShadowBudget));
+      if(!isTableOnlyFixture(fixture)) chairs.forEach(([x, z, yaw], index) => addDiningChair(group, x, z, yaw, upholstery, pedestal, index, floorContacts, contactShadowBudget));
       if (floorContacts) {
         const pedestalContact = Math.min(w, d) * 0.62;
         const contact = takeSoftContactPatch(contactShadowBudget, pedestalContact, pedestalContact * 0.88, 0.28, 0, 0);
         if (contact) add(contact);
       }
-      if (allowVisualizationStaging) {
+      if (allowVisualizationStaging && !isTableOnlyFixture(fixture)) {
         addTabletopPlaceSettings(group, fixture.kind === 'table4' ? 4 : 2, w, d, h);
       }
+      break;
+    }
+    case 'chair': {
+      // Standalone generic chair, original illustrative geometry. All pieces stay inside the
+      // authored support-centered W/D/H envelope and the feet meet the supporting plane.
+      const seatMaterial=new THREE.MeshStandardMaterial({color:color.clone(),roughness:.64,metalness:0});
+      const frameMaterial=new THREE.MeshStandardMaterial({color:'#39423f',roughness:.54,metalness:.16});
+      const piece=(ww:number,hh:number,dd:number,x:number,y:number,z:number,mat:THREE.Material)=>{const mesh=boxMesh(ww,hh,dd,mat);mesh.position.set(x,y,z);add(mesh);};
+      piece(w,h*.075,d*.92,0,h*.53,-d*.04,seatMaterial);
+      piece(w*.88,h*.43,d*.09,0,h*.785,d*.455,seatMaterial);
+      for(const x of [-w*.39,w*.39])for(const z of [-d*.36,d*.36])piece(w*.065,h*.4925,d*.065,x,h*.24625,z,frameMaterial);
       break;
     }
     case 'sofa': {
