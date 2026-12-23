@@ -483,6 +483,21 @@ describe('plan SVG export', () => {
     expect(groundSvg).toContain('data-vertical-kind="stair" data-travel="up"');
     expect(groundSvg).toContain('data-vertical-kind="elevator" data-travel="up"');
     expect(groundSvg).toContain('data-role="vertical-outer-dimension"');
+    for (const svg of [groundSvg, upperSvg, reorderedGroundSvg]) {
+      expect(svg).not.toContain('<text data-role="vertical-outer-dimension"');
+      const cards = [...svg.matchAll(/<text data-role="vertical-annotation-detail"[^>]+font-size="([^"]+)"[^>]*><tspan data-role="vertical-outer-dimension" data-dimension-placement="external-callout">(W\d+×D\d+)<\/tspan><\/text>/g)];
+      expect(cards).toHaveLength(2);
+      cards.forEach(card => {
+        const declared = Number(card[1]);
+        expect(declared).toBe(12.5);
+        expect(auditScheduleTextWidth(card[2], declared)).toBeLessThanOrEqual(152 - 14);
+        const dimensions = card[2].match(/^W(\d+)×D(\d+)$/)!;
+        expect(svg).toContain(`外形 ${dimensions[1]}×${dimensions[2]}`);
+      });
+      expect(svg.match(/data-role="vertical-outer-dimension"/g)).toHaveLength(2);
+      expect(svg).toContain('data-role="stair-direction-arrow"');
+      expect(svg).toContain('data-role="elevator-door-clear-opening"');
+    }
     expect(groundSvg).toContain('data-role="stair-guard"');
     expect([...groundSvg.matchAll(/data-role="stair-tread"/g)]).toHaveLength(22);
     expect([...groundSvg.matchAll(/data-role="stair-flight"/g)]).toHaveLength(2);

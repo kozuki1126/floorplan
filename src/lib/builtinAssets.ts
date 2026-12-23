@@ -1,3 +1,4 @@
+import showcaseUrl from '../assets/builtin/hoshizaki-ssb48dt-v0.1.0-near.glb?inline';
 import refrigeratorUrl from '../assets/builtin/hoshizaki-hr75bt3-v0.1.0-near.glb?inline';
 import stoveUrl from '../assets/builtin/maruzen-m822e-v0.1.1-near.glb?inline';
 import stoveFarUrl from '../assets/builtin/maruzen-m822e-v0.1.1-far.glb?inline';
@@ -23,6 +24,8 @@ const records=Object.freeze([
   record('hoshizaki-hr75bt3','near','HR-75BT3（組込・実寸独自モデル）',refrigeratorUrl),
   record('maruzen-m822e','near','M-822E（組込・実寸独自モデル）',stoveUrl),
   record('maruzen-m822e','far','M-822E（組込・軽量独自モデル）',stoveFarUrl),
+  // Transparent showcase is a native export candidate; no far viewport LOD is bundled yet.
+  record('hoshizaki-ssb48dt','near','SSB-48DT（組込・実寸独自モデル）',showcaseUrl),
 ]);
 export function builtinAssetForPreset(presetId:string, lod:VerifiedNativeAsset['lod']='near'):AssetModel|null {
   return records.find(r=>r.manifest.presetId===presetId&&r.manifest.lod===lod)?.asset??null;

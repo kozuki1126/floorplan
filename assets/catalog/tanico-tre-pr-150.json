@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "assetId": "tanico-tre-pr-150",
+  "revision": "0.1.0",
+  "manufacturer": "タニコー",
+  "model": "TRE-PR-150",
+  "category": "display",
+  "status": "candidate-unintegrated",
+  "dimensionsMm": {"width":1500,"depth":600,"height":1850},
+  "dimensionDefinition": "Manufacturer-listed exterior envelope; individual members and shelf settings illustrative.",
+  "coordinateSystem": {"unit":"meter","blenderUp":"+Z","blenderFront":"-Y","gltfUp":"+Y","gltfFront":"+Z","anchor":"footprint-centered-bottom"},
+  "source": {"url":"https://www.tanico.co.jp/catalog/PDF/tanico_sougou.pdf#page=102","alternateUrl":"https://www.tanico.co.jp/catalog/PDF/tanico_sougou_second.pdf?ver=3#page=102","checkedDate":"2026-12-23","evidenceType":"manufacturer-product-catalog","verifiedFields":["manufacturer","model","dimensionsMm","shelfCount","materialClass"]},
+  "features":{"adjustableShelfCount":4,"materialClass":"SUS430"},
+  "placement":{"mode":"floor","serviceClearanceMm":null,"utilityConnectorPositions":null,"installationCertified":false},
+  "fidelity":{"dimensions":"manufacturer-listing-verified","appearance":"original-illustrative-unverified","installation":"unverified"},
+  "rights":{"geometry":"Independent procedural mesh; no manufacturer CAD or diagrams embedded.","textures":"None; original numeric PBR constants.","thirdPartyImages":false,"manufacturerLogo":false,"manufacturerEndorsement":false,"distributionReview":"pending before public asset release"},
+  "unverified":["exact cross sections","shelf style and heights","adjustment mechanism","foot and frame hardware","structural loading and installation clearances"],
+  "qaTargets":{"envelopeToleranceMm":1,"maxFileBytes":1048576,"maxMaterials":5,"roundTripImport":true,"lodTriangles":{"near":12000,"mid":3000,"far":500}},
+  "integration":{"app":false,"renderReview":false,"drawingOutput":false}
+}

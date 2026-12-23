@@ -1454,12 +1454,18 @@ export function buildPlanSvg(document: FloorplanDocument, options: PlanSvgOption
       const annotationElbowY = annotationEdgeY;
       const destinationLabel = verticalPlanDestinationLabel(geometry);
       const passThrough = geometry.kind === 'elevator' && geometry.stopKind === 'pass-through';
+      const annotationTitle = passThrough ? `${mark} SHAFT · 通過階` : `${mark} ${geometry.travelLabel}${destinationLabel ? ` · ${destinationLabel}` : ''}`;
+      // Expand compact external text only within the existing card. Geometry and schedule remain authoritative.
+      const annotationFontSize = (text: string, min: number, max: number) =>
+        Math.max(min, Math.min(max, (annotationWidth - 14) / Math.max(1, estimateScheduleTextWidth(text, 1))));
+      const annotationTitleSize = annotationFontSize(annotationTitle, 11.5, 14);
+      const annotationDetailSize = annotationFontSize(compactOuterDimension, 10, 12.5);
       const annotationMarkup = [
         `<path data-role="vertical-annotation-leader-knockout" d="M ${centerX} ${annotationAnchorY} L ${centerX} ${annotationElbowY} L ${annotationCenterX} ${annotationEdgeY}" fill="none" stroke="#fffef9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`,
         `<path data-role="vertical-annotation-leader" data-vertical-annotation-for="${esc(connection.id)}" data-annotation-rank="${annotationRank}" d="M ${centerX} ${annotationAnchorY} L ${centerX} ${annotationElbowY} L ${annotationCenterX} ${annotationEdgeY}" fill="none" stroke="${connection.kind === 'stair' ? '#725b36' : '#315b53'}" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>`,
         `<rect data-role="vertical-annotation-background" data-vertical-annotation-for="${esc(connection.id)}" x="${annotationCenterX - annotationWidth / 2}" y="${annotationTop}" width="${annotationWidth}" height="${annotationHeight}" rx="4" fill="#fffef9" fill-opacity="0.97" stroke="${connection.kind === 'stair' ? '#725b36' : '#315b53'}" stroke-width="1"/>`,
-        `<text data-role="vertical-annotation-title" x="${annotationCenterX}" y="${annotationTop + 14}" text-anchor="middle" font-size="11.5" font-weight="bold" fill="${connection.kind === 'stair' ? '#574327' : '#315b53'}" stroke="none">${passThrough ? `${mark} SHAFT · 通過階` : `${mark} ${geometry.travelLabel}${destinationLabel ? ` · ${esc(destinationLabel)}` : ''}`}</text>`,
-        `<text data-role="vertical-annotation-detail" x="${annotationCenterX}" y="${annotationTop + 28}" text-anchor="middle" font-size="10" fill="#4c5c55" stroke="none">${compactOuterDimension}</text>`,
+        `<text data-role="vertical-annotation-title" x="${annotationCenterX}" y="${annotationTop + 14}" text-anchor="middle" font-size="${annotationTitleSize}" font-weight="bold" fill="${connection.kind === 'stair' ? '#574327' : '#315b53'}" stroke="none">${esc(annotationTitle)}</text>`,
+        `<text data-role="vertical-annotation-detail" x="${annotationCenterX}" y="${annotationTop + 28}" text-anchor="middle" font-size="${annotationDetailSize}" fill="#4c5c55" stroke="none"><tspan data-role="vertical-outer-dimension" data-dimension-placement="external-callout">${compactOuterDimension}</tspan></text>`,
       ];
       if (geometry.kind === 'elevator') {
         const metricToPx = (metricPoint: { xMm: number; yMm: number }) => ({ x: sx(metricPoint.xMm / 1_000), y: sy(metricPoint.yMm / 1_000) });
@@ -1472,7 +1478,6 @@ export function buildPlanSvg(document: FloorplanDocument, options: PlanSvgOption
             `<line data-role="elevator-pass-through-opening" x1="${cornerA.x}" y1="${cornerA.y}" x2="${cornerC.x}" y2="${cornerC.y}" stroke="#4d776e" stroke-width="1.2"/>`,
             `<line data-role="elevator-pass-through-opening" x1="${cornerB.x}" y1="${cornerB.y}" x2="${cornerD.x}" y2="${cornerD.y}" stroke="#4d776e" stroke-width="1.2"/>`,
             `<text data-role="elevator-pass-through-label" x="${centerX}" y="${centerY + 5}" text-anchor="middle" font-size="${MIN_PRINT_TEXT}" font-weight="bold" fill="#315b53" stroke="none">${mark} 通過</text>`,
-            `<text data-role="vertical-outer-dimension" x="${centerX}" y="${bottom - 7}" text-anchor="middle" font-size="9.5" fill="#315b53" stroke="none">${compactOuterDimension}</text>`,
             ...annotationMarkup,
             `</g>`,
           );
@@ -1491,7 +1496,6 @@ export function buildPlanSvg(document: FloorplanDocument, options: PlanSvgOption
           `<line data-role="elevator-door-clear-opening" x1="${doorOpeningStart.x}" y1="${doorOpeningStart.y}" x2="${doorOpeningEnd.x}" y2="${doorOpeningEnd.y}" stroke="#fffef9" stroke-width="5"/>`,
           `<path data-role="elevator-door-leaves" d="${geometry.doorLeaves.map((leaf) => { const start = metricToPx(leaf.start); const end = metricToPx(leaf.end); return `M ${start.x} ${start.y} L ${end.x} ${end.y}`; }).join(' ')}" fill="none" stroke-width="1.5"/>`,
           `<text x="${centerX}" y="${centerY + 5}" text-anchor="middle" font-size="${MIN_PRINT_TEXT}" font-weight="bold" fill="#315b53" stroke="none">${mark}</text>`,
-          `<text data-role="vertical-outer-dimension" x="${centerX}" y="${bottom - 7}" text-anchor="middle" font-size="9.5" fill="#315b53" stroke="none">${compactOuterDimension}</text>`,
           ...annotationMarkup,
           `</g>`,
         );
@@ -1521,7 +1525,6 @@ export function buildPlanSvg(document: FloorplanDocument, options: PlanSvgOption
           `<polyline data-role="stair-direction-arrow" data-travel="${travel}" data-fold="${geometry.flights.length === 1 ? 'straight' : 'u-return'}" points="${arrowPoints.map((arrowPoint) => `${arrowPoint.x},${arrowPoint.y}`).join(' ')}" fill="none" stroke="#5f4929" stroke-width="2" stroke-linejoin="round"/>`,
           ...geometry.direction.arrowheads.map((head) => `<polygon data-role="stair-direction-arrowhead" data-travel="${head.travel}" points="${head.polygon.map((headPoint) => `${px(headPoint.xMm)},${py(headPoint.yMm)}`).join(' ')}" fill="#5f4929" stroke="none"/>`),
           `<text data-role="stair-direction-label" x="${px(directionLabelPoint.xMm)}" y="${py(directionLabelPoint.yMm) + 4}" text-anchor="middle" font-size="11" font-weight="bold" fill="#574327" stroke="none">${mark} ${geometry.travelLabel}</text>`,
-          `<text data-role="vertical-outer-dimension" x="${centerX}" y="${bottom - 6}" text-anchor="middle" font-size="9.5" fill="#574327" stroke="none">${compactOuterDimension}</text>`,
           ...annotationMarkup,
           `</g>`,
         );
