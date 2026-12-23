@@ -389,7 +389,8 @@ export type FixtureShapeKey =
   | 'aircon-cassette-panel'
   | 'ice-maker-undercounter'
   | 'microwave-counter'
-  | 'dishwasher-undercounter';
+  | 'dishwasher-undercounter'
+  | 'rice-cooker-closed';
 
 export type FixturePlacementMode = 'floor' | 'surface' | 'ceiling' | 'wall';
 

@@ -4053,6 +4053,14 @@ function FixturePlanSymbol({ fixture, scale }: { fixture: Fixture; scale: number
     </g>;
   }
 
+  if (symbol === 'rice-cooker-closed') {
+    return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
+      <ellipse cx={cx} cy={cy} rx={width*.43} ry={depth*.36}/>
+      <rect x={x+width*.03} y={cy-depth*.11} width={width*.09} height={depth*.22} rx={markerRadius*.3}/>
+      <rect x={x+width*.88} y={cy-depth*.11} width={width*.09} height={depth*.22} rx={markerRadius*.3}/>
+      <line x1={cx-width*.16} y1={y+depth*.13} x2={cx+width*.16} y2={y+depth*.13}/>
+    </g>;
+  }
   if (symbol === 'dishwasher-undercounter') {
     return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
       <rect x={x+width*.045} y={y+depth*.05} width={width*.91} height={depth*.9} rx={markerRadius*.3}/>

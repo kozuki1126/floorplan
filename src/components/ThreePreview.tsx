@@ -2752,6 +2752,7 @@ const FAST_BUILTIN_PREVIEW_SPECS = Object.freeze([
   { presetId: 'hoshizaki-im25m2', lod: 'far' as const, revision: '0.1.3', triangles: 432, draws: 2 },
   { presetId: 'hoshizaki-hmn18d', lod: 'far' as const, revision: '0.1.2', triangles: 348, draws: 4 },
   { presetId: 'hoshizaki-jwe400tuc', lod: 'far' as const, revision: '0.1.2', triangles: 332, draws: 4 },
+  { presetId: 'tiger-jno-a361xs', lod: 'far' as const, revision: '0.1.1', triangles: 488, draws: 3 },
 ]);
 
 /** Only a canonical linked bundled asset can request an optional fast preview; document metadata
@@ -2777,10 +2778,11 @@ export function planFastBuiltinFixtureImports(fixtures: Fixture[], fixtureTypes:
     const requests=candidates.flatMap(request=>{
       const {asset:selected,fixture}=request;
       const link=links.find(({asset:linked})=>!!selected&&selected.id===linked.id&&selected.storageKey===linked.storageKey&&selected.byteLength===linked.byteLength&&selected.mimeType===linked.mimeType);
-      if(!link||((pairedPos||presetId==='tanico-tic-a2cpi'||presetId==='toto-ls705-nw1'||presetId==='hoshizaki-hmn18d')&&(fixturePlacementMode(fixture)!=='surface'||!hasGroundedGeometricSupport(fixture,fixtures))))return [];
+      if(!link||((pairedPos||presetId==='tanico-tic-a2cpi'||presetId==='toto-ls705-nw1'||presetId==='hoshizaki-hmn18d'||presetId==='tiger-jno-a361xs')&&(fixturePlacementMode(fixture)!=='surface'||!hasGroundedGeometricSupport(fixture,fixtures))))return [];
       if(presetId==='panasonic-cslx903d2'&&(!wallContext||!wallContext.levels.some(level=>level.id===fixture.levelId)||!hasValidWallFixtureHost(fixture,wallContext.walls,levelHeight(wallContext.levels,fixture.levelId,wallContext.defaultStoreyHeight),wallContext.ceilings,wallContext.openings??[])))return [];
       if(presetId==='hoshizaki-im25m2'&&!isKnownMeasuredIceMakerProxy(fixture))return [];
       if(presetId==='hoshizaki-jwe400tuc'&&!isKnownMeasuredDishwasherProxy(fixture))return [];
+      if(presetId==='tiger-jno-a361xs'&&knownMeasuredSanitaryProxy(fixture,fixtures)!=='rice-cooker-closed')return [];
       if(presetId==='mitsubishi-pl-zrp80ea-plp-p160ewf-panel'&&(!wallContext||!wallContext.levels.some(level=>level.id===fixture.levelId)||!hasValidCeilingPanelHost(fixture,levelHeight(wallContext.levels,fixture.levelId,wallContext.defaultStoreyHeight),wallContext.ceilings)))return [];
       const allowed=pairedPos?options.filter(option=>option.spec.revision===link.revision):options;
       return allowed.length?[{request,options:allowed,cheap:[...allowed].sort((a,b)=>a.spec.triangles-b.spec.triangles||a.spec.draws-b.spec.draws||a.asset.byteLength-b.asset.byteLength)}]:[];
@@ -11441,13 +11443,15 @@ export function isKnownMeasuredDishwasherProxy(fixture:Fixture):boolean{
   const {width,depth,height}=manifest.dimensionsMm;
   return [[fixture.width,width],[fixture.depth,depth],[fixture.height??FIXTURE_KINDS.custom.height,height]].every(([v,mm])=>Number.isFinite(v)&&Math.abs(v*1000-mm)<=1+1e-9);
 }
-type SanitaryEnvelopeShape='washbasin-vessel'|'toilet-tankless-closed';
+type SanitaryEnvelopeShape='washbasin-vessel'|'toilet-tankless-closed'|'rice-cooker-closed';
 /** Unit envelope proxy, not manufacturer appearance or plumbing. Closed toilet has no
  * separate cistern or open bowl; basin has a simple open well and no fittings. */
 export function createSanitaryEnvelopeGeometry(shape:SanitaryEnvelopeShape,centered=false,segments=32):THREE.BufferGeometry{
   const points=shape==='washbasin-vessel'
     ?[[0,0],[.33,0],[.43,.25],[.5,.85],[.5,1],[.42,1],[.39,.82],[.29,.22],[0,.22]]
-    :[[0,0],[.31,0],[.40,.16],[.45,.48],[.5,.72],[.48,.90],[.43,.98],[.34,1],[0,1]];
+    :shape==='rice-cooker-closed'
+      ?[[0,0],[.42,0],[.48,.1],[.48,.80],[.5,.81],[.5,.89],[.42,.96],[.18,.96],[.18,1],[0,1]]
+      :[[0,0],[.31,0],[.40,.16],[.45,.48],[.5,.72],[.48,.90],[.43,.98],[.34,1],[0,1]];
   const geometry=new THREE.LatheGeometry(points.map(([r,y])=>new THREE.Vector2(r,y)),segments);
   if(centered)geometry.translate(0,-.5,0);
   const normal=geometry.getAttribute('normal'),colors=new Float32Array(normal.count*3);
@@ -11457,14 +11461,15 @@ export function createSanitaryEnvelopeGeometry(shape:SanitaryEnvelopeShape,cente
 function knownMeasuredSanitaryProxy(fixture:Fixture,fixtures:Fixture[]):SanitaryEnvelopeShape|null{
   const vessel=fixture.assetPresetId==='toto-ls705-nw1'&&fixture.kind==='washbasin';
   const toilet=fixture.assetPresetId==='lixil-ybc-s40s-dv-s826-bw1'&&fixture.kind==='toilet';
-  if(!vessel&&!toilet)return null;
-  const manifest=builtinManifestForPreset(fixture.assetPresetId!,'far',vessel?'0.1.1':'0.1.0');
+  const rice=fixture.assetPresetId==='tiger-jno-a361xs'&&fixture.kind==='custom';
+  if(!vessel&&!toilet&&!rice)return null;
+  const manifest=builtinManifestForPreset(fixture.assetPresetId!,'far',vessel||rice?'0.1.1':'0.1.0');
   if(!manifest||manifest.fidelity.dimensions!=='manufacturer-listing-verified'||manifest.coordinateSystem.anchor!=='support-plane-centered'||fixturePlacementMode(fixture)!==manifest.placementMode)return null;
   const near=(v:number,mm:number)=>Number.isFinite(v)&&Math.abs(v*1000-mm)<=1+1e-9;
   const size=manifest.dimensionsMm;
   if(!near(fixture.width,size.width)||!near(fixture.depth,size.depth)||!near(fixture.height??FIXTURE_KINDS[fixture.kind].height,size.height))return null;
-  if(vessel&&!hasGroundedGeometricSupport(fixture,fixtures))return null;
-  return vessel?'washbasin-vessel':'toilet-tankless-closed';
+  if((vessel||rice)&&!hasGroundedGeometricSupport(fixture,fixtures))return null;
+  return vessel?'washbasin-vessel':rice?'rice-cooker-closed':'toilet-tankless-closed';
 }
 /** Up to eleven draw units per level: ordinary body/outline, six shared furniture/appliance and
  * two explicit measured sanitary batches, plus editing front cue. All share 24 enriched cap. */
@@ -11555,7 +11560,7 @@ export function createFastFixtureBatch(
     body.userData={selectableType:'fixture',fastFixtureBatch:true,fixtureIds:dining.map(f=>f.id),hiddenFixtureIds:[],fastFurnitureKind:kind,fastMeasuredProxyFixtureIds:dining.filter(f=>measuredChairIds.has(f.id)||measuredHighChairIds.has(f.id)||measuredIceMakerIds.has(f.id)||measuredDishwasherIds.has(f.id)).map(f=>f.id),fastDiningTableKind:kind==='table2'||kind==='table4'?kind:undefined,fastDiningSeatCount:kind==='table4'?4:kind==='table2'?2:kind==='chair'||kind==='chair-counter-high'?1:0,semanticColorFloor:.42,semanticColorCeiling:.72};
     root.add(body);updateFastFixtureBatchMesh(body,fixtures,project,ceilings);
   }
-  for(const shape of ['washbasin-vessel','toilet-tankless-closed'] as const){
+  for(const shape of ['washbasin-vessel','toilet-tankless-closed','rice-cooker-closed'] as const){
     const members=fixtures.filter(f=>sanitary.get(f.id)===shape&&enriched.has(f.id));
     if(!members.length)continue;
     const body=new THREE.InstancedMesh(createSanitaryEnvelopeGeometry(shape,true,16),new THREE.MeshBasicMaterial({color:'#ffffff',vertexColors:true,toneMapped:false}),members.length);
@@ -12733,8 +12738,8 @@ function buildProfiledFixture(
     const stool=new THREE.Mesh(createFastDiningTableGeometry('chair-counter-high'),new THREE.MeshStandardMaterial({color:'#222426',vertexColors:true,roughness:.8,metalness:0}));
     stool.scale.set(w,h,d);stool.position.y=h/2;add(stool);return true;
   }
-  if(shapeKey==='washbasin-vessel'||shapeKey==='toilet-tankless-closed'){
-    const bowl=new THREE.Mesh(createSanitaryEnvelopeGeometry(shapeKey),new THREE.MeshStandardMaterial({color:'#f5f5ef',roughness:.28,metalness:0}));
+  if(shapeKey==='washbasin-vessel'||shapeKey==='toilet-tankless-closed'||shapeKey==='rice-cooker-closed'){
+    const bowl=new THREE.Mesh(createSanitaryEnvelopeGeometry(shapeKey),new THREE.MeshStandardMaterial({color:shapeKey==='rice-cooker-closed'?'#c5c7c5':'#f5f5ef',roughness:.28,metalness:shapeKey==='rice-cooker-closed'?.22:0}));
     bowl.scale.set(w,h,d);add(bowl);return true;
   }
   const dark = applyArchitecturalMicrostructure(new THREE.MeshStandardMaterial({ color: '#242c30', roughness: 0.42, metalness: 0.22, envMapIntensity: 0.76 }), 'powder-coat', 4, 5);

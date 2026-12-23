@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Fixture, Level, Opening, Wall } from '../types';
-import { applyFixturePatch, findSupportFixture, fixtureMountingHeight, fixturePlacementBaseElevation, isValidFixtureSupport, normalizeFixtureSupportGraph, hasValidWallFixtureHost, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureWallGap, planFloorFixtureReferenceAlignment, measureFloorFixturePair, hasValidCeilingPanelHost, ceilingPanelHostElevation, measureFloorFixtureWall, measureSurfaceFixtureSupport, planSurfaceFixtureEdgeAlignment } from './fixturePlacement';
+import { applyFixturePatch, findSupportFixture, fixtureMountingHeight, fixturePlacementBaseElevation, isValidFixtureSupport, normalizeFixtureSupportGraph, hasValidWallFixtureHost, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureWallGap, planFloorFixtureReferenceAlignment, measureFloorFixturePair, hasValidCeilingPanelHost, ceilingPanelHostElevation, measureFloorFixtureWall, measureSurfaceFixtureSupport, planSurfaceFixtureEdgeAlignment, measureSurfaceSiblingSpacing } from './fixturePlacement';
 
 function makeFixture(patch: Partial<Fixture> & Pick<Fixture, 'id'>): Fixture {
   const { id, ...rest } = patch;
@@ -425,5 +425,25 @@ describe('explicit surface support edge alignment',()=>{
     expect(planSurfaceFixtureEdgeAlignment(child,[child],'center',10)).toBeNull();
     const dependent={...child,id:'dependent',supportFixtureId:child.id};
     expect(planSurfaceFixtureEdgeAlignment(child,[support,child,dependent],'center',10)).toBeNull();
+  });
+});
+
+
+describe('read-only same support sibling spacing',()=>{
+  const support=makeFixture({id:'support',kind:'table2',x:1,y:1,width:2,depth:1,height:.85,rotation:30});
+  const child=makeFixture({id:'child',placementMode:'surface',supportFixtureId:support.id,x:1.8,y:1.35,width:.4,depth:.3,rotation:30});
+  const at=(id:string,distance:number)=>({...child,id,x:child.x+distance*Math.cos(Math.PI/6),y:child.y+distance*Math.sin(Math.PI/6)});
+  it('orders actual rotated gaps and prioritizes overlap over contact and distinct peers',()=>{
+    const a=at('a',.6),b=at('b',-.5),touch=at('touch',.4),over=at('over',-.3);
+    const result=measureSurfaceSiblingSpacing(child,[support,child,a,b,touch,over])!;
+    expect(result.siblings.map(s=>s.fixture.id)).toEqual(['over','touch','b','a']);
+    expect(result.siblings.map(s=>s.relation)).toEqual(['overlapping','touching','separated','separated']);
+    expect(result.siblings[2].gap).toBeCloseTo(.1,12);expect(result.siblings[3].gap).toBeCloseTo(.2,12);
+  });
+  it('uses exact support ID/level and marks invalid peers rather than claiming clearance',()=>{
+    const invalid=at('bad',3),other={...at('other',.6),supportFixtureId:'other-support'},demolished={...at('demo',.15),phase:'demolish' as const};
+    const cross={...at('cross',.4),levelId:'other'};
+    const result=measureSurfaceSiblingSpacing(child,[support,child,invalid,other,demolished,cross]);
+    expect(result).toEqual({siblings:[],unverifiedCount:2});expect(measureSurfaceSiblingSpacing(child,[child])).toBeNull();
   });
 });

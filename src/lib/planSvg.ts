@@ -806,6 +806,9 @@ function fixtureSymbolSvg(fixture: Fixture, sx: (m: number) => number, sy: (m: n
   if (fixture.kind === 'sofa') {
     return [open, `<rect x="${x + inset}" y="${y + inset}" width="${Math.max(1, width - inset * 2)}" height="${Math.max(1, depth - inset * 2)}" rx="${Math.min(width, depth) * 0.14}"/>`, `<line x1="${cx}" y1="${y + inset}" x2="${cx}" y2="${y + depth - inset}"/>`, `<line x1="${x + inset}" y1="${y + depth * 0.3}" x2="${x + width - inset}" y2="${y + depth * 0.3}"/>`, close];
   }
+  if (symbol === 'rice-cooker-closed') {
+    return [open, `<ellipse data-role="fixture-rice-cooker-closed" cx="${cx}" cy="${cy}" rx="${width*.43}" ry="${depth*.36}"/>`,`<rect x="${x+width*.03}" y="${cy-depth*.11}" width="${width*.09}" height="${depth*.22}" rx="${radius*.3}"/>`,`<rect x="${x+width*.88}" y="${cy-depth*.11}" width="${width*.09}" height="${depth*.22}" rx="${radius*.3}"/>`,`<line x1="${cx-width*.16}" y1="${y+depth*.13}" x2="${cx+width*.16}" y2="${y+depth*.13}"/>`,close];
+  }
   if (symbol === 'dishwasher-undercounter') {
     return [open, `<rect data-role="fixture-dishwasher-closed" x="${x+width*.045}" y="${y+depth*.05}" width="${width*.91}" height="${depth*.9}" rx="${radius*.3}"/>`,`<line x1="${x+width*.08}" y1="${y+depth*.12}" x2="${x+width*.92}" y2="${y+depth*.12}"/>`,`<line x1="${x+width*.15}" y1="${y+depth*.18}" x2="${x+width*.85}" y2="${y+depth*.18}"/>`,close];
   }
@@ -1726,6 +1729,7 @@ export function buildPlanSvg(document: FloorplanDocument, options: PlanSvgOption
     parts.push(`<path data-role="footprint-shell-outline" d="${shellPath}" fill="none" fill-rule="evenodd" stroke="#2d3936" stroke-width="3" stroke-linejoin="round"/>`);
   }
 
+  const renderedCanopyBounds: Rect[] = [];
   if (showAnnotations && facadePlan) {
     const elevation = facadePlan.primaryFacadeElevation;
     const edge = facadePlan.primaryFacadeEdge;
@@ -1764,12 +1768,14 @@ export function buildPlanSvg(document: FloorplanDocument, options: PlanSvgOption
       const start = canopyPointAt(canopy.rect.xMm / 1_000);
       const end = canopyPointAt((canopy.rect.xMm + canopy.rect.widthMm) / 1_000);
       const canopyProjection = (canopy.projectionMm ?? 0) / 1_000;
-      const outline = [
+      const outlinePoints = [
         start,
         end,
         { x: end.x + canopyEdge.outwardNormal.x * canopyProjection, y: end.y + canopyEdge.outwardNormal.y * canopyProjection },
         { x: start.x + canopyEdge.outwardNormal.x * canopyProjection, y: start.y + canopyEdge.outwardNormal.y * canopyProjection },
-      ].map((point) => `${sx(point.x)},${sy(point.y)}`).join(' ');
+      ].map((point) => ({ x: sx(point.x), y: sy(point.y) }));
+      renderedCanopyBounds.push(polygonBounds(outlinePoints));
+      const outline = outlinePoints.map(point => `${point.x},${point.y}`).join(' ');
       parts.push(`<polygon data-role="${canopy.sourceOpeningId ? 'facade-entrance-canopy-footprint' : 'facade-awning-footprint'}" data-facade-canopy-kind="${canopy.sourceOpeningId ? 'entrance' : 'awning'}" data-facade-element-id="${esc(canopy.id)}" data-facade-elevation-id="${esc(canopy.elevationId)}"${canopy.sourceOpeningId ? ` data-source-opening-id="${esc(canopy.sourceOpeningId)}"` : ''} data-projection-mm="${canopy.projectionMm}" points="${outline}" fill="${safeColor(facadePlan.settings.accentColor)}" fill-opacity="0.15" stroke="${safeColor(facadePlan.settings.accentColor)}" stroke-width="1.4" stroke-dasharray="6 4"/>`);
     });
     parts.push(`<line data-role="facade-primary-edge" x1="${sx(edge.start.x)}" y1="${sy(edge.start.y)}" x2="${sx(edge.end.x)}" y2="${sy(edge.end.y)}" stroke="${safeColor(facadePlan.settings.accentColor)}" stroke-width="4"/>`);
@@ -2092,6 +2098,13 @@ export function buildPlanSvg(document: FloorplanDocument, options: PlanSvgOption
   const dimX = footprintLeft - 30;
   const footprintWidthMm = Math.round(footprintBounds.width * 1_000);
   const footprintDepthMm = Math.round(footprintBounds.depth * 1_000);
+  // Keep the dimension geometry and text baseline unchanged. A projected
+  // canopy may intersect the text lane: mask only the tiny annotation area.
+  const frontageLabelWidth = estimateScheduleTextWidth(`外形幅 ${footprintWidthMm}`,16) + 8;
+  const frontageLabelKnockout:Rect={x:(footprintLeft+footprintRight-frontageLabelWidth)/2,y:footprintBottom+OVERALL_DIMENSION_TEXT_OFFSET_PX-18,width:frontageLabelWidth,depth:23};
+  const needsFrontageKnockout=facadeUsesBottomRail&&footprintRight-footprintLeft>=frontageLabelWidth+16
+    &&renderedCanopyBounds.some(r=>rectOverlapArea(r,frontageLabelKnockout)>0);
+
   parts.push(
     `<g data-role="overall-dimensions" data-dimension-unit="mm" stroke="#57636a" stroke-width="1.2" fill="none">`,
     `<line data-role="frontage-dimension-line" x1="${footprintLeft}" y1="${dimY}" x2="${footprintRight}" y2="${dimY}"/>`,
@@ -2105,6 +2118,7 @@ export function buildPlanSvg(document: FloorplanDocument, options: PlanSvgOption
       `<line data-role="depth-dimension-tick" x1="${dimX-4}" y1="${y+4}" x2="${dimX+4}" y2="${y-4}" stroke-width="1.4"/>`,
     ]:[`<line x1="${dimX-6}" y1="${y}" x2="${dimX+6}" y2="${y}"/>`]),
     `</g>`,
+    ...(needsFrontageKnockout?[ `<rect data-role="frontage-dimension-knockout" data-render-purpose="annotation-only" x="${frontageLabelKnockout.x}" y="${frontageLabelKnockout.y}" width="${frontageLabelKnockout.width}" height="${frontageLabelKnockout.depth}" fill="#fcfbf7" stroke="none"/>` ]:[]),
     `<text data-role="frontage-dimension" data-dimension-unit="mm" data-dimension-value-mm="${footprintWidthMm}" x="${(footprintLeft + footprintRight) / 2}" y="${footprintBottom + OVERALL_DIMENSION_TEXT_OFFSET_PX}" text-anchor="middle" font-size="16" fill="#3a444a">外形幅 ${footprintWidthMm}</text>`,
     `<text data-role="depth-dimension" data-dimension-unit="mm" data-dimension-value-mm="${footprintDepthMm}" x="${dimX - 14}" y="${(footprintTop + footprintBottom) / 2}" text-anchor="middle" font-size="16" fill="#3a444a" transform="rotate(-90 ${dimX - 14} ${(footprintTop + footprintBottom) / 2})">外形奥行 ${footprintDepthMm}</text>`,
     `<text data-role="street-label" data-annotation-rail="bottom-exterior" data-annotation-outward-offset-px="${streetLabelOffsetPx.toFixed(2)}" x="${(footprintLeft + footprintRight) / 2}" y="${footprintBottom + streetLabelOffsetPx}" text-anchor="middle" font-size="14" fill="#66747a">▼ 道路・入口側</text>`,

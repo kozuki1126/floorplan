@@ -345,6 +345,28 @@ export function measureSurfaceFixtureSupport(child:Fixture,fixtures:Fixture[]):{
     containment:minimum< -1e-9?'overhang':minimum<=1e-9?'touching':'inside'};
 }
 
+export type SurfaceSiblingSpacing={fixture:Fixture;gap:number;relation:'separated'|'touching'|'overlapping'};
+/** Same authored support and FL only; unverified siblings are counted, never silently treated as clear. */
+export function measureSurfaceSiblingSpacing(child:Fixture,fixtures:Fixture[]):{siblings:SurfaceSiblingSpacing[];unverifiedCount:number}|null {
+  const measured=measureSurfaceFixtureSupport(child,fixtures);
+  if(measured?.status!=='grounded'||!child.supportFixtureId)return null;
+  const footprint=fixturePolygon(child),siblings:SurfaceSiblingSpacing[]=[];
+  let unverifiedCount=0;
+  for(const sibling of fixtures){
+    if(sibling.id===child.id||sibling.supportFixtureId!==child.supportFixtureId||sibling.phase==='demolish')continue;
+    const other=measureSurfaceFixtureSupport(sibling,fixtures);
+    if(other?.status!=='grounded'||other.bottomElevation!==measured.bottomElevation||sibling.levelId!==child.levelId){unverifiedCount++;continue;}
+    const polygon=fixturePolygon(sibling);
+    const overlap=convexPolygonsOverlap(footprint,polygon,1e-9);
+    const minimum=overlap?0:Math.min(...footprint.map(p=>pointToPolygonBoundaryDistance(p,polygon)),...polygon.map(p=>pointToPolygonBoundaryDistance(p,footprint)));
+    if(!Number.isFinite(minimum)){unverifiedCount++;continue;}
+    siblings.push({fixture:sibling,gap:minimum<=1e-9?0:minimum,relation:overlap?'overlapping':minimum<=1e-9?'touching':'separated'});
+  }
+  const priority={overlapping:0,touching:1,separated:2};
+  siblings.sort((a,b)=>priority[a.relation]-priority[b.relation]||a.gap-b.gap||a.fixture.id.localeCompare(b.fixture.id));
+  return {siblings,unverifiedCount};
+}
+
 export const SURFACE_ALIGN_MODES=['center','left','right','front','back'] as const;
 export type SurfaceAlignMode=typeof SURFACE_ALIGN_MODES[number];
 export const SURFACE_ALIGN_GAPS_MM=[0,10,30,50,100] as const;

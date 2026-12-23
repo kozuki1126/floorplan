@@ -89,3 +89,10 @@ it('lists exact closed-door floor dishwasher with fixed minimum foot setting, no
   expect(p.sourceNote).toContain('800〜820mm');
   expect(resolveAssetRenderProfile(p.id)).toEqual({shapeKey:'dishwasher-undercounter',placementMode:'floor'});
 });
+
+it('labels Tiger listed approximate dimensions rather than an actual measured product tolerance',()=>{
+  const p=FIXTURE_ASSET_PRESETS.find(p=>p.id==='tiger-jno-a361xs')!;
+  expect([p.kind,p.widthMm,p.depthMm,p.heightMm]).toEqual(['custom',360,426,383]);
+  expect(p.sourceNote).toContain('概寸');
+  expect(resolveAssetRenderProfile(p.id)).toEqual({shapeKey:'rice-cooker-closed',placementMode:'surface'});
+});

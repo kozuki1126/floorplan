@@ -33,6 +33,20 @@ export const ASSET_CATEGORY_ORDER: AssetCategory[] = ['pos', 'kitchen', 'refrige
 
 export const FIXTURE_ASSET_PRESETS: FixtureAssetPreset[] = [
   {
+    id: 'tiger-jno-a361xs',
+    category: 'kitchen',
+    label: 'JNO-A361XS 業務用炊飯ジャー（メーカー概寸・閉蓋）',
+    manufacturer: 'タイガー魔法瓶',
+    model: 'JNO-A361XS',
+    kind: 'custom',
+    widthMm: 360,
+    depthMm: 426,
+    heightMm: 383,
+    color: '#b6bfc0',
+    sourceUrl: 'https://www.tiger-corporation.com/ja/jpn/product/commercial-use/jno-a1/',
+    sourceNote: 'メーカー公称概寸360×426×383mm、3.6L公称。閉蓋固定の卓上外観として概寸を再現。現物採寸・容量・発熱・電源・開閉・設置条件は未認証。',
+  },
+  {
     id: 'hoshizaki-jwe400tuc',
     category: 'kitchen',
     label: 'JWE-400TUC 食器洗浄機（閉扉固定）',
@@ -910,6 +924,7 @@ export interface AssetRenderProfile {
 }
 
 const ASSET_RENDER_PROFILES: Record<string, AssetRenderProfile> = {
+  'tiger-jno-a361xs': { shapeKey: 'rice-cooker-closed', placementMode: 'surface' },
   'hoshizaki-jwe400tuc': { shapeKey: 'dishwasher-undercounter', placementMode: 'floor' },
   'hoshizaki-hmn18d': { shapeKey: 'microwave-counter', placementMode: 'surface' },
   'hoshizaki-im25m2': { shapeKey: 'ice-maker-undercounter', placementMode: 'floor' },

@@ -20,7 +20,7 @@ import type {
   ZoneKind,
 } from '../types';
 import { formatArea, zoneArea } from '../lib/geometry';
-import { FLOOR_WALL_GAPS_MM, CEILING_PANEL_PRESET_ID, ceilingPanelHostElevation, isCeilingPanelFixture, measureFloorFixturePair, canMeasureFloorFixtureWall, measureFloorFixtureWall, measureSurfaceFixtureSupport, SURFACE_ALIGN_GAPS_MM, type SurfaceAlignMode, isFloorFixtureAlignmentReference, type FloorFixtureReferenceDatum, canPreciselyNudgeFixture, fixturePlacementBaseElevation, fixturePlacementMode, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable } from '../lib/fixturePlacement';
+import { FLOOR_WALL_GAPS_MM, CEILING_PANEL_PRESET_ID, ceilingPanelHostElevation, isCeilingPanelFixture, measureFloorFixturePair, canMeasureFloorFixtureWall, measureFloorFixtureWall, measureSurfaceFixtureSupport, measureSurfaceSiblingSpacing, SURFACE_ALIGN_GAPS_MM, type SurfaceAlignMode, isFloorFixtureAlignmentReference, type FloorFixtureReferenceDatum, canPreciselyNudgeFixture, fixturePlacementBaseElevation, fixturePlacementMode, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable } from '../lib/fixturePlacement';
 import { createZoneShapePreset2D, type ZoneShapePreset2D } from '../lib/zoneShapePresets2D';
 import { LengthInput } from './LengthInput';
 import { formatLengthInput, type LengthInputUnit } from '../lib/units';
@@ -195,6 +195,10 @@ export function Inspector({
     && isSupportFixture(candidate) && (fixturePlacementMode(candidate)==='floor' || hasGroundedGeometricSupport(candidate,fixtures))) : [];
   const selectedSupportFixture = resolveInspectorSupportFixture(fixture, fixtures);
   const supportMeasurement=fixture?measureSurfaceFixtureSupport(fixture,fixtures):null;
+  const siblingSpacing=fixture?measureSurfaceSiblingSpacing(fixture,fixtures):null;
+  const [measureSiblingId,setMeasureSiblingId]=useState('');
+  const chosenSibling=siblingSpacing?.siblings.find(item=>item.fixture.id===measureSiblingId);
+  const measuredSibling=chosenSibling??siblingSpacing?.siblings[0];
   const [surfaceAlignMode,setSurfaceAlignMode]=useState<SurfaceAlignMode>('center');
   const [surfaceAlignGap,setSurfaceAlignGap]=useState(10);
   const obstacle = selection?.type === 'obstacle' ? obstacles.find((o) => o.id === selection.id) : undefined;
@@ -692,6 +696,27 @@ export function Inspector({
                 </div>
               </>}
               <small className="hint">支持什器の回転後の前後左右を基準に矩形外形を測定。負値ははみ出しです。設計上の載置関係のみで、天板実形状・耐荷重・放熱・施工条件は確認しません。測定で設計は変わりません。</small>
+            </div>
+          )}
+          {selectedCount===1&&siblingSpacing&&(
+            <div className="property-fields" aria-label="同面の卓上機器間測定">
+              <span>同じ支持面の確認済み機器 {siblingSpacing.siblings.length} 件 / 未確認 {siblingSpacing.unverifiedCount} 件</span>
+              {siblingSpacing.siblings.length>0&&<>
+                <label className="field"><span>測定する同面機器</span>
+                  <select aria-label="測定する同面機器" value={chosenSibling?.fixture.id??''} onChange={event=>setMeasureSiblingId(event.target.value)}>
+                    <option value="">最寄りを自動表示</option>
+                    {siblingSpacing.siblings.map(item=><option key={item.fixture.id} value={item.fixture.id}>{item.fixture.name}（X{mm(item.fixture.x+item.fixture.width/2)} / Y{mm(item.fixture.y+item.fixture.depth/2)}mm / {item.fixture.id.slice(-6)}）</option>)}
+                  </select>
+                </label>
+                {measuredSibling&&<div className="field-grid" role="status" aria-label="同面機器間測定結果">
+                  <span>{chosenSibling?'測定対象':'最寄り機器'}</span><strong>{measuredSibling.fixture.name}（{measuredSibling.fixture.id.slice(-6)}）</strong>
+                  <span>外形最短距離</span><strong>{measuredSibling.gap>0&&measuredSibling.gap<.0001?'< 0.1':formatLengthInput(measuredSibling.gap,'mm')} mm</strong>
+                  <span>外形関係</span><strong>{measuredSibling.relation==='overlapping'?'重なり':measuredSibling.relation==='touching'?'接触':'離隔あり'}</strong>
+                </div>}
+              </>}
+              {siblingSpacing.siblings.length===0&&<span role="status">測定可能な同面の他機器はありません。</span>}
+              {siblingSpacing.unverifiedCount>0&&<small className="hint">支持が確認できない機器は測定対象外です。空きスペースの保証ではありません。</small>}
+              <small className="hint">同一の支持IDとFLで、回転後矩形外形の最短距離だけを測定します。放熱・操作・作業・施工安全性は確認せず、設計データを変更しません。</small>
             </div>
           )}
           {commitSurfaceFixtureEdgeAlign&&selectedSupportFixture&&supportMeasurement?.status==='grounded'&&(

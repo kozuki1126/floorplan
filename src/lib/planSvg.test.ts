@@ -786,6 +786,21 @@ describe('plan SVG export', () => {
     bayAxisOutsideY.forEach((axisY) => expect(dimensionLineY - axisY).toBeGreaterThanOrEqual(8 - 1e-6));
   });
 
+  it('masks projected canopy only behind the frontage measurement without moving the dimension',()=>{
+    const deep={...project,facade:normalizeFacadeSpecification({awningProjection:2.5})};
+    const svg=buildPlanSvg(floorplan({project:deep,zones:[],fixtures:[]}));
+    const pick=(role:string,key:string)=>Number(svg.match(new RegExp(`data-role="${role}"[^>]*\\s${key}="([^"]+)"`))?.[1]);
+    expect(svg).toContain('data-role="frontage-dimension-knockout" data-render-purpose="annotation-only"');
+    expect(pick('frontage-dimension-knockout','y')-pick('frontage-dimension-line','y1')).toBeCloseTo(1,6);
+    expect(pick('frontage-dimension','y')-pick('frontage-dimension-knockout','y')).toBeCloseTo(18,6);
+    expect(svg.indexOf('data-role="frontage-dimension-knockout"')).toBeLessThan(svg.indexOf('data-role="frontage-dimension"'));
+    expect(pick('frontage-dimension-knockout','x')+pick('frontage-dimension-knockout','width')/2).toBeCloseTo(pick('frontage-dimension','x'),6);
+    const den=Number(svg.match(/data-scale-denominator="([^"]+)"/)?.[1]);
+    expect((pick('frontage-dimension-line','x2')-pick('frontage-dimension-line','x1'))*420/1400).toBeCloseTo(10000/den,6);
+    const shallow=buildPlanSvg(floorplan({project:{...project,facade:normalizeFacadeSpecification({awningProjection:0})},zones:[],fixtures:[]}));
+    expect(shallow).not.toContain('data-role="frontage-dimension-knockout"');
+  });
+
   it('prints ceilings, real wall phases, and hosted door/window/passage symbols', () => {
     const walls: Wall[] = [
       { id: 'wall_new', name: '新設壁', levelId: LEVEL_ID, start: { x: 1, y: 1 }, end: { x: 9, y: 1 }, thickness: 0.18, height: 3, baseOffset: 0, phase: 'new', locked: false },
