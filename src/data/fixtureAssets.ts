@@ -33,6 +33,14 @@ export const ASSET_CATEGORY_ORDER: AssetCategory[] = ['pos', 'kitchen', 'refrige
 
 export const FIXTURE_ASSET_PRESETS: FixtureAssetPreset[] = [
   {
+    id: 'storeexpress-61-427-34-1-white-curtainless', category: 'display',
+    label: '61-427-34-1 木製フィッティングルーム（白・カーテンなし）',
+    manufacturer: 'ストア・エキスプレス', model: '61-427-34-1', kind: 'custom',
+    widthMm: 870, depthMm: 900, heightMm: 2100, color: '#e3e1df',
+    sourceUrl: 'https://www.store-express.com/shop/g/g61-427-34-1/',
+    sourceNote: '公称870×900×2100mm、開口750、段床820×825×80、鏡500×1200×5mm。天井開放、別売カーテンなし。自作カーペット質感は詳細GLB、軽量閲覧は無テクスチャ。鏡は反射近似、照明非発光。支持先対象外。プライバシー・避難・アクセシビリティ・施工未認証。',
+  },
+  {
     id: 'storeexpress-61-818-91-2-black-min1160', category: 'display',
     label: '61-818-91-2 スマートエルボーハンガーラック（黒・最低高固定）',
     manufacturer: 'ストア・エキスプレス', model: '61-818-91-2', kind: 'custom',
@@ -1112,6 +1120,7 @@ export interface AssetRenderProfile {
 }
 
 const ASSET_RENDER_PROFILES: Record<string, AssetRenderProfile> = {
+  'storeexpress-61-427-34-1-white-curtainless': { shapeKey: 'fitting-room-curtainless-open-top', placementMode: 'floor' },
   'storeexpress-61-818-91-2-black-min1160': { shapeKey: 'garment-rack-h-base-min1160', placementMode: 'floor' },
   'yamato-sl20-red-darkgray-folded': { shapeKey: 'shopping-basket-perforated-folded', placementMode: 'surface' },
   'yamato-pvn901ec100': { shapeKey: 'shopping-cart-two-tier-empty', placementMode: 'floor' },

@@ -1,3 +1,5 @@
+import fittingRoomNearUrl from '../assets/builtin/storeexpress-61-427-34-1-white-curtainless-v0.1.3-near.glb?inline';
+import fittingRoomFarUrl from '../assets/builtin/storeexpress-61-427-34-1-white-curtainless-v0.1.3-far.glb?inline';
 import garmentRackNearUrl from '../assets/builtin/storeexpress-61-818-91-2-black-min1160-v0.1.2-near.glb?inline';
 import garmentRackFarUrl from '../assets/builtin/storeexpress-61-818-91-2-black-min1160-v0.1.2-far.glb?inline';
 import shoppingBasketMidUrl from '../assets/builtin/yamato-sl20-red-darkgray-folded-v0.1.3-mid.glb?inline';
@@ -115,6 +117,8 @@ function record(presetId:string,lod:VerifiedNativeAsset['lod'],name:string,url:s
   };
 }
 const records=Object.freeze([
+  record('storeexpress-61-427-34-1-white-curtainless','near','61-427-34-1（組込・詳細床質感）',fittingRoomNearUrl,'0.1.3'),
+  record('storeexpress-61-427-34-1-white-curtainless','far','61-427-34-1（組込・軽量）',fittingRoomFarUrl,'0.1.3'),
   record('storeexpress-61-818-91-2-black-min1160','near','61-818-91-2（組込・最低高固定）',garmentRackNearUrl,'0.1.2'),
   record('storeexpress-61-818-91-2-black-min1160','far','61-818-91-2（組込・軽量）',garmentRackFarUrl,'0.1.2'),
   record('yamato-sl20-red-darkgray-folded','near','SL-20（組込・空かご）',shoppingBasketNearUrl,'0.1.3'),

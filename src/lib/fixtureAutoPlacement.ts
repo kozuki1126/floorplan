@@ -363,3 +363,19 @@ export function floorDuplicatePreviewPolygons(source:Fixture,side:FloorPeerGapSi
     state:result.ok?'ready' as const:i+1===failed?'blocked' as const:i+1<failed?'cancelled' as const:'unchecked' as const,
   }));
 }
+
+/** Read-only projected envelope of the verified original plus candidate copies.
+ * Return no dimensions for a blocked/invalid or incomplete preflight. */
+export function floorDuplicatePreviewSpan(source:Fixture,side:FloorPeerGapSide,gapMm:number,count:number,result:ExactFloorCenterResult) {
+  if(!result.ok)return null;
+  const verified=result.copies??[result.fixture];
+  if(verified.length!==count||![1,2,3,4].includes(count)||!['x-before','x-after','y-before','y-after'].includes(side)||!validFloorWallGapMm(gapMm))return null;
+  const all=[source,...verified];
+  if(!all.every(item=>[item.x,item.y,item.width,item.depth,item.rotation].every(Number.isFinite)&&item.width>0&&item.depth>0))return null;
+  const polygons=all.map(fixturePolygon),points=polygons.flat(),axis=side.startsWith('x')?'x':'y';
+  const x=points.map(p=>p.x),y=points.map(p=>p.y);
+  const intervals=polygons.map(poly=>({lo:Math.min(...poly.map(p=>p[axis])),hi:Math.max(...poly.map(p=>p[axis]))})).sort((a,b)=>a.lo-b.lo);
+  const gaps=intervals.slice(1).map((curr,i)=>curr.lo-intervals[i].hi);
+  if(gaps.some(g=>Math.abs(g-gapMm/1000)>1e-8))return null;
+  return {count:all.length,axis,spanX:Math.max(...x)-Math.min(...x),spanY:Math.max(...y)-Math.min(...y),gapTotal:gaps.reduce((a,b)=>a+b,0)};
+}

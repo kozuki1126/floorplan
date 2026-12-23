@@ -806,6 +806,9 @@ function fixtureSymbolSvg(fixture: Fixture, sx: (m: number) => number, sy: (m: n
   if (fixture.kind === 'sofa') {
     return [open, `<rect x="${x + inset}" y="${y + inset}" width="${Math.max(1, width - inset * 2)}" height="${Math.max(1, depth - inset * 2)}" rx="${Math.min(width, depth) * 0.14}"/>`, `<line x1="${cx}" y1="${y + inset}" x2="${cx}" y2="${y + depth - inset}"/>`, `<line x1="${x + inset}" y1="${y + depth * 0.3}" x2="${x + width - inset}" y2="${y + depth * 0.3}"/>`, close];
   }
+  if (symbol === 'fitting-room-curtainless-open-top') {
+    return [open,`<path data-role="fixture-fitting-room-open-walls" d="M ${x+width*60/870},${y} H ${x} V ${y+depth} H ${x+width} V ${y} H ${x+width*810/870}"/>`,`<rect data-role="fixture-fitting-room-stage" x="${x+width*25/870}" y="${y+depth*37.5/900}" width="${width*820/870}" height="${depth*825/900}"/>`,close];
+  }
   if (symbol === 'garment-rack-h-base-min1160') {
     return [open,`<line data-role="fixture-garment-rack-bar" x1="${cx-width*590/1250}" y1="${cy}" x2="${cx+width*590/1250}" y2="${cy}"/>`,...[-1,1].flatMap(d=>[`<line data-role="fixture-garment-rack-h-base" x1="${cx+d*width*601/1250}" y1="${y+depth*20/470}" x2="${cx+d*width*601/1250}" y2="${y+depth*450/470}"/>`,...[-1,1].map(e=>`<ellipse data-role="fixture-garment-rack-foot" cx="${cx+d*width*601/1250}" cy="${cy+e*depth*215/470}" rx="${width*18/1250}" ry="${depth*18/470}"/>`)]),close];
   }
@@ -2239,8 +2242,15 @@ export function buildPlanSvg(document: FloorplanDocument, options: PlanSvgOption
       `<text x="${panelX + scheduleW - 16}" y="${panelY + 31}" text-anchor="end" font-size="${MIN_PRINT_TEXT}" fill="#74817c">${zones.length} ZONES</text>`,
     );
 
+    const baseZoneRows = Math.min(zones.length, scheduleRowsPerColumn);
+    // Allocate additional row height only from conservative spare paper. Keep
+    // the existing architectural reserve plus headroom for wrapped annotations;
+    // if exhausted, the existing unresolved status stays visible to QA.
+    const extraRowBudget = Math.max(0, panelH - 116 - detailScheduleReserve - (hasDetailSchedule ? 80 : 0) - baseZoneRows * 38);
+    let maximumColumnExtra = 0;
     Array.from({ length: scheduleColumns }, (_, columnIndex) => {
       const columnX = panelX + columnIndex * columnWidth;
+      let columnExtra = 0;
       parts.push(
         `<g data-schedule-column="${columnIndex + 1}">`,
         ...(columnIndex > 0 ? [`<line x1="${columnX}" y1="${panelY + 14}" x2="${columnX}" y2="${panelY + panelH - 54}" stroke="#d4dad7"/>`] : []),
@@ -2251,8 +2261,9 @@ export function buildPlanSvg(document: FloorplanDocument, options: PlanSvgOption
         .slice(columnIndex * scheduleRowsPerColumn, (columnIndex + 1) * scheduleRowsPerColumn)
         .forEach((zone, rowIndex) => {
           const zoneIndex = columnIndex * scheduleRowsPerColumn + rowIndex;
-          const rowY = panelY + 72 + rowIndex * 38;
-          const nameText = `${zoneIndex + 1}. ${zone.name}`;
+          const rowY = panelY + 72 + rowIndex * 38 + columnExtra;
+          const prefix = `${zoneIndex + 1}. `;
+          const nameText = `${prefix}${zone.name}`;
           const areaText = formatArea(zoneArea(zone));
           const dimensionText = `${zoneKindLabel(zone.kind)} · ${zone.width.toFixed(1)}×${zone.depth.toFixed(1)}m`;
           const usableWidth = columnWidth - 53;
@@ -2265,19 +2276,31 @@ export function buildPlanSvg(document: FloorplanDocument, options: PlanSvgOption
           const firstLineFits = nameWidth + areaWidth + 8 <= usableWidth;
           const secondLineFits = nameWidth + 4 <= usableWidth && dimensionWidth + areaWidth + 8 <= usableWidth;
           const areaBelow = !firstLineFits && secondLineFits;
-          const areaLayout = firstLineFits ? 'name-line' : areaBelow ? 'dimension-line' : 'unresolved-width';
+          const prefixWidth = estimateScheduleTextWidth(prefix, MIN_PRINT_TEXT);
+          const candidateLines = !firstLineFits && !secondLineFits && dimensionWidth + areaWidth + 8 <= usableWidth
+            ? wrapScheduleText(zone.name, Math.max(1, usableWidth - prefixWidth - 4), MIN_PRINT_TEXT)
+            : [];
+          const extraHeight = Math.max(0, candidateLines.length - 1) * 17;
+          const wrap = candidateLines.length > 1 && candidateLines.every((line, index) => line.estimatedWidth + (index === 0 ? prefixWidth : 0) + 4 <= usableWidth)
+            && columnExtra + extraHeight <= extraRowBudget;
+          const nameLines = wrap ? candidateLines.map((line, index) => (index === 0 ? prefix : '') + line.text) : [nameText];
+          const allocatedExtra = wrap ? extraHeight : 0;
+          const areaLayout = firstLineFits ? 'name-line' : areaBelow ? 'dimension-line' : wrap ? 'wrapped-name' : 'unresolved-width';
+          const dimensionY = rowY + 16 + allocatedExtra;
           parts.push(
-            `<g data-schedule-zone="${zoneIndex + 1}" data-area-layout="${areaLayout}">`,
+            `<g data-schedule-zone="${zoneIndex + 1}" data-area-layout="${areaLayout}"${wrap ? ` data-source-name="${esc(zone.name)}" data-name-line-count="${nameLines.length}" data-extra-height="${allocatedExtra}"` : ''}>`,
             `<rect data-print-zone-kind="${esc(zone.kind)}" data-print-zone-swatch="schedule" x="${columnX + 13}" y="${rowY - 16}" width="22" height="20" rx="2" fill="${safeColor(zone.color)}" stroke="#59645f" stroke-width="1"/>`,
-            `<text data-role="zone-schedule-name" x="${columnX + 39}" y="${rowY}" font-size="${MIN_PRINT_TEXT}" font-weight="bold" fill="#26332d">${esc(nameText)}</text>`,
-            `<text data-role="zone-schedule-area" x="${columnX + columnWidth - 14}" y="${rowY + (areaBelow ? 16 : 0)}" text-anchor="end" font-size="${MIN_PRINT_TEXT}" fill="#53615b">${areaText}</text>`,
-            `<text data-role="zone-schedule-dimensions" x="${columnX + 39}" y="${rowY + 16}" font-size="${MIN_PRINT_TEXT}" fill="#6e7b75">${dimensionText}</text>`,
+            `<text data-role="zone-schedule-name" x="${columnX + 39}" y="${rowY}" font-size="${MIN_PRINT_TEXT}" font-weight="bold" fill="#26332d">${wrap ? nameLines.map((line, index) => `<tspan data-role="zone-schedule-name-line" x="${columnX + 39}" y="${rowY + index * 17}">${esc(line)}</tspan>`).join('') : esc(nameText)}</text>`,
+            `<text data-role="zone-schedule-area" x="${columnX + columnWidth - 14}" y="${areaBelow || wrap ? dimensionY : rowY}" text-anchor="end" font-size="${MIN_PRINT_TEXT}" fill="#53615b">${areaText}</text>`,
+            `<text data-role="zone-schedule-dimensions" x="${columnX + 39}" y="${dimensionY}" font-size="${MIN_PRINT_TEXT}" fill="#6e7b75">${dimensionText}</text>`,
             `</g>`,
           );
+          columnExtra += allocatedExtra;
       });
+      maximumColumnExtra = Math.max(maximumColumnExtra, columnExtra);
       parts.push('</g>');
     });
-    const detailY = panelY + 72 + Math.min(zones.length, scheduleRowsPerColumn) * 38 + 16;
+    const detailY = panelY + 72 + baseZoneRows * 38 + maximumColumnExtra + 16;
     if (hasDetailSchedule && detailY < panelY + panelH - 90) {
       const wallLength = (phase: ProjectPhase) => walls
         .filter((wall) => wall.phase === phase)

@@ -250,3 +250,10 @@ it('lists fixed minimum height smart elbow rack with no goods or shelf',()=>{
   expect(p.sourceNote).toContain('最低高1160mm固定');
   expect(resolveAssetRenderProfile(p.id)).toEqual({shapeKey:'garment-rack-h-base-min1160',placementMode:'floor'});
 });
+
+it('lists the open top fitting room with the separately sold curtain absent',()=>{
+  const p=FIXTURE_ASSET_PRESETS.find(p=>p.id==='storeexpress-61-427-34-1-white-curtainless')!;
+  expect([p.kind,p.widthMm,p.depthMm,p.heightMm]).toEqual(['custom',870,900,2100]);
+  expect(p.sourceNote).toContain('別売カーテンなし');
+  expect(resolveAssetRenderProfile(p.id)).toEqual({shapeKey:'fitting-room-curtainless-open-top',placementMode:'floor'});
+});

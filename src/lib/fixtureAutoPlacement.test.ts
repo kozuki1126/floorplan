@@ -3,7 +3,7 @@ import { createWall } from '../data/architecture';
 import { createFixture } from '../data/fixtures';
 import { createDefaultProject } from '../data/templates';
 import type { Fixture, Level, StoreProject, VerticalConnection, Zone } from '../types';
-import { floorDuplicatePreviewPolygons, findFreeFixturePlacement, planExactFloorFixtureCenter, planExactFloorFixtureHeading, planExactSupportAssemblyCenter, planExactSupportAssemblyHeading, planPreciseFloorFixtureHeading, planPreciseSupportAssemblyHeading, planStrictFloorFixtureWallGap, planStrictFloorFixturePeerGap, planStrictFloorFixtureDuplicate, planStrictFloorFixtureRepeatedDuplicate, planExactFloorFixtureProjectedCorner, parsePreciseFloorHeading, type FixturePlacementContext } from './fixtureAutoPlacement';
+import { floorDuplicatePreviewSpan, floorDuplicatePreviewPolygons, findFreeFixturePlacement, planExactFloorFixtureCenter, planExactFloorFixtureHeading, planExactSupportAssemblyCenter, planExactSupportAssemblyHeading, planPreciseFloorFixtureHeading, planPreciseSupportAssemblyHeading, planStrictFloorFixtureWallGap, planStrictFloorFixturePeerGap, planStrictFloorFixtureDuplicate, planStrictFloorFixtureRepeatedDuplicate, planExactFloorFixtureProjectedCorner, parsePreciseFloorHeading, type FixturePlacementContext } from './fixtureAutoPlacement';
 import { fixturePolygon, polygonInsideProjectFootprint, polygonIntersectionArea } from './geometry';
 
 const LEVELS: Level[] = [
@@ -350,5 +350,19 @@ it('duplicate thumbnail matches verified rotated geometry and marks atomic failu
  for(let n=0;n<3;n++)for(let k=0;k<4;k++)expect(blocked[n].polygon[k].x).toBeCloseTo(row[n].polygon[k].x,12);
  expect(Object.keys(blocked[0]).sort()).toEqual(['index','polygon','state']);
  expect(floorDuplicatePreviewPolygons(source,'x-after',123.45,3,result)).toEqual([]);
+ expect(JSON.stringify(source)).toBe(initial);
+});
+
+it('verified repeated projection total includes the source, rotated copies and exact gaps only on success',()=>{
+ const source={...createFixture('custom',4,4),id:'source',x:4.2,y:3.7,width:.8,depth:.6,rotation:37.125};
+ const initial=JSON.stringify(source),poly=fixturePolygon(source),width=Math.max(...poly.map(p=>p.x))-Math.min(...poly.map(p=>p.x)),depth=Math.max(...poly.map(p=>p.y))-Math.min(...poly.map(p=>p.y));
+ for(const side of ['x-before','x-after','y-before','y-after'] as const){
+  const r=planStrictFloorFixtureRepeatedDuplicate(source,['a','b','c'],side,123.4,context({fixtures:[source]}));
+  expect(r.ok).toBe(true);const s=floorDuplicatePreviewSpan(source,side,123.4,3,r)!;expect(s.count).toBe(4);expect(s.gapTotal).toBeCloseTo(.3702,12);
+  expect(s.spanX).toBeCloseTo(side.startsWith('x')?width*4+.3702:width,12);expect(s.spanY).toBeCloseTo(side.startsWith('y')?depth*4+.3702:depth,12);
+  expect(floorDuplicatePreviewSpan(source,side,123.4,4,r)).toBeNull();
+  expect(floorDuplicatePreviewSpan(source,side,123.45,3,r)).toBeNull();
+ }
+ expect(floorDuplicatePreviewSpan(source,'x-after',123.4,3,{ok:false,reason:'fixture',failedIndex:2})).toBeNull();
  expect(JSON.stringify(source)).toBe(initial);
 });

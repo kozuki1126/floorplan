@@ -20,16 +20,17 @@ import type {
   ZoneKind,
 } from '../types';
 import { formatArea, zoneArea, fixturePolygon } from '../lib/geometry';
-import { FLOOR_WALL_GAPS_MM, CEILING_PANEL_PRESET_ID, VISUAL_ONLY_RICE_CART_PRESET_ID, isVisualOnlyRiceCart, VISUAL_ONLY_HANDWASH_PRESET_ID, isVisualOnlyHandwashStand, VISUAL_ONLY_WASTEBIN_PRESET_ID, isVisualOnlyWastebin, VISUAL_ONLY_TEA_DISPENSER_PRESET_ID, isVisualOnlyTeaDispenser, isVisualOnlyKnifeCabinet, isVisualOnlyDishDispenser, isVisualOnlyXCart, isVisualOnlyUmbrellaStand, isVisualOnlyGuidePole, isVisualOnlySign, isVisualOnlyBakeryCart, isVisualOnlySupportChair, isVisualOnlyThreeSeatBench, isVisualOnlyShoppingCart, isVisualOnlyFoldedBasket, isVisualOnlyGarmentRack, parseFloorWallGapMm, measureFixtureAuthoredEnvelope, COLD_WORKTABLE_PRESET_ID, isColdWorktableFixture, fixtureSupportPlane, ceilingPanelHostElevation, isCeilingPanelFixture, measureFloorFixturePair, canMeasureFloorFixtureWall, measureFloorFixtureWall, measureSurfaceFixtureSupport, measureSurfaceSiblingSpacing, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, planSurfaceFixtureLocalNudge, SURFACE_ROTATION_ANGLES, SURFACE_ALIGN_GAPS_MM, type SurfaceAlignMode, type SurfaceDuplicateSide, isFloorFixtureAlignmentReference, type FloorFixtureReferenceDatum, canPreciselyNudgeFixture, fixturePlacementBaseElevation, fixturePlacementMode, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable } from '../lib/fixturePlacement';
+import { FLOOR_WALL_GAPS_MM, CEILING_PANEL_PRESET_ID, VISUAL_ONLY_RICE_CART_PRESET_ID, isVisualOnlyRiceCart, VISUAL_ONLY_HANDWASH_PRESET_ID, isVisualOnlyHandwashStand, VISUAL_ONLY_WASTEBIN_PRESET_ID, isVisualOnlyWastebin, VISUAL_ONLY_TEA_DISPENSER_PRESET_ID, isVisualOnlyTeaDispenser, isVisualOnlyKnifeCabinet, isVisualOnlyDishDispenser, isVisualOnlyXCart, isVisualOnlyUmbrellaStand, isVisualOnlyGuidePole, isVisualOnlySign, isVisualOnlyBakeryCart, isVisualOnlySupportChair, isVisualOnlyThreeSeatBench, isVisualOnlyShoppingCart, isVisualOnlyFoldedBasket, isVisualOnlyGarmentRack, isVisualOnlyFittingRoom, parseFloorWallGapMm, measureFixtureAuthoredEnvelope, COLD_WORKTABLE_PRESET_ID, isColdWorktableFixture, fixtureSupportPlane, ceilingPanelHostElevation, isCeilingPanelFixture, measureFloorFixturePair, canMeasureFloorFixtureWall, measureFloorFixtureWall, measureSurfaceFixtureSupport, measureSurfaceSiblingSpacing, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, planSurfaceFixtureLocalNudge, SURFACE_ROTATION_ANGLES, SURFACE_ALIGN_GAPS_MM, type SurfaceAlignMode, type SurfaceDuplicateSide, isFloorFixtureAlignmentReference, type FloorFixtureReferenceDatum, canPreciselyNudgeFixture, fixturePlacementBaseElevation, fixturePlacementMode, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable } from '../lib/fixturePlacement';
 import { createZoneShapePreset2D, type ZoneShapePreset2D } from '../lib/zoneShapePresets2D';
 import { LengthInput } from './LengthInput';
 import { formatLengthInput, type LengthInputUnit } from '../lib/units';
 import { builtinManifestForPreset } from '../lib/builtinAssets';
-import { floorDuplicatePreviewPolygons, parsePreciseFloorHeading, type FloorCoordinateTarget, type FloorPeerGapSide, type ExactFloorCenterResult } from '../lib/fixtureAutoPlacement';
+import { floorDuplicatePreviewSpan, floorDuplicatePreviewPolygons, parsePreciseFloorHeading, type FloorCoordinateTarget, type FloorPeerGapSide, type ExactFloorCenterResult } from '../lib/fixtureAutoPlacement';
 
 /** Plan-space thumbnail only. Never enters editor selection, history or exports. */
 function FloorDuplicateThumbnail({source,side,gap,count,result}:{source:Fixture;side:FloorPeerGapSide;gap:number;count:number;result:ExactFloorCenterResult}){
   const row=floorDuplicatePreviewPolygons(source,side,gap,count,result);
+  const span=floorDuplicatePreviewSpan(source,side,gap,count,result);
   if(!row.length)return null;
   const original=fixturePolygon(source),all=[...original,...row.flatMap(item=>item.polygon)];
   const bounds={minX:Math.min(...all.map(p=>p.x)),maxX:Math.max(...all.map(p=>p.x)),minY:Math.min(...all.map(p=>p.y)),maxY:Math.max(...all.map(p=>p.y))};
@@ -48,6 +49,13 @@ function FloorDuplicateThumbnail({source,side,gap,count,result}:{source:Fixture;
         <text x={center(item.polygon).x} y={center(item.polygon).y+4} textAnchor="middle" fontSize="11" fontWeight="bold" fill="#1e293b">{item.index}</text>
       </g>)}
     </svg>
+    {span?<div role="status" aria-label="精密複製予定の投影全長" style={{display:'grid',gap:2,margin:'4px 0'}}>
+      <strong>予定：元1＋追加{count}＝計{span.count}件</strong>
+      <span>投影全長 {span.axis==='x'?'X':'Y'} {formatLengthInput(span.axis==='x'?span.spanX:span.spanY,'mm')} mm</span>
+      <span>外接範囲 X {formatLengthInput(span.spanX,'mm')} × Y {formatLengthInput(span.spanY,'mm')} mm</span>
+      <span>投影間隔の合計 {formatLengthInput(span.gapTotal,'mm')} mm（{count}区間）</span>
+      <small className="hint">未確定の図面投影寸法。間隔は通路幅・施工余裕ではありません。</small>
+    </div>:<small role="status" aria-label="精密複製予定の投影全長">投影全長：全件配置不可・未確定</small>}
     <small className="hint">{result.ok?'緑：全件配置可能':'赤：失敗・黄：取消・灰：未検査（全件追加なし）'}。回転外形の模式図、周辺壁・什器は省略。未確定・保存対象外。</small>
   </div>;
 }
@@ -746,6 +754,7 @@ export function Inspector({
             <span>全外形 1200×626×800 mm / 天板 1200×600 mm・H800 mm</span>
             <small className="hint">前面取手の出幅26mmを除外した天板だけを支持面とします。外寸が変更された場合は支持面を無効化します。耐荷重・衛生・放熱・施工条件は未認証です。</small>
           </div>}
+          {isVisualOnlyFittingRoom(fixture)&&<div className="property-fields" role="status" aria-label="試着室支持面の確認"><strong>載置支持対象外（外観のみ）</strong><small className="hint">開放上部・壁・カーテンレールは固定作業天板ではありません。カーテン・施工・避難条件は未認証です。</small></div>}
           {isVisualOnlyGarmentRack(fixture)&&<div className="property-fields" role="status" aria-label="ハンガーラック支持面の確認"><strong>載置支持対象外（外観のみ）</strong><small className="hint">ハンガーバーとH脚は固定作業天板ではありません。荷重・転倒・伸縮条件は未認証です。</small></div>}
           {isVisualOnlyFoldedBasket(fixture)&&<div className="property-fields" role="status" aria-label="買物かご支持面の確認"><strong>載置支持対象外（外観のみ）</strong><small className="hint">かごの口・側壁・折畳み取手は固定作業天板ではありません。積載、カート適合・衛生・使用条件は未認証です。</small></div>}
           {isVisualOnlyShoppingCart(fixture)&&<div className="property-fields" role="status" aria-label="ショッピングカート支持面の確認"><strong>載置支持対象外（外観のみ）</strong><small className="hint">空の買物カゴ受け・フレームを機器用固定天板とは扱いません。荷重・移動・使用安全性は未認証です。</small></div>}

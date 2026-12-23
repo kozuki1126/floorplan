@@ -1189,6 +1189,26 @@ describe('plan SVG export', () => {
     expect(svg.match(/<line data-role="frontage-dimension-line"[^>]+>/)?.[0]).toBe(baseline.match(/<line data-role="frontage-dimension-line"[^>]+>/)?.[0]);
   });
 
+  it('wraps an overflowing zone name using only spare row height and keeps later rows and architecture below', () => {
+    const name = '客席側段差解消通路確保兼車椅子回転待機区画兼案内表示設置予定区域';
+    const wall: Wall = { id: 'wrap-zone-wall', name: '壁', levelId: LEVEL_ID, start: { x: 0.5, y: 4 }, end: { x: 9.5, y: 4 }, thickness: 0.16, height: 3, baseOffset: 0, phase: 'new', locked: false };
+    const opening: Opening = { id: 'wrap-zone-opening', name: '窓', kind: 'window', hostWallId: wall.id, offset: 2.2, width: 1.2, height: 1.05, sillHeight: 0.8, handing: 'left', operation: 'fixed', locked: false };
+    const second = { ...zone, id: 'next-zone', name: '入口', x: 6, width: 2, depth: 3 };
+    const svg = buildPlanSvg(floorplan({ zones: [{ ...zone, name }, second], walls: [wall], openings: [opening] }));
+    const short = buildPlanSvg(floorplan({ zones: [zone, second], walls: [wall], openings: [opening] }));
+    const row = svg.match(/<g data-schedule-zone="1"[\s\S]*?<\/g>/)?.[0] ?? '';
+    expect(row).toContain('data-area-layout="wrapped-name"');
+    expect(row).toContain(name);
+    expect([...row.matchAll(/data-role="zone-schedule-name-line"[^>]*>([^<]+)<\/tspan>/g)].map(m=>m[1]).join('')).toBe(`1. ${name}`);
+    const extra = Number(row.match(/data-extra-height="([^"]+)"/)?.[1]);
+    expect(extra).toBe(17);
+    const nextY = (text: string) => Number(text.match(/<g data-schedule-zone="2"[\s\S]*?<text data-role="zone-schedule-name"[^>]* y="([^"]+)"/)?.[1]);
+    const detailY = (text: string) => Number(text.match(/data-detail-top="([^"]+)"/)?.[1]);
+    expect(nextY(svg)-nextY(short)).toBe(extra);
+    expect(detailY(svg)-detailY(short)).toBe(extra);
+    expect(svg.match(/<line data-role="frontage-dimension-line"[^>]+>/)?.[0]).toBe(short.match(/<line data-role="frontage-dimension-line"[^>]+>/)?.[0]);
+  });
+
   it('moves area to the second line when a moderately long Japanese zone name needs the first', () => {
     const name = '客席側段差解消通路確保兼車椅子回転待機区画';
     const wall: Wall = { id: 'zone-schedule-wall', name: '壁', levelId: LEVEL_ID, start: { x: 0.5, y: 4 }, end: { x: 9.5, y: 4 }, thickness: 0.16, height: 3, baseOffset: 0, phase: 'new', locked: false };
@@ -1791,4 +1811,11 @@ it('draws the open garment rack bar, H-base ends and four feet without a shelf',
   expect(svg.match(/<line data-role="fixture-garment-rack-bar"[^>]+>/g)).toHaveLength(1);
   expect(svg.match(/<line data-role="fixture-garment-rack-h-base"[^>]+>/g)).toHaveLength(2);
   expect(svg.match(/<ellipse data-role="fixture-garment-rack-foot"[^>]+>/g)).toHaveLength(4);
+});
+
+it('draws fitting room three open walls and stage without a curtain',()=>{
+  const p:Fixture={...fixture,id:'fitting-test',kind:'custom',phase:'new',name:'61-427-34-1',assetPresetId:'storeexpress-61-427-34-1-white-curtainless',shapeKey:'fitting-room-curtainless-open-top',placementMode:'floor',width:.870,depth:.900,height:2.100,rotation:180};
+  const svg=buildPlanSvg(floorplan({zones:[],fixtures:[p]}));
+  expect(svg.match(/<path data-role="fixture-fitting-room-open-walls"[^>]+>/g)).toHaveLength(1);
+  expect(svg.match(/<rect data-role="fixture-fitting-room-stage"[^>]+>/g)).toHaveLength(1);
 });

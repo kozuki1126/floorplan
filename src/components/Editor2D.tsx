@@ -4083,6 +4083,12 @@ function FixturePlanSymbol({ fixture, scale }: { fixture: Fixture; scale: number
     </g>;
   }
 
+  if (symbol === 'fitting-room-curtainless-open-top') {
+    return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
+      <path d={`M ${x+width*60/870},${y} H ${x} V ${y+depth} H ${x+width} V ${y} H ${x+width*810/870}`}/>
+      <rect x={x+width*25/870} y={y+depth*37.5/900} width={width*820/870} height={depth*825/900}/>
+    </g>;
+  }
   if (symbol === 'garment-rack-h-base-min1160') {
     return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
       <line x1={cx-width*590/1250} y1={cy} x2={cx+width*590/1250} y2={cy}/>
