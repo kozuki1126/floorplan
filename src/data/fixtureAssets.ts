@@ -33,6 +33,14 @@ export const ASSET_CATEGORY_ORDER: AssetCategory[] = ['pos', 'kitchen', 'refrige
 
 export const FIXTURE_ASSET_PRESETS: FixtureAssetPreset[] = [
   {
+    id: 'maruzen-mbrc620', category: 'kitchen',
+    label: 'MBRC-620 製菓用ラックカート（20段・空）',
+    manufacturer: 'マルゼン', model: 'MBRC-620', kind: 'custom',
+    widthMm: 495, depthMm: 620, heightMm: 1705, color: '#aeb7ba',
+    sourceUrl: 'https://www.maruzen-kitchen.co.jp/catalog/pdf/46001.pdf#page=32',
+    sourceNote: 'メーカー公称495×620×1705mm、20段、欧州天板600×400×20参考（天板なし）。左右40本の独自L形レール・固定ストッパー・4輪外観。部材径・ピッチは近似。支持先対象外。実天板適合・荷重・車輪動作・衛生・施工未認証。',
+  },
+  {
     id: 'yamazaki-yo52lpc', category: 'display',
     label: 'YO-52L-PC SブリリアントサインC（本体・面板なし）',
     manufacturer: '山崎産業', model: 'YO-52L-PC', kind: 'custom',
@@ -1064,6 +1072,7 @@ export interface AssetRenderProfile {
 }
 
 const ASSET_RENDER_PROFILES: Record<string, AssetRenderProfile> = {
+  'maruzen-mbrc620': { shapeKey: 'bakery-rack-cart-empty', placementMode: 'floor' },
   'yamazaki-yo52lpc': { shapeKey: 'sign-brilliant-c-blank', placementMode: 'floor' },
   'yamazaki-yg41lpc': { shapeKey: 'guide-pole-belt-stowed', placementMode: 'floor' },
   'yamazaki-ya97lidbl': { shapeKey: 'umbrella-stand-octo-open', placementMode: 'floor' },

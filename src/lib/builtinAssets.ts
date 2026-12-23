@@ -1,3 +1,5 @@
+import bakeryRackNearUrl from '../assets/builtin/maruzen-mbrc620-v0.1.2-near.glb?inline';
+import bakeryRackFarUrl from '../assets/builtin/maruzen-mbrc620-v0.1.2-far.glb?inline';
 import brilliantSignNearUrl from '../assets/builtin/yamazaki-yo52lpc-v0.1.2-near.glb?inline';
 import brilliantSignFarUrl from '../assets/builtin/yamazaki-yo52lpc-v0.1.2-far.glb?inline';
 import guidePoleNearUrl from '../assets/builtin/yamazaki-yg41lpc-v0.1.3-near.glb?inline';
@@ -102,6 +104,8 @@ function record(presetId:string,lod:VerifiedNativeAsset['lod'],name:string,url:s
   };
 }
 const records=Object.freeze([
+  record('maruzen-mbrc620','near','MBRC-620（組込・空20段）',bakeryRackNearUrl,'0.1.2'),
+  record('maruzen-mbrc620','far','MBRC-620（組込・軽量・空20段）',bakeryRackFarUrl,'0.1.2'),
   record('yamazaki-yo52lpc','near','YO-52L-PC（組込・面板なし）',brilliantSignNearUrl,'0.1.2'),
   record('yamazaki-yo52lpc','far','YO-52L-PC（組込・軽量・面板なし）',brilliantSignFarUrl,'0.1.2'),
   record('yamazaki-yg41lpc','near','YG-41L-PC（組込・ベルト収納）',guidePoleNearUrl,'0.1.3'),

@@ -19,6 +19,7 @@ export interface VerifiedNativeAsset extends VerifiedImportManifest {
 const refrigerator = { presetId: 'hoshizaki-hr75bt3', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 750, depth: 650, height: 1910 }), placementMode: 'floor' as const };
 const stove = { presetId: 'maruzen-m822e', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 600, depth: 320, height: 164 }), placementMode: 'surface' as const };
 const showcase = { presetId: 'hoshizaki-ssb48dt', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 485, depth: 450, height: 1410 }), placementMode: 'floor' as const };
+const bakeryRackCart = { presetId: 'maruzen-mbrc620', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 495, depth: 620, height: 1705 }), placementMode: 'floor' as const };
 const brilliantSign = { presetId: 'yamazaki-yo52lpc', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 460, depth: 300, height: 680 }), placementMode: 'floor' as const };
 const guidePole = { presetId: 'yamazaki-yg41lpc', revision: '0.1.3', dimensionsMm: Object.freeze({ width: 406, depth: 406, height: 972 }), placementMode: 'floor' as const };
 const umbrellaStand = { presetId: 'yamazaki-ya97lidbl', revision: '0.1.3', dimensionsMm: Object.freeze({ width: 972, depth: 208, height: 540 }), placementMode: 'floor' as const };
@@ -58,6 +59,10 @@ const teraoka104 = { presetId: 'teraoka-web3800p-g3-customer104', revision: '0.1
 const panasonicLX = { presetId: 'panasonic-cslx903d2', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 799, depth: 385, height: 295 }), placementMode: 'wall' as const };
 const common = { fidelity: Object.freeze({ dimensions: 'manufacturer-listing-verified' }), coordinateSystem: Object.freeze({ anchor: 'support-plane-centered' }) };
 const VERIFIED_NATIVE_ASSETS: readonly VerifiedNativeAsset[] = Object.freeze([
+  // MBRC empty twenty-level cart; no actual tray fit or load/installation claims.
+  Object.freeze({ ...common, ...bakeryRackCart, lod: 'near' as const, byteLength: 169060, sha256: '172f9c90985a7f1d0a47efb623d0924839c6d490b67a362187a65c7a3fb2210e' }),
+  Object.freeze({ ...common, ...bakeryRackCart, lod: 'mid' as const, byteLength: 113972, sha256: 'ab33e4b53cabad1b5cbb93b5b3ab38e418bd40096b26f234378f6973b26df671' }),
+  Object.freeze({ ...common, ...bakeryRackCart, lod: 'far' as const, byteLength: 33560, sha256: 'd3832207770bb0d313fbaee4be17d3dff28fa35ee27cb35f9e98a07be31cc710' }),
   // Sign C body only: optional printed panel absent, no wind/installation claim.
   Object.freeze({ ...common, ...brilliantSign, lod: 'near' as const, byteLength: 51832, sha256: 'b7a991afef01e7bcfe03785c17a97d10bc7865d2b43653465a6df7d4c92ab943' }),
   Object.freeze({ ...common, ...brilliantSign, lod: 'mid' as const, byteLength: 34228, sha256: '517302b40ded08533b4f9f4d21040019f05d312bd1616060efd51766b8928d32' }),

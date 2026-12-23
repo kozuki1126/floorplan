@@ -806,6 +806,9 @@ function fixtureSymbolSvg(fixture: Fixture, sx: (m: number) => number, sy: (m: n
   if (fixture.kind === 'sofa') {
     return [open, `<rect x="${x + inset}" y="${y + inset}" width="${Math.max(1, width - inset * 2)}" height="${Math.max(1, depth - inset * 2)}" rx="${Math.min(width, depth) * 0.14}"/>`, `<line x1="${cx}" y1="${y + inset}" x2="${cx}" y2="${y + depth - inset}"/>`, `<line x1="${x + inset}" y1="${y + depth * 0.3}" x2="${x + width - inset}" y2="${y + depth * 0.3}"/>`, close];
   }
+  if (symbol === 'bakery-rack-cart-empty') {
+    return [open,...[31.5,425.5].map(dx=>`<rect data-role="fixture-mbrc-side-rail" x="${x+width*dx/495}" y="${y+depth*10/620}" width="${width*38/495}" height="${depth*600/620}"/>`),...[0,455].flatMap(dx=>[0,580].map(dy=>`<rect x="${x+width*dx/495}" y="${y+depth*dy/620}" width="${width*40/495}" height="${depth*40/620}"/>`)),close];
+  }
   if (symbol === 'sign-brilliant-c-blank') {
     const outline=[[-59,-150],[59,-150],[230,-63],[230,63],[59,150],[-59,150],[-230,63],[-230,-63]];
     return [open,`<polygon data-role="fixture-sign-c-base" points="${outline.map(([dx,dy])=>`${cx+width*dx/460},${cy+depth*dy/300}`).join(' ')}"/>`,`<rect data-role="fixture-sign-c-top" x="${cx-width*225/460}" y="${cy-depth*27.5/300}" width="${width*450/460}" height="${depth*55/300}"/>`,close];
@@ -2281,12 +2284,12 @@ export function buildPlanSvg(document: FloorplanDocument, options: PlanSvgOption
           : exteriorPlan?.role === 'receiving' ? '搬入口サービス引戸' : openingOperationLabel(opening);
         return { mark, text: `${mark} ${openingScheduleName(opening, mark)} ${Math.round(opening.width * 1000)}×${Math.round(opening.height * 1000)} @${Math.round(opening.offset * 1000)}${sill} ${operation}` };
       });
-      const resolveOpeningScheduleLayout = (columns: number, rowStep: number) => {
-        const rowsPerColumn = Math.ceil(Math.max(1, openingScheduleEntries.length) / columns);
+      const resolveCompactScheduleLayout = (scheduleEntries: { mark: string; text: string }[], columns: number, rowStep: number) => {
+        const rowsPerColumn = Math.ceil(Math.max(1, scheduleEntries.length) / columns);
         const columnWidth = detailInnerWidth / columns;
         const wrapWidth = Math.max(1, columnWidth - 12);
         const advances = Array.from({ length: columns }, () => 0);
-        const entries = openingScheduleEntries.map((entry, index) => {
+        const entries = scheduleEntries.map((entry, index) => {
           const column = Math.floor(index / rowsPerColumn);
           const offsetY = advances[column];
           const lines = wrapScheduleText(entry.text, wrapWidth, MIN_PRINT_TEXT);
@@ -2295,7 +2298,11 @@ export function buildPlanSvg(document: FloorplanDocument, options: PlanSvgOption
         });
         return { columnWidth, entries, advance: Math.max(rowStep, ...advances) };
       };
-      const ceilingCount = Math.max(1, ceilings.length);
+      const ceilingScheduleEntries = ceilings.map((ceiling, index) => {
+        const mark = `C${String(index + 1).padStart(2, '0')}`;
+        const elevation = `${ceiling.elevation >= 0 ? '+' : ''}${ceiling.elevation.toFixed(2)}`;
+        return { mark, text: `${mark} ${ceiling.name} FL${elevation}m t=${Math.round(ceiling.thickness * 1000)}mm` };
+      });
       let tableConfig: { openingColumns: number; verticalColumns: number; ceilingColumns: number; rowStep: number } | null = null;
       for (let rowStep = 21; rowStep >= 15 && !tableConfig; rowStep -= 1) {
         const headerToRowsGap = rowStep <= 15 ? 23 : 25;
@@ -2304,15 +2311,15 @@ export function buildPlanSvg(document: FloorplanDocument, options: PlanSvgOption
             for (let verticalColumns = 1; verticalColumns <= maxTableColumns && !tableConfig; verticalColumns += 1) {
               const ceilingColumns = totalColumns - openingColumns - verticalColumns;
               if (ceilingColumns < 1 || ceilingColumns > maxTableColumns) continue;
-              const openingAdvance = resolveOpeningScheduleLayout(openingColumns, rowStep).advance;
-              const ceilingRows = Math.ceil(ceilingCount / ceilingColumns);
+              const openingAdvance = resolveCompactScheduleLayout(openingScheduleEntries, openingColumns, rowStep).advance;
+              const ceilingAdvance = resolveCompactScheduleLayout(ceilingScheduleEntries, ceilingColumns, rowStep).advance;
               const verticalAdvance = resolveVerticalScheduleLayout(verticalColumns, rowStep).advance;
               // Three headers and their separators place the final baseline at
               // detailY + the three header-to-row gaps + the logical rows plus
               // the variable-height, width-wrapped vertical schedule block.
               // Keep a 12 px baseline-to-border clearance for print descenders.
               const fixedHeightWithDescenders = 188 - (25 - headerToRowsGap) * 3;
-              if (fixedHeightWithDescenders + openingAdvance + (ceilingRows - 1) * rowStep + verticalAdvance <= detailHeight) {
+              if (fixedHeightWithDescenders + openingAdvance + ceilingAdvance - rowStep + verticalAdvance <= detailHeight) {
                 tableConfig = { openingColumns, verticalColumns, ceilingColumns, rowStep };
                 break;
               }
@@ -2326,8 +2333,8 @@ export function buildPlanSvg(document: FloorplanDocument, options: PlanSvgOption
         ceilingColumns: maxTableColumns,
         rowStep: 15,
       };
-      const openingScheduleLayout = resolveOpeningScheduleLayout(resolvedTableConfig.openingColumns, resolvedTableConfig.rowStep);
-      const ceilingRowsPerColumn = Math.ceil(ceilingCount / resolvedTableConfig.ceilingColumns);
+      const openingScheduleLayout = resolveCompactScheduleLayout(openingScheduleEntries, resolvedTableConfig.openingColumns, resolvedTableConfig.rowStep);
+      const ceilingScheduleLayout = resolveCompactScheduleLayout(ceilingScheduleEntries, resolvedTableConfig.ceilingColumns, resolvedTableConfig.rowStep);
       const verticalScheduleLayout = resolveVerticalScheduleLayout(
         resolvedTableConfig.verticalColumns,
         resolvedTableConfig.rowStep,
@@ -2363,7 +2370,7 @@ export function buildPlanSvg(document: FloorplanDocument, options: PlanSvgOption
         `</g>`,
         `<line x1="${panelX + 28}" y1="${verticalHeaderY - 14}" x2="${panelX + scheduleW - 28}" y2="${verticalHeaderY - 14}" stroke="#d4dad7"/>`,
         `<g id="vertical-connection-schedule" aria-label="垂直動線表">`,
-        `<text x="${panelX + 30}" y="${verticalHeaderY}" font-size="${MIN_PRINT_TEXT}" font-weight="bold" fill="#315b53">垂直動線表　MARK / 種別・名称 / 外形 W×D / 施工仕様</text>`,
+        `<text x="${panelX + 30}" y="${verticalHeaderY}" font-size="${MIN_PRINT_TEXT}" font-weight="bold" fill="#315b53">垂直動線表 MARK/種別・名称/外形W×D/施工仕様</text>`,
         ...(verticalScheduleLayout.entries.length > 0
           ? verticalScheduleLayout.entries.map(({ mark, specificationStatus, text, column, offsetY, lines, wrapWidth, safeRight }) => {
               const rowX = panelX + 30 + column * verticalScheduleLayout.columnWidth;
@@ -2384,16 +2391,17 @@ export function buildPlanSvg(document: FloorplanDocument, options: PlanSvgOption
         `<line x1="${panelX + 28}" y1="${ceilingHeaderY - 14}" x2="${panelX + scheduleW - 28}" y2="${ceilingHeaderY - 14}" stroke="#d4dad7"/>`,
         `<g id="ceiling-schedule">`,
         `<text x="${panelX + 30}" y="${ceilingHeaderY}" font-size="${MIN_PRINT_TEXT}" font-weight="bold" fill="#405f70">天井表　MARK / 名称 / レベル / 厚さ</text>`,
-        ...(ceilings.length > 0
-          ? ceilings.map((ceiling, index) => {
-              const mark = `C${String(index + 1).padStart(2, '0')}`;
-              const elevation = `${ceiling.elevation >= 0 ? '+' : ''}${ceiling.elevation.toFixed(2)}`;
-              const column = Math.floor(index / ceilingRowsPerColumn);
-              const row = index % ceilingRowsPerColumn;
-              const columnWidth = detailInnerWidth / resolvedTableConfig.ceilingColumns;
-              const rowX = panelX + 30 + column * columnWidth;
-              const rowY = ceilingRowsY + row * resolvedTableConfig.rowStep;
-              return `<text data-ceiling-schedule-row="${mark}" x="${rowX}" y="${rowY}" font-size="${MIN_PRINT_TEXT}" fill="#506875"><tspan font-weight="bold" fill="#405f70">${mark}</tspan><tspan>　${esc(ceiling.name)}　FL${elevation}m　t=${Math.round(ceiling.thickness * 1000)}mm</tspan></text>`;
+        ...(ceilingScheduleLayout.entries.length > 0
+          ? ceilingScheduleLayout.entries.map(({ mark, text, column, offsetY, lines, wrapWidth }) => {
+              const rowX = panelX + 30 + column * ceilingScheduleLayout.columnWidth;
+              const rowY = ceilingRowsY + offsetY;
+              const rendered = lines.map((line, index) => {
+                const content = index === 0 && line.text.startsWith(mark)
+                  ? `<tspan font-weight="bold" fill="#405f70">${esc(mark)}</tspan>${esc(line.text.slice(mark.length))}`
+                  : esc(line.text);
+                return `<tspan data-role="ceiling-schedule-line" data-line-text="${esc(line.text)}" data-estimated-width="${line.estimatedWidth.toFixed(2)}" x="${rowX}" y="${rowY + index * 17}">${content}</tspan>`;
+              }).join('');
+              return `<text data-ceiling-schedule-row="${mark}" data-source-text="${esc(text)}" data-line-count="${lines.length}" data-safe-right="${rowX + wrapWidth}" data-row-bottom="${rowY + (lines.length - 1) * 17 + 5}" x="${rowX}" y="${rowY}" font-size="${MIN_PRINT_TEXT}" fill="#506875">${rendered}</text>`;
             })
           : [`<text x="${panelX + 30}" y="${ceilingRowsY}" font-size="${MIN_PRINT_TEXT}" fill="#78847f">天井なし</text>`]),
         `</g>`,

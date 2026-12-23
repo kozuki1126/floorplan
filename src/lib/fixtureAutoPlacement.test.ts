@@ -3,7 +3,7 @@ import { createWall } from '../data/architecture';
 import { createFixture } from '../data/fixtures';
 import { createDefaultProject } from '../data/templates';
 import type { Fixture, Level, StoreProject, VerticalConnection, Zone } from '../types';
-import { findFreeFixturePlacement, planExactFloorFixtureCenter, planExactFloorFixtureHeading, planExactSupportAssemblyCenter, planExactSupportAssemblyHeading, planPreciseFloorFixtureHeading, planPreciseSupportAssemblyHeading, parsePreciseFloorHeading, type FixturePlacementContext } from './fixtureAutoPlacement';
+import { findFreeFixturePlacement, planExactFloorFixtureCenter, planExactFloorFixtureHeading, planExactSupportAssemblyCenter, planExactSupportAssemblyHeading, planPreciseFloorFixtureHeading, planPreciseSupportAssemblyHeading, planStrictFloorFixtureWallGap, parsePreciseFloorHeading, type FixturePlacementContext } from './fixtureAutoPlacement';
 import { fixturePolygon, polygonInsideProjectFootprint, polygonIntersectionArea } from './geometry';
 
 const LEVELS: Level[] = [
@@ -225,5 +225,25 @@ describe('precise grounded support assembly heading',()=>{
   expect(check([support,child,{...child,id:'nested',supportFixtureId:child.id}],37.125)).toMatchObject({ok:false,reason:'invalid'});
   expect(check([support,child],37.1251)).toMatchObject({ok:false,reason:'invalid'});
   expect(planPreciseSupportAssemblyHeading(support,37.125,context({fixtures:[support,child],levels:LEVELS.map(l=>({...l,locked:true}))}))).toMatchObject({ok:false,reason:'invalid'});
+ });
+});
+
+describe('strict precise wall face gap placement',()=>{
+ const source={...createFixture('custom',2,2),id:'source',width:1.2,depth:.6,rotation:37.125,x:1.4,y:1.7};
+ const wall=createWall(project(),{x:.1,y:.5},{x:9,y:.5},'level_ground');wall.thickness=.03;
+ const ctx=context({fixtures:[source],walls:[wall]});
+ it('uses actual wall face and exact 0.1mm gap, preserves rotation/axis',()=>{
+  const result=planStrictFloorFixtureWallGap(source,wall,123.4,ctx);expect(result.ok).toBe(true);
+  if(result.ok){expect(result.fixture.x).toBe(source.x);expect(result.fixture.rotation).toBe(source.rotation);expect(Math.min(...fixturePolygon(result.fixture).map(p=>p.y))-.515).toBeCloseTo(.1234,12);}
+  const tangent=planStrictFloorFixtureWallGap(source,wall,0,ctx);expect(tangent.ok).toBe(true);
+  if(tangent.ok)expect(Math.min(...fixturePolygon(tangent.fixture).map(p=>p.y))-.515).toBeCloseTo(0,12);
+ });
+ it('refuses obstacle/peer, invalid target, lock, support relation and invalid precision',()=>{
+  const peer={...source,id:'peer',x:1.7,y:.6,width:.6,depth:.6,rotation:0};
+  expect(planStrictFloorFixtureWallGap(source,wall,100,context({fixtures:[source,peer],walls:[wall]}))).toMatchObject({ok:false,reason:'fixture'});
+  expect(planStrictFloorFixtureWallGap({...source,locked:true},wall,100,ctx)).toMatchObject({ok:false,reason:'invalid'});
+  expect(planStrictFloorFixtureWallGap(source,wall,12.34,ctx)).toMatchObject({ok:false,reason:'invalid'});
+  expect(planStrictFloorFixtureWallGap(source,wall,100,context({fixtures:[source,{...source,id:'child',supportFixtureId:source.id}],walls:[wall]}))).toMatchObject({ok:false,reason:'invalid'});
+  expect(planStrictFloorFixtureWallGap(source,{...wall,id:'missing'},100,ctx)).toMatchObject({ok:false,reason:'invalid'});
  });
 });

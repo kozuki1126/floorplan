@@ -83,11 +83,13 @@ export function planFloorFixtureReferenceAlignment(fixture:Fixture,fixtures:read
 }
 
 export const FLOOR_WALL_GAPS_MM=[0,10,50,100,300] as const;
+export function validFloorWallGapMm(value:number):boolean {return Number.isFinite(value)&&value>=0&&value<=3000&&Math.abs(value*10-Math.round(value*10))<1e-7;}
+export function parseFloorWallGapMm(input:string):number|null {const value=input.normalize('NFKC').trim();if(!/^(?:[0-9]{1,4}(?:\.[0-9])?|\.[0-9])$/.test(value))return null;const mm=Number(value);return validFloorWallGapMm(mm)?mm:null;}
 /** Translate only along the chosen authored wall normal. Distance is from the closest
  * point of the rotated rectangular footprint to the wall face, not a service clearance. */
 export function planFloorFixtureWallGap(fixture:Fixture, fixtures:readonly Fixture[],wall:Wall,gapMm:number):Partial<Fixture>|null {
   if(!canPreciselyNudgeFixture(fixture,fixtures)||wall.levelId!==fixture.levelId||wall.phase==='demolish'
-    ||wall.id.startsWith('za-wall-')||!FLOOR_WALL_GAPS_MM.some(gap=>gap===gapMm)
+    ||wall.id.startsWith('za-wall-')||!validFloorWallGapMm(gapMm)
     ||![fixture.width,fixture.depth,wall.thickness,wall.height].every(value=>Number.isFinite(value)&&value>0)
     ||!Number.isFinite(fixture.rotation)||!Number.isFinite(wall.baseOffset)||Math.abs(wall.baseOffset)>.000001)return null;
   const dx=wall.end.x-wall.start.x,dy=wall.end.y-wall.start.y,length=Math.hypot(dx,dy);
@@ -150,6 +152,9 @@ export function isVisualOnlyGuidePole(fixture:Fixture):boolean {return fixture.a
 export const VISUAL_ONLY_SIGN_PRESET_ID='yamazaki-yo52lpc';
 export function isVisualOnlySign(fixture:Fixture):boolean {return fixture.assetPresetId===VISUAL_ONLY_SIGN_PRESET_ID||String(fixture.shapeKey)==='sign-brilliant-c-blank';}
 
+export const VISUAL_ONLY_BAKERY_CART_PRESET_ID='maruzen-mbrc620';
+export function isVisualOnlyBakeryCart(fixture:Fixture):boolean {return fixture.assetPresetId===VISUAL_ONLY_BAKERY_CART_PRESET_ID||String(fixture.shapeKey)==='bakery-rack-cart-empty';}
+
 export const COLD_WORKTABLE_PRESET_ID='hoshizaki-rt120mncgml';
 export function isColdWorktableFixture(fixture:Fixture):boolean {
   return fixture.assetPresetId===COLD_WORKTABLE_PRESET_ID||String(fixture.shapeKey)==='cold-worktable-closed';
@@ -158,7 +163,7 @@ export function isColdWorktableFixture(fixture:Fixture):boolean {
  * body/deck D600 excludes 26mm front handle protrusion. Exact ID/dimensions only. */
 export type FixtureSupportPlane={x:number;y:number;width:number;depth:number;rotation:number;height:number;strict:boolean};
 export function fixtureSupportPlane(fixture:Fixture):FixtureSupportPlane|null {
-  if(isVisualOnlyRiceCart(fixture)||isVisualOnlyHandwashStand(fixture)||isVisualOnlyWastebin(fixture)||isVisualOnlyTeaDispenser(fixture)||isVisualOnlyKnifeCabinet(fixture)||isVisualOnlyDishDispenser(fixture)||isVisualOnlyXCart(fixture)||isVisualOnlyUmbrellaStand(fixture)||isVisualOnlyGuidePole(fixture)||isVisualOnlySign(fixture)||fixture.phase==='demolish')return null;
+  if(isVisualOnlyRiceCart(fixture)||isVisualOnlyHandwashStand(fixture)||isVisualOnlyWastebin(fixture)||isVisualOnlyTeaDispenser(fixture)||isVisualOnlyKnifeCabinet(fixture)||isVisualOnlyDishDispenser(fixture)||isVisualOnlyXCart(fixture)||isVisualOnlyUmbrellaStand(fixture)||isVisualOnlyGuidePole(fixture)||isVisualOnlySign(fixture)||isVisualOnlyBakeryCart(fixture)||fixture.phase==='demolish')return null;
   const mode=fixturePlacementMode(fixture);
   if(mode==='wall'||mode==='ceiling')return null;
   if(isColdWorktableFixture(fixture)){

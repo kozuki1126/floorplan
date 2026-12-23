@@ -208,3 +208,10 @@ it('lists the C sign body without an optional panel',()=>{
   expect(p.sourceNote).toContain('別売表示面板は含めず');
   expect(resolveAssetRenderProfile(p.id)).toEqual({shapeKey:'sign-brilliant-c-blank',placementMode:'floor'});
 });
+
+it('lists the empty twenty-level MBRC cart without trays',()=>{
+  const p=FIXTURE_ASSET_PRESETS.find(p=>p.id==='maruzen-mbrc620')!;
+  expect([p.kind,p.widthMm,p.depthMm,p.heightMm]).toEqual(['custom',495,620,1705]);
+  expect(p.sourceNote).toContain('天板なし');
+  expect(resolveAssetRenderProfile(p.id)).toEqual({shapeKey:'bakery-rack-cart-empty',placementMode:'floor'});
+});

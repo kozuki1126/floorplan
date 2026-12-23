@@ -36,8 +36,8 @@ import {
 import { validateAndStoreAssetFile } from './lib/assetValidation';
 import { builtinAssetForPreset, builtinManifestForPreset, isBuiltinAssetStorageKey } from './lib/builtinAssets';
 import { authenticateVerifiedNativeAsset, hasVerifiedNativeAssetByteLength, type VerifiedNativeAsset } from './lib/verifiedImportRegistry';
-import { fixtureHeight, fixturePlacementMode, applyFixturePatch, detachChildren, hasGroundedGeometricSupport, hasValidWallFixtureHost, isSupportFixture, isSurfacePlaceable, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureWallGap, planFloorFixtureReferenceAlignment, type FloorFixtureReferenceDatum, planSurfaceFixtureEdgeAlignment, type SurfaceAlignMode, planSurfaceFixtureSideDuplicate, type SurfaceDuplicateSide, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, planSupportedFixtureRotationGesture, planSurfaceFixtureLocalNudge, fixtureSupportPlane, placeFixtureOnSupport } from './lib/fixturePlacement';
-import { findFreeFixturePlacement, planExactFloorFixtureCenter, planExactFloorFixtureHeading, planPreciseFloorFixtureHeading, planPreciseSupportAssemblyHeading, planExactSupportAssemblyHeading, planExactSupportAssemblyCenter, type FixturePlacementContext, type FixturePlacementResult } from './lib/fixtureAutoPlacement';
+import { fixtureHeight, fixturePlacementMode, applyFixturePatch, detachChildren, hasGroundedGeometricSupport, hasValidWallFixtureHost, isSupportFixture, isSurfacePlaceable, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureReferenceAlignment, type FloorFixtureReferenceDatum, planSurfaceFixtureEdgeAlignment, type SurfaceAlignMode, planSurfaceFixtureSideDuplicate, type SurfaceDuplicateSide, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, planSupportedFixtureRotationGesture, planSurfaceFixtureLocalNudge, fixtureSupportPlane, placeFixtureOnSupport } from './lib/fixturePlacement';
+import { findFreeFixturePlacement, planExactFloorFixtureCenter, planExactFloorFixtureHeading, planStrictFloorFixtureWallGap, planPreciseFloorFixtureHeading, planPreciseSupportAssemblyHeading, planExactSupportAssemblyHeading, planExactSupportAssemblyCenter, type FixturePlacementContext, type FixturePlacementResult } from './lib/fixtureAutoPlacement';
 import { normalizeLevelPatch, selectionLevelId, type LevelEntityCollections } from './lib/levels';
 import {
   resolveValidationFocus,
@@ -1121,16 +1121,22 @@ export default function App() {
     if(updated)void commit({fixtures:updated});
   },[activeLevelIsLocked,resolvedActiveLevelId,commit]);
 
+  const checkFloorFixtureWallGap = useCallback((id:string,wallId:string,gapMm:number)=>{
+    const current=presentRef.current;
+    const fixture=current.fixtures.find(item=>item.id===id&&item.levelId===resolvedActiveLevelId);
+    const wall=current.walls.find(item=>item.id===wallId&&item.levelId===resolvedActiveLevelId);
+    if(!fixture||!wall)return {ok:false,reason:'invalid'} as const;
+    return planStrictFloorFixtureWallGap(fixture,wall,gapMm,{project:current.project,levelId:resolvedActiveLevelId,levels:current.levels,fixtures:current.fixtures,walls:current.walls,obstacles:current.obstacles,verticalConnections:current.verticalConnections});
+  },[resolvedActiveLevelId]);
   const handleFloorFixtureWallGap = useCallback((id:string,wallId:string,gapMm:number)=>{
     if(activeLevelIsLocked()||selection?.type!=='fixture'||selection.id!==id)return;
     const current=presentRef.current;
     const fixture=current.fixtures.find(item=>item.id===id&&item.levelId===resolvedActiveLevelId);
-    const wall=current.walls.find(item=>item.id===wallId&&item.levelId===resolvedActiveLevelId);
-    const patch=fixture&&wall&&planFloorFixtureWallGap(fixture,current.fixtures,wall,gapMm);
-    if(!fixture||!patch){void showAlert({title:'指定した壁面離れを適用できません',message:'同階の有効な壁と、什器外形が壁端の範囲内にあることを確認してください。',impact:'元の位置・寸法・回転は変更していません。',recovery:'基準壁または什器位置を見直してください。',tone:'warning'});return;}
-    if(Math.abs((patch.x??fixture.x)-fixture.x)<1e-9&&Math.abs((patch.y??fixture.y)-fixture.y)<1e-9)return;
-    void commit({fixtures:applyFixturePatch(current.fixtures,id,patch,resolvedActiveLevelId)});
-  },[activeLevelIsLocked,selection,resolvedActiveLevelId,commit,showAlert]);
+    const result=checkFloorFixtureWallGap(id,wallId,gapMm);
+    if(!fixture||!result.ok){void showAlert({title:'指定した壁面離れを適用できません',message:'同階の有効な壁の端範囲、建物外形、他什器・壁・障害物等との重なりを確認してください。',impact:'元の位置・寸法・回転は変更していません。',recovery:'基準壁、離れ寸法または空きスペースを見直してください。',tone:'warning'});return;}
+    if(Math.abs(result.fixture.x-fixture.x)<1e-9&&Math.abs(result.fixture.y-fixture.y)<1e-9)return;
+    void commit({fixtures:current.fixtures.map(item=>item.id===id?result.fixture:item)});
+  },[activeLevelIsLocked,selection,resolvedActiveLevelId,checkFloorFixtureWallGap,commit,showAlert]);
 
   const handleFloorFixtureReferenceAlign = useCallback((id:string,referenceId:string,datum:FloorFixtureReferenceDatum)=>{
     if(activeLevelIsLocked()||selection?.type!=='fixture'||selection.id!==id)return;
@@ -3117,6 +3123,7 @@ export default function App() {
                 onApplyFloorCenter={handleApplyFloorCenter}
                 onCheckFloorHeading={checkFloorHeading}
                 onApplyFloorHeading={handleApplyFloorHeading}
+                onCheckFloorFixtureWallGap={checkFloorFixtureWallGap}
                 onFloorFixtureWallGap={handleFloorFixtureWallGap}
                 onFloorFixtureReferenceAlign={handleFloorFixtureReferenceAlign}
                 storeyHeight={levels.find(level=>level.id===resolvedActiveLevelId)?.height}

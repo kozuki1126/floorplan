@@ -20,7 +20,7 @@ import type {
   ZoneKind,
 } from '../types';
 import { formatArea, zoneArea } from '../lib/geometry';
-import { FLOOR_WALL_GAPS_MM, CEILING_PANEL_PRESET_ID, VISUAL_ONLY_RICE_CART_PRESET_ID, isVisualOnlyRiceCart, VISUAL_ONLY_HANDWASH_PRESET_ID, isVisualOnlyHandwashStand, VISUAL_ONLY_WASTEBIN_PRESET_ID, isVisualOnlyWastebin, VISUAL_ONLY_TEA_DISPENSER_PRESET_ID, isVisualOnlyTeaDispenser, isVisualOnlyKnifeCabinet, isVisualOnlyDishDispenser, isVisualOnlyXCart, isVisualOnlyUmbrellaStand, isVisualOnlyGuidePole, isVisualOnlySign, measureFixtureAuthoredEnvelope, COLD_WORKTABLE_PRESET_ID, isColdWorktableFixture, fixtureSupportPlane, ceilingPanelHostElevation, isCeilingPanelFixture, measureFloorFixturePair, canMeasureFloorFixtureWall, measureFloorFixtureWall, measureSurfaceFixtureSupport, measureSurfaceSiblingSpacing, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, planSurfaceFixtureLocalNudge, SURFACE_ROTATION_ANGLES, SURFACE_ALIGN_GAPS_MM, type SurfaceAlignMode, type SurfaceDuplicateSide, isFloorFixtureAlignmentReference, type FloorFixtureReferenceDatum, canPreciselyNudgeFixture, fixturePlacementBaseElevation, fixturePlacementMode, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable } from '../lib/fixturePlacement';
+import { FLOOR_WALL_GAPS_MM, CEILING_PANEL_PRESET_ID, VISUAL_ONLY_RICE_CART_PRESET_ID, isVisualOnlyRiceCart, VISUAL_ONLY_HANDWASH_PRESET_ID, isVisualOnlyHandwashStand, VISUAL_ONLY_WASTEBIN_PRESET_ID, isVisualOnlyWastebin, VISUAL_ONLY_TEA_DISPENSER_PRESET_ID, isVisualOnlyTeaDispenser, isVisualOnlyKnifeCabinet, isVisualOnlyDishDispenser, isVisualOnlyXCart, isVisualOnlyUmbrellaStand, isVisualOnlyGuidePole, isVisualOnlySign, isVisualOnlyBakeryCart, parseFloorWallGapMm, measureFixtureAuthoredEnvelope, COLD_WORKTABLE_PRESET_ID, isColdWorktableFixture, fixtureSupportPlane, ceilingPanelHostElevation, isCeilingPanelFixture, measureFloorFixturePair, canMeasureFloorFixtureWall, measureFloorFixtureWall, measureSurfaceFixtureSupport, measureSurfaceSiblingSpacing, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, planSurfaceFixtureLocalNudge, SURFACE_ROTATION_ANGLES, SURFACE_ALIGN_GAPS_MM, type SurfaceAlignMode, type SurfaceDuplicateSide, isFloorFixtureAlignmentReference, type FloorFixtureReferenceDatum, canPreciselyNudgeFixture, fixturePlacementBaseElevation, fixturePlacementMode, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable } from '../lib/fixturePlacement';
 import { createZoneShapePreset2D, type ZoneShapePreset2D } from '../lib/zoneShapePresets2D';
 import { LengthInput } from './LengthInput';
 import { formatLengthInput, type LengthInputUnit } from '../lib/units';
@@ -112,6 +112,7 @@ interface InspectorProps {
   onCheckFloorCenter?: (fixtureId:string,x:number,y:number)=>ExactFloorCenterResult;
   onApplyFloorCenter?: (fixtureId:string,x:number,y:number)=>void;
   onFloorFixtureReferenceAlign?: (fixtureId:string,referenceId:string,datum:FloorFixtureReferenceDatum)=>void;
+  onCheckFloorFixtureWallGap?: (fixtureId:string,wallId:string,gapMm:number)=>ExactFloorCenterResult;
   onFloorFixtureWallGap?: (fixtureId:string,wallId:string,gapMm:number)=>void;
   onPreciseFixtureNudge?: (id:string,axis:'x'|'y',millimeters:number) => void;
   onChangeWallMountElevation?: (fixtureId:string,value:number|null) => void;
@@ -157,7 +158,7 @@ export function Inspector({
   onChangeFixtureWallHost: commitChangeFixtureWallHost,
   onChangeWallMountElevation: commitChangeWallMountElevation,
   onPreciseFixtureNudge: commitPreciseFixtureNudge,
-  onFloorFixtureWallGap: commitFloorFixtureWallGap,
+  onCheckFloorFixtureWallGap, onFloorFixtureWallGap: commitFloorFixtureWallGap,
   onFloorFixtureReferenceAlign: commitFloorFixtureReferenceAlign,
   onCheckFloorCenter, onApplyFloorCenter: commitApplyFloorCenter,
   onCheckFloorHeading, onApplyFloorHeading: commitApplyFloorHeading,
@@ -261,8 +262,12 @@ export function Inspector({
   const chosenFloorReference=floorReferences.find(reference=>reference.id===floorReferenceId);
   const [floorGapWallId,setFloorGapWallId]=useState('');
   const [floorWallGapMm,setFloorWallGapMm]=useState(50);
+  const [exactWallGapDraft,setExactWallGapDraft]=useState<{id:string;text:string}|null>(null);
+  const exactWallGapText=fixture&&exactWallGapDraft?.id===fixture.id?exactWallGapDraft.text:"";
+  const wallGapTarget=exactWallGapText===""?floorWallGapMm:parseFloorWallGapMm(exactWallGapText);
   const floorGapWalls=fixture?walls.filter(wall=>wall.levelId===fixture.levelId&&wall.phase!=='demolish'&&!wall.id.startsWith('za-wall-')):[];
   const chosenFloorGapWall=floorGapWalls.find(wall=>wall.id===floorGapWallId);
+  const wallGapPreview=fixture&&chosenFloorGapWall&&onCheckFloorFixtureWallGap&&wallGapTarget!==null?onCheckFloorFixtureWallGap(fixture.id,chosenFloorGapWall.id,wallGapTarget):null;
   const [floorHeadingDraft,setFloorHeadingDraft]=useState<{id:string;rotation:number}|null>(null);
   const floorHeading=fixture?(floorHeadingDraft?.id===fixture.id?floorHeadingDraft.rotation:fixture.rotation):0;
   const authoredEnvelope=fixture?measureFixtureAuthoredEnvelope(fixture,fixtures,storeyHeight,ceilings,walls,openings):null;
@@ -694,6 +699,7 @@ export function Inspector({
             <span>全外形 1200×626×800 mm / 天板 1200×600 mm・H800 mm</span>
             <small className="hint">前面取手の出幅26mmを除外した天板だけを支持面とします。外寸が変更された場合は支持面を無効化します。耐荷重・衛生・放熱・施工条件は未認証です。</small>
           </div>}
+          {isVisualOnlyBakeryCart(fixture)&&<div className="property-fields" role="status" aria-label="ベーカリーラックカート支持面の確認"><strong>載置支持対象外（外観のみ）</strong><small className="hint">空の棚受け・上部フレームを作業天板とは扱いません。載荷・移動・衛生条件は未認証です。</small></div>}
           {isVisualOnlySign(fixture)&&<div className="property-fields" role="status" aria-label="サインスタンド支持面の確認"><strong>載置支持対象外（外観のみ）</strong><small className="hint">掲示板・ポール・台座は固定天板ではありません。掲示内容・転倒・荷重・配置安全性は未認証です。</small></div>}
           {isVisualOnlyGuidePole(fixture)&&<div className="property-fields" role="status" aria-label="ガイドポール支持面の確認"><strong>載置支持対象外（外観のみ）</strong><small className="hint">ベルト収納時のポール頭部は固定作業天板ではありません。展開・転倒・荷重・設置条件は未認証です。</small></div>}
           {isVisualOnlyUmbrellaStand(fixture)&&<div className="property-fields" role="status" aria-label="傘立て支持面の確認"><strong>載置支持対象外（外観のみ）</strong><small className="hint">開口部と傘保持格子は固定天板ではありません。使用・排水・安全条件は未認証です。</small></div>}
@@ -1025,12 +1031,14 @@ export function Inspector({
                 </select>
               </label>
               <label className="field"><span>壁面との図面上の離れ</span>
-                <select aria-label="壁面離れ" value={floorWallGapMm} onChange={event=>setFloorWallGapMm(Number(event.target.value))}>
+                <select aria-label="壁面離れ" value={floorWallGapMm} onChange={event=>{setFloorWallGapMm(Number(event.target.value));setExactWallGapDraft(null);}}>
                   {FLOOR_WALL_GAPS_MM.map(gap=><option key={gap} value={gap}>{gap} mm</option>)}
                 </select>
               </label>
-              <button type="button" className="secondary" disabled={!chosenFloorGapWall} onClick={()=>chosenFloorGapWall&&onFloorFixtureWallGap(fixture.id,chosenFloorGapWall.id,floorWallGapMm)}>壁面離れを合わせる</button>
-              <small className="hint">現在側へ壁に垂直移動。回転・寸法は維持し、回転した外形の最も近い点を基準にします。壁端を越える場合は不可。開口・他什器・施工離隔の確認ではありません。</small>
+              <label className="field"><span>任意壁面離れ（mm）</span><input type="text" inputMode="decimal" aria-label="任意壁面離れ" placeholder="空欄で上の定型寸法" value={exactWallGapText} onChange={event=>setExactWallGapDraft({id:fixture.id,text:event.target.value})}/></label>
+              <small role="status" aria-label="壁面離れ配置確認">{wallGapTarget===null?'0～3000mm・小数1桁まで入力':!chosenFloorGapWall?'基準壁を選択':wallGapPreview?.ok?`指定離れ ${wallGapTarget} mm に外形配置可能`:wallGapPreview?`配置不可：${{invalid:'対象/壁端/形状未確認',outside:'建物外形・空洞',fixture:'他の床置き什器',wall:'壁外形',obstacle:'障害物',core:'階段・EV等'}[wallGapPreview.reason]}${wallGapPreview.blocker?' '+wallGapPreview.blocker:''}`:'未確認'}</small>
+              <button type="button" className="secondary" disabled={!chosenFloorGapWall||wallGapTarget===null} onClick={()=>chosenFloorGapWall&&wallGapTarget!==null&&onFloorFixtureWallGap(fixture.id,chosenFloorGapWall.id,wallGapTarget)}>壁面離れを合わせる</button>
+              <small className="hint">現在側へ壁に垂直移動。回転・寸法は維持し、回転した外形の最も近い点を基準にします。壁端・建物外・他什器・壁・障害物との重なりは拒否します。開口操作・通路幅・施工離隔は未確認です。</small>
             </fieldset>
           )}
           {commitFloorFixtureReferenceAlign&&fixturePlacementMode(fixture)==='floor'&&floorReferences.length>0&&(

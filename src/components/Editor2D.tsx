@@ -4083,6 +4083,12 @@ function FixturePlanSymbol({ fixture, scale }: { fixture: Fixture; scale: number
     </g>;
   }
 
+  if (symbol === 'bakery-rack-cart-empty') {
+    return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
+      {[31.5,425.5].map(dx=><rect key={dx} x={x+width*dx/495} y={y+depth*10/620} width={width*38/495} height={depth*600/620}/>)}
+      {[0,455].flatMap(dx=>[0,580].map(dy=><rect key={dx+'-'+dy} x={x+width*dx/495} y={y+depth*dy/620} width={width*40/495} height={depth*40/620}/>))}
+    </g>;
+  }
   if (symbol === 'sign-brilliant-c-blank') {
     const outline=[[-59,-150],[59,-150],[230,-63],[230,63],[59,150],[-59,150],[-230,63],[-230,-63]];
     return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>

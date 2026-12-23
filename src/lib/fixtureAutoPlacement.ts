@@ -1,5 +1,5 @@
 import type { Fixture, Level, Obstacle, Point, StoreProject, VerticalConnection, Wall, Zone } from '../types';
-import { fixturePlacementMode, canPreciselyNudgeFixture, fixtureHeight, fixtureSupportPlane, measureSurfaceFixtureSupport } from './fixturePlacement';
+import { fixturePlacementMode, canPreciselyNudgeFixture, planFloorFixtureWallGap, fixtureHeight, fixtureSupportPlane, measureSurfaceFixtureSupport } from './fixturePlacement';
 import { fixturePolygon, orientedSegmentRect, polygonInsidePolygon, polygonInsideProjectFootprint, polygonIntersectionArea, polygonDistance, polygonArea, zonePolygon } from './geometry';
 import { verticalConnectionOccupancyPolygons } from './verticalConnectionPlacement';
 
@@ -13,6 +13,8 @@ export interface FixturePlacementContext {
   verticalConnections: readonly VerticalConnection[];
   /** When given, positions inside this zone are preferred. */
   hostZone?: Zone;
+  /** Exact authored wall thickness for explicit face measurement; default conservative 40mm. */
+  authoredWallThickness?:boolean;
   /** Search grid in metres. */
   gridStep?: number;
   /**
@@ -186,7 +188,7 @@ export function planExactFloorFixtureCenter(source:Fixture,center:Point,context:
   if(!polygonInsideProjectFootprint(body,context.project,context.levelId,1e-6))return {ok:false,reason:'outside'};
   const blockers:Array<{polygon:Point[];reason:'fixture'|'wall'|'obstacle'|'core';blocker?:string}>=[];
   for(const item of context.fixtures){if(item.levelId===context.levelId&&item.id!==source.id&&item.phase!=='demolish'&&fixturePlacementMode(item)==='floor')blockers.push({polygon:fixturePolygon(item),reason:'fixture',blocker:item.name});}
-  for(const wall of context.walls){if(wall.levelId===context.levelId&&wall.phase!=='demolish')blockers.push({polygon:orientedSegmentRect(wall.start,wall.end,Math.max(.04,wall.thickness)),reason:'wall',blocker:wall.name});}
+  for(const wall of context.walls){if(wall.levelId===context.levelId&&wall.phase!=='demolish'){if(context.authoredWallThickness&&(!Number.isFinite(wall.thickness)||wall.thickness<=0))return {ok:false,reason:'invalid',blocker:wall.name};blockers.push({polygon:orientedSegmentRect(wall.start,wall.end,context.authoredWallThickness?wall.thickness:Math.max(.04,wall.thickness)),reason:'wall',blocker:wall.name});}}
   for(const item of context.obstacles){if(item.levelId===context.levelId)blockers.push({polygon:rectPolygon(item.x,item.y,item.width,item.depth),reason:'obstacle',blocker:item.name});}
   for(const polygon of verticalConnectionOccupancyPolygons(context.verticalConnections,context.levels).get(context.levelId)??[])blockers.push({polygon,reason:'core'});
   for(const item of blockers){
@@ -274,4 +276,15 @@ function planExactSupportAssemblyPose(source:Fixture,center:Point,rotation:numbe
     }
   }
   return {ok:true,fixture:floor.fixture,assembly:[floor.fixture,...moved]};
+}
+
+/** Exact wall-normal move only, then strict final planar geometry validation.
+ * The reference wall remains in the blocker set; zero-gap tangency is permitted. */
+export function planStrictFloorFixtureWallGap(source:Fixture,wall:Wall,gapMm:number,context:FixturePlacementContext):ExactFloorCenterResult {
+  if(!context.levels.some(level=>level.id===context.levelId&&!level.locked)||!context.walls.some(item=>item.id===wall.id&&item===wall))return {ok:false,reason:'invalid'};
+  const patch=planFloorFixtureWallGap(source,context.fixtures,wall,gapMm);
+  if(!patch||patch.x===undefined||patch.y===undefined)return {ok:false,reason:'invalid'};
+  const candidate={...source,x:patch.x,y:patch.y};
+  const result=planExactFloorFixtureCenter(candidate,{x:candidate.x+candidate.width/2,y:candidate.y+candidate.depth/2},{...context,authoredWallThickness:true});
+  return result.ok?{ok:true,fixture:candidate}:result;
 }

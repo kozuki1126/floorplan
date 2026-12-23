@@ -1189,6 +1189,24 @@ describe('plan SVG export', () => {
     expect(svg.match(/<line data-role="frontage-dimension-line"[^>]+>/)?.[0]).toBe(baseline.match(/<line data-role="frontage-dimension-line"[^>]+>/)?.[0]);
   });
 
+  it('wraps long ceiling schedule names and retains FL, thickness, and full vertical heading at the same scale', () => {
+    const ceiling: Ceiling = { id: 'schedule-ceiling', name: '客席側空調吹出口点検口対応不燃化粧石膏ボード連続天井仕上げ', levelId: LEVEL_ID, x: 0.7, y: 0.7, width: 3.6, depth: 2.4, elevation: 2.65, thickness: 0.08, locked: false };
+    const svg = buildPlanSvg(floorplan({ ceilings: [ceiling] }));
+    const short = buildPlanSvg(floorplan({ ceilings: [{ ...ceiling, name: '客席天井' }] }));
+    expect(svg).toContain('垂直動線表 MARK/種別・名称/外形W×D/施工仕様');
+    const row = svg.match(/<text data-ceiling-schedule-row="C01"[^>]+>[\s\S]*?<\/text>/)?.[0] ?? '';
+    expect(row).toContain(ceiling.name);
+    expect(row).toContain('FL+2.65m t=80mm');
+    expect(Number(row.match(/data-line-count="(\d+)"/)?.[1])).toBeGreaterThan(1);
+    const right = Number(row.match(/data-safe-right="([^"]+)"/)?.[1]);
+    for (const line of row.matchAll(/data-estimated-width="([^"]+)" x="([^"]+)"/g)) expect(Number(line[1]) + Number(line[2])).toBeLessThanOrEqual(right + 0.01);
+    const bottom = Number(row.match(/data-row-bottom="([^"]+)"/)?.[1]);
+    const detailBottom = Number(svg.match(/data-detail-bottom="([^"]+)"/)?.[1]);
+    expect(bottom).toBeLessThan(detailBottom - 5);
+    expect(svg.match(/data-scale-denominator="[^"]+"/)?.[0]).toBe(short.match(/data-scale-denominator="[^"]+"/)?.[0]);
+    expect(svg.match(/<line data-role="frontage-dimension-line"[^>]+>/)?.[0]).toBe(short.match(/<line data-role="frontage-dimension-line"[^>]+>/)?.[0]);
+  });
+
   it('keeps dense tags and labels collision-free and fits 12 openings plus 8 ceilings in the schedule', () => {
     const stressWall: Wall = {
       id: 'stress_wall', name: '建具集中壁', levelId: LEVEL_ID, start: { x: 0.5, y: 4 }, end: { x: 9.5, y: 4 },
@@ -1651,4 +1669,13 @@ it('draws a blank sign C octagonal base and physical upper cover aspect',()=>{
   expect(top).toBeDefined();
   const val=(k:string)=>Number(top?.match(new RegExp(' '+k+'="([^"]+)"'))?.[1]);
   expect(val('width')/val('height')).toBeCloseTo(450/55,6);
+});
+
+it('draws two side rails of the empty bakery rack, not a filled tray symbol',()=>{
+  const p:Fixture={...fixture,id:'mbrc-test',kind:'custom',phase:'new',name:'MBRC-620',assetPresetId:'maruzen-mbrc620',shapeKey:'bakery-rack-cart-empty',placementMode:'floor',width:.495,depth:.620,height:1.705,rotation:180};
+  const svg=buildPlanSvg(floorplan({zones:[],fixtures:[p]}));
+  const rails=Array.from(svg.matchAll(/<rect data-role="fixture-mbrc-side-rail"[^>]+>/g));
+  expect(rails).toHaveLength(2);
+  const val=(r:string,k:string)=>Number(r.match(new RegExp(' '+k+'="([^"]+)"'))?.[1]);
+  expect(val(rails[0][0],'width')/val(rails[0][0],'height')).toBeCloseTo(38/600,6);
 });
