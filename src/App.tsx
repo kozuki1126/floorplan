@@ -36,7 +36,7 @@ import {
 import { validateAndStoreAssetFile } from './lib/assetValidation';
 import { builtinAssetForPreset, builtinManifestForPreset, isBuiltinAssetStorageKey } from './lib/builtinAssets';
 import { authenticateVerifiedNativeAsset, hasVerifiedNativeAssetByteLength, type VerifiedNativeAsset } from './lib/verifiedImportRegistry';
-import { fixtureHeight, fixturePlacementMode, applyFixturePatch, detachChildren, hasGroundedGeometricSupport, hasValidWallFixtureHost, isSupportFixture, isSurfacePlaceable, normalizeFixtureWallHosts, planWallFixturePlacement, placeFixtureOnSupport } from './lib/fixturePlacement';
+import { fixtureHeight, fixturePlacementMode, applyFixturePatch, detachChildren, hasGroundedGeometricSupport, hasValidWallFixtureHost, isSupportFixture, isSurfacePlaceable, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, placeFixtureOnSupport } from './lib/fixturePlacement';
 import { findFreeFixturePlacement, type FixturePlacementContext, type FixturePlacementResult } from './lib/fixtureAutoPlacement';
 import { normalizeLevelPatch, selectionLevelId, type LevelEntityCollections } from './lib/levels';
 import {
@@ -1070,6 +1070,12 @@ export default function App() {
     },
     [activeLevelIsLocked, commit, resolvedActiveLevelId],
   );
+
+  const handlePreciseFixtureNudge = useCallback((id:string,axis:'x'|'y',millimeters:number) => {
+    if(activeLevelIsLocked())return;
+    const updated=preciseFixtureNudge(presentRef.current.fixtures,id,resolvedActiveLevelId,axis,millimeters);
+    if(updated)void commit({fixtures:updated});
+  },[activeLevelIsLocked,resolvedActiveLevelId,commit]);
 
   const updateObstacleCommit = useCallback(
     (id: string, patch: Partial<Obstacle>) => {
@@ -2967,6 +2973,7 @@ export default function App() {
                 onChangeFixtureSupport={handleChangeFixtureSupport}
                 onChangeFixtureWallHost={handleChangeFixtureWallHost}
                 onChangeWallMountElevation={handleChangeWallMountElevation}
+                onPreciseFixtureNudge={handlePreciseFixtureNudge}
                 storeyHeight={levels.find(level=>level.id===resolvedActiveLevelId)?.height}
                 onBulkAlign={handleBulkAlign}
                 onBulkLock={handleBulkLock}

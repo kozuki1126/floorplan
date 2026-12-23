@@ -2744,6 +2744,7 @@ const FAST_BUILTIN_PREVIEW_SPECS = Object.freeze([
   { presetId: 'okamura-63y6am-za75', lod: 'far' as const, revision: '0.1.2', triangles: 440, draws: 1 },
   { presetId: 'tanico-tic-a2cpi', lod: 'far' as const, revision: '0.1.1', triangles: 132, draws: 4 },
   { presetId: 'ikea-norden-70422394-white-one-leaf', lod: 'far' as const, revision: '0.1.1', triangles: 360, draws: 2 },
+  { presetId: 'storeexpress-61-809-53-2-white', lod: 'far' as const, revision: '0.1.0', triangles: 368, draws: 3 },
 ]);
 
 /** Only a canonical linked bundled asset can request an optional fast preview; document metadata
@@ -3040,6 +3041,26 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
   const [transformMode, setTransformMode] = useState<TransformMode>('move');
   const [dragging, setDragging] = useState(false);
   const [cameraPreset, setCameraPresetState] = useState<CameraPreset>(() => initialCameraMemoryRef.current?.preset ?? 'iso');
+  const [overviewLock,setOverviewLock]=useState(false);
+  const overviewLockRef=useRef(false);
+  overviewLockRef.current=overviewLock&&interactionMode==='viewing'&&cameraPreset!=='walk';
+  useEffect(()=>{
+    const camera=cameraRef.current,controls=controlsRef.current;
+    if(!camera||!controls)return;
+    controls.enableDamping=!overviewLockRef.current;
+    controls.zoomToCursor=!overviewLockRef.current;
+    controls.enablePan=!overviewLockRef.current&&cameraPreset!=='walk';
+    const canvas=rendererRef.current?.domElement;if(canvas)canvas.dataset.cameraOverviewLock=String(overviewLockRef.current);
+    if(overviewLockRef.current){
+      const bounds=collectRenderableBounds(modelRootRef.current,projectRef.current);
+      if(!inspectCameraBoundsFraming(camera,bounds).safeContainsBounds){
+        const fit=fitCameraForBounds(camera,projectRef.current,cameraPreset,bounds);controls.target.copy(fit.target);controls.maxDistance=fit.maxDistance;controls.update();
+      }
+      recordLiveCameraFraming(camera,bounds,'overview-lock',false);
+      if(canvas)publishLiveCameraFraming(canvas,camera);
+      invalidateRef.current();
+    }
+  },[overviewLock,interactionMode,cameraPreset]);
   const [frontWallCutaway,setFrontWallCutaway]=useState<'front'|'right'|'left'|'front-right'|null>(null);
   const frontWallCutawayRef=useRef<'front'|'right'|'left'|'front-right'|null>(null);
   frontWallCutawayRef.current=interactionMode==='viewing'?frontWallCutaway:null;
@@ -3749,8 +3770,17 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
       if (animationRef.current === null) animationRef.current = requestAnimationFrame(renderFrame);
     };
     let controlGestureActive = false;
+    let overviewGesture:{bounds:THREE.Box3;pose:OverviewCameraPose}|null=null;
     const onControlStart = () => {
       controlGestureActive = true;
+      overviewGesture=null;
+      if(overviewLockRef.current){
+        const active=cameraRef.current??camera,bounds=collectRenderableBounds(modelRootRef.current??modelRoot,projectRef.current);
+        if(!inspectCameraBoundsFraming(active,bounds).safeContainsBounds){
+          const fit=fitCameraForBounds(active,projectRef.current,cameraPresetRef.current,bounds);controls.target.copy(fit.target);controls.maxDistance=fit.maxDistance;
+        }
+        overviewGesture={bounds,pose:captureOverviewCameraPose(active,controls.target)};
+      }
       cameraUserAdjustedRef.current = true;
       renderer.domElement.dataset.cameraUserAdjusted = 'true';
       settleFrames = 30;
@@ -3759,11 +3789,15 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
     const onControlChange = () => {
       // Programmatic camera fits also emit `change`; one invalidation is sufficient for those.
       // Only an active gesture needs damping settle frames after the first render.
+      if(controlGestureActive&&overviewLockRef.current&&overviewGesture){
+        const active=cameraRef.current??camera;
+        if(enforceOverviewCameraPose(active,controls.target,overviewGesture.bounds,overviewGesture.pose))overviewGesture.pose=captureOverviewCameraPose(active,controls.target);
+      }
       if (controlGestureActive) settleFrames = Math.max(settleFrames, 3);
       invalidateRef.current();
     };
     const onControlEnd = () => {
-      controlGestureActive = false;
+      controlGestureActive = false;overviewGesture=null;
       const activeCamera = cameraRef.current ?? camera;
       recordLiveCameraFraming(
         activeCamera,
@@ -5555,7 +5589,9 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
         invalidateRef.current();
         return;
       }
+      const overviewPose=overviewLockRef.current?captureOverviewCameraPose(camera,controls.target):null;
       if (!apply3DKeyboardCameraCommand(camera, controls.target, event.key, controls.minDistance, controls.maxDistance)) return;
+      if(overviewPose)enforceOverviewCameraPose(camera,controls.target,collectRenderableBounds(modelRootRef.current,activeProject),overviewPose);
       event.preventDefault();
       event.stopPropagation();
       cameraUserAdjustedRef.current = true;
@@ -5926,6 +5962,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
         <button className={cameraPreset === 'top' ? 'icon-tool active' : 'icon-tool'} type="button" aria-label="上面表示" aria-pressed={cameraPreset === 'top'} title="上面" onClick={() => setPreset('top')}><Scan size={15} /></button>
         <button className={cameraPreset === 'front' ? 'icon-tool active' : 'icon-tool'} type="button" aria-label="正面表示" aria-pressed={cameraPreset === 'front'} title="正面（自動カットアウェイ）" onClick={() => setPreset('front')}><View size={15} /></button>
         {interactionMode==='viewing'&&cameraPreset!=='walk'&&<>{(['front','right','left','front-right'] as const).map(side=>{const label=side==='front'?'正面':side==='right'?'右側':side==='left'?'左側':'正面・右側';const active=frontWallCutaway===side;return <button key={side} type="button" className={active?'icon-tool active':'icon-tool'} aria-label={`${label}壁のみ一時非表示`} aria-pressed={active} title={`${label}外壁のみ一時非表示（閲覧専用・図面やGLBは変更しません）`} data-front-wall-cutaway={side==='front'?(active?'active':'inactive'):undefined} data-side-wall-cutaway={side!=='front'?`${side}:${active?'active':'inactive'}`:undefined} onClick={()=>setFrontWallCutaway(value=>value===side?null:side)}><EyeOff size={15}/>{side!=='front'&&<span aria-hidden="true">{side==='right'?'右':side==='left'?'左':'角'}</span>}</button>;})}</>}
+        {interactionMode==='viewing'&&cameraPreset!=='walk'&&<button type="button" className={overviewLock?'icon-tool active':'icon-tool'} aria-label="全景保持" title="全景を画面内に保持（解除すると部分拡大できます）" aria-pressed={overviewLock} onClick={()=>setOverviewLock(v=>!v)}><Scan size={15}/><span aria-hidden="true">全</span></button>}
         <button className={cameraPreset === 'walk' ? 'icon-tool active' : 'icon-tool'} type="button" aria-label="ウォークスルー表示" aria-pressed={cameraPreset === 'walk'} title="ウォークスルー（WASD/矢印、Shiftで速歩）" onClick={() => setPreset('walk')}><Footprints size={15} /></button>
         {levels.length > 1 && (
           <>
@@ -15038,6 +15075,18 @@ export function inspectCameraBoundsFraming(
     verticalMarginNdc,
     projectedExtents: [minX, maxX, minY, maxY] as const,
   });
+}
+
+type OverviewCameraPose=Readonly<{position:THREE.Vector3;quaternion:THREE.Quaternion;target:THREE.Vector3;zoom:number}>;
+export function captureOverviewCameraPose(camera:THREE.PerspectiveCamera|THREE.OrthographicCamera,target:THREE.Vector3):OverviewCameraPose{
+  return {position:camera.position.clone(),quaternion:camera.quaternion.clone(),target:target.clone(),zoom:camera.zoom};
+}
+/** Return true for admitted gesture; restore exact previous safe camera/target if clipping. */
+export function enforceOverviewCameraPose(camera:THREE.PerspectiveCamera|THREE.OrthographicCamera,target:THREE.Vector3,bounds:THREE.Box3,previous:OverviewCameraPose):boolean{
+  camera.lookAt(target);camera.updateProjectionMatrix();camera.updateMatrixWorld(true);
+  if(inspectCameraBoundsFraming(camera,bounds).safeContainsBounds)return true;
+  camera.position.copy(previous.position);camera.quaternion.copy(previous.quaternion);camera.zoom=previous.zoom;target.copy(previous.target);camera.updateProjectionMatrix();camera.updateMatrixWorld(true);
+  return false;
 }
 
 function recordLiveCameraFraming(

@@ -131,7 +131,7 @@ function deterministicHexId(document: FloorplanDocument, discriminator = 'docume
   return hashes.map((hash) => hash.toString(16).padStart(8, '0')).join('');
 }
 
-export type PdfArtifactProfile = 'a3-gray-zoning-preview' | 'a3-vector-dimensions-preview' | 'a3-jis-plan' | 'a3-fit-reference' | 'a4-level-report' | 'a4-building-report' | 'a4-building-equipment-schedule';
+export type PdfArtifactProfile = 'a3-gray-zoning-preview' | 'a3-vector-dimensions-preview' | 'a3-jis-plan' | 'a3-fit-reference' | 'a4-level-report' | 'a4-building-report' | 'a4-building-equipment-schedule' | 'a3-wall-elevation-raster-preview';
 
 export interface PdfArtifactLineage {
   projectId: string;
@@ -176,6 +176,7 @@ export function pdfArtifactLineage(
       ? 'Not-to-scale reference plan drawing'
       : drawingProfile === 'a3-vector-dimensions-preview' ? 'Derived A3 concept drawing; only dimension strokes are vector; text and others remain raster, not certified'
       : drawingProfile === 'a3-gray-zoning-preview' ? 'Derived A3 grayscale zoning concept drawing; independent usage symbols, raster output, not a certified construction document'
+      : drawingProfile==='a3-wall-elevation-raster-preview' ? 'Authored wall elevations, scale-preserving A3 raster preview; not a certified construction document'
       : drawingProfile==='a4-building-equipment-schedule' ? 'Whole-building equipment schedule; entered dimensions and reference mounting geometry; not a certified construction document'
       : buildingScope ? 'Whole-building coordinated report' : 'Level plan report';
   const subject = `${purpose}; profile=${drawingProfile}; projectId=${document.project.id}; levelId=${levelId}; drawingNumber=${drawingNumber}; revision=${document.updatedAt}`;
@@ -1605,4 +1606,32 @@ export async function wallElevationZipBlob(floorplan:FloorplanDocument,levelId:s
   }
   zip.file('wall-elevation-details.csv',await csvBlob(detailRows).arrayBuffer(),{date:timestamp});
   return zip.generateAsync({type:'blob'});
+}
+
+export function wallElevationPdfPages(floorplan:FloorplanDocument,levelId:string){
+  const walls=floorplan.walls.filter(w=>w.levelId===levelId);
+  if(!walls.length)throw new Error('現在階に登録壁がありません');
+  return walls.flatMap(w=>[1,-1].map(side=>({wallId:w.id,side:side as 1|-1,svg:buildWallElevationSvg(floorplan,w.id,side as 1|-1).replace('概念展開図・施工/申請不可・JIS適合未認証','概念展開図・ラスタPDF・施工/申請不可・JIS適合未認証')})));
+}
+/** Standalone raster A3; all wall/side pages use their own authored SVG scale. */
+export async function wallElevationPdfBlob(floorplan:FloorplanDocument,levelId:string):Promise<Blob>{
+  if(typeof document==='undefined')throw new Error('壁展開図PDFにはブラウザが必要です');
+  const pages=wallElevationPdfPages(floorplan,levelId);
+  const pdf=new jsPDF({unit:'mm',format:'a3',orientation:'landscape',compress:true});
+  applyPdfArtifactLineage(pdf,floorplan,'a3-wall-elevation-raster-preview',levelId);
+  pdf.setCreationDate(pdfCreationDate(floorplan.updatedAt));
+  const canvas=document.createElement('canvas');canvas.width=4200;canvas.height=2970;
+  const ctx=canvas.getContext('2d',{alpha:false});if(!ctx)throw new Error('Canvas unavailable');
+  for(const [i,page] of pages.entries()){
+    const url=URL.createObjectURL(new Blob([page.svg],{type:'image/svg+xml'}));
+    try{
+      const img=new Image();
+      await new Promise<void>((resolve,reject)=>{img.onload=()=>resolve();img.onerror=()=>reject(new Error(`壁展開図描画失敗 ${page.wallId}`));img.src=url;});
+      ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);
+      ctx.drawImage(img,0,0,canvas.width,canvas.height);
+      if(i)pdf.addPage('a3','landscape');
+      pdf.addImage(canvas.toDataURL('image/jpeg',0.98),'JPEG',0,0,420,297);
+    }finally{URL.revokeObjectURL(url);}
+  }
+  return pdf.output('blob');
 }

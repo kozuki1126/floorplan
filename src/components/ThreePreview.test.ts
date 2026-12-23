@@ -112,6 +112,8 @@ import {
   inspectModelRenderState,
   inspectWebglRenderer,
   inspectCameraBoundsFraming,
+  captureOverviewCameraPose,
+  enforceOverviewCameraPose,
   inspectImportedAssetRenderability,
   lineRaycastThreshold,
   normalizeDetailedViewportMaterials,
@@ -460,6 +462,22 @@ describe('ThreePreview deterministic capture camera', () => {
     const horizontalMarginPixels = (1 - Math.max(...projectedX.map(Math.abs))) * 945 / 2;
 
     expect(horizontalMarginPixels).toBeGreaterThanOrEqual(48);
+  });
+
+  it('rejects only overview-lock clipping, restoring exact perspective and orthographic camera pose and target',()=>{
+    const bounds=new THREE.Box3(new THREE.Vector3(-4,0,-3),new THREE.Vector3(4,3,3));
+    const project=createDefaultProject('restaurant');
+    for(const camera of [new THREE.PerspectiveCamera(42,1.5,.1,500),new THREE.OrthographicCamera(-6,6,4,-4,.1,500)]){
+      const fit=fitCameraForBounds(camera,project,'iso',bounds,1.5),target=fit.target;
+      expect(inspectCameraBoundsFraming(camera,bounds).safeContainsBounds).toBe(true);
+      const saved=captureOverviewCameraPose(camera,target);
+      if(camera instanceof THREE.PerspectiveCamera)camera.position.lerp(target,.94);else camera.zoom*=20;
+      expect(enforceOverviewCameraPose(camera,target,bounds,saved)).toBe(false);
+      expect(camera.position.toArray()).toEqual(saved.position.toArray());expect(camera.quaternion.toArray()).toEqual(saved.quaternion.toArray());
+      expect(camera.zoom).toBe(saved.zoom);expect(target.toArray()).toEqual(saved.target.toArray());
+      expect(inspectCameraBoundsFraming(camera,bounds).safeContainsBounds).toBe(true);
+      expect(enforceOverviewCameraPose(camera,target,bounds,saved)).toBe(true);
+    }
   });
 
   it('coalesces only exactly adjacent same-row shell cells; preserves integer area and aperture coverage',()=>{
@@ -7339,6 +7357,8 @@ describe('published native-scale original model assets', () => {
     ['', 'tanico-tic-a2cpi-v0.1.1-near.glb', 'tanico-tic-a2cpi', .3, .45, .125, 'surface'],
     ['', 'ikea-norden-70422394-white-one-leaf-v0.1.1-far.glb', 'ikea-norden-70422394-white-one-leaf', .89, .8, .74, 'floor'],
     ['', 'ikea-norden-70422394-white-one-leaf-v0.1.1-near.glb', 'ikea-norden-70422394-white-one-leaf', .89, .8, .74, 'floor'],
+    ['', 'storeexpress-61-809-53-2-white-v0.1.0-far.glb', 'storeexpress-61-809-53-2-white', .9, .45, .92, 'floor'],
+    ['', 'storeexpress-61-809-53-2-white-v0.1.0-near.glb', 'storeexpress-61-809-53-2-white', .9, .45, .92, 'floor'],
   ] as const)('authenticates archived %s / %s and retains native scale', async (archive, member, presetId, width, depth, height, placementMode) => {
     const explicitRevision=/-v(\d+\.\d+\.\d+)-(?:near|far)\.glb$/.exec(member)?.[1];
     const buffer = archive ? await originalGlb(archive, member) : await (await getBuiltinAssetBlob(builtinAssetForPreset(presetId,member.endsWith('-near.glb')?'near':'far',explicitRevision)!.storageKey))!.arrayBuffer();
@@ -7389,7 +7409,7 @@ describe('published native-scale original model assets', () => {
         expect((base.material as THREE.MeshLambertMaterial).emissive.getHex()).toBe(0);
         expect(base.geometry.getAttribute('color')).toBe(before.get(base)!.geometry.getAttribute('color'));
       }
-      expect(imported.userData.fastBuiltinDraws).toBe(presetId==='hoshizaki-hr75bt3'&&manifest?.lod==='far'?4:({ 'hoshizaki-hr75bt3':25, 'maruzen-m822e':15, 'tanico-tre-pr-150':2, 'tanico-tre-wt180nb':2, 'hoshizaki-ssb48dt':26, 'maruzen-bsm1-126rn':3, 'ikea-sandsberg-09420394-black':3, 'ikea-sandsberg-chair-80605430-black':3, 'teraoka-web3800p-g3-customer104':4, 'hoshizaki-rts120std':6, 'okamura-63y6am-za75':1, 'tanico-tic-a2cpi':4, 'ikea-norden-70422394-white-one-leaf':2 })[presetId]);
+      expect(imported.userData.fastBuiltinDraws).toBe(presetId==='hoshizaki-hr75bt3'&&manifest?.lod==='far'?4:({ 'hoshizaki-hr75bt3':25, 'maruzen-m822e':15, 'tanico-tre-pr-150':2, 'tanico-tre-wt180nb':2, 'hoshizaki-ssb48dt':26, 'maruzen-bsm1-126rn':3, 'ikea-sandsberg-09420394-black':3, 'ikea-sandsberg-chair-80605430-black':3, 'teraoka-web3800p-g3-customer104':4, 'hoshizaki-rts120std':6, 'okamura-63y6am-za75':1, 'tanico-tic-a2cpi':4, 'ikea-norden-70422394-white-one-leaf':2, 'storeexpress-61-809-53-2-white':3 })[presetId]);
       expect(imported.userData.fastBuiltinTransparentMeshes).toBe(presetId==='hoshizaki-ssb48dt'||presetId==='hoshizaki-rts120std'?2:0);
       expect(imported.userData.fastBuiltinRenderTriangles).toBe(presetId==='hoshizaki-ssb48dt'?272:presetId==='hoshizaki-rts120std'?308:imported.userData.importedAssetRenderedTriangleCount);
       expect(imported.userData.fastBuiltinBytes).toBe(buffer.byteLength);

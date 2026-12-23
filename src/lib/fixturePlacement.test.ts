@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Fixture, Level, Opening, Wall } from '../types';
-import { applyFixturePatch, findSupportFixture, fixtureMountingHeight, fixturePlacementBaseElevation, isValidFixtureSupport, normalizeFixtureSupportGraph, hasValidWallFixtureHost, normalizeFixtureWallHosts, planWallFixturePlacement } from './fixturePlacement';
+import { applyFixturePatch, findSupportFixture, fixtureMountingHeight, fixturePlacementBaseElevation, isValidFixtureSupport, normalizeFixtureSupportGraph, hasValidWallFixtureHost, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge } from './fixturePlacement';
 
 function makeFixture(patch: Partial<Fixture> & Pick<Fixture, 'id'>): Fixture {
   const { id, ...rest } = patch;
@@ -252,5 +252,28 @@ describe('explicit FL wall mounting base',()=>{
     expect(hasValidWallFixtureHost(explicit,[{...wall,height:2.5}],3.2)).toBe(false);
     const ceiling={id:'low',name:'天井',levelId:'level_ground',x:0,y:0,width:6,depth:1,elevation:2.5,thickness:.05,locked:false};
     expect(hasValidWallFixtureHost(explicit,[wall],3.2,[ceiling])).toBe(false);
+  });
+});
+
+
+describe('explicit grid-independent precision nudge',()=>{
+  const item=makeFixture({id:'standalone',kind:'table2',x:1.0255,y:2.1235,rotation:30});
+  it('moves only the requested drawing coordinate by the exact chosen mm',()=>{
+    const other=makeFixture({id:'other',x:3});
+    const moved=preciseFixtureNudge([item,other],item.id,item.levelId,'x',1)!;
+    expect(moved[0].x).toBeCloseTo(1.0265,12);
+    expect(moved[0]).toEqual({...item,x:moved[0].x});
+    expect(moved[1]).toBe(other);
+    const second=preciseFixtureNudge(moved,item.id,item.levelId,'y',-10)!;
+    expect(second[0].y).toBeCloseTo(2.1135,12);
+    expect(second[0].x).toBe(moved[0].x);
+  });
+  it('rejects hosted, supporting, locked, demolished, other-floor and malformed changes',()=>{
+    const child=makeFixture({id:'child',supportFixtureId:item.id,placementMode:'surface'});
+    expect(preciseFixtureNudge([item,child],item.id,item.levelId,'x',1)).toBeNull();
+    for(const patch of [{locked:true},{phase:'demolish' as const},{hostWallId:'host'},{supportFixtureId:'host'},{placementMode:'wall' as const}])
+      expect(preciseFixtureNudge([{...item,...patch}],item.id,item.levelId,'x',1)).toBeNull();
+    expect(preciseFixtureNudge([item],item.id,'other','x',1)).toBeNull();
+    expect(preciseFixtureNudge([item],item.id,item.levelId,'x',5)).toBeNull();
   });
 });

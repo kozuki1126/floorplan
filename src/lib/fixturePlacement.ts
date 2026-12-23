@@ -8,6 +8,21 @@ export function fixturePlacementMode(fixture: Fixture): FixturePlacementMode {
   return fixture.placementMode ?? resolveAssetRenderProfile(fixture.assetPresetId)?.placementMode ?? (fixture.kind === 'aircon' ? 'ceiling' : 'floor');
 }
 
+/** Explicit drawing-axis translation only; no implicit changes to attached equipment. */
+export function canPreciselyNudgeFixture(fixture:Fixture,fixtures:readonly Fixture[]):boolean {
+  return fixturePlacementMode(fixture)==='floor' && !fixture.locked && fixture.phase!=='demolish'
+    && !fixture.supportFixtureId && !fixture.hostWallId
+    && Number.isFinite(fixture.x) && Number.isFinite(fixture.y)
+    && !fixtures.some(child=>child.supportFixtureId===fixture.id);
+}
+export function preciseFixtureNudge(fixtures:Fixture[],id:string,levelId:string,axis:'x'|'y',millimeters:number):Fixture[]|null {
+  const fixture=fixtures.find(item=>item.id===id&&item.levelId===levelId);
+  if(!fixture||!canPreciselyNudgeFixture(fixture,fixtures)||!['x','y'].includes(axis)||![1,10,100].includes(Math.abs(millimeters)))return null;
+  const coordinate=fixture[axis]+millimeters/1000;
+  if(!Number.isFinite(coordinate)||coordinate===fixture[axis])return null;
+  return applyFixturePatch(fixtures,id,{[axis]:coordinate},levelId);
+}
+
 export function isSurfacePlaceable(fixture: Fixture): boolean {
   return fixturePlacementMode(fixture) === 'surface';
 }

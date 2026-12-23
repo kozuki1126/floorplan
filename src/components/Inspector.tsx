@@ -20,7 +20,7 @@ import type {
   ZoneKind,
 } from '../types';
 import { formatArea, zoneArea } from '../lib/geometry';
-import { fixturePlacementBaseElevation, fixturePlacementMode, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable } from '../lib/fixturePlacement';
+import { canPreciselyNudgeFixture, fixturePlacementBaseElevation, fixturePlacementMode, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable } from '../lib/fixturePlacement';
 import { createZoneShapePreset2D, type ZoneShapePreset2D } from '../lib/zoneShapePresets2D';
 import { LengthInput } from './LengthInput';
 import { formatLengthInput, type LengthInputUnit } from '../lib/units';
@@ -92,6 +92,7 @@ interface InspectorProps {
   onSelectSupportFixture?: (childId: string, supportId: string) => void;
   onChangeFixtureSupport?: (childId: string, targetId: string | null) => void;
   onChangeFixtureWallHost?: (fixtureId: string, wallId: string | null) => void;
+  onPreciseFixtureNudge?: (id:string,axis:'x'|'y',millimeters:number) => void;
   onChangeWallMountElevation?: (fixtureId:string,value:number|null) => void;
   storeyHeight?: number;
   onBulkAlign?: (axis: 'left' | 'top' | 'center-x' | 'center-y') => void;
@@ -130,6 +131,7 @@ export function Inspector({
   onChangeFixtureSupport: commitChangeFixtureSupport,
   onChangeFixtureWallHost: commitChangeFixtureWallHost,
   onChangeWallMountElevation: commitChangeWallMountElevation,
+  onPreciseFixtureNudge: commitPreciseFixtureNudge,
   storeyHeight,
   onBulkAlign: commitBulkAlign,
   onBulkLock: commitBulkLock,
@@ -174,6 +176,7 @@ export function Inspector({
   const onRepeatFurniture = guardMutation(commitRepeatFurniture);
   const onChangeFixtureSupport = guardMutation(commitChangeFixtureSupport);
   const onChangeFixtureWallHost = guardMutation(commitChangeFixtureWallHost);
+  const onPreciseFixtureNudge = guardMutation(commitPreciseFixtureNudge);
   const onChangeWallMountElevation = guardMutation(commitChangeWallMountElevation);
   const onDelete = guardMutation(commitDelete);
   const zone = selection?.type === 'zone' ? zones.find((z) => z.id === selection.id) : undefined;
@@ -189,6 +192,7 @@ export function Inspector({
   const openingHostLocked = Boolean(openingHostWall?.locked);
   const openingEffectivelyLocked = Boolean(opening?.locked || openingHostLocked);
   const [repeatCount, setRepeatCount] = useState(3);
+  const [preciseNudgeMm,setPreciseNudgeMm]=useState(10);
   const [fixtureInputUnit, setFixtureInputUnit] = useState<LengthInputUnit>('m');
   const [fixtureCoordinateAnchor, setFixtureCoordinateAnchor] = useState<FixtureCoordinateAnchor>('corner');
   const [catalogSupportId, setCatalogSupportId] = useState('');
@@ -695,6 +699,24 @@ export function Inspector({
             ))}
           </div>
           <p className="hint">{fixtureCoordinateAnchor==='center'?'X/Yは中心基準（幅・奥行変更時も中心を固定）。回転前左上':'X/Yは回転前の左上基準。中心'} X {formatLengthInput(fixturePoseInputValue(fixture,'x',fixtureCoordinateAnchor==='center'?'corner':'center'),fixtureInputUnit)} / Y {formatLengthInput(fixturePoseInputValue(fixture,'y',fixtureCoordinateAnchor==='center'?'corner':'center'),fixtureInputUnit)} {fixtureInputUnit}</p>
+          {commitPreciseFixtureNudge && fixturePlacementMode(fixture)==='floor' && (
+            <fieldset className="property-fields" disabled={readOnly||selectedCount>1||!canPreciselyNudgeFixture(fixture,fixtures)}>
+              <label className="field">
+                <span>図面軸微調整</span>
+                <select aria-label="什器の微調整間隔" value={preciseNudgeMm} onChange={event=>setPreciseNudgeMm(Number(event.target.value))}>
+                  <option value={1}>1 mm</option><option value={10}>10 mm</option><option value={100}>100 mm</option>
+                </select>
+              </label>
+              <div className="field-grid">
+                {(['x','y'] as const).flatMap(axis=>[-1,1].map(sign=>(
+                  <button type="button" className="secondary" key={`${axis}:${sign}`}
+                    aria-label={`什器を${axis.toUpperCase()}${sign<0?'−':'＋'}${preciseNudgeMm}mm移動`}
+                    onClick={()=>onPreciseFixtureNudge(fixture.id,axis,sign*preciseNudgeMm)}>{axis.toUpperCase()} {sign<0?'−':'＋'}{preciseNudgeMm} mm</button>
+                )))}
+              </div>
+              <small className="hint">回転に関係なく図面のX/Y軸に沿って移動。グリッド非依存・1回ごとに取消可能。衝突・設置安全性の確認ではありません。支持関係のある什器は対象外です。</small>
+            </fieldset>
+          )}
           <label className="field">
             <span>回転角度</span>
             <div className="field-input">

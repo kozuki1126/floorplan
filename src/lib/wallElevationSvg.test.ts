@@ -4,7 +4,7 @@ import {makeDocument} from './storage';
 import type {Fixture,Wall,Opening} from '../types';
 import {planWallFixturePlacement} from './fixturePlacement';
 import {buildWallElevationSvg} from './wallElevationSvg';
-import {wallElevationZipBlob} from './exporters';
+import {wallElevationZipBlob,wallElevationPdfPages,pdfArtifactLineage} from './exporters';
 import JSZip from 'jszip';
 
 describe('authored wall elevation preview',()=>{
@@ -33,6 +33,23 @@ describe('authored wall elevation preview',()=>{
     expect(svg).toContain('data-role="wall-detail-schedule" data-visible-count="2" data-total-count="2"');
     const opposite=buildWallElevationSvg(doc,wall.id,snapped!.hostWallSide===1?-1:1);
     expect(opposite).not.toContain('data-role="wall-mounted-reference"');
+    const level2={...level,id:'second-elevation-level',name:'2階',elevation:3.2};doc.levels.push(level2);
+    doc.walls.push({...wall,id:'second-wall',levelId:level2.id});
+    const pages=wallElevationPdfPages(doc,level.id);
+    expect(pages.map(p=>[p.wallId,p.side])).toEqual([[wall.id,1],[wall.id,-1]]);
+    for(const p of pages){
+      expect(p.svg).toContain('width="420mm" height="297mm" viewBox="0 0 420 297"');
+      expect(p.svg).toContain('data-scale-denominator="50"');
+      expect(p.svg).toContain('ラスタPDF・施工/申請不可');
+      expect(p.svg).toMatch(/data-role="wall-face"[^>]+width="80" height="64"/);
+    }
+    const other=wallElevationPdfPages(doc,level2.id);
+    expect(other.map(p=>p.wallId)).toEqual(['second-wall','second-wall']);
+    expect(()=>wallElevationPdfPages(doc,'missing')).toThrow('登録壁');
+    const current=pdfArtifactLineage(doc,'a3-wall-elevation-raster-preview',level.id);
+    expect(current.levelId).toBe(level.id);
+    expect(current.fileId).not.toBe(pdfArtifactLineage(doc,'a3-jis-plan',level.id).fileId);
+    expect(current.fileId).not.toBe(pdfArtifactLineage(doc,'a3-wall-elevation-raster-preview',level2.id).fileId);
     doc.openings.push(invalid);
     const bad=buildWallElevationSvg(doc,wall.id,1);
     expect(bad).not.toContain('data-opening-id="bad"');expect(bad).toContain('開口 bad: 登録寸法要確認');

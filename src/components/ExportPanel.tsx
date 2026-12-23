@@ -23,6 +23,7 @@ import {
   pdfBlob,
   equipmentSchedulePdfBlob,
   wallElevationZipBlob,
+  wallElevationPdfBlob,
   pngBlob,
   svgBlob,
   zipBlob,
@@ -198,6 +199,7 @@ export function ExportPanel({ readOnly = false, document: doc, activeLevelId, va
       handler: run('什器表CSV', () => downloadBlob(fixturesCsvBlob(doc, levelOptions), `${drawingStem()}_fixtures.csv`)),
     },
     {label:'壁展開図ZIP（試作）',icon:<FileType2 size={15}/>,note:'現在階の登録壁・両側・A3 SVG',handler:run('壁展開図ZIP（試作）',async()=>downloadBlob(await wallElevationZipBlob(doc,levelOptions.levelId),`${drawingStem()}_wall-elevations.zip`))},
+    {label:'壁展開図A3 PDF（試作）',icon:<FileText size={15}/>,note:'現在階・全壁両側・254dpiラスタ',handler:run('壁展開図A3 PDF（試作）',async()=>downloadBlob(await wallElevationPdfBlob(doc,levelOptions.levelId),`${drawingStem()}_wall-elevations-raster.pdf`))},
     {label:'全館什器台帳PDF',icon:<FileText size={15}/>,note:'全階・全件・登録寸法と取付関係・A4',handler:run('全館什器台帳PDF',async()=>downloadBlob(await equipmentSchedulePdfBlob(doc),`${projectStem()}_equipment-schedule.pdf`))},
     {
       label: 'GLB 3Dモデル',
