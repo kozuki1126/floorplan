@@ -1,0 +1,164 @@
+import { describe, expect, it } from 'vitest';
+import type { Fixture } from '../types';
+import { applyFixturePatch, findSupportFixture, fixtureMountingHeight, fixturePlacementBaseElevation, isValidFixtureSupport, normalizeFixtureSupportGraph } from './fixturePlacement';
+
+function makeFixture(patch: Partial<Fixture> & Pick<Fixture, 'id'>): Fixture {
+  const { id, ...rest } = patch;
+  return {
+    id,
+    name: id,
+    kind: 'custom',
+    levelId: 'level_ground',
+    x: 0,
+    y: 0,
+    width: 0.3,
+    depth: 0.3,
+    height: 0.2,
+    rotation: 0,
+    color: '#888888',
+    locked: false,
+    ...rest,
+  };
+}
+
+describe('surface fixture placement', () => {
+  it('shares FL-relative base heights for floor, supported surface, ceiling, and wall placement', () => {
+    const support = makeFixture({ id: 'support', kind: 'table2', width: 1, depth: 1, height: 0.75 });
+    const surface = makeFixture({ id: 'surface', placementMode: 'surface', supportFixtureId: support.id, x: 0.35, y: 0.35, height: 0.2 });
+    const floor = makeFixture({ id: 'floor', placementMode: 'floor', supportFixtureId: support.id, height: 1 });
+    const ceiling = makeFixture({ id: 'ceiling', placementMode: 'ceiling', height: 0.3 });
+    const wall = makeFixture({ id: 'wall', placementMode: 'wall', height: 0.3 });
+    const fixtures = [support, surface, floor, ceiling, wall];
+
+    expect(fixturePlacementBaseElevation(floor, fixtures, 3)).toBe(0);
+    expect(fixturePlacementBaseElevation(surface, fixtures, 3)).toBe(0.75);
+    expect(fixturePlacementBaseElevation(ceiling, fixtures, 3)).toBeCloseTo(2.65);
+    expect(fixturePlacementBaseElevation(wall, fixtures, 3)).toBeCloseTo(2.48);
+  });
+
+  it('keeps wall and ceiling bases inside low or malformed storey heights', () => {
+    const tallCeiling = makeFixture({ id: 'ceiling', placementMode: 'ceiling', height: 1 });
+    const tallWall = makeFixture({ id: 'wall', placementMode: 'wall', height: 1 });
+
+    expect(fixturePlacementBaseElevation(tallCeiling, [tallCeiling], 0.8)).toBe(0);
+    expect(fixturePlacementBaseElevation(tallWall, [tallWall], 2.4)).toBeCloseTo(1.35);
+    expect(fixturePlacementBaseElevation(tallWall, [tallWall], Number.NaN)).toBe(0);
+  });
+
+  it('mounts wall and ceiling fixtures below the lowest authored ceiling at their footprint', () => {
+    const ceilingFixture = makeFixture({ id: 'ceiling-fixture', placementMode: 'ceiling', x: 1, y: 1, height: 0.3 });
+    const outsideFixture = makeFixture({ id: 'outside', placementMode: 'ceiling', x: 4, y: 4, height: 0.3 });
+    const ceiling = { id: 'ceiling', name: '下がり天井', levelId: 'level_ground', x: 0, y: 0, width: 3, depth: 3, elevation: 2.4, thickness: 0.08, locked: false };
+
+    expect(fixtureMountingHeight(ceilingFixture, [ceiling], 3)).toBe(2.4);
+    expect(fixturePlacementBaseElevation(ceilingFixture, [ceilingFixture, outsideFixture], 3, [ceiling])).toBeCloseTo(2.05);
+    expect(fixturePlacementBaseElevation(outsideFixture, [ceilingFixture, outsideFixture], 3, [ceiling])).toBeCloseTo(2.65);
+  });
+
+  it('uses rotated footprints instead of accepting an AABB corner as support', () => {
+    const support = makeFixture({ id: 'support', kind: 'table2', width: 2, depth: 0.8, height: 0.75, rotation: 45 });
+    const outside = makeFixture({ id: 'outside', placementMode: 'surface', x: 0.05, y: -0.45 });
+    expect(findSupportFixture([support, outside], outside)).toBeUndefined();
+  });
+
+  it('keeps a surface fixture attached when its true footprint is covered', () => {
+    const support = makeFixture({ id: 'support', kind: 'table2', width: 2, depth: 0.8, height: 0.75, rotation: 45 });
+    const centered = makeFixture({ id: 'centered', placementMode: 'surface', x: 0.85, y: 0.25, rotation: 45 });
+    expect(findSupportFixture([support, centered], centered)?.id).toBe('support');
+  });
+
+  it('never attaches a surface fixture to a support on another level', () => {
+    const support = makeFixture({ id: 'support', kind: 'table2', width: 2, depth: 1, levelId: 'level_ground' });
+    const child = makeFixture({ id: 'child', placementMode: 'surface', x: 0.8, y: 0.35, levelId: 'level_2' });
+    expect(findSupportFixture([support, child], child)).toBeUndefined();
+  });
+
+  it('rejects self-referential and cyclic support updates', () => {
+    const first = makeFixture({ id: 'first' });
+    const second = makeFixture({ id: 'second', supportFixtureId: 'first' });
+
+    expect(applyFixturePatch([first, second], 'first', { supportFixtureId: 'first' })[0].supportFixtureId).toBeUndefined();
+    expect(applyFixturePatch([first, second], 'first', { supportFixtureId: 'second' })[0].supportFixtureId).toBeUndefined();
+  });
+
+  it('updates only the requested level when corrupted input contains the same fixture id on two floors', () => {
+    const first = makeFixture({ id: 'duplicate', levelId: 'level_first', x: 1 });
+    const second = makeFixture({ id: 'duplicate', levelId: 'level_second', x: 2 });
+    const updated = applyFixturePatch([first, second], 'duplicate', { x: 9 }, 'level_second');
+
+    expect(updated[0].x).toBe(1);
+    expect(updated[1].x).toBe(9);
+  });
+
+  it('requires a surface child, a support-capable parent, and full footprint containment', () => {
+    const support = makeFixture({ id: 'support', kind: 'table2', width: 1, depth: 1 });
+    const floorChild = makeFixture({ id: 'floor-child', x: 0.35, y: 0.35 });
+    const surfaceChild = makeFixture({ id: 'surface-child', placementMode: 'surface', x: 0.35, y: 0.35 });
+    const overhanging = makeFixture({ id: 'overhanging', placementMode: 'surface', x: 0.85, y: 0.35 });
+    const shelf = makeFixture({ id: 'shelf', kind: 'shelf', width: 1, depth: 1 });
+
+    expect(isValidFixtureSupport([support, floorChild], floorChild, support)).toBe(false);
+    expect(isValidFixtureSupport([support, surfaceChild], surfaceChild, support)).toBe(true);
+    expect(isValidFixtureSupport([support, overhanging], overhanging, support)).toBe(false);
+    expect(isValidFixtureSupport([shelf, surfaceChild], surfaceChild, shelf)).toBe(false);
+  });
+
+  it('rejects demolished, wall-mounted, and ceiling-mounted support parents', () => {
+    const child = makeFixture({ id: 'child', placementMode: 'surface', x: 0.35, y: 0.35, width: 0.3, depth: 0.3 });
+    const base = makeFixture({ id: 'support', kind: 'table2', width: 1, depth: 1 });
+
+    expect(isValidFixtureSupport([{ ...base, phase: 'demolish' }, child], child, { ...base, phase: 'demolish' })).toBe(false);
+    expect(isValidFixtureSupport([{ ...base, placementMode: 'wall' }, child], child, { ...base, placementMode: 'wall' })).toBe(false);
+    expect(isValidFixtureSupport([{ ...base, placementMode: 'ceiling' }, child], child, { ...base, placementMode: 'ceiling' })).toBe(false);
+    expect(isValidFixtureSupport([{ ...base, placementMode: 'surface' }, child], child, { ...base, placementMode: 'surface' })).toBe(true);
+  });
+
+  it('repositions a child after parent rotation and safely detaches it after an impossible shrink', () => {
+    const support = makeFixture({ id: 'support', kind: 'table2', width: 1.4, depth: 0.8, x: 1, y: 1 });
+    const child = makeFixture({ id: 'child', placementMode: 'surface', supportFixtureId: 'support', x: 1.55, y: 1.25, width: 0.3, depth: 0.3 });
+    const rotated = applyFixturePatch([support, child], support.id, { rotation: 90 });
+    const rotatedSupport = rotated.find((item) => item.id === support.id)!;
+    const rotatedChild = rotated.find((item) => item.id === child.id)!;
+
+    expect(rotatedChild.supportFixtureId).toBe(support.id);
+    expect(isValidFixtureSupport(rotated, rotatedChild, rotatedSupport)).toBe(true);
+
+    const shrunk = applyFixturePatch(rotated, support.id, { width: 0.15, depth: 0.15 });
+    expect(shrunk.find((item) => item.id === child.id)?.supportFixtureId).toBeUndefined();
+  });
+
+  it('detaches descendants when a support changes phase or placement semantics', () => {
+    const support = makeFixture({ id: 'support', kind: 'table2', width: 1, depth: 1 });
+    const child = makeFixture({ id: 'child', placementMode: 'surface', supportFixtureId: support.id, x: 0.35, y: 0.35 });
+
+    expect(applyFixturePatch([support, child], support.id, { phase: 'demolish' })[1].supportFixtureId).toBeUndefined();
+    expect(applyFixturePatch([support, child], support.id, { placementMode: 'wall' })[1].supportFixtureId).toBeUndefined();
+    expect(applyFixturePatch([support, child], support.id, { assetPresetId: 'panasonic-cslx903d2' })[1].supportFixtureId).toBeUndefined();
+  });
+
+  it('re-evaluates automatic support when an asset preset changes placement mode', () => {
+    const support = makeFixture({ id: 'support', kind: 'table2', width: 1, depth: 1 });
+    const child = makeFixture({ id: 'child', x: 0.35, y: 0.35 });
+    const updated = applyFixturePatch([support, child], child.id, { assetPresetId: 'teraoka-web3800p' });
+
+    expect(updated.find((item) => item.id === child.id)?.supportFixtureId).toBe(support.id);
+  });
+
+  it('normalizes malformed imported support graphs without moving authored coordinates', () => {
+    const invalidParent = makeFixture({ id: 'shelf', kind: 'shelf', width: 2, depth: 2 });
+    const child = makeFixture({ id: 'child', placementMode: 'surface', supportFixtureId: 'shelf', x: 0.4, y: 0.4 });
+    const normalized = normalizeFixtureSupportGraph([invalidParent, child]);
+
+    expect(normalized[1]).toMatchObject({ x: child.x, y: child.y, supportFixtureId: undefined });
+  });
+
+  it('keeps a valid nested support DAG together when the root support moves', () => {
+    const root = makeFixture({ id: 'root', kind: 'table4', width: 2, depth: 2, x: 1, y: 1 });
+    const middle = makeFixture({ id: 'middle', kind: 'counter', placementMode: 'surface', supportFixtureId: 'root', width: 1, depth: 1, x: 1.5, y: 1.5 });
+    const top = makeFixture({ id: 'top', placementMode: 'surface', supportFixtureId: 'middle', x: 1.85, y: 1.85 });
+    const moved = applyFixturePatch([root, middle, top], root.id, { x: 2, y: 3 });
+
+    expect(moved.find((item) => item.id === 'middle')).toMatchObject({ x: 2.5, y: 3.5, supportFixtureId: 'root' });
+    expect(moved.find((item) => item.id === 'top')).toMatchObject({ x: 2.85, y: 3.85, supportFixtureId: 'middle' });
+  });
+});

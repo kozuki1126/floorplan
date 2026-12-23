@@ -1,0 +1,170 @@
+{
+  "kind": "floorplan-round15-export-acceptance",
+  "generatedAt": "2026-09-27T06:11:34.750Z",
+  "build": {
+    "sha256": "3efd1995dce6e8216ae49a424960eeb60317eed385936651f8aa719392a592a5",
+    "bytes": 4159457,
+    "file": "dist/index.html"
+  },
+  "server": {
+    "documentSha256": "3efd1995dce6e8216ae49a424960eeb60317eed385936651f8aa719392a592a5",
+    "matchesBuild": true
+  },
+  "fixture": {
+    "file": "evidence/round14/fixtures/round14-34-zone.floorplan.json",
+    "sha256": "b796077186cca606d0d5968a6f182a9abbb0ca2370c0b877777193a28748d501"
+  },
+  "viewport": {
+    "width": 1680,
+    "height": 960,
+    "deviceScaleFactor": 1
+  },
+  "thresholds": {
+    "busyPaintMs": 100,
+    "totalMs": 500,
+    "maximumLongTaskMs": 100
+  },
+  "exports": [
+    {
+      "label": "SVG図面",
+      "firstClick": true,
+      "phase": "complete",
+      "busyPaintMs": 22.100000001490116,
+      "totalMs": 282.3999999985099,
+      "worker": {
+        "requestId": 2,
+        "mode": "worker",
+        "buildDurationMs": 255.30000000074506,
+        "totalDurationMs": 257,
+        "coordinationDurationMs": 1.699999999254942
+      },
+      "longTasks": [
+        {
+          "startTime": 32606.8,
+          "duration": 64
+        }
+      ],
+      "maximumLongTaskMs": 64,
+      "artifact": {
+        "filename": "Round14_34区画・A3性能検証_2026-09-27_1階.svg",
+        "file": "evidence/round15/export/round15-34-zone-first-click.svg",
+        "type": "image/svg+xml",
+        "bytes": 94797,
+        "sha256": "b38b7bcb18b6e0c4b5eebd253acded6ca633b9cbf2fbb32b5883ff7b1ab50555"
+      },
+      "analysis": {
+        "widthHeight": [
+          "420mm",
+          "297mm"
+        ],
+        "scheduleZoneCount": 34,
+        "uniqueZoneIds": 0,
+        "zoneCountCaption": "34",
+        "outerDimensionsMm": [
+          16000,
+          12000
+        ],
+        "scale": {
+          "mode": "jis",
+          "label": "1:100",
+          "denominator": "100"
+        },
+        "lineage": {
+          "projectId": "project_round14_34_zone",
+          "levelId": "level_ground",
+          "drawingProfile": "a3-jis-plan",
+          "drawingIdentity": "floorplan:project_round14_34_zone:level:level_ground:profile:a3-jis-plan",
+          "documentRevision": "2026-09-27T06:12:02.497Z"
+        }
+      },
+      "pass": true
+    },
+    {
+      "label": "A3設計図PDF",
+      "firstClick": true,
+      "phase": "complete",
+      "busyPaintMs": 36.100000001490116,
+      "totalMs": 1818.699999999255,
+      "worker": {
+        "requestId": 3,
+        "mode": "worker",
+        "buildDurationMs": 134.79999999701977,
+        "rasterDurationMs": 1186.300000000745,
+        "rasterPhasesMs": {
+          "draw": 86.60000000149012,
+          "rasterise": 156.89999999850988,
+          "rgb": 39.19999999925494,
+          "deflate": 903.6000000014901
+        },
+        "pdfDurationMs": 11.5,
+        "totalDurationMs": 1776.800000000745,
+        "coordinationDurationMs": 444.20000000298023
+      },
+      "longTasks": [
+        {
+          "startTime": 34775.3,
+          "duration": 280
+        }
+      ],
+      "maximumLongTaskMs": 280,
+      "artifact": {
+        "filename": "Round14_34区画・A3性能検証_2026-09-27_1階_A3.pdf",
+        "file": "evidence/round15/export/round15-34-zone-first-click.pdf",
+        "type": "application/pdf",
+        "bytes": 665088,
+        "sha256": "dabe930dff75e778e087d901c43763da4de2fbeb221f3c5733bf771e02d1a8d0"
+      },
+      "analysis": {
+        "header": "%PDF-1.3",
+        "pageCount": 1,
+        "mediaBoxPt": [
+          1190.55,
+          841.89
+        ],
+        "mediaBoxMm": [
+          420,
+          297
+        ],
+        "keywords": "floorplan:project_round14_34_zone:level:level_ground:profile:a3-jis-plan",
+        "subject": "JIS-aligned architectural concept drawing; not a certified construction document; profile=a3-jis-plan; projectId=project_round14_34_zone; levelId=level_ground; drawingNumber=FP-01; revision=2026-09-27T06:12:02.497Z",
+        "raster": {
+          "width": 3360,
+          "height": 2376,
+          "colors": 3
+        },
+        "rasterFile": "evidence/round15/export/round15-34-zone-first-click.pdf-raster.png"
+      },
+      "pass": false
+    }
+  ],
+  "browser": {
+    "product": "Chrome/154.0.8037.57",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/154.0.0.0 Safari/537.36",
+    "flags": [
+      "--remote-debugging-port=0",
+      "--no-first-run",
+      "--no-default-browser-check",
+      "--disable-background-networking",
+      "--disable-background-timer-throttling",
+      "--disable-backgrounding-occluded-windows",
+      "--disable-renderer-backgrounding",
+      "--disable-component-update",
+      "--disable-default-apps",
+      "--disable-extensions",
+      "--disable-features=BackForwardCache,Translate",
+      "--disable-gpu-shader-disk-cache",
+      "--window-size=1680,960",
+      "--headless=new",
+      "about:blank"
+    ]
+  },
+  "longTaskSupported": true,
+  "importMessage": "「round14-34-zone.floorplan.json」を読み込みました",
+  "importScreenshot": {
+    "file": "evidence/round15/export/00-imported-34-zone.png",
+    "bytes": 331239,
+    "sha256": "3fd94b53b155db0bc433f7171006ad3ebff87eb5ff7caac1d8cf693f2f853a2d"
+  },
+  "console": [],
+  "pass": false
+}

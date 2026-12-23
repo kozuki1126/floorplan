@@ -1,0 +1,582 @@
+{
+  "schemaVersion": 1,
+  "kind": "floorplan-quality-transition-gate-measurement",
+  "generatedAt": "2026-08-09T16:49:48.761Z",
+  "runId": "4c511ccd-5c5b-45f9-868a-46ac7f0e582a",
+  "gateEligible": false,
+  "contract": {
+    "id": "floorplan-quality-transition-gate",
+    "version": 1,
+    "cohortCount": 1,
+    "requiredCohortCount": 3,
+    "scenarioOrder": [
+      "presentation-cold",
+      "work-warm",
+      "presentation-warm"
+    ],
+    "thresholdsMs": {
+      "feedback": 100,
+      "core": 1000,
+      "enhanced": 2000,
+      "maximumLongTask": 100
+    },
+    "aggregation": "maximum-of-all-required-samples",
+    "attemptPolicy": "exactly-once-no-retry-no-discard",
+    "coldDefinition": "new-browser-process + empty-unique-profile + disabled-HTTP-cache + cleared-origin-storage/service-workers + disabled-browser-GPU-shader-disk-cache",
+    "warmDefinition": "exactly-one reverse/forward transition in the same cohort immediately after its cold transition; no page reload and no second warm-up cycle"
+  },
+  "build": {
+    "sha256": "28d7dc3b62c5af67f0cb487c66ef6c060ab25547cac89d554662426b6a92906e",
+    "bytes": 4372062,
+    "file": "dist/index.html"
+  },
+  "server": {
+    "ownedProcess": true,
+    "processId": 19156,
+    "origin": "http://127.0.0.1:58853",
+    "documentSha256": "28d7dc3b62c5af67f0cb487c66ef6c060ab25547cac89d554662426b6a92906e",
+    "matchesBuild": true,
+    "recentLogs": [
+      "stdout:   \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://127.0.0.1:\u001b[1m58853\u001b[22m/\u001b[39m\n"
+    ]
+  },
+  "host": {
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpuModel": "Intel(R) Core(TM) i7-10510U CPU @ 1.80GHz",
+    "logicalCpuCount": 8,
+    "totalMemoryBytes": 16918519808,
+    "node": "v22.14.0"
+  },
+  "referenceObservations": {
+    "strictFreshProfile": {
+      "presentation-cold": {
+        "coreMs": 1153.5,
+        "enhancedMs": 4824.6
+      },
+      "work-warm": {
+        "coreMs": 815.4,
+        "enhancedMs": 2081.3
+      },
+      "presentation-warm": {
+        "coreMs": 433.8,
+        "enhancedMs": 1796.6
+      }
+    },
+    "controlledInternal": {
+      "presentation-cold": {
+        "coreMs": 553.6,
+        "enhancedMs": 2306.6,
+        "coreBuildMs": 425.4,
+        "enhancementUploadMs": 3.2,
+        "enhancementCompileMs": 437.1,
+        "enhancedRenderMs": 727.4
+      },
+      "work-cold-worst": {
+        "enhancedMs": 1669.1
+      },
+      "work-warm-worst": {
+        "enhancedMs": 1287
+      }
+    },
+    "diagnosis": [
+      "The historical runs did not share a recorded browser-process/profile/cache contract, so their elapsed values are not interchangeable gate evidence.",
+      "The strict run was 599.9 ms slower at core and 2,518.0 ms slower at enhanced than the controlled run.",
+      "Only 420.3 ms of the enhanced gap is directly associated with the recorded shader-compile difference (857.4 ms versus 437.1 ms); the remaining gap cannot be assigned without paired subphase traces.",
+      "This contract therefore rejects unpaired historical values and measures all three scenarios once in each of three fresh, isolated cohorts."
+    ]
+  },
+  "cohorts": [
+    {
+      "cohort": 1,
+      "buildSha256": "28d7dc3b62c5af67f0cb487c66ef6c060ab25547cac89d554662426b6a92906e",
+      "isolation": {
+        "freshProfile": true,
+        "newBrowserProcess": true,
+        "cacheDisabled": false,
+        "storageCleared": false,
+        "serviceWorkersCleared": false,
+        "gpuShaderDiskCacheDisabled": true,
+        "browserProcessId": 22784,
+        "profileId": "25e51e04-1b60-47d4-b842-a4eff31dd5e1",
+        "profileDeletedAfterRun": true
+      },
+      "browser": {
+        "recentStderr": [
+          "[22784:10996:0810/014949.748:ERROR:chrome\\installer\\util\\google_update_settings_win.cc:270] Failed opening key Software\\Google\\Update\\ClientStateMedium\\{8A69D345-D564-463c-AFF1-A69D9E530F96} to set usagestats; result: 5\r\n",
+          "\r\nDevTools listening on ws://127.0.0.1:58861/devtools/browser/af00d4d9-336e-476c-84b6-9debbef190a5\r\n",
+          "[22784:11376:0810/014949.890:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1035] GPU process exited unexpectedly: exit_code=-1073741790\r\n",
+          "[22784:23208:0810/014949.890:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:153] Failed to open persistent cache files in directory \"C:\\Users\\kozuk\\AppData\\Local\\Temp\\floorplan-quality-gate-h3ONba\\GPUPersistentCache\\DawnGraphiteCache\\P27VQJWCZTEA4KHQSE2IQBIIQMS5IZPD\", error: 0: プロセスはファイルにアクセスできません。別のプロセスが使用中です。 (0x20)\r\n",
+          "[22784:11376:0810/014949.922:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1035] GPU process exited unexpectedly: exit_code=-1073741790\r\n",
+          "[22784:5888:0810/014949.992:ERROR:services\\device\\public\\cpp\\geolocation\\system_geolocation_source_win.cc:259] Failed to get location access status: パラメーターが間違っています。 (0x80070057)\r\n",
+          "[22784:11376:0810/014950.006:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1035] GPU process exited unexpectedly: exit_code=-1073741790\r\n",
+          "[22784:10996:0810/014950.006:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:153] Failed to open persistent cache files in directory \"C:\\Users\\kozuk\\AppData\\Local\\Temp\\floorplan-quality-gate-h3ONba\\GPUPersistentCache\\DawnGraphiteCache\\P27VQJWCZTEA4KHQSE2IQBIIQMS5IZPD\", error: 0: プロセスはファイルにアクセスできません。別のプロセスが使用中です。 (0x20)\r\n",
+          "[22784:11376:0810/014950.024:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1035] GPU process exited unexpectedly: exit_code=-1073741790\r\n",
+          "[22784:11376:0810/014950.035:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1035] GPU process exited unexpectedly: exit_code=-1073741790\r\n",
+          "[22784:21416:0810/014950.035:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:153] Failed to open persistent cache files in directory \"C:\\Users\\kozuk\\AppData\\Local\\Temp\\floorplan-quality-gate-h3ONba\\GPUPersistentCache\\DawnGraphiteCache\\P27VQJWCZTEA4KHQSE2IQBIIQMS5IZPD\", error: 0: プロセスはファイルにアクセスできません。別のプロセスが使用中です。 (0x20)\r\n",
+          "[22784:11376:0810/014950.045:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1035] GPU process exited unexpectedly: exit_code=-1073741790\r\n",
+          "[22784:11376:0810/014950.056:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1035] GPU process exited unexpectedly: exit_code=-1073741790\r\n",
+          "[22784:21416:0810/014950.057:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:153] Failed to open persistent cache files in directory \"C:\\Users\\kozuk\\AppData\\Local\\Temp\\floorplan-quality-gate-h3ONba\\GPUPersistentCache\\DawnGraphiteCache\\P27VQJWCZTEA4KHQSE2IQBIIQMS5IZPD\", error: 0: プロセスはファイルにアクセスできません。別のプロセスが使用中です。 (0x20)\r\n",
+          "[22784:11376:0810/014950.066:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1035] GPU process exited unexpectedly: exit_code=-1073741790\r\n",
+          "[22784:11376:0810/014950.078:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1035] GPU process exited unexpectedly: exit_code=-1073741790\r\n",
+          "[22784:11376:0810/014950.078:FATAL:content\\browser\\gpu\\gpu_data_manager_impl_private.cc:417] GPU process isn't usable. Goodbye.\r\n"
+        ]
+      },
+      "bootstrap": {},
+      "bootstrapConsole": {
+        "warnings": [],
+        "errors": []
+      },
+      "samples": [
+        {
+          "cohort": 1,
+          "scenario": "presentation-cold",
+          "attempt": 1,
+          "status": "failed",
+          "direction": "editing-to-viewing",
+          "milestonesMs": {
+            "feedback": null,
+            "core": null,
+            "enhanced": null
+          },
+          "observerMilestonesMs": {
+            "feedback": null,
+            "core": null,
+            "enhanced": null
+          },
+          "transitionStartSkewMs": null,
+          "pipelineVariant": null,
+          "pipelineVariantProvenance": null,
+          "subphasesMs": {},
+          "phaseAccounting": null,
+          "longTasks": {
+            "observerSupported": false,
+            "count": 0,
+            "totalDurationMs": 0,
+            "maximumDurationMs": 0,
+            "entries": []
+          },
+          "telemetry": {},
+          "console": {
+            "warnings": [],
+            "errors": []
+          },
+          "error": "Error: CDP socket closed during Page.enable.\n    at WebSocket.<anonymous> (file:///C:/Users/kozuk/Desktop/workspace/floorplan%20shop/scripts/run-quality-gate.mjs:233:67)\n    at [nodejs.internal.kHybridDispatch] (node:internal/event_target:827:20)\n    at WebSocket.dispatchEvent (node:internal/event_target:762:26)\n    at fireEvent (node:internal/deps/undici/undici:11655:14)\n    at Socket.onSocketClose (node:internal/deps/undici/undici:12054:7)\n    at Socket.emit (node:events:530:35)\n    at TCP.<anonymous> (node:net:351:12)"
+        },
+        {
+          "cohort": 1,
+          "scenario": "work-warm",
+          "attempt": 1,
+          "status": "failed",
+          "direction": "viewing-to-editing",
+          "milestonesMs": {
+            "feedback": null,
+            "core": null,
+            "enhanced": null
+          },
+          "observerMilestonesMs": {
+            "feedback": null,
+            "core": null,
+            "enhanced": null
+          },
+          "transitionStartSkewMs": null,
+          "pipelineVariant": null,
+          "pipelineVariantProvenance": null,
+          "subphasesMs": {},
+          "phaseAccounting": null,
+          "longTasks": {
+            "observerSupported": false,
+            "count": 0,
+            "totalDurationMs": 0,
+            "maximumDurationMs": 0,
+            "entries": []
+          },
+          "telemetry": {},
+          "console": {
+            "warnings": [],
+            "errors": []
+          },
+          "error": "Error: CDP socket closed during Page.enable.\n    at WebSocket.<anonymous> (file:///C:/Users/kozuk/Desktop/workspace/floorplan%20shop/scripts/run-quality-gate.mjs:233:67)\n    at [nodejs.internal.kHybridDispatch] (node:internal/event_target:827:20)\n    at WebSocket.dispatchEvent (node:internal/event_target:762:26)\n    at fireEvent (node:internal/deps/undici/undici:11655:14)\n    at Socket.onSocketClose (node:internal/deps/undici/undici:12054:7)\n    at Socket.emit (node:events:530:35)\n    at TCP.<anonymous> (node:net:351:12)"
+        },
+        {
+          "cohort": 1,
+          "scenario": "presentation-warm",
+          "attempt": 1,
+          "status": "failed",
+          "direction": "editing-to-viewing",
+          "milestonesMs": {
+            "feedback": null,
+            "core": null,
+            "enhanced": null
+          },
+          "observerMilestonesMs": {
+            "feedback": null,
+            "core": null,
+            "enhanced": null
+          },
+          "transitionStartSkewMs": null,
+          "pipelineVariant": null,
+          "pipelineVariantProvenance": null,
+          "subphasesMs": {},
+          "phaseAccounting": null,
+          "longTasks": {
+            "observerSupported": false,
+            "count": 0,
+            "totalDurationMs": 0,
+            "maximumDurationMs": 0,
+            "entries": []
+          },
+          "telemetry": {},
+          "console": {
+            "warnings": [],
+            "errors": []
+          },
+          "error": "Error: CDP socket closed during Page.enable.\n    at WebSocket.<anonymous> (file:///C:/Users/kozuk/Desktop/workspace/floorplan%20shop/scripts/run-quality-gate.mjs:233:67)\n    at [nodejs.internal.kHybridDispatch] (node:internal/event_target:827:20)\n    at WebSocket.dispatchEvent (node:internal/event_target:762:26)\n    at fireEvent (node:internal/deps/undici/undici:11655:14)\n    at Socket.onSocketClose (node:internal/deps/undici/undici:12054:7)\n    at Socket.emit (node:events:530:35)\n    at TCP.<anonymous> (node:net:351:12)"
+        }
+      ],
+      "error": "Error: CDP socket closed during Page.enable.\n    at WebSocket.<anonymous> (file:///C:/Users/kozuk/Desktop/workspace/floorplan%20shop/scripts/run-quality-gate.mjs:233:67)\n    at [nodejs.internal.kHybridDispatch] (node:internal/event_target:827:20)\n    at WebSocket.dispatchEvent (node:internal/event_target:762:26)\n    at fireEvent (node:internal/deps/undici/undici:11655:14)\n    at Socket.onSocketClose (node:internal/deps/undici/undici:12054:7)\n    at Socket.emit (node:events:530:35)\n    at TCP.<anonymous> (node:net:351:12)",
+      "gpuCompilerAdvisories": [],
+      "gpuCompilerAdvisoryCount": 0
+    }
+  ],
+  "completedAt": "2026-08-09T16:49:50.542Z",
+  "gate": {
+    "pass": false,
+    "invalid": true,
+    "aggregation": "maximum-of-all-required-samples",
+    "violations": [
+      {
+        "code": "contract.cohort-count",
+        "kind": "contract",
+        "message": "Exactly 3 cohorts are required.",
+        "context": {}
+      },
+      {
+        "code": "run.not-eligible",
+        "kind": "contract",
+        "message": "Diagnostic or altered runs cannot satisfy the release gate.",
+        "context": {}
+      },
+      {
+        "code": "cohorts.count",
+        "kind": "contract",
+        "message": "Expected 3 cohorts, found 1.",
+        "context": {}
+      },
+      {
+        "code": "isolation.cacheDisabled",
+        "kind": "contract",
+        "message": "Cohort 1 did not prove cacheDisabled.",
+        "context": {
+          "cohort": 1
+        }
+      },
+      {
+        "code": "isolation.storageCleared",
+        "kind": "contract",
+        "message": "Cohort 1 did not prove storageCleared.",
+        "context": {
+          "cohort": 1
+        }
+      },
+      {
+        "code": "isolation.serviceWorkersCleared",
+        "kind": "contract",
+        "message": "Cohort 1 did not prove serviceWorkersCleared.",
+        "context": {
+          "cohort": 1
+        }
+      },
+      {
+        "code": "samples.incomplete",
+        "kind": "contract",
+        "message": "Cohort 1 presentation-cold did not complete.",
+        "context": {
+          "cohort": 1,
+          "scenario": "presentation-cold"
+        }
+      },
+      {
+        "code": "samples.rendered-intent",
+        "kind": "contract",
+        "message": "Cohort 1 presentation-cold did not render the required final intent.",
+        "context": {
+          "cohort": 1,
+          "scenario": "presentation-cold"
+        }
+      },
+      {
+        "code": "samples.pipeline-variant",
+        "kind": "contract",
+        "message": "Cohort 1 presentation-cold has unsupported pipeline variant null.",
+        "context": {
+          "cohort": 1,
+          "scenario": "presentation-cold",
+          "pipelineVariant": null
+        }
+      },
+      {
+        "code": "samples.pipeline-provenance",
+        "kind": "contract",
+        "message": "Cohort 1 presentation-cold did not expose its pipeline variant from the app dataset.",
+        "context": {
+          "cohort": 1,
+          "scenario": "presentation-cold",
+          "pipelineVariant": null
+        }
+      },
+      {
+        "code": "samples.milestone",
+        "kind": "contract",
+        "message": "Cohort 1 presentation-cold is missing finite feedback telemetry.",
+        "context": {
+          "cohort": 1,
+          "scenario": "presentation-cold",
+          "metric": "feedback"
+        }
+      },
+      {
+        "code": "samples.milestone",
+        "kind": "contract",
+        "message": "Cohort 1 presentation-cold is missing finite core telemetry.",
+        "context": {
+          "cohort": 1,
+          "scenario": "presentation-cold",
+          "metric": "core"
+        }
+      },
+      {
+        "code": "samples.milestone",
+        "kind": "contract",
+        "message": "Cohort 1 presentation-cold is missing finite enhanced telemetry.",
+        "context": {
+          "cohort": 1,
+          "scenario": "presentation-cold",
+          "metric": "enhanced"
+        }
+      },
+      {
+        "code": "samples.start-skew",
+        "kind": "contract",
+        "message": "Cohort 1 presentation-cold has an invalid click-to-app-origin skew.",
+        "context": {
+          "cohort": 1,
+          "scenario": "presentation-cold",
+          "value": null
+        }
+      },
+      {
+        "code": "samples.long-task-evidence",
+        "kind": "contract",
+        "message": "Cohort 1 presentation-cold is missing a supported, finite Long Tasks API trace.",
+        "context": {
+          "cohort": 1,
+          "scenario": "presentation-cold"
+        }
+      },
+      {
+        "code": "samples.incomplete",
+        "kind": "contract",
+        "message": "Cohort 1 work-warm did not complete.",
+        "context": {
+          "cohort": 1,
+          "scenario": "work-warm"
+        }
+      },
+      {
+        "code": "samples.rendered-intent",
+        "kind": "contract",
+        "message": "Cohort 1 work-warm did not render the required final intent.",
+        "context": {
+          "cohort": 1,
+          "scenario": "work-warm"
+        }
+      },
+      {
+        "code": "samples.pipeline-variant",
+        "kind": "contract",
+        "message": "Cohort 1 work-warm has unsupported pipeline variant null.",
+        "context": {
+          "cohort": 1,
+          "scenario": "work-warm",
+          "pipelineVariant": null
+        }
+      },
+      {
+        "code": "samples.pipeline-provenance",
+        "kind": "contract",
+        "message": "Cohort 1 work-warm did not expose its pipeline variant from the app dataset.",
+        "context": {
+          "cohort": 1,
+          "scenario": "work-warm",
+          "pipelineVariant": null
+        }
+      },
+      {
+        "code": "samples.milestone",
+        "kind": "contract",
+        "message": "Cohort 1 work-warm is missing finite feedback telemetry.",
+        "context": {
+          "cohort": 1,
+          "scenario": "work-warm",
+          "metric": "feedback"
+        }
+      },
+      {
+        "code": "samples.milestone",
+        "kind": "contract",
+        "message": "Cohort 1 work-warm is missing finite core telemetry.",
+        "context": {
+          "cohort": 1,
+          "scenario": "work-warm",
+          "metric": "core"
+        }
+      },
+      {
+        "code": "samples.milestone",
+        "kind": "contract",
+        "message": "Cohort 1 work-warm is missing finite enhanced telemetry.",
+        "context": {
+          "cohort": 1,
+          "scenario": "work-warm",
+          "metric": "enhanced"
+        }
+      },
+      {
+        "code": "samples.start-skew",
+        "kind": "contract",
+        "message": "Cohort 1 work-warm has an invalid click-to-app-origin skew.",
+        "context": {
+          "cohort": 1,
+          "scenario": "work-warm",
+          "value": null
+        }
+      },
+      {
+        "code": "samples.long-task-evidence",
+        "kind": "contract",
+        "message": "Cohort 1 work-warm is missing a supported, finite Long Tasks API trace.",
+        "context": {
+          "cohort": 1,
+          "scenario": "work-warm"
+        }
+      },
+      {
+        "code": "samples.incomplete",
+        "kind": "contract",
+        "message": "Cohort 1 presentation-warm did not complete.",
+        "context": {
+          "cohort": 1,
+          "scenario": "presentation-warm"
+        }
+      },
+      {
+        "code": "samples.rendered-intent",
+        "kind": "contract",
+        "message": "Cohort 1 presentation-warm did not render the required final intent.",
+        "context": {
+          "cohort": 1,
+          "scenario": "presentation-warm"
+        }
+      },
+      {
+        "code": "samples.pipeline-variant",
+        "kind": "contract",
+        "message": "Cohort 1 presentation-warm has unsupported pipeline variant null.",
+        "context": {
+          "cohort": 1,
+          "scenario": "presentation-warm",
+          "pipelineVariant": null
+        }
+      },
+      {
+        "code": "samples.pipeline-provenance",
+        "kind": "contract",
+        "message": "Cohort 1 presentation-warm did not expose its pipeline variant from the app dataset.",
+        "context": {
+          "cohort": 1,
+          "scenario": "presentation-warm",
+          "pipelineVariant": null
+        }
+      },
+      {
+        "code": "samples.milestone",
+        "kind": "contract",
+        "message": "Cohort 1 presentation-warm is missing finite feedback telemetry.",
+        "context": {
+          "cohort": 1,
+          "scenario": "presentation-warm",
+          "metric": "feedback"
+        }
+      },
+      {
+        "code": "samples.milestone",
+        "kind": "contract",
+        "message": "Cohort 1 presentation-warm is missing finite core telemetry.",
+        "context": {
+          "cohort": 1,
+          "scenario": "presentation-warm",
+          "metric": "core"
+        }
+      },
+      {
+        "code": "samples.milestone",
+        "kind": "contract",
+        "message": "Cohort 1 presentation-warm is missing finite enhanced telemetry.",
+        "context": {
+          "cohort": 1,
+          "scenario": "presentation-warm",
+          "metric": "enhanced"
+        }
+      },
+      {
+        "code": "samples.start-skew",
+        "kind": "contract",
+        "message": "Cohort 1 presentation-warm has an invalid click-to-app-origin skew.",
+        "context": {
+          "cohort": 1,
+          "scenario": "presentation-warm",
+          "value": null
+        }
+      },
+      {
+        "code": "samples.long-task-evidence",
+        "kind": "contract",
+        "message": "Cohort 1 presentation-warm is missing a supported, finite Long Tasks API trace.",
+        "context": {
+          "cohort": 1,
+          "scenario": "presentation-warm"
+        }
+      },
+      {
+        "code": "scenario.coverage",
+        "kind": "contract",
+        "message": "presentation-cold requires exactly 3 samples.",
+        "context": {
+          "scenario": "presentation-cold",
+          "samples": 1
+        }
+      },
+      {
+        "code": "scenario.coverage",
+        "kind": "contract",
+        "message": "work-warm requires exactly 3 samples.",
+        "context": {
+          "scenario": "work-warm",
+          "samples": 1
+        }
+      },
+      {
+        "code": "scenario.coverage",
+        "kind": "contract",
+        "message": "presentation-warm requires exactly 3 samples.",
+        "context": {
+          "scenario": "presentation-warm",
+          "samples": 1
+        }
+      }
+    ],
+    "scenarios": {}
+  }
+}

@@ -1,0 +1,1267 @@
+import { describe, expect, it } from 'vitest';
+import { generateZones } from '../data/templates';
+import type { Ceiling, Fixture, FloorplanDocument, Level, Opening, StoreProject, VerticalConnection, Wall, Zone } from '../types';
+import { fixtureBounds, orientedSegmentRect, polygonBounds, polygonDistance, polygonIntersectionArea } from './geometry';
+import { normalizeFacadeSpecification } from './facadeSettings';
+import { makeDocument } from './storage';
+import { buildPlanSvg, resolvePlanDrawingScale } from './planSvg';
+import { deriveVerticalConnectionDesign } from './verticalCirculationDesign';
+import { resolveVerticalPlanGeometryMm } from './verticalPlanGeometry2D';
+
+const LEVEL_ID = 'level_ground';
+const EXTERIOR_TEST_ROW_GAP_PX = 22;
+
+const project: StoreProject = {
+  id: 'project',
+  name: '旗艦店 <計画>',
+  storeType: 'retail',
+  frontage: 10,
+  depth: 8,
+  ceilingHeight: 3.2,
+  floorElevation: 0,
+  floorFinish: 'oak',
+  expectedCustomers: 500,
+  staffCount: 8,
+  budgetYen: 10_000_000,
+  aisleWidth: 1.2,
+  notes: '',
+};
+
+const zone: Zone = {
+  id: 'zone',
+  name: '売場',
+  kind: 'sales',
+  levelId: LEVEL_ID,
+  x: 0,
+  y: 0,
+  width: 5,
+  depth: 4,
+  color: '" onload="alert(1)',
+  locked: false,
+  required: true,
+  notes: '',
+};
+
+const fixture: Fixture = {
+  id: 'fixture',
+  name: '回転什器',
+  kind: 'shelf',
+  levelId: LEVEL_ID,
+  x: 1,
+  y: 2,
+  width: 2,
+  depth: 1,
+  height: 1.4,
+  rotation: 37,
+  color: '#123456',
+  phase: 'demolish',
+  locked: false,
+};
+
+function floorplan(overrides: Partial<FloorplanDocument> = {}): FloorplanDocument {
+  return { ...makeDocument(project, [zone], [fixture], []), ...overrides };
+}
+
+interface SvgRectMeta { x: number; y: number; width: number; depth: number }
+
+function overlapArea(a: SvgRectMeta, b: SvgRectMeta): number {
+  return Math.max(0, Math.min(a.x + a.width, b.x + b.width) - Math.max(a.x, b.x))
+    * Math.max(0, Math.min(a.y + a.depth, b.y + b.depth) - Math.max(a.y, b.y));
+}
+
+function rectDistance(a: SvgRectMeta, b: SvgRectMeta): number {
+  const dx = Math.max(b.x - (a.x + a.width), a.x - (b.x + b.width), 0);
+  const dy = Math.max(b.y - (a.y + a.depth), a.y - (b.y + b.depth), 0);
+  return Math.hypot(dx, dy);
+}
+
+function decodeSvgEntities(value: string): string {
+  return value
+    .replace(/&quot;/g, '"')
+    .replace(/&gt;/g, '>')
+    .replace(/&lt;/g, '<')
+    .replace(/&amp;/g, '&');
+}
+
+function normalizeScheduleText(value: string): string {
+  return decodeSvgEntities(value).replace(/\s+/gu, ' ').trim();
+}
+
+function auditScheduleTextWidth(text: string, fontSize = 12.5): number {
+  return Array.from(text).reduce((width, glyph) => {
+    if (glyph === ' ' || glyph === '\t') return width + fontSize * 0.34;
+    if (glyph === '\u3000') return width + fontSize;
+    if (/^[A-Z0-9]$/.test(glyph)) return width + fontSize * 0.64;
+    if (/^[a-z]$/.test(glyph)) return width + fontSize * 0.56;
+    if (/^[.,:;!?'"`|/\\()\[\]{}+\-=]$/.test(glyph)) return width + fontSize * 0.38;
+    if (/^[\u0020-\u007e]$/.test(glyph)) return width + fontSize * 0.68;
+    return width + fontSize;
+  }, 0);
+}
+
+function segmentIntersectsRect(start: { x: number; y: number }, end: { x: number; y: number }, rect: SvgRectMeta): boolean {
+  const dx = end.x - start.x;
+  const dy = end.y - start.y;
+  let lower = 0;
+  let upper = 1;
+  for (const [direction, distance] of [
+    [-dx, start.x - rect.x],
+    [dx, rect.x + rect.width - start.x],
+    [-dy, start.y - rect.y],
+    [dy, rect.y + rect.depth - start.y],
+  ] as Array<[number, number]>) {
+    if (Math.abs(direction) < 1e-9) {
+      if (distance < 0) return false;
+      continue;
+    }
+    const ratio = distance / direction;
+    if (direction < 0) lower = Math.max(lower, ratio);
+    else upper = Math.min(upper, ratio);
+    if (lower > upper) return false;
+  }
+  return lower <= upper;
+}
+
+describe('plan SVG export', () => {
+  it('preserves true rotated fixture footprints and print metadata', () => {
+    const document = floorplan();
+    const svg = buildPlanSvg(document);
+    expect(svg).toContain('width="420mm" height="297mm"');
+    expect(svg).toContain('data-sheet-size="A3-landscape"');
+    expect(svg).toContain('data-drafting-profile="jis-aligned"');
+    expect(svg).toContain('data-drawing-profile="a3-jis-plan"');
+    expect(svg).toContain('data-project-id="project"');
+    expect(svg).toContain(`data-level-id="${LEVEL_ID}"`);
+    expect(svg).toContain('data-drawing-number="FP-01"');
+    expect(svg).toContain('data-schema-version="4"');
+    expect(svg).toContain(`data-document-revision="${document.updatedAt}"`);
+    expect(svg).toContain(`data-drawing-identity="floorplan:project:level:${LEVEL_ID}:profile:a3-jis-plan"`);
+    expect(svg).toContain('data-scale-mode="jis"');
+    expect(svg).toContain('data-scale-denominator="50"');
+    expect(svg).toContain('data-scale-label="1:50"');
+    expect(svg).toContain('data-dimension-unit="mm"');
+    expect(svg).toContain('JIS A 0150:1999');
+    expect(svg).toContain('JIS B 0001:2019 (mechanical drafting scope only)');
+    expect(svg).toContain('conformityClaim&quot;:&quot;not-certified');
+    expect(svg).toContain('projectId&quot;:&quot;project');
+    expect(svg).toContain(`levelId&quot;:&quot;${LEVEL_ID}`);
+    expect(svg).toContain('drawingNumber&quot;:&quot;FP-01');
+    expect(svg).toContain('schemaVersion&quot;:4');
+    expect(svg).toContain(`revision&quot;:&quot;${document.updatedAt}`);
+    expect(svg).toContain('<title>旗艦店 &lt;計画&gt; 2D平面図</title>');
+    expect(svg).toContain('clip-path="url(#plan-shell-clip)"');
+    expect(svg).toMatch(/<polygon points="[^"]+" fill="#123456"[^>]+stroke-dasharray="7 4"/);
+    expect(svg).not.toMatch(/<rect[^>]+fill="#123456"/);
+    expect(svg).toContain('transform="rotate(37 ');
+    expect(svg).toContain('data-role="scale-bar"');
+    expect(svg).toContain('縮尺バー');
+    expect(svg).toContain('>5m</text>');
+    expect(svg.indexOf('fill="#123456"')).toBeLessThan(svg.indexOf('data-zone-label="1"'));
+    expect(svg).toContain('data-role="frontage-dimension" data-dimension-unit="mm" data-dimension-value-mm="10000"');
+    expect(svg).toContain('data-role="depth-dimension" data-dimension-unit="mm" data-dimension-value-mm="8000"');
+    expect(svg).toContain('data-role="drawing-scale">尺度 1:50</tspan>');
+    expect(svg).toContain('data-role="drawing-unit">単位 mm</tspan>');
+    const textSizes = [...svg.matchAll(/font-size="([\d.]+)"/g)].map((match) => Number(match[1]));
+    expect(Math.min(...textSizes)).toBeGreaterThanOrEqual(14);
+  });
+
+  it('selects the largest fitting 1-2-5 standard scale and separates NTS report mode', () => {
+    const scale50 = resolvePlanDrawingScale(10, 8, 1_260, 706);
+    const scale100 = resolvePlanDrawingScale(20, 15, 1_260, 706);
+    const scale200 = resolvePlanDrawingScale(60, 40, 1_260, 706);
+    const fit = resolvePlanDrawingScale(10, 8, 1_260, 706, 'fit');
+
+    expect(scale50).toMatchObject({ denominator: 50, label: '1:50', physicalMillimetersPerMeter: 20 });
+    expect(scale100).toMatchObject({ denominator: 100, label: '1:100', physicalMillimetersPerMeter: 10 });
+    expect(scale200).toMatchObject({ denominator: 200, label: '1:200', physicalMillimetersPerMeter: 5 });
+    expect(scale50.svgUnitsPerMeter / (1_400 / 420)).toBeCloseTo(20, 8);
+    expect(fit).toMatchObject({ mode: 'fit', denominator: null, label: 'NTS', physicalMillimetersPerMeter: null });
+    const fitSvg = buildPlanSvg(floorplan(), { drawingScaleMode: 'fit' });
+    expect(fitSvg).toContain('data-scale-denominator="NTS"');
+    expect(fitSvg).toContain('data-drawing-profile="a3-fit-reference"');
+  });
+
+  it('fails closed with a visible diagnostic for a malformed authoritative bow-tie footprint', () => {
+    const malformedProject: StoreProject = {
+      ...project,
+      shellPolygon: [{ x: 0, y: 0 }, { x: 10, y: 0 }, { x: 10, y: 8 }, { x: 0, y: 8 }],
+      footprint: {
+        schemaVersion: 4,
+        coordinateUnit: 'm',
+        base: {
+          id: 'invalid-svg-set',
+          regions: [{
+            id: 'invalid-svg-region',
+            outer: { id: 'invalid-svg-outer', points: [{ x: 0, y: 0 }, { x: 8, y: 8 }, { x: 0, y: 8 }, { x: 8, y: 0 }] },
+            holes: [],
+          }],
+        },
+        levelOverrides: [],
+      },
+    };
+    const svg = buildPlanSvg(floorplan({ project: malformedProject, zones: [], fixtures: [] }));
+    expect(svg).toContain('data-footprint-failure-mode="fail-closed"');
+    expect(svg).toContain('data-footprint-issue-codes="self-intersection"');
+    expect(svg).toContain('data-role="footprint-fail-closed-diagnostic"');
+    expect(svg).toContain('外形データが不正なため描画を停止しました');
+    expect(svg).not.toContain('data-role="footprint-floor"');
+    expect(svg).not.toContain('data-role="footprint-shell-outline"');
+    expect(svg).not.toContain('data-role="facade-design-plan"');
+  });
+
+  it('emits the normalized facade material and signage schedule with XML-safe metadata', () => {
+    const facadeProject: StoreProject = {
+      ...project,
+      facade: normalizeFacadeSpecification({
+        materialPreset: 'brushed-metal',
+        glassType: 'bronze',
+        signText: 'ATELIER & CO',
+        signIllumination: 'projected',
+        signLetterHeight: 0.3334,
+      }),
+    };
+    const svg = buildPlanSvg(floorplan({ project: facadeProject, zones: [], fixtures: [] }));
+
+    expect(svg).toContain('data-facade-material-preset="brushed-metal"');
+    expect(svg).toContain('data-facade-glass-type="bronze"');
+    expect(svg).toMatch(/data-facade-material-schedule-id="facade-material-schedule-[a-z0-9]+"/);
+    expect(svg).toContain('facade-pbr-v1:brushed-metal:glass:bronze');
+    expect(svg).toContain('data-facade-sign-text="ATELIER &amp; CO"');
+    expect(svg).toContain('data-facade-sign-illumination="projected"');
+    expect(svg).toContain('<metadata data-role="facade-material-signage-schedule">MATERIAL brushed-metal · GLASS bronze · SIGN ATELIER &amp; CO · projected · H333mm</metadata>');
+    expect(svg).toContain('<text data-role="facade-material-signage-schedule"');
+    expect(svg).not.toContain('ATELIER & CO');
+  });
+
+  it('exports multiple regions, courtyard and storefront gap from one authoritative v4 boundary set', () => {
+    const complexProject: StoreProject = {
+      ...project,
+      frontage: 18,
+      depth: 10,
+      shellPolygon: [{ x: 0, y: 0 }, { x: 10, y: 0 }, { x: 10, y: 8 }, { x: 0, y: 8 }],
+      footprint: {
+        schemaVersion: 4,
+        coordinateUnit: 'm',
+        base: {
+          id: 'set-base',
+          regions: [
+            {
+              id: 'region-main',
+              outer: { id: 'outer-main', points: [{ x: 0, y: 0 }, { x: 10, y: 0 }, { x: 10, y: 8 }, { x: 0, y: 8 }] },
+              holes: [{ id: 'ring-courtyard', points: [{ x: 3, y: 2 }, { x: 3, y: 5 }, { x: 6, y: 5 }, { x: 6, y: 2 }] }],
+            },
+            {
+              id: 'region-annex',
+              outer: { id: 'outer-annex', points: [{ x: 12, y: 1 }, { x: 17, y: 1 }, { x: 17, y: 4 }, { x: 12, y: 4 }] },
+              holes: [],
+            },
+          ],
+        },
+        levelOverrides: [],
+      },
+    };
+    const entrance = { ...zone, id: 'entrance', kind: 'entrance' as const, x: 1, y: 6, width: 3, depth: 2 };
+    const svg = buildPlanSvg(floorplan({ project: complexProject, zones: [entrance], fixtures: [] }));
+    const footprintPath = svg.match(/data-role="footprint-floor" d="([^"]+)"/)?.[1] ?? '';
+
+    expect(svg).toContain('fill-rule="evenodd" clip-rule="evenodd"');
+    expect(footprintPath.match(/\bM\b/g)).toHaveLength(3);
+    expect(svg).toContain('data-role="storefront-shell-outline"');
+    expect(svg).toContain('data-role="derived-storefront-opening"');
+    expect(svg).toContain('data-facade-footprint-set-id="set-base"');
+    expect(svg).toContain('data-facade-boundary-count="12"');
+    expect(svg).toContain('data-facade-courtyard-boundary-count="4"');
+    expect(svg.match(/data-role="facade-envelope-edge"/g)).toHaveLength(12);
+    expect(svg.match(/data-role="facade-envelope-edge"[^>]+data-footprint-ring-role="courtyard"/g)).toHaveLength(4);
+    expect(svg).toContain('data-role="footprint-void-annotations"');
+    expect(svg).toContain('data-role="footprint-void" data-void-mark="H01"');
+    expect(svg).toContain('VOID H01　中庭・吹抜');
+    expect(svg).toContain('3.00×3.00m · 9.0㎡');
+    expect(svg).toContain('正味 86.0㎡');
+    expect(svg).toContain('data-role="facade-entrance-canopy-footprint"');
+    expect(svg).toContain('data-facade-canopy-kind="entrance"');
+    expect(svg).toContain('data-projection-mm="900"');
+    expect(svg).not.toContain('data-role="facade-awning-footprint"');
+  });
+
+  it('fails closed for a fatal low-rise stair without geometry or a construction schedule row', () => {
+    const lower = floorplan().levels[0];
+    const upper: Level = { id: 'one-upper', name: 'Upper', elevation: 0.5, height: 3, locked: false };
+    const connection: VerticalConnection = {
+      id: 'one-flight-svg', name: 'One flight', kind: 'stair', fromLevelId: lower.id, toLevelId: upper.id,
+      from: { x: 3, y: 4 }, to: { x: 3, y: 4 }, width: 2, depth: 2,
+      stairSpecification: {
+        clearWidth: 1.2, treadDepth: 0.28, riserHeight: 0.168,
+        riserCount: 3, landingDepth: 1.2, guardHeight: 1.1,
+      },
+      direction: 'both', accessible: false, locked: false,
+    };
+    const svg = buildPlanSvg(floorplan({
+      levels: [lower, upper], verticalConnections: [connection], zones: [], fixtures: [],
+    }));
+
+    expect(svg).toContain('data-vertical-diagnostic-count="1"');
+    expect(svg).toContain('data-role="vertical-circulation-diagnostic"');
+    expect(svg).toContain('data-vertical-connection-id="one-flight-svg" data-vertical-kind="stair"');
+    expect(svg).toContain('階段 計画無効');
+    expect(svg).not.toContain('data-role="stair-envelope"');
+    expect(svg).not.toContain('data-role="stair-flight"');
+    expect(svg).not.toContain('data-layout="straight"');
+    expect(svg).not.toContain('data-vertical-schedule-row="ST01"');
+  });
+
+  it('exports an express-EV intermediate floor as a shaft opening without a fictitious stop', () => {
+    const levels: Level[] = [
+      { id: 'express-low', name: '1F', elevation: 0, height: 3, locked: false },
+      { id: 'express-pass', name: '2F通過', elevation: 3, height: 3, locked: false },
+      { id: 'express-high', name: '3F', elevation: 6, height: 3, locked: false },
+    ];
+    const express: VerticalConnection = {
+      id: 'express-svg', name: '直通EV', kind: 'elevator',
+      fromLevelId: 'express-low', toLevelId: 'express-high',
+      from: { x: 6, y: 4 }, to: { x: 6, y: 4 }, width: 2.2, depth: 2.4,
+      servedLevelIds: ['express-low', 'express-high'],
+      elevatorSpecification: {
+        shaftWidth: 2.2, shaftDepth: 2.4, carClearWidth: 1.4, carClearDepth: 1.4,
+        doorClearWidth: 0.9, frontClearDepth: 1.5,
+      },
+      direction: 'both', accessible: true, locked: false,
+    };
+    const svg = buildPlanSvg(floorplan({
+      levels, verticalConnections: [express], zones: [], fixtures: [],
+    }), { levelId: 'express-pass' });
+
+    expect(svg).toContain('data-elevator-stop-kind="pass-through"');
+    expect(svg).toContain('data-traversed-level-id="express-pass"');
+    expect(svg).toContain('data-role="elevator-pass-through-shaft"');
+    expect(svg.match(/data-role="elevator-pass-through-opening"/g)).toHaveLength(2);
+    expect(svg).toContain('SHAFT · 通過階');
+    expect(svg).not.toContain('data-role="elevator-car"');
+    expect(svg).not.toContain('data-role="elevator-door-clear-opening"');
+    expect(svg).not.toContain('data-role="elevator-front-clearance"');
+  });
+
+  it('shows the lower-floor reference, level setback deltas, and up/down vertical-connection symbols', () => {
+    const secondLevel: Level = { id: 'level_second', name: '2階', elevation: 4.1, height: 3.4, locked: false };
+    const multiLevelProject: StoreProject = {
+      ...project,
+      frontage: 12,
+      depth: 9,
+      footprint: {
+        schemaVersion: 4,
+        coordinateUnit: 'm',
+        base: {
+          id: 'base-set',
+          regions: [{
+            id: 'base-region',
+            outer: { id: 'base-outer', points: [{ x: 0, y: 0 }, { x: 10, y: 0 }, { x: 10, y: 9 }, { x: 0, y: 9 }] },
+            holes: [],
+          }, {
+            id: 'base-annex',
+            outer: { id: 'base-annex-outer', points: [{ x: 10.5, y: 1 }, { x: 12, y: 1 }, { x: 12, y: 4 }, { x: 10.5, y: 4 }] },
+            holes: [],
+          }],
+        },
+        levelOverrides: [{
+          id: 'upper-override',
+          levelId: secondLevel.id,
+          footprint: {
+            id: 'upper-set',
+            regions: [{
+              id: 'upper-region',
+              sourceRegionId: 'base-region',
+              outer: { id: 'upper-outer', points: [{ x: 1, y: 1 }, { x: 9, y: 1 }, { x: 9, y: 7 }, { x: 1, y: 7 }] },
+              holes: [],
+            }],
+          },
+        }],
+      },
+    };
+    const verticalConnections: VerticalConnection[] = [
+      {
+        id: 'stair-main', name: '主階段', kind: 'stair', fromLevelId: LEVEL_ID, toLevelId: secondLevel.id,
+        from: { x: 4, y: 4 }, to: { x: 4, y: 4 }, width: 2.3, depth: 4.2,
+        stairSpecification: {
+          clearWidth: 1.1, treadDepth: 0.26, riserHeight: 0.171,
+          riserCount: 24, landingDepth: 1.2, guardHeight: 1.1,
+        },
+        direction: 'both', accessible: false, locked: false,
+      },
+      {
+        id: 'elevator-main', name: 'バリアフリーEV', kind: 'elevator', fromLevelId: LEVEL_ID, toLevelId: secondLevel.id,
+        from: { x: 6, y: 4 }, to: { x: 6, y: 4 }, width: 2.05, depth: 2.05,
+        elevatorSpecification: {
+          shaftWidth: 2.05, shaftDepth: 2.05, carClearWidth: 1.4, carClearDepth: 1.35,
+          doorClearWidth: 0.9, frontClearDepth: 1.5,
+        },
+        direction: 'both', accessible: true, locked: false,
+      },
+    ];
+    const levels = [...floorplan().levels, secondLevel];
+    const groundSvg = buildPlanSvg(floorplan({ project: multiLevelProject, levels, verticalConnections, zones: [], fixtures: [] }));
+    const upperSvg = buildPlanSvg(floorplan({ project: multiLevelProject, levels, verticalConnections, zones: [], fixtures: [] }), { levelId: secondLevel.id });
+    const reorderedGroundSvg = buildPlanSvg(floorplan({
+      project: multiLevelProject,
+      levels: [secondLevel, ...floorplan().levels],
+      verticalConnections,
+      zones: [],
+      fixtures: [],
+    }), { levelId: LEVEL_ID });
+    const stableGroundIdentity = groundSvg.match(/data-drawing-identity="([^"]+)"/)?.[1];
+    const reorderedGroundIdentity = reorderedGroundSvg.match(/data-drawing-identity="([^"]+)"/)?.[1];
+
+    expect(stableGroundIdentity).toBe(`floorplan:${multiLevelProject.id}:level:${LEVEL_ID}:profile:a3-jis-plan`);
+    expect(reorderedGroundIdentity).toBe(stableGroundIdentity);
+    expect(groundSvg).toContain('data-drawing-number="FP-01"');
+    expect(reorderedGroundSvg).toContain('data-drawing-number="FP-02"');
+
+    expect(groundSvg).not.toContain('data-role="footprint-base-reference"');
+    expect(groundSvg).toContain('data-vertical-kind="stair" data-travel="up"');
+    expect(groundSvg).toContain('data-vertical-kind="elevator" data-travel="up"');
+    expect(groundSvg).toContain('data-role="vertical-outer-dimension"');
+    expect(groundSvg).toContain('data-role="stair-guard"');
+    expect([...groundSvg.matchAll(/data-role="stair-tread"/g)]).toHaveLength(22);
+    expect([...groundSvg.matchAll(/data-role="stair-flight"/g)]).toHaveLength(2);
+    expect(groundSvg).toContain('data-layout="u-return"');
+    expect(groundSvg).toContain('data-flight-lane="0" data-flight-direction="forward" data-tread-count="11" data-tread-mm="260"');
+    expect(groundSvg).toContain('data-flight-lane="1" data-flight-direction="return" data-tread-count="11" data-tread-mm="260"');
+    expect(groundSvg).toContain('data-role="stair-intermediate-landing"');
+    expect(groundSvg).toContain('data-role="stair-direction-arrow" data-travel="up" data-fold="u-return"');
+    expect(groundSvg).toContain('data-role="vertical-annotation-background"');
+    expect(groundSvg).toContain('data-role="vertical-annotation-leader"');
+    expect(groundSvg).toContain('data-role="elevator-door-clear-opening"');
+    expect(groundSvg).toContain('data-role="elevator-front-clearance"');
+    expect(groundSvg).toContain('id="facade-design-plan"');
+    expect(groundSvg).toContain('data-role="facade-primary-edge"');
+    expect(groundSvg).toContain('data-role="facade-awning-footprint"');
+    expect(groundSvg).toContain('data-facade-storey-role="base"');
+    expect(groundSvg).not.toContain('id="vertical-connection-specifications"');
+    expect(groundSvg).toContain('id="vertical-connection-schedule"');
+    expect(groundSvg).toContain('data-vertical-schedule-row="ST01" data-specification-status="registered"');
+    expect(groundSvg).toContain('外形 2300×4200');
+    expect(groundSvg).toContain('有効W1100 T260/R171 24段');
+    expect(groundSvg).toContain('踊場D1200 ガードH1100');
+    expect(groundSvg).toContain('data-vertical-schedule-row="EV02" data-specification-status="registered"');
+    expect(groundSvg).toContain('外形 2050×2050');
+    expect(groundSvg).toContain('シャフト2050×2050 かご1400×1350');
+    expect(groundSvg).toContain('出入口W900 前面D1500');
+    const wrappedScheduleRows = [...groundSvg.matchAll(/<text data-vertical-schedule-row="([^"]+)"([^>]*)>([\s\S]*?)<\/text>/g)]
+      .map((match) => {
+        const attributes = match[2];
+        const body = match[3];
+        const attribute = (name: string) => attributes.match(new RegExp(`${name}="([^"]+)"`))?.[1] ?? '';
+        const lines = [...body.matchAll(/<tspan data-role="vertical-schedule-line"[^>]*data-line-text="([^"]*)"[^>]*data-estimated-width="([^"]+)"[^>]*x="([^"]+)"[^>]*y="([^"]+)"/g)]
+          .map((line) => ({
+            text: decodeSvgEntities(line[1]),
+            exportedWidth: Number(line[2]),
+            x: Number(line[3]),
+            y: Number(line[4]),
+          }));
+        return {
+          mark: match[1],
+          source: attribute('data-source-text'),
+          lineCount: Number(attribute('data-line-count')),
+          wrapWidth: Number(attribute('data-wrap-width')),
+          safeRight: Number(attribute('data-safe-right')),
+          rowY: Number(attribute('y')),
+          rowBottom: Number(attribute('data-row-bottom')),
+          displayed: body.replace(/<[^>]+>/g, ''),
+          lines,
+        };
+      });
+    expect(wrappedScheduleRows.map((row) => row.mark)).toEqual(['ST01', 'EV02']);
+    wrappedScheduleRows.forEach((row) => {
+      expect(row.lineCount).toBeGreaterThan(1);
+      expect(row.lines).toHaveLength(row.lineCount);
+      expect(normalizeScheduleText(row.displayed)).toBe(normalizeScheduleText(row.source));
+      row.lines.forEach((line, lineIndex) => {
+        const measuredWidth = auditScheduleTextWidth(line.text);
+        expect(line.exportedWidth).toBeCloseTo(measuredWidth, 2);
+        expect(measuredWidth).toBeLessThanOrEqual(row.wrapWidth);
+        expect(line.x + measuredWidth).toBeLessThanOrEqual(row.safeRight);
+        if (lineIndex > 0) expect(line.y - row.lines[lineIndex - 1].y).toBe(15);
+      });
+    });
+    expect(wrappedScheduleRows[1].rowY - wrappedScheduleRows[0].rowBottom).toBeGreaterThanOrEqual(10);
+    const ceilingScheduleHeaderY = Number(groundSvg.match(/<g id="ceiling-schedule">\s*<text[^>]+ y="([^"]+)"/)?.[1]);
+    expect(wrappedScheduleRows.at(-1)?.rowBottom ?? Number.POSITIVE_INFINITY).toBeLessThan(ceilingScheduleHeaderY);
+    expect(upperSvg).toContain('data-role="footprint-base-reference"');
+    expect(upperSvg).toContain('data-role="footprint-setback-delta"');
+    expect(upperSvg).toContain('data-role="footprint-setback-dimensions"');
+    expect(upperSvg).toContain('data-setback-side="left"');
+    expect(upperSvg).toContain('data-setback-side="right"');
+    expect(upperSvg).toContain('1階外形');
+    expect(upperSvg).toContain('data-setback-region="base-region"');
+    expect(upperSvg).toContain('data-dimension-value-mm="1000"');
+    expect(upperSvg).toContain('>1000</text>');
+    expect(upperSvg).toContain('data-role="footprint-retired-regions"');
+    expect(upperSvg).toContain('id="plan-retired-footprint-hatch"');
+    expect(upperSvg).toContain('下階屋根');
+    expect(upperSvg).toContain('data-source-region-id="base-annex"');
+    expect(upperSvg).toContain('上階なし');
+    expect(upperSvg).toContain('対応 1棟 / 上階なし 1棟 / 上階新設 0棟');
+    expect(upperSvg).toContain('data-vertical-kind="stair" data-travel="down"');
+    expect(upperSvg).toContain('data-vertical-kind="elevator" data-travel="down"');
+    expect(upperSvg).toContain('data-facade-storey-role="top"');
+    expect(upperSvg).toContain('data-facade-sign-enabled="false"');
+    expect(upperSvg).toContain('MATERIAL warm-stone · GLASS clear-low-e · SIGN NONE');
+    expect(upperSvg).not.toContain('data-role="facade-awning-footprint"');
+    expect(upperSvg).not.toContain('data-role="facade-entrance-canopy-footprint"');
+  });
+
+  it('prints intermediate-floor and reverse-direction symbols from the same rotated vertical plan geometry', () => {
+    const levels: Level[] = [
+      { id: 'level-ground', name: '1F', elevation: 0, height: 3.6, locked: false },
+      { id: 'level-middle', name: '2F', elevation: 3.6, height: 3.4, locked: false },
+      { id: 'level-top', name: '3F', elevation: 7, height: 3.2, locked: false },
+    ];
+    const stair: VerticalConnection = {
+      id: 'stair-mid', name: 'Three-floor stair', kind: 'stair',
+      fromLevelId: 'level-ground', toLevelId: 'level-top',
+      from: { x: 3, y: 4 }, to: { x: 6, y: 4 }, width: 2.5, depth: 4,
+      stairSpecification: { clearWidth: 1.2, treadDepth: 0.28, riserHeight: 0.18, riserCount: 40, landingDepth: 1.2, guardHeight: 1.1 },
+      direction: 'both', accessible: false, locked: false,
+    };
+    const elevator: VerticalConnection = {
+      id: 'ev-mid', name: 'Three-floor EV', kind: 'elevator',
+      fromLevelId: 'level-ground', toLevelId: 'level-top',
+      from: { x: 7, y: 4 }, to: { x: 7.02, y: 4 }, width: 2.2, depth: 2.4,
+      elevatorSpecification: { shaftWidth: 2.2, shaftDepth: 2.4, carClearWidth: 1.4, carClearDepth: 1.3, doorClearWidth: 1, frontClearDepth: 1.5 },
+      direction: 'both', accessible: true, locked: false,
+    };
+    const document = floorplan({ levels, verticalConnections: [stair, elevator], zones: [], fixtures: [] });
+    const stairGeometry = resolveVerticalPlanGeometryMm(stair, deriveVerticalConnectionDesign(stair, levels), 'level-middle', levels);
+    const elevatorGeometry = resolveVerticalPlanGeometryMm(elevator, deriveVerticalConnectionDesign(elevator, levels), 'level-middle', levels);
+    const middleSvg = buildPlanSvg(document, { levelId: 'level-middle' });
+
+    expect(stairGeometry?.kind).toBe('stair');
+    expect(elevatorGeometry?.kind).toBe('elevator');
+    expect(middleSvg).toContain('data-vertical-kind="stair" data-travel="both"');
+    expect(middleSvg).toContain('data-served-level-id="level-middle"');
+    expect(middleSvg).toContain('data-layout="u-return" data-rotation-mdeg="-90000"');
+    expect(middleSvg).toContain(`data-geometry-id="${stairGeometry?.envelope.id}"`);
+    expect(middleSvg).toContain('data-role="stair-direction-arrowhead" data-travel="up"');
+    expect(middleSvg).toContain('data-role="stair-direction-arrowhead" data-travel="down"');
+    expect(middleSvg).toContain('ST01 UP/DN · 1F / 3F');
+    expect(middleSvg).toContain(`data-geometry-id="${elevatorGeometry?.kind === 'elevator' && elevatorGeometry.stopKind === 'served' ? elevatorGeometry.lobby.id : ''}"`);
+    expect(middleSvg).toContain('data-role="elevator-front-clearance"');
+    expect(middleSvg).toContain('EV02 UP/DN · 1F / 3F');
+    if (stairGeometry?.kind !== 'stair') throw new Error('expected stair projection');
+    const svgPolygon = (geometryId: string) => {
+      const encodedId = geometryId.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const points = middleSvg.match(new RegExp(`data-geometry-id="${encodedId}"[^>]*points="([^"]+)"`))?.[1];
+      if (!points) throw new Error(`missing SVG polygon ${geometryId}`);
+      return points.split(' ').map((token) => {
+        const [x, y] = token.split(',').map(Number);
+        return { x, y };
+      });
+    };
+    const landingPolygon = svgPolygon(stairGeometry.intermediateLanding!.id);
+    stairGeometry.flights.forEach((flight) => {
+      const flightPolygon = svgPolygon(flight.id);
+      expect(polygonIntersectionArea(landingPolygon, flightPolygon), `${flight.id}:svg-overlap`).toBeCloseTo(0, 8);
+      expect(polygonDistance(landingPolygon, flightPolygon), `${flight.id}:svg-contact`).toBeCloseTo(0, 6);
+    });
+
+    const reverse: VerticalConnection = { ...stair, id: 'stair-reverse', fromLevelId: 'level-top', toLevelId: 'level-ground', direction: 'from-to' };
+    const reverseSvg = buildPlanSvg(floorplan({ levels, verticalConnections: [reverse], zones: [], fixtures: [] }), { levelId: 'level-middle' });
+    expect(reverseSvg).toContain('data-vertical-kind="stair" data-travel="down"');
+    expect(reverseSvg).toContain('ST01 DN · 1F');
+    expect(reverseSvg).toContain('data-role="stair-direction-arrowhead" data-travel="down"');
+    expect(reverseSvg).not.toContain('data-role="stair-direction-arrowhead" data-travel="up"');
+  });
+
+  it('checks and draws a clear 1500 mm wheelchair turning circle with restroom fixtures', () => {
+    const accessibleZone: Zone = {
+      ...zone,
+      id: 'accessible-restroom',
+      name: 'バリアフリートイレ',
+      kind: 'restroom',
+      x: 1,
+      y: 1,
+      width: 3,
+      depth: 2.4,
+      color: '#bfd6d1',
+    };
+    const toilet: Fixture = {
+      ...fixture,
+      id: 'accessible-toilet',
+      name: 'バリアフリー便器・手摺付',
+      kind: 'toilet',
+      x: 3.15,
+      y: 1.15,
+      width: 0.65,
+      depth: 1.05,
+      rotation: 0,
+      color: '#dce5e3',
+    };
+    const basin: Fixture = {
+      ...fixture,
+      id: 'accessible-basin',
+      name: '車椅子対応手洗器',
+      kind: 'washbasin',
+      x: 1.15,
+      y: 1.15,
+      width: 0.55,
+      depth: 0.45,
+      rotation: 0,
+      color: '#dce5e3',
+    };
+    const svg = buildPlanSvg(floorplan({ zones: [accessibleZone], fixtures: [toilet, basin] }));
+
+    expect(svg).toContain('data-role="accessible-turning-clearance"');
+    expect(svg).toContain('data-clearance-diameter="1.5"');
+    expect(svg).toContain('data-clearance-status="clear"');
+    expect(svg).toContain('φ1500 回転空間');
+    expect(svg).toContain('data-role="accessible-transfer-space"');
+    expect(svg).toContain('移乗 800×1200');
+    expect(svg).toContain('data-role="washbasin-knee-clearance"');
+    expect(svg).toContain('data-clearance-depth="0.450"');
+    expect(svg).toContain('data-clearance-status="height-unverified"');
+    expect(svg).toContain('下部 D450 / H要確認');
+    expect(svg).toContain('floorplan · schema v4');
+  });
+
+  it('moves a checkout label outside a fixture-packed zone and connects an opaque callout leader', () => {
+    const checkoutZone: Zone = {
+      ...zone,
+      id: 'checkout_zone',
+      name: 'レジ',
+      kind: 'checkout',
+      x: 7.2,
+      y: 6.25,
+      width: 2,
+      depth: 1.4,
+      color: '#8fa9d8',
+    };
+    const register: Fixture = {
+      ...fixture,
+      id: 'register',
+      name: 'POSカウンター',
+      kind: 'register',
+      x: 7.35,
+      y: 6.4,
+      width: 1.7,
+      depth: 1.05,
+      rotation: 0,
+      phase: 'new',
+    };
+    const svg = buildPlanSvg(floorplan({ zones: [checkoutZone], fixtures: [register] }));
+    const label = svg.match(/data-zone-label="1" data-label-mode="([^"]+)" data-label-x="([^"]+)" data-label-y="([^"]+)" data-label-width="([^"]+)" data-label-depth="([^"]+)"/);
+    expect(label?.[1]).toBe('callout');
+    const labelRect = { x: Number(label?.[2]), y: Number(label?.[3]), width: Number(label?.[4]), depth: Number(label?.[5]) };
+    const overlapWidth = Math.max(0, Math.min(labelRect.x + labelRect.width, register.x + register.width) - Math.max(labelRect.x, register.x));
+    const overlapDepth = Math.max(0, Math.min(labelRect.y + labelRect.depth, register.y + register.depth) - Math.max(labelRect.y, register.y));
+    expect(overlapWidth * overlapDepth).toBe(0);
+    expect(svg).toContain('data-role="zone-label-knockout"');
+    expect(svg).toContain('data-role="zone-leader" data-zone-leader="1"');
+    expect(svg).toContain('data-role="zone-leader-knockout"');
+  });
+
+  it('rejects injected color attributes from imported documents', () => {
+    const svg = buildPlanSvg(floorplan({ fixtures: [] }));
+    expect(svg).not.toContain('onload=');
+    expect(svg).toContain('fill="#8a918c"');
+  });
+
+  it('reserves separate frontage and street lanes in a portrait sheet composition', () => {
+    const svg = buildPlanSvg(floorplan({ project: { ...project, frontage: 9, depth: 14 } }));
+    const frontageY = Number(svg.match(/data-role="frontage-dimension"[^>]+y="([^"]+)"/)?.[1]);
+    const streetY = Number(svg.match(/data-role="street-label"[^>]+y="([^"]+)"/)?.[1]);
+    expect(svg).toContain('data-layout="portrait-with-schedule"');
+    expect(svg).toContain('id="zone-schedule"');
+    expect(streetY - frontageY).toBeGreaterThanOrEqual(20);
+  });
+
+  it('keeps bottom-facade rows clear of the overall dimension, street note and title block at a standard scale', () => {
+    const svg = buildPlanSvg(floorplan());
+    const baseline = (role: string) => Number(svg.match(new RegExp(`data-role="${role}"[^>]+y="([^"]+)"`))?.[1]);
+    const frontageY = baseline('frontage-dimension');
+    const facadeY = baseline('facade-design-label');
+    const materialY = baseline('facade-material-signage-schedule');
+    const streetY = baseline('street-label');
+    const titleTop = Number(svg.match(/data-role="title-block"[^>]+y="([^"]+)"/)?.[1]);
+    const dimensionLineY = Number(svg.match(/data-role="frontage-dimension-line"[^>]+y1="([^"]+)"/)?.[1]);
+    const bayAxisOutsideY = [...svg.matchAll(/data-role="facade-bay-axis"[^>]+y1="([^"]+)"[^>]+y2="([^"]+)"/g)]
+      .map((match) => Math.max(Number(match[1]), Number(match[2])));
+
+    expect(svg).toContain('data-role="facade-design-label" data-annotation-rail="bottom-exterior"');
+    expect(facadeY - frontageY).toBeGreaterThanOrEqual(EXTERIOR_TEST_ROW_GAP_PX);
+    expect(materialY - facadeY).toBeGreaterThanOrEqual(EXTERIOR_TEST_ROW_GAP_PX);
+    expect(streetY - materialY).toBeGreaterThanOrEqual(EXTERIOR_TEST_ROW_GAP_PX);
+    expect(streetY + 7).toBeLessThan(titleTop);
+    expect(bayAxisOutsideY.length).toBeGreaterThan(0);
+    bayAxisOutsideY.forEach((axisY) => expect(dimensionLineY - axisY).toBeGreaterThanOrEqual(8 - 1e-6));
+  });
+
+  it('prints ceilings, real wall phases, and hosted door/window/passage symbols', () => {
+    const walls: Wall[] = [
+      { id: 'wall_new', name: '新設壁', levelId: LEVEL_ID, start: { x: 1, y: 1 }, end: { x: 9, y: 1 }, thickness: 0.18, height: 3, baseOffset: 0, phase: 'new', locked: false },
+      { id: 'wall_existing', name: '既存壁', levelId: LEVEL_ID, start: { x: 1, y: 3 }, end: { x: 9, y: 3 }, thickness: 0.12, height: 3, baseOffset: 0, phase: 'existing', locked: false },
+      { id: 'wall_demolish', name: '撤去壁', levelId: LEVEL_ID, start: { x: 1, y: 5 }, end: { x: 9, y: 6 }, thickness: 0.1, height: 3, baseOffset: 0, phase: 'demolish', locked: false },
+    ];
+    const opening = (id: string, kind: Opening['kind'], offset: number, operation: Opening['operation']): Opening => ({
+      id,
+      name: id,
+      kind,
+      hostWallId: 'wall_new',
+      offset,
+      width: kind === 'window' ? 1.4 : 0.9,
+      height: kind === 'window' ? 1.2 : 2.1,
+      sillHeight: kind === 'window' ? 0.9 : 0,
+      handing: 'left',
+      operation,
+      locked: false,
+    });
+    const ceilings: Ceiling[] = [{
+      id: 'ceiling_poly', name: '折上天井', levelId: LEVEL_ID, x: 2, y: 2, width: 4, depth: 3,
+      polygon: [{ x: 0, y: 0 }, { x: 4, y: 0 }, { x: 3.2, y: 3 }, { x: 0, y: 2.6 }],
+      elevation: 3.1, thickness: 0.06, locked: false,
+    }];
+    const svg = buildPlanSvg(floorplan({
+      walls,
+      openings: [opening('door', 'door', 2, 'swing-in'), opening('window', 'window', 4, 'fixed'), opening('passage', 'passage', 6, 'none')],
+      ceilings,
+    }));
+
+    expect(svg).toContain('id="ceilings"');
+    expect(svg).toContain('data-ceiling-id="ceiling_poly"');
+    expect(svg).toMatch(/data-wall-id="wall_new"[^>]+data-phase="new"/);
+    expect(svg).toMatch(/data-wall-id="wall_existing"[^>]+data-phase="existing"/);
+    expect(svg).toMatch(/data-wall-id="wall_new"[^>]+fill="#dfe6e1"[^>]+stroke-width="1.65"/);
+    expect(svg).toMatch(/data-wall-id="wall_demolish"[^>]+fill="#f5ddda"[^>]+stroke-dasharray="14 8"/);
+    expect(svg.match(/data-role="wall-centerline"/g)?.length).toBeGreaterThan(walls.length);
+    expect(svg).toContain('data-opening-kind="door"');
+    expect(svg).toContain('<title>D01 · door・扉 · 0.90m</title>');
+    expect(svg).not.toContain('data-role="opening-knockout"');
+    expect(svg).toContain('data-role="opening-gap"');
+    expect(svg).toContain('data-role="door-swing"');
+    expect(svg).toContain('data-opening-kind="window"');
+    expect(svg).toContain('data-opening-kind="passage"');
+    expect(svg).toContain('data-role="passage-label"');
+    const passageGroup = svg.match(/<g data-opening-id="passage"[\s\S]*?<\/g>/)?.[0] ?? '';
+    const passageGap = passageGroup.match(/data-role="opening-gap" x1="([^"]+)" y1="([^"]+)" x2="([^"]+)" y2="([^"]+)"/);
+    const passageLabel = passageGroup.match(/data-role="passage-label"[^>]+data-tag-clearance="([^"]+)"[^>]+x="([^"]+)" y="([^"]+)"/);
+    const passageCenter = {
+      x: (Number(passageGap?.[1]) + Number(passageGap?.[3])) / 2,
+      y: (Number(passageGap?.[2]) + Number(passageGap?.[4])) / 2,
+    };
+    expect(Number(passageLabel?.[1])).toBeGreaterThanOrEqual(8);
+    expect(Math.hypot(Number(passageLabel?.[2]) - passageCenter.x, Number(passageLabel?.[3]) - passageCenter.y)).toBeGreaterThanOrEqual(16);
+    const passageBoxMatch = passageGroup.match(/data-role="passage-label"[^>]+data-label-x="([^"]+)" data-label-y="([^"]+)" data-label-width="([^"]+)" data-label-height="([^"]+)"/);
+    const passageBox = {
+      x: Number(passageBoxMatch?.[1]),
+      y: Number(passageBoxMatch?.[2]),
+      width: Number(passageBoxMatch?.[3]),
+      depth: Number(passageBoxMatch?.[4]),
+    };
+    const openingTagBoxes = [...svg.matchAll(/data-role="opening-tag" data-opening-tag="([^"]+)"[^>]+data-tag-screen-x="([^"]+)" data-tag-screen-y="([^"]+)" data-tag-screen-width="([^"]+)" data-tag-screen-height="([^"]+)"/g)]
+      .map((match) => ({ mark: match[1], x: Number(match[2]), y: Number(match[3]), width: Number(match[4]), depth: Number(match[5]) }));
+    expect(openingTagBoxes).toHaveLength(3);
+    const tagClearances = openingTagBoxes.map((tagBox) => rectDistance(passageBox, tagBox));
+    tagClearances.forEach((clearance) => expect(clearance).toBeGreaterThanOrEqual(7.99));
+    expect(Number(passageLabel?.[1])).toBeCloseTo(Math.min(...tagClearances), 1);
+    expect(svg).toContain('data-ceiling-annotation="ceiling_poly"');
+    expect(svg).toContain('data-role="ceiling-reference-overlay"');
+    const ceilingHatch = svg.match(/id="plan-ceiling-hatch"[\s\S]*?stroke-opacity="([^"]+)" stroke-width="([^"]+)"/);
+    expect(Number(ceilingHatch?.[1])).toBeGreaterThanOrEqual(0.35);
+    expect(Number(ceilingHatch?.[2])).toBeGreaterThanOrEqual(1.3);
+    expect(svg).toContain('data-opening-tag="D01"');
+    expect(svg).toContain('D01 W900 @2000');
+    expect(svg).toContain('data-opening-tag="W01"');
+    expect(svg).toContain('W01 W1400 @4000');
+    expect(svg).toContain('data-opening-tag="P01"');
+    expect(svg).toContain('id="opening-schedule"');
+    expect(svg).toContain('data-opening-schedule-row="D01"');
+    expect(svg).toContain('data-opening-schedule-row="W01"');
+    expect(svg).toContain('data-opening-schedule-row="P01"');
+    expect(svg).toContain('id="ceiling-schedule"');
+    expect(svg).toContain('data-ceiling-schedule-row="C01"');
+    expect(svg).not.toContain('NaN');
+  });
+
+  it('uses the shared construction geometry for single, double, sliding, and window symbols', () => {
+    const wall: Wall = {
+      id: 'opening_wall',
+      name: '建具確認壁',
+      levelId: LEVEL_ID,
+      start: { x: 1, y: 2.5 },
+      end: { x: 9, y: 2.5 },
+      thickness: 0.18,
+      height: 3,
+      baseOffset: 0,
+      phase: 'new',
+      locked: false,
+    };
+    const opening = (
+      id: string,
+      offset: number,
+      width: number,
+      overrides: Partial<Opening>,
+    ): Opening => ({
+      id,
+      name: id,
+      kind: 'door',
+      hostWallId: wall.id,
+      offset,
+      width,
+      height: 2.1,
+      sillHeight: 0,
+      handing: 'left',
+      operation: 'swing-in',
+      locked: false,
+      ...overrides,
+    });
+    const openings: Opening[] = [
+      opening('single-door', 1, 0.8, { handing: 'left', opensToward: 'positive-normal', leafCount: 1 }),
+      opening('double-door', 2.5, 1.6, { handing: 'right', opensToward: 'negative-normal', leafCount: 2 }),
+      opening('sliding-door', 4.5, 1.6, { operation: 'sliding', handing: 'right', leafCount: 2 }),
+      opening('window-fixed', 6.5, 1.2, { kind: 'window', operation: 'fixed', height: 1.2, sillHeight: 0.9 }),
+    ];
+    const svg = buildPlanSvg(floorplan({ walls: [wall], openings, fixtures: [] }));
+    const openingGroup = (id: string) => svg.match(new RegExp(`<g data-opening-id="${id}"[\\s\\S]*?<\\/g>`))?.[0] ?? '';
+    const singleGroup = openingGroup('single-door');
+    const doubleGroup = openingGroup('double-door');
+    const slidingGroup = openingGroup('sliding-door');
+    const windowGroup = openingGroup('window-fixed');
+
+    expect(singleGroup).toContain('data-opening-variant="single"');
+    expect(singleGroup.match(/data-role="door-leaf"/g)).toHaveLength(1);
+    expect(singleGroup.match(/data-role="door-swing"/g)).toHaveLength(1);
+
+    expect(doubleGroup).toContain('data-opening-variant="double"');
+    expect(doubleGroup).toContain('data-handing="right"');
+    expect(doubleGroup).toContain('data-opens-toward="negative-normal"');
+    expect(doubleGroup).toContain('data-leaf-count="2"');
+    expect(doubleGroup.match(/data-role="door-leaf"/g)).toHaveLength(2);
+    expect(doubleGroup.match(/data-role="door-swing"/g)).toHaveLength(2);
+    expect(doubleGroup.match(/data-role="door-hinge"/g)).toHaveLength(2);
+    const doubleGapY = Number(doubleGroup.match(/data-role="opening-gap"[^>]+y1="(-?[\d.]+)"/)?.[1]);
+    const doubleArcEndYs = [...doubleGroup.matchAll(/data-role="door-swing"[^>]+d="M -?[\d.]+ -?[\d.]+ A -?[\d.]+ -?[\d.]+ 0 0 [01] -?[\d.]+ (-?[\d.]+)"/g)]
+      .map((match) => Number(match[1]));
+    expect(doubleArcEndYs).toHaveLength(2);
+    doubleArcEndYs.forEach((endY) => expect(endY).toBeLessThan(doubleGapY));
+
+    expect(slidingGroup).toContain('data-opening-variant="sliding"');
+    expect(slidingGroup).toContain('data-leaf-count="2"');
+    expect(slidingGroup.match(/data-role="sliding-track"/g)).toHaveLength(2);
+    expect(slidingGroup.match(/data-role="sliding-panel"/g)).toHaveLength(2);
+    expect(slidingGroup.match(/data-role="sliding-motion"/g)).toHaveLength(6);
+
+    expect(windowGroup).toContain('data-opening-variant="window"');
+    expect(windowGroup.match(/data-role="window-glazing"/g)).toHaveLength(3);
+    expect(svg).toContain('両開き N- R');
+    expect(svg).toContain('引違い');
+    expect(svg).not.toContain('NaN');
+  });
+
+  it('cuts derived entrance and receiving gaps and prints their shared sliding geometry and schedule marks', () => {
+    const entrance: Zone = {
+      ...zone,
+      id: 'svg-front-entrance',
+      name: '正面入口',
+      kind: 'entrance',
+      x: 2,
+      y: project.depth - 1.2,
+      width: 2,
+      depth: 1.2,
+    };
+    const receiving: Zone = {
+      ...zone,
+      id: 'svg-receiving',
+      name: '搬入口',
+      kind: 'receiving',
+      x: 6,
+      y: 0,
+      width: 2,
+      depth: 1.2,
+    };
+    const document = floorplan({ zones: [entrance, receiving], fixtures: [], walls: [], openings: [], ceilings: [] });
+    const svg = buildPlanSvg(document);
+
+    expect(svg).toContain('data-role="storefront-shell-outline"');
+    expect(svg.match(/data-role="storefront-shell-solid"/g)).toHaveLength(4);
+    expect(svg).toContain('data-role="storefront-opening-gap" data-exterior-opening-mark="E01"');
+    expect(svg).toContain('data-role="service-opening-gap" data-exterior-opening-mark="R01"');
+    expect(svg).not.toMatch(/<polygon points="[^"]+" fill="none" stroke="#2d3936" stroke-width="3"/);
+    expect(svg).toContain('data-role="derived-storefront-opening"');
+    expect(svg).toContain('data-role="derived-service-opening"');
+    expect(svg).toContain('data-role="facade-entrance-canopy-footprint"');
+    expect(svg).not.toContain('data-role="facade-awning-footprint"');
+    expect(svg.match(/data-role="storefront-opening-frame"/g)).toHaveLength(2);
+    expect(svg.match(/data-role="storefront-sliding-track"/g)).toHaveLength(2);
+    expect(svg.match(/data-role="storefront-sliding-panel"/g)).toHaveLength(2);
+    expect(svg.match(/data-role="storefront-sliding-motion"/g)).toHaveLength(6);
+    expect(svg.match(/data-role="service-opening-frame"/g)).toHaveLength(2);
+    expect(svg.match(/data-role="service-sliding-track"/g)).toHaveLength(2);
+    expect(svg.match(/data-role="service-sliding-panel"/g)).toHaveLength(2);
+    expect(svg.match(/data-role="service-sliding-motion"/g)).toHaveLength(6);
+    expect(svg).toContain('data-opening-schedule-row="E01"');
+    expect(svg).toContain('自動引戸');
+    expect(svg).toContain('data-opening-schedule-row="R01"');
+    expect(svg).toContain('搬入口サービス引戸');
+
+    const hiddenDocument: FloorplanDocument = {
+      ...document,
+      viewSettings: {
+        ...document.viewSettings,
+        layers: { ...document.viewSettings.layers, openings: false },
+      },
+    };
+    const hiddenSvg = buildPlanSvg(hiddenDocument, { respectLayerVisibility: true });
+    expect(hiddenSvg).not.toContain('data-role="derived-storefront-opening"');
+    expect(hiddenSvg).not.toContain('data-role="derived-service-opening"');
+    expect(hiddenSvg).toContain('data-role="storefront-opening-gap"');
+    expect(hiddenSvg).toContain('data-role="service-opening-gap"');
+    expect(hiddenSvg.match(/data-role="storefront-shell-solid"/g)).toHaveLength(4);
+  });
+
+  it('routes the staff-room leader from a visible anchor around every opaque callout and preserves its exact name', () => {
+    const restaurantProject: StoreProject = {
+      ...project,
+      name: 'AOYAMA FLAGSHIP RESTAURANT',
+      storeType: 'restaurant',
+      frontage: 9,
+      depth: 14,
+    };
+    const evidenceZones = generateZones(restaurantProject, LEVEL_ID).slice(0, 4);
+    const evidenceFixture = (
+      id: string,
+      kind: Fixture['kind'],
+      x: number,
+      y: number,
+      width: number,
+      depth: number,
+    ): Fixture => ({
+      ...fixture,
+      id,
+      name: id,
+      kind,
+      x,
+      y,
+      width,
+      depth,
+      rotation: 0,
+      phase: 'new',
+    });
+    const evidenceFixtures = [
+      evidenceFixture('sink', 'sink', 0.25, 0.15, 1.2, 0.65),
+      evidenceFixture('prep_1', 'counter', 1.55, 0.15, 1.8, 0.6),
+      evidenceFixture('stove', 'stove', 3.4, 0.15, 1.2, 0.65),
+      evidenceFixture('prep_2', 'counter', 0.25, 3.75, 1.8, 0.6),
+      evidenceFixture('prep_3', 'counter', 2.15, 3.75, 1.8, 0.6),
+      evidenceFixture('stock_1', 'shelf', 4.5, 0.1, 1.8, 0.6),
+      evidenceFixture('stock_2', 'shelf', 4.5, 2.1, 1.8, 0.6),
+      evidenceFixture('service', 'counter', 1.2, 5.15, 1.8, 0.6),
+    ];
+    const evidenceWalls: Wall[] = [
+      { id: 'wall_service', name: 'サービス境界壁', levelId: LEVEL_ID, start: { x: 0.7, y: 4.1 }, end: { x: 8.3, y: 4.1 }, thickness: 0.18, height: 3.2, baseOffset: 0, phase: 'new', locked: false },
+      { id: 'wall_existing', name: '既存間仕切', levelId: LEVEL_ID, start: { x: 5.9, y: 4.1 }, end: { x: 5.9, y: 12.8 }, thickness: 0.14, height: 3.2, baseOffset: 0, phase: 'existing', locked: false },
+    ];
+    const evidenceOpenings: Opening[] = [
+      { id: 'door_main', name: '親子扉', kind: 'door', hostWallId: 'wall_service', offset: 1.7, width: 1.2, height: 2.1, sillHeight: 0, handing: 'left', operation: 'swing-in', locked: false },
+      { id: 'window_pass', name: 'サービス窓', kind: 'window', hostWallId: 'wall_service', offset: 4.1, width: 1.8, height: 1.1, sillHeight: 1, handing: 'left', operation: 'fixed', locked: false },
+      { id: 'passage', name: '通路開口', kind: 'passage', hostWallId: 'wall_service', offset: 6.5, width: 1.15, height: 2.4, sillHeight: 0, handing: 'left', operation: 'none', locked: false },
+      { id: 'door_stock', name: '倉庫扉', kind: 'door', hostWallId: 'wall_existing', offset: 2.3, width: 0.9, height: 2.1, sillHeight: 0, handing: 'right', operation: 'swing-out', locked: false },
+    ];
+    const evidenceCeiling: Ceiling = {
+      id: 'ceiling_feature', name: '折上げ天井', levelId: LEVEL_ID, x: 0.8, y: 5, width: 4.5, depth: 5.8,
+      polygon: [{ x: 0, y: 0 }, { x: 4.5, y: 0 }, { x: 4.1, y: 5.2 }, { x: 1.2, y: 5.8 }, { x: 0, y: 4.4 }],
+      elevation: 3.25, thickness: 0.06, locked: false,
+    };
+    const svg = buildPlanSvg(makeDocument(restaurantProject, evidenceZones, evidenceFixtures, [], {
+      walls: evidenceWalls,
+      openings: evidenceOpenings,
+      ceilings: [evidenceCeiling],
+    }));
+
+    expect(svg).toContain('>4. スタッフルーム</text>');
+    const leaderTag = svg.match(/<path data-role="zone-leader" data-zone-leader="4"[^>]+>/)?.[0] ?? '';
+    const leader = leaderTag.match(/d="([^"]+)"/)?.[1] ?? '';
+    const routePoints = [...leader.matchAll(/[ML]\s+(-?[\d.]+)\s+(-?[\d.]+)/g)].map((match) => ({ x: Number(match[1]), y: Number(match[2]) }));
+    expect(routePoints.length).toBeGreaterThanOrEqual(2);
+    const routeLength = routePoints.slice(1).reduce(
+      (sum, point, index) => sum + Math.hypot(point.x - routePoints[index].x, point.y - routePoints[index].y),
+      0,
+    );
+    const zoneCards = [...svg.matchAll(/data-zone-label="([^"]+)"[^>]+data-label-screen-x="([^"]+)" data-label-screen-y="([^"]+)" data-label-screen-width="([^"]+)" data-label-screen-height="([^"]+)"/g)]
+      .filter((match) => match[1] !== '4')
+      .map((match) => ({ name: `zone-${match[1]}`, x: Number(match[2]), y: Number(match[3]), width: Number(match[4]), depth: Number(match[5]) }));
+    const openingTags = [...svg.matchAll(/data-role="opening-tag" data-opening-tag="([^"]+)"[^>]+data-tag-screen-x="([^"]+)" data-tag-screen-y="([^"]+)" data-tag-screen-width="([^"]+)" data-tag-screen-height="([^"]+)"/g)]
+      .map((match) => ({ name: match[1], x: Number(match[2]), y: Number(match[3]), width: Number(match[4]), depth: Number(match[5]) }));
+    const passageLabels = [...svg.matchAll(/data-role="passage-label" data-passage-tag="([^"]+)"[^>]+data-label-x="([^"]+)" data-label-y="([^"]+)" data-label-width="([^"]+)" data-label-height="([^"]+)"/g)]
+      .map((match) => ({ name: `${match[1]}-OPEN`, x: Number(match[2]), y: Number(match[3]), width: Number(match[4]), depth: Number(match[5]) }));
+    const ceilingCallouts = [...svg.matchAll(/data-role="ceiling-callout" data-ceiling-annotation="([^"]+)"[^>]+data-callout-screen-x="([^"]+)" data-callout-screen-y="([^"]+)" data-callout-screen-width="([^"]+)" data-callout-screen-height="([^"]+)"/g)]
+      .map((match) => ({ name: match[1], x: Number(match[2]), y: Number(match[3]), width: Number(match[4]), depth: Number(match[5]) }));
+    const opaqueCallouts = [...zoneCards, ...openingTags, ...passageLabels, ...ceilingCallouts];
+    expect(openingTags.some((tag) => tag.name === 'W01')).toBe(true);
+    expect(opaqueCallouts.length).toBeGreaterThan(4);
+    routePoints.slice(1).forEach((point, index) => {
+      opaqueCallouts.forEach((callout) => {
+        expect(segmentIntersectsRect(routePoints[index], point, callout), callout.name).toBe(false);
+      });
+    });
+    const numberAttribute = (name: string) => Number(leaderTag.match(new RegExp(`${name}="([^"]+)"`))?.[1]);
+    expect(leaderTag).toContain('data-route-clear="true"');
+    expect(routeLength).toBeLessThan(80);
+    expect(numberAttribute('data-route-length')).toBeCloseTo(routeLength, 1);
+    // 標準尺度では斜線が通路札をかすめる場合、1折れの直交leaderを優先する。
+    expect(numberAttribute('data-route-bends')).toBeLessThanOrEqual(1);
+    expect(numberAttribute('data-route-clearance')).toBeGreaterThanOrEqual(8);
+    const staffZone = evidenceZones[3];
+    const anchorWorld = { x: numberAttribute('data-anchor-world-x'), y: numberAttribute('data-anchor-world-y') };
+    expect(anchorWorld.x).toBeGreaterThan(staffZone.x + 0.05);
+    expect(anchorWorld.x).toBeLessThan(staffZone.x + staffZone.width - 0.05);
+    expect(anchorWorld.y).toBeGreaterThan(staffZone.y + 0.05);
+    expect(anchorWorld.y).toBeLessThan(staffZone.y + staffZone.depth - 0.05);
+
+    const anchorScreen = { x: numberAttribute('data-anchor-screen-x'), y: numberAttribute('data-anchor-screen-y') };
+    const anchorDot = { x: anchorScreen.x - 3.2, y: anchorScreen.y - 3.2, width: 6.4, depth: 6.4 };
+    opaqueCallouts.forEach((callout) => {
+      expect(overlapArea(anchorDot, callout), callout.name).toBe(0);
+    });
+    const endScreen = { x: numberAttribute('data-end-screen-x'), y: numberAttribute('data-end-screen-y') };
+    expect(routePoints[0].x).toBeCloseTo(anchorScreen.x, 1);
+    expect(routePoints[0].y).toBeCloseTo(anchorScreen.y, 1);
+    expect(routePoints.at(-1)?.x).toBeCloseTo(endScreen.x, 1);
+    expect(routePoints.at(-1)?.y).toBeCloseTo(endScreen.y, 1);
+
+    const zone4 = svg.match(/data-zone-label="4"[^>]+data-label-screen-x="([^"]+)" data-label-screen-y="([^"]+)" data-label-screen-width="([^"]+)" data-label-screen-height="([^"]+)"/);
+    const pill = { x: Number(zone4?.[1]), y: Number(zone4?.[2]), width: Number(zone4?.[3]), depth: Number(zone4?.[4]) };
+    const zone4Tag = svg.match(/<g data-zone-label="4"[^>]+>/)?.[0] ?? '';
+    const zoneAttribute = (name: string) => Number(zone4Tag.match(new RegExp(`${name}="([^"]+)"`))?.[1]);
+    const scale = pill.width / zoneAttribute('data-label-width');
+    const originX = pill.x - zoneAttribute('data-label-x') * scale;
+    const originY = pill.y - zoneAttribute('data-label-y') * scale;
+    const geometryBlockers = [
+      ...evidenceFixtures.map((candidate) => ({ name: candidate.id, rect: fixtureBounds(candidate) })),
+      ...evidenceWalls.map((candidate) => ({
+        name: candidate.id,
+        rect: polygonBounds(orientedSegmentRect(candidate.start, candidate.end, Math.max(0.04, candidate.thickness))),
+      })),
+    ].map(({ name, rect }) => ({
+      name,
+      x: originX + rect.x * scale,
+      y: originY + rect.y * scale,
+      width: rect.width * scale,
+      depth: rect.depth * scale,
+    }));
+    routePoints.slice(1).forEach((point, index) => {
+      geometryBlockers.forEach((blocker) => {
+        expect(segmentIntersectsRect(routePoints[index], point, blocker), blocker.name).toBe(false);
+      });
+    });
+    geometryBlockers.forEach((blocker) => {
+      expect(overlapArea(anchorDot, blocker), blocker.name).toBe(0);
+    });
+    const radius = numberAttribute('data-label-radius');
+    const center = { x: pill.x + pill.width / 2, y: pill.y + pill.depth / 2 };
+    const core = {
+      x: Math.min(center.x + pill.width / 2 - radius, Math.max(center.x - pill.width / 2 + radius, endScreen.x)),
+      y: Math.min(center.y + pill.depth / 2 - radius, Math.max(center.y - pill.depth / 2 + radius, endScreen.y)),
+    };
+    expect(Math.hypot(endScreen.x - core.x, endScreen.y - core.y)).toBeCloseTo(radius, 1);
+  });
+
+  it('keeps dense tags and labels collision-free and fits 12 openings plus 8 ceilings in the schedule', () => {
+    const stressWall: Wall = {
+      id: 'stress_wall', name: '建具集中壁', levelId: LEVEL_ID, start: { x: 0.5, y: 4 }, end: { x: 9.5, y: 4 },
+      thickness: 0.16, height: 3, baseOffset: 0, phase: 'new', locked: false,
+    };
+    const openings: Opening[] = Array.from({ length: 12 }, (_, index) => ({
+      id: `dense_door_${index + 1}`,
+      name: `建具${index + 1}`,
+      kind: 'door',
+      hostWallId: stressWall.id,
+      offset: 0.65 + index * 0.7,
+      width: 0.42,
+      height: 2.1,
+      sillHeight: 0,
+      handing: 'left',
+      operation: 'none',
+      locked: false,
+    }));
+    const ceilings: Ceiling[] = Array.from({ length: 8 }, (_, index) => ({
+      id: `ceiling_${index + 1}`,
+      name: `天井${index + 1}`,
+      levelId: LEVEL_ID,
+      x: 0.5 + index * 1.1,
+      y: 0.4,
+      width: 0.85,
+      depth: 0.85,
+      elevation: 2.8 + index * 0.05,
+      thickness: 0.05,
+      locked: false,
+    }));
+    const packedZones: Zone[] = Array.from({ length: 3 }, (_, index) => ({
+      ...zone,
+      id: `packed_zone_${index + 1}`,
+      name: `レジ${index + 1}`,
+      kind: 'checkout',
+      x: 0.8 + index * 3,
+      y: 6.25,
+      width: 2.2,
+      depth: 1.35,
+      color: '#8fa9d8',
+    }));
+    const denseFixtures: Fixture[] = [
+      { ...fixture, id: 'dense_above', name: '壁上什器', kind: 'counter', x: 0.55, y: 2.55, width: 8.9, depth: 1.1, rotation: 0, phase: 'new' },
+      { ...fixture, id: 'dense_below', name: '壁下什器', kind: 'counter', x: 0.55, y: 4.35, width: 8.9, depth: 1.1, rotation: 0, phase: 'new' },
+      ...packedZones.map((packedZone, index): Fixture => ({
+        ...fixture,
+        id: `packed_register_${index + 1}`,
+        name: `POS${index + 1}`,
+        kind: 'register',
+        x: packedZone.x + 0.18,
+        y: packedZone.y + 0.15,
+        width: packedZone.width - 0.36,
+        depth: packedZone.depth - 0.3,
+        rotation: 0,
+        phase: 'new',
+      })),
+    ];
+    const svg = buildPlanSvg(floorplan({ zones: packedZones, fixtures: denseFixtures, walls: [stressWall], openings, ceilings }));
+
+    const tagRects = [...svg.matchAll(/data-role="opening-tag" data-opening-tag="([^"]+)" data-tag-mode="([^"]+)" data-tag-x="([^"]+)" data-tag-y="([^"]+)" data-tag-width="([^"]+)" data-tag-depth="([^"]+)"/g)]
+      .map((match) => ({ mark: match[1], mode: match[2], x: Number(match[3]), y: Number(match[4]), width: Number(match[5]), depth: Number(match[6]) }));
+    const labelRects = [...svg.matchAll(/data-zone-label="(\d+)" data-label-mode="([^"]+)" data-label-x="([^"]+)" data-label-y="([^"]+)" data-label-width="([^"]+)" data-label-depth="([^"]+)"/g)]
+      .map((match) => ({ mark: match[1], mode: match[2], x: Number(match[3]), y: Number(match[4]), width: Number(match[5]), depth: Number(match[6]) }));
+    expect(tagRects).toHaveLength(openings.length);
+    expect(labelRects).toHaveLength(packedZones.length);
+    [...tagRects, ...labelRects].forEach((rect, index, all) => {
+      all.slice(index + 1).forEach((other) => expect(overlapArea(rect, other)).toBe(0));
+      // Export metadata is rounded to 0.1 mm; tolerate only that serialization envelope.
+      denseFixtures.forEach((denseFixture) => expect(overlapArea(rect, denseFixture)).toBeLessThan(0.0001));
+    });
+
+    expect(svg.match(/data-opening-schedule-row="D\d{2}"/g)).toHaveLength(12);
+    expect(svg.match(/data-ceiling-schedule-row="C\d{2}"/g)).toHaveLength(8);
+    const detail = svg.match(/id="architectural-schedules" data-detail-top="([^"]+)" data-detail-bottom="([^"]+)"[^>]+>/);
+    const detailTop = Number(detail?.[1]);
+    const detailBottom = Number(detail?.[2]);
+    const scheduleBaselines = [
+      ...svg.matchAll(/data-opening-schedule-row="[^"]+"[^>]+ y="([^"]+)"/g),
+      ...svg.matchAll(/data-ceiling-schedule-row="[^"]+"[^>]+ y="([^"]+)"/g),
+    ].map((match) => Number(match[1]));
+    expect(scheduleBaselines).toHaveLength(20);
+    scheduleBaselines.forEach((baseline) => {
+      expect(baseline).toBeGreaterThan(detailTop);
+      expect(baseline + 4).toBeLessThanOrEqual(detailBottom);
+    });
+  });
+
+  it('keeps all three architectural schedule sections at least 12 px above the detail border', () => {
+    const scheduleWall: Wall = {
+      id: 'schedule_wall', name: '建具表壁', levelId: LEVEL_ID,
+      start: { x: 0.5, y: 4 }, end: { x: 9.5, y: 4 },
+      thickness: 0.16, height: 3, baseOffset: 0, phase: 'new', locked: false,
+    };
+    const openings: Opening[] = Array.from({ length: 12 }, (_, index) => ({
+      id: `schedule_door_${index + 1}`,
+      name: `建具${index + 1}`,
+      kind: 'door',
+      hostWallId: scheduleWall.id,
+      offset: 0.65 + index * 0.7,
+      width: 0.42,
+      height: 2.1,
+      sillHeight: 0,
+      handing: 'left',
+      operation: 'none',
+      locked: false,
+    }));
+    const ceilings: Ceiling[] = Array.from({ length: 8 }, (_, index) => ({
+      id: `schedule_ceiling_${index + 1}`,
+      name: `天井${index + 1}`,
+      levelId: LEVEL_ID,
+      x: 0.5 + index * 1.1,
+      y: 0.4,
+      width: 0.85,
+      depth: 0.85,
+      elevation: 2.8 + index * 0.05,
+      thickness: 0.05,
+      locked: false,
+    }));
+    const upperLevel: Level = { id: 'schedule_upper', name: '2階', elevation: 4.1, height: 3.4, locked: false };
+    const verticalConnections: VerticalConnection[] = [
+      {
+        id: 'schedule_stair', name: '主階段', kind: 'stair', fromLevelId: LEVEL_ID, toLevelId: upperLevel.id,
+        from: { x: 1.2, y: 1.2 }, to: { x: 1.2, y: 1.2 }, width: 2.3, depth: 4.2,
+        stairSpecification: {
+          clearWidth: 1.1, treadDepth: 0.26, riserHeight: 0.171,
+          riserCount: 24, landingDepth: 1.2, guardHeight: 1.1,
+        },
+        direction: 'both', accessible: false, locked: false,
+      },
+      {
+        id: 'schedule_elevator', name: 'バリアフリーEV', kind: 'elevator', fromLevelId: LEVEL_ID, toLevelId: upperLevel.id,
+        from: { x: 8.8, y: 1.2 }, to: { x: 8.8, y: 1.2 }, width: 2.05, depth: 2.05,
+        elevatorSpecification: {
+          shaftWidth: 2.05, shaftDepth: 2.05, carClearWidth: 1.4, carClearDepth: 1.35,
+          doorClearWidth: 0.9, frontClearDepth: 1.5,
+        },
+        direction: 'both', accessible: true, locked: false,
+      },
+    ];
+    const svg = buildPlanSvg(floorplan({
+      levels: [...floorplan().levels, upperLevel],
+      verticalConnections,
+      zones: [],
+      fixtures: [],
+      walls: [scheduleWall],
+      openings,
+      ceilings,
+    }));
+
+    expect(svg).toContain('id="opening-schedule"');
+    expect(svg).toContain('id="vertical-connection-schedule"');
+    expect(svg).toContain('id="ceiling-schedule"');
+    const detail = svg.match(/id="architectural-schedules" data-detail-top="([^"]+)" data-detail-bottom="([^"]+)"[^>]+data-vertical-columns="([^"]+)"/);
+    const detailTop = Number(detail?.[1]);
+    const detailBottom = Number(detail?.[2]);
+    expect(Number(detail?.[3])).toBeGreaterThanOrEqual(1);
+    const scheduleBaselines = [
+      ...svg.matchAll(/data-opening-schedule-row="[^"]+"[^>]+ y="([^"]+)"/g),
+      ...svg.matchAll(/data-vertical-schedule-row="[^"]+"[^>]+ y="([^"]+)"/g),
+      ...svg.matchAll(/data-ceiling-schedule-row="[^"]+"[^>]+ y="([^"]+)"/g),
+    ].map((match) => Number(match[1]));
+    expect(scheduleBaselines).toHaveLength(22);
+    scheduleBaselines.forEach((baseline) => {
+      expect(baseline).toBeGreaterThan(detailTop);
+      expect(baseline + 12).toBeLessThanOrEqual(detailBottom);
+    });
+  });
+
+  it('splits a long portrait zone schedule into continuation columns without omission', () => {
+    const zones = Array.from({ length: 34 }, (_, index): Zone => ({
+      ...zone,
+      id: `zone_${index + 1}`,
+      name: `ゾーン${index + 1}`,
+      color: index % 2 === 0 ? '#d5e8de' : '#eadfca',
+    }));
+    const svg = buildPlanSvg(floorplan({ project: { ...project, frontage: 9, depth: 14 }, zones, fixtures: [] }));
+    expect(svg).toContain('data-schedule-columns="3"');
+    expect(svg.match(/data-schedule-zone="/g)).toHaveLength(zones.length);
+    expect(svg).not.toContain('ほか ');
+  }, 10_000);
+
+  it('exports only the requested level and embeds a visible resolved underlay', () => {
+    const secondLevel = { id: 'level_second', name: '2階', elevation: 3.5, height: 3.2, locked: false };
+    const groundWall: Wall = { id: 'ground_wall', name: '1階壁', levelId: LEVEL_ID, start: { x: 0, y: 2 }, end: { x: 4, y: 2 }, thickness: 0.12, height: 3, baseOffset: 0, phase: 'new', locked: false };
+    const secondWall: Wall = { ...groundWall, id: 'second_wall', name: '2階壁', levelId: secondLevel.id, start: { x: 0, y: 4 }, end: { x: 4, y: 4 } };
+    const doc = floorplan({
+      levels: [...floorplan().levels, secondLevel],
+      walls: [groundWall, secondWall],
+      assets: [{ id: 'asset_underlay', name: '下図.png', mimeType: 'image/png', storageKey: 'blob_key', byteLength: 8, updatedAt: '2026-01-01T00:00:00.000Z' }],
+      underlays: [{ id: 'underlay', name: '下図', levelId: secondLevel.id, assetModelId: 'asset_underlay', x: 0, y: 0, scale: 1, rotation: 15, opacity: 0.4, visible: true, locked: true }],
+    });
+    const groundSvg = buildPlanSvg(doc);
+    const secondSvg = buildPlanSvg(doc, { levelId: secondLevel.id, underlayDataUrls: { asset_underlay: 'data:image/png;base64,iVBORw0KGgo=' } });
+
+    expect(groundSvg).toContain('data-wall-id="ground_wall"');
+    expect(groundSvg).not.toContain('data-wall-id="second_wall"');
+    expect(groundSvg).not.toContain('data-underlay-id="underlay"');
+    expect(secondSvg).toContain('data-wall-id="second_wall"');
+    expect(secondSvg).not.toContain('data-wall-id="ground_wall"');
+    expect(secondSvg).toContain('data-underlay-id="underlay"');
+  });
+});

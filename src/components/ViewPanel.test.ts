@@ -1,0 +1,301 @@
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { describe, expect, it, vi } from 'vitest';
+import { createInitialDocument } from '../lib/storage';
+import type { AssetModel } from '../types';
+import { completeAssetImport, formatAssetSize, ViewPanel } from './ViewPanel';
+
+interface NodeFileSystem {
+  readFileSync(path: URL, encoding: 'utf8'): string;
+}
+
+const nodeProcess = (globalThis as typeof globalThis & {
+  process: { getBuiltinModule(name: 'fs'): NodeFileSystem };
+}).process;
+const styles = nodeProcess.getBuiltinModule('fs').readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
+
+describe('ViewPanel asset import feedback', () => {
+  it('returns an assertive error message when IndexedDB/import rejects', async () => {
+    const file = { name: 'broken.glb' } as File;
+    const importAsset = vi.fn().mockRejectedValue(new Error('IndexedDB operation failed'));
+
+    await expect(completeAssetImport(file, 'model', importAsset)).resolves.toEqual({
+      state: 'error',
+      message: 'GLBモデルの読み込みに失敗: IndexedDB operation failed',
+    });
+    expect(importAsset).toHaveBeenCalledWith(file, 'model');
+  });
+
+  it('reports the imported filename after a successful underlay import', async () => {
+    const file = { name: 'survey.png' } as File;
+    const importAsset = vi.fn().mockResolvedValue(undefined);
+
+    await expect(completeAssetImport(file, 'underlay', importAsset)).resolves.toEqual({
+      state: 'success',
+      message: '画像下図「survey.png」を読み込みました',
+    });
+  });
+
+  it('formats stored GLB sizes for compact library metadata', () => {
+    expect(formatAssetSize(512)).toBe('512 B');
+    expect(formatAssetSize(1536)).toBe('1.5 KB');
+    expect(formatAssetSize(2.5 * 1024 * 1024)).toBe('2.5 MB');
+  });
+
+  it('renders real file controls with the shared secondary-button and touch-target contract', () => {
+    const doc = createInitialDocument();
+    const markup = renderToStaticMarkup(createElement(ViewPanel, {
+      project: doc.project,
+      levels: doc.levels,
+      verticalConnections: doc.verticalConnections,
+      activeLevelId: doc.levels[0].id,
+      onActiveLevel: vi.fn(),
+      assets: [],
+      underlays: [],
+      settings: doc.viewSettings,
+      onUpdate: vi.fn(),
+      onTemplate: vi.fn(),
+      onImportAsset: vi.fn(),
+      modelImportDisabled: true,
+      assetUsage: {},
+      onAssignModelAsset: vi.fn(),
+      onDeleteModelAsset: vi.fn(),
+      onUpdateUnderlay: vi.fn(),
+      onDeleteUnderlay: vi.fn(),
+      onAddLevel: vi.fn(),
+      onUpdateLevel: vi.fn(),
+      onAddVerticalConnection: vi.fn(),
+      onUpdateVerticalConnection: vi.fn(),
+      onDeleteVerticalConnection: vi.fn(),
+    }));
+
+    expect(markup.match(/<label class="secondary file-button"/g)).toHaveLength(2);
+    expect(markup).toMatch(/<button[^>]*class="secondary active"[^>]*aria-pressed="true"[^>]*>作業<\/button>/);
+    expect(markup).toMatch(/<button[^>]*aria-pressed="false"[^>]*>プレゼン<\/button>/);
+    expect(markup).toMatch(/<label class="secondary file-button"[^>]*>[^<]*<svg[\s\S]*?画像下図<input[^>]*type="file"[^>]*accept="image\/png,image\/jpeg,image\/svg\+xml"/);
+    expect(markup).toMatch(/<label class="secondary file-button"[^>]*aria-disabled="true"[^>]*>[^<]*<svg[\s\S]*?GLBモデル<input[^>]*disabled=""[^>]*type="file"/);
+    expect(styles).toMatch(/button\.primary,\s*button\.secondary,\s*\.file-button\.secondary\s*\{[\s\S]*?padding:\s*8px 10px;[\s\S]*?min-height:\s*34px;/);
+    expect(styles).toMatch(/button\.secondary,\s*\.file-button\.secondary\s*\{[\s\S]*?border:\s*1px solid var\(--border-strong\);/);
+    expect(styles).toMatch(/@media \(pointer: coarse\)[\s\S]*?\.file-button,[\s\S]*?\.tab,[\s\S]*?min-height:\s*44px;[\s\S]*?\.workspace-divider::before\s*\{[\s\S]*?height:\s*44px;/);
+  });
+
+  it('summarizes resolved facade materials, glass and signage fit', () => {
+    const doc = createInitialDocument();
+    doc.project.facade = {
+      ...doc.project.facade!,
+      materialPreset: 'porcelain',
+      glassType: 'neutral',
+      signText: 'ATELIER',
+      signIllumination: 'backlit',
+      signLetterHeight: 0.38,
+    };
+    const markup = renderToStaticMarkup(createElement(ViewPanel, {
+      project: doc.project,
+      levels: doc.levels,
+      verticalConnections: doc.verticalConnections,
+      activeLevelId: doc.levels[0].id,
+      onActiveLevel: vi.fn(),
+      assets: [], underlays: [], settings: doc.viewSettings,
+      onUpdate: vi.fn(), onUpdateProject: vi.fn(), onTemplate: vi.fn(), onImportAsset: vi.fn(),
+      modelImportDisabled: false, assetUsage: {}, onAssignModelAsset: vi.fn(), onDeleteModelAsset: vi.fn(),
+      onUpdateUnderlay: vi.fn(), onDeleteUnderlay: vi.fn(), onAddLevel: vi.fn(), onUpdateLevel: vi.fn(),
+      onAddVerticalConnection: vi.fn(), onUpdateVerticalConnection: vi.fn(), onDeleteVerticalConnection: vi.fn(),
+    }));
+
+    expect(markup).toContain('data-role="facade-material-summary"');
+    expect(markup).toContain('<strong>磁器質パネル</strong>外装材');
+    expect(markup).toContain('<strong>ニュートラル</strong>ガラス');
+    expect(markup).toContain('<strong>ATELIER</strong>サイン');
+    expect(markup).toContain('<strong>内照式</strong>照明');
+    expect(markup).toContain('data-role="facade-signage-fit"');
+    expect(markup).toContain('文字高 380mm');
+  });
+
+  it('shows reusable GLBs and prevents deletion while any recovery reference remains', () => {
+    const doc = createInitialDocument();
+    const model: AssetModel = {
+      id: 'asset-model',
+      name: 'hero-counter.glb',
+      mimeType: 'model/gltf-binary',
+      storageKey: 'blob-model',
+      byteLength: 2.5 * 1024 * 1024,
+      updatedAt: '2026-01-01T00:00:00.000Z',
+    };
+    const markup = renderToStaticMarkup(createElement(ViewPanel, {
+      project: doc.project,
+      levels: doc.levels,
+      verticalConnections: doc.verticalConnections,
+      activeLevelId: doc.levels[0].id,
+      onActiveLevel: vi.fn(),
+      assets: [model],
+      underlays: [],
+      settings: doc.viewSettings,
+      onUpdate: vi.fn(),
+      onTemplate: vi.fn(),
+      onImportAsset: vi.fn(),
+      modelImportDisabled: false,
+      selectedFixtureName: 'ヒーローカウンター',
+      selectedFixtureAssetId: model.id,
+      assetUsage: { [model.id]: { currentReferences: 1, recoveryReferences: 2 } },
+      onAssignModelAsset: vi.fn(),
+      onDeleteModelAsset: vi.fn(),
+      onUpdateUnderlay: vi.fn(),
+      onDeleteUnderlay: vi.fn(),
+      onAddLevel: vi.fn(),
+      onUpdateLevel: vi.fn(),
+      onAddVerticalConnection: vi.fn(),
+      onUpdateVerticalConnection: vi.fn(),
+      onDeleteVerticalConnection: vi.fn(),
+    }));
+
+    expect(markup).toContain('保存済みGLB（1）');
+    expect(markup).toContain('hero-counter.glb');
+    expect(markup).toContain('2.5 MB · 現在参照 1 · 履歴/保存参照 2');
+    expect(markup).toMatch(/<button[^>]*disabled=""[^>]*>[^<]*(?:<svg[\s\S]*?<\/svg>)?割当済み<\/button>/);
+    expect(markup).toMatch(/<button[^>]*class="text-danger"[^>]*disabled=""[^>]*title="現在の配置、Undo\/Redo履歴、またはスナップショットで参照中です"/);
+  });
+
+  it('renders editable vertical-connection semantics and disables both-endpoint edits when either level is locked', () => {
+    const doc = createInitialDocument();
+    const ground = doc.levels[0];
+    const upper = { id: 'upper', name: '2階', elevation: 3.5, height: 3.5, locked: true };
+    const markup = renderToStaticMarkup(createElement(ViewPanel, {
+      project: doc.project,
+      levels: [ground, upper],
+      verticalConnections: [{
+        id: 'ev', name: '中央EV', kind: 'elevator', fromLevelId: ground.id, toLevelId: upper.id,
+        from: { x: 2, y: 2 }, to: { x: 2, y: 2 }, direction: 'both', accessible: true, locked: false,
+      }],
+      activeLevelId: ground.id,
+      onActiveLevel: vi.fn(),
+      assets: [], underlays: [], settings: doc.viewSettings,
+      onUpdate: vi.fn(), onTemplate: vi.fn(), onImportAsset: vi.fn(), modelImportDisabled: false,
+      assetUsage: {}, onAssignModelAsset: vi.fn(), onDeleteModelAsset: vi.fn(),
+      onUpdateUnderlay: vi.fn(), onDeleteUnderlay: vi.fn(), onAddLevel: vi.fn(), onUpdateLevel: vi.fn(),
+      onAddVerticalConnection: vi.fn(), onUpdateVerticalConnection: vi.fn(), onDeleteVerticalConnection: vi.fn(),
+    }));
+
+    expect(markup).toContain('階段・EV');
+    expect(markup).toContain('中央EV');
+    expect(markup).toContain('双方向');
+    expect(markup).toContain('バリアフリー経路');
+    expect(markup).toContain('接続先の階がロック中');
+    expect(markup).toMatch(/<input disabled="" value="中央EV"/);
+  });
+
+  it('filters same and near-identical FLs out of vertical add targets', () => {
+    const doc = createInitialDocument();
+    const ground = { ...doc.levels[0], id: 'ground', name: '1階', elevation: 0 };
+    const near = { id: 'near', name: '近接FL', elevation: 0.1, height: 3.5, locked: false };
+    const upper = { id: 'upper', name: '2階', elevation: 3.5, height: 3.5, locked: false };
+    const markup = renderToStaticMarkup(createElement(ViewPanel, {
+      project: doc.project,
+      levels: [ground, near, upper],
+      verticalConnections: [],
+      activeLevelId: ground.id,
+      onActiveLevel: vi.fn(),
+      assets: [], underlays: [], settings: doc.viewSettings,
+      onUpdate: vi.fn(), onTemplate: vi.fn(), onImportAsset: vi.fn(), modelImportDisabled: false,
+      assetUsage: {}, onAssignModelAsset: vi.fn(), onDeleteModelAsset: vi.fn(),
+      onUpdateUnderlay: vi.fn(), onDeleteUnderlay: vi.fn(), onAddLevel: vi.fn(), onUpdateLevel: vi.fn(),
+      onAddVerticalConnection: vi.fn(), onUpdateVerticalConnection: vi.fn(), onDeleteVerticalConnection: vi.fn(),
+    }));
+    const options = markup.match(/<span>現在階から接続<\/span><select>([\s\S]*?)<\/select>/)?.[1] ?? '';
+
+    expect(options).toContain('value="upper"');
+    expect(options).not.toContain('value="near"');
+  });
+
+  it('renders individual stair and elevator construction specification controls', () => {
+    const doc = createInitialDocument();
+    const ground = { ...doc.levels[0], id: 'ground', name: '1階', elevation: 0 };
+    const upper = { id: 'upper', name: '2階', elevation: 4.1, height: 3.5, locked: false };
+    const markup = renderToStaticMarkup(createElement(ViewPanel, {
+      project: doc.project,
+      levels: [ground, upper],
+      verticalConnections: [
+        {
+          id: 'stair', name: '主階段', kind: 'stair', fromLevelId: ground.id, toLevelId: upper.id,
+          from: { x: 2, y: 2 }, to: { x: 2, y: 2 }, width: 2.3, depth: 4.2,
+          stairSpecification: {
+            clearWidth: 1.15, treadDepth: 0.26, riserHeight: 0.171,
+            riserCount: 24, landingDepth: 1.15, guardHeight: 1.1,
+          },
+          direction: 'both', accessible: false, locked: false,
+        },
+        {
+          id: 'ev', name: 'バリアフリーEV', kind: 'elevator', fromLevelId: ground.id, toLevelId: upper.id,
+          from: { x: 5, y: 5 }, to: { x: 5, y: 5 }, width: 2.05, depth: 2.05,
+          elevatorSpecification: {
+            shaftWidth: 2.05, shaftDepth: 2.05, carClearWidth: 1.4, carClearDepth: 1.35,
+            doorClearWidth: 0.9, frontClearDepth: 1.5,
+          },
+          direction: 'both', accessible: true, locked: false,
+        },
+      ],
+      activeLevelId: ground.id,
+      onActiveLevel: vi.fn(),
+      assets: [], underlays: [], settings: doc.viewSettings,
+      onUpdate: vi.fn(), onTemplate: vi.fn(), onImportAsset: vi.fn(), modelImportDisabled: false,
+      assetUsage: {}, onAssignModelAsset: vi.fn(), onDeleteModelAsset: vi.fn(),
+      onUpdateUnderlay: vi.fn(), onDeleteUnderlay: vi.fn(), onAddLevel: vi.fn(), onUpdateLevel: vi.fn(),
+      onAddVerticalConnection: vi.fn(), onUpdateVerticalConnection: vi.fn(), onDeleteVerticalConnection: vi.fn(),
+    }));
+
+    expect(markup).toContain('配置外形幅 W');
+    expect(markup).toContain('配置外形奥行 D');
+    expect(markup).toContain('階段施工仕様');
+    expect(markup).toContain('aria-label="階段施工方式"');
+    expect(markup).toContain('<option value="steel-stringer" selected="">鉄骨側桁</option>');
+    expect(markup).toContain('<option value="rc-waist-slab">RC腰掛けスラブ</option>');
+    expect(markup).toContain('有効幅');
+    expect(markup).toContain('踏面');
+    expect(markup).toContain('蹴上');
+    expect(markup).toContain('段数');
+    expect(markup).toContain('踊場有効奥行');
+    expect(markup).toContain('ガード高さ');
+    expect(markup).toContain('EV施工仕様');
+    expect(markup).toContain('シャフト幅 W');
+    expect(markup).toContain('シャフト奥行 D');
+    expect(markup).toContain('かご内法幅 W');
+    expect(markup).toContain('かご内法奥行 D');
+    expect(markup).toContain('有効出入口幅');
+    expect(markup).toContain('有効出入口高さ');
+    expect(markup).toContain('かご内法高さ');
+    expect(markup).toContain('前面クリア奥行');
+    expect(markup).toContain('ピット深さ');
+    expect(markup).toContain('オーバーラン高さ');
+    expect(markup).toContain('敷居見込み');
+    expect(markup).toContain('敷居隙間');
+    expect(markup).toContain('aria-label="EV停止階"');
+    expect(markup).toContain('停止階（端点は必須）');
+    expect(markup).toMatch(/<span>段数<\/span>[\s\S]*?value="24"/);
+    expect(markup).toMatch(/<span>有効出入口幅<\/span>[\s\S]*?value="0.9"/);
+  });
+
+  it('disables and explains accessibility on stairs even when unsafe input says true', () => {
+    const doc = createInitialDocument();
+    const ground = { ...doc.levels[0], id: 'ground', name: '1階', elevation: 0 };
+    const upper = { id: 'upper', name: '2階', elevation: 3.5, height: 3.5, locked: false };
+    const markup = renderToStaticMarkup(createElement(ViewPanel, {
+      project: doc.project,
+      levels: [ground, upper],
+      verticalConnections: [{
+        id: 'unsafe-stair', name: '中央階段', kind: 'stair', fromLevelId: ground.id, toLevelId: upper.id,
+        from: { x: 2, y: 2 }, to: { x: 2, y: 2 }, direction: 'both', accessible: true, locked: false,
+      }],
+      activeLevelId: ground.id,
+      onActiveLevel: vi.fn(),
+      assets: [], underlays: [], settings: doc.viewSettings,
+      onUpdate: vi.fn(), onTemplate: vi.fn(), onImportAsset: vi.fn(), modelImportDisabled: false,
+      assetUsage: {}, onAssignModelAsset: vi.fn(), onDeleteModelAsset: vi.fn(),
+      onUpdateUnderlay: vi.fn(), onDeleteUnderlay: vi.fn(), onAddLevel: vi.fn(), onUpdateLevel: vi.fn(),
+      onAddVerticalConnection: vi.fn(), onUpdateVerticalConnection: vi.fn(), onDeleteVerticalConnection: vi.fn(),
+    }));
+    const accessibilityControl = markup.match(/<label class="check" title="階段[^"]+">([\s\S]*?)<\/label>/)?.[1] ?? '';
+
+    expect(accessibilityControl).toContain('disabled=""');
+    expect(accessibilityControl).not.toContain('checked=""');
+    expect(markup).toContain('車椅子動線にはEVを登録してください');
+  });
+});

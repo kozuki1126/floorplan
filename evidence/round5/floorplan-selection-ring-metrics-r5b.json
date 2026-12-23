@@ -1,0 +1,77 @@
+{
+  "normalZoomBrowser": {
+    "viewport": {
+      "width": 1920,
+      "height": 889
+    },
+    "zoomPxPerM": 21,
+    "selectedZone": {
+      "bbox": {
+        "x": 862.2,
+        "y": 228.2,
+        "width": 163.6,
+        "height": 122.2
+      },
+      "stroke": "rgb(232, 182, 76)",
+      "strokeWidth": "2.4px",
+      "outlineStyle": "none",
+      "filter": "none",
+      "focusLayersVisible": false
+    },
+    "keyboardFocus": {
+      "bbox": {
+        "x": 985.4,
+        "y": 360.8,
+        "width": 41.4,
+        "height": 29
+      },
+      "outlineStyle": "none",
+      "filter": "none",
+      "layers": [
+        {
+          "name": "backdrop",
+          "stroke": "rgb(7, 20, 17)",
+          "strokeWidth": "5px",
+          "opacity": 1,
+          "fill": "none",
+          "pointerEvents": "none",
+          "vectorEffect": "non-scaling-stroke"
+        },
+        {
+          "name": "foreground",
+          "stroke": "rgb(159, 255, 227)",
+          "strokeWidth": "2.4px",
+          "opacity": 1,
+          "fill": "none",
+          "pointerEvents": "none",
+          "vectorEffect": "non-scaling-stroke"
+        }
+      ]
+    },
+    "resizeHandles": 8,
+    "resizeHitTargets": 8
+  },
+  "lowZoomRegression": {
+    "zoomPxPerM": 2,
+    "zoneMeters": {
+      "width": 7.9,
+      "depth": 5.9
+    },
+    "zoneScreenPixels": {
+      "width": 15.8,
+      "height": 11.8
+    },
+    "minimumSafeSpanPixels": 48,
+    "resizeHandlesExpected": 0,
+    "resizeHitTargetsExpected": 0,
+    "statusHint": "拡大してサイズ変更",
+    "verification": "pure-function and component regression test; low-zoom screenshot unavailable after the shared Chrome extension session disconnected"
+  },
+  "densityCost": {
+    "entities": 500,
+    "additionalFocusNodes": 1000,
+    "renderTimeMs": 184,
+    "complexity": "O(N)",
+    "followUp": "P2: replace permanent per-entity layers with a focused-entity-only overlay if future plans exceed this density"
+  }
+}

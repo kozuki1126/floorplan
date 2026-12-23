@@ -1,0 +1,1094 @@
+import JSZip from 'jszip';
+import { describe, expect, it } from 'vitest';
+import { createDefaultProject } from '../data/templates';
+import type { Ceiling, Fixture, Level, Opening, StoreProject, ValidationResult, VerticalConnection, Wall, Zone } from '../types';
+import { applyPdfArtifactLineage, dxfBlob, fileStem, fixturesCsvBlob, jsonBlob, pdfArtifactLineage, summaryMarkdown, svgBlob, zipBlob, zonesCsvBlob } from './exporters';
+import { deriveFacadeDesign } from './facadeDesign';
+import { buildOpeningPlanGeometry, type DraftSegment2D } from './openingGeometry2D';
+import { makeDocument, parseDocument } from './storage';
+import { deriveVerticalConnectionDesign } from './verticalCirculationDesign';
+import { resolveVerticalPlanGeometryMm } from './verticalPlanGeometry2D';
+
+function validPngBlob(): Blob {
+  return new Blob([new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])], { type: 'image/png' });
+}
+
+function minimalGlbBlob(): Blob {
+  const jsonSource = JSON.stringify({ asset: { version: '2.0' } });
+  const paddedSource = jsonSource.padEnd(Math.ceil(jsonSource.length / 4) * 4, ' ');
+  const json = new TextEncoder().encode(paddedSource);
+  const buffer = new ArrayBuffer(20 + json.length);
+  const view = new DataView(buffer);
+  view.setUint32(0, 0x46546c67, true);
+  view.setUint32(4, 2, true);
+  view.setUint32(8, buffer.byteLength, true);
+  view.setUint32(12, json.length, true);
+  view.setUint32(16, 0x4e4f534a, true);
+  new Uint8Array(buffer, 20).set(json);
+  return new Blob([buffer], { type: 'model/gltf-binary' });
+}
+
+interface DxfLineEntity {
+  layer: string;
+  x1: number;
+  y1: number;
+  x2: number;
+  y2: number;
+}
+
+function dxfLines(source: string): DxfLineEntity[] {
+  const tokens = source.split(/\r\n/);
+  const result: DxfLineEntity[] = [];
+  let index = 0;
+  while (index < tokens.length - 1) {
+    if (tokens[index] !== '0' || tokens[index + 1] !== 'LINE') {
+      index += 2;
+      continue;
+    }
+    index += 2;
+    const entity = new Map<string, string>();
+    while (index < tokens.length - 1 && tokens[index] !== '0') {
+      entity.set(tokens[index], tokens[index + 1]);
+      index += 2;
+    }
+    result.push({
+      layer: entity.get('8') ?? '',
+      x1: Number(entity.get('10')),
+      y1: Number(entity.get('20')),
+      x2: Number(entity.get('11')),
+      y2: Number(entity.get('21')),
+    });
+  }
+  return result;
+}
+
+function dxfTextValues(source: string): string[] {
+  const tokens = source.split(/\r\n/);
+  const result: string[] = [];
+  let index = 0;
+  while (index < tokens.length - 1) {
+    if (tokens[index] !== '0' || tokens[index + 1] !== 'TEXT') {
+      index += 2;
+      continue;
+    }
+    index += 2;
+    let value = '';
+    while (index < tokens.length - 1 && tokens[index] !== '0') {
+      if (tokens[index] === '1') value = tokens[index + 1];
+      index += 2;
+    }
+    result.push(value);
+  }
+  return result;
+}
+
+function dxfComments(source: string): string[] {
+  const tokens = source.split(/\r\n/);
+  const result: string[] = [];
+  for (let index = 0; index < tokens.length - 1; index += 2) {
+    if (tokens[index] === '999') result.push(tokens[index + 1]);
+  }
+  return result;
+}
+
+function dxfLosslessFacadeLineage(source: string): Map<string, Map<string, string>> {
+  const records = new Map<string, Map<string, Array<{ part: number; total: number; value: string }>>>();
+  dxfComments(source).forEach((comment) => {
+    const match = comment.match(/^FACADE_BOUNDARY_LINEAGE_V2 REF (\S+) FIELD (\S+) ENCODING UTF8HEX PART (\d+)\/(\d+) VALUE ([0-9A-F]*)$/);
+    if (!match) return;
+    const [, reference, field, part, total, value] = match;
+    const fields = records.get(reference) ?? new Map<string, Array<{ part: number; total: number; value: string }>>();
+    const parts = fields.get(field) ?? [];
+    parts.push({ part: Number(part), total: Number(total), value });
+    fields.set(field, parts);
+    records.set(reference, fields);
+  });
+  return new Map([...records.entries()].map(([reference, fields]) => [
+    reference,
+    new Map([...fields.entries()].map(([field, parts]) => {
+      const ordered = [...parts].sort((first, second) => first.part - second.part);
+      expect(ordered).toHaveLength(ordered[0]?.total ?? 0);
+      const hex = ordered.map((part) => part.value).join('');
+      const bytes = new Uint8Array(hex.match(/.{2}/g)?.map((value) => Number.parseInt(value, 16)) ?? []);
+      return [field, new TextDecoder().decode(bytes)];
+    })),
+  ]));
+}
+
+function dxfLosslessDrawingLineage(source: string): Map<string, string> {
+  const records = new Map<string, Array<{ part: number; total: number; value: string }>>();
+  dxfComments(source).forEach((comment) => {
+    const match = comment.match(/^DRAWING_LINEAGE_V1 FIELD (\S+) ENCODING UTF8HEX PART (\d+)\/(\d+) VALUE ([0-9A-F]*)$/);
+    if (!match) return;
+    const [, field, part, total, value] = match;
+    const parts = records.get(field) ?? [];
+    parts.push({ part: Number(part), total: Number(total), value });
+    records.set(field, parts);
+  });
+  return new Map([...records.entries()].map(([field, parts]) => {
+    const ordered = [...parts].sort((first, second) => first.part - second.part);
+    expect(ordered).toHaveLength(ordered[0]?.total ?? 0);
+    const hex = ordered.map((part) => part.value).join('');
+    const bytes = new Uint8Array(hex.match(/.{2}/g)?.map((value) => Number.parseInt(value, 16)) ?? []);
+    return [field, new TextDecoder().decode(bytes)];
+  }));
+}
+
+function facadeEdgeInDxf(
+  entities: DxfLineEntity[],
+  edge: { start: { xMm: number; yMm: number }; end: { xMm: number; yMm: number } },
+  planDepth: number,
+): boolean {
+  const convert = (point: { xMm: number; yMm: number }) => ({
+    x: Number((point.xMm / 1_000).toFixed(3)),
+    y: Number((planDepth - point.yMm / 1_000).toFixed(3)),
+  });
+  const start = convert(edge.start);
+  const end = convert(edge.end);
+  return entities.some((entity) => entity.layer === 'FACADE' && (
+    (entity.x1 === start.x && entity.y1 === start.y && entity.x2 === end.x && entity.y2 === end.y)
+    || (entity.x1 === end.x && entity.y1 === end.y && entity.x2 === start.x && entity.y2 === start.y)
+  ));
+}
+
+function polygonEdgesInDxf(
+  entities: DxfLineEntity[],
+  layer: string,
+  polygon: readonly { xMm: number; yMm: number }[],
+  planDepth: number,
+): boolean {
+  const dxfPoint = (point: { xMm: number; yMm: number }) => ({
+    x: Number((point.xMm / 1_000).toFixed(3)),
+    y: Number((planDepth - point.yMm / 1_000).toFixed(3)),
+  });
+  return polygon.every((point, index) => {
+    const start = dxfPoint(point);
+    const end = dxfPoint(polygon[(index + 1) % polygon.length]);
+    return entities.some((entity) => entity.layer === layer && (
+      (entity.x1 === start.x && entity.y1 === start.y && entity.x2 === end.x && entity.y2 === end.y)
+      || (entity.x1 === end.x && entity.y1 === end.y && entity.x2 === start.x && entity.y2 === start.y)
+    ));
+  });
+}
+
+function zone(id: string, levelId: string, name: string, y = 0): Zone {
+  return {
+    id,
+    levelId,
+    name,
+    kind: 'sales',
+    x: 0,
+    y,
+    width: 3,
+    depth: 2,
+    color: '#d5e8de',
+    locked: false,
+    required: false,
+    notes: '',
+  };
+}
+
+function fixture(id: string, levelId: string, name: string, y = 0): Fixture {
+  return {
+    id,
+    levelId,
+    name,
+    kind: 'shelf',
+    x: 1,
+    y,
+    width: 1.2,
+    depth: 0.5,
+    rotation: 0,
+    color: '#9aa39e',
+    locked: false,
+  };
+}
+
+describe('full-document drawing exporters', () => {
+  it('writes deterministic, scope-unique PDF IDs and project/level/profile metadata', () => {
+    const document = makeDocument({ ...createDefaultProject('retail'), id: 'project-lineage', name: 'Lineage' }, [], [], []);
+    const ground = document.levels[0];
+    const second: Level = { id: 'level_second', name: 'Second', elevation: 3.5, height: 3.2, locked: false };
+    document.levels = [ground, second];
+    document.updatedAt = '2026-08-09T12:34:56.000Z';
+
+    const capture = (profile: Parameters<typeof applyPdfArtifactLineage>[2], levelId?: string) => {
+      let fileId = '';
+      const properties = { title: '', subject: '', keywords: '', creator: '' };
+      const lineage = applyPdfArtifactLineage({
+        setFileId: (value) => { fileId = value; },
+        setProperties: (value) => { Object.assign(properties, value); },
+      }, document, profile, levelId);
+      return { fileId, properties, lineage };
+    };
+
+    const groundA3 = capture('a3-jis-plan', ground.id);
+    const secondA3 = capture('a3-jis-plan', second.id);
+    const groundA4 = capture('a4-level-report', ground.id);
+    expect(capture('a3-jis-plan', ground.id)).toEqual(groundA3);
+    expect(groundA3.fileId).toBe(groundA3.lineage.fileId);
+    expect(groundA3.properties).toMatchObject({
+      title: groundA3.lineage.title,
+      subject: groundA3.lineage.subject,
+      keywords: groundA3.lineage.stableIdentity,
+      creator: 'floorplan v3.0',
+    });
+    expect(groundA3.fileId).toMatch(/^[0-9a-f]{32}$/);
+    expect(secondA3.fileId).not.toBe(groundA3.fileId);
+    expect(groundA4.fileId).not.toBe(groundA3.fileId);
+    expect(secondA3.properties.title).toContain('project:project-lineage');
+    expect(secondA3.properties.title).toContain('level:level_second');
+    expect(secondA3.properties.title).toContain('a3-jis-plan');
+    expect(secondA3.properties.subject).toContain('projectId=project-lineage');
+    expect(secondA3.properties.subject).toContain('levelId=level_second');
+    expect(secondA3.properties.subject).toContain('profile=a3-jis-plan');
+  });
+
+  it('writes canonical finite JSON without changing the schema-v4 round trip', async () => {
+    const document = makeDocument(createDefaultProject('retail'), [], [], []);
+    document.updatedAt = '2026-02-03T04:05:06.000Z';
+    const reorderedProject = Object.fromEntries(Object.entries(document.project).reverse()) as typeof document.project;
+    const reordered = {
+      ...Object.fromEntries(Object.entries(document).reverse()),
+      project: reorderedProject,
+    } as typeof document;
+
+    const canonical = await jsonBlob(document).text();
+    expect(await jsonBlob(reordered).text()).toBe(canonical);
+    expect(parseDocument(canonical)).toEqual(document);
+
+    const invalid = structuredClone(document);
+    invalid.project.frontage = Number.NaN;
+    expect(() => jsonBlob(invalid)).toThrow(/非有限数.*project\.frontage/);
+  });
+
+  it('fails closed across SVG/DXF raster-report source for a malformed authoritative bow-tie', async () => {
+    const malformedProject: StoreProject = {
+      ...createDefaultProject('retail'),
+      shellPolygon: [{ x: 0, y: 0 }, { x: 20, y: 0 }, { x: 20, y: 12 }, { x: 0, y: 12 }],
+      footprint: {
+        schemaVersion: 4,
+        coordinateUnit: 'm',
+        base: {
+          id: 'invalid-export-set',
+          regions: [{
+            id: 'invalid-export-region',
+            outer: { id: 'invalid-export-outer', points: [{ x: 0, y: 0 }, { x: 8, y: 8 }, { x: 0, y: 8 }, { x: 8, y: 0 }] },
+            holes: [],
+          }],
+        },
+        levelOverrides: [],
+      },
+    };
+    const document = makeDocument({ ...malformedProject, footprint: undefined, shellPolygon: undefined }, [], [], []);
+    document.project = malformedProject;
+    const svg = await (await svgBlob(document)).text();
+    const dxf = await dxfBlob(document).text();
+
+    expect(svg).toContain('data-footprint-failure-mode="fail-closed"');
+    expect(svg).toContain('data-role="footprint-fail-closed-diagnostic"');
+    expect(svg).not.toContain('data-role="footprint-floor"');
+    expect(svg).not.toContain('data-role="facade-design-plan"');
+    expect(dxfTextValues(dxf)).toContain('FOOTPRINT_REJECTED FAIL_CLOSED self-intersection');
+    expect(dxfLines(dxf).filter((entity) => ['SHELL', 'SHELL_VOID', 'FACADE', 'FACADE_BAY', 'FACADE_AWNING'].includes(entity.layer))).toEqual([]);
+  });
+
+  it('splits wall outlines and centerlines at every hosted opening and emits ASCII-safe R12 labels', async () => {
+    const document = makeDocument(createDefaultProject('retail'), [], [], []);
+    const ground = document.levels[0];
+    const second: Level = { id: 'level_second', name: '2階', elevation: 3.5, height: 3.2, locked: false };
+    const wall = (id: string, levelId: string, y: number, phase: Wall['phase'], endX = 10): Wall => ({
+      id,
+      name: id,
+      levelId,
+      start: { x: 1, y },
+      end: { x: endX, y },
+      thickness: 0.18,
+      height: 3,
+      baseOffset: 0,
+      phase,
+      locked: false,
+    });
+    const groundWall = wall('ground_wall', ground.id, 2, 'new');
+    const existingWall = wall('existing_wall', ground.id, 5, 'existing', 7);
+    const demolishWall = wall('demolish_wall', ground.id, 7, 'demolish', 7);
+    const secondWall = wall('second_wall', second.id, 3, 'new', 7);
+    const opening = (id: string, kind: Opening['kind'], offset: number, width: number, operation: Opening['operation']): Opening => ({
+      id,
+      name: `${id} 日本語`,
+      kind,
+      hostWallId: groundWall.id,
+      offset,
+      width,
+      height: 2.1,
+      sillHeight: kind === 'window' ? 0.9 : 0,
+      handing: 'right',
+      operation,
+      locked: false,
+    });
+    const ceiling: Ceiling = {
+      id: 'ceiling', name: '主天井', levelId: ground.id, x: 0.5, y: 0.5, width: 7, depth: 6,
+      elevation: 3, thickness: 0.06, locked: false,
+    };
+    document.levels = [ground, second];
+    document.walls = [groundWall, existingWall, demolishWall, secondWall];
+    document.openings = [
+      opening('door', 'door', 2, 1, 'swing-out'),
+      opening('window', 'window', 4.5, 1.4, 'fixed'),
+      opening('passage', 'passage', 7, 1.2, 'none'),
+    ];
+    document.ceilings = [ceiling];
+
+    const svg = await (await svgBlob(document)).text();
+    const secondSvg = await (await svgBlob(document, { levelId: second.id })).text();
+    const groundDxf = await dxfBlob(document).text();
+    const secondDxf = await dxfBlob(document, { levelId: second.id }).text();
+
+    expect(svg).toContain('data-wall-id="ground_wall"');
+    expect(svg).not.toContain('data-wall-id="second_wall"');
+    expect(secondSvg).toContain('data-wall-id="second_wall"');
+    expect(secondSvg).not.toContain('data-wall-id="ground_wall"');
+    expect(groundDxf).toContain('ASCII fallback labels');
+    expect(groundDxf).toContain('CEILING_1');
+    expect(groundDxf).toContain('OPENING_DOOR');
+    expect(groundDxf).toContain('OPENING_WINDOW');
+    expect(groundDxf).toContain('OPENING_PASSAGE');
+    expect(groundDxf).toContain(`WIDTH ${Math.round(document.project.frontage * 1_000)} MM`);
+    expect(groundDxf).toContain(`DEPTH ${Math.round(document.project.depth * 1_000)} MM`);
+    expect(groundDxf).toContain('DRAWING_PROFILE JIS_ALIGNED_ARCHITECTURAL_CONCEPT NOT_CERTIFIED');
+    expect(groundDxf).toContain('MODEL_SPACE UNITS METRE SCALE 1_TO_1 COORDINATE_PRECISION 0.001M DISPLAY_DIMENSIONS MM');
+    const groundLineage = dxfLosslessDrawingLineage(groundDxf);
+    const secondLineage = dxfLosslessDrawingLineage(secondDxf);
+    expect(Object.fromEntries(groundLineage)).toEqual({
+      PROJECT_ID: document.project.id,
+      LEVEL_ID: ground.id,
+      DRAWING_PROFILE: 'dxf-r12-model-1-to-1',
+      REVISION: document.updatedAt,
+    });
+    expect(Object.fromEntries(secondLineage)).toEqual({
+      PROJECT_ID: document.project.id,
+      LEVEL_ID: second.id,
+      DRAWING_PROFILE: 'dxf-r12-model-1-to-1',
+      REVISION: document.updatedAt,
+    });
+    expect(groundDxf).not.toMatch(/[^\x00-\x7f]/);
+    expect(secondDxf).not.toMatch(/[^\x00-\x7f]/);
+    expect(groundDxf).toContain('LEVEL 1_');
+    expect(secondDxf).toContain('LEVEL 2_');
+    expect(groundDxf).not.toContain('NaN');
+    expect(secondDxf).not.toContain('NaN');
+
+    const cuts = [{ start: 2.5, end: 3.5 }, { start: 4.8, end: 6.2 }, { start: 7.4, end: 8.6 }];
+    const groundWallY = document.project.depth - groundWall.start.y;
+    const wallEntities = dxfLines(groundDxf).filter((entity) => entity.layer === 'WALL_NEW' || (entity.layer === 'WALL_CENTER' && Math.abs(entity.y1 - groundWallY) < 0.0001 && Math.abs(entity.y2 - groundWallY) < 0.0001));
+    const horizontalCenterlines = wallEntities.filter((entity) => entity.layer === 'WALL_CENTER' && Math.abs(entity.y1 - groundWallY) < 0.0001 && Math.abs(entity.y2 - groundWallY) < 0.0001);
+    expect(dxfLines(groundDxf).filter((entity) => entity.layer === 'DIMENSION').length).toBeGreaterThanOrEqual(10);
+    expect(horizontalCenterlines).toHaveLength(4);
+    wallEntities.forEach((entity) => {
+      const segmentStart = Math.min(entity.x1, entity.x2);
+      const segmentEnd = Math.max(entity.x1, entity.x2);
+      cuts.forEach((cut) => expect(segmentStart < cut.end - 0.0001 && segmentEnd > cut.start + 0.0001).toBe(false));
+    });
+  });
+
+  it('fails closed in DXF for a fatal low-rise stair and emits diagnostic geometry only', async () => {
+    const project = { ...createDefaultProject('retail'), frontage: 10, depth: 8 };
+    const lower: Level = { id: 'one-lower', name: 'Lower', elevation: 0, height: 2.4, locked: false };
+    const upper: Level = { id: 'one-upper', name: 'Upper', elevation: 0.5, height: 3, locked: false };
+    const stair: VerticalConnection = {
+      id: 'one-flight-dxf', name: 'One flight', kind: 'stair', fromLevelId: lower.id, toLevelId: upper.id,
+      from: { x: 3, y: 4 }, to: { x: 3, y: 4 }, width: 2, depth: 2,
+      stairSpecification: {
+        clearWidth: 1.2, treadDepth: 0.28, riserHeight: 0.168,
+        riserCount: 3, landingDepth: 1.2, guardHeight: 1.1,
+      },
+      direction: 'both', accessible: false, locked: false,
+    };
+    const document = makeDocument(project, [], [], [], { levels: [lower, upper], verticalConnections: [stair] });
+    const source = await dxfBlob(document, { levelId: lower.id }).text();
+    const lines = dxfLines(source).filter((entity) => entity.layer === 'VERTICAL_STAIR');
+    const diagnostics = dxfLines(source).filter((entity) => entity.layer === 'DIAGNOSTIC');
+    const geometry = resolveVerticalPlanGeometryMm(stair, deriveVerticalConnectionDesign(stair, [lower, upper]), lower.id, [lower, upper]);
+    expect(geometry).toBeNull();
+    expect(lines).toHaveLength(0);
+    expect(diagnostics).toHaveLength(2);
+    expect(dxfTextValues(source).some((value) => (
+      value.startsWith('VERTICAL_REJECTED FAIL_CLOSED ID one-flight-dxf ')
+      && value.includes('stair.headroom.insufficient')
+    ))).toBe(true);
+  });
+
+  it('exports an express-EV intermediate floor as shaft-only DXF geometry', async () => {
+    const project = { ...createDefaultProject('retail'), frontage: 10, depth: 8 };
+    const levels: Level[] = [
+      { id: 'express-low', name: '1F', elevation: 0, height: 3, locked: false },
+      { id: 'express-pass', name: '2F通過', elevation: 3, height: 3, locked: false },
+      { id: 'express-high', name: '3F', elevation: 6, height: 3, locked: false },
+    ];
+    const express: VerticalConnection = {
+      id: 'express-dxf', name: 'Express EV', kind: 'elevator',
+      fromLevelId: 'express-low', toLevelId: 'express-high',
+      from: { x: 6, y: 4 }, to: { x: 6, y: 4 }, width: 2.2, depth: 2.4,
+      servedLevelIds: ['express-low', 'express-high'],
+      elevatorSpecification: {
+        shaftWidth: 2.2, shaftDepth: 2.4, carClearWidth: 1.4, carClearDepth: 1.4,
+        doorClearWidth: 0.9, frontClearDepth: 1.5,
+      },
+      direction: 'both', accessible: true, locked: false,
+    };
+    const document = makeDocument(project, [], [], [], { levels, verticalConnections: [express] });
+    const source = await dxfBlob(document, { levelId: 'express-pass' }).text();
+    const elevatorLines = dxfLines(source).filter((entity) => entity.layer === 'VERTICAL_ELEVATOR');
+    const texts = dxfTextValues(source);
+
+    expect(elevatorLines).toHaveLength(6);
+    expect(texts.some((value) => value.startsWith('VERTICAL ELEVATOR SHAFT ID express-dxf PASS-THROUGH LEVEL express-pass'))).toBe(true);
+    expect(texts.some((value) => value.includes('STOP'))).toBe(false);
+    expect(dxfLines(source).filter((entity) => entity.layer === 'VERTICAL_CLEARANCE')).toHaveLength(0);
+  });
+
+  it('exports level-scoped stair and elevator construction geometry with stable IDs at 1 mm precision', async () => {
+    const sourceProject = createDefaultProject('retail');
+    const project = {
+      ...sourceProject,
+      frontage: 12,
+      depth: 12,
+      facade: {
+        ...sourceProject.facade!,
+        materialPreset: 'porcelain' as const,
+        glassType: 'neutral' as const,
+        signText: 'FLAGSHIP 2026',
+        signIllumination: 'backlit' as const,
+        signLetterHeight: 0.455,
+      },
+    };
+    const ground: Level = { id: 'level_ground', name: 'Ground', elevation: 0, height: 3.6, locked: false };
+    const upper: Level = { id: 'level_upper', name: 'Upper', elevation: 3.6, height: 3.2, locked: false };
+    const stair: VerticalConnection = {
+      id: 'stair_core_A1',
+      name: 'Main stair',
+      kind: 'stair',
+      fromLevelId: ground.id,
+      toLevelId: upper.id,
+      from: { x: 3.1254, y: 4.2346 },
+      to: { x: 3.7774, y: 2.1114 },
+      width: 2.5,
+      depth: 4,
+      stairSpecification: {
+        clearWidth: 1.2,
+        treadDepth: 0.28,
+        riserHeight: 0.18,
+        riserCount: 20,
+        landingDepth: 1.2,
+        guardHeight: 1.1,
+      },
+      direction: 'both',
+      accessible: false,
+      locked: false,
+    };
+    const elevator: VerticalConnection = {
+      id: 'elevator_core_B2',
+      name: 'Accessible elevator',
+      kind: 'elevator',
+      fromLevelId: ground.id,
+      toLevelId: upper.id,
+      from: { x: 8.2344, y: 4.6784 },
+      to: { x: 8.2344, y: 4.6784 },
+      elevatorSpecification: {
+        shaftWidth: 2.2,
+        shaftDepth: 2.4,
+        carClearWidth: 1.4,
+        carClearDepth: 1.3,
+        doorClearWidth: 1,
+        frontClearDepth: 1.6,
+      },
+      direction: 'both',
+      accessible: true,
+      locked: false,
+    };
+    const document = makeDocument(project, [], [], [], {
+      levels: [ground, upper],
+      verticalConnections: [stair, elevator],
+    });
+
+    const groundDxf = await dxfBlob(document, { levelId: ground.id }).text();
+    const upperDxf = await dxfBlob(document, { levelId: upper.id }).text();
+    const groundLines = dxfLines(groundDxf);
+    const upperLines = dxfLines(upperDxf);
+    const groundTexts = dxfTextValues(groundDxf);
+    const upperTexts = dxfTextValues(upperDxf);
+
+    expect(groundDxf).toContain('VERTICAL_STAIR');
+    expect(groundDxf).toContain('VERTICAL_ELEVATOR');
+    expect(groundDxf).toContain('VERTICAL_CLEARANCE');
+    expect(groundDxf).toContain('VERTICAL_ANNOTATION');
+    expect(groundDxf).toContain('FACADE_BAY');
+    expect(groundDxf).toContain('FACADE_AWNING');
+    expect(groundDxf).toContain('FACADE_ID facade-design-');
+    expect(groundTexts).toContain('FACADE_MATERIAL porcelain GLASS neutral SIGN FLAGSHIP 2026 SIGN_LIGHT backlit SIGN_H 455MM SIGN_FIT 1000PERMILLE');
+    expect(upperTexts).toContain('FACADE_MATERIAL porcelain GLASS neutral SIGN NONE');
+    expect(groundTexts.some((value) => value.includes('STOREY_ROLE base'))).toBe(true);
+    expect(upperTexts.some((value) => value.includes('STOREY_ROLE top'))).toBe(true);
+    expect(groundLines.filter((entity) => entity.layer === 'FACADE_AWNING')).toHaveLength(4);
+    expect(upperLines.filter((entity) => entity.layer === 'FACADE_AWNING')).toHaveLength(0);
+    expect(groundDxf).not.toMatch(/[^\x00-\x7f]/);
+    expect(upperDxf).not.toMatch(/[^\x00-\x7f]/);
+
+    // Envelope + intermediate landing + two flight outlines + 18 resolver treads + U-arrow.
+    expect(groundLines.filter((entity) => entity.layer === 'VERTICAL_STAIR')).toHaveLength(39);
+    expect(upperLines.filter((entity) => entity.layer === 'VERTICAL_STAIR')).toHaveLength(39);
+    // Shaft + car + car diagonals + two door leaves.
+    expect(groundLines.filter((entity) => entity.layer === 'VERTICAL_ELEVATOR')).toHaveLength(12);
+    // Elevator front clearance remains isolated on the dashed clearance layer.
+    expect(groundLines.filter((entity) => entity.layer === 'VERTICAL_CLEARANCE')).toHaveLength(4);
+    // Each vertical note gets an enclosure plus a two-segment leader.
+    expect(groundLines.filter((entity) => entity.layer === 'VERTICAL_ANNOTATION')).toHaveLength(12);
+
+    const groundStairText = groundTexts.find((value) => value.startsWith('VERTICAL STAIR ID stair_core_A1 UP')) ?? '';
+    const upperStairText = upperTexts.find((value) => value.startsWith('VERTICAL STAIR ID stair_core_A1 DN')) ?? '';
+    expect(groundStairText).toMatch(/SEG vcd_[a-z0-9_]+ W2500 D4000 R20/);
+    expect(groundStairText).toContain('F1:N9:T280:RUN2520 F2:N9:T280:RUN2520 LAND1200');
+    expect(upperStairText).toContain('W2500 D4000 R20 F1:N9:T280:RUN2520 F2:N9:T280:RUN2520 LAND1200');
+    expect(groundTexts.find((value) => value.startsWith('VERTICAL ELEVATOR ID elevator_core_B2 STOP '))).toContain(' UP W2200 D2400 CAR1400x1300 DOOR1000x2100 SILL160/GAP30 PIT1400 OVR3800 CLEAR1600 ACCESSIBLE');
+    expect(upperTexts.find((value) => value.startsWith('VERTICAL ELEVATOR ID elevator_core_B2 STOP '))).toContain(' DN W2200 D2400 CAR1400x1300 DOOR1000x2100 SILL160/GAP30 PIT1400 OVR3800 CLEAR1600 ACCESSIBLE');
+
+    const groundGeometry = resolveVerticalPlanGeometryMm(stair, deriveVerticalConnectionDesign(stair, [ground, upper]), ground.id, [ground, upper]);
+    const upperGeometry = resolveVerticalPlanGeometryMm(stair, deriveVerticalConnectionDesign(stair, [ground, upper]), upper.id, [ground, upper]);
+    expect(groundGeometry?.kind).toBe('stair');
+    expect(upperGeometry?.kind).toBe('stair');
+    if (groundGeometry?.kind !== 'stair' || upperGeometry?.kind !== 'stair') throw new Error('expected stair projection');
+    expect(polygonEdgesInDxf(groundLines, 'VERTICAL_STAIR', groundGeometry.envelope.polygon, project.depth)).toBe(true);
+    expect(polygonEdgesInDxf(upperLines, 'VERTICAL_STAIR', upperGeometry.envelope.polygon, project.depth)).toBe(true);
+    expect(groundGeometry.envelope.rotationMilliDegrees).toBe(-162_935);
+    expect(groundDxf).not.toContain('NaN');
+    expect(upperDxf).not.toContain('NaN');
+  });
+
+  it('exports served intermediate floors, reverse travel and rotated EV lobbies from shared plan geometry', async () => {
+    const project = { ...createDefaultProject('retail'), frontage: 12, depth: 12 };
+    const levels: Level[] = [
+      { id: 'level-ground', name: '1F', elevation: 0, height: 3.6, locked: false },
+      { id: 'level-middle', name: '2F', elevation: 3.6, height: 3.4, locked: false },
+      { id: 'level-top', name: '3F', elevation: 7, height: 3.2, locked: false },
+    ];
+    const stair: VerticalConnection = {
+      id: 'stair-mid', name: 'Three-floor stair', kind: 'stair',
+      fromLevelId: 'level-ground', toLevelId: 'level-top',
+      from: { x: 3, y: 4 }, to: { x: 6, y: 4 }, width: 2.5, depth: 4,
+      stairSpecification: { clearWidth: 1.2, treadDepth: 0.28, riserHeight: 0.18, riserCount: 40, landingDepth: 1.2, guardHeight: 1.1 },
+      direction: 'both', accessible: false, locked: false,
+    };
+    const elevator: VerticalConnection = {
+      id: 'ev-mid', name: 'Three-floor EV', kind: 'elevator',
+      fromLevelId: 'level-ground', toLevelId: 'level-top',
+      from: { x: 8, y: 4 }, to: { x: 8.02, y: 4 }, width: 2.2, depth: 2.4,
+      elevatorSpecification: { shaftWidth: 2.2, shaftDepth: 2.4, carClearWidth: 1.4, carClearDepth: 1.3, doorClearWidth: 1, frontClearDepth: 1.5 },
+      direction: 'both', accessible: true, locked: false,
+    };
+    const document = makeDocument(project, [], [], [], { levels, verticalConnections: [stair, elevator] });
+    const middleDxf = await dxfBlob(document, { levelId: 'level-middle' }).text();
+    const middleLines = dxfLines(middleDxf);
+    const middleTexts = dxfTextValues(middleDxf);
+    const stairGeometry = resolveVerticalPlanGeometryMm(stair, deriveVerticalConnectionDesign(stair, levels), 'level-middle', levels);
+    const elevatorGeometry = resolveVerticalPlanGeometryMm(elevator, deriveVerticalConnectionDesign(elevator, levels), 'level-middle', levels);
+
+    expect(stairGeometry?.kind).toBe('stair');
+    expect(elevatorGeometry?.kind).toBe('elevator');
+    if (stairGeometry?.kind !== 'stair' || elevatorGeometry?.kind !== 'elevator' || elevatorGeometry.stopKind !== 'served') throw new Error('expected served vertical projections');
+    expect(stairGeometry.envelope.rotationMilliDegrees).toBe(-90_000);
+    expect(elevatorGeometry.lobby.rotationMilliDegrees).toBe(-90_000);
+    expect(polygonEdgesInDxf(middleLines, 'VERTICAL_STAIR', stairGeometry.envelope.polygon, project.depth)).toBe(true);
+    expect(polygonEdgesInDxf(middleLines, 'VERTICAL_STAIR', stairGeometry.intermediateLanding!.polygon, project.depth)).toBe(true);
+    stairGeometry.flights.forEach((flight) => expect(polygonEdgesInDxf(middleLines, 'VERTICAL_STAIR', flight.footprint.polygon, project.depth)).toBe(true));
+    expect(polygonEdgesInDxf(middleLines, 'VERTICAL_CLEARANCE', elevatorGeometry.lobby.polygon, project.depth)).toBe(true);
+    expect(middleTexts.some((value) => value.startsWith(`VERTICAL STAIR ID stair-mid UP/DN SEG ${stairGeometry.segmentId}`))).toBe(true);
+    expect(middleTexts.find((value) => value.startsWith(`VERTICAL ELEVATOR ID ev-mid STOP ${elevatorGeometry.stopId}`))).toContain(' UP/DN W2200 D2400 CAR1400x1300 DOOR1000x2100 SILL160/GAP30 PIT1400 OVR3800 CLEAR1500 ACCESSIBLE');
+
+    const reverse: VerticalConnection = { ...stair, id: 'stair-reverse', fromLevelId: 'level-top', toLevelId: 'level-ground', direction: 'from-to' };
+    const reverseDxf = await dxfBlob(makeDocument(project, [], [], [], { levels, verticalConnections: [reverse] }), { levelId: 'level-middle' }).text();
+    const reverseTexts = dxfTextValues(reverseDxf);
+    expect(reverseTexts.some((value) => value.startsWith('VERTICAL STAIR ID stair-reverse DN SEG '))).toBe(true);
+    expect(reverseTexts.some((value) => value.startsWith('VERTICAL STAIR ID stair-reverse UP '))).toBe(false);
+    expect(reverseDxf).not.toContain('NaN');
+  });
+
+  it('exports the shared opening geometry for explicit swing side, handing and leaf count on a slanted wall', async () => {
+    const document = makeDocument(createDefaultProject('retail'), [], [], []);
+    const level = document.levels[0];
+    const wall: Wall = {
+      id: 'slanted_host', name: 'Slanted host', levelId: level.id,
+      start: { x: 2, y: 2 }, end: { x: 8, y: 5 },
+      thickness: 0.18, height: 3, baseOffset: 0, phase: 'new', locked: false,
+    };
+    document.walls = [wall];
+
+    const pointClose = (first: { x: number; y: number }, second: { x: number; y: number }) => (
+      Math.abs(first.x - second.x) <= 0.002 && Math.abs(first.y - second.y) <= 0.002
+    );
+    const containsSegment = (entities: DxfLineEntity[], segment: DraftSegment2D) => {
+      const start = { x: segment.start.x, y: document.project.depth - segment.start.y };
+      const end = { x: segment.end.x, y: document.project.depth - segment.end.y };
+      return entities.some((entity) => (
+        pointClose({ x: entity.x1, y: entity.y1 }, start) && pointClose({ x: entity.x2, y: entity.y2 }, end)
+      ) || (
+        pointClose({ x: entity.x1, y: entity.y1 }, end) && pointClose({ x: entity.x2, y: entity.y2 }, start)
+      ));
+    };
+    const assertOpeningGeometry = async (opening: Opening) => {
+      document.openings = [opening];
+      const geometry = buildOpeningPlanGeometry(wall, opening);
+      expect(geometry).not.toBeNull();
+      const entities = dxfLines(await dxfBlob(document).text())
+        .filter((entity) => entity.layer === 'OPENING_DOOR');
+      geometry!.jambCenterlines.forEach((segment) => expect(containsSegment(entities, segment)).toBe(true));
+      geometry!.leafBodies.forEach((body) => expect(containsSegment(entities, body.centerline)).toBe(true));
+      geometry!.slidingTracks.forEach((segment) => expect(containsSegment(entities, segment)).toBe(true));
+      geometry!.slidingPanels.forEach((body) => expect(containsSegment(entities, body.centerline)).toBe(true));
+      return geometry!;
+    };
+    const base: Opening = {
+      id: 'slanted_door', name: 'Slanted door', kind: 'door', hostWallId: wall.id,
+      offset: 3, width: 1.2, height: 2.1, sillHeight: 0,
+      handing: 'right', operation: 'swing-in', opensToward: 'negative-normal', leafCount: 1, locked: false,
+    };
+
+    const negative = await assertOpeningGeometry(base);
+    const positive = await assertOpeningGeometry({ ...base, opensToward: 'positive-normal' });
+    expect(negative.leafBodies[0].centerline.end).not.toEqual(positive.leafBodies[0].centerline.end);
+
+    const double = await assertOpeningGeometry({ ...base, id: 'double_door', width: 1.8, leafCount: 2, handing: 'left' });
+    expect(double.leafBodies).toHaveLength(2);
+
+    const sliding = await assertOpeningGeometry({ ...base, id: 'sliding_door', width: 1.8, operation: 'sliding', leafCount: 2 });
+    expect(sliding.slidingPanels).toHaveLength(2);
+  });
+
+  it('neutralizes spreadsheet formulas after leading whitespace and identifies every CSV row by level', async () => {
+    const project = { ...createDefaultProject('retail'), name: 'CSV security' };
+    const document = makeDocument(project, [], [], []);
+    const ground = { ...document.levels[0], name: 'Ground' };
+    const second: Level = { id: 'level_second', name: 'Second', elevation: 3.5, height: 3.2, locked: false };
+    document.levels = [ground, second];
+    document.zones = [
+      { ...zone('zone_ground', ground.id, '=1+1'), notes: '  +SUM(A1:A2)' },
+      { ...zone('zone_second', second.id, '@command', 3), notes: '-2+3' },
+    ];
+    document.fixtures = [
+      { ...fixture('fixture_ground', ground.id, '+fixture'), manufacturer: '\t-CMD', sourceUrl: '@external' },
+      { ...fixture('fixture_second', second.id, '-fixture', 3), model: '=MODEL' },
+    ];
+
+    const zonesBlob = zonesCsvBlob(document);
+    const fixturesBlob = fixturesCsvBlob(document);
+    const zonesAll = await zonesBlob.text();
+    const fixturesAll = await fixturesBlob.text();
+    const zonesSecond = await zonesCsvBlob(document, { levelId: second.id }).text();
+    const fixturesSecond = await fixturesCsvBlob(document, { levelId: second.id }).text();
+
+    expect([...new Uint8Array(await zonesBlob.arrayBuffer()).slice(0, 3)]).toEqual([0xef, 0xbb, 0xbf]);
+    expect([...new Uint8Array(await fixturesBlob.arrayBuffer()).slice(0, 3)]).toEqual([0xef, 0xbb, 0xbf]);
+    expect(zonesAll.startsWith('番号,ゾーンID,階ID,階名')).toBe(true);
+    expect(fixturesAll.startsWith('番号,什器ID,階ID,階名')).toBe(true);
+    expect(zonesAll).toContain(`1,${document.zones[0].id},${ground.id},${ground.name}`);
+    expect(fixturesAll).toContain(`1,${document.fixtures[0].id},${ground.id},${ground.name}`);
+    expect(zonesAll).toContain("'=1+1");
+    expect(zonesAll).toContain("'  +SUM(A1:A2)");
+    expect(zonesAll).toContain("'@command");
+    expect(zonesAll).toContain("'-2+3");
+    expect(fixturesAll).toContain("'+fixture");
+    expect(fixturesAll).toContain("'\t-CMD");
+    expect(fixturesAll).toContain("'@external");
+    expect(fixturesAll).toContain("'=MODEL");
+    expect(zonesAll).toContain(`${ground.id},${ground.name}`);
+    expect(zonesAll).toContain(`${second.id},${second.name}`);
+    expect(zonesSecond).toContain("'@command");
+    expect(zonesSecond).not.toContain("'=1+1");
+    expect(fixturesSecond).toContain("'-fixture");
+    expect(fixturesSecond).not.toContain("'+fixture");
+  });
+
+  it('uses a building denominator and explicit level names in all-floor tabular summaries', async () => {
+    const project = { ...createDefaultProject('retail'), frontage: 10, depth: 10 };
+    const document = makeDocument(project, [], [], []);
+    const ground = { ...document.levels[0], name: 'Ground' };
+    const second: Level = { id: 'level_second', name: 'Second', elevation: 3.5, height: 3.2, locked: false };
+    document.levels = [ground, second];
+    document.zones = [
+      { ...zone('ground_full', ground.id, 'Ground full'), width: 10, depth: 10 },
+      { ...zone('second_full', second.id, 'Second full'), width: 10, depth: 10 },
+    ];
+
+    const allRows = (await zonesCsvBlob(document).text()).trim().split(/\r?\n/).slice(1);
+    const floorRows = (await zonesCsvBlob(document, { levelId: ground.id }).text()).trim().split(/\r?\n/).slice(1);
+    const allRatios = allRows.map((row) => Number(row.split(',')[11]));
+    const floorRatios = floorRows.map((row) => Number(row.split(',')[11]));
+    const markdown = summaryMarkdown(document, { issues: [], score: 100 });
+
+    expect(allRatios).toEqual([50, 50]);
+    expect(allRatios.reduce((sum, ratio) => sum + ratio, 0)).toBe(100);
+    expect(floorRatios).toEqual([100]);
+    expect(markdown).toContain('| # | 階 | 名称 |');
+    expect(markdown).toContain('| 1 | Ground | Ground full |');
+    expect(markdown).toContain('| 2 | Second | Second full |');
+    expect(markdown).toContain('階別外形の正味合計 200.0㎡');
+  });
+
+  it('exports every v4 outer and courtyard ring per level and totals level overrides', async () => {
+    const ground: Level = { id: 'level_ground', name: 'Ground', elevation: 0, height: 3.2, locked: false };
+    const second: Level = { id: 'level_second', name: 'Second', elevation: 3.5, height: 3.2, locked: false };
+    const project: StoreProject = {
+      ...createDefaultProject('retail'),
+      frontage: 18,
+      depth: 10,
+      footprint: {
+        schemaVersion: 4,
+        coordinateUnit: 'm',
+        base: {
+          id: 'set-ground',
+          regions: [
+            {
+              id: 'main',
+              outer: { id: 'main-outer', points: [{ x: 0, y: 0 }, { x: 10, y: 0 }, { x: 10, y: 8 }, { x: 0, y: 8 }] },
+              holes: [{ id: 'courtyard', points: [{ x: 3, y: 2 }, { x: 3, y: 5 }, { x: 6, y: 5 }, { x: 6, y: 2 }] }],
+            },
+            {
+              id: 'annex',
+              outer: { id: 'annex-outer', points: [{ x: 12, y: 1 }, { x: 17, y: 1 }, { x: 17, y: 4 }, { x: 12, y: 4 }] },
+              holes: [],
+            },
+          ],
+        },
+        levelOverrides: [{
+          id: 'override-second',
+          levelId: second.id,
+          footprint: {
+            id: 'set-second',
+            regions: [{
+              id: 'second-main',
+              outer: { id: 'second-outer', points: [{ x: 1, y: 1 }, { x: 7, y: 1 }, { x: 7, y: 5 }, { x: 1, y: 5 }] },
+              holes: [],
+            }],
+          },
+        }],
+      },
+    };
+    const document = makeDocument(project, [], [], [], { levels: [ground, second] });
+    const groundDxf = await dxfBlob(document, { levelId: ground.id }).text();
+    const secondDxf = await dxfBlob(document, { levelId: second.id }).text();
+    const groundSvg = await (await svgBlob(document, { levelId: ground.id })).text();
+    const secondSvg = await (await svgBlob(document, { levelId: second.id })).text();
+    const groundEntities = dxfLines(groundDxf);
+    const secondEntities = dxfLines(secondDxf);
+    const groundFacade = deriveFacadeDesign({ project, level: ground, walls: [], openings: [], storeyRole: 'base' });
+    const secondFacade = deriveFacadeDesign({ project, level: second, walls: [], openings: [], storeyRole: 'top' });
+    const markdown = summaryMarkdown(document, { issues: [], score: 100 });
+
+    expect(groundEntities.filter((entity) => entity.layer === 'SHELL')).toHaveLength(8);
+    expect(groundEntities.filter((entity) => entity.layer === 'SHELL_VOID')).toHaveLength(4);
+    expect(secondEntities.filter((entity) => entity.layer === 'SHELL')).toHaveLength(4);
+    expect(secondEntities.filter((entity) => entity.layer === 'SHELL_VOID')).toHaveLength(0);
+    expect(groundFacade.ok).toBe(true);
+    expect(secondFacade.ok).toBe(true);
+    if (!groundFacade.ok || !secondFacade.ok) throw new Error('Facade parity fixture must derive.');
+    expect(groundEntities.filter((entity) => entity.layer === 'FACADE')).toHaveLength(groundFacade.design.facadeElevations.length);
+    expect(secondEntities.filter((entity) => entity.layer === 'FACADE')).toHaveLength(secondFacade.design.facadeElevations.length);
+    groundFacade.design.edges.forEach((edge) => {
+      expect(facadeEdgeInDxf(groundEntities, edge, project.depth)).toBe(true);
+      expect(groundSvg).toContain(`data-facade-edge-id="${edge.id}" data-footprint-region-id="${edge.regionId}" data-footprint-ring-id="${edge.ringId}" data-footprint-ring-role="${edge.ringRole}"`);
+    });
+    secondFacade.design.edges.forEach((edge) => {
+      expect(facadeEdgeInDxf(secondEntities, edge, project.depth)).toBe(true);
+      expect(secondSvg).toContain(`data-facade-edge-id="${edge.id}" data-footprint-region-id="${edge.regionId}" data-footprint-ring-id="${edge.ringId}" data-footprint-ring-role="${edge.ringRole}"`);
+    });
+    const groundBoundaryComments = dxfComments(groundDxf).filter((comment) => comment.startsWith('FACADE_BOUNDARY '));
+    const secondBoundaryComments = dxfComments(secondDxf).filter((comment) => comment.startsWith('FACADE_BOUNDARY '));
+    expect(groundBoundaryComments).toHaveLength(groundFacade.design.facadeElevations.length);
+    expect(secondBoundaryComments).toHaveLength(secondFacade.design.facadeElevations.length);
+    groundFacade.design.edges.forEach((edge) => {
+      const identity = groundBoundaryComments.find((candidate) => candidate.endsWith(` EDGE ${edge.id}`));
+      const lineage = dxfComments(groundDxf).find((candidate) => candidate.startsWith(`FACADE_BOUNDARY_LINEAGE EDGE ${edge.id} `));
+      const geometry = dxfComments(groundDxf).find((candidate) => candidate.startsWith(`FACADE_BOUNDARY_MM EDGE ${edge.id} `));
+      expect(identity).toBeDefined();
+      expect(lineage).toContain(` SET ${edge.footprintSetId} REGION ${edge.regionId} RING ${edge.ringId} ROLE ${edge.ringRole.toUpperCase()} INDEX ${edge.edgeIndex}`);
+      expect(geometry).toContain(` START ${edge.start.xMm},${edge.start.yMm} END ${edge.end.xMm},${edge.end.yMm} LENGTH ${edge.lengthMm}`);
+    });
+    secondFacade.design.edges.forEach((edge) => {
+      expect(secondBoundaryComments.some((candidate) => candidate.endsWith(` EDGE ${edge.id}`))).toBe(true);
+      const geometry = dxfComments(secondDxf).find((candidate) => candidate.startsWith(`FACADE_BOUNDARY_MM EDGE ${edge.id} `));
+      expect(geometry).toContain(` START ${edge.start.xMm},${edge.start.yMm} END ${edge.end.xMm},${edge.end.yMm} LENGTH ${edge.lengthMm}`);
+    });
+    expect(groundDxf).not.toMatch(/[^\x00-\x7f]/);
+    expect(secondDxf).not.toMatch(/[^\x00-\x7f]/);
+    expect(markdown).toContain('階別外形の正味合計 110.0㎡');
+  });
+
+  it('round-trips arbitrarily long Unicode facade lineage through chunked ASCII DXF comments', async () => {
+    const level: Level = { id: 'level_long_lineage', name: 'Long lineage', elevation: 0, height: 3.4, locked: false };
+    const setId = `set-${'s'.repeat(120)}-東京`;
+    const regionId = `region-${'r'.repeat(118)}-中庭`;
+    const ringId = `ring-${'g'.repeat(116)}-外周`;
+    const project: StoreProject = {
+      ...createDefaultProject('retail'),
+      frontage: 9,
+      depth: 7,
+      footprint: {
+        schemaVersion: 4,
+        coordinateUnit: 'm',
+        base: {
+          id: setId,
+          regions: [{
+            id: regionId,
+            outer: { id: ringId, points: [{ x: 0, y: 0 }, { x: 9, y: 0 }, { x: 9, y: 7 }, { x: 0, y: 7 }] },
+            holes: [],
+          }],
+        },
+        levelOverrides: [],
+      },
+    };
+    const document = makeDocument(project, [], [], [], { levels: [level] });
+    const dxf = await dxfBlob(document, { levelId: level.id }).text();
+    const svg = await (await svgBlob(document, { levelId: level.id })).text();
+    const facade = deriveFacadeDesign({ project, level, walls: [], openings: [], storeyRole: 'base' });
+    expect(facade.ok).toBe(true);
+    if (!facade.ok) throw new Error('Long-lineage facade fixture must derive.');
+    const lineage = dxfLosslessFacadeLineage(dxf);
+
+    expect(lineage).toHaveLength(facade.design.facadeElevations.length);
+    facade.design.facadeElevations.forEach((elevation, index) => {
+      const edge = facade.design.edges.find((candidate) => candidate.id === elevation.edgeId);
+      expect(edge).toBeDefined();
+      if (!edge) return;
+      const reference = `F${String(index).padStart(4, '0')}`;
+      expect(lineage.get(reference)).toEqual(new Map([
+        ['ELEVATION', elevation.id],
+        ['EDGE', edge.id],
+        ['SET', setId],
+        ['REGION', regionId],
+        ['RING', ringId],
+        ['ROLE', edge.ringRole.toUpperCase()],
+        ['INDEX', String(edge.edgeIndex)],
+      ]));
+      expect(svg).toContain(`data-facade-edge-id="${edge.id}" data-footprint-region-id="${regionId}" data-footprint-ring-id="${ringId}"`);
+    });
+    expect(dxfComments(dxf).filter((comment) => comment.startsWith('FACADE_BOUNDARY_MM_V2 '))).toHaveLength(facade.design.facadeElevations.length);
+    expect(dxfComments(dxf).every((comment) => comment.length <= 160)).toBe(true);
+    expect(dxf).not.toMatch(/[^\x00-\x7f]/);
+  });
+
+  it('creates a CRC-valid non-empty all-level ZIP without cross-level drawing contamination', async () => {
+    const project = { ...createDefaultProject('retail'), name: 'ZIP integration' };
+    const ground: Level = { id: 'level_ground', name: 'Ground', elevation: 0, height: 3.2, locked: false };
+    const second: Level = { id: 'level_second', name: 'Second', elevation: 3.5, height: 1.95, locked: false };
+    const groundWall: Wall = { id: 'wall_ground', name: 'Ground wall', levelId: ground.id, start: { x: 1, y: 2 }, end: { x: 7, y: 2 }, thickness: 0.15, height: 3, baseOffset: 0, phase: 'new', locked: false };
+    const secondWall: Wall = { ...groundWall, id: 'wall_second', name: 'Second wall', levelId: second.id, start: { x: 1, y: 7 }, end: { x: 7, y: 7 } };
+    const document = makeDocument(
+      project,
+      [zone('zone_ground', ground.id, 'Ground zone'), zone('zone_second', second.id, 'Second zone', 4)],
+      [fixture('fixture_ground', ground.id, 'Ground fixture'), fixture('fixture_second', second.id, 'Second fixture', 4)],
+      [],
+      {
+        levels: [ground, second],
+        walls: [groundWall, secondWall],
+        assets: [
+          { id: 'asset_ground', name: 'ground.png', mimeType: 'image/png', storageKey: 'blob_ground', byteLength: 8, updatedAt: '2026-01-01T00:00:00.000Z' },
+          { id: 'asset_second', name: 'second.png', mimeType: 'image/png', storageKey: 'blob_second', byteLength: 8, updatedAt: '2026-01-01T00:00:00.000Z' },
+          { id: 'asset_unused', name: 'unused.png', mimeType: 'image/png', storageKey: 'blob_unused', byteLength: 4, updatedAt: '2026-01-01T00:00:00.000Z' },
+        ],
+        underlays: [
+          { id: 'underlay_ground', name: 'Ground underlay', levelId: ground.id, assetModelId: 'asset_ground', x: 0, y: 0, scale: 1, rotation: 0, opacity: 0.3, visible: true, locked: true },
+          { id: 'underlay_second', name: 'Second underlay', levelId: second.id, assetModelId: 'asset_second', x: 0, y: 0, scale: 1, rotation: 0, opacity: 0.3, visible: true, locked: true },
+        ],
+      },
+    );
+    const loadAssetBlob = async (key: string) => key === 'blob_unused' ? null : validPngBlob();
+    const renderPng = async (_document: typeof document, options: { levelId?: string }) => new Blob([`PNG:${options.levelId}`], { type: 'image/png' });
+    const pdfValidationByScope = new Map<string, ValidationResult>();
+    const renderDrawingPdf = async (scopedDocument: typeof document, options: { levelId?: string }) => new Blob([
+      JSON.stringify(pdfArtifactLineage(scopedDocument, 'a3-jis-plan', options.levelId)),
+    ], { type: 'application/pdf' });
+    const renderPdf = async (scopedDocument: typeof document, scopedValidation: ValidationResult, preview: Blob | null, options: { levelId?: string }) => {
+      pdfValidationByScope.set(options.levelId ?? 'building', scopedValidation);
+      return new Blob([JSON.stringify({
+        ...pdfArtifactLineage(scopedDocument, options.levelId ? 'a4-level-report' : 'a4-building-report', options.levelId),
+        preview: preview ? 'preview' : 'plan',
+      })], { type: 'application/pdf' });
+    };
+    const archiveBlob = await zipBlob(
+      document,
+      { issues: [], score: 100 },
+      minimalGlbBlob(),
+      new Blob(['3D'], { type: 'image/png' }),
+      { loadAssetBlob, renderPng, renderDrawingPdf, renderPdf },
+    );
+    const archive = await JSZip.loadAsync(await archiveBlob.arrayBuffer(), { checkCRC32: true });
+    const root = `${fileStem(project, document.updatedAt)}/`;
+    const groundPath = `${root}drawings/levels/01_Ground/`;
+    const secondPath = `${root}drawings/levels/02_Second/`;
+
+    expect(archive.file(`${root}drawings/plan.svg`)).toBeNull();
+    for (const path of [groundPath, secondPath]) {
+      for (const filename of ['plan.svg', 'plan.png', 'plan.dxf', 'plan-a3.pdf', 'plan.pdf']) {
+        const file = archive.file(`${path}${filename}`);
+        expect(file, `${path}${filename}`).not.toBeNull();
+        expect((await file!.async('uint8array')).byteLength).toBeGreaterThan(0);
+      }
+    }
+    const groundSvg = await archive.file(`${groundPath}plan.svg`)!.async('string');
+    const secondSvg = await archive.file(`${secondPath}plan.svg`)!.async('string');
+    expect(groundSvg).toContain('data-wall-id="wall_ground"');
+    expect(groundSvg).not.toContain('data-wall-id="wall_second"');
+    expect(groundSvg).toContain('data-underlay-id="underlay_ground"');
+    expect(groundSvg).not.toContain('data-underlay-id="underlay_second"');
+    expect(secondSvg).toContain('data-wall-id="wall_second"');
+    expect(secondSvg).not.toContain('data-wall-id="wall_ground"');
+    expect(secondSvg).toContain('data-underlay-id="underlay_second"');
+    expect(secondSvg).not.toContain('data-underlay-id="underlay_ground"');
+    expect(await archive.file(`${groundPath}plan.png`)!.async('string')).toBe(`PNG:${ground.id}`);
+    expect(await archive.file(`${secondPath}plan.png`)!.async('string')).toBe(`PNG:${second.id}`);
+    const groundA3Lineage = JSON.parse(await archive.file(`${groundPath}plan-a3.pdf`)!.async('string'));
+    const secondA3Lineage = JSON.parse(await archive.file(`${secondPath}plan-a3.pdf`)!.async('string'));
+    const groundA4Lineage = JSON.parse(await archive.file(`${groundPath}plan.pdf`)!.async('string'));
+    const secondA4Lineage = JSON.parse(await archive.file(`${secondPath}plan.pdf`)!.async('string'));
+    expect(groundA3Lineage).toEqual(pdfArtifactLineage(document, 'a3-jis-plan', ground.id));
+    expect(secondA3Lineage).toEqual(pdfArtifactLineage(document, 'a3-jis-plan', second.id));
+    expect(groundA4Lineage).toEqual({ ...pdfArtifactLineage(document, 'a4-level-report', ground.id), preview: 'plan' });
+    expect(secondA4Lineage).toEqual({ ...pdfArtifactLineage(document, 'a4-level-report', second.id), preview: 'plan' });
+    expect(groundA3Lineage.fileId).not.toBe(secondA3Lineage.fileId);
+    expect(groundA4Lineage.fileId).not.toBe(secondA4Lineage.fileId);
+    expect(groundA3Lineage.fileId).not.toBe(groundA4Lineage.fileId);
+    expect(pdfArtifactLineage(document, 'a3-jis-plan', ground.id)).toEqual(
+      pdfArtifactLineage(document, 'a3-jis-plan', ground.id),
+    );
+    for (const lineage of [groundA3Lineage, secondA3Lineage, groundA4Lineage, secondA4Lineage]) {
+      expect(lineage.fileId).toMatch(/^[0-9a-f]{32}$/);
+      expect(lineage.title).toContain(`project:${project.id}`);
+      expect(lineage.title).toContain(`level:${lineage.levelId}`);
+      expect(lineage.title).toContain(lineage.drawingProfile);
+      expect(lineage.subject).toContain(`profile=${lineage.drawingProfile}`);
+      expect(lineage.subject).toContain(`projectId=${project.id}`);
+      expect(lineage.subject).toContain(`levelId=${lineage.levelId}`);
+    }
+    expect(pdfValidationByScope.get(ground.id)?.issues.some((issue) => issue.ruleId === 'geometry.level.minimum-height')).toBe(false);
+    expect(pdfValidationByScope.get(second.id)?.issues.some((issue) => issue.ruleId === 'geometry.level.minimum-height' && issue.levelId === second.id)).toBe(true);
+    expect(pdfValidationByScope.get('building')?.issues.some((issue) => issue.ruleId === 'geometry.level.minimum-height' && issue.levelId === second.id)).toBe(true);
+    const buildingA4Lineage = JSON.parse(await archive.file(`${root}project/report.pdf`)!.async('string'));
+    expect(buildingA4Lineage).toEqual({
+      ...pdfArtifactLineage(document, 'a4-building-report'),
+      preview: 'preview',
+    });
+    const groundDxf = await archive.file(`${groundPath}plan.dxf`)!.async('string');
+    const secondDxf = await archive.file(`${secondPath}plan.dxf`)!.async('string');
+    expect(groundDxf).toContain('LEVEL Ground');
+    expect(groundDxf).not.toContain('LEVEL Second');
+    expect(secondDxf).toContain('LEVEL Second');
+    expect(secondDxf).not.toContain('LEVEL Ground');
+    expect(await archive.file(`${root}project/zones.csv`)!.async('string')).toContain(`${second.id},${second.name}`);
+    expect(await archive.file(`${root}project/fixtures.csv`)!.async('string')).toContain(`${ground.id},${ground.name}`);
+    expect(archive.file(`${root}project/floorplan.json`)).not.toBeNull();
+    expect(archive.file(`${root}project/project.json`)).toBeNull();
+    expect(await archive.file(`${root}README.txt`)!.async('string')).toContain('全館表紙＋全階ページの統合レポートPDF');
+    expect(archive.file(`${root}assets/underlays/asset_ground_ground.png`)).not.toBeNull();
+    expect(archive.file(`${root}assets/underlays/asset_second_second.png`)).not.toBeNull();
+    expect(Object.keys(archive.files).some((path) => path.includes('asset_unused'))).toBe(false);
+    expect(archive.file(`${root}models/scene.glb`)).not.toBeNull();
+    expect(archive.file(`${root}models/store.glb`)).toBeNull();
+
+    const nonDirectoryFiles = Object.values(archive.files).filter((entry) => !entry.dir);
+    for (const file of nonDirectoryFiles) expect((await file.async('uint8array')).byteLength).toBeGreaterThan(0);
+  });
+
+  it('omits corrupt or metadata-mismatched binary artifacts while preserving the complete 2D package', async () => {
+    const document = makeDocument(createDefaultProject('retail'), [], [], []);
+    const level = document.levels[0];
+    document.updatedAt = '2026-02-03T04:05:06.000Z';
+    document.assets = [
+      { id: 'asset_corrupt', name: 'corrupt.png', mimeType: 'image/png', storageKey: 'blob_corrupt', byteLength: 8, updatedAt: document.updatedAt },
+      { id: 'asset_mismatch', name: 'mismatch.png', mimeType: 'image/png', storageKey: 'blob_mismatch', byteLength: 9, updatedAt: document.updatedAt },
+    ];
+    document.underlays = document.assets.map((asset, index) => ({
+      id: `underlay_${index}`,
+      name: asset.name,
+      levelId: level.id,
+      assetModelId: asset.id,
+      x: 0,
+      y: 0,
+      scale: 1,
+      rotation: 0,
+      opacity: 0.5,
+      visible: true,
+      locked: true,
+    }));
+    const archiveBlob = await zipBlob(
+      document,
+      { issues: [], score: 100 },
+      new Blob(['not a glb'], { type: 'model/gltf-binary' }),
+      null,
+      {
+        loadAssetBlob: async (key) => key === 'blob_corrupt' ? new Blob(['12345678'], { type: 'image/png' }) : validPngBlob(),
+        renderPng: async () => new Blob(['PLAN PNG'], { type: 'image/png' }),
+        renderDrawingPdf: async () => new Blob(['A3 PDF'], { type: 'application/pdf' }),
+        renderPdf: async () => new Blob(['PDF'], { type: 'application/pdf' }),
+      },
+    );
+    const archive = await JSZip.loadAsync(await archiveBlob.arrayBuffer(), { checkCRC32: true });
+    const root = `${fileStem(document.project, document.updatedAt)}/`;
+    const planSvg = await archive.file(`${root}drawings/levels/01_${level.name}/plan.svg`)!.async('string');
+    const readme = await archive.file(`${root}README.txt`)!.async('string');
+
+    expect(planSvg).not.toContain('data-underlay-id=');
+    expect(Object.keys(archive.files).some((path) => path.includes('asset_corrupt') || path.includes('asset_mismatch'))).toBe(false);
+    expect(archive.file(`${root}models/scene.glb`)).toBeNull();
+    expect(archive.file(`${root}project/floorplan.json`)).not.toBeNull();
+    expect(readme).toContain('3Dモデル: 未収録');
+  });
+
+  it('rebuilds byte-identical ZIP envelopes from the same document and renderer outputs', async () => {
+    const document = makeDocument(createDefaultProject('retail'), [], [], []);
+    document.updatedAt = '2026-02-03T04:05:06.000Z';
+    const options = {
+      renderPng: async () => new Blob(['PLAN PNG'], { type: 'image/png' }),
+      renderDrawingPdf: async () => new Blob(['A3 PDF'], { type: 'application/pdf' }),
+      renderPdf: async () => new Blob(['PDF'], { type: 'application/pdf' }),
+    };
+    const first = new Uint8Array(await (await zipBlob(document, { issues: [], score: 100 }, minimalGlbBlob(), null, options)).arrayBuffer());
+    const second = new Uint8Array(await (await zipBlob(document, { issues: [], score: 100 }, minimalGlbBlob(), null, options)).arrayBuffer());
+
+    expect(second).toEqual(first);
+  });
+
+  it.each([
+    ['both 3D artifacts', true, true],
+    ['preview only', true, false],
+    ['GLB only', false, true],
+    ['neither 3D artifact', false, false],
+  ])('keeps the expanded ZIP and README truthful when it contains %s', async (_label, includePreview, includeGlb) => {
+    const document = makeDocument(createDefaultProject('retail'), [], [], []);
+    const preview = includePreview ? new Blob(['PNG'], { type: 'image/png' }) : null;
+    const glb = includeGlb ? minimalGlbBlob() : null;
+    const archiveBlob = await zipBlob(document, { issues: [], score: 100 }, glb, preview, {
+      renderPng: async () => new Blob(['PLAN PNG'], { type: 'image/png' }),
+      renderDrawingPdf: async () => new Blob(['A3 PDF'], { type: 'application/pdf' }),
+      renderPdf: async () => new Blob(['PDF'], { type: 'application/pdf' }),
+    });
+    const archive = await JSZip.loadAsync(await archiveBlob.arrayBuffer(), { checkCRC32: true });
+    const root = `${fileStem(document.project, document.updatedAt)}/`;
+    const readme = await archive.file(`${root}README.txt`)!.async('string');
+
+    expect(archive.file(`${root}views/3d-preview.png`) !== null).toBe(includePreview);
+    expect(archive.file(`${root}models/scene.glb`) !== null).toBe(includeGlb);
+    if (includePreview) {
+      expect(readme).toContain('views/3d-preview.png  3Dビュー画像 (PNG)');
+      expect(readme).not.toContain('3Dビュー画像: 未収録');
+    } else {
+      expect(readme).toContain('3Dビュー画像: 未収録（3D初期化/生成失敗でも2D出力は継続）');
+      expect(readme).not.toContain('views/3d-preview.png');
+    }
+    if (includeGlb) {
+      expect(readme).toContain('models/scene.glb  3Dモデル (glTF Binary, 単位m)');
+      expect(readme).not.toContain('3Dモデル: 未収録');
+    } else {
+      expect(readme).toContain('3Dモデル: 未収録（3D初期化/生成失敗でも2D出力は継続）');
+      expect(readme).not.toContain('models/scene.glb');
+    }
+  });
+});

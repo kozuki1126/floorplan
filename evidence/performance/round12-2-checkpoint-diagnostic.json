@@ -1,0 +1,726 @@
+{
+  "schemaVersion": 1,
+  "kind": "floorplan-quality-transition-gate-measurement",
+  "generatedAt": "2026-08-09T12:32:25.947Z",
+  "runId": "12b521c9-f3a4-41f9-ac06-b89851ae0010",
+  "gateEligible": false,
+  "contract": {
+    "id": "floorplan-quality-transition-gate",
+    "version": 1,
+    "cohortCount": 1,
+    "requiredCohortCount": 3,
+    "scenarioOrder": [
+      "presentation-cold",
+      "work-warm",
+      "presentation-warm"
+    ],
+    "thresholdsMs": {
+      "feedback": 100,
+      "core": 1000,
+      "enhanced": 2000,
+      "maximumLongTask": 100
+    },
+    "aggregation": "maximum-of-all-required-samples",
+    "attemptPolicy": "exactly-once-no-retry-no-discard",
+    "coldDefinition": "new-browser-process + empty-unique-profile + disabled-HTTP-cache + cleared-origin-storage/service-workers + disabled-browser-GPU-shader-disk-cache",
+    "warmDefinition": "exactly-one reverse/forward transition in the same cohort immediately after its cold transition; no page reload and no second warm-up cycle"
+  },
+  "build": {
+    "sha256": "92a1eff9cf987aa53709dcd0cbb35c00821512f758b6ca78289711d439e5acf7",
+    "bytes": 3356189,
+    "file": "dist/index.html"
+  },
+  "server": {
+    "ownedProcess": true,
+    "processId": 11712,
+    "origin": "http://127.0.0.1:54741",
+    "documentSha256": "92a1eff9cf987aa53709dcd0cbb35c00821512f758b6ca78289711d439e5acf7",
+    "matchesBuild": true,
+    "recentLogs": [
+      "stdout:   \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://127.0.0.1:\u001b[1m54741\u001b[22m/\u001b[39m\n"
+    ]
+  },
+  "host": {
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpuModel": "Intel(R) Core(TM) i7-10510U CPU @ 1.80GHz",
+    "logicalCpuCount": 8,
+    "totalMemoryBytes": 16918519808,
+    "node": "v22.14.0"
+  },
+  "referenceObservations": {
+    "strictFreshProfile": {
+      "presentation-cold": {
+        "coreMs": 1153.5,
+        "enhancedMs": 4824.6
+      },
+      "work-warm": {
+        "coreMs": 815.4,
+        "enhancedMs": 2081.3
+      },
+      "presentation-warm": {
+        "coreMs": 433.8,
+        "enhancedMs": 1796.6
+      }
+    },
+    "controlledInternal": {
+      "presentation-cold": {
+        "coreMs": 553.6,
+        "enhancedMs": 2306.6,
+        "coreBuildMs": 425.4,
+        "enhancementUploadMs": 3.2,
+        "enhancementCompileMs": 437.1,
+        "enhancedRenderMs": 727.4
+      },
+      "work-cold-worst": {
+        "enhancedMs": 1669.1
+      },
+      "work-warm-worst": {
+        "enhancedMs": 1287
+      }
+    },
+    "diagnosis": [
+      "The historical runs did not share a recorded browser-process/profile/cache contract, so their elapsed values are not interchangeable gate evidence.",
+      "The strict run was 599.9 ms slower at core and 2,518.0 ms slower at enhanced than the controlled run.",
+      "Only 420.3 ms of the enhanced gap is directly associated with the recorded shader-compile difference (857.4 ms versus 437.1 ms); the remaining gap cannot be assigned without paired subphase traces.",
+      "This contract therefore rejects unpaired historical values and measures all three scenarios once in each of three fresh, isolated cohorts."
+    ]
+  },
+  "cohorts": [
+    {
+      "cohort": 1,
+      "buildSha256": "92a1eff9cf987aa53709dcd0cbb35c00821512f758b6ca78289711d439e5acf7",
+      "isolation": {
+        "freshProfile": true,
+        "newBrowserProcess": true,
+        "cacheDisabled": true,
+        "storageCleared": true,
+        "serviceWorkersCleared": true,
+        "gpuShaderDiskCacheDisabled": true,
+        "browserProcessId": 21964,
+        "profileId": "50aaf329-9b32-440f-8f27-fc72e0e0c361",
+        "profileDeletedAfterRun": true
+      },
+      "browser": {
+        "executable": "chrome.exe",
+        "product": "Chrome/151.0.7922.76",
+        "revision": "@031bfd60f544af71d8dd7246970d1af3e1acf3ad",
+        "protocolVersion": "1.3",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.0.0 Safari/537.36",
+        "jsVersion": "15.1.206.10",
+        "gpu": {
+          "devices": [
+            {
+              "vendorId": 32902,
+              "deviceId": 39745,
+              "subSysId": 157093928,
+              "revision": 2,
+              "vendorString": "",
+              "deviceString": "Intel(R) UHD Graphics",
+              "driverVendor": "Intel",
+              "driverVersion": "27.20.100.9664"
+            },
+            {
+              "vendorId": 4318,
+              "deviceId": 7441,
+              "subSysId": 157093928,
+              "revision": 161,
+              "vendorString": "",
+              "deviceString": "NVIDIA GeForce MX230",
+              "driverVendor": "",
+              "driverVersion": "31.0.15.3209"
+            },
+            {
+              "vendorId": 5140,
+              "deviceId": 140,
+              "subSysId": 0,
+              "revision": 0,
+              "vendorString": "",
+              "deviceString": "Microsoft Basic Render Driver",
+              "driverVendor": "",
+              "driverVersion": "10.0.26100.8875"
+            }
+          ],
+          "driverBugWorkarounds": [
+            "check_ycbcr_studio_g22_left_p709_for_nv12_support",
+            "disable_accelerated_vp9_encode",
+            "disable_d3d12_av1_multi_ref_encoding",
+            "disable_d3d12_h264_encoder_non_reference_frames",
+            "disable_d3d12_h264_encoding",
+            "disable_d3d12_hevc_encoding",
+            "disable_d3d12_video_encoder",
+            "disable_decode_swap_chain",
+            "disable_direct_composition_sw_video_overlays",
+            "disable_dynamic_video_encode_framerate_update",
+            "disable_hevc_hmft_cbr_encoding",
+            "disable_video_overlay_if_moving",
+            "disable_vp9_hmft_temporal_encoding",
+            "disable_vp_auto_hdr",
+            "disable_vp_super_resolution",
+            "enable_bgra8_overlays_with_yuv_overlay_support",
+            "enable_webgl_timer_query_extensions",
+            "exit_on_context_lost",
+            "limit_d3d12_av1_profile_to_main",
+            "max_msaa_sample_count_4",
+            "msaa_is_slow",
+            "msaa_is_slow_2",
+            "no_downscaled_overlay_promotion",
+            "disabled_extension_GL_KHR_blend_equation_advanced",
+            "disabled_extension_GL_KHR_blend_equation_advanced_coherent"
+          ],
+          "featureStatus": {
+            "2d_canvas": "enabled",
+            "direct_rendering_display_compositor": "disabled_off_ok",
+            "gpu_compositing": "enabled",
+            "multiple_raster_threads": "enabled_on",
+            "opengl": "enabled_on",
+            "rasterization": "enabled",
+            "raw_draw": "disabled_off_ok",
+            "skia_graphite": "disabled_off",
+            "trees_in_viz": "disabled_off",
+            "video_decode": "enabled",
+            "video_encode": "enabled",
+            "webgl": "enabled",
+            "webgpu": "enabled",
+            "webnn": "disabled_off"
+          }
+        },
+        "coldFlags": [
+          "--remote-debugging-port=0",
+          "--no-first-run",
+          "--no-default-browser-check",
+          "--disable-background-networking",
+          "--disable-background-timer-throttling",
+          "--disable-backgrounding-occluded-windows",
+          "--disable-renderer-backgrounding",
+          "--disable-component-update",
+          "--disable-default-apps",
+          "--disable-extensions",
+          "--disable-features=BackForwardCache,Translate",
+          "--disable-gpu-shader-disk-cache",
+          "--enable-precise-memory-info",
+          "--window-size=1280,720",
+          "--headless=new",
+          "about:blank"
+        ],
+        "recentStderr": [
+          "\r\nDevTools listening on ws://127.0.0.1:54752/devtools/browser/876bb82c-2156-421e-a26e-bbb5d39de419\r\n",
+          "[21964:35404:0809/213230.948:ERROR:google_apis\\gcm\\engine\\registration_request.cc:291] Registration response error message: DEPRECATED_ENDPOINT\r\n",
+          "Created TensorFlow Lite XNNPACK delegate for CPU.\r\n"
+        ]
+      },
+      "bootstrap": {
+        "href": "http://127.0.0.1:54741/?quality-gate-run=50aaf329-9b32-440f-8f27-fc72e0e0c361",
+        "projectName": "AAA 複層レストラン基準プラン",
+        "timeOrigin": 1786278750431.3,
+        "navigationToBaselineMs": 3449.5,
+        "viewport": {
+          "width": 1280,
+          "height": 720,
+          "devicePixelRatio": 1
+        },
+        "navigator": {
+          "hardwareConcurrency": 8,
+          "deviceMemory": 16,
+          "platform": "Win32",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.0.0 Safari/537.36"
+        },
+        "webgl": {
+          "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "shadingLanguageVersion": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+          "vendor": "Google Inc. (Intel)",
+          "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009B41) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "initialStorage": {
+          "localStorageKeys": [
+            "floorplan.autosave.v4"
+          ],
+          "sessionStorageKeys": [
+            "floorplan.interaction-mode",
+            "floorplan:three-level-display-mode"
+          ],
+          "interactionMode": "editing"
+        },
+        "canvas": {
+          "engine": "three.js r185",
+          "cameraFramed": "true",
+          "cameraFrameSafe": "true",
+          "cameraFrameHorizontalMarginNdc": "0.3333",
+          "cameraFrameVerticalMarginNdc": "0.1240",
+          "cameraFrameReason": "scene-bounds",
+          "cameraUserAdjusted": "false",
+          "environmentAllocated": "false",
+          "areaLightCount": "0",
+          "qualityPipelineVariant": "fast-scene-v1",
+          "qualityBuildStage": "rendered",
+          "sceneBuildCompletedJobCount": "50",
+          "shadowMapSize": "0",
+          "pixelRatio": "1",
+          "renderingIntent": "editing",
+          "renderLod": "fast",
+          "requestedQualityKey": "editing:fast:work",
+          "importedModelRequestCount": "0",
+          "importedModelAcceptedCount": "0",
+          "importedModelBudgetSkippedCount": "0",
+          "importedModelByteBudget": "0",
+          "importedModelTriangleCount": "0",
+          "drawCalls": "222",
+          "renderedTriangles": "49786",
+          "renderedLines": "438",
+          "shaderProgramCount": "24",
+          "sceneBuildMaximumJobMs": "71.4",
+          "sceneBuildMaximumJobId": "level:level_ground:facade:elevation:facade-elevation-1n1ynl212qhk0h",
+          "visibleRenderables": "182",
+          "visibleRenderableProfile": "{\"facade\":34,\"fixtures\":1,\"vertical\":31,\"shell\":96,\"openings\":11,\"spaces\":8,\"obstacles\":0,\"visualization\":0,\"other\":1}",
+          "visibleTriangleProfile": "{\"facade\":37284,\"fixtures\":48,\"vertical\":3452,\"shell\":5868,\"openings\":5316,\"spaces\":16,\"obstacles\":0,\"visualization\":0,\"other\":12}",
+          "sceneBuildCpuMs": "235.7",
+          "sceneBuildJobCount": "50",
+          "sceneBuildWallMs": "292.4",
+          "sceneBuildBudgetStatus": "pass",
+          "sceneBuildJobProfile": "[{\"id\":\"level:level_ground:facade:elevation:facade-elevation-1n1ynl212qhk0h\",\"durationMs\":71.4},{\"id\":\"stack:vertical-circulation-geometry\",\"durationMs\":29.8},{\"id\":\"level:level_ground:exterior-shell\",\"durationMs\":28.9},{\"id\":\"level:level_ground:facade:batch:facade-elevation-1n1ynl212qhk0h\",\"durationMs\":21.6},{\"id\":\"stack:plan-vertical-circulation\",\"durationMs\":14.3},{\"id\":\"level:level_ground:authored-walls\",\"durationMs\":9.8},{\"id\":\"level:level_ground:derive-plan\",\"durationMs\":7.8},{\"id\":\"level:level_ground:floor-shell-geometry\",\"durationMs\":6.5},{\"id\":\"level:level_upper:authored-walls\",\"durationMs\":6.2},{\"id\":\"level:level_upper:derive-plan\",\"durationMs\":5.2},{\"id\":\"level:level_upper:exterior-shell\",\"durationMs\":3.9},{\"id\":\"level:level_ground:facade:elevation:facade-elevation-0ks8zbi1hl8hkp\",\"durationMs\":3.4}]",
+          "fastBuildMs": "292.4",
+          "fastRenderMs": "1571.0",
+          "qualityStage": "fast",
+          "renderedQualityKey": "editing:fast:work"
+        }
+      },
+      "bootstrapConsole": {
+        "warnings": [],
+        "errors": []
+      },
+      "samples": [
+        {
+          "cohort": 1,
+          "scenario": "presentation-cold",
+          "attempt": 1,
+          "status": "complete",
+          "direction": "editing-to-viewing",
+          "milestonesMs": {
+            "feedback": 13,
+            "core": 14102.2,
+            "enhanced": 14102.2
+          },
+          "observerMilestonesMs": {
+            "feedback": 20,
+            "core": 14115.3,
+            "enhanced": 14115.3
+          },
+          "transitionStartSkewMs": 0.3,
+          "pipelineVariant": "single-full-candidate-v1",
+          "pipelineVariantProvenance": "app-dataset",
+          "subphasesMs": {
+            "fastBuildMs": 292.4,
+            "fastRenderMs": 1571,
+            "detailedBuildMs": 9940.2,
+            "detailedRenderMs": 190.9,
+            "enhancementUploadMs": 22.2,
+            "enhancementUploadCpuMs": 20.8,
+            "enhancementUploadMaximumMs": 7.5,
+            "enhancementCompileMs": 2820.1,
+            "enhancementCompileDispatchCpuMs": 41.7,
+            "enhancementCompileMaximumDispatchMs": 28.2
+          },
+          "phaseAccounting": {
+            "policy": "non-overlapping-top-level-wall-durations",
+            "pipelineVariant": "single-full-candidate-v1",
+            "phaseKeys": [
+              "detailedBuildMs",
+              "enhancementUploadMs",
+              "enhancementCompileMs",
+              "detailedRenderMs"
+            ],
+            "summedMs": 12973.4,
+            "headlineEnhancedMs": 14102.2,
+            "unattributedMs": 1128.8
+          },
+          "counters": {
+            "enhancementPrewarmTaskCount": null,
+            "enhancementUploadFrameCount": 4,
+            "enhancementUploadMaximumPerFrame": 11,
+            "enhancementUploadTextureCount": 27,
+            "enhancementUploadTextureTotal": 27,
+            "enhancementCompileBatchCount": 3,
+            "enhancementCompileRepresentativeCount": 58,
+            "drawCalls": 376,
+            "renderedTriangles": 166076,
+            "renderedLines": 438,
+            "shaderProgramCount": 73,
+            "visibleRenderables": 217,
+            "shadowMapSize": 1024,
+            "pixelRatio": 1
+          },
+          "telemetry": {
+            "transitionGeneration": "1",
+            "transitionDirection": "editing-to-viewing",
+            "transitionKey": "1:editing->viewing:viewing:detailed:work",
+            "requestedQualityKey": "viewing:detailed:work",
+            "renderedQualityKey": "viewing:detailed:work",
+            "renderingIntent": "viewing",
+            "renderLod": "detailed",
+            "qualityStage": "detailed-final",
+            "qualityBuildStage": "rendered",
+            "qualityPipelineVariant": "single-full-candidate-v1"
+          },
+          "longTasks": {
+            "observerSupported": true,
+            "count": 8,
+            "totalDurationMs": 10974,
+            "maximumDurationMs": 9341,
+            "entries": [
+              {
+                "startTime": 3474.2,
+                "duration": 186
+              },
+              {
+                "startTime": 3668.4,
+                "duration": 914
+              },
+              {
+                "startTime": 4583.1,
+                "duration": 9341
+              },
+              {
+                "startTime": 13943.8,
+                "duration": 95
+              },
+              {
+                "startTime": 14086.8,
+                "duration": 83
+              },
+              {
+                "startTime": 14170.1,
+                "duration": 76
+              },
+              {
+                "startTime": 14321.7,
+                "duration": 75
+              },
+              {
+                "startTime": 17365.7,
+                "duration": 204
+              }
+            ]
+          },
+          "browserProcessMetricsDelta": {
+            "TaskDuration": 11468.2,
+            "ScriptDuration": 11150.7,
+            "LayoutDuration": 163.7,
+            "RecalcStyleDuration": 8.8,
+            "JSHeapUsedSize": 11078220,
+            "Nodes": 156,
+            "LayoutCount": 3,
+            "RecalcStyleCount": 3
+          },
+          "hostCommandElapsedMs": 14165.3,
+          "console": {
+            "warnings": [],
+            "errors": []
+          },
+          "gpuCompilerAdvisories": [
+            {
+              "source": "Runtime.consoleAPICalled",
+              "level": "warning",
+              "text": "THREE.WebGLProgram: Program Info Log: (210,81-129): warning X4122: sum of 0.996094 and -2.98545e-017 cannot be represented accurately in double precision\n(209,37-61): warning X4122: sum of 1 and -1.49272e-017 cannot be represented accurately in double precision\n(210,82-106): warning X4122: sum of 1 and -1.49272e-017 cannot be represented accurately in double precision\n(209,37-61): warning X4122: sum of 1 and -1.66644e-018 cannot be represented accurately in double precision\n(210,82-106): warning X4122: sum of 1 and -1.66644e-018 cannot be represented accurately in double precision\n\n\n\u0000",
+              "timestamp": 1786278754990.087
+            }
+          ]
+        },
+        {
+          "cohort": 1,
+          "scenario": "work-warm",
+          "attempt": 1,
+          "status": "complete",
+          "direction": "viewing-to-editing",
+          "milestonesMs": {
+            "feedback": 11.6,
+            "core": 1987.8,
+            "enhanced": 1987.8
+          },
+          "observerMilestonesMs": {
+            "feedback": 12.2,
+            "core": 2005.4,
+            "enhanced": 2005.4
+          },
+          "transitionStartSkewMs": 0.3,
+          "pipelineVariant": "fast-scene-v1",
+          "pipelineVariantProvenance": "app-dataset",
+          "subphasesMs": {
+            "fastBuildMs": 1840.5,
+            "fastRenderMs": 107.5
+          },
+          "phaseAccounting": {
+            "policy": "non-overlapping-top-level-wall-durations",
+            "pipelineVariant": "fast-scene-v1",
+            "phaseKeys": [
+              "fastBuildMs",
+              "fastRenderMs"
+            ],
+            "summedMs": 1948,
+            "headlineEnhancedMs": 1987.8,
+            "unattributedMs": 39.8
+          },
+          "counters": {
+            "enhancementPrewarmTaskCount": null,
+            "enhancementUploadFrameCount": null,
+            "enhancementUploadMaximumPerFrame": null,
+            "enhancementUploadTextureCount": null,
+            "enhancementUploadTextureTotal": null,
+            "enhancementCompileBatchCount": null,
+            "enhancementCompileRepresentativeCount": null,
+            "drawCalls": 222,
+            "renderedTriangles": 49786,
+            "renderedLines": 438,
+            "shaderProgramCount": 83,
+            "visibleRenderables": 182,
+            "shadowMapSize": 0,
+            "pixelRatio": 1
+          },
+          "telemetry": {
+            "transitionGeneration": "2",
+            "transitionDirection": "viewing-to-editing",
+            "transitionKey": "2:viewing->editing:editing:fast:work",
+            "requestedQualityKey": "editing:fast:work",
+            "renderedQualityKey": "editing:fast:work",
+            "renderingIntent": "editing",
+            "renderLod": "fast",
+            "qualityStage": "fast",
+            "qualityBuildStage": "rendered",
+            "qualityPipelineVariant": "fast-scene-v1"
+          },
+          "longTasks": {
+            "observerSupported": true,
+            "count": 2,
+            "totalDurationMs": 1835,
+            "maximumDurationMs": 1710,
+            "entries": [
+              {
+                "startTime": 17679,
+                "duration": 1710
+              },
+              {
+                "startTime": 19503,
+                "duration": 125
+              }
+            ]
+          },
+          "browserProcessMetricsDelta": {
+            "TaskDuration": 2006.9,
+            "ScriptDuration": 1985.4,
+            "LayoutDuration": 6,
+            "RecalcStyleDuration": 2.7,
+            "JSHeapUsedSize": 9916616,
+            "Nodes": 12,
+            "LayoutCount": 2,
+            "RecalcStyleCount": 2
+          },
+          "hostCommandElapsedMs": 2058.4,
+          "console": {
+            "warnings": [],
+            "errors": []
+          },
+          "gpuCompilerAdvisories": []
+        },
+        {
+          "cohort": 1,
+          "scenario": "presentation-warm",
+          "attempt": 1,
+          "status": "complete",
+          "direction": "editing-to-viewing",
+          "milestonesMs": {
+            "feedback": 14.3,
+            "core": 605.7,
+            "enhanced": 605.7
+          },
+          "observerMilestonesMs": {
+            "feedback": 14.9,
+            "core": 610.3,
+            "enhanced": 610.4
+          },
+          "transitionStartSkewMs": 0.2,
+          "pipelineVariant": "single-full-candidate-v1",
+          "pipelineVariantProvenance": "app-dataset",
+          "subphasesMs": {
+            "fastBuildMs": 1840.5,
+            "fastRenderMs": 107.5,
+            "detailedBuildMs": 356.2,
+            "detailedRenderMs": 119.5,
+            "enhancementUploadMs": 9.7,
+            "enhancementUploadCpuMs": 9.2,
+            "enhancementUploadMaximumMs": 2.3,
+            "enhancementCompileMs": 75.4,
+            "enhancementCompileDispatchCpuMs": 22,
+            "enhancementCompileMaximumDispatchMs": 14.5
+          },
+          "phaseAccounting": {
+            "policy": "non-overlapping-top-level-wall-durations",
+            "pipelineVariant": "single-full-candidate-v1",
+            "phaseKeys": [
+              "detailedBuildMs",
+              "enhancementUploadMs",
+              "enhancementCompileMs",
+              "detailedRenderMs"
+            ],
+            "summedMs": 560.8,
+            "headlineEnhancedMs": 605.7,
+            "unattributedMs": 44.9
+          },
+          "counters": {
+            "enhancementPrewarmTaskCount": null,
+            "enhancementUploadFrameCount": 2,
+            "enhancementUploadMaximumPerFrame": 7,
+            "enhancementUploadTextureCount": 8,
+            "enhancementUploadTextureTotal": 8,
+            "enhancementCompileBatchCount": 3,
+            "enhancementCompileRepresentativeCount": 58,
+            "drawCalls": 376,
+            "renderedTriangles": 166076,
+            "renderedLines": 438,
+            "shaderProgramCount": 75,
+            "visibleRenderables": 217,
+            "shadowMapSize": 1024,
+            "pixelRatio": 1
+          },
+          "telemetry": {
+            "transitionGeneration": "3",
+            "transitionDirection": "editing-to-viewing",
+            "transitionKey": "3:editing->viewing:viewing:detailed:work",
+            "requestedQualityKey": "viewing:detailed:work",
+            "renderedQualityKey": "viewing:detailed:work",
+            "renderingIntent": "viewing",
+            "renderLod": "detailed",
+            "qualityStage": "detailed-final",
+            "qualityBuildStage": "rendered",
+            "qualityPipelineVariant": "single-full-candidate-v1"
+          },
+          "longTasks": {
+            "observerSupported": true,
+            "count": 2,
+            "totalDurationMs": 271,
+            "maximumDurationMs": 147,
+            "entries": [
+              {
+                "startTime": 19780.9,
+                "duration": 147
+              },
+              {
+                "startTime": 20168.6,
+                "duration": 124
+              }
+            ]
+          },
+          "browserProcessMetricsDelta": {
+            "TaskDuration": 548.3,
+            "ScriptDuration": 527.6,
+            "LayoutDuration": 5.6,
+            "RecalcStyleDuration": 1.4,
+            "JSHeapUsedSize": -4098176,
+            "Nodes": 19,
+            "LayoutCount": 2,
+            "RecalcStyleCount": 2
+          },
+          "hostCommandElapsedMs": 664.8,
+          "console": {
+            "warnings": [],
+            "errors": []
+          },
+          "gpuCompilerAdvisories": []
+        }
+      ],
+      "bootstrapGpuCompilerAdvisories": [],
+      "gpuCompilerAdvisories": [
+        {
+          "source": "Runtime.consoleAPICalled",
+          "level": "warning",
+          "text": "THREE.WebGLProgram: Program Info Log: (210,81-129): warning X4122: sum of 0.996094 and -2.98545e-017 cannot be represented accurately in double precision\n(209,37-61): warning X4122: sum of 1 and -1.49272e-017 cannot be represented accurately in double precision\n(210,82-106): warning X4122: sum of 1 and -1.49272e-017 cannot be represented accurately in double precision\n(209,37-61): warning X4122: sum of 1 and -1.66644e-018 cannot be represented accurately in double precision\n(210,82-106): warning X4122: sum of 1 and -1.66644e-018 cannot be represented accurately in double precision\n\n\n\u0000",
+          "timestamp": 1786278754990.087
+        }
+      ],
+      "gpuCompilerAdvisoryCount": 1
+    }
+  ],
+  "completedAt": "2026-08-09T12:32:50.874Z",
+  "gate": {
+    "pass": false,
+    "invalid": true,
+    "aggregation": "maximum-of-all-required-samples",
+    "violations": [
+      {
+        "code": "contract.cohort-count",
+        "kind": "contract",
+        "message": "Exactly 3 cohorts are required.",
+        "context": {}
+      },
+      {
+        "code": "run.not-eligible",
+        "kind": "contract",
+        "message": "Diagnostic or altered runs cannot satisfy the release gate.",
+        "context": {}
+      },
+      {
+        "code": "cohorts.count",
+        "kind": "contract",
+        "message": "Expected 3 cohorts, found 1.",
+        "context": {}
+      },
+      {
+        "code": "threshold.maximum-long-task",
+        "kind": "gate",
+        "message": "presentation-cold cohort 1 blocked the main thread for 9341.0 ms, exceeding 100.0 ms.",
+        "context": {
+          "cohort": 1,
+          "scenario": "presentation-cold",
+          "value": 9341
+        }
+      },
+      {
+        "code": "threshold.maximum-long-task",
+        "kind": "gate",
+        "message": "work-warm cohort 1 blocked the main thread for 1710.0 ms, exceeding 100.0 ms.",
+        "context": {
+          "cohort": 1,
+          "scenario": "work-warm",
+          "value": 1710
+        }
+      },
+      {
+        "code": "threshold.maximum-long-task",
+        "kind": "gate",
+        "message": "presentation-warm cohort 1 blocked the main thread for 147.0 ms, exceeding 100.0 ms.",
+        "context": {
+          "cohort": 1,
+          "scenario": "presentation-warm",
+          "value": 147
+        }
+      },
+      {
+        "code": "scenario.coverage",
+        "kind": "contract",
+        "message": "presentation-cold requires exactly 3 samples.",
+        "context": {
+          "scenario": "presentation-cold",
+          "samples": 1
+        }
+      },
+      {
+        "code": "scenario.coverage",
+        "kind": "contract",
+        "message": "work-warm requires exactly 3 samples.",
+        "context": {
+          "scenario": "work-warm",
+          "samples": 1
+        }
+      },
+      {
+        "code": "scenario.coverage",
+        "kind": "contract",
+        "message": "presentation-warm requires exactly 3 samples.",
+        "context": {
+          "scenario": "presentation-warm",
+          "samples": 1
+        }
+      }
+    ],
+    "scenarios": {}
+  }
+}

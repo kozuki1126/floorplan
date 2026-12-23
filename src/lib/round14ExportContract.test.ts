@@ -1,0 +1,83 @@
+import { deflateSync } from 'node:zlib';
+import { describe, expect, it } from 'vitest';
+import round14FixtureJson from '../../evidence/round14/fixtures/round14-34-zone.floorplan.json?raw';
+import { pdfArtifactLineage } from './exporters';
+import { buildA3DrawingPdfBuffer } from './planPdfWorker';
+import { buildPlanSvg } from './planSvg';
+import { buildPlanSvgAsync } from './planSvgAsync';
+import { parseDocument } from './storage';
+
+// One opaque #fcfbf7 pixel, zlib-deflated as the Worker produces it.
+const ONE_PIXEL_RASTER = { width: 1, height: 1, flateRgb: new Uint8Array(deflateSync(Buffer.from([0xfc, 0xfb, 0xf7]))) };
+
+async function sha256(buffer: ArrayBuffer): Promise<string> {
+  const digest = await crypto.subtle.digest('SHA-256', buffer);
+  return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, '0')).join('');
+}
+
+describe('Round14 34-zone export contract', () => {
+  it('imports the native v4 JSON and preserves the fixed project/level scope', () => {
+    const document = parseDocument(round14FixtureJson);
+    expect(document).not.toBeNull();
+    expect(document).toMatchObject({
+      app: 'floorplan', version: 4, updatedAt: '2026-08-10T00:00:00.000Z',
+      project: { id: 'project_round14_34_zone', frontage: 12, depth: 16 },
+      levels: [{ id: 'level_ground', name: '1階' }],
+    });
+    expect(document?.zones).toHaveLength(34);
+    expect(new Set(document?.zones.map((zone) => zone.id)).size).toBe(34);
+  });
+
+  it('keeps the dense SVG deterministic across sync and explicit non-browser fallback paths', async () => {
+    const document = parseDocument(round14FixtureJson)!;
+    const options = { levelId: 'level_ground', drawingScaleMode: 'jis' as const };
+    const first = buildPlanSvg(document, options);
+    const second = buildPlanSvg(document, options);
+    const fallback = await buildPlanSvgAsync(document, options);
+
+    expect(second).toBe(first);
+    expect(fallback).toBe(first);
+    expect(first).toContain('width="420mm" height="297mm"');
+    expect(first).toContain('data-project-id="project_round14_34_zone"');
+    expect(first).toContain('data-level-id="level_ground"');
+    expect(first).toContain('data-drawing-profile="a3-jis-plan"');
+    expect(first).toContain('data-drawing-identity="floorplan:project_round14_34_zone:level:level_ground:profile:a3-jis-plan"');
+    expect(first).toContain('ゾーン34件');
+    expect(first.match(/data-schedule-zone=/g)).toHaveLength(34);
+    expect(first).toContain('data-dimension-value-mm="12000"');
+    expect(first).toContain('data-dimension-value-mm="16000"');
+  }, 15_000);
+
+  it('assembles byte-identical A3 PDFs with stable lineage metadata and file hash', async () => {
+    const document = parseDocument(round14FixtureJson)!;
+    const lineage = pdfArtifactLineage(document, 'a3-jis-plan', 'level_ground');
+    const metadata = {
+      fileId: lineage.fileId,
+      title: lineage.title,
+      subject: lineage.subject,
+      keywords: lineage.keywords,
+      creator: 'floorplan v3.0',
+    };
+    const creationDate = "D:20260810000000+00'00'";
+    const first = buildA3DrawingPdfBuffer(ONE_PIXEL_RASTER, creationDate, metadata);
+    const second = buildA3DrawingPdfBuffer(ONE_PIXEL_RASTER, creationDate, metadata);
+    const firstHash = await sha256(first);
+    const secondHash = await sha256(second);
+    const pdfText = new TextDecoder('latin1').decode(first);
+
+    expect(new Uint8Array(second)).toEqual(new Uint8Array(first));
+    expect(secondHash).toBe(firstHash);
+    expect(firstHash).toBe('12b741274d5f2b7047f76728260d358fc5909d6a06bb6ebd5f7ebbb9c98c73c5');
+    expect(firstHash).toMatch(/^[0-9a-f]{64}$/);
+    expect(lineage.fileId).toMatch(/^[0-9a-f]{32}$/);
+    expect(pdfText.toLowerCase()).toContain(lineage.fileId.toLowerCase());
+    expect(pdfText).toContain('profile=a3-jis-plan');
+    expect(pdfText).toContain('projectId=project_round14_34_zone');
+    expect(pdfText).toContain('levelId=level_ground');
+    const mediaBox = pdfText.match(/\/MediaBox \[0 0 ([\d.]+) ([\d.]+)\]/);
+    expect(Number(mediaBox?.[1])).toBeCloseTo(1190.55, 1);
+    expect(Number(mediaBox?.[2])).toBeCloseTo(841.89, 1);
+    expect(pdfText).toMatch(/\/Subtype \/Image[\s\S]*?\/Width 1[\s\S]*?\/Height 1[\s\S]*?\/ColorSpace \/DeviceRGB[\s\S]*?\/BitsPerComponent 8[\s\S]*?\/Filter \/FlateDecode/);
+    expect(pdfText).not.toContain('/SMask');
+  });
+});

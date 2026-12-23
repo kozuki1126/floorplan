@@ -1,0 +1,38 @@
+{
+  "name": "floorplan",
+  "private": true,
+  "version": "3.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc --noEmit -p tsconfig.app.json && vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "lint": "tsc --noEmit -p tsconfig.app.json",
+    "test": "node scripts/check-doc-links.mjs && vitest run",
+    "test:artifacts": "vitest run src/lib/artifactAudit.test.ts",
+    "perf:gate": "node scripts/run-quality-gate.mjs",
+    "perf:gate:diagnostic": "node scripts/run-quality-gate.mjs --diagnostic --cohorts 1 --skip-build --out evidence/performance/round12-1-quality-gate-diagnostic.json",
+    "evidence:round10": "node scripts/audit-artifacts.mjs --captured-at 2026-08-07T15:30:00+09:00 --png evidence/round10/floorplan-3d-capture-r10.png --png-size 1600x900"
+  },
+  "dependencies": {
+    "jspdf": "4.2.1",
+    "jszip": "3.10.1",
+    "lucide-react": "1.24.0",
+    "react": "19.2.7",
+    "react-dom": "19.2.7",
+    "three": "0.185.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.17",
+    "@types/react-dom": "19.2.3",
+    "@types/three": "0.185.1",
+    "@vitejs/plugin-react": "6.0.3",
+    "typescript": "7.0.2",
+    "vite": "8.1.4",
+    "vite-plugin-singlefile": "2.3.3",
+    "vitest": "^4.1.10"
+  },
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  }
+}

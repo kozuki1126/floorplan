@@ -1,0 +1,890 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Copy, Lock, LockOpen, RotateCw, Search, Trash2, X } from 'lucide-react';
+import { ZONE_KINDS, zoneKindLabel } from '../data/templates';
+import { FIXTURE_PALETTE, fixtureKindLabel } from '../data/fixtures';
+import { ASSET_CATEGORY_LABELS, ASSET_CATEGORY_ORDER, FIXTURE_ASSET_PRESETS, mm } from '../data/fixtureAssets';
+import type { AssetCategory } from '../data/fixtureAssets';
+import { OBSTACLE_KINDS, OBSTACLE_PALETTE, obstacleKindLabel } from '../data/obstacles';
+import type {
+  Ceiling,
+  Fixture,
+  FixtureKind,
+  MaterialDefinition,
+  Obstacle,
+  ObstacleKind,
+  Opening,
+  OpeningKind,
+  Selection,
+  Wall,
+  Zone,
+  ZoneKind,
+} from '../types';
+import { formatArea, zoneArea } from '../lib/geometry';
+import { isSupportFixture, isSurfacePlaceable, placeFixtureOnSupport } from '../lib/fixturePlacement';
+import { createZoneShapePreset2D, type ZoneShapePreset2D } from '../lib/zoneShapePresets2D';
+import { LengthInput } from './LengthInput';
+
+interface InspectorProps {
+  readOnly: boolean;
+  readOnlyReason?: 'viewing' | 'level-lock' | 'processing';
+  zones: Zone[];
+  fixtures: Fixture[];
+  obstacles: Obstacle[];
+  walls: Wall[];
+  openings: Opening[];
+  ceilings: Ceiling[];
+  materials: MaterialDefinition[];
+  selection: Selection;
+  selectedCount?: number;
+  onBulkAlign?: (axis: 'left' | 'top' | 'center-x' | 'center-y') => void;
+  onBulkLock?: () => void;
+  onBulkDelete?: () => void;
+  onUpdateZone: (id: string, patch: Partial<Zone>) => void;
+  onUpdateFixture: (id: string, patch: Partial<Fixture>) => void;
+  onUpdateObstacle: (id: string, patch: Partial<Obstacle>) => void;
+  onUpdateWall: (id: string, patch: Partial<Wall>) => void;
+  onUpdateOpening: (id: string, patch: Partial<Opening>) => void;
+  onUpdateCeiling: (id: string, patch: Partial<Ceiling>) => void;
+  onAddFixture: (kind: FixtureKind) => void;
+  onAddAssetPreset: (presetId: string) => void;
+  onAddObstacle: (kind: ObstacleKind) => void;
+  onAddWall: () => void;
+  onAddOpening: (kind: OpeningKind) => void;
+  onAddCeiling: () => void;
+  onDuplicate: () => void;
+  onDelete: () => void;
+}
+
+export function Inspector({
+  readOnly,
+  readOnlyReason = 'level-lock',
+  zones,
+  fixtures,
+  obstacles,
+  walls,
+  openings,
+  ceilings,
+  materials,
+  selection,
+  selectedCount = selection ? 1 : 0,
+  onBulkAlign: commitBulkAlign,
+  onBulkLock: commitBulkLock,
+  onBulkDelete: commitBulkDelete,
+  onUpdateZone: commitZoneUpdate,
+  onUpdateFixture: commitFixtureUpdate,
+  onUpdateObstacle: commitObstacleUpdate,
+  onUpdateWall: commitWallUpdate,
+  onUpdateOpening: commitOpeningUpdate,
+  onUpdateCeiling: commitCeilingUpdate,
+  onAddFixture: commitAddFixture,
+  onAddAssetPreset: commitAddAssetPreset,
+  onAddObstacle: commitAddObstacle,
+  onAddWall: commitAddWall,
+  onAddOpening: commitAddOpening,
+  onAddCeiling: commitAddCeiling,
+  onDuplicate: commitDuplicate,
+  onDelete: commitDelete,
+}: InspectorProps) {
+  function guardMutation<Args extends unknown[]>(callback: ((...args: Args) => void) | undefined) {
+    return (...args: Args) => {
+      if (!readOnly) callback?.(...args);
+    };
+  }
+  const onBulkAlign = guardMutation(commitBulkAlign);
+  const onBulkLock = guardMutation(commitBulkLock);
+  const onBulkDelete = guardMutation(commitBulkDelete);
+  const onUpdateZone = guardMutation(commitZoneUpdate);
+  const onUpdateFixture = guardMutation(commitFixtureUpdate);
+  const onUpdateObstacle = guardMutation(commitObstacleUpdate);
+  const onUpdateWall = guardMutation(commitWallUpdate);
+  const onUpdateOpening = guardMutation(commitOpeningUpdate);
+  const onUpdateCeiling = guardMutation(commitCeilingUpdate);
+  const onAddFixture = guardMutation(commitAddFixture);
+  const onAddAssetPreset = guardMutation(commitAddAssetPreset);
+  const onAddObstacle = guardMutation(commitAddObstacle);
+  const onAddWall = guardMutation(commitAddWall);
+  const onAddOpening = guardMutation(commitAddOpening);
+  const onAddCeiling = guardMutation(commitAddCeiling);
+  const onDuplicate = guardMutation(commitDuplicate);
+  const onDelete = guardMutation(commitDelete);
+  const zone = selection?.type === 'zone' ? zones.find((z) => z.id === selection.id) : undefined;
+  const fixture = selection?.type === 'fixture' ? fixtures.find((f) => f.id === selection.id) : undefined;
+  const supportOptions = fixture ? fixtures.filter((candidate) => candidate.id !== fixture.id && isSupportFixture(candidate)) : [];
+  const obstacle = selection?.type === 'obstacle' ? obstacles.find((o) => o.id === selection.id) : undefined;
+  const wall = selection?.type === 'wall' ? walls.find((item) => item.id === selection.id) : undefined;
+  const opening = selection?.type === 'opening' ? openings.find((item) => item.id === selection.id) : undefined;
+  const ceiling = selection?.type === 'ceiling' ? ceilings.find((item) => item.id === selection.id) : undefined;
+  const openingHostWall = opening ? walls.find((item) => item.id === opening.hostWallId) : undefined;
+  const openingHostLocked = Boolean(openingHostWall?.locked);
+  const openingEffectivelyLocked = Boolean(opening?.locked || openingHostLocked);
+  const [assetCategory, setAssetCategory] = useState<AssetCategory | 'all'>('all');
+  const [assetQuery, setAssetQuery] = useState('');
+  const [focusedPresetId, setFocusedPresetId] = useState<string | null>(FIXTURE_ASSET_PRESETS[0]?.id ?? null);
+  const selectedPanelRef = useRef<HTMLFieldSetElement>(null);
+  const assetSearchRef = useRef<HTMLInputElement>(null);
+  const assetCatalogRef = useRef<HTMLDetailsElement>(null);
+  const assetPresetListRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!selection) return;
+    const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    requestAnimationFrame(() => selectedPanelRef.current?.scrollIntoView({ block: 'start', behavior }));
+  }, [selection?.id, selection?.type]);
+  const filteredPresets = useMemo(() => {
+    const q = assetQuery.trim().toLowerCase();
+    return FIXTURE_ASSET_PRESETS.filter((preset) => {
+      if (assetCategory !== 'all' && preset.category !== assetCategory) return false;
+      if (!q) return true;
+      const haystack = [
+        ASSET_CATEGORY_LABELS[preset.category],
+        preset.label,
+        preset.manufacturer,
+        preset.model,
+        preset.kind,
+        fixtureKindLabel(preset.kind),
+        preset.sourceNote,
+        `${preset.widthMm}x${preset.depthMm}x${preset.heightMm}`,
+        `${preset.widthMm}×${preset.depthMm}×${preset.heightMm}`,
+      ]
+        .join(' ')
+        .toLowerCase();
+      return haystack.includes(q);
+    });
+  }, [assetCategory, assetQuery]);
+  const presetCounts = useMemo(
+    () =>
+      ASSET_CATEGORY_ORDER.reduce<Record<AssetCategory, number>>((acc, category) => {
+        acc[category] = FIXTURE_ASSET_PRESETS.filter((preset) => preset.category === category).length;
+        return acc;
+      }, {} as Record<AssetCategory, number>),
+    [],
+  );
+  const categoryOptions = useMemo(() => ['all', ...ASSET_CATEGORY_ORDER] as const, []);
+
+  useEffect(() => {
+    if (filteredPresets.some((preset) => preset.id === focusedPresetId)) return;
+    setFocusedPresetId(filteredPresets[0]?.id ?? null);
+  }, [filteredPresets, focusedPresetId]);
+
+  useEffect(() => {
+    const focusPresetSearch = (event: KeyboardEvent) => {
+      if (event.key !== '/' || event.altKey || event.ctrlKey || event.metaKey) return;
+      const target = event.target as HTMLElement | null;
+      if (target && (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName))) return;
+      event.preventDefault();
+      if (assetCatalogRef.current) assetCatalogRef.current.open = true;
+      requestAnimationFrame(() => assetSearchRef.current?.focus({ preventScroll: true }));
+    };
+    window.addEventListener('keydown', focusPresetSearch);
+    return () => window.removeEventListener('keydown', focusPresetSearch);
+  }, []);
+
+  const moveCategoryFocus = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'].includes(event.key)) return;
+    event.preventDefault();
+    const currentIndex = Math.max(0, categoryOptions.indexOf(assetCategory));
+    const backward = event.key === 'ArrowLeft' || event.key === 'ArrowUp';
+    const nextIndex = event.key === 'Home'
+      ? 0
+      : event.key === 'End'
+        ? categoryOptions.length - 1
+        : (currentIndex + (backward ? -1 : 1) + categoryOptions.length) % categoryOptions.length;
+    const nextCategory = categoryOptions[nextIndex];
+    const toolbar = event.currentTarget;
+    setAssetCategory(nextCategory);
+    requestAnimationFrame(() => toolbar.querySelector<HTMLButtonElement>(`[data-asset-category="${nextCategory}"]`)?.focus());
+  };
+
+  const movePresetFocus = (event: React.KeyboardEvent<HTMLButtonElement>) => {
+    if (!['ArrowUp', 'ArrowDown', 'Home', 'End', 'PageUp', 'PageDown'].includes(event.key)) return;
+    const items = Array.from(assetPresetListRef.current?.querySelectorAll<HTMLButtonElement>('[data-asset-preset]') ?? []);
+    if (items.length === 0) return;
+    event.preventDefault();
+    const currentIndex = Math.max(0, items.indexOf(event.currentTarget));
+    const pageStep = 6;
+    const nextIndex = event.key === 'Home'
+      ? 0
+      : event.key === 'End'
+        ? items.length - 1
+        : event.key === 'PageUp'
+          ? Math.max(0, currentIndex - pageStep)
+          : event.key === 'PageDown'
+            ? Math.min(items.length - 1, currentIndex + pageStep)
+            : (currentIndex + (event.key === 'ArrowUp' ? -1 : 1) + items.length) % items.length;
+    const next = items[nextIndex];
+    setFocusedPresetId(next.dataset.assetPreset ?? null);
+    next.focus({ preventScroll: true });
+    next.scrollIntoView({ block: 'nearest' });
+  };
+
+  const updateZoneDimension = (zoneToUpdate: Zone, key: 'x' | 'y' | 'width' | 'depth', value: number) => {
+    if (key === 'width' || key === 'depth') {
+      const nextValue = Math.max(0.4, value);
+      const ratio = nextValue / zoneToUpdate[key];
+      const polygon = zoneToUpdate.polygon?.map((point) => ({
+        ...point,
+        [key === 'width' ? 'x' : 'y']: Math.round(point[key === 'width' ? 'x' : 'y'] * ratio * 1000) / 1000,
+      }));
+      onUpdateZone(zoneToUpdate.id, { [key]: nextValue, polygon });
+      return;
+    }
+    onUpdateZone(zoneToUpdate.id, { [key]: value });
+  };
+
+  const setZoneShape = (zoneToUpdate: Zone, shape: ZoneShapePreset2D) => {
+    onUpdateZone(zoneToUpdate.id, {
+      polygon: createZoneShapePreset2D(zoneToUpdate.width, zoneToUpdate.depth, shape),
+    });
+  };
+
+  const enableFreeformZoneShape = (zoneToUpdate: Zone) => {
+    onUpdateZone(zoneToUpdate.id, {
+      polygon: zoneToUpdate.polygon ?? [
+        { x: 0, y: 0 },
+        { x: zoneToUpdate.width, y: 0 },
+        { x: zoneToUpdate.width, y: zoneToUpdate.depth },
+        { x: 0, y: zoneToUpdate.depth },
+      ],
+    });
+  };
+
+  return (
+    <div className="inspector">
+      {readOnly && <p className="hint" role="status">{readOnlyReason === 'viewing'
+        ? '閲覧モード中です。プロパティ編集は保護され、選択と確認のみ行えます。'
+        : readOnlyReason === 'processing'
+          ? '壁・開口をバックグラウンドで再構築中です。完了後に編集できます。'
+          : 'この階はロック中です。閲覧と選択のみ行えます。'}</p>}
+      {selectedCount > 1 && <fieldset className="panel-block selected-properties bulk-properties" disabled={readOnly} style={{ margin: 0, minWidth: 0 }}>
+        <div className="block-header"><h2>{selectedCount}件を選択中</h2><button type="button" className="icon-tool danger" title="まとめて削除" onClick={onBulkDelete}><Trash2 size={14} /></button></div>
+        <div className="shape-actions">
+          <button type="button" className="secondary" onClick={() => onBulkAlign?.('left')}>左揃え</button>
+          <button type="button" className="secondary" onClick={() => onBulkAlign?.('top')}>上揃え</button>
+          <button type="button" className="secondary" onClick={() => onBulkAlign?.('center-x')}>水平中央</button>
+          <button type="button" className="secondary" onClick={() => onBulkAlign?.('center-y')}>垂直中央</button>
+          <button type="button" className="secondary" onClick={onBulkLock}><Lock size={13} />ロック</button>
+        </div>
+      </fieldset>}
+      {wall && (
+        <fieldset ref={selectedPanelRef} className="panel-block selected-properties" disabled={readOnly} aria-describedby={wall.locked ? 'selected-element-lock-hint' : undefined} style={{ margin: 0, minWidth: 0 }}>
+          <div className="block-header">
+            <h2>壁プロパティ</h2>
+            <div className="inline-tools">
+              <button type="button" className="icon-tool" title={wall.locked ? 'ロック解除' : 'ロック'} aria-label={wall.locked ? '壁のロックを解除' : '壁をロック'} aria-pressed={wall.locked} disabled={readOnly} onClick={() => onUpdateWall(wall.id, { locked: !wall.locked })}>
+                {wall.locked ? <Lock size={14} /> : <LockOpen size={14} />}
+              </button>
+              <button type="button" className="icon-tool" title="複製" aria-label="壁を複製" disabled={readOnly || wall.locked} onClick={onDuplicate}><Copy size={14} /></button>
+              <button type="button" className="icon-tool danger" title="削除" aria-label="壁を削除" disabled={readOnly || wall.locked} onClick={onDelete}><Trash2 size={14} /></button>
+            </div>
+          </div>
+          {wall.locked && <p id="selected-element-lock-hint" className="hint element-lock-hint" role="status">この壁はロック中です。編集するにはロックを解除してください。</p>}
+          <fieldset className="property-fields" disabled={readOnly || wall.locked} aria-disabled={readOnly || wall.locked}>
+          <label className="field"><span>名称</span><input value={wall.name} onChange={(event) => onUpdateWall(wall.id, { name: event.target.value })} /></label>
+          <div className="field-grid">
+            {([
+              ['始点X', 'start', 'x'], ['始点Y', 'start', 'y'], ['終点X', 'end', 'x'], ['終点Y', 'end', 'y'],
+            ] as const).map(([label, endKey, axis]) => (
+              <label className="field" key={`${endKey}-${axis}`}>
+                <span>{label}</span>
+                <div className="field-input">
+                  <LengthInput value={wall[endKey][axis]} onCommit={(value) => onUpdateWall(wall.id, { [endKey]: { ...wall[endKey], [axis]: value } })} />
+                  <span className="unit">m</span>
+                </div>
+              </label>
+            ))}
+          </div>
+          <div className="field-grid">
+            {([
+              ['厚さ', 'thickness'], ['高さ', 'height'], ['下端', 'baseOffset'],
+            ] as const).map(([label, key]) => (
+              <label className="field" key={key}><span>{label}</span><div className="field-input">
+                <LengthInput value={wall[key]} min={key === 'baseOffset' ? undefined : 0.01} onCommit={(value) => onUpdateWall(wall.id, { [key]: value })} />
+                <span className="unit">m</span>
+              </div></label>
+            ))}
+          </div>
+          <label className="field"><span>仕上</span><select value={wall.materialId ?? ''} onChange={(event) => onUpdateWall(wall.id, { materialId: event.target.value || undefined })}>
+            <option value="">既定</option>{materials.filter((item) => item.category === 'wall' || item.category === 'custom').map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
+          </select></label>
+          <label className="field"><span>フェーズ</span><select value={wall.phase} onChange={(event) => onUpdateWall(wall.id, { phase: event.target.value as Wall['phase'] })}>
+            <option value="existing">既存</option><option value="new">新設</option><option value="demolish">撤去</option>
+          </select></label>
+          <p className="hint">長さ {Math.hypot(wall.end.x - wall.start.x, wall.end.y - wall.start.y).toFixed(3)}m</p>
+          </fieldset>
+        </fieldset>
+      )}
+
+      {opening && (
+        <fieldset ref={selectedPanelRef} className="panel-block selected-properties" disabled={readOnly} aria-describedby={openingEffectivelyLocked ? 'selected-element-lock-hint' : undefined} style={{ margin: 0, minWidth: 0 }}>
+          <div className="block-header"><h2>開口プロパティ</h2><div className="inline-tools">
+            <button
+              type="button"
+              className="icon-tool"
+              title={openingHostLocked ? 'ホスト壁を先にロック解除' : opening.locked ? 'ロック解除' : 'ロック'}
+              aria-label={openingHostLocked ? 'ホスト壁を先にロック解除' : opening.locked ? '開口のロックを解除' : '開口をロック'}
+              aria-pressed={opening.locked}
+              disabled={readOnly || openingHostLocked}
+              onClick={() => onUpdateOpening(opening.id, { locked: !opening.locked })}
+            >
+              {opening.locked ? <Lock size={14} /> : <LockOpen size={14} />}
+            </button>
+            <button type="button" className="icon-tool" title="複製" aria-label="開口を複製" disabled={readOnly || openingEffectivelyLocked} onClick={onDuplicate}><Copy size={14} /></button>
+            <button type="button" className="icon-tool danger" title="削除" aria-label="開口を削除" disabled={readOnly || openingEffectivelyLocked} onClick={onDelete}><Trash2 size={14} /></button>
+          </div></div>
+          {openingHostLocked ? (
+            <p id="selected-element-lock-hint" className="hint element-lock-hint" role="status">ホスト壁「{openingHostWall?.name}」がロック中です。壁を選択してロックを解除してください。</p>
+          ) : opening.locked ? (
+            <p id="selected-element-lock-hint" className="hint element-lock-hint" role="status">この開口はロック中です。編集するにはロックを解除してください。</p>
+          ) : null}
+          <fieldset className="property-fields" disabled={readOnly || openingEffectivelyLocked} aria-disabled={readOnly || openingEffectivelyLocked}>
+          <label className="field"><span>名称</span><input value={opening.name} onChange={(event) => onUpdateOpening(opening.id, { name: event.target.value })} /></label>
+          <label className="field"><span>種別</span><select value={opening.kind} onChange={(event) => onUpdateOpening(opening.id, { kind: event.target.value as OpeningKind })}>
+            <option value="door">扉</option><option value="window">窓</option><option value="passage">開口</option>
+          </select></label>
+          <label className="field"><span>ホスト壁</span><select value={opening.hostWallId} onChange={(event) => onUpdateOpening(opening.id, { hostWallId: event.target.value })}>
+            {walls.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
+          </select></label>
+          <div className="field-grid">
+            {([['壁始点から', 'offset'], ['幅', 'width'], ['高さ', 'height'], ['下端', 'sillHeight']] as const).map(([label, key]) => (
+              <label className="field" key={key}><span>{label}</span><div className="field-input">
+                <LengthInput value={opening[key]} min={key === 'sillHeight' ? 0 : 0.01} onCommit={(value) => onUpdateOpening(opening.id, { [key]: value })} /><span className="unit">m</span>
+              </div></label>
+            ))}
+          </div>
+          {opening.kind === 'door' && <>
+            <label className="field"><span>吊元</span><select value={opening.handing} onChange={(event) => onUpdateOpening(opening.id, { handing: event.target.value as Opening['handing'] })}><option value="left">壁の始点側</option><option value="right">壁の終点側</option></select></label>
+            <label className="field"><span>開閉形式</span><select value={opening.operation} onChange={(event) => onUpdateOpening(opening.id, { operation: event.target.value as Opening['operation'] })}><option value="swing-in">開き戸</option><option value="swing-out">開き戸（旧・外開き）</option><option value="sliding">引戸</option></select></label>
+            <label className="field"><span>開く側</span><select value={opening.opensToward ?? (opening.operation === 'swing-out' ? 'negative-normal' : 'positive-normal')} onChange={(event) => onUpdateOpening(opening.id, { opensToward: event.target.value as Opening['opensToward'] })}><option value="positive-normal">壁の始点→終点の左側</option><option value="negative-normal">壁の始点→終点の右側</option></select></label>
+            <label className="field"><span>扉枚数</span><select value={opening.leafCount ?? (opening.operation === 'sliding' ? 2 : 1)} onChange={(event) => onUpdateOpening(opening.id, { leafCount: Number(event.target.value) as 1 | 2 })}><option value={1}>1枚（片開き・片引き）</option><option value={2}>2枚（両開き・引違い）</option></select></label>
+            <p className="hint">吊元と開く側はホスト壁の始点→終点を基準にし、2D図面へ扉本体と90°開閉軌跡を表示します。</p>
+          </>}
+          </fieldset>
+        </fieldset>
+      )}
+
+      {ceiling && (
+        <fieldset ref={selectedPanelRef} className="panel-block selected-properties" disabled={readOnly} aria-describedby={ceiling.locked ? 'selected-element-lock-hint' : undefined} style={{ margin: 0, minWidth: 0 }}>
+          <div className="block-header"><h2>天井プロパティ</h2><div className="inline-tools">
+            <button type="button" className="icon-tool" title={ceiling.locked ? 'ロック解除' : 'ロック'} aria-label={ceiling.locked ? '天井のロックを解除' : '天井をロック'} aria-pressed={ceiling.locked} disabled={readOnly} onClick={() => onUpdateCeiling(ceiling.id, { locked: !ceiling.locked })}>
+              {ceiling.locked ? <Lock size={14} /> : <LockOpen size={14} />}
+            </button>
+            <button type="button" className="icon-tool" title="複製" aria-label="天井を複製" disabled={readOnly || ceiling.locked} onClick={onDuplicate}><Copy size={14} /></button>
+            <button type="button" className="icon-tool danger" title="削除" aria-label="天井を削除" disabled={readOnly || ceiling.locked} onClick={onDelete}><Trash2 size={14} /></button>
+          </div></div>
+          {ceiling.locked && <p id="selected-element-lock-hint" className="hint element-lock-hint" role="status">この天井はロック中です。編集するにはロックを解除してください。</p>}
+          <fieldset className="property-fields" disabled={readOnly || ceiling.locked} aria-disabled={readOnly || ceiling.locked}>
+          <label className="field"><span>名称</span><input value={ceiling.name} onChange={(event) => onUpdateCeiling(ceiling.id, { name: event.target.value })} /></label>
+          <div className="field-grid">
+            {([['X', 'x'], ['Y', 'y'], ['幅', 'width'], ['奥行', 'depth'], ['高さ', 'elevation'], ['厚さ', 'thickness']] as const).map(([label, key]) => (
+              <label className="field" key={key}><span>{label}</span><div className="field-input"><LengthInput value={ceiling[key]} min={key === 'width' || key === 'depth' || key === 'thickness' ? 0.01 : undefined} onCommit={(value) => onUpdateCeiling(ceiling.id, { [key]: value })} /><span className="unit">m</span></div></label>
+            ))}
+          </div>
+          <label className="field"><span>仕上</span><select value={ceiling.materialId ?? ''} onChange={(event) => onUpdateCeiling(ceiling.id, { materialId: event.target.value || undefined })}>
+            <option value="">既定</option>{materials.filter((item) => item.category === 'ceiling' || item.category === 'custom').map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
+          </select></label>
+          </fieldset>
+        </fieldset>
+      )}
+
+      {zone && (
+        <fieldset ref={selectedPanelRef} className="panel-block selected-properties" disabled={readOnly} aria-describedby={zone.locked ? 'selected-element-lock-hint' : undefined} style={{ margin: 0, minWidth: 0 }}>
+          <div className="block-header">
+            <h2>ゾーン編集</h2>
+            <div className="inline-tools">
+              <button
+                type="button"
+                className="icon-tool"
+                title={zone.locked ? 'ロック解除' : 'ロック'}
+                aria-label={zone.locked ? 'ゾーンのロックを解除' : 'ゾーンをロック'}
+                aria-pressed={zone.locked}
+                disabled={readOnly}
+                onClick={() => onUpdateZone(zone.id, { locked: !zone.locked })}
+              >
+                {zone.locked ? <Lock size={14} /> : <LockOpen size={14} />}
+              </button>
+              <button type="button" className="icon-tool" title="複製 (Ctrl+D)" aria-label="ゾーンを複製" disabled={readOnly || zone.locked} onClick={onDuplicate}>
+                <Copy size={14} />
+              </button>
+              <button type="button" className="icon-tool danger" title="削除 (Delete)" aria-label="ゾーンを削除" disabled={readOnly || zone.locked} onClick={onDelete}>
+                <Trash2 size={14} />
+              </button>
+            </div>
+          </div>
+          {zone.locked && <p id="selected-element-lock-hint" className="hint element-lock-hint" role="status">このゾーンはロック中です。編集するにはロックを解除してください。</p>}
+          <fieldset className="property-fields" disabled={readOnly || zone.locked} aria-disabled={readOnly || zone.locked}>
+          <label className="field">
+            <span>名称</span>
+            <input type="text" value={zone.name} onChange={(event) => onUpdateZone(zone.id, { name: event.target.value })} />
+          </label>
+          <label className="field">
+            <span>用途</span>
+            <select
+              value={zone.kind}
+              onChange={(event) => {
+                const kind = event.target.value as ZoneKind;
+                onUpdateZone(zone.id, { kind, color: ZONE_KINDS[kind].color });
+              }}
+            >
+              {Object.entries(ZONE_KINDS).map(([kind, meta]) => (
+                <option key={kind} value={kind}>
+                  {meta.label}
+                </option>
+              ))}
+            </select>
+          </label>
+          <div className="field-grid">
+            {(
+              [
+                ['X', 'x', 0.05],
+                ['Y', 'y', 0.05],
+                ['間口', 'width', 0.1],
+                ['奥行', 'depth', 0.1],
+              ] as const
+            ).map(([label, key]) => (
+              <label className="field" key={key}>
+                <span>{label}</span>
+                <div className="field-input">
+                  <LengthInput value={zone[key]} min={key === 'width' || key === 'depth' ? 0.1 : undefined} onCommit={(value) => updateZoneDimension(zone, key, value)} />
+                  <span className="unit">m</span>
+                </div>
+              </label>
+            ))}
+          </div>
+          <div className="meta-row">
+            <span>{zoneKindLabel(zone.kind)}</span>
+            <span>{formatArea(zoneArea(zone))}</span>
+            <label className="check">
+              <input
+                type="checkbox"
+                checked={zone.required}
+                onChange={(event) => onUpdateZone(zone.id, { required: event.target.checked })}
+              />
+              必須
+            </label>
+          </div>
+          <label className="field">
+            <span>カラー</span>
+            <input type="color" value={zone.color} onChange={(event) => onUpdateZone(zone.id, { color: event.target.value })} />
+          </label>
+          <div className="field">
+            <span>形状</span>
+            <div className="shape-actions">
+              <button type="button" className={zone.polygon ? 'secondary' : 'secondary active'} onClick={() => setZoneShape(zone, 'rect')}>矩形</button>
+              <button type="button" className="secondary" onClick={() => setZoneShape(zone, 'l')}>L字</button>
+              <button type="button" className="secondary" onClick={() => setZoneShape(zone, 'notch-right')}>右上欠け</button>
+              <button type="button" className="secondary" onClick={() => setZoneShape(zone, 'notch-left')}>左上欠け</button>
+              <button type="button" className="secondary" onClick={() => setZoneShape(zone, 'u')}>U字</button>
+              <button type="button" className="secondary" onClick={() => setZoneShape(zone, 'trapezoid')}>台形</button>
+              <button type="button" className={zone.polygon ? 'secondary active' : 'secondary'} onClick={() => enableFreeformZoneShape(zone)}>自由頂点</button>
+            </div>
+            <p className="hint">自由頂点: 図面上の丸をドラッグ、辺中央の＋で追加、Alt+丸で削除。自己交差する変更は確定時に取り消します。</p>
+          </div>
+          <label className="field">
+            <span>メモ</span>
+            <textarea rows={2} value={zone.notes} onChange={(event) => onUpdateZone(zone.id, { notes: event.target.value })} />
+          </label>
+          </fieldset>
+        </fieldset>
+      )}
+
+      {fixture && (
+        <fieldset ref={selectedPanelRef} className="panel-block selected-properties" disabled={readOnly} aria-describedby={fixture.locked ? 'selected-element-lock-hint' : undefined} style={{ margin: 0, minWidth: 0 }}>
+          <div className="block-header">
+            <h2>選択中アセット</h2>
+            <div className="inline-tools">
+              <button
+                type="button"
+                className="icon-tool"
+                title="30°回転 (R)"
+                aria-label="什器を30度回転"
+                disabled={readOnly || fixture.locked}
+                onClick={() => onUpdateFixture(fixture.id, { rotation: (fixture.rotation + 30) % 360 })}
+              >
+                <RotateCw size={14} />
+              </button>
+              <button
+                type="button"
+                className="icon-tool"
+                title={fixture.locked ? 'ロック解除' : 'ロック'}
+                aria-label={fixture.locked ? '什器のロックを解除' : '什器をロック'}
+                aria-pressed={fixture.locked}
+                disabled={readOnly}
+                onClick={() => onUpdateFixture(fixture.id, { locked: !fixture.locked })}
+              >
+                {fixture.locked ? <Lock size={14} /> : <LockOpen size={14} />}
+              </button>
+              <button type="button" className="icon-tool" title="複製 (Ctrl+D)" aria-label="什器を複製" disabled={readOnly || fixture.locked} onClick={onDuplicate}>
+                <Copy size={14} />
+              </button>
+              <button type="button" className="icon-tool danger" title="削除 (Delete)" aria-label="什器を削除" disabled={readOnly || fixture.locked} onClick={onDelete}>
+                <Trash2 size={14} />
+              </button>
+            </div>
+          </div>
+          {fixture.locked && <p id="selected-element-lock-hint" className="hint element-lock-hint" role="status">この什器はロック中です。編集するにはロックを解除してください。</p>}
+          <fieldset className="property-fields" disabled={readOnly || fixture.locked} aria-disabled={readOnly || fixture.locked}>
+          <label className="field">
+            <span>名称</span>
+            <input
+              type="text"
+              value={fixture.name}
+              onChange={(event) => onUpdateFixture(fixture.id, { name: event.target.value })}
+            />
+          </label>
+          <label className="field">
+            <span>概算単価</span>
+            <div className="field-input"><input type="number" min={0} step={1000} value={fixture.unitCostYen ?? ''} placeholder="種別既定値" onChange={(event) => onUpdateFixture(fixture.id, { unitCostYen: event.target.value === '' ? undefined : Math.max(0, Number(event.target.value)) })} /><span className="unit">円</span></div>
+          </label>
+          <div className="field-grid">
+            {(
+              [
+                ['X', 'x', 0.001],
+                ['Y', 'y', 0.001],
+                ['幅', 'width', 0.001],
+                ['奥行', 'depth', 0.001],
+                ['高さ', 'height', 0.001],
+              ] as const
+            ).map(([label, key]) => (
+              <label className="field" key={key}>
+                <span>{label}</span>
+                <div className="field-input">
+                  <LengthInput value={key === 'height' ? fixture.height ?? 0 : fixture[key]} min={key === 'width' || key === 'depth' || key === 'height' ? 0.001 : undefined} onCommit={(value) => onUpdateFixture(fixture.id, { [key]: value })} />
+                  <span className="unit">m</span>
+                </div>
+              </label>
+            ))}
+          </div>
+          <label className="field">
+            <span>回転角度</span>
+            <div className="field-input">
+              <input
+                type="number"
+                min={0}
+                max={330}
+                step={30}
+                value={fixture.rotation}
+                onChange={(event) => {
+                  const value = Number(event.target.value);
+                  if (Number.isFinite(value)) onUpdateFixture(fixture.id, { rotation: ((Math.round(value / 30) * 30) % 360 + 360) % 360 });
+                }}
+              />
+              <span className="unit">°</span>
+            </div>
+          </label>
+          <div className="meta-row">
+            <span>{fixtureKindLabel(fixture.kind)}</span>
+            <span>回転 {fixture.rotation}°</span>
+            <span>{mm(fixture.width)}×{mm(fixture.depth)}×{mm(fixture.height)}mm</span>
+          </div>
+          {(fixture.manufacturer || fixture.model || fixture.sourceUrl) && (
+            <div className="asset-source">
+              {fixture.manufacturer && <span>{fixture.manufacturer}</span>}
+              {fixture.model && <span>{fixture.model}</span>}
+              {fixture.sourceUrl && (
+                <a href={fixture.sourceUrl} target="_blank" rel="noreferrer">
+                  寸法ソース
+                </a>
+              )}
+            </div>
+          )}
+          {isSurfacePlaceable(fixture) && (
+            <label className="field">
+              <span>設置先</span>
+              <select
+                value={fixture.supportFixtureId ?? ''}
+                onChange={(event) => {
+                  const support = supportOptions.find((candidate) => candidate.id === event.target.value);
+                  onUpdateFixture(
+                    fixture.id,
+                    support ? placeFixtureOnSupport(fixture, support) : { supportFixtureId: undefined },
+                  );
+                }}
+              >
+                <option value="">床置き</option>
+                {supportOptions.map((support) => (
+                  <option key={support.id} value={support.id}>{support.name}の天板</option>
+                ))}
+              </select>
+            </label>
+          )}
+          {fixture.supportFixtureId && (
+            <div className="surface-status">
+              <span className="surface-status-mark" />
+              {fixtures.find((candidate) => candidate.id === fixture.supportFixtureId)?.name ?? '支持什器'}の上
+            </div>
+          )}
+          <label className="field">
+            <span>カラー</span>
+            <input
+              type="color"
+              value={fixture.color}
+              onChange={(event) => onUpdateFixture(fixture.id, { color: event.target.value })}
+            />
+          </label>
+          </fieldset>
+        </fieldset>
+      )}
+
+      {obstacle && (
+        <fieldset ref={selectedPanelRef} className="panel-block selected-properties" disabled={readOnly} aria-describedby={obstacle.locked ? 'selected-element-lock-hint' : undefined} style={{ margin: 0, minWidth: 0 }}>
+          <div className="block-header">
+            <h2>障害物編集</h2>
+            <div className="inline-tools">
+              <button
+                type="button"
+                className="icon-tool"
+                title={obstacle.locked ? 'ロック解除' : 'ロック'}
+                aria-label={obstacle.locked ? '障害物のロックを解除' : '障害物をロック'}
+                aria-pressed={obstacle.locked}
+                disabled={readOnly}
+                onClick={() => onUpdateObstacle(obstacle.id, { locked: !obstacle.locked })}
+              >
+                {obstacle.locked ? <Lock size={14} /> : <LockOpen size={14} />}
+              </button>
+              <button type="button" className="icon-tool" title="複製 (Ctrl+D)" aria-label="障害物を複製" disabled={readOnly || obstacle.locked} onClick={onDuplicate}>
+                <Copy size={14} />
+              </button>
+              <button type="button" className="icon-tool danger" title="削除 (Delete)" aria-label="障害物を削除" disabled={readOnly || obstacle.locked} onClick={onDelete}>
+                <Trash2 size={14} />
+              </button>
+            </div>
+          </div>
+          {obstacle.locked && <p id="selected-element-lock-hint" className="hint element-lock-hint" role="status">この障害物はロック中です。編集するにはロックを解除してください。</p>}
+          <fieldset className="property-fields" disabled={readOnly || obstacle.locked} aria-disabled={readOnly || obstacle.locked}>
+          <label className="field">
+            <span>名称</span>
+            <input type="text" value={obstacle.name} onChange={(event) => onUpdateObstacle(obstacle.id, { name: event.target.value })} />
+          </label>
+          <label className="field">
+            <span>種別</span>
+            <select
+              value={obstacle.kind}
+              onChange={(event) => onUpdateObstacle(obstacle.id, { kind: event.target.value as ObstacleKind })}
+            >
+              {Object.entries(OBSTACLE_KINDS).map(([kind, meta]) => (
+                <option key={kind} value={kind}>
+                  {meta.label}
+                </option>
+              ))}
+            </select>
+          </label>
+          <div className="field-grid">
+            {(
+              [
+                ['X', 'x', 0.05],
+                ['Y', 'y', 0.05],
+                ['幅', 'width', 0.05],
+                ['奥行', 'depth', 0.05],
+              ] as const
+            ).map(([label, key]) => (
+              <label className="field" key={key}>
+                <span>{label}</span>
+                <div className="field-input">
+                  <LengthInput value={obstacle[key]} min={key === 'width' || key === 'depth' ? 0.1 : undefined} onCommit={(value) => onUpdateObstacle(obstacle.id, { [key]: value })} />
+                  <span className="unit">m</span>
+                </div>
+              </label>
+            ))}
+          </div>
+          <div className="meta-row">
+            <span>{obstacleKindLabel(obstacle.kind)}</span>
+            <span>{formatArea(obstacle.width * obstacle.depth)}</span>
+          </div>
+          </fieldset>
+        </fieldset>
+      )}
+
+      {!zone && !fixture && !obstacle && !wall && !opening && !ceiling && (
+        <section className="panel-block">
+          <h2>{readOnly ? '閲覧ガイド' : '操作ガイド'}</h2>
+          {readOnly ? (
+            <ul className="help-list">
+              <li>クリックで要素を選択し、プロパティを確認</li>
+              <li>プリセットは検索・カテゴリで絞り込み可能</li>
+              <li>ホイール: ズーム / Alt+ドラッグ: パン</li>
+            </ul>
+          ) : (
+            <ul className="help-list">
+              <li>クリックで選択、ドラッグで移動</li>
+              <li>ゾーン角のハンドルで寸法変更</li>
+              <li>外/O・穴/H: 現在階へ外周/中庭を作図（Enter確定 / Backspace / Esc）</li>
+              <li>◇またはB: 建物外形編集（Shift直交 / Ctrl・Cmd平行 / 両方で15°）</li>
+              <li>矢印キー: 微移動（Shiftで5倍）</li>
+              <li>R: 什器を30°回転</li>
+              <li>Ctrl+D: 複製 / Delete: 削除</li>
+              <li>Ctrl+Z / Ctrl+Y: 元に戻す / やり直す</li>
+              <li>ホイール: ズーム / Alt+ドラッグ: パン</li>
+            </ul>
+          )}
+        </section>
+      )}
+
+      <section className="panel-block asset-library-block" aria-labelledby="add-library-heading">
+        <div className="block-header catalog-heading">
+          <h2 id="add-library-heading">追加ライブラリ</h2>
+          <span className="catalog-total">{5 + FIXTURE_PALETTE.length + FIXTURE_ASSET_PRESETS.length + OBSTACLE_PALETTE.length}項目</span>
+        </div>
+        <p className="hint catalog-guidance">必要な種類だけ展開します。実寸プリセット検索は <kbd>/</kbd> キーでも開けます。</p>
+
+        <details className="catalog-disclosure">
+          <summary><span>建築要素</span><span className="catalog-count">5</span></summary>
+          <div className="catalog-content">
+            <div className="palette" aria-label="建築要素を追加">
+              <button type="button" className="palette-item" disabled={readOnly} onClick={onAddWall}>壁</button>
+              <button type="button" className="palette-item" disabled={readOnly} onClick={() => onAddOpening('door')}>扉</button>
+              <button type="button" className="palette-item" disabled={readOnly} onClick={() => onAddOpening('window')}>窓</button>
+              <button type="button" className="palette-item" disabled={readOnly} onClick={() => onAddOpening('passage')}>開口</button>
+              <button type="button" className="palette-item" disabled={readOnly} onClick={onAddCeiling}>天井</button>
+            </div>
+          </div>
+        </details>
+
+        <details className="catalog-disclosure">
+          <summary><span>基本什器</span><span className="catalog-count">{FIXTURE_PALETTE.length}</span></summary>
+          <div className="catalog-content">
+            <div className="palette" aria-label="基本什器を追加">
+              {FIXTURE_PALETTE.map((kind) => (
+                <button key={kind} type="button" className="palette-item" disabled={readOnly} onClick={() => onAddFixture(kind)}>
+                  {fixtureKindLabel(kind)}
+                </button>
+              ))}
+            </div>
+          </div>
+        </details>
+
+        <details ref={assetCatalogRef} className="catalog-disclosure asset-catalog">
+          <summary aria-keyshortcuts="/"><span>実寸プリセット</span><span className="catalog-summary-meta"><kbd>/</kbd><span className="catalog-count">{FIXTURE_ASSET_PRESETS.length}</span></span></summary>
+          <div className="catalog-content">
+            <div className="asset-filter">
+              <div className="asset-search">
+                <Search size={13} aria-hidden="true" />
+                <input
+                  ref={assetSearchRef}
+                  type="search"
+                  value={assetQuery}
+                  aria-label="実寸プリセットを検索"
+                  aria-controls="asset-preset-results"
+                  aria-describedby="asset-result-count"
+                  aria-keyshortcuts="/"
+                  placeholder="メーカー・型番・寸法で検索"
+                  onChange={(event) => setAssetQuery(event.target.value)}
+                  onKeyDown={(event) => {
+                    if (event.key === 'Escape') {
+                      event.preventDefault();
+                      if (assetQuery) setAssetQuery('');
+                      else event.currentTarget.blur();
+                    }
+                    if (event.key === 'ArrowDown' && filteredPresets.length > 0) {
+                      event.preventDefault();
+                      const first = assetPresetListRef.current?.querySelector<HTMLButtonElement>('[data-asset-preset]');
+                      if (first) {
+                        setFocusedPresetId(first.dataset.assetPreset ?? null);
+                        first.focus();
+                      }
+                    }
+                  }}
+                />
+                {assetQuery && (
+                  <button type="button" className="asset-search-clear" aria-label="プリセット検索をクリア" onClick={() => { setAssetQuery(''); assetSearchRef.current?.focus(); }}>
+                    <X size={13} aria-hidden="true" />
+                  </button>
+                )}
+              </div>
+              <div className="asset-filter-meta">
+                <span id="asset-result-count" className="asset-result-count" role="status" aria-live="polite" aria-atomic="true">
+                  {filteredPresets.length} / {FIXTURE_ASSET_PRESETS.length}件
+                </span>
+                <span>↓で結果へ</span>
+              </div>
+              <div
+                className="asset-category-tabs"
+                role="toolbar"
+                aria-label="実寸プリセットカテゴリ絞り込み。矢印キーで移動"
+                aria-controls="asset-preset-results"
+                onKeyDown={moveCategoryFocus}
+              >
+                <button
+                  type="button"
+                  data-asset-category="all"
+                  className={assetCategory === 'all' ? 'asset-tab active' : 'asset-tab'}
+                  aria-pressed={assetCategory === 'all'}
+                  tabIndex={assetCategory === 'all' ? 0 : -1}
+                  onClick={() => setAssetCategory('all')}
+                >
+                  全て <span>{FIXTURE_ASSET_PRESETS.length}</span>
+                </button>
+                {ASSET_CATEGORY_ORDER.map((category) => (
+                  <button
+                    key={category}
+                    type="button"
+                    data-asset-category={category}
+                    className={assetCategory === category ? 'asset-tab active' : 'asset-tab'}
+                    aria-pressed={assetCategory === category}
+                    tabIndex={assetCategory === category ? 0 : -1}
+                    onClick={() => setAssetCategory(category)}
+                  >
+                    {ASSET_CATEGORY_LABELS[category]} <span>{presetCounts[category]}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div
+              ref={assetPresetListRef}
+              id="asset-preset-results"
+              className="asset-preset-list"
+              aria-label="実寸プリセット検索結果。上下矢印、Page Up、Page Down、Home、Endで移動"
+            >
+              {ASSET_CATEGORY_ORDER.map((category) => (
+                <div className="asset-category" key={category}>
+                  {filteredPresets.some((preset) => preset.category === category) && <span className="asset-category-title">{ASSET_CATEGORY_LABELS[category]}</span>}
+                  {filteredPresets.filter((preset) => preset.category === category).map((preset) => (
+                    <button
+                      key={preset.id}
+                      type="button"
+                      className="asset-preset"
+                      data-asset-preset={preset.id}
+                      title={`${preset.label} — ${preset.sourceNote}`}
+                      aria-label={`${preset.label}、${preset.manufacturer} ${preset.model}、幅${preset.widthMm}、奥行${preset.depthMm}、高さ${preset.heightMm}ミリメートルを追加`}
+                      disabled={readOnly}
+                      tabIndex={preset.id === focusedPresetId ? 0 : -1}
+                      onFocus={() => setFocusedPresetId(preset.id)}
+                      onKeyDown={movePresetFocus}
+                      onClick={() => onAddAssetPreset(preset.id)}
+                    >
+                      <span className="asset-preset-main">
+                        <span className="asset-preset-name">{preset.label}</span>
+                        <small className="asset-preset-details">
+                          <span className="asset-preset-model" title={`${preset.manufacturer} / ${preset.model}`}>{preset.manufacturer} / {preset.model}</span>
+                          <span className="asset-preset-size">{preset.widthMm}×{preset.depthMm}×{preset.heightMm} mm</span>
+                        </small>
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              ))}
+              {filteredPresets.length === 0 && (
+                <div className="asset-empty" role="status">
+                  <p className="empty">一致するプリセットがありません</p>
+                  <button type="button" className="secondary" onClick={() => { setAssetQuery(''); setAssetCategory('all'); assetSearchRef.current?.focus(); }}>絞り込みを解除</button>
+                </div>
+              )}
+            </div>
+          </div>
+        </details>
+
+        <details className="catalog-disclosure">
+          <summary><span>柱・障害物</span><span className="catalog-count">{OBSTACLE_PALETTE.length}</span></summary>
+          <div className="catalog-content">
+            <div className="palette" aria-label="柱・障害物を追加">
+              {OBSTACLE_PALETTE.map((kind) => (
+                <button key={kind} type="button" className="palette-item obstacle" disabled={readOnly} onClick={() => onAddObstacle(kind)}>
+                  {obstacleKindLabel(kind)}
+                </button>
+              ))}
+            </div>
+            <p className="hint">選択中のゾーン（未選択時は中央）へ配置し、ドラッグで調整できます。</p>
+          </div>
+        </details>
+      </section>
+    </div>
+  );
+}

@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://floorplan.local/schemas/round10-artifact-manifest.json",
+  "title": "floorplan Round 10 artifact evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "status", "capturedAt", "generationCommand", "environment", "build", "reproducibility", "artifacts", "findings"],
+  "properties": {
+    "schemaVersion": { "const": "floorplan-round10-evidence/v1" },
+    "status": { "const": "pass" },
+    "capturedAt": { "type": "string", "format": "date-time" },
+    "generationCommand": { "type": "string", "minLength": 1 },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["node", "platform", "architecture"],
+      "properties": {
+        "node": { "type": "string" },
+        "platform": { "type": "string" },
+        "architecture": { "type": "string" }
+      }
+    },
+    "build": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "byteLength", "sha256"],
+      "properties": {
+        "path": { "type": "string" },
+        "byteLength": { "type": "integer", "minimum": 1 },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    },
+    "reproducibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["glbProductionPath", "identicalExports", "byteIdentical", "sha256Identical", "visualizationOnlyExcluded", "authoredSceneIdenticalExports", "authoredSceneByteIdentical", "authoredSceneSha256Identical"],
+      "properties": {
+        "glbProductionPath": { "type": "string" },
+        "identicalExports": { "const": 2 },
+        "byteIdentical": { "const": true },
+        "sha256Identical": { "const": true },
+        "visualizationOnlyExcluded": { "const": true },
+        "authoredSceneIdenticalExports": { "const": 2 },
+        "authoredSceneByteIdentical": { "const": true },
+        "authoredSceneSha256Identical": { "const": true }
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "mediaType", "role", "audit"],
+        "properties": {
+          "path": { "type": "string" },
+          "mediaType": { "enum": ["model/gltf-binary", "image/png"] },
+          "role": { "type": "string" },
+          "audit": {
+            "type": "object",
+            "required": ["schemaVersion", "kind", "ok", "byteLength", "sha256", "issues", "details"],
+            "properties": {
+              "schemaVersion": { "const": "floorplan-artifact-audit/v1" },
+              "kind": { "enum": ["glb", "png"] },
+              "ok": { "const": true },
+              "byteLength": { "type": "integer", "minimum": 1 },
+              "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+              "issues": { "type": "array", "maxItems": 0 },
+              "details": { "type": "object" }
+            }
+          }
+        }
+      }
+    },
+    "findings": {
+      "type": "object",
+      "required": ["round9ExtensionMismatches", "policy"],
+      "properties": {
+        "round9ExtensionMismatches": { "type": "array" },
+        "policy": { "type": "string" }
+      }
+    }
+  }
+}

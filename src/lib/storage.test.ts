@@ -1,0 +1,741 @@
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { createDefaultProject, generateZones } from '../data/templates';
+import { generateZoneArchitecture } from '../data/zoneArchitecture';
+import { createFixture } from '../data/fixtures';
+import type { VerticalConnection } from '../types';
+import { normalizeFootprintModelV4 } from './projectFootprintV4';
+import { createInitialDocument, createInitialDocumentRepairProposal, loadAutosave, loadSnapshots, makeDocument, parseDocument, saveAutosave, saveSnapshots } from './storage';
+import { auditRound12GoldenBuilding, inspectInitialLayoutRepairEligibility } from './initialLayout';
+
+afterEach(() => vi.unstubAllGlobals());
+
+describe('document migration', () => {
+  it('fails closed on incomplete native-v4 identity instead of generating random replacement IDs', () => {
+    const document = makeDocument(createDefaultProject('retail'), [], [], []);
+    const fixture = createFixture('shelf', 1, 1);
+    const missingFixtureId = { ...document, fixtures: [{ ...fixture, id: undefined }] };
+    const missingCollection = { ...document } as Record<string, unknown>;
+    delete missingCollection.walls;
+
+    expect(parseDocument(JSON.stringify(missingFixtureId))).toBeNull();
+    expect(parseDocument(JSON.stringify(missingCollection))).toBeNull();
+    expect(parseDocument(JSON.stringify({ ...document, project: { ...document.project, id: '  ' } }))).toBeNull();
+    expect(parseDocument(JSON.stringify({ ...document, updatedAt: 'not-a-date' }))).toBeNull();
+
+    // Identifier-less migration remains confined to an explicitly older schema.
+    const legacy = parseDocument(JSON.stringify({
+      ...document,
+      version: 3,
+      fixtures: [{ ...fixture, id: undefined }],
+    }));
+    expect(legacy?.fixtures[0].id).toMatch(/^fix_/);
+  });
+
+  it('migrates v2 data to schema v4 and preserves 30 degree rotation', () => {
+    const project = createDefaultProject('retail');
+    const document = parseDocument(JSON.stringify({
+      app: 'floorplan', version: 2, project, zones: [], obstacles: [],
+      fixtures: [{ id: 'f1', name: '斜め什器', kind: 'shelf', x: 1, y: 1, width: 1, depth: 0.5, height: 1.4, rotation: 30, color: '#123456', locked: false }],
+    }));
+    expect(document?.version).toBe(4);
+    expect(document?.project.footprint?.schemaVersion).toBe(4);
+    expect(document?.fixtures[0].rotation).toBe(30);
+    expect(document?.levels).toHaveLength(1);
+    expect(document?.fixtures[0].levelId).toBe(document?.levels[0].id);
+    expect(document?.materials.length).toBeGreaterThan(0);
+    expect(document?.viewSettings.layers.walls).toBe(true);
+    expect(document?.verticalConnections).toEqual([]);
+    expect(document?.project.facade).toMatchObject({
+      preferredBayWidth: 1.5,
+      targetGlazingRatio: 0.62,
+      materialPreset: 'warm-stone',
+      glassType: 'clear-low-e',
+      signText: 'STORE',
+      signIllumination: 'halo',
+      signLetterHeight: 0.42,
+    });
+  });
+
+  it('backfills facade PBR and signage fields in a document saved before those fields existed', () => {
+    const document = makeDocument(createDefaultProject('retail'), [], [], []);
+    const legacyFacade = { ...document.project.facade } as Record<string, unknown>;
+    legacyFacade.signBandHeight = 0.735;
+    legacyFacade.frameColor = '#abcdef';
+    delete legacyFacade.materialPreset;
+    delete legacyFacade.glassType;
+    delete legacyFacade.signText;
+    delete legacyFacade.signIllumination;
+    delete legacyFacade.signLetterHeight;
+
+    const restored = parseDocument(JSON.stringify({
+      ...document,
+      project: { ...document.project, facade: legacyFacade },
+    }));
+
+    expect(restored?.project.facade).toMatchObject({
+      signBandHeight: 0.735,
+      frameColor: '#abcdef',
+      materialPreset: 'warm-stone',
+      glassType: 'clear-low-e',
+      signText: 'STORE',
+      signIllumination: 'halo',
+      signLetterHeight: 0.42,
+    });
+  });
+
+  it('preserves millimetre-quantized facade design semantics through 100 save/load cycles', () => {
+    const project = createDefaultProject('retail');
+    project.facade = {
+      ...project.facade!,
+      style: 'industrial',
+      materialPreset: 'brushed-metal',
+      glassType: 'bronze',
+      preferredBayWidth: 1.337,
+      maximumBayWidth: 1.842,
+      awningProjection: 1.125,
+      signBandHeight: 0.735,
+      signText: 'FLAGSHIP 2026',
+      signIllumination: 'projected',
+      signLetterHeight: 0.427,
+      plinthHeight: 0.285,
+      targetGlazingRatio: 0.674,
+      primaryEdgeId: 'edge:front:stable',
+      accentColor: '#a25f35',
+    };
+    let payload = JSON.stringify(makeDocument(project, [], [], []));
+    const expected = parseDocument(payload)?.project.facade;
+    for (let index = 0; index < 100; index += 1) {
+      const restored = parseDocument(payload);
+      expect(restored).not.toBeNull();
+      payload = JSON.stringify(restored);
+    }
+    expect(parseDocument(payload)?.project.facade).toEqual(expected);
+  });
+
+  it('round-trips durable vertical connections and defaults older v3 documents to an empty graph', () => {
+    const project = createDefaultProject('retail');
+    const levels = [
+      { id: 'ground', name: '1階', elevation: 0, height: 3.5, locked: false },
+      { id: 'upper', name: '2階', elevation: 3.5, height: 3.5, locked: false },
+    ];
+    const connection: VerticalConnection = {
+      id: 'main_ev', name: '中央EV', kind: 'elevator', fromLevelId: 'ground', toLevelId: 'upper',
+      from: { x: 2, y: 2 }, to: { x: 2.5, y: 2.5 }, width: 1.1, depth: 1.2,
+      direction: 'both', accessible: true, locked: false,
+    };
+    const document = makeDocument(project, [], [], [], { levels, verticalConnections: [connection] });
+    const restored = parseDocument(JSON.stringify(document));
+    const legacyV3 = parseDocument(JSON.stringify({ app: 'floorplan', version: 3, project, levels, zones: [], fixtures: [], obstacles: [] }));
+
+    expect(restored?.verticalConnections).toEqual([connection]);
+    expect(legacyV3?.verticalConnections).toEqual([]);
+  });
+
+  it('round-trips construction specifications and fail-safes non-finite or implausible values', () => {
+    const project = createDefaultProject('retail');
+    const levels = [
+      { id: 'ground', name: '1階', elevation: 0, height: 4.1, locked: false },
+      { id: 'upper', name: '2階', elevation: 4.1, height: 3.5, locked: false },
+    ];
+    const stair: VerticalConnection = {
+      id: 'main_stair', name: '主階段', kind: 'stair', fromLevelId: 'ground', toLevelId: 'upper',
+      from: { x: 2, y: 2 }, to: { x: 2, y: 2 }, width: 2.3, depth: 4.2,
+      stairSpecification: {
+        clearWidth: Number.POSITIVE_INFINITY,
+        treadDepth: 0.05,
+        riserHeight: 0.6,
+        riserCount: 23.6,
+        landingDepth: Number.NaN,
+        guardHeight: 9,
+      },
+      elevatorSpecification: {
+        shaftWidth: 2, shaftDepth: 2, carClearWidth: 1.4, carClearDepth: 1.35,
+        doorClearWidth: 0.9, frontClearDepth: 1.5,
+      },
+      direction: 'both', accessible: false, locked: false,
+    };
+    const elevator: VerticalConnection = {
+      id: 'main_ev', name: 'バリアフリーEV', kind: 'elevator', fromLevelId: 'ground', toLevelId: 'upper',
+      from: { x: 5, y: 5 }, to: { x: 5, y: 5 }, width: 2.05, depth: 2.05,
+      elevatorSpecification: {
+        shaftWidth: 0.5,
+        shaftDepth: Number.POSITIVE_INFINITY,
+        carClearWidth: 9,
+        carClearDepth: Number.NaN,
+        doorClearWidth: 0.2,
+        frontClearDepth: 12,
+        doorClearHeight: 2.15,
+        carClearHeight: 2.35,
+        pitDepth: 1.45,
+        overrunHeight: 3.9,
+        sillDepth: 0.17,
+        sillGap: 0.025,
+      },
+      servedLevelIds: ['ground', 'upper'],
+      direction: 'both', accessible: true, locked: false,
+    };
+    const normalized = makeDocument(project, [], [], [], { levels, verticalConnections: [stair, elevator] });
+    const restored = parseDocument(JSON.stringify(normalized));
+
+    expect(normalized.verticalConnections[0]).toMatchObject({
+      width: 2.3,
+      depth: 4.2,
+      stairSpecification: {
+        constructionType: 'steel-stringer',
+        clearWidth: 1.1,
+        treadDepth: 0.15,
+        riserHeight: 0.25,
+        riserCount: 24,
+        landingDepth: 1.1,
+        guardHeight: 2,
+      },
+    });
+    expect(normalized.verticalConnections[0].elevatorSpecification).toBeUndefined();
+    expect(normalized.verticalConnections[1]).toMatchObject({
+      elevatorSpecification: {
+        shaftWidth: 1.2,
+        shaftDepth: 2,
+        carClearWidth: 4,
+        carClearDepth: 1.4,
+        doorClearWidth: 0.7,
+        frontClearDepth: 6,
+        doorClearHeight: 2.15,
+        carClearHeight: 2.35,
+        pitDepth: 1.45,
+        overrunHeight: 3.9,
+        sillDepth: 0.17,
+        sillGap: 0.025,
+      },
+      servedLevelIds: ['ground', 'upper'],
+    });
+    expect(normalized.verticalConnections[1].stairSpecification).toBeUndefined();
+    expect(restored?.verticalConnections).toEqual(normalized.verticalConnections);
+  });
+
+  it('persists a native v4 footprint and rejects missing or unknown-level v4 footprints', () => {
+    const baseProject = createDefaultProject('retail');
+    const levels = [
+      { id: 'ground', name: '1階', elevation: 0, height: 3.5, locked: false },
+      { id: 'upper', name: '2階', elevation: 3.5, height: 3.5, locked: false },
+    ];
+    const normalized = normalizeFootprintModelV4({
+      schemaVersion: 4,
+      coordinateUnit: 'm',
+      base: { regions: [{ id: 'base-main', outer: { points: [{ x: 0, y: 0 }, { x: 10, y: 0 }, { x: 10, y: 8 }, { x: 0, y: 8 }] }, holes: [] }] },
+      levelOverrides: [{
+        levelId: 'upper',
+        footprint: { regions: [{ sourceRegionId: 'base-main', outer: { points: [{ x: 1, y: 1 }, { x: 8, y: 1 }, { x: 8, y: 6 }, { x: 1, y: 6 }] }, holes: [] }] },
+      }],
+    }, { knownLevelIds: levels.map((level) => level.id) });
+    expect(normalized.ok).toBe(true);
+    if (!normalized.ok) return;
+    const document = makeDocument({ ...baseProject, footprint: normalized.model }, [], [], [], { levels });
+    const restored = parseDocument(JSON.stringify(document));
+
+    expect(document.version).toBe(4);
+    expect(restored?.project.footprint).toEqual(normalized.model);
+    expect(restored?.project.footprint?.levelOverrides[0].footprint.regions[0].sourceRegionId).toBe('base-main');
+    expect(parseDocument(JSON.stringify({ ...document, project: { ...document.project, footprint: undefined } }))).toBeNull();
+
+    const wrongWinding = structuredClone(document);
+    wrongWinding.project.footprint!.base.regions[0].outer.points.reverse();
+    expect(parseDocument(JSON.stringify(wrongWinding))).toBeNull();
+    const missingId = structuredClone(document);
+    (missingId.project.footprint!.base.regions[0].outer as { id?: string }).id = undefined;
+    expect(parseDocument(JSON.stringify(missingId))).toBeNull();
+
+    const unknownLevel = structuredClone(normalized.model);
+    unknownLevel.levelOverrides[0].levelId = 'missing';
+    expect(parseDocument(JSON.stringify({
+      ...document,
+      project: { ...document.project, footprint: unknownLevel },
+    }))).toBeNull();
+  });
+
+  it('reads a v3 autosave, migrates it to the v4 key, and leaves the source recoverable', () => {
+    const legacy = JSON.stringify({
+      app: 'floorplan',
+      version: 3,
+      project: createDefaultProject('retail'),
+      levels: [{ id: 'level_ground', name: '1階', elevation: 0, height: 3, locked: false }],
+      zones: [], fixtures: [], obstacles: [],
+    });
+    const values = new Map<string, string>([['floorplan.autosave.v3', legacy]]);
+    vi.stubGlobal('localStorage', {
+      getItem: (key: string) => values.get(key) ?? null,
+      setItem: (key: string, value: string) => { values.set(key, value); },
+    });
+
+    const restored = loadAutosave();
+
+    expect(restored?.version).toBe(4);
+    expect(restored?.project.footprint?.schemaVersion).toBe(4);
+    expect(values.get('floorplan.autosave.v3')).toBe(legacy);
+    expect(JSON.parse(values.get('floorplan.autosave.v4') ?? '{}').version).toBe(4);
+  });
+
+  it('rejects orphaned, same-level, malformed, out-of-bounds, and duplicate vertical connections', () => {
+    const project = createDefaultProject('retail');
+    const levels = [
+      { id: 'ground', name: '1階', elevation: 0, height: 3.5, locked: false },
+      { id: 'upper', name: '2階', elevation: 3.5, height: 3.5, locked: false },
+    ];
+    const valid: VerticalConnection = {
+      id: 'main', name: '中央階段', kind: 'stair', fromLevelId: 'ground', toLevelId: 'upper',
+      from: { x: 2, y: 2 }, to: { x: 2, y: 2 }, direction: 'both', accessible: false, locked: false,
+    };
+    const parseWith = (verticalConnections: unknown) => parseDocument(JSON.stringify({ app: 'floorplan', version: 3, project, levels, zones: [], fixtures: [], obstacles: [], verticalConnections }));
+
+    expect(parseWith([{ ...valid, toLevelId: 'missing' }])).toBeNull();
+    expect(parseWith([{ ...valid, toLevelId: 'ground' }])).toBeNull();
+    expect(parseWith([{ ...valid, direction: 'sideways' }])).toBeNull();
+    expect(parseWith([{ ...valid, from: { x: -1, y: 2 } }])).toBeNull();
+    expect(parseWith([valid, { ...valid }])).toBeNull();
+    expect(() => makeDocument(project, [], [], [], { levels, verticalConnections: [{ ...valid, toLevelId: 'missing' }] })).toThrow(/Invalid vertical connection/);
+    expect(() => makeDocument(project, [], [], [], { levels, verticalConnections: [valid, { ...valid }] })).toThrow(/Duplicate verticalConnections id/);
+  });
+
+  it('rejects zero-rise imports and normalizes stairs so they cannot claim accessibility', () => {
+    const project = createDefaultProject('retail');
+    const levels = [
+      { id: 'ground', name: '1階', elevation: 0, height: 3.5, locked: false },
+      { id: 'upper', name: '疑似2階', elevation: 0.1, height: 3.5, locked: false },
+    ];
+    const zeroRise: VerticalConnection = {
+      id: 'zero-rise', name: '疑似階段', kind: 'stair', fromLevelId: 'ground', toLevelId: 'upper',
+      from: { x: 2, y: 2 }, to: { x: 2, y: 2 }, direction: 'both', accessible: true, locked: false,
+    };
+    const imported = parseDocument(JSON.stringify({
+      app: 'floorplan', version: 3, project, levels, zones: [], fixtures: [], obstacles: [], verticalConnections: [zeroRise],
+    }));
+
+    expect(imported).toBeNull();
+    expect(() => makeDocument(project, [], [], [], { levels, verticalConnections: [zeroRise] })).toThrow(/Invalid vertical connection/);
+
+    const realUpper = { ...levels[1], elevation: 3.5 };
+    const normalized = makeDocument(project, [], [], [], {
+      levels: [levels[0], realUpper],
+      verticalConnections: [{ ...zeroRise, toLevelId: realUpper.id }],
+    });
+    const restored = parseDocument(JSON.stringify(normalized));
+
+    expect(normalized.verticalConnections[0].accessible).toBe(false);
+    expect(restored?.verticalConnections[0].accessible).toBe(false);
+  });
+
+  it('assigns legacy v2 spatial entities with genuinely missing levelId properties to the first level', () => {
+    const project = createDefaultProject('retail');
+    const document = parseDocument(JSON.stringify({
+      app: 'floorplan',
+      version: 2,
+      project,
+      levels: [
+        { id: 'level_first', name: '1階', elevation: 0, height: 3, locked: false },
+        { id: 'level_second', name: '2階', elevation: 3.6, height: 3.2, locked: false },
+      ],
+      zones: [{ id: 'z1', name: '売場', kind: 'sales', x: 0, y: 0, width: 2, depth: 2 }],
+      fixtures: [
+        { id: 'support', name: '台', kind: 'table2', x: 0, y: 0, width: 1, depth: 1, height: 0.7 },
+        { id: 'child', name: '機器', kind: 'custom', levelId: 'level_second', supportFixtureId: 'support', x: 0, y: 0, width: 0.2, depth: 0.2, height: 0.2 },
+      ],
+      obstacles: [{ id: 'o1', name: '柱', kind: 'column', x: 1, y: 1, width: 0.5, depth: 0.5 }],
+      assets: [{ id: 'a1', name: '下図', mimeType: 'image/png', storageKey: 'a1', byteLength: 1, updatedAt: '2026-01-01T00:00:00.000Z' }],
+      underlays: [{ id: 'u1', name: '下図', assetModelId: 'a1', x: 0, y: 0, scale: 1, rotation: 0, opacity: 0.5, visible: true, locked: false }],
+    }));
+
+    expect(document).not.toBeNull();
+    expect(document?.zones[0].levelId).toBe('level_first');
+    expect(document?.fixtures.find((item) => item.id === 'support')?.levelId).toBe('level_first');
+    expect(document?.obstacles[0].levelId).toBe('level_first');
+    expect(document?.underlays[0].levelId).toBe('level_first');
+    expect(document?.fixtures.find((item) => item.id === 'child')?.supportFixtureId).toBeUndefined();
+  });
+
+  it('normalizes persisted level height and elevation to the same UI bounds', () => {
+    const project = createDefaultProject('retail');
+    const document = parseDocument(JSON.stringify({
+      app: 'floorplan',
+      version: 3,
+      project,
+      levels: [
+        { id: 'low', name: '低すぎる階', elevation: -60, height: 1, locked: false },
+        { id: 'high', name: '高すぎる階', elevation: 501, height: 31, locked: false },
+      ],
+      zones: [],
+      fixtures: [],
+      obstacles: [],
+    }));
+
+    expect(document?.levels[0].height).toBe(1.8);
+    expect(document?.levels[0].elevation).toBe(-50);
+    expect(document?.levels[1].height).toBe(30);
+    expect(document?.levels[1].elevation).toBe(500);
+  });
+
+  it('only repairs malformed ceiling polygons for legacy data and rejects them in current v3', () => {
+    const project = createDefaultProject('retail');
+    const ceiling = (id: string, polygon: Array<{ x: number; y: number }>) => ({ id, name: id, levelId: 'level_ground', x: 0, y: 0, width: 2, depth: 2, polygon, elevation: 2.7, thickness: 0.05 });
+    const bounded = ceiling('bounded', [{ x: -3, y: -2 }, { x: 4, y: 0 }, { x: 5, y: 8 }, { x: 0, y: 3 }]);
+    const bowtie = ceiling('bowtie', [{ x: 0, y: 0 }, { x: 2, y: 2 }, { x: 0, y: 2 }, { x: 2, y: 0 }]);
+    const legacy = parseDocument(JSON.stringify({
+      app: 'floorplan', version: 2, project, zones: [], fixtures: [], obstacles: [],
+      ceilings: [
+        bounded,
+        bowtie,
+      ],
+    }));
+
+    expect(legacy?.ceilings.find((item) => item.id === 'bounded')?.polygon).toEqual([{ x: 0, y: 0 }, { x: 2, y: 0 }, { x: 2, y: 2 }, { x: 0, y: 2 }]);
+    expect(legacy?.ceilings.find((item) => item.id === 'bowtie')?.polygon).toBeUndefined();
+    expect(parseDocument(JSON.stringify({ app: 'floorplan', version: 3, project, zones: [], fixtures: [], obstacles: [], ceilings: [bounded] }))).toBeNull();
+    expect(parseDocument(JSON.stringify({ app: 'floorplan', version: 3, project, zones: [], fixtures: [], obstacles: [], ceilings: [bowtie] }))).toBeNull();
+
+    const valid = ceiling('valid', [{ x: 0, y: 0 }, { x: 2, y: 0 }, { x: 2, y: 2 }, { x: 0, y: 2 }]);
+    expect(parseDocument(JSON.stringify({ app: 'floorplan', version: 3, project, zones: [], fixtures: [], obstacles: [], ceilings: [valid] }))?.ceilings[0].polygon).toEqual(valid.polygon);
+  });
+
+  it('rejects non-object entries in an explicit v3 level collection', () => {
+    const project = createDefaultProject('retail');
+    for (const invalidLevel of [null, 42, false, 'level']) {
+      expect(parseDocument(JSON.stringify({ app: 'floorplan', version: 3, project, levels: [invalidLevel], zones: [], fixtures: [], obstacles: [] }))).toBeNull();
+    }
+    expect(parseDocument(JSON.stringify({ app: 'floorplan', version: 2, project, levels: [null], zones: [], fixtures: [], obstacles: [] }))).not.toBeNull();
+  });
+
+  it('normalizes ceiling vertical geometry consistently at save construction', () => {
+    const project = createDefaultProject('retail');
+    const ceiling = {
+      id: 'invalid_vertical', name: '不正天井', levelId: 'level_ground', x: 0, y: 0, width: 2, depth: 2,
+      elevation: -5, thickness: -1, locked: false,
+    };
+
+    const document = makeDocument(project, [], [], [], { ceilings: [ceiling] });
+
+    expect(document.ceilings[0]).toMatchObject({ elevation: 0.2, thickness: 0.005 });
+  });
+
+  it('rejects invalid explicit v3 shell and zone polygons without silently replacing them with rectangles', () => {
+    const project = {
+      ...createDefaultProject('retail'),
+      shellPolygon: [{ x: 0, y: 0 }, { x: 8, y: 8 }, { x: 0, y: 8 }, { x: 8, y: 0 }],
+    };
+    const zone = {
+      id: 'bowtie_zone', name: '交差ゾーン', kind: 'custom' as const, levelId: 'level_ground',
+      x: 0, y: 0, width: 4, depth: 4,
+      polygon: [{ x: 0, y: 0 }, { x: 4, y: 4 }, { x: 0, y: 4 }, { x: 4, y: 0 }],
+      color: '#cccccc', locked: false, required: false, notes: '',
+    };
+
+    const imported = parseDocument(JSON.stringify({ app: 'floorplan', version: 3, project, zones: [zone], fixtures: [], obstacles: [] }));
+    const legacy = parseDocument(JSON.stringify({ app: 'floorplan', version: 2, project, zones: [{ ...zone, levelId: undefined }], fixtures: [], obstacles: [] }));
+
+    expect(imported).toBeNull();
+    expect(legacy).not.toBeNull();
+    expect(legacy?.project.shellPolygon).toBeUndefined();
+    expect(legacy?.zones[0].polygon).toBeUndefined();
+    expect(() => makeDocument(project, [zone], [], [])).toThrow(/Invalid project footprint/);
+  });
+
+  it('rejects malformed explicit v3 shell and zone polygons while legacy imports retain safe fallback', () => {
+    const baseProject = createDefaultProject('retail');
+    const baseZone = { id: 'zone', name: '売場', kind: 'sales', levelId: 'level_ground', x: 0, y: 0, width: 2, depth: 2 };
+    const invalidPolygons: unknown[] = [
+      null,
+      [],
+      [{ x: 0, y: 0 }, { x: 2, y: 0 }, { x: 'bad', y: 2 }],
+      [{ x: 0, y: 0 }, { x: 999, y: 0 }, { x: 0, y: 2 }],
+    ];
+
+    invalidPolygons.forEach((polygon) => {
+      const currentShell = { ...baseProject, shellPolygon: polygon };
+      const currentZone = { ...baseZone, polygon };
+      expect(parseDocument(JSON.stringify({ app: 'floorplan', version: 3, project: currentShell, zones: [], fixtures: [], obstacles: [] }))).toBeNull();
+      expect(parseDocument(JSON.stringify({ app: 'floorplan', version: 3, project: baseProject, zones: [currentZone], fixtures: [], obstacles: [] }))).toBeNull();
+      expect(parseDocument(JSON.stringify({ app: 'floorplan', version: 2, project: currentShell, zones: [], fixtures: [], obstacles: [] }))).not.toBeNull();
+      expect(parseDocument(JSON.stringify({ app: 'floorplan', version: 2, project: baseProject, zones: [{ ...currentZone, levelId: undefined }], fixtures: [], obstacles: [] }))).not.toBeNull();
+    });
+  });
+
+  it('rejects foreign app markers and unsupported future schema versions', () => {
+    const project = createDefaultProject('retail');
+    expect(parseDocument(JSON.stringify({ app: 'other-app', version: 3, project, zones: [] }))).toBeNull();
+    expect(parseDocument(JSON.stringify({ app: 'floorplan', version: 999, project, zones: [] }))).toBeNull();
+    expect(parseDocument(JSON.stringify({ project, zones: [] }))).not.toBeNull();
+  });
+
+  it('removes self-referential and cyclic fixture supports during import', () => {
+    const project = createDefaultProject('retail');
+    const fixture = (id: string, supportFixtureId: string) => ({
+      id,
+      name: id,
+      kind: 'custom',
+      levelId: 'level_ground',
+      supportFixtureId,
+      x: 0,
+      y: 0,
+      width: 0.2,
+      depth: 0.2,
+      height: 0.2,
+    });
+    const document = parseDocument(JSON.stringify({
+      app: 'floorplan',
+      version: 3,
+      project,
+      zones: [],
+      obstacles: [],
+      fixtures: [fixture('self', 'self'), fixture('a', 'b'), fixture('b', 'a')],
+    }));
+    const first = { ...createFixture('custom', 1, 1), id: 'first', supportFixtureId: 'second' };
+    const second = { ...createFixture('custom', 2, 1), id: 'second', supportFixtureId: 'first' };
+    const constructed = makeDocument(project, [], [first, second], []);
+
+    expect(document?.fixtures.every((item) => item.supportFixtureId === undefined)).toBe(true);
+    expect(constructed.fixtures.every((item) => item.supportFixtureId === undefined)).toBe(true);
+  });
+
+  it('keeps only same-level surface supports with fully contained footprints on import', () => {
+    const project = createDefaultProject('retail');
+    const support = { id: 'support', name: '台', kind: 'table2', levelId: 'level_ground', x: 0, y: 0, width: 1, depth: 1, height: 0.75, rotation: 0 };
+    const valid = { id: 'valid', name: '卓上機器', kind: 'custom', placementMode: 'surface', supportFixtureId: 'support', levelId: 'level_ground', x: 0.35, y: 0.35, width: 0.3, depth: 0.3, height: 0.2, rotation: 0 };
+    const overhang = { ...valid, id: 'overhang', x: 0.85 };
+    const floorChild = { ...valid, id: 'floor_child', placementMode: 'floor' };
+    const document = parseDocument(JSON.stringify({ app: 'floorplan', version: 3, project, zones: [], obstacles: [], fixtures: [support, valid, overhang, floorChild] }));
+
+    expect(document?.fixtures.find((item) => item.id === 'valid')?.supportFixtureId).toBe('support');
+    expect(document?.fixtures.find((item) => item.id === 'overhang')?.supportFixtureId).toBeUndefined();
+    expect(document?.fixtures.find((item) => item.id === 'floor_child')?.supportFixtureId).toBeUndefined();
+  });
+
+  it('rejects duplicate level IDs instead of ambiguously renaming referenced levels', () => {
+    const project = createDefaultProject('retail');
+    const duplicatedLevels = [
+      { id: 'duplicate', name: 'A', elevation: 0, height: 3, locked: false },
+      { id: 'duplicate', name: 'B', elevation: 3, height: 3, locked: false },
+    ];
+    const whitespaceCollision = [duplicatedLevels[0], { ...duplicatedLevels[1], id: ' duplicate ' }];
+    const imported = parseDocument(JSON.stringify({ app: 'floorplan', version: 3, project, levels: duplicatedLevels, zones: [], fixtures: [], obstacles: [] }));
+    expect(imported).toBeNull();
+    expect(parseDocument(JSON.stringify({ app: 'floorplan', version: 3, project, levels: whitespaceCollision, zones: [], fixtures: [], obstacles: [] }))).toBeNull();
+    expect(() => makeDocument(project, [], [], [], { levels: duplicatedLevels })).toThrow(/Duplicate levels id/);
+    expect(() => makeDocument(project, [], [], [], { levels: whitespaceCollision })).toThrow(/Duplicate levels id/);
+  });
+
+  it('rejects a single blank level ID instead of silently renaming it', () => {
+    const project = createDefaultProject('retail');
+    const blankLevel = [{ id: '   ', name: '名称だけの階', elevation: 0, height: 3, locked: false }];
+
+    expect(parseDocument(JSON.stringify({ app: 'floorplan', version: 3, project, levels: blankLevel, zones: [], fixtures: [], obstacles: [] }))).toBeNull();
+    expect(() => makeDocument(project, [], [], [], { levels: blankLevel })).toThrow(/Blank level id/);
+  });
+
+  it('accepts a missing levelId only for legacy data and rejects explicit invalid values', () => {
+    const project = createDefaultProject('retail');
+    const levels = [{ id: 'level_ground', name: '1階', elevation: 0, height: 3, locked: false }];
+    const foreignZone = { id: 'foreign', name: '不明階', kind: 'sales', levelId: 'missing', x: 0, y: 0, width: 2, depth: 2 };
+    const legacyZone = { id: 'legacy', name: '旧形式', kind: 'sales' as const, x: 0, y: 0, width: 2, depth: 2 };
+
+    expect(parseDocument(JSON.stringify({ app: 'floorplan', version: 3, project, levels, zones: [foreignZone], fixtures: [], obstacles: [] }))).toBeNull();
+    expect(parseDocument(JSON.stringify({ app: 'floorplan', version: 3, project, levels, zones: [legacyZone], fixtures: [], obstacles: [] }))).toBeNull();
+    expect(parseDocument(JSON.stringify({ app: 'floorplan', version: 2, project, levels, zones: [legacyZone], fixtures: [], obstacles: [] }))?.zones[0].levelId).toBe('level_ground');
+    for (const levelId of [null, 42, false, {}, []]) {
+      expect(parseDocument(JSON.stringify({ app: 'floorplan', version: 3, project, levels, zones: [{ ...legacyZone, levelId }], fixtures: [], obstacles: [] }))).toBeNull();
+      expect(parseDocument(JSON.stringify({ app: 'floorplan', version: 2, project, levels, zones: [{ ...legacyZone, levelId }], fixtures: [], obstacles: [] }))).toBeNull();
+    }
+    expect(() => makeDocument(project, [{ ...legacyZone, levelId: 'missing', color: '#cccccc', locked: false, required: false, notes: '' }], [], [], { levels })).toThrow(/Unknown level id/);
+  });
+
+  it('applies strict v3 levelId validation to every level-owned entity collection', () => {
+    const project = createDefaultProject('retail');
+    const levels = [{ id: 'level_ground', name: '1階', elevation: 0, height: 3, locked: false }];
+    const assets = [{ id: 'asset', name: '下図', mimeType: 'image/png', storageKey: 'blob', byteLength: 1, updatedAt: '2026-01-01T00:00:00.000Z' }];
+    const cases: Array<Record<string, unknown>> = [
+      { zones: [{ id: 'zone', name: '売場', kind: 'sales', levelId: null, x: 0, y: 0, width: 2, depth: 2 }] },
+      { fixtures: [{ id: 'fixture', name: '什器', kind: 'custom', levelId: 1, x: 0, y: 0, width: 1, depth: 1, height: 1 }] },
+      { obstacles: [{ id: 'obstacle', name: '柱', kind: 'column', levelId: false, x: 0, y: 0, width: 1, depth: 1 }] },
+      { walls: [{ id: 'wall', name: '壁', levelId: {}, start: { x: 0, y: 0 }, end: { x: 2, y: 0 }, thickness: 0.1, height: 2.7, baseOffset: 0 }] },
+      { ceilings: [{ id: 'ceiling', name: '天井', levelId: [], x: 0, y: 0, width: 2, depth: 2, elevation: 2.7, thickness: 0.05 }] },
+      { assets, underlays: [{ id: 'underlay', name: '下図', levelId: null, assetModelId: 'asset', x: 0, y: 0, scale: 1, rotation: 0, opacity: 1 }] },
+    ];
+
+    cases.forEach((entities) => {
+      expect(parseDocument(JSON.stringify({ app: 'floorplan', version: 3, project, levels, zones: [], fixtures: [], obstacles: [], ...entities }))).toBeNull();
+    });
+  });
+
+  it('refuses to construct a document with ambiguous duplicate entity IDs', () => {
+    const project = createDefaultProject('retail');
+    const first = { ...createFixture('shelf', 1, 1), id: 'duplicate' };
+    const second = { ...createFixture('shelf', 2, 2), id: 'duplicate' };
+
+    expect(() => makeDocument(project, [], [first, second], [])).toThrow(/Duplicate fixtures id/);
+  });
+
+  it('migrates legacy v2 snapshots into the v4 key without deleting the source key', () => {
+    const project = createDefaultProject('retail');
+    const legacyDocument = { app: 'floorplan', version: 2, project, zones: [], fixtures: [], obstacles: [] };
+    const values = new Map<string, string>([
+      ['floorplan.snapshots.v2', JSON.stringify([{ id: 'legacy', label: '旧保存', savedAt: '2025-01-01T00:00:00.000Z', document: legacyDocument }])],
+    ]);
+    const getItem = vi.fn((key: string) => values.get(key) ?? null);
+    const setItem = vi.fn((key: string, value: string) => { values.set(key, value); });
+    vi.stubGlobal('localStorage', { getItem, setItem });
+
+    const snapshots = loadSnapshots();
+
+    expect(snapshots).toHaveLength(1);
+    expect(snapshots[0].document.version).toBe(4);
+    expect(values.has('floorplan.snapshots.v2')).toBe(true);
+    expect(JSON.parse(values.get('floorplan.snapshots.v4') ?? '[]')[0].id).toBe('legacy');
+  });
+
+  it('treats an explicit empty v3 snapshot list as authoritative after migration', () => {
+    const project = createDefaultProject('retail');
+    const values = new Map<string, string>([
+      ['floorplan.snapshots.v3', '[]'],
+      ['floorplan.snapshots.v2', JSON.stringify([{ id: 'stale', document: { app: 'floorplan', version: 2, project, zones: [], fixtures: [], obstacles: [] } }])],
+    ]);
+    vi.stubGlobal('localStorage', { getItem: (key: string) => values.get(key) ?? null, setItem: vi.fn() });
+
+    expect(loadSnapshots()).toEqual([]);
+  });
+
+  it('rejects ambiguous duplicate spatial entity IDs before they can affect another level', () => {
+    const project = createDefaultProject('retail');
+    const levels = [
+      { id: 'level_first', name: '1階', elevation: 0, height: 3, locked: false },
+      { id: 'level_second', name: '2階', elevation: 3, height: 3, locked: false },
+    ];
+    const zone = { id: 'duplicate', name: '売場', kind: 'sales', x: 0, y: 0, width: 2, depth: 2 };
+    const fixture = { id: 'duplicate', name: '什器', kind: 'custom', x: 0, y: 0, width: 1, depth: 1, height: 1 };
+    const obstacle = { id: 'duplicate', name: '柱', kind: 'column', x: 0, y: 0, width: 1, depth: 1 };
+    const wall = { id: 'duplicate', name: '壁', start: { x: 0, y: 1 }, end: { x: 3, y: 1 }, thickness: 0.1, height: 2.7, baseOffset: 0 };
+    const ceiling = { id: 'duplicate', name: '天井', x: 0, y: 0, width: 2, depth: 2, elevation: 2.7, thickness: 0.05 };
+    const duplicateAcrossLevels = (item: Record<string, unknown>) => [
+      { ...item, levelId: 'level_first' },
+      { ...item, levelId: 'level_second' },
+    ];
+    const cases = [
+      { zones: duplicateAcrossLevels(zone) },
+      { fixtures: duplicateAcrossLevels(fixture) },
+      { obstacles: duplicateAcrossLevels(obstacle) },
+      { walls: duplicateAcrossLevels(wall) },
+      { ceilings: duplicateAcrossLevels(ceiling) },
+      {
+        walls: [{ ...wall, id: 'host', levelId: 'level_first' }],
+        openings: [
+          { id: 'duplicate', name: '扉A', kind: 'door', hostWallId: 'host', offset: 1, width: 0.9, height: 2.1, sillHeight: 0 },
+          { id: 'duplicate', name: '扉B', kind: 'door', hostWallId: 'host', offset: 2, width: 0.9, height: 2.1, sillHeight: 0 },
+        ],
+      },
+      {
+        assets: [{ id: 'asset', name: '下図', mimeType: 'image/png', storageKey: 'blob', byteLength: 1, updatedAt: '2026-01-01T00:00:00.000Z' }],
+        underlays: duplicateAcrossLevels({ id: 'duplicate', name: '下図', assetModelId: 'asset', x: 0, y: 0, scale: 1, rotation: 0, opacity: 1 }),
+      },
+    ];
+
+    cases.forEach((entities) => {
+      expect(parseDocument(JSON.stringify({ app: 'floorplan', version: 3, project, levels, zones: [], fixtures: [], obstacles: [], ...entities }))).toBeNull();
+    });
+  });
+
+  it('reports quota failures instead of claiming autosave or snapshot persistence', () => {
+    const quotaError = Object.assign(new Error('full'), { name: 'QuotaExceededError' });
+    const setItem = vi.fn(() => { throw quotaError; });
+    vi.stubGlobal('localStorage', { setItem });
+    const document = makeDocument(createDefaultProject('retail'), [], [], []);
+    const snapshot = { id: 'snapshot', label: '保存', savedAt: document.updatedAt, document };
+
+    expect(saveAutosave(document)).toEqual({ ok: false, reason: 'quota' });
+    expect(saveSnapshots([snapshot])).toEqual({ ok: false, reason: 'quota' });
+    expect(setItem).toHaveBeenCalledTimes(3);
+  });
+
+  it('returns the exact five snapshots persisted by the quota fallback', () => {
+    const quotaError = Object.assign(new Error('full'), { name: 'QuotaExceededError' });
+    let persisted = '';
+    const setItem = vi.fn((_key: string, value: string) => {
+      if (setItem.mock.calls.length === 1) throw quotaError;
+      persisted = value;
+    });
+    vi.stubGlobal('localStorage', { setItem });
+    const document = makeDocument(createDefaultProject('retail'), [], [], []);
+    const snapshots = Array.from({ length: 8 }, (_, index) => ({ id: `snapshot_${index}`, label: `${index}`, savedAt: document.updatedAt, document }));
+    const result = saveSnapshots(snapshots);
+
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.truncated).toBe(true);
+    expect(result.snapshots).toHaveLength(5);
+    expect(JSON.parse(persisted)).toHaveLength(5);
+  });
+
+  it('falls back to a default document when localStorage reads throw SecurityError', () => {
+    const securityError = Object.assign(new Error('blocked'), { name: 'SecurityError' });
+    const getItem = vi.fn(() => { throw securityError; });
+    vi.stubGlobal('localStorage', { getItem });
+
+    expect(loadAutosave()).toBeNull();
+    const document = createInitialDocument();
+    expect(document.app).toBe('floorplan');
+    expect(document.levels).toHaveLength(2);
+    expect(document.zones.length).toBeGreaterThan(0);
+    expect(document.walls.length).toBeGreaterThan(0);
+    expect(document.openings.length).toBeGreaterThan(0);
+    expect(document.openings.every((opening) => document.walls.some((wall) => wall.id === opening.hostWallId))).toBe(true);
+    expect(getItem).toHaveBeenCalled();
+  });
+
+  it('ships a deterministic multilevel golden starter that passes the whole-building gate', () => {
+    vi.stubGlobal('localStorage', { getItem: vi.fn(() => null) });
+    const first = createInitialDocument();
+    const second = createInitialDocument();
+    const audit = auditRound12GoldenBuilding(first);
+
+    expect({ ...first, updatedAt: 'stable' }).toEqual({ ...second, updatedAt: 'stable' });
+    expect(audit).toMatchObject({
+      passed: true,
+      score: 100,
+      errorRuleIds: [],
+      warningRuleIds: [],
+      routeStatus: 'complete',
+      verticalRouteStatus: 'complete',
+      accessibleVerticalRouteStatus: 'complete',
+      entranceSightlineDiagnosticCount: 0,
+      unreachableCriticalZoneIds: [],
+    });
+  });
+
+  it('preserves saved work and proposes repair only for the exact untouched legacy starter shape', () => {
+    const project = createDefaultProject('restaurant');
+    const zones = generateZones(project);
+    const architecture = generateZoneArchitecture(project, zones);
+    const legacy = makeDocument(project, zones, [], [], {
+      walls: architecture.walls,
+      openings: architecture.openings,
+    });
+    const before = JSON.stringify(legacy);
+
+    expect(inspectInitialLayoutRepairEligibility(legacy)).toEqual({
+      eligible: true,
+      reason: 'legacy-generated-incomplete',
+    });
+    expect(createInitialDocumentRepairProposal(legacy)?.levels).toHaveLength(2);
+    expect(JSON.stringify(legacy)).toBe(before);
+
+    const authored = { ...legacy, fixtures: [createFixture('table4', 3, 3)] };
+    expect(inspectInitialLayoutRepairEligibility(authored).eligible).toBe(false);
+    expect(createInitialDocumentRepairProposal(authored)).toBeNull();
+    expect(createInitialDocumentRepairProposal(authored, { allowAuthoredReferenceReplacement: true })?.levels).toHaveLength(2);
+    expect(JSON.stringify(authored)).not.toContain('round12-multilevel-restaurant-v1');
+
+    const geometryEdited = {
+      ...legacy,
+      zones: legacy.zones.map((zone, index) => index === 0 ? { ...zone, x: zone.x + 0.05 } : zone),
+    };
+    expect(inspectInitialLayoutRepairEligibility(geometryEdited)).toEqual({
+      eligible: false,
+      reason: 'user-authored-or-unknown',
+    });
+    expect(createInitialDocumentRepairProposal(geometryEdited)).toBeNull();
+  });
+});

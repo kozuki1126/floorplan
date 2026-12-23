@@ -1,0 +1,873 @@
+{
+  "schemaVersion": 1,
+  "kind": "floorplan-quality-transition-gate-measurement",
+  "generatedAt": "2026-08-09T13:36:24.437Z",
+  "runId": "bf4c624a-6743-41fa-a1c4-3b6b1f5d78af",
+  "gateEligible": false,
+  "contract": {
+    "id": "floorplan-quality-transition-gate",
+    "version": 1,
+    "cohortCount": 1,
+    "requiredCohortCount": 3,
+    "scenarioOrder": [
+      "presentation-cold",
+      "work-warm",
+      "presentation-warm"
+    ],
+    "thresholdsMs": {
+      "feedback": 100,
+      "core": 1000,
+      "enhanced": 2000,
+      "maximumLongTask": 100
+    },
+    "aggregation": "maximum-of-all-required-samples",
+    "attemptPolicy": "exactly-once-no-retry-no-discard",
+    "coldDefinition": "new-browser-process + empty-unique-profile + disabled-HTTP-cache + cleared-origin-storage/service-workers + disabled-browser-GPU-shader-disk-cache",
+    "warmDefinition": "exactly-one reverse/forward transition in the same cohort immediately after its cold transition; no page reload and no second warm-up cycle"
+  },
+  "build": {
+    "sha256": "1d9728c2e3077cf894dd48f00f7b0e618f3ea9b965dfa6cbd8bc560465a2407f",
+    "bytes": 3369317,
+    "file": "dist/index.html"
+  },
+  "server": {
+    "ownedProcess": true,
+    "processId": 46016,
+    "origin": "http://127.0.0.1:55549",
+    "documentSha256": "1d9728c2e3077cf894dd48f00f7b0e618f3ea9b965dfa6cbd8bc560465a2407f",
+    "matchesBuild": true,
+    "recentLogs": [
+      "stdout:   \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://127.0.0.1:\u001b[1m55549\u001b[22m/\u001b[39m\n"
+    ]
+  },
+  "host": {
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpuModel": "Intel(R) Core(TM) i7-10510U CPU @ 1.80GHz",
+    "logicalCpuCount": 8,
+    "totalMemoryBytes": 16918519808,
+    "node": "v22.14.0"
+  },
+  "referenceObservations": {
+    "strictFreshProfile": {
+      "presentation-cold": {
+        "coreMs": 1153.5,
+        "enhancedMs": 4824.6
+      },
+      "work-warm": {
+        "coreMs": 815.4,
+        "enhancedMs": 2081.3
+      },
+      "presentation-warm": {
+        "coreMs": 433.8,
+        "enhancedMs": 1796.6
+      }
+    },
+    "controlledInternal": {
+      "presentation-cold": {
+        "coreMs": 553.6,
+        "enhancedMs": 2306.6,
+        "coreBuildMs": 425.4,
+        "enhancementUploadMs": 3.2,
+        "enhancementCompileMs": 437.1,
+        "enhancedRenderMs": 727.4
+      },
+      "work-cold-worst": {
+        "enhancedMs": 1669.1
+      },
+      "work-warm-worst": {
+        "enhancedMs": 1287
+      }
+    },
+    "diagnosis": [
+      "The historical runs did not share a recorded browser-process/profile/cache contract, so their elapsed values are not interchangeable gate evidence.",
+      "The strict run was 599.9 ms slower at core and 2,518.0 ms slower at enhanced than the controlled run.",
+      "Only 420.3 ms of the enhanced gap is directly associated with the recorded shader-compile difference (857.4 ms versus 437.1 ms); the remaining gap cannot be assigned without paired subphase traces.",
+      "This contract therefore rejects unpaired historical values and measures all three scenarios once in each of three fresh, isolated cohorts."
+    ]
+  },
+  "cohorts": [
+    {
+      "cohort": 1,
+      "buildSha256": "1d9728c2e3077cf894dd48f00f7b0e618f3ea9b965dfa6cbd8bc560465a2407f",
+      "isolation": {
+        "freshProfile": true,
+        "newBrowserProcess": true,
+        "cacheDisabled": true,
+        "storageCleared": true,
+        "serviceWorkersCleared": true,
+        "gpuShaderDiskCacheDisabled": true,
+        "browserProcessId": 31912,
+        "profileId": "49456e76-ebc1-4334-b81d-18d67564cba9",
+        "profileDeletedAfterRun": true
+      },
+      "browser": {
+        "executable": "chrome.exe",
+        "product": "Chrome/151.0.7922.76",
+        "revision": "@031bfd60f544af71d8dd7246970d1af3e1acf3ad",
+        "protocolVersion": "1.3",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.0.0 Safari/537.36",
+        "jsVersion": "15.1.206.10",
+        "gpu": {
+          "devices": [
+            {
+              "vendorId": 32902,
+              "deviceId": 39745,
+              "subSysId": 157093928,
+              "revision": 2,
+              "vendorString": "",
+              "deviceString": "Intel(R) UHD Graphics",
+              "driverVendor": "Intel",
+              "driverVersion": "27.20.100.9664"
+            },
+            {
+              "vendorId": 4318,
+              "deviceId": 7441,
+              "subSysId": 157093928,
+              "revision": 161,
+              "vendorString": "",
+              "deviceString": "NVIDIA GeForce MX230",
+              "driverVendor": "",
+              "driverVersion": "31.0.15.3209"
+            },
+            {
+              "vendorId": 5140,
+              "deviceId": 140,
+              "subSysId": 0,
+              "revision": 0,
+              "vendorString": "",
+              "deviceString": "Microsoft Basic Render Driver",
+              "driverVendor": "",
+              "driverVersion": "10.0.26100.8875"
+            }
+          ],
+          "driverBugWorkarounds": [
+            "check_ycbcr_studio_g22_left_p709_for_nv12_support",
+            "disable_accelerated_vp9_encode",
+            "disable_d3d12_av1_multi_ref_encoding",
+            "disable_d3d12_h264_encoder_non_reference_frames",
+            "disable_d3d12_h264_encoding",
+            "disable_d3d12_hevc_encoding",
+            "disable_d3d12_video_encoder",
+            "disable_decode_swap_chain",
+            "disable_direct_composition_sw_video_overlays",
+            "disable_dynamic_video_encode_framerate_update",
+            "disable_hevc_hmft_cbr_encoding",
+            "disable_video_overlay_if_moving",
+            "disable_vp9_hmft_temporal_encoding",
+            "disable_vp_auto_hdr",
+            "disable_vp_super_resolution",
+            "enable_bgra8_overlays_with_yuv_overlay_support",
+            "enable_webgl_timer_query_extensions",
+            "exit_on_context_lost",
+            "limit_d3d12_av1_profile_to_main",
+            "max_msaa_sample_count_4",
+            "msaa_is_slow",
+            "msaa_is_slow_2",
+            "no_downscaled_overlay_promotion",
+            "disabled_extension_GL_KHR_blend_equation_advanced",
+            "disabled_extension_GL_KHR_blend_equation_advanced_coherent"
+          ],
+          "featureStatus": {
+            "2d_canvas": "enabled",
+            "direct_rendering_display_compositor": "disabled_off_ok",
+            "gpu_compositing": "enabled",
+            "multiple_raster_threads": "enabled_on",
+            "opengl": "enabled_on",
+            "rasterization": "enabled",
+            "raw_draw": "disabled_off_ok",
+            "skia_graphite": "disabled_off",
+            "trees_in_viz": "disabled_off",
+            "video_decode": "enabled",
+            "video_encode": "enabled",
+            "webgl": "enabled",
+            "webgpu": "enabled",
+            "webnn": "disabled_off"
+          }
+        },
+        "coldFlags": [
+          "--remote-debugging-port=0",
+          "--no-first-run",
+          "--no-default-browser-check",
+          "--disable-background-networking",
+          "--disable-background-timer-throttling",
+          "--disable-backgrounding-occluded-windows",
+          "--disable-renderer-backgrounding",
+          "--disable-component-update",
+          "--disable-default-apps",
+          "--disable-extensions",
+          "--disable-features=BackForwardCache,Translate",
+          "--disable-gpu-shader-disk-cache",
+          "--enable-precise-memory-info",
+          "--window-size=1280,720",
+          "--headless=new",
+          "about:blank"
+        ],
+        "recentStderr": [
+          "\r\nDevTools listening on ws://127.0.0.1:55557/devtools/browser/68c20773-56ec-4100-b0e6-954a851eca82\r\n",
+          "[31912:4420:0809/223628.551:ERROR:google_apis\\gcm\\engine\\registration_request.cc:291] Registration response error message: DEPRECATED_ENDPOINT\r\n",
+          "Created TensorFlow Lite XNNPACK delegate for CPU.\r\n",
+          "[31912:4420:0809/223648.867:ERROR:google_apis\\gcm\\engine\\registration_request.cc:291] Registration response error message: DEPRECATED_ENDPOINT\r\n"
+        ]
+      },
+      "bootstrap": {
+        "href": "http://127.0.0.1:55549/?quality-gate-run=49456e76-ebc1-4334-b81d-18d67564cba9",
+        "projectName": "AAA 複層レストラン基準プラン",
+        "timeOrigin": 1786282588179.2,
+        "navigationToBaselineMs": 3763.9,
+        "viewport": {
+          "width": 1280,
+          "height": 720,
+          "devicePixelRatio": 1
+        },
+        "navigator": {
+          "hardwareConcurrency": 8,
+          "deviceMemory": 16,
+          "platform": "Win32",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.0.0 Safari/537.36"
+        },
+        "webgl": {
+          "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "shadingLanguageVersion": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+          "vendor": "Google Inc. (Intel)",
+          "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009B41) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "initialStorage": {
+          "localStorageKeys": [
+            "floorplan.autosave.v4"
+          ],
+          "sessionStorageKeys": [
+            "floorplan.interaction-mode",
+            "floorplan:three-level-display-mode"
+          ],
+          "interactionMode": "editing"
+        },
+        "canvas": {
+          "engine": "three.js r185",
+          "cameraFramed": "true",
+          "cameraFrameSafe": "true",
+          "cameraFrameHorizontalMarginNdc": "0.3333",
+          "cameraFrameVerticalMarginNdc": "0.1240",
+          "cameraFrameReason": "scene-bounds",
+          "cameraUserAdjusted": "false",
+          "environmentAllocated": "false",
+          "areaLightCount": "0",
+          "qualityPipelineVariant": "fast-scene-v1",
+          "sceneBuildInterleavedRenderCount": "3",
+          "sceneBuildInterleavedRenderPhase": "probing",
+          "qualityBuildStage": "rendered",
+          "sceneBuildCompletedJobCount": "50",
+          "shadowMapSize": "0",
+          "pixelRatio": "1",
+          "renderingIntent": "editing",
+          "renderLod": "fast",
+          "requestedQualityKey": "editing:fast:work",
+          "importedModelRequestCount": "0",
+          "importedModelAcceptedCount": "0",
+          "importedModelBudgetSkippedCount": "0",
+          "importedModelByteBudget": "0",
+          "importedModelTriangleCount": "0",
+          "drawCalls": "222",
+          "renderedTriangles": "49786",
+          "renderedLines": "438",
+          "shaderProgramCount": "45",
+          "sceneBuildMaximumJobMs": "84.6",
+          "sceneBuildMaximumJobId": "level:level_ground:facade:elevation:facade-elevation-1n1ynl212qhk0h",
+          "candidateResourceBuildMs": "0.5",
+          "visibleRenderables": "182",
+          "visibleRenderableProfile": "{\"facade\":34,\"fixtures\":1,\"vertical\":31,\"shell\":96,\"openings\":11,\"spaces\":8,\"obstacles\":0,\"visualization\":0,\"other\":1}",
+          "visibleTriangleProfile": "{\"facade\":37284,\"fixtures\":48,\"vertical\":3452,\"shell\":5868,\"openings\":5316,\"spaces\":16,\"obstacles\":0,\"visualization\":0,\"other\":12}",
+          "sceneBuildCpuMs": "263.1",
+          "sceneBuildJobCount": "50",
+          "sceneBuildWallMs": "316.4",
+          "sceneBuildBudgetStatus": "pass",
+          "sceneBuildJobProfile": "[{\"id\":\"level:level_ground:facade:elevation:facade-elevation-1n1ynl212qhk0h\",\"durationMs\":84.6},{\"id\":\"level:level_ground:exterior-shell\",\"durationMs\":34.8},{\"id\":\"stack:vertical-circulation-geometry\",\"durationMs\":31.5},{\"id\":\"level:level_ground:facade:batch:facade-elevation-1n1ynl212qhk0h\",\"durationMs\":27.4},{\"id\":\"stack:plan-vertical-circulation\",\"durationMs\":12.4},{\"id\":\"level:level_ground:authored-walls\",\"durationMs\":9.8},{\"id\":\"level:level_ground:derive-plan\",\"durationMs\":8.5},{\"id\":\"level:level_ground:floor-shell-geometry\",\"durationMs\":7.9},{\"id\":\"level:level_upper:derive-plan\",\"durationMs\":4.9},{\"id\":\"level:level_ground:facade:elevation:facade-elevation-13zwnjg1krlub1\",\"durationMs\":4.6},{\"id\":\"level:level_upper:authored-walls\",\"durationMs\":4.3},{\"id\":\"level:level_upper:exterior-shell\",\"durationMs\":3.9}]",
+          "fastBuildMs": "316.4",
+          "enhancementUploadTextureCount": "0",
+          "enhancementUploadTextureTotal": "0",
+          "enhancementCompileRepresentativeCount": "27",
+          "enhancementUploadCpuMs": "0.0",
+          "enhancementUploadMaximumMs": "0.0",
+          "enhancementUploadFrameCount": "1",
+          "enhancementUploadMaximumPerFrame": "0",
+          "enhancementUploadMs": "0.7",
+          "enhancementCompileDispatchCpuMs": "67.7",
+          "enhancementCompileMaximumDispatchMs": "52.5",
+          "enhancementCompileBatchCount": "2",
+          "candidateExactCompileDispatchMs": "15.6",
+          "enhancementCompileMs": "565.1",
+          "candidatePreparedProgramCount": "45",
+          "candidateProbeMs": "1547.1",
+          "fastRenderMs": "43.3",
+          "candidateRenderedProgramCount": "45",
+          "candidateProgramCountDelta": "0",
+          "candidateProgramValidation": "pass",
+          "qualityStage": "fast",
+          "renderedQualityKey": "editing:fast:work"
+        }
+      },
+      "bootstrapConsole": {
+        "warnings": [],
+        "errors": []
+      },
+      "samples": [
+        {
+          "cohort": 1,
+          "scenario": "presentation-cold",
+          "attempt": 1,
+          "status": "timeout",
+          "direction": "editing-to-viewing",
+          "milestonesMs": {
+            "feedback": 6.2,
+            "core": null,
+            "enhanced": null
+          },
+          "observerMilestonesMs": {
+            "feedback": 40.5,
+            "core": null,
+            "enhanced": null
+          },
+          "transitionStartSkewMs": 0.4,
+          "pipelineVariant": "single-full-candidate-v1",
+          "pipelineVariantProvenance": "app-dataset",
+          "subphasesMs": {
+            "fastBuildMs": 316.4,
+            "fastRenderMs": 43.3,
+            "detailedBuildMs": 1762.3,
+            "detailedRenderMs": 123.3,
+            "enhancementUploadMs": 17.7,
+            "enhancementUploadCpuMs": 16.4,
+            "enhancementUploadMaximumMs": 2.7,
+            "enhancementCompileMs": 5507.2,
+            "enhancementCompileDispatchCpuMs": 63.1,
+            "enhancementCompileMaximumDispatchMs": 38.6
+          },
+          "phaseAccounting": null,
+          "counters": {
+            "enhancementPrewarmTaskCount": null,
+            "enhancementUploadFrameCount": 3,
+            "enhancementUploadMaximumPerFrame": 13,
+            "enhancementUploadTextureCount": 27,
+            "enhancementUploadTextureTotal": 27,
+            "enhancementCompileBatchCount": 3,
+            "enhancementCompileRepresentativeCount": 59,
+            "sceneBuildCpuMs": 612,
+            "sceneBuildWallMs": 1762.3,
+            "sceneBuildMaximumJobMs": 105.5,
+            "sceneBuildJobCount": 58,
+            "sceneBuildInterleavedRenderCount": 1,
+            "candidateResourceBuildMs": 1102.7,
+            "candidateExactCompileDispatchMs": 22.7,
+            "candidateProbeMs": 22547.9,
+            "candidatePreparedProgramCount": 119,
+            "candidateRenderedProgramCount": 122,
+            "candidateProgramCountDelta": 3,
+            "drawCalls": 376,
+            "renderedTriangles": 166076,
+            "renderedLines": 438,
+            "shaderProgramCount": 122,
+            "visibleRenderables": 217,
+            "shadowMapSize": 0,
+            "pixelRatio": 1
+          },
+          "telemetry": {
+            "transitionGeneration": "1",
+            "transitionDirection": "editing-to-viewing",
+            "transitionKey": "1:editing->viewing:viewing:detailed:work",
+            "requestedQualityKey": "viewing:detailed:work",
+            "renderedQualityKey": "editing:fast:work",
+            "renderingIntent": "viewing",
+            "renderLod": "detailed",
+            "qualityStage": "fast",
+            "qualityBuildStage": "failed",
+            "qualityPipelineVariant": "single-full-candidate-v1",
+            "sceneBuildInterleavedRenderPhase": "probing",
+            "candidateProgramValidation": "fail"
+          },
+          "longTasks": {
+            "observerSupported": true,
+            "count": 8,
+            "totalDurationMs": 24381,
+            "maximumDurationMs": 22548,
+            "entries": [
+              {
+                "startTime": 3840.9,
+                "duration": 147
+              },
+              {
+                "startTime": 4014.7,
+                "duration": 97
+              },
+              {
+                "startTime": 4158.3,
+                "duration": 89
+              },
+              {
+                "startTime": 4247.7,
+                "duration": 73
+              },
+              {
+                "startTime": 4431.6,
+                "duration": 105
+              },
+              {
+                "startTime": 4644.7,
+                "duration": 1131
+              },
+              {
+                "startTime": 11292.3,
+                "duration": 22548
+              },
+              {
+                "startTime": 33840.7,
+                "duration": 191
+              }
+            ]
+          },
+          "browserProcessMetricsDelta": {
+            "TaskDuration": 25103.5,
+            "ScriptDuration": 24665.3,
+            "LayoutDuration": 167.4,
+            "RecalcStyleDuration": 9.9,
+            "JSHeapUsedSize": -1697072,
+            "Nodes": 156,
+            "LayoutCount": 4,
+            "RecalcStyleCount": 4
+          },
+          "hostCommandElapsedMs": 45020.6,
+          "console": {
+            "warnings": [],
+            "errors": [
+              {
+                "source": "Runtime.consoleAPICalled",
+                "level": "error",
+                "text": "3D quality candidate changed the prepared shader program count by 3; the previous scene was restored.",
+                "timestamp": 1786282622210.303
+              }
+            ]
+          },
+          "gpuCompilerAdvisories": [
+            {
+              "source": "Runtime.consoleAPICalled",
+              "level": "warning",
+              "text": "THREE.WebGLProgram: Program Info Log: (210,81-129): warning X4122: sum of 0.996094 and -2.98545e-017 cannot be represented accurately in double precision\n(209,37-61): warning X4122: sum of 1 and -1.49272e-017 cannot be represented accurately in double precision\n(210,82-106): warning X4122: sum of 1 and -1.49272e-017 cannot be represented accurately in double precision\n(209,37-61): warning X4122: sum of 1 and -1.66644e-018 cannot be represented accurately in double precision\n(210,82-106): warning X4122: sum of 1 and -1.66644e-018 cannot be represented accurately in double precision\n\n\n\u0000",
+              "timestamp": 1786282593925.264
+            }
+          ],
+          "error": "Error: Timed out waiting for presentation-cold enhanced-ready; last value=false\n    at waitForExpression (file:///C:/Users/kozuk/Desktop/workspace/floorplan%20shop/scripts/run-quality-gate.mjs:301:9)\n    at async measureTransition (file:///C:/Users/kozuk/Desktop/workspace/floorplan%20shop/scripts/run-quality-gate.mjs:399:5)\n    at async runCohort (file:///C:/Users/kozuk/Desktop/workspace/floorplan%20shop/scripts/run-quality-gate.mjs:771:24)\n    at async main (file:///C:/Users/kozuk/Desktop/workspace/floorplan%20shop/scripts/run-quality-gate.mjs:882:24)"
+        },
+        {
+          "cohort": 1,
+          "scenario": "work-warm",
+          "attempt": 1,
+          "status": "failed",
+          "direction": "viewing-to-editing",
+          "milestonesMs": {
+            "feedback": null,
+            "core": null,
+            "enhanced": null
+          },
+          "observerMilestonesMs": {
+            "feedback": null,
+            "core": null,
+            "enhanced": null
+          },
+          "transitionStartSkewMs": null,
+          "pipelineVariant": null,
+          "pipelineVariantProvenance": null,
+          "subphasesMs": {},
+          "phaseAccounting": null,
+          "longTasks": {
+            "observerSupported": false,
+            "count": 0,
+            "totalDurationMs": 0,
+            "maximumDurationMs": 0,
+            "entries": []
+          },
+          "telemetry": {},
+          "console": {
+            "warnings": [],
+            "errors": [
+              {
+                "source": "Runtime.consoleAPICalled",
+                "level": "error",
+                "text": "3D quality candidate changed the prepared shader program count by 3; the previous scene was restored.",
+                "timestamp": 1786282622210.303
+              }
+            ]
+          },
+          "error": "Error: Not run because presentation-cold failed; retries are forbidden.\n    at runCohort (file:///C:/Users/kozuk/Desktop/workspace/floorplan%20shop/scripts/run-quality-gate.mjs:777:63)\n    at async main (file:///C:/Users/kozuk/Desktop/workspace/floorplan%20shop/scripts/run-quality-gate.mjs:882:24)"
+        },
+        {
+          "cohort": 1,
+          "scenario": "presentation-warm",
+          "attempt": 1,
+          "status": "failed",
+          "direction": "editing-to-viewing",
+          "milestonesMs": {
+            "feedback": null,
+            "core": null,
+            "enhanced": null
+          },
+          "observerMilestonesMs": {
+            "feedback": null,
+            "core": null,
+            "enhanced": null
+          },
+          "transitionStartSkewMs": null,
+          "pipelineVariant": null,
+          "pipelineVariantProvenance": null,
+          "subphasesMs": {},
+          "phaseAccounting": null,
+          "longTasks": {
+            "observerSupported": false,
+            "count": 0,
+            "totalDurationMs": 0,
+            "maximumDurationMs": 0,
+            "entries": []
+          },
+          "telemetry": {},
+          "console": {
+            "warnings": [],
+            "errors": [
+              {
+                "source": "Runtime.consoleAPICalled",
+                "level": "error",
+                "text": "3D quality candidate changed the prepared shader program count by 3; the previous scene was restored.",
+                "timestamp": 1786282622210.303
+              }
+            ]
+          },
+          "error": "Error: Not run because presentation-cold failed; retries are forbidden.\n    at runCohort (file:///C:/Users/kozuk/Desktop/workspace/floorplan%20shop/scripts/run-quality-gate.mjs:777:63)\n    at async main (file:///C:/Users/kozuk/Desktop/workspace/floorplan%20shop/scripts/run-quality-gate.mjs:882:24)"
+        }
+      ],
+      "bootstrapGpuCompilerAdvisories": [],
+      "failureScreenshot": "evidence/performance/quality-gate-failure-cohort-1.png",
+      "gpuCompilerAdvisories": [
+        {
+          "source": "Runtime.consoleAPICalled",
+          "level": "warning",
+          "text": "THREE.WebGLProgram: Program Info Log: (210,81-129): warning X4122: sum of 0.996094 and -2.98545e-017 cannot be represented accurately in double precision\n(209,37-61): warning X4122: sum of 1 and -1.49272e-017 cannot be represented accurately in double precision\n(210,82-106): warning X4122: sum of 1 and -1.49272e-017 cannot be represented accurately in double precision\n(209,37-61): warning X4122: sum of 1 and -1.66644e-018 cannot be represented accurately in double precision\n(210,82-106): warning X4122: sum of 1 and -1.66644e-018 cannot be represented accurately in double precision\n\n\n\u0000",
+          "timestamp": 1786282593925.264
+        }
+      ],
+      "gpuCompilerAdvisoryCount": 1
+    }
+  ],
+  "completedAt": "2026-08-09T13:37:17.255Z",
+  "gate": {
+    "pass": false,
+    "invalid": true,
+    "aggregation": "maximum-of-all-required-samples",
+    "violations": [
+      {
+        "code": "contract.cohort-count",
+        "kind": "contract",
+        "message": "Exactly 3 cohorts are required.",
+        "context": {}
+      },
+      {
+        "code": "run.not-eligible",
+        "kind": "contract",
+        "message": "Diagnostic or altered runs cannot satisfy the release gate.",
+        "context": {}
+      },
+      {
+        "code": "cohorts.count",
+        "kind": "contract",
+        "message": "Expected 3 cohorts, found 1.",
+        "context": {}
+      },
+      {
+        "code": "samples.incomplete",
+        "kind": "contract",
+        "message": "Cohort 1 presentation-cold did not complete.",
+        "context": {
+          "cohort": 1,
+          "scenario": "presentation-cold"
+        }
+      },
+      {
+        "code": "samples.rendered-stage",
+        "kind": "contract",
+        "message": "Cohort 1 presentation-cold did not render stage detailed-final required by single-full-candidate-v1.",
+        "context": {
+          "cohort": 1,
+          "scenario": "presentation-cold",
+          "pipelineVariant": "single-full-candidate-v1",
+          "actualStage": "fast"
+        }
+      },
+      {
+        "code": "samples.milestone",
+        "kind": "contract",
+        "message": "Cohort 1 presentation-cold is missing finite core telemetry.",
+        "context": {
+          "cohort": 1,
+          "scenario": "presentation-cold",
+          "metric": "core"
+        }
+      },
+      {
+        "code": "samples.milestone",
+        "kind": "contract",
+        "message": "Cohort 1 presentation-cold is missing finite enhanced telemetry.",
+        "context": {
+          "cohort": 1,
+          "scenario": "presentation-cold",
+          "metric": "enhanced"
+        }
+      },
+      {
+        "code": "threshold.maximum-long-task",
+        "kind": "gate",
+        "message": "presentation-cold cohort 1 blocked the main thread for 22548.0 ms, exceeding 100.0 ms.",
+        "context": {
+          "cohort": 1,
+          "scenario": "presentation-cold",
+          "value": 22548
+        }
+      },
+      {
+        "code": "samples.phase-accounting",
+        "kind": "contract",
+        "message": "Cohort 1 presentation-cold does not provide coherent top-level phase accounting.",
+        "context": {
+          "cohort": 1,
+          "scenario": "presentation-cold",
+          "pipelineVariant": "single-full-candidate-v1"
+        }
+      },
+      {
+        "code": "samples.console",
+        "kind": "gate",
+        "message": "Cohort 1 presentation-cold emitted a console warning/error.",
+        "context": {
+          "cohort": 1,
+          "scenario": "presentation-cold"
+        }
+      },
+      {
+        "code": "samples.incomplete",
+        "kind": "contract",
+        "message": "Cohort 1 work-warm did not complete.",
+        "context": {
+          "cohort": 1,
+          "scenario": "work-warm"
+        }
+      },
+      {
+        "code": "samples.rendered-intent",
+        "kind": "contract",
+        "message": "Cohort 1 work-warm did not render the required final intent.",
+        "context": {
+          "cohort": 1,
+          "scenario": "work-warm"
+        }
+      },
+      {
+        "code": "samples.pipeline-variant",
+        "kind": "contract",
+        "message": "Cohort 1 work-warm has unsupported pipeline variant null.",
+        "context": {
+          "cohort": 1,
+          "scenario": "work-warm",
+          "pipelineVariant": null
+        }
+      },
+      {
+        "code": "samples.pipeline-provenance",
+        "kind": "contract",
+        "message": "Cohort 1 work-warm did not expose its pipeline variant from the app dataset.",
+        "context": {
+          "cohort": 1,
+          "scenario": "work-warm",
+          "pipelineVariant": null
+        }
+      },
+      {
+        "code": "samples.milestone",
+        "kind": "contract",
+        "message": "Cohort 1 work-warm is missing finite feedback telemetry.",
+        "context": {
+          "cohort": 1,
+          "scenario": "work-warm",
+          "metric": "feedback"
+        }
+      },
+      {
+        "code": "samples.milestone",
+        "kind": "contract",
+        "message": "Cohort 1 work-warm is missing finite core telemetry.",
+        "context": {
+          "cohort": 1,
+          "scenario": "work-warm",
+          "metric": "core"
+        }
+      },
+      {
+        "code": "samples.milestone",
+        "kind": "contract",
+        "message": "Cohort 1 work-warm is missing finite enhanced telemetry.",
+        "context": {
+          "cohort": 1,
+          "scenario": "work-warm",
+          "metric": "enhanced"
+        }
+      },
+      {
+        "code": "samples.start-skew",
+        "kind": "contract",
+        "message": "Cohort 1 work-warm has an invalid click-to-app-origin skew.",
+        "context": {
+          "cohort": 1,
+          "scenario": "work-warm",
+          "value": null
+        }
+      },
+      {
+        "code": "samples.long-task-evidence",
+        "kind": "contract",
+        "message": "Cohort 1 work-warm is missing a supported, finite Long Tasks API trace.",
+        "context": {
+          "cohort": 1,
+          "scenario": "work-warm"
+        }
+      },
+      {
+        "code": "samples.console",
+        "kind": "gate",
+        "message": "Cohort 1 work-warm emitted a console warning/error.",
+        "context": {
+          "cohort": 1,
+          "scenario": "work-warm"
+        }
+      },
+      {
+        "code": "samples.incomplete",
+        "kind": "contract",
+        "message": "Cohort 1 presentation-warm did not complete.",
+        "context": {
+          "cohort": 1,
+          "scenario": "presentation-warm"
+        }
+      },
+      {
+        "code": "samples.rendered-intent",
+        "kind": "contract",
+        "message": "Cohort 1 presentation-warm did not render the required final intent.",
+        "context": {
+          "cohort": 1,
+          "scenario": "presentation-warm"
+        }
+      },
+      {
+        "code": "samples.pipeline-variant",
+        "kind": "contract",
+        "message": "Cohort 1 presentation-warm has unsupported pipeline variant null.",
+        "context": {
+          "cohort": 1,
+          "scenario": "presentation-warm",
+          "pipelineVariant": null
+        }
+      },
+      {
+        "code": "samples.pipeline-provenance",
+        "kind": "contract",
+        "message": "Cohort 1 presentation-warm did not expose its pipeline variant from the app dataset.",
+        "context": {
+          "cohort": 1,
+          "scenario": "presentation-warm",
+          "pipelineVariant": null
+        }
+      },
+      {
+        "code": "samples.milestone",
+        "kind": "contract",
+        "message": "Cohort 1 presentation-warm is missing finite feedback telemetry.",
+        "context": {
+          "cohort": 1,
+          "scenario": "presentation-warm",
+          "metric": "feedback"
+        }
+      },
+      {
+        "code": "samples.milestone",
+        "kind": "contract",
+        "message": "Cohort 1 presentation-warm is missing finite core telemetry.",
+        "context": {
+          "cohort": 1,
+          "scenario": "presentation-warm",
+          "metric": "core"
+        }
+      },
+      {
+        "code": "samples.milestone",
+        "kind": "contract",
+        "message": "Cohort 1 presentation-warm is missing finite enhanced telemetry.",
+        "context": {
+          "cohort": 1,
+          "scenario": "presentation-warm",
+          "metric": "enhanced"
+        }
+      },
+      {
+        "code": "samples.start-skew",
+        "kind": "contract",
+        "message": "Cohort 1 presentation-warm has an invalid click-to-app-origin skew.",
+        "context": {
+          "cohort": 1,
+          "scenario": "presentation-warm",
+          "value": null
+        }
+      },
+      {
+        "code": "samples.long-task-evidence",
+        "kind": "contract",
+        "message": "Cohort 1 presentation-warm is missing a supported, finite Long Tasks API trace.",
+        "context": {
+          "cohort": 1,
+          "scenario": "presentation-warm"
+        }
+      },
+      {
+        "code": "samples.console",
+        "kind": "gate",
+        "message": "Cohort 1 presentation-warm emitted a console warning/error.",
+        "context": {
+          "cohort": 1,
+          "scenario": "presentation-warm"
+        }
+      },
+      {
+        "code": "scenario.coverage",
+        "kind": "contract",
+        "message": "presentation-cold requires exactly 3 samples.",
+        "context": {
+          "scenario": "presentation-cold",
+          "samples": 1
+        }
+      },
+      {
+        "code": "scenario.coverage",
+        "kind": "contract",
+        "message": "work-warm requires exactly 3 samples.",
+        "context": {
+          "scenario": "work-warm",
+          "samples": 1
+        }
+      },
+      {
+        "code": "scenario.coverage",
+        "kind": "contract",
+        "message": "presentation-warm requires exactly 3 samples.",
+        "context": {
+          "scenario": "presentation-warm",
+          "samples": 1
+        }
+      }
+    ],
+    "scenarios": {}
+  }
+}

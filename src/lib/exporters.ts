@@ -1,0 +1,1524 @@
+import { jsPDF } from 'jspdf';
+import JSZip from 'jszip';
+import { storeTypeLabel, zoneKindLabel } from '../data/templates';
+import { fixtureKindLabel } from '../data/fixtures';
+import { obstacleKindLabel } from '../data/obstacles';
+import type { AssetModel, FloorplanDocument, Opening, Point, StoreProject, ValidationResult, VerticalConnection, Wall } from '../types';
+import { getAssetBlob } from './assetStore';
+import { sniffImageMime, validateAssetSize, validateGlbStructure } from './assetValidation';
+import { fixturePolygon, resolveProjectFootprintRegions2D, shellArea, zoneArea, zonePolygon } from './geometry';
+import { buildOpeningPlanGeometry } from './openingGeometry2D';
+import { deriveExteriorOpeningPlans2D } from './storefrontPlan2D';
+import { PLAN_SVG_PHYSICAL_SIZE, PLAN_SVG_SIZE, type PlanSvgOptions } from './planSvg';
+import { buildDrawingPdfAsync, buildPlanSvgAsync } from './planSvgAsync';
+import { validateDesignScope } from './validate';
+import { deriveVerticalConnectionDesign } from './verticalCirculationDesign';
+import { resolveVerticalPlanDiagnosticMm, resolveVerticalPlanGeometryMm, type VerticalPlanGeometryMm, type VerticalPlanPolygonMm } from './verticalPlanGeometry2D';
+import { deriveFacadeDesign, facadeStoreyRoleForLevel } from './facadeDesign';
+import { deriveFacadeAssembly, facadeOpeningIntervalsFromPlans } from './facadeAssembly';
+
+export function downloadBlob(blob: Blob, filename: string): void {
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement('a');
+  anchor.href = url;
+  anchor.download = filename;
+  anchor.click();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+
+const FALLBACK_EXPORT_INSTANT = '2000-01-01T00:00:00.000Z';
+
+function exportDate(value: string | Date): Date {
+  const parsed = value instanceof Date ? new Date(value.getTime()) : new Date(value);
+  return Number.isFinite(parsed.getTime()) ? parsed : new Date(FALLBACK_EXPORT_INSTANT);
+}
+
+function exportTimestamp(value: string): string {
+  const date = exportDate(value);
+  const jst = new Date(date.getTime() + 9 * 60 * 60 * 1000);
+  const pad = (part: number) => String(part).padStart(2, '0');
+  return `${jst.getUTCFullYear()}/${pad(jst.getUTCMonth() + 1)}/${pad(jst.getUTCDate())} ${pad(jst.getUTCHours())}:${pad(jst.getUTCMinutes())}:${pad(jst.getUTCSeconds())} JST`;
+}
+
+function pdfCreationDate(value: string): string {
+  const source = exportDate(value);
+  // jsPDF accepts PDF dates from 1970 through 2037. Keep malformed/out-of-range
+  // metadata deterministic instead of falling back to the wall clock.
+  const date = source.getUTCFullYear() >= 1970 && source.getUTCFullYear() <= 2037
+    ? source
+    : exportDate(FALLBACK_EXPORT_INSTANT);
+  const pad = (part: number) => String(part).padStart(2, '0');
+  return `D:${date.getUTCFullYear()}${pad(date.getUTCMonth() + 1)}${pad(date.getUTCDate())}${pad(date.getUTCHours())}${pad(date.getUTCMinutes())}${pad(date.getUTCSeconds())}+00'00'`;
+}
+
+function zipEntryDate(value: string): Date {
+  const source = exportDate(value);
+  const year = Math.min(2107, Math.max(1980, source.getUTCFullYear()));
+  // JSZip writes DOS fields from local Date parts. Constructing a local date from
+  // UTC components produces identical archive fields in every host timezone.
+  return new Date(
+    year,
+    source.getUTCMonth(),
+    source.getUTCDate(),
+    source.getUTCHours(),
+    source.getUTCMinutes(),
+    source.getUTCSeconds(),
+    0,
+  );
+}
+
+export function fileStem(project: StoreProject, instant: string | Date = new Date()): string {
+  const name = project.name.trim().replace(/[\\/:*?"<>|\s]+/g, '_') || 'floorplan';
+  return `${name}_${exportDate(instant).toISOString().slice(0, 10)}`;
+}
+
+function safePathSegment(value: string, fallback: string): string {
+  return value.trim().replace(/[\\/:*?"<>|\s]+/g, '_').replace(/^\.+|\.+$/g, '') || fallback;
+}
+
+function buildingFootprintArea(document: Pick<FloorplanDocument, 'project' | 'levels'>): number {
+  if (document.levels.length === 0) return shellArea(document.project);
+  return document.levels.reduce((total, level) => total + shellArea(document.project, level.id), 0);
+}
+
+// ---------- JSON ----------
+
+function canonicalJsonValue(value: unknown, path: string, ancestors: Set<object>): unknown {
+  if (value === null || typeof value === 'string' || typeof value === 'boolean') return value;
+  if (typeof value === 'number') {
+    if (!Number.isFinite(value)) throw new Error(`JSON出力できない非有限数です: ${path}`);
+    return Object.is(value, -0) ? 0 : value;
+  }
+  if (value === undefined) return undefined;
+  if (typeof value !== 'object') throw new Error(`JSON出力できない値です: ${path}`);
+  if (ancestors.has(value)) throw new Error(`JSON出力に循環参照があります: ${path}`);
+  ancestors.add(value);
+  try {
+    if (Array.isArray(value)) {
+      return value.map((item, index) => {
+        const canonical = canonicalJsonValue(item, `${path}[${index}]`, ancestors);
+        if (canonical === undefined) throw new Error(`JSON配列に未定義値があります: ${path}[${index}]`);
+        return canonical;
+      });
+    }
+    const record = value as Record<string, unknown>;
+    return Object.keys(record).sort().reduce<Record<string, unknown>>((result, key) => {
+      const canonical = canonicalJsonValue(record[key], `${path}.${key}`, ancestors);
+      if (canonical !== undefined) result[key] = canonical;
+      return result;
+    }, {});
+  } finally {
+    ancestors.delete(value);
+  }
+}
+
+function canonicalDocumentJson(document: FloorplanDocument): string {
+  return JSON.stringify(canonicalJsonValue(document, '$', new Set()), null, 2);
+}
+
+function deterministicHexId(document: FloorplanDocument, discriminator = 'document'): string {
+  const source = `${canonicalDocumentJson(document)}\n${discriminator}`;
+  const hashes = [0x811c9dc5, 0x9e3779b9, 0x85ebca6b, 0xc2b2ae35];
+  for (let index = 0; index < source.length; index += 1) {
+    const code = source.charCodeAt(index);
+    hashes.forEach((hash, hashIndex) => {
+      hashes[hashIndex] = Math.imul(hash ^ (code + hashIndex * 0x101), 0x01000193) >>> 0;
+    });
+  }
+  return hashes.map((hash) => hash.toString(16).padStart(8, '0')).join('');
+}
+
+export type PdfArtifactProfile = 'a3-jis-plan' | 'a3-fit-reference' | 'a4-level-report' | 'a4-building-report';
+
+export interface PdfArtifactLineage {
+  projectId: string;
+  levelId: string;
+  levelName: string;
+  drawingProfile: PdfArtifactProfile;
+  drawingNumber: string;
+  revision: string;
+  stableIdentity: string;
+  fileId: string;
+  title: string;
+  subject: string;
+  keywords: string;
+}
+
+export interface PdfLineageWriter {
+  setFileId(value: string): unknown;
+  setProperties(properties: { title: string; subject: string; keywords: string; creator: string }): unknown;
+}
+
+/** Stable scope contract shared by the actual jsPDF writers and ZIP regression tests. */
+export function pdfArtifactLineage(
+  document: FloorplanDocument,
+  drawingProfile: PdfArtifactProfile,
+  requestedLevelId?: string,
+): PdfArtifactLineage {
+  const buildingScope = drawingProfile === 'a4-building-report';
+  const level = buildingScope
+    ? undefined
+    : document.levels.find((candidate) => candidate.id === requestedLevelId)
+      ?? document.levels[0];
+  const levelId = buildingScope ? 'building' : level?.id ?? requestedLevelId ?? 'default';
+  const levelName = buildingScope ? 'all-levels' : level?.name ?? levelId;
+  const levelIndex = level ? document.levels.findIndex((candidate) => candidate.id === level.id) : -1;
+  const drawingNumber = buildingScope ? 'FP-ALL' : `FP-${String(Math.max(0, levelIndex) + 1).padStart(2, '0')}`;
+  const stableIdentity = `floorplan:${document.project.id}:level:${levelId}:profile:${drawingProfile}`;
+  const fileId = deterministicHexId(document, stableIdentity);
+  const title = `${document.project.name} — ${drawingProfile} — project:${document.project.id} — level:${levelId}`;
+  const purpose = drawingProfile === 'a3-jis-plan'
+    ? 'JIS-aligned architectural concept drawing; not a certified construction document'
+    : drawingProfile === 'a3-fit-reference'
+      ? 'Not-to-scale reference plan drawing'
+      : buildingScope ? 'Whole-building coordinated report' : 'Level plan report';
+  const subject = `${purpose}; profile=${drawingProfile}; projectId=${document.project.id}; levelId=${levelId}; drawingNumber=${drawingNumber}; revision=${document.updatedAt}`;
+  return {
+    projectId: document.project.id,
+    levelId,
+    levelName,
+    drawingProfile,
+    drawingNumber,
+    revision: document.updatedAt,
+    stableIdentity,
+    fileId,
+    title,
+    subject,
+    keywords: stableIdentity,
+  };
+}
+
+export function applyPdfArtifactLineage(
+  writer: PdfLineageWriter,
+  document: FloorplanDocument,
+  drawingProfile: PdfArtifactProfile,
+  requestedLevelId?: string,
+): PdfArtifactLineage {
+  const lineage = pdfArtifactLineage(document, drawingProfile, requestedLevelId);
+  writer.setFileId(lineage.fileId);
+  writer.setProperties({
+    title: lineage.title,
+    subject: lineage.subject,
+    keywords: lineage.keywords,
+    creator: 'floorplan v3.0',
+  });
+  return lineage;
+}
+
+export function jsonBlob(document: FloorplanDocument): Blob {
+  return new Blob([canonicalDocumentJson(document)], { type: 'application/json' });
+}
+
+// ---------- SVG ----------
+
+export async function svgBlob(document: FloorplanDocument, options: PlanSvgOptions = {}): Promise<Blob> {
+  const resolvedOptions = await resolvePlanSvgOptions(document, options);
+  return new Blob([await buildPlanSvgAsync(document, resolvedOptions)], { type: 'image/svg+xml' });
+}
+
+// ---------- PNG ----------
+
+export async function pngBlob(
+  document: FloorplanDocument,
+  scale = 1.4,
+  options: PlanSvgOptions = {},
+): Promise<Blob> {
+  const canvas = await renderPlanCanvas(document, scale, options);
+  return new Promise((resolve, reject) => {
+    canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('PNG encode failed'))), 'image/png');
+  });
+}
+
+async function renderPlanCanvas(
+  floorplan: FloorplanDocument,
+  scale: number,
+  options: PlanSvgOptions = {},
+): Promise<HTMLCanvasElement> {
+  const resolvedOptions = await resolvePlanSvgOptions(floorplan, options);
+  const svg = await buildPlanSvgAsync(floorplan, resolvedOptions);
+  const image = new Image();
+  const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
+  try {
+    await new Promise<void>((resolve, reject) => {
+      image.onload = () => resolve();
+      image.onerror = () => reject(new Error('SVG rasterize failed'));
+      image.src = url;
+    });
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.round(PLAN_SVG_SIZE.width * scale);
+    canvas.height = Math.round(PLAN_SVG_SIZE.height * scale);
+    const ctx = canvas.getContext('2d');
+    if (!ctx) throw new Error('Canvas 2D context unavailable');
+    ctx.fillStyle = '#fcfbf7';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+    return canvas;
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+async function resolvePlanSvgOptions(
+  floorplan: FloorplanDocument,
+  options: PlanSvgOptions,
+  loadAssetBlob: (key: string) => Promise<Blob | null> = getAssetBlob,
+): Promise<PlanSvgOptions> {
+  const underlayDataUrls: Record<string, string> = { ...options.underlayDataUrls };
+  if (floorplan.viewSettings.layers.underlays !== false) {
+    const levelId = options.levelId ?? floorplan.levels[0]?.id;
+    const visibleAssetIds = new Set(
+      floorplan.underlays
+        .filter((underlay) => underlay.visible && (!levelId || underlay.levelId === levelId))
+        .map((underlay) => underlay.assetModelId),
+    );
+    await Promise.all(floorplan.assets.filter((asset) => visibleAssetIds.has(asset.id) && asset.mimeType.startsWith('image/')).map(async (asset) => {
+      if (underlayDataUrls[asset.id]) return;
+      try {
+        const blob = await loadValidatedUnderlayBlob(asset, loadAssetBlob);
+        if (blob) underlayDataUrls[asset.id] = await blobToDataUrl(blob, asset.mimeType);
+      } catch {
+        // 下図Blobが欠損・破損・metadata不一致でも、主要図面の書き出しは継続する。
+      }
+    }));
+  }
+  return { ...options, underlayDataUrls };
+}
+
+async function loadValidatedUnderlayBlob(
+  asset: AssetModel,
+  loadAssetBlob: (key: string) => Promise<Blob | null>,
+): Promise<Blob | null> {
+  if (!asset.storageKey.trim() || !Number.isSafeInteger(asset.byteLength) || asset.byteLength <= 0) return null;
+  const blob = await loadAssetBlob(asset.storageKey);
+  if (!blob) return null;
+  validateAssetSize(blob.size, 'underlay');
+  if (blob.size !== asset.byteLength) return null;
+  const detectedMime = await sniffImageMime(blob);
+  return detectedMime === asset.mimeType ? blob : null;
+}
+
+async function blobToDataUrl(blob: Blob, fallbackMimeType: string): Promise<string> {
+  const bytes = new Uint8Array(await blob.arrayBuffer());
+  let binary = '';
+  const chunkSize = 0x8000;
+  for (let offset = 0; offset < bytes.length; offset += chunkSize) {
+    binary += String.fromCharCode(...bytes.subarray(offset, offset + chunkSize));
+  }
+  return `data:${blob.type || fallbackMimeType};base64,${btoa(binary)}`;
+}
+
+async function loadImageFromBlob(blob: Blob, errorMessage: string): Promise<HTMLImageElement> {
+  const image = new Image();
+  const url = URL.createObjectURL(blob);
+  try {
+    await new Promise<void>((resolve, reject) => {
+      image.onload = () => resolve();
+      image.onerror = () => reject(new Error(errorMessage));
+      image.src = url;
+    });
+    return image;
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+function drawImageContain(
+  ctx: CanvasRenderingContext2D,
+  image: CanvasImageSource,
+  sourceWidth: number,
+  sourceHeight: number,
+  x: number,
+  y: number,
+  width: number,
+  height: number,
+): void {
+  const scale = Math.min(width / sourceWidth, height / sourceHeight);
+  const drawWidth = sourceWidth * scale;
+  const drawHeight = sourceHeight * scale;
+  ctx.drawImage(image, x + (width - drawWidth) / 2, y + (height - drawHeight) / 2, drawWidth, drawHeight);
+}
+
+// ---------- CSV ----------
+
+const BOM = '\uFEFF';
+
+type LevelExportOptions = Pick<PlanSvgOptions, 'levelId'>;
+
+function fixedExportNumber(value: number, decimals: number, label: string): string {
+  if (!Number.isFinite(value)) throw new Error(`${label}が有限数ではないため出力できません`);
+  const factor = 10 ** decimals;
+  const rounded = Math.round(value * factor) / factor;
+  return (Object.is(rounded, -0) ? 0 : rounded).toFixed(decimals);
+}
+
+function roundedExportInteger(value: number, label: string): string {
+  if (!Number.isFinite(value)) throw new Error(`${label}が有限数ではないため出力できません`);
+  return String(Math.round(value));
+}
+
+export function zonesCsvBlob(document: FloorplanDocument, options: LevelExportOptions = {}): Blob {
+  const { project } = document;
+  const zones = options.levelId ? document.zones.filter((zone) => zone.levelId === options.levelId) : document.zones;
+  const levelNames = new Map(document.levels.map((level) => [level.id, level.name]));
+  const total = options.levelId ? shellArea(project, options.levelId) : buildingFootprintArea(document);
+  const rows = [
+    ['番号', 'ゾーンID', '階ID', '階名', '名称', '用途', 'X(m)', 'Y(m)', '間口(m)', '奥行(m)', '面積(㎡)', '構成比(%)', '必須', '備考'],
+    ...zones.map((zone, index) => [
+      String(index + 1),
+      zone.id,
+      zone.levelId,
+      levelNames.get(zone.levelId) ?? zone.levelId,
+      zone.name,
+      zoneKindLabel(zone.kind),
+      fixedExportNumber(zone.x, 3, `ゾーン ${zone.id} のX`),
+      fixedExportNumber(zone.y, 3, `ゾーン ${zone.id} のY`),
+      fixedExportNumber(zone.width, 3, `ゾーン ${zone.id} の間口`),
+      fixedExportNumber(zone.depth, 3, `ゾーン ${zone.id} の奥行`),
+      fixedExportNumber(zoneArea(zone), 3, `ゾーン ${zone.id} の面積`),
+      fixedExportNumber((zoneArea(zone) / total) * 100, 1, `ゾーン ${zone.id} の構成比`),
+      zone.required ? '必須' : '',
+      zone.notes,
+    ]),
+  ];
+  return csvBlob(rows);
+}
+
+export function fixturesCsvBlob(document: FloorplanDocument, options: LevelExportOptions = {}): Blob {
+  const fixtures = options.levelId ? document.fixtures.filter((fixture) => fixture.levelId === options.levelId) : document.fixtures;
+  const levelNames = new Map(document.levels.map((level) => [level.id, level.name]));
+  const rows = [
+    ['番号', '什器ID', '階ID', '階名', '名称', '種別', 'メーカー', '型番', 'X(m)', 'Y(m)', '幅(mm)', '奥行(mm)', '高さ(mm)', '回転(度)', '寸法ソース'],
+    ...fixtures.map((fixture, index) => [
+      String(index + 1),
+      fixture.id,
+      fixture.levelId,
+      levelNames.get(fixture.levelId) ?? fixture.levelId,
+      fixture.name,
+      fixtureKindLabel(fixture.kind),
+      fixture.manufacturer ?? '',
+      fixture.model ?? '',
+      fixedExportNumber(fixture.x, 3, `什器 ${fixture.id} のX`),
+      fixedExportNumber(fixture.y, 3, `什器 ${fixture.id} のY`),
+      roundedExportInteger(fixture.width * 1000, `什器 ${fixture.id} の幅`),
+      roundedExportInteger(fixture.depth * 1000, `什器 ${fixture.id} の奥行`),
+      roundedExportInteger((fixture.height ?? 0) * 1000, `什器 ${fixture.id} の高さ`),
+      fixedExportNumber(fixture.rotation, 3, `什器 ${fixture.id} の回転`).replace(/\.000$/, ''),
+      fixture.sourceUrl ?? '',
+    ]),
+  ];
+  return csvBlob(rows);
+}
+
+function csvBlob(rows: string[][]): Blob {
+  const text = rows
+    .map((row) => row.map((cell) => {
+      const safe = /^\s*[=+\-@]/.test(cell) ? `'${cell}` : cell;
+      return /[",\r\n]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe;
+    }).join(','))
+    .join('\r\n');
+  return new Blob([BOM + text], { type: 'text/csv;charset=utf-8' });
+}
+
+// ---------- DXF (AutoCAD R12 ASCII) ----------
+
+interface DxfWallFrame {
+  start: Point;
+  length: number;
+  ux: number;
+  uy: number;
+  nx: number;
+  ny: number;
+}
+
+interface DxfInterval {
+  start: number;
+  end: number;
+}
+
+function dxfWallFrame(wall: Wall): DxfWallFrame | null {
+  const dx = wall.end.x - wall.start.x;
+  const dy = wall.end.y - wall.start.y;
+  const length = Math.hypot(dx, dy);
+  if (length < 0.001) return null;
+  const ux = dx / length;
+  const uy = dy / length;
+  return { start: wall.start, length, ux, uy, nx: -uy, ny: ux };
+}
+
+function dxfFramePoint(frame: DxfWallFrame, distance: number, normalOffset = 0): Point {
+  return {
+    x: frame.start.x + frame.ux * distance + frame.nx * normalOffset,
+    y: frame.start.y + frame.uy * distance + frame.ny * normalOffset,
+  };
+}
+
+function dxfOpeningCuts(wall: Wall, openings: Opening[]): DxfInterval[] {
+  const frame = dxfWallFrame(wall);
+  if (!frame) return [];
+  const cuts = openings
+    .filter((opening) => opening.hostWallId === wall.id)
+    .map((opening) => {
+      const width = Math.min(Math.max(0.01, opening.width), frame.length);
+      const offset = Math.min(frame.length - width / 2, Math.max(width / 2, opening.offset));
+      return { start: Math.max(0, offset - width / 2), end: Math.min(frame.length, offset + width / 2) };
+    })
+    .filter((interval) => interval.end - interval.start > 0.0001)
+    .sort((a, b) => a.start - b.start);
+  const merged: DxfInterval[] = [];
+  cuts.forEach((cut) => {
+    const previous = merged.at(-1);
+    if (previous && cut.start <= previous.end + 0.0001) previous.end = Math.max(previous.end, cut.end);
+    else merged.push({ ...cut });
+  });
+  return merged;
+}
+
+function dxfSolidIntervals(length: number, cuts: DxfInterval[]): DxfInterval[] {
+  const solids: DxfInterval[] = [];
+  let cursor = 0;
+  cuts.forEach((cut) => {
+    if (cut.start > cursor + 0.0001) solids.push({ start: cursor, end: cut.start });
+    cursor = Math.max(cursor, cut.end);
+  });
+  if (cursor < length - 0.0001) solids.push({ start: cursor, end: length });
+  return solids;
+}
+
+function dxfAsciiText(value: string, fallback: string): string {
+  const normalized = value.normalize('NFKD').replace(/[\r\n\t]/g, ' ');
+  const ascii = normalized
+    .replace(/[^\x20-\x7e]+/g, '_')
+    .replace(/[^A-Za-z0-9 _.,:;+\-\/@()#]/g, '_')
+    .replace(/_+/g, '_')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const result = /[A-Za-z0-9]/.test(ascii) ? ascii : fallback;
+  return result.slice(0, 160);
+}
+
+function utf8Hex(value: string): string {
+  return [...new TextEncoder().encode(value)]
+    .map((byte) => byte.toString(16).padStart(2, '0').toUpperCase())
+    .join('');
+}
+
+/**
+ * R12 comments are intentionally capped at 160 ASCII characters by dxfAsciiText. Long or Unicode
+ * footprint IDs therefore use deterministic UTF-8 hex chunks keyed by a short boundary reference;
+ * consumers can reconstruct every identifier without relying on drawing order or truncated labels.
+ */
+function dxfLosslessBoundaryLineageComments(
+  reference: string,
+  fields: Readonly<Record<string, string | number>>,
+): string[] {
+  const comments: string[] = [];
+  Object.entries(fields).forEach(([field, rawValue]) => {
+    const encoded = utf8Hex(String(rawValue));
+    const parts = encoded.match(/.{1,48}/g) ?? [''];
+    parts.forEach((part, index) => {
+      comments.push(dxfAsciiText(
+        `FACADE_BOUNDARY_LINEAGE_V2 REF ${reference} FIELD ${field} ENCODING UTF8HEX PART ${index + 1}/${parts.length} VALUE ${part}`,
+        'FACADE_BOUNDARY_LINEAGE_V2',
+      ));
+    });
+  });
+  return comments;
+}
+
+function dxfLosslessDrawingLineageComments(fields: Readonly<Record<string, string>>): string[] {
+  const comments: string[] = [];
+  Object.entries(fields).forEach(([field, rawValue]) => {
+    const encoded = utf8Hex(rawValue);
+    const parts = encoded.match(/.{1,48}/g) ?? [''];
+    parts.forEach((part, index) => {
+      comments.push(dxfAsciiText(
+        `DRAWING_LINEAGE_V1 FIELD ${field} ENCODING UTF8HEX PART ${index + 1}/${parts.length} VALUE ${part}`,
+        'DRAWING_LINEAGE_V1',
+      ));
+    });
+  });
+  return comments;
+}
+
+interface DxfVerticalConnectionPlan {
+  connection: VerticalConnection;
+  geometry: VerticalPlanGeometryMm;
+}
+
+function dxfVerticalConnectionPlan(
+  connection: VerticalConnection,
+  activeLevelId: string | undefined,
+  levels: FloorplanDocument['levels'],
+): DxfVerticalConnectionPlan | null {
+  const designResult = deriveVerticalConnectionDesign(connection, levels);
+  const geometry = resolveVerticalPlanGeometryMm(connection, designResult, activeLevelId, levels);
+  return geometry ? { connection, geometry } : null;
+}
+
+export function dxfBlob(floorplan: FloorplanDocument, options: Pick<PlanSvgOptions, 'levelId'> = {}): Blob {
+  const { project } = floorplan;
+  const levelId = options.levelId ?? floorplan.levels[0]?.id;
+  const zones = floorplan.zones.filter((zone) => !levelId || zone.levelId === levelId);
+  const fixtures = floorplan.fixtures.filter((fixture) => !levelId || fixture.levelId === levelId);
+  const obstacles = floorplan.obstacles.filter((obstacle) => !levelId || obstacle.levelId === levelId);
+  const walls = floorplan.walls.filter((wall) => !levelId || wall.levelId === levelId);
+  const wallIds = new Set(walls.map((wall) => wall.id));
+  const openings = floorplan.openings.filter((opening) => wallIds.has(opening.hostWallId));
+  const ceilings = floorplan.ceilings.filter((ceiling) => !levelId || ceiling.levelId === levelId);
+  const verticalConnections = floorplan.verticalConnections
+    .map((connection) => dxfVerticalConnectionPlan(connection, levelId, floorplan.levels))
+    .filter((plan): plan is DxfVerticalConnectionPlan => plan !== null);
+  const verticalDiagnostics = floorplan.verticalConnections.flatMap((connection) => {
+    const designResult = deriveVerticalConnectionDesign(connection, floorplan.levels);
+    const diagnostic = resolveVerticalPlanDiagnosticMm(connection, designResult, levelId, floorplan.levels);
+    return diagnostic ? [{ connection, diagnostic }] : [];
+  });
+  const level = floorplan.levels.find((candidate) => candidate.id === levelId) ?? floorplan.levels[0];
+  const exteriorOpeningPlans = deriveExteriorOpeningPlans2D({
+    project,
+    zones,
+    walls,
+    openings,
+    levelId,
+  });
+  const lines: string[] = [];
+  const push = (...values: (string | number)[]) => values.forEach((value) => lines.push(String(value)));
+
+  push(
+    0, 'SECTION', 2, 'HEADER',
+    9, '$INSUNITS', 70, 6,
+    9, '$MEASUREMENT', 70, 1,
+    9, '$LUNITS', 70, 2,
+    9, '$LUPREC', 70, 3,
+    0, 'ENDSEC',
+  );
+  push(999, 'ASCII fallback labels are used for non-ASCII names in AutoCAD R12 output.');
+  push(999, 'DRAWING_PROFILE JIS_ALIGNED_ARCHITECTURAL_CONCEPT NOT_CERTIFIED');
+  push(999, 'MODEL_SPACE UNITS METRE SCALE 1_TO_1 COORDINATE_PRECISION 0.001M DISPLAY_DIMENSIONS MM');
+  push(999, dxfAsciiText(
+    `PROJECT_ID ${project.id} LEVEL_ID ${levelId ?? 'default'} PROFILE dxf-r12-model-1-to-1`,
+    `PROJECT_ID_UNAVAILABLE LEVEL_ID_${levelId ?? 'default'} PROFILE dxf-r12-model-1-to-1`,
+  ));
+  dxfLosslessDrawingLineageComments({
+    PROJECT_ID: project.id,
+    LEVEL_ID: levelId ?? 'default',
+    DRAWING_PROFILE: 'dxf-r12-model-1-to-1',
+    REVISION: floorplan.updatedAt,
+  }).forEach((comment) => push(999, comment));
+  push(0, 'SECTION', 2, 'TABLES');
+  push(0, 'TABLE', 2, 'LTYPE', 70, 3);
+  push(0, 'LTYPE', 2, 'CONTINUOUS', 70, 0, 3, 'Solid line', 72, 65, 73, 0, 40, 0);
+  push(0, 'LTYPE', 2, 'DASHED', 70, 0, 3, 'Demolition dashed', 72, 65, 73, 2, 40, 0.3, 49, 0.18, 74, 0, 49, -0.12, 74, 0);
+  push(0, 'LTYPE', 2, 'CENTER', 70, 0, 3, 'Center dash dot', 72, 65, 73, 4, 40, 0.5, 49, 0.25, 74, 0, 49, -0.08, 74, 0, 49, 0.04, 74, 0, 49, -0.08, 74, 0);
+  push(0, 'ENDTAB');
+  const layers: Array<[string, number, string]> = [
+    ['SHELL', 7, 'CONTINUOUS'], ['SHELL_VOID', 8, 'CONTINUOUS'], ['ZONE', 3, 'CONTINUOUS'], ['FIXTURE', 5, 'CONTINUOUS'],
+    ['OBSTACLE', 1, 'CONTINUOUS'], ['CEILING', 8, 'DASHED'], ['WALL_EXISTING', 8, 'CENTER'],
+    ['WALL_NEW', 7, 'CONTINUOUS'], ['WALL_DEMOLISH', 1, 'DASHED'], ['WALL_CENTER', 8, 'CENTER'],
+    ['OPENING_DOOR', 3, 'CONTINUOUS'], ['OPENING_WINDOW', 4, 'CONTINUOUS'], ['OPENING_PASSAGE', 6, 'CONTINUOUS'],
+    ['VERTICAL_STAIR', 3, 'CONTINUOUS'], ['VERTICAL_ELEVATOR', 4, 'CONTINUOUS'], ['VERTICAL_CLEARANCE', 6, 'DASHED'], ['VERTICAL_ANNOTATION', 2, 'CONTINUOUS'],
+    ['FACADE', 2, 'CONTINUOUS'], ['FACADE_BAY', 8, 'CENTER'], ['FACADE_AWNING', 6, 'DASHED'],
+    ['DIAGNOSTIC', 1, 'CONTINUOUS'],
+    ['DIMENSION', 2, 'CONTINUOUS'],
+    ['TEXT', 1, 'CONTINUOUS'],
+  ];
+  push(0, 'TABLE', 2, 'LAYER', 70, layers.length);
+  layers.forEach(([name, color, lineType]) => push(0, 'LAYER', 2, name, 70, 0, 62, color, 6, lineType));
+  push(0, 'ENDTAB', 0, 'ENDSEC');
+  push(0, 'SECTION', 2, 'ENTITIES');
+
+  // DXFはY上向きのため、図面座標(Y下向き)を反転する。
+  const fy = (y: number) => project.depth - y;
+  const line = (layer: string, start: Point, end: Point) => {
+    push(0, 'LINE', 8, layer, 10, start.x.toFixed(3), 20, fy(start.y).toFixed(3), 30, 0, 11, end.x.toFixed(3), 21, fy(end.y).toFixed(3), 31, 0);
+  };
+  const rect = (layer: string, x: number, y: number, width: number, depth: number) => {
+    polyline(layer, [
+      { x, y }, { x: x + width, y }, { x: x + width, y: y + depth }, { x, y: y + depth },
+    ]);
+  };
+  function polyline(layer: string, points: Point[], closed = true): void {
+    const segmentCount = closed ? points.length : Math.max(0, points.length - 1);
+    for (let index = 0; index < segmentCount; index += 1) line(layer, points[index], points[(index + 1) % points.length]);
+  }
+  const text = (layer: string, x: number, y: number, height: number, value: string, fallback: string) => {
+    push(0, 'TEXT', 8, layer, 10, x.toFixed(3), 20, fy(y).toFixed(3), 30, 0, 40, height.toFixed(3), 1, dxfAsciiText(value, fallback));
+  };
+
+  const footprintResolution = resolveProjectFootprintRegions2D(project, levelId);
+  const footprintRegions = footprintResolution.ok ? footprintResolution.regions : [];
+  if (!footprintResolution.ok) {
+    const issueCodes = footprintResolution.issues.map((issue) => issue.code).join(',');
+    text(
+      'DIAGNOSTIC',
+      Number.isFinite(project.frontage) ? project.frontage / 2 : 0,
+      Number.isFinite(project.depth) ? project.depth / 2 : 0,
+      0.24,
+      `FOOTPRINT_REJECTED FAIL_CLOSED ${issueCodes}`,
+      'FOOTPRINT_REJECTED FAIL_CLOSED',
+    );
+  }
+  verticalDiagnostics.forEach(({ connection, diagnostic }) => {
+    const point = { x: diagnostic.point.xMm / 1_000, y: diagnostic.point.yMm / 1_000 };
+    const radius = 0.16;
+    line('DIAGNOSTIC', { x: point.x - radius, y: point.y - radius }, { x: point.x + radius, y: point.y + radius });
+    line('DIAGNOSTIC', { x: point.x + radius, y: point.y - radius }, { x: point.x - radius, y: point.y + radius });
+    text(
+      'DIAGNOSTIC',
+      point.x + radius + 0.08,
+      point.y,
+      0.16,
+      `VERTICAL_REJECTED FAIL_CLOSED ID ${connection.id} ${diagnostic.issueCodes.join(',')}`,
+      `VERTICAL_REJECTED FAIL_CLOSED ID ${connection.id}`,
+    );
+  });
+  footprintRegions.forEach((region) => {
+    polyline('SHELL', region.outer);
+    region.holes.forEach((hole) => polyline('SHELL_VOID', hole));
+  });
+  const shellOuterPoints = footprintRegions.flatMap((region) => region.outer);
+  if (shellOuterPoints.length >= 3) {
+    const minX = Math.min(...shellOuterPoints.map((point) => point.x));
+    const maxX = Math.max(...shellOuterPoints.map((point) => point.x));
+    const minY = Math.min(...shellOuterPoints.map((point) => point.y));
+    const maxY = Math.max(...shellOuterPoints.map((point) => point.y));
+    const offset = Math.max(0.55, Math.min(maxX - minX, maxY - minY) * 0.045);
+    const tick = Math.max(0.08, offset * 0.18);
+    const horizontalY = minY - offset;
+    const verticalX = minX - offset;
+    line('DIMENSION', { x: minX, y: minY }, { x: minX, y: horizontalY - tick });
+    line('DIMENSION', { x: maxX, y: minY }, { x: maxX, y: horizontalY - tick });
+    line('DIMENSION', { x: minX, y: horizontalY }, { x: maxX, y: horizontalY });
+    line('DIMENSION', { x: minX - tick, y: horizontalY + tick }, { x: minX + tick, y: horizontalY - tick });
+    line('DIMENSION', { x: maxX - tick, y: horizontalY + tick }, { x: maxX + tick, y: horizontalY - tick });
+    text('DIMENSION', (minX + maxX) / 2 - 0.65, horizontalY - 0.12, 0.2, `WIDTH ${Math.round((maxX - minX) * 1_000)} MM`, 'WIDTH');
+    line('DIMENSION', { x: minX, y: minY }, { x: verticalX - tick, y: minY });
+    line('DIMENSION', { x: minX, y: maxY }, { x: verticalX - tick, y: maxY });
+    line('DIMENSION', { x: verticalX, y: minY }, { x: verticalX, y: maxY });
+    line('DIMENSION', { x: verticalX - tick, y: minY - tick }, { x: verticalX + tick, y: minY + tick });
+    line('DIMENSION', { x: verticalX - tick, y: maxY - tick }, { x: verticalX + tick, y: maxY + tick });
+    text('DIMENSION', verticalX - 0.55, (minY + maxY) / 2, 0.2, `DEPTH ${Math.round((maxY - minY) * 1_000)} MM`, 'DEPTH');
+  }
+  if (level) {
+    const facadeResult = deriveFacadeDesign({
+      project,
+      level,
+      walls,
+      openings,
+      storeyRole: facadeStoreyRoleForLevel(floorplan.levels, level.id),
+    });
+    if (facadeResult.ok) {
+      const design = facadeResult.design;
+      const assembly = deriveFacadeAssembly({
+        design,
+        storeyRole: design.storeyRole,
+        actualOpeningIntervals: facadeOpeningIntervalsFromPlans(design, exteriorOpeningPlans),
+      });
+      const canopyTops = assembly.elements.filter((element) => (
+        element.layer === 'canopy' && element.kind === 'canopy-top' && (element.projectionMm ?? 0) > 0
+      ));
+      const elevation = design.primaryFacadeElevation;
+      const edge = design.primaryFacadeEdge;
+      const edgeLength = Math.max(0.001, edge.length);
+      const tangent = { x: (edge.end.x - edge.start.x) / edgeLength, y: (edge.end.y - edge.start.y) / edgeLength };
+      const pointAt = (station: number): Point => ({ x: edge.start.x + tangent.x * station, y: edge.start.y + tangent.y * station });
+      // The DXF envelope is a coordinate-bearing export, not only a primary-frontage
+      // annotation. Emit every authoritative outer/courtyard edge and retain its
+      // integer-mm lineage in R12 comments so downstream parity audits never have
+      // to infer an edge from the legacy shell or from drawing order.
+      design.facadeElevations.forEach((boundaryElevation, boundaryIndex) => {
+        const boundaryEdge = design.edges.find((candidate) => candidate.id === boundaryElevation.edgeId);
+        if (!boundaryEdge) return;
+        const boundaryReference = `F${String(boundaryIndex).padStart(4, '0')}`;
+        line('FACADE', boundaryEdge.start, boundaryEdge.end);
+        push(999, dxfAsciiText(
+          `FACADE_BOUNDARY ELEV ${boundaryElevation.id} EDGE ${boundaryEdge.id}`,
+          'FACADE_BOUNDARY',
+        ));
+        push(999, dxfAsciiText(
+          `FACADE_BOUNDARY_LINEAGE EDGE ${boundaryEdge.id} SET ${boundaryEdge.footprintSetId} REGION ${boundaryEdge.regionId} RING ${boundaryEdge.ringId} ROLE ${boundaryEdge.ringRole.toUpperCase()} INDEX ${boundaryEdge.edgeIndex}`,
+          'FACADE_BOUNDARY_LINEAGE',
+        ));
+        push(999, dxfAsciiText(
+          `FACADE_BOUNDARY_MM EDGE ${boundaryEdge.id} START ${boundaryEdge.start.xMm},${boundaryEdge.start.yMm} END ${boundaryEdge.end.xMm},${boundaryEdge.end.yMm} LENGTH ${boundaryEdge.lengthMm}`,
+          'FACADE_BOUNDARY_MM',
+        ));
+        dxfLosslessBoundaryLineageComments(boundaryReference, {
+          ELEVATION: boundaryElevation.id,
+          EDGE: boundaryEdge.id,
+          SET: boundaryEdge.footprintSetId,
+          REGION: boundaryEdge.regionId,
+          RING: boundaryEdge.ringId,
+          ROLE: boundaryEdge.ringRole.toUpperCase(),
+          INDEX: boundaryEdge.edgeIndex,
+        }).forEach((comment) => push(999, comment));
+        push(999, dxfAsciiText(
+          `FACADE_BOUNDARY_MM_V2 REF ${boundaryReference} START ${boundaryEdge.start.xMm},${boundaryEdge.start.yMm} END ${boundaryEdge.end.xMm},${boundaryEdge.end.yMm} LENGTH ${boundaryEdge.lengthMm}`,
+          'FACADE_BOUNDARY_MM_V2',
+        ));
+      });
+      const primaryCanopyProjection = canopyTops
+        .filter((element) => element.elevationId === elevation.id)
+        .reduce((maximum, element) => Math.max(maximum, (element.projectionMm ?? 0) / 1_000), 0);
+      elevation.bays.slice(1).forEach((bay) => {
+        const point = pointAt(bay.startStation);
+        line('FACADE_BAY',
+          { x: point.x - edge.outwardNormal.x * 0.12, y: point.y - edge.outwardNormal.y * 0.12 },
+          { x: point.x + edge.outwardNormal.x * Math.max(0.35, primaryCanopyProjection), y: point.y + edge.outwardNormal.y * Math.max(0.35, primaryCanopyProjection) });
+      });
+      canopyTops.forEach((canopy) => {
+        const canopyElevation = design.facadeElevations.find((candidate) => candidate.id === canopy.elevationId);
+        const canopyEdge = canopyElevation
+          ? design.edges.find((candidate) => candidate.id === canopyElevation.edgeId)
+          : undefined;
+        if (!canopyEdge) return;
+        const canopyEdgeLength = Math.max(0.001, canopyEdge.length);
+        const canopyTangent = {
+          x: (canopyEdge.end.x - canopyEdge.start.x) / canopyEdgeLength,
+          y: (canopyEdge.end.y - canopyEdge.start.y) / canopyEdgeLength,
+        };
+        const canopyPointAt = (station: number): Point => ({
+          x: canopyEdge.start.x + canopyTangent.x * station,
+          y: canopyEdge.start.y + canopyTangent.y * station,
+        });
+        const start = canopyPointAt(canopy.rect.xMm / 1_000);
+        const end = canopyPointAt((canopy.rect.xMm + canopy.rect.widthMm) / 1_000);
+        const projection = (canopy.projectionMm ?? 0) / 1_000;
+        polyline('FACADE_AWNING', [
+          start,
+          end,
+          { x: end.x + canopyEdge.outwardNormal.x * projection, y: end.y + canopyEdge.outwardNormal.y * projection },
+          { x: start.x + canopyEdge.outwardNormal.x * projection, y: start.y + canopyEdge.outwardNormal.y * projection },
+        ]);
+      });
+      const center = pointAt(edge.length / 2);
+      const facadeLabelOffset = primaryCanopyProjection + 0.32;
+      text(
+        'FACADE',
+        center.x + edge.outwardNormal.x * facadeLabelOffset,
+        center.y + edge.outwardNormal.y * facadeLabelOffset,
+        0.18,
+        `FACADE_ID ${design.id} REV ${design.revisionKey} ASSEMBLY ${assembly.id} STOREY_ROLE ${design.storeyRole} EDGE ${edge.id} BAYS ${elevation.bays.length} GL ${Math.round(elevation.glazing.targetGlazingRatio * 100)}PCT CANOPIES ${canopyTops.length}`,
+        `FACADE_ID ${design.id}`,
+      );
+      const signage = elevation.signBand.enabled ? elevation.signBand.signage : null;
+      const renderedSignText = signage?.text.trim() || '';
+      text(
+        'FACADE',
+        center.x + edge.outwardNormal.x * (facadeLabelOffset + 0.24),
+        center.y + edge.outwardNormal.y * (facadeLabelOffset + 0.24),
+        0.16,
+        renderedSignText
+          ? `FACADE_MATERIAL ${design.materials.preset} GLASS ${design.materials.glassType} SIGN ${renderedSignText} SIGN_LIGHT ${design.settings.signIllumination} SIGN_H ${signage!.requestedLetterHeightMm}MM SIGN_FIT ${signage!.fitPermille}PERMILLE`
+          : `FACADE_MATERIAL ${design.materials.preset} GLASS ${design.materials.glassType} SIGN NONE`,
+        `FACADE_MATERIAL ${design.materials.preset} SIGN NONE`,
+      );
+    }
+  }
+
+  zones.forEach((zone, index) => {
+    polyline('ZONE', zonePolygon(zone));
+    text('TEXT', zone.x + 0.2, zone.y + zone.depth / 2, Math.max(0.18, Math.min(0.35, zone.depth * 0.2)), `ZONE_${index + 1} ${zone.name} ${zoneArea(zone).toFixed(1)}m2`, `ZONE_${index + 1} ${zoneArea(zone).toFixed(1)}m2`);
+  });
+  fixtures.forEach((fixture) => polyline('FIXTURE', fixturePolygon(fixture)));
+  obstacles.forEach((obstacle) => {
+    rect('OBSTACLE', obstacle.x, obstacle.y, obstacle.width, obstacle.depth);
+    line('OBSTACLE', { x: obstacle.x, y: obstacle.y }, { x: obstacle.x + obstacle.width, y: obstacle.y + obstacle.depth });
+  });
+  ceilings.forEach((ceiling, index) => {
+    const points = ceiling.polygon && ceiling.polygon.length >= 3
+      ? ceiling.polygon.map((point) => ({ x: ceiling.x + point.x, y: ceiling.y + point.y }))
+      : [
+          { x: ceiling.x, y: ceiling.y },
+          { x: ceiling.x + ceiling.width, y: ceiling.y },
+          { x: ceiling.x + ceiling.width, y: ceiling.y + ceiling.depth },
+          { x: ceiling.x, y: ceiling.y + ceiling.depth },
+        ];
+    polyline('CEILING', points);
+    text('TEXT', ceiling.x + 0.12, ceiling.y + 0.28, 0.2, `CEILING_${index + 1} ${ceiling.name} FL+${ceiling.elevation.toFixed(2)}m`, `CEILING_${index + 1} FL+${ceiling.elevation.toFixed(2)}m`);
+  });
+  walls.forEach((wall) => {
+    const phaseLayer = wall.phase === 'demolish' ? 'WALL_DEMOLISH' : wall.phase === 'existing' ? 'WALL_EXISTING' : 'WALL_NEW';
+    drawDxfWall(wall, openings, phaseLayer, line);
+  });
+  openings.forEach((opening) => drawDxfOpening(opening, walls, line, polyline));
+  const verticalAnnotationRank = new Map(
+    [...verticalConnections]
+      .sort((first, second) => first.connection.id.localeCompare(second.connection.id))
+      .map((entry, rank) => [entry.connection.id, rank] as const),
+  );
+  const drawVerticalAnnotation = (
+    connection: VerticalConnection,
+    point: Point,
+    width: number,
+    depth: number,
+    label: string,
+  ) => {
+    const rank = verticalAnnotationRank.get(connection.id) ?? 0;
+    const side = rank % 4;
+    const ring = Math.floor(rank / 4);
+    const gap = 0.36 + ring * 0.5;
+    const boxWidth = Math.min(7.2, Math.max(3.2, label.length * 0.105));
+    const boxDepth = 0.42;
+    const halfWidth = width / 2;
+    const halfDepth = depth / 2;
+    const center = side === 0
+      ? { x: point.x, y: point.y - halfDepth - gap - boxDepth / 2 }
+      : side === 1
+        ? { x: point.x + halfWidth + gap + boxWidth / 2, y: point.y }
+        : side === 2
+          ? { x: point.x, y: point.y + halfDepth + gap + boxDepth / 2 }
+          : { x: point.x - halfWidth - gap - boxWidth / 2, y: point.y };
+    const bounds = { x: center.x - boxWidth / 2, y: center.y - boxDepth / 2, width: boxWidth, depth: boxDepth };
+    const leaderStart = side === 0
+      ? { x: point.x, y: point.y - halfDepth }
+      : side === 1
+        ? { x: point.x + halfWidth, y: point.y }
+        : side === 2
+          ? { x: point.x, y: point.y + halfDepth }
+          : { x: point.x - halfWidth, y: point.y };
+    const leaderEnd = side === 0
+      ? { x: point.x, y: bounds.y + bounds.depth }
+      : side === 1
+        ? { x: bounds.x, y: point.y }
+        : side === 2
+          ? { x: point.x, y: bounds.y }
+          : { x: bounds.x + bounds.width, y: point.y };
+    const leaderElbow = side === 0 || side === 2
+      ? { x: leaderStart.x, y: leaderEnd.y }
+      : { x: leaderEnd.x, y: leaderStart.y };
+    line('VERTICAL_ANNOTATION', leaderStart, leaderElbow);
+    line('VERTICAL_ANNOTATION', leaderElbow, leaderEnd);
+    rect('VERTICAL_ANNOTATION', bounds.x, bounds.y, bounds.width, bounds.depth);
+    text('VERTICAL_ANNOTATION', bounds.x + 0.1, bounds.y + 0.28, 0.16, label, `VERTICAL ID ${connection.id}`);
+  };
+  verticalConnections.forEach(({ connection, geometry }) => {
+    const point = { x: geometry.point.xMm / 1_000, y: geometry.point.yMm / 1_000 };
+    const width = geometry.envelope.widthMm / 1_000;
+    const depth = geometry.envelope.depthMm / 1_000;
+    const directionLabel = geometry.travelLabel;
+    const metresPoint = (metricPoint: { xMm: number; yMm: number }): Point => ({ x: metricPoint.xMm / 1_000, y: metricPoint.yMm / 1_000 });
+    const drawMetricPolygon = (layer: string, metricPolygon: Readonly<VerticalPlanPolygonMm>) => {
+      polyline(layer, metricPolygon.polygon.map(metresPoint));
+    };
+
+    if (geometry.kind === 'stair') {
+      drawMetricPolygon('VERTICAL_STAIR', geometry.envelope);
+      if (geometry.intermediateLanding) drawMetricPolygon('VERTICAL_STAIR', geometry.intermediateLanding);
+      geometry.flights.forEach((flight) => {
+        drawMetricPolygon('VERTICAL_STAIR', flight.footprint);
+        flight.treads.forEach((tread) => line('VERTICAL_STAIR', metresPoint(tread.start), metresPoint(tread.end)));
+      });
+      for (let pathIndex = 1; pathIndex < geometry.direction.path.length; pathIndex += 1) {
+        line('VERTICAL_STAIR', metresPoint(geometry.direction.path[pathIndex - 1]), metresPoint(geometry.direction.path[pathIndex]));
+      }
+      geometry.direction.arrowheads.forEach((head) => {
+        const end = metresPoint(head.polygon[0]);
+        line('VERTICAL_STAIR', end, metresPoint(head.polygon[1]));
+        line('VERTICAL_STAIR', end, metresPoint(head.polygon[2]));
+      });
+      const flightSummary = geometry.flights
+        .map((flight) => `F${flight.index + 1}:N${flight.treadCount}:T${flight.treadMm}:RUN${flight.runMm}`)
+        .join(' ');
+      drawVerticalAnnotation(
+        connection,
+        point,
+        geometry.envelope.widthMm / 1_000,
+        geometry.envelope.depthMm / 1_000,
+        `VERTICAL STAIR ID ${connection.id} ${directionLabel} SEG ${geometry.segmentId} W${geometry.envelope.widthMm} D${geometry.envelope.depthMm} R${geometry.totalRiserCount} ${flightSummary} LAND${geometry.landingDepthMm}`,
+      );
+      return;
+    }
+
+    if (geometry.stopKind === 'pass-through') {
+      drawMetricPolygon('VERTICAL_ELEVATOR', geometry.envelope);
+      line('VERTICAL_ELEVATOR', metresPoint(geometry.envelope.polygon[0]), metresPoint(geometry.envelope.polygon[2]));
+      line('VERTICAL_ELEVATOR', metresPoint(geometry.envelope.polygon[1]), metresPoint(geometry.envelope.polygon[3]));
+      drawVerticalAnnotation(
+        connection,
+        point,
+        width,
+        depth,
+        `VERTICAL ELEVATOR SHAFT ID ${connection.id} PASS-THROUGH LEVEL ${geometry.levelId} ${directionLabel} W${geometry.envelope.widthMm} D${geometry.envelope.depthMm}`,
+      );
+      return;
+    }
+
+    drawMetricPolygon('VERTICAL_ELEVATOR', geometry.envelope);
+    drawMetricPolygon('VERTICAL_ELEVATOR', geometry.car);
+    line('VERTICAL_ELEVATOR', metresPoint(geometry.car.polygon[0]), metresPoint(geometry.car.polygon[2]));
+    line('VERTICAL_ELEVATOR', metresPoint(geometry.car.polygon[1]), metresPoint(geometry.car.polygon[3]));
+    geometry.doorLeaves.forEach((leaf) => line('VERTICAL_ELEVATOR', metresPoint(leaf.start), metresPoint(leaf.end)));
+    drawMetricPolygon('VERTICAL_CLEARANCE', geometry.lobby);
+    const carWidth = geometry.car.widthMm / 1_000;
+    const carDepth = geometry.car.depthMm / 1_000;
+    const doorClearWidth = geometry.doorClearWidthMm / 1_000;
+    const frontClearDepth = geometry.lobby.depthMm / 1_000;
+    drawVerticalAnnotation(
+      connection,
+      point,
+      width,
+      depth,
+      `VERTICAL ELEVATOR ID ${connection.id} STOP ${geometry.stopId ?? geometry.levelId} ${directionLabel} W${Math.round(width * 1_000)} D${Math.round(depth * 1_000)} CAR${Math.round(carWidth * 1_000)}x${Math.round(carDepth * 1_000)} DOOR${Math.round(doorClearWidth * 1_000)}x${geometry.doorClearHeightMm} SILL${geometry.sillDepthMm}/GAP${geometry.sillGapMm} PIT${geometry.pitDepthMm} OVR${geometry.overrunHeightMm} CLEAR${Math.round(frontClearDepth * 1_000)}${connection.accessible ? ' ACCESSIBLE' : ''}`,
+    );
+  });
+  text('TEXT', 0, -0.6, 0.4, `PROJECT ${project.name} / LEVEL ${level?.name ?? 'DEFAULT'} / ${project.frontage}x${project.depth}m`, `PROJECT / LEVEL_${levelId ?? 'DEFAULT'} / ${project.frontage}x${project.depth}m`);
+
+  push(0, 'ENDSEC', 0, 'EOF');
+  return new Blob([lines.join('\r\n')], { type: 'application/dxf;charset=us-ascii' });
+}
+
+function drawDxfWall(
+  wall: Wall,
+  openings: Opening[],
+  phaseLayer: string,
+  line: (layer: string, start: Point, end: Point) => void,
+): void {
+  const frame = dxfWallFrame(wall);
+  if (!frame) return;
+  const cuts = dxfOpeningCuts(wall, openings);
+  const solids = dxfSolidIntervals(frame.length, cuts);
+  const halfThickness = Math.max(0.01, wall.thickness) / 2;
+  solids.forEach((solid) => {
+    line(phaseLayer, dxfFramePoint(frame, solid.start, -halfThickness), dxfFramePoint(frame, solid.end, -halfThickness));
+    line(phaseLayer, dxfFramePoint(frame, solid.start, halfThickness), dxfFramePoint(frame, solid.end, halfThickness));
+    line('WALL_CENTER', dxfFramePoint(frame, solid.start), dxfFramePoint(frame, solid.end));
+  });
+  if (solids.some((solid) => solid.start <= 0.0001)) {
+    line(phaseLayer, dxfFramePoint(frame, 0, -halfThickness), dxfFramePoint(frame, 0, halfThickness));
+  }
+  if (solids.some((solid) => solid.end >= frame.length - 0.0001)) {
+    line(phaseLayer, dxfFramePoint(frame, frame.length, -halfThickness), dxfFramePoint(frame, frame.length, halfThickness));
+  }
+}
+
+function drawDxfOpening(
+  opening: Opening,
+  walls: Wall[],
+  line: (layer: string, start: Point, end: Point) => void,
+  polyline: (layer: string, points: Point[], closed?: boolean) => void,
+): void {
+  const wall = walls.find((candidate) => candidate.id === opening.hostWallId);
+  if (!wall) return;
+  const geometry = buildOpeningPlanGeometry(wall, opening);
+  if (!geometry) return;
+  const layer = opening.kind === 'door' ? 'OPENING_DOOR' : opening.kind === 'window' ? 'OPENING_WINDOW' : 'OPENING_PASSAGE';
+  geometry.jambCenterlines.forEach((jamb) => line(layer, jamb.start, jamb.end));
+
+  if (geometry.semantics.variant === 'window') {
+    geometry.glazingLines.forEach((glazing) => line(layer, glazing.start, glazing.end));
+    return;
+  }
+  if (geometry.semantics.variant === 'passage') return;
+
+  if (geometry.semantics.variant === 'sliding') {
+    geometry.slidingTracks.forEach((track) => line(layer, track.start, track.end));
+    geometry.slidingPanels.forEach((panel) => line(layer, panel.centerline.start, panel.centerline.end));
+    geometry.slidingMotionArrows.forEach((arrow) => line(layer, arrow.start, arrow.end));
+    return;
+  }
+
+  // Use the same authoritative opening geometry as Editor2D, SVG and ThreePreview.
+  // This preserves explicit opensToward independently of the operation label, and
+  // keeps double-leaf handing/arc geometry identical across every drawing consumer.
+  geometry.leafBodies.forEach((leaf) => line(layer, leaf.centerline.start, leaf.centerline.end));
+  geometry.swingArcs.forEach((arc) => polyline(layer, arc.points, false));
+}
+
+// ---------- PDF (日本語はCanvas描画で画像化) ----------
+
+/** A3・100%印刷時にSVGの標準尺度を保つ設計図単票。A4帳票PDFと用途を分離する。 */
+export async function drawingPdfBlob(
+  floorplan: FloorplanDocument,
+  options: PlanSvgOptions = {},
+): Promise<Blob> {
+  const drawingOptions: PlanSvgOptions = {
+    ...options,
+    drawingScaleMode: options.drawingScaleMode ?? 'jis',
+  };
+  if (typeof window !== 'undefined') {
+    const lineage = pdfArtifactLineage(
+      floorplan,
+      drawingOptions.drawingScaleMode === 'fit' ? 'a3-fit-reference' : 'a3-jis-plan',
+      drawingOptions.levelId,
+    );
+    return buildDrawingPdfAsync(floorplan, drawingOptions, pdfCreationDate(floorplan.updatedAt), {
+      fileId: lineage.fileId,
+      title: lineage.title,
+      subject: lineage.subject,
+      keywords: lineage.keywords,
+      creator: 'floorplan v3.0',
+    });
+  }
+  const pdf = new jsPDF({ unit: 'mm', format: 'a3', orientation: 'landscape', compress: true });
+  applyPdfArtifactLineage(
+    pdf,
+    floorplan,
+    drawingOptions.drawingScaleMode === 'fit' ? 'a3-fit-reference' : 'a3-jis-plan',
+    drawingOptions.levelId,
+  );
+  pdf.setCreationDate(pdfCreationDate(floorplan.updatedAt));
+  // 2.4x = 約203 dpi。0.13 mm級の細線を1 pixel以上で保持し、JPEGアーティファクトを避ける。
+  const canvas = await renderPlanCanvas(floorplan, 2.4, drawingOptions);
+  pdf.addImage(
+    canvas.toDataURL('image/png'),
+    'PNG',
+    0,
+    0,
+    PLAN_SVG_PHYSICAL_SIZE.widthMm,
+    PLAN_SVG_PHYSICAL_SIZE.heightMm,
+  );
+  return pdf.output('blob');
+}
+
+export async function pdfBlob(
+  floorplan: FloorplanDocument,
+  validation: ValidationResult,
+  threePng: Blob | null = null,
+  options: PlanSvgOptions = {},
+): Promise<Blob> {
+  const pdf = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
+  applyPdfArtifactLineage(
+    pdf,
+    floorplan,
+    options.levelId ? 'a4-level-report' : 'a4-building-report',
+    options.levelId,
+  );
+  pdf.setCreationDate(pdfCreationDate(floorplan.updatedAt));
+
+  if (options.levelId) {
+    const canvas = await levelReportCanvas(floorplan, validation, threePng, options);
+    pdf.addImage(canvas.toDataURL('image/jpeg', 0.92), 'JPEG', 0, 0, 210, 297);
+    return pdf.output('blob');
+  }
+
+  // levelId未指定は「先頭階」ではなく全館帳票。表紙＋全階図で図・件数・検証範囲を一致させる。
+  const buildingValidation = validateDesignScope(floorplan).result;
+  const cover = buildingReportCanvas(floorplan, buildingValidation);
+  pdf.addImage(cover.toDataURL('image/jpeg', 0.92), 'JPEG', 0, 0, 210, 297);
+  for (const level of floorplan.levels) {
+    pdf.addPage('a4', 'portrait');
+    const levelOptions = await resolvePlanSvgOptions(floorplan, { ...options, levelId: level.id });
+    const levelValidation = validateDesignScope(floorplan, level.id).result;
+    // 全館ZIPの3D画像は現在の画面視点であり階スコープを特定できないため、階別ページへ誤添付しない。
+    // `views/3d-preview.png` として独立収録し、直接の現在階PDFだけが3Dを併記する。
+    const canvas = await levelReportCanvas(floorplan, levelValidation, null, levelOptions);
+    pdf.addImage(canvas.toDataURL('image/jpeg', 0.92), 'JPEG', 0, 0, 210, 297);
+  }
+  return pdf.output('blob');
+}
+
+function buildingReportCanvas(floorplan: FloorplanDocument, validation: ValidationResult): HTMLCanvasElement {
+  const { project } = floorplan;
+  const width = 1240;
+  const height = 1754;
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) throw new Error('Canvas 2D context unavailable');
+  const font = (size: number, bold = false) => {
+    ctx.font = `${bold ? '700 ' : ''}${size}px 'Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif`;
+  };
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, width, height);
+  ctx.fillStyle = '#17332d';
+  ctx.fillRect(0, 0, width, 130);
+  ctx.fillStyle = '#ffffff';
+  font(44, true);
+  ctx.fillText('全館統合レポート', 60, 82);
+  font(22);
+  ctx.fillText(`floorplan v3.0  /  ${exportTimestamp(floorplan.updatedAt)}`, 750, 82);
+
+  ctx.fillStyle = '#1e262b';
+  font(34, true);
+  ctx.fillText(project.name, 60, 200);
+  font(22);
+  ctx.fillStyle = '#414c53';
+  const buildingArea = buildingFootprintArea(floorplan);
+  ctx.fillText(`業態: ${storeTypeLabel(project.storeType)}　階数: ${floorplan.levels.length}　階別外形の正味合計: ${buildingArea.toFixed(1)}㎡`, 60, 246);
+  ctx.fillText(`全館要素　ゾーン ${floorplan.zones.length} / 什器 ${floorplan.fixtures.length} / 壁 ${floorplan.walls.length} / 開口 ${floorplan.openings.length} / 天井 ${floorplan.ceilings.length} / 障害物 ${floorplan.obstacles.length}`, 60, 282);
+
+  const tableX = 60;
+  const tableY = 342;
+  const rowHeight = 42;
+  const columns = [0, 230, 355, 470, 585, 700, 815, 930, 1080];
+  ctx.fillStyle = '#e8efec';
+  ctx.fillRect(tableX, tableY, 1120, rowHeight);
+  ctx.strokeStyle = '#aebbb6';
+  ctx.strokeRect(tableX, tableY, 1120, rowHeight);
+  font(18, true);
+  ctx.fillStyle = '#26332d';
+  ['階', 'FL', '階高', 'ゾーン', '什器', '壁', '開口', '天井'].forEach((label, index) => ctx.fillText(label, tableX + columns[index] + 12, tableY + 28));
+  const shownLevels = floorplan.levels.slice(0, 16);
+  shownLevels.forEach((level, index) => {
+    const y = tableY + rowHeight * (index + 1);
+    const levelWalls = floorplan.walls.filter((wall) => wall.levelId === level.id);
+    const wallIds = new Set(levelWalls.map((wall) => wall.id));
+    const values = [
+      level.name,
+      `${level.elevation >= 0 ? '+' : ''}${level.elevation.toFixed(2)}m`,
+      `${level.height.toFixed(2)}m`,
+      String(floorplan.zones.filter((zone) => zone.levelId === level.id).length),
+      String(floorplan.fixtures.filter((fixture) => fixture.levelId === level.id).length),
+      String(levelWalls.length),
+      String(floorplan.openings.filter((opening) => wallIds.has(opening.hostWallId)).length),
+      String(floorplan.ceilings.filter((ceiling) => ceiling.levelId === level.id).length),
+    ];
+    ctx.fillStyle = index % 2 === 0 ? '#fbfcfb' : '#f4f7f5';
+    ctx.fillRect(tableX, y, 1120, rowHeight);
+    ctx.strokeStyle = '#d7dfdb';
+    ctx.strokeRect(tableX, y, 1120, rowHeight);
+    font(18, index === 0);
+    ctx.fillStyle = '#36453f';
+    values.forEach((value, valueIndex) => ctx.fillText(value, tableX + columns[valueIndex] + 12, y + 28));
+  });
+  let cursorY = tableY + rowHeight * (shownLevels.length + 1) + 30;
+  if (floorplan.levels.length > shownLevels.length) {
+    font(18);
+    ctx.fillStyle = '#65736d';
+    ctx.fillText(`ほか ${floorplan.levels.length - shownLevels.length} 階（JSON・CSVと後続階別ページに収録）`, tableX, cursorY);
+    cursorY += 42;
+  }
+  font(27, true);
+  ctx.fillStyle = '#1e262b';
+  ctx.fillText(`全館自動検証　${validation.score}/100`, tableX, cursorY + 20);
+  cursorY += 62;
+  font(19);
+  const levelNames = new Map(floorplan.levels.map((level) => [level.id, level.name]));
+  const availableRows = Math.max(1, Math.floor((height - 100 - cursorY) / 32));
+  const shownIssues = validation.issues.slice(0, availableRows);
+  const marks = { error: ['●', '#c0392b'], warn: ['▲', '#b9770e'], info: ['・', '#5d6d7e'] } as const;
+  if (shownIssues.length === 0) {
+    ctx.fillStyle = '#2e7d32';
+    ctx.fillText('指摘事項はありません。', tableX, cursorY);
+  }
+  shownIssues.forEach((issue) => {
+    const [mark, color] = marks[issue.severity];
+    const levelPrefix = issue.levelId ? `[${levelNames.get(issue.levelId) ?? issue.levelId}] ` : '';
+    ctx.fillStyle = color;
+    ctx.fillText(mark, tableX, cursorY);
+    ctx.fillStyle = '#333d43';
+    ctx.fillText(`${levelPrefix}${issue.message}`.slice(0, 72), tableX + 35, cursorY);
+    cursorY += 32;
+  });
+  if (validation.issues.length > shownIssues.length) {
+    ctx.fillStyle = '#5d6d7e';
+    ctx.fillText(`ほか ${validation.issues.length - shownIssues.length} 件（階別ページで確認）`, tableX, Math.min(height - 92, cursorY));
+  }
+  font(17);
+  ctx.fillStyle = '#98a1a7';
+  ctx.fillText('本レポートは全館集計の表紙です。後続ページに各階の図面・階別検証を収録します。', 60, height - 50);
+  return canvas;
+}
+
+async function levelReportCanvas(
+  floorplan: FloorplanDocument,
+  validation: ValidationResult,
+  threePng: Blob | null = null,
+  options: PlanSvgOptions = {},
+): Promise<HTMLCanvasElement> {
+  const { project } = floorplan;
+  const levelId = options.levelId ?? floorplan.levels[0]?.id;
+  const zones = floorplan.zones.filter((zone) => !levelId || zone.levelId === levelId);
+  const fixtures = floorplan.fixtures.filter((fixture) => !levelId || fixture.levelId === levelId);
+  const obstacles = floorplan.obstacles.filter((obstacle) => !levelId || obstacle.levelId === levelId);
+  const walls = floorplan.walls.filter((wall) => !levelId || wall.levelId === levelId);
+  const openings = floorplan.openings.filter((opening) => walls.some((wall) => wall.id === opening.hostWallId));
+  const ceilings = floorplan.ceilings.filter((ceiling) => !levelId || ceiling.levelId === levelId);
+  const level = floorplan.levels.find((candidate) => candidate.id === levelId) ?? floorplan.levels[0];
+  const width = 1240;
+  const height = 1754; // A4 150dpi相当
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) throw new Error('Canvas 2D context unavailable');
+  const font = (size: number, bold = false) => {
+    ctx.font = `${bold ? '700 ' : ''}${size}px 'Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif`;
+  };
+
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, width, height);
+  ctx.fillStyle = '#17332d';
+  ctx.fillRect(0, 0, width, 130);
+  ctx.fillStyle = '#ffffff';
+  font(44, true);
+  ctx.fillText('店舗レイアウト計画レポート', 60, 82);
+  font(22);
+  ctx.fillText(`floorplan v3.0  /  ${exportTimestamp(floorplan.updatedAt)}`, 750, 82);
+
+  ctx.fillStyle = '#1e262b';
+  font(34, true);
+  ctx.fillText(project.name, 60, 200);
+  font(22);
+  ctx.fillStyle = '#414c53';
+  const totalArea = shellArea(project, levelId);
+  const infoLines = [
+    `${level ? `対象階: ${level.name}（FL ${level.elevation >= 0 ? '+' : ''}${level.elevation.toFixed(2)}m）　　` : ''}業態: ${storeTypeLabel(project.storeType)}　　区画: ${project.frontage.toFixed(1)}m × ${project.depth.toFixed(1)}m（${totalArea.toFixed(1)}㎡）`,
+    `想定来店: ${project.expectedCustomers.toLocaleString('ja-JP')}人/日　　スタッフ: ${project.staffCount}人　　主通路目標: ${project.aisleWidth.toFixed(1)}m`,
+    `ゾーン: ${zones.length}　什器: ${fixtures.length}　壁: ${walls.length}　開口: ${openings.length}　天井: ${ceilings.length}　障害物: ${obstacles.length}　検証: ${validation.score}/100`,
+  ];
+  infoLines.forEach((line, index) => ctx.fillText(line, 60, 245 + index * 36));
+
+  // 平面図・3Dビュー
+  // A4帳票内の参考図は任意に拡縮されるためNTS。尺度値はA3設計図PDFだけに表示する。
+  const planCanvas = await renderPlanCanvas(floorplan, 1.2, { ...options, drawingScaleMode: 'fit' });
+  const threeImage = threePng ? await loadImageFromBlob(threePng, '3D preview load failed') : null;
+  const visualY = 380;
+  const visualGap = 24;
+  const planW = threeImage ? (width - 120 - visualGap) / 2 : width - 120;
+  const planH = planW * (PLAN_SVG_SIZE.height / PLAN_SVG_SIZE.width);
+  const visualH = threeImage ? planH : planH;
+  ctx.fillStyle = '#1e262b';
+  font(20, true);
+  ctx.fillText('平面図', 60, visualY - 14);
+  drawImageContain(ctx, planCanvas, planCanvas.width, planCanvas.height, 60, visualY, planW, visualH);
+  ctx.strokeStyle = '#c8ccc6';
+  ctx.strokeRect(60, visualY, planW, visualH);
+
+  if (threeImage) {
+    const threeX = 60 + planW + visualGap;
+    ctx.fillStyle = '#1e262b';
+    font(20, true);
+    ctx.fillText('3Dビュー', threeX, visualY - 14);
+    ctx.fillStyle = '#f6f4ee';
+    ctx.fillRect(threeX, visualY, planW, visualH);
+    drawImageContain(ctx, threeImage, threeImage.naturalWidth, threeImage.naturalHeight, threeX, visualY, planW, visualH);
+    ctx.strokeStyle = '#c8ccc6';
+    ctx.strokeRect(threeX, visualY, planW, visualH);
+  }
+
+  // 検証結果
+  let cursorY = visualY + visualH + 60;
+  font(26, true);
+  ctx.fillStyle = '#1e262b';
+  ctx.fillText('自動検証の主要指摘', 60, cursorY);
+  cursorY += 40;
+  font(20);
+  const marks = { error: ['●', '#c0392b'], warn: ['▲', '#b9770e'], info: ['・', '#5d6d7e'] } as const;
+  const shown = validation.issues.slice(0, 10);
+  if (shown.length === 0) {
+    ctx.fillStyle = '#2e7d32';
+    ctx.fillText('指摘事項はありません。', 60, cursorY);
+    cursorY += 32;
+  }
+  shown.forEach((issue) => {
+    const [mark, color] = marks[issue.severity];
+    ctx.fillStyle = color;
+    ctx.fillText(mark, 60, cursorY);
+    ctx.fillStyle = '#333d43';
+    ctx.fillText(issue.message.slice(0, 60), 95, cursorY);
+    cursorY += 32;
+  });
+  if (validation.issues.length > shown.length) {
+    ctx.fillStyle = '#5d6d7e';
+    ctx.fillText(`ほか ${validation.issues.length - shown.length} 件`, 60, cursorY);
+  }
+
+  font(17);
+  ctx.fillStyle = '#98a1a7';
+  ctx.fillText('本レポートは初期検討用です。施工・確認申請・消防・保健所等への適合は有資格者の確認を受けてください。', 60, height - 50);
+
+  return canvas;
+}
+
+// ---------- Markdown ----------
+
+export function summaryMarkdown(
+  document: FloorplanDocument,
+  validation: ValidationResult,
+): string {
+  const { project, zones, fixtures, obstacles, levels } = document;
+  const total = buildingFootprintArea(document);
+  const levelNames = new Map(levels.map((level) => [level.id, level.name]));
+  const lines = [
+    `# ${project.name} — 店舗レイアウト計画`,
+    '',
+    `- 生成: ${exportTimestamp(document.updatedAt)} / floorplan v3.0`,
+    `- 業態: ${storeTypeLabel(project.storeType)}`,
+    `- 全館: ${levels.length}階 / 階別外形の正味合計 ${total.toFixed(1)}㎡（計画範囲 ${project.frontage}m × ${project.depth}m）`,
+    `- 想定来店: ${project.expectedCustomers}人/日 / スタッフ${project.staffCount}人 / 主通路目標${project.aisleWidth}m`,
+    project.notes ? `- 条件メモ: ${project.notes}` : '',
+    '',
+    '## ゾーニング',
+    '',
+    '| # | 階 | 名称 | 用途 | 寸法 | 面積 | 全館構成比 |',
+    '|---|----|------|------|------|------|------------|',
+    ...zones.map(
+      (zone, index) =>
+        `| ${index + 1} | ${levelNames.get(zone.levelId) ?? zone.levelId} | ${zone.name} | ${zoneKindLabel(zone.kind)} | ${zone.width.toFixed(1)}×${zone.depth.toFixed(1)}m | ${zoneArea(zone).toFixed(1)}㎡ | ${((zoneArea(zone) / total) * 100).toFixed(1)}% |`,
+    ),
+    '',
+    `## 什器（${fixtures.length}点）`,
+    '',
+    ...Object.entries(
+      fixtures.reduce<Record<string, number>>((acc, fixture) => {
+        const label = fixtureKindLabel(fixture.kind);
+        acc[label] = (acc[label] ?? 0) + 1;
+        return acc;
+      }, {}),
+    ).map(([label, count]) => `- ${label}: ${count}点`),
+    '',
+    ...(fixtures.some((fixture) => fixture.manufacturer || fixture.model)
+      ? [
+          '### メーカー寸法プリセット',
+          '',
+          ...fixtures
+            .filter((fixture) => fixture.manufacturer || fixture.model)
+            .slice(0, 20)
+            .map(
+              (fixture) =>
+                `- ${fixture.name}: ${fixture.manufacturer ?? ''} ${fixture.model ?? ''} / ${Math.round(fixture.width * 1000)}×${Math.round(fixture.depth * 1000)}×${Math.round((fixture.height ?? 0) * 1000)}mm`,
+            ),
+          '',
+        ]
+      : []),
+    ...(obstacles.length > 0
+      ? [
+          `## 障害物・使用不可領域（${obstacles.length}点）`,
+          '',
+          ...obstacles.map((obstacle) => `- ${obstacle.name}（${obstacleKindLabel(obstacle.kind)}）: ${obstacle.width.toFixed(1)}×${obstacle.depth.toFixed(1)}m @ (${obstacle.x.toFixed(1)}, ${obstacle.y.toFixed(1)})`),
+          '',
+        ]
+      : []),
+    `## 自動検証（スコア ${validation.score}/100）`,
+    '',
+    ...(validation.issues.length === 0
+      ? ['指摘事項はありません。']
+      : validation.issues.map((issue) => `- [${issue.severity.toUpperCase()}] ${issue.message}`)),
+    '',
+    '---',
+    '',
+    '本資料は初期検討用であり、施工・申請・法規適合用の最終成果物ではありません。',
+    '',
+  ];
+  return lines.filter((line) => line !== null).join('\n');
+}
+
+// ---------- ZIP ----------
+
+export interface ZipBlobOptions {
+  loadAssetBlob?: (key: string) => Promise<Blob | null>;
+  renderPng?: (document: FloorplanDocument, options: PlanSvgOptions) => Promise<Blob>;
+  renderDrawingPdf?: (document: FloorplanDocument, options: PlanSvgOptions) => Promise<Blob>;
+  renderPdf?: (
+    document: FloorplanDocument,
+    validation: ValidationResult,
+    threePng: Blob | null,
+    options: PlanSvgOptions,
+  ) => Promise<Blob>;
+}
+
+async function zipBlobBytes(blob: Blob): Promise<Uint8Array> {
+  return new Uint8Array(await blob.arrayBuffer());
+}
+
+export async function zipBlob(
+  document: FloorplanDocument,
+  _validation: ValidationResult,
+  glb: Blob | null,
+  threePng: Blob | null = null,
+  options: ZipBlobOptions = {},
+): Promise<Blob> {
+  const { project } = document;
+  const zip = new JSZip();
+  const stem = fileStem(project, document.updatedAt);
+  const root = zip.folder(stem);
+  if (!root) throw new Error('ZIP folder create failed');
+
+  const loadAssetBlob = options.loadAssetBlob ?? getAssetBlob;
+  const renderPng = options.renderPng ?? ((floorplan: FloorplanDocument, planOptions: PlanSvgOptions) => pngBlob(floorplan, 1.4, planOptions));
+  const renderDrawingPdf = options.renderDrawingPdf ?? ((floorplan: FloorplanDocument, planOptions: PlanSvgOptions) => drawingPdfBlob(floorplan, planOptions));
+  const renderPdf = options.renderPdf ?? ((floorplan: FloorplanDocument, result: ValidationResult, preview: Blob | null, planOptions: PlanSvgOptions) => pdfBlob(floorplan, result, preview, planOptions));
+  const includesThreePreview = Boolean(threePng && threePng.size > 0);
+  let validatedGlb: Blob | null = null;
+  if (glb && glb.size > 0) {
+    try {
+      validateGlbStructure(await glb.arrayBuffer());
+      validatedGlb = glb;
+    } catch {
+      // 壊れた3D成果物を「収録済み」とせず、2D/JSON成果物は継続する。
+    }
+  }
+  const includesGlb = validatedGlb !== null;
+  // ZIPは複数階を含むため、呼び出し元UIの表示スコープに依存させない。
+  // 各階図はその階だけ、プロジェクト概要は全館を同じ境界APIで再検証する。
+  const buildingValidation = validateDesignScope(document).result;
+  const resolvedOptions = await resolvePlanSvgOptions(document, {}, loadAssetBlob);
+  const drawings = root.folder('drawings');
+  const levelsFolder = drawings?.folder('levels');
+  for (const [index, level] of document.levels.entries()) {
+    const levelFolder = levelsFolder?.folder(`${String(index + 1).padStart(2, '0')}_${safePathSegment(level.name, level.id)}`);
+    const levelOptions = await resolvePlanSvgOptions(document, { levelId: level.id }, loadAssetBlob);
+    levelFolder?.file('plan.svg', await buildPlanSvgAsync(document, levelOptions));
+    levelFolder?.file('plan.png', await zipBlobBytes(await renderPng(document, levelOptions)));
+    levelFolder?.file('plan.dxf', await zipBlobBytes(dxfBlob(document, levelOptions)));
+    levelFolder?.file('plan-a3.pdf', await zipBlobBytes(await renderDrawingPdf(document, levelOptions)));
+    const levelValidation = validateDesignScope(document, level.id).result;
+    levelFolder?.file('plan.pdf', await zipBlobBytes(await renderPdf(document, levelValidation, null, levelOptions)));
+  }
+
+  if (includesThreePreview && threePng) {
+    root.folder('views')?.file('3d-preview.png', await zipBlobBytes(threePng));
+  }
+
+  const projectFolder = root.folder('project');
+  projectFolder?.file('floorplan.json', await zipBlobBytes(jsonBlob(document)));
+  projectFolder?.file('zones.csv', await zipBlobBytes(zonesCsvBlob(document)));
+  projectFolder?.file('fixtures.csv', await zipBlobBytes(fixturesCsvBlob(document)));
+  projectFolder?.file('summary.md', summaryMarkdown(document, buildingValidation));
+  projectFolder?.file('report.pdf', await zipBlobBytes(await renderPdf(document, buildingValidation, threePng, resolvedOptions)));
+
+  const underlayAssetIds = new Set(document.underlays.map((underlay) => underlay.assetModelId));
+  const assetFolder = root.folder('assets')?.folder('underlays');
+  for (const asset of document.assets.filter((candidate) => underlayAssetIds.has(candidate.id) && candidate.mimeType.startsWith('image/'))) {
+    try {
+      const blob = await loadValidatedUnderlayBlob(asset, loadAssetBlob);
+      if (blob) {
+        const extension = asset.mimeType === 'image/jpeg' ? '.jpg' : asset.mimeType === 'image/svg+xml' ? '.svg' : '.png';
+        const rawName = safePathSegment(asset.name, `underlay${extension}`);
+        const filename = /\.[a-z0-9]+$/i.test(rawName) ? rawName : `${rawName}${extension}`;
+        assetFolder?.file(`${safePathSegment(asset.id, 'asset')}_${filename}`, await zipBlobBytes(blob));
+      }
+    } catch {
+      // 欠損アセットはREADME相当の主要成果物を壊さない。
+    }
+  }
+
+  if (validatedGlb) {
+    root.folder('models')?.file('scene.glb', await zipBlobBytes(validatedGlb));
+  }
+
+  root.file(
+    'README.txt',
+    [
+      `${project.name} — floorplan v3.0 出力一式`,
+      `生成: ${exportTimestamp(document.updatedAt)}`,
+      '',
+      'drawings/levels/  全階の階別平面図 (A3 SVG / PNG / DXF R12 / A3設計図PDF / A4検証レポートPDF)',
+      includesThreePreview
+        ? 'views/3d-preview.png  3Dビュー画像 (PNG)'
+        : '3Dビュー画像: 未収録（3D初期化/生成失敗でも2D出力は継続）',
+      'project/   floorplan.json・全階CSV・概要MD・全館表紙＋全階ページの統合レポートPDF',
+      'assets/underlays/  参照中の下図画像アセット（存在する場合）',
+      includesGlb
+        ? 'models/scene.glb  3Dモデル (glTF Binary, 単位m)'
+        : '3Dモデル: 未収録（3D初期化/生成失敗でも2D出力は継続）',
+      '',
+      '全出力は初期検討用で、施工・申請・法規適合用の最終成果物ではありません。',
+    ].join('\r\n'),
+  );
+
+  const archiveDate = zipEntryDate(document.updatedAt);
+  Object.values(zip.files).forEach((entry) => { entry.date = archiveDate; });
+  const archive = await zip.generateAsync({
+    type: 'uint8array',
+    compression: 'DEFLATE',
+    compressionOptions: { level: 9 },
+    platform: 'UNIX',
+  });
+  const archiveBuffer = new ArrayBuffer(archive.byteLength);
+  new Uint8Array(archiveBuffer).set(archive);
+  return new Blob([archiveBuffer], { type: 'application/zip' });
+}

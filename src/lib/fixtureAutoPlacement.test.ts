@@ -1,0 +1,102 @@
+import { describe, expect, it } from 'vitest';
+import { createWall } from '../data/architecture';
+import { createFixture } from '../data/fixtures';
+import { createDefaultProject } from '../data/templates';
+import type { Fixture, Level, StoreProject, VerticalConnection, Zone } from '../types';
+import { findFreeFixturePlacement, type FixturePlacementContext } from './fixtureAutoPlacement';
+import { fixturePolygon, polygonInsideProjectFootprint, polygonIntersectionArea } from './geometry';
+
+const LEVELS: Level[] = [
+  { id: 'level_ground', name: '1階', elevation: 0, height: 3.5, locked: false },
+  { id: 'level_upper', name: '2階', elevation: 3.5, height: 3.5, locked: false },
+];
+
+function project(overrides: Partial<StoreProject> = {}): StoreProject {
+  return { ...createDefaultProject('retail'), frontage: 10, depth: 8, shellPolygon: undefined, ...overrides } as StoreProject;
+}
+
+function context(overrides: Partial<FixturePlacementContext> = {}): FixturePlacementContext {
+  return { project: project(), levelId: 'level_ground', levels: LEVELS, fixtures: [], walls: [], obstacles: [], verticalConnections: [], ...overrides };
+}
+
+function place(fixture: Fixture, center: { x: number; y: number }, ctx: FixturePlacementContext): Fixture {
+  const result = findFreeFixturePlacement(fixture, center, ctx);
+  expect(result.found).toBe(true);
+  return { ...fixture, x: result.x, y: result.y, rotation: result.rotation };
+}
+
+function overlaps(first: Fixture, second: Fixture): boolean {
+  return polygonIntersectionArea(fixturePolygon(first), fixturePolygon(second)) > 1e-5;
+}
+
+describe('fixture auto placement', () => {
+  it('keeps the preferred centre on an empty plan', () => {
+    const table = createFixture('table4', 5, 4);
+    const result = findFreeFixturePlacement(table, { x: 5, y: 4 }, context());
+    expect(result).toMatchObject({ found: true, scope: 'plan', x: 5 - table.width / 2, y: 4 - table.depth / 2 });
+  });
+
+  it('never stacks repeatedly added fixtures on the same spot', () => {
+    const placed: Fixture[] = [];
+    for (let index = 0; index < 6; index += 1) {
+      const next = place(createFixture('table4', 5, 4), { x: 5, y: 4 }, context({ fixtures: placed }));
+      placed.forEach((existing) => expect(overlaps(existing, next)).toBe(false));
+      placed.push(next);
+    }
+    expect(new Set(placed.map((fixture) => `${fixture.x},${fixture.y}`)).size).toBe(6);
+    // Floor items keep a walkable 0.9 m aisle between neighbours when space allows.
+    const bounds = (fixture: Fixture) => {
+      const polygon = fixturePolygon(fixture);
+      const xs = polygon.map((point) => point.x);
+      const ys = polygon.map((point) => point.y);
+      return { minX: Math.min(...xs), maxX: Math.max(...xs), minY: Math.min(...ys), maxY: Math.max(...ys) };
+    };
+    placed.forEach((first, index) => placed.slice(index + 1).forEach((second) => {
+      const a = bounds(first);
+      const b = bounds(second);
+      const gap = Math.max(b.minX - a.maxX, a.minX - b.maxX, b.minY - a.maxY, a.minY - b.maxY);
+      expect(gap).toBeGreaterThanOrEqual(0.9 - 1e-6);
+    }));
+  });
+
+  it('avoids wall bodies, stair/EV cores and columns', () => {
+    const plan = project();
+    const wall = createWall(plan, { x: 0, y: 4 }, { x: 10, y: 4 }, 'level_ground');
+    const elevator: VerticalConnection = {
+      id: 'ev', name: 'EV', kind: 'elevator', fromLevelId: 'level_ground', toLevelId: 'level_upper',
+      from: { x: 5, y: 6 }, to: { x: 5, y: 6 }, width: 2, depth: 2, direction: 'both', accessible: true, locked: false,
+    } as VerticalConnection;
+    const ctx = context({ walls: [wall], verticalConnections: [elevator], obstacles: [{ id: 'col', name: '柱', kind: 'column', levelId: 'level_ground', x: 4.6, y: 1.6, width: 0.8, depth: 0.8, locked: false }] as never });
+    for (const center of [{ x: 5, y: 4 }, { x: 5, y: 6 }, { x: 5, y: 2 }]) {
+      const fixture = place(createFixture('shelf', center.x, center.y), center, ctx);
+      const body = fixturePolygon(fixture);
+      expect(polygonIntersectionArea(body, [{ x: 0, y: 3.94 }, { x: 10, y: 3.94 }, { x: 10, y: 4.06 }, { x: 0, y: 4.06 }])).toBeLessThan(1e-5);
+      expect(polygonIntersectionArea(body, [{ x: 4, y: 5 }, { x: 6, y: 5 }, { x: 6, y: 7 }, { x: 4, y: 7 }])).toBeLessThan(1e-5);
+      expect(polygonIntersectionArea(body, [{ x: 4.6, y: 1.6 }, { x: 5.4, y: 1.6 }, { x: 5.4, y: 2.4 }, { x: 4.6, y: 2.4 }])).toBeLessThan(1e-5);
+    }
+  });
+
+  it('stays inside a non-rectangular footprint even when the plan centre is outside it', () => {
+    // L-shape: the bounding-box centre (5, 4) lies in the missing upper-right quadrant.
+    const lShape = project({ shellPolygon: [{ x: 0, y: 0 }, { x: 4, y: 0 }, { x: 4, y: 4 }, { x: 10, y: 4 }, { x: 10, y: 8 }, { x: 0, y: 8 }] });
+    const fixture = place(createFixture('table4', 7, 2), { x: 7, y: 2 }, context({ project: lShape }));
+    expect(polygonInsideProjectFootprint(fixturePolygon(fixture), lShape, 'level_ground')).toBe(true);
+  });
+
+  it('prefers the host zone and falls back to the plan when the zone is full', () => {
+    const zone: Zone = { id: 'z', name: 'z', kind: 'sales', levelId: 'level_ground', x: 1, y: 1, width: 2, depth: 2, color: '#ccc', locked: false, required: false, notes: '' };
+    const first = findFreeFixturePlacement(createFixture('table2', 2, 2), { x: 2, y: 2 }, context({ hostZone: zone }));
+    expect(first.scope).toBe('zone');
+    const occupied = createFixture('counter', 2, 2);
+    const blocker = { ...occupied, x: 1, y: 1, width: 2, depth: 2 };
+    const second = findFreeFixturePlacement(createFixture('table2', 2, 2), { x: 2, y: 2 }, context({ hostZone: zone, fixtures: [blocker] }));
+    expect(second).toMatchObject({ found: true, scope: 'plan' });
+  });
+
+  it('only collides ceiling-mounted items with the ceiling layer', () => {
+    const table = createFixture('table4', 5, 4);
+    const aircon = createFixture('aircon', 5, 4);
+    const result = findFreeFixturePlacement(aircon, { x: 5, y: 4 }, context({ fixtures: [table] }));
+    expect(result).toMatchObject({ found: true, x: aircon.x, y: aircon.y });
+  });
+});

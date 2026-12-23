@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plan topology Worker benchmark</title>
+</head>
+<body>
+  <pre id="result">running</pre>
+  <script type="module">
+    import { buildPlanTopology2D } from '/src/lib/planTopology2D.ts';
+    import { PlanTopology2DAsyncExecutor } from '/src/lib/planTopology2DAsync.ts';
+    import { packedPlanTopologyByteLength2D, serializePlanTopologyInput2D } from '/src/lib/planTopology2DTransfer.ts';
+
+    const decagon = Array.from({ length: 10 }, (_, index) => ({
+      x: 1 + Math.cos(index * Math.PI / 5) * 0.8,
+      y: 1 + Math.sin(index * Math.PI / 5) * 0.8,
+    }));
+    const zones = Array.from({ length: 500 }, (_, index) => {
+      const column = index % 25;
+      const row = Math.floor(index / 25);
+      const points = decagon.map((point) => ({ x: point.x + column * 3, y: point.y + row * 3 }));
+      const minX = Math.min(...points.map((point) => point.x));
+      const minY = Math.min(...points.map((point) => point.y));
+      const maxX = Math.max(...points.map((point) => point.x));
+      const maxY = Math.max(...points.map((point) => point.y));
+      return {
+        id: `decagon-${index}`,
+        kind: 'storage',
+        levelId: 'L1',
+        x: minX,
+        y: minY,
+        width: maxX - minX,
+        depth: maxY - minY,
+        polygon: points.map((point) => ({ x: point.x - minX, y: point.y - minY })),
+      };
+    });
+    const options = { maxCandidatePairs: 20_000 };
+    const durations = (values) => ({
+      min: Math.min(...values),
+      median: [...values].sort((a, b) => a - b)[Math.floor(values.length / 2)],
+      max: Math.max(...values),
+      values,
+    });
+
+    // Warm the geometry module before measuring either execution lane.
+    buildPlanTopology2D(zones.slice(0, 5), options);
+    const syncRuns = [];
+    let synchronousTopology;
+    for (let index = 0; index < 5; index += 1) {
+      const startedAt = performance.now();
+      synchronousTopology = buildPlanTopology2D(zones, options);
+      syncRuns.push(performance.now() - startedAt);
+    }
+
+    const executor = new PlanTopology2DAsyncExecutor({ workerEdgeThreshold: 0 });
+    const workerRuns = [];
+    try {
+      for (let index = 0; index < 6; index += 1) {
+        const callStartedAt = performance.now();
+        const pending = executor.computeLatest(zones, options);
+        const callReturnMs = performance.now() - callStartedAt;
+        const result = await pending;
+        workerRuns.push({
+          executionMode: result.executionMode,
+          callReturnMs,
+          reportedMainThreadMs: result.mainThreadDurationMs,
+          totalLatencyMs: result.elapsedMs,
+          boundaryCount: result.topology.boundaries.length,
+          equivalent: JSON.stringify(result.topology) === JSON.stringify(synchronousTopology),
+        });
+      }
+    } finally {
+      executor.dispose();
+    }
+
+    const packed = serializePlanTopologyInput2D(zones, options).payload;
+    const summary = {
+      environment: {
+        userAgent: navigator.userAgent,
+        hardwareConcurrency: navigator.hardwareConcurrency,
+      },
+      input: {
+        zones: zones.length,
+        authoredEdges: 5_000,
+        packedNumericBytes: packedPlanTopologyByteLength2D(packed),
+      },
+      synchronousMs: durations(syncRuns),
+      worker: {
+        firstRun: workerRuns[0],
+        warmCallReturnMs: durations(workerRuns.slice(1).map((run) => run.callReturnMs)),
+        warmReportedMainThreadMs: durations(workerRuns.slice(1).map((run) => run.reportedMainThreadMs)),
+        warmTotalLatencyMs: durations(workerRuns.slice(1).map((run) => run.totalLatencyMs)),
+        allEquivalent: workerRuns.every((run) => run.equivalent),
+        modes: [...new Set(workerRuns.map((run) => run.executionMode))],
+      },
+    };
+    document.querySelector('#result').textContent = JSON.stringify(summary, null, 2);
+    document.documentElement.dataset.benchmark = 'complete';
+  </script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+import { Armchair, Banknote, LayoutGrid, ScanLine } from 'lucide-react';
+import type { Fixture, StoreProject, Zone } from '../types';
+import { computeMetrics } from '../lib/metrics';
+import { formatArea, formatYen } from '../lib/geometry';
+import type { AnalysisScopeInfo, DesignAnalysis } from '../lib/analysis';
+
+interface MetricsPanelProps {
+  project: StoreProject;
+  zones: Zone[];
+  fixtures: Fixture[];
+  analysis: DesignAnalysis;
+  scope: AnalysisScopeInfo;
+  onScopeChange: (scope: AnalysisScopeInfo['kind']) => void;
+}
+
+export function MetricsPanel({ project, zones, fixtures, analysis, scope, onScopeChange }: MetricsPanelProps) {
+  const m = computeMetrics(project, zones, fixtures, scope.levelCount, scope.kind, scope.levelId);
+  const isFood = project.storeType === 'restaurant' || project.storeType === 'cafe';
+  const registeredCost = Math.round(analysis.totalCostYen);
+  const budgetUsedRatio = scope.kind === 'building' && project.budgetYen > 0 ? registeredCost / project.budgetYen : null;
+  const fixtureCostLines = analysis.costLines.filter((line) => line.category === 'fixture');
+
+  const stats: { icon: React.ReactNode; label: string; value: string; sub?: string }[] = [
+    {
+      icon: <LayoutGrid size={16} />,
+      label: '総面積',
+      value: formatArea(m.area.total),
+      sub: `売場 ${formatArea(m.salesFloorArea)}`,
+    },
+    isFood
+      ? { icon: <Armchair size={16} />, label: '想定席数', value: `${m.seats}席`, sub: `席什器 ${formatArea(m.seatArea)}` }
+      : {
+        icon: <ScanLine size={16} />,
+        label: 'レジ台数',
+        value: `${m.registers}台`,
+        sub: scope.kind === 'active-level' ? '需要負荷は全館で評価' : m.registerLoad !== null ? `${m.registerLoad}人/台・日` : '—',
+      },
+    {
+      icon: <Banknote size={16} />,
+      label: '登録範囲概算',
+      value: formatYen(registeredCost),
+      sub: scope.kind === 'active-level' ? '予算比較は全館で評価' : budgetUsedRatio !== null ? `予算の${Math.round(budgetUsedRatio * 100)}%` : '予算未設定',
+    },
+    {
+      icon: <ScanLine size={16} />,
+      label: '通路余地',
+      value: `${Math.round(m.area.circulationRatio * 100)}%`,
+      sub: `目標通路 ${project.aisleWidth.toFixed(1)}m`,
+    },
+  ];
+
+  const bar = [
+    { label: '顧客', ratio: m.area.customerRatio, color: '#e9c46a' },
+    { label: 'バックヤード', ratio: m.area.backyardRatio, color: '#8a9a94' },
+    { label: '通路', ratio: m.area.circulationRatio, color: '#4fb6a2' },
+  ];
+
+  return (
+    <div className="metrics">
+      <section className="panel-block" aria-label="指標の集計範囲">
+        <div className="block-header"><h2>集計範囲</h2><span className="rule-tag">{scope.label}</span></div>
+        <div className="shape-actions" role="group" aria-label="指標の集計範囲を選択">
+          <button type="button" className={scope.kind === 'active-level' ? 'secondary active' : 'secondary'} aria-pressed={scope.kind === 'active-level'} onClick={() => onScopeChange('active-level')}>現在階</button>
+          <button type="button" className={scope.kind === 'building' ? 'secondary active' : 'secondary'} aria-pressed={scope.kind === 'building'} onClick={() => onScopeChange('building')}>全館</button>
+        </div>
+      </section>
+      <section className="panel-block">
+        <h2>主要指標</h2>
+        <div className="stat-grid">
+          {stats.map((stat) => (
+            <div className="stat-tile" key={stat.label}>
+              <span className="stat-icon">{stat.icon}</span>
+              <div className="stat-text">
+                <small>{stat.label}</small>
+                <strong>{stat.value}</strong>
+                {stat.sub && <span className="stat-sub">{stat.sub}</span>}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="panel-block">
+        <h2>面積内訳</h2>
+        <div className="area-bar" role="img" aria-label="面積内訳">
+          {bar.map((seg) => (
+            <span key={seg.label} className="area-seg" style={{ width: `${Math.max(0, seg.ratio * 100)}%`, background: seg.color }} title={`${seg.label} ${Math.round(seg.ratio * 100)}%`} />
+          ))}
+        </div>
+        <div className="area-legend">
+          {bar.map((seg) => (
+            <span key={seg.label} className="legend-item">
+              <span className="swatch" style={{ background: seg.color }} />
+              {seg.label} {Math.round(seg.ratio * 100)}%（{formatArea(m.area.total * seg.ratio)}）
+            </span>
+          ))}
+        </div>
+      </section>
+
+      <section className="panel-block grow">
+        <h2>工種別概算コスト</h2>
+        <div className="meta-row">
+          <span>登録範囲合計</span><strong>{formatYen(Math.round(analysis.totalCostYen))}</strong>
+          <span>{scope.kind === 'active-level' ? '全館避難は全館で評価' : analysis.routeStatus === 'unevaluated' ? '動線 未評価' : `動線到達 ${Math.round(analysis.routeCoverage * 100)}%${analysis.routeStatus === 'partial' ? '（要確認）' : ''}`}</span>
+          {scope.kind === 'building' && analysis.verticalRouteStatus !== 'not-applicable' && <span>階間避難 {analysis.verticalRouteStatus === 'complete' ? '接続済み' : analysis.verticalRouteStatus === 'unevaluated' ? '未評価' : '未接続あり'} / バリアフリー {analysis.accessibleVerticalRouteStatus === 'complete' ? '接続済み' : analysis.accessibleVerticalRouteStatus === 'unevaluated' ? '未評価' : '未接続あり'}</span>}
+        </div>
+        {fixtureCostLines.length === 0 ? (
+          <p className="hint">新設什器の概算対象がありません。「什器自動配置」または右上の什器パレットから追加してください。</p>
+        ) : (
+          <table className="cost-table">
+            <thead>
+              <tr>
+                <th>什器</th>
+                <th>数</th>
+                <th>単価</th>
+                <th>小計</th>
+              </tr>
+            </thead>
+            <tbody>
+              {fixtureCostLines.map((line, index) => (
+                <tr key={`${line.label}-${index}`}>
+                  <td>{line.label}</td>
+                  <td className="num">{line.quantity.toFixed(line.quantity % 1 === 0 ? 0 : 1)}</td>
+                  <td className="num">{formatYen(line.unitPriceYen)}</td>
+                  <td className="num">{formatYen(Math.round(line.subtotalYen))}</td>
+                </tr>
+              ))}
+            </tbody>
+            <tfoot>
+              <tr>
+                <td>合計</td>
+                <td className="num">{fixtureCostLines.reduce((sum, line) => sum + line.quantity, 0)}</td>
+                <td />
+                <td className="num">{formatYen(Math.round(fixtureCostLines.reduce((sum, line) => sum + line.subtotalYen, 0)))}</td>
+              </tr>
+            </tfoot>
+          </table>
+        )}
+        {analysis.costLines.some((line) => line.category !== 'fixture') && (
+          <table className="cost-table">
+            <thead><tr><th>建築・仕上</th><th>数量</th><th>単価</th><th>小計</th></tr></thead>
+            <tbody>{analysis.costLines.filter((line) => line.category !== 'fixture').map((line, index) => <tr key={`${line.category}-${index}`}><td>{line.label}</td><td className="num">{line.quantity.toFixed(1)}{line.unit}</td><td className="num">{formatYen(line.unitPriceYen)}</td><td className="num">{formatYen(Math.round(line.subtotalYen))}</td></tr>)}</tbody>
+          </table>
+        )}
+        <div className="analysis-summary">
+          <strong>設備要求</strong>
+          <p>{Object.keys(analysis.utilityCounts).length > 0 ? Object.entries(analysis.utilityCounts).map(([kind, count]) => `${kind} ${count}`).join(' / ') : '登録なし'}</p>
+          {analysis.unreachableZoneIds.length > 0 && <p className="hint">到達未確認ゾーン {analysis.unreachableZoneIds.length}件。検証タブで確認してください。</p>}
+          {analysis.unevaluatedZoneIds.length > 0 && <p className="hint">入口未指定のため未評価 {analysis.unevaluatedZoneIds.length}件。階ごとに明示的な出入口を配置してください。</p>}
+        </div>
+        <p className="hint">新設什器・新設壁仕上・天井仕上の概算です。既存物と撤去物は合計から除外し、撤去費、施工条件、設備配管、諸経費は別途見積で確定してください。</p>
+      </section>
+    </div>
+  );
+}

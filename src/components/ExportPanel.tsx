@@ -1,0 +1,264 @@
+import { useEffect, useRef, useState } from 'react';
+import {
+  Archive,
+  Box,
+  FileCode2,
+  FileDown,
+  FileImage,
+  FileSpreadsheet,
+  FileText,
+  FileType2,
+  FolderInput,
+} from 'lucide-react';
+import type { FloorplanDocument, ValidationResult } from '../types';
+import {
+  downloadBlob,
+  drawingPdfBlob,
+  dxfBlob,
+  fileStem,
+  fixturesCsvBlob,
+  jsonBlob,
+  pdfBlob,
+  pngBlob,
+  svgBlob,
+  zipBlob,
+  zonesCsvBlob,
+} from '../lib/exporters';
+import { prewarmPlanExportWorker } from '../lib/planSvgAsync';
+
+interface ExportPanelProps {
+  readOnly?: boolean;
+  document: FloorplanDocument;
+  activeLevelId: string;
+  validation: ValidationResult;
+  requestGlb: () => Promise<Blob>;
+  requestThreePng: () => Promise<Blob>;
+  onImport: (raw: string) => boolean | Promise<boolean>;
+}
+
+export const EXPORT_PERFORMANCE_EVENT = 'floorplan:export-performance';
+
+export interface ExportPerformanceTelemetry {
+  label: string;
+  phase: 'busy-painted' | 'complete' | 'failed';
+  elapsedMs: number;
+}
+
+function exportNow(): number {
+  return typeof performance !== 'undefined' ? performance.now() : Date.now();
+}
+
+function publishExportPerformance(detail: ExportPerformanceTelemetry): void {
+  if (typeof window === 'undefined' || typeof CustomEvent !== 'function') return;
+  window.dispatchEvent(new CustomEvent<ExportPerformanceTelemetry>(EXPORT_PERFORMANCE_EVENT, { detail }));
+}
+
+export function yieldToExportPaint(): Promise<void> {
+  if (typeof requestAnimationFrame !== 'function') return Promise.resolve();
+  // rAF callbacks run before paint. Resolving from the first callback would let
+  // the awaiting microtask start synchronous SVG construction in that same
+  // pre-paint update. A second rAF crosses one complete paint opportunity.
+  return new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+}
+
+export function ExportPanel({ readOnly = false, document: doc, activeLevelId, validation, requestGlb, requestThreePng, onImport }: ExportPanelProps) {
+  const fileRef = useRef<HTMLInputElement>(null);
+  const [busy, setBusy] = useState<string | null>(null);
+  const [message, setMessage] = useState<{ text: string; tone: 'success' | 'warning' | 'error' | 'neutral' } | null>(null);
+  const { project } = doc;
+  const activeLevel = doc.levels.find((level) => level.id === activeLevelId) ?? doc.levels[0];
+  const projectStem = () => fileStem(project);
+  const levelName = activeLevel?.name ?? '既定階';
+  const safeLevelName = levelName.trim().replace(/[\\/:*?"<>|\s]+/g, '_') || 'level';
+  const drawingStem = () => `${projectStem()}_${safeLevelName}`;
+  const levelOptions = { levelId: activeLevel?.id ?? activeLevelId, drawingScaleMode: 'jis' as const };
+
+  useEffect(() => {
+    // Warm the off-thread drawing Worker while the user reads the export list.
+    if (typeof requestIdleCallback === 'function') {
+      const handle = requestIdleCallback(prewarmPlanExportWorker, { timeout: 1_000 });
+      return () => cancelIdleCallback(handle);
+    }
+    const handle = setTimeout(prewarmPlanExportWorker, 200);
+    return () => clearTimeout(handle);
+  }, []);
+
+  const run = (label: string, task: () => Promise<string | void> | string | void) => async () => {
+    if (busy) return;
+    const startedAt = exportNow();
+    setBusy(label);
+    setMessage(null);
+    try {
+      // Give React one completed paint opportunity to expose aria-busy / "書き出し中".
+      // Dense SVG/A3 construction then runs in the export worker; the same boundary
+      // also protects users while lightweight or third-party encoders initialise.
+      await yieldToExportPaint();
+      publishExportPerformance({ label, phase: 'busy-painted', elapsedMs: exportNow() - startedAt });
+      const outcome = await task();
+      const text = outcome ?? `${label}を書き出しました`;
+      setMessage({ text, tone: text.includes('警告') ? 'warning' : 'success' });
+      publishExportPerformance({ label, phase: 'complete', elapsedMs: exportNow() - startedAt });
+    } catch (error) {
+      setMessage({ text: `${label}の書き出しに失敗: ${error instanceof Error ? error.message : String(error)}`, tone: 'error' });
+      publishExportPerformance({ label, phase: 'failed', elapsedMs: exportNow() - startedAt });
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  const items: { label: string; icon: React.ReactNode; handler: () => void; note: string }[] = [
+    {
+      label: 'JSON',
+      icon: <FileCode2 size={15} />,
+      note: 'プロジェクト保存・再読込用',
+      handler: run('JSON', () => downloadBlob(jsonBlob(doc), `${projectStem()}.json`)),
+    },
+    {
+      label: 'SVG図面',
+      icon: <FileType2 size={15} />,
+      note: 'A3・標準尺度・mm寸法',
+      handler: run('SVG図面', async () => downloadBlob(await svgBlob(doc, levelOptions), `${drawingStem()}.svg`)),
+    },
+    {
+      label: 'PNG画像',
+      icon: <FileImage size={15} />,
+      note: 'A3比率・縮尺バー付き',
+      handler: run('PNG', async () => downloadBlob(await pngBlob(doc, 1.4, levelOptions), `${drawingStem()}.png`)),
+    },
+    {
+      label: '3DビューPNG',
+      icon: <FileImage size={15} />,
+      note: '現在の3D視点画像',
+      handler: run('3DビューPNG', async () => downloadBlob(await requestThreePng(), `${projectStem()}_3d.png`)),
+    },
+    {
+      label: 'DXF',
+      icon: <FileDown size={15} />,
+      note: '階別CAD (R12・モデル空間1:1)',
+      handler: run('DXF', () => downloadBlob(dxfBlob(doc, levelOptions), `${drawingStem()}.dxf`)),
+    },
+    {
+      label: 'A3設計図PDF',
+      icon: <FileText size={15} />,
+      note: 'JIS整合・100%印刷用',
+      handler: run('A3設計図PDF', async () => downloadBlob(await drawingPdfBlob(doc, levelOptions), `${drawingStem()}_A3.pdf`)),
+    },
+    {
+      label: 'PDFレポート',
+      icon: <FileText size={15} />,
+      note: 'A4計画レポート',
+      handler: run('PDFレポート', async () => {
+        let threePng: Blob | null = null;
+        try {
+          threePng = await requestThreePng();
+        } catch {
+          threePng = null;
+        }
+        downloadBlob(await pdfBlob(doc, validation, threePng, levelOptions), `${drawingStem()}.pdf`);
+        return threePng ? undefined : 'PDFを書き出しました（警告: 3Dビュー画像は生成できず未収録です）';
+      }),
+    },
+    {
+      label: '面積表CSV',
+      icon: <FileSpreadsheet size={15} />,
+      note: '階ID・階名付きゾーン一覧',
+      handler: run('面積表CSV', () => downloadBlob(zonesCsvBlob(doc, levelOptions), `${drawingStem()}_zones.csv`)),
+    },
+    {
+      label: '什器表CSV',
+      icon: <FileSpreadsheet size={15} />,
+      note: '階ID・階名付き什器一覧',
+      handler: run('什器表CSV', () => downloadBlob(fixturesCsvBlob(doc, levelOptions), `${drawingStem()}_fixtures.csv`)),
+    },
+    {
+      label: 'GLB 3Dモデル',
+      icon: <Box size={15} />,
+      note: 'glTF Binary (単位m)',
+      handler: run('GLB 3Dモデル', async () => downloadBlob(await requestGlb(), `${projectStem()}.glb`)),
+    },
+    {
+      label: 'ZIP一括',
+      icon: <Archive size={15} />,
+      note: '図面+資料+3D一式',
+      handler: run('ZIP一括', async () => {
+        let glb: Blob | null = null;
+        let threePng: Blob | null = null;
+        const missing: string[] = [];
+        try {
+          glb = await requestGlb();
+        } catch {
+          glb = null;
+          missing.push('GLB');
+        }
+        try {
+          threePng = await requestThreePng();
+        } catch {
+          threePng = null;
+          missing.push('3DビューPNG');
+        }
+        downloadBlob(await zipBlob(doc, validation, glb, threePng), `${projectStem()}.zip`);
+        return missing.length > 0
+          ? `ZIPを書き出しました（警告: ${missing.join('・')}は生成できず未収録です。READMEに収録状態を記載しています）`
+          : undefined;
+      }),
+    },
+  ];
+
+  return (
+    <div className="export-panel">
+      {message && (
+        <p
+          className={`export-message ${message.tone}`}
+          role={message.tone === 'error' ? 'alert' : 'status'}
+          aria-atomic="true"
+        >
+          {message.text}
+        </p>
+      )}
+      <section className="panel-block">
+        <h2>読み込み</h2>
+        <button type="button" className="secondary wide" disabled={readOnly} title={readOnly ? '編集モードでJSONを読み込めます' : undefined} onClick={() => fileRef.current?.click()}>
+          <FolderInput size={15} /> JSONを読み込む
+        </button>
+        <input
+          ref={fileRef}
+          type="file"
+          accept=".json,application/json"
+          disabled={readOnly}
+          hidden
+          onChange={async (event) => {
+            const file = event.target.files?.[0];
+            event.target.value = '';
+            if (!file) return;
+            try {
+              const imported = await onImport(await file.text());
+              setMessage(imported
+                ? { text: `「${file.name}」を読み込みました`, tone: 'success' }
+                : { text: '読み込みをキャンセルしました', tone: 'neutral' });
+            } catch (error) {
+              setMessage({ text: `読み込みに失敗: ${error instanceof Error ? error.message : String(error)}`, tone: 'error' });
+            }
+          }}
+        />
+        <p className="hint">floorplan v2 / 旧StoreDraft Studio形式のJSONに対応しています。</p>
+      </section>
+      <section className="panel-block grow">
+        <h2>書き出し</h2>
+        <p className="hint">単体図面の対象階: <strong>{levelName}</strong>（SVG / PNG / DXF / PDF / CSV）</p>
+        <p className="hint">A3設計図はJIS A 0150等に整合する初期検討プロファイルです。認証済みの施工図ではありません。</p>
+        <div className="export-grid" aria-busy={busy !== null}>
+          {items.map((item) => (
+            <button key={item.label} type="button" className="export-item" disabled={busy !== null} aria-busy={busy === item.label} onClick={item.handler}>
+              <span className="export-icon">{item.icon}</span>
+              <span className="export-text">
+                {busy === item.label ? '書き出し中…' : item.label}
+                <small>{item.note}</small>
+              </span>
+            </button>
+          ))}
+        </div>
+        <p className="hint">全出力は初期検討用です。施工・申請用の最終成果物ではありません。</p>
+      </section>
+    </div>
+  );
+}

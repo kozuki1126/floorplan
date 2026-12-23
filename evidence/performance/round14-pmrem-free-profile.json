@@ -1,0 +1,811 @@
+{
+  "schemaVersion": 1,
+  "kind": "floorplan-quality-transition-gate-measurement",
+  "generatedAt": "2026-08-09T16:34:47.746Z",
+  "runId": "3da920ac-57d8-47c4-8642-125aa6164a70",
+  "gateEligible": false,
+  "contract": {
+    "id": "floorplan-quality-transition-gate",
+    "version": 1,
+    "cohortCount": 1,
+    "requiredCohortCount": 3,
+    "scenarioOrder": [
+      "presentation-cold",
+      "work-warm",
+      "presentation-warm"
+    ],
+    "thresholdsMs": {
+      "feedback": 100,
+      "core": 1000,
+      "enhanced": 2000,
+      "maximumLongTask": 100
+    },
+    "aggregation": "maximum-of-all-required-samples",
+    "attemptPolicy": "exactly-once-no-retry-no-discard",
+    "coldDefinition": "new-browser-process + empty-unique-profile + disabled-HTTP-cache + cleared-origin-storage/service-workers + disabled-browser-GPU-shader-disk-cache",
+    "warmDefinition": "exactly-one reverse/forward transition in the same cohort immediately after its cold transition; no page reload and no second warm-up cycle"
+  },
+  "build": {
+    "sha256": "303a6991818837b8f38fbb1ddfae4959bb86c2232c49e07266ee850129c186a3",
+    "bytes": 3571871,
+    "file": "dist/index.html"
+  },
+  "server": {
+    "ownedProcess": true,
+    "processId": 23108,
+    "origin": "http://127.0.0.1:58525",
+    "documentSha256": "303a6991818837b8f38fbb1ddfae4959bb86c2232c49e07266ee850129c186a3",
+    "matchesBuild": true,
+    "recentLogs": [
+      "stdout:   \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://127.0.0.1:\u001b[1m58525\u001b[22m/\u001b[39m\n"
+    ]
+  },
+  "host": {
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpuModel": "Intel(R) Core(TM) i7-10510U CPU @ 1.80GHz",
+    "logicalCpuCount": 8,
+    "totalMemoryBytes": 16918519808,
+    "node": "v22.14.0"
+  },
+  "referenceObservations": {
+    "strictFreshProfile": {
+      "presentation-cold": {
+        "coreMs": 1153.5,
+        "enhancedMs": 4824.6
+      },
+      "work-warm": {
+        "coreMs": 815.4,
+        "enhancedMs": 2081.3
+      },
+      "presentation-warm": {
+        "coreMs": 433.8,
+        "enhancedMs": 1796.6
+      }
+    },
+    "controlledInternal": {
+      "presentation-cold": {
+        "coreMs": 553.6,
+        "enhancedMs": 2306.6,
+        "coreBuildMs": 425.4,
+        "enhancementUploadMs": 3.2,
+        "enhancementCompileMs": 437.1,
+        "enhancedRenderMs": 727.4
+      },
+      "work-cold-worst": {
+        "enhancedMs": 1669.1
+      },
+      "work-warm-worst": {
+        "enhancedMs": 1287
+      }
+    },
+    "diagnosis": [
+      "The historical runs did not share a recorded browser-process/profile/cache contract, so their elapsed values are not interchangeable gate evidence.",
+      "The strict run was 599.9 ms slower at core and 2,518.0 ms slower at enhanced than the controlled run.",
+      "Only 420.3 ms of the enhanced gap is directly associated with the recorded shader-compile difference (857.4 ms versus 437.1 ms); the remaining gap cannot be assigned without paired subphase traces.",
+      "This contract therefore rejects unpaired historical values and measures all three scenarios once in each of three fresh, isolated cohorts."
+    ]
+  },
+  "cohorts": [
+    {
+      "cohort": 1,
+      "buildSha256": "303a6991818837b8f38fbb1ddfae4959bb86c2232c49e07266ee850129c186a3",
+      "isolation": {
+        "freshProfile": true,
+        "newBrowserProcess": true,
+        "cacheDisabled": true,
+        "storageCleared": true,
+        "serviceWorkersCleared": true,
+        "gpuShaderDiskCacheDisabled": true,
+        "browserProcessId": 28076,
+        "profileId": "84a4d930-a497-4894-ae40-b17a0211a241",
+        "profileDeletedAfterRun": true
+      },
+      "browser": {
+        "executable": "chrome.exe",
+        "product": "Chrome/151.0.7922.76",
+        "revision": "@031bfd60f544af71d8dd7246970d1af3e1acf3ad",
+        "protocolVersion": "1.3",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.0.0 Safari/537.36",
+        "jsVersion": "15.1.206.10",
+        "gpu": {
+          "devices": [
+            {
+              "vendorId": 32902,
+              "deviceId": 39745,
+              "subSysId": 157093928,
+              "revision": 2,
+              "vendorString": "",
+              "deviceString": "Intel(R) UHD Graphics",
+              "driverVendor": "Intel",
+              "driverVersion": "27.20.100.9664"
+            },
+            {
+              "vendorId": 4318,
+              "deviceId": 7441,
+              "subSysId": 157093928,
+              "revision": 161,
+              "vendorString": "",
+              "deviceString": "NVIDIA GeForce MX230",
+              "driverVendor": "",
+              "driverVersion": "31.0.15.3209"
+            },
+            {
+              "vendorId": 5140,
+              "deviceId": 140,
+              "subSysId": 0,
+              "revision": 0,
+              "vendorString": "",
+              "deviceString": "Microsoft Basic Render Driver",
+              "driverVendor": "",
+              "driverVersion": "10.0.26100.8875"
+            }
+          ],
+          "driverBugWorkarounds": [
+            "check_ycbcr_studio_g22_left_p709_for_nv12_support",
+            "disable_accelerated_vp9_encode",
+            "disable_d3d12_av1_multi_ref_encoding",
+            "disable_d3d12_h264_encoder_non_reference_frames",
+            "disable_d3d12_h264_encoding",
+            "disable_d3d12_hevc_encoding",
+            "disable_d3d12_video_encoder",
+            "disable_decode_swap_chain",
+            "disable_direct_composition_sw_video_overlays",
+            "disable_dynamic_video_encode_framerate_update",
+            "disable_hevc_hmft_cbr_encoding",
+            "disable_video_overlay_if_moving",
+            "disable_vp9_hmft_temporal_encoding",
+            "disable_vp_auto_hdr",
+            "disable_vp_super_resolution",
+            "enable_bgra8_overlays_with_yuv_overlay_support",
+            "enable_webgl_timer_query_extensions",
+            "exit_on_context_lost",
+            "limit_d3d12_av1_profile_to_main",
+            "max_msaa_sample_count_4",
+            "msaa_is_slow",
+            "msaa_is_slow_2",
+            "no_downscaled_overlay_promotion",
+            "disabled_extension_GL_KHR_blend_equation_advanced",
+            "disabled_extension_GL_KHR_blend_equation_advanced_coherent"
+          ],
+          "featureStatus": {
+            "2d_canvas": "enabled",
+            "direct_rendering_display_compositor": "disabled_off_ok",
+            "gpu_compositing": "enabled",
+            "multiple_raster_threads": "enabled_on",
+            "opengl": "enabled_on",
+            "rasterization": "enabled",
+            "raw_draw": "disabled_off_ok",
+            "skia_graphite": "disabled_off",
+            "trees_in_viz": "disabled_off",
+            "video_decode": "enabled",
+            "video_encode": "enabled",
+            "webgl": "enabled",
+            "webgpu": "enabled",
+            "webnn": "disabled_off"
+          }
+        },
+        "coldFlags": [
+          "--remote-debugging-port=0",
+          "--no-first-run",
+          "--no-default-browser-check",
+          "--disable-background-networking",
+          "--disable-background-timer-throttling",
+          "--disable-backgrounding-occluded-windows",
+          "--disable-renderer-backgrounding",
+          "--disable-component-update",
+          "--disable-default-apps",
+          "--disable-extensions",
+          "--disable-features=BackForwardCache,Translate",
+          "--disable-gpu-shader-disk-cache",
+          "--enable-precise-memory-info",
+          "--window-size=1280,720",
+          "--headless=new",
+          "about:blank"
+        ],
+        "recentStderr": [
+          "\r\nDevTools listening on ws://127.0.0.1:58532/devtools/browser/b0acd573-9e34-42e6-8ce3-10e0e7b7495d\r\n",
+          "[28076:24176:0810/013451.520:ERROR:google_apis\\gcm\\engine\\registration_request.cc:291] Registration response error message: DEPRECATED_ENDPOINT\r\n",
+          "Created TensorFlow Lite XNNPACK delegate for CPU.\r\n"
+        ]
+      },
+      "bootstrap": {
+        "href": "http://127.0.0.1:58525/?quality-gate-run=84a4d930-a497-4894-ae40-b17a0211a241",
+        "projectName": "AAA 複層レストラン基準プラン",
+        "timeOrigin": 1786293291294.8,
+        "navigationToBaselineMs": 2335.8,
+        "viewport": {
+          "width": 1280,
+          "height": 720,
+          "devicePixelRatio": 1
+        },
+        "navigator": {
+          "hardwareConcurrency": 8,
+          "deviceMemory": 16,
+          "platform": "Win32",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.0.0 Safari/537.36"
+        },
+        "webgl": {
+          "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "shadingLanguageVersion": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+          "vendor": "Google Inc. (Intel)",
+          "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009B41) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "initialStorage": {
+          "localStorageKeys": [
+            "floorplan.autosave.v4"
+          ],
+          "sessionStorageKeys": [
+            "floorplan.interaction-mode",
+            "floorplan:three-level-display-mode"
+          ],
+          "interactionMode": "editing"
+        },
+        "canvas": {
+          "engine": "three.js r185",
+          "webglRendererClass": "hardware",
+          "webglRendererReason": "unmasked-renderer:hardware-token:intel",
+          "webglRendererName": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009B41) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "cameraFramed": "true",
+          "cameraFrameSafe": "true",
+          "cameraFrameHorizontalMarginNdc": "0.3333",
+          "cameraFrameVerticalMarginNdc": "0.1240",
+          "cameraFrameReason": "scene-bounds",
+          "cameraUserAdjusted": "false",
+          "environmentAllocated": "false",
+          "areaLightCount": "0",
+          "qualityPipelineVariant": "fast-scene-v1",
+          "sceneBuildInterleavedRenderCount": "3",
+          "sceneBuildInterleavedRenderPhase": "probing",
+          "qualityBuildStage": "rendered",
+          "sceneBuildCompletedJobCount": "50",
+          "shadowMapSize": "0",
+          "pixelRatio": "1",
+          "renderingIntent": "editing",
+          "renderLod": "fast",
+          "requestedQualityKey": "editing:fast:work",
+          "importedModelRequestCount": "0",
+          "importedModelAcceptedCount": "0",
+          "importedModelBudgetSkippedCount": "0",
+          "importedModelByteBudget": "0",
+          "importedModelTriangleCount": "0",
+          "drawCalls": "222",
+          "renderedTriangles": "49786",
+          "renderedLines": "438",
+          "shaderProgramCount": "25",
+          "sceneBuildMaximumJobMs": "92.9",
+          "sceneBuildMaximumJobId": "level:level_ground:facade:elevation:facade-elevation-1n1ynl212qhk0h",
+          "candidateLightingBuildMs": "0.2",
+          "candidateEnvironmentBuildMs": "0.0",
+          "candidateAtmosphereBuildMs": "0.0",
+          "candidateCompilationSceneBuildMs": "0.3",
+          "candidateResourceBuildMs": "0.6",
+          "visibleRenderables": "182",
+          "visibleRenderableProfile": "{\"facade\":34,\"fixtures\":1,\"vertical\":31,\"shell\":96,\"openings\":11,\"spaces\":8,\"obstacles\":0,\"visualization\":0,\"other\":1}",
+          "visibleTriangleProfile": "{\"facade\":37284,\"fixtures\":48,\"vertical\":3452,\"shell\":5868,\"openings\":5316,\"spaces\":16,\"obstacles\":0,\"visualization\":0,\"other\":12}",
+          "sceneBuildCpuMs": "275.2",
+          "sceneBuildJobCount": "50",
+          "sceneBuildWallMs": "333.8",
+          "sceneBuildBudgetStatus": "pass",
+          "sceneBuildJobProfile": "[{\"id\":\"level:level_ground:facade:elevation:facade-elevation-1n1ynl212qhk0h\",\"durationMs\":92.9},{\"id\":\"level:level_ground:exterior-shell\",\"durationMs\":38.1},{\"id\":\"stack:vertical-circulation-geometry\",\"durationMs\":31.6},{\"id\":\"level:level_ground:facade:batch:facade-elevation-1n1ynl212qhk0h\",\"durationMs\":27.7},{\"id\":\"stack:plan-vertical-circulation\",\"durationMs\":13.7},{\"id\":\"level:level_ground:authored-walls\",\"durationMs\":11.4},{\"id\":\"level:level_ground:floor-shell-geometry\",\"durationMs\":6.8},{\"id\":\"level:level_ground:derive-plan\",\"durationMs\":6.4},{\"id\":\"level:level_upper:derive-plan\",\"durationMs\":5.4},{\"id\":\"level:level_upper:authored-walls\",\"durationMs\":4.8},{\"id\":\"level:level_upper:exterior-shell\",\"durationMs\":4.5},{\"id\":\"level:level_ground:facade:elevation:facade-elevation-13zwnjg1krlub1\",\"durationMs\":3.5}]",
+          "fastBuildMs": "333.8",
+          "enhancementUploadTextureCount": "0",
+          "enhancementUploadTextureTotal": "0",
+          "enhancementCompileRepresentativeCount": "27",
+          "enhancementUploadCpuMs": "0.0",
+          "enhancementUploadMaximumMs": "0.0",
+          "enhancementUploadFrameCount": "1",
+          "enhancementUploadMaximumPerFrame": "0",
+          "enhancementUploadMs": "0.3",
+          "enhancementCompileDispatchCpuMs": "55.2",
+          "enhancementCompileMaximumDispatchMs": "46.4",
+          "enhancementCompileBatchCount": "2",
+          "enhancementCompileBatchWallProfile": "[{\"representativeCount\":3,\"wallMs\":456.1,\"keys\":[\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshStandardMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\"}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:2:0:0:0:0:|render:1:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0:::builtin|MeshStandardMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\"}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:2:0:0:0:0:|render:1:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0:::builtin|MeshStandardMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\"}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:2:0:0:0:0:|render:1:1:0:0::0|depth:::|clip:0:0:0\"],\"names\":[\"Shell_Floor\",\"Zone_2階客席\",\"Zone_厨房\"]},{\"representativeCount\":24,\"wallMs\":445.8,\"keys\":[\"GridHelper:single:unbatched:rigid:color:3:0,position:3:0:::builtin|LineBasicMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:0::1:0:0:|render:1:0:0:0::0|depth:::|clip:0:0:0\",\"Line:single:unbatched:rigid:position:3:0:::builtin|LineBasicMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:0::0:0:0:|render:1:0:0:0::0|depth:::|clip:0:0:0\",\"Line:single:unbatched:rigid:position:3:0:::builtin|LineBasicMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:0::0:0:0:|render:1:1:0:0::0|depth:::|clip:0:0:0\",\"LineSegments:single:unbatched:rigid:position:3:0:::builtin|LineBasicMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:0::0:0:0:|render:1:0:0:0::0|depth:::|clip:0:0:0\",\"LineSegments:single:unbatched:rigid:position:3:0:::builtin|LineBasicMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:0::0:0:0:|render:1:1:0:0::0|depth:::|clip:0:0:0\",\"Mesh:instanced:0:0:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshBasicMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:0::0:0:0:0|render:1:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:instanced:0:0:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshBasicMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:1::0:0:0:0|render:1:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:instanced:0:0:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshPhysicalMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\",\\\"PHYSICAL\\\":\\\"\\\"}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:010000|alpha:0:0:0:0:1|surface:0:0:0:0:0:|render:1:1:0:0::0|depth:::|clip:0:0:0\",\"Mesh:instanced:0:0:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshPhysicalMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\",\\\"PHYSICAL\\\":\\\"\\\"}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:010000|alpha:0:0:1:0:1|surface:0:0:0:0:0:|render:1:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:instanced:0:0:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshPhysicalMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\",\\\"PHYSICAL\\\":\\\"\\\"}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:010000|alpha:0:0:1:0:1|surface:2:0:0:0:0:|render:1:1:0:0::0|depth:::|clip:0:0:0\",\"Mesh:instanced:0:0:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshStandardMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\"}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:0:0:1|surface:0:0:0:0:0:|render:1:1:0:0::0|depth:::|clip:0:0:0\",\"Mesh:instanced:0:0:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshStandardMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\"}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:0:0:0:0:0:|render:1:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:instanced:0:0:unbatched:rigid:normal:3:0,position:3:0:::builtin|MeshBasicMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:2::0:0:0:0|render:1:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:instanced:1:0:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshBasicMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:0:0:1|surface:0::0:0:0:0|render:1:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshBasicMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:0:0:1|surface:0::0:0:0:0|render:1:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshBasicMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:0::0:0:0:0|render:1:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshPhysicalMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\",\\\"PHYSICAL\\\":\\\"\\\"}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:0:0:0:0:0:|render:1:1:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshPhysicalMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\",\\\"PHYSICAL\\\":\\\"\\\"}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:010000|alpha:0:0:0:0:1|surface:0:0:0:0:0:|render:1:1:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshPhysicalMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\",\\\"PHYSICAL\\\":\\\"\\\"}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:010000|alpha:0:0:1:0:1|surface:0:0:0:0:0:|render:1:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshPhysicalMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\",\\\"PHYSICAL\\\":\\\"\\\"}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:010000|alpha:0:0:1:0:1|surface:2:0:0:0:0:|render:1:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshPhysicalMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\",\\\"PHYSICAL\\\":\\\"\\\"}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:010000|alpha:0:0:1:0:1|surface:2:0:0:0:0:|render:1:1:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshStandardMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\"}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:0:0:1|surface:0:0:0:0:0:|render:1:1:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshStandardMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\"}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:0:0:1|surface:2:0:0:0:0:|render:1:1:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshStandardMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\"}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:0:0:0:0:0:|render:1:0:0:0::0|depth:::|clip:0:0:0\"],\"names\":[\"GridHelper\",\"Line\",\"Line\",\"LineSegments\",\"LineSegments\",\"Cutaway_SectionTraceBatch_1\",\"Fixture_FastBatch_Outlines\",\"Wall_Back\",\"Wall_Back\",\"Facade_AssemblyBatch_facade-elevation-1n1ynl212qhk0h_glass\",\"Shell_Baseboard_Batch_0_0\",\"Shell_Baseboard_Batch_0_0\",\"Fixture_FastBatch_FrontIndicators\",\"Fixture_FastBatch_Bodies\",\"Context_Ground_Base\",\"厨房_BoundaryBack\",\"Facade_SignGlow_facade-signage-0x41b4p02avqnm\",\"Facade_Assembly_canopy-soffit_facade-element_facade-elevation-1n1ynl212qhk0h_entrance_derived-entrance-opening-ground_entrance_5000-7000_canopy-soffit_soffit\",\"Vertical_ViewportGeometryBatch_1\",\"Vertical_ViewportGeometryBatch_1\",\"Vertical_ViewportGeometryBatch_2\",\"Mesh\",\"Shell_Floor\",\"Mesh\"]}]",
+          "candidateExactCompileDispatchMs": "24.0",
+          "candidateExactCompileWallMs": "156.1",
+          "enhancementCompileMs": "661.5",
+          "candidateProbeProgramCount": "25",
+          "candidateProgramStabilizationFrameCount": "3",
+          "candidateProgramStableFrameCount": "2",
+          "candidatePreparedProgramCount": "25",
+          "candidateProgramValidation": "pass",
+          "candidateProbeMs": "149.7",
+          "candidateProgramAuditHistory": "[{\"key\":\"editing:fast:work\",\"stage\":\"fast\",\"prepared\":25,\"rendered\":25,\"delta\":0,\"valid\":true,\"outcome\":\"checkpoint\",\"unexpected\":[]},{\"key\":\"editing:fast:work\",\"stage\":\"fast\",\"prepared\":25,\"rendered\":25,\"delta\":0,\"valid\":false,\"outcome\":\"settling-stable\",\"unexpected\":[]},{\"key\":\"editing:fast:work\",\"stage\":\"fast\",\"prepared\":25,\"rendered\":25,\"delta\":0,\"valid\":true,\"outcome\":\"pass\",\"unexpected\":[]}]",
+          "fastRenderMs": "6.9",
+          "candidateProgramStabilizationMs": "164.6",
+          "candidateRenderedProgramCount": "25",
+          "candidateProgramCountDelta": "0",
+          "candidateUnexpectedProgramProfile": "[]",
+          "qualityStage": "fast",
+          "renderedQualityKey": "editing:fast:work"
+        }
+      },
+      "bootstrapConsole": {
+        "warnings": [],
+        "errors": []
+      },
+      "samples": [
+        {
+          "cohort": 1,
+          "scenario": "presentation-cold",
+          "attempt": 1,
+          "status": "complete",
+          "direction": "editing-to-viewing",
+          "milestonesMs": {
+            "feedback": 284.6,
+            "core": 7331.9,
+            "enhanced": 7331.9
+          },
+          "observerMilestonesMs": {
+            "feedback": 286,
+            "core": 7352.1,
+            "enhanced": 7352.1
+          },
+          "transitionStartSkewMs": 1.1,
+          "pipelineVariant": "single-full-candidate-v1",
+          "pipelineVariantProvenance": "app-dataset",
+          "subphasesMs": {
+            "fastBuildMs": 333.8,
+            "fastRenderMs": 6.9,
+            "detailedBuildMs": 801.7,
+            "detailedRenderMs": 9,
+            "enhancementUploadMs": 32.1,
+            "enhancementUploadCpuMs": 30.4,
+            "enhancementUploadMaximumMs": 5.8,
+            "enhancementCompileMs": 5878.3,
+            "enhancementCompileDispatchCpuMs": 76.6,
+            "enhancementCompileMaximumDispatchMs": 39.4,
+            "candidateLightingBuildMs": 14.7,
+            "candidateEnvironmentBuildMs": 15,
+            "candidateAtmosphereBuildMs": 1.2,
+            "candidateCompilationSceneBuildMs": 1.4,
+            "candidateExactCompileWallMs": 626.7
+          },
+          "phaseAccounting": {
+            "policy": "non-overlapping-top-level-wall-durations",
+            "pipelineVariant": "single-full-candidate-v1",
+            "phaseKeys": [
+              "detailedBuildMs",
+              "enhancementUploadMs",
+              "enhancementCompileMs",
+              "detailedRenderMs"
+            ],
+            "summedMs": 6721.1,
+            "headlineEnhancedMs": 7331.9,
+            "unattributedMs": 610.8
+          },
+          "counters": {
+            "enhancementPrewarmTaskCount": null,
+            "enhancementUploadFrameCount": 4,
+            "enhancementUploadMaximumPerFrame": 16,
+            "enhancementUploadTextureCount": 27,
+            "enhancementUploadTextureTotal": 27,
+            "enhancementCompileBatchCount": 3,
+            "enhancementCompileRepresentativeCount": 59,
+            "sceneBuildCpuMs": 725.1,
+            "sceneBuildWallMs": 801.7,
+            "sceneBuildMaximumJobMs": 109.3,
+            "sceneBuildJobCount": 58,
+            "sceneBuildInterleavedRenderCount": 1,
+            "candidateResourceBuildMs": 32.5,
+            "candidateExactCompileDispatchMs": 35.6,
+            "candidateProbeMs": 244.1,
+            "candidatePreparedProgramCount": 71,
+            "candidateRenderedProgramCount": 71,
+            "candidateProgramCountDelta": 0,
+            "drawCalls": 376,
+            "renderedTriangles": 166076,
+            "renderedLines": 438,
+            "shaderProgramCount": 46,
+            "visibleRenderables": 217,
+            "shadowMapSize": 1024,
+            "pixelRatio": 1
+          },
+          "telemetry": {
+            "transitionGeneration": "1",
+            "transitionDirection": "editing-to-viewing",
+            "transitionKey": "1:editing->viewing:viewing:detailed:work",
+            "requestedQualityKey": "viewing:detailed:work",
+            "renderedQualityKey": "viewing:detailed:work",
+            "renderingIntent": "viewing",
+            "renderLod": "detailed",
+            "qualityStage": "detailed-final",
+            "qualityBuildStage": "rendered",
+            "qualityPipelineVariant": "single-full-candidate-v1",
+            "sceneBuildInterleavedRenderPhase": "probing",
+            "candidateProgramValidation": "pass",
+            "enhancementCompileBatchWallProfile": "[{\"representativeCount\":11,\"wallMs\":5183.8,\"keys\":[\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshStandardMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\"}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:0:0:0:0:0:|render:1:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::c87665c3-cea2-42df-a66c-a8b4278f2b3d|ShaderMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:2::0:0:0:|render:0:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::cfb442fc-97ea-4a94-9a9f-a635fb24eedc|ShaderMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:2::0:0:0:|render:0:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::d31b6311-e113-454b-b2b5-5852ac303336|ShaderMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:2::0:0:0:|render:0:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::db4de7e6-a80c-4c20-8653-2c4aa6847dc5|ShaderMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:0:0:1|surface:1::0:0:0:|render:0:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::e495dce4-ad2d-42a4-a0b6-8614bdd750d7|ShaderMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:2::0:0:0:|render:0:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::eb092d23-7a15-4352-9ca7-b424cd038267|ShaderMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:2::0:0:0:|render:0:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::ed169e7c-e1de-46f0-8923-ea1eb2bc797d|ShaderMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:2::0:0:0:|render:0:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0:::builtin|MeshStandardMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\"}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:0:0:0:0:0:|render:1:1:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0:::builtin|MeshStandardMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\"}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:2:0:0:0:0:|render:1:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0:::builtin|MeshStandardMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\"}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:2:0:0:0:0:|render:1:1:0:0::0|depth:::|clip:0:0:0\"],\"names\":[\"Mesh\",\"Fixture_ContactShadow_Local\",\"Fixture_ContactShadow_Local\",\"Fixture_ContactShadow_Local\",\"Atmosphere_Dome\",\"Fixture_ContactShadow_Local\",\"Fixture_ContactShadow_Local\",\"Fixture_ContactShadow_Local\",\"Zone_Surface_厨房\",\"Zone_2階客席\",\"Zone_厨房\"]},{\"representativeCount\":24,\"wallMs\":4991.3,\"keys\":[\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::4105a879-7032-4aea-a190-12122547e5ef|ShaderMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:2::0:0:0:|render:0:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::56f1dede-fb08-4179-9126-483e6ab23653|ShaderMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:2::0:0:0:|render:0:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::6d2a8fd5-9cd0-44aa-b9a1-85ae231e42f2|ShaderMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:2::0:0:0:|render:0:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::81a2b3fc-f6bb-46d4-8c0b-109d765266c4|ShaderMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:2::0:0:0:|render:0:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::8388e2c4-48b6-44a5-ad87-2b1e48ebcb97|ShaderMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:2::0:0:0:|render:0:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::930684f1-c42e-4973-88fe-56d0ec821119|ShaderMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:2::0:0:0:|render:0:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::b1ed4a7e-8e0d-437a-91e4-b928bff9b395|ShaderMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:2::0:0:0:|render:0:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshBasicMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:0:0:1|surface:0::0:0:0:0|render:1:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshBasicMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:0::0:0:0:0|render:1:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshPhysicalMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\",\\\"PHYSICAL\\\":\\\"\\\"}|map:0:300:1023:1009:srgb:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0:300:1023:1009::0|displacementMap:0|emissiveMap:0|metalnessMap:0:300:1023:1009::0|roughnessMap:0:300:1023:1009::0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:010000|alpha:0:0:0:0:1|surface:0:0:0:0:0:|render:1:1:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshPhysicalMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\",\\\"PHYSICAL\\\":\\\"\\\"}|map:0:300:1023:1009:srgb:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0:300:1023:1009::0|displacementMap:0|emissiveMap:0|metalnessMap:0:300:1023:1009::0|roughnessMap:0:300:1023:1009::0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:100000|alpha:0:0:0:0:1|surface:0:0:0:0:0:|render:1:1:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshPhysicalMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\",\\\"PHYSICAL\\\":\\\"\\\"}|map:0:300:1023:1009:srgb:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0:300:1023:1009::0|displacementMap:0|emissiveMap:0|metalnessMap:0:300:1023:1009::0|roughnessMap:0:300:1023:1009::0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:100010|alpha:0:0:0:0:1|surface:0:0:0:0:0:|render:1:1:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshPhysicalMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\",\\\"PHYSICAL\\\":\\\"\\\"}|map:0:300:1023:1009:srgb:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0:300:1023:1009::0|displacementMap:0|emissiveMap:0|metalnessMap:0:300:1023:1009::0|roughnessMap:0:300:1023:1009::0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:110000|alpha:0:0:0:0:1|surface:0:0:0:0:0:|render:1:1:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshPhysicalMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\",\\\"PHYSICAL\\\":\\\"\\\"}|map:0:300:1023:1009:srgb:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0:300:1023:1009::0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0:300:1023:1009::0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:010000|alpha:0:0:0:0:1|surface:0:0:0:0:0:|render:1:1:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshPhysicalMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\",\\\"PHYSICAL\\\":\\\"\\\"}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:0:0:0:0:0:|render:1:1:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshPhysicalMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\",\\\"PHYSICAL\\\":\\\"\\\"}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:010000|alpha:0:0:0:0:1|surface:0:0:0:0:0:|render:1:1:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshPhysicalMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\",\\\"PHYSICAL\\\":\\\"\\\"}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:010000|alpha:0:0:1:0:1|surface:0:0:0:0:0:|render:1:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshPhysicalMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\",\\\"PHYSICAL\\\":\\\"\\\"}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:010000|alpha:0:0:1:0:1|surface:2:0:0:0:0:|render:1:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshPhysicalMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\",\\\"PHYSICAL\\\":\\\"\\\"}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:010000|alpha:0:0:1:0:1|surface:2:0:0:0:0:|render:1:1:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshStandardMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\"}|map:0:300:1023:1009:srgb:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0:300:1023:1009::0|displacementMap:0|emissiveMap:0|metalnessMap:0:300:1023:1009::0|roughnessMap:0:300:1023:1009::0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:0:0:1|surface:0:0:0:0:0:|render:1:1:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshStandardMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\"}|map:0:300:1023:1009:srgb:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0:300:1023:1009::0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0:300:1023:1009::0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:0:0:1|surface:0:0:0:0:0:|render:1:1:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshStandardMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\"}|map:0:300:1023:1009:srgb:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0:300:1023:1009::0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0:300:1023:1009::0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:0:0:1|surface:2:0:0:0:0:|render:1:1:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshStandardMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\"}|map:0:300:1023:1009:srgb:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0:300:1023:1009::0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0:300:1023:1009::0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:2:0:0:0:0:|render:1:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshStandardMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\"}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:0:0:1|surface:0:0:0:0:0:|render:1:1:0:0::0|depth:::|clip:0:0:0\"],\"names\":[\"Fixture_ContactShadow_Local\",\"Fixture_ContactShadow_Local\",\"Fixture_ContactShadow_Local\",\"Fixture_ContactShadow_Local\",\"Fixture_ContactShadow_Local\",\"Fixture_ContactShadow_Local\",\"Fixture_ContactShadow_Local\",\"Context_Ground_Base\",\"厨房_BoundaryBack\",\"Facade_Assembly_canopy-soffit_facade-element_facade-elevation-1n1ynl212qhk0h_entrance_derived-entrance-opening-ground_entrance_5000-7000_canopy-soffit_soffit\",\"Mesh\",\"Fixture_ViewportGeometryBatch_2\",\"Facade_ViewportGeometryBatch_2\",\"Facade_ViewportGeometryBatch_1\",\"Facade_SignGlow_facade-signage-0x41b4p02avqnm\",\"Mesh\",\"Elevator_Threshold_level_upper\",\"Vertical_ViewportGeometryBatch_1\",\"Vertical_ViewportGeometryBatch_2\",\"Fixture_ViewportGeometryBatch_1\",\"Mesh\",\"Shell_Floor\",\"Shell_Floor\",\"Mesh\"]},{\"representativeCount\":24,\"wallMs\":3463.8,\"keys\":[\"GridHelper:single:unbatched:rigid:color:3:0,position:3:0:::builtin|LineBasicMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:0::1:0:0:|render:1:0:0:0::0|depth:::|clip:0:0:0\",\"Line:single:unbatched:rigid:position:3:0:::builtin|LineBasicMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:0::0:0:0:|render:1:0:0:0::0|depth:::|clip:0:0:0\",\"Line:single:unbatched:rigid:position:3:0:::builtin|LineBasicMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:0::0:0:0:|render:1:1:0:0::0|depth:::|clip:0:0:0\",\"LineSegments:single:unbatched:rigid:position:3:0:::builtin|LineBasicMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:0::0:0:0:|render:1:0:0:0::0|depth:::|clip:0:0:0\",\"LineSegments:single:unbatched:rigid:position:3:0:::builtin|LineBasicMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:0::0:0:0:|render:1:1:0:0::0|depth:::|clip:0:0:0\",\"Mesh:instanced:0:0:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshBasicMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:0::0:0:0:0|render:1:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:instanced:0:0:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshPhysicalMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\",\\\"PHYSICAL\\\":\\\"\\\"}|map:0:300:1023:1009:srgb:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0:300:1023:1009::0|displacementMap:0|emissiveMap:0|metalnessMap:0:300:1023:1009::0|roughnessMap:0:300:1023:1009::0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:010000|alpha:0:0:0:0:1|surface:0:0:0:0:0:|render:1:1:0:0::0|depth:::|clip:0:0:0\",\"Mesh:instanced:0:0:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshPhysicalMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\",\\\"PHYSICAL\\\":\\\"\\\"}|map:0:300:1023:1009:srgb:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0:300:1023:1009::0|displacementMap:0|emissiveMap:0|metalnessMap:0:300:1023:1009::0|roughnessMap:0:300:1023:1009::0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:110000|alpha:0:0:0:0:1|surface:0:0:0:0:0:|render:1:1:0:0::0|depth:::|clip:0:0:0\",\"Mesh:instanced:0:0:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshPhysicalMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\",\\\"PHYSICAL\\\":\\\"\\\"}|map:0:300:1023:1009:srgb:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0:300:1023:1009::0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0:300:1023:1009::0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:010000|alpha:0:0:0:0:1|surface:0:0:0:0:0:|render:1:1:0:0::0|depth:::|clip:0:0:0\",\"Mesh:instanced:0:0:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshPhysicalMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\",\\\"PHYSICAL\\\":\\\"\\\"}|map:0:300:1023:1009:srgb:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0:300:1023:1009::0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0:300:1023:1009::0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:010000|alpha:0:0:1:0:1|surface:0:0:0:0:0:|render:1:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:instanced:0:0:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshPhysicalMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\",\\\"PHYSICAL\\\":\\\"\\\"}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:010000|alpha:0:0:1:0:1|surface:2:0:0:0:0:|render:1:1:0:0::0|depth:::|clip:0:0:0\",\"Mesh:instanced:0:0:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshStandardMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\"}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:0:0:1|surface:0:0:0:0:0:|render:1:1:0:0::0|depth:::|clip:0:0:0\",\"Mesh:instanced:0:0:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshStandardMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\"}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:0:0:0:0:0:|render:1:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::039a653a-acd2-4511-ba30-54d95913252f|ShaderMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:2::0:0:0:|render:0:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::0a354047-362c-4826-b754-3a661c5f7d6c|ShaderMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:2::0:0:0:|render:0:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::0abe25ff-9185-4b16-ae03-141efdae3c52|ShaderMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:2::0:0:0:|render:0:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::0af15394-c7a2-444f-8525-8637206d4204|ShaderMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:2::0:0:0:|render:0:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::0e17e307-c7d6-4f8a-b007-f2d9172b16e3|ShaderMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:2::0:0:0:|render:0:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::0ec0f880-d7d9-4e84-b02d-42fb3e9baca2|ShaderMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:2::0:0:0:|render:0:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::10cd3b55-8a1c-4e61-a964-14845df7e4ec|ShaderMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:2::0:0:0:|render:0:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::186aa507-fe42-4331-8fc2-7834806c6e82|ShaderMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:2::0:0:0:|render:0:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::2c0c8c3e-46f0-4c63-bdd6-0c361a678033|ShaderMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:2::0:0:0:|render:0:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::3f1fc8d1-f785-42b1-8e3c-d0bf12055012|ShaderMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:2::0:0:0:|render:0:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::40d460f3-1e9b-4f03-86e7-aff0fbf3717e|ShaderMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:2::0:0:0:|render:0:0:0:0::0|depth:::|clip:0:0:0\"],\"names\":[\"GridHelper\",\"Line\",\"Line\",\"LineSegments\",\"LineSegments\",\"Cutaway_SectionTraceBatch_1\",\"Facade_AssemblyBatch_facade-elevation-1n1ynl212qhk0h_panel\",\"Facade_AssemblyBatch_facade-elevation-1n1ynl212qhk0h_metal\",\"Wall_Back\",\"Wall_Back\",\"Facade_AssemblyBatch_facade-elevation-1n1ynl212qhk0h_glass\",\"Shell_Baseboard_Batch_0_0\",\"Shell_Baseboard_Batch_0_0\",\"Fixture_ContactShadow_Local\",\"Fixture_ContactShadow_Local\",\"Fixture_ContactShadow_Local\",\"Fixture_ContactShadow_Local\",\"Fixture_ContactShadow_Local\",\"Fixture_ContactShadow_Local\",\"Fixture_ContactShadow_Local\",\"Fixture_ContactShadow_Local\",\"Fixture_ContactShadow_Local\",\"Fixture_ContactShadow_Local\",\"Fixture_ContactShadow_Local\"]}]"
+          },
+          "longTasks": {
+            "observerSupported": true,
+            "count": 8,
+            "totalDurationMs": 992,
+            "maximumDurationMs": 244,
+            "entries": [
+              {
+                "startTime": 2481.4,
+                "duration": 163
+              },
+              {
+                "startTime": 2679.5,
+                "duration": 106
+              },
+              {
+                "startTime": 2842.5,
+                "duration": 109
+              },
+              {
+                "startTime": 2952.2,
+                "duration": 85
+              },
+              {
+                "startTime": 3140.5,
+                "duration": 108
+              },
+              {
+                "startTime": 3325.8,
+                "duration": 90
+              },
+              {
+                "startTime": 3416.9,
+                "duration": 87
+              },
+              {
+                "startTime": 9404.3,
+                "duration": 244
+              }
+            ]
+          },
+          "browserProcessMetricsDelta": {
+            "TaskDuration": 1788.9,
+            "ScriptDuration": 1395.4,
+            "LayoutDuration": 226.5,
+            "RecalcStyleDuration": 15.8,
+            "JSHeapUsedSize": 4938416,
+            "Nodes": 160,
+            "LayoutCount": 5,
+            "RecalcStyleCount": 5
+          },
+          "hostCommandElapsedMs": 7396.9,
+          "console": {
+            "warnings": [],
+            "errors": []
+          },
+          "gpuCompilerAdvisories": []
+        },
+        {
+          "cohort": 1,
+          "scenario": "work-warm",
+          "attempt": 1,
+          "status": "complete",
+          "direction": "viewing-to-editing",
+          "milestonesMs": {
+            "feedback": 8.6,
+            "core": 430.4,
+            "enhanced": 430.4
+          },
+          "observerMilestonesMs": {
+            "feedback": 21.4,
+            "core": 447.9,
+            "enhanced": 448
+          },
+          "transitionStartSkewMs": 0.3,
+          "pipelineVariant": "fast-scene-v1",
+          "pipelineVariantProvenance": "app-dataset",
+          "subphasesMs": {
+            "fastBuildMs": 146.1,
+            "fastRenderMs": 4.8,
+            "enhancementUploadMs": 0.1,
+            "enhancementUploadCpuMs": 0,
+            "enhancementUploadMaximumMs": 0,
+            "enhancementCompileMs": 94.8,
+            "enhancementCompileDispatchCpuMs": 31.5,
+            "enhancementCompileMaximumDispatchMs": 26.4,
+            "candidateLightingBuildMs": 0.4,
+            "candidateEnvironmentBuildMs": 0,
+            "candidateAtmosphereBuildMs": 0,
+            "candidateCompilationSceneBuildMs": 0.2,
+            "candidateExactCompileWallMs": 27.9
+          },
+          "phaseAccounting": {
+            "policy": "non-overlapping-top-level-wall-durations",
+            "pipelineVariant": "fast-scene-v1",
+            "phaseKeys": [
+              "fastBuildMs",
+              "fastRenderMs"
+            ],
+            "summedMs": 150.9,
+            "headlineEnhancedMs": 430.4,
+            "unattributedMs": 279.5
+          },
+          "counters": {
+            "enhancementPrewarmTaskCount": null,
+            "enhancementUploadFrameCount": 1,
+            "enhancementUploadMaximumPerFrame": 0,
+            "enhancementUploadTextureCount": 0,
+            "enhancementUploadTextureTotal": 0,
+            "enhancementCompileBatchCount": 2,
+            "enhancementCompileRepresentativeCount": 27,
+            "sceneBuildCpuMs": 117.6,
+            "sceneBuildWallMs": 146.1,
+            "sceneBuildMaximumJobMs": 54.4,
+            "sceneBuildJobCount": 50,
+            "sceneBuildInterleavedRenderCount": 1,
+            "candidateResourceBuildMs": 0.7,
+            "candidateExactCompileDispatchMs": 13.9,
+            "candidateProbeMs": 119.3,
+            "candidatePreparedProgramCount": 71,
+            "candidateRenderedProgramCount": 71,
+            "candidateProgramCountDelta": 0,
+            "drawCalls": 222,
+            "renderedTriangles": 49786,
+            "renderedLines": 438,
+            "shaderProgramCount": 33,
+            "visibleRenderables": 182,
+            "shadowMapSize": 0,
+            "pixelRatio": 1
+          },
+          "telemetry": {
+            "transitionGeneration": "2",
+            "transitionDirection": "viewing-to-editing",
+            "transitionKey": "2:viewing->editing:editing:fast:work",
+            "requestedQualityKey": "editing:fast:work",
+            "renderedQualityKey": "editing:fast:work",
+            "renderingIntent": "editing",
+            "renderLod": "fast",
+            "qualityStage": "fast",
+            "qualityBuildStage": "rendered",
+            "qualityPipelineVariant": "fast-scene-v1",
+            "sceneBuildInterleavedRenderPhase": "probing",
+            "candidateProgramValidation": "pass",
+            "enhancementCompileBatchWallProfile": "[{\"representativeCount\":24,\"wallMs\":61.7,\"keys\":[\"GridHelper:single:unbatched:rigid:color:3:0,position:3:0:::builtin|LineBasicMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:0::1:0:0:|render:1:0:0:0::0|depth:::|clip:0:0:0\",\"Line:single:unbatched:rigid:position:3:0:::builtin|LineBasicMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:0::0:0:0:|render:1:0:0:0::0|depth:::|clip:0:0:0\",\"Line:single:unbatched:rigid:position:3:0:::builtin|LineBasicMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:0::0:0:0:|render:1:1:0:0::0|depth:::|clip:0:0:0\",\"LineSegments:single:unbatched:rigid:position:3:0:::builtin|LineBasicMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:0::0:0:0:|render:1:0:0:0::0|depth:::|clip:0:0:0\",\"LineSegments:single:unbatched:rigid:position:3:0:::builtin|LineBasicMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:0::0:0:0:|render:1:1:0:0::0|depth:::|clip:0:0:0\",\"Mesh:instanced:0:0:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshBasicMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:0::0:0:0:0|render:1:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:instanced:0:0:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshBasicMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:1::0:0:0:0|render:1:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:instanced:0:0:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshPhysicalMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\",\\\"PHYSICAL\\\":\\\"\\\"}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:010000|alpha:0:0:0:0:1|surface:0:0:0:0:0:|render:1:1:0:0::0|depth:::|clip:0:0:0\",\"Mesh:instanced:0:0:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshPhysicalMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\",\\\"PHYSICAL\\\":\\\"\\\"}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:010000|alpha:0:0:1:0:1|surface:0:0:0:0:0:|render:1:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:instanced:0:0:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshPhysicalMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\",\\\"PHYSICAL\\\":\\\"\\\"}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:010000|alpha:0:0:1:0:1|surface:2:0:0:0:0:|render:1:1:0:0::0|depth:::|clip:0:0:0\",\"Mesh:instanced:0:0:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshStandardMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\"}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:0:0:1|surface:0:0:0:0:0:|render:1:1:0:0::0|depth:::|clip:0:0:0\",\"Mesh:instanced:0:0:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshStandardMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\"}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:0:0:0:0:0:|render:1:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:instanced:0:0:unbatched:rigid:normal:3:0,position:3:0:::builtin|MeshBasicMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:2::0:0:0:0|render:1:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:instanced:1:0:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshBasicMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:0:0:1|surface:0::0:0:0:0|render:1:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshBasicMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:0:0:1|surface:0::0:0:0:0|render:1:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshBasicMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:0::0:0:0:0|render:1:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshPhysicalMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\",\\\"PHYSICAL\\\":\\\"\\\"}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:0:0:0:0:0:|render:1:1:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshPhysicalMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\",\\\"PHYSICAL\\\":\\\"\\\"}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:010000|alpha:0:0:0:0:1|surface:0:0:0:0:0:|render:1:1:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshPhysicalMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\",\\\"PHYSICAL\\\":\\\"\\\"}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:010000|alpha:0:0:1:0:1|surface:0:0:0:0:0:|render:1:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshPhysicalMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\",\\\"PHYSICAL\\\":\\\"\\\"}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:010000|alpha:0:0:1:0:1|surface:2:0:0:0:0:|render:1:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshPhysicalMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\",\\\"PHYSICAL\\\":\\\"\\\"}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:010000|alpha:0:0:1:0:1|surface:2:0:0:0:0:|render:1:1:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshStandardMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\"}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:0:0:1|surface:0:0:0:0:0:|render:1:1:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshStandardMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\"}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:0:0:1|surface:2:0:0:0:0:|render:1:1:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshStandardMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\"}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:0:0:0:0:0:|render:1:0:0:0::0|depth:::|clip:0:0:0\"],\"names\":[\"GridHelper\",\"Line\",\"Line\",\"LineSegments\",\"LineSegments\",\"Cutaway_SectionTraceBatch_1\",\"Fixture_FastBatch_Outlines\",\"Wall_Back\",\"Wall_Back\",\"Facade_AssemblyBatch_facade-elevation-1n1ynl212qhk0h_glass\",\"Shell_Baseboard_Batch_0_0\",\"Shell_Baseboard_Batch_0_0\",\"Fixture_FastBatch_FrontIndicators\",\"Fixture_FastBatch_Bodies\",\"Context_Ground_Base\",\"厨房_BoundaryBack\",\"Facade_SignGlow_facade-signage-0x41b4p02avqnm\",\"Facade_Assembly_canopy-soffit_facade-element_facade-elevation-1n1ynl212qhk0h_entrance_derived-entrance-opening-ground_entrance_5000-7000_canopy-soffit_soffit\",\"Vertical_ViewportGeometryBatch_1\",\"Vertical_ViewportGeometryBatch_1\",\"Vertical_ViewportGeometryBatch_2\",\"Mesh\",\"Shell_Floor\",\"Mesh\"]},{\"representativeCount\":3,\"wallMs\":39.5,\"keys\":[\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshStandardMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\"}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:2:0:0:0:0:|render:1:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0:::builtin|MeshStandardMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\"}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:2:0:0:0:0:|render:1:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0:::builtin|MeshStandardMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\"}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:2:0:0:0:0:|render:1:1:0:0::0|depth:::|clip:0:0:0\"],\"names\":[\"Shell_Floor\",\"Zone_2階客席\",\"Zone_厨房\"]}]"
+          },
+          "longTasks": {
+            "observerSupported": true,
+            "count": 2,
+            "totalDurationMs": 173,
+            "maximumDurationMs": 119,
+            "entries": [
+              {
+                "startTime": 9831.6,
+                "duration": 54
+              },
+              {
+                "startTime": 10048.3,
+                "duration": 119
+              }
+            ]
+          },
+          "browserProcessMetricsDelta": {
+            "TaskDuration": 404.2,
+            "ScriptDuration": 373.5,
+            "LayoutDuration": 6.1,
+            "RecalcStyleDuration": 8.7,
+            "JSHeapUsedSize": 15012280,
+            "Nodes": 26,
+            "LayoutCount": 2,
+            "RecalcStyleCount": 3
+          },
+          "hostCommandElapsedMs": 514.1,
+          "console": {
+            "warnings": [],
+            "errors": []
+          },
+          "gpuCompilerAdvisories": []
+        },
+        {
+          "cohort": 1,
+          "scenario": "presentation-warm",
+          "attempt": 1,
+          "status": "complete",
+          "direction": "editing-to-viewing",
+          "milestonesMs": {
+            "feedback": 14,
+            "core": 813.9,
+            "enhanced": 813.9
+          },
+          "observerMilestonesMs": {
+            "feedback": 19,
+            "core": 824.9,
+            "enhanced": 824.9
+          },
+          "transitionStartSkewMs": 0.2,
+          "pipelineVariant": "single-full-candidate-v1",
+          "pipelineVariantProvenance": "app-dataset",
+          "subphasesMs": {
+            "fastBuildMs": 146.1,
+            "fastRenderMs": 4.8,
+            "detailedBuildMs": 313.3,
+            "detailedRenderMs": 7.7,
+            "enhancementUploadMs": 13.1,
+            "enhancementUploadCpuMs": 13,
+            "enhancementUploadMaximumMs": 3,
+            "enhancementCompileMs": 204.6,
+            "enhancementCompileDispatchCpuMs": 55.2,
+            "enhancementCompileMaximumDispatchMs": 24.1,
+            "candidateLightingBuildMs": 3,
+            "candidateEnvironmentBuildMs": 0,
+            "candidateAtmosphereBuildMs": 0.3,
+            "candidateCompilationSceneBuildMs": 0.4,
+            "candidateExactCompileWallMs": 29.1
+          },
+          "phaseAccounting": {
+            "policy": "non-overlapping-top-level-wall-durations",
+            "pipelineVariant": "single-full-candidate-v1",
+            "phaseKeys": [
+              "detailedBuildMs",
+              "enhancementUploadMs",
+              "enhancementCompileMs",
+              "detailedRenderMs"
+            ],
+            "summedMs": 538.7,
+            "headlineEnhancedMs": 813.9,
+            "unattributedMs": 275.2
+          },
+          "counters": {
+            "enhancementPrewarmTaskCount": null,
+            "enhancementUploadFrameCount": 2,
+            "enhancementUploadMaximumPerFrame": 5,
+            "enhancementUploadTextureCount": 8,
+            "enhancementUploadTextureTotal": 8,
+            "enhancementCompileBatchCount": 3,
+            "enhancementCompileRepresentativeCount": 59,
+            "sceneBuildCpuMs": 284.8,
+            "sceneBuildWallMs": 313.3,
+            "sceneBuildMaximumJobMs": 51.9,
+            "sceneBuildJobCount": 58,
+            "sceneBuildInterleavedRenderCount": 1,
+            "candidateResourceBuildMs": 3.7,
+            "candidateExactCompileDispatchMs": 13.8,
+            "candidateProbeMs": 214.3,
+            "candidatePreparedProgramCount": 71,
+            "candidateRenderedProgramCount": 71,
+            "candidateProgramCountDelta": 0,
+            "drawCalls": 376,
+            "renderedTriangles": 166076,
+            "renderedLines": 438,
+            "shaderProgramCount": 46,
+            "visibleRenderables": 217,
+            "shadowMapSize": 1024,
+            "pixelRatio": 1
+          },
+          "telemetry": {
+            "transitionGeneration": "3",
+            "transitionDirection": "editing-to-viewing",
+            "transitionKey": "3:editing->viewing:viewing:detailed:work",
+            "requestedQualityKey": "viewing:detailed:work",
+            "renderedQualityKey": "viewing:detailed:work",
+            "renderingIntent": "viewing",
+            "renderLod": "detailed",
+            "qualityStage": "detailed-final",
+            "qualityBuildStage": "rendered",
+            "qualityPipelineVariant": "single-full-candidate-v1",
+            "sceneBuildInterleavedRenderPhase": "probing",
+            "candidateProgramValidation": "pass",
+            "enhancementCompileBatchWallProfile": "[{\"representativeCount\":11,\"wallMs\":132.6,\"keys\":[\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshStandardMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\"}|map:0:300:1023:1009:srgb:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0:300:1023:1009::0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0:300:1023:1009::0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:0:0:1|surface:2:0:0:0:0:|render:1:1:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshStandardMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\"}|map:0:300:1023:1009:srgb:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0:300:1023:1009::0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0:300:1023:1009::0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:2:0:0:0:0:|render:1:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshStandardMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\"}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:0:0:1|surface:0:0:0:0:0:|render:1:1:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshStandardMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\"}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:0:0:0:0:0:|render:1:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::ce94306e-a322-4feb-80ed-48245e09e96e|ShaderMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:0:0:1|surface:1::0:0:0:|render:0:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::da0bcd96-7705-45e6-ae39-d061a1817d3d|ShaderMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:2::0:0:0:|render:0:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::df779607-d650-4466-8dce-772ed3b6487c|ShaderMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:2::0:0:0:|render:0:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::fc7693ca-643a-4833-b7a5-00ebc886c46c|ShaderMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:2::0:0:0:|render:0:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0:::builtin|MeshStandardMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\"}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:0:0:0:0:0:|render:1:1:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0:::builtin|MeshStandardMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\"}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:2:0:0:0:0:|render:1:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0:::builtin|MeshStandardMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\"}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:2:0:0:0:0:|render:1:1:0:0::0|depth:::|clip:0:0:0\"],\"names\":[\"Shell_Floor\",\"Shell_Floor\",\"Mesh\",\"Mesh\",\"Atmosphere_Dome\",\"Fixture_ContactShadow_Local\",\"Fixture_ContactShadow_Local\",\"Fixture_ContactShadow_Local\",\"Zone_Surface_厨房\",\"Zone_2階客席\",\"Zone_厨房\"]},{\"representativeCount\":24,\"wallMs\":116.9,\"keys\":[\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::5b16bf3c-f452-40d7-9b24-8c70b4bc051e|ShaderMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:2::0:0:0:|render:0:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::7a85d4d1-4388-4548-b5fa-866bc0340242|ShaderMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:2::0:0:0:|render:0:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::8341aed6-2e07-4b74-a39d-c1c3d73e17a9|ShaderMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:2::0:0:0:|render:0:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::83edb84e-06e2-407b-a24a-e769adeaec02|ShaderMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:2::0:0:0:|render:0:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::99b866b2-4639-4482-9d9a-d37edc30f258|ShaderMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:2::0:0:0:|render:0:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::9f25dc84-2546-4de4-aa98-7e6f04e2e357|ShaderMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:2::0:0:0:|render:0:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::9fad1fe6-6b18-487d-97e1-75c702082004|ShaderMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:2::0:0:0:|render:0:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::a8fd0e7d-6f66-48a2-bd3d-030a53b57a1f|ShaderMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:2::0:0:0:|render:0:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::a9b8b52b-2e90-4dc7-9fad-6b340612f3c4|ShaderMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:2::0:0:0:|render:0:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::b13ff507-a8d5-4c27-a52a-eb3475cdce22|ShaderMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:2::0:0:0:|render:0:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshBasicMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:0:0:1|surface:0::0:0:0:0|render:1:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshBasicMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:0::0:0:0:0|render:1:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshPhysicalMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\",\\\"PHYSICAL\\\":\\\"\\\"}|map:0:300:1023:1009:srgb:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0:300:1023:1009::0|displacementMap:0|emissiveMap:0|metalnessMap:0:300:1023:1009::0|roughnessMap:0:300:1023:1009::0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:010000|alpha:0:0:0:0:1|surface:0:0:0:0:0:|render:1:1:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshPhysicalMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\",\\\"PHYSICAL\\\":\\\"\\\"}|map:0:300:1023:1009:srgb:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0:300:1023:1009::0|displacementMap:0|emissiveMap:0|metalnessMap:0:300:1023:1009::0|roughnessMap:0:300:1023:1009::0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:100000|alpha:0:0:0:0:1|surface:0:0:0:0:0:|render:1:1:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshPhysicalMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\",\\\"PHYSICAL\\\":\\\"\\\"}|map:0:300:1023:1009:srgb:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0:300:1023:1009::0|displacementMap:0|emissiveMap:0|metalnessMap:0:300:1023:1009::0|roughnessMap:0:300:1023:1009::0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:100010|alpha:0:0:0:0:1|surface:0:0:0:0:0:|render:1:1:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshPhysicalMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\",\\\"PHYSICAL\\\":\\\"\\\"}|map:0:300:1023:1009:srgb:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0:300:1023:1009::0|displacementMap:0|emissiveMap:0|metalnessMap:0:300:1023:1009::0|roughnessMap:0:300:1023:1009::0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:110000|alpha:0:0:0:0:1|surface:0:0:0:0:0:|render:1:1:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshPhysicalMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\",\\\"PHYSICAL\\\":\\\"\\\"}|map:0:300:1023:1009:srgb:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0:300:1023:1009::0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0:300:1023:1009::0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:010000|alpha:0:0:0:0:1|surface:0:0:0:0:0:|render:1:1:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshPhysicalMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\",\\\"PHYSICAL\\\":\\\"\\\"}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:0:0:0:0:0:|render:1:1:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshPhysicalMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\",\\\"PHYSICAL\\\":\\\"\\\"}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:010000|alpha:0:0:0:0:1|surface:0:0:0:0:0:|render:1:1:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshPhysicalMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\",\\\"PHYSICAL\\\":\\\"\\\"}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:010000|alpha:0:0:1:0:1|surface:0:0:0:0:0:|render:1:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshPhysicalMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\",\\\"PHYSICAL\\\":\\\"\\\"}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:010000|alpha:0:0:1:0:1|surface:2:0:0:0:0:|render:1:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshPhysicalMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\",\\\"PHYSICAL\\\":\\\"\\\"}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:010000|alpha:0:0:1:0:1|surface:2:0:0:0:0:|render:1:1:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshStandardMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\"}|map:0:300:1023:1009:srgb:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0:300:1023:1009::0|displacementMap:0|emissiveMap:0|metalnessMap:0:300:1023:1009::0|roughnessMap:0:300:1023:1009::0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:0:0:1|surface:0:0:0:0:0:|render:1:1:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshStandardMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\"}|map:0:300:1023:1009:srgb:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0:300:1023:1009::0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0:300:1023:1009::0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:0:0:1|surface:0:0:0:0:0:|render:1:1:0:0::0|depth:::|clip:0:0:0\"],\"names\":[\"Fixture_ContactShadow_Local\",\"Fixture_ContactShadow_Local\",\"Fixture_ContactShadow_Local\",\"Fixture_ContactShadow_Local\",\"Fixture_ContactShadow_Local\",\"Fixture_ContactShadow_Local\",\"Fixture_ContactShadow_Local\",\"Fixture_ContactShadow_Local\",\"Fixture_ContactShadow_Local\",\"Fixture_ContactShadow_Local\",\"Context_Ground_Base\",\"厨房_BoundaryBack\",\"Facade_Assembly_canopy-soffit_facade-element_facade-elevation-1n1ynl212qhk0h_entrance_derived-entrance-opening-ground_entrance_5000-7000_canopy-soffit_soffit\",\"Mesh\",\"Fixture_ViewportGeometryBatch_2\",\"Facade_ViewportGeometryBatch_2\",\"Facade_ViewportGeometryBatch_1\",\"Facade_SignGlow_facade-signage-0x41b4p02avqnm\",\"Mesh\",\"Elevator_Threshold_level_upper\",\"Vertical_ViewportGeometryBatch_1\",\"Vertical_ViewportGeometryBatch_2\",\"Fixture_ViewportGeometryBatch_1\",\"Mesh\"]},{\"representativeCount\":24,\"wallMs\":90,\"keys\":[\"GridHelper:single:unbatched:rigid:color:3:0,position:3:0:::builtin|LineBasicMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:0::1:0:0:|render:1:0:0:0::0|depth:::|clip:0:0:0\",\"Line:single:unbatched:rigid:position:3:0:::builtin|LineBasicMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:0::0:0:0:|render:1:0:0:0::0|depth:::|clip:0:0:0\",\"Line:single:unbatched:rigid:position:3:0:::builtin|LineBasicMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:0::0:0:0:|render:1:1:0:0::0|depth:::|clip:0:0:0\",\"LineSegments:single:unbatched:rigid:position:3:0:::builtin|LineBasicMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:0::0:0:0:|render:1:0:0:0::0|depth:::|clip:0:0:0\",\"LineSegments:single:unbatched:rigid:position:3:0:::builtin|LineBasicMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:0::0:0:0:|render:1:1:0:0::0|depth:::|clip:0:0:0\",\"Mesh:instanced:0:0:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshBasicMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:0::0:0:0:0|render:1:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:instanced:0:0:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshPhysicalMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\",\\\"PHYSICAL\\\":\\\"\\\"}|map:0:300:1023:1009:srgb:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0:300:1023:1009::0|displacementMap:0|emissiveMap:0|metalnessMap:0:300:1023:1009::0|roughnessMap:0:300:1023:1009::0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:010000|alpha:0:0:0:0:1|surface:0:0:0:0:0:|render:1:1:0:0::0|depth:::|clip:0:0:0\",\"Mesh:instanced:0:0:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshPhysicalMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\",\\\"PHYSICAL\\\":\\\"\\\"}|map:0:300:1023:1009:srgb:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0:300:1023:1009::0|displacementMap:0|emissiveMap:0|metalnessMap:0:300:1023:1009::0|roughnessMap:0:300:1023:1009::0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:110000|alpha:0:0:0:0:1|surface:0:0:0:0:0:|render:1:1:0:0::0|depth:::|clip:0:0:0\",\"Mesh:instanced:0:0:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshPhysicalMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\",\\\"PHYSICAL\\\":\\\"\\\"}|map:0:300:1023:1009:srgb:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0:300:1023:1009::0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0:300:1023:1009::0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:010000|alpha:0:0:0:0:1|surface:0:0:0:0:0:|render:1:1:0:0::0|depth:::|clip:0:0:0\",\"Mesh:instanced:0:0:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshPhysicalMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\",\\\"PHYSICAL\\\":\\\"\\\"}|map:0:300:1023:1009:srgb:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0:300:1023:1009::0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0:300:1023:1009::0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:010000|alpha:0:0:1:0:1|surface:0:0:0:0:0:|render:1:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:instanced:0:0:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshPhysicalMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\",\\\"PHYSICAL\\\":\\\"\\\"}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:010000|alpha:0:0:1:0:1|surface:2:0:0:0:0:|render:1:1:0:0::0|depth:::|clip:0:0:0\",\"Mesh:instanced:0:0:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshStandardMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\"}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:0:0:1|surface:0:0:0:0:0:|render:1:1:0:0::0|depth:::|clip:0:0:0\",\"Mesh:instanced:0:0:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::builtin|MeshStandardMaterial|onBeforeCompile(){}|{\\\"STANDARD\\\":\\\"\\\"}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:0:0:0:0:0:|render:1:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::17f5290d-fe72-471f-8125-b985952d9fe6|ShaderMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:2::0:0:0:|render:0:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::182ccad4-b56d-4996-99d7-20a6d845be28|ShaderMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:2::0:0:0:|render:0:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::1b8f13a2-d89c-4cc0-be65-6c94cc0f9140|ShaderMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:2::0:0:0:|render:0:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::1bff2fd2-e383-4a74-bea5-d6f48cdbef75|ShaderMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:2::0:0:0:|render:0:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::30e61103-4c0e-4b5d-92d0-e082de4b0bfd|ShaderMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:2::0:0:0:|render:0:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::333dbc13-622f-474e-8126-6a9427358efb|ShaderMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:2::0:0:0:|render:0:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::34e13975-7e05-4c89-b396-78ad95f58be4|ShaderMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:2::0:0:0:|render:0:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::38204610-adb6-4773-8c07-673f26e0b7f4|ShaderMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:2::0:0:0:|render:0:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::3a59e2ef-1c03-4164-9201-4a0fe3ea911c|ShaderMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:2::0:0:0:|render:0:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::45a62cd7-1b8c-4250-91cc-97d864c5f0bc|ShaderMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:2::0:0:0:|render:0:0:0:0::0|depth:::|clip:0:0:0\",\"Mesh:single:unbatched:rigid:normal:3:0,position:3:0,uv:2:0:::501b6e73-c402-455e-885b-878335b6b7c2|ShaderMaterial|onBeforeCompile(){}|{}|map:0|matcap:0|aoMap:0|lightMap:0|bumpMap:0|normalMap:0|displacementMap:0|emissiveMap:0|metalnessMap:0|roughnessMap:0|anisotropyMap:0|clearcoatMap:0|clearcoatNormalMap:0|clearcoatRoughnessMap:0|iridescenceMap:0|iridescenceThicknessMap:0|sheenColorMap:0|sheenRoughnessMap:0|specularMap:0|specularColorMap:0|specularIntensityMap:0|transmissionMap:0|thicknessMap:0|gradientMap:0|alphaMap:0|envMap:0|physical:000000|alpha:0:0:1:0:1|surface:2::0:0:0:|render:0:0:0:0::0|depth:::|clip:0:0:0\"],\"names\":[\"GridHelper\",\"Line\",\"Line\",\"LineSegments\",\"LineSegments\",\"Cutaway_SectionTraceBatch_1\",\"Facade_AssemblyBatch_facade-elevation-1n1ynl212qhk0h_panel\",\"Facade_AssemblyBatch_facade-elevation-1n1ynl212qhk0h_metal\",\"Wall_Back\",\"Wall_Back\",\"Facade_AssemblyBatch_facade-elevation-1n1ynl212qhk0h_glass\",\"Shell_Baseboard_Batch_0_0\",\"Shell_Baseboard_Batch_0_0\",\"Fixture_ContactShadow_Local\",\"Fixture_ContactShadow_Local\",\"Fixture_ContactShadow_Local\",\"Fixture_ContactShadow_Local\",\"Fixture_ContactShadow_Local\",\"Fixture_ContactShadow_Local\",\"Fixture_ContactShadow_Local\",\"Fixture_ContactShadow_Local\",\"Fixture_ContactShadow_Local\",\"Fixture_ContactShadow_Local\",\"Fixture_ContactShadow_Local\"]}]"
+          },
+          "longTasks": {
+            "observerSupported": true,
+            "count": 2,
+            "totalDurationMs": 266,
+            "maximumDurationMs": 214,
+            "entries": [
+              {
+                "startTime": 10555.4,
+                "duration": 52
+              },
+              {
+                "startTime": 10850.4,
+                "duration": 214
+              }
+            ]
+          },
+          "browserProcessMetricsDelta": {
+            "TaskDuration": 737.3,
+            "ScriptDuration": 670.3,
+            "LayoutDuration": 7.1,
+            "RecalcStyleDuration": 8.1,
+            "JSHeapUsedSize": -7063732,
+            "Nodes": -30,
+            "LayoutCount": 2,
+            "RecalcStyleCount": 3
+          },
+          "hostCommandElapsedMs": 896.6,
+          "console": {
+            "warnings": [],
+            "errors": []
+          },
+          "gpuCompilerAdvisories": []
+        }
+      ],
+      "bootstrapGpuCompilerAdvisories": [],
+      "gpuCompilerAdvisories": [],
+      "gpuCompilerAdvisoryCount": 0
+    }
+  ],
+  "completedAt": "2026-08-09T16:35:02.571Z",
+  "gate": {
+    "pass": false,
+    "invalid": true,
+    "aggregation": "maximum-of-all-required-samples",
+    "violations": [
+      {
+        "code": "contract.cohort-count",
+        "kind": "contract",
+        "message": "Exactly 3 cohorts are required.",
+        "context": {}
+      },
+      {
+        "code": "run.not-eligible",
+        "kind": "contract",
+        "message": "Diagnostic or altered runs cannot satisfy the release gate.",
+        "context": {}
+      },
+      {
+        "code": "cohorts.count",
+        "kind": "contract",
+        "message": "Expected 3 cohorts, found 1.",
+        "context": {}
+      },
+      {
+        "code": "threshold.maximum-long-task",
+        "kind": "gate",
+        "message": "presentation-cold cohort 1 blocked the main thread for 244.0 ms, exceeding 100.0 ms.",
+        "context": {
+          "cohort": 1,
+          "scenario": "presentation-cold",
+          "value": 244
+        }
+      },
+      {
+        "code": "threshold.maximum-long-task",
+        "kind": "gate",
+        "message": "work-warm cohort 1 blocked the main thread for 119.0 ms, exceeding 100.0 ms.",
+        "context": {
+          "cohort": 1,
+          "scenario": "work-warm",
+          "value": 119
+        }
+      },
+      {
+        "code": "threshold.maximum-long-task",
+        "kind": "gate",
+        "message": "presentation-warm cohort 1 blocked the main thread for 214.0 ms, exceeding 100.0 ms.",
+        "context": {
+          "cohort": 1,
+          "scenario": "presentation-warm",
+          "value": 214
+        }
+      },
+      {
+        "code": "scenario.coverage",
+        "kind": "contract",
+        "message": "presentation-cold requires exactly 3 samples.",
+        "context": {
+          "scenario": "presentation-cold",
+          "samples": 1
+        }
+      },
+      {
+        "code": "scenario.coverage",
+        "kind": "contract",
+        "message": "work-warm requires exactly 3 samples.",
+        "context": {
+          "scenario": "work-warm",
+          "samples": 1
+        }
+      },
+      {
+        "code": "scenario.coverage",
+        "kind": "contract",
+        "message": "presentation-warm requires exactly 3 samples.",
+        "context": {
+          "scenario": "presentation-warm",
+          "samples": 1
+        }
+      }
+    ],
+    "scenarios": {}
+  }
+}

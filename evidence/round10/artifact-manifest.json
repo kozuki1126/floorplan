@@ -1,0 +1,1138 @@
+{
+  "schemaVersion": "floorplan-round10-evidence/v1",
+  "status": "pass",
+  "capturedAt": "2026-08-07T15:30:00+09:00",
+  "generationCommand": "node scripts/audit-artifacts.mjs --captured-at 2026-08-07T15:30:00+09:00 --png evidence/round10/floorplan-3d-capture-r10.png --png-size 1600x900",
+  "environment": {
+    "node": "v22.14.0",
+    "platform": "win32",
+    "architecture": "x64"
+  },
+  "build": {
+    "path": "dist/index.html",
+    "byteLength": 3335853,
+    "sha256": "ecd99540f739e60343264fffb4e7446bdc5d5e51b75defaee38ad0b618874231"
+  },
+  "reproducibility": {
+    "glbProductionPath": "createGlbExportStaging -> exportGlbFromStaging -> THREE.GLTFExporter(binary)",
+    "identicalExports": 2,
+    "byteIdentical": true,
+    "sha256Identical": true,
+    "visualizationOnlyExcluded": true,
+    "authoredSceneIdenticalExports": 2,
+    "authoredSceneByteIdentical": true,
+    "authoredSceneSha256Identical": true,
+    "semanticExtrasRequired": true,
+    "semanticGeometryScope": "floorplan node extras + mesh reference + node matrix/TRS; mesh buffer payload is covered by the full GLB SHA-256",
+    "semanticSha256Identical": true,
+    "authoredSceneSemanticSha256Identical": true,
+    "gltfExporterWarningCount": 0
+  },
+  "artifacts": [
+    {
+      "path": "evidence/round10/deterministic-authored-export.glb",
+      "mediaType": "model/gltf-binary",
+      "role": "deterministic production exporter fixture",
+      "audit": {
+        "schemaVersion": "floorplan-artifact-audit/v1",
+        "kind": "glb",
+        "ok": true,
+        "byteLength": 4480,
+        "sha256": "3aaeefc936fe7d55045d26b5ad92e64f3c5652627d829c5dd6b7148fce9960db",
+        "issues": [],
+        "details": {
+          "version": 2,
+          "declaredLength": 4480,
+          "generator": "THREE.GLTFExporter r185",
+          "sceneCount": 1,
+          "nodeCount": 3,
+          "reachableNodeCount": 3,
+          "meshCount": 2,
+          "reachableMeshCount": 2,
+          "primitiveCount": 2,
+          "accessorCount": 8,
+          "bufferViewCount": 8,
+          "binaryByteLength": 1680,
+          "nodeNames": [
+            "Round10_DeterministicRoot",
+            "Authored_Floor",
+            "Authored_Fixture"
+          ],
+          "visualizationOnlyMarkers": 0,
+          "semanticNodeCount": 2,
+          "semanticIdentifierCount": 2,
+          "integerMillimetreValueCount": 8,
+          "semanticSha256": "15cf9eae6d641cba32c5f0842665b78584f0f19a23f1d691291d0f8c53b2e24d"
+        }
+      }
+    },
+    {
+      "path": "evidence/round10/floorplan-authored-scene-r10.glb",
+      "mediaType": "model/gltf-binary",
+      "role": "full default authored application scene (floor, spaces, walls, openings, fixtures)",
+      "audit": {
+        "schemaVersion": "floorplan-artifact-audit/v1",
+        "kind": "glb",
+        "ok": true,
+        "byteLength": 7908904,
+        "sha256": "dd2941b2ec24e4f535c697574fdcc0eb15d1f0a093740c00a9e569f62eaaee69",
+        "issues": [],
+        "details": {
+          "version": 2,
+          "declaredLength": 7908904,
+          "generator": "THREE.GLTFExporter r185",
+          "sceneCount": 1,
+          "nodeCount": 315,
+          "reachableNodeCount": 315,
+          "meshCount": 275,
+          "reachableMeshCount": 275,
+          "primitiveCount": 275,
+          "accessorCount": 1167,
+          "bufferViewCount": 1167,
+          "binaryByteLength": 3416628,
+          "nodeNames": [
+            "Floorplan_Round10_AuthoredSampleScene",
+            "Level_Model_1階_level_ground",
+            "Shell_Floor",
+            "Wall_Back",
+            "Shell_Baseboard_Batch_0_0",
+            "Wall_Right",
+            "Shell_Baseboard_Batch_1_1",
+            "Wall_Front_Right",
+            "Shell_Baseboard_Batch_2_2",
+            "Wall_Front_Left",
+            "Shell_Baseboard_Batch_2_3",
+            "Wall_Left",
+            "Shell_Baseboard_Batch_3_4",
+            "Shell_Opening_lintel_derived-entrance-opening-ground_entrance",
+            "Entrance_Header",
+            "Storefront_GlazedEntry",
+            "Storefront_EntryStile_L",
+            "Storefront_EntryStile_R",
+            "Storefront_EntryHeadRail",
+            "Storefront_DoorLeaf_1",
+            "Storefront_DoorMeetingStile_1",
+            "Storefront_DoorLeaf_2",
+            "Facade_facade-elevation-1n1ynl212qhk0h",
+            "Facade_Assembly_canopy-fascia_facade-element_facade-elevation-1n1ynl212qhk0h_entrance_derived-entrance-opening-ground_entrance_5000-7000_canopy-fascia_front-fascia",
+            "Facade_Assembly_canopy-gutter_facade-element_facade-elevation-1n1ynl212qhk0h_entrance_derived-entrance-opening-ground_entrance_5000-7000_canopy-gutter_front-gutter",
+            "Facade_Assembly_canopy-nose_facade-element_facade-elevation-1n1ynl212qhk0h_entrance_derived-entrance-opening-ground_entrance_5000-7000_canopy-nose_projecting-nose",
+            "Facade_Assembly_canopy-soffit_facade-element_facade-elevation-1n1ynl212qhk0h_entrance_derived-entrance-opening-ground_entrance_5000-7000_canopy-soffit_soffit",
+            "Facade_Assembly_canopy-support_facade-element_facade-elevation-1n1ynl212qhk0h_entrance_derived-entrance-opening-ground_entrance_5000-7000_canopy-support_left-support",
+            "Facade_Assembly_canopy-support_facade-element_facade-elevation-1n1ynl212qhk0h_entrance_derived-entrance-opening-ground_entrance_5000-7000_canopy-support_right-support",
+            "Facade_Assembly_canopy-top_facade-element_facade-elevation-1n1ynl212qhk0h_entrance_derived-entrance-opening-ground_entrance_5000-7000_canopy-top_sloped-top",
+            "Facade_Assembly_drip_facade-element_facade-elevation-1n1ynl212qhk0h_entrance_derived-entrance-opening-ground_entrance_5000-7000_drip_canopy-drip",
+            "Facade_AssemblyBatch_facade-elevation-1n1ynl212qhk0h_metal",
+            "Facade_AssemblyBatch_facade-elevation-1n1ynl212qhk0h_frame",
+            "Facade_AssemblyBatch_facade-elevation-1n1ynl212qhk0h_gasket",
+            "Facade_AssemblyBatch_facade-elevation-1n1ynl212qhk0h_glass",
+            "Facade_AssemblyBatch_facade-elevation-1n1ynl212qhk0h_panel",
+            "Facade_AssemblyBatch_facade-elevation-1n1ynl212qhk0h_reveal",
+            "Facade_SignBand_facade-elevation-1n1ynl212qhk0h",
+            "Facade_SignReveal_facade-elevation-1n1ynl212qhk0h",
+            "Facade_Signage_facade-signage-0x41b4p02avqnm",
+            "Facade_SignGlow_facade-signage-0x41b4p02avqnm",
+            "Facade_SignGlyphReturn_facade-signage-0x41b4p02avqnm_glyph_0_41",
+            "Facade_SignGlyph_facade-signage-0x41b4p02avqnm_glyph_0_41",
+            "Facade_SignGlyphReturn_facade-signage-0x41b4p02avqnm_glyph_1_54",
+            "Facade_SignGlyph_facade-signage-0x41b4p02avqnm_glyph_1_54",
+            "Facade_SignGlyphReturn_facade-signage-0x41b4p02avqnm_glyph_2_45",
+            "Facade_SignGlyph_facade-signage-0x41b4p02avqnm_glyph_2_45",
+            "Facade_SignGlyphReturn_facade-signage-0x41b4p02avqnm_glyph_3_4c",
+            "Facade_SignGlyph_facade-signage-0x41b4p02avqnm_glyph_3_4c",
+            "Facade_SignGlyphReturn_facade-signage-0x41b4p02avqnm_glyph_4_49",
+            "Facade_SignGlyph_facade-signage-0x41b4p02avqnm_glyph_4_49",
+            "Facade_SignGlyphReturn_facade-signage-0x41b4p02avqnm_glyph_5_45",
+            "Facade_SignGlyph_facade-signage-0x41b4p02avqnm_glyph_5_45",
+            "Facade_SignGlyphReturn_facade-signage-0x41b4p02avqnm_glyph_6_52",
+            "Facade_SignGlyph_facade-signage-0x41b4p02avqnm_glyph_6_52",
+            "Facade_SignGlyphReturn_facade-signage-0x41b4p02avqnm_glyph_8_54",
+            "Facade_SignGlyph_facade-signage-0x41b4p02avqnm_glyph_8_54",
+            "Facade_SignGlyphReturn_facade-signage-0x41b4p02avqnm_glyph_9_41",
+            "Facade_SignGlyph_facade-signage-0x41b4p02avqnm_glyph_9_41",
+            "Facade_SignGlyphReturn_facade-signage-0x41b4p02avqnm_glyph_10_42",
+            "Facade_SignGlyph_facade-signage-0x41b4p02avqnm_glyph_10_42",
+            "Facade_SignGlyphReturn_facade-signage-0x41b4p02avqnm_glyph_11_4c",
+            "Facade_SignGlyph_facade-signage-0x41b4p02avqnm_glyph_11_4c",
+            "Facade_SignGlyphReturn_facade-signage-0x41b4p02avqnm_glyph_12_45",
+            "Facade_SignGlyph_facade-signage-0x41b4p02avqnm_glyph_12_45",
+            "Facade_Mullion_facade-mullion-0nypuco108uyc5",
+            "Facade_Mullion_facade-mullion-0o0gm4d18z8atk",
+            "Facade_Mullion_facade-mullion-1k47z6x1bnb4re",
+            "Facade_Mullion_facade-mullion-0m44j3u07mh4k7",
+            "Facade_Mullion_facade-mullion-1oaf5x31t657j6",
+            "Facade_Mullion_facade-mullion-0yxhihy0ou6y9u",
+            "Facade_EntrancePortal_derived-entrance-opening-ground_entrance_L",
+            "Facade_EntrancePortal_derived-entrance-opening-ground_entrance_R",
+            "Facade_EntrancePortal_derived-entrance-opening-ground_entrance_Header",
+            "Facade_facade-elevation-1b2295m1r64fwj",
+            "Facade_AssemblyBatch_facade-elevation-1b2295m1r64fwj_metal",
+            "Facade_AssemblyBatch_facade-elevation-1b2295m1r64fwj_frame",
+            "Facade_AssemblyBatch_facade-elevation-1b2295m1r64fwj_gasket",
+            "Facade_AssemblyBatch_facade-elevation-1b2295m1r64fwj_glass",
+            "Facade_AssemblyBatch_facade-elevation-1b2295m1r64fwj_panel",
+            "Facade_AssemblyBatch_facade-elevation-1b2295m1r64fwj_reveal",
+            "Facade_Mullion_facade-mullion-0hponjq0dtb4cj",
+            "Facade_Mullion_facade-mullion-06448yg03rkubt",
+            "Facade_Mullion_facade-mullion-0qpx49001bb5cp",
+            "Facade_Mullion_facade-mullion-0ilie3y15r9ssz",
+            "Facade_Mullion_facade-mullion-1ry1x6e0lemtkf",
+            "Facade_Mullion_facade-mullion-052k36s0fyiz8p",
+            "Facade_Mullion_facade-mullion-1rxp7t5111q7dp",
+            "Facade_Mullion_facade-mullion-0ri2ak70a8k5tv",
+            "Facade_Mullion_facade-mullion-1y7p1nf1gwdmyb",
+            "Facade_Mullion_facade-mullion-109ogjd1d7gvfh",
+            "Facade_facade-elevation-0ks8zbi1hl8hkp",
+            "Facade_AssemblyBatch_facade-elevation-0ks8zbi1hl8hkp_metal",
+            "Facade_AssemblyBatch_facade-elevation-0ks8zbi1hl8hkp_frame",
+            "Facade_AssemblyBatch_facade-elevation-0ks8zbi1hl8hkp_gasket",
+            "Facade_AssemblyBatch_facade-elevation-0ks8zbi1hl8hkp_glass",
+            "Facade_AssemblyBatch_facade-elevation-0ks8zbi1hl8hkp_panel",
+            "Facade_AssemblyBatch_facade-elevation-0ks8zbi1hl8hkp_reveal",
+            "Facade_Mullion_facade-mullion-16rg7e81mda471",
+            "Facade_Mullion_facade-mullion-1eq5e4l0l3pfuo",
+            "Facade_Mullion_facade-mullion-0ci7y291cic97m",
+            "Facade_Mullion_facade-mullion-19cazqo0ao2863",
+            "Facade_Mullion_facade-mullion-05ebyyq048yntb",
+            "Facade_Mullion_facade-mullion-0xmby8f16094ga",
+            "Facade_Mullion_facade-mullion-0o956pq1k2pssq",
+            "Facade_facade-elevation-13zwnjg1krlub1",
+            "Facade_AssemblyBatch_facade-elevation-13zwnjg1krlub1_metal",
+            "Facade_AssemblyBatch_facade-elevation-13zwnjg1krlub1_frame",
+            "Facade_AssemblyBatch_facade-elevation-13zwnjg1krlub1_gasket",
+            "Facade_AssemblyBatch_facade-elevation-13zwnjg1krlub1_glass",
+            "Facade_AssemblyBatch_facade-elevation-13zwnjg1krlub1_panel",
+            "Facade_AssemblyBatch_facade-elevation-13zwnjg1krlub1_reveal",
+            "Facade_Mullion_facade-mullion-08c8kb00cqaakt",
+            "Facade_Mullion_facade-mullion-0uegeu21rjlz3z",
+            "Facade_Mullion_facade-mullion-0ya1meu1m0usxj",
+            "Facade_Mullion_facade-mullion-1wsxqh81ugajr1",
+            "Facade_Mullion_facade-mullion-1iie9i416yhr1d",
+            "Facade_Mullion_facade-mullion-13lp02m0z3kphj",
+            "Facade_Mullion_facade-mullion-08aiieb0qtmbxv",
+            "Facade_Mullion_facade-mullion-0x8cbzx17hwrsl",
+            "Facade_Mullion_facade-mullion-1mzj8xt02ag6w5",
+            "Facade_Mullion_facade-mullion-0klnym31okym9f",
+            "Wall_W-01",
+            "Wall_W-02",
+            "Wall_W-03",
+            "Opening_DoorSlidingLeaf_0",
+            "Wall_W-04",
+            "Wall_W-05",
+            "Opening_DoorSlidingLeaf_0",
+            "Wall_W-06",
+            "Opening_DoorSlidingLeaf_0",
+            "Wall_W-07",
+            "Wall_W-08",
+            "Wall_W-09",
+            "Wall_W-10",
+            "Wall_W-11",
+            "Wall_W-12",
+            "Zone_厨房",
+            "Zone_バックヤード",
+            "Zone_バリアフリートイレ",
+            "Zone_1階客席",
+            "Zone_メインエントランス",
+            "Fixture_FastBatch",
+            "Fixture_FastBatch_Bodies",
+            "Level_Model_2階_level_upper",
+            "Shell_Floor",
+            "Wall_Back",
+            "Shell_Baseboard_Batch_0_0",
+            "Wall_Right",
+            "Shell_Baseboard_Batch_1_1",
+            "Wall_Front",
+            "Shell_Baseboard_Batch_2_2",
+            "Wall_Left",
+            "Shell_Baseboard_Batch_3_3",
+            "Facade_facade-elevation-11o2ool1ooq7pi",
+            "Facade_AssemblyBatch_facade-elevation-11o2ool1ooq7pi_metal",
+            "Facade_AssemblyBatch_facade-elevation-11o2ool1ooq7pi_frame",
+            "Facade_AssemblyBatch_facade-elevation-11o2ool1ooq7pi_gasket",
+            "Facade_AssemblyBatch_facade-elevation-11o2ool1ooq7pi_glass",
+            "Facade_AssemblyBatch_facade-elevation-11o2ool1ooq7pi_panel",
+            "Facade_AssemblyBatch_facade-elevation-11o2ool1ooq7pi_reveal",
+            "Facade_TopCornice_facade-elevation-11o2ool1ooq7pi",
+            "Facade_Mullion_facade-mullion-02zu5611dvnsa8",
+            "Facade_Mullion_facade-mullion-18gaunc0btlaih",
+            "Facade_Mullion_facade-mullion-15vg2aw1q0uz2v",
+            "Facade_Mullion_facade-mullion-15x6u2l11j46t6",
+            "Facade_Mullion_facade-mullion-0au1svf13dx9y2",
+            "Facade_Mullion_facade-mullion-194mj9e0k64scr",
+            "Facade_Mullion_facade-mullion-03hl6n90zvvh05",
+            "Facade_facade-elevation-023xlbz1euko3y",
+            "Facade_AssemblyBatch_facade-elevation-023xlbz1euko3y_metal",
+            "Facade_AssemblyBatch_facade-elevation-023xlbz1euko3y_frame",
+            "Facade_AssemblyBatch_facade-elevation-023xlbz1euko3y_gasket",
+            "Facade_AssemblyBatch_facade-elevation-023xlbz1euko3y_glass",
+            "Facade_AssemblyBatch_facade-elevation-023xlbz1euko3y_panel",
+            "Facade_AssemblyBatch_facade-elevation-023xlbz1euko3y_reveal",
+            "Facade_TopCornice_facade-elevation-023xlbz1euko3y",
+            "Facade_Mullion_facade-mullion-1ntdy6n12wx8zc",
+            "Facade_Mullion_facade-mullion-10n38d60893h2p",
+            "Facade_Mullion_facade-mullion-0xp4i521giza4f",
+            "Facade_Mullion_facade-mullion-1l8j5u71gmxsw2",
+            "Facade_Mullion_facade-mullion-1n529kl1dvnmcy",
+            "Facade_Mullion_facade-mullion-1wyi7cg0cjnkur",
+            "Facade_Mullion_facade-mullion-03xgyzz1m0ucsd",
+            "Facade_facade-elevation-1izhc4b0owcsee",
+            "Facade_AssemblyBatch_facade-elevation-1izhc4b0owcsee_metal",
+            "Facade_AssemblyBatch_facade-elevation-1izhc4b0owcsee_frame",
+            "Facade_AssemblyBatch_facade-elevation-1izhc4b0owcsee_gasket",
+            "Facade_AssemblyBatch_facade-elevation-1izhc4b0owcsee_glass",
+            "Facade_AssemblyBatch_facade-elevation-1izhc4b0owcsee_panel",
+            "Facade_AssemblyBatch_facade-elevation-1izhc4b0owcsee_reveal",
+            "Facade_TopCornice_facade-elevation-1izhc4b0owcsee",
+            "Facade_Mullion_facade-mullion-1mj0owp149dcko",
+            "Facade_Mullion_facade-mullion-1ei28670vsniwi",
+            "Facade_Mullion_facade-mullion-1qdwv3n1r23ey2",
+            "Facade_Mullion_facade-mullion-02i55u11kdkgcw",
+            "Facade_Mullion_facade-mullion-1tedz0p07akoj0",
+            "Facade_Mullion_facade-mullion-1d3sy4j1o7foya",
+            "Facade_Mullion_facade-mullion-1juh2y41suvav8",
+            "Facade_Mullion_facade-mullion-0t57lgi1q5qebe",
+            "Facade_Mullion_facade-mullion-1djmjse1pi9an6",
+            "Facade_Mullion_facade-mullion-0guuwxw1omwuqc",
+            "Facade_facade-elevation-1xlp7c204h1pov",
+            "Facade_AssemblyBatch_facade-elevation-1xlp7c204h1pov_metal",
+            "Facade_AssemblyBatch_facade-elevation-1xlp7c204h1pov_frame",
+            "Facade_AssemblyBatch_facade-elevation-1xlp7c204h1pov_gasket",
+            "Facade_AssemblyBatch_facade-elevation-1xlp7c204h1pov_glass",
+            "Facade_AssemblyBatch_facade-elevation-1xlp7c204h1pov_panel",
+            "Facade_AssemblyBatch_facade-elevation-1xlp7c204h1pov_reveal",
+            "Facade_TopCornice_facade-elevation-1xlp7c204h1pov",
+            "Facade_Mullion_facade-mullion-1hcjzlq016nbvb",
+            "Facade_Mullion_facade-mullion-1n2hosg0gwqik5",
+            "Facade_Mullion_facade-mullion-0q4uaa41qlkuyt",
+            "Facade_Mullion_facade-mullion-00lvpyu1wlgqw7",
+            "Facade_Mullion_facade-mullion-0sw6rni0e75j8b",
+            "Facade_Mullion_facade-mullion-1dv93jw0fscned",
+            "Facade_Mullion_facade-mullion-1hax9zl1or64pd",
+            "Facade_Mullion_facade-mullion-04fsien1yfvhsv",
+            "Facade_Mullion_facade-mullion-1bjbp370ecdx8v",
+            "Facade_Mullion_facade-mullion-0xic2hd0pxgptt",
+            "Wall_W-13",
+            "Opening_DoorSlidingLeaf_0",
+            "Wall_W-14",
+            "Opening_DoorSlidingLeaf_0",
+            "Wall_W-15",
+            "Wall_W-16",
+            "Wall_W-17",
+            "Wall_W-18",
+            "Wall_W-19",
+            "Wall_W-20",
+            "Zone_2階客席",
+            "Zone_2階バックヤード",
+            "Zone_スタッフルーム",
+            "Fixture_FastBatch",
+            "Fixture_FastBatch_Bodies"
+          ],
+          "visualizationOnlyMarkers": 0,
+          "semanticNodeCount": 261,
+          "semanticIdentifierCount": 1790,
+          "integerMillimetreValueCount": 6558,
+          "semanticSha256": "468bea3e49f2fe4e80ae6fcee2c125107cb673783bb295799114cc258ad63052"
+        }
+      }
+    },
+    {
+      "path": "evidence/round10/floorplan-3d-capture-r10.png",
+      "mediaType": "image/png",
+      "role": "current-build app-native authored-scene 3D capture",
+      "audit": {
+        "schemaVersion": "floorplan-artifact-audit/v1",
+        "kind": "png",
+        "ok": true,
+        "byteLength": 505994,
+        "sha256": "a9546786eb52d7722fc8345d81d73291ca96b4d90a22d544021a91a8881387ae",
+        "issues": [],
+        "details": {
+          "width": 1600,
+          "height": 900,
+          "bitDepth": 8,
+          "colorType": 6,
+          "interlace": 0,
+          "chunkCount": 127,
+          "idatByteLength": 504449,
+          "inflatedByteLength": 5760900,
+          "expectedInflatedByteLength": 5760900,
+          "chunks": [
+            {
+              "type": "IHDR",
+              "length": 13,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 4096,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 635,
+              "crcOk": true
+            },
+            {
+              "type": "IDAT",
+              "length": 6,
+              "crcOk": true
+            },
+            {
+              "type": "IEND",
+              "length": 0,
+              "crcOk": true
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "findings": {
+    "round9ExtensionMismatches": [
+      {
+        "path": "evidence/round9/aaa-2d-fit-1280-final-r9.png",
+        "declaredExtension": ".png",
+        "detectedSignature": "JPEG/JFIF",
+        "sha256": "d02996f8a4283a0dfda9db5b4b51f87da5cbe3cd1a776291b82a5d4dbeb5648c",
+        "issue": "PNG_SIGNATURE_INVALID"
+      },
+      {
+        "path": "evidence/round9/aaa-3d-edit-fast-candidate-r9.png",
+        "declaredExtension": ".png",
+        "detectedSignature": "JPEG/JFIF",
+        "sha256": "e64099992a0433cd6274bbe4dc9f565d8cb01b295af03d14421322be8c6b595e",
+        "issue": "PNG_SIGNATURE_INVALID"
+      },
+      {
+        "path": "evidence/round9/aaa-3d-edit-fast-final-r9.png",
+        "declaredExtension": ".png",
+        "detectedSignature": "JPEG/JFIF",
+        "sha256": "81dc3dec8d675240898bca58c1391f7e5a54910677f5519488a5ad6601a885b1",
+        "issue": "PNG_SIGNATURE_INVALID"
+      },
+      {
+        "path": "evidence/round9/aaa-3d-edit-fast-interim-r9.png",
+        "declaredExtension": ".png",
+        "detectedSignature": "JPEG/JFIF",
+        "sha256": "686e6407bf8ac43e6fdeed4a11530a88b13122276b5a260d52dc79db919320c5",
+        "issue": "PNG_SIGNATURE_INVALID"
+      },
+      {
+        "path": "evidence/round9/aaa-3d-high-quality-final-r9.png",
+        "declaredExtension": ".png",
+        "detectedSignature": "JPEG/JFIF",
+        "sha256": "ac38f0d936c332c35bc3676fcf629d346dc2875ec47c7f1deacc79fb2c214f3d",
+        "issue": "PNG_SIGNATURE_INVALID"
+      },
+      {
+        "path": "evidence/round9/aaa-3d-high-quality-interim-r9.png",
+        "declaredExtension": ".png",
+        "detectedSignature": "JPEG/JFIF",
+        "sha256": "146976ed6852de2613c50e500be4b3e66c24b8f679c6ce88390db7659d96adf7",
+        "issue": "PNG_SIGNATURE_INVALID"
+      },
+      {
+        "path": "evidence/round9/aaa-3d-presentation-staging-final-r9.png",
+        "declaredExtension": ".png",
+        "detectedSignature": "JPEG/JFIF",
+        "sha256": "64752ad48ffcae8510efb3943ecc47d20752961097e4e9dd4c1f179e95157c69",
+        "issue": "PNG_SIGNATURE_INVALID"
+      },
+      {
+        "path": "evidence/round9/aaa-3d-work-authored-final-r9.png",
+        "declaredExtension": ".png",
+        "detectedSignature": "JPEG/JFIF",
+        "sha256": "936b1c758ed070ac74ae26f24928c1f5be87c1762fb44634b079864cddcf81cf",
+        "issue": "PNG_SIGNATURE_INVALID"
+      },
+      {
+        "path": "evidence/round9/aaa-accessible-dialog-final-r9.png",
+        "declaredExtension": ".png",
+        "detectedSignature": "JPEG/JFIF",
+        "sha256": "99ad160be7267c4d073b90ef8b88ddcd6a3f2549cb9e86873d1542d6aa81c4a6",
+        "issue": "PNG_SIGNATURE_INVALID"
+      },
+      {
+        "path": "evidence/round9/aaa-ui-baseline-chrome-r9.png",
+        "declaredExtension": ".png",
+        "detectedSignature": "JPEG/JFIF",
+        "sha256": "c4c21b0861e4ffe6a7e5560c7dc8135f3c7fcbcf73244422b6215ba3c25f0dfa",
+        "issue": "PNG_SIGNATURE_INVALID"
+      },
+      {
+        "path": "evidence/round9/aaa-ui-baseline-full-r9.png",
+        "declaredExtension": ".png",
+        "detectedSignature": "JPEG/JFIF",
+        "sha256": "d0833449c4406e051b44e7cd805b78e8c9cb5a35be6320b90be2eeed1fb97f99",
+        "issue": "PNG_SIGNATURE_INVALID"
+      },
+      {
+        "path": "evidence/round9/aaa-ui-baseline-r9.png",
+        "declaredExtension": ".png",
+        "detectedSignature": "JPEG/JFIF",
+        "sha256": "916e6603c564aa68f4a29fdfafaaedf8a73ba0bdfa131e19f8917d73e954b7e5",
+        "issue": "PNG_SIGNATURE_INVALID"
+      },
+      {
+        "path": "evidence/round9/aaa-ui-baseline-wide-clip-r9.png",
+        "declaredExtension": ".png",
+        "detectedSignature": "JPEG/JFIF",
+        "sha256": "887c4f88b0a48f35877de9c5b2c18c856ba3b50d0e11b13ef2b725a086a57084",
+        "issue": "PNG_SIGNATURE_INVALID"
+      },
+      {
+        "path": "evidence/round9/aaa-ui-mobile-375-r9.png",
+        "declaredExtension": ".png",
+        "detectedSignature": "JPEG/JFIF",
+        "sha256": "6e5d9c1608471002fb75b706402a951793a5df8ed6670921b6b3c3ad56ce3ec3",
+        "issue": "PNG_SIGNATURE_INVALID"
+      },
+      {
+        "path": "evidence/round9/aaa-ui-mobile-375-right-drawer-r9.png",
+        "declaredExtension": ".png",
+        "detectedSignature": "JPEG/JFIF",
+        "sha256": "367dc96d6eb8af3cc28454c76bca68ebecb1fb8a0cddc54aec1888248f280451",
+        "issue": "PNG_SIGNATURE_INVALID"
+      },
+      {
+        "path": "evidence/round9/aaa-ui-narrow-880-left-drawer-r9.png",
+        "declaredExtension": ".png",
+        "detectedSignature": "JPEG/JFIF",
+        "sha256": "7483907d7835602c5a9286e10d0030795235bd1baf137bcbbf4d36609d15d95b",
+        "issue": "PNG_SIGNATURE_INVALID"
+      },
+      {
+        "path": "evidence/round9/aaa-ui-narrow-880-r9.png",
+        "declaredExtension": ".png",
+        "detectedSignature": "JPEG/JFIF",
+        "sha256": "024fab6b8c2ae8f788e502b67d2b9b7c1cdcdfc8b336282f1cc00023f08db289",
+        "issue": "PNG_SIGNATURE_INVALID"
+      },
+      {
+        "path": "evidence/round9/aaa-ui-rightpanel-baseline-r9.png",
+        "declaredExtension": ".png",
+        "detectedSignature": "JPEG/JFIF",
+        "sha256": "d89ff3a3bbddc185637cc8e8797965967dddc8afa36e0f6acc77bbf707934257",
+        "issue": "PNG_SIGNATURE_INVALID"
+      },
+      {
+        "path": "evidence/round9/aaa-ui-workspace-baseline-r9.png",
+        "declaredExtension": ".png",
+        "detectedSignature": "JPEG/JFIF",
+        "sha256": "de4abfc7d435dbb665ca9be150e5e6ca35906193c89dfbc77da9d8c06e771890",
+        "issue": "PNG_SIGNATURE_INVALID"
+      }
+    ],
+    "policy": "Extension/signature mismatches are hard failures and are never promoted as PNG evidence."
+  }
+}

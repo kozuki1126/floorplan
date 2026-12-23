@@ -1,0 +1,258 @@
+openapi: 3.1.0
+info:
+  title: StoreDraft Studio API
+  version: 1.0.0
+  description: 店舗計画、レイアウト生成、検証、成果物出力を提供する本番版APIドラフト
+servers:
+  - url: https://api.example.com/v1
+security:
+  - bearerAuth: []
+paths:
+  /projects:
+    get:
+      summary: プロジェクト一覧
+      parameters:
+        - name: cursor
+          in: query
+          schema: { type: string }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: '#/components/schemas/Project' }
+                  nextCursor: { type: [string, 'null'] }
+    post:
+      summary: プロジェクト作成
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ProjectInput' }
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Project' }
+  /projects/{projectId}:
+    parameters:
+      - $ref: '#/components/parameters/ProjectId'
+    get:
+      summary: プロジェクト詳細
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Project' }
+    patch:
+      summary: プロジェクト更新
+      requestBody:
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ProjectPatch' }
+      responses:
+        '200': { description: Updated }
+    delete:
+      summary: プロジェクト削除
+      responses:
+        '204': { description: Deleted }
+  /projects/{projectId}/layouts:
+    parameters:
+      - $ref: '#/components/parameters/ProjectId'
+    get:
+      summary: レイアウト版一覧
+      responses:
+        '200': { description: OK }
+    post:
+      summary: 手動レイアウト保存
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/LayoutInput' }
+      responses:
+        '201': { description: Created }
+  /projects/{projectId}/generations:
+    parameters:
+      - $ref: '#/components/parameters/ProjectId'
+    post:
+      summary: レイアウト生成ジョブ開始
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                count: { type: integer, minimum: 1, maximum: 12, default: 4 }
+                seed: { type: integer }
+                objectives:
+                  type: array
+                  items: { type: string }
+      responses:
+        '202':
+          description: Accepted
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Job' }
+  /projects/{projectId}/layouts/{layoutId}/validate:
+    parameters:
+      - $ref: '#/components/parameters/ProjectId'
+      - $ref: '#/components/parameters/LayoutId'
+    post:
+      summary: レイアウト検証
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                rulePacks:
+                  type: array
+                  items: { type: string }
+      responses:
+        '200':
+          description: Validation result
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  issues:
+                    type: array
+                    items: { $ref: '#/components/schemas/ValidationIssue' }
+  /projects/{projectId}/exports:
+    parameters:
+      - $ref: '#/components/parameters/ProjectId'
+    post:
+      summary: 成果物生成ジョブ開始
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [layoutId, formats]
+              properties:
+                layoutId: { type: string, format: uuid }
+                formats:
+                  type: array
+                  minItems: 1
+                  items:
+                    enum: [pdf, svg, png, dxf, glb, ifc, csv, json, md, yaml, zip]
+      responses:
+        '202':
+          description: Accepted
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Job' }
+  /jobs/{jobId}:
+    get:
+      summary: ジョブ状態
+      parameters:
+        - name: jobId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Job' }
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  parameters:
+    ProjectId:
+      name: projectId
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+    LayoutId:
+      name: layoutId
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+  schemas:
+    ProjectInput:
+      type: object
+      required: [name, storeType, frontage, depth]
+      properties:
+        name: { type: string, minLength: 1, maxLength: 120 }
+        storeType: { enum: [restaurant, apparel, retail, supermarket] }
+        frontage: { type: number, minimum: 1 }
+        depth: { type: number, minimum: 1 }
+        ceilingHeight: { type: number, minimum: 2 }
+        expectedCustomers: { type: integer, minimum: 0 }
+        staffCount: { type: integer, minimum: 0 }
+        budgetYen: { type: integer, minimum: 0 }
+        preferredStyle: { type: string, maxLength: 300 }
+        aisleWidth: { type: number, minimum: 0.6 }
+        notes: { type: string, maxLength: 5000 }
+    ProjectPatch:
+      allOf:
+        - $ref: '#/components/schemas/ProjectInput'
+    Project:
+      allOf:
+        - $ref: '#/components/schemas/ProjectInput'
+        - type: object
+          required: [id, createdAt, updatedAt]
+          properties:
+            id: { type: string, format: uuid }
+            createdAt: { type: string, format: date-time }
+            updatedAt: { type: string, format: date-time }
+    Zone:
+      type: object
+      required: [id, name, kind, x, y, width, depth]
+      properties:
+        id: { type: string, format: uuid }
+        name: { type: string }
+        kind: { type: string }
+        x: { type: number }
+        y: { type: number }
+        width: { type: number, exclusiveMinimum: 0 }
+        depth: { type: number, exclusiveMinimum: 0 }
+        locked: { type: boolean }
+        required: { type: boolean }
+        notes: { type: string }
+    LayoutInput:
+      type: object
+      required: [zones]
+      properties:
+        source: { enum: [manual, template, generated] }
+        zones:
+          type: array
+          items: { $ref: '#/components/schemas/Zone' }
+    ValidationIssue:
+      type: object
+      required: [severity, code, title, detail]
+      properties:
+        severity: { enum: [error, warning, info] }
+        code: { type: string }
+        title: { type: string }
+        detail: { type: string }
+        zoneId: { type: [string, 'null'], format: uuid }
+        rulePack: { type: string }
+        ruleVersion: { type: string }
+    Job:
+      type: object
+      required: [id, type, status]
+      properties:
+        id: { type: string, format: uuid }
+        type: { enum: [layout_generation, validation, export] }
+        status: { enum: [queued, running, succeeded, failed] }
+        progress: { type: number, minimum: 0, maximum: 1 }
+        resultUrls:
+          type: array
+          items: { type: string, format: uri }
+        error: { type: [string, 'null'] }
