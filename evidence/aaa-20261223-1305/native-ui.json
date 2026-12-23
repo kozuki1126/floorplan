@@ -1,0 +1,89 @@
+{
+  "distSha256": "9bdcb6c486844a98270550c7868c60ce71582b0b5204e72388c157a436cb00e8",
+  "assetSha256": "705859afede9bd4b42c32b9048cc81c8ebddc19dcbd5c41d8772f8fe9fc181ff",
+  "environment": "VM Chromium SwiftShader, actual UI and GLB export; no native GPU quality claim",
+  "mismatchStatus": "GLBモデルの読み込みに失敗: 実寸GLBと選択什器の寸法または設置方式が一致しません。GLB: 750×650×1910 mm / floor、什器: 1200×800×720 mm / floor。既存の什器は変更していません。対応するプリセットを選択してください。",
+  "mismatchRejected": true,
+  "unselectedBeforeImport": true,
+  "assetImportStatus": "GLBモデル「hoshizaki-hr75bt3.glb」を読み込みました",
+  "authoredFixtures": [
+    {
+      "assetPresetId": "hoshizaki-hr75bt3",
+      "color": "#8fb7c9",
+      "depth": 0.65,
+      "fixtureTypeId": "type_fix_mxzm3usf_62cdz",
+      "height": 1.91,
+      "id": "fix_mxzm3usf_62cdz",
+      "kind": "fridge",
+      "levelId": "level_ground",
+      "locked": false,
+      "manufacturer": "ホシザキ",
+      "model": "HR-75BT3",
+      "name": "縦型業務用冷蔵庫",
+      "placementMode": "floor",
+      "rotation": 0,
+      "shapeKey": "fridge-vertical",
+      "sourceUrl": "https://www.hoshizaki.co.jp/p/f-refrigerator/vertical/re-lineup/",
+      "width": 0.75,
+      "x": 5.65,
+      "y": 8.95
+    }
+  ],
+  "nativeAuthoredPass": true,
+  "assetCount": 1,
+  "nativeNodes": [
+    {
+      "name": "Imported_hoshizaki-hr75bt3_glb_fix_mxzm3usf_62cdz",
+      "extras": {
+        "selectableType": "fixture",
+        "selectableId": "fix_mxzm3usf_62cdz",
+        "importedAssetId": "asset_mxzm3usf_54cna",
+        "levelId": "level_ground",
+        "levelElevation": 0,
+        "importedAssetTransformAuditVersion": "imported-fixture-transform-v1",
+        "importedAssetSourceUnit": "m",
+        "importedAssetTargetUnit": "mm",
+        "importedAssetRenderableMeshCount": 25,
+        "importedAssetSourceVertexCount": 7448,
+        "importedAssetRenderedTriangleCount": 4700,
+        "importedAssetSourceBoundsMm": {
+          "minX": -375,
+          "minY": 0,
+          "minZ": -325,
+          "maxX": 375,
+          "maxY": 1910,
+          "maxZ": 325
+        },
+        "importedAssetSourceSizeMm": {
+          "width": 750,
+          "height": 1910,
+          "depth": 650
+        },
+        "importedAssetFittedSizeMm": {
+          "width": 750,
+          "height": 1910,
+          "depth": 650
+        },
+        "importedAssetTargetEnvelopeMm": {
+          "width": 750,
+          "height": 1910,
+          "depth": 650
+        },
+        "importedAssetUniformScaleMicrounits": 1000000,
+        "importedAssetScalePolicy": "manufacturer-envelope-native",
+        "importedAssetVerifiedPresetId": "hoshizaki-hr75bt3",
+        "importedAssetVerifiedSha256": "705859afede9bd4b42c32b9048cc81c8ebddc19dcbd5c41d8772f8fe9fc181ff",
+        "importedAssetVerifiedLod": "near",
+        "importedAssetInstallationStatus": "unverified",
+        "importedAssetAppearanceStatus": "illustrative-unverified",
+        "importedAssetPlacementBaseElevationMm": 0,
+        "importedAssetWorldBaseElevationMm": 0,
+        "importedAssetRotationMilliDegrees": 0
+      }
+    }
+  ],
+  "nativePass": true,
+  "exportBytes": 21433852,
+  "recordedFrames": 27,
+  "errors": []
+}
