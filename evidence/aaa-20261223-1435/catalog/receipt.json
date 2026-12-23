@@ -1,0 +1,162 @@
+{
+  "distSha256": "b35eeb2cb0065fd9342ba179ad5a8efd77bcbee67d757e3b0a698844e734dfe1",
+  "environment": "VM Chromium SwiftShader; actual offline-file or local web UI and GLB export",
+  "urlType": "file",
+  "finalDocAssets": [
+    {
+      "byteLength": 125044,
+      "id": "builtin-maruzen-bsm1-126rn-0.1.0-near-62f31a7ad8dd",
+      "mimeType": "model/gltf-binary",
+      "name": "BSM1-126RN（組込・実寸独自モデル）",
+      "storageKey": "builtin:maruzen-bsm1-126rn-0.1.0-near-62f31a7ad8dd",
+      "updatedAt": "2026-12-23T00:00:00.000Z"
+    }
+  ],
+  "fixture": [
+    {
+      "assetPresetId": "maruzen-bsm1-126rn",
+      "color": "#9aa9a8",
+      "depth": 0.6,
+      "fixtureTypeId": "type_fix_mxzpcfh2_31vr5",
+      "height": 0.8,
+      "id": "fix_mxzpcfh2_31vr5",
+      "kind": "sink",
+      "levelId": "level_ground",
+      "locked": false,
+      "manufacturer": "マルゼン",
+      "model": "BSM1-126RN",
+      "name": "一槽水切付シンク 右水切（BGなし）",
+      "placementMode": "floor",
+      "rotation": 0,
+      "shapeKey": "sink-single",
+      "sourceUrl": "https://www.maruzen-kitchen.co.jp/pdf/syouninzu/BSM1-126RN.pdf",
+      "width": 1.2,
+      "x": 5.4,
+      "y": 8.95
+    }
+  ],
+  "fixtureType": [
+    {
+      "assetModelId": "builtin-maruzen-bsm1-126rn-0.1.0-near-62f31a7ad8dd",
+      "depth": 0.6,
+      "frontClearance": 0.9,
+      "height": 0.8,
+      "id": "type_fix_mxzpcfh2_31vr5",
+      "manufacturer": "マルゼン",
+      "model": "BSM1-126RN",
+      "name": "一槽水切付シンク 右水切（BGなし）",
+      "sideClearance": 0.1,
+      "utilities": [],
+      "width": 1.2
+    }
+  ],
+  "directAttachPass": true,
+  "nativeNodes": [
+    {
+      "name": "Imported_BSM1-126RN_組込_実寸独自モデル__fix_mxzpcfh2_31vr5",
+      "extras": {
+        "selectableType": "fixture",
+        "selectableId": "fix_mxzpcfh2_31vr5",
+        "importedAssetId": "builtin-maruzen-bsm1-126rn-0.1.0-near-62f31a7ad8dd",
+        "levelId": "level_ground",
+        "levelElevation": 0,
+        "importedAssetTransformAuditVersion": "imported-fixture-transform-v1",
+        "importedAssetSourceUnit": "m",
+        "importedAssetTargetUnit": "mm",
+        "importedAssetRenderableMeshCount": 3,
+        "importedAssetSourceVertexCount": 3354,
+        "importedAssetRenderedTriangleCount": 2284,
+        "importedAssetSourceBoundsMm": {
+          "minX": -600,
+          "minY": 0,
+          "minZ": -300,
+          "maxX": 600,
+          "maxY": 800,
+          "maxZ": 300
+        },
+        "importedAssetSourceSizeMm": {
+          "width": 1200,
+          "height": 800,
+          "depth": 600
+        },
+        "importedAssetFittedSizeMm": {
+          "width": 1200,
+          "height": 800,
+          "depth": 600
+        },
+        "importedAssetTargetEnvelopeMm": {
+          "width": 1200,
+          "height": 800,
+          "depth": 600
+        },
+        "importedAssetUniformScaleMicrounits": 1000000,
+        "importedAssetScalePolicy": "manufacturer-envelope-native",
+        "importedAssetVerifiedPresetId": "maruzen-bsm1-126rn",
+        "importedAssetVerifiedSha256": "62f31a7ad8dd5f201adbb4635b3b754bfcc9904a629438454fc63947ceec4740",
+        "importedAssetVerifiedLod": "near",
+        "importedAssetFrontCorrectionMilliDegrees": 180000,
+        "importedAssetInstallationStatus": "unverified",
+        "importedAssetAppearanceStatus": "illustrative-unverified",
+        "importedAssetPlacementBaseElevationMm": 0,
+        "importedAssetWorldBaseElevationMm": 0,
+        "importedAssetRotationMilliDegrees": 0
+      }
+    }
+  ],
+  "blendMaterials": [
+    null,
+    null,
+    "FacadeMaterial_facade-pbr-v1_porcelain_glass_neutral",
+    "FacadeSignGlow_facade-signage-0x41b4p02avqnm",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "FacadeMaterial_facade-pbr-v1_porcelain_glass_neutral",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "nativePass": true,
+  "exportBytes": 21281480,
+  "recordedFrames": 15,
+  "errors": []
+}
