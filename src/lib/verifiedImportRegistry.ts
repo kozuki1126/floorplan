@@ -19,6 +19,7 @@ export interface VerifiedNativeAsset extends VerifiedImportManifest {
 const refrigerator = { presetId: 'hoshizaki-hr75bt3', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 750, depth: 650, height: 1910 }), placementMode: 'floor' as const };
 const stove = { presetId: 'maruzen-m822e', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 600, depth: 320, height: 164 }), placementMode: 'surface' as const };
 const showcase = { presetId: 'hoshizaki-ssb48dt', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 485, depth: 450, height: 1410 }), placementMode: 'floor' as const };
+const rts = { presetId: 'hoshizaki-rts120std', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 1200, depth: 450, height: 800 }), placementMode: 'floor' as const };
 const rack = { presetId: 'tanico-tre-pr-150', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 1500, depth: 600, height: 1850 }), placementMode: 'floor' as const };
 const worktableNB = { presetId: 'tanico-tre-wt180nb', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 1800, depth: 600, height: 850 }), placementMode: 'floor' as const };
 // Manufacturer product table plus individual drawing verify the no-backguard RN envelope; R is separate.
@@ -29,6 +30,10 @@ const teraoka104 = { presetId: 'teraoka-web3800p-g3-customer104', revision: '0.1
 const panasonicLX = { presetId: 'panasonic-cslx903d2', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 799, depth: 385, height: 295 }), placementMode: 'wall' as const };
 const common = { fidelity: Object.freeze({ dimensions: 'manufacturer-listing-verified' }), coordinateSystem: Object.freeze({ anchor: 'support-plane-centered' }) };
 const VERIFIED_NATIVE_ASSETS: readonly VerifiedNativeAsset[] = Object.freeze([
+  // Separate transparent front panes and exact physical envelope; far is the original compact revision.
+  Object.freeze({ ...common, ...rts, lod: 'near' as const, byteLength: 349308, sha256: '3bd7ec16ccb22a82d1ad1f3895ce6d2933549f211ad61bd8daec112424c63e83' }),
+  Object.freeze({ ...common, ...rts, lod: 'mid' as const, byteLength: 105240, sha256: 'f8604964522cd4fc7ec2dc3c51d7fff7d45e08c32f94a9adfbe8f54bbc631e28' }),
+  Object.freeze({ ...common, ...rts, revision: '0.1.0', lod: 'far' as const, byteLength: 32512, sha256: '44f76c7be8ab1467996f5c30df256b99e52f686f48ab30d002cf29f8db9f7298' }),
   // Raw world positions/normals and materials batch-normalized; actual wall placement is separately validated.
   Object.freeze({ ...common, ...panasonicLX, lod: 'near' as const, byteLength: 23988, sha256: '2b1fc7470cb1eb5178d52398f1a095f295188d4ec99e3670db9c616ae4911a97' }),
   Object.freeze({ ...common, ...panasonicLX, lod: 'mid' as const, byteLength: 12956, sha256: 'e6eb3cff847bd57010ac19356a9acb43e14f5119f820f1bbae0a36e241bc743e' }),

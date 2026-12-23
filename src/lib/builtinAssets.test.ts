@@ -6,7 +6,7 @@ import { getAssetBlob, putAssetBlob, deleteAssetBlob } from './assetStore';
 import { authenticateVerifiedNativeAsset } from './verifiedImportRegistry';
 
 describe('immutable offline original model catalogue',()=>{
-  it.each([['panasonic-cslx903d2','near'],['panasonic-cslx903d2','far'],['teraoka-web3800p-g3-customer104','near'],['teraoka-web3800p-g3-customer104','far'],['ikea-sandsberg-chair-80605430-black','near'],['ikea-sandsberg-chair-80605430-black','far'],['ikea-sandsberg-09420394-black','near'],['ikea-sandsberg-09420394-black','far'],['hoshizaki-hr75bt3','near'],['hoshizaki-hr75bt3','far'],['maruzen-m822e','near'],['maruzen-m822e','far'],['hoshizaki-ssb48dt','near'],['hoshizaki-ssb48dt','far'],['tanico-tre-pr-150','near'],['tanico-tre-wt180nb','near'],['tanico-tre-pr-150','far'],['tanico-tre-wt180nb','far'],['maruzen-bsm1-126rn','near'],['maruzen-bsm1-126rn','far']] as const)('authenticates actual compiled model %s / %s',async(id,lod)=>{
+  it.each([['hoshizaki-rts120std','near'],['hoshizaki-rts120std','far'],['panasonic-cslx903d2','near'],['panasonic-cslx903d2','far'],['teraoka-web3800p-g3-customer104','near'],['teraoka-web3800p-g3-customer104','far'],['ikea-sandsberg-chair-80605430-black','near'],['ikea-sandsberg-chair-80605430-black','far'],['ikea-sandsberg-09420394-black','near'],['ikea-sandsberg-09420394-black','far'],['hoshizaki-hr75bt3','near'],['hoshizaki-hr75bt3','far'],['maruzen-m822e','near'],['maruzen-m822e','far'],['hoshizaki-ssb48dt','near'],['hoshizaki-ssb48dt','far'],['tanico-tre-pr-150','near'],['tanico-tre-wt180nb','near'],['tanico-tre-pr-150','far'],['tanico-tre-wt180nb','far'],['maruzen-bsm1-126rn','near'],['maruzen-bsm1-126rn','far']] as const)('authenticates actual compiled model %s / %s',async(id,lod)=>{
     const asset=builtinAssetForPreset(id,lod)!;
     expect(asset).not.toBeNull();
     expect(builtinAssetForPreset(id,lod)).toEqual(asset);
@@ -18,6 +18,17 @@ describe('immutable offline original model catalogue',()=>{
     await expect(putAssetBlob(asset.storageKey,new Blob(['bad']))).rejects.toThrow('読み取り専用');
     await deleteAssetBlob(asset.storageKey);
     expect((await getBuiltinAssetBlob(asset.storageKey))?.size).toBe(asset.byteLength);
+  });
+  it.each([['near',4312,'0.1.1'],['far',304,'0.1.0']] as const)('retains RTS exact envelope and independently loadable glass %s',async(lod,triangles,revision)=>{
+    const id='hoshizaki-rts120std',asset=builtinAssetForPreset(id,lod)!;
+    const gltf=await new GLTFLoader().parseAsync(await (await getBuiltinAssetBlob(asset.storageKey))!.arrayBuffer(),'');
+    gltf.scene.updateMatrixWorld(true);
+    const box=new Box3().setFromObject(gltf.scene,true), size=box.getSize(new Vector3()).multiplyScalar(1000);
+    expect(size.x).toBeCloseTo(1200,2);expect(size.y).toBeCloseTo(800,2);expect(size.z).toBeCloseTo(450,2);
+    expect(box.min.y).toBeCloseTo(0,6);expect(box.getCenter(new Vector3()).x).toBeCloseTo(0,6);expect(box.getCenter(new Vector3()).z).toBeCloseTo(0,6);
+    let count=0,draws=0,panes=0;gltf.scene.traverse(o=>{if(o instanceof Mesh){count+=(o.geometry.index?.count??o.geometry.getAttribute('position').count)/3;draws++;if(o.userData.assetRole==='glassPane')panes++;}});
+    expect(count).toBe(triangles);expect(draws).toBe(4);expect(panes).toBe(2);
+    expect(builtinManifestForPreset(id,lod)?.revision).toBe(revision);
   });
   it.each([['near',488,4],['far',104,3]] as const)('retains wall-type Panasonic exterior %s',async(lod,triangleCount,drawCount)=>{
     const asset=builtinAssetForPreset('panasonic-cslx903d2',lod)!;

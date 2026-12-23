@@ -1,3 +1,5 @@
+import rtsNearUrl from '../assets/builtin/hoshizaki-rts120std-v0.1.1-near.glb?inline';
+import rtsFarUrl from '../assets/builtin/hoshizaki-rts120std-v0.1.0-far.glb?inline';
 import airconNearUrl from '../assets/builtin/panasonic-cslx903d2-v0.1.2-near.glb?inline';
 import airconFarUrl from '../assets/builtin/panasonic-cslx903d2-v0.1.2-far.glb?inline';
 import teraoka104ImprovedNearUrl from '../assets/builtin/teraoka-web3800p-g3-customer104-v0.1.1-near.glb?inline';
@@ -44,6 +46,8 @@ function record(presetId:string,lod:VerifiedNativeAsset['lod'],name:string,url:s
   };
 }
 const records=Object.freeze([
+  record('hoshizaki-rts120std','near','RTS-120STD（組込・実寸独自モデル）',rtsNearUrl),
+  record('hoshizaki-rts120std','far','RTS-120STD（組込・軽量独自モデル）',rtsFarUrl),
   record('panasonic-cslx903d2','near','CS-LX903D2（組込・実寸独自モデル・壁付）',airconNearUrl),
   record('panasonic-cslx903d2','far','CS-LX903D2（組込・軽量独自モデル・壁付）',airconFarUrl),
   record('teraoka-web3800p-g3-customer104','near','Web3800P G3 10.4型（組込・実寸独自モデル・要支持面）',teraoka104ImprovedNearUrl,'0.1.1'),

@@ -1,0 +1,7 @@
+{
+  "distSha256": "d4eae27b7d62c71159271a58da61f47c95960887187541da7af51a0e628ed986",
+  "sceneSha256": "08ce9816b258d40ba7b59a873749fe9b3708a6e1670a5c4faba651565222d9b7",
+  "errors": [
+    "Locator.click: Timeout 10000ms exceeded.\nCall log:\n  - waiting for get_by_role(\"button\", name=re.compile(r\"^壁 背面壁\"))\n    - locator resolved to <path fill=\"none\" role=\"button\" tabindex=\"-1\" stroke-width=\"0.36\" stroke=\"transparent\" aria-pressed=\"false\" stroke-linecap=\"butt\" d=\"M 0 0.06 L 9.94 0.06\" data-editor-entity=\"wall\" data-wall-hit-segments=\"1\" aria-label=\"壁 背面壁（表示検証）、長さ9.88m\" id=\"floorplan-editor-wall-qa-back-wall\"></path>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    19 × waiting for element to be visible, enabled and stable\n       - element is not visible\n     - retrying click action\n       - waiting 500ms\n"
+  ]
+}
