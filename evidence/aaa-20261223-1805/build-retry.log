@@ -1,0 +1,16 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> floorplan@3.0.0 build
+> tsc --noEmit -p tsconfig.app.json && vite build
+
+vite v8.1.4 building client environment for production...
+[2Ktransforming...✓ 2113 modules transformed.
+rendering chunks...
+[plugin vite:singlefile] 
+
+[plugin vite:singlefile] Inlining: index-k2ldGCQP.js
+[plugin vite:singlefile] Inlining: style-CIcYaM0U.css
+computing gzip size...
+dist/index.html  9,478.47 kB │ gzip: 2,391.39 kB
+
+✓ built in 4.24s
