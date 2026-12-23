@@ -23,6 +23,12 @@ describe('complete building equipment schedule',()=>{
     expect(entries[2]!.lines.join(' ')).toContain('H未設定');
     expect(entries[3]!.lines.join(' ')).toContain('壁付: 要確認 [missing]');
     expect(entries[3]!.lines.join(' ')).not.toContain('FL+');
+    expect(entries.map(e=>e.mountNeedsReview)).toEqual([false,false,false,true]);
+    const detached={...doc.fixtures[1]!,id:'detached',name:'要確認との文字を含む名称',supportFixtureId:undefined};
+    doc.fixtures.push(detached,{...base,id:'floor-note',name:'要確認との文字を含む床置き名称'});
+    const review=equipmentScheduleEntries(doc);
+    expect(review.find(e=>e.fixtureId==='detached')?.mountNeedsReview).toBe(true);
+    expect(review.find(e=>e.fixtureId==='floor-note')?.mountNeedsReview).toBe(false);
     const lineage=pdfArtifactLineage(doc,'a4-building-equipment-schedule');
     expect(lineage.levelId).toBe('building');
     expect(lineage.fileId).not.toBe(pdfArtifactLineage(doc,'a4-building-report').fileId);

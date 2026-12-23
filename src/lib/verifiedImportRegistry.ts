@@ -19,6 +19,7 @@ export interface VerifiedNativeAsset extends VerifiedImportManifest {
 const refrigerator = { presetId: 'hoshizaki-hr75bt3', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 750, depth: 650, height: 1910 }), placementMode: 'floor' as const };
 const stove = { presetId: 'maruzen-m822e', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 600, depth: 320, height: 164 }), placementMode: 'surface' as const };
 const showcase = { presetId: 'hoshizaki-ssb48dt', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 485, depth: 450, height: 1410 }), placementMode: 'floor' as const };
+const digitalSignage = { presetId: 'first-comabo-cm691-yellow-open', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 330, depth: 380, height: 887 }), placementMode: 'floor' as const };
 const shoeMirrorStool = { presetId: 'storeexpress-61-139-7-1-shoe-mirror-stool', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 760, depth: 355, height: 400 }), placementMode: 'floor' as const };
 const fittingRoom = { presetId: 'storeexpress-61-427-34-1-white-curtainless', revision: '0.1.3', dimensionsMm: Object.freeze({ width: 870, depth: 900, height: 2100 }), placementMode: 'floor' as const };
 const garmentRack = { presetId: 'storeexpress-61-818-91-2-black-min1160', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 1250, depth: 470, height: 1160 }), placementMode: 'floor' as const };
@@ -68,6 +69,9 @@ const common = { fidelity: Object.freeze({ dimensions: 'manufacturer-listing-ver
 const VERIFIED_NATIVE_ASSETS: readonly VerifiedNativeAsset[] = Object.freeze([
   // Independent three-seat bench original procedural wood texture; no load/capacity certification.
   // Authored v0.1.1 untextured far has identical geometric triangle positions; safe fast-view fallback only.
+  Object.freeze({ ...common, ...digitalSignage, lod: 'near' as const, byteLength: 104400, sha256: '0ad68a4830ea162c106ef2cf6d74766cc9fabb1ed81d06911146b69b63ca2524' }),
+  Object.freeze({ ...common, ...digitalSignage, lod: 'mid' as const, byteLength: 67720, sha256: '3a3bda0ce7153d46d7a0d800835db03fff43c9286ebed7cc626b1ac371883be5' }),
+  Object.freeze({ ...common, ...digitalSignage, lod: 'far' as const, byteLength: 30688, sha256: 'f7a9f5f7d7fd1b1464d511c09e5d4556e67eb20b3b62131df3273c8d6459a7b4' }),
   Object.freeze({ ...common, ...shoeMirrorStool, lod: 'near' as const, byteLength: 121396, sha256: '5d3cf7f97c4fee707f6db2981ba562b7fccc98f7b8dd74319b5fdf6e843b90f3' }),
   Object.freeze({ ...common, ...shoeMirrorStool, lod: 'mid' as const, byteLength: 69708, sha256: '4850af14c8838ce04a91017133a9d01e1f11474cac6c029bdc2e339870af43c4' }),
   Object.freeze({ ...common, ...shoeMirrorStool, lod: 'far' as const, byteLength: 28216, sha256: '925b0fddaf20cbac93460d4ce31635085e5fc98a52215ece55806171a9e4ec7d' }),

@@ -1840,3 +1840,11 @@ it('draws shoe-fitting stool center cushion and two distinct end mirrors',()=>{
   expect(svg.match(/<rect data-role="fixture-shoe-stool-seat"[^>]+>/g)).toHaveLength(1);
   expect(svg.match(/<rect data-role="fixture-shoe-stool-end-mirror"[^>]+>/g)).toHaveLength(2);
 });
+
+it('draws the A-frame signage front and rear independently with front screen mark',()=>{
+  const p:Fixture={...fixture,id:'signage-test',kind:'custom',phase:'new',name:'CM-691',assetPresetId:'first-comabo-cm691-yellow-open',shapeKey:'signage-digital-a-frame-open',placementMode:'floor',width:.330,depth:.380,height:.887,rotation:180};
+  const svg=buildPlanSvg(floorplan({zones:[],fixtures:[p]}));
+  expect(svg.match(/<rect data-role="fixture-signage-front-panel"[^>]+>/g)).toHaveLength(1);
+  expect(svg.match(/<rect data-role="fixture-signage-rear-panel"[^>]+>/g)).toHaveLength(1);
+  expect(svg.match(/<line data-role="fixture-signage-screen-front"[^>]+>/g)).toHaveLength(1);
+});

@@ -1340,13 +1340,20 @@ export async function equipmentSchedulePdfBlob(floorplan:FloorplanDocument):Prom
       if(row.cells.some(cell=>cell.bold)){ctx.fillStyle='#e8efec';ctx.fillRect(56,y-26,1128,31);}
       for(const cell of row.cells){
         const x=cell.column==='right'?636:60;
-        const candidate=numericTextReady?equipmentNativeCellText(entryById.get(row.fixtureId),cell):null;
+        const entry=entryById.get(row.fixtureId);
+        const mountReview=cell.sourceIndex===5&&entry?.mountNeedsReview===true;
+        if(mountReview){
+          const cellWidth=cell.column==='full'?1120:544;
+          ctx.fillStyle='#fff0cf';ctx.fillRect(x-4,y-25,cellWidth+8,30);
+          ctx.fillStyle='#ac6d17';ctx.fillRect(x-7,y-25,3,30);
+        }
+        const candidate=numericTextReady?equipmentNativeCellText(entry,cell):null;
         if(candidate){
           pdf.setFont('FloorplanDraftJP','normal');pdf.setFontSize(fontPt);
           const cellWidth=cell.column==='full'?1120:544;
           if(pdf.getTextWidth(candidate)<=(cellWidth-6)*sx){nativeCells.push({text:candidate,x:x*sx,y:y*sy});continue;}
         }
-        font(24,cell.bold);ctx.fillStyle='#26332d';ctx.fillText(cell.text,x,y);
+        font(24,cell.bold);ctx.fillStyle=mountReview?'#76450b':'#26332d';ctx.fillText(cell.text,x,y);
       }
     }
     ctx.strokeStyle='#b6c1bc';ctx.beginPath();ctx.moveTo(60,1615);ctx.lineTo(1180,1615);ctx.stroke();
@@ -1354,6 +1361,9 @@ export async function equipmentSchedulePdfBlob(floorplan:FloorplanDocument):Prom
     ctx.fillText('登録 W・D は什器局所軸。X/Y（右/下）は回転前基準矩形左上。平面投影範囲は什器表 CSV。',60,1638,1120);
     ctx.fillText('登録値・参考取付高さの記録。施工・申請やメーカー仕様の証明ではありません。',60,1662,1120);
     ctx.fillText(exportTimestamp(floorplan.updatedAt),60,1690,1120);
+    if(entries.some(entry=>entry.mountNeedsReview)){
+      ctx.fillStyle='#76450b';ctx.fillText('黄の取付欄＝壁・支持・FL下端の要確認（施工可否の判定ではありません）',60,1718,1120);
+    }
     pdf.addImage(canvas.toDataURL('image/jpeg',0.96),'JPEG',0,0,210,297);
     if(nativeCells.length){
       pdf.setFont('FloorplanDraftJP','normal');pdf.setFontSize(fontPt);pdf.setTextColor(38,51,45);

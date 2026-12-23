@@ -33,6 +33,14 @@ export const ASSET_CATEGORY_ORDER: AssetCategory[] = ['pos', 'kitchen', 'refrige
 
 export const FIXTURE_ASSET_PRESETS: FixtureAssetPreset[] = [
   {
+    id: 'first-comabo-cm691-yellow-open', category: 'display',
+    label: 'CM-691 Comabo 18.5型デジタルサイネージ（黄・展開固定・消灯）',
+    manufacturer: 'FIRST / Comabo', model: 'CM-691', kind: 'custom',
+    widthMm: 330, depthMm: 380, heightMm: 887, color: '#dca921',
+    sourceUrl: 'https://www.comabo.jp/pdf/t_sp_202011.pdf',
+    sourceNote: '公称330×380×887mm、SP-185DM 18.5型、前面開口228×408mm、受光部φ9。黄色成形樹脂・A型展開固定・画面消灯。材質仕様は版により相違、部材形状は独自近似。支持先対象外。電子動作・折畳・安定・施工未認証。',
+  },
+  {
     id: 'storeexpress-61-139-7-1-shoe-mirror-stool', category: 'display',
     label: '61-139-7-1 靴売場用ミラー付きスツール（黒座面）',
     manufacturer: 'ストア・エキスプレス', model: '61-139-7-1', kind: 'custom',
@@ -1128,6 +1136,7 @@ export interface AssetRenderProfile {
 }
 
 const ASSET_RENDER_PROFILES: Record<string, AssetRenderProfile> = {
+  'first-comabo-cm691-yellow-open': { shapeKey: 'signage-digital-a-frame-open', placementMode: 'floor' },
   'storeexpress-61-139-7-1-shoe-mirror-stool': { shapeKey: 'shoe-mirror-stool-dual-ended', placementMode: 'floor' },
   'storeexpress-61-427-34-1-white-curtainless': { shapeKey: 'fitting-room-curtainless-open-top', placementMode: 'floor' },
   'storeexpress-61-818-91-2-black-min1160': { shapeKey: 'garment-rack-h-base-min1160', placementMode: 'floor' },

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Fixture, Level, Opening, Wall } from '../types';
-import { applyFixturePatch, findSupportFixture, fixtureMountingHeight, fixturePlacementBaseElevation, isValidFixtureSupport, normalizeFixtureSupportGraph, hasValidWallFixtureHost, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureWallGap, planFloorFixtureReferenceAlignment, measureFloorFixturePair, hasValidCeilingPanelHost, ceilingPanelHostElevation, measureFloorFixtureWall, measureSurfaceFixtureSupport, planSurfaceFixtureEdgeAlignment, measureSurfaceSiblingSpacing, planSurfaceFixtureSideDuplicate, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, isSupportFixture, isVisualOnlyRiceCart, hasGroundedGeometricSupport, planSupportedFixtureRotationGesture, planSurfaceFixtureLocalNudge, fixtureSupportPlane, placeFixtureOnSupport, coldWorktableDeckOverlay, isVisualOnlyHandwashStand, isVisualOnlyWastebin, isVisualOnlyTeaDispenser, isVisualOnlyKnifeCabinet, isVisualOnlyDishDispenser, isVisualOnlyXCart, isVisualOnlyUmbrellaStand, isVisualOnlyGuidePole, isVisualOnlySign, isVisualOnlyBakeryCart, isVisualOnlySupportChair, isVisualOnlyThreeSeatBench, isVisualOnlyShoppingCart, isVisualOnlyFoldedBasket, isVisualOnlyGarmentRack, isVisualOnlyFittingRoom, isVisualOnlyShoeMirrorStool, measureFixtureLongitudinalEndClearance, parseFloorWallGapMm, measureFixtureAuthoredEnvelope } from './fixturePlacement';
+import { applyFixturePatch, findSupportFixture, fixtureMountingHeight, fixturePlacementBaseElevation, isValidFixtureSupport, normalizeFixtureSupportGraph, hasValidWallFixtureHost, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureWallGap, planFloorFixtureReferenceAlignment, measureFloorFixturePair, hasValidCeilingPanelHost, ceilingPanelHostElevation, measureFloorFixtureWall, measureSurfaceFixtureSupport, planSurfaceFixtureEdgeAlignment, measureSurfaceSiblingSpacing, planSurfaceFixtureSideDuplicate, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, isSupportFixture, isVisualOnlyRiceCart, hasGroundedGeometricSupport, planSupportedFixtureRotationGesture, planSurfaceFixtureLocalNudge, fixtureSupportPlane, placeFixtureOnSupport, coldWorktableDeckOverlay, isVisualOnlyHandwashStand, isVisualOnlyWastebin, isVisualOnlyTeaDispenser, isVisualOnlyKnifeCabinet, isVisualOnlyDishDispenser, isVisualOnlyXCart, isVisualOnlyUmbrellaStand, isVisualOnlyGuidePole, isVisualOnlySign, isVisualOnlyBakeryCart, isVisualOnlySupportChair, isVisualOnlyThreeSeatBench, isVisualOnlyShoppingCart, isVisualOnlyFoldedBasket, isVisualOnlyGarmentRack, isVisualOnlyFittingRoom, isVisualOnlyShoeMirrorStool, isVisualOnlyDigitalAFrame, measureFixtureFrontProjection, measureFixtureLongitudinalEndClearance, parseFloorWallGapMm, measureFixtureAuthoredEnvelope } from './fixturePlacement';
 
 function makeFixture(patch: Partial<Fixture> & Pick<Fixture, 'id'>): Fixture {
   const { id, ...rest } = patch;
@@ -803,4 +803,25 @@ it('strip clipping excludes the nearest projected vertex outside transverse span
  const peer=makeFixture({id:'diagonal',x:1.5,y:.1,width:.4,depth:.4,rotation:45,placementMode:'floor'});
  const m=measureFixtureLongitudinalEndClearance(source,[source,peer])!;
  expect(m[1].nearest?.gap).toBeCloseTo(1.2-.4/Math.sqrt(2)+.1-.5,12);
+});
+
+it('opened digital signage is never a worktop even with misleading counter type',()=>{
+ const sign=makeFixture({id:'sign',kind:'counter',assetPresetId:'first-comabo-cm691-yellow-open'});
+ const child=makeFixture({id:'load',placementMode:'surface',supportFixtureId:sign.id,width:.1,depth:.1});
+ for(const candidate of [sign,{...sign,shapeKey:'worktable-open' as const},{...sign,assetPresetId:undefined,shapeKey:'signage-digital-a-frame-open' as Fixture['shapeKey']}]){
+  expect(isVisualOnlyDigitalAFrame(candidate)).toBe(true);expect(fixtureSupportPlane(candidate)).toBeNull();expect(isValidFixtureSupport([candidate,child],child,candidate)).toBe(false);expect(normalizeFixtureSupportGraph([candidate,child])[1].supportFixtureId).toBeUndefined();
+ }
+});
+it('front projection uses true local negative Y, preserves asymmetric footprint and ignores rear and off-strip neighbours',()=>{
+ const source=makeFixture({id:'source',x:2,y:2,width:.6,depth:.8,rotation:37.125,placementMode:'floor'});
+ const r=source.rotation*Math.PI/180,c=Math.cos(r),s=Math.sin(r),cx=2.3,cy=2.4;
+ const peer=(id:string,x:number,y:number,overrides:Partial<Fixture>={})=>makeFixture({id,name:id,placementMode:'floor',x:cx+x*c-y*s-.1,y:cy+x*s+y*c-.1,width:.2,depth:.2,rotation:source.rotation,levelId:source.levelId,...overrides});
+ const others=[source,peer('front',0,-.6234,{locked:true}),peer('rear',0,.51),peer('off-band',.55,-.51),peer('upstairs',0,-.51,{levelId:'other'}),peer('removed',0,-.51,{phase:'demolish'}),peer('tabletop',0,-.51,{placementMode:'surface'})];
+ const initial=JSON.stringify(others),m=measureFixtureFrontProjection(source,others)!;
+ expect(m.heading).toBeCloseTo(307.125,12);expect(m.point.x).toBeCloseTo(cx+s*.4,12);expect(m.point.y).toBeCloseTo(cy-c*.4,12);expect(m.nearest?.id).toBe('front');expect(m.nearest?.gap).toBeCloseTo(.1234,12);
+ expect(measureFixtureFrontProjection(source,[source,peer('cross',0,-.43)])?.nearest).toMatchObject({gap:0,relation:'crosses-end'});
+ expect(measureFixtureFrontProjection(source,[source,peer('touch',0,-.5)])?.nearest).toMatchObject({gap:0,relation:'touching-end'});
+ expect(measureFixtureFrontProjection(source,[source,peer('rear',0,.52)])?.nearest).toBeNull();
+ expect(measureFixtureFrontProjection({...source,width:0},others)).toBeNull();
+ expect(JSON.stringify(others)).toBe(initial);
 });

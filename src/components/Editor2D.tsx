@@ -4083,6 +4083,13 @@ function FixturePlanSymbol({ fixture, scale }: { fixture: Fixture; scale: number
     </g>;
   }
 
+  if (symbol === 'signage-digital-a-frame-open') {
+    return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
+      <rect x={x+width*.04} y={y+depth*.05} width={width*.92} height={depth*.44}/>
+      <rect x={x+width*.04} y={y+depth*.51} width={width*.92} height={depth*.44}/>
+      <line x1={cx-width*114/330} y1={y+depth*.18} x2={cx+width*114/330} y2={y+depth*.18}/>
+    </g>;
+  }
   if (symbol === 'shoe-mirror-stool-dual-ended') {
     return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
       <rect x={cx-width*160/760} y={cy-depth*150/355} width={width*320/760} height={depth*300/355} rx={Math.min(width,depth)*14/355}/>

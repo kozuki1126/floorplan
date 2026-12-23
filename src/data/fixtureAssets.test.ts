@@ -264,3 +264,10 @@ it('lists mirrored shoe-fitting stool as a visual floor display, not a dining ta
   expect(p.sourceNote).toContain('鏡面280×310mm');
   expect(resolveAssetRenderProfile(p.id)).toEqual({shapeKey:'shoe-mirror-stool-dual-ended',placementMode:'floor'});
 });
+
+it('lists the open static CM691 signage, no display operation',()=>{
+  const p=FIXTURE_ASSET_PRESETS.find(p=>p.id==='first-comabo-cm691-yellow-open')!;
+  expect([p.kind,p.widthMm,p.depthMm,p.heightMm]).toEqual(['custom',330,380,887]);
+  expect(p.sourceNote).toContain('画面消灯');
+  expect(resolveAssetRenderProfile(p.id)).toEqual({shapeKey:'signage-digital-a-frame-open',placementMode:'floor'});
+});

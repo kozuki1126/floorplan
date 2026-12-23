@@ -20,7 +20,7 @@ import type {
   ZoneKind,
 } from '../types';
 import { formatArea, zoneArea, fixturePolygon } from '../lib/geometry';
-import { FLOOR_WALL_GAPS_MM, CEILING_PANEL_PRESET_ID, VISUAL_ONLY_RICE_CART_PRESET_ID, isVisualOnlyRiceCart, VISUAL_ONLY_HANDWASH_PRESET_ID, isVisualOnlyHandwashStand, VISUAL_ONLY_WASTEBIN_PRESET_ID, isVisualOnlyWastebin, VISUAL_ONLY_TEA_DISPENSER_PRESET_ID, isVisualOnlyTeaDispenser, isVisualOnlyKnifeCabinet, isVisualOnlyDishDispenser, isVisualOnlyXCart, isVisualOnlyUmbrellaStand, isVisualOnlyGuidePole, isVisualOnlySign, isVisualOnlyBakeryCart, isVisualOnlySupportChair, isVisualOnlyThreeSeatBench, isVisualOnlyShoppingCart, isVisualOnlyFoldedBasket, isVisualOnlyGarmentRack, isVisualOnlyFittingRoom, isVisualOnlyShoeMirrorStool, measureFixtureLongitudinalEndClearance, parseFloorWallGapMm, measureFixtureAuthoredEnvelope, COLD_WORKTABLE_PRESET_ID, isColdWorktableFixture, fixtureSupportPlane, ceilingPanelHostElevation, isCeilingPanelFixture, measureFloorFixturePair, canMeasureFloorFixtureWall, measureFloorFixtureWall, measureSurfaceFixtureSupport, measureSurfaceSiblingSpacing, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, planSurfaceFixtureLocalNudge, SURFACE_ROTATION_ANGLES, SURFACE_ALIGN_GAPS_MM, type SurfaceAlignMode, type SurfaceDuplicateSide, isFloorFixtureAlignmentReference, type FloorFixtureReferenceDatum, canPreciselyNudgeFixture, fixturePlacementBaseElevation, fixturePlacementMode, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable } from '../lib/fixturePlacement';
+import { FLOOR_WALL_GAPS_MM, CEILING_PANEL_PRESET_ID, VISUAL_ONLY_RICE_CART_PRESET_ID, isVisualOnlyRiceCart, VISUAL_ONLY_HANDWASH_PRESET_ID, isVisualOnlyHandwashStand, VISUAL_ONLY_WASTEBIN_PRESET_ID, isVisualOnlyWastebin, VISUAL_ONLY_TEA_DISPENSER_PRESET_ID, isVisualOnlyTeaDispenser, isVisualOnlyKnifeCabinet, isVisualOnlyDishDispenser, isVisualOnlyXCart, isVisualOnlyUmbrellaStand, isVisualOnlyGuidePole, isVisualOnlySign, isVisualOnlyBakeryCart, isVisualOnlySupportChair, isVisualOnlyThreeSeatBench, isVisualOnlyShoppingCart, isVisualOnlyFoldedBasket, isVisualOnlyGarmentRack, isVisualOnlyFittingRoom, isVisualOnlyShoeMirrorStool, isVisualOnlyDigitalAFrame, measureFixtureFrontProjection, measureFixtureLongitudinalEndClearance, parseFloorWallGapMm, measureFixtureAuthoredEnvelope, COLD_WORKTABLE_PRESET_ID, isColdWorktableFixture, fixtureSupportPlane, ceilingPanelHostElevation, isCeilingPanelFixture, measureFloorFixturePair, canMeasureFloorFixtureWall, measureFloorFixtureWall, measureSurfaceFixtureSupport, measureSurfaceSiblingSpacing, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, planSurfaceFixtureLocalNudge, SURFACE_ROTATION_ANGLES, SURFACE_ALIGN_GAPS_MM, type SurfaceAlignMode, type SurfaceDuplicateSide, isFloorFixtureAlignmentReference, type FloorFixtureReferenceDatum, canPreciselyNudgeFixture, fixturePlacementBaseElevation, fixturePlacementMode, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable } from '../lib/fixturePlacement';
 import { createZoneShapePreset2D, type ZoneShapePreset2D } from '../lib/zoneShapePresets2D';
 import { LengthInput } from './LengthInput';
 import { formatLengthInput, type LengthInputUnit } from '../lib/units';
@@ -322,6 +322,7 @@ export function Inspector({
   const wallGapPreview=fixture&&chosenFloorGapWall&&onCheckFloorFixtureWallGap&&wallGapTarget!==null?onCheckFloorFixtureWallGap(fixture.id,chosenFloorGapWall.id,wallGapTarget):null;
   const [floorHeadingDraft,setFloorHeadingDraft]=useState<{id:string;rotation:number}|null>(null);
   const floorHeading=fixture?(floorHeadingDraft?.id===fixture.id?floorHeadingDraft.rotation:fixture.rotation):0;
+  const digitalSignFront=fixture&&isVisualOnlyDigitalAFrame(fixture)?measureFixtureFrontProjection(fixture,fixtures):null;
   const shoeMirrorEnds=fixture&&isVisualOnlyShoeMirrorStool(fixture)?measureFixtureLongitudinalEndClearance(fixture,fixtures):null;
   const authoredEnvelope=fixture?measureFixtureAuthoredEnvelope(fixture,fixtures,storeyHeight,ceilings,walls,openings):null;
   const [preciseHeadingDraft,setPreciseHeadingDraft]=useState<{id:string;text:string}|null>(null);
@@ -754,6 +755,14 @@ export function Inspector({
             <strong>{fixtureSupportPlane(fixture)?'天板支持面（幾何確認）':'支持面未確認・載置対象外'}</strong>
             <span>全外形 1200×626×800 mm / 天板 1200×600 mm・H800 mm</span>
             <small className="hint">前面取手の出幅26mmを除外した天板だけを支持面とします。外寸が変更された場合は支持面を無効化します。耐荷重・衛生・放熱・施工条件は未認証です。</small>
+          </div>}
+          {isVisualOnlyDigitalAFrame(fixture)&&<div className="property-fields" role="status" aria-label="デジタルサイネージ支持面の確認"><strong>載置支持対象外（外観のみ）</strong><small className="hint">A型脚・表示面は固定作業天板ではありません。開閉・荷重・転倒・電源条件は未認証です。</small></div>}
+          {digitalSignFront&&<div className="property-fields" role="status" aria-label="画面正面の向きと図面距離">
+            <strong>画面正面側の投影距離（mm）</strong>
+            <span>局所−Y端 ／ 方位 {Number(digitalSignFront.heading.toFixed(3))}°</span>
+            <span>外形正面中央 X {formatLengthInput(digitalSignFront.point.x,'mm')} / Y {formatLengthInput(digitalSignFront.point.y,'mm')}</span>
+            <span>{digitalSignFront.nearest?digitalSignFront.nearest.relation==='crosses-end'?`端を横切る：${digitalSignFront.nearest.name}`:digitalSignFront.nearest.relation==='touching-end'?`端に接触：${digitalSignFront.nearest.name}`:`端から ${formatLengthInput(digitalSignFront.nearest.gap,'mm')} mm：${digitalSignFront.nearest.name}`:'同幅の正面延長帯に他の床置き什器なし'}</span>
+            <small className="hint">図面＋X=0°、＋Y=90°。画面側の回転外形を幅一定で延長した帯内の投影距離。画面実面・視認性・視距離・壁、障害物、実際の通路幅は測定せず、施工・安全条件は未確認。</small>
           </div>}
           {isVisualOnlyShoeMirrorStool(fixture)&&<div className="property-fields" role="status" aria-label="シューズミラースツール支持面の確認"><strong>載置支持対象外（外観のみ）</strong><small className="hint">座面・両端鏡は機器用固定作業天板ではありません。座面荷重・鏡安全性は未認証です。</small></div>}
           {shoeMirrorEnds&&<div className="property-fields" role="status" aria-label="両端ミラーの向きと図面距離">

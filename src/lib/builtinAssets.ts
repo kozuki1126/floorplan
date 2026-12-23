@@ -1,3 +1,5 @@
+import digitalSignageNearUrl from '../assets/builtin/first-comabo-cm691-yellow-open-v0.1.2-near.glb?inline';
+import digitalSignageFarUrl from '../assets/builtin/first-comabo-cm691-yellow-open-v0.1.2-far.glb?inline';
 import shoeMirrorStoolNearUrl from '../assets/builtin/storeexpress-61-139-7-1-shoe-mirror-stool-v0.1.1-near.glb?inline';
 import shoeMirrorStoolFarUrl from '../assets/builtin/storeexpress-61-139-7-1-shoe-mirror-stool-v0.1.1-far.glb?inline';
 import fittingRoomNearUrl from '../assets/builtin/storeexpress-61-427-34-1-white-curtainless-v0.1.3-near.glb?inline';
@@ -119,6 +121,8 @@ function record(presetId:string,lod:VerifiedNativeAsset['lod'],name:string,url:s
   };
 }
 const records=Object.freeze([
+  record('first-comabo-cm691-yellow-open','near','CM-691（組込・展開消灯）',digitalSignageNearUrl,'0.1.2'),
+  record('first-comabo-cm691-yellow-open','far','CM-691（組込・軽量）',digitalSignageFarUrl,'0.1.2'),
   record('storeexpress-61-139-7-1-shoe-mirror-stool','near','61-139-7-1（組込・双方向鏡）',shoeMirrorStoolNearUrl,'0.1.1'),
   record('storeexpress-61-139-7-1-shoe-mirror-stool','far','61-139-7-1（組込・軽量）',shoeMirrorStoolFarUrl,'0.1.1'),
   record('storeexpress-61-427-34-1-white-curtainless','near','61-427-34-1（組込・詳細床質感）',fittingRoomNearUrl,'0.1.3'),
