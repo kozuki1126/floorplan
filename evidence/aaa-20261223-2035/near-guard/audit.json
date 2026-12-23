@@ -1,0 +1,41 @@
+{
+  "pairs": {
+    "far-a vs fetch-failure-far": {
+      "pixels": 921600,
+      "changed": 2802,
+      "max": 197,
+      "viewportPixels": 465120,
+      "viewportChanged": 0,
+      "viewportMax": 0,
+      "viewportChanged6Plus": 0
+    },
+    "far-a vs staged-delayed": {
+      "pixels": 921600,
+      "changed": 1430,
+      "max": 195,
+      "viewportPixels": 465120,
+      "viewportChanged": 0,
+      "viewportMax": 0,
+      "viewportChanged6Plus": 0
+    },
+    "far-a vs cancelled-stage-far": {
+      "pixels": 921600,
+      "changed": 0,
+      "max": 0,
+      "viewportPixels": 465120,
+      "viewportChanged": 0,
+      "viewportMax": 0,
+      "viewportChanged6Plus": 0
+    },
+    "far-a vs near-b": {
+      "pixels": 921600,
+      "changed": 14833,
+      "max": 197,
+      "viewportPixels": 465120,
+      "viewportChanged": 13243,
+      "viewportMax": 139,
+      "viewportChanged6Plus": 3293
+    }
+  },
+  "note": "Actual injected exact built-in near data URL fetch reject and controlled deferred fetch release. Current test script attempted accessing viewing-only button after switching to editing causing test harness timeout; no return/level/export/document verification this run. Prior cycle document proof retained. Only source state and UI screenshots support edit demotion here."
+}
