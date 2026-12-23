@@ -1,3 +1,4 @@
+import type { AssetModel } from './types';
 import { describe, expect, it } from 'vitest';
 import { createFixtureFromPreset, findAssetPreset } from './data/fixtureAssets';
 import type { VerifiedNativeAsset } from './lib/verifiedImportRegistry';
@@ -12,6 +13,7 @@ import {
   decideNewFixturePlacement,
   verifiedNativeFixtureMismatch,
   verifiedNativePlacementMismatch,
+  decideBuiltinPresetAttachment,
   deriveInitialWorkspaceLayout,
   deriveWorkspaceSplitOrientation,
   deriveThreePreviewMountPolicy,
@@ -264,5 +266,28 @@ describe('verified surface native asset support',()=>{
     for(const altered of [{...parent,levelId:'level_upper'},{...parent,phase:'demolish' as const},{...parent,height:0},{...parent,placementMode:'surface' as const}]){
       expect(verifiedNativePlacementMismatch(asset,child,[altered,child])).toContain('有効な支持面');
     }
+  });
+});
+
+describe('built-in preset asset attachment',()=>{
+  const model:AssetModel={id:'builtin:test-v1',storageKey:'builtin:test-v1',name:'built-in.glb',mimeType:'model/gltf-binary',byteLength:123,updatedAt:'2026-12-23T00:00:00Z'};
+  const floor=createFixtureFromPreset(findAssetPreset('hoshizaki-hr75bt3')!,2,2);
+  const surface=createFixtureFromPreset(findAssetPreset('maruzen-m822e')!,2,2);
+  const support={...createFixture('table4',2,2),x:1.5,y:1.5,width:1,depth:1,height:.85};
+  it('links floor fixtures and reuses metadata exactly once',()=>{
+    const first=decideBuiltinPresetAttachment(model,floor,[],[]);
+    expect(first).toEqual({status:'linked',assets:[model],assetModelId:model.id});
+    const second=decideBuiltinPresetAttachment(model,floor,[],first.assets);
+    expect(second.assets).toBe(first.assets);
+    expect(second.assetModelId).toBe(model.id);
+  });
+  it('leaves unsupported surface generic and accepts grounded support only',()=>{
+    expect(decideBuiltinPresetAttachment(model,surface,[],[])).toEqual({status:'unsupported',assets:[]});
+    expect(decideBuiltinPresetAttachment(model,{...surface,supportFixtureId:support.id},[support],[]).status).toBe('linked');
+  });
+  it('leaves arbitrary presets and collisions unchanged',()=>{
+    const existing=[{...model,storageKey:'other-blob'}];
+    expect(decideBuiltinPresetAttachment(null,floor,[],existing)).toEqual({status:'none',assets:existing});
+    expect(decideBuiltinPresetAttachment(model,floor,[],existing)).toEqual({status:'conflict',assets:existing});
   });
 });

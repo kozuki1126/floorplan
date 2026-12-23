@@ -15971,6 +15971,7 @@ export function createImportedFixtureRoot(
       importedAssetVerifiedPresetId: verified.presetId,
       importedAssetVerifiedSha256: verified.sha256,
       importedAssetVerifiedLod: verified.lod,
+      importedAssetFrontCorrectionMilliDegrees: 180000,
       importedAssetInstallationStatus: 'unverified',
       importedAssetAppearanceStatus: 'illustrative-unverified',
     } : {}),
@@ -15978,7 +15979,16 @@ export function createImportedFixtureRoot(
     importedAssetWorldBaseElevationMm: Math.round((fixtureLevelElevation + placedBaseElevation) * 1_000),
     importedAssetRotationMilliDegrees: Math.round(fixture.rotation * 1_000),
   };
-  importedRoot.add(object);
+  if (verified) {
+    // Our authenticated original assets use glTF +Z as front; the 2D
+    // authored fixture front is -Z. Preserve the source scene's own TRS
+    // and apply the alignment in a separate centered wrapper.
+    const frontAlignment=new THREE.Group();
+    frontAlignment.name='VerifiedNativeFrontAlignment';
+    frontAlignment.rotation.y=Math.PI;
+    frontAlignment.add(object);
+    importedRoot.add(frontAlignment);
+  } else importedRoot.add(object);
   return importedRoot;
 }
 

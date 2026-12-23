@@ -1,3 +1,5 @@
+import { getBuiltinAssetBlob, isReservedBuiltinStorageKey } from './builtinAssets';
+
 const DB_NAME = 'floorplan-assets-v1';
 const STORE_NAME = 'blobs';
 const DB_VERSION = 1;
@@ -9,12 +11,14 @@ interface StoredAsset {
 }
 
 export async function putAssetBlob(key: string, blob: Blob): Promise<void> {
+  if (isReservedBuiltinStorageKey(key)) throw new Error('組込GLB領域は読み取り専用です');
   const db = await openDatabase();
   await transactionPromise(db, 'readwrite', (store) => store.put({ key, blob, updatedAt: new Date().toISOString() } satisfies StoredAsset));
   db.close();
 }
 
 export async function getAssetBlob(key: string): Promise<Blob | null> {
+  if (isReservedBuiltinStorageKey(key)) return getBuiltinAssetBlob(key);
   const db = await openDatabase();
   const value = await transactionPromise<StoredAsset | undefined>(db, 'readonly', (store) => store.get(key));
   db.close();
@@ -22,6 +26,8 @@ export async function getAssetBlob(key: string): Promise<Blob | null> {
 }
 
 export async function deleteAssetBlob(key: string): Promise<void> {
+  // Built-in payloads are immutable application resources; only metadata is removed.
+  if (isReservedBuiltinStorageKey(key)) return;
   const db = await openDatabase();
   await transactionPromise(db, 'readwrite', (store) => store.delete(key));
   db.close();

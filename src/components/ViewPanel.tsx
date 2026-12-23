@@ -1,3 +1,4 @@
+import { isBuiltinAssetStorageKey } from '../lib/builtinAssets';
 import { useEffect, useRef, useState } from 'react';
 import { Box, FileImage, Layers3, Link2, Plus, Trash2, Upload } from 'lucide-react';
 import { MAX_LEVEL_ELEVATION, MAX_LEVEL_HEIGHT, MIN_LEVEL_ELEVATION, MIN_LEVEL_HEIGHT } from '../lib/levels';
@@ -564,13 +565,15 @@ export function ViewPanel({
                 : modelImportDisabled
                   ? '選択中の什器または階のロックを解除してください'
                   : assigned ? '選択中の什器へ割り当て済みです' : '選択中の什器へ割り当て';
+              const builtin=isBuiltinAssetStorageKey(asset.storageKey);
               const deleteTitle = referenced
                 ? '現在の配置、Undo/Redo履歴、またはスナップショットで参照中です'
-                : '未使用のGLBを完全に削除';
+                : builtin?'未使用の内蔵GLBの登録を解除':'未使用のGLBを完全に削除';
               return (
                 <li className={assigned ? 'model-asset-card assigned' : 'model-asset-card'} key={asset.id}>
                   <div className="model-asset-summary">
                     <strong title={asset.name}>{asset.name}</strong>
+                    {builtin && <span className="model-asset-badge">内蔵・外観未認証</span>}
                     {assigned && <span className="model-asset-badge">割当中</span>}
                   </div>
                   <p id={metadataId} className="model-asset-meta">
@@ -614,7 +617,7 @@ export function ViewPanel({
             </div>
           </div>
         ))}
-        <p className="hint">IndexedDB保存: {assets.length}件 / 階: {levels.map((level) => level.name).join('、')}</p>
+        <p className="hint">IndexedDB保存: {assets.filter(asset=>!isBuiltinAssetStorageKey(asset.storageKey)).length}件 / 内蔵参照: {assets.filter(asset=>isBuiltinAssetStorageKey(asset.storageKey)).length}件 / 階: {levels.map((level) => level.name).join('、')}</p>
       </section>
     </div>
   );

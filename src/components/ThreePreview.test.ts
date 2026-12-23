@@ -7037,12 +7037,16 @@ describe('published native-scale original model assets', () => {
     const imported = createImportedFixtureRoot(source, fixture, type, asset, project, levels, fixtureList, []);
     expect(imported.userData).toMatchObject({
       importedAssetUniformScaleMicrounits: 1000000, importedAssetScalePolicy:'manufacturer-envelope-native',
-      importedAssetVerifiedPresetId: presetId, importedAssetInstallationStatus:'unverified',
+      importedAssetVerifiedPresetId: presetId, importedAssetInstallationStatus:'unverified', importedAssetFrontCorrectionMilliDegrees:180000,
       importedAssetFittedSizeMm:{width: Math.round(width*1000), depth: Math.round(depth*1000),height: Math.round(height*1000)}
     });
     expect(() => createImportedFixtureRoot(source, {...fixture,width:width-0.01}, type, asset, project, levels, fixtureList, [])).toThrow('実寸GLB');
     if(placementMode==='surface')expect(()=>createImportedFixtureRoot(source,{...fixture,supportFixtureId:undefined},type,asset,project,levels,[fixture],[])).toThrow('支持面');
     expect(() => createImportedFixtureRoot(source, {...fixture,placementMode:placementMode==='surface'?'floor':'surface'}, type, asset, project, levels, [fixture], [])).toThrow('実寸GLB');
+    const wrapper=imported.getObjectByName('VerifiedNativeFrontAlignment')!;
+    expect(wrapper.rotation.y).toBeCloseTo(Math.PI);
+    const front=new THREE.Vector3(0,0,1).applyQuaternion(wrapper.quaternion);
+    expect(front.z).toBeCloseTo(-1);
     const modified=buffer.slice(0); const bytes = new Uint8Array(modified); bytes[bytes.length-1] ^= 1;
     expect(await authenticateVerifiedNativeAsset(modified)).toBeNull();
     // Spoofed extras and an identical filename are not credentials.

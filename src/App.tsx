@@ -34,6 +34,7 @@ import {
   purgeAssetMetadata,
 } from './lib/assetLibrary';
 import { validateAndStoreAssetFile } from './lib/assetValidation';
+import { builtinAssetForPreset, builtinManifestForPreset, isBuiltinAssetStorageKey } from './lib/builtinAssets';
 import { authenticateVerifiedNativeAsset, hasVerifiedNativeAssetByteLength, type VerifiedNativeAsset } from './lib/verifiedImportRegistry';
 import { fixtureHeight, fixturePlacementMode, applyFixturePatch, detachChildren, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable, placeFixtureOnSupport } from './lib/fixturePlacement';
 import { findFreeFixturePlacement, type FixturePlacementResult } from './lib/fixtureAutoPlacement';
@@ -430,6 +431,14 @@ export function verifiedNativePlacementMismatch(asset: VerifiedNativeAsset, fixt
   if (mismatch || asset.placementMode !== 'surface') return mismatch;
   const unsupported = '卓上実寸GLBには同階の有効な支持面が必要です。対応プリセットを作業台等へ正しく配置してから読み込んでください。図面上の支持形状を確認する条件であり、メーカーの施工条件・耐荷重・安全性は認証していません。';
   return hasGroundedGeometricSupport(fixture, fixtures) ? null : unsupported;
+}
+
+export function decideBuiltinPresetAttachment(builtin: AssetModel|null, fixture: Fixture, fixtures: Fixture[], assets: AssetModel[]): { status:'none'|'linked'|'unsupported'|'conflict'; assets:AssetModel[]; assetModelId?:string } {
+  if(!builtin)return {status:'none',assets};
+  if(fixturePlacementMode(fixture)==='surface'&&!hasGroundedGeometricSupport(fixture,[...fixtures,fixture]))return {status:'unsupported',assets};
+  const conflict=assets.some(item=>(item.id===builtin.id||item.storageKey===builtin.storageKey)&&(item.id!==builtin.id||item.storageKey!==builtin.storageKey||item.mimeType!==builtin.mimeType||item.byteLength!==builtin.byteLength));
+  if(conflict)return {status:'conflict',assets};
+  return {status:'linked',assets:assets.some(item=>item.id===builtin.id)?assets:[...assets,builtin],assetModelId:builtin.id};
 }
 
 export type NewFixturePlacementDecision = { accepted: true } | { accepted: false; alert: AppDialogCopy };
@@ -1597,10 +1606,29 @@ export default function App() {
       }
       const type = fixtureTypeFromFixture(fixture);
       fixture.fixtureTypeId = type.id;
-      commit({ fixtures: [...currentFixtures, fixture], fixtureTypes: [...presentRef.current.fixtureTypes, type] });
-      setSelection({ type: 'fixture', id: fixture.id });
+      const manifest=builtinManifestForPreset(presetId);
+      const candidate=builtinAssetForPreset(presetId);
+      const compatible=manifest && !verifiedNativeFixtureMismatch(manifest,fixture);
+      const link=decideBuiltinPresetAttachment(compatible?candidate:null,fixture,currentFixtures,presentRef.current.assets);
+      if(link.assetModelId)type.assetModelId=link.assetModelId;
+      commit({fixtures:[...currentFixtures,fixture],fixtureTypes:[...presentRef.current.fixtureTypes,type],assets:link.assets});
+      setSelection({type:'fixture',id:fixture.id});
+      if(link.status==='unsupported')void showAlert({
+        title:'実寸モデルの表示には支持面が必要です',
+        message:'卓上機器は有効な支持面が確認できないため、従来の汎用表示で追加しました。',
+        impact:'寸法・2D配置は保持されます。メーカー指定の施工条件や耐荷重は認証していません。',
+        recovery:'対応する作業台を選択して追加し直すか、支持面を確認してからGLBを割り当ててください。',
+        tone:'warning',
+      });
+      else if(link.status==='conflict'||(candidate&&!compatible))void showAlert({
+        title:'内蔵モデルを自動添付できません',
+        message:'保存済みアセットまたはプリセット情報が一致しないため、従来の汎用表示で追加しました。',
+        impact:'既存アセットや寸法は上書きしていません。',
+        recovery:'モデルライブラリと寸法を確認してください。',
+        tone:'warning',
+      });
     },
-    [activeLevelId, activeLevelIsLocked, commit, selection, settleNewFixture],
+    [activeLevelId, activeLevelIsLocked, commit, selection, settleNewFixture, showAlert],
   );
 
   const handleAddObstacle = useCallback(
@@ -1836,13 +1864,14 @@ export default function App() {
     if (currentReferences + recoveryReferences > 0) {
       throw new Error('現在の配置・Undo履歴・スナップショットで使用中のため削除できません');
     }
+    const builtin=isBuiltinAssetStorageKey(asset.storageKey);
     if (!await showConfirm({
-      title: 'GLBアセットを完全に削除しますか？',
-      message: `未使用のGLB「${asset.name}」をアセット保管領域から削除します。`,
-      impact: 'GLB本体・メタデータ・履歴参照を完全に削除します。',
-      recovery: 'この操作はUndoできません。再利用するには元のGLBファイルを読み込み直してください。',
+      title: builtin?'内蔵GLBの登録を解除しますか？':'GLBアセットを完全に削除しますか？',
+      message: builtin?`未使用の内蔵GLB「${asset.name}」をこのプロジェクトのライブラリから解除します。`:`未使用のGLB「${asset.name}」をアセット保管領域から削除します。`,
+      impact: builtin?'登録のみ解除します。アプリ内蔵のGLB本体は残ります。':'GLB本体・メタデータ・履歴参照を完全に削除します。',
+      recovery: builtin?'再利用するには対応プリセットを追加してください。':'この操作はUndoできません。再利用するには元のGLBファイルを読み込み直してください。',
       tone: 'danger',
-      confirmLabel: '完全に削除',
+      confirmLabel: builtin?'登録を解除':'完全に削除',
     })) return false;
 
     await deleteAssetBlob(asset.storageKey);

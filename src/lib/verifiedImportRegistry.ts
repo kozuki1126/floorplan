@@ -35,3 +35,8 @@ export async function authenticateVerifiedNativeAsset(buffer: ArrayBuffer): Prom
 export function hasVerifiedNativeAssetByteLength(byteLength:number):boolean {
   return VERIFIED_NATIVE_ASSETS.some(asset=>asset.byteLength===byteLength);
 }
+
+/** Exact source registry metadata, not a credential for a supplied file. */
+export function verifiedNativeManifestForPreset(presetId: string, lod: VerifiedNativeAsset['lod'] = 'near'): VerifiedNativeAsset | null {
+  return VERIFIED_NATIVE_ASSETS.find(asset=>asset.presetId===presetId&&asset.lod===lod)??null;
+}
