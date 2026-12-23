@@ -24,6 +24,7 @@ import {
   zipBlob,
   zonesCsvBlob,
 } from '../lib/exporters';
+import { grayscalePlanPreview } from '../lib/planGrayPreview';
 import { prewarmPlanExportWorker } from '../lib/planSvgAsync';
 
 interface ExportPanelProps {
@@ -120,6 +121,16 @@ export function ExportPanel({ readOnly = false, document: doc, activeLevelId, va
       handler: run('SVG図面', async () => downloadBlob(await svgBlob(doc, levelOptions), `${drawingStem()}.svg`)),
     },
     {
+      label: '灰色図面SVG（試作）',
+      icon: <FileType2 size={15} />,
+      note: 'A3・ベクター灰色化・下図は原色・正本ではない',
+      handler: run('灰色図面SVG（試作）', async () => {
+        const source = await svgBlob(doc, levelOptions);
+        const preview = grayscalePlanPreview(await source.text());
+        downloadBlob(new Blob([preview], { type: 'image/svg+xml' }), `${drawingStem()}_gray-preview.svg`);
+      }),
+    },
+    {
       label: 'PNG画像',
       icon: <FileImage size={15} />,
       note: 'A3比率・縮尺バー付き',
@@ -140,7 +151,7 @@ export function ExportPanel({ readOnly = false, document: doc, activeLevelId, va
     {
       label: 'A3設計図PDF',
       icon: <FileText size={15} />,
-      note: 'JIS整合・100%印刷用',
+      note: '標準尺度・100%印刷用（規格適合未認証）',
       handler: run('A3設計図PDF', async () => downloadBlob(await drawingPdfBlob(doc, levelOptions), `${drawingStem()}_A3.pdf`)),
     },
     {

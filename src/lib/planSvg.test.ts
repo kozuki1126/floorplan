@@ -5,6 +5,7 @@ import { fixtureBounds, orientedSegmentRect, polygonBounds, polygonDistance, pol
 import { normalizeFacadeSpecification } from './facadeSettings';
 import { makeDocument } from './storage';
 import { buildPlanSvg, resolvePlanDrawingScale } from './planSvg';
+import { grayscalePlanPreview } from './planGrayPreview';
 import { deriveVerticalConnectionDesign } from './verticalCirculationDesign';
 import { resolveVerticalPlanGeometryMm } from './verticalPlanGeometry2D';
 
@@ -1326,5 +1327,43 @@ describe('plan SVG export', () => {
     expect(secondSvg).toContain('data-wall-id="second_wall"');
     expect(secondSvg).not.toContain('data-wall-id="ground_wall"');
     expect(secondSvg).toContain('data-underlay-id="underlay"');
+  });
+});
+
+describe('derived grayscale drawing preview', () => {
+  it('preserves the original geometry, dimension and phase dash bytes', () => {
+    const walls: Wall[] = [
+      { id: 'gray-new', name: '新設壁', levelId: LEVEL_ID, start: { x: 1, y: 1 }, end: { x: 9, y: 1 }, thickness: 0.18, height: 3, baseOffset: 0, phase: 'new', locked: false },
+      { id: 'gray-existing', name: '既存壁', levelId: LEVEL_ID, start: { x: 1, y: 3 }, end: { x: 9, y: 3 }, thickness: 0.12, height: 3, baseOffset: 0, phase: 'existing', locked: false },
+      { id: 'gray-demolish', name: '撤去壁', levelId: LEVEL_ID, start: { x: 1, y: 5 }, end: { x: 9, y: 6 }, thickness: 0.1, height: 3, baseOffset: 0, phase: 'demolish', locked: false },
+    ];
+    const source = buildPlanSvg(floorplan({ walls }));
+    const preview = grayscalePlanPreview(source);
+    expect(preview).toContain('data-derived-preview="vector-grayscale"');
+    expect(preview).toContain('正本ではありません');
+    expect(preview).not.toContain('fill="#123456"');
+    for (const m of preview.matchAll(/\s(?:fill|stroke)="#([a-f0-9]{6})(?:[a-f0-9]{2})?"/gi)) {
+      expect(m[1].slice(0,2)).toBe(m[1].slice(2,4));
+      expect(m[1].slice(0,2)).toBe(m[1].slice(4,6));
+    }
+    const canonical = (value: string) => value.replace(' data-derived-preview="vector-grayscale"', '')
+      .replace('ベクター要素のグレースケール試作。下図は原色、正本ではありません。', '')
+      .replace(/(\s(?:fill|stroke|stop-color)=")#[a-f0-9]{3,8}"/gi, '$1PAINT"');
+    expect(canonical(preview)).toBe(canonical(source));
+    expect(preview).toMatch(/data-wall-id="gray-existing"[^>]+stroke-dasharray="10 5 2 5"/);
+    expect(preview).toMatch(/data-wall-id="gray-demolish"[^>]+stroke-dasharray="14 8"/);
+    expect(preview).toContain('data-role="frontage-dimension" data-dimension-unit="mm" data-dimension-value-mm="10000"');
+    expect(grayscalePlanPreview(source)).toBe(preview);
+    expect(() => grayscalePlanPreview(preview)).toThrow();
+  });
+  it('preserves alpha, paint servers, text and original embedded underlay bytes', () => {
+    const source = '<svg data-sheet-size="A3-landscape"><desc>plan</desc><rect fill="#F00a" stroke="none"/><rect fill="url(#hatch)" stroke="#0040ff80"/><image href="data:image/png;base64,AAAB"/><text fill="#123">#abcdef</text></svg>';
+    const preview = grayscalePlanPreview(source);
+    expect(preview).toContain('fill="#363636aa"');
+    expect(preview).toContain('stroke="#40404080"');
+    expect(preview).toContain('fill="url(#hatch)"');
+    expect(preview).toContain('<image href="data:image/png;base64,AAAB"/>');
+    expect(preview).toContain('>#abcdef</text>');
+    expect(() => grayscalePlanPreview('<svg/>')).toThrow();
   });
 });
