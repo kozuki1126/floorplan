@@ -20,12 +20,12 @@ import type {
   ZoneKind,
 } from '../types';
 import { formatArea, zoneArea } from '../lib/geometry';
-import { FLOOR_WALL_GAPS_MM, CEILING_PANEL_PRESET_ID, VISUAL_ONLY_RICE_CART_PRESET_ID, isVisualOnlyRiceCart, VISUAL_ONLY_HANDWASH_PRESET_ID, isVisualOnlyHandwashStand, VISUAL_ONLY_WASTEBIN_PRESET_ID, isVisualOnlyWastebin, VISUAL_ONLY_TEA_DISPENSER_PRESET_ID, isVisualOnlyTeaDispenser, isVisualOnlyKnifeCabinet, isVisualOnlyDishDispenser, isVisualOnlyXCart, isVisualOnlyUmbrellaStand, isVisualOnlyGuidePole, isVisualOnlySign, isVisualOnlyBakeryCart, isVisualOnlySupportChair, parseFloorWallGapMm, measureFixtureAuthoredEnvelope, COLD_WORKTABLE_PRESET_ID, isColdWorktableFixture, fixtureSupportPlane, ceilingPanelHostElevation, isCeilingPanelFixture, measureFloorFixturePair, canMeasureFloorFixtureWall, measureFloorFixtureWall, measureSurfaceFixtureSupport, measureSurfaceSiblingSpacing, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, planSurfaceFixtureLocalNudge, SURFACE_ROTATION_ANGLES, SURFACE_ALIGN_GAPS_MM, type SurfaceAlignMode, type SurfaceDuplicateSide, isFloorFixtureAlignmentReference, type FloorFixtureReferenceDatum, canPreciselyNudgeFixture, fixturePlacementBaseElevation, fixturePlacementMode, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable } from '../lib/fixturePlacement';
+import { FLOOR_WALL_GAPS_MM, CEILING_PANEL_PRESET_ID, VISUAL_ONLY_RICE_CART_PRESET_ID, isVisualOnlyRiceCart, VISUAL_ONLY_HANDWASH_PRESET_ID, isVisualOnlyHandwashStand, VISUAL_ONLY_WASTEBIN_PRESET_ID, isVisualOnlyWastebin, VISUAL_ONLY_TEA_DISPENSER_PRESET_ID, isVisualOnlyTeaDispenser, isVisualOnlyKnifeCabinet, isVisualOnlyDishDispenser, isVisualOnlyXCart, isVisualOnlyUmbrellaStand, isVisualOnlyGuidePole, isVisualOnlySign, isVisualOnlyBakeryCart, isVisualOnlySupportChair, isVisualOnlyThreeSeatBench, parseFloorWallGapMm, measureFixtureAuthoredEnvelope, COLD_WORKTABLE_PRESET_ID, isColdWorktableFixture, fixtureSupportPlane, ceilingPanelHostElevation, isCeilingPanelFixture, measureFloorFixturePair, canMeasureFloorFixtureWall, measureFloorFixtureWall, measureSurfaceFixtureSupport, measureSurfaceSiblingSpacing, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, planSurfaceFixtureLocalNudge, SURFACE_ROTATION_ANGLES, SURFACE_ALIGN_GAPS_MM, type SurfaceAlignMode, type SurfaceDuplicateSide, isFloorFixtureAlignmentReference, type FloorFixtureReferenceDatum, canPreciselyNudgeFixture, fixturePlacementBaseElevation, fixturePlacementMode, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable } from '../lib/fixturePlacement';
 import { createZoneShapePreset2D, type ZoneShapePreset2D } from '../lib/zoneShapePresets2D';
 import { LengthInput } from './LengthInput';
 import { formatLengthInput, type LengthInputUnit } from '../lib/units';
 import { builtinManifestForPreset } from '../lib/builtinAssets';
-import { parsePreciseFloorHeading, type FloorCoordinateTarget, type ExactFloorCenterResult } from '../lib/fixtureAutoPlacement';
+import { parsePreciseFloorHeading, type FloorCoordinateTarget, type FloorPeerGapSide, type ExactFloorCenterResult } from '../lib/fixtureAutoPlacement';
 
 /** A catalog label describes model availability, not the current viewport, installation or appearance. */
 export function catalogModelAvailability(presetId: string): { label: string; detail: string } {
@@ -112,6 +112,8 @@ interface InspectorProps {
   onCheckFloorCenter?: (fixtureId:string,x:number,y:number,anchor?:FloorCoordinateTarget)=>ExactFloorCenterResult;
   onApplyFloorCenter?: (fixtureId:string,x:number,y:number,anchor?:FloorCoordinateTarget)=>void;
   onFloorFixtureReferenceAlign?: (fixtureId:string,referenceId:string,datum:FloorFixtureReferenceDatum)=>void;
+  onCheckFloorFixturePeerGap?: (fixtureId:string,referenceId:string,side:FloorPeerGapSide,gapMm:number)=>ExactFloorCenterResult;
+  onFloorFixturePeerGap?: (fixtureId:string,referenceId:string,side:FloorPeerGapSide,gapMm:number)=>void;
   onCheckFloorFixtureWallGap?: (fixtureId:string,wallId:string,gapMm:number)=>ExactFloorCenterResult;
   onFloorFixtureWallGap?: (fixtureId:string,wallId:string,gapMm:number)=>void;
   onPreciseFixtureNudge?: (id:string,axis:'x'|'y',millimeters:number) => void;
@@ -160,6 +162,7 @@ export function Inspector({
   onPreciseFixtureNudge: commitPreciseFixtureNudge,
   onCheckFloorFixtureWallGap, onFloorFixtureWallGap: commitFloorFixtureWallGap,
   onFloorFixtureReferenceAlign: commitFloorFixtureReferenceAlign,
+  onCheckFloorFixturePeerGap, onFloorFixturePeerGap: commitFloorFixturePeerGap,
   onCheckFloorCenter, onApplyFloorCenter: commitApplyFloorCenter,
   onCheckFloorHeading, onApplyFloorHeading: commitApplyFloorHeading,
   storeyHeight,
@@ -213,6 +216,7 @@ export function Inspector({
   const onApplyFloorHeading = guardMutation(commitApplyFloorHeading);
   const onApplyFloorCenter = guardMutation(commitApplyFloorCenter);
   const onFloorFixtureReferenceAlign = guardMutation(commitFloorFixtureReferenceAlign);
+  const onFloorFixturePeerGap=guardMutation(commitFloorFixturePeerGap);
   const onFloorFixtureWallGap = guardMutation(commitFloorFixtureWallGap);
   const onPreciseFixtureNudge = guardMutation(commitPreciseFixtureNudge);
   const onChangeWallMountElevation = guardMutation(commitChangeWallMountElevation);
@@ -260,6 +264,11 @@ export function Inspector({
   const [floorReferenceDatum,setFloorReferenceDatum]=useState<FloorFixtureReferenceDatum>('x-center');
   const floorReferences=fixture?fixtures.filter(reference=>isFloorFixtureAlignmentReference(fixture,reference)):[];
   const chosenFloorReference=floorReferences.find(reference=>reference.id===floorReferenceId);
+  const [peerGapSide,setPeerGapSide]=useState<FloorPeerGapSide>('x-after');
+  const [peerGapDraft,setPeerGapDraft]=useState<{id:string;text:string}|null>(null);
+  const peerGapText=fixture&&peerGapDraft?.id===fixture.id?peerGapDraft.text:'100';
+  const peerGapMm=parseFloorWallGapMm(peerGapText);
+  const peerGapPreview=fixture&&chosenFloorReference&&onCheckFloorFixturePeerGap&&peerGapMm!==null?onCheckFloorFixturePeerGap(fixture.id,chosenFloorReference.id,peerGapSide,peerGapMm):null;
   const [floorGapWallId,setFloorGapWallId]=useState('');
   const [floorWallGapMm,setFloorWallGapMm]=useState(50);
   const [exactWallGapDraft,setExactWallGapDraft]=useState<{id:string;text:string}|null>(null);
@@ -702,6 +711,7 @@ export function Inspector({
             <span>全外形 1200×626×800 mm / 天板 1200×600 mm・H800 mm</span>
             <small className="hint">前面取手の出幅26mmを除外した天板だけを支持面とします。外寸が変更された場合は支持面を無効化します。耐荷重・衛生・放熱・施工条件は未認証です。</small>
           </div>}
+          {isVisualOnlyThreeSeatBench(fixture)&&<div className="property-fields" role="status" aria-label="三人掛けベンチ支持面の確認"><strong>載置支持対象外（着座用・外観のみ）</strong><small className="hint">座板・背板は固定作業天板ではありません。着座荷重・使用・設置安全性は未認証です。</small></div>}
           {isVisualOnlySupportChair(fixture)&&<div className="property-fields" role="status" aria-label="立ち作業サポートチェア支持面の確認"><strong>載置支持対象外（人体支持用・外観のみ）</strong><small className="hint">座面を機器用作業天板とは扱いません。着座荷重・高さ調整・使用安全性は未認証です。</small></div>}
           {isVisualOnlyBakeryCart(fixture)&&<div className="property-fields" role="status" aria-label="ベーカリーラックカート支持面の確認"><strong>載置支持対象外（外観のみ）</strong><small className="hint">空の棚受け・上部フレームを作業天板とは扱いません。載荷・移動・衛生条件は未認証です。</small></div>}
           {isVisualOnlySign(fixture)&&<div className="property-fields" role="status" aria-label="サインスタンド支持面の確認"><strong>載置支持対象外（外観のみ）</strong><small className="hint">掲示板・ポール・台座は固定天板ではありません。掲示内容・転倒・荷重・配置安全性は未認証です。</small></div>}
@@ -1065,6 +1075,15 @@ export function Inspector({
               </label>
               <button type="button" className="secondary" disabled={!chosenFloorReference} onClick={()=>chosenFloorReference&&onFloorFixtureReferenceAlign(fixture.id,chosenFloorReference.id,floorReferenceDatum)}>基準什器に整列</button>
               <small className="hint">回転後の外形の端または中心を図面軸1方向だけで揃えます。基準什器と回転・寸法は不変です。重なりや設置安全性は別途確認してください。</small>
+              {onCheckFloorFixturePeerGap&&commitFloorFixturePeerGap&&<>
+                <label className="field"><span>基準什器に対する配置側</span><select aria-label="什器間隔配置側" value={peerGapSide} onChange={event=>setPeerGapSide(event.target.value as FloorPeerGapSide)}>
+                  <option value="x-before">左側（−X）</option><option value="x-after">右側（＋X）</option><option value="y-before">上側（−Y）</option><option value="y-after">下側（＋Y）</option>
+                </select></label>
+                <label className="field"><span>図面投影端間隔（mm）</span><input type="text" inputMode="decimal" aria-label="什器投影端間隔" value={peerGapText} onChange={event=>setPeerGapDraft({id:fixture.id,text:event.target.value})}/></label>
+                <small role="status" aria-label="什器投影端間隔確認">{peerGapMm===null?'0～3000mm・小数1桁まで入力':!chosenFloorReference?'基準什器を選択':peerGapPreview?.ok?`指定投影間隔 ${peerGapMm} mm に外形配置可能`:peerGapPreview?`配置不可：${{invalid:'対象/形状未確認',outside:'建物外形・空洞',fixture:'他の床置き什器',wall:'壁外形',obstacle:'障害物',core:'階段・EV等'}[peerGapPreview.reason]}${peerGapPreview.blocker?' '+peerGapPreview.blocker:''}`:'未確認'}</small>
+                <button type="button" className="secondary" disabled={!chosenFloorReference||peerGapMm===null} onClick={()=>chosenFloorReference&&peerGapMm!==null&&onFloorFixturePeerGap(fixture.id,chosenFloorReference.id,peerGapSide,peerGapMm)}>指定投影間隔へ移動</button>
+                <small className="hint">指定側の回転後投影端を1軸だけ離す。もう一方の軸・角度・寸法・基準什器は不変。図面最短距離や実使用クリアランスではありません。最終外形重なりのみ確認し、移動経路・施工条件は未確認です。</small>
+              </>}
             </fieldset>
           )}
           <label className="field">

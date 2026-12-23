@@ -1,3 +1,5 @@
+import plywoodBenchNearUrl from '../assets/builtin/yamazaki-yb168lwn-v0.1.2-near.glb?inline';
+import plywoodBenchFarUrl from '../assets/builtin/yamazaki-yb168lwn-v0.1.1-far.glb?inline';
 import standSupportNearUrl from '../assets/builtin/yamazaki-yb173lle-min600-v0.1.1-near.glb?inline';
 import standSupportFarUrl from '../assets/builtin/yamazaki-yb173lle-min600-v0.1.1-far.glb?inline';
 import bakeryRackNearUrl from '../assets/builtin/maruzen-mbrc620-v0.1.2-near.glb?inline';
@@ -106,6 +108,8 @@ function record(presetId:string,lod:VerifiedNativeAsset['lod'],name:string,url:s
   };
 }
 const records=Object.freeze([
+  record('yamazaki-yb168lwn','near','YB-168L-WN（組込・3独立座面）',plywoodBenchNearUrl,'0.1.2'),
+  record('yamazaki-yb168lwn','far','YB-168L-WN（組込・軽量・木目なし）',plywoodBenchFarUrl,'0.1.1'),
   record('yamazaki-yb173lle-min600','near','YB-173L-LE（組込・最小高600）',standSupportNearUrl,'0.1.1'),
   record('yamazaki-yb173lle-min600','far','YB-173L-LE（組込・軽量・最小高600）',standSupportFarUrl,'0.1.1'),
   record('maruzen-mbrc620','near','MBRC-620（組込・空20段）',bakeryRackNearUrl,'0.1.2'),

@@ -3,7 +3,7 @@ import { createWall } from '../data/architecture';
 import { createFixture } from '../data/fixtures';
 import { createDefaultProject } from '../data/templates';
 import type { Fixture, Level, StoreProject, VerticalConnection, Zone } from '../types';
-import { findFreeFixturePlacement, planExactFloorFixtureCenter, planExactFloorFixtureHeading, planExactSupportAssemblyCenter, planExactSupportAssemblyHeading, planPreciseFloorFixtureHeading, planPreciseSupportAssemblyHeading, planStrictFloorFixtureWallGap, planExactFloorFixtureProjectedCorner, parsePreciseFloorHeading, type FixturePlacementContext } from './fixtureAutoPlacement';
+import { findFreeFixturePlacement, planExactFloorFixtureCenter, planExactFloorFixtureHeading, planExactSupportAssemblyCenter, planExactSupportAssemblyHeading, planPreciseFloorFixtureHeading, planPreciseSupportAssemblyHeading, planStrictFloorFixtureWallGap, planStrictFloorFixturePeerGap, planExactFloorFixtureProjectedCorner, parsePreciseFloorHeading, type FixturePlacementContext } from './fixtureAutoPlacement';
 import { fixturePolygon, polygonInsideProjectFootprint, polygonIntersectionArea } from './geometry';
 
 const LEVELS: Level[] = [
@@ -264,5 +264,26 @@ describe('exact absolute projected footprint corner move',()=>{
   expect(planExactFloorFixtureProjectedCorner({...source,locked:true},{x:3,y:4},'projected-min',context({fixtures:[source]}))).toMatchObject({ok:false,reason:'invalid'});
   expect(planExactFloorFixtureProjectedCorner(source,{x:3,y:4},'projected-min',context({fixtures:[source],levels:LEVELS.map(l=>({...l,locked:true}))}))).toMatchObject({ok:false,reason:'invalid'});
   expect(planExactFloorFixtureProjectedCorner(source,{x:3,y:4},'projected-min',context({fixtures:[source,{...source,id:'child',supportFixtureId:source.id}]}))).toMatchObject({ok:false,reason:'invalid'});
+ });
+});
+
+describe('strict one-axis projected peer spacing',()=>{
+ const source={...createFixture('custom',2,2),id:'source',x:1.1,y:1.1,width:1.2,depth:.6,rotation:37.125};
+ const peer={...createFixture('custom',4,4),id:'peer',x:3.1,y:3.1,width:.8,depth:.7,rotation:60,locked:true};
+ const ctx=context({fixtures:[source,peer]});
+ it('positions all four explicit sides at 123.4mm from projected edge, preserves other axis and reference',()=>{
+  const initial=JSON.stringify([source,peer]);for(const side of ['x-before','x-after','y-before','y-after'] as const){
+   const result=planStrictFloorFixturePeerGap(source,peer,side,123.4,ctx);expect(result.ok).toBe(true);
+   if(result.ok){const axis=side.startsWith('x')?'x':'y',other=axis==='x'?'y':'x';const a=fixturePolygon(result.fixture).map(p=>p[axis]),b=fixturePolygon(peer).map(p=>p[axis]);const gap=side.endsWith('before')?Math.min(...b)-Math.max(...a):Math.min(...a)-Math.max(...b);
+    expect(gap).toBeCloseTo(.1234,12);expect(result.fixture[other]).toBe(source[other]);expect(result.fixture).toMatchObject({rotation:37.125,width:1.2,depth:.6});}
+  }expect(JSON.stringify([source,peer])).toBe(initial);
+ });
+ it('rejects overlap with third fixture, invalid precision/peer/level/lock and supported source',()=>{
+  const blocker={...source,id:'blocker',x:4.25,y:1.1,width:.7,depth:.7,rotation:0};
+  expect(planStrictFloorFixturePeerGap(source,peer,'x-after',100,context({fixtures:[source,peer,blocker]}))).toMatchObject({ok:false,reason:'fixture'});
+  expect(planStrictFloorFixturePeerGap(source,peer,'x-after',12.34,ctx)).toMatchObject({ok:false,reason:'invalid'});
+  expect(planStrictFloorFixturePeerGap(source,{...peer,levelId:'level_upper'},'x-after',100,ctx)).toMatchObject({ok:false,reason:'invalid'});
+  expect(planStrictFloorFixturePeerGap({...source,locked:true},peer,'x-after',100,ctx)).toMatchObject({ok:false,reason:'invalid'});
+  expect(planStrictFloorFixturePeerGap(source,peer,'x-after',100,context({fixtures:[source,peer,{...source,id:'child',supportFixtureId:source.id}]}))).toMatchObject({ok:false,reason:'invalid'});
  });
 });

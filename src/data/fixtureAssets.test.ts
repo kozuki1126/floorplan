@@ -222,3 +222,10 @@ it('lists minimum fixed YB standing support, not an adjustable chair',()=>{
   expect(p.sourceNote).toContain('最小600mm固定');
   expect(resolveAssetRenderProfile(p.id)).toEqual({shapeKey:'stand-support-chair-min600',placementMode:'floor'});
 });
+
+it('lists independent three-seat plywood bench as an exterior-only custom fixture',()=>{
+  const p=FIXTURE_ASSET_PRESETS.find(p=>p.id==='yamazaki-yb168lwn')!;
+  expect([p.kind,p.widthMm,p.depthMm,p.heightMm]).toEqual(['custom',1480,395,430]);
+  expect(p.sourceNote).toContain('自作数式木目');
+  expect(resolveAssetRenderProfile(p.id)).toEqual({shapeKey:'three-seat-plywood-bench',placementMode:'floor'});
+});

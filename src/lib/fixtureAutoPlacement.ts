@@ -1,5 +1,5 @@
 import type { Fixture, Level, Obstacle, Point, StoreProject, VerticalConnection, Wall, Zone } from '../types';
-import { fixturePlacementMode, canPreciselyNudgeFixture, planFloorFixtureWallGap, fixtureHeight, fixtureSupportPlane, measureSurfaceFixtureSupport } from './fixturePlacement';
+import { fixturePlacementMode, canPreciselyNudgeFixture, planFloorFixtureWallGap, validFloorWallGapMm, isFloorFixtureAlignmentReference, fixtureHeight, fixtureSupportPlane, measureSurfaceFixtureSupport } from './fixturePlacement';
 import { fixturePolygon, orientedSegmentRect, polygonInsidePolygon, polygonInsideProjectFootprint, polygonIntersectionArea, polygonDistance, polygonArea, zonePolygon } from './geometry';
 import { verticalConnectionOccupancyPolygons } from './verticalConnectionPlacement';
 
@@ -299,6 +299,22 @@ export function planExactFloorFixtureProjectedCorner(source:Fixture,target:Point
   const extreme=anchor==='projected-min'?Math.min:Math.max;
   const x=extreme(...polygon.map(p=>p.x)),y=extreme(...polygon.map(p=>p.y));
   const candidate={...source,x:source.x+target.x-x,y:source.y+target.y-y};
+  const result=planExactFloorFixtureCenter(candidate,{x:candidate.x+candidate.width/2,y:candidate.y+candidate.depth/2},context);
+  return result.ok?{ok:true,fixture:candidate}:result;
+}
+
+/** Side in drawing axes; projected edge gap is not the Euclidean closest distance. */
+export type FloorPeerGapSide='x-before'|'x-after'|'y-before'|'y-after';
+export function planStrictFloorFixturePeerGap(source:Fixture,reference:Fixture,side:FloorPeerGapSide,gapMm:number,context:FixturePlacementContext):ExactFloorCenterResult {
+  if(!['x-before','x-after','y-before','y-after'].includes(side)||!validFloorWallGapMm(gapMm)
+    ||!context.levels.some(level=>level.id===context.levelId&&!level.locked)||!context.fixtures.some(item=>item===reference)
+    ||!canPreciselyNudgeFixture(source,context.fixtures)||!isFloorFixtureAlignmentReference(source,reference)
+    ||![source.width,source.depth,source.rotation].every(Number.isFinite)||source.width<=0||source.depth<=0)return {ok:false,reason:'invalid'};
+  const axis=side.startsWith('x')?'x':'y',before=side.endsWith('before');
+  const target=fixturePolygon(reference).map(point=>point[axis]),moving=fixturePolygon(source).map(point=>point[axis]);
+  const desired=before?Math.min(...target)-gapMm/1000:Math.max(...target)+gapMm/1000;
+  const current=before?Math.max(...moving):Math.min(...moving);
+  const candidate={...source,[axis]:source[axis]+desired-current};
   const result=planExactFloorFixtureCenter(candidate,{x:candidate.x+candidate.width/2,y:candidate.y+candidate.depth/2},context);
   return result.ok?{ok:true,fixture:candidate}:result;
 }

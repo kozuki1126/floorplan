@@ -1199,7 +1199,12 @@ describe('plan SVG export', () => {
     expect(Number(title.match(/data-line-count="(\d+)"/)?.[1])).toBeGreaterThan(1);
     const right = Number(title.match(/data-safe-right="([^"]+)"/)?.[1]);
     for (const line of title.matchAll(/x="([^"]+)" y="[^"]+" data-estimated-width="([^"]+)"/g)) expect(Number(line[1]) + Number(line[2])).toBeLessThanOrEqual(right+0.01);
-    expect([...title.matchAll(/data-role="title-project-name-line"[^>]*>([^<]*)<\/tspan>/g)].map(m=>m[1]).join('')).toBe(longName);
+    const titleLines = [...title.matchAll(/data-role="title-project-name-line"[^>]*>([^<]*)<\/tspan>/g)].map(m=>m[1]);
+    expect(titleLines.join('')).toBe(longName);
+    expect(titleLines).toHaveLength(2);
+    expect(Math.abs(titleLines[0].length-titleLines[1].length)).toBeLessThanOrEqual(5);
+    expect(titleLines[0]).toMatch(/空調設備$/);
+    expect(titleLines[1]).toMatch(/^更新計画/);
     expect(short).toContain('font-size="24" font-weight="bold" fill="#1e262b">旗艦店 &lt;計画&gt;</text>');
     expect(svg.match(/<text data-role="title-block-drawing-contract"[\s\S]*?<\/text>/)?.[0]).toBe(short.match(/<text data-role="title-block-drawing-contract"[\s\S]*?<\/text>/)?.[0]);
     expect(svg.match(/<line data-role="frontage-dimension-line"[^>]+>/)?.[0]).toBe(short.match(/<line data-role="frontage-dimension-line"[^>]+>/)?.[0]);
@@ -1706,4 +1711,14 @@ it('draws the fixed YB support foot plate and seat separately',()=>{
   const val=(r:string|undefined,k:string)=>Number(r?.match(new RegExp(' '+k+'="([^"]+)"'))?.[1]);
   expect(val(plate,'width')/val(plate,'height')).toBeCloseTo(430/375,6);
   expect(val(seat,'width')/val(seat,'height')).toBeCloseTo(375/180,6);
+});
+
+it('draws the three independent bench seats with nominal authored gaps',()=>{
+  const p:Fixture={...fixture,id:'bench-test',kind:'custom',phase:'new',name:'YB-168L-WN',assetPresetId:'yamazaki-yb168lwn',shapeKey:'three-seat-plywood-bench',placementMode:'floor',width:1.480,depth:.395,height:.430,rotation:180};
+  const svg=buildPlanSvg(floorplan({zones:[],fixtures:[p]}));
+  const seats=Array.from(svg.matchAll(/<rect data-role="fixture-yb168-seat"[^>]+>/g));
+  expect(seats).toHaveLength(3);
+  const val=(r:string,k:string)=>Number(r.match(new RegExp(' '+k+'="([^"]+)"'))?.[1]);
+  expect(val(seats[0][0],'width')/val(seats[0][0],'height')).toBeCloseTo(480/395,6);
+  expect((val(seats[1][0],'x')-val(seats[0][0],'x'))/val(seats[0][0],'width')).toBeCloseTo(500/480,6);
 });

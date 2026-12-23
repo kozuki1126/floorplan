@@ -37,7 +37,7 @@ import { validateAndStoreAssetFile } from './lib/assetValidation';
 import { builtinAssetForPreset, builtinManifestForPreset, isBuiltinAssetStorageKey } from './lib/builtinAssets';
 import { authenticateVerifiedNativeAsset, hasVerifiedNativeAssetByteLength, type VerifiedNativeAsset } from './lib/verifiedImportRegistry';
 import { fixtureHeight, fixturePlacementMode, applyFixturePatch, detachChildren, hasGroundedGeometricSupport, hasValidWallFixtureHost, isSupportFixture, isSurfacePlaceable, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureReferenceAlignment, type FloorFixtureReferenceDatum, planSurfaceFixtureEdgeAlignment, type SurfaceAlignMode, planSurfaceFixtureSideDuplicate, type SurfaceDuplicateSide, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, planSupportedFixtureRotationGesture, planSurfaceFixtureLocalNudge, fixtureSupportPlane, placeFixtureOnSupport } from './lib/fixturePlacement';
-import { findFreeFixturePlacement, planExactFloorFixtureCenter, planExactFloorFixtureHeading, planStrictFloorFixtureWallGap, planExactFloorFixtureProjectedCorner, type FloorCoordinateTarget, planPreciseFloorFixtureHeading, planPreciseSupportAssemblyHeading, planExactSupportAssemblyHeading, planExactSupportAssemblyCenter, type FixturePlacementContext, type FixturePlacementResult } from './lib/fixtureAutoPlacement';
+import { findFreeFixturePlacement, planExactFloorFixtureCenter, planExactFloorFixtureHeading, planStrictFloorFixtureWallGap, planStrictFloorFixturePeerGap, type FloorPeerGapSide, planExactFloorFixtureProjectedCorner, type FloorCoordinateTarget, planPreciseFloorFixtureHeading, planPreciseSupportAssemblyHeading, planExactSupportAssemblyHeading, planExactSupportAssemblyCenter, type FixturePlacementContext, type FixturePlacementResult } from './lib/fixtureAutoPlacement';
 import { normalizeLevelPatch, selectionLevelId, type LevelEntityCollections } from './lib/levels';
 import {
   resolveValidationFocus,
@@ -1139,6 +1139,23 @@ export default function App() {
     if(Math.abs(result.fixture.x-fixture.x)<1e-9&&Math.abs(result.fixture.y-fixture.y)<1e-9)return;
     void commit({fixtures:current.fixtures.map(item=>item.id===id?result.fixture:item)});
   },[activeLevelIsLocked,selection,resolvedActiveLevelId,checkFloorFixtureWallGap,commit,showAlert]);
+
+  const checkFloorFixturePeerGap = useCallback((id:string,referenceId:string,side:FloorPeerGapSide,gapMm:number)=>{
+    const current=presentRef.current;
+    const fixture=current.fixtures.find(item=>item.id===id&&item.levelId===resolvedActiveLevelId);
+    const reference=current.fixtures.find(item=>item.id===referenceId&&item.levelId===resolvedActiveLevelId);
+    if(!fixture||!reference)return {ok:false,reason:'invalid'} as const;
+    return planStrictFloorFixturePeerGap(fixture,reference,side,gapMm,{project:current.project,levelId:resolvedActiveLevelId,levels:current.levels,fixtures:current.fixtures,walls:current.walls,obstacles:current.obstacles,verticalConnections:current.verticalConnections});
+  },[resolvedActiveLevelId]);
+  const handleFloorFixturePeerGap = useCallback((id:string,referenceId:string,side:FloorPeerGapSide,gapMm:number)=>{
+    if(activeLevelIsLocked()||selection?.type!=='fixture'||selection.id!==id)return;
+    const current=presentRef.current;
+    const fixture=current.fixtures.find(item=>item.id===id&&item.levelId===resolvedActiveLevelId);
+    const result=checkFloorFixturePeerGap(id,referenceId,side,gapMm);
+    if(!fixture||!result.ok){void showAlert({title:'指定の什器間隔へ移動できません',message:'同階の基準什器と建物外形、壁・障害物・他の床置き什器との重なりを確認してください。',impact:'元の位置・寸法・回転は変更していません。',recovery:'方向・投影間隔または基準什器を見直してください。',tone:'warning'});return;}
+    if(Math.abs(result.fixture.x-fixture.x)<1e-9&&Math.abs(result.fixture.y-fixture.y)<1e-9)return;
+    void commit({fixtures:current.fixtures.map(item=>item.id===id?result.fixture:item)});
+  },[activeLevelIsLocked,selection,resolvedActiveLevelId,checkFloorFixturePeerGap,commit,showAlert]);
 
   const handleFloorFixtureReferenceAlign = useCallback((id:string,referenceId:string,datum:FloorFixtureReferenceDatum)=>{
     if(activeLevelIsLocked()||selection?.type!=='fixture'||selection.id!==id)return;
@@ -3127,6 +3144,8 @@ export default function App() {
                 onApplyFloorHeading={handleApplyFloorHeading}
                 onCheckFloorFixtureWallGap={checkFloorFixtureWallGap}
                 onFloorFixtureWallGap={handleFloorFixtureWallGap}
+                onCheckFloorFixturePeerGap={checkFloorFixturePeerGap}
+                onFloorFixturePeerGap={handleFloorFixturePeerGap}
                 onFloorFixtureReferenceAlign={handleFloorFixtureReferenceAlign}
                 storeyHeight={levels.find(level=>level.id===resolvedActiveLevelId)?.height}
                 onBulkAlign={handleBulkAlign}

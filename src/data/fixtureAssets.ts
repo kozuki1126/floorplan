@@ -33,6 +33,14 @@ export const ASSET_CATEGORY_ORDER: AssetCategory[] = ['pos', 'kitchen', 'refrige
 
 export const FIXTURE_ASSET_PRESETS: FixtureAssetPreset[] = [
   {
+    id: 'yamazaki-yb168lwn', category: 'furniture',
+    label: 'YB-168L-WN 待合ベンチ（ブラウン・3独立座面）',
+    manufacturer: '山崎産業', model: 'YB-168L-WN', kind: 'custom',
+    widthMm: 1480, depthMm: 395, heightMm: 430, color: '#70452e',
+    sourceUrl: 'https://product.yamazaki-sangyo.co.jp/product/209057',
+    sourceNote: 'メーカー公称1480×395×430mm、ブラウン成形合板3独立座面、鋼製脚。自作数式木目と部材形状は独自近似、軽量閲覧は木目なし同形状。支持先対象外。実座席定員・耐荷重・人間工学・固定・施工未認証。',
+  },
+  {
     id: 'yamazaki-yb173lle-min600', category: 'furniture',
     label: 'YB-173L-LE ワークチェアVN スタンドサポート（最小高600）',
     manufacturer: '山崎産業', model: 'YB-173L-LE', kind: 'custom',
@@ -1080,6 +1088,7 @@ export interface AssetRenderProfile {
 }
 
 const ASSET_RENDER_PROFILES: Record<string, AssetRenderProfile> = {
+  'yamazaki-yb168lwn': { shapeKey: 'three-seat-plywood-bench', placementMode: 'floor' },
   'yamazaki-yb173lle-min600': { shapeKey: 'stand-support-chair-min600', placementMode: 'floor' },
   'maruzen-mbrc620': { shapeKey: 'bakery-rack-cart-empty', placementMode: 'floor' },
   'yamazaki-yo52lpc': { shapeKey: 'sign-brilliant-c-blank', placementMode: 'floor' },

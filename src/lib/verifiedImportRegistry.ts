@@ -19,6 +19,7 @@ export interface VerifiedNativeAsset extends VerifiedImportManifest {
 const refrigerator = { presetId: 'hoshizaki-hr75bt3', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 750, depth: 650, height: 1910 }), placementMode: 'floor' as const };
 const stove = { presetId: 'maruzen-m822e', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 600, depth: 320, height: 164 }), placementMode: 'surface' as const };
 const showcase = { presetId: 'hoshizaki-ssb48dt', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 485, depth: 450, height: 1410 }), placementMode: 'floor' as const };
+const plywoodBench = { presetId: 'yamazaki-yb168lwn', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 1480, depth: 395, height: 430 }), placementMode: 'floor' as const };
 const standSupportChair = { presetId: 'yamazaki-yb173lle-min600', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 430, depth: 375, height: 600 }), placementMode: 'floor' as const };
 const bakeryRackCart = { presetId: 'maruzen-mbrc620', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 495, depth: 620, height: 1705 }), placementMode: 'floor' as const };
 const brilliantSign = { presetId: 'yamazaki-yo52lpc', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 460, depth: 300, height: 680 }), placementMode: 'floor' as const };
@@ -60,6 +61,12 @@ const teraoka104 = { presetId: 'teraoka-web3800p-g3-customer104', revision: '0.1
 const panasonicLX = { presetId: 'panasonic-cslx903d2', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 799, depth: 385, height: 295 }), placementMode: 'wall' as const };
 const common = { fidelity: Object.freeze({ dimensions: 'manufacturer-listing-verified' }), coordinateSystem: Object.freeze({ anchor: 'support-plane-centered' }) };
 const VERIFIED_NATIVE_ASSETS: readonly VerifiedNativeAsset[] = Object.freeze([
+  // Independent three-seat bench original procedural wood texture; no load/capacity certification.
+  // Authored v0.1.1 untextured far has identical geometric triangle positions; safe fast-view fallback only.
+  Object.freeze({ ...common, ...plywoodBench, revision: '0.1.1', lod: 'far' as const, byteLength: 23444, sha256: 'a4f315a26a178b69b2c3da1599ad681c9b772c065991ed6af68eb1e55e5fe87e' }),
+  Object.freeze({ ...common, ...plywoodBench, lod: 'near' as const, byteLength: 162232, sha256: '2eafdc5f791ed71ac67e884b9954a4efa012caa645047cfe9ea2b44af509769b' }),
+  Object.freeze({ ...common, ...plywoodBench, lod: 'mid' as const, byteLength: 102312, sha256: 'e23a463c15185ca565e3d493f87828da4f8fdf298acb063b99df59d44b22b1ee' }),
+  Object.freeze({ ...common, ...plywoodBench, lod: 'far' as const, byteLength: 59256, sha256: '6115b1389ecb82c6f1f4f70f11b79f91c9eb3ae3122b38574bdc8d33d4ca0525' }),
   // YB minimum fixed standing support; no height adjustment/load/ergonomics claims.
   Object.freeze({ ...common, ...standSupportChair, lod: 'near' as const, byteLength: 120360, sha256: '95c226190f44fdcd5688bcd9c54895721e541ba502f48e7aeb8bcaef782f12ce' }),
   Object.freeze({ ...common, ...standSupportChair, lod: 'mid' as const, byteLength: 67960, sha256: 'fea07006e5d39b263fa7097263b9bfba064f5898f6525a5fdbddc7ec6f63eef5' }),

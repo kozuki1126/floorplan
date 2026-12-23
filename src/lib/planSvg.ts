@@ -806,6 +806,9 @@ function fixtureSymbolSvg(fixture: Fixture, sx: (m: number) => number, sy: (m: n
   if (fixture.kind === 'sofa') {
     return [open, `<rect x="${x + inset}" y="${y + inset}" width="${Math.max(1, width - inset * 2)}" height="${Math.max(1, depth - inset * 2)}" rx="${Math.min(width, depth) * 0.14}"/>`, `<line x1="${cx}" y1="${y + inset}" x2="${cx}" y2="${y + depth - inset}"/>`, `<line x1="${x + inset}" y1="${y + depth * 0.3}" x2="${x + width - inset}" y2="${y + depth * 0.3}"/>`, close];
   }
+  if (symbol === 'three-seat-plywood-bench') {
+    return [open,...[0,500,1000].map(dx=>`<rect data-role="fixture-yb168-seat" x="${x+width*dx/1480}" y="${y}" width="${width*480/1480}" height="${depth}" rx="${Math.min(width,depth)*36/395}"/>`),close];
+  }
   if (symbol === 'stand-support-chair-min600') {
     return [open,`<rect data-role="fixture-yb-standing-plate" x="${x}" y="${y}" width="${width}" height="${depth}" rx="${Math.min(width,depth)*9/375}"/>`,`<rect data-role="fixture-yb-seat" x="${cx-width*187.5/430}" y="${cy-depth*69/375}" width="${width*375/430}" height="${depth*180/375}" rx="${Math.min(width,depth)*39/375}"/>`,`<line x1="${cx-width*151/430}" y1="${cy+depth*115/375}" x2="${cx+width*151/430}" y2="${cy+depth*115/375}"/>`,close];
   }
@@ -2488,7 +2491,28 @@ export function buildPlanSvg(document: FloorplanDocument, options: PlanSvgOption
       return { fontSize: 24, firstY: tbY + 34, step: 0, lines: [project.name], truncated: false };
     }
     const medium = wrapScheduleText(project.name, titleNameWidth, 18);
-    if (medium.length <= 2) return { fontSize: 18, firstY: tbY + 21, step: 21, lines: medium.map(line => line.text), truncated: false };
+    if (medium.length <= 2) {
+      let lines = medium.map(line => line.text);
+      // Continuous Japanese titles otherwise fill the first line and leave an
+      // orphan tail. Prefer an actual Japanese word boundary closest to equal
+      // visual widths; never change other scripts, mixed titles, or overflow.
+      if (lines.length === 2 && /^[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ー々〆]+$/u.test(project.name)
+        && typeof Intl.Segmenter === 'function') {
+        let bestDifference = Math.abs(estimateScheduleTextWidth(lines[0], 18) - estimateScheduleTextWidth(lines[1], 18));
+        for (const { index } of new Intl.Segmenter('ja', { granularity: 'word' }).segment(project.name)) {
+          if (index <= 0) continue;
+          const left = project.name.slice(0, index), right = project.name.slice(index);
+          if (!right) continue;
+          const leftWidth = estimateScheduleTextWidth(left, 18), rightWidth = estimateScheduleTextWidth(right, 18);
+          const difference = Math.abs(leftWidth - rightWidth);
+          if (leftWidth <= titleNameWidth && rightWidth <= titleNameWidth && difference < bestDifference) {
+            bestDifference = difference;
+            lines = [left, right];
+          }
+        }
+      }
+      return { fontSize: 18, firstY: tbY + 21, step: 21, lines, truncated: false };
+    }
     const small = wrapScheduleText(project.name, titleNameWidth, MIN_PRINT_TEXT);
     const truncated = small.length > 3;
     const lines = small.slice(0, 3).map(line => line.text);
