@@ -1,0 +1,14 @@
+      // MCF analytic studio reflection trial: exact authenticated metallic roles only.
+      // Approximate broad fixed-world illumination, not environment capture or certified PBR.
+      if(spec.presetId==='maruzen-mcf085b'&&metallic>=.65&&['Brushed stainless door proxy','Satin polished handle and foot proxy','Satin stainless cabinet proxy'].includes(source.name)){
+        material.onBeforeCompile=shader=>{
+          shader.fragmentShader=shader.fragmentShader.replace('#include <envmap_fragment>',`
+            vec3 studioToEye = normalize(vViewPosition);
+            vec3 studioReflection = inverseTransformDirection(reflect(-studioToEye,normal),viewMatrix);
+            float studioCeiling = smoothstep(0.10,0.88,studioReflection.y);
+            float studioStrip = smoothstep(0.30,0.96,dot(studioReflection,normalize(vec3(-0.76,0.26,0.60))));
+            outgoingLight += diffuseColor.rgb * (0.22*studioCeiling+0.15*studioStrip);
+            #include <envmap_fragment>`);
+        };
+        material.customProgramCacheKey=()=> 'mcf-studio-reflect-v1';
+      }
