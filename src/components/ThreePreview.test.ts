@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { readFile } from 'node:fs/promises';
 import JSZip from 'jszip';
 import { authenticateVerifiedNativeAsset } from '../lib/verifiedImportRegistry';
-import { builtinAssetForPreset } from '../lib/builtinAssets';
+import { builtinAssetForPreset, getBuiltinAssetBlob } from '../lib/builtinAssets';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import * as THREE from 'three';
@@ -93,6 +93,7 @@ import {
   fastFixtureDisplayColor,
   fixtureImportRequestsForLod,
   fastBuiltinFixtureImportRequests,
+  settleFastBuiltinPreviews,
   prepareFastBuiltinPreview,
   fixtureUsesDistributedContactShadows,
   fitCameraForBounds,
@@ -7044,10 +7045,33 @@ describe('bounded built-in native viewing previews', () => {
     const types: FixtureTypeDefinition[] = [hr, stove, custom].map((asset, index) => ({id:'t'+index,name:'fixture',width:1,depth:1,height:1,assetModelId:asset.id,frontClearance:0,sideClearance:0,utilities:[]}));
     const all = [0,1,0,2,1].map((type,index) => ({ ...createFixture('custom', 1+index, 1, index===4?'inactive':'active'),id:'f'+index,fixtureTypeId:'t'+type }));
     const requests = fastBuiltinFixtureImportRequests(all,types,[hr,stove,custom],'active');
-    expect(requests.map(request=>[request.fixture.id, request.asset?.storageKey])).toEqual([['f0',hr.storageKey],['f1',builtinAssetForPreset('maruzen-m822e','far')?.storageKey]]);
+    expect(requests.map(request=>[request.fixture.id, request.asset?.storageKey])).toEqual([['f1',builtinAssetForPreset('maruzen-m822e','far')?.storageKey],['f0',hr.storageKey]]);
     expect(requests.reduce((n,request)=>n+(request.asset?.byteLength??0),0)).toBe(296628);
     expect(fixtureImportRequestsForLod('fast',all,types,[hr,stove,custom])).toEqual([]);
     expect(fastBuiltinFixtureImportRequests(all,types,[{...hr,byteLength:hr.byteLength+1},stove,custom],'active').map(request=>request.fixture.id)).toEqual(['f1']);
+  });
+});
+
+describe('practical bounded native viewport priority', () => {
+  it('prefers smaller opaque stove/rack/worktable previews over dense native refrigeration when budgets conflict', () => {
+    const ids=['hoshizaki-hr75bt3','tanico-tre-wt180nb','maruzen-m822e','tanico-tre-pr-150','hoshizaki-ssb48dt'];
+    const assets=ids.map(id=>builtinAssetForPreset(id)!);
+    const types:FixtureTypeDefinition[]=assets.map((asset,index)=>({id:'t'+index,name:'fixture',width:1,depth:1,height:1,assetModelId:asset.id,frontClearance:0,sideClearance:0,utilities:[]}));
+    const fixtures=types.map((type,index)=>({...createFixture('custom',index+1,1,'active'),id:'fixture-'+index,fixtureTypeId:type.id}));
+    const requests=fastBuiltinFixtureImportRequests(fixtures,types,assets,'active');
+    expect(requests.slice(0,3).map(request=>request.asset?.storageKey)).toEqual(['maruzen-m822e','tanico-tre-pr-150','tanico-tre-wt180nb'].map(id=>builtinAssetForPreset(id,'far')?.storageKey));
+    expect(requests.slice(0,3).reduce((n,r)=>n+(r.asset?.byteLength??0),0)).toBe(126776);
+    expect(requests).toHaveLength(4);
+    expect(requests[3].asset?.storageKey).toBe(builtinAssetForPreset('hoshizaki-hr75bt3','far')?.storageKey);
+    expect(requests.reduce((n,r)=>n+(r.asset?.byteLength??0),0)).toBe(152752);
+    expect(requests.some(request=>request.asset?.storageKey===builtinAssetForPreset('hoshizaki-ssb48dt')?.storageKey)).toBe(false);
+    // The authoritative detailed/export path continues using the original linked near media.
+    expect(fixtureImportRequestsForLod('detailed',fixtures,types,assets).map(r=>r.asset?.id)).toEqual(assets.map(asset=>asset.id));
+  });
+  it('settles one optional preview at a time and does not start new work after cancellation', async () => {
+    let active=0,peak=0,cancelled=false;const started:number[]=[];
+    const results=await settleFastBuiltinPreviews([1,2,3,4],async request=>{started.push(request);active++;peak=Math.max(peak,active);await Promise.resolve();active--;if(request===2)throw new Error('failed');if(request===3)cancelled=true;},()=>cancelled);
+    expect(started).toEqual([1,2,3]);expect(peak).toBe(1);expect(results.map(result=>result.status)).toEqual(['fulfilled','rejected','fulfilled']);
   });
 });
 
@@ -7060,11 +7084,14 @@ describe('published native-scale original model assets', () => {
   }
   it.each([
     ['hr75bt3-v0.1.0.zip', 'hoshizaki-hr75bt3.glb', 'hoshizaki-hr75bt3', 0.75, 0.65, 1.91, 'floor'],
+    ['', 'hoshizaki-hr75bt3-v0.1.1-far.glb', 'hoshizaki-hr75bt3', 0.75, 0.65, 1.91, 'floor'],
     ['m822e-v0.1.1.zip', 'maruzen-m822e-near.glb', 'maruzen-m822e', 0.6, 0.32, 0.164, 'surface'],
     ['m822e-v0.1.1.zip', 'maruzen-m822e-mid.glb', 'maruzen-m822e', 0.6, 0.32, 0.164, 'surface'],
     ['m822e-v0.1.1.zip', 'maruzen-m822e-far.glb', 'maruzen-m822e', 0.6, 0.32, 0.164, 'surface'],
+    ['tre-pr-150-v0.1.0.zip', 'assets/pilots/tre-pr-150/tanico-tre-pr-150-far.glb', 'tanico-tre-pr-150', 1.5, 0.6, 1.85, 'floor'],
+    ['tanico-tre-wt180nb-v0.1.0.zip', 'assets/pilots/tre-wt180-variants/tanico-tre-wt180nb-far.glb', 'tanico-tre-wt180nb', 1.8, 0.6, 0.85, 'floor'],
   ] as const)('authenticates archived %s / %s and retains native scale', async (archive, member, presetId, width, depth, height, placementMode) => {
-    const buffer = await originalGlb(archive, member);
+    const buffer = archive ? await originalGlb(archive, member) : await (await getBuiltinAssetBlob(builtinAssetForPreset(presetId,'far')!.storageKey))!.arrayBuffer();
     const manifest = await authenticateVerifiedNativeAsset(buffer);
     expect(manifest?.presetId).toBe(presetId);
     const source = await parseImportedGltfBuffer(buffer);
@@ -7094,7 +7121,7 @@ describe('published native-scale original model assets', () => {
       const before = new Map<THREE.Mesh, { geometry:THREE.BufferGeometry; normal:THREE.BufferAttribute | THREE.InterleavedBufferAttribute }>();
       imported.traverse(obj=>{if(obj instanceof THREE.Mesh)before.set(obj,{geometry:obj.geometry,normal:obj.geometry.getAttribute('normal')});});
       prepareFastBuiltinPreview(imported);
-      expect(imported.userData.fastBuiltinDraws).toBe(presetId==='hoshizaki-hr75bt3'?25:15);
+      expect(imported.userData.fastBuiltinDraws).toBe(presetId==='hoshizaki-hr75bt3'&&manifest?.lod==='far'?4:({ 'hoshizaki-hr75bt3':25, 'maruzen-m822e':15, 'tanico-tre-pr-150':36, 'tanico-tre-wt180nb':22 })[presetId]);
       expect(imported.userData.fastBuiltinBytes).toBe(buffer.byteLength);
       imported.traverse(obj=>{if(obj instanceof THREE.Mesh){expect(obj.material).toBeInstanceOf(THREE.MeshLambertMaterial);expect(obj.geometry).toBe(before.get(obj)?.geometry);expect(obj.geometry.getAttribute('normal')).toBe(before.get(obj)?.normal);expect(Object.values(obj.material).some(value=>value instanceof THREE.Texture)).toBe(false);expect(obj.castShadow).toBe(false);expect(obj.receiveShadow).toBe(false);expect(originalMaterials.has(obj.material as THREE.Material)).toBe(false);}});
       expect([...originalMaterials].every(material=>material instanceof THREE.MeshStandardMaterial)).toBe(true);

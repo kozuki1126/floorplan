@@ -10,6 +10,8 @@ export interface VerifiedNativeAsset extends VerifiedImportManifest {
   lod: 'near' | 'mid' | 'far';
   sha256: string;
   byteLength: number;
+  /** Optional source provenance for a distinct compact revision; never an admission credential. */
+  derivedFromNearSha256?: string;
   placementMode: 'floor' | 'surface';
 }
 const refrigerator = { presetId: 'hoshizaki-hr75bt3', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 750, depth: 650, height: 1910 }), placementMode: 'floor' as const };
@@ -20,6 +22,7 @@ const worktableNB = { presetId: 'tanico-tre-wt180nb', revision: '0.1.0', dimensi
 const common = { fidelity: Object.freeze({ dimensions: 'manufacturer-listing-verified' }), coordinateSystem: Object.freeze({ anchor: 'support-plane-centered' }) };
 const VERIFIED_NATIVE_ASSETS: readonly VerifiedNativeAsset[] = Object.freeze([
   Object.freeze({ ...common, ...refrigerator, lod: 'near' as const, byteLength: 268784, sha256: '705859afede9bd4b42c32b9048cc81c8ebddc19dcbd5c41d8772f8fe9fc181ff' }),
+  Object.freeze({ ...common, ...refrigerator, revision: '0.1.1', lod: 'far' as const, byteLength: 25976, sha256: '2c5518f1fd7fdb579bd5c69c69df6852b41cfbc248d5706be8d8937146665f97', derivedFromNearSha256: '705859afede9bd4b42c32b9048cc81c8ebddc19dcbd5c41d8772f8fe9fc181ff' }),
   Object.freeze({ ...common, ...stove, lod: 'near' as const, byteLength: 247904, sha256: 'b20ac86e93711d9b4f05482e83f007770b82209912afe699adfd6037ad17579f' }),
   Object.freeze({ ...common, ...stove, lod: 'mid' as const, byteLength: 77916, sha256: 'ec4772544d0e603cde75489416f6b53a8a07e9f39f40a6e1faf6b19a80861be0' }),
   Object.freeze({ ...common, ...stove, lod: 'far' as const, byteLength: 27844, sha256: 'bf5fdf32b509a2b9a3b7c1325dceb8e8161ad9c052fc4f074a6a491e6473637d' }),

@@ -89,6 +89,16 @@ it('splits actual plan dimension strokes exactly once and emits native PDF paths
   const root=parseSvg(buildPlanSvg(document,{levelId:'level_ground',drawingScaleMode:'jis'}));
   const snapshot=JSON.stringify(root),split=splitOverallDimensionsForPdf(root);
   expect(split).not.toBeNull();expect(split!.vectorLines).toHaveLength(10);
+  expect(split!.vectorLabels.map(l=>l.text)).toEqual(['0','5m']);
+  const bar=split!.rasterRoot.children.find(n=>n.attributes['data-role']==='scale-bar')!;
+  expect(bar.children.some(n=>n.attributes['data-role']==='scale-bar-title')).toBe(true);
+  expect(bar.children.filter(n=>n.attributes['data-role']==='scale-bar-segment')).toHaveLength(5);
+  expect(bar.children.some(n=>n.attributes['data-role']==='scale-bar-start-label'||n.attributes['data-role']==='scale-bar-end-label')).toBe(false);
+  const originalBar=root.children.find(n=>n.attributes['data-role']==='scale-bar')!;
+  const damaged={...root,children:root.children.map(n=>n===originalBar?{...n,attributes:{...n.attributes,transform:'translate(1 0)'}}:n)};
+  const guarded=splitOverallDimensionsForPdf(damaged)!;
+  expect(guarded.vectorLabels).toHaveLength(0);
+  expect(guarded.rasterRoot.children.some(n=>n.attributes['data-role']==='scale-bar'&&n.children.some(c=>c.attributes['data-role']==='scale-bar-start-label'))).toBe(true);
   expect(JSON.stringify(root)).toBe(snapshot);
   expect(split!.rasterRoot.children.some(n=>n.attributes['data-role']==='overall-dimensions')).toBe(false);
   expect(split!.rasterRoot.children.some(n=>n.attributes['data-role']==='frontage-dimension')).toBe(true);
@@ -97,8 +107,8 @@ it('splits actual plan dimension strokes exactly once and emits native PDF paths
   expect(splitOverallDimensionsForPdf({...root,children:root.children.map(n=>n===originalGroup?{...n,attributes:{...n.attributes,transform:'translate(1 0)'}}:n)})).toBeNull();
   const metadata={fileId:'1234567890abcdef1234567890abcdef',title:'Hybrid dimension test preview',subject:'not a certified drawing',keywords:'preview-only',creator:'floorplan test'};
   const date="D:20260810000000+00'00'";
-  const pdf=Buffer.from(buildA3DrawingPdfBuffer(ONE_PIXEL_RASTER,date,metadata,split!.vectorLines));
-  expect(Buffer.from(buildA3DrawingPdfBuffer(ONE_PIXEL_RASTER,date,metadata,split!.vectorLines))).toEqual(pdf);
+  const pdf=Buffer.from(buildA3DrawingPdfBuffer(ONE_PIXEL_RASTER,date,metadata,split!.vectorLines,split!.vectorLabels));
+  expect(Buffer.from(buildA3DrawingPdfBuffer(ONE_PIXEL_RASTER,date,metadata,split!.vectorLines,split!.vectorLabels))).toEqual(pdf);
   const latin=pdf.toString('latin1'),id=latin.match(/\/Contents\s+(\d+)\s+0\s+R/)?.[1];
   expect(id).toBeTruthy();
   const object=latin.match(new RegExp(`(?:^|\\n)${id} 0 obj\\s*<<[\\s\\S]*?\\/Length (\\d+)[\\s\\S]*?stream\\r?\\n`));
@@ -106,6 +116,19 @@ it('splits actual plan dimension strokes exactly once and emits native PDF paths
   const start=object!.index!+object![0].length,page=inflateSync(pdf.subarray(start,start+Number(object![1]))).toString('ascii');
   const strokes=Array.from(page.matchAll(/(-?[\d.]+) (-?[\d.]+) m\s+(-?[\d.]+) (-?[\d.]+) l\s+S\b/g));
   expect(strokes).toHaveLength(10);
+  const textBlocks=[...page.matchAll(/\bBT\b[\s\S]*?\bET\b/g)];
+  expect(textBlocks).toHaveLength(2);
+  textBlocks.forEach((m,i)=>{
+    const label=split!.vectorLabels[i]!;
+    expect(m[0]).toContain(`(${label.text}) Tj`);
+    const font=m[0].match(/\/[A-Za-z\d]+\s+([\d.]+)\s+Tf/);
+    expect(Number(font?.[1])).toBeCloseTo(label.fontSizePt,2);
+    const pos=m[0].match(/(-?[\d.]+) (-?[\d.]+) Td/);
+    expect(Number(pos?.[2])).toBeCloseTo((297-label.yMm)*72/25.4,2);
+    const center=label.xMm*72/25.4, left=Number(pos?.[1]);
+    expect(left).toBeLessThan(center);
+    expect(center-left).toBeLessThan(label.fontSizePt*label.text.length/2);
+  });
   expect(page.indexOf('/I0 Do')).toBeGreaterThanOrEqual(0);
   expect(page.indexOf('/I0 Do')).toBeLessThan(strokes[0]!.index!);
   const pt=72/25.4;

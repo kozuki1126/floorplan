@@ -116,7 +116,7 @@ workerScope.onmessage = async (event: MessageEvent<PlanExportWorkerRequest>) => 
     };
 
     const pdfStartedAt = performance.now();
-    const buffer = buildA3DrawingPdfBuffer({ width: canvas.width, height: canvas.height, flateRgb }, request.creationDate, request.metadata, split?.vectorLines??[]);
+    const buffer = buildA3DrawingPdfBuffer({ width: canvas.width, height: canvas.height, flateRgb }, request.creationDate, request.metadata, split?.vectorLines??[],split?.vectorLabels??[]);
     const pdfDurationMs = performance.now() - pdfStartedAt;
     const response: PlanExportWorkerResponse = {
       id,

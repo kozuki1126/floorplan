@@ -1,0 +1,13 @@
+{
+ "schemaVersion":1,"assetId":"hoshizaki-hr75bt3","revision":"0.1.1","baseNearRevision":"0.1.0","manufacturer":"ホシザキ","model":"HR-75BT3",
+ "status":"lod-candidate-unintegrated",
+ "dimensionsMm":{"width":750,"depth":650,"height":1910},
+ "coordinateSystem":{"unit":"meter","blenderUp":"+Z","blenderFront":"-Y","gltfUp":"+Y","gltfFront":"+Z","anchor":"floor-centered"},
+ "source":{"url":"https://www.hoshizaki.co.jp/p/f-refrigerator/vertical/hr-75t3/","verifiedFields":["dimensionsMm","model"],"checkedDate":"2026-12-23"},
+ "baseNear":{"glbSha256":"705859afede9bd4b42c32b9048cc81c8ebddc19dcbd5c41d8772f8fe9fc181ff","blendSha256":"05175cb6d58fc2767fd290060cbba97b8b0027f9813ad95f436b962a45881a6c","glbBytes":268784,"triangles":4700,"unchanged":true},
+ "lods":{"mid":{"method":"Same 25 independent original meshes; bevel segments 1 then merge by material"},"far":{"method":"Same 25 independent original meshes; bevel and weighted normal modifiers removed then merge by material"}},
+ "qaTargets":{"envelopeToleranceMm":1,"midTriangles":2500,"farTriangles":600,"farMaxDrawPrimitives":20,"farMaxBytes":102400,"maxMaterials":5,"handleBoundsToleranceMm":1},
+ "fidelity":{"dimensions":"manufacturer-listing-verified","appearance":"original-illustrative-unverified","installation":"unverified"},
+ "rights":{"geometry":"Existing independent floorplan original geometry; no manufacturer CAD, photo or logo","textures":"Procedural constants only","manufacturerEndorsement":false},
+ "unverified":["manufacturer visual fidelity","installation clearances","service and operational geometry","actual app viewport performance/LOD transitions"]
+}

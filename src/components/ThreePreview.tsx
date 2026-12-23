@@ -2723,10 +2723,15 @@ export function fixtureImportRequestsForLod(
     || (first.asset?.id ?? '').localeCompare(second.asset?.id ?? ''));
 }
 
-export const FAST_BUILTIN_PREVIEW_BUDGET = Object.freeze({ models: 2, bytes: 384 * 1024, triangles: 5_000, draws: 40 });
+export const FAST_BUILTIN_PREVIEW_BUDGET = Object.freeze({ models: 4, bytes: 384 * 1024, triangles: 5_000, draws: 100 });
+// Measured opaque, texture-free GLB primitive counts only. Small equipment takes priority over
+// the much denser refrigerator. The refrigerator keeps its existing near LOD when it fits.
 const FAST_BUILTIN_PREVIEW_SPECS = Object.freeze([
-  { presetId: 'hoshizaki-hr75bt3', lod: 'near' as const, triangles: 4_700, draws: 25 },
   { presetId: 'maruzen-m822e', lod: 'far' as const, triangles: 244, draws: 15 },
+  { presetId: 'tanico-tre-pr-150', lod: 'far' as const, triangles: 432, draws: 36 },
+  { presetId: 'tanico-tre-wt180nb', lod: 'far' as const, triangles: 392, draws: 22 },
+  { presetId: 'hoshizaki-hr75bt3', lod: 'near' as const, triangles: 4_700, draws: 25 },
+  { presetId: 'hoshizaki-hr75bt3', lod: 'far' as const, triangles: 300, draws: 4 },
 ]);
 
 /** Only a canonical linked bundled asset can request an optional fast preview; document metadata
@@ -2736,20 +2741,33 @@ export function fastBuiltinFixtureImportRequests(fixtures: Fixture[], fixtureTyp
   const result: FixtureImportRequest[] = [];
   const selectedPresets = new Set<string>();
   let bytes = 0, triangles = 0, draws = 0;
-  for (const request of candidates) {
-    const spec = FAST_BUILTIN_PREVIEW_SPECS.find(item => {
-      const linked = builtinAssetForPreset(item.presetId);
-      const selected = request.asset;
+  for (const spec of FAST_BUILTIN_PREVIEW_SPECS) {
+    if (selectedPresets.has(spec.presetId)) continue;
+    const linked = builtinAssetForPreset(spec.presetId);
+    const request = candidates.find(candidate => {
+      const selected = candidate.asset;
       return !!linked && !!selected && selected.id === linked.id && selected.storageKey === linked.storageKey
         && selected.byteLength === linked.byteLength && selected.mimeType === linked.mimeType;
     });
-    if (!spec || selectedPresets.has(spec.presetId)) continue;
+    if (!request) continue;
     const asset = builtinAssetForPreset(spec.presetId, spec.lod);
     if (!asset || result.length >= FAST_BUILTIN_PREVIEW_BUDGET.models || bytes + asset.byteLength > FAST_BUILTIN_PREVIEW_BUDGET.bytes
       || triangles + spec.triangles > FAST_BUILTIN_PREVIEW_BUDGET.triangles || draws + spec.draws > FAST_BUILTIN_PREVIEW_BUDGET.draws) continue;
     result.push({ ...request, asset }); selectedPresets.add(spec.presetId); bytes += asset.byteLength; triangles += spec.triangles; draws += spec.draws;
   }
   return result;
+}
+
+/** Sequential preparation bounds additional temporary retained resources. Cancellation is checked
+ * between requests; an in-flight driver task still owns its resources until its own settlement. */
+export async function settleFastBuiltinPreviews<T>(requests: readonly T[], run: (request:T)=>Promise<void>, cancelled:()=>boolean): Promise<PromiseSettledResult<void>[]> {
+  const results: PromiseSettledResult<void>[] = [];
+  for (const request of requests) {
+    if (cancelled()) break;
+    try { await run(request); results.push({status:'fulfilled',value:undefined}); }
+    catch (reason) { results.push({status:'rejected',reason}); }
+  }
+  return results;
 }
 
 /** Scene rebuild key: intentionally excludes active-level and descriptive/lock metadata. */
@@ -4884,7 +4902,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
       importRequests.flatMap(({ asset }) => asset ? [asset] : []),
     );
     if (importRequests.length === 0) return;
-    const work = Promise.allSettled(importRequests.map(async ({ fixture, type, asset }) => {
+    const loadImport = async ({ fixture, type, asset }: FixtureImportRequest) => {
       if (!asset) throw new Error(`GLB asset is unavailable for fixture type: ${type.id}`);
       const source = await getCachedGltfScene(gltfCacheRef.current, asset);
       if (cancelled) return;
@@ -4977,7 +4995,8 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
           recordLiveCameraFraming(camera, bounds, 'imported-asset-bounds-preserved', true);
         }
       }
-    })).then((results) => {
+    };
+    const work = (fastBuiltinReady ? settleFastBuiltinPreviews(importRequests, loadImport, () => cancelled) : Promise.allSettled(importRequests.map(loadImport))).then((results) => {
       if (cancelled) return;
       const failed = results.filter((result) => result.status === 'rejected').length;
       if (fastBuiltinReady) { if (canvas) canvas.dataset.fastBuiltinFailedCount = String(failed); return; }

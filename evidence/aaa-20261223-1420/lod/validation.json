@@ -1,0 +1,226 @@
+{
+  "assetId": "hoshizaki-hr75bt3",
+  "revision": "0.1.1",
+  "blenderVersion": "4.3.2",
+  "baseNear": {
+    "glbSha256": "705859afede9bd4b42c32b9048cc81c8ebddc19dcbd5c41d8772f8fe9fc181ff",
+    "blendSha256": "05175cb6d58fc2767fd290060cbba97b8b0027f9813ad95f436b962a45881a6c",
+    "glbBytes": 268784,
+    "triangles": 4700,
+    "unchanged": true
+  },
+  "targetMm": [
+    750,
+    650,
+    1910
+  ],
+  "lods": [
+    {
+      "lod": "mid",
+      "source": {
+        "minMm": [
+          -375.0,
+          -325.00002,
+          0.0
+        ],
+        "maxMm": [
+          375.0,
+          324.99999,
+          1910.00009
+        ],
+        "envelopeMm": [
+          750.0,
+          650.00001,
+          1910.00009
+        ],
+        "triangles": 1100,
+        "materials": 4
+      },
+      "glbRoundTrip": {
+        "minMm": [
+          -375.0,
+          -325.00002,
+          0.0
+        ],
+        "maxMm": [
+          375.0,
+          324.99999,
+          1910.00009
+        ],
+        "envelopeMm": [
+          750.0,
+          650.00001,
+          1910.00009
+        ],
+        "triangles": 1100,
+        "materials": 4
+      },
+      "glbBytes": 70476,
+      "glbSha256": "f746f50caa129d5a505e4407e66f5be6135d49500a9ceebf3f4b86cf6dca661b",
+      "blendSha256": "e7d5263f31d9b7b8db13413092261e8f6cb814a103d86e9d002dd323b3c895a8",
+      "drawPrimitives": 4,
+      "sourcePartCount": 25,
+      "handleBoundsRoundTrip": {
+        "Handle proxy 0": {
+          "minMm": [
+            -310.0,
+            -325.00002,
+            623.49999
+          ],
+          "maxMm": [
+            -274.99998,
+            -317.0,
+            773.49997
+          ],
+          "envelopeMm": [
+            35.00003,
+            8.00002,
+            149.99998
+          ],
+          "vertexCount": 68,
+          "result": "PASS"
+        },
+        "Handle proxy 1": {
+          "minMm": [
+            -310.0,
+            -325.00002,
+            1384.50003
+          ],
+          "maxMm": [
+            -274.99998,
+            -317.0,
+            1534.49988
+          ],
+          "envelopeMm": [
+            35.00003,
+            8.00002,
+            149.99986
+          ],
+          "vertexCount": 68,
+          "result": "PASS"
+        }
+      },
+      "checks": {
+        "originalPartBoundsPreserved": true,
+        "sourceEnvelope": true,
+        "roundTripEnvelope": true,
+        "roundTripAnchor": true,
+        "frontHandleBounds": true,
+        "triangleBudget": true,
+        "drawPrimitives": true,
+        "sizeBudget": true,
+        "materialBudget": true,
+        "noExternalUri": true,
+        "assetExtras": true,
+        "nearUnchanged": true
+      },
+      "result": "PASS"
+    },
+    {
+      "lod": "far",
+      "source": {
+        "minMm": [
+          -375.0,
+          -325.00002,
+          0.0
+        ],
+        "maxMm": [
+          375.0,
+          324.99999,
+          1910.00009
+        ],
+        "envelopeMm": [
+          750.0,
+          650.00001,
+          1910.00009
+        ],
+        "triangles": 300,
+        "materials": 4
+      },
+      "glbRoundTrip": {
+        "minMm": [
+          -375.0,
+          -325.00002,
+          0.0
+        ],
+        "maxMm": [
+          375.0,
+          324.99999,
+          1910.00009
+        ],
+        "envelopeMm": [
+          750.0,
+          650.00001,
+          1910.00009
+        ],
+        "triangles": 300,
+        "materials": 4
+      },
+      "glbBytes": 25976,
+      "glbSha256": "2c5518f1fd7fdb579bd5c69c69df6852b41cfbc248d5706be8d8937146665f97",
+      "blendSha256": "59bf1d12850151c4749a0f724aee1eba75823d142d3f9b35db4f4e24c3ec141d",
+      "drawPrimitives": 4,
+      "sourcePartCount": 25,
+      "handleBoundsRoundTrip": {
+        "Handle proxy 0": {
+          "minMm": [
+            -310.0,
+            -325.00002,
+            623.49999
+          ],
+          "maxMm": [
+            -274.99998,
+            -317.0,
+            773.49997
+          ],
+          "envelopeMm": [
+            35.00003,
+            8.00002,
+            149.99998
+          ],
+          "vertexCount": 24,
+          "result": "PASS"
+        },
+        "Handle proxy 1": {
+          "minMm": [
+            -310.0,
+            -325.00002,
+            1384.50003
+          ],
+          "maxMm": [
+            -274.99998,
+            -317.0,
+            1534.49988
+          ],
+          "envelopeMm": [
+            35.00003,
+            8.00002,
+            149.99986
+          ],
+          "vertexCount": 24,
+          "result": "PASS"
+        }
+      },
+      "checks": {
+        "originalPartBoundsPreserved": true,
+        "sourceEnvelope": true,
+        "roundTripEnvelope": true,
+        "roundTripAnchor": true,
+        "frontHandleBounds": true,
+        "triangleBudget": true,
+        "drawPrimitives": true,
+        "sizeBudget": true,
+        "materialBudget": true,
+        "noExternalUri": true,
+        "assetExtras": true,
+        "nearUnchanged": true
+      },
+      "result": "PASS"
+    }
+  ],
+  "result": "PASS",
+  "limits": [
+    "Existing original geometry only; no new manufacturer appearance certification",
+    "No actual app LOD switching or GPU performance proof"
+  ]
+}
