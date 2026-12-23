@@ -1,0 +1,4 @@
+# Editing proxy correction and final-source verification
+- Initial build 9e49d0f4... actual native near/full export passes; editing fast proxy regression exposed lower transverse brace at first rail. Initial test log retained separately.
+- Renderer lowered the editing proxy's lower brace only (.06→.04 normalized offset), without altering source native asset/import registry/near export or test assertions. Focused proxy unit ray test passes all 20 central clear and 40 rail targets.
+- Final build61a38478... and all1482 tests pass. Actual post-fix editing screenshot reproduced on final snapshot, selected object true, nativeReadyCount0, JS0. Screenshot is visual evidence only; unit rays are the quantitative proof. Earlier native view/export evidence remains tied to initial hash, no fabricated re-capture.
