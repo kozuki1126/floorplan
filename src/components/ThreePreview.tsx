@@ -13,7 +13,7 @@ import { resolveAssetRenderProfile } from '../data/fixtureAssets';
 import { OBSTACLE_KINDS } from '../data/obstacles';
 import { pointInPolygon, shellPolygon, snapValue, zoneArea, zoneCentroid, zonePolygon } from '../lib/geometry';
 import { normalizeProjectFootprintV4, resolveFootprintSetV4 } from '../lib/projectFootprintV4';
-import { fixturePlacementBaseElevation, fixturePlacementMode, hasGroundedGeometricSupport } from '../lib/fixturePlacement';
+import { fixturePlacementBaseElevation, fixturePlacementMode, hasGroundedGeometricSupport, hasValidWallFixtureHost } from '../lib/fixturePlacement';
 import { createGltfCompatibleMaterial, exportDrawableDataTexture } from '../lib/gltfMaterialCompatibility';
 import { deduplicateEmbeddedGlbImages } from '../lib/glbImageDedup';
 import { snapFixturePosition, snapRectPosition } from '../lib/magnetSnap';
@@ -2739,11 +2739,13 @@ const FAST_BUILTIN_PREVIEW_SPECS = Object.freeze([
   { presetId: 'ikea-sandsberg-chair-80605430-black', lod: 'far' as const, revision: '0.1.2', triangles: 440, draws: 3 },
   { presetId: 'teraoka-web3800p-g3-customer104', lod: 'far' as const, revision: '0.1.1', triangles: 88, draws: 4 },
   { presetId: 'teraoka-web3800p-g3-customer104', lod: 'far' as const, revision: '0.1.0', triangles: 88, draws: 4 },
+  { presetId: 'panasonic-cslx903d2', lod: 'far' as const, revision: '0.1.2', triangles: 104, draws: 3 },
 ]);
 
 /** Only a canonical linked bundled asset can request an optional fast preview; document metadata
  * is never authentication. Actual bytes must still pass the existing SHA-256 and native-scale gate. */
-export function planFastBuiltinFixtureImports(fixtures: Fixture[], fixtureTypes: FixtureTypeDefinition[], assets: AssetModel[], activeLevelId: string): { requests:FixtureImportRequest[]; budgetSkippedFixtureIds:string[]; duplicateFixtureIds:string[] } {
+type FastBuiltinWallContext=Readonly<{walls:Wall[];levels:Level[];ceilings:Ceiling[];defaultStoreyHeight:number}>;
+export function planFastBuiltinFixtureImports(fixtures: Fixture[], fixtureTypes: FixtureTypeDefinition[], assets: AssetModel[], activeLevelId: string, wallContext?:FastBuiltinWallContext): { requests:FixtureImportRequest[]; budgetSkippedFixtureIds:string[]; duplicateFixtureIds:string[] } {
   // A malformed duplicate identity must not cause two geometry instances to hide the same
   // measured proxy (possibly on another level). Exclude every occurrence, not just the second.
   const idCounts=new Map<string,number>();
@@ -2764,6 +2766,7 @@ export function planFastBuiltinFixtureImports(fixtures: Fixture[], fixtureTypes:
       const {asset:selected,fixture}=request;
       const link=links.find(({asset:linked})=>!!selected&&selected.id===linked.id&&selected.storageKey===linked.storageKey&&selected.byteLength===linked.byteLength&&selected.mimeType===linked.mimeType);
       if(!link||(pairedPos&&(fixturePlacementMode(fixture)!=='surface'||!hasGroundedGeometricSupport(fixture,fixtures))))return [];
+      if(presetId==='panasonic-cslx903d2'&&(!wallContext||!wallContext.levels.some(level=>level.id===fixture.levelId)||!hasValidWallFixtureHost(fixture,wallContext.walls,levelHeight(wallContext.levels,fixture.levelId,wallContext.defaultStoreyHeight),wallContext.ceilings)))return [];
       const allowed=pairedPos?options.filter(option=>option.spec.revision===link.revision):options;
       return allowed.length?[{request,options:allowed,cheap:[...allowed].sort((a,b)=>a.spec.triangles-b.spec.triangles||a.spec.draws-b.spec.draws||a.asset.byteLength-b.asset.byteLength)}]:[];
     });
@@ -2801,8 +2804,8 @@ export function planFastBuiltinFixtureImports(fixtures: Fixture[], fixtureTypes:
   return {requests:result,budgetSkippedFixtureIds:groups.flatMap(g=>g.requests.filter(r=>!selected.has(r.request.fixture.id)).map(r=>r.request.fixture.id)).sort(),duplicateFixtureIds};
 }
 
-export function fastBuiltinFixtureImportRequests(fixtures: Fixture[], fixtureTypes: FixtureTypeDefinition[], assets: AssetModel[], activeLevelId: string): FixtureImportRequest[] {
-  return planFastBuiltinFixtureImports(fixtures,fixtureTypes,assets,activeLevelId).requests;
+export function fastBuiltinFixtureImportRequests(fixtures: Fixture[], fixtureTypes: FixtureTypeDefinition[], assets: AssetModel[], activeLevelId: string, wallContext?:FastBuiltinWallContext): FixtureImportRequest[] {
+  return planFastBuiltinFixtureImports(fixtures,fixtureTypes,assets,activeLevelId,wallContext).requests;
 }
 
 /** Sequential preparation bounds additional temporary retained resources. Cancellation is checked
@@ -3033,9 +3036,9 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
   const [transformMode, setTransformMode] = useState<TransformMode>('move');
   const [dragging, setDragging] = useState(false);
   const [cameraPreset, setCameraPresetState] = useState<CameraPreset>(() => initialCameraMemoryRef.current?.preset ?? 'iso');
-  const [frontWallCutaway,setFrontWallCutaway]=useState(false);
-  const frontWallCutawayRef=useRef(false);
-  frontWallCutawayRef.current=frontWallCutaway&&interactionMode==='viewing';
+  const [frontWallCutaway,setFrontWallCutaway]=useState<'front'|'right'|'left'|null>(null);
+  const frontWallCutawayRef=useRef<'front'|'right'|'left'|null>(null);
+  frontWallCutawayRef.current=interactionMode==='viewing'?frontWallCutaway:null;
   useEffect(()=>{invalidateRef.current();},[frontWallCutaway,interactionMode]);
   const [levelDisplayMode, setLevelDisplayMode] = useState<LevelDisplayMode>(() => readSessionLevelDisplayMode());
   const [sceneReadinessStatus, setSceneReadinessStatus] = useState<SceneReadinessStatus>(() => sceneReadiness.status);
@@ -4898,7 +4901,8 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
     && !allocatedSceneRenderingPolicy.reasons.includes('fixture-density-fast-lod')
     && committedQualityStateKey === qualityStateKey && releasedQualityStateKey === qualityStateKey;
   const fastBuiltinRefresh = fastBuiltinReady ? `${activeLevelId}:${fastBuiltinGeneration}` : '';
-  const fastPlan=useMemo(()=>fastBuiltinReady?planFastBuiltinFixtureImports(fixtures,fixtureTypes,assets,activeLevelId):null,[fastBuiltinReady,fixtures,fixtureTypes,assets,activeLevelId]);
+  const fastPlan=useMemo(()=>fastBuiltinReady?planFastBuiltinFixtureImports(fixtures,fixtureTypes,assets,activeLevelId,{walls,levels,ceilings,defaultStoreyHeight:project.ceilingHeight}):null,[fastBuiltinReady,fixtures,fixtureTypes,assets,activeLevelId,walls,levels,ceilings,project.ceilingHeight]);
+  const wallImportHostSignature=useMemo(()=>allocatedSceneRenderingPolicy.intent==='viewing'?JSON.stringify(fixtures.filter(f=>fixturePlacementMode(f)==='wall').map(f=>[f.id,f.x,f.y,f.rotation,f.hostWallId,f.hostWallSide])):'',[fixtures,allocatedSceneRenderingPolicy.intent]);
   const [fastBuiltinFailureFeedback,setFastBuiltinFailureFeedback]=useState<{plan:typeof fastPlan;generation:string;count:number}|null>(null);
   const fastFailureCount=fastBuiltinFailureFeedback?.plan===fastPlan&&fastBuiltinFailureFeedback?.generation===fastBuiltinRefresh?fastBuiltinFailureFeedback.count:0;
   useEffect(() => {
@@ -4986,6 +4990,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
         fixturesRef.current,
         ceilingsRef.current,
         rendererRef.current?.capabilities.getMaxAnisotropy() ?? 1,
+        walls,
       );
       if (cancelled || modelRootRef.current !== root) {
         disposeObject(importedRoot);
@@ -5083,7 +5088,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
         if (fastBuiltinReady) updateRetainedFixtureTransforms(root, fixturesRef.current, projectRef.current, levels, ceilingsRef.current);
       }
     };
-  }, [assets, fixtureTypes, fixtureGeometrySignature, allocatedSceneViewSettings.layers.fixtures, levels, ceilings, sceneReadiness, allocatedSceneRenderingPolicy, fastBuiltinReady, fastBuiltinRefresh, fastPlan]);
+  }, [assets, fixtureTypes, fixtureGeometrySignature, allocatedSceneViewSettings.layers.fixtures, levels, ceilings, sceneReadiness, allocatedSceneRenderingPolicy, fastBuiltinReady, fastBuiltinRefresh, fastPlan, walls, wallImportHostSignature]);
 
   useEffect(() => {
     const root = modelRootRef.current;
@@ -5915,7 +5920,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
         <button className={cameraPreset === 'iso' ? 'icon-tool active' : 'icon-tool'} type="button" aria-label="アイソメ表示" aria-pressed={cameraPreset === 'iso'} title="アイソメ（自動カットアウェイ）" onClick={() => setPreset('iso')}><Box size={15} /></button>
         <button className={cameraPreset === 'top' ? 'icon-tool active' : 'icon-tool'} type="button" aria-label="上面表示" aria-pressed={cameraPreset === 'top'} title="上面" onClick={() => setPreset('top')}><Scan size={15} /></button>
         <button className={cameraPreset === 'front' ? 'icon-tool active' : 'icon-tool'} type="button" aria-label="正面表示" aria-pressed={cameraPreset === 'front'} title="正面（自動カットアウェイ）" onClick={() => setPreset('front')}><View size={15} /></button>
-        {interactionMode==='viewing'&&cameraPreset!=='walk'&&<button type="button" className={frontWallCutaway?'icon-tool active':'icon-tool'} aria-label="正面壁のみ一時非表示" aria-pressed={frontWallCutaway} title="正面外壁のみ一時非表示（閲覧専用・図面やGLBは変更しません）" data-front-wall-cutaway={frontWallCutaway?'active':'inactive'} onClick={()=>setFrontWallCutaway(value=>!value)}><EyeOff size={15}/></button>}
+        {interactionMode==='viewing'&&cameraPreset!=='walk'&&<>{(['front','right','left'] as const).map(side=>{const label=side==='front'?'正面':side==='right'?'右側':'左側';const active=frontWallCutaway===side;return <button key={side} type="button" className={active?'icon-tool active':'icon-tool'} aria-label={`${label}壁のみ一時非表示`} aria-pressed={active} title={`${label}外壁のみ一時非表示（閲覧専用・図面やGLBは変更しません）`} data-front-wall-cutaway={side==='front'?(active?'active':'inactive'):undefined} data-side-wall-cutaway={side!=='front'?`${side}:${active?'active':'inactive'}`:undefined} onClick={()=>setFrontWallCutaway(value=>value===side?null:side)}><EyeOff size={15}/>{side!=='front'&&<span aria-hidden="true">{side==='right'?'右':'左'}</span>}</button>;})}</>}
         <button className={cameraPreset === 'walk' ? 'icon-tool active' : 'icon-tool'} type="button" aria-label="ウォークスルー表示" aria-pressed={cameraPreset === 'walk'} title="ウォークスルー（WASD/矢印、Shiftで速歩）" onClick={() => setPreset('walk')}><Footprints size={15} /></button>
         {levels.length > 1 && (
           <>
@@ -8694,6 +8699,7 @@ function addFacadeDesignElevationModel3D(
       primaryFacade: elevation.isPrimary,
       // Explicit primary front elevation ownership includes the glazing, sign, canopy and frame.
       frontFacadeCutaway: elevation.isPrimary && edge.ringRole==='outer' && Math.abs(edge.outwardNormal.x)<=.001 && edge.outwardNormal.y>.999,
+      sideFacadeCutaway: edge.ringRole==='outer'&&Math.abs(edge.outwardNormal.y)<=.001?(edge.outwardNormal.x>.999?'right':edge.outwardNormal.x<-.999?'left':undefined):undefined,
       facadeStoreyRole: storeyRole,
       facadeMaterialScheduleId: design.materials.id,
       facadeMaterialPreset: design.settings.materialPreset,
@@ -15658,7 +15664,7 @@ function collectCutawayTargets(root: THREE.Object3D): CutawayTarget[] {
   const objects: THREE.Object3D[] = [];
   const sectionTraces = new Map<string, THREE.Object3D>();
   root.traverse((object) => {
-    if (object.userData.shellCutaway || object.userData.ceilingCutaway || object.userData.frontFacadeCutaway) objects.push(object);
+    if (object.userData.shellCutaway || object.userData.ceilingCutaway || object.userData.frontFacadeCutaway || object.userData.sideFacadeCutaway) objects.push(object);
     const sourceUuid = object.userData.cutawaySourceUuid;
     if (typeof sourceUuid === 'string') sectionTraces.set(sourceUuid, object);
   });
@@ -15670,15 +15676,17 @@ export function updateArchitecturalCutaway(
   camera: THREE.PerspectiveCamera | THREE.OrthographicCamera,
   preset: CameraPreset,
   target = new THREE.Vector3(),
-  frontWallOnly = false,
+  frontWallOnly: boolean|'front'|'right'|'left'|null = false,
 ): void {
+  const explicitSide=preset==='walk'?null:frontWallOnly===true?'front':frontWallOnly||null;
   const showAll = preset === 'top';
   const cameraDirection = new THREE.Vector2(camera.position.x - target.x, camera.position.z - target.z);
   if (cameraDirection.lengthSq() > 0.0001) cameraDirection.normalize();
   const worldPosition = new THREE.Vector3();
   targets.forEach(({ object, sectionTrace }) => {
-    if(object.userData.frontFacadeCutaway){
-      if(frontWallOnly&&preset!=='walk'){if(!frontFacadeCutawayBaseVisibility.has(object))frontFacadeCutawayBaseVisibility.set(object,object.visible);object.visible=false;}
+    const facadeSide=object.userData.frontFacadeCutaway?'front':object.userData.sideFacadeCutaway;
+    if(facadeSide){
+      if(explicitSide===facadeSide){if(!frontFacadeCutawayBaseVisibility.has(object))frontFacadeCutawayBaseVisibility.set(object,object.visible);object.visible=false;}
       else if(frontFacadeCutawayBaseVisibility.has(object)){object.visible=frontFacadeCutawayBaseVisibility.get(object)!;frontFacadeCutawayBaseVisibility.delete(object);}
       return;
     }
@@ -15687,12 +15695,11 @@ export function updateArchitecturalCutaway(
       setCutawayOpacity(object, ceilingVisible ? 1 : 0, sectionTrace);
       return;
     }
-    if(frontWallOnly&&preset!=='walk'){
-      // Explicit primary front face only. Do not guess an unmarked or oblique wall from its
-      // centroid; all other exterior targets remain opaque and regular export stays unchanged.
+    if(explicitSide){
+      // Explicit cardinal face only. Never guess an unmarked or oblique wall from its centroid.
       const normal=object.userData.cutawayNormal as [number,number]|undefined;
-      const front=!!normal&&Math.abs(normal[0])<=.001&&normal[1]>.999;
-      setCutawayOpacity(object,front?0:1,sectionTrace);return;
+      const face=!!normal&&(explicitSide==='front'?Math.abs(normal[0])<=.001&&normal[1]>.999:Math.abs(normal[1])<=.001&&(explicitSide==='right'?normal[0]>.999:normal[0]<-.999));
+      setCutawayOpacity(object,face?0:1,sectionTrace);return;
     }
     if (showAll || cameraDirection.lengthSq() < 0.0001) {
       setCutawayOpacity(object, 1, sectionTrace);
@@ -16194,6 +16201,7 @@ export function createImportedFixtureRoot(
   fixtures: Fixture[],
   ceilings: Ceiling[],
   maxAnisotropy = 1,
+  walls: Wall[] = [],
 ): THREE.Group {
   const fixtureLevelElevation = levelElevation(levels, fixture.levelId);
   const fixtureProject = {
@@ -16217,6 +16225,9 @@ export function createImportedFixtureRoot(
   }
   if (verified?.placementMode === 'surface' && !hasGroundedGeometricSupport(fixture, fixtures)) {
     throw new Error('卓上実寸GLBの有効な支持面がありません。計測用プロキシを維持します。施工条件は未認証です。');
+  }
+  if(verified?.placementMode==='wall'&&(!levels.some(level=>level.id===fixture.levelId)||!hasValidWallFixtureHost(fixture,walls,fixtureProject.ceilingHeight,ceilings))){
+    throw new Error('壁掛け実寸GLBの有効な同階壁・背面接触・取付高さが確認できません。計測用プロキシを維持します。施工条件は未認証です。');
   }
   const scale = verified ? 1 : Math.min(
     fixture.width / Math.max(size.x, 0.001),
@@ -16293,6 +16304,7 @@ export function createImportedFixtureRoot(
       importedAssetFrontCorrectionMilliDegrees: 180000,
       importedAssetInstallationStatus: 'unverified',
       importedAssetAppearanceStatus: 'illustrative-unverified',
+      ...(verified.placementMode==='wall'?{importedAssetWallHostId:fixture.hostWallId,importedAssetWallHostSide:fixture.hostWallSide}:{}),
     } : {}),
     importedAssetPlacementBaseElevationMm: Math.round(placedBaseElevation * 1_000),
     importedAssetWorldBaseElevationMm: Math.round((fixtureLevelElevation + placedBaseElevation) * 1_000),
@@ -16710,6 +16722,7 @@ export async function createDetailedExportScene(options: DetailedExportSceneOpti
       options.fixtures,
       options.ceilings,
       options.maxAnisotropy ?? 1,
+      options.walls,
     );
     if (!acceptingImports) {
       disposeObject(importedRoot);
@@ -16818,7 +16831,7 @@ export function createGlbExportStaging(
     if (objectRecord?.baseVisible !== undefined) staged.visible = objectRecord.baseVisible;
     else if (objectRecord?.suppressInGhost) staged.visible = objectRecord.registeredVisible;
     if (source.userData.shellCutaway || source.userData.ceilingCutaway) staged.visible = true;
-    if (source.userData.frontFacadeCutaway && frontFacadeCutawayBaseVisibility.has(source)) staged.visible=frontFacadeCutawayBaseVisibility.get(source)!;
+    if ((source.userData.frontFacadeCutaway || source.userData.sideFacadeCutaway) && frontFacadeCutawayBaseVisibility.has(source)) staged.visible=frontFacadeCutawayBaseVisibility.get(source)!;
     if (source.userData.exportExcluded) staged.visible = false;
     const sourceRenderable = source as THREE.Object3D & { material?: THREE.Material | THREE.Material[] };
     const stagedRenderable = staged as THREE.Object3D & { material?: THREE.Material | THREE.Material[] };

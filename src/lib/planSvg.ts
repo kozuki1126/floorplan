@@ -1,4 +1,5 @@
 import { storeTypeLabel, zoneKindLabel } from '../data/templates';
+import { fixtureDrawingMount } from './fixtureDrawingMount';
 import { isTableOnlyFixture } from '../data/fixtures';
 import { OBSTACLE_KINDS } from '../data/obstacles';
 import type { Ceiling, Fixture, FloorplanDocument, Opening, Point, ProjectPhase, VerticalConnection, Wall, Zone } from '../types';
@@ -845,6 +846,7 @@ export function buildPlanSvg(document: FloorplanDocument, options: PlanSvgOption
     return diagnostic ? [{ connection, diagnostic }] : [];
   });
   const activeLevel = levels.find((level) => level.id === activeLevelId) ?? levels[0];
+  const fixtureMounts=new Map(fixtures.map(f=>[f.id,fixtureDrawingMount(f,fixtures,walls,ceilings,activeLevel?.height??project.ceilingHeight)] as const));
   const resolvedLevelId = activeLevel?.id ?? activeLevelId ?? 'default';
   const activeLevelIndex = Math.max(0, levels.findIndex((level) => level.id === resolvedLevelId));
   const drawingNumber = `FP-${String(activeLevelIndex + 1).padStart(2, '0')}`;
@@ -1368,9 +1370,10 @@ export function buildPlanSvg(document: FloorplanDocument, options: PlanSvgOption
     });
     const notchA = transform(-frontHalf, frontY);
     const notchB = transform(frontHalf, frontY);
+    const mount=fixtureMounts.get(fixture.id)!;const wallProjection=mount.mode==='wall';
     const phaseStroke = fixture.phase === 'demolish' ? '#bd4f49' : '#4a443a';
     parts.push(
-      `<polygon points="${points}" fill="${safeColor(fixture.color, '#a7a094')}" fill-opacity="0.88" stroke="${phaseStroke}"${fixture.phase === 'demolish' ? ' stroke-dasharray="7 4"' : ''} data-fixture-id="${esc(fixture.id)}" data-fixture-kind="${fixture.kind}"/>`,
+      `<polygon points="${points}" fill="${safeColor(fixture.color, '#a7a094')}" fill-opacity="${wallProjection?'0.18':'0.88'}" stroke="${phaseStroke}"${fixture.phase === 'demolish' ? ' stroke-dasharray="7 4"' : wallProjection?' stroke-dasharray="5 3"':''} data-fixture-id="${esc(fixture.id)}" data-fixture-kind="${fixture.kind}" data-fixture-placement="${mount.mode}"${wallProjection?` data-projection-purpose="wall-mounted" data-wall-host-id="${esc(mount.hostId)}" data-wall-host-status="${mount.validWallHost?'valid':'needs-review'}"${mount.referenceBaseMm!==null?` data-reference-fl-base-mm="${mount.referenceBaseMm}"`:''}`:''}/>`,
       `<line x1="${notchA.x}" y1="${notchA.y}" x2="${notchB.x}" y2="${notchB.y}" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1.5"/>`,
       ...fixtureSymbolSvg(fixture, sx, sy, scale),
     );
@@ -2309,8 +2312,9 @@ export function buildPlanSvg(document: FloorplanDocument, options: PlanSvgOption
   }
 
   // Optional registered-size schedule only in verified spare sheet margin. Do not move plan/annotations.
+  const registered = fixtures.filter(f=>f.phase!=='demolish'&&(Boolean(f.assetPresetId)||f.kind==='chair'||fixtureMounts.get(f.id)!.mode==='surface'||fixtureMounts.get(f.id)!.mode==='wall'));
+  let listedRegisteredCount=0;
   if (showFixtures && showAnnotations && !sidePanelLayout && facadeUsesBottomRail && !hasLevelFootprintOverride && footprintRegions.length===1 && footprintRegions[0]!.holes.length===0) {
-    const registered = fixtures.filter(f=>f.phase!=='demolish'&&(Boolean(f.assetPresetId)||f.kind==='chair'||f.placementMode==='surface'));
     const occupiedWorld = [
       ...fixtures.map(fixtureBounds),
       ...zones.map(z=>polygonBounds(zonePolygon(z))),
@@ -2323,29 +2327,32 @@ export function buildPlanSvg(document: FloorplanDocument, options: PlanSvgOption
     const panelX=Math.ceil(occupiedRight+18), panelW=VIEW_W-MARGIN-panelX;
     const panelY=plotTop+40, maxPanelBottom=plotBottom-12;
     if(registered.length && panelW>=240){
-      const priority=(f:Fixture)=> f.kind==='chair'||isTableOnlyFixture(f)||f.placementMode==='surface'?0:1;
+      const priority=(f:Fixture)=> f.kind==='chair'||isTableOnlyFixture(f)||fixtureMounts.get(f.id)!.mode==='surface'||fixtureMounts.get(f.id)!.mode==='wall'?0:1;
       const candidates=[...registered].sort((a,b)=>priority(a)-priority(b)||a.id.localeCompare(b.id));
       // Quantity groups describe the entered dimensions and mounting identity, not a
       // manufacturer certification or a particular rendered asset revision.
       const groups=new Map<string,Fixture[]>();
       for(const f of candidates){
         const customType=f.assetPresetId||f.kind==='chair'?null:f.fixtureTypeId??null;
-        const key=JSON.stringify([f.kind,f.assetPresetId??null,customType,f.manufacturer??null,f.model??null,(!f.manufacturer||!f.model)?f.name:null,f.width,f.depth,f.height??null,f.placementMode??'floor',f.supportFixtureId??null,f.phase??'new']);
+        const mount=fixtureMounts.get(f.id)!;
+        const key=JSON.stringify([f.kind,f.assetPresetId??null,customType,f.manufacturer??null,f.model??null,(!f.manufacturer||!f.model)?f.name:null,f.width,f.depth,f.height??null,mount.mode,mount.hostId,mount.hostSide,mount.validWallHost,mount.referenceBaseMm,f.supportFixtureId??null,f.phase??'new']);
         const group=groups.get(key);if(group)group.push(f);else groups.set(key,[f]);
       }
       const rows:string[]=[];let visibleCount=0;
       let y=panelY+44;
       for(const members of groups.values()){
         const f=members[0]!;
+        const mount=fixtureMounts.get(f.id)!;
         const name=[f.manufacturer,f.model].filter(Boolean).join(' ')||f.name||f.assetPresetId||f.kind;
         const dims=`W${Math.round(f.width*1000)} × D${Math.round(f.depth*1000)} × H${f.height!==undefined&&Number.isFinite(f.height)?Math.round(f.height*1000):'未設定'}${members.length>1?` · ${members.length}点`:''}${f.phase==='existing'?' · 既存':''}`;
-        const support=f.placementMode==='surface'?`載置: ${fixtures.find(s=>s.id===f.supportFixtureId)?.name||'台未設定'}`:'';
+        const support=mount.mode==='wall'?mount.wallText:mount.mode==='surface'?`載置: ${fixtures.find(s=>s.id===f.supportFixtureId)?.name||'台未設定'}`:'';
         const lines=[...wrapScheduleText(name,panelW-24,MIN_PRINT_TEXT),...wrapScheduleText(dims,panelW-24,MIN_PRINT_TEXT),...(support?wrapScheduleText(support,panelW-24,MIN_PRINT_TEXT):[])];
         const rowH=lines.length*18+10;
         if(y+rowH>maxPanelBottom-8)break;
-        rows.push(`<g data-role="registered-fixture-row" data-fixture-id="${esc(f.id)}" data-fixture-ids="${esc(JSON.stringify(members.map(m=>m.id)))}" data-quantity="${members.length}" data-phase="${f.phase??'new'}" data-fixture-name="${esc(name)}" data-fixture-placement="${f.placementMode??'floor'}">${lines.map((line,i)=>`<text x="${panelX+12}" y="${y+i*18}" font-size="${MIN_PRINT_TEXT}"${i===0?' font-weight="bold"':''} fill="#414c53">${esc(line.text)}</text>`).join('')}</g>`);
+        rows.push(`<g data-role="registered-fixture-row" data-fixture-id="${esc(f.id)}" data-fixture-ids="${esc(JSON.stringify(members.map(m=>m.id)))}" data-quantity="${members.length}" data-phase="${f.phase??'new'}" data-fixture-name="${esc(name)}" data-fixture-placement="${mount.mode}">${lines.map((line,i)=>`<text x="${panelX+12}" y="${y+i*18}" font-size="${MIN_PRINT_TEXT}"${i===0?' font-weight="bold"':''} fill="#414c53">${esc(line.text)}</text>`).join('')}</g>`);
         visibleCount+=members.length;y+=rowH;
       }
+      listedRegisteredCount=visibleCount;
       if(rows.length)parts.push(`<g data-role="registered-fixture-schedule" data-visible-count="${visibleCount}" data-total-count="${registered.length}" data-visible-group-count="${rows.length}" data-total-group-count="${groups.size}"><rect data-role="registered-fixture-schedule-background" x="${panelX}" y="${panelY}" width="${panelW}" height="${y-panelY+6}" rx="6" fill="#ffffff" stroke="#aeb7b4"/><text x="${panelX+12}" y="${panelY+22}" font-size="${MIN_PRINT_TEXT}" font-weight="bold" fill="#26332d">登録寸法 ${visibleCount}/${registered.length}点${visibleCount===registered.length?`・${rows.length}組`: ''}（mm）</text>${rows.join('')}</g>`);
     }
   }
@@ -2353,11 +2360,15 @@ export function buildPlanSvg(document: FloorplanDocument, options: PlanSvgOption
   // タイトルブロック
   const tbY = titleTop + 10;
   const totalArea = shellArea(project, activeLevelId);
+  const countLine=`主通路: ${project.aisleWidth.toFixed(1)}m　ゾーン: ${zones.length}　什器: ${fixtures.length}　壁: ${walls.length}　開口: ${planOpenings.length}　天井: ${ceilings.length}`;
+  const csvNote=fixtures.some(f=>fixtureMounts.get(f.id)!.mode==='wall')?'　壁付: 破線投影・什器CSV':listedRegisteredCount<registered.length?'　登録寸法: 什器CSV':'';
+  const titleCountLine=estimateScheduleTextWidth(countLine+csvNote,15)+estimateScheduleTextWidth('初期検討用図面（施工・申請用途不可）',MIN_PRINT_TEXT)+24 < VIEW_W-2*MARGIN-40 ? countLine+csvNote:countLine;
+
   parts.push(
     `<rect data-role="title-block" x="${MARGIN}" y="${tbY}" width="${VIEW_W - MARGIN * 2}" height="${VIEW_H - tbY - 10}" fill="#ffffff" stroke="#39434a" stroke-width="1.6"/>`,
     `<text x="${MARGIN + 20}" y="${tbY + 34}" font-size="24" font-weight="bold" fill="#1e262b">${esc(project.name)}</text>`,
     `<text x="${MARGIN + 20}" y="${tbY + 62}" font-size="15" fill="#414c53">${activeLevel ? `対象階: ${esc(activeLevel.name)}（FL ${activeLevel.elevation >= 0 ? '+' : ''}${activeLevel.elevation.toFixed(2)}m）　` : ''}業態: ${storeTypeLabel(project.storeType)}　計画範囲: ${project.frontage.toFixed(1)}m × ${project.depth.toFixed(1)}m（正味 ${formatArea(totalArea)}）</text>`,
-    `<text x="${MARGIN + 20}" y="${tbY + 86}" font-size="15" fill="#414c53">主通路: ${project.aisleWidth.toFixed(1)}m　ゾーン: ${zones.length}　什器: ${fixtures.length}　壁: ${walls.length}　開口: ${planOpenings.length}　天井: ${ceilings.length}</text>`,
+    `<text x="${MARGIN + 20}" y="${tbY + 86}" font-size="15" fill="#414c53">${esc(titleCountLine)}</text>`,
     `<text data-role="title-block-drawing-contract" x="${VIEW_W - MARGIN - 20}" y="${tbY + 34}" text-anchor="end" font-size="14" fill="#4f5d57"><tspan data-role="drawing-title">図名 平面図</tspan><tspan> · </tspan><tspan data-role="drawing-number">図番 ${drawingNumber}</tspan><tspan> · </tspan><tspan data-role="drawing-scale">尺度 ${drawingScale.label}</tspan><tspan> · </tspan><tspan data-role="drawing-unit">単位 mm</tspan></text>`,
     `<text x="${VIEW_W - MARGIN - 20}" y="${tbY + 57}" text-anchor="end" font-size="${MIN_PRINT_TEXT}" fill="#67727a">floorplan · schema v${document.version} · ${documentTimestamp(document.updatedAt)}</text>`,
     `<text x="${VIEW_W - MARGIN - 20}" y="${tbY + 86}" text-anchor="end" font-size="${MIN_PRINT_TEXT}" fill="#7d878d">初期検討用図面（施工・申請用途不可）</text>`,

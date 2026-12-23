@@ -2,7 +2,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createDefaultProject, generateZones } from '../data/templates';
 import { generateZoneArchitecture } from '../data/zoneArchitecture';
 import { createFixture } from '../data/fixtures';
-import type { VerticalConnection } from '../types';
+import { planWallFixturePlacement, hasValidWallFixtureHost } from './fixturePlacement';
+import type { Level, VerticalConnection, Wall } from '../types';
 import { normalizeFootprintModelV4 } from './projectFootprintV4';
 import { createInitialDocument, createInitialDocumentRepairProposal, loadAutosave, loadSnapshots, makeDocument, parseDocument, saveAutosave, saveSnapshots } from './storage';
 import { auditRound12GoldenBuilding, inspectInitialLayoutRepairEligibility } from './initialLayout';
@@ -745,4 +746,20 @@ it('round trips independent physical chairs without converting them to generic c
   const document=makeDocument(createDefaultProject('restaurant'),[],[{id:'chair-one',name:'椅子',kind:'chair',levelId:'level_ground',x:1,y:2,width:.48,depth:.52,height:.85,rotation:0,color:'#8c7157',locked:false}],[]);
   const restored=parseDocument(JSON.stringify(document));
   expect(restored?.fixtures[0]).toMatchObject({id:'chair-one',kind:'chair',width:.48,depth:.52,height:.85});
+});
+
+
+it('round trips exact diagonal wall host alignment and removes missing host reference without moving the appliance',()=>{
+  const level:Level={id:'level_ground',name:'1階',elevation:0,height:3.2,locked:false};
+  const wall:Wall={id:'diagonal',name:'斜め壁',levelId:level.id,start:{x:1,y:1},end:{x:6,y:3},thickness:.1,height:3.2,baseOffset:0,phase:'existing',locked:false};
+  const source={...createFixture('aircon',3,1.5),placementMode:'wall' as const,width:.799,depth:.385,height:.295};
+  const mounted=planWallFixturePlacement(source,wall,level.height)!;
+  const doc=makeDocument(createDefaultProject('retail'),[],[mounted],[],{levels:[level],walls:[wall]});
+  const restored=parseDocument(JSON.stringify(doc))!;
+  expect(restored.fixtures[0]).toMatchObject({hostWallId:wall.id,hostWallSide:mounted.hostWallSide,rotation:mounted.rotation});
+  expect(hasValidWallFixtureHost(restored.fixtures[0],restored.walls,level.height)).toBe(true);
+  const missing=parseDocument(JSON.stringify({...doc,walls:[]}))!;
+  expect(missing.fixtures[0].hostWallId).toBeUndefined();
+  expect(missing.fixtures[0].x).toBe(mounted.x);
+  expect(missing.fixtures[0].width).toBe(mounted.width);
 });

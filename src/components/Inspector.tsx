@@ -70,6 +70,7 @@ interface InspectorProps {
   selectedCount?: number;
   onSelectSupportFixture?: (childId: string, supportId: string) => void;
   onChangeFixtureSupport?: (childId: string, targetId: string | null) => void;
+  onChangeFixtureWallHost?: (fixtureId: string, wallId: string | null) => void;
   onBulkAlign?: (axis: 'left' | 'top' | 'center-x' | 'center-y') => void;
   onBulkLock?: () => void;
   onBulkDelete?: () => void;
@@ -104,6 +105,7 @@ export function Inspector({
   selectedCount = selection ? 1 : 0,
   onSelectSupportFixture,
   onChangeFixtureSupport: commitChangeFixtureSupport,
+  onChangeFixtureWallHost: commitChangeFixtureWallHost,
   onBulkAlign: commitBulkAlign,
   onBulkLock: commitBulkLock,
   onBulkDelete: commitBulkDelete,
@@ -146,6 +148,7 @@ export function Inspector({
   const onDuplicate = guardMutation(commitDuplicate);
   const onRepeatFurniture = guardMutation(commitRepeatFurniture);
   const onChangeFixtureSupport = guardMutation(commitChangeFixtureSupport);
+  const onChangeFixtureWallHost = guardMutation(commitChangeFixtureWallHost);
   const onDelete = guardMutation(commitDelete);
   const zone = selection?.type === 'zone' ? zones.find((z) => z.id === selection.id) : undefined;
   const fixture = selection?.type === 'fixture' ? fixtures.find((f) => f.id === selection.id) : undefined;
@@ -680,6 +683,19 @@ export function Inspector({
                 </a>
               )}
             </div>
+          )}
+          {fixturePlacementMode(fixture)==='wall' && (
+            <label className="field">
+              <span>設置壁</span>
+              <select aria-label="設置壁" value={fixture.hostWallId??''}
+                disabled={!commitChangeFixtureWallHost||readOnly||fixture.locked||selectedCount>1}
+                onChange={event=>onChangeFixtureWallHost(fixture.id,event.target.value||null)}>
+                <option value="">支持壁未設定（仮配置）</option>
+                {walls.filter(wall=>wall.levelId===fixture.levelId&&wall.phase!=='demolish').map(wall=>
+                  <option key={wall.id} value={wall.id}>{wall.name}（始点 X{mm(wall.start.x)} / Y{mm(wall.start.y)}mm）</option>)}
+              </select>
+              <small className="hint">{fixture.hostWallId?'背面を壁面に合わせています。':'支持壁を選ぶと背面を壁面に合わせます。'} 幾何の確認であり、施工・耐荷重・配管条件は未認証です。</small>
+            </label>
           )}
           {isSurfacePlaceable(fixture) && (
             <label className="field">

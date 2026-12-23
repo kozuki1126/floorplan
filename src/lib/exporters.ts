@@ -1,3 +1,4 @@
+import { fixtureDrawingMount } from './fixtureDrawingMount';
 import { jsPDF } from 'jspdf';
 import JSZip from 'jszip';
 import { storeTypeLabel, zoneKindLabel } from '../data/templates';
@@ -389,8 +390,11 @@ export function fixturesCsvBlob(document: FloorplanDocument, options: LevelExpor
   const fixtures = options.levelId ? document.fixtures.filter((fixture) => fixture.levelId === options.levelId) : document.fixtures;
   const levelNames = new Map(document.levels.map((level) => [level.id, level.name]));
   const rows = [
-    ['番号', '什器ID', '階ID', '階名', '名称', '種別', 'メーカー', '型番', 'X(m)', 'Y(m)', '幅(mm)', '奥行(mm)', '高さ(mm)', '回転(度)', '寸法ソース'],
-    ...fixtures.map((fixture, index) => [
+    ['番号', '什器ID', '階ID', '階名', '名称', '種別', 'メーカー', '型番', 'X(m)', 'Y(m)', '幅(mm)', '奥行(mm)', '高さ(mm)', '回転(度)', '寸法ソース', '設置方式', '支持什器ID', '壁ID', '壁名', '壁側', 'FL下端参考(mm)', '壁付ホスト状態'],
+    ...fixtures.map((fixture, index) => {
+      const level=document.levels.find(l=>l.id===fixture.levelId);
+      const mount=fixtureDrawingMount(fixture,document.fixtures,document.walls,document.ceilings,level?.height??document.project.ceilingHeight);
+      return [
       String(index + 1),
       fixture.id,
       fixture.levelId,
@@ -406,7 +410,12 @@ export function fixturesCsvBlob(document: FloorplanDocument, options: LevelExpor
       roundedExportInteger((fixture.height ?? 0) * 1000, `什器 ${fixture.id} の高さ`),
       fixedExportNumber(fixture.rotation, 3, `什器 ${fixture.id} の回転`).replace(/\.000$/, ''),
       fixture.sourceUrl ?? '',
-    ]),
+      mount.mode,
+      mount.mode==='surface'?(fixture.supportFixtureId??''):'',
+      mount.hostId,mount.hostName,mount.hostSide===null?'':mount.hostSide===1?'左側(+1)':'右側(-1)',
+      mount.referenceBaseMm===null?'':String(mount.referenceBaseMm),
+      mount.mode==='wall'?(mount.validWallHost?'幾何検証済・参考高さ':'要確認'):'',
+    ];}),
   ];
   return csvBlob(rows);
 }

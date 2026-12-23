@@ -7,7 +7,7 @@ import {
   inspectInitialLayoutRepairEligibility,
 } from './initialLayout';
 import { MAX_LEVEL_ELEVATION, MAX_LEVEL_HEIGHT, MIN_LEVEL_ELEVATION, MIN_LEVEL_HEIGHT, normalizeLevelPatch } from './levels';
-import { normalizeFixtureSupportGraph } from './fixturePlacement';
+import { normalizeFixtureSupportGraph, normalizeFixtureWallHosts } from './fixturePlacement';
 import { normalizeFacadeSpecification } from './facadeSettings';
 import { normalizeFootprintModelV4, normalizeProjectFootprintV4, validateFootprintModelV4 } from './projectFootprintV4';
 import {
@@ -104,7 +104,7 @@ export function makeDocument(
     return item;
   };
   const leveledFixtures = fixtures.map(withLevel);
-  const normalizedFixtures = normalizeFixtureSupports(leveledFixtures);
+  const normalizedFixtures = normalizeFixtureWallHosts(normalizeFixtureSupports(leveledFixtures),extras?.walls??[],levels,extras?.ceilings??[]);
   return {
     app: 'floorplan',
     version: 4,
@@ -534,7 +534,8 @@ function sanitizeFixture(value: unknown, levelIds: Set<string>, fallbackLevelId:
   const v = value as Record<string, unknown>;
   const kind = (typeof v.kind === 'string' && v.kind in FIXTURE_KINDS ? v.kind : 'custom') as Fixture['kind'];
   const meta = FIXTURE_KINDS[kind];
-  const rotation = num(v.rotation, 0, 0, 359);
+  const hasWallHost = typeof v.hostWallId === 'string' && (v.hostWallSide === -1 || v.hostWallSide === 1);
+  const rotation = num(v.rotation, 0, 0, hasWallHost ? 360 : 359);
   return {
     id: str(v.id, uid('fix')),
     name: str(v.name, meta.label),
@@ -547,12 +548,14 @@ function sanitizeFixture(value: unknown, levelIds: Set<string>, fallbackLevelId:
     shapeKey: typeof v.shapeKey === 'string' && FIXTURE_SHAPE_KEYS.includes(v.shapeKey as FixtureShapeKey) ? v.shapeKey as FixtureShapeKey : undefined,
     placementMode: typeof v.placementMode === 'string' && FIXTURE_PLACEMENT_MODES.includes(v.placementMode as FixturePlacementMode) ? v.placementMode as FixturePlacementMode : undefined,
     supportFixtureId: typeof v.supportFixtureId === 'string' ? v.supportFixtureId : undefined,
+    hostWallId: hasWallHost ? v.hostWallId as string : undefined,
+    hostWallSide: hasWallHost ? v.hostWallSide as -1|1 : undefined,
     x: num(v.x, 0, -500, 500),
     y: num(v.y, 0, -500, 500),
     width: num(v.width, meta.width, 0.001, 60),
     depth: num(v.depth, meta.depth, 0.001, 60),
     height: num(v.height, meta.height, 0.001, 20),
-    rotation: Math.round(rotation / 30) * 30 % 360,
+    rotation: hasWallHost ? rotation % 360 : Math.round(rotation / 30) * 30 % 360,
     color: str(v.color, meta.color),
     fixtureTypeId: typeof v.fixtureTypeId === 'string' ? v.fixtureTypeId : undefined,
     phase: v.phase === 'existing' || v.phase === 'demolish' ? v.phase : 'new',

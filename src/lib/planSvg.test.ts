@@ -1561,3 +1561,10 @@ it('groups same SKU and dimensions even with different fixture type IDs, but sep
   expect(grouped).toContain('載置: 別支持台');
   expect(grouped).toContain('data-phase="existing"');
 });
+
+it('draws wall equipment as a reference projection and never invents an invalid mount height',()=>{
+  const ac:Fixture={...fixture,id:'wall-ac',name:'壁付AC',kind:'aircon',placementMode:'wall',hostWallId:'missing-wall',hostWallSide:1,width:.799,depth:.385,height:.295,x:2,y:1,rotation:0,phase:'new'};
+  const svg=buildPlanSvg(floorplan({fixtures:[ac],walls:[]}));
+  expect(svg).toMatch(/<polygon points="[^"]+"[^>]*fill-opacity="0.18"[^>]*stroke-dasharray="5 3"[^>]*data-fixture-id="wall-ac"[^>]*data-wall-host-id="missing-wall"[^>]*data-wall-host-status="needs-review"/);
+  expect(svg).not.toContain('data-reference-fl-base-mm');
+});

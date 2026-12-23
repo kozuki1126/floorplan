@@ -36,7 +36,7 @@ import {
 import { validateAndStoreAssetFile } from './lib/assetValidation';
 import { builtinAssetForPreset, builtinManifestForPreset, isBuiltinAssetStorageKey } from './lib/builtinAssets';
 import { authenticateVerifiedNativeAsset, hasVerifiedNativeAssetByteLength, type VerifiedNativeAsset } from './lib/verifiedImportRegistry';
-import { fixtureHeight, fixturePlacementMode, applyFixturePatch, detachChildren, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable, placeFixtureOnSupport } from './lib/fixturePlacement';
+import { fixtureHeight, fixturePlacementMode, applyFixturePatch, detachChildren, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable, normalizeFixtureWallHosts, planWallFixturePlacement, placeFixtureOnSupport } from './lib/fixturePlacement';
 import { findFreeFixturePlacement, type FixturePlacementContext, type FixturePlacementResult } from './lib/fixtureAutoPlacement';
 import { normalizeLevelPatch, selectionLevelId, type LevelEntityCollections } from './lib/levels';
 import {
@@ -153,10 +153,15 @@ type HistoryAction =
 const HISTORY_LIMIT = 100;
 const COALESCE_MS = 900;
 
+function normalizeHistoryWallHosts(state: HistoryState): HistoryState {
+  const fixtures=normalizeFixtureWallHosts(state.fixtures,state.walls,state.levels,state.ceilings);
+  return fixtures===state.fixtures?state:{...state,fixtures};
+}
+
 function historyReducer(state: AppHistory, action: HistoryAction): AppHistory {
   switch (action.type) {
     case 'commit': {
-      const next = protectLockedLevelEdits(state.present, action.next);
+      const next = normalizeHistoryWallHosts(protectLockedLevelEdits(state.present, action.next));
       if (next === state.present) return state;
       const now = Date.now();
       if (action.key && action.key === state.lastKey && now - state.lastTime < COALESCE_MS) {
@@ -171,11 +176,11 @@ function historyReducer(state: AppHistory, action: HistoryAction): AppHistory {
       };
     }
     case 'transient': {
-      const next = protectLockedLevelEdits(state.present, action.next);
+      const next = normalizeHistoryWallHosts(protectLockedLevelEdits(state.present, action.next));
       return next === state.present ? state : { ...state, present: next };
     }
     case 'commitFrom': {
-      const next = protectLockedLevelEdits(action.base, action.next);
+      const next = normalizeHistoryWallHosts(protectLockedLevelEdits(action.base, action.next));
       if (next === action.base) return { ...state, present: action.base };
       return {
         past: [...state.past, action.base].slice(-HISTORY_LIMIT),
@@ -1691,6 +1696,17 @@ export default function App() {
       const cx = selectedSupport ? selectedSupport.x + selectedSupport.width / 2 : host ? host.x + host.width / 2 : p.frontage / 2;
       const cy = selectedSupport ? selectedSupport.y + selectedSupport.depth / 2 : host ? host.y + host.depth / 2 : p.depth / 2;
       const fixture = createFixtureFromPreset(preset, cx, cy, activeLevelId);
+      const intendedWall = fixturePlacementMode(fixture)==='wall'&&selection?.type==='wall'
+        ? presentRef.current.walls.find(item=>item.id===selection.id&&item.levelId===activeLevelId) : undefined;
+      if(fixturePlacementMode(fixture)==='wall'&&selection?.type==='wall'){
+        const level=presentRef.current.levels.find(item=>item.id===activeLevelId);
+        const mounted=intendedWall&&level&&planWallFixturePlacement(fixture,intendedWall,level.height,presentRef.current.ceilings);
+        if(!mounted){
+          void showAlert({title:'指定した壁に配置できません',message:'壁の有効幅と高さ条件を確認してください。',impact:'機器を追加せず、図面は変更していません。',recovery:'別の壁を選択して追加してください。',tone:'warning'});
+          return;
+        }
+        Object.assign(fixture,mounted);
+      }
       const intendedSupport = isSurfacePlaceable(fixture)
         ? (explicitSupportId ? currentFixtures.find(item => item.id === explicitSupportId && item.levelId === activeLevelId) : selectedSupport)
         : undefined;
@@ -1707,7 +1723,7 @@ export default function App() {
           return;
         }
         Object.assign(fixture,supported);
-      } else {
+      } else if(!fixture.hostWallId) {
         if (!settleNewFixture(fixture, { x: cx, y: cy }, host)) return;
       }
       const type = fixtureTypeFromFixture(fixture);
@@ -2011,6 +2027,32 @@ export default function App() {
     const current = presentRef.current;
     commit(removeUnderlayReference(current, id, resolvedActiveLevelId));
   }, [activeLevelIsLocked, commit, resolvedActiveLevelId]);
+
+  const handleChangeFixtureWallHost = useCallback((fixtureId:string,wallId:string|null)=>{
+    if(activeLevelIsLocked()||selection?.type!=='fixture'||selection.id!==fixtureId)return;
+    const current=presentRef.current;
+    const fixture=current.fixtures.find(item=>item.id===fixtureId&&item.levelId===resolvedActiveLevelId);
+    const level=current.levels.find(item=>item.id===resolvedActiveLevelId);
+    if(!fixture||!level||fixture.locked||fixturePlacementMode(fixture)!=='wall')return;
+    if(wallId===null){
+      if(fixture.hostWallId||fixture.hostWallSide)void commit({fixtures:current.fixtures.map(item=>item.id===fixture.id?{...item,hostWallId:undefined,hostWallSide:undefined}:item)});
+      return;
+    }
+    const wall=current.walls.find(item=>item.id===wallId&&item.levelId===resolvedActiveLevelId);
+    const candidate=wall&&planWallFixturePlacement(fixture,wall,level.height,current.ceilings);
+    if(!candidate){
+      void showAlert({
+        title:'指定した壁に配置できません',
+        message:'同階の有効な壁、機器幅、壁・階・天井の高さ条件を確認してください。',
+        impact:'元の位置・寸法・支持壁は変更していません。',
+        recovery:'別の壁を選択するか、壁の寸法と機器を確認してください。',
+        tone:'warning',
+      });return;
+    }
+    if(candidate.hostWallId===fixture.hostWallId&&candidate.hostWallSide===fixture.hostWallSide
+      &&candidate.x===fixture.x&&candidate.y===fixture.y&&candidate.rotation===fixture.rotation)return;
+    void commit({fixtures:current.fixtures.map(item=>item.id===fixture.id?candidate:item)});
+  },[activeLevelIsLocked,commit,resolvedActiveLevelId,selection,showAlert]);
 
   const handleChangeFixtureSupport = useCallback((childId:string,targetId:string|null) => {
     if(activeLevelIsLocked()||selection?.type!=='fixture'||selection.id!==childId)return;
@@ -2904,6 +2946,7 @@ export default function App() {
                 selectedCount={selections.length}
                 onSelectSupportFixture={handleSelectSupportFixture}
                 onChangeFixtureSupport={handleChangeFixtureSupport}
+                onChangeFixtureWallHost={handleChangeFixtureWallHost}
                 onBulkAlign={handleBulkAlign}
                 onBulkLock={handleBulkLock}
                 onBulkDelete={handleBulkDelete}

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { Fixture } from '../types';
-import { applyFixturePatch, findSupportFixture, fixtureMountingHeight, fixturePlacementBaseElevation, isValidFixtureSupport, normalizeFixtureSupportGraph } from './fixturePlacement';
+import type { Fixture, Level, Wall } from '../types';
+import { applyFixturePatch, findSupportFixture, fixtureMountingHeight, fixturePlacementBaseElevation, isValidFixtureSupport, normalizeFixtureSupportGraph, hasValidWallFixtureHost, normalizeFixtureWallHosts, planWallFixturePlacement } from './fixturePlacement';
 
 function makeFixture(patch: Partial<Fixture> & Pick<Fixture, 'id'>): Fixture {
   const { id, ...rest } = patch;
@@ -160,5 +160,37 @@ describe('surface fixture placement', () => {
 
     expect(moved.find((item) => item.id === 'middle')).toMatchObject({ x: 2.5, y: 3.5, supportFixtureId: 'root' });
     expect(moved.find((item) => item.id === 'top')).toMatchObject({ x: 2.85, y: 3.85, supportFixtureId: 'middle' });
+  });
+});
+
+
+describe('explicit geometric wall mounting',()=>{
+  const wall:Wall={id:'wall',name:'壁',levelId:'level_ground',start:{x:0,y:1},end:{x:6,y:1},thickness:.1,height:3.2,baseOffset:0,phase:'existing',locked:false};
+  const ac=makeFixture({id:'hvac',kind:'aircon',placementMode:'wall',width:.799,depth:.385,height:.295,x:2,y:0,rotation:30});
+  const level:Level={id:'level_ground',name:'1階',elevation:0,height:3.2,locked:false};
+  it('mounts on the nearest side with back face flush and exact envelope',()=>{
+    const placed=planWallFixturePlacement(ac,wall,3.2)!;
+    expect(placed).toMatchObject({hostWallId:wall.id,hostWallSide:-1,rotation:0,width:.799,depth:.385,height:.295});
+    expect(placed.y+placed.depth).toBeCloseTo(.95,6);
+    expect(hasValidWallFixtureHost(placed,[wall],3.2)).toBe(true);
+    const opposite=planWallFixturePlacement({...ac,y:2},wall,3.2)!;
+    expect(opposite).toMatchObject({hostWallSide:1,rotation:180});
+    expect(hasValidWallFixtureHost(opposite,[wall],3.2)).toBe(true);
+  });
+  it('supports exact diagonal alignment and detects invalid geometry or invalid wall height',()=>{
+    const diagonal={...wall,end:{x:6,y:3}};
+    const placed=planWallFixturePlacement(ac,diagonal,3.2)!;
+    expect(placed.rotation%30).not.toBe(0);
+    expect(hasValidWallFixtureHost(placed,[diagonal],3.2)).toBe(true);
+    const invalids=[{...wall,height:1},{...wall,phase:'demolish' as const},{...wall,levelId:'different'},{...wall,end:{x:.5,y:1}}];
+    for(const invalid of invalids)expect(planWallFixturePlacement(ac,invalid,3.2)).toBeUndefined();
+    expect(hasValidWallFixtureHost({...placed,x:placed.x+.05},[diagonal],3.2)).toBe(false);
+  });
+  it('clears references after deletion or wall edits without relocating or resizing the fixture',()=>{
+    const placed=planWallFixturePlacement(ac,wall,3.2)!;
+    const stable=[placed];
+    expect(normalizeFixtureWallHosts(stable,[wall],[level])).toBe(stable);
+    expect(normalizeFixtureWallHosts(stable,[],[level])).toEqual([{...placed,hostWallId:undefined,hostWallSide:undefined}]);
+    expect(normalizeFixtureWallHosts(stable,[{...wall,thickness:.4}],[level])).toEqual([{...placed,hostWallId:undefined,hostWallSide:undefined}]);
   });
 });

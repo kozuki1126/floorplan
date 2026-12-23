@@ -1,6 +1,6 @@
 import { FIXTURE_KINDS } from '../data/fixtures';
 import { resolveAssetRenderProfile } from '../data/fixtureAssets';
-import type { Ceiling, Fixture, FixturePlacementMode, Point } from '../types';
+import type { Ceiling, Fixture, FixturePlacementMode, Level, Point, Wall } from '../types';
 import { fixturePolygon, polygonArea, polygonInsidePolygon, polygonIntersectionArea } from './geometry';
 
 export function fixturePlacementMode(fixture: Fixture): FixturePlacementMode {
@@ -44,6 +44,69 @@ export function fixturePlacementBaseElevation(fixture: Fixture, fixtures: Fixtur
   if (placementMode === 'ceiling') return highestBaseWithTopClearance;
   const nearCeilingBase = Math.max(0, mountingHeight - height - 0.22);
   return Math.min(highestBaseWithTopClearance, Math.max(1.9, nearCeilingBase));
+}
+
+/** Wall alignment is a geometric relationship only, not a manufacturer mounting certificate. */
+function wallFixtureBasis(fixture:Fixture, wall:Wall) {
+  if(fixturePlacementMode(fixture)!=='wall'||fixture.levelId!==wall.levelId||fixture.phase==='demolish'||wall.phase==='demolish')return null;
+  const dx=wall.end.x-wall.start.x,dy=wall.end.y-wall.start.y,length=Math.hypot(dx,dy);
+  if(![fixture.width,fixture.depth,fixtureHeight(fixture),wall.thickness,wall.height,length].every(v=>Number.isFinite(v)&&v>0)
+    ||!Number.isFinite(wall.baseOffset)||length+1e-8<fixture.width)return null;
+  const tx=dx/length,ty=dy/length,nx=-ty,ny=tx;
+  return {length,tx,ty,nx,ny};
+}
+function wallFixtureRotation(tx:number,ty:number,side:-1|1):number {
+  return ((Math.atan2(ty,tx)*180/Math.PI+(side===1?180:0))%360+360)%360;
+}
+
+export function hasValidWallFixtureHost(fixture:Fixture,walls:Wall[],storeyHeight:number,ceilings:Ceiling[]=[]):boolean {
+  const wall=walls.find(item=>item.id===fixture.hostWallId);
+  const side=fixture.hostWallSide;
+  if(!wall||(side!==1&&side!==-1)||!Number.isFinite(storeyHeight)||storeyHeight<=0)return false;
+  const basis=wallFixtureBasis(fixture,wall);
+  if(!basis)return false;
+  const {length,tx,ty,nx,ny}=basis;
+  const cx=fixture.x+fixture.width/2-wall.start.x,cy=fixture.y+fixture.depth/2-wall.start.y;
+  const along=cx*tx+cy*ty,across=cx*nx+cy*ny;
+  const angle=wallFixtureRotation(tx,ty,side);
+  const angleError=Math.abs(((fixture.rotation-angle+540)%360)-180);
+  const base=fixturePlacementBaseElevation(fixture,[],storeyHeight,ceilings);
+  const top=base+fixtureHeight(fixture);
+  return Number.isFinite(along)&&Number.isFinite(across)&&Number.isFinite(angleError)
+    && along>=fixture.width/2-.002 && along<=length-fixture.width/2+.002
+    && Math.abs(across-side*(wall.thickness+fixture.depth)/2)<=.002
+    && angleError<=.01
+    && base>=wall.baseOffset-.002 && top<=wall.baseOffset+wall.height+.002
+    && top<=fixtureMountingHeight(fixture,ceilings,storeyHeight)+.002;
+}
+
+export function planWallFixturePlacement(fixture:Fixture,wall:Wall,storeyHeight:number,ceilings:Ceiling[]=[]):Fixture|undefined {
+  const basis=wallFixtureBasis(fixture,wall);
+  if(!basis)return undefined;
+  const {length,tx,ty,nx,ny}=basis;
+  const cx=fixture.x+fixture.width/2-wall.start.x,cy=fixture.y+fixture.depth/2-wall.start.y;
+  const side:-1|1=(cx*nx+cy*ny)<0?-1:1;
+  const along=Math.max(fixture.width/2,Math.min(length-fixture.width/2,cx*tx+cy*ty));
+  const offset=side*(wall.thickness+fixture.depth)/2;
+  const round=(v:number)=>Math.round(v*1000)/1000;
+  const candidate={...fixture,hostWallId:wall.id,hostWallSide:side,
+    x:round(wall.start.x+tx*along+nx*offset-fixture.width/2),
+    y:round(wall.start.y+ty*along+ny*offset-fixture.depth/2),
+    rotation:round(wallFixtureRotation(tx,ty,side))%360};
+  return hasValidWallFixtureHost(candidate,[wall],storeyHeight,ceilings)?candidate:undefined;
+}
+
+/** A wall move/delete may invalidate a reference. Never silently move or resize the appliance. */
+export function normalizeFixtureWallHosts(fixtures:Fixture[],walls:Wall[],levels:Level[],ceilings:Ceiling[]=[]):Fixture[] {
+  let changed=false;
+  const next=fixtures.map(fixture=>{
+    if(fixture.hostWallId===undefined&&fixture.hostWallSide===undefined)return fixture;
+    const level=levels.find(item=>item.id===fixture.levelId);
+    if(level&&hasValidWallFixtureHost(fixture,walls,level.height,ceilings))return fixture;
+    changed=true;
+    return {...fixture,hostWallId:undefined,hostWallSide:undefined};
+  });
+  return changed?next:fixtures;
 }
 
 /** Lowest authored ceiling underside overlapping the fixture, capped by the level height. */

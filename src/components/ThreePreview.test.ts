@@ -467,17 +467,20 @@ describe('ThreePreview deterministic capture camera', () => {
     const camera=new THREE.PerspectiveCamera(42,1,.1,100);camera.position.set(5,5,5);camera.lookAt(0,0,0);
     const targets=walls.map(object=>({object}));updateArchitecturalCutaway(targets,camera,'iso',new THREE.Vector3(),true);
     expect(walls.map(w=>w.visible)).toEqual([false,true,true,true,true]);expect(walls.map(w=>w.castShadow)).toEqual([false,true,true,true,true]);
+    updateArchitecturalCutaway(targets,camera,'iso',new THREE.Vector3(),'right');expect(walls.map(w=>w.visible)).toEqual([true,false,true,true,true]);
+    const left=box('left',new THREE.MeshStandardMaterial());left.userData={shellCutaway:true,cutawayNormal:[-1,0]};updateArchitecturalCutaway([...targets,{object:left}],camera,'iso',new THREE.Vector3(),'left');expect(left.visible).toBe(false);expect(walls.every(w=>w.visible)).toBe(true);disposeTree(left);
     updateArchitecturalCutaway(targets,camera,'top',new THREE.Vector3(),false);expect(walls.every(w=>w.visible)).toBe(true);walls.forEach(disposeTree);
   });
 
   it('temporarily hides only an owned front facade group and restores its own visibility including GLB staging',()=>{
     const root=new THREE.Group(),front=new THREE.Group(),hidden=new THREE.Group(),side=new THREE.Group();
-    front.name='FrontFacade';hidden.name='AlreadyHidden';side.name='SideFacade';front.userData.frontFacadeCutaway=true;hidden.userData.frontFacadeCutaway=true;hidden.visible=false;
+    front.name='FrontFacade';hidden.name='AlreadyHidden';side.name='SideFacade';front.userData.frontFacadeCutaway=true;hidden.userData.frontFacadeCutaway=true;hidden.visible=false;side.userData.sideFacadeCutaway='right';
     front.add(box('glass',new THREE.MeshStandardMaterial()));side.add(box('side-panel',new THREE.MeshStandardMaterial()));root.add(front,hidden,side);
     const camera=new THREE.PerspectiveCamera(42,1,.1,100);camera.position.set(3,3,3);
-    const targets=[{object:front},{object:hidden}];updateArchitecturalCutaway(targets,camera,'iso',new THREE.Vector3(),true);
+    const targets=[{object:front},{object:hidden},{object:side}];updateArchitecturalCutaway(targets,camera,'iso',new THREE.Vector3(),true);
     expect(front.visible).toBe(false);expect(hidden.visible).toBe(false);expect(side.visible).toBe(true);
     const staging=createGlbExportStaging(root,createLevelPresentationState());expect(staging.root.getObjectByName('FrontFacade')?.visible).toBe(true);expect(staging.root.getObjectByName('AlreadyHidden')?.visible).toBe(false);staging.dispose();
+    updateArchitecturalCutaway(targets,camera,'iso',new THREE.Vector3(),'right');expect(front.visible).toBe(true);expect(hidden.visible).toBe(false);expect(side.visible).toBe(false);
     updateArchitecturalCutaway(targets,camera,'iso',new THREE.Vector3(),false);expect(front.visible).toBe(true);expect(hidden.visible).toBe(false);expect(side.visible).toBe(true);disposeTree(root);
   });
 
@@ -7237,6 +7240,37 @@ describe('practical bounded native viewport priority', () => {
     let active=0,peak=0,cancelled=false;const started:number[]=[];
     const results=await settleFastBuiltinPreviews([1,2,3,4],async request=>{started.push(request);active++;peak=Math.max(peak,active);await Promise.resolve();active--;if(request===2)throw new Error('failed');if(request===3)cancelled=true;},()=>cancelled);
     expect(started).toEqual([1,2,3]);expect(peak).toBe(1);expect(results.map(result=>result.status)).toEqual(['fulfilled','rejected','fulfilled']);
+  });
+});
+
+describe('verified authored wall host for the Panasonic native indoor unit',()=>{
+  it('keeps far/near at original scale only with an aligned same-level authored host, including export placement checks',async()=>{
+    const project=createDefaultProject('retail'),levels:Level[]=[{id:'active',name:'Ground',elevation:0,height:3.2,locked:false}];
+    const wall={...createWall(project,{x:0,y:1},{x:6,y:1},'active'),id:'wall-host',thickness:.1,height:3.2,baseOffset:0};
+    const fixture:Fixture={...createFixture('aircon',2,2,'active'),id:'hvac',x:2,y:.565,width:.799,depth:.385,height:.295,rotation:0,placementMode:'wall',hostWallId:wall.id,hostWallSide:-1,assetPresetId:'panasonic-cslx903d2',fixtureTypeId:'type-hvac'};
+    const near=builtinAssetForPreset('panasonic-cslx903d2')!;
+    const type:FixtureTypeDefinition={id:'type-hvac',name:'HVAC',width:.799,depth:.385,height:.295,assetModelId:near.id,frontClearance:0,sideClearance:0,utilities:[]};
+    const context={walls:[wall],levels,ceilings:[],defaultStoreyHeight:3.2};
+    expect(fastBuiltinFixtureImportRequests([fixture],[type],[near],'active')).toEqual([]);
+    expect(fastBuiltinFixtureImportRequests([fixture],[type],[near],'active',context)[0]?.asset?.storageKey).toBe(builtinAssetForPreset('panasonic-cslx903d2','far')?.storageKey);
+    expect(fastBuiltinFixtureImportRequests([{...fixture,y:.60}],[type],[near],'active',context)).toEqual([]);
+    for(const lod of ['near','far'] as const){
+      const asset=builtinAssetForPreset('panasonic-cslx903d2',lod,'0.1.2')!;
+      const buffer=await (await getBuiltinAssetBlob(asset.storageKey))!.arrayBuffer();
+      const manifest=await authenticateVerifiedNativeAsset(buffer);expect(manifest?.placementMode).toBe('wall');expect(manifest?.revision).toBe('0.1.2');
+      const source=await parseImportedGltfBuffer(buffer);
+      const imported=createImportedFixtureRoot(source,fixture,type,asset,project,levels,[fixture],[],1,[wall]);
+      expect(imported.userData.importedAssetFittedSizeMm).toEqual({width:799,depth:385,height:295});
+      expect(imported.userData.importedAssetUniformScaleMicrounits).toBe(1000000);
+      expect(imported.userData.importedAssetWallHostId).toBe(wall.id);expect(imported.userData.importedAssetWallHostSide).toBe(-1);
+      expect(imported.userData.importedAssetInstallationStatus).toBe('unverified');
+      expect(imported.userData.importedAssetRenderedTriangleCount).toBe(lod==='far'?104:488);
+      for(const invalid of [{...fixture,hostWallId:undefined},{...fixture,hostWallSide:1 as const},{...fixture,y:.60},{...fixture,rotation:180}])expect(()=>createImportedFixtureRoot(source,invalid,type,asset,project,levels,[invalid],[],1,[wall])).toThrow('有効な同階壁');
+      expect(()=>createImportedFixtureRoot(source,fixture,type,asset,project,levels,[fixture],[])).toThrow('有効な同階壁');
+      expect(()=>createImportedFixtureRoot(source,fixture,type,asset,project,levels,[fixture],[],1,[{...wall,levelId:'other'}])).toThrow('有効な同階壁');
+      if(lod==='far'){prepareFastBuiltinPreview(imported);expect(imported.userData.fastBuiltinDraws).toBe(3);expect(imported.userData.fastBuiltinRenderTriangles).toBe(104);}
+      disposeTree(imported);disposeTree(source);
+    }
   });
 });
 

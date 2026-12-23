@@ -14,7 +14,7 @@ export interface VerifiedNativeAsset extends VerifiedImportManifest {
   derivedFromNearSha256?: string;
   /** Material-batched revision derived from an authenticated original far GLB. */
   derivedFromFarSha256?: string;
-  placementMode: 'floor' | 'surface';
+  placementMode: 'floor' | 'surface' | 'wall';
 }
 const refrigerator = { presetId: 'hoshizaki-hr75bt3', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 750, depth: 650, height: 1910 }), placementMode: 'floor' as const };
 const stove = { presetId: 'maruzen-m822e', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 600, depth: 320, height: 164 }), placementMode: 'surface' as const };
@@ -26,8 +26,13 @@ const sinkRN = { presetId: 'maruzen-bsm1-126rn', revision: '0.1.0', dimensionsMm
 const sandsberg = { presetId: 'ikea-sandsberg-09420394-black', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 1100, depth: 670, height: 750 }), placementMode: 'floor' as const };
 const sandsbergChair = { presetId: 'ikea-sandsberg-chair-80605430-black', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 390, depth: 470, height: 770 }), placementMode: 'floor' as const };
 const teraoka104 = { presetId: 'teraoka-web3800p-g3-customer104', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 360, depth: 368, height: 332 }), placementMode: 'surface' as const };
+const panasonicLX = { presetId: 'panasonic-cslx903d2', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 799, depth: 385, height: 295 }), placementMode: 'wall' as const };
 const common = { fidelity: Object.freeze({ dimensions: 'manufacturer-listing-verified' }), coordinateSystem: Object.freeze({ anchor: 'support-plane-centered' }) };
 const VERIFIED_NATIVE_ASSETS: readonly VerifiedNativeAsset[] = Object.freeze([
+  // Raw world positions/normals and materials batch-normalized; actual wall placement is separately validated.
+  Object.freeze({ ...common, ...panasonicLX, lod: 'near' as const, byteLength: 23988, sha256: '2b1fc7470cb1eb5178d52398f1a095f295188d4ec99e3670db9c616ae4911a97' }),
+  Object.freeze({ ...common, ...panasonicLX, lod: 'mid' as const, byteLength: 12956, sha256: 'e6eb3cff847bd57010ac19356a9acb43e14f5119f820f1bbae0a36e241bc743e' }),
+  Object.freeze({ ...common, ...panasonicLX, lod: 'far' as const, byteLength: 6068, sha256: 'cfa7c2afda653ed903ec0c746fde5c78f8b90dfe926351aa19c212b057e6ac32' }),
   // Independent revised printer placement: same registered envelope; retain earlier candidate identity.
   Object.freeze({ ...common, ...teraoka104, revision: '0.1.1', lod: 'near' as const, byteLength: 79624, sha256: '0b71fab462760c3faebbb373432557f3b13aaff05d8527db50c98e62c89ae13e' }),
   Object.freeze({ ...common, ...teraoka104, revision: '0.1.1', lod: 'mid' as const, byteLength: 24444, sha256: 'ef048a465283e618dd74f7cad303469e387d67afa95466cda4bd5218e0bf6612' }),

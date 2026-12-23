@@ -6,7 +6,7 @@ import { getAssetBlob, putAssetBlob, deleteAssetBlob } from './assetStore';
 import { authenticateVerifiedNativeAsset } from './verifiedImportRegistry';
 
 describe('immutable offline original model catalogue',()=>{
-  it.each([['teraoka-web3800p-g3-customer104','near'],['teraoka-web3800p-g3-customer104','far'],['ikea-sandsberg-chair-80605430-black','near'],['ikea-sandsberg-chair-80605430-black','far'],['ikea-sandsberg-09420394-black','near'],['ikea-sandsberg-09420394-black','far'],['hoshizaki-hr75bt3','near'],['hoshizaki-hr75bt3','far'],['maruzen-m822e','near'],['maruzen-m822e','far'],['hoshizaki-ssb48dt','near'],['hoshizaki-ssb48dt','far'],['tanico-tre-pr-150','near'],['tanico-tre-wt180nb','near'],['tanico-tre-pr-150','far'],['tanico-tre-wt180nb','far'],['maruzen-bsm1-126rn','near'],['maruzen-bsm1-126rn','far']] as const)('authenticates actual compiled model %s / %s',async(id,lod)=>{
+  it.each([['panasonic-cslx903d2','near'],['panasonic-cslx903d2','far'],['teraoka-web3800p-g3-customer104','near'],['teraoka-web3800p-g3-customer104','far'],['ikea-sandsberg-chair-80605430-black','near'],['ikea-sandsberg-chair-80605430-black','far'],['ikea-sandsberg-09420394-black','near'],['ikea-sandsberg-09420394-black','far'],['hoshizaki-hr75bt3','near'],['hoshizaki-hr75bt3','far'],['maruzen-m822e','near'],['maruzen-m822e','far'],['hoshizaki-ssb48dt','near'],['hoshizaki-ssb48dt','far'],['tanico-tre-pr-150','near'],['tanico-tre-wt180nb','near'],['tanico-tre-pr-150','far'],['tanico-tre-wt180nb','far'],['maruzen-bsm1-126rn','near'],['maruzen-bsm1-126rn','far']] as const)('authenticates actual compiled model %s / %s',async(id,lod)=>{
     const asset=builtinAssetForPreset(id,lod)!;
     expect(asset).not.toBeNull();
     expect(builtinAssetForPreset(id,lod)).toEqual(asset);
@@ -18,6 +18,17 @@ describe('immutable offline original model catalogue',()=>{
     await expect(putAssetBlob(asset.storageKey,new Blob(['bad']))).rejects.toThrow('読み取り専用');
     await deleteAssetBlob(asset.storageKey);
     expect((await getBuiltinAssetBlob(asset.storageKey))?.size).toBe(asset.byteLength);
+  });
+  it.each([['near',488,4],['far',104,3]] as const)('retains wall-type Panasonic exterior %s',async(lod,triangleCount,drawCount)=>{
+    const asset=builtinAssetForPreset('panasonic-cslx903d2',lod)!;
+    const blob=await getBuiltinAssetBlob(asset.storageKey);
+    const gltf=await new GLTFLoader().parseAsync(await blob!.arrayBuffer(),'');
+    gltf.scene.updateMatrixWorld(true);const box=new Box3().setFromObject(gltf.scene,true);const size=box.getSize(new Vector3()).multiplyScalar(1000);
+    expect(size.x).toBeCloseTo(799,3);expect(size.y).toBeCloseTo(295,3);expect(size.z).toBeCloseTo(385,3);expect(box.min.y).toBeCloseTo(0,6);
+    expect(box.getCenter(new Vector3()).x).toBeCloseTo(0,6);expect(box.getCenter(new Vector3()).z).toBeCloseTo(0,6);
+    let triangles=0,draws=0;gltf.scene.traverse(o=>{if(o instanceof Mesh){triangles+=(o.geometry.index?.count??o.geometry.getAttribute('position').count)/3;draws++;}});
+    expect(triangles).toBe(triangleCount);expect(draws).toBe(drawCount);
+    expect(builtinManifestForPreset('panasonic-cslx903d2',lod)?.placementMode).toBe('wall');
   });
   it('keeps explicit POS revision pairs and preferred improved version distinct',async()=>{
     const id='teraoka-web3800p-g3-customer104';

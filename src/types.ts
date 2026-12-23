@@ -403,6 +403,9 @@ export interface Fixture {
   placementMode?: FixturePlacementMode;
   /** 載置先什器。座標は平面上の絶対値で、支持什器の移動時に追従する。 */
   supportFixtureId?: string;
+  /** 壁付け機器の明示支持壁と、壁始点→終点の左法線側(+1)/右側(-1)。 */
+  hostWallId?: string;
+  hostWallSide?: -1 | 1;
   /** 左上原点からの位置 m（回転前のローカル寸法） */
   x: number;
   y: number;
