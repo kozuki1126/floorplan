@@ -539,6 +539,20 @@ export const FIXTURE_ASSET_PRESETS: FixtureAssetPreset[] = [
     sourceNote: '室内機寸法 高さ249×幅790×奥行340mm',
   },
   {
+    id: 'mitsubishi-pl-zrp80ea-plp-p160ewf-panel',
+    category: 'hvac',
+    label: '4方向天井カセット 化粧パネルのみ',
+    manufacturer: '三菱電機',
+    model: 'PLP-P160EWF（PL-ZRP80EA用）',
+    kind: 'aircon',
+    widthMm: 950,
+    depthMm: 950,
+    heightMm: 40,
+    color: '#e5ebea',
+    sourceUrl: 'https://dl.mitsubishielectric.co.jp/dl/ldg/wink/ssl/wink_doc/m_contents/wink/PAC_SN/pl-zrp80ea_0_sn.pdf',
+    sourceNote: '公式標準パネル外寸950×950×40mm。天井下面に固定する外観独自モデル。隠蔽本体840×840×298mmは含まない。施工・設備離隔・空調機能未認証。',
+  },
+  {
     id: 'mitsubishi-pl-zrp80ea',
     category: 'hvac',
     label: '4方向天井カセット室内機',
@@ -854,6 +868,7 @@ export interface AssetRenderProfile {
 }
 
 const ASSET_RENDER_PROFILES: Record<string, AssetRenderProfile> = {
+  'mitsubishi-pl-zrp80ea-plp-p160ewf-panel': { shapeKey: 'aircon-cassette-panel', placementMode: 'ceiling' },
   'ikea-stig-10498419-black-63': { shapeKey: 'chair-counter-high', placementMode: 'floor' },
   'lixil-ybc-s40s-dv-s826-bw1': { shapeKey: 'toilet-tankless-closed', placementMode: 'floor' },
   'toto-ls705-nw1': { shapeKey: 'washbasin-vessel', placementMode: 'surface' },

@@ -7385,6 +7385,33 @@ describe('verified authored wall host for the Panasonic native indoor unit',()=>
   });
 });
 
+describe('verified authored ceiling host for the Mitsubishi decorative panel only',()=>{
+  it('admits exact near/far only below a fully covering same-plane ceiling; rejects missing, partial and conflicting ceiling',async()=>{
+    const project=createDefaultProject('retail'),levels:Level[]=[{id:'active',name:'Ground',elevation:0,height:3.2,locked:false}];
+    const host:Ceiling={id:'host-ceiling',name:'Flat ceiling',levelId:'active',x:1,y:1,width:3,depth:3,elevation:2.7,thickness:.12,locked:false};
+    const fixture:Fixture={...createFixture('aircon',2,2,'active'),id:'panel',x:1.6,y:1.6,width:.95,depth:.95,height:.04,rotation:45,placementMode:'ceiling',shapeKey:'aircon-cassette-panel',assetPresetId:'mitsubishi-pl-zrp80ea-plp-p160ewf-panel',fixtureTypeId:'type-panel'};
+    const near=builtinAssetForPreset('mitsubishi-pl-zrp80ea-plp-p160ewf-panel')!;
+    const type:FixtureTypeDefinition={id:'type-panel',name:'Ceiling panel only',width:.95,depth:.95,height:.04,assetModelId:near.id,frontClearance:0,sideClearance:0,utilities:[]};
+    const ctx={walls:[],levels,ceilings:[host],defaultStoreyHeight:3.2};
+    expect(fastBuiltinFixtureImportRequests([fixture],[type],[near],'active')).toEqual([]);
+    expect(fastBuiltinFixtureImportRequests([fixture],[type],[near],'active',ctx)[0]?.asset?.storageKey).toBe(builtinAssetForPreset('mitsubishi-pl-zrp80ea-plp-p160ewf-panel','far')?.storageKey);
+    for(const bad of [[],[{...host,width:1}],[{...host,levelId:'other'}],[host,{...host,id:'conflicting',elevation:2.6}]])expect(fastBuiltinFixtureImportRequests([fixture],[type],[near],'active',{...ctx,ceilings:bad})).toEqual([]);
+    for(const lod of ['near','far'] as const){
+      const asset=builtinAssetForPreset('mitsubishi-pl-zrp80ea-plp-p160ewf-panel',lod,'0.1.0')!;
+      const buffer=await (await getBuiltinAssetBlob(asset.storageKey))!.arrayBuffer(),manifest=await authenticateVerifiedNativeAsset(buffer);
+      expect(manifest?.placementMode).toBe('ceiling');const source=await parseImportedGltfBuffer(buffer);
+      const imported=createImportedFixtureRoot(source,fixture,type,asset,project,levels,[fixture],[host]);
+      expect(imported.position.y).toBeCloseTo(2.66,6);expect(imported.userData.importedAssetFittedSizeMm).toEqual({width:950,depth:950,height:40});
+      expect(imported.userData.importedAssetCeilingPanelTopElevationMm).toBe(2700);expect(imported.userData.importedAssetUniformScaleMicrounits).toBe(1000000);
+      expect(imported.userData.importedAssetInstallationStatus).toBe('unverified');
+      expect(imported.userData.importedAssetRenderedTriangleCount).toBe(lod==='far'?468:1164);
+      for(const bad of [[],[{...host,width:1}],[{...host,levelId:'other'}],[host,{...host,id:'conflicting',elevation:2.6}]])expect(()=>createImportedFixtureRoot(source,fixture,type,asset,project,levels,[fixture],bad)).toThrow('天井パネル実寸GLB');
+      if(lod==='far'){prepareFastBuiltinPreview(imported);expect(imported.userData.fastBuiltinDraws).toBe(2);expect(imported.userData.fastBuiltinRenderTriangles).toBe(468);}
+      disposeTree(imported);disposeTree(source);
+    }
+  });
+});
+
 describe('published native-scale original model assets', () => {
   async function originalGlb(archive: string, member: string): Promise<ArrayBuffer> {
     const zip = await JSZip.loadAsync(await readFile(new URL('../../assets/pilots/' + archive, import.meta.url)));

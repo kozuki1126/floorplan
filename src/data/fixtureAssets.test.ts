@@ -60,3 +60,11 @@ it('keeps the household STIG counter chair distinct from dining chairs',()=>{
   expect(p.sourceNote).toContain('座面高630mm');
   expect(resolveAssetRenderProfile(p.id)).toEqual({shapeKey:'chair-counter-high',placementMode:'floor'});
 });
+
+it('retains older cassette body preset and separately lists panel-only exterior',()=>{
+  const p=FIXTURE_ASSET_PRESETS.find(p=>p.id==='mitsubishi-pl-zrp80ea-plp-p160ewf-panel')!;
+  const old=FIXTURE_ASSET_PRESETS.find(p=>p.id==='mitsubishi-pl-zrp80ea')!;
+  expect([p.widthMm,p.depthMm,p.heightMm]).toEqual([950,950,40]);
+  expect([old.widthMm,old.depthMm,old.heightMm]).toEqual([840,840,298]);
+  expect(resolveAssetRenderProfile(p.id)).toEqual({shapeKey:'aircon-cassette-panel',placementMode:'ceiling'});
+});

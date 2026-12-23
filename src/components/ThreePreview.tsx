@@ -13,7 +13,7 @@ import { resolveAssetRenderProfile } from '../data/fixtureAssets';
 import { OBSTACLE_KINDS } from '../data/obstacles';
 import { pointInPolygon, shellPolygon, snapValue, zoneArea, zoneCentroid, zonePolygon } from '../lib/geometry';
 import { normalizeProjectFootprintV4, resolveFootprintSetV4 } from '../lib/projectFootprintV4';
-import { fixturePlacementBaseElevation, fixturePlacementMode, hasGroundedGeometricSupport, hasValidWallFixtureHost } from '../lib/fixturePlacement';
+import { fixturePlacementBaseElevation, fixturePlacementMode, hasGroundedGeometricSupport, hasValidWallFixtureHost, hasValidCeilingPanelHost } from '../lib/fixturePlacement';
 import { createGltfCompatibleMaterial, exportDrawableDataTexture } from '../lib/gltfMaterialCompatibility';
 import { deduplicateEmbeddedGlbImages } from '../lib/glbImageDedup';
 import { snapFixturePosition, snapRectPosition } from '../lib/magnetSnap';
@@ -2748,6 +2748,7 @@ const FAST_BUILTIN_PREVIEW_SPECS = Object.freeze([
   { presetId: 'toto-ls705-nw1', lod: 'far' as const, revision: '0.1.1', triangles: 384, draws: 1 },
   { presetId: 'lixil-ybc-s40s-dv-s826-bw1', lod: 'far' as const, revision: '0.1.0', triangles: 372, draws: 3 },
   { presetId: 'ikea-stig-10498419-black-63', lod: 'far' as const, revision: '0.1.1', triangles: 320, draws: 2 },
+  { presetId: 'mitsubishi-pl-zrp80ea-plp-p160ewf-panel', lod: 'far' as const, revision: '0.1.0', triangles: 468, draws: 2 },
 ]);
 
 /** Only a canonical linked bundled asset can request an optional fast preview; document metadata
@@ -2775,6 +2776,7 @@ export function planFastBuiltinFixtureImports(fixtures: Fixture[], fixtureTypes:
       const link=links.find(({asset:linked})=>!!selected&&selected.id===linked.id&&selected.storageKey===linked.storageKey&&selected.byteLength===linked.byteLength&&selected.mimeType===linked.mimeType);
       if(!link||((pairedPos||presetId==='tanico-tic-a2cpi'||presetId==='toto-ls705-nw1')&&(fixturePlacementMode(fixture)!=='surface'||!hasGroundedGeometricSupport(fixture,fixtures))))return [];
       if(presetId==='panasonic-cslx903d2'&&(!wallContext||!wallContext.levels.some(level=>level.id===fixture.levelId)||!hasValidWallFixtureHost(fixture,wallContext.walls,levelHeight(wallContext.levels,fixture.levelId,wallContext.defaultStoreyHeight),wallContext.ceilings,wallContext.openings??[])))return [];
+      if(presetId==='mitsubishi-pl-zrp80ea-plp-p160ewf-panel'&&(!wallContext||!wallContext.levels.some(level=>level.id===fixture.levelId)||!hasValidCeilingPanelHost(fixture,levelHeight(wallContext.levels,fixture.levelId,wallContext.defaultStoreyHeight),wallContext.ceilings)))return [];
       const allowed=pairedPos?options.filter(option=>option.spec.revision===link.revision):options;
       return allowed.length?[{request,options:allowed,cheap:[...allowed].sort((a,b)=>a.spec.triangles-b.spec.triangles||a.spec.draws-b.spec.draws||a.asset.byteLength-b.asset.byteLength)}]:[];
     });
@@ -4946,7 +4948,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
     && committedQualityStateKey === qualityStateKey && releasedQualityStateKey === qualityStateKey;
   const fastBuiltinRefresh = fastBuiltinReady ? `${activeLevelId}:${fastBuiltinGeneration}` : '';
   const fastPlan=useMemo(()=>fastBuiltinReady?planFastBuiltinFixtureImports(fixtures,fixtureTypes,assets,activeLevelId,{walls,levels,ceilings,openings,defaultStoreyHeight:project.ceilingHeight}):null,[fastBuiltinReady,fixtures,fixtureTypes,assets,activeLevelId,walls,levels,ceilings,openings,project.ceilingHeight]);
-  const wallImportHostSignature=useMemo(()=>allocatedSceneRenderingPolicy.intent==='viewing'?JSON.stringify(fixtures.filter(f=>fixturePlacementMode(f)==='wall').map(f=>[f.id,f.x,f.y,f.rotation,f.hostWallId,f.hostWallSide,f.wallMountBaseElevation])):'',[fixtures,allocatedSceneRenderingPolicy.intent]);
+  const wallImportHostSignature=useMemo(()=>allocatedSceneRenderingPolicy.intent==='viewing'?JSON.stringify(fixtures.filter(f=>fixturePlacementMode(f)==='wall'||f.assetPresetId==='mitsubishi-pl-zrp80ea-plp-p160ewf-panel').map(f=>[f.id,f.levelId,f.x,f.y,f.rotation,f.hostWallId,f.hostWallSide,f.wallMountBaseElevation])):'',[fixtures,allocatedSceneRenderingPolicy.intent]);
   const [fastBuiltinFailureFeedback,setFastBuiltinFailureFeedback]=useState<{plan:typeof fastPlan;generation:string;count:number}|null>(null);
   const fastFailureCount=fastBuiltinFailureFeedback?.plan===fastPlan&&fastBuiltinFailureFeedback?.generation===fastBuiltinRefresh?fastBuiltinFailureFeedback.count:0;
   useEffect(() => {
@@ -12649,6 +12651,11 @@ function buildProfiledFixture(
   floorContacts: boolean,
   contactShadowBudget: ContactShadowBudget,
 ): boolean {
+  if(shapeKey==='aircon-cassette-panel'){
+    // Measured decorative panel only; do not imply any concealed indoor unit or services.
+    const panel=boxMesh(w,h,d,new THREE.MeshStandardMaterial({color:'#f0f1eb',roughness:.72,metalness:0}));
+    panel.position.y=h/2;add(panel);return true;
+  }
   if(shapeKey==='chair-counter-high'){
     const stool=new THREE.Mesh(createFastDiningTableGeometry('chair-counter-high'),new THREE.MeshStandardMaterial({color:'#222426',vertexColors:true,roughness:.8,metalness:0}));
     stool.scale.set(w,h,d);stool.position.y=h/2;add(stool);return true;
@@ -16306,6 +16313,10 @@ export function updateRetainedFixtureTransforms(root: THREE.Group, fixtures: Fix
   const proxyIds = [...procedural.map((object) => object.userData.selectableId as string), ...batchedFixtureIds];
   if (proxyIds.length !== fixtures.length || new Set(proxyIds).size !== fixtures.length) return false;
   const byId = new Map(fixtures.map((fixture) => [fixture.id, fixture]));
+  if(root.children.some(child=>child.userData.importedAssetVerifiedPresetId==='mitsubishi-pl-zrp80ea-plp-p160ewf-panel'&&(()=>{
+    const fixture=byId.get(child.userData.selectableId as string);
+    return !fixture||!levels.some(level=>level.id===fixture.levelId)||!hasValidCeilingPanelHost(fixture,levelHeight(levels,fixture.levelId,project.ceilingHeight),ceilings);
+  })()))return false;
   if(batches.some(batch=>batch.userData.fastSanitaryEnvelopeShape&&((batch.userData.fixtureIds as string[])??[]).some(id=>{
     const fixture=byId.get(id);return !fixture||knownMeasuredSanitaryProxy(fixture,fixtures)!==batch.userData.fastSanitaryEnvelopeShape;
   })))return false;
@@ -16411,6 +16422,9 @@ export function createImportedFixtureRoot(
   if(verified?.placementMode==='wall'&&(!levels.some(level=>level.id===fixture.levelId)||!hasValidWallFixtureHost(fixture,walls,fixtureProject.ceilingHeight,ceilings,openings))){
     throw new Error('壁掛け実寸GLBの有効な同階壁・背面接触・取付高さが確認できません。計測用プロキシを維持します。施工条件は未認証です。');
   }
+  if(verified?.placementMode==='ceiling'&&(!levels.some(level=>level.id===fixture.levelId)||!hasValidCeilingPanelHost(fixture,fixtureProject.ceilingHeight,ceilings))){
+    throw new Error('天井パネル実寸GLBの有効な同階・同一面の天井支持範囲が確認できません。計測用プロキシを維持します。施工条件は未認証です。');
+  }
   const scale = verified ? 1 : Math.min(
     fixture.width / Math.max(size.x, 0.001),
     targetHeight / Math.max(size.y, 0.001),
@@ -16487,6 +16501,7 @@ export function createImportedFixtureRoot(
       importedAssetInstallationStatus: 'unverified',
       importedAssetAppearanceStatus: 'illustrative-unverified',
       ...(verified.placementMode==='wall'?{importedAssetWallHostId:fixture.hostWallId,importedAssetWallHostSide:fixture.hostWallSide}:{}),
+      ...(verified.placementMode==='ceiling'?{importedAssetCeilingPanelHostVerified:true,importedAssetCeilingPanelTopElevationMm:Math.round((placedBaseElevation+targetHeight)*1000)}:{}),
     } : {}),
     importedAssetPlacementBaseElevationMm: Math.round(placedBaseElevation * 1_000),
     importedAssetWorldBaseElevationMm: Math.round((fixtureLevelElevation + placedBaseElevation) * 1_000),

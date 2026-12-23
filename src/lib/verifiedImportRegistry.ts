@@ -14,11 +14,12 @@ export interface VerifiedNativeAsset extends VerifiedImportManifest {
   derivedFromNearSha256?: string;
   /** Material-batched revision derived from an authenticated original far GLB. */
   derivedFromFarSha256?: string;
-  placementMode: 'floor' | 'surface' | 'wall';
+  placementMode: 'floor' | 'surface' | 'wall' | 'ceiling';
 }
 const refrigerator = { presetId: 'hoshizaki-hr75bt3', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 750, depth: 650, height: 1910 }), placementMode: 'floor' as const };
 const stove = { presetId: 'maruzen-m822e', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 600, depth: 320, height: 164 }), placementMode: 'surface' as const };
 const showcase = { presetId: 'hoshizaki-ssb48dt', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 485, depth: 450, height: 1410 }), placementMode: 'floor' as const };
+const cassettePanel = { presetId: 'mitsubishi-pl-zrp80ea-plp-p160ewf-panel', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 950, depth: 950, height: 40 }), placementMode: 'ceiling' as const };
 const stig = { presetId: 'ikea-stig-10498419-black-63', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 400, depth: 420, height: 900 }), placementMode: 'floor' as const };
 const satisClosed = { presetId: 'lixil-ybc-s40s-dv-s826-bw1', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 400, depth: 650, height: 542 }), placementMode: 'floor' as const };
 const totoVessel = { presetId: 'toto-ls705-nw1', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 400, depth: 400, height: 125 }), placementMode: 'surface' as const };
@@ -37,6 +38,10 @@ const teraoka104 = { presetId: 'teraoka-web3800p-g3-customer104', revision: '0.1
 const panasonicLX = { presetId: 'panasonic-cslx903d2', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 799, depth: 385, height: 295 }), placementMode: 'wall' as const };
 const common = { fidelity: Object.freeze({ dimensions: 'manufacturer-listing-verified' }), coordinateSystem: Object.freeze({ anchor: 'support-plane-centered' }) };
 const VERIFIED_NATIVE_ASSETS: readonly VerifiedNativeAsset[] = Object.freeze([
+  // Only the visible panel; above-ceiling body is a separate archived original.
+  Object.freeze({ ...common, ...cassettePanel, lod: 'near' as const, byteLength: 75128, sha256: 'ebffa855b6eccda54f92a8f49195aed5dc9c8135d518704da6c3937bcdf5f663' }),
+  Object.freeze({ ...common, ...cassettePanel, lod: 'mid' as const, byteLength: 49064, sha256: '917f0cf1fd7cc88485d499bb904fce941ef4babd98e55dd9928fa367ab811895' }),
+  Object.freeze({ ...common, ...cassettePanel, lod: 'far' as const, byteLength: 35524, sha256: '0df6020897b89ad84380e10987acf8a0428ec6ad78eee095882ee182c874babd' }),
   // Household counter chair; external geometry, not load or use certification.
   Object.freeze({ ...common, ...stig, lod: 'near' as const, byteLength: 71160, sha256: '851bf9cbb55fddce05c43d798f744b0d4d9a8f8730d6ea9799c0b778bc384c5c' }),
   Object.freeze({ ...common, ...stig, lod: 'mid' as const, byteLength: 41952, sha256: 'ec1198ecb28132a662481fceb6683b4b4c241e77a4359f10777732d70e4735e0' }),

@@ -20,7 +20,7 @@ import type {
   ZoneKind,
 } from '../types';
 import { formatArea, zoneArea } from '../lib/geometry';
-import { FLOOR_WALL_GAPS_MM, measureFloorFixturePair, isFloorFixtureAlignmentReference, type FloorFixtureReferenceDatum, canPreciselyNudgeFixture, fixturePlacementBaseElevation, fixturePlacementMode, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable } from '../lib/fixturePlacement';
+import { FLOOR_WALL_GAPS_MM, CEILING_PANEL_PRESET_ID, ceilingPanelHostElevation, isCeilingPanelFixture, measureFloorFixturePair, isFloorFixtureAlignmentReference, type FloorFixtureReferenceDatum, canPreciselyNudgeFixture, fixturePlacementBaseElevation, fixturePlacementMode, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable } from '../lib/fixturePlacement';
 import { createZoneShapePreset2D, type ZoneShapePreset2D } from '../lib/zoneShapePresets2D';
 import { LengthInput } from './LengthInput';
 import { formatLengthInput, type LengthInputUnit } from '../lib/units';
@@ -36,6 +36,7 @@ export function catalogModelAvailability(presetId: string): { label: string; det
       native.dimensionsMm.height !== preset.heightMm) {
     return { label: '汎用3D・寸法参照', detail: '個別の実寸3Dモデルは内蔵されていません。寸法プリセットと汎用形状を使用します。' };
   }
+  if(presetId===CEILING_PANEL_PRESET_ID)return {label:'内蔵実寸3D・要天井面',detail:'化粧パネルの公称外形のみ。本体・取付施工は未認証。有効な天井面が必要です。'};
   return native.placementMode === 'surface'
     ? { label: '内蔵実寸3D・要支持面', detail: '実寸確認済みの独自近似モデル。有効な支持面が必要です。外観・施工条件は未認証です。' }
     : { label: '内蔵実寸3D・独自近似', detail: '実寸確認済みの独自近似モデル。外観・施工条件は未認証です。' };
@@ -834,6 +835,14 @@ export function Inspector({
               <small className="hint">{fixture.hostWallId?'背面を壁面に合わせています。':'支持壁を選ぶと背面を壁面に合わせます。'} 幾何の確認であり、施工・耐荷重・配管条件は未認証です。</small>
             </label>
           )}
+          {isCeilingPanelFixture(fixture)&&storeyHeight!==undefined&&(()=>{
+            const top=ceilingPanelHostElevation(fixture,storeyHeight,ceilings);
+            return <div className="property-fields" role="status" aria-label="天井パネル設置判定">
+              <strong>{top===null?'天井面未確認・仮表示':'天井面に一致（幾何確認）'}</strong>
+              {top!==null&&<span>FL上端 {formatLengthInput(top,'mm')} / 下端 {formatLengthInput(top-.04,'mm')} mm</span>}
+              <small className="hint">パネルの950×950×40mm外形が同一高さの天井面に全て収まることを確認します。開口・室内機本体・吊り支持・施工条件は未認証です。</small>
+            </div>;
+          })()}
           {fixturePlacementMode(fixture)==='wall' && storeyHeight!==undefined && (
             <fieldset className="property-fields" disabled={readOnly||fixture.locked||!fixture.hostWallId||!commitChangeWallMountElevation||selectedCount>1}>
               <label className="field">

@@ -806,6 +806,9 @@ function fixtureSymbolSvg(fixture: Fixture, sx: (m: number) => number, sy: (m: n
   if (fixture.kind === 'sofa') {
     return [open, `<rect x="${x + inset}" y="${y + inset}" width="${Math.max(1, width - inset * 2)}" height="${Math.max(1, depth - inset * 2)}" rx="${Math.min(width, depth) * 0.14}"/>`, `<line x1="${cx}" y1="${y + inset}" x2="${cx}" y2="${y + depth - inset}"/>`, `<line x1="${x + inset}" y1="${y + depth * 0.3}" x2="${x + width - inset}" y2="${y + depth * 0.3}"/>`, close];
   }
+  if (symbol === 'aircon-cassette-panel') {
+    return [open, `<rect data-role="fixture-cassette-panel-intake" x="${cx-width*254/950}" y="${cy-depth*254/950}" width="${width*508/950}" height="${depth*508/950}"/>`, ...[.12,.88].flatMap(t=>[`<line x1="${cx-width*265/950}" y1="${y+depth*t}" x2="${cx+width*265/950}" y2="${y+depth*t}"/>`,`<line x1="${x+width*t}" y1="${cy-depth*265/950}" x2="${x+width*t}" y2="${cy+depth*265/950}"/>`]), close];
+  }
   if (fixture.kind === 'aircon' || String(symbol).startsWith('aircon-')) {
     return [open, `<rect x="${x + inset}" y="${y + inset}" width="${Math.max(1, width - inset * 2)}" height="${Math.max(1, depth - inset * 2)}"/>`, `<line x1="${x + inset}" y1="${y + inset}" x2="${cx}" y2="${cy}"/>`, `<line x1="${x + width - inset}" y1="${y + inset}" x2="${cx}" y2="${cy}"/>`, `<line x1="${x + inset}" y1="${y + depth - inset}" x2="${cx}" y2="${cy}"/>`, `<line x1="${x + width - inset}" y1="${y + depth - inset}" x2="${cx}" y2="${cy}"/>`, close];
   }

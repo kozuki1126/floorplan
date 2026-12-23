@@ -110,6 +110,38 @@ export function fixtureBaseElevation(fixture: Fixture, fixtures: Fixture[], visi
   return fixtureBaseElevation(support, fixtures, visited) + fixtureHeight(support);
 }
 
+export const CEILING_PANEL_PRESET_ID='mitsubishi-pl-zrp80ea-plp-p160ewf-panel';
+export function isCeilingPanelFixture(fixture:Fixture):boolean { return fixture.assetPresetId===CEILING_PANEL_PRESET_ID; }
+/** Native panel requires one authored full-cover ceiling and no intersecting conflicting plane.
+ * No implicit storey/slab claim, ceiling cutout, body, fastening or maintenance clearance. */
+export function ceilingPanelHostElevation(fixture:Fixture,storeyHeight:number,ceilings:Ceiling[]=[]):number|null {
+  if(!isCeilingPanelFixture(fixture)||fixturePlacementMode(fixture)!=='ceiling'||fixture.phase==='demolish'
+    ||fixture.supportFixtureId||fixture.hostWallId||!Number.isFinite(storeyHeight)||storeyHeight<=0
+    ||![fixture.x,fixture.y,fixture.rotation,fixture.width,fixture.depth,fixture.height].every(Number.isFinite)
+    ||Math.abs(fixture.width-.95)>1e-8||Math.abs(fixture.depth-.95)>1e-8||Math.abs((fixture.height??0)-.04)>1e-8)return null;
+  const footprint=fixturePolygon(fixture),area=polygonArea(footprint);
+  const intersecting:Array<{elevation:number;full:boolean}>=[];
+  for(const ceiling of ceilings){
+    if(ceiling.levelId!==fixture.levelId)continue;
+    if(![ceiling.x,ceiling.y,ceiling.width,ceiling.depth].every(Number.isFinite)||ceiling.width<=0||ceiling.depth<=0
+      ||(ceiling.polygon!==undefined&&(ceiling.polygon.length<3||!ceiling.polygon.every(p=>Number.isFinite(p.x)&&Number.isFinite(p.y)))))return null;
+    const polygon=ceilingFootprint2D(ceiling);
+    if(polygonArea(polygon)<=1e-8)return null;
+    const overlap=polygonIntersectionArea(footprint,polygon);
+    if(!Number.isFinite(overlap))return null;
+    if(overlap<=1e-10)continue;
+    if(!Number.isFinite(ceiling.elevation)||!Number.isFinite(ceiling.thickness)||ceiling.thickness<=0
+       ||ceiling.elevation<.04||ceiling.elevation>storeyHeight+1e-8)return null;
+    intersecting.push({elevation:ceiling.elevation,full:overlap>=area-1e-8&&polygonInsidePolygon(footprint,polygon,1e-7)});
+  }
+  const host=intersecting.find(item=>item.full);
+  if(!host||intersecting.some(item=>Math.abs(item.elevation-host.elevation)>1e-8))return null;
+  return host.elevation;
+}
+export function hasValidCeilingPanelHost(fixture:Fixture,storeyHeight:number,ceilings:Ceiling[]=[]):boolean {
+  return ceilingPanelHostElevation(fixture,storeyHeight,ceilings)!==null;
+}
+
 /**
  * FL基準の3D・検証共通設置高さを返す。
  * floorはFL、surfaceは有効な支持連鎖の上端、ceiling/wallは階高内の既定クリアランスに配置する。
@@ -123,7 +155,10 @@ export function fixturePlacementBaseElevation(fixture: Fixture, fixtures: Fixtur
   const mountingHeight = fixtureMountingHeight(fixture, ceilings, safeStoreyHeight);
   const height = Math.max(0, fixtureHeight(fixture));
   const highestBaseWithTopClearance = Math.max(0, mountingHeight - height - 0.05);
-  if (placementMode === 'ceiling') return highestBaseWithTopClearance;
+  if (placementMode === 'ceiling') {
+    const panelTop=ceilingPanelHostElevation(fixture,storeyHeight,ceilings);
+    return panelTop===null?highestBaseWithTopClearance:panelTop-height;
+  }
   const nearCeilingBase = Math.max(0, mountingHeight - height - 0.22);
   return Math.min(highestBaseWithTopClearance, Math.max(1.9, nearCeilingBase));
 }

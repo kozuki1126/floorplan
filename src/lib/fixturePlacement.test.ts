@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Fixture, Level, Opening, Wall } from '../types';
-import { applyFixturePatch, findSupportFixture, fixtureMountingHeight, fixturePlacementBaseElevation, isValidFixtureSupport, normalizeFixtureSupportGraph, hasValidWallFixtureHost, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureWallGap, planFloorFixtureReferenceAlignment, measureFloorFixturePair } from './fixturePlacement';
+import { applyFixturePatch, findSupportFixture, fixtureMountingHeight, fixturePlacementBaseElevation, isValidFixtureSupport, normalizeFixtureSupportGraph, hasValidWallFixtureHost, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureWallGap, planFloorFixtureReferenceAlignment, measureFloorFixturePair, hasValidCeilingPanelHost, ceilingPanelHostElevation } from './fixturePlacement';
 
 function makeFixture(patch: Partial<Fixture> & Pick<Fixture, 'id'>): Fixture {
   const { id, ...rest } = patch;
@@ -336,5 +336,29 @@ describe('read-only floor fixture oriented envelope ruler',()=>{
     expect(measureFloorFixturePair({...a,placementMode:'surface'},b)).toBeNull();
     expect(measureFloorFixturePair(a,{...b,levelId:'other'})).toBeNull();
     expect(measureFloorFixturePair(a,{...b,phase:'demolish'})).toBeNull();
+  });
+});
+
+
+describe('Mitsubishi exact ceiling panel host',()=>{
+  const panel=makeFixture({id:'panel',assetPresetId:'mitsubishi-pl-zrp80ea-plp-p160ewf-panel',kind:'aircon',placementMode:'ceiling',x:1,y:1,width:.95,depth:.95,height:.04,rotation:30});
+  const ceiling={id:'ceiling',name:'天井',levelId:panel.levelId,x:0,y:0,width:3,depth:3,elevation:2.4,thickness:.08,locked:false};
+  it('uses authored underside exactly while retaining legacy 50mm top clearance',()=>{
+    expect(hasValidCeilingPanelHost(panel,3,[ceiling])).toBe(true);expect(ceilingPanelHostElevation(panel,3,[ceiling])).toBe(2.4);
+    expect(fixturePlacementBaseElevation(panel,[panel],3,[ceiling])).toBeCloseTo(2.36,12);
+    expect(fixturePlacementBaseElevation({...panel,assetPresetId:undefined},[panel],3,[ceiling])).toBeCloseTo(2.31,12);
+  });
+  it('rejects missing, partial, split, conflicting planes, resized and invalid elevations',()=>{
+    expect(hasValidCeilingPanelHost(panel,3,[])).toBe(false);
+    const partial={...ceiling,width:1.5};const split={...ceiling,id:'right',x:1.5,width:1.5};
+    expect(hasValidCeilingPanelHost(panel,3,[partial])).toBe(false);expect(hasValidCeilingPanelHost(panel,3,[partial,split])).toBe(false);
+    expect(hasValidCeilingPanelHost(panel,3,[ceiling,{...partial,elevation:2.5}])).toBe(false);
+    expect(hasValidCeilingPanelHost(panel,3,[ceiling,{...partial,elevation:2.4}])).toBe(true);
+    expect(hasValidCeilingPanelHost(panel,3,[{...ceiling,elevation:3.1}])).toBe(false);
+    expect(hasValidCeilingPanelHost(panel,3,[{...ceiling,elevation:NaN}])).toBe(false);
+    expect(hasValidCeilingPanelHost({...panel,width:.96},3,[ceiling])).toBe(false);
+    expect(hasValidCeilingPanelHost(panel,3,[{...ceiling,levelId:'other'}])).toBe(false);
+    const concave={...ceiling,polygon:[{x:0,y:0},{x:3,y:0},{x:3,y:3},{x:1.5,y:3},{x:1.5,y:1.5},{x:0,y:1.5}]};
+    expect(hasValidCeilingPanelHost(panel,3,[concave])).toBe(false);
   });
 });
