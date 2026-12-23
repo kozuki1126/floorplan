@@ -1,0 +1,123 @@
+{
+  "distSha256": "2574cf60a7e35f24e4de0da30fe62c35b89494cef1e9018ca40882c6f9a218b1",
+  "sceneSha256": "94bf7a280d11c3dda99461998a0cdcb978bb60988e994481c680fad8be8148d4",
+  "errors": [],
+  "captures": [
+    {
+      "name": "overview-selected",
+      "focusEnabled": true,
+      "lock": "false",
+      "wholeSafe": "true",
+      "selectedFitId": null,
+      "selectedSafe": null,
+      "reason": "preset",
+      "native": "1"
+    },
+    {
+      "name": "focused-ice",
+      "focusEnabled": true,
+      "lock": "false",
+      "wholeSafe": "false",
+      "selectedFitId": "qa-ice",
+      "selectedSafe": "true",
+      "reason": "selected-fixture-fit",
+      "native": "1"
+    },
+    {
+      "name": "lock-overview",
+      "focusEnabled": false,
+      "lock": "true",
+      "wholeSafe": "true",
+      "selectedFitId": null,
+      "selectedSafe": null,
+      "reason": "overview-lock",
+      "native": "1"
+    },
+    {
+      "name": "home",
+      "focusEnabled": true,
+      "lock": "false",
+      "wholeSafe": "true",
+      "selectedFitId": null,
+      "selectedSafe": null,
+      "reason": "home",
+      "native": "1"
+    }
+  ],
+  "targetFixtureId": "qa-ice",
+  "targetName": "IM-25M-2 製氷機 閉扉",
+  "environment": "actual VM SwiftShader, selection fit is camera-only",
+  "selected2D": "true",
+  "native": "1",
+  "documentEqual": true,
+  "export": {
+    "sha256": "af70586ebfc82bfae8dd4ad24f89d66e8cfdd2a346d3303a261cab4e8c5663ba",
+    "bytes": 1439112,
+    "nativeCount": 1,
+    "allNear": true,
+    "ice": {
+      "selectableType": "fixture",
+      "selectableId": "qa-ice",
+      "importedAssetId": "builtin-hoshizaki-im25m2-0.1.3-near-eadae06f5b3d",
+      "levelId": "level_ground",
+      "levelElevation": 0,
+      "importedAssetTransformAuditVersion": "imported-fixture-transform-v1",
+      "importedAssetSourceUnit": "m",
+      "importedAssetTargetUnit": "mm",
+      "importedAssetRenderableMeshCount": 4,
+      "importedAssetSourceVertexCount": 4564,
+      "importedAssetRenderedTriangleCount": 2580,
+      "importedAssetSourceBoundsMm": {
+        "minX": -198,
+        "minY": 0,
+        "minZ": -225,
+        "maxX": 198,
+        "maxY": 770,
+        "maxZ": 225
+      },
+      "importedAssetSourceSizeMm": {
+        "width": 395,
+        "height": 770,
+        "depth": 450
+      },
+      "importedAssetFittedSizeMm": {
+        "width": 395,
+        "height": 770,
+        "depth": 450
+      },
+      "importedAssetTargetEnvelopeMm": {
+        "width": 395,
+        "height": 770,
+        "depth": 450
+      },
+      "importedAssetUniformScaleMicrounits": 1000000,
+      "importedAssetScalePolicy": "manufacturer-envelope-native",
+      "importedAssetVerifiedPresetId": "hoshizaki-im25m2",
+      "importedAssetVerifiedSha256": "eadae06f5b3d6592b6e7d27d93c610e1f715d3e526c77c7cc95c0dcf206a6122",
+      "importedAssetVerifiedLod": "near",
+      "importedAssetFrontCorrectionMilliDegrees": 180000,
+      "importedAssetInstallationStatus": "unverified",
+      "importedAssetAppearanceStatus": "illustrative-unverified",
+      "importedAssetPlacementBaseElevationMm": 0,
+      "importedAssetWorldBaseElevationMm": 0,
+      "importedAssetRotationMilliDegrees": 180000
+    }
+  },
+  "pass": true,
+  "frameDurationsSeconds": [
+    0.10926699638366699,
+    0.09999704360961914,
+    0.04,
+    0.04999804496765137,
+    2,
+    0.966627836227417,
+    0.5666441917419434,
+    0.7166378498077393,
+    0.4333150386810303,
+    0.04999899864196777,
+    0.7833020687103271,
+    0.2833218574523926,
+    1
+  ],
+  "frames": 13
+}
