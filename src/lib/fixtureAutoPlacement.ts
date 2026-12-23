@@ -1,6 +1,6 @@
 import type { Fixture, Level, Obstacle, Point, StoreProject, VerticalConnection, Wall, Zone } from '../types';
 import { fixturePlacementMode } from './fixturePlacement';
-import { fixturePolygon, orientedSegmentRect, polygonInsidePolygon, polygonInsideProjectFootprint, polygonIntersectionArea, zonePolygon } from './geometry';
+import { fixturePolygon, orientedSegmentRect, polygonInsidePolygon, polygonInsideProjectFootprint, polygonIntersectionArea, polygonDistance, zonePolygon } from './geometry';
 import { verticalConnectionOccupancyPolygons } from './verticalConnectionPlacement';
 
 export interface FixturePlacementContext {
@@ -31,6 +31,12 @@ export interface FixturePlacementResult {
   found: boolean;
   /** 'zone' when inside the preferred zone, 'plan' when elsewhere on the level, 'fallback' if no free spot. */
   scope: 'zone' | 'plan' | 'fallback';
+  clearance: {
+    requestedPerFixtureM: number;
+    usedPerFixtureM: number | null;
+    nearestSameLayerFixtureM: number | null;
+    nearestArchitecturalBlockerM: number | null;
+  };
 }
 
 interface Blocker {
@@ -57,7 +63,7 @@ const snapCorner = (value: number) => Math.round(value * 20) / 20;
 
 /**
  * Finds the nearest free position for a new floor/wall/ceiling fixture around a preferred centre.
- * A position is free when the fixture (grown by the clearance) lies inside the level footprint,
+ * A position is free when the fixture body lies inside the level footprint and its grown footprint
  * avoids walls, columns/obstacles, stair/EV cores and other fixtures of the same mounting layer.
  * Surface (table-top) items are left to the support-placement logic. Deterministic for a given input.
  */
@@ -66,18 +72,19 @@ export function findFreeFixturePlacement(
   preferredCenter: Point,
   context: FixturePlacementContext,
 ): FixturePlacementResult {
+  const mode = fixturePlacementMode(fixture);
+  const preferredClearance = context.clearance ?? (mode === 'floor' ? 0.45 : 0.05);
   const fallback: FixturePlacementResult = {
     x: round3(snapCorner(preferredCenter.x - fixture.width / 2)),
     y: round3(snapCorner(preferredCenter.y - fixture.depth / 2)),
     rotation: fixture.rotation,
     found: false,
     scope: 'fallback',
+    clearance: { requestedPerFixtureM: preferredClearance, usedPerFixtureM: null, nearestSameLayerFixtureM: null, nearestArchitecturalBlockerM: null },
   };
-  const mode = fixturePlacementMode(fixture);
   if (mode === 'surface') return fallback;
   const { project, levelId } = context;
   const step = context.gridStep ?? 0.25;
-  const preferredClearance = context.clearance ?? (mode === 'floor' ? 0.45 : 0.05);
   const clearances = preferredClearance > 0.05 ? [preferredClearance, 0.05] : [preferredClearance];
   const sameLayer = (other: Fixture) => {
     const otherMode = fixturePlacementMode(other);
@@ -152,7 +159,16 @@ export function findFreeFixturePlacement(
         const cornerY = round3(snapCorner(preferredCenter.y + dy * step - fixture.depth / 2));
         for (const rotation of rotations) {
           if (fits(cornerX + fixture.width / 2, cornerY + fixture.depth / 2, rotation, requireZone, clearance)) {
-            return { x: cornerX, y: cornerY, rotation, found: true, scope };
+            const body = fixturePolygon({ ...fixture, x: cornerX, y: cornerY, rotation });
+            const nearest = (polygons: Point[][]): number | null => polygons.length
+              ? polygons.reduce((distance, polygon) => Math.min(distance, polygonDistance(body, polygon)), Infinity)
+              : null;
+            return { x: cornerX, y: cornerY, rotation, found: true, scope, clearance: {
+              requestedPerFixtureM: preferredClearance,
+              usedPerFixtureM: clearance,
+              nearestSameLayerFixtureM: nearest(neighbours.map(fixturePolygon)),
+              nearestArchitecturalBlockerM: nearest(blockers.map((item) => item.polygon)),
+            } };
           }
         }
       }

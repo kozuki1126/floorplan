@@ -1512,7 +1512,20 @@ export default function App() {
       hostZone: zoneAtPoint,
     });
     if (placement.found) Object.assign(fixture, { x: placement.x, y: placement.y, rotation: placement.rotation });
-  }, []);
+    const { clearance } = placement;
+    if (placement.found && clearance.usedPerFixtureM !== null && clearance.usedPerFixtureM < clearance.requestedPerFixtureM) {
+      const mm = (metres: number | null) => metres === null ? '対象なし' : `約${Math.round(metres * 1000)} mm`;
+      void showAlert({
+        title: '什器の配置間隔を縮めました',
+        message: `通常の片側余裕 ${mm(clearance.requestedPerFixtureM)} を確保できず、探索条件を ${mm(clearance.usedPerFixtureM)} に緩和しました。`,
+        detail: `同じ取付層の最寄り什器との離隔：${mm(clearance.nearestSameLayerFixtureM)}
+最寄りの壁・柱・階段/EVとの離隔：${mm(clearance.nearestArchitecturalBlockerM)}`,
+        impact: '配置候補の図面上の最短距離です。建物外周、必要通路幅や法令適合を保証するものではありません。',
+        recovery: '必要な通路幅を確認して移動するか、元に戻してください。',
+        tone: 'warning',
+      });
+    }
+  }, [showAlert]);
 
   const handleAddFixture = useCallback(
     (kind: FixtureKind) => {

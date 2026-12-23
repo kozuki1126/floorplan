@@ -30,6 +30,19 @@ function overlaps(first: Fixture, second: Fixture): boolean {
 }
 
 describe('fixture auto placement', () => {
+  it('reports the relaxed search and measured footprint gap separately', () => {
+    const first = { ...createFixture('table4', 0.5, 0.5), x: 0, y: 0, width: 1, depth: 1, rotation: 0 };
+    const second = { ...createFixture('table4', 1.65, 0.5), width: 1, depth: 1, rotation: 0 };
+    const result = findFreeFixturePlacement(second, { x: 1.65, y: 0.5 }, context({ project: project({ frontage: 2.2, depth: 1 }), fixtures: [first] }));
+    expect(result).toMatchObject({ found: true, scope: 'plan', clearance: { requestedPerFixtureM: 0.45, usedPerFixtureM: 0.05, nearestArchitecturalBlockerM: null } });
+    expect(result.clearance.nearestSameLayerFixtureM).toBeCloseTo(0.15, 8);
+  });
+  it('does not report accepted clearance when placement fails', () => {
+    const first = { ...createFixture('table4', 0.5, 0.5), x: 0, y: 0, width: 1, depth: 1, rotation: 0 };
+    const second = { ...createFixture('table4', 0.5, 0.5), width: 1, depth: 1, rotation: 0 };
+    const result = findFreeFixturePlacement(second, { x: 0.5, y: 0.5 }, context({ project: project({ frontage: 1, depth: 1 }), fixtures: [first] }));
+    expect(result).toMatchObject({ found: false, scope: 'fallback', clearance: { requestedPerFixtureM: 0.45, usedPerFixtureM: null, nearestSameLayerFixtureM: null, nearestArchitecturalBlockerM: null } });
+  });
   it('keeps the preferred centre on an empty plan', () => {
     const table = createFixture('table4', 5, 4);
     const result = findFreeFixturePlacement(table, { x: 5, y: 4 }, context());
