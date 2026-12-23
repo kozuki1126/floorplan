@@ -1,0 +1,61 @@
+{
+  "distSha256": "20c3df59a3b20769f8ef8ceb7edccf7410950c8fa0b3c33c02259f1c53067908",
+  "environment": "VM Chromium SwiftShader; diagnostic only",
+  "errors": [],
+  "poll": [
+    {
+      "panel": {
+        "qualityState": "switching"
+      },
+      "feedback": "3D品質を切替中…",
+      "notice": null,
+      "elapsedMs": 2742,
+      "canvas": {
+        "webglRendererClass": "software",
+        "webglRendererReason": "unmasked-renderer:software-token:swiftshader",
+        "requestedQualityKey": "viewing:fast:work",
+        "renderedQualityKey": "editing:fast:work",
+        "qualityFallback": "software-webgl-fast",
+        "candidateFirstLiveRenderMs": "1895.2",
+        "candidateFirstLiveShadowEnabled": "true",
+        "candidateFirstLiveProgramProfile": "{\"before\":54,\"after\":61,\"added\":[{\"id\":54,\"name\":\"\"},{\"id\":55,\"name\":\"\"},{\"id\":56,\"name\":\"\"},{\"id\":57,\"name\":\"\"},{\"id\":58,\"name\":\"\"},{\"id\":59,\"name\":\"\"},{\"id\":60,\"name\":\"\"}]}",
+        "candidateProgramValidation": "checkpoint",
+        "sceneBuildMaximumJobMs": "113.9",
+        "sceneBuildMaximumJobId": "level:level_ground:facade:elevation:facade-elevation-1n1ynl212qhk0h",
+        "drawCalls": "309",
+        "renderedTriangles": "94016",
+        "fastBuildMs": "434.4",
+        "fastRenderMs": "13.4",
+        "sceneBuildBudgetStatus": "fail",
+        "cameraFrameSafe": "true"
+      }
+    },
+    {
+      "panel": {
+        "qualityState": "ready"
+      },
+      "feedback": null,
+      "notice": "この描画環境では高品質を安全に準備できないため、軽量表示を継続しています。",
+      "elapsedMs": 4255,
+      "canvas": {
+        "webglRendererClass": "software",
+        "webglRendererReason": "unmasked-renderer:software-token:swiftshader",
+        "requestedQualityKey": "viewing:fast:work",
+        "renderedQualityKey": "viewing:fast:work",
+        "qualityFallback": "software-webgl-fast",
+        "candidateFirstLiveRenderMs": "1895.2",
+        "candidateFirstLiveShadowEnabled": "true",
+        "candidateFirstLiveProgramProfile": "{\"before\":54,\"after\":61,\"added\":[{\"id\":54,\"name\":\"\"},{\"id\":55,\"name\":\"\"},{\"id\":56,\"name\":\"\"},{\"id\":57,\"name\":\"\"},{\"id\":58,\"name\":\"\"},{\"id\":59,\"name\":\"\"},{\"id\":60,\"name\":\"\"}]}",
+        "candidateProgramValidation": "pass",
+        "sceneBuildMaximumJobMs": "113.9",
+        "sceneBuildMaximumJobId": "level:level_ground:facade:elevation:facade-elevation-1n1ynl212qhk0h",
+        "drawCalls": "309",
+        "renderedTriangles": "94016",
+        "fastBuildMs": "434.4",
+        "fastRenderMs": "14.6",
+        "sceneBuildBudgetStatus": "fail",
+        "cameraFrameSafe": "true"
+      }
+    }
+  ]
+}
