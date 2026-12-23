@@ -748,6 +748,20 @@ export const FIXTURE_ASSET_PRESETS: FixtureAssetPreset[] = [
     sourceNote: 'IKEA掲載寸法 80×28×202cm',
   },
   {
+    id: 'ikea-norden-70422394-white-one-leaf',
+    category: 'furniture',
+    label: 'NORDEN 白 片翼展開（固定姿勢）',
+    manufacturer: 'IKEA',
+    model: 'NORDEN 704.223.94',
+    kind: 'table2',
+    widthMm: 890,
+    depthMm: 800,
+    heightMm: 740,
+    color: '#e9e8e2',
+    sourceUrl: 'https://www.ikea.com/jp/ja/p/norden-gateleg-table-white-70422394/',
+    sourceNote: '公式片翼展開 W890×D800×H740mm、引出6個。折畳・両翼展開は別姿勢。本モデルは固定外形で可動・耐荷重未認証。',
+  },
+  {
     id: 'ikea-norden-drop-leaf',
     category: 'furniture',
     label: '折りたたみテーブル',
@@ -833,6 +847,7 @@ const ASSET_RENDER_PROFILES: Record<string, AssetRenderProfile> = {
   'ikea-sandsberg-table': { shapeKey: 'table-light', placementMode: 'floor' },
   'ikea-kitchen-cabinet-h80': { shapeKey: 'shelf-open', placementMode: 'floor' },
   'ikea-billy-80-202': { shapeKey: 'shelf-open', placementMode: 'floor' },
+  'ikea-norden-70422394-white-one-leaf': { shapeKey: 'table-light', placementMode: 'floor' },
   'ikea-norden-drop-leaf': { shapeKey: 'table-light', placementMode: 'floor' },
   'ikea-vedbo-table': { shapeKey: 'table-light', placementMode: 'floor' },
 };

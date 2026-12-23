@@ -1,3 +1,5 @@
+import nordenOneLeafNearUrl from '../assets/builtin/ikea-norden-70422394-white-one-leaf-v0.1.1-near.glb?inline';
+import nordenOneLeafFarUrl from '../assets/builtin/ikea-norden-70422394-white-one-leaf-v0.1.1-far.glb?inline';
 import ticA2NearUrl from '../assets/builtin/tanico-tic-a2cpi-v0.1.1-near.glb?inline';
 import ticA2FarUrl from '../assets/builtin/tanico-tic-a2cpi-v0.1.1-far.glb?inline';
 import okamura63NearUrl from '../assets/builtin/okamura-63y6am-za75-v0.1.2-near.glb?inline';
@@ -50,6 +52,8 @@ function record(presetId:string,lod:VerifiedNativeAsset['lod'],name:string,url:s
   };
 }
 const records=Object.freeze([
+  record('ikea-norden-70422394-white-one-leaf','near','NORDEN 704.223.94（組込・片翼展開固定モデル）',nordenOneLeafNearUrl),
+  record('ikea-norden-70422394-white-one-leaf','far','NORDEN 704.223.94（組込・片翼展開軽量モデル）',nordenOneLeafFarUrl),
   record('tanico-tic-a2cpi','near','TIC-A2CPI（組込・実寸独自モデル・要支持面）',ticA2NearUrl),
   record('tanico-tic-a2cpi','far','TIC-A2CPI（組込・軽量独自モデル・要支持面）',ticA2FarUrl),
   record('okamura-63y6am-za75','near','63Y6AM ZA75（組込・実寸独自モデル）',okamura63NearUrl),

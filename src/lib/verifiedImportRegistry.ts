@@ -19,6 +19,7 @@ export interface VerifiedNativeAsset extends VerifiedImportManifest {
 const refrigerator = { presetId: 'hoshizaki-hr75bt3', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 750, depth: 650, height: 1910 }), placementMode: 'floor' as const };
 const stove = { presetId: 'maruzen-m822e', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 600, depth: 320, height: 164 }), placementMode: 'surface' as const };
 const showcase = { presetId: 'hoshizaki-ssb48dt', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 485, depth: 450, height: 1410 }), placementMode: 'floor' as const };
+const nordenOneLeaf = { presetId: 'ikea-norden-70422394-white-one-leaf', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 890, depth: 800, height: 740 }), placementMode: 'floor' as const };
 const ticA2 = { presetId: 'tanico-tic-a2cpi', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 300, depth: 450, height: 125 }), placementMode: 'surface' as const };
 const okamura63 = { presetId: 'okamura-63y6am-za75', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 1200, depth: 450, height: 2100 }), placementMode: 'floor' as const };
 const rts = { presetId: 'hoshizaki-rts120std', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 1200, depth: 450, height: 800 }), placementMode: 'floor' as const };
@@ -32,6 +33,10 @@ const teraoka104 = { presetId: 'teraoka-web3800p-g3-customer104', revision: '0.1
 const panasonicLX = { presetId: 'panasonic-cslx903d2', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 799, depth: 385, height: 295 }), placementMode: 'wall' as const };
 const common = { fidelity: Object.freeze({ dimensions: 'manufacturer-listing-verified' }), coordinateSystem: Object.freeze({ anchor: 'support-plane-centered' }) };
 const VERIFIED_NATIVE_ASSETS: readonly VerifiedNativeAsset[] = Object.freeze([
+  // Fixed one-leaf deployed pose; no kinematic or load certification.
+  Object.freeze({ ...common, ...nordenOneLeaf, lod: 'near' as const, byteLength: 154192, sha256: '79ee08f23fcfcc62286af46b508a9d78ce02db5b17e9eec0ca58b32f1ccbba52' }),
+  Object.freeze({ ...common, ...nordenOneLeaf, lod: 'mid' as const, byteLength: 77384, sha256: '86a16c651b314a9679269869a095a6ba50860c7260f05c35884c813b4cf378d5' }),
+  Object.freeze({ ...common, ...nordenOneLeaf, lod: 'far' as const, byteLength: 27904, sha256: '2fe0386abc7b28b687f7f9a6c62d80dadfaaf5a3a4a611bbddd92c238db616' }),
   // Current single-plate TIC-A2CPI differs from legacy TIC-2CPI; grounded support required.
   Object.freeze({ ...common, ...ticA2, lod: 'near' as const, byteLength: 66204, sha256: 'd8a3500f38694c2413e0135fec90a5f114af078545bf7577a45e406c77efecc8' }),
   Object.freeze({ ...common, ...ticA2, lod: 'mid' as const, byteLength: 38184, sha256: 'a0945199a82bf5354f76bbdeb37234e5be627f6ece844c4de77bcf0a663d6e7e' }),
