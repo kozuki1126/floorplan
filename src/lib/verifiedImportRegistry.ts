@@ -19,6 +19,7 @@ export interface VerifiedNativeAsset extends VerifiedImportManifest {
 const refrigerator = { presetId: 'hoshizaki-hr75bt3', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 750, depth: 650, height: 1910 }), placementMode: 'floor' as const };
 const stove = { presetId: 'maruzen-m822e', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 600, depth: 320, height: 164 }), placementMode: 'surface' as const };
 const showcase = { presetId: 'hoshizaki-ssb48dt', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 485, depth: 450, height: 1410 }), placementMode: 'floor' as const };
+const digitalScale = { presetId: 'yamato-uds211w10-min168', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 248, depth: 270, height: 168 }), placementMode: 'surface' as const };
 const waterDispenser = { presetId: 'hoshizaki-diw30ap', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 260, depth: 500, height: 660 }), placementMode: 'surface' as const };
 const riceCooker = { presetId: 'tiger-jno-a361xs', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 360, depth: 426, height: 383 }), placementMode: 'surface' as const };
 const dishwasher = { presetId: 'hoshizaki-jwe400tuc', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 600, depth: 600, height: 800 }), placementMode: 'floor' as const };
@@ -43,6 +44,10 @@ const teraoka104 = { presetId: 'teraoka-web3800p-g3-customer104', revision: '0.1
 const panasonicLX = { presetId: 'panasonic-cslx903d2', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 799, depth: 385, height: 295 }), placementMode: 'wall' as const };
 const common = { fidelity: Object.freeze({ dimensions: 'manufacturer-listing-verified' }), coordinateSystem: Object.freeze({ anchor: 'support-plane-centered' }) };
 const VERIFIED_NATIVE_ASSETS: readonly VerifiedNativeAsset[] = Object.freeze([
+  // Digital scale with blank display, fixed minimum-height stance; no measurement/inspection claim.
+  Object.freeze({ ...common, ...digitalScale, lod: 'near' as const, byteLength: 64440, sha256: '7327b6714950bd1367b15df35515a2dd875ae757ec32f4a800c2344d7fc8e924' }),
+  Object.freeze({ ...common, ...digitalScale, lod: 'mid' as const, byteLength: 33668, sha256: 'fea505e6f2a2fa0448095306ef5cac596c2948bbda6f14bc2da59f403e9c91ba' }),
+  Object.freeze({ ...common, ...digitalScale, lod: 'far' as const, byteLength: 23544, sha256: '1560ca87c6c7fa6a5ac7787b24330637c6f3452ac1e1ce22fa7e0383c5f163d2' }),
   // Countertop water dispenser exterior only, water/utility operation and installation unverified.
   Object.freeze({ ...common, ...waterDispenser, lod: 'near' as const, byteLength: 103808, sha256: '9fd9e5c311f38768a970e5696de872cb1aa07c303d5b7a01de091b4e93863cea' }),
   Object.freeze({ ...common, ...waterDispenser, lod: 'mid' as const, byteLength: 61500, sha256: '2f946886d7f60c3710539524e4fe298a991b007a470df70cb350131200a364db' }),

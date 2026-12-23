@@ -132,10 +132,10 @@ export function buildA3DrawingPdfBuffer(
     pdf.line(line.x1Mm,line.y1Mm,line.x2Mm,line.y2Mm);
   }
   for(const r of vectorRects){
-    pdf.setFillColor(...r.fillRgb);
+    if(r.fillRgb)pdf.setFillColor(...r.fillRgb);
     pdf.setDrawColor(...r.strokeRgb);
     pdf.setLineWidth(r.strokeWidthMm);
-    pdf.rect(r.xMm,r.yMm,r.widthMm,r.heightMm,'FD');
+    pdf.rect(r.xMm,r.yMm,r.widthMm,r.heightMm,r.fillRgb?'FD':'S');
   }
   if(vectorLabels.some(l=>l.font==='draft-jp')&&!installDraftJp(pdf))throw new Error('日本語フォント埋込に失敗しました。通常PDFをご利用ください。');
   for(const label of vectorLabels){

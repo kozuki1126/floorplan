@@ -103,3 +103,10 @@ it('lists exact nominal countertop water dispenser without implying functional u
   expect(p.sourceNote).toContain('配管');
   expect(resolveAssetRenderProfile(p.id)).toEqual({shapeKey:'water-dispenser-counter',placementMode:'surface'});
 });
+
+it('lists Yamato scale at lowest nominal height with blank display and no measurement certification',()=>{
+  const p=FIXTURE_ASSET_PRESETS.find(p=>p.id==='yamato-uds211w10-min168')!;
+  expect([p.kind,p.widthMm,p.depthMm,p.heightMm]).toEqual(['custom',248,270,168]);
+  expect(p.sourceNote).toContain('168〜175mm');
+  expect(resolveAssetRenderProfile(p.id)).toEqual({shapeKey:'digital-scale-counter',placementMode:'surface'});
+});

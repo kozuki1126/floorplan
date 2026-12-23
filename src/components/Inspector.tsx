@@ -20,7 +20,7 @@ import type {
   ZoneKind,
 } from '../types';
 import { formatArea, zoneArea } from '../lib/geometry';
-import { FLOOR_WALL_GAPS_MM, CEILING_PANEL_PRESET_ID, ceilingPanelHostElevation, isCeilingPanelFixture, measureFloorFixturePair, canMeasureFloorFixtureWall, measureFloorFixtureWall, measureSurfaceFixtureSupport, measureSurfaceSiblingSpacing, SURFACE_ALIGN_GAPS_MM, type SurfaceAlignMode, type SurfaceDuplicateSide, isFloorFixtureAlignmentReference, type FloorFixtureReferenceDatum, canPreciselyNudgeFixture, fixturePlacementBaseElevation, fixturePlacementMode, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable } from '../lib/fixturePlacement';
+import { FLOOR_WALL_GAPS_MM, CEILING_PANEL_PRESET_ID, ceilingPanelHostElevation, isCeilingPanelFixture, measureFloorFixturePair, canMeasureFloorFixtureWall, measureFloorFixtureWall, measureSurfaceFixtureSupport, measureSurfaceSiblingSpacing, planSurfaceFixtureCenterTransfer, SURFACE_ALIGN_GAPS_MM, type SurfaceAlignMode, type SurfaceDuplicateSide, isFloorFixtureAlignmentReference, type FloorFixtureReferenceDatum, canPreciselyNudgeFixture, fixturePlacementBaseElevation, fixturePlacementMode, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable } from '../lib/fixturePlacement';
 import { createZoneShapePreset2D, type ZoneShapePreset2D } from '../lib/zoneShapePresets2D';
 import { LengthInput } from './LengthInput';
 import { formatLengthInput, type LengthInputUnit } from '../lib/units';
@@ -91,6 +91,7 @@ interface InspectorProps {
   selection: Selection;
   selectedCount?: number;
   onSelectSupportFixture?: (childId: string, supportId: string) => void;
+  onSurfaceFixtureCenterTransfer?: (childId:string,targetId:string)=>void;
   onSurfaceFixtureSideDuplicate?: (childId:string,side:SurfaceDuplicateSide,gapMm:number)=>void;
   onSurfaceFixtureEdgeAlign?: (childId:string,mode:SurfaceAlignMode,gapMm:number)=>void;
   onChangeFixtureSupport?: (childId: string, targetId: string | null) => void;
@@ -136,6 +137,7 @@ export function Inspector({
   onChangeFixtureSupport: commitChangeFixtureSupport,
   onSurfaceFixtureEdgeAlign: commitSurfaceFixtureEdgeAlign,
   onSurfaceFixtureSideDuplicate: commitSurfaceFixtureSideDuplicate,
+  onSurfaceFixtureCenterTransfer: commitSurfaceFixtureCenterTransfer,
   onChangeFixtureWallHost: commitChangeFixtureWallHost,
   onChangeWallMountElevation: commitChangeWallMountElevation,
   onPreciseFixtureNudge: commitPreciseFixtureNudge,
@@ -183,6 +185,7 @@ export function Inspector({
   const onAddCeiling = guardMutation(commitAddCeiling);
   const onDuplicate = guardMutation(commitDuplicate);
   const onRepeatFurniture = guardMutation(commitRepeatFurniture);
+  const onSurfaceFixtureCenterTransfer = guardMutation(commitSurfaceFixtureCenterTransfer);
   const onSurfaceFixtureSideDuplicate = guardMutation(commitSurfaceFixtureSideDuplicate);
   const onSurfaceFixtureEdgeAlign = guardMutation(commitSurfaceFixtureEdgeAlign);
   const onChangeFixtureSupport = guardMutation(commitChangeFixtureSupport);
@@ -198,6 +201,11 @@ export function Inspector({
     && isSupportFixture(candidate) && (fixturePlacementMode(candidate)==='floor' || hasGroundedGeometricSupport(candidate,fixtures))) : [];
   const selectedSupportFixture = resolveInspectorSupportFixture(fixture, fixtures);
   const supportMeasurement=fixture?measureSurfaceFixtureSupport(fixture,fixtures):null;
+  const [surfaceTransferTargetId,setSurfaceTransferTargetId]=useState('');
+  const surfaceTransferTargets=supportOptions.filter(item=>item.id!==fixture?.supportFixtureId);
+  const surfaceTransferTarget=surfaceTransferTargets.find(item=>item.id===surfaceTransferTargetId);
+  const surfaceTransferCandidate=fixture&&surfaceTransferTarget?planSurfaceFixtureCenterTransfer(fixture,surfaceTransferTarget,fixtures):null;
+  const surfaceTransferMeasurement=surfaceTransferCandidate?measureSurfaceFixtureSupport(surfaceTransferCandidate,fixtures.map(item=>item.id===surfaceTransferCandidate.id?surfaceTransferCandidate:item)):null;
   const siblingSpacing=fixture?measureSurfaceSiblingSpacing(fixture,fixtures):null;
   const [measureSiblingId,setMeasureSiblingId]=useState('');
   const chosenSibling=siblingSpacing?.siblings.find(item=>item.fixture.id===measureSiblingId);
@@ -754,6 +762,19 @@ export function Inspector({
               </label>
               <button type="button" className="secondary" onClick={()=>onSurfaceFixtureSideDuplicate(fixture.id,surfaceDuplicateSide,surfaceDuplicateGap)}>同じ天板へ1台複製</button>
               <small className="hint">指定方向だけに投影外形間隔を取り同じ型・3Dモデルを再利用。回転・寸法・支持・FLは保持。収まらない場合や他機器と重なる場合は追加しません。放熱・作業・施工条件は未確認です。</small>
+            </fieldset>
+          )}
+          {commitSurfaceFixtureCenterTransfer&&selectedSupportFixture&&supportMeasurement?.status==='grounded'&&surfaceTransferTargets.length>0&&(
+            <fieldset className="property-fields" disabled={readOnly||fixture.locked||selectedCount>1||fixtures.some(child=>child.supportFixtureId===fixture.id)}>
+              <label className="field"><span>別の支持面へ移動</span>
+                <select aria-label="中央移動先支持什器" value={surfaceTransferTarget?.id??''} onChange={event=>setSurfaceTransferTargetId(event.target.value)}>
+                  <option value="">移動先を選択</option>
+                  {surfaceTransferTargets.map(item=><option key={item.id} value={item.id}>{supportOptionLabel(item,surfaceTransferTargets)}</option>)}
+                </select>
+              </label>
+              {surfaceTransferTarget&&<small role="status" aria-label="中央移動先確認">{surfaceTransferCandidate&&surfaceTransferMeasurement?.bottomElevation!=null?`中央外形配置可能 / 移動後FL下端 ${formatLengthInput(surfaceTransferMeasurement.bottomElevation,'mm')} mm`:'指定した中央では配置不可'}</small>}
+              <button type="button" className="secondary" disabled={!surfaceTransferTarget} onClick={()=>surfaceTransferTarget&&onSurfaceFixtureCenterTransfer(fixture.id,surfaceTransferTarget.id)}>別支持面の中央へ移動</button>
+              <small className="hint">指定天板の中心だけを使い、他位置の探索や回転は行いません。寸法・型・3Dモデルは保持、FLは移動先の天板高さになります。天板外形、同面重なりのみ確認し、施工・荷重条件は未認証です。</small>
             </fieldset>
           )}
           {selectedCount===1&&measurementReferences.length>0&&(

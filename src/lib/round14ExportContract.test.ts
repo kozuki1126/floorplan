@@ -125,25 +125,40 @@ it('splits actual plan dimension strokes exactly once and emits native PDF paths
 
   const bar=split!.rasterRoot.children.find(n=>n.attributes['data-role']==='scale-bar')!;
   expect(bar.children.some(n=>n.attributes['data-role']==='scale-bar-title')).toBe(true);
-  expect(split!.vectorRects).toHaveLength(5);
+  expect(split!.vectorRects).toHaveLength(6);
+  const scaleRects=split!.vectorRects.filter(r=>r.fillRgb);
+  expect(scaleRects).toHaveLength(5);
+  const frame=split!.vectorRects.find(r=>!r.fillRgb)!;
+  expect(frame).toEqual({xMm:21,yMm:257.4,widthMm:378,heightMm:36.6,strokeWidthMm:.48,strokeRgb:[57,67,74]});
+  const titleFrame=root.children.find(n=>n.attributes['data-role']==='title-block')!;
+  expect(split!.rasterRoot.children.find(n=>n.attributes['data-role']==='title-block')?.attributes).toEqual({...titleFrame.attributes,stroke:'none'});
+  const firstTitle=root.children[root.children.indexOf(titleFrame)+1]!;
+  const unsafeTitle={...firstTitle,children:[{...firstTitle.children[0]!,text:'広'.repeat(200)}]};
+  const unsafeFrame=splitOverallDimensionsForPdf({...root,children:root.children.map(n=>n===firstTitle?unsafeTitle:n)})!;
+  expect(unsafeFrame.vectorRects).toHaveLength(5);
+  expect(unsafeFrame.rasterRoot.children.includes(titleFrame)).toBe(true);
+  const alteredFrame={...titleFrame,attributes:{...titleFrame.attributes,'stroke-width':'2'}};
+  const unsafeStroke=splitOverallDimensionsForPdf({...root,children:root.children.map(n=>n===titleFrame?alteredFrame:n)})!;
+  expect(unsafeStroke.vectorRects).toHaveLength(5);
+  expect(unsafeStroke.rasterRoot.children.includes(alteredFrame)).toBe(true);
   expect(bar.children.filter(n=>n.attributes['data-role']==='scale-bar-segment')).toHaveLength(0);
-  expect(split!.vectorRects.map(r=>r.widthMm)).toEqual([10,10,10,10,10]);
-  split!.vectorRects.forEach((r,i)=>{
+  expect(scaleRects.map(r=>r.widthMm)).toEqual([10,10,10,10,10]);
+  scaleRects.forEach((r,i)=>{
     expect(r.heightMm).toBeCloseTo(2.7,6);expect(r.strokeWidthMm).toBeCloseTo(.36,6);
     expect(r.fillRgb).toEqual(i%2===0?[38,52,47]:[255,255,255]);
     expect(r.strokeRgb).toEqual([38,52,47]);
-    if(i)expect(r.xMm).toBeCloseTo(split!.vectorRects[i-1]!.xMm+split!.vectorRects[i-1]!.widthMm,6);
+    if(i)expect(r.xMm).toBeCloseTo(scaleRects[i-1]!.xMm+scaleRects[i-1]!.widthMm,6);
   });
   expect(bar.children.some(n=>n.attributes['data-role']==='scale-bar-start-label'||n.attributes['data-role']==='scale-bar-end-label')).toBe(false);
   const originalBar=root.children.find(n=>n.attributes['data-role']==='scale-bar')!;
   const badBar={...originalBar,children:originalBar.children.map(n=>n.attributes['data-role']==='scale-bar-segment'&&n.attributes['data-segment-index']==='2'?{...n,attributes:{...n.attributes,fill:'#ff0000'}}:n)};
   const badSplit=splitOverallDimensionsForPdf({...root,children:root.children.map(n=>n===originalBar?badBar:n)})!;
-  expect(badSplit.vectorRects).toHaveLength(0);expect(badSplit.vectorLabels).toHaveLength(0);
+  expect(badSplit.vectorRects.filter(r=>r.fillRgb)).toHaveLength(0);expect(badSplit.vectorLabels).toHaveLength(0);
   expect(badSplit.rasterRoot.children.find(n=>n.attributes['data-role']==='scale-bar')?.children.filter(c=>c.attributes['data-role']==='scale-bar-segment')).toHaveLength(5);
   const damaged={...root,children:root.children.map(n=>n===originalBar?{...n,attributes:{...n.attributes,transform:'translate(1 0)'}}:n)};
   const guarded=splitOverallDimensionsForPdf(damaged)!;
   expect(guarded.vectorLabels).toHaveLength(0);
-  expect(guarded.vectorRects).toHaveLength(0);
+  expect(guarded.vectorRects.filter(r=>r.fillRgb)).toHaveLength(0);
   expect(guarded.rasterRoot.children.some(n=>n.attributes['data-role']==='scale-bar'&&n.children.some(c=>c.attributes['data-role']==='scale-bar-start-label'))).toBe(true);
   expect(JSON.stringify(root)).toBe(snapshot);
   expect(split!.rasterRoot.children.some(n=>n.attributes['data-role']==='overall-dimensions')).toBe(false);
@@ -184,9 +199,13 @@ it('splits actual plan dimension strokes exactly once and emits native PDF paths
   const rects=[...page.matchAll(/(-?[\d.]+) (-?[\d.]+) (-?[\d.]+) (-?[\d.]+) re\s+B\b/g)];
   expect(rects).toHaveLength(5);
   rects.forEach((m,i)=>{
-    const r=split!.vectorRects[i]!,k=72/25.4;
+    const r=scaleRects[i]!,k=72/25.4;
     [r.xMm*k,(297-r.yMm)*k,r.widthMm*k,-r.heightMm*k].forEach((v,j)=>expect(Number(m[j+1])).toBeCloseTo(v,2));
   });
+  const nativeFrame=[...page.matchAll(/(-?[\d.]+) (-?[\d.]+) (-?[\d.]+) (-?[\d.]+) re\s+S\b/g)];
+  expect(nativeFrame).toHaveLength(1);
+  const frameScale=72/25.4;
+  [frame.xMm*frameScale,(297-frame.yMm)*frameScale,frame.widthMm*frameScale,-frame.heightMm*frameScale].forEach((v,j)=>expect(Number(nativeFrame[0]![j+1])).toBeCloseTo(v,2));
   const textBlocks=[...page.matchAll(/\bBT\b[\s\S]*?\bET\b/g)];
   expect(textBlocks).toHaveLength(2);
   textBlocks.forEach((m,i)=>{

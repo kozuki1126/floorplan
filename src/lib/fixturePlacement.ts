@@ -428,6 +428,27 @@ export function planSurfaceFixtureSideDuplicate(source:Fixture,fixtures:Fixture[
   return clone;
 }
 
+/** Exact transfer to the explicitly chosen different support center. Unlike auto placement,
+ * this never searches another point, rotates the equipment, or changes identity/type. */
+export function planSurfaceFixtureCenterTransfer(source:Fixture,target:Fixture,fixtures:Fixture[]):Fixture|null {
+  if(source.locked||source.phase==='demolish'||source.id===target.id||source.supportFixtureId===target.id
+    ||source.levelId!==target.levelId||!fixtures.some(item=>item.id===target.id)||!isSupportFixture(target)
+    ||fixtures.some(item=>item.supportFixtureId===source.id)||measureSurfaceFixtureSupport(source,fixtures)?.status!=='grounded'
+    ||target.hostWallId||(fixturePlacementMode(target)==='floor'&&target.supportFixtureId)
+    ||![target.x,target.y,target.width,target.depth,target.rotation].every(Number.isFinite)||target.width<=0||target.depth<=0)return null;
+  const candidate={...source,supportFixtureId:target.id,x:target.x+(target.width-source.width)/2,y:target.y+(target.depth-source.depth)/2};
+  const next=fixtures.map(item=>item.id===source.id?candidate:item);
+  const measured=measureSurfaceFixtureSupport(candidate,next);
+  if(measured?.status!=='grounded'||!measured.margins||measured.margins.minimum< -1e-9||measured.bottomElevation===null)return null;
+  const polygon=fixturePolygon(candidate);
+  for(const sibling of fixtures){
+    if(sibling.id===source.id||sibling.supportFixtureId!==target.id||sibling.levelId!==target.levelId||sibling.phase==='demolish')continue;
+    if(![sibling.x,sibling.y,sibling.width,sibling.depth,sibling.rotation].every(Number.isFinite)||sibling.width<=0||sibling.depth<=0)return null;
+    if(convexPolygonsOverlap(polygon,fixturePolygon(sibling),1e-9))return null;
+  }
+  return candidate;
+}
+
 /** 保存・import境界で不正な支持参照を安全に解除する。座標は勝手に変更しない。 */
 export function normalizeFixtureSupportGraph(fixtures: Fixture[]): Fixture[] {
   let next = fixtures;

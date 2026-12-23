@@ -806,6 +806,9 @@ function fixtureSymbolSvg(fixture: Fixture, sx: (m: number) => number, sy: (m: n
   if (fixture.kind === 'sofa') {
     return [open, `<rect x="${x + inset}" y="${y + inset}" width="${Math.max(1, width - inset * 2)}" height="${Math.max(1, depth - inset * 2)}" rx="${Math.min(width, depth) * 0.14}"/>`, `<line x1="${cx}" y1="${y + inset}" x2="${cx}" y2="${y + depth - inset}"/>`, `<line x1="${x + inset}" y1="${y + depth * 0.3}" x2="${x + width - inset}" y2="${y + depth * 0.3}"/>`, close];
   }
+  if (symbol === 'digital-scale-counter') {
+    return [open, `<rect data-role="fixture-scale-tray" x="${cx-width*115/248}" y="${y+depth*30/270}" width="${width*230/248}" height="${depth*230/270}" rx="${radius*.3}"/>`,`<rect x="${cx-width*.24}" y="${y+depth*.025}" width="${width*.48}" height="${depth*.07}"/>`,close];
+  }
   if (symbol === 'water-dispenser-counter') {
     return [open, `<rect data-role="fixture-water-dispenser" x="${x+width*.06}" y="${y+depth*.06}" width="${width*.88}" height="${depth*.88}" rx="${radius*.3}"/>`,`<rect x="${x+width*.17}" y="${y+depth*.09}" width="${width*.66}" height="${depth*.20}"/>`,`<circle cx="${cx}" cy="${y+depth*.25}" r="${radius*.7}"/>`,close];
   }

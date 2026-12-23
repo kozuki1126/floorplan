@@ -1,3 +1,5 @@
+import digitalScaleNearUrl from '../assets/builtin/yamato-uds211w10-min168-v0.1.2-near.glb?inline';
+import digitalScaleFarUrl from '../assets/builtin/yamato-uds211w10-min168-v0.1.2-far.glb?inline';
 import waterDispenserNearUrl from '../assets/builtin/hoshizaki-diw30ap-v0.1.2-near.glb?inline';
 import waterDispenserFarUrl from '../assets/builtin/hoshizaki-diw30ap-v0.1.2-far.glb?inline';
 import riceCookerNearUrl from '../assets/builtin/tiger-jno-a361xs-v0.1.1-near.glb?inline';
@@ -72,6 +74,8 @@ function record(presetId:string,lod:VerifiedNativeAsset['lod'],name:string,url:s
   };
 }
 const records=Object.freeze([
+  record('yamato-uds211w10-min168','near','UDS-211W-10（組込・実寸上皿はかり・最低高）',digitalScaleNearUrl,'0.1.2'),
+  record('yamato-uds211w10-min168','far','UDS-211W-10（組込・軽量上皿はかり）',digitalScaleFarUrl,'0.1.2'),
   record('hoshizaki-diw30ap','near','DIW-30A-P（組込・実寸冷水ディスペンサー）',waterDispenserNearUrl,'0.1.2'),
   record('hoshizaki-diw30ap','far','DIW-30A-P（組込・軽量冷水ディスペンサー）',waterDispenserFarUrl,'0.1.2'),
   record('tiger-jno-a361xs','near','JNO-A361XS（組込・メーカー概寸・閉蓋）',riceCookerNearUrl,'0.1.1'),

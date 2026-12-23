@@ -33,6 +33,20 @@ export const ASSET_CATEGORY_ORDER: AssetCategory[] = ['pos', 'kitchen', 'refrige
 
 export const FIXTURE_ASSET_PRESETS: FixtureAssetPreset[] = [
   {
+    id: 'yamato-uds211w10-min168',
+    category: 'kitchen',
+    label: 'UDS-211W-10 上皿はかり（最低高固定・無表示）',
+    manufacturer: '大和製衡',
+    model: 'UDS-211W-10',
+    kind: 'custom',
+    widthMm: 248,
+    depthMm: 270,
+    heightMm: 168,
+    color: '#e2e3e0',
+    sourceUrl: 'https://www.yamato-scale.co.jp/products/50064/',
+    sourceNote: 'メーカー公称外寸248×270×168〜175mmの最低高168mm固定、載皿230×230mm。10kg型の外観独自モデル。計量機能・精度・検定・防水・設置条件は未認証。',
+  },
+  {
     id: 'hoshizaki-diw30ap',
     category: 'refrigeration',
     label: 'DIW-30A-P 冷水ディスペンサー（固定外観）',
@@ -938,6 +952,7 @@ export interface AssetRenderProfile {
 }
 
 const ASSET_RENDER_PROFILES: Record<string, AssetRenderProfile> = {
+  'yamato-uds211w10-min168': { shapeKey: 'digital-scale-counter', placementMode: 'surface' },
   'hoshizaki-diw30ap': { shapeKey: 'water-dispenser-counter', placementMode: 'surface' },
   'tiger-jno-a361xs': { shapeKey: 'rice-cooker-closed', placementMode: 'surface' },
   'hoshizaki-jwe400tuc': { shapeKey: 'dishwasher-undercounter', placementMode: 'floor' },

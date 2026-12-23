@@ -4053,6 +4053,12 @@ function FixturePlanSymbol({ fixture, scale }: { fixture: Fixture; scale: number
     </g>;
   }
 
+  if (symbol === 'digital-scale-counter') {
+    return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
+      <rect x={cx-width*115/248} y={y+depth*30/270} width={width*230/248} height={depth*230/270} rx={markerRadius*.3}/>
+      <rect x={cx-width*.24} y={y+depth*.025} width={width*.48} height={depth*.07}/>
+    </g>;
+  }
   if (symbol === 'water-dispenser-counter') {
     return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
       <rect x={x+width*.06} y={y+depth*.06} width={width*.88} height={depth*.88} rx={markerRadius*.3}/>

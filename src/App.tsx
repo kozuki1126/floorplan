@@ -36,7 +36,7 @@ import {
 import { validateAndStoreAssetFile } from './lib/assetValidation';
 import { builtinAssetForPreset, builtinManifestForPreset, isBuiltinAssetStorageKey } from './lib/builtinAssets';
 import { authenticateVerifiedNativeAsset, hasVerifiedNativeAssetByteLength, type VerifiedNativeAsset } from './lib/verifiedImportRegistry';
-import { fixtureHeight, fixturePlacementMode, applyFixturePatch, detachChildren, hasGroundedGeometricSupport, hasValidWallFixtureHost, isSupportFixture, isSurfacePlaceable, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureWallGap, planFloorFixtureReferenceAlignment, type FloorFixtureReferenceDatum, planSurfaceFixtureEdgeAlignment, type SurfaceAlignMode, planSurfaceFixtureSideDuplicate, type SurfaceDuplicateSide, placeFixtureOnSupport } from './lib/fixturePlacement';
+import { fixtureHeight, fixturePlacementMode, applyFixturePatch, detachChildren, hasGroundedGeometricSupport, hasValidWallFixtureHost, isSupportFixture, isSurfacePlaceable, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureWallGap, planFloorFixtureReferenceAlignment, type FloorFixtureReferenceDatum, planSurfaceFixtureEdgeAlignment, type SurfaceAlignMode, planSurfaceFixtureSideDuplicate, type SurfaceDuplicateSide, planSurfaceFixtureCenterTransfer, placeFixtureOnSupport } from './lib/fixturePlacement';
 import { findFreeFixturePlacement, type FixturePlacementContext, type FixturePlacementResult } from './lib/fixtureAutoPlacement';
 import { normalizeLevelPatch, selectionLevelId, type LevelEntityCollections } from './lib/levels';
 import {
@@ -2138,6 +2138,16 @@ export default function App() {
     const nextSelection:EntitySelection={type:'fixture',id:copy.id};setSelection(nextSelection);setSelections([nextSelection]);
   },[activeLevelIsLocked,selection,resolvedActiveLevelId,commit,showAlert]);
 
+  const handleSurfaceFixtureCenterTransfer = useCallback((id:string,targetId:string)=>{
+    if(activeLevelIsLocked()||selection?.type!=='fixture'||selection.id!==id)return;
+    const current=presentRef.current;
+    const fixture=current.fixtures.find(item=>item.id===id&&item.levelId===resolvedActiveLevelId);
+    const target=current.fixtures.find(item=>item.id===targetId&&item.levelId===resolvedActiveLevelId);
+    const candidate=fixture&&target&&planSurfaceFixtureCenterTransfer(fixture,target,current.fixtures);
+    if(!candidate){void showAlert({title:'指定支持面の中央へ移動できません',message:'現在と移動先の支持関係、天板外形、および指定中央の他機器との重なりを確認してください。',impact:'元の位置・寸法・回転・支持面は変更していません。',recovery:'別の支持面を選択するか、中央に必要な空きを確保してください。',tone:'warning'});return;}
+    void commit({fixtures:current.fixtures.map(item=>item.id===id?candidate:item)});
+  },[activeLevelIsLocked,selection,resolvedActiveLevelId,commit,showAlert]);
+
   const handleRepeatFurniture = useCallback((count: number) => {
     if (activeLevelIsLocked() || selection?.type !== 'fixture') return;
     const current = presentRef.current;
@@ -3015,6 +3025,7 @@ export default function App() {
                 onChangeFixtureSupport={handleChangeFixtureSupport}
                 onSurfaceFixtureEdgeAlign={handleSurfaceFixtureEdgeAlign}
                 onSurfaceFixtureSideDuplicate={handleSurfaceFixtureSideDuplicate}
+                onSurfaceFixtureCenterTransfer={handleSurfaceFixtureCenterTransfer}
                 onChangeFixtureWallHost={handleChangeFixtureWallHost}
                 onChangeWallMountElevation={handleChangeWallMountElevation}
                 onPreciseFixtureNudge={handlePreciseFixtureNudge}

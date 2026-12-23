@@ -6,7 +6,7 @@ export interface PdfDimensionLine {
   widthMm: number; rgb: [number, number, number];
 }
 export interface PdfScaleLabel { text:string; xMm:number; yMm:number; fontSizePt:number; rgb:[number,number,number]; font?:'draft-jp'; angle?:number; }
-export interface PdfScaleRect { xMm:number; yMm:number; widthMm:number; heightMm:number; strokeWidthMm:number; fillRgb:[number,number,number]; strokeRgb:[number,number,number]; }
+export interface PdfScaleRect { xMm:number; yMm:number; widthMm:number; heightMm:number; strokeWidthMm:number; fillRgb?:[number,number,number]; strokeRgb:[number,number,number]; }
 export interface PdfDimensionSplit { rasterRoot: SvgNode; vectorLines: PdfDimensionLine[]; vectorLabels: PdfScaleLabel[]; vectorRects: PdfScaleRect[]; }
 const expected: Record<string,number> = {
   'frontage-dimension-line':1, 'depth-dimension-line':1,
@@ -80,7 +80,48 @@ export function splitOverallDimensionsForPdf(root:SvgNode,enableJapaneseLabels=f
       }
     }
   }
+  const frame=splitTitleBlockFrame(result.rasterRoot);
+  if(frame){result.rasterRoot=frame.rasterRoot;result.vectorRects.push(frame.rect);}
   return {...result,vectorLines};
+}
+
+/** Move the title-block border only, leaving its opaque white fill and all text
+ * in the raster layer. Verify the complete following tail and conservative ink
+ * containment before moving the frame above it. Unknown styles stay raster. */
+function splitTitleBlockFrame(root:SvgNode):{rasterRoot:SvgNode;rect:PdfScaleRect}|null{
+  const frames=root.children.filter(n=>n.attributes['data-role']==='title-block');
+  const frame=frames[0];if(frames.length!==1||frame?.name!=='rect'||frame.children.length)return null;
+  const a=frame.attributes;
+  if(!allowed(a,['data-role','x','y','width','height','fill','stroke','stroke-width'])||a.x!=='70'||a.y!=='858'||a.width!=='1260'||a.height!=='122'||a.fill!=='#ffffff'||a.stroke!=='#39434a'||a['stroke-width']!=='1.6')return null;
+  const tail=root.children.slice(root.children.indexOf(frame)+1);
+  if(tail.length!==7)return null;
+  // 5u extra inner clearance beyond the 0.8u stroke half width.
+  const inside=(l:number,t:number,r:number,b:number)=>l>=75&&t>=863&&r<=1325&&b<=975;
+  const safeText=(node:SvgNode,inheritedSize?:number)=>{
+    const b=node.attributes;
+    if(node.name!=='text'||!allowed(b,['data-role','x','y','font-size','font-weight','fill','text-anchor'])||![b.x,b.y].every(finite)||!['start','end'].includes(b['text-anchor']??'start'))return false;
+    const size=b['font-size']===undefined?inheritedSize:Number(b['font-size']);
+    if(!size||!Number.isFinite(size)||size<14||size>24)return false;
+    const textParts:string[]=[];
+    for(const n of node.children){
+      if(n.name==='#text')textParts.push(n.text);
+      else if(n.name==='tspan'&&allowed(n.attributes,['data-role'])&&n.children.every(c=>c.name==='#text'))textParts.push(n.children.map(c=>c.text).join(''));
+      else return false;
+    }
+    // 1.2em per code point (including wide Japanese) plus side bearings.
+    const width=Array.from(textParts.join('')).length*size*1.2+size*.1;
+    const x=Number(b.x),y=Number(b.y),end=b['text-anchor']==='end';
+    return inside(end?x-width:x-2,y-size*1.1,end?x+2:x+width,y+size*.3);
+  };
+  if(!tail.slice(0,6).every(n=>safeText(n)))return null;
+  const legend=tail[6]!;
+  if(legend.name!=='g'||!allowed(legend.attributes,['font-size','fill'])||legend.attributes['font-size']!=='14'||legend.attributes.fill!=='#414c53')return null;
+  for(const n of legend.children){
+    if(n.name==='text'){if(!safeText(n,14))return null;continue;}
+    const b=n.attributes;
+    if(n.name!=='rect'||n.children.length||!allowed(b,['data-print-zone-kind','data-print-zone-swatch','x','y','width','height','fill','fill-opacity','stroke'])||b['data-print-zone-swatch']!=='footer'||b.width!=='18'||b.height!=='18'||b.fill===undefined||b['fill-opacity']!=='0.7'||b.stroke!=='#4c5a52'||![b.x,b.y].every(finite)||!inside(Number(b.x)-.5,Number(b.y)-.5,Number(b.x)+18.5,Number(b.y)+18.5))return null;
+  }
+  return {rasterRoot:{...root,children:root.children.map(n=>n===frame?{...n,attributes:{...a,stroke:'none'}}:n)},rect:{xMm:21,yMm:257.4,widthMm:378,heightMm:36.6,strokeWidthMm:.48,strokeRgb:[57,67,74]}};
 }
 
 /** The small ASCII scale-bar values can be represented exactly in native PDF text
