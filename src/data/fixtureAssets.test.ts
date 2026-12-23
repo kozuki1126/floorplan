@@ -96,3 +96,10 @@ it('labels Tiger listed approximate dimensions rather than an actual measured pr
   expect(p.sourceNote).toContain('概寸');
   expect(resolveAssetRenderProfile(p.id)).toEqual({shapeKey:'rice-cooker-closed',placementMode:'surface'});
 });
+
+it('lists exact nominal countertop water dispenser without implying functional utility connections',()=>{
+  const p=FIXTURE_ASSET_PRESETS.find(p=>p.id==='hoshizaki-diw30ap')!;
+  expect([p.kind,p.widthMm,p.depthMm,p.heightMm]).toEqual(['custom',260,500,660]);
+  expect(p.sourceNote).toContain('配管');
+  expect(resolveAssetRenderProfile(p.id)).toEqual({shapeKey:'water-dispenser-counter',placementMode:'surface'});
+});

@@ -20,7 +20,7 @@ import type {
   ZoneKind,
 } from '../types';
 import { formatArea, zoneArea } from '../lib/geometry';
-import { FLOOR_WALL_GAPS_MM, CEILING_PANEL_PRESET_ID, ceilingPanelHostElevation, isCeilingPanelFixture, measureFloorFixturePair, canMeasureFloorFixtureWall, measureFloorFixtureWall, measureSurfaceFixtureSupport, measureSurfaceSiblingSpacing, SURFACE_ALIGN_GAPS_MM, type SurfaceAlignMode, isFloorFixtureAlignmentReference, type FloorFixtureReferenceDatum, canPreciselyNudgeFixture, fixturePlacementBaseElevation, fixturePlacementMode, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable } from '../lib/fixturePlacement';
+import { FLOOR_WALL_GAPS_MM, CEILING_PANEL_PRESET_ID, ceilingPanelHostElevation, isCeilingPanelFixture, measureFloorFixturePair, canMeasureFloorFixtureWall, measureFloorFixtureWall, measureSurfaceFixtureSupport, measureSurfaceSiblingSpacing, SURFACE_ALIGN_GAPS_MM, type SurfaceAlignMode, type SurfaceDuplicateSide, isFloorFixtureAlignmentReference, type FloorFixtureReferenceDatum, canPreciselyNudgeFixture, fixturePlacementBaseElevation, fixturePlacementMode, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable } from '../lib/fixturePlacement';
 import { createZoneShapePreset2D, type ZoneShapePreset2D } from '../lib/zoneShapePresets2D';
 import { LengthInput } from './LengthInput';
 import { formatLengthInput, type LengthInputUnit } from '../lib/units';
@@ -91,6 +91,7 @@ interface InspectorProps {
   selection: Selection;
   selectedCount?: number;
   onSelectSupportFixture?: (childId: string, supportId: string) => void;
+  onSurfaceFixtureSideDuplicate?: (childId:string,side:SurfaceDuplicateSide,gapMm:number)=>void;
   onSurfaceFixtureEdgeAlign?: (childId:string,mode:SurfaceAlignMode,gapMm:number)=>void;
   onChangeFixtureSupport?: (childId: string, targetId: string | null) => void;
   onChangeFixtureWallHost?: (fixtureId: string, wallId: string | null) => void;
@@ -134,6 +135,7 @@ export function Inspector({
   onSelectSupportFixture,
   onChangeFixtureSupport: commitChangeFixtureSupport,
   onSurfaceFixtureEdgeAlign: commitSurfaceFixtureEdgeAlign,
+  onSurfaceFixtureSideDuplicate: commitSurfaceFixtureSideDuplicate,
   onChangeFixtureWallHost: commitChangeFixtureWallHost,
   onChangeWallMountElevation: commitChangeWallMountElevation,
   onPreciseFixtureNudge: commitPreciseFixtureNudge,
@@ -181,6 +183,7 @@ export function Inspector({
   const onAddCeiling = guardMutation(commitAddCeiling);
   const onDuplicate = guardMutation(commitDuplicate);
   const onRepeatFurniture = guardMutation(commitRepeatFurniture);
+  const onSurfaceFixtureSideDuplicate = guardMutation(commitSurfaceFixtureSideDuplicate);
   const onSurfaceFixtureEdgeAlign = guardMutation(commitSurfaceFixtureEdgeAlign);
   const onChangeFixtureSupport = guardMutation(commitChangeFixtureSupport);
   const onChangeFixtureWallHost = guardMutation(commitChangeFixtureWallHost);
@@ -199,6 +202,8 @@ export function Inspector({
   const [measureSiblingId,setMeasureSiblingId]=useState('');
   const chosenSibling=siblingSpacing?.siblings.find(item=>item.fixture.id===measureSiblingId);
   const measuredSibling=chosenSibling??siblingSpacing?.siblings[0];
+  const [surfaceDuplicateSide,setSurfaceDuplicateSide]=useState<SurfaceDuplicateSide>('right');
+  const [surfaceDuplicateGap,setSurfaceDuplicateGap]=useState(50);
   const [surfaceAlignMode,setSurfaceAlignMode]=useState<SurfaceAlignMode>('center');
   const [surfaceAlignGap,setSurfaceAlignGap]=useState(10);
   const obstacle = selection?.type === 'obstacle' ? obstacles.find((o) => o.id === selection.id) : undefined;
@@ -733,6 +738,22 @@ export function Inspector({
               </label>
               <button type="button" className="secondary" onClick={()=>onSurfaceFixtureEdgeAlign(fixture.id,surfaceAlignMode,surfaceAlignGap)}>支持面上で整列</button>
               <small className="hint">同じ天板の回転基準で移動し、機器回転・寸法・FL・支持関係を保持。端整列は他軸不変。外形はみ出し・同じ天板上の重なりは拒否します。荷重・放熱・施工条件は未確認です。</small>
+            </fieldset>
+          )}
+          {commitSurfaceFixtureSideDuplicate&&selectedSupportFixture&&supportMeasurement?.status==='grounded'&&(
+            <fieldset className="property-fields" disabled={readOnly||fixture.locked||selectedCount>1||fixtures.some(child=>child.supportFixtureId===fixture.id)}>
+              <label className="field"><span>同じ天板へ複製する方向</span>
+                <select aria-label="同面複製方向" value={surfaceDuplicateSide} onChange={event=>setSurfaceDuplicateSide(event.target.value as SurfaceDuplicateSide)}>
+                  <option value="right">右</option><option value="left">左</option><option value="front">前</option><option value="back">後</option>
+                </select>
+              </label>
+              <label className="field"><span>支持面軸の間隔</span>
+                <select aria-label="同面複製間隔" value={surfaceDuplicateGap} onChange={event=>setSurfaceDuplicateGap(Number(event.target.value))}>
+                  {SURFACE_ALIGN_GAPS_MM.map(gap=><option key={gap} value={gap}>{gap} mm</option>)}
+                </select>
+              </label>
+              <button type="button" className="secondary" onClick={()=>onSurfaceFixtureSideDuplicate(fixture.id,surfaceDuplicateSide,surfaceDuplicateGap)}>同じ天板へ1台複製</button>
+              <small className="hint">指定方向だけに投影外形間隔を取り同じ型・3Dモデルを再利用。回転・寸法・支持・FLは保持。収まらない場合や他機器と重なる場合は追加しません。放熱・作業・施工条件は未確認です。</small>
             </fieldset>
           )}
           {selectedCount===1&&measurementReferences.length>0&&(

@@ -390,7 +390,8 @@ export type FixtureShapeKey =
   | 'ice-maker-undercounter'
   | 'microwave-counter'
   | 'dishwasher-undercounter'
-  | 'rice-cooker-closed';
+  | 'rice-cooker-closed'
+  | 'water-dispenser-counter';
 
 export type FixturePlacementMode = 'floor' | 'surface' | 'ceiling' | 'wall';
 

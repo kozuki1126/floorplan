@@ -108,6 +108,7 @@ import {
   fastBuiltinPreviewEmissive,
   fixtureUsesDistributedContactShadows,
   fitCameraForBounds,
+  fixtureFrontFocusDirection,
   hasRetainableStoreModel,
   hasRenderableModelContent,
   hideVisualizationStagingForArtifact,
@@ -2311,6 +2312,25 @@ describe('ThreePreview production LOD', () => {
     const batch=createFastFixtureBatch([support,rice],project),mesh=batch.getObjectByName('Fixture_FastBatch_Bodies_rice-cooker-closed') as THREE.InstancedMesh;
     expect(mesh.count).toBe(1);expect(mesh.geometry.boundingBox!.min.toArray()).toEqual([-.5,-.5,-.5]);expect(mesh.geometry.boundingBox!.max.toArray()).toEqual([.5,.5,.5]);
     const matrix=new THREE.Matrix4();mesh.getMatrixAt(0,matrix);expect(new THREE.Vector3().setFromMatrixPosition(matrix).y).toBeCloseTo(.85+.383/2);
+    expect(setProceduralFixtureProxyVisibility(batch,rice.id,false)).toBe(true);mesh.getMatrixAt(0,matrix);expect(matrix.determinant()).toBe(0);
+    expect(setProceduralFixtureProxyVisibility(batch,rice.id,true)).toBe(true);
+    const unsupported=createFastFixtureBatch([{...rice,supportFixtureId:undefined}],project);
+    expect(unsupported.getObjectByName(mesh.name)).toBeUndefined();disposeTree(batch);disposeTree(unsupported);
+  });
+
+  it('keeps the measured water dispenser supported, bounded and unscaled',()=>{
+    const project=createDefaultProject('restaurant');
+    const support={...createFixture('counter',1,1,'active'),id:'water-support',x:1,y:1,width:1.5,depth:1,height:.85,placementMode:'floor' as const};
+    const rice={...createFixture('custom',1.2,1.2,'active'),id:'water',x:1.2,y:1.2,width:.26,depth:.5,height:.66,placementMode:'surface' as const,supportFixtureId:support.id,assetPresetId:'hoshizaki-diw30ap',shapeKey:'water-dispenser-counter' as const};
+    const near=builtinAssetForPreset('hoshizaki-diw30ap')!;
+    const type:FixtureTypeDefinition={id:'water-type',name:'DIW-30AP',assetModelId:near.id,width:.26,depth:.5,height:.66,frontClearance:0,sideClearance:0,utilities:[]};
+    const linked={...rice,fixtureTypeId:type.id};
+    expect(fastBuiltinFixtureImportRequests([support,linked],[type],[near],'active')).toHaveLength(1);
+    expect(fastBuiltinFixtureImportRequests([{...linked,supportFixtureId:undefined}],[type],[near],'active')).toEqual([]);
+    expect(fastBuiltinFixtureImportRequests([support,{...linked,height:.68}],[type],[near],'active')).toEqual([]);
+    const batch=createFastFixtureBatch([support,rice],project),mesh=batch.getObjectByName('Fixture_FastBatch_Bodies_water-dispenser-counter') as THREE.InstancedMesh;
+    expect(mesh.count).toBe(1);expect(mesh.geometry.boundingBox!.min.toArray()).toEqual([-.5,-.5,-.5]);expect(mesh.geometry.boundingBox!.max.toArray()).toEqual([.5,.5,.5]);
+    const matrix=new THREE.Matrix4();mesh.getMatrixAt(0,matrix);expect(new THREE.Vector3().setFromMatrixPosition(matrix).y).toBeCloseTo(.85+.66/2);
     expect(setProceduralFixtureProxyVisibility(batch,rice.id,false)).toBe(true);mesh.getMatrixAt(0,matrix);expect(matrix.determinant()).toBe(0);
     expect(setProceduralFixtureProxyVisibility(batch,rice.id,true)).toBe(true);
     const unsupported=createFastFixtureBatch([{...rice,supportFixtureId:undefined}],project);
@@ -7518,6 +7538,8 @@ describe('published native-scale original model assets', () => {
     ['', 'hoshizaki-jwe400tuc-v0.1.2-near.glb', 'hoshizaki-jwe400tuc', .6, .6, .8, 'floor'],
     ['', 'tiger-jno-a361xs-v0.1.1-far.glb', 'tiger-jno-a361xs', .36, .426, .383, 'surface'],
     ['', 'tiger-jno-a361xs-v0.1.1-near.glb', 'tiger-jno-a361xs', .36, .426, .383, 'surface'],
+    ['', 'hoshizaki-diw30ap-v0.1.2-far.glb', 'hoshizaki-diw30ap', .26, .5, .66, 'surface'],
+    ['', 'hoshizaki-diw30ap-v0.1.2-near.glb', 'hoshizaki-diw30ap', .26, .5, .66, 'surface'],
   ] as const)('authenticates archived %s / %s and retains native scale', async (archive, member, presetId, width, depth, height, placementMode) => {
     const explicitRevision=/-v(\d+\.\d+\.\d+)-(?:near|far)\.glb$/.exec(member)?.[1];
     const buffer = archive ? await originalGlb(archive, member) : await (await getBuiltinAssetBlob(builtinAssetForPreset(presetId,member.endsWith('-near.glb')?'near':'far',explicitRevision)!.storageKey))!.arrayBuffer();
@@ -7571,7 +7593,7 @@ describe('published native-scale original model assets', () => {
         expect((base.material as THREE.MeshLambertMaterial).emissive.getHex()).toBe(0);
         expect(base.geometry.getAttribute('color')).toBe(before.get(base)!.geometry.getAttribute('color'));
       }
-      expect(imported.userData.fastBuiltinDraws).toBe(presetId==='hoshizaki-hr75bt3'&&manifest?.lod==='far'?4:({ 'hoshizaki-hr75bt3':25, 'maruzen-m822e':15, 'tanico-tre-pr-150':2, 'tanico-tre-wt180nb':2, 'hoshizaki-ssb48dt':26, 'maruzen-bsm1-126rn':3, 'ikea-sandsberg-09420394-black':3, 'ikea-sandsberg-chair-80605430-black':3, 'teraoka-web3800p-g3-customer104':4, 'hoshizaki-rts120std':6, 'okamura-63y6am-za75':1, 'tanico-tic-a2cpi':4, 'ikea-norden-70422394-white-one-leaf':2, 'storeexpress-61-809-53-2-white':3, 'toto-ls705-nw1':1, 'lixil-ybc-s40s-dv-s826-bw1':3, 'ikea-stig-10498419-black-63':2, 'hoshizaki-im25m2':2, 'hoshizaki-hmn18d':4, 'hoshizaki-jwe400tuc':4, 'tiger-jno-a361xs':3 })[presetId]);
+      expect(imported.userData.fastBuiltinDraws).toBe(presetId==='hoshizaki-hr75bt3'&&manifest?.lod==='far'?4:({ 'hoshizaki-hr75bt3':25, 'maruzen-m822e':15, 'tanico-tre-pr-150':2, 'tanico-tre-wt180nb':2, 'hoshizaki-ssb48dt':26, 'maruzen-bsm1-126rn':3, 'ikea-sandsberg-09420394-black':3, 'ikea-sandsberg-chair-80605430-black':3, 'teraoka-web3800p-g3-customer104':4, 'hoshizaki-rts120std':6, 'okamura-63y6am-za75':1, 'tanico-tic-a2cpi':4, 'ikea-norden-70422394-white-one-leaf':2, 'storeexpress-61-809-53-2-white':3, 'toto-ls705-nw1':1, 'lixil-ybc-s40s-dv-s826-bw1':3, 'ikea-stig-10498419-black-63':2, 'hoshizaki-im25m2':2, 'hoshizaki-hmn18d':4, 'hoshizaki-jwe400tuc':4, 'tiger-jno-a361xs':3, 'hoshizaki-diw30ap':4 })[presetId]);
       expect(imported.userData.fastBuiltinTransparentMeshes).toBe(presetId==='hoshizaki-ssb48dt'||presetId==='hoshizaki-rts120std'?2:0);
       expect(imported.userData.fastBuiltinRenderTriangles).toBe(presetId==='hoshizaki-ssb48dt'?272:presetId==='hoshizaki-rts120std'?308:imported.userData.importedAssetRenderedTriangleCount);
       expect(imported.userData.fastBuiltinBytes).toBe(buffer.byteLength);
@@ -7660,4 +7682,18 @@ it('rebuilds the fast oak albedo mip chain without changing canonical level zero
   expect(a.generateMipmaps).toBe(false);expect(a.minFilter).toBe(THREE.LinearMipmapLinearFilter);
   expect(a.image.data![0]).toBe(39);expect(a.image.data![4]).toBe(81);
   a.dispose();b.dispose();original.dispose();
+});
+
+it('fits the authored fixture front for four rotations without clipping measured corners',()=>{
+ const project=createDefaultProject('retail');
+ const bounds=new THREE.Box3(new THREE.Vector3(-.5,.75,-.3),new THREE.Vector3(.5,1.35,.3));
+ for(const [r,x,z] of [[0,0,-1],[90,1,0],[180,0,1],[270,-1,0]]){
+  const direction=fixtureFrontFocusDirection(r);
+  expect(direction.x).toBeCloseTo(x,2);expect(direction.z).toBeCloseTo(z,2);expect(direction.y).toBeGreaterThan(0);
+  for(const camera of [new THREE.PerspectiveCamera(42,1.5,.001,520),new THREE.OrthographicCamera(-1.5,1.5,1,-1,.001,520)]){
+   const fit=fitCameraForBounds(camera,project,'front',bounds,1.5,direction);
+   expect(camera.position.clone().sub(fit.target).normalize().dot(direction)).toBeCloseTo(1,6);
+   expect(inspectCameraBoundsFraming(camera,bounds).safeContainsBounds).toBe(true);
+  }
+ }
 });

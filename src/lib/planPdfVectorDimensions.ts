@@ -65,6 +65,20 @@ export function splitOverallDimensionsForPdf(root:SvgNode,enableJapaneseLabels=f
       result.rasterRoot={...result.rasterRoot,children:result.rasterRoot.children.filter(n=>!nodes.includes(n))};
       defs.forEach((d,i)=>result.vectorLabels.push({text:nodes[i]!.children[0]!.text,xMm:d.x*sx,yMm:d.y*sy,fontSizePt:16*sx*72/25.4,rgb:[58,68,74],font:'draft-jp',angle:d.angle}));
     }
+    // The fixed roadside orientation label has its own exterior annotation lane.
+    // Require its exact text/style and recorded physical offset; keep any custom
+    // or potentially overlapping annotation raster rather than duplicating it.
+    const streetNodes=root.children.filter(n=>n.attributes['data-role']==='street-label');
+    const street=streetNodes[0];
+    if(streetNodes.length===1&&street?.name==='text'&&street.children.length===1&&street.children[0]!.name==='#text'&&street.children[0]!.text==='▼ 道路・入口側'){
+      const a=street.attributes, x=Number(a.x), y=Number(a.y), offset=Number(a['data-annotation-outward-offset-px']);
+      const keys=['data-role','data-annotation-rail','data-annotation-outward-offset-px','x','y','text-anchor','font-size','fill'];
+      if(allowed(a,keys)&&a['data-annotation-rail']==='bottom-exterior'&&a['text-anchor']==='middle'&&a['font-size']==='14'&&a.fill==='#66747a'&&[a.x,a.y,a['data-annotation-outward-offset-px']].every(finite)
+        &&offset>=61&&Math.abs(x-defs[0]!.x)<1e-6&&Math.abs(y-get(depth,'y2')-offset)<=.00501&&x-60>=0&&x+60<=PLAN_SVG_SIZE.width&&y>=14&&y+7<=PLAN_SVG_SIZE.height){
+        result.rasterRoot={...result.rasterRoot,children:result.rasterRoot.children.filter(n=>n!==street)};
+        result.vectorLabels.push({text:street.children[0]!.text,xMm:x*sx,yMm:y*sy,fontSizePt:14*sx*72/25.4,rgb:[102,116,122],font:'draft-jp',angle:0});
+      }
+    }
   }
   return {...result,vectorLines};
 }

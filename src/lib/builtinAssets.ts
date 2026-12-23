@@ -1,3 +1,5 @@
+import waterDispenserNearUrl from '../assets/builtin/hoshizaki-diw30ap-v0.1.2-near.glb?inline';
+import waterDispenserFarUrl from '../assets/builtin/hoshizaki-diw30ap-v0.1.2-far.glb?inline';
 import riceCookerNearUrl from '../assets/builtin/tiger-jno-a361xs-v0.1.1-near.glb?inline';
 import riceCookerFarUrl from '../assets/builtin/tiger-jno-a361xs-v0.1.1-far.glb?inline';
 import dishwasherNearUrl from '../assets/builtin/hoshizaki-jwe400tuc-v0.1.2-near.glb?inline';
@@ -70,6 +72,8 @@ function record(presetId:string,lod:VerifiedNativeAsset['lod'],name:string,url:s
   };
 }
 const records=Object.freeze([
+  record('hoshizaki-diw30ap','near','DIW-30A-P（組込・実寸冷水ディスペンサー）',waterDispenserNearUrl,'0.1.2'),
+  record('hoshizaki-diw30ap','far','DIW-30A-P（組込・軽量冷水ディスペンサー）',waterDispenserFarUrl,'0.1.2'),
   record('tiger-jno-a361xs','near','JNO-A361XS（組込・メーカー概寸・閉蓋）',riceCookerNearUrl,'0.1.1'),
   record('tiger-jno-a361xs','far','JNO-A361XS（組込・軽量・閉蓋）',riceCookerFarUrl,'0.1.1'),
   record('hoshizaki-jwe400tuc','near','JWE-400TUC（組込・実寸食器洗浄機・閉扉）',dishwasherNearUrl,'0.1.2'),

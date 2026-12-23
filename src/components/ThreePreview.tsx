@@ -2753,6 +2753,7 @@ const FAST_BUILTIN_PREVIEW_SPECS = Object.freeze([
   { presetId: 'hoshizaki-hmn18d', lod: 'far' as const, revision: '0.1.2', triangles: 348, draws: 4 },
   { presetId: 'hoshizaki-jwe400tuc', lod: 'far' as const, revision: '0.1.2', triangles: 332, draws: 4 },
   { presetId: 'tiger-jno-a361xs', lod: 'far' as const, revision: '0.1.1', triangles: 488, draws: 3 },
+  { presetId: 'hoshizaki-diw30ap', lod: 'far' as const, revision: '0.1.2', triangles: 492, draws: 4 },
 ]);
 
 /** Only a canonical linked bundled asset can request an optional fast preview; document metadata
@@ -2778,11 +2779,12 @@ export function planFastBuiltinFixtureImports(fixtures: Fixture[], fixtureTypes:
     const requests=candidates.flatMap(request=>{
       const {asset:selected,fixture}=request;
       const link=links.find(({asset:linked})=>!!selected&&selected.id===linked.id&&selected.storageKey===linked.storageKey&&selected.byteLength===linked.byteLength&&selected.mimeType===linked.mimeType);
-      if(!link||((pairedPos||presetId==='tanico-tic-a2cpi'||presetId==='toto-ls705-nw1'||presetId==='hoshizaki-hmn18d'||presetId==='tiger-jno-a361xs')&&(fixturePlacementMode(fixture)!=='surface'||!hasGroundedGeometricSupport(fixture,fixtures))))return [];
+      if(!link||((pairedPos||presetId==='tanico-tic-a2cpi'||presetId==='toto-ls705-nw1'||presetId==='hoshizaki-hmn18d'||presetId==='tiger-jno-a361xs'||presetId==='hoshizaki-diw30ap')&&(fixturePlacementMode(fixture)!=='surface'||!hasGroundedGeometricSupport(fixture,fixtures))))return [];
       if(presetId==='panasonic-cslx903d2'&&(!wallContext||!wallContext.levels.some(level=>level.id===fixture.levelId)||!hasValidWallFixtureHost(fixture,wallContext.walls,levelHeight(wallContext.levels,fixture.levelId,wallContext.defaultStoreyHeight),wallContext.ceilings,wallContext.openings??[])))return [];
       if(presetId==='hoshizaki-im25m2'&&!isKnownMeasuredIceMakerProxy(fixture))return [];
       if(presetId==='hoshizaki-jwe400tuc'&&!isKnownMeasuredDishwasherProxy(fixture))return [];
       if(presetId==='tiger-jno-a361xs'&&knownMeasuredSanitaryProxy(fixture,fixtures)!=='rice-cooker-closed')return [];
+      if(presetId==='hoshizaki-diw30ap'&&knownMeasuredSanitaryProxy(fixture,fixtures)!=='water-dispenser-counter')return [];
       if(presetId==='mitsubishi-pl-zrp80ea-plp-p160ewf-panel'&&(!wallContext||!wallContext.levels.some(level=>level.id===fixture.levelId)||!hasValidCeilingPanelHost(fixture,levelHeight(wallContext.levels,fixture.levelId,wallContext.defaultStoreyHeight),wallContext.ceilings)))return [];
       const allowed=pairedPos?options.filter(option=>option.spec.revision===link.revision):options;
       return allowed.length?[{request,options:allowed,cheap:[...allowed].sort((a,b)=>a.spec.triangles-b.spec.triangles||a.spec.draws-b.spec.draws||a.asset.byteLength-b.asset.byteLength)}]:[];
@@ -5570,19 +5572,19 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
   useEffect(()=>{
     const canvas=rendererRef.current?.domElement;
     if(canvas&&canvas.dataset.selectionFitFixtureId&&canvas.dataset.selectionFitFixtureId!==focusableFixture?.id){
-      delete canvas.dataset.selectionFitFixtureId;delete canvas.dataset.selectionFitContainsBounds;
+      delete canvas.dataset.selectionFitFixtureId;delete canvas.dataset.selectionFitContainsBounds;delete canvas.dataset.selectionFitDirection;
     }
   },[focusableFixture?.id]);
-  const focusSelectedFixture=()=>{
+  const focusSelectedFixture=(front=false)=>{
     const camera=cameraRef.current,controls=controlsRef.current;
     if(!camera||!controls||!focusableFixture)return;
     const bounds=measuredFixtureFocusBounds(focusableFixture,project,levels,fixtures,ceilings);
     if(!bounds)return;
-    const fit=fitCameraForBounds(camera,activeProject,cameraPreset,bounds);
+    const fit=fitCameraForBounds(camera,activeProject,front?'front':cameraPreset,bounds,undefined,front?fixtureFrontFocusDirection(focusableFixture.rotation):undefined);
     controls.target.copy(fit.target);controls.maxDistance=fit.maxDistance;controls.update();
     cameraUserAdjustedRef.current=true;
     const canvas=rendererRef.current?.domElement;
-    if(canvas){canvas.dataset.selectionFitFixtureId=focusableFixture.id;canvas.dataset.selectionFitContainsBounds=String(inspectCameraBoundsFraming(camera,bounds).safeContainsBounds);}
+    if(canvas){canvas.dataset.selectionFitFixtureId=focusableFixture.id;canvas.dataset.selectionFitDirection=front?'authored-front':'global-preset';canvas.dataset.selectionFitContainsBounds=String(inspectCameraBoundsFraming(camera,bounds).safeContainsBounds);}
     recordLiveCameraFraming(camera,collectRenderableBounds(modelRootRef.current,activeProject),'selected-fixture-fit',true);
     if(canvas)publishLiveCameraFraming(canvas,camera);
     invalidateRef.current();
@@ -6000,7 +6002,8 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
         <button className={cameraPreset === 'top' ? 'icon-tool active' : 'icon-tool'} type="button" aria-label="上面表示" aria-pressed={cameraPreset === 'top'} title="上面" onClick={() => setPreset('top')}><Scan size={15} /></button>
         <button className={cameraPreset === 'front' ? 'icon-tool active' : 'icon-tool'} type="button" aria-label="正面表示" aria-pressed={cameraPreset === 'front'} title="正面（自動カットアウェイ）" onClick={() => setPreset('front')}><View size={15} /></button>
         {interactionMode==='viewing'&&cameraPreset!=='walk'&&<>{(['front','right','left','front-right'] as const).map(side=>{const label=side==='front'?'正面':side==='right'?'右側':side==='left'?'左側':'正面・右側';const active=frontWallCutaway===side;return <button key={side} type="button" className={active?'icon-tool active':'icon-tool'} aria-label={`${label}壁のみ一時非表示`} aria-pressed={active} title={`${label}外壁のみ一時非表示（閲覧専用・図面やGLBは変更しません）`} data-front-wall-cutaway={side==='front'?(active?'active':'inactive'):undefined} data-side-wall-cutaway={side!=='front'?`${side}:${active?'active':'inactive'}`:undefined} onClick={()=>setFrontWallCutaway(value=>value===side?null:side)}><EyeOff size={15}/>{side!=='front'&&<span aria-hidden="true">{side==='right'?'右':side==='left'?'左':'角'}</span>}</button>;})}</>}
-        {interactionMode==='viewing'&&cameraPreset!=='walk'&&<button type="button" className="icon-tool" aria-label="選択什器にフォーカス" title="選択した什器の実寸範囲にカメラを合わせる（全景保持を解除して使用）" disabled={!focusableFixture} onClick={focusSelectedFixture}><View size={15}/><span aria-hidden="true">選</span></button>}
+        {interactionMode==='viewing'&&cameraPreset!=='walk'&&<button type="button" className="icon-tool" aria-label="選択什器にフォーカス" title="選択した什器の実寸範囲にカメラを合わせる（全景保持を解除して使用）" disabled={!focusableFixture} onClick={()=>focusSelectedFixture()}><View size={15}/><span aria-hidden="true">選</span></button>}
+        {interactionMode==='viewing'&&cameraPreset!=='walk'&&<button type="button" className="icon-tool" aria-label="選択什器の正面にフォーカス" title="選択什器の配置向きの正面を拡大（閲覧専用。遮蔽物は非表示にしません）" disabled={!focusableFixture} onClick={()=>focusSelectedFixture(true)}><View size={15}/><span aria-hidden="true">前</span></button>}
         {interactionMode==='viewing'&&cameraPreset!=='walk'&&<button type="button" className={overviewLock?'icon-tool active':'icon-tool'} aria-label="全景保持" title="全景を画面内に保持（解除すると部分拡大できます）" aria-pressed={overviewLock} onClick={()=>setOverviewLock(v=>!v)}><Scan size={15}/><span aria-hidden="true">全</span></button>}
         <button className={cameraPreset === 'walk' ? 'icon-tool active' : 'icon-tool'} type="button" aria-label="ウォークスルー表示" aria-pressed={cameraPreset === 'walk'} title="ウォークスルー（WASD/矢印、Shiftで速歩）" onClick={() => setPreset('walk')}><Footprints size={15} /></button>
         {levels.length > 1 && (
@@ -11337,7 +11340,7 @@ const FAST_DINING_TABLE_LIMIT_PER_LEVEL = 24;
 /** One unit tabletop preserves the fixture's W/D/H exactly. Tucked chairs are visual context,
  * not additional authored fixtures, clearances or seat records. A single colored static mesh
  * per table kind gives independent readable components without a draw per chair or leg. */
-export function createFastDiningTableGeometry(kind: 'table2' | 'table4' | 'counter' | 'chair' | 'chair-counter-high' | 'ice-maker-undercounter' | 'dishwasher-undercounter'): THREE.BufferGeometry {
+export function createFastDiningTableGeometry(kind: 'table2' | 'table4' | 'counter' | 'chair' | 'chair-counter-high' | 'ice-maker-undercounter' | 'dishwasher-undercounter' | 'water-dispenser-counter'): THREE.BufferGeometry {
   const parts: THREE.BufferGeometry[] = [];
   const box = (width: number, height: number, depth: number, x: number, y: number, z: number, shade: number, yaw = 0, offsetX = 0, offsetZ = 0) => {
     const part = new THREE.BoxGeometry(width,height,depth);
@@ -11368,6 +11371,14 @@ export function createFastDiningTableGeometry(kind: 'table2' | 'table4' | 'count
     box(.88,.10,.021,0,.385,-.482,.38);
     box(.72,.032,.008,0,.27,-.496,.30);
     box(.88,.10,.023,0,-.405,-.4815,.35);
+  } else if(kind==='water-dispenser-counter'){
+    // Slim measured dispenser envelope: dark shallow alcove and a drip tray, no water,
+    // displayed cup volume or supply fittings. All proxy details face local -Z.
+    box(1,1,.83,0,0,.085,.72);
+    box(.95,.22,.03,0,.36,-.345,.46);
+    box(.90,.52,.04,0,-.015,-.35,.22);
+    box(.96,.075,.30,0,-.4625,-.35,.43);
+    box(.17,.06,.08,0,.22,-.39,.36);
   } else if(kind==='counter'){
     box(1,.09,1,0,.455,0,1);
     box(.90,.72,.72,0,.05,0,.60);
@@ -11443,10 +11454,11 @@ export function isKnownMeasuredDishwasherProxy(fixture:Fixture):boolean{
   const {width,depth,height}=manifest.dimensionsMm;
   return [[fixture.width,width],[fixture.depth,depth],[fixture.height??FIXTURE_KINDS.custom.height,height]].every(([v,mm])=>Number.isFinite(v)&&Math.abs(v*1000-mm)<=1+1e-9);
 }
-type SanitaryEnvelopeShape='washbasin-vessel'|'toilet-tankless-closed'|'rice-cooker-closed';
+type SanitaryEnvelopeShape='washbasin-vessel'|'toilet-tankless-closed'|'rice-cooker-closed'|'water-dispenser-counter';
 /** Unit envelope proxy, not manufacturer appearance or plumbing. Closed toilet has no
  * separate cistern or open bowl; basin has a simple open well and no fittings. */
 export function createSanitaryEnvelopeGeometry(shape:SanitaryEnvelopeShape,centered=false,segments=32):THREE.BufferGeometry{
+  if(shape==='water-dispenser-counter'){const geometry=createFastDiningTableGeometry(shape);if(!centered)geometry.translate(0,.5,0);geometry.computeBoundingBox();return geometry;}
   const points=shape==='washbasin-vessel'
     ?[[0,0],[.33,0],[.43,.25],[.5,.85],[.5,1],[.42,1],[.39,.82],[.29,.22],[0,.22]]
     :shape==='rice-cooker-closed'
@@ -11462,14 +11474,15 @@ function knownMeasuredSanitaryProxy(fixture:Fixture,fixtures:Fixture[]):Sanitary
   const vessel=fixture.assetPresetId==='toto-ls705-nw1'&&fixture.kind==='washbasin';
   const toilet=fixture.assetPresetId==='lixil-ybc-s40s-dv-s826-bw1'&&fixture.kind==='toilet';
   const rice=fixture.assetPresetId==='tiger-jno-a361xs'&&fixture.kind==='custom';
-  if(!vessel&&!toilet&&!rice)return null;
-  const manifest=builtinManifestForPreset(fixture.assetPresetId!,'far',vessel||rice?'0.1.1':'0.1.0');
+  const water=fixture.assetPresetId==='hoshizaki-diw30ap'&&fixture.kind==='custom';
+  if(!vessel&&!toilet&&!rice&&!water)return null;
+  const manifest=builtinManifestForPreset(fixture.assetPresetId!,'far',water?'0.1.2':vessel||rice?'0.1.1':'0.1.0');
   if(!manifest||manifest.fidelity.dimensions!=='manufacturer-listing-verified'||manifest.coordinateSystem.anchor!=='support-plane-centered'||fixturePlacementMode(fixture)!==manifest.placementMode)return null;
   const near=(v:number,mm:number)=>Number.isFinite(v)&&Math.abs(v*1000-mm)<=1+1e-9;
   const size=manifest.dimensionsMm;
   if(!near(fixture.width,size.width)||!near(fixture.depth,size.depth)||!near(fixture.height??FIXTURE_KINDS[fixture.kind].height,size.height))return null;
-  if((vessel||rice)&&!hasGroundedGeometricSupport(fixture,fixtures))return null;
-  return vessel?'washbasin-vessel':rice?'rice-cooker-closed':'toilet-tankless-closed';
+  if((vessel||rice||water)&&!hasGroundedGeometricSupport(fixture,fixtures))return null;
+  return vessel?'washbasin-vessel':rice?'rice-cooker-closed':water?'water-dispenser-counter':'toilet-tankless-closed';
 }
 /** Up to eleven draw units per level: ordinary body/outline, six shared furniture/appliance and
  * two explicit measured sanitary batches, plus editing front cue. All share 24 enriched cap. */
@@ -11560,7 +11573,7 @@ export function createFastFixtureBatch(
     body.userData={selectableType:'fixture',fastFixtureBatch:true,fixtureIds:dining.map(f=>f.id),hiddenFixtureIds:[],fastFurnitureKind:kind,fastMeasuredProxyFixtureIds:dining.filter(f=>measuredChairIds.has(f.id)||measuredHighChairIds.has(f.id)||measuredIceMakerIds.has(f.id)||measuredDishwasherIds.has(f.id)).map(f=>f.id),fastDiningTableKind:kind==='table2'||kind==='table4'?kind:undefined,fastDiningSeatCount:kind==='table4'?4:kind==='table2'?2:kind==='chair'||kind==='chair-counter-high'?1:0,semanticColorFloor:.42,semanticColorCeiling:.72};
     root.add(body);updateFastFixtureBatchMesh(body,fixtures,project,ceilings);
   }
-  for(const shape of ['washbasin-vessel','toilet-tankless-closed','rice-cooker-closed'] as const){
+  for(const shape of ['washbasin-vessel','toilet-tankless-closed','rice-cooker-closed','water-dispenser-counter'] as const){
     const members=fixtures.filter(f=>sanitary.get(f.id)===shape&&enriched.has(f.id));
     if(!members.length)continue;
     const body=new THREE.InstancedMesh(createSanitaryEnvelopeGeometry(shape,true,16),new THREE.MeshBasicMaterial({color:'#ffffff',vertexColors:true,toneMapped:false}),members.length);
@@ -12725,7 +12738,7 @@ function buildProfiledFixture(
   floorContacts: boolean,
   contactShadowBudget: ContactShadowBudget,
 ): boolean {
-  if(shapeKey==='ice-maker-undercounter'||shapeKey==='dishwasher-undercounter'){
+  if(shapeKey==='ice-maker-undercounter'||shapeKey==='dishwasher-undercounter'||shapeKey==='water-dispenser-counter'){
     const appliance=new THREE.Mesh(createFastDiningTableGeometry(shapeKey),new THREE.MeshStandardMaterial({color:'#c8cccb',vertexColors:true,roughness:.68,metalness:.22}));
     appliance.scale.set(w,h,d);appliance.position.y=h/2;add(appliance);return true;
   }
@@ -15295,7 +15308,7 @@ function publishLiveCameraFraming(canvas: HTMLCanvasElement, camera: THREE.Persp
   canvas.dataset.cameraFrameHorizontalMarginNdc = record.audit.horizontalMarginNdc.toFixed(4);
   canvas.dataset.cameraFrameVerticalMarginNdc = record.audit.verticalMarginNdc.toFixed(4);
   canvas.dataset.cameraFrameReason = record.reason;
-  if(record.reason!=='selected-fixture-fit'){delete canvas.dataset.selectionFitFixtureId;delete canvas.dataset.selectionFitContainsBounds;}
+  if(record.reason!=='selected-fixture-fit'){delete canvas.dataset.selectionFitFixtureId;delete canvas.dataset.selectionFitContainsBounds;delete canvas.dataset.selectionFitDirection;}
   canvas.dataset.cameraUserAdjusted = String(record.userAdjusted);
 }
 
@@ -15311,12 +15324,18 @@ export function restoreLiveCameraFramingTelemetry(
   return audit;
 }
 
+/** Authored 2D rotation maps local −Z to the visible fixture front. Camera-only. */
+export function fixtureFrontFocusDirection(rotation:number):THREE.Vector3{
+  return new THREE.Vector3(0,.035,-1).applyAxisAngle(new THREE.Vector3(0,1,0),-rotation*Math.PI/180).normalize();
+}
+
 export function fitCameraForBounds(
   camera: THREE.PerspectiveCamera | THREE.OrthographicCamera,
   project: StoreProject,
   preset: CameraPreset,
   contentBounds?: THREE.Box3,
   aspectOverride?: number,
+  directionOverride?: THREE.Vector3,
 ): CameraBoundsFit {
   const extent = Math.max(project.frontage, project.depth);
   const floorElevation = project.floorElevation ?? 0;
@@ -15345,11 +15364,11 @@ export function fitCameraForBounds(
   } else {
     const size = bounds.getSize(new THREE.Vector3());
     const center = bounds.getCenter(new THREE.Vector3());
-    const direction = preset === 'top'
+    const direction = directionOverride?.clone() ?? (preset === 'top'
       ? new THREE.Vector3(0, 1, 0.00001)
       : preset === 'front'
         ? new THREE.Vector3(0, 0.035, 1)
-        : new THREE.Vector3(1.18, 0.68, 0.96);
+        : new THREE.Vector3(1.18, 0.68, 0.96));
     direction.normalize();
     if (preset === 'top') camera.up.set(0, 0, -1);
     if (preset === 'iso') center.y -= size.y * 0.07;

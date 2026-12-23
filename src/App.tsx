@@ -36,7 +36,7 @@ import {
 import { validateAndStoreAssetFile } from './lib/assetValidation';
 import { builtinAssetForPreset, builtinManifestForPreset, isBuiltinAssetStorageKey } from './lib/builtinAssets';
 import { authenticateVerifiedNativeAsset, hasVerifiedNativeAssetByteLength, type VerifiedNativeAsset } from './lib/verifiedImportRegistry';
-import { fixtureHeight, fixturePlacementMode, applyFixturePatch, detachChildren, hasGroundedGeometricSupport, hasValidWallFixtureHost, isSupportFixture, isSurfacePlaceable, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureWallGap, planFloorFixtureReferenceAlignment, type FloorFixtureReferenceDatum, planSurfaceFixtureEdgeAlignment, type SurfaceAlignMode, placeFixtureOnSupport } from './lib/fixturePlacement';
+import { fixtureHeight, fixturePlacementMode, applyFixturePatch, detachChildren, hasGroundedGeometricSupport, hasValidWallFixtureHost, isSupportFixture, isSurfacePlaceable, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureWallGap, planFloorFixtureReferenceAlignment, type FloorFixtureReferenceDatum, planSurfaceFixtureEdgeAlignment, type SurfaceAlignMode, planSurfaceFixtureSideDuplicate, type SurfaceDuplicateSide, placeFixtureOnSupport } from './lib/fixturePlacement';
 import { findFreeFixturePlacement, type FixturePlacementContext, type FixturePlacementResult } from './lib/fixtureAutoPlacement';
 import { normalizeLevelPatch, selectionLevelId, type LevelEntityCollections } from './lib/levels';
 import {
@@ -2128,6 +2128,16 @@ export default function App() {
     void commit({fixtures:current.fixtures.map(item=>item.id===id?candidate:item)});
   },[activeLevelIsLocked,selection,resolvedActiveLevelId,commit,showAlert]);
 
+  const handleSurfaceFixtureSideDuplicate = useCallback((id:string,side:SurfaceDuplicateSide,gapMm:number)=>{
+    if(activeLevelIsLocked()||selection?.type!=='fixture'||selection.id!==id)return;
+    const current=presentRef.current;
+    const fixture=current.fixtures.find(item=>item.id===id&&item.levelId===resolvedActiveLevelId);
+    const copy=fixture&&planSurfaceFixtureSideDuplicate(fixture,current.fixtures,uid('fix'),side,gapMm);
+    if(!copy){void showAlert({title:'指定位置へ同面複製できません',message:'同じ支持面の指定位置に外形が収まることと、既存の機器との重なりを確認してください。',impact:'複製は追加せず、既存の位置・寸法・支持関係を変更していません。',recovery:'方向・間隔を変更するか、天板上の空きを確保してください。',tone:'warning'});return;}
+    void commit({fixtures:[...current.fixtures,copy]});
+    const nextSelection:EntitySelection={type:'fixture',id:copy.id};setSelection(nextSelection);setSelections([nextSelection]);
+  },[activeLevelIsLocked,selection,resolvedActiveLevelId,commit,showAlert]);
+
   const handleRepeatFurniture = useCallback((count: number) => {
     if (activeLevelIsLocked() || selection?.type !== 'fixture') return;
     const current = presentRef.current;
@@ -3004,6 +3014,7 @@ export default function App() {
                 onSelectSupportFixture={handleSelectSupportFixture}
                 onChangeFixtureSupport={handleChangeFixtureSupport}
                 onSurfaceFixtureEdgeAlign={handleSurfaceFixtureEdgeAlign}
+                onSurfaceFixtureSideDuplicate={handleSurfaceFixtureSideDuplicate}
                 onChangeFixtureWallHost={handleChangeFixtureWallHost}
                 onChangeWallMountElevation={handleChangeWallMountElevation}
                 onPreciseFixtureNudge={handlePreciseFixtureNudge}

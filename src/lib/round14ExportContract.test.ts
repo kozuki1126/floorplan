@@ -101,13 +101,27 @@ it('splits actual plan dimension strokes exactly once and emits native PDF paths
   expect(split!.vectorLabels.map(l=>l.text)).toEqual(['0','5m']);
   const japanese=splitOverallDimensionsForPdf(root,true)!;
   const jpLabels=japanese.vectorLabels.filter(l=>l.font==='draft-jp');
-  expect(jpLabels.map(l=>l.text)).toEqual(['外形幅 12000','外形奥行 16000']);
-  expect(jpLabels.map(l=>l.angle)).toEqual([0,90]);
+  expect(jpLabels.map(l=>l.text)).toEqual(['外形幅 12000','外形奥行 16000','▼ 道路・入口側']);
+  expect(jpLabels.map(l=>l.angle)).toEqual([0,90,0]);
   expect(japanese.rasterRoot.children.some(n=>n.attributes['data-role']==='frontage-dimension'||n.attributes['data-role']==='depth-dimension')).toBe(false);
   const altered={...root,children:root.children.map(n=>n.attributes['data-role']==='frontage-dimension'?{...n,attributes:{...n.attributes,fill:'#123456'}}:n)};
   const guardedJapanese=splitOverallDimensionsForPdf(altered,true)!;
-  expect(guardedJapanese.vectorLabels.filter(l=>l.font==='draft-jp')).toHaveLength(0);
+  expect(guardedJapanese.vectorLabels.filter(l=>l.font==='draft-jp').map(l=>l.text)).toEqual(['▼ 道路・入口側']);
   expect(guardedJapanese.rasterRoot.children.some(n=>n.attributes['data-role']==='frontage-dimension')).toBe(true);
+
+  expect(japanese.rasterRoot.children.some(n=>n.attributes['data-role']==='street-label')).toBe(false);
+  const street=root.children.find(n=>n.attributes['data-role']==='street-label')!;
+  const streetLabel=jpLabels.find(l=>l.text==='▼ 道路・入口側')!;
+  expect(streetLabel.xMm).toBeCloseTo(Number(street.attributes.x)*.3,6);
+  expect(streetLabel.yMm).toBeCloseTo(Number(street.attributes.y)*.3,6);
+  expect(split!.rasterRoot.children.includes(street)).toBe(true);
+  const unsupportedStreetStyles:Record<string,string>[]=[{y:String(Number(street.attributes.y)+1)},{fill:'#ff0000'},{transform:'translate(1 0)'}];
+  for(const changes of unsupportedStreetStyles){
+    const changed={...street,attributes:{...street.attributes,...changes}};
+    const unsafe=splitOverallDimensionsForPdf({...root,children:root.children.map(n=>n===street?changed:n)},true)!;
+    expect(unsafe.vectorLabels.some(l=>l.text==='▼ 道路・入口側')).toBe(false);
+    expect(unsafe.rasterRoot.children.includes(changed)).toBe(true);
+  }
 
   const bar=split!.rasterRoot.children.find(n=>n.attributes['data-role']==='scale-bar')!;
   expect(bar.children.some(n=>n.attributes['data-role']==='scale-bar-title')).toBe(true);

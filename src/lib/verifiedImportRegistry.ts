@@ -19,6 +19,7 @@ export interface VerifiedNativeAsset extends VerifiedImportManifest {
 const refrigerator = { presetId: 'hoshizaki-hr75bt3', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 750, depth: 650, height: 1910 }), placementMode: 'floor' as const };
 const stove = { presetId: 'maruzen-m822e', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 600, depth: 320, height: 164 }), placementMode: 'surface' as const };
 const showcase = { presetId: 'hoshizaki-ssb48dt', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 485, depth: 450, height: 1410 }), placementMode: 'floor' as const };
+const waterDispenser = { presetId: 'hoshizaki-diw30ap', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 260, depth: 500, height: 660 }), placementMode: 'surface' as const };
 const riceCooker = { presetId: 'tiger-jno-a361xs', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 360, depth: 426, height: 383 }), placementMode: 'surface' as const };
 const dishwasher = { presetId: 'hoshizaki-jwe400tuc', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 600, depth: 600, height: 800 }), placementMode: 'floor' as const };
 const microwave = { presetId: 'hoshizaki-hmn18d', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 422, depth: 476, height: 337 }), placementMode: 'surface' as const };
@@ -42,6 +43,10 @@ const teraoka104 = { presetId: 'teraoka-web3800p-g3-customer104', revision: '0.1
 const panasonicLX = { presetId: 'panasonic-cslx903d2', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 799, depth: 385, height: 295 }), placementMode: 'wall' as const };
 const common = { fidelity: Object.freeze({ dimensions: 'manufacturer-listing-verified' }), coordinateSystem: Object.freeze({ anchor: 'support-plane-centered' }) };
 const VERIFIED_NATIVE_ASSETS: readonly VerifiedNativeAsset[] = Object.freeze([
+  // Countertop water dispenser exterior only, water/utility operation and installation unverified.
+  Object.freeze({ ...common, ...waterDispenser, lod: 'near' as const, byteLength: 103808, sha256: '9fd9e5c311f38768a970e5696de872cb1aa07c303d5b7a01de091b4e93863cea' }),
+  Object.freeze({ ...common, ...waterDispenser, lod: 'mid' as const, byteLength: 61500, sha256: '2f946886d7f60c3710539524e4fe298a991b007a470df70cb350131200a364db' }),
+  Object.freeze({ ...common, ...waterDispenser, lod: 'far' as const, byteLength: 39020, sha256: 'cae0821714e062f86248d3c2fae386988eea2f65ad9b1e9898367ed4ae730727' }),
   // Model matches the manufacturer's approximate nominal envelope, not a measured product tolerance.
   Object.freeze({ ...common, ...riceCooker, lod: 'near' as const, byteLength: 134064, sha256: '2a0e193831c7c7df638847f1386983534b162c8127aa054777f30f107e9e1066' }),
   Object.freeze({ ...common, ...riceCooker, lod: 'mid' as const, byteLength: 74372, sha256: '0589450ab3bc6df987783cedcb4d6819f1a28435c6855a89d1b3f05b1ea8676b' }),

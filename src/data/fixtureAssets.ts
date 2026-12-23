@@ -33,6 +33,20 @@ export const ASSET_CATEGORY_ORDER: AssetCategory[] = ['pos', 'kitchen', 'refrige
 
 export const FIXTURE_ASSET_PRESETS: FixtureAssetPreset[] = [
   {
+    id: 'hoshizaki-diw30ap',
+    category: 'refrigeration',
+    label: 'DIW-30A-P 冷水ディスペンサー（固定外観）',
+    manufacturer: 'ホシザキ',
+    model: 'DIW-30A-P',
+    kind: 'custom',
+    widthMm: 260,
+    depthMm: 500,
+    heightMm: 660,
+    color: '#94b3c0',
+    sourceUrl: 'https://www.hoshizaki.co.jp/p/diw/diw-30a-p.html',
+    sourceNote: 'メーカー公称外寸260×500×660mm。卓上固定外観、水受け・給水コック・通気部は独自近似。給水・冷却・配管・通気・設置条件は未認証。',
+  },
+  {
     id: 'tiger-jno-a361xs',
     category: 'kitchen',
     label: 'JNO-A361XS 業務用炊飯ジャー（メーカー概寸・閉蓋）',
@@ -924,6 +938,7 @@ export interface AssetRenderProfile {
 }
 
 const ASSET_RENDER_PROFILES: Record<string, AssetRenderProfile> = {
+  'hoshizaki-diw30ap': { shapeKey: 'water-dispenser-counter', placementMode: 'surface' },
   'tiger-jno-a361xs': { shapeKey: 'rice-cooker-closed', placementMode: 'surface' },
   'hoshizaki-jwe400tuc': { shapeKey: 'dishwasher-undercounter', placementMode: 'floor' },
   'hoshizaki-hmn18d': { shapeKey: 'microwave-counter', placementMode: 'surface' },

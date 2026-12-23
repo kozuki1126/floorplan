@@ -806,6 +806,9 @@ function fixtureSymbolSvg(fixture: Fixture, sx: (m: number) => number, sy: (m: n
   if (fixture.kind === 'sofa') {
     return [open, `<rect x="${x + inset}" y="${y + inset}" width="${Math.max(1, width - inset * 2)}" height="${Math.max(1, depth - inset * 2)}" rx="${Math.min(width, depth) * 0.14}"/>`, `<line x1="${cx}" y1="${y + inset}" x2="${cx}" y2="${y + depth - inset}"/>`, `<line x1="${x + inset}" y1="${y + depth * 0.3}" x2="${x + width - inset}" y2="${y + depth * 0.3}"/>`, close];
   }
+  if (symbol === 'water-dispenser-counter') {
+    return [open, `<rect data-role="fixture-water-dispenser" x="${x+width*.06}" y="${y+depth*.06}" width="${width*.88}" height="${depth*.88}" rx="${radius*.3}"/>`,`<rect x="${x+width*.17}" y="${y+depth*.09}" width="${width*.66}" height="${depth*.20}"/>`,`<circle cx="${cx}" cy="${y+depth*.25}" r="${radius*.7}"/>`,close];
+  }
   if (symbol === 'rice-cooker-closed') {
     return [open, `<ellipse data-role="fixture-rice-cooker-closed" cx="${cx}" cy="${cy}" rx="${width*.43}" ry="${depth*.36}"/>`,`<rect x="${x+width*.03}" y="${cy-depth*.11}" width="${width*.09}" height="${depth*.22}" rx="${radius*.3}"/>`,`<rect x="${x+width*.88}" y="${cy-depth*.11}" width="${width*.09}" height="${depth*.22}" rx="${radius*.3}"/>`,`<line x1="${cx-width*.16}" y1="${y+depth*.13}" x2="${cx+width*.16}" y2="${y+depth*.13}"/>`,close];
   }

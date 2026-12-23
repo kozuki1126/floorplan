@@ -4053,6 +4053,13 @@ function FixturePlanSymbol({ fixture, scale }: { fixture: Fixture; scale: number
     </g>;
   }
 
+  if (symbol === 'water-dispenser-counter') {
+    return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
+      <rect x={x+width*.06} y={y+depth*.06} width={width*.88} height={depth*.88} rx={markerRadius*.3}/>
+      <rect x={x+width*.17} y={y+depth*.09} width={width*.66} height={depth*.20}/>
+      <circle cx={cx} cy={y+depth*.25} r={markerRadius*.7}/>
+    </g>;
+  }
   if (symbol === 'rice-cooker-closed') {
     return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
       <ellipse cx={cx} cy={cy} rx={width*.43} ry={depth*.36}/>

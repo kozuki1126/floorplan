@@ -399,6 +399,35 @@ export function planSurfaceFixtureEdgeAlignment(child:Fixture,fixtures:Fixture[]
   return candidate;
 }
 
+export const SURFACE_DUPLICATE_SIDES=['left','right','front','back'] as const;
+export type SurfaceDuplicateSide=typeof SURFACE_DUPLICATE_SIDES[number];
+/** Duplicate at one explicit side/gap in support axes. No search or fallback. The gap
+ * is between projected envelopes on that axis (not equipment service clearance). */
+export function planSurfaceFixtureSideDuplicate(source:Fixture,fixtures:Fixture[],id:string,side:SurfaceDuplicateSide,gapMm:number):Fixture|null {
+  if(!id||fixtures.some(item=>item.id===id)||source.locked||source.phase==='demolish'||fixtures.some(item=>item.supportFixtureId===source.id)
+    ||!SURFACE_DUPLICATE_SIDES.includes(side)||!SURFACE_ALIGN_GAPS_MM.some(g=>g===gapMm))return null;
+  const support=fixtures.find(item=>item.id===source.supportFixtureId);
+  const measured=measureSurfaceFixtureSupport(source,fixtures);
+  if(!support||measured?.status!=='grounded'||!measured.margins||measured.margins.minimum< -1e-9)return null;
+  const angle=(source.rotation-support.rotation)*Math.PI/180;
+  const spanX=Math.abs(Math.cos(angle))*source.width+Math.abs(Math.sin(angle))*source.depth;
+  const spanY=Math.abs(Math.sin(angle))*source.width+Math.abs(Math.cos(angle))*source.depth;
+  const gap=gapMm/1000;
+  const dx=side==='left'?-(spanX+gap):side==='right'?spanX+gap:0;
+  const dy=side==='front'?-(spanY+gap):side==='back'?spanY+gap:0;
+  const radians=support.rotation*Math.PI/180,c=Math.cos(radians),s=Math.sin(radians);
+  const clone={...source,id,locked:false,x:source.x+dx*c-dy*s,y:source.y+dx*s+dy*c};
+  const after=measureSurfaceFixtureSupport(clone,[...fixtures,clone]);
+  if(after?.status!=='grounded'||!after.margins||after.margins.minimum< -1e-9||after.bottomElevation!==measured.bottomElevation)return null;
+  const polygon=fixturePolygon(clone);
+  for(const sibling of fixtures){
+    if(sibling.supportFixtureId!==support.id||sibling.levelId!==support.levelId||sibling.phase==='demolish')continue;
+    if(![sibling.x,sibling.y,sibling.width,sibling.depth,sibling.rotation].every(Number.isFinite)||sibling.width<=0||sibling.depth<=0)return null;
+    if(convexPolygonsOverlap(polygon,fixturePolygon(sibling),1e-9))return null;
+  }
+  return clone;
+}
+
 /** 保存・import境界で不正な支持参照を安全に解除する。座標は勝手に変更しない。 */
 export function normalizeFixtureSupportGraph(fixtures: Fixture[]): Fixture[] {
   let next = fixtures;

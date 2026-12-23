@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Fixture, Level, Opening, Wall } from '../types';
-import { applyFixturePatch, findSupportFixture, fixtureMountingHeight, fixturePlacementBaseElevation, isValidFixtureSupport, normalizeFixtureSupportGraph, hasValidWallFixtureHost, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureWallGap, planFloorFixtureReferenceAlignment, measureFloorFixturePair, hasValidCeilingPanelHost, ceilingPanelHostElevation, measureFloorFixtureWall, measureSurfaceFixtureSupport, planSurfaceFixtureEdgeAlignment, measureSurfaceSiblingSpacing } from './fixturePlacement';
+import { applyFixturePatch, findSupportFixture, fixtureMountingHeight, fixturePlacementBaseElevation, isValidFixtureSupport, normalizeFixtureSupportGraph, hasValidWallFixtureHost, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureWallGap, planFloorFixtureReferenceAlignment, measureFloorFixturePair, hasValidCeilingPanelHost, ceilingPanelHostElevation, measureFloorFixtureWall, measureSurfaceFixtureSupport, planSurfaceFixtureEdgeAlignment, measureSurfaceSiblingSpacing, planSurfaceFixtureSideDuplicate } from './fixturePlacement';
 
 function makeFixture(patch: Partial<Fixture> & Pick<Fixture, 'id'>): Fixture {
   const { id, ...rest } = patch;
@@ -445,5 +445,28 @@ describe('read-only same support sibling spacing',()=>{
     const cross={...at('cross',.4),levelId:'other'};
     const result=measureSurfaceSiblingSpacing(child,[support,child,invalid,other,demolished,cross]);
     expect(result).toEqual({siblings:[],unverifiedCount:2});expect(measureSurfaceSiblingSpacing(child,[child])).toBeNull();
+  });
+});
+
+
+describe('explicit same support side duplicate',()=>{
+  const support=makeFixture({id:'support',kind:'table2',x:1,y:1,width:1.8,depth:.6,height:.85,rotation:30});
+  const child=makeFixture({id:'source',placementMode:'surface',supportFixtureId:support.id,x:1.689,y:1.062,width:.422,depth:.476,height:.337,rotation:30,fixtureTypeId:'same-type',assetPresetId:'hoshizaki-hmn18d'});
+  it('keeps source untouched, preserves dimensions/type/pose/FL and exact projected spacing',()=>{
+    const before=JSON.stringify([support,child]);const copy=planSurfaceFixtureSideDuplicate(child,[support,child],'copy','right',50)!;
+    expect(copy).toEqual({...child,id:'copy',x:copy.x,y:copy.y});
+    expect(copy.x-child.x).toBeCloseTo(.472*Math.cos(Math.PI/6),12);expect(copy.y-child.y).toBeCloseTo(.472*.5,12);
+    expect(measureSurfaceFixtureSupport(copy,[support,child,copy])?.bottomElevation).toBe(.85);
+    expect(measureSurfaceSiblingSpacing(copy,[support,child,copy])?.siblings[0].gap).toBeCloseTo(.05,12);
+    expect(JSON.stringify([support,child])).toBe(before);
+  });
+  it('rejects overlap, out of bounds, duplicate ID, invalid support, lock and dependent children',()=>{
+    const right=planSurfaceFixtureSideDuplicate(child,[support,child],'right','right',50)!;
+    expect(planSurfaceFixtureSideDuplicate(child,[support,child,right],'copy','right',50)).toBeNull();
+    expect(planSurfaceFixtureSideDuplicate(child,[support,child],'copy','front',0)).toBeNull();
+    expect(planSurfaceFixtureSideDuplicate(child,[support,child],'source','right',0)).toBeNull();
+    expect(planSurfaceFixtureSideDuplicate(child,[child],'copy','right',0)).toBeNull();
+    expect(planSurfaceFixtureSideDuplicate({...child,locked:true},[support,child],'copy','right',0)).toBeNull();
+    expect(planSurfaceFixtureSideDuplicate(child,[support,child,{...child,id:'dependent',supportFixtureId:child.id}],'copy','left',0)).toBeNull();
   });
 });
