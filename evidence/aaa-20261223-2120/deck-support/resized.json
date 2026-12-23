@@ -1,0 +1,278 @@
+{
+  "app": "floorplan",
+  "assets": [
+    {
+      "byteLength": 104100,
+      "id": "builtin-hoshizaki-rt120mncgml-0.1.2-near-807cd04e8f52",
+      "mimeType": "model/gltf-binary",
+      "name": "RT-120MNCG-ML（組込・取手込みD626・閉扉）",
+      "storageKey": "builtin:hoshizaki-rt120mncgml-0.1.2-near-807cd04e8f52",
+      "updatedAt": "2026-12-23T00:00:00.000Z"
+    },
+    {
+      "byteLength": 146056,
+      "id": "builtin-hoshizaki-hmn18d-0.1.2-near-1a33b90f901a",
+      "mimeType": "model/gltf-binary",
+      "name": "HMN-18D（組込・実寸電子レンジ・閉扉）",
+      "storageKey": "builtin:hoshizaki-hmn18d-0.1.2-near-1a33b90f901a",
+      "updatedAt": "2026-12-23T00:00:00.000Z"
+    }
+  ],
+  "ceilings": [],
+  "fixtureTypes": [
+    {
+      "assetModelId": "builtin-hoshizaki-rt120mncgml-0.1.2-near-807cd04e8f52",
+      "depth": 0.626,
+      "frontClearance": 0,
+      "height": 0.8,
+      "id": "qa-cart-type",
+      "manufacturer": "ホシザキ",
+      "model": "RT-120MNCG-ML",
+      "name": "RT-120MNCG-ML 冷蔵コールドテーブル 取手込626",
+      "sideClearance": 0,
+      "utilities": [],
+      "width": 1.2
+    },
+    {
+      "assetModelId": "builtin-hoshizaki-hmn18d-0.1.2-near-1a33b90f901a",
+      "depth": 0.476,
+      "frontClearance": 0.9,
+      "height": 0.337,
+      "id": "type_fix_my03ropz_e3cww",
+      "manufacturer": "ホシザキ",
+      "model": "HMN-18D",
+      "name": "HMN-18D 業務用電子レンジ（閉扉固定）",
+      "sideClearance": 0.1,
+      "utilities": [],
+      "width": 0.422
+    }
+  ],
+  "fixtures": [
+    {
+      "assetPresetId": "hoshizaki-rt120mncgml",
+      "color": "#a6b0b3",
+      "depth": 0.6,
+      "fixtureTypeId": "qa-cart-type",
+      "height": 0.8,
+      "id": "qa-rt120mncgml",
+      "kind": "custom",
+      "levelId": "level_ground",
+      "locked": false,
+      "manufacturer": "ホシザキ",
+      "model": "RT-120MNCG-ML",
+      "name": "RT-120MNCG-ML 冷蔵コールドテーブル 取手込626",
+      "phase": "new",
+      "placementMode": "floor",
+      "rotation": 180,
+      "shapeKey": "cold-worktable-closed",
+      "sourceUrl": "https://www.hoshizaki.co.jp/dimensions/RT-120MNCG-ML_D22287.PDF#page=1",
+      "width": 1.2,
+      "x": 0.9,
+      "y": 1.187
+    },
+    {
+      "color": "#dddddd",
+      "depth": 0.018,
+      "height": 0.05,
+      "id": "qa-handle-overhang",
+      "kind": "custom",
+      "levelId": "level_ground",
+      "locked": false,
+      "name": "取手張出し誤支持検証",
+      "phase": "new",
+      "placementMode": "surface",
+      "rotation": 0,
+      "width": 0.02,
+      "x": 1.45,
+      "y": 1.79
+    },
+    {
+      "assetPresetId": "hoshizaki-hmn18d",
+      "color": "#b6bfc0",
+      "depth": 0.476,
+      "fixtureTypeId": "type_fix_my03ropz_e3cww",
+      "height": 0.337,
+      "id": "fix_my03ropz_e3cww",
+      "kind": "custom",
+      "levelId": "level_ground",
+      "locked": false,
+      "manufacturer": "ホシザキ",
+      "model": "HMN-18D",
+      "name": "HMN-18D 業務用電子レンジ（閉扉固定）",
+      "placementMode": "surface",
+      "rotation": 0,
+      "shapeKey": "microwave-counter",
+      "sourceUrl": "https://www.hoshizaki.co.jp/p/hmn/hmn18d.html",
+      "width": 0.422,
+      "x": 1.289,
+      "y": 1.249
+    }
+  ],
+  "levels": [
+    {
+      "elevation": 0,
+      "height": 2.5,
+      "id": "level_ground",
+      "locked": false,
+      "name": "1階"
+    }
+  ],
+  "materials": [
+    {
+      "baseColor": "#eee9dd",
+      "category": "wall",
+      "id": "mat_wall_white",
+      "metalness": 0,
+      "name": "壁・白塗装",
+      "opacity": 1,
+      "roughness": 0.86,
+      "textureScale": 1,
+      "unitCostYen": 5600
+    },
+    {
+      "baseColor": "#f5f3ed",
+      "category": "ceiling",
+      "id": "mat_ceiling_white",
+      "metalness": 0,
+      "name": "天井・白",
+      "opacity": 1,
+      "roughness": 0.92,
+      "textureScale": 1,
+      "unitCostYen": 6200
+    },
+    {
+      "baseColor": "#b8895d",
+      "category": "floor",
+      "id": "mat_floor_oak",
+      "metalness": 0.01,
+      "name": "オーク調床",
+      "opacity": 1,
+      "roughness": 0.68,
+      "textureScale": 1.2,
+      "unitCostYen": 8900
+    },
+    {
+      "baseColor": "#bfe8ee",
+      "category": "glass",
+      "id": "mat_glass_clear",
+      "metalness": 0,
+      "name": "透明ガラス",
+      "opacity": 0.28,
+      "roughness": 0.12,
+      "textureScale": 1
+    },
+    {
+      "baseColor": "#b8c2c1",
+      "category": "metal",
+      "id": "mat_metal_steel",
+      "metalness": 0.72,
+      "name": "ステンレス",
+      "opacity": 1,
+      "roughness": 0.28,
+      "textureScale": 1
+    }
+  ],
+  "obstacles": [],
+  "openings": [],
+  "project": {
+    "aisleWidth": 1.5,
+    "budgetYen": 80000000,
+    "ceilingHeight": 2.2,
+    "depth": 3,
+    "expectedCustomers": 0,
+    "facade": {
+      "accentColor": "#b9874e",
+      "awningProjection": 1.1,
+      "frameColor": "#24322f",
+      "glassTint": "#9fc8c8",
+      "glassType": "neutral",
+      "materialPreset": "porcelain",
+      "maximumBayWidth": 1.8,
+      "panelColor": "#ddd8cc",
+      "plinthHeight": 0.32,
+      "preferredBayWidth": 1.5,
+      "signBandHeight": 0.78,
+      "signIllumination": "backlit",
+      "signLetterHeight": 0.46,
+      "signText": "ATELIER TABLE",
+      "style": "contemporary",
+      "targetGlazingRatio": 0.64
+    },
+    "floorElevation": 0,
+    "floorFinish": "concrete",
+    "footprint": {
+      "base": {
+        "id": "fps_pzekdm1pn8fjo",
+        "regions": [
+          {
+            "holes": [],
+            "id": "fpr_mjz57i1c53r4h",
+            "outer": {
+              "id": "fpring_outer_32wcy8tga43s",
+              "points": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 3,
+                  "y": 0
+                },
+                {
+                  "x": 3,
+                  "y": 3
+                },
+                {
+                  "x": 0,
+                  "y": 3
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "coordinateUnit": "m",
+      "levelOverrides": [],
+      "schemaVersion": 4
+    },
+    "frontage": 3,
+    "id": "qa-ice-isolated-1850",
+    "name": "RT-120MNCG-ML 取手込み実寸単体確認",
+    "notes": "Synthetic fixed envelope, no load, cooling or installation certification.",
+    "staffCount": 0,
+    "storeType": "restaurant"
+  },
+  "underlays": [],
+  "updatedAt": "2026-12-23T12:22:22.445Z",
+  "version": 4,
+  "verticalConnections": [],
+  "viewSettings": {
+    "exposure": 1.08,
+    "layers": {
+      "annotations": false,
+      "ceilings": false,
+      "fixtures": true,
+      "obstacles": true,
+      "openings": false,
+      "spaces": false,
+      "underlays": true,
+      "walls": false
+    },
+    "projection": "perspective",
+    "sectionBox": {
+      "enabled": false,
+      "maxX": 100,
+      "maxY": 20,
+      "maxZ": 100,
+      "minX": -100,
+      "minY": -1,
+      "minZ": -100
+    },
+    "showEdges": true,
+    "showGrid": true,
+    "showShadows": true,
+    "template": "work"
+  },
+  "walls": [],
+  "zones": []
+}
