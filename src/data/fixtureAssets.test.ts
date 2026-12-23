@@ -110,3 +110,10 @@ it('lists Yamato scale at lowest nominal height with blank display and no measur
   expect(p.sourceNote).toContain('168〜175mm');
   expect(resolveAssetRenderProfile(p.id)).toEqual({shapeKey:'digital-scale-counter',placementMode:'surface'});
 });
+
+it('lists exact nominal empty-well fryer without operational certification',()=>{
+  const p=FIXTURE_ASSET_PRESETS.find(p=>p.id==='maruzen-mef5tae')!;
+  expect([p.kind,p.widthMm,p.depthMm,p.heightMm]).toEqual(['custom',300,420,200]);
+  expect(p.sourceNote).toContain('未認証');
+  expect(resolveAssetRenderProfile(p.id)).toEqual({shapeKey:'fryer-counter',placementMode:'surface'});
+});

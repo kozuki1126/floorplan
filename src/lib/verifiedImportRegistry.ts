@@ -19,6 +19,7 @@ export interface VerifiedNativeAsset extends VerifiedImportManifest {
 const refrigerator = { presetId: 'hoshizaki-hr75bt3', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 750, depth: 650, height: 1910 }), placementMode: 'floor' as const };
 const stove = { presetId: 'maruzen-m822e', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 600, depth: 320, height: 164 }), placementMode: 'surface' as const };
 const showcase = { presetId: 'hoshizaki-ssb48dt', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 485, depth: 450, height: 1410 }), placementMode: 'floor' as const };
+const fryer = { presetId: 'maruzen-mef5tae', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 300, depth: 420, height: 200 }), placementMode: 'surface' as const };
 const digitalScale = { presetId: 'yamato-uds211w10-min168', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 248, depth: 270, height: 168 }), placementMode: 'surface' as const };
 const waterDispenser = { presetId: 'hoshizaki-diw30ap', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 260, depth: 500, height: 660 }), placementMode: 'surface' as const };
 const riceCooker = { presetId: 'tiger-jno-a361xs', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 360, depth: 426, height: 383 }), placementMode: 'surface' as const };
@@ -44,6 +45,10 @@ const teraoka104 = { presetId: 'teraoka-web3800p-g3-customer104', revision: '0.1
 const panasonicLX = { presetId: 'panasonic-cslx903d2', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 799, depth: 385, height: 295 }), placementMode: 'wall' as const };
 const common = { fidelity: Object.freeze({ dimensions: 'manufacturer-listing-verified' }), coordinateSystem: Object.freeze({ anchor: 'support-plane-centered' }) };
 const VERIFIED_NATIVE_ASSETS: readonly VerifiedNativeAsset[] = Object.freeze([
+  // Static dry empty well; no operational or installation claim.
+  Object.freeze({ ...common, ...fryer, lod: 'near' as const, byteLength: 98588, sha256: '063b01db317df9155f8f7d536d17ec3b2db833ec8734ca126841121670fe94e2' }),
+  Object.freeze({ ...common, ...fryer, lod: 'mid' as const, byteLength: 60144, sha256: '8848c9d7ee9ad525d6dcf412ef251457c2908fa5ff1e03fcd3a4b89255689b76' }),
+  Object.freeze({ ...common, ...fryer, lod: 'far' as const, byteLength: 35052, sha256: 'ecbc7905952bb58740b2fc7e893b88e36980f2fa44c9ab13dee11e4f70a50417' }),
   // Digital scale with blank display, fixed minimum-height stance; no measurement/inspection claim.
   Object.freeze({ ...common, ...digitalScale, lod: 'near' as const, byteLength: 64440, sha256: '7327b6714950bd1367b15df35515a2dd875ae757ec32f4a800c2344d7fc8e924' }),
   Object.freeze({ ...common, ...digitalScale, lod: 'mid' as const, byteLength: 33668, sha256: 'fea505e6f2a2fa0448095306ef5cac596c2948bbda6f14bc2da59f403e9c91ba' }),

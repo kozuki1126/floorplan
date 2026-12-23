@@ -449,6 +449,27 @@ export function planSurfaceFixtureCenterTransfer(source:Fixture,target:Fixture,f
   return candidate;
 }
 
+export const SURFACE_ROTATION_ANGLES=Array.from({length:12},(_,index)=>index*30);
+/** Rotate exactly at the current center, retaining the authored support and FL. The
+ * existing persisted angle grid is 30 degrees; never silently round an input angle. */
+export function planSurfaceFixtureInPlaceRotation(source:Fixture,fixtures:Fixture[],rotation:number):Fixture|null {
+  if(source.locked||source.phase==='demolish'||!SURFACE_ROTATION_ANGLES.includes(rotation)
+    ||fixtures.some(item=>item.supportFixtureId===source.id))return null;
+  const before=measureSurfaceFixtureSupport(source,fixtures);
+  if(before?.status!=='grounded'||!source.supportFixtureId)return null;
+  const candidate={...source,rotation};
+  const next=fixtures.map(item=>item.id===source.id?candidate:item);
+  const after=measureSurfaceFixtureSupport(candidate,next);
+  if(after?.status!=='grounded'||!after.margins||after.margins.minimum< -1e-9||after.bottomElevation!==before.bottomElevation)return null;
+  const polygon=fixturePolygon(candidate);
+  for(const sibling of fixtures){
+    if(sibling.id===source.id||sibling.supportFixtureId!==source.supportFixtureId||sibling.levelId!==source.levelId||sibling.phase==='demolish')continue;
+    if(![sibling.x,sibling.y,sibling.width,sibling.depth,sibling.rotation].every(Number.isFinite)||sibling.width<=0||sibling.depth<=0)return null;
+    if(convexPolygonsOverlap(polygon,fixturePolygon(sibling),1e-9))return null;
+  }
+  return candidate;
+}
+
 /** 保存・import境界で不正な支持参照を安全に解除する。座標は勝手に変更しない。 */
 export function normalizeFixtureSupportGraph(fixtures: Fixture[]): Fixture[] {
   let next = fixtures;

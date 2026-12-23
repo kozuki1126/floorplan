@@ -104,6 +104,7 @@ import {
   planFastBuiltinFixtureImports,
   settleFastBuiltinPreviews,
   prepareFastBuiltinPreview,
+  canStageFocusedScaleNear,
   mergeFastShellOpaqueRows,
   fastBuiltinPreviewEmissive,
   fixtureUsesDistributedContactShadows,
@@ -7559,6 +7560,8 @@ describe('published native-scale original model assets', () => {
     ['', 'tiger-jno-a361xs-v0.1.1-near.glb', 'tiger-jno-a361xs', .36, .426, .383, 'surface'],
     ['', 'hoshizaki-diw30ap-v0.1.2-far.glb', 'hoshizaki-diw30ap', .26, .5, .66, 'surface'],
     ['', 'hoshizaki-diw30ap-v0.1.2-near.glb', 'hoshizaki-diw30ap', .26, .5, .66, 'surface'],
+    ['', 'maruzen-mef5tae-v0.1.2-far.glb', 'maruzen-mef5tae', .300, .420, .200, 'surface'],
+    ['', 'maruzen-mef5tae-v0.1.2-near.glb', 'maruzen-mef5tae', .300, .420, .200, 'surface'],
     ['', 'yamato-uds211w10-min168-v0.1.2-far.glb', 'yamato-uds211w10-min168', .248, .27, .168, 'surface'],
     ['', 'yamato-uds211w10-min168-v0.1.2-near.glb', 'yamato-uds211w10-min168', .248, .27, .168, 'surface'],
   ] as const)('authenticates archived %s / %s and retains native scale', async (archive, member, presetId, width, depth, height, placementMode) => {
@@ -7588,6 +7591,13 @@ describe('published native-scale original model assets', () => {
     if(presetId==='yamato-uds211w10-min168')expect(()=>createImportedFixtureRoot(source,{...fixture,height:.175},type,asset,project,levels,fixtureList,[])).toThrow('実寸GLB');
     if(placementMode==='surface')expect(()=>createImportedFixtureRoot(source,{...fixture,supportFixtureId:undefined},type,asset,project,levels,[fixture],[])).toThrow('支持面');
     expect(() => createImportedFixtureRoot(source, {...fixture,placementMode:placementMode==='surface'?'floor':'surface'}, type, asset, project, levels, [fixture], [])).toThrow('実寸GLB');
+    if(presetId==='yamato-uds211w10-min168'&&member.endsWith('-near.glb')){
+      expect(()=>prepareFastBuiltinPreview(imported)).toThrow('identity budget');
+      prepareFastBuiltinPreview(imported,true,true);
+      expect(imported.userData.fastBuiltinRenderTriangles).toBe(1260);
+      expect(imported.userData.fastBuiltinDraws).toBe(4);
+      expect(imported.userData.fastBuiltinBytes).toBe(64440);
+    }
     const wrapper=imported.getObjectByName('VerifiedNativeFrontAlignment')!;
     expect(wrapper.rotation.y).toBeCloseTo(Math.PI);
     const front=new THREE.Vector3(0,0,1).applyQuaternion(wrapper.quaternion);
@@ -7615,7 +7625,7 @@ describe('published native-scale original model assets', () => {
         expect((base.material as THREE.MeshLambertMaterial).emissive.getHex()).toBe(0);
         expect(base.geometry.getAttribute('color')).toBe(before.get(base)!.geometry.getAttribute('color'));
       }
-      expect(imported.userData.fastBuiltinDraws).toBe(presetId==='hoshizaki-hr75bt3'&&manifest?.lod==='far'?4:({ 'hoshizaki-hr75bt3':25, 'maruzen-m822e':15, 'tanico-tre-pr-150':2, 'tanico-tre-wt180nb':2, 'hoshizaki-ssb48dt':26, 'maruzen-bsm1-126rn':3, 'ikea-sandsberg-09420394-black':3, 'ikea-sandsberg-chair-80605430-black':3, 'teraoka-web3800p-g3-customer104':4, 'hoshizaki-rts120std':6, 'okamura-63y6am-za75':1, 'tanico-tic-a2cpi':4, 'ikea-norden-70422394-white-one-leaf':2, 'storeexpress-61-809-53-2-white':3, 'toto-ls705-nw1':1, 'lixil-ybc-s40s-dv-s826-bw1':3, 'ikea-stig-10498419-black-63':2, 'hoshizaki-im25m2':2, 'hoshizaki-hmn18d':4, 'hoshizaki-jwe400tuc':4, 'tiger-jno-a361xs':3, 'hoshizaki-diw30ap':4, 'yamato-uds211w10-min168':4 })[presetId]);
+      expect(imported.userData.fastBuiltinDraws).toBe(presetId==='hoshizaki-hr75bt3'&&manifest?.lod==='far'?4:({ 'hoshizaki-hr75bt3':25, 'maruzen-m822e':15, 'tanico-tre-pr-150':2, 'tanico-tre-wt180nb':2, 'hoshizaki-ssb48dt':26, 'maruzen-bsm1-126rn':3, 'ikea-sandsberg-09420394-black':3, 'ikea-sandsberg-chair-80605430-black':3, 'teraoka-web3800p-g3-customer104':4, 'hoshizaki-rts120std':6, 'okamura-63y6am-za75':1, 'tanico-tic-a2cpi':4, 'ikea-norden-70422394-white-one-leaf':2, 'storeexpress-61-809-53-2-white':3, 'toto-ls705-nw1':1, 'lixil-ybc-s40s-dv-s826-bw1':3, 'ikea-stig-10498419-black-63':2, 'hoshizaki-im25m2':2, 'hoshizaki-hmn18d':4, 'hoshizaki-jwe400tuc':4, 'tiger-jno-a361xs':3, 'hoshizaki-diw30ap':4, 'yamato-uds211w10-min168':4, 'maruzen-mef5tae':4 })[presetId]);
       expect(imported.userData.fastBuiltinTransparentMeshes).toBe(presetId==='hoshizaki-ssb48dt'||presetId==='hoshizaki-rts120std'?2:0);
       expect(imported.userData.fastBuiltinRenderTriangles).toBe(presetId==='hoshizaki-ssb48dt'?272:presetId==='hoshizaki-rts120std'?308:imported.userData.importedAssetRenderedTriangleCount);
       expect(imported.userData.fastBuiltinBytes).toBe(buffer.byteLength);
@@ -7718,4 +7728,14 @@ it('fits the authored fixture front for four rotations without clipping measured
    expect(inspectCameraBoundsFraming(camera,bounds).safeContainsBounds).toBe(true);
   }
  }
+});
+
+it('admits only isolated bounded focused scale staging',()=>{
+ expect(canStageFocusedScaleNear(1,23544,308,4)).toBe(true);
+ expect(canStageFocusedScaleNear(12,272664,3704,37)).toBe(false);
+ expect(canStageFocusedScaleNear(2,50000,600,8)).toBe(false);
+ expect(canStageFocusedScaleNear(1,384*1024-64439,308,4)).toBe(false);
+ expect(canStageFocusedScaleNear(1,23544,3741,4)).toBe(false);
+ expect(canStageFocusedScaleNear(1,23544,308,97)).toBe(false);
+ expect(canStageFocusedScaleNear(1,NaN,308,4)).toBe(false);
 });

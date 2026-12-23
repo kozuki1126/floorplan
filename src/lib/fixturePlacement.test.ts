@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Fixture, Level, Opening, Wall } from '../types';
-import { applyFixturePatch, findSupportFixture, fixtureMountingHeight, fixturePlacementBaseElevation, isValidFixtureSupport, normalizeFixtureSupportGraph, hasValidWallFixtureHost, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureWallGap, planFloorFixtureReferenceAlignment, measureFloorFixturePair, hasValidCeilingPanelHost, ceilingPanelHostElevation, measureFloorFixtureWall, measureSurfaceFixtureSupport, planSurfaceFixtureEdgeAlignment, measureSurfaceSiblingSpacing, planSurfaceFixtureSideDuplicate, planSurfaceFixtureCenterTransfer } from './fixturePlacement';
+import { applyFixturePatch, findSupportFixture, fixtureMountingHeight, fixturePlacementBaseElevation, isValidFixtureSupport, normalizeFixtureSupportGraph, hasValidWallFixtureHost, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureWallGap, planFloorFixtureReferenceAlignment, measureFloorFixturePair, hasValidCeilingPanelHost, ceilingPanelHostElevation, measureFloorFixtureWall, measureSurfaceFixtureSupport, planSurfaceFixtureEdgeAlignment, measureSurfaceSiblingSpacing, planSurfaceFixtureSideDuplicate, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation } from './fixturePlacement';
 
 function makeFixture(patch: Partial<Fixture> & Pick<Fixture, 'id'>): Fixture {
   const { id, ...rest } = patch;
@@ -490,5 +490,27 @@ describe('explicit different support center transfer',()=>{
     expect(planSurfaceFixtureCenterTransfer({...child,locked:true},target,[source,target,child])).toBeNull();
     expect(planSurfaceFixtureCenterTransfer(child,target,[source,target,child,{...child,id:'dependent',supportFixtureId:child.id}])).toBeNull();
     const floating={...target,placementMode:'surface' as const};expect(planSurfaceFixtureCenterTransfer(child,floating,[source,floating,child])).toBeNull();
+  });
+});
+
+
+describe('explicit same support fixed center rotation',()=>{
+  const support=makeFixture({id:'support',kind:'counter',x:1,y:1,width:1.8,depth:.6,height:.85,rotation:30});
+  const child=makeFixture({id:'hmn',placementMode:'surface',supportFixtureId:support.id,x:1.689,y:1.062,width:.422,depth:.476,height:.337,rotation:30,fixtureTypeId:'hmn-type'});
+  it('keeps center and FL and exact angle grid, with a half turn or quarter turn that fits',()=>{
+    const candidate=planSurfaceFixtureInPlaceRotation(child,[support,child],120)!;
+    expect(candidate).toEqual({...child,rotation:120});
+    expect(measureSurfaceFixtureSupport(candidate,[support,candidate])?.bottomElevation).toBe(.85);
+    expect(planSurfaceFixtureInPlaceRotation(child,[support,child],31)).toBeNull();
+  });
+  it('refuses rotated footprint overhang, overlap, missing support, locked or dependent children',()=>{
+    const narrow={...support,depth:.5,y:1.05};
+    expect(planSurfaceFixtureInPlaceRotation(child,[narrow,child],60)).toBeNull();
+    const sibling={...child,id:'sibling',x:child.x+.445*Math.cos(Math.PI/6),y:child.y+.445*Math.sin(Math.PI/6)};
+    const wide={...support,depth:.8,y:.9};
+    expect(planSurfaceFixtureInPlaceRotation(child,[wide,child],60)).not.toBeNull();
+    expect(planSurfaceFixtureInPlaceRotation(child,[wide,child,sibling],60)).toBeNull();
+    expect(planSurfaceFixtureInPlaceRotation(child,[child],120)).toBeNull();
+    expect(planSurfaceFixtureInPlaceRotation({...child,locked:true},[support,child],120)).toBeNull();
   });
 });

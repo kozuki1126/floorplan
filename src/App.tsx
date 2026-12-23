@@ -36,7 +36,7 @@ import {
 import { validateAndStoreAssetFile } from './lib/assetValidation';
 import { builtinAssetForPreset, builtinManifestForPreset, isBuiltinAssetStorageKey } from './lib/builtinAssets';
 import { authenticateVerifiedNativeAsset, hasVerifiedNativeAssetByteLength, type VerifiedNativeAsset } from './lib/verifiedImportRegistry';
-import { fixtureHeight, fixturePlacementMode, applyFixturePatch, detachChildren, hasGroundedGeometricSupport, hasValidWallFixtureHost, isSupportFixture, isSurfacePlaceable, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureWallGap, planFloorFixtureReferenceAlignment, type FloorFixtureReferenceDatum, planSurfaceFixtureEdgeAlignment, type SurfaceAlignMode, planSurfaceFixtureSideDuplicate, type SurfaceDuplicateSide, planSurfaceFixtureCenterTransfer, placeFixtureOnSupport } from './lib/fixturePlacement';
+import { fixtureHeight, fixturePlacementMode, applyFixturePatch, detachChildren, hasGroundedGeometricSupport, hasValidWallFixtureHost, isSupportFixture, isSurfacePlaceable, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureWallGap, planFloorFixtureReferenceAlignment, type FloorFixtureReferenceDatum, planSurfaceFixtureEdgeAlignment, type SurfaceAlignMode, planSurfaceFixtureSideDuplicate, type SurfaceDuplicateSide, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, placeFixtureOnSupport } from './lib/fixturePlacement';
 import { findFreeFixturePlacement, type FixturePlacementContext, type FixturePlacementResult } from './lib/fixtureAutoPlacement';
 import { normalizeLevelPatch, selectionLevelId, type LevelEntityCollections } from './lib/levels';
 import {
@@ -1063,12 +1063,20 @@ export default function App() {
   const updateFixtureCommit = useCallback(
     (id: string, patch: Partial<Fixture>) => {
       if (activeLevelIsLocked()) return;
+      const current=presentRef.current;
+      const fixture=current.fixtures.find(item=>item.id===id&&item.levelId===resolvedActiveLevelId);
+      if(fixture&&isSurfacePlaceable(fixture)&&fixture.supportFixtureId&&Object.keys(patch).length===1&&patch.rotation!==undefined){
+        if(patch.rotation===fixture.rotation)return;
+        const candidate=planSurfaceFixtureInPlaceRotation(fixture,current.fixtures,patch.rotation);
+        if(!candidate){void showAlert({title:'指定角で台上回転できません',message:'天板外形、支持関係、同じ天板上の他機器の位置を確認してください。',impact:'元の中心・寸法・回転・支持面は変更していません。',recovery:'回転角度を変えるか、台上の空きを確保してください。',tone:'warning'});return;}
+        void commit({fixtures:current.fixtures.map(item=>item.id===id?candidate:item)});return;
+      }
       commit(
         { fixtures: applyFixturePatch(presentRef.current.fixtures, id, patch, resolvedActiveLevelId) },
         `fixture:${id}:${Object.keys(patch).join(',')}`,
       );
     },
-    [activeLevelIsLocked, commit, resolvedActiveLevelId],
+    [activeLevelIsLocked, commit, resolvedActiveLevelId, showAlert],
   );
 
   const handlePreciseFixtureNudge = useCallback((id:string,axis:'x'|'y',millimeters:number) => {

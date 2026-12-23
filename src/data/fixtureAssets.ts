@@ -33,6 +33,14 @@ export const ASSET_CATEGORY_ORDER: AssetCategory[] = ['pos', 'kitchen', 'refrige
 
 export const FIXTURE_ASSET_PRESETS: FixtureAssetPreset[] = [
   {
+    id: 'maruzen-mef5tae', category: 'kitchen',
+    label: 'MEF-5TAE 卓上電気フライヤー（空槽・固定外観）',
+    manufacturer: 'マルゼン', model: 'MEF-5TAE', kind: 'custom',
+    widthMm: 300, depthMm: 420, heightMm: 200, color: '#aeb8ba',
+    sourceUrl: 'https://www.maruzen-kitchen.co.jp/pdf/syouninzu/MEF-5TAE.pdf#page=1',
+    sourceNote: 'メーカー承認図の公称外寸300×420×200mm。乾いた空槽の独自外観近似。加熱・油量・電源・消防・設置条件は未認証。',
+  },
+  {
     id: 'yamato-uds211w10-min168',
     category: 'kitchen',
     label: 'UDS-211W-10 上皿はかり（最低高固定・無表示）',
@@ -952,6 +960,7 @@ export interface AssetRenderProfile {
 }
 
 const ASSET_RENDER_PROFILES: Record<string, AssetRenderProfile> = {
+  'maruzen-mef5tae': { shapeKey: 'fryer-counter', placementMode: 'surface' },
   'yamato-uds211w10-min168': { shapeKey: 'digital-scale-counter', placementMode: 'surface' },
   'hoshizaki-diw30ap': { shapeKey: 'water-dispenser-counter', placementMode: 'surface' },
   'tiger-jno-a361xs': { shapeKey: 'rice-cooker-closed', placementMode: 'surface' },

@@ -392,7 +392,8 @@ export type FixtureShapeKey =
   | 'dishwasher-undercounter'
   | 'rice-cooker-closed'
   | 'water-dispenser-counter'
-  | 'digital-scale-counter';
+  | 'digital-scale-counter'
+  | 'fryer-counter';
 
 export type FixturePlacementMode = 'floor' | 'surface' | 'ceiling' | 'wall';
 

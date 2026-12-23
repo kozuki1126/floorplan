@@ -2755,6 +2755,7 @@ const FAST_BUILTIN_PREVIEW_SPECS = Object.freeze([
   { presetId: 'tiger-jno-a361xs', lod: 'far' as const, revision: '0.1.1', triangles: 488, draws: 3 },
   { presetId: 'hoshizaki-diw30ap', lod: 'far' as const, revision: '0.1.2', triangles: 492, draws: 4 },
   { presetId: 'yamato-uds211w10-min168', lod: 'far' as const, revision: '0.1.2', triangles: 308, draws: 4 },
+  { presetId: 'maruzen-mef5tae', lod: 'far' as const, revision: '0.1.2', triangles: 472, draws: 4 },
 ]);
 
 /** Only a canonical linked bundled asset can request an optional fast preview; document metadata
@@ -2780,13 +2781,14 @@ export function planFastBuiltinFixtureImports(fixtures: Fixture[], fixtureTypes:
     const requests=candidates.flatMap(request=>{
       const {asset:selected,fixture}=request;
       const link=links.find(({asset:linked})=>!!selected&&selected.id===linked.id&&selected.storageKey===linked.storageKey&&selected.byteLength===linked.byteLength&&selected.mimeType===linked.mimeType);
-      if(!link||((pairedPos||presetId==='tanico-tic-a2cpi'||presetId==='toto-ls705-nw1'||presetId==='hoshizaki-hmn18d'||presetId==='tiger-jno-a361xs'||presetId==='hoshizaki-diw30ap'||presetId==='yamato-uds211w10-min168')&&(fixturePlacementMode(fixture)!=='surface'||!hasGroundedGeometricSupport(fixture,fixtures))))return [];
+      if(!link||((pairedPos||presetId==='tanico-tic-a2cpi'||presetId==='toto-ls705-nw1'||presetId==='hoshizaki-hmn18d'||presetId==='tiger-jno-a361xs'||presetId==='hoshizaki-diw30ap'||presetId==='yamato-uds211w10-min168'||presetId==='maruzen-mef5tae')&&(fixturePlacementMode(fixture)!=='surface'||!hasGroundedGeometricSupport(fixture,fixtures))))return [];
       if(presetId==='panasonic-cslx903d2'&&(!wallContext||!wallContext.levels.some(level=>level.id===fixture.levelId)||!hasValidWallFixtureHost(fixture,wallContext.walls,levelHeight(wallContext.levels,fixture.levelId,wallContext.defaultStoreyHeight),wallContext.ceilings,wallContext.openings??[])))return [];
       if(presetId==='hoshizaki-im25m2'&&!isKnownMeasuredIceMakerProxy(fixture))return [];
       if(presetId==='hoshizaki-jwe400tuc'&&!isKnownMeasuredDishwasherProxy(fixture))return [];
       if(presetId==='tiger-jno-a361xs'&&knownMeasuredSanitaryProxy(fixture,fixtures)!=='rice-cooker-closed')return [];
       if(presetId==='hoshizaki-diw30ap'&&knownMeasuredSanitaryProxy(fixture,fixtures)!=='water-dispenser-counter')return [];
       if(presetId==='yamato-uds211w10-min168'&&knownMeasuredSanitaryProxy(fixture,fixtures)!=='digital-scale-counter')return [];
+      if(presetId==='maruzen-mef5tae'&&knownMeasuredSanitaryProxy(fixture,fixtures)!=='fryer-counter')return [];
       if(presetId==='mitsubishi-pl-zrp80ea-plp-p160ewf-panel'&&(!wallContext||!wallContext.levels.some(level=>level.id===fixture.levelId)||!hasValidCeilingPanelHost(fixture,levelHeight(wallContext.levels,fixture.levelId,wallContext.defaultStoreyHeight),wallContext.ceilings)))return [];
       const allowed=pairedPos?options.filter(option=>option.spec.revision===link.revision):options;
       return allowed.length?[{request,options:allowed,cheap:[...allowed].sort((a,b)=>a.spec.triangles-b.spec.triangles||a.spec.draws-b.spec.draws||a.asset.byteLength-b.asset.byteLength)}]:[];
@@ -2993,6 +2995,8 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
   const cameraRef = useRef<THREE.PerspectiveCamera | THREE.OrthographicCamera | null>(null);
   const controlsRef = useRef<OrbitControls | null>(null);
   const modelRootRef = useRef<THREE.Group | null>(null);
+  const focusNearRef=useRef<{request:(id:string)=>void;clear:()=>void}|null>(null);
+  const focusNearBusy=useRef(false);
   const helperRootRef = useRef<THREE.Group | null>(null);
   const selectionRootRef = useRef<THREE.Group | null>(null);
   const validationCameraJumpRef = useRef<ValidationFocus | null>(null);
@@ -3068,6 +3072,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
     controls.enablePan=!overviewLockRef.current&&cameraPreset!=='walk';
     const canvas=rendererRef.current?.domElement;if(canvas)canvas.dataset.cameraOverviewLock=String(overviewLockRef.current);
     if(overviewLockRef.current){
+      focusNearRef.current?.clear();
       const bounds=collectRenderableBounds(modelRootRef.current,projectRef.current);
       if(!inspectCameraBoundsFraming(camera,bounds).safeContainsBounds){
         const fit=fitCameraForBounds(camera,projectRef.current,cameraPreset,bounds);controls.target.copy(fit.target);controls.maxDistance=fit.maxDistance;controls.update();
@@ -3791,6 +3796,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
     let controlGestureActive = false;
     let overviewGesture:{bounds:THREE.Box3;pose:OverviewCameraPose}|null=null;
     const onControlStart = () => {
+      focusNearRef.current?.clear();
       controlGestureActive = true;
       overviewGesture=null;
       if(overviewLockRef.current){
@@ -5012,6 +5018,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
       canvas.dataset.fastBuiltinDraws = '0';
       canvas.dataset.fastBuiltinBytes = '0';
       canvas.dataset.fastBuiltinDarkFillMaterials = '0';
+      delete canvas.dataset.focusNativeLod;delete canvas.dataset.focusNativeFixtureId;
       delete canvas.dataset.fastBuiltinVariant;
       delete canvas.dataset.fastBuiltinProofRenderMs;
       delete canvas.dataset.fastBuiltinProofWebglError;
@@ -5126,6 +5133,58 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
         }
       }
     };
+    // Strict single-model focus pilot. The baseline plan and decoder cache are untouched.
+    let focusEpoch=0;
+    let promoted:{far:THREE.Group;near:THREE.Group;source:THREE.Group}|null=null;
+    const publishFocus=(visible:THREE.Group,mode:string)=>{
+      if(!canvas)return;
+      canvas.dataset.focusNativeLod=mode;
+      canvas.dataset.fastBuiltinTriangles=String(visible.userData.fastBuiltinRenderTriangles);
+      canvas.dataset.fastBuiltinSourceTriangles=String(visible.userData.importedAssetRenderedTriangleCount);
+      canvas.dataset.fastBuiltinDraws=String(visible.userData.fastBuiltinDraws);
+      canvas.dataset.fastBuiltinBytes=String(visible.userData.fastBuiltinBytes);
+    };
+    const clearFocus=()=>{
+      focusEpoch++;
+      if(promoted){
+        const {far,near,source}=promoted;promoted=null;
+        unregisterLevelPresentationRoot(levelPresentationRef.current,near);
+        root.remove(near);disposeObject(near);disposeObject(source,true);
+        if(modelRootRef.current===root&&!cancelled){if(far.parent!==root)attachImportedFixtureRootDeterministically(root,far);refreshLevelPresentation();publishFocus(far,'far');}
+      }
+      if(canvas)delete canvas.dataset.focusNativeFixtureId;
+    };
+    const requestFocus=(id:string)=>{
+      if(cancelled||focusNearBusy.current||!fastBuiltinReady||importRequests.length!==1||fixturesRef.current.length>2||loadedImportedRoots.length!==1)return;
+      const far=loadedImportedRoots[0],req=importRequests[0];
+      const asset=builtinAssetForPreset('yamato-uds211w10-min168','near','0.1.2');
+      if(!asset||req.fixture.id!==id||far.parent!==root||far.userData.importedAssetVerifiedPresetId!=='yamato-uds211w10-min168'||far.userData.importedAssetVerifiedLod!=='far'||!canStageFocusedScaleNear(1,far.userData.fastBuiltinBytes,far.userData.fastBuiltinRenderTriangles,far.userData.fastBuiltinDraws))return;
+      const epoch=++focusEpoch;
+      focusNearBusy.current=true;
+      const current=()=>!cancelled&&epoch===focusEpoch&&modelRootRef.current===root&&far.parent===root&&!overviewLockRef.current&&canvas?.dataset.selectionFitFixtureId===id&&!pendingQualityFrameRef.current&&qualityStateKeyRef.current===qualityStateKey;
+      void (async()=>{
+        let source:THREE.Group|undefined,near:THREE.Group|undefined;
+        try{
+          const blob=await getAssetBlob(asset.storageKey);if(!blob||!current())return;
+          source=await parseImportedGltfBuffer(await blob.arrayBuffer());if(!current())return;
+          const verified=verifiedNativeScenes.get(source);
+          if(verified?.sha256!=='7327b6714950bd1367b15df35515a2dd875ae757ec32f4a800c2344d7fc8e924')throw Error('focus near identity');
+          const fixture=fixturesRef.current.find(f=>f.id===id);if(!fixture||knownMeasuredSanitaryProxy(fixture,fixturesRef.current)!=='digital-scale-counter')return;
+          near=createImportedFixtureRoot(source,fixture,req.type,asset,projectRef.current,levels,fixturesRef.current,ceilingsRef.current,rendererRef.current?.capabilities.getMaxAnisotropy()??1,walls,openings);
+          prepareFastBuiltinPreview(near,true,true);
+          const renderer=rendererRef.current,camera=cameraRef.current,scene=sceneRef.current;if(!renderer||!camera||!scene)return;
+          await renderer.compileAsync(near,camera,scene);if(!current())return;
+          promoted={far,near,source};near=undefined;source=undefined;
+          unregisterLevelPresentationRoot(levelPresentationRef.current,far);root.remove(far);
+          attachImportedFixtureRootDeterministically(root,promoted.near);applySectionBox(promoted.near,sectionBoxRef.current,projectRef.current);
+          refreshLevelPresentation();const gl=renderer.getContext();renderer.render(scene,camera);
+          if(gl.isContextLost()||gl.getError()!==gl.NO_ERROR||renderer.info.render.calls<=0)throw Error('focus near WebGL proof');
+          publishFocus(promoted.near,'near');if(canvas)canvas.dataset.focusNativeFixtureId=id;
+        }catch{clearFocus();}finally{if(near)disposeObject(near);if(source)disposeObject(source,true);focusNearBusy.current=false;}
+      })();
+    };
+    const focusController={request:requestFocus,clear:clearFocus};
+    focusNearRef.current=focusController;
     const work = (fastBuiltinReady ? settleFastBuiltinPreviews(importRequests, loadImport, () => cancelled) : Promise.allSettled(importRequests.map(loadImport))).then((results) => {
       if (cancelled) return;
       const failed = results.filter((result) => result.status === 'rejected').length;
@@ -5134,6 +5193,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
     });
     const cancelReadiness = fastBuiltinReady ? () => undefined : sceneReadiness.track(work, { onCancel: () => { cancelled = true; } });
     return () => {
+      clearFocus();if(focusNearRef.current===focusController)focusNearRef.current=null;
       cancelled = true;
       cancelReadiness();
       loadedImportedRoots.forEach((importedRoot) => {
@@ -5576,8 +5636,10 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
     if(canvas&&canvas.dataset.selectionFitFixtureId&&canvas.dataset.selectionFitFixtureId!==focusableFixture?.id){
       delete canvas.dataset.selectionFitFixtureId;delete canvas.dataset.selectionFitContainsBounds;delete canvas.dataset.selectionFitDirection;
     }
+    focusNearRef.current?.clear();
   },[focusableFixture?.id]);
   const focusSelectedFixture=(front=false)=>{
+    focusNearRef.current?.clear();
     const camera=cameraRef.current,controls=controlsRef.current;
     if(!camera||!controls||!focusableFixture)return;
     const bounds=measuredFixtureFocusBounds(focusableFixture,project,levels,fixtures,ceilings);
@@ -5593,6 +5655,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
   };
 
   const setPreset = (preset: CameraPreset) => {
+    focusNearRef.current?.clear();
     const camera = cameraRef.current;
     const controls = controlsRef.current;
     cameraUserAdjustedRef.current = false;
@@ -5624,6 +5687,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
         return;
       }
       if (key === 'home') {
+        focusNearRef.current?.clear();
         event.preventDefault();
         event.stopPropagation();
         cameraUserAdjustedRef.current = false;
@@ -5633,6 +5697,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
       }
       const overviewPose=overviewLockRef.current?captureOverviewCameraPose(camera,controls.target):null;
       if (!apply3DKeyboardCameraCommand(camera, controls.target, event.key, controls.minDistance, controls.maxDistance)) return;
+      focusNearRef.current?.clear();
       if(overviewPose)enforceOverviewCameraPose(camera,controls.target,collectRenderableBounds(modelRootRef.current,activeProject),overviewPose);
       event.preventDefault();
       event.stopPropagation();
@@ -6005,6 +6070,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
         <button className={cameraPreset === 'front' ? 'icon-tool active' : 'icon-tool'} type="button" aria-label="正面表示" aria-pressed={cameraPreset === 'front'} title="正面（自動カットアウェイ）" onClick={() => setPreset('front')}><View size={15} /></button>
         {interactionMode==='viewing'&&cameraPreset!=='walk'&&<>{(['front','right','left','front-right'] as const).map(side=>{const label=side==='front'?'正面':side==='right'?'右側':side==='left'?'左側':'正面・右側';const active=frontWallCutaway===side;return <button key={side} type="button" className={active?'icon-tool active':'icon-tool'} aria-label={`${label}壁のみ一時非表示`} aria-pressed={active} title={`${label}外壁のみ一時非表示（閲覧専用・図面やGLBは変更しません）`} data-front-wall-cutaway={side==='front'?(active?'active':'inactive'):undefined} data-side-wall-cutaway={side!=='front'?`${side}:${active?'active':'inactive'}`:undefined} onClick={()=>setFrontWallCutaway(value=>value===side?null:side)}><EyeOff size={15}/>{side!=='front'&&<span aria-hidden="true">{side==='right'?'右':side==='left'?'左':'角'}</span>}</button>;})}</>}
         {interactionMode==='viewing'&&cameraPreset!=='walk'&&<button type="button" className="icon-tool" aria-label="選択什器にフォーカス" title="選択した什器の実寸範囲にカメラを合わせる（全景保持を解除して使用）" disabled={!focusableFixture} onClick={()=>focusSelectedFixture()}><View size={15}/><span aria-hidden="true">選</span></button>}
+        {fastBuiltinReady&&focusableFixture?.assetPresetId==='yamato-uds211w10-min168'&&fixtures.length<=2&&<button type="button" className="icon-tool" aria-label="選択はかりの近景詳細" title="単体検証用近景（原寸・予算確認、全景で元に戻ります）" onClick={()=>{focusSelectedFixture(true);focusNearRef.current?.request(focusableFixture.id);}}><View size={15}/><span aria-hidden="true">詳</span></button>}
         {interactionMode==='viewing'&&cameraPreset!=='walk'&&<button type="button" className="icon-tool" aria-label="選択什器の正面にフォーカス" title="選択什器の配置向きの正面を拡大（閲覧専用。遮蔽物は非表示にしません）" disabled={!focusableFixture} onClick={()=>focusSelectedFixture(true)}><View size={15}/><span aria-hidden="true">前</span></button>}
         {interactionMode==='viewing'&&cameraPreset!=='walk'&&<button type="button" className={overviewLock?'icon-tool active':'icon-tool'} aria-label="全景保持" title="全景を画面内に保持（解除すると部分拡大できます）" aria-pressed={overviewLock} onClick={()=>setOverviewLock(v=>!v)}><Scan size={15}/><span aria-hidden="true">全</span></button>}
         <button className={cameraPreset === 'walk' ? 'icon-tool active' : 'icon-tool'} type="button" aria-label="ウォークスルー表示" aria-pressed={cameraPreset === 'walk'} title="ウォークスルー（WASD/矢印、Shiftで速歩）" onClick={() => setPreset('walk')}><Footprints size={15} /></button>
@@ -11342,7 +11408,7 @@ const FAST_DINING_TABLE_LIMIT_PER_LEVEL = 24;
 /** One unit tabletop preserves the fixture's W/D/H exactly. Tucked chairs are visual context,
  * not additional authored fixtures, clearances or seat records. A single colored static mesh
  * per table kind gives independent readable components without a draw per chair or leg. */
-export function createFastDiningTableGeometry(kind: 'table2' | 'table4' | 'counter' | 'chair' | 'chair-counter-high' | 'ice-maker-undercounter' | 'dishwasher-undercounter' | 'water-dispenser-counter' | 'digital-scale-counter'): THREE.BufferGeometry {
+export function createFastDiningTableGeometry(kind: 'table2' | 'table4' | 'counter' | 'chair' | 'chair-counter-high' | 'ice-maker-undercounter' | 'dishwasher-undercounter' | 'water-dispenser-counter' | 'digital-scale-counter' | 'fryer-counter'): THREE.BufferGeometry {
   const parts: THREE.BufferGeometry[] = [];
   const box = (width: number, height: number, depth: number, x: number, y: number, z: number, shade: number, yaw = 0, offsetX = 0, offsetZ = 0) => {
     const part = new THREE.BoxGeometry(width,height,depth);
@@ -11390,6 +11456,13 @@ export function createFastDiningTableGeometry(kind: 'table2' | 'table4' | 'count
     box(.72,.12,.018,0,.05,-.491,.26);
     box(.54,.055,.007,0,.06,-.4965,.51);
     box(.78,.16,.74,0,.31,.05,.65);
+  } else if(kind==='fryer-counter'){
+    // Empty illustrative trough, measured body; no oil, food or operating state.
+    box(1,.60,1,0,-.20,0,.70);
+    for(const x of [-.455,.455])box(.09,.40,1,x,.30,0,.93);
+    box(.82,.40,.10,0,.30,.45,.93);
+    box(.82,.40,.10,0,.30,-.45,.90);
+    box(.76,.05,.72,0,.125,0,.35);
   } else if(kind==='counter'){
     box(1,.09,1,0,.455,0,1);
     box(.90,.72,.72,0,.05,0,.60);
@@ -11465,11 +11538,11 @@ export function isKnownMeasuredDishwasherProxy(fixture:Fixture):boolean{
   const {width,depth,height}=manifest.dimensionsMm;
   return [[fixture.width,width],[fixture.depth,depth],[fixture.height??FIXTURE_KINDS.custom.height,height]].every(([v,mm])=>Number.isFinite(v)&&Math.abs(v*1000-mm)<=1+1e-9);
 }
-type SanitaryEnvelopeShape='washbasin-vessel'|'toilet-tankless-closed'|'rice-cooker-closed'|'water-dispenser-counter'|'digital-scale-counter';
+type SanitaryEnvelopeShape='washbasin-vessel'|'toilet-tankless-closed'|'rice-cooker-closed'|'water-dispenser-counter'|'digital-scale-counter'|'fryer-counter';
 /** Unit envelope proxy, not manufacturer appearance or plumbing. Closed toilet has no
  * separate cistern or open bowl; basin has a simple open well and no fittings. */
 export function createSanitaryEnvelopeGeometry(shape:SanitaryEnvelopeShape,centered=false,segments=32):THREE.BufferGeometry{
-  if(shape==='water-dispenser-counter'||shape==='digital-scale-counter'){const geometry=createFastDiningTableGeometry(shape);if(!centered)geometry.translate(0,.5,0);geometry.computeBoundingBox();return geometry;}
+  if(shape==='water-dispenser-counter'||shape==='digital-scale-counter'||shape==='fryer-counter'){const geometry=createFastDiningTableGeometry(shape);if(!centered)geometry.translate(0,.5,0);geometry.computeBoundingBox();return geometry;}
   const points=shape==='washbasin-vessel'
     ?[[0,0],[.33,0],[.43,.25],[.5,.85],[.5,1],[.42,1],[.39,.82],[.29,.22],[0,.22]]
     :shape==='rice-cooker-closed'
@@ -11487,14 +11560,15 @@ function knownMeasuredSanitaryProxy(fixture:Fixture,fixtures:Fixture[]):Sanitary
   const rice=fixture.assetPresetId==='tiger-jno-a361xs'&&fixture.kind==='custom';
   const water=fixture.assetPresetId==='hoshizaki-diw30ap'&&fixture.kind==='custom';
   const scale=fixture.assetPresetId==='yamato-uds211w10-min168'&&fixture.kind==='custom';
-  if(!vessel&&!toilet&&!rice&&!water&&!scale)return null;
-  const manifest=builtinManifestForPreset(fixture.assetPresetId!,'far',water||scale?'0.1.2':vessel||rice?'0.1.1':'0.1.0');
+  const fryer=fixture.assetPresetId==='maruzen-mef5tae'&&fixture.kind==='custom';
+  if(!vessel&&!toilet&&!rice&&!water&&!scale&&!fryer)return null;
+  const manifest=builtinManifestForPreset(fixture.assetPresetId!,'far',water||scale||fryer?'0.1.2':vessel||rice?'0.1.1':'0.1.0');
   if(!manifest||manifest.fidelity.dimensions!=='manufacturer-listing-verified'||manifest.coordinateSystem.anchor!=='support-plane-centered'||fixturePlacementMode(fixture)!==manifest.placementMode)return null;
   const near=(v:number,mm:number)=>Number.isFinite(v)&&Math.abs(v*1000-mm)<=1+1e-9;
   const size=manifest.dimensionsMm;
   if(!near(fixture.width,size.width)||!near(fixture.depth,size.depth)||!near(fixture.height??FIXTURE_KINDS[fixture.kind].height,size.height))return null;
-  if((vessel||rice||water||scale)&&!hasGroundedGeometricSupport(fixture,fixtures))return null;
-  return vessel?'washbasin-vessel':rice?'rice-cooker-closed':water?'water-dispenser-counter':scale?'digital-scale-counter':'toilet-tankless-closed';
+  if((vessel||rice||water||scale||fryer)&&!hasGroundedGeometricSupport(fixture,fixtures))return null;
+  return vessel?'washbasin-vessel':rice?'rice-cooker-closed':water?'water-dispenser-counter':scale?'digital-scale-counter':fryer?'fryer-counter':'toilet-tankless-closed';
 }
 /** Up to eleven draw units per level: ordinary body/outline, six shared furniture/appliance and
  * two explicit measured sanitary batches, plus editing front cue. All share 24 enriched cap. */
@@ -11585,7 +11659,7 @@ export function createFastFixtureBatch(
     body.userData={selectableType:'fixture',fastFixtureBatch:true,fixtureIds:dining.map(f=>f.id),hiddenFixtureIds:[],fastFurnitureKind:kind,fastMeasuredProxyFixtureIds:dining.filter(f=>measuredChairIds.has(f.id)||measuredHighChairIds.has(f.id)||measuredIceMakerIds.has(f.id)||measuredDishwasherIds.has(f.id)).map(f=>f.id),fastDiningTableKind:kind==='table2'||kind==='table4'?kind:undefined,fastDiningSeatCount:kind==='table4'?4:kind==='table2'?2:kind==='chair'||kind==='chair-counter-high'?1:0,semanticColorFloor:.42,semanticColorCeiling:.72};
     root.add(body);updateFastFixtureBatchMesh(body,fixtures,project,ceilings);
   }
-  for(const shape of ['washbasin-vessel','toilet-tankless-closed','rice-cooker-closed','water-dispenser-counter','digital-scale-counter'] as const){
+  for(const shape of ['washbasin-vessel','toilet-tankless-closed','rice-cooker-closed','water-dispenser-counter','digital-scale-counter','fryer-counter'] as const){
     const members=fixtures.filter(f=>sanitary.get(f.id)===shape&&enriched.has(f.id));
     if(!members.length)continue;
     const body=new THREE.InstancedMesh(createSanitaryEnvelopeGeometry(shape,true,16),new THREE.MeshBasicMaterial({color:'#ffffff',vertexColors:true,toneMapped:false}),members.length);
@@ -12750,7 +12824,7 @@ function buildProfiledFixture(
   floorContacts: boolean,
   contactShadowBudget: ContactShadowBudget,
 ): boolean {
-  if(shapeKey==='ice-maker-undercounter'||shapeKey==='dishwasher-undercounter'||shapeKey==='water-dispenser-counter'||shapeKey==='digital-scale-counter'){
+  if(shapeKey==='ice-maker-undercounter'||shapeKey==='dishwasher-undercounter'||shapeKey==='water-dispenser-counter'||shapeKey==='digital-scale-counter'||shapeKey==='fryer-counter'){
     const appliance=new THREE.Mesh(createFastDiningTableGeometry(shapeKey),new THREE.MeshStandardMaterial({color:'#c8cccb',vertexColors:true,roughness:.68,metalness:.22}));
     appliance.scale.set(w,h,d);appliance.position.y=h/2;add(appliance);return true;
   }
@@ -16640,8 +16714,10 @@ export function fastBuiltinPreviewEmissive(color:THREE.Color,presetId:string,ena
   return emissive;
 }
 
-export function prepareFastBuiltinPreview(root: THREE.Group, enableDarkFill=true): void {
-  const spec = FAST_BUILTIN_PREVIEW_SPECS.find(item => root.userData.importedAssetVerifiedPresetId === item.presetId && root.userData.importedAssetVerifiedLod === item.lod
+export function canStageFocusedScaleNear(models:number,bytes:number,triangles:number,draws:number):boolean{return models===1&&[bytes,triangles,draws].every(v=>Number.isFinite(v)&&v>=0)&&bytes+64440<=FAST_BUILTIN_PREVIEW_BUDGET.bytes&&triangles+1260<=FAST_BUILTIN_PREVIEW_BUDGET.triangles&&draws+4<=FAST_BUILTIN_PREVIEW_BUDGET.draws;}
+export function prepareFastBuiltinPreview(root: THREE.Group, enableDarkFill=true,focusedScaleNear=false): void {
+  const specs=focusedScaleNear?[{presetId:'yamato-uds211w10-min168',lod:'near' as const,revision:'0.1.2',triangles:1260,draws:4}]:FAST_BUILTIN_PREVIEW_SPECS;
+  const spec = specs.find(item => root.userData.importedAssetVerifiedPresetId === item.presetId && root.userData.importedAssetVerifiedLod === item.lod
     && root.userData.importedAssetVerifiedSha256===builtinManifestForPreset(item.presetId,item.lod,item.revision)?.sha256);
   const asset = spec && builtinAssetForPreset(spec.presetId, spec.lod, spec.revision);
   const manifest = spec && builtinManifestForPreset(spec.presetId, spec.lod, spec.revision);

@@ -3,6 +3,7 @@ import {splitWallElevationVectors} from './wallElevationVectors';
 import { buildWallElevationSvg } from './wallElevationSvg';
 import { equipmentScheduleEntries,paginateEquipmentTable } from './equipmentSchedule';
 import { fixtureDrawingMount } from './fixtureDrawingMount';
+import { measureSurfaceFixtureSupport } from './fixturePlacement';
 import { jsPDF } from 'jspdf';
 import JSZip from 'jszip';
 import { storeTypeLabel, zoneKindLabel } from '../data/templates';
@@ -631,6 +632,9 @@ export function dxfBlob(floorplan: FloorplanDocument, options: Pick<PlanSvgOptio
   push(0, 'ENDTAB');
   const layers: Array<[string, number, string]> = [
     ['SHELL', 7, 'CONTINUOUS'], ['SHELL_VOID', 8, 'CONTINUOUS'], ['ZONE', 3, 'CONTINUOUS'], ['FIXTURE', 5, 'CONTINUOUS'],
+    ['FIXTURE_WALL_PROJECTION', 4, 'DASHED'], ['FIXTURE_WALL_UNVERIFIED', 1, 'DASHED'],
+    ['FIXTURE_SURFACE', 6, 'CONTINUOUS'], ['FIXTURE_SURFACE_UNVERIFIED', 1, 'DASHED'],
+    ['FIXTURE_CEILING_PROJECTION', 8, 'DASHED'],
     ['OBSTACLE', 1, 'CONTINUOUS'], ['CEILING', 8, 'DASHED'], ['WALL_EXISTING', 8, 'CENTER'],
     ['WALL_NEW', 7, 'CONTINUOUS'], ['WALL_DEMOLISH', 1, 'DASHED'], ['WALL_CENTER', 8, 'CENTER'],
     ['OPENING_DOOR', 3, 'CONTINUOUS'], ['OPENING_WINDOW', 4, 'CONTINUOUS'], ['OPENING_PASSAGE', 6, 'CONTINUOUS'],
@@ -838,7 +842,24 @@ export function dxfBlob(floorplan: FloorplanDocument, options: Pick<PlanSvgOptio
     polyline('ZONE', zonePolygon(zone));
     text('TEXT', zone.x + 0.2, zone.y + zone.depth / 2, Math.max(0.18, Math.min(0.35, zone.depth * 0.2)), `ZONE_${index + 1} ${zone.name} ${zoneArea(zone).toFixed(1)}m2`, `ZONE_${index + 1} ${zoneArea(zone).toFixed(1)}m2`);
   });
-  fixtures.forEach((fixture) => polyline('FIXTURE', fixturePolygon(fixture)));
+  // Keep the authored XY outline exactly as before; non-floor equipment is a
+  // separate projection layer rather than masquerading as occupied floor area.
+  // A host or support is a geometry check only, not installation approval.
+  fixtures.forEach((fixture) => {
+    const mount=fixtureDrawingMount(fixture,fixtures,walls,ceilings,level?.height??project.ceilingHeight,openings);
+    const surface=mount.mode==='surface'?measureSurfaceFixtureSupport(fixture,fixtures):null;
+    const layer=mount.mode==='wall'?(mount.validWallHost?'FIXTURE_WALL_PROJECTION':'FIXTURE_WALL_UNVERIFIED')
+      :mount.mode==='surface'?(surface?.status==='grounded'?'FIXTURE_SURFACE':'FIXTURE_SURFACE_UNVERIFIED')
+      :mount.mode==='ceiling'?'FIXTURE_CEILING_PROJECTION':'FIXTURE';
+    polyline(layer,fixturePolygon(fixture));
+    if(mount.mode==='wall'){
+      const base=mount.referenceBaseMm===null?'UNKNOWN':String(mount.referenceBaseMm);
+      push(999,dxfAsciiText(`FIXTURE_MOUNT ID ${fixture.id} LAYER ${layer} HOST ${mount.hostId||'UNKNOWN'} SIDE ${mount.hostSide??'UNKNOWN'} FL_BASE_MM ${base} GEOMETRY_ONLY`,`FIXTURE_MOUNT LAYER ${layer} FL_BASE_MM ${base} GEOMETRY_ONLY`));
+    }else if(mount.mode==='surface'){
+      const base=surface?.bottomElevation!=null?String(Math.round(surface.bottomElevation*1000)):'UNKNOWN';
+      push(999,dxfAsciiText(`FIXTURE_MOUNT ID ${fixture.id} LAYER ${layer} SUPPORT ${surface?.supportId||'UNKNOWN'} FL_BASE_MM ${base} GEOMETRY_ONLY`,`FIXTURE_MOUNT LAYER ${layer} FL_BASE_MM ${base} GEOMETRY_ONLY`));
+    }
+  });
   obstacles.forEach((obstacle) => {
     rect('OBSTACLE', obstacle.x, obstacle.y, obstacle.width, obstacle.depth);
     line('OBSTACLE', { x: obstacle.x, y: obstacle.y }, { x: obstacle.x + obstacle.width, y: obstacle.y + obstacle.depth });

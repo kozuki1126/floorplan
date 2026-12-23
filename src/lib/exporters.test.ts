@@ -8,6 +8,8 @@ import { buildOpeningPlanGeometry, type DraftSegment2D } from './openingGeometry
 import { makeDocument, parseDocument } from './storage';
 import { deriveVerticalConnectionDesign } from './verticalCirculationDesign';
 import { resolveVerticalPlanGeometryMm } from './verticalPlanGeometry2D';
+import { fixturePolygon } from './geometry';
+import { planWallFixturePlacement } from './fixturePlacement';
 
 function validPngBlob(): Blob {
   return new Blob([new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])], { type: 'image/png' });
@@ -1091,4 +1093,35 @@ describe('full-document drawing exporters', () => {
       expect(readme).not.toContain('models/scene.glb');
     }
   });
+});
+
+it('keeps exact DXF equipment outlines on explicit floor, attached and unverified projection layers',async()=>{
+  const project=createDefaultProject('retail');
+  const doc=makeDocument(project,[],[],[]);
+  const level=doc.levels[0]!;
+  const wall:Wall={id:'mount-wall',levelId:level.id,name:'Wall',start:{x:1,y:2},end:{x:8,y:2},height:2.8,thickness:.12,baseOffset:0,phase:'new',locked:false};
+  const floor:Fixture={id:'counter',levelId:level.id,kind:'counter',name:'Counter',color:'#777777',x:2,y:4,width:1.5,depth:.8,height:.9,rotation:0,locked:false,placementMode:'floor'};
+  const surface:Fixture={...floor,id:'pos',kind:'register',x:2.2,y:4.2,width:.36,depth:.368,height:.332,placementMode:'surface',supportFixtureId:floor.id};
+  const missingSurface={...surface,id:'pos-missing',x:6,supportFixtureId:'missing'};
+  const ac:Fixture={...floor,id:'ac',kind:'aircon',x:3,y:2,width:.799,depth:.385,height:.295,placementMode:'wall',wallMountBaseElevation:2.2};
+  const hosted=planWallFixturePlacement(ac,wall,level.height)!;
+  expect(hosted).toBeDefined();
+  const unverified={...hosted,id:'ac-missing',hostWallId:'missing',x:7,y:4};
+  const ceiling:Fixture={...ac,id:'ceiling-unit',x:5,y:5,placementMode:'ceiling'};
+  doc.walls=[wall];doc.fixtures=[floor,surface,missingSurface,hosted,unverified,ceiling];
+  const source=await dxfBlob(doc).text(),lines=dxfLines(source);
+  for(const [fixture,layer] of [[floor,'FIXTURE'],[surface,'FIXTURE_SURFACE'],[missingSurface,'FIXTURE_SURFACE_UNVERIFIED'],[hosted,'FIXTURE_WALL_PROJECTION'],[unverified,'FIXTURE_WALL_UNVERIFIED'],[ceiling,'FIXTURE_CEILING_PROJECTION']] as const){
+    const actual=lines.filter(l=>l.layer===layer);
+    const points=fixturePolygon(fixture);
+    expect(actual,layer).toHaveLength(4);
+    points.forEach((a,i)=>{
+      const b=points[(i+1)%points.length]!;
+      const line=actual[i]!;
+      expect([line.x1,line.y1,line.x2,line.y2]).toEqual([a.x,project.depth-a.y,b.x,project.depth-b.y].map(v=>Number(v.toFixed(3))));
+    });
+  }
+  expect(dxfComments(source)).toContain('FIXTURE_MOUNT ID ac LAYER FIXTURE_WALL_PROJECTION HOST mount-wall SIDE '+hosted.hostWallSide+' FL_BASE_MM 2200 GEOMETRY_ONLY');
+  expect(dxfComments(source)).toContain('FIXTURE_MOUNT ID pos LAYER FIXTURE_SURFACE SUPPORT counter FL_BASE_MM 900 GEOMETRY_ONLY');
+  expect(dxfComments(source).some(v=>v.startsWith('FIXTURE_MOUNT ID ac-missing ')&&v.includes('FL_BASE_MM UNKNOWN'))).toBe(true);
+  expect(dxfComments(source).some(v=>v.startsWith('FIXTURE_MOUNT ID pos-missing ')&&v.includes('FL_BASE_MM UNKNOWN'))).toBe(true);
 });

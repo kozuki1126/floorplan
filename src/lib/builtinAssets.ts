@@ -1,3 +1,5 @@
+import fryerNearUrl from '../assets/builtin/maruzen-mef5tae-v0.1.2-near.glb?inline';
+import fryerFarUrl from '../assets/builtin/maruzen-mef5tae-v0.1.2-far.glb?inline';
 import digitalScaleNearUrl from '../assets/builtin/yamato-uds211w10-min168-v0.1.2-near.glb?inline';
 import digitalScaleFarUrl from '../assets/builtin/yamato-uds211w10-min168-v0.1.2-far.glb?inline';
 import waterDispenserNearUrl from '../assets/builtin/hoshizaki-diw30ap-v0.1.2-near.glb?inline';
@@ -74,6 +76,8 @@ function record(presetId:string,lod:VerifiedNativeAsset['lod'],name:string,url:s
   };
 }
 const records=Object.freeze([
+  record('maruzen-mef5tae','near','MEF-5TAE（組込・実寸空槽）',fryerNearUrl,'0.1.2'),
+  record('maruzen-mef5tae','far','MEF-5TAE（組込・軽量空槽）',fryerFarUrl,'0.1.2'),
   record('yamato-uds211w10-min168','near','UDS-211W-10（組込・実寸上皿はかり・最低高）',digitalScaleNearUrl,'0.1.2'),
   record('yamato-uds211w10-min168','far','UDS-211W-10（組込・軽量上皿はかり）',digitalScaleFarUrl,'0.1.2'),
   record('hoshizaki-diw30ap','near','DIW-30A-P（組込・実寸冷水ディスペンサー）',waterDispenserNearUrl,'0.1.2'),

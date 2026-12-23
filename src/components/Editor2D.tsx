@@ -4053,6 +4053,13 @@ function FixturePlanSymbol({ fixture, scale }: { fixture: Fixture; scale: number
     </g>;
   }
 
+  if (symbol === 'fryer-counter') {
+    return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
+      <rect x={x+width*.10} y={y+depth*.08} width={width*.8} height={depth*.66} rx={markerRadius*.3}/>
+      <rect x={x+width*.06} y={y+depth*.78} width={width*.88} height={depth*.17}/>
+      <circle cx={x+width*.25} cy={y+depth*.865} r={markerRadius*.5}/>
+    </g>;
+  }
   if (symbol === 'digital-scale-counter') {
     return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
       <rect x={cx-width*115/248} y={y+depth*30/270} width={width*230/248} height={depth*230/270} rx={markerRadius*.3}/>

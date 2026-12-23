@@ -20,7 +20,7 @@ import type {
   ZoneKind,
 } from '../types';
 import { formatArea, zoneArea } from '../lib/geometry';
-import { FLOOR_WALL_GAPS_MM, CEILING_PANEL_PRESET_ID, ceilingPanelHostElevation, isCeilingPanelFixture, measureFloorFixturePair, canMeasureFloorFixtureWall, measureFloorFixtureWall, measureSurfaceFixtureSupport, measureSurfaceSiblingSpacing, planSurfaceFixtureCenterTransfer, SURFACE_ALIGN_GAPS_MM, type SurfaceAlignMode, type SurfaceDuplicateSide, isFloorFixtureAlignmentReference, type FloorFixtureReferenceDatum, canPreciselyNudgeFixture, fixturePlacementBaseElevation, fixturePlacementMode, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable } from '../lib/fixturePlacement';
+import { FLOOR_WALL_GAPS_MM, CEILING_PANEL_PRESET_ID, ceilingPanelHostElevation, isCeilingPanelFixture, measureFloorFixturePair, canMeasureFloorFixtureWall, measureFloorFixtureWall, measureSurfaceFixtureSupport, measureSurfaceSiblingSpacing, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, SURFACE_ROTATION_ANGLES, SURFACE_ALIGN_GAPS_MM, type SurfaceAlignMode, type SurfaceDuplicateSide, isFloorFixtureAlignmentReference, type FloorFixtureReferenceDatum, canPreciselyNudgeFixture, fixturePlacementBaseElevation, fixturePlacementMode, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable } from '../lib/fixturePlacement';
 import { createZoneShapePreset2D, type ZoneShapePreset2D } from '../lib/zoneShapePresets2D';
 import { LengthInput } from './LengthInput';
 import { formatLengthInput, type LengthInputUnit } from '../lib/units';
@@ -201,6 +201,9 @@ export function Inspector({
     && isSupportFixture(candidate) && (fixturePlacementMode(candidate)==='floor' || hasGroundedGeometricSupport(candidate,fixtures))) : [];
   const selectedSupportFixture = resolveInspectorSupportFixture(fixture, fixtures);
   const supportMeasurement=fixture?measureSurfaceFixtureSupport(fixture,fixtures):null;
+  const [surfaceRotationAngle,setSurfaceRotationAngle]=useState<number|null>(null);
+  const pendingSurfaceRotationAngle=surfaceRotationAngle??fixture?.rotation??0;
+  const surfaceRotationCandidate=fixture&&supportMeasurement?.status==='grounded'?planSurfaceFixtureInPlaceRotation(fixture,fixtures,pendingSurfaceRotationAngle):null;
   const [surfaceTransferTargetId,setSurfaceTransferTargetId]=useState('');
   const surfaceTransferTargets=supportOptions.filter(item=>item.id!==fixture?.supportFixtureId);
   const surfaceTransferTarget=surfaceTransferTargets.find(item=>item.id===surfaceTransferTargetId);
@@ -777,6 +780,18 @@ export function Inspector({
               <small className="hint">指定天板の中心だけを使い、他位置の探索や回転は行いません。寸法・型・3Dモデルは保持、FLは移動先の天板高さになります。天板外形、同面重なりのみ確認し、施工・荷重条件は未認証です。</small>
             </fieldset>
           )}
+          {selectedSupportFixture&&supportMeasurement?.status==='grounded'&&(
+            <fieldset className="property-fields" disabled={readOnly||fixture.locked||selectedCount>1||fixtures.some(child=>child.supportFixtureId===fixture.id)}>
+              <label className="field"><span>台上で中心回転</span>
+                <select aria-label="台上指定回転角" value={pendingSurfaceRotationAngle} onChange={event=>setSurfaceRotationAngle(Number(event.target.value))}>
+                  {SURFACE_ROTATION_ANGLES.map(angle=><option key={angle} value={angle}>{angle}°</option>)}
+                </select>
+              </label>
+              <small role="status" aria-label="台上回転確認">{surfaceRotationCandidate?'指定角で外形配置可能':'指定角では配置不可'}</small>
+              <button type="button" className="secondary" onClick={()=>onUpdateFixture(fixture.id,{rotation:pendingSurfaceRotationAngle})}>同じ位置で回転</button>
+              <small className="hint">現在の中心・天板・FLを維持し、指定角（30°刻み）で回転します。天板外形と同面他機器の重なりを確認し、合わない場合は移動も回転もしません。施工・操作条件は未認証です。</small>
+            </fieldset>
+          )}
           {selectedCount===1&&measurementReferences.length>0&&(
             <div className="property-fields" aria-label="什器間の図面測定">
               <label className="field"><span>測定対象什器</span>
@@ -920,6 +935,7 @@ export function Inspector({
                 min={0}
                 max={330}
                 step={30}
+                disabled={Boolean(selectedSupportFixture)}
                 value={fixture.rotation}
                 onChange={(event) => {
                   const value = Number(event.target.value);
