@@ -1,0 +1,295 @@
+{
+  "app": "floorplan",
+  "assets": [
+    {
+      "byteLength": 81404,
+      "id": "builtin-hoshizaki-pte100h3wb-wh-min840-0.1.1-near-694a5a57c83b",
+      "mimeType": "model/gltf-binary",
+      "name": "PTE-100H3WB-WH（組込・最低高840）",
+      "storageKey": "builtin:hoshizaki-pte100h3wb-wh-min840-0.1.1-near-694a5a57c83b",
+      "updatedAt": "2026-12-23T00:00:00.000Z"
+    },
+    {
+      "byteLength": 104100,
+      "id": "builtin-hoshizaki-rt120mncgml-0.1.2-near-807cd04e8f52",
+      "mimeType": "model/gltf-binary",
+      "name": "RT-120MNCG-ML（組込・取手込みD626・閉扉）",
+      "storageKey": "builtin:hoshizaki-rt120mncgml-0.1.2-near-807cd04e8f52",
+      "updatedAt": "2026-12-23T00:00:00.000Z"
+    }
+  ],
+  "ceilings": [],
+  "fixtureTypes": [
+    {
+      "assetModelId": "builtin-hoshizaki-pte100h3wb-wh-min840-0.1.1-near-694a5a57c83b",
+      "depth": 0.527,
+      "frontClearance": 0,
+      "height": 0.84,
+      "id": "qa-mic-type",
+      "manufacturer": "ホシザキ",
+      "model": "PTE-100H3WB-WH",
+      "name": "PTE-100H3WB-WH 卓上給茶機 最低高840",
+      "sideClearance": 0,
+      "utilities": [],
+      "width": 0.45
+    },
+    {
+      "assetModelId": "builtin-hoshizaki-rt120mncgml-0.1.2-near-807cd04e8f52",
+      "depth": 0.626,
+      "frontClearance": 0,
+      "height": 0.8,
+      "id": "qa-cart-type",
+      "manufacturer": "ホシザキ",
+      "model": "RT-120MNCG-ML",
+      "name": "RT-120MNCG-ML 冷蔵コールドテーブル 取手込626",
+      "sideClearance": 0,
+      "utilities": [],
+      "width": 1.2
+    }
+  ],
+  "fixtures": [
+    {
+      "assetPresetId": "hoshizaki-pte100h3wb-wh-min840",
+      "color": "#e1e2df",
+      "depth": 0.527,
+      "fixtureTypeId": "qa-mic-type",
+      "height": 0.84,
+      "id": "qa-pte",
+      "kind": "counter",
+      "levelId": "level_ground",
+      "locked": false,
+      "manufacturer": "ホシザキ",
+      "model": "PTE-100H3WB-WH",
+      "name": "PTE-100H3WB-WH 卓上給茶機 最低高840",
+      "phase": "new",
+      "placementMode": "surface",
+      "rotation": 180,
+      "shapeKey": "tea-dispenser-counter",
+      "sourceUrl": "https://www.hoshizaki.co.jp/p/new/varie/powder3/pte-100h3wb.html",
+      "supportFixtureId": "qa-hmn-support",
+      "width": 0.45,
+      "x": 1.275,
+      "y": 1.2365
+    },
+    {
+      "color": "#d8d4ca",
+      "depth": 0.7,
+      "height": 0.85,
+      "id": "qa-hmn-support",
+      "kind": "counter",
+      "levelId": "level_ground",
+      "locked": false,
+      "name": "実寸検証用カウンター",
+      "phase": "new",
+      "rotation": 180,
+      "width": 1.2,
+      "x": 0.9,
+      "y": 1.15
+    },
+    {
+      "assetPresetId": "hoshizaki-rt120mncgml",
+      "color": "#a6b0b3",
+      "depth": 0.626,
+      "fixtureTypeId": "qa-cart-type",
+      "height": 0.8,
+      "id": "qa-rt120mncgml",
+      "kind": "custom",
+      "levelId": "level_ground",
+      "locked": false,
+      "manufacturer": "ホシザキ",
+      "model": "RT-120MNCG-ML",
+      "name": "RT-120MNCG-ML 冷蔵コールドテーブル 取手込626",
+      "phase": "new",
+      "placementMode": "floor",
+      "rotation": 0,
+      "shapeKey": "cold-worktable-closed",
+      "sourceUrl": "https://www.hoshizaki.co.jp/dimensions/RT-120MNCG-ML_D22287.PDF#page=1",
+      "width": 1.2,
+      "x": 0.2,
+      "y": 2
+    },
+    {
+      "color": "#dddddd",
+      "depth": 0.1,
+      "height": 0.05,
+      "id": "qa-tea-invalid-load",
+      "kind": "custom",
+      "levelId": "level_ground",
+      "locked": false,
+      "name": "給茶機誤支持機器",
+      "phase": "new",
+      "placementMode": "surface",
+      "rotation": 30,
+      "width": 0.1,
+      "x": 1.375,
+      "y": 1.3365
+    }
+  ],
+  "levels": [
+    {
+      "elevation": 0,
+      "height": 2.5,
+      "id": "level_ground",
+      "locked": false,
+      "name": "1階"
+    }
+  ],
+  "materials": [
+    {
+      "baseColor": "#eee9dd",
+      "category": "wall",
+      "id": "mat_wall_white",
+      "metalness": 0,
+      "name": "壁・白塗装",
+      "opacity": 1,
+      "roughness": 0.86,
+      "textureScale": 1,
+      "unitCostYen": 5600
+    },
+    {
+      "baseColor": "#f5f3ed",
+      "category": "ceiling",
+      "id": "mat_ceiling_white",
+      "metalness": 0,
+      "name": "天井・白",
+      "opacity": 1,
+      "roughness": 0.92,
+      "textureScale": 1,
+      "unitCostYen": 6200
+    },
+    {
+      "baseColor": "#b8895d",
+      "category": "floor",
+      "id": "mat_floor_oak",
+      "metalness": 0.01,
+      "name": "オーク調床",
+      "opacity": 1,
+      "roughness": 0.68,
+      "textureScale": 1.2,
+      "unitCostYen": 8900
+    },
+    {
+      "baseColor": "#bfe8ee",
+      "category": "glass",
+      "id": "mat_glass_clear",
+      "metalness": 0,
+      "name": "透明ガラス",
+      "opacity": 0.28,
+      "roughness": 0.12,
+      "textureScale": 1
+    },
+    {
+      "baseColor": "#b8c2c1",
+      "category": "metal",
+      "id": "mat_metal_steel",
+      "metalness": 0.72,
+      "name": "ステンレス",
+      "opacity": 1,
+      "roughness": 0.28,
+      "textureScale": 1
+    }
+  ],
+  "obstacles": [],
+  "openings": [],
+  "project": {
+    "aisleWidth": 1.5,
+    "budgetYen": 80000000,
+    "ceilingHeight": 2.2,
+    "depth": 3,
+    "expectedCustomers": 0,
+    "facade": {
+      "accentColor": "#b9874e",
+      "awningProjection": 1.1,
+      "frameColor": "#24322f",
+      "glassTint": "#9fc8c8",
+      "glassType": "neutral",
+      "materialPreset": "porcelain",
+      "maximumBayWidth": 1.8,
+      "panelColor": "#ddd8cc",
+      "plinthHeight": 0.32,
+      "preferredBayWidth": 1.5,
+      "signBandHeight": 0.78,
+      "signIllumination": "backlit",
+      "signLetterHeight": 0.46,
+      "signText": "ATELIER TABLE",
+      "style": "contemporary",
+      "targetGlazingRatio": 0.64
+    },
+    "floorElevation": 0,
+    "floorFinish": "concrete",
+    "footprint": {
+      "base": {
+        "id": "fps_pzekdm1pn8fjo",
+        "regions": [
+          {
+            "holes": [],
+            "id": "fpr_mjz57i1c53r4h",
+            "outer": {
+              "id": "fpring_outer_32wcy8tga43s",
+              "points": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 3,
+                  "y": 0
+                },
+                {
+                  "x": 3,
+                  "y": 3
+                },
+                {
+                  "x": 0,
+                  "y": 3
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "coordinateUnit": "m",
+      "levelOverrides": [],
+      "schemaVersion": 4
+    },
+    "frontage": 3,
+    "id": "qa-ice-isolated-1850",
+    "name": "PTE-100H3WB-WH 卓上給茶機単体確認",
+    "notes": "Synthetic closed appliance exterior, no dispensing, water, electricity, hygiene or installation certification.",
+    "staffCount": 0,
+    "storeType": "restaurant"
+  },
+  "underlays": [],
+  "updatedAt": "2026-12-23T13:08:23.801Z",
+  "version": 4,
+  "verticalConnections": [],
+  "viewSettings": {
+    "exposure": 1.08,
+    "layers": {
+      "annotations": false,
+      "ceilings": false,
+      "fixtures": true,
+      "obstacles": true,
+      "openings": false,
+      "spaces": false,
+      "underlays": true,
+      "walls": false
+    },
+    "projection": "perspective",
+    "sectionBox": {
+      "enabled": false,
+      "maxX": 100,
+      "maxY": 20,
+      "maxZ": 100,
+      "minX": -100,
+      "minY": -1,
+      "minZ": -100
+    },
+    "showEdges": true,
+    "showGrid": true,
+    "showShadows": true,
+    "template": "work"
+  },
+  "walls": [],
+  "zones": []
+}
