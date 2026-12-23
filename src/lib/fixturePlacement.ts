@@ -38,6 +38,7 @@ export function fixturePlacementBaseElevation(fixture: Fixture, fixtures: Fixtur
   const placementMode = fixturePlacementMode(fixture);
   if (placementMode === 'surface') return fixtureBaseElevation(fixture, fixtures);
   if (placementMode === 'floor') return 0;
+  if (placementMode==='wall' && fixture.wallMountBaseElevation!==undefined && Number.isFinite(fixture.wallMountBaseElevation) && fixture.wallMountBaseElevation>=0) return fixture.wallMountBaseElevation;
   const safeStoreyHeight = Number.isFinite(storeyHeight) ? Math.max(0, storeyHeight) : 0;
   const mountingHeight = fixtureMountingHeight(fixture, ceilings, safeStoreyHeight);
   const height = Math.max(0, fixtureHeight(fixture));
@@ -82,6 +83,7 @@ export function hasValidWallFixtureHost(fixture:Fixture,walls:Wall[],storeyHeigh
   const wall=walls.find(item=>item.id===fixture.hostWallId);
   const side=fixture.hostWallSide;
   if(!wall||(side!==1&&side!==-1)||!Number.isFinite(storeyHeight)||storeyHeight<=0)return false;
+  if(fixture.wallMountBaseElevation!==undefined&&(!Number.isFinite(fixture.wallMountBaseElevation)||fixture.wallMountBaseElevation<0))return false;
   const basis=wallFixtureBasis(fixture,wall);
   if(!basis)return false;
   const {length,tx,ty,nx,ny}=basis;

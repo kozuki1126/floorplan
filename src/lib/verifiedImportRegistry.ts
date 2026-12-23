@@ -36,7 +36,7 @@ const VERIFIED_NATIVE_ASSETS: readonly VerifiedNativeAsset[] = Object.freeze([
   // Fixed one-leaf deployed pose; no kinematic or load certification.
   Object.freeze({ ...common, ...nordenOneLeaf, lod: 'near' as const, byteLength: 154192, sha256: '79ee08f23fcfcc62286af46b508a9d78ce02db5b17e9eec0ca58b32f1ccbba52' }),
   Object.freeze({ ...common, ...nordenOneLeaf, lod: 'mid' as const, byteLength: 77384, sha256: '86a16c651b314a9679269869a095a6ba50860c7260f05c35884c813b4cf378d5' }),
-  Object.freeze({ ...common, ...nordenOneLeaf, lod: 'far' as const, byteLength: 27904, sha256: '2fe0386abc7b28b687f7f9a6c62d80dadfaaf5a3a4a611bbddd92c238db616' }),
+  Object.freeze({ ...common, ...nordenOneLeaf, lod: 'far' as const, byteLength: 27904, sha256: '2fe0386abc7b28b687f7f9a6c62d80dadfaaf5a3a4a4a611bbddd92c238db616' }),
   // Current single-plate TIC-A2CPI differs from legacy TIC-2CPI; grounded support required.
   Object.freeze({ ...common, ...ticA2, lod: 'near' as const, byteLength: 66204, sha256: 'd8a3500f38694c2413e0135fec90a5f114af078545bf7577a45e406c77efecc8' }),
   Object.freeze({ ...common, ...ticA2, lod: 'mid' as const, byteLength: 38184, sha256: 'a0945199a82bf5354f76bbdeb37234e5be627f6ece844c4de77bcf0a663d6e7e' }),

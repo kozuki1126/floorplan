@@ -20,7 +20,7 @@ import type {
   ZoneKind,
 } from '../types';
 import { formatArea, zoneArea } from '../lib/geometry';
-import { fixturePlacementMode, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable } from '../lib/fixturePlacement';
+import { fixturePlacementBaseElevation, fixturePlacementMode, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable } from '../lib/fixturePlacement';
 import { createZoneShapePreset2D, type ZoneShapePreset2D } from '../lib/zoneShapePresets2D';
 import { LengthInput } from './LengthInput';
 import { formatLengthInput, type LengthInputUnit } from '../lib/units';
@@ -92,6 +92,8 @@ interface InspectorProps {
   onSelectSupportFixture?: (childId: string, supportId: string) => void;
   onChangeFixtureSupport?: (childId: string, targetId: string | null) => void;
   onChangeFixtureWallHost?: (fixtureId: string, wallId: string | null) => void;
+  onChangeWallMountElevation?: (fixtureId:string,value:number|null) => void;
+  storeyHeight?: number;
   onBulkAlign?: (axis: 'left' | 'top' | 'center-x' | 'center-y') => void;
   onBulkLock?: () => void;
   onBulkDelete?: () => void;
@@ -127,6 +129,8 @@ export function Inspector({
   onSelectSupportFixture,
   onChangeFixtureSupport: commitChangeFixtureSupport,
   onChangeFixtureWallHost: commitChangeFixtureWallHost,
+  onChangeWallMountElevation: commitChangeWallMountElevation,
+  storeyHeight,
   onBulkAlign: commitBulkAlign,
   onBulkLock: commitBulkLock,
   onBulkDelete: commitBulkDelete,
@@ -170,6 +174,7 @@ export function Inspector({
   const onRepeatFurniture = guardMutation(commitRepeatFurniture);
   const onChangeFixtureSupport = guardMutation(commitChangeFixtureSupport);
   const onChangeFixtureWallHost = guardMutation(commitChangeFixtureWallHost);
+  const onChangeWallMountElevation = guardMutation(commitChangeWallMountElevation);
   const onDelete = guardMutation(commitDelete);
   const zone = selection?.type === 'zone' ? zones.find((z) => z.id === selection.id) : undefined;
   const fixture = selection?.type === 'fixture' ? fixtures.find((f) => f.id === selection.id) : undefined;
@@ -735,6 +740,25 @@ export function Inspector({
               </select>
               <small className="hint">{fixture.hostWallId?'背面を壁面に合わせています。':'支持壁を選ぶと背面を壁面に合わせます。'} 幾何の確認であり、施工・耐荷重・配管条件は未認証です。</small>
             </label>
+          )}
+          {fixturePlacementMode(fixture)==='wall' && storeyHeight!==undefined && (
+            <fieldset className="property-fields" disabled={readOnly||fixture.locked||!fixture.hostWallId||!commitChangeWallMountElevation||selectedCount>1}>
+              <label className="field">
+                <span>FL下端（基準高さ）</span>
+                <div className="field-input">
+                  <LengthInput value={fixturePlacementBaseElevation(fixture,fixtures,storeyHeight,ceilings)}
+                    unit={fixtureInputUnit}
+                    onCommit={value=>onChangeWallMountElevation(fixture.id,value)} />
+                  <span className="unit">{fixtureInputUnit}</span>
+                </div>
+              </label>
+              <small className="hint">{fixture.wallMountBaseElevation===undefined?'既定の参考下端です。':'入力したFL下端を保持しています。'} 壁・階・天井・開口の幾何確認のみ。メーカー施工基準とは異なります。</small>
+              {fixture.wallMountBaseElevation===undefined?(
+                <button type="button" className="secondary" onClick={()=>onChangeWallMountElevation(fixture.id,fixturePlacementBaseElevation(fixture,fixtures,storeyHeight,ceilings))}>現在高さを指定</button>
+              ):(
+                <button type="button" className="secondary" onClick={()=>onChangeWallMountElevation(fixture.id,null)}>既定高さに戻す</button>
+              )}
+            </fieldset>
           )}
           {isSurfacePlaceable(fixture) && (
             <label className="field">

@@ -36,7 +36,7 @@ import {
 import { validateAndStoreAssetFile } from './lib/assetValidation';
 import { builtinAssetForPreset, builtinManifestForPreset, isBuiltinAssetStorageKey } from './lib/builtinAssets';
 import { authenticateVerifiedNativeAsset, hasVerifiedNativeAssetByteLength, type VerifiedNativeAsset } from './lib/verifiedImportRegistry';
-import { fixtureHeight, fixturePlacementMode, applyFixturePatch, detachChildren, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable, normalizeFixtureWallHosts, planWallFixturePlacement, placeFixtureOnSupport } from './lib/fixturePlacement';
+import { fixtureHeight, fixturePlacementMode, applyFixturePatch, detachChildren, hasGroundedGeometricSupport, hasValidWallFixtureHost, isSupportFixture, isSurfacePlaceable, normalizeFixtureWallHosts, planWallFixturePlacement, placeFixtureOnSupport } from './lib/fixturePlacement';
 import { findFreeFixturePlacement, type FixturePlacementContext, type FixturePlacementResult } from './lib/fixtureAutoPlacement';
 import { normalizeLevelPatch, selectionLevelId, type LevelEntityCollections } from './lib/levels';
 import {
@@ -2054,6 +2054,25 @@ export default function App() {
     void commit({fixtures:current.fixtures.map(item=>item.id===fixture.id?candidate:item)});
   },[activeLevelIsLocked,commit,resolvedActiveLevelId,selection,showAlert]);
 
+  const handleChangeWallMountElevation = useCallback((fixtureId:string,value:number|null)=>{
+    if(activeLevelIsLocked()||selection?.type!=='fixture'||selection.id!==fixtureId)return;
+    const current=presentRef.current;
+    const fixture=current.fixtures.find(item=>item.id===fixtureId&&item.levelId===resolvedActiveLevelId);
+    const level=current.levels.find(item=>item.id===resolvedActiveLevelId);
+    if(!fixture||!level||fixture.locked||fixturePlacementMode(fixture)!=='wall')return;
+    const candidate={...fixture,wallMountBaseElevation:value===null?undefined:value};
+    if(!hasValidWallFixtureHost(candidate,current.walls,level.height,current.ceilings,current.openings)){
+      void showAlert({title:'指定したFL下端高さを適用できません',
+        message:'支持壁の有効高さ・天井・建具開口との干渉条件を確認してください。',
+        impact:'元の下端高さ・位置・寸法・支持壁は変更していません。',
+        recovery:'有効な支持壁を設定するか、干渉しない高さを入力してください。',
+        tone:'warning'});
+      return;
+    }
+    if(candidate.wallMountBaseElevation===fixture.wallMountBaseElevation)return;
+    void commit({fixtures:current.fixtures.map(item=>item.id===fixture.id?candidate:item)});
+  },[activeLevelIsLocked,commit,resolvedActiveLevelId,selection,showAlert]);
+
   const handleChangeFixtureSupport = useCallback((childId:string,targetId:string|null) => {
     if(activeLevelIsLocked()||selection?.type!=='fixture'||selection.id!==childId)return;
     const current=presentRef.current;
@@ -2947,6 +2966,8 @@ export default function App() {
                 onSelectSupportFixture={handleSelectSupportFixture}
                 onChangeFixtureSupport={handleChangeFixtureSupport}
                 onChangeFixtureWallHost={handleChangeFixtureWallHost}
+                onChangeWallMountElevation={handleChangeWallMountElevation}
+                storeyHeight={levels.find(level=>level.id===resolvedActiveLevelId)?.height}
                 onBulkAlign={handleBulkAlign}
                 onBulkLock={handleBulkLock}
                 onBulkDelete={handleBulkDelete}

@@ -778,3 +778,17 @@ it('clears a previously valid wall host when a saved opening crosses the applian
   expect(restored.fixtures[0].hostWallSide).toBeUndefined();
   expect(restored.openings[0].id).toBe(opening.id);
 });
+
+
+it('preserves explicit wall mount FL on roundtrip and cannot endorse malformed explicit values',()=>{
+  const level:Level={id:'level_ground',name:'1階',elevation:0,height:3.2,locked:false};
+  const wall:Wall={id:'wall-ref',name:'壁',levelId:level.id,start:{x:0,y:1},end:{x:6,y:1},thickness:.1,height:3.2,baseOffset:0,phase:'new',locked:false};
+  const source={...createFixture('aircon',2.4,.6),placementMode:'wall' as const,width:.799,depth:.385,height:.295,wallMountBaseElevation:2.1235};
+  const mounted=planWallFixturePlacement(source,wall,level.height)!;
+  const doc=makeDocument(createDefaultProject('retail'),[],[mounted],[],{levels:[level],walls:[wall]});
+  const restored=parseDocument(JSON.stringify(doc))!;
+  expect(restored.fixtures[0]).toMatchObject({wallMountBaseElevation:2.1235,hostWallId:wall.id,x:mounted.x,y:mounted.y,rotation:mounted.rotation});
+  const malformed=parseDocument(JSON.stringify({...doc,fixtures:[{...doc.fixtures[0],wallMountBaseElevation:-1}]}))!;
+  expect(malformed.fixtures[0].hostWallId).toBeUndefined();
+  expect(malformed.fixtures[0].x).toBe(mounted.x);
+});

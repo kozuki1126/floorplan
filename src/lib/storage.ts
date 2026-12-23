@@ -534,8 +534,10 @@ function sanitizeFixture(value: unknown, levelIds: Set<string>, fallbackLevelId:
   const v = value as Record<string, unknown>;
   const kind = (typeof v.kind === 'string' && v.kind in FIXTURE_KINDS ? v.kind : 'custom') as Fixture['kind'];
   const meta = FIXTURE_KINDS[kind];
-  const hasWallHost = typeof v.hostWallId === 'string' && (v.hostWallSide === -1 || v.hostWallSide === 1);
-  const rotation = num(v.rotation, 0, 0, hasWallHost ? 360 : 359);
+  const declaredWallHost = typeof v.hostWallId === 'string' && (v.hostWallSide === -1 || v.hostWallSide === 1);
+  const validMountHeight = v.wallMountBaseElevation === undefined || (typeof v.wallMountBaseElevation==='number'&&Number.isFinite(v.wallMountBaseElevation)&&v.wallMountBaseElevation>=0);
+  const hasWallHost = declaredWallHost && validMountHeight;
+  const rotation = num(v.rotation, 0, 0, declaredWallHost ? 360 : 359);
   return {
     id: str(v.id, uid('fix')),
     name: str(v.name, meta.label),
@@ -550,12 +552,13 @@ function sanitizeFixture(value: unknown, levelIds: Set<string>, fallbackLevelId:
     supportFixtureId: typeof v.supportFixtureId === 'string' ? v.supportFixtureId : undefined,
     hostWallId: hasWallHost ? v.hostWallId as string : undefined,
     hostWallSide: hasWallHost ? v.hostWallSide as -1|1 : undefined,
+    wallMountBaseElevation: validMountHeight ? v.wallMountBaseElevation as number|undefined : undefined,
     x: num(v.x, 0, -500, 500),
     y: num(v.y, 0, -500, 500),
     width: num(v.width, meta.width, 0.001, 60),
     depth: num(v.depth, meta.depth, 0.001, 60),
     height: num(v.height, meta.height, 0.001, 20),
-    rotation: hasWallHost ? rotation % 360 : Math.round(rotation / 30) * 30 % 360,
+    rotation: declaredWallHost ? rotation % 360 : Math.round(rotation / 30) * 30 % 360,
     color: str(v.color, meta.color),
     fixtureTypeId: typeof v.fixtureTypeId === 'string' ? v.fixtureTypeId : undefined,
     phase: v.phase === 'existing' || v.phase === 'demolish' ? v.phase : 'new',

@@ -2743,6 +2743,7 @@ const FAST_BUILTIN_PREVIEW_SPECS = Object.freeze([
   { presetId: 'hoshizaki-rts120std', lod: 'far' as const, revision: '0.1.0', triangles: 308, draws: 6 },
   { presetId: 'okamura-63y6am-za75', lod: 'far' as const, revision: '0.1.2', triangles: 440, draws: 1 },
   { presetId: 'tanico-tic-a2cpi', lod: 'far' as const, revision: '0.1.1', triangles: 132, draws: 4 },
+  { presetId: 'ikea-norden-70422394-white-one-leaf', lod: 'far' as const, revision: '0.1.1', triangles: 360, draws: 2 },
 ]);
 
 /** Only a canonical linked bundled asset can request an optional fast preview; document metadata
@@ -3163,7 +3164,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
   const allocatedStructuralSignatureRef = useRef(structuralSignature);
   if (releasedQualityStateKey === qualityStateKey) allocatedStructuralSignatureRef.current = structuralSignature;
   const allocatedStructuralSignature = allocatedStructuralSignatureRef.current;
-  const fixtureGeometrySignature = useMemo(() => JSON.stringify(fixtures.map(({ id, levelId, kind, width, depth, height, color, assetPresetId, shapeKey, fixtureTypeId, supportFixtureId, placementMode }) => ({ id, levelId, kind, width, depth, height, color, assetPresetId, shapeKey, fixtureTypeId, supportFixtureId, placementMode }))), [fixtures]);
+  const fixtureGeometrySignature = useMemo(() => JSON.stringify(fixtures.map(({ id, levelId, kind, width, depth, height, color, assetPresetId, shapeKey, fixtureTypeId, supportFixtureId, placementMode, wallMountBaseElevation }) => ({ id, levelId, kind, width, depth, height, color, assetPresetId, shapeKey, fixtureTypeId, supportFixtureId, placementMode, wallMountBaseElevation }))), [fixtures]);
   const keyboardSelections = useMemo(
     () => selectable3DEntities(activeLevelId, zones, fixtures, obstacles, walls, openings, ceilings, effectiveViewSettings.layers),
     [activeLevelId, zones, fixtures, obstacles, walls, openings, ceilings, effectiveViewSettings.layers],
@@ -4905,7 +4906,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
     && committedQualityStateKey === qualityStateKey && releasedQualityStateKey === qualityStateKey;
   const fastBuiltinRefresh = fastBuiltinReady ? `${activeLevelId}:${fastBuiltinGeneration}` : '';
   const fastPlan=useMemo(()=>fastBuiltinReady?planFastBuiltinFixtureImports(fixtures,fixtureTypes,assets,activeLevelId,{walls,levels,ceilings,openings,defaultStoreyHeight:project.ceilingHeight}):null,[fastBuiltinReady,fixtures,fixtureTypes,assets,activeLevelId,walls,levels,ceilings,openings,project.ceilingHeight]);
-  const wallImportHostSignature=useMemo(()=>allocatedSceneRenderingPolicy.intent==='viewing'?JSON.stringify(fixtures.filter(f=>fixturePlacementMode(f)==='wall').map(f=>[f.id,f.x,f.y,f.rotation,f.hostWallId,f.hostWallSide])):'',[fixtures,allocatedSceneRenderingPolicy.intent]);
+  const wallImportHostSignature=useMemo(()=>allocatedSceneRenderingPolicy.intent==='viewing'?JSON.stringify(fixtures.filter(f=>fixturePlacementMode(f)==='wall').map(f=>[f.id,f.x,f.y,f.rotation,f.hostWallId,f.hostWallSide,f.wallMountBaseElevation])):'',[fixtures,allocatedSceneRenderingPolicy.intent]);
   const [fastBuiltinFailureFeedback,setFastBuiltinFailureFeedback]=useState<{plan:typeof fastPlan;generation:string;count:number}|null>(null);
   const fastFailureCount=fastBuiltinFailureFeedback?.plan===fastPlan&&fastBuiltinFailureFeedback?.generation===fastBuiltinRefresh?fastBuiltinFailureFeedback.count:0;
   useEffect(() => {
@@ -8016,6 +8017,18 @@ function facadeShellOpaqueCells3D(
   return cells;
 }
 
+/** Exact viewing-only horizontal union of opaque cells on one shell edge. Do not bridge
+ * gaps/openings, partial vertical adjacency or different shell edges/materials. */
+export function mergeFastShellOpaqueRows(cells: readonly FacadeShellOpaqueCell3D[]): FacadeShellOpaqueCell3D[] {
+  const merged:FacadeShellOpaqueCell3D[]=[];
+  [...cells].sort((a,b)=>a.bottomMm-b.bottomMm||a.topMm-b.topMm||a.startStationMm-b.startStationMm||a.endStationMm-b.endStationMm).forEach(cell=>{
+    const previous=merged.at(-1);
+    if(previous&&previous.bottomMm===cell.bottomMm&&previous.topMm===cell.topMm&&previous.endStationMm===cell.startStationMm)previous.endStationMm=cell.endStationMm;
+    else merged.push({...cell});
+  });
+  return merged;
+}
+
 function isFacadeEntranceOpeningPlan3D(plan: ExteriorOpeningPlan2D): boolean {
   return plan.role === 'entrance'
     && plan.opening.kind === 'door'
@@ -9434,13 +9447,13 @@ function* createStoreModelBuildJobs(input: StoreModelBuildInput): IterableIterat
   if (viewSettings.layers.walls && invalidAuthoritativeFootprint) {
     // The rejected marker above is the only shell artefact: no legacy rectangle/polygon is drawn.
   } else if (viewSettings.layers.walls && hasComplexFootprint && footprintSet) {
-    addFootprintSetBoundaryWalls3D(modelRoot, footprintSet, project, wallHeight, wallThickness, wallMaterial, exteriorOpeningPlans3D, facadeShellCuts, levelId, Boolean(renderingPolicy));
+    addFootprintSetBoundaryWalls3D(modelRoot, footprintSet, project, wallHeight, wallThickness, wallMaterial, exteriorOpeningPlans3D, facadeShellCuts, levelId, Boolean(renderingPolicy), renderingPolicy?.intent==='viewing'&&renderLod==='fast');
     addExteriorOpeningVerticalSolids3D(modelRoot, exteriorOpeningPlans3D, project, wallHeight, wallThickness, wallMaterial, facadeBoundaryEdges);
   } else if (viewSettings.layers.walls && hasLegacyPolygonShell) {
-    addShellEdgeWalls(modelRoot, exteriorShellSegments, legacyShellProject, wallHeight, wallThickness, wallMaterial, facadeShellCuts, false, Boolean(renderingPolicy));
+    addShellEdgeWalls(modelRoot, exteriorShellSegments, legacyShellProject, wallHeight, wallThickness, wallMaterial, facadeShellCuts, false, Boolean(renderingPolicy), renderingPolicy?.intent==='viewing'&&renderLod==='fast');
     addExteriorOpeningVerticalSolids3D(modelRoot, exteriorOpeningPlans3D, legacyShellProject, wallHeight, wallThickness, wallMaterial, facadeBoundaryEdges);
   } else if (viewSettings.layers.walls) {
-    addShellEdgeWalls(modelRoot, exteriorShellSegments, project, wallHeight, wallThickness, wallMaterial, facadeShellCuts, true, Boolean(renderingPolicy));
+    addShellEdgeWalls(modelRoot, exteriorShellSegments, project, wallHeight, wallThickness, wallMaterial, facadeShellCuts, true, Boolean(renderingPolicy), renderingPolicy?.intent==='viewing'&&renderLod==='fast');
     addExteriorOpeningVerticalSolids3D(modelRoot, exteriorOpeningPlans3D, project, wallHeight, wallThickness, wallMaterial, facadeBoundaryEdges);
     const entrance = zones.find((zone) => zone.kind === 'entrance' && zone.y + zone.depth >= project.depth * 0.85);
     if (entrance) {
@@ -13467,6 +13480,7 @@ function addFootprintSetBoundaryWalls3D(
   facadeCuts: readonly FacadeShellVerticalCut3D[] = [],
   levelId = 'base',
   batchForViewport = false,
+  mergeOpaqueRows = false,
 ): void {
   const trimMaterial = new THREE.MeshStandardMaterial({
     color: THREE_VISUAL_PROFILE.shellBaseboard,
@@ -13544,12 +13558,13 @@ function addFootprintSetBoundaryWalls3D(
         solidIntervals.forEach((interval, segmentIndex) => {
           const intervalStartMm = Math.round(interval.start * 1_000);
           const intervalEndMm = Math.round(interval.end * 1_000);
-          const cells = facadeShellOpaqueCells3D(
+          const authoredCells = facadeShellOpaqueCells3D(
             intervalStartMm,
             intervalEndMm,
             Math.round(height * 1_000),
             edgeFacadeCuts,
           );
+          const cells=mergeOpaqueRows&&batchForViewport?mergeFastShellOpaqueRows(authoredCells):authoredCells;
           const segmentSuffix = mergedCuts.length > 0 ? `_Segment_${segmentIndex}` : '';
           const wallBatchEntries: ViewportBoxBatchEntry[] = [];
           cells.forEach((cell, cellIndex) => {
@@ -13638,6 +13653,8 @@ function addFootprintSetBoundaryWalls3D(
               {
                 ...(wallBatchEntries[0]?.metadata ?? {}),
                 facadeShellCellBatch: true,
+                fastShellOpaqueOriginalCellCount: authoredCells.length,
+                fastShellOpaqueRenderedCellCount: cells.length,
                 facadeShellCellMetadata: wallBatchEntries.map((entry) => entry.metadata),
               },
             );
@@ -13754,6 +13771,7 @@ function addShellEdgeWalls(
   facadeCuts: readonly FacadeShellVerticalCut3D[] = [],
   preserveDefaultRectangleNames = false,
   batchForViewport = false,
+  mergeOpaqueRows = false,
 ): void {
   const trimMaterial = new THREE.MeshStandardMaterial({ color: THREE_VISUAL_PROFILE.shellBaseboard, roughness: 0.48, metalness: 0.08, envMapIntensity: 0.45 });
   const boundaryEdges = exteriorEdges3D(project);
@@ -13769,7 +13787,8 @@ function addShellEdgeWalls(
     const intervalEndMm = Math.max(firstStationMm, secondStationMm);
     if (intervalEndMm - intervalStartMm < 20) return;
     const edgeCuts = facadeCuts.filter((cut) => cut.shellEdgeIndex === segment.shellEdgeIndex);
-    const cells = facadeShellOpaqueCells3D(intervalStartMm, intervalEndMm, Math.round(height * 1_000), edgeCuts);
+    const authoredCells = facadeShellOpaqueCells3D(intervalStartMm, intervalEndMm, Math.round(height * 1_000), edgeCuts);
+    const cells=mergeOpaqueRows&&batchForViewport?mergeFastShellOpaqueRows(authoredCells):authoredCells;
     const dx = edge.end.x - edge.start.x;
     const dz = edge.end.y - edge.start.y;
     const angle = -Math.atan2(dz, dx);
@@ -13858,6 +13877,8 @@ function addShellEdgeWalls(
         {
           ...(wallBatchEntries[0]?.metadata ?? {}),
           facadeShellCellBatch: true,
+          fastShellOpaqueOriginalCellCount: authoredCells.length,
+          fastShellOpaqueRenderedCellCount: cells.length,
           facadeShellCellMetadata: wallBatchEntries.map((entry) => entry.metadata),
         },
       );

@@ -24,12 +24,35 @@ describe('authored wall elevation preview',()=>{
     expect(svg).toContain('data-offset-mm="800" data-width-mm="800" data-height-mm="2100" data-bottom-fl-mm="0"');
     expect(svg).toContain('data-role="wall-mounted-reference" data-fixture-id="ac-elev"');
     expect(svg).toContain('data-role="wall-height-dimension"');
+    expect(svg).toContain('data-role="paper-border" x="10" y="10" width="400" height="277"');
+    expect(svg).toContain('data-role="elevation-title-block"');
+    const barLength=Number(svg.match(/data-role="elevation-scale-bar" data-length-mm="(\d+)"/)?.[1]);
+    const sampleWidths=[...svg.matchAll(/data-role="elevation-scale-segment"[^>]*? width="([^"]+)"/g)].map(m=>Number(m[1]));
+    expect(sampleWidths).toHaveLength(4);
+    expect(sampleWidths.reduce((a,b)=>a+b,0)).toBeCloseTo(barLength/50,6);
+    expect(svg).toContain('data-role="wall-detail-schedule" data-visible-count="2" data-total-count="2"');
     const opposite=buildWallElevationSvg(doc,wall.id,snapped!.hostWallSide===1?-1:1);
     expect(opposite).not.toContain('data-role="wall-mounted-reference"');
     doc.openings.push(invalid);
     const bad=buildWallElevationSvg(doc,wall.id,1);
     expect(bad).not.toContain('data-opening-id="bad"');expect(bad).toContain('開口 bad: 登録寸法要確認');
+    opening.name='名称全文保持'.repeat(20);
     const zip=await JSZip.loadAsync(await (await wallElevationZipBlob(doc,level.id)).arrayBuffer());
-    expect(Object.keys(zip.files)).toEqual(['wall-01-positive.svg','wall-01-negative.svg']);
+    expect(Object.keys(zip.files)).toEqual(['wall-01-positive.svg','wall-01-negative.svg','wall-elevation-details.csv']);
+    const csv=await zip.file('wall-elevation-details.csv')!.async('string');
+    expect(csv).toContain(opening.name);expect(csv).toContain('開口 bad: 登録寸法要確認');
+  });
+  it('retains dense detail names and ids in metadata and safe CSV, without crowding the paper footer',async()=>{
+    const doc=makeDocument(createDefaultProject('retail'),[],[],[]);
+    const level=doc.levels[0]!;
+    const wall:Wall={id:'=dense-wall',name:'密集壁',levelId:level.id,start:{x:0,y:0},end:{x:100,y:0},thickness:.2,height:3,baseOffset:0,phase:'new',locked:false};
+    doc.walls=[wall];doc.openings=Array.from({length:48},(_,i):Opening=>({id:`window-${i}`,name:`長い窓名称${i}`+'詳細'.repeat(30),kind:'window',hostWallId:wall.id,offset:1+i*2,width:.8,height:1,sillHeight:.8,handing:'left',operation:'fixed',locked:false}));
+    const svg=buildWallElevationSvg(doc,wall.id,1);
+    const count=svg.match(/data-visible-count="(\d+)" data-total-count="(\d+)"/)!;
+    expect(Number(count[1])).toBeLessThan(48);expect(Number(count[2])).toBe(48);
+    const zip=await JSZip.loadAsync(await (await wallElevationZipBlob(doc,level.id)).arrayBuffer());
+    const csv=await zip.file('wall-elevation-details.csv')!.async('string');
+    expect(csv).toContain("'=dense-wall");for(const o of doc.openings){expect(csv).toContain(o.name);expect(csv).toContain(o.id);}
+    const bytes=new Uint8Array(await zip.file('wall-elevation-details.csv')!.async('arraybuffer'));expect([...bytes.slice(0,3)]).toEqual([0xef,0xbb,0xbf]);
   });
 });

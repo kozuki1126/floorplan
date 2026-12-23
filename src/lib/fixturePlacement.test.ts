@@ -229,3 +229,28 @@ describe('wall fixture and authored opening projection conflicts',()=>{
     expect(JSON.stringify(placed)).toBe(previous);
   });
 });
+
+
+describe('explicit FL wall mounting base',()=>{
+  const wall:Wall={id:'wall',name:'壁',levelId:'level_ground',start:{x:0,y:1},end:{x:6,y:1},thickness:.1,height:3.2,baseOffset:0,phase:'new',locked:false};
+  const source=makeFixture({id:'hvac',kind:'aircon',placementMode:'wall',width:.799,depth:.385,height:.295,x:2,y:0});
+  const mounted=planWallFixturePlacement(source,wall,3.2)!;
+  it('retains old heuristic and uses the exact explicit FL value only in wall mode',()=>{
+    expect(fixturePlacementBaseElevation(mounted,[],3.2)).toBeCloseTo(2.685,8);
+    const explicit={...mounted,wallMountBaseElevation:2.1235};
+    expect(fixturePlacementBaseElevation(explicit,[],3.2)).toBe(2.1235);
+    expect(hasValidWallFixtureHost(explicit,[wall],3.2)).toBe(true);
+    expect(fixturePlacementBaseElevation({...explicit,placementMode:'floor'},[],3.2)).toBe(0);
+  });
+  it('rejects explicit heights that cross the wall, ceiling or authored opening',()=>{
+    const explicit={...mounted,wallMountBaseElevation:2.3};
+    const window:Opening={id:'high',name:'高窓',kind:'window',hostWallId:wall.id,offset:mounted.x+mounted.width/2,width:1,height:.4,sillHeight:2.4,handing:'left',operation:'fixed',locked:false};
+    expect(hasValidWallFixtureHost(explicit,[wall],3.2,[],[window])).toBe(false);
+    expect(hasValidWallFixtureHost({...explicit,wallMountBaseElevation:1.9},[wall],3.2,[],[window])).toBe(true);
+    expect(hasValidWallFixtureHost({...explicit,wallMountBaseElevation:3.1},[wall],3.2)).toBe(false);
+    expect(hasValidWallFixtureHost({...explicit,wallMountBaseElevation:-.1},[wall],3.2)).toBe(false);
+    expect(hasValidWallFixtureHost(explicit,[{...wall,height:2.5}],3.2)).toBe(false);
+    const ceiling={id:'low',name:'天井',levelId:'level_ground',x:0,y:0,width:6,depth:1,elevation:2.5,thickness:.05,locked:false};
+    expect(hasValidWallFixtureHost(explicit,[wall],3.2,[ceiling])).toBe(false);
+  });
+});

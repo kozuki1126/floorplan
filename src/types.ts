@@ -406,6 +406,8 @@ export interface Fixture {
   /** 壁付け機器の明示支持壁と、壁始点→終点の左法線側(+1)/右側(-1)。 */
   hostWallId?: string;
   hostWallSide?: -1 | 1;
+  /** 壁付け機器の入力FL下端高さ(m)。未指定時は従来の参考高さ。施工認証値ではない。 */
+  wallMountBaseElevation?: number;
   /** 左上原点からの位置 m（回転前のローカル寸法） */
   x: number;
   y: number;

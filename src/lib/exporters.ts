@@ -1597,10 +1597,12 @@ export async function wallElevationZipBlob(floorplan:FloorplanDocument,levelId:s
   const walls=floorplan.walls.filter(w=>w.levelId===levelId);
   if(!walls.length)throw new Error('現在階に登録壁がありません');
   const zip=new JSZip();
+  const detailRows:string[][]=[['壁ID','階ID','壁側','記録種別','全明細']];
   const date=new Date(floorplan.updatedAt);const timestamp=Number.isFinite(date.getTime())?date:new Date('2000-01-01T00:00:00Z');
   for(const [index,wall] of walls.entries())for(const side of [1,-1] as const){
     const name=`wall-${String(index+1).padStart(2,'0')}-${side===1?'positive':'negative'}.svg`;
-    zip.file(name,buildWallElevationSvg(floorplan,wall.id,side),{date:timestamp});
+    zip.file(name,buildWallElevationSvg(floorplan,wall.id,side,record=>detailRows.push([record.wallId,record.levelId,record.side===1?'＋法線':'−法線',record.kind==='detail'?'登録明細':'要確認',record.text])),{date:timestamp});
   }
+  zip.file('wall-elevation-details.csv',await csvBlob(detailRows).arrayBuffer(),{date:timestamp});
   return zip.generateAsync({type:'blob'});
 }

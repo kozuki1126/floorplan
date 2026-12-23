@@ -99,6 +99,7 @@ import {
   planFastBuiltinFixtureImports,
   settleFastBuiltinPreviews,
   prepareFastBuiltinPreview,
+  mergeFastShellOpaqueRows,
   fastBuiltinPreviewEmissive,
   fixtureUsesDistributedContactShadows,
   fitCameraForBounds,
@@ -459,6 +460,20 @@ describe('ThreePreview deterministic capture camera', () => {
     const horizontalMarginPixels = (1 - Math.max(...projectedX.map(Math.abs))) * 945 / 2;
 
     expect(horizontalMarginPixels).toBeGreaterThanOrEqual(48);
+  });
+
+  it('coalesces only exactly adjacent same-row shell cells; preserves integer area and aperture coverage',()=>{
+    const cells=[{startStationMm:0,endStationMm:4,bottomMm:0,topMm:3},{startStationMm:4,endStationMm:10,bottomMm:0,topMm:3},
+      {startStationMm:0,endStationMm:4,bottomMm:3,topMm:7},{startStationMm:6,endStationMm:10,bottomMm:3,topMm:7},
+      {startStationMm:0,endStationMm:4,bottomMm:7,topMm:10},{startStationMm:4,endStationMm:6,bottomMm:7,topMm:10},{startStationMm:6,endStationMm:10,bottomMm:7,topMm:10}];
+    const before=JSON.stringify(cells),merged=mergeFastShellOpaqueRows(cells);
+    expect(merged).toHaveLength(4);expect(JSON.stringify(cells)).toBe(before);
+    for(let x=0;x<10;x++)for(let y=0;y<10;y++){
+      const count=(list:typeof cells)=>list.filter(c=>x+.5>c.startStationMm&&x+.5<c.endStationMm&&y+.5>c.bottomMm&&y+.5<c.topMm).length;
+      expect(count(merged)).toBe(count(cells));
+    }
+    const gap=mergeFastShellOpaqueRows([{startStationMm:0,endStationMm:4,bottomMm:0,topMm:5},{startStationMm:5,endStationMm:10,bottomMm:0,topMm:5}]);
+    expect(gap).toHaveLength(2);
   });
 
   it('opens only an explicitly identified front wall while retaining side, rear, unknown and oblique faces, then restores regular camera behavior',()=>{
@@ -7278,6 +7293,10 @@ describe('verified authored wall host for the Panasonic native indoor unit',()=>
       expect(imported.userData.importedAssetUniformScaleMicrounits).toBe(1000000);
       expect(imported.userData.importedAssetWallHostId).toBe(wall.id);expect(imported.userData.importedAssetWallHostSide).toBe(-1);
       expect(imported.userData.importedAssetInstallationStatus).toBe('unverified');
+      const explicit={...fixture,wallMountBaseElevation:1.9};
+      const mounted=createImportedFixtureRoot(source,explicit,type,asset,project,levels,[explicit],[],1,[wall]);
+      expect(mounted.position.y).toBeCloseTo(1.9,6);disposeTree(mounted);
+      expect(()=>createImportedFixtureRoot(source,{...fixture,wallMountBaseElevation:3.1},type,asset,project,levels,[fixture],[],1,[wall])).toThrow('有効な同階壁');
       expect(imported.userData.importedAssetRenderedTriangleCount).toBe(lod==='far'?104:488);
       for(const invalid of [{...fixture,hostWallId:undefined},{...fixture,hostWallSide:1 as const},{...fixture,y:.60},{...fixture,rotation:180}])expect(()=>createImportedFixtureRoot(source,invalid,type,asset,project,levels,[invalid],[],1,[wall])).toThrow('有効な同階壁');
       expect(()=>createImportedFixtureRoot(source,fixture,type,asset,project,levels,[fixture],[])).toThrow('有効な同階壁');
@@ -7318,6 +7337,8 @@ describe('published native-scale original model assets', () => {
     ['', 'okamura-63y6am-za75-v0.1.2-near.glb', 'okamura-63y6am-za75', 1.2, .45, 2.1, 'floor'],
     ['', 'tanico-tic-a2cpi-v0.1.1-far.glb', 'tanico-tic-a2cpi', .3, .45, .125, 'surface'],
     ['', 'tanico-tic-a2cpi-v0.1.1-near.glb', 'tanico-tic-a2cpi', .3, .45, .125, 'surface'],
+    ['', 'ikea-norden-70422394-white-one-leaf-v0.1.1-far.glb', 'ikea-norden-70422394-white-one-leaf', .89, .8, .74, 'floor'],
+    ['', 'ikea-norden-70422394-white-one-leaf-v0.1.1-near.glb', 'ikea-norden-70422394-white-one-leaf', .89, .8, .74, 'floor'],
   ] as const)('authenticates archived %s / %s and retains native scale', async (archive, member, presetId, width, depth, height, placementMode) => {
     const explicitRevision=/-v(\d+\.\d+\.\d+)-(?:near|far)\.glb$/.exec(member)?.[1];
     const buffer = archive ? await originalGlb(archive, member) : await (await getBuiltinAssetBlob(builtinAssetForPreset(presetId,member.endsWith('-near.glb')?'near':'far',explicitRevision)!.storageKey))!.arrayBuffer();
@@ -7368,7 +7389,7 @@ describe('published native-scale original model assets', () => {
         expect((base.material as THREE.MeshLambertMaterial).emissive.getHex()).toBe(0);
         expect(base.geometry.getAttribute('color')).toBe(before.get(base)!.geometry.getAttribute('color'));
       }
-      expect(imported.userData.fastBuiltinDraws).toBe(presetId==='hoshizaki-hr75bt3'&&manifest?.lod==='far'?4:({ 'hoshizaki-hr75bt3':25, 'maruzen-m822e':15, 'tanico-tre-pr-150':2, 'tanico-tre-wt180nb':2, 'hoshizaki-ssb48dt':26, 'maruzen-bsm1-126rn':3, 'ikea-sandsberg-09420394-black':3, 'ikea-sandsberg-chair-80605430-black':3, 'teraoka-web3800p-g3-customer104':4, 'hoshizaki-rts120std':6, 'okamura-63y6am-za75':1, 'tanico-tic-a2cpi':4 })[presetId]);
+      expect(imported.userData.fastBuiltinDraws).toBe(presetId==='hoshizaki-hr75bt3'&&manifest?.lod==='far'?4:({ 'hoshizaki-hr75bt3':25, 'maruzen-m822e':15, 'tanico-tre-pr-150':2, 'tanico-tre-wt180nb':2, 'hoshizaki-ssb48dt':26, 'maruzen-bsm1-126rn':3, 'ikea-sandsberg-09420394-black':3, 'ikea-sandsberg-chair-80605430-black':3, 'teraoka-web3800p-g3-customer104':4, 'hoshizaki-rts120std':6, 'okamura-63y6am-za75':1, 'tanico-tic-a2cpi':4, 'ikea-norden-70422394-white-one-leaf':2 })[presetId]);
       expect(imported.userData.fastBuiltinTransparentMeshes).toBe(presetId==='hoshizaki-ssb48dt'||presetId==='hoshizaki-rts120std'?2:0);
       expect(imported.userData.fastBuiltinRenderTriangles).toBe(presetId==='hoshizaki-ssb48dt'?272:presetId==='hoshizaki-rts120std'?308:imported.userData.importedAssetRenderedTriangleCount);
       expect(imported.userData.fastBuiltinBytes).toBe(buffer.byteLength);
