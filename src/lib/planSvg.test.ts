@@ -1553,7 +1553,7 @@ describe('dedicated top margin scale-bar', () => {
     const svg = buildPlanSvg(floorplan({ project: { ...project, frontage, depth } }));
     expect(svg).toContain('data-role="facade-design-label" data-annotation-rail="bottom-exterior"');
     expect(svg).toContain('data-role="scale-bar" data-annotation-rail="top-sheet-margin"');
-    const roleNumber = (role: string, attr: string): number => Number(svg.match(new RegExp(`data-role="${role}"[^>]+\\s${attr}="([^"]+)"`))?.[1]);
+    const roleNumber = (role: string, attr: string): number => Number(svg.match(new RegExp(`data-role="${role}"[^>]*\\s${attr}="([^"]+)"`))?.[1]);
     const startLabelY = roleNumber('scale-bar-start-label', 'y');
     const endLabelY = roleNumber('scale-bar-end-label', 'y');
     const titleY = roleNumber('scale-bar-title', 'y');

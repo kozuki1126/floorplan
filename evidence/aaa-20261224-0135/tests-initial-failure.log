@@ -1,0 +1,41 @@
+
+ RUN  v4.1.10 /tmp/floorplan-20261223/repo
+
+ ❯ src/lib/planSvg.test.ts (59 tests | 2 failed) 823ms
+     × keeps callouts clear at 10m × 8m without changing its physical length 12ms
+     × keeps callouts clear at 12m × 16m without changing its physical length 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/planSvg.test.ts > dedicated top margin scale-bar > keeps callouts clear at 10m × 8m without changing its physical length
+AssertionError: expected NaN to be close to 66.66666666666667, received difference is NaN, but expected 5e-7
+ ❯ src/lib/planSvg.test.ts:1576:68
+    1574|     marks.forEach((m,i)=>{
+    1575|       expect(m[4]).toBe(m[1]);
+    1576|       expect(Number(m[2])-roleNumber('scale-bar-start-label','x')).toB…
+       |                                                                    ^
+    1577|       expect(Number(m[3])).toBe(startLabelY);
+    1578|     });
+ ❯ src/lib/planSvg.test.ts:1574:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/lib/planSvg.test.ts > dedicated top margin scale-bar > keeps callouts clear at 12m × 16m without changing its physical length
+AssertionError: expected NaN to be close to 33.333333333333336, received difference is NaN, but expected 5e-7
+ ❯ src/lib/planSvg.test.ts:1576:68
+    1574|     marks.forEach((m,i)=>{
+    1575|       expect(m[4]).toBe(m[1]);
+    1576|       expect(Number(m[2])-roleNumber('scale-bar-start-label','x')).toB…
+       |                                                                    ^
+    1577|       expect(Number(m[3])).toBe(startLabelY);
+    1578|     });
+ ❯ src/lib/planSvg.test.ts:1574:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 83 passed (84)
+      Tests  2 failed | 1556 passed (1558)
+   Start at  01:40:07
+   Duration  51.45s (transform 12.33s, setup 0ms, import 36.81s, tests 33.23s, environment 15ms)
+
