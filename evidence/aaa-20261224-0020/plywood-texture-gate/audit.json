@@ -1,0 +1,88 @@
+{
+  "rendererDecision": "near1.2 canonical + far1.1 exact texture-free; preserve standard texture ban (no maps admitted to fast native)",
+  "v011Far": {
+    "bytes": 23444,
+    "sha256": "a4f315a26a178b69b2c3da1599ad681c9b772c065991ed6af68eb1e55e5fe87e",
+    "trianglesByMaterial": {
+      "Black powder coated steel frame": 120,
+      "Dark nonmarking foot pad": 48,
+      "Light layered plywood cut edge": 72,
+      "Warm brown molded plywood face": 216
+    },
+    "triangles": 456,
+    "images": [],
+    "textureCount": 0,
+    "sourcePath": "yamazaki-yb168lwn-far.glb"
+  },
+  "v012Far": {
+    "bytes": 59256,
+    "sha256": "6115b1389ecb82c6f1f4f70f11b79f91c9eb3ae3122b38574bdc8d33d4ca0525",
+    "trianglesByMaterial": {
+      "Black powder coated steel frame": 120,
+      "Dark nonmarking foot pad": 48,
+      "Light layered plywood cut edge": 72,
+      "Warm brown molded plywood face": 216
+    },
+    "triangles": 456,
+    "images": [
+      {
+        "name": "Original procedural veneer 384x192",
+        "mime": "image/png",
+        "encodedBytes": 34284,
+        "width": 384,
+        "height": 192,
+        "mode": "RGB",
+        "sha256": "0d430e39e7b83fd104122394124a18e01c3afd7aa1c490395ff83b088c67bb0e",
+        "decodedRGBABytes": 294912
+      }
+    ],
+    "textureCount": 1,
+    "sourcePath": "yamazaki-yb168lwn-far.glb"
+  },
+  "v012Near": {
+    "bytes": 162232,
+    "sha256": "2eafdc5f791ed71ac67e884b9954a4efa012caa645047cfe9ea2b44af509769b",
+    "trianglesByMaterial": {
+      "Black powder coated steel frame": 1080,
+      "Dark nonmarking foot pad": 432,
+      "Light layered plywood cut edge": 648,
+      "Warm brown molded plywood face": 1080
+    },
+    "triangles": 3240,
+    "images": [
+      {
+        "name": "Original procedural veneer 384x192",
+        "mime": "image/png",
+        "encodedBytes": 34284,
+        "width": 384,
+        "height": 192,
+        "mode": "RGB",
+        "sha256": "0d430e39e7b83fd104122394124a18e01c3afd7aa1c490395ff83b088c67bb0e",
+        "decodedRGBABytes": 294912
+      }
+    ],
+    "textureCount": 1,
+    "sourcePath": "yamazaki-yb168lwn-near.glb"
+  },
+  "assetAgentTriangleParityEvidence": [
+    {
+      "lod": "near",
+      "previousTriangles": 3240,
+      "revisedTriangles": 3240,
+      "triangleCoordinateMultisetAt1umIdentical": true
+    },
+    {
+      "lod": "mid",
+      "previousTriangles": 1576,
+      "revisedTriangles": 1576,
+      "triangleCoordinateMultisetAt1umIdentical": true
+    },
+    {
+      "lod": "far",
+      "previousTriangles": 456,
+      "revisedTriangles": 456,
+      "triangleCoordinateMultisetAt1umIdentical": true
+    }
+  ],
+  "limitation": "No actual fast texture display, no claim wood grain appearance improved in app. Native far geometry same with flat material, app detailed near/export verification delegated UX. Decoded RGBA and mip expansion budget not admitted."
+}

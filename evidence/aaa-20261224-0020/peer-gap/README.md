@@ -1,0 +1,4 @@
+# Strict one-axis projected row spacing
+- Final snapshot SHA1a45a0d53c8fc7c33c1e6ad8ceda69aa1da0bf617df419b46c0adf1b6b888a92.
+- Actual 2D: moved P24 at persisted 37.125° with locked YG reference. Input 123.45mm rejected; requested +X gap123.4mm conflicts with third bench and leaves JSON unchanged. −X123.4mm accepted; independent bbox computation 123.40000000000018mm. Y/rotation/dimensions/IDs/type/native source/all unrelated objects/ref unchanged; one Undo exact. JS0. Forged bench counter excluded as support.
+- Explicit ±X/±Y, 0–3000mm step 0.1, projected edge distance only, not shortest distance or service clearance. Single unlocked floor fixture, no support links, strict final planar footprint/void, wall/peer/obstacle/core checks; no swept-path, aisle, load, installation or safety certification. Locked reference is read-only.
