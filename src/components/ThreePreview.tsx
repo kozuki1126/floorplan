@@ -15,6 +15,7 @@ import { pointInPolygon, shellPolygon, snapValue, zoneArea, zoneCentroid, zonePo
 import { normalizeProjectFootprintV4, resolveFootprintSetV4 } from '../lib/projectFootprintV4';
 import { fixturePlacementBaseElevation, fixturePlacementMode } from '../lib/fixturePlacement';
 import { createGltfCompatibleMaterial, exportDrawableDataTexture } from '../lib/gltfMaterialCompatibility';
+import { deduplicateEmbeddedGlbImages } from '../lib/glbImageDedup';
 import { snapFixturePosition, snapRectPosition } from '../lib/magnetSnap';
 import { getAssetBlob } from '../lib/assetStore';
 import { authenticateVerifiedNativeAsset, type VerifiedNativeAsset } from '../lib/verifiedImportRegistry';
@@ -16419,7 +16420,7 @@ export function exportGlbFromStaging(staging: GlbExportStaging, exporter = new G
         staging.root,
         (result) => {
           staging.dispose();
-          if (result instanceof ArrayBuffer) resolve(new Blob([result], { type: 'model/gltf-binary' }));
+          if (result instanceof ArrayBuffer) resolve(new Blob([deduplicateEmbeddedGlbImages(result)], { type: 'model/gltf-binary' }));
           else resolve(new Blob([JSON.stringify(result, null, 2)], { type: 'model/gltf+json' }));
         },
         (error) => {
