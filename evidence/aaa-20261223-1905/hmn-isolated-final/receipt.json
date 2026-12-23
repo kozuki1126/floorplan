@@ -1,0 +1,123 @@
+{
+  "distSha256": "e9ac7b22e54a699eb091e58b24c6b45fc74cea90a45f5e2e6d6e167c654cf43b",
+  "sceneSha256": "6add561e2f8d20e1d9be24da1324e6b4963f8c2312d0e8d7ff3b02306ba0f7af",
+  "errors": [],
+  "captures": [
+    {
+      "name": "overview-selected",
+      "focusEnabled": true,
+      "lock": "false",
+      "wholeSafe": "true",
+      "selectedFitId": null,
+      "selectedSafe": null,
+      "reason": "preset",
+      "native": "1"
+    },
+    {
+      "name": "focused-hmn",
+      "focusEnabled": true,
+      "lock": "false",
+      "wholeSafe": "false",
+      "selectedFitId": "qa-hmn",
+      "selectedSafe": "true",
+      "reason": "selected-fixture-fit",
+      "native": "1"
+    },
+    {
+      "name": "lock-overview",
+      "focusEnabled": false,
+      "lock": "true",
+      "wholeSafe": "true",
+      "selectedFitId": null,
+      "selectedSafe": null,
+      "reason": "overview-lock",
+      "native": "1"
+    },
+    {
+      "name": "home",
+      "focusEnabled": true,
+      "lock": "false",
+      "wholeSafe": "true",
+      "selectedFitId": null,
+      "selectedSafe": null,
+      "reason": "home",
+      "native": "1"
+    }
+  ],
+  "targetFixtureId": "qa-hmn",
+  "targetName": "HMN-18D 電子レンジ 閉扉",
+  "environment": "actual VM SwiftShader, selection fit is camera-only",
+  "selected2D": "true",
+  "native": "1",
+  "documentEqual": true,
+  "export": {
+    "sha256": "bd64066c4894fda967b726c2b4ae701a83883e4e71f0a4eb776045a8fe8a83d5",
+    "bytes": 2143992,
+    "nativeCount": 1,
+    "allNear": true,
+    "hmn": {
+      "selectableType": "fixture",
+      "selectableId": "qa-hmn",
+      "importedAssetId": "builtin-hoshizaki-hmn18d-0.1.2-near-1a33b90f901a",
+      "levelId": "level_ground",
+      "levelElevation": 0,
+      "importedAssetTransformAuditVersion": "imported-fixture-transform-v1",
+      "importedAssetSourceUnit": "m",
+      "importedAssetTargetUnit": "mm",
+      "importedAssetRenderableMeshCount": 4,
+      "importedAssetSourceVertexCount": 3869,
+      "importedAssetRenderedTriangleCount": 2880,
+      "importedAssetSourceBoundsMm": {
+        "minX": -211,
+        "minY": 0,
+        "minZ": -238,
+        "maxX": 211,
+        "maxY": 337,
+        "maxZ": 238
+      },
+      "importedAssetSourceSizeMm": {
+        "width": 422,
+        "height": 337,
+        "depth": 476
+      },
+      "importedAssetFittedSizeMm": {
+        "width": 422,
+        "height": 337,
+        "depth": 476
+      },
+      "importedAssetTargetEnvelopeMm": {
+        "width": 422,
+        "height": 337,
+        "depth": 476
+      },
+      "importedAssetUniformScaleMicrounits": 1000000,
+      "importedAssetScalePolicy": "manufacturer-envelope-native",
+      "importedAssetVerifiedPresetId": "hoshizaki-hmn18d",
+      "importedAssetVerifiedSha256": "1a33b90f901a44168655a44099bf201b8e25eeac06d0d477c1a5ac89dafaa49d",
+      "importedAssetVerifiedLod": "near",
+      "importedAssetFrontCorrectionMilliDegrees": 180000,
+      "importedAssetInstallationStatus": "unverified",
+      "importedAssetAppearanceStatus": "illustrative-unverified",
+      "importedAssetPlacementBaseElevationMm": 850,
+      "importedAssetWorldBaseElevationMm": 850,
+      "importedAssetRotationMilliDegrees": 180000
+    }
+  },
+  "pass": true,
+  "frameDurationsSeconds": [
+    0.1255171298980713,
+    0.08333086967468262,
+    0.04,
+    0.04,
+    2,
+    0.799968957901001,
+    0.2166581153869629,
+    0.6999719142913818,
+    0.2333240509033203,
+    0.04,
+    0.7166368961334229,
+    0.16666007041931152,
+    1
+  ],
+  "frames": 13
+}

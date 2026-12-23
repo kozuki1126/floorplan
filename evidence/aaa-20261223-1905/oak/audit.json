@@ -1,0 +1,463 @@
+{
+  "sceneSHA": "85c73e9ceb61b7650407d9d19167dc334b9180390c161449292e33bf3ef6adc1",
+  "distSHA": {
+    "a": "2574cf60a7e35f24e4de0da30fe62c35b89494cef1e9018ca40882c6f9a218b1",
+    "b": "0a9a6fdd9a4b00d82560d576178e36465a97cf47ae8f8a3c29ba7ee1f2c9f573",
+    "a2": "2574cf60a7e35f24e4de0da30fe62c35b89494cef1e9018ca40882c6f9a218b1"
+  },
+  "errors": {
+    "a": [],
+    "b": [],
+    "a2": []
+  },
+  "views": {
+    "far": {
+      "sceneCropAB": {
+        "pixels": 532950,
+        "changed": 76364,
+        "max": 5,
+        "MAE": 0.2081183350533196
+      },
+      "sceneCropAA": {
+        "pixels": 532950,
+        "changed": 0,
+        "max": 0,
+        "MAE": 0.0
+      },
+      "sameCameraBudget": {
+        "cameraFrameSafe": [
+          "true",
+          "true",
+          "true"
+        ],
+        "cameraFrameHorizontalMarginNdc": [
+          "0.2841",
+          "0.2841",
+          "0.2841"
+        ],
+        "cameraFrameVerticalMarginNdc": [
+          "0.2209",
+          "0.2209",
+          "0.2209"
+        ],
+        "cameraFrameReason": [
+          "preset",
+          "preset",
+          "preset"
+        ],
+        "fastBuiltinReadyCount": [
+          "1",
+          "1",
+          "1"
+        ],
+        "fastBuiltinTriangles": [
+          "320",
+          "320",
+          "320"
+        ],
+        "fastBuiltinDraws": [
+          "2",
+          "2",
+          "2"
+        ],
+        "drawCalls": [
+          "17",
+          "17",
+          "17"
+        ],
+        "renderedTriangles": [
+          "836",
+          "836",
+          "836"
+        ],
+        "enhancementUploadTextureCount": [
+          "3",
+          "3",
+          "3"
+        ],
+        "enhancementUploadTextureTotal": [
+          "3",
+          "3",
+          "3"
+        ],
+        "fastBuiltinProofWebglError": [
+          "0",
+          "0",
+          "0"
+        ],
+        "fastBuiltinProofContextLost": [
+          "false",
+          "false",
+          "false"
+        ],
+        "selectionFitFixtureId": [
+          null,
+          null,
+          null
+        ],
+        "selectionFitContainsBounds": [
+          null,
+          null,
+          null
+        ]
+      },
+      "regions": {
+        "floorLeft": {
+          "rect": [
+            350,
+            345,
+            85,
+            62
+          ],
+          "AB": {
+            "pixels": 5270,
+            "changed": 4753,
+            "max": 5,
+            "MAE": 1.4087919038583174
+          },
+          "AA": {
+            "pixels": 5270,
+            "changed": 0,
+            "max": 0,
+            "MAE": 0.0
+          },
+          "A": {
+            "luma": 138.9426083491461,
+            "gradientX": 1.5658584869431635,
+            "gradientY": 2.2928693153326893
+          },
+          "B": {
+            "luma": 138.9151277419355,
+            "gradientX": 0.9023355222734252,
+            "gradientY": 1.3039523625843776
+          },
+          "A2": {
+            "luma": 138.9426083491461,
+            "gradientX": 1.5658584869431635,
+            "gradientY": 2.2928693153326893
+          },
+          "gradientXchangePercent": -42.374388886511326,
+          "gradientYchangePercent": -43.13010541574728
+        },
+        "floorRight": {
+          "rect": [
+            540,
+            340,
+            70,
+            48
+          ],
+          "AB": {
+            "pixels": 3360,
+            "changed": 3043,
+            "max": 5,
+            "MAE": 1.3959325396825397
+          },
+          "AA": {
+            "pixels": 3360,
+            "changed": 0,
+            "max": 0,
+            "MAE": 0.0
+          },
+          "A": {
+            "luma": 139.07338077380953,
+            "gradientX": 1.674362560386472,
+            "gradientY": 2.783921762917931
+          },
+          "B": {
+            "luma": 139.03920827380952,
+            "gradientX": 0.9674595410628025,
+            "gradientY": 1.592774650455928
+          },
+          "A2": {
+            "luma": 139.07338077380953,
+            "gradientX": 1.674362560386472,
+            "gradientY": 2.783921762917931
+          },
+          "gradientXchangePercent": -42.21923232447959,
+          "gradientYchangePercent": -42.786659033604366
+        },
+        "background": {
+          "rect": [
+            60,
+            170,
+            230,
+            100
+          ],
+          "AB": {
+            "pixels": 23000,
+            "changed": 0,
+            "max": 0,
+            "MAE": 0.0
+          },
+          "AA": {
+            "pixels": 23000,
+            "changed": 0,
+            "max": 0,
+            "MAE": 0.0
+          }
+        },
+        "chairBack": {
+          "rect": [
+            451,
+            216,
+            26,
+            14
+          ],
+          "AB": {
+            "pixels": 364,
+            "changed": 0,
+            "max": 0,
+            "MAE": 0.0
+          },
+          "AA": {
+            "pixels": 364,
+            "changed": 0,
+            "max": 0,
+            "MAE": 0.0
+          }
+        }
+      },
+      "nonBrownDiagnostic": {
+        "pixels": 441783,
+        "changed": 196,
+        "max": 1,
+        "note": "color mask excludes brown floor; antialiased boundary can blend 1 code value with floor"
+      },
+      "rollbackFullPngByteExact": true
+    },
+    "near": {
+      "sceneCropAB": {
+        "pixels": 532950,
+        "changed": 254699,
+        "max": 5,
+        "MAE": 0.7786046220721143
+      },
+      "sceneCropAA": {
+        "pixels": 532950,
+        "changed": 0,
+        "max": 0,
+        "MAE": 0.0
+      },
+      "sameCameraBudget": {
+        "cameraFrameSafe": [
+          "false",
+          "false",
+          "false"
+        ],
+        "cameraFrameHorizontalMarginNdc": [
+          "-3.0169",
+          "-3.0169",
+          "-3.0169"
+        ],
+        "cameraFrameVerticalMarginNdc": [
+          "-8.5637",
+          "-8.5637",
+          "-8.5637"
+        ],
+        "cameraFrameReason": [
+          "selected-fixture-fit",
+          "selected-fixture-fit",
+          "selected-fixture-fit"
+        ],
+        "fastBuiltinReadyCount": [
+          "1",
+          "1",
+          "1"
+        ],
+        "fastBuiltinTriangles": [
+          "320",
+          "320",
+          "320"
+        ],
+        "fastBuiltinDraws": [
+          "2",
+          "2",
+          "2"
+        ],
+        "drawCalls": [
+          "17",
+          "17",
+          "17"
+        ],
+        "renderedTriangles": [
+          "836",
+          "836",
+          "836"
+        ],
+        "enhancementUploadTextureCount": [
+          "3",
+          "3",
+          "3"
+        ],
+        "enhancementUploadTextureTotal": [
+          "3",
+          "3",
+          "3"
+        ],
+        "fastBuiltinProofWebglError": [
+          "0",
+          "0",
+          "0"
+        ],
+        "fastBuiltinProofContextLost": [
+          "false",
+          "false",
+          "false"
+        ],
+        "selectionFitFixtureId": [
+          "qa-stig",
+          "qa-stig",
+          "qa-stig"
+        ],
+        "selectionFitContainsBounds": [
+          "true",
+          "true",
+          "true"
+        ]
+      },
+      "regions": {
+        "floorLeft": {
+          "rect": [
+            65,
+            443,
+            250,
+            182
+          ],
+          "AB": {
+            "pixels": 45500,
+            "changed": 39713,
+            "max": 5,
+            "MAE": 1.4642051282051283
+          },
+          "AA": {
+            "pixels": 45500,
+            "changed": 0,
+            "max": 0,
+            "MAE": 0.0
+          },
+          "A": {
+            "luma": 138.2687317758242,
+            "gradientX": 0.7138297674213332,
+            "gradientY": 0.5563856044198892
+          },
+          "B": {
+            "luma": 138.2738984043956,
+            "gradientX": 0.42883273754358114,
+            "gradientY": 0.3326200707182322
+          },
+          "A2": {
+            "luma": 138.2687317758242,
+            "gradientX": 0.7138297674213332,
+            "gradientY": 0.5563856044198892
+          },
+          "gradientXchangePercent": -39.92506937715509,
+          "gradientYchangePercent": -40.21770727424989
+        },
+        "floorRight": {
+          "rect": [
+            635,
+            465,
+            240,
+            155
+          ],
+          "AB": {
+            "pixels": 37200,
+            "changed": 33295,
+            "max": 5,
+            "MAE": 1.4910304659498208
+          },
+          "AA": {
+            "pixels": 37200,
+            "changed": 0,
+            "max": 0,
+            "MAE": 0.0
+          },
+          "A": {
+            "luma": 138.16377287634407,
+            "gradientX": 0.6930441894992572,
+            "gradientY": 1.259101444805194
+          },
+          "B": {
+            "luma": 138.19731634946237,
+            "gradientX": 0.40924422729113247,
+            "gradientY": 0.7333972186147188
+          },
+          "A2": {
+            "luma": 138.16377287634407,
+            "gradientX": 0.6930441894992572,
+            "gradientY": 1.259101444805194
+          },
+          "gradientXchangePercent": -40.949764316353,
+          "gradientYchangePercent": -41.75233285287916
+        },
+        "background": {
+          "rect": [
+            50,
+            140,
+            250,
+            125
+          ],
+          "AB": {
+            "pixels": 31250,
+            "changed": 0,
+            "max": 0,
+            "MAE": 0.0
+          },
+          "AA": {
+            "pixels": 31250,
+            "changed": 0,
+            "max": 0,
+            "MAE": 0.0
+          }
+        },
+        "chairBack": {
+          "rect": [
+            394,
+            204,
+            52,
+            27
+          ],
+          "AB": {
+            "pixels": 1404,
+            "changed": 0,
+            "max": 0,
+            "MAE": 0.0
+          },
+          "AA": {
+            "pixels": 1404,
+            "changed": 0,
+            "max": 0,
+            "MAE": 0.0
+          }
+        }
+      },
+      "nonBrownDiagnostic": {
+        "pixels": 245262,
+        "changed": 378,
+        "max": 1,
+        "note": "color mask excludes brown floor; antialiased boundary can blend 1 code value with floor"
+      },
+      "rollbackFullPngByteExact": true
+    }
+  },
+  "farReturnAA": {
+    "a": {
+      "pixels": 921600,
+      "changed": 0,
+      "max": 0,
+      "MAE": 0.0
+    },
+    "b": {
+      "pixels": 921600,
+      "changed": 0,
+      "max": 0,
+      "MAE": 0.0
+    },
+    "a2": {
+      "pixels": 921600,
+      "changed": 0,
+      "max": 0,
+      "MAE": 0.0
+    }
+  }
+}
