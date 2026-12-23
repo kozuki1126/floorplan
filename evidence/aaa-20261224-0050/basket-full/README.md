@@ -1,0 +1,4 @@
+# Actual VM SwiftShader lightweight SL20 review
+- Empty basket/open simplified grid, separate dark-gray folded handles, rim and supporting TRE top identifiable; no unsupported floor or inferred shopping cart fit. Oak top boards maintained.
+- Strict visual review: lightweight coarse grid differs from the actual near aperture count, red appears dark flat, handles almost black, no convincing polymer highlights or material texture. No manufacturer photo parity, native hardware, high-quality tier, material authenticity or AAA.
+- Near GLB 8956tri, nominal 510×360×240mm, bottom FL850 and top1090 on authored TRE support. 114 side plus70 bottom center rays open (0 hits), 6 folded-handle rays, 2 hinge gaps, 4 rim contacts all pass. Geometry reference only, not mechanical load, hygiene, carry/stack/cart fit or installation/safety certification.
