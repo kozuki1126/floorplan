@@ -1,0 +1,90 @@
+{
+  "distSha256": "1275728d9713874f1987ef26062a489a51d65d97c1ae58228966b646fe72c285",
+  "assetSha256": "b20ac86e93711d9b4f05482e83f007770b82209912afe699adfd6037ad17579f",
+  "environment": "VM Chromium SwiftShader, actual UI and GLB export; no native GPU quality claim",
+  "unsupportedSurfaceStatus": "GLBモデルの読み込みに失敗: 卓上実寸GLBには同階の有効な支持面が必要です。対応プリセットを作業台等へ正しく配置してから読み込んでください。図面上の支持形状を確認する条件であり、メーカーの施工条件・耐荷重・安全性は認証していません。",
+  "unsupportedSurfaceRejected": true,
+  "assetImportStatus": "GLBモデル「maruzen-m822e-near.glb」を読み込みました",
+  "authoredFixtures": [
+    {
+      "assetPresetId": "maruzen-m822e",
+      "color": "#5c5a58",
+      "depth": 0.32,
+      "fixtureTypeId": "type_fix_mxzmo62p_5t4wn",
+      "height": 0.164,
+      "id": "fix_mxzmo62p_5t4wn",
+      "kind": "stove",
+      "levelId": "level_ground",
+      "locked": false,
+      "manufacturer": "マルゼン",
+      "model": "M-822E",
+      "name": "2口ガステーブルコンロ",
+      "placementMode": "surface",
+      "rotation": 0,
+      "shapeKey": "stove-tabletop",
+      "sourceUrl": "https://www.maruzen-kitchen.co.jp/product/warmer-all/stove/item-conro_020/",
+      "supportFixtureId": "fix_mxzmo5mm_4ulv1",
+      "width": 0.6,
+      "x": 5.7,
+      "y": 9.09
+    }
+  ],
+  "nativeAuthoredPass": true,
+  "assetCount": 1,
+  "supportConfirmed": true,
+  "nativeNodes": [
+    {
+      "name": "Imported_maruzen-m822e-near_glb_fix_mxzmo62p_5t4wn",
+      "extras": {
+        "selectableType": "fixture",
+        "selectableId": "fix_mxzmo62p_5t4wn",
+        "importedAssetId": "asset_mxzmo6j4_7z6lr",
+        "levelId": "level_ground",
+        "levelElevation": 0,
+        "importedAssetTransformAuditVersion": "imported-fixture-transform-v1",
+        "importedAssetSourceUnit": "m",
+        "importedAssetTargetUnit": "mm",
+        "importedAssetRenderableMeshCount": 31,
+        "importedAssetSourceVertexCount": 6626,
+        "importedAssetRenderedTriangleCount": 4284,
+        "importedAssetSourceBoundsMm": {
+          "minX": -300,
+          "minY": 0,
+          "minZ": -160,
+          "maxX": 300,
+          "maxY": 164,
+          "maxZ": 160
+        },
+        "importedAssetSourceSizeMm": {
+          "width": 600,
+          "height": 164,
+          "depth": 320
+        },
+        "importedAssetFittedSizeMm": {
+          "width": 600,
+          "height": 164,
+          "depth": 320
+        },
+        "importedAssetTargetEnvelopeMm": {
+          "width": 600,
+          "height": 164,
+          "depth": 320
+        },
+        "importedAssetUniformScaleMicrounits": 1000000,
+        "importedAssetScalePolicy": "manufacturer-envelope-native",
+        "importedAssetVerifiedPresetId": "maruzen-m822e",
+        "importedAssetVerifiedSha256": "b20ac86e93711d9b4f05482e83f007770b82209912afe699adfd6037ad17579f",
+        "importedAssetVerifiedLod": "near",
+        "importedAssetInstallationStatus": "unverified",
+        "importedAssetAppearanceStatus": "illustrative-unverified",
+        "importedAssetPlacementBaseElevationMm": 850,
+        "importedAssetWorldBaseElevationMm": 850,
+        "importedAssetRotationMilliDegrees": 0
+      }
+    }
+  ],
+  "nativePass": true,
+  "exportBytes": 21735244,
+  "recordedFrames": 45,
+  "errors": []
+}

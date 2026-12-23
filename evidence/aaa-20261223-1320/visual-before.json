@@ -1,0 +1,100 @@
+{
+  "distSha256": "9bdcb6c486844a98270550c7868c60ce71582b0b5204e72388c157a436cb00e8",
+  "environment": "VM Chromium SwiftShader; no native GPU claim",
+  "captures": [
+    {
+      "name": "editing",
+      "panel": "ready",
+      "feedback": null,
+      "notice": null,
+      "requested": "editing:fast:work",
+      "rendered": "editing:fast:work",
+      "fallback": null,
+      "frameSafe": "true",
+      "drawCalls": "231",
+      "triangles": "50470",
+      "programValidation": "pass",
+      "firstRenderMs": "376.6",
+      "buildStage": "rendered"
+    },
+    {
+      "name": "ghost",
+      "panel": "ready",
+      "feedback": null,
+      "notice": "この描画環境では高品質を安全に準備できないため、軽量表示を継続しています。",
+      "requested": "viewing:fast:work",
+      "rendered": "viewing:fast:work",
+      "fallback": "software-webgl-fast",
+      "frameSafe": "true",
+      "drawCalls": "309",
+      "triangles": "94016",
+      "programValidation": "pass",
+      "firstRenderMs": "1760.8",
+      "buildStage": "rendered"
+    },
+    {
+      "name": "active",
+      "panel": "ready",
+      "feedback": null,
+      "notice": "この描画環境では高品質を安全に準備できないため、軽量表示を継続しています。",
+      "requested": "viewing:fast:work",
+      "rendered": "viewing:fast:work",
+      "fallback": "software-webgl-fast",
+      "frameSafe": "true",
+      "drawCalls": "224",
+      "triangles": "87172",
+      "programValidation": "pass",
+      "firstRenderMs": "1760.8",
+      "buildStage": "rendered"
+    },
+    {
+      "name": "all",
+      "panel": "ready",
+      "feedback": null,
+      "notice": "この描画環境では高品質を安全に準備できないため、軽量表示を継続しています。",
+      "requested": "viewing:fast:work",
+      "rendered": "viewing:fast:work",
+      "fallback": "software-webgl-fast",
+      "frameSafe": "true",
+      "drawCalls": "391",
+      "triangles": "113156",
+      "programValidation": "pass",
+      "firstRenderMs": "1760.8",
+      "buildStage": "rendered"
+    }
+  ],
+  "polls": [
+    {
+      "panel": "switching",
+      "feedback": "3D品質を切替中…",
+      "notice": null,
+      "requested": "viewing:fast:work",
+      "rendered": "editing:fast:work",
+      "fallback": "software-webgl-fast",
+      "frameSafe": "true",
+      "drawCalls": "309",
+      "triangles": "94016",
+      "programValidation": "checkpoint",
+      "firstRenderMs": "1760.8",
+      "buildStage": "enhancement-ready",
+      "elapsedMs": 2615
+    },
+    {
+      "panel": "ready",
+      "feedback": null,
+      "notice": "この描画環境では高品質を安全に準備できないため、軽量表示を継続しています。",
+      "requested": "viewing:fast:work",
+      "rendered": "viewing:fast:work",
+      "fallback": "software-webgl-fast",
+      "frameSafe": "true",
+      "drawCalls": "309",
+      "triangles": "94016",
+      "programValidation": "pass",
+      "firstRenderMs": "1760.8",
+      "buildStage": "rendered",
+      "elapsedMs": 3630
+    }
+  ],
+  "errors": [],
+  "frames": 27
+}

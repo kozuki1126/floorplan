@@ -1,0 +1,14 @@
+{
+ "schemaVersion":1,"assetId":"toshibatec-qt30t-12","revision":"0.1.0","manufacturer":"東芝テック","model":"WILLPOS-Touch QT-30T 12.1-inch / 70 degrees","category":"pos","status":"candidate-unintegrated",
+ "dimensionsMm":{"width":295,"depth":203,"height":311},
+ "dimensionDefinition":"Manufacturer-listed 12.1-inch upright terminal at 70-degree display position, excluding magnetic-card reader; optional devices and adapters not modeled.",
+ "coordinateSystem":{"unit":"meter","blenderUp":"+Z","blenderFront":"-Y","gltfUp":"+Y","gltfFront":"+Z","anchor":"support-plane-centered"},
+ "source":{"url":"https://www.toshibatec.co.jp/product/pos-store/pos/qt30/","checkedDate":"2026-12-23","evidenceType":"manufacturer-product-specification","verifiedFields":["manufacturer","model","dimensionsMm","displayDiagonalIn","displayPoseDeg","weightKg","configuration"]},
+ "features":{"displayDiagonalIn":12.1,"displayPoseDeg":70,"manufacturerTiltRangeDeg":[45,70],"weightKgExcludingAdapter":6.1,"magneticCardReaderIncluded":false,"displayType":"touch TFT"},
+ "placement":{"mode":"surface","serviceClearanceMm":null,"utilityConnectorPositions":null,"installationCertified":false},
+ "fidelity":{"dimensions":"manufacturer-listing-verified","appearance":"original-illustrative-unverified","installation":"unverified"},
+ "rights":{"geometry":"Independent procedural model; no manufacturer CAD or images embedded.","textures":"None; original numeric PBR constants. Display is blank.","thirdPartyImages":false,"manufacturerLogo":false,"manufacturerEndorsement":false,"distributionReview":"candidate original geometry only; release review pending"},
+ "unverified":["exact display aspect ratio and bezel thickness","screen and stand subdimensions","mounting and cable positions","full tilt motion and operational envelope","display and POS functionality","installation requirements"],
+ "qaTargets":{"envelopeToleranceMm":1,"maxTriangles":12000,"maxFileBytes":1048576,"maxMaterials":5,"roundTripImport":true,"lodTriangles":{"near":12000,"mid":3000,"far":500}},
+ "integration":{"app":false,"renderReview":false,"drawingOutput":false}
+}
