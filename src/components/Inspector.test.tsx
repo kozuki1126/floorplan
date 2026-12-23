@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { catalogModelAvailability } from './Inspector';
+import { catalogModelAvailability, Inspector, resolveInspectorSupportFixture } from './Inspector';
+import { createFixtureFromPreset, findAssetPreset } from '../data/fixtureAssets';
+import { renderToStaticMarkup } from 'react-dom/server';
+import type { Fixture } from '../types';
 
 describe('catalog model availability', () => {
   it('distinguishes the manufacturer-envelope originals from illustrative proxy presets', () => {
@@ -13,5 +16,35 @@ describe('catalog model availability', () => {
     expect(catalogModelAvailability('maruzen-bsm1-126r').label).toBe('汎用3D・寸法参照');
     expect(catalogModelAvailability('tanico-tre-wt180nb').label).toBe('内蔵実寸3D・独自近似');
     expect(catalogModelAvailability('missing-preset').label).toBe('汎用3D・寸法参照');
+  });
+});
+
+describe('direct navigation to an overlapped support fixture', () => {
+  const table = createFixtureFromPreset(findAssetPreset('tanico-tre-wt180nb')!, 3, 4);
+  const stove = {...createFixtureFromPreset(findAssetPreset('maruzen-m822e')!, 3, 4), supportFixtureId:table.id};
+  const fixtures = [table, stove];
+  const noop=()=>{};
+  function markup(child:Fixture, children:Fixture[], readOnly=false) {
+    return renderToStaticMarkup(<Inspector readOnly={readOnly} zones={[]} fixtures={children} obstacles={[]} walls={[]} openings={[]} ceilings={[]} materials={[]} selection={{type:'fixture',id:child.id}} onSelectSupportFixture={noop} onUpdateZone={noop} onUpdateFixture={noop} onUpdateObstacle={noop} onUpdateWall={noop} onUpdateOpening={noop} onUpdateCeiling={noop} onAddFixture={noop} onAddAssetPreset={noop} onAddObstacle={noop} onAddWall={noop} onAddOpening={noop} onAddCeiling={noop} onDuplicate={noop} onDelete={noop}/>);
+  }
+  it('resolves the authored parent without changing any design fields',()=>{
+    const before=JSON.stringify(fixtures);
+    expect(resolveInspectorSupportFixture(stove,fixtures,table.id)).toBe(table);
+    expect(resolveInspectorSupportFixture(stove,fixtures,'stale')).toBeUndefined();
+    expect(JSON.stringify(fixtures)).toBe(before);
+    expect(markup(stove,fixtures)).toContain('支持什器を選択');
+    expect(markup({...stove,locked:true},[table,{...stove,locked:true}])).toContain('支持什器を選択');
+  });
+  it('does not select an unresolved, invalid, other-floor or stale support',()=>{
+    const invalids=[{...stove,supportFixtureId:'missing'},{...stove,x:99}];
+    for(const child of invalids){
+      expect(resolveInspectorSupportFixture(child,[table,child])).toBeUndefined();
+      const invalidMarkup=markup(child,[table,child]);
+      expect(invalidMarkup).not.toContain('支持什器を選択');
+      expect(invalidMarkup).toContain('支持什器を確認できません');
+    }
+    expect(resolveInspectorSupportFixture(stove,[{...table,levelId:'other'},stove])).toBeUndefined();
+    expect(resolveInspectorSupportFixture({...stove,supportFixtureId:undefined},fixtures)).toBeUndefined();
+    expect(resolveInspectorSupportFixture(table,fixtures)).toBeUndefined();
   });
 });

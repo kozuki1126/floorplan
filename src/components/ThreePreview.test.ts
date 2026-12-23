@@ -59,6 +59,7 @@ import {
   createCeilingSlabGeometry,
   createCandidateCompilationScene,
   createFastFixtureBatch,
+  createFastDiningTableGeometry,
   createDetailedExportScene,
   createArchitecturalAlbedoTexture,
   createArchitecturalFloorPresentationMap,
@@ -2180,6 +2181,54 @@ describe('ThreePreview production LOD', () => {
     const cuePositions = fronts.geometry.getAttribute('position');
     expect(cuePositions.getZ(2)).toBeLessThan(cuePositions.getZ(0));
     disposeTree(batch);
+  });
+
+  it('merges bounded generic dining shapes per kind without changing authored tabletop dimensions, selection or seat records', () => {
+    const project=createDefaultProject('retail');
+    for(const [kind,triangles] of [['table2',156],['table4',252]] as const){
+      const geometry=createFastDiningTableGeometry(kind);
+      expect(geometry.index!.count/3).toBe(triangles);
+      expect(geometry.getAttribute('color').count).toBe(geometry.getAttribute('position').count);
+      const positions=geometry.getAttribute('position');
+      const top=new THREE.Box3();for(let i=0;i<24;i++)top.expandByPoint(new THREE.Vector3().fromBufferAttribute(positions,i));
+      expect(top.min.x).toBeCloseTo(-.5);expect(top.max.x).toBeCloseTo(.5);expect(top.min.z).toBeCloseTo(-.5);expect(top.max.z).toBeCloseTo(.5);expect(top.max.y).toBeCloseTo(.5);
+      const bounds=geometry.boundingBox!;expect(bounds.min.y).toBeCloseTo(-.5);expect(bounds.max.y).toBeCloseTo(.5);
+      expect(bounds.max.x).toBeGreaterThan(.5); // tucked chair context is visible beyond the tabletop
+      geometry.dispose();
+    }
+    const table2={...createFixture('table2',1,1,'active'),id:'t2'};
+    const table4={...createFixture('table4',3,1,'active'),id:'t4'};
+    const preset={...createFixture('table4',5,1,'active'),id:'manufacturer',assetPresetId:'ikea-sandsberg-09420394-black'};
+    const fixtures=[table2,table4,preset];const before=JSON.stringify(fixtures);
+    const batch=createFastFixtureBatch(fixtures,project);
+    const t2=batch.getObjectByName('Fixture_FastBatch_Bodies_table2') as THREE.InstancedMesh;
+    const t4=batch.getObjectByName('Fixture_FastBatch_Bodies_table4') as THREE.InstancedMesh;
+    const boxes=batch.getObjectByName('Fixture_FastBatch_Bodies') as THREE.InstancedMesh;
+    expect(t2.userData.fastDiningSeatCount).toBe(2);expect(t4.userData.fastDiningSeatCount).toBe(4);
+    expect((t4.material as THREE.MeshBasicMaterial).vertexColors).toBe(true);
+    expect(boxes.userData.fixtureIds).toEqual(['manufacturer']);expect(batch.children).toHaveLength(5);
+    expect(resolveSelectionFromIntersection({object:t4,instanceId:0})).toEqual({type:'fixture',id:'t4'});
+    expect(JSON.stringify(fixtures)).toBe(before);
+    disposeTree(batch);
+    const dense=createFastFixtureBatch(Array.from({length:30},(_,i)=>({...table4,id:'table-'+String(i).padStart(2,'0')})),project);
+    expect((dense.getObjectByName('Fixture_FastBatch_Bodies_table4') as THREE.InstancedMesh).count).toBe(24);
+    expect((dense.getObjectByName('Fixture_FastBatch_Bodies') as THREE.InstancedMesh).count).toBe(6);disposeTree(dense);
+  });
+
+  it('resolves a surface appliance support across split table/body batches and restores hidden table instances',()=>{
+    const project=createDefaultProject('retail');const levels:Level[]=[{id:'active',name:'Ground',elevation:0,height:3.2,locked:false}];
+    const table={...createFixture('table4',1,1,'active'),id:'support',height:.72,placementMode:'floor' as const};
+    const appliance={...createFixture('custom',1.3,1.2,'active'),id:'appliance',width:.3,depth:.3,height:.2,placementMode:'surface' as const,supportFixtureId:table.id};
+    const fixtures=[table,appliance];const batch=createFastFixtureBatch(fixtures,project);
+    const root=new THREE.Group(),active=levelRoot('active',0);active.add(batch);root.add(active);
+    const boxes=batch.getObjectByName('Fixture_FastBatch_Bodies') as THREE.InstancedMesh;
+    const tableBatch=batch.getObjectByName('Fixture_FastBatch_Bodies_table4') as THREE.InstancedMesh;
+    const matrix=new THREE.Matrix4();boxes.getMatrixAt(0,matrix);expect(new THREE.Vector3().setFromMatrixPosition(matrix).y).toBeCloseTo(.82);
+    expect(updateRetainedFixtureTransforms(root,[{...table,height:.9},appliance],project,levels,[])).toBe(true);
+    boxes.getMatrixAt(0,matrix);expect(new THREE.Vector3().setFromMatrixPosition(matrix).y).toBeCloseTo(1.0);
+    expect(setProceduralFixtureProxyVisibility(root,table.id,false)).toBe(true);tableBatch.getMatrixAt(0,matrix);expect(matrix.determinant()).toBeCloseTo(0);
+    expect(setProceduralFixtureProxyVisibility(root,table.id,true)).toBe(true);expect(updateRetainedFixtureTransforms(root,fixtures,project,levels,[])).toBe(true);
+    tableBatch.getMatrixAt(0,matrix);expect(matrix.determinant()).toBeGreaterThan(0);disposeTree(root);
   });
 
   it.each([250, 500])('keeps %i GLB-referencing fixtures fast in the viewport but imported and detailed in export staging', async (count) => {
@@ -5220,7 +5269,9 @@ describe('ThreePreview interaction rendering policy integration', () => {
     );
 
     expect(floorFactory).not.toHaveBeenCalled();
-    expect(modelRoot.getObjectByName('Fixture_FastBatch_Bodies')).toBeInstanceOf(THREE.InstancedMesh);
+    const tableProxy=modelRoot.getObjectByName('Fixture_FastBatch_Bodies_table4') as THREE.InstancedMesh;
+    expect(tableProxy).toBeInstanceOf(THREE.InstancedMesh);
+    expect(tableProxy.userData.fastDiningSeatCount).toBe(4);
     expect(modelRoot.getObjectByName('Architectural_VisualDetails')).toBeUndefined();
     let contactShadowCount = 0;
     let localLightCount = 0;
@@ -7081,6 +7132,12 @@ describe('practical bounded native viewport priority', () => {
     expect(allSix.some(r=>r.asset?.storageKey===builtinAssetForPreset('maruzen-bsm1-126rn','far')?.storageKey)).toBe(true);
     expect(allSix.some(r=>r.asset?.storageKey===builtinAssetForPreset('hoshizaki-ssb48dt','far')?.storageKey)).toBe(true);
     expect(allSix.reduce((n,r)=>n+(r.asset?.byteLength??0),0)).toBe(184640);
+    const ikea=builtinAssetForPreset('ikea-sandsberg-09420394-black')!;
+    const ikeaType={...types[0],id:'ikea-type',assetModelId:ikea.id};
+    const ikeaFixture={...fixtures[0],id:'ikea-fixture',fixtureTypeId:ikeaType.id,assetPresetId:'ikea-sandsberg-09420394-black'};
+    const allSeven=fastBuiltinFixtureImportRequests([...fixtures,sinkFixture,ikeaFixture],[...types,sinkType,ikeaType],[...assets,sink,ikea],'active');
+    expect(allSeven).toHaveLength(7);expect(allSeven.reduce((n,r)=>n+(r.asset?.byteLength??0),0)).toBe(199488);
+    expect(allSeven.at(-1)?.asset?.storageKey).toBe(builtinAssetForPreset('ikea-sandsberg-09420394-black','far')?.storageKey);
     // The authoritative detailed/export path continues using the original linked near media.
     expect(fixtureImportRequestsForLod('detailed',fixtures,types,assets).map(r=>r.asset?.id)).toEqual(assets.map(asset=>asset.id));
   });
@@ -7110,6 +7167,7 @@ describe('published native-scale original model assets', () => {
     ['', 'tanico-tre-wt180nb-v0.1.1-far.glb', 'tanico-tre-wt180nb', 1.8, 0.6, 0.85, 'floor'],
     ['ssb48dt-v0.1.0.zip', 'assets/pilots/ssb48dt/hoshizaki-ssb48dt-far.glb', 'hoshizaki-ssb48dt', 0.485, 0.45, 1.41, 'floor'],
     ['', 'maruzen-bsm1-126rn-far.glb', 'maruzen-bsm1-126rn', 1.2, 0.6, 0.8, 'floor'],
+    ['', 'ikea-sandsberg-09420394-black-far.glb', 'ikea-sandsberg-09420394-black', 1.1, 0.67, 0.75, 'floor'],
   ] as const)('authenticates archived %s / %s and retains native scale', async (archive, member, presetId, width, depth, height, placementMode) => {
     const buffer = archive ? await originalGlb(archive, member) : await (await getBuiltinAssetBlob(builtinAssetForPreset(presetId,'far')!.storageKey))!.arrayBuffer();
     const manifest = await authenticateVerifiedNativeAsset(buffer);
@@ -7143,7 +7201,7 @@ describe('published native-scale original model assets', () => {
       const before = new Map<THREE.Mesh, { geometry:THREE.BufferGeometry; normal:THREE.BufferAttribute | THREE.InterleavedBufferAttribute; material:THREE.Material; renderOrder:number }>();
       imported.traverse(obj=>{if(obj instanceof THREE.Mesh&&!Array.isArray(obj.material))before.set(obj,{geometry:obj.geometry,normal:obj.geometry.getAttribute('normal'),material:obj.material,renderOrder:obj.renderOrder});});
       prepareFastBuiltinPreview(imported);
-      expect(imported.userData.fastBuiltinDraws).toBe(presetId==='hoshizaki-hr75bt3'&&manifest?.lod==='far'?4:({ 'hoshizaki-hr75bt3':25, 'maruzen-m822e':15, 'tanico-tre-pr-150':2, 'tanico-tre-wt180nb':2, 'hoshizaki-ssb48dt':26, 'maruzen-bsm1-126rn':3 })[presetId]);
+      expect(imported.userData.fastBuiltinDraws).toBe(presetId==='hoshizaki-hr75bt3'&&manifest?.lod==='far'?4:({ 'hoshizaki-hr75bt3':25, 'maruzen-m822e':15, 'tanico-tre-pr-150':2, 'tanico-tre-wt180nb':2, 'hoshizaki-ssb48dt':26, 'maruzen-bsm1-126rn':3, 'ikea-sandsberg-09420394-black':3 })[presetId]);
       expect(imported.userData.fastBuiltinTransparentMeshes).toBe(presetId==='hoshizaki-ssb48dt'?2:0);
       expect(imported.userData.fastBuiltinRenderTriangles).toBe(presetId==='hoshizaki-ssb48dt'?272:imported.userData.importedAssetRenderedTriangleCount);
       expect(imported.userData.fastBuiltinBytes).toBe(buffer.byteLength);

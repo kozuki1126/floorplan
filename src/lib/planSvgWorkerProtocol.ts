@@ -15,6 +15,7 @@ export interface DrawingPdfWorkerRequest {
   options: PlanSvgOptions;
   creationDate: string;
   vectorDimensionsPreview?: boolean;
+  grayZoningPreview?: boolean;
   metadata: {
     fileId: string;
     title: string;

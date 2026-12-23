@@ -128,7 +128,7 @@ function deterministicHexId(document: FloorplanDocument, discriminator = 'docume
   return hashes.map((hash) => hash.toString(16).padStart(8, '0')).join('');
 }
 
-export type PdfArtifactProfile = 'a3-vector-dimensions-preview' | 'a3-jis-plan' | 'a3-fit-reference' | 'a4-level-report' | 'a4-building-report';
+export type PdfArtifactProfile = 'a3-gray-zoning-preview' | 'a3-vector-dimensions-preview' | 'a3-jis-plan' | 'a3-fit-reference' | 'a4-level-report' | 'a4-building-report';
 
 export interface PdfArtifactLineage {
   projectId: string;
@@ -172,6 +172,7 @@ export function pdfArtifactLineage(
     : drawingProfile === 'a3-fit-reference'
       ? 'Not-to-scale reference plan drawing'
       : drawingProfile === 'a3-vector-dimensions-preview' ? 'Derived A3 concept drawing; only dimension strokes are vector; text and others remain raster, not certified'
+      : drawingProfile === 'a3-gray-zoning-preview' ? 'Derived A3 grayscale zoning concept drawing; independent usage symbols, raster output, not a certified construction document'
       : buildingScope ? 'Whole-building coordinated report' : 'Level plan report';
   const subject = `${purpose}; profile=${drawingProfile}; projectId=${document.project.id}; levelId=${levelId}; drawingNumber=${drawingNumber}; revision=${document.updatedAt}`;
   return {
@@ -1081,6 +1082,15 @@ export async function drawingPdfVectorPreviewBlob(floorplan: FloorplanDocument, 
   return buildDrawingPdfAsync(floorplan,drawingOptions,pdfCreationDate(floorplan.updatedAt),{
     fileId:lineage.fileId,title:lineage.title,subject:lineage.subject,keywords:lineage.keywords,creator:'floorplan v3.0',
   },true);
+}
+
+/** Independent grayscale zoning sheet; use the standard A3 scale, never official drawing lineage. */
+export async function drawingPdfGrayPreviewBlob(floorplan: FloorplanDocument, options: PlanSvgOptions = {}):Promise<Blob>{
+  const drawingOptions=await resolvePlanSvgOptions(floorplan,{...options,drawingScaleMode:'jis'});
+  const lineage=pdfArtifactLineage(floorplan,'a3-gray-zoning-preview',drawingOptions.levelId);
+  return buildDrawingPdfAsync(floorplan,drawingOptions,pdfCreationDate(floorplan.updatedAt),{
+    fileId:lineage.fileId,title:lineage.title,subject:lineage.subject,keywords:lineage.keywords,creator:'floorplan v3.0',
+  },false,true);
 }
 
 export async function pdfBlob(

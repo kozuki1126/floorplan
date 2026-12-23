@@ -6,7 +6,7 @@ import { getAssetBlob, putAssetBlob, deleteAssetBlob } from './assetStore';
 import { authenticateVerifiedNativeAsset } from './verifiedImportRegistry';
 
 describe('immutable offline original model catalogue',()=>{
-  it.each([['hoshizaki-hr75bt3','near'],['hoshizaki-hr75bt3','far'],['maruzen-m822e','near'],['maruzen-m822e','far'],['hoshizaki-ssb48dt','near'],['hoshizaki-ssb48dt','far'],['tanico-tre-pr-150','near'],['tanico-tre-wt180nb','near'],['tanico-tre-pr-150','far'],['tanico-tre-wt180nb','far'],['maruzen-bsm1-126rn','near'],['maruzen-bsm1-126rn','far']] as const)('authenticates actual compiled model %s / %s',async(id,lod)=>{
+  it.each([['ikea-sandsberg-09420394-black','near'],['ikea-sandsberg-09420394-black','far'],['hoshizaki-hr75bt3','near'],['hoshizaki-hr75bt3','far'],['maruzen-m822e','near'],['maruzen-m822e','far'],['hoshizaki-ssb48dt','near'],['hoshizaki-ssb48dt','far'],['tanico-tre-pr-150','near'],['tanico-tre-wt180nb','near'],['tanico-tre-pr-150','far'],['tanico-tre-wt180nb','far'],['maruzen-bsm1-126rn','near'],['maruzen-bsm1-126rn','far']] as const)('authenticates actual compiled model %s / %s',async(id,lod)=>{
     const asset=builtinAssetForPreset(id,lod)!;
     expect(asset).not.toBeNull();
     expect(builtinAssetForPreset(id,lod)).toEqual(asset);
@@ -18,6 +18,22 @@ describe('immutable offline original model catalogue',()=>{
     await expect(putAssetBlob(asset.storageKey,new Blob(['bad']))).rejects.toThrow('読み取り専用');
     await deleteAssetBlob(asset.storageKey);
     expect((await getBuiltinAssetBlob(asset.storageKey))?.size).toBe(asset.byteLength);
+  });
+  it.each([['near',2444],['far',156]] as const)('retains the exact independent SANDSBERG table-only envelope %s',async(lod,triangleCount)=>{
+    const asset=builtinAssetForPreset('ikea-sandsberg-09420394-black',lod)!;
+    expect(builtinAssetForPreset('ikea-sandsberg-table')).toBeNull();
+    const blob=await getBuiltinAssetBlob(asset.storageKey);
+    const gltf=await new GLTFLoader().parseAsync(await blob!.arrayBuffer(),'');
+    gltf.scene.updateMatrixWorld(true);
+    const box=new Box3().setFromObject(gltf.scene,true);
+    const size=box.getSize(new Vector3()).multiplyScalar(1000);
+    expect(size.x).toBeCloseTo(1100,3);expect(size.y).toBeCloseTo(750,3);expect(size.z).toBeCloseTo(670,3);
+    expect(box.min.y).toBeCloseTo(0,6);
+    expect(box.getCenter(new Vector3()).x).toBeCloseTo(0,6);
+    expect(box.getCenter(new Vector3()).z).toBeCloseTo(0,6);
+    let triangles=0,draws=0;
+    gltf.scene.traverse(o=>{if(o instanceof Mesh){triangles+=(o.geometry.index?.count??o.geometry.getAttribute('position').count)/3;draws++;}});
+    expect(triangles).toBe(triangleCount);expect(draws).toBe(3);
   });
   it('retains the SSB-48DT support-centered envelope and forward transparent planes',async()=>{
     const asset=builtinAssetForPreset('hoshizaki-ssb48dt')!;

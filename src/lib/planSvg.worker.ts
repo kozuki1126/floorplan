@@ -2,6 +2,7 @@
 
 import { buildPlanSvg, PLAN_SVG_FONT_FAMILY, PLAN_SVG_SIZE } from './planSvg';
 import { buildA3DrawingPdfBuffer, rgbaToRgb } from './planPdfWorker';
+import { grayscalePlanPreview } from './planGrayPreview';
 import { splitOverallDimensionsForPdf } from './planPdfVectorDimensions';
 import type { PlanExportWorkerRequest, PlanExportWorkerResponse } from './planSvgWorkerProtocol';
 import { collectImageHrefs, parseSvg, renderSvgToContext } from './svgCanvasRenderer';
@@ -78,8 +79,12 @@ workerScope.onmessage = async (event: MessageEvent<PlanExportWorkerRequest>) => 
     const rasterStartedAt = performance.now();
     // Chromium cannot decode image/svg+xml via createImageBitmap, so the Worker
     // interprets its own generated drawing directly (see svgCanvasRenderer).
-    const previewSvg=request.vectorDimensionsPreview
-      ? svg.replace('>初期検討用図面（施工・申請用途不可）</text>', '>寸法線ベクター試作（正本・施工・申請不可）</text>') : svg;
+    if(request.vectorDimensionsPreview && request.grayZoningPreview) throw new Error('異なるPDF試作プロファイルを同時に指定できません。');
+    if(request.grayZoningPreview && options.drawingScaleMode!=='jis') throw new Error('灰色図面PDF試作はA3標準尺度のみ対応します。');
+    const previewSvg=request.grayZoningPreview
+      ? grayscalePlanPreview(svg)
+      : request.vectorDimensionsPreview
+        ? svg.replace('>初期検討用図面（施工・申請用途不可）</text>', '>寸法線ベクター試作（正本・施工・申請不可）</text>') : svg;
     const parsedRoot=parseSvg(previewSvg);
     const split=request.vectorDimensionsPreview?splitOverallDimensionsForPdf(parsedRoot):null;
     if(request.vectorDimensionsPreview && !split)throw new Error('矩形外形の直線寸法のみベクター試作に対応します。通常のA3 PDFをご利用ください。');
@@ -95,7 +100,7 @@ workerScope.onmessage = async (event: MessageEvent<PlanExportWorkerRequest>) => 
     renderSvgToContext(context, root, {
       width: canvas.width,
       height: canvas.height,
-      background: '#fcfbf7',
+      background: request.grayZoningPreview ? '#fbfbfb' : '#fcfbf7',
       images,
       createCanvas: (width, height) => new OffscreenCanvas(width, height),
     });

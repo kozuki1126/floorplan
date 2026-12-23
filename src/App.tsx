@@ -3,7 +3,7 @@ import { Header } from './components/Header';
 import { Sidebar } from './components/Sidebar';
 import { Editor2D } from './components/Editor2D';
 import { ThreePreview } from './components/ThreePreview';
-import { Inspector } from './components/Inspector';
+import { Inspector, resolveInspectorSupportFixture } from './components/Inspector';
 import { ValidationPanel } from './components/ValidationPanel';
 import { ExportPanel } from './components/ExportPanel';
 import { MetricsPanel } from './components/MetricsPanel';
@@ -2372,6 +2372,17 @@ export default function App() {
     });
   }, [handleSceneSelect, renderedLevelSelectionGeneration, resolvedActiveLevelId]);
 
+  const handleSelectSupportFixture = useCallback((childId: string, supportId: string) => {
+    if (selection?.type !== 'fixture' || selection.id !== childId ||
+        activeLevelIdRef.current !== resolvedActiveLevelId) return;
+    const current = presentRef.current;
+    const child = current.fixtures.find(item => item.id === childId && item.levelId === resolvedActiveLevelId);
+    const support = resolveInspectorSupportFixture(child, current.fixtures, supportId);
+    if (!support) return;
+    // Existing selection-only path: clear validation focus/multiselect without a design/history commit.
+    handleOwnedSceneSelect({ type: 'fixture', id: support.id });
+  }, [handleOwnedSceneSelect, resolvedActiveLevelId, selection]);
+
   const handleSelectMany = useCallback((next: EntitySelection[]) => {
     setValidationFocus(null);
     setActiveValidationIssueId(null);
@@ -2727,6 +2738,7 @@ export default function App() {
                 materials={materials}
                 selection={selection}
                 selectedCount={selections.length}
+                onSelectSupportFixture={handleSelectSupportFixture}
                 onBulkAlign={handleBulkAlign}
                 onBulkLock={handleBulkLock}
                 onBulkDelete={handleBulkDelete}

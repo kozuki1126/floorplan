@@ -1,6 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { FIXTURE_ASSET_PRESETS, resolveAssetRenderProfile } from './fixtureAssets';
 
+describe('explicit black SANDSBERG table variant',()=>{
+  it('retains old generic preset separately and uses exact official table-only dimensions',()=>{
+    const p=FIXTURE_ASSET_PRESETS.find(p=>p.id==='ikea-sandsberg-09420394-black')!;
+    const old=FIXTURE_ASSET_PRESETS.find(p=>p.id==='ikea-sandsberg-table')!;
+    expect([p.widthMm,p.depthMm,p.heightMm]).toEqual([1100,670,750]);
+    expect(p.model).toContain('094.203.94');expect(p.label).toContain('椅子別');expect(old.color).not.toBe(p.color);
+    expect(resolveAssetRenderProfile(p.id)).toEqual({shapeKey:'table-light',placementMode:'floor'});
+  });
+});
 describe('manufacturer worktable variants', () => {
   it('distinguishes the standard backguard model from the explicit NB with the same tabletop height', () => {
     const standard = FIXTURE_ASSET_PRESETS.find(p => p.id === 'tanico-tre-wt180')!;

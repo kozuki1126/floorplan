@@ -141,6 +141,18 @@ describe('plan SVG async boundary', () => {
     expect([...new Uint8Array(received)]).toEqual([0x25, 0x50, 0x44, 0x46]);
   });
 
+  it('transmits grayscale A3 mode separately from the vector preview', async()=>{
+    const worker=new ControlledWorker();
+    const client=new PlanSvgWorkerClient(worker);
+    const document=makeDocument(createDefaultProject('retail'),[],[],[]);
+    const metadata={fileId:'0123456789abcdef0123456789abcdef',title:'gray',subject:'derived',keywords:'gray',creator:'floorplan v3.0'};
+    const pending=client.buildDrawingPdf(document,{levelId:'level_ground',drawingScaleMode:'jis'},"D:20260810000000+00'00'",metadata,false,true);
+    expect(worker.requests[0]).toMatchObject({kind:'a3-pdf',grayZoningPreview:true,options:{levelId:'level_ground',drawingScaleMode:'jis'}});
+    expect(worker.requests[0]).not.toHaveProperty('vectorDimensionsPreview');
+    worker.respondPdf(1,new Uint8Array([0x25,0x50,0x44,0x46]).buffer);
+    expect([...new Uint8Array(await pending)]).toEqual([0x25,0x50,0x44,0x46]);
+  });
+
   it('crosses a real structured-clone boundary without sharing mutable request state', async () => {
     const worker = new ControlledWorker();
     const client = new PlanSvgWorkerClient(worker);

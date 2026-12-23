@@ -2723,7 +2723,7 @@ export function fixtureImportRequestsForLod(
     || (first.asset?.id ?? '').localeCompare(second.asset?.id ?? ''));
 }
 
-export const FAST_BUILTIN_PREVIEW_BUDGET = Object.freeze({ models: 6, bytes: 384 * 1024, triangles: 5_000, draws: 100 });
+export const FAST_BUILTIN_PREVIEW_BUDGET = Object.freeze({ models: 7, bytes: 384 * 1024, triangles: 5_000, draws: 100 });
 // Measured opaque, texture-free GLB primitive counts only. Small equipment takes priority over
 // the much denser refrigerator. The refrigerator keeps its existing near LOD when it fits.
 const FAST_BUILTIN_PREVIEW_SPECS = Object.freeze([
@@ -2735,6 +2735,7 @@ const FAST_BUILTIN_PREVIEW_SPECS = Object.freeze([
   { presetId: 'hoshizaki-hr75bt3', lod: 'far' as const, revision: '0.1.1', triangles: 300, draws: 4 },
   // Last priority: two separately sorted double-sided BLEND sheets each require two passes.
   { presetId: 'hoshizaki-ssb48dt', lod: 'far' as const, revision: '0.1.0', triangles: 272, draws: 26 },
+  { presetId: 'ikea-sandsberg-09420394-black', lod: 'far' as const, revision: '0.1.0', triangles: 156, draws: 3 },
 ]);
 
 /** Only a canonical linked bundled asset can request an optional fast preview; document metadata
@@ -11132,7 +11133,45 @@ export function fastFixtureDisplayColor(value: THREE.ColorRepresentation): THREE
   return color;
 }
 
-/** Three draw units per level (body + silhouette + front cue), independent of fixture count. */
+const FAST_DINING_TABLE_LIMIT_PER_LEVEL = 24;
+
+/** One unit tabletop preserves the fixture's W/D/H exactly. Tucked chairs are visual context,
+ * not additional authored fixtures, clearances or seat records. A single colored static mesh
+ * per table kind gives independent readable components without a draw per chair or leg. */
+export function createFastDiningTableGeometry(kind: 'table2' | 'table4'): THREE.BufferGeometry {
+  const parts: THREE.BufferGeometry[] = [];
+  const box = (width: number, height: number, depth: number, x: number, y: number, z: number, shade: number, yaw = 0, offsetX = 0, offsetZ = 0) => {
+    const part = new THREE.BoxGeometry(width,height,depth);
+    const normals = part.getAttribute('normal');
+    const colors = new Float32Array(normals.count * 3);
+    for (let i=0;i<normals.count;i++) {
+      // Cheap, fixed local face shading makes the legs and side faces readable under the same
+      // unlit semantic material as ordinary fast proxies; no normal maps or lighting variant.
+      const value=shade*(normals.getY(i)>0.5?1:normals.getY(i)<-0.5?0.65:Math.abs(normals.getX(i))>0.5?0.82:0.92);
+      colors.set([value,value,value],i*3);
+    }
+    part.setAttribute('color',new THREE.BufferAttribute(colors,3));
+    part.translate(x,y,z); part.rotateY(yaw); part.translate(offsetX,0,offsetZ);
+    parts.push(part);
+  };
+  box(1,.085,1,0,.4575,0,1);
+  for(const x of [-.38,.38])for(const z of [-.35,.35])box(.075,.915,.075,x,-.0425,z,.27);
+  const seats = kind==='table4' ? [[0,-.57,Math.PI],[0,.57,0],[-.57,0,-Math.PI/2],[.57,0,Math.PI/2]] : [[-.57,0,-Math.PI/2],[.57,0,Math.PI/2]];
+  const seatWidth=kind==='table2'?.45:.32;
+  for(const [x,z,yaw] of seats) {
+    box(seatWidth,.07,.30,0,.055,0,.72,yaw,x,z);
+    box(seatWidth,.32,.055,0,.24,.125,.53,yaw,x,z);
+    for(const dx of [-seatWidth*.32,seatWidth*.32])box(.055,.52,.075,dx,-.24,.02,.25,yaw,x,z);
+  }
+  const merged=mergeGeometries(parts,false);
+  parts.forEach(part=>part.dispose());
+  if(!merged)throw new Error('Fast dining table geometry merge failed');
+  merged.computeBoundingBox();merged.computeBoundingSphere();
+  return merged;
+}
+
+/** Up to five draw units per level: ordinary body/outline, at most two table batches, and
+ * the shared front cue. Dense scenes retain bounded complexity with excess tables as boxes. */
 export function createFastFixtureBatch(
   fixtures: Fixture[],
   project: StoreProject,
@@ -11143,8 +11182,13 @@ export function createFastFixtureBatch(
   root.userData = { fastFixtureBatchRoot: true };
   if (fixtures.length === 0) return root;
 
+  const enriched = new Set(fixtures.filter(f => (f.kind==='table2'||f.kind==='table4') && !f.assetPresetId && !f.shapeKey)
+    .sort((a,b)=>a.id.localeCompare(b.id)).slice(0,FAST_DINING_TABLE_LIMIT_PER_LEVEL).map(f=>f.id));
+  const boxFixtures = fixtures.filter(f=>!enriched.has(f.id));
+  const allFixtureIds = fixtures.map(fixture=>fixture.id);
+  if(boxFixtures.length) {
   const geometry = new THREE.BoxGeometry(1, 1, 1);
-  const fixtureIds = fixtures.map((fixture) => fixture.id);
+  const fixtureIds = boxFixtures.map((fixture) => fixture.id);
   const bodies = new THREE.InstancedMesh(
     geometry,
     // Editing proxies communicate authored type/colour, not a physically shaded finish. Keeping
@@ -11155,7 +11199,7 @@ export function createFastFixtureBatch(
       color: '#ffffff',
       toneMapped: false,
     }),
-    fixtures.length,
+    boxFixtures.length,
   );
   bodies.name = FAST_FIXTURE_BODY_NAME;
   bodies.castShadow = true;
@@ -11181,7 +11225,7 @@ export function createFastFixtureBatch(
       depthWrite: false,
       toneMapped: false,
     }),
-    fixtures.length,
+    boxFixtures.length,
   );
   outlines.name = FAST_FIXTURE_OUTLINE_NAME;
   outlines.renderOrder = 3;
@@ -11195,6 +11239,19 @@ export function createFastFixtureBatch(
     ignoreRaycast: true,
     exportExcluded: true,
   };
+  root.add(bodies,outlines);
+  updateFastFixtureBatchMesh(bodies,fixtures,project,ceilings);
+  updateFastFixtureBatchMesh(outlines,fixtures,project,ceilings);
+  }
+  for(const kind of ['table2','table4'] as const) {
+    const dining=fixtures.filter(f=>f.kind===kind&&enriched.has(f.id));
+    if(!dining.length)continue;
+    const body=new THREE.InstancedMesh(createFastDiningTableGeometry(kind),new THREE.MeshBasicMaterial({color:'#ffffff',vertexColors:true,toneMapped:false}),dining.length);
+    body.name=`${FAST_FIXTURE_BODY_NAME}_${kind}`;body.castShadow=true;body.receiveShadow=true;body.frustumCulled=false;
+    body.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    body.userData={selectableType:'fixture',fastFixtureBatch:true,fixtureIds:dining.map(f=>f.id),hiddenFixtureIds:[],fastDiningTableKind:kind,fastDiningSeatCount:kind==='table4'?4:2,semanticColorFloor:.42,semanticColorCeiling:.72};
+    root.add(body);updateFastFixtureBatchMesh(body,fixtures,project,ceilings);
+  }
   const frontGeometry = new THREE.BufferGeometry();
   frontGeometry.setAttribute('position', new THREE.Float32BufferAttribute([
     -0.5, 0, 0.42,
@@ -11222,15 +11279,13 @@ export function createFastFixtureBatch(
   frontIndicators.userData = {
     fastFixtureBatch: true,
     fastFixtureFrontIndicator: true,
-    fixtureIds,
+    fixtureIds: allFixtureIds,
     hiddenFixtureIds: [],
     ignoreRaycast: true,
     exportExcluded: true,
     semanticRole: 'fixture-front-direction',
   };
-  root.add(bodies, outlines, frontIndicators);
-  updateFastFixtureBatchMesh(bodies, fixtures, project, ceilings);
-  updateFastFixtureBatchMesh(outlines, fixtures, project, ceilings);
+  root.add(frontIndicators);
   updateFastFixtureBatchMesh(frontIndicators, fixtures, project, ceilings);
   return root;
 }
@@ -15963,9 +16018,10 @@ export function updateRetainedFixtureTransforms(root: THREE.Group, fixtures: Fix
     }
   });
   for (const batch of batches) {
-    const fixtureIds = (batch.userData.fixtureIds as string[] | undefined) ?? [];
-    const batchFixtures = fixtureIds.map((id) => byId.get(id)).filter((fixture): fixture is Fixture => Boolean(fixture));
     const levelId = objectLevelId(batch);
+    // Body batches may be split by generic furniture kind, but a surface-mounted fixture's
+    // support can be in another batch. Resolve transforms against the complete level inventory.
+    const batchFixtures = fixtures.filter(fixture => !levelId || fixture.levelId === levelId);
     const batchProject = {
       ...project,
       ceilingHeight: levelHeight(levels, levelId, project.ceilingHeight),

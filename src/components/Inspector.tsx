@@ -20,7 +20,7 @@ import type {
   ZoneKind,
 } from '../types';
 import { formatArea, zoneArea } from '../lib/geometry';
-import { isSupportFixture, isSurfacePlaceable, placeFixtureOnSupport } from '../lib/fixturePlacement';
+import { hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable, placeFixtureOnSupport } from '../lib/fixturePlacement';
 import { createZoneShapePreset2D, type ZoneShapePreset2D } from '../lib/zoneShapePresets2D';
 import { LengthInput } from './LengthInput';
 import { builtinManifestForPreset } from '../lib/builtinAssets';
@@ -40,6 +40,14 @@ export function catalogModelAvailability(presetId: string): { label: string; det
     : { label: '内蔵実寸3D・独自近似', detail: '実寸確認済みの独自近似モデル。外観・施工条件は未認証です。' };
 }
 
+/** Resolve only the authored, grounded support relationship. Never infer a new support
+ * from overlap or change fixture geometry when navigating from child to parent. */
+export function resolveInspectorSupportFixture(child: Fixture | undefined, fixtures: Fixture[], expectedId?: string): Fixture | undefined {
+  if (!child?.supportFixtureId || (expectedId !== undefined && child.supportFixtureId !== expectedId)) return undefined;
+  const support = fixtures.find(candidate => candidate.id === child.supportFixtureId);
+  return support && hasGroundedGeometricSupport(child, fixtures) ? support : undefined;
+}
+
 interface InspectorProps {
   readOnly: boolean;
   readOnlyReason?: 'viewing' | 'level-lock' | 'processing';
@@ -52,6 +60,7 @@ interface InspectorProps {
   materials: MaterialDefinition[];
   selection: Selection;
   selectedCount?: number;
+  onSelectSupportFixture?: (childId: string, supportId: string) => void;
   onBulkAlign?: (axis: 'left' | 'top' | 'center-x' | 'center-y') => void;
   onBulkLock?: () => void;
   onBulkDelete?: () => void;
@@ -83,6 +92,7 @@ export function Inspector({
   materials,
   selection,
   selectedCount = selection ? 1 : 0,
+  onSelectSupportFixture,
   onBulkAlign: commitBulkAlign,
   onBulkLock: commitBulkLock,
   onBulkDelete: commitBulkDelete,
@@ -126,6 +136,7 @@ export function Inspector({
   const zone = selection?.type === 'zone' ? zones.find((z) => z.id === selection.id) : undefined;
   const fixture = selection?.type === 'fixture' ? fixtures.find((f) => f.id === selection.id) : undefined;
   const supportOptions = fixture ? fixtures.filter((candidate) => candidate.id !== fixture.id && isSupportFixture(candidate)) : [];
+  const selectedSupportFixture = resolveInspectorSupportFixture(fixture, fixtures);
   const obstacle = selection?.type === 'obstacle' ? obstacles.find((o) => o.id === selection.id) : undefined;
   const wall = selection?.type === 'wall' ? walls.find((item) => item.id === selection.id) : undefined;
   const opening = selection?.type === 'opening' ? openings.find((item) => item.id === selection.id) : undefined;
@@ -537,6 +548,28 @@ export function Inspector({
             </div>
           </div>
           {fixture.locked && <p id="selected-element-lock-hint" className="hint element-lock-hint" role="status">この什器はロック中です。編集するにはロックを解除してください。</p>}
+          {selectedSupportFixture ? (
+            <>
+              <div className="surface-status">
+                <span className="surface-status-mark" />
+                <span>{selectedSupportFixture.name}の上</span>
+              </div>
+              {onSelectSupportFixture && (
+                <button
+                  type="button"
+                  className="secondary"
+                  title="重なっている支持什器へ選択だけを移動します。設計データは変更しません。"
+                  aria-label={`支持什器を選択: ${selectedSupportFixture.name}`}
+                  disabled={readOnly || selectedCount > 1}
+                  onClick={() => onSelectSupportFixture(fixture.id, selectedSupportFixture.id)}
+                >
+                  支持什器を選択
+                </button>
+              )}
+            </>
+          ) : fixture.supportFixtureId ? (
+            <p className="hint" role="status">支持什器を確認できません。設置先を見直してください。</p>
+          ) : null}
           <fieldset className="property-fields" disabled={readOnly || fixture.locked} aria-disabled={readOnly || fixture.locked}>
           <label className="field">
             <span>名称</span>
@@ -621,12 +654,6 @@ export function Inspector({
                 ))}
               </select>
             </label>
-          )}
-          {fixture.supportFixtureId && (
-            <div className="surface-status">
-              <span className="surface-status-mark" />
-              {fixtures.find((candidate) => candidate.id === fixture.supportFixtureId)?.name ?? '支持什器'}の上
-            </div>
           )}
           <label className="field">
             <span>カラー</span>

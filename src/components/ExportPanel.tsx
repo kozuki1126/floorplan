@@ -15,6 +15,7 @@ import {
   downloadBlob,
   drawingPdfBlob,
   drawingPdfVectorPreviewBlob,
+  drawingPdfGrayPreviewBlob,
   dxfBlob,
   fileStem,
   fixturesCsvBlob,
@@ -154,6 +155,12 @@ export function ExportPanel({ readOnly = false, document: doc, activeLevelId, va
       icon: <FileText size={15} />,
       note: '標準尺度・100%印刷用（規格適合未認証）',
       handler: run('A3設計図PDF', async () => downloadBlob(await drawingPdfBlob(doc, levelOptions), `${drawingStem()}_A3.pdf`)),
+    },
+    {
+      label: '灰色A3 PDF（試作）',
+      icon: <FileText size={15} />,
+      note: '用途記号・標準尺度・画像PDF・下図は原色・非正本',
+      handler: run('灰色A3 PDF（試作）', async () => downloadBlob(await drawingPdfGrayPreviewBlob(doc, levelOptions), `${drawingStem()}_gray-A3-preview.pdf`)),
     },
     {
       label: 'A3寸法線ベクターPDF（試作）',

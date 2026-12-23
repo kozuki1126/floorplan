@@ -18,6 +18,15 @@ async function sha256(buffer: ArrayBuffer): Promise<string> {
 }
 
 describe('Round14 34-zone export contract', () => {
+  it('keeps the grayscale preview lineage separate from both original and hybrid A3',()=>{
+    const doc=parseDocument(round14FixtureJson)!;
+    const profiles=['a3-jis-plan','a3-vector-dimensions-preview','a3-gray-zoning-preview'] as const;
+    const ids=profiles.map(profile=>pdfArtifactLineage(doc,profile,'level_ground'));
+    expect(new Set(ids.map(x=>x.fileId)).size).toBe(3);
+    expect(new Set(ids.map(x=>x.stableIdentity)).size).toBe(3);
+    expect(ids[2]!.subject).toContain('not a certified construction document');
+    expect(pdfArtifactLineage(doc,'a3-gray-zoning-preview','level_ground')).toEqual(ids[2]);
+  });
   it('imports the native v4 JSON and preserves the fixed project/level scope', () => {
     const document = parseDocument(round14FixtureJson);
     expect(document).not.toBeNull();

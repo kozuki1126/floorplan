@@ -23,8 +23,12 @@ const rack = { presetId: 'tanico-tre-pr-150', revision: '0.1.0', dimensionsMm: O
 const worktableNB = { presetId: 'tanico-tre-wt180nb', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 1800, depth: 600, height: 850 }), placementMode: 'floor' as const };
 // Manufacturer product table plus individual drawing verify the no-backguard RN envelope; R is separate.
 const sinkRN = { presetId: 'maruzen-bsm1-126rn', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 1200, depth: 600, height: 800 }), placementMode: 'floor' as const };
+const sandsberg = { presetId: 'ikea-sandsberg-09420394-black', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 1100, depth: 670, height: 750 }), placementMode: 'floor' as const };
 const common = { fidelity: Object.freeze({ dimensions: 'manufacturer-listing-verified' }), coordinateSystem: Object.freeze({ anchor: 'support-plane-centered' }) };
 const VERIFIED_NATIVE_ASSETS: readonly VerifiedNativeAsset[] = Object.freeze([
+  Object.freeze({ ...common, ...sandsberg, lod: 'near' as const, byteLength: 147788, sha256: '1cf0bf4f93e24a33be7ae2eb0ad6fb3a6b01020afe38c7373099c29613d60ea3' }),
+  Object.freeze({ ...common, ...sandsberg, lod: 'mid' as const, byteLength: 36432, sha256: 'bde287b6429fac3330da7553fa26c9e88c9fd55b73dccfe58734b53467efa5ae' }),
+  Object.freeze({ ...common, ...sandsberg, lod: 'far' as const, byteLength: 14848, sha256: '7cf72586468b62571d3728280c74cf556880704f42864ef2efcbb9daba71870c' }),
   Object.freeze({ ...common, ...refrigerator, lod: 'near' as const, byteLength: 268784, sha256: '705859afede9bd4b42c32b9048cc81c8ebddc19dcbd5c41d8772f8fe9fc181ff' }),
   Object.freeze({ ...common, ...refrigerator, revision: '0.1.1', lod: 'far' as const, byteLength: 25976, sha256: '2c5518f1fd7fdb579bd5c69c69df6852b41cfbc248d5706be8d8937146665f97', derivedFromNearSha256: '705859afede9bd4b42c32b9048cc81c8ebddc19dcbd5c41d8772f8fe9fc181ff' }),
   Object.freeze({ ...common, ...stove, lod: 'near' as const, byteLength: 247904, sha256: 'b20ac86e93711d9b4f05482e83f007770b82209912afe699adfd6037ad17579f' }),

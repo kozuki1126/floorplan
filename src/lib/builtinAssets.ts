@@ -1,3 +1,5 @@
+import sandsbergNearUrl from '../assets/builtin/ikea-sandsberg-09420394-black-v0.1.0-near.glb?inline';
+import sandsbergFarUrl from '../assets/builtin/ikea-sandsberg-09420394-black-v0.1.0-far.glb?inline';
 import rackBatchedFarUrl from '../assets/builtin/tanico-tre-pr-150-v0.1.1-far.glb?inline';
 import worktableNBBatchedFarUrl from '../assets/builtin/tanico-tre-wt180nb-v0.1.1-far.glb?inline';
 import sinkRNUrl from '../assets/builtin/maruzen-bsm1-126rn-v0.1.0-near.glb?inline';
@@ -31,6 +33,8 @@ function record(presetId:string,lod:VerifiedNativeAsset['lod'],name:string,url:s
   };
 }
 const records=Object.freeze([
+  record('ikea-sandsberg-09420394-black','near','SANDSBERG 094.203.94（組込・実寸独自モデル・椅子別）',sandsbergNearUrl),
+  record('ikea-sandsberg-09420394-black','far','SANDSBERG 094.203.94（組込・軽量独自モデル・椅子別）',sandsbergFarUrl),
   record('hoshizaki-hr75bt3','near','HR-75BT3（組込・実寸独自モデル）',refrigeratorUrl),
   // Independently identified compact revision; the default/export remains original near v0.1.0.
   record('hoshizaki-hr75bt3','far','HR-75BT3（組込・軽量独自モデル）',refrigeratorFarUrl),
