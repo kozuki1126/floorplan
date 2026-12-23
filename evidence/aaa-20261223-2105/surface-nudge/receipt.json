@@ -1,0 +1,200 @@
+{
+  "distSha256": "810c30a5bee237e8caf436a81109f979b9c5ccd71a96a96c3e9c48916ac7f271",
+  "sceneSha256": "0e928799d54e63bfeb5593097183b6a0af788796eb71dce45016cf9c36657c7b",
+  "errors": [],
+  "leftPreview": "左 1 mm · 可",
+  "leftStatus": "支持関係あり（幾何）\n機器FL下端 850 mm\n外形包含：完全包含\n最小天板端余白 62 mm\n左 688 mm\n右 690 mm\n前 62 mm\n後 62 mm\n支持什器の回転後の前後左右を基準に矩形外形を測定。負値ははみ出しです。設計上の載置関係のみで、天板実形状・耐荷重・放熱・施工条件は確認しません。測定で設計は変わりません。",
+  "rightBlockedPreview": "右 100 mm · 不可",
+  "frontBlockedPreview": "前 100 mm · 不可",
+  "右Rejected": "お知らせ\n指定方向へ台上移動できません\n\n天板外形、支持関係、同じ天板上の他機器との重なりを確認してください。\n\n影響\n元の位置・寸法・回転・支持面は変更していません。\n復旧\n移動方向や間隔を変えてください。\n閉じる",
+  "前Rejected": "お知らせ\n指定方向へ台上移動できません\n\n天板外形、支持関係、同じ天板上の他機器との重なりを確認してください。\n\n影響\n元の位置・寸法・回転・支持面は変更していません。\n復旧\n移動方向や間隔を変えてください。\n閉じる",
+  "rightPreview": "右 10 mm · 可",
+  "rightStatus": "支持関係あり（幾何）\n機器FL下端 850 mm\n外形包含：完全包含\n最小天板端余白 62 mm\n左 698 mm\n右 680 mm\n前 62 mm\n後 62 mm\n支持什器の回転後の前後左右を基準に矩形外形を測定。負値ははみ出しです。設計上の載置関係のみで、天板実形状・耐荷重・放熱・施工条件は確認しません。測定で設計は変わりません。",
+  "undo1": {
+    "fixtures": [
+      {
+        "assetPresetId": "hoshizaki-hmn18d",
+        "color": "#c7caca",
+        "depth": 0.476,
+        "fixtureTypeId": "qa-hmn-type",
+        "height": 0.337,
+        "id": "qa-hmn",
+        "kind": "custom",
+        "levelId": "level_ground",
+        "locked": false,
+        "manufacturer": "ホシザキ",
+        "model": "HMN-18D",
+        "name": "HMN-18D 電子レンジ 閉扉",
+        "phase": "new",
+        "placementMode": "surface",
+        "rotation": 30,
+        "shapeKey": "microwave-counter",
+        "supportFixtureId": "qa-hmn-support",
+        "width": 0.422,
+        "x": 1.5881339745962155,
+        "y": 1.3114999999999999
+      },
+      {
+        "color": "#d8d4ca",
+        "depth": 0.6,
+        "height": 0.85,
+        "id": "qa-hmn-support",
+        "kind": "counter",
+        "levelId": "level_ground",
+        "locked": false,
+        "name": "実寸検証用カウンター",
+        "phase": "new",
+        "rotation": 30,
+        "width": 1.8,
+        "x": 0.9,
+        "y": 1.25
+      },
+      {
+        "assetPresetId": "hoshizaki-hmn18d",
+        "color": "#c7caca",
+        "depth": 0.476,
+        "fixtureTypeId": "qa-hmn-type",
+        "height": 0.337,
+        "id": "qa-blocking-peer",
+        "kind": "custom",
+        "levelId": "level_ground",
+        "locked": false,
+        "manufacturer": "ホシザキ",
+        "model": "HMN-18D",
+        "name": "右側既存機器",
+        "phase": "new",
+        "placementMode": "surface",
+        "rotation": 30,
+        "shapeKey": "microwave-counter",
+        "supportFixtureId": "qa-hmn-support",
+        "width": 0.422,
+        "x": 1.9743813046840752,
+        "y": 1.5344999999999998
+      }
+    ],
+    "fixtureTypes": [
+      {
+        "assetModelId": "builtin-hoshizaki-hmn18d-0.1.2-near-1a33b90f901a",
+        "depth": 0.476,
+        "frontClearance": 0,
+        "height": 0.337,
+        "id": "qa-hmn-type",
+        "manufacturer": "ホシザキ",
+        "model": "HMN-18D",
+        "name": "HMN-18D 電子レンジ 閉扉",
+        "sideClearance": 0,
+        "utilities": [],
+        "width": 0.422
+      }
+    ],
+    "assets": [
+      {
+        "byteLength": 146056,
+        "id": "builtin-hoshizaki-hmn18d-0.1.2-near-1a33b90f901a",
+        "mimeType": "model/gltf-binary",
+        "name": "HMN-18D（組込・実寸電子レンジ・閉扉）",
+        "storageKey": "builtin:hoshizaki-hmn18d-0.1.2-near-1a33b90f901a",
+        "updatedAt": "2026-12-23T00:00:00.000Z"
+      }
+    ]
+  },
+  "undo2": {
+    "fixtures": [
+      {
+        "assetPresetId": "hoshizaki-hmn18d",
+        "color": "#c7caca",
+        "depth": 0.476,
+        "fixtureTypeId": "qa-hmn-type",
+        "height": 0.337,
+        "id": "qa-hmn",
+        "kind": "custom",
+        "levelId": "level_ground",
+        "locked": false,
+        "manufacturer": "ホシザキ",
+        "model": "HMN-18D",
+        "name": "HMN-18D 電子レンジ 閉扉",
+        "phase": "new",
+        "placementMode": "surface",
+        "rotation": 30,
+        "shapeKey": "microwave-counter",
+        "supportFixtureId": "qa-hmn-support",
+        "width": 0.422,
+        "x": 1.589,
+        "y": 1.3119999999999998
+      },
+      {
+        "color": "#d8d4ca",
+        "depth": 0.6,
+        "height": 0.85,
+        "id": "qa-hmn-support",
+        "kind": "counter",
+        "levelId": "level_ground",
+        "locked": false,
+        "name": "実寸検証用カウンター",
+        "phase": "new",
+        "rotation": 30,
+        "width": 1.8,
+        "x": 0.9,
+        "y": 1.25
+      },
+      {
+        "assetPresetId": "hoshizaki-hmn18d",
+        "color": "#c7caca",
+        "depth": 0.476,
+        "fixtureTypeId": "qa-hmn-type",
+        "height": 0.337,
+        "id": "qa-blocking-peer",
+        "kind": "custom",
+        "levelId": "level_ground",
+        "locked": false,
+        "manufacturer": "ホシザキ",
+        "model": "HMN-18D",
+        "name": "右側既存機器",
+        "phase": "new",
+        "placementMode": "surface",
+        "rotation": 30,
+        "shapeKey": "microwave-counter",
+        "supportFixtureId": "qa-hmn-support",
+        "width": 0.422,
+        "x": 1.9743813046840752,
+        "y": 1.5344999999999998
+      }
+    ],
+    "fixtureTypes": [
+      {
+        "assetModelId": "builtin-hoshizaki-hmn18d-0.1.2-near-1a33b90f901a",
+        "depth": 0.476,
+        "frontClearance": 0,
+        "height": 0.337,
+        "id": "qa-hmn-type",
+        "manufacturer": "ホシザキ",
+        "model": "HMN-18D",
+        "name": "HMN-18D 電子レンジ 閉扉",
+        "sideClearance": 0,
+        "utilities": [],
+        "width": 0.422
+      }
+    ],
+    "assets": [
+      {
+        "byteLength": 146056,
+        "id": "builtin-hoshizaki-hmn18d-0.1.2-near-1a33b90f901a",
+        "mimeType": "model/gltf-binary",
+        "name": "HMN-18D（組込・実寸電子レンジ・閉扉）",
+        "storageKey": "builtin:hoshizaki-hmn18d-0.1.2-near-1a33b90f901a",
+        "updatedAt": "2026-12-23T00:00:00.000Z"
+      }
+    ]
+  },
+  "leftDeltaMm": [
+    -0.8660254037844428,
+    -0.49999999999994493
+  ],
+  "rightDeltaMm": [
+    8.660254037844428,
+    4.999999999999893
+  ],
+  "othersUnchanged": true,
+  "typeAndAssetUnchanged": true,
+  "pass": true
+}

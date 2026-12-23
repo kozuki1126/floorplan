@@ -1,0 +1,124 @@
+{
+  "distSha256": "810c30a5bee237e8caf436a81109f979b9c5ccd71a96a96c3e9c48916ac7f271",
+  "sceneSha256": "4afd84277c39b8e358ce8e4eb54d0d772fa6f37f7e7aae7a2243d8f99c05c850",
+  "errors": [],
+  "captures": [
+    {
+      "name": "overview-selected",
+      "focusEnabled": true,
+      "lock": "false",
+      "wholeSafe": "true",
+      "selectedFitId": null,
+      "selectedSafe": null,
+      "reason": "preset",
+      "native": "12"
+    },
+    {
+      "name": "focused-mic",
+      "focusEnabled": true,
+      "lock": "false",
+      "wholeSafe": "false",
+      "selectedFitId": "qa-mic",
+      "selectedSafe": "true",
+      "reason": "selected-fixture-fit",
+      "native": "12"
+    },
+    {
+      "name": "lock-overview",
+      "focusEnabled": false,
+      "lock": "true",
+      "wholeSafe": "true",
+      "selectedFitId": null,
+      "selectedSafe": null,
+      "reason": "overview-lock",
+      "native": "12"
+    },
+    {
+      "name": "home",
+      "focusEnabled": true,
+      "lock": "false",
+      "wholeSafe": "true",
+      "selectedFitId": null,
+      "selectedSafe": null,
+      "reason": "home",
+      "native": "12"
+    }
+  ],
+  "targetFixtureId": "qa-mic",
+  "targetName": "MIC-3A スチコン 最低高403 閉扉",
+  "environment": "actual VM SwiftShader, selection fit is camera-only",
+  "selected2D": "true",
+  "native": "12",
+  "documentEqual": true,
+  "export": {
+    "sha256": "47ccc1cb9dffe33eb5096c561557a6de2b68dd40a64bb928deb3a4b56a329e87",
+    "bytes": 11800044,
+    "nativeCount": 12,
+    "allNear": true,
+    "scale": {
+      "selectableType": "fixture",
+      "selectableId": "qa-mic",
+      "importedAssetId": "builtin-hoshizaki-mic3a-min403-0.1.2-near-ec07e787f28c",
+      "levelId": "level_ground",
+      "levelElevation": 0,
+      "importedAssetTransformAuditVersion": "imported-fixture-transform-v1",
+      "importedAssetSourceUnit": "m",
+      "importedAssetTargetUnit": "mm",
+      "importedAssetRenderableMeshCount": 4,
+      "importedAssetSourceVertexCount": 2104,
+      "importedAssetRenderedTriangleCount": 1840,
+      "importedAssetSourceBoundsMm": {
+        "minX": -250,
+        "minY": 0,
+        "minZ": -277,
+        "maxX": 250,
+        "maxY": 403,
+        "maxZ": 277
+      },
+      "importedAssetSourceSizeMm": {
+        "width": 500,
+        "height": 403,
+        "depth": 553
+      },
+      "importedAssetFittedSizeMm": {
+        "width": 500,
+        "height": 403,
+        "depth": 553
+      },
+      "importedAssetTargetEnvelopeMm": {
+        "width": 500,
+        "height": 403,
+        "depth": 553
+      },
+      "importedAssetUniformScaleMicrounits": 1000000,
+      "importedAssetScalePolicy": "manufacturer-envelope-native",
+      "importedAssetVerifiedPresetId": "hoshizaki-mic3a-min403",
+      "importedAssetVerifiedSha256": "ec07e787f28c4e7f9dd41050153b4842ba96b22aaaf09d62a70b2079fa8dd425",
+      "importedAssetVerifiedLod": "near",
+      "importedAssetFrontCorrectionMilliDegrees": 180000,
+      "importedAssetInstallationStatus": "unverified",
+      "importedAssetAppearanceStatus": "illustrative-unverified",
+      "importedAssetPlacementBaseElevationMm": 850,
+      "importedAssetWorldBaseElevationMm": 850,
+      "importedAssetRotationMilliDegrees": 180000
+    }
+  },
+  "pass": true,
+  "frameDurationsSeconds": [
+    0.38799095153808594,
+    0.149993896484375,
+    0.04999709129333496,
+    0.18332600593566895,
+    1.4166109561920166,
+    2,
+    2,
+    0.9832940101623535,
+    2,
+    0.7666361331939697,
+    2,
+    0.0666649341583252,
+    0.7333030700683594,
+    1
+  ],
+  "frames": 14
+}

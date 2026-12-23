@@ -1,0 +1,69 @@
+{
+  "pass": true,
+  "documentEqual": true,
+  "probe": {
+    "disabledWhilePending": true,
+    "retryBlocked": true,
+    "nearFetchHitsBeforeRetry": 1,
+    "nearFetchHitsAfterBlockedRetry": 1,
+    "retryEnabledAfterRelease": true,
+    "nearFetchHitsAfterRetry": 2
+  },
+  "pairs": {
+    "far-a vs pending": {
+      "pixels": 921600,
+      "changed": 1430,
+      "max": 195,
+      "viewportPixels": 465120,
+      "viewportChanged": 0,
+      "viewportMax": 0,
+      "viewportChanged6Plus": 0
+    },
+    "far-a vs cancel-waiting": {
+      "pixels": 921600,
+      "changed": 2706,
+      "max": 197,
+      "viewportPixels": 465120,
+      "viewportChanged": 0,
+      "viewportMax": 0,
+      "viewportChanged6Plus": 0
+    },
+    "far-a vs retry-blocked": {
+      "pixels": 921600,
+      "changed": 2706,
+      "max": 197,
+      "viewportPixels": 465120,
+      "viewportChanged": 0,
+      "viewportMax": 0,
+      "viewportChanged6Plus": 0
+    },
+    "far-a vs released-far": {
+      "pixels": 921600,
+      "changed": 0,
+      "max": 0,
+      "viewportPixels": 465120,
+      "viewportChanged": 0,
+      "viewportMax": 0,
+      "viewportChanged6Plus": 0
+    },
+    "far-a vs retry-near": {
+      "pixels": 921600,
+      "changed": 14833,
+      "max": 197,
+      "viewportPixels": 465120,
+      "viewportChanged": 13243,
+      "viewportMax": 139,
+      "viewportChanged6Plus": 3293
+    },
+    "far-a vs final-far": {
+      "pixels": 921600,
+      "changed": 550,
+      "max": 76,
+      "viewportPixels": 465120,
+      "viewportChanged": 0,
+      "viewportMax": 0,
+      "viewportChanged6Plus": 0
+    }
+  },
+  "note": "Actual injected exact near data URI pending fetch, disabled real UI retry, explicit old release and exactly one new near fetch. Software WebGL only, isolated model."
+}
