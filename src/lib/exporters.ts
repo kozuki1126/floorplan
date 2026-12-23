@@ -1116,7 +1116,7 @@ export async function equipmentSchedulePdfBlob(floorplan:FloorplanDocument):Prom
   const font=(size:number,bold=false)=>{ctx.font=`${bold?'700 ':''}${size}px 'Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif`;};
   const entries=equipmentScheduleEntries(floorplan);
   font(24,true);
-  const pages=paginateEquipmentTable(entries,s=>ctx.measureText(s).width,1120,40,32);
+  const pages=paginateEquipmentTable(entries,s=>ctx.measureText(s).width,1120,42,32);
   for(const [pageIndex,page] of pages.entries()){
     if(pageIndex)pdf.addPage('a4','portrait');
     ctx.fillStyle='#fff';ctx.fillRect(0,0,width,height);

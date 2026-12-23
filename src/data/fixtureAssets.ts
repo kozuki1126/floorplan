@@ -188,7 +188,7 @@ export const FIXTURE_ASSET_PRESETS: FixtureAssetPreset[] = [
   {
     id: 'tanico-tic-2cpi',
     category: 'kitchen',
-    label: '卓上IHコンロ 2口',
+    label: '卓上IHコンロ（旧型式）',
     manufacturer: 'タニコー',
     model: 'TIC-2CPI',
     kind: 'stove',

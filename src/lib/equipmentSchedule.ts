@@ -49,7 +49,7 @@ export function paginateEquipmentSchedule(entries:readonly EquipmentEntry[],meas
 export interface EquipmentTableCell { sourceIndex:number; text:string; column:'full'|'left'|'right'; bold:boolean; }
 export interface EquipmentTableRow { fixtureId:string; cells:EquipmentTableCell[]; }
 /** Pair independent facts in two columns, with full-width title and pose. */
-export function paginateEquipmentTable(entries:readonly EquipmentEntry[],measure:(s:string)=>number,maxWidth=1120,capacity=40,gap=32):EquipmentTableRow[][]{
+export function paginateEquipmentTable(entries:readonly EquipmentEntry[],measure:(s:string)=>number,maxWidth=1120,capacity=42,gap=32):EquipmentTableRow[][]{
   const half=(maxWidth-gap)/2;
   if(!Number.isFinite(half)||half<=0||!Number.isInteger(capacity)||capacity<1)throw new Error('Invalid equipment table geometry');
   const pages:EquipmentTableRow[][]=[[]];
