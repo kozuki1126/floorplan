@@ -1,0 +1,993 @@
+{
+  "sceneSHA": "45a313ae53b136e4f0c87b1673a2e65de4202d68eeb72c6dd5f5d27d177657c8",
+  "distSHA": {
+    "a": "5224b29e7c6be0c716367f58135136154701bdafcff78eb110ca5d2e21e626a7",
+    "b": "4bca21b62b88b2eee681f35566d7c1d58b6e42bf358fe14200a99822f89718cf",
+    "a2": "5224b29e7c6be0c716367f58135136154701bdafcff78eb110ca5d2e21e626a7"
+  },
+  "errors": {
+    "a": [],
+    "b": [],
+    "a2": []
+  },
+  "views": {
+    "front": {
+      "sceneCropAB": {
+        "pixels": 523260,
+        "changed": 76688,
+        "max": 16,
+        "MAE": 1.4502490794888456,
+        "meanRGB_A": [
+          82.15048924053052,
+          87.47171004854184,
+          87.14105033826397
+        ],
+        "meanRGB_B": [
+          83.37908687841609,
+          88.88783587509077,
+          88.84707411229599
+        ],
+        "lumaA": 86.31654487367656,
+        "lumaB": 87.71373283912395
+      },
+      "sceneCropAA": {
+        "pixels": 523260,
+        "changed": 0,
+        "max": 0,
+        "MAE": 0.0,
+        "meanRGB_A": [
+          82.15048924053052,
+          87.47171004854184,
+          87.14105033826397
+        ],
+        "meanRGB_B": [
+          82.15048924053052,
+          87.47171004854184,
+          87.14105033826397
+        ],
+        "lumaA": 86.31654487367656,
+        "lumaB": 86.31654487367656
+      },
+      "sameCameraBudget": {
+        "cameraFrameSafe": [
+          "false",
+          "false",
+          "false"
+        ],
+        "cameraFrameHorizontalMarginNdc": [
+          "-123.2821",
+          "-123.2821",
+          "-123.2821"
+        ],
+        "cameraFrameVerticalMarginNdc": [
+          "-157.8969",
+          "-157.8969",
+          "-157.8969"
+        ],
+        "cameraFrameReason": [
+          "selected-fixture-fit",
+          "selected-fixture-fit",
+          "selected-fixture-fit"
+        ],
+        "fastBuiltinReadyCount": [
+          "1",
+          "1",
+          "1"
+        ],
+        "fastBuiltinTriangles": [
+          "480",
+          "480",
+          "480"
+        ],
+        "fastBuiltinDraws": [
+          "4",
+          "4",
+          "4"
+        ],
+        "drawCalls": [
+          "21",
+          "21",
+          "21"
+        ],
+        "renderedTriangles": [
+          "1140",
+          "1140",
+          "1140"
+        ],
+        "enhancementUploadTextureCount": [
+          "3",
+          "3",
+          "3"
+        ],
+        "enhancementUploadTextureTotal": [
+          "3",
+          "3",
+          "3"
+        ],
+        "fastBuiltinProofWebglError": [
+          "0",
+          "0",
+          "0"
+        ],
+        "fastBuiltinProofContextLost": [
+          "false",
+          "false",
+          "false"
+        ],
+        "selectionFitFixtureId": [
+          "qa-mic",
+          "qa-mic",
+          "qa-mic"
+        ],
+        "selectionFitContainsBounds": [
+          "true",
+          "true",
+          "true"
+        ]
+      },
+      "regions": {
+        "polymer": {
+          "rect": [
+            460,
+            276,
+            130,
+            20
+          ],
+          "AB": {
+            "pixels": 2600,
+            "changed": 2600,
+            "max": 10,
+            "MAE": 8.333333333333334,
+            "meanRGB_A": [
+              6.0,
+              9.0,
+              10.0
+            ],
+            "meanRGB_B": [
+              13.0,
+              17.0,
+              20.0
+            ],
+            "lumaA": 8.434399999999998,
+            "lumaB": 16.3662
+          },
+          "AA": {
+            "pixels": 2600,
+            "changed": 0,
+            "max": 0,
+            "MAE": 0.0,
+            "meanRGB_A": [
+              6.0,
+              9.0,
+              10.0
+            ],
+            "meanRGB_B": [
+              6.0,
+              9.0,
+              10.0
+            ],
+            "lumaA": 8.434399999999998,
+            "lumaB": 8.434399999999998
+          }
+        },
+        "window": {
+          "rect": [
+            474,
+            328,
+            104,
+            71
+          ],
+          "AB": {
+            "pixels": 7384,
+            "changed": 7384,
+            "max": 16,
+            "MAE": 14.0,
+            "meanRGB_A": [
+              16.0,
+              22.0,
+              23.0
+            ],
+            "meanRGB_B": [
+              28.0,
+              36.0,
+              39.0
+            ],
+            "lumaA": 20.7966,
+            "lumaB": 34.51580000000001
+          },
+          "AA": {
+            "pixels": 7384,
+            "changed": 0,
+            "max": 0,
+            "MAE": 0.0,
+            "meanRGB_A": [
+              16.0,
+              22.0,
+              23.0
+            ],
+            "meanRGB_B": [
+              16.0,
+              22.0,
+              23.0
+            ],
+            "lumaA": 20.7966,
+            "lumaB": 20.7966
+          }
+        },
+        "controlWindow": {
+          "rect": [
+            340,
+            299,
+            28,
+            36
+          ],
+          "AB": {
+            "pixels": 1008,
+            "changed": 1008,
+            "max": 16,
+            "MAE": 14.0,
+            "meanRGB_A": [
+              16.0,
+              22.0,
+              23.0
+            ],
+            "meanRGB_B": [
+              28.0,
+              36.0,
+              39.0
+            ],
+            "lumaA": 20.7966,
+            "lumaB": 34.51580000000001
+          },
+          "AA": {
+            "pixels": 1008,
+            "changed": 0,
+            "max": 0,
+            "MAE": 0.0,
+            "meanRGB_A": [
+              16.0,
+              22.0,
+              23.0
+            ],
+            "meanRGB_B": [
+              16.0,
+              22.0,
+              23.0
+            ],
+            "lumaA": 20.7966,
+            "lumaB": 20.7966
+          }
+        },
+        "metalHandle": {
+          "rect": [
+            406,
+            329,
+            10,
+            87
+          ],
+          "AB": {
+            "pixels": 870,
+            "changed": 0,
+            "max": 0,
+            "MAE": 0.0,
+            "meanRGB_A": [
+              129.7103448275862,
+              133.71264367816093,
+              134.44367816091955
+            ],
+            "meanRGB_B": [
+              129.7103448275862,
+              133.71264367816093,
+              134.44367816091955
+            ],
+            "lumaA": 132.9145356321839,
+            "lumaB": 132.9145356321839
+          },
+          "AA": {
+            "pixels": 870,
+            "changed": 0,
+            "max": 0,
+            "MAE": 0.0,
+            "meanRGB_A": [
+              129.7103448275862,
+              133.71264367816093,
+              134.44367816091955
+            ],
+            "meanRGB_B": [
+              129.7103448275862,
+              133.71264367816093,
+              134.44367816091955
+            ],
+            "lumaA": 132.9145356321839,
+            "lumaB": 132.9145356321839
+          }
+        },
+        "counter": {
+          "rect": [
+            320,
+            547,
+            210,
+            34
+          ],
+          "AB": {
+            "pixels": 7140,
+            "changed": 0,
+            "max": 0,
+            "MAE": 0.0,
+            "meanRGB_A": [
+              187.0,
+              181.0,
+              166.0
+            ],
+            "meanRGB_B": [
+              187.0,
+              181.0,
+              166.0
+            ],
+            "lumaA": 181.19260000000003,
+            "lumaB": 181.19260000000003
+          },
+          "AA": {
+            "pixels": 7140,
+            "changed": 0,
+            "max": 0,
+            "MAE": 0.0,
+            "meanRGB_A": [
+              187.0,
+              181.0,
+              166.0
+            ],
+            "meanRGB_B": [
+              187.0,
+              181.0,
+              166.0
+            ],
+            "lumaA": 181.19260000000003,
+            "lumaB": 181.19260000000003
+          }
+        },
+        "background": {
+          "rect": [
+            60,
+            170,
+            230,
+            100
+          ],
+          "AB": {
+            "pixels": 23000,
+            "changed": 0,
+            "max": 0,
+            "MAE": 0.0,
+            "meanRGB_A": [
+              59.0,
+              69.0,
+              74.0
+            ],
+            "meanRGB_B": [
+              59.0,
+              69.0,
+              74.0
+            ],
+            "lumaA": 67.23500000000001,
+            "lumaB": 67.23500000000001
+          },
+          "AA": {
+            "pixels": 23000,
+            "changed": 0,
+            "max": 0,
+            "MAE": 0.0,
+            "meanRGB_A": [
+              59.0,
+              69.0,
+              74.0
+            ],
+            "meanRGB_B": [
+              59.0,
+              69.0,
+              74.0
+            ],
+            "lumaA": 67.23500000000001,
+            "lumaB": 67.23500000000001
+          }
+        }
+      }
+    },
+    "iso": {
+      "sceneCropAB": {
+        "pixels": 523260,
+        "changed": 67971,
+        "max": 17,
+        "MAE": 1.4622647759558665,
+        "meanRGB_A": [
+          86.20536826816496,
+          90.95667736880327,
+          89.7168921759737
+        ],
+        "meanRGB_B": [
+          87.55894583954439,
+          92.42168520429614,
+          91.285101096969
+        ],
+        "lumaA": 89.85703656308527,
+        "lumaB": 91.3058054428009
+      },
+      "sceneCropAA": {
+        "pixels": 523260,
+        "changed": 0,
+        "max": 0,
+        "MAE": 0.0,
+        "meanRGB_A": [
+          86.20536826816496,
+          90.95667736880327,
+          89.7168921759737
+        ],
+        "meanRGB_B": [
+          86.20536826816496,
+          90.95667736880327,
+          89.7168921759737
+        ],
+        "lumaA": 89.85703656308527,
+        "lumaB": 89.85703656308527
+      },
+      "sameCameraBudget": {
+        "cameraFrameSafe": [
+          "false",
+          "false",
+          "false"
+        ],
+        "cameraFrameHorizontalMarginNdc": [
+          "-1.6719",
+          "-1.6719",
+          "-1.6719"
+        ],
+        "cameraFrameVerticalMarginNdc": [
+          "-20.5611",
+          "-20.5611",
+          "-20.5611"
+        ],
+        "cameraFrameReason": [
+          "selected-fixture-fit",
+          "selected-fixture-fit",
+          "selected-fixture-fit"
+        ],
+        "fastBuiltinReadyCount": [
+          "1",
+          "1",
+          "1"
+        ],
+        "fastBuiltinTriangles": [
+          "480",
+          "480",
+          "480"
+        ],
+        "fastBuiltinDraws": [
+          "4",
+          "4",
+          "4"
+        ],
+        "drawCalls": [
+          "21",
+          "21",
+          "21"
+        ],
+        "renderedTriangles": [
+          "1140",
+          "1140",
+          "1140"
+        ],
+        "enhancementUploadTextureCount": [
+          "3",
+          "3",
+          "3"
+        ],
+        "enhancementUploadTextureTotal": [
+          "3",
+          "3",
+          "3"
+        ],
+        "fastBuiltinProofWebglError": [
+          "0",
+          "0",
+          "0"
+        ],
+        "fastBuiltinProofContextLost": [
+          "false",
+          "false",
+          "false"
+        ],
+        "selectionFitFixtureId": [
+          "qa-mic",
+          "qa-mic",
+          "qa-mic"
+        ],
+        "selectionFitContainsBounds": [
+          "true",
+          "true",
+          "true"
+        ]
+      },
+      "regions": {
+        "steelTop": {
+          "rect": [
+            455,
+            254,
+            75,
+            25
+          ],
+          "AB": {
+            "pixels": 1875,
+            "changed": 1875,
+            "max": 9,
+            "MAE": 9.0,
+            "meanRGB_A": [
+              102.0,
+              109.0,
+              113.0
+            ],
+            "meanRGB_B": [
+              111.0,
+              118.0,
+              122.0
+            ],
+            "lumaA": 107.80060000000003,
+            "lumaB": 116.80060000000003
+          },
+          "AA": {
+            "pixels": 1875,
+            "changed": 0,
+            "max": 0,
+            "MAE": 0.0,
+            "meanRGB_A": [
+              102.0,
+              109.0,
+              113.0
+            ],
+            "meanRGB_B": [
+              102.0,
+              109.0,
+              113.0
+            ],
+            "lumaA": 107.80060000000003,
+            "lumaB": 107.80060000000003
+          }
+        },
+        "steelSide": {
+          "rect": [
+            540,
+            345,
+            92,
+            61
+          ],
+          "AB": {
+            "pixels": 5612,
+            "changed": 5612,
+            "max": 15,
+            "MAE": 14.666666666666666,
+            "meanRGB_A": [
+              44.0,
+              51.0,
+              56.0
+            ],
+            "meanRGB_B": [
+              58.0,
+              66.0,
+              71.0
+            ],
+            "lumaA": 49.87279999999999,
+            "lumaB": 64.66020000000003
+          },
+          "AA": {
+            "pixels": 5612,
+            "changed": 0,
+            "max": 0,
+            "MAE": 0.0,
+            "meanRGB_A": [
+              44.0,
+              51.0,
+              56.0
+            ],
+            "meanRGB_B": [
+              44.0,
+              51.0,
+              56.0
+            ],
+            "lumaA": 49.87279999999999,
+            "lumaB": 49.87279999999999
+          }
+        },
+        "polymerSide": {
+          "rect": [
+            480,
+            375,
+            10,
+            73
+          ],
+          "AB": {
+            "pixels": 730,
+            "changed": 730,
+            "max": 10,
+            "MAE": 8.000913242009132,
+            "meanRGB_A": [
+              1.0054794520547945,
+              2.0082191780821916,
+              3.0082191780821916
+            ],
+            "meanRGB_B": [
+              7.008219178082192,
+              10.008219178082191,
+              13.008219178082191
+            ],
+            "lumaA": 1.8672367123287672,
+            "lumaB": 9.58701917808219
+          },
+          "AA": {
+            "pixels": 730,
+            "changed": 0,
+            "max": 0,
+            "MAE": 0.0,
+            "meanRGB_A": [
+              1.0054794520547945,
+              2.0082191780821916,
+              3.0082191780821916
+            ],
+            "meanRGB_B": [
+              1.0054794520547945,
+              2.0082191780821916,
+              3.0082191780821916
+            ],
+            "lumaA": 1.8672367123287672,
+            "lumaB": 1.8672367123287672
+          }
+        },
+        "window": {
+          "rect": [
+            402,
+            365,
+            28,
+            21
+          ],
+          "AB": {
+            "pixels": 588,
+            "changed": 588,
+            "max": 16,
+            "MAE": 14.0,
+            "meanRGB_A": [
+              16.0,
+              22.0,
+              23.0
+            ],
+            "meanRGB_B": [
+              28.0,
+              36.0,
+              39.0
+            ],
+            "lumaA": 20.796599999999998,
+            "lumaB": 34.515800000000006
+          },
+          "AA": {
+            "pixels": 588,
+            "changed": 0,
+            "max": 0,
+            "MAE": 0.0,
+            "meanRGB_A": [
+              16.0,
+              22.0,
+              23.0
+            ],
+            "meanRGB_B": [
+              16.0,
+              22.0,
+              23.0
+            ],
+            "lumaA": 20.796599999999998,
+            "lumaB": 20.796599999999998
+          }
+        },
+        "metalHandle": {
+          "rect": [
+            349,
+            333,
+            5,
+            50
+          ],
+          "AB": {
+            "pixels": 250,
+            "changed": 0,
+            "max": 0,
+            "MAE": 0.0,
+            "meanRGB_A": [
+              110.944,
+              116.284,
+              118.516
+            ],
+            "meanRGB_B": [
+              110.944,
+              116.284,
+              118.516
+            ],
+            "lumaA": 115.3098664,
+            "lumaB": 115.3098664
+          },
+          "AA": {
+            "pixels": 250,
+            "changed": 0,
+            "max": 0,
+            "MAE": 0.0,
+            "meanRGB_A": [
+              110.944,
+              116.284,
+              118.516
+            ],
+            "meanRGB_B": [
+              110.944,
+              116.284,
+              118.516
+            ],
+            "lumaA": 115.3098664,
+            "lumaB": 115.3098664
+          }
+        },
+        "counter": {
+          "rect": [
+            618,
+            502,
+            62,
+            30
+          ],
+          "AB": {
+            "pixels": 1860,
+            "changed": 0,
+            "max": 0,
+            "MAE": 0.0,
+            "meanRGB_A": [
+              194.0,
+              188.0,
+              173.0
+            ],
+            "meanRGB_B": [
+              194.0,
+              188.0,
+              173.0
+            ],
+            "lumaA": 188.1926,
+            "lumaB": 188.1926
+          },
+          "AA": {
+            "pixels": 1860,
+            "changed": 0,
+            "max": 0,
+            "MAE": 0.0,
+            "meanRGB_A": [
+              194.0,
+              188.0,
+              173.0
+            ],
+            "meanRGB_B": [
+              194.0,
+              188.0,
+              173.0
+            ],
+            "lumaA": 188.1926,
+            "lumaB": 188.1926
+          }
+        },
+        "background": {
+          "rect": [
+            50,
+            140,
+            250,
+            125
+          ],
+          "AB": {
+            "pixels": 31250,
+            "changed": 0,
+            "max": 0,
+            "MAE": 0.0,
+            "meanRGB_A": [
+              59.000736,
+              69.000832,
+              74.000736
+            ],
+            "meanRGB_B": [
+              59.000736,
+              69.000832,
+              74.000736
+            ],
+            "lumaA": 67.23580465920001,
+            "lumaB": 67.23580465920001
+          },
+          "AA": {
+            "pixels": 31250,
+            "changed": 0,
+            "max": 0,
+            "MAE": 0.0,
+            "meanRGB_A": [
+              59.000736,
+              69.000832,
+              74.000736
+            ],
+            "meanRGB_B": [
+              59.000736,
+              69.000832,
+              74.000736
+            ],
+            "lumaA": 67.23580465920001,
+            "lumaB": 67.23580465920001
+          }
+        }
+      }
+    },
+    "far": {
+      "sceneCropAB": {
+        "pixels": 523260,
+        "changed": 5937,
+        "max": 16,
+        "MAE": 0.12183872899387176,
+        "meanRGB_A": [
+          67.79625998547567,
+          75.28699690402476,
+          77.13217138707334
+        ],
+        "meanRGB_B": [
+          67.90661048044949,
+          75.41221763559224,
+          77.26211634751367
+        ],
+        "lumaA": 73.82768783281735,
+        "lumaB": 73.95008824140963
+      },
+      "sceneCropAA": {
+        "pixels": 523260,
+        "changed": 0,
+        "max": 0,
+        "MAE": 0.0,
+        "meanRGB_A": [
+          67.79625998547567,
+          75.28699690402476,
+          77.13217138707334
+        ],
+        "meanRGB_B": [
+          67.79625998547567,
+          75.28699690402476,
+          77.13217138707334
+        ],
+        "lumaA": 73.82768783281735,
+        "lumaB": 73.82768783281735
+      },
+      "sameCameraBudget": {
+        "cameraFrameSafe": [
+          "true",
+          "true",
+          "true"
+        ],
+        "cameraFrameHorizontalMarginNdc": [
+          "0.3152",
+          "0.3152",
+          "0.3152"
+        ],
+        "cameraFrameVerticalMarginNdc": [
+          "0.1784",
+          "0.1784",
+          "0.1784"
+        ],
+        "cameraFrameReason": [
+          "preset",
+          "preset",
+          "preset"
+        ],
+        "fastBuiltinReadyCount": [
+          "1",
+          "1",
+          "1"
+        ],
+        "fastBuiltinTriangles": [
+          "480",
+          "480",
+          "480"
+        ],
+        "fastBuiltinDraws": [
+          "4",
+          "4",
+          "4"
+        ],
+        "drawCalls": [
+          "21",
+          "21",
+          "21"
+        ],
+        "renderedTriangles": [
+          "1140",
+          "1140",
+          "1140"
+        ],
+        "enhancementUploadTextureCount": [
+          "3",
+          "3",
+          "3"
+        ],
+        "enhancementUploadTextureTotal": [
+          "3",
+          "3",
+          "3"
+        ],
+        "fastBuiltinProofWebglError": [
+          "0",
+          "0",
+          "0"
+        ],
+        "fastBuiltinProofContextLost": [
+          "false",
+          "false",
+          "false"
+        ],
+        "selectionFitFixtureId": [
+          null,
+          null,
+          null
+        ],
+        "selectionFitContainsBounds": [
+          null,
+          null,
+          null
+        ]
+      },
+      "regions": {}
+    }
+  },
+  "farReturnAA": {
+    "a": {
+      "pixels": 921600,
+      "changed": 0,
+      "max": 0,
+      "MAE": 0.0,
+      "meanRGB_A": [
+        55.37561740451389,
+        62.91828776041667,
+        65.02623914930555
+      ],
+      "meanRGB_B": [
+        55.37561740451389,
+        62.91828776041667,
+        65.02623914930555
+      ],
+      "lumaA": 61.466910133029515,
+      "lumaB": 61.466910133029515
+    },
+    "b": {
+      "pixels": 921600,
+      "changed": 0,
+      "max": 0,
+      "MAE": 0.0,
+      "meanRGB_A": [
+        55.438271484375,
+        62.989384765625,
+        65.10001844618056
+      ],
+      "meanRGB_B": [
+        55.438271484375,
+        62.989384765625,
+        65.10001844618056
+      ],
+      "lumaA": 61.53640583376737,
+      "lumaB": 61.53640583376737
+    },
+    "a2": {
+      "pixels": 921600,
+      "changed": 0,
+      "max": 0,
+      "MAE": 0.0,
+      "meanRGB_A": [
+        55.37561740451389,
+        62.91828776041667,
+        65.02623914930555
+      ],
+      "meanRGB_B": [
+        55.37561740451389,
+        62.91828776041667,
+        65.02623914930555
+      ],
+      "lumaA": 61.466910133029515,
+      "lumaB": 61.466910133029515
+    }
+  }
+}
