@@ -1,4 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
+import { readFile } from 'node:fs/promises';
+import JSZip from 'jszip';
+import { authenticateVerifiedNativeAsset } from '../lib/verifiedImportRegistry';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import * as THREE from 'three';
@@ -66,6 +69,7 @@ import {
   createSoftContactPatch,
   createGlbExportStaging,
   createImportedFixtureRoot,
+  parseImportedGltfBuffer,
   createLevelPresentationState,
   createLightingRig,
   createPassagePickProxy,
@@ -7003,5 +7007,48 @@ describe('first live GPU-program telemetry', () => {
     expect(firstLiveProgramProfile(new Set([1]), [{id: 1,name:'surface'}, {id: 2,name:'depth'}, {id:3,name:'blur'}])).toEqual({before:1,after:3,added:[{id:2,name:'depth'},{id:3,name:'blur'}]});
     expect(firstLiveProgramProfile(new Set([1]), [{id:1}])?.added).toEqual([]);
     expect(firstLiveProgramProfile(undefined, [])).toBeNull();
+  });
+});
+
+describe('published native-scale original model assets', () => {
+  async function originalGlb(archive: string, member: string): Promise<ArrayBuffer> {
+    const zip = await JSZip.loadAsync(await readFile(new URL('../../assets/pilots/' + archive, import.meta.url)));
+    const entry = zip.file(member);
+    if (!entry) throw new Error('missing asset ' + member);
+    return entry.async('arraybuffer');
+  }
+  it.each([
+    ['hr75bt3-v0.1.0.zip', 'hoshizaki-hr75bt3.glb', 'hoshizaki-hr75bt3', 0.75, 0.65, 1.91, 'floor'],
+    ['m822e-v0.1.1.zip', 'maruzen-m822e-near.glb', 'maruzen-m822e', 0.6, 0.32, 0.164, 'surface'],
+    ['m822e-v0.1.1.zip', 'maruzen-m822e-mid.glb', 'maruzen-m822e', 0.6, 0.32, 0.164, 'surface'],
+    ['m822e-v0.1.1.zip', 'maruzen-m822e-far.glb', 'maruzen-m822e', 0.6, 0.32, 0.164, 'surface'],
+  ] as const)('authenticates archived %s / %s and retains native scale', async (archive, member, presetId, width, depth, height, placementMode) => {
+    const buffer = await originalGlb(archive, member);
+    const manifest = await authenticateVerifiedNativeAsset(buffer);
+    expect(manifest?.presetId).toBe(presetId);
+    const source = await parseImportedGltfBuffer(buffer);
+    const project = createDefaultProject('retail');
+    const levels: Level[] = [{ id: 'active', name: 'Active', elevation: 0, height: 3.2, locked: false }];
+    const fixture: Fixture = { ...createFixture('custom', 2, 3, 'active'), width, depth, height, placementMode, rotation: 90 };
+    const type: FixtureTypeDefinition = { id:'type-test',name:'Native',width,depth,height,assetModelId:'asset-test',frontClearance:0,sideClearance:0,utilities:[] };
+    const asset: AssetModel = { id:'asset-test',name:member,mimeType:'model/gltf-binary',storageKey:'test',byteLength: buffer.byteLength,updatedAt:'2026-12-23' };
+    const imported = createImportedFixtureRoot(source, fixture, type, asset, project, levels, [fixture], []);
+    expect(imported.userData).toMatchObject({
+      importedAssetUniformScaleMicrounits: 1000000, importedAssetScalePolicy:'manufacturer-envelope-native',
+      importedAssetVerifiedPresetId: presetId, importedAssetInstallationStatus:'unverified',
+      importedAssetFittedSizeMm:{width: Math.round(width*1000), depth: Math.round(depth*1000),height: Math.round(height*1000)}
+    });
+    expect(() => createImportedFixtureRoot(source, {...fixture,width:width-0.01}, type, asset, project, levels, [fixture], [])).toThrow('実寸GLB');
+    expect(() => createImportedFixtureRoot(source, {...fixture,placementMode:placementMode==='surface'?'floor':'surface'}, type, asset, project, levels, [fixture], [])).toThrow('実寸GLB');
+    const modified=buffer.slice(0); const bytes = new Uint8Array(modified); bytes[bytes.length-1] ^= 1;
+    expect(await authenticateVerifiedNativeAsset(modified)).toBeNull();
+    // Spoofed extras and an identical filename are not credentials.
+    const spoof=new THREE.Group();
+    spoof.userData={assetId:presetId, importedAssetVerifiedSha256:manifest?.sha256};
+    spoof.add(new THREE.Mesh(new THREE.BoxGeometry(2,4,1), new THREE.MeshStandardMaterial()));
+    const custom = createImportedFixtureRoot(spoof,fixture,type,asset,project,levels,[fixture],[]);
+    expect(custom.userData.importedAssetScalePolicy).toBeUndefined();
+    expect(custom.userData.importedAssetUniformScaleMicrounits).not.toBe(1000000);
+    disposeTree(imported); disposeTree(custom); disposeTree(source);
   });
 });

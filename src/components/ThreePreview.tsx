@@ -17,6 +17,8 @@ import { fixturePlacementBaseElevation, fixturePlacementMode } from '../lib/fixt
 import { createGltfCompatibleMaterial } from '../lib/gltfMaterialCompatibility';
 import { snapFixturePosition, snapRectPosition } from '../lib/magnetSnap';
 import { getAssetBlob } from '../lib/assetStore';
+import { authenticateVerifiedNativeAsset, type VerifiedNativeAsset } from '../lib/verifiedImportRegistry';
+import { verifiedImportedFixtureScale } from '../lib/verifiedImportScale';
 import { levelElevation, levelHeight, levelWorldY } from '../lib/levels';
 import { buildOpeningPlanGeometry, resolveOpeningPlanSemantics } from '../lib/openingGeometry2D';
 import {
@@ -15833,6 +15835,9 @@ export function attachImportedFixtureRootDeterministically(root: THREE.Group, im
   root.children.splice(0, root.children.length, ...authored, ...imported);
 }
 
+// Separate from GLB userData: an author-supplied extras field cannot grant admission.
+const verifiedNativeScenes = new WeakMap<THREE.Group, VerifiedNativeAsset>();
+
 export function createImportedFixtureRoot(
   source: THREE.Group,
   fixture: Fixture,
@@ -15856,18 +15861,29 @@ export function createImportedFixtureRoot(
   const box = audit.bounds;
   const size = box.getSize(new THREE.Vector3());
   const targetHeight = fixture.height ?? type.height ?? 1;
-  const scale = Math.min(
+  const verified = verifiedNativeScenes.get(source);
+  const nativeScale = verified
+    ? verifiedImportedFixtureScale(verified, box, { width: fixture.width, height: targetHeight, depth: fixture.depth })
+    : null;
+  if (verified && (nativeScale === null || fixturePlacementMode(fixture) !== verified.placementMode)) {
+    // Retain measured proxy instead of silently shrinking a recognized model or using a different mounting mode.
+    throw new Error('実寸GLBと配置寸法・設置方式が一致しません。原寸モデルの代わりに計測用プロキシを維持します。');
+  }
+  const scale = verified ? 1 : Math.min(
     fixture.width / Math.max(size.x, 0.001),
     targetHeight / Math.max(size.y, 0.001),
     fixture.depth / Math.max(size.z, 0.001),
   );
-  object.scale.setScalar(scale);
-  object.updateMatrixWorld(true);
-  const scaledBox = new THREE.Box3().setFromObject(object);
-  const center = scaledBox.getCenter(new THREE.Vector3());
-  object.position.x -= center.x;
-  object.position.y -= scaledBox.min.y;
-  object.position.z -= center.z;
+  if (!verified) {
+    // Preserve arbitrary custom imports' existing free-fit contract.
+    object.scale.setScalar(scale);
+    object.updateMatrixWorld(true);
+    const scaledBox = new THREE.Box3().setFromObject(object);
+    const center = scaledBox.getCenter(new THREE.Vector3());
+    object.position.x -= center.x;
+    object.position.y -= scaledBox.min.y;
+    object.position.z -= center.z;
+  }
   object.traverse((child) => {
     child.userData = { ...child.userData, selectableType: 'fixture', selectableId: fixture.id };
     if (!(child instanceof THREE.Mesh)) return;
@@ -15920,6 +15936,14 @@ export function createImportedFixtureRoot(
       depth: Math.round(fixture.depth * 1_000),
     },
     importedAssetUniformScaleMicrounits: Math.round(scale * 1_000_000),
+    ...(verified ? {
+      importedAssetScalePolicy: 'manufacturer-envelope-native',
+      importedAssetVerifiedPresetId: verified.presetId,
+      importedAssetVerifiedSha256: verified.sha256,
+      importedAssetVerifiedLod: verified.lod,
+      importedAssetInstallationStatus: 'unverified',
+      importedAssetAppearanceStatus: 'illustrative-unverified',
+    } : {}),
     importedAssetPlacementBaseElevationMm: Math.round(placedBaseElevation * 1_000),
     importedAssetWorldBaseElevationMm: Math.round((fixtureLevelElevation + placedBaseElevation) * 1_000),
     importedAssetRotationMilliDegrees: Math.round(fixture.rotation * 1_000),
@@ -16039,19 +16063,27 @@ export function configureImportedAssetTextureSampling(root: THREE.Object3D, maxA
   return textures.size;
 }
 
+/** Parses the exact authenticated byte buffer and records the result out-of-band.
+ * Used by viewport and export; arbitrary GLB metadata cannot impersonate a verified record.
+ */
+export async function parseImportedGltfBuffer(buffer: ArrayBuffer): Promise<THREE.Group> {
+  const verified = await authenticateVerifiedNativeAsset(buffer);
+  const loader = new GLTFLoader();
+  const gltf = await new Promise<Awaited<ReturnType<GLTFLoader['loadAsync']>>>((resolve, reject) => loader.parse(buffer, '', resolve, reject));
+  prepareSharedGltfResources(gltf.scene);
+  if (verified) verifiedNativeScenes.set(gltf.scene, verified);
+  return gltf.scene;
+}
+
 function getCachedGltfScene(cache: Map<string, GltfCacheEntry>, asset: AssetModel): Promise<THREE.Group> {
   const signature = gltfAssetSignature(asset);
   const existing = cache.get(asset.id);
   if (existing?.signature === signature) return existing.promise;
   if (existing) existing.promise.then((scene) => disposeObject(scene, true)).catch(() => undefined);
-  const loader = new GLTFLoader();
   const loading = (async () => {
     const blob = await getAssetBlob(asset.storageKey);
     if (!blob) throw new Error(`GLB asset is unavailable: ${asset.id}`);
-    const buffer = await blob.arrayBuffer();
-    const gltf = await new Promise<Awaited<ReturnType<GLTFLoader['loadAsync']>>>((resolve, reject) => loader.parse(buffer, '', resolve, reject));
-    prepareSharedGltfResources(gltf.scene);
-    return gltf.scene;
+    return parseImportedGltfBuffer(await blob.arrayBuffer());
   })();
   const guarded = loading.catch((error: unknown) => {
     if (cache.get(asset.id)?.promise === guarded) cache.delete(asset.id);
