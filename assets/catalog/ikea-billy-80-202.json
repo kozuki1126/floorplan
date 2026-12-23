@@ -1,0 +1,14 @@
+{
+ "schemaVersion":1,"assetId":"ikea-billy-80-202","revision":"0.1.0","manufacturer":"IKEA","model":"BILLY 005.220.47 / white","category":"furniture","status":"candidate-unintegrated",
+ "dimensionsMm":{"width":800,"depth":280,"height":2020},
+ "dimensionDefinition":"Manufacturer-listed standalone bookcase exterior; attachments and optional extensions excluded.",
+ "coordinateSystem":{"unit":"meter","blenderUp":"+Z","blenderFront":"-Y","gltfUp":"+Y","gltfFront":"+Z","anchor":"footprint-centered-bottom"},
+ "source":{"url":"https://www.ikea.com/jp/ja/p/billy-bookcase-white-00522047/","alternateUrl":"https://www.ikea.com/jp/en/p/billy-bookcase-white-00522047/","checkedDate":"2026-12-23","evidenceType":"manufacturer-product-specification","verifiedFields":["manufacturer","model","dimensionsMm","color","fixedShelfCount","adjustableShelfCount","materialClasses","anchoringRequirement"]},
+ "features":{"articleNumber":"005.220.47","finish":"white","fixedShelfCount":1,"adjustableShelfCount":4,"materialClasses":["paper-foil particleboard","plastic edging","fibreboard back"]},
+ "placement":{"mode":"floor","anchoringRequired":true,"anchorHardwareGeometry":null,"serviceClearanceMm":null,"installationCertified":false},
+ "fidelity":{"dimensions":"manufacturer-listing-verified","appearance":"original-illustrative-unverified","installation":"unverified"},
+ "rights":{"geometry":"Independent procedural model; no manufacturer CAD or drawings embedded.","textures":"None; original numeric PBR constants.","thirdPartyImages":false,"manufacturerLogo":false,"manufacturerEndorsement":false,"distributionReview":"candidate source and original geometry only; release review pending"},
+ "unverified":["exact board and back thickness","exact adjustable shelf positions","base and plinth dimensions","fastener details","wall anchoring hardware and substrate","installed load capacity"],
+ "qaTargets":{"envelopeToleranceMm":1,"maxTriangles":12000,"maxFileBytes":1048576,"maxMaterials":5,"roundTripImport":true,"lodTriangles":{"near":12000,"mid":3000,"far":500}},
+ "integration":{"app":false,"renderReview":false,"drawingOutput":false}
+}
