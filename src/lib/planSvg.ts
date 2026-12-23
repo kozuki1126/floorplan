@@ -806,6 +806,10 @@ function fixtureSymbolSvg(fixture: Fixture, sx: (m: number) => number, sy: (m: n
   if (fixture.kind === 'sofa') {
     return [open, `<rect x="${x + inset}" y="${y + inset}" width="${Math.max(1, width - inset * 2)}" height="${Math.max(1, depth - inset * 2)}" rx="${Math.min(width, depth) * 0.14}"/>`, `<line x1="${cx}" y1="${y + inset}" x2="${cx}" y2="${y + depth - inset}"/>`, `<line x1="${x + inset}" y1="${y + depth * 0.3}" x2="${x + width - inset}" y2="${y + depth * 0.3}"/>`, close];
   }
+  if (symbol === 'umbrella-stand-octo-open') {
+    const corners=[[-20,-36],[20,-36],[32,-24],[32,24],[20,36],[-20,36],[-32,24],[-32,-24]];
+    return [open,...[52,156].flatMap(row=>Array.from({length:12},(_,i)=>`<polygon data-role="fixture-p24-octo-slot" points="${corners.map(([dx,dy])=>`${x+width*(40.5+81*i+dx)/972},${y+depth*(row+dy)/208}`).join(' ')}"/>`)),close];
+  }
   if (symbol === 'x-frame-dust-cart-open') {
     return [open,`<rect x="${x+width*40/710}" y="${y+depth*40/660}" width="${width*630/710}" height="${depth*580/660}"/>`,`<rect data-role="fixture-xj-open-bag" x="${x+width*125/710}" y="${y+depth*65/660}" width="${width*460/710}" height="${depth*530/660}"/>`,close];
   }

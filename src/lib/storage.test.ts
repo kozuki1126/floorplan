@@ -792,3 +792,25 @@ it('preserves explicit wall mount FL on roundtrip and cannot endorse malformed e
   expect(malformed.fixtures[0].hostWallId).toBeUndefined();
   expect(malformed.fixtures[0].x).toBe(mounted.x);
 });
+
+describe('canonical v4 fixture heading round-trip',()=>{
+ it('retains fractional authored heading exactly, canonicalizes finite wraparound, and preserves legacy snap',()=>{
+  const project=createDefaultProject('retail');
+  const fixture={...createFixture('custom',2,2),id:'angle',rotation:37.125};
+  const doc=makeDocument(project,[],[fixture],[]);
+  const restore=(rotation:number,version=4)=>parseDocument(JSON.stringify({...doc,version,fixtures:[{...doc.fixtures[0],rotation}]}))?.fixtures[0];
+  expect(restore(37.125)?.rotation).toBe(37.125);expect(restore(359.875)?.rotation).toBe(359.875);
+  expect(restore(-322.875)?.rotation).toBe(37.125);expect(restore(397.125)?.rotation).toBe(37.125);expect(restore(360)?.rotation).toBe(0);
+  expect(restore(37.125,3)?.rotation).toBe(30);
+  expect(parseDocument(JSON.stringify({...doc,fixtures:[{...doc.fixtures[0],width:-1,rotation:37.125}]}))?.fixtures[0].rotation).toBe(30);
+  const restored=parseDocument(JSON.stringify(doc))!;expect(parseDocument(JSON.stringify(restored))?.fixtures[0]).toEqual(restored.fixtures[0]);
+ });
+ it('keeps exact supported angle when valid and removes invalid support without altering yaw or position',()=>{
+  const support={...createFixture('counter',2,2),kind:'counter' as const,id:'support',width:1.8,depth:.8,height:.85,rotation:37.125,x:1.1,y:1.6};
+  const child={...createFixture('custom',2,2),id:'child',placementMode:'surface' as const,supportFixtureId:support.id,width:.3,depth:.2,height:.4,rotation:37.125,x:1.85,y:1.9};
+  const doc=makeDocument(createDefaultProject('retail'),[],[support,child],[]);
+  const valid=parseDocument(JSON.stringify(doc))!;expect(valid.fixtures[0].rotation).toBe(37.125);expect(valid.fixtures[1]).toMatchObject({supportFixtureId:support.id,x:child.x,y:child.y,rotation:37.125});
+  const invalid=parseDocument(JSON.stringify({...doc,fixtures:[doc.fixtures[0],{...doc.fixtures[1],x:3.1}]}))!;
+  expect(invalid.fixtures[1].supportFixtureId).toBeUndefined();expect(invalid.fixtures[1]).toMatchObject({x:3.1,y:child.y,rotation:37.125});
+ });
+});

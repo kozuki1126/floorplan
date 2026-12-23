@@ -33,6 +33,14 @@ export const ASSET_CATEGORY_ORDER: AssetCategory[] = ['pos', 'kitchen', 'refrige
 
 export const FIXTURE_ASSET_PRESETS: FixtureAssetPreset[] = [
   {
+    id: 'yamazaki-ya97lidbl', category: 'furniture',
+    label: 'YA-97L-ID-BL アンブラー オクトP-24（青・空）',
+    manufacturer: '山崎産業', model: 'YA-97L-ID-BL', kind: 'custom',
+    widthMm: 972, depthMm: 208, heightMm: 540, color: '#2765a2',
+    sourceUrl: 'https://product.yamazaki-sangyo.co.jp/product/4903180180738',
+    sourceNote: 'メーカー公称972×208×540mm、24本用、青PP天板と鋼製本体・PP水皿。2×12個の八角実開口・傾斜・個別寸法は独自近似。支持先対象外。傘適合・安定・容量・排水・施工未認証。',
+  },
+  {
     id: 'yamazaki-ca387000xmb', category: 'sanitary',
     label: 'CA387-000X-MB ダストカートX-J（青・橙・展開・空袋）',
     manufacturer: '山崎産業', model: 'CA387-000X-MB', kind: 'custom',
@@ -1040,6 +1048,7 @@ export interface AssetRenderProfile {
 }
 
 const ASSET_RENDER_PROFILES: Record<string, AssetRenderProfile> = {
+  'yamazaki-ya97lidbl': { shapeKey: 'umbrella-stand-octo-open', placementMode: 'floor' },
   'yamazaki-ca387000xmb': { shapeKey: 'x-frame-dust-cart-open', placementMode: 'floor' },
   'maruzen-msdl5151': { shapeKey: 'open-lift-dish-dispenser', placementMode: 'floor' },
   'maruzen-mcf085b': { shapeKey: 'knife-board-cabinet-closed', placementMode: 'floor' },

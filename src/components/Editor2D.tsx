@@ -4083,6 +4083,12 @@ function FixturePlanSymbol({ fixture, scale }: { fixture: Fixture; scale: number
     </g>;
   }
 
+  if (symbol === 'umbrella-stand-octo-open') {
+    const corners=[[-20,-36],[20,-36],[32,-24],[32,24],[20,36],[-20,36],[-32,24],[-32,-24]];
+    return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
+      {[52,156].flatMap(row=>Array.from({length:12},(_,i)=><polygon key={row+'-'+i} points={corners.map(([dx,dy])=>`${x+width*(40.5+81*i+dx)/972},${y+depth*(row+dy)/208}`).join(' ')}/>))}
+    </g>;
+  }
   if (symbol === 'x-frame-dust-cart-open') {
     return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
       <rect x={x+width*40/710} y={y+depth*40/660} width={width*630/710} height={depth*580/660}/>

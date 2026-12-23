@@ -1603,3 +1603,13 @@ it('draws the deployed X-J bag opening in its nominal plan proportions',()=>{
   const attr=(name:string)=>Number(rect?.match(new RegExp(' '+name+'="([^"]+)"'))?.[1]);
   expect(attr('width')/attr('height')).toBeCloseTo(460/530,6);
 });
+
+it('draws exactly 24 authored octagonal P-24 holder openings',()=>{
+  const p:Fixture={...fixture,id:'p24-test',kind:'custom',phase:'new',name:'YA-97L-ID-BL',assetPresetId:'yamazaki-ya97lidbl',shapeKey:'umbrella-stand-octo-open',placementMode:'floor',width:.972,depth:.208,height:.54,rotation:180};
+  const small=buildPlanSvg(floorplan({zones:[],fixtures:[p]}));
+  expect(small).not.toContain('fixture-p24-octo-slot'); // Preserve minimum symbol size at normal sheet scale.
+  const svg=buildPlanSvg(floorplan({project:{...project,frontage:4,depth:3},zones:[],fixtures:[p]}),{drawingScaleMode:'fit'});
+  const slots=Array.from(svg.matchAll(/<polygon data-role="fixture-p24-octo-slot" points="([^"]+)"/g));
+  expect(slots).toHaveLength(24);
+  expect(slots.every(m=>m[1].trim().split(' ').length===8)).toBe(true);
+});

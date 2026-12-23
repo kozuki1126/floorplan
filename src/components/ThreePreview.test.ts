@@ -2512,6 +2512,22 @@ describe('ThreePreview production LOD', () => {
     local.material.dispose();disposeTree(batch);
   });
 
+  it('keeps P24 24 actual octagonal apertures and exact measured nominal envelope',()=>{
+    const project=createDefaultProject('restaurant');
+    const fixture={...createFixture('custom',1,1,'active'),id:'p24',width:.972,depth:.208,height:.54,placementMode:'floor' as const,assetPresetId:'yamazaki-ya97lidbl',shapeKey:'umbrella-stand-octo-open' as const};
+    const near=builtinAssetForPreset('yamazaki-ya97lidbl')!;
+    const type:FixtureTypeDefinition={id:'p24-type',name:'P24',assetModelId:near.id,width:.972,depth:.208,height:.54,frontClearance:0,sideClearance:0,utilities:[]};
+    const linked={...fixture,fixtureTypeId:type.id};
+    expect(fastBuiltinFixtureImportRequests([linked],[type],[near],'active')).toHaveLength(1);
+    expect(fastBuiltinFixtureImportRequests([{...linked,height:.56}],[type],[near],'active')).toEqual([]);
+    const batch=createFastFixtureBatch([fixture],project),mesh=batch.getObjectByName('Fixture_FastBatch_Bodies_umbrella-stand-octo-open') as THREE.InstancedMesh;
+    expect(mesh.count).toBe(1);for(let i=0;i<3;i++){expect(mesh.geometry.boundingBox!.min.getComponent(i)).toBeCloseTo(-.5,6);expect(mesh.geometry.boundingBox!.max.getComponent(i)).toBeCloseTo(.5,6);}
+    const local=new THREE.Mesh(mesh.geometry,new THREE.MeshBasicMaterial({side:THREE.DoubleSide}));local.updateMatrixWorld(true);
+    for(let i=0;i<12;i++)for(const z of [-.23,.23])expect(new THREE.Raycaster(new THREE.Vector3((i-5.5)/12,1,z),new THREE.Vector3(0,-1,0)).intersectObject(local)[0].point.y).toBeLessThan(.4);
+    expect(new THREE.Raycaster(new THREE.Vector3(0,1,0),new THREE.Vector3(0,-1,0)).intersectObject(local)[0].point.y).toBeGreaterThan(.4);
+    local.material.dispose();disposeTree(batch);
+  });
+
   it('renders fast fixture bodies unlit and keeps front cues aligned with all cardinal 2D rotations', () => {
     const project = createDefaultProject('retail');
     const rotations = [0, 90, 180, 270];
@@ -7723,6 +7739,8 @@ describe('published native-scale original model assets', () => {
     ['', 'maruzen-msdl5151-v0.1.2-near.glb', 'maruzen-msdl5151', .530, .640, .900, 'floor'],
     ['', 'yamazaki-ca387000xmb-v0.1.3-far.glb', 'yamazaki-ca387000xmb', .710, .660, .950, 'floor'],
     ['', 'yamazaki-ca387000xmb-v0.1.3-near.glb', 'yamazaki-ca387000xmb', .710, .660, .950, 'floor'],
+    ['', 'yamazaki-ya97lidbl-v0.1.3-far.glb', 'yamazaki-ya97lidbl', .972, .208, .540, 'floor'],
+    ['', 'yamazaki-ya97lidbl-v0.1.3-near.glb', 'yamazaki-ya97lidbl', .972, .208, .540, 'floor'],
     ['', 'yamazaki-yw20lid-v0.1.1-far.glb', 'yamazaki-yw20lid', .500, .500, .990, 'floor'],
     ['', 'yamazaki-yw20lid-v0.1.1-near.glb', 'yamazaki-yw20lid', .500, .500, .990, 'floor'],
     ['', 'maruzen-bshd064h-v0.1.2-far.glb', 'maruzen-bshd064h', .600, .450, 1.250, 'floor'],
@@ -7763,6 +7781,7 @@ describe('published native-scale original model assets', () => {
     if(presetId==='hoshizaki-im25m2')expect(()=>createImportedFixtureRoot(source,{...fixture,height:.8},type,asset,project,levels,fixtureList,[])).toThrow('実寸GLB');
     if(presetId==='hoshizaki-jwe400tuc')expect(()=>createImportedFixtureRoot(source,{...fixture,height:.82},type,asset,project,levels,fixtureList,[])).toThrow('実寸GLB');
     if(presetId==='tiger-jno-a361xs')expect(()=>createImportedFixtureRoot(source,{...fixture,height:.4},type,asset,project,levels,fixtureList,[])).toThrow('実寸GLB');
+    if(presetId==='yamazaki-ya97lidbl')expect(()=>createImportedFixtureRoot(source,{...fixture,height:.56},type,asset,project,levels,fixtureList,[])).toThrow('実寸GLB');
     if(presetId==='yamazaki-ca387000xmb')expect(()=>createImportedFixtureRoot(source,{...fixture,height:.97},type,asset,project,levels,fixtureList,[])).toThrow('実寸GLB');
     if(presetId==='maruzen-msdl5151')expect(()=>createImportedFixtureRoot(source,{...fixture,height:.92},type,asset,project,levels,fixtureList,[])).toThrow('実寸GLB');
     if(presetId==='maruzen-mcf085b')expect(()=>createImportedFixtureRoot(source,{...fixture,height:1.55},type,asset,project,levels,fixtureList,[])).toThrow('実寸GLB');
@@ -7808,7 +7827,7 @@ describe('published native-scale original model assets', () => {
         expect((base.material as THREE.MeshLambertMaterial).emissive.getHex()).toBe(0);
         expect(base.geometry.getAttribute('color')).toBe(before.get(base)!.geometry.getAttribute('color'));
       }
-      expect(imported.userData.fastBuiltinDraws).toBe(presetId==='hoshizaki-hr75bt3'&&manifest?.lod==='far'?4:({ 'hoshizaki-hr75bt3':25, 'maruzen-m822e':15, 'tanico-tre-pr-150':2, 'tanico-tre-wt180nb':2, 'hoshizaki-ssb48dt':26, 'maruzen-bsm1-126rn':3, 'ikea-sandsberg-09420394-black':3, 'ikea-sandsberg-chair-80605430-black':3, 'teraoka-web3800p-g3-customer104':4, 'hoshizaki-rts120std':6, 'okamura-63y6am-za75':1, 'tanico-tic-a2cpi':4, 'ikea-norden-70422394-white-one-leaf':2, 'storeexpress-61-809-53-2-white':3, 'toto-ls705-nw1':1, 'lixil-ybc-s40s-dv-s826-bw1':3, 'ikea-stig-10498419-black-63':2, 'hoshizaki-im25m2':2, 'hoshizaki-hmn18d':4, 'hoshizaki-jwe400tuc':4, 'tiger-jno-a361xs':3, 'hoshizaki-diw30ap':4, 'yamato-uds211w10-min168':4, 'maruzen-mef5tae':4, 'maruzen-cr44':4, 'maruzen-bds156':4, 'hoshizaki-mic3a-min403':4, 'hoshizaki-rt120mncgml':4, 'maruzen-bshd064h':4, 'yamazaki-yw20lid':4, 'hoshizaki-pte100h3wb-wh-min840':4, 'maruzen-mcf085b':4, 'maruzen-msdl5151':4, 'yamazaki-ca387000xmb':4 })[presetId]);
+      expect(imported.userData.fastBuiltinDraws).toBe(presetId==='hoshizaki-hr75bt3'&&manifest?.lod==='far'?4:({ 'hoshizaki-hr75bt3':25, 'maruzen-m822e':15, 'tanico-tre-pr-150':2, 'tanico-tre-wt180nb':2, 'hoshizaki-ssb48dt':26, 'maruzen-bsm1-126rn':3, 'ikea-sandsberg-09420394-black':3, 'ikea-sandsberg-chair-80605430-black':3, 'teraoka-web3800p-g3-customer104':4, 'hoshizaki-rts120std':6, 'okamura-63y6am-za75':1, 'tanico-tic-a2cpi':4, 'ikea-norden-70422394-white-one-leaf':2, 'storeexpress-61-809-53-2-white':3, 'toto-ls705-nw1':1, 'lixil-ybc-s40s-dv-s826-bw1':3, 'ikea-stig-10498419-black-63':2, 'hoshizaki-im25m2':2, 'hoshizaki-hmn18d':4, 'hoshizaki-jwe400tuc':4, 'tiger-jno-a361xs':3, 'hoshizaki-diw30ap':4, 'yamato-uds211w10-min168':4, 'maruzen-mef5tae':4, 'maruzen-cr44':4, 'maruzen-bds156':4, 'hoshizaki-mic3a-min403':4, 'hoshizaki-rt120mncgml':4, 'maruzen-bshd064h':4, 'yamazaki-yw20lid':4, 'hoshizaki-pte100h3wb-wh-min840':4, 'maruzen-mcf085b':4, 'maruzen-msdl5151':4, 'yamazaki-ca387000xmb':4, 'yamazaki-ya97lidbl':4 })[presetId]);
       expect(imported.userData.fastBuiltinTransparentMeshes).toBe(presetId==='hoshizaki-ssb48dt'||presetId==='hoshizaki-rts120std'?2:0);
       expect(imported.userData.fastBuiltinRenderTriangles).toBe(presetId==='hoshizaki-ssb48dt'?272:presetId==='hoshizaki-rts120std'?308:imported.userData.importedAssetRenderedTriangleCount);
       expect(imported.userData.fastBuiltinBytes).toBe(buffer.byteLength);

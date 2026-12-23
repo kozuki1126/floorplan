@@ -1,3 +1,5 @@
+import umbrellaStandNearUrl from '../assets/builtin/yamazaki-ya97lidbl-v0.1.3-near.glb?inline';
+import umbrellaStandFarUrl from '../assets/builtin/yamazaki-ya97lidbl-v0.1.3-far.glb?inline';
 import dustCartNearUrl from '../assets/builtin/yamazaki-ca387000xmb-v0.1.3-near.glb?inline';
 import dustCartFarUrl from '../assets/builtin/yamazaki-ca387000xmb-v0.1.3-far.glb?inline';
 import dishDispenserNearUrl from '../assets/builtin/maruzen-msdl5151-v0.1.2-near.glb?inline';
@@ -96,6 +98,8 @@ function record(presetId:string,lod:VerifiedNativeAsset['lod'],name:string,url:s
   };
 }
 const records=Object.freeze([
+  record('yamazaki-ya97lidbl','near','P-24（組込・青・空）',umbrellaStandNearUrl,'0.1.3'),
+  record('yamazaki-ya97lidbl','far','P-24（組込・軽量・青・空）',umbrellaStandFarUrl,'0.1.3'),
   record('yamazaki-ca387000xmb','near','X-J（組込・展開空袋）',dustCartNearUrl,'0.1.3'),
   record('yamazaki-ca387000xmb','far','X-J（組込・軽量・展開空袋）',dustCartFarUrl,'0.1.3'),
   record('maruzen-msdl5151','near','MSD-L5151（組込・空受台）',dishDispenserNearUrl,'0.1.2'),

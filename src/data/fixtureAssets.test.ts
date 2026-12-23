@@ -187,3 +187,10 @@ it('lists deployed X-J fixed empty cart only',()=>{
   expect(p.sourceNote).toContain('交換袋460×530×700mm');
   expect(resolveAssetRenderProfile(p.id)).toEqual({shapeKey:'x-frame-dust-cart-open',placementMode:'floor'});
 });
+
+it('lists P-24 blue fixed empty stand only',()=>{
+  const p=FIXTURE_ASSET_PRESETS.find(p=>p.id==='yamazaki-ya97lidbl')!;
+  expect([p.kind,p.widthMm,p.depthMm,p.heightMm]).toEqual(['custom',972,208,540]);
+  expect(p.sourceNote).toContain('24本用');
+  expect(resolveAssetRenderProfile(p.id)).toEqual({shapeKey:'umbrella-stand-octo-open',placementMode:'floor'});
+});

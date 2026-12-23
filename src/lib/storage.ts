@@ -52,7 +52,7 @@ const FIXTURE_SHAPE_KEYS: FixtureShapeKey[] = [
   'pos-compact', 'pos-flat', 'pos-self-checkout', 'worktable-open', 'cabinet-solid',
   'sink-single', 'sink-multi', 'stove-tabletop', 'stove-range', 'fridge-vertical',
   'fridge-counter', 'showcase-island', 'showcase-glass', 'shelf-open', 'shelf-gondola',
-  'shelf-glass', 'aircon-cassette', 'aircon-wall', 'table-light', 'washbasin-vessel', 'toilet-tankless-closed', 'chair-counter-high', 'aircon-cassette-panel', 'ice-maker-undercounter', 'microwave-counter', 'dishwasher-undercounter', 'rice-cooker-closed', 'water-dispenser-counter', 'digital-scale-counter', 'fryer-counter', 'rice-cart-low', 'dish-cupboard-closed', 'combi-oven-closed', 'cold-worktable-closed', 'handwash-dispenser-stand', 'dual-inlet-wastebin', 'tea-dispenser-counter', 'knife-board-cabinet-closed', 'open-lift-dish-dispenser', 'x-frame-dust-cart-open',
+  'shelf-glass', 'aircon-cassette', 'aircon-wall', 'table-light', 'washbasin-vessel', 'toilet-tankless-closed', 'chair-counter-high', 'aircon-cassette-panel', 'ice-maker-undercounter', 'microwave-counter', 'dishwasher-undercounter', 'rice-cooker-closed', 'water-dispenser-counter', 'digital-scale-counter', 'fryer-counter', 'rice-cart-low', 'dish-cupboard-closed', 'combi-oven-closed', 'cold-worktable-closed', 'handwash-dispenser-stand', 'dual-inlet-wastebin', 'tea-dispenser-counter', 'knife-board-cabinet-closed', 'open-lift-dish-dispenser', 'x-frame-dust-cart-open', 'umbrella-stand-octo-open',
 ];
 
 export type DocumentExtras = Pick<
@@ -260,7 +260,7 @@ export function parseDocument(raw: string): FloorplanDocument | null {
   const zones = Array.isArray(body.zones) ? body.zones.map((item: unknown) => sanitizeZone(item, levelIds, fallbackLevelId)).filter((z: Zone | null): z is Zone => z !== null) : [];
   if (hasDuplicateIds(zones)) return null;
   const parsedFixtures: Fixture[] = Array.isArray(body.fixtures)
-    ? body.fixtures.map((item: unknown) => sanitizeFixture(item, levelIds, fallbackLevelId)).filter((f: Fixture | null): f is Fixture => f !== null)
+    ? body.fixtures.map((item: unknown) => sanitizeFixture(item, levelIds, fallbackLevelId, marker.version===4)).filter((f: Fixture | null): f is Fixture => f !== null)
     : [];
   if (hasDuplicateIds(parsedFixtures)) return null;
   const fixtures = normalizeFixtureSupports(parsedFixtures);
@@ -529,7 +529,7 @@ function sanitizeZone(value: unknown, levelIds: Set<string>, fallbackLevelId: st
   };
 }
 
-function sanitizeFixture(value: unknown, levelIds: Set<string>, fallbackLevelId: string): Fixture | null {
+function sanitizeFixture(value: unknown, levelIds: Set<string>, fallbackLevelId: string, preserveNativeRotation:boolean): Fixture | null {
   if (!value || typeof value !== 'object') return null;
   const v = value as Record<string, unknown>;
   const kind = (typeof v.kind === 'string' && v.kind in FIXTURE_KINDS ? v.kind : 'custom') as Fixture['kind'];
@@ -538,6 +538,11 @@ function sanitizeFixture(value: unknown, levelIds: Set<string>, fallbackLevelId:
   const validMountHeight = v.wallMountBaseElevation === undefined || (typeof v.wallMountBaseElevation==='number'&&Number.isFinite(v.wallMountBaseElevation)&&v.wallMountBaseElevation>=0);
   const hasWallHost = declaredWallHost && validMountHeight;
   const rotation = num(v.rotation, 0, 0, declaredWallHost ? 360 : 359);
+  // v4 authored geometry is canonical, not an edit gesture. Do not round a valid
+  // imported heading; legacy migration and invalid geometric input keep old safeguards.
+  const inRange=(value:unknown,min:number,max:number)=>typeof value==='number'&&Number.isFinite(value)&&value>=min&&value<=max;
+  const validGeometry=inRange(v.x,-500,500)&&inRange(v.y,-500,500)&&inRange(v.width,.001,60)&&inRange(v.depth,.001,60)&&(v.height===undefined||inRange(v.height,.001,20));
+  const nativeAngle=preserveNativeRotation&&validGeometry&&typeof v.rotation==='number'&&Number.isFinite(v.rotation)?(v.rotation>=0&&v.rotation<360?v.rotation:((v.rotation%360)+360)%360):null;
   return {
     id: str(v.id, uid('fix')),
     name: str(v.name, meta.label),
@@ -558,7 +563,7 @@ function sanitizeFixture(value: unknown, levelIds: Set<string>, fallbackLevelId:
     width: num(v.width, meta.width, 0.001, 60),
     depth: num(v.depth, meta.depth, 0.001, 60),
     height: num(v.height, meta.height, 0.001, 20),
-    rotation: declaredWallHost ? rotation % 360 : Math.round(rotation / 30) * 30 % 360,
+    rotation: nativeAngle ?? (declaredWallHost ? rotation % 360 : Math.round(rotation / 30) * 30 % 360),
     color: str(v.color, meta.color),
     fixtureTypeId: typeof v.fixtureTypeId === 'string' ? v.fixtureTypeId : undefined,
     phase: v.phase === 'existing' || v.phase === 'demolish' ? v.phase : 'new',
