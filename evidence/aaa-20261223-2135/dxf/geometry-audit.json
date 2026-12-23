@@ -1,0 +1,4155 @@
+{
+  "prior": {
+    "version": "AC1009",
+    "units": 6,
+    "auditErrors": 0,
+    "auditFixes": 0,
+    "entityCount": 163,
+    "layers": {
+      "SHELL": {
+        "aci": 7,
+        "linetype": "CONTINUOUS",
+        "rgbBlack": [
+          255,
+          255,
+          255
+        ],
+        "rgbWhite": [
+          0,
+          0,
+          0
+        ],
+        "contrastBlack": 21.0,
+        "contrastWhite": 21.0
+      },
+      "SHELL_VOID": {
+        "aci": 8,
+        "linetype": "CONTINUOUS",
+        "rgbBlack": [
+          128,
+          128,
+          128
+        ],
+        "rgbWhite": [
+          128,
+          128,
+          128
+        ],
+        "contrastBlack": 5.317210002277985,
+        "contrastWhite": 3.9494396480491147
+      },
+      "ZONE": {
+        "aci": 3,
+        "linetype": "CONTINUOUS",
+        "rgbBlack": [
+          0,
+          255,
+          0
+        ],
+        "rgbWhite": [
+          0,
+          255,
+          0
+        ],
+        "contrastBlack": 15.303999999999998,
+        "contrastWhite": 1.3721902770517513
+      },
+      "FIXTURE": {
+        "aci": 5,
+        "linetype": "CONTINUOUS",
+        "rgbBlack": [
+          0,
+          0,
+          255
+        ],
+        "rgbWhite": [
+          0,
+          0,
+          255
+        ],
+        "contrastBlack": 2.444,
+        "contrastWhite": 8.592471358428805
+      },
+      "FIXTURE_WALL_PROJECTION": {
+        "aci": 4,
+        "linetype": "DASHED",
+        "rgbBlack": [
+          0,
+          255,
+          255
+        ],
+        "rgbWhite": [
+          0,
+          255,
+          255
+        ],
+        "contrastBlack": 16.748,
+        "contrastWhite": 1.2538810604251254
+      },
+      "FIXTURE_WALL_UNVERIFIED": {
+        "aci": 1,
+        "linetype": "DASHED",
+        "rgbBlack": [
+          255,
+          0,
+          0
+        ],
+        "rgbWhite": [
+          255,
+          0,
+          0
+        ],
+        "contrastBlack": 5.252,
+        "contrastWhite": 3.9984767707539985
+      },
+      "FIXTURE_SURFACE": {
+        "aci": 6,
+        "linetype": "CONTINUOUS",
+        "rgbBlack": [
+          255,
+          0,
+          255
+        ],
+        "rgbWhite": [
+          255,
+          0,
+          255
+        ],
+        "contrastBlack": 6.696,
+        "contrastWhite": 3.1362007168458783
+      },
+      "FIXTURE_SURFACE_UNVERIFIED": {
+        "aci": 1,
+        "linetype": "DASHED",
+        "rgbBlack": [
+          255,
+          0,
+          0
+        ],
+        "rgbWhite": [
+          255,
+          0,
+          0
+        ],
+        "contrastBlack": 5.252,
+        "contrastWhite": 3.9984767707539985
+      },
+      "FIXTURE_CEILING_PROJECTION": {
+        "aci": 8,
+        "linetype": "DASHED",
+        "rgbBlack": [
+          128,
+          128,
+          128
+        ],
+        "rgbWhite": [
+          128,
+          128,
+          128
+        ],
+        "contrastBlack": 5.317210002277985,
+        "contrastWhite": 3.9494396480491147
+      },
+      "OBSTACLE": {
+        "aci": 1,
+        "linetype": "CONTINUOUS",
+        "rgbBlack": [
+          255,
+          0,
+          0
+        ],
+        "rgbWhite": [
+          255,
+          0,
+          0
+        ],
+        "contrastBlack": 5.252,
+        "contrastWhite": 3.9984767707539985
+      },
+      "CEILING": {
+        "aci": 8,
+        "linetype": "DASHED",
+        "rgbBlack": [
+          128,
+          128,
+          128
+        ],
+        "rgbWhite": [
+          128,
+          128,
+          128
+        ],
+        "contrastBlack": 5.317210002277985,
+        "contrastWhite": 3.9494396480491147
+      },
+      "WALL_EXISTING": {
+        "aci": 8,
+        "linetype": "CENTER",
+        "rgbBlack": [
+          128,
+          128,
+          128
+        ],
+        "rgbWhite": [
+          128,
+          128,
+          128
+        ],
+        "contrastBlack": 5.317210002277985,
+        "contrastWhite": 3.9494396480491147
+      },
+      "WALL_NEW": {
+        "aci": 7,
+        "linetype": "CONTINUOUS",
+        "rgbBlack": [
+          255,
+          255,
+          255
+        ],
+        "rgbWhite": [
+          0,
+          0,
+          0
+        ],
+        "contrastBlack": 21.0,
+        "contrastWhite": 21.0
+      },
+      "WALL_DEMOLISH": {
+        "aci": 1,
+        "linetype": "DASHED",
+        "rgbBlack": [
+          255,
+          0,
+          0
+        ],
+        "rgbWhite": [
+          255,
+          0,
+          0
+        ],
+        "contrastBlack": 5.252,
+        "contrastWhite": 3.9984767707539985
+      },
+      "WALL_CENTER": {
+        "aci": 8,
+        "linetype": "CENTER",
+        "rgbBlack": [
+          128,
+          128,
+          128
+        ],
+        "rgbWhite": [
+          128,
+          128,
+          128
+        ],
+        "contrastBlack": 5.317210002277985,
+        "contrastWhite": 3.9494396480491147
+      },
+      "OPENING_DOOR": {
+        "aci": 3,
+        "linetype": "CONTINUOUS",
+        "rgbBlack": [
+          0,
+          255,
+          0
+        ],
+        "rgbWhite": [
+          0,
+          255,
+          0
+        ],
+        "contrastBlack": 15.303999999999998,
+        "contrastWhite": 1.3721902770517513
+      },
+      "OPENING_WINDOW": {
+        "aci": 4,
+        "linetype": "CONTINUOUS",
+        "rgbBlack": [
+          0,
+          255,
+          255
+        ],
+        "rgbWhite": [
+          0,
+          255,
+          255
+        ],
+        "contrastBlack": 16.748,
+        "contrastWhite": 1.2538810604251254
+      },
+      "OPENING_PASSAGE": {
+        "aci": 6,
+        "linetype": "CONTINUOUS",
+        "rgbBlack": [
+          255,
+          0,
+          255
+        ],
+        "rgbWhite": [
+          255,
+          0,
+          255
+        ],
+        "contrastBlack": 6.696,
+        "contrastWhite": 3.1362007168458783
+      },
+      "VERTICAL_STAIR": {
+        "aci": 3,
+        "linetype": "CONTINUOUS",
+        "rgbBlack": [
+          0,
+          255,
+          0
+        ],
+        "rgbWhite": [
+          0,
+          255,
+          0
+        ],
+        "contrastBlack": 15.303999999999998,
+        "contrastWhite": 1.3721902770517513
+      },
+      "VERTICAL_ELEVATOR": {
+        "aci": 4,
+        "linetype": "CONTINUOUS",
+        "rgbBlack": [
+          0,
+          255,
+          255
+        ],
+        "rgbWhite": [
+          0,
+          255,
+          255
+        ],
+        "contrastBlack": 16.748,
+        "contrastWhite": 1.2538810604251254
+      },
+      "VERTICAL_CLEARANCE": {
+        "aci": 6,
+        "linetype": "DASHED",
+        "rgbBlack": [
+          255,
+          0,
+          255
+        ],
+        "rgbWhite": [
+          255,
+          0,
+          255
+        ],
+        "contrastBlack": 6.696,
+        "contrastWhite": 3.1362007168458783
+      },
+      "VERTICAL_ANNOTATION": {
+        "aci": 2,
+        "linetype": "CONTINUOUS",
+        "rgbBlack": [
+          255,
+          255,
+          0
+        ],
+        "rgbWhite": [
+          255,
+          255,
+          0
+        ],
+        "contrastBlack": 19.555999999999997,
+        "contrastWhite": 1.0738392309265699
+      },
+      "FACADE": {
+        "aci": 2,
+        "linetype": "CONTINUOUS",
+        "rgbBlack": [
+          255,
+          255,
+          0
+        ],
+        "rgbWhite": [
+          255,
+          255,
+          0
+        ],
+        "contrastBlack": 19.555999999999997,
+        "contrastWhite": 1.0738392309265699
+      },
+      "FACADE_BAY": {
+        "aci": 8,
+        "linetype": "CENTER",
+        "rgbBlack": [
+          128,
+          128,
+          128
+        ],
+        "rgbWhite": [
+          128,
+          128,
+          128
+        ],
+        "contrastBlack": 5.317210002277985,
+        "contrastWhite": 3.9494396480491147
+      },
+      "FACADE_AWNING": {
+        "aci": 6,
+        "linetype": "DASHED",
+        "rgbBlack": [
+          255,
+          0,
+          255
+        ],
+        "rgbWhite": [
+          255,
+          0,
+          255
+        ],
+        "contrastBlack": 6.696,
+        "contrastWhite": 3.1362007168458783
+      },
+      "DIAGNOSTIC": {
+        "aci": 1,
+        "linetype": "CONTINUOUS",
+        "rgbBlack": [
+          255,
+          0,
+          0
+        ],
+        "rgbWhite": [
+          255,
+          0,
+          0
+        ],
+        "contrastBlack": 5.252,
+        "contrastWhite": 3.9984767707539985
+      },
+      "DIMENSION": {
+        "aci": 2,
+        "linetype": "CONTINUOUS",
+        "rgbBlack": [
+          255,
+          255,
+          0
+        ],
+        "rgbWhite": [
+          255,
+          255,
+          0
+        ],
+        "contrastBlack": 19.555999999999997,
+        "contrastWhite": 1.0738392309265699
+      },
+      "TEXT": {
+        "aci": 1,
+        "linetype": "CONTINUOUS",
+        "rgbBlack": [
+          255,
+          0,
+          0
+        ],
+        "rgbWhite": [
+          255,
+          0,
+          0
+        ],
+        "contrastBlack": 5.252,
+        "contrastWhite": 3.9984767707539985
+      },
+      "0": {
+        "aci": 7,
+        "linetype": "Continuous",
+        "rgbBlack": [
+          255,
+          255,
+          255
+        ],
+        "rgbWhite": [
+          0,
+          0,
+          0
+        ],
+        "contrastBlack": 21.0,
+        "contrastWhite": 21.0
+      },
+      "Defpoints": {
+        "aci": 7,
+        "linetype": "Continuous",
+        "rgbBlack": [
+          255,
+          255,
+          255
+        ],
+        "rgbWhite": [
+          0,
+          0,
+          0
+        ],
+        "contrastBlack": 21.0,
+        "contrastWhite": 21.0
+      }
+    },
+    "patterns": {
+      "CONTINUOUS": {
+        "declaredM": 0.0,
+        "elementsM": [],
+        "sumAbsM": 0
+      },
+      "DASHED": {
+        "declaredM": 0.3,
+        "elementsM": [
+          0.18,
+          -0.12
+        ],
+        "sumAbsM": 0.3
+      },
+      "CENTER": {
+        "declaredM": 0.5,
+        "elementsM": [
+          0.25,
+          -0.08,
+          0.04,
+          -0.08
+        ],
+        "sumAbsM": 0.45
+      },
+      "ByBlock": {
+        "declaredM": 0.0,
+        "elementsM": [],
+        "sumAbsM": 0
+      },
+      "ByLayer": {
+        "declaredM": 0.0,
+        "elementsM": [],
+        "sumAbsM": 0
+      }
+    },
+    "lineGeometry": [
+      [
+        "DIMENSION",
+        -0.649,
+        0.099,
+        0.0,
+        -0.451,
+        -0.099,
+        0.0
+      ],
+      [
+        "DIMENSION",
+        -0.649,
+        7.599,
+        0.0,
+        -0.451,
+        7.401,
+        0.0
+      ],
+      [
+        "DIMENSION",
+        -0.55,
+        7.5,
+        0.0,
+        -0.55,
+        0.0,
+        0.0
+      ],
+      [
+        "DIMENSION",
+        -0.099,
+        7.951,
+        0.0,
+        0.099,
+        8.149,
+        0.0
+      ],
+      [
+        "DIMENSION",
+        0.0,
+        0.0,
+        0.0,
+        -0.649,
+        0.0,
+        0.0
+      ],
+      [
+        "DIMENSION",
+        0.0,
+        7.5,
+        0.0,
+        -0.649,
+        7.5,
+        0.0
+      ],
+      [
+        "DIMENSION",
+        0.0,
+        7.5,
+        0.0,
+        0.0,
+        8.149,
+        0.0
+      ],
+      [
+        "DIMENSION",
+        0.0,
+        8.05,
+        0.0,
+        10.0,
+        8.05,
+        0.0
+      ],
+      [
+        "DIMENSION",
+        9.901,
+        7.951,
+        0.0,
+        10.099,
+        8.149,
+        0.0
+      ],
+      [
+        "DIMENSION",
+        10.0,
+        7.5,
+        0.0,
+        10.0,
+        8.149,
+        0.0
+      ],
+      [
+        "FACADE",
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        7.5,
+        0.0
+      ],
+      [
+        "FACADE",
+        0.0,
+        7.5,
+        0.0,
+        10.0,
+        7.5,
+        0.0
+      ],
+      [
+        "FACADE",
+        10.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        "FACADE",
+        10.0,
+        7.5,
+        0.0,
+        10.0,
+        0.0,
+        0.0
+      ],
+      [
+        "FACADE_AWNING",
+        0.15,
+        -1.1,
+        0.0,
+        9.85,
+        -1.1,
+        0.0
+      ],
+      [
+        "FACADE_AWNING",
+        0.15,
+        0.0,
+        0.0,
+        0.15,
+        -1.1,
+        0.0
+      ],
+      [
+        "FACADE_AWNING",
+        9.85,
+        -1.1,
+        0.0,
+        9.85,
+        0.0,
+        0.0
+      ],
+      [
+        "FACADE_AWNING",
+        9.85,
+        0.0,
+        0.0,
+        0.15,
+        0.0,
+        0.0
+      ],
+      [
+        "FACADE_BAY",
+        1.429,
+        0.12,
+        0.0,
+        1.429,
+        -1.1,
+        0.0
+      ],
+      [
+        "FACADE_BAY",
+        2.858,
+        0.12,
+        0.0,
+        2.858,
+        -1.1,
+        0.0
+      ],
+      [
+        "FACADE_BAY",
+        4.286,
+        0.12,
+        0.0,
+        4.286,
+        -1.1,
+        0.0
+      ],
+      [
+        "FACADE_BAY",
+        5.715,
+        0.12,
+        0.0,
+        5.715,
+        -1.1,
+        0.0
+      ],
+      [
+        "FACADE_BAY",
+        7.143,
+        0.12,
+        0.0,
+        7.143,
+        -1.1,
+        0.0
+      ],
+      [
+        "FACADE_BAY",
+        8.572,
+        0.12,
+        0.0,
+        8.572,
+        -1.1,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        0.43,
+        2.66,
+        0.0,
+        0.43,
+        3.14,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        0.43,
+        3.14,
+        0.0,
+        0.95,
+        3.14,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        0.5,
+        6.3,
+        0.0,
+        0.5,
+        6.95,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        0.5,
+        6.95,
+        0.0,
+        1.25,
+        6.95,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        0.95,
+        2.66,
+        0.0,
+        0.43,
+        2.66,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        0.95,
+        3.14,
+        0.0,
+        0.95,
+        2.66,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        1.0,
+        0.7,
+        0.0,
+        1.0,
+        1.5,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        1.0,
+        1.5,
+        0.0,
+        2.2,
+        1.5,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        1.05,
+        2.565,
+        0.0,
+        1.05,
+        3.235,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        1.05,
+        3.235,
+        0.0,
+        2.15,
+        3.235,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        1.25,
+        6.3,
+        0.0,
+        0.5,
+        6.3,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        1.25,
+        6.95,
+        0.0,
+        1.25,
+        6.3,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        1.36,
+        3.335,
+        0.0,
+        1.36,
+        3.855,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        1.36,
+        3.855,
+        0.0,
+        1.84,
+        3.855,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        1.405,
+        1.995,
+        0.0,
+        1.405,
+        2.465,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        1.405,
+        2.465,
+        0.0,
+        1.795,
+        2.465,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        1.55,
+        6.35,
+        0.0,
+        1.55,
+        6.95,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        1.55,
+        6.95,
+        0.0,
+        3.05,
+        6.95,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        1.795,
+        1.995,
+        0.0,
+        1.405,
+        1.995,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        1.795,
+        2.465,
+        0.0,
+        1.795,
+        1.995,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        1.84,
+        3.335,
+        0.0,
+        1.36,
+        3.335,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        1.84,
+        3.855,
+        0.0,
+        1.84,
+        3.335,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        2.15,
+        2.565,
+        0.0,
+        1.05,
+        2.565,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        2.15,
+        3.235,
+        0.0,
+        2.15,
+        2.565,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        2.2,
+        0.7,
+        0.0,
+        1.0,
+        0.7,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        2.2,
+        1.5,
+        0.0,
+        2.2,
+        0.7,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        2.25,
+        2.66,
+        0.0,
+        2.25,
+        3.14,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        2.25,
+        3.14,
+        0.0,
+        2.77,
+        3.14,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        2.77,
+        2.66,
+        0.0,
+        2.25,
+        2.66,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        2.77,
+        3.14,
+        0.0,
+        2.77,
+        2.66,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        3.05,
+        6.35,
+        0.0,
+        1.55,
+        6.35,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        3.05,
+        6.95,
+        0.0,
+        3.05,
+        6.35,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        3.35,
+        6.35,
+        0.0,
+        3.35,
+        6.95,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        3.35,
+        6.95,
+        0.0,
+        5.15,
+        6.95,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        4.0,
+        0.7,
+        0.0,
+        4.0,
+        1.5,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        4.0,
+        1.5,
+        0.0,
+        5.2,
+        1.5,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        4.0,
+        2.5,
+        0.0,
+        4.0,
+        3.3,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        4.0,
+        3.3,
+        0.0,
+        5.2,
+        3.3,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        5.15,
+        6.35,
+        0.0,
+        3.35,
+        6.35,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        5.15,
+        6.95,
+        0.0,
+        5.15,
+        6.35,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        5.2,
+        0.7,
+        0.0,
+        4.0,
+        0.7,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        5.2,
+        1.5,
+        0.0,
+        5.2,
+        0.7,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        5.2,
+        2.5,
+        0.0,
+        4.0,
+        2.5,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        5.2,
+        3.3,
+        0.0,
+        5.2,
+        2.5,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        5.45,
+        6.35,
+        0.0,
+        5.45,
+        6.95,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        5.45,
+        6.95,
+        0.0,
+        6.65,
+        6.95,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        6.65,
+        6.35,
+        0.0,
+        5.45,
+        6.35,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        6.65,
+        6.95,
+        0.0,
+        6.65,
+        6.35,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        6.95,
+        6.5,
+        0.0,
+        6.95,
+        6.95,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        6.95,
+        6.95,
+        0.0,
+        8.15,
+        6.95,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        7.0,
+        4.45,
+        0.0,
+        7.0,
+        5.05,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        7.0,
+        5.05,
+        0.0,
+        8.5,
+        5.05,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        8.15,
+        6.5,
+        0.0,
+        6.95,
+        6.5,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        8.15,
+        6.95,
+        0.0,
+        8.15,
+        6.5,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        8.5,
+        4.45,
+        0.0,
+        7.0,
+        4.45,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        8.5,
+        5.05,
+        0.0,
+        8.5,
+        4.45,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        8.6,
+        5.7,
+        0.0,
+        8.6,
+        6.15,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        8.6,
+        6.15,
+        0.0,
+        9.085,
+        6.15,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        8.725,
+        2.125,
+        0.0,
+        8.725,
+        3.325,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        8.725,
+        3.325,
+        0.0,
+        9.175,
+        3.325,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        9.085,
+        5.7,
+        0.0,
+        8.6,
+        5.7,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        9.085,
+        6.15,
+        0.0,
+        9.085,
+        5.7,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        9.175,
+        2.125,
+        0.0,
+        8.725,
+        2.125,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        9.175,
+        3.325,
+        0.0,
+        9.175,
+        2.125,
+        0.0
+      ],
+      [
+        "FIXTURE_SURFACE",
+        4.1,
+        6.425,
+        0.0,
+        4.1,
+        6.875,
+        0.0
+      ],
+      [
+        "FIXTURE_SURFACE",
+        4.1,
+        6.875,
+        0.0,
+        4.4,
+        6.875,
+        0.0
+      ],
+      [
+        "FIXTURE_SURFACE",
+        4.4,
+        6.425,
+        0.0,
+        4.1,
+        6.425,
+        0.0
+      ],
+      [
+        "FIXTURE_SURFACE",
+        4.4,
+        6.875,
+        0.0,
+        4.4,
+        6.425,
+        0.0
+      ],
+      [
+        "FIXTURE_SURFACE",
+        7.57,
+        4.566,
+        0.0,
+        7.57,
+        4.934,
+        0.0
+      ],
+      [
+        "FIXTURE_SURFACE",
+        7.57,
+        4.934,
+        0.0,
+        7.93,
+        4.934,
+        0.0
+      ],
+      [
+        "FIXTURE_SURFACE",
+        7.93,
+        4.566,
+        0.0,
+        7.57,
+        4.566,
+        0.0
+      ],
+      [
+        "FIXTURE_SURFACE",
+        7.93,
+        4.934,
+        0.0,
+        7.93,
+        4.566,
+        0.0
+      ],
+      [
+        "FIXTURE_WALL_PROJECTION",
+        4.601,
+        6.995,
+        0.0,
+        4.601,
+        7.38,
+        0.0
+      ],
+      [
+        "FIXTURE_WALL_PROJECTION",
+        4.601,
+        7.38,
+        0.0,
+        5.4,
+        7.38,
+        0.0
+      ],
+      [
+        "FIXTURE_WALL_PROJECTION",
+        5.4,
+        6.995,
+        0.0,
+        4.601,
+        6.995,
+        0.0
+      ],
+      [
+        "FIXTURE_WALL_PROJECTION",
+        5.4,
+        7.38,
+        0.0,
+        5.4,
+        6.995,
+        0.0
+      ],
+      [
+        "FIXTURE_WALL_UNVERIFIED",
+        7.0,
+        4.115,
+        0.0,
+        7.0,
+        4.5,
+        0.0
+      ],
+      [
+        "FIXTURE_WALL_UNVERIFIED",
+        7.0,
+        4.5,
+        0.0,
+        7.799,
+        4.5,
+        0.0
+      ],
+      [
+        "FIXTURE_WALL_UNVERIFIED",
+        7.799,
+        4.115,
+        0.0,
+        7.0,
+        4.115,
+        0.0
+      ],
+      [
+        "FIXTURE_WALL_UNVERIFIED",
+        7.799,
+        4.5,
+        0.0,
+        7.799,
+        4.115,
+        0.0
+      ],
+      [
+        "OPENING_WINDOW",
+        1.66,
+        7.415,
+        0.0,
+        2.86,
+        7.415,
+        0.0
+      ],
+      [
+        "OPENING_WINDOW",
+        1.66,
+        7.44,
+        0.0,
+        2.86,
+        7.44,
+        0.0
+      ],
+      [
+        "OPENING_WINDOW",
+        1.66,
+        7.465,
+        0.0,
+        2.86,
+        7.465,
+        0.0
+      ],
+      [
+        "OPENING_WINDOW",
+        1.66,
+        7.512,
+        0.0,
+        1.66,
+        7.368,
+        0.0
+      ],
+      [
+        "OPENING_WINDOW",
+        2.86,
+        7.512,
+        0.0,
+        2.86,
+        7.368,
+        0.0
+      ],
+      [
+        "SHELL",
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        7.5,
+        0.0
+      ],
+      [
+        "SHELL",
+        0.0,
+        7.5,
+        0.0,
+        10.0,
+        7.5,
+        0.0
+      ],
+      [
+        "SHELL",
+        10.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        "SHELL",
+        10.0,
+        7.5,
+        0.0,
+        10.0,
+        0.0,
+        0.0
+      ],
+      [
+        "WALL_CENTER",
+        0.06,
+        7.44,
+        0.0,
+        0.06,
+        0.06,
+        0.0
+      ],
+      [
+        "WALL_CENTER",
+        0.06,
+        7.44,
+        0.0,
+        1.66,
+        7.44,
+        0.0
+      ],
+      [
+        "WALL_CENTER",
+        2.86,
+        7.44,
+        0.0,
+        9.94,
+        7.44,
+        0.0
+      ],
+      [
+        "WALL_CENTER",
+        8.0,
+        2.5,
+        0.0,
+        8.3,
+        2.5,
+        0.0
+      ],
+      [
+        "WALL_NEW",
+        0.0,
+        7.44,
+        0.0,
+        0.0,
+        0.06,
+        0.0
+      ],
+      [
+        "WALL_NEW",
+        0.06,
+        7.38,
+        0.0,
+        1.66,
+        7.38,
+        0.0
+      ],
+      [
+        "WALL_NEW",
+        0.06,
+        7.5,
+        0.0,
+        0.06,
+        7.38,
+        0.0
+      ],
+      [
+        "WALL_NEW",
+        0.06,
+        7.5,
+        0.0,
+        1.66,
+        7.5,
+        0.0
+      ],
+      [
+        "WALL_NEW",
+        0.12,
+        0.06,
+        0.0,
+        0.0,
+        0.06,
+        0.0
+      ],
+      [
+        "WALL_NEW",
+        0.12,
+        7.44,
+        0.0,
+        0.0,
+        7.44,
+        0.0
+      ],
+      [
+        "WALL_NEW",
+        0.12,
+        7.44,
+        0.0,
+        0.12,
+        0.06,
+        0.0
+      ],
+      [
+        "WALL_NEW",
+        2.86,
+        7.38,
+        0.0,
+        9.94,
+        7.38,
+        0.0
+      ],
+      [
+        "WALL_NEW",
+        2.86,
+        7.5,
+        0.0,
+        9.94,
+        7.5,
+        0.0
+      ],
+      [
+        "WALL_NEW",
+        8.0,
+        2.44,
+        0.0,
+        8.3,
+        2.44,
+        0.0
+      ],
+      [
+        "WALL_NEW",
+        8.0,
+        2.56,
+        0.0,
+        8.0,
+        2.44,
+        0.0
+      ],
+      [
+        "WALL_NEW",
+        8.0,
+        2.56,
+        0.0,
+        8.3,
+        2.56,
+        0.0
+      ],
+      [
+        "WALL_NEW",
+        8.3,
+        2.56,
+        0.0,
+        8.3,
+        2.44,
+        0.0
+      ],
+      [
+        "WALL_NEW",
+        9.94,
+        7.5,
+        0.0,
+        9.94,
+        7.38,
+        0.0
+      ],
+      [
+        "ZONE",
+        0.25,
+        0.25,
+        0.0,
+        0.25,
+        3.95,
+        0.0
+      ],
+      [
+        "ZONE",
+        0.25,
+        3.95,
+        0.0,
+        7.65,
+        3.95,
+        0.0
+      ],
+      [
+        "ZONE",
+        0.25,
+        4.15,
+        0.0,
+        0.25,
+        7.25,
+        0.0
+      ],
+      [
+        "ZONE",
+        0.25,
+        7.25,
+        0.0,
+        6.8,
+        7.25,
+        0.0
+      ],
+      [
+        "ZONE",
+        6.8,
+        4.15,
+        0.0,
+        0.25,
+        4.15,
+        0.0
+      ],
+      [
+        "ZONE",
+        6.8,
+        7.25,
+        0.0,
+        6.8,
+        4.15,
+        0.0
+      ],
+      [
+        "ZONE",
+        7.0,
+        4.15,
+        0.0,
+        7.0,
+        7.25,
+        0.0
+      ],
+      [
+        "ZONE",
+        7.0,
+        7.25,
+        0.0,
+        9.75,
+        7.25,
+        0.0
+      ],
+      [
+        "ZONE",
+        7.65,
+        0.25,
+        0.0,
+        0.25,
+        0.25,
+        0.0
+      ],
+      [
+        "ZONE",
+        7.65,
+        3.95,
+        0.0,
+        7.65,
+        0.25,
+        0.0
+      ],
+      [
+        "ZONE",
+        7.85,
+        0.25,
+        0.0,
+        7.85,
+        2.1,
+        0.0
+      ],
+      [
+        "ZONE",
+        7.85,
+        2.1,
+        0.0,
+        9.75,
+        2.1,
+        0.0
+      ],
+      [
+        "ZONE",
+        9.75,
+        0.25,
+        0.0,
+        7.85,
+        0.25,
+        0.0
+      ],
+      [
+        "ZONE",
+        9.75,
+        2.1,
+        0.0,
+        9.75,
+        0.25,
+        0.0
+      ],
+      [
+        "ZONE",
+        9.75,
+        4.15,
+        0.0,
+        7.0,
+        4.15,
+        0.0
+      ],
+      [
+        "ZONE",
+        9.75,
+        7.25,
+        0.0,
+        9.75,
+        4.15,
+        0.0
+      ]
+    ],
+    "textGeometry": [
+      [
+        "DIMENSION",
+        "DEPTH 7500 MM",
+        -0.77,
+        3.75,
+        0.0,
+        0.2,
+        90.0,
+        1,
+        0,
+        -0.77,
+        3.75,
+        0.0
+      ],
+      [
+        "DIMENSION",
+        "WIDTH 10000 MM",
+        5.0,
+        8.17,
+        0.0,
+        0.2,
+        0.0,
+        1,
+        0,
+        5.0,
+        8.17,
+        0.0
+      ],
+      [
+        "FACADE",
+        "BAYS 7 / GL 64PCT / CANOPIES 1",
+        0.0,
+        -1.99,
+        0.0,
+        0.18,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "FACADE",
+        "EDGE END (M) X0.000 Y0.000",
+        0.0,
+        -3.94,
+        0.0,
+        0.18,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "FACADE",
+        "EDGE START (M) X10.000 Y0.000",
+        0.0,
+        -3.55,
+        0.0,
+        0.18,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "FACADE",
+        "H460MM / FIT1000PERMILLE",
+        0.0,
+        -3.16,
+        0.0,
+        0.18,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "FACADE",
+        "MATERIAL porcelain / GLASS neutral",
+        0.0,
+        -2.38,
+        0.0,
+        0.18,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "FACADE",
+        "PRIMARY FACADE / EDGE F0000 / base",
+        0.0,
+        -1.6,
+        0.0,
+        0.18,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "FACADE",
+        "SIGN ATELIER TABLE / LIGHT-backlit",
+        0.0,
+        -2.77,
+        0.0,
+        0.18,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "TEXT",
+        "3.5m2",
+        8.8,
+        0.827,
+        0.0,
+        0.24,
+        0.0,
+        1,
+        0,
+        8.8,
+        0.827,
+        0.0
+      ],
+      [
+        "TEXT",
+        "8.5m2",
+        7.813,
+        5.439,
+        0.0,
+        0.18,
+        0.0,
+        1,
+        0,
+        7.813,
+        5.439,
+        0.0
+      ],
+      [
+        "TEXT",
+        "PROJECT _ UI_ / LEVEL 1_ / 10x7.5m",
+        0.0,
+        8.92,
+        0.0,
+        0.4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "TEXT",
+        "ZONE_1 20.3m2",
+        3.525,
+        5.58,
+        0.0,
+        0.24,
+        0.0,
+        1,
+        0,
+        3.525,
+        5.58,
+        0.0
+      ],
+      [
+        "TEXT",
+        "ZONE_2",
+        7.813,
+        5.781,
+        0.0,
+        0.18,
+        0.0,
+        1,
+        0,
+        7.813,
+        5.781,
+        0.0
+      ],
+      [
+        "TEXT",
+        "ZONE_3 27.4m2",
+        3.95,
+        1.98,
+        0.0,
+        0.24,
+        0.0,
+        1,
+        0,
+        3.95,
+        1.98,
+        0.0
+      ],
+      [
+        "TEXT",
+        "ZONE_4",
+        8.8,
+        1.283,
+        0.0,
+        0.24,
+        0.0,
+        1,
+        0,
+        8.8,
+        1.283,
+        0.0
+      ]
+    ]
+  },
+  "new": {
+    "version": "AC1009",
+    "units": 6,
+    "auditErrors": 0,
+    "auditFixes": 0,
+    "entityCount": 163,
+    "layers": {
+      "SHELL": {
+        "aci": 7,
+        "linetype": "CONTINUOUS",
+        "rgbBlack": [
+          255,
+          255,
+          255
+        ],
+        "rgbWhite": [
+          0,
+          0,
+          0
+        ],
+        "contrastBlack": 21.0,
+        "contrastWhite": 21.0
+      },
+      "SHELL_VOID": {
+        "aci": 8,
+        "linetype": "CONTINUOUS",
+        "rgbBlack": [
+          128,
+          128,
+          128
+        ],
+        "rgbWhite": [
+          128,
+          128,
+          128
+        ],
+        "contrastBlack": 5.317210002277985,
+        "contrastWhite": 3.9494396480491147
+      },
+      "ZONE": {
+        "aci": 95,
+        "linetype": "CONTINUOUS",
+        "rgbBlack": [
+          63,
+          127,
+          63
+        ],
+        "rgbWhite": [
+          63,
+          127,
+          63
+        ],
+        "contrastBlack": 4.318877353896234,
+        "contrastWhite": 4.862374705096696
+      },
+      "FIXTURE": {
+        "aci": 153,
+        "linetype": "CONTINUOUS",
+        "rgbBlack": [
+          82,
+          124,
+          165
+        ],
+        "rgbWhite": [
+          82,
+          124,
+          165
+        ],
+        "contrastBlack": 4.785150811359645,
+        "contrastWhite": 4.388576416473088
+      },
+      "FIXTURE_WALL_PROJECTION": {
+        "aci": 135,
+        "linetype": "DASHED",
+        "rgbBlack": [
+          63,
+          127,
+          127
+        ],
+        "rgbWhite": [
+          63,
+          127,
+          127
+        ],
+        "contrastBlack": 4.55356228632105,
+        "contrastWhite": 4.611773964986539
+      },
+      "FIXTURE_WALL_UNVERIFIED": {
+        "aci": 1,
+        "linetype": "DASHED",
+        "rgbBlack": [
+          255,
+          0,
+          0
+        ],
+        "rgbWhite": [
+          255,
+          0,
+          0
+        ],
+        "contrastBlack": 5.252,
+        "contrastWhite": 3.9984767707539985
+      },
+      "FIXTURE_SURFACE": {
+        "aci": 213,
+        "linetype": "CONTINUOUS",
+        "rgbBlack": [
+          165,
+          82,
+          165
+        ],
+        "rgbWhite": [
+          165,
+          82,
+          165
+        ],
+        "contrastBlack": 4.350106382483708,
+        "contrastWhite": 4.827468147574354
+      },
+      "FIXTURE_SURFACE_UNVERIFIED": {
+        "aci": 1,
+        "linetype": "DASHED",
+        "rgbBlack": [
+          255,
+          0,
+          0
+        ],
+        "rgbWhite": [
+          255,
+          0,
+          0
+        ],
+        "contrastBlack": 5.252,
+        "contrastWhite": 3.9984767707539985
+      },
+      "FIXTURE_CEILING_PROJECTION": {
+        "aci": 8,
+        "linetype": "DASHED",
+        "rgbBlack": [
+          128,
+          128,
+          128
+        ],
+        "rgbWhite": [
+          128,
+          128,
+          128
+        ],
+        "contrastBlack": 5.317210002277985,
+        "contrastWhite": 3.9494396480491147
+      },
+      "OBSTACLE": {
+        "aci": 1,
+        "linetype": "CONTINUOUS",
+        "rgbBlack": [
+          255,
+          0,
+          0
+        ],
+        "rgbWhite": [
+          255,
+          0,
+          0
+        ],
+        "contrastBlack": 5.252,
+        "contrastWhite": 3.9984767707539985
+      },
+      "CEILING": {
+        "aci": 8,
+        "linetype": "DASHED",
+        "rgbBlack": [
+          128,
+          128,
+          128
+        ],
+        "rgbWhite": [
+          128,
+          128,
+          128
+        ],
+        "contrastBlack": 5.317210002277985,
+        "contrastWhite": 3.9494396480491147
+      },
+      "WALL_EXISTING": {
+        "aci": 8,
+        "linetype": "CENTER",
+        "rgbBlack": [
+          128,
+          128,
+          128
+        ],
+        "rgbWhite": [
+          128,
+          128,
+          128
+        ],
+        "contrastBlack": 5.317210002277985,
+        "contrastWhite": 3.9494396480491147
+      },
+      "WALL_NEW": {
+        "aci": 7,
+        "linetype": "CONTINUOUS",
+        "rgbBlack": [
+          255,
+          255,
+          255
+        ],
+        "rgbWhite": [
+          0,
+          0,
+          0
+        ],
+        "contrastBlack": 21.0,
+        "contrastWhite": 21.0
+      },
+      "WALL_DEMOLISH": {
+        "aci": 1,
+        "linetype": "DASHED",
+        "rgbBlack": [
+          255,
+          0,
+          0
+        ],
+        "rgbWhite": [
+          255,
+          0,
+          0
+        ],
+        "contrastBlack": 5.252,
+        "contrastWhite": 3.9984767707539985
+      },
+      "WALL_CENTER": {
+        "aci": 8,
+        "linetype": "CENTER",
+        "rgbBlack": [
+          128,
+          128,
+          128
+        ],
+        "rgbWhite": [
+          128,
+          128,
+          128
+        ],
+        "contrastBlack": 5.317210002277985,
+        "contrastWhite": 3.9494396480491147
+      },
+      "OPENING_DOOR": {
+        "aci": 95,
+        "linetype": "CONTINUOUS",
+        "rgbBlack": [
+          63,
+          127,
+          63
+        ],
+        "rgbWhite": [
+          63,
+          127,
+          63
+        ],
+        "contrastBlack": 4.318877353896234,
+        "contrastWhite": 4.862374705096696
+      },
+      "OPENING_WINDOW": {
+        "aci": 135,
+        "linetype": "CONTINUOUS",
+        "rgbBlack": [
+          63,
+          127,
+          127
+        ],
+        "rgbWhite": [
+          63,
+          127,
+          127
+        ],
+        "contrastBlack": 4.55356228632105,
+        "contrastWhite": 4.611773964986539
+      },
+      "OPENING_PASSAGE": {
+        "aci": 213,
+        "linetype": "CONTINUOUS",
+        "rgbBlack": [
+          165,
+          82,
+          165
+        ],
+        "rgbWhite": [
+          165,
+          82,
+          165
+        ],
+        "contrastBlack": 4.350106382483708,
+        "contrastWhite": 4.827468147574354
+      },
+      "VERTICAL_STAIR": {
+        "aci": 95,
+        "linetype": "CONTINUOUS",
+        "rgbBlack": [
+          63,
+          127,
+          63
+        ],
+        "rgbWhite": [
+          63,
+          127,
+          63
+        ],
+        "contrastBlack": 4.318877353896234,
+        "contrastWhite": 4.862374705096696
+      },
+      "VERTICAL_ELEVATOR": {
+        "aci": 135,
+        "linetype": "CONTINUOUS",
+        "rgbBlack": [
+          63,
+          127,
+          127
+        ],
+        "rgbWhite": [
+          63,
+          127,
+          127
+        ],
+        "contrastBlack": 4.55356228632105,
+        "contrastWhite": 4.611773964986539
+      },
+      "VERTICAL_CLEARANCE": {
+        "aci": 213,
+        "linetype": "DASHED",
+        "rgbBlack": [
+          165,
+          82,
+          165
+        ],
+        "rgbWhite": [
+          165,
+          82,
+          165
+        ],
+        "contrastBlack": 4.350106382483708,
+        "contrastWhite": 4.827468147574354
+      },
+      "VERTICAL_ANNOTATION": {
+        "aci": 42,
+        "linetype": "CONTINUOUS",
+        "rgbBlack": [
+          165,
+          124,
+          0
+        ],
+        "rgbWhite": [
+          165,
+          124,
+          0
+        ],
+        "contrastBlack": 5.482927201232389,
+        "contrastWhite": 3.8300709145435787
+      },
+      "FACADE": {
+        "aci": 42,
+        "linetype": "CONTINUOUS",
+        "rgbBlack": [
+          165,
+          124,
+          0
+        ],
+        "rgbWhite": [
+          165,
+          124,
+          0
+        ],
+        "contrastBlack": 5.482927201232389,
+        "contrastWhite": 3.8300709145435787
+      },
+      "FACADE_BAY": {
+        "aci": 8,
+        "linetype": "CENTER",
+        "rgbBlack": [
+          128,
+          128,
+          128
+        ],
+        "rgbWhite": [
+          128,
+          128,
+          128
+        ],
+        "contrastBlack": 5.317210002277985,
+        "contrastWhite": 3.9494396480491147
+      },
+      "FACADE_AWNING": {
+        "aci": 213,
+        "linetype": "DASHED",
+        "rgbBlack": [
+          165,
+          82,
+          165
+        ],
+        "rgbWhite": [
+          165,
+          82,
+          165
+        ],
+        "contrastBlack": 4.350106382483708,
+        "contrastWhite": 4.827468147574354
+      },
+      "DIAGNOSTIC": {
+        "aci": 1,
+        "linetype": "CONTINUOUS",
+        "rgbBlack": [
+          255,
+          0,
+          0
+        ],
+        "rgbWhite": [
+          255,
+          0,
+          0
+        ],
+        "contrastBlack": 5.252,
+        "contrastWhite": 3.9984767707539985
+      },
+      "DIMENSION": {
+        "aci": 42,
+        "linetype": "CONTINUOUS",
+        "rgbBlack": [
+          165,
+          124,
+          0
+        ],
+        "rgbWhite": [
+          165,
+          124,
+          0
+        ],
+        "contrastBlack": 5.482927201232389,
+        "contrastWhite": 3.8300709145435787
+      },
+      "TEXT": {
+        "aci": 7,
+        "linetype": "CONTINUOUS",
+        "rgbBlack": [
+          255,
+          255,
+          255
+        ],
+        "rgbWhite": [
+          0,
+          0,
+          0
+        ],
+        "contrastBlack": 21.0,
+        "contrastWhite": 21.0
+      },
+      "0": {
+        "aci": 7,
+        "linetype": "Continuous",
+        "rgbBlack": [
+          255,
+          255,
+          255
+        ],
+        "rgbWhite": [
+          0,
+          0,
+          0
+        ],
+        "contrastBlack": 21.0,
+        "contrastWhite": 21.0
+      },
+      "Defpoints": {
+        "aci": 7,
+        "linetype": "Continuous",
+        "rgbBlack": [
+          255,
+          255,
+          255
+        ],
+        "rgbWhite": [
+          0,
+          0,
+          0
+        ],
+        "contrastBlack": 21.0,
+        "contrastWhite": 21.0
+      }
+    },
+    "patterns": {
+      "CONTINUOUS": {
+        "declaredM": 0.0,
+        "elementsM": [],
+        "sumAbsM": 0
+      },
+      "DASHED": {
+        "declaredM": 0.3,
+        "elementsM": [
+          0.18,
+          -0.12
+        ],
+        "sumAbsM": 0.3
+      },
+      "CENTER": {
+        "declaredM": 0.45,
+        "elementsM": [
+          0.25,
+          -0.08,
+          0.04,
+          -0.08
+        ],
+        "sumAbsM": 0.45
+      },
+      "ByBlock": {
+        "declaredM": 0.0,
+        "elementsM": [],
+        "sumAbsM": 0
+      },
+      "ByLayer": {
+        "declaredM": 0.0,
+        "elementsM": [],
+        "sumAbsM": 0
+      }
+    },
+    "lineGeometry": [
+      [
+        "DIMENSION",
+        -0.649,
+        0.099,
+        0.0,
+        -0.451,
+        -0.099,
+        0.0
+      ],
+      [
+        "DIMENSION",
+        -0.649,
+        7.599,
+        0.0,
+        -0.451,
+        7.401,
+        0.0
+      ],
+      [
+        "DIMENSION",
+        -0.55,
+        7.5,
+        0.0,
+        -0.55,
+        0.0,
+        0.0
+      ],
+      [
+        "DIMENSION",
+        -0.099,
+        7.951,
+        0.0,
+        0.099,
+        8.149,
+        0.0
+      ],
+      [
+        "DIMENSION",
+        0.0,
+        0.0,
+        0.0,
+        -0.649,
+        0.0,
+        0.0
+      ],
+      [
+        "DIMENSION",
+        0.0,
+        7.5,
+        0.0,
+        -0.649,
+        7.5,
+        0.0
+      ],
+      [
+        "DIMENSION",
+        0.0,
+        7.5,
+        0.0,
+        0.0,
+        8.149,
+        0.0
+      ],
+      [
+        "DIMENSION",
+        0.0,
+        8.05,
+        0.0,
+        10.0,
+        8.05,
+        0.0
+      ],
+      [
+        "DIMENSION",
+        9.901,
+        7.951,
+        0.0,
+        10.099,
+        8.149,
+        0.0
+      ],
+      [
+        "DIMENSION",
+        10.0,
+        7.5,
+        0.0,
+        10.0,
+        8.149,
+        0.0
+      ],
+      [
+        "FACADE",
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        7.5,
+        0.0
+      ],
+      [
+        "FACADE",
+        0.0,
+        7.5,
+        0.0,
+        10.0,
+        7.5,
+        0.0
+      ],
+      [
+        "FACADE",
+        10.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        "FACADE",
+        10.0,
+        7.5,
+        0.0,
+        10.0,
+        0.0,
+        0.0
+      ],
+      [
+        "FACADE_AWNING",
+        0.15,
+        -1.1,
+        0.0,
+        9.85,
+        -1.1,
+        0.0
+      ],
+      [
+        "FACADE_AWNING",
+        0.15,
+        0.0,
+        0.0,
+        0.15,
+        -1.1,
+        0.0
+      ],
+      [
+        "FACADE_AWNING",
+        9.85,
+        -1.1,
+        0.0,
+        9.85,
+        0.0,
+        0.0
+      ],
+      [
+        "FACADE_AWNING",
+        9.85,
+        0.0,
+        0.0,
+        0.15,
+        0.0,
+        0.0
+      ],
+      [
+        "FACADE_BAY",
+        1.429,
+        0.12,
+        0.0,
+        1.429,
+        -1.1,
+        0.0
+      ],
+      [
+        "FACADE_BAY",
+        2.858,
+        0.12,
+        0.0,
+        2.858,
+        -1.1,
+        0.0
+      ],
+      [
+        "FACADE_BAY",
+        4.286,
+        0.12,
+        0.0,
+        4.286,
+        -1.1,
+        0.0
+      ],
+      [
+        "FACADE_BAY",
+        5.715,
+        0.12,
+        0.0,
+        5.715,
+        -1.1,
+        0.0
+      ],
+      [
+        "FACADE_BAY",
+        7.143,
+        0.12,
+        0.0,
+        7.143,
+        -1.1,
+        0.0
+      ],
+      [
+        "FACADE_BAY",
+        8.572,
+        0.12,
+        0.0,
+        8.572,
+        -1.1,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        0.43,
+        2.66,
+        0.0,
+        0.43,
+        3.14,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        0.43,
+        3.14,
+        0.0,
+        0.95,
+        3.14,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        0.5,
+        6.3,
+        0.0,
+        0.5,
+        6.95,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        0.5,
+        6.95,
+        0.0,
+        1.25,
+        6.95,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        0.95,
+        2.66,
+        0.0,
+        0.43,
+        2.66,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        0.95,
+        3.14,
+        0.0,
+        0.95,
+        2.66,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        1.0,
+        0.7,
+        0.0,
+        1.0,
+        1.5,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        1.0,
+        1.5,
+        0.0,
+        2.2,
+        1.5,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        1.05,
+        2.565,
+        0.0,
+        1.05,
+        3.235,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        1.05,
+        3.235,
+        0.0,
+        2.15,
+        3.235,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        1.25,
+        6.3,
+        0.0,
+        0.5,
+        6.3,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        1.25,
+        6.95,
+        0.0,
+        1.25,
+        6.3,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        1.36,
+        3.335,
+        0.0,
+        1.36,
+        3.855,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        1.36,
+        3.855,
+        0.0,
+        1.84,
+        3.855,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        1.405,
+        1.995,
+        0.0,
+        1.405,
+        2.465,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        1.405,
+        2.465,
+        0.0,
+        1.795,
+        2.465,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        1.55,
+        6.35,
+        0.0,
+        1.55,
+        6.95,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        1.55,
+        6.95,
+        0.0,
+        3.05,
+        6.95,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        1.795,
+        1.995,
+        0.0,
+        1.405,
+        1.995,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        1.795,
+        2.465,
+        0.0,
+        1.795,
+        1.995,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        1.84,
+        3.335,
+        0.0,
+        1.36,
+        3.335,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        1.84,
+        3.855,
+        0.0,
+        1.84,
+        3.335,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        2.15,
+        2.565,
+        0.0,
+        1.05,
+        2.565,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        2.15,
+        3.235,
+        0.0,
+        2.15,
+        2.565,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        2.2,
+        0.7,
+        0.0,
+        1.0,
+        0.7,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        2.2,
+        1.5,
+        0.0,
+        2.2,
+        0.7,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        2.25,
+        2.66,
+        0.0,
+        2.25,
+        3.14,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        2.25,
+        3.14,
+        0.0,
+        2.77,
+        3.14,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        2.77,
+        2.66,
+        0.0,
+        2.25,
+        2.66,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        2.77,
+        3.14,
+        0.0,
+        2.77,
+        2.66,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        3.05,
+        6.35,
+        0.0,
+        1.55,
+        6.35,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        3.05,
+        6.95,
+        0.0,
+        3.05,
+        6.35,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        3.35,
+        6.35,
+        0.0,
+        3.35,
+        6.95,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        3.35,
+        6.95,
+        0.0,
+        5.15,
+        6.95,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        4.0,
+        0.7,
+        0.0,
+        4.0,
+        1.5,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        4.0,
+        1.5,
+        0.0,
+        5.2,
+        1.5,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        4.0,
+        2.5,
+        0.0,
+        4.0,
+        3.3,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        4.0,
+        3.3,
+        0.0,
+        5.2,
+        3.3,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        5.15,
+        6.35,
+        0.0,
+        3.35,
+        6.35,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        5.15,
+        6.95,
+        0.0,
+        5.15,
+        6.35,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        5.2,
+        0.7,
+        0.0,
+        4.0,
+        0.7,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        5.2,
+        1.5,
+        0.0,
+        5.2,
+        0.7,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        5.2,
+        2.5,
+        0.0,
+        4.0,
+        2.5,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        5.2,
+        3.3,
+        0.0,
+        5.2,
+        2.5,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        5.45,
+        6.35,
+        0.0,
+        5.45,
+        6.95,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        5.45,
+        6.95,
+        0.0,
+        6.65,
+        6.95,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        6.65,
+        6.35,
+        0.0,
+        5.45,
+        6.35,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        6.65,
+        6.95,
+        0.0,
+        6.65,
+        6.35,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        6.95,
+        6.5,
+        0.0,
+        6.95,
+        6.95,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        6.95,
+        6.95,
+        0.0,
+        8.15,
+        6.95,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        7.0,
+        4.45,
+        0.0,
+        7.0,
+        5.05,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        7.0,
+        5.05,
+        0.0,
+        8.5,
+        5.05,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        8.15,
+        6.5,
+        0.0,
+        6.95,
+        6.5,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        8.15,
+        6.95,
+        0.0,
+        8.15,
+        6.5,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        8.5,
+        4.45,
+        0.0,
+        7.0,
+        4.45,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        8.5,
+        5.05,
+        0.0,
+        8.5,
+        4.45,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        8.6,
+        5.7,
+        0.0,
+        8.6,
+        6.15,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        8.6,
+        6.15,
+        0.0,
+        9.085,
+        6.15,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        8.725,
+        2.125,
+        0.0,
+        8.725,
+        3.325,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        8.725,
+        3.325,
+        0.0,
+        9.175,
+        3.325,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        9.085,
+        5.7,
+        0.0,
+        8.6,
+        5.7,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        9.085,
+        6.15,
+        0.0,
+        9.085,
+        5.7,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        9.175,
+        2.125,
+        0.0,
+        8.725,
+        2.125,
+        0.0
+      ],
+      [
+        "FIXTURE",
+        9.175,
+        3.325,
+        0.0,
+        9.175,
+        2.125,
+        0.0
+      ],
+      [
+        "FIXTURE_SURFACE",
+        4.1,
+        6.425,
+        0.0,
+        4.1,
+        6.875,
+        0.0
+      ],
+      [
+        "FIXTURE_SURFACE",
+        4.1,
+        6.875,
+        0.0,
+        4.4,
+        6.875,
+        0.0
+      ],
+      [
+        "FIXTURE_SURFACE",
+        4.4,
+        6.425,
+        0.0,
+        4.1,
+        6.425,
+        0.0
+      ],
+      [
+        "FIXTURE_SURFACE",
+        4.4,
+        6.875,
+        0.0,
+        4.4,
+        6.425,
+        0.0
+      ],
+      [
+        "FIXTURE_SURFACE",
+        7.57,
+        4.566,
+        0.0,
+        7.57,
+        4.934,
+        0.0
+      ],
+      [
+        "FIXTURE_SURFACE",
+        7.57,
+        4.934,
+        0.0,
+        7.93,
+        4.934,
+        0.0
+      ],
+      [
+        "FIXTURE_SURFACE",
+        7.93,
+        4.566,
+        0.0,
+        7.57,
+        4.566,
+        0.0
+      ],
+      [
+        "FIXTURE_SURFACE",
+        7.93,
+        4.934,
+        0.0,
+        7.93,
+        4.566,
+        0.0
+      ],
+      [
+        "FIXTURE_WALL_PROJECTION",
+        4.601,
+        6.995,
+        0.0,
+        4.601,
+        7.38,
+        0.0
+      ],
+      [
+        "FIXTURE_WALL_PROJECTION",
+        4.601,
+        7.38,
+        0.0,
+        5.4,
+        7.38,
+        0.0
+      ],
+      [
+        "FIXTURE_WALL_PROJECTION",
+        5.4,
+        6.995,
+        0.0,
+        4.601,
+        6.995,
+        0.0
+      ],
+      [
+        "FIXTURE_WALL_PROJECTION",
+        5.4,
+        7.38,
+        0.0,
+        5.4,
+        6.995,
+        0.0
+      ],
+      [
+        "FIXTURE_WALL_UNVERIFIED",
+        7.0,
+        4.115,
+        0.0,
+        7.0,
+        4.5,
+        0.0
+      ],
+      [
+        "FIXTURE_WALL_UNVERIFIED",
+        7.0,
+        4.5,
+        0.0,
+        7.799,
+        4.5,
+        0.0
+      ],
+      [
+        "FIXTURE_WALL_UNVERIFIED",
+        7.799,
+        4.115,
+        0.0,
+        7.0,
+        4.115,
+        0.0
+      ],
+      [
+        "FIXTURE_WALL_UNVERIFIED",
+        7.799,
+        4.5,
+        0.0,
+        7.799,
+        4.115,
+        0.0
+      ],
+      [
+        "OPENING_WINDOW",
+        1.66,
+        7.415,
+        0.0,
+        2.86,
+        7.415,
+        0.0
+      ],
+      [
+        "OPENING_WINDOW",
+        1.66,
+        7.44,
+        0.0,
+        2.86,
+        7.44,
+        0.0
+      ],
+      [
+        "OPENING_WINDOW",
+        1.66,
+        7.465,
+        0.0,
+        2.86,
+        7.465,
+        0.0
+      ],
+      [
+        "OPENING_WINDOW",
+        1.66,
+        7.512,
+        0.0,
+        1.66,
+        7.368,
+        0.0
+      ],
+      [
+        "OPENING_WINDOW",
+        2.86,
+        7.512,
+        0.0,
+        2.86,
+        7.368,
+        0.0
+      ],
+      [
+        "SHELL",
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        7.5,
+        0.0
+      ],
+      [
+        "SHELL",
+        0.0,
+        7.5,
+        0.0,
+        10.0,
+        7.5,
+        0.0
+      ],
+      [
+        "SHELL",
+        10.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        "SHELL",
+        10.0,
+        7.5,
+        0.0,
+        10.0,
+        0.0,
+        0.0
+      ],
+      [
+        "WALL_CENTER",
+        0.06,
+        7.44,
+        0.0,
+        0.06,
+        0.06,
+        0.0
+      ],
+      [
+        "WALL_CENTER",
+        0.06,
+        7.44,
+        0.0,
+        1.66,
+        7.44,
+        0.0
+      ],
+      [
+        "WALL_CENTER",
+        2.86,
+        7.44,
+        0.0,
+        9.94,
+        7.44,
+        0.0
+      ],
+      [
+        "WALL_CENTER",
+        8.0,
+        2.5,
+        0.0,
+        8.3,
+        2.5,
+        0.0
+      ],
+      [
+        "WALL_NEW",
+        0.0,
+        7.44,
+        0.0,
+        0.0,
+        0.06,
+        0.0
+      ],
+      [
+        "WALL_NEW",
+        0.06,
+        7.38,
+        0.0,
+        1.66,
+        7.38,
+        0.0
+      ],
+      [
+        "WALL_NEW",
+        0.06,
+        7.5,
+        0.0,
+        0.06,
+        7.38,
+        0.0
+      ],
+      [
+        "WALL_NEW",
+        0.06,
+        7.5,
+        0.0,
+        1.66,
+        7.5,
+        0.0
+      ],
+      [
+        "WALL_NEW",
+        0.12,
+        0.06,
+        0.0,
+        0.0,
+        0.06,
+        0.0
+      ],
+      [
+        "WALL_NEW",
+        0.12,
+        7.44,
+        0.0,
+        0.0,
+        7.44,
+        0.0
+      ],
+      [
+        "WALL_NEW",
+        0.12,
+        7.44,
+        0.0,
+        0.12,
+        0.06,
+        0.0
+      ],
+      [
+        "WALL_NEW",
+        2.86,
+        7.38,
+        0.0,
+        9.94,
+        7.38,
+        0.0
+      ],
+      [
+        "WALL_NEW",
+        2.86,
+        7.5,
+        0.0,
+        9.94,
+        7.5,
+        0.0
+      ],
+      [
+        "WALL_NEW",
+        8.0,
+        2.44,
+        0.0,
+        8.3,
+        2.44,
+        0.0
+      ],
+      [
+        "WALL_NEW",
+        8.0,
+        2.56,
+        0.0,
+        8.0,
+        2.44,
+        0.0
+      ],
+      [
+        "WALL_NEW",
+        8.0,
+        2.56,
+        0.0,
+        8.3,
+        2.56,
+        0.0
+      ],
+      [
+        "WALL_NEW",
+        8.3,
+        2.56,
+        0.0,
+        8.3,
+        2.44,
+        0.0
+      ],
+      [
+        "WALL_NEW",
+        9.94,
+        7.5,
+        0.0,
+        9.94,
+        7.38,
+        0.0
+      ],
+      [
+        "ZONE",
+        0.25,
+        0.25,
+        0.0,
+        0.25,
+        3.95,
+        0.0
+      ],
+      [
+        "ZONE",
+        0.25,
+        3.95,
+        0.0,
+        7.65,
+        3.95,
+        0.0
+      ],
+      [
+        "ZONE",
+        0.25,
+        4.15,
+        0.0,
+        0.25,
+        7.25,
+        0.0
+      ],
+      [
+        "ZONE",
+        0.25,
+        7.25,
+        0.0,
+        6.8,
+        7.25,
+        0.0
+      ],
+      [
+        "ZONE",
+        6.8,
+        4.15,
+        0.0,
+        0.25,
+        4.15,
+        0.0
+      ],
+      [
+        "ZONE",
+        6.8,
+        7.25,
+        0.0,
+        6.8,
+        4.15,
+        0.0
+      ],
+      [
+        "ZONE",
+        7.0,
+        4.15,
+        0.0,
+        7.0,
+        7.25,
+        0.0
+      ],
+      [
+        "ZONE",
+        7.0,
+        7.25,
+        0.0,
+        9.75,
+        7.25,
+        0.0
+      ],
+      [
+        "ZONE",
+        7.65,
+        0.25,
+        0.0,
+        0.25,
+        0.25,
+        0.0
+      ],
+      [
+        "ZONE",
+        7.65,
+        3.95,
+        0.0,
+        7.65,
+        0.25,
+        0.0
+      ],
+      [
+        "ZONE",
+        7.85,
+        0.25,
+        0.0,
+        7.85,
+        2.1,
+        0.0
+      ],
+      [
+        "ZONE",
+        7.85,
+        2.1,
+        0.0,
+        9.75,
+        2.1,
+        0.0
+      ],
+      [
+        "ZONE",
+        9.75,
+        0.25,
+        0.0,
+        7.85,
+        0.25,
+        0.0
+      ],
+      [
+        "ZONE",
+        9.75,
+        2.1,
+        0.0,
+        9.75,
+        0.25,
+        0.0
+      ],
+      [
+        "ZONE",
+        9.75,
+        4.15,
+        0.0,
+        7.0,
+        4.15,
+        0.0
+      ],
+      [
+        "ZONE",
+        9.75,
+        7.25,
+        0.0,
+        9.75,
+        4.15,
+        0.0
+      ]
+    ],
+    "textGeometry": [
+      [
+        "DIMENSION",
+        "DEPTH 7500 MM",
+        -0.77,
+        3.75,
+        0.0,
+        0.2,
+        90.0,
+        1,
+        0,
+        -0.77,
+        3.75,
+        0.0
+      ],
+      [
+        "DIMENSION",
+        "WIDTH 10000 MM",
+        5.0,
+        8.17,
+        0.0,
+        0.2,
+        0.0,
+        1,
+        0,
+        5.0,
+        8.17,
+        0.0
+      ],
+      [
+        "FACADE",
+        "BAYS 7 / GL 64PCT / CANOPIES 1",
+        0.0,
+        -1.99,
+        0.0,
+        0.18,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "FACADE",
+        "EDGE END (M) X0.000 Y0.000",
+        0.0,
+        -3.94,
+        0.0,
+        0.18,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "FACADE",
+        "EDGE START (M) X10.000 Y0.000",
+        0.0,
+        -3.55,
+        0.0,
+        0.18,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "FACADE",
+        "H460MM / FIT1000PERMILLE",
+        0.0,
+        -3.16,
+        0.0,
+        0.18,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "FACADE",
+        "MATERIAL porcelain / GLASS neutral",
+        0.0,
+        -2.38,
+        0.0,
+        0.18,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "FACADE",
+        "PRIMARY FACADE / EDGE F0000 / base",
+        0.0,
+        -1.6,
+        0.0,
+        0.18,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "FACADE",
+        "SIGN ATELIER TABLE / LIGHT-backlit",
+        0.0,
+        -2.77,
+        0.0,
+        0.18,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "TEXT",
+        "3.5m2",
+        8.8,
+        0.827,
+        0.0,
+        0.24,
+        0.0,
+        1,
+        0,
+        8.8,
+        0.827,
+        0.0
+      ],
+      [
+        "TEXT",
+        "8.5m2",
+        7.813,
+        5.439,
+        0.0,
+        0.18,
+        0.0,
+        1,
+        0,
+        7.813,
+        5.439,
+        0.0
+      ],
+      [
+        "TEXT",
+        "PROJECT _ UI_ / LEVEL 1_ / 10x7.5m",
+        0.0,
+        8.92,
+        0.0,
+        0.4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "TEXT",
+        "ZONE_1 20.3m2",
+        3.525,
+        5.58,
+        0.0,
+        0.24,
+        0.0,
+        1,
+        0,
+        3.525,
+        5.58,
+        0.0
+      ],
+      [
+        "TEXT",
+        "ZONE_2",
+        7.813,
+        5.781,
+        0.0,
+        0.18,
+        0.0,
+        1,
+        0,
+        7.813,
+        5.781,
+        0.0
+      ],
+      [
+        "TEXT",
+        "ZONE_3 27.4m2",
+        3.95,
+        1.98,
+        0.0,
+        0.24,
+        0.0,
+        1,
+        0,
+        3.95,
+        1.98,
+        0.0
+      ],
+      [
+        "TEXT",
+        "ZONE_4",
+        8.8,
+        1.283,
+        0.0,
+        0.24,
+        0.0,
+        1,
+        0,
+        8.8,
+        1.283,
+        0.0
+      ]
+    ]
+  },
+  "sameAllLines": true,
+  "sameAllText": true,
+  "sameLayerNamesAndLineTypes": true
+}

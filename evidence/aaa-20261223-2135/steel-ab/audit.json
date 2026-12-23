@@ -1,0 +1,907 @@
+{
+  "sceneSHA": "3a0877ef1d82460bd8bd337b477d0b43ffe3fbb716966600e40d0d1d56333741",
+  "distSHA": {
+    "a": "eb126da8b7077e25bd47b506aeb8a309f803cb322db00ab71fe3516636082046",
+    "b": "fca738b9e90c85ef7947a144bbad39315728ca5a3b1e1ff5b96b047d763e6524",
+    "a2": "eb126da8b7077e25bd47b506aeb8a309f803cb322db00ab71fe3516636082046"
+  },
+  "errors": {
+    "a": [],
+    "b": [],
+    "a2": []
+  },
+  "views": {
+    "rt-iso": {
+      "sceneCropAB": {
+        "pixels": 523260,
+        "changed": 48066,
+        "max": 18,
+        "MAE": 1.2365573519856286,
+        "lumaA": 82.60464438405381,
+        "lumaB": 83.83029333447998
+      },
+      "fullAA": {
+        "pixels": 921600,
+        "changed": 0,
+        "max": 0,
+        "MAE": 0.0,
+        "lumaA": 66.79896903710937,
+        "lumaB": 66.79896903710937
+      },
+      "sameCameraBudget": {
+        "cameraFrameSafe": [
+          "false",
+          "false",
+          "false"
+        ],
+        "cameraFrameHorizontalMarginNdc": [
+          "-11.9655",
+          "-11.9655",
+          "-11.9655"
+        ],
+        "cameraFrameVerticalMarginNdc": [
+          "-17.0692",
+          "-17.0692",
+          "-17.0692"
+        ],
+        "cameraFrameReason": [
+          "selected-fixture-fit",
+          "selected-fixture-fit",
+          "selected-fixture-fit"
+        ],
+        "fastBuiltinReadyCount": [
+          "2",
+          "2",
+          "2"
+        ],
+        "fastBuiltinTriangles": [
+          "996",
+          "996",
+          "996"
+        ],
+        "fastBuiltinDraws": [
+          "8",
+          "8",
+          "8"
+        ],
+        "drawCalls": [
+          "21",
+          "21",
+          "21"
+        ],
+        "renderedTriangles": [
+          "1396",
+          "1396",
+          "1396"
+        ],
+        "enhancementUploadTextureCount": [
+          "3",
+          "3",
+          "3"
+        ],
+        "enhancementUploadTextureTotal": [
+          "3",
+          "3",
+          "3"
+        ],
+        "fastBuiltinProofWebglError": [
+          "0",
+          "0",
+          "0"
+        ],
+        "fastBuiltinProofContextLost": [
+          "false",
+          "false",
+          "false"
+        ],
+        "selectionFitFixtureId": [
+          "qa-rt120mncgml",
+          "qa-rt120mncgml",
+          "qa-rt120mncgml"
+        ],
+        "selectionFitContainsBounds": [
+          "true",
+          "true",
+          "true"
+        ]
+      },
+      "regions": {
+        "top": {
+          "rect": [
+            445,
+            230,
+            60,
+            25
+          ],
+          "AB": {
+            "pixels": 1500,
+            "changed": 1500,
+            "max": 10,
+            "MAE": 10.0,
+            "lumaA": 112.72839999999998,
+            "lumaB": 122.72839999999998
+          },
+          "AA": {
+            "pixels": 1500,
+            "changed": 0,
+            "max": 0,
+            "MAE": 0.0,
+            "lumaA": 112.72839999999998,
+            "lumaB": 112.72839999999998
+          }
+        },
+        "side": {
+          "rect": [
+            560,
+            353,
+            66,
+            70
+          ],
+          "AB": {
+            "pixels": 4620,
+            "changed": 4620,
+            "max": 18,
+            "MAE": 17.333333333333332,
+            "lumaA": 52.87279999999999,
+            "lumaB": 69.94499999999998
+          },
+          "AA": {
+            "pixels": 4620,
+            "changed": 0,
+            "max": 0,
+            "MAE": 0.0,
+            "lumaA": 52.87279999999999,
+            "lumaB": 52.87279999999999
+          }
+        },
+        "door": {
+          "rect": [
+            455,
+            340,
+            48,
+            60
+          ],
+          "AB": {
+            "pixels": 2880,
+            "changed": 0,
+            "max": 0,
+            "MAE": 0.0,
+            "lumaA": 123.43440000000001,
+            "lumaB": 123.43440000000001
+          },
+          "AA": {
+            "pixels": 2880,
+            "changed": 0,
+            "max": 0,
+            "MAE": 0.0,
+            "lumaA": 123.43440000000001,
+            "lumaB": 123.43440000000001
+          }
+        },
+        "handle": {
+          "rect": [
+            469,
+            316,
+            19,
+            5
+          ],
+          "AB": {
+            "pixels": 95,
+            "changed": 0,
+            "max": 0,
+            "MAE": 0.0,
+            "lumaA": 139.84552421052635,
+            "lumaB": 139.84552421052635
+          },
+          "AA": {
+            "pixels": 95,
+            "changed": 0,
+            "max": 0,
+            "MAE": 0.0,
+            "lumaA": 139.84552421052635,
+            "lumaB": 139.84552421052635
+          }
+        },
+        "background": {
+          "rect": [
+            50,
+            150,
+            240,
+            90
+          ],
+          "AB": {
+            "pixels": 21600,
+            "changed": 0,
+            "max": 0,
+            "MAE": 0.0,
+            "lumaA": 67.235,
+            "lumaB": 67.235
+          },
+          "AA": {
+            "pixels": 21600,
+            "changed": 0,
+            "max": 0,
+            "MAE": 0.0,
+            "lumaA": 67.235,
+            "lumaB": 67.235
+          }
+        },
+        "floor": {
+          "rect": [
+            700,
+            400,
+            100,
+            75
+          ],
+          "AB": {
+            "pixels": 7500,
+            "changed": 0,
+            "max": 0,
+            "MAE": 0.0,
+            "lumaA": 108.33972210666667,
+            "lumaB": 108.33972210666667
+          },
+          "AA": {
+            "pixels": 7500,
+            "changed": 0,
+            "max": 0,
+            "MAE": 0.0,
+            "lumaA": 108.33972210666667,
+            "lumaB": 108.33972210666667
+          }
+        }
+      }
+    },
+    "rt-front": {
+      "sceneCropAB": {
+        "pixels": 523260,
+        "changed": 42763,
+        "max": 19,
+        "MAE": 0.9165297047993987,
+        "lumaA": 87.11880216680045,
+        "lumaB": 88.01721140503766
+      },
+      "fullAA": {
+        "pixels": 921600,
+        "changed": 0,
+        "max": 0,
+        "MAE": 0.0,
+        "lumaA": 69.07084226041665,
+        "lumaB": 69.07084226041665
+      },
+      "sameCameraBudget": {
+        "cameraFrameSafe": [
+          "false",
+          "false",
+          "false"
+        ],
+        "cameraFrameHorizontalMarginNdc": [
+          "-2.7526",
+          "-2.7526",
+          "-2.7526"
+        ],
+        "cameraFrameVerticalMarginNdc": [
+          "-1.0945",
+          "-1.0945",
+          "-1.0945"
+        ],
+        "cameraFrameReason": [
+          "selected-fixture-fit",
+          "selected-fixture-fit",
+          "selected-fixture-fit"
+        ],
+        "fastBuiltinReadyCount": [
+          "2",
+          "2",
+          "2"
+        ],
+        "fastBuiltinTriangles": [
+          "996",
+          "996",
+          "996"
+        ],
+        "fastBuiltinDraws": [
+          "8",
+          "8",
+          "8"
+        ],
+        "drawCalls": [
+          "24",
+          "24",
+          "24"
+        ],
+        "renderedTriangles": [
+          "1848",
+          "1848",
+          "1848"
+        ],
+        "enhancementUploadTextureCount": [
+          "3",
+          "3",
+          "3"
+        ],
+        "enhancementUploadTextureTotal": [
+          "3",
+          "3",
+          "3"
+        ],
+        "fastBuiltinProofWebglError": [
+          "0",
+          "0",
+          "0"
+        ],
+        "fastBuiltinProofContextLost": [
+          "false",
+          "false",
+          "false"
+        ],
+        "selectionFitFixtureId": [
+          "qa-rt120mncgml",
+          "qa-rt120mncgml",
+          "qa-rt120mncgml"
+        ],
+        "selectionFitContainsBounds": [
+          "true",
+          "true",
+          "true"
+        ]
+      },
+      "regions": {
+        "body": {
+          "rect": [
+            255,
+            300,
+            100,
+            65
+          ],
+          "AB": {
+            "pixels": 6500,
+            "changed": 6500,
+            "max": 12,
+            "MAE": 11.333333333333334,
+            "lumaA": 99.08140000000002,
+            "lumaB": 110.15360000000003
+          },
+          "AA": {
+            "pixels": 6500,
+            "changed": 0,
+            "max": 0,
+            "MAE": 0.0,
+            "lumaA": 99.08140000000002,
+            "lumaB": 99.08140000000002
+          }
+        },
+        "leftDoor": {
+          "rect": [
+            390,
+            307,
+            80,
+            80
+          ],
+          "AB": {
+            "pixels": 6400,
+            "changed": 0,
+            "max": 0,
+            "MAE": 0.0,
+            "lumaA": 123.43440000000002,
+            "lumaB": 123.43440000000002
+          },
+          "AA": {
+            "pixels": 6400,
+            "changed": 0,
+            "max": 0,
+            "MAE": 0.0,
+            "lumaA": 123.43440000000002,
+            "lumaB": 123.43440000000002
+          }
+        },
+        "rightDoor": {
+          "rect": [
+            570,
+            309,
+            80,
+            80
+          ],
+          "AB": {
+            "pixels": 6400,
+            "changed": 0,
+            "max": 0,
+            "MAE": 0.0,
+            "lumaA": 123.43440000000002,
+            "lumaB": 123.43440000000002
+          },
+          "AA": {
+            "pixels": 6400,
+            "changed": 0,
+            "max": 0,
+            "MAE": 0.0,
+            "lumaA": 123.43440000000002,
+            "lumaB": 123.43440000000002
+          }
+        },
+        "darkControl": {
+          "rect": [
+            284,
+            272,
+            40,
+            7
+          ],
+          "AB": {
+            "pixels": 280,
+            "changed": 0,
+            "max": 0,
+            "MAE": 0.0,
+            "lumaA": 10.434399999999998,
+            "lumaB": 10.434399999999998
+          },
+          "AA": {
+            "pixels": 280,
+            "changed": 0,
+            "max": 0,
+            "MAE": 0.0,
+            "lumaA": 10.434399999999998,
+            "lumaB": 10.434399999999998
+          }
+        },
+        "grilleBlack": {
+          "rect": [
+            280,
+            413,
+            55,
+            8
+          ],
+          "AB": {
+            "pixels": 440,
+            "changed": 0,
+            "max": 0,
+            "MAE": 0.0,
+            "lumaA": 14.434399999999997,
+            "lumaB": 14.434399999999997
+          },
+          "AA": {
+            "pixels": 440,
+            "changed": 0,
+            "max": 0,
+            "MAE": 0.0,
+            "lumaA": 14.434399999999997,
+            "lumaB": 14.434399999999997
+          }
+        },
+        "handle": {
+          "rect": [
+            429,
+            261,
+            45,
+            6
+          ],
+          "AB": {
+            "pixels": 270,
+            "changed": 0,
+            "max": 0,
+            "MAE": 0.0,
+            "lumaA": 137.3343733333333,
+            "lumaB": 137.3343733333333
+          },
+          "AA": {
+            "pixels": 270,
+            "changed": 0,
+            "max": 0,
+            "MAE": 0.0,
+            "lumaA": 137.3343733333333,
+            "lumaB": 137.3343733333333
+          }
+        },
+        "background": {
+          "rect": [
+            50,
+            150,
+            150,
+            100
+          ],
+          "AB": {
+            "pixels": 15000,
+            "changed": 0,
+            "max": 0,
+            "MAE": 0.0,
+            "lumaA": 67.23500000000001,
+            "lumaB": 67.23500000000001
+          },
+          "AA": {
+            "pixels": 15000,
+            "changed": 0,
+            "max": 0,
+            "MAE": 0.0,
+            "lumaA": 67.23500000000001,
+            "lumaB": 67.23500000000001
+          }
+        },
+        "floor": {
+          "rect": [
+            360,
+            540,
+            200,
+            12
+          ],
+          "AB": {
+            "pixels": 2400,
+            "changed": 0,
+            "max": 0,
+            "MAE": 0.0,
+            "lumaA": 109.18121916666666,
+            "lumaB": 109.18121916666666
+          },
+          "AA": {
+            "pixels": 2400,
+            "changed": 0,
+            "max": 0,
+            "MAE": 0.0,
+            "lumaA": 109.18121916666666,
+            "lumaB": 109.18121916666666
+          }
+        }
+      }
+    },
+    "bds-iso": {
+      "sceneCropAB": {
+        "pixels": 523260,
+        "changed": 55242,
+        "max": 20,
+        "MAE": 1.5932710316095249,
+        "lumaA": 75.96201944425334,
+        "lumaB": 77.53825017773191
+      },
+      "fullAA": {
+        "pixels": 921600,
+        "changed": 0,
+        "max": 0,
+        "MAE": 0.0,
+        "lumaA": 63.42951851497396,
+        "lumaB": 63.42951851497396
+      },
+      "sameCameraBudget": {
+        "cameraFrameSafe": [
+          "false",
+          "false",
+          "false"
+        ],
+        "cameraFrameHorizontalMarginNdc": [
+          "-0.2468",
+          "-0.2468",
+          "-0.2468"
+        ],
+        "cameraFrameVerticalMarginNdc": [
+          "-0.3747",
+          "-0.3747",
+          "-0.3747"
+        ],
+        "cameraFrameReason": [
+          "selected-fixture-fit",
+          "selected-fixture-fit",
+          "selected-fixture-fit"
+        ],
+        "fastBuiltinReadyCount": [
+          "2",
+          "2",
+          "2"
+        ],
+        "fastBuiltinTriangles": [
+          "996",
+          "996",
+          "996"
+        ],
+        "fastBuiltinDraws": [
+          "8",
+          "8",
+          "8"
+        ],
+        "drawCalls": [
+          "25",
+          "25",
+          "25"
+        ],
+        "renderedTriangles": [
+          "1896",
+          "1896",
+          "1896"
+        ],
+        "enhancementUploadTextureCount": [
+          "3",
+          "3",
+          "3"
+        ],
+        "enhancementUploadTextureTotal": [
+          "3",
+          "3",
+          "3"
+        ],
+        "fastBuiltinProofWebglError": [
+          "0",
+          "0",
+          "0"
+        ],
+        "fastBuiltinProofContextLost": [
+          "false",
+          "false",
+          "false"
+        ],
+        "selectionFitFixtureId": [
+          "qa-bds",
+          "qa-bds",
+          "qa-bds"
+        ],
+        "selectionFitContainsBounds": [
+          "true",
+          "true",
+          "true"
+        ]
+      },
+      "regions": {
+        "side": {
+          "rect": [
+            550,
+            300,
+            55,
+            95
+          ],
+          "AB": {
+            "pixels": 5225,
+            "changed": 5225,
+            "max": 19,
+            "MAE": 18.333333333333332,
+            "lumaA": 57.8728,
+            "lumaB": 75.94499999999998
+          },
+          "AA": {
+            "pixels": 5225,
+            "changed": 0,
+            "max": 0,
+            "MAE": 0.0,
+            "lumaA": 57.8728,
+            "lumaB": 57.8728
+          }
+        },
+        "door": {
+          "rect": [
+            458,
+            254,
+            42,
+            50
+          ],
+          "AB": {
+            "pixels": 2100,
+            "changed": 0,
+            "max": 0,
+            "MAE": 0.0,
+            "lumaA": 125.43630476190478,
+            "lumaB": 125.43630476190478
+          },
+          "AA": {
+            "pixels": 2100,
+            "changed": 0,
+            "max": 0,
+            "MAE": 0.0,
+            "lumaA": 125.43630476190478,
+            "lumaB": 125.43630476190478
+          }
+        },
+        "background": {
+          "rect": [
+            700,
+            150,
+            150,
+            130
+          ],
+          "AB": {
+            "pixels": 19500,
+            "changed": 0,
+            "max": 0,
+            "MAE": 0.0,
+            "lumaA": 67.23500000000001,
+            "lumaB": 67.23500000000001
+          },
+          "AA": {
+            "pixels": 19500,
+            "changed": 0,
+            "max": 0,
+            "MAE": 0.0,
+            "lumaA": 67.23500000000001,
+            "lumaB": 67.23500000000001
+          }
+        }
+      }
+    },
+    "bds-front": {
+      "sceneCropAB": {
+        "pixels": 523260,
+        "changed": 19747,
+        "max": 20,
+        "MAE": 0.44217661073526227,
+        "lumaA": 80.44563437870275,
+        "lumaB": 80.88155102014295
+      },
+      "fullAA": {
+        "pixels": 921600,
+        "changed": 0,
+        "max": 0,
+        "MAE": 0.0,
+        "lumaA": 65.96117610546875,
+        "lumaB": 65.96117610546875
+      },
+      "sameCameraBudget": {
+        "cameraFrameSafe": [
+          "false",
+          "false",
+          "false"
+        ],
+        "cameraFrameHorizontalMarginNdc": [
+          "-2.6238",
+          "-2.6238",
+          "-2.6238"
+        ],
+        "cameraFrameVerticalMarginNdc": [
+          "-0.4683",
+          "-0.4683",
+          "-0.4683"
+        ],
+        "cameraFrameReason": [
+          "selected-fixture-fit",
+          "selected-fixture-fit",
+          "selected-fixture-fit"
+        ],
+        "fastBuiltinReadyCount": [
+          "2",
+          "2",
+          "2"
+        ],
+        "fastBuiltinTriangles": [
+          "996",
+          "996",
+          "996"
+        ],
+        "fastBuiltinDraws": [
+          "8",
+          "8",
+          "8"
+        ],
+        "drawCalls": [
+          "21",
+          "21",
+          "21"
+        ],
+        "renderedTriangles": [
+          "1400",
+          "1400",
+          "1400"
+        ],
+        "enhancementUploadTextureCount": [
+          "3",
+          "3",
+          "3"
+        ],
+        "enhancementUploadTextureTotal": [
+          "3",
+          "3",
+          "3"
+        ],
+        "fastBuiltinProofWebglError": [
+          "0",
+          "0",
+          "0"
+        ],
+        "fastBuiltinProofContextLost": [
+          "false",
+          "false",
+          "false"
+        ],
+        "selectionFitFixtureId": [
+          "qa-bds",
+          "qa-bds",
+          "qa-bds"
+        ],
+        "selectionFitContainsBounds": [
+          "true",
+          "true",
+          "true"
+        ]
+      },
+      "regions": {}
+    },
+    "far": {
+      "sceneCropAB": {
+        "pixels": 523260,
+        "changed": 21743,
+        "max": 19,
+        "MAE": 0.5656155639643772,
+        "lumaA": 71.95108528685547,
+        "lumaB": 72.51194166036007
+      },
+      "fullAA": {
+        "pixels": 921600,
+        "changed": 0,
+        "max": 0,
+        "MAE": 0.0,
+        "lumaA": 60.43616943185764,
+        "lumaB": 60.43616943185764
+      },
+      "sameCameraBudget": {
+        "cameraFrameSafe": [
+          "true",
+          "true",
+          "true"
+        ],
+        "cameraFrameHorizontalMarginNdc": [
+          "0.2767",
+          "0.2767",
+          "0.2767"
+        ],
+        "cameraFrameVerticalMarginNdc": [
+          "0.1830",
+          "0.1830",
+          "0.1830"
+        ],
+        "cameraFrameReason": [
+          "preset",
+          "preset",
+          "preset"
+        ],
+        "fastBuiltinReadyCount": [
+          "2",
+          "2",
+          "2"
+        ],
+        "fastBuiltinTriangles": [
+          "996",
+          "996",
+          "996"
+        ],
+        "fastBuiltinDraws": [
+          "8",
+          "8",
+          "8"
+        ],
+        "drawCalls": [
+          "25",
+          "25",
+          "25"
+        ],
+        "renderedTriangles": [
+          "1896",
+          "1896",
+          "1896"
+        ],
+        "enhancementUploadTextureCount": [
+          "3",
+          "3",
+          "3"
+        ],
+        "enhancementUploadTextureTotal": [
+          "3",
+          "3",
+          "3"
+        ],
+        "fastBuiltinProofWebglError": [
+          "0",
+          "0",
+          "0"
+        ],
+        "fastBuiltinProofContextLost": [
+          "false",
+          "false",
+          "false"
+        ],
+        "selectionFitFixtureId": [
+          null,
+          null,
+          null
+        ],
+        "selectionFitContainsBounds": [
+          null,
+          null,
+          null
+        ]
+      },
+      "regions": {}
+    }
+  },
+  "note": "Diagnostic synthetic scene RT within floor, BDS outside authored 3x3 slab (invalid installation). Only RT material correction adopted; BDS appearance trial held and source reverted. A/B candidate contained both local corrections, RT ROI unaffected by BDS material. No final BDS correction claim."
+}
