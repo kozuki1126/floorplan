@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { createFixtureFromPreset, findAssetPreset } from './data/fixtureAssets';
+import type { VerifiedNativeAsset } from './lib/verifiedImportRegistry';
 import { createDefaultProject } from './data/templates';
 import { authorFootprintRingForLevelV4 } from './lib/footprintAuthoring2D';
 import type { VerticalConnectionPlacementResult } from './lib/verticalConnectionPlacement';
@@ -7,6 +9,7 @@ import {
   decideOwnedSceneSelection,
   decideVerticalConnectionPlacement,
   decideNewFixturePlacement,
+  verifiedNativeFixtureMismatch,
   deriveInitialWorkspaceLayout,
   deriveWorkspaceSplitOrientation,
   deriveThreePreviewMountPolicy,
@@ -227,5 +230,17 @@ describe('new floor fixture placement transaction', () => {
   });
   it.each(['surface', 'wall', 'ceiling'] as const)('preserves existing %s fallback', (mode) => {
     expect(decideNewFixturePlacement(mode, { found: false, scope: 'fallback' })).toEqual({ accepted: true });
+  });
+});
+
+describe('verified native asset authoring constraints',()=>{
+  it('admits dimensions within one millimeter and rejects resize or mounting mismatch before storing',()=>{
+    const manifest:VerifiedNativeAsset={presetId:'hoshizaki-hr75bt3',revision:'0.1.0',lod:'near',byteLength:268784,sha256:'705859afede9bd4b42c32b9048cc81c8ebddc19dcbd5c41d8772f8fe9fc181ff',placementMode:'floor',dimensionsMm:{width:750,depth:650,height:1910},fidelity:{dimensions:'manufacturer-listing-verified'},coordinateSystem:{anchor:'support-plane-centered'}};
+    const fixture=createFixtureFromPreset(findAssetPreset(manifest.presetId)!,2,2);
+    expect(verifiedNativeFixtureMismatch(manifest,fixture)).toBeNull();
+    expect(verifiedNativeFixtureMismatch(manifest,{...fixture,width:.751})).toBeNull();
+    expect(verifiedNativeFixtureMismatch(manifest,{...fixture,width:.752})).toContain('一致しません');
+    expect(verifiedNativeFixtureMismatch(manifest,{...fixture,placementMode:'surface'})).toContain('一致しません');
+    expect(fixture.width).toBe(.75);
   });
 });

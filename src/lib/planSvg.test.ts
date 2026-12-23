@@ -1341,15 +1341,15 @@ describe('derived grayscale drawing preview', () => {
     const preview = grayscalePlanPreview(source);
     expect(preview).toContain('data-derived-preview="vector-grayscale"');
     expect(preview).toContain('正本ではありません');
-    expect(preview).toContain('灰色試作図（正本・施工・申請不可）');
+    expect(preview).toContain('灰色用途記号試作（正本・施工・申請不可）');
     expect(preview).not.toContain('fill="#123456"');
     for (const m of preview.matchAll(/\s(?:fill|stroke)="#([a-f0-9]{6})(?:[a-f0-9]{2})?"/gi)) {
       expect(m[1].slice(0,2)).toBe(m[1].slice(2,4));
       expect(m[1].slice(0,2)).toBe(m[1].slice(4,6));
     }
     const canonical = (value: string) => value.replace(' data-derived-preview="vector-grayscale"', '')
-      .replace('ベクター要素のグレースケール試作。下図は原色、正本ではありません。', '')
-      .replace('灰色試作図（正本・施工・申請不可）', '初期検討用図面（施工・申請用途不可）')
+      .replace('ベクター要素のグレースケール試作。下図は原色、正本ではありません。用途識別パターンは独自記号です。', '')
+      .replace('灰色用途記号試作（正本・施工・申請不可）', '初期検討用図面（施工・申請用途不可）')
       .replace(/(\s(?:fill|stroke|stop-color)=")#[a-f0-9]{3,8}"/gi, '$1PAINT"');
     expect(canonical(preview)).toBe(canonical(source));
     expect(preview).toMatch(/data-wall-id="gray-existing"[^>]+stroke-dasharray="10 5 2 5"/);
@@ -1391,5 +1391,27 @@ describe('dedicated top margin scale-bar', () => {
     const denominator = Number(svg.match(/data-scale-denominator="([^"]+)"/)?.[1]);
     expect(segmentWidths).toHaveLength(5);
     expect(segmentWidths.reduce((sum,x)=>sum+x,0) * 420/1400).toBeCloseTo(5000/denominator,6);
+  });
+});
+
+describe('preview-only zoning pattern identity', () => {
+  it('uses the same distinct zoning symbols on plan, schedule and legend even when colors coincide', () => {
+    const kinds = ['kitchen','storage','staff','restroom','dining','entrance'] as const;
+    const zones: Zone[] = kinds.map((kind,i)=>({...zone,id:'hatch-'+kind,name:kind,kind,color:'#999999',x:1+(i%3)*2.5,y:1+Math.floor(i/3)*3,width:2,depth:2}));
+    const doc=floorplan({project:{...project,frontage:9,depth:14},zones,fixtures:[]});
+    const source=buildPlanSvg(doc), preview=grayscalePlanPreview(source);
+    expect(source).not.toContain('id="plan-gray-zone-');
+    for(const kind of kinds){
+      const key='plan-gray-zone-'+kind;
+      expect(source.match(new RegExp(`data-print-zone-kind="${kind}"[^>]+fill="#999999"`,'g'))).toHaveLength(3);
+      expect(preview.match(new RegExp(`id="${key}"`,'g'))).toHaveLength(1);
+      expect(preview.match(new RegExp(`data-print-zone-kind="${kind}"[^>]+fill="url\\(#${key}\\)"`,'g'))).toHaveLength(3);
+    }
+    const stripDerived=(svg:string)=>svg.replace(/<pattern id="plan-gray-zone-[a-z]+"[^>]*>[\s\S]*?<\/pattern>/g,'').replace(/(\sfill=")url\(#plan-gray-zone-[a-z]+\)"/g,'$1#999999"');
+    const semanticTags=/<(?:rect|polygon) data-print-zone-kind="[^"]+"[^>]*>/g;
+    const stripPaint=(tags:string[])=>tags.map(t=>t.replace(/(\s(?:fill|stroke)=")#[\da-f]+"/gi,'$1PAINT"'));
+    expect(stripPaint(stripDerived(preview).match(semanticTags)??[])).toEqual(stripPaint(source.match(semanticTags)??[]));
+    expect(preview.match(/<metadata[\s\S]*?<\/metadata>/)?.[0]).toBe(source.match(/<metadata[\s\S]*?<\/metadata>/)?.[0]);
+    expect(grayscalePlanPreview(source)).toBe(preview);
   });
 });

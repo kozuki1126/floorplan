@@ -1317,7 +1317,7 @@ export function buildPlanSvg(document: FloorplanDocument, options: PlanSvgOption
     zones.forEach((zone) => {
       const points = zonePolygon(zone).map((point) => `${sx(point.x)},${sy(point.y)}`).join(' ');
       parts.push(
-        `<polygon points="${points}" fill="${safeColor(zone.color)}" fill-opacity="0.55" stroke="#4c5a52" stroke-width="1.6" stroke-linejoin="round"/>`,
+        `<polygon data-print-zone-kind="${esc(zone.kind)}" points="${points}" fill="${safeColor(zone.color)}" fill-opacity="0.55" stroke="#4c5a52" stroke-width="1.6" stroke-linejoin="round"/>`,
       );
     });
   }
@@ -2100,7 +2100,7 @@ export function buildPlanSvg(document: FloorplanDocument, options: PlanSvgOption
           const rowY = panelY + 72 + rowIndex * 38;
           parts.push(
             `<g data-schedule-zone="${zoneIndex + 1}">`,
-            `<rect x="${columnX + 16}" y="${rowY - 13}" width="15" height="15" rx="2" fill="${safeColor(zone.color)}" stroke="#59645f" stroke-width="0.8"/>`,
+            `<rect data-print-zone-kind="${esc(zone.kind)}" x="${columnX + 16}" y="${rowY - 13}" width="15" height="15" rx="2" fill="${safeColor(zone.color)}" stroke="#59645f" stroke-width="0.8"/>`,
             `<text x="${columnX + 39}" y="${rowY}" font-size="${MIN_PRINT_TEXT}" font-weight="bold" fill="#26332d">${zoneIndex + 1}. ${esc(zone.name)}</text>`,
             `<text x="${columnX + columnWidth - 14}" y="${rowY}" text-anchor="end" font-size="${MIN_PRINT_TEXT}" fill="#53615b">${formatArea(zoneArea(zone))}</text>`,
             `<text x="${columnX + 39}" y="${rowY + 16}" font-size="${MIN_PRINT_TEXT}" fill="#6e7b75">${zoneKindLabel(zone.kind)} · ${zone.width.toFixed(1)}×${zone.depth.toFixed(1)}m</text>`,
@@ -2300,7 +2300,7 @@ export function buildPlanSvg(document: FloorplanDocument, options: PlanSvgOption
     const lx = MARGIN + 20 + index * 118;
     const zone = zones.find((z) => z.kind === kind);
     parts.push(
-      `<rect x="${lx}" y="${tbY + 96}" width="12" height="12" fill="${safeColor(zone?.color ?? '#ccc')}" fill-opacity="0.7" stroke="#4c5a52"/>`,
+      `<rect data-print-zone-kind="${esc(kind)}" x="${lx}" y="${tbY + 96}" width="12" height="12" fill="${safeColor(zone?.color ?? '#ccc')}" fill-opacity="0.7" stroke="#4c5a52"/>`,
       `<text x="${lx + 17}" y="${tbY + 107}">${zoneKindLabel(kind)}</text>`,
     );
   });

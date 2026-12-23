@@ -30,3 +30,8 @@ export async function authenticateVerifiedNativeAsset(buffer: ArrayBuffer): Prom
   const sha256 = Array.from(digest, byte => byte.toString(16).padStart(2, '0')).join('');
   return candidates.find(asset => asset.sha256 === sha256) ?? null;
 }
+
+/** Avoid reading arbitrary large files twice in the authored import UI. Actual bytes are still verified. */
+export function hasVerifiedNativeAssetByteLength(byteLength:number):boolean {
+  return VERIFIED_NATIVE_ASSETS.some(asset=>asset.byteLength===byteLength);
+}
