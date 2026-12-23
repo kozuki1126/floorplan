@@ -19,6 +19,15 @@ describe('immutable offline original model catalogue',()=>{
     await deleteAssetBlob(asset.storageKey);
     expect((await getBuiltinAssetBlob(asset.storageKey))?.size).toBe(asset.byteLength);
   });
+  it('preserves prior chair near bytes and unchanged far while preferring improved near',async()=>{
+    const improved=builtinAssetForPreset('ikea-sandsberg-chair-80605430-black')!;
+    const old=builtinAssetForPreset('ikea-sandsberg-chair-80605430-black','near','0.1.2')!;
+    const far=builtinAssetForPreset('ikea-sandsberg-chair-80605430-black','far')!;
+    expect(improved.id).not.toBe(old.id);expect(improved.byteLength).toBe(216456);
+    expect(old.byteLength).toBe(135432);expect(far.byteLength).toBe(26732);
+    expect((await getBuiltinAssetBlob(old.storageKey))?.size).toBe(135432);
+    expect(builtinManifestForPreset('ikea-sandsberg-chair-80605430-black','far')?.sha256).toBe('a311fbb5bc5435a23c3f3dc87e1a0842b1d302c61c1cf86f5625697d2e764665');
+  });
   it.each([['near',6472],['far',440]] as const)('retains the exact standalone SANDSBERG chair envelope %s',async(lod,triangleCount)=>{
     const asset=builtinAssetForPreset('ikea-sandsberg-chair-80605430-black',lod)!;
     const blob=await getBuiltinAssetBlob(asset.storageKey);

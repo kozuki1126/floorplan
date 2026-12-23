@@ -20,7 +20,7 @@ import type {
   ZoneKind,
 } from '../types';
 import { formatArea, zoneArea } from '../lib/geometry';
-import { hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable, placeFixtureOnSupport } from '../lib/fixturePlacement';
+import { fixturePlacementMode, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable, placeFixtureOnSupport } from '../lib/fixturePlacement';
 import { createZoneShapePreset2D, type ZoneShapePreset2D } from '../lib/zoneShapePresets2D';
 import { LengthInput } from './LengthInput';
 import { builtinManifestForPreset } from '../lib/builtinAssets';
@@ -77,6 +77,7 @@ interface InspectorProps {
   onAddOpening: (kind: OpeningKind) => void;
   onAddCeiling: () => void;
   onDuplicate: () => void;
+  onRepeatFurniture?: (count: number) => void;
   onDelete: () => void;
 }
 
@@ -109,6 +110,7 @@ export function Inspector({
   onAddOpening: commitAddOpening,
   onAddCeiling: commitAddCeiling,
   onDuplicate: commitDuplicate,
+  onRepeatFurniture: commitRepeatFurniture,
   onDelete: commitDelete,
 }: InspectorProps) {
   function guardMutation<Args extends unknown[]>(callback: ((...args: Args) => void) | undefined) {
@@ -132,6 +134,7 @@ export function Inspector({
   const onAddOpening = guardMutation(commitAddOpening);
   const onAddCeiling = guardMutation(commitAddCeiling);
   const onDuplicate = guardMutation(commitDuplicate);
+  const onRepeatFurniture = guardMutation(commitRepeatFurniture);
   const onDelete = guardMutation(commitDelete);
   const zone = selection?.type === 'zone' ? zones.find((z) => z.id === selection.id) : undefined;
   const fixture = selection?.type === 'fixture' ? fixtures.find((f) => f.id === selection.id) : undefined;
@@ -144,6 +147,7 @@ export function Inspector({
   const openingHostWall = opening ? walls.find((item) => item.id === opening.hostWallId) : undefined;
   const openingHostLocked = Boolean(openingHostWall?.locked);
   const openingEffectivelyLocked = Boolean(opening?.locked || openingHostLocked);
+  const [repeatCount, setRepeatCount] = useState(3);
   const [assetCategory, setAssetCategory] = useState<AssetCategory | 'all'>('all');
   const [assetQuery, setAssetQuery] = useState('');
   const [focusedPresetId, setFocusedPresetId] = useState<string | null>(FIXTURE_ASSET_PRESETS[0]?.id ?? null);
@@ -548,6 +552,20 @@ export function Inspector({
             </div>
           </div>
           {fixture.locked && <p id="selected-element-lock-hint" className="hint element-lock-hint" role="status">この什器はロック中です。編集するにはロックを解除してください。</p>}
+          {commitRepeatFurniture && ['chair','table2','table4'].includes(fixture.kind) && fixturePlacementMode(fixture) === 'floor' && !fixture.supportFixtureId && fixture.phase !== 'demolish' && (
+            <div className="property-fields">
+              <label className="field">
+                <span>追加複製数</span>
+                <select aria-label="追加複製数" value={repeatCount} disabled={readOnly || fixture.locked || selectedCount > 1} onChange={event => setRepeatCount(Number(event.target.value))}>
+                  {[2,3,4].map(count => <option key={count} value={count}>追加{count}件（元は含まない）</option>)}
+                </select>
+              </label>
+              <button type="button" className="secondary" disabled={readOnly || fixture.locked || selectedCount > 1} onClick={() => onRepeatFurniture(repeatCount)}>
+                まとめて複製（+{repeatCount}件）
+              </button>
+              <small className="hint">同じ型・3Dモデルを再利用。全件配置できるときだけ追加し、1回で取り消せます。</small>
+            </div>
+          )}
           {selectedSupportFixture ? (
             <>
               <div className="surface-status">

@@ -95,6 +95,7 @@ import {
   fastFixtureDisplayColor,
   fixtureImportRequestsForLod,
   fastBuiltinFixtureImportRequests,
+  planFastBuiltinFixtureImports,
   settleFastBuiltinPreviews,
   prepareFastBuiltinPreview,
   fixtureUsesDistributedContactShadows,
@@ -7161,6 +7162,27 @@ describe('practical bounded native viewport priority', () => {
     expect(allEight).toHaveLength(8);expect(allEight.reduce((n,r)=>n+(r.asset?.byteLength??0),0)).toBe(226220);
     expect(allEight.at(-1)?.asset?.storageKey).toBe(builtinAssetForPreset('ikea-sandsberg-chair-80605430-black','far')?.storageKey);
     expect(builtinManifestForPreset('ikea-sandsberg-chair-80605430-black','far')?.revision).toBe('0.1.2');
+    const repeats=[1,2,3].map(i=>({...chairFixture,id:'chair-repeat-'+i}));
+    const repeatPlan=planFastBuiltinFixtureImports([...fixtures,sinkFixture,ikeaFixture,chairFixture,...repeats],[...types,sinkType,ikeaType,chairType],[...assets,sink,ikea,chair],'active');
+    expect(repeatPlan.requests).toHaveLength(11);expect(repeatPlan.requests.slice(0,8).map(r=>r.fixture.id)).toEqual(allEight.map(r=>r.fixture.id));
+    expect(repeatPlan.requests.slice(8).map(r=>r.fixture.id)).toEqual(repeats.map(r=>r.id));
+    expect(repeatPlan.requests.reduce((n,r)=>n+(r.asset?.byteLength??0),0)).toBe(306416);
+    expect(repeatPlan.budgetSkippedFixtureIds).toEqual([]);
+    const many=Array.from({length:20},(_,i)=>({...chairFixture,id:'chair-'+String(i).padStart(2,'0')}));
+    const capped=planFastBuiltinFixtureImports(many,[chairType],[chair],'active');
+    expect(capped.requests).toHaveLength(11);expect(capped.budgetSkippedFixtureIds).toHaveLength(9);
+    expect(capped.requests.every(r=>r.asset?.storageKey===builtinAssetForPreset('ikea-sandsberg-chair-80605430-black','far')?.storageKey)).toBe(true);
+    const duplicate=planFastBuiltinFixtureImports([chairFixture,{...chairFixture,levelId:'inactive'}],[chairType],[chair],'active');
+    expect(duplicate.requests).toEqual([]);expect(duplicate.duplicateFixtureIds).toEqual([chairFixture.id]);
+    // Reserve a distinct chair before investing the dense refrigerator near geometry.
+    const fairness=fastBuiltinFixtureImportRequests([fixtures[0],chairFixture],[types[0],chairType],[assets[0],chair],'active');
+    expect(fairness.map(r=>r.asset?.storageKey)).toEqual([builtinAssetForPreset('hoshizaki-hr75bt3','far')?.storageKey,builtinAssetForPreset('ikea-sandsberg-chair-80605430-black','far')?.storageKey]);
+    const historicalChair=builtinAssetForPreset('ikea-sandsberg-chair-80605430-black','near','0.1.2')!;
+    const historicalType={...chairType,assetModelId:historicalChair.id};
+    expect(fastBuiltinFixtureImportRequests([chairFixture],[historicalType],[historicalChair],'active')[0].asset?.storageKey).toBe(builtinAssetForPreset('ikea-sandsberg-chair-80605430-black','far')?.storageKey);
+    const failedChair=builtinAssetForPreset('ikea-sandsberg-chair-80605430-black','near','0.1.0')!;
+    expect(fastBuiltinFixtureImportRequests([chairFixture],[{...chairType,assetModelId:failedChair.id}],[failedChair],'active')).toEqual([]);
+    expect(fastBuiltinFixtureImportRequests([chairFixture],[historicalType],[{...historicalChair,storageKey:'spoof'}],'active')).toEqual([]);
     // The authoritative detailed/export path continues using the original linked near media.
     expect(fixtureImportRequestsForLod('detailed',fixtures,types,assets).map(r=>r.asset?.id)).toEqual(assets.map(asset=>asset.id));
   });
@@ -7192,11 +7214,14 @@ describe('published native-scale original model assets', () => {
     ['', 'maruzen-bsm1-126rn-far.glb', 'maruzen-bsm1-126rn', 1.2, 0.6, 0.8, 'floor'],
     ['', 'ikea-sandsberg-09420394-black-far.glb', 'ikea-sandsberg-09420394-black', 1.1, 0.67, 0.75, 'floor'],
     ['', 'ikea-sandsberg-chair-80605430-black-v0.1.2-near.glb', 'ikea-sandsberg-chair-80605430-black', 0.39, 0.47, 0.77, 'floor'],
+    ['', 'ikea-sandsberg-chair-80605430-black-v0.1.3-near.glb', 'ikea-sandsberg-chair-80605430-black', 0.39, 0.47, 0.77, 'floor'],
     ['', 'ikea-sandsberg-chair-80605430-black-v0.1.2-far.glb', 'ikea-sandsberg-chair-80605430-black', 0.39, 0.47, 0.77, 'floor'],
   ] as const)('authenticates archived %s / %s and retains native scale', async (archive, member, presetId, width, depth, height, placementMode) => {
-    const buffer = archive ? await originalGlb(archive, member) : await (await getBuiltinAssetBlob(builtinAssetForPreset(presetId,member.endsWith('-near.glb')?'near':'far')!.storageKey))!.arrayBuffer();
+    const explicitRevision=/-v(\d+\.\d+\.\d+)-(?:near|far)\.glb$/.exec(member)?.[1];
+    const buffer = archive ? await originalGlb(archive, member) : await (await getBuiltinAssetBlob(builtinAssetForPreset(presetId,member.endsWith('-near.glb')?'near':'far',explicitRevision)!.storageKey))!.arrayBuffer();
     const manifest = await authenticateVerifiedNativeAsset(buffer);
     expect(manifest?.presetId).toBe(presetId);
+    if(explicitRevision)expect(manifest?.revision).toBe(explicitRevision);
     const source = await parseImportedGltfBuffer(buffer);
     const project = createDefaultProject('retail');
     const levels: Level[] = [{ id: 'active', name: 'Active', elevation: 0, height: 3.2, locked: false }];

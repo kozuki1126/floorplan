@@ -1,3 +1,4 @@
+import chairImprovedNearUrl from '../assets/builtin/ikea-sandsberg-chair-80605430-black-v0.1.3-near.glb?inline';
 import chairBakedNearUrl from '../assets/builtin/ikea-sandsberg-chair-80605430-black-v0.1.2-near.glb?inline';
 import chairBakedFarUrl from '../assets/builtin/ikea-sandsberg-chair-80605430-black-v0.1.2-far.glb?inline';
 import chairNearUrl from '../assets/builtin/ikea-sandsberg-chair-80605430-black-v0.1.0-near.glb?inline';
@@ -37,7 +38,8 @@ function record(presetId:string,lod:VerifiedNativeAsset['lod'],name:string,url:s
   };
 }
 const records=Object.freeze([
-  record('ikea-sandsberg-chair-80605430-black','near','SANDSBERG 806.054.30（組込・実寸独自モデル・椅子）',chairBakedNearUrl,'0.1.2'),
+  record('ikea-sandsberg-chair-80605430-black','near','SANDSBERG 806.054.30（組込・実寸独自モデル・椅子）',chairImprovedNearUrl,'0.1.3'),
+  record('ikea-sandsberg-chair-80605430-black','near','SANDSBERG 806.054.30（旧外観・実寸独自モデル）',chairBakedNearUrl,'0.1.2'),
   record('ikea-sandsberg-chair-80605430-black','far','SANDSBERG 806.054.30（組込・軽量独自モデル・椅子）',chairBakedFarUrl,'0.1.2'),
   record('ikea-sandsberg-chair-80605430-black','near','SANDSBERG 806.054.30（旧候補・変換未正規化）',chairNearUrl,'0.1.0'),
   record('ikea-sandsberg-chair-80605430-black','far','SANDSBERG 806.054.30（旧候補・変換未正規化）',chairFarUrl,'0.1.0'),

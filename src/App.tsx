@@ -37,7 +37,7 @@ import { validateAndStoreAssetFile } from './lib/assetValidation';
 import { builtinAssetForPreset, builtinManifestForPreset, isBuiltinAssetStorageKey } from './lib/builtinAssets';
 import { authenticateVerifiedNativeAsset, hasVerifiedNativeAssetByteLength, type VerifiedNativeAsset } from './lib/verifiedImportRegistry';
 import { fixtureHeight, fixturePlacementMode, applyFixturePatch, detachChildren, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable, placeFixtureOnSupport } from './lib/fixturePlacement';
-import { findFreeFixturePlacement, type FixturePlacementResult } from './lib/fixtureAutoPlacement';
+import { findFreeFixturePlacement, type FixturePlacementContext, type FixturePlacementResult } from './lib/fixtureAutoPlacement';
 import { normalizeLevelPatch, selectionLevelId, type LevelEntityCollections } from './lib/levels';
 import {
   resolveValidationFocus,
@@ -439,6 +439,38 @@ export function decideBuiltinPresetAttachment(builtin: AssetModel|null, fixture:
   const conflict=assets.some(item=>(item.id===builtin.id||item.storageKey===builtin.storageKey)&&(item.id!==builtin.id||item.storageKey!==builtin.storageKey||item.mimeType!==builtin.mimeType||item.byteLength!==builtin.byteLength));
   if(conflict)return {status:'conflict',assets};
   return {status:'linked',assets:assets.some(item=>item.id===builtin.id)?assets:[...assets,builtin],assetModelId:builtin.id};
+}
+
+/** One bounded repeat operation; no authored change until every copy has a valid placement.
+ * Existing type/asset references are retained; source and context are never mutated. */
+export type RepeatedFurniturePlacement = { ok: true; copies: Fixture[]; reducedClearance: boolean; minimumUsedClearanceM: number }
+  | { ok: false };
+export function planRepeatedFurniture(
+  source: Fixture, count: number, context: FixturePlacementContext, createId: () => string,
+): RepeatedFurniturePlacement {
+  if (!Number.isInteger(count) || count < 2 || count > 4 || source.locked || source.phase === 'demolish'
+      || source.levelId !== context.levelId || fixturePlacementMode(source) !== 'floor' || source.supportFixtureId
+      || !['chair','table2','table4'].includes(source.kind)) return { ok: false };
+  const copies: Fixture[] = [];
+  const allocated = new Set(context.fixtures.map(item => item.id));
+  let reducedClearance = false, minimumUsedClearanceM = Infinity;
+  const angle = source.rotation * Math.PI / 180;
+  const cx = source.x + source.width / 2, cy = source.y + source.depth / 2;
+  for (let index = 0; index < count; index++) {
+    const id = createId();
+    if (allocated.has(id)) return { ok: false };
+    allocated.add(id);
+    const copy: Fixture = { ...source, id, locked: false, supportFixtureId: undefined };
+    const offset = (source.width + .1) * (index + 1);
+    const placement = findFreeFixturePlacement(copy, {x:cx + Math.cos(angle)*offset,y:cy + Math.sin(angle)*offset},
+      {...context, fixtures:[...context.fixtures,...copies]});
+    if (!placement.found || placement.scope === 'fallback' || (context.hostZone && placement.scope !== 'zone')
+        || placement.clearance.usedPerFixtureM === null) return { ok: false };
+    minimumUsedClearanceM = Math.min(minimumUsedClearanceM, placement.clearance.usedPerFixtureM);
+    reducedClearance ||= placement.clearance.usedPerFixtureM < placement.clearance.requestedPerFixtureM;
+    copies.push({...copy,x:placement.x,y:placement.y,rotation:placement.rotation});
+  }
+  return { ok: true, copies, reducedClearance, minimumUsedClearanceM };
 }
 
 export type NewFixturePlacementDecision = { accepted: true } | { accepted: false; alert: AppDialogCopy };
@@ -1899,6 +1931,40 @@ export default function App() {
     commit(removeUnderlayReference(current, id, resolvedActiveLevelId));
   }, [activeLevelIsLocked, commit, resolvedActiveLevelId]);
 
+  const handleRepeatFurniture = useCallback((count: number) => {
+    if (activeLevelIsLocked() || selection?.type !== 'fixture') return;
+    const current = presentRef.current;
+    const source = current.fixtures.find(item => item.id === selection.id && item.levelId === resolvedActiveLevelId);
+    if (!source) return;
+    const center = { x: source.x + source.width / 2, y: source.y + source.depth / 2 };
+    const hostZone = current.zones.find(zone => zone.levelId === source.levelId && pointInPolygon(center, zonePolygon(zone)));
+    const result = planRepeatedFurniture(source, count, {
+      project: current.project, levelId: source.levelId, levels: current.levels, fixtures: current.fixtures,
+      walls: current.walls, obstacles: current.obstacles, verticalConnections: current.verticalConnections, hostZone,
+    }, () => uid('fix'));
+    if (!result.ok) {
+      void showAlert({
+        title: 'まとめて複製できません',
+        message: `追加する${count}件すべての有効な配置先を見つけられませんでした。`,
+        impact: '複製は1件も追加せず、既存の図面は変更していません。',
+        recovery: '追加数を減らすか、配置スペースを確保してからもう一度操作してください。',
+        tone: 'warning',
+      });
+      return;
+    }
+    commit({ fixtures: [...current.fixtures, ...result.copies] });
+    const last: EntitySelection = { type: 'fixture', id: result.copies[result.copies.length - 1].id };
+    setSelection(last);
+    setSelections([last]);
+    if (result.reducedClearance) void showAlert({
+      title: '複製時の配置間隔を縮めました',
+      message: `追加${count}件の一部は通常の片側余裕を確保できず、探索条件を最小約${Math.round(result.minimumUsedClearanceM*1000)}mmに緩和しました。`,
+      impact: '配置候補です。必要通路幅や法令適合は保証していません。',
+      recovery: '必要な通路幅を確認して移動するか、元に戻してください。1回の操作で全件取り消せます。',
+      tone: 'warning',
+    });
+  }, [activeLevelIsLocked, commit, resolvedActiveLevelId, selection, showAlert]);
+
   const handleDuplicate = useCallback(() => {
     if (activeLevelIsLocked()) return;
     const current = presentRef.current;
@@ -2755,6 +2821,7 @@ export default function App() {
                 onAddOpening={handleAddOpening}
                 onAddCeiling={handleAddCeiling}
                 onDuplicate={handleDuplicate}
+                onRepeatFurniture={handleRepeatFurniture}
                 onDelete={handleDelete}
               />
             )}

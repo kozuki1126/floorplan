@@ -2723,7 +2723,7 @@ export function fixtureImportRequestsForLod(
     || (first.asset?.id ?? '').localeCompare(second.asset?.id ?? ''));
 }
 
-export const FAST_BUILTIN_PREVIEW_BUDGET = Object.freeze({ models: 8, bytes: 384 * 1024, triangles: 5_000, draws: 100 });
+export const FAST_BUILTIN_PREVIEW_BUDGET = Object.freeze({ models: 12, bytes: 384 * 1024, triangles: 5_000, draws: 100 });
 // Measured opaque, texture-free GLB primitive counts only. Small equipment takes priority over
 // the much denser refrigerator. The refrigerator keeps its existing near LOD when it fits.
 const FAST_BUILTIN_PREVIEW_SPECS = Object.freeze([
@@ -2741,27 +2741,59 @@ const FAST_BUILTIN_PREVIEW_SPECS = Object.freeze([
 
 /** Only a canonical linked bundled asset can request an optional fast preview; document metadata
  * is never authentication. Actual bytes must still pass the existing SHA-256 and native-scale gate. */
-export function fastBuiltinFixtureImportRequests(fixtures: Fixture[], fixtureTypes: FixtureTypeDefinition[], assets: AssetModel[], activeLevelId: string): FixtureImportRequest[] {
-  const candidates = fixtureImportRequestsForLod('detailed', fixtures.filter(fixture => fixture.levelId === activeLevelId), fixtureTypes, assets);
-  const result: FixtureImportRequest[] = [];
-  const selectedPresets = new Set<string>();
-  let bytes = 0, triangles = 0, draws = 0;
-  for (const spec of FAST_BUILTIN_PREVIEW_SPECS) {
-    if (selectedPresets.has(spec.presetId)) continue;
-    const linked = builtinAssetForPreset(spec.presetId);
-    const request = candidates.find(candidate => {
-      const selected = candidate.asset;
-      return !!linked && !!selected && selected.id === linked.id && selected.storageKey === linked.storageKey
-        && selected.byteLength === linked.byteLength && selected.mimeType === linked.mimeType;
+export function planFastBuiltinFixtureImports(fixtures: Fixture[], fixtureTypes: FixtureTypeDefinition[], assets: AssetModel[], activeLevelId: string): { requests:FixtureImportRequest[]; budgetSkippedFixtureIds:string[]; duplicateFixtureIds:string[] } {
+  // A malformed duplicate identity must not cause two geometry instances to hide the same
+  // measured proxy (possibly on another level). Exclude every occurrence, not just the second.
+  const idCounts=new Map<string,number>();
+  fixtures.forEach(f=>idCounts.set(f.id,(idCounts.get(f.id)??0)+1));
+  const duplicateFixtureIds=[...idCounts].filter(([id,count])=>id&&count>1).map(([id])=>id).sort();
+  const candidates = fixtureImportRequestsForLod('detailed', fixtures.filter(f=>f.id&&idCounts.get(f.id)===1&&f.levelId===activeLevelId), fixtureTypes, assets);
+  const groups=[...new Set(FAST_BUILTIN_PREVIEW_SPECS.map(spec=>spec.presetId))].flatMap(presetId=>{
+    // The baked 0.1.2 chair near and the separately reviewed 0.1.3 near may reference
+    // the same exact far revision. No other historical source (including failed 0.1.0) is eligible.
+    const links=presetId==='ikea-sandsberg-chair-80605430-black'
+      ? ['0.1.2','0.1.3'].map(revision=>builtinAssetForPreset(presetId,'near',revision))
+      : [builtinAssetForPreset(presetId)];
+    const requests=candidates.filter(({asset:selected})=>!!selected&&links.some(linked=>!!linked&&selected.id===linked.id&&selected.storageKey===linked.storageKey&&selected.byteLength===linked.byteLength&&selected.mimeType===linked.mimeType));
+    const options=FAST_BUILTIN_PREVIEW_SPECS.filter(spec=>spec.presetId===presetId).flatMap(spec=>{
+      const asset=builtinAssetForPreset(spec.presetId,spec.lod),manifest=builtinManifestForPreset(spec.presetId,spec.lod);
+      return asset&&manifest?.revision===spec.revision?[{spec,asset}]:[];
     });
-    if (!request) continue;
-    const asset = builtinAssetForPreset(spec.presetId, spec.lod);
-    const manifest = builtinManifestForPreset(spec.presetId, spec.lod);
-    if (!asset || manifest?.revision !== spec.revision || result.length >= FAST_BUILTIN_PREVIEW_BUDGET.models || bytes + asset.byteLength > FAST_BUILTIN_PREVIEW_BUDGET.bytes
-      || triangles + spec.triangles > FAST_BUILTIN_PREVIEW_BUDGET.triangles || draws + spec.draws > FAST_BUILTIN_PREVIEW_BUDGET.draws) continue;
-    result.push({ ...request, asset }); selectedPresets.add(spec.presetId); bytes += asset.byteLength; triangles += spec.triangles; draws += spec.draws;
+    return requests.length&&options.length?[{requests,options,cheap:[...options].sort((a,b)=>a.spec.triangles-b.spec.triangles||a.spec.draws-b.spec.draws||a.asset.byteLength-b.asset.byteLength)}]:[];
+  });
+  type Option=typeof groups[number]['options'][number];
+  type Cost={models:number;bytes:number;triangles:number;draws:number};
+  const zero:Cost={models:0,bytes:0,triangles:0,draws:0};
+  const used={...zero};const result:FixtureImportRequest[]=[];const selected=new Set<string>();
+  const addCost=(cost:Cost,option:Option)=>{cost.models++;cost.bytes+=option.asset.byteLength;cost.triangles+=option.spec.triangles;cost.draws+=option.spec.draws;};
+  const fits=(option:Option,reserve:Cost=zero)=>used.models+1+reserve.models<=FAST_BUILTIN_PREVIEW_BUDGET.models
+    &&used.bytes+option.asset.byteLength+reserve.bytes<=FAST_BUILTIN_PREVIEW_BUDGET.bytes
+    &&used.triangles+option.spec.triangles+reserve.triangles<=FAST_BUILTIN_PREVIEW_BUDGET.triangles
+    &&used.draws+option.spec.draws+reserve.draws<=FAST_BUILTIN_PREVIEW_BUDGET.draws;
+  const admit=(request:FixtureImportRequest,option:Option)=>{result.push({...request,asset:option.asset});selected.add(request.fixture.id);addCost(used,option);};
+  // One-per-SKU fairness comes first. Reserve the remaining distinct SKUs' least expensive
+  // option so a large first refrigerator cannot consume the entire budget before chairs.
+  groups.forEach((group,index)=>{
+    const reserve={...zero};for(const later of groups.slice(index+1))addCost(reserve,later.cheap[0]);
+    const option=group.options.find(o=>fits(o,reserve))??group.cheap.find(o=>fits(o));
+    if(option)admit(group.requests[0],option);
+  });
+  // Stable round-robin continuation. Each extra instance is conservatively charged the full
+  // verified asset cost even when the decoded source geometry is cached/shared by asset ID.
+  while(used.models<FAST_BUILTIN_PREVIEW_BUDGET.models){
+    let progress=false;
+    for(const group of groups){
+      const request=group.requests.find(r=>!selected.has(r.fixture.id));
+      const option=group.cheap.find(o=>fits(o));
+      if(request&&option){admit(request,option);progress=true;}
+    }
+    if(!progress)break;
   }
-  return result;
+  return {requests:result,budgetSkippedFixtureIds:groups.flatMap(g=>g.requests.filter(r=>!selected.has(r.fixture.id)).map(r=>r.fixture.id)).sort(),duplicateFixtureIds};
+}
+
+export function fastBuiltinFixtureImportRequests(fixtures: Fixture[], fixtureTypes: FixtureTypeDefinition[], assets: AssetModel[], activeLevelId: string): FixtureImportRequest[] {
+  return planFastBuiltinFixtureImports(fixtures,fixtureTypes,assets,activeLevelId).requests;
 }
 
 /** Sequential preparation bounds additional temporary retained resources. Cancellation is checked
@@ -4871,8 +4903,9 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
       invalidateRef.current();
     };
     refreshLevelPresentation();
-    const requestedImports = fastBuiltinReady
-      ? fastBuiltinFixtureImportRequests(fixtures, fixtureTypes, assets, activeLevelId)
+    const fastPlan=fastBuiltinReady?planFastBuiltinFixtureImports(fixtures,fixtureTypes,assets,activeLevelId):null;
+    const requestedImports = fastPlan
+      ? fastPlan.requests
       : allocatedSceneViewSettings.layers.fixtures && allocatedSceneRenderingPolicy.features.importedModels
         ? fixtureImportRequestsForLod(allocatedSceneRenderingPolicy.renderLod, fixtures, fixtureTypes, assets)
         : [];
@@ -4890,6 +4923,9 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
       canvas.dataset.importedModelByteBudget = String(allocatedSceneRenderingPolicy.budgets.maxSingleEnhancementBytes);
       canvas.dataset.importedModelTriangleCount = '0';
       canvas.dataset.fastBuiltinRequestedCount = String(fastBuiltinReady ? importRequests.length : 0);
+      canvas.dataset.fastBuiltinBudgetSkippedCount = String(fastPlan?.budgetSkippedFixtureIds.length??0);
+      canvas.dataset.fastBuiltinBudgetSkippedFixtureIds = JSON.stringify(fastPlan?.budgetSkippedFixtureIds??[]);
+      canvas.dataset.fastBuiltinDuplicateFixtureIds = JSON.stringify(fastPlan?.duplicateFixtureIds??[]);
       canvas.dataset.fastBuiltinReadyCount = '0';
       canvas.dataset.fastBuiltinFailedCount = '0';
       canvas.dataset.fastBuiltinTriangles = '0';

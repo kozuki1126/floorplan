@@ -1497,3 +1497,34 @@ it('prints an actual table-only footprint and standalone rotated chair without i
   expect(legacy.match(/data-role="fixture-bundled-seat"/g)).toHaveLength(4);
   expect(legacy).not.toContain('data-role="fixture-table-only-top"');
 });
+
+it('enlarges usage swatches within their existing lanes without shifting the labels or extending long-label overlaps',()=>{
+  const kinds=['kitchen','storage','service','restroom','entrance'] as const;
+  const zones:Zone[]=kinds.map((kind,i)=>({...zone,id:`swatch-${kind}`,name:kind,kind,x:1+(i%3)*2.5,y:1+Math.floor(i/3)*3,width:2,depth:2}));
+  const source=buildPlanSvg(floorplan({project:{...project,frontage:9,depth:14},zones,fixtures:[]}));
+  const preview=grayscalePlanPreview(source);
+  const n=(tag:string,name:string)=>Number(tag.match(new RegExp(`\\s${name}="([^"]+)"`))?.[1]);
+  for(const svg of [source,preview]){
+    const rows=[...svg.matchAll(/(<rect data-print-zone-kind="[^"]+" data-print-zone-swatch="schedule"[^>]*\/>)[\s\n]*(<text[^>]*>)/g)];
+    expect(rows).toHaveLength(kinds.length);
+    for(const m of rows){
+      const sample=m[1]!,label=m[2]!;
+      expect(n(sample,'width')).toBe(22);expect(n(sample,'height')).toBe(20);
+      expect(n(label,'x')-n(sample,'x')-n(sample,'width')).toBe(4);
+    }
+    const footer=[...svg.matchAll(/(<rect data-print-zone-kind="[^"]+" data-print-zone-swatch="footer"[^>]*\/>)[\s\n]*(<text[^>]*>)/g)];
+    expect(footer).toHaveLength(kinds.length);
+    footer.forEach((m,i)=>{
+      const sample=m[1]!,label=m[2]!,size=n(sample,'width');
+      expect(size).toBeGreaterThanOrEqual(12);expect(size).toBeLessThanOrEqual(18);
+      expect(n(sample,'height')).toBe(size);
+      expect(n(sample,'x')+size).toBeCloseTo(90+i*118+12,6);
+      expect(n(label,'x')).toBe(90+i*118+17);
+      expect(n(label,'x')-n(sample,'x')-size).toBeCloseTo(5,6);
+    });
+    expect(n(footer[0]![1]!,'width')).toBe(18);
+    expect(n(footer[3]![1]!,'width')).toBe(12);
+  }
+  expect(preview).toMatch(/data-print-zone-kind="kitchen" data-print-zone-swatch="schedule"[^>]+fill="url\(#plan-gray-zone-kitchen\)"/);
+  expect(preview).toMatch(/data-print-zone-kind="restroom" data-print-zone-swatch="footer"[^>]+fill="url\(#plan-gray-zone-restroom\)"/);
+});

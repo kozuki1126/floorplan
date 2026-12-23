@@ -1,9 +1,11 @@
-import type { AssetModel } from './types';
+import type { AssetModel, Level, Zone } from './types';
 import { describe, expect, it } from 'vitest';
 import { createFixtureFromPreset, findAssetPreset } from './data/fixtureAssets';
 import type { VerifiedNativeAsset } from './lib/verifiedImportRegistry';
 import { createFixture } from './data/fixtures';
 import { createDefaultProject } from './data/templates';
+import { fixturePolygon, polygonIntersectionArea } from './lib/geometry';
+import type { FixturePlacementContext } from './lib/fixtureAutoPlacement';
 import { authorFootprintRingForLevelV4 } from './lib/footprintAuthoring2D';
 import type { VerticalConnectionPlacementResult } from './lib/verticalConnectionPlacement';
 import {
@@ -11,6 +13,7 @@ import {
   decideOwnedSceneSelection,
   decideVerticalConnectionPlacement,
   decideNewFixturePlacement,
+  planRepeatedFurniture,
   verifiedNativeFixtureMismatch,
   verifiedNativePlacementMismatch,
   decideBuiltinPresetAttachment,
@@ -289,5 +292,45 @@ describe('built-in preset asset attachment',()=>{
     const existing=[{...model,storageKey:'other-blob'}];
     expect(decideBuiltinPresetAttachment(null,floor,[],existing)).toEqual({status:'none',assets:existing});
     expect(decideBuiltinPresetAttachment(model,floor,[],existing)).toEqual({status:'conflict',assets:existing});
+  });
+});
+
+
+describe('bounded repeated furniture placement', () => {
+  const level: Level = { id:'level_ground', name:'1階', elevation:0, height:3.5, locked:false };
+  const source={...createFixture('chair',3,3),id:'source',fixtureTypeId:'shared-model-type',assetPresetId:'precise-chair',width:.39,depth:.47,height:.77,manufacturer:'IKEA',model:'806.054.30'};
+  function context(overrides: Partial<FixturePlacementContext> = {}): FixturePlacementContext {
+    return { project:{...createDefaultProject('restaurant'),frontage:8,depth:8,shellPolygon:undefined}, levelId:level.id,
+      levels:[level], fixtures:[source], walls:[], obstacles:[], verticalConnections:[], ...overrides };
+  }
+  function ids(){ let n=0; return ()=>`copy-${++n}`; }
+  it('creates three distinct positioned copies reusing exact model type and dimensions',()=>{
+    const ctx=context();
+    const before=JSON.stringify(ctx);
+    const result=planRepeatedFurniture(source,3,ctx,ids());
+    expect(result.ok).toBe(true);
+    if(!result.ok) throw new Error('expected copies');
+    expect(result.copies).toHaveLength(3);
+    expect(result.copies.map(copy=>copy.id)).toEqual(['copy-1','copy-2','copy-3']);
+    expect(result.copies.map(copy=>[copy.fixtureTypeId,copy.assetPresetId,copy.width,copy.depth,copy.height])).toEqual(Array.from({length:3},()=>['shared-model-type','precise-chair',.39,.47,.77]));
+    const placed=[source,...result.copies];
+    for(let i=0;i<placed.length;i++)for(let j=i+1;j<placed.length;j++)
+      expect(polygonIntersectionArea(fixturePolygon(placed[i]),fixturePolygon(placed[j]))).toBeLessThanOrEqual(1e-5);
+    expect(planRepeatedFurniture(source,3,ctx,ids())).toEqual(result);
+    expect(JSON.stringify(ctx)).toBe(before);
+  });
+  it('abandons the complete batch when the source zone cannot hold every new copy',()=>{
+    const hostZone:Zone={id:'small',name:'小さな客席',kind:'dining',levelId:level.id,x:source.x,y:source.y,width:.40,depth:.48,color:'#ccc',locked:false,required:false,notes:''};
+    const ctx=context({hostZone,maxCandidates:100});
+    const before=JSON.stringify(ctx);
+    expect(planRepeatedFurniture(source,2,ctx,ids())).toEqual({ok:false});
+    expect(JSON.stringify(ctx)).toBe(before);
+  });
+  it('rejects unsafe or unbounded repeat requests before creating copies',()=>{
+    for(const count of [0,1,5,2.5,Infinity])
+      expect(planRepeatedFurniture(source,count,context(),ids())).toEqual({ok:false});
+    expect(planRepeatedFurniture({...source,locked:true},2,context(),ids())).toEqual({ok:false});
+    expect(planRepeatedFurniture({...source,placementMode:'surface'},2,context(),ids())).toEqual({ok:false});
+    expect(planRepeatedFurniture(source,2,context(),()=>source.id)).toEqual({ok:false});
   });
 });

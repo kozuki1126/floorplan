@@ -25,7 +25,7 @@ describe('direct navigation to an overlapped support fixture', () => {
   const fixtures = [table, stove];
   const noop=()=>{};
   function markup(child:Fixture, children:Fixture[], readOnly=false) {
-    return renderToStaticMarkup(<Inspector readOnly={readOnly} zones={[]} fixtures={children} obstacles={[]} walls={[]} openings={[]} ceilings={[]} materials={[]} selection={{type:'fixture',id:child.id}} onSelectSupportFixture={noop} onUpdateZone={noop} onUpdateFixture={noop} onUpdateObstacle={noop} onUpdateWall={noop} onUpdateOpening={noop} onUpdateCeiling={noop} onAddFixture={noop} onAddAssetPreset={noop} onAddObstacle={noop} onAddWall={noop} onAddOpening={noop} onAddCeiling={noop} onDuplicate={noop} onDelete={noop}/>);
+    return renderToStaticMarkup(<Inspector readOnly={readOnly} zones={[]} fixtures={children} obstacles={[]} walls={[]} openings={[]} ceilings={[]} materials={[]} selection={{type:'fixture',id:child.id}} onSelectSupportFixture={noop} onRepeatFurniture={noop} onUpdateZone={noop} onUpdateFixture={noop} onUpdateObstacle={noop} onUpdateWall={noop} onUpdateOpening={noop} onUpdateCeiling={noop} onAddFixture={noop} onAddAssetPreset={noop} onAddObstacle={noop} onAddWall={noop} onAddOpening={noop} onAddCeiling={noop} onDuplicate={noop} onDelete={noop}/>);
   }
   it('resolves the authored parent without changing any design fields',()=>{
     const before=JSON.stringify(fixtures);
@@ -34,6 +34,14 @@ describe('direct navigation to an overlapped support fixture', () => {
     expect(JSON.stringify(fixtures)).toBe(before);
     expect(markup(stove,fixtures)).toContain('支持什器を選択');
     expect(markup({...stove,locked:true},[table,{...stove,locked:true}])).toContain('支持什器を選択');
+  });
+  it('offers bounded add-count repeats for standalone chairs but not for tabletop equipment',()=>{
+    const chair = {...table,kind:'chair' as const,assetPresetId:undefined,supportFixtureId:undefined};
+    const standalone=markup(chair,[chair]);
+    expect(standalone).toContain('追加複製数');
+    expect(standalone).toContain('まとめて複製（+3件）');
+    expect(standalone).toContain('追加4件（元は含まない）');
+    expect(markup(stove,fixtures)).not.toContain('まとめて複製');
   });
   it('does not select an unresolved, invalid, other-floor or stale support',()=>{
     const invalids=[{...stove,supportFixtureId:'missing'},{...stove,x:99}];
