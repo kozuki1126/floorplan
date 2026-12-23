@@ -19,6 +19,16 @@ describe('immutable offline original model catalogue',()=>{
     await deleteAssetBlob(asset.storageKey);
     expect((await getBuiltinAssetBlob(asset.storageKey))?.size).toBe(asset.byteLength);
   });
+  it('keeps explicit POS revision pairs and preferred improved version distinct',async()=>{
+    const id='teraoka-web3800p-g3-customer104';
+    for(const lod of ['near','far'] as const){
+      const current=builtinAssetForPreset(id,lod)!;const previous=builtinAssetForPreset(id,lod,'0.1.0')!;
+      expect(current.id).not.toBe(previous.id);
+      expect(builtinManifestForPreset(id,lod)?.revision).toBe('0.1.1');
+      expect((await getBuiltinAssetBlob(previous.storageKey))?.size).toBe(previous.byteLength);
+      expect((await authenticateVerifiedNativeAsset(await (await getBuiltinAssetBlob(previous.storageKey))!.arrayBuffer()))?.revision).toBe('0.1.0');
+    }
+  });
   it.each([['near',1344],['far',88]] as const)('retains support-bottom 10.4 customer display POS envelope %s',async(lod,triangleCount)=>{
     const asset=builtinAssetForPreset('teraoka-web3800p-g3-customer104',lod)!;
     expect(builtinAssetForPreset('teraoka-web3800p')).toBeNull();

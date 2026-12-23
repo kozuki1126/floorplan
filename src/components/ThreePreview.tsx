@@ -2737,6 +2737,7 @@ const FAST_BUILTIN_PREVIEW_SPECS = Object.freeze([
   { presetId: 'hoshizaki-ssb48dt', lod: 'far' as const, revision: '0.1.0', triangles: 272, draws: 26 },
   { presetId: 'ikea-sandsberg-09420394-black', lod: 'far' as const, revision: '0.1.0', triangles: 156, draws: 3 },
   { presetId: 'ikea-sandsberg-chair-80605430-black', lod: 'far' as const, revision: '0.1.2', triangles: 440, draws: 3 },
+  { presetId: 'teraoka-web3800p-g3-customer104', lod: 'far' as const, revision: '0.1.1', triangles: 88, draws: 4 },
   { presetId: 'teraoka-web3800p-g3-customer104', lod: 'far' as const, revision: '0.1.0', triangles: 88, draws: 4 },
 ]);
 
@@ -2752,18 +2753,23 @@ export function planFastBuiltinFixtureImports(fixtures: Fixture[], fixtureTypes:
   const groups=[...new Set(FAST_BUILTIN_PREVIEW_SPECS.map(spec=>spec.presetId))].flatMap(presetId=>{
     // The baked 0.1.2 chair near and the separately reviewed 0.1.3 near may reference
     // the same exact far revision. No other historical source (including failed 0.1.0) is eligible.
-    const links=presetId==='ikea-sandsberg-chair-80605430-black'
-      ? ['0.1.2','0.1.3'].map(revision=>builtinAssetForPreset(presetId,'near',revision))
-      : [builtinAssetForPreset(presetId)];
-    const requests=candidates.filter(({asset:selected,fixture})=>!!selected&&links.some(linked=>!!linked&&selected.id===linked.id&&selected.storageKey===linked.storageKey&&selected.byteLength===linked.byteLength&&selected.mimeType===linked.mimeType)
-      &&(presetId!=='teraoka-web3800p-g3-customer104'||(fixturePlacementMode(fixture)==='surface'&&hasGroundedGeometricSupport(fixture,fixtures))));
+    const pairedPos=presetId==='teraoka-web3800p-g3-customer104';
+    const linkRevisions=presetId==='ikea-sandsberg-chair-80605430-black'?['0.1.2','0.1.3']:pairedPos?['0.1.1','0.1.0']:[undefined];
+    const links=linkRevisions.flatMap(revision=>{const asset=builtinAssetForPreset(presetId,'near',revision);return asset?[{asset,revision}]:[];});
     const options=FAST_BUILTIN_PREVIEW_SPECS.filter(spec=>spec.presetId===presetId).flatMap(spec=>{
-      const asset=builtinAssetForPreset(spec.presetId,spec.lod),manifest=builtinManifestForPreset(spec.presetId,spec.lod);
+      const asset=builtinAssetForPreset(spec.presetId,spec.lod,spec.revision),manifest=builtinManifestForPreset(spec.presetId,spec.lod,spec.revision);
       return asset&&manifest?.revision===spec.revision?[{spec,asset}]:[];
     });
-    return requests.length&&options.length?[{requests,options,cheap:[...options].sort((a,b)=>a.spec.triangles-b.spec.triangles||a.spec.draws-b.spec.draws||a.asset.byteLength-b.asset.byteLength)}]:[];
+    const requests=candidates.flatMap(request=>{
+      const {asset:selected,fixture}=request;
+      const link=links.find(({asset:linked})=>!!selected&&selected.id===linked.id&&selected.storageKey===linked.storageKey&&selected.byteLength===linked.byteLength&&selected.mimeType===linked.mimeType);
+      if(!link||(pairedPos&&(fixturePlacementMode(fixture)!=='surface'||!hasGroundedGeometricSupport(fixture,fixtures))))return [];
+      const allowed=pairedPos?options.filter(option=>option.spec.revision===link.revision):options;
+      return allowed.length?[{request,options:allowed,cheap:[...allowed].sort((a,b)=>a.spec.triangles-b.spec.triangles||a.spec.draws-b.spec.draws||a.asset.byteLength-b.asset.byteLength)}]:[];
+    });
+    return requests.length?[{requests}]:[];
   });
-  type Option=typeof groups[number]['options'][number];
+  type Option=typeof groups[number]['requests'][number]['options'][number];
   type Cost={models:number;bytes:number;triangles:number;draws:number};
   const zero:Cost={models:0,bytes:0,triangles:0,draws:0};
   const used={...zero};const result:FixtureImportRequest[]=[];const selected=new Set<string>();
@@ -2776,22 +2782,23 @@ export function planFastBuiltinFixtureImports(fixtures: Fixture[], fixtureTypes:
   // One-per-SKU fairness comes first. Reserve the remaining distinct SKUs' least expensive
   // option so a large first refrigerator cannot consume the entire budget before chairs.
   groups.forEach((group,index)=>{
-    const reserve={...zero};for(const later of groups.slice(index+1))addCost(reserve,later.cheap[0]);
-    const option=group.options.find(o=>fits(o,reserve))??group.cheap.find(o=>fits(o));
-    if(option)admit(group.requests[0],option);
+    const reserve={...zero};for(const later of groups.slice(index+1))addCost(reserve,later.requests[0].cheap[0]);
+    const first=group.requests[0];
+    const option=first.options.find(o=>fits(o,reserve))??first.cheap.find(o=>fits(o));
+    if(option)admit(first.request,option);
   });
   // Stable round-robin continuation. Each extra instance is conservatively charged the full
   // verified asset cost even when the decoded source geometry is cached/shared by asset ID.
   while(used.models<FAST_BUILTIN_PREVIEW_BUDGET.models){
     let progress=false;
     for(const group of groups){
-      const request=group.requests.find(r=>!selected.has(r.fixture.id));
-      const option=group.cheap.find(o=>fits(o));
-      if(request&&option){admit(request,option);progress=true;}
+      const candidate=group.requests.find(r=>!selected.has(r.request.fixture.id)&&r.cheap.some(o=>fits(o)));
+      const option=candidate?.cheap.find(o=>fits(o));
+      if(candidate&&option){admit(candidate.request,option);progress=true;}
     }
     if(!progress)break;
   }
-  return {requests:result,budgetSkippedFixtureIds:groups.flatMap(g=>g.requests.filter(r=>!selected.has(r.fixture.id)).map(r=>r.fixture.id)).sort(),duplicateFixtureIds};
+  return {requests:result,budgetSkippedFixtureIds:groups.flatMap(g=>g.requests.filter(r=>!selected.has(r.request.fixture.id)).map(r=>r.request.fixture.id)).sort(),duplicateFixtureIds};
 }
 
 export function fastBuiltinFixtureImportRequests(fixtures: Fixture[], fixtureTypes: FixtureTypeDefinition[], assets: AssetModel[], activeLevelId: string): FixtureImportRequest[] {
@@ -3026,6 +3033,10 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
   const [transformMode, setTransformMode] = useState<TransformMode>('move');
   const [dragging, setDragging] = useState(false);
   const [cameraPreset, setCameraPresetState] = useState<CameraPreset>(() => initialCameraMemoryRef.current?.preset ?? 'iso');
+  const [frontWallCutaway,setFrontWallCutaway]=useState(false);
+  const frontWallCutawayRef=useRef(false);
+  frontWallCutawayRef.current=frontWallCutaway&&interactionMode==='viewing';
+  useEffect(()=>{invalidateRef.current();},[frontWallCutaway,interactionMode]);
   const [levelDisplayMode, setLevelDisplayMode] = useState<LevelDisplayMode>(() => readSessionLevelDisplayMode());
   const [sceneReadinessStatus, setSceneReadinessStatus] = useState<SceneReadinessStatus>(() => sceneReadiness.status);
   const [importBudgetFeedback, setImportBudgetFeedback] = useState<null | Readonly<{
@@ -3506,7 +3517,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
       controls.update();
       const activeCamera = cameraRef.current ?? camera;
       publishLiveCameraFraming(renderer.domElement, activeCamera);
-      updateArchitecturalCutaway(cutawayTargetsRef.current, activeCamera, cameraPresetRef.current, controls.target);
+      updateArchitecturalCutaway(cutawayTargetsRef.current, activeCamera, cameraPresetRef.current, controls.target, frontWallCutawayRef.current);
       updateFixtureSelectionOverlayForCamera(selectionRoot, activeCamera, modelRootRef.current ?? modelRoot, renderer.domElement.clientHeight);
       const pending = pendingQualityFrameRef.current;
       const preparationTelemetry = candidatePreparationTelemetryRef.current;
@@ -4303,6 +4314,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
         candidatePreparationCamera,
         cameraPresetRef.current,
         controls.target,
+        frontWallCutawayRef.current,
       );
       const selectionRoot = selectionRootRef.current;
       if (selectionRoot) updateFixtureSelectionOverlayForCamera(
@@ -4960,7 +4972,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
       if (cancelled) return;
       if (fastBuiltinReady) {
         const verified = verifiedNativeScenes.get(source);
-        if (!verified || builtinAssetForPreset(verified.presetId, verified.lod)?.storageKey !== asset.storageKey) throw new Error('Fast built-in authentication mismatch');
+        if (!verified || builtinAssetForPreset(verified.presetId, verified.lod, verified.revision)?.storageKey !== asset.storageKey) throw new Error('Fast built-in authentication mismatch');
       }
       const latestFixture = fixturesRef.current.find((item) => item.id === fixture.id) ?? fixture;
       const currentProject = projectRef.current;
@@ -5377,7 +5389,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
         if (rendererRef.current === renderer && sceneRef.current === scene) {
           renderer.setPixelRatio(previousPixelRatio);
           renderer.setSize(Math.max(1, previousSize.x), Math.max(1, previousSize.y), false);
-          updateArchitecturalCutaway(cutawayTargetsRef.current, camera, cameraPresetRef.current, controls?.target);
+          updateArchitecturalCutaway(cutawayTargetsRef.current, camera, cameraPresetRef.current, controls?.target, frontWallCutawayRef.current);
           renderer.render(scene, camera);
           restoreLiveCameraFramingTelemetry(
             renderer.domElement,
@@ -5903,6 +5915,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
         <button className={cameraPreset === 'iso' ? 'icon-tool active' : 'icon-tool'} type="button" aria-label="アイソメ表示" aria-pressed={cameraPreset === 'iso'} title="アイソメ（自動カットアウェイ）" onClick={() => setPreset('iso')}><Box size={15} /></button>
         <button className={cameraPreset === 'top' ? 'icon-tool active' : 'icon-tool'} type="button" aria-label="上面表示" aria-pressed={cameraPreset === 'top'} title="上面" onClick={() => setPreset('top')}><Scan size={15} /></button>
         <button className={cameraPreset === 'front' ? 'icon-tool active' : 'icon-tool'} type="button" aria-label="正面表示" aria-pressed={cameraPreset === 'front'} title="正面（自動カットアウェイ）" onClick={() => setPreset('front')}><View size={15} /></button>
+        {interactionMode==='viewing'&&cameraPreset!=='walk'&&<button type="button" className={frontWallCutaway?'icon-tool active':'icon-tool'} aria-label="正面壁のみ一時非表示" aria-pressed={frontWallCutaway} title="正面外壁のみ一時非表示（閲覧専用・図面やGLBは変更しません）" data-front-wall-cutaway={frontWallCutaway?'active':'inactive'} onClick={()=>setFrontWallCutaway(value=>!value)}><EyeOff size={15}/></button>}
         <button className={cameraPreset === 'walk' ? 'icon-tool active' : 'icon-tool'} type="button" aria-label="ウォークスルー表示" aria-pressed={cameraPreset === 'walk'} title="ウォークスルー（WASD/矢印、Shiftで速歩）" onClick={() => setPreset('walk')}><Footprints size={15} /></button>
         {levels.length > 1 && (
           <>
@@ -15653,6 +15666,7 @@ export function updateArchitecturalCutaway(
   camera: THREE.PerspectiveCamera | THREE.OrthographicCamera,
   preset: CameraPreset,
   target = new THREE.Vector3(),
+  frontWallOnly = false,
 ): void {
   const showAll = preset === 'top';
   const cameraDirection = new THREE.Vector2(camera.position.x - target.x, camera.position.z - target.z);
@@ -15663,6 +15677,13 @@ export function updateArchitecturalCutaway(
       const ceilingVisible = preset === 'walk' || preset === 'front';
       setCutawayOpacity(object, ceilingVisible ? 1 : 0, sectionTrace);
       return;
+    }
+    if(frontWallOnly&&preset!=='walk'){
+      // Explicit primary front face only. Do not guess an unmarked or oblique wall from its
+      // centroid; all other exterior targets remain opaque and regular export stays unchanged.
+      const normal=object.userData.cutawayNormal as [number,number]|undefined;
+      const front=!!normal&&Math.abs(normal[0])<=.001&&normal[1]>.999;
+      setCutawayOpacity(object,front?0:1,sectionTrace);return;
     }
     if (showAll || cameraDirection.lengthSq() < 0.0001) {
       setCutawayOpacity(object, 1, sectionTrace);
@@ -16293,9 +16314,10 @@ export function fastBuiltinPreviewEmissive(color:THREE.Color,presetId:string,ena
 }
 
 export function prepareFastBuiltinPreview(root: THREE.Group, enableDarkFill=true): void {
-  const spec = FAST_BUILTIN_PREVIEW_SPECS.find(item => root.userData.importedAssetVerifiedPresetId === item.presetId && root.userData.importedAssetVerifiedLod === item.lod);
-  const asset = spec && builtinAssetForPreset(spec.presetId, spec.lod);
-  const manifest = spec && builtinManifestForPreset(spec.presetId, spec.lod);
+  const spec = FAST_BUILTIN_PREVIEW_SPECS.find(item => root.userData.importedAssetVerifiedPresetId === item.presetId && root.userData.importedAssetVerifiedLod === item.lod
+    && root.userData.importedAssetVerifiedSha256===builtinManifestForPreset(item.presetId,item.lod,item.revision)?.sha256);
+  const asset = spec && builtinAssetForPreset(spec.presetId, spec.lod, spec.revision);
+  const manifest = spec && builtinManifestForPreset(spec.presetId, spec.lod, spec.revision);
   if (!spec || !asset || !manifest || manifest.revision !== spec.revision || root.userData.importedAssetVerifiedSha256 !== manifest.sha256 || root.userData.importedAssetScalePolicy !== 'manufacturer-envelope-native' || root.userData.importedAssetRenderedTriangleCount > spec.triangles) throw new Error('Fast built-in triangle or identity budget');
   const meshes: THREE.Mesh[] = [];
   const glassMeshes = new Set<THREE.Mesh>();

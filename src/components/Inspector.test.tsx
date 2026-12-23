@@ -25,7 +25,7 @@ describe('direct navigation to an overlapped support fixture', () => {
   const fixtures = [table, stove];
   const noop=()=>{};
   function markup(child:Fixture, children:Fixture[], readOnly=false) {
-    return renderToStaticMarkup(<Inspector readOnly={readOnly} zones={[]} fixtures={children} obstacles={[]} walls={[]} openings={[]} ceilings={[]} materials={[]} selection={{type:'fixture',id:child.id}} onSelectSupportFixture={noop} onRepeatFurniture={noop} onUpdateZone={noop} onUpdateFixture={noop} onUpdateObstacle={noop} onUpdateWall={noop} onUpdateOpening={noop} onUpdateCeiling={noop} onAddFixture={noop} onAddAssetPreset={noop} onAddObstacle={noop} onAddWall={noop} onAddOpening={noop} onAddCeiling={noop} onDuplicate={noop} onDelete={noop}/>);
+    return renderToStaticMarkup(<Inspector readOnly={readOnly} zones={[]} fixtures={children} obstacles={[]} walls={[]} openings={[]} ceilings={[]} materials={[]} selection={{type:'fixture',id:child.id}} onSelectSupportFixture={noop} onChangeFixtureSupport={noop} onRepeatFurniture={noop} onUpdateZone={noop} onUpdateFixture={noop} onUpdateObstacle={noop} onUpdateWall={noop} onUpdateOpening={noop} onUpdateCeiling={noop} onAddFixture={noop} onAddAssetPreset={noop} onAddObstacle={noop} onAddWall={noop} onAddOpening={noop} onAddCeiling={noop} onDuplicate={noop} onDelete={noop}/>);
   }
   it('resolves the authored parent without changing any design fields',()=>{
     const before=JSON.stringify(fixtures);
@@ -34,6 +34,18 @@ describe('direct navigation to an overlapped support fixture', () => {
     expect(JSON.stringify(fixtures)).toBe(before);
     expect(markup(stove,fixtures)).toContain('支持什器を選択');
     expect(markup({...stove,locked:true},[table,{...stove,locked:true}])).toContain('支持什器を選択');
+  });
+  it('offers exact-ID support change and same-plane reposition for existing tabletop fixtures',()=>{
+    const sameName={...table,id:'other-table'};
+    const ui=markup(stove,[table,sameName,stove]);
+    expect(ui).toContain('aria-label="設置先"');
+    expect(ui).toContain('aria-label="台上を再配置"');
+    expect(ui).toContain(`value="${table.id}"`);
+    expect(ui).toContain('value="other-table"');
+    expect(ui).toContain('X');
+    expect(ui).toContain('other-table'.slice(-6));
+    expect(ui).toContain('支持面未設定（仮配置）');
+    expect(ui).toContain('設備クリアランスや耐荷重の確認ではありません');
   });
   it('exposes the available countertop explicitly in the catalog without changing selection',()=>{
     const ui=markup(stove,fixtures);

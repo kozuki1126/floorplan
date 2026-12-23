@@ -1516,14 +1516,13 @@ it('enlarges usage swatches within their existing lanes without shifting the lab
     expect(footer).toHaveLength(kinds.length);
     footer.forEach((m,i)=>{
       const sample=m[1]!,label=m[2]!,size=n(sample,'width');
-      expect(size).toBeGreaterThanOrEqual(12);expect(size).toBeLessThanOrEqual(18);
-      expect(n(sample,'height')).toBe(size);
-      expect(n(sample,'x')+size).toBeCloseTo(90+i*118+12,6);
-      expect(n(label,'x')).toBe(90+i*118+17);
+      expect(size).toBe(18);expect(n(sample,'height')).toBe(18);
       expect(n(label,'x')-n(sample,'x')-size).toBeCloseTo(5,6);
+      const text=['厨房','バックヤード','サービスカウンター','トイレ','出入口'][i]!;
+      const end=n(label,'x')+auditScheduleTextWidth(text,14);
+      expect(end).toBeLessThanOrEqual(1320);
+      if(i+1<footer.length)expect(n(footer[i+1]![1]!,'x')-end).toBeGreaterThanOrEqual(7.9);
     });
-    expect(n(footer[0]![1]!,'width')).toBe(18);
-    expect(n(footer[3]![1]!,'width')).toBe(12);
   }
   expect(preview).toMatch(/data-print-zone-kind="kitchen" data-print-zone-swatch="schedule"[^>]+fill="url\(#plan-gray-zone-kitchen\)"/);
   expect(preview).toMatch(/data-print-zone-kind="restroom" data-print-zone-swatch="footer"[^>]+fill="url\(#plan-gray-zone-restroom\)"/);
@@ -1545,4 +1544,20 @@ it('uses spare wide-sheet margin for registered fixture specs and surface suppor
   expect(panelX-right).toBeGreaterThanOrEqual(18-1e-6);
   const narrow=buildPlanSvg(floorplan({project:{...project,frontage:18,depth:8},fixtures:[table,chair,pos]}));
   expect(narrow).not.toContain('data-role="registered-fixture-schedule"');
+});
+
+it('groups same SKU and dimensions even with different fixture type IDs, but separates each support and phase',()=>{
+  const table:Fixture={...fixture,id:'group-table',name:'台A',kind:'table4',assetPresetId:'ikea-sandsberg-09420394-black',manufacturer:'IKEA',model:'SANDSBERG',width:1.1,depth:.67,height:.75,x:2,y:4,rotation:0,phase:'new'};
+  const chair:Fixture={...fixture,id:'group-chair',name:'独立椅子',kind:'chair',width:.48,depth:.52,height:.85,x:3.2,y:4,rotation:0,phase:'new'};
+  const pos:Fixture={...fixture,id:'group-pos',name:'POS',kind:'register',assetPresetId:'teraoka-web3800p-g3-customer104',manufacturer:'寺岡精工',model:'Web3800P G3',fixtureTypeId:'unique-1',width:.36,depth:.368,height:.332,x:2.2,y:4.05,rotation:0,placementMode:'surface',supportFixtureId:table.id,phase:'new'};
+  const twin={...pos,id:'group-pos-2',fixtureTypeId:'unique-2',x:2.6};
+  const existing:Fixture={...pos,id:'group-pos-old',phase:'existing'};
+  const otherSupport:Fixture={...table,id:'other-support',assetPresetId:undefined,kind:'counter',name:'別支持台',x:5,y:5};
+  const otherPos={...pos,id:'group-pos-other',supportFixtureId:otherSupport.id,x:5.1,y:5.1};
+  const grouped=buildPlanSvg(floorplan({fixtures:[table,chair,{...chair,id:'group-chair-2',x:4.3},pos,twin,existing,otherSupport,otherPos]}));
+  expect(grouped).toContain('data-role="registered-fixture-schedule" data-visible-count="7" data-total-count="7" data-visible-group-count="5" data-total-group-count="5"');
+  expect(grouped).toContain('登録寸法 7/7点・5組（mm）');
+  expect(grouped.match(/data-quantity="2"/g)).toHaveLength(2);
+  expect(grouped).toContain('載置: 別支持台');
+  expect(grouped).toContain('data-phase="existing"');
 });

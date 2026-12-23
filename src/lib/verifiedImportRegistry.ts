@@ -28,6 +28,10 @@ const sandsbergChair = { presetId: 'ikea-sandsberg-chair-80605430-black', revisi
 const teraoka104 = { presetId: 'teraoka-web3800p-g3-customer104', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 360, depth: 368, height: 332 }), placementMode: 'surface' as const };
 const common = { fidelity: Object.freeze({ dimensions: 'manufacturer-listing-verified' }), coordinateSystem: Object.freeze({ anchor: 'support-plane-centered' }) };
 const VERIFIED_NATIVE_ASSETS: readonly VerifiedNativeAsset[] = Object.freeze([
+  // Independent revised printer placement: same registered envelope; retain earlier candidate identity.
+  Object.freeze({ ...common, ...teraoka104, revision: '0.1.1', lod: 'near' as const, byteLength: 79624, sha256: '0b71fab462760c3faebbb373432557f3b13aaff05d8527db50c98e62c89ae13e' }),
+  Object.freeze({ ...common, ...teraoka104, revision: '0.1.1', lod: 'mid' as const, byteLength: 24444, sha256: 'ef048a465283e618dd74f7cad303469e387d67afa95466cda4bd5218e0bf6612' }),
+  Object.freeze({ ...common, ...teraoka104, revision: '0.1.1', lod: 'far' as const, byteLength: 10748, sha256: '1935e24f20f4399c610928cd34ff5dd1413fa42cfc51399aeb71407854bd74a3' }),
   Object.freeze({ ...common, ...teraoka104, lod: 'near' as const, byteLength: 79316, sha256: '3e6808bee65edd118e57166edeaeef2df8e0da90311749598a4da1480a07353c' }),
   Object.freeze({ ...common, ...teraoka104, lod: 'mid' as const, byteLength: 24008, sha256: 'bdfdabe6a09a2528ddd6ebabb4a41d9b4ca0cc3a277edda9cdd54a42c30e7f32' }),
   Object.freeze({ ...common, ...teraoka104, lod: 'far' as const, byteLength: 10696, sha256: '19cd672c686f76798e3023a109cb1051f9cdb8ee281b757ff846e090977f35e2' }),

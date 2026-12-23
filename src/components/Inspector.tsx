@@ -20,7 +20,7 @@ import type {
   ZoneKind,
 } from '../types';
 import { formatArea, zoneArea } from '../lib/geometry';
-import { fixturePlacementMode, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable, placeFixtureOnSupport } from '../lib/fixturePlacement';
+import { fixturePlacementMode, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable } from '../lib/fixturePlacement';
 import { createZoneShapePreset2D, type ZoneShapePreset2D } from '../lib/zoneShapePresets2D';
 import { LengthInput } from './LengthInput';
 import { builtinManifestForPreset } from '../lib/builtinAssets';
@@ -48,6 +48,14 @@ export function resolveInspectorSupportFixture(child: Fixture | undefined, fixtu
   return support && hasGroundedGeometricSupport(child, fixtures) ? support : undefined;
 }
 
+/** The option value is always the exact fixture id; disambiguate identical display names visually. */
+function supportOptionLabel(support: Fixture, options: Fixture[]): string {
+  const sameName=options.filter(item=>item.name===support.name);
+  if(sameName.length<2)return `${support.name}の天板`;
+  const sameLocation=sameName.filter(item=>mm(item.x)===mm(support.x)&&mm(item.y)===mm(support.y));
+  return `${support.name}の天板（X${mm(support.x)} / Y${mm(support.y)}mm${sameLocation.length>1?' / '+support.id.slice(-6):''}）`;
+}
+
 interface InspectorProps {
   readOnly: boolean;
   readOnlyReason?: 'viewing' | 'level-lock' | 'processing';
@@ -61,6 +69,7 @@ interface InspectorProps {
   selection: Selection;
   selectedCount?: number;
   onSelectSupportFixture?: (childId: string, supportId: string) => void;
+  onChangeFixtureSupport?: (childId: string, targetId: string | null) => void;
   onBulkAlign?: (axis: 'left' | 'top' | 'center-x' | 'center-y') => void;
   onBulkLock?: () => void;
   onBulkDelete?: () => void;
@@ -94,6 +103,7 @@ export function Inspector({
   selection,
   selectedCount = selection ? 1 : 0,
   onSelectSupportFixture,
+  onChangeFixtureSupport: commitChangeFixtureSupport,
   onBulkAlign: commitBulkAlign,
   onBulkLock: commitBulkLock,
   onBulkDelete: commitBulkDelete,
@@ -135,10 +145,12 @@ export function Inspector({
   const onAddCeiling = guardMutation(commitAddCeiling);
   const onDuplicate = guardMutation(commitDuplicate);
   const onRepeatFurniture = guardMutation(commitRepeatFurniture);
+  const onChangeFixtureSupport = guardMutation(commitChangeFixtureSupport);
   const onDelete = guardMutation(commitDelete);
   const zone = selection?.type === 'zone' ? zones.find((z) => z.id === selection.id) : undefined;
   const fixture = selection?.type === 'fixture' ? fixtures.find((f) => f.id === selection.id) : undefined;
-  const supportOptions = fixture ? fixtures.filter((candidate) => candidate.id !== fixture.id && isSupportFixture(candidate)) : [];
+  const supportOptions = fixture ? fixtures.filter(candidate => candidate.id !== fixture.id && candidate.levelId === fixture.levelId
+    && isSupportFixture(candidate) && (fixturePlacementMode(candidate)==='floor' || hasGroundedGeometricSupport(candidate,fixtures))) : [];
   const selectedSupportFixture = resolveInspectorSupportFixture(fixture, fixtures);
   const obstacle = selection?.type === 'obstacle' ? obstacles.find((o) => o.id === selection.id) : undefined;
   const wall = selection?.type === 'wall' ? walls.find((item) => item.id === selection.id) : undefined;
@@ -592,6 +604,14 @@ export function Inspector({
                   支持什器を選択
                 </button>
               )}
+              {commitChangeFixtureSupport && (
+                <button type="button" className="secondary" aria-label="台上を再配置"
+                  title="現在の支持什器内の重ならない空き位置を探します。"
+                  disabled={readOnly || fixture.locked || selectedCount > 1}
+                  onClick={() => onChangeFixtureSupport(fixture.id,selectedSupportFixture.id)}>
+                  台上を再配置
+                </button>
+              )}
             </>
           ) : fixture.supportFixtureId ? (
             <p className="hint" role="status">支持什器を確認できません。設置先を見直してください。</p>
@@ -665,20 +685,19 @@ export function Inspector({
             <label className="field">
               <span>設置先</span>
               <select
+                aria-label="設置先"
                 value={fixture.supportFixtureId ?? ''}
-                onChange={(event) => {
-                  const support = supportOptions.find((candidate) => candidate.id === event.target.value);
-                  onUpdateFixture(
-                    fixture.id,
-                    support ? placeFixtureOnSupport(fixture, support) : { supportFixtureId: undefined },
-                  );
-                }}
+                disabled={!commitChangeFixtureSupport || readOnly || fixture.locked || selectedCount > 1}
+                onChange={(event)=>onChangeFixtureSupport(fixture.id,event.target.value||null)}
               >
-                <option value="">床置き</option>
+                <option value="">支持面未設定（仮配置）</option>
+                {fixture.supportFixtureId && !supportOptions.some(item=>item.id===fixture.supportFixtureId) &&
+                  <option value={fixture.supportFixtureId} disabled>元の支持面（無効）</option>}
                 {supportOptions.map((support) => (
-                  <option key={support.id} value={support.id}>{support.name}の天板</option>
+                  <option key={support.id} value={support.id}>{supportOptionLabel(support,supportOptions)}</option>
                 ))}
               </select>
+              <small className="hint">支持面内の非重複位置を探します。設備クリアランスや耐荷重の確認ではありません。</small>
             </label>
           )}
           <label className="field">
@@ -827,7 +846,7 @@ export function Inspector({
               <span>卓上設置先</span>
               <select aria-label="卓上設置先" value={explicitCatalogSupport?.id ?? ''} disabled={readOnly} onChange={event=>setCatalogSupportId(event.target.value)}>
                 <option value="">自動（{selectedCatalogSupport ? selectedCatalogSupport.name : '支持台未選択'}）</option>
-                {catalogSupports.map(support=><option key={support.id} value={support.id}>{support.name}の天板</option>)}
+                {catalogSupports.map(support=><option key={support.id} value={support.id}>{supportOptionLabel(support,catalogSupports)}</option>)}
               </select>
             </label>
             <p className="hint">卓上機器だけに適用します。指定台の空き位置を探し、収まらない場合は追加しません。</p>

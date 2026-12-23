@@ -2325,19 +2325,28 @@ export function buildPlanSvg(document: FloorplanDocument, options: PlanSvgOption
     if(registered.length && panelW>=240){
       const priority=(f:Fixture)=> f.kind==='chair'||isTableOnlyFixture(f)||f.placementMode==='surface'?0:1;
       const candidates=[...registered].sort((a,b)=>priority(a)-priority(b)||a.id.localeCompare(b.id));
-      const rows:string[]=[];
-      let y=panelY+44;
+      // Quantity groups describe the entered dimensions and mounting identity, not a
+      // manufacturer certification or a particular rendered asset revision.
+      const groups=new Map<string,Fixture[]>();
       for(const f of candidates){
+        const customType=f.assetPresetId||f.kind==='chair'?null:f.fixtureTypeId??null;
+        const key=JSON.stringify([f.kind,f.assetPresetId??null,customType,f.manufacturer??null,f.model??null,(!f.manufacturer||!f.model)?f.name:null,f.width,f.depth,f.height??null,f.placementMode??'floor',f.supportFixtureId??null,f.phase??'new']);
+        const group=groups.get(key);if(group)group.push(f);else groups.set(key,[f]);
+      }
+      const rows:string[]=[];let visibleCount=0;
+      let y=panelY+44;
+      for(const members of groups.values()){
+        const f=members[0]!;
         const name=[f.manufacturer,f.model].filter(Boolean).join(' ')||f.name||f.assetPresetId||f.kind;
-        const dims=`W${Math.round(f.width*1000)} × D${Math.round(f.depth*1000)} × H${f.height!==undefined&&Number.isFinite(f.height)?Math.round(f.height*1000):'未設定'}`;
+        const dims=`W${Math.round(f.width*1000)} × D${Math.round(f.depth*1000)} × H${f.height!==undefined&&Number.isFinite(f.height)?Math.round(f.height*1000):'未設定'}${members.length>1?` · ${members.length}点`:''}${f.phase==='existing'?' · 既存':''}`;
         const support=f.placementMode==='surface'?`載置: ${fixtures.find(s=>s.id===f.supportFixtureId)?.name||'台未設定'}`:'';
         const lines=[...wrapScheduleText(name,panelW-24,MIN_PRINT_TEXT),...wrapScheduleText(dims,panelW-24,MIN_PRINT_TEXT),...(support?wrapScheduleText(support,panelW-24,MIN_PRINT_TEXT):[])];
         const rowH=lines.length*18+10;
         if(y+rowH>maxPanelBottom-8)break;
-        rows.push(`<g data-role="registered-fixture-row" data-fixture-id="${esc(f.id)}" data-fixture-name="${esc(name)}" data-fixture-placement="${f.placementMode??'floor'}">${lines.map((line,i)=>`<text x="${panelX+12}" y="${y+i*18}" font-size="${MIN_PRINT_TEXT}"${i===0?' font-weight="bold"':''} fill="#414c53">${esc(line.text)}</text>`).join('')}</g>`);
-        y+=rowH;
+        rows.push(`<g data-role="registered-fixture-row" data-fixture-id="${esc(f.id)}" data-fixture-ids="${esc(JSON.stringify(members.map(m=>m.id)))}" data-quantity="${members.length}" data-phase="${f.phase??'new'}" data-fixture-name="${esc(name)}" data-fixture-placement="${f.placementMode??'floor'}">${lines.map((line,i)=>`<text x="${panelX+12}" y="${y+i*18}" font-size="${MIN_PRINT_TEXT}"${i===0?' font-weight="bold"':''} fill="#414c53">${esc(line.text)}</text>`).join('')}</g>`);
+        visibleCount+=members.length;y+=rowH;
       }
-      if(rows.length)parts.push(`<g data-role="registered-fixture-schedule" data-visible-count="${rows.length}" data-total-count="${registered.length}"><rect data-role="registered-fixture-schedule-background" x="${panelX}" y="${panelY}" width="${panelW}" height="${y-panelY+6}" rx="6" fill="#ffffff" stroke="#aeb7b4"/><text x="${panelX+12}" y="${panelY+22}" font-size="${MIN_PRINT_TEXT}" font-weight="bold" fill="#26332d">登録什器寸法 ${rows.length}/${registered.length}（mm）</text>${rows.join('')}</g>`);
+      if(rows.length)parts.push(`<g data-role="registered-fixture-schedule" data-visible-count="${visibleCount}" data-total-count="${registered.length}" data-visible-group-count="${rows.length}" data-total-group-count="${groups.size}"><rect data-role="registered-fixture-schedule-background" x="${panelX}" y="${panelY}" width="${panelW}" height="${y-panelY+6}" rx="6" fill="#ffffff" stroke="#aeb7b4"/><text x="${panelX+12}" y="${panelY+22}" font-size="${MIN_PRINT_TEXT}" font-weight="bold" fill="#26332d">登録寸法 ${visibleCount}/${registered.length}点${visibleCount===registered.length?`・${rows.length}組`: ''}（mm）</text>${rows.join('')}</g>`);
     }
   }
 
@@ -2357,16 +2366,20 @@ export function buildPlanSvg(document: FloorplanDocument, options: PlanSvgOption
   // 凡例
   const kinds = Array.from(new Set(zones.map((zone) => zone.kind)));
   parts.push(`<g font-size="${MIN_PRINT_TEXT}" fill="#414c53">`);
-  kinds.slice(0, 10).forEach((kind, index) => {
-    const lx = MARGIN + 20 + index * 118;
-    const zone = zones.find((z) => z.kind === kind);
-    const previousLabelWidth = index ? estimateScheduleTextWidth(zoneKindLabel(kinds[index-1]!), MIN_PRINT_TEXT) : 0;
-    const extension = index===0 ? 6 : Math.min(6,Math.max(0,118-17-previousLabelWidth-4));
-    const sampleSize = 12+extension;
+  const legendKinds=kinds.slice(0,10);
+  const legendStart=MARGIN+14, legendEnd=VIEW_W-MARGIN-12;
+  const minimumCells=legendKinds.map(kind=>23+estimateScheduleTextWidth(zoneKindLabel(kind),MIN_PRINT_TEXT)+8);
+  const preferredCells=minimumCells.map(w=>Math.max(118,w));
+  const cellWidths=preferredCells.reduce((a,b)=>a+b,0)<=legendEnd-legendStart?preferredCells:minimumCells;
+  let legendX=legendStart;
+  legendKinds.forEach((kind,index)=>{
+    const zone=zones.find(z=>z.kind===kind);
+    const label=zoneKindLabel(kind);
     parts.push(
-      `<rect data-print-zone-kind="${esc(kind)}" data-print-zone-swatch="footer" x="${lx-extension}" y="${tbY+102-sampleSize/2}" width="${sampleSize}" height="${sampleSize}" fill="${safeColor(zone?.color ?? '#ccc')}" fill-opacity="0.7" stroke="#4c5a52"/>`,
-      `<text x="${lx + 17}" y="${tbY + 107}">${zoneKindLabel(kind)}</text>`,
+      `<rect data-print-zone-kind="${esc(kind)}" data-print-zone-swatch="footer" x="${legendX}" y="${tbY+93}" width="18" height="18" fill="${safeColor(zone?.color??'#ccc')}" fill-opacity="0.7" stroke="#4c5a52"/>`,
+      `<text x="${legendX+23}" y="${tbY+107}">${esc(label)}</text>`,
     );
+    legendX+=cellWidths[index]!;
   });
   parts.push('</g>', '</svg>');
   return parts.join('\n');

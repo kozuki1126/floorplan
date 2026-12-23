@@ -457,7 +457,7 @@ export function planSurfaceFixtureOnSupport(fixture: Fixture, support: Fixture, 
   const accept = (dx:number,dy:number): Fixture | undefined => {
     const candidate = {...centered,x:round(centered.x + dx*Math.cos(angle)-dy*Math.sin(angle)),
       y:round(centered.y + dx*Math.sin(angle)+dy*Math.cos(angle))};
-    if (!hasGroundedGeometricSupport(candidate,[...fixtures,candidate])) return undefined;
+    if (!hasGroundedGeometricSupport(candidate,[...fixtures.filter(item=>item.id!==candidate.id),candidate])) return undefined;
     const polygon=fixturePolygon(candidate);
     return siblings.every(other=>polygonIntersectionArea(polygon,other)<=1e-5) ? candidate : undefined;
   };
@@ -478,6 +478,27 @@ export function planSurfaceFixtureOnSupport(fixture: Fixture, support: Fixture, 
     }
   }
   return undefined;
+}
+
+export type SurfaceSupportChange = {ok:true; changed:boolean; fixtures:Fixture[]} | {ok:false};
+/** Authored support change or explicit same-support re-placement. The pure planning phase never
+ * drops a failed child onto the floor and never changes its model, type or physical dimensions. */
+export function planExistingSurfaceSupportChange(fixtures: Fixture[], childId: string, targetId: string | null, levelId: string): SurfaceSupportChange {
+  const child=fixtures.find(item=>item.id===childId&&item.levelId===levelId);
+  if(!child||child.locked||child.phase==='demolish'||!isSurfacePlaceable(child))return {ok:false};
+  if(targetId===null){
+    if(!child.supportFixtureId)return {ok:true,changed:false,fixtures};
+    return {ok:true,changed:true,fixtures:applyFixturePatch(fixtures,child.id,{supportFixtureId:undefined},levelId)};
+  }
+  const target=fixtures.find(item=>item.id===targetId&&item.levelId===levelId);
+  if(!target||target.id===child.id)return {ok:false};
+  const placed=planSurfaceFixtureOnSupport(child,target,fixtures);
+  if(!placed)return {ok:false};
+  if(child.supportFixtureId===target.id&&child.x===placed.x&&child.y===placed.y&&child.rotation===placed.rotation)
+    return {ok:true,changed:false,fixtures};
+  const updated=applyFixturePatch(fixtures,child.id,{x:placed.x,y:placed.y,rotation:placed.rotation,supportFixtureId:target.id},levelId);
+  if(updated.find(item=>item.id===child.id)?.supportFixtureId!==target.id)return {ok:false};
+  return {ok:true,changed:true,fixtures:updated};
 }
 
 /** One bounded repeat operation; no authored change until every copy has a valid placement.
@@ -1991,6 +2012,23 @@ export default function App() {
     commit(removeUnderlayReference(current, id, resolvedActiveLevelId));
   }, [activeLevelIsLocked, commit, resolvedActiveLevelId]);
 
+  const handleChangeFixtureSupport = useCallback((childId:string,targetId:string|null) => {
+    if(activeLevelIsLocked()||selection?.type!=='fixture'||selection.id!==childId)return;
+    const current=presentRef.current;
+    const result=planExistingSurfaceSupportChange(current.fixtures,childId,targetId,resolvedActiveLevelId);
+    if(!result.ok){
+      void showAlert({
+        title:'支持什器への再配置ができません',
+        message:'指定した支持面が無効、または既存卓上機器と重ならない空き位置を見つけられませんでした。',
+        impact:'元の設置先、寸法、位置、3Dモデルは変更していません。',
+        recovery:'別の支持什器を選択するか、台上の空きスペースを確保してください。',
+        tone:'warning',
+      });
+      return;
+    }
+    if(result.changed)void commit({fixtures:result.fixtures});
+  },[activeLevelIsLocked,commit,resolvedActiveLevelId,selection,showAlert]);
+
   const handleRepeatFurniture = useCallback((count: number) => {
     if (activeLevelIsLocked() || selection?.type !== 'fixture') return;
     const current = presentRef.current;
@@ -2865,6 +2903,7 @@ export default function App() {
                 selection={selection}
                 selectedCount={selections.length}
                 onSelectSupportFixture={handleSelectSupportFixture}
+                onChangeFixtureSupport={handleChangeFixtureSupport}
                 onBulkAlign={handleBulkAlign}
                 onBulkLock={handleBulkLock}
                 onBulkDelete={handleBulkDelete}

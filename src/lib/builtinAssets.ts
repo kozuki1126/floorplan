@@ -1,3 +1,5 @@
+import teraoka104ImprovedNearUrl from '../assets/builtin/teraoka-web3800p-g3-customer104-v0.1.1-near.glb?inline';
+import teraoka104ImprovedFarUrl from '../assets/builtin/teraoka-web3800p-g3-customer104-v0.1.1-far.glb?inline';
 import teraoka104NearUrl from '../assets/builtin/teraoka-web3800p-g3-customer104-v0.1.0-near.glb?inline';
 import teraoka104FarUrl from '../assets/builtin/teraoka-web3800p-g3-customer104-v0.1.0-far.glb?inline';
 import chairImprovedNearUrl from '../assets/builtin/ikea-sandsberg-chair-80605430-black-v0.1.3-near.glb?inline';
@@ -40,8 +42,10 @@ function record(presetId:string,lod:VerifiedNativeAsset['lod'],name:string,url:s
   };
 }
 const records=Object.freeze([
-  record('teraoka-web3800p-g3-customer104','near','Web3800P G3 10.4型（組込・実寸独自モデル・要支持面）',teraoka104NearUrl),
-  record('teraoka-web3800p-g3-customer104','far','Web3800P G3 10.4型（組込・軽量独自モデル・要支持面）',teraoka104FarUrl),
+  record('teraoka-web3800p-g3-customer104','near','Web3800P G3 10.4型（組込・実寸独自モデル・要支持面）',teraoka104ImprovedNearUrl,'0.1.1'),
+  record('teraoka-web3800p-g3-customer104','far','Web3800P G3 10.4型（組込・軽量独自モデル・要支持面）',teraoka104ImprovedFarUrl,'0.1.1'),
+  record('teraoka-web3800p-g3-customer104','near','Web3800P G3 10.4型（旧外観・要支持面）',teraoka104NearUrl,'0.1.0'),
+  record('teraoka-web3800p-g3-customer104','far','Web3800P G3 10.4型（旧軽量・要支持面）',teraoka104FarUrl,'0.1.0'),
   record('ikea-sandsberg-chair-80605430-black','near','SANDSBERG 806.054.30（組込・実寸独自モデル・椅子）',chairImprovedNearUrl,'0.1.3'),
   record('ikea-sandsberg-chair-80605430-black','near','SANDSBERG 806.054.30（旧外観・実寸独自モデル）',chairBakedNearUrl,'0.1.2'),
   record('ikea-sandsberg-chair-80605430-black','far','SANDSBERG 806.054.30（組込・軽量独自モデル・椅子）',chairBakedFarUrl,'0.1.2'),

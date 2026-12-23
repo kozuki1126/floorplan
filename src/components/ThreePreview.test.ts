@@ -461,6 +461,15 @@ describe('ThreePreview deterministic capture camera', () => {
     expect(horizontalMarginPixels).toBeGreaterThanOrEqual(48);
   });
 
+  it('opens only an explicitly identified front wall while retaining side, rear, unknown and oblique faces, then restores regular camera behavior',()=>{
+    const normals=[[0,1],[1,0],[0,-1],[.6,.8],undefined];
+    const walls=normals.map((normal,i)=>{const mesh=box('w'+i,new THREE.MeshStandardMaterial({color:'#ffffff'}));mesh.userData={shellCutaway:true,cutawayNormal:normal,cutawayBaseCastShadow:true};mesh.castShadow=true;return mesh;});
+    const camera=new THREE.PerspectiveCamera(42,1,.1,100);camera.position.set(5,5,5);camera.lookAt(0,0,0);
+    const targets=walls.map(object=>({object}));updateArchitecturalCutaway(targets,camera,'iso',new THREE.Vector3(),true);
+    expect(walls.map(w=>w.visible)).toEqual([false,true,true,true,true]);expect(walls.map(w=>w.castShadow)).toEqual([false,true,true,true,true]);
+    updateArchitecturalCutaway(targets,camera,'top',new THREE.Vector3(),false);expect(walls.every(w=>w.visible)).toBe(true);walls.forEach(disposeTree);
+  });
+
   it('cuts the camera-facing storefront in walk mode while retaining side walls', () => {
     const front = box('front', new THREE.MeshStandardMaterial({ color: '#ffffff' }));
     const side = box('side', new THREE.MeshStandardMaterial({ color: '#ffffff' }));
@@ -7200,6 +7209,14 @@ describe('practical bounded native viewport priority', () => {
     const posFixture={...createFixture('register',2,2,'active'),id:'pos-native',x:1.5,y:1.3,width:.36,depth:.368,height:.332,assetPresetId:'teraoka-web3800p-g3-customer104',fixtureTypeId:posType.id,placementMode:'surface' as const,supportFixtureId:support.id};
     const posRequest=fastBuiltinFixtureImportRequests([support,posFixture],[posType],[pos],'active');
     expect(posRequest).toHaveLength(1);expect(posRequest[0].asset?.storageKey).toBe(builtinAssetForPreset('teraoka-web3800p-g3-customer104','far')?.storageKey);
+    const oldPos=builtinAssetForPreset('teraoka-web3800p-g3-customer104','near','0.1.0')!;
+    const historicalPosType={...posType,id:'old-pos-type',assetModelId:oldPos.id};
+    const historicalPosFixture={...posFixture,id:'old-pos-native',x:1.95,fixtureTypeId:historicalPosType.id};
+    const mixedPos=fastBuiltinFixtureImportRequests([support,posFixture,historicalPosFixture],[posType,historicalPosType],[pos,oldPos],'active');
+    expect(mixedPos).toHaveLength(2);
+    expect(mixedPos.find(r=>r.fixture.id===posFixture.id)?.asset?.storageKey).toBe(builtinAssetForPreset('teraoka-web3800p-g3-customer104','far','0.1.1')?.storageKey);
+    expect(mixedPos.find(r=>r.fixture.id===historicalPosFixture.id)?.asset?.storageKey).toBe(builtinAssetForPreset('teraoka-web3800p-g3-customer104','far','0.1.0')?.storageKey);
+    expect(mixedPos.reduce((n,r)=>n+(r.asset?.byteLength??0),0)).toBe(21444);
     expect(fastBuiltinFixtureImportRequests([posFixture],[posType],[pos],'active')).toEqual([]);
     expect(fastBuiltinFixtureImportRequests([support,{...posFixture,placementMode:'floor'}],[posType],[pos],'active')).toEqual([]);
     // The authoritative detailed/export path continues using the original linked near media.
@@ -7236,6 +7253,7 @@ describe('published native-scale original model assets', () => {
     ['', 'ikea-sandsberg-chair-80605430-black-v0.1.3-near.glb', 'ikea-sandsberg-chair-80605430-black', 0.39, 0.47, 0.77, 'floor'],
     ['', 'ikea-sandsberg-chair-80605430-black-v0.1.2-far.glb', 'ikea-sandsberg-chair-80605430-black', 0.39, 0.47, 0.77, 'floor'],
     ['', 'teraoka-web3800p-g3-customer104-v0.1.0-far.glb', 'teraoka-web3800p-g3-customer104', .36, .368, .332, 'surface'],
+    ['', 'teraoka-web3800p-g3-customer104-v0.1.1-far.glb', 'teraoka-web3800p-g3-customer104', .36, .368, .332, 'surface'],
   ] as const)('authenticates archived %s / %s and retains native scale', async (archive, member, presetId, width, depth, height, placementMode) => {
     const explicitRevision=/-v(\d+\.\d+\.\d+)-(?:near|far)\.glb$/.exec(member)?.[1];
     const buffer = archive ? await originalGlb(archive, member) : await (await getBuiltinAssetBlob(builtinAssetForPreset(presetId,member.endsWith('-near.glb')?'near':'far',explicitRevision)!.storageKey))!.arrayBuffer();

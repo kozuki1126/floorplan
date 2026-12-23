@@ -15,6 +15,7 @@ import {
   decideNewFixturePlacement,
   planRepeatedFurniture,
   planSurfaceFixtureOnSupport,
+  planExistingSurfaceSupportChange,
   verifiedNativeFixtureMismatch,
   verifiedNativePlacementMismatch,
   decideBuiltinPresetAttachment,
@@ -361,5 +362,47 @@ describe('explicit countertop placement', () => {
     for(const invalid of [{...support,phase:'demolish' as const},{...support,levelId:'different'},{...support,placementMode:'surface' as const}]){
       expect(planSurfaceFixtureOnSupport(pos,invalid,[invalid])).toBeUndefined();
     }
+  });
+});
+
+
+describe('existing surface fixture support transaction',()=>{
+  const tableA={...createFixtureFromPreset(findAssetPreset('tanico-tre-wt180nb')!,3,3),id:'table-a',name:'同型作業台'};
+  const tableB={...createFixtureFromPreset(findAssetPreset('tanico-tre-wt180nb')!,6,3),id:'table-b',name:'同型作業台'};
+  const stove={...createFixtureFromPreset(findAssetPreset('maruzen-m822e')!,3,3),id:'child',fixtureTypeId:'native-stove-type'};
+  const placed=planSurfaceFixtureOnSupport(stove,tableA,[tableA])!;
+  const sibling=planSurfaceFixtureOnSupport({...createFixture('custom',6,3),id:'pos',width:.30,depth:.25,height:.30,placementMode:'surface'},tableB,[tableB])!;
+  it('repositions onto the exact target ID without overlap or physical/model mutation',()=>{
+    const fixtures=[tableA,tableB,placed,sibling];
+    const before=JSON.stringify(fixtures);
+    const result=planExistingSurfaceSupportChange(fixtures,stove.id,tableB.id,'level_ground');
+    expect(result.ok).toBe(true);
+    if(!result.ok)throw new Error('expected support change');
+    expect(result.changed).toBe(true);
+    const moved=result.fixtures.find(item=>item.id==='child')!;
+    expect(moved).toMatchObject({supportFixtureId:'table-b',width:stove.width,depth:stove.depth,height:stove.height,fixtureTypeId:'native-stove-type',assetPresetId:stove.assetPresetId});
+    expect(polygonIntersectionArea(fixturePolygon(moved),fixturePolygon(sibling))).toBeLessThanOrEqual(1e-5);
+    expect(JSON.stringify(fixtures)).toBe(before);
+    expect(planExistingSurfaceSupportChange(fixtures,stove.id,tableB.id,'level_ground')).toEqual(result);
+  });
+  it('does not commit a no-op or expose any partially detached result on failure',()=>{
+    const fixtures=[tableA,tableB,placed];
+    expect(planExistingSurfaceSupportChange(fixtures,stove.id,tableA.id,'level_ground')).toEqual({ok:true,changed:false,fixtures});
+    const failedBefore=JSON.stringify(fixtures);
+    for(const targetId of ['missing','child'])
+      expect(planExistingSurfaceSupportChange(fixtures,stove.id,targetId,'level_ground')).toEqual({ok:false});
+    const tiny={...tableB,width:stove.width,depth:stove.depth};
+    const blocker=planSurfaceFixtureOnSupport({...stove,id:'other-stove'},tiny,[tiny])!;
+    expect(planExistingSurfaceSupportChange([tableA,tiny,placed,blocker],stove.id,tiny.id,'level_ground')).toEqual({ok:false});
+    expect(planExistingSurfaceSupportChange([tableA,{...tableB,levelId:'other'},placed],stove.id,tableB.id,'level_ground')).toEqual({ok:false});
+    expect(JSON.stringify(fixtures)).toBe(failedBefore);
+  });
+  it('permits explicit detach without changing the existing native fixture dimensions or type',()=>{
+    const fixtures=[tableA,placed];
+    const result=planExistingSurfaceSupportChange(fixtures,stove.id,null,'level_ground');
+    expect(result.ok).toBe(true);
+    if(!result.ok)throw new Error('expected explicit detach');
+    expect(result.fixtures.find(item=>item.id==='child')).toEqual({...placed,supportFixtureId:undefined});
+    expect(planExistingSurfaceSupportChange(result.fixtures,stove.id,null,'level_ground')).toMatchObject({ok:true,changed:false});
   });
 });
