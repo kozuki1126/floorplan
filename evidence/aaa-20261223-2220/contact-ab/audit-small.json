@@ -1,0 +1,157 @@
+{
+  "sceneSha256": "bbc37d51b0f3a6bbbc802f4565c7c6da1a367270c226638d9bcb79fb261f3c15",
+  "sourceActive": false,
+  "fixtureCount": 2,
+  "geometry": "authored 3m x 3m rectangular slab, two nonoverlapping nominal floor fixtures",
+  "captures": {
+    "far": {
+      "pixels": 921600,
+      "changed": 1786,
+      "changedAtLeast6": 445,
+      "maxRGBDelta": 13,
+      "A2exact": true,
+      "A2byteExact": true,
+      "changedExtentYX": [
+        [
+          357,
+          457
+        ],
+        [
+          460,
+          624
+        ]
+      ],
+      "control": {
+        "fastBuiltinReadyCount": "2",
+        "fastBuiltinTriangles": "972",
+        "drawCalls": "25",
+        "renderedTriangles": "1836",
+        "enhancementUploadTextureCount": "3",
+        "fastBuiltinProofWebglError": "0",
+        "cameraFrameSafe": "true"
+      },
+      "candidate": {
+        "fastContactInstances": "2",
+        "fastBuiltinReadyCount": "2",
+        "fastBuiltinTriangles": "972",
+        "drawCalls": "26",
+        "renderedTriangles": "1932",
+        "enhancementUploadTextureCount": "3",
+        "fastBuiltinProofWebglError": "0",
+        "cameraFrameSafe": "true"
+      }
+    },
+    "iso": {
+      "pixels": 921600,
+      "changed": 7938,
+      "changedAtLeast6": 2201,
+      "maxRGBDelta": 13,
+      "A2exact": true,
+      "A2byteExact": true,
+      "changedExtentYX": [
+        [
+          344,
+          369
+        ],
+        [
+          554,
+          724
+        ]
+      ],
+      "control": {
+        "fastBuiltinReadyCount": "2",
+        "fastBuiltinTriangles": "972",
+        "drawCalls": "25",
+        "renderedTriangles": "1836",
+        "enhancementUploadTextureCount": "3",
+        "fastBuiltinProofWebglError": "0",
+        "cameraFrameSafe": "false"
+      },
+      "candidate": {
+        "fastContactInstances": "2",
+        "fastBuiltinReadyCount": "2",
+        "fastBuiltinTriangles": "972",
+        "drawCalls": "26",
+        "renderedTriangles": "1932",
+        "enhancementUploadTextureCount": "3",
+        "fastBuiltinProofWebglError": "0",
+        "cameraFrameSafe": "false"
+      }
+    },
+    "front": {
+      "pixels": 921600,
+      "changed": 10675,
+      "changedAtLeast6": 7076,
+      "maxRGBDelta": 18,
+      "A2exact": true,
+      "A2byteExact": true,
+      "changedExtentYX": [
+        [
+          473,
+          70
+        ],
+        [
+          575,
+          594
+        ]
+      ],
+      "control": {
+        "fastBuiltinReadyCount": "2",
+        "fastBuiltinTriangles": "972",
+        "drawCalls": "25",
+        "renderedTriangles": "1836",
+        "enhancementUploadTextureCount": "3",
+        "fastBuiltinProofWebglError": "0",
+        "cameraFrameSafe": "false"
+      },
+      "candidate": {
+        "fastContactInstances": "2",
+        "fastBuiltinReadyCount": "2",
+        "fastBuiltinTriangles": "972",
+        "drawCalls": "26",
+        "renderedTriangles": "1932",
+        "enhancementUploadTextureCount": "3",
+        "fastBuiltinProofWebglError": "0",
+        "cameraFrameSafe": "false"
+      }
+    },
+    "far-return": {
+      "pixels": 921600,
+      "changed": 1786,
+      "changedAtLeast6": 445,
+      "maxRGBDelta": 13,
+      "A2exact": true,
+      "A2byteExact": true,
+      "changedExtentYX": [
+        [
+          357,
+          457
+        ],
+        [
+          460,
+          624
+        ]
+      ],
+      "control": {
+        "fastBuiltinReadyCount": "2",
+        "fastBuiltinTriangles": "972",
+        "drawCalls": "25",
+        "renderedTriangles": "1836",
+        "enhancementUploadTextureCount": "3",
+        "fastBuiltinProofWebglError": "0",
+        "cameraFrameSafe": "true"
+      },
+      "candidate": {
+        "fastContactInstances": "2",
+        "fastBuiltinReadyCount": "2",
+        "fastBuiltinTriangles": "972",
+        "drawCalls": "26",
+        "renderedTriangles": "1932",
+        "enhancementUploadTextureCount": "3",
+        "fastBuiltinProofWebglError": "0",
+        "cameraFrameSafe": "true"
+      }
+    }
+  },
+  "limitations": "actual SwiftShader only; no actual GPU, no movement/section toggling/export tests; approximate shadow, small visual gain, +1 draw. Rejected for now."
+}
