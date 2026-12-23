@@ -23,6 +23,7 @@ import { formatArea, zoneArea } from '../lib/geometry';
 import { fixturePlacementMode, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable } from '../lib/fixturePlacement';
 import { createZoneShapePreset2D, type ZoneShapePreset2D } from '../lib/zoneShapePresets2D';
 import { LengthInput } from './LengthInput';
+import { formatLengthInput, type LengthInputUnit } from '../lib/units';
 import { builtinManifestForPreset } from '../lib/builtinAssets';
 
 /** A catalog label describes model availability, not the current viewport, installation or appearance. */
@@ -163,6 +164,7 @@ export function Inspector({
   const openingHostLocked = Boolean(openingHostWall?.locked);
   const openingEffectivelyLocked = Boolean(opening?.locked || openingHostLocked);
   const [repeatCount, setRepeatCount] = useState(3);
+  const [fixtureInputUnit, setFixtureInputUnit] = useState<LengthInputUnit>('m');
   const [catalogSupportId, setCatalogSupportId] = useState('');
   const catalogSupports = fixtures.filter(item => isSupportFixture(item) &&
     (fixturePlacementMode(item) === 'floor' || hasGroundedGeometricSupport(item, fixtures)));
@@ -632,6 +634,14 @@ export function Inspector({
             <span>概算単価</span>
             <div className="field-input"><input type="number" min={0} step={1000} value={fixture.unitCostYen ?? ''} placeholder="種別既定値" onChange={(event) => onUpdateFixture(fixture.id, { unitCostYen: event.target.value === '' ? undefined : Math.max(0, Number(event.target.value)) })} /><span className="unit">円</span></div>
           </label>
+          <label className="field">
+            <span>寸法入力単位</span>
+            <select aria-label="什器寸法の入力単位" value={fixtureInputUnit} onChange={event=>setFixtureInputUnit(event.target.value as LengthInputUnit)}>
+              <option value="m">m（メートル）</option>
+              <option value="mm">mm（ミリメートル）</option>
+            </select>
+          </label>
+          <p className="hint">数値のみは選択単位。m・cm・mmと四則演算も可。座標入力はグリッド間隔に依存しません。</p>
           <div className="field-grid">
             {(
               [
@@ -645,12 +655,13 @@ export function Inspector({
               <label className="field" key={key}>
                 <span>{label}</span>
                 <div className="field-input">
-                  <LengthInput value={key === 'height' ? fixture.height ?? 0 : fixture[key]} min={key === 'width' || key === 'depth' || key === 'height' ? 0.001 : undefined} onCommit={(value) => onUpdateFixture(fixture.id, { [key]: value })} />
-                  <span className="unit">m</span>
+                  <LengthInput value={key === 'height' ? fixture.height ?? 0 : fixture[key]} unit={fixtureInputUnit} min={key === 'width' || key === 'depth' || key === 'height' ? 0.001 : undefined} onCommit={(value) => onUpdateFixture(fixture.id, { [key]: value })} />
+                  <span className="unit">{fixtureInputUnit}</span>
                 </div>
               </label>
             ))}
           </div>
+          <p className="hint">X/Yは回転前の左上基準。中心 X {formatLengthInput(fixture.x+fixture.width/2,fixtureInputUnit)} / Y {formatLengthInput(fixture.y+fixture.depth/2,fixtureInputUnit)} {fixtureInputUnit}</p>
           <label className="field">
             <span>回転角度</span>
             <div className="field-input">

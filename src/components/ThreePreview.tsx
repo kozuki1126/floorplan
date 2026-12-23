@@ -2741,6 +2741,7 @@ const FAST_BUILTIN_PREVIEW_SPECS = Object.freeze([
   { presetId: 'teraoka-web3800p-g3-customer104', lod: 'far' as const, revision: '0.1.0', triangles: 88, draws: 4 },
   { presetId: 'panasonic-cslx903d2', lod: 'far' as const, revision: '0.1.2', triangles: 104, draws: 3 },
   { presetId: 'hoshizaki-rts120std', lod: 'far' as const, revision: '0.1.0', triangles: 308, draws: 6 },
+  { presetId: 'okamura-63y6am-za75', lod: 'far' as const, revision: '0.1.2', triangles: 440, draws: 1 },
 ]);
 
 /** Only a canonical linked bundled asset can request an optional fast preview; document metadata
@@ -3037,8 +3038,8 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
   const [transformMode, setTransformMode] = useState<TransformMode>('move');
   const [dragging, setDragging] = useState(false);
   const [cameraPreset, setCameraPresetState] = useState<CameraPreset>(() => initialCameraMemoryRef.current?.preset ?? 'iso');
-  const [frontWallCutaway,setFrontWallCutaway]=useState<'front'|'right'|'left'|null>(null);
-  const frontWallCutawayRef=useRef<'front'|'right'|'left'|null>(null);
+  const [frontWallCutaway,setFrontWallCutaway]=useState<'front'|'right'|'left'|'front-right'|null>(null);
+  const frontWallCutawayRef=useRef<'front'|'right'|'left'|'front-right'|null>(null);
   frontWallCutawayRef.current=interactionMode==='viewing'?frontWallCutaway:null;
   useEffect(()=>{invalidateRef.current();},[frontWallCutaway,interactionMode]);
   const [levelDisplayMode, setLevelDisplayMode] = useState<LevelDisplayMode>(() => readSessionLevelDisplayMode());
@@ -5922,7 +5923,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
         <button className={cameraPreset === 'iso' ? 'icon-tool active' : 'icon-tool'} type="button" aria-label="アイソメ表示" aria-pressed={cameraPreset === 'iso'} title="アイソメ（自動カットアウェイ）" onClick={() => setPreset('iso')}><Box size={15} /></button>
         <button className={cameraPreset === 'top' ? 'icon-tool active' : 'icon-tool'} type="button" aria-label="上面表示" aria-pressed={cameraPreset === 'top'} title="上面" onClick={() => setPreset('top')}><Scan size={15} /></button>
         <button className={cameraPreset === 'front' ? 'icon-tool active' : 'icon-tool'} type="button" aria-label="正面表示" aria-pressed={cameraPreset === 'front'} title="正面（自動カットアウェイ）" onClick={() => setPreset('front')}><View size={15} /></button>
-        {interactionMode==='viewing'&&cameraPreset!=='walk'&&<>{(['front','right','left'] as const).map(side=>{const label=side==='front'?'正面':side==='right'?'右側':'左側';const active=frontWallCutaway===side;return <button key={side} type="button" className={active?'icon-tool active':'icon-tool'} aria-label={`${label}壁のみ一時非表示`} aria-pressed={active} title={`${label}外壁のみ一時非表示（閲覧専用・図面やGLBは変更しません）`} data-front-wall-cutaway={side==='front'?(active?'active':'inactive'):undefined} data-side-wall-cutaway={side!=='front'?`${side}:${active?'active':'inactive'}`:undefined} onClick={()=>setFrontWallCutaway(value=>value===side?null:side)}><EyeOff size={15}/>{side!=='front'&&<span aria-hidden="true">{side==='right'?'右':'左'}</span>}</button>;})}</>}
+        {interactionMode==='viewing'&&cameraPreset!=='walk'&&<>{(['front','right','left','front-right'] as const).map(side=>{const label=side==='front'?'正面':side==='right'?'右側':side==='left'?'左側':'正面・右側';const active=frontWallCutaway===side;return <button key={side} type="button" className={active?'icon-tool active':'icon-tool'} aria-label={`${label}壁のみ一時非表示`} aria-pressed={active} title={`${label}外壁のみ一時非表示（閲覧専用・図面やGLBは変更しません）`} data-front-wall-cutaway={side==='front'?(active?'active':'inactive'):undefined} data-side-wall-cutaway={side!=='front'?`${side}:${active?'active':'inactive'}`:undefined} onClick={()=>setFrontWallCutaway(value=>value===side?null:side)}><EyeOff size={15}/>{side!=='front'&&<span aria-hidden="true">{side==='right'?'右':side==='left'?'左':'角'}</span>}</button>;})}</>}
         <button className={cameraPreset === 'walk' ? 'icon-tool active' : 'icon-tool'} type="button" aria-label="ウォークスルー表示" aria-pressed={cameraPreset === 'walk'} title="ウォークスルー（WASD/矢印、Shiftで速歩）" onClick={() => setPreset('walk')}><Footprints size={15} /></button>
         {levels.length > 1 && (
           <>
@@ -15678,9 +15679,10 @@ export function updateArchitecturalCutaway(
   camera: THREE.PerspectiveCamera | THREE.OrthographicCamera,
   preset: CameraPreset,
   target = new THREE.Vector3(),
-  frontWallOnly: boolean|'front'|'right'|'left'|null = false,
+  frontWallOnly: boolean|'front'|'right'|'left'|'front-right'|null = false,
 ): void {
   const explicitSide=preset==='walk'?null:frontWallOnly===true?'front':frontWallOnly||null;
+  const selectedFace=(face:unknown)=>explicitSide===face||(explicitSide==='front-right'&&(face==='front'||face==='right'));
   const showAll = preset === 'top';
   const cameraDirection = new THREE.Vector2(camera.position.x - target.x, camera.position.z - target.z);
   if (cameraDirection.lengthSq() > 0.0001) cameraDirection.normalize();
@@ -15688,7 +15690,7 @@ export function updateArchitecturalCutaway(
   targets.forEach(({ object, sectionTrace }) => {
     const facadeSide=object.userData.frontFacadeCutaway?'front':object.userData.sideFacadeCutaway;
     if(facadeSide){
-      if(explicitSide===facadeSide){if(!frontFacadeCutawayBaseVisibility.has(object))frontFacadeCutawayBaseVisibility.set(object,object.visible);object.visible=false;}
+      if(selectedFace(facadeSide)){if(!frontFacadeCutawayBaseVisibility.has(object))frontFacadeCutawayBaseVisibility.set(object,object.visible);object.visible=false;}
       else if(frontFacadeCutawayBaseVisibility.has(object)){object.visible=frontFacadeCutawayBaseVisibility.get(object)!;frontFacadeCutawayBaseVisibility.delete(object);}
       return;
     }
@@ -15700,8 +15702,8 @@ export function updateArchitecturalCutaway(
     if(explicitSide){
       // Explicit cardinal face only. Never guess an unmarked or oblique wall from its centroid.
       const normal=object.userData.cutawayNormal as [number,number]|undefined;
-      const face=!!normal&&(explicitSide==='front'?Math.abs(normal[0])<=.001&&normal[1]>.999:Math.abs(normal[1])<=.001&&(explicitSide==='right'?normal[0]>.999:normal[0]<-.999));
-      setCutawayOpacity(object,face?0:1,sectionTrace);return;
+      const face=normal&&(Math.abs(normal[0])<=.001&&normal[1]>.999?'front':Math.abs(normal[1])<=.001&&normal[0]>.999?'right':Math.abs(normal[1])<=.001&&normal[0]<-.999?'left':null);
+      setCutawayOpacity(object,selectedFace(face)?0:1,sectionTrace);return;
     }
     if (showAll || cameraDirection.lengthSq() < 0.0001) {
       setCutawayOpacity(object, 1, sectionTrace);

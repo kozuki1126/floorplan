@@ -45,3 +45,46 @@ export function paginateEquipmentSchedule(entries:readonly EquipmentEntry[],meas
   }
   return pages;
 }
+
+export interface EquipmentTableCell { sourceIndex:number; text:string; column:'full'|'left'|'right'; bold:boolean; }
+export interface EquipmentTableRow { fixtureId:string; cells:EquipmentTableCell[]; }
+/** Pair independent facts in two columns, with full-width title and pose. */
+export function paginateEquipmentTable(entries:readonly EquipmentEntry[],measure:(s:string)=>number,maxWidth=1120,capacity=40,gap=32):EquipmentTableRow[][]{
+  const half=(maxWidth-gap)/2;
+  if(!Number.isFinite(half)||half<=0||!Number.isInteger(capacity)||capacity<1)throw new Error('Invalid equipment table geometry');
+  const pages:EquipmentTableRow[][]=[[]];
+  for(const entry of entries){
+    const wrap=(index:number,column:EquipmentTableCell['column']):EquipmentTableCell[]=>{
+      const source=entry.lines[index];if(source===undefined)return [];
+      const width=column==='full'?maxWidth:half;
+      // Keep normal ASCII IDs, dimensions and FL elevations intact. Only split a token
+      // when even an empty column cannot hold it, never omit characters.
+      const value=source.replace(/\r\n|\r|\n/g,' / ');
+      const chunks=value.match(/[A-Za-z0-9+._°-]+|[^A-Za-z0-9+._°-]/gu)??[];
+      const lines:string[]=[];let current='';
+      const append=(part:string)=>{
+        if(measure(part)>width)throw new Error('Schedule character exceeds column width');
+        if(current&&measure(current+part)>width){lines.push(current);current='';}
+        current+=part;
+      };
+      for(const chunk of chunks){
+        if(measure(chunk)<=width)append(chunk);
+        else for(const c of chunk)append(c);
+      }
+      if(current||!lines.length)lines.push(current);
+      return lines.map(text=>({text,sourceIndex:index,column,bold:index===0}));
+    };
+    const rows:EquipmentTableRow[]=[];
+    const single=(index:number)=>wrap(index,'full').forEach(cell=>rows.push({fixtureId:entry.fixtureId,cells:[cell]}));
+    const pair=(left:number,right:number)=>{
+      const a=wrap(left,'left'),b=wrap(right,'right');
+      for(let i=0;i<Math.max(a.length,b.length);i++)rows.push({fixtureId:entry.fixtureId,cells:[a[i],b[i]].filter((cell):cell is EquipmentTableCell=>cell!==undefined)});
+    };
+    if(entry.lines.length===6){single(0);single(1);pair(3,2);pair(4,5);}
+    else entry.lines.forEach((_line,i)=>single(i));
+    let page=pages.at(-1)!;
+    if(page.length&&rows.length<=capacity&&page.length+rows.length>capacity){page=[];pages.push(page);}
+    for(const row of rows){if(page.length===capacity){page=[];pages.push(page);}page.push(row);}
+  }
+  return pages;
+}

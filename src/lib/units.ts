@@ -1,6 +1,11 @@
-/** m / cm / mm を含む四則演算を安全にメートルへ変換する（eval不使用）。 */
-export function parseLengthExpression(source: string): number | null {
-  const input = source.trim().toLowerCase().replace(/，/g, ',').replace(/,/g, '');
+export type LengthInputUnit = 'm' | 'mm';
+
+/** m / cm / mm を含む四則演算を安全にメートルへ変換する（eval不使用）。
+ * Bare literals use the chosen display/input unit; explicit unit suffixes are converted
+ * to that unit before evaluation, so multiplication by bare numeric factors still works. */
+export function parseLengthExpression(source: string, defaultUnit: LengthInputUnit = 'm'): number | null {
+  const input = source.normalize('NFKC').trim().toLowerCase().replace(/,/g, '').replace(/×/g, '*').replace(/÷/g, '/');
+  const scale = defaultUnit === 'mm' ? .001 : 1;
   if (!input) return null;
   let index = 0;
   const skip = () => { while (/\s/.test(input[index] ?? '')) index += 1; };
@@ -46,18 +51,19 @@ export function parseLengthExpression(source: string): number | null {
     if (!match) throw new Error('数値が必要です');
     index += match[0].length;
     const value = Number(match[1]);
-    return value * (match[2] === 'mm' ? 0.001 : match[2] === 'cm' ? 0.01 : 1);
+    return match[2] ? value * ((match[2] === 'mm' ? .001 : match[2] === 'cm' ? .01 : 1) / scale) : value;
   };
   try {
     const value = expression();
     skip();
-    return index === input.length && Number.isFinite(value) ? value : null;
+    return index === input.length && Number.isFinite(value * scale) ? value * scale : null;
   } catch {
     return null;
   }
 }
 
-export function formatLengthInput(value: number): string {
-  return Number(value.toFixed(4)).toString();
+export function formatLengthInput(value: number, unit: LengthInputUnit = 'm'): string {
+  const displayed = unit === 'mm' ? value * 1000 : value;
+  return Number(displayed.toFixed(unit === 'mm' ? 1 : 4)).toString();
 }
 

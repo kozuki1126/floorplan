@@ -468,6 +468,7 @@ describe('ThreePreview deterministic capture camera', () => {
     const targets=walls.map(object=>({object}));updateArchitecturalCutaway(targets,camera,'iso',new THREE.Vector3(),true);
     expect(walls.map(w=>w.visible)).toEqual([false,true,true,true,true]);expect(walls.map(w=>w.castShadow)).toEqual([false,true,true,true,true]);
     updateArchitecturalCutaway(targets,camera,'iso',new THREE.Vector3(),'right');expect(walls.map(w=>w.visible)).toEqual([true,false,true,true,true]);
+    updateArchitecturalCutaway(targets,camera,'iso',new THREE.Vector3(),'front-right');expect(walls.map(w=>w.visible)).toEqual([false,false,true,true,true]);expect(walls.map(w=>w.castShadow)).toEqual([false,false,true,true,true]);
     const left=box('left',new THREE.MeshStandardMaterial());left.userData={shellCutaway:true,cutawayNormal:[-1,0]};updateArchitecturalCutaway([...targets,{object:left}],camera,'iso',new THREE.Vector3(),'left');expect(left.visible).toBe(false);expect(walls.every(w=>w.visible)).toBe(true);disposeTree(left);
     updateArchitecturalCutaway(targets,camera,'top',new THREE.Vector3(),false);expect(walls.every(w=>w.visible)).toBe(true);walls.forEach(disposeTree);
   });
@@ -481,6 +482,13 @@ describe('ThreePreview deterministic capture camera', () => {
     expect(front.visible).toBe(false);expect(hidden.visible).toBe(false);expect(side.visible).toBe(true);
     const staging=createGlbExportStaging(root,createLevelPresentationState());expect(staging.root.getObjectByName('FrontFacade')?.visible).toBe(true);expect(staging.root.getObjectByName('AlreadyHidden')?.visible).toBe(false);staging.dispose();
     updateArchitecturalCutaway(targets,camera,'iso',new THREE.Vector3(),'right');expect(front.visible).toBe(true);expect(hidden.visible).toBe(false);expect(side.visible).toBe(false);
+    const rear=new THREE.Group(),left=new THREE.Group();rear.name='RearFacade';left.name='LeftFacade';left.userData.sideFacadeCutaway='left';root.add(rear,left);
+    const bothTargets=[...targets,{object:left}];
+    updateArchitecturalCutaway(bothTargets,camera,'iso',new THREE.Vector3(),'front-right');
+    expect([front.visible,side.visible,left.visible,rear.visible,hidden.visible]).toEqual([false,false,true,true,false]);
+    const bothStaging=createGlbExportStaging(root,createLevelPresentationState());expect(['FrontFacade','SideFacade','LeftFacade','RearFacade'].every(name=>bothStaging.root.getObjectByName(name)?.visible)).toBe(true);expect(bothStaging.root.getObjectByName('AlreadyHidden')?.visible).toBe(false);bothStaging.dispose();
+    updateArchitecturalCutaway(bothTargets,camera,'iso',new THREE.Vector3(),'left');expect([front.visible,side.visible,left.visible,rear.visible]).toEqual([true,true,false,true]);
+    updateArchitecturalCutaway(bothTargets,camera,'iso',new THREE.Vector3(),false);expect(left.visible).toBe(true);
     updateArchitecturalCutaway(targets,camera,'iso',new THREE.Vector3(),false);expect(front.visible).toBe(true);expect(hidden.visible).toBe(false);expect(side.visible).toBe(true);disposeTree(root);
   });
 
@@ -7300,6 +7308,8 @@ describe('published native-scale original model assets', () => {
     ['', 'teraoka-web3800p-g3-customer104-v0.1.0-far.glb', 'teraoka-web3800p-g3-customer104', .36, .368, .332, 'surface'],
     ['', 'teraoka-web3800p-g3-customer104-v0.1.1-far.glb', 'teraoka-web3800p-g3-customer104', .36, .368, .332, 'surface'],
     ['', 'hoshizaki-rts120std-v0.1.0-far.glb', 'hoshizaki-rts120std', 1.2, .45, .8, 'floor'],
+    ['', 'okamura-63y6am-za75-v0.1.2-far.glb', 'okamura-63y6am-za75', 1.2, .45, 2.1, 'floor'],
+    ['', 'okamura-63y6am-za75-v0.1.2-near.glb', 'okamura-63y6am-za75', 1.2, .45, 2.1, 'floor'],
   ] as const)('authenticates archived %s / %s and retains native scale', async (archive, member, presetId, width, depth, height, placementMode) => {
     const explicitRevision=/-v(\d+\.\d+\.\d+)-(?:near|far)\.glb$/.exec(member)?.[1];
     const buffer = archive ? await originalGlb(archive, member) : await (await getBuiltinAssetBlob(builtinAssetForPreset(presetId,member.endsWith('-near.glb')?'near':'far',explicitRevision)!.storageKey))!.arrayBuffer();
@@ -7350,7 +7360,7 @@ describe('published native-scale original model assets', () => {
         expect((base.material as THREE.MeshLambertMaterial).emissive.getHex()).toBe(0);
         expect(base.geometry.getAttribute('color')).toBe(before.get(base)!.geometry.getAttribute('color'));
       }
-      expect(imported.userData.fastBuiltinDraws).toBe(presetId==='hoshizaki-hr75bt3'&&manifest?.lod==='far'?4:({ 'hoshizaki-hr75bt3':25, 'maruzen-m822e':15, 'tanico-tre-pr-150':2, 'tanico-tre-wt180nb':2, 'hoshizaki-ssb48dt':26, 'maruzen-bsm1-126rn':3, 'ikea-sandsberg-09420394-black':3, 'ikea-sandsberg-chair-80605430-black':3, 'teraoka-web3800p-g3-customer104':4, 'hoshizaki-rts120std':6 })[presetId]);
+      expect(imported.userData.fastBuiltinDraws).toBe(presetId==='hoshizaki-hr75bt3'&&manifest?.lod==='far'?4:({ 'hoshizaki-hr75bt3':25, 'maruzen-m822e':15, 'tanico-tre-pr-150':2, 'tanico-tre-wt180nb':2, 'hoshizaki-ssb48dt':26, 'maruzen-bsm1-126rn':3, 'ikea-sandsberg-09420394-black':3, 'ikea-sandsberg-chair-80605430-black':3, 'teraoka-web3800p-g3-customer104':4, 'hoshizaki-rts120std':6, 'okamura-63y6am-za75':1 })[presetId]);
       expect(imported.userData.fastBuiltinTransparentMeshes).toBe(presetId==='hoshizaki-ssb48dt'||presetId==='hoshizaki-rts120std'?2:0);
       expect(imported.userData.fastBuiltinRenderTriangles).toBe(presetId==='hoshizaki-ssb48dt'?272:presetId==='hoshizaki-rts120std'?308:imported.userData.importedAssetRenderedTriangleCount);
       expect(imported.userData.fastBuiltinBytes).toBe(buffer.byteLength);

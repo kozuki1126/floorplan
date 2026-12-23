@@ -1,24 +1,25 @@
 import { useEffect, useId, useRef, useState } from 'react';
-import { formatLengthInput, parseLengthExpression } from '../lib/units';
+import { formatLengthInput, parseLengthExpression, type LengthInputUnit } from '../lib/units';
 
 interface LengthInputProps {
   value: number;
   onCommit: (value: number) => void;
   min?: number;
   title?: string;
+  unit?: LengthInputUnit;
 }
 
-export function LengthInput({ value, onCommit, min, title = 'm・cm・mmと四則演算に対応' }: LengthInputProps) {
-  const [text, setText] = useState(() => formatLengthInput(value));
+export function LengthInput({ value, onCommit, min, unit = 'm', title = `数値のみは${unit}、m・cm・mmと四則演算に対応` }: LengthInputProps) {
+  const [text, setText] = useState(() => formatLengthInput(value, unit));
   const [invalid, setInvalid] = useState(false);
   const errorId = useId();
   const dirty = useRef(false);
-  useEffect(() => { dirty.current = false; setText(formatLengthInput(value)); }, [value]);
+  useEffect(() => { dirty.current = false; setText(formatLengthInput(value, unit)); }, [value, unit]);
   const commit = (raw: string) => {
     if (!dirty.current) return;
     dirty.current = false;
-    const parsed = parseLengthExpression(raw);
-    setText(formatLengthInput(value));
+    const parsed = parseLengthExpression(raw, unit);
+    setText(formatLengthInput(value, unit));
     if (parsed === null) { setInvalid(true); return; }
     setInvalid(false);
     const next = min === undefined ? parsed : Math.max(min, parsed);
@@ -44,7 +45,7 @@ export function LengthInput({ value, onCommit, min, title = 'm・cm・mmと四�
           event.stopPropagation();
           dirty.current = false;
           setInvalid(false);
-          setText(formatLengthInput(value));
+          setText(formatLengthInput(value, unit));
           event.currentTarget.blur();
         }
       }}

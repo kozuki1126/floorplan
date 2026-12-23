@@ -2,7 +2,7 @@ import {describe,expect,it} from 'vitest';
 import {createDefaultProject} from '../data/templates';
 import type {Fixture} from '../types';
 import {makeDocument} from './storage';
-import {equipmentScheduleEntries,paginateEquipmentSchedule} from './equipmentSchedule';
+import {equipmentScheduleEntries,paginateEquipmentSchedule,paginateEquipmentTable} from './equipmentSchedule';
 import {pdfArtifactLineage} from './exporters';
 
 describe('complete building equipment schedule',()=>{
@@ -38,5 +38,29 @@ describe('complete building equipment schedule',()=>{
     expect([...new Set(lines.map(l=>l.fixtureId))]).toEqual(entries.map(e=>e.fixtureId));
     for(const entry of entries)expect(lines.filter(l=>l.fixtureId===entry.fixtureId).map(l=>l.text).join('')).toBe(entry.lines.join(''));
     expect(paginateEquipmentSchedule([],measure)).toEqual([[]]);
+  });
+  it('packs nineteen complete equipment cards in two column pages without losing long fields',()=>{
+    const entries=Array.from({length:19},(_,i)=>({fixtureId:`qa-${i}`,lines:[`${i+1}. 機器`, `什器ID qa-${i}`,`メーカー M 型番 ${i}`,`W500 D400 H900 mm`,`X${i}m Y2m ／ 回転0°`,`壁付: 壁 ${i} / FL+2000mm（参考）`]}));
+    const measure=(s:string)=>Array.from(s).length*12;
+    const pages=paginateEquipmentTable(entries,measure,1120,40,32);
+    expect(pages).toHaveLength(2);
+    expect(pages.every(p=>p.length<=40)).toBe(true);
+    const rows=pages.flat();
+    expect([...new Set(rows.map(r=>r.fixtureId))]).toEqual(entries.map(e=>e.fixtureId));
+    for(const entry of entries){
+      const cells=rows.filter(r=>r.fixtureId===entry.fixtureId).flatMap(r=>r.cells);
+      entry.lines.forEach((value,i)=>expect(cells.filter(c=>c.sourceIndex===i).map(c=>c.text).join('')).toBe(value));
+      expect(cells.some(c=>c.column==='left')).toBe(true);
+      expect(cells.some(c=>c.column==='right')).toBe(true);
+    }
+    const long=[{...entries[0]!,lines:entries[0]!.lines.map((v,i)=>i===5?'非常に長い壁ID'.repeat(300):v)}];
+    const continued=paginateEquipmentTable(long,measure,1120,40,32);
+    expect(continued.length).toBeGreaterThan(1);
+    const cells=continued.flat().flatMap(row=>row.cells);
+    expect(cells.filter(c=>c.sourceIndex===5).map(c=>c.text).join('')).toBe(long[0]!.lines[5]);
+    expect(cells.every(c=>measure(c.text)<=(c.column==='full'?1120:544))).toBe(true);
+    expect(paginateEquipmentTable([],measure)).toEqual([[]]);
+    const t=paginateEquipmentTable([{fixtureId:'x',lines:['title','ID long-id','model','dims','pose','壁付: '+'壁'.repeat(32)+' FL+2485mm']}],measure,1120,40,32).flat().flatMap(r=>r.cells);
+    expect(t.some(c=>c.text.includes('FL+2485mm'))).toBe(true);
   });
 });

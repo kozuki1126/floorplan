@@ -1,4 +1,4 @@
-import { equipmentScheduleEntries,paginateEquipmentSchedule } from './equipmentSchedule';
+import { equipmentScheduleEntries,paginateEquipmentTable } from './equipmentSchedule';
 import { fixtureDrawingMount } from './fixtureDrawingMount';
 import { jsPDF } from 'jspdf';
 import JSZip from 'jszip';
@@ -1116,7 +1116,7 @@ export async function equipmentSchedulePdfBlob(floorplan:FloorplanDocument):Prom
   const font=(size:number,bold=false)=>{ctx.font=`${bold?'700 ':''}${size}px 'Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif`;};
   const entries=equipmentScheduleEntries(floorplan);
   font(24,true);
-  const pages=paginateEquipmentSchedule(entries,s=>ctx.measureText(s).width,1120,33);
+  const pages=paginateEquipmentTable(entries,s=>ctx.measureText(s).width,1120,40,32);
   for(const [pageIndex,page] of pages.entries()){
     if(pageIndex)pdf.addPage('a4','portrait');
     ctx.fillStyle='#fff';ctx.fillRect(0,0,width,height);
@@ -1127,10 +1127,10 @@ export async function equipmentSchedulePdfBlob(floorplan:FloorplanDocument):Prom
     font(22);ctx.fillText(`全${entries.length}件（撤去を含む）／ 登録寸法 mm・座標1mm丸め・縮尺なし`,60,188);
     if(pageIndex&&page[0]&&pages[pageIndex-1]?.at(-1)?.fixtureId===page[0].fixtureId){font(18);ctx.fillText(`前ページから継続: ${page[0].fixtureId}`,60,216,1120);}
     if(!page.length){font(24);ctx.fillText('登録什器なし',60,260);}
-    for(const [lineIndex,line] of page.entries()){
-      const y=252+lineIndex*40;
-      if(line.bold){ctx.fillStyle='#e8efec';ctx.fillRect(56,y-28,1128,36);}
-      font(24,line.bold);ctx.fillStyle='#26332d';ctx.fillText(line.text,60,y);
+    for(const [lineIndex,row] of page.entries()){
+      const y=252+lineIndex*32;
+      if(row.cells.some(cell=>cell.bold)){ctx.fillStyle='#e8efec';ctx.fillRect(56,y-26,1128,31);}
+      for(const cell of row.cells){font(24,cell.bold);ctx.fillStyle='#26332d';ctx.fillText(cell.text,cell.column==='right'?636:60,y);}
     }
     ctx.strokeStyle='#b6c1bc';ctx.beginPath();ctx.moveTo(60,1615);ctx.lineTo(1180,1615);ctx.stroke();
     ctx.fillStyle='#5b6963';font(20);ctx.fillText('登録値・参考取付高さの記録。施工・申請やメーカー仕様の証明ではありません。',60,1654,1120);

@@ -35,6 +35,13 @@ describe('direct navigation to an overlapped support fixture', () => {
     expect(markup(stove,fixtures)).toContain('支持什器を選択');
     expect(markup({...stove,locked:true},[table,{...stove,locked:true}])).toContain('支持什器を選択');
   });
+  it('offers an explicit input-unit mode with a visible coordinate origin and fixture center',()=>{
+    const ui=markup(stove,fixtures);
+    expect(ui).toContain('aria-label="什器寸法の入力単位"');
+    expect(ui).toContain('mm（ミリメートル）');
+    expect(ui).toContain('X/Yは回転前の左上基準');
+    expect(ui).toContain('グリッド間隔に依存しません');
+  });
   it('offers exact-ID support change and same-plane reposition for existing tabletop fixtures',()=>{
     const sameName={...table,id:'other-table'};
     const ui=markup(stove,[table,sameName,stove]);
