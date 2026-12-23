@@ -1,6 +1,6 @@
 import type { Fixture, Level, Obstacle, Point, StoreProject, VerticalConnection, Wall, Zone } from '../types';
-import { fixturePlacementMode } from './fixturePlacement';
-import { fixturePolygon, orientedSegmentRect, polygonInsidePolygon, polygonInsideProjectFootprint, polygonIntersectionArea, polygonDistance, zonePolygon } from './geometry';
+import { fixturePlacementMode, canPreciselyNudgeFixture } from './fixturePlacement';
+import { fixturePolygon, orientedSegmentRect, polygonInsidePolygon, polygonInsideProjectFootprint, polygonIntersectionArea, polygonDistance, polygonArea, zonePolygon } from './geometry';
 import { verticalConnectionOccupancyPolygons } from './verticalConnectionPlacement';
 
 export interface FixturePlacementContext {
@@ -175,4 +175,23 @@ export function findFreeFixturePlacement(
     }
   }
   return fallback;
+}
+
+export type ExactFloorCenterResult={ok:true;fixture:Fixture}|{ok:false;reason:'invalid'|'outside'|'fixture'|'wall'|'obstacle'|'core';blocker?:string};
+/** Exact world-center move, no search/grid/rotation/clearance relaxation. Pure planar geometry only. */
+export function planExactFloorFixtureCenter(source:Fixture,center:Point,context:FixturePlacementContext):ExactFloorCenterResult {
+  if(source.levelId!==context.levelId||!canPreciselyNudgeFixture(source,context.fixtures)||![center.x,center.y,source.width,source.depth,source.rotation].every(Number.isFinite)||source.width<=0||source.depth<=0)return {ok:false,reason:'invalid'};
+  const candidate={...source,x:center.x-source.width/2,y:center.y-source.depth/2};
+  const body=fixturePolygon(candidate);
+  if(!polygonInsideProjectFootprint(body,context.project,context.levelId,1e-6))return {ok:false,reason:'outside'};
+  const blockers:Array<{polygon:Point[];reason:'fixture'|'wall'|'obstacle'|'core';blocker?:string}>=[];
+  for(const item of context.fixtures){if(item.levelId===context.levelId&&item.id!==source.id&&item.phase!=='demolish'&&fixturePlacementMode(item)==='floor')blockers.push({polygon:fixturePolygon(item),reason:'fixture',blocker:item.name});}
+  for(const wall of context.walls){if(wall.levelId===context.levelId&&wall.phase!=='demolish')blockers.push({polygon:orientedSegmentRect(wall.start,wall.end,Math.max(.04,wall.thickness)),reason:'wall',blocker:wall.name});}
+  for(const item of context.obstacles){if(item.levelId===context.levelId)blockers.push({polygon:rectPolygon(item.x,item.y,item.width,item.depth),reason:'obstacle',blocker:item.name});}
+  for(const polygon of verticalConnectionOccupancyPolygons(context.verticalConnections,context.levels).get(context.levelId)??[])blockers.push({polygon,reason:'core'});
+  for(const item of blockers){
+    if(item.polygon.some(p=>!Number.isFinite(p.x)||!Number.isFinite(p.y))||polygonArea(item.polygon)<=1e-10)return {ok:false,reason:'invalid',blocker:item.blocker};
+    if(polygonIntersectionArea(body,item.polygon)>1e-8)return {ok:false,reason:item.reason,blocker:item.blocker};
+  }
+  return {ok:true,fixture:candidate};
 }

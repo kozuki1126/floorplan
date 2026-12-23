@@ -2761,6 +2761,7 @@ const FAST_BUILTIN_PREVIEW_SPECS = Object.freeze([
   { presetId: 'hoshizaki-mic3a-min403', lod: 'far' as const, revision: '0.1.2', triangles: 480, draws: 4 },
   { presetId: 'hoshizaki-rt120mncgml', lod: 'far' as const, revision: '0.1.2', triangles: 496, draws: 4 },
   { presetId: 'maruzen-bshd064h', lod: 'far' as const, revision: '0.1.2', triangles: 488, draws: 4 },
+  { presetId: 'yamazaki-yw20lid', lod: 'far' as const, revision: '0.1.1', triangles: 472, draws: 4 },
 ]);
 
 /** Only a canonical linked bundled asset can request an optional fast preview; document metadata
@@ -2799,6 +2800,7 @@ export function planFastBuiltinFixtureImports(fixtures: Fixture[], fixtureTypes:
       if(presetId==='hoshizaki-mic3a-min403'&&knownMeasuredSanitaryProxy(fixture,fixtures)!=='combi-oven-closed')return [];
       if(presetId==='hoshizaki-rt120mncgml'&&knownMeasuredSanitaryProxy(fixture,fixtures)!=='cold-worktable-closed')return [];
       if(presetId==='maruzen-bshd064h'&&knownMeasuredSanitaryProxy(fixture,fixtures)!=='handwash-dispenser-stand')return [];
+      if(presetId==='yamazaki-yw20lid'&&knownMeasuredSanitaryProxy(fixture,fixtures)!=='dual-inlet-wastebin')return [];
       if(presetId==='mitsubishi-pl-zrp80ea-plp-p160ewf-panel'&&(!wallContext||!wallContext.levels.some(level=>level.id===fixture.levelId)||!hasValidCeilingPanelHost(fixture,levelHeight(wallContext.levels,fixture.levelId,wallContext.defaultStoreyHeight),wallContext.ceilings)))return [];
       const allowed=pairedPos?options.filter(option=>option.spec.revision===link.revision):options;
       return allowed.length?[{request,options:allowed,cheap:[...allowed].sort((a,b)=>a.spec.triangles-b.spec.triangles||a.spec.draws-b.spec.draws||a.asset.byteLength-b.asset.byteLength)}]:[];
@@ -11428,7 +11430,7 @@ const FAST_DINING_TABLE_LIMIT_PER_LEVEL = 24;
 /** One unit tabletop preserves the fixture's W/D/H exactly. Tucked chairs are visual context,
  * not additional authored fixtures, clearances or seat records. A single colored static mesh
  * per table kind gives independent readable components without a draw per chair or leg. */
-export function createFastDiningTableGeometry(kind: 'table2' | 'table4' | 'counter' | 'chair' | 'chair-counter-high' | 'ice-maker-undercounter' | 'dishwasher-undercounter' | 'water-dispenser-counter' | 'digital-scale-counter' | 'fryer-counter' | 'rice-cart-low' | 'dish-cupboard-closed' | 'combi-oven-closed' | 'cold-worktable-closed' | 'handwash-dispenser-stand'): THREE.BufferGeometry {
+export function createFastDiningTableGeometry(kind: 'table2' | 'table4' | 'counter' | 'chair' | 'chair-counter-high' | 'ice-maker-undercounter' | 'dishwasher-undercounter' | 'water-dispenser-counter' | 'digital-scale-counter' | 'fryer-counter' | 'rice-cart-low' | 'dish-cupboard-closed' | 'combi-oven-closed' | 'cold-worktable-closed' | 'handwash-dispenser-stand' | 'dual-inlet-wastebin'): THREE.BufferGeometry {
   const parts: THREE.BufferGeometry[] = [];
   const box = (width: number, height: number, depth: number, x: number, y: number, z: number, shade: number, yaw = 0, offsetX = 0, offsetZ = 0) => {
     const part = new THREE.BoxGeometry(width,height,depth);
@@ -11523,6 +11525,31 @@ export function createFastDiningTableGeometry(kind: 'table2' | 'table4' | 'count
     box(1,.32,.10,0,.34,.45,.72);
     for(const x of [-.43,.43])for(const z of [-.40,.40])box(.08,.56,.10,x,-.22,z,.52);
     box(.45,.14,.16,0,.365,.31,.88);
+  } else if(kind==='dual-inlet-wastebin'){
+    // Approximate gable and two opposite circular cut-outs, dark recessed liner only.
+    // Closed body/roof cavity illustration, not waste collection, capacity or support function.
+    const eave=.832/.99-.5,rise=.5-eave,slant=Math.hypot(.5,rise),theta=Math.atan2(.5,rise);
+    box(.90,.02/.99,.90,0,-.5+.01/.99,0,.35);
+    const lower=-.5+.02/.99;
+    box(1,eave-lower-.035,1,0,(eave+lower-.035)/2,0,.85);
+    box(.96,.012,.96,0,eave-.024,0,.20);
+    for(const z of [-.485,.485])box(1,.035,.03,0,eave-.0175,z,.72);
+    const makeColoured=(g:THREE.BufferGeometry,shade:number)=>{
+      const colors=new Float32Array(g.getAttribute('position').count*3).fill(shade);
+      g.setAttribute('color',new THREE.BufferAttribute(colors,3));parts.push(g);
+    };
+    for(const side of [-1,1]){
+      const shape=new THREE.Shape();shape.moveTo(-.5,0);shape.lineTo(.5,0);shape.lineTo(.5,slant);shape.lineTo(-.5,slant);shape.closePath();
+      const hole=new THREE.Path();
+      const radiusSlope=.05/Math.hypot((rise/slant)*.99,(.5/slant)*.5);
+      for(let i=0;i<16;i++){const a=-i*Math.PI/8;const x=.1*Math.cos(a),y=slant*.50+radiusSlope*Math.sin(a);if(i===0)hole.moveTo(x,y);else hole.lineTo(x,y);}
+      hole.closePath();shape.holes.push(hole);
+      const roof=new THREE.ShapeGeometry(shape,16);roof.rotateX(-side*theta);roof.translate(0,eave,side*.5);
+      if(side===-1){const ix=roof.index!,normal=roof.getAttribute('normal');for(let i=0;i<ix.count;i+=3){const b=ix.getX(i+1);ix.setX(i+1,ix.getX(i+2));ix.setX(i+2,b);}for(let i=0;i<normal.count;i++)normal.setXYZ(i,-normal.getX(i),-normal.getY(i),-normal.getZ(i));}
+      makeColoured(roof,.80);
+      const endShape=new THREE.Shape();endShape.moveTo(-.5,eave-.035);endShape.lineTo(.5,eave-.035);endShape.lineTo(0,.5);endShape.closePath();
+      const end=new THREE.ShapeGeometry(endShape);end.rotateY(side*Math.PI/2);end.translate(side*.5,0,0);makeColoured(end,.72);
+    }
   } else if(kind==='counter'){
     box(1,.09,1,0,.455,0,1);
     box(.90,.72,.72,0,.05,0,.60);
@@ -11598,11 +11625,11 @@ export function isKnownMeasuredDishwasherProxy(fixture:Fixture):boolean{
   const {width,depth,height}=manifest.dimensionsMm;
   return [[fixture.width,width],[fixture.depth,depth],[fixture.height??FIXTURE_KINDS.custom.height,height]].every(([v,mm])=>Number.isFinite(v)&&Math.abs(v*1000-mm)<=1+1e-9);
 }
-type SanitaryEnvelopeShape='washbasin-vessel'|'toilet-tankless-closed'|'rice-cooker-closed'|'water-dispenser-counter'|'digital-scale-counter'|'fryer-counter'|'rice-cart-low'|'dish-cupboard-closed'|'combi-oven-closed'|'cold-worktable-closed'|'handwash-dispenser-stand';
+type SanitaryEnvelopeShape='washbasin-vessel'|'toilet-tankless-closed'|'rice-cooker-closed'|'water-dispenser-counter'|'digital-scale-counter'|'fryer-counter'|'rice-cart-low'|'dish-cupboard-closed'|'combi-oven-closed'|'cold-worktable-closed'|'handwash-dispenser-stand'|'dual-inlet-wastebin';
 /** Unit envelope proxy, not manufacturer appearance or plumbing. Closed toilet has no
  * separate cistern or open bowl; basin has a simple open well and no fittings. */
 export function createSanitaryEnvelopeGeometry(shape:SanitaryEnvelopeShape,centered=false,segments=32):THREE.BufferGeometry{
-  if(shape==='water-dispenser-counter'||shape==='digital-scale-counter'||shape==='fryer-counter'||shape==='rice-cart-low'||shape==='dish-cupboard-closed'||shape==='combi-oven-closed'||shape==='cold-worktable-closed'||shape==='handwash-dispenser-stand'){const geometry=createFastDiningTableGeometry(shape);if(!centered)geometry.translate(0,.5,0);geometry.computeBoundingBox();return geometry;}
+  if(shape==='water-dispenser-counter'||shape==='digital-scale-counter'||shape==='fryer-counter'||shape==='rice-cart-low'||shape==='dish-cupboard-closed'||shape==='combi-oven-closed'||shape==='cold-worktable-closed'||shape==='handwash-dispenser-stand'||shape==='dual-inlet-wastebin'){const geometry=createFastDiningTableGeometry(shape);if(!centered)geometry.translate(0,.5,0);geometry.computeBoundingBox();return geometry;}
   const points=shape==='washbasin-vessel'
     ?[[0,0],[.33,0],[.43,.25],[.5,.85],[.5,1],[.42,1],[.39,.82],[.29,.22],[0,.22]]
     :shape==='rice-cooker-closed'
@@ -11626,14 +11653,15 @@ function knownMeasuredSanitaryProxy(fixture:Fixture,fixtures:Fixture[]):Sanitary
   const oven=fixture.assetPresetId==='hoshizaki-mic3a-min403'&&fixture.kind==='custom';
   const cold=fixture.assetPresetId==='hoshizaki-rt120mncgml'&&fixture.kind==='custom';
   const washstand=fixture.assetPresetId==='maruzen-bshd064h'&&fixture.kind==='custom';
-  if(!vessel&&!toilet&&!rice&&!water&&!scale&&!fryer&&!cart&&!cupboard&&!oven&&!cold&&!washstand)return null;
-  const manifest=builtinManifestForPreset(fixture.assetPresetId!,'far',cart?'0.1.3':water||scale||fryer||oven||cold||washstand?'0.1.2':vessel||rice||cupboard?'0.1.1':'0.1.0');
+  const waste=fixture.assetPresetId==='yamazaki-yw20lid'&&fixture.kind==='custom';
+  if(!vessel&&!toilet&&!rice&&!water&&!scale&&!fryer&&!cart&&!cupboard&&!oven&&!cold&&!washstand&&!waste)return null;
+  const manifest=builtinManifestForPreset(fixture.assetPresetId!,'far',cart?'0.1.3':water||scale||fryer||oven||cold||washstand?'0.1.2':vessel||rice||cupboard||waste?'0.1.1':'0.1.0');
   if(!manifest||manifest.fidelity.dimensions!=='manufacturer-listing-verified'||manifest.coordinateSystem.anchor!=='support-plane-centered'||fixturePlacementMode(fixture)!==manifest.placementMode)return null;
   const near=(v:number,mm:number)=>Number.isFinite(v)&&Math.abs(v*1000-mm)<=1+1e-9;
   const size=manifest.dimensionsMm;
   if(!near(fixture.width,size.width)||!near(fixture.depth,size.depth)||!near(fixture.height??FIXTURE_KINDS[fixture.kind].height,size.height))return null;
   if((vessel||rice||water||scale||fryer||oven)&&!hasGroundedGeometricSupport(fixture,fixtures))return null;
-  return vessel?'washbasin-vessel':rice?'rice-cooker-closed':water?'water-dispenser-counter':scale?'digital-scale-counter':fryer?'fryer-counter':cart?'rice-cart-low':cupboard?'dish-cupboard-closed':oven?'combi-oven-closed':cold?'cold-worktable-closed':washstand?'handwash-dispenser-stand':'toilet-tankless-closed';
+  return vessel?'washbasin-vessel':rice?'rice-cooker-closed':water?'water-dispenser-counter':scale?'digital-scale-counter':fryer?'fryer-counter':cart?'rice-cart-low':cupboard?'dish-cupboard-closed':oven?'combi-oven-closed':cold?'cold-worktable-closed':washstand?'handwash-dispenser-stand':waste?'dual-inlet-wastebin':'toilet-tankless-closed';
 }
 /** Up to eleven draw units per level: ordinary body/outline, six shared furniture/appliance and
  * two explicit measured sanitary batches, plus editing front cue. All share 24 enriched cap. */
@@ -11724,7 +11752,7 @@ export function createFastFixtureBatch(
     body.userData={selectableType:'fixture',fastFixtureBatch:true,fixtureIds:dining.map(f=>f.id),hiddenFixtureIds:[],fastFurnitureKind:kind,fastMeasuredProxyFixtureIds:dining.filter(f=>measuredChairIds.has(f.id)||measuredHighChairIds.has(f.id)||measuredIceMakerIds.has(f.id)||measuredDishwasherIds.has(f.id)).map(f=>f.id),fastDiningTableKind:kind==='table2'||kind==='table4'?kind:undefined,fastDiningSeatCount:kind==='table4'?4:kind==='table2'?2:kind==='chair'||kind==='chair-counter-high'?1:0,semanticColorFloor:.42,semanticColorCeiling:.72};
     root.add(body);updateFastFixtureBatchMesh(body,fixtures,project,ceilings);
   }
-  for(const shape of ['washbasin-vessel','toilet-tankless-closed','rice-cooker-closed','water-dispenser-counter','digital-scale-counter','fryer-counter','rice-cart-low','dish-cupboard-closed','combi-oven-closed','cold-worktable-closed','handwash-dispenser-stand'] as const){
+  for(const shape of ['washbasin-vessel','toilet-tankless-closed','rice-cooker-closed','water-dispenser-counter','digital-scale-counter','fryer-counter','rice-cart-low','dish-cupboard-closed','combi-oven-closed','cold-worktable-closed','handwash-dispenser-stand','dual-inlet-wastebin'] as const){
     const members=fixtures.filter(f=>sanitary.get(f.id)===shape&&enriched.has(f.id));
     if(!members.length)continue;
     const body=new THREE.InstancedMesh(createSanitaryEnvelopeGeometry(shape,true,16),new THREE.MeshBasicMaterial({color:'#ffffff',vertexColors:true,toneMapped:false}),members.length);
@@ -12889,7 +12917,7 @@ function buildProfiledFixture(
   floorContacts: boolean,
   contactShadowBudget: ContactShadowBudget,
 ): boolean {
-  if(shapeKey==='ice-maker-undercounter'||shapeKey==='dishwasher-undercounter'||shapeKey==='water-dispenser-counter'||shapeKey==='digital-scale-counter'||shapeKey==='fryer-counter'||shapeKey==='rice-cart-low'||shapeKey==='dish-cupboard-closed'||shapeKey==='combi-oven-closed'||shapeKey==='cold-worktable-closed'||shapeKey==='handwash-dispenser-stand'){
+  if(shapeKey==='ice-maker-undercounter'||shapeKey==='dishwasher-undercounter'||shapeKey==='water-dispenser-counter'||shapeKey==='digital-scale-counter'||shapeKey==='fryer-counter'||shapeKey==='rice-cart-low'||shapeKey==='dish-cupboard-closed'||shapeKey==='combi-oven-closed'||shapeKey==='cold-worktable-closed'||shapeKey==='handwash-dispenser-stand'||shapeKey==='dual-inlet-wastebin'){
     const appliance=new THREE.Mesh(createFastDiningTableGeometry(shapeKey),new THREE.MeshStandardMaterial({color:'#c8cccb',vertexColors:true,roughness:.68,metalness:.22}));
     appliance.scale.set(w,h,d);appliance.position.y=h/2;add(appliance);return true;
   }
@@ -16862,8 +16890,8 @@ export function prepareFastBuiltinPreview(root: THREE.Group, enableDarkFill=true
         if(source.name==='Control black polymer and recess proxy'||source.name==='Opaque smoked door window visual proxy')emissive.copy(source.color).multiplyScalar(.40);
         else if(source.name==='Satin stainless steel proxy')emissive.copy(source.color).multiplyScalar(.15);
       }
-      // RT shell readability only; no effect on door, fitting, polymer, or other assets.
-      if(spec.presetId==='hoshizaki-rt120mncgml'&&source.name==='Satin stainless steel proxy')emissive.copy(source.color).multiplyScalar(.16);
+      // RT shell readability and BDS valid-floor trial; no effect on doors, fittings, or other assets.
+      if((spec.presetId==='hoshizaki-rt120mncgml'||spec.presetId==='maruzen-bds156')&&source.name==='Satin stainless steel proxy')emissive.copy(source.color).multiplyScalar(.16);
       if(emissive.r-source.color.r*.08>.001)darkFillMaterials++;
       material = new THREE.MeshLambertMaterial({
         color: source.color.clone().multiplyScalar(1 - 0.18 * metallic),

@@ -33,6 +33,14 @@ export const ASSET_CATEGORY_ORDER: AssetCategory[] = ['pos', 'kitchen', 'refrige
 
 export const FIXTURE_ASSET_PRESETS: FixtureAssetPreset[] = [
   {
+    id: 'yamazaki-yw20lid', category: 'furniture',
+    label: 'YW-20L-ID ダストボックス（両面丸投入口・アイボリー）',
+    manufacturer: '山崎産業', model: 'YW-20L-ID', kind: 'custom',
+    widthMm: 500, depthMm: 500, heightMm: 990, color: '#c5c3b4',
+    sourceUrl: 'https://product.yamazaki-sangyo.co.jp/product/4903180405152',
+    sourceNote: 'メーカー公称500×500×990mm、内容器450×465×650mm、型番一致販売資料の両面φ100投入口。独自外観、表示シールなし。支持先対象外。実容量・分別・開閉・耐荷重・施工未認証。',
+  },
+  {
     id: 'maruzen-bshd064h', category: 'sanitary',
     label: 'BSHD-064H 手洗い・消毒器（天板850・全高1250・空槽）',
     manufacturer: 'マルゼン', model: 'BSHD-064H', kind: 'custom',
@@ -1000,6 +1008,7 @@ export interface AssetRenderProfile {
 }
 
 const ASSET_RENDER_PROFILES: Record<string, AssetRenderProfile> = {
+  'yamazaki-yw20lid': { shapeKey: 'dual-inlet-wastebin', placementMode: 'floor' },
   'maruzen-bshd064h': { shapeKey: 'handwash-dispenser-stand', placementMode: 'floor' },
   'hoshizaki-rt120mncgml': { shapeKey: 'cold-worktable-closed', placementMode: 'floor' },
   'hoshizaki-mic3a-min403': { shapeKey: 'combi-oven-closed', placementMode: 'surface' },

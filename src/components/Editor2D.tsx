@@ -4083,6 +4083,13 @@ function FixturePlanSymbol({ fixture, scale }: { fixture: Fixture; scale: number
     </g>;
   }
 
+  if (symbol === 'dual-inlet-wastebin') {
+    return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
+      <rect x={x+width*.035} y={y+depth*.035} width={width*.93} height={depth*.93} rx={markerRadius*.3}/>
+      <line x1={x+width*.035} y1={cy} x2={x+width*.965} y2={cy}/>
+      {[.24,.76].map(t=><ellipse key={t} cx={cx} cy={y+depth*t} rx={width*.10} ry={depth*.065}/>)}
+    </g>;
+  }
   if (symbol === 'handwash-dispenser-stand') {
     return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
       <rect x={x+width*.10} y={y+depth*.08} width={width*.8} height={depth*.68} rx={markerRadius*.5}/>

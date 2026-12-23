@@ -806,6 +806,9 @@ function fixtureSymbolSvg(fixture: Fixture, sx: (m: number) => number, sy: (m: n
   if (fixture.kind === 'sofa') {
     return [open, `<rect x="${x + inset}" y="${y + inset}" width="${Math.max(1, width - inset * 2)}" height="${Math.max(1, depth - inset * 2)}" rx="${Math.min(width, depth) * 0.14}"/>`, `<line x1="${cx}" y1="${y + inset}" x2="${cx}" y2="${y + depth - inset}"/>`, `<line x1="${x + inset}" y1="${y + depth * 0.3}" x2="${x + width - inset}" y2="${y + depth * 0.3}"/>`, close];
   }
+  if (symbol === 'dual-inlet-wastebin') {
+    return [open,`<rect data-role="fixture-wastebin-outline" x="${x+width*.035}" y="${y+depth*.035}" width="${width*.93}" height="${depth*.93}"/>`,`<line x1="${x+width*.035}" y1="${cy}" x2="${x+width*.965}" y2="${cy}"/>`,...[.24,.76].map(t=>`<ellipse cx="${cx}" cy="${y+depth*t}" rx="${width*.10}" ry="${depth*.065}"/>`),close];
+  }
   if (symbol === 'handwash-dispenser-stand') {
     return [open,`<rect data-role="fixture-handwash-dry-basin" x="${x+width*.10}" y="${y+depth*.08}" width="${width*.8}" height="${depth*.68}" rx="${radius*.5}"/>`,`<line x1="${x+width*.04}" y1="${y+depth*.85}" x2="${x+width*.96}" y2="${y+depth*.85}"/>`,...[.12,.70].map(t=>`<rect x="${x+width*t}" y="${y+depth*.76}" width="${width*.18}" height="${depth*.18}"/>`),`<circle cx="${cx}" cy="${y+depth*.68}" r="${radius*.65}"/>`,close];
   }

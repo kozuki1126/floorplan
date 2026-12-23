@@ -2431,6 +2431,26 @@ describe('ThreePreview production LOD', () => {
     disposeTree(batch);
   });
 
+  it('keeps dual inlet wastebin envelope and two roof cut-outs in bounded proxy',()=>{
+    const project=createDefaultProject('restaurant');
+    const bin={...createFixture('custom',1,1,'active'),id:'bin',width:.5,depth:.5,height:.99,placementMode:'floor' as const,assetPresetId:'yamazaki-yw20lid',shapeKey:'dual-inlet-wastebin' as const};
+    const near=builtinAssetForPreset('yamazaki-yw20lid')!;
+    const type:FixtureTypeDefinition={id:'bin-type',name:'YW-20L-ID',assetModelId:near.id,width:.5,depth:.5,height:.99,frontClearance:0,sideClearance:0,utilities:[]};
+    const linked={...bin,fixtureTypeId:type.id};
+    expect(fastBuiltinFixtureImportRequests([linked],[type],[near],'active')).toHaveLength(1);
+    expect(fastBuiltinFixtureImportRequests([{...linked,height:1.0}],[type],[near],'active')).toEqual([]);
+    const batch=createFastFixtureBatch([bin],project),mesh=batch.getObjectByName('Fixture_FastBatch_Bodies_dual-inlet-wastebin') as THREE.InstancedMesh;
+    expect(mesh.count).toBe(1);for(let i=0;i<3;i++){expect(mesh.geometry.boundingBox!.min.getComponent(i)).toBeCloseTo(-.5,6);expect(mesh.geometry.boundingBox!.max.getComponent(i)).toBeCloseTo(.5,6);}
+    const local=new THREE.Mesh(mesh.geometry,new THREE.MeshBasicMaterial({side:THREE.DoubleSide}));local.updateMatrixWorld(true);
+    const eave=.832/.99-.5,rise=.5-eave,slant=Math.hypot(.5,rise);
+    for(const side of [-1,1]){
+      const normal=new THREE.Vector3(0,.5/slant,side*rise/slant);
+      const ray=(x:number)=>{const center=new THREE.Vector3(x,eave+rise/2,side*.25);return new THREE.Raycaster(center.clone().addScaledVector(normal,.06),normal.clone().negate()).intersectObject(local,false);};
+      expect(ray(.24)[0].distance).toBeCloseTo(.06,5);expect(ray(0)[0].distance).toBeGreaterThan(.08);
+    }
+    local.material.dispose();disposeTree(batch);
+  });
+
   it('renders fast fixture bodies unlit and keeps front cues aligned with all cardinal 2D rotations', () => {
     const project = createDefaultProject('retail');
     const rotations = [0, 90, 180, 270];
@@ -7634,6 +7654,8 @@ describe('published native-scale original model assets', () => {
     ['', 'tiger-jno-a361xs-v0.1.1-near.glb', 'tiger-jno-a361xs', .36, .426, .383, 'surface'],
     ['', 'hoshizaki-diw30ap-v0.1.2-far.glb', 'hoshizaki-diw30ap', .26, .5, .66, 'surface'],
     ['', 'hoshizaki-diw30ap-v0.1.2-near.glb', 'hoshizaki-diw30ap', .26, .5, .66, 'surface'],
+    ['', 'yamazaki-yw20lid-v0.1.1-far.glb', 'yamazaki-yw20lid', .500, .500, .990, 'floor'],
+    ['', 'yamazaki-yw20lid-v0.1.1-near.glb', 'yamazaki-yw20lid', .500, .500, .990, 'floor'],
     ['', 'maruzen-bshd064h-v0.1.2-far.glb', 'maruzen-bshd064h', .600, .450, 1.250, 'floor'],
     ['', 'maruzen-bshd064h-v0.1.2-near.glb', 'maruzen-bshd064h', .600, .450, 1.250, 'floor'],
     ['', 'hoshizaki-rt120mncgml-v0.1.2-far.glb', 'hoshizaki-rt120mncgml', 1.2, .626, .8, 'floor'],
@@ -7713,14 +7735,14 @@ describe('published native-scale original model assets', () => {
         expect((base.material as THREE.MeshLambertMaterial).emissive.getHex()).toBe(0);
         expect(base.geometry.getAttribute('color')).toBe(before.get(base)!.geometry.getAttribute('color'));
       }
-      expect(imported.userData.fastBuiltinDraws).toBe(presetId==='hoshizaki-hr75bt3'&&manifest?.lod==='far'?4:({ 'hoshizaki-hr75bt3':25, 'maruzen-m822e':15, 'tanico-tre-pr-150':2, 'tanico-tre-wt180nb':2, 'hoshizaki-ssb48dt':26, 'maruzen-bsm1-126rn':3, 'ikea-sandsberg-09420394-black':3, 'ikea-sandsberg-chair-80605430-black':3, 'teraoka-web3800p-g3-customer104':4, 'hoshizaki-rts120std':6, 'okamura-63y6am-za75':1, 'tanico-tic-a2cpi':4, 'ikea-norden-70422394-white-one-leaf':2, 'storeexpress-61-809-53-2-white':3, 'toto-ls705-nw1':1, 'lixil-ybc-s40s-dv-s826-bw1':3, 'ikea-stig-10498419-black-63':2, 'hoshizaki-im25m2':2, 'hoshizaki-hmn18d':4, 'hoshizaki-jwe400tuc':4, 'tiger-jno-a361xs':3, 'hoshizaki-diw30ap':4, 'yamato-uds211w10-min168':4, 'maruzen-mef5tae':4, 'maruzen-cr44':4, 'maruzen-bds156':4, 'hoshizaki-mic3a-min403':4, 'hoshizaki-rt120mncgml':4, 'maruzen-bshd064h':4 })[presetId]);
+      expect(imported.userData.fastBuiltinDraws).toBe(presetId==='hoshizaki-hr75bt3'&&manifest?.lod==='far'?4:({ 'hoshizaki-hr75bt3':25, 'maruzen-m822e':15, 'tanico-tre-pr-150':2, 'tanico-tre-wt180nb':2, 'hoshizaki-ssb48dt':26, 'maruzen-bsm1-126rn':3, 'ikea-sandsberg-09420394-black':3, 'ikea-sandsberg-chair-80605430-black':3, 'teraoka-web3800p-g3-customer104':4, 'hoshizaki-rts120std':6, 'okamura-63y6am-za75':1, 'tanico-tic-a2cpi':4, 'ikea-norden-70422394-white-one-leaf':2, 'storeexpress-61-809-53-2-white':3, 'toto-ls705-nw1':1, 'lixil-ybc-s40s-dv-s826-bw1':3, 'ikea-stig-10498419-black-63':2, 'hoshizaki-im25m2':2, 'hoshizaki-hmn18d':4, 'hoshizaki-jwe400tuc':4, 'tiger-jno-a361xs':3, 'hoshizaki-diw30ap':4, 'yamato-uds211w10-min168':4, 'maruzen-mef5tae':4, 'maruzen-cr44':4, 'maruzen-bds156':4, 'hoshizaki-mic3a-min403':4, 'hoshizaki-rt120mncgml':4, 'maruzen-bshd064h':4, 'yamazaki-yw20lid':4 })[presetId]);
       expect(imported.userData.fastBuiltinTransparentMeshes).toBe(presetId==='hoshizaki-ssb48dt'||presetId==='hoshizaki-rts120std'?2:0);
       expect(imported.userData.fastBuiltinRenderTriangles).toBe(presetId==='hoshizaki-ssb48dt'?272:presetId==='hoshizaki-rts120std'?308:imported.userData.importedAssetRenderedTriangleCount);
       expect(imported.userData.fastBuiltinBytes).toBe(buffer.byteLength);
       if(presetId==='hoshizaki-rt120mncgml'||presetId==='maruzen-bds156'){
         imported.traverse(obj=>{if(obj instanceof THREE.Mesh){
           const original=before.get(obj)!.material as THREE.MeshStandardMaterial,filled=obj.material as THREE.MeshLambertMaterial;
-          expect(filled.emissive.toArray()).toEqual(original.color.clone().multiplyScalar(presetId==='hoshizaki-rt120mncgml'&&original.name==='Satin stainless steel proxy'?.16:.08).toArray());
+          expect(filled.emissive.toArray()).toEqual(original.color.clone().multiplyScalar((presetId==='hoshizaki-rt120mncgml'||presetId==='maruzen-bds156')&&original.name==='Satin stainless steel proxy'?.16:.08).toArray());
         }});
       }
 

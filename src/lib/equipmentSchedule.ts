@@ -1,3 +1,4 @@
+import { DRAFT_JP_STATIC_LABELS } from './floorplanDraftJpFont';
 import type { FloorplanDocument } from '../types';
 import { fixtureKindLabel } from '../data/fixtures';
 import { fixtureDrawingMount } from './fixtureDrawingMount';
@@ -87,4 +88,16 @@ export function paginateEquipmentTable(entries:readonly EquipmentEntry[],measure
     for(const row of rows){if(page.length===capacity){page=[];pages.push(page);}page.push(row);}
   }
   return pages;
+}
+
+
+/** Only complete, authored numeric facts are candidates for selectable text.
+ * Dynamic names, IDs, wrapped fragments and unknown glyphs stay raster. */
+export function equipmentNativeCellText(entry:EquipmentEntry|undefined,cell:EquipmentTableCell):string|null{
+  if(!entry||cell.column!=='left'||cell.bold||entry.lines[cell.sourceIndex]!==cell.text)return null;
+  const dim=/^登録寸法 W(?:-?\d+|未設定) × D(?:-?\d+|未設定) × H(?:-?\d+|未設定) mm$/;
+  const value='(?:-?\\d+(?:\\.\\d+)?|未設定)';
+  const pose=new RegExp('^座標 X'+value+'m Y'+value+'m / 回転 '+value+'°$');
+  if(!(cell.sourceIndex===3&&dim.test(cell.text)||cell.sourceIndex===4&&pose.test(cell.text)))return null;
+  return Array.from(cell.text).every(c=>DRAFT_JP_STATIC_LABELS.includes(c))?cell.text:null;
 }

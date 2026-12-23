@@ -1,3 +1,5 @@
+import dualWastebinNearUrl from '../assets/builtin/yamazaki-yw20lid-v0.1.1-near.glb?inline';
+import dualWastebinFarUrl from '../assets/builtin/yamazaki-yw20lid-v0.1.1-far.glb?inline';
 import handwashStandNearUrl from '../assets/builtin/maruzen-bshd064h-v0.1.2-near.glb?inline';
 import handwashStandFarUrl from '../assets/builtin/maruzen-bshd064h-v0.1.2-far.glb?inline';
 import coldWorktableNearUrl from '../assets/builtin/hoshizaki-rt120mncgml-v0.1.2-near.glb?inline';
@@ -86,6 +88,8 @@ function record(presetId:string,lod:VerifiedNativeAsset['lod'],name:string,url:s
   };
 }
 const records=Object.freeze([
+  record('yamazaki-yw20lid','near','YW-20L-ID（組込・両面丸投入口）',dualWastebinNearUrl,'0.1.1'),
+  record('yamazaki-yw20lid','far','YW-20L-ID（組込・軽量・両面投入口）',dualWastebinFarUrl,'0.1.1'),
   record('maruzen-bshd064h','near','BSHD-064H（組込・天板850・背込1250）',handwashStandNearUrl,'0.1.2'),
   record('maruzen-bshd064h','far','BSHD-064H（組込・軽量・空槽）',handwashStandFarUrl,'0.1.2'),
   record('hoshizaki-rt120mncgml','near','RT-120MNCG-ML（組込・取手込みD626・閉扉）',coldWorktableNearUrl,'0.1.2'),

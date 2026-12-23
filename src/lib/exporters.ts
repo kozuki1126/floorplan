@@ -1,7 +1,7 @@
 import { DRAFT_JP_FONT_BASE64 } from './floorplanDraftJpFont';
 import {splitWallElevationVectors} from './wallElevationVectors';
 import { buildWallElevationSvg } from './wallElevationSvg';
-import { equipmentScheduleEntries,paginateEquipmentTable } from './equipmentSchedule';
+import { equipmentNativeCellText,equipmentScheduleEntries,paginateEquipmentTable } from './equipmentSchedule';
 import { fixtureDrawingMount } from './fixtureDrawingMount';
 import { measureSurfaceFixtureSupport } from './fixturePlacement';
 import { jsPDF } from 'jspdf';
@@ -1286,6 +1286,16 @@ export async function equipmentSchedulePdfBlob(floorplan:FloorplanDocument):Prom
   const ctx=canvas.getContext('2d');if(!ctx)throw new Error('Canvas 2D context unavailable');
   const font=(size:number,bold=false)=>{ctx.font=`${bold?'700 ':''}${size}px 'Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif`;};
   const entries=equipmentScheduleEntries(floorplan);
+  const entryById=new Map(entries.map(entry=>[entry.fixtureId,entry]));
+  // Preserve the existing raster layout for arbitrary names and wrapped
+  // fields; only complete fixed-grammar metrology rows become PDF text.
+  let numericTextReady=false;
+  try{
+    pdf.addFileToVFS('FloorplanDraftJP.ttf',DRAFT_JP_FONT_BASE64);
+    pdf.addFont('FloorplanDraftJP.ttf','FloorplanDraftJP','normal');
+    numericTextReady=Boolean(pdf.getFontList()['FloorplanDraftJP']?.includes('normal'));
+  }catch{numericTextReady=false;}
+  const sx=210/width,sy=297/height,fontPt=24*sy*72/25.4;
   font(24,true);
   const pages=paginateEquipmentTable(entries,s=>ctx.measureText(s).width,1120,42,32);
   for(const [pageIndex,page] of pages.entries()){
@@ -1298,15 +1308,28 @@ export async function equipmentSchedulePdfBlob(floorplan:FloorplanDocument):Prom
     font(22);ctx.fillText(`全${entries.length}件（撤去を含む）／ 登録寸法 mm・座標1mm丸め・縮尺なし`,60,188);
     if(pageIndex&&page[0]&&pages[pageIndex-1]?.at(-1)?.fixtureId===page[0].fixtureId){font(18);ctx.fillText(`前ページから継続: ${page[0].fixtureId}`,60,216,1120);}
     if(!page.length){font(24);ctx.fillText('登録什器なし',60,260);}
+    const nativeCells:{text:string;x:number;y:number}[]=[];
     for(const [lineIndex,row] of page.entries()){
       const y=252+lineIndex*32;
       if(row.cells.some(cell=>cell.bold)){ctx.fillStyle='#e8efec';ctx.fillRect(56,y-26,1128,31);}
-      for(const cell of row.cells){font(24,cell.bold);ctx.fillStyle='#26332d';ctx.fillText(cell.text,cell.column==='right'?636:60,y);}
+      for(const cell of row.cells){
+        const x=cell.column==='right'?636:60;
+        const candidate=numericTextReady?equipmentNativeCellText(entryById.get(row.fixtureId),cell):null;
+        if(candidate){
+          pdf.setFont('FloorplanDraftJP','normal');pdf.setFontSize(fontPt);
+          if(pdf.getTextWidth(candidate)<=(544-6)*sx){nativeCells.push({text:candidate,x:x*sx,y:y*sy});continue;}
+        }
+        font(24,cell.bold);ctx.fillStyle='#26332d';ctx.fillText(cell.text,x,y);
+      }
     }
     ctx.strokeStyle='#b6c1bc';ctx.beginPath();ctx.moveTo(60,1615);ctx.lineTo(1180,1615);ctx.stroke();
     ctx.fillStyle='#5b6963';font(20);ctx.fillText('登録値・参考取付高さの記録。施工・申請やメーカー仕様の証明ではありません。',60,1654,1120);
     ctx.fillText(exportTimestamp(floorplan.updatedAt),60,1690,1120);
     pdf.addImage(canvas.toDataURL('image/jpeg',0.96),'JPEG',0,0,210,297);
+    if(nativeCells.length){
+      pdf.setFont('FloorplanDraftJP','normal');pdf.setFontSize(fontPt);pdf.setTextColor(38,51,45);
+      for(const cell of nativeCells)pdf.text(cell.text,cell.x,cell.y,{align:'left',baseline:'alphabetic'});
+    }
   }
   return pdf.output('blob');
 }

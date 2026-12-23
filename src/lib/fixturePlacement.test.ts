@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Fixture, Level, Opening, Wall } from '../types';
-import { applyFixturePatch, findSupportFixture, fixtureMountingHeight, fixturePlacementBaseElevation, isValidFixtureSupport, normalizeFixtureSupportGraph, hasValidWallFixtureHost, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureWallGap, planFloorFixtureReferenceAlignment, measureFloorFixturePair, hasValidCeilingPanelHost, ceilingPanelHostElevation, measureFloorFixtureWall, measureSurfaceFixtureSupport, planSurfaceFixtureEdgeAlignment, measureSurfaceSiblingSpacing, planSurfaceFixtureSideDuplicate, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, isSupportFixture, isVisualOnlyRiceCart, hasGroundedGeometricSupport, planSupportedFixtureRotationGesture, planSurfaceFixtureLocalNudge, fixtureSupportPlane, placeFixtureOnSupport, coldWorktableDeckOverlay, isVisualOnlyHandwashStand } from './fixturePlacement';
+import { applyFixturePatch, findSupportFixture, fixtureMountingHeight, fixturePlacementBaseElevation, isValidFixtureSupport, normalizeFixtureSupportGraph, hasValidWallFixtureHost, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureWallGap, planFloorFixtureReferenceAlignment, measureFloorFixturePair, hasValidCeilingPanelHost, ceilingPanelHostElevation, measureFloorFixtureWall, measureSurfaceFixtureSupport, planSurfaceFixtureEdgeAlignment, measureSurfaceSiblingSpacing, planSurfaceFixtureSideDuplicate, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, isSupportFixture, isVisualOnlyRiceCart, hasGroundedGeometricSupport, planSupportedFixtureRotationGesture, planSurfaceFixtureLocalNudge, fixtureSupportPlane, placeFixtureOnSupport, coldWorktableDeckOverlay, isVisualOnlyHandwashStand, isVisualOnlyWastebin } from './fixturePlacement';
 
 function makeFixture(patch: Partial<Fixture> & Pick<Fixture, 'id'>): Fixture {
   const { id, ...rest } = patch;
@@ -617,4 +617,13 @@ describe('RT exact rotated deck overlay and BSHD fail closed',()=>{
       expect(isVisualOnlyHandwashStand(item)).toBe(true);expect(fixtureSupportPlane(item)).toBeNull();expect(hasGroundedGeometricSupport(child,[item,child])).toBe(false);expect(normalizeFixtureSupportGraph([item,child])[1].supportFixtureId).toBeUndefined();
     }
   });
+});
+
+
+describe('dual-inlet visual-only wastebin support',()=>{
+  const bin=makeFixture({id:'bin',kind:'counter',assetPresetId:'yamazaki-yw20lid',width:.5,depth:.5,height:.99});
+  const load=makeFixture({id:'load',placementMode:'surface',supportFixtureId:bin.id,width:.1,depth:.1});
+  for(const candidate of [bin,{...bin,shapeKey:'worktable-open' as const},{...bin,assetPresetId:undefined,shapeKey:'dual-inlet-wastebin' as Fixture['shapeKey']}]){
+    it('refuses false support contract',()=>{expect(isVisualOnlyWastebin(candidate)).toBe(true);expect(fixtureSupportPlane(candidate)).toBeNull();expect(isValidFixtureSupport([candidate,load],load,candidate)).toBe(false);expect(normalizeFixtureSupportGraph([candidate,load])[1].supportFixtureId).toBeUndefined();});
+  }
 });

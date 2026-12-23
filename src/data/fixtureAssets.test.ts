@@ -152,3 +152,10 @@ it('lists BSHD-064H full backsplash height separately from the basin',()=>{
   expect(p.sourceNote).toContain('支持先対象外');
   expect(resolveAssetRenderProfile(p.id)).toEqual({shapeKey:'handwash-dispenser-stand',placementMode:'floor'});
 });
+
+it('lists YW-20L-ID nominal separate two-sided openings without capacity or support claim',()=>{
+  const p=FIXTURE_ASSET_PRESETS.find(p=>p.id==='yamazaki-yw20lid')!;
+  expect([p.kind,p.widthMm,p.depthMm,p.heightMm]).toEqual(['custom',500,500,990]);
+  expect(p.sourceNote).toContain('支持先対象外');
+  expect(resolveAssetRenderProfile(p.id)).toEqual({shapeKey:'dual-inlet-wastebin',placementMode:'floor'});
+});

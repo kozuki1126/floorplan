@@ -19,6 +19,7 @@ export interface VerifiedNativeAsset extends VerifiedImportManifest {
 const refrigerator = { presetId: 'hoshizaki-hr75bt3', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 750, depth: 650, height: 1910 }), placementMode: 'floor' as const };
 const stove = { presetId: 'maruzen-m822e', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 600, depth: 320, height: 164 }), placementMode: 'surface' as const };
 const showcase = { presetId: 'hoshizaki-ssb48dt', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 485, depth: 450, height: 1410 }), placementMode: 'floor' as const };
+const dualWastebin = { presetId: 'yamazaki-yw20lid', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 500, depth: 500, height: 990 }), placementMode: 'floor' as const };
 const handwashStand = { presetId: 'maruzen-bshd064h', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 600, depth: 450, height: 1250 }), placementMode: 'floor' as const };
 const coldWorktable = { presetId: 'hoshizaki-rt120mncgml', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 1200, depth: 626, height: 800 }), placementMode: 'floor' as const };
 const combiOven = { presetId: 'hoshizaki-mic3a-min403', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 500, depth: 553, height: 403 }), placementMode: 'surface' as const };
@@ -50,6 +51,10 @@ const teraoka104 = { presetId: 'teraoka-web3800p-g3-customer104', revision: '0.1
 const panasonicLX = { presetId: 'panasonic-cslx903d2', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 799, depth: 385, height: 295 }), placementMode: 'wall' as const };
 const common = { fidelity: Object.freeze({ dimensions: 'manufacturer-listing-verified' }), coordinateSystem: Object.freeze({ anchor: 'support-plane-centered' }) };
 const VERIFIED_NATIVE_ASSETS: readonly VerifiedNativeAsset[] = Object.freeze([
+  // YW-20L-ID nominal fixed two-face inlet exterior, no capacity or operation claim.
+  Object.freeze({ ...common, ...dualWastebin, lod: 'near' as const, byteLength: 76092, sha256: 'da07462c8d4fda96650035fbbfb5ef79873e5593dc9175ad052534bf9697a4e3' }),
+  Object.freeze({ ...common, ...dualWastebin, lod: 'mid' as const, byteLength: 47352, sha256: 'fe9e66c05e2b27af7554f34df5820ec3c957634100d4e0ba566013ec6e9ce7a0' }),
+  Object.freeze({ ...common, ...dualWastebin, lod: 'far' as const, byteLength: 26536, sha256: '0d8e5862d597a489fa3d8540ce6d455d61b93e74e84b4615ae0b04252ac8435c' }),
   // Dry handwash/dispenser stand, nominal height including backsplash; not a support surface.
   Object.freeze({ ...common, ...handwashStand, lod: 'near' as const, byteLength: 69696, sha256: 'f597377f21384464bc717acb8b06ffa4144dc506487a451fd807534ac3983e06' }),
   Object.freeze({ ...common, ...handwashStand, lod: 'mid' as const, byteLength: 44760, sha256: '738725843e3c9380c608232c1adf421f14bb330d6ceb93d67b07b8e3838a2c2d' }),

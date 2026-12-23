@@ -3,7 +3,7 @@ import { createWall } from '../data/architecture';
 import { createFixture } from '../data/fixtures';
 import { createDefaultProject } from '../data/templates';
 import type { Fixture, Level, StoreProject, VerticalConnection, Zone } from '../types';
-import { findFreeFixturePlacement, type FixturePlacementContext } from './fixtureAutoPlacement';
+import { findFreeFixturePlacement, planExactFloorFixtureCenter, type FixturePlacementContext } from './fixtureAutoPlacement';
 import { fixturePolygon, polygonInsideProjectFootprint, polygonIntersectionArea } from './geometry';
 
 const LEVELS: Level[] = [
@@ -112,4 +112,30 @@ describe('fixture auto placement', () => {
     const result = findFreeFixturePlacement(aircon, { x: 5, y: 4 }, context({ fixtures: [table] }));
     expect(result).toMatchObject({ found: true, x: aircon.x, y: aircon.y });
   });
+});
+
+
+describe('exact floor center preview',()=>{
+  it('preserves dimensions, rotation and exact sub-mm coordinates without a search',()=>{
+    const source={...createFixture('custom',1,1),width:.5,depth:.5,height:.99,rotation:30};const ctx=context({fixtures:[source]});
+    const result=planExactFloorFixtureCenter(source,{x:3.1235,y:4.2345},ctx);expect(result.ok).toBe(true);if(result.ok)expect(result.fixture).toEqual({...source,x:2.8735,y:3.9844999999999997});
+  });
+  it('refuses wall/neighbour/outside and attached without moving',()=>{
+    const source={...createFixture('custom',1,1),width:.5,depth:.5,rotation:30};const other={...createFixture('custom',3,3),width:1,depth:1};
+    expect(planExactFloorFixtureCenter(source,{x:3.5,y:3.5},context({fixtures:[source,other]}))).toMatchObject({ok:false,reason:'fixture'});
+    expect(planExactFloorFixtureCenter(source,{x:-1,y:1},context({fixtures:[source]}))).toMatchObject({ok:false,reason:'outside'});
+    const child={...createFixture('custom',1,1),placementMode:'surface' as const,supportFixtureId:source.id};
+    expect(planExactFloorFixtureCenter(source,{x:2,y:2},context({fixtures:[source,child]}))).toMatchObject({ok:false,reason:'invalid'});
+  });
+});
+
+
+it('exact center rejects finite wall, obstacle and vertical core without snapping elsewhere',()=>{
+  const source={...createFixture('custom',1,1),width:.5,depth:.5,rotation:30};const plan=project();
+  const wall=createWall(plan,{x:0,y:4},{x:10,y:4},'level_ground');
+  const elevator={id:'ev',name:'EV',kind:'elevator',fromLevelId:'level_ground',toLevelId:'level_upper',from:{x:5,y:6},to:{x:5,y:6},width:2,depth:2,direction:'both',accessible:true,locked:false} as VerticalConnection;
+  const ctx=context({project:plan,fixtures:[source],walls:[wall],verticalConnections:[elevator],obstacles:[{id:'col',name:'柱',kind:'column',levelId:'level_ground',x:4.6,y:1.6,width:.8,depth:.8,locked:false}] as never});
+  expect(planExactFloorFixtureCenter(source,{x:5,y:4},ctx)).toMatchObject({ok:false,reason:'wall'});
+  expect(planExactFloorFixtureCenter(source,{x:5,y:2},ctx)).toMatchObject({ok:false,reason:'obstacle'});
+  expect(planExactFloorFixtureCenter(source,{x:5,y:6},ctx)).toMatchObject({ok:false,reason:'core'});
 });

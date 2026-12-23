@@ -20,11 +20,12 @@ import type {
   ZoneKind,
 } from '../types';
 import { formatArea, zoneArea } from '../lib/geometry';
-import { FLOOR_WALL_GAPS_MM, CEILING_PANEL_PRESET_ID, VISUAL_ONLY_RICE_CART_PRESET_ID, isVisualOnlyRiceCart, VISUAL_ONLY_HANDWASH_PRESET_ID, isVisualOnlyHandwashStand, COLD_WORKTABLE_PRESET_ID, isColdWorktableFixture, fixtureSupportPlane, ceilingPanelHostElevation, isCeilingPanelFixture, measureFloorFixturePair, canMeasureFloorFixtureWall, measureFloorFixtureWall, measureSurfaceFixtureSupport, measureSurfaceSiblingSpacing, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, planSurfaceFixtureLocalNudge, SURFACE_ROTATION_ANGLES, SURFACE_ALIGN_GAPS_MM, type SurfaceAlignMode, type SurfaceDuplicateSide, isFloorFixtureAlignmentReference, type FloorFixtureReferenceDatum, canPreciselyNudgeFixture, fixturePlacementBaseElevation, fixturePlacementMode, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable } from '../lib/fixturePlacement';
+import { FLOOR_WALL_GAPS_MM, CEILING_PANEL_PRESET_ID, VISUAL_ONLY_RICE_CART_PRESET_ID, isVisualOnlyRiceCart, VISUAL_ONLY_HANDWASH_PRESET_ID, isVisualOnlyHandwashStand, VISUAL_ONLY_WASTEBIN_PRESET_ID, isVisualOnlyWastebin, COLD_WORKTABLE_PRESET_ID, isColdWorktableFixture, fixtureSupportPlane, ceilingPanelHostElevation, isCeilingPanelFixture, measureFloorFixturePair, canMeasureFloorFixtureWall, measureFloorFixtureWall, measureSurfaceFixtureSupport, measureSurfaceSiblingSpacing, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, planSurfaceFixtureLocalNudge, SURFACE_ROTATION_ANGLES, SURFACE_ALIGN_GAPS_MM, type SurfaceAlignMode, type SurfaceDuplicateSide, isFloorFixtureAlignmentReference, type FloorFixtureReferenceDatum, canPreciselyNudgeFixture, fixturePlacementBaseElevation, fixturePlacementMode, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable } from '../lib/fixturePlacement';
 import { createZoneShapePreset2D, type ZoneShapePreset2D } from '../lib/zoneShapePresets2D';
 import { LengthInput } from './LengthInput';
 import { formatLengthInput, type LengthInputUnit } from '../lib/units';
 import { builtinManifestForPreset } from '../lib/builtinAssets';
+import type { ExactFloorCenterResult } from '../lib/fixtureAutoPlacement';
 
 /** A catalog label describes model availability, not the current viewport, installation or appearance. */
 export function catalogModelAvailability(presetId: string): { label: string; detail: string } {
@@ -34,11 +35,13 @@ export function catalogModelAvailability(presetId: string): { label: string; det
       native.dimensionsMm.width !== preset.widthMm ||
       native.dimensionsMm.depth !== preset.depthMm ||
       native.dimensionsMm.height !== preset.heightMm) {
+    if(presetId===VISUAL_ONLY_WASTEBIN_PRESET_ID)return {label:'汎用3D・支持対象外',detail:'ごみ箱外形の寸法参照。双方向投入口を含む全高は載置面ではありません。'};
     if(presetId===VISUAL_ONLY_HANDWASH_PRESET_ID)return {label:'汎用3D・支持対象外',detail:'手洗台の外形寸法参照。ボウル上端850mm・背板上端1250mmで、載置用の天板ではありません。'};
     if(presetId===VISUAL_ONLY_RICE_CART_PRESET_ID)return {label:'汎用3D・支持対象外',detail:'台車外形の寸法参照。荷台面H100mmと全高150mmは異なります。載置面として使用できません。'};
     return { label: '汎用3D・寸法参照', detail: '個別の実寸3Dモデルは内蔵されていません。寸法プリセットと汎用形状を使用します。' };
   }
   if(presetId===COLD_WORKTABLE_PRESET_ID)return {label:'内蔵実寸3D・天板支持',detail:'外形D626mm（取手込み）、天板D600mm・H800mmのみ載置可能。耐荷重・衛生・放熱・施工は未認証です。'};
+  if(presetId===VISUAL_ONLY_WASTEBIN_PRESET_ID)return {label:'内蔵実寸3D・支持対象外',detail:'双方向投入口を持つごみ箱の外観近似。上面を載置用の支持面にしません。衛生・使用・施工条件は未認証です。'};
   if(presetId===VISUAL_ONLY_HANDWASH_PRESET_ID)return {label:'内蔵実寸3D・支持対象外',detail:'手洗台外観の独自近似。ボウル上端850mm・背板上端1250mm。載置面、荷重、給排水、施工は未認証です。'};
   if(presetId===VISUAL_ONLY_RICE_CART_PRESET_ID)return {label:'内蔵実寸3D・支持対象外',detail:'台車外観の独自近似。荷台面H100mm・全高150mm。取手を除く有効載置範囲・荷重・移動条件は未認証です。'};
   if(presetId===CEILING_PANEL_PRESET_ID)return {label:'内蔵実寸3D・要天井面',detail:'化粧パネルの公称外形のみ。本体・取付施工は未認証。有効な天井面が必要です。'};
@@ -102,6 +105,8 @@ interface InspectorProps {
   onSurfaceFixtureEdgeAlign?: (childId:string,mode:SurfaceAlignMode,gapMm:number)=>void;
   onChangeFixtureSupport?: (childId: string, targetId: string | null) => void;
   onChangeFixtureWallHost?: (fixtureId: string, wallId: string | null) => void;
+  onCheckFloorCenter?: (fixtureId:string,x:number,y:number)=>ExactFloorCenterResult;
+  onApplyFloorCenter?: (fixtureId:string,x:number,y:number)=>void;
   onFloorFixtureReferenceAlign?: (fixtureId:string,referenceId:string,datum:FloorFixtureReferenceDatum)=>void;
   onFloorFixtureWallGap?: (fixtureId:string,wallId:string,gapMm:number)=>void;
   onPreciseFixtureNudge?: (id:string,axis:'x'|'y',millimeters:number) => void;
@@ -150,6 +155,7 @@ export function Inspector({
   onPreciseFixtureNudge: commitPreciseFixtureNudge,
   onFloorFixtureWallGap: commitFloorFixtureWallGap,
   onFloorFixtureReferenceAlign: commitFloorFixtureReferenceAlign,
+  onCheckFloorCenter, onApplyFloorCenter: commitApplyFloorCenter,
   storeyHeight,
   onBulkAlign: commitBulkAlign,
   onBulkLock: commitBulkLock,
@@ -198,6 +204,7 @@ export function Inspector({
   const onSurfaceFixtureEdgeAlign = guardMutation(commitSurfaceFixtureEdgeAlign);
   const onChangeFixtureSupport = guardMutation(commitChangeFixtureSupport);
   const onChangeFixtureWallHost = guardMutation(commitChangeFixtureWallHost);
+  const onApplyFloorCenter = guardMutation(commitApplyFloorCenter);
   const onFloorFixtureReferenceAlign = guardMutation(commitFloorFixtureReferenceAlign);
   const onFloorFixtureWallGap = guardMutation(commitFloorFixtureWallGap);
   const onPreciseFixtureNudge = guardMutation(commitPreciseFixtureNudge);
@@ -250,6 +257,9 @@ export function Inspector({
   const [floorWallGapMm,setFloorWallGapMm]=useState(50);
   const floorGapWalls=fixture?walls.filter(wall=>wall.levelId===fixture.levelId&&wall.phase!=='demolish'&&!wall.id.startsWith('za-wall-')):[];
   const chosenFloorGapWall=floorGapWalls.find(wall=>wall.id===floorGapWallId);
+  const [floorCenterDraft,setFloorCenterDraft]=useState<{id:string;x:number;y:number}|null>(null);
+  const floorCenter=fixture?(floorCenterDraft?.id===fixture.id?floorCenterDraft:{id:fixture.id,x:fixture.x+fixture.width/2,y:fixture.y+fixture.depth/2}):null;
+  const floorCenterPreview=floorCenter&&onCheckFloorCenter?onCheckFloorCenter(floorCenter.id,floorCenter.x,floorCenter.y):null;
   const [preciseNudgeMm,setPreciseNudgeMm]=useState(10);
   const [fixtureInputUnit, setFixtureInputUnit] = useState<LengthInputUnit>('m');
   const [fixtureCoordinateAnchor, setFixtureCoordinateAnchor] = useState<FixtureCoordinateAnchor>('corner');
@@ -669,6 +679,11 @@ export function Inspector({
             <span>全外形 1200×626×800 mm / 天板 1200×600 mm・H800 mm</span>
             <small className="hint">前面取手の出幅26mmを除外した天板だけを支持面とします。外寸が変更された場合は支持面を無効化します。耐荷重・衛生・放熱・施工条件は未認証です。</small>
           </div>}
+          {isVisualOnlyWastebin(fixture)&&<div className="property-fields" role="status" aria-label="ごみ箱支持面の確認">
+            <strong>載置支持対象外（外観のみ）</strong>
+            <span>双方向投入口を含む全外形 500×500×990 mm</span>
+            <small className="hint">投入口・傾斜ふたは作業天板として扱いません。衛生・使用条件は未認証です。</small>
+          </div>}
           {isVisualOnlyHandwashStand(fixture)&&<div className="property-fields" role="status" aria-label="手洗台支持面の確認">
             <strong>載置支持対象外（外観のみ）</strong>
             <span>ボウル上端 H850 mm / 背板込み全高 H1250 mm</span>
@@ -914,6 +929,16 @@ export function Inspector({
             ))}
           </div>
           <p className="hint">{fixtureCoordinateAnchor==='center'?'X/Yは中心基準（幅・奥行変更時も中心を固定）。回転前左上':'X/Yは回転前の左上基準。中心'} X {formatLengthInput(fixturePoseInputValue(fixture,'x',fixtureCoordinateAnchor==='center'?'corner':'center'),fixtureInputUnit)} / Y {formatLengthInput(fixturePoseInputValue(fixture,'y',fixtureCoordinateAnchor==='center'?'corner':'center'),fixtureInputUnit)} {fixtureInputUnit}</p>
+          {onCheckFloorCenter&&commitApplyFloorCenter&&floorCenter&&fixturePlacementMode(fixture)==='floor'&&(
+            <fieldset className="property-fields" disabled={readOnly||selectedCount>1||!canPreciselyNudgeFixture(fixture,fixtures)}>
+              <label className="field"><span>移動先中心X（{fixtureInputUnit}）</span><LengthInput value={floorCenter.x} unit={fixtureInputUnit} onCommit={x=>setFloorCenterDraft({...floorCenter,x})}/></label>
+              <label className="field"><span>移動先中心Y（{fixtureInputUnit}）</span><LengthInput value={floorCenter.y} unit={fixtureInputUnit} onCommit={y=>setFloorCenterDraft({...floorCenter,y})}/></label>
+              {floorCenterPreview&&<small role="status" aria-label="床置き移動先確認">{floorCenterPreview.ok?'指定中心に外形配置可能':`配置不可：${{invalid:'対象/形状未確認',outside:'建物外形・空洞',fixture:'他の床置き什器',wall:'壁外形',obstacle:'障害物',core:'階段・EV等'}[floorCenterPreview.reason]}${floorCenterPreview.blocker?' '+floorCenterPreview.blocker:''}`}</small>}
+              <button type="button" className="secondary" onClick={()=>onApplyFloorCenter(fixture.id,floorCenter.x,floorCenter.y)}>指定中心へ移動</button>
+              <button type="button" className="secondary" onClick={()=>setFloorCenterDraft(null)}>入力を現在位置へ戻す</button>
+              <small className="hint">指定中心の平面外形だけを事前確認し、障害物と重なる場合は移動しません。入力だけでは設計を変更せず、回転・寸法を維持します。通行幅、開口の操作、施工安全性は未確認です。</small>
+            </fieldset>
+          )}
           {commitPreciseFixtureNudge && fixturePlacementMode(fixture)==='floor' && (
             <fieldset className="property-fields" disabled={readOnly||selectedCount>1||!canPreciselyNudgeFixture(fixture,fixtures)}>
               <label className="field">

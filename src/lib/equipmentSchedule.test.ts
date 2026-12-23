@@ -2,7 +2,7 @@ import {describe,expect,it} from 'vitest';
 import {createDefaultProject} from '../data/templates';
 import type {Fixture} from '../types';
 import {makeDocument} from './storage';
-import {equipmentScheduleEntries,paginateEquipmentSchedule,paginateEquipmentTable} from './equipmentSchedule';
+import {equipmentNativeCellText,equipmentScheduleEntries,paginateEquipmentSchedule,paginateEquipmentTable} from './equipmentSchedule';
 import {pdfArtifactLineage} from './exporters';
 
 describe('complete building equipment schedule',()=>{
@@ -63,4 +63,19 @@ describe('complete building equipment schedule',()=>{
     const t=paginateEquipmentTable([{fixtureId:'x',lines:['title','ID long-id','model','dims','pose','壁付: '+'壁'.repeat(32)+' FL+2485mm']}],measure,1120,40,32).flat().flatMap(r=>r.cells);
     expect(t.some(c=>c.text.includes('FL+2485mm'))).toBe(true);
   });
+});
+
+
+it('selects only whole registered dimension and authored pose cells, including unknown height and signed decimal coordinates',()=>{
+  const entry={fixtureId:'qa',lines:['title','id','maker','登録寸法 W799 × D385 × H未設定 mm','座標 X-1.05m Y2.345m / 回転 90.25°','mount']};
+  const page=paginateEquipmentTable([entry],s=>s.length,1120,42,32)[0]!;
+  const cells=page.flatMap(r=>r.cells);
+  expect(cells.map(c=>equipmentNativeCellText(entry,c)).filter(Boolean)).toEqual([entry.lines[3],entry.lines[4]]);
+  const sizes=cells.find(c=>c.sourceIndex===3)!;
+  expect(equipmentNativeCellText(entry,{...sizes,text:'登録寸法 W799'})).toBeNull();
+  expect(equipmentNativeCellText(entry,{...sizes,column:'right'})).toBeNull();
+  expect(equipmentNativeCellText(entry,{...sizes,bold:true})).toBeNull();
+  const arbitrary='登録寸法 W799 × D385 × H測定外 mm';
+  expect(equipmentNativeCellText({...entry,lines:[...entry.lines.slice(0,3),arbitrary,...entry.lines.slice(4)]},{...sizes,text:arbitrary})).toBeNull();
+  expect(equipmentNativeCellText(undefined,sizes)).toBeNull();
 });
