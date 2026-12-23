@@ -347,3 +347,19 @@ export function planStrictFloorFixtureRepeatedDuplicate(source:Fixture,ids:reado
   }
   return {ok:true,fixture:copies[copies.length-1],copies};
 }
+
+/** Display-only polygons for a requested duplicate row. Failed preflight never
+ * yields insertable fixtures: preceding green is avoided because the row is atomic. */
+export function floorDuplicatePreviewPolygons(source:Fixture,side:FloorPeerGapSide,gapMm:number,count:number,result:ExactFloorCenterResult) {
+  if(!['x-before','x-after','y-before','y-after'].includes(side)||!validFloorWallGapMm(gapMm)||![1,2,3,4].includes(count)
+    ||![source.x,source.y,source.width,source.depth,source.rotation].every(Number.isFinite)||source.width<=0||source.depth<=0)return [];
+  const polygon=fixturePolygon(source),axis=side.startsWith('x')?'x':'y',sign=side.endsWith('before')?-1:1;
+  const values=polygon.map(point=>point[axis]),step=sign*(Math.max(...values)-Math.min(...values)+gapMm/1000);
+  const verified=result.ok?(result.copies??[result.fixture]):null;
+  const failed=!result.ok?(result.failedIndex??1):0;
+  return Array.from({length:count},(_,i)=>({
+    index:i+1,
+    polygon:verified?.[i]?fixturePolygon(verified[i]):polygon.map(point=>({...point,[axis]:point[axis]+step*(i+1)})),
+    state:result.ok?'ready' as const:i+1===failed?'blocked' as const:i+1<failed?'cancelled' as const:'unchecked' as const,
+  }));
+}

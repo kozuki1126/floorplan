@@ -4083,6 +4083,12 @@ function FixturePlanSymbol({ fixture, scale }: { fixture: Fixture; scale: number
     </g>;
   }
 
+  if (symbol === 'garment-rack-h-base-min1160') {
+    return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
+      <line x1={cx-width*590/1250} y1={cy} x2={cx+width*590/1250} y2={cy}/>
+      {[-1,1].map(d=><g key={d}><line x1={cx+d*width*601/1250} y1={y+depth*20/470} x2={cx+d*width*601/1250} y2={y+depth*450/470}/>{[-1,1].map(e=><ellipse key={e} cx={cx+d*width*601/1250} cy={cy+e*depth*215/470} rx={width*18/1250} ry={depth*18/470}/>)}</g>)}
+    </g>;
+  }
   if (symbol === 'shopping-basket-perforated-folded') {
     return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
       <rect x={x+width*.035} y={y+depth*.045} width={width*.93} height={depth*.91} rx={Math.min(width,depth)*.05}/>

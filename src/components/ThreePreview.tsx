@@ -2775,6 +2775,7 @@ const FAST_BUILTIN_PREVIEW_SPECS = Object.freeze([
   { presetId: 'yamazaki-yb168lwn', lod: 'far' as const, revision: '0.1.1', triangles: 456, draws: 4 },
   { presetId: 'yamato-pvn901ec100', lod: 'far' as const, revision: '0.1.2', triangles: 496, draws: 4 },
   { presetId: 'yamato-sl20-red-darkgray-folded', lod: 'far' as const, revision: '0.1.3', triangles: 458, draws: 3 },
+  { presetId: 'storeexpress-61-818-91-2-black-min1160', lod: 'far' as const, revision: '0.1.2', triangles: 480, draws: 4 },
 ]);
 
 /** Only a canonical linked bundled asset can request an optional fast preview; document metadata
@@ -2826,6 +2827,7 @@ export function planFastBuiltinFixtureImports(fixtures: Fixture[], fixtureTypes:
       if(presetId==='yamazaki-yb168lwn'&&knownMeasuredSanitaryProxy(fixture,fixtures)!=='three-seat-plywood-bench')return [];
       if(presetId==='yamato-pvn901ec100'&&knownMeasuredSanitaryProxy(fixture,fixtures)!=='shopping-cart-two-tier-empty')return [];
       if(presetId==='yamato-sl20-red-darkgray-folded'&&knownMeasuredSanitaryProxy(fixture,fixtures)!=='shopping-basket-perforated-folded')return [];
+      if(presetId==='storeexpress-61-818-91-2-black-min1160'&&knownMeasuredSanitaryProxy(fixture,fixtures)!=='garment-rack-h-base-min1160')return [];
       if(presetId==='mitsubishi-pl-zrp80ea-plp-p160ewf-panel'&&(!wallContext||!wallContext.levels.some(level=>level.id===fixture.levelId)||!hasValidCeilingPanelHost(fixture,levelHeight(wallContext.levels,fixture.levelId,wallContext.defaultStoreyHeight),wallContext.ceilings)))return [];
       const allowed=pairedPos?options.filter(option=>option.spec.revision===link.revision):options;
       return allowed.length?[{request,options:allowed,cheap:[...allowed].sort((a,b)=>a.spec.triangles-b.spec.triangles||a.spec.draws-b.spec.draws||a.asset.byteLength-b.asset.byteLength)}]:[];
@@ -5195,11 +5197,13 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
     let promoted:{far:THREE.Group;near:THREE.Group;source:THREE.Group}|null=null;
     const publishFocus=(visible:THREE.Group,mode:string)=>{
       if(!canvas)return;
+      const active=loadedImportedRoots.filter(item=>item!==visible&&item.parent===root&&item.userData.selectableId!==visible.userData.selectableId);
+      const all=[visible,...active];
       canvas.dataset.focusNativeLod=mode;
-      canvas.dataset.fastBuiltinTriangles=String(visible.userData.fastBuiltinRenderTriangles);
-      canvas.dataset.fastBuiltinSourceTriangles=String(visible.userData.importedAssetRenderedTriangleCount);
-      canvas.dataset.fastBuiltinDraws=String(visible.userData.fastBuiltinDraws);
-      canvas.dataset.fastBuiltinBytes=String(visible.userData.fastBuiltinBytes);
+      canvas.dataset.fastBuiltinTriangles=String(all.reduce((n,item)=>n+Number(item.userData.fastBuiltinRenderTriangles),0));
+      canvas.dataset.fastBuiltinSourceTriangles=String(all.reduce((n,item)=>n+Number(item.userData.importedAssetRenderedTriangleCount),0));
+      canvas.dataset.fastBuiltinDraws=String(all.reduce((n,item)=>n+Number(item.userData.fastBuiltinDraws),0));
+      canvas.dataset.fastBuiltinBytes=String(all.reduce((n,item)=>n+Number(item.userData.fastBuiltinBytes),0));
     };
     const clearFocus=()=>{
       focusEpoch++;
@@ -5214,14 +5218,21 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
     };
     const requestFocus=(id:string)=>{
       if(focusNearBusy.current)return;
-      if(cancelled||!fastBuiltinReady||importRequests.length!==1||fixturesRef.current.length>2||loadedImportedRoots.length!==1){setFocusNearStatus('fallback');return;}
-      const far=loadedImportedRoots[0],req=importRequests[0];
+      if(cancelled||!fastBuiltinReady||fixturesRef.current.length>2||loadedImportedRoots.length!==importRequests.length){setFocusNearStatus('fallback');return;}
+      const far=loadedImportedRoots.find(item=>item.userData.selectableId===id),req=importRequests.find(item=>item.fixture.id===id);
+      if(!far||!req){setFocusNearStatus('fallback');return;}
       const specification=FOCUSED_NATIVE_NEAR_SPECS.find(s=>s.presetId===far.userData.importedAssetVerifiedPresetId);
-      const asset=specification&&builtinAssetForPreset(specification.presetId,'near',specification.revision);
-      if(!asset||!specification||req.fixture.id!==id||far.parent!==root||far.userData.importedAssetVerifiedLod!=='far'||(specification.presetId==='yamato-pvn901ec100'&&fixturesRef.current.length!==1)||!canStageFocusedScaleNear(1,far.userData.fastBuiltinBytes,far.userData.fastBuiltinRenderTriangles,far.userData.fastBuiltinDraws,specification.presetId)){setFocusNearStatus('fallback');return;}
+      const asset=specification&&builtinAssetForPreset(specification.presetId,specification.lod,specification.revision);
+      const selected=fixturesRef.current.find(f=>f.id===id);
+      const basket=specification?.presetId==='yamato-sl20-red-darkgray-folded';
+      const support=basket&&selected?loadedImportedRoots.find(item=>item.userData.selectableId===selected.supportFixtureId&&item.userData.importedAssetVerifiedPresetId==='tanico-tre-wt180nb'&&item.userData.importedAssetVerifiedLod==='far'&&item.parent===root):undefined;
+      if(!asset||!specification||!selected||far.parent!==root||far.userData.importedAssetVerifiedLod!=='far'
+        ||(basket?fixturesRef.current.length!==2||loadedImportedRoots.length!==2||!support||!hasGroundedGeometricSupport(selected,fixturesRef.current):loadedImportedRoots.length!==1)
+        ||(specification.presetId==='yamato-pvn901ec100'&&fixturesRef.current.length!==1)
+        ||!canStageFocusedScaleNear(loadedImportedRoots.length,loadedImportedRoots.reduce((n,m)=>n+Number(m.userData.fastBuiltinBytes),0),loadedImportedRoots.reduce((n,m)=>n+Number(m.userData.fastBuiltinRenderTriangles),0),loadedImportedRoots.reduce((n,m)=>n+Number(m.userData.fastBuiltinDraws),0),specification.presetId)){setFocusNearStatus('fallback');return;}
       const epoch=++focusEpoch;
       focusNearBusy.current=true;setFocusNearPending(true);setFocusNearStatus('loading');
-      const current=()=>!cancelled&&epoch===focusEpoch&&modelRootRef.current===root&&far.parent===root&&!overviewLockRef.current&&canvas?.dataset.selectionFitFixtureId===id&&!pendingQualityFrameRef.current&&qualityStateKeyRef.current===qualityStateKey;
+      const current=()=>!cancelled&&epoch===focusEpoch&&modelRootRef.current===root&&far.parent===root&&(!basket||(support?.parent===root&&hasGroundedGeometricSupport(selected,fixturesRef.current)))&&!overviewLockRef.current&&canvas?.dataset.selectionFitFixtureId===id&&!pendingQualityFrameRef.current&&qualityStateKeyRef.current===qualityStateKey;
       void (async()=>{
         let source:THREE.Group|undefined,near:THREE.Group|undefined;
         try{
@@ -5239,7 +5250,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
           attachImportedFixtureRootDeterministically(root,promoted.near);applySectionBox(promoted.near,sectionBoxRef.current,projectRef.current);
           refreshLevelPresentation();const gl=renderer.getContext();renderer.render(scene,camera);
           if(gl.isContextLost()||gl.getError()!==gl.NO_ERROR||renderer.info.render.calls<=0)throw Error('focus near WebGL proof');
-          publishFocus(promoted.near,'near');setFocusNearStatus('near');if(canvas)canvas.dataset.focusNativeFixtureId=id;
+          publishFocus(promoted.near,specification.lod);setFocusNearStatus('near');if(canvas)canvas.dataset.focusNativeFixtureId=id;
         }catch{if(epoch===focusEpoch&&!cancelled){clearFocus();setFocusNearStatus('fallback');}}finally{if(near)disposeObject(near);if(source)disposeObject(source,true);if(epoch===focusEpoch&&!cancelled&&!promoted)setFocusNearStatus('fallback');focusNearBusy.current=false;setFocusNearPending(false);}
       })();
     };
@@ -6238,11 +6249,11 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
         </button>
       </div>
       {viewIsolationEligible&&<button type="button" className={viewIsolationId?'icon-tool active':'icon-tool'} aria-label="選択什器のみ一時表示" aria-pressed={!!viewIsolationId} title="全て実寸ロード済みの単階・床置什器のみ対応。他什器は一時表示せず設計・GLBを変更しません" style={{position:'absolute',right:62,bottom:44,zIndex:3,background:'rgba(22,32,35,.92)',padding:'5px 9px',border:'1px solid var(--border)',borderRadius:8,display:'inline-flex',alignItems:'center'}} onClick={()=>{if(viewIsolationId){setViewIsolationId(null);return;}if(selection&&nativeFixtureIsolationTargets(modelRootRef.current,{id:selection.id,ids:fixtures.map(f=>f.id)}))setViewIsolationId(selection.id);}}><EyeOff size={15}/><span style={{whiteSpace:'nowrap',fontSize:11}}>単</span></button>}
-      {interactionMode==='viewing'&&selection?.type==='fixture'&&!validationFocus&&<button type="button" className={viewingSelectionHidden?'icon-tool active':'icon-tool'} aria-label="選択枠を一時非表示" aria-pressed={viewingSelectionHidden} title="閲覧時のみ選択枠を隠す（選択・設計・GLBは変えません）" style={{position:'absolute',right:12,bottom:(focusableFixture?.assetPresetId==='yamato-uds211w10-min168'||focusableFixture?.assetPresetId==='yamato-pvn901ec100')?86:44,zIndex:3,background:'rgba(22,32,35,.92)',padding:'5px 9px',border:'1px solid var(--border)',borderRadius:8,display:'inline-flex',gap:5,alignItems:'center'}} onClick={()=>setHideViewingSelection(v=>!v)}><EyeOff size={15}/><span style={{whiteSpace:'nowrap',fontSize:11}}>枠</span></button>}
-      {fastBuiltinReady&&((focusableFixture?.assetPresetId==='yamato-uds211w10-min168'&&fixtures.length<=2)||(focusableFixture?.assetPresetId==='yamato-pvn901ec100'&&fixtures.length===1))&&(
-        <div role="group" aria-label={focusableFixture?.assetPresetId==='yamato-pvn901ec100'?'カート単体近景表示':'はかり単体近景表示'} style={{position:'absolute',right:12,bottom:44,zIndex:3,display:'flex',alignItems:'center',gap:8,background:'rgba(22,32,35,.92)',padding:'5px 9px',borderRadius:8,border:'1px solid var(--border)'}}>
-          <button type="button" className={focusNearStatus==='near'?'icon-tool active':'icon-tool'} aria-label={focusableFixture?.assetPresetId==='yamato-pvn901ec100'?'選択カートの近景詳細':'選択はかりの近景詳細'} aria-pressed={focusNearStatus==='near'} disabled={focusNearPending} title="単体検証用近景（全景・選択変更で遠景に戻ります）" onClick={()=>{if(focusNearStatus==='near'){focusNearRef.current?.clear();return;}focusSelectedFixture(true);focusNearRef.current?.request(focusableFixture.id);}}><View size={15}/><span aria-hidden="true">詳</span></button>
-          <span role="status" aria-live="polite" data-focus-near-status={focusNearPending&&focusNearStatus!=='loading'?'waiting':focusNearStatus} style={{fontSize:11,color:'var(--text)',whiteSpace:'nowrap'}}>{focusNearPending&&focusNearStatus!=='loading'?'取消処理中…遠景保持':focusNearStatus==='near'?'近景詳細表示':focusNearStatus==='loading'?'近景確認中…':focusNearStatus==='fallback'?'遠景保持・再試行可':'軽量遠景表示'}</span>
+      {interactionMode==='viewing'&&selection?.type==='fixture'&&!validationFocus&&<button type="button" className={viewingSelectionHidden?'icon-tool active':'icon-tool'} aria-label="選択枠を一時非表示" aria-pressed={viewingSelectionHidden} title="閲覧時のみ選択枠を隠す（選択・設計・GLBは変えません）" style={{position:'absolute',right:12,bottom:(focusableFixture?.assetPresetId==='yamato-uds211w10-min168'||focusableFixture?.assetPresetId==='yamato-pvn901ec100'||focusableFixture?.assetPresetId==='yamato-sl20-red-darkgray-folded')?86:44,zIndex:3,background:'rgba(22,32,35,.92)',padding:'5px 9px',border:'1px solid var(--border)',borderRadius:8,display:'inline-flex',gap:5,alignItems:'center'}} onClick={()=>setHideViewingSelection(v=>!v)}><EyeOff size={15}/><span style={{whiteSpace:'nowrap',fontSize:11}}>枠</span></button>}
+      {fastBuiltinReady&&((focusableFixture?.assetPresetId==='yamato-uds211w10-min168'&&fixtures.length<=2)||(focusableFixture?.assetPresetId==='yamato-pvn901ec100'&&fixtures.length===1)||(focusableFixture?.assetPresetId==='yamato-sl20-red-darkgray-folded'&&fixtures.length===2))&&(
+        <div role="group" aria-label={focusableFixture?.assetPresetId==='yamato-sl20-red-darkgray-folded'?'バスケット中景詳細表示':focusableFixture?.assetPresetId==='yamato-pvn901ec100'?'カート単体近景表示':'はかり単体近景表示'} style={{position:'absolute',right:12,bottom:44,zIndex:3,display:'flex',alignItems:'center',gap:8,background:'rgba(22,32,35,.92)',padding:'5px 9px',borderRadius:8,border:'1px solid var(--border)'}}>
+          <button type="button" className={focusNearStatus==='near'?'icon-tool active':'icon-tool'} aria-label={focusableFixture?.assetPresetId==='yamato-sl20-red-darkgray-folded'?'選択バスケットの中景詳細':focusableFixture?.assetPresetId==='yamato-pvn901ec100'?'選択カートの近景詳細':'選択はかりの近景詳細'} aria-pressed={focusNearStatus==='near'} disabled={focusNearPending} title="単体検証用近景（全景・選択変更で遠景に戻ります）" onClick={()=>{if(focusNearStatus==='near'){focusNearRef.current?.clear();return;}focusSelectedFixture(true);focusNearRef.current?.request(focusableFixture.id);}}><View size={15}/><span aria-hidden="true">詳</span></button>
+          <span role="status" aria-live="polite" data-focus-near-status={focusNearPending&&focusNearStatus!=='loading'?'waiting':focusNearStatus} style={{fontSize:11,color:'var(--text)',whiteSpace:'nowrap'}}>{focusNearPending&&focusNearStatus!=='loading'?'取消処理中…遠景保持':focusNearStatus==='near'?(focusableFixture?.assetPresetId==='yamato-sl20-red-darkgray-folded'?'中景詳細表示':'近景詳細表示'):focusNearStatus==='loading'?'近景確認中…':focusNearStatus==='fallback'?'遠景保持・再試行可':'軽量遠景表示'}</span>
         </div>
       )}
       <div id="three-keyboard-help" className="three-overlay-note">
@@ -11508,7 +11519,7 @@ const FAST_DINING_TABLE_LIMIT_PER_LEVEL = 24;
 /** One unit tabletop preserves the fixture's W/D/H exactly. Tucked chairs are visual context,
  * not additional authored fixtures, clearances or seat records. A single colored static mesh
  * per table kind gives independent readable components without a draw per chair or leg. */
-export function createFastDiningTableGeometry(kind: 'table2' | 'table4' | 'counter' | 'chair' | 'chair-counter-high' | 'ice-maker-undercounter' | 'dishwasher-undercounter' | 'water-dispenser-counter' | 'digital-scale-counter' | 'fryer-counter' | 'rice-cart-low' | 'dish-cupboard-closed' | 'combi-oven-closed' | 'cold-worktable-closed' | 'handwash-dispenser-stand' | 'dual-inlet-wastebin' | 'tea-dispenser-counter' | 'knife-board-cabinet-closed' | 'open-lift-dish-dispenser' | 'x-frame-dust-cart-open' | 'umbrella-stand-octo-open' | 'guide-pole-belt-stowed' | 'sign-brilliant-c-blank' | 'bakery-rack-cart-empty' | 'stand-support-chair-min600' | 'three-seat-plywood-bench' | 'shopping-cart-two-tier-empty' | 'shopping-basket-perforated-folded'): THREE.BufferGeometry {
+export function createFastDiningTableGeometry(kind: 'table2' | 'table4' | 'counter' | 'chair' | 'chair-counter-high' | 'ice-maker-undercounter' | 'dishwasher-undercounter' | 'water-dispenser-counter' | 'digital-scale-counter' | 'fryer-counter' | 'rice-cart-low' | 'dish-cupboard-closed' | 'combi-oven-closed' | 'cold-worktable-closed' | 'handwash-dispenser-stand' | 'dual-inlet-wastebin' | 'tea-dispenser-counter' | 'knife-board-cabinet-closed' | 'open-lift-dish-dispenser' | 'x-frame-dust-cart-open' | 'umbrella-stand-octo-open' | 'guide-pole-belt-stowed' | 'sign-brilliant-c-blank' | 'bakery-rack-cart-empty' | 'stand-support-chair-min600' | 'three-seat-plywood-bench' | 'shopping-cart-two-tier-empty' | 'shopping-basket-perforated-folded' | 'garment-rack-h-base-min1160'): THREE.BufferGeometry {
   const parts: THREE.BufferGeometry[] = [];
   const box = (width: number, height: number, depth: number, x: number, y: number, z: number, shade: number, yaw = 0, offsetX = 0, offsetZ = 0) => {
     const part = new THREE.BoxGeometry(width,height,depth);
@@ -11813,6 +11824,17 @@ export function createFastDiningTableGeometry(kind: 'table2' | 'table4' | 'count
       part(.70,.022,.025,0,.475,z,dark);
       for(const x of [-.35,.35])part(.025,.022,.17,x,.475,z+(z<0?-.065:.065),dark);
     }
+  } else if(kind==='garment-rack-h-base-min1160'){
+    // Fixed minimum 1160mm open H-base pipe rack with no shelf or garments.
+    // Approximate elbows/locators, no height adjustment, actual load, assembly or stability.
+    for(const x of [-.481,.481]){
+      box(.038,.045,1,x,-.44,0,.52);
+      for(const z of [-.46,.46])box(.038,.038,.08,x,-.481,z,.32);
+      box(.018,.925,22.2/470,x,-.44+.925/2,0,.66);
+      box(.035,.037,.035,x,.30,-.038,.42);
+    }
+    box(.962,.025,.055,0,-.425,0,.58);
+    box(1,18/1160,18/470,0,.5-9/1160,0,.71);
   } else if(kind==='counter'){
     box(1,.09,1,0,.455,0,1);
     box(.90,.72,.72,0,.05,0,.60);
@@ -11888,11 +11910,11 @@ export function isKnownMeasuredDishwasherProxy(fixture:Fixture):boolean{
   const {width,depth,height}=manifest.dimensionsMm;
   return [[fixture.width,width],[fixture.depth,depth],[fixture.height??FIXTURE_KINDS.custom.height,height]].every(([v,mm])=>Number.isFinite(v)&&Math.abs(v*1000-mm)<=1+1e-9);
 }
-type SanitaryEnvelopeShape='washbasin-vessel'|'toilet-tankless-closed'|'rice-cooker-closed'|'water-dispenser-counter'|'digital-scale-counter'|'fryer-counter'|'rice-cart-low'|'dish-cupboard-closed'|'combi-oven-closed'|'cold-worktable-closed'|'handwash-dispenser-stand'|'dual-inlet-wastebin'|'tea-dispenser-counter'|'knife-board-cabinet-closed'|'open-lift-dish-dispenser'|'x-frame-dust-cart-open'|'umbrella-stand-octo-open'|'guide-pole-belt-stowed'|'sign-brilliant-c-blank'|'bakery-rack-cart-empty'|'stand-support-chair-min600'|'three-seat-plywood-bench'|'shopping-cart-two-tier-empty'|'shopping-basket-perforated-folded';
+type SanitaryEnvelopeShape='washbasin-vessel'|'toilet-tankless-closed'|'rice-cooker-closed'|'water-dispenser-counter'|'digital-scale-counter'|'fryer-counter'|'rice-cart-low'|'dish-cupboard-closed'|'combi-oven-closed'|'cold-worktable-closed'|'handwash-dispenser-stand'|'dual-inlet-wastebin'|'tea-dispenser-counter'|'knife-board-cabinet-closed'|'open-lift-dish-dispenser'|'x-frame-dust-cart-open'|'umbrella-stand-octo-open'|'guide-pole-belt-stowed'|'sign-brilliant-c-blank'|'bakery-rack-cart-empty'|'stand-support-chair-min600'|'three-seat-plywood-bench'|'shopping-cart-two-tier-empty'|'shopping-basket-perforated-folded'|'garment-rack-h-base-min1160';
 /** Unit envelope proxy, not manufacturer appearance or plumbing. Closed toilet has no
  * separate cistern or open bowl; basin has a simple open well and no fittings. */
 export function createSanitaryEnvelopeGeometry(shape:SanitaryEnvelopeShape,centered=false,segments=32):THREE.BufferGeometry{
-  if(shape==='water-dispenser-counter'||shape==='digital-scale-counter'||shape==='fryer-counter'||shape==='rice-cart-low'||shape==='dish-cupboard-closed'||shape==='combi-oven-closed'||shape==='cold-worktable-closed'||shape==='handwash-dispenser-stand'||shape==='dual-inlet-wastebin'||shape==='tea-dispenser-counter'||shape==='knife-board-cabinet-closed'||shape==='open-lift-dish-dispenser'||shape==='x-frame-dust-cart-open'||shape==='umbrella-stand-octo-open'||shape==='guide-pole-belt-stowed'||shape==='sign-brilliant-c-blank'||shape==='bakery-rack-cart-empty'||shape==='stand-support-chair-min600'||shape==='three-seat-plywood-bench'||shape==='shopping-cart-two-tier-empty'||shape==='shopping-basket-perforated-folded'){const geometry=createFastDiningTableGeometry(shape);if(!centered)geometry.translate(0,.5,0);geometry.computeBoundingBox();return geometry;}
+  if(shape==='water-dispenser-counter'||shape==='digital-scale-counter'||shape==='fryer-counter'||shape==='rice-cart-low'||shape==='dish-cupboard-closed'||shape==='combi-oven-closed'||shape==='cold-worktable-closed'||shape==='handwash-dispenser-stand'||shape==='dual-inlet-wastebin'||shape==='tea-dispenser-counter'||shape==='knife-board-cabinet-closed'||shape==='open-lift-dish-dispenser'||shape==='x-frame-dust-cart-open'||shape==='umbrella-stand-octo-open'||shape==='guide-pole-belt-stowed'||shape==='sign-brilliant-c-blank'||shape==='bakery-rack-cart-empty'||shape==='stand-support-chair-min600'||shape==='three-seat-plywood-bench'||shape==='shopping-cart-two-tier-empty'||shape==='shopping-basket-perforated-folded'||shape==='garment-rack-h-base-min1160'){const geometry=createFastDiningTableGeometry(shape);if(!centered)geometry.translate(0,.5,0);geometry.computeBoundingBox();return geometry;}
   const points=shape==='washbasin-vessel'
     ?[[0,0],[.33,0],[.43,.25],[.5,.85],[.5,1],[.42,1],[.39,.82],[.29,.22],[0,.22]]
     :shape==='rice-cooker-closed'
@@ -11929,14 +11951,15 @@ function knownMeasuredSanitaryProxy(fixture:Fixture,fixtures:Fixture[]):Sanitary
   const bench=fixture.assetPresetId==='yamazaki-yb168lwn'&&fixture.kind==='custom';
   const shopcart=fixture.assetPresetId==='yamato-pvn901ec100'&&fixture.kind==='custom';
   const basket=fixture.assetPresetId==='yamato-sl20-red-darkgray-folded'&&fixture.kind==='custom';
-  if(!vessel&&!toilet&&!rice&&!water&&!scale&&!fryer&&!cart&&!cupboard&&!oven&&!cold&&!washstand&&!waste&&!tea&&!mcf&&!msd&&!xcart&&!umbrella&&!guide&&!brilliant&&!bakery&&!perch&&!bench&&!shopcart&&!basket)return null;
-  const manifest=builtinManifestForPreset(fixture.assetPresetId!,'far',cart||xcart||umbrella||guide||basket?'0.1.3':water||scale||fryer||oven||cold||washstand||mcf||msd||brilliant||bakery||shopcart?'0.1.2':vessel||rice||cupboard||waste||tea||perch||bench?'0.1.1':'0.1.0');
+  const garment=fixture.assetPresetId==='storeexpress-61-818-91-2-black-min1160'&&fixture.kind==='custom';
+  if(!vessel&&!toilet&&!rice&&!water&&!scale&&!fryer&&!cart&&!cupboard&&!oven&&!cold&&!washstand&&!waste&&!tea&&!mcf&&!msd&&!xcart&&!umbrella&&!guide&&!brilliant&&!bakery&&!perch&&!bench&&!shopcart&&!basket&&!garment)return null;
+  const manifest=builtinManifestForPreset(fixture.assetPresetId!,'far',cart||xcart||umbrella||guide||basket?'0.1.3':water||scale||fryer||oven||cold||washstand||mcf||msd||brilliant||bakery||shopcart||garment?'0.1.2':vessel||rice||cupboard||waste||tea||perch||bench?'0.1.1':'0.1.0');
   if(!manifest||manifest.fidelity.dimensions!=='manufacturer-listing-verified'||manifest.coordinateSystem.anchor!=='support-plane-centered'||fixturePlacementMode(fixture)!==manifest.placementMode)return null;
   const near=(v:number,mm:number)=>Number.isFinite(v)&&Math.abs(v*1000-mm)<=1+1e-9;
   const size=manifest.dimensionsMm;
   if(!near(fixture.width,size.width)||!near(fixture.depth,size.depth)||!near(fixture.height??FIXTURE_KINDS[fixture.kind].height,size.height))return null;
   if((vessel||rice||water||scale||fryer||oven||tea||basket)&&!hasGroundedGeometricSupport(fixture,fixtures))return null;
-  return vessel?'washbasin-vessel':rice?'rice-cooker-closed':water?'water-dispenser-counter':scale?'digital-scale-counter':fryer?'fryer-counter':cart?'rice-cart-low':cupboard?'dish-cupboard-closed':oven?'combi-oven-closed':cold?'cold-worktable-closed':washstand?'handwash-dispenser-stand':waste?'dual-inlet-wastebin':tea?'tea-dispenser-counter':mcf?'knife-board-cabinet-closed':msd?'open-lift-dish-dispenser':xcart?'x-frame-dust-cart-open':umbrella?'umbrella-stand-octo-open':guide?'guide-pole-belt-stowed':brilliant?'sign-brilliant-c-blank':bakery?'bakery-rack-cart-empty':perch?'stand-support-chair-min600':bench?'three-seat-plywood-bench':shopcart?'shopping-cart-two-tier-empty':basket?'shopping-basket-perforated-folded':'toilet-tankless-closed';
+  return vessel?'washbasin-vessel':rice?'rice-cooker-closed':water?'water-dispenser-counter':scale?'digital-scale-counter':fryer?'fryer-counter':cart?'rice-cart-low':cupboard?'dish-cupboard-closed':oven?'combi-oven-closed':cold?'cold-worktable-closed':washstand?'handwash-dispenser-stand':waste?'dual-inlet-wastebin':tea?'tea-dispenser-counter':mcf?'knife-board-cabinet-closed':msd?'open-lift-dish-dispenser':xcart?'x-frame-dust-cart-open':umbrella?'umbrella-stand-octo-open':guide?'guide-pole-belt-stowed':brilliant?'sign-brilliant-c-blank':bakery?'bakery-rack-cart-empty':perch?'stand-support-chair-min600':bench?'three-seat-plywood-bench':shopcart?'shopping-cart-two-tier-empty':basket?'shopping-basket-perforated-folded':garment?'garment-rack-h-base-min1160':'toilet-tankless-closed';
 }
 /** Up to eleven draw units per level: ordinary body/outline, six shared furniture/appliance and
  * two explicit measured sanitary batches, plus editing front cue. All share 24 enriched cap. */
@@ -12027,7 +12050,7 @@ export function createFastFixtureBatch(
     body.userData={selectableType:'fixture',fastFixtureBatch:true,fixtureIds:dining.map(f=>f.id),hiddenFixtureIds:[],fastFurnitureKind:kind,fastMeasuredProxyFixtureIds:dining.filter(f=>measuredChairIds.has(f.id)||measuredHighChairIds.has(f.id)||measuredIceMakerIds.has(f.id)||measuredDishwasherIds.has(f.id)).map(f=>f.id),fastDiningTableKind:kind==='table2'||kind==='table4'?kind:undefined,fastDiningSeatCount:kind==='table4'?4:kind==='table2'?2:kind==='chair'||kind==='chair-counter-high'?1:0,semanticColorFloor:.42,semanticColorCeiling:.72};
     root.add(body);updateFastFixtureBatchMesh(body,fixtures,project,ceilings);
   }
-  for(const shape of ['washbasin-vessel','toilet-tankless-closed','rice-cooker-closed','water-dispenser-counter','digital-scale-counter','fryer-counter','rice-cart-low','dish-cupboard-closed','combi-oven-closed','cold-worktable-closed','handwash-dispenser-stand','dual-inlet-wastebin','tea-dispenser-counter','knife-board-cabinet-closed','open-lift-dish-dispenser','x-frame-dust-cart-open','umbrella-stand-octo-open','guide-pole-belt-stowed','sign-brilliant-c-blank','bakery-rack-cart-empty','stand-support-chair-min600','three-seat-plywood-bench','shopping-cart-two-tier-empty','shopping-basket-perforated-folded'] as const){
+  for(const shape of ['washbasin-vessel','toilet-tankless-closed','rice-cooker-closed','water-dispenser-counter','digital-scale-counter','fryer-counter','rice-cart-low','dish-cupboard-closed','combi-oven-closed','cold-worktable-closed','handwash-dispenser-stand','dual-inlet-wastebin','tea-dispenser-counter','knife-board-cabinet-closed','open-lift-dish-dispenser','x-frame-dust-cart-open','umbrella-stand-octo-open','guide-pole-belt-stowed','sign-brilliant-c-blank','bakery-rack-cart-empty','stand-support-chair-min600','three-seat-plywood-bench','shopping-cart-two-tier-empty','shopping-basket-perforated-folded','garment-rack-h-base-min1160'] as const){
     const members=fixtures.filter(f=>sanitary.get(f.id)===shape&&enriched.has(f.id));
     if(!members.length)continue;
     const body=new THREE.InstancedMesh(createSanitaryEnvelopeGeometry(shape,true,16),new THREE.MeshBasicMaterial({color:'#ffffff',vertexColors:true,toneMapped:false}),members.length);
@@ -13196,7 +13219,7 @@ function buildProfiledFixture(
     const cart=new THREE.Mesh(createFastDiningTableGeometry(shapeKey),new THREE.MeshStandardMaterial({color:'#ffffff',vertexColors:true,roughness:.72,metalness:0}));
     cart.scale.set(w,h,d);cart.position.y=h/2;add(cart);return true;
   }
-  if(shapeKey==='shopping-cart-two-tier-empty'||shapeKey==='bakery-rack-cart-empty'||shapeKey==='ice-maker-undercounter'||shapeKey==='dishwasher-undercounter'||shapeKey==='water-dispenser-counter'||shapeKey==='digital-scale-counter'||shapeKey==='fryer-counter'||shapeKey==='rice-cart-low'||shapeKey==='dish-cupboard-closed'||shapeKey==='combi-oven-closed'||shapeKey==='cold-worktable-closed'||shapeKey==='handwash-dispenser-stand'||shapeKey==='dual-inlet-wastebin'||shapeKey==='tea-dispenser-counter'||shapeKey==='knife-board-cabinet-closed'||shapeKey==='open-lift-dish-dispenser'){
+  if(shapeKey==='garment-rack-h-base-min1160'||shapeKey==='shopping-cart-two-tier-empty'||shapeKey==='bakery-rack-cart-empty'||shapeKey==='ice-maker-undercounter'||shapeKey==='dishwasher-undercounter'||shapeKey==='water-dispenser-counter'||shapeKey==='digital-scale-counter'||shapeKey==='fryer-counter'||shapeKey==='rice-cart-low'||shapeKey==='dish-cupboard-closed'||shapeKey==='combi-oven-closed'||shapeKey==='cold-worktable-closed'||shapeKey==='handwash-dispenser-stand'||shapeKey==='dual-inlet-wastebin'||shapeKey==='tea-dispenser-counter'||shapeKey==='knife-board-cabinet-closed'||shapeKey==='open-lift-dish-dispenser'){
     const appliance=new THREE.Mesh(createFastDiningTableGeometry(shapeKey),new THREE.MeshStandardMaterial({color:'#c8cccb',vertexColors:true,roughness:.68,metalness:.22}));
     appliance.scale.set(w,h,d);appliance.position.y=h/2;add(appliance);return true;
   }
@@ -17089,10 +17112,11 @@ export function fastBuiltinPreviewEmissive(color:THREE.Color,presetId:string,ena
 const FOCUSED_NATIVE_NEAR_SPECS=[
   {presetId:'yamato-uds211w10-min168',lod:'near' as const,revision:'0.1.2',triangles:1260,draws:4,bytes:64440,sha:'7327b6714950bd1367b15df35515a2dd875ae757ec32f4a800c2344d7fc8e924',shape:'digital-scale-counter'},
   {presetId:'yamato-pvn901ec100',lod:'near' as const,revision:'0.1.2',triangles:3128,draws:4,bytes:115448,sha:'38cbd1f19218ce412274eb245c7e993ed629ca6a42bcec6b081e87e143178ebe',shape:'shopping-cart-two-tier-empty'},
+  {presetId:'yamato-sl20-red-darkgray-folded',lod:'mid' as const,revision:'0.1.3',triangles:2382,draws:3,bytes:150516,sha:'993a7780bd1c9a3a76b3edcf6b8d09ecb63c1ff9701beb9461c92983af329779',shape:'shopping-basket-perforated-folded'},
 ] as const;
 export function canStageFocusedScaleNear(models:number,bytes:number,triangles:number,draws:number,presetId='yamato-uds211w10-min168'):boolean{
   const spec=FOCUSED_NATIVE_NEAR_SPECS.find(s=>s.presetId===presetId);
-  return !!spec&&models===1&&[bytes,triangles,draws].every(v=>Number.isFinite(v)&&v>=0)&&bytes+spec.bytes<=FAST_BUILTIN_PREVIEW_BUDGET.bytes&&triangles+spec.triangles<=FAST_BUILTIN_PREVIEW_BUDGET.triangles&&draws+spec.draws<=FAST_BUILTIN_PREVIEW_BUDGET.draws;
+  return !!spec&&models===(spec.presetId==='yamato-sl20-red-darkgray-folded'?2:1)&&[bytes,triangles,draws].every(v=>Number.isFinite(v)&&v>=0)&&bytes+spec.bytes<=FAST_BUILTIN_PREVIEW_BUDGET.bytes&&triangles+spec.triangles<=FAST_BUILTIN_PREVIEW_BUDGET.triangles&&draws+spec.draws<=FAST_BUILTIN_PREVIEW_BUDGET.draws;
 }
 export function prepareFastBuiltinPreview(root: THREE.Group, enableDarkFill=true,focusedScaleNear=false): void {
   const specs=focusedScaleNear?FOCUSED_NATIVE_NEAR_SPECS:FAST_BUILTIN_PREVIEW_SPECS;

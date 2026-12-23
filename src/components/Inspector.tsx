@@ -19,13 +19,38 @@ import type {
   Zone,
   ZoneKind,
 } from '../types';
-import { formatArea, zoneArea } from '../lib/geometry';
-import { FLOOR_WALL_GAPS_MM, CEILING_PANEL_PRESET_ID, VISUAL_ONLY_RICE_CART_PRESET_ID, isVisualOnlyRiceCart, VISUAL_ONLY_HANDWASH_PRESET_ID, isVisualOnlyHandwashStand, VISUAL_ONLY_WASTEBIN_PRESET_ID, isVisualOnlyWastebin, VISUAL_ONLY_TEA_DISPENSER_PRESET_ID, isVisualOnlyTeaDispenser, isVisualOnlyKnifeCabinet, isVisualOnlyDishDispenser, isVisualOnlyXCart, isVisualOnlyUmbrellaStand, isVisualOnlyGuidePole, isVisualOnlySign, isVisualOnlyBakeryCart, isVisualOnlySupportChair, isVisualOnlyThreeSeatBench, isVisualOnlyShoppingCart, isVisualOnlyFoldedBasket, parseFloorWallGapMm, measureFixtureAuthoredEnvelope, COLD_WORKTABLE_PRESET_ID, isColdWorktableFixture, fixtureSupportPlane, ceilingPanelHostElevation, isCeilingPanelFixture, measureFloorFixturePair, canMeasureFloorFixtureWall, measureFloorFixtureWall, measureSurfaceFixtureSupport, measureSurfaceSiblingSpacing, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, planSurfaceFixtureLocalNudge, SURFACE_ROTATION_ANGLES, SURFACE_ALIGN_GAPS_MM, type SurfaceAlignMode, type SurfaceDuplicateSide, isFloorFixtureAlignmentReference, type FloorFixtureReferenceDatum, canPreciselyNudgeFixture, fixturePlacementBaseElevation, fixturePlacementMode, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable } from '../lib/fixturePlacement';
+import { formatArea, zoneArea, fixturePolygon } from '../lib/geometry';
+import { FLOOR_WALL_GAPS_MM, CEILING_PANEL_PRESET_ID, VISUAL_ONLY_RICE_CART_PRESET_ID, isVisualOnlyRiceCart, VISUAL_ONLY_HANDWASH_PRESET_ID, isVisualOnlyHandwashStand, VISUAL_ONLY_WASTEBIN_PRESET_ID, isVisualOnlyWastebin, VISUAL_ONLY_TEA_DISPENSER_PRESET_ID, isVisualOnlyTeaDispenser, isVisualOnlyKnifeCabinet, isVisualOnlyDishDispenser, isVisualOnlyXCart, isVisualOnlyUmbrellaStand, isVisualOnlyGuidePole, isVisualOnlySign, isVisualOnlyBakeryCart, isVisualOnlySupportChair, isVisualOnlyThreeSeatBench, isVisualOnlyShoppingCart, isVisualOnlyFoldedBasket, isVisualOnlyGarmentRack, parseFloorWallGapMm, measureFixtureAuthoredEnvelope, COLD_WORKTABLE_PRESET_ID, isColdWorktableFixture, fixtureSupportPlane, ceilingPanelHostElevation, isCeilingPanelFixture, measureFloorFixturePair, canMeasureFloorFixtureWall, measureFloorFixtureWall, measureSurfaceFixtureSupport, measureSurfaceSiblingSpacing, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, planSurfaceFixtureLocalNudge, SURFACE_ROTATION_ANGLES, SURFACE_ALIGN_GAPS_MM, type SurfaceAlignMode, type SurfaceDuplicateSide, isFloorFixtureAlignmentReference, type FloorFixtureReferenceDatum, canPreciselyNudgeFixture, fixturePlacementBaseElevation, fixturePlacementMode, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable } from '../lib/fixturePlacement';
 import { createZoneShapePreset2D, type ZoneShapePreset2D } from '../lib/zoneShapePresets2D';
 import { LengthInput } from './LengthInput';
 import { formatLengthInput, type LengthInputUnit } from '../lib/units';
 import { builtinManifestForPreset } from '../lib/builtinAssets';
-import { parsePreciseFloorHeading, type FloorCoordinateTarget, type FloorPeerGapSide, type ExactFloorCenterResult } from '../lib/fixtureAutoPlacement';
+import { floorDuplicatePreviewPolygons, parsePreciseFloorHeading, type FloorCoordinateTarget, type FloorPeerGapSide, type ExactFloorCenterResult } from '../lib/fixtureAutoPlacement';
+
+/** Plan-space thumbnail only. Never enters editor selection, history or exports. */
+function FloorDuplicateThumbnail({source,side,gap,count,result}:{source:Fixture;side:FloorPeerGapSide;gap:number;count:number;result:ExactFloorCenterResult}){
+  const row=floorDuplicatePreviewPolygons(source,side,gap,count,result);
+  if(!row.length)return null;
+  const original=fixturePolygon(source),all=[...original,...row.flatMap(item=>item.polygon)];
+  const bounds={minX:Math.min(...all.map(p=>p.x)),maxX:Math.max(...all.map(p=>p.x)),minY:Math.min(...all.map(p=>p.y)),maxY:Math.max(...all.map(p=>p.y))};
+  const width=bounds.maxX-bounds.minX,height=bounds.maxY-bounds.minY;
+  const scale=Math.min(224/width,116/height);
+  const project=(p:{x:number;y:number})=>({x:128+(p.x-(bounds.minX+bounds.maxX)/2)*scale,y:72+(p.y-(bounds.minY+bounds.maxY)/2)*scale});
+  const points=(poly:typeof original)=>poly.map(p=>{const q=project(p);return q.x+','+q.y;}).join(' ');
+  const center=(poly:typeof original)=>project({x:poly.reduce((a,p)=>a+p.x,0)/poly.length,y:poly.reduce((a,p)=>a+p.y,0)/poly.length});
+  const colors={ready:'#0c967e',blocked:'#dc3d41',cancelled:'#b47716',unchecked:'#737c8e'};
+  return <div aria-label="精密複製の図形プレビュー">
+    <svg role="img" aria-label={result.ok?'全件配置可能の矩形模式図':'全件取消の矩形模式図'} viewBox="0 0 256 144" style={{width:'100%',maxHeight:144,background:'#f1f5f9',borderRadius:6}}>
+      <polygon points={points(original)} fill="#aab6c7" stroke="#334155" strokeWidth={1.5}/>
+      <text x={center(original).x} y={center(original).y+4} textAnchor="middle" fontSize="11" fill="#1e293b" fontWeight="bold">元</text>
+      {row.map(item=><g key={item.index} data-copy-index={item.index} data-copy-state={item.state}>
+        <polygon points={points(item.polygon)} fill={colors[item.state]} fillOpacity={.18} stroke={colors[item.state]} strokeWidth={1.8} strokeDasharray="4 2"/>
+        <text x={center(item.polygon).x} y={center(item.polygon).y+4} textAnchor="middle" fontSize="11" fontWeight="bold" fill="#1e293b">{item.index}</text>
+      </g>)}
+    </svg>
+    <small className="hint">{result.ok?'緑：全件配置可能':'赤：失敗・黄：取消・灰：未検査（全件追加なし）'}。回転外形の模式図、周辺壁・什器は省略。未確定・保存対象外。</small>
+  </div>;
+}
 
 /** A catalog label describes model availability, not the current viewport, installation or appearance. */
 export function catalogModelAvailability(presetId: string): { label: string; detail: string } {
@@ -721,6 +746,7 @@ export function Inspector({
             <span>全外形 1200×626×800 mm / 天板 1200×600 mm・H800 mm</span>
             <small className="hint">前面取手の出幅26mmを除外した天板だけを支持面とします。外寸が変更された場合は支持面を無効化します。耐荷重・衛生・放熱・施工条件は未認証です。</small>
           </div>}
+          {isVisualOnlyGarmentRack(fixture)&&<div className="property-fields" role="status" aria-label="ハンガーラック支持面の確認"><strong>載置支持対象外（外観のみ）</strong><small className="hint">ハンガーバーとH脚は固定作業天板ではありません。荷重・転倒・伸縮条件は未認証です。</small></div>}
           {isVisualOnlyFoldedBasket(fixture)&&<div className="property-fields" role="status" aria-label="買物かご支持面の確認"><strong>載置支持対象外（外観のみ）</strong><small className="hint">かごの口・側壁・折畳み取手は固定作業天板ではありません。積載、カート適合・衛生・使用条件は未認証です。</small></div>}
           {isVisualOnlyShoppingCart(fixture)&&<div className="property-fields" role="status" aria-label="ショッピングカート支持面の確認"><strong>載置支持対象外（外観のみ）</strong><small className="hint">空の買物カゴ受け・フレームを機器用固定天板とは扱いません。荷重・移動・使用安全性は未認証です。</small></div>}
           {isVisualOnlyThreeSeatBench(fixture)&&<div className="property-fields" role="status" aria-label="三人掛けベンチ支持面の確認"><strong>載置支持対象外（着座用・外観のみ）</strong><small className="hint">座板・背板は固定作業天板ではありません。着座荷重・使用・設置安全性は未認証です。</small></div>}
@@ -769,6 +795,7 @@ export function Inspector({
               <label className="field"><span>精密複製追加数</span><select aria-label="床置き精密複製数" value={floorDuplicateCount} onChange={event=>setFloorDuplicateCount(Number(event.target.value))}>{[1,2,3,4].map(n=><option key={n} value={n}>追加 {n} 件</option>)}</select></label>
               <label className="field"><span>複製の投影端間隔（mm）</span><input type="text" inputMode="decimal" aria-label="床置き精密複製間隔" value={floorDuplicateGapText} onChange={event=>setFloorDuplicateGapDraft({id:fixture.id,text:event.target.value})}/></label>
               <small role="status" aria-label="床置き精密複製確認">{floorDuplicateGapMm===null?'0～3000mm・小数1桁まで入力':floorDuplicatePreview?.ok?(floorDuplicateCount===1?`指定投影間隔 ${floorDuplicateGapMm} mm に複製可能`:`全${floorDuplicateCount}件を等間隔 ${floorDuplicateGapMm} mm で複製可能`):floorDuplicatePreview?`複製不可：${floorDuplicatePreview.failedIndex?`追加${floorDuplicatePreview.failedIndex}件目・`:''}${{invalid:'対象/形状未確認',outside:'建物外形・空洞',fixture:'他の床置き什器',wall:'壁外形',obstacle:'障害物',core:'階段・EV等'}[floorDuplicatePreview.reason]}${floorDuplicatePreview.blocker?' '+floorDuplicatePreview.blocker:''}`:'未確認'}</small>
+              {floorDuplicatePreview&&floorDuplicateGapMm!==null&&canPreciselyNudgeFixture(fixture,fixtures)&&!readOnly&&selectedCount<=1&&<FloorDuplicateThumbnail source={fixture} side={floorDuplicateSide} gap={floorDuplicateGapMm} count={floorDuplicateCount} result={floorDuplicatePreview}/>}
               <button type="button" className="secondary" disabled={floorDuplicateGapMm===null} onClick={()=>floorDuplicateGapMm!==null&&onFloorFixtureDuplicate(fixture.id,floorDuplicateSide,floorDuplicateGapMm,floorDuplicateCount)}>{`指定投影間隔で${floorDuplicateCount}件複製`}</button>
               <small className="hint">同じ型・実寸3Dを参照する新規什器を等間隔で追加。1件でも重なる場合は全件追加しません。指定方向・間隔だけを使い、他軸・角度・寸法維持。支持関係がある什器は対象外。自動探索・余裕緩和なし、実使用クリアランス・施工条件は未確認です。</small>
             </fieldset>

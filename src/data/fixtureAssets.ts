@@ -33,6 +33,14 @@ export const ASSET_CATEGORY_ORDER: AssetCategory[] = ['pos', 'kitchen', 'refrige
 
 export const FIXTURE_ASSET_PRESETS: FixtureAssetPreset[] = [
   {
+    id: 'storeexpress-61-818-91-2-black-min1160', category: 'display',
+    label: '61-818-91-2 スマートエルボーハンガーラック（黒・最低高固定）',
+    manufacturer: 'ストア・エキスプレス', model: '61-818-91-2', kind: 'custom',
+    widthMm: 1250, depthMm: 470, heightMm: 1160, color: '#27292b',
+    sourceUrl: 'https://www.store-express.com/shop/g/g61-818-91-2/',
+    sourceNote: '公称1250×470×1160〜1760mmの最低高1160mm固定、バー内寸1180mm、管径18/22.2mm、黒Hベースと4脚。部材形状は独自近似、衣類・棚なし。支持先対象外。高さ調節・耐荷重・組立・施工未認証。',
+  },
+  {
     id: 'yamato-sl20-red-darkgray-folded', category: 'display',
     label: 'SL-20 買い物かご（赤・濃灰折畳取手）',
     manufacturer: '大和産業', model: 'SL-20', kind: 'custom',
@@ -1104,6 +1112,7 @@ export interface AssetRenderProfile {
 }
 
 const ASSET_RENDER_PROFILES: Record<string, AssetRenderProfile> = {
+  'storeexpress-61-818-91-2-black-min1160': { shapeKey: 'garment-rack-h-base-min1160', placementMode: 'floor' },
   'yamato-sl20-red-darkgray-folded': { shapeKey: 'shopping-basket-perforated-folded', placementMode: 'surface' },
   'yamato-pvn901ec100': { shapeKey: 'shopping-cart-two-tier-empty', placementMode: 'floor' },
   'yamazaki-yb168lwn': { shapeKey: 'three-seat-plywood-bench', placementMode: 'floor' },

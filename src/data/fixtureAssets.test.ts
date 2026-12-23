@@ -243,3 +243,10 @@ it('lists empty SL20 basket as surface placement, not compatible cart load',()=>
   expect(p.sourceNote).toContain('カート適合');
   expect(resolveAssetRenderProfile(p.id)).toEqual({shapeKey:'shopping-basket-perforated-folded',placementMode:'surface'});
 });
+
+it('lists fixed minimum height smart elbow rack with no goods or shelf',()=>{
+  const p=FIXTURE_ASSET_PRESETS.find(p=>p.id==='storeexpress-61-818-91-2-black-min1160')!;
+  expect([p.kind,p.widthMm,p.depthMm,p.heightMm]).toEqual(['custom',1250,470,1160]);
+  expect(p.sourceNote).toContain('最低高1160mm固定');
+  expect(resolveAssetRenderProfile(p.id)).toEqual({shapeKey:'garment-rack-h-base-min1160',placementMode:'floor'});
+});

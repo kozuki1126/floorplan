@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Fixture, Level, Opening, Wall } from '../types';
-import { applyFixturePatch, findSupportFixture, fixtureMountingHeight, fixturePlacementBaseElevation, isValidFixtureSupport, normalizeFixtureSupportGraph, hasValidWallFixtureHost, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureWallGap, planFloorFixtureReferenceAlignment, measureFloorFixturePair, hasValidCeilingPanelHost, ceilingPanelHostElevation, measureFloorFixtureWall, measureSurfaceFixtureSupport, planSurfaceFixtureEdgeAlignment, measureSurfaceSiblingSpacing, planSurfaceFixtureSideDuplicate, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, isSupportFixture, isVisualOnlyRiceCart, hasGroundedGeometricSupport, planSupportedFixtureRotationGesture, planSurfaceFixtureLocalNudge, fixtureSupportPlane, placeFixtureOnSupport, coldWorktableDeckOverlay, isVisualOnlyHandwashStand, isVisualOnlyWastebin, isVisualOnlyTeaDispenser, isVisualOnlyKnifeCabinet, isVisualOnlyDishDispenser, isVisualOnlyXCart, isVisualOnlyUmbrellaStand, isVisualOnlyGuidePole, isVisualOnlySign, isVisualOnlyBakeryCart, isVisualOnlySupportChair, isVisualOnlyThreeSeatBench, isVisualOnlyShoppingCart, isVisualOnlyFoldedBasket, parseFloorWallGapMm, measureFixtureAuthoredEnvelope } from './fixturePlacement';
+import { applyFixturePatch, findSupportFixture, fixtureMountingHeight, fixturePlacementBaseElevation, isValidFixtureSupport, normalizeFixtureSupportGraph, hasValidWallFixtureHost, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureWallGap, planFloorFixtureReferenceAlignment, measureFloorFixturePair, hasValidCeilingPanelHost, ceilingPanelHostElevation, measureFloorFixtureWall, measureSurfaceFixtureSupport, planSurfaceFixtureEdgeAlignment, measureSurfaceSiblingSpacing, planSurfaceFixtureSideDuplicate, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, isSupportFixture, isVisualOnlyRiceCart, hasGroundedGeometricSupport, planSupportedFixtureRotationGesture, planSurfaceFixtureLocalNudge, fixtureSupportPlane, placeFixtureOnSupport, coldWorktableDeckOverlay, isVisualOnlyHandwashStand, isVisualOnlyWastebin, isVisualOnlyTeaDispenser, isVisualOnlyKnifeCabinet, isVisualOnlyDishDispenser, isVisualOnlyXCart, isVisualOnlyUmbrellaStand, isVisualOnlyGuidePole, isVisualOnlySign, isVisualOnlyBakeryCart, isVisualOnlySupportChair, isVisualOnlyThreeSeatBench, isVisualOnlyShoppingCart, isVisualOnlyFoldedBasket, isVisualOnlyGarmentRack, parseFloorWallGapMm, measureFixtureAuthoredEnvelope } from './fixturePlacement';
 
 function makeFixture(patch: Partial<Fixture> & Pick<Fixture, 'id'>): Fixture {
   const { id, ...rest } = patch;
@@ -757,4 +757,12 @@ it('folded SL20 perforated basket cannot act as a support, cart remains excluded
   expect(isVisualOnlyFoldedBasket(candidate)).toBe(true);expect(fixtureSupportPlane(candidate)).toBeNull();expect(isValidFixtureSupport([candidate,child],child,candidate)).toBe(false);expect(normalizeFixtureSupportGraph([candidate,child])[1].supportFixtureId).toBeUndefined();
  }
  expect(fixtureSupportPlane(makeFixture({id:'cart',kind:'counter',assetPresetId:'yamato-pvn901ec100'}))).toBeNull();
+});
+
+it('garment H-base rack must not become a support plane even with forged counter metadata',()=>{
+ const rack=makeFixture({id:'rack',kind:'counter',assetPresetId:'storeexpress-61-818-91-2-black-min1160'});
+ const child=makeFixture({id:'load',placementMode:'surface',supportFixtureId:rack.id,width:.1,depth:.1});
+ for(const candidate of [rack,{...rack,shapeKey:'worktable-open' as const},{...rack,assetPresetId:undefined,shapeKey:'garment-rack-h-base-min1160' as Fixture['shapeKey']}]){
+  expect(isVisualOnlyGarmentRack(candidate)).toBe(true);expect(fixtureSupportPlane(candidate)).toBeNull();expect(isValidFixtureSupport([candidate,child],child,candidate)).toBe(false);expect(normalizeFixtureSupportGraph([candidate,child])[1].supportFixtureId).toBeUndefined();
+ }
 });

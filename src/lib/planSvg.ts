@@ -806,6 +806,9 @@ function fixtureSymbolSvg(fixture: Fixture, sx: (m: number) => number, sy: (m: n
   if (fixture.kind === 'sofa') {
     return [open, `<rect x="${x + inset}" y="${y + inset}" width="${Math.max(1, width - inset * 2)}" height="${Math.max(1, depth - inset * 2)}" rx="${Math.min(width, depth) * 0.14}"/>`, `<line x1="${cx}" y1="${y + inset}" x2="${cx}" y2="${y + depth - inset}"/>`, `<line x1="${x + inset}" y1="${y + depth * 0.3}" x2="${x + width - inset}" y2="${y + depth * 0.3}"/>`, close];
   }
+  if (symbol === 'garment-rack-h-base-min1160') {
+    return [open,`<line data-role="fixture-garment-rack-bar" x1="${cx-width*590/1250}" y1="${cy}" x2="${cx+width*590/1250}" y2="${cy}"/>`,...[-1,1].flatMap(d=>[`<line data-role="fixture-garment-rack-h-base" x1="${cx+d*width*601/1250}" y1="${y+depth*20/470}" x2="${cx+d*width*601/1250}" y2="${y+depth*450/470}"/>`,...[-1,1].map(e=>`<ellipse data-role="fixture-garment-rack-foot" cx="${cx+d*width*601/1250}" cy="${cy+e*depth*215/470}" rx="${width*18/1250}" ry="${depth*18/470}"/>`)]),close];
+  }
   if (symbol === 'shopping-basket-perforated-folded') {
     return [open,`<rect data-role="fixture-sl20-open-rim" x="${x+width*.035}" y="${y+depth*.045}" width="${width*.93}" height="${depth*.91}" rx="${Math.min(width,depth)*.05}"/>`,...[-1,1].map(d=>`<path data-role="fixture-sl20-folded-handle" d="M ${cx+d*width*.05},${y+depth*.10} H ${cx+d*width*.415} V ${y+depth*.90} H ${cx+d*width*.05}"/>`),close];
   }
@@ -2249,12 +2252,26 @@ export function buildPlanSvg(document: FloorplanDocument, options: PlanSvgOption
         .forEach((zone, rowIndex) => {
           const zoneIndex = columnIndex * scheduleRowsPerColumn + rowIndex;
           const rowY = panelY + 72 + rowIndex * 38;
+          const nameText = `${zoneIndex + 1}. ${zone.name}`;
+          const areaText = formatArea(zoneArea(zone));
+          const dimensionText = `${zoneKindLabel(zone.kind)} · ${zone.width.toFixed(1)}×${zone.depth.toFixed(1)}m`;
+          const usableWidth = columnWidth - 53;
+          const nameWidth = estimateScheduleTextWidth(nameText, MIN_PRINT_TEXT);
+          const areaWidth = estimateScheduleTextWidth(areaText, MIN_PRINT_TEXT);
+          const dimensionWidth = estimateScheduleTextWidth(dimensionText, MIN_PRINT_TEXT);
+          // Keep the same two-line row height and physical drawing layout. A
+          // moderately long name can use the full first line while area moves
+          // to the right of dimensions on the second, only when both fit.
+          const firstLineFits = nameWidth + areaWidth + 8 <= usableWidth;
+          const secondLineFits = nameWidth + 4 <= usableWidth && dimensionWidth + areaWidth + 8 <= usableWidth;
+          const areaBelow = !firstLineFits && secondLineFits;
+          const areaLayout = firstLineFits ? 'name-line' : areaBelow ? 'dimension-line' : 'unresolved-width';
           parts.push(
-            `<g data-schedule-zone="${zoneIndex + 1}">`,
+            `<g data-schedule-zone="${zoneIndex + 1}" data-area-layout="${areaLayout}">`,
             `<rect data-print-zone-kind="${esc(zone.kind)}" data-print-zone-swatch="schedule" x="${columnX + 13}" y="${rowY - 16}" width="22" height="20" rx="2" fill="${safeColor(zone.color)}" stroke="#59645f" stroke-width="1"/>`,
-            `<text x="${columnX + 39}" y="${rowY}" font-size="${MIN_PRINT_TEXT}" font-weight="bold" fill="#26332d">${zoneIndex + 1}. ${esc(zone.name)}</text>`,
-            `<text x="${columnX + columnWidth - 14}" y="${rowY}" text-anchor="end" font-size="${MIN_PRINT_TEXT}" fill="#53615b">${formatArea(zoneArea(zone))}</text>`,
-            `<text x="${columnX + 39}" y="${rowY + 16}" font-size="${MIN_PRINT_TEXT}" fill="#6e7b75">${zoneKindLabel(zone.kind)} · ${zone.width.toFixed(1)}×${zone.depth.toFixed(1)}m</text>`,
+            `<text data-role="zone-schedule-name" x="${columnX + 39}" y="${rowY}" font-size="${MIN_PRINT_TEXT}" font-weight="bold" fill="#26332d">${esc(nameText)}</text>`,
+            `<text data-role="zone-schedule-area" x="${columnX + columnWidth - 14}" y="${rowY + (areaBelow ? 16 : 0)}" text-anchor="end" font-size="${MIN_PRINT_TEXT}" fill="#53615b">${areaText}</text>`,
+            `<text data-role="zone-schedule-dimensions" x="${columnX + 39}" y="${rowY + 16}" font-size="${MIN_PRINT_TEXT}" fill="#6e7b75">${dimensionText}</text>`,
             `</g>`,
           );
       });

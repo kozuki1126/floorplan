@@ -19,6 +19,7 @@ export interface VerifiedNativeAsset extends VerifiedImportManifest {
 const refrigerator = { presetId: 'hoshizaki-hr75bt3', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 750, depth: 650, height: 1910 }), placementMode: 'floor' as const };
 const stove = { presetId: 'maruzen-m822e', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 600, depth: 320, height: 164 }), placementMode: 'surface' as const };
 const showcase = { presetId: 'hoshizaki-ssb48dt', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 485, depth: 450, height: 1410 }), placementMode: 'floor' as const };
+const garmentRack = { presetId: 'storeexpress-61-818-91-2-black-min1160', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 1250, depth: 470, height: 1160 }), placementMode: 'floor' as const };
 const shoppingBasket = { presetId: 'yamato-sl20-red-darkgray-folded', revision: '0.1.3', dimensionsMm: Object.freeze({ width: 510, depth: 360, height: 240 }), placementMode: 'surface' as const };
 const shoppingCart = { presetId: 'yamato-pvn901ec100', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 521, depth: 571, height: 951 }), placementMode: 'floor' as const };
 const plywoodBench = { presetId: 'yamazaki-yb168lwn', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 1480, depth: 395, height: 430 }), placementMode: 'floor' as const };
@@ -65,6 +66,9 @@ const common = { fidelity: Object.freeze({ dimensions: 'manufacturer-listing-ver
 const VERIFIED_NATIVE_ASSETS: readonly VerifiedNativeAsset[] = Object.freeze([
   // Independent three-seat bench original procedural wood texture; no load/capacity certification.
   // Authored v0.1.1 untextured far has identical geometric triangle positions; safe fast-view fallback only.
+  Object.freeze({ ...common, ...garmentRack, lod: 'near' as const, byteLength: 138252, sha256: '848a3eb24633b44eed3e432ae0b89621d77e141fb57de3e04c6b7d1fcd42fde6' }),
+  Object.freeze({ ...common, ...garmentRack, lod: 'mid' as const, byteLength: 63188, sha256: 'cfc0fa232614aeb5d6fce335f633095d7844f46205a180cf862414c7099252d6' }),
+  Object.freeze({ ...common, ...garmentRack, lod: 'far' as const, byteLength: 18656, sha256: '9a5c956e5533781944755e02d91ed3d8c3f93c7163f3d6760bef2b048cf35643' }),
   Object.freeze({ ...common, ...shoppingBasket, lod: 'near' as const, byteLength: 420472, sha256: '69d3dd38cb40293e44333840386c8137672213f84bc4f802b020a8a5638d8a51' }),
   Object.freeze({ ...common, ...shoppingBasket, lod: 'mid' as const, byteLength: 150516, sha256: '993a7780bd1c9a3a76b3edcf6b8d09ecb63c1ff9701beb9461c92983af329779' }),
   Object.freeze({ ...common, ...shoppingBasket, lod: 'far' as const, byteLength: 31308, sha256: 'b690e866e0b6f4a168d82ac888806381b8e2ed2cfdeabc0a7f6c05dbade11dc2' }),

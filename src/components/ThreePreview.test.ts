@@ -2654,6 +2654,21 @@ describe('ThreePreview production LOD', () => {
     local.material.dispose();disposeTree(batch);
   });
 
+  it('keeps garment rack fixed minimum open H frame measured envelope',()=>{
+    const project=createDefaultProject('restaurant');
+    const fixture={...createFixture('custom',1,1,'active'),id:'rack',width:1.25,depth:.47,height:1.16,placementMode:'floor' as const,assetPresetId:'storeexpress-61-818-91-2-black-min1160',shapeKey:'garment-rack-h-base-min1160' as const};
+    const near=builtinAssetForPreset('storeexpress-61-818-91-2-black-min1160')!;
+    const type:FixtureTypeDefinition={id:'rack-type',name:'61-818-91-2',assetModelId:near.id,width:1.25,depth:.47,height:1.16,frontClearance:0,sideClearance:0,utilities:[]};
+    const linked={...fixture,fixtureTypeId:type.id};
+    expect(fastBuiltinFixtureImportRequests([linked],[type],[near],'active')).toHaveLength(1);
+    expect(fastBuiltinFixtureImportRequests([{...linked,height:1.26}],[type],[near],'active')).toEqual([]);
+    const batch=createFastFixtureBatch([fixture],project),mesh=batch.getObjectByName('Fixture_FastBatch_Bodies_garment-rack-h-base-min1160') as THREE.InstancedMesh;
+    expect(mesh.count).toBe(1);for(let i=0;i<3;i++){expect(mesh.geometry.boundingBox!.min.getComponent(i)).toBeCloseTo(-.5,6);expect(mesh.geometry.boundingBox!.max.getComponent(i)).toBeCloseTo(.5,6);}
+    const local=new THREE.Mesh(mesh.geometry,new THREE.MeshBasicMaterial({side:THREE.DoubleSide}));local.updateMatrixWorld(true);
+    expect(new THREE.Raycaster(new THREE.Vector3(0,0,-1),new THREE.Vector3(0,0,1)).intersectObject(local)).toHaveLength(0);
+    local.material.dispose();disposeTree(batch);
+  });
+
   it('renders fast fixture bodies unlit and keeps front cues aligned with all cardinal 2D rotations', () => {
     const project = createDefaultProject('retail');
     const rotations = [0, 90, 180, 270];
@@ -7880,6 +7895,8 @@ describe('published native-scale original model assets', () => {
     ['', 'yamato-pvn901ec100-v0.1.2-near.glb', 'yamato-pvn901ec100', .521, .571, .951, 'floor'],
     ['', 'yamato-sl20-red-darkgray-folded-v0.1.3-far.glb', 'yamato-sl20-red-darkgray-folded', .510, .360, .240, 'surface'],
     ['', 'yamato-sl20-red-darkgray-folded-v0.1.3-near.glb', 'yamato-sl20-red-darkgray-folded', .510, .360, .240, 'surface'],
+    ['', 'storeexpress-61-818-91-2-black-min1160-v0.1.2-far.glb', 'storeexpress-61-818-91-2-black-min1160', 1.25, .47, 1.16, 'floor'],
+    ['', 'storeexpress-61-818-91-2-black-min1160-v0.1.2-near.glb', 'storeexpress-61-818-91-2-black-min1160', 1.25, .47, 1.16, 'floor'],
     ['', 'yamazaki-yw20lid-v0.1.1-far.glb', 'yamazaki-yw20lid', .500, .500, .990, 'floor'],
     ['', 'yamazaki-yw20lid-v0.1.1-near.glb', 'yamazaki-yw20lid', .500, .500, .990, 'floor'],
     ['', 'maruzen-bshd064h-v0.1.2-far.glb', 'maruzen-bshd064h', .600, .450, 1.250, 'floor'],
@@ -7920,6 +7937,7 @@ describe('published native-scale original model assets', () => {
     if(presetId==='hoshizaki-im25m2')expect(()=>createImportedFixtureRoot(source,{...fixture,height:.8},type,asset,project,levels,fixtureList,[])).toThrow('実寸GLB');
     if(presetId==='hoshizaki-jwe400tuc')expect(()=>createImportedFixtureRoot(source,{...fixture,height:.82},type,asset,project,levels,fixtureList,[])).toThrow('実寸GLB');
     if(presetId==='tiger-jno-a361xs')expect(()=>createImportedFixtureRoot(source,{...fixture,height:.4},type,asset,project,levels,fixtureList,[])).toThrow('実寸GLB');
+    if(presetId==='storeexpress-61-818-91-2-black-min1160')expect(()=>createImportedFixtureRoot(source,{...fixture,height:1.26},type,asset,project,levels,fixtureList,[])).toThrow('実寸GLB');
     if(presetId==='yamato-sl20-red-darkgray-folded')expect(()=>createImportedFixtureRoot(source,{...fixture,height:.26},type,asset,project,levels,fixtureList,[])).toThrow('実寸GLB');
     if(presetId==='yamato-pvn901ec100')expect(()=>createImportedFixtureRoot(source,{...fixture,height:1},type,asset,project,levels,fixtureList,[])).toThrow('実寸GLB');
     if(presetId==='yamazaki-yb168lwn')expect(()=>createImportedFixtureRoot(source,{...fixture,height:.45},type,asset,project,levels,fixtureList,[])).toThrow('実寸GLB');
@@ -7973,7 +7991,7 @@ describe('published native-scale original model assets', () => {
         expect((base.material as THREE.MeshLambertMaterial).emissive.getHex()).toBe(0);
         expect(base.geometry.getAttribute('color')).toBe(before.get(base)!.geometry.getAttribute('color'));
       }
-      expect(imported.userData.fastBuiltinDraws).toBe(presetId==='hoshizaki-hr75bt3'&&manifest?.lod==='far'?4:({ 'hoshizaki-hr75bt3':25, 'maruzen-m822e':15, 'tanico-tre-pr-150':2, 'tanico-tre-wt180nb':2, 'hoshizaki-ssb48dt':26, 'maruzen-bsm1-126rn':3, 'ikea-sandsberg-09420394-black':3, 'ikea-sandsberg-chair-80605430-black':3, 'teraoka-web3800p-g3-customer104':4, 'hoshizaki-rts120std':6, 'okamura-63y6am-za75':1, 'tanico-tic-a2cpi':4, 'ikea-norden-70422394-white-one-leaf':2, 'storeexpress-61-809-53-2-white':3, 'toto-ls705-nw1':1, 'lixil-ybc-s40s-dv-s826-bw1':3, 'ikea-stig-10498419-black-63':2, 'hoshizaki-im25m2':2, 'hoshizaki-hmn18d':4, 'hoshizaki-jwe400tuc':4, 'tiger-jno-a361xs':3, 'hoshizaki-diw30ap':4, 'yamato-uds211w10-min168':4, 'maruzen-mef5tae':4, 'maruzen-cr44':4, 'maruzen-bds156':4, 'hoshizaki-mic3a-min403':4, 'hoshizaki-rt120mncgml':4, 'maruzen-bshd064h':4, 'yamazaki-yw20lid':4, 'hoshizaki-pte100h3wb-wh-min840':4, 'maruzen-mcf085b':4, 'maruzen-msdl5151':4, 'yamazaki-ca387000xmb':4, 'yamazaki-ya97lidbl':4, 'yamazaki-yg41lpc':4, 'yamazaki-yo52lpc':4, 'maruzen-mbrc620':4, 'yamazaki-yb173lle-min600':3, 'yamazaki-yb168lwn':4, 'yamato-pvn901ec100':4, 'yamato-sl20-red-darkgray-folded':3 })[presetId]);
+      expect(imported.userData.fastBuiltinDraws).toBe(presetId==='hoshizaki-hr75bt3'&&manifest?.lod==='far'?4:({ 'hoshizaki-hr75bt3':25, 'maruzen-m822e':15, 'tanico-tre-pr-150':2, 'tanico-tre-wt180nb':2, 'hoshizaki-ssb48dt':26, 'maruzen-bsm1-126rn':3, 'ikea-sandsberg-09420394-black':3, 'ikea-sandsberg-chair-80605430-black':3, 'teraoka-web3800p-g3-customer104':4, 'hoshizaki-rts120std':6, 'okamura-63y6am-za75':1, 'tanico-tic-a2cpi':4, 'ikea-norden-70422394-white-one-leaf':2, 'storeexpress-61-809-53-2-white':3, 'toto-ls705-nw1':1, 'lixil-ybc-s40s-dv-s826-bw1':3, 'ikea-stig-10498419-black-63':2, 'hoshizaki-im25m2':2, 'hoshizaki-hmn18d':4, 'hoshizaki-jwe400tuc':4, 'tiger-jno-a361xs':3, 'hoshizaki-diw30ap':4, 'yamato-uds211w10-min168':4, 'maruzen-mef5tae':4, 'maruzen-cr44':4, 'maruzen-bds156':4, 'hoshizaki-mic3a-min403':4, 'hoshizaki-rt120mncgml':4, 'maruzen-bshd064h':4, 'yamazaki-yw20lid':4, 'hoshizaki-pte100h3wb-wh-min840':4, 'maruzen-mcf085b':4, 'maruzen-msdl5151':4, 'yamazaki-ca387000xmb':4, 'yamazaki-ya97lidbl':4, 'yamazaki-yg41lpc':4, 'yamazaki-yo52lpc':4, 'maruzen-mbrc620':4, 'yamazaki-yb173lle-min600':3, 'yamazaki-yb168lwn':4, 'yamato-pvn901ec100':4, 'yamato-sl20-red-darkgray-folded':3, 'storeexpress-61-818-91-2-black-min1160':4 })[presetId]);
       expect(imported.userData.fastBuiltinTransparentMeshes).toBe(presetId==='hoshizaki-ssb48dt'||presetId==='hoshizaki-rts120std'?2:0);
       expect(imported.userData.fastBuiltinRenderTriangles).toBe(presetId==='hoshizaki-ssb48dt'?272:presetId==='hoshizaki-rts120std'?308:imported.userData.importedAssetRenderedTriangleCount);
       expect(imported.userData.fastBuiltinBytes).toBe(buffer.byteLength);
@@ -8099,6 +8117,8 @@ it('fits the authored fixture front for four rotations without clipping measured
 it('admits only isolated bounded focused scale staging',()=>{
  expect(canStageFocusedScaleNear(1,23544,308,4)).toBe(true);
  expect(canStageFocusedScaleNear(1,20568,496,4,'yamato-pvn901ec100')).toBe(true);
+ expect(canStageFocusedScaleNear(2,31308+28080,458+392,3+2,'yamato-sl20-red-darkgray-folded')).toBe(true);
+ expect(canStageFocusedScaleNear(1,31308,458,3,'yamato-sl20-red-darkgray-folded')).toBe(false);
  expect(canStageFocusedScaleNear(2,20568,496,4,'yamato-pvn901ec100')).toBe(false);
  expect(canStageFocusedScaleNear(1,20568,1873,4,'yamato-pvn901ec100')).toBe(false);
  expect(canStageFocusedScaleNear(12,272664,3704,37)).toBe(false);

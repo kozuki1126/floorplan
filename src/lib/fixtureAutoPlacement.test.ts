@@ -3,7 +3,7 @@ import { createWall } from '../data/architecture';
 import { createFixture } from '../data/fixtures';
 import { createDefaultProject } from '../data/templates';
 import type { Fixture, Level, StoreProject, VerticalConnection, Zone } from '../types';
-import { findFreeFixturePlacement, planExactFloorFixtureCenter, planExactFloorFixtureHeading, planExactSupportAssemblyCenter, planExactSupportAssemblyHeading, planPreciseFloorFixtureHeading, planPreciseSupportAssemblyHeading, planStrictFloorFixtureWallGap, planStrictFloorFixturePeerGap, planStrictFloorFixtureDuplicate, planStrictFloorFixtureRepeatedDuplicate, planExactFloorFixtureProjectedCorner, parsePreciseFloorHeading, type FixturePlacementContext } from './fixtureAutoPlacement';
+import { floorDuplicatePreviewPolygons, findFreeFixturePlacement, planExactFloorFixtureCenter, planExactFloorFixtureHeading, planExactSupportAssemblyCenter, planExactSupportAssemblyHeading, planPreciseFloorFixtureHeading, planPreciseSupportAssemblyHeading, planStrictFloorFixtureWallGap, planStrictFloorFixturePeerGap, planStrictFloorFixtureDuplicate, planStrictFloorFixtureRepeatedDuplicate, planExactFloorFixtureProjectedCorner, parsePreciseFloorHeading, type FixturePlacementContext } from './fixtureAutoPlacement';
 import { fixturePolygon, polygonInsideProjectFootprint, polygonIntersectionArea } from './geometry';
 
 const LEVELS: Level[] = [
@@ -335,4 +335,20 @@ describe('atomic exact equal-spaced floor row copies',()=>{
   const locked={...source,locked:true};expect(planStrictFloorFixtureRepeatedDuplicate(locked,['c1','c2'],'x-after',100,context({fixtures:[locked]}))).toMatchObject({ok:false,reason:'invalid'});
   expect(planStrictFloorFixtureRepeatedDuplicate(source,['c1','c2'],'x-after',100,context({fixtures:[source,{...source,id:'child',supportFixtureId:source.id}]}))).toMatchObject({ok:false,reason:'invalid'});
  });
+});
+
+it('duplicate thumbnail matches verified rotated geometry and marks atomic failure without fixture payload',()=>{
+ const source={...createFixture('custom',2,2),id:'source',x:1.4,y:1.7,width:.8,depth:.6,rotation:37.125};
+ const initial=JSON.stringify(source);
+ const result=planStrictFloorFixtureRepeatedDuplicate(source,['a','b','c'],'x-after',123.4,context({fixtures:[source]}));
+ expect(result.ok).toBe(true);
+ const row=floorDuplicatePreviewPolygons(source,'x-after',123.4,3,result);
+ if(result.ok)expect(row.map(item=>item.polygon)).toEqual(result.copies!.map(fixturePolygon));
+ expect(row.map(item=>item.state)).toEqual(['ready','ready','ready']);
+ const blocked=floorDuplicatePreviewPolygons(source,'x-after',123.4,3,{ok:false,reason:'fixture',failedIndex:2});
+ expect(blocked.map(item=>item.state)).toEqual(['cancelled','blocked','unchecked']);
+ for(let n=0;n<3;n++)for(let k=0;k<4;k++)expect(blocked[n].polygon[k].x).toBeCloseTo(row[n].polygon[k].x,12);
+ expect(Object.keys(blocked[0]).sort()).toEqual(['index','polygon','state']);
+ expect(floorDuplicatePreviewPolygons(source,'x-after',123.45,3,result)).toEqual([]);
+ expect(JSON.stringify(source)).toBe(initial);
 });

@@ -1,3 +1,6 @@
+import garmentRackNearUrl from '../assets/builtin/storeexpress-61-818-91-2-black-min1160-v0.1.2-near.glb?inline';
+import garmentRackFarUrl from '../assets/builtin/storeexpress-61-818-91-2-black-min1160-v0.1.2-far.glb?inline';
+import shoppingBasketMidUrl from '../assets/builtin/yamato-sl20-red-darkgray-folded-v0.1.3-mid.glb?inline';
 import shoppingBasketNearUrl from '../assets/builtin/yamato-sl20-red-darkgray-folded-v0.1.3-near.glb?inline';
 import shoppingBasketFarUrl from '../assets/builtin/yamato-sl20-red-darkgray-folded-v0.1.3-far.glb?inline';
 import shoppingCartNearUrl from '../assets/builtin/yamato-pvn901ec100-v0.1.2-near.glb?inline';
@@ -112,7 +115,10 @@ function record(presetId:string,lod:VerifiedNativeAsset['lod'],name:string,url:s
   };
 }
 const records=Object.freeze([
+  record('storeexpress-61-818-91-2-black-min1160','near','61-818-91-2（組込・最低高固定）',garmentRackNearUrl,'0.1.2'),
+  record('storeexpress-61-818-91-2-black-min1160','far','61-818-91-2（組込・軽量）',garmentRackFarUrl,'0.1.2'),
   record('yamato-sl20-red-darkgray-folded','near','SL-20（組込・空かご）',shoppingBasketNearUrl,'0.1.3'),
+  record('yamato-sl20-red-darkgray-folded','mid','SL-20（組込・中景実孔）',shoppingBasketMidUrl,'0.1.3'),
   record('yamato-sl20-red-darkgray-folded','far','SL-20（組込・軽量実孔）',shoppingBasketFarUrl,'0.1.3'),
   record('yamato-pvn901ec100','near','PVN901E-C100（組込・かごなし）',shoppingCartNearUrl,'0.1.2'),
   record('yamato-pvn901ec100','far','PVN901E-C100（組込・軽量）',shoppingCartFarUrl,'0.1.2'),
