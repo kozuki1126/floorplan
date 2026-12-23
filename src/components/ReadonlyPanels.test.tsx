@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 import { createCeiling, createOpening, createWall, DEFAULT_MATERIALS } from '../data/architecture';
-import { FIXTURE_ASSET_PRESETS } from '../data/fixtureAssets';
+import { ASSET_CATEGORY_ORDER, FIXTURE_ASSET_PRESETS } from '../data/fixtureAssets';
 import { createFixture, FIXTURE_PALETTE } from '../data/fixtures';
 import { createObstacle, OBSTACLE_PALETTE } from '../data/obstacles';
 import { createDefaultProject, generateZones } from '../data/templates';
@@ -342,7 +342,7 @@ describe('read-only panel controls', () => {
     expect(markup).not.toMatch(/tabindex="[1-9][0-9]*"/i);
   });
 
-  it('追加カタログを初期折り畳みにし、カテゴリと46プリセットを各1タブ停止へ集約する', () => {
+  it('追加カタログを初期折り畳みにし、カテゴリと全プリセットを各1タブ停止へ集約する', () => {
     const markup = inspectorMarkup(false, null);
     const catalogStart = markup.indexOf('<section class="panel-block asset-library-block"');
     const catalog = markup.slice(catalogStart);
@@ -350,7 +350,7 @@ describe('read-only panel controls', () => {
     expect(catalog.match(/<details class="catalog-disclosure(?: asset-catalog)?">/g)).toHaveLength(4);
     expect(catalog).not.toMatch(/<details class="catalog-disclosure(?: asset-catalog)?" open=""/);
     expect(catalog.match(/class="asset-tab active"[^>]*tabindex="0"/g)).toHaveLength(1);
-    expect(catalog.match(/class="asset-tab"[^>]*tabindex="-1"/g)).toHaveLength(6);
+    expect(catalog.match(/class="asset-tab"[^>]*tabindex="-1"/g)).toHaveLength(ASSET_CATEGORY_ORDER.length);
     expect(catalog.match(/class="asset-preset"[^>]*tabindex="0"/g)).toHaveLength(1);
     expect(catalog.match(/class="asset-preset"[^>]*tabindex="-1"/g)).toHaveLength(FIXTURE_ASSET_PRESETS.length - 1);
     expect(catalog).toContain('class="asset-preset-name">4方向天井カセット室内機 63形</span>');
