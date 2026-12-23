@@ -1,0 +1,160 @@
+{
+  "distSha256": "6cafd5b5872647faa10003ab2cf053b64205d9196c2cbb8fd57773fa2596a109",
+  "sceneSha256": "3c4af5353d36631e09319443ac6594f483656196b983548ddcaacf394f80a918",
+  "decision": "adopt explicit temporary viewing selection-frame toggle; keep selection/focus and authored doc; editing always restore",
+  "errors": [],
+  "authoringJsonEqual": true,
+  "beforeAfterFileByteExact": true,
+  "pairwise": {
+    "a-b": {
+      "changed": 2242,
+      "maxRGBDelta": 160,
+      "extentYX": [
+        [
+          66,
+          391
+        ],
+        [
+          636,
+          948
+        ]
+      ],
+      "modelROIPixels": 384000,
+      "modelROIChanged": 1838,
+      "modelROIMax": 160,
+      "PNGExact": false
+    },
+    "a-a2": {
+      "changed": 404,
+      "maxRGBDelta": 76,
+      "extentYX": [
+        [
+          66,
+          656
+        ],
+        [
+          636,
+          948
+        ]
+      ],
+      "modelROIPixels": 384000,
+      "modelROIChanged": 0,
+      "modelROIMax": 0,
+      "PNGExact": false
+    },
+    "b-b2": {
+      "changed": 0,
+      "maxRGBDelta": 0,
+      "extentYX": [],
+      "modelROIPixels": 384000,
+      "modelROIChanged": 0,
+      "modelROIMax": 0,
+      "PNGExact": true
+    }
+  },
+  "captures": {
+    "a": {
+      "ariaPressed": "false",
+      "focusEnabled": true,
+      "dataset": {
+        "fastBuiltinReadyCount": "1",
+        "fastBuiltinRequestedCount": "1",
+        "fastBuiltinFailedCount": "0",
+        "fastBuiltinTriangles": "488",
+        "drawCalls": "19",
+        "renderedTriangles": "3476",
+        "enhancementUploadTextureCount": "3",
+        "fastBuiltinProofWebglError": "0",
+        "cameraFrameSafe": "false",
+        "viewingSelectionFrameHidden": "false"
+      }
+    },
+    "b": {
+      "ariaPressed": "true",
+      "focusEnabled": true,
+      "dataset": {
+        "fastBuiltinReadyCount": "1",
+        "fastBuiltinRequestedCount": "1",
+        "fastBuiltinFailedCount": "0",
+        "fastBuiltinTriangles": "488",
+        "drawCalls": "11",
+        "renderedTriangles": "3156",
+        "enhancementUploadTextureCount": "3",
+        "fastBuiltinProofWebglError": "0",
+        "cameraFrameSafe": "false",
+        "viewingSelectionFrameHidden": "true"
+      }
+    },
+    "a2": {
+      "ariaPressed": "false",
+      "focusEnabled": true,
+      "dataset": {
+        "fastBuiltinReadyCount": "1",
+        "fastBuiltinRequestedCount": "1",
+        "fastBuiltinFailedCount": "0",
+        "fastBuiltinTriangles": "488",
+        "drawCalls": "19",
+        "renderedTriangles": "3476",
+        "enhancementUploadTextureCount": "3",
+        "fastBuiltinProofWebglError": "0",
+        "cameraFrameSafe": "false",
+        "viewingSelectionFrameHidden": "false"
+      }
+    },
+    "b2": {
+      "ariaPressed": "true",
+      "focusEnabled": true,
+      "dataset": {
+        "fastBuiltinReadyCount": "1",
+        "fastBuiltinRequestedCount": "1",
+        "fastBuiltinFailedCount": "0",
+        "fastBuiltinTriangles": "488",
+        "drawCalls": "11",
+        "renderedTriangles": "3156",
+        "enhancementUploadTextureCount": "3",
+        "fastBuiltinProofWebglError": "0",
+        "cameraFrameSafe": "false",
+        "viewingSelectionFrameHidden": "true"
+      }
+    },
+    "editing": {
+      "ariaPressed": null,
+      "focusEnabled": null,
+      "dataset": {
+        "fastBuiltinReadyCount": "0",
+        "fastBuiltinRequestedCount": "0",
+        "fastBuiltinFailedCount": "0",
+        "fastBuiltinTriangles": "0",
+        "drawCalls": "26",
+        "renderedTriangles": "2460",
+        "enhancementUploadTextureCount": "0",
+        "fastBuiltinProofWebglError": null,
+        "cameraFrameSafe": "false",
+        "viewingSelectionFrameHidden": "false"
+      }
+    },
+    "view-return": {
+      "ariaPressed": "false",
+      "focusEnabled": true,
+      "dataset": {
+        "fastBuiltinReadyCount": "1",
+        "fastBuiltinRequestedCount": "1",
+        "fastBuiltinFailedCount": "0",
+        "fastBuiltinTriangles": "488",
+        "drawCalls": "19",
+        "renderedTriangles": "3476",
+        "enhancementUploadTextureCount": "3",
+        "fastBuiltinProofWebglError": "0",
+        "cameraFrameSafe": "false",
+        "viewingSelectionFrameHidden": "false"
+      }
+    }
+  },
+  "modelROI": [
+    100,
+    120,
+    800,
+    480
+  ],
+  "limitations": "actual VM SwiftShader single native MBRC, selected close framing. No native GPU or complex validation overlay actual test. Actual authoring JSON exact; source GLB export path unchanged, no export binary comparison."
+}

@@ -1,0 +1,4 @@
+# Actual VM SwiftShader lightweight strict visual review
+- Two upright supports, contoured seat, footplate/tread and overall silhouette readable; oak top boards maintained.
+- Strict review: nearly black flat Lambert surface obscures cushion material, texture and height-adjustment detail; rubber/polymer/metal not convincingly differentiated and contact shadows weak. No manufacturer photo parity, material authenticity, native GPU, high-quality tier, AAA or production claim.
+- Near GLB 2616tri, nominal rectangular envelope430×375×600mm, FL0; all five geometric groups pass: four floor contacts, nine cushion rays, nine footplate rays, four horizontal open center rays, two frame support rays. Fixed minimum-height external approximation only; no human load, dynamic adjustment, stable seating, safety, installation or physical product use verification.

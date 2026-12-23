@@ -1,0 +1,4 @@
+# Exact absolute projected min/max envelope targets
+- Final snapshot SHA6cafd5b5872647faa10003ab2cf053b64205d9196c2cbb8fd57773fa2596a109.
+- Actual 2D: P24 at imported exact 37.125°. Requested projected min X/Y 2000/800mm refused because overlaps chair YB; preview and apply leave authored JSON unchanged. Min323.4/1500.5 and max1750.7/2250.4mm separately accepted, independent rotated bbox computation exact within floating precision. Each single Undo restores all authored JSON. Rotation/dimensions/native source/type and unrelated entities retained; JS0. Misclassified YB chair excluded as equipment worktop.
+- Axis-aligned projected bounding corner is not necessarily a physical vertex. Standalone unlocked floor only, strict final planar footprint/void, walls/peers/obstacles/cores, no link changes. Existing direct support assembly centre motion preserved. No swept motion, clearance or installation/safety certification.
