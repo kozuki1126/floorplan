@@ -1,0 +1,4 @@
+# Actual VM SwiftShader lightweight tier strict visual review
+- Oak boards now legible in real multi-model view; previous repetitive blur substantially reduced by adopted top-only shader.
+- Guide pole silhouette and stored yellow belt leader readable, but dark base/cap/handle hard to distinguish. Lightweight materials do not show realistic molded plastic highlights; no manufacturer photo parity, reflectance, high quality tier, Windows GPU, AAA or production claim.
+- Raw near GLB proves 406×972×406mm external XYZ (float tolerance), FL0, 2648 triangles. All 7 checks pass: base diameter406, 5 floor contacts, 3 carry recess probes at54, cap102, top972, belt leader, 4 upright post probes. Fixed retracted state only; no belt extension/crossing, tipping, load, installation or safety certification.
