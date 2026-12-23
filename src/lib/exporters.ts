@@ -1124,7 +1124,7 @@ export async function equipmentSchedulePdfBlob(floorplan:FloorplanDocument):Prom
     ctx.fillStyle='#fff';font(42,true);ctx.fillText('全館什器台帳',60,74);
     font(22);ctx.textAlign='right';ctx.fillText(`${pageIndex+1} / ${pages.length} ページ`,1180,74);ctx.textAlign='left';
     ctx.fillStyle='#26332d';font(28,true);ctx.fillText(floorplan.project.name,60,152,1120);
-    font(22);ctx.fillText(`全${entries.length}件（撤去を含む）／ 登録寸法 mm・縮尺なし`,60,188);
+    font(22);ctx.fillText(`全${entries.length}件（撤去を含む）／ 登録寸法 mm・座標1mm丸め・縮尺なし`,60,188);
     if(pageIndex&&page[0]&&pages[pageIndex-1]?.at(-1)?.fixtureId===page[0].fixtureId){font(18);ctx.fillText(`前ページから継続: ${page[0].fixtureId}`,60,216,1120);}
     if(!page.length){font(24);ctx.fillText('登録什器なし',60,260);}
     for(const [lineIndex,line] of page.entries()){

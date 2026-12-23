@@ -4,7 +4,7 @@ import { fixtureDrawingMount } from './fixtureDrawingMount';
 export interface EquipmentEntry { fixtureId:string; lines:string[]; }
 export interface EquipmentLine { fixtureId:string; text:string; bold:boolean; }
 const mm=(value:number|undefined)=>value!==undefined&&Number.isFinite(value)?String(Math.round(value*1000)):'未設定';
-const num=(value:number)=>Number.isFinite(value)?String(value):'未設定';
+const num=(value:number,precision=3)=>Number.isFinite(value)?String(Number(value.toFixed(precision))):'未設定';
 export function equipmentScheduleEntries(doc:FloorplanDocument):EquipmentEntry[]{
   return doc.fixtures.map((f,index)=>{
     const level=doc.levels.find(l=>l.id===f.levelId);
@@ -17,7 +17,7 @@ export function equipmentScheduleEntries(doc:FloorplanDocument):EquipmentEntry[]
       `什器ID: ${f.id} / 階ID: ${f.levelId}`,
       `メーカー: ${f.manufacturer??'未設定'} / 型番: ${f.model??'未設定'}`,
       `登録寸法 W${mm(f.width)} × D${mm(f.depth)} × H${mm(f.height)} mm`,
-      `座標 X${num(f.x)}m Y${num(f.y)}m / 回転 ${num(f.rotation)}°`,
+      `座標 X${num(f.x)}m Y${num(f.y)}m / 回転 ${num(f.rotation,2)}°`,
       placement+(mount.mode==='wall'&&mount.hostSide!==null?` / 側 ${mount.hostSide===1?'+1':'-1'}`:''),
     ]};
   });
