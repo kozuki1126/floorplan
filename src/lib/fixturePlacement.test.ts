@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Fixture, Level, Opening, Wall } from '../types';
-import { applyFixturePatch, findSupportFixture, fixtureMountingHeight, fixturePlacementBaseElevation, isValidFixtureSupport, normalizeFixtureSupportGraph, hasValidWallFixtureHost, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureWallGap, planFloorFixtureReferenceAlignment, measureFloorFixturePair, hasValidCeilingPanelHost, ceilingPanelHostElevation, measureFloorFixtureWall, measureSurfaceFixtureSupport, planSurfaceFixtureEdgeAlignment, measureSurfaceSiblingSpacing, planSurfaceFixtureSideDuplicate, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, isSupportFixture, isVisualOnlyRiceCart, hasGroundedGeometricSupport, planSupportedFixtureRotationGesture, planSurfaceFixtureLocalNudge, fixtureSupportPlane, placeFixtureOnSupport, coldWorktableDeckOverlay, isVisualOnlyHandwashStand, isVisualOnlyWastebin } from './fixturePlacement';
+import { applyFixturePatch, findSupportFixture, fixtureMountingHeight, fixturePlacementBaseElevation, isValidFixtureSupport, normalizeFixtureSupportGraph, hasValidWallFixtureHost, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureWallGap, planFloorFixtureReferenceAlignment, measureFloorFixturePair, hasValidCeilingPanelHost, ceilingPanelHostElevation, measureFloorFixtureWall, measureSurfaceFixtureSupport, planSurfaceFixtureEdgeAlignment, measureSurfaceSiblingSpacing, planSurfaceFixtureSideDuplicate, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, isSupportFixture, isVisualOnlyRiceCart, hasGroundedGeometricSupport, planSupportedFixtureRotationGesture, planSurfaceFixtureLocalNudge, fixtureSupportPlane, placeFixtureOnSupport, coldWorktableDeckOverlay, isVisualOnlyHandwashStand, isVisualOnlyWastebin, isVisualOnlyTeaDispenser } from './fixturePlacement';
 
 function makeFixture(patch: Partial<Fixture> & Pick<Fixture, 'id'>): Fixture {
   const { id, ...rest } = patch;
@@ -626,4 +626,13 @@ describe('dual-inlet visual-only wastebin support',()=>{
   for(const candidate of [bin,{...bin,shapeKey:'worktable-open' as const},{...bin,assetPresetId:undefined,shapeKey:'dual-inlet-wastebin' as Fixture['shapeKey']}]){
     it('refuses false support contract',()=>{expect(isVisualOnlyWastebin(candidate)).toBe(true);expect(fixtureSupportPlane(candidate)).toBeNull();expect(isValidFixtureSupport([candidate,load],load,candidate)).toBe(false);expect(normalizeFixtureSupportGraph([candidate,load])[1].supportFixtureId).toBeUndefined();});
   }
+});
+
+
+it('PTE grounded appliance cannot become a support parent even with erroneous counter kind',()=>{
+  const parent=makeFixture({id:'table',kind:'counter',width:1.8,depth:1,height:.85});
+  const pte=makeFixture({id:'pte',kind:'counter',assetPresetId:'hoshizaki-pte100h3wb-wh-min840',placementMode:'surface',supportFixtureId:parent.id,width:.45,depth:.5,height:.84});
+  const child=makeFixture({id:'load',placementMode:'surface',supportFixtureId:pte.id,width:.1,depth:.1});
+  expect(isVisualOnlyTeaDispenser(pte)).toBe(true);expect(hasGroundedGeometricSupport(pte,[parent,pte])).toBe(true);expect(isSupportFixture(pte)).toBe(false);expect(isValidFixtureSupport([parent,pte,child],child,pte)).toBe(false);
+  const shapeOnly={...pte,assetPresetId:undefined,shapeKey:'tea-dispenser-counter' as Fixture['shapeKey']};expect(isVisualOnlyTeaDispenser(shapeOnly)).toBe(true);expect(isSupportFixture(shapeOnly)).toBe(false);
 });

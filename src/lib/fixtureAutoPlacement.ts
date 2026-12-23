@@ -195,3 +195,11 @@ export function planExactFloorFixtureCenter(source:Fixture,center:Point,context:
   }
   return {ok:true,fixture:candidate};
 }
+
+/** Exact heading at the authored center; preserve the stored corner and every other field. */
+export function planExactFloorFixtureHeading(source:Fixture,rotation:number,context:FixturePlacementContext):ExactFloorCenterResult {
+  if(!Number.isInteger(rotation)||rotation<0||rotation>=360||rotation%30!==0)return {ok:false,reason:'invalid'};
+  const candidate={...source,rotation};
+  const result=planExactFloorFixtureCenter(candidate,{x:source.x+source.width/2,y:source.y+source.depth/2},context);
+  return result.ok?{ok:true,fixture:candidate}:result;
+}

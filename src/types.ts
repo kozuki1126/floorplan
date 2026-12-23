@@ -399,7 +399,8 @@ export type FixtureShapeKey =
   | 'combi-oven-closed'
   | 'cold-worktable-closed'
   | 'handwash-dispenser-stand'
-  | 'dual-inlet-wastebin';
+  | 'dual-inlet-wastebin'
+  | 'tea-dispenser-counter';
 
 export type FixturePlacementMode = 'floor' | 'surface' | 'ceiling' | 'wall';
 

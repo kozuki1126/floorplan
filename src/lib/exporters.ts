@@ -605,8 +605,7 @@ export function dxfBlob(floorplan: FloorplanDocument, options: Pick<PlanSvgOptio
 
   push(
     0, 'SECTION', 2, 'HEADER',
-    9, '$INSUNITS', 70, 6,
-    9, '$MEASUREMENT', 70, 1,
+    9, '$ACADVER', 1, 'AC1009',
     9, '$LUNITS', 70, 2,
     9, '$LUPREC', 70, 3,
     0, 'ENDSEC',
@@ -614,6 +613,7 @@ export function dxfBlob(floorplan: FloorplanDocument, options: Pick<PlanSvgOptio
   push(999, 'ASCII fallback labels are used for non-ASCII names in AutoCAD R12 output.');
   push(999, 'DRAWING_PROFILE JIS_ALIGNED_ARCHITECTURAL_CONCEPT NOT_CERTIFIED');
   push(999, 'MODEL_SPACE UNITS METRE SCALE 1_TO_1 COORDINATE_PRECISION 0.001M DISPLAY_DIMENSIONS MM');
+  push(999, 'R12 COORDINATES 1_UNIT=1_METRE; SET IMPORT SOURCE UNITS TO METRES AND VERIFY INSERT SCALE; AUTO SCALING NOT GUARANTEED');
   push(999, dxfAsciiText(
     `PROJECT_ID ${project.id} LEVEL_ID ${levelId ?? 'default'} PROFILE dxf-r12-model-1-to-1`,
     `PROJECT_ID_UNAVAILABLE LEVEL_ID_${levelId ?? 'default'} PROFILE dxf-r12-model-1-to-1`,
@@ -648,6 +648,7 @@ export function dxfBlob(floorplan: FloorplanDocument, options: Pick<PlanSvgOptio
     ['DIMENSION', 42, 'CONTINUOUS'],
     ['TEXT', 7, 'CONTINUOUS'],
   ];
+  push(0, 'TABLE', 2, 'APPID', 70, 1, 0, 'APPID', 2, 'FLOORPLAN', 70, 0, 0, 'ENDTAB');
   push(0, 'TABLE', 2, 'LAYER', 70, layers.length);
   layers.forEach(([name, color, lineType]) => push(0, 'LAYER', 2, name, 70, 0, 62, color, 6, lineType));
   push(0, 'ENDTAB', 0, 'ENDSEC');
@@ -655,6 +656,23 @@ export function dxfBlob(floorplan: FloorplanDocument, options: Pick<PlanSvgOptio
 
   // DXFはY上向きのため、図面座標(Y下向き)を反転する。
   const fy = (y: number) => project.depth - y;
+  // R12 header variables do not carry insertion units. Keep the model-space
+  // contract and selected source identities in registered entity XDATA so a
+  // normal R12 save can retain them even when group 999 comments are discarded.
+  const unitContract:Record<string,string>={MODEL_UNIT:'M',METRES_PER_UNIT:'1',PRECISION_MM:'1',PROFILE:'dxf-r12-model-1-to-1'};
+  const xdata=(fields:Readonly<Record<string,string>>)=>{
+    push(1001,'FLOORPLAN',1000,'SCHEMA=1');
+    let budget=0;
+    for(const [field,value] of Object.entries(fields)){
+      const encoded=utf8Hex(value);
+      // Bounded entity XDATA; long arbitrary names remain in raw 999 / JSON.
+      if(encoded.length>1024||budget+encoded.length>6000){push(1000,`${field}=OMITTED_TOO_LONG`);continue;}
+      budget+=encoded.length;
+      if(/^[A-Z0-9_.-]+$/.test(value)&&value.length<=64){push(1000,`${field}=${value}`);continue;}
+      const parts=encoded.match(/.{1,96}/g)??[''];
+      parts.forEach((part,i)=>push(1000,`${field} UTF8HEX ${i+1}/${parts.length} ${part}`));
+    }
+  };
   // Track the actual exported drawing's upper envelope in CAD coordinates,
   // including exterior dimension/annotation lanes and displaced footprints.
   let highestDrawingY = -Infinity;
@@ -665,24 +683,25 @@ export function dxfBlob(floorplan: FloorplanDocument, options: Pick<PlanSvgOptio
   const recordUpperY = (cadY:number) => {
     if(Number.isFinite(cadY))highestDrawingY=Math.max(highestDrawingY,cadY);
   };
-  const line = (layer: string, start: Point, end: Point) => {
+  const line = (layer: string, start: Point, end: Point, metadata?:Readonly<Record<string,string>>) => {
     if(Number.isFinite(start.x)&&Number.isFinite(end.x))rightmostDrawingX=Math.max(rightmostDrawingX,start.x,end.x);
     const sy=Number(fy(start.y).toFixed(3)),ey=Number(fy(end.y).toFixed(3));
     if(Number.isFinite(sy)&&Number.isFinite(ey))lowestDrawingY=Math.min(lowestDrawingY,sy,ey);
     recordUpperY(Number(fy(start.y).toFixed(3)));
     recordUpperY(Number(fy(end.y).toFixed(3)));
     push(0, 'LINE', 8, layer, 10, start.x.toFixed(3), 20, fy(start.y).toFixed(3), 30, 0, 11, end.x.toFixed(3), 21, fy(end.y).toFixed(3), 31, 0);
+    if(metadata)xdata(metadata);
   };
   const rect = (layer: string, x: number, y: number, width: number, depth: number) => {
     polyline(layer, [
       { x, y }, { x: x + width, y }, { x: x + width, y: y + depth }, { x, y: y + depth },
     ]);
   };
-  function polyline(layer: string, points: Point[], closed = true): void {
+  function polyline(layer: string, points: Point[], closed = true, metadata?:Readonly<Record<string,string>>): void {
     const segmentCount = closed ? points.length : Math.max(0, points.length - 1);
-    for (let index = 0; index < segmentCount; index += 1) line(layer, points[index], points[(index + 1) % points.length]);
+    for (let index = 0; index < segmentCount; index += 1) line(layer, points[index], points[(index + 1) % points.length],index===0?metadata:undefined);
   }
-  const text = (layer: string, x: number, y: number, height: number, value: string, fallback: string, alignment?:{center:true;rotation:0|90}) => {
+  const text = (layer: string, x: number, y: number, height: number, value: string, fallback: string, alignment?:{center:true;rotation:0|90},metadata?:Readonly<Record<string,string>>) => {
     const label=dxfAsciiText(value,fallback);
     const horizontalReach=alignment?.rotation===90?height*1.5:label.length*height*1.5*(alignment?.center ? .5 : 1);
     // The standard ASCII font's cap height is DXF group 40; reserve 1.5x
@@ -696,6 +715,7 @@ export function dxfBlob(floorplan: FloorplanDocument, options: Pick<PlanSvgOptio
     // R12 baseline-centered TEXT: authoritative second alignment point.
     // Keep the first point equal, too, for lightweight readers.
     if(alignment)push(50,alignment.rotation,72,1,11,x.toFixed(3),21,fy(y).toFixed(3),31,0,73,0);
+    if(metadata)xdata(metadata);
   };
 
   const footprintResolution = resolveProjectFootprintRegions2D(project, levelId);
@@ -726,7 +746,7 @@ export function dxfBlob(floorplan: FloorplanDocument, options: Pick<PlanSvgOptio
     );
   });
   footprintRegions.forEach((region) => {
-    polyline('SHELL', region.outer);
+    polyline('SHELL',region.outer,true,{...unitContract,ROLE:'SHELL',REGION_ID:region.id,LEVEL_ID:levelId??'default'});
     region.holes.forEach((hole) => polyline('SHELL_VOID', hole));
   });
   const shellOuterPoints = footprintRegions.flatMap((region) => region.outer);
@@ -789,7 +809,7 @@ export function dxfBlob(floorplan: FloorplanDocument, options: Pick<PlanSvgOptio
         const boundaryEdge = design.edges.find((candidate) => candidate.id === boundaryElevation.edgeId);
         if (!boundaryEdge) return;
         const boundaryReference = `F${String(boundaryIndex).padStart(4, '0')}`;
-        line('FACADE', boundaryEdge.start, boundaryEdge.end);
+        line('FACADE',boundaryEdge.start,boundaryEdge.end,{ROLE:'FACADE',REF:boundaryReference,EDGE_ID:boundaryEdge.id,ELEVATION_ID:boundaryElevation.id});
         push(999, dxfAsciiText(
           `FACADE_BOUNDARY ELEV ${boundaryElevation.id} EDGE ${boundaryEdge.id}`,
           'FACADE_BOUNDARY',
@@ -888,7 +908,7 @@ export function dxfBlob(floorplan: FloorplanDocument, options: Pick<PlanSvgOptio
     }
   }
 
-  zones.forEach(zone=>polyline('ZONE',zonePolygon(zone)));
+  zones.forEach((zone,index)=>polyline('ZONE',zonePolygon(zone),true,{ROLE:'ZONE',KEY:`ZONE_${index+1}`,ZONE_ID:zone.id,NAME:zone.name,LEVEL_ID:zone.levelId}));
   // Keep the authored XY outline exactly as before; non-floor equipment is a
   // separate projection layer rather than masquerading as occupied floor area.
   // A host or support is a geometry check only, not installation approval.
@@ -898,7 +918,7 @@ export function dxfBlob(floorplan: FloorplanDocument, options: Pick<PlanSvgOptio
     const layer=mount.mode==='wall'?(mount.validWallHost?'FIXTURE_WALL_PROJECTION':'FIXTURE_WALL_UNVERIFIED')
       :mount.mode==='surface'?(surface?.status==='grounded'?'FIXTURE_SURFACE':'FIXTURE_SURFACE_UNVERIFIED')
       :mount.mode==='ceiling'?'FIXTURE_CEILING_PROJECTION':'FIXTURE';
-    polyline(layer,fixturePolygon(fixture));
+    polyline(layer,fixturePolygon(fixture),true,{ROLE:'FIXTURE',FIXTURE_ID:fixture.id,NAME:fixture.name,LEVEL_ID:fixture.levelId,PLACEMENT:mount.mode,HOST_ID:fixture.hostWallId??'',SUPPORT_ID:fixture.supportFixtureId??''});
     if(mount.mode==='wall'){
       const base=mount.referenceBaseMm===null?'UNKNOWN':String(mount.referenceBaseMm);
       push(999,dxfAsciiText(`FIXTURE_MOUNT ID ${fixture.id} LAYER ${layer} HOST ${mount.hostId||'UNKNOWN'} SIDE ${mount.hostSide??'UNKNOWN'} FL_BASE_MM ${base} GEOMETRY_ONLY`,`FIXTURE_MOUNT LAYER ${layer} FL_BASE_MM ${base} GEOMETRY_ONLY`));
@@ -1146,7 +1166,7 @@ export function dxfBlob(floorplan: FloorplanDocument, options: Pick<PlanSvgOptio
   // emitted lines and text. The 0.45m baseline gap includes descender room.
   const titleCadY=Number.isFinite(highestDrawingY)?Math.ceil((highestDrawingY+.45)*1000)/1000:fy(-.6);
   const titleX=shellOuterPoints.length?Math.min(...shellOuterPoints.map(p=>p.x)):0;
-  text('TEXT', titleX, fy(titleCadY), 0.4, `PROJECT ${project.name} / LEVEL ${level?.name ?? 'DEFAULT'} / ${project.frontage}x${project.depth}m`, `PROJECT / LEVEL_${levelId ?? 'DEFAULT'} / ${project.frontage}x${project.depth}m`);
+  text('TEXT', titleX, fy(titleCadY), 0.4, `PROJECT ${project.name} / LEVEL ${level?.name ?? 'DEFAULT'} / ${project.frontage}x${project.depth}m`, `PROJECT / LEVEL_${levelId ?? 'DEFAULT'} / ${project.frontage}x${project.depth}m`,undefined,{...unitContract,ROLE:'DRAWING_TITLE',PROJECT_ID:project.id,LEVEL_ID:levelId??'default',REVISION:floorplan.updatedAt});
 
   push(0, 'ENDSEC', 0, 'EOF');
   return new Blob([lines.join('\r\n')], { type: 'application/dxf;charset=us-ascii' });

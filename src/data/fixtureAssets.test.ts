@@ -159,3 +159,10 @@ it('lists YW-20L-ID nominal separate two-sided openings without capacity or supp
   expect(p.sourceNote).toContain('支持先対象外');
   expect(resolveAssetRenderProfile(p.id)).toEqual({shapeKey:'dual-inlet-wastebin',placementMode:'floor'});
 });
+
+it('lists PTE white countertop nominal minimum-height only',()=>{
+  const p=FIXTURE_ASSET_PRESETS.find(p=>p.id==='hoshizaki-pte100h3wb-wh-min840')!;
+  expect([p.kind,p.widthMm,p.depthMm,p.heightMm]).toEqual(['custom',450,527,840]);
+  expect(p.sourceNote).toContain('最低高840mm');
+  expect(resolveAssetRenderProfile(p.id)).toEqual({shapeKey:'tea-dispenser-counter',placementMode:'surface'});
+});

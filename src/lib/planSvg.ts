@@ -806,6 +806,9 @@ function fixtureSymbolSvg(fixture: Fixture, sx: (m: number) => number, sy: (m: n
   if (fixture.kind === 'sofa') {
     return [open, `<rect x="${x + inset}" y="${y + inset}" width="${Math.max(1, width - inset * 2)}" height="${Math.max(1, depth - inset * 2)}" rx="${Math.min(width, depth) * 0.14}"/>`, `<line x1="${cx}" y1="${y + inset}" x2="${cx}" y2="${y + depth - inset}"/>`, `<line x1="${x + inset}" y1="${y + depth * 0.3}" x2="${x + width - inset}" y2="${y + depth * 0.3}"/>`, close];
   }
+  if (symbol === 'tea-dispenser-counter') {
+    return [open,`<rect data-role="fixture-tea-dispenser" x="${x+width*.045}" y="${y+depth*.035}" width="${width*.91}" height="${depth*.93}"/>`,`<rect x="${x+width*.10}" y="${y+depth*.07}" width="${width*.80}" height="${depth*.26}"/>`,...[.28,.50,.72].map(t=>`<circle cx="${x+width*t}" cy="${y+depth*.22}" r="${radius*.5}"/>`),close];
+  }
   if (symbol === 'dual-inlet-wastebin') {
     return [open,`<rect data-role="fixture-wastebin-outline" x="${x+width*.035}" y="${y+depth*.035}" width="${width*.93}" height="${depth*.93}"/>`,`<line x1="${x+width*.035}" y1="${cy}" x2="${x+width*.965}" y2="${cy}"/>`,...[.24,.76].map(t=>`<ellipse cx="${cx}" cy="${y+depth*t}" rx="${width*.10}" ry="${depth*.065}"/>`),close];
   }

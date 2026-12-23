@@ -150,7 +150,7 @@ export function ExportPanel({ readOnly = false, document: doc, activeLevelId, va
     {
       label: 'DXF',
       icon: <FileDown size={15} />,
-      note: '階別CAD (R12・モデル空間1:1)',
+      note: 'R12・1単位=1m／取込時にm指定・自動倍率非保証',
       handler: run('DXF', () => downloadBlob(dxfBlob(doc, levelOptions), `${drawingStem()}.dxf`)),
     },
     {

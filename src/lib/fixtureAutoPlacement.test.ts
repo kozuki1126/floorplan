@@ -3,7 +3,7 @@ import { createWall } from '../data/architecture';
 import { createFixture } from '../data/fixtures';
 import { createDefaultProject } from '../data/templates';
 import type { Fixture, Level, StoreProject, VerticalConnection, Zone } from '../types';
-import { findFreeFixturePlacement, planExactFloorFixtureCenter, type FixturePlacementContext } from './fixtureAutoPlacement';
+import { findFreeFixturePlacement, planExactFloorFixtureCenter, planExactFloorFixtureHeading, type FixturePlacementContext } from './fixtureAutoPlacement';
 import { fixturePolygon, polygonInsideProjectFootprint, polygonIntersectionArea } from './geometry';
 
 const LEVELS: Level[] = [
@@ -138,4 +138,13 @@ it('exact center rejects finite wall, obstacle and vertical core without snappin
   expect(planExactFloorFixtureCenter(source,{x:5,y:4},ctx)).toMatchObject({ok:false,reason:'wall'});
   expect(planExactFloorFixtureCenter(source,{x:5,y:2},ctx)).toMatchObject({ok:false,reason:'obstacle'});
   expect(planExactFloorFixtureCenter(source,{x:5,y:6},ctx)).toMatchObject({ok:false,reason:'core'});
+});
+
+
+it('exact floor heading preserves position and rejects rotated collision or dependent child',()=>{
+ const source={...createFixture('custom',2,2),width:1.2,depth:.5,rotation:0}; const neighbor={...createFixture('custom',2.4,2.65),width:.4,depth:.4};
+ const good=planExactFloorFixtureHeading(source,180,context({fixtures:[source,neighbor]}));expect(good).toEqual({ok:true,fixture:{...source,rotation:180}});
+ expect(planExactFloorFixtureHeading(source,90,context({fixtures:[source,neighbor]}))).toMatchObject({ok:false,reason:'fixture'});
+ expect(planExactFloorFixtureHeading(source,17,context({fixtures:[source]}))).toMatchObject({ok:false,reason:'invalid'});
+ const child={...createFixture('custom',2,2),placementMode:'surface' as const,supportFixtureId:source.id};expect(planExactFloorFixtureHeading(source,180,context({fixtures:[source,child]}))).toMatchObject({ok:false,reason:'invalid'});
 });

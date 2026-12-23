@@ -37,7 +37,7 @@ import { validateAndStoreAssetFile } from './lib/assetValidation';
 import { builtinAssetForPreset, builtinManifestForPreset, isBuiltinAssetStorageKey } from './lib/builtinAssets';
 import { authenticateVerifiedNativeAsset, hasVerifiedNativeAssetByteLength, type VerifiedNativeAsset } from './lib/verifiedImportRegistry';
 import { fixtureHeight, fixturePlacementMode, applyFixturePatch, detachChildren, hasGroundedGeometricSupport, hasValidWallFixtureHost, isSupportFixture, isSurfacePlaceable, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureWallGap, planFloorFixtureReferenceAlignment, type FloorFixtureReferenceDatum, planSurfaceFixtureEdgeAlignment, type SurfaceAlignMode, planSurfaceFixtureSideDuplicate, type SurfaceDuplicateSide, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, planSupportedFixtureRotationGesture, planSurfaceFixtureLocalNudge, fixtureSupportPlane, placeFixtureOnSupport } from './lib/fixturePlacement';
-import { findFreeFixturePlacement, planExactFloorFixtureCenter, type FixturePlacementContext, type FixturePlacementResult } from './lib/fixtureAutoPlacement';
+import { findFreeFixturePlacement, planExactFloorFixtureCenter, planExactFloorFixtureHeading, type FixturePlacementContext, type FixturePlacementResult } from './lib/fixtureAutoPlacement';
 import { normalizeLevelPatch, selectionLevelId, type LevelEntityCollections } from './lib/levels';
 import {
   resolveValidationFocus,
@@ -1097,6 +1097,21 @@ export default function App() {
     if(before&&Math.abs(result.fixture.x-before.x)<1e-9&&Math.abs(result.fixture.y-before.y)<1e-9)return;
     void commit({fixtures:current.fixtures.map(item=>item.id===id?result.fixture:item)});
   },[activeLevelIsLocked,selection,checkFloorCenter,commit,showAlert]);
+
+  const checkFloorHeading = useCallback((id:string,rotation:number)=>{
+    const current=presentRef.current;
+    const fixture=current.fixtures.find(item=>item.id===id&&item.levelId===resolvedActiveLevelId);
+    if(!fixture)return {ok:false,reason:'invalid'} as const;
+    return planExactFloorFixtureHeading(fixture,rotation,{project:current.project,levelId:resolvedActiveLevelId,levels:current.levels,fixtures:current.fixtures,walls:current.walls,obstacles:current.obstacles,verticalConnections:current.verticalConnections});
+  },[resolvedActiveLevelId]);
+  const handleApplyFloorHeading = useCallback((id:string,rotation:number)=>{
+    if(activeLevelIsLocked()||selection?.type!=='fixture'||selection.id!==id)return;
+    const current=presentRef.current;const before=current.fixtures.find(item=>item.id===id);
+    if(before?.rotation===rotation)return;
+    const result=checkFloorHeading(id,rotation);
+    if(!result.ok){void showAlert({title:'指定角へ床置き回転できません',message:'建物外形、壁・障害物・階段等、他の床置き什器との重なりを確認してください。',impact:'元の中心・寸法・回転は変更していません。',recovery:'角度を変更するか、空きスペースを確保してください。',tone:'warning'});return;}
+    void commit({fixtures:current.fixtures.map(item=>item.id===id?result.fixture:item)});
+  },[activeLevelIsLocked,selection,checkFloorHeading,commit,showAlert]);
 
   const handlePreciseFixtureNudge = useCallback((id:string,axis:'x'|'y',millimeters:number) => {
     if(activeLevelIsLocked())return;
@@ -3098,6 +3113,8 @@ export default function App() {
                 onPreciseFixtureNudge={handlePreciseFixtureNudge}
                 onCheckFloorCenter={checkFloorCenter}
                 onApplyFloorCenter={handleApplyFloorCenter}
+                onCheckFloorHeading={checkFloorHeading}
+                onApplyFloorHeading={handleApplyFloorHeading}
                 onFloorFixtureWallGap={handleFloorFixtureWallGap}
                 onFloorFixtureReferenceAlign={handleFloorFixtureReferenceAlign}
                 storeyHeight={levels.find(level=>level.id===resolvedActiveLevelId)?.height}

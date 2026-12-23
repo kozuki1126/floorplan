@@ -1,3 +1,5 @@
+import teaDispenserNearUrl from '../assets/builtin/hoshizaki-pte100h3wb-wh-min840-v0.1.1-near.glb?inline';
+import teaDispenserFarUrl from '../assets/builtin/hoshizaki-pte100h3wb-wh-min840-v0.1.1-far.glb?inline';
 import dualWastebinNearUrl from '../assets/builtin/yamazaki-yw20lid-v0.1.1-near.glb?inline';
 import dualWastebinFarUrl from '../assets/builtin/yamazaki-yw20lid-v0.1.1-far.glb?inline';
 import handwashStandNearUrl from '../assets/builtin/maruzen-bshd064h-v0.1.2-near.glb?inline';
@@ -88,6 +90,8 @@ function record(presetId:string,lod:VerifiedNativeAsset['lod'],name:string,url:s
   };
 }
 const records=Object.freeze([
+  record('hoshizaki-pte100h3wb-wh-min840','near','PTE-100H3WB-WH（組込・最低高840）',teaDispenserNearUrl,'0.1.1'),
+  record('hoshizaki-pte100h3wb-wh-min840','far','PTE-100H3WB-WH（組込・軽量・固定外観）',teaDispenserFarUrl,'0.1.1'),
   record('yamazaki-yw20lid','near','YW-20L-ID（組込・両面丸投入口）',dualWastebinNearUrl,'0.1.1'),
   record('yamazaki-yw20lid','far','YW-20L-ID（組込・軽量・両面投入口）',dualWastebinFarUrl,'0.1.1'),
   record('maruzen-bshd064h','near','BSHD-064H（組込・天板850・背込1250）',handwashStandNearUrl,'0.1.2'),

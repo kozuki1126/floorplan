@@ -33,6 +33,14 @@ export const ASSET_CATEGORY_ORDER: AssetCategory[] = ['pos', 'kitchen', 'refrige
 
 export const FIXTURE_ASSET_PRESETS: FixtureAssetPreset[] = [
   {
+    id: 'hoshizaki-pte100h3wb-wh-min840', category: 'kitchen',
+    label: 'PTE-100H3WB-WH 卓上給茶機（白・最低高840・固定外観）',
+    manufacturer: 'ホシザキ', model: 'PTE-100H3WB-WH', kind: 'custom',
+    widthMm: 450, depthMm: 527, heightMm: 840, color: '#e1e2df',
+    sourceUrl: 'https://www.hoshizaki.co.jp/p/new/varie/powder3/pte-100h3wb.html',
+    sourceNote: 'メーカー公称450×527×840〜855mm、白・最低高840mm固定、キャビネット別。詳細部品寸法は写真に基づく独自近似。三つの固定外観ノズル・空の受け部。給茶・容量・給排水・電源・衛生・施工未認証。',
+  },
+  {
     id: 'yamazaki-yw20lid', category: 'furniture',
     label: 'YW-20L-ID ダストボックス（両面丸投入口・アイボリー）',
     manufacturer: '山崎産業', model: 'YW-20L-ID', kind: 'custom',
@@ -1008,6 +1016,7 @@ export interface AssetRenderProfile {
 }
 
 const ASSET_RENDER_PROFILES: Record<string, AssetRenderProfile> = {
+  'hoshizaki-pte100h3wb-wh-min840': { shapeKey: 'tea-dispenser-counter', placementMode: 'surface' },
   'yamazaki-yw20lid': { shapeKey: 'dual-inlet-wastebin', placementMode: 'floor' },
   'maruzen-bshd064h': { shapeKey: 'handwash-dispenser-stand', placementMode: 'floor' },
   'hoshizaki-rt120mncgml': { shapeKey: 'cold-worktable-closed', placementMode: 'floor' },

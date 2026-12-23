@@ -1292,3 +1292,36 @@ it('exports readable ACI layer defaults, preserves warning red, and matches line
   expect(layers.get('WALL_CENTER')?.linetype).toBe('CENTER');
   for(const p of patterns.values())expect(p.length).toBeCloseTo(p.elements.reduce((n,x)=>n+Math.abs(x),0),9);
 });
+
+
+it('declares native R12 and preserves metre coordinate contract and selected entity identities in APPID XDATA',async()=>{
+  const doc=makeDocument(createDefaultProject('retail'),[],[],[]),level=doc.levels[0]!;
+  doc.zones=[{id:'zone-a',name:'厨房',kind:'dining',levelId:level.id,x:1,y:1,width:3,depth:2,color:'#777777',locked:false,required:false,notes:''}];
+  doc.fixtures=[{id:'fixture-a',name:'機器',kind:'counter',levelId:level.id,x:1,y:1,width:1,depth:.6,height:.9,rotation:0,color:'#777777',locked:false,placementMode:'floor'}];
+  const source=await dxfBlob(doc).text(),tokens=source.split(/\r\n/);
+  expect(source).toContain('9\r\n$ACADVER\r\n1\r\nAC1009');
+  expect(source).not.toContain('$INSUNITS');expect(source).not.toContain('$MEASUREMENT');
+  expect(source).toContain('0\r\nAPPID\r\n2\r\nFLOORPLAN\r\n70\r\n0');
+  expect(source).toContain('AUTO SCALING NOT GUARANTEED');
+  const items:{layer:string;types:string[];values:string[]}[]=[];
+  for(let i=0;i<tokens.length-1;i+=2){
+    if(tokens[i]!=='0'||!['LINE','TEXT'].includes(tokens[i+1]!))continue;
+    let layer='',appid='',values:string[]=[],types:string[]=[];
+    for(let j=i+2;j<tokens.length-1&&tokens[j]!=='0';j+=2){
+      if(tokens[j]==='8')layer=tokens[j+1]!;
+      if(tokens[j]==='1001')appid=tokens[j+1]!;
+      if(tokens[j]==='1000'){values.push(tokens[j+1]!);types.push(tokens[j]!);}
+    }
+    if(appid==='FLOORPLAN')items.push({layer,types,values});
+  }
+  const shell=items.find(e=>e.layer==='SHELL')!;
+  expect(shell.values).toEqual(expect.arrayContaining(['SCHEMA=1','MODEL_UNIT=M','METRES_PER_UNIT=1','PRECISION_MM=1','ROLE=SHELL']));
+  const zone=items.find(e=>e.layer==='ZONE')!;
+  expect(zone.values).toEqual(expect.arrayContaining(['ROLE=ZONE','KEY=ZONE_1','NAME UTF8HEX 1/1 E58EA8E688BF']));
+  const fixture=items.find(e=>e.layer==='FIXTURE')!;
+  expect(fixture.values).toEqual(expect.arrayContaining(['ROLE=FIXTURE','NAME UTF8HEX 1/1 E6A99FE599A8']));
+  expect(items.some(e=>e.layer==='FACADE'&&e.values.includes('ROLE=FACADE'))).toBe(true);
+  expect(items.some(e=>e.layer==='TEXT'&&e.values.includes('ROLE=DRAWING_TITLE')&&e.values.includes('MODEL_UNIT=M'))).toBe(true);
+  expect(items.every(e=>e.values.every(v=>v.length<=255))).toBe(true);
+  expect(dxfLines(source).filter(l=>l.layer==='SHELL')).toHaveLength(4);
+});

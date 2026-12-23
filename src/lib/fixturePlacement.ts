@@ -129,6 +129,9 @@ export function isVisualOnlyHandwashStand(fixture:Fixture):boolean {
 export const VISUAL_ONLY_WASTEBIN_PRESET_ID='yamazaki-yw20lid';
 export function isVisualOnlyWastebin(fixture:Fixture):boolean {return fixture.assetPresetId===VISUAL_ONLY_WASTEBIN_PRESET_ID||String(fixture.shapeKey)==='dual-inlet-wastebin';}
 
+export const VISUAL_ONLY_TEA_DISPENSER_PRESET_ID='hoshizaki-pte100h3wb-wh-min840';
+export function isVisualOnlyTeaDispenser(fixture:Fixture):boolean {return fixture.assetPresetId===VISUAL_ONLY_TEA_DISPENSER_PRESET_ID||String(fixture.shapeKey)==='tea-dispenser-counter';}
+
 export const COLD_WORKTABLE_PRESET_ID='hoshizaki-rt120mncgml';
 export function isColdWorktableFixture(fixture:Fixture):boolean {
   return fixture.assetPresetId===COLD_WORKTABLE_PRESET_ID||String(fixture.shapeKey)==='cold-worktable-closed';
@@ -137,7 +140,7 @@ export function isColdWorktableFixture(fixture:Fixture):boolean {
  * body/deck D600 excludes 26mm front handle protrusion. Exact ID/dimensions only. */
 export type FixtureSupportPlane={x:number;y:number;width:number;depth:number;rotation:number;height:number;strict:boolean};
 export function fixtureSupportPlane(fixture:Fixture):FixtureSupportPlane|null {
-  if(isVisualOnlyRiceCart(fixture)||isVisualOnlyHandwashStand(fixture)||isVisualOnlyWastebin(fixture)||fixture.phase==='demolish')return null;
+  if(isVisualOnlyRiceCart(fixture)||isVisualOnlyHandwashStand(fixture)||isVisualOnlyWastebin(fixture)||isVisualOnlyTeaDispenser(fixture)||fixture.phase==='demolish')return null;
   const mode=fixturePlacementMode(fixture);
   if(mode==='wall'||mode==='ceiling')return null;
   if(isColdWorktableFixture(fixture)){
