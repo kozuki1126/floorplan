@@ -19,6 +19,7 @@ export interface VerifiedNativeAsset extends VerifiedImportManifest {
 const refrigerator = { presetId: 'hoshizaki-hr75bt3', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 750, depth: 650, height: 1910 }), placementMode: 'floor' as const };
 const stove = { presetId: 'maruzen-m822e', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 600, depth: 320, height: 164 }), placementMode: 'surface' as const };
 const showcase = { presetId: 'hoshizaki-ssb48dt', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 485, depth: 450, height: 1410 }), placementMode: 'floor' as const };
+const okamura63 = { presetId: 'okamura-63y6am-za75', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 1200, depth: 450, height: 2100 }), placementMode: 'floor' as const };
 const rts = { presetId: 'hoshizaki-rts120std', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 1200, depth: 450, height: 800 }), placementMode: 'floor' as const };
 const rack = { presetId: 'tanico-tre-pr-150', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 1500, depth: 600, height: 1850 }), placementMode: 'floor' as const };
 const worktableNB = { presetId: 'tanico-tre-wt180nb', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 1800, depth: 600, height: 850 }), placementMode: 'floor' as const };
@@ -30,6 +31,10 @@ const teraoka104 = { presetId: 'teraoka-web3800p-g3-customer104', revision: '0.1
 const panasonicLX = { presetId: 'panasonic-cslx903d2', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 799, depth: 385, height: 295 }), placementMode: 'wall' as const };
 const common = { fidelity: Object.freeze({ dimensions: 'manufacturer-listing-verified' }), coordinateSystem: Object.freeze({ anchor: 'support-plane-centered' }) };
 const VERIFIED_NATIVE_ASSETS: readonly VerifiedNativeAsset[] = Object.freeze([
+  // Exact 63Y6AM ZA75 six-shelf model; independent bracket details are illustrative.
+  Object.freeze({ ...common, ...okamura63, lod: 'near' as const, byteLength: 224940, sha256: '563d2489ec9e37d051de3ab65288babe6159f7a7eea083fe862d4a17b2ba35e8' }),
+  Object.freeze({ ...common, ...okamura63, lod: 'mid' as const, byteLength: 129224, sha256: '732e651a4d74e699bc6a0068217f3781ab07a8af006dbb265a657aca544b49ab' }),
+  Object.freeze({ ...common, ...okamura63, lod: 'far' as const, byteLength: 31904, sha256: '26fb2af9139b1eafede5a4993304ffb8050ad19454b398702d2ba8325d215da0' }),
   // Separate transparent front panes and exact physical envelope; far is the original compact revision.
   Object.freeze({ ...common, ...rts, lod: 'near' as const, byteLength: 349308, sha256: '3bd7ec16ccb22a82d1ad1f3895ce6d2933549f211ad61bd8daec112424c63e83' }),
   Object.freeze({ ...common, ...rts, lod: 'mid' as const, byteLength: 105240, sha256: 'f8604964522cd4fc7ec2dc3c51d7fff7d45e08c32f94a9adfbe8f54bbc631e28' }),

@@ -1,3 +1,5 @@
+import okamura63NearUrl from '../assets/builtin/okamura-63y6am-za75-v0.1.2-near.glb?inline';
+import okamura63FarUrl from '../assets/builtin/okamura-63y6am-za75-v0.1.2-far.glb?inline';
 import rtsNearUrl from '../assets/builtin/hoshizaki-rts120std-v0.1.1-near.glb?inline';
 import rtsFarUrl from '../assets/builtin/hoshizaki-rts120std-v0.1.0-far.glb?inline';
 import airconNearUrl from '../assets/builtin/panasonic-cslx903d2-v0.1.2-near.glb?inline';
@@ -46,6 +48,8 @@ function record(presetId:string,lod:VerifiedNativeAsset['lod'],name:string,url:s
   };
 }
 const records=Object.freeze([
+  record('okamura-63y6am-za75','near','63Y6AM ZA75（組込・実寸独自モデル）',okamura63NearUrl),
+  record('okamura-63y6am-za75','far','63Y6AM ZA75（組込・軽量独自モデル）',okamura63FarUrl),
   record('hoshizaki-rts120std','near','RTS-120STD（組込・実寸独自モデル）',rtsNearUrl),
   record('hoshizaki-rts120std','far','RTS-120STD（組込・軽量独自モデル）',rtsFarUrl),
   record('panasonic-cslx903d2','near','CS-LX903D2（組込・実寸独自モデル・壁付）',airconNearUrl),
