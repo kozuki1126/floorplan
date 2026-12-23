@@ -382,7 +382,8 @@ export type FixtureShapeKey =
   | 'shelf-glass'
   | 'aircon-cassette'
   | 'aircon-wall'
-  | 'table-light';
+  | 'table-light'
+  | 'washbasin-vessel';
 
 export type FixturePlacementMode = 'floor' | 'surface' | 'ceiling' | 'wall';
 

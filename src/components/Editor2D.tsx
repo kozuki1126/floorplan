@@ -3992,6 +3992,9 @@ function FixturePlanSymbol({ fixture, scale }: { fixture: Fixture; scale: number
     </g>;
   }
 
+  if (symbol === 'washbasin-vessel') {
+    return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}><ellipse cx={cx} cy={cy} rx={width*.47} ry={depth*.47}/><ellipse cx={cx} cy={cy} rx={width*.39} ry={depth*.39}/><circle cx={cx} cy={cy} r={Math.min(width,depth)*.045}/></g>;
+  }
   if (fixture.kind === 'washbasin') {
     return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
       <rect x={x + inset} y={y + inset} width={width - inset * 2} height={depth - inset * 2} rx={Math.min(width, depth) * 0.24} />

@@ -6,7 +6,7 @@ import { getAssetBlob, putAssetBlob, deleteAssetBlob } from './assetStore';
 import { authenticateVerifiedNativeAsset } from './verifiedImportRegistry';
 
 describe('immutable offline original model catalogue',()=>{
-  it.each([['storeexpress-61-809-53-2-white','near'],['storeexpress-61-809-53-2-white','far'],['ikea-norden-70422394-white-one-leaf','near'],['ikea-norden-70422394-white-one-leaf','far'],['tanico-tic-a2cpi','near'],['tanico-tic-a2cpi','far'],['okamura-63y6am-za75','near'],['okamura-63y6am-za75','far'],['hoshizaki-rts120std','near'],['hoshizaki-rts120std','far'],['panasonic-cslx903d2','near'],['panasonic-cslx903d2','far'],['teraoka-web3800p-g3-customer104','near'],['teraoka-web3800p-g3-customer104','far'],['ikea-sandsberg-chair-80605430-black','near'],['ikea-sandsberg-chair-80605430-black','far'],['ikea-sandsberg-09420394-black','near'],['ikea-sandsberg-09420394-black','far'],['hoshizaki-hr75bt3','near'],['hoshizaki-hr75bt3','far'],['maruzen-m822e','near'],['maruzen-m822e','far'],['hoshizaki-ssb48dt','near'],['hoshizaki-ssb48dt','far'],['tanico-tre-pr-150','near'],['tanico-tre-wt180nb','near'],['tanico-tre-pr-150','far'],['tanico-tre-wt180nb','far'],['maruzen-bsm1-126rn','near'],['maruzen-bsm1-126rn','far']] as const)('authenticates actual compiled model %s / %s',async(id,lod)=>{
+  it.each([['toto-ls705-nw1','near'],['toto-ls705-nw1','far'],['storeexpress-61-809-53-2-white','near'],['storeexpress-61-809-53-2-white','far'],['ikea-norden-70422394-white-one-leaf','near'],['ikea-norden-70422394-white-one-leaf','far'],['tanico-tic-a2cpi','near'],['tanico-tic-a2cpi','far'],['okamura-63y6am-za75','near'],['okamura-63y6am-za75','far'],['hoshizaki-rts120std','near'],['hoshizaki-rts120std','far'],['panasonic-cslx903d2','near'],['panasonic-cslx903d2','far'],['teraoka-web3800p-g3-customer104','near'],['teraoka-web3800p-g3-customer104','far'],['ikea-sandsberg-chair-80605430-black','near'],['ikea-sandsberg-chair-80605430-black','far'],['ikea-sandsberg-09420394-black','near'],['ikea-sandsberg-09420394-black','far'],['hoshizaki-hr75bt3','near'],['hoshizaki-hr75bt3','far'],['maruzen-m822e','near'],['maruzen-m822e','far'],['hoshizaki-ssb48dt','near'],['hoshizaki-ssb48dt','far'],['tanico-tre-pr-150','near'],['tanico-tre-wt180nb','near'],['tanico-tre-pr-150','far'],['tanico-tre-wt180nb','far'],['maruzen-bsm1-126rn','near'],['maruzen-bsm1-126rn','far']] as const)('authenticates actual compiled model %s / %s',async(id,lod)=>{
     const asset=builtinAssetForPreset(id,lod)!;
     expect(asset).not.toBeNull();
     expect(builtinAssetForPreset(id,lod)).toEqual(asset);
@@ -18,6 +18,19 @@ describe('immutable offline original model catalogue',()=>{
     await expect(putAssetBlob(asset.storageKey,new Blob(['bad']))).rejects.toThrow('読み取り専用');
     await deleteAssetBlob(asset.storageKey);
     expect((await getBuiltinAssetBlob(asset.storageKey))?.size).toBe(asset.byteLength);
+  });
+  it.each([['near',2784,2],['far',384,1]] as const)('retains exact round vessel size and open ceramic center %s',async(lod,triangles,draws)=>{
+    const id='toto-ls705-nw1',asset=builtinAssetForPreset(id,lod)!;
+    const gltf=await new GLTFLoader().parseAsync(await (await getBuiltinAssetBlob(asset.storageKey))!.arrayBuffer(),'');
+    gltf.scene.updateMatrixWorld(true);
+    const box=new Box3().setFromObject(gltf.scene,true),size=box.getSize(new Vector3()).multiplyScalar(1000);
+    expect(size.x).toBeCloseTo(400,2);expect(size.y).toBeCloseTo(125,2);expect(size.z).toBeCloseTo(400,2);
+    expect(box.min.y).toBeCloseTo(0,6);expect(box.getCenter(new Vector3()).x).toBeCloseTo(0,6);expect(box.getCenter(new Vector3()).z).toBeCloseTo(0,6);
+    let count=0,meshes=0;gltf.scene.traverse(o=>{if(o instanceof Mesh){count+=(o.geometry.index?.count??o.geometry.getAttribute('position').count)/3;meshes++;}});
+    expect(count).toBe(triangles);expect(meshes).toBe(draws);
+    expect(builtinManifestForPreset(id,lod)?.placementMode).toBe('surface');
+    const ray=new Raycaster(new Vector3(0,.2,0),new Vector3(0,-1,0));
+    expect(ray.intersectObject(gltf.scene,true)).toHaveLength(0);
   });
   it.each([['near',2496],['far',368]] as const)('retains exact fixed mobile counter exterior %s',async(lod,triangles)=>{
     const id='storeexpress-61-809-53-2-white',asset=builtinAssetForPreset(id,lod)!;

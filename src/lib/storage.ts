@@ -52,7 +52,7 @@ const FIXTURE_SHAPE_KEYS: FixtureShapeKey[] = [
   'pos-compact', 'pos-flat', 'pos-self-checkout', 'worktable-open', 'cabinet-solid',
   'sink-single', 'sink-multi', 'stove-tabletop', 'stove-range', 'fridge-vertical',
   'fridge-counter', 'showcase-island', 'showcase-glass', 'shelf-open', 'shelf-gondola',
-  'shelf-glass', 'aircon-cassette', 'aircon-wall', 'table-light',
+  'shelf-glass', 'aircon-cassette', 'aircon-wall', 'table-light', 'washbasin-vessel',
 ];
 
 export type DocumentExtras = Pick<

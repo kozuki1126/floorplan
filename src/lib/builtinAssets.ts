@@ -1,3 +1,5 @@
+import totoVesselNearUrl from '../assets/builtin/toto-ls705-nw1-v0.1.1-near.glb?inline';
+import totoVesselFarUrl from '../assets/builtin/toto-ls705-nw1-v0.1.1-far.glb?inline';
 import mobileCounterNearUrl from '../assets/builtin/storeexpress-61-809-53-2-white-v0.1.0-near.glb?inline';
 import mobileCounterFarUrl from '../assets/builtin/storeexpress-61-809-53-2-white-v0.1.0-far.glb?inline';
 import nordenOneLeafNearUrl from '../assets/builtin/ikea-norden-70422394-white-one-leaf-v0.1.1-near.glb?inline';
@@ -54,6 +56,8 @@ function record(presetId:string,lod:VerifiedNativeAsset['lod'],name:string,url:s
   };
 }
 const records=Object.freeze([
+  record('toto-ls705-nw1','near','LS705#NW1（組込・実寸独自モデル・要支持面）',totoVesselNearUrl),
+  record('toto-ls705-nw1','far','LS705#NW1（組込・軽量独自モデル・要支持面）',totoVesselFarUrl),
   record('storeexpress-61-809-53-2-white','near','61-809-53-2（組込・実寸独自モデル）',mobileCounterNearUrl),
   record('storeexpress-61-809-53-2-white','far','61-809-53-2（組込・軽量独自モデル）',mobileCounterFarUrl),
   record('ikea-norden-70422394-white-one-leaf','near','NORDEN 704.223.94（組込・片翼展開固定モデル）',nordenOneLeafNearUrl),

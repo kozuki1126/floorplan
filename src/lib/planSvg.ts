@@ -741,6 +741,9 @@ function fixtureSymbolSvg(fixture: Fixture, sx: (m: number) => number, sy: (m: n
       close,
     ];
   }
+  if (symbol === 'washbasin-vessel') {
+    return [open, `<ellipse data-role="fixture-vessel-rim" cx="${cx}" cy="${cy}" rx="${width*.47}" ry="${depth*.47}"/>`, `<ellipse cx="${cx}" cy="${cy}" rx="${width*.39}" ry="${depth*.39}"/>`, `<circle cx="${cx}" cy="${cy}" r="${Math.min(width,depth)*.045}"/>`, close];
+  }
   if (fixture.kind === 'washbasin') {
     return [
       open,

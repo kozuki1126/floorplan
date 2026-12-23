@@ -19,6 +19,7 @@ export interface VerifiedNativeAsset extends VerifiedImportManifest {
 const refrigerator = { presetId: 'hoshizaki-hr75bt3', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 750, depth: 650, height: 1910 }), placementMode: 'floor' as const };
 const stove = { presetId: 'maruzen-m822e', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 600, depth: 320, height: 164 }), placementMode: 'surface' as const };
 const showcase = { presetId: 'hoshizaki-ssb48dt', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 485, depth: 450, height: 1410 }), placementMode: 'floor' as const };
+const totoVessel = { presetId: 'toto-ls705-nw1', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 400, depth: 400, height: 125 }), placementMode: 'surface' as const };
 const mobileCounter = { presetId: 'storeexpress-61-809-53-2-white', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 900, depth: 450, height: 920 }), placementMode: 'floor' as const };
 const nordenOneLeaf = { presetId: 'ikea-norden-70422394-white-one-leaf', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 890, depth: 800, height: 740 }), placementMode: 'floor' as const };
 const ticA2 = { presetId: 'tanico-tic-a2cpi', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 300, depth: 450, height: 125 }), placementMode: 'surface' as const };
@@ -34,6 +35,10 @@ const teraoka104 = { presetId: 'teraoka-web3800p-g3-customer104', revision: '0.1
 const panasonicLX = { presetId: 'panasonic-cslx903d2', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 799, depth: 385, height: 295 }), placementMode: 'wall' as const };
 const common = { fidelity: Object.freeze({ dimensions: 'manufacturer-listing-verified' }), coordinateSystem: Object.freeze({ anchor: 'support-plane-centered' }) };
 const VERIFIED_NATIVE_ASSETS: readonly VerifiedNativeAsset[] = Object.freeze([
+  // Vessel-only surface model; no faucet, drain hardware or installation certification.
+  Object.freeze({ ...common, ...totoVessel, lod: 'near' as const, byteLength: 52504, sha256: '38b4d1c08461d0a23db5ec37dfe092dcb780e61fbdb3f56529fbaa307295b5c2' }),
+  Object.freeze({ ...common, ...totoVessel, lod: 'mid' as const, byteLength: 19736, sha256: 'a0daa9bf7352462f0557c4a1b2f4f97e1ee211d55b17ca12e4a8b7236f5b0ab7' }),
+  Object.freeze({ ...common, ...totoVessel, lod: 'far' as const, byteLength: 8352, sha256: 'e1af37f490c8c02141a72c6730be77124c8197e646a46970fca28bc1603edd9f' }),
   // Retail counter with fixed caster contact plane; independent geometry, no load/mobility certification.
   Object.freeze({ ...common, ...mobileCounter, lod: 'near' as const, byteLength: 147636, sha256: '0ac46a5af954c0514caed114ce19b2eb97c172c440cce4e07a5cf5ca188d249e' }),
   Object.freeze({ ...common, ...mobileCounter, lod: 'mid' as const, byteLength: 81352, sha256: '32a553deead200a6b7ab2435fbc3f6c80b66f1028ff19e107f5b48830c828aef' }),

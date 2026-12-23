@@ -2,7 +2,7 @@ import type { Fixture, FixtureKind, FixturePlacementMode, FixtureShapeKey } from
 import { uid } from '../types';
 import { FIXTURE_KINDS } from './fixtures';
 
-export type AssetCategory = 'pos' | 'kitchen' | 'refrigeration' | 'hvac' | 'display' | 'furniture';
+export type AssetCategory = 'pos' | 'kitchen' | 'refrigeration' | 'hvac' | 'display' | 'furniture' | 'sanitary';
 
 export interface FixtureAssetPreset {
   id: string;
@@ -26,11 +26,26 @@ export const ASSET_CATEGORY_LABELS: Record<AssetCategory, string> = {
   hvac: '空調機器',
   display: '棚・ディスプレイ',
   furniture: '家具',
+  sanitary: '衛生器具',
 };
 
-export const ASSET_CATEGORY_ORDER: AssetCategory[] = ['pos', 'kitchen', 'refrigeration', 'hvac', 'display', 'furniture'];
+export const ASSET_CATEGORY_ORDER: AssetCategory[] = ['pos', 'kitchen', 'refrigeration', 'hvac', 'display', 'furniture', 'sanitary'];
 
 export const FIXTURE_ASSET_PRESETS: FixtureAssetPreset[] = [
+  {
+    id: 'toto-ls705-nw1',
+    category: 'sanitary',
+    label: '丸形ベッセル洗面器 白（陶器のみ）',
+    manufacturer: 'TOTO',
+    model: 'LS705#NW1',
+    kind: 'washbasin',
+    widthMm: 400,
+    depthMm: 400,
+    heightMm: 125,
+    color: '#e5e8e5',
+    sourceUrl: 'https://jp.toto.com/products/tnm/washbasin/',
+    sourceNote: '公式 φ400×H125mm、ボウル深120mm。独自陶器外形、蛇口・排水金具・台・配管・施工は含まない。',
+  },
   {
     id: 'teraoka-web3800p-g3-customer104',
     category: 'pos',
@@ -811,6 +826,7 @@ export interface AssetRenderProfile {
 }
 
 const ASSET_RENDER_PROFILES: Record<string, AssetRenderProfile> = {
+  'toto-ls705-nw1': { shapeKey: 'washbasin-vessel', placementMode: 'surface' },
   'teraoka-web3800p-g3-customer104': { shapeKey: 'pos-compact', placementMode: 'surface' },
   'teraoka-web3800p': { shapeKey: 'pos-compact', placementMode: 'surface' },
   'teraoka-webspeeza-sl': { shapeKey: 'pos-self-checkout', placementMode: 'floor' },
