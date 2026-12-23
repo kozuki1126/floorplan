@@ -20,12 +20,12 @@ import type {
   ZoneKind,
 } from '../types';
 import { formatArea, zoneArea } from '../lib/geometry';
-import { FLOOR_WALL_GAPS_MM, CEILING_PANEL_PRESET_ID, VISUAL_ONLY_RICE_CART_PRESET_ID, isVisualOnlyRiceCart, VISUAL_ONLY_HANDWASH_PRESET_ID, isVisualOnlyHandwashStand, VISUAL_ONLY_WASTEBIN_PRESET_ID, isVisualOnlyWastebin, VISUAL_ONLY_TEA_DISPENSER_PRESET_ID, isVisualOnlyTeaDispenser, isVisualOnlyKnifeCabinet, isVisualOnlyDishDispenser, isVisualOnlyXCart, isVisualOnlyUmbrellaStand, isVisualOnlyGuidePole, isVisualOnlySign, isVisualOnlyBakeryCart, parseFloorWallGapMm, measureFixtureAuthoredEnvelope, COLD_WORKTABLE_PRESET_ID, isColdWorktableFixture, fixtureSupportPlane, ceilingPanelHostElevation, isCeilingPanelFixture, measureFloorFixturePair, canMeasureFloorFixtureWall, measureFloorFixtureWall, measureSurfaceFixtureSupport, measureSurfaceSiblingSpacing, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, planSurfaceFixtureLocalNudge, SURFACE_ROTATION_ANGLES, SURFACE_ALIGN_GAPS_MM, type SurfaceAlignMode, type SurfaceDuplicateSide, isFloorFixtureAlignmentReference, type FloorFixtureReferenceDatum, canPreciselyNudgeFixture, fixturePlacementBaseElevation, fixturePlacementMode, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable } from '../lib/fixturePlacement';
+import { FLOOR_WALL_GAPS_MM, CEILING_PANEL_PRESET_ID, VISUAL_ONLY_RICE_CART_PRESET_ID, isVisualOnlyRiceCart, VISUAL_ONLY_HANDWASH_PRESET_ID, isVisualOnlyHandwashStand, VISUAL_ONLY_WASTEBIN_PRESET_ID, isVisualOnlyWastebin, VISUAL_ONLY_TEA_DISPENSER_PRESET_ID, isVisualOnlyTeaDispenser, isVisualOnlyKnifeCabinet, isVisualOnlyDishDispenser, isVisualOnlyXCart, isVisualOnlyUmbrellaStand, isVisualOnlyGuidePole, isVisualOnlySign, isVisualOnlyBakeryCart, isVisualOnlySupportChair, parseFloorWallGapMm, measureFixtureAuthoredEnvelope, COLD_WORKTABLE_PRESET_ID, isColdWorktableFixture, fixtureSupportPlane, ceilingPanelHostElevation, isCeilingPanelFixture, measureFloorFixturePair, canMeasureFloorFixtureWall, measureFloorFixtureWall, measureSurfaceFixtureSupport, measureSurfaceSiblingSpacing, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, planSurfaceFixtureLocalNudge, SURFACE_ROTATION_ANGLES, SURFACE_ALIGN_GAPS_MM, type SurfaceAlignMode, type SurfaceDuplicateSide, isFloorFixtureAlignmentReference, type FloorFixtureReferenceDatum, canPreciselyNudgeFixture, fixturePlacementBaseElevation, fixturePlacementMode, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable } from '../lib/fixturePlacement';
 import { createZoneShapePreset2D, type ZoneShapePreset2D } from '../lib/zoneShapePresets2D';
 import { LengthInput } from './LengthInput';
 import { formatLengthInput, type LengthInputUnit } from '../lib/units';
 import { builtinManifestForPreset } from '../lib/builtinAssets';
-import { parsePreciseFloorHeading, type ExactFloorCenterResult } from '../lib/fixtureAutoPlacement';
+import { parsePreciseFloorHeading, type FloorCoordinateTarget, type ExactFloorCenterResult } from '../lib/fixtureAutoPlacement';
 
 /** A catalog label describes model availability, not the current viewport, installation or appearance. */
 export function catalogModelAvailability(presetId: string): { label: string; detail: string } {
@@ -109,8 +109,8 @@ interface InspectorProps {
   onChangeFixtureWallHost?: (fixtureId: string, wallId: string | null) => void;
   onCheckFloorHeading?: (fixtureId:string,rotation:number,precise?:boolean)=>ExactFloorCenterResult;
   onApplyFloorHeading?: (fixtureId:string,rotation:number,precise?:boolean)=>void;
-  onCheckFloorCenter?: (fixtureId:string,x:number,y:number)=>ExactFloorCenterResult;
-  onApplyFloorCenter?: (fixtureId:string,x:number,y:number)=>void;
+  onCheckFloorCenter?: (fixtureId:string,x:number,y:number,anchor?:FloorCoordinateTarget)=>ExactFloorCenterResult;
+  onApplyFloorCenter?: (fixtureId:string,x:number,y:number,anchor?:FloorCoordinateTarget)=>void;
   onFloorFixtureReferenceAlign?: (fixtureId:string,referenceId:string,datum:FloorFixtureReferenceDatum)=>void;
   onCheckFloorFixtureWallGap?: (fixtureId:string,wallId:string,gapMm:number)=>ExactFloorCenterResult;
   onFloorFixtureWallGap?: (fixtureId:string,wallId:string,gapMm:number)=>void;
@@ -276,10 +276,13 @@ export function Inspector({
   const preciseHeading=parsePreciseFloorHeading(preciseHeadingText);
   const preciseHeadingPreview=fixture&&onCheckFloorHeading&&preciseHeading!==null?onCheckFloorHeading(fixture.id,preciseHeading,true):null;
   const floorHeadingPreview=fixture&&onCheckFloorHeading?onCheckFloorHeading(fixture.id,floorHeading):null;
-  const [floorCenterDraft,setFloorCenterDraft]=useState<{id:string;x:number;y:number}|null>(null);
-  const floorCenter=fixture?(floorCenterDraft?.id===fixture.id?floorCenterDraft:{id:fixture.id,x:fixture.x+fixture.width/2,y:fixture.y+fixture.depth/2}):null;
+  const [floorTargetAnchor,setFloorTargetAnchor]=useState<FloorCoordinateTarget>('center');
+  const [floorCenterDraft,setFloorCenterDraft]=useState<{id:string;x:number;y:number;anchor:FloorCoordinateTarget}|null>(null);
   const assemblyChildCount=fixture?fixtures.filter(item=>item.supportFixtureId===fixture.id).length:0;
-  const floorCenterPreview=floorCenter&&onCheckFloorCenter?onCheckFloorCenter(floorCenter.id,floorCenter.x,floorCenter.y):null;
+  const targetAnchor:FloorCoordinateTarget=assemblyChildCount||!authoredEnvelope?'center':floorTargetAnchor;
+  const targetOrigin=targetAnchor==='projected-min'?{x:authoredEnvelope!.xMin,y:authoredEnvelope!.yMin}:targetAnchor==='projected-max'?{x:authoredEnvelope!.xMax,y:authoredEnvelope!.yMax}:fixture?{x:fixture.x+fixture.width/2,y:fixture.y+fixture.depth/2}:{x:0,y:0};
+  const floorCenter=fixture?(floorCenterDraft?.id===fixture.id&&floorCenterDraft.anchor===targetAnchor?floorCenterDraft:{id:fixture.id,anchor:targetAnchor,...targetOrigin}):null;
+  const floorCenterPreview=floorCenter&&onCheckFloorCenter?onCheckFloorCenter(floorCenter.id,floorCenter.x,floorCenter.y,targetAnchor):null;
   const [preciseNudgeMm,setPreciseNudgeMm]=useState(10);
   const [fixtureInputUnit, setFixtureInputUnit] = useState<LengthInputUnit>('m');
   const [fixtureCoordinateAnchor, setFixtureCoordinateAnchor] = useState<FixtureCoordinateAnchor>('corner');
@@ -699,6 +702,7 @@ export function Inspector({
             <span>全外形 1200×626×800 mm / 天板 1200×600 mm・H800 mm</span>
             <small className="hint">前面取手の出幅26mmを除外した天板だけを支持面とします。外寸が変更された場合は支持面を無効化します。耐荷重・衛生・放熱・施工条件は未認証です。</small>
           </div>}
+          {isVisualOnlySupportChair(fixture)&&<div className="property-fields" role="status" aria-label="立ち作業サポートチェア支持面の確認"><strong>載置支持対象外（人体支持用・外観のみ）</strong><small className="hint">座面を機器用作業天板とは扱いません。着座荷重・高さ調整・使用安全性は未認証です。</small></div>}
           {isVisualOnlyBakeryCart(fixture)&&<div className="property-fields" role="status" aria-label="ベーカリーラックカート支持面の確認"><strong>載置支持対象外（外観のみ）</strong><small className="hint">空の棚受け・上部フレームを作業天板とは扱いません。載荷・移動・衛生条件は未認証です。</small></div>}
           {isVisualOnlySign(fixture)&&<div className="property-fields" role="status" aria-label="サインスタンド支持面の確認"><strong>載置支持対象外（外観のみ）</strong><small className="hint">掲示板・ポール・台座は固定天板ではありません。掲示内容・転倒・荷重・配置安全性は未認証です。</small></div>}
           {isVisualOnlyGuidePole(fixture)&&<div className="property-fields" role="status" aria-label="ガイドポール支持面の確認"><strong>載置支持対象外（外観のみ）</strong><small className="hint">ベルト収納時のポール頭部は固定作業天板ではありません。展開・転倒・荷重・設置条件は未認証です。</small></div>}
@@ -972,12 +976,15 @@ export function Inspector({
           <p className="hint">{fixtureCoordinateAnchor==='center'?'X/Yは中心基準（幅・奥行変更時も中心を固定）。回転前左上':'X/Yは回転前の左上基準。中心'} X {formatLengthInput(fixturePoseInputValue(fixture,'x',fixtureCoordinateAnchor==='center'?'corner':'center'),fixtureInputUnit)} / Y {formatLengthInput(fixturePoseInputValue(fixture,'y',fixtureCoordinateAnchor==='center'?'corner':'center'),fixtureInputUnit)} {fixtureInputUnit}</p>
           {onCheckFloorCenter&&commitApplyFloorCenter&&floorCenter&&fixturePlacementMode(fixture)==='floor'&&(
             <fieldset className="property-fields" disabled={readOnly||selectedCount>1||(!assemblyChildCount&&!canPreciselyNudgeFixture(fixture,fixtures))||fixture.locked}>
-              <label className="field"><span>移動先中心X（{fixtureInputUnit}）</span><LengthInput value={floorCenter.x} unit={fixtureInputUnit} onCommit={x=>setFloorCenterDraft({...floorCenter,x})}/></label>
-              <label className="field"><span>移動先中心Y（{fixtureInputUnit}）</span><LengthInput value={floorCenter.y} unit={fixtureInputUnit} onCommit={y=>setFloorCenterDraft({...floorCenter,y})}/></label>
-              {floorCenterPreview&&<small role="status" aria-label="床置き移動先確認">{floorCenterPreview.ok?(assemblyChildCount?`支持台と機器${assemblyChildCount}件を一括移動可能`:'指定中心に外形配置可能'):`配置不可：${{invalid:'対象/形状未確認',outside:'建物外形・空洞',fixture:'他の床置き什器',wall:'壁外形',obstacle:'障害物',core:'階段・EV等'}[floorCenterPreview.reason]}${floorCenterPreview.blocker?' '+floorCenterPreview.blocker:''}`}</small>}
-              <button type="button" className="secondary" onClick={()=>onApplyFloorCenter(fixture.id,floorCenter.x,floorCenter.y)}>{assemblyChildCount?`支持台と機器${assemblyChildCount}件を一括移動`:'指定中心へ移動'}</button>
+              <label className="field"><span>移動先基準</span><select aria-label="床置き移動先基準" value={targetAnchor} disabled={Boolean(assemblyChildCount)||!authoredEnvelope} onChange={event=>{setFloorTargetAnchor(event.target.value as FloorCoordinateTarget);setFloorCenterDraft(null);}}>
+                <option value="center">中心</option><option value="projected-min">投影外形 左上（最小X/Y）</option><option value="projected-max">投影外形 右下（最大X/Y）</option>
+              </select></label>
+              <label className="field"><span>{targetAnchor==='center'?'移動先中心X':targetAnchor==='projected-min'?'移動先投影最小X':'移動先投影最大X'}（{fixtureInputUnit}）</span><LengthInput value={floorCenter.x} unit={fixtureInputUnit} onCommit={x=>setFloorCenterDraft({...floorCenter,x})}/></label>
+              <label className="field"><span>{targetAnchor==='center'?'移動先中心Y':targetAnchor==='projected-min'?'移動先投影最小Y':'移動先投影最大Y'}（{fixtureInputUnit}）</span><LengthInput value={floorCenter.y} unit={fixtureInputUnit} onCommit={y=>setFloorCenterDraft({...floorCenter,y})}/></label>
+              {floorCenterPreview&&<small role="status" aria-label="床置き移動先確認">{floorCenterPreview.ok?(assemblyChildCount?`支持台と機器${assemblyChildCount}件を一括移動可能`:targetAnchor==='center'?'指定中心に外形配置可能':'指定投影外形端に配置可能'):`配置不可：${{invalid:'対象/形状未確認',outside:'建物外形・空洞',fixture:'他の床置き什器',wall:'壁外形',obstacle:'障害物',core:'階段・EV等'}[floorCenterPreview.reason]}${floorCenterPreview.blocker?' '+floorCenterPreview.blocker:''}`}</small>}
+              <button type="button" className="secondary" onClick={()=>onApplyFloorCenter(fixture.id,floorCenter.x,floorCenter.y,targetAnchor)}>{assemblyChildCount?`支持台と機器${assemblyChildCount}件を一括移動`:targetAnchor==='center'?'指定中心へ移動':'指定投影外形端へ移動'}</button>
               <button type="button" className="secondary" onClick={()=>setFloorCenterDraft(null)}>入力を現在位置へ戻す</button>
-              <small className="hint">支持機器がある場合は同一支持面の直接の機器も一括移動します。重ね載置・ロック・不正支持は対象外です。指定中心の平面外形だけを事前確認し、障害物と重なる場合は移動しません。入力だけでは設計を変更せず、回転・寸法を維持します。通行幅、開口の操作、施工安全性は未確認です。</small>
+              <small className="hint">支持機器がある場合は同一支持面の直接の機器も一括移動します。重ね載置・ロック・不正支持は対象外です。単体では中心または回転後の図面投影外形の最小/最大X/Yを指定できます。投影外形端は実際の頂点とは限りません。指定位置の平面外形だけを事前確認し、障害物と重なる場合は移動しません。入力だけでは設計を変更せず、回転・寸法を維持します。通行幅、開口の操作、施工安全性は未確認です。</small>
             </fieldset>
           )}
           {onCheckFloorHeading&&commitApplyFloorHeading&&fixturePlacementMode(fixture)==='floor'&&(

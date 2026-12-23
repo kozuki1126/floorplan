@@ -1189,6 +1189,24 @@ describe('plan SVG export', () => {
     expect(svg.match(/<line data-role="frontage-dimension-line"[^>]+>/)?.[0]).toBe(baseline.match(/<line data-role="frontage-dimension-line"[^>]+>/)?.[0]);
   });
 
+  it('keeps the long project title inside its left cell without changing the drawing contract or scale', () => {
+    const longName = '新規旗艦店舗千代田区本店客席厨房改装計画兼空調設備更新計画第一期基本設計図面確認資料総合設計案';
+    const svg = buildPlanSvg(floorplan({ project: { ...project, name: longName } }));
+    const short = buildPlanSvg(floorplan());
+    const title = svg.match(/<text data-role="title-project-name"[^>]+>[\s\S]*?<\/text>/)?.[0] ?? '';
+    expect(title).toContain(longName);
+    expect(title).toContain('data-truncated="false"');
+    expect(Number(title.match(/data-line-count="(\d+)"/)?.[1])).toBeGreaterThan(1);
+    const right = Number(title.match(/data-safe-right="([^"]+)"/)?.[1]);
+    for (const line of title.matchAll(/x="([^"]+)" y="[^"]+" data-estimated-width="([^"]+)"/g)) expect(Number(line[1]) + Number(line[2])).toBeLessThanOrEqual(right+0.01);
+    expect([...title.matchAll(/data-role="title-project-name-line"[^>]*>([^<]*)<\/tspan>/g)].map(m=>m[1]).join('')).toBe(longName);
+    expect(short).toContain('font-size="24" font-weight="bold" fill="#1e262b">旗艦店 &lt;計画&gt;</text>');
+    expect(svg.match(/<text data-role="title-block-drawing-contract"[\s\S]*?<\/text>/)?.[0]).toBe(short.match(/<text data-role="title-block-drawing-contract"[\s\S]*?<\/text>/)?.[0]);
+    expect(svg.match(/<line data-role="frontage-dimension-line"[^>]+>/)?.[0]).toBe(short.match(/<line data-role="frontage-dimension-line"[^>]+>/)?.[0]);
+    const huge = buildPlanSvg(floorplan({ project: { ...project, name: '長大店舗名'.repeat(60) } }));
+    expect(huge).toMatch(/data-role="title-project-name"[^>]*data-line-count="3"[^>]*data-truncated="true"/);
+  });
+
   it('wraps long ceiling schedule names and retains FL, thickness, and full vertical heading at the same scale', () => {
     const ceiling: Ceiling = { id: 'schedule-ceiling', name: '客席側空調吹出口点検口対応不燃化粧石膏ボード連続天井仕上げ', levelId: LEVEL_ID, x: 0.7, y: 0.7, width: 3.6, depth: 2.4, elevation: 2.65, thickness: 0.08, locked: false };
     const svg = buildPlanSvg(floorplan({ ceilings: [ceiling] }));
@@ -1678,4 +1696,14 @@ it('draws two side rails of the empty bakery rack, not a filled tray symbol',()=
   expect(rails).toHaveLength(2);
   const val=(r:string,k:string)=>Number(r.match(new RegExp(' '+k+'="([^"]+)"'))?.[1]);
   expect(val(rails[0][0],'width')/val(rails[0][0],'height')).toBeCloseTo(38/600,6);
+});
+
+it('draws the fixed YB support foot plate and seat separately',()=>{
+  const p:Fixture={...fixture,id:'yb-test',kind:'custom',phase:'new',name:'YB-173L-LE',assetPresetId:'yamazaki-yb173lle-min600',shapeKey:'stand-support-chair-min600',placementMode:'floor',width:.430,depth:.375,height:.600,rotation:180};
+  const svg=buildPlanSvg(floorplan({zones:[],fixtures:[p]}));
+  const plate=svg.match(/<rect data-role="fixture-yb-standing-plate"[^>]+>/)?.[0],seat=svg.match(/<rect data-role="fixture-yb-seat"[^>]+>/)?.[0];
+  expect(plate).toBeDefined();expect(seat).toBeDefined();
+  const val=(r:string|undefined,k:string)=>Number(r?.match(new RegExp(' '+k+'="([^"]+)"'))?.[1]);
+  expect(val(plate,'width')/val(plate,'height')).toBeCloseTo(430/375,6);
+  expect(val(seat,'width')/val(seat,'height')).toBeCloseTo(375/180,6);
 });

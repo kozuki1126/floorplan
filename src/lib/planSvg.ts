@@ -806,6 +806,9 @@ function fixtureSymbolSvg(fixture: Fixture, sx: (m: number) => number, sy: (m: n
   if (fixture.kind === 'sofa') {
     return [open, `<rect x="${x + inset}" y="${y + inset}" width="${Math.max(1, width - inset * 2)}" height="${Math.max(1, depth - inset * 2)}" rx="${Math.min(width, depth) * 0.14}"/>`, `<line x1="${cx}" y1="${y + inset}" x2="${cx}" y2="${y + depth - inset}"/>`, `<line x1="${x + inset}" y1="${y + depth * 0.3}" x2="${x + width - inset}" y2="${y + depth * 0.3}"/>`, close];
   }
+  if (symbol === 'stand-support-chair-min600') {
+    return [open,`<rect data-role="fixture-yb-standing-plate" x="${x}" y="${y}" width="${width}" height="${depth}" rx="${Math.min(width,depth)*9/375}"/>`,`<rect data-role="fixture-yb-seat" x="${cx-width*187.5/430}" y="${cy-depth*69/375}" width="${width*375/430}" height="${depth*180/375}" rx="${Math.min(width,depth)*39/375}"/>`,`<line x1="${cx-width*151/430}" y1="${cy+depth*115/375}" x2="${cx+width*151/430}" y2="${cy+depth*115/375}"/>`,close];
+  }
   if (symbol === 'bakery-rack-cart-empty') {
     return [open,...[31.5,425.5].map(dx=>`<rect data-role="fixture-mbrc-side-rail" x="${x+width*dx/495}" y="${y+depth*10/620}" width="${width*38/495}" height="${depth*600/620}"/>`),...[0,455].flatMap(dx=>[0,580].map(dy=>`<rect x="${x+width*dx/495}" y="${y+depth*dy/620}" width="${width*40/495}" height="${depth*40/620}"/>`)),close];
   }
@@ -2475,10 +2478,31 @@ export function buildPlanSvg(document: FloorplanDocument, options: PlanSvgOption
   const countLine=`主通路: ${project.aisleWidth.toFixed(1)}m　ゾーン: ${zones.length}　什器: ${fixtures.length}　壁: ${walls.length}　開口: ${planOpenings.length}　天井: ${ceilings.length}`;
   const csvNote=fixtures.some(f=>fixtureMounts.get(f.id)!.mode==='wall')?'　壁付: 破線投影・什器CSV':listedRegisteredCount<registered.length?'　登録寸法: 什器CSV':'';
   const titleCountLine=estimateScheduleTextWidth(countLine+csvNote,15)+estimateScheduleTextWidth('初期検討用図面（施工・申請用途不可）',MIN_PRINT_TEXT)+24 < VIEW_W-2*MARGIN-40 ? countLine+csvNote:countLine;
+  // Reserve the right-hand drawing contract and the lower project metadata.
+  // Normal short names retain their original 24 px title. Long names wrap
+  // within the left title cell instead of covering the drawing number/scale.
+  const titleNameWidth = VIEW_W - 2 * MARGIN - 40 - 440;
+  const titleNameX = MARGIN + 20;
+  const titleNameLayout = (() => {
+    if (estimateScheduleTextWidth(project.name, 24) <= titleNameWidth) {
+      return { fontSize: 24, firstY: tbY + 34, step: 0, lines: [project.name], truncated: false };
+    }
+    const medium = wrapScheduleText(project.name, titleNameWidth, 18);
+    if (medium.length <= 2) return { fontSize: 18, firstY: tbY + 21, step: 21, lines: medium.map(line => line.text), truncated: false };
+    const small = wrapScheduleText(project.name, titleNameWidth, MIN_PRINT_TEXT);
+    const truncated = small.length > 3;
+    const lines = small.slice(0, 3).map(line => line.text);
+    if (truncated) {
+      const last = Array.from(lines[2]);
+      while (last.length && estimateScheduleTextWidth(last.join('') + '…', MIN_PRINT_TEXT) > titleNameWidth) last.pop();
+      lines[2] = last.join('') + '…';
+    }
+    return { fontSize: MIN_PRINT_TEXT, firstY: tbY + 15, step: 15, lines, truncated };
+  })();
 
   parts.push(
     `<rect data-role="title-block" x="${MARGIN}" y="${tbY}" width="${VIEW_W - MARGIN * 2}" height="${VIEW_H - tbY - 10}" fill="#ffffff" stroke="#39434a" stroke-width="1.6"/>`,
-    `<text x="${MARGIN + 20}" y="${tbY + 34}" font-size="24" font-weight="bold" fill="#1e262b">${esc(project.name)}</text>`,
+    titleNameLayout.fontSize === 24 ? `<text x="${MARGIN + 20}" y="${tbY + 34}" font-size="24" font-weight="bold" fill="#1e262b">${esc(project.name)}</text>` : `<text data-role="title-project-name" data-source-text="${esc(project.name)}" data-line-count="${titleNameLayout.lines.length}" data-truncated="${String(titleNameLayout.truncated)}" data-safe-right="${titleNameX + titleNameWidth}" x="${titleNameX}" y="${titleNameLayout.firstY}" font-size="${titleNameLayout.fontSize}" font-weight="bold" fill="#1e262b">${titleNameLayout.lines.map((line, index) => `<tspan data-role="title-project-name-line" x="${titleNameX}" y="${titleNameLayout.firstY + index * titleNameLayout.step}" data-estimated-width="${estimateScheduleTextWidth(line, titleNameLayout.fontSize).toFixed(2)}">${esc(line)}</tspan>`).join('')}</text>`,
     `<text x="${MARGIN + 20}" y="${tbY + 62}" font-size="15" fill="#414c53">${activeLevel ? `対象階: ${esc(activeLevel.name)}（FL ${activeLevel.elevation >= 0 ? '+' : ''}${activeLevel.elevation.toFixed(2)}m）　` : ''}業態: ${storeTypeLabel(project.storeType)}　計画範囲: ${project.frontage.toFixed(1)}m × ${project.depth.toFixed(1)}m（正味 ${formatArea(totalArea)}）</text>`,
     `<text x="${MARGIN + 20}" y="${tbY + 86}" font-size="15" fill="#414c53">${esc(titleCountLine)}</text>`,
     `<text data-role="title-block-drawing-contract" x="${VIEW_W - MARGIN - 20}" y="${tbY + 34}" text-anchor="end" font-size="14" fill="#4f5d57"><tspan data-role="drawing-title">図名 平面図</tspan><tspan> · </tspan><tspan data-role="drawing-number">図番 ${drawingNumber}</tspan><tspan> · </tspan><tspan data-role="drawing-scale">尺度 ${drawingScale.label}</tspan><tspan> · </tspan><tspan data-role="drawing-unit">単位 mm</tspan></text>`,

@@ -179,6 +179,7 @@ export function findFreeFixturePlacement(
   return fallback;
 }
 
+export type FloorCoordinateTarget='center'|'projected-min'|'projected-max';
 export type ExactFloorCenterResult={ok:true;fixture:Fixture;assembly?:Fixture[]}|{ok:false;reason:'invalid'|'outside'|'fixture'|'wall'|'obstacle'|'core';blocker?:string};
 /** Exact world-center move, no search/grid/rotation/clearance relaxation. Pure planar geometry only. */
 export function planExactFloorFixtureCenter(source:Fixture,center:Point,context:FixturePlacementContext):ExactFloorCenterResult {
@@ -286,5 +287,18 @@ export function planStrictFloorFixtureWallGap(source:Fixture,wall:Wall,gapMm:num
   if(!patch||patch.x===undefined||patch.y===undefined)return {ok:false,reason:'invalid'};
   const candidate={...source,x:patch.x,y:patch.y};
   const result=planExactFloorFixtureCenter(candidate,{x:candidate.x+candidate.width/2,y:candidate.y+candidate.depth/2},{...context,authoredWallThickness:true});
+  return result.ok?{ok:true,fixture:candidate}:result;
+}
+
+/** Translate a standalone authored footprint to an explicit axis-aligned projected
+ * bounding corner, not the unrotated input corner or a physical vertex. */
+export function planExactFloorFixtureProjectedCorner(source:Fixture,target:Point,anchor:Exclude<FloorCoordinateTarget,'center'>,context:FixturePlacementContext):ExactFloorCenterResult {
+  if(!['projected-min','projected-max'].includes(anchor)||!context.levels.some(level=>level.id===context.levelId&&!level.locked)
+    ||!canPreciselyNudgeFixture(source,context.fixtures)||![target.x,target.y,source.width,source.depth,source.rotation].every(Number.isFinite)||source.width<=0||source.depth<=0)return {ok:false,reason:'invalid'};
+  const polygon=fixturePolygon(source);
+  const extreme=anchor==='projected-min'?Math.min:Math.max;
+  const x=extreme(...polygon.map(p=>p.x)),y=extreme(...polygon.map(p=>p.y));
+  const candidate={...source,x:source.x+target.x-x,y:source.y+target.y-y};
+  const result=planExactFloorFixtureCenter(candidate,{x:candidate.x+candidate.width/2,y:candidate.y+candidate.depth/2},context);
   return result.ok?{ok:true,fixture:candidate}:result;
 }

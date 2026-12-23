@@ -33,6 +33,14 @@ export const ASSET_CATEGORY_ORDER: AssetCategory[] = ['pos', 'kitchen', 'refrige
 
 export const FIXTURE_ASSET_PRESETS: FixtureAssetPreset[] = [
   {
+    id: 'yamazaki-yb173lle-min600', category: 'furniture',
+    label: 'YB-173L-LE ワークチェアVN スタンドサポート（最小高600）',
+    manufacturer: '山崎産業', model: 'YB-173L-LE', kind: 'custom',
+    widthMm: 430, depthMm: 375, heightMm: 600, color: '#303438',
+    sourceUrl: 'https://product.yamazaki-sangyo.co.jp/product/252749',
+    sourceNote: 'メーカー公称430×375×600〜750mm、50mm刻み4段階の最小600mm固定。黒PVC/ウレタン座と鋼製フレーム・踏板の独自近似。支持先対象外。高さ調整・耐荷重・人間工学・施工未認証。',
+  },
+  {
     id: 'maruzen-mbrc620', category: 'kitchen',
     label: 'MBRC-620 製菓用ラックカート（20段・空）',
     manufacturer: 'マルゼン', model: 'MBRC-620', kind: 'custom',
@@ -1072,6 +1080,7 @@ export interface AssetRenderProfile {
 }
 
 const ASSET_RENDER_PROFILES: Record<string, AssetRenderProfile> = {
+  'yamazaki-yb173lle-min600': { shapeKey: 'stand-support-chair-min600', placementMode: 'floor' },
   'maruzen-mbrc620': { shapeKey: 'bakery-rack-cart-empty', placementMode: 'floor' },
   'yamazaki-yo52lpc': { shapeKey: 'sign-brilliant-c-blank', placementMode: 'floor' },
   'yamazaki-yg41lpc': { shapeKey: 'guide-pole-belt-stowed', placementMode: 'floor' },

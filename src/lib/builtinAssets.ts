@@ -1,3 +1,5 @@
+import standSupportNearUrl from '../assets/builtin/yamazaki-yb173lle-min600-v0.1.1-near.glb?inline';
+import standSupportFarUrl from '../assets/builtin/yamazaki-yb173lle-min600-v0.1.1-far.glb?inline';
 import bakeryRackNearUrl from '../assets/builtin/maruzen-mbrc620-v0.1.2-near.glb?inline';
 import bakeryRackFarUrl from '../assets/builtin/maruzen-mbrc620-v0.1.2-far.glb?inline';
 import brilliantSignNearUrl from '../assets/builtin/yamazaki-yo52lpc-v0.1.2-near.glb?inline';
@@ -104,6 +106,8 @@ function record(presetId:string,lod:VerifiedNativeAsset['lod'],name:string,url:s
   };
 }
 const records=Object.freeze([
+  record('yamazaki-yb173lle-min600','near','YB-173L-LE（組込・最小高600）',standSupportNearUrl,'0.1.1'),
+  record('yamazaki-yb173lle-min600','far','YB-173L-LE（組込・軽量・最小高600）',standSupportFarUrl,'0.1.1'),
   record('maruzen-mbrc620','near','MBRC-620（組込・空20段）',bakeryRackNearUrl,'0.1.2'),
   record('maruzen-mbrc620','far','MBRC-620（組込・軽量・空20段）',bakeryRackFarUrl,'0.1.2'),
   record('yamazaki-yo52lpc','near','YO-52L-PC（組込・面板なし）',brilliantSignNearUrl,'0.1.2'),

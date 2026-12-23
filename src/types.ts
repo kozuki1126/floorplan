@@ -400,6 +400,7 @@ export type FixtureShapeKey =
   | 'cold-worktable-closed'
   | 'handwash-dispenser-stand'
   | 'dual-inlet-wastebin'
+  | 'stand-support-chair-min600'
   | 'bakery-rack-cart-empty'
   | 'sign-brilliant-c-blank'
   | 'guide-pole-belt-stowed'

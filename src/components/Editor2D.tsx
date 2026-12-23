@@ -4083,6 +4083,13 @@ function FixturePlanSymbol({ fixture, scale }: { fixture: Fixture; scale: number
     </g>;
   }
 
+  if (symbol === 'stand-support-chair-min600') {
+    return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
+      <rect x={x} y={y} width={width} height={depth} rx={Math.min(width,depth)*9/375}/>
+      <rect x={cx-width*187.5/430} y={cy-depth*69/375} width={width*375/430} height={depth*180/375} rx={Math.min(width,depth)*39/375}/>
+      <line x1={cx-width*151/430} y1={cy+depth*115/375} x2={cx+width*151/430} y2={cy+depth*115/375}/>
+    </g>;
+  }
   if (symbol === 'bakery-rack-cart-empty') {
     return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
       {[31.5,425.5].map(dx=><rect key={dx} x={x+width*dx/495} y={y+depth*10/620} width={width*38/495} height={depth*600/620}/>)}
