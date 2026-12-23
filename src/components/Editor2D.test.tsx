@@ -16,6 +16,7 @@ import {
   canShowZonePolygonHandles,
   canShowZoneResizeHandles,
   Editor2D,
+  orderedPlanFixtures,
   footprintDraftAnnotationPosition2D,
   footprintDraftAnnotationPositions2D,
   footprintDraftEdgeAnnotations2D,
@@ -1493,5 +1494,35 @@ describe('Editor2D selection affordances', () => {
     });
     expect(markup).toContain('data-role="validation-focus-overlay"');
     expect(markup).not.toContain('data-validation-focus-target="deleted-zone"');
+  });
+});
+
+
+describe('support-aware fixture paint order',()=>{
+  it('paints reparented surface fixtures after their later-created support without changing entities',()=>{
+    const parent={...createFixture('counter',4,4),id:'later-counter',width:1.8,depth:.6,rotation:0};
+    const child={...createFixture('custom',4,4),id:'earlier-pos',x:3.85,y:3.875,width:.3,depth:.25,height:.3,placementMode:'surface' as const,supportFixtureId:parent.id};
+    const ordinary={...createFixture('chair',6,6),id:'ordinary-chair'};
+    const fixtures=[child,parent,ordinary];
+    const before=JSON.stringify(fixtures);
+    expect(orderedPlanFixtures(fixtures).map(item=>item.id)).toEqual([parent.id,ordinary.id,child.id]);
+    const markup=renderEditor(false,{fixtures,selection:{type:'fixture',id:child.id}});
+    const parentRect=markup.indexOf('id="floorplan-editor-fixture-later-counter"');
+    const childRect=markup.indexOf('id="floorplan-editor-fixture-earlier-pos"');
+    expect(parentRect).toBeGreaterThan(-1);
+    expect(childRect).toBeGreaterThan(parentRect);
+    expect(markup.slice(childRect,markup.indexOf('/>',childRect))).toContain('aria-pressed="true"');
+    expect(markup.slice(parentRect,markup.indexOf('/>',parentRect))).toContain('aria-pressed="false"');
+    expect(JSON.stringify(fixtures)).toBe(before);
+  });
+  it('keeps ordinary fixture order and does not promote invalid support links',()=>{
+    const parent={...createFixture('counter',4,4),id:'counter'};
+    const invalid={...createFixture('custom',9,9),id:'unsupported',placementMode:'surface' as const,supportFixtureId:parent.id};
+    const ordinary={...createFixture('chair',6,6),id:'chair'};
+    const list=[invalid,ordinary,parent];
+    expect(orderedPlanFixtures(list)).toEqual(list);
+    const markup=renderEditor(false,{fixtures:list,selection:{type:'fixture',id:ordinary.id}});
+    const start=markup.indexOf('id="floorplan-editor-fixture-chair"');
+    expect(markup.slice(start,markup.indexOf('/>',start))).toContain('aria-pressed="true"');
   });
 });

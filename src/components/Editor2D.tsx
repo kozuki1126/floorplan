@@ -1,4 +1,5 @@
 import { isTableOnlyFixture } from '../data/fixtures';
+import { fixturePlacementMode, hasGroundedGeometricSupport } from '../lib/fixturePlacement';
 import { forwardRef, useCallback, useEffect, useId, useImperativeHandle, useMemo, useRef, useState } from 'react';
 import type { FormEvent as ReactFormEvent, KeyboardEvent as ReactKeyboardEvent, PointerEvent as ReactPointerEvent, WheelEvent as ReactWheelEvent } from 'react';
 import { Crosshair, Grid3X3, Magnet, ZoomIn, ZoomOut } from 'lucide-react';
@@ -792,6 +793,29 @@ function focusRingClass(layer: typeof FOCUS_RING_LAYERS[number], className?: str
   return `editor-focus-ring editor-focus-ring-${layer}${className ? ` ${className}` : ''}`;
 }
 
+/** SVG paints later siblings on top. Draw only valid grounded support chains above
+ * floor fixtures, in ascending chain depth, retaining original order within each layer.
+ * Do not change authored arrays, keyboard navigation order, selection or coordinates. */
+export function orderedPlanFixtures(fixtures: Fixture[]): Fixture[] {
+  const byId=new Map(fixtures.map(fixture=>[fixture.id,fixture]));
+  const ranked=fixtures.map((fixture,index)=>{
+    let depth=0;
+    let child=fixture;
+    if(fixture.supportFixtureId && hasGroundedGeometricSupport(fixture,fixtures)){
+      const visited=new Set<string>();
+      while(fixturePlacementMode(child)==='surface' && child.supportFixtureId && !visited.has(child.id)){
+        visited.add(child.id);
+        const parent=byId.get(child.supportFixtureId);
+        if(!parent)break;
+        depth++;
+        child=parent;
+      }
+    }
+    return {fixture,index,depth};
+  });
+  return ranked.sort((a,b)=>a.depth-b.depth || a.index-b.index).map(item=>item.fixture);
+}
+
 function editorEntityDomId(type: EntitySelection['type'], id: string): string {
   return `floorplan-editor-${type}-${encodeURIComponent(id)}`;
 }
@@ -986,6 +1010,7 @@ export function Editor2D({
     }
     commitSelect(nextSelection, additive);
   };
+  const fixturePaintOrder = useMemo(() => orderedPlanFixtures(fixtures), [fixtures]);
   const keyboardEntities = useMemo((): EntitySelection[] => [
     ...(viewSettings.layers.ceilings ? ceilings.map((item) => ({ type: 'ceiling' as const, id: item.id })) : []),
     ...(viewSettings.layers.spaces ? zones.map((item) => ({ type: 'zone' as const, id: item.id })) : []),
@@ -2413,7 +2438,7 @@ export function Editor2D({
           })}
 
           {/* 什器 */}
-          {viewSettings.layers.fixtures && fixtures.map((fixture) => {
+          {viewSettings.layers.fixtures && fixturePaintOrder.map((fixture) => {
             const isSelected = hasSelection('fixture', fixture.id);
             const cx = fixture.x + fixture.width / 2;
             const cy = fixture.y + fixture.depth / 2;

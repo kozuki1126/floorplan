@@ -8692,6 +8692,8 @@ function addFacadeDesignElevationModel3D(
       footprintRingEdgeIndex: edge.edgeIndex,
       sourceGeometryUnit: 'mm',
       primaryFacade: elevation.isPrimary,
+      // Explicit primary front elevation ownership includes the glazing, sign, canopy and frame.
+      frontFacadeCutaway: elevation.isPrimary && edge.ringRole==='outer' && Math.abs(edge.outwardNormal.x)<=.001 && edge.outwardNormal.y>.999,
       facadeStoreyRole: storeyRole,
       facadeMaterialScheduleId: design.materials.id,
       facadeMaterialPreset: design.settings.materialPreset,
@@ -15650,11 +15652,13 @@ function prepareCutawayMaterials(object: THREE.Object3D): void {
   object.material = Array.isArray(object.material) ? clonedMaterials : clonedMaterials[0];
 }
 
+const frontFacadeCutawayBaseVisibility=new WeakMap<THREE.Object3D,boolean>();
+
 function collectCutawayTargets(root: THREE.Object3D): CutawayTarget[] {
   const objects: THREE.Object3D[] = [];
   const sectionTraces = new Map<string, THREE.Object3D>();
   root.traverse((object) => {
-    if (object.userData.shellCutaway || object.userData.ceilingCutaway) objects.push(object);
+    if (object.userData.shellCutaway || object.userData.ceilingCutaway || object.userData.frontFacadeCutaway) objects.push(object);
     const sourceUuid = object.userData.cutawaySourceUuid;
     if (typeof sourceUuid === 'string') sectionTraces.set(sourceUuid, object);
   });
@@ -15673,6 +15677,11 @@ export function updateArchitecturalCutaway(
   if (cameraDirection.lengthSq() > 0.0001) cameraDirection.normalize();
   const worldPosition = new THREE.Vector3();
   targets.forEach(({ object, sectionTrace }) => {
+    if(object.userData.frontFacadeCutaway){
+      if(frontWallOnly&&preset!=='walk'){if(!frontFacadeCutawayBaseVisibility.has(object))frontFacadeCutawayBaseVisibility.set(object,object.visible);object.visible=false;}
+      else if(frontFacadeCutawayBaseVisibility.has(object)){object.visible=frontFacadeCutawayBaseVisibility.get(object)!;frontFacadeCutawayBaseVisibility.delete(object);}
+      return;
+    }
     if (object.userData.ceilingCutaway) {
       const ceilingVisible = preset === 'walk' || preset === 'front';
       setCutawayOpacity(object, ceilingVisible ? 1 : 0, sectionTrace);
@@ -16809,6 +16818,7 @@ export function createGlbExportStaging(
     if (objectRecord?.baseVisible !== undefined) staged.visible = objectRecord.baseVisible;
     else if (objectRecord?.suppressInGhost) staged.visible = objectRecord.registeredVisible;
     if (source.userData.shellCutaway || source.userData.ceilingCutaway) staged.visible = true;
+    if (source.userData.frontFacadeCutaway && frontFacadeCutawayBaseVisibility.has(source)) staged.visible=frontFacadeCutawayBaseVisibility.get(source)!;
     if (source.userData.exportExcluded) staged.visible = false;
     const sourceRenderable = source as THREE.Object3D & { material?: THREE.Material | THREE.Material[] };
     const stagedRenderable = staged as THREE.Object3D & { material?: THREE.Material | THREE.Material[] };

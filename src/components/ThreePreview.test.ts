@@ -470,6 +470,17 @@ describe('ThreePreview deterministic capture camera', () => {
     updateArchitecturalCutaway(targets,camera,'top',new THREE.Vector3(),false);expect(walls.every(w=>w.visible)).toBe(true);walls.forEach(disposeTree);
   });
 
+  it('temporarily hides only an owned front facade group and restores its own visibility including GLB staging',()=>{
+    const root=new THREE.Group(),front=new THREE.Group(),hidden=new THREE.Group(),side=new THREE.Group();
+    front.name='FrontFacade';hidden.name='AlreadyHidden';side.name='SideFacade';front.userData.frontFacadeCutaway=true;hidden.userData.frontFacadeCutaway=true;hidden.visible=false;
+    front.add(box('glass',new THREE.MeshStandardMaterial()));side.add(box('side-panel',new THREE.MeshStandardMaterial()));root.add(front,hidden,side);
+    const camera=new THREE.PerspectiveCamera(42,1,.1,100);camera.position.set(3,3,3);
+    const targets=[{object:front},{object:hidden}];updateArchitecturalCutaway(targets,camera,'iso',new THREE.Vector3(),true);
+    expect(front.visible).toBe(false);expect(hidden.visible).toBe(false);expect(side.visible).toBe(true);
+    const staging=createGlbExportStaging(root,createLevelPresentationState());expect(staging.root.getObjectByName('FrontFacade')?.visible).toBe(true);expect(staging.root.getObjectByName('AlreadyHidden')?.visible).toBe(false);staging.dispose();
+    updateArchitecturalCutaway(targets,camera,'iso',new THREE.Vector3(),false);expect(front.visible).toBe(true);expect(hidden.visible).toBe(false);expect(side.visible).toBe(true);disposeTree(root);
+  });
+
   it('cuts the camera-facing storefront in walk mode while retaining side walls', () => {
     const front = box('front', new THREE.MeshStandardMaterial({ color: '#ffffff' }));
     const side = box('side', new THREE.MeshStandardMaterial({ color: '#ffffff' }));
