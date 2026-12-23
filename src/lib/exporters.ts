@@ -1,3 +1,4 @@
+import { DRAFT_JP_FONT_BASE64 } from './floorplanDraftJpFont';
 import {splitWallElevationVectors} from './wallElevationVectors';
 import { buildWallElevationSvg } from './wallElevationSvg';
 import { equipmentScheduleEntries,paginateEquipmentTable } from './equipmentSchedule';
@@ -1618,14 +1619,23 @@ export function wallElevationPdfPages(floorplan:FloorplanDocument,levelId:string
 /** Standalone raster A3; all wall/side pages use their own authored SVG scale. */
 export async function wallElevationPdfBlob(floorplan:FloorplanDocument,levelId:string,hybrid=false):Promise<Blob>{
   if(typeof document==='undefined')throw new Error('壁展開図PDFにはブラウザが必要です');
+  const pdf=new jsPDF({unit:'mm',format:'a3',orientation:'landscape',compress:true});
+  let japaneseReady=false;
+  if(hybrid){
+    try{
+      pdf.addFileToVFS('FloorplanDraftJP.ttf',DRAFT_JP_FONT_BASE64);
+      pdf.addFont('FloorplanDraftJP.ttf','FloorplanDraftJP','normal');
+      japaneseReady=Boolean(pdf.getFontList()['FloorplanDraftJP']?.includes('normal'));
+    }catch{/* Japanese stays in the original raster SVG. */}
+  }
   const pages=wallElevationPdfPages(floorplan,levelId).map(page=>{
     if(!hybrid)return {...page,split:null};
     const svg=page.svg.replace('概念展開図・ラスタPDF・施工/申請不可・JIS適合未認証','概念展開図・一部ベクター・他ラスタ・施工/申請不可・JIS未認証');
-    const split=splitWallElevationVectors(svg);
+    const split=splitWallElevationVectors(svg,japaneseReady);
     if(!split)throw new Error(`壁 ${page.wallId} はベクター試作条件外です。通常PDFをご利用ください。`);
     return {...page,svg:split.rasterSvg,split};
   });
-  const pdf=new jsPDF({unit:'mm',format:'a3',orientation:'landscape',compress:true});
+
   applyPdfArtifactLineage(pdf,floorplan,hybrid?'a3-wall-elevation-hybrid-preview':'a3-wall-elevation-raster-preview',levelId);
   pdf.setCreationDate(pdfCreationDate(floorplan.updatedAt));
   const canvas=document.createElement('canvas');canvas.width=4200;canvas.height=2970;
@@ -1654,7 +1664,7 @@ export async function wallElevationPdfBlob(floorplan:FloorplanDocument,levelId:s
         page.split.rects.filter(r=>!r.beforeLines).forEach(drawRect);
         pdf.setLineDashPattern([],0);
         for(const label of page.split.labels){
-          pdf.setFont('helvetica','normal');pdf.setTextColor(0,0,0);pdf.setFontSize(label.fontSizePt);
+          pdf.setFont(label.font==='draft-jp'?'FloorplanDraftJP':'helvetica','normal');pdf.setTextColor(0,0,0);pdf.setFontSize(label.fontSizePt);
           // jsPDF's centered rotated text shifts X before rotation. Center along
           // the actual vertical baseline explicitly instead.
           if(label.angle===90&&label.align==='center'){

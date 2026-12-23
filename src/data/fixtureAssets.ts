@@ -33,6 +33,20 @@ export const ASSET_CATEGORY_ORDER: AssetCategory[] = ['pos', 'kitchen', 'refrige
 
 export const FIXTURE_ASSET_PRESETS: FixtureAssetPreset[] = [
   {
+    id: 'hoshizaki-im25m2',
+    category: 'refrigeration',
+    label: 'IM-25M-2 製氷機（旧型・閉扉固定）',
+    manufacturer: 'ホシザキ',
+    model: 'IM-25M-2',
+    kind: 'custom',
+    widthMm: 395,
+    depthMm: 450,
+    heightMm: 770,
+    color: '#aeb8ba',
+    sourceUrl: 'https://www.hoshizaki.co.jp/dimensions/IM-25M-2_D27882.PDF',
+    sourceNote: 'メーカー外形図395×450×770mm（脚調整範囲770〜800mmの最小値固定）。旧型、閉扉外観のみ。製氷機能・配管・電源・通気・施工離隔は未認証。',
+  },
+  {
     id: 'lixil-ybc-s40s-dv-s826-bw1',
     category: 'sanitary',
     label: 'SATIS S タンクレス便器 白（閉蓋固定）',
@@ -868,6 +882,7 @@ export interface AssetRenderProfile {
 }
 
 const ASSET_RENDER_PROFILES: Record<string, AssetRenderProfile> = {
+  'hoshizaki-im25m2': { shapeKey: 'ice-maker-undercounter', placementMode: 'floor' },
   'mitsubishi-pl-zrp80ea-plp-p160ewf-panel': { shapeKey: 'aircon-cassette-panel', placementMode: 'ceiling' },
   'ikea-stig-10498419-black-63': { shapeKey: 'chair-counter-high', placementMode: 'floor' },
   'lixil-ybc-s40s-dv-s826-bw1': { shapeKey: 'toilet-tankless-closed', placementMode: 'floor' },

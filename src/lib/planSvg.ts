@@ -806,6 +806,9 @@ function fixtureSymbolSvg(fixture: Fixture, sx: (m: number) => number, sy: (m: n
   if (fixture.kind === 'sofa') {
     return [open, `<rect x="${x + inset}" y="${y + inset}" width="${Math.max(1, width - inset * 2)}" height="${Math.max(1, depth - inset * 2)}" rx="${Math.min(width, depth) * 0.14}"/>`, `<line x1="${cx}" y1="${y + inset}" x2="${cx}" y2="${y + depth - inset}"/>`, `<line x1="${x + inset}" y1="${y + depth * 0.3}" x2="${x + width - inset}" y2="${y + depth * 0.3}"/>`, close];
   }
+  if (symbol === 'ice-maker-undercounter') {
+    return [open, `<rect data-role="fixture-ice-maker-closed" x="${x+width*.06}" y="${y+depth*.05}" width="${width*.88}" height="${depth*.9}" rx="${radius*.4}"/>`,`<line x1="${x+width*.12}" y1="${y+depth*.12}" x2="${x+width*.88}" y2="${y+depth*.12}"/>`,`<line x1="${x+width*.23}" y1="${y+depth*.2}" x2="${x+width*.77}" y2="${y+depth*.2}"/>`,close];
+  }
   if (symbol === 'aircon-cassette-panel') {
     return [open, `<rect data-role="fixture-cassette-panel-intake" x="${cx-width*254/950}" y="${cy-depth*254/950}" width="${width*508/950}" height="${depth*508/950}"/>`, ...[.12,.88].flatMap(t=>[`<line x1="${cx-width*265/950}" y1="${y+depth*t}" x2="${cx+width*265/950}" y2="${y+depth*t}"/>`,`<line x1="${x+width*t}" y1="${cy-depth*265/950}" x2="${x+width*t}" y2="${cy+depth*265/950}"/>`]), close];
   }

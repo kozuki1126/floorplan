@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Fixture, Level, Opening, Wall } from '../types';
-import { applyFixturePatch, findSupportFixture, fixtureMountingHeight, fixturePlacementBaseElevation, isValidFixtureSupport, normalizeFixtureSupportGraph, hasValidWallFixtureHost, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureWallGap, planFloorFixtureReferenceAlignment, measureFloorFixturePair, hasValidCeilingPanelHost, ceilingPanelHostElevation } from './fixturePlacement';
+import { applyFixturePatch, findSupportFixture, fixtureMountingHeight, fixturePlacementBaseElevation, isValidFixtureSupport, normalizeFixtureSupportGraph, hasValidWallFixtureHost, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureWallGap, planFloorFixtureReferenceAlignment, measureFloorFixturePair, hasValidCeilingPanelHost, ceilingPanelHostElevation, measureFloorFixtureWall } from './fixturePlacement';
 
 function makeFixture(patch: Partial<Fixture> & Pick<Fixture, 'id'>): Fixture {
   const { id, ...rest } = patch;
@@ -360,5 +360,25 @@ describe('Mitsubishi exact ceiling panel host',()=>{
     expect(hasValidCeilingPanelHost(panel,3,[{...ceiling,levelId:'other'}])).toBe(false);
     const concave={...ceiling,polygon:[{x:0,y:0},{x:3,y:0},{x:3,y:3},{x:1.5,y:3},{x:1.5,y:1.5},{x:0,y:1.5}]};
     expect(hasValidCeilingPanelHost(panel,3,[concave])).toBe(false);
+  });
+});
+
+
+describe('read-only finite wall footprint ruler',()=>{
+  const fixture=makeFixture({id:'f',x:1,y:1,width:1,depth:1,rotation:30,locked:true});
+  const wall:Wall={id:'authored-wall',name:'wall',levelId:fixture.levelId,start:{x:0,y:0},end:{x:5,y:0},height:2.8,thickness:.2,baseOffset:0,phase:'new',locked:false};
+  it('uses wall face thickness, rotated footprint and reports contact/overlap separately',()=>{
+    const radius=.5*Math.sin(Math.PI/6)+.5*Math.cos(Math.PI/6);
+    const gap=1.5-radius-.1;
+    expect(measureFloorFixtureWall(fixture,wall)).toMatchObject({relation:'separated',wallLength:5,wallThickness:.2});
+    expect(measureFloorFixtureWall(fixture,wall)?.gap).toBeCloseTo(gap,12);
+    expect(measureFloorFixtureWall({...fixture,y:fixture.y-gap},wall)).toMatchObject({gap:0,relation:'touching'});
+    expect(measureFloorFixtureWall({...fixture,y:fixture.y-gap-.01},wall)).toMatchObject({gap:0,relation:'overlapping'});
+  });
+  it('measures finite wall end instead of its infinite line and rejects invalid references',()=>{
+    const beyond={...fixture,x:6,y:1,rotation:0};
+    expect(measureFloorFixtureWall(beyond,wall)?.gap).toBeCloseTo(Math.hypot(1,.9),12);
+    for(const bad of [{...wall,levelId:'other'},{...wall,phase:'demolish' as const},{...wall,baseOffset:.1},{...wall,id:'za-wall-generated'},{...wall,end:wall.start}])expect(measureFloorFixtureWall(fixture,bad)).toBeNull();
+    expect(measureFloorFixtureWall({...fixture,placementMode:'surface'},wall)).toBeNull();
   });
 });

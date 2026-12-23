@@ -4053,6 +4053,13 @@ function FixturePlanSymbol({ fixture, scale }: { fixture: Fixture; scale: number
     </g>;
   }
 
+  if (symbol === 'ice-maker-undercounter') {
+    return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
+      <rect x={x+width*.06} y={y+depth*.05} width={width*.88} height={depth*.9} rx={markerRadius*.4}/>
+      <line x1={x+width*.12} y1={y+depth*.12} x2={x+width*.88} y2={y+depth*.12}/>
+      <line x1={x+width*.23} y1={y+depth*.2} x2={x+width*.77} y2={y+depth*.2}/>
+    </g>;
+  }
   if (symbol === 'aircon-cassette-panel') {
     return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
       <rect x={cx-width*254/950} y={cy-depth*254/950} width={width*508/950} height={depth*508/950}/>

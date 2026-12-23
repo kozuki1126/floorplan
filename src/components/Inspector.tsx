@@ -20,7 +20,7 @@ import type {
   ZoneKind,
 } from '../types';
 import { formatArea, zoneArea } from '../lib/geometry';
-import { FLOOR_WALL_GAPS_MM, CEILING_PANEL_PRESET_ID, ceilingPanelHostElevation, isCeilingPanelFixture, measureFloorFixturePair, isFloorFixtureAlignmentReference, type FloorFixtureReferenceDatum, canPreciselyNudgeFixture, fixturePlacementBaseElevation, fixturePlacementMode, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable } from '../lib/fixturePlacement';
+import { FLOOR_WALL_GAPS_MM, CEILING_PANEL_PRESET_ID, ceilingPanelHostElevation, isCeilingPanelFixture, measureFloorFixturePair, canMeasureFloorFixtureWall, measureFloorFixtureWall, isFloorFixtureAlignmentReference, type FloorFixtureReferenceDatum, canPreciselyNudgeFixture, fixturePlacementBaseElevation, fixturePlacementMode, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable } from '../lib/fixturePlacement';
 import { createZoneShapePreset2D, type ZoneShapePreset2D } from '../lib/zoneShapePresets2D';
 import { LengthInput } from './LengthInput';
 import { formatLengthInput, type LengthInputUnit } from '../lib/units';
@@ -199,6 +199,10 @@ export function Inspector({
   const openingHostLocked = Boolean(openingHostWall?.locked);
   const openingEffectivelyLocked = Boolean(opening?.locked || openingHostLocked);
   const [repeatCount, setRepeatCount] = useState(3);
+  const [measureWallId,setMeasureWallId]=useState('');
+  const measurementWalls=fixture?walls.filter(wall=>canMeasureFloorFixtureWall(fixture,wall)):[];
+  const measurementWall=measurementWalls.find(wall=>wall.id===measureWallId);
+  const wallMeasurement=fixture&&measurementWall?measureFloorFixtureWall(fixture,measurementWall):null;
   const [measureFixtureId,setMeasureFixtureId]=useState('');
   const measurementReferences=fixture?fixtures.filter(reference=>isFloorFixtureAlignmentReference(fixture,reference)&&isFloorFixtureAlignmentReference(reference,fixture)):[];
   const measurementReference=measurementReferences.find(reference=>reference.id===measureFixtureId);
@@ -685,6 +689,22 @@ export function Inspector({
                 <span>中心差（対象−選択）</span><strong>X {formatLengthInput(measurement.centerDx,'mm')} / Y {formatLengthInput(measurement.centerDy,'mm')} mm</strong>
               </div>}
               <small className="hint">回転後の矩形外形を図面上で測定（同階床置きのみ）。設計値のみで、他の障害物・通行・施工安全性は確認しません。設計データは変更されません。</small>
+            </div>
+          )}
+          {selectedCount===1&&measurementWalls.length>0&&(
+            <div className="property-fields" aria-label="什器と壁の図面測定">
+              <label className="field"><span>測定対象壁</span>
+                <select aria-label="測定対象壁" value={measurementWall?.id??''} onChange={event=>setMeasureWallId(event.target.value)}>
+                  <option value="">測定壁を選択</option>
+                  {measurementWalls.map(wall=><option key={wall.id} value={wall.id}>{wall.name}（始点 X{mm(wall.start.x)} / Y{mm(wall.start.y)}mm / {wall.id.slice(-6)}）</option>)}
+                </select>
+              </label>
+              {wallMeasurement&&<div className="field-grid" role="status" aria-label="壁什器測定結果">
+                <span>壁外形までの最短距離</span><strong>{wallMeasurement.gap>0&&wallMeasurement.gap<.0001?'< 0.1':formatLengthInput(wallMeasurement.gap,'mm')} mm</strong>
+                <span>外形関係</span><strong>{wallMeasurement.relation==='overlapping'?'重なり':wallMeasurement.relation==='touching'?'接触':'離隔あり'}</strong>
+                <span>壁の長さ / 厚さ</span><strong>{formatLengthInput(wallMeasurement.wallLength,'mm')} / {formatLengthInput(wallMeasurement.wallThickness,'mm')} mm</strong>
+              </div>}
+              <small className="hint">同階の床置き什器とFLから立つ基準壁を回転後の矩形外形・有限長で測定。壁端も含む図面値です。壁継手・開口・通行や施工安全性は確認せず、設計データを変更しません。</small>
             </div>
           )}
           <fieldset className="property-fields" disabled={readOnly || fixture.locked} aria-disabled={readOnly || fixture.locked}>

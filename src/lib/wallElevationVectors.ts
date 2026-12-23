@@ -1,8 +1,8 @@
 import {parseSvg,type SvgNode} from './svgCanvasRenderer';
 export interface ElevationNativeLine {x1:number;y1:number;x2:number;y2:number;width:number;stroke?:'fl-datum';dash?:number[];}
 export interface ElevationNativeRect {x:number;y:number;w:number;h:number;width:number;paint:'S'|'FD';fill:'white'|'dark';stroke?:'wall-outline'|'mount-outline';dash?:number[];beforeLines?:boolean;}
-export interface ElevationNativeLabel {text:string;x:number;y:number;fontSizePt:number;align:'center'|'right';angle:number;}
-export function splitWallElevationVectors(svg:string):{rasterSvg:string;lines:ElevationNativeLine[];rects:ElevationNativeRect[];labels:ElevationNativeLabel[]}|null{
+export interface ElevationNativeLabel {text:string;x:number;y:number;fontSizePt:number;align:'center'|'right'|'left';angle:number;font?:'draft-jp';}
+export function splitWallElevationVectors(svg:string,enableJapaneseLabels=false):{rasterSvg:string;lines:ElevationNativeLine[];rects:ElevationNativeRect[];labels:ElevationNativeLabel[]}|null{
   let root:SvgNode;try{root=parseSvg(svg);}catch{return null;}const a=root.attributes;
   if(a.width!=='420mm'||a.height!=='297mm'||a.viewBox!=='0 0 420 297'||a['data-profile']!=='authored-wall-elevation-preview'||a.transform||a.style)return null;
   const role=(nodes:SvgNode[],r:string)=>nodes.filter(n=>n.attributes['data-role']===r);
@@ -136,6 +136,26 @@ export function splitWallElevationVectors(svg:string):{rasterSvg:string;lines:El
     if(labelCount===4){
       rasterSvg=shifted;
       for(const d of labelDefs)labels.push({text:d.text,x:d.x,y:d.y,fontSizePt:d.size*72/25.4,align:d.anchor==='end'?'right':'center',angle:d.angle});
+    }
+  }
+  // Optional, licensed fixed-glyph font; unknown strings remain raster.
+  if(enableJapaneseLabels){
+    const japanese=[
+      {node:one(bar.children,'elevation-scale-title'),role:'elevation-scale-title',text:'縮尺バー',x:398-barLength,y:32,size:3.2},
+      {node:one(root.children,'elevation-preview-disclaimer'),role:'elevation-preview-disclaimer',text:'概念展開図・一部ベクター・他ラスタ・施工/申請不可・JIS未認証',x:20,y:280,size:4},
+    ];
+    const valid=japanese.every(d=>{
+      const n=d.node;
+      return Boolean(n&&n.name==='text'&&n.children.length===1&&n.children[0]!.name==='#text'&&n.children[0]!.text===d.text
+        &&allowed(n,['data-role','x','y','font-size'])&&close(numeric(n,'x'),d.x)&&close(numeric(n,'y'),d.y)&&close(numeric(n,'font-size'),d.size));
+    });
+    if(valid){
+      let count=0;
+      const shifted=rasterSvg.replace(/<text data-role="(?:elevation-scale-title|elevation-preview-disclaimer)"[^>]*>[^<]*<\/text>/g,()=>{count++;return '';});
+      if(count===2){
+        rasterSvg=shifted;
+        for(const d of japanese)labels.push({text:d.text,x:d.x,y:d.y,fontSizePt:d.size*72/25.4,align:'left',angle:0,font:'draft-jp'});
+      }
     }
   }
   return {rasterSvg,lines,rects,labels};

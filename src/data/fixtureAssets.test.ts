@@ -68,3 +68,10 @@ it('retains older cassette body preset and separately lists panel-only exterior'
   expect([old.widthMm,old.depthMm,old.heightMm]).toEqual([840,840,298]);
   expect(resolveAssetRenderProfile(p.id)).toEqual({shapeKey:'aircon-cassette-panel',placementMode:'ceiling'});
 });
+
+it('lists legacy ice maker separately with nominal minimum foot setting and no fridge functionality',()=>{
+  const p=FIXTURE_ASSET_PRESETS.find(p=>p.id==='hoshizaki-im25m2')!;
+  expect([p.kind,p.widthMm,p.depthMm,p.heightMm]).toEqual(['custom',395,450,770]);
+  expect(p.sourceNote).toContain('770〜800mm');
+  expect(resolveAssetRenderProfile(p.id)).toEqual({shapeKey:'ice-maker-undercounter',placementMode:'floor'});
+});

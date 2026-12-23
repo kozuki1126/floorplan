@@ -47,6 +47,26 @@ export function measureFloorFixturePair(fixture:Fixture,reference:Fixture):{
   return {gap:minimum<=1e-9?0:minimum,relation:overlapping?'overlapping':minimum<=1e-9?'touching':'separated',centerDx,centerDy,centerDistance};
 }
 
+/** Finite authored wall rectangle (no joint trim, opening cutout, or construction clearance). */
+export function canMeasureFloorFixtureWall(fixture:Fixture,wall:Wall):boolean {
+  return fixturePlacementMode(fixture)==='floor'&&fixture.phase!=='demolish'&&!fixture.hostWallId&&!fixture.supportFixtureId
+    &&fixture.levelId===wall.levelId&&wall.phase!=='demolish'&&!wall.id.startsWith('za-wall-')
+    &&[fixture.x,fixture.y,fixture.rotation,fixture.width,fixture.depth,wall.start.x,wall.start.y,wall.end.x,wall.end.y,wall.thickness,wall.height,wall.baseOffset].every(Number.isFinite)
+    &&fixture.width>0&&fixture.depth>0&&wall.thickness>0&&wall.height>0&&Math.abs(wall.baseOffset)<=1e-6
+    &&Math.hypot(wall.end.x-wall.start.x,wall.end.y-wall.start.y)>1e-8;
+}
+export function measureFloorFixtureWall(fixture:Fixture,wall:Wall):{gap:number;relation:'separated'|'touching'|'overlapping';wallLength:number;wallThickness:number}|null {
+  if(!canMeasureFloorFixtureWall(fixture,wall))return null;
+  const dx=wall.end.x-wall.start.x,dy=wall.end.y-wall.start.y,length=Math.hypot(dx,dy);
+  const nx=-dy/length*wall.thickness/2,ny=dx/length*wall.thickness/2;
+  const rectangle=[{x:wall.start.x+nx,y:wall.start.y+ny},{x:wall.end.x+nx,y:wall.end.y+ny},{x:wall.end.x-nx,y:wall.end.y-ny},{x:wall.start.x-nx,y:wall.start.y-ny}];
+  const footprint=fixturePolygon(fixture);
+  const overlapping=convexPolygonsOverlap(footprint,rectangle,1e-9);
+  const gap=overlapping?0:Math.min(...footprint.map(point=>pointToPolygonBoundaryDistance(point,rectangle)),...rectangle.map(point=>pointToPolygonBoundaryDistance(point,footprint)));
+  if(!Number.isFinite(gap)||!Number.isFinite(length))return null;
+  return {gap:gap<=1e-9?0:gap,relation:overlapping?'overlapping':gap<=1e-9?'touching':'separated',wallLength:length,wallThickness:wall.thickness};
+}
+
 /** Align one drawing-axis datum of true rotated footprint; the reference never moves. */
 export function planFloorFixtureReferenceAlignment(fixture:Fixture,fixtures:readonly Fixture[],reference:Fixture,datum:FloorFixtureReferenceDatum):Partial<Fixture>|null {
   if(!canPreciselyNudgeFixture(fixture,fixtures)||!isFloorFixtureAlignmentReference(fixture,reference)

@@ -1,3 +1,5 @@
+import iceMakerNearUrl from '../assets/builtin/hoshizaki-im25m2-v0.1.3-near.glb?inline';
+import iceMakerFarUrl from '../assets/builtin/hoshizaki-im25m2-v0.1.3-far.glb?inline';
 import cassettePanelNearUrl from '../assets/builtin/mitsubishi-pl-zrp80ea-plp-p160ewf-panel-v0.1.0-near.glb?inline';
 import cassettePanelFarUrl from '../assets/builtin/mitsubishi-pl-zrp80ea-plp-p160ewf-panel-v0.1.0-far.glb?inline';
 import stigNearUrl from '../assets/builtin/ikea-stig-10498419-black-63-v0.1.1-near.glb?inline';
@@ -62,6 +64,8 @@ function record(presetId:string,lod:VerifiedNativeAsset['lod'],name:string,url:s
   };
 }
 const records=Object.freeze([
+  record('hoshizaki-im25m2','near','IM-25M-2（組込・実寸製氷機・閉扉）',iceMakerNearUrl,'0.1.3'),
+  record('hoshizaki-im25m2','far','IM-25M-2（組込・軽量製氷機・閉扉）',iceMakerFarUrl,'0.1.3'),
   record('mitsubishi-pl-zrp80ea-plp-p160ewf-panel','near','PLP-P160EWF（組込・実寸化粧パネルのみ）',cassettePanelNearUrl),
   record('mitsubishi-pl-zrp80ea-plp-p160ewf-panel','far','PLP-P160EWF（組込・軽量化粧パネルのみ）',cassettePanelFarUrl),
   record('ikea-stig-10498419-black-63','near','STIG 104.984.19（組込・実寸カウンターチェア）',stigNearUrl,'0.1.1'),
