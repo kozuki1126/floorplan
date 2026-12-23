@@ -1,3 +1,4 @@
+import { equipmentScheduleEntries } from './equipmentSchedule';
 import JSZip from 'jszip';
 import { describe, expect, it } from 'vitest';
 import { createDefaultProject } from '../data/templates';
@@ -1324,4 +1325,34 @@ it('declares native R12 and preserves metre coordinate contract and selected ent
   expect(items.some(e=>e.layer==='TEXT'&&e.values.includes('ROLE=DRAWING_TITLE')&&e.values.includes('MODEL_UNIT=M'))).toBe(true);
   expect(items.every(e=>e.values.every(v=>v.length<=255))).toBe(true);
   expect(dxfLines(source).filter(l=>l.layer==='SHELL')).toHaveLength(4);
+});
+
+
+it('shares rotated surface support status and reference FL across CSV, SVG, DXF and A4 data, without inventing invalid FL',async()=>{
+  const doc=makeDocument(createDefaultProject('retail'),[],[],[]),level=doc.levels[0]!;
+  const support:Fixture={id:'rot-support',name:'Support',kind:'counter',levelId:level.id,x:2,y:2,width:1.5,depth:.6,height:.95,rotation:37.125,color:'#888888',locked:false,placementMode:'floor'};
+  const child:Fixture={...support,id:'rot-child',name:'POS',kind:'register',width:.36,depth:.368,height:.332,x:2.57,y:2.116,placementMode:'surface',supportFixtureId:support.id};
+  const bad:Fixture={...child,id:'rot-invalid',x:6,y:5};
+  doc.fixtures=[support,child,bad];
+  const csv=(await fixturesCsvBlob(doc).text()).replace(/^\uFEFF/,'').split('\r\n').map(l=>l.split(','));
+  const index=(name:string)=>csv[0]!.indexOf(name);
+  const row=(id:string)=>csv.find(l=>l[index('什器ID')]===id)!;
+  expect(row(child.id)[index('回転(度)')]).toBe('37.125');
+  expect(row(child.id)[index('FL下端参考(mm)')]).toBe('950');
+  expect(row(child.id)[index('載置支持状態')]).toBe('幾何検証済・参考高さ');
+  expect(row(bad.id)[index('FL下端参考(mm)')]).toBe('');
+  expect(row(bad.id)[index('載置支持状態')]).toBe('支持不成立・要確認');
+  const a4=equipmentScheduleEntries(doc);
+  expect(a4[1]!.lines[4]).toContain('回転 37.125°');
+  expect(a4[1]!.lines[5]).toContain('FL+950mm');
+  expect(a4[2]!.lines[5]).toContain('要確認');expect(a4[2]!.lines[5]).not.toContain('FL+');
+  const svg=await (await svgBlob(doc)).text();
+  const polygon=(id:string)=>svg.match(new RegExp('<polygon[^>]*data-fixture-id="'+id+'"[^>]*/>'))?.[0]??'';
+  expect(polygon(child.id)).toContain('data-surface-support-id="rot-support" data-surface-support-status="grounded" data-reference-fl-base-mm="950"');
+  expect(polygon(bad.id)).toContain('data-surface-support-status="invalid"');expect(polygon(bad.id)).not.toContain('data-reference-fl-base-mm');
+  const dxf=await dxfBlob(doc).text();
+  expect(dxfComments(dxf)).toContain('FIXTURE_MOUNT ID rot-child LAYER FIXTURE_SURFACE SUPPORT rot-support FL_BASE_MM 950 GEOMETRY_ONLY');
+  expect(dxfComments(dxf)).toContain('FIXTURE_MOUNT ID rot-invalid LAYER FIXTURE_SURFACE_UNVERIFIED SUPPORT rot-support FL_BASE_MM UNKNOWN GEOMETRY_ONLY');
+  expect(dxfLines(dxf).filter(e=>e.layer==='FIXTURE_SURFACE')).toHaveLength(4);
+  expect(dxfLines(dxf).filter(e=>e.layer==='FIXTURE_SURFACE_UNVERIFIED')).toHaveLength(4);
 });

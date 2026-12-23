@@ -400,6 +400,7 @@ export type FixtureShapeKey =
   | 'cold-worktable-closed'
   | 'handwash-dispenser-stand'
   | 'dual-inlet-wastebin'
+  | 'x-frame-dust-cart-open'
   | 'open-lift-dish-dispenser'
   | 'knife-board-cabinet-closed'
   | 'tea-dispenser-counter';

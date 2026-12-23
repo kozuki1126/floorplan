@@ -3,7 +3,6 @@ import {splitWallElevationVectors} from './wallElevationVectors';
 import { buildWallElevationSvg } from './wallElevationSvg';
 import { equipmentNativeCellText,equipmentScheduleEntries,paginateEquipmentTable } from './equipmentSchedule';
 import { fixtureDrawingMount } from './fixtureDrawingMount';
-import { measureSurfaceFixtureSupport } from './fixturePlacement';
 import { jsPDF } from 'jspdf';
 import JSZip from 'jszip';
 import { storeTypeLabel, zoneKindLabel } from '../data/templates';
@@ -398,7 +397,7 @@ export function fixturesCsvBlob(document: FloorplanDocument, options: LevelExpor
   const fixtures = options.levelId ? document.fixtures.filter((fixture) => fixture.levelId === options.levelId) : document.fixtures;
   const levelNames = new Map(document.levels.map((level) => [level.id, level.name]));
   const rows = [
-    ['番号', '什器ID', '階ID', '階名', '名称', '種別', 'メーカー', '型番', 'X(m)', 'Y(m)', '幅(mm)', '奥行(mm)', '高さ(mm)', '回転(度)', '寸法ソース', '設置方式', '支持什器ID', '壁ID', '壁名', '壁側', 'FL下端参考(mm)', '壁付ホスト状態'],
+    ['番号', '什器ID', '階ID', '階名', '名称', '種別', 'メーカー', '型番', 'X(m)', 'Y(m)', '幅(mm)', '奥行(mm)', '高さ(mm)', '回転(度)', '寸法ソース', '設置方式', '支持什器ID', '壁ID', '壁名', '壁側', 'FL下端参考(mm)', '壁付ホスト状態', '載置支持状態'],
     ...fixtures.map((fixture, index) => {
       const level=document.levels.find(l=>l.id===fixture.levelId);
       const mount=fixtureDrawingMount(fixture,document.fixtures,document.walls,document.ceilings,level?.height??document.project.ceilingHeight,document.openings);
@@ -423,6 +422,7 @@ export function fixturesCsvBlob(document: FloorplanDocument, options: LevelExpor
       mount.hostId,mount.hostName,mount.hostSide===null?'':mount.hostSide===1?'左側(+1)':'右側(-1)',
       mount.referenceBaseMm===null?'':String(mount.referenceBaseMm),
       mount.mode==='wall'?(mount.validWallHost?'幾何検証済・参考高さ':'要確認'):'',
+      mount.mode==='surface'?(mount.surfaceStatus==='grounded'?'幾何検証済・参考高さ':mount.surfaceStatus==='missing'?'支持未設定・要確認':'支持不成立・要確認'):'',
     ];}),
   ];
   return csvBlob(rows);
@@ -914,17 +914,16 @@ export function dxfBlob(floorplan: FloorplanDocument, options: Pick<PlanSvgOptio
   // A host or support is a geometry check only, not installation approval.
   fixtures.forEach((fixture) => {
     const mount=fixtureDrawingMount(fixture,fixtures,walls,ceilings,level?.height??project.ceilingHeight,openings);
-    const surface=mount.mode==='surface'?measureSurfaceFixtureSupport(fixture,fixtures):null;
     const layer=mount.mode==='wall'?(mount.validWallHost?'FIXTURE_WALL_PROJECTION':'FIXTURE_WALL_UNVERIFIED')
-      :mount.mode==='surface'?(surface?.status==='grounded'?'FIXTURE_SURFACE':'FIXTURE_SURFACE_UNVERIFIED')
+      :mount.mode==='surface'?(mount.surfaceStatus==='grounded'?'FIXTURE_SURFACE':'FIXTURE_SURFACE_UNVERIFIED')
       :mount.mode==='ceiling'?'FIXTURE_CEILING_PROJECTION':'FIXTURE';
-    polyline(layer,fixturePolygon(fixture),true,{ROLE:'FIXTURE',FIXTURE_ID:fixture.id,NAME:fixture.name,LEVEL_ID:fixture.levelId,PLACEMENT:mount.mode,HOST_ID:fixture.hostWallId??'',SUPPORT_ID:fixture.supportFixtureId??''});
+    polyline(layer,fixturePolygon(fixture),true,{ROLE:'FIXTURE',FIXTURE_ID:fixture.id,NAME:fixture.name,LEVEL_ID:fixture.levelId,PLACEMENT:mount.mode,HOST_ID:fixture.hostWallId??'',SUPPORT_ID:fixture.supportFixtureId??'',...(mount.mode==='surface'?{SUPPORT_STATUS:mount.surfaceStatus??'UNKNOWN',FL_BASE_MM:mount.referenceBaseMm===null?'UNKNOWN':String(mount.referenceBaseMm)}:{})});
     if(mount.mode==='wall'){
       const base=mount.referenceBaseMm===null?'UNKNOWN':String(mount.referenceBaseMm);
       push(999,dxfAsciiText(`FIXTURE_MOUNT ID ${fixture.id} LAYER ${layer} HOST ${mount.hostId||'UNKNOWN'} SIDE ${mount.hostSide??'UNKNOWN'} FL_BASE_MM ${base} GEOMETRY_ONLY`,`FIXTURE_MOUNT LAYER ${layer} FL_BASE_MM ${base} GEOMETRY_ONLY`));
     }else if(mount.mode==='surface'){
-      const base=surface?.bottomElevation!=null?String(Math.round(surface.bottomElevation*1000)):'UNKNOWN';
-      push(999,dxfAsciiText(`FIXTURE_MOUNT ID ${fixture.id} LAYER ${layer} SUPPORT ${surface?.supportId||'UNKNOWN'} FL_BASE_MM ${base} GEOMETRY_ONLY`,`FIXTURE_MOUNT LAYER ${layer} FL_BASE_MM ${base} GEOMETRY_ONLY`));
+      const base=mount.referenceBaseMm===null?'UNKNOWN':String(mount.referenceBaseMm);
+      push(999,dxfAsciiText(`FIXTURE_MOUNT ID ${fixture.id} LAYER ${layer} SUPPORT ${mount.supportId||'UNKNOWN'} FL_BASE_MM ${base} GEOMETRY_ONLY`,`FIXTURE_MOUNT LAYER ${layer} FL_BASE_MM ${base} GEOMETRY_ONLY`));
     }
   });
   obstacles.forEach((obstacle) => {

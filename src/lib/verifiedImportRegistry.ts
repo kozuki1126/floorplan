@@ -19,6 +19,7 @@ export interface VerifiedNativeAsset extends VerifiedImportManifest {
 const refrigerator = { presetId: 'hoshizaki-hr75bt3', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 750, depth: 650, height: 1910 }), placementMode: 'floor' as const };
 const stove = { presetId: 'maruzen-m822e', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 600, depth: 320, height: 164 }), placementMode: 'surface' as const };
 const showcase = { presetId: 'hoshizaki-ssb48dt', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 485, depth: 450, height: 1410 }), placementMode: 'floor' as const };
+const openDustCart = { presetId: 'yamazaki-ca387000xmb', revision: '0.1.3', dimensionsMm: Object.freeze({ width: 710, depth: 660, height: 950 }), placementMode: 'floor' as const };
 const dishDispenser = { presetId: 'maruzen-msdl5151', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 530, depth: 640, height: 900 }), placementMode: 'floor' as const };
 const knifeBoardCabinet = { presetId: 'maruzen-mcf085b', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 850, depth: 500, height: 1530 }), placementMode: 'floor' as const };
 const teaDispenser = { presetId: 'hoshizaki-pte100h3wb-wh-min840', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 450, depth: 527, height: 840 }), placementMode: 'surface' as const };
@@ -54,6 +55,10 @@ const teraoka104 = { presetId: 'teraoka-web3800p-g3-customer104', revision: '0.1
 const panasonicLX = { presetId: 'panasonic-cslx903d2', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 799, depth: 385, height: 295 }), placementMode: 'wall' as const };
 const common = { fidelity: Object.freeze({ dimensions: 'manufacturer-listing-verified' }), coordinateSystem: Object.freeze({ anchor: 'support-plane-centered' }) };
 const VERIFIED_NATIVE_ASSETS: readonly VerifiedNativeAsset[] = Object.freeze([
+  // X-J deployed empty bag exterior; no load, folding or installation claim.
+  Object.freeze({ ...common, ...openDustCart, lod: 'near' as const, byteLength: 118988, sha256: 'df986343eb5855207322aa46c5010a4c17907fcea9f3a7109e45cc493b65684a' }),
+  Object.freeze({ ...common, ...openDustCart, lod: 'mid' as const, byteLength: 64096, sha256: 'b98476b2db0d5b7cb6d2307d16301ada8e99c70571711724a6f7c39a859a8e31' }),
+  Object.freeze({ ...common, ...openDustCart, lod: 'far' as const, byteLength: 35800, sha256: '63eb27c4dee152e1e5fa0e836259d36136c4739deacbb17862dc0721ce93f81c' }),
   // MSD fixed empty receiving exterior; no lift or installation claim.
   Object.freeze({ ...common, ...dishDispenser, lod: 'near' as const, byteLength: 103816, sha256: 'f4693ef2ffbb14d32b0933eabf9795ee8fcfe9295884a8ff0b38ddce02e43d1e' }),
   Object.freeze({ ...common, ...dishDispenser, lod: 'mid' as const, byteLength: 70140, sha256: '30ca437a277a7053e1e436080a96f88526d7c41543563444f50df5e485ecb9b7' }),

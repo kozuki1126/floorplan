@@ -33,6 +33,14 @@ export const ASSET_CATEGORY_ORDER: AssetCategory[] = ['pos', 'kitchen', 'refrige
 
 export const FIXTURE_ASSET_PRESETS: FixtureAssetPreset[] = [
   {
+    id: 'yamazaki-ca387000xmb', category: 'sanitary',
+    label: 'CA387-000X-MB ダストカートX-J（青・橙・展開・空袋）',
+    manufacturer: '山崎産業', model: 'CA387-000X-MB', kind: 'custom',
+    widthMm: 710, depthMm: 660, heightMm: 950, color: '#2765a2',
+    sourceUrl: 'https://product.yamazaki-sangyo.co.jp/product/4903180411658',
+    sourceNote: 'メーカー公称展開710×660×950mm、交換袋460×530×700mm。青フレーム・橙布袋の固定空袋外観。車輪φ100は販売資料参考。支持先対象外。折畳み・袋容量・荷重・走行・衛生・施工未認証。',
+  },
+  {
     id: 'maruzen-msdl5151', category: 'kitchen',
     label: 'MSD-L5151 食器ディスペンサー（空の固定受台・標準型）',
     manufacturer: 'マルゼン', model: 'MSD-L5151', kind: 'custom',
@@ -1032,6 +1040,7 @@ export interface AssetRenderProfile {
 }
 
 const ASSET_RENDER_PROFILES: Record<string, AssetRenderProfile> = {
+  'yamazaki-ca387000xmb': { shapeKey: 'x-frame-dust-cart-open', placementMode: 'floor' },
   'maruzen-msdl5151': { shapeKey: 'open-lift-dish-dispenser', placementMode: 'floor' },
   'maruzen-mcf085b': { shapeKey: 'knife-board-cabinet-closed', placementMode: 'floor' },
   'hoshizaki-pte100h3wb-wh-min840': { shapeKey: 'tea-dispenser-counter', placementMode: 'surface' },

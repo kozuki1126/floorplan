@@ -1594,3 +1594,12 @@ it('draws the fixed MSD receiver as a square physical plan symbol',()=>{
   expect(attr('width')).toBeCloseTo(attr('height'),6);
   expect(svg).not.toContain('fixture-knife-board-cabinet');
 });
+
+it('draws the deployed X-J bag opening in its nominal plan proportions',()=>{
+  const xj:Fixture={...fixture,id:'xj-test',kind:'custom',phase:'new',name:'CA387-000X-MB',assetPresetId:'yamazaki-ca387000xmb',shapeKey:'x-frame-dust-cart-open',placementMode:'floor',width:.71,depth:.66,height:.95,rotation:180};
+  const svg=buildPlanSvg(floorplan({zones:[],fixtures:[xj]}));
+  const rect=svg.match(/<rect data-role="fixture-xj-open-bag"[^>]+>/)?.[0];
+  expect(rect).toBeDefined();
+  const attr=(name:string)=>Number(rect?.match(new RegExp(' '+name+'="([^"]+)"'))?.[1]);
+  expect(attr('width')/attr('height')).toBeCloseTo(460/530,6);
+});

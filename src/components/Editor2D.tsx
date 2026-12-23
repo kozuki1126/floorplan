@@ -4083,6 +4083,12 @@ function FixturePlanSymbol({ fixture, scale }: { fixture: Fixture; scale: number
     </g>;
   }
 
+  if (symbol === 'x-frame-dust-cart-open') {
+    return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
+      <rect x={x+width*40/710} y={y+depth*40/660} width={width*630/710} height={depth*580/660}/>
+      <rect x={x+width*125/710} y={y+depth*65/660} width={width*460/710} height={depth*530/660}/>
+    </g>;
+  }
   if (symbol === 'open-lift-dish-dispenser') {
     return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
       <rect x={x+width*10/530} y={y+depth*10/640} width={width*510/530} height={depth*510/640}/>

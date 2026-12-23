@@ -138,6 +138,9 @@ export function isVisualOnlyKnifeCabinet(fixture:Fixture):boolean {return fixtur
 export const VISUAL_ONLY_DISH_DISPENSER_PRESET_ID='maruzen-msdl5151';
 export function isVisualOnlyDishDispenser(fixture:Fixture):boolean {return fixture.assetPresetId===VISUAL_ONLY_DISH_DISPENSER_PRESET_ID||String(fixture.shapeKey)==='open-lift-dish-dispenser';}
 
+export const VISUAL_ONLY_X_CART_PRESET_ID='yamazaki-ca387000xmb';
+export function isVisualOnlyXCart(fixture:Fixture):boolean {return fixture.assetPresetId===VISUAL_ONLY_X_CART_PRESET_ID||String(fixture.shapeKey)==='x-frame-dust-cart-open';}
+
 export const COLD_WORKTABLE_PRESET_ID='hoshizaki-rt120mncgml';
 export function isColdWorktableFixture(fixture:Fixture):boolean {
   return fixture.assetPresetId===COLD_WORKTABLE_PRESET_ID||String(fixture.shapeKey)==='cold-worktable-closed';
@@ -146,7 +149,7 @@ export function isColdWorktableFixture(fixture:Fixture):boolean {
  * body/deck D600 excludes 26mm front handle protrusion. Exact ID/dimensions only. */
 export type FixtureSupportPlane={x:number;y:number;width:number;depth:number;rotation:number;height:number;strict:boolean};
 export function fixtureSupportPlane(fixture:Fixture):FixtureSupportPlane|null {
-  if(isVisualOnlyRiceCart(fixture)||isVisualOnlyHandwashStand(fixture)||isVisualOnlyWastebin(fixture)||isVisualOnlyTeaDispenser(fixture)||isVisualOnlyKnifeCabinet(fixture)||isVisualOnlyDishDispenser(fixture)||fixture.phase==='demolish')return null;
+  if(isVisualOnlyRiceCart(fixture)||isVisualOnlyHandwashStand(fixture)||isVisualOnlyWastebin(fixture)||isVisualOnlyTeaDispenser(fixture)||isVisualOnlyKnifeCabinet(fixture)||isVisualOnlyDishDispenser(fixture)||isVisualOnlyXCart(fixture)||fixture.phase==='demolish')return null;
   const mode=fixturePlacementMode(fixture);
   if(mode==='wall'||mode==='ceiling')return null;
   if(isColdWorktableFixture(fixture)){
@@ -727,4 +730,35 @@ export function hasGroundedGeometricSupport(fixture: Fixture, fixtures: Fixture[
     child=support;
   }
   return fixturePlacementMode(child)==='floor';
+}
+
+/** Read-only authored rotated rectangular envelope in drawing axes. Do not report
+ * a provisional fallback mount height as a confirmed FL range. */
+export function measureFixtureAuthoredEnvelope(fixture:Fixture,fixtures:Fixture[],storeyHeight:number|undefined,ceilings:Ceiling[]=[],walls:Wall[]=[],openings:readonly Opening[]=[]):{
+  xMin:number;xMax:number;yMin:number;yMax:number;centerX:number;centerY:number;spanX:number;spanY:number;height:number;
+  fl:null|{bottom:number;top:number;reference:'floor'|'surface'|'wall'|'ceiling';withinStorey:boolean|null};
+}|null {
+  const height=fixtureHeight(fixture);
+  if(![fixture.x,fixture.y,fixture.width,fixture.depth,fixture.rotation,height].every(Number.isFinite)||fixture.width<=0||fixture.depth<=0||height<=0)return null;
+  const polygon=fixturePolygon(fixture),xs=polygon.map(p=>p.x),ys=polygon.map(p=>p.y);
+  const xMin=Math.min(...xs),xMax=Math.max(...xs),yMin=Math.min(...ys),yMax=Math.max(...ys);
+  if(![xMin,xMax,yMin,yMax,xMax-xMin,yMax-yMin].every(Number.isFinite))return null;
+  let fl:{bottom:number;top:number;reference:'floor'|'surface'|'wall'|'ceiling';withinStorey:boolean|null}|null=null;
+  const mode=fixturePlacementMode(fixture);
+  let bottom:number|null=null;
+  if(fixture.phase!=='demolish'){
+    if(mode==='floor'&&!fixture.supportFixtureId&&!fixture.hostWallId)bottom=0;
+    else if(mode==='surface'&&!fixture.hostWallId){
+      const measured=measureSurfaceFixtureSupport(fixture,fixtures);
+      if(measured?.status==='grounded'&&measured.margins&&measured.margins.minimum>=-1e-9)bottom=measured.bottomElevation;
+    }else if(mode==='wall'&&storeyHeight!==undefined&&hasValidWallFixtureHost(fixture,walls,storeyHeight,ceilings,openings))bottom=fixturePlacementBaseElevation(fixture,fixtures,storeyHeight,ceilings);
+    else if(mode==='ceiling'&&storeyHeight!==undefined){
+      const top=ceilingPanelHostElevation(fixture,storeyHeight,ceilings);if(top!==null)bottom=top-height;
+    }
+  }
+  if(bottom!==null&&Number.isFinite(bottom)&&Number.isFinite(bottom+height)&&bottom>=0){
+    const top=bottom+height;
+    fl={bottom,top,reference:mode,withinStorey:storeyHeight!==undefined&&Number.isFinite(storeyHeight)?top<=storeyHeight+1e-9:null};
+  }
+  return {xMin,xMax,yMin,yMax,centerX:fixture.x+fixture.width/2,centerY:fixture.y+fixture.depth/2,spanX:xMax-xMin,spanY:yMax-yMin,height,fl};
 }

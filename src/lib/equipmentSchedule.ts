@@ -11,14 +11,13 @@ export function equipmentScheduleEntries(doc:FloorplanDocument):EquipmentEntry[]
     const level=doc.levels.find(l=>l.id===f.levelId);
     const mount=fixtureDrawingMount(f,doc.fixtures,doc.walls,doc.ceilings,level?.height??doc.project.ceilingHeight,doc.openings);
     const phase=f.phase==='demolish'?'撤去':f.phase==='existing'?'既存':'新設';
-    const support=doc.fixtures.find(s=>s.id===f.supportFixtureId&&s.levelId===f.levelId);
-    const placement=mount.mode==='wall'?mount.wallText:mount.mode==='surface'?`載置: ${support?.name||'要確認'} [${f.supportFixtureId??'未設定'}]`:mount.mode==='ceiling'?'天井設置':'床置き';
+    const placement=mount.mode==='wall'?mount.wallText:mount.mode==='surface'?mount.surfaceText:mount.mode==='ceiling'?'天井設置':'床置き';
     return {fixtureId:f.id,lines:[
       `${index+1}. ${f.name} | ${fixtureKindLabel(f.kind)} | ${level?.name??f.levelId} | ${phase}`,
       `什器ID: ${f.id} / 階ID: ${f.levelId}`,
       `メーカー: ${f.manufacturer??'未設定'} / 型番: ${f.model??'未設定'}`,
       `登録寸法 W${mm(f.width)} × D${mm(f.depth)} × H${mm(f.height)} mm`,
-      `座標 X${num(f.x)}m Y${num(f.y)}m / 回転 ${num(f.rotation,2)}°`,
+      `座標 X${num(f.x)}m Y${num(f.y)}m / 回転 ${num(f.rotation,3)}°`,
       placement+(mount.mode==='wall'&&mount.hostSide!==null?` / 側 ${mount.hostSide===1?'+1':'-1'}`:''),
     ]};
   });

@@ -806,6 +806,9 @@ function fixtureSymbolSvg(fixture: Fixture, sx: (m: number) => number, sy: (m: n
   if (fixture.kind === 'sofa') {
     return [open, `<rect x="${x + inset}" y="${y + inset}" width="${Math.max(1, width - inset * 2)}" height="${Math.max(1, depth - inset * 2)}" rx="${Math.min(width, depth) * 0.14}"/>`, `<line x1="${cx}" y1="${y + inset}" x2="${cx}" y2="${y + depth - inset}"/>`, `<line x1="${x + inset}" y1="${y + depth * 0.3}" x2="${x + width - inset}" y2="${y + depth * 0.3}"/>`, close];
   }
+  if (symbol === 'x-frame-dust-cart-open') {
+    return [open,`<rect x="${x+width*40/710}" y="${y+depth*40/660}" width="${width*630/710}" height="${depth*580/660}"/>`,`<rect data-role="fixture-xj-open-bag" x="${x+width*125/710}" y="${y+depth*65/660}" width="${width*460/710}" height="${depth*530/660}"/>`,close];
+  }
   if (symbol === 'open-lift-dish-dispenser') {
     return [open,`<rect data-role="fixture-dish-dispenser-receiver" x="${x+width*10/530}" y="${y+depth*10/640}" width="${width*510/530}" height="${depth*510/640}"/>`,`<rect x="${x+width*158/530}" y="${y+depth*512/640}" width="${width*214/530}" height="${depth*124/640}"/>`,`<line x1="${x+width*158/530}" y1="${y+depth*512/640}" x2="${x+width*372/530}" y2="${y+depth*512/640}"/>`,close];
   }
@@ -1433,7 +1436,7 @@ export function buildPlanSvg(document: FloorplanDocument, options: PlanSvgOption
     const mount=fixtureMounts.get(fixture.id)!;const wallProjection=mount.mode==='wall';
     const phaseStroke = fixture.phase === 'demolish' ? '#bd4f49' : '#4a443a';
     parts.push(
-      `<polygon points="${points}" fill="${safeColor(fixture.color, '#a7a094')}" fill-opacity="${wallProjection?'0.18':'0.88'}" stroke="${phaseStroke}"${fixture.phase === 'demolish' ? ' stroke-dasharray="7 4"' : wallProjection?' stroke-dasharray="5 3"':''} data-fixture-id="${esc(fixture.id)}" data-fixture-kind="${fixture.kind}" data-fixture-placement="${mount.mode}"${wallProjection?` data-projection-purpose="wall-mounted" data-wall-host-id="${esc(mount.hostId)}" data-wall-host-status="${mount.validWallHost?'valid':'needs-review'}"${mount.referenceBaseMm!==null?` data-reference-fl-base-mm="${mount.referenceBaseMm}"`:''}`:''}/>`,
+      `<polygon points="${points}" fill="${safeColor(fixture.color, '#a7a094')}" fill-opacity="${wallProjection?'0.18':'0.88'}" stroke="${phaseStroke}"${fixture.phase === 'demolish' ? ' stroke-dasharray="7 4"' : wallProjection?' stroke-dasharray="5 3"':''} data-fixture-id="${esc(fixture.id)}" data-fixture-kind="${fixture.kind}" data-fixture-placement="${mount.mode}"${wallProjection?` data-projection-purpose="wall-mounted" data-wall-host-id="${esc(mount.hostId)}" data-wall-host-status="${mount.validWallHost?'valid':'needs-review'}"${mount.referenceBaseMm!==null?` data-reference-fl-base-mm="${mount.referenceBaseMm}"`:''}`:mount.mode==='surface'?` data-surface-support-id="${esc(mount.supportId)}" data-surface-support-status="${mount.surfaceStatus}"${mount.referenceBaseMm!==null?` data-reference-fl-base-mm="${mount.referenceBaseMm}"`:''}`:''}/>`,
       `<line x1="${notchA.x}" y1="${notchA.y}" x2="${notchB.x}" y2="${notchB.y}" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1.5"/>`,
       ...fixtureSymbolSvg(fixture, sx, sy, scale),
     );
@@ -2416,7 +2419,7 @@ export function buildPlanSvg(document: FloorplanDocument, options: PlanSvgOption
         const mount=fixtureMounts.get(f.id)!;
         const name=[f.manufacturer,f.model].filter(Boolean).join(' ')||f.name||f.assetPresetId||f.kind;
         const dims=`W${Math.round(f.width*1000)} × D${Math.round(f.depth*1000)} × H${f.height!==undefined&&Number.isFinite(f.height)?Math.round(f.height*1000):'未設定'}${members.length>1?` · ${members.length}点`:''}${f.phase==='existing'?' · 既存':''}`;
-        const support=mount.mode==='wall'?mount.wallText:mount.mode==='surface'?`載置: ${fixtures.find(s=>s.id===f.supportFixtureId)?.name||'台未設定'}`:'';
+        const support=mount.mode==='wall'?mount.wallText:mount.mode==='surface'?mount.surfaceText:'';
         const lines=[...wrapScheduleText(name,panelW-24,MIN_PRINT_TEXT),...wrapScheduleText(dims,panelW-24,MIN_PRINT_TEXT),...(support?wrapScheduleText(support,panelW-24,MIN_PRINT_TEXT):[])];
         const rowH=lines.length*18+10;
         if(y+rowH>maxPanelBottom-8)break;

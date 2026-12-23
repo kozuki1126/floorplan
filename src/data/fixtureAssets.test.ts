@@ -180,3 +180,10 @@ it('lists MSD fixed open receiver only',()=>{
   expect(p.sourceNote).toContain('受台510×510mm');
   expect(resolveAssetRenderProfile(p.id)).toEqual({shapeKey:'open-lift-dish-dispenser',placementMode:'floor'});
 });
+
+it('lists deployed X-J fixed empty cart only',()=>{
+  const p=FIXTURE_ASSET_PRESETS.find(p=>p.id==='yamazaki-ca387000xmb')!;
+  expect([p.kind,p.widthMm,p.depthMm,p.heightMm]).toEqual(['custom',710,660,950]);
+  expect(p.sourceNote).toContain('交換袋460×530×700mm');
+  expect(resolveAssetRenderProfile(p.id)).toEqual({shapeKey:'x-frame-dust-cart-open',placementMode:'floor'});
+});
