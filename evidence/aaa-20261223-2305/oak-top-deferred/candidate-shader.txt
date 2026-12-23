@@ -1,0 +1,24 @@
+    // FAST OAK TOP-ONLY WORLD BOARD TRIAL: physical illustrative plank dimensions and derivative-aware
+    // subpixel fade; no texture, geometry, RT, or export change.
+    if(heroProfile==='timber'&&renderingPolicy.intent==='viewing'&&renderingPolicy.renderLod==='fast'){
+      material.onBeforeCompile=shader=>{
+        shader.vertexShader='varying vec2 vFastOakXZ; varying float vFastOakUp;\n'+shader.vertexShader;
+        shader.vertexShader=shader.vertexShader.replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\nvFastOakXZ=(modelMatrix*vec4(transformed,1.0)).xz; vFastOakUp=inverseTransformDirection(normalize(transformedNormal),viewMatrix).y;');
+        shader.fragmentShader='varying vec2 vFastOakXZ; varying float vFastOakUp;\n'+shader.fragmentShader;
+        shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',`
+          #include <map_fragment>
+          float rowCoord=vFastOakXZ.y/0.22;
+          float row=floor(rowCoord);
+          float colCoord=vFastOakXZ.x/1.2+0.5*mod(row,2.0);
+          float col=floor(colCoord);
+          float rowAA=max(fwidth(rowCoord),0.001);
+          float colAA=max(fwidth(vFastOakXZ.x/1.2),0.001);
+          float fade=step(0.98,vFastOakUp)*(1.0-smoothstep(0.09,0.45,max(rowAA,colAA)));
+          vec2 edge=min(fract(vec2(colCoord,rowCoord)),1.0-fract(vec2(colCoord,rowCoord)));
+          float seam=max(1.0-smoothstep(0.003,0.003+colAA,edge.x),1.0-smoothstep(0.009,0.009+rowAA,edge.y));
+          float board=fract(sin(dot(vec2(col,row),vec2(12.9898,78.233)))*43758.5453)-0.5;
+          diffuseColor.rgb*=1.0+fade*(0.17*board-0.14*seam);
+        `);
+      };
+      material.customProgramCacheKey=()=> 'fast-oak-world-top-boards-v2';
+    }
