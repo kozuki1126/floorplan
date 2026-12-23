@@ -2740,11 +2740,12 @@ const FAST_BUILTIN_PREVIEW_SPECS = Object.freeze([
   { presetId: 'teraoka-web3800p-g3-customer104', lod: 'far' as const, revision: '0.1.1', triangles: 88, draws: 4 },
   { presetId: 'teraoka-web3800p-g3-customer104', lod: 'far' as const, revision: '0.1.0', triangles: 88, draws: 4 },
   { presetId: 'panasonic-cslx903d2', lod: 'far' as const, revision: '0.1.2', triangles: 104, draws: 3 },
+  { presetId: 'hoshizaki-rts120std', lod: 'far' as const, revision: '0.1.0', triangles: 308, draws: 6 },
 ]);
 
 /** Only a canonical linked bundled asset can request an optional fast preview; document metadata
  * is never authentication. Actual bytes must still pass the existing SHA-256 and native-scale gate. */
-type FastBuiltinWallContext=Readonly<{walls:Wall[];levels:Level[];ceilings:Ceiling[];defaultStoreyHeight:number}>;
+type FastBuiltinWallContext=Readonly<{walls:Wall[];levels:Level[];ceilings:Ceiling[];openings?:Opening[];defaultStoreyHeight:number}>;
 export function planFastBuiltinFixtureImports(fixtures: Fixture[], fixtureTypes: FixtureTypeDefinition[], assets: AssetModel[], activeLevelId: string, wallContext?:FastBuiltinWallContext): { requests:FixtureImportRequest[]; budgetSkippedFixtureIds:string[]; duplicateFixtureIds:string[] } {
   // A malformed duplicate identity must not cause two geometry instances to hide the same
   // measured proxy (possibly on another level). Exclude every occurrence, not just the second.
@@ -2766,7 +2767,7 @@ export function planFastBuiltinFixtureImports(fixtures: Fixture[], fixtureTypes:
       const {asset:selected,fixture}=request;
       const link=links.find(({asset:linked})=>!!selected&&selected.id===linked.id&&selected.storageKey===linked.storageKey&&selected.byteLength===linked.byteLength&&selected.mimeType===linked.mimeType);
       if(!link||(pairedPos&&(fixturePlacementMode(fixture)!=='surface'||!hasGroundedGeometricSupport(fixture,fixtures))))return [];
-      if(presetId==='panasonic-cslx903d2'&&(!wallContext||!wallContext.levels.some(level=>level.id===fixture.levelId)||!hasValidWallFixtureHost(fixture,wallContext.walls,levelHeight(wallContext.levels,fixture.levelId,wallContext.defaultStoreyHeight),wallContext.ceilings)))return [];
+      if(presetId==='panasonic-cslx903d2'&&(!wallContext||!wallContext.levels.some(level=>level.id===fixture.levelId)||!hasValidWallFixtureHost(fixture,wallContext.walls,levelHeight(wallContext.levels,fixture.levelId,wallContext.defaultStoreyHeight),wallContext.ceilings,wallContext.openings??[])))return [];
       const allowed=pairedPos?options.filter(option=>option.spec.revision===link.revision):options;
       return allowed.length?[{request,options:allowed,cheap:[...allowed].sort((a,b)=>a.spec.triangles-b.spec.triangles||a.spec.draws-b.spec.draws||a.asset.byteLength-b.asset.byteLength)}]:[];
     });
@@ -4901,7 +4902,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
     && !allocatedSceneRenderingPolicy.reasons.includes('fixture-density-fast-lod')
     && committedQualityStateKey === qualityStateKey && releasedQualityStateKey === qualityStateKey;
   const fastBuiltinRefresh = fastBuiltinReady ? `${activeLevelId}:${fastBuiltinGeneration}` : '';
-  const fastPlan=useMemo(()=>fastBuiltinReady?planFastBuiltinFixtureImports(fixtures,fixtureTypes,assets,activeLevelId,{walls,levels,ceilings,defaultStoreyHeight:project.ceilingHeight}):null,[fastBuiltinReady,fixtures,fixtureTypes,assets,activeLevelId,walls,levels,ceilings,project.ceilingHeight]);
+  const fastPlan=useMemo(()=>fastBuiltinReady?planFastBuiltinFixtureImports(fixtures,fixtureTypes,assets,activeLevelId,{walls,levels,ceilings,openings,defaultStoreyHeight:project.ceilingHeight}):null,[fastBuiltinReady,fixtures,fixtureTypes,assets,activeLevelId,walls,levels,ceilings,openings,project.ceilingHeight]);
   const wallImportHostSignature=useMemo(()=>allocatedSceneRenderingPolicy.intent==='viewing'?JSON.stringify(fixtures.filter(f=>fixturePlacementMode(f)==='wall').map(f=>[f.id,f.x,f.y,f.rotation,f.hostWallId,f.hostWallSide])):'',[fixtures,allocatedSceneRenderingPolicy.intent]);
   const [fastBuiltinFailureFeedback,setFastBuiltinFailureFeedback]=useState<{plan:typeof fastPlan;generation:string;count:number}|null>(null);
   const fastFailureCount=fastBuiltinFailureFeedback?.plan===fastPlan&&fastBuiltinFailureFeedback?.generation===fastBuiltinRefresh?fastBuiltinFailureFeedback.count:0;
@@ -4991,6 +4992,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
         ceilingsRef.current,
         rendererRef.current?.capabilities.getMaxAnisotropy() ?? 1,
         walls,
+        openings,
       );
       if (cancelled || modelRootRef.current !== root) {
         disposeObject(importedRoot);
@@ -5088,7 +5090,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
         if (fastBuiltinReady) updateRetainedFixtureTransforms(root, fixturesRef.current, projectRef.current, levels, ceilingsRef.current);
       }
     };
-  }, [assets, fixtureTypes, fixtureGeometrySignature, allocatedSceneViewSettings.layers.fixtures, levels, ceilings, sceneReadiness, allocatedSceneRenderingPolicy, fastBuiltinReady, fastBuiltinRefresh, fastPlan, walls, wallImportHostSignature]);
+  }, [assets, fixtureTypes, fixtureGeometrySignature, allocatedSceneViewSettings.layers.fixtures, levels, ceilings, sceneReadiness, allocatedSceneRenderingPolicy, fastBuiltinReady, fastBuiltinRefresh, fastPlan, walls, openings, wallImportHostSignature]);
 
   useEffect(() => {
     const root = modelRootRef.current;
@@ -16202,6 +16204,7 @@ export function createImportedFixtureRoot(
   ceilings: Ceiling[],
   maxAnisotropy = 1,
   walls: Wall[] = [],
+  openings: Opening[] = [],
 ): THREE.Group {
   const fixtureLevelElevation = levelElevation(levels, fixture.levelId);
   const fixtureProject = {
@@ -16226,7 +16229,7 @@ export function createImportedFixtureRoot(
   if (verified?.placementMode === 'surface' && !hasGroundedGeometricSupport(fixture, fixtures)) {
     throw new Error('卓上実寸GLBの有効な支持面がありません。計測用プロキシを維持します。施工条件は未認証です。');
   }
-  if(verified?.placementMode==='wall'&&(!levels.some(level=>level.id===fixture.levelId)||!hasValidWallFixtureHost(fixture,walls,fixtureProject.ceilingHeight,ceilings))){
+  if(verified?.placementMode==='wall'&&(!levels.some(level=>level.id===fixture.levelId)||!hasValidWallFixtureHost(fixture,walls,fixtureProject.ceilingHeight,ceilings,openings))){
     throw new Error('壁掛け実寸GLBの有効な同階壁・背面接触・取付高さが確認できません。計測用プロキシを維持します。施工条件は未認証です。');
   }
   const scale = verified ? 1 : Math.min(
@@ -16342,8 +16345,13 @@ export function prepareFastBuiltinPreview(root: THREE.Group, enableDarkFill=true
   if (!spec || !asset || !manifest || manifest.revision !== spec.revision || root.userData.importedAssetVerifiedSha256 !== manifest.sha256 || root.userData.importedAssetScalePolicy !== 'manufacturer-envelope-native' || root.userData.importedAssetRenderedTriangleCount > spec.triangles) throw new Error('Fast built-in triangle or identity budget');
   const meshes: THREE.Mesh[] = [];
   const glassMeshes = new Set<THREE.Mesh>();
-  const allowGlass = spec.presetId === 'hoshizaki-ssb48dt' && spec.lod === 'far';
-  const glassNames = new Set(['Panel_0_glazing','Panel_1_glazing']);
+  const rtsGlass = spec.presetId === 'hoshizaki-rts120std' && spec.lod === 'far';
+  const allowGlass = (spec.presetId === 'hoshizaki-ssb48dt' && spec.lod === 'far') || rtsGlass;
+  const glassNames = new Set(rtsGlass ? [
+    'Material_batch_Illustrative_transparent_glazing_Closed_glaz',
+    'Material_batch_Illustrative_transparent_glazing_Closed_glazing_',
+  ] : ['Panel_0_glazing','Panel_1_glazing']);
+  let rtsVertexColorMeshes = 0;
   let draws = 0, renderTriangles = 0;
   const sources = new Set<THREE.Material>();
   root.traverse(object => {
@@ -16356,22 +16364,32 @@ export function prepareFastBuiltinPreview(root: THREE.Group, enableDarkFill=true
       const triangles = (object.geometry.index?.count ?? object.geometry.getAttribute('position').count) / 3;
       if (!Number.isInteger(triangles) || triangles <= 0) throw new Error('Fast built-in requires complete triangles');
       if (material.transparent) {
-        // Only the authenticated SSB far's two original 2-triangle sheets are allowed. Preserve
-        // their alpha, both faces, blending and depth behavior with independent material ownership.
+        // Only the authenticated far assets' exact original 2-triangle sheets are allowed.
+        // Preserve alpha, both faces, depth/blending behavior and independent object sorting.
         if (!allowGlass || !glassNames.delete(object.name) || triangles !== 2
-          || Math.abs(material.opacity - 0.16) > 0.000001 || material.side !== THREE.DoubleSide
+          || (rtsGlass && (object.userData.assetRole !== 'glassPane' || material.vertexColors))
+          || Math.abs(material.opacity - (rtsGlass ? 0.15 : 0.16)) > 0.000001 || material.side !== THREE.DoubleSide
           || material.depthWrite || !material.depthTest || material.blending !== THREE.NormalBlending
           || material.forceSinglePass || material.alphaTest !== 0 || material.alphaHash || !material.colorWrite) throw new Error('Fast built-in unsupported transparency');
         glassMeshes.add(object); draws += 2; renderTriangles += triangles * 2;
       } else {
         if (material.opacity !== 1) throw new Error('Fast built-in requires opaque solid material');
+        if (rtsGlass) {
+          const color=object.geometry.getAttribute('color');
+          if (object.userData.assetRole==='base') {
+            if (object.name!=='Material_batch_Opaque_white-dark_vertex_color' || !material.vertexColors || !color
+              || color.itemSize!==3 || color.count!==object.geometry.getAttribute('position').count) throw new Error('Fast built-in RTS color attribute');
+            rtsVertexColorMeshes++;
+          } else if (material.vertexColors || color) throw new Error('Fast built-in unexpected RTS color attribute');
+        }
         draws++; renderTriangles += triangles;
       }
       sources.add(material);
     }
     meshes.push(object);
   });
-  if (allowGlass && (glassNames.size !== 0 || glassMeshes.size !== 2)) throw new Error('Fast built-in requires both original SSB glass panes');
+  if (allowGlass && (glassNames.size !== 0 || glassMeshes.size !== 2)) throw new Error('Fast built-in requires both original glass panes');
+  if (rtsGlass && rtsVertexColorMeshes !== 1) throw new Error('Fast built-in RTS requires original vertex colors');
   if (draws === 0 || draws > spec.draws || renderTriangles > spec.triangles || sources.size > (allowGlass ? 5 : 4)) throw new Error('Fast built-in draw, triangle or material budget');
   const lit = new Map<THREE.Material, THREE.MeshLambertMaterial>();
   let darkFillMaterials=0;
@@ -16399,8 +16417,12 @@ export function prepareFastBuiltinPreview(root: THREE.Group, enableDarkFill=true
       material = new THREE.MeshLambertMaterial({
         color: source.color.clone().multiplyScalar(1 - 0.18 * metallic),
         emissive,
+        vertexColors: rtsGlass && source.vertexColors,
         side: source.side, toneMapped: true,
       });
+      // A constant white emissive would wash out the black vertex-painted trim. The RGB
+      // attribute participates in Lambert diffuse lighting, not emission.
+      if (rtsGlass && source.vertexColors) material.emissive.setRGB(0,0,0);
       lit.set(source, material);
     }
     mesh.material = material; mesh.castShadow = false; mesh.receiveShadow = false;
@@ -16723,6 +16745,7 @@ export async function createDetailedExportScene(options: DetailedExportSceneOpti
       options.ceilings,
       options.maxAnisotropy ?? 1,
       options.walls,
+      options.openings,
     );
     if (!acceptingImports) {
       disposeObject(importedRoot);

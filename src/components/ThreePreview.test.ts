@@ -7299,6 +7299,7 @@ describe('published native-scale original model assets', () => {
     ['', 'ikea-sandsberg-chair-80605430-black-v0.1.2-far.glb', 'ikea-sandsberg-chair-80605430-black', 0.39, 0.47, 0.77, 'floor'],
     ['', 'teraoka-web3800p-g3-customer104-v0.1.0-far.glb', 'teraoka-web3800p-g3-customer104', .36, .368, .332, 'surface'],
     ['', 'teraoka-web3800p-g3-customer104-v0.1.1-far.glb', 'teraoka-web3800p-g3-customer104', .36, .368, .332, 'surface'],
+    ['', 'hoshizaki-rts120std-v0.1.0-far.glb', 'hoshizaki-rts120std', 1.2, .45, .8, 'floor'],
   ] as const)('authenticates archived %s / %s and retains native scale', async (archive, member, presetId, width, depth, height, placementMode) => {
     const explicitRevision=/-v(\d+\.\d+\.\d+)-(?:near|far)\.glb$/.exec(member)?.[1];
     const buffer = archive ? await originalGlb(archive, member) : await (await getBuiltinAssetBlob(builtinAssetForPreset(presetId,member.endsWith('-near.glb')?'near':'far',explicitRevision)!.storageKey))!.arrayBuffer();
@@ -7333,10 +7334,25 @@ describe('published native-scale original model assets', () => {
       source.traverse(obj=>{if(obj instanceof THREE.Mesh&&!Array.isArray(obj.material)) originalMaterials.add(obj.material);});
       const before = new Map<THREE.Mesh, { geometry:THREE.BufferGeometry; normal:THREE.BufferAttribute | THREE.InterleavedBufferAttribute; material:THREE.Material; renderOrder:number }>();
       imported.traverse(obj=>{if(obj instanceof THREE.Mesh&&!Array.isArray(obj.material))before.set(obj,{geometry:obj.geometry,normal:obj.geometry.getAttribute('normal'),material:obj.material,renderOrder:obj.renderOrder});});
+      if(presetId==='hoshizaki-rts120std'){
+        const panes=[...before.keys()].filter(m=>m.userData.assetRole==='glassPane');
+        expect(panes).toHaveLength(2);expect(panes[0].geometry).not.toBe(panes[1].geometry);
+        const oldName=panes[0].name;panes[0].name='unauthorized-pane';
+        expect(()=>prepareFastBuiltinPreview(imported)).toThrow('unsupported transparency');panes[0].name=oldName;
+        const base=[...before.keys()].find(m=>m.userData.assetRole==='base')!;
+        expect((base.material as THREE.MeshStandardMaterial).vertexColors).toBe(true);
+        expect(base.geometry.getAttribute('color').count).toBe(base.geometry.getAttribute('position').count);
+      }
       prepareFastBuiltinPreview(imported);
-      expect(imported.userData.fastBuiltinDraws).toBe(presetId==='hoshizaki-hr75bt3'&&manifest?.lod==='far'?4:({ 'hoshizaki-hr75bt3':25, 'maruzen-m822e':15, 'tanico-tre-pr-150':2, 'tanico-tre-wt180nb':2, 'hoshizaki-ssb48dt':26, 'maruzen-bsm1-126rn':3, 'ikea-sandsberg-09420394-black':3, 'ikea-sandsberg-chair-80605430-black':3, 'teraoka-web3800p-g3-customer104':4 })[presetId]);
-      expect(imported.userData.fastBuiltinTransparentMeshes).toBe(presetId==='hoshizaki-ssb48dt'?2:0);
-      expect(imported.userData.fastBuiltinRenderTriangles).toBe(presetId==='hoshizaki-ssb48dt'?272:imported.userData.importedAssetRenderedTriangleCount);
+      if(presetId==='hoshizaki-rts120std'){
+        const base=[...before.keys()].find(m=>m.userData.assetRole==='base')!;
+        expect((base.material as THREE.MeshLambertMaterial).vertexColors).toBe(true);
+        expect((base.material as THREE.MeshLambertMaterial).emissive.getHex()).toBe(0);
+        expect(base.geometry.getAttribute('color')).toBe(before.get(base)!.geometry.getAttribute('color'));
+      }
+      expect(imported.userData.fastBuiltinDraws).toBe(presetId==='hoshizaki-hr75bt3'&&manifest?.lod==='far'?4:({ 'hoshizaki-hr75bt3':25, 'maruzen-m822e':15, 'tanico-tre-pr-150':2, 'tanico-tre-wt180nb':2, 'hoshizaki-ssb48dt':26, 'maruzen-bsm1-126rn':3, 'ikea-sandsberg-09420394-black':3, 'ikea-sandsberg-chair-80605430-black':3, 'teraoka-web3800p-g3-customer104':4, 'hoshizaki-rts120std':6 })[presetId]);
+      expect(imported.userData.fastBuiltinTransparentMeshes).toBe(presetId==='hoshizaki-ssb48dt'||presetId==='hoshizaki-rts120std'?2:0);
+      expect(imported.userData.fastBuiltinRenderTriangles).toBe(presetId==='hoshizaki-ssb48dt'?272:presetId==='hoshizaki-rts120std'?308:imported.userData.importedAssetRenderedTriangleCount);
       expect(imported.userData.fastBuiltinBytes).toBe(buffer.byteLength);
       imported.traverse(obj=>{if(obj instanceof THREE.Mesh){const original=before.get(obj)!; if(original.material.transparent){const material=obj.material as THREE.MeshStandardMaterial;expect(material).toBeInstanceOf(THREE.MeshStandardMaterial);expect(material.opacity).toBe(original.material.opacity);expect(material.side).toBe(THREE.DoubleSide);expect(material.depthWrite).toBe(false);expect(material.depthTest).toBe(true);expect(material.forceSinglePass).toBe(false);expect(material.blending).toBe(THREE.NormalBlending);expect(obj.renderOrder).toBe(original.renderOrder);expect(material.userData.sharedResource).toBeUndefined();}else expect(obj.material).toBeInstanceOf(THREE.MeshLambertMaterial);expect(obj.geometry).toBe(original.geometry);expect(obj.geometry.getAttribute('normal')).toBe(original.normal);expect(Object.values(obj.material).some(value=>value instanceof THREE.Texture)).toBe(false);expect(obj.castShadow).toBe(false);expect(obj.receiveShadow).toBe(false);expect(originalMaterials.has(obj.material as THREE.Material)).toBe(false);}});
       expect([...originalMaterials].every(material=>material instanceof THREE.MeshStandardMaterial)).toBe(true);

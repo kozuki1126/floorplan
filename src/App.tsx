@@ -154,7 +154,7 @@ const HISTORY_LIMIT = 100;
 const COALESCE_MS = 900;
 
 function normalizeHistoryWallHosts(state: HistoryState): HistoryState {
-  const fixtures=normalizeFixtureWallHosts(state.fixtures,state.walls,state.levels,state.ceilings);
+  const fixtures=normalizeFixtureWallHosts(state.fixtures,state.walls,state.levels,state.ceilings,state.openings);
   return fixtures===state.fixtures?state:{...state,fixtures};
 }
 
@@ -1700,9 +1700,9 @@ export default function App() {
         ? presentRef.current.walls.find(item=>item.id===selection.id&&item.levelId===activeLevelId) : undefined;
       if(fixturePlacementMode(fixture)==='wall'&&selection?.type==='wall'){
         const level=presentRef.current.levels.find(item=>item.id===activeLevelId);
-        const mounted=intendedWall&&level&&planWallFixturePlacement(fixture,intendedWall,level.height,presentRef.current.ceilings);
+        const mounted=intendedWall&&level&&planWallFixturePlacement(fixture,intendedWall,level.height,presentRef.current.ceilings,presentRef.current.openings);
         if(!mounted){
-          void showAlert({title:'指定した壁に配置できません',message:'壁の有効幅と高さ条件を確認してください。',impact:'機器を追加せず、図面は変更していません。',recovery:'別の壁を選択して追加してください。',tone:'warning'});
+          void showAlert({title:'指定した壁に配置できません',message:'壁の有効幅・高さ・建具開口との重複を確認してください。',impact:'機器を追加せず、図面は変更していません。',recovery:'別の壁を選択して追加してください。',tone:'warning'});
           return;
         }
         Object.assign(fixture,mounted);
@@ -2039,11 +2039,11 @@ export default function App() {
       return;
     }
     const wall=current.walls.find(item=>item.id===wallId&&item.levelId===resolvedActiveLevelId);
-    const candidate=wall&&planWallFixturePlacement(fixture,wall,level.height,current.ceilings);
+    const candidate=wall&&planWallFixturePlacement(fixture,wall,level.height,current.ceilings,current.openings);
     if(!candidate){
       void showAlert({
         title:'指定した壁に配置できません',
-        message:'同階の有効な壁、機器幅、壁・階・天井の高さ条件を確認してください。',
+        message:'同階の有効な壁、機器幅、壁・階・天井の高さ条件、および建具開口との重複を確認してください。',
         impact:'元の位置・寸法・支持壁は変更していません。',
         recovery:'別の壁を選択するか、壁の寸法と機器を確認してください。',
         tone:'warning',

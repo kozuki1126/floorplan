@@ -846,7 +846,7 @@ export function buildPlanSvg(document: FloorplanDocument, options: PlanSvgOption
     return diagnostic ? [{ connection, diagnostic }] : [];
   });
   const activeLevel = levels.find((level) => level.id === activeLevelId) ?? levels[0];
-  const fixtureMounts=new Map(fixtures.map(f=>[f.id,fixtureDrawingMount(f,fixtures,walls,ceilings,activeLevel?.height??project.ceilingHeight)] as const));
+  const fixtureMounts=new Map(fixtures.map(f=>[f.id,fixtureDrawingMount(f,fixtures,walls,ceilings,activeLevel?.height??project.ceilingHeight,openings)] as const));
   const resolvedLevelId = activeLevel?.id ?? activeLevelId ?? 'default';
   const activeLevelIndex = Math.max(0, levels.findIndex((level) => level.id === resolvedLevelId));
   const drawingNumber = `FP-${String(activeLevelIndex + 1).padStart(2, '0')}`;

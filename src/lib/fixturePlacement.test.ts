@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Fixture, Level, Wall } from '../types';
+import type { Fixture, Level, Opening, Wall } from '../types';
 import { applyFixturePatch, findSupportFixture, fixtureMountingHeight, fixturePlacementBaseElevation, isValidFixtureSupport, normalizeFixtureSupportGraph, hasValidWallFixtureHost, normalizeFixtureWallHosts, planWallFixturePlacement } from './fixturePlacement';
 
 function makeFixture(patch: Partial<Fixture> & Pick<Fixture, 'id'>): Fixture {
@@ -192,5 +192,40 @@ describe('explicit geometric wall mounting',()=>{
     expect(normalizeFixtureWallHosts(stable,[wall],[level])).toBe(stable);
     expect(normalizeFixtureWallHosts(stable,[],[level])).toEqual([{...placed,hostWallId:undefined,hostWallSide:undefined}]);
     expect(normalizeFixtureWallHosts(stable,[{...wall,thickness:.4}],[level])).toEqual([{...placed,hostWallId:undefined,hostWallSide:undefined}]);
+  });
+});
+
+
+describe('wall fixture and authored opening projection conflicts',()=>{
+  const level:Level={id:'level_ground',name:'1階',elevation:0,height:3.2,locked:false};
+  const wall:Wall={id:'wall-openings',name:'壁',levelId:level.id,start:{x:0,y:1},end:{x:6,y:1},thickness:.1,height:3.2,baseOffset:0,phase:'new',locked:false};
+  const source=makeFixture({id:'ac',kind:'aircon',placementMode:'wall',x:2,y:.565,width:.799,depth:.385,height:.295});
+  const placed=planWallFixturePlacement(source,wall,level.height)!;
+  const along=placed.x+placed.width/2;
+  const opening:Opening={id:'opening',name:'開口',kind:'window',hostWallId:wall.id,offset:along,width:1,height:.4,sillHeight:2.7,handing:'left',operation:'fixed',locked:false};
+  it('rejects an opening only if both wall-length and FL height intervals overlap',()=>{
+    const doorBelow={...opening,kind:'door' as const,sillHeight:0,height:2.1};
+    const elsewhere={...opening,offset:5.2};
+    expect(hasValidWallFixtureHost(placed,[wall],level.height,[],[doorBelow])).toBe(true);
+    expect(hasValidWallFixtureHost(placed,[wall],level.height,[],[elsewhere])).toBe(true);
+    expect(hasValidWallFixtureHost(placed,[wall],level.height,[],[opening])).toBe(false);
+    expect(hasValidWallFixtureHost({...placed,hostWallSide:1,rotation:180,y:1.05},[wall],level.height,[],[opening])).toBe(false);
+    expect(planWallFixturePlacement(source,wall,level.height,[],[opening])).toBeUndefined();
+    expect(hasValidWallFixtureHost(placed,[wall],level.height,[],[{...opening,hostWallId:'other-wall'}])).toBe(true);
+  });
+  it('uses wall base offset and exact projected intervals; does not certify edge clearance',()=>{
+    const raised={...wall,baseOffset:.4,height:2.8};
+    const adjusted=planWallFixturePlacement(source,raised,level.height)!;
+    expect(hasValidWallFixtureHost(adjusted,[raised],level.height,[],[{...opening,sillHeight:2.3}])).toBe(false);
+    const touching={...opening,offset:along+placed.width/2+opening.width/2};
+    expect(hasValidWallFixtureHost(placed,[wall],level.height,[],[touching])).toBe(true);
+    const top=fixturePlacementBaseElevation(placed,[],level.height)+placed.height!;
+    expect(hasValidWallFixtureHost(placed,[wall],level.height,[],[{...opening,sillHeight:top}])).toBe(true);
+  });
+  it('invalidates previously valid references without moving or resizing, including malformed hosted openings',()=>{
+    const previous=JSON.stringify(placed);
+    expect(normalizeFixtureWallHosts([placed],[wall],[level],[],[opening])).toEqual([{...placed,hostWallId:undefined,hostWallSide:undefined}]);
+    expect(normalizeFixtureWallHosts([placed],[wall],[level],[],[{...opening,width:NaN}])).toEqual([{...placed,hostWallId:undefined,hostWallSide:undefined}]);
+    expect(JSON.stringify(placed)).toBe(previous);
   });
 });

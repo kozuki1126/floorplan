@@ -1,7 +1,8 @@
 import { FIXTURE_KINDS } from '../data/fixtures';
 import { resolveAssetRenderProfile } from '../data/fixtureAssets';
-import type { Ceiling, Fixture, FixturePlacementMode, Level, Point, Wall } from '../types';
+import type { Ceiling, Fixture, FixturePlacementMode, Level, Opening, Point, Wall } from '../types';
 import { fixturePolygon, polygonArea, polygonInsidePolygon, polygonIntersectionArea } from './geometry';
+import { placeOpeningOnWall } from './openingGeometry2D';
 
 export function fixturePlacementMode(fixture: Fixture): FixturePlacementMode {
   return fixture.placementMode ?? resolveAssetRenderProfile(fixture.assetPresetId)?.placementMode ?? (fixture.kind === 'aircon' ? 'ceiling' : 'floor');
@@ -59,7 +60,25 @@ function wallFixtureRotation(tx:number,ty:number,side:-1|1):number {
   return ((Math.atan2(ty,tx)*180/Math.PI+(side===1?180:0))%360+360)%360;
 }
 
-export function hasValidWallFixtureHost(fixture:Fixture,walls:Wall[],storeyHeight:number,ceilings:Ceiling[]=[]):boolean {
+/** Only the authored void projection is checked: no frame, operating-swing or safe-service
+ * clearance certification. Malformed openings on this wall fail closed. */
+function wallFixtureIntersectsOpening(wall:Wall,along:number,width:number,base:number,top:number,openings:readonly Opening[]):boolean {
+  const fixtureStart=along-width/2, fixtureEnd=along+width/2;
+  // Ignore merely touching mathematical edges (sub-millimetre numerical tolerance).
+  const epsilon=.000001;
+  return openings.some(opening=>{
+    if(opening.hostWallId!==wall.id)return false;
+    if(![opening.offset,opening.width,opening.height,opening.sillHeight].every(Number.isFinite)
+        ||opening.width<=0||opening.height<=0||opening.sillHeight<0)return true;
+    const placement=placeOpeningOnWall(wall,opening);
+    if(!placement)return true;
+    const bottom=wall.baseOffset+opening.sillHeight, upper=bottom+opening.height;
+    return Math.min(fixtureEnd,placement.endOffsetM)-Math.max(fixtureStart,placement.startOffsetM)>epsilon
+      && Math.min(top,upper)-Math.max(base,bottom)>epsilon;
+  });
+}
+
+export function hasValidWallFixtureHost(fixture:Fixture,walls:Wall[],storeyHeight:number,ceilings:Ceiling[]=[],openings:readonly Opening[]=[]):boolean {
   const wall=walls.find(item=>item.id===fixture.hostWallId);
   const side=fixture.hostWallSide;
   if(!wall||(side!==1&&side!==-1)||!Number.isFinite(storeyHeight)||storeyHeight<=0)return false;
@@ -77,10 +96,11 @@ export function hasValidWallFixtureHost(fixture:Fixture,walls:Wall[],storeyHeigh
     && Math.abs(across-side*(wall.thickness+fixture.depth)/2)<=.002
     && angleError<=.01
     && base>=wall.baseOffset-.002 && top<=wall.baseOffset+wall.height+.002
-    && top<=fixtureMountingHeight(fixture,ceilings,storeyHeight)+.002;
+    && top<=fixtureMountingHeight(fixture,ceilings,storeyHeight)+.002
+    && !wallFixtureIntersectsOpening(wall,along,fixture.width,base,top,openings);
 }
 
-export function planWallFixturePlacement(fixture:Fixture,wall:Wall,storeyHeight:number,ceilings:Ceiling[]=[]):Fixture|undefined {
+export function planWallFixturePlacement(fixture:Fixture,wall:Wall,storeyHeight:number,ceilings:Ceiling[]=[],openings:readonly Opening[]=[]):Fixture|undefined {
   const basis=wallFixtureBasis(fixture,wall);
   if(!basis)return undefined;
   const {length,tx,ty,nx,ny}=basis;
@@ -93,16 +113,16 @@ export function planWallFixturePlacement(fixture:Fixture,wall:Wall,storeyHeight:
     x:round(wall.start.x+tx*along+nx*offset-fixture.width/2),
     y:round(wall.start.y+ty*along+ny*offset-fixture.depth/2),
     rotation:round(wallFixtureRotation(tx,ty,side))%360};
-  return hasValidWallFixtureHost(candidate,[wall],storeyHeight,ceilings)?candidate:undefined;
+  return hasValidWallFixtureHost(candidate,[wall],storeyHeight,ceilings,openings)?candidate:undefined;
 }
 
 /** A wall move/delete may invalidate a reference. Never silently move or resize the appliance. */
-export function normalizeFixtureWallHosts(fixtures:Fixture[],walls:Wall[],levels:Level[],ceilings:Ceiling[]=[]):Fixture[] {
+export function normalizeFixtureWallHosts(fixtures:Fixture[],walls:Wall[],levels:Level[],ceilings:Ceiling[]=[],openings:readonly Opening[]=[]):Fixture[] {
   let changed=false;
   const next=fixtures.map(fixture=>{
     if(fixture.hostWallId===undefined&&fixture.hostWallSide===undefined)return fixture;
     const level=levels.find(item=>item.id===fixture.levelId);
-    if(level&&hasValidWallFixtureHost(fixture,walls,level.height,ceilings))return fixture;
+    if(level&&hasValidWallFixtureHost(fixture,walls,level.height,ceilings,openings))return fixture;
     changed=true;
     return {...fixture,hostWallId:undefined,hostWallSide:undefined};
   });

@@ -104,7 +104,7 @@ export function makeDocument(
     return item;
   };
   const leveledFixtures = fixtures.map(withLevel);
-  const normalizedFixtures = normalizeFixtureWallHosts(normalizeFixtureSupports(leveledFixtures),extras?.walls??[],levels,extras?.ceilings??[]);
+  const normalizedFixtures = normalizeFixtureWallHosts(normalizeFixtureSupports(leveledFixtures),extras?.walls??[],levels,extras?.ceilings??[],extras?.openings??[]);
   return {
     app: 'floorplan',
     version: 4,

@@ -3,7 +3,7 @@ import { createDefaultProject, generateZones } from '../data/templates';
 import { generateZoneArchitecture } from '../data/zoneArchitecture';
 import { createFixture } from '../data/fixtures';
 import { planWallFixturePlacement, hasValidWallFixtureHost } from './fixturePlacement';
-import type { Level, VerticalConnection, Wall } from '../types';
+import type { Level, Opening, VerticalConnection, Wall } from '../types';
 import { normalizeFootprintModelV4 } from './projectFootprintV4';
 import { createInitialDocument, createInitialDocumentRepairProposal, loadAutosave, loadSnapshots, makeDocument, parseDocument, saveAutosave, saveSnapshots } from './storage';
 import { auditRound12GoldenBuilding, inspectInitialLayoutRepairEligibility } from './initialLayout';
@@ -762,4 +762,19 @@ it('round trips exact diagonal wall host alignment and removes missing host refe
   expect(missing.fixtures[0].hostWallId).toBeUndefined();
   expect(missing.fixtures[0].x).toBe(mounted.x);
   expect(missing.fixtures[0].width).toBe(mounted.width);
+});
+
+
+it('clears a previously valid wall host when a saved opening crosses the appliance envelope',()=>{
+  const level:Level={id:'level_ground',name:'1階',elevation:0,height:3.2,locked:false};
+  const wall:Wall={id:'wall-open',name:'壁',levelId:level.id,start:{x:0,y:1},end:{x:6,y:1},thickness:.1,height:3.2,baseOffset:0,phase:'new',locked:false};
+  const source={...createFixture('aircon',2.4,.6),placementMode:'wall' as const,width:.799,depth:.385,height:.295};
+  const mounted=planWallFixturePlacement(source,wall,level.height)!;
+  const opening:Opening={id:'high-window',name:'高窓',kind:'window',hostWallId:wall.id,offset:mounted.x+mounted.width/2,width:1,height:.4,sillHeight:2.7,handing:'left',operation:'fixed',locked:false};
+  const validDoc=makeDocument(createDefaultProject('retail'),[],[mounted],[],{levels:[level],walls:[wall]});
+  const restored=parseDocument(JSON.stringify({...validDoc,openings:[opening]}))!;
+  expect(restored.fixtures[0]).toMatchObject({x:mounted.x,y:mounted.y,width:mounted.width,depth:mounted.depth,height:mounted.height,rotation:mounted.rotation});
+  expect(restored.fixtures[0].hostWallId).toBeUndefined();
+  expect(restored.fixtures[0].hostWallSide).toBeUndefined();
+  expect(restored.openings[0].id).toBe(opening.id);
 });

@@ -1,3 +1,4 @@
+import { equipmentScheduleEntries,paginateEquipmentSchedule } from './equipmentSchedule';
 import { fixtureDrawingMount } from './fixtureDrawingMount';
 import { jsPDF } from 'jspdf';
 import JSZip from 'jszip';
@@ -129,7 +130,7 @@ function deterministicHexId(document: FloorplanDocument, discriminator = 'docume
   return hashes.map((hash) => hash.toString(16).padStart(8, '0')).join('');
 }
 
-export type PdfArtifactProfile = 'a3-gray-zoning-preview' | 'a3-vector-dimensions-preview' | 'a3-jis-plan' | 'a3-fit-reference' | 'a4-level-report' | 'a4-building-report';
+export type PdfArtifactProfile = 'a3-gray-zoning-preview' | 'a3-vector-dimensions-preview' | 'a3-jis-plan' | 'a3-fit-reference' | 'a4-level-report' | 'a4-building-report' | 'a4-building-equipment-schedule';
 
 export interface PdfArtifactLineage {
   projectId: string;
@@ -156,7 +157,7 @@ export function pdfArtifactLineage(
   drawingProfile: PdfArtifactProfile,
   requestedLevelId?: string,
 ): PdfArtifactLineage {
-  const buildingScope = drawingProfile === 'a4-building-report';
+  const buildingScope = drawingProfile === 'a4-building-report' || drawingProfile === 'a4-building-equipment-schedule';
   const level = buildingScope
     ? undefined
     : document.levels.find((candidate) => candidate.id === requestedLevelId)
@@ -174,6 +175,7 @@ export function pdfArtifactLineage(
       ? 'Not-to-scale reference plan drawing'
       : drawingProfile === 'a3-vector-dimensions-preview' ? 'Derived A3 concept drawing; only dimension strokes are vector; text and others remain raster, not certified'
       : drawingProfile === 'a3-gray-zoning-preview' ? 'Derived A3 grayscale zoning concept drawing; independent usage symbols, raster output, not a certified construction document'
+      : drawingProfile==='a4-building-equipment-schedule' ? 'Whole-building equipment schedule; entered dimensions and reference mounting geometry; not a certified construction document'
       : buildingScope ? 'Whole-building coordinated report' : 'Level plan report';
   const subject = `${purpose}; profile=${drawingProfile}; projectId=${document.project.id}; levelId=${levelId}; drawingNumber=${drawingNumber}; revision=${document.updatedAt}`;
   return {
@@ -393,7 +395,7 @@ export function fixturesCsvBlob(document: FloorplanDocument, options: LevelExpor
     ['番号', '什器ID', '階ID', '階名', '名称', '種別', 'メーカー', '型番', 'X(m)', 'Y(m)', '幅(mm)', '奥行(mm)', '高さ(mm)', '回転(度)', '寸法ソース', '設置方式', '支持什器ID', '壁ID', '壁名', '壁側', 'FL下端参考(mm)', '壁付ホスト状態'],
     ...fixtures.map((fixture, index) => {
       const level=document.levels.find(l=>l.id===fixture.levelId);
-      const mount=fixtureDrawingMount(fixture,document.fixtures,document.walls,document.ceilings,level?.height??document.project.ceilingHeight);
+      const mount=fixtureDrawingMount(fixture,document.fixtures,document.walls,document.ceilings,level?.height??document.project.ceilingHeight,document.openings);
       return [
       String(index + 1),
       fixture.id,
@@ -1100,6 +1102,42 @@ export async function drawingPdfGrayPreviewBlob(floorplan: FloorplanDocument, op
   return buildDrawingPdfAsync(floorplan,drawingOptions,pdfCreationDate(floorplan.updatedAt),{
     fileId:lineage.fileId,title:lineage.title,subject:lineage.subject,keywords:lineage.keywords,creator:'floorplan v3.0',
   },false,true);
+}
+
+/** Separate whole-building list: all physical records with paging, not drawing scale. */
+export async function equipmentSchedulePdfBlob(floorplan:FloorplanDocument):Promise<Blob>{
+  if(typeof document==='undefined')throw new Error('Equipment schedule requires a browser canvas');
+  const pdf=new jsPDF({unit:'mm',format:'a4',orientation:'portrait'});
+  applyPdfArtifactLineage(pdf,floorplan,'a4-building-equipment-schedule');
+  pdf.setCreationDate(pdfCreationDate(floorplan.updatedAt));
+  const width=1240,height=1754,canvas=document.createElement('canvas');
+  canvas.width=width;canvas.height=height;
+  const ctx=canvas.getContext('2d');if(!ctx)throw new Error('Canvas 2D context unavailable');
+  const font=(size:number,bold=false)=>{ctx.font=`${bold?'700 ':''}${size}px 'Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif`;};
+  const entries=equipmentScheduleEntries(floorplan);
+  font(24,true);
+  const pages=paginateEquipmentSchedule(entries,s=>ctx.measureText(s).width,1120,33);
+  for(const [pageIndex,page] of pages.entries()){
+    if(pageIndex)pdf.addPage('a4','portrait');
+    ctx.fillStyle='#fff';ctx.fillRect(0,0,width,height);
+    ctx.fillStyle='#17332d';ctx.fillRect(0,0,width,112);
+    ctx.fillStyle='#fff';font(42,true);ctx.fillText('全館什器台帳',60,74);
+    font(22);ctx.textAlign='right';ctx.fillText(`${pageIndex+1} / ${pages.length} ページ`,1180,74);ctx.textAlign='left';
+    ctx.fillStyle='#26332d';font(28,true);ctx.fillText(floorplan.project.name,60,152,1120);
+    font(22);ctx.fillText(`全${entries.length}件（撤去を含む）／ 登録寸法 mm・縮尺なし`,60,188);
+    if(pageIndex&&page[0]&&pages[pageIndex-1]?.at(-1)?.fixtureId===page[0].fixtureId){font(18);ctx.fillText(`前ページから継続: ${page[0].fixtureId}`,60,216,1120);}
+    if(!page.length){font(24);ctx.fillText('登録什器なし',60,260);}
+    for(const [lineIndex,line] of page.entries()){
+      const y=252+lineIndex*40;
+      if(line.bold){ctx.fillStyle='#e8efec';ctx.fillRect(56,y-28,1128,36);}
+      font(24,line.bold);ctx.fillStyle='#26332d';ctx.fillText(line.text,60,y);
+    }
+    ctx.strokeStyle='#b6c1bc';ctx.beginPath();ctx.moveTo(60,1615);ctx.lineTo(1180,1615);ctx.stroke();
+    ctx.fillStyle='#5b6963';font(20);ctx.fillText('登録値・参考取付高さの記録。施工・申請やメーカー仕様の証明ではありません。',60,1654,1120);
+    ctx.fillText(exportTimestamp(floorplan.updatedAt),60,1690,1120);
+    pdf.addImage(canvas.toDataURL('image/jpeg',0.96),'JPEG',0,0,210,297);
+  }
+  return pdf.output('blob');
 }
 
 export async function pdfBlob(
