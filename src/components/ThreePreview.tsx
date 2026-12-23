@@ -11708,7 +11708,8 @@ export function createFastDiningTableGeometry(kind: 'table2' | 'table4' | 'count
     for(const x of [-.47,.47])for(const z of [-.476,.476])box(.060,1-wheel-.04,.048,x,wheel/2+.020,z,.70);
     for(const z of [-.476,.476])box(1,.027,.048,0,.4865,z,.83);
     for(const x of [-.47,.47])box(.06,.027,1,x,.4865,0,.83);
-    for(const z of [-.476,.476])box(1,.026,.048,0,-.5+wheel+.06,z,.73);
+    // Lower crossbars remain below the first illustrative loading rail, keeping all twenty open.
+    for(const z of [-.476,.476])box(1,.026,.048,0,-.5+wheel+.04,z,.73);
     for(let level=0;level<20;level++){
       const y=-.5+220/1705+level*73/1705;
       for(const sign of [-1,1]){
