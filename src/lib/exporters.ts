@@ -1308,7 +1308,7 @@ export async function equipmentSchedulePdfBlob(floorplan:FloorplanDocument):Prom
   const entries=equipmentScheduleEntries(floorplan);
   const entryById=new Map(entries.map(entry=>[entry.fixtureId,entry]));
   // Preserve the existing raster layout for arbitrary names and wrapped
-  // fields; only complete fixed-grammar metrology rows become PDF text.
+  // fields; only complete fixed-grammar metrology and bounded ASCII ID rows become PDF text.
   let numericTextReady=false;
   try{
     pdf.addFileToVFS('FloorplanDraftJP.ttf',DRAFT_JP_FONT_BASE64);
@@ -1337,7 +1337,8 @@ export async function equipmentSchedulePdfBlob(floorplan:FloorplanDocument):Prom
         const candidate=numericTextReady?equipmentNativeCellText(entryById.get(row.fixtureId),cell):null;
         if(candidate){
           pdf.setFont('FloorplanDraftJP','normal');pdf.setFontSize(fontPt);
-          if(pdf.getTextWidth(candidate)<=(544-6)*sx){nativeCells.push({text:candidate,x:x*sx,y:y*sy});continue;}
+          const cellWidth=cell.column==='full'?1120:544;
+          if(pdf.getTextWidth(candidate)<=(cellWidth-6)*sx){nativeCells.push({text:candidate,x:x*sx,y:y*sy});continue;}
         }
         font(24,cell.bold);ctx.fillStyle='#26332d';ctx.fillText(cell.text,x,y);
       }

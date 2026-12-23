@@ -79,3 +79,17 @@ it('selects only whole registered dimension and authored pose cells, including u
   expect(equipmentNativeCellText({...entry,lines:[...entry.lines.slice(0,3),arbitrary,...entry.lines.slice(4)]},{...sizes,text:arbitrary})).toBeNull();
   expect(equipmentNativeCellText(undefined,sizes)).toBeNull();
 });
+
+
+it('allows whole bounded ASCII fixture and level identifiers as native text but never mismatched, Unicode or split IDs',()=>{
+  const id='fix_Example-123.v2',line=`什器ID: ${id} / 階ID: level_ground`;
+  const entry={fixtureId:id,lines:['title',line,'maker','dims','position','mount']};
+  const cell=paginateEquipmentTable([entry],s=>s.length,1120,42,32)[0]!.flatMap(r=>r.cells).find(c=>c.sourceIndex===1)!;
+  expect(equipmentNativeCellText(entry,cell)).toBe(line);
+  expect(equipmentNativeCellText({...entry,fixtureId:'different'},cell)).toBeNull();
+  expect(equipmentNativeCellText(entry,{...cell,column:'left'})).toBeNull();
+  expect(equipmentNativeCellText(entry,{...cell,text:'什器ID: fix_Example'})).toBeNull();
+  for(const invalid of ['什器ID: 日本語 / 階ID: level_ground',`什器ID: ${id} / 階ID: 2階`,`什器ID: ${id} / 階ID: ${'a'.repeat(129)}`]){
+    expect(equipmentNativeCellText({...entry,lines:['title',invalid,...entry.lines.slice(2)]},{...cell,text:invalid})).toBeNull();
+  }
+});

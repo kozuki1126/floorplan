@@ -3,7 +3,7 @@ import { createWall } from '../data/architecture';
 import { createFixture } from '../data/fixtures';
 import { createDefaultProject } from '../data/templates';
 import type { Fixture, Level, StoreProject, VerticalConnection, Zone } from '../types';
-import { findFreeFixturePlacement, planExactFloorFixtureCenter, planExactFloorFixtureHeading, type FixturePlacementContext } from './fixtureAutoPlacement';
+import { findFreeFixturePlacement, planExactFloorFixtureCenter, planExactFloorFixtureHeading, planExactSupportAssemblyCenter, type FixturePlacementContext } from './fixtureAutoPlacement';
 import { fixturePolygon, polygonInsideProjectFootprint, polygonIntersectionArea } from './geometry';
 
 const LEVELS: Level[] = [
@@ -147,4 +147,23 @@ it('exact floor heading preserves position and rejects rotated collision or depe
  expect(planExactFloorFixtureHeading(source,90,context({fixtures:[source,neighbor]}))).toMatchObject({ok:false,reason:'fixture'});
  expect(planExactFloorFixtureHeading(source,17,context({fixtures:[source]}))).toMatchObject({ok:false,reason:'invalid'});
  const child={...createFixture('custom',2,2),placementMode:'surface' as const,supportFixtureId:source.id};expect(planExactFloorFixtureHeading(source,180,context({fixtures:[source,child]}))).toMatchObject({ok:false,reason:'invalid'});
+});
+
+describe('exact atomic support assembly translation',()=>{
+  const support={...createFixture('counter',2,2),id:'support',kind:'counter' as const,rotation:30,width:1.8,depth:.8,height:.85,x:1.1,y:1.6};
+  const child={...createFixture('custom',2,2),id:'child',placementMode:'surface' as const,supportFixtureId:support.id,width:.4,depth:.4,height:.3,x:1.8,y:1.8,rotation:30};
+  it('preserves direct support relation, relative geometry and dimensions at exact off-grid centre',()=>{
+    const initial=JSON.stringify([support,child]);const result=planExactSupportAssemblyCenter(support,{x:3.1235,y:4.2345},context({fixtures:[support,child]}));expect(result.ok).toBe(true);
+    if(result.ok){expect(result.assembly).toHaveLength(2);expect(result.assembly?.[0].x).toBeCloseTo(2.2235,10);expect(result.assembly?.[1].x).toBeCloseTo(2.9235,10);expect(result.assembly?.[1].y).toBeCloseTo(4.0345,10);expect(result.assembly?.[1]).toMatchObject({supportFixtureId:support.id,rotation:30,width:.4,depth:.4,height:.3});}
+    expect(JSON.stringify([support,child])).toBe(initial);
+  });
+  it('fails closed on locked child, unsupported overhang, nested descendant, overlapping peer and floor obstacle',()=>{
+    const center={x:4,y:4};const check=(fixtures:Fixture[])=>planExactSupportAssemblyCenter(support,center,context({fixtures}));
+    expect(check([support,{...child,locked:true}])).toMatchObject({ok:false,reason:'invalid'});
+    expect(check([support,{...child,x:2.9}])).toMatchObject({ok:false,reason:'invalid'});
+    expect(check([support,child,{...child,id:'nested',supportFixtureId:child.id}])).toMatchObject({ok:false,reason:'invalid'});
+    expect(check([support,child,{...child,id:'overlap'}])).toMatchObject({ok:false,reason:'fixture'});
+    expect(check([support,child,{...support,id:'other',x:3.1,y:3.6}])).toMatchObject({ok:false,reason:'fixture'});
+    expect(planExactSupportAssemblyCenter(support,{x:-1,y:1},context({fixtures:[support,child]}))).toMatchObject({ok:false,reason:'outside'});
+  });
 });

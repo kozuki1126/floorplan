@@ -400,6 +400,7 @@ export type FixtureShapeKey =
   | 'cold-worktable-closed'
   | 'handwash-dispenser-stand'
   | 'dual-inlet-wastebin'
+  | 'knife-board-cabinet-closed'
   | 'tea-dispenser-counter';
 
 export type FixturePlacementMode = 'floor' | 'surface' | 'ceiling' | 'wall';

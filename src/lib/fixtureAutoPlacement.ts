@@ -1,5 +1,5 @@
 import type { Fixture, Level, Obstacle, Point, StoreProject, VerticalConnection, Wall, Zone } from '../types';
-import { fixturePlacementMode, canPreciselyNudgeFixture } from './fixturePlacement';
+import { fixturePlacementMode, canPreciselyNudgeFixture, fixtureHeight, fixtureSupportPlane, measureSurfaceFixtureSupport } from './fixturePlacement';
 import { fixturePolygon, orientedSegmentRect, polygonInsidePolygon, polygonInsideProjectFootprint, polygonIntersectionArea, polygonDistance, polygonArea, zonePolygon } from './geometry';
 import { verticalConnectionOccupancyPolygons } from './verticalConnectionPlacement';
 
@@ -177,7 +177,7 @@ export function findFreeFixturePlacement(
   return fallback;
 }
 
-export type ExactFloorCenterResult={ok:true;fixture:Fixture}|{ok:false;reason:'invalid'|'outside'|'fixture'|'wall'|'obstacle'|'core';blocker?:string};
+export type ExactFloorCenterResult={ok:true;fixture:Fixture;assembly?:Fixture[]}|{ok:false;reason:'invalid'|'outside'|'fixture'|'wall'|'obstacle'|'core';blocker?:string};
 /** Exact world-center move, no search/grid/rotation/clearance relaxation. Pure planar geometry only. */
 export function planExactFloorFixtureCenter(source:Fixture,center:Point,context:FixturePlacementContext):ExactFloorCenterResult {
   if(source.levelId!==context.levelId||!canPreciselyNudgeFixture(source,context.fixtures)||![center.x,center.y,source.width,source.depth,source.rotation].every(Number.isFinite)||source.width<=0||source.depth<=0)return {ok:false,reason:'invalid'};
@@ -202,4 +202,34 @@ export function planExactFloorFixtureHeading(source:Fixture,rotation:number,cont
   const candidate={...source,rotation};
   const result=planExactFloorFixtureCenter(candidate,{x:source.x+source.width/2,y:source.y+source.depth/2},context);
   return result.ok?{ok:true,fixture:candidate}:result;
+}
+
+/** Rigid direct grounded assembly translation, conservatively excludes unrelated
+ * projected fixtures. No inferred rotation, relocation or vertical nesting. */
+export function planExactSupportAssemblyCenter(source:Fixture,center:Point,context:FixturePlacementContext):ExactFloorCenterResult {
+  const children=context.fixtures.filter(item=>item.supportFixtureId===source.id);
+  const level=context.levels.find(item=>item.id===context.levelId&&!item.locked);
+  if(!children.length||!fixtureSupportPlane(source)||!level)return {ok:false,reason:'invalid'};
+  const ids=new Set(children.map(item=>item.id));
+  if(ids.size!==children.length||ids.has(source.id)||context.fixtures.some(item=>item.supportFixtureId&&ids.has(item.supportFixtureId)))return {ok:false,reason:'invalid'};
+  const floor=planExactFloorFixtureCenter(source,center,{...context,fixtures:context.fixtures.filter(item=>!ids.has(item.id))});
+  if(!floor.ok)return floor;
+  const dx=floor.fixture.x-source.x,dy=floor.fixture.y-source.y;
+  const moved=children.map(child=>({...child,x:child.x+dx,y:child.y+dy}));
+  const next=context.fixtures.map(item=>item.id===source.id?floor.fixture:moved.find(child=>child.id===item.id)??item);
+  for(const child of children){
+    const after=moved.find(item=>item.id===child.id)!;
+    if(child.locked||child.hostWallId||child.phase==='demolish'||child.levelId!==source.levelId||fixturePlacementMode(child)!=='surface')return {ok:false,reason:'invalid',blocker:child.name};
+    const beforeMeasure=measureSurfaceFixtureSupport(child,[...context.fixtures]),afterMeasure=measureSurfaceFixtureSupport(after,next);
+    if(beforeMeasure?.status!=='grounded'||afterMeasure?.status!=='grounded'||!beforeMeasure.margins||!afterMeasure.margins||beforeMeasure.margins.minimum< -1e-9||afterMeasure.margins.minimum< -1e-9||afterMeasure.bottomElevation!==beforeMeasure.bottomElevation||!Number.isFinite(fixtureHeight(after))||fixtureHeight(after)<=0||!Number.isFinite(level.height)||afterMeasure.bottomElevation===null||afterMeasure.bottomElevation+fixtureHeight(after)>level.height+1e-9)return {ok:false,reason:'invalid',blocker:child.name};
+    const polygon=fixturePolygon(after);
+    if(!polygonInsideProjectFootprint(polygon,context.project,context.levelId,1e-6))return {ok:false,reason:'outside',blocker:child.name};
+    for(const peer of next){
+      if(peer.id===source.id||peer.id===child.id||peer.levelId!==source.levelId||peer.phase==='demolish')continue;
+      const shape=fixturePolygon(peer);
+      if(shape.some(p=>!Number.isFinite(p.x)||!Number.isFinite(p.y))||polygonArea(shape)<=1e-10)return {ok:false,reason:'invalid',blocker:peer.name};
+      if(polygonIntersectionArea(polygon,shape)>1e-8)return {ok:false,reason:'fixture',blocker:peer.name};
+    }
+  }
+  return {ok:true,fixture:floor.fixture,assembly:[floor.fixture,...moved]};
 }

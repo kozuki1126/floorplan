@@ -166,3 +166,10 @@ it('lists PTE white countertop nominal minimum-height only',()=>{
   expect(p.sourceNote).toContain('最低高840mm');
   expect(resolveAssetRenderProfile(p.id)).toEqual({shapeKey:'tea-dispenser-counter',placementMode:'surface'});
 });
+
+it('lists MCF fixed floor closed exterior only',()=>{
+  const p=FIXTURE_ASSET_PRESETS.find(p=>p.id==='maruzen-mcf085b')!;
+  expect([p.kind,p.widthMm,p.depthMm,p.heightMm]).toEqual(['custom',850,500,1530]);
+  expect(p.sourceNote).toContain('脚150mm');
+  expect(resolveAssetRenderProfile(p.id)).toEqual({shapeKey:'knife-board-cabinet-closed',placementMode:'floor'});
+});

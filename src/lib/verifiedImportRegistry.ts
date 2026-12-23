@@ -19,6 +19,7 @@ export interface VerifiedNativeAsset extends VerifiedImportManifest {
 const refrigerator = { presetId: 'hoshizaki-hr75bt3', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 750, depth: 650, height: 1910 }), placementMode: 'floor' as const };
 const stove = { presetId: 'maruzen-m822e', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 600, depth: 320, height: 164 }), placementMode: 'surface' as const };
 const showcase = { presetId: 'hoshizaki-ssb48dt', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 485, depth: 450, height: 1410 }), placementMode: 'floor' as const };
+const knifeBoardCabinet = { presetId: 'maruzen-mcf085b', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 850, depth: 500, height: 1530 }), placementMode: 'floor' as const };
 const teaDispenser = { presetId: 'hoshizaki-pte100h3wb-wh-min840', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 450, depth: 527, height: 840 }), placementMode: 'surface' as const };
 const dualWastebin = { presetId: 'yamazaki-yw20lid', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 500, depth: 500, height: 990 }), placementMode: 'floor' as const };
 const handwashStand = { presetId: 'maruzen-bshd064h', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 600, depth: 450, height: 1250 }), placementMode: 'floor' as const };
@@ -52,6 +53,10 @@ const teraoka104 = { presetId: 'teraoka-web3800p-g3-customer104', revision: '0.1
 const panasonicLX = { presetId: 'panasonic-cslx903d2', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 799, depth: 385, height: 295 }), placementMode: 'wall' as const };
 const common = { fidelity: Object.freeze({ dimensions: 'manufacturer-listing-verified' }), coordinateSystem: Object.freeze({ anchor: 'support-plane-centered' }) };
 const VERIFIED_NATIVE_ASSETS: readonly VerifiedNativeAsset[] = Object.freeze([
+  // MCF fixed closed cabinet exterior; no sterilization or installation claim.
+  Object.freeze({ ...common, ...knifeBoardCabinet, lod: 'near' as const, byteLength: 151736, sha256: '33f03465cef485c0a4210be378150dd6ded5018758273cbf64c98ac50681cb10' }),
+  Object.freeze({ ...common, ...knifeBoardCabinet, lod: 'mid' as const, byteLength: 82152, sha256: '62549ec28a8eff5888956678b7d23bc7933f29dc5c54169bef83ef620ef9e22c' }),
+  Object.freeze({ ...common, ...knifeBoardCabinet, lod: 'far' as const, byteLength: 37824, sha256: 'e58d97905f6dbddf7130b6109007be1f807e7cf74291d1d1042b5f7c3d3e69e5' }),
   // PTE white nominal minimum-height exterior; static three-nozzle appearance only.
   Object.freeze({ ...common, ...teaDispenser, lod: 'near' as const, byteLength: 81404, sha256: '694a5a57c83b35c53bff9d57eaf402bf6a88919b56b25c4b802a96af27c41698' }),
   Object.freeze({ ...common, ...teaDispenser, lod: 'mid' as const, byteLength: 54884, sha256: '9f48bebcc1bf4445d9d1c432f0dbea0e2d52238bbd59d1f71ee2a713701b797c' }),

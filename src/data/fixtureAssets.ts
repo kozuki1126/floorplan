@@ -33,6 +33,14 @@ export const ASSET_CATEGORY_ORDER: AssetCategory[] = ['pos', 'kitchen', 'refrige
 
 export const FIXTURE_ASSET_PRESETS: FixtureAssetPreset[] = [
   {
+    id: 'maruzen-mcf085b', category: 'kitchen',
+    label: 'MCF-085B 包丁まな板殺菌庫（四扉・閉状態）',
+    manufacturer: 'マルゼン', model: 'MCF-085B', kind: 'custom',
+    widthMm: 850, depthMm: 500, heightMm: 1530, color: '#aeb7ba',
+    sourceUrl: 'https://www.maruzen-kitchen.co.jp/pdf/syouninzu/MCF-085B%2815.6%29.pdf?p=#page=1',
+    sourceNote: 'メーカー承認図850×500×1530mm、脚150mm、左右枠45mm。四扉・不透明窓・取手・操作盤の独自閉扉外観。支持先対象外。UV発光・殺菌機能・収容能力・衛生・施工未認証。',
+  },
+  {
     id: 'hoshizaki-pte100h3wb-wh-min840', category: 'kitchen',
     label: 'PTE-100H3WB-WH 卓上給茶機（白・最低高840・固定外観）',
     manufacturer: 'ホシザキ', model: 'PTE-100H3WB-WH', kind: 'custom',
@@ -1016,6 +1024,7 @@ export interface AssetRenderProfile {
 }
 
 const ASSET_RENDER_PROFILES: Record<string, AssetRenderProfile> = {
+  'maruzen-mcf085b': { shapeKey: 'knife-board-cabinet-closed', placementMode: 'floor' },
   'hoshizaki-pte100h3wb-wh-min840': { shapeKey: 'tea-dispenser-counter', placementMode: 'surface' },
   'yamazaki-yw20lid': { shapeKey: 'dual-inlet-wastebin', placementMode: 'floor' },
   'maruzen-bshd064h': { shapeKey: 'handwash-dispenser-stand', placementMode: 'floor' },

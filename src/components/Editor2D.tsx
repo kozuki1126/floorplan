@@ -4083,6 +4083,14 @@ function FixturePlanSymbol({ fixture, scale }: { fixture: Fixture; scale: number
     </g>;
   }
 
+  if (symbol === 'knife-board-cabinet-closed') {
+    return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
+      <rect x={x+width*.035} y={y+depth*.035} width={width*.93} height={depth*.93}/>
+      <line x1={x+width*.055} y1={y+depth*.10} x2={x+width*.945} y2={y+depth*.10}/>
+      <line x1={cx} y1={y+depth*.035} x2={cx} y2={y+depth*.10}/>
+      {[.39,.57].map(t=><line key={t} x1={x+width*t} y1={y+depth*.055} x2={x+width*(t+.04)} y2={y+depth*.055}/>)}
+    </g>;
+  }
   if (symbol === 'tea-dispenser-counter') {
     return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
       <rect x={x+width*.045} y={y+depth*.035} width={width*.91} height={depth*.93} rx={markerRadius*.3}/>

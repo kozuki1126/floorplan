@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Fixture, Level, Opening, Wall } from '../types';
-import { applyFixturePatch, findSupportFixture, fixtureMountingHeight, fixturePlacementBaseElevation, isValidFixtureSupport, normalizeFixtureSupportGraph, hasValidWallFixtureHost, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureWallGap, planFloorFixtureReferenceAlignment, measureFloorFixturePair, hasValidCeilingPanelHost, ceilingPanelHostElevation, measureFloorFixtureWall, measureSurfaceFixtureSupport, planSurfaceFixtureEdgeAlignment, measureSurfaceSiblingSpacing, planSurfaceFixtureSideDuplicate, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, isSupportFixture, isVisualOnlyRiceCart, hasGroundedGeometricSupport, planSupportedFixtureRotationGesture, planSurfaceFixtureLocalNudge, fixtureSupportPlane, placeFixtureOnSupport, coldWorktableDeckOverlay, isVisualOnlyHandwashStand, isVisualOnlyWastebin, isVisualOnlyTeaDispenser } from './fixturePlacement';
+import { applyFixturePatch, findSupportFixture, fixtureMountingHeight, fixturePlacementBaseElevation, isValidFixtureSupport, normalizeFixtureSupportGraph, hasValidWallFixtureHost, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureWallGap, planFloorFixtureReferenceAlignment, measureFloorFixturePair, hasValidCeilingPanelHost, ceilingPanelHostElevation, measureFloorFixtureWall, measureSurfaceFixtureSupport, planSurfaceFixtureEdgeAlignment, measureSurfaceSiblingSpacing, planSurfaceFixtureSideDuplicate, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, isSupportFixture, isVisualOnlyRiceCart, hasGroundedGeometricSupport, planSupportedFixtureRotationGesture, planSurfaceFixtureLocalNudge, fixtureSupportPlane, placeFixtureOnSupport, coldWorktableDeckOverlay, isVisualOnlyHandwashStand, isVisualOnlyWastebin, isVisualOnlyTeaDispenser, isVisualOnlyKnifeCabinet } from './fixturePlacement';
 
 function makeFixture(patch: Partial<Fixture> & Pick<Fixture, 'id'>): Fixture {
   const { id, ...rest } = patch;
@@ -635,4 +635,12 @@ it('PTE grounded appliance cannot become a support parent even with erroneous co
   const child=makeFixture({id:'load',placementMode:'surface',supportFixtureId:pte.id,width:.1,depth:.1});
   expect(isVisualOnlyTeaDispenser(pte)).toBe(true);expect(hasGroundedGeometricSupport(pte,[parent,pte])).toBe(true);expect(isSupportFixture(pte)).toBe(false);expect(isValidFixtureSupport([parent,pte,child],child,pte)).toBe(false);
   const shapeOnly={...pte,assetPresetId:undefined,shapeKey:'tea-dispenser-counter' as Fixture['shapeKey']};expect(isVisualOnlyTeaDispenser(shapeOnly)).toBe(true);expect(isSupportFixture(shapeOnly)).toBe(false);
+});
+
+it('MCF knife-board cabinet cannot be an appliance support even with forged counter metadata',()=>{
+  const cabinet=makeFixture({id:'mcf',kind:'counter',assetPresetId:'maruzen-mcf085b',width:.8,depth:.5,height:.85});
+  const child=makeFixture({id:'load',placementMode:'surface',supportFixtureId:cabinet.id,width:.1,depth:.1});
+  for(const candidate of [cabinet,{...cabinet,shapeKey:'worktable-open' as const},{...cabinet,assetPresetId:undefined,shapeKey:'knife-board-cabinet-closed' as Fixture['shapeKey']}]){
+    expect(isVisualOnlyKnifeCabinet(candidate)).toBe(true);expect(fixtureSupportPlane(candidate)).toBeNull();expect(isValidFixtureSupport([candidate,child],child,candidate)).toBe(false);expect(normalizeFixtureSupportGraph([candidate,child])[1].supportFixtureId).toBeUndefined();
+  }
 });
