@@ -6996,3 +6996,12 @@ describe('ThreePreview continuous signage and glazed elevator refinement', () =>
     }
   });
 });
+
+import { firstLiveProgramProfile } from './ThreePreview';
+describe('first live GPU-program telemetry', () => {
+  it('reports only added program identities', () => {
+    expect(firstLiveProgramProfile(new Set([1]), [{id: 1,name:'surface'}, {id: 2,name:'depth'}, {id:3,name:'blur'}])).toEqual({before:1,after:3,added:[{id:2,name:'depth'},{id:3,name:'blur'}]});
+    expect(firstLiveProgramProfile(new Set([1]), [{id:1}])?.added).toEqual([]);
+    expect(firstLiveProgramProfile(undefined, [])).toBeNull();
+  });
+});

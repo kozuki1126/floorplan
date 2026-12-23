@@ -152,6 +152,11 @@ export type CameraRefitTrigger = 'viewport-resize' | 'content-bounds' | 'preset'
  * deliberately orbited/panned/zoomed is projection-adjusted only until an explicit preset/Home
  * request takes ownership again.
  */
+export function firstLiveProgramProfile(before: ReadonlySet<number> | undefined, after: readonly Readonly<{ id: number; name?: string }>[] | null | undefined) {
+  if (!before || !after) return null;
+  return { before: before.size, after: after.length, added: after.filter(p => !before.has(p.id)).map(p => ({ id: p.id, name: p.name ?? '' })) };
+}
+
 export function shouldRefitLiveCamera(
   userAdjusted: boolean,
   preset: CameraPreset,
@@ -3109,7 +3114,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
         'candidateNewProgramProfile',
         'candidateMaterialNormalizationMs', 'candidateMaterialNormalizationProfile',
         'candidateShadowCasterBudgetProfile',
-        'candidateProbeMs', 'candidateProbeProgramCount', 'candidateRollbackFrameMs',
+        'candidateFirstLiveRenderMs', 'candidateFirstLiveShadowEnabled', 'candidateFirstLiveProgramProfile', 'candidateProbeMs', 'candidateProbeProgramCount', 'candidateRollbackFrameMs',
         'candidateRollbackFrameValidation', 'qualityFallback',
         'candidatePreparedProgramCount', 'candidateRenderedProgramCount',
         'candidateProgramCountDelta', 'candidateProgramValidation', 'candidateUnexpectedProgramProfile',
@@ -3405,9 +3410,13 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
         renderer.domElement.dataset.sceneBuildInterleavedRenderCount = String(preparationTelemetry.interleavedRenderCount);
         renderer.domElement.dataset.sceneBuildInterleavedRenderPhase = preparationTelemetry.phase;
       }
+      const firstProofPrograms = pending?.liveProofPending && renderer.info.programs
+        ? new Set(renderer.info.programs.map(program => program.id)) : undefined;
       const frameRenderStartedAt = performance.now();
+      let frameRenderFinishedAt = frameRenderStartedAt;
       try {
         renderer.render(scene, activeCamera);
+        frameRenderFinishedAt = performance.now();
         renderer.domElement.dataset.drawCalls = String(renderer.info.render.calls);
         renderer.domElement.dataset.renderedTriangles = String(renderer.info.render.triangles);
         renderer.domElement.dataset.renderedLines = String(renderer.info.render.lines);
@@ -3420,6 +3429,9 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
       if (pending && pendingQualityFrameRef.current === pending) {
         const frameRenderedAt = performance.now();
         if (pending.liveProofPending) {
+          renderer.domElement.dataset.candidateFirstLiveRenderMs = (frameRenderFinishedAt - frameRenderStartedAt).toFixed(1);
+          renderer.domElement.dataset.candidateFirstLiveShadowEnabled = String(renderer.shadowMap.enabled);
+          renderer.domElement.dataset.candidateFirstLiveProgramProfile = JSON.stringify(firstLiveProgramProfile(firstProofPrograms, renderer.info.programs));
           const proofProgramCount = renderer.info.programs?.length;
           renderer.domElement.dataset.candidateProbeProgramCount = proofProgramCount === undefined
             ? 'unavailable'
