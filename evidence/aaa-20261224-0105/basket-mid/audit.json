@@ -1,0 +1,134 @@
+{
+  "distSha256": "9faeb949d68685f87e818124decac255519838642fcd4fe2913564f301aac3f6",
+  "sceneSha256": "778e838ca12a45414e90af70a112fc1dfb644e19229da29e2dc92dc79c9fe592",
+  "decision": "adopt bounded exact SL20 mid detail only with two ready native fixtures and explicit TRE support",
+  "errors": [],
+  "authoringJsonEqual": true,
+  "beforeAfterFileByteExact": true,
+  "pairwise": {
+    "a-b": {
+      "changed": 44460,
+      "maxRGBDelta": 205,
+      "extentYX": [
+        [
+          66,
+          262
+        ],
+        [
+          639,
+          923
+        ]
+      ],
+      "basketROIPixels": 101465,
+      "basketROIChanged": 42875,
+      "basketROIChangedGe6": 37165,
+      "basketROIMax": 170,
+      "supportROIPixels": 32160,
+      "supportROIChanged": 0,
+      "supportROIMax": 0
+    },
+    "a-a2": {
+      "changed": 550,
+      "maxRGBDelta": 76,
+      "extentYX": [
+        [
+          66,
+          691
+        ],
+        [
+          639,
+          871
+        ]
+      ],
+      "basketROIPixels": 101465,
+      "basketROIChanged": 0,
+      "basketROIChangedGe6": 0,
+      "basketROIMax": 0,
+      "supportROIPixels": 32160,
+      "supportROIChanged": 0,
+      "supportROIMax": 0
+    }
+  },
+  "captures": {
+    "a": {
+      "ariaPressed": "false",
+      "focusEnabled": true,
+      "dataset": {
+        "fastBuiltinReadyCount": "2",
+        "fastBuiltinRequestedCount": "2",
+        "fastBuiltinFailedCount": "0",
+        "fastBuiltinTriangles": "850",
+        "fastBuiltinDraws": "5",
+        "fastBuiltinBytes": "59388",
+        "drawCalls": "23",
+        "renderedTriangles": "2074",
+        "enhancementUploadTextureCount": "3",
+        "fastBuiltinProofWebglError": "0",
+        "cameraFrameSafe": "false",
+        "focusNativeLod": null,
+        "focusNativeFixtureId": null,
+        "selectionFitFixtureId": "qa-shopping-basket"
+      }
+    },
+    "b": {
+      "ariaPressed": "true",
+      "focusEnabled": true,
+      "dataset": {
+        "fastBuiltinReadyCount": "2",
+        "fastBuiltinRequestedCount": "2",
+        "fastBuiltinFailedCount": "0",
+        "fastBuiltinTriangles": "2774",
+        "fastBuiltinDraws": "5",
+        "fastBuiltinBytes": "178596",
+        "drawCalls": "23",
+        "renderedTriangles": "3998",
+        "enhancementUploadTextureCount": "3",
+        "fastBuiltinProofWebglError": "0",
+        "cameraFrameSafe": "false",
+        "focusNativeLod": "mid",
+        "focusNativeFixtureId": "qa-shopping-basket",
+        "selectionFitFixtureId": "qa-shopping-basket"
+      }
+    },
+    "a2": {
+      "ariaPressed": "false",
+      "focusEnabled": true,
+      "dataset": {
+        "fastBuiltinReadyCount": "2",
+        "fastBuiltinRequestedCount": "2",
+        "fastBuiltinFailedCount": "0",
+        "fastBuiltinTriangles": "850",
+        "fastBuiltinDraws": "5",
+        "fastBuiltinBytes": "59388",
+        "drawCalls": "23",
+        "renderedTriangles": "2074",
+        "enhancementUploadTextureCount": "3",
+        "fastBuiltinProofWebglError": "0",
+        "cameraFrameSafe": "false",
+        "focusNativeLod": "far",
+        "focusNativeFixtureId": null,
+        "selectionFitFixtureId": "qa-shopping-basket"
+      }
+    }
+  },
+  "basketROI": [
+    255,
+    270,
+    455,
+    223
+  ],
+  "supportROI": [
+    170,
+    500,
+    670,
+    48
+  ],
+  "transientCaps": {
+    "triangles": 3232,
+    "bytes": 209904,
+    "meshDrawUnits": 8,
+    "sourceRoots": 3,
+    "visibleRoots": 2
+  },
+  "limitations": "Actual VM software WebGL exact TRE support plus grounded basket, selected front camera; no hardware, full12, new actual rapid/failure/level cancellation, grip dynamics, load, cart fit, or manufacturer product claims."
+}
