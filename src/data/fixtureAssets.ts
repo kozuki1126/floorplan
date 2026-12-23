@@ -33,6 +33,20 @@ export const ASSET_CATEGORY_ORDER: AssetCategory[] = ['pos', 'kitchen', 'refrige
 
 export const FIXTURE_ASSET_PRESETS: FixtureAssetPreset[] = [
   {
+    id: 'hoshizaki-hmn18d',
+    category: 'kitchen',
+    label: 'HMN-18D 業務用電子レンジ（閉扉固定）',
+    manufacturer: 'ホシザキ',
+    model: 'HMN-18D',
+    kind: 'custom',
+    widthMm: 422,
+    depthMm: 476,
+    heightMm: 337,
+    color: '#b6bfc0',
+    sourceUrl: 'https://www.hoshizaki.co.jp/p/hmn/hmn18d.html',
+    sourceNote: 'メーカー名目外寸422×476×337mm・庫内330×310×175mm。閉扉固定の卓上外観、窓は不透明近似。加熱・電源・開閉・通気・設置条件は未認証。',
+  },
+  {
     id: 'hoshizaki-im25m2',
     category: 'refrigeration',
     label: 'IM-25M-2 製氷機（旧型・閉扉固定）',
@@ -882,6 +896,7 @@ export interface AssetRenderProfile {
 }
 
 const ASSET_RENDER_PROFILES: Record<string, AssetRenderProfile> = {
+  'hoshizaki-hmn18d': { shapeKey: 'microwave-counter', placementMode: 'surface' },
   'hoshizaki-im25m2': { shapeKey: 'ice-maker-undercounter', placementMode: 'floor' },
   'mitsubishi-pl-zrp80ea-plp-p160ewf-panel': { shapeKey: 'aircon-cassette-panel', placementMode: 'ceiling' },
   'ikea-stig-10498419-black-63': { shapeKey: 'chair-counter-high', placementMode: 'floor' },

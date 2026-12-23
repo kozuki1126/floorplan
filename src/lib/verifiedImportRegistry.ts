@@ -19,6 +19,7 @@ export interface VerifiedNativeAsset extends VerifiedImportManifest {
 const refrigerator = { presetId: 'hoshizaki-hr75bt3', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 750, depth: 650, height: 1910 }), placementMode: 'floor' as const };
 const stove = { presetId: 'maruzen-m822e', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 600, depth: 320, height: 164 }), placementMode: 'surface' as const };
 const showcase = { presetId: 'hoshizaki-ssb48dt', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 485, depth: 450, height: 1410 }), placementMode: 'floor' as const };
+const microwave = { presetId: 'hoshizaki-hmn18d', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 422, depth: 476, height: 337 }), placementMode: 'surface' as const };
 const iceMaker = { presetId: 'hoshizaki-im25m2', revision: '0.1.3', dimensionsMm: Object.freeze({ width: 395, depth: 450, height: 770 }), placementMode: 'floor' as const };
 const cassettePanel = { presetId: 'mitsubishi-pl-zrp80ea-plp-p160ewf-panel', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 950, depth: 950, height: 40 }), placementMode: 'ceiling' as const };
 const stig = { presetId: 'ikea-stig-10498419-black-63', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 400, depth: 420, height: 900 }), placementMode: 'floor' as const };
@@ -39,6 +40,10 @@ const teraoka104 = { presetId: 'teraoka-web3800p-g3-customer104', revision: '0.1
 const panasonicLX = { presetId: 'panasonic-cslx903d2', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 799, depth: 385, height: 295 }), placementMode: 'wall' as const };
 const common = { fidelity: Object.freeze({ dimensions: 'manufacturer-listing-verified' }), coordinateSystem: Object.freeze({ anchor: 'support-plane-centered' }) };
 const VERIFIED_NATIVE_ASSETS: readonly VerifiedNativeAsset[] = Object.freeze([
+  // Closed-door countertop microwave; exterior and nominal cavity only, no operation.
+  Object.freeze({ ...common, ...microwave, lod: 'near' as const, byteLength: 146056, sha256: '1a33b90f901a44168655a44099bf201b8e25eeac06d0d477c1a5ac89dafaa49d' }),
+  Object.freeze({ ...common, ...microwave, lod: 'mid' as const, byteLength: 66876, sha256: '76213a56aa0b8a8a571925fadd598817331d723d032674c096e8e0ec22a9f171' }),
+  Object.freeze({ ...common, ...microwave, lod: 'far' as const, byteLength: 29308, sha256: 'd683e3af5623fa13cb1b480e58edec13b4a80fccecb59db03f4805ccaa09f1c0' }),
   // Legacy ice maker with fixed closed door and minimum-height feet; exterior only.
   Object.freeze({ ...common, ...iceMaker, lod: 'near' as const, byteLength: 166504, sha256: 'eadae06f5b3d6592b6e7d27d93c610e1f715d3e526c77c7cc95c0dcf206a6122' }),
   Object.freeze({ ...common, ...iceMaker, lod: 'mid' as const, byteLength: 99108, sha256: '9172eb519440afdb2da2d3776bbdb039accd22864d597e1bf1d93bcfe2824647' }),

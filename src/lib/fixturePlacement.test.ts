@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Fixture, Level, Opening, Wall } from '../types';
-import { applyFixturePatch, findSupportFixture, fixtureMountingHeight, fixturePlacementBaseElevation, isValidFixtureSupport, normalizeFixtureSupportGraph, hasValidWallFixtureHost, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureWallGap, planFloorFixtureReferenceAlignment, measureFloorFixturePair, hasValidCeilingPanelHost, ceilingPanelHostElevation, measureFloorFixtureWall } from './fixturePlacement';
+import { applyFixturePatch, findSupportFixture, fixtureMountingHeight, fixturePlacementBaseElevation, isValidFixtureSupport, normalizeFixtureSupportGraph, hasValidWallFixtureHost, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureWallGap, planFloorFixtureReferenceAlignment, measureFloorFixturePair, hasValidCeilingPanelHost, ceilingPanelHostElevation, measureFloorFixtureWall, measureSurfaceFixtureSupport } from './fixturePlacement';
 
 function makeFixture(patch: Partial<Fixture> & Pick<Fixture, 'id'>): Fixture {
   const { id, ...rest } = patch;
@@ -380,5 +380,25 @@ describe('read-only finite wall footprint ruler',()=>{
     expect(measureFloorFixtureWall(beyond,wall)?.gap).toBeCloseTo(Math.hypot(1,.9),12);
     for(const bad of [{...wall,levelId:'other'},{...wall,phase:'demolish' as const},{...wall,baseOffset:.1},{...wall,id:'za-wall-generated'},{...wall,end:wall.start}])expect(measureFloorFixtureWall(fixture,bad)).toBeNull();
     expect(measureFloorFixtureWall({...fixture,placementMode:'surface'},wall)).toBeNull();
+  });
+});
+
+
+describe('read-only rotated surface support measurement',()=>{
+  const parent=makeFixture({id:'support',kind:'table2',x:1,y:1,width:1.8,depth:.6,height:.85,rotation:30});
+  const child=makeFixture({id:'child',placementMode:'surface',supportFixtureId:parent.id,x:1.65,y:1.15,width:.5,depth:.3,rotation:30});
+  it('measures support-local four edge margins, bottom FL and exact containment',()=>{
+    const result=measureSurfaceFixtureSupport(child,[parent,child])!;
+    expect(result.status).toBe('grounded');expect(result.bottomElevation).toBe(.85);expect(result.containment).toBe('inside');
+    expect(result.margins?.left).toBeCloseTo(.65,12);expect(result.margins?.right).toBeCloseTo(.65,12);
+    expect(result.margins?.front).toBeCloseTo(.15,12);expect(result.margins?.back).toBeCloseTo(.15,12);
+    const rotated={...child,rotation:0};expect(measureSurfaceFixtureSupport(rotated,[parent,rotated])?.margins?.minimum).toBeCloseTo(.3-(.25*.5+.15*Math.cos(Math.PI/6)),12);
+  });
+  it('never invents support when missing, invalid or ungrounded, exposes overhang',()=>{
+    expect(measureSurfaceFixtureSupport({...child,supportFixtureId:undefined},[parent,child])).toMatchObject({status:'missing',bottomElevation:null,margins:null});
+    expect(measureSurfaceFixtureSupport(child,[child])).toMatchObject({status:'invalid',bottomElevation:null,margins:null});
+    const out={...child,y:2};expect(measureSurfaceFixtureSupport(out,[parent,out])).toMatchObject({status:'invalid',bottomElevation:null,containment:'overhang'});
+    expect(measureSurfaceFixtureSupport(child,[{...parent,placementMode:'surface'},child])).toMatchObject({status:'invalid',bottomElevation:null});
+    expect(measureSurfaceFixtureSupport(child,[{...parent,levelId:'other'},child])).toMatchObject({status:'invalid',bottomElevation:null});
   });
 });

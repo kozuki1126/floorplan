@@ -2750,6 +2750,7 @@ const FAST_BUILTIN_PREVIEW_SPECS = Object.freeze([
   { presetId: 'ikea-stig-10498419-black-63', lod: 'far' as const, revision: '0.1.1', triangles: 320, draws: 2 },
   { presetId: 'mitsubishi-pl-zrp80ea-plp-p160ewf-panel', lod: 'far' as const, revision: '0.1.0', triangles: 468, draws: 2 },
   { presetId: 'hoshizaki-im25m2', lod: 'far' as const, revision: '0.1.3', triangles: 432, draws: 2 },
+  { presetId: 'hoshizaki-hmn18d', lod: 'far' as const, revision: '0.1.2', triangles: 348, draws: 4 },
 ]);
 
 /** Only a canonical linked bundled asset can request an optional fast preview; document metadata
@@ -2775,7 +2776,7 @@ export function planFastBuiltinFixtureImports(fixtures: Fixture[], fixtureTypes:
     const requests=candidates.flatMap(request=>{
       const {asset:selected,fixture}=request;
       const link=links.find(({asset:linked})=>!!selected&&selected.id===linked.id&&selected.storageKey===linked.storageKey&&selected.byteLength===linked.byteLength&&selected.mimeType===linked.mimeType);
-      if(!link||((pairedPos||presetId==='tanico-tic-a2cpi'||presetId==='toto-ls705-nw1')&&(fixturePlacementMode(fixture)!=='surface'||!hasGroundedGeometricSupport(fixture,fixtures))))return [];
+      if(!link||((pairedPos||presetId==='tanico-tic-a2cpi'||presetId==='toto-ls705-nw1'||presetId==='hoshizaki-hmn18d')&&(fixturePlacementMode(fixture)!=='surface'||!hasGroundedGeometricSupport(fixture,fixtures))))return [];
       if(presetId==='panasonic-cslx903d2'&&(!wallContext||!wallContext.levels.some(level=>level.id===fixture.levelId)||!hasValidWallFixtureHost(fixture,wallContext.walls,levelHeight(wallContext.levels,fixture.levelId,wallContext.defaultStoreyHeight),wallContext.ceilings,wallContext.openings??[])))return [];
       if(presetId==='hoshizaki-im25m2'&&!isKnownMeasuredIceMakerProxy(fixture))return [];
       if(presetId==='mitsubishi-pl-zrp80ea-plp-p160ewf-panel'&&(!wallContext||!wallContext.levels.some(level=>level.id===fixture.levelId)||!hasValidCeilingPanelHost(fixture,levelHeight(wallContext.levels,fixture.levelId,wallContext.defaultStoreyHeight),wallContext.ceilings)))return [];
@@ -9915,6 +9916,34 @@ export type PresentationZoneSurface = {
  * The edit policy returns a scalar material without invoking the canvas/PBR factory at all.
  * Viewing mode opts terrazzo and oak into the independently disposable hero map pipeline.
  */
+const fastOakAlbedoCache = new WeakMap<THREE.DataTexture['source'], { source: THREE.DataTexture['source']; mipmaps: THREE.CompressedTextureMipmap[] }>();
+
+/** Fast viewing only: dampen repeating timber albedo contrast, retaining physical repeat,
+ * alpha, normal and surface maps. Three uploads explicit mipmaps, including level zero. */
+export function quietFastOakAlbedo(texture: THREE.DataTexture): void {
+  const original = texture.source;
+  const image = texture.image as { data: Uint8Array; width: number; height: number };
+  if (!(image.data instanceof Uint8Array) || image.data.length !== image.width * image.height * 4) return;
+  let cached = fastOakAlbedoCache.get(original);
+  if (!cached) {
+    const data = image.data;
+    const means = [0, 0, 0];
+    for (let i = 0; i < data.length; i += 4) for (let c = 0; c < 3; c++) means[c] += data[i+c];
+    for (let c = 0; c < 3; c++) means[c] /= data.length / 4;
+    const copy = data.slice();
+    for (let i = 0; i < data.length; i += 4) for (let c = 0; c < 3; c++) copy[i+c] = Math.round(means[c]+.52*(data[i+c]-means[c]));
+    texture.source = new THREE.Source({ data: copy, width: image.width, height: image.height });
+    installRgba8MipChain(texture, 'srgb-color', true);
+    cached = { source: texture.source, mipmaps: texture.mipmaps as THREE.CompressedTextureMipmap[] };
+    fastOakAlbedoCache.set(original, cached);
+  } else {
+    texture.source = cached.source;
+    texture.mipmaps = [...cached.mipmaps];
+    texture.needsUpdate = true;
+  }
+  texture.userData = { ...texture.userData, fastOakAlbedoContrast: .52 };
+}
+
 export function createViewportFloorMaterial(
   project: Pick<StoreProject, 'floorFinish' | 'frontage' | 'depth'>,
   maxAnisotropy: number,
@@ -9938,6 +9967,7 @@ export function createViewportFloorMaterial(
       size: renderingPolicy.budgets.floorPbrTextureSize,
       maxAnisotropy,
     });
+    if (heroProfile === 'timber' && renderingPolicy.intent === 'viewing' && renderingPolicy.renderLod === 'fast' && material.map instanceof THREE.DataTexture) quietFastOakAlbedo(material.map);
     calibrateArchitecturalFloorMaterial(material, project.floorFinish, false);
     const preset = PROCEDURAL_PBR_PRESETS[heroProfile];
     material.normalScale.set(preset.normalScale[0], preset.normalScale[1]);

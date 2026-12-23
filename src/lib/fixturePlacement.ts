@@ -319,6 +319,32 @@ export function isValidFixtureSupport(fixtures: Fixture[], child: Fixture, suppo
   return polygonInsidePolygon(fixturePolygon(child), fixturePolygon(support), 0.002);
 }
 
+/** Read-only geometry inspection of the exact authored support, not a placement solver. */
+export function measureSurfaceFixtureSupport(child:Fixture,fixtures:Fixture[]):{
+  status:'missing'|'invalid'|'grounded'; supportId?:string; bottomElevation:number|null;
+  margins:null|{left:number;right:number;front:number;back:number;minimum:number}; containment:null|'inside'|'touching'|'overhang';
+}|null {
+  if(!isSurfacePlaceable(child))return null;
+  const support=fixtures.find(item=>item.id===child.supportFixtureId);
+  const empty={bottomElevation:null,margins:null,containment:null} as const;
+  if(!child.supportFixtureId)return {status:'missing',...empty};
+  if(!support||support.id===child.id||support.levelId!==child.levelId||!isSupportFixture(support)||child.phase==='demolish'
+    ||![child,support].every(item=>[item.x,item.y,item.width,item.depth,item.rotation].every(Number.isFinite)&&item.width>0&&item.depth>0))return {status:'invalid',supportId:child.supportFixtureId,...empty};
+  const radians=support.rotation*Math.PI/180,c=Math.cos(radians),s=Math.sin(radians);
+  const cx=support.x+support.width/2,cy=support.y+support.depth/2;
+  const local=fixturePolygon(child).map(p=>({x:(p.x-cx)*c+(p.y-cy)*s,y:-(p.x-cx)*s+(p.y-cy)*c}));
+  const left=Math.min(...local.map(p=>p.x))+support.width/2,right=support.width/2-Math.max(...local.map(p=>p.x));
+  const front=Math.min(...local.map(p=>p.y))+support.depth/2,back=support.depth/2-Math.max(...local.map(p=>p.y));
+  const minimum=Math.min(left,right,front,back);
+  if(![left,right,front,back,minimum].every(Number.isFinite))return {status:'invalid',supportId:support.id,...empty};
+  const grounded=hasGroundedGeometricSupport(child,fixtures);
+  const base=grounded?fixtureBaseElevation(child,fixtures):null;
+  const margins={left,right,front,back,minimum};
+  const valid=grounded&&base!==null&&Number.isFinite(base)&&base>0;
+  return {status:valid?'grounded':'invalid',supportId:support.id,bottomElevation:valid?base:null,margins,
+    containment:minimum< -1e-9?'overhang':minimum<=1e-9?'touching':'inside'};
+}
+
 /** 保存・import境界で不正な支持参照を安全に解除する。座標は勝手に変更しない。 */
 export function normalizeFixtureSupportGraph(fixtures: Fixture[]): Fixture[] {
   let next = fixtures;

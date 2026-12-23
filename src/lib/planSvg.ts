@@ -806,6 +806,9 @@ function fixtureSymbolSvg(fixture: Fixture, sx: (m: number) => number, sy: (m: n
   if (fixture.kind === 'sofa') {
     return [open, `<rect x="${x + inset}" y="${y + inset}" width="${Math.max(1, width - inset * 2)}" height="${Math.max(1, depth - inset * 2)}" rx="${Math.min(width, depth) * 0.14}"/>`, `<line x1="${cx}" y1="${y + inset}" x2="${cx}" y2="${y + depth - inset}"/>`, `<line x1="${x + inset}" y1="${y + depth * 0.3}" x2="${x + width - inset}" y2="${y + depth * 0.3}"/>`, close];
   }
+  if (symbol === 'microwave-counter') {
+    return [open, `<rect data-role="fixture-microwave-closed" x="${x+width*.055}" y="${y+depth*.05}" width="${width*.89}" height="${depth*.9}" rx="${radius*.4}"/>`,`<line x1="${x+width*.12}" y1="${y+depth*.12}" x2="${x+width*.88}" y2="${y+depth*.12}"/>`,`<line x1="${x+width*.22}" y1="${y+depth*.2}" x2="${x+width*.78}" y2="${y+depth*.2}"/>`,close];
+  }
   if (symbol === 'ice-maker-undercounter') {
     return [open, `<rect data-role="fixture-ice-maker-closed" x="${x+width*.06}" y="${y+depth*.05}" width="${width*.88}" height="${depth*.9}" rx="${radius*.4}"/>`,`<line x1="${x+width*.12}" y1="${y+depth*.12}" x2="${x+width*.88}" y2="${y+depth*.12}"/>`,`<line x1="${x+width*.23}" y1="${y+depth*.2}" x2="${x+width*.77}" y2="${y+depth*.2}"/>`,close];
   }

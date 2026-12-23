@@ -75,3 +75,10 @@ it('lists legacy ice maker separately with nominal minimum foot setting and no f
   expect(p.sourceNote).toContain('770〜800mm');
   expect(resolveAssetRenderProfile(p.id)).toEqual({shapeKey:'ice-maker-undercounter',placementMode:'floor'});
 });
+
+it('lists closed-door microwave separately with manufacturer nominal outer dimensions and countertop placement',()=>{
+  const p=FIXTURE_ASSET_PRESETS.find(p=>p.id==='hoshizaki-hmn18d')!;
+  expect([p.kind,p.widthMm,p.depthMm,p.heightMm]).toEqual(['custom',422,476,337]);
+  expect(p.sourceNote).toContain('330×310×175mm');
+  expect(resolveAssetRenderProfile(p.id)).toEqual({shapeKey:'microwave-counter',placementMode:'surface'});
+});

@@ -20,7 +20,7 @@ import type {
   ZoneKind,
 } from '../types';
 import { formatArea, zoneArea } from '../lib/geometry';
-import { FLOOR_WALL_GAPS_MM, CEILING_PANEL_PRESET_ID, ceilingPanelHostElevation, isCeilingPanelFixture, measureFloorFixturePair, canMeasureFloorFixtureWall, measureFloorFixtureWall, isFloorFixtureAlignmentReference, type FloorFixtureReferenceDatum, canPreciselyNudgeFixture, fixturePlacementBaseElevation, fixturePlacementMode, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable } from '../lib/fixturePlacement';
+import { FLOOR_WALL_GAPS_MM, CEILING_PANEL_PRESET_ID, ceilingPanelHostElevation, isCeilingPanelFixture, measureFloorFixturePair, canMeasureFloorFixtureWall, measureFloorFixtureWall, measureSurfaceFixtureSupport, isFloorFixtureAlignmentReference, type FloorFixtureReferenceDatum, canPreciselyNudgeFixture, fixturePlacementBaseElevation, fixturePlacementMode, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable } from '../lib/fixturePlacement';
 import { createZoneShapePreset2D, type ZoneShapePreset2D } from '../lib/zoneShapePresets2D';
 import { LengthInput } from './LengthInput';
 import { formatLengthInput, type LengthInputUnit } from '../lib/units';
@@ -191,6 +191,7 @@ export function Inspector({
   const supportOptions = fixture ? fixtures.filter(candidate => candidate.id !== fixture.id && candidate.levelId === fixture.levelId
     && isSupportFixture(candidate) && (fixturePlacementMode(candidate)==='floor' || hasGroundedGeometricSupport(candidate,fixtures))) : [];
   const selectedSupportFixture = resolveInspectorSupportFixture(fixture, fixtures);
+  const supportMeasurement=fixture?measureSurfaceFixtureSupport(fixture,fixtures):null;
   const obstacle = selection?.type === 'obstacle' ? obstacles.find((o) => o.id === selection.id) : undefined;
   const wall = selection?.type === 'wall' ? walls.find((item) => item.id === selection.id) : undefined;
   const opening = selection?.type === 'opening' ? openings.find((item) => item.id === selection.id) : undefined;
@@ -674,6 +675,20 @@ export function Inspector({
           ) : fixture.supportFixtureId ? (
             <p className="hint" role="status">支持什器を確認できません。設置先を見直してください。</p>
           ) : null}
+          {selectedCount===1&&supportMeasurement&&(
+            <div className="property-fields" role="status" aria-label="卓上支持寸法の確認">
+              <strong>{supportMeasurement.status==='missing'?'支持面未設定・仮配置':supportMeasurement.status==='invalid'?'支持関係未確認':'支持関係あり（幾何）'}</strong>
+              {supportMeasurement.bottomElevation!==null&&<span>機器FL下端 {formatLengthInput(supportMeasurement.bottomElevation,'mm')} mm</span>}
+              {supportMeasurement.margins&&<>
+                <span>外形包含：{supportMeasurement.containment==='overhang'?'はみ出しあり':supportMeasurement.containment==='touching'?'端面接触':'完全包含'}</span>
+                <span>最小天板端余白 {formatLengthInput(supportMeasurement.margins.minimum,'mm')} mm</span>
+                <div className="field-grid">
+                  {([['左','left'],['右','right'],['前','front'],['後','back']] as const).map(([label,key])=><span key={key}>{label} {formatLengthInput(supportMeasurement.margins![key],'mm')} mm</span>)}
+                </div>
+              </>}
+              <small className="hint">支持什器の回転後の前後左右を基準に矩形外形を測定。負値ははみ出しです。設計上の載置関係のみで、天板実形状・耐荷重・放熱・施工条件は確認しません。測定で設計は変わりません。</small>
+            </div>
+          )}
           {selectedCount===1&&measurementReferences.length>0&&(
             <div className="property-fields" aria-label="什器間の図面測定">
               <label className="field"><span>測定対象什器</span>

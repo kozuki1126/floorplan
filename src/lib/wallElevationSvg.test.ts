@@ -32,12 +32,16 @@ describe('authored wall elevation preview',()=>{
     expect(split.labels.map(label=>label.text)).toEqual(['4000 mm','3200 mm','0','1m']);
     const hybridSvg=svg.replace('概念展開図・施工/申請不可・JIS適合未認証','概念展開図・一部ベクター・他ラスタ・施工/申請不可・JIS未認証');
     const japanese=splitWallElevationVectors(hybridSvg,true)!;
-    expect(japanese.labels.filter(label=>label.font==='draft-jp').map(label=>label.text)).toEqual(['縮尺バー','概念展開図・一部ベクター・他ラスタ・施工/申請不可・JIS未認証']);
+    expect(japanese.labels.filter(label=>label.font==='draft-jp').map(label=>label.text)).toEqual(['縮尺バー','概念展開図・一部ベクター・他ラスタ・施工/申請不可・JIS未認証','壁展開図（試作）','FL±0',`A3 / 1:50 / ${snapped!.hostWallSide===1?'＋':'−'}側`]);
     expect(japanese.rasterSvg).not.toContain('data-role="elevation-scale-title"');
     expect(japanese.rasterSvg).not.toContain('data-role="elevation-preview-disclaimer"');
     const fallback=splitWallElevationVectors(hybridSvg,false)!;
     expect(fallback.labels.filter(label=>label.font==='draft-jp')).toHaveLength(0);
     expect(fallback.rasterSvg).toContain('data-role="elevation-scale-title"');
+    const unknown=splitWallElevationVectors(hybridSvg.replace('>壁展開図（試作）</text>','>未知ラベルXYZ</text>'),true)!;
+    expect(unknown.labels.filter(l=>l.font==='draft-jp')).toHaveLength(0);
+    expect(unknown.rasterSvg).toContain('>未知ラベルXYZ</text>');
+
 
     expect(split.labels.map(label=>label.angle)).toEqual([0,90,0,0]);
     expect(split.rasterSvg).not.toMatch(/data-role="(?:wall-length-label|wall-height-label|elevation-scale-start-label|elevation-scale-end-label)"/);

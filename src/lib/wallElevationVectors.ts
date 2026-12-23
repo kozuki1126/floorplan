@@ -143,18 +143,22 @@ export function splitWallElevationVectors(svg:string,enableJapaneseLabels=false)
     const japanese=[
       {node:one(bar.children,'elevation-scale-title'),role:'elevation-scale-title',text:'縮尺バー',x:398-barLength,y:32,size:3.2},
       {node:one(root.children,'elevation-preview-disclaimer'),role:'elevation-preview-disclaimer',text:'概念展開図・一部ベクター・他ラスタ・施工/申請不可・JIS未認証',x:20,y:280,size:4},
+      {node:one(root.children,'elevation-sheet-heading'),role:'elevation-sheet-heading',text:'壁展開図（試作）',x:20,y:18,size:6},
+      {node:one(root.children,'elevation-fl-label'),role:'elevation-fl-label',text:'FL±0',x:x-8.5,y:flY-2,size:3.2,anchor:'end'},
+      {node:one(root.children,'elevation-title-scale'),role:'elevation-title-scale',text:`A3 / 1:${den} / ${a['data-wall-side']==='1'?'＋':'−'}側`,x:403,y:280,size:4,anchor:'end'},
+
     ];
-    const valid=japanese.every(d=>{
+    const valid=(a['data-wall-side']==='1'||a['data-wall-side']==='-1')&&japanese.every(d=>{
       const n=d.node;
       return Boolean(n&&n.name==='text'&&n.children.length===1&&n.children[0]!.name==='#text'&&n.children[0]!.text===d.text
-        &&allowed(n,['data-role','x','y','font-size'])&&close(numeric(n,'x'),d.x)&&close(numeric(n,'y'),d.y)&&close(numeric(n,'font-size'),d.size));
+        &&allowed(n,['data-role','x','y','font-size','text-anchor'])&&(d.anchor?n.attributes['text-anchor']===d.anchor:n.attributes['text-anchor']===undefined)&&close(numeric(n,'x'),d.x)&&close(numeric(n,'y'),d.y)&&close(numeric(n,'font-size'),d.size));
     });
     if(valid){
       let count=0;
-      const shifted=rasterSvg.replace(/<text data-role="(?:elevation-scale-title|elevation-preview-disclaimer)"[^>]*>[^<]*<\/text>/g,()=>{count++;return '';});
-      if(count===2){
+      const shifted=rasterSvg.replace(/<text data-role="(?:elevation-scale-title|elevation-preview-disclaimer|elevation-sheet-heading|elevation-fl-label|elevation-title-scale)"[^>]*>[^<]*<\/text>/g,()=>{count++;return '';});
+      if(count===5){
         rasterSvg=shifted;
-        for(const d of japanese)labels.push({text:d.text,x:d.x,y:d.y,fontSizePt:d.size*72/25.4,align:'left',angle:0,font:'draft-jp'});
+        for(const d of japanese)labels.push({text:d.text,x:d.x,y:d.y,fontSizePt:d.size*72/25.4,align:d.anchor==='end'?'right':'left',angle:0,font:'draft-jp'});
       }
     }
   }

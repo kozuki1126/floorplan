@@ -387,7 +387,8 @@ export type FixtureShapeKey =
   | 'toilet-tankless-closed'
   | 'chair-counter-high'
   | 'aircon-cassette-panel'
-  | 'ice-maker-undercounter';
+  | 'ice-maker-undercounter'
+  | 'microwave-counter';
 
 export type FixturePlacementMode = 'floor' | 'surface' | 'ceiling' | 'wall';
 

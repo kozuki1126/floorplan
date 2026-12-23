@@ -87,6 +87,7 @@ import {
   createViewportEnvironmentResources,
   createArchitecturalEnvironmentTexture,
   createViewportFloorMaterial,
+  quietFastOakAlbedo,
   classifyWebglRendererName,
   configureImportedAssetTextureSampling,
   cutawayCastShadowForFade,
@@ -7473,6 +7474,8 @@ describe('published native-scale original model assets', () => {
     ['', 'ikea-stig-10498419-black-63-v0.1.1-near.glb', 'ikea-stig-10498419-black-63', .4, .42, .9, 'floor'],
     ['', 'hoshizaki-im25m2-v0.1.3-far.glb', 'hoshizaki-im25m2', .395, .45, .77, 'floor'],
     ['', 'hoshizaki-im25m2-v0.1.3-near.glb', 'hoshizaki-im25m2', .395, .45, .77, 'floor'],
+    ['', 'hoshizaki-hmn18d-v0.1.2-far.glb', 'hoshizaki-hmn18d', .422, .476, .337, 'surface'],
+    ['', 'hoshizaki-hmn18d-v0.1.2-near.glb', 'hoshizaki-hmn18d', .422, .476, .337, 'surface'],
   ] as const)('authenticates archived %s / %s and retains native scale', async (archive, member, presetId, width, depth, height, placementMode) => {
     const explicitRevision=/-v(\d+\.\d+\.\d+)-(?:near|far)\.glb$/.exec(member)?.[1];
     const buffer = archive ? await originalGlb(archive, member) : await (await getBuiltinAssetBlob(builtinAssetForPreset(presetId,member.endsWith('-near.glb')?'near':'far',explicitRevision)!.storageKey))!.arrayBuffer();
@@ -7524,7 +7527,7 @@ describe('published native-scale original model assets', () => {
         expect((base.material as THREE.MeshLambertMaterial).emissive.getHex()).toBe(0);
         expect(base.geometry.getAttribute('color')).toBe(before.get(base)!.geometry.getAttribute('color'));
       }
-      expect(imported.userData.fastBuiltinDraws).toBe(presetId==='hoshizaki-hr75bt3'&&manifest?.lod==='far'?4:({ 'hoshizaki-hr75bt3':25, 'maruzen-m822e':15, 'tanico-tre-pr-150':2, 'tanico-tre-wt180nb':2, 'hoshizaki-ssb48dt':26, 'maruzen-bsm1-126rn':3, 'ikea-sandsberg-09420394-black':3, 'ikea-sandsberg-chair-80605430-black':3, 'teraoka-web3800p-g3-customer104':4, 'hoshizaki-rts120std':6, 'okamura-63y6am-za75':1, 'tanico-tic-a2cpi':4, 'ikea-norden-70422394-white-one-leaf':2, 'storeexpress-61-809-53-2-white':3, 'toto-ls705-nw1':1, 'lixil-ybc-s40s-dv-s826-bw1':3, 'ikea-stig-10498419-black-63':2, 'hoshizaki-im25m2':2 })[presetId]);
+      expect(imported.userData.fastBuiltinDraws).toBe(presetId==='hoshizaki-hr75bt3'&&manifest?.lod==='far'?4:({ 'hoshizaki-hr75bt3':25, 'maruzen-m822e':15, 'tanico-tre-pr-150':2, 'tanico-tre-wt180nb':2, 'hoshizaki-ssb48dt':26, 'maruzen-bsm1-126rn':3, 'ikea-sandsberg-09420394-black':3, 'ikea-sandsberg-chair-80605430-black':3, 'teraoka-web3800p-g3-customer104':4, 'hoshizaki-rts120std':6, 'okamura-63y6am-za75':1, 'tanico-tic-a2cpi':4, 'ikea-norden-70422394-white-one-leaf':2, 'storeexpress-61-809-53-2-white':3, 'toto-ls705-nw1':1, 'lixil-ybc-s40s-dv-s826-bw1':3, 'ikea-stig-10498419-black-63':2, 'hoshizaki-im25m2':2, 'hoshizaki-hmn18d':4 })[presetId]);
       expect(imported.userData.fastBuiltinTransparentMeshes).toBe(presetId==='hoshizaki-ssb48dt'||presetId==='hoshizaki-rts120std'?2:0);
       expect(imported.userData.fastBuiltinRenderTriangles).toBe(presetId==='hoshizaki-ssb48dt'?272:presetId==='hoshizaki-rts120std'?308:imported.userData.importedAssetRenderedTriangleCount);
       expect(imported.userData.fastBuiltinBytes).toBe(buffer.byteLength);
@@ -7597,4 +7600,20 @@ it('distinguishes a retained previous frame from a pending or completed quality 
   expect(threeQualitySwitchPhase('editing:fast','viewing:fast','viewing:fast','viewing:fast')).toBe('retained');
   expect(threeQualitySwitchPhase('editing:fast','viewing:fast','viewing:fast','other')).toBe('switching');
   expect(threeQualitySwitchPhase('viewing:fast','viewing:fast','viewing:fast','')).toBe('ready');
+});
+
+
+it('rebuilds the fast oak albedo mip chain without changing canonical level zero or shared sources', () => {
+  const data=new Uint8Array([20,40,60,255,100,120,140,250,20,40,60,240,100,120,140,255]);
+  const original=new THREE.DataTexture(data,2,2);original.colorSpace=THREE.SRGBColorSpace;
+  const a=original.clone(),b=original.clone(), source=original.source;
+  quietFastOakAlbedo(a); quietFastOakAlbedo(b);
+  expect(original.source).toBe(source);expect(original.image.data).toBe(data);
+  expect(a.source).not.toBe(source);expect(b.source).toBe(a.source);
+  expect((a.mipmaps[0] as THREE.CompressedTextureMipmap).data).toBe(a.image.data);expect((a.mipmaps[0] as THREE.CompressedTextureMipmap).data).not.toBe(data);
+  expect((b.mipmaps[0] as THREE.CompressedTextureMipmap).data).toBe((a.mipmaps[0] as THREE.CompressedTextureMipmap).data);expect(a.mipmaps).toHaveLength(2);
+  expect(a.image.data![3]).toBe(255);expect(a.image.data![7]).toBe(250);
+  expect(a.generateMipmaps).toBe(false);expect(a.minFilter).toBe(THREE.LinearMipmapLinearFilter);
+  expect(a.image.data![0]).toBe(39);expect(a.image.data![4]).toBe(81);
+  a.dispose();b.dispose();original.dispose();
 });
