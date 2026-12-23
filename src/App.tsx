@@ -35,7 +35,7 @@ import {
 } from './lib/assetLibrary';
 import { validateAndStoreAssetFile } from './lib/assetValidation';
 import { authenticateVerifiedNativeAsset, hasVerifiedNativeAssetByteLength, type VerifiedNativeAsset } from './lib/verifiedImportRegistry';
-import { fixtureHeight, fixturePlacementMode, applyFixturePatch, detachChildren, isSupportFixture, isSurfacePlaceable, placeFixtureOnSupport } from './lib/fixturePlacement';
+import { fixtureHeight, fixturePlacementMode, applyFixturePatch, detachChildren, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable, placeFixtureOnSupport } from './lib/fixturePlacement';
 import { findFreeFixturePlacement, type FixturePlacementResult } from './lib/fixtureAutoPlacement';
 import { normalizeLevelPatch, selectionLevelId, type LevelEntityCollections } from './lib/levels';
 import {
@@ -423,6 +423,13 @@ export function verifiedNativeFixtureMismatch(asset: VerifiedNativeAsset, fixtur
   const near = (a: number, b: number) => Number.isFinite(a) && Math.abs(a-b)<=1+1e-9;
   if(mode===asset.placementMode && near(actual.width,expected.width) && near(actual.depth,expected.depth) && near(actual.height,expected.height))return null;
   return `実寸GLBと選択什器の寸法または設置方式が一致しません。GLB: ${expected.width}×${expected.depth}×${expected.height} mm / ${asset.placementMode}、什器: ${Math.round(actual.width)}×${Math.round(actual.depth)}×${Math.round(actual.height)} mm / ${mode}。既存の什器は変更していません。対応するプリセットを選択してください。`;
+}
+
+export function verifiedNativePlacementMismatch(asset: VerifiedNativeAsset, fixture: Fixture, fixtures: Fixture[]): string | null {
+  const mismatch = verifiedNativeFixtureMismatch(asset, fixture);
+  if (mismatch || asset.placementMode !== 'surface') return mismatch;
+  const unsupported = '卓上実寸GLBには同階の有効な支持面が必要です。対応プリセットを作業台等へ正しく配置してから読み込んでください。図面上の支持形状を確認する条件であり、メーカーの施工条件・耐荷重・安全性は認証していません。';
+  return hasGroundedGeometricSupport(fixture, fixtures) ? null : unsupported;
 }
 
 export type NewFixturePlacementDecision = { accepted: true } | { accepted: false; alert: AppDialogCopy };
@@ -1692,7 +1699,7 @@ export default function App() {
         if (live.levels.find((level) => level.id === targetLevelId)?.locked !== false) throw new Error('読み込み先の階がロック中または削除済みです');
         const fixture = live.fixtures.find((item) => item.id === targetFixtureId && item.levelId === targetLevelId);
         if (!fixture || fixture.locked) throw new Error('読み込み中に割り当て先の什器が削除またはロックされました');
-        const mismatch = verifiedNativeFixtureMismatch(verified, fixture);
+        const mismatch = verifiedNativePlacementMismatch(verified, fixture, live.fixtures);
         if (mismatch) throw new Error(mismatch);
       };
       assertVerifiedTarget();
@@ -1796,19 +1803,21 @@ export default function App() {
     const asset = initial.assets.find((item) => item.id === assetId && item.mimeType === 'model/gltf-binary');
     if (!asset) throw new Error('GLBアセットが見つかりません');
     if (selection?.type !== 'fixture') throw new Error('割り当て先の什器を選択してください');
-    if (hasVerifiedNativeAssetByteLength(asset.byteLength)) {
-      const blob=await getAssetBlob(asset.storageKey);
-      if(!blob)throw new Error('GLBアセット本体が見つかりません');
+    const blob=await getAssetBlob(asset.storageKey);
+    if(!blob)throw new Error('GLBアセット本体が見つかりません');
+    if (hasVerifiedNativeAssetByteLength(blob.size)) {
       const verified=await authenticateVerifiedNativeAsset(await blob.arrayBuffer());
       if(!appMountedRef.current || (interactionModeRef.current as InteractionMode)==='viewing' || activeLevelIdRef.current!==resolvedActiveLevelId) throw new Error('割り当て先の状態が変わりました');
       const live=presentRef.current;
       if(!live.assets.some(item=>item.id===asset.id&&item.storageKey===asset.storageKey) || live.levels.find(level=>level.id===resolvedActiveLevelId)?.locked!==false) throw new Error('割り当て先の状態が変わりました');
       const fixture=live.fixtures.find(item=>item.id===selection.id&&item.levelId===resolvedActiveLevelId);
       if(!fixture||fixture.locked)throw new Error('什器が変更またはロックされました');
-      const mismatch=verified&&verifiedNativeFixtureMismatch(verified,fixture);
+      const mismatch=verified&&verifiedNativePlacementMismatch(verified,fixture,live.fixtures);
       if(mismatch)throw new Error(mismatch);
     }
+    if (!appMountedRef.current || (interactionModeRef.current as InteractionMode)==='viewing' || activeLevelIdRef.current!==resolvedActiveLevelId) throw new Error('割り当て先の状態が変わりました');
     const current = presentRef.current;
+    if (!current.assets.some(item=>item.id===asset.id && item.storageKey===asset.storageKey) || current.levels.find(level=>level.id===resolvedActiveLevelId)?.locked!==false) throw new Error('割り当て先の状態が変わりました');
     const assigned = assignModelAssetToFixture(current, selection.id, assetId, resolvedActiveLevelId);
     if (!assigned) throw new Error('ロック中または別階の什器には割り当てられません');
     if (assigned.fixtures === current.fixtures && assigned.fixtureTypes === current.fixtureTypes) return;

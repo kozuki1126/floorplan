@@ -970,6 +970,15 @@ export function buildPlanSvg(document: FloorplanDocument, options: PlanSvgOption
   const shellPath = footprintPathData(footprintRegions, sx, sy);
   const footprintOuterPoints = footprintRegions.flatMap((region) => region.outer);
   const footprintBounds = polygonBounds(footprintOuterPoints);
+  // Witness origins are only valid when the exterior actually contains all four bounding-box corners.
+  const overallCorners = [
+    {x:footprintBounds.x,y:footprintBounds.y},
+    {x:footprintBounds.x+footprintBounds.width,y:footprintBounds.y},
+    {x:footprintBounds.x,y:footprintBounds.y+footprintBounds.depth},
+    {x:footprintBounds.x+footprintBounds.width,y:footprintBounds.y+footprintBounds.depth},
+  ];
+  const rectangularOverall=footprintRegions.length===1 && footprintRegions[0].outer.length===4
+    && overallCorners.every(corner=>footprintRegions[0].outer.some(point=>Math.abs(point.x-corner.x)<1e-6&&Math.abs(point.y-corner.y)<1e-6));
   const voidLayouts = footprintRegions.flatMap((region) => region.holes).map((hole, index) => {
     const center = polygonInteriorAnnotationPoint(hole);
     const width = Math.min(polygonBounds(hole).width * 0.86, 154 / scale);
@@ -1738,7 +1747,7 @@ export function buildPlanSvg(document: FloorplanDocument, options: PlanSvgOption
             Math.max(0.08, (OVERALL_DIMENSION_LINE_OFFSET_PX - 8) / scale),
           )
         : Math.max(0.24, awningProjection);
-      parts.push(`<line data-role="facade-bay-axis" data-facade-bay-id="${esc(bay.id)}" x1="${sx(point.x - edge.outwardNormal.x * 0.12)}" y1="${sy(point.y - edge.outwardNormal.y * 0.12)}" x2="${sx(point.x + edge.outwardNormal.x * outside)}" y2="${sy(point.y + edge.outwardNormal.y * outside)}" stroke="#6e5940" stroke-width="1.1"/>`);
+      parts.push(`<line data-role="facade-bay-axis" data-facade-bay-id="${esc(bay.id)}" x1="${sx(point.x - edge.outwardNormal.x * 0.12)}" y1="${sy(point.y - edge.outwardNormal.y * 0.12)}" x2="${sx(point.x + edge.outwardNormal.x * outside)}" y2="${sy(point.y + edge.outwardNormal.y * outside)}" stroke="#6e5940" stroke-width="1.1"${facadeUsesBottomRail && rectangularOverall ? ' stroke-dasharray="2 2"' : ''}/>`);
     });
     const labelPoint = pointAt(edge.length / 2);
     const labelPointPx = { x: sx(labelPoint.x), y: sy(labelPoint.y) };
@@ -2047,11 +2056,15 @@ export function buildPlanSvg(document: FloorplanDocument, options: PlanSvgOption
   parts.push(
     `<g data-role="overall-dimensions" data-dimension-unit="mm" stroke="#57636a" stroke-width="1.2" fill="none">`,
     `<line data-role="frontage-dimension-line" x1="${footprintLeft}" y1="${dimY}" x2="${footprintRight}" y2="${dimY}"/>`,
-    `<line x1="${footprintLeft}" y1="${dimY - 6}" x2="${footprintLeft}" y2="${dimY + 6}"/>`,
-    `<line x1="${footprintRight}" y1="${dimY - 6}" x2="${footprintRight}" y2="${dimY + 6}"/>`,
+    ...[footprintLeft,footprintRight].flatMap(x=>rectangularOverall?[
+      `<line data-role="frontage-dimension-witness" x1="${x}" y1="${footprintBottom+4}" x2="${x}" y2="${dimY+6}" stroke-width="0.8"/>`,
+      `<line data-role="frontage-dimension-tick" x1="${x-4}" y1="${dimY+4}" x2="${x+4}" y2="${dimY-4}" stroke-width="1.4"/>`,
+    ]:[`<line x1="${x}" y1="${dimY-6}" x2="${x}" y2="${dimY+6}"/>`]),
     `<line data-role="depth-dimension-line" x1="${dimX}" y1="${footprintTop}" x2="${dimX}" y2="${footprintBottom}"/>`,
-    `<line x1="${dimX - 6}" y1="${footprintTop}" x2="${dimX + 6}" y2="${footprintTop}"/>`,
-    `<line x1="${dimX - 6}" y1="${footprintBottom}" x2="${dimX + 6}" y2="${footprintBottom}"/>`,
+    ...[footprintTop,footprintBottom].flatMap(y=>rectangularOverall?[
+      `<line data-role="depth-dimension-witness" x1="${footprintLeft-4}" y1="${y}" x2="${dimX-6}" y2="${y}" stroke-width="0.8"/>`,
+      `<line data-role="depth-dimension-tick" x1="${dimX-4}" y1="${y+4}" x2="${dimX+4}" y2="${y-4}" stroke-width="1.4"/>`,
+    ]:[`<line x1="${dimX-6}" y1="${y}" x2="${dimX+6}" y2="${y}"/>`]),
     `</g>`,
     `<text data-role="frontage-dimension" data-dimension-unit="mm" data-dimension-value-mm="${footprintWidthMm}" x="${(footprintLeft + footprintRight) / 2}" y="${footprintBottom + OVERALL_DIMENSION_TEXT_OFFSET_PX}" text-anchor="middle" font-size="16" fill="#3a444a">外形幅 ${footprintWidthMm}</text>`,
     `<text data-role="depth-dimension" data-dimension-unit="mm" data-dimension-value-mm="${footprintDepthMm}" x="${dimX - 14}" y="${(footprintTop + footprintBottom) / 2}" text-anchor="middle" font-size="16" fill="#3a444a" transform="rotate(-90 ${dimX - 14} ${(footprintTop + footprintBottom) / 2})">外形奥行 ${footprintDepthMm}</text>`,

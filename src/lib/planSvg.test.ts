@@ -1415,3 +1415,32 @@ describe('preview-only zoning pattern identity', () => {
     expect(grayscalePlanPreview(source)).toBe(preview);
   });
 });
+
+describe('rectangular overall dimension witness and line hierarchy',()=>{
+  it('distinguishes dimension witnesses and ticks from facade bay marks without changing scale',()=>{
+    const svg=buildPlanSvg(floorplan());
+    const lines=(role:string)=>Array.from(svg.matchAll(new RegExp(`<line data-role="${role}"[^>]*>`,'g')),m=>m[0]);
+    const n=(tag:string,attr:string)=>Number(tag.match(new RegExp(`\\s${attr}="([^"]+)"`))?.[1]);
+    const frontage=lines('frontage-dimension-line')[0],depthLine=lines('depth-dimension-line')[0];
+    const dimY=n(frontage,'y1'),dimX=n(depthLine,'x1'),left=n(frontage,'x1'),right=n(frontage,'x2'),top=n(depthLine,'y1'),bottom=n(depthLine,'y2');
+    const denominator=Number(svg.match(/data-scale-denominator="([^"]+)"/)?.[1]);
+    expect((right-left)*420/1400).toBeCloseTo(10000/denominator,6);
+    expect((bottom-top)*420/1400).toBeCloseTo(8000/denominator,6);
+    const fw=lines('frontage-dimension-witness'),dw=lines('depth-dimension-witness');
+    expect(fw).toHaveLength(2);expect(dw).toHaveLength(2);
+    fw.forEach((tag,i)=>{expect(n(tag,'x1')).toBeCloseTo([left,right][i],6);expect(n(tag,'x2')).toBeCloseTo(n(tag,'x1'),6);expect(n(tag,'y1')).toBeCloseTo(bottom+4,6);expect(n(tag,'y2')).toBeCloseTo(dimY+6,6);expect(n(tag,'stroke-width')).toBe(.8);});
+    dw.forEach((tag,i)=>{expect(n(tag,'y1')).toBeCloseTo([top,bottom][i],6);expect(n(tag,'y2')).toBeCloseTo(n(tag,'y1'),6);expect(n(tag,'x1')).toBeCloseTo(left-4,6);expect(n(tag,'x2')).toBeCloseTo(dimX-6,6);});
+    for(const axis of ['frontage','depth']){
+      const ticks=lines(axis+'-dimension-tick');expect(ticks).toHaveLength(2);
+      for(const tag of ticks){expect(n(tag,'x2')-n(tag,'x1')).toBeCloseTo(8,6);expect(n(tag,'y2')-n(tag,'y1')).toBeCloseTo(-8,6);expect(n(tag,'stroke-width')).toBe(1.4);}
+    }
+    expect(lines('facade-bay-axis').length).toBeGreaterThan(0);
+    lines('facade-bay-axis').forEach(tag=>{expect(tag).toContain('stroke-dasharray="2 2"');expect(dimY-Math.max(n(tag,'y1'),n(tag,'y2'))).toBeGreaterThanOrEqual(8-1e-6);});
+  });
+});
+
+it('does not assume rectangular witness origins for an L-shaped shell',()=>{
+  const svg=buildPlanSvg(floorplan({project:{...project,shellPolygon:[{x:0,y:0},{x:4,y:0},{x:4,y:4},{x:10,y:4},{x:10,y:8},{x:0,y:8}]}}));
+  expect(svg).not.toContain('data-role="frontage-dimension-witness"');
+  expect(svg).not.toContain('data-role="depth-dimension-witness"');
+});

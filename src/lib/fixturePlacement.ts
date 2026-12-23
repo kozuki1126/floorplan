@@ -230,3 +230,23 @@ export function detachChildren(fixtures: Fixture[], supportId: string, levelId?:
 function round3(value: number): number {
   return Math.round(value * 1000) / 1000;
 }
+
+/** Known native tabletop display models require a grounded geometric support chain.
+ * This only proves a scene relationship, not structural capacity or installation safety.
+ * General authored surface fixtures retain their existing editing behavior.
+ */
+export function hasGroundedGeometricSupport(fixture: Fixture, fixtures: Fixture[]): boolean {
+  if (fixturePlacementMode(fixture)!=='surface') return false;
+  const visited=new Set<string>();
+  let child=fixture;
+  while(fixturePlacementMode(child)==='surface'){
+    if(visited.has(child.id)||!child.supportFixtureId)return false;
+    visited.add(child.id);
+    const support=fixtures.find(item=>item.id===child.supportFixtureId);
+    if(!support||!isValidFixtureSupport(fixtures,child,support))return false;
+    const height=fixtureHeight(support);
+    if(!Number.isFinite(height)||height<=0)return false;
+    child=support;
+  }
+  return fixturePlacementMode(child)==='floor';
+}

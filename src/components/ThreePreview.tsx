@@ -13,7 +13,7 @@ import { resolveAssetRenderProfile } from '../data/fixtureAssets';
 import { OBSTACLE_KINDS } from '../data/obstacles';
 import { pointInPolygon, shellPolygon, snapValue, zoneArea, zoneCentroid, zonePolygon } from '../lib/geometry';
 import { normalizeProjectFootprintV4, resolveFootprintSetV4 } from '../lib/projectFootprintV4';
-import { fixturePlacementBaseElevation, fixturePlacementMode } from '../lib/fixturePlacement';
+import { fixturePlacementBaseElevation, fixturePlacementMode, hasGroundedGeometricSupport } from '../lib/fixturePlacement';
 import { createGltfCompatibleMaterial, exportDrawableDataTexture } from '../lib/gltfMaterialCompatibility';
 import { deduplicateEmbeddedGlbImages } from '../lib/glbImageDedup';
 import { snapFixturePosition, snapRectPosition } from '../lib/magnetSnap';
@@ -216,7 +216,9 @@ export function threeQualitySwitchPhase(
   committedKey: string,
   releasedKey: string,
   requestedKey: string,
-): 'ready' | 'switching' {
+  retainedFailureKey = '',
+): 'ready' | 'switching' | 'retained' {
+  if (retainedFailureKey && retainedFailureKey === requestedKey) return 'retained';
   return committedKey === requestedKey && releasedKey === requestedKey ? 'ready' : 'switching';
 }
 
@@ -2962,6 +2964,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
   const [releasedQualityStateKey, setReleasedQualityStateKey] = useState(qualityStateKey);
   const [enhancedQualityStateKey, setEnhancedQualityStateKey] = useState(() => initialProgressiveDetailed ? '' : qualityStateKey);
   const [coreSceneReadyKey, setCoreSceneReadyKey] = useState('');
+  const [retainedFailureKey, setRetainedFailureKey] = useState('');
   const singlePassDetailedRequested = shouldBuildDetailedSceneInSinglePass(renderingPolicy);
   const progressiveCoreRequested = renderingPolicy.intent === 'viewing'
     && effectiveLod === 'detailed'
@@ -3037,11 +3040,13 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
       if (qualityStateKeyRef.current === settledFastKey) setRenderLod('detailed');
     });
   };
-  const qualitySwitchPending = threeQualitySwitchPhase(
+  const qualitySwitchPhase = threeQualitySwitchPhase(
     committedQualityStateKey,
     releasedQualityStateKey,
     qualityStateKey,
-  ) === 'switching';
+    retainedFailureKey,
+  );
+  const qualitySwitchPending = qualitySwitchPhase === 'switching';
   const visualizationStagingActive = effectiveLod === 'detailed'
     && renderingPolicy.features.decorativeDetails
     && viewTemplateAllowsVisualizationStaging(effectiveViewSettings.template);
@@ -3383,6 +3388,12 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
           `${pending.renderingPolicy.intent}:${fallbackLod}:${pending.renderingPolicy.effectiveViewSettings.template}`,
         );
         setRenderLod(fallbackLod);
+      } else if (buildStage === 'failed' && pending.key === qualityStateKeyRef.current && hasRenderableModelContent(pending.previousModelRoot)) {
+        // The failed fast candidate has no lower LOD to request. Keep the last
+        // successfully rendered scene without masquerading as a completed switch.
+        pendingQualityFallbackNoticeRef.current = null;
+        renderer.domElement.dataset.qualityFallback = 'retained-previous-frame';
+        setRetainedFailureKey(pending.key);
       }
     };
     const commitPendingQualityResources = (pending: PendingQualityFrameSwap) => {
@@ -3595,6 +3606,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
         renderer.domElement.dataset.qualityStage = pending.stage;
         renderer.domElement.dataset.qualityBuildStage = 'rendered';
         renderer.domElement.dataset.renderedQualityKey = pending.key;
+        setRetainedFailureKey('');
         if (pending.stage === 'detailed-core') {
           setCoreSceneReadyKey(pending.key);
           // The requested detailed geometry has now survived a real WebGL render. Treat that core
@@ -3875,6 +3887,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
       delete renderer.domElement.dataset.qualityFallback;
       setQualityFallbackNotice(null);
     }
+    setRetainedFailureKey('');
     const stage = renderedQualityStageForPolicy(
       sceneRenderingPolicy,
       progressiveCoreActive,
@@ -4038,6 +4051,10 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
         setEnhancedQualityStateKey('');
         setReleasedQualityStateKey(`${sceneRenderingPolicy.intent}:fast:${sceneViewSettings.template}`);
         setRenderLod('fast');
+      } else if (qualityStateKey === qualityStateKeyRef.current && hasRenderableModelContent(modelRoot)) {
+        pendingQualityFallbackNoticeRef.current = null;
+        renderer.domElement.dataset.qualityFallback = 'retained-previous-frame';
+        setRetainedFailureKey(qualityStateKey);
       }
       invalidateRef.current();
       console.error(message, error);
@@ -5603,7 +5620,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
       className="three-panel"
       aria-label="3D店舗プレビュー"
       aria-busy={qualitySwitchPending || sceneReadinessStatus.pending > 0}
-      data-quality-state={qualitySwitchPending ? 'switching' : 'ready'}
+      data-quality-state={qualitySwitchPhase}
     >
       <div
         ref={containerRef}
@@ -5659,6 +5676,11 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
         {qualitySwitchPending && (
           <span className="model-asset-badge" role="status" aria-live="polite" aria-atomic="true" data-quality-switch-feedback="pending">
             3D品質を切替中…
+          </span>
+        )}
+        {qualitySwitchPhase === 'retained' && (
+          <span className="model-asset-badge" role="status" aria-live="polite" aria-atomic="true" data-quality-retained-notice="true" style={{maxWidth:'min(390px, 70vw)',whiteSpace:'normal'}}>
+            新しい描画を確定できず、前回の表示を保持しています。モード切替で再試行できます。
           </span>
         )}
         {sceneReadinessLabel && (
@@ -15195,7 +15217,8 @@ export function updateLightingRig(
   const visibleRadius = Math.max(1, ...boundsCorners(bounds).map((corner) => corner.distanceTo(activeTarget)));
   const beautyView = template === 'presentation' || template === 'walkthrough';
   const hemisphere = root.getObjectByName('Lighting_Hemisphere') as THREE.HemisphereLight | undefined;
-  if (hemisphere) hemisphere.intensity = beautyView ? THREE_VISUAL_PROFILE.hemisphereIntensity : 0.25;
+  // Retain the directional key; give work-mode shaded surfaces a bounded fill floor.
+  if (hemisphere) hemisphere.intensity = beautyView ? THREE_VISUAL_PROFILE.hemisphereIntensity : 0.44;
   const sun = root.getObjectByName('Lighting_Sun') as THREE.DirectionalLight | undefined;
   const sunTarget = root.getObjectByName('Lighting_SunTarget');
   if (sun && sunTarget) {
@@ -15243,7 +15266,7 @@ export function updateLightingRig(
   const fill = root.getObjectByName('Lighting_Fill') as THREE.DirectionalLight | undefined;
   const fillTarget = root.getObjectByName('Lighting_FillTarget');
   if (fill) {
-    fill.intensity = beautyView ? THREE_VISUAL_PROFILE.fillIntensity : 0.19;
+    fill.intensity = beautyView ? THREE_VISUAL_PROFILE.fillIntensity : 0.34;
     fill.position.set(activeTarget.x - extent * 0.72 - 4, activeTarget.y + extent * 0.46 + 6, activeTarget.z - extent * 0.58 - 4);
     if (fillTarget) {
       fillTarget.position.copy(activeTarget);
@@ -15492,8 +15515,8 @@ type GhostStyle = { key: string; opacityScale: number; minimumOpacity: number; m
 function ghostStyle(delta: number, distanceBucket: number, isLineLike: boolean, isCeiling: boolean): GhostStyle {
   const above = delta > 0.05;
   const distanceFade = 1 / (1 + (distanceBucket - 1) * 0.32);
-  const baseScale = isLineLike ? (above ? 0.12 : 0.18) : isCeiling ? (above ? 0.022 : 0.05) : (above ? 0.052 : 0.088);
-  const maximumOpacity = isLineLike ? (above ? 0.14 : 0.2) : isCeiling ? (above ? 0.026 : 0.06) : (above ? 0.06 : 0.1);
+  const baseScale = isLineLike ? (above ? 0.16 : 0.21) : isCeiling ? (above ? 0.022 : 0.05) : (above ? 0.052 : 0.088);
+  const maximumOpacity = isLineLike ? (above ? 0.18 : 0.23) : isCeiling ? (above ? 0.026 : 0.06) : (above ? 0.06 : 0.1);
   return {
     key: `${above ? 'above' : 'below'}:${distanceBucket}:${isLineLike ? 'line' : isCeiling ? 'ceiling' : 'solid'}`,
     opacityScale: baseScale * distanceFade,
@@ -15530,7 +15553,10 @@ function createGhostMaterial(material: THREE.Material, style: GhostStyle): THREE
   ghost.toneMapped = false;
   ghost.colorWrite = true;
   const colored = ghost as THREE.Material & { color?: THREE.Color; emissive?: THREE.Color; roughness?: number; metalness?: number; transmission?: number };
-  if (colored.color) colored.color.lerp(new THREE.Color('#91a09c'), 0.76);
+  if (colored.color) {
+    if (style.key.endsWith(':line')) colored.color.set('#b7d0cc');
+    else colored.color.lerp(new THREE.Color('#91a09c'), 0.76);
+  }
   if (colored.emissive) colored.emissive.multiplyScalar(0.15);
   if (typeof colored.roughness === 'number') colored.roughness = Math.max(0.82, colored.roughness);
   if (typeof colored.metalness === 'number') colored.metalness *= 0.18;
@@ -15869,6 +15895,9 @@ export function createImportedFixtureRoot(
   if (verified && (nativeScale === null || fixturePlacementMode(fixture) !== verified.placementMode)) {
     // Retain measured proxy instead of silently shrinking a recognized model or using a different mounting mode.
     throw new Error('実寸GLBと配置寸法・設置方式が一致しません。原寸モデルの代わりに計測用プロキシを維持します。');
+  }
+  if (verified?.placementMode === 'surface' && !hasGroundedGeometricSupport(fixture, fixtures)) {
+    throw new Error('卓上実寸GLBの有効な支持面がありません。計測用プロキシを維持します。施工条件は未認証です。');
   }
   const scale = verified ? 1 : Math.min(
     fixture.width / Math.max(size.x, 0.001),

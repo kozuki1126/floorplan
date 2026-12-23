@@ -7029,16 +7029,19 @@ describe('published native-scale original model assets', () => {
     const source = await parseImportedGltfBuffer(buffer);
     const project = createDefaultProject('retail');
     const levels: Level[] = [{ id: 'active', name: 'Active', elevation: 0, height: 3.2, locked: false }];
-    const fixture: Fixture = { ...createFixture('custom', 2, 3, 'active'), width, depth, height, placementMode, rotation: 90 };
+    const support: Fixture = { ...createFixture('table4', 2, 3, 'active'), id: 'native-test-support', width:2, depth:2, x:1, y:2, height:.85, rotation:0 };
+    const fixture: Fixture = { ...createFixture('custom', 2, 3, 'active'), width, depth, height, placementMode, rotation: 90, ...(placementMode==='surface'?{supportFixtureId:support.id}:{}) };
+    const fixtureList = placementMode==='surface'?[fixture,support]:[fixture];
     const type: FixtureTypeDefinition = { id:'type-test',name:'Native',width,depth,height,assetModelId:'asset-test',frontClearance:0,sideClearance:0,utilities:[] };
     const asset: AssetModel = { id:'asset-test',name:member,mimeType:'model/gltf-binary',storageKey:'test',byteLength: buffer.byteLength,updatedAt:'2026-12-23' };
-    const imported = createImportedFixtureRoot(source, fixture, type, asset, project, levels, [fixture], []);
+    const imported = createImportedFixtureRoot(source, fixture, type, asset, project, levels, fixtureList, []);
     expect(imported.userData).toMatchObject({
       importedAssetUniformScaleMicrounits: 1000000, importedAssetScalePolicy:'manufacturer-envelope-native',
       importedAssetVerifiedPresetId: presetId, importedAssetInstallationStatus:'unverified',
       importedAssetFittedSizeMm:{width: Math.round(width*1000), depth: Math.round(depth*1000),height: Math.round(height*1000)}
     });
-    expect(() => createImportedFixtureRoot(source, {...fixture,width:width-0.01}, type, asset, project, levels, [fixture], [])).toThrow('実寸GLB');
+    expect(() => createImportedFixtureRoot(source, {...fixture,width:width-0.01}, type, asset, project, levels, fixtureList, [])).toThrow('実寸GLB');
+    if(placementMode==='surface')expect(()=>createImportedFixtureRoot(source,{...fixture,supportFixtureId:undefined},type,asset,project,levels,[fixture],[])).toThrow('支持面');
     expect(() => createImportedFixtureRoot(source, {...fixture,placementMode:placementMode==='surface'?'floor':'surface'}, type, asset, project, levels, [fixture], [])).toThrow('実寸GLB');
     const modified=buffer.slice(0); const bytes = new Uint8Array(modified); bytes[bytes.length-1] ^= 1;
     expect(await authenticateVerifiedNativeAsset(modified)).toBeNull();
@@ -7051,4 +7054,50 @@ describe('published native-scale original model assets', () => {
     expect(custom.userData.importedAssetUniformScaleMicrounits).not.toBe(1000000);
     disposeTree(imported); disposeTree(custom); disposeTree(source);
   });
+});
+
+describe('work-mode lighting and inactive-level context readability',()=>{
+  it('improves work fill without introducing a new light or changing beauty lighting',()=>{
+    const project=createDefaultProject('restaurant'),rig=createLightingRig(project,4096);
+    updateLightingRig(rig,project,true,4096,'presentation');
+    const sun=rig.getObjectByName('Lighting_Sun') as THREE.DirectionalLight;
+    const fill=rig.getObjectByName('Lighting_Fill') as THREE.DirectionalLight;
+    const hemisphere=rig.getObjectByName('Lighting_Hemisphere') as THREE.HemisphereLight;
+    const beauty=[sun.intensity,fill.intensity,hemisphere.intensity];const lights=rig.children.filter(x=>x instanceof THREE.Light).length;
+    updateLightingRig(rig,project,false,4096,'work');
+    expect([sun.intensity,fill.intensity,hemisphere.intensity]).toEqual([1.68,.34,.44]);
+    expect(rig.children.filter(x=>x instanceof THREE.Light)).toHaveLength(lights);
+    expect(sun.castShadow).toBe(false);
+    updateLightingRig(rig,project,true,4096,'presentation');
+    expect([sun.intensity,fill.intensity,hemisphere.intensity]).toEqual(beauty);
+    disposeTree(rig);
+  });
+  it('keeps ghost lines distinct and restores authored line colors/opacity for active and all',()=>{
+    const modelRoot=new THREE.Group(),helperRoot=new THREE.Group();
+    const below=levelRoot('below',0),active=levelRoot('active',3),above=levelRoot('above',6),distant=levelRoot('distant',12);
+    function line(root:THREE.Group){
+      const original=new THREE.LineBasicMaterial({color:'#314152'});
+      const l=new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3(1,1,1)]),original);
+      root.add(l);return {l,original};
+    }
+    const a=line(active),b=line(below),u=line(above),far=line(distant);
+    modelRoot.add(below,active,above,distant);
+    const state=createLevelPresentationState();
+    applyLevelPresentation(modelRoot,helperRoot,'active','ghost',state);
+    expect((b.l.material as THREE.LineBasicMaterial).opacity).toBeCloseTo(.21);
+    expect((u.l.material as THREE.LineBasicMaterial).opacity).toBeCloseTo(.16);
+    expect((far.l.material as THREE.LineBasicMaterial).opacity).toBeLessThan(.16);
+    expect((u.l.material as THREE.LineBasicMaterial).color.getHexString()).toBe('b7d0cc');
+    expect((u.l.material as THREE.LineBasicMaterial).depthWrite).toBe(false);
+    expect(a.l.material).toBe(a.original);
+    applyLevelPresentation(modelRoot,helperRoot,'active','all',state);
+    for(const item of [a,b,u,far]){expect(item.l.material).toBe(item.original);expect(item.original.color.getHexString()).toBe('314152');expect(item.original.opacity).toBe(1);}
+    restoreLevelPresentation(state);disposeTree(modelRoot);
+  });
+});
+
+it('distinguishes a retained previous frame from a pending or completed quality switch',()=>{
+  expect(threeQualitySwitchPhase('editing:fast','viewing:fast','viewing:fast','viewing:fast')).toBe('retained');
+  expect(threeQualitySwitchPhase('editing:fast','viewing:fast','viewing:fast','other')).toBe('switching');
+  expect(threeQualitySwitchPhase('viewing:fast','viewing:fast','viewing:fast','')).toBe('ready');
 });

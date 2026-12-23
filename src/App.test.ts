@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { createFixtureFromPreset, findAssetPreset } from './data/fixtureAssets';
 import type { VerifiedNativeAsset } from './lib/verifiedImportRegistry';
+import { createFixture } from './data/fixtures';
 import { createDefaultProject } from './data/templates';
 import { authorFootprintRingForLevelV4 } from './lib/footprintAuthoring2D';
 import type { VerticalConnectionPlacementResult } from './lib/verticalConnectionPlacement';
@@ -10,6 +11,7 @@ import {
   decideVerticalConnectionPlacement,
   decideNewFixturePlacement,
   verifiedNativeFixtureMismatch,
+  verifiedNativePlacementMismatch,
   deriveInitialWorkspaceLayout,
   deriveWorkspaceSplitOrientation,
   deriveThreePreviewMountPolicy,
@@ -242,5 +244,25 @@ describe('verified native asset authoring constraints',()=>{
     expect(verifiedNativeFixtureMismatch(manifest,{...fixture,width:.752})).toContain('一致しません');
     expect(verifiedNativeFixtureMismatch(manifest,{...fixture,placementMode:'surface'})).toContain('一致しません');
     expect(fixture.width).toBe(.75);
+  });
+});
+
+describe('verified surface native asset support',()=>{
+  const asset:VerifiedNativeAsset={presetId:'maruzen-m822e',revision:'0.1.1',lod:'near',sha256:'b20ac86e93711d9b4f05482e83f007770b82209912afe699adfd6037ad17579f',byteLength:247904,placementMode:'surface',dimensionsMm:{width:600,depth:320,height:164},fidelity:{dimensions:'manufacturer-listing-verified'},coordinateSystem:{anchor:'support-plane-centered'}};
+  const parent={...createFixture('table4',2,2),id:'support',x:1.5,y:1.5,width:1,depth:1,height:.85,rotation:0};
+  const child={...createFixtureFromPreset(findAssetPreset(asset.presetId)!,2,2),supportFixtureId:parent.id};
+  it('admits an unchanged supported preset',()=>{
+    expect(verifiedNativePlacementMismatch(asset,child,[parent,child])).toBeNull();
+    expect(child.supportFixtureId).toBe(parent.id);
+  });
+  it('rejects missing, non-existent or overhanging supports',()=>{
+    for(const altered of [{...child,supportFixtureId:undefined},{...child,supportFixtureId:'missing'},{...child,x:2.4}]){
+      expect(verifiedNativePlacementMismatch(asset,altered,[parent,altered])).toContain('有効な支持面');
+    }
+  });
+  it('rejects other-level, demolished, zero-height or ungrounded supports',()=>{
+    for(const altered of [{...parent,levelId:'level_upper'},{...parent,phase:'demolish' as const},{...parent,height:0},{...parent,placementMode:'surface' as const}]){
+      expect(verifiedNativePlacementMismatch(asset,child,[altered,child])).toContain('有効な支持面');
+    }
   });
 });
