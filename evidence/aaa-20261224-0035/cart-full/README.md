@@ -1,0 +1,4 @@
+# Actual SwiftShader lightweight cart review
+- Open two-tier rails, tilted support frame, handle and all wheel silhouettes readable; no basket body or filled shelf inferred. Oak top boards remain readable.
+- Strict visual review: thin rails alias, gray powder-coated frame appears uniform and flat, black casters coarse facets, no convincing polymer or coated-metal material separation/reflectance. Contact shadow weak. No manufacturer photo parity, native hardware, high-quality tier, material authenticity or AAA production claim.
+- Raw near 3128tri, XYZ521×951×571mm float tolerance, FL0. 8 checks pass: rear and front lower arms, 4 floor wheel contacts, 4 nominal 100×32 wheels, 6 upper and 6 lower support rays, 3 genuinely open centers, 3 handle951 rays. Raw source +Z orientation via explicit wrapper inverse. Static open cart only: no basket stack, mechanical use, rolling/brakes, load, tipping, product fit, installation or safety certification.

@@ -1,0 +1,4 @@
+# Exact single floor fixture duplicate at projected edge gap
+- Shared final snapshot SHA0170563aea251fd9e57593688ed2225de111e4ee8fb3453f526656acb1e02ca5.
+- Actual 2D: cart at persisted37.125° existing phase. Invalid123.45mm input refused; right123.4mm blocked by YG, no mutation. Left123.4mm exact, independent projected gap123.39999999999995mm, new ID and phase new, original and other fixtures unchanged, Y/rotation/size/type/native asset reference shared. No support links inherited; one Undo restores exact authored JSON; JS0. Misclassified cart counter excluded as support.
+- Standalone unlocked floor only, no hosted/child dependencies. Explicit direction and 0–3000mm at 0.1mm precision. Exact final planar footprint, wall/peer/obstacle/core/void check, no search or clearance relaxation, not movement path, service clearance, load or installation/safety certification.
