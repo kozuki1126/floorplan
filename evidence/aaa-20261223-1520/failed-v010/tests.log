@@ -1,0 +1,47 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> floorplan@3.0.0 test
+> node scripts/check-doc-links.mjs && vitest run
+
+Documentation links: 53 indexes checked, 0 broken.
+
+ RUN  v4.1.10 /tmp/floorplan-20261223/repo
+
+ ❯ src/components/ThreePreview.test.ts (187 tests | 2 failed) 72945ms
+     × materializes authored stairs, elevator shafts/doors and facade components into the shared viewport/GLB scene graph 5478ms
+     × authenticates archived  / ikea-sandsberg-chair-80605430-black-far.glb and retains native scale 340ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/ThreePreview.test.ts > ThreePreview multi-level presentation > materializes authored stairs, elevator shafts/doors and facade components into the shared viewport/GLB scene graph
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/components/ThreePreview.test.ts:538:3
+    536|
+    537| describe('ThreePreview multi-level presentation', () => {
+    538|   it('materializes authored stairs, elevator shafts/doors and facade c…
+       |   ^
+    539|     const project = createDefaultProject('retail');
+    540|     const levels: Level[] = [
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/components/ThreePreview.test.ts > published native-scale original model assets > authenticates archived  / ikea-sandsberg-chair-80605430-black-far.glb and retains native scale
+Error: 実寸GLBと配置寸法・設置方式が一致しません。原寸モデルの代わりに計測用プロキシを維持します。
+ ❯ createImportedFixtureRoot src/components/ThreePreview.tsx:16119:11
+    16117|   if (verified && (nativeScale === null || fixturePlacementMode(fixtur…
+    16118|     // Retain measured proxy instead of silently shrinking a recognize…
+    16119|     throw new Error('実寸GLBと配置寸法・設置方式が一致しません。原寸モデルの代わりに計測用プロキシを維持します。');
+       |           ^
+    16120|   }
+    16121|   if (verified?.placementMode === 'surface' && !hasGroundedGeometricSu…
+ ❯ src/components/ThreePreview.test.ts:7206:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 80 passed (81)
+      Tests  2 failed | 1105 passed (1107)
+   Start at  15:23:44
+   Duration  88.05s (transform 56.01s, setup 0ms, import 146.55s, tests 175.52s, environment 109ms)
+
