@@ -527,10 +527,30 @@ describe('full-document drawing exporters', () => {
     expect(groundDxf).toContain('FACADE_BAY');
     expect(groundDxf).toContain('FACADE_AWNING');
     expect(groundDxf).toContain('FACADE_ID facade-design-');
-    expect(groundTexts).toContain('FACADE_MATERIAL porcelain GLASS neutral SIGN FLAGSHIP 2026 SIGN_LIGHT backlit SIGN_H 455MM SIGN_FIT 1000PERMILLE');
-    expect(upperTexts).toContain('FACADE_MATERIAL porcelain GLASS neutral SIGN NONE');
-    expect(groundTexts.some((value) => value.includes('STOREY_ROLE base'))).toBe(true);
-    expect(upperTexts.some((value) => value.includes('STOREY_ROLE top'))).toBe(true);
+    expect(groundTexts.join(' ')).toContain('MATERIAL porcelain / GLASS neutral');
+    expect(groundTexts.join(' ')).toContain('SIGN FLAGSHIP 2026 / LIGHT-backlit H455MM / FIT1000PERMILLE');
+    expect(upperTexts.join(' ')).toContain('MATERIAL porcelain / GLASS neutral SIGN NONE');
+    const primaryFields=(source:string)=>{
+      const grouped=new Map<string,{part:number;total:number;hex:string}[]>();
+      for(const value of dxfComments(source)){
+        const m=value.match(/^FACADE_PRIMARY_V1 FIELD (\S+) PART (\d+)\/(\d+) UTF8HEX ([0-9A-F]*)$/);
+        if(!m)continue;
+        const field=m[1]!,items=grouped.get(field)??[];
+        items.push({part:Number(m[2]),total:Number(m[3]),hex:m[4]!});grouped.set(field,items);
+      }
+      return Object.fromEntries([...grouped.entries()].map(([field,items])=>{
+        items.sort((a,b)=>a.part-b.part);
+        expect(items.map(v=>v.part)).toEqual(Array.from({length:items[0]!.total},(_,i)=>i+1));
+        return [field,Buffer.from(items.map(v=>v.hex).join(''),'hex').toString('utf8')];
+      }));
+    };
+    const groundPrimary=primaryFields(groundDxf),upperPrimary=primaryFields(upperDxf);
+    expect(groundPrimary).toMatchObject({STOREY_ROLE:'base',MATERIAL:'porcelain',GLASS:'neutral',SIGN_TEXT:'FLAGSHIP 2026',SIGN_LIGHT:'backlit',SIGN_HEIGHT_MM:'455',SIGN_FIT_PERMILLE:'1000'});
+    expect(upperPrimary).toMatchObject({STOREY_ROLE:'top',MATERIAL:'porcelain',GLASS:'neutral',SIGN_TEXT:''});
+    expect(groundPrimary.DESIGN_ID).toMatch(/^facade-design-/);
+    expect(groundPrimary.EDGE_ID).toBeTruthy();expect(groundPrimary.ASSEMBLY).toBeTruthy();
+    expect(groundTexts.some(t=>t.startsWith('PRIMARY FACADE / EDGE'))).toBe(true);
+    expect(upperTexts.some(t=>t.startsWith('PRIMARY FACADE / EDGE'))).toBe(true);
     expect(groundLines.filter((entity) => entity.layer === 'FACADE_AWNING')).toHaveLength(4);
     expect(upperLines.filter((entity) => entity.layer === 'FACADE_AWNING')).toHaveLength(0);
     expect(groundDxf).not.toMatch(/[^\x00-\x7f]/);
@@ -1221,4 +1241,28 @@ it('fits readable CAD zone labels inside clear authored bounds, and uses coordin
   expect(dxfLines(source).filter(l=>l.layer==='ZONE')).toHaveLength(8);
   const zoneMeta=dxfComments(source).filter(c=>c.startsWith('ZONE_META_V1 KEY ZONE_2 FIELD NAME '));
   expect(zoneMeta.length).toBeGreaterThan(1);expect(zoneMeta.every(c=>c.length<=160)).toBe(true);
+});
+
+
+it('keeps compact facade schedule below all existing geometry and other annotations, while preserving primary identity',async()=>{
+  const project={...createDefaultProject('retail'),frontage:10,depth:7.5,footprint:undefined,shellPolygon:undefined};
+  const source=await dxfBlob(makeDocument(project,[],[],[])).text();
+  const lines=dxfLines(source),tokens=source.split(/\r\n/);
+  const texts:Map<string,string>[]=[];
+  for(let i=0;i<tokens.length-1;i+=2){if(tokens[i]!=='0'||tokens[i+1]!=='TEXT')continue;
+    const fields=new Map<string,string>();for(let j=i+2;j<tokens.length-1&&tokens[j]!=='0';j+=2)fields.set(tokens[j]!,tokens[j+1]!);
+    texts.push(fields);
+  }
+  const facade=texts.filter(t=>t.get('8')==='FACADE');
+  const other=texts.filter(t=>t.get('8')!=='FACADE');
+  expect(facade.length).toBeGreaterThan(2);
+  expect(facade[0]!.get('1')).toMatch(/^PRIMARY FACADE/);
+  expect(facade.some(t=>t.get('1')?.startsWith('EDGE START (M)'))).toBe(true);
+  expect(facade.some(t=>t.get('1')?.startsWith('EDGE END (M)'))).toBe(true);
+  expect(facade.every(t=>t.get('1')!=='M')).toBe(true);
+  expect(facade.every(t=>Number(t.get('40'))===.18&&(t.get('1')??'').length<=Math.floor(10/(.18*1.5)))).toBe(true);
+  const lowerBound=Math.min(...lines.flatMap(l=>[l.y1,l.y2]),...other.map(t=>Number(t.get('20'))-Number(t.get('40'))*.5));
+  expect(Math.max(...facade.map(t=>Number(t.get('20'))+.27))).toBeLessThan(lowerBound-.2);
+  facade.slice(1).forEach((t,i)=>expect(Number(facade[i]!.get('20'))-Number(t.get('20'))).toBeCloseTo(.39,3));
+  expect(dxfComments(source).filter(c=>c.startsWith('FACADE_PRIMARY_V1')).every(c=>c.length<=160)).toBe(true);
 });

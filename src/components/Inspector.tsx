@@ -20,7 +20,7 @@ import type {
   ZoneKind,
 } from '../types';
 import { formatArea, zoneArea } from '../lib/geometry';
-import { FLOOR_WALL_GAPS_MM, CEILING_PANEL_PRESET_ID, VISUAL_ONLY_RICE_CART_PRESET_ID, isVisualOnlyRiceCart, ceilingPanelHostElevation, isCeilingPanelFixture, measureFloorFixturePair, canMeasureFloorFixtureWall, measureFloorFixtureWall, measureSurfaceFixtureSupport, measureSurfaceSiblingSpacing, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, planSurfaceFixtureLocalNudge, SURFACE_ROTATION_ANGLES, SURFACE_ALIGN_GAPS_MM, type SurfaceAlignMode, type SurfaceDuplicateSide, isFloorFixtureAlignmentReference, type FloorFixtureReferenceDatum, canPreciselyNudgeFixture, fixturePlacementBaseElevation, fixturePlacementMode, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable } from '../lib/fixturePlacement';
+import { FLOOR_WALL_GAPS_MM, CEILING_PANEL_PRESET_ID, VISUAL_ONLY_RICE_CART_PRESET_ID, isVisualOnlyRiceCart, COLD_WORKTABLE_PRESET_ID, isColdWorktableFixture, fixtureSupportPlane, ceilingPanelHostElevation, isCeilingPanelFixture, measureFloorFixturePair, canMeasureFloorFixtureWall, measureFloorFixtureWall, measureSurfaceFixtureSupport, measureSurfaceSiblingSpacing, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, planSurfaceFixtureLocalNudge, SURFACE_ROTATION_ANGLES, SURFACE_ALIGN_GAPS_MM, type SurfaceAlignMode, type SurfaceDuplicateSide, isFloorFixtureAlignmentReference, type FloorFixtureReferenceDatum, canPreciselyNudgeFixture, fixturePlacementBaseElevation, fixturePlacementMode, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable } from '../lib/fixturePlacement';
 import { createZoneShapePreset2D, type ZoneShapePreset2D } from '../lib/zoneShapePresets2D';
 import { LengthInput } from './LengthInput';
 import { formatLengthInput, type LengthInputUnit } from '../lib/units';
@@ -37,6 +37,7 @@ export function catalogModelAvailability(presetId: string): { label: string; det
     if(presetId===VISUAL_ONLY_RICE_CART_PRESET_ID)return {label:'汎用3D・支持対象外',detail:'台車外形の寸法参照。荷台面H100mmと全高150mmは異なります。載置面として使用できません。'};
     return { label: '汎用3D・寸法参照', detail: '個別の実寸3Dモデルは内蔵されていません。寸法プリセットと汎用形状を使用します。' };
   }
+  if(presetId===COLD_WORKTABLE_PRESET_ID)return {label:'内蔵実寸3D・天板支持',detail:'外形D626mm（取手込み）、天板D600mm・H800mmのみ載置可能。耐荷重・衛生・放熱・施工は未認証です。'};
   if(presetId===VISUAL_ONLY_RICE_CART_PRESET_ID)return {label:'内蔵実寸3D・支持対象外',detail:'台車外観の独自近似。荷台面H100mm・全高150mm。取手を除く有効載置範囲・荷重・移動条件は未認証です。'};
   if(presetId===CEILING_PANEL_PRESET_ID)return {label:'内蔵実寸3D・要天井面',detail:'化粧パネルの公称外形のみ。本体・取付施工は未認証。有効な天井面が必要です。'};
   return native.placementMode === 'surface'
@@ -661,6 +662,11 @@ export function Inspector({
               </button>
             </div>
           </div>
+          {isColdWorktableFixture(fixture)&&<div className="property-fields" role="status" aria-label="冷蔵作業台支持面の確認">
+            <strong>{fixtureSupportPlane(fixture)?'天板支持面（幾何確認）':'支持面未確認・載置対象外'}</strong>
+            <span>全外形 1200×626×800 mm / 天板 1200×600 mm・H800 mm</span>
+            <small className="hint">前面取手の出幅26mmを除外した天板だけを支持面とします。外寸が変更された場合は支持面を無効化します。耐荷重・衛生・放熱・施工条件は未認証です。</small>
+          </div>}
           {isVisualOnlyRiceCart(fixture)&&<div className="property-fields" role="status" aria-label="台車支持面の確認">
             <strong>載置支持対象外（外観のみ）</strong>
             <span>メーカー公称：荷台面 H100 mm / 取手込み全高 H150 mm</span>

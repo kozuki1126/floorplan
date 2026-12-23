@@ -33,6 +33,14 @@ export const ASSET_CATEGORY_ORDER: AssetCategory[] = ['pos', 'kitchen', 'refrige
 
 export const FIXTURE_ASSET_PRESETS: FixtureAssetPreset[] = [
   {
+    id: 'hoshizaki-rt120mncgml', category: 'refrigeration',
+    label: 'RT-120MNCG-ML 冷蔵コールドテーブル（取手込D626・閉扉）',
+    manufacturer: 'ホシザキ', model: 'RT-120MNCG-ML', kind: 'custom',
+    widthMm: 1200, depthMm: 626, heightMm: 800, color: '#a6b0b3',
+    sourceUrl: 'https://www.hoshizaki.co.jp/dimensions/RT-120MNCG-ML_D22287.PDF#page=1',
+    sourceNote: 'メーカー図面D22287の公称本体1200×600×800mm（脚可変790〜830）、取手参考突出26mmを含む奥行626mm計画値、標準脚100mm。天板D600は全外形と区別。閉扉独自外観、冷却・容量・耐荷重・衛生・施工未認証。',
+  },
+  {
     id: 'hoshizaki-mic3a-min403', category: 'kitchen',
     label: 'MIC-3A スチコン（取手込D553・最低高403・閉扉）',
     manufacturer: 'ホシザキ', model: 'MIC-3A', kind: 'custom',
@@ -984,6 +992,7 @@ export interface AssetRenderProfile {
 }
 
 const ASSET_RENDER_PROFILES: Record<string, AssetRenderProfile> = {
+  'hoshizaki-rt120mncgml': { shapeKey: 'cold-worktable-closed', placementMode: 'floor' },
   'hoshizaki-mic3a-min403': { shapeKey: 'combi-oven-closed', placementMode: 'surface' },
   'maruzen-bds156': { shapeKey: 'dish-cupboard-closed', placementMode: 'floor' },
   'maruzen-cr44': { shapeKey: 'rice-cart-low', placementMode: 'floor' },

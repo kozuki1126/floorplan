@@ -654,6 +654,8 @@ export function dxfBlob(floorplan: FloorplanDocument, options: Pick<PlanSvgOptio
   // Track the actual exported drawing's upper envelope in CAD coordinates,
   // including exterior dimension/annotation lanes and displaced footprints.
   let highestDrawingY = -Infinity;
+  let lowestDrawingY = Infinity;
+  let primaryFacadeSchedule:{rows:string[];left:number;width:number}|undefined;
   let rightmostDrawingX = -Infinity;
   const textEnvelopes:{right:number;bottom:number;top:number}[]=[];
   const recordUpperY = (cadY:number) => {
@@ -661,6 +663,8 @@ export function dxfBlob(floorplan: FloorplanDocument, options: Pick<PlanSvgOptio
   };
   const line = (layer: string, start: Point, end: Point) => {
     if(Number.isFinite(start.x)&&Number.isFinite(end.x))rightmostDrawingX=Math.max(rightmostDrawingX,start.x,end.x);
+    const sy=Number(fy(start.y).toFixed(3)),ey=Number(fy(end.y).toFixed(3));
+    if(Number.isFinite(sy)&&Number.isFinite(ey))lowestDrawingY=Math.min(lowestDrawingY,sy,ey);
     recordUpperY(Number(fy(start.y).toFixed(3)));
     recordUpperY(Number(fy(end.y).toFixed(3)));
     push(0, 'LINE', 8, layer, 10, start.x.toFixed(3), 20, fy(start.y).toFixed(3), 30, 0, 11, end.x.toFixed(3), 21, fy(end.y).toFixed(3), 31, 0);
@@ -842,28 +846,41 @@ export function dxfBlob(floorplan: FloorplanDocument, options: Pick<PlanSvgOptio
           { x: start.x + canopyEdge.outwardNormal.x * projection, y: start.y + canopyEdge.outwardNormal.y * projection },
         ]);
       });
-      const center = pointAt(edge.length / 2);
-      const facadeLabelOffset = primaryCanopyProjection + 0.32;
-      text(
-        'FACADE',
-        center.x + edge.outwardNormal.x * facadeLabelOffset,
-        center.y + edge.outwardNormal.y * facadeLabelOffset,
-        0.18,
-        `FACADE_ID ${design.id} REV ${design.revisionKey} ASSEMBLY ${assembly.id} STOREY_ROLE ${design.storeyRole} EDGE ${edge.id} BAYS ${elevation.bays.length} GL ${Math.round(elevation.glazing.targetGlazingRatio * 100)}PCT CANOPIES ${canopyTops.length}`,
-        `FACADE_ID ${design.id}`,
-      );
+      // The earlier two machine-ID strings could expand the CAD extents by
+      // tens of metres. The primary facade specification remains complete
+      // as keyed, lossless ASCII comments; visible data uses a compact
+      // coordinate-bearing schedule on its own clear exterior rail.
       const signage = elevation.signBand.enabled ? elevation.signBand.signage : null;
       const renderedSignText = signage?.text.trim() || '';
-      text(
-        'FACADE',
-        center.x + edge.outwardNormal.x * (facadeLabelOffset + 0.24),
-        center.y + edge.outwardNormal.y * (facadeLabelOffset + 0.24),
-        0.16,
-        renderedSignText
-          ? `FACADE_MATERIAL ${design.materials.preset} GLASS ${design.materials.glassType} SIGN ${renderedSignText} SIGN_LIGHT ${design.settings.signIllumination} SIGN_H ${signage!.requestedLetterHeightMm}MM SIGN_FIT ${signage!.fitPermille}PERMILLE`
-          : `FACADE_MATERIAL ${design.materials.preset} GLASS ${design.materials.glassType} SIGN NONE`,
-        `FACADE_MATERIAL ${design.materials.preset} SIGN NONE`,
-      );
+      const edgeIndex=design.facadeElevations.findIndex(candidate=>candidate.edgeId===edge.id);
+      const edgeRef=edgeIndex>=0?`F${String(edgeIndex).padStart(4,'0')}`:'UNRESOLVED';
+      const primaryFields:Record<string,string>={
+        DESIGN_ID:design.id,REVISION:design.revisionKey,ASSEMBLY:assembly.id,
+        STOREY_ROLE:design.storeyRole,EDGE_ID:edge.id,EDGE_REF:edgeRef,
+        BAYS:String(elevation.bays.length),GL_PERCENT:String(Math.round(elevation.glazing.targetGlazingRatio*100)),
+        CANOPIES:String(canopyTops.length),MATERIAL:design.materials.preset,GLASS:design.materials.glassType,
+        SIGN_TEXT:renderedSignText,SIGN_LIGHT:renderedSignText?design.settings.signIllumination:'',
+        SIGN_HEIGHT_MM:renderedSignText?String(signage!.requestedLetterHeightMm):'',
+        SIGN_FIT_PERMILLE:renderedSignText?String(signage!.fitPermille):'',
+      };
+      for(const [field,value] of Object.entries(primaryFields)){
+        const chunks=utf8Hex(value).match(/.{1,88}/g)??[''];
+        chunks.forEach((part,i)=>push(999,`FACADE_PRIMARY_V1 FIELD ${field} PART ${i+1}/${chunks.length} UTF8HEX ${part}`));
+      }
+      // A short compatibility comment retains the former identifier prefix.
+      push(999,dxfAsciiText(`FACADE_ID ${design.id} REV ${design.revisionKey} ASSEMBLY ${assembly.id} EDGE ${edge.id}`,`FACADE_ID ${design.id}`));
+      const facadeBounds=polygonBounds(shellOuterPoints);
+      const signAscii=dxfAsciiText(renderedSignText,'SEE METADATA');
+      const rows=[
+        `PRIMARY FACADE / EDGE ${edgeRef} / ${design.storeyRole}`,
+        `BAYS ${elevation.bays.length} / GL ${primaryFields.GL_PERCENT}PCT / CANOPIES ${canopyTops.length}`,
+        `MATERIAL ${design.materials.preset} / GLASS ${design.materials.glassType}`,
+        renderedSignText?`SIGN ${signAscii} / LIGHT-${design.settings.signIllumination}`:'SIGN NONE',
+        ...(renderedSignText?[`H${signage!.requestedLetterHeightMm}MM / FIT${signage!.fitPermille}PERMILLE`]:[]),
+        `EDGE START (M) X${edge.start.x.toFixed(3)} Y${fy(edge.start.y).toFixed(3)}`,
+        `EDGE END (M) X${edge.end.x.toFixed(3)} Y${fy(edge.end.y).toFixed(3)}`,
+      ];
+      primaryFacadeSchedule={rows,left:facadeBounds.x,width:facadeBounds.width};
     }
   }
 
@@ -1097,6 +1114,28 @@ export function dxfBlob(floorplan: FloorplanDocument, options: Pick<PlanSvgOptio
       text('TEXT',railX,railY+(index*2+1)*.55,.18,label,label);
       text('TEXT',railX,railY+(index*2+2)*.55,.18,`${key} BOUNDS ${coords}`,coords);
     });
+  }
+
+  if(primaryFacadeSchedule){
+    const schedule=primaryFacadeSchedule;
+    // Compute the complete lower envelope, after all physical lines and
+    // other text including zone annotations. Only this schedule moves.
+    const bottom=Math.min(Number.isFinite(lowestDrawingY)?lowestDrawingY:0,...textEnvelopes.map(t=>t.bottom));
+    const maxChars=Math.max(18,Math.min(64,Math.floor(Math.max(5,schedule.width)/(.18*1.5))));
+    const rows:string[]=[];
+    for(const source of schedule.rows){
+      const value=dxfAsciiText(source,'SEE METADATA');
+      let current='';
+      for(const token of value.split(' ')){
+        if(token.length>maxChars){
+          if(current){rows.push(current);current='';}
+          for(let i=0;i<token.length;i+=maxChars)rows.push(token.slice(i,i+maxChars));
+        }else if(current&&current.length+1+token.length>maxChars){rows.push(current);current=token;}
+        else current=current?current+' '+token:token;
+      }
+      if(current)rows.push(current);
+    }
+    rows.forEach((row,index)=>text('FACADE',schedule.left,fy(bottom-.50-index*.39),.18,row,row));
   }
 
   // Place the title on a separate exterior top rail after recording all

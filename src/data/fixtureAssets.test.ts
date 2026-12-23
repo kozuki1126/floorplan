@@ -138,3 +138,10 @@ it('lists MIC-3A including the handle projection at minimum fixed height',()=>{
   expect(p.sourceNote).toContain('取手+53mm');
   expect(resolveAssetRenderProfile(p.id)).toEqual({shapeKey:'combi-oven-closed',placementMode:'surface'});
 });
+
+it('lists RT-120MNCG-ML full handle depth separately from the actual deck',()=>{
+  const p=FIXTURE_ASSET_PRESETS.find(p=>p.id==='hoshizaki-rt120mncgml')!;
+  expect([p.kind,p.widthMm,p.depthMm,p.heightMm]).toEqual(['custom',1200,626,800]);
+  expect(p.sourceNote).toContain('天板D600');
+  expect(resolveAssetRenderProfile(p.id)).toEqual({shapeKey:'cold-worktable-closed',placementMode:'floor'});
+});

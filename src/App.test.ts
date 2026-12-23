@@ -406,3 +406,15 @@ describe('existing surface fixture support transaction',()=>{
     expect(planExistingSurfaceSupportChange(result.fixtures,stove.id,null,'level_ground')).toMatchObject({ok:true,changed:false});
   });
 });
+
+
+describe('RT-120MNCG-ML deck auto placement contract',()=>{
+  it('centers exactly on the rotated actual D600 deck and refuses handle-only fit',()=>{
+    const support={...createFixture('custom',1,1),assetPresetId:'hoshizaki-rt120mncgml',placementMode:'floor' as const,width:1.2,depth:.626,height:.8,rotation:30};
+    const child={...createFixture('custom',2,2),placementMode:'surface' as const,width:.3,depth:.3,height:.2,rotation:30,levelId:support.levelId};
+    const placed=planSurfaceFixtureOnSupport(child,support,[support]);expect(placed).toBeDefined();
+    expect(placed!.x+child.width/2).toBeCloseTo(support.x+.6-.013*.5,12);
+    expect(placed!.y+child.depth/2).toBeCloseTo(support.y+.313+.013*Math.cos(Math.PI/6),12);
+    const over={...child,width:1.2,depth:.626};expect(planSurfaceFixtureOnSupport(over,support,[support])).toBeUndefined();
+  });
+});

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Fixture, Level, Opening, Wall } from '../types';
-import { applyFixturePatch, findSupportFixture, fixtureMountingHeight, fixturePlacementBaseElevation, isValidFixtureSupport, normalizeFixtureSupportGraph, hasValidWallFixtureHost, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureWallGap, planFloorFixtureReferenceAlignment, measureFloorFixturePair, hasValidCeilingPanelHost, ceilingPanelHostElevation, measureFloorFixtureWall, measureSurfaceFixtureSupport, planSurfaceFixtureEdgeAlignment, measureSurfaceSiblingSpacing, planSurfaceFixtureSideDuplicate, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, isSupportFixture, isVisualOnlyRiceCart, hasGroundedGeometricSupport, planSupportedFixtureRotationGesture, planSurfaceFixtureLocalNudge } from './fixturePlacement';
+import { applyFixturePatch, findSupportFixture, fixtureMountingHeight, fixturePlacementBaseElevation, isValidFixtureSupport, normalizeFixtureSupportGraph, hasValidWallFixtureHost, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureWallGap, planFloorFixtureReferenceAlignment, measureFloorFixturePair, hasValidCeilingPanelHost, ceilingPanelHostElevation, measureFloorFixtureWall, measureSurfaceFixtureSupport, planSurfaceFixtureEdgeAlignment, measureSurfaceSiblingSpacing, planSurfaceFixtureSideDuplicate, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, isSupportFixture, isVisualOnlyRiceCart, hasGroundedGeometricSupport, planSupportedFixtureRotationGesture, planSurfaceFixtureLocalNudge, fixtureSupportPlane, placeFixtureOnSupport } from './fixturePlacement';
 
 function makeFixture(patch: Partial<Fixture> & Pick<Fixture, 'id'>): Fixture {
   const { id, ...rest } = patch;
@@ -570,5 +570,30 @@ describe('precise same support local nudge',()=>{
     const peer={...child,id:'peer',x:child.x+.445*Math.cos(Math.PI/6),y:child.y+.445*Math.sin(Math.PI/6)};
     expect(planSurfaceFixtureLocalNudge(child,[support,child,peer],'x',100)).toBeNull();
     expect(planSurfaceFixtureLocalNudge(child,[child],'x',1)).toBeNull();expect(planSurfaceFixtureLocalNudge({...child,locked:true},[support,child],'x',1)).toBeNull();
+  });
+});
+
+
+describe('RT-120MNCG-ML exact deck contract',()=>{
+  const rt=makeFixture({id:'rt',kind:'custom',assetPresetId:'hoshizaki-rt120mncgml',placementMode:'floor',x:1,y:1,width:1.2,depth:.626,height:.8,rotation:0});
+  const child=makeFixture({id:'child',placementMode:'surface',supportFixtureId:rt.id,width:.2,depth:.2,x:1.5,y:1.226});
+  it('excludes front handle from support polygon and reports exact FL and margins; wrong shape/dimensions fail closed',()=>{
+    expect(fixtureSupportPlane(rt)).toMatchObject({x:1,width:1.2,depth:.6,height:.8,strict:true});expect(fixtureSupportPlane(rt)?.y).toBeCloseTo(1.026,12);
+    expect(fixtureSupportPlane({...rt,rotation:180})?.y).toBeCloseTo(1,12);
+    expect(applyFixturePatch([rt,child],rt.id,{depth:.6},rt.levelId)[1].supportFixtureId).toBeUndefined();
+    expect(measureSurfaceFixtureSupport(child,[rt,child])?.bottomElevation).toBe(.8);
+    expect(measureSurfaceFixtureSupport(child,[rt,child])?.margins?.front).toBeCloseTo(.2,12);
+    const over={...child,y:1.025};expect(isValidFixtureSupport([rt,over],over,rt)).toBe(false);expect(normalizeFixtureSupportGraph([rt,over])[1].supportFixtureId).toBeUndefined();
+    expect(isSupportFixture({...rt,depth:.6})).toBe(false);expect(isSupportFixture({...rt,assetPresetId:undefined,shapeKey:'cold-worktable-closed' as Fixture['shapeKey'],kind:'counter'})).toBe(false);
+  });
+  it('centers on rotated deck, keeps shape dimensions, and validates transfer/nudge/rotation/duplicate against actual deck',()=>{
+    const rotated={...rt,rotation:90};const centered=placeFixtureOnSupport({...child,rotation:90},rotated);
+    expect(centered.x).toBeCloseTo(1.487,12);expect(centered.y).toBeCloseTo(1.213,12);
+    const base=makeFixture({id:'base',kind:'counter',x:4,y:4,width:1,depth:1,height:1});const source={...child,x:4.4,y:4.4,supportFixtureId:base.id,rotation:0};
+    const moved=planSurfaceFixtureCenterTransfer(source,rt,[base,rt,source])!;expect(moved.y).toBeCloseTo(1.226,12);expect(moved.x).toBeCloseTo(1.5,12);
+    const edge={...child,y:1.026};expect(planSurfaceFixtureLocalNudge(edge,[rt,edge],'y',-1)).toBeNull();
+    const oriented={...child,width:.4,depth:.2,x:1.4,y:1.026};expect(planSurfaceFixtureInPlaceRotation(oriented,[rt,oriented],90)).toBeNull();
+    expect(planSurfaceFixtureSideDuplicate(edge,[rt,edge],'dup','front',0)).toBeNull();
+    const centeredEdge=planSurfaceFixtureEdgeAlignment(child,[rt,child],'front',0)!;expect(centeredEdge.y).toBeCloseTo(1.026,12);
   });
 });

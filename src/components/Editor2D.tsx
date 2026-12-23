@@ -4066,6 +4066,14 @@ function FixturePlanSymbol({ fixture, scale }: { fixture: Fixture; scale: number
     </g>;
   }
 
+  if (symbol === 'cold-worktable-closed') {
+    return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
+      <rect x={x} y={y+depth*26/626} width={width} height={depth*600/626}/>
+      <line x1={x+width*.2667} y1={y+depth*26/626} x2={x+width*.2667} y2={y+depth*.16}/>
+      <line x1={x+width*.6333} y1={y+depth*26/626} x2={x+width*.6333} y2={y+depth*.16}/>
+      {[.36,.72].map(t=><line key={t} x1={x+width*t} y1={y+depth*.012} x2={x+width*(t+.18)} y2={y+depth*.012}/>)}
+    </g>;
+  }
   if (symbol === 'combi-oven-closed') {
     return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
       <rect x={x+width*.02} y={y+depth*53/553} width={width*.96} height={depth*500/553}/>

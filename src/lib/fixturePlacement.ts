@@ -120,12 +120,31 @@ export function isVisualOnlyRiceCart(fixture:Fixture):boolean {
   return fixture.assetPresetId===VISUAL_ONLY_RICE_CART_PRESET_ID||String(fixture.shapeKey)==='rice-cart-low';
 }
 
-export function isSupportFixture(fixture: Fixture): boolean {
-  if(isVisualOnlyRiceCart(fixture))return false;
-  const supportsLoad = ['table2', 'table4', 'counter'].includes(fixture.kind) || fixture.shapeKey === 'worktable-open';
-  const placementMode = fixturePlacementMode(fixture);
-  return supportsLoad && fixture.phase !== 'demolish' && placementMode !== 'wall' && placementMode !== 'ceiling';
+export const COLD_WORKTABLE_PRESET_ID='hoshizaki-rt120mncgml';
+export function isColdWorktableFixture(fixture:Fixture):boolean {
+  return fixture.assetPresetId===COLD_WORKTABLE_PRESET_ID||String(fixture.shapeKey)==='cold-worktable-closed';
 }
+/** Separate geometric support plane from the full external envelope. RT-120MNCG-ML
+ * body/deck D600 excludes 26mm front handle protrusion. Exact ID/dimensions only. */
+export type FixtureSupportPlane={x:number;y:number;width:number;depth:number;rotation:number;height:number;strict:boolean};
+export function fixtureSupportPlane(fixture:Fixture):FixtureSupportPlane|null {
+  if(isVisualOnlyRiceCart(fixture)||fixture.phase==='demolish')return null;
+  const mode=fixturePlacementMode(fixture);
+  if(mode==='wall'||mode==='ceiling')return null;
+  if(isColdWorktableFixture(fixture)){
+    if(fixture.assetPresetId!==COLD_WORKTABLE_PRESET_ID||mode!=='floor'||fixture.supportFixtureId||fixture.hostWallId
+      ||!Number.isFinite(fixture.x)||!Number.isFinite(fixture.y)||!Number.isFinite(fixture.rotation)
+      ||Math.abs(fixture.width-1.2)>1e-8||Math.abs(fixture.depth-.626)>1e-8||Math.abs((fixture.height??0)-.8)>1e-8
+      ||![fixture.width,fixture.depth,fixture.height].every(Number.isFinite))return null;
+    const angle=fixture.rotation*Math.PI/180;
+    const cx=fixture.x+fixture.width/2-.013*Math.sin(angle),cy=fixture.y+fixture.depth/2+.013*Math.cos(angle);
+    return {x:cx-.6,y:cy-.3,width:1.2,depth:.6,rotation:fixture.rotation,height:.8,strict:true};
+  }
+  const supportsLoad=['table2','table4','counter'].includes(fixture.kind)||fixture.shapeKey==='worktable-open';
+  if(!supportsLoad)return null;
+  return {x:fixture.x,y:fixture.y,width:fixture.width,depth:fixture.depth,rotation:fixture.rotation,height:fixtureHeight(fixture),strict:false};
+}
+export function isSupportFixture(fixture: Fixture): boolean {return fixtureSupportPlane(fixture)!==null;}
 
 export function fixtureHeight(fixture: Fixture): number {
   return fixture.height ?? FIXTURE_KINDS[fixture.kind].height;
@@ -136,7 +155,7 @@ export function fixtureBaseElevation(fixture: Fixture, fixtures: Fixture[], visi
   const support = fixtures.find((item) => item.id === fixture.supportFixtureId);
   if (!support || !isValidFixtureSupport(fixtures, fixture, support)) return 0;
   visited.add(fixture.id);
-  return fixtureBaseElevation(support, fixtures, visited) + fixtureHeight(support);
+  return fixtureBaseElevation(support, fixtures, visited) + (fixtureSupportPlane(support)?.height??0);
 }
 
 export const CEILING_PANEL_PRESET_ID='mitsubishi-pl-zrp80ea-plp-p160ewf-panel';
@@ -299,10 +318,12 @@ export function ceilingFootprint2D(ceiling: Ceiling): Point[] {
 }
 
 export function placeFixtureOnSupport(fixture: Fixture, support: Fixture): Partial<Fixture> {
-  if (!isSurfacePlaceable(fixture) || fixture.levelId !== support.levelId || !isSupportFixture(support)) return { supportFixtureId: undefined };
+  const plane=fixtureSupportPlane(support);
+  if (!isSurfacePlaceable(fixture) || fixture.levelId !== support.levelId || !plane) return { supportFixtureId: undefined };
+  const precise=(value:number)=>plane.strict?value:round3(value);
   const placed = {
-    x: round3(support.x + support.width / 2 - fixture.width / 2),
-    y: round3(support.y + support.depth / 2 - fixture.depth / 2),
+    x: precise(plane.x + plane.width / 2 - fixture.width / 2),
+    y: precise(plane.y + plane.depth / 2 - fixture.depth / 2),
     supportFixtureId: support.id,
   };
   const candidate = { ...fixture, ...placed };
@@ -317,15 +338,17 @@ export function findSupportFixture(fixtures: Fixture[], fixture: Fixture): Fixtu
   if (!isSurfacePlaceable(fixture)) return undefined;
   return fixtures
     .filter((candidate) => isValidFixtureSupport(fixtures, fixture, candidate))
-    .sort((a, b) => polygonArea(fixturePolygon(a)) - polygonArea(fixturePolygon(b)))[0];
+    .sort((a, b) => {const pa=fixtureSupportPlane(a)!,pb=fixtureSupportPlane(b)!;return pa.width*pa.depth-pb.width*pb.depth;})[0];
 }
 
 /** surface子・支持可能親・同階・実フットプリント包含・DAGを一括検証する。 */
 export function isValidFixtureSupport(fixtures: Fixture[], child: Fixture, support: Fixture): boolean {
   if (child.id === support.id) return false;
-  if (!isSurfacePlaceable(child) || !isSupportFixture(support) || child.levelId !== support.levelId) return false;
+  const plane=fixtureSupportPlane(support);
+  if (!isSurfacePlaceable(child) || !plane || child.levelId !== support.levelId) return false;
   if (createsSupportCycle(fixtures, child.id, support.id)) return false;
-  return polygonInsidePolygon(fixturePolygon(child), fixturePolygon(support), 0.002);
+  if(plane.strict&&(![child.x,child.y,child.width,child.depth,child.rotation].every(Number.isFinite)||child.width<=0||child.depth<=0))return false;
+  return polygonInsidePolygon(fixturePolygon(child), fixturePolygon({...support,...plane}), plane.strict?1e-8:0.002);
 }
 
 /** Read-only geometry inspection of the exact authored support, not a placement solver. */
@@ -339,11 +362,12 @@ export function measureSurfaceFixtureSupport(child:Fixture,fixtures:Fixture[]):{
   if(!child.supportFixtureId)return {status:'missing',...empty};
   if(!support||support.id===child.id||support.levelId!==child.levelId||!isSupportFixture(support)||child.phase==='demolish'
     ||![child,support].every(item=>[item.x,item.y,item.width,item.depth,item.rotation].every(Number.isFinite)&&item.width>0&&item.depth>0))return {status:'invalid',supportId:child.supportFixtureId,...empty};
-  const radians=support.rotation*Math.PI/180,c=Math.cos(radians),s=Math.sin(radians);
-  const cx=support.x+support.width/2,cy=support.y+support.depth/2;
+  const plane=fixtureSupportPlane(support)!;
+  const radians=plane.rotation*Math.PI/180,c=Math.cos(radians),s=Math.sin(radians);
+  const cx=plane.x+plane.width/2,cy=plane.y+plane.depth/2;
   const local=fixturePolygon(child).map(p=>({x:(p.x-cx)*c+(p.y-cy)*s,y:-(p.x-cx)*s+(p.y-cy)*c}));
-  const left=Math.min(...local.map(p=>p.x))+support.width/2,right=support.width/2-Math.max(...local.map(p=>p.x));
-  const front=Math.min(...local.map(p=>p.y))+support.depth/2,back=support.depth/2-Math.max(...local.map(p=>p.y));
+  const left=Math.min(...local.map(p=>p.x))+plane.width/2,right=plane.width/2-Math.max(...local.map(p=>p.x));
+  const front=Math.min(...local.map(p=>p.y))+plane.depth/2,back=plane.depth/2-Math.max(...local.map(p=>p.y));
   const minimum=Math.min(left,right,front,back);
   if(![left,right,front,back,minimum].every(Number.isFinite))return {status:'invalid',supportId:support.id,...empty};
   const grounded=hasGroundedGeometricSupport(child,fixtures);
@@ -445,7 +469,8 @@ export function planSurfaceFixtureCenterTransfer(source:Fixture,target:Fixture,f
     ||fixtures.some(item=>item.supportFixtureId===source.id)||measureSurfaceFixtureSupport(source,fixtures)?.status!=='grounded'
     ||target.hostWallId||(fixturePlacementMode(target)==='floor'&&target.supportFixtureId)
     ||![target.x,target.y,target.width,target.depth,target.rotation].every(Number.isFinite)||target.width<=0||target.depth<=0)return null;
-  const candidate={...source,supportFixtureId:target.id,x:target.x+(target.width-source.width)/2,y:target.y+(target.depth-source.depth)/2};
+  const plane=fixtureSupportPlane(target)!;
+  const candidate={...source,supportFixtureId:target.id,x:plane.x+(plane.width-source.width)/2,y:plane.y+(plane.depth-source.depth)/2};
   const next=fixtures.map(item=>item.id===source.id?candidate:item);
   const measured=measureSurfaceFixtureSupport(candidate,next);
   if(measured?.status!=='grounded'||!measured.margins||measured.margins.minimum< -1e-9||measured.bottomElevation===null)return null;
@@ -659,7 +684,7 @@ export function hasGroundedGeometricSupport(fixture: Fixture, fixtures: Fixture[
     visited.add(child.id);
     const support=fixtures.find(item=>item.id===child.supportFixtureId);
     if(!support||!isValidFixtureSupport(fixtures,child,support))return false;
-    const height=fixtureHeight(support);
+    const height=fixtureSupportPlane(support)?.height??0;
     if(!Number.isFinite(height)||height<=0)return false;
     child=support;
   }

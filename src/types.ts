@@ -396,7 +396,8 @@ export type FixtureShapeKey =
   | 'fryer-counter'
   | 'rice-cart-low'
   | 'dish-cupboard-closed'
-  | 'combi-oven-closed';
+  | 'combi-oven-closed'
+  | 'cold-worktable-closed';
 
 export type FixturePlacementMode = 'floor' | 'surface' | 'ceiling' | 'wall';
 

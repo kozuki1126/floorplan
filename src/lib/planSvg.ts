@@ -806,6 +806,9 @@ function fixtureSymbolSvg(fixture: Fixture, sx: (m: number) => number, sy: (m: n
   if (fixture.kind === 'sofa') {
     return [open, `<rect x="${x + inset}" y="${y + inset}" width="${Math.max(1, width - inset * 2)}" height="${Math.max(1, depth - inset * 2)}" rx="${Math.min(width, depth) * 0.14}"/>`, `<line x1="${cx}" y1="${y + inset}" x2="${cx}" y2="${y + depth - inset}"/>`, `<line x1="${x + inset}" y1="${y + depth * 0.3}" x2="${x + width - inset}" y2="${y + depth * 0.3}"/>`, close];
   }
+  if (symbol === 'cold-worktable-closed') {
+    return [open,`<rect data-role="fixture-cold-worktable-deck" x="${x}" y="${y+depth*26/626}" width="${width}" height="${depth*600/626}"/>`,...[.2667,.6333].map(t=>`<line x1="${x+width*t}" y1="${y+depth*26/626}" x2="${x+width*t}" y2="${y+depth*.16}"/>`),...[.36,.72].map(t=>`<line x1="${x+width*t}" y1="${y+depth*.012}" x2="${x+width*(t+.18)}" y2="${y+depth*.012}"/>`),close];
+  }
   if (symbol === 'combi-oven-closed') {
     return [open,`<rect data-role="fixture-combi-oven-case" x="${x+width*.02}" y="${y+depth*53/553}" width="${width*.96}" height="${depth*500/553}"/>`,`<line x1="${x+width*.20}" y1="${y+depth*53/553}" x2="${x+width*.20}" y2="${y+depth*.24}"/>`,`<rect x="${x+width*.60}" y="${y+depth*.012}" width="${width*.27}" height="${depth*.07}" rx="${radius*.2}"/>`,close];
   }

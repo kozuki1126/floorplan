@@ -19,6 +19,7 @@ export interface VerifiedNativeAsset extends VerifiedImportManifest {
 const refrigerator = { presetId: 'hoshizaki-hr75bt3', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 750, depth: 650, height: 1910 }), placementMode: 'floor' as const };
 const stove = { presetId: 'maruzen-m822e', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 600, depth: 320, height: 164 }), placementMode: 'surface' as const };
 const showcase = { presetId: 'hoshizaki-ssb48dt', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 485, depth: 450, height: 1410 }), placementMode: 'floor' as const };
+const coldWorktable = { presetId: 'hoshizaki-rt120mncgml', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 1200, depth: 626, height: 800 }), placementMode: 'floor' as const };
 const combiOven = { presetId: 'hoshizaki-mic3a-min403', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 500, depth: 553, height: 403 }), placementMode: 'surface' as const };
 const dishCupboard = { presetId: 'maruzen-bds156', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 1500, depth: 600, height: 1800 }), placementMode: 'floor' as const };
 const riceCart = { presetId: 'maruzen-cr44', revision: '0.1.3', dimensionsMm: Object.freeze({ width: 450, depth: 450, height: 150 }), placementMode: 'floor' as const };
@@ -48,6 +49,10 @@ const teraoka104 = { presetId: 'teraoka-web3800p-g3-customer104', revision: '0.1
 const panasonicLX = { presetId: 'panasonic-cslx903d2', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 799, depth: 385, height: 295 }), placementMode: 'wall' as const };
 const common = { fidelity: Object.freeze({ dimensions: 'manufacturer-listing-verified' }), coordinateSystem: Object.freeze({ anchor: 'support-plane-centered' }) };
 const VERIFIED_NATIVE_ASSETS: readonly VerifiedNativeAsset[] = Object.freeze([
+  // RT-120MNCG-ML nominal fixed stance and handle projection; no support/load claim from envelope.
+  Object.freeze({ ...common, ...coldWorktable, lod: 'near' as const, byteLength: 104100, sha256: '807cd04e8f52a852620196042e3b391fbf087951faaf7ab3d270c92e98778921' }),
+  Object.freeze({ ...common, ...coldWorktable, lod: 'mid' as const, byteLength: 64000, sha256: '3d23f18622e7009f72cec83a39e015c5f4453c9656f2980bb00c36d5cc9a15fd' }),
+  Object.freeze({ ...common, ...coldWorktable, lod: 'far' as const, byteLength: 38708, sha256: '011467993bca09ae551cdb0c14effa5d92c2bbd959d96cb6aa3ee9ad371c1c4e' }),
   // MIC-3A minimum height, closed handle contributes 53mm beyond casing; no operation.
   Object.freeze({ ...common, ...combiOven, lod: 'near' as const, byteLength: 83320, sha256: 'ec07e787f28c4e7f9dd41050153b4842ba96b22aaaf09d62a70b2079fa8dd425' }),
   Object.freeze({ ...common, ...combiOven, lod: 'mid' as const, byteLength: 50708, sha256: '3884978b71df74ffe209c1a0e528831e90952345be18d622170c0e3c909d3ed2' }),
