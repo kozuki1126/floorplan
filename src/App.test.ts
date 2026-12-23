@@ -6,6 +6,7 @@ import {
   affectedLevelIdsForProjectGeometryChange,
   decideOwnedSceneSelection,
   decideVerticalConnectionPlacement,
+  decideNewFixturePlacement,
   deriveInitialWorkspaceLayout,
   deriveWorkspaceSplitOrientation,
   deriveThreePreviewMountPolicy,
@@ -210,5 +211,21 @@ describe('vertical connection placement transaction', () => {
 
     expect(accepted).toEqual({ accepted: true, point: { x: 6, y: 5 } });
     expect(inconsistent.accepted).toBe(false);
+  });
+});
+
+describe('new floor fixture placement transaction', () => {
+  it.each([{ found: false, scope: 'fallback' }, { found: true, scope: 'fallback' }, { found: false, scope: 'plan' }] as const)('rejects an unavailable/inconsistent floor placement', (placement) => {
+    const decision = decideNewFixturePlacement('floor', placement);
+    expect(decision.accepted).toBe(false);
+    if (decision.accepted) throw new Error('unexpected acceptance');
+    expect(decision.alert).toMatchObject({ title: '床置き什器の配置先が見つかりません', tone: 'warning' });
+    expect(decision.alert.impact).toContain('既存の図面は変更していません');
+  });
+  it.each(['zone', 'plan'] as const)('accepts successful floor placement in %s', (scope) => {
+    expect(decideNewFixturePlacement('floor', { found: true, scope })).toEqual({ accepted: true });
+  });
+  it.each(['surface', 'wall', 'ceiling'] as const)('preserves existing %s fallback', (mode) => {
+    expect(decideNewFixturePlacement(mode, { found: false, scope: 'fallback' })).toEqual({ accepted: true });
   });
 });

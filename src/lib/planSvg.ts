@@ -2061,15 +2061,16 @@ export function buildPlanSvg(document: FloorplanDocument, options: PlanSvgOption
   // 寸法線と誤認しない、交互塗りの独立した縮尺バー。
   const scaleBarMeters = frontage >= 5 ? 5 : frontage >= 1 ? 1 : 0.5;
   const scaleBarX = originX + planW - scaleBarMeters * scale;
-  const scaleBarY = Math.max(42, originY - 28);
+  // Bottom-facade annotation has its own rail. Keep scale ticks above all plan callouts.
+  const scaleBarY = facadeUsesBottomRail ? plotTop - 36 : Math.max(42, originY - 28);
   const scaleSegments = scaleBarMeters >= 5 ? 5 : 2;
   const scaleSegmentWidth = scaleBarMeters * scale / scaleSegments;
   parts.push(
-    `<g data-role="scale-bar" aria-label="縮尺バー ${scaleBarMeters}メートル">`,
+    `<g data-role="scale-bar" data-annotation-rail="${facadeUsesBottomRail ? 'top-sheet-margin' : 'legacy'}" aria-label="縮尺バー ${scaleBarMeters}メートル">`,
     `<text data-role="scale-bar-title" x="${scaleBarX}" y="${scaleBarY - 9}" font-size="${MIN_PRINT_TEXT}" font-weight="bold" fill="#354249">縮尺バー</text>`,
-    ...Array.from({ length: scaleSegments }, (_, index) => `<rect x="${scaleBarX + index * scaleSegmentWidth}" y="${scaleBarY}" width="${scaleSegmentWidth}" height="9" fill="${index % 2 === 0 ? '#26342f' : '#ffffff'}" stroke="#26342f" stroke-width="1.2"/>`),
-    `<text x="${scaleBarX}" y="${scaleBarY + 25}" text-anchor="middle" font-size="${MIN_PRINT_TEXT}" fill="#354249">0</text>`,
-    `<text x="${scaleBarX + scaleBarMeters * scale}" y="${scaleBarY + 25}" text-anchor="middle" font-size="${MIN_PRINT_TEXT}" fill="#354249">${scaleBarMeters}m</text>`,
+    ...Array.from({ length: scaleSegments }, (_, index) => `<rect data-role="scale-bar-segment" data-segment-index="${index}" x="${scaleBarX + index * scaleSegmentWidth}" y="${scaleBarY}" width="${scaleSegmentWidth}" height="9" fill="${index % 2 === 0 ? '#26342f' : '#ffffff'}" stroke="#26342f" stroke-width="1.2"/>`),
+    `<text data-role="scale-bar-start-label" x="${scaleBarX}" y="${scaleBarY + 25}" text-anchor="middle" font-size="${MIN_PRINT_TEXT}" fill="#354249">0</text>`,
+    `<text data-role="scale-bar-end-label" x="${scaleBarX + scaleBarMeters * scale}" y="${scaleBarY + 25}" text-anchor="middle" font-size="${MIN_PRINT_TEXT}" fill="#354249">${scaleBarMeters}m</text>`,
     `</g>`,
   );
 

@@ -34,8 +34,8 @@ import {
   purgeAssetMetadata,
 } from './lib/assetLibrary';
 import { validateAndStoreAssetFile } from './lib/assetValidation';
-import { applyFixturePatch, detachChildren, isSupportFixture, isSurfacePlaceable, placeFixtureOnSupport } from './lib/fixturePlacement';
-import { findFreeFixturePlacement } from './lib/fixtureAutoPlacement';
+import { fixturePlacementMode, applyFixturePatch, detachChildren, isSupportFixture, isSurfacePlaceable, placeFixtureOnSupport } from './lib/fixturePlacement';
+import { findFreeFixturePlacement, type FixturePlacementResult } from './lib/fixtureAutoPlacement';
 import { normalizeLevelPatch, selectionLevelId, type LevelEntityCollections } from './lib/levels';
 import {
   resolveValidationFocus,
@@ -86,6 +86,7 @@ import type {
   EntitySelection,
   Fixture,
   FixtureKind,
+  FixturePlacementMode,
   FixtureTypeDefinition,
   FloorplanDocument,
   GestureFinalUpdate,
@@ -412,6 +413,18 @@ export function decideVerticalConnectionPlacement(
       tone: 'warning',
     },
   };
+}
+
+export type NewFixturePlacementDecision = { accepted: true } | { accepted: false; alert: AppDialogCopy };
+export function decideNewFixturePlacement(mode: FixturePlacementMode, placement: Pick<FixturePlacementResult, 'found' | 'scope'>): NewFixturePlacementDecision {
+  if (mode !== 'floor' || (placement.found && placement.scope !== 'fallback')) return { accepted: true };
+  return { accepted: false, alert: {
+    title: '床置き什器の配置先が見つかりません',
+    message: '床外形内で既存の什器・壁・柱・階段/EVと干渉しない候補を見つけられませんでした。',
+    impact: '什器は追加されず、既存の図面は変更していません。',
+    recovery: '配置済み什器を移動・整理するか、対象階の外形や什器寸法を確認してから追加してください。',
+    tone: 'warning',
+  } };
 }
 
 type ThreeHandleWaiter = {
@@ -1511,6 +1524,8 @@ export default function App() {
       verticalConnections: current.verticalConnections,
       hostZone: zoneAtPoint,
     });
+    const decision = decideNewFixturePlacement(fixturePlacementMode(fixture), placement);
+    if (!decision.accepted) { void showAlert(decision.alert); return false; }
     if (placement.found) Object.assign(fixture, { x: placement.x, y: placement.y, rotation: placement.rotation });
     const { clearance } = placement;
     if (placement.found && clearance.usedPerFixtureM !== null && clearance.usedPerFixtureM < clearance.requestedPerFixtureM) {
@@ -1525,6 +1540,7 @@ export default function App() {
         tone: 'warning',
       });
     }
+    return true;
   }, [showAlert]);
 
   const handleAddFixture = useCallback(
@@ -1535,7 +1551,7 @@ export default function App() {
       const cx = host ? host.x + host.width / 2 : p.frontage / 2;
       const cy = host ? host.y + host.depth / 2 : p.depth / 2;
       const fixture = createFixture(kind, cx, cy, activeLevelId);
-      settleNewFixture(fixture, { x: cx, y: cy }, host);
+      if (!settleNewFixture(fixture, { x: cx, y: cy }, host)) return;
       const type = fixtureTypeFromFixture(fixture);
       fixture.fixtureTypeId = type.id;
       commit({ fixtures: [...presentRef.current.fixtures, fixture], fixtureTypes: [...presentRef.current.fixtureTypes, type] });
@@ -1560,7 +1576,7 @@ export default function App() {
       if (selectedSupport && isSurfacePlaceable(fixture)) {
         Object.assign(fixture, placeFixtureOnSupport(fixture, selectedSupport));
       } else {
-        settleNewFixture(fixture, { x: cx, y: cy }, host);
+        if (!settleNewFixture(fixture, { x: cx, y: cy }, host)) return;
       }
       const type = fixtureTypeFromFixture(fixture);
       fixture.fixtureTypeId = type.id;
@@ -1705,7 +1721,7 @@ export default function App() {
             : { x: current.project.frontage / 2, y: current.project.depth / 2 };
           const fixture = createFixture('custom', center.x, center.y, targetLevelId);
           fixture.name = file.name.replace(/\.[^.]+$/, '') || fixture.name;
-          settleNewFixture(fixture, center, hostZone);
+          if (!settleNewFixture(fixture, center, hostZone)) throw new Error('床置き什器の配置先が見つからないため、追加を中止しました');
           const type = fixtureTypeFromFixture(fixture);
           fixture.fixtureTypeId = type.id;
           const withFixture = { ...current, assets: [...current.assets, asset], fixtures: [...current.fixtures, fixture], fixtureTypes: [...current.fixtureTypes, type] };
@@ -1813,7 +1829,7 @@ export default function App() {
       if (!source) return;
       const copy: Fixture = { ...source, id: uid('fix'), levelId: activeLevelId, x: source.x + 0.4, y: source.y + 0.4, supportFixtureId: undefined, locked: false };
       // Prefer the spot right next to the source rather than a half-overlapping +0.4 m offset.
-      settleNewFixture(copy, { x: source.x + source.width / 2 + source.width + 0.1, y: source.y + source.depth / 2 });
+      if (!settleNewFixture(copy, { x: source.x + source.width / 2 + source.width + 0.1, y: source.y + source.depth / 2 })) return;
       commit({ fixtures: [...current.fixtures, copy] });
       setSelection({ type: 'fixture', id: copy.id });
     } else if (selection?.type === 'obstacle') {

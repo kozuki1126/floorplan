@@ -1369,3 +1369,27 @@ describe('derived grayscale drawing preview', () => {
     expect(() => grayscalePlanPreview('<svg/>')).toThrow();
   });
 });
+
+describe('dedicated top margin scale-bar', () => {
+  it.each([[10, 8], [12, 16]] as const)('keeps callouts clear at %sm × %sm without changing its physical length', (frontage, depth) => {
+    const svg = buildPlanSvg(floorplan({ project: { ...project, frontage, depth } }));
+    expect(svg).toContain('data-role="facade-design-label" data-annotation-rail="bottom-exterior"');
+    expect(svg).toContain('data-role="scale-bar" data-annotation-rail="top-sheet-margin"');
+    const roleNumber = (role: string, attr: string): number => Number(svg.match(new RegExp(`data-role="${role}"[^>]+\\s${attr}="([^"]+)"`))?.[1]);
+    const startLabelY = roleNumber('scale-bar-start-label', 'y');
+    const endLabelY = roleNumber('scale-bar-end-label', 'y');
+    const titleY = roleNumber('scale-bar-title', 'y');
+    const footprintTop = roleNumber('depth-dimension-line', 'y1');
+    expect(titleY - 14).toBeGreaterThanOrEqual(0);
+    expect(startLabelY).toBe(endLabelY);
+    expect(endLabelY + 7).toBeLessThan(70);
+    expect(footprintTop - (endLabelY + 7)).toBeGreaterThanOrEqual(4);
+    const labelTopY = Array.from(svg.matchAll(/data-role="zone-label-knockout"[^>]+\sy="([^"]+)"/g), m=>Number(m[1]));
+    expect(labelTopY.length).toBeGreaterThan(0);
+    labelTopY.forEach(y => expect(y - endLabelY - 7).toBeGreaterThanOrEqual(4));
+    const segmentWidths = Array.from(svg.matchAll(/data-role="scale-bar-segment"[^>]+\swidth="([^"]+)"/g), m=>Number(m[1]));
+    const denominator = Number(svg.match(/data-scale-denominator="([^"]+)"/)?.[1]);
+    expect(segmentWidths).toHaveLength(5);
+    expect(segmentWidths.reduce((sum,x)=>sum+x,0) * 420/1400).toBeCloseTo(5000/denominator,6);
+  });
+});
