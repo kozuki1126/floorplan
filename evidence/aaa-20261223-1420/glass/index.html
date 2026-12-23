@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#17242c;color:white;font:14px sans-serif}#stage{display:block}#label{position:absolute;left:10px;top:10px;background:#111;padding:7px}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script></head><body><div id="label">SSB-48DT isolated test</div><script type="module">
+import * as THREE from 'three';import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+const renderer=new THREE.WebGLRenderer({antialias:false,preserveDrawingBuffer:true});renderer.setSize(720,540);renderer.setPixelRatio(1);renderer.setClearColor(0x35434c);renderer.outputColorSpace=THREE.SRGBColorSpace;document.body.appendChild(renderer.domElement);
+const scene=new THREE.Scene();scene.add(new THREE.HemisphereLight(0xffffff,0x65727c,2));let light=new THREE.DirectionalLight(0xffffff,2);light.position.set(2,3,4);scene.add(light);
+const camera=new THREE.PerspectiveCamera(30,720/540,.01,10);
+function marker(name,color,x,y,z){const m=new THREE.Mesh(new THREE.PlaneGeometry(.07,.07),new THREE.MeshBasicMaterial({color,side:THREE.DoubleSide}));m.name=name;m.position.set(x,y,z);scene.add(m);return m}
+const back=marker('BEHIND',0xf000ab,-.10,.95,.13),front=marker('IN FRONT',0x00dfee,.10,.95,.26);
+const loader=new GLTFLoader();let model,glass=[];
+const gl=renderer.getContext();const rect=renderer.domElement.getBoundingClientRect();
+window.loadLOD=async lod=>{if(model)scene.remove(model);model=(await loader.loadAsync('./hoshizaki-ssb48dt-'+lod+'.glb')).scene;scene.add(model);glass=[];model.traverse(o=>{if(o.isMesh && (Array.isArray(o.material)?o.material:[o.material]).some(m=>m.transparent))glass.push(o)});return {lod,glassMeshes:glass.length,materials:glass.map(o=>({name:o.material.name,opacity:o.material.opacity,transparent:o.material.transparent,side:o.material.side}))}};
+const pt = v=>{let p=v.clone().project(camera);return {x:Math.round((p.x*.5+.5)*720),y:Math.round((.5-p.y*.5)*540)}}
+window.renderCase=(angle,on)=>{camera.position.set(Math.sin(angle)*3,.75,Math.cos(angle)*3);camera.lookAt(0,.705,0);camera.updateMatrixWorld();glass.forEach(o=>o.visible=on);renderer.render(scene,camera);document.querySelector('#label').innerText='SSB-48DT isolated WebGL • '+Math.round(angle*180/Math.PI)+'° • glass '+(on?'ON':'OFF');
+return {angle,on,back:pt(back.position),front:pt(front.position),draw:renderer.info.render.calls,triangles:renderer.info.render.triangles,glError:gl.getError(),contextLost:gl.isContextLost(),renderer:gl.getParameter(gl.RENDERER)}};
+window.ready=true
+</script></body></html>

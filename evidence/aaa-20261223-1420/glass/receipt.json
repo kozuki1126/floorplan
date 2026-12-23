@@ -1,0 +1,787 @@
+{
+  "purpose": "isolated actual WebGL sorting diagnostic on original source GLBs; NOT app viewport",
+  "cases": [
+    {
+      "lod": "near",
+      "angle": 0,
+      "glass": {
+        "lod": "near",
+        "glassMeshes": 2,
+        "materials": [
+          {
+            "name": "Illustrative clear tinted glass",
+            "opacity": 0.1599999964237213,
+            "transparent": true,
+            "side": 2
+          },
+          {
+            "name": "Illustrative clear tinted glass",
+            "opacity": 0.1599999964237213,
+            "transparent": true,
+            "side": 2
+          }
+        ]
+      },
+      "off": {
+        "angle": -0.0,
+        "on": false,
+        "back": {
+          "x": 325,
+          "y": 185
+        },
+        "front": {
+          "x": 397,
+          "y": 181
+        },
+        "draw": 79,
+        "triangles": 4096,
+        "glError": 0,
+        "contextLost": false,
+        "renderer": "WebKit WebGL"
+      },
+      "on": {
+        "angle": -0.0,
+        "on": true,
+        "back": {
+          "x": 325,
+          "y": 185
+        },
+        "front": {
+          "x": 397,
+          "y": 181
+        },
+        "draw": 83,
+        "triangles": 4104,
+        "glError": 0,
+        "contextLost": false,
+        "renderer": "WebKit WebGL"
+      },
+      "back": {
+        "off_center_rgb": [
+          240,
+          0,
+          171
+        ],
+        "on_center_rgb": [
+          231,
+          34,
+          178
+        ],
+        "mean_abs_diff": 16.666666666666668,
+        "changed_at_least_3": 49
+      },
+      "front": {
+        "off_center_rgb": [
+          0,
+          223,
+          238
+        ],
+        "on_center_rgb": [
+          0,
+          223,
+          238
+        ],
+        "mean_abs_diff": 0.0,
+        "changed_at_least_3": 0
+      },
+      "changed_pixels": 44531
+    },
+    {
+      "lod": "near",
+      "angle": 25,
+      "glass": {
+        "lod": "near",
+        "glassMeshes": 2,
+        "materials": [
+          {
+            "name": "Illustrative clear tinted glass",
+            "opacity": 0.1599999964237213,
+            "transparent": true,
+            "side": 2
+          },
+          {
+            "name": "Illustrative clear tinted glass",
+            "opacity": 0.1599999964237213,
+            "transparent": true,
+            "side": 2
+          }
+        ]
+      },
+      "off": {
+        "angle": 0.4363323129985824,
+        "on": false,
+        "back": {
+          "x": 310,
+          "y": 186
+        },
+        "front": {
+          "x": 353,
+          "y": 181
+        },
+        "draw": 79,
+        "triangles": 4096,
+        "glError": 0,
+        "contextLost": false,
+        "renderer": "WebKit WebGL"
+      },
+      "on": {
+        "angle": 0.4363323129985824,
+        "on": true,
+        "back": {
+          "x": 310,
+          "y": 186
+        },
+        "front": {
+          "x": 353,
+          "y": 181
+        },
+        "draw": 83,
+        "triangles": 4104,
+        "glError": 0,
+        "contextLost": false,
+        "renderer": "WebKit WebGL"
+      },
+      "back": {
+        "off_center_rgb": [
+          240,
+          0,
+          171
+        ],
+        "on_center_rgb": [
+          231,
+          34,
+          178
+        ],
+        "mean_abs_diff": 16.666666666666668,
+        "changed_at_least_3": 49
+      },
+      "front": {
+        "off_center_rgb": [
+          0,
+          223,
+          238
+        ],
+        "on_center_rgb": [
+          0,
+          223,
+          238
+        ],
+        "mean_abs_diff": 0.0,
+        "changed_at_least_3": 0
+      },
+      "changed_pixels": 38950
+    },
+    {
+      "lod": "near",
+      "angle": -25,
+      "glass": {
+        "lod": "near",
+        "glassMeshes": 2,
+        "materials": [
+          {
+            "name": "Illustrative clear tinted glass",
+            "opacity": 0.1599999964237213,
+            "transparent": true,
+            "side": 2
+          },
+          {
+            "name": "Illustrative clear tinted glass",
+            "opacity": 0.1599999964237213,
+            "transparent": true,
+            "side": 2
+          }
+        ]
+      },
+      "off": {
+        "angle": -0.4363323129985824,
+        "on": false,
+        "back": {
+          "x": 347,
+          "y": 184
+        },
+        "front": {
+          "x": 432,
+          "y": 183
+        },
+        "draw": 79,
+        "triangles": 4096,
+        "glError": 0,
+        "contextLost": false,
+        "renderer": "WebKit WebGL"
+      },
+      "on": {
+        "angle": -0.4363323129985824,
+        "on": true,
+        "back": {
+          "x": 347,
+          "y": 184
+        },
+        "front": {
+          "x": 432,
+          "y": 183
+        },
+        "draw": 83,
+        "triangles": 4104,
+        "glError": 0,
+        "contextLost": false,
+        "renderer": "WebKit WebGL"
+      },
+      "back": {
+        "off_center_rgb": [
+          240,
+          0,
+          171
+        ],
+        "on_center_rgb": [
+          231,
+          34,
+          178
+        ],
+        "mean_abs_diff": 16.666666666666668,
+        "changed_at_least_3": 49
+      },
+      "front": {
+        "off_center_rgb": [
+          0,
+          223,
+          238
+        ],
+        "on_center_rgb": [
+          0,
+          223,
+          238
+        ],
+        "mean_abs_diff": 0.0,
+        "changed_at_least_3": 0
+      },
+      "changed_pixels": 38010
+    },
+    {
+      "lod": "mid",
+      "angle": 0,
+      "glass": {
+        "lod": "mid",
+        "glassMeshes": 2,
+        "materials": [
+          {
+            "name": "Illustrative clear tinted glass",
+            "opacity": 0.1599999964237213,
+            "transparent": true,
+            "side": 2
+          },
+          {
+            "name": "Illustrative clear tinted glass",
+            "opacity": 0.1599999964237213,
+            "transparent": true,
+            "side": 2
+          }
+        ]
+      },
+      "off": {
+        "angle": -0.0,
+        "on": false,
+        "back": {
+          "x": 325,
+          "y": 185
+        },
+        "front": {
+          "x": 397,
+          "y": 181
+        },
+        "draw": 54,
+        "triangles": 628,
+        "glError": 0,
+        "contextLost": false,
+        "renderer": "WebKit WebGL"
+      },
+      "on": {
+        "angle": -0.0,
+        "on": true,
+        "back": {
+          "x": 325,
+          "y": 185
+        },
+        "front": {
+          "x": 397,
+          "y": 181
+        },
+        "draw": 58,
+        "triangles": 636,
+        "glError": 0,
+        "contextLost": false,
+        "renderer": "WebKit WebGL"
+      },
+      "back": {
+        "off_center_rgb": [
+          240,
+          0,
+          171
+        ],
+        "on_center_rgb": [
+          231,
+          34,
+          178
+        ],
+        "mean_abs_diff": 16.666666666666668,
+        "changed_at_least_3": 49
+      },
+      "front": {
+        "off_center_rgb": [
+          0,
+          223,
+          238
+        ],
+        "on_center_rgb": [
+          0,
+          223,
+          238
+        ],
+        "mean_abs_diff": 0.0,
+        "changed_at_least_3": 0
+      },
+      "changed_pixels": 44622
+    },
+    {
+      "lod": "mid",
+      "angle": 25,
+      "glass": {
+        "lod": "mid",
+        "glassMeshes": 2,
+        "materials": [
+          {
+            "name": "Illustrative clear tinted glass",
+            "opacity": 0.1599999964237213,
+            "transparent": true,
+            "side": 2
+          },
+          {
+            "name": "Illustrative clear tinted glass",
+            "opacity": 0.1599999964237213,
+            "transparent": true,
+            "side": 2
+          }
+        ]
+      },
+      "off": {
+        "angle": 0.4363323129985824,
+        "on": false,
+        "back": {
+          "x": 310,
+          "y": 186
+        },
+        "front": {
+          "x": 353,
+          "y": 181
+        },
+        "draw": 54,
+        "triangles": 628,
+        "glError": 0,
+        "contextLost": false,
+        "renderer": "WebKit WebGL"
+      },
+      "on": {
+        "angle": 0.4363323129985824,
+        "on": true,
+        "back": {
+          "x": 310,
+          "y": 186
+        },
+        "front": {
+          "x": 353,
+          "y": 181
+        },
+        "draw": 58,
+        "triangles": 636,
+        "glError": 0,
+        "contextLost": false,
+        "renderer": "WebKit WebGL"
+      },
+      "back": {
+        "off_center_rgb": [
+          240,
+          0,
+          171
+        ],
+        "on_center_rgb": [
+          231,
+          34,
+          178
+        ],
+        "mean_abs_diff": 16.666666666666668,
+        "changed_at_least_3": 49
+      },
+      "front": {
+        "off_center_rgb": [
+          0,
+          223,
+          238
+        ],
+        "on_center_rgb": [
+          0,
+          223,
+          238
+        ],
+        "mean_abs_diff": 0.0,
+        "changed_at_least_3": 0
+      },
+      "changed_pixels": 38802
+    },
+    {
+      "lod": "mid",
+      "angle": -25,
+      "glass": {
+        "lod": "mid",
+        "glassMeshes": 2,
+        "materials": [
+          {
+            "name": "Illustrative clear tinted glass",
+            "opacity": 0.1599999964237213,
+            "transparent": true,
+            "side": 2
+          },
+          {
+            "name": "Illustrative clear tinted glass",
+            "opacity": 0.1599999964237213,
+            "transparent": true,
+            "side": 2
+          }
+        ]
+      },
+      "off": {
+        "angle": -0.4363323129985824,
+        "on": false,
+        "back": {
+          "x": 347,
+          "y": 184
+        },
+        "front": {
+          "x": 432,
+          "y": 183
+        },
+        "draw": 54,
+        "triangles": 628,
+        "glError": 0,
+        "contextLost": false,
+        "renderer": "WebKit WebGL"
+      },
+      "on": {
+        "angle": -0.4363323129985824,
+        "on": true,
+        "back": {
+          "x": 347,
+          "y": 184
+        },
+        "front": {
+          "x": 432,
+          "y": 183
+        },
+        "draw": 58,
+        "triangles": 636,
+        "glError": 0,
+        "contextLost": false,
+        "renderer": "WebKit WebGL"
+      },
+      "back": {
+        "off_center_rgb": [
+          240,
+          0,
+          171
+        ],
+        "on_center_rgb": [
+          231,
+          34,
+          178
+        ],
+        "mean_abs_diff": 16.666666666666668,
+        "changed_at_least_3": 49
+      },
+      "front": {
+        "off_center_rgb": [
+          0,
+          223,
+          238
+        ],
+        "on_center_rgb": [
+          0,
+          223,
+          238
+        ],
+        "mean_abs_diff": 0.0,
+        "changed_at_least_3": 0
+      },
+      "changed_pixels": 38008
+    },
+    {
+      "lod": "far",
+      "angle": 0,
+      "glass": {
+        "lod": "far",
+        "glassMeshes": 2,
+        "materials": [
+          {
+            "name": "Illustrative clear tinted glass",
+            "opacity": 0.1599999964237213,
+            "transparent": true,
+            "side": 2
+          },
+          {
+            "name": "Illustrative clear tinted glass",
+            "opacity": 0.1599999964237213,
+            "transparent": true,
+            "side": 2
+          }
+        ]
+      },
+      "off": {
+        "angle": -0.0,
+        "on": false,
+        "back": {
+          "x": 325,
+          "y": 185
+        },
+        "front": {
+          "x": 397,
+          "y": 181
+        },
+        "draw": 24,
+        "triangles": 268,
+        "glError": 0,
+        "contextLost": false,
+        "renderer": "WebKit WebGL"
+      },
+      "on": {
+        "angle": -0.0,
+        "on": true,
+        "back": {
+          "x": 325,
+          "y": 185
+        },
+        "front": {
+          "x": 397,
+          "y": 181
+        },
+        "draw": 28,
+        "triangles": 276,
+        "glError": 0,
+        "contextLost": false,
+        "renderer": "WebKit WebGL"
+      },
+      "back": {
+        "off_center_rgb": [
+          240,
+          0,
+          171
+        ],
+        "on_center_rgb": [
+          231,
+          34,
+          178
+        ],
+        "mean_abs_diff": 16.666666666666668,
+        "changed_at_least_3": 49
+      },
+      "front": {
+        "off_center_rgb": [
+          0,
+          223,
+          238
+        ],
+        "on_center_rgb": [
+          0,
+          223,
+          238
+        ],
+        "mean_abs_diff": 0.0,
+        "changed_at_least_3": 0
+      },
+      "changed_pixels": 45133
+    },
+    {
+      "lod": "far",
+      "angle": 25,
+      "glass": {
+        "lod": "far",
+        "glassMeshes": 2,
+        "materials": [
+          {
+            "name": "Illustrative clear tinted glass",
+            "opacity": 0.1599999964237213,
+            "transparent": true,
+            "side": 2
+          },
+          {
+            "name": "Illustrative clear tinted glass",
+            "opacity": 0.1599999964237213,
+            "transparent": true,
+            "side": 2
+          }
+        ]
+      },
+      "off": {
+        "angle": 0.4363323129985824,
+        "on": false,
+        "back": {
+          "x": 310,
+          "y": 186
+        },
+        "front": {
+          "x": 353,
+          "y": 181
+        },
+        "draw": 24,
+        "triangles": 268,
+        "glError": 0,
+        "contextLost": false,
+        "renderer": "WebKit WebGL"
+      },
+      "on": {
+        "angle": 0.4363323129985824,
+        "on": true,
+        "back": {
+          "x": 310,
+          "y": 186
+        },
+        "front": {
+          "x": 353,
+          "y": 181
+        },
+        "draw": 28,
+        "triangles": 276,
+        "glError": 0,
+        "contextLost": false,
+        "renderer": "WebKit WebGL"
+      },
+      "back": {
+        "off_center_rgb": [
+          240,
+          0,
+          171
+        ],
+        "on_center_rgb": [
+          231,
+          34,
+          178
+        ],
+        "mean_abs_diff": 16.666666666666668,
+        "changed_at_least_3": 49
+      },
+      "front": {
+        "off_center_rgb": [
+          0,
+          223,
+          238
+        ],
+        "on_center_rgb": [
+          0,
+          223,
+          238
+        ],
+        "mean_abs_diff": 0.0,
+        "changed_at_least_3": 0
+      },
+      "changed_pixels": 39336
+    },
+    {
+      "lod": "far",
+      "angle": -25,
+      "glass": {
+        "lod": "far",
+        "glassMeshes": 2,
+        "materials": [
+          {
+            "name": "Illustrative clear tinted glass",
+            "opacity": 0.1599999964237213,
+            "transparent": true,
+            "side": 2
+          },
+          {
+            "name": "Illustrative clear tinted glass",
+            "opacity": 0.1599999964237213,
+            "transparent": true,
+            "side": 2
+          }
+        ]
+      },
+      "off": {
+        "angle": -0.4363323129985824,
+        "on": false,
+        "back": {
+          "x": 347,
+          "y": 184
+        },
+        "front": {
+          "x": 432,
+          "y": 183
+        },
+        "draw": 24,
+        "triangles": 268,
+        "glError": 0,
+        "contextLost": false,
+        "renderer": "WebKit WebGL"
+      },
+      "on": {
+        "angle": -0.4363323129985824,
+        "on": true,
+        "back": {
+          "x": 347,
+          "y": 184
+        },
+        "front": {
+          "x": 432,
+          "y": 183
+        },
+        "draw": 28,
+        "triangles": 276,
+        "glError": 0,
+        "contextLost": false,
+        "renderer": "WebKit WebGL"
+      },
+      "back": {
+        "off_center_rgb": [
+          240,
+          0,
+          171
+        ],
+        "on_center_rgb": [
+          231,
+          34,
+          178
+        ],
+        "mean_abs_diff": 16.666666666666668,
+        "changed_at_least_3": 49
+      },
+      "front": {
+        "off_center_rgb": [
+          0,
+          223,
+          238
+        ],
+        "on_center_rgb": [
+          0,
+          223,
+          238
+        ],
+        "mean_abs_diff": 0.0,
+        "changed_at_least_3": 0
+      },
+      "changed_pixels": 38556
+    }
+  ],
+  "sourceSha256": {
+    "near": "b037ca42022340a29cb941a582c0b482fdbf49d8fd679fed89d4f1214079fb9d",
+    "mid": "3740fa8c8fca130fa365f963e8b43ce274836dd6e35dbad4b0c685dcd523d5e6",
+    "far": "9b1dc4afd65f14c62e1b513325bc3f16dc8cb5a33bdcf6a69c610bd0158b07c4"
+  },
+  "markerCoordinatesM": {
+    "behind": [
+      -0.1,
+      0.95,
+      0.13
+    ],
+    "front": [
+      0.1,
+      0.95,
+      0.26
+    ]
+  }
+}
