@@ -27,6 +27,10 @@ const sandsberg = { presetId: 'ikea-sandsberg-09420394-black', revision: '0.1.0'
 const sandsbergChair = { presetId: 'ikea-sandsberg-chair-80605430-black', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 390, depth: 470, height: 770 }), placementMode: 'floor' as const };
 const common = { fidelity: Object.freeze({ dimensions: 'manufacturer-listing-verified' }), coordinateSystem: Object.freeze({ anchor: 'support-plane-centered' }) };
 const VERIFIED_NATIVE_ASSETS: readonly VerifiedNativeAsset[] = Object.freeze([
+  // Transform-normalized variant retains original dimensions and world geometry; legacy bytes are separately identified.
+  Object.freeze({ ...common, ...sandsbergChair, revision: '0.1.2', lod: 'near' as const, byteLength: 135432, sha256: '1a09785d1eaf8c6c1d1d38a53676b2009d735677b9b1922fb050bd288fe7b242', derivedFromNearSha256: 'f9c8f76d7a5fa2f428a572e2b0d3f607be81441ce35d5a6db41a66f6c38a30db' }),
+  Object.freeze({ ...common, ...sandsbergChair, revision: '0.1.2', lod: 'mid' as const, byteLength: 48764, sha256: '3a91c309e515063e39767a0a050e7038e2326c8235523cf0082d8cb227cc38a1' }),
+  Object.freeze({ ...common, ...sandsbergChair, revision: '0.1.2', lod: 'far' as const, byteLength: 26732, sha256: 'a311fbb5bc5435a23c3f3dc87e1a0842b1d302c61c1cf86f5625697d2e764665', derivedFromFarSha256: 'bf789ca7a83375441781f3625d96c74c2a62fdc06e19035e907d3ee9431f0dab' }),
   Object.freeze({ ...common, ...sandsbergChair, lod: 'near' as const, byteLength: 135500, sha256: 'f9c8f76d7a5fa2f428a572e2b0d3f607be81441ce35d5a6db41a66f6c38a30db' }),
   Object.freeze({ ...common, ...sandsbergChair, lod: 'mid' as const, byteLength: 48836, sha256: 'b5d022f5d418154b1ba0749044ec2214e2546ac34e1534bd4399511ea5b90726' }),
   Object.freeze({ ...common, ...sandsbergChair, lod: 'far' as const, byteLength: 26396, sha256: 'bf789ca7a83375441781f3625d96c74c2a62fdc06e19035e907d3ee9431f0dab' }),

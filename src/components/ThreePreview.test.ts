@@ -7158,8 +7158,9 @@ describe('practical bounded native viewport priority', () => {
     const chairType={...types[0],id:'chair-type',assetModelId:chair.id};
     const chairFixture={...fixtures[0],id:'chair-fixture',kind:'chair' as const,fixtureTypeId:chairType.id,assetPresetId:'ikea-sandsberg-chair-80605430-black'};
     const allEight=fastBuiltinFixtureImportRequests([...fixtures,sinkFixture,ikeaFixture,chairFixture],[...types,sinkType,ikeaType,chairType],[...assets,sink,ikea,chair],'active');
-    expect(allEight).toHaveLength(8);expect(allEight.reduce((n,r)=>n+(r.asset?.byteLength??0),0)).toBe(225884);
+    expect(allEight).toHaveLength(8);expect(allEight.reduce((n,r)=>n+(r.asset?.byteLength??0),0)).toBe(226220);
     expect(allEight.at(-1)?.asset?.storageKey).toBe(builtinAssetForPreset('ikea-sandsberg-chair-80605430-black','far')?.storageKey);
+    expect(builtinManifestForPreset('ikea-sandsberg-chair-80605430-black','far')?.revision).toBe('0.1.2');
     // The authoritative detailed/export path continues using the original linked near media.
     expect(fixtureImportRequestsForLod('detailed',fixtures,types,assets).map(r=>r.asset?.id)).toEqual(assets.map(asset=>asset.id));
   });
@@ -7190,9 +7191,10 @@ describe('published native-scale original model assets', () => {
     ['ssb48dt-v0.1.0.zip', 'assets/pilots/ssb48dt/hoshizaki-ssb48dt-far.glb', 'hoshizaki-ssb48dt', 0.485, 0.45, 1.41, 'floor'],
     ['', 'maruzen-bsm1-126rn-far.glb', 'maruzen-bsm1-126rn', 1.2, 0.6, 0.8, 'floor'],
     ['', 'ikea-sandsberg-09420394-black-far.glb', 'ikea-sandsberg-09420394-black', 1.1, 0.67, 0.75, 'floor'],
-    ['', 'ikea-sandsberg-chair-80605430-black-far.glb', 'ikea-sandsberg-chair-80605430-black', 0.39, 0.47, 0.77, 'floor'],
+    ['', 'ikea-sandsberg-chair-80605430-black-v0.1.2-near.glb', 'ikea-sandsberg-chair-80605430-black', 0.39, 0.47, 0.77, 'floor'],
+    ['', 'ikea-sandsberg-chair-80605430-black-v0.1.2-far.glb', 'ikea-sandsberg-chair-80605430-black', 0.39, 0.47, 0.77, 'floor'],
   ] as const)('authenticates archived %s / %s and retains native scale', async (archive, member, presetId, width, depth, height, placementMode) => {
-    const buffer = archive ? await originalGlb(archive, member) : await (await getBuiltinAssetBlob(builtinAssetForPreset(presetId,'far')!.storageKey))!.arrayBuffer();
+    const buffer = archive ? await originalGlb(archive, member) : await (await getBuiltinAssetBlob(builtinAssetForPreset(presetId,member.endsWith('-near.glb')?'near':'far')!.storageKey))!.arrayBuffer();
     const manifest = await authenticateVerifiedNativeAsset(buffer);
     expect(manifest?.presetId).toBe(presetId);
     const source = await parseImportedGltfBuffer(buffer);

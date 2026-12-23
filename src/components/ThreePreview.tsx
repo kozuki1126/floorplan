@@ -2736,7 +2736,7 @@ const FAST_BUILTIN_PREVIEW_SPECS = Object.freeze([
   // Last priority: two separately sorted double-sided BLEND sheets each require two passes.
   { presetId: 'hoshizaki-ssb48dt', lod: 'far' as const, revision: '0.1.0', triangles: 272, draws: 26 },
   { presetId: 'ikea-sandsberg-09420394-black', lod: 'far' as const, revision: '0.1.0', triangles: 156, draws: 3 },
-  { presetId: 'ikea-sandsberg-chair-80605430-black', lod: 'far' as const, revision: '0.1.0', triangles: 440, draws: 3 },
+  { presetId: 'ikea-sandsberg-chair-80605430-black', lod: 'far' as const, revision: '0.1.2', triangles: 440, draws: 3 },
 ]);
 
 /** Only a canonical linked bundled asset can request an optional fast preview; document metadata
