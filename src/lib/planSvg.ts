@@ -806,6 +806,9 @@ function fixtureSymbolSvg(fixture: Fixture, sx: (m: number) => number, sy: (m: n
   if (fixture.kind === 'sofa') {
     return [open, `<rect x="${x + inset}" y="${y + inset}" width="${Math.max(1, width - inset * 2)}" height="${Math.max(1, depth - inset * 2)}" rx="${Math.min(width, depth) * 0.14}"/>`, `<line x1="${cx}" y1="${y + inset}" x2="${cx}" y2="${y + depth - inset}"/>`, `<line x1="${x + inset}" y1="${y + depth * 0.3}" x2="${x + width - inset}" y2="${y + depth * 0.3}"/>`, close];
   }
+  if (symbol === 'combi-oven-closed') {
+    return [open,`<rect data-role="fixture-combi-oven-case" x="${x+width*.02}" y="${y+depth*53/553}" width="${width*.96}" height="${depth*500/553}"/>`,`<line x1="${x+width*.20}" y1="${y+depth*53/553}" x2="${x+width*.20}" y2="${y+depth*.24}"/>`,`<rect x="${x+width*.60}" y="${y+depth*.012}" width="${width*.27}" height="${depth*.07}" rx="${radius*.2}"/>`,close];
+  }
   if (symbol === 'dish-cupboard-closed') {
     return [open,`<rect data-role="fixture-dish-cupboard" x="${x+width*.034}" y="${y+depth*.035}" width="${width*.932}" height="${depth*.93}"/>`,`<line x1="${x+width*.04}" y1="${y+depth*.11}" x2="${x+width*.96}" y2="${y+depth*.11}"/>`,`<line x1="${cx}" y1="${y+depth*.035}" x2="${cx}" y2="${y+depth*.11}"/>`, ...[.17,.58].map(t=>`<line x1="${x+width*t}" y1="${y+depth*.075}" x2="${x+width*(t+.25)}" y2="${y+depth*.075}"/>`),close];
   }

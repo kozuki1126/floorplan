@@ -52,7 +52,7 @@ const FIXTURE_SHAPE_KEYS: FixtureShapeKey[] = [
   'pos-compact', 'pos-flat', 'pos-self-checkout', 'worktable-open', 'cabinet-solid',
   'sink-single', 'sink-multi', 'stove-tabletop', 'stove-range', 'fridge-vertical',
   'fridge-counter', 'showcase-island', 'showcase-glass', 'shelf-open', 'shelf-gondola',
-  'shelf-glass', 'aircon-cassette', 'aircon-wall', 'table-light', 'washbasin-vessel', 'toilet-tankless-closed', 'chair-counter-high', 'aircon-cassette-panel', 'ice-maker-undercounter', 'microwave-counter', 'dishwasher-undercounter', 'rice-cooker-closed', 'water-dispenser-counter', 'digital-scale-counter', 'fryer-counter', 'rice-cart-low', 'dish-cupboard-closed',
+  'shelf-glass', 'aircon-cassette', 'aircon-wall', 'table-light', 'washbasin-vessel', 'toilet-tankless-closed', 'chair-counter-high', 'aircon-cassette-panel', 'ice-maker-undercounter', 'microwave-counter', 'dishwasher-undercounter', 'rice-cooker-closed', 'water-dispenser-counter', 'digital-scale-counter', 'fryer-counter', 'rice-cart-low', 'dish-cupboard-closed', 'combi-oven-closed',
 ];
 
 export type DocumentExtras = Pick<

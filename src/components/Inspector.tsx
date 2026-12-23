@@ -20,7 +20,7 @@ import type {
   ZoneKind,
 } from '../types';
 import { formatArea, zoneArea } from '../lib/geometry';
-import { FLOOR_WALL_GAPS_MM, CEILING_PANEL_PRESET_ID, VISUAL_ONLY_RICE_CART_PRESET_ID, isVisualOnlyRiceCart, ceilingPanelHostElevation, isCeilingPanelFixture, measureFloorFixturePair, canMeasureFloorFixtureWall, measureFloorFixtureWall, measureSurfaceFixtureSupport, measureSurfaceSiblingSpacing, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, SURFACE_ROTATION_ANGLES, SURFACE_ALIGN_GAPS_MM, type SurfaceAlignMode, type SurfaceDuplicateSide, isFloorFixtureAlignmentReference, type FloorFixtureReferenceDatum, canPreciselyNudgeFixture, fixturePlacementBaseElevation, fixturePlacementMode, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable } from '../lib/fixturePlacement';
+import { FLOOR_WALL_GAPS_MM, CEILING_PANEL_PRESET_ID, VISUAL_ONLY_RICE_CART_PRESET_ID, isVisualOnlyRiceCart, ceilingPanelHostElevation, isCeilingPanelFixture, measureFloorFixturePair, canMeasureFloorFixtureWall, measureFloorFixtureWall, measureSurfaceFixtureSupport, measureSurfaceSiblingSpacing, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, planSurfaceFixtureLocalNudge, SURFACE_ROTATION_ANGLES, SURFACE_ALIGN_GAPS_MM, type SurfaceAlignMode, type SurfaceDuplicateSide, isFloorFixtureAlignmentReference, type FloorFixtureReferenceDatum, canPreciselyNudgeFixture, fixturePlacementBaseElevation, fixturePlacementMode, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable } from '../lib/fixturePlacement';
 import { createZoneShapePreset2D, type ZoneShapePreset2D } from '../lib/zoneShapePresets2D';
 import { LengthInput } from './LengthInput';
 import { formatLengthInput, type LengthInputUnit } from '../lib/units';
@@ -95,6 +95,7 @@ interface InspectorProps {
   onSelectSupportFixture?: (childId: string, supportId: string) => void;
   onSurfaceFixtureCenterTransfer?: (childId:string,targetId:string)=>void;
   onSurfaceFixtureSideDuplicate?: (childId:string,side:SurfaceDuplicateSide,gapMm:number)=>void;
+  onSurfaceFixtureLocalNudge?: (childId:string,axis:'x'|'y',millimeters:number)=>void;
   onSurfaceFixtureEdgeAlign?: (childId:string,mode:SurfaceAlignMode,gapMm:number)=>void;
   onChangeFixtureSupport?: (childId: string, targetId: string | null) => void;
   onChangeFixtureWallHost?: (fixtureId: string, wallId: string | null) => void;
@@ -138,6 +139,7 @@ export function Inspector({
   onSelectSupportFixture,
   onChangeFixtureSupport: commitChangeFixtureSupport,
   onSurfaceFixtureEdgeAlign: commitSurfaceFixtureEdgeAlign,
+  onSurfaceFixtureLocalNudge: commitSurfaceFixtureLocalNudge,
   onSurfaceFixtureSideDuplicate: commitSurfaceFixtureSideDuplicate,
   onSurfaceFixtureCenterTransfer: commitSurfaceFixtureCenterTransfer,
   onChangeFixtureWallHost: commitChangeFixtureWallHost,
@@ -189,6 +191,7 @@ export function Inspector({
   const onRepeatFurniture = guardMutation(commitRepeatFurniture);
   const onSurfaceFixtureCenterTransfer = guardMutation(commitSurfaceFixtureCenterTransfer);
   const onSurfaceFixtureSideDuplicate = guardMutation(commitSurfaceFixtureSideDuplicate);
+  const onSurfaceFixtureLocalNudge = guardMutation(commitSurfaceFixtureLocalNudge);
   const onSurfaceFixtureEdgeAlign = guardMutation(commitSurfaceFixtureEdgeAlign);
   const onChangeFixtureSupport = guardMutation(commitChangeFixtureSupport);
   const onChangeFixtureWallHost = guardMutation(commitChangeFixtureWallHost);
@@ -217,6 +220,7 @@ export function Inspector({
   const measuredSibling=chosenSibling??siblingSpacing?.siblings[0];
   const [surfaceDuplicateSide,setSurfaceDuplicateSide]=useState<SurfaceDuplicateSide>('right');
   const [surfaceDuplicateGap,setSurfaceDuplicateGap]=useState(50);
+  const [surfaceNudgeStep,setSurfaceNudgeStep]=useState(10);
   const [surfaceAlignMode,setSurfaceAlignMode]=useState<SurfaceAlignMode>('center');
   const [surfaceAlignGap,setSurfaceAlignGap]=useState(10);
   const obstacle = selection?.type === 'obstacle' ? obstacles.find((o) => o.id === selection.id) : undefined;
@@ -741,6 +745,23 @@ export function Inspector({
               {siblingSpacing.unverifiedCount>0&&<small className="hint">支持が確認できない機器は測定対象外です。空きスペースの保証ではありません。</small>}
               <small className="hint">同一の支持IDとFLで、回転後矩形外形の最短距離だけを測定します。放熱・操作・作業・施工安全性は確認せず、設計データを変更しません。</small>
             </div>
+          )}
+          {commitSurfaceFixtureLocalNudge&&selectedSupportFixture&&supportMeasurement?.status==='grounded'&&(
+            <fieldset className="property-fields" disabled={readOnly||fixture.locked||selectedCount>1||fixtures.some(child=>child.supportFixtureId===fixture.id)}>
+              <label className="field"><span>台上の微調整間隔</span>
+                <select aria-label="台上微調整間隔" value={surfaceNudgeStep} onChange={event=>setSurfaceNudgeStep(Number(event.target.value))}>
+                  <option value={1}>1 mm</option><option value={10}>10 mm</option><option value={100}>100 mm</option>
+                </select>
+              </label>
+              <div className="field-grid">
+                {([['左','x',-1],['右','x',1],['前','y',-1],['後','y',1]] as const).map(([label,axis,sign])=>{
+                  const possible=Boolean(planSurfaceFixtureLocalNudge(fixture,fixtures,axis,sign*surfaceNudgeStep));
+                  return <button type="button" className="secondary" key={label} aria-label={`台上${label}へ${surfaceNudgeStep}mm移動`}
+                    title={possible?'指定位置に外形配置可能':'指定位置は外形配置不可'} onClick={()=>onSurfaceFixtureLocalNudge(fixture.id,axis,sign*surfaceNudgeStep)}>{label} {surfaceNudgeStep} mm · {possible?'可':'不可'}</button>;
+                })}
+              </div>
+              <small className="hint">天板の回転後の前後左右を基準に指定距離だけ移動。支持・機器角度・寸法・FL保持。外形はみ出しや他機器と重なる場合は移動せず、通気・施工条件は未確認です。</small>
+            </fieldset>
           )}
           {commitSurfaceFixtureEdgeAlign&&selectedSupportFixture&&supportMeasurement?.status==='grounded'&&(
             <fieldset className="property-fields" disabled={readOnly||fixture.locked||selectedCount>1||fixtures.some(child=>child.supportFixtureId===fixture.id)}>

@@ -1192,3 +1192,33 @@ it('uses R12 centered alignment and rotated depth outside the dimension ticks at
     expect(vertical.y1).toBe(depth);expect(vertical.y2).toBe(0);
   }
 });
+
+
+it('fits readable CAD zone labels inside clear authored bounds, and uses coordinate schedule when no fit exists',async()=>{
+  const project={...createDefaultProject('retail'),frontage:10,depth:8,footprint:undefined,shellPolygon:undefined};
+  const doc=makeDocument(project,[],[],[]),level=doc.levels[0]!;
+  const roomy:Zone={id:'roomy',name:'客席',kind:'dining',levelId:level.id,x:1,y:1,width:5,depth:3,color:'#77aa77',locked:false,required:false,notes:''};
+  const tiny:Zone={...roomy,id:'tiny',name:'長い名前'+ 'LONG'.repeat(100),x:7,y:1,width:.3,depth:.3};
+  doc.zones=[roomy,tiny];
+  doc.fixtures=[{id:'blocker',name:'Counter',kind:'counter',levelId:level.id,x:1,y:1,width:5,depth:1,height:.9,rotation:0,color:'#777777',locked:false,placementMode:'floor'}];
+  const source=await dxfBlob(doc).text(),tokens=source.split(/\r\n/);
+  const textFields:Map<string,string>[]=[];
+  for(let i=0;i<tokens.length-1;i+=2){if(tokens[i]!=='0'||tokens[i+1]!=='TEXT')continue;
+    const fields=new Map<string,string>();for(let j=i+2;j<tokens.length-1&&tokens[j]!=='0';j+=2)fields.set(tokens[j]!,tokens[j+1]!);
+    textFields.push(fields);
+  }
+  const roomyLabel=textFields.find(m=>m.get('1')==='ZONE_1 15.0m2')!;
+  expect(roomyLabel).toBeDefined();expect(roomyLabel.get('72')).toBe('1');expect(Number(roomyLabel.get('40'))).toBeGreaterThanOrEqual(.18);
+  // Convert CAD Y to authored Y; text sits after the upper occupied strip.
+  expect(project.depth-Number(roomyLabel.get('20'))).toBeGreaterThan(2.4);
+  const schedule=textFields.find(m=>m.get('1')?.startsWith('ZONE SCHEDULE'))!;
+  const tinyLabel=textFields.find(m=>m.get('1')?.startsWith('ZONE_2 ')&&m.get('1')?.endsWith('0.1m2'))!;
+  const coordinates=textFields.find(m=>m.get('1')?.startsWith('ZONE_2 BOUNDS'))!;
+  expect(schedule).toBeDefined();expect(tinyLabel).toBeDefined();expect(coordinates).toBeDefined();
+  expect(Number(tinyLabel.get('10'))).toBeGreaterThan(project.frontage);
+  expect(coordinates.get('1')).toBe('ZONE_2 BOUNDS X7.000..7.300 Y6.700..7.000');
+  expect(Number(tinyLabel.get('40'))).toBeGreaterThanOrEqual(.18);
+  expect(dxfLines(source).filter(l=>l.layer==='ZONE')).toHaveLength(8);
+  const zoneMeta=dxfComments(source).filter(c=>c.startsWith('ZONE_META_V1 KEY ZONE_2 FIELD NAME '));
+  expect(zoneMeta.length).toBeGreaterThan(1);expect(zoneMeta.every(c=>c.length<=160)).toBe(true);
+});

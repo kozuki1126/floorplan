@@ -131,3 +131,10 @@ it('lists BDS-156 fixed closed cupboard nominal envelope without load or operati
   expect(p.sourceNote).toContain('脚高150mm');
   expect(resolveAssetRenderProfile(p.id)).toEqual({shapeKey:'dish-cupboard-closed',placementMode:'floor'});
 });
+
+it('lists MIC-3A including the handle projection at minimum fixed height',()=>{
+  const p=FIXTURE_ASSET_PRESETS.find(p=>p.id==='hoshizaki-mic3a-min403')!;
+  expect([p.kind,p.widthMm,p.depthMm,p.heightMm]).toEqual(['custom',500,553,403]);
+  expect(p.sourceNote).toContain('取手+53mm');
+  expect(resolveAssetRenderProfile(p.id)).toEqual({shapeKey:'combi-oven-closed',placementMode:'surface'});
+});

@@ -1,3 +1,5 @@
+import combiOvenNearUrl from '../assets/builtin/hoshizaki-mic3a-min403-v0.1.2-near.glb?inline';
+import combiOvenFarUrl from '../assets/builtin/hoshizaki-mic3a-min403-v0.1.2-far.glb?inline';
 import dishCupboardNearUrl from '../assets/builtin/maruzen-bds156-v0.1.1-near.glb?inline';
 import dishCupboardFarUrl from '../assets/builtin/maruzen-bds156-v0.1.1-far.glb?inline';
 import riceCartNearUrl from '../assets/builtin/maruzen-cr44-v0.1.3-near.glb?inline';
@@ -80,6 +82,8 @@ function record(presetId:string,lod:VerifiedNativeAsset['lod'],name:string,url:s
   };
 }
 const records=Object.freeze([
+  record('hoshizaki-mic3a-min403','near','MIC-3A（組込・取手込みD553・最低高403）',combiOvenNearUrl,'0.1.2'),
+  record('hoshizaki-mic3a-min403','far','MIC-3A（組込・軽量・閉扉）',combiOvenFarUrl,'0.1.2'),
   record('maruzen-bds156','near','BDS-156（組込・実寸食器棚・閉引戸）',dishCupboardNearUrl,'0.1.1'),
   record('maruzen-bds156','far','BDS-156（組込・軽量食器棚）',dishCupboardFarUrl,'0.1.1'),
   record('maruzen-cr44','near','CR-44（組込・全高150・天板100）',riceCartNearUrl,'0.1.3'),

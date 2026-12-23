@@ -19,6 +19,7 @@ export interface VerifiedNativeAsset extends VerifiedImportManifest {
 const refrigerator = { presetId: 'hoshizaki-hr75bt3', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 750, depth: 650, height: 1910 }), placementMode: 'floor' as const };
 const stove = { presetId: 'maruzen-m822e', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 600, depth: 320, height: 164 }), placementMode: 'surface' as const };
 const showcase = { presetId: 'hoshizaki-ssb48dt', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 485, depth: 450, height: 1410 }), placementMode: 'floor' as const };
+const combiOven = { presetId: 'hoshizaki-mic3a-min403', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 500, depth: 553, height: 403 }), placementMode: 'surface' as const };
 const dishCupboard = { presetId: 'maruzen-bds156', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 1500, depth: 600, height: 1800 }), placementMode: 'floor' as const };
 const riceCart = { presetId: 'maruzen-cr44', revision: '0.1.3', dimensionsMm: Object.freeze({ width: 450, depth: 450, height: 150 }), placementMode: 'floor' as const };
 const fryer = { presetId: 'maruzen-mef5tae', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 300, depth: 420, height: 200 }), placementMode: 'surface' as const };
@@ -47,6 +48,10 @@ const teraoka104 = { presetId: 'teraoka-web3800p-g3-customer104', revision: '0.1
 const panasonicLX = { presetId: 'panasonic-cslx903d2', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 799, depth: 385, height: 295 }), placementMode: 'wall' as const };
 const common = { fidelity: Object.freeze({ dimensions: 'manufacturer-listing-verified' }), coordinateSystem: Object.freeze({ anchor: 'support-plane-centered' }) };
 const VERIFIED_NATIVE_ASSETS: readonly VerifiedNativeAsset[] = Object.freeze([
+  // MIC-3A minimum height, closed handle contributes 53mm beyond casing; no operation.
+  Object.freeze({ ...common, ...combiOven, lod: 'near' as const, byteLength: 83320, sha256: 'ec07e787f28c4e7f9dd41050153b4842ba96b22aaaf09d62a70b2079fa8dd425' }),
+  Object.freeze({ ...common, ...combiOven, lod: 'mid' as const, byteLength: 50708, sha256: '3884978b71df74ffe209c1a0e528831e90952345be18d622170c0e3c909d3ed2' }),
+  Object.freeze({ ...common, ...combiOven, lod: 'far' as const, byteLength: 34604, sha256: 'ad349bf77d6d3a2628019e07c5d168eee691c8699eb0f00e96806a0037a31d3a' }),
   // BDS-156 fixed four closed doors and 150mm legs, no operation or support claim.
   Object.freeze({ ...common, ...dishCupboard, lod: 'near' as const, byteLength: 100076, sha256: '6df0d5fb3c4bc67a19019746ca6a9a693c32f61da558054fd4691fcd391fe908' }),
   Object.freeze({ ...common, ...dishCupboard, lod: 'mid' as const, byteLength: 69736, sha256: '4880d77971a3700b8d4e67136a3adb1c5e9d6d7af44724ffa49ffecf09edb2af' }),

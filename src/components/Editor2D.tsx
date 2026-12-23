@@ -4066,6 +4066,13 @@ function FixturePlanSymbol({ fixture, scale }: { fixture: Fixture; scale: number
     </g>;
   }
 
+  if (symbol === 'combi-oven-closed') {
+    return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
+      <rect x={x+width*.02} y={y+depth*53/553} width={width*.96} height={depth*500/553}/>
+      <line x1={x+width*.20} y1={y+depth*53/553} x2={x+width*.20} y2={y+depth*.24}/>
+      <rect x={x+width*.60} y={y+depth*.012} width={width*.27} height={depth*.07} rx={markerRadius*.2}/>
+    </g>;
+  }
   if (symbol === 'dish-cupboard-closed') {
     return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
       <rect x={x+width*.034} y={y+depth*.035} width={width*.932} height={depth*.93} rx={markerRadius*.3}/>

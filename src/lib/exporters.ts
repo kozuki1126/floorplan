@@ -12,7 +12,7 @@ import { obstacleKindLabel } from '../data/obstacles';
 import type { AssetModel, FloorplanDocument, Opening, Point, StoreProject, ValidationResult, VerticalConnection, Wall } from '../types';
 import { getAssetBlob } from './assetStore';
 import { sniffImageMime, validateAssetSize, validateGlbStructure } from './assetValidation';
-import { fixturePolygon, resolveProjectFootprintRegions2D, shellArea, zoneArea, zonePolygon } from './geometry';
+import { findZoneLabelCenter, fixtureBounds, fixturePolygon, polygonBounds, rectInsidePolygon, rectsOverlap, resolveProjectFootprintRegions2D, shellArea, zoneArea, zonePolygon, type Rect } from './geometry';
 import { buildOpeningPlanGeometry } from './openingGeometry2D';
 import { deriveExteriorOpeningPlans2D } from './storefrontPlan2D';
 import { PLAN_SVG_PHYSICAL_SIZE, PLAN_SVG_SIZE, type PlanSvgOptions } from './planSvg';
@@ -654,10 +654,13 @@ export function dxfBlob(floorplan: FloorplanDocument, options: Pick<PlanSvgOptio
   // Track the actual exported drawing's upper envelope in CAD coordinates,
   // including exterior dimension/annotation lanes and displaced footprints.
   let highestDrawingY = -Infinity;
+  let rightmostDrawingX = -Infinity;
+  const textEnvelopes:{right:number;bottom:number;top:number}[]=[];
   const recordUpperY = (cadY:number) => {
     if(Number.isFinite(cadY))highestDrawingY=Math.max(highestDrawingY,cadY);
   };
   const line = (layer: string, start: Point, end: Point) => {
+    if(Number.isFinite(start.x)&&Number.isFinite(end.x))rightmostDrawingX=Math.max(rightmostDrawingX,start.x,end.x);
     recordUpperY(Number(fy(start.y).toFixed(3)));
     recordUpperY(Number(fy(end.y).toFixed(3)));
     push(0, 'LINE', 8, layer, 10, start.x.toFixed(3), 20, fy(start.y).toFixed(3), 30, 0, 11, end.x.toFixed(3), 21, fy(end.y).toFixed(3), 31, 0);
@@ -673,10 +676,14 @@ export function dxfBlob(floorplan: FloorplanDocument, options: Pick<PlanSvgOptio
   }
   const text = (layer: string, x: number, y: number, height: number, value: string, fallback: string, alignment?:{center:true;rotation:0|90}) => {
     const label=dxfAsciiText(value,fallback);
+    const horizontalReach=alignment?.rotation===90?height*1.5:label.length*height*1.5*(alignment?.center ? .5 : 1);
     // The standard ASCII font's cap height is DXF group 40; reserve 1.5x
     // for ascent, or a conservative half advance for rotated centered text.
     // This keeps the independently placed title above even short dimensions.
-    recordUpperY(Number(fy(y).toFixed(3))+1.5*Number(height.toFixed(3))*(alignment?.rotation===90?Math.max(1,label.length/2):1));
+    const baseline=Number(fy(y).toFixed(3));
+    const ascent=1.5*Number(height.toFixed(3))*(alignment?.rotation===90?Math.max(1,label.length/2):1);
+    recordUpperY(baseline+ascent);
+    if([x,horizontalReach,baseline,ascent].every(Number.isFinite))textEnvelopes.push({right:x+horizontalReach,bottom:baseline-(alignment?.rotation===90?ascent:height*.5),top:baseline+ascent});
     push(0, 'TEXT', 8, layer, 10, x.toFixed(3), 20, fy(y).toFixed(3), 30, 0, 40, height.toFixed(3), 1, label);
     // R12 baseline-centered TEXT: authoritative second alignment point.
     // Keep the first point equal, too, for lightweight readers.
@@ -860,10 +867,7 @@ export function dxfBlob(floorplan: FloorplanDocument, options: Pick<PlanSvgOptio
     }
   }
 
-  zones.forEach((zone, index) => {
-    polyline('ZONE', zonePolygon(zone));
-    text('TEXT', zone.x + 0.2, zone.y + zone.depth / 2, Math.max(0.18, Math.min(0.35, zone.depth * 0.2)), `ZONE_${index + 1} ${zone.name} ${zoneArea(zone).toFixed(1)}m2`, `ZONE_${index + 1} ${zoneArea(zone).toFixed(1)}m2`);
-  });
+  zones.forEach(zone=>polyline('ZONE',zonePolygon(zone)));
   // Keep the authored XY outline exactly as before; non-floor equipment is a
   // separate projection layer rather than masquerading as occupied floor area.
   // A host or support is a geometry check only, not installation approval.
@@ -1023,6 +1027,78 @@ export function dxfBlob(floorplan: FloorplanDocument, options: Pick<PlanSvgOptio
       `VERTICAL ELEVATOR ID ${connection.id} STOP ${geometry.stopId ?? geometry.levelId} ${directionLabel} W${Math.round(width * 1_000)} D${Math.round(depth * 1_000)} CAR${Math.round(carWidth * 1_000)}x${Math.round(carDepth * 1_000)} DOOR${Math.round(doorClearWidth * 1_000)}x${geometry.doorClearHeightMm} SILL${geometry.sillDepthMm}/GAP${geometry.sillGapMm} PIT${geometry.pitDepthMm} OVR${geometry.overrunHeightMm} CLEAR${Math.round(frontClearDepth * 1_000)}${connection.accessible ? ' ACCESSIBLE' : ''}`,
     );
   });
+  // Bounded zone annotation: center fit ASCII text (one or two lines)
+  // inside the exact zone polygon, clear of equipment, walls and prior labels.
+  // Never decrease cap height below 0.18m. If no fit, preserve zone key/name/
+  // area in a separately readable schedule with its model-space bounds.
+  const zoneBlockers:Rect[]=[...fixtures.map(fixtureBounds),...obstacles.map(o=>({x:o.x,y:o.y,width:o.width,depth:o.depth})),...walls.map(w=>{
+    const b=polygonBounds([w.start,w.end]);return {x:b.x-w.thickness/2,y:b.y-w.thickness/2,width:b.width+w.thickness,depth:b.depth+w.thickness};
+  })];
+  const deferredZones:{key:string;label:string;bounds:Rect}[]=[];
+  const conservativeTextWidth=(value:string,h:number)=>Array.from(value).reduce((n,c)=>n+h*(/[WwMm@#]/.test(c)?1.5:/[ ilI.,:;|]/.test(c) ? .7 : 1.15),0);
+  for(const [index,zone] of zones.entries()){
+    const key=`ZONE_${index+1}`,area=`${zoneArea(zone).toFixed(1)}m2`;
+    const asciiName=dxfAsciiText(zone.name,'').slice(0,Math.max(0,158-key.length-area.length));
+    const label=dxfAsciiText(`${key} ${asciiName} ${area}`,`${key} ${area}`);
+    // R12 visible text is ASCII; retain exact Unicode name and authored ID
+    // in bounded comments keyed by the same on-plan/schedule identifier.
+    for(const [field,value] of [['ID',zone.id],['NAME',zone.name]] as const){
+      const chunks=utf8Hex(value).match(/.{1,96}/g)??[''];
+      chunks.forEach((part,i)=>push(999,`ZONE_META_V1 KEY ${key} FIELD ${field} PART ${i+1}/${chunks.length} UTF8HEX ${part}`));
+    }
+    const polygon=zonePolygon(zone),bounds=polygonBounds(polygon);
+    const place=(rows:string[],h:number)=>{
+      const width=Math.max(...rows.map(row=>conservativeTextWidth(row,h)))+.16;
+      const rowGap=h*1.9,depth=h*2+.16+(rows.length-1)*rowGap;
+      if(width>bounds.width||depth>bounds.depth)return false;
+      const nearby=zoneBlockers.filter(blocker=>rectsOverlap(bounds,blocker));
+      const preferred=findZoneLabelCenter(zone,nearby,width,depth);
+      const rectAt=(point:Point):Rect=>({x:point.x-width/2,y:point.y-depth/2,width,depth});
+      const fits=(point:Point)=>{const rect=rectAt(point);return rectInsidePolygon(rect,polygon,0)&&!nearby.some(blocker=>rectsOverlap(rect,blocker));};
+      let center:Point|undefined=preferred;
+      if(!fits(preferred)){
+        // The five-fraction heuristic can miss a narrow clear band between
+        // equipment. Probe only the physically possible center domain.
+        const candidates:Point[]=[];
+        for(let iy=0;iy<=12;iy++)for(let ix=0;ix<=12;ix++)candidates.push({
+          x:bounds.x+width/2+(bounds.width-width)*ix/12,
+          y:bounds.y+depth/2+(bounds.depth-depth)*iy/12,
+        });
+        candidates.sort((a,b)=>Math.hypot(a.x-preferred.x,a.y-preferred.y)-Math.hypot(b.x-preferred.x,b.y-preferred.y));
+        center=candidates.find(fits);
+      }
+      if(!center)return false;
+      const selected=center;
+      rows.forEach((row,i)=>text('TEXT',selected.x,selected.y+(i-(rows.length-1)/2)*rowGap+h*.5,h,row,row,{center:true,rotation:0}));
+      zoneBlockers.push(rectAt(selected));return true;
+    };
+    let placed=false;
+    for(const h of [.24,.21,.18]){
+      if(place([label],h)||place([key,label.slice(key.length).trim()],h)){placed=true;break;}
+    }
+    if(!placed){
+      // Keep a visible key in the tiny zone when it fits; the external
+      // schedule is also coordinate-bearing when even that key cannot fit.
+      place([key],.18);
+      deferredZones.push({key,label,bounds});
+    }
+  }
+  if(deferredZones.length){
+    const railY=Number.isFinite(highestDrawingY)?fy(highestDrawingY)+.3:0;
+    // Only text occupying this schedule's vertical band can constrain its
+    // horizontal position; long facade text on the opposite rail cannot
+    // push the schedule needlessly far away.
+    const railTop=fy(railY)+.36,railBottom=fy(railY+deferredZones.length*1.10)-.09;
+    const occupiedRight=textEnvelopes.filter(t=>t.top>=railBottom&&t.bottom<=railTop).map(t=>t.right);
+    const railX=Math.max(Number.isFinite(rightmostDrawingX)?rightmostDrawingX:project.frontage,...occupiedRight)+.6;
+    text('TEXT',railX,railY,.24,'ZONE SCHEDULE - MODEL SPACE METRES','ZONE SCHEDULE');
+    deferredZones.forEach(({key,label,bounds},index)=>{
+      const coords=`X${bounds.x.toFixed(3)}..${(bounds.x+bounds.width).toFixed(3)} Y${fy(bounds.y+bounds.depth).toFixed(3)}..${fy(bounds.y).toFixed(3)}`;
+      text('TEXT',railX,railY+(index*2+1)*.55,.18,label,label);
+      text('TEXT',railX,railY+(index*2+2)*.55,.18,`${key} BOUNDS ${coords}`,coords);
+    });
+  }
+
   // Place the title on a separate exterior top rail after recording all
   // emitted lines and text. The 0.45m baseline gap includes descender room.
   const titleCadY=Number.isFinite(highestDrawingY)?Math.ceil((highestDrawingY+.45)*1000)/1000:fy(-.6);

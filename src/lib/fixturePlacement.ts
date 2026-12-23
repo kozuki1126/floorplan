@@ -492,6 +492,28 @@ export function planSupportedFixtureRotationGesture(baseFixtures:Fixture[],fixtu
   return {status:'accepted',fixtures:baseFixtures.map(item=>item.id===source.id?candidate:item)};
 }
 
+/** Precisely translate on the current support's local axes; no snap or automatic alternate fit. */
+export function planSurfaceFixtureLocalNudge(source:Fixture,fixtures:Fixture[],axis:'x'|'y',millimeters:number):Fixture|null {
+  if(source.locked||source.phase==='demolish'||!['x','y'].includes(axis)||![1,10,100].includes(Math.abs(millimeters))
+    ||fixtures.some(item=>item.supportFixtureId===source.id))return null;
+  const support=fixtures.find(item=>item.id===source.supportFixtureId);
+  const before=measureSurfaceFixtureSupport(source,fixtures);
+  if(!support||before?.status!=='grounded')return null;
+  const delta=millimeters/1000,dx=axis==='x'?delta:0,dy=axis==='y'?delta:0;
+  const angle=support.rotation*Math.PI/180,c=Math.cos(angle),s=Math.sin(angle);
+  const candidate={...source,x:source.x+dx*c-dy*s,y:source.y+dx*s+dy*c};
+  const next=fixtures.map(item=>item.id===source.id?candidate:item);
+  const measured=measureSurfaceFixtureSupport(candidate,next);
+  if(measured?.status!=='grounded'||!measured.margins||measured.margins.minimum< -1e-9||measured.bottomElevation!==before.bottomElevation)return null;
+  const polygon=fixturePolygon(candidate);
+  for(const sibling of fixtures){
+    if(sibling.id===source.id||sibling.supportFixtureId!==support.id||sibling.levelId!==support.levelId||sibling.phase==='demolish')continue;
+    if(![sibling.x,sibling.y,sibling.width,sibling.depth,sibling.rotation].every(Number.isFinite)||sibling.width<=0||sibling.depth<=0)return null;
+    if(convexPolygonsOverlap(polygon,fixturePolygon(sibling),1e-9))return null;
+  }
+  return candidate;
+}
+
 /** 保存・import境界で不正な支持参照を安全に解除する。座標は勝手に変更しない。 */
 export function normalizeFixtureSupportGraph(fixtures: Fixture[]): Fixture[] {
   let next = fixtures;

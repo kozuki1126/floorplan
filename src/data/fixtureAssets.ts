@@ -33,6 +33,14 @@ export const ASSET_CATEGORY_ORDER: AssetCategory[] = ['pos', 'kitchen', 'refrige
 
 export const FIXTURE_ASSET_PRESETS: FixtureAssetPreset[] = [
   {
+    id: 'hoshizaki-mic3a-min403', category: 'kitchen',
+    label: 'MIC-3A スチコン（取手込D553・最低高403・閉扉）',
+    manufacturer: 'ホシザキ', model: 'MIC-3A', kind: 'custom',
+    widthMm: 500, depthMm: 553, heightMm: 403, color: '#a4adaf',
+    sourceUrl: 'https://www.hoshizaki.co.jp/dimensions/MIC-3A_D31734.PDF#page=1',
+    sourceNote: 'メーカー図面D31734の公称本体500×500×403〜423mm、閉扉取手+53mmを含む奥行553mm、最低高403mm固定。ホース・着脱シャワー除外、不透明窓の独自外観。加熱・蒸気・容量・給排水・消防・施工未認証。',
+  },
+  {
     id: 'maruzen-bds156', category: 'kitchen',
     label: 'BDS-156 ステンレス食器棚（四引戸・閉状態）',
     manufacturer: 'マルゼン', model: 'BDS-156', kind: 'custom',
@@ -976,6 +984,7 @@ export interface AssetRenderProfile {
 }
 
 const ASSET_RENDER_PROFILES: Record<string, AssetRenderProfile> = {
+  'hoshizaki-mic3a-min403': { shapeKey: 'combi-oven-closed', placementMode: 'surface' },
   'maruzen-bds156': { shapeKey: 'dish-cupboard-closed', placementMode: 'floor' },
   'maruzen-cr44': { shapeKey: 'rice-cart-low', placementMode: 'floor' },
   'maruzen-mef5tae': { shapeKey: 'fryer-counter', placementMode: 'surface' },
