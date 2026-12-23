@@ -806,6 +806,9 @@ function fixtureSymbolSvg(fixture: Fixture, sx: (m: number) => number, sy: (m: n
   if (fixture.kind === 'sofa') {
     return [open, `<rect x="${x + inset}" y="${y + inset}" width="${Math.max(1, width - inset * 2)}" height="${Math.max(1, depth - inset * 2)}" rx="${Math.min(width, depth) * 0.14}"/>`, `<line x1="${cx}" y1="${y + inset}" x2="${cx}" y2="${y + depth - inset}"/>`, `<line x1="${x + inset}" y1="${y + depth * 0.3}" x2="${x + width - inset}" y2="${y + depth * 0.3}"/>`, close];
   }
+  if (symbol === 'guide-pole-belt-stowed') {
+    return [open,`<ellipse data-role="fixture-guide-pole-base" cx="${cx}" cy="${cy}" rx="${width*.5}" ry="${depth*.5}"/>`,`<ellipse cx="${cx}" cy="${cy}" rx="${width*49/406}" ry="${depth*49/406}"/>`,`<ellipse cx="${cx-width*96/406}" cy="${cy+depth*45/406}" rx="${width*25/406}" ry="${depth*25/406}"/>`,close];
+  }
   if (symbol === 'umbrella-stand-octo-open') {
     const corners=[[-20,-36],[20,-36],[32,-24],[32,24],[20,36],[-20,36],[-32,24],[-32,-24]];
     return [open,...[52,156].flatMap(row=>Array.from({length:12},(_,i)=>`<polygon data-role="fixture-p24-octo-slot" points="${corners.map(([dx,dy])=>`${x+width*(40.5+81*i+dx)/972},${y+depth*(row+dy)/208}`).join(' ')}"/>`)),close];
@@ -1438,9 +1441,10 @@ export function buildPlanSvg(document: FloorplanDocument, options: PlanSvgOption
     const notchA = transform(-frontHalf, frontY);
     const notchB = transform(frontHalf, frontY);
     const mount=fixtureMounts.get(fixture.id)!;const wallProjection=mount.mode==='wall';
+    const projected=fixtureBounds(fixture);
     const phaseStroke = fixture.phase === 'demolish' ? '#bd4f49' : '#4a443a';
     parts.push(
-      `<polygon points="${points}" fill="${safeColor(fixture.color, '#a7a094')}" fill-opacity="${wallProjection?'0.18':'0.88'}" stroke="${phaseStroke}"${fixture.phase === 'demolish' ? ' stroke-dasharray="7 4"' : wallProjection?' stroke-dasharray="5 3"':''} data-fixture-id="${esc(fixture.id)}" data-fixture-kind="${fixture.kind}" data-fixture-placement="${mount.mode}"${wallProjection?` data-projection-purpose="wall-mounted" data-wall-host-id="${esc(mount.hostId)}" data-wall-host-status="${mount.validWallHost?'valid':'needs-review'}"${mount.referenceBaseMm!==null?` data-reference-fl-base-mm="${mount.referenceBaseMm}"`:''}`:mount.mode==='surface'?` data-surface-support-id="${esc(mount.supportId)}" data-surface-support-status="${mount.surfaceStatus}"${mount.referenceBaseMm!==null?` data-reference-fl-base-mm="${mount.referenceBaseMm}"`:''}`:''}/>`,
+      `<polygon points="${points}" fill="${safeColor(fixture.color, '#a7a094')}" fill-opacity="${wallProjection?'0.18':'0.88'}" stroke="${phaseStroke}"${fixture.phase === 'demolish' ? ' stroke-dasharray="7 4"' : wallProjection?' stroke-dasharray="5 3"':''} data-fixture-id="${esc(fixture.id)}" data-fixture-kind="${fixture.kind}" data-fixture-placement="${mount.mode}" data-xy-anchor="unrotated-top-left" data-plan-axes="x-right-y-down" data-registered-width-mm="${Math.round(fixture.width*1000)}" data-registered-depth-mm="${Math.round(fixture.depth*1000)}" data-plan-x-min-mm="${Math.round(projected.x*1000)}" data-plan-y-min-mm="${Math.round(projected.y*1000)}" data-plan-x-width-mm="${Math.round(projected.width*1000)}" data-plan-y-width-mm="${Math.round(projected.depth*1000)}"${wallProjection?` data-projection-purpose="wall-mounted" data-wall-host-id="${esc(mount.hostId)}" data-wall-host-status="${mount.validWallHost?'valid':'needs-review'}"${mount.referenceBaseMm!==null?` data-reference-fl-base-mm="${mount.referenceBaseMm}"`:''}`:mount.mode==='surface'?` data-surface-support-id="${esc(mount.supportId)}" data-surface-support-status="${mount.surfaceStatus}"${mount.referenceBaseMm!==null?` data-reference-fl-base-mm="${mount.referenceBaseMm}"`:''}`:''}/>`,
       `<line x1="${notchA.x}" y1="${notchA.y}" x2="${notchB.x}" y2="${notchB.y}" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1.5"/>`,
       ...fixtureSymbolSvg(fixture, sx, sy, scale),
     );

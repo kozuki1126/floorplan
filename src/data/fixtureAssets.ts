@@ -33,6 +33,14 @@ export const ASSET_CATEGORY_ORDER: AssetCategory[] = ['pos', 'kitchen', 'refrige
 
 export const FIXTURE_ASSET_PRESETS: FixtureAssetPreset[] = [
   {
+    id: 'yamazaki-yg41lpc', category: 'furniture',
+    label: 'YG-41L-PC ガイドポール（注水型・ベルト収納）',
+    manufacturer: '山崎産業', model: 'YG-41L-PC', kind: 'custom',
+    widthMm: 406, depthMm: 406, heightMm: 972, color: '#303438',
+    sourceUrl: 'https://product.yamazaki-sangyo.co.jp/product/YG-41L-PC',
+    sourceNote: 'メーカー公称φ406×H972mm、支柱B・ベルトFY（公称3600mmは収納状態のみ表示）、PA/HDPE外装。手掛けと閉じた注水キャップ等は独自近似。支持先対象外。注水・ベルト連結/張力・転倒防止・施工未認証。',
+  },
+  {
     id: 'yamazaki-ya97lidbl', category: 'furniture',
     label: 'YA-97L-ID-BL アンブラー オクトP-24（青・空）',
     manufacturer: '山崎産業', model: 'YA-97L-ID-BL', kind: 'custom',
@@ -1048,6 +1056,7 @@ export interface AssetRenderProfile {
 }
 
 const ASSET_RENDER_PROFILES: Record<string, AssetRenderProfile> = {
+  'yamazaki-yg41lpc': { shapeKey: 'guide-pole-belt-stowed', placementMode: 'floor' },
   'yamazaki-ya97lidbl': { shapeKey: 'umbrella-stand-octo-open', placementMode: 'floor' },
   'yamazaki-ca387000xmb': { shapeKey: 'x-frame-dust-cart-open', placementMode: 'floor' },
   'maruzen-msdl5151': { shapeKey: 'open-lift-dish-dispenser', placementMode: 'floor' },

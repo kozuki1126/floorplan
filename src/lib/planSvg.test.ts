@@ -1613,3 +1613,12 @@ it('draws exactly 24 authored octagonal P-24 holder openings',()=>{
   expect(slots).toHaveLength(24);
   expect(slots.every(m=>m[1].trim().split(' ').length===8)).toBe(true);
 });
+
+it('draws the guide pole circular base without a deployed belt',()=>{
+  const p:Fixture={...fixture,id:'yg-test',kind:'custom',phase:'new',name:'YG-41L-PC',assetPresetId:'yamazaki-yg41lpc',shapeKey:'guide-pole-belt-stowed',placementMode:'floor',width:.406,depth:.406,height:.972,rotation:180};
+  const svg=buildPlanSvg(floorplan({zones:[],fixtures:[p]}));
+  const base=svg.match(/<ellipse data-role="fixture-guide-pole-base"[^>]+>/)?.[0];
+  expect(base).toBeDefined();
+  const val=(k:string)=>Number(base?.match(new RegExp(' '+k+'="([^"]+)"'))?.[1]);
+  expect(val('rx')).toBeGreaterThan(0);expect(val('rx')).toBeCloseTo(val('ry'),6);
+});

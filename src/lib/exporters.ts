@@ -397,10 +397,11 @@ export function fixturesCsvBlob(document: FloorplanDocument, options: LevelExpor
   const fixtures = options.levelId ? document.fixtures.filter((fixture) => fixture.levelId === options.levelId) : document.fixtures;
   const levelNames = new Map(document.levels.map((level) => [level.id, level.name]));
   const rows = [
-    ['番号', '什器ID', '階ID', '階名', '名称', '種別', 'メーカー', '型番', 'X(m)', 'Y(m)', '幅(mm)', '奥行(mm)', '高さ(mm)', '回転(度)', '寸法ソース', '設置方式', '支持什器ID', '壁ID', '壁名', '壁側', 'FL下端参考(mm)', '壁付ホスト状態', '載置支持状態'],
+    ['番号', '什器ID', '階ID', '階名', '名称', '種別', 'メーカー', '型番', 'X(m)', 'Y(m)', '幅(mm)', '奥行(mm)', '高さ(mm)', '回転(度)', '寸法ソース', '設置方式', '支持什器ID', '壁ID', '壁名', '壁側', 'FL下端参考(mm)', '壁付ホスト状態', '載置支持状態', 'XY位置基準', '平面投影Xmin(mm)', '平面投影Ymin(mm)', '平面投影X幅(mm)', '平面投影Y幅(mm)'],
     ...fixtures.map((fixture, index) => {
       const level=document.levels.find(l=>l.id===fixture.levelId);
       const mount=fixtureDrawingMount(fixture,document.fixtures,document.walls,document.ceilings,level?.height??document.project.ceilingHeight,document.openings);
+      const projected=fixtureBounds(fixture);
       return [
       String(index + 1),
       fixture.id,
@@ -423,6 +424,11 @@ export function fixturesCsvBlob(document: FloorplanDocument, options: LevelExpor
       mount.referenceBaseMm===null?'':String(mount.referenceBaseMm),
       mount.mode==='wall'?(mount.validWallHost?'幾何検証済・参考高さ':'要確認'):'',
       mount.mode==='surface'?(mount.surfaceStatus==='grounded'?'幾何検証済・参考高さ':mount.surfaceStatus==='missing'?'支持未設定・要確認':'支持不成立・要確認'):'',
+      '回転前基準矩形左上（X右・Y下、登録幅・奥行は局所軸）',
+      roundedExportInteger(projected.x*1000,`什器 ${fixture.id} の投影Xmin`),
+      roundedExportInteger(projected.y*1000,`什器 ${fixture.id} の投影Ymin`),
+      roundedExportInteger(projected.width*1000,`什器 ${fixture.id} の投影X幅`),
+      roundedExportInteger(projected.depth*1000,`什器 ${fixture.id} の投影Y幅`),
     ];}),
   ];
   return csvBlob(rows);
@@ -917,7 +923,8 @@ export function dxfBlob(floorplan: FloorplanDocument, options: Pick<PlanSvgOptio
     const layer=mount.mode==='wall'?(mount.validWallHost?'FIXTURE_WALL_PROJECTION':'FIXTURE_WALL_UNVERIFIED')
       :mount.mode==='surface'?(mount.surfaceStatus==='grounded'?'FIXTURE_SURFACE':'FIXTURE_SURFACE_UNVERIFIED')
       :mount.mode==='ceiling'?'FIXTURE_CEILING_PROJECTION':'FIXTURE';
-    polyline(layer,fixturePolygon(fixture),true,{ROLE:'FIXTURE',FIXTURE_ID:fixture.id,NAME:fixture.name,LEVEL_ID:fixture.levelId,PLACEMENT:mount.mode,HOST_ID:fixture.hostWallId??'',SUPPORT_ID:fixture.supportFixtureId??'',...(mount.mode==='surface'?{SUPPORT_STATUS:mount.surfaceStatus??'UNKNOWN',FL_BASE_MM:mount.referenceBaseMm===null?'UNKNOWN':String(mount.referenceBaseMm)}:{})});
+    const projected=fixtureBounds(fixture);
+    polyline(layer,fixturePolygon(fixture),true,{ROLE:'FIXTURE',FIXTURE_ID:fixture.id,NAME:fixture.name,LEVEL_ID:fixture.levelId,PLACEMENT:mount.mode,HOST_ID:fixture.hostWallId??'',SUPPORT_ID:fixture.supportFixtureId??'',XY_ANCHOR:'UNROTATED_TOP_LEFT',PLAN_AXES:'X_RIGHT_Y_DOWN',REG_W_MM:String(Math.round(fixture.width*1000)),REG_D_MM:String(Math.round(fixture.depth*1000)),PLAN_X_MIN_MM:String(Math.round(projected.x*1000)),PLAN_Y_MIN_MM:String(Math.round(projected.y*1000)),PLAN_X_WIDTH_MM:String(Math.round(projected.width*1000)),PLAN_Y_WIDTH_MM:String(Math.round(projected.depth*1000)),...(mount.mode==='surface'?{SUPPORT_STATUS:mount.surfaceStatus??'UNKNOWN',FL_BASE_MM:mount.referenceBaseMm===null?'UNKNOWN':String(mount.referenceBaseMm)}:{})});
     if(mount.mode==='wall'){
       const base=mount.referenceBaseMm===null?'UNKNOWN':String(mount.referenceBaseMm);
       push(999,dxfAsciiText(`FIXTURE_MOUNT ID ${fixture.id} LAYER ${layer} HOST ${mount.hostId||'UNKNOWN'} SIDE ${mount.hostSide??'UNKNOWN'} FL_BASE_MM ${base} GEOMETRY_ONLY`,`FIXTURE_MOUNT LAYER ${layer} FL_BASE_MM ${base} GEOMETRY_ONLY`));
@@ -1343,7 +1350,9 @@ export async function equipmentSchedulePdfBlob(floorplan:FloorplanDocument):Prom
       }
     }
     ctx.strokeStyle='#b6c1bc';ctx.beginPath();ctx.moveTo(60,1615);ctx.lineTo(1180,1615);ctx.stroke();
-    ctx.fillStyle='#5b6963';font(20);ctx.fillText('登録値・参考取付高さの記録。施工・申請やメーカー仕様の証明ではありません。',60,1654,1120);
+    ctx.fillStyle='#5b6963';font(18);
+    ctx.fillText('登録 W・D は什器局所軸。X/Y（右/下）は回転前基準矩形左上。平面投影範囲は什器表 CSV。',60,1638,1120);
+    ctx.fillText('登録値・参考取付高さの記録。施工・申請やメーカー仕様の証明ではありません。',60,1662,1120);
     ctx.fillText(exportTimestamp(floorplan.updatedAt),60,1690,1120);
     pdf.addImage(canvas.toDataURL('image/jpeg',0.96),'JPEG',0,0,210,297);
     if(nativeCells.length){

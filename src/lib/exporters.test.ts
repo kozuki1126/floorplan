@@ -1356,3 +1356,26 @@ it('shares rotated surface support status and reference FL across CSV, SVG, DXF 
   expect(dxfLines(dxf).filter(e=>e.layer==='FIXTURE_SURFACE')).toHaveLength(4);
   expect(dxfLines(dxf).filter(e=>e.layer==='FIXTURE_SURFACE_UNVERIFIED')).toHaveLength(4);
 });
+
+
+it('distinguishes registered local dimensions and unrotated XY anchor from rotated plan projection bounds in CSV/XDATA',async()=>{
+  const doc=makeDocument(createDefaultProject('retail'),[],[],[]),level=doc.levels[0]!;
+  const fixture:Fixture={id:'angle-fixture',name:'Counter',kind:'counter',levelId:level.id,x:7,y:2.45,width:1.5,depth:.6,height:.95,rotation:37.125,color:'#888888',locked:false,placementMode:'floor'};
+  doc.fixtures=[fixture];
+  const csv=(await fixturesCsvBlob(doc).text()).replace(/^\uFEFF/,'').split('\r\n').map(l=>l.split(','));
+  const field=(name:string)=>csv[1]![csv[0]!.indexOf(name)];
+  expect(field('X(m)')).toBe('7.000');expect(field('Y(m)')).toBe('2.450');
+  expect(field('幅(mm)')).toBe('1500');expect(field('奥行(mm)')).toBe('600');
+  expect(field('XY位置基準')).toContain('回転前基準矩形左上');
+  const angle=37.125*Math.PI/180,wx=Math.abs(1.5*Math.cos(angle))+Math.abs(.6*Math.sin(angle)),wy=Math.abs(1.5*Math.sin(angle))+Math.abs(.6*Math.cos(angle));
+  const expected=[Math.round((7.75-wx/2)*1000),Math.round((2.75-wy/2)*1000),Math.round(wx*1000),Math.round(wy*1000)];
+  ['平面投影Xmin(mm)','平面投影Ymin(mm)','平面投影X幅(mm)','平面投影Y幅(mm)'].forEach((name,i)=>expect(Number(field(name))).toBe(expected[i]));
+  const dxf=await dxfBlob(doc).text();
+  expect(dxf).toContain('XY_ANCHOR=UNROTATED_TOP_LEFT');expect(dxf).toContain('PLAN_AXES=X_RIGHT_Y_DOWN');expect(dxf).toContain('REG_W_MM=1500');expect(dxf).toContain('REG_D_MM=600');
+  ['PLAN_X_MIN_MM','PLAN_Y_MIN_MM','PLAN_X_WIDTH_MM','PLAN_Y_WIDTH_MM'].forEach((key,i)=>expect(dxf).toContain(key+'='+expected[i]));
+  expect(dxfLines(dxf).filter(e=>e.layer==='FIXTURE')).toHaveLength(4);
+  const svg=await (await svgBlob(doc)).text();
+  const poly=svg.match(/<polygon[^>]*data-fixture-id="angle-fixture"[^>]*\/>/)?.[0]??'';
+  expect(poly).toContain('data-xy-anchor="unrotated-top-left" data-plan-axes="x-right-y-down" data-registered-width-mm="1500" data-registered-depth-mm="600"');
+  ['data-plan-x-min-mm','data-plan-y-min-mm','data-plan-x-width-mm','data-plan-y-width-mm'].forEach((key,i)=>expect(poly).toContain(key+'="'+expected[i]+'"'));
+});

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Fixture, Level, Opening, Wall } from '../types';
-import { applyFixturePatch, findSupportFixture, fixtureMountingHeight, fixturePlacementBaseElevation, isValidFixtureSupport, normalizeFixtureSupportGraph, hasValidWallFixtureHost, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureWallGap, planFloorFixtureReferenceAlignment, measureFloorFixturePair, hasValidCeilingPanelHost, ceilingPanelHostElevation, measureFloorFixtureWall, measureSurfaceFixtureSupport, planSurfaceFixtureEdgeAlignment, measureSurfaceSiblingSpacing, planSurfaceFixtureSideDuplicate, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, isSupportFixture, isVisualOnlyRiceCart, hasGroundedGeometricSupport, planSupportedFixtureRotationGesture, planSurfaceFixtureLocalNudge, fixtureSupportPlane, placeFixtureOnSupport, coldWorktableDeckOverlay, isVisualOnlyHandwashStand, isVisualOnlyWastebin, isVisualOnlyTeaDispenser, isVisualOnlyKnifeCabinet, isVisualOnlyDishDispenser, isVisualOnlyXCart, isVisualOnlyUmbrellaStand, measureFixtureAuthoredEnvelope } from './fixturePlacement';
+import { applyFixturePatch, findSupportFixture, fixtureMountingHeight, fixturePlacementBaseElevation, isValidFixtureSupport, normalizeFixtureSupportGraph, hasValidWallFixtureHost, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureWallGap, planFloorFixtureReferenceAlignment, measureFloorFixturePair, hasValidCeilingPanelHost, ceilingPanelHostElevation, measureFloorFixtureWall, measureSurfaceFixtureSupport, planSurfaceFixtureEdgeAlignment, measureSurfaceSiblingSpacing, planSurfaceFixtureSideDuplicate, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, isSupportFixture, isVisualOnlyRiceCart, hasGroundedGeometricSupport, planSupportedFixtureRotationGesture, planSurfaceFixtureLocalNudge, fixtureSupportPlane, placeFixtureOnSupport, coldWorktableDeckOverlay, isVisualOnlyHandwashStand, isVisualOnlyWastebin, isVisualOnlyTeaDispenser, isVisualOnlyKnifeCabinet, isVisualOnlyDishDispenser, isVisualOnlyXCart, isVisualOnlyUmbrellaStand, isVisualOnlyGuidePole, measureFixtureAuthoredEnvelope } from './fixturePlacement';
 
 function makeFixture(patch: Partial<Fixture> & Pick<Fixture, 'id'>): Fixture {
   const { id, ...rest } = patch;
@@ -695,5 +695,13 @@ it('open umbrella stand must not become a supporting surface',()=>{
  const child=makeFixture({id:'load',placementMode:'surface',supportFixtureId:stand.id,width:.1,depth:.1});
  for(const candidate of [stand,{...stand,shapeKey:'worktable-open' as const},{...stand,assetPresetId:undefined,shapeKey:'umbrella-stand-octo-open' as Fixture['shapeKey']}]){
   expect(isVisualOnlyUmbrellaStand(candidate)).toBe(true);expect(fixtureSupportPlane(candidate)).toBeNull();expect(isValidFixtureSupport([candidate,child],child,candidate)).toBe(false);expect(normalizeFixtureSupportGraph([candidate,child])[1].supportFixtureId).toBeUndefined();
+ }
+});
+
+it('stowed guide pole cannot act as a worktop even if imported kind or shape is misleading',()=>{
+ const pole=makeFixture({id:'pole',kind:'counter',assetPresetId:'yamazaki-yg41lpc',width:.4,depth:.4,height:.9});
+ const child=makeFixture({id:'load',placementMode:'surface',supportFixtureId:pole.id,width:.1,depth:.1});
+ for(const candidate of [pole,{...pole,shapeKey:'worktable-open' as const},{...pole,assetPresetId:undefined,shapeKey:'guide-pole-belt-stowed' as Fixture['shapeKey']}]){
+  expect(isVisualOnlyGuidePole(candidate)).toBe(true);expect(fixtureSupportPlane(candidate)).toBeNull();expect(isValidFixtureSupport([candidate,child],child,candidate)).toBe(false);expect(normalizeFixtureSupportGraph([candidate,child])[1].supportFixtureId).toBeUndefined();
  }
 });

@@ -19,6 +19,7 @@ export interface VerifiedNativeAsset extends VerifiedImportManifest {
 const refrigerator = { presetId: 'hoshizaki-hr75bt3', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 750, depth: 650, height: 1910 }), placementMode: 'floor' as const };
 const stove = { presetId: 'maruzen-m822e', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 600, depth: 320, height: 164 }), placementMode: 'surface' as const };
 const showcase = { presetId: 'hoshizaki-ssb48dt', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 485, depth: 450, height: 1410 }), placementMode: 'floor' as const };
+const guidePole = { presetId: 'yamazaki-yg41lpc', revision: '0.1.3', dimensionsMm: Object.freeze({ width: 406, depth: 406, height: 972 }), placementMode: 'floor' as const };
 const umbrellaStand = { presetId: 'yamazaki-ya97lidbl', revision: '0.1.3', dimensionsMm: Object.freeze({ width: 972, depth: 208, height: 540 }), placementMode: 'floor' as const };
 const openDustCart = { presetId: 'yamazaki-ca387000xmb', revision: '0.1.3', dimensionsMm: Object.freeze({ width: 710, depth: 660, height: 950 }), placementMode: 'floor' as const };
 const dishDispenser = { presetId: 'maruzen-msdl5151', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 530, depth: 640, height: 900 }), placementMode: 'floor' as const };
@@ -56,6 +57,10 @@ const teraoka104 = { presetId: 'teraoka-web3800p-g3-customer104', revision: '0.1
 const panasonicLX = { presetId: 'panasonic-cslx903d2', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 799, depth: 385, height: 295 }), placementMode: 'wall' as const };
 const common = { fidelity: Object.freeze({ dimensions: 'manufacturer-listing-verified' }), coordinateSystem: Object.freeze({ anchor: 'support-plane-centered' }) };
 const VERIFIED_NATIVE_ASSETS: readonly VerifiedNativeAsset[] = Object.freeze([
+  // Guide pole fixed stowed belt exterior; no crowd-control or installation claim.
+  Object.freeze({ ...common, ...guidePole, lod: 'near' as const, byteLength: 99548, sha256: 'edccc222d1950119b744c0e75a240b1b8c94e3732c69290bbe259c82089d46a8' }),
+  Object.freeze({ ...common, ...guidePole, lod: 'mid' as const, byteLength: 59152, sha256: '01e398e203b2c38b481a0740202b8facfdcd8aa114bc7b4f0851b28fbd588ae2' }),
+  Object.freeze({ ...common, ...guidePole, lod: 'far' as const, byteLength: 25656, sha256: 'b060fa5ca674792ac52c7871cd64c422740a4f1cf3c962aa25c78279fa203f39' }),
   // P-24 fixed empty nominal 24 openings; no actual umbrella fit/stability claim.
   Object.freeze({ ...common, ...umbrellaStand, lod: 'near' as const, byteLength: 99528, sha256: '09cdcbba05b5eabc4fde3913f5a368819bb024364c7c9867ae13c3db00b4b94b' }),
   Object.freeze({ ...common, ...umbrellaStand, lod: 'mid' as const, byteLength: 72252, sha256: '5efeb9a83bd00ceb5c68297757c1eda3ab10ea12fb3c214e7560ced212d3a9f6' }),

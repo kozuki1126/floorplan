@@ -197,6 +197,21 @@ export function planExactFloorFixtureCenter(source:Fixture,center:Point,context:
 }
 
 /** Exact heading at the authored center; preserve the stored corner and every other field. */
+/** Decimal degrees entered explicitly, no implicit snapping/rounding. */
+export function parsePreciseFloorHeading(input:string):number|null {
+  const value=input.normalize('NFKC').trim();
+  if(!/^(?:[0-9]{1,3}(?:\.[0-9]{1,3})?|\.[0-9]{1,3})$/.test(value))return null;
+  const numeric=Number(value);
+  return Number.isFinite(numeric)&&numeric>=0&&numeric<=360?numeric:null;
+}
+/** Standalone floor only, precision up to .001°; a full turn is canonical 0°. */
+export function planPreciseFloorFixtureHeading(source:Fixture,rotation:number,context:FixturePlacementContext):ExactFloorCenterResult {
+  if(!Number.isFinite(rotation)||rotation<0||rotation>360||Math.abs(rotation*1000-Math.round(rotation*1000))>1e-7
+    ||!context.levels.some(level=>level.id===context.levelId&&!level.locked))return {ok:false,reason:'invalid'};
+  const candidate={...source,rotation:rotation===360?0:rotation};
+  const result=planExactFloorFixtureCenter(candidate,{x:source.x+source.width/2,y:source.y+source.depth/2},context);
+  return result.ok?{ok:true,fixture:candidate}:result;
+}
 export function planExactFloorFixtureHeading(source:Fixture,rotation:number,context:FixturePlacementContext):ExactFloorCenterResult {
   if(!Number.isInteger(rotation)||rotation<0||rotation>=360||rotation%30!==0)return {ok:false,reason:'invalid'};
   const candidate={...source,rotation};

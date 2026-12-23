@@ -194,3 +194,10 @@ it('lists P-24 blue fixed empty stand only',()=>{
   expect(p.sourceNote).toContain('24本用');
   expect(resolveAssetRenderProfile(p.id)).toEqual({shapeKey:'umbrella-stand-octo-open',placementMode:'floor'});
 });
+
+it('lists the fixed retracted YG guide pole only',()=>{
+  const p=FIXTURE_ASSET_PRESETS.find(p=>p.id==='yamazaki-yg41lpc')!;
+  expect([p.kind,p.widthMm,p.depthMm,p.heightMm]).toEqual(['custom',406,406,972]);
+  expect(p.sourceNote).toContain('収納状態のみ表示');
+  expect(resolveAssetRenderProfile(p.id)).toEqual({shapeKey:'guide-pole-belt-stowed',placementMode:'floor'});
+});

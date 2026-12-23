@@ -37,7 +37,7 @@ import { validateAndStoreAssetFile } from './lib/assetValidation';
 import { builtinAssetForPreset, builtinManifestForPreset, isBuiltinAssetStorageKey } from './lib/builtinAssets';
 import { authenticateVerifiedNativeAsset, hasVerifiedNativeAssetByteLength, type VerifiedNativeAsset } from './lib/verifiedImportRegistry';
 import { fixtureHeight, fixturePlacementMode, applyFixturePatch, detachChildren, hasGroundedGeometricSupport, hasValidWallFixtureHost, isSupportFixture, isSurfacePlaceable, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureWallGap, planFloorFixtureReferenceAlignment, type FloorFixtureReferenceDatum, planSurfaceFixtureEdgeAlignment, type SurfaceAlignMode, planSurfaceFixtureSideDuplicate, type SurfaceDuplicateSide, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, planSupportedFixtureRotationGesture, planSurfaceFixtureLocalNudge, fixtureSupportPlane, placeFixtureOnSupport } from './lib/fixturePlacement';
-import { findFreeFixturePlacement, planExactFloorFixtureCenter, planExactFloorFixtureHeading, planExactSupportAssemblyHeading, planExactSupportAssemblyCenter, type FixturePlacementContext, type FixturePlacementResult } from './lib/fixtureAutoPlacement';
+import { findFreeFixturePlacement, planExactFloorFixtureCenter, planExactFloorFixtureHeading, planPreciseFloorFixtureHeading, planExactSupportAssemblyHeading, planExactSupportAssemblyCenter, type FixturePlacementContext, type FixturePlacementResult } from './lib/fixtureAutoPlacement';
 import { normalizeLevelPatch, selectionLevelId, type LevelEntityCollections } from './lib/levels';
 import {
   resolveValidationFocus,
@@ -1098,18 +1098,19 @@ export default function App() {
     void commit({fixtures:current.fixtures.map(item=>result.assembly?.find(member=>member.id===item.id)??(item.id===id?result.fixture:item))});
   },[activeLevelIsLocked,selection,checkFloorCenter,commit,showAlert]);
 
-  const checkFloorHeading = useCallback((id:string,rotation:number)=>{
+  const checkFloorHeading = useCallback((id:string,rotation:number,precise=false)=>{
     const current=presentRef.current;
     const fixture=current.fixtures.find(item=>item.id===id&&item.levelId===resolvedActiveLevelId);
     if(!fixture)return {ok:false,reason:'invalid'} as const;
-    return (current.fixtures.some(item=>item.supportFixtureId===id)?planExactSupportAssemblyHeading:planExactFloorFixtureHeading)(fixture,rotation,{project:current.project,levelId:resolvedActiveLevelId,levels:current.levels,fixtures:current.fixtures,walls:current.walls,obstacles:current.obstacles,verticalConnections:current.verticalConnections});
+    return (precise?planPreciseFloorFixtureHeading:current.fixtures.some(item=>item.supportFixtureId===id)?planExactSupportAssemblyHeading:planExactFloorFixtureHeading)(fixture,rotation,{project:current.project,levelId:resolvedActiveLevelId,levels:current.levels,fixtures:current.fixtures,walls:current.walls,obstacles:current.obstacles,verticalConnections:current.verticalConnections});
   },[resolvedActiveLevelId]);
-  const handleApplyFloorHeading = useCallback((id:string,rotation:number)=>{
+  const handleApplyFloorHeading = useCallback((id:string,rotation:number,precise=false)=>{
     if(activeLevelIsLocked()||selection?.type!=='fixture'||selection.id!==id)return;
     const current=presentRef.current;const before=current.fixtures.find(item=>item.id===id);
     if(before?.rotation===rotation)return;
-    const result=checkFloorHeading(id,rotation);
+    const result=checkFloorHeading(id,rotation,precise);
     if(!result.ok){void showAlert({title:'指定角へ床置き回転できません',message:'建物外形、壁・障害物・階段等、他の床置き什器との重なりを確認してください。',impact:'元の中心・寸法・回転は変更していません。',recovery:'角度を変更するか、空きスペースを確保してください。',tone:'warning'});return;}
+    if(before?.rotation===result.fixture.rotation)return;
     void commit({fixtures:current.fixtures.map(item=>result.assembly?.find(member=>member.id===item.id)??(item.id===id?result.fixture:item))});
   },[activeLevelIsLocked,selection,checkFloorHeading,commit,showAlert]);
 

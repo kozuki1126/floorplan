@@ -4083,6 +4083,13 @@ function FixturePlanSymbol({ fixture, scale }: { fixture: Fixture; scale: number
     </g>;
   }
 
+  if (symbol === 'guide-pole-belt-stowed') {
+    return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
+      <ellipse cx={cx} cy={cy} rx={width*.5} ry={depth*.5}/>
+      <ellipse cx={cx} cy={cy} rx={width*49/406} ry={depth*49/406}/>
+      <ellipse cx={cx-width*96/406} cy={cy+depth*45/406} rx={width*25/406} ry={depth*25/406}/>
+    </g>;
+  }
   if (symbol === 'umbrella-stand-octo-open') {
     const corners=[[-20,-36],[20,-36],[32,-24],[32,24],[20,36],[-20,36],[-32,24],[-32,-24]];
     return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
