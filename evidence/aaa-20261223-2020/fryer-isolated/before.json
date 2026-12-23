@@ -1,0 +1,235 @@
+{
+  "app": "floorplan",
+  "assets": [
+    {
+      "byteLength": 98588,
+      "id": "builtin-maruzen-mef5tae-0.1.2-near-063b01db317d",
+      "mimeType": "model/gltf-binary",
+      "name": "MEF-5TAE（組込・実寸空槽）",
+      "storageKey": "builtin:maruzen-mef5tae-0.1.2-near-063b01db317d",
+      "updatedAt": "2026-12-23T00:00:00.000Z"
+    }
+  ],
+  "ceilings": [],
+  "fixtureTypes": [
+    {
+      "assetModelId": "builtin-maruzen-mef5tae-0.1.2-near-063b01db317d",
+      "depth": 0.42,
+      "frontClearance": 0,
+      "height": 0.2,
+      "id": "qa-fryer-type",
+      "manufacturer": "マルゼン",
+      "model": "MEF-5TAE",
+      "name": "MEF-5TAE 卓上電気フライヤー 空槽",
+      "sideClearance": 0,
+      "utilities": [],
+      "width": 0.3
+    }
+  ],
+  "fixtures": [
+    {
+      "assetPresetId": "maruzen-mef5tae",
+      "color": "#c7caca",
+      "depth": 0.42,
+      "fixtureTypeId": "qa-fryer-type",
+      "height": 0.2,
+      "id": "qa-fryer",
+      "kind": "custom",
+      "levelId": "level_ground",
+      "locked": false,
+      "manufacturer": "マルゼン",
+      "model": "MEF-5TAE",
+      "name": "MEF-5TAE 卓上電気フライヤー 空槽",
+      "phase": "new",
+      "placementMode": "surface",
+      "rotation": 180,
+      "shapeKey": "fryer-counter",
+      "supportFixtureId": "qa-hmn-support",
+      "width": 0.3,
+      "x": 1.35,
+      "y": 1.29
+    },
+    {
+      "color": "#d8d4ca",
+      "depth": 0.7,
+      "height": 0.85,
+      "id": "qa-hmn-support",
+      "kind": "counter",
+      "levelId": "level_ground",
+      "locked": false,
+      "name": "実寸検証用カウンター",
+      "phase": "new",
+      "rotation": 180,
+      "width": 1.2,
+      "x": 0.9,
+      "y": 1.15
+    }
+  ],
+  "levels": [
+    {
+      "elevation": 0,
+      "height": 2.5,
+      "id": "level_ground",
+      "locked": false,
+      "name": "1階"
+    }
+  ],
+  "materials": [
+    {
+      "baseColor": "#eee9dd",
+      "category": "wall",
+      "id": "mat_wall_white",
+      "metalness": 0,
+      "name": "壁・白塗装",
+      "opacity": 1,
+      "roughness": 0.86,
+      "textureScale": 1,
+      "unitCostYen": 5600
+    },
+    {
+      "baseColor": "#f5f3ed",
+      "category": "ceiling",
+      "id": "mat_ceiling_white",
+      "metalness": 0,
+      "name": "天井・白",
+      "opacity": 1,
+      "roughness": 0.92,
+      "textureScale": 1,
+      "unitCostYen": 6200
+    },
+    {
+      "baseColor": "#b8895d",
+      "category": "floor",
+      "id": "mat_floor_oak",
+      "metalness": 0.01,
+      "name": "オーク調床",
+      "opacity": 1,
+      "roughness": 0.68,
+      "textureScale": 1.2,
+      "unitCostYen": 8900
+    },
+    {
+      "baseColor": "#bfe8ee",
+      "category": "glass",
+      "id": "mat_glass_clear",
+      "metalness": 0,
+      "name": "透明ガラス",
+      "opacity": 0.28,
+      "roughness": 0.12,
+      "textureScale": 1
+    },
+    {
+      "baseColor": "#b8c2c1",
+      "category": "metal",
+      "id": "mat_metal_steel",
+      "metalness": 0.72,
+      "name": "ステンレス",
+      "opacity": 1,
+      "roughness": 0.28,
+      "textureScale": 1
+    }
+  ],
+  "obstacles": [],
+  "openings": [],
+  "project": {
+    "aisleWidth": 1.5,
+    "budgetYen": 80000000,
+    "ceilingHeight": 2.2,
+    "depth": 3,
+    "expectedCustomers": 0,
+    "facade": {
+      "accentColor": "#b9874e",
+      "awningProjection": 1.1,
+      "frameColor": "#24322f",
+      "glassTint": "#9fc8c8",
+      "glassType": "neutral",
+      "materialPreset": "porcelain",
+      "maximumBayWidth": 1.8,
+      "panelColor": "#ddd8cc",
+      "plinthHeight": 0.32,
+      "preferredBayWidth": 1.5,
+      "signBandHeight": 0.78,
+      "signIllumination": "backlit",
+      "signLetterHeight": 0.46,
+      "signText": "ATELIER TABLE",
+      "style": "contemporary",
+      "targetGlazingRatio": 0.64
+    },
+    "floorElevation": 0,
+    "floorFinish": "concrete",
+    "footprint": {
+      "base": {
+        "id": "fps_pzekdm1pn8fjo",
+        "regions": [
+          {
+            "holes": [],
+            "id": "fpr_mjz57i1c53r4h",
+            "outer": {
+              "id": "fpring_outer_32wcy8tga43s",
+              "points": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 3,
+                  "y": 0
+                },
+                {
+                  "x": 3,
+                  "y": 3
+                },
+                {
+                  "x": 0,
+                  "y": 3
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "coordinateUnit": "m",
+      "levelOverrides": [],
+      "schemaVersion": 4
+    },
+    "frontage": 3,
+    "id": "qa-ice-isolated-1850",
+    "name": "MEF-5TAE 卓上フライヤー単体確認",
+    "notes": "Synthetic countertop dry-well appliance placement; no installation or operation certification.",
+    "staffCount": 0,
+    "storeType": "restaurant"
+  },
+  "underlays": [],
+  "updatedAt": "2026-12-23T11:26:16.222Z",
+  "version": 4,
+  "verticalConnections": [],
+  "viewSettings": {
+    "exposure": 1.08,
+    "layers": {
+      "annotations": false,
+      "ceilings": false,
+      "fixtures": true,
+      "obstacles": true,
+      "openings": false,
+      "spaces": false,
+      "underlays": true,
+      "walls": false
+    },
+    "projection": "perspective",
+    "sectionBox": {
+      "enabled": false,
+      "maxX": 100,
+      "maxY": 20,
+      "maxZ": 100,
+      "minX": -100,
+      "minY": -1,
+      "minZ": -100
+    },
+    "showEdges": true,
+    "showGrid": true,
+    "showShadows": true,
+    "template": "work"
+  },
+  "walls": [],
+  "zones": []
+}
