@@ -1,7 +1,8 @@
 import {parseSvg,type SvgNode} from './svgCanvasRenderer';
 export interface ElevationNativeLine {x1:number;y1:number;x2:number;y2:number;width:number;stroke?:'fl-datum';dash?:number[];}
 export interface ElevationNativeRect {x:number;y:number;w:number;h:number;width:number;paint:'S'|'FD';fill:'white'|'dark';stroke?:'wall-outline'|'mount-outline';dash?:number[];beforeLines?:boolean;}
-export function splitWallElevationVectors(svg:string):{rasterSvg:string;lines:ElevationNativeLine[];rects:ElevationNativeRect[]}|null{
+export interface ElevationNativeLabel {text:string;x:number;y:number;fontSizePt:number;align:'center'|'right';angle:number;}
+export function splitWallElevationVectors(svg:string):{rasterSvg:string;lines:ElevationNativeLine[];rects:ElevationNativeRect[];labels:ElevationNativeLabel[]}|null{
   let root:SvgNode;try{root=parseSvg(svg);}catch{return null;}const a=root.attributes;
   if(a.width!=='420mm'||a.height!=='297mm'||a.viewBox!=='0 0 420 297'||a['data-profile']!=='authored-wall-elevation-preview'||a.transform||a.style)return null;
   const role=(nodes:SvgNode[],r:string)=>nodes.filter(n=>n.attributes['data-role']===r);
@@ -115,5 +116,27 @@ export function splitWallElevationVectors(svg:string):{rasterSvg:string;lines:El
       rasterSvg=shifted;rects.push({x,y,w,h,width:.5,paint:'S',fill:'white',stroke:'wall-outline',beforeLines:true});
     }
   }
-  return {rasterSvg,lines,rects};
+  // Only fixed ASCII measurement glyphs are moved; arbitrary Japanese stays raster.
+  const labelDefs=[
+    {node:one(root.children,'wall-length-label'),role:'wall-length-label',text:`${meta.lengthMm} mm`,x:(l.x1+l.x2)/2,y:l.y1+5,size:4,anchor:'middle',angle:0},
+    {node:one(root.children,'wall-height-label'),role:'wall-height-label',text:`${meta.heightMm} mm`,x:32,y:(t.y1+t.y2)/2,size:4,anchor:'middle',angle:90},
+    {node:one(bar.children,'elevation-scale-start-label'),role:'elevation-scale-start-label',text:'0',x:398-barLength,y:43,size:3.2,anchor:'middle',angle:0},
+    {node:one(bar.children,'elevation-scale-end-label'),role:'elevation-scale-end-label',text:`${numeric(bar,'data-length-mm')/1000}m`,x:398,y:43,size:3.2,anchor:'end',angle:0},
+  ];
+  const labels:ElevationNativeLabel[]=[];
+  const validLabels=labelDefs.every(d=>{
+    const n=d.node;
+    return Boolean(n&&n.name==='text'&&n.children.length===1&&n.children[0]!.name==='#text'&&n.children[0]!.text===d.text&&/^[0-9 .m]+$/.test(d.text)
+      &&allowed(n,['data-role','x','y','font-size','text-anchor','transform'])&&n.attributes['text-anchor']===d.anchor&&close(numeric(n,'x'),d.x)&&close(numeric(n,'y'),d.y)&&close(numeric(n,'font-size'),d.size)
+      &&(d.angle===90?n.attributes.transform===`rotate(-90 ${d.x} ${d.y})`:n.attributes.transform===undefined));
+  });
+  if(validLabels){
+    let labelCount=0;
+    const shifted=rasterSvg.replace(/<text data-role="(?:wall-length-label|wall-height-label|elevation-scale-start-label|elevation-scale-end-label)"[^>]*>[^<]*<\/text>/g,()=>{labelCount++;return '';});
+    if(labelCount===4){
+      rasterSvg=shifted;
+      for(const d of labelDefs)labels.push({text:d.text,x:d.x,y:d.y,fontSizePt:d.size*72/25.4,align:d.anchor==='end'?'right':'center',angle:d.angle});
+    }
+  }
+  return {rasterSvg,lines,rects,labels};
 }

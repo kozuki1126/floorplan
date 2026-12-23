@@ -1653,6 +1653,15 @@ export async function wallElevationPdfBlob(floorplan:FloorplanDocument,levelId:s
         }
         page.split.rects.filter(r=>!r.beforeLines).forEach(drawRect);
         pdf.setLineDashPattern([],0);
+        for(const label of page.split.labels){
+          pdf.setFont('helvetica','normal');pdf.setTextColor(0,0,0);pdf.setFontSize(label.fontSizePt);
+          // jsPDF's centered rotated text shifts X before rotation. Center along
+          // the actual vertical baseline explicitly instead.
+          if(label.angle===90&&label.align==='center'){
+            const advance=pdf.getTextWidth(label.text);
+            pdf.text(label.text,label.x,label.y+advance/2,{align:'left',angle:90,baseline:'alphabetic'});
+          }else pdf.text(label.text,label.x,label.y,{align:label.align,angle:label.angle,baseline:'alphabetic'});
+        }
       }
     }finally{URL.revokeObjectURL(url);}
   }

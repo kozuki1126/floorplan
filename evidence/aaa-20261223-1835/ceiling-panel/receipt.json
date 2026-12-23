@@ -1,0 +1,73 @@
+{
+  "distSha256": "406e8fd9a43def113e04460051644af47daf8c61363f8328489c2755399577f3",
+  "sceneSha256": "7e92964227c36150b273ba4ccf2f916c22235e287985f47f0e984b9e10be07be",
+  "errors": [],
+  "valid": "天井面に一致（幾何確認）\nFL上端 2400 / 下端 2360 mm\nパネルの950×950×40mm外形が同一高さの天井面に全て収まることを確認します。開口・室内機本体・吊り支持・施工条件は未認証です。",
+  "invalid": "天井面未確認・仮表示\nパネルの950×950×40mm外形が同一高さの天井面に全て収まることを確認します。開口・室内機本体・吊り支持・施工条件は未認証です。",
+  "invalidDoc": {
+    "fixture": {
+      "assetPresetId": "mitsubishi-pl-zrp80ea-plp-p160ewf-panel",
+      "color": "#eeeeee",
+      "depth": 0.95,
+      "height": 0.04,
+      "id": "qa-panel",
+      "kind": "aircon",
+      "levelId": "level_ground",
+      "locked": false,
+      "name": "三菱化粧パネル検証",
+      "phase": "new",
+      "placementMode": "ceiling",
+      "rotation": 30,
+      "shapeKey": "aircon-cassette-panel",
+      "width": 0.95,
+      "x": 1,
+      "y": 1
+    },
+    "ceiling": {
+      "depth": 3,
+      "elevation": 2.4,
+      "id": "qa-panel-ceiling",
+      "levelId": "level_ground",
+      "locked": false,
+      "name": "化粧パネル検証天井",
+      "thickness": 0.08,
+      "width": 1.5,
+      "x": 0,
+      "y": 0
+    }
+  },
+  "restored": "天井面に一致（幾何確認）\nFL上端 2400 / 下端 2360 mm\nパネルの950×950×40mm外形が同一高さの天井面に全て収まることを確認します。開口・室内機本体・吊り支持・施工条件は未認証です。",
+  "restoredDoc": {
+    "fixture": {
+      "assetPresetId": "mitsubishi-pl-zrp80ea-plp-p160ewf-panel",
+      "color": "#eeeeee",
+      "depth": 0.95,
+      "height": 0.04,
+      "id": "qa-panel",
+      "kind": "aircon",
+      "levelId": "level_ground",
+      "locked": false,
+      "name": "三菱化粧パネル検証",
+      "phase": "new",
+      "placementMode": "ceiling",
+      "rotation": 30,
+      "shapeKey": "aircon-cassette-panel",
+      "width": 0.95,
+      "x": 1,
+      "y": 1
+    },
+    "ceiling": {
+      "depth": 3,
+      "elevation": 2.4,
+      "id": "qa-panel-ceiling",
+      "levelId": "level_ground",
+      "locked": false,
+      "name": "化粧パネル検証天井",
+      "thickness": 0.08,
+      "width": 3,
+      "x": 0,
+      "y": 0
+    }
+  },
+  "pass": true
+}

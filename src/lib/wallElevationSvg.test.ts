@@ -28,7 +28,14 @@ describe('authored wall elevation preview',()=>{
     expect(svg).toContain('data-role="paper-border" x="10" y="10" width="400" height="277"');
     expect(svg).toContain('data-role="elevation-title-block"');
     const split=splitWallElevationVectors(svg)!;expect(split).not.toBeNull();
-    expect(split.lines).toHaveLength(6);expect(split.rects.length).toBeGreaterThanOrEqual(6);
+    expect(split.lines).toHaveLength(6);
+    expect(split.labels.map(label=>label.text)).toEqual(['4000 mm','3200 mm','0','1m']);
+    expect(split.labels.map(label=>label.angle)).toEqual([0,90,0,0]);
+    expect(split.rasterSvg).not.toMatch(/data-role="(?:wall-length-label|wall-height-label|elevation-scale-start-label|elevation-scale-end-label)"/);
+    const mislabeled=splitWallElevationVectors(svg.replace('>4000 mm</text>','>3999 mm</text>'))!;
+    expect(mislabeled.labels).toHaveLength(0);
+    expect(mislabeled.rasterSvg).toContain('data-role="wall-length-label"');
+expect(split.rects.length).toBeGreaterThanOrEqual(6);
     expect(split.lines[0]!.x2-split.lines[0]!.x1).toBeCloseTo(80,6);
     expect(split.rasterSvg).not.toContain('data-role="wall-length-dimension"');
     expect(split.rasterSvg).toContain('data-role="wall-mounted-reference"');
