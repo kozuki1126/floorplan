@@ -19,6 +19,7 @@ export interface VerifiedNativeAsset extends VerifiedImportManifest {
 const refrigerator = { presetId: 'hoshizaki-hr75bt3', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 750, depth: 650, height: 1910 }), placementMode: 'floor' as const };
 const stove = { presetId: 'maruzen-m822e', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 600, depth: 320, height: 164 }), placementMode: 'surface' as const };
 const showcase = { presetId: 'hoshizaki-ssb48dt', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 485, depth: 450, height: 1410 }), placementMode: 'floor' as const };
+const dishwasher = { presetId: 'hoshizaki-jwe400tuc', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 600, depth: 600, height: 800 }), placementMode: 'floor' as const };
 const microwave = { presetId: 'hoshizaki-hmn18d', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 422, depth: 476, height: 337 }), placementMode: 'surface' as const };
 const iceMaker = { presetId: 'hoshizaki-im25m2', revision: '0.1.3', dimensionsMm: Object.freeze({ width: 395, depth: 450, height: 770 }), placementMode: 'floor' as const };
 const cassettePanel = { presetId: 'mitsubishi-pl-zrp80ea-plp-p160ewf-panel', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 950, depth: 950, height: 40 }), placementMode: 'ceiling' as const };
@@ -40,6 +41,10 @@ const teraoka104 = { presetId: 'teraoka-web3800p-g3-customer104', revision: '0.1
 const panasonicLX = { presetId: 'panasonic-cslx903d2', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 799, depth: 385, height: 295 }), placementMode: 'wall' as const };
 const common = { fidelity: Object.freeze({ dimensions: 'manufacturer-listing-verified' }), coordinateSystem: Object.freeze({ anchor: 'support-plane-centered' }) };
 const VERIFIED_NATIVE_ASSETS: readonly VerifiedNativeAsset[] = Object.freeze([
+  // Closed-door dishwasher at minimum nominal foot setting; exterior only.
+  Object.freeze({ ...common, ...dishwasher, lod: 'near' as const, byteLength: 106360, sha256: '0a858b39a2e29f69df2eb4868697a1fd8f1f13d2fd0075dcf180779221399cb6' }),
+  Object.freeze({ ...common, ...dishwasher, lod: 'mid' as const, byteLength: 65024, sha256: 'eb619ed96bb24762d2c2ab09df50959680a9913eee6aacc6ace1814d9b4a925e' }),
+  Object.freeze({ ...common, ...dishwasher, lod: 'far' as const, byteLength: 28088, sha256: '3232695e4e73d05e955e5802e88d73612b9329461af3d5971ca4bd961ffca48a' }),
   // Closed-door countertop microwave; exterior and nominal cavity only, no operation.
   Object.freeze({ ...common, ...microwave, lod: 'near' as const, byteLength: 146056, sha256: '1a33b90f901a44168655a44099bf201b8e25eeac06d0d477c1a5ac89dafaa49d' }),
   Object.freeze({ ...common, ...microwave, lod: 'mid' as const, byteLength: 66876, sha256: '76213a56aa0b8a8a571925fadd598817331d723d032674c096e8e0ec22a9f171' }),

@@ -82,3 +82,10 @@ it('lists closed-door microwave separately with manufacturer nominal outer dimen
   expect(p.sourceNote).toContain('330×310×175mm');
   expect(resolveAssetRenderProfile(p.id)).toEqual({shapeKey:'microwave-counter',placementMode:'surface'});
 });
+
+it('lists exact closed-door floor dishwasher with fixed minimum foot setting, not a sink or other appliance',()=>{
+  const p=FIXTURE_ASSET_PRESETS.find(p=>p.id==='hoshizaki-jwe400tuc')!;
+  expect([p.kind,p.widthMm,p.depthMm,p.heightMm]).toEqual(['custom',600,600,800]);
+  expect(p.sourceNote).toContain('800〜820mm');
+  expect(resolveAssetRenderProfile(p.id)).toEqual({shapeKey:'dishwasher-undercounter',placementMode:'floor'});
+});

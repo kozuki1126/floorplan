@@ -2751,6 +2751,7 @@ const FAST_BUILTIN_PREVIEW_SPECS = Object.freeze([
   { presetId: 'mitsubishi-pl-zrp80ea-plp-p160ewf-panel', lod: 'far' as const, revision: '0.1.0', triangles: 468, draws: 2 },
   { presetId: 'hoshizaki-im25m2', lod: 'far' as const, revision: '0.1.3', triangles: 432, draws: 2 },
   { presetId: 'hoshizaki-hmn18d', lod: 'far' as const, revision: '0.1.2', triangles: 348, draws: 4 },
+  { presetId: 'hoshizaki-jwe400tuc', lod: 'far' as const, revision: '0.1.2', triangles: 332, draws: 4 },
 ]);
 
 /** Only a canonical linked bundled asset can request an optional fast preview; document metadata
@@ -2779,6 +2780,7 @@ export function planFastBuiltinFixtureImports(fixtures: Fixture[], fixtureTypes:
       if(!link||((pairedPos||presetId==='tanico-tic-a2cpi'||presetId==='toto-ls705-nw1'||presetId==='hoshizaki-hmn18d')&&(fixturePlacementMode(fixture)!=='surface'||!hasGroundedGeometricSupport(fixture,fixtures))))return [];
       if(presetId==='panasonic-cslx903d2'&&(!wallContext||!wallContext.levels.some(level=>level.id===fixture.levelId)||!hasValidWallFixtureHost(fixture,wallContext.walls,levelHeight(wallContext.levels,fixture.levelId,wallContext.defaultStoreyHeight),wallContext.ceilings,wallContext.openings??[])))return [];
       if(presetId==='hoshizaki-im25m2'&&!isKnownMeasuredIceMakerProxy(fixture))return [];
+      if(presetId==='hoshizaki-jwe400tuc'&&!isKnownMeasuredDishwasherProxy(fixture))return [];
       if(presetId==='mitsubishi-pl-zrp80ea-plp-p160ewf-panel'&&(!wallContext||!wallContext.levels.some(level=>level.id===fixture.levelId)||!hasValidCeilingPanelHost(fixture,levelHeight(wallContext.levels,fixture.levelId,wallContext.defaultStoreyHeight),wallContext.ceilings)))return [];
       const allowed=pairedPos?options.filter(option=>option.spec.revision===link.revision):options;
       return allowed.length?[{request,options:allowed,cheap:[...allowed].sort((a,b)=>a.spec.triangles-b.spec.triangles||a.spec.draws-b.spec.draws||a.asset.byteLength-b.asset.byteLength)}]:[];
@@ -11333,7 +11335,7 @@ const FAST_DINING_TABLE_LIMIT_PER_LEVEL = 24;
 /** One unit tabletop preserves the fixture's W/D/H exactly. Tucked chairs are visual context,
  * not additional authored fixtures, clearances or seat records. A single colored static mesh
  * per table kind gives independent readable components without a draw per chair or leg. */
-export function createFastDiningTableGeometry(kind: 'table2' | 'table4' | 'counter' | 'chair' | 'chair-counter-high' | 'ice-maker-undercounter'): THREE.BufferGeometry {
+export function createFastDiningTableGeometry(kind: 'table2' | 'table4' | 'counter' | 'chair' | 'chair-counter-high' | 'ice-maker-undercounter' | 'dishwasher-undercounter'): THREE.BufferGeometry {
   const parts: THREE.BufferGeometry[] = [];
   const box = (width: number, height: number, depth: number, x: number, y: number, z: number, shade: number, yaw = 0, offsetX = 0, offsetZ = 0) => {
     const part = new THREE.BoxGeometry(width,height,depth);
@@ -11356,6 +11358,14 @@ export function createFastDiningTableGeometry(kind: 'table2' | 'table4' | 'count
     box(.91,.57,.035,0,.175,-.4825,.9);
     box(.88,.27,.023,0,-.305,-.4815,.28);
     for(let i=0;i<4;i++)box(.78,.025,.008,0,-.405+i*.064,-.496,.58);
+  } else if(kind==='dishwasher-undercounter'){
+    // Closed-door measured proxy, only illustrative controls and recessed front panel.
+    // No racks, plumbing or operational clearance represented.
+    box(1,1,.94,0,0,.03,.68);
+    box(.90,.66,.035,0,-.005,-.4825,.88);
+    box(.88,.10,.021,0,.385,-.482,.38);
+    box(.72,.032,.008,0,.27,-.496,.30);
+    box(.88,.10,.023,0,-.405,-.4815,.35);
   } else if(kind==='counter'){
     box(1,.09,1,0,.455,0,1);
     box(.90,.72,.72,0,.05,0,.60);
@@ -11422,6 +11432,15 @@ export function isKnownMeasuredIceMakerProxy(fixture:Fixture):boolean{
   const {width,depth,height}=manifest.dimensionsMm;
   return [[fixture.width,width],[fixture.depth,depth],[fixture.height??FIXTURE_KINDS.custom.height,height]].every(([v,mm])=>Number.isFinite(v)&&Math.abs(v*1000-mm)<=1+1e-9);
 }
+/** Exact minimum-height closed dishwasher; adjusted legs are not verified by this model. */
+export function isKnownMeasuredDishwasherProxy(fixture:Fixture):boolean{
+  const presetId='hoshizaki-jwe400tuc',manifest=builtinManifestForPreset(presetId,'far','0.1.2');
+  if(fixture.kind!=='custom'||fixture.assetPresetId!==presetId||!manifest
+    ||manifest.fidelity.dimensions!=='manufacturer-listing-verified'||manifest.coordinateSystem.anchor!=='support-plane-centered'
+    ||manifest.placementMode!=='floor'||fixturePlacementMode(fixture)!=='floor')return false;
+  const {width,depth,height}=manifest.dimensionsMm;
+  return [[fixture.width,width],[fixture.depth,depth],[fixture.height??FIXTURE_KINDS.custom.height,height]].every(([v,mm])=>Number.isFinite(v)&&Math.abs(v*1000-mm)<=1+1e-9);
+}
 type SanitaryEnvelopeShape='washbasin-vessel'|'toilet-tankless-closed';
 /** Unit envelope proxy, not manufacturer appearance or plumbing. Closed toilet has no
  * separate cistern or open bowl; basin has a simple open well and no fittings. */
@@ -11463,8 +11482,9 @@ export function createFastFixtureBatch(
   const measuredChairIds=new Set(fixtures.filter(isKnownMeasuredChairProxy).map(f=>f.id));
   const measuredHighChairIds=new Set(fixtures.filter(isKnownMeasuredHighChairProxy).map(f=>f.id));
   const measuredIceMakerIds=new Set(fixtures.filter(isKnownMeasuredIceMakerProxy).map(f=>f.id));
+  const measuredDishwasherIds=new Set(fixtures.filter(isKnownMeasuredDishwasherProxy).map(f=>f.id));
   const sanitary=new Map(fixtures.flatMap(f=>{const shape=knownMeasuredSanitaryProxy(f,fixtures);return shape?[[f.id,shape] as const]:[];}));
-  const measured=(id:string)=>measuredChairIds.has(id)||measuredHighChairIds.has(id)||measuredIceMakerIds.has(id)||sanitary.has(id);
+  const measured=(id:string)=>measuredChairIds.has(id)||measuredHighChairIds.has(id)||measuredIceMakerIds.has(id)||measuredDishwasherIds.has(id)||sanitary.has(id);
   const enriched = new Set(fixtures.filter(f => measured(f.id)||((f.kind==='table2'||f.kind==='table4'||f.kind==='counter'||f.kind==='chair') && !f.assetPresetId && !f.shapeKey))
     .sort((a,b)=>Number(measured(b.id))-Number(measured(a.id))||a.id.localeCompare(b.id)).slice(0,FAST_DINING_TABLE_LIMIT_PER_LEVEL).map(f=>f.id));
   const boxFixtures = fixtures.filter(f=>!enriched.has(f.id));
@@ -11526,13 +11546,13 @@ export function createFastFixtureBatch(
   updateFastFixtureBatchMesh(bodies,fixtures,project,ceilings);
   updateFastFixtureBatchMesh(outlines,fixtures,project,ceilings);
   }
-  for(const kind of ['table2','table4','counter','chair','chair-counter-high','ice-maker-undercounter'] as const) {
-    const dining=fixtures.filter(f=>enriched.has(f.id)&&(kind==='chair-counter-high'?measuredHighChairIds.has(f.id):kind==='ice-maker-undercounter'?measuredIceMakerIds.has(f.id):f.kind===kind&&!measuredHighChairIds.has(f.id)));
+  for(const kind of ['table2','table4','counter','chair','chair-counter-high','ice-maker-undercounter','dishwasher-undercounter'] as const) {
+    const dining=fixtures.filter(f=>enriched.has(f.id)&&(kind==='chair-counter-high'?measuredHighChairIds.has(f.id):kind==='ice-maker-undercounter'?measuredIceMakerIds.has(f.id):kind==='dishwasher-undercounter'?measuredDishwasherIds.has(f.id):f.kind===kind&&!measuredHighChairIds.has(f.id)));
     if(!dining.length)continue;
     const body=new THREE.InstancedMesh(createFastDiningTableGeometry(kind),new THREE.MeshBasicMaterial({color:'#ffffff',vertexColors:true,toneMapped:false}),dining.length);
     body.name=`${FAST_FIXTURE_BODY_NAME}_${kind}`;body.castShadow=true;body.receiveShadow=true;body.frustumCulled=false;
     body.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-    body.userData={selectableType:'fixture',fastFixtureBatch:true,fixtureIds:dining.map(f=>f.id),hiddenFixtureIds:[],fastFurnitureKind:kind,fastMeasuredProxyFixtureIds:dining.filter(f=>measuredChairIds.has(f.id)||measuredHighChairIds.has(f.id)||measuredIceMakerIds.has(f.id)).map(f=>f.id),fastDiningTableKind:kind==='table2'||kind==='table4'?kind:undefined,fastDiningSeatCount:kind==='table4'?4:kind==='table2'?2:kind==='chair'||kind==='chair-counter-high'?1:0,semanticColorFloor:.42,semanticColorCeiling:.72};
+    body.userData={selectableType:'fixture',fastFixtureBatch:true,fixtureIds:dining.map(f=>f.id),hiddenFixtureIds:[],fastFurnitureKind:kind,fastMeasuredProxyFixtureIds:dining.filter(f=>measuredChairIds.has(f.id)||measuredHighChairIds.has(f.id)||measuredIceMakerIds.has(f.id)||measuredDishwasherIds.has(f.id)).map(f=>f.id),fastDiningTableKind:kind==='table2'||kind==='table4'?kind:undefined,fastDiningSeatCount:kind==='table4'?4:kind==='table2'?2:kind==='chair'||kind==='chair-counter-high'?1:0,semanticColorFloor:.42,semanticColorCeiling:.72};
     root.add(body);updateFastFixtureBatchMesh(body,fixtures,project,ceilings);
   }
   for(const shape of ['washbasin-vessel','toilet-tankless-closed'] as const){
@@ -12700,8 +12720,8 @@ function buildProfiledFixture(
   floorContacts: boolean,
   contactShadowBudget: ContactShadowBudget,
 ): boolean {
-  if(shapeKey==='ice-maker-undercounter'){
-    const appliance=new THREE.Mesh(createFastDiningTableGeometry('ice-maker-undercounter'),new THREE.MeshStandardMaterial({color:'#c8cccb',vertexColors:true,roughness:.68,metalness:.22}));
+  if(shapeKey==='ice-maker-undercounter'||shapeKey==='dishwasher-undercounter'){
+    const appliance=new THREE.Mesh(createFastDiningTableGeometry(shapeKey),new THREE.MeshStandardMaterial({color:'#c8cccb',vertexColors:true,roughness:.68,metalness:.22}));
     appliance.scale.set(w,h,d);appliance.position.y=h/2;add(appliance);return true;
   }
   if(shapeKey==='aircon-cassette-panel'){

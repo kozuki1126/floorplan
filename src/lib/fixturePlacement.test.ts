@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Fixture, Level, Opening, Wall } from '../types';
-import { applyFixturePatch, findSupportFixture, fixtureMountingHeight, fixturePlacementBaseElevation, isValidFixtureSupport, normalizeFixtureSupportGraph, hasValidWallFixtureHost, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureWallGap, planFloorFixtureReferenceAlignment, measureFloorFixturePair, hasValidCeilingPanelHost, ceilingPanelHostElevation, measureFloorFixtureWall, measureSurfaceFixtureSupport } from './fixturePlacement';
+import { applyFixturePatch, findSupportFixture, fixtureMountingHeight, fixturePlacementBaseElevation, isValidFixtureSupport, normalizeFixtureSupportGraph, hasValidWallFixtureHost, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureWallGap, planFloorFixtureReferenceAlignment, measureFloorFixturePair, hasValidCeilingPanelHost, ceilingPanelHostElevation, measureFloorFixtureWall, measureSurfaceFixtureSupport, planSurfaceFixtureEdgeAlignment } from './fixturePlacement';
 
 function makeFixture(patch: Partial<Fixture> & Pick<Fixture, 'id'>): Fixture {
   const { id, ...rest } = patch;
@@ -400,5 +400,30 @@ describe('read-only rotated surface support measurement',()=>{
     const out={...child,y:2};expect(measureSurfaceFixtureSupport(out,[parent,out])).toMatchObject({status:'invalid',bottomElevation:null,containment:'overhang'});
     expect(measureSurfaceFixtureSupport(child,[{...parent,placementMode:'surface'},child])).toMatchObject({status:'invalid',bottomElevation:null});
     expect(measureSurfaceFixtureSupport(child,[{...parent,levelId:'other'},child])).toMatchObject({status:'invalid',bottomElevation:null});
+  });
+});
+
+
+describe('explicit surface support edge alignment',()=>{
+  const support=makeFixture({id:'table',kind:'table2',x:1,y:1,width:1.8,depth:.6,height:.85,rotation:30});
+  const child=makeFixture({id:'unit',placementMode:'surface',supportFixtureId:support.id,x:1.689,y:1.062,width:.422,depth:.476,height:.337,rotation:30});
+  it('aligns the actual rotated support edge with exact margin, retaining other axis and FL',()=>{
+    const candidate=planSurfaceFixtureEdgeAlignment(child,[support,child],'left',10)!;
+    const measured=measureSurfaceFixtureSupport(candidate,[support,candidate])!;
+    expect(measured.margins?.left).toBeCloseTo(.01,12);expect(measured.margins?.front).toBeCloseTo(.062,12);expect(measured.bottomElevation).toBe(.85);
+    expect(candidate).toEqual({...child,x:candidate.x,y:candidate.y});
+    const centered=planSurfaceFixtureEdgeAlignment(candidate,[support,candidate],'center',10)!;
+    expect(centered.x).toBeCloseTo(child.x,12);expect(centered.y).toBeCloseTo(child.y,12);
+  });
+  it('rejects overhang, sibling overlap, unsupported, locked and dependent children',()=>{
+    const narrow={...support,y:1.05,depth:.5};
+    expect(planSurfaceFixtureEdgeAlignment(child,[narrow,child],'front',100)).toBeNull();
+    const left=planSurfaceFixtureEdgeAlignment(child,[support,child],'left',10)!;
+    const sibling={...left,id:'sibling'};
+    expect(planSurfaceFixtureEdgeAlignment(child,[support,child,sibling],'left',10)).toBeNull();
+    expect(planSurfaceFixtureEdgeAlignment({...child,locked:true},[support,child],'center',10)).toBeNull();
+    expect(planSurfaceFixtureEdgeAlignment(child,[child],'center',10)).toBeNull();
+    const dependent={...child,id:'dependent',supportFixtureId:child.id};
+    expect(planSurfaceFixtureEdgeAlignment(child,[support,child,dependent],'center',10)).toBeNull();
   });
 });

@@ -388,7 +388,8 @@ export type FixtureShapeKey =
   | 'chair-counter-high'
   | 'aircon-cassette-panel'
   | 'ice-maker-undercounter'
-  | 'microwave-counter';
+  | 'microwave-counter'
+  | 'dishwasher-undercounter';
 
 export type FixturePlacementMode = 'floor' | 'surface' | 'ceiling' | 'wall';
 

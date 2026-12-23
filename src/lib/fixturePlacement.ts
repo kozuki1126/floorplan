@@ -345,6 +345,38 @@ export function measureSurfaceFixtureSupport(child:Fixture,fixtures:Fixture[]):{
     containment:minimum< -1e-9?'overhang':minimum<=1e-9?'touching':'inside'};
 }
 
+export const SURFACE_ALIGN_MODES=['center','left','right','front','back'] as const;
+export type SurfaceAlignMode=typeof SURFACE_ALIGN_MODES[number];
+export const SURFACE_ALIGN_GAPS_MM=[0,10,30,50,100] as const;
+/** Explicit placement on the same support: no automatic search, rotation, resizing or reparent. */
+export function planSurfaceFixtureEdgeAlignment(child:Fixture,fixtures:Fixture[],mode:SurfaceAlignMode,gapMm:number):Fixture|null {
+  if(child.locked||child.phase==='demolish'||!SURFACE_ALIGN_MODES.includes(mode)||!SURFACE_ALIGN_GAPS_MM.some(g=>g===gapMm)
+    ||fixtures.some(item=>item.supportFixtureId===child.id))return null;
+  const measured=measureSurfaceFixtureSupport(child,fixtures);
+  const support=fixtures.find(item=>item.id===child.supportFixtureId);
+  if(!support||measured?.status!=='grounded'||!measured.margins)return null;
+  const {left,right,front,back}=measured.margins;
+  const gap=gapMm/1000;
+  let dx=0,dy=0;
+  if(mode==='center'){dx=(right-left)/2;dy=(back-front)/2;}
+  else if(mode==='left')dx=gap-left;
+  else if(mode==='right')dx=right-gap;
+  else if(mode==='front')dy=gap-front;
+  else dy=back-gap;
+  const radians=support.rotation*Math.PI/180,c=Math.cos(radians),s=Math.sin(radians);
+  const candidate={...child,x:child.x+dx*c-dy*s,y:child.y+dx*s+dy*c};
+  const next=fixtures.map(item=>item.id===child.id?candidate:item);
+  const after=measureSurfaceFixtureSupport(candidate,next);
+  if(after?.status!=='grounded'||!after.margins||after.margins.minimum< -1e-9||after.bottomElevation!==measured.bottomElevation)return null;
+  const polygon=fixturePolygon(candidate);
+  for(const sibling of fixtures){
+    if(sibling.id===child.id||sibling.supportFixtureId!==support.id||sibling.levelId!==support.levelId||sibling.phase==='demolish')continue;
+    if(![sibling.x,sibling.y,sibling.width,sibling.depth,sibling.rotation].every(Number.isFinite)||sibling.width<=0||sibling.depth<=0)return null;
+    if(convexPolygonsOverlap(polygon,fixturePolygon(sibling),1e-9))return null;
+  }
+  return candidate;
+}
+
 /** 保存・import境界で不正な支持参照を安全に解除する。座標は勝手に変更しない。 */
 export function normalizeFixtureSupportGraph(fixtures: Fixture[]): Fixture[] {
   let next = fixtures;

@@ -20,7 +20,7 @@ import type {
   ZoneKind,
 } from '../types';
 import { formatArea, zoneArea } from '../lib/geometry';
-import { FLOOR_WALL_GAPS_MM, CEILING_PANEL_PRESET_ID, ceilingPanelHostElevation, isCeilingPanelFixture, measureFloorFixturePair, canMeasureFloorFixtureWall, measureFloorFixtureWall, measureSurfaceFixtureSupport, isFloorFixtureAlignmentReference, type FloorFixtureReferenceDatum, canPreciselyNudgeFixture, fixturePlacementBaseElevation, fixturePlacementMode, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable } from '../lib/fixturePlacement';
+import { FLOOR_WALL_GAPS_MM, CEILING_PANEL_PRESET_ID, ceilingPanelHostElevation, isCeilingPanelFixture, measureFloorFixturePair, canMeasureFloorFixtureWall, measureFloorFixtureWall, measureSurfaceFixtureSupport, SURFACE_ALIGN_GAPS_MM, type SurfaceAlignMode, isFloorFixtureAlignmentReference, type FloorFixtureReferenceDatum, canPreciselyNudgeFixture, fixturePlacementBaseElevation, fixturePlacementMode, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable } from '../lib/fixturePlacement';
 import { createZoneShapePreset2D, type ZoneShapePreset2D } from '../lib/zoneShapePresets2D';
 import { LengthInput } from './LengthInput';
 import { formatLengthInput, type LengthInputUnit } from '../lib/units';
@@ -91,6 +91,7 @@ interface InspectorProps {
   selection: Selection;
   selectedCount?: number;
   onSelectSupportFixture?: (childId: string, supportId: string) => void;
+  onSurfaceFixtureEdgeAlign?: (childId:string,mode:SurfaceAlignMode,gapMm:number)=>void;
   onChangeFixtureSupport?: (childId: string, targetId: string | null) => void;
   onChangeFixtureWallHost?: (fixtureId: string, wallId: string | null) => void;
   onFloorFixtureReferenceAlign?: (fixtureId:string,referenceId:string,datum:FloorFixtureReferenceDatum)=>void;
@@ -132,6 +133,7 @@ export function Inspector({
   selectedCount = selection ? 1 : 0,
   onSelectSupportFixture,
   onChangeFixtureSupport: commitChangeFixtureSupport,
+  onSurfaceFixtureEdgeAlign: commitSurfaceFixtureEdgeAlign,
   onChangeFixtureWallHost: commitChangeFixtureWallHost,
   onChangeWallMountElevation: commitChangeWallMountElevation,
   onPreciseFixtureNudge: commitPreciseFixtureNudge,
@@ -179,6 +181,7 @@ export function Inspector({
   const onAddCeiling = guardMutation(commitAddCeiling);
   const onDuplicate = guardMutation(commitDuplicate);
   const onRepeatFurniture = guardMutation(commitRepeatFurniture);
+  const onSurfaceFixtureEdgeAlign = guardMutation(commitSurfaceFixtureEdgeAlign);
   const onChangeFixtureSupport = guardMutation(commitChangeFixtureSupport);
   const onChangeFixtureWallHost = guardMutation(commitChangeFixtureWallHost);
   const onFloorFixtureReferenceAlign = guardMutation(commitFloorFixtureReferenceAlign);
@@ -192,6 +195,8 @@ export function Inspector({
     && isSupportFixture(candidate) && (fixturePlacementMode(candidate)==='floor' || hasGroundedGeometricSupport(candidate,fixtures))) : [];
   const selectedSupportFixture = resolveInspectorSupportFixture(fixture, fixtures);
   const supportMeasurement=fixture?measureSurfaceFixtureSupport(fixture,fixtures):null;
+  const [surfaceAlignMode,setSurfaceAlignMode]=useState<SurfaceAlignMode>('center');
+  const [surfaceAlignGap,setSurfaceAlignGap]=useState(10);
   const obstacle = selection?.type === 'obstacle' ? obstacles.find((o) => o.id === selection.id) : undefined;
   const wall = selection?.type === 'wall' ? walls.find((item) => item.id === selection.id) : undefined;
   const opening = selection?.type === 'opening' ? openings.find((item) => item.id === selection.id) : undefined;
@@ -688,6 +693,22 @@ export function Inspector({
               </>}
               <small className="hint">支持什器の回転後の前後左右を基準に矩形外形を測定。負値ははみ出しです。設計上の載置関係のみで、天板実形状・耐荷重・放熱・施工条件は確認しません。測定で設計は変わりません。</small>
             </div>
+          )}
+          {commitSurfaceFixtureEdgeAlign&&selectedSupportFixture&&supportMeasurement?.status==='grounded'&&(
+            <fieldset className="property-fields" disabled={readOnly||fixture.locked||selectedCount>1||fixtures.some(child=>child.supportFixtureId===fixture.id)}>
+              <label className="field"><span>支持面上の整列方法</span>
+                <select aria-label="支持面上の整列方法" value={surfaceAlignMode} onChange={event=>setSurfaceAlignMode(event.target.value as SurfaceAlignMode)}>
+                  <option value="center">中央（前後左右）</option><option value="left">左端</option><option value="right">右端</option><option value="front">前端</option><option value="back">後端</option>
+                </select>
+              </label>
+              <label className="field"><span>指定端の余白</span>
+                <select aria-label="天板端余白設定" disabled={surfaceAlignMode==='center'} value={surfaceAlignGap} onChange={event=>setSurfaceAlignGap(Number(event.target.value))}>
+                  {SURFACE_ALIGN_GAPS_MM.map(gap=><option key={gap} value={gap}>{gap} mm</option>)}
+                </select>
+              </label>
+              <button type="button" className="secondary" onClick={()=>onSurfaceFixtureEdgeAlign(fixture.id,surfaceAlignMode,surfaceAlignGap)}>支持面上で整列</button>
+              <small className="hint">同じ天板の回転基準で移動し、機器回転・寸法・FL・支持関係を保持。端整列は他軸不変。外形はみ出し・同じ天板上の重なりは拒否します。荷重・放熱・施工条件は未確認です。</small>
+            </fieldset>
           )}
           {selectedCount===1&&measurementReferences.length>0&&(
             <div className="property-fields" aria-label="什器間の図面測定">

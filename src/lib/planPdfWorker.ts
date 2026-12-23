@@ -1,3 +1,4 @@
+import { DRAFT_JP_FONT_BASE64 } from './floorplanDraftJpFont';
 import { jsPDF } from 'jspdf';
 import { PLAN_SVG_PHYSICAL_SIZE } from './planSvg';
 import type { PdfDimensionLine, PdfScaleLabel, PdfScaleRect } from './planPdfVectorDimensions';
@@ -90,6 +91,14 @@ export function rgbaToRgb(rgba: Uint8ClampedArray | Uint8Array): Uint8Array {
  * this pure byte boundary proves that lineage metadata and identical raster
  * input produce identical PDF bytes.
  */
+function installDraftJp(pdf:jsPDF):boolean {
+  try{pdf.addFileToVFS('FloorplanDraftJP.ttf',DRAFT_JP_FONT_BASE64);pdf.addFont('FloorplanDraftJP.ttf','FloorplanDraftJP','normal');return Boolean(pdf.getFontList()['FloorplanDraftJP']?.includes('normal'));}catch{return false;}
+}
+let draftJpAvailable:boolean|undefined;
+export function canEmbedDraftJpPlanFont():boolean {
+  if(draftJpAvailable===undefined)draftJpAvailable=installDraftJp(new jsPDF());
+  return draftJpAvailable;
+}
 export function buildA3DrawingPdfBuffer(
   raster: FlateRgbRaster,
   creationDate: string,
@@ -128,11 +137,13 @@ export function buildA3DrawingPdfBuffer(
     pdf.setLineWidth(r.strokeWidthMm);
     pdf.rect(r.xMm,r.yMm,r.widthMm,r.heightMm,'FD');
   }
+  if(vectorLabels.some(l=>l.font==='draft-jp')&&!installDraftJp(pdf))throw new Error('日本語フォント埋込に失敗しました。通常PDFをご利用ください。');
   for(const label of vectorLabels){
-    pdf.setFont('helvetica','normal');
+    pdf.setFont(label.font==='draft-jp'?'FloorplanDraftJP':'helvetica','normal');
     pdf.setFontSize(label.fontSizePt);
     pdf.setTextColor(...label.rgb);
-    pdf.text(label.text,label.xMm,label.yMm,{align:'center',baseline:'alphabetic'});
+    if(label.angle===90){const advance=pdf.getTextWidth(label.text);pdf.text(label.text,label.xMm,label.yMm+advance/2,{align:'left',angle:90,baseline:'alphabetic'});}
+    else pdf.text(label.text,label.xMm,label.yMm,{align:'center',baseline:'alphabetic'});
   }
   return pdf.output('arraybuffer');
 }

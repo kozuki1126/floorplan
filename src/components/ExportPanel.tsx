@@ -168,7 +168,7 @@ export function ExportPanel({ readOnly = false, document: doc, activeLevelId, va
     {
       label: 'A3寸法線ベクターPDF（試作）',
       icon: <FileText size={15} />,
-      note: '矩形寸法線・縮尺バーの試作ベクター化・その他文字は画像・正本ではない',
+      note: '外形寸法線・縮尺バー・対応する寸法文字をベクター化、その他ラスタ・正本ではない',
       handler: run('A3寸法線ベクターPDF（試作）', async () => downloadBlob(await drawingPdfVectorPreviewBlob(doc, levelOptions), `${drawingStem()}_A3_vector-preview.pdf`)),
     },
     {
@@ -200,7 +200,7 @@ export function ExportPanel({ readOnly = false, document: doc, activeLevelId, va
     },
     {label:'壁展開図ZIP（試作）',icon:<FileType2 size={15}/>,note:'現在階の登録壁・両側・A3 SVG',handler:run('壁展開図ZIP（試作）',async()=>downloadBlob(await wallElevationZipBlob(doc,levelOptions.levelId),`${drawingStem()}_wall-elevations.zip`))},
     {label:'壁展開図A3 PDF（試作）',icon:<FileText size={15}/>,note:'現在階・全壁両側・254dpiラスタ',handler:run('壁展開図A3 PDF（試作）',async()=>downloadBlob(await wallElevationPdfBlob(doc,levelOptions.levelId),`${drawingStem()}_wall-elevations-raster.pdf`))},
-    {label:'壁展開図 Hybrid PDF（試作）',icon:<FileText size={15}/>,note:'寸法線・縮尺・枠・安全な開口外形をベクター化、その他ラスタ',handler:run('壁展開図 Hybrid PDF（試作）',async()=>downloadBlob(await wallElevationPdfBlob(doc,levelOptions.levelId,true),`${drawingStem()}_wall-elevations-hybrid.pdf`))},
+    {label:'壁展開図 Hybrid PDF（試作）',icon:<FileText size={15}/>,note:'寸法線・縮尺・枠・安全な外形・一部固定文字をベクター化、その他ラスタ',handler:run('壁展開図 Hybrid PDF（試作）',async()=>downloadBlob(await wallElevationPdfBlob(doc,levelOptions.levelId,true),`${drawingStem()}_wall-elevations-hybrid.pdf`))},
     {label:'全館什器台帳PDF',icon:<FileText size={15}/>,note:'全階・全件・登録寸法と取付関係・A4',handler:run('全館什器台帳PDF',async()=>downloadBlob(await equipmentSchedulePdfBlob(doc),`${projectStem()}_equipment-schedule.pdf`))},
     {
       label: 'GLB 3Dモデル',

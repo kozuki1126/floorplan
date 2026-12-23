@@ -176,7 +176,7 @@ export function pdfArtifactLineage(
     ? 'JIS-aligned architectural concept drawing; not a certified construction document'
     : drawingProfile === 'a3-fit-reference'
       ? 'Not-to-scale reference plan drawing'
-      : drawingProfile === 'a3-vector-dimensions-preview' ? 'Derived A3 concept drawing; only dimension strokes are vector; text and others remain raster, not certified'
+      : drawingProfile === 'a3-vector-dimensions-preview' ? 'Derived A3 concept drawing; checked overall dimension and scale paths and supported measurement labels are native; other content raster, not certified'
       : drawingProfile === 'a3-gray-zoning-preview' ? 'Derived A3 grayscale zoning concept drawing; independent usage symbols, raster output, not a certified construction document'
       : drawingProfile==='a3-wall-elevation-hybrid-preview' ? 'Authored wall elevations with native dimension/frame/scale paths; other content raster; not certified'
       : drawingProfile==='a3-wall-elevation-raster-preview' ? 'Authored wall elevations, scale-preserving A3 raster preview; not a certified construction document'
@@ -1089,8 +1089,8 @@ export async function drawingPdfBlob(
   return pdf.output('blob');
 }
 
-/** Separate derived PDF: only known rectangular overall dimension strokes
- * are native PDF paths. Text, other geometry and underlays remain raster.
+/** Separate derived PDF: checked overall dimension and scale paths and supported labels
+ * are native PDF objects. Other text, geometry and underlays remain raster.
  */
 export async function drawingPdfVectorPreviewBlob(floorplan: FloorplanDocument, options: PlanSvgOptions = {}):Promise<Blob>{
   const drawingOptions:PlanSvgOptions={...options,drawingScaleMode:'jis'};

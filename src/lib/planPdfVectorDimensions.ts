@@ -5,7 +5,7 @@ export interface PdfDimensionLine {
   x1Mm: number; y1Mm: number; x2Mm: number; y2Mm: number;
   widthMm: number; rgb: [number, number, number];
 }
-export interface PdfScaleLabel { text:string; xMm:number; yMm:number; fontSizePt:number; rgb:[number,number,number]; }
+export interface PdfScaleLabel { text:string; xMm:number; yMm:number; fontSizePt:number; rgb:[number,number,number]; font?:'draft-jp'; angle?:number; }
 export interface PdfScaleRect { xMm:number; yMm:number; widthMm:number; heightMm:number; strokeWidthMm:number; fillRgb:[number,number,number]; strokeRgb:[number,number,number]; }
 export interface PdfDimensionSplit { rasterRoot: SvgNode; vectorLines: PdfDimensionLine[]; vectorLabels: PdfScaleLabel[]; vectorRects: PdfScaleRect[]; }
 const expected: Record<string,number> = {
@@ -17,7 +17,7 @@ const allowed=(a:Record<string,string>,keys:string[])=>Object.keys(a).every(k=>k
 const finite=(value:string|undefined)=>value!==undefined&&value.trim()!==''&&Number.isFinite(Number(value));
 /** Split only a verified exact known rectangular straight, opaque A3 dimension
  * group. Never draw paths on top of an already-rasterized dimension group. */
-export function splitOverallDimensionsForPdf(root:SvgNode):PdfDimensionSplit|null {
+export function splitOverallDimensionsForPdf(root:SvgNode,enableJapaneseLabels=false):PdfDimensionSplit|null {
   const a=root.attributes;
   if(root.name!=='svg'||a.width!=='420mm'||a.height!=='297mm'||a.viewBox!=='0 0 1400 990'||a.transform!==undefined||a.style!==undefined||a.opacity!==undefined||a['data-scale-mode']!=='jis')return null;
   const groups=root.children.filter(n=>n.name==='g'&&n.attributes['data-role']==='overall-dimensions');
@@ -42,7 +42,31 @@ export function splitOverallDimensionsForPdf(root:SvgNode):PdfDimensionSplit|nul
   if(Object.entries(expected).some(([role,count])=>counts[role]!==count))return null;
   if(!matchesOverallGeometry(root,group))return null;
   const rasterRoot={...root,children:root.children.filter(n=>n!==group)};
-  return {...splitScaleLabels(rasterRoot),vectorLines};
+  const result=splitScaleLabels(rasterRoot);
+  if(enableJapaneseLabels){
+    const frontage=group.children.find(n=>n.attributes['data-role']==='frontage-dimension-line')!;
+    const depth=group.children.find(n=>n.attributes['data-role']==='depth-dimension-line')!;
+    const get=(node:SvgNode,k:string)=>Number(node.attributes[k]);
+    const defs=[
+      {role:'frontage-dimension',prefix:'外形幅',x:(get(frontage,'x1')+get(frontage,'x2'))/2,y:get(frontage,'y1')+19,angle:0},
+      {role:'depth-dimension',prefix:'外形奥行',x:get(depth,'x1')-14,y:(get(depth,'y1')+get(depth,'y2'))/2,angle:90},
+    ];
+    const nodes=defs.map(d=>root.children.find(n=>n.attributes['data-role']===d.role));
+    const valid=defs.every((d,i)=>{
+      const n=nodes[i];
+      if(!n||n.name!=='text'||n.children.length!==1||n.children[0]!.name!=='#text')return false;
+      const b=n.attributes;
+      const keys=['data-role','data-dimension-unit','data-dimension-value-mm','x','y','text-anchor','font-size','fill','transform'];
+      return allowed(b,keys)&&b['data-dimension-unit']==='mm'&&/^\d+$/.test(b['data-dimension-value-mm']??'')&&n.children[0]!.text===`${d.prefix} ${b['data-dimension-value-mm']}`
+        &&b['text-anchor']==='middle'&&b['font-size']==='16'&&b.fill==='#3a444a'&&Math.abs(Number(b.x)-d.x)<1e-6&&Math.abs(Number(b.y)-d.y)<1e-6
+        &&(d.angle===90?b.transform===`rotate(-90 ${d.x} ${d.y})`:b.transform===undefined);
+    });
+    if(valid){
+      result.rasterRoot={...result.rasterRoot,children:result.rasterRoot.children.filter(n=>!nodes.includes(n))};
+      defs.forEach((d,i)=>result.vectorLabels.push({text:nodes[i]!.children[0]!.text,xMm:d.x*sx,yMm:d.y*sy,fontSizePt:16*sx*72/25.4,rgb:[58,68,74],font:'draft-jp',angle:d.angle}));
+    }
+  }
+  return {...result,vectorLines};
 }
 
 /** The small ASCII scale-bar values can be represented exactly in native PDF text

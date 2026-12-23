@@ -1,3 +1,5 @@
+import dishwasherNearUrl from '../assets/builtin/hoshizaki-jwe400tuc-v0.1.2-near.glb?inline';
+import dishwasherFarUrl from '../assets/builtin/hoshizaki-jwe400tuc-v0.1.2-far.glb?inline';
 import microwaveNearUrl from '../assets/builtin/hoshizaki-hmn18d-v0.1.2-near.glb?inline';
 import microwaveFarUrl from '../assets/builtin/hoshizaki-hmn18d-v0.1.2-far.glb?inline';
 import iceMakerNearUrl from '../assets/builtin/hoshizaki-im25m2-v0.1.3-near.glb?inline';
@@ -66,6 +68,8 @@ function record(presetId:string,lod:VerifiedNativeAsset['lod'],name:string,url:s
   };
 }
 const records=Object.freeze([
+  record('hoshizaki-jwe400tuc','near','JWE-400TUC（組込・実寸食器洗浄機・閉扉）',dishwasherNearUrl,'0.1.2'),
+  record('hoshizaki-jwe400tuc','far','JWE-400TUC（組込・軽量食器洗浄機・閉扉）',dishwasherFarUrl,'0.1.2'),
   record('hoshizaki-hmn18d','near','HMN-18D（組込・実寸電子レンジ・閉扉）',microwaveNearUrl,'0.1.2'),
   record('hoshizaki-hmn18d','far','HMN-18D（組込・軽量電子レンジ・閉扉）',microwaveFarUrl,'0.1.2'),
   record('hoshizaki-im25m2','near','IM-25M-2（組込・実寸製氷機・閉扉）',iceMakerNearUrl,'0.1.3'),

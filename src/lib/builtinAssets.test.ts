@@ -6,7 +6,7 @@ import { getAssetBlob, putAssetBlob, deleteAssetBlob } from './assetStore';
 import { authenticateVerifiedNativeAsset } from './verifiedImportRegistry';
 
 describe('immutable offline original model catalogue',()=>{
-  it.each([['hoshizaki-hmn18d','near'],['hoshizaki-hmn18d','far'],['hoshizaki-im25m2','near'],['hoshizaki-im25m2','far'],['mitsubishi-pl-zrp80ea-plp-p160ewf-panel','near'],['mitsubishi-pl-zrp80ea-plp-p160ewf-panel','far'],['ikea-stig-10498419-black-63','near'],['ikea-stig-10498419-black-63','far'],['lixil-ybc-s40s-dv-s826-bw1','near'],['lixil-ybc-s40s-dv-s826-bw1','far'],['toto-ls705-nw1','near'],['toto-ls705-nw1','far'],['storeexpress-61-809-53-2-white','near'],['storeexpress-61-809-53-2-white','far'],['ikea-norden-70422394-white-one-leaf','near'],['ikea-norden-70422394-white-one-leaf','far'],['tanico-tic-a2cpi','near'],['tanico-tic-a2cpi','far'],['okamura-63y6am-za75','near'],['okamura-63y6am-za75','far'],['hoshizaki-rts120std','near'],['hoshizaki-rts120std','far'],['panasonic-cslx903d2','near'],['panasonic-cslx903d2','far'],['teraoka-web3800p-g3-customer104','near'],['teraoka-web3800p-g3-customer104','far'],['ikea-sandsberg-chair-80605430-black','near'],['ikea-sandsberg-chair-80605430-black','far'],['ikea-sandsberg-09420394-black','near'],['ikea-sandsberg-09420394-black','far'],['hoshizaki-hr75bt3','near'],['hoshizaki-hr75bt3','far'],['maruzen-m822e','near'],['maruzen-m822e','far'],['hoshizaki-ssb48dt','near'],['hoshizaki-ssb48dt','far'],['tanico-tre-pr-150','near'],['tanico-tre-wt180nb','near'],['tanico-tre-pr-150','far'],['tanico-tre-wt180nb','far'],['maruzen-bsm1-126rn','near'],['maruzen-bsm1-126rn','far']] as const)('authenticates actual compiled model %s / %s',async(id,lod)=>{
+  it.each([['hoshizaki-jwe400tuc','near'],['hoshizaki-jwe400tuc','far'],['hoshizaki-hmn18d','near'],['hoshizaki-hmn18d','far'],['hoshizaki-im25m2','near'],['hoshizaki-im25m2','far'],['mitsubishi-pl-zrp80ea-plp-p160ewf-panel','near'],['mitsubishi-pl-zrp80ea-plp-p160ewf-panel','far'],['ikea-stig-10498419-black-63','near'],['ikea-stig-10498419-black-63','far'],['lixil-ybc-s40s-dv-s826-bw1','near'],['lixil-ybc-s40s-dv-s826-bw1','far'],['toto-ls705-nw1','near'],['toto-ls705-nw1','far'],['storeexpress-61-809-53-2-white','near'],['storeexpress-61-809-53-2-white','far'],['ikea-norden-70422394-white-one-leaf','near'],['ikea-norden-70422394-white-one-leaf','far'],['tanico-tic-a2cpi','near'],['tanico-tic-a2cpi','far'],['okamura-63y6am-za75','near'],['okamura-63y6am-za75','far'],['hoshizaki-rts120std','near'],['hoshizaki-rts120std','far'],['panasonic-cslx903d2','near'],['panasonic-cslx903d2','far'],['teraoka-web3800p-g3-customer104','near'],['teraoka-web3800p-g3-customer104','far'],['ikea-sandsberg-chair-80605430-black','near'],['ikea-sandsberg-chair-80605430-black','far'],['ikea-sandsberg-09420394-black','near'],['ikea-sandsberg-09420394-black','far'],['hoshizaki-hr75bt3','near'],['hoshizaki-hr75bt3','far'],['maruzen-m822e','near'],['maruzen-m822e','far'],['hoshizaki-ssb48dt','near'],['hoshizaki-ssb48dt','far'],['tanico-tre-pr-150','near'],['tanico-tre-wt180nb','near'],['tanico-tre-pr-150','far'],['tanico-tre-wt180nb','far'],['maruzen-bsm1-126rn','near'],['maruzen-bsm1-126rn','far']] as const)('authenticates actual compiled model %s / %s',async(id,lod)=>{
     const asset=builtinAssetForPreset(id,lod)!;
     expect(asset).not.toBeNull();
     expect(builtinAssetForPreset(id,lod)).toEqual(asset);
@@ -18,6 +18,17 @@ describe('immutable offline original model catalogue',()=>{
     await expect(putAssetBlob(asset.storageKey,new Blob(['bad']))).rejects.toThrow('読み取り専用');
     await deleteAssetBlob(asset.storageKey);
     expect((await getBuiltinAssetBlob(asset.storageKey))?.size).toBe(asset.byteLength);
+  });
+  it.each([['near',1816,4],['far',332,4]] as const)('retains exact fixed closed-door Hoshizaki dishwasher %s',async(lod,triangles,draws)=>{
+    const id='hoshizaki-jwe400tuc',asset=builtinAssetForPreset(id,lod)!;
+    const gltf=await new GLTFLoader().parseAsync(await (await getBuiltinAssetBlob(asset.storageKey))!.arrayBuffer(),'');
+    gltf.scene.updateMatrixWorld(true);
+    const box=new Box3().setFromObject(gltf.scene,true),size=box.getSize(new Vector3()).multiplyScalar(1000);
+    expect(size.x).toBeCloseTo(600,2);expect(size.y).toBeCloseTo(800,2);expect(size.z).toBeCloseTo(600,2);
+    expect(box.min.y).toBeCloseTo(0,6);expect(box.getCenter(new Vector3()).x).toBeCloseTo(0,6);expect(box.getCenter(new Vector3()).z).toBeCloseTo(0,6);
+    let count=0,meshes=0;gltf.scene.traverse(o=>{if(o instanceof Mesh){count+=(o.geometry.index?.count??o.geometry.getAttribute('position').count)/3;meshes++;}});
+    expect(count).toBe(triangles);expect(meshes).toBe(draws);
+    expect(builtinManifestForPreset(id,lod)?.placementMode).toBe('floor');
   });
   it.each([['near',2880,4],['far',348,4]] as const)('retains exact fixed closed-door Hoshizaki microwave %s',async(lod,triangles,draws)=>{
     const id='hoshizaki-hmn18d',asset=builtinAssetForPreset(id,lod)!;

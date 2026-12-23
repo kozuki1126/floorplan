@@ -99,6 +99,16 @@ it('splits actual plan dimension strokes exactly once and emits native PDF paths
   const snapshot=JSON.stringify(root),split=splitOverallDimensionsForPdf(root);
   expect(split).not.toBeNull();expect(split!.vectorLines).toHaveLength(10);
   expect(split!.vectorLabels.map(l=>l.text)).toEqual(['0','5m']);
+  const japanese=splitOverallDimensionsForPdf(root,true)!;
+  const jpLabels=japanese.vectorLabels.filter(l=>l.font==='draft-jp');
+  expect(jpLabels.map(l=>l.text)).toEqual(['外形幅 12000','外形奥行 16000']);
+  expect(jpLabels.map(l=>l.angle)).toEqual([0,90]);
+  expect(japanese.rasterRoot.children.some(n=>n.attributes['data-role']==='frontage-dimension'||n.attributes['data-role']==='depth-dimension')).toBe(false);
+  const altered={...root,children:root.children.map(n=>n.attributes['data-role']==='frontage-dimension'?{...n,attributes:{...n.attributes,fill:'#123456'}}:n)};
+  const guardedJapanese=splitOverallDimensionsForPdf(altered,true)!;
+  expect(guardedJapanese.vectorLabels.filter(l=>l.font==='draft-jp')).toHaveLength(0);
+  expect(guardedJapanese.rasterRoot.children.some(n=>n.attributes['data-role']==='frontage-dimension')).toBe(true);
+
   const bar=split!.rasterRoot.children.find(n=>n.attributes['data-role']==='scale-bar')!;
   expect(bar.children.some(n=>n.attributes['data-role']==='scale-bar-title')).toBe(true);
   expect(split!.vectorRects).toHaveLength(5);
@@ -146,6 +156,9 @@ it('splits actual plan dimension strokes exactly once and emits native PDF paths
   const metadata={fileId:'1234567890abcdef1234567890abcdef',title:'Hybrid dimension test preview',subject:'not a certified drawing',keywords:'preview-only',creator:'floorplan test'};
   const date="D:20260810000000+00'00'";
   const pdf=Buffer.from(buildA3DrawingPdfBuffer(ONE_PIXEL_RASTER,date,metadata,split!.vectorLines,split!.vectorLabels,split!.vectorRects));
+  const japanesePdf=Buffer.from(buildA3DrawingPdfBuffer(ONE_PIXEL_RASTER,date,metadata,japanese.vectorLines,japanese.vectorLabels,japanese.vectorRects));
+  expect(japanesePdf.toString('latin1')).toContain('FloorplanDraftJP');
+
   expect(Buffer.from(buildA3DrawingPdfBuffer(ONE_PIXEL_RASTER,date,metadata,split!.vectorLines,split!.vectorLabels,split!.vectorRects))).toEqual(pdf);
   const latin=pdf.toString('latin1'),id=latin.match(/\/Contents\s+(\d+)\s+0\s+R/)?.[1];
   expect(id).toBeTruthy();
