@@ -16,5 +16,6 @@ export function grayscalePlanPreview(svg: string): string {
     tag.replace(/(\s(?:fill|stroke|stop-color)=")#([\da-f]{8}|[\da-f]{6}|[\da-f]{4}|[\da-f]{3})"/gi,
       (_match, prefix: string, color: string) => prefix + colorToGray(color) + '"'));
   return converted.replace(/^<svg\b/, '<svg data-derived-preview="vector-grayscale"')
-    .replace(/<desc>/, '<desc>ベクター要素のグレースケール試作。下図は原色、正本ではありません。');
+    .replace(/<desc>/, '<desc>ベクター要素のグレースケール試作。下図は原色、正本ではありません。')
+    .replace('>初期検討用図面（施工・申請用途不可）</text>', '>灰色試作図（正本・施工・申請不可）</text>');
 }

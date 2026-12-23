@@ -1341,6 +1341,7 @@ describe('derived grayscale drawing preview', () => {
     const preview = grayscalePlanPreview(source);
     expect(preview).toContain('data-derived-preview="vector-grayscale"');
     expect(preview).toContain('正本ではありません');
+    expect(preview).toContain('灰色試作図（正本・施工・申請不可）');
     expect(preview).not.toContain('fill="#123456"');
     for (const m of preview.matchAll(/\s(?:fill|stroke)="#([a-f0-9]{6})(?:[a-f0-9]{2})?"/gi)) {
       expect(m[1].slice(0,2)).toBe(m[1].slice(2,4));
@@ -1348,6 +1349,7 @@ describe('derived grayscale drawing preview', () => {
     }
     const canonical = (value: string) => value.replace(' data-derived-preview="vector-grayscale"', '')
       .replace('ベクター要素のグレースケール試作。下図は原色、正本ではありません。', '')
+      .replace('灰色試作図（正本・施工・申請不可）', '初期検討用図面（施工・申請用途不可）')
       .replace(/(\s(?:fill|stroke|stop-color)=")#[a-f0-9]{3,8}"/gi, '$1PAINT"');
     expect(canonical(preview)).toBe(canonical(source));
     expect(preview).toMatch(/data-wall-id="gray-existing"[^>]+stroke-dasharray="10 5 2 5"/);

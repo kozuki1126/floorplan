@@ -256,7 +256,7 @@ export function ExportPanel({ readOnly = false, document: doc, activeLevelId, va
       <section className="panel-block grow">
         <h2>書き出し</h2>
         <p className="hint">単体図面の対象階: <strong>{levelName}</strong>（SVG / PNG / DXF / PDF / CSV）</p>
-        <p className="hint">A3設計図はJIS A 0150等に整合する初期検討プロファイルです。認証済みの施工図ではありません。</p>
+        <p className="hint">A3設計図はJIS A 0150等を参照する初期検討プロファイルです。規格適合・施工図としての認証は未取得です。</p>
         <div className="export-grid" aria-busy={busy !== null}>
           {items.map((item) => (
             <button key={item.label} type="button" className="export-item" disabled={busy !== null} aria-busy={busy === item.label} onClick={item.handler}>
