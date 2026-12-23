@@ -1,3 +1,6 @@
+import sinkRNUrl from '../assets/builtin/maruzen-bsm1-126rn-v0.1.0-near.glb?inline';
+import sinkRNFarUrl from '../assets/builtin/maruzen-bsm1-126rn-v0.1.0-far.glb?inline';
+import showcaseFarUrl from '../assets/builtin/hoshizaki-ssb48dt-v0.1.0-far.glb?inline';
 import refrigeratorFarUrl from '../assets/builtin/hoshizaki-hr75bt3-v0.1.1-far.glb?inline';
 import rackFarUrl from '../assets/builtin/tanico-tre-pr-150-v0.1.0-far.glb?inline';
 import worktableNBFarUrl from '../assets/builtin/tanico-tre-wt180nb-v0.1.0-far.glb?inline';
@@ -31,13 +34,17 @@ const records=Object.freeze([
   record('hoshizaki-hr75bt3','far','HR-75BT3（組込・軽量独自モデル）',refrigeratorFarUrl),
   record('maruzen-m822e','near','M-822E（組込・実寸独自モデル）',stoveUrl),
   record('maruzen-m822e','far','M-822E（組込・軽量独自モデル）',stoveFarUrl),
-  // Transparent showcase is a native export candidate; no far viewport LOD is bundled yet.
+  // Transparent compact showcase remains a distinct viewport candidate, not the near export.
   record('hoshizaki-ssb48dt','near','SSB-48DT（組込・実寸独自モデル）',showcaseUrl),
+  record('hoshizaki-ssb48dt','far','SSB-48DT（組込・軽量独自モデル）',showcaseFarUrl),
   record('tanico-tre-pr-150','near','TRE-PR-150（組込・実寸独自モデル）',rackUrl),
   record('tanico-tre-pr-150','far','TRE-PR-150（組込・軽量独自モデル）',rackFarUrl),
   // No-backguard variant: the legacy TRE-WT-180 is not the same physical envelope.
   record('tanico-tre-wt180nb','near','TRE-WT-180NB（組込・実寸独自モデル）',worktableNBUrl),
   record('tanico-tre-wt180nb','far','TRE-WT-180NB（組込・軽量独自モデル）',worktableNBFarUrl),
+  // No backguard, right drainboard. Do not substitute legacy BSM1-126R.
+  record('maruzen-bsm1-126rn','near','BSM1-126RN（組込・実寸独自モデル）',sinkRNUrl),
+  record('maruzen-bsm1-126rn','far','BSM1-126RN（組込・軽量独自モデル）',sinkRNFarUrl),
 ]);
 export function builtinAssetForPreset(presetId:string, lod:VerifiedNativeAsset['lod']='near'):AssetModel|null {
   return records.find(r=>r.manifest.presetId===presetId&&r.manifest.lod===lod)?.asset??null;

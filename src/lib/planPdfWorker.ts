@@ -1,6 +1,6 @@
 import { jsPDF } from 'jspdf';
 import { PLAN_SVG_PHYSICAL_SIZE } from './planSvg';
-import type { PdfDimensionLine, PdfScaleLabel } from './planPdfVectorDimensions';
+import type { PdfDimensionLine, PdfScaleLabel, PdfScaleRect } from './planPdfVectorDimensions';
 
 export interface A3DrawingPdfMetadata {
   fileId: string;
@@ -96,6 +96,7 @@ export function buildA3DrawingPdfBuffer(
   metadata: A3DrawingPdfMetadata,
   vectorLines: readonly PdfDimensionLine[] = [],
   vectorLabels: readonly PdfScaleLabel[] = [],
+  vectorRects: readonly PdfScaleRect[] = [],
 ): ArrayBuffer {
   ensureFlateRgbProcessor();
   const pdf = new jsPDF({ unit: 'mm', format: 'a3', orientation: 'landscape', compress: true });
@@ -120,6 +121,12 @@ export function buildA3DrawingPdfBuffer(
     pdf.setDrawColor(...line.rgb);
     pdf.setLineWidth(line.widthMm);
     pdf.line(line.x1Mm,line.y1Mm,line.x2Mm,line.y2Mm);
+  }
+  for(const r of vectorRects){
+    pdf.setFillColor(...r.fillRgb);
+    pdf.setDrawColor(...r.strokeRgb);
+    pdf.setLineWidth(r.strokeWidthMm);
+    pdf.rect(r.xMm,r.yMm,r.widthMm,r.heightMm,'FD');
   }
   for(const label of vectorLabels){
     pdf.setFont('helvetica','normal');

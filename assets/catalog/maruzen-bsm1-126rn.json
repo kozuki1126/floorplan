@@ -1,0 +1,14 @@
+{
+ "schemaVersion":1,"assetId":"maruzen-bsm1-126rn","revision":"0.1.0","manufacturer":"マルゼン","model":"BSM1-126RN","category":"kitchen","status":"candidate-unintegrated",
+ "dimensionsMm":{"width":1200,"depth":600,"height":800},
+ "dimensionDefinition":"Manufacturer individual drawing outer envelope, right drainboard, no backguard. Distinct from BSM1-126R.",
+ "coordinateSystem":{"unit":"meter","blenderUp":"+Z","blenderFront":"-Y","gltfUp":"+Y","gltfFront":"+Z","anchor":"footprint-centered-bottom"},
+ "source":{"url":"https://www.maruzen-kitchen.co.jp/product/work-equipment/sink/item-snk_030/","drawingUrl":"https://www.maruzen-kitchen.co.jp/pdf/syouninzu/BSM1-126RN.pdf#page=1","checkedDate":"2026-12-23","evidenceType":"manufacturer individual drawing and product table","verifiedFields":["manufacturer","model","dimensionsMm","noBackguard","rightDrainboard","bowlAndBoardNominalWidths","openingDepth","bowlDepth","legDiameter","shelfHeight"]},
+ "features":{"backguard":false,"drainboardSide":"right","bowlSide":"left","bowlWidthMm":560,"drainboardWidthMm":560,"openingDepthMm":460,"frontRimMm":40,"backRimMm":100,"bowlDepthMm":250,"legDiameterMm":38,"shelfHeightMm":200,"sinkTopThicknessMm":1.0,"drainboardSheetThicknessMm":1.2,"materialClass":"SUS430/SUS304"},
+ "placement":{"mode":"floor","serviceClearanceMm":null,"utilityConnectorPositions":null,"installationCertified":false},
+ "fidelity":{"dimensions":"manufacturer-drawing-verified","appearance":"original-illustrative-unverified","installation":"unverified"},
+ "rights":{"geometry":"Independent procedural visual model using factual dimensions; no proprietary drawing, CAD, photo or logo embedded.","textures":"Original numeric PBR constants only.","manufacturerEndorsement":false},
+ "unverified":["exact bowl corner transitions","drainboard stamping and slope","shelf slat construction","plumbing connector and hose installation","load and safety certification"],
+ "qaTargets":{"envelopeToleranceMm":1,"lodTriangles":{"near":12000,"mid":3000,"far":500},"maxDrawPrimitives":10,"maxFileBytes":1048576,"maxMaterials":5},
+ "integration":{"app":false,"renderReview":false,"drawingOutput":false}
+}

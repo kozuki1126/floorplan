@@ -19,6 +19,8 @@ const stove = { presetId: 'maruzen-m822e', revision: '0.1.1', dimensionsMm: Obje
 const showcase = { presetId: 'hoshizaki-ssb48dt', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 485, depth: 450, height: 1410 }), placementMode: 'floor' as const };
 const rack = { presetId: 'tanico-tre-pr-150', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 1500, depth: 600, height: 1850 }), placementMode: 'floor' as const };
 const worktableNB = { presetId: 'tanico-tre-wt180nb', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 1800, depth: 600, height: 850 }), placementMode: 'floor' as const };
+// Manufacturer product table plus individual drawing verify the no-backguard RN envelope; R is separate.
+const sinkRN = { presetId: 'maruzen-bsm1-126rn', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 1200, depth: 600, height: 800 }), placementMode: 'floor' as const };
 const common = { fidelity: Object.freeze({ dimensions: 'manufacturer-listing-verified' }), coordinateSystem: Object.freeze({ anchor: 'support-plane-centered' }) };
 const VERIFIED_NATIVE_ASSETS: readonly VerifiedNativeAsset[] = Object.freeze([
   Object.freeze({ ...common, ...refrigerator, lod: 'near' as const, byteLength: 268784, sha256: '705859afede9bd4b42c32b9048cc81c8ebddc19dcbd5c41d8772f8fe9fc181ff' }),
@@ -35,6 +37,9 @@ const VERIFIED_NATIVE_ASSETS: readonly VerifiedNativeAsset[] = Object.freeze([
   Object.freeze({ ...common, ...worktableNB, lod: 'near' as const, byteLength: 189684, sha256: '6da7a17a2970de848137fb943520c35833c4efc4cc9151174485ab0caecb11c7' }),
   Object.freeze({ ...common, ...worktableNB, lod: 'mid' as const, byteLength: 68296, sha256: '3524601a2cef1359fac9497f1000f79cc9af391d7d025580b6b75af3fe4a9c6c' }),
   Object.freeze({ ...common, ...worktableNB, lod: 'far' as const, byteLength: 41912, sha256: 'cca9b6726e5d8eeffc66e6aa4bf0047a467a470b48f26cc03dd0ef9ac1ae630d' }),
+  Object.freeze({ ...common, ...sinkRN, lod: 'near' as const, byteLength: 125044, sha256: '62f31a7ad8dd5f201adbb4635b3b754bfcc9904a629438454fc63947ceec4740' }),
+  Object.freeze({ ...common, ...sinkRN, lod: 'mid' as const, byteLength: 64020, sha256: '4bedfec40ca0f601c005f3d0a4d2685822411ac3fa7d71c81545b25383ff6669' }),
+  Object.freeze({ ...common, ...sinkRN, lod: 'far' as const, byteLength: 31884, sha256: 'a45e736d836cd10bf4c791255f7ba396c2573115b5ef59d8552ddbee91fea2b0' }),
 ]);
 /** Only hash sizes that might be known. Until then arbitrary GLBs use legacy free-fit. */
 export async function authenticateVerifiedNativeAsset(buffer: ArrayBuffer): Promise<VerifiedNativeAsset | null> {

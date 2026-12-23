@@ -2723,15 +2723,18 @@ export function fixtureImportRequestsForLod(
     || (first.asset?.id ?? '').localeCompare(second.asset?.id ?? ''));
 }
 
-export const FAST_BUILTIN_PREVIEW_BUDGET = Object.freeze({ models: 4, bytes: 384 * 1024, triangles: 5_000, draws: 100 });
+export const FAST_BUILTIN_PREVIEW_BUDGET = Object.freeze({ models: 5, bytes: 384 * 1024, triangles: 5_000, draws: 100 });
 // Measured opaque, texture-free GLB primitive counts only. Small equipment takes priority over
 // the much denser refrigerator. The refrigerator keeps its existing near LOD when it fits.
 const FAST_BUILTIN_PREVIEW_SPECS = Object.freeze([
   { presetId: 'maruzen-m822e', lod: 'far' as const, triangles: 244, draws: 15 },
   { presetId: 'tanico-tre-pr-150', lod: 'far' as const, triangles: 432, draws: 36 },
   { presetId: 'tanico-tre-wt180nb', lod: 'far' as const, triangles: 392, draws: 22 },
+  { presetId: 'maruzen-bsm1-126rn', lod: 'far' as const, triangles: 448, draws: 3 },
   { presetId: 'hoshizaki-hr75bt3', lod: 'near' as const, triangles: 4_700, draws: 25 },
   { presetId: 'hoshizaki-hr75bt3', lod: 'far' as const, triangles: 300, draws: 4 },
+  // Last priority: two separately sorted double-sided BLEND sheets each require two passes.
+  { presetId: 'hoshizaki-ssb48dt', lod: 'far' as const, triangles: 272, draws: 26 },
 ]);
 
 /** Only a canonical linked bundled asset can request an optional fast preview; document metadata
@@ -4885,6 +4888,8 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
       canvas.dataset.fastBuiltinReadyCount = '0';
       canvas.dataset.fastBuiltinFailedCount = '0';
       canvas.dataset.fastBuiltinTriangles = '0';
+      canvas.dataset.fastBuiltinSourceTriangles = '0';
+      canvas.dataset.fastBuiltinTransparentMeshes = '0';
       canvas.dataset.fastBuiltinDraws = '0';
       canvas.dataset.fastBuiltinBytes = '0';
       delete canvas.dataset.fastBuiltinVariant;
@@ -4958,7 +4963,9 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
           loadedImportedRoots.push(importedRoot);
           renderer.domElement.dataset.fastBuiltinVariant = 'authenticated-native-lambert';
           renderer.domElement.dataset.fastBuiltinReadyCount = String(loadedImportedRoots.length);
-          renderer.domElement.dataset.fastBuiltinTriangles = String(loadedImportedRoots.reduce((n, item) => n + Number(item.userData.importedAssetRenderedTriangleCount), 0));
+          renderer.domElement.dataset.fastBuiltinTriangles = String(loadedImportedRoots.reduce((n, item) => n + Number(item.userData.fastBuiltinRenderTriangles), 0));
+          renderer.domElement.dataset.fastBuiltinSourceTriangles = String(loadedImportedRoots.reduce((n, item) => n + Number(item.userData.importedAssetRenderedTriangleCount), 0));
+          renderer.domElement.dataset.fastBuiltinTransparentMeshes = String(loadedImportedRoots.reduce((n, item) => n + Number(item.userData.fastBuiltinTransparentMeshes), 0));
           renderer.domElement.dataset.fastBuiltinDraws = String(loadedImportedRoots.reduce((n, item) => n + Number(item.userData.fastBuiltinDraws), 0));
           renderer.domElement.dataset.fastBuiltinBytes = String(loadedImportedRoots.reduce((n, item) => n + Number(item.userData.fastBuiltinBytes), 0));
         } catch (error) {
@@ -16126,7 +16133,10 @@ export function prepareFastBuiltinPreview(root: THREE.Group): void {
   const asset = spec && builtinAssetForPreset(spec.presetId, spec.lod);
   if (!spec || !asset || root.userData.importedAssetScalePolicy !== 'manufacturer-envelope-native' || root.userData.importedAssetRenderedTriangleCount > spec.triangles) throw new Error('Fast built-in triangle or identity budget');
   const meshes: THREE.Mesh[] = [];
-  let draws = 0;
+  const glassMeshes = new Set<THREE.Mesh>();
+  const allowGlass = spec.presetId === 'hoshizaki-ssb48dt' && spec.lod === 'far';
+  const glassNames = new Set(['Panel_0_glazing','Panel_1_glazing']);
+  let draws = 0, renderTriangles = 0;
   const sources = new Set<THREE.Material>();
   root.traverse(object => {
     if (!(object instanceof THREE.Mesh)) return;
@@ -16134,16 +16144,42 @@ export function prepareFastBuiltinPreview(root: THREE.Group): void {
     const materials = Array.isArray(object.material) ? object.material : [object.material];
     if (Array.isArray(object.material)) throw new Error('Fast built-in requires single-material primitives');
     for (const material of materials) {
-      if (!(material instanceof THREE.MeshStandardMaterial) || material.transparent || material.opacity !== 1
-        || Object.values(material).some(value => value instanceof THREE.Texture)) throw new Error('Fast built-in requires opaque texture-free materials');
+      if (!(material instanceof THREE.MeshStandardMaterial) || Object.values(material).some(value => value instanceof THREE.Texture)) throw new Error('Fast built-in requires texture-free standard materials');
+      const triangles = (object.geometry.index?.count ?? object.geometry.getAttribute('position').count) / 3;
+      if (!Number.isInteger(triangles) || triangles <= 0) throw new Error('Fast built-in requires complete triangles');
+      if (material.transparent) {
+        // Only the authenticated SSB far's two original 2-triangle sheets are allowed. Preserve
+        // their alpha, both faces, blending and depth behavior with independent material ownership.
+        if (!allowGlass || !glassNames.delete(object.name) || triangles !== 2
+          || Math.abs(material.opacity - 0.16) > 0.000001 || material.side !== THREE.DoubleSide
+          || material.depthWrite || !material.depthTest || material.blending !== THREE.NormalBlending
+          || material.forceSinglePass || material.alphaTest !== 0 || material.alphaHash || !material.colorWrite) throw new Error('Fast built-in unsupported transparency');
+        glassMeshes.add(object); draws += 2; renderTriangles += triangles * 2;
+      } else {
+        if (material.opacity !== 1) throw new Error('Fast built-in requires opaque solid material');
+        draws++; renderTriangles += triangles;
+      }
       sources.add(material);
     }
-    meshes.push(object); draws++;
+    meshes.push(object);
   });
-  if (draws === 0 || draws > spec.draws || sources.size > 4) throw new Error('Fast built-in draw or material budget');
+  if (allowGlass && (glassNames.size !== 0 || glassMeshes.size !== 2)) throw new Error('Fast built-in requires both original SSB glass panes');
+  if (draws === 0 || draws > spec.draws || renderTriangles > spec.triangles || sources.size > (allowGlass ? 5 : 4)) throw new Error('Fast built-in draw, triangle or material budget');
   const lit = new Map<THREE.Material, THREE.MeshLambertMaterial>();
+  const glass = new Map<THREE.Material, THREE.MeshStandardMaterial>();
   for (const mesh of meshes) {
     const source = mesh.material as THREE.MeshStandardMaterial;
+    if (glassMeshes.has(mesh)) {
+      let material = glass.get(source);
+      if (!material) {
+        material = source.clone();
+        delete material.userData.sharedResource;
+        glass.set(source, material);
+      }
+      // Deliberately no geometry merge, renderOrder override, single-pass override or opacity change.
+      mesh.material = material; mesh.castShadow = false; mesh.receiveShadow = false;
+      continue;
+    }
     let material = lit.get(source);
     if (!material) {
       // Preserve authored color separation and normals. A restrained diffuse response for the
@@ -16159,6 +16195,8 @@ export function prepareFastBuiltinPreview(root: THREE.Group): void {
     mesh.material = material; mesh.castShadow = false; mesh.receiveShadow = false;
   }
   root.userData.fastBuiltinDraws = draws;
+  root.userData.fastBuiltinRenderTriangles = renderTriangles;
+  root.userData.fastBuiltinTransparentMeshes = glassMeshes.size;
   root.userData.fastBuiltinBytes = asset.byteLength;
 }
 

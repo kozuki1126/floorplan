@@ -158,7 +158,7 @@ export function ExportPanel({ readOnly = false, document: doc, activeLevelId, va
     {
       label: 'A3寸法線ベクターPDF（試作）',
       icon: <FileText size={15} />,
-      note: '矩形寸法線と縮尺バー数値の試作ベクター化・その他文字は画像・正本ではない',
+      note: '矩形寸法線・縮尺バーの試作ベクター化・その他文字は画像・正本ではない',
       handler: run('A3寸法線ベクターPDF（試作）', async () => downloadBlob(await drawingPdfVectorPreviewBlob(doc, levelOptions), `${drawingStem()}_A3_vector-preview.pdf`)),
     },
     {

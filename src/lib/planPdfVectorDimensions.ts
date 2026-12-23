@@ -6,7 +6,8 @@ export interface PdfDimensionLine {
   widthMm: number; rgb: [number, number, number];
 }
 export interface PdfScaleLabel { text:string; xMm:number; yMm:number; fontSizePt:number; rgb:[number,number,number]; }
-export interface PdfDimensionSplit { rasterRoot: SvgNode; vectorLines: PdfDimensionLine[]; vectorLabels: PdfScaleLabel[]; }
+export interface PdfScaleRect { xMm:number; yMm:number; widthMm:number; heightMm:number; strokeWidthMm:number; fillRgb:[number,number,number]; strokeRgb:[number,number,number]; }
+export interface PdfDimensionSplit { rasterRoot: SvgNode; vectorLines: PdfDimensionLine[]; vectorLabels: PdfScaleLabel[]; vectorRects: PdfScaleRect[]; }
 const expected: Record<string,number> = {
   'frontage-dimension-line':1, 'depth-dimension-line':1,
   'frontage-dimension-witness':2,'depth-dimension-witness':2,
@@ -45,8 +46,8 @@ export function splitOverallDimensionsForPdf(root:SvgNode):PdfDimensionSplit|nul
 
 /** The small ASCII scale-bar values can be represented exactly in native PDF text
  * without translating, substituting or removing the Japanese raster labels. */
-function splitScaleLabels(root: SvgNode): { rasterRoot:SvgNode; vectorLabels:PdfScaleLabel[] } {
-  const unchanged = { rasterRoot:root, vectorLabels:[] as PdfScaleLabel[] };
+function splitScaleLabels(root: SvgNode): { rasterRoot:SvgNode; vectorLabels:PdfScaleLabel[]; vectorRects:PdfScaleRect[] } {
+  const unchanged = { rasterRoot:root, vectorLabels:[] as PdfScaleLabel[], vectorRects:[] as PdfScaleRect[] };
   const bars = root.children.filter(n=>n.name==='g' && n.attributes['data-role']==='scale-bar');
   if(bars.length!==1)return unchanged;
   const bar=bars[0]!;
@@ -78,6 +79,21 @@ function splitScaleLabels(root: SvgNode): { rasterRoot:SvgNode; vectorLabels:Pdf
     if(i>0&&Math.abs(Number(a.x)-Number(segments[i-1]!.attributes.x)-Number(segments[i-1]!.attributes.width))>0.001)return unchanged;
   }
   if(![first.x,first.y,last.x,last.width].every(finite)||Math.abs(start.xMm-Number(first.x)*sx)>0.001||Math.abs(end.xMm-(Number(last.x)+Number(last.width))*sx)>0.001||Math.abs(start.yMm-(Number(first.y)+25)*sy)>0.001||Math.abs(end.yMm-start.yMm)>0.001)return unchanged;
-  const cleanBar={...bar,children:bar.children.filter(n=>n!==starts[0]&&n!==ends[0])};
-  return { rasterRoot:{...root,children:root.children.map(n=>n===bar?cleanBar:n)}, vectorLabels };
+  const vectorRects:PdfScaleRect[]=[];
+  // Only the dedicated clear sheet margin has verified stacking order.
+  const moveRects=bar.attributes['data-annotation-rail']==='top-sheet-margin';
+  if(moveRects){
+    const numberOfSegments=end.text==='5m'?5:2;
+    if(segments.length!==numberOfSegments)return unchanged;
+    const unitWidthMm=parseFloat(end.text)*1000/denominator/numberOfSegments;
+    const toRgb=(color:string)=>[1,3,5].map(i=>parseInt(color.slice(i,i+2),16)) as [number,number,number];
+    for(const [i,seg] of segments.entries()){
+      const a=seg.attributes;
+      const x=Number(a.x),y=Number(a.y),w=Number(a.width),h=Number(a.height);
+      if(a.fill!==(i%2===0?'#26342f':'#ffffff')||a.stroke!=='#26342f'||a['stroke-width']!=='1.2'||Math.abs(w*sx-unitWidthMm)>0.001||x<0||x+w>PLAN_SVG_SIZE.width||y<0||y+h+0.6>=70)return unchanged;
+      vectorRects.push({xMm:x*sx,yMm:y*sy,widthMm:w*sx,heightMm:h*sy,strokeWidthMm:1.2*sx,fillRgb:toRgb(a.fill!),strokeRgb:toRgb(a.stroke!)});
+    }
+  }
+  const cleanBar={...bar,children:bar.children.filter(n=>n!==starts[0]&&n!==ends[0]&&(!moveRects||!segments.includes(n)))};
+  return { rasterRoot:{...root,children:root.children.map(n=>n===bar?cleanBar:n)}, vectorLabels,vectorRects };
 }

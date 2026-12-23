@@ -7064,7 +7064,21 @@ describe('practical bounded native viewport priority', () => {
     expect(requests).toHaveLength(4);
     expect(requests[3].asset?.storageKey).toBe(builtinAssetForPreset('hoshizaki-hr75bt3','far')?.storageKey);
     expect(requests.reduce((n,r)=>n+(r.asset?.byteLength??0),0)).toBe(152752);
-    expect(requests.some(request=>request.asset?.storageKey===builtinAssetForPreset('hoshizaki-ssb48dt')?.storageKey)).toBe(false);
+    expect(requests.some(request=>request.asset?.storageKey===builtinAssetForPreset('hoshizaki-ssb48dt','far')?.storageKey)).toBe(false);
+    const noHr=fastBuiltinFixtureImportRequests(fixtures.filter(f=>f.id!=='fixture-0'),types,assets,'active');
+    expect(noHr).toHaveLength(4);
+    expect(noHr[3].asset?.storageKey).toBe(builtinAssetForPreset('hoshizaki-ssb48dt','far')?.storageKey);
+    expect(noHr.reduce((n,r)=>n+(r.asset?.byteLength??0),0)).toBe(164744);
+    const ssbOnly=fastBuiltinFixtureImportRequests(fixtures.filter(f=>f.id==='fixture-4'),types,assets,'active');
+    expect(ssbOnly[0].asset?.storageKey).toBe(builtinAssetForPreset('hoshizaki-ssb48dt','far')?.storageKey);
+    const sink=builtinAssetForPreset('maruzen-bsm1-126rn')!;
+    const sinkType={...types[0],id:'sink-type',assetModelId:sink.id};
+    const sinkFixture={...fixtures[0],id:'sink-fixture',fixtureTypeId:sinkType.id};
+    const allSix=fastBuiltinFixtureImportRequests([...fixtures,sinkFixture],[...types,sinkType],[...assets,sink],'active');
+    expect(allSix).toHaveLength(5);
+    expect(allSix.some(r=>r.asset?.storageKey===builtinAssetForPreset('maruzen-bsm1-126rn','far')?.storageKey)).toBe(true);
+    expect(allSix.some(r=>r.asset?.storageKey===builtinAssetForPreset('hoshizaki-ssb48dt','far')?.storageKey)).toBe(false);
+    expect(allSix.reduce((n,r)=>n+(r.asset?.byteLength??0),0)).toBe(184636);
     // The authoritative detailed/export path continues using the original linked near media.
     expect(fixtureImportRequestsForLod('detailed',fixtures,types,assets).map(r=>r.asset?.id)).toEqual(assets.map(asset=>asset.id));
   });
@@ -7090,6 +7104,8 @@ describe('published native-scale original model assets', () => {
     ['m822e-v0.1.1.zip', 'maruzen-m822e-far.glb', 'maruzen-m822e', 0.6, 0.32, 0.164, 'surface'],
     ['tre-pr-150-v0.1.0.zip', 'assets/pilots/tre-pr-150/tanico-tre-pr-150-far.glb', 'tanico-tre-pr-150', 1.5, 0.6, 1.85, 'floor'],
     ['tanico-tre-wt180nb-v0.1.0.zip', 'assets/pilots/tre-wt180-variants/tanico-tre-wt180nb-far.glb', 'tanico-tre-wt180nb', 1.8, 0.6, 0.85, 'floor'],
+    ['ssb48dt-v0.1.0.zip', 'assets/pilots/ssb48dt/hoshizaki-ssb48dt-far.glb', 'hoshizaki-ssb48dt', 0.485, 0.45, 1.41, 'floor'],
+    ['', 'maruzen-bsm1-126rn-far.glb', 'maruzen-bsm1-126rn', 1.2, 0.6, 0.8, 'floor'],
   ] as const)('authenticates archived %s / %s and retains native scale', async (archive, member, presetId, width, depth, height, placementMode) => {
     const buffer = archive ? await originalGlb(archive, member) : await (await getBuiltinAssetBlob(builtinAssetForPreset(presetId,'far')!.storageKey))!.arrayBuffer();
     const manifest = await authenticateVerifiedNativeAsset(buffer);
@@ -7118,12 +7134,14 @@ describe('published native-scale original model assets', () => {
     if(presetId==='hoshizaki-hr75bt3'||member.endsWith('-far.glb')){
       const originalMaterials = new Set<THREE.Material>();
       source.traverse(obj=>{if(obj instanceof THREE.Mesh&&!Array.isArray(obj.material)) originalMaterials.add(obj.material);});
-      const before = new Map<THREE.Mesh, { geometry:THREE.BufferGeometry; normal:THREE.BufferAttribute | THREE.InterleavedBufferAttribute }>();
-      imported.traverse(obj=>{if(obj instanceof THREE.Mesh)before.set(obj,{geometry:obj.geometry,normal:obj.geometry.getAttribute('normal')});});
+      const before = new Map<THREE.Mesh, { geometry:THREE.BufferGeometry; normal:THREE.BufferAttribute | THREE.InterleavedBufferAttribute; material:THREE.Material; renderOrder:number }>();
+      imported.traverse(obj=>{if(obj instanceof THREE.Mesh&&!Array.isArray(obj.material))before.set(obj,{geometry:obj.geometry,normal:obj.geometry.getAttribute('normal'),material:obj.material,renderOrder:obj.renderOrder});});
       prepareFastBuiltinPreview(imported);
-      expect(imported.userData.fastBuiltinDraws).toBe(presetId==='hoshizaki-hr75bt3'&&manifest?.lod==='far'?4:({ 'hoshizaki-hr75bt3':25, 'maruzen-m822e':15, 'tanico-tre-pr-150':36, 'tanico-tre-wt180nb':22 })[presetId]);
+      expect(imported.userData.fastBuiltinDraws).toBe(presetId==='hoshizaki-hr75bt3'&&manifest?.lod==='far'?4:({ 'hoshizaki-hr75bt3':25, 'maruzen-m822e':15, 'tanico-tre-pr-150':36, 'tanico-tre-wt180nb':22, 'hoshizaki-ssb48dt':26, 'maruzen-bsm1-126rn':3 })[presetId]);
+      expect(imported.userData.fastBuiltinTransparentMeshes).toBe(presetId==='hoshizaki-ssb48dt'?2:0);
+      expect(imported.userData.fastBuiltinRenderTriangles).toBe(presetId==='hoshizaki-ssb48dt'?272:imported.userData.importedAssetRenderedTriangleCount);
       expect(imported.userData.fastBuiltinBytes).toBe(buffer.byteLength);
-      imported.traverse(obj=>{if(obj instanceof THREE.Mesh){expect(obj.material).toBeInstanceOf(THREE.MeshLambertMaterial);expect(obj.geometry).toBe(before.get(obj)?.geometry);expect(obj.geometry.getAttribute('normal')).toBe(before.get(obj)?.normal);expect(Object.values(obj.material).some(value=>value instanceof THREE.Texture)).toBe(false);expect(obj.castShadow).toBe(false);expect(obj.receiveShadow).toBe(false);expect(originalMaterials.has(obj.material as THREE.Material)).toBe(false);}});
+      imported.traverse(obj=>{if(obj instanceof THREE.Mesh){const original=before.get(obj)!; if(original.material.transparent){const material=obj.material as THREE.MeshStandardMaterial;expect(material).toBeInstanceOf(THREE.MeshStandardMaterial);expect(material.opacity).toBe(original.material.opacity);expect(material.side).toBe(THREE.DoubleSide);expect(material.depthWrite).toBe(false);expect(material.depthTest).toBe(true);expect(material.forceSinglePass).toBe(false);expect(material.blending).toBe(THREE.NormalBlending);expect(obj.renderOrder).toBe(original.renderOrder);expect(material.userData.sharedResource).toBeUndefined();}else expect(obj.material).toBeInstanceOf(THREE.MeshLambertMaterial);expect(obj.geometry).toBe(original.geometry);expect(obj.geometry.getAttribute('normal')).toBe(original.normal);expect(Object.values(obj.material).some(value=>value instanceof THREE.Texture)).toBe(false);expect(obj.castShadow).toBe(false);expect(obj.receiveShadow).toBe(false);expect(originalMaterials.has(obj.material as THREE.Material)).toBe(false);}});
       expect([...originalMaterials].every(material=>material instanceof THREE.MeshStandardMaterial)).toBe(true);
       expect(imported.userData.importedAssetUniformScaleMicrounits).toBe(1000000);
     }

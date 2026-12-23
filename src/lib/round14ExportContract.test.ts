@@ -92,12 +92,25 @@ it('splits actual plan dimension strokes exactly once and emits native PDF paths
   expect(split!.vectorLabels.map(l=>l.text)).toEqual(['0','5m']);
   const bar=split!.rasterRoot.children.find(n=>n.attributes['data-role']==='scale-bar')!;
   expect(bar.children.some(n=>n.attributes['data-role']==='scale-bar-title')).toBe(true);
-  expect(bar.children.filter(n=>n.attributes['data-role']==='scale-bar-segment')).toHaveLength(5);
+  expect(split!.vectorRects).toHaveLength(5);
+  expect(bar.children.filter(n=>n.attributes['data-role']==='scale-bar-segment')).toHaveLength(0);
+  expect(split!.vectorRects.map(r=>r.widthMm)).toEqual([10,10,10,10,10]);
+  split!.vectorRects.forEach((r,i)=>{
+    expect(r.heightMm).toBeCloseTo(2.7,6);expect(r.strokeWidthMm).toBeCloseTo(.36,6);
+    expect(r.fillRgb).toEqual(i%2===0?[38,52,47]:[255,255,255]);
+    expect(r.strokeRgb).toEqual([38,52,47]);
+    if(i)expect(r.xMm).toBeCloseTo(split!.vectorRects[i-1]!.xMm+split!.vectorRects[i-1]!.widthMm,6);
+  });
   expect(bar.children.some(n=>n.attributes['data-role']==='scale-bar-start-label'||n.attributes['data-role']==='scale-bar-end-label')).toBe(false);
   const originalBar=root.children.find(n=>n.attributes['data-role']==='scale-bar')!;
+  const badBar={...originalBar,children:originalBar.children.map(n=>n.attributes['data-role']==='scale-bar-segment'&&n.attributes['data-segment-index']==='2'?{...n,attributes:{...n.attributes,fill:'#ff0000'}}:n)};
+  const badSplit=splitOverallDimensionsForPdf({...root,children:root.children.map(n=>n===originalBar?badBar:n)})!;
+  expect(badSplit.vectorRects).toHaveLength(0);expect(badSplit.vectorLabels).toHaveLength(0);
+  expect(badSplit.rasterRoot.children.find(n=>n.attributes['data-role']==='scale-bar')?.children.filter(c=>c.attributes['data-role']==='scale-bar-segment')).toHaveLength(5);
   const damaged={...root,children:root.children.map(n=>n===originalBar?{...n,attributes:{...n.attributes,transform:'translate(1 0)'}}:n)};
   const guarded=splitOverallDimensionsForPdf(damaged)!;
   expect(guarded.vectorLabels).toHaveLength(0);
+  expect(guarded.vectorRects).toHaveLength(0);
   expect(guarded.rasterRoot.children.some(n=>n.attributes['data-role']==='scale-bar'&&n.children.some(c=>c.attributes['data-role']==='scale-bar-start-label'))).toBe(true);
   expect(JSON.stringify(root)).toBe(snapshot);
   expect(split!.rasterRoot.children.some(n=>n.attributes['data-role']==='overall-dimensions')).toBe(false);
@@ -107,8 +120,8 @@ it('splits actual plan dimension strokes exactly once and emits native PDF paths
   expect(splitOverallDimensionsForPdf({...root,children:root.children.map(n=>n===originalGroup?{...n,attributes:{...n.attributes,transform:'translate(1 0)'}}:n)})).toBeNull();
   const metadata={fileId:'1234567890abcdef1234567890abcdef',title:'Hybrid dimension test preview',subject:'not a certified drawing',keywords:'preview-only',creator:'floorplan test'};
   const date="D:20260810000000+00'00'";
-  const pdf=Buffer.from(buildA3DrawingPdfBuffer(ONE_PIXEL_RASTER,date,metadata,split!.vectorLines,split!.vectorLabels));
-  expect(Buffer.from(buildA3DrawingPdfBuffer(ONE_PIXEL_RASTER,date,metadata,split!.vectorLines,split!.vectorLabels))).toEqual(pdf);
+  const pdf=Buffer.from(buildA3DrawingPdfBuffer(ONE_PIXEL_RASTER,date,metadata,split!.vectorLines,split!.vectorLabels,split!.vectorRects));
+  expect(Buffer.from(buildA3DrawingPdfBuffer(ONE_PIXEL_RASTER,date,metadata,split!.vectorLines,split!.vectorLabels,split!.vectorRects))).toEqual(pdf);
   const latin=pdf.toString('latin1'),id=latin.match(/\/Contents\s+(\d+)\s+0\s+R/)?.[1];
   expect(id).toBeTruthy();
   const object=latin.match(new RegExp(`(?:^|\\n)${id} 0 obj\\s*<<[\\s\\S]*?\\/Length (\\d+)[\\s\\S]*?stream\\r?\\n`));
@@ -116,6 +129,12 @@ it('splits actual plan dimension strokes exactly once and emits native PDF paths
   const start=object!.index!+object![0].length,page=inflateSync(pdf.subarray(start,start+Number(object![1]))).toString('ascii');
   const strokes=Array.from(page.matchAll(/(-?[\d.]+) (-?[\d.]+) m\s+(-?[\d.]+) (-?[\d.]+) l\s+S\b/g));
   expect(strokes).toHaveLength(10);
+  const rects=[...page.matchAll(/(-?[\d.]+) (-?[\d.]+) (-?[\d.]+) (-?[\d.]+) re\s+B\b/g)];
+  expect(rects).toHaveLength(5);
+  rects.forEach((m,i)=>{
+    const r=split!.vectorRects[i]!,k=72/25.4;
+    [r.xMm*k,(297-r.yMm)*k,r.widthMm*k,-r.heightMm*k].forEach((v,j)=>expect(Number(m[j+1])).toBeCloseTo(v,2));
+  });
   const textBlocks=[...page.matchAll(/\bBT\b[\s\S]*?\bET\b/g)];
   expect(textBlocks).toHaveLength(2);
   textBlocks.forEach((m,i)=>{
