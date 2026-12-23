@@ -806,6 +806,9 @@ function fixtureSymbolSvg(fixture: Fixture, sx: (m: number) => number, sy: (m: n
   if (fixture.kind === 'sofa') {
     return [open, `<rect x="${x + inset}" y="${y + inset}" width="${Math.max(1, width - inset * 2)}" height="${Math.max(1, depth - inset * 2)}" rx="${Math.min(width, depth) * 0.14}"/>`, `<line x1="${cx}" y1="${y + inset}" x2="${cx}" y2="${y + depth - inset}"/>`, `<line x1="${x + inset}" y1="${y + depth * 0.3}" x2="${x + width - inset}" y2="${y + depth * 0.3}"/>`, close];
   }
+  if (symbol === 'open-lift-dish-dispenser') {
+    return [open,`<rect data-role="fixture-dish-dispenser-receiver" x="${x+width*10/530}" y="${y+depth*10/640}" width="${width*510/530}" height="${depth*510/640}"/>`,`<rect x="${x+width*158/530}" y="${y+depth*512/640}" width="${width*214/530}" height="${depth*124/640}"/>`,`<line x1="${x+width*158/530}" y1="${y+depth*512/640}" x2="${x+width*372/530}" y2="${y+depth*512/640}"/>`,close];
+  }
   if (symbol === 'knife-board-cabinet-closed') {
     return [open,`<rect data-role="fixture-knife-board-cabinet" x="${x+width*.035}" y="${y+depth*.035}" width="${width*.93}" height="${depth*.93}"/>`,`<line x1="${x+width*.055}" y1="${y+depth*.10}" x2="${x+width*.945}" y2="${y+depth*.10}"/>`,`<line x1="${cx}" y1="${y+depth*.035}" x2="${cx}" y2="${y+depth*.10}"/>`,...[.39,.57].map(t=>`<line x1="${x+width*t}" y1="${y+depth*.055}" x2="${x+width*(t+.04)}" y2="${y+depth*.055}"/>`),close];
   }

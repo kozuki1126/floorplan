@@ -93,3 +93,17 @@ it('allows whole bounded ASCII fixture and level identifiers as native text but 
     expect(equipmentNativeCellText({...entry,lines:['title',invalid,...entry.lines.slice(2)]},{...cell,text:invalid})).toBeNull();
   }
 });
+
+
+it('selects complete exact catalog maker and ASCII model cells without claiming model verification or guessing Unicode names',()=>{
+  const row='メーカー: ホシザキ / 型番: HR-75BT3';
+  const entry={fixtureId:'qa',lines:['title','ID',row,'dims','pose','mount']};
+  const cell=paginateEquipmentTable([entry],s=>s.length,1120,42,32)[0]!.flatMap(r=>r.cells).find(c=>c.sourceIndex===2)!;
+  expect(equipmentNativeCellText(entry,cell)).toBe(row);
+  const valid=['メーカー: IKEA / 型番: SANDSBERG 094.203.94','メーカー: タニコー / 型番: TRE-WT-180NB','メーカー: Panasonic / 型番: AB-12 (G3)'];
+  for(const value of valid)expect(equipmentNativeCellText({...entry,lines:['title','ID',value,...entry.lines.slice(3)]},{...cell,text:value})).toBe(value);
+  const invalid=['メーカー: 未知メーカー / 型番: A1','メーカー: 寺岡精工 / 型番: Web3800P (G3) 10.4型客表','メーカー: 未設定 / 型番: 未設定','メーカー: IKEA / 型番: '+ 'A'.repeat(81),'メーカー: Panasonic / テンポス比較掲載 / 型番: A1'];
+  for(const value of invalid)expect(equipmentNativeCellText({...entry,lines:['title','ID',value,...entry.lines.slice(3)]},{...cell,text:value})).toBeNull();
+  expect(equipmentNativeCellText(entry,{...cell,text:'メーカー: ホシザキ / 型'})).toBeNull();
+  expect(equipmentNativeCellText(entry,{...cell,column:'left'})).toBeNull();
+});

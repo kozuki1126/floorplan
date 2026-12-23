@@ -91,7 +91,14 @@ export function paginateEquipmentTable(entries:readonly EquipmentEntry[],measure
 }
 
 
-/** Only complete authored metrology and bounded ASCII ID facts qualify.
+// Exact spellings from existing fixture catalog records, not a claim that
+// a supplied manufacturer/model combination is independently verified.
+const DRAFT_JP_CATALOG_MANUFACTURERS = new Set([
+  'オカムラ','サンデン','ストア・エキスプレス','タイガー魔法瓶','タニコー','ダイキン','チヨダディステム',
+  'パナソニック','フジマック','ホシザキ','マルゼン','三菱電機','大和製衡','富士通ゼネラル',
+  '寺岡精工','山崎産業','東芝テック',
+]);
+/** Only complete authored metrology, bounded ASCII IDs and known manufacturer/ASCII model facts qualify.
  * Dynamic names, Unicode IDs, wrapped fragments and unknown glyphs stay raster. */
 export function equipmentNativeCellText(entry:EquipmentEntry|undefined,cell:EquipmentTableCell):string|null{
   if(!entry||cell.bold||entry.lines[cell.sourceIndex]!==cell.text)return null;
@@ -99,6 +106,15 @@ export function equipmentNativeCellText(entry:EquipmentEntry|undefined,cell:Equi
     const idPattern=/^什器ID: ([A-Za-z0-9][A-Za-z0-9_.:-]{0,127}) \/ 階ID: ([A-Za-z0-9][A-Za-z0-9_.:-]{0,127})$/;
     const match=cell.text.match(idPattern);
     return match?.[1]===entry.fixtureId&&Array.from(cell.text).every(c=>DRAFT_JP_STATIC_LABELS.includes(c))?cell.text:null;
+  }
+  if(cell.sourceIndex===2&&cell.column==='right'){
+    // No transliteration or inference: a real registered ASCII model is
+    // selectable only with an exact known catalog or bounded ASCII maker.
+    const match=cell.text.match(/^メーカー: (.+) \/ 型番: ([A-Za-z0-9][A-Za-z0-9 ._:+()#&-]{0,79})$/);
+    if(!match)return null;
+    const maker=match[1]!;
+    if(!DRAFT_JP_CATALOG_MANUFACTURERS.has(maker)&&!/^[A-Za-z0-9][A-Za-z0-9 ._:+()#&-]{0,63}$/.test(maker))return null;
+    return Array.from(cell.text).every(c=>DRAFT_JP_STATIC_LABELS.includes(c))?cell.text:null;
   }
   if(cell.column!=='left')return null;
   const dim=/^登録寸法 W(?:-?\d+|未設定) × D(?:-?\d+|未設定) × H(?:-?\d+|未設定) mm$/;

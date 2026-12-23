@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Fixture, Level, Opening, Wall } from '../types';
-import { applyFixturePatch, findSupportFixture, fixtureMountingHeight, fixturePlacementBaseElevation, isValidFixtureSupport, normalizeFixtureSupportGraph, hasValidWallFixtureHost, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureWallGap, planFloorFixtureReferenceAlignment, measureFloorFixturePair, hasValidCeilingPanelHost, ceilingPanelHostElevation, measureFloorFixtureWall, measureSurfaceFixtureSupport, planSurfaceFixtureEdgeAlignment, measureSurfaceSiblingSpacing, planSurfaceFixtureSideDuplicate, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, isSupportFixture, isVisualOnlyRiceCart, hasGroundedGeometricSupport, planSupportedFixtureRotationGesture, planSurfaceFixtureLocalNudge, fixtureSupportPlane, placeFixtureOnSupport, coldWorktableDeckOverlay, isVisualOnlyHandwashStand, isVisualOnlyWastebin, isVisualOnlyTeaDispenser, isVisualOnlyKnifeCabinet } from './fixturePlacement';
+import { applyFixturePatch, findSupportFixture, fixtureMountingHeight, fixturePlacementBaseElevation, isValidFixtureSupport, normalizeFixtureSupportGraph, hasValidWallFixtureHost, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureWallGap, planFloorFixtureReferenceAlignment, measureFloorFixturePair, hasValidCeilingPanelHost, ceilingPanelHostElevation, measureFloorFixtureWall, measureSurfaceFixtureSupport, planSurfaceFixtureEdgeAlignment, measureSurfaceSiblingSpacing, planSurfaceFixtureSideDuplicate, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, isSupportFixture, isVisualOnlyRiceCart, hasGroundedGeometricSupport, planSupportedFixtureRotationGesture, planSurfaceFixtureLocalNudge, fixtureSupportPlane, placeFixtureOnSupport, coldWorktableDeckOverlay, isVisualOnlyHandwashStand, isVisualOnlyWastebin, isVisualOnlyTeaDispenser, isVisualOnlyKnifeCabinet, isVisualOnlyDishDispenser } from './fixturePlacement';
 
 function makeFixture(patch: Partial<Fixture> & Pick<Fixture, 'id'>): Fixture {
   const { id, ...rest } = patch;
@@ -642,5 +642,13 @@ it('MCF knife-board cabinet cannot be an appliance support even with forged coun
   const child=makeFixture({id:'load',placementMode:'surface',supportFixtureId:cabinet.id,width:.1,depth:.1});
   for(const candidate of [cabinet,{...cabinet,shapeKey:'worktable-open' as const},{...cabinet,assetPresetId:undefined,shapeKey:'knife-board-cabinet-closed' as Fixture['shapeKey']}]){
     expect(isVisualOnlyKnifeCabinet(candidate)).toBe(true);expect(fixtureSupportPlane(candidate)).toBeNull();expect(isValidFixtureSupport([candidate,child],child,candidate)).toBe(false);expect(normalizeFixtureSupportGraph([candidate,child])[1].supportFixtureId).toBeUndefined();
+  }
+});
+
+it('MSDL lift tray cannot be inferred as a worktop',()=>{
+  const parent=makeFixture({id:'msdl',kind:'counter',assetPresetId:'maruzen-msdl5151',width:.6,depth:.6,height:.8});
+  const child=makeFixture({id:'load',placementMode:'surface',supportFixtureId:parent.id,width:.1,depth:.1});
+  for(const candidate of [parent,{...parent,shapeKey:'worktable-open' as const},{...parent,assetPresetId:undefined,shapeKey:'open-lift-dish-dispenser' as Fixture['shapeKey']}]){
+    expect(isVisualOnlyDishDispenser(candidate)).toBe(true);expect(fixtureSupportPlane(candidate)).toBeNull();expect(isValidFixtureSupport([candidate,child],child,candidate)).toBe(false);expect(normalizeFixtureSupportGraph([candidate,child])[1].supportFixtureId).toBeUndefined();
   }
 });

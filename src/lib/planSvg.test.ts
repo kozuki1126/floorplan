@@ -1583,3 +1583,14 @@ it('draws wall equipment as a reference projection and never invents an invalid 
   expect(svg).toMatch(/<polygon points="[^"]+"[^>]*fill-opacity="0.18"[^>]*stroke-dasharray="5 3"[^>]*data-fixture-id="wall-ac"[^>]*data-wall-host-id="missing-wall"[^>]*data-wall-host-status="needs-review"/);
   expect(svg).not.toContain('data-reference-fl-base-mm');
 });
+
+it('draws the fixed MSD receiver as a square physical plan symbol',()=>{
+  const msd:Fixture={...fixture,id:'msd-test',kind:'custom',phase:'new',name:'MSD-L5151',manufacturer:'マルゼン',model:'MSD-L5151',assetPresetId:'maruzen-msdl5151',shapeKey:'open-lift-dish-dispenser',placementMode:'floor',width:.53,depth:.64,height:.90,rotation:180};
+  const svg=buildPlanSvg(floorplan({zones:[],fixtures:[msd]}));
+  const rect=svg.match(/<rect data-role="fixture-dish-dispenser-receiver"[^>]+>/)?.[0];
+  expect(rect).toBeDefined();
+  const attr=(name:string)=>Number(rect?.match(new RegExp(' '+name+'="([^"]+)"'))?.[1]);
+  expect(attr('width')).toBeGreaterThan(0);
+  expect(attr('width')).toBeCloseTo(attr('height'),6);
+  expect(svg).not.toContain('fixture-knife-board-cabinet');
+});

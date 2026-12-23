@@ -4083,6 +4083,13 @@ function FixturePlanSymbol({ fixture, scale }: { fixture: Fixture; scale: number
     </g>;
   }
 
+  if (symbol === 'open-lift-dish-dispenser') {
+    return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
+      <rect x={x+width*10/530} y={y+depth*10/640} width={width*510/530} height={depth*510/640}/>
+      <rect x={x+width*158/530} y={y+depth*512/640} width={width*214/530} height={depth*124/640}/>
+      <line x1={x+width*158/530} y1={y+depth*512/640} x2={x+width*372/530} y2={y+depth*512/640}/>
+    </g>;
+  }
   if (symbol === 'knife-board-cabinet-closed') {
     return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
       <rect x={x+width*.035} y={y+depth*.035} width={width*.93} height={depth*.93}/>

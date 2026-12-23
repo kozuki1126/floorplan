@@ -20,7 +20,7 @@ import type {
   ZoneKind,
 } from '../types';
 import { formatArea, zoneArea } from '../lib/geometry';
-import { FLOOR_WALL_GAPS_MM, CEILING_PANEL_PRESET_ID, VISUAL_ONLY_RICE_CART_PRESET_ID, isVisualOnlyRiceCart, VISUAL_ONLY_HANDWASH_PRESET_ID, isVisualOnlyHandwashStand, VISUAL_ONLY_WASTEBIN_PRESET_ID, isVisualOnlyWastebin, VISUAL_ONLY_TEA_DISPENSER_PRESET_ID, isVisualOnlyTeaDispenser, isVisualOnlyKnifeCabinet, COLD_WORKTABLE_PRESET_ID, isColdWorktableFixture, fixtureSupportPlane, ceilingPanelHostElevation, isCeilingPanelFixture, measureFloorFixturePair, canMeasureFloorFixtureWall, measureFloorFixtureWall, measureSurfaceFixtureSupport, measureSurfaceSiblingSpacing, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, planSurfaceFixtureLocalNudge, SURFACE_ROTATION_ANGLES, SURFACE_ALIGN_GAPS_MM, type SurfaceAlignMode, type SurfaceDuplicateSide, isFloorFixtureAlignmentReference, type FloorFixtureReferenceDatum, canPreciselyNudgeFixture, fixturePlacementBaseElevation, fixturePlacementMode, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable } from '../lib/fixturePlacement';
+import { FLOOR_WALL_GAPS_MM, CEILING_PANEL_PRESET_ID, VISUAL_ONLY_RICE_CART_PRESET_ID, isVisualOnlyRiceCart, VISUAL_ONLY_HANDWASH_PRESET_ID, isVisualOnlyHandwashStand, VISUAL_ONLY_WASTEBIN_PRESET_ID, isVisualOnlyWastebin, VISUAL_ONLY_TEA_DISPENSER_PRESET_ID, isVisualOnlyTeaDispenser, isVisualOnlyKnifeCabinet, isVisualOnlyDishDispenser, COLD_WORKTABLE_PRESET_ID, isColdWorktableFixture, fixtureSupportPlane, ceilingPanelHostElevation, isCeilingPanelFixture, measureFloorFixturePair, canMeasureFloorFixtureWall, measureFloorFixtureWall, measureSurfaceFixtureSupport, measureSurfaceSiblingSpacing, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, planSurfaceFixtureLocalNudge, SURFACE_ROTATION_ANGLES, SURFACE_ALIGN_GAPS_MM, type SurfaceAlignMode, type SurfaceDuplicateSide, isFloorFixtureAlignmentReference, type FloorFixtureReferenceDatum, canPreciselyNudgeFixture, fixturePlacementBaseElevation, fixturePlacementMode, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable } from '../lib/fixturePlacement';
 import { createZoneShapePreset2D, type ZoneShapePreset2D } from '../lib/zoneShapePresets2D';
 import { LengthInput } from './LengthInput';
 import { formatLengthInput, type LengthInputUnit } from '../lib/units';
@@ -689,6 +689,7 @@ export function Inspector({
             <span>全外形 1200×626×800 mm / 天板 1200×600 mm・H800 mm</span>
             <small className="hint">前面取手の出幅26mmを除外した天板だけを支持面とします。外寸が変更された場合は支持面を無効化します。耐荷重・衛生・放熱・施工条件は未認証です。</small>
           </div>}
+          {isVisualOnlyDishDispenser(fixture)&&<div className="property-fields" role="status" aria-label="食器ディスペンサー支持面の確認"><strong>載置支持対象外（外観のみ）</strong><small className="hint">昇降トレーを固定作業天板と扱いません。耐荷重・昇降・衛生条件は未認証です。</small></div>}
           {isVisualOnlyKnifeCabinet(fixture)&&<div className="property-fields" role="status" aria-label="包丁まな板収納庫支持面の確認"><strong>載置支持対象外（外観のみ）</strong><small className="hint">収納庫の上面を作業天板とは扱いません。衛生・使用・耐荷重条件は未認証です。</small></div>}
           {isVisualOnlyTeaDispenser(fixture)&&<div className="property-fields" role="status" aria-label="給茶機支持面の確認">
             <strong>卓上設置機器・自身は載置先対象外</strong>
@@ -956,15 +957,15 @@ export function Inspector({
             </fieldset>
           )}
           {onCheckFloorHeading&&commitApplyFloorHeading&&fixturePlacementMode(fixture)==='floor'&&(
-            <fieldset className="property-fields" disabled={readOnly||selectedCount>1||!canPreciselyNudgeFixture(fixture,fixtures)}>
+            <fieldset className="property-fields" disabled={readOnly||selectedCount>1||(!assemblyChildCount&&!canPreciselyNudgeFixture(fixture,fixtures))||fixture.locked}>
               <label className="field"><span>床置き中心固定回転</span>
                 <select aria-label="床置き指定回転角" value={floorHeading} onChange={event=>setFloorHeadingDraft({id:fixture.id,rotation:Number(event.target.value)})}>
                   {SURFACE_ROTATION_ANGLES.map(angle=><option key={angle} value={angle}>{angle}°</option>)}
                 </select>
               </label>
-              {floorHeadingPreview&&<small role="status" aria-label="床置き回転確認">{floorHeadingPreview.ok?'指定角に外形配置可能':`配置不可：${{invalid:'対象/形状未確認',outside:'建物外形・空洞',fixture:'他の床置き什器',wall:'壁外形',obstacle:'障害物',core:'階段・EV等'}[floorHeadingPreview.reason]}${floorHeadingPreview.blocker?' '+floorHeadingPreview.blocker:''}`}</small>}
-              <button type="button" className="secondary" onClick={()=>onApplyFloorHeading(fixture.id,floorHeading)}>中心固定で指定角へ回転</button>
-              <small className="hint">指定角（30°刻み）で現在中心を固定し、回転後の外形と障害物の重なりを確認します。支持機器がある場合は対象外。通路幅・開口操作・施工条件は未確認です。</small>
+              {floorHeadingPreview&&<small role="status" aria-label="床置き回転確認">{floorHeadingPreview.ok?(assemblyChildCount?`支持台と機器${assemblyChildCount}件を一括回転可能`:'指定角に外形配置可能'):`配置不可：${{invalid:'対象/形状未確認',outside:'建物外形・空洞',fixture:'他の床置き什器',wall:'壁外形',obstacle:'障害物',core:'階段・EV等'}[floorHeadingPreview.reason]}${floorHeadingPreview.blocker?' '+floorHeadingPreview.blocker:''}`}</small>}
+              <button type="button" className="secondary" onClick={()=>onApplyFloorHeading(fixture.id,floorHeading)}>{assemblyChildCount?`支持台と機器${assemblyChildCount}件を一括回転`:'中心固定で指定角へ回転'}</button>
+              <small className="hint">指定角（30°刻み）で現在中心を固定し、回転後の外形と障害物の重なりを確認します。直接支持機器も一括で回転し、支持面上の相対配置を保持します。ロック・多段支持は対象外。回転途中の掃引・通路幅・開口操作・施工条件は未確認です。</small>
             </fieldset>
           )}
           {commitPreciseFixtureNudge && fixturePlacementMode(fixture)==='floor' && (

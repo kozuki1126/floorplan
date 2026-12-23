@@ -33,6 +33,14 @@ export const ASSET_CATEGORY_ORDER: AssetCategory[] = ['pos', 'kitchen', 'refrige
 
 export const FIXTURE_ASSET_PRESETS: FixtureAssetPreset[] = [
   {
+    id: 'maruzen-msdl5151', category: 'kitchen',
+    label: 'MSD-L5151 食器ディスペンサー（空の固定受台・標準型）',
+    manufacturer: 'マルゼン', model: 'MSD-L5151', kind: 'custom',
+    widthMm: 530, depthMm: 640, heightMm: 900, color: '#aeb7ba',
+    sourceUrl: 'https://www.maruzen-kitchen.co.jp/product/delivery-equipment/dish-dispenser/item-dispenser_040/',
+    sourceNote: 'メーカー公称530×640×900mm、受台510×510mm、φ100の4輪・2ストッパー。空の固定受台の独自外観。支持先対象外。昇降・バネ・ブレーキ・荷重・衛生・施工未認証。',
+  },
+  {
     id: 'maruzen-mcf085b', category: 'kitchen',
     label: 'MCF-085B 包丁まな板殺菌庫（四扉・閉状態）',
     manufacturer: 'マルゼン', model: 'MCF-085B', kind: 'custom',
@@ -1024,6 +1032,7 @@ export interface AssetRenderProfile {
 }
 
 const ASSET_RENDER_PROFILES: Record<string, AssetRenderProfile> = {
+  'maruzen-msdl5151': { shapeKey: 'open-lift-dish-dispenser', placementMode: 'floor' },
   'maruzen-mcf085b': { shapeKey: 'knife-board-cabinet-closed', placementMode: 'floor' },
   'hoshizaki-pte100h3wb-wh-min840': { shapeKey: 'tea-dispenser-counter', placementMode: 'surface' },
   'yamazaki-yw20lid': { shapeKey: 'dual-inlet-wastebin', placementMode: 'floor' },

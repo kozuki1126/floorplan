@@ -173,3 +173,10 @@ it('lists MCF fixed floor closed exterior only',()=>{
   expect(p.sourceNote).toContain('脚150mm');
   expect(resolveAssetRenderProfile(p.id)).toEqual({shapeKey:'knife-board-cabinet-closed',placementMode:'floor'});
 });
+
+it('lists MSD fixed open receiver only',()=>{
+  const p=FIXTURE_ASSET_PRESETS.find(p=>p.id==='maruzen-msdl5151')!;
+  expect([p.kind,p.widthMm,p.depthMm,p.heightMm]).toEqual(['custom',530,640,900]);
+  expect(p.sourceNote).toContain('受台510×510mm');
+  expect(resolveAssetRenderProfile(p.id)).toEqual({shapeKey:'open-lift-dish-dispenser',placementMode:'floor'});
+});

@@ -207,15 +207,33 @@ export function planExactFloorFixtureHeading(source:Fixture,rotation:number,cont
 /** Rigid direct grounded assembly translation, conservatively excludes unrelated
  * projected fixtures. No inferred rotation, relocation or vertical nesting. */
 export function planExactSupportAssemblyCenter(source:Fixture,center:Point,context:FixturePlacementContext):ExactFloorCenterResult {
+  return planExactSupportAssemblyPose(source,center,source.rotation,context);
+}
+
+/** Explicit same-center rigid rotation, not an animated swept-volume check. */
+export function planExactSupportAssemblyHeading(source:Fixture,rotation:number,context:FixturePlacementContext):ExactFloorCenterResult {
+  if(!Number.isInteger(rotation)||rotation<0||rotation>=360||rotation%30!==0)return {ok:false,reason:'invalid'};
+  return planExactSupportAssemblyPose(source,{x:source.x+source.width/2,y:source.y+source.depth/2},rotation,context);
+}
+
+function planExactSupportAssemblyPose(source:Fixture,center:Point,rotation:number,context:FixturePlacementContext):ExactFloorCenterResult {
   const children=context.fixtures.filter(item=>item.supportFixtureId===source.id);
   const level=context.levels.find(item=>item.id===context.levelId&&!item.locked);
   if(!children.length||!fixtureSupportPlane(source)||!level)return {ok:false,reason:'invalid'};
   const ids=new Set(children.map(item=>item.id));
   if(ids.size!==children.length||ids.has(source.id)||context.fixtures.some(item=>item.supportFixtureId&&ids.has(item.supportFixtureId)))return {ok:false,reason:'invalid'};
-  const floor=planExactFloorFixtureCenter(source,center,{...context,fixtures:context.fixtures.filter(item=>!ids.has(item.id))});
+  const candidate={...source,rotation};
+  const isolated={...context,fixtures:context.fixtures.filter(item=>!ids.has(item.id))};
+  const floor=rotation!==source.rotation?planExactFloorFixtureHeading(source,rotation,isolated):planExactFloorFixtureCenter(candidate,center,isolated);
   if(!floor.ok)return floor;
   const dx=floor.fixture.x-source.x,dy=floor.fixture.y-source.y;
-  const moved=children.map(child=>({...child,x:child.x+dx,y:child.y+dy}));
+  const angleDelta=rotation-source.rotation,angle=angleDelta*Math.PI/180,c=Math.cos(angle),s=Math.sin(angle);
+  const oldX=source.x+source.width/2,oldY=source.y+source.depth/2;
+  const moved=children.map(child=>{
+    if(angleDelta===0)return {...child,x:child.x+dx,y:child.y+dy};
+    const localX=child.x+child.width/2-oldX,localY=child.y+child.depth/2-oldY;
+    return {...child,x:center.x+localX*c-localY*s-child.width/2,y:center.y+localX*s+localY*c-child.depth/2,rotation:((child.rotation+angleDelta)%360+360)%360};
+  });
   const next=context.fixtures.map(item=>item.id===source.id?floor.fixture:moved.find(child=>child.id===item.id)??item);
   for(const child of children){
     const after=moved.find(item=>item.id===child.id)!;

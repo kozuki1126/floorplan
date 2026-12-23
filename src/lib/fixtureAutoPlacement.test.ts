@@ -3,7 +3,7 @@ import { createWall } from '../data/architecture';
 import { createFixture } from '../data/fixtures';
 import { createDefaultProject } from '../data/templates';
 import type { Fixture, Level, StoreProject, VerticalConnection, Zone } from '../types';
-import { findFreeFixturePlacement, planExactFloorFixtureCenter, planExactFloorFixtureHeading, planExactSupportAssemblyCenter, type FixturePlacementContext } from './fixtureAutoPlacement';
+import { findFreeFixturePlacement, planExactFloorFixtureCenter, planExactFloorFixtureHeading, planExactSupportAssemblyCenter, planExactSupportAssemblyHeading, type FixturePlacementContext } from './fixtureAutoPlacement';
 import { fixturePolygon, polygonInsideProjectFootprint, polygonIntersectionArea } from './geometry';
 
 const LEVELS: Level[] = [
@@ -166,4 +166,23 @@ describe('exact atomic support assembly translation',()=>{
     expect(check([support,child,{...support,id:'other',x:3.1,y:3.6}])).toMatchObject({ok:false,reason:'fixture'});
     expect(planExactSupportAssemblyCenter(support,{x:-1,y:1},context({fixtures:[support,child]}))).toMatchObject({ok:false,reason:'outside'});
   });
+});
+
+describe('rigid grounded support assembly heading',()=>{
+ const support={...createFixture('counter',2,2),id:'support',rotation:0,width:1.8,depth:.8,height:.85,x:1.1,y:1.6};
+ const child={...createFixture('custom',2.3,2),id:'child',placementMode:'surface' as const,supportFixtureId:support.id,width:.4,depth:.2,height:.3,x:2.1,y:1.9,rotation:30};
+ it('rotates child offset and heading around authored support center with exact parent corner',()=>{
+  const initial=JSON.stringify([support,child]);const result=planExactSupportAssemblyHeading(support,90,context({fixtures:[support,child]}));expect(result.ok).toBe(true);
+  if(result.ok){expect(result.fixture).toEqual({...support,rotation:90});const moved=result.assembly?.[1];expect(moved?.x).toBeCloseTo(1.8,10);expect(moved?.y).toBeCloseTo(2.2,10);expect(moved).toMatchObject({supportFixtureId:support.id,rotation:120,width:.4,depth:.2,height:.3});}
+  expect(JSON.stringify([support,child])).toBe(initial);
+ });
+ it('rejects locked child, invalid heading, collision, nesting, wrong FL and old overhang',()=>{
+  const check=(fixtures:Fixture[],angle=90)=>planExactSupportAssemblyHeading(support,angle,context({fixtures}));
+  expect(check([support,{...child,locked:true}])).toMatchObject({ok:false,reason:'invalid'});
+  expect(check([support,child],17)).toMatchObject({ok:false,reason:'invalid'});
+  expect(check([support,child,{...support,id:'block',width:.4,depth:.4,x:1.8,y:2.6}])).toMatchObject({ok:false,reason:'fixture'});
+  expect(check([support,child,{...child,id:'nested',supportFixtureId:child.id}])).toMatchObject({ok:false,reason:'invalid'});
+  expect(check([support,{...child,levelId:'level_upper'}])).toMatchObject({ok:false,reason:'invalid'});
+  expect(check([support,{...child,x:3.1}])).toMatchObject({ok:false,reason:'invalid'});
+ });
 });

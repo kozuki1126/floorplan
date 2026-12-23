@@ -19,6 +19,7 @@ export interface VerifiedNativeAsset extends VerifiedImportManifest {
 const refrigerator = { presetId: 'hoshizaki-hr75bt3', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 750, depth: 650, height: 1910 }), placementMode: 'floor' as const };
 const stove = { presetId: 'maruzen-m822e', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 600, depth: 320, height: 164 }), placementMode: 'surface' as const };
 const showcase = { presetId: 'hoshizaki-ssb48dt', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 485, depth: 450, height: 1410 }), placementMode: 'floor' as const };
+const dishDispenser = { presetId: 'maruzen-msdl5151', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 530, depth: 640, height: 900 }), placementMode: 'floor' as const };
 const knifeBoardCabinet = { presetId: 'maruzen-mcf085b', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 850, depth: 500, height: 1530 }), placementMode: 'floor' as const };
 const teaDispenser = { presetId: 'hoshizaki-pte100h3wb-wh-min840', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 450, depth: 527, height: 840 }), placementMode: 'surface' as const };
 const dualWastebin = { presetId: 'yamazaki-yw20lid', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 500, depth: 500, height: 990 }), placementMode: 'floor' as const };
@@ -53,6 +54,10 @@ const teraoka104 = { presetId: 'teraoka-web3800p-g3-customer104', revision: '0.1
 const panasonicLX = { presetId: 'panasonic-cslx903d2', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 799, depth: 385, height: 295 }), placementMode: 'wall' as const };
 const common = { fidelity: Object.freeze({ dimensions: 'manufacturer-listing-verified' }), coordinateSystem: Object.freeze({ anchor: 'support-plane-centered' }) };
 const VERIFIED_NATIVE_ASSETS: readonly VerifiedNativeAsset[] = Object.freeze([
+  // MSD fixed empty receiving exterior; no lift or installation claim.
+  Object.freeze({ ...common, ...dishDispenser, lod: 'near' as const, byteLength: 103816, sha256: 'f4693ef2ffbb14d32b0933eabf9795ee8fcfe9295884a8ff0b38ddce02e43d1e' }),
+  Object.freeze({ ...common, ...dishDispenser, lod: 'mid' as const, byteLength: 70140, sha256: '30ca437a277a7053e1e436080a96f88526d7c41543563444f50df5e485ecb9b7' }),
+  Object.freeze({ ...common, ...dishDispenser, lod: 'far' as const, byteLength: 36976, sha256: '2a06623f5fba76a0e2d64c531577d57a664d1e7efce46e8bc090664a0b6b9c5f' }),
   // MCF fixed closed cabinet exterior; no sterilization or installation claim.
   Object.freeze({ ...common, ...knifeBoardCabinet, lod: 'near' as const, byteLength: 151736, sha256: '33f03465cef485c0a4210be378150dd6ded5018758273cbf64c98ac50681cb10' }),
   Object.freeze({ ...common, ...knifeBoardCabinet, lod: 'mid' as const, byteLength: 82152, sha256: '62549ec28a8eff5888956678b7d23bc7933f29dc5c54169bef83ef620ef9e22c' }),

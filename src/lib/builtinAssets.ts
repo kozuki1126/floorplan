@@ -1,3 +1,5 @@
+import dishDispenserNearUrl from '../assets/builtin/maruzen-msdl5151-v0.1.2-near.glb?inline';
+import dishDispenserFarUrl from '../assets/builtin/maruzen-msdl5151-v0.1.2-far.glb?inline';
 import knifeCabinetNearUrl from '../assets/builtin/maruzen-mcf085b-v0.1.2-near.glb?inline';
 import knifeCabinetFarUrl from '../assets/builtin/maruzen-mcf085b-v0.1.2-far.glb?inline';
 import teaDispenserNearUrl from '../assets/builtin/hoshizaki-pte100h3wb-wh-min840-v0.1.1-near.glb?inline';
@@ -92,6 +94,8 @@ function record(presetId:string,lod:VerifiedNativeAsset['lod'],name:string,url:s
   };
 }
 const records=Object.freeze([
+  record('maruzen-msdl5151','near','MSD-L5151（組込・空受台）',dishDispenserNearUrl,'0.1.2'),
+  record('maruzen-msdl5151','far','MSD-L5151（組込・軽量・空受台）',dishDispenserFarUrl,'0.1.2'),
   record('maruzen-mcf085b','near','MCF-085B（組込・閉扉）',knifeCabinetNearUrl,'0.1.2'),
   record('maruzen-mcf085b','far','MCF-085B（組込・軽量・閉扉）',knifeCabinetFarUrl,'0.1.2'),
   record('hoshizaki-pte100h3wb-wh-min840','near','PTE-100H3WB-WH（組込・最低高840）',teaDispenserNearUrl,'0.1.1'),
