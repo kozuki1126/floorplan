@@ -164,6 +164,9 @@ export function isVisualOnlyThreeSeatBench(fixture:Fixture):boolean {return fixt
 export const VISUAL_ONLY_SHOPPING_CART_PRESET_ID='yamato-pvn901ec100';
 export function isVisualOnlyShoppingCart(fixture:Fixture):boolean {return fixture.assetPresetId===VISUAL_ONLY_SHOPPING_CART_PRESET_ID||String(fixture.shapeKey)==='shopping-cart-two-tier-empty';}
 
+export const VISUAL_ONLY_FOLDED_BASKET_PRESET_ID='yamato-sl20-red-darkgray-folded';
+export function isVisualOnlyFoldedBasket(fixture:Fixture):boolean {return fixture.assetPresetId===VISUAL_ONLY_FOLDED_BASKET_PRESET_ID||String(fixture.shapeKey)==='shopping-basket-perforated-folded';}
+
 export const COLD_WORKTABLE_PRESET_ID='hoshizaki-rt120mncgml';
 export function isColdWorktableFixture(fixture:Fixture):boolean {
   return fixture.assetPresetId===COLD_WORKTABLE_PRESET_ID||String(fixture.shapeKey)==='cold-worktable-closed';
@@ -172,7 +175,7 @@ export function isColdWorktableFixture(fixture:Fixture):boolean {
  * body/deck D600 excludes 26mm front handle protrusion. Exact ID/dimensions only. */
 export type FixtureSupportPlane={x:number;y:number;width:number;depth:number;rotation:number;height:number;strict:boolean};
 export function fixtureSupportPlane(fixture:Fixture):FixtureSupportPlane|null {
-  if(isVisualOnlyRiceCart(fixture)||isVisualOnlyHandwashStand(fixture)||isVisualOnlyWastebin(fixture)||isVisualOnlyTeaDispenser(fixture)||isVisualOnlyKnifeCabinet(fixture)||isVisualOnlyDishDispenser(fixture)||isVisualOnlyXCart(fixture)||isVisualOnlyUmbrellaStand(fixture)||isVisualOnlyGuidePole(fixture)||isVisualOnlySign(fixture)||isVisualOnlyBakeryCart(fixture)||isVisualOnlySupportChair(fixture)||isVisualOnlyThreeSeatBench(fixture)||isVisualOnlyShoppingCart(fixture)||fixture.phase==='demolish')return null;
+  if(isVisualOnlyRiceCart(fixture)||isVisualOnlyHandwashStand(fixture)||isVisualOnlyWastebin(fixture)||isVisualOnlyTeaDispenser(fixture)||isVisualOnlyKnifeCabinet(fixture)||isVisualOnlyDishDispenser(fixture)||isVisualOnlyXCart(fixture)||isVisualOnlyUmbrellaStand(fixture)||isVisualOnlyGuidePole(fixture)||isVisualOnlySign(fixture)||isVisualOnlyBakeryCart(fixture)||isVisualOnlySupportChair(fixture)||isVisualOnlyThreeSeatBench(fixture)||isVisualOnlyShoppingCart(fixture)||isVisualOnlyFoldedBasket(fixture)||fixture.phase==='demolish')return null;
   const mode=fixturePlacementMode(fixture);
   if(mode==='wall'||mode==='ceiling')return null;
   if(isColdWorktableFixture(fixture)){

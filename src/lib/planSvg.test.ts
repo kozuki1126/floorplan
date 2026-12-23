@@ -1189,6 +1189,23 @@ describe('plan SVG export', () => {
     expect(svg.match(/<line data-role="frontage-dimension-line"[^>]+>/)?.[0]).toBe(baseline.match(/<line data-role="frontage-dimension-line"[^>]+>/)?.[0]);
   });
 
+  it('uses a bounded numbered ceiling reference when the full Japanese name cannot fit the knockout', () => {
+    const name = '客席側空調吹出口点検口対応不燃化粧石膏ボード連続天井仕上げ';
+    const ceiling: Ceiling = { id: 'long-ceiling-callout', name, levelId: LEVEL_ID, x: 0.7, y: 0.7, width: 3.6, depth: 2.4, elevation: 2.65, thickness: 0.08, locked: false };
+    const svg = buildPlanSvg(floorplan({ ceilings: [ceiling] }));
+    const group = svg.match(/<g data-role="ceiling-callout" data-ceiling-annotation="long-ceiling-callout"[\s\S]*?<\/g>/)?.[0] ?? '';
+    expect(group).toContain('data-ceiling-label-mode="reference-level"');
+    expect(group).toContain(name);
+    expect(group).toMatch(/<text[^>]*>C01 天井 · FL\+2.65m<\/text>/);
+    const row = svg.match(/<text data-ceiling-schedule-row="C01"[^>]*>/)?.[0] ?? '';
+    expect(row).toContain(name);
+    expect(row).toContain('FL+2.65m t=80mm');
+    const short = buildPlanSvg(floorplan({ ceilings: [{ ...ceiling, name: '客席' }] }));
+    expect(short).toMatch(/data-ceiling-annotation="long-ceiling-callout"[^>]*data-ceiling-label-mode="full"/);
+    expect(svg.match(/<polygon data-ceiling-id="long-ceiling-callout"[^>]+>/)?.[0]).toBe(short.match(/<polygon data-ceiling-id="long-ceiling-callout"[^>]+>/)?.[0]);
+    expect(svg.match(/<line data-role="frontage-dimension-line"[^>]+>/)?.[0]).toBe(short.match(/<line data-role="frontage-dimension-line"[^>]+>/)?.[0]);
+  });
+
   it('reserves full-width Japanese text inside the zone knockout without changing the zone or fixture drawing geometry', () => {
     const name = '客席側段差解消通路確保区画';
     const svg = buildPlanSvg(floorplan({ zones: [{ ...zone, name }] }));
@@ -1741,4 +1758,11 @@ it('draws open shopping-cart frame and separate handle without basket fill',()=>
   const svg=buildPlanSvg(floorplan({zones:[],fixtures:[p]}));
   expect(svg.match(/<rect data-role="fixture-pvn901-upper-frame"[^>]+>/g)).toHaveLength(1);
   expect(svg.match(/<line data-role="fixture-pvn901-handle"[^>]+>/g)).toHaveLength(1);
+});
+
+it('draws empty SL20 rim and two independent folded handles',()=>{
+  const p:Fixture={...fixture,id:'basket-test',kind:'custom',phase:'new',name:'SL-20',assetPresetId:'yamato-sl20-red-darkgray-folded',shapeKey:'shopping-basket-perforated-folded',placementMode:'surface',width:.510,depth:.360,height:.240,rotation:180};
+  const svg=buildPlanSvg(floorplan({zones:[],fixtures:[p]}));
+  expect(svg.match(/<rect data-role="fixture-sl20-open-rim"[^>]+>/g)).toHaveLength(1);
+  expect(svg.match(/<path data-role="fixture-sl20-folded-handle"[^>]+>/g)).toHaveLength(2);
 });

@@ -4083,6 +4083,12 @@ function FixturePlanSymbol({ fixture, scale }: { fixture: Fixture; scale: number
     </g>;
   }
 
+  if (symbol === 'shopping-basket-perforated-folded') {
+    return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
+      <rect x={x+width*.035} y={y+depth*.045} width={width*.93} height={depth*.91} rx={Math.min(width,depth)*.05}/>
+      {[-1,1].map(d=><path key={d} d={`M ${cx+d*width*.05},${y+depth*.10} H ${cx+d*width*.415} V ${y+depth*.90} H ${cx+d*width*.05}`}/>)}
+    </g>;
+  }
   if (symbol === 'shopping-cart-two-tier-empty') {
     return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
       <rect x={x+width*.08} y={y+depth*.18} width={width*.84} height={depth*.68} rx={Math.min(width,depth)*.05}/>

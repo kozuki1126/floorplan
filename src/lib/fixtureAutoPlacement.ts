@@ -180,7 +180,7 @@ export function findFreeFixturePlacement(
 }
 
 export type FloorCoordinateTarget='center'|'projected-min'|'projected-max';
-export type ExactFloorCenterResult={ok:true;fixture:Fixture;assembly?:Fixture[]}|{ok:false;reason:'invalid'|'outside'|'fixture'|'wall'|'obstacle'|'core';blocker?:string};
+export type ExactFloorCenterResult={ok:true;fixture:Fixture;assembly?:Fixture[];copies?:Fixture[]}|{ok:false;reason:'invalid'|'outside'|'fixture'|'wall'|'obstacle'|'core';blocker?:string;failedIndex?:number};
 /** Exact world-center move, no search/grid/rotation/clearance relaxation. Pure planar geometry only. */
 export function planExactFloorFixtureCenter(source:Fixture,center:Point,context:FixturePlacementContext):ExactFloorCenterResult {
   if(source.levelId!==context.levelId||!canPreciselyNudgeFixture(source,context.fixtures)||![center.x,center.y,source.width,source.depth,source.rotation].every(Number.isFinite)||source.width<=0||source.depth<=0)return {ok:false,reason:'invalid'};
@@ -332,4 +332,18 @@ export function planStrictFloorFixtureDuplicate(source:Fixture,id:string,side:Fl
   const candidate:Fixture={...source,id,phase:'new',locked:false,supportFixtureId:undefined,hostWallId:undefined,hostWallSide:undefined,wallMountBaseElevation:undefined,[axis]:source[axis]+sign*(span+gapMm/1000)};
   const result=planExactFloorFixtureCenter(candidate,{x:candidate.x+candidate.width/2,y:candidate.y+candidate.depth/2},context);
   return result.ok?{ok:true,fixture:candidate}:result;
+}
+
+/** Preflight every requested consecutive copy against the original document and
+ * all earlier candidates. Never expose partial candidates on failure. */
+export function planStrictFloorFixtureRepeatedDuplicate(source:Fixture,ids:readonly string[],side:FloorPeerGapSide,gapMm:number,context:FixturePlacementContext):ExactFloorCenterResult {
+  if(![2,3,4].includes(ids.length)||new Set(ids).size!==ids.length||ids.some(id=>!id||context.fixtures.some(item=>item.id===id)))return {ok:false,reason:'invalid'};
+  const copies:Fixture[]=[];
+  let reference=source;
+  for(const id of ids){
+    const result=planStrictFloorFixtureDuplicate(reference,id,side,gapMm,{...context,fixtures:[...context.fixtures,...copies]});
+    if(!result.ok)return {...result,failedIndex:copies.length+1};
+    copies.push(result.fixture);reference=result.fixture;
+  }
+  return {ok:true,fixture:copies[copies.length-1],copies};
 }

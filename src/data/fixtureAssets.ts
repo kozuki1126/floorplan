@@ -33,6 +33,14 @@ export const ASSET_CATEGORY_ORDER: AssetCategory[] = ['pos', 'kitchen', 'refrige
 
 export const FIXTURE_ASSET_PRESETS: FixtureAssetPreset[] = [
   {
+    id: 'yamato-sl20-red-darkgray-folded', category: 'display',
+    label: 'SL-20 買い物かご（赤・濃灰折畳取手）',
+    manufacturer: '大和産業', model: 'SL-20', kind: 'custom',
+    widthMm: 510, depthMm: 360, heightMm: 240, color: '#b92932',
+    sourceUrl: 'https://shop.yamato-web.com/items/60180933',
+    sourceNote: 'メーカー公称510×360×240mm、PP、33L公称。赤い空かごと濃灰折畳取手2本、開口・成形部材は独自近似。適合する固定天板上の配置のみ。かご自体は支持先対象外。容量実測・カート適合・積載・取手可動・施工未認証。',
+  },
+  {
     id: 'yamato-pvn901ec100', category: 'display',
     label: 'PVN901E-C100 ショッピングカート（2段・かごなし）',
     manufacturer: '大和産業', model: 'PVN901E-C100', kind: 'custom',
@@ -1096,6 +1104,7 @@ export interface AssetRenderProfile {
 }
 
 const ASSET_RENDER_PROFILES: Record<string, AssetRenderProfile> = {
+  'yamato-sl20-red-darkgray-folded': { shapeKey: 'shopping-basket-perforated-folded', placementMode: 'surface' },
   'yamato-pvn901ec100': { shapeKey: 'shopping-cart-two-tier-empty', placementMode: 'floor' },
   'yamazaki-yb168lwn': { shapeKey: 'three-seat-plywood-bench', placementMode: 'floor' },
   'yamazaki-yb173lle-min600': { shapeKey: 'stand-support-chair-min600', placementMode: 'floor' },

@@ -806,6 +806,9 @@ function fixtureSymbolSvg(fixture: Fixture, sx: (m: number) => number, sy: (m: n
   if (fixture.kind === 'sofa') {
     return [open, `<rect x="${x + inset}" y="${y + inset}" width="${Math.max(1, width - inset * 2)}" height="${Math.max(1, depth - inset * 2)}" rx="${Math.min(width, depth) * 0.14}"/>`, `<line x1="${cx}" y1="${y + inset}" x2="${cx}" y2="${y + depth - inset}"/>`, `<line x1="${x + inset}" y1="${y + depth * 0.3}" x2="${x + width - inset}" y2="${y + depth * 0.3}"/>`, close];
   }
+  if (symbol === 'shopping-basket-perforated-folded') {
+    return [open,`<rect data-role="fixture-sl20-open-rim" x="${x+width*.035}" y="${y+depth*.045}" width="${width*.93}" height="${depth*.91}" rx="${Math.min(width,depth)*.05}"/>`,...[-1,1].map(d=>`<path data-role="fixture-sl20-folded-handle" d="M ${cx+d*width*.05},${y+depth*.10} H ${cx+d*width*.415} V ${y+depth*.90} H ${cx+d*width*.05}"/>`),close];
+  }
   if (symbol === 'shopping-cart-two-tier-empty') {
     return [open,`<rect data-role="fixture-pvn901-upper-frame" x="${x+width*.08}" y="${y+depth*.18}" width="${width*.84}" height="${depth*.68}" rx="${Math.min(width,depth)*.05}"/>`,`<line data-role="fixture-pvn901-handle" x1="${x+width*.08}" y1="${y+depth*.06}" x2="${x+width*.92}" y2="${y+depth*.06}"/>`,close];
   }
@@ -1902,16 +1905,27 @@ export function buildPlanSvg(document: FloorplanDocument, options: PlanSvgOption
   const ceilingAnnotations = showCeilings && showAnnotations
     ? ceilings.flatMap((ceiling, index) => {
         const bounds = polygonBounds(ceilingPolygon(ceiling));
-        const label = `C${String(index + 1).padStart(2, '0')} 天井 ${ceiling.name} · FL+${ceiling.elevation.toFixed(2)}m`;
+        const mark = `C${String(index + 1).padStart(2, '0')}`;
+        const level = `FL${ceiling.elevation >= 0 ? '+' : ''}${ceiling.elevation.toFixed(2)}m`;
+        const fullLabel = `${mark} 天井 ${ceiling.name} · ${level}`;
         const availableWidthPx = bounds.width * scale - 14;
-        const widthPx = Math.min(availableWidthPx, Math.max(156, label.length * MIN_PRINT_TEXT * 0.58 + 18));
+        const requiredWidth = (text: string) => estimateScheduleTextWidth(text, MIN_PRINT_TEXT) + 18;
+        const widthPx = Math.min(availableWidthPx, Math.max(156, fullLabel.length * MIN_PRINT_TEXT * 0.58 + 18, requiredWidth(fullLabel)));
         const heightPx = 30;
         if (widthPx < 110 || bounds.depth * scale < heightPx + 10) return [];
+        // Never render ink outside the collision/knockout rectangle. The
+        // numbered ceiling schedule retains the name, FL and thickness; a
+        // constrained plan callout keeps the same mark and FL when possible.
+        const compactLabel = `${mark} 天井 · ${level}`;
+        const fitsFull = requiredWidth(fullLabel) <= widthPx;
+        const fitsCompact = requiredWidth(compactLabel) <= widthPx;
+        const label = fitsFull ? fullLabel : fitsCompact ? compactLabel : mark;
+        const labelMode = fitsFull ? 'full' : fitsCompact ? 'reference-level' : 'reference-mark';
         const width = widthPx / scale;
         const depth = heightPx / scale;
         const x = Math.min(bounds.x + bounds.width - width - 0.12, bounds.x + 0.12);
         const y = bounds.y + 0.14;
-        return [{ ceiling, label, rect: { x, y, width, depth } }];
+        return [{ ceiling, label, fullLabel, labelMode, rect: { x, y, width, depth } }];
       })
     : [];
 
@@ -2119,9 +2133,10 @@ export function buildPlanSvg(document: FloorplanDocument, options: PlanSvgOption
 
   if (ceilingAnnotations.length > 0) {
     parts.push('<g id="ceiling-annotations">');
-    ceilingAnnotations.forEach(({ ceiling, label, rect }) => {
+    ceilingAnnotations.forEach(({ ceiling, label, fullLabel, labelMode, rect }) => {
       parts.push(
-        `<g data-role="ceiling-callout" data-ceiling-annotation="${esc(ceiling.id)}" data-callout-screen-x="${sx(rect.x).toFixed(2)}" data-callout-screen-y="${sy(rect.y).toFixed(2)}" data-callout-screen-width="${(rect.width * scale).toFixed(2)}" data-callout-screen-height="${(rect.depth * scale).toFixed(2)}">`,
+        `<g data-role="ceiling-callout" data-ceiling-annotation="${esc(ceiling.id)}" data-callout-screen-x="${sx(rect.x).toFixed(2)}" data-callout-screen-y="${sy(rect.y).toFixed(2)}" data-callout-screen-width="${(rect.width * scale).toFixed(2)}" data-callout-screen-height="${(rect.depth * scale).toFixed(2)}" data-ceiling-label-mode="${labelMode}" data-source-text="${esc(fullLabel)}">`,
+        `<title>${esc(fullLabel)}</title>`,
         `<rect x="${sx(rect.x)}" y="${sy(rect.y)}" width="${rect.width * scale}" height="${rect.depth * scale}" rx="4" fill="#f4f8fa" fill-opacity="0.96" stroke="#526f80" stroke-width="1.2" stroke-dasharray="8 4 2 4"/>`,
         `<text x="${sx(rect.x) + 9}" y="${sy(rect.y) + rect.depth * scale / 2}" dominant-baseline="central" font-size="${MIN_PRINT_TEXT}" font-weight="bold" fill="#405f70">${esc(label)}</text>`,
         `</g>`,

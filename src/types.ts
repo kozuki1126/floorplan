@@ -400,6 +400,7 @@ export type FixtureShapeKey =
   | 'cold-worktable-closed'
   | 'handwash-dispenser-stand'
   | 'dual-inlet-wastebin'
+  | 'shopping-basket-perforated-folded'
   | 'shopping-cart-two-tier-empty'
   | 'three-seat-plywood-bench'
   | 'stand-support-chair-min600'

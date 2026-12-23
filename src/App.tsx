@@ -37,7 +37,7 @@ import { validateAndStoreAssetFile } from './lib/assetValidation';
 import { builtinAssetForPreset, builtinManifestForPreset, isBuiltinAssetStorageKey } from './lib/builtinAssets';
 import { authenticateVerifiedNativeAsset, hasVerifiedNativeAssetByteLength, type VerifiedNativeAsset } from './lib/verifiedImportRegistry';
 import { fixtureHeight, fixturePlacementMode, applyFixturePatch, detachChildren, hasGroundedGeometricSupport, hasValidWallFixtureHost, isSupportFixture, isSurfacePlaceable, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureReferenceAlignment, type FloorFixtureReferenceDatum, planSurfaceFixtureEdgeAlignment, type SurfaceAlignMode, planSurfaceFixtureSideDuplicate, type SurfaceDuplicateSide, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, planSupportedFixtureRotationGesture, planSurfaceFixtureLocalNudge, fixtureSupportPlane, placeFixtureOnSupport } from './lib/fixturePlacement';
-import { findFreeFixturePlacement, planExactFloorFixtureCenter, planExactFloorFixtureHeading, planStrictFloorFixtureWallGap, planStrictFloorFixturePeerGap, planStrictFloorFixtureDuplicate, type FloorPeerGapSide, planExactFloorFixtureProjectedCorner, type FloorCoordinateTarget, planPreciseFloorFixtureHeading, planPreciseSupportAssemblyHeading, planExactSupportAssemblyHeading, planExactSupportAssemblyCenter, type FixturePlacementContext, type FixturePlacementResult } from './lib/fixtureAutoPlacement';
+import { findFreeFixturePlacement, planExactFloorFixtureCenter, planExactFloorFixtureHeading, planStrictFloorFixtureWallGap, planStrictFloorFixturePeerGap, planStrictFloorFixtureDuplicate, planStrictFloorFixtureRepeatedDuplicate, type FloorPeerGapSide, planExactFloorFixtureProjectedCorner, type FloorCoordinateTarget, planPreciseFloorFixtureHeading, planPreciseSupportAssemblyHeading, planExactSupportAssemblyHeading, planExactSupportAssemblyCenter, type FixturePlacementContext, type FixturePlacementResult } from './lib/fixtureAutoPlacement';
 import { normalizeLevelPatch, selectionLevelId, type LevelEntityCollections } from './lib/levels';
 import {
   resolveValidationFocus,
@@ -1147,21 +1147,24 @@ export default function App() {
     if(!fixture||!reference)return {ok:false,reason:'invalid'} as const;
     return planStrictFloorFixturePeerGap(fixture,reference,side,gapMm,{project:current.project,levelId:resolvedActiveLevelId,levels:current.levels,fixtures:current.fixtures,walls:current.walls,obstacles:current.obstacles,verticalConnections:current.verticalConnections});
   },[resolvedActiveLevelId]);
-  const checkFloorFixtureDuplicate = useCallback((id:string,side:FloorPeerGapSide,gapMm:number)=>{
+  const checkFloorFixtureDuplicate = useCallback((id:string,side:FloorPeerGapSide,gapMm:number,count=1)=>{
     const current=presentRef.current;
     const fixture=current.fixtures.find(item=>item.id===id&&item.levelId===resolvedActiveLevelId);
-    if(!fixture)return {ok:false,reason:'invalid'} as const;
-    let previewId='__floor-duplicate-preview';
-    while(current.fixtures.some(item=>item.id===previewId))previewId+='-';
-    return planStrictFloorFixtureDuplicate(fixture,previewId,side,gapMm,{project:current.project,levelId:resolvedActiveLevelId,levels:current.levels,fixtures:current.fixtures,walls:current.walls,obstacles:current.obstacles,verticalConnections:current.verticalConnections});
+    if(!fixture||![1,2,3,4].includes(count))return {ok:false,reason:'invalid'} as const;
+    const ids:string[]=[];
+    for(let i=0;i<count;i++){let previewId='__floor-duplicate-preview-'+i;while(current.fixtures.some(item=>item.id===previewId)||ids.includes(previewId))previewId+='-';ids.push(previewId);}
+    const context={project:current.project,levelId:resolvedActiveLevelId,levels:current.levels,fixtures:current.fixtures,walls:current.walls,obstacles:current.obstacles,verticalConnections:current.verticalConnections};
+    return count===1?planStrictFloorFixtureDuplicate(fixture,ids[0],side,gapMm,context):planStrictFloorFixtureRepeatedDuplicate(fixture,ids,side,gapMm,context);
   },[resolvedActiveLevelId]);
-  const handleFloorFixtureDuplicate = useCallback((id:string,side:FloorPeerGapSide,gapMm:number)=>{
+  const handleFloorFixtureDuplicate = useCallback((id:string,side:FloorPeerGapSide,gapMm:number,count=1)=>{
     if(activeLevelIsLocked()||selection?.type!=='fixture'||selection.id!==id)return;
     const current=presentRef.current;
     const fixture=current.fixtures.find(item=>item.id===id&&item.levelId===resolvedActiveLevelId);
-    const result=fixture?planStrictFloorFixtureDuplicate(fixture,uid('fix'),side,gapMm,{project:current.project,levelId:resolvedActiveLevelId,levels:current.levels,fixtures:current.fixtures,walls:current.walls,obstacles:current.obstacles,verticalConnections:current.verticalConnections}):null;
-    if(!result?.ok){void showAlert({title:'指定の投影間隔では複製できません',message:'建物外形、壁・障害物・他什器との重なり、支持関係・ロックを確認してください。',impact:'複製を追加せず、元の設計を変更していません。',recovery:'方向・投影間隔を変えるか空きスペースを確保してください。',tone:'warning'});return;}
-    void commit({fixtures:[...current.fixtures,result.fixture]});
+    const context={project:current.project,levelId:resolvedActiveLevelId,levels:current.levels,fixtures:current.fixtures,walls:current.walls,obstacles:current.obstacles,verticalConnections:current.verticalConnections};
+    const ids=[1,2,3,4].includes(count)?Array.from({length:count},()=>uid('fix')):[];
+    const result=fixture&&ids.length?(count===1?planStrictFloorFixtureDuplicate(fixture,ids[0],side,gapMm,context):planStrictFloorFixtureRepeatedDuplicate(fixture,ids,side,gapMm,context)):null;
+    if(!result?.ok){void showAlert({title:'指定の投影間隔では複製できません',message:'建物外形、壁・障害物・他什器との重なり、支持関係・ロックを確認してください。',impact:'複製は1件も追加せず、元の設計を変更していません。',recovery:'方向・投影間隔を変えるか空きスペースを確保してください。',tone:'warning'});return;}
+    void commit({fixtures:[...current.fixtures,...(result.copies??[result.fixture])]});
     const nextSelection:EntitySelection={type:'fixture',id:result.fixture.id};setSelection(nextSelection);setSelections([nextSelection]);
   },[activeLevelIsLocked,selection,resolvedActiveLevelId,commit,showAlert]);
 

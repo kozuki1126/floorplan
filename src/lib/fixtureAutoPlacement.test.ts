@@ -3,7 +3,7 @@ import { createWall } from '../data/architecture';
 import { createFixture } from '../data/fixtures';
 import { createDefaultProject } from '../data/templates';
 import type { Fixture, Level, StoreProject, VerticalConnection, Zone } from '../types';
-import { findFreeFixturePlacement, planExactFloorFixtureCenter, planExactFloorFixtureHeading, planExactSupportAssemblyCenter, planExactSupportAssemblyHeading, planPreciseFloorFixtureHeading, planPreciseSupportAssemblyHeading, planStrictFloorFixtureWallGap, planStrictFloorFixturePeerGap, planStrictFloorFixtureDuplicate, planExactFloorFixtureProjectedCorner, parsePreciseFloorHeading, type FixturePlacementContext } from './fixtureAutoPlacement';
+import { findFreeFixturePlacement, planExactFloorFixtureCenter, planExactFloorFixtureHeading, planExactSupportAssemblyCenter, planExactSupportAssemblyHeading, planPreciseFloorFixtureHeading, planPreciseSupportAssemblyHeading, planStrictFloorFixtureWallGap, planStrictFloorFixturePeerGap, planStrictFloorFixtureDuplicate, planStrictFloorFixtureRepeatedDuplicate, planExactFloorFixtureProjectedCorner, parsePreciseFloorHeading, type FixturePlacementContext } from './fixtureAutoPlacement';
 import { fixturePolygon, polygonInsideProjectFootprint, polygonIntersectionArea } from './geometry';
 
 const LEVELS: Level[] = [
@@ -307,5 +307,32 @@ describe('strict exact floor fixture duplicate',()=>{
   expect(planStrictFloorFixtureDuplicate(source,'new','x-after',100,context({fixtures:[source,{...source,id:'child',supportFixtureId:source.id}]}))).toMatchObject({ok:false,reason:'invalid'});
   const locked={...source,locked:true};expect(planStrictFloorFixtureDuplicate(locked,'new','x-after',100,context({fixtures:[locked]}))).toMatchObject({ok:false,reason:'invalid'});
   const edge={...source,x:.1};expect(planStrictFloorFixtureDuplicate(edge,'new','x-before',100,context({fixtures:[edge]}))).toMatchObject({ok:false,reason:'outside'});
+ });
+});
+
+describe('atomic exact equal-spaced floor row copies',()=>{
+ const source={...createFixture('custom',2,2),id:'source',x:1.4,y:1.7,width:.8,depth:.6,rotation:37.125,phase:'existing' as const,fixtureTypeId:'type-native',assetPresetId:'native'};
+ const ctx=context({fixtures:[source]});
+ it('preflights 2-4 exact copies in index order; no type or original change',()=>{
+  const before=JSON.stringify(source);for(const n of [2,3,4]){
+   const ids=Array.from({length:n},(_,i)=>'copy-'+i);
+   const result=planStrictFloorFixtureRepeatedDuplicate(source,ids,'x-after',123.4,ctx);expect(result.ok).toBe(true);
+   if(result.ok){expect(result.copies?.map(item=>item.id)).toEqual(ids);const row=[source,...result.copies!];for(let i=1;i<row.length;i++){
+    const curr=fixturePolygon(row[i]).map(p=>p.x),prev=fixturePolygon(row[i-1]).map(p=>p.x);
+    expect(Math.min(...curr)-Math.max(...prev)).toBeCloseTo(.1234,12);
+    expect(row[i]).toMatchObject({phase:'new',rotation:37.125,y:source.y,fixtureTypeId:'type-native',assetPresetId:'native'});
+    expect(row[i].supportFixtureId).toBeUndefined();
+   }}
+  }expect(JSON.stringify(source)).toBe(before);
+ });
+ it('first or later candidate failure exposes no partial copies; rejects duplicate IDs, count, locked and links',()=>{
+  const blocker={...source,id:'blocker',x:3.65,y:1.7,width:.5,depth:.6,rotation:0};
+  const result=planStrictFloorFixtureRepeatedDuplicate(source,['c1','c2','c3'],'x-after',123.4,context({fixtures:[source,blocker]}));
+  expect(result).toMatchObject({ok:false,reason:'fixture',failedIndex:2});expect('copies' in result).toBe(false);
+  expect(planStrictFloorFixtureRepeatedDuplicate(source,['c1'],'x-after',100,ctx)).toMatchObject({ok:false,reason:'invalid'});
+  expect(planStrictFloorFixtureRepeatedDuplicate(source,['c1','c1'],'x-after',100,ctx)).toMatchObject({ok:false,reason:'invalid'});
+  expect(planStrictFloorFixtureRepeatedDuplicate(source,['source','c2'],'x-after',100,ctx)).toMatchObject({ok:false,reason:'invalid'});
+  const locked={...source,locked:true};expect(planStrictFloorFixtureRepeatedDuplicate(locked,['c1','c2'],'x-after',100,context({fixtures:[locked]}))).toMatchObject({ok:false,reason:'invalid'});
+  expect(planStrictFloorFixtureRepeatedDuplicate(source,['c1','c2'],'x-after',100,context({fixtures:[source,{...source,id:'child',supportFixtureId:source.id}]}))).toMatchObject({ok:false,reason:'invalid'});
  });
 });

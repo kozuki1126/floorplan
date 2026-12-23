@@ -236,3 +236,10 @@ it('lists the empty two tier PVN901 cart independently from baskets',()=>{
   expect(p.sourceNote).toContain('かごは含まない');
   expect(resolveAssetRenderProfile(p.id)).toEqual({shapeKey:'shopping-cart-two-tier-empty',placementMode:'floor'});
 });
+
+it('lists empty SL20 basket as surface placement, not compatible cart load',()=>{
+  const p=FIXTURE_ASSET_PRESETS.find(p=>p.id==='yamato-sl20-red-darkgray-folded')!;
+  expect([p.kind,p.widthMm,p.depthMm,p.heightMm]).toEqual(['custom',510,360,240]);
+  expect(p.sourceNote).toContain('カート適合');
+  expect(resolveAssetRenderProfile(p.id)).toEqual({shapeKey:'shopping-basket-perforated-folded',placementMode:'surface'});
+});
