@@ -20,7 +20,7 @@ import type {
   ZoneKind,
 } from '../types';
 import { formatArea, zoneArea } from '../lib/geometry';
-import { FLOOR_WALL_GAPS_MM, CEILING_PANEL_PRESET_ID, VISUAL_ONLY_RICE_CART_PRESET_ID, isVisualOnlyRiceCart, VISUAL_ONLY_HANDWASH_PRESET_ID, isVisualOnlyHandwashStand, VISUAL_ONLY_WASTEBIN_PRESET_ID, isVisualOnlyWastebin, VISUAL_ONLY_TEA_DISPENSER_PRESET_ID, isVisualOnlyTeaDispenser, isVisualOnlyKnifeCabinet, isVisualOnlyDishDispenser, isVisualOnlyXCart, isVisualOnlyUmbrellaStand, isVisualOnlyGuidePole, isVisualOnlySign, isVisualOnlyBakeryCart, isVisualOnlySupportChair, isVisualOnlyThreeSeatBench, parseFloorWallGapMm, measureFixtureAuthoredEnvelope, COLD_WORKTABLE_PRESET_ID, isColdWorktableFixture, fixtureSupportPlane, ceilingPanelHostElevation, isCeilingPanelFixture, measureFloorFixturePair, canMeasureFloorFixtureWall, measureFloorFixtureWall, measureSurfaceFixtureSupport, measureSurfaceSiblingSpacing, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, planSurfaceFixtureLocalNudge, SURFACE_ROTATION_ANGLES, SURFACE_ALIGN_GAPS_MM, type SurfaceAlignMode, type SurfaceDuplicateSide, isFloorFixtureAlignmentReference, type FloorFixtureReferenceDatum, canPreciselyNudgeFixture, fixturePlacementBaseElevation, fixturePlacementMode, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable } from '../lib/fixturePlacement';
+import { FLOOR_WALL_GAPS_MM, CEILING_PANEL_PRESET_ID, VISUAL_ONLY_RICE_CART_PRESET_ID, isVisualOnlyRiceCart, VISUAL_ONLY_HANDWASH_PRESET_ID, isVisualOnlyHandwashStand, VISUAL_ONLY_WASTEBIN_PRESET_ID, isVisualOnlyWastebin, VISUAL_ONLY_TEA_DISPENSER_PRESET_ID, isVisualOnlyTeaDispenser, isVisualOnlyKnifeCabinet, isVisualOnlyDishDispenser, isVisualOnlyXCart, isVisualOnlyUmbrellaStand, isVisualOnlyGuidePole, isVisualOnlySign, isVisualOnlyBakeryCart, isVisualOnlySupportChair, isVisualOnlyThreeSeatBench, isVisualOnlyShoppingCart, parseFloorWallGapMm, measureFixtureAuthoredEnvelope, COLD_WORKTABLE_PRESET_ID, isColdWorktableFixture, fixtureSupportPlane, ceilingPanelHostElevation, isCeilingPanelFixture, measureFloorFixturePair, canMeasureFloorFixtureWall, measureFloorFixtureWall, measureSurfaceFixtureSupport, measureSurfaceSiblingSpacing, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, planSurfaceFixtureLocalNudge, SURFACE_ROTATION_ANGLES, SURFACE_ALIGN_GAPS_MM, type SurfaceAlignMode, type SurfaceDuplicateSide, isFloorFixtureAlignmentReference, type FloorFixtureReferenceDatum, canPreciselyNudgeFixture, fixturePlacementBaseElevation, fixturePlacementMode, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable } from '../lib/fixturePlacement';
 import { createZoneShapePreset2D, type ZoneShapePreset2D } from '../lib/zoneShapePresets2D';
 import { LengthInput } from './LengthInput';
 import { formatLengthInput, type LengthInputUnit } from '../lib/units';
@@ -112,6 +112,8 @@ interface InspectorProps {
   onCheckFloorCenter?: (fixtureId:string,x:number,y:number,anchor?:FloorCoordinateTarget)=>ExactFloorCenterResult;
   onApplyFloorCenter?: (fixtureId:string,x:number,y:number,anchor?:FloorCoordinateTarget)=>void;
   onFloorFixtureReferenceAlign?: (fixtureId:string,referenceId:string,datum:FloorFixtureReferenceDatum)=>void;
+  onCheckFloorFixtureDuplicate?: (fixtureId:string,side:FloorPeerGapSide,gapMm:number)=>ExactFloorCenterResult;
+  onFloorFixtureDuplicate?: (fixtureId:string,side:FloorPeerGapSide,gapMm:number)=>void;
   onCheckFloorFixturePeerGap?: (fixtureId:string,referenceId:string,side:FloorPeerGapSide,gapMm:number)=>ExactFloorCenterResult;
   onFloorFixturePeerGap?: (fixtureId:string,referenceId:string,side:FloorPeerGapSide,gapMm:number)=>void;
   onCheckFloorFixtureWallGap?: (fixtureId:string,wallId:string,gapMm:number)=>ExactFloorCenterResult;
@@ -162,6 +164,7 @@ export function Inspector({
   onPreciseFixtureNudge: commitPreciseFixtureNudge,
   onCheckFloorFixtureWallGap, onFloorFixtureWallGap: commitFloorFixtureWallGap,
   onFloorFixtureReferenceAlign: commitFloorFixtureReferenceAlign,
+  onCheckFloorFixtureDuplicate, onFloorFixtureDuplicate: commitFloorFixtureDuplicate,
   onCheckFloorFixturePeerGap, onFloorFixturePeerGap: commitFloorFixturePeerGap,
   onCheckFloorCenter, onApplyFloorCenter: commitApplyFloorCenter,
   onCheckFloorHeading, onApplyFloorHeading: commitApplyFloorHeading,
@@ -217,6 +220,7 @@ export function Inspector({
   const onApplyFloorCenter = guardMutation(commitApplyFloorCenter);
   const onFloorFixtureReferenceAlign = guardMutation(commitFloorFixtureReferenceAlign);
   const onFloorFixturePeerGap=guardMutation(commitFloorFixturePeerGap);
+  const onFloorFixtureDuplicate=guardMutation(commitFloorFixtureDuplicate);
   const onFloorFixtureWallGap = guardMutation(commitFloorFixtureWallGap);
   const onPreciseFixtureNudge = guardMutation(commitPreciseFixtureNudge);
   const onChangeWallMountElevation = guardMutation(commitChangeWallMountElevation);
@@ -268,6 +272,11 @@ export function Inspector({
   const [peerGapDraft,setPeerGapDraft]=useState<{id:string;text:string}|null>(null);
   const peerGapText=fixture&&peerGapDraft?.id===fixture.id?peerGapDraft.text:'100';
   const peerGapMm=parseFloorWallGapMm(peerGapText);
+  const [floorDuplicateSide,setFloorDuplicateSide]=useState<FloorPeerGapSide>('x-after');
+  const [floorDuplicateGapDraft,setFloorDuplicateGapDraft]=useState<{id:string;text:string}|null>(null);
+  const floorDuplicateGapText=fixture&&floorDuplicateGapDraft?.id===fixture.id?floorDuplicateGapDraft.text:'100';
+  const floorDuplicateGapMm=parseFloorWallGapMm(floorDuplicateGapText);
+  const floorDuplicatePreview=fixture&&onCheckFloorFixtureDuplicate&&floorDuplicateGapMm!==null?onCheckFloorFixtureDuplicate(fixture.id,floorDuplicateSide,floorDuplicateGapMm):null;
   const peerGapPreview=fixture&&chosenFloorReference&&onCheckFloorFixturePeerGap&&peerGapMm!==null?onCheckFloorFixturePeerGap(fixture.id,chosenFloorReference.id,peerGapSide,peerGapMm):null;
   const [floorGapWallId,setFloorGapWallId]=useState('');
   const [floorWallGapMm,setFloorWallGapMm]=useState(50);
@@ -711,6 +720,7 @@ export function Inspector({
             <span>全外形 1200×626×800 mm / 天板 1200×600 mm・H800 mm</span>
             <small className="hint">前面取手の出幅26mmを除外した天板だけを支持面とします。外寸が変更された場合は支持面を無効化します。耐荷重・衛生・放熱・施工条件は未認証です。</small>
           </div>}
+          {isVisualOnlyShoppingCart(fixture)&&<div className="property-fields" role="status" aria-label="ショッピングカート支持面の確認"><strong>載置支持対象外（外観のみ）</strong><small className="hint">空の買物カゴ受け・フレームを機器用固定天板とは扱いません。荷重・移動・使用安全性は未認証です。</small></div>}
           {isVisualOnlyThreeSeatBench(fixture)&&<div className="property-fields" role="status" aria-label="三人掛けベンチ支持面の確認"><strong>載置支持対象外（着座用・外観のみ）</strong><small className="hint">座板・背板は固定作業天板ではありません。着座荷重・使用・設置安全性は未認証です。</small></div>}
           {isVisualOnlySupportChair(fixture)&&<div className="property-fields" role="status" aria-label="立ち作業サポートチェア支持面の確認"><strong>載置支持対象外（人体支持用・外観のみ）</strong><small className="hint">座面を機器用作業天板とは扱いません。着座荷重・高さ調整・使用安全性は未認証です。</small></div>}
           {isVisualOnlyBakeryCart(fixture)&&<div className="property-fields" role="status" aria-label="ベーカリーラックカート支持面の確認"><strong>載置支持対象外（外観のみ）</strong><small className="hint">空の棚受け・上部フレームを作業天板とは扱いません。載荷・移動・衛生条件は未認証です。</small></div>}
@@ -749,6 +759,17 @@ export function Inspector({
             <small className="hint">平面回転後の矩形外形を図面X/Y軸へ投影。入力幅・奥行や、実表面・動作範囲と異なります。FLは有効な設置参照のみ表示。施工・安全性は未確認です。</small>
           </div>:<small role="status" aria-label="回転後図面外形とFL">外形未確認</small>}
           {fixture.locked && <p id="selected-element-lock-hint" className="hint element-lock-hint" role="status">この什器はロック中です。編集するにはロックを解除してください。</p>}
+          {onCheckFloorFixtureDuplicate&&commitFloorFixtureDuplicate&&fixturePlacementMode(fixture)==='floor'&&(
+            <fieldset className="property-fields" disabled={readOnly||selectedCount>1||!canPreciselyNudgeFixture(fixture,fixtures)}>
+              <label className="field"><span>精密複製方向</span><select aria-label="床置き精密複製方向" value={floorDuplicateSide} onChange={event=>setFloorDuplicateSide(event.target.value as FloorPeerGapSide)}>
+                <option value="x-before">左側（−X）</option><option value="x-after">右側（＋X）</option><option value="y-before">上側（−Y）</option><option value="y-after">下側（＋Y）</option>
+              </select></label>
+              <label className="field"><span>複製の投影端間隔（mm）</span><input type="text" inputMode="decimal" aria-label="床置き精密複製間隔" value={floorDuplicateGapText} onChange={event=>setFloorDuplicateGapDraft({id:fixture.id,text:event.target.value})}/></label>
+              <small role="status" aria-label="床置き精密複製確認">{floorDuplicateGapMm===null?'0～3000mm・小数1桁まで入力':floorDuplicatePreview?.ok?`指定投影間隔 ${floorDuplicateGapMm} mm に複製可能`:floorDuplicatePreview?`複製不可：${{invalid:'対象/形状未確認',outside:'建物外形・空洞',fixture:'他の床置き什器',wall:'壁外形',obstacle:'障害物',core:'階段・EV等'}[floorDuplicatePreview.reason]}${floorDuplicatePreview.blocker?' '+floorDuplicatePreview.blocker:''}`:'未確認'}</small>
+              <button type="button" className="secondary" disabled={floorDuplicateGapMm===null} onClick={()=>floorDuplicateGapMm!==null&&onFloorFixtureDuplicate(fixture.id,floorDuplicateSide,floorDuplicateGapMm)}>指定投影間隔で1件複製</button>
+              <small className="hint">同じ型・実寸3Dを参照する新規什器1件。指定方向・間隔だけを使い、他軸・角度・寸法維持。支持関係がある什器は対象外。自動探索・余裕緩和なし、実使用クリアランス・施工条件は未確認です。</small>
+            </fieldset>
+          )}
           {commitRepeatFurniture && ['chair','table2','table4'].includes(fixture.kind) && fixturePlacementMode(fixture) === 'floor' && !fixture.supportFixtureId && fixture.phase !== 'demolish' && (
             <div className="property-fields">
               <label className="field">

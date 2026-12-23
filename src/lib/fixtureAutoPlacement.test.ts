@@ -3,7 +3,7 @@ import { createWall } from '../data/architecture';
 import { createFixture } from '../data/fixtures';
 import { createDefaultProject } from '../data/templates';
 import type { Fixture, Level, StoreProject, VerticalConnection, Zone } from '../types';
-import { findFreeFixturePlacement, planExactFloorFixtureCenter, planExactFloorFixtureHeading, planExactSupportAssemblyCenter, planExactSupportAssemblyHeading, planPreciseFloorFixtureHeading, planPreciseSupportAssemblyHeading, planStrictFloorFixtureWallGap, planStrictFloorFixturePeerGap, planExactFloorFixtureProjectedCorner, parsePreciseFloorHeading, type FixturePlacementContext } from './fixtureAutoPlacement';
+import { findFreeFixturePlacement, planExactFloorFixtureCenter, planExactFloorFixtureHeading, planExactSupportAssemblyCenter, planExactSupportAssemblyHeading, planPreciseFloorFixtureHeading, planPreciseSupportAssemblyHeading, planStrictFloorFixtureWallGap, planStrictFloorFixturePeerGap, planStrictFloorFixtureDuplicate, planExactFloorFixtureProjectedCorner, parsePreciseFloorHeading, type FixturePlacementContext } from './fixtureAutoPlacement';
 import { fixturePolygon, polygonInsideProjectFootprint, polygonIntersectionArea } from './geometry';
 
 const LEVELS: Level[] = [
@@ -285,5 +285,27 @@ describe('strict one-axis projected peer spacing',()=>{
   expect(planStrictFloorFixturePeerGap(source,{...peer,levelId:'level_upper'},'x-after',100,ctx)).toMatchObject({ok:false,reason:'invalid'});
   expect(planStrictFloorFixturePeerGap({...source,locked:true},peer,'x-after',100,ctx)).toMatchObject({ok:false,reason:'invalid'});
   expect(planStrictFloorFixturePeerGap(source,peer,'x-after',100,context({fixtures:[source,peer,{...source,id:'child',supportFixtureId:source.id}]}))).toMatchObject({ok:false,reason:'invalid'});
+ });
+});
+
+describe('strict exact floor fixture duplicate',()=>{
+ const source={...createFixture('custom',4,4),id:'source',x:3.4,y:3.7,width:1.2,depth:.6,rotation:37.125,phase:'existing' as const,fixtureTypeId:'type-native',assetPresetId:'native'};
+ const ctx=context({fixtures:[source]});
+ it('copies into all four directions with exact edge interval and same type/asset, new phase/ID',()=>{
+  const initial=JSON.stringify(source);for(const side of ['x-before','x-after','y-before','y-after'] as const){
+   const result=planStrictFloorFixtureDuplicate(source,'new-id',side,123.4,ctx);expect(result.ok).toBe(true);
+   if(result.ok){const axis=side.startsWith('x')?'x':'y',other=axis==='x'?'y':'x';const a=fixturePolygon(result.fixture).map(p=>p[axis]),b=fixturePolygon(source).map(p=>p[axis]);const gap=side.endsWith('before')?Math.min(...b)-Math.max(...a):Math.min(...a)-Math.max(...b);
+    expect(gap).toBeCloseTo(.1234,12);expect(result.fixture[other]).toBe(source[other]);expect(result.fixture).toMatchObject({id:'new-id',phase:'new',rotation:37.125,width:1.2,depth:.6,fixtureTypeId:'type-native',assetPresetId:'native'});expect(result.fixture.supportFixtureId).toBeUndefined();
+   }
+  }expect(JSON.stringify(source)).toBe(initial);
+ });
+ it('rejects collision, outside, locks, ID collision, invalid gap, linked child',()=>{
+  const blocker={...source,id:'blocker',x:4.8,y:3.7,width:.7,depth:.7,rotation:0};
+  expect(planStrictFloorFixtureDuplicate(source,'new','x-after',100,context({fixtures:[source,blocker]}))).toMatchObject({ok:false,reason:'fixture'});
+  expect(planStrictFloorFixtureDuplicate(source,'source','x-after',100,ctx)).toMatchObject({ok:false,reason:'invalid'});
+  expect(planStrictFloorFixtureDuplicate(source,'new','x-after',12.34,ctx)).toMatchObject({ok:false,reason:'invalid'});
+  expect(planStrictFloorFixtureDuplicate(source,'new','x-after',100,context({fixtures:[source,{...source,id:'child',supportFixtureId:source.id}]}))).toMatchObject({ok:false,reason:'invalid'});
+  const locked={...source,locked:true};expect(planStrictFloorFixtureDuplicate(locked,'new','x-after',100,context({fixtures:[locked]}))).toMatchObject({ok:false,reason:'invalid'});
+  const edge={...source,x:.1};expect(planStrictFloorFixtureDuplicate(edge,'new','x-before',100,context({fixtures:[edge]}))).toMatchObject({ok:false,reason:'outside'});
  });
 });

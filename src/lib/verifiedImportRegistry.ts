@@ -19,6 +19,7 @@ export interface VerifiedNativeAsset extends VerifiedImportManifest {
 const refrigerator = { presetId: 'hoshizaki-hr75bt3', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 750, depth: 650, height: 1910 }), placementMode: 'floor' as const };
 const stove = { presetId: 'maruzen-m822e', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 600, depth: 320, height: 164 }), placementMode: 'surface' as const };
 const showcase = { presetId: 'hoshizaki-ssb48dt', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 485, depth: 450, height: 1410 }), placementMode: 'floor' as const };
+const shoppingCart = { presetId: 'yamato-pvn901ec100', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 521, depth: 571, height: 951 }), placementMode: 'floor' as const };
 const plywoodBench = { presetId: 'yamazaki-yb168lwn', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 1480, depth: 395, height: 430 }), placementMode: 'floor' as const };
 const standSupportChair = { presetId: 'yamazaki-yb173lle-min600', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 430, depth: 375, height: 600 }), placementMode: 'floor' as const };
 const bakeryRackCart = { presetId: 'maruzen-mbrc620', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 495, depth: 620, height: 1705 }), placementMode: 'floor' as const };
@@ -63,6 +64,9 @@ const common = { fidelity: Object.freeze({ dimensions: 'manufacturer-listing-ver
 const VERIFIED_NATIVE_ASSETS: readonly VerifiedNativeAsset[] = Object.freeze([
   // Independent three-seat bench original procedural wood texture; no load/capacity certification.
   // Authored v0.1.1 untextured far has identical geometric triangle positions; safe fast-view fallback only.
+  Object.freeze({ ...common, ...shoppingCart, lod: 'near' as const, byteLength: 115448, sha256: '38cbd1f19218ce412274eb245c7e993ed629ca6a42bcec6b081e87e143178ebe' }),
+  Object.freeze({ ...common, ...shoppingCart, lod: 'mid' as const, byteLength: 70824, sha256: 'a1925aa829c67bb5c6b4e031b5dbb9c0fa3e1d36ccdb0f39ac55a461529a5061' }),
+  Object.freeze({ ...common, ...shoppingCart, lod: 'far' as const, byteLength: 20568, sha256: '0c204ded047ee3580e61c40e3050b83e1888ab148864ce38b65117c54b8fabd8' }),
   Object.freeze({ ...common, ...plywoodBench, revision: '0.1.1', lod: 'far' as const, byteLength: 23444, sha256: 'a4f315a26a178b69b2c3da1599ad681c9b772c065991ed6af68eb1e55e5fe87e' }),
   Object.freeze({ ...common, ...plywoodBench, lod: 'near' as const, byteLength: 162232, sha256: '2eafdc5f791ed71ac67e884b9954a4efa012caa645047cfe9ea2b44af509769b' }),
   Object.freeze({ ...common, ...plywoodBench, lod: 'mid' as const, byteLength: 102312, sha256: 'e23a463c15185ca565e3d493f87828da4f8fdf298acb063b99df59d44b22b1ee' }),

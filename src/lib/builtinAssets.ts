@@ -1,3 +1,5 @@
+import shoppingCartNearUrl from '../assets/builtin/yamato-pvn901ec100-v0.1.2-near.glb?inline';
+import shoppingCartFarUrl from '../assets/builtin/yamato-pvn901ec100-v0.1.2-far.glb?inline';
 import plywoodBenchNearUrl from '../assets/builtin/yamazaki-yb168lwn-v0.1.2-near.glb?inline';
 import plywoodBenchFarUrl from '../assets/builtin/yamazaki-yb168lwn-v0.1.1-far.glb?inline';
 import standSupportNearUrl from '../assets/builtin/yamazaki-yb173lle-min600-v0.1.1-near.glb?inline';
@@ -108,6 +110,8 @@ function record(presetId:string,lod:VerifiedNativeAsset['lod'],name:string,url:s
   };
 }
 const records=Object.freeze([
+  record('yamato-pvn901ec100','near','PVN901E-C100（組込・かごなし）',shoppingCartNearUrl,'0.1.2'),
+  record('yamato-pvn901ec100','far','PVN901E-C100（組込・軽量）',shoppingCartFarUrl,'0.1.2'),
   record('yamazaki-yb168lwn','near','YB-168L-WN（組込・3独立座面）',plywoodBenchNearUrl,'0.1.2'),
   record('yamazaki-yb168lwn','far','YB-168L-WN（組込・軽量・木目なし）',plywoodBenchFarUrl,'0.1.1'),
   record('yamazaki-yb173lle-min600','near','YB-173L-LE（組込・最小高600）',standSupportNearUrl,'0.1.1'),

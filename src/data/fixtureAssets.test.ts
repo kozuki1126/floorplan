@@ -229,3 +229,10 @@ it('lists independent three-seat plywood bench as an exterior-only custom fixtur
   expect(p.sourceNote).toContain('自作数式木目');
   expect(resolveAssetRenderProfile(p.id)).toEqual({shapeKey:'three-seat-plywood-bench',placementMode:'floor'});
 });
+
+it('lists the empty two tier PVN901 cart independently from baskets',()=>{
+  const p=FIXTURE_ASSET_PRESETS.find(p=>p.id==='yamato-pvn901ec100')!;
+  expect([p.kind,p.widthMm,p.depthMm,p.heightMm]).toEqual(['custom',521,571,951]);
+  expect(p.sourceNote).toContain('かごは含まない');
+  expect(resolveAssetRenderProfile(p.id)).toEqual({shapeKey:'shopping-cart-two-tier-empty',placementMode:'floor'});
+});

@@ -318,3 +318,18 @@ export function planStrictFloorFixturePeerGap(source:Fixture,reference:Fixture,s
   const result=planExactFloorFixtureCenter(candidate,{x:candidate.x+candidate.width/2,y:candidate.y+candidate.depth/2},context);
   return result.ok?{ok:true,fixture:candidate}:result;
 }
+
+/** Copy one standalone floor fixture at the explicit projected gap. No search,
+ * inherited support link, or relaxation. An existing source yields a new phase copy. */
+export function planStrictFloorFixtureDuplicate(source:Fixture,id:string,side:FloorPeerGapSide,gapMm:number,context:FixturePlacementContext):ExactFloorCenterResult {
+  if(!id||context.fixtures.some(item=>item.id===id)||!context.fixtures.some(item=>item===source)
+    ||!['x-before','x-after','y-before','y-after'].includes(side)||!validFloorWallGapMm(gapMm)
+    ||!context.levels.some(level=>level.id===context.levelId&&!level.locked)||!canPreciselyNudgeFixture(source,context.fixtures)
+    ||![source.width,source.depth,source.rotation].every(Number.isFinite)||source.width<=0||source.depth<=0)return {ok:false,reason:'invalid'};
+  const axis=side.startsWith('x')?'x':'y',sign=side.endsWith('before')?-1:1;
+  const values=fixturePolygon(source).map(point=>point[axis]);
+  const span=Math.max(...values)-Math.min(...values);
+  const candidate:Fixture={...source,id,phase:'new',locked:false,supportFixtureId:undefined,hostWallId:undefined,hostWallSide:undefined,wallMountBaseElevation:undefined,[axis]:source[axis]+sign*(span+gapMm/1000)};
+  const result=planExactFloorFixtureCenter(candidate,{x:candidate.x+candidate.width/2,y:candidate.y+candidate.depth/2},context);
+  return result.ok?{ok:true,fixture:candidate}:result;
+}

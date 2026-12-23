@@ -1189,6 +1189,19 @@ describe('plan SVG export', () => {
     expect(svg.match(/<line data-role="frontage-dimension-line"[^>]+>/)?.[0]).toBe(baseline.match(/<line data-role="frontage-dimension-line"[^>]+>/)?.[0]);
   });
 
+  it('reserves full-width Japanese text inside the zone knockout without changing the zone or fixture drawing geometry', () => {
+    const name = '客席側段差解消通路確保区画';
+    const svg = buildPlanSvg(floorplan({ zones: [{ ...zone, name }] }));
+    const baseline = buildPlanSvg(floorplan());
+    const group = svg.match(/<g data-zone-label="1"[\s\S]*?<\/g>/)?.[0] ?? '';
+    const width = Number(group.match(/data-label-screen-width="([^"]+)"/)?.[1]);
+    const text = group.match(/<text[^>]*font-size="([^"]+)"[^>]*>1\. 客席側段差解消通路確保区画<\/text>/);
+    expect(text).toBeTruthy();
+    expect(width).toBeGreaterThanOrEqual(name.length * Number(text?.[1]) + 18);
+    expect(svg.match(/<line data-role="frontage-dimension-line"[^>]+>/)?.[0]).toBe(baseline.match(/<line data-role="frontage-dimension-line"[^>]+>/)?.[0]);
+    expect(svg.match(/data-scale-denominator="[^"]+"/)?.[0]).toBe(baseline.match(/data-scale-denominator="[^"]+"/)?.[0]);
+  });
+
   it('keeps the long project title inside its left cell without changing the drawing contract or scale', () => {
     const longName = '新規旗艦店舗千代田区本店客席厨房改装計画兼空調設備更新計画第一期基本設計図面確認資料総合設計案';
     const svg = buildPlanSvg(floorplan({ project: { ...project, name: longName } }));
@@ -1721,4 +1734,11 @@ it('draws the three independent bench seats with nominal authored gaps',()=>{
   const val=(r:string,k:string)=>Number(r.match(new RegExp(' '+k+'="([^"]+)"'))?.[1]);
   expect(val(seats[0][0],'width')/val(seats[0][0],'height')).toBeCloseTo(480/395,6);
   expect((val(seats[1][0],'x')-val(seats[0][0],'x'))/val(seats[0][0],'width')).toBeCloseTo(500/480,6);
+});
+
+it('draws open shopping-cart frame and separate handle without basket fill',()=>{
+  const p:Fixture={...fixture,id:'cart-test',kind:'custom',phase:'new',name:'PVN901E-C100',assetPresetId:'yamato-pvn901ec100',shapeKey:'shopping-cart-two-tier-empty',placementMode:'floor',width:.521,depth:.571,height:.951,rotation:180};
+  const svg=buildPlanSvg(floorplan({zones:[],fixtures:[p]}));
+  expect(svg.match(/<rect data-role="fixture-pvn901-upper-frame"[^>]+>/g)).toHaveLength(1);
+  expect(svg.match(/<line data-role="fixture-pvn901-handle"[^>]+>/g)).toHaveLength(1);
 });

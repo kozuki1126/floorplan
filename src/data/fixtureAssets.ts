@@ -33,6 +33,14 @@ export const ASSET_CATEGORY_ORDER: AssetCategory[] = ['pos', 'kitchen', 'refrige
 
 export const FIXTURE_ASSET_PRESETS: FixtureAssetPreset[] = [
   {
+    id: 'yamato-pvn901ec100', category: 'display',
+    label: 'PVN901E-C100 ショッピングカート（2段・かごなし）',
+    manufacturer: '大和産業', model: 'PVN901E-C100', kind: 'custom',
+    widthMm: 521, depthMm: 571, heightMm: 951, color: '#a9b0b1',
+    sourceUrl: 'https://yamato-web.com/pages/121',
+    sourceNote: 'メーカー公称521×571×951mm、車輪φ100×32mm。上下支持枠と車輪は独自近似、別売33Lかごは含まない。支持先対象外。かご適合・積載・走行・ネスティング・施工未認証。',
+  },
+  {
     id: 'yamazaki-yb168lwn', category: 'furniture',
     label: 'YB-168L-WN 待合ベンチ（ブラウン・3独立座面）',
     manufacturer: '山崎産業', model: 'YB-168L-WN', kind: 'custom',
@@ -1088,6 +1096,7 @@ export interface AssetRenderProfile {
 }
 
 const ASSET_RENDER_PROFILES: Record<string, AssetRenderProfile> = {
+  'yamato-pvn901ec100': { shapeKey: 'shopping-cart-two-tier-empty', placementMode: 'floor' },
   'yamazaki-yb168lwn': { shapeKey: 'three-seat-plywood-bench', placementMode: 'floor' },
   'yamazaki-yb173lle-min600': { shapeKey: 'stand-support-chair-min600', placementMode: 'floor' },
   'maruzen-mbrc620': { shapeKey: 'bakery-rack-cart-empty', placementMode: 'floor' },

@@ -806,6 +806,9 @@ function fixtureSymbolSvg(fixture: Fixture, sx: (m: number) => number, sy: (m: n
   if (fixture.kind === 'sofa') {
     return [open, `<rect x="${x + inset}" y="${y + inset}" width="${Math.max(1, width - inset * 2)}" height="${Math.max(1, depth - inset * 2)}" rx="${Math.min(width, depth) * 0.14}"/>`, `<line x1="${cx}" y1="${y + inset}" x2="${cx}" y2="${y + depth - inset}"/>`, `<line x1="${x + inset}" y1="${y + depth * 0.3}" x2="${x + width - inset}" y2="${y + depth * 0.3}"/>`, close];
   }
+  if (symbol === 'shopping-cart-two-tier-empty') {
+    return [open,`<rect data-role="fixture-pvn901-upper-frame" x="${x+width*.08}" y="${y+depth*.18}" width="${width*.84}" height="${depth*.68}" rx="${Math.min(width,depth)*.05}"/>`,`<line data-role="fixture-pvn901-handle" x1="${x+width*.08}" y1="${y+depth*.06}" x2="${x+width*.92}" y2="${y+depth*.06}"/>`,close];
+  }
   if (symbol === 'three-seat-plywood-bench') {
     return [open,...[0,500,1000].map(dx=>`<rect data-role="fixture-yb168-seat" x="${x+width*dx/1480}" y="${y}" width="${width*480/1480}" height="${depth}" rx="${Math.min(width,depth)*36/395}"/>`),close];
   }
@@ -1962,11 +1965,18 @@ export function buildPlanSvg(document: FloorplanDocument, options: PlanSvgOption
       || opening.y >= bounds.y + bounds.depth
     ));
     const showSublabel = depthPx >= 54 && !touchesOpening;
-    const labelTextWidth = Math.max(`${index + 1}. ${zone.name}`.length * fontSize * 0.64, showSublabel ? sublabel.length * subFontSize * 0.52 : 0);
+    const labelText = `${index + 1}. ${zone.name}`;
+    // The Latin-width heuristic clipped wide Japanese glyphs outside the
+    // knockout, bypassing the collision policy. Never shrink the older card:
+    // give full-width text and its outline a conservative local allocation.
+    const labelTextWidth = Math.max(labelText.length * fontSize * 0.64,
+      estimateScheduleTextWidth(labelText, fontSize),
+      showSublabel ? Math.max(sublabel.length * subFontSize * 0.52, estimateScheduleTextWidth(sublabel, subFontSize)) : 0);
     const labelWidthPx = labelTextWidth + 18;
     const labelHeightPx = showSublabel ? fontSize + subFontSize + 18 : fontSize * 1.4 + 8;
     const referenceLabel = `${index + 1}. ${zone.name || zoneKindLabel(zone.kind)}`;
-    const referenceWidthPx = Math.max(44, referenceLabel.length * MIN_PRINT_TEXT * 0.6 + 18);
+    const referenceWidthPx = Math.max(44, referenceLabel.length * MIN_PRINT_TEXT * 0.6 + 18,
+      estimateScheduleTextWidth(referenceLabel, MIN_PRINT_TEXT) + 18);
     const referenceHeightPx = 30;
     const placement = placeZoneLabel(
       zone,

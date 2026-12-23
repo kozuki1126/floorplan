@@ -4083,6 +4083,12 @@ function FixturePlanSymbol({ fixture, scale }: { fixture: Fixture; scale: number
     </g>;
   }
 
+  if (symbol === 'shopping-cart-two-tier-empty') {
+    return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
+      <rect x={x+width*.08} y={y+depth*.18} width={width*.84} height={depth*.68} rx={Math.min(width,depth)*.05}/>
+      <line x1={x+width*.08} y1={y+depth*.06} x2={x+width*.92} y2={y+depth*.06}/>
+    </g>;
+  }
   if (symbol === 'three-seat-plywood-bench') {
     return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
       {[0,500,1000].map(dx=><rect key={dx} x={x+width*dx/1480} y={y} width={width*480/1480} height={depth} rx={Math.min(width,depth)*36/395}/>)}
