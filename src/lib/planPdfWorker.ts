@@ -1,5 +1,6 @@
 import { jsPDF } from 'jspdf';
 import { PLAN_SVG_PHYSICAL_SIZE } from './planSvg';
+import type { PdfDimensionLine } from './planPdfVectorDimensions';
 
 export interface A3DrawingPdfMetadata {
   fileId: string;
@@ -93,6 +94,7 @@ export function buildA3DrawingPdfBuffer(
   raster: FlateRgbRaster,
   creationDate: string,
   metadata: A3DrawingPdfMetadata,
+  vectorLines: readonly PdfDimensionLine[] = [],
 ): ArrayBuffer {
   ensureFlateRgbProcessor();
   const pdf = new jsPDF({ unit: 'mm', format: 'a3', orientation: 'landscape', compress: true });
@@ -113,5 +115,10 @@ export function buildA3DrawingPdfBuffer(
     PLAN_SVG_PHYSICAL_SIZE.heightMm,
     'a3-plan-raster',
   );
+  for(const line of vectorLines){
+    pdf.setDrawColor(...line.rgb);
+    pdf.setLineWidth(line.widthMm);
+    pdf.line(line.x1Mm,line.y1Mm,line.x2Mm,line.y2Mm);
+  }
   return pdf.output('arraybuffer');
 }

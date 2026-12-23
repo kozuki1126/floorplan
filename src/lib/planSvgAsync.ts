@@ -112,6 +112,7 @@ export class PlanSvgWorkerClient {
       keywords: string;
       creator: string;
     },
+    vectorDimensionsPreview = false,
   ): Promise<ArrayBuffer> {
     if (this.terminalError) return Promise.reject(this.terminalError);
     const id = this.nextRequestId;
@@ -120,7 +121,7 @@ export class PlanSvgWorkerClient {
       const timeoutId = this.startTimeout(id);
       this.pending.set(id, { kind: 'a3-pdf', startedAt: monotonicNow(), timeoutId, resolve, reject });
       try {
-        this.worker.postMessage({ id, kind: 'a3-pdf', document, options, creationDate, metadata });
+        this.worker.postMessage({ id, kind: 'a3-pdf', document, options, creationDate, metadata, ...(vectorDimensionsPreview?{vectorDimensionsPreview:true}:{}) });
       } catch (error) {
         this.pending.delete(id);
         clearTimeout(timeoutId);
@@ -305,6 +306,7 @@ export async function buildDrawingPdfAsync(
     keywords: string;
     creator: string;
   },
+  vectorDimensionsPreview = false,
 ): Promise<Blob> {
   const startedAt = monotonicNow();
   if (typeof window === 'undefined' || typeof Worker === 'undefined') {
@@ -324,7 +326,7 @@ export async function buildDrawingPdfAsync(
   try {
     const client = planSvgWorkerClient();
     try {
-      const buffer = await client.buildDrawingPdf(document, options, creationDate, metadata);
+      const buffer = await client.buildDrawingPdf(document, options, creationDate, metadata, vectorDimensionsPreview);
       return new Blob([buffer], { type: 'application/pdf' });
     } catch (cause) {
       discardSharedClient(client);

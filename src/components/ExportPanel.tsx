@@ -14,6 +14,7 @@ import type { FloorplanDocument, ValidationResult } from '../types';
 import {
   downloadBlob,
   drawingPdfBlob,
+  drawingPdfVectorPreviewBlob,
   dxfBlob,
   fileStem,
   fixturesCsvBlob,
@@ -153,6 +154,12 @@ export function ExportPanel({ readOnly = false, document: doc, activeLevelId, va
       icon: <FileText size={15} />,
       note: '標準尺度・100%印刷用（規格適合未認証）',
       handler: run('A3設計図PDF', async () => downloadBlob(await drawingPdfBlob(doc, levelOptions), `${drawingStem()}_A3.pdf`)),
+    },
+    {
+      label: 'A3寸法線ベクターPDF（試作）',
+      icon: <FileText size={15} />,
+      note: '矩形外形の寸法線のみベクター・文字は画像・正本ではない',
+      handler: run('A3寸法線ベクターPDF（試作）', async () => downloadBlob(await drawingPdfVectorPreviewBlob(doc, levelOptions), `${drawingStem()}_A3_vector-preview.pdf`)),
     },
     {
       label: 'PDFレポート',

@@ -1,10 +1,12 @@
-import { deflateSync } from 'node:zlib';
+import { deflateSync, inflateSync } from 'node:zlib';
 import { describe, expect, it } from 'vitest';
 import round14FixtureJson from '../../evidence/round14/fixtures/round14-34-zone.floorplan.json?raw';
 import { pdfArtifactLineage } from './exporters';
 import { buildA3DrawingPdfBuffer } from './planPdfWorker';
 import { buildPlanSvg } from './planSvg';
 import { buildPlanSvgAsync } from './planSvgAsync';
+import { parseSvg } from './svgCanvasRenderer';
+import { splitOverallDimensionsForPdf } from './planPdfVectorDimensions';
 import { parseDocument } from './storage';
 
 // One opaque #fcfbf7 pixel, zlib-deflated as the Worker produces it.
@@ -80,4 +82,32 @@ describe('Round14 34-zone export contract', () => {
     expect(pdfText).toMatch(/\/Subtype \/Image[\s\S]*?\/Width 1[\s\S]*?\/Height 1[\s\S]*?\/ColorSpace \/DeviceRGB[\s\S]*?\/BitsPerComponent 8[\s\S]*?\/Filter \/FlateDecode/);
     expect(pdfText).not.toContain('/SMask');
   });
+});
+
+it('splits actual plan dimension strokes exactly once and emits native PDF paths at physical page coordinates',()=>{
+  const document=parseDocument(round14FixtureJson)!;
+  const root=parseSvg(buildPlanSvg(document,{levelId:'level_ground',drawingScaleMode:'jis'}));
+  const snapshot=JSON.stringify(root),split=splitOverallDimensionsForPdf(root);
+  expect(split).not.toBeNull();expect(split!.vectorLines).toHaveLength(10);
+  expect(JSON.stringify(root)).toBe(snapshot);
+  expect(split!.rasterRoot.children.some(n=>n.attributes['data-role']==='overall-dimensions')).toBe(false);
+  expect(split!.rasterRoot.children.some(n=>n.attributes['data-role']==='frontage-dimension')).toBe(true);
+  expect(split!.rasterRoot.children.some(n=>n.attributes['data-role']==='depth-dimension')).toBe(true);
+  const originalGroup=root.children.find(n=>n.attributes['data-role']==='overall-dimensions')!;
+  expect(splitOverallDimensionsForPdf({...root,children:root.children.map(n=>n===originalGroup?{...n,attributes:{...n.attributes,transform:'translate(1 0)'}}:n)})).toBeNull();
+  const metadata={fileId:'1234567890abcdef1234567890abcdef',title:'Hybrid dimension test preview',subject:'not a certified drawing',keywords:'preview-only',creator:'floorplan test'};
+  const date="D:20260810000000+00'00'";
+  const pdf=Buffer.from(buildA3DrawingPdfBuffer(ONE_PIXEL_RASTER,date,metadata,split!.vectorLines));
+  expect(Buffer.from(buildA3DrawingPdfBuffer(ONE_PIXEL_RASTER,date,metadata,split!.vectorLines))).toEqual(pdf);
+  const latin=pdf.toString('latin1'),id=latin.match(/\/Contents\s+(\d+)\s+0\s+R/)?.[1];
+  expect(id).toBeTruthy();
+  const object=latin.match(new RegExp(`(?:^|\\n)${id} 0 obj\\s*<<[\\s\\S]*?\\/Length (\\d+)[\\s\\S]*?stream\\r?\\n`));
+  expect(object).not.toBeNull();
+  const start=object!.index!+object![0].length,page=inflateSync(pdf.subarray(start,start+Number(object![1]))).toString('ascii');
+  const strokes=Array.from(page.matchAll(/(-?[\d.]+) (-?[\d.]+) m\s+(-?[\d.]+) (-?[\d.]+) l\s+S\b/g));
+  expect(strokes).toHaveLength(10);
+  expect(page.indexOf('/I0 Do')).toBeGreaterThanOrEqual(0);
+  expect(page.indexOf('/I0 Do')).toBeLessThan(strokes[0]!.index!);
+  const pt=72/25.4;
+  strokes.forEach((m,i)=>{const line=split!.vectorLines[i]!;const expected=[line.x1Mm*pt,(297-line.y1Mm)*pt,line.x2Mm*pt,(297-line.y2Mm)*pt];expected.forEach((n,j)=>expect(Number(m[j+1])).toBeCloseTo(n,2));});
 });

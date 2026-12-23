@@ -128,7 +128,7 @@ function deterministicHexId(document: FloorplanDocument, discriminator = 'docume
   return hashes.map((hash) => hash.toString(16).padStart(8, '0')).join('');
 }
 
-export type PdfArtifactProfile = 'a3-jis-plan' | 'a3-fit-reference' | 'a4-level-report' | 'a4-building-report';
+export type PdfArtifactProfile = 'a3-vector-dimensions-preview' | 'a3-jis-plan' | 'a3-fit-reference' | 'a4-level-report' | 'a4-building-report';
 
 export interface PdfArtifactLineage {
   projectId: string;
@@ -171,6 +171,7 @@ export function pdfArtifactLineage(
     ? 'JIS-aligned architectural concept drawing; not a certified construction document'
     : drawingProfile === 'a3-fit-reference'
       ? 'Not-to-scale reference plan drawing'
+      : drawingProfile === 'a3-vector-dimensions-preview' ? 'Derived A3 concept drawing; only dimension strokes are vector; text and others remain raster, not certified'
       : buildingScope ? 'Whole-building coordinated report' : 'Level plan report';
   const subject = `${purpose}; profile=${drawingProfile}; projectId=${document.project.id}; levelId=${levelId}; drawingNumber=${drawingNumber}; revision=${document.updatedAt}`;
   return {
@@ -1069,6 +1070,17 @@ export async function drawingPdfBlob(
     PLAN_SVG_PHYSICAL_SIZE.heightMm,
   );
   return pdf.output('blob');
+}
+
+/** Separate derived PDF: only known rectangular overall dimension strokes
+ * are native PDF paths. Text, other geometry and underlays remain raster.
+ */
+export async function drawingPdfVectorPreviewBlob(floorplan: FloorplanDocument, options: PlanSvgOptions = {}):Promise<Blob>{
+  const drawingOptions:PlanSvgOptions={...options,drawingScaleMode:'jis'};
+  const lineage=pdfArtifactLineage(floorplan,'a3-vector-dimensions-preview',drawingOptions.levelId);
+  return buildDrawingPdfAsync(floorplan,drawingOptions,pdfCreationDate(floorplan.updatedAt),{
+    fileId:lineage.fileId,title:lineage.title,subject:lineage.subject,keywords:lineage.keywords,creator:'floorplan v3.0',
+  },true);
 }
 
 export async function pdfBlob(

@@ -2,6 +2,7 @@
 
 import { buildPlanSvg, PLAN_SVG_FONT_FAMILY, PLAN_SVG_SIZE } from './planSvg';
 import { buildA3DrawingPdfBuffer, rgbaToRgb } from './planPdfWorker';
+import { splitOverallDimensionsForPdf } from './planPdfVectorDimensions';
 import type { PlanExportWorkerRequest, PlanExportWorkerResponse } from './planSvgWorkerProtocol';
 import { collectImageHrefs, parseSvg, renderSvgToContext } from './svgCanvasRenderer';
 
@@ -77,7 +78,12 @@ workerScope.onmessage = async (event: MessageEvent<PlanExportWorkerRequest>) => 
     const rasterStartedAt = performance.now();
     // Chromium cannot decode image/svg+xml via createImageBitmap, so the Worker
     // interprets its own generated drawing directly (see svgCanvasRenderer).
-    const root = parseSvg(svg);
+    const previewSvg=request.vectorDimensionsPreview
+      ? svg.replace('>初期検討用図面（施工・申請用途不可）</text>', '>寸法線ベクター試作（正本・施工・申請不可）</text>') : svg;
+    const parsedRoot=parseSvg(previewSvg);
+    const split=request.vectorDimensionsPreview?splitOverallDimensionsForPdf(parsedRoot):null;
+    if(request.vectorDimensionsPreview && !split)throw new Error('矩形外形の直線寸法のみベクター試作に対応します。通常のA3 PDFをご利用ください。');
+    const root=split?.rasterRoot??parsedRoot;
     const images = await decodeRasterImages(collectImageHrefs(root));
     const canvas = new OffscreenCanvas(
       Math.round(PLAN_SVG_SIZE.width * 2.4),
@@ -110,7 +116,7 @@ workerScope.onmessage = async (event: MessageEvent<PlanExportWorkerRequest>) => 
     };
 
     const pdfStartedAt = performance.now();
-    const buffer = buildA3DrawingPdfBuffer({ width: canvas.width, height: canvas.height, flateRgb }, request.creationDate, request.metadata);
+    const buffer = buildA3DrawingPdfBuffer({ width: canvas.width, height: canvas.height, flateRgb }, request.creationDate, request.metadata, split?.vectorLines??[]);
     const pdfDurationMs = performance.now() - pdfStartedAt;
     const response: PlanExportWorkerResponse = {
       id,

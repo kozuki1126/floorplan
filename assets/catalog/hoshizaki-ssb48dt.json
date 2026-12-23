@@ -1,0 +1,14 @@
+{
+ "schemaVersion":1,"assetId":"hoshizaki-ssb48dt","revision":"0.1.0","manufacturer":"ホシザキ","model":"SSB-48DT","category":"refrigeration","status":"candidate-unintegrated",
+ "dimensionsMm":{"width":485,"depth":450,"height":1410},
+ "dimensionDefinition":"Manufacturer-listed exterior envelope. Closed illustrative doors do not establish operating clearance.",
+ "coordinateSystem":{"unit":"meter","blenderUp":"+Z","blenderFront":"-Y","gltfUp":"+Y","gltfFront":"+Z","anchor":"footprint-centered-bottom"},
+ "source":{"url":"https://www.hoshizaki.co.jp/p/ssb/ssb-48dt.html","lineupUrl":"https://www.hoshizaki.co.jp/p/ssb/lineup.html","checkedDate":"2026-12-23","evidenceType":"manufacturer-product-specification","verifiedFields":["manufacturer","model","dimensionsMm","doorType","powerSupply","ratedVolumeL"],"drawingStatus":"Individual drawing link inaccessible; no subdimensions certified."},
+ "features":{"doorType":"sliding","powerSupply":{"phase":1,"voltageV":100,"frequencyHz":[50,60]},"ratedVolumeL":136,"coolingVolumeL":152,"glassRepresentation":"two closed illustrative panels; alpha blend only; no refrigerated simulation"},
+ "placement":{"mode":"floor","serviceClearanceMm":null,"utilityConnectorPositions":null,"doorOperatingClearance":null,"installationCertified":false},
+ "fidelity":{"dimensions":"manufacturer-listing-verified","appearance":"original-illustrative-unverified","installation":"unverified"},
+ "rights":{"geometry":"Independent procedural model; no manufacturer CAD or drawings embedded.","textures":"None; original numeric PBR constants.","thirdPartyImages":false,"manufacturerLogo":false,"manufacturerEndorsement":false,"distributionReview":"candidate original geometry only; release review pending"},
+ "unverified":["glass panel count/style and exact dimensions","actual shelf count and positions","base and cooling compartment details","vent layout","door operating motion","cable and service clearance","installed refrigeration performance"],
+ "qaTargets":{"envelopeToleranceMm":1,"maxTriangles":12000,"maxFileBytes":1048576,"maxMaterials":5,"roundTripImport":true,"lodTriangles":{"near":12000,"mid":3000,"far":500},"glassAlphaMode":"BLEND","illustrativeGlassPanelCount":2},
+ "integration":{"app":false,"renderReview":false,"drawingOutput":false}
+}

@@ -14,6 +14,7 @@ export interface DrawingPdfWorkerRequest {
   document: FloorplanDocument;
   options: PlanSvgOptions;
   creationDate: string;
+  vectorDimensionsPreview?: boolean;
   metadata: {
     fileId: string;
     title: string;
