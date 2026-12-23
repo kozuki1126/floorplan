@@ -1642,7 +1642,13 @@ export async function wallElevationPdfBlob(floorplan:FloorplanDocument,levelId:s
       if(page.split){
         pdf.setDrawColor(34,34,34);
         for(const l of page.split.lines){pdf.setLineWidth(l.width);pdf.line(l.x1,l.y1,l.x2,l.y2);}
-        for(const r of page.split.rects){pdf.setLineWidth(r.width);if(r.paint==='FD'){if(r.fill==='white')pdf.setFillColor(255,255,255);else pdf.setFillColor(34,34,34);}pdf.rect(r.x,r.y,r.w,r.h,r.paint);}
+        for(const r of page.split.rects){
+          if(r.stroke==='mount-outline')pdf.setDrawColor(51,68,85);else pdf.setDrawColor(34,34,34);
+          pdf.setLineDashPattern(r.dash??[],0);
+          pdf.setLineWidth(r.width);if(r.paint==='FD'){if(r.fill==='white')pdf.setFillColor(255,255,255);else pdf.setFillColor(34,34,34);}
+          pdf.rect(r.x,r.y,r.w,r.h,r.paint);
+        }
+        pdf.setLineDashPattern([],0);
       }
     }finally{URL.revokeObjectURL(url);}
   }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Fixture, Level, Opening, Wall } from '../types';
-import { applyFixturePatch, findSupportFixture, fixtureMountingHeight, fixturePlacementBaseElevation, isValidFixtureSupport, normalizeFixtureSupportGraph, hasValidWallFixtureHost, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureWallGap } from './fixturePlacement';
+import { applyFixturePatch, findSupportFixture, fixtureMountingHeight, fixturePlacementBaseElevation, isValidFixtureSupport, normalizeFixtureSupportGraph, hasValidWallFixtureHost, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureWallGap, planFloorFixtureReferenceAlignment } from './fixturePlacement';
 
 function makeFixture(patch: Partial<Fixture> & Pick<Fixture, 'id'>): Fixture {
   const { id, ...rest } = patch;
@@ -296,5 +296,25 @@ describe('floor fixture explicit wall face gap',()=>{
     const child=makeFixture({id:'child',supportFixtureId:fixture.id});expect(planFloorFixtureWallGap(fixture,[fixture,child],wall,50)).toBeNull();
     for(const patch of [{phase:'demolish' as const},{levelId:'elsewhere'},{id:'za-wall-generated'},{baseOffset:.1}])expect(planFloorFixtureWallGap(fixture,[fixture],{...wall,...patch},50)).toBeNull();
     expect(planFloorFixtureWallGap(fixture,[fixture],wall,-10)).toBeNull();
+  });
+});
+
+
+describe('explicit floor fixture reference datum alignment',()=>{
+  const item=makeFixture({id:'moving',x:2.1235,y:3.4565,width:1.2,depth:.8,rotation:30});
+  const reference=makeFixture({id:'datum',x:5,y:6,width:.8,depth:.5,rotation:60,locked:true});
+  it('aligns exact rotated extremities and centers on only the specified axis',()=>{
+    const rx=.4*Math.cos(Math.PI/3)+.25*Math.sin(Math.PI/3),ix=.6*Math.cos(Math.PI/6)+.4*Math.sin(Math.PI/6);
+    const ry=.4*Math.sin(Math.PI/3)+.25*Math.cos(Math.PI/3),iy=.6*Math.sin(Math.PI/6)+.4*Math.cos(Math.PI/6);
+    for(const [datum,expected,axis] of [['x-min',5.4-rx+ix-.6,'x'],['x-max',5.4+rx-ix-.6,'x'],['y-min',6.25-ry+iy-.4,'y'],['y-max',6.25+ry-iy-.4,'y'],['x-center',4.8,'x'],['y-center',5.85,'y']] as const){
+      const patch=planFloorFixtureReferenceAlignment(item,[item,reference],reference,datum)!;
+      expect(Object.keys(patch)).toEqual([axis]);expect(patch[axis]).toBeCloseTo(expected,12);
+    }
+  });
+  it('rejects self, cross-floor, non-floor, demolished datum, and supported/locked movers',()=>{
+    for(const datum of [item,{...reference,levelId:'other'}, {...reference,placementMode:'surface' as const},{...reference,phase:'demolish' as const}])expect(planFloorFixtureReferenceAlignment(item,[item,datum],datum,'x-center')).toBeNull();
+    const child=makeFixture({id:'child',supportFixtureId:item.id});
+    expect(planFloorFixtureReferenceAlignment(item,[item,reference,child],reference,'x-center')).toBeNull();
+    expect(planFloorFixtureReferenceAlignment({...item,locked:true},[item,reference],reference,'x-center')).toBeNull();
   });
 });

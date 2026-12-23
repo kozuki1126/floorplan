@@ -20,7 +20,7 @@ import type {
   ZoneKind,
 } from '../types';
 import { formatArea, zoneArea } from '../lib/geometry';
-import { FLOOR_WALL_GAPS_MM, canPreciselyNudgeFixture, fixturePlacementBaseElevation, fixturePlacementMode, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable } from '../lib/fixturePlacement';
+import { FLOOR_WALL_GAPS_MM, isFloorFixtureAlignmentReference, type FloorFixtureReferenceDatum, canPreciselyNudgeFixture, fixturePlacementBaseElevation, fixturePlacementMode, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable } from '../lib/fixturePlacement';
 import { createZoneShapePreset2D, type ZoneShapePreset2D } from '../lib/zoneShapePresets2D';
 import { LengthInput } from './LengthInput';
 import { formatLengthInput, type LengthInputUnit } from '../lib/units';
@@ -92,6 +92,7 @@ interface InspectorProps {
   onSelectSupportFixture?: (childId: string, supportId: string) => void;
   onChangeFixtureSupport?: (childId: string, targetId: string | null) => void;
   onChangeFixtureWallHost?: (fixtureId: string, wallId: string | null) => void;
+  onFloorFixtureReferenceAlign?: (fixtureId:string,referenceId:string,datum:FloorFixtureReferenceDatum)=>void;
   onFloorFixtureWallGap?: (fixtureId:string,wallId:string,gapMm:number)=>void;
   onPreciseFixtureNudge?: (id:string,axis:'x'|'y',millimeters:number) => void;
   onChangeWallMountElevation?: (fixtureId:string,value:number|null) => void;
@@ -134,6 +135,7 @@ export function Inspector({
   onChangeWallMountElevation: commitChangeWallMountElevation,
   onPreciseFixtureNudge: commitPreciseFixtureNudge,
   onFloorFixtureWallGap: commitFloorFixtureWallGap,
+  onFloorFixtureReferenceAlign: commitFloorFixtureReferenceAlign,
   storeyHeight,
   onBulkAlign: commitBulkAlign,
   onBulkLock: commitBulkLock,
@@ -178,6 +180,7 @@ export function Inspector({
   const onRepeatFurniture = guardMutation(commitRepeatFurniture);
   const onChangeFixtureSupport = guardMutation(commitChangeFixtureSupport);
   const onChangeFixtureWallHost = guardMutation(commitChangeFixtureWallHost);
+  const onFloorFixtureReferenceAlign = guardMutation(commitFloorFixtureReferenceAlign);
   const onFloorFixtureWallGap = guardMutation(commitFloorFixtureWallGap);
   const onPreciseFixtureNudge = guardMutation(commitPreciseFixtureNudge);
   const onChangeWallMountElevation = guardMutation(commitChangeWallMountElevation);
@@ -195,6 +198,10 @@ export function Inspector({
   const openingHostLocked = Boolean(openingHostWall?.locked);
   const openingEffectivelyLocked = Boolean(opening?.locked || openingHostLocked);
   const [repeatCount, setRepeatCount] = useState(3);
+  const [floorReferenceId,setFloorReferenceId]=useState('');
+  const [floorReferenceDatum,setFloorReferenceDatum]=useState<FloorFixtureReferenceDatum>('x-center');
+  const floorReferences=fixture?fixtures.filter(reference=>isFloorFixtureAlignmentReference(fixture,reference)):[];
+  const chosenFloorReference=floorReferences.find(reference=>reference.id===floorReferenceId);
   const [floorGapWallId,setFloorGapWallId]=useState('');
   const [floorWallGapMm,setFloorWallGapMm]=useState(50);
   const floorGapWalls=fixture?walls.filter(wall=>wall.levelId===fixture.levelId&&wall.phase!=='demolish'&&!wall.id.startsWith('za-wall-')):[];
@@ -739,6 +746,25 @@ export function Inspector({
               </label>
               <button type="button" className="secondary" disabled={!chosenFloorGapWall} onClick={()=>chosenFloorGapWall&&onFloorFixtureWallGap(fixture.id,chosenFloorGapWall.id,floorWallGapMm)}>壁面離れを合わせる</button>
               <small className="hint">現在側へ壁に垂直移動。回転・寸法は維持し、回転した外形の最も近い点を基準にします。壁端を越える場合は不可。開口・他什器・施工離隔の確認ではありません。</small>
+            </fieldset>
+          )}
+          {commitFloorFixtureReferenceAlign&&fixturePlacementMode(fixture)==='floor'&&floorReferences.length>0&&(
+            <fieldset className="property-fields" disabled={readOnly||selectedCount>1||!canPreciselyNudgeFixture(fixture,fixtures)}>
+              <label className="field"><span>整列基準什器</span>
+                <select aria-label="整列基準什器" value={chosenFloorReference?.id??''} onChange={event=>setFloorReferenceId(event.target.value)}>
+                  <option value="">基準什器を選択</option>
+                  {floorReferences.map(reference=><option key={reference.id} value={reference.id}>{reference.name}（中心 X{mm(reference.x+reference.width/2)} / Y{mm(reference.y+reference.depth/2)}mm / {reference.id.slice(-6)}）</option>)}
+                </select>
+              </label>
+              <label className="field"><span>整列方法</span>
+                <select aria-label="什器整列方法" value={floorReferenceDatum} onChange={event=>setFloorReferenceDatum(event.target.value as FloorFixtureReferenceDatum)}>
+                  <option value="x-center">X中心</option><option value="y-center">Y中心</option>
+                  <option value="x-min">左端（最小X）</option><option value="x-max">右端（最大X）</option>
+                  <option value="y-min">上端（最小Y）</option><option value="y-max">下端（最大Y）</option>
+                </select>
+              </label>
+              <button type="button" className="secondary" disabled={!chosenFloorReference} onClick={()=>chosenFloorReference&&onFloorFixtureReferenceAlign(fixture.id,chosenFloorReference.id,floorReferenceDatum)}>基準什器に整列</button>
+              <small className="hint">回転後の外形の端または中心を図面軸1方向だけで揃えます。基準什器と回転・寸法は不変です。重なりや設置安全性は別途確認してください。</small>
             </fieldset>
           )}
           <label className="field">

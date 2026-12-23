@@ -59,6 +59,7 @@ import {
   createCeilingSlabGeometry,
   createCandidateCompilationScene,
   createFastFixtureBatch,
+  createSanitaryEnvelopeGeometry,
   createFastDiningTableGeometry,
   isKnownMeasuredChairProxy,
   setFastFixtureFrontIndicatorsVisible,
@@ -2217,6 +2218,28 @@ describe('ThreePreview production LOD', () => {
     expect(imported.position.y).toBeCloseTo(3.5);
     expect(imported.position.z).toBeCloseTo(5 + 0.5 - project.depth / 2);
     disposeTree(modelRoot);
+  });
+
+  it('uses bounded measured sanitary proxies without a fictitious tank or unsupported vessel admission',()=>{
+    const project=createDefaultProject('restaurant');
+    const support={...createFixture('counter',1,1,'active'),id:'sanitary-support',x:1,y:1,width:1.5,depth:1,height:.85,placementMode:'floor' as const};
+    const basin={...createFixture('washbasin',1.2,1.2,'active'),id:'basin',x:1.2,y:1.2,width:.4,depth:.4,height:.125,placementMode:'surface' as const,supportFixtureId:support.id,assetPresetId:'toto-ls705-nw1',shapeKey:'washbasin-vessel' as const};
+    const toilet={...createFixture('toilet',3,3,'active'),id:'toilet',width:.4,depth:.65,height:.542,placementMode:'floor' as const,assetPresetId:'lixil-ybc-s40s-dv-s826-bw1',shapeKey:'toilet-tankless-closed' as const};
+    for(const shape of ['washbasin-vessel','toilet-tankless-closed'] as const){
+      const geo=createSanitaryEnvelopeGeometry(shape,true,16);expect(geo.boundingBox!.min.toArray()).toEqual([-.5,-.5,-.5]);expect(geo.boundingBox!.max.toArray()).toEqual([.5,.5,.5]);geo.dispose();
+    }
+    const batch=createFastFixtureBatch([support,basin,toilet],project);
+    const meshes=batch.children.filter(o=>o instanceof THREE.InstancedMesh&&o.userData.fastSanitaryEnvelopeShape) as THREE.InstancedMesh[];
+    expect(meshes.map(m=>m.userData.fastSanitaryEnvelopeShape)).toEqual(['washbasin-vessel','toilet-tankless-closed']);
+    const matrix=new THREE.Matrix4();meshes[0].getMatrixAt(0,matrix);expect(new THREE.Vector3().setFromMatrixPosition(matrix).y).toBeCloseTo(.9125);
+    expect(setProceduralFixtureProxyVisibility(batch,basin.id,false)).toBe(true);meshes[0].getMatrixAt(0,matrix);expect(matrix.determinant()).toBe(0);
+    expect(setProceduralFixtureProxyVisibility(batch,basin.id,true)).toBe(true);expect(meshes[0].userData.hiddenFixtureIds).toEqual([]);
+    const unsupported=createFastFixtureBatch([{...basin,supportFixtureId:undefined},toilet],project);
+    expect(unsupported.children.some(o=>o.userData.fastSanitaryEnvelopeShape==='washbasin-vessel')).toBe(false);
+    expect((unsupported.getObjectByName('Fixture_FastBatch_Bodies') as THREE.InstancedMesh).userData.fixtureIds).toContain('basin');
+    const capped=createFastFixtureBatch(Array.from({length:30},(_,i)=>({...toilet,id:'closed-'+i})),project);
+    const closed=capped.children.find(o=>o.userData.fastSanitaryEnvelopeShape==='toilet-tankless-closed') as THREE.InstancedMesh;expect(closed.count).toBe(24);
+    disposeTree(batch);disposeTree(unsupported);disposeTree(capped);
   });
 
   it('renders fast fixture bodies unlit and keeps front cues aligned with all cardinal 2D rotations', () => {
@@ -7381,6 +7404,8 @@ describe('published native-scale original model assets', () => {
     ['', 'storeexpress-61-809-53-2-white-v0.1.0-near.glb', 'storeexpress-61-809-53-2-white', .9, .45, .92, 'floor'],
     ['', 'toto-ls705-nw1-v0.1.1-far.glb', 'toto-ls705-nw1', .4, .4, .125, 'surface'],
     ['', 'toto-ls705-nw1-v0.1.1-near.glb', 'toto-ls705-nw1', .4, .4, .125, 'surface'],
+    ['', 'lixil-ybc-s40s-dv-s826-bw1-v0.1.0-far.glb', 'lixil-ybc-s40s-dv-s826-bw1', .4, .65, .542, 'floor'],
+    ['', 'lixil-ybc-s40s-dv-s826-bw1-v0.1.0-near.glb', 'lixil-ybc-s40s-dv-s826-bw1', .4, .65, .542, 'floor'],
   ] as const)('authenticates archived %s / %s and retains native scale', async (archive, member, presetId, width, depth, height, placementMode) => {
     const explicitRevision=/-v(\d+\.\d+\.\d+)-(?:near|far)\.glb$/.exec(member)?.[1];
     const buffer = archive ? await originalGlb(archive, member) : await (await getBuiltinAssetBlob(builtinAssetForPreset(presetId,member.endsWith('-near.glb')?'near':'far',explicitRevision)!.storageKey))!.arrayBuffer();
@@ -7431,7 +7456,7 @@ describe('published native-scale original model assets', () => {
         expect((base.material as THREE.MeshLambertMaterial).emissive.getHex()).toBe(0);
         expect(base.geometry.getAttribute('color')).toBe(before.get(base)!.geometry.getAttribute('color'));
       }
-      expect(imported.userData.fastBuiltinDraws).toBe(presetId==='hoshizaki-hr75bt3'&&manifest?.lod==='far'?4:({ 'hoshizaki-hr75bt3':25, 'maruzen-m822e':15, 'tanico-tre-pr-150':2, 'tanico-tre-wt180nb':2, 'hoshizaki-ssb48dt':26, 'maruzen-bsm1-126rn':3, 'ikea-sandsberg-09420394-black':3, 'ikea-sandsberg-chair-80605430-black':3, 'teraoka-web3800p-g3-customer104':4, 'hoshizaki-rts120std':6, 'okamura-63y6am-za75':1, 'tanico-tic-a2cpi':4, 'ikea-norden-70422394-white-one-leaf':2, 'storeexpress-61-809-53-2-white':3, 'toto-ls705-nw1':1 })[presetId]);
+      expect(imported.userData.fastBuiltinDraws).toBe(presetId==='hoshizaki-hr75bt3'&&manifest?.lod==='far'?4:({ 'hoshizaki-hr75bt3':25, 'maruzen-m822e':15, 'tanico-tre-pr-150':2, 'tanico-tre-wt180nb':2, 'hoshizaki-ssb48dt':26, 'maruzen-bsm1-126rn':3, 'ikea-sandsberg-09420394-black':3, 'ikea-sandsberg-chair-80605430-black':3, 'teraoka-web3800p-g3-customer104':4, 'hoshizaki-rts120std':6, 'okamura-63y6am-za75':1, 'tanico-tic-a2cpi':4, 'ikea-norden-70422394-white-one-leaf':2, 'storeexpress-61-809-53-2-white':3, 'toto-ls705-nw1':1, 'lixil-ybc-s40s-dv-s826-bw1':3 })[presetId]);
       expect(imported.userData.fastBuiltinTransparentMeshes).toBe(presetId==='hoshizaki-ssb48dt'||presetId==='hoshizaki-rts120std'?2:0);
       expect(imported.userData.fastBuiltinRenderTriangles).toBe(presetId==='hoshizaki-ssb48dt'?272:presetId==='hoshizaki-rts120std'?308:imported.userData.importedAssetRenderedTriangleCount);
       expect(imported.userData.fastBuiltinBytes).toBe(buffer.byteLength);

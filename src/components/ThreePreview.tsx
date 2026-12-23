@@ -2746,6 +2746,7 @@ const FAST_BUILTIN_PREVIEW_SPECS = Object.freeze([
   { presetId: 'ikea-norden-70422394-white-one-leaf', lod: 'far' as const, revision: '0.1.1', triangles: 360, draws: 2 },
   { presetId: 'storeexpress-61-809-53-2-white', lod: 'far' as const, revision: '0.1.0', triangles: 368, draws: 3 },
   { presetId: 'toto-ls705-nw1', lod: 'far' as const, revision: '0.1.1', triangles: 384, draws: 1 },
+  { presetId: 'lixil-ybc-s40s-dv-s826-bw1', lod: 'far' as const, revision: '0.1.0', triangles: 372, draws: 3 },
 ]);
 
 /** Only a canonical linked bundled asset can request an optional fast preview; document metadata
@@ -3186,7 +3187,10 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
   const allocatedStructuralSignatureRef = useRef(structuralSignature);
   if (releasedQualityStateKey === qualityStateKey) allocatedStructuralSignatureRef.current = structuralSignature;
   const allocatedStructuralSignature = allocatedStructuralSignatureRef.current;
-  const fixtureGeometrySignature = useMemo(() => JSON.stringify(fixtures.map(({ id, levelId, kind, width, depth, height, color, assetPresetId, shapeKey, fixtureTypeId, supportFixtureId, placementMode, wallMountBaseElevation }) => ({ id, levelId, kind, width, depth, height, color, assetPresetId, shapeKey, fixtureTypeId, supportFixtureId, placementMode, wallMountBaseElevation }))), [fixtures]);
+  const fixtureGeometrySignature = useMemo(() => JSON.stringify(fixtures.map(fixture => {
+    const { id, levelId, kind, width, depth, height, color, assetPresetId, shapeKey, fixtureTypeId, supportFixtureId, placementMode, wallMountBaseElevation }=fixture;
+    return { id, levelId, kind, width, depth, height, color, assetPresetId, shapeKey, fixtureTypeId, supportFixtureId, placementMode, wallMountBaseElevation, sanitaryProxy:knownMeasuredSanitaryProxy(fixture,fixtures) };
+  })), [fixtures]);
   const keyboardSelections = useMemo(
     () => selectable3DEntities(activeLevelId, zones, fixtures, obstacles, walls, openings, ceilings, effectiveViewSettings.layers),
     [activeLevelId, zones, fixtures, obstacles, walls, openings, ceilings, effectiveViewSettings.layers],
@@ -5553,6 +5557,12 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
 
   const focusableFixture=interactionMode==='viewing'&&!overviewLock&&cameraPreset!=='walk'&&viewSettings.layers.fixtures&&selection?.type==='fixture'
     ?fixtures.find(f=>f.id===selection.id&&f.levelId===activeLevelId):undefined;
+  useEffect(()=>{
+    const canvas=rendererRef.current?.domElement;
+    if(canvas&&canvas.dataset.selectionFitFixtureId&&canvas.dataset.selectionFitFixtureId!==focusableFixture?.id){
+      delete canvas.dataset.selectionFitFixtureId;delete canvas.dataset.selectionFitContainsBounds;
+    }
+  },[focusableFixture?.id]);
   const focusSelectedFixture=()=>{
     const camera=cameraRef.current,controls=controlsRef.current;
     if(!camera||!controls||!focusableFixture)return;
@@ -11344,8 +11354,33 @@ export function isKnownMeasuredChairProxy(fixture: Fixture): boolean {
   return near(fixture.width,width)&&near(fixture.depth,depth)&&near(fixture.height??FIXTURE_KINDS.chair.height,height);
 }
 
-/** Up to seven draw units per level: ordinary body/outline, four shared semantic furniture
- * batches and the editing-only front cue. Excess enriched items remain boxes. */
+type SanitaryEnvelopeShape='washbasin-vessel'|'toilet-tankless-closed';
+/** Unit envelope proxy, not manufacturer appearance or plumbing. Closed toilet has no
+ * separate cistern or open bowl; basin has a simple open well and no fittings. */
+export function createSanitaryEnvelopeGeometry(shape:SanitaryEnvelopeShape,centered=false,segments=32):THREE.BufferGeometry{
+  const points=shape==='washbasin-vessel'
+    ?[[0,0],[.33,0],[.43,.25],[.5,.85],[.5,1],[.42,1],[.39,.82],[.29,.22],[0,.22]]
+    :[[0,0],[.31,0],[.40,.16],[.45,.48],[.5,.72],[.48,.90],[.43,.98],[.34,1],[0,1]];
+  const geometry=new THREE.LatheGeometry(points.map(([r,y])=>new THREE.Vector2(r,y)),segments);
+  if(centered)geometry.translate(0,-.5,0);
+  const normal=geometry.getAttribute('normal'),colors=new Float32Array(normal.count*3);
+  for(let i=0;i<normal.count;i++){const shade=.76+.24*Math.max(0,normal.getY(i));colors.set([shade,shade,shade],i*3);}
+  geometry.setAttribute('color',new THREE.BufferAttribute(colors,3));geometry.computeBoundingBox();return geometry;
+}
+function knownMeasuredSanitaryProxy(fixture:Fixture,fixtures:Fixture[]):SanitaryEnvelopeShape|null{
+  const vessel=fixture.assetPresetId==='toto-ls705-nw1'&&fixture.kind==='washbasin';
+  const toilet=fixture.assetPresetId==='lixil-ybc-s40s-dv-s826-bw1'&&fixture.kind==='toilet';
+  if(!vessel&&!toilet)return null;
+  const manifest=builtinManifestForPreset(fixture.assetPresetId!,'far',vessel?'0.1.1':'0.1.0');
+  if(!manifest||manifest.fidelity.dimensions!=='manufacturer-listing-verified'||manifest.coordinateSystem.anchor!=='support-plane-centered'||fixturePlacementMode(fixture)!==manifest.placementMode)return null;
+  const near=(v:number,mm:number)=>Number.isFinite(v)&&Math.abs(v*1000-mm)<=1+1e-9;
+  const size=manifest.dimensionsMm;
+  if(!near(fixture.width,size.width)||!near(fixture.depth,size.depth)||!near(fixture.height??FIXTURE_KINDS[fixture.kind].height,size.height))return null;
+  if(vessel&&!hasGroundedGeometricSupport(fixture,fixtures))return null;
+  return vessel?'washbasin-vessel':'toilet-tankless-closed';
+}
+/** Up to nine draw units per level: ordinary body/outline, four shared furniture and
+ * two explicit measured sanitary batches, plus editing front cue. All share 24 enriched cap. */
 export function createFastFixtureBatch(
   fixtures: Fixture[],
   project: StoreProject,
@@ -11358,8 +11393,10 @@ export function createFastFixtureBatch(
   if (fixtures.length === 0) return root;
 
   const measuredChairIds=new Set(fixtures.filter(isKnownMeasuredChairProxy).map(f=>f.id));
-  const enriched = new Set(fixtures.filter(f => measuredChairIds.has(f.id)||((f.kind==='table2'||f.kind==='table4'||f.kind==='counter'||f.kind==='chair') && !f.assetPresetId && !f.shapeKey))
-    .sort((a,b)=>Number(measuredChairIds.has(b.id))-Number(measuredChairIds.has(a.id))||a.id.localeCompare(b.id)).slice(0,FAST_DINING_TABLE_LIMIT_PER_LEVEL).map(f=>f.id));
+  const sanitary=new Map(fixtures.flatMap(f=>{const shape=knownMeasuredSanitaryProxy(f,fixtures);return shape?[[f.id,shape] as const]:[];}));
+  const measured=(id:string)=>measuredChairIds.has(id)||sanitary.has(id);
+  const enriched = new Set(fixtures.filter(f => measured(f.id)||((f.kind==='table2'||f.kind==='table4'||f.kind==='counter'||f.kind==='chair') && !f.assetPresetId && !f.shapeKey))
+    .sort((a,b)=>Number(measured(b.id))-Number(measured(a.id))||a.id.localeCompare(b.id)).slice(0,FAST_DINING_TABLE_LIMIT_PER_LEVEL).map(f=>f.id));
   const boxFixtures = fixtures.filter(f=>!enriched.has(f.id));
   const allFixtureIds = fixtures.map(fixture=>fixture.id);
   if(boxFixtures.length) {
@@ -11426,6 +11463,14 @@ export function createFastFixtureBatch(
     body.name=`${FAST_FIXTURE_BODY_NAME}_${kind}`;body.castShadow=true;body.receiveShadow=true;body.frustumCulled=false;
     body.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
     body.userData={selectableType:'fixture',fastFixtureBatch:true,fixtureIds:dining.map(f=>f.id),hiddenFixtureIds:[],fastFurnitureKind:kind,fastMeasuredProxyFixtureIds:dining.filter(f=>measuredChairIds.has(f.id)).map(f=>f.id),fastDiningTableKind:kind==='table2'||kind==='table4'?kind:undefined,fastDiningSeatCount:kind==='table4'?4:kind==='table2'?2:kind==='chair'?1:0,semanticColorFloor:.42,semanticColorCeiling:.72};
+    root.add(body);updateFastFixtureBatchMesh(body,fixtures,project,ceilings);
+  }
+  for(const shape of ['washbasin-vessel','toilet-tankless-closed'] as const){
+    const members=fixtures.filter(f=>sanitary.get(f.id)===shape&&enriched.has(f.id));
+    if(!members.length)continue;
+    const body=new THREE.InstancedMesh(createSanitaryEnvelopeGeometry(shape,true,16),new THREE.MeshBasicMaterial({color:'#ffffff',vertexColors:true,toneMapped:false}),members.length);
+    body.name=`${FAST_FIXTURE_BODY_NAME}_${shape}`;body.castShadow=true;body.receiveShadow=true;body.frustumCulled=false;body.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    body.userData={selectableType:'fixture',fastFixtureBatch:true,fixtureIds:members.map(f=>f.id),hiddenFixtureIds:[],fastSanitaryEnvelopeShape:shape,fastMeasuredProxyFixtureIds:members.map(f=>f.id)};
     root.add(body);updateFastFixtureBatchMesh(body,fixtures,project,ceilings);
   }
   const frontGeometry = new THREE.BufferGeometry();
@@ -12585,10 +12630,8 @@ function buildProfiledFixture(
   floorContacts: boolean,
   contactShadowBudget: ContactShadowBudget,
 ): boolean {
-  if(shapeKey==='washbasin-vessel'){
-    // Envelope-only illustrative bowl; no pedestal, faucet, drain fitting or service certification.
-    const profile=[[0,0],[.33,0],[.43,.25],[.5,.85],[.5,1],[.42,1],[.39,.82],[.29,.22],[0,.22]].map(([r,y])=>new THREE.Vector2(r,y));
-    const bowl=new THREE.Mesh(new THREE.LatheGeometry(profile,32),new THREE.MeshStandardMaterial({color:'#f5f5ef',roughness:.28,metalness:0}));
+  if(shapeKey==='washbasin-vessel'||shapeKey==='toilet-tankless-closed'){
+    const bowl=new THREE.Mesh(createSanitaryEnvelopeGeometry(shapeKey),new THREE.MeshStandardMaterial({color:'#f5f5ef',roughness:.28,metalness:0}));
     bowl.scale.set(w,h,d);add(bowl);return true;
   }
   const dark = applyArchitecturalMicrostructure(new THREE.MeshStandardMaterial({ color: '#242c30', roughness: 0.42, metalness: 0.22, envMapIntensity: 0.76 }), 'powder-coat', 4, 5);
@@ -15144,6 +15187,7 @@ function publishLiveCameraFraming(canvas: HTMLCanvasElement, camera: THREE.Persp
   canvas.dataset.cameraFrameHorizontalMarginNdc = record.audit.horizontalMarginNdc.toFixed(4);
   canvas.dataset.cameraFrameVerticalMarginNdc = record.audit.verticalMarginNdc.toFixed(4);
   canvas.dataset.cameraFrameReason = record.reason;
+  if(record.reason!=='selected-fixture-fit'){delete canvas.dataset.selectionFitFixtureId;delete canvas.dataset.selectionFitContainsBounds;}
   canvas.dataset.cameraUserAdjusted = String(record.userAdjusted);
 }
 
@@ -16239,6 +16283,9 @@ export function updateRetainedFixtureTransforms(root: THREE.Group, fixtures: Fix
   const proxyIds = [...procedural.map((object) => object.userData.selectableId as string), ...batchedFixtureIds];
   if (proxyIds.length !== fixtures.length || new Set(proxyIds).size !== fixtures.length) return false;
   const byId = new Map(fixtures.map((fixture) => [fixture.id, fixture]));
+  if(batches.some(batch=>batch.userData.fastSanitaryEnvelopeShape&&((batch.userData.fixtureIds as string[])??[]).some(id=>{
+    const fixture=byId.get(id);return !fixture||knownMeasuredSanitaryProxy(fixture,fixtures)!==batch.userData.fastSanitaryEnvelopeShape;
+  })))return false;
   [...procedural, ...root.children.filter((child) => child.name.startsWith('Imported_'))].forEach((object) => {
     const fixture = byId.get(object.userData.selectableId as string);
     if (!fixture) return;

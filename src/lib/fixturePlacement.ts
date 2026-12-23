@@ -23,6 +23,29 @@ export function preciseFixtureNudge(fixtures:Fixture[],id:string,levelId:string,
   return applyFixturePatch(fixtures,id,{[axis]:coordinate},levelId);
 }
 
+export const FLOOR_FIXTURE_REFERENCE_DATUMS=['x-center','y-center','x-min','x-max','y-min','y-max'] as const;
+export type FloorFixtureReferenceDatum=typeof FLOOR_FIXTURE_REFERENCE_DATUMS[number];
+export function isFloorFixtureAlignmentReference(fixture:Fixture,reference:Fixture):boolean {
+  return fixture.id!==reference.id&&fixture.levelId===reference.levelId&&fixturePlacementMode(reference)==='floor'
+    &&reference.phase!=='demolish'&&!reference.hostWallId&&!reference.supportFixtureId
+    &&[reference.x,reference.y,reference.rotation,reference.width,reference.depth].every(Number.isFinite)
+    &&reference.width>0&&reference.depth>0;
+}
+/** Align one drawing-axis datum of true rotated footprint; the reference never moves. */
+export function planFloorFixtureReferenceAlignment(fixture:Fixture,fixtures:readonly Fixture[],reference:Fixture,datum:FloorFixtureReferenceDatum):Partial<Fixture>|null {
+  if(!canPreciselyNudgeFixture(fixture,fixtures)||!isFloorFixtureAlignmentReference(fixture,reference)
+    ||!FLOOR_FIXTURE_REFERENCE_DATUMS.includes(datum)||![fixture.rotation,fixture.width,fixture.depth].every(Number.isFinite)
+    ||fixture.width<=0||fixture.depth<=0)return null;
+  const axis=datum.startsWith('x')?'x':'y';
+  const point=(item:Fixture)=>{
+    if(datum.endsWith('center'))return item[axis]+(axis==='x'?item.width:item.depth)/2;
+    const values=fixturePolygon(item).map(vertex=>vertex[axis]);
+    return datum.endsWith('min')?Math.min(...values):Math.max(...values);
+  };
+  const position=fixture[axis]+point(reference)-point(fixture);
+  return Number.isFinite(position)?{[axis]:position}:null;
+}
+
 export const FLOOR_WALL_GAPS_MM=[0,10,50,100,300] as const;
 /** Translate only along the chosen authored wall normal. Distance is from the closest
  * point of the rotated rectangular footprint to the wall face, not a service clearance. */

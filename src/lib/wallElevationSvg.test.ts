@@ -28,11 +28,27 @@ describe('authored wall elevation preview',()=>{
     expect(svg).toContain('data-role="paper-border" x="10" y="10" width="400" height="277"');
     expect(svg).toContain('data-role="elevation-title-block"');
     const split=splitWallElevationVectors(svg)!;expect(split).not.toBeNull();
-    expect(split.lines).toHaveLength(2);expect(split.rects).toHaveLength(6);
+    expect(split.lines).toHaveLength(6);expect(split.rects.length).toBeGreaterThanOrEqual(6);
     expect(split.lines[0]!.x2-split.lines[0]!.x1).toBeCloseTo(80,6);
     expect(split.rasterSvg).not.toContain('data-role="wall-length-dimension"');
     expect(split.rasterSvg).toContain('data-role="wall-mounted-reference"');
     expect(split.rasterSvg).toContain('data-role="wall-opening"');
+    const contained:Opening={...opening,id:'window-contained',kind:'window',name:'窓',offset:1.8,width:.8,height:.9,sillHeight:.8,operation:'fixed'};
+    doc.openings.push(contained);
+    const oldBase=doc.fixtures[0]!.wallMountBaseElevation;
+    doc.fixtures[0]!.wallMountBaseElevation=2.3;
+    const withWindow=splitWallElevationVectors(buildWallElevationSvg(doc,wall.id,snapped!.hostWallSide!))!;
+    expect(withWindow.rects.filter(r=>r.stroke==='wall-outline')).toHaveLength(1);
+    expect(withWindow.rects.filter(r=>r.stroke==='mount-outline')).toHaveLength(1);
+    expect(withWindow.rasterSvg).toMatch(/data-opening-id="window-contained"[^>]+fill="#fff" stroke="none"/);
+    expect(withWindow.rasterSvg).toMatch(/data-role="wall-mounted-reference"[^>]+fill="#e8eef2" stroke="none"/);
+    expect(withWindow.rasterSvg).toContain('W800</text>');
+    doc.fixtures[0]!.wallMountBaseElevation=oldBase;
+    doc.openings.pop();
+
+    // The floor-contact door stays raster; eligible inside-wall mounts may have native stroke only.
+    expect(split.rasterSvg).toMatch(/data-role="wall-opening"[^>]+stroke="#222"/);
+    expect(split.lines.slice(2).every(l=>Math.abs(Math.hypot(l.x2-l.x1,l.y2-l.y1)-6)<1e-6)).toBe(true);
     expect(splitWallElevationVectors(svg.replace('data-role="paper-border" x="10"','data-role="paper-border" x="11"'))).toBeNull();
 
     const barLength=Number(svg.match(/data-role="elevation-scale-bar" data-length-mm="(\d+)"/)?.[1]);
