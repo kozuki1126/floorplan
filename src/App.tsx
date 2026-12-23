@@ -24,7 +24,7 @@ import { loadSnapshots, makeDocument, parseDocument, saveAutosave, saveSnapshots
 import { inspectInitialLayoutRepairEligibility } from './lib/initialLayout';
 import { useValidation } from './lib/useValidation';
 import { analyzeDesign, scopeAnalysisInput } from './lib/analysis';
-import { clamp, pointInPolygon, projectFootprintRegions, shellArea, shellPolygon, zoneArea, zonePolygon } from './lib/geometry';
+import { clamp, fixturePolygon, pointInPolygon, polygonIntersectionArea, projectFootprintRegions, shellArea, shellPolygon, zoneArea, zonePolygon } from './lib/geometry';
 import { deleteAssetBlob, getAssetBlob, putAssetBlob } from './lib/assetStore';
 import {
   assignModelAssetToFixture,
@@ -439,6 +439,45 @@ export function decideBuiltinPresetAttachment(builtin: AssetModel|null, fixture:
   const conflict=assets.some(item=>(item.id===builtin.id||item.storageKey===builtin.storageKey)&&(item.id!==builtin.id||item.storageKey!==builtin.storageKey||item.mimeType!==builtin.mimeType||item.byteLength!==builtin.byteLength));
   if(conflict)return {status:'conflict',assets};
   return {status:'linked',assets:assets.some(item=>item.id===builtin.id)?assets:[...assets,builtin],assetModelId:builtin.id};
+}
+
+/** Place one new surface fixture on the explicitly chosen support, preserving actual dimensions.
+ * Search only that support's plane and avoid existing siblings. This proves geometric fit, not
+ * load, operating clearance or manufacturer installation conditions. */
+export function planSurfaceFixtureOnSupport(fixture: Fixture, support: Fixture, fixtures: Fixture[]): Fixture | undefined {
+  if (!isSurfacePlaceable(fixture) || !isSupportFixture(support) || fixture.levelId !== support.levelId) return undefined;
+  const placed = placeFixtureOnSupport(fixture, support);
+  if (placed.supportFixtureId !== support.id) return undefined;
+  const centered = {...fixture,...placed};
+  const siblings = fixtures.filter(item => item.id !== fixture.id && item.levelId === support.levelId
+    && item.supportFixtureId === support.id && item.phase !== 'demolish' && isSurfacePlaceable(item))
+    .map(fixturePolygon);
+  const angle = support.rotation * Math.PI / 180;
+  const round = (value:number) => Math.round(value*1000)/1000;
+  const accept = (dx:number,dy:number): Fixture | undefined => {
+    const candidate = {...centered,x:round(centered.x + dx*Math.cos(angle)-dy*Math.sin(angle)),
+      y:round(centered.y + dx*Math.sin(angle)+dy*Math.cos(angle))};
+    if (!hasGroundedGeometricSupport(candidate,[...fixtures,candidate])) return undefined;
+    const polygon=fixturePolygon(candidate);
+    return siblings.every(other=>polygonIntersectionArea(polygon,other)<=1e-5) ? candidate : undefined;
+  };
+  const centerFit=accept(0,0);
+  if(centerFit)return centerFit;
+  const step=.05;
+  const maxRing=Math.min(40,Math.ceil(Math.max(support.width,support.depth)/step));
+  let checked=0;
+  for(let ring=1;ring<=maxRing && checked<1600;ring++){
+    const offsets: [number,number][]=[];
+    for(let i=-ring;i<=ring;i++)for(let j=-ring;j<=ring;j++)
+      if(Math.max(Math.abs(i),Math.abs(j))===ring)offsets.push([i,j]);
+    offsets.sort((a,b)=>a[0]*a[0]+a[1]*a[1]-b[0]*b[0]-b[1]*b[1] || a[1]-b[1] || a[0]-b[0]);
+    for(const [i,j] of offsets){
+      if(++checked>1600)break;
+      const candidate=accept(i*step,j*step);
+      if(candidate)return candidate;
+    }
+  }
+  return undefined;
 }
 
 /** One bounded repeat operation; no authored change until every copy has a valid placement.
@@ -1619,7 +1658,7 @@ export default function App() {
   );
 
   const handleAddAssetPreset = useCallback(
-    (presetId: string) => {
+    (presetId: string, explicitSupportId?: string) => {
       if (activeLevelIsLocked()) return;
       const preset = findAssetPreset(presetId);
       if (!preset) return;
@@ -1631,8 +1670,22 @@ export default function App() {
       const cx = selectedSupport ? selectedSupport.x + selectedSupport.width / 2 : host ? host.x + host.width / 2 : p.frontage / 2;
       const cy = selectedSupport ? selectedSupport.y + selectedSupport.depth / 2 : host ? host.y + host.depth / 2 : p.depth / 2;
       const fixture = createFixtureFromPreset(preset, cx, cy, activeLevelId);
-      if (selectedSupport && isSurfacePlaceable(fixture)) {
-        Object.assign(fixture, placeFixtureOnSupport(fixture, selectedSupport));
+      const intendedSupport = isSurfacePlaceable(fixture)
+        ? (explicitSupportId ? currentFixtures.find(item => item.id === explicitSupportId && item.levelId === activeLevelId) : selectedSupport)
+        : undefined;
+      if (isSurfacePlaceable(fixture) && (intendedSupport || explicitSupportId)) {
+        const supported = intendedSupport && planSurfaceFixtureOnSupport(fixture, intendedSupport, currentFixtures);
+        if (!supported) {
+          void showAlert({
+            title:'指定した支持面に卓上機器を配置できません',
+            message:'同階の有効な支持面内で、既存卓上機器と重ならない空き位置を見つけられませんでした。',
+            impact:'卓上機器は追加せず、既存図面は変更していません。',
+            recovery:'設置先を変更するか、台上の機器を整理してからもう一度追加してください。',
+            tone:'warning',
+          });
+          return;
+        }
+        Object.assign(fixture,supported);
       } else {
         if (!settleNewFixture(fixture, { x: cx, y: cy }, host)) return;
       }
@@ -1650,6 +1703,13 @@ export default function App() {
         message:'卓上機器は有効な支持面が確認できないため、従来の汎用表示で追加しました。',
         impact:'寸法・2D配置は保持されます。メーカー指定の施工条件や耐荷重は認証していません。',
         recovery:'対応する作業台を選択して追加し直すか、支持面を確認してからGLBを割り当ててください。',
+        tone:'warning',
+      });
+      else if(isSurfacePlaceable(fixture)&&!fixture.supportFixtureId)void showAlert({
+        title:'卓上機器の支持面が未設定です',
+        message:'従来の汎用表示で仮配置しました。設置先を指定してください。',
+        impact:'寸法は保持されます。設置安全性は確認していません。',
+        recovery:'卓上設置先を選択するか、選択中機器の設置先を変更してください。',
         tone:'warning',
       });
       else if(link.status==='conflict'||(candidate&&!compatible))void showAlert({

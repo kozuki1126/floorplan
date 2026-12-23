@@ -32,6 +32,20 @@ export const ASSET_CATEGORY_ORDER: AssetCategory[] = ['pos', 'kitchen', 'refrige
 
 export const FIXTURE_ASSET_PRESETS: FixtureAssetPreset[] = [
   {
+    id: 'teraoka-web3800p-g3-customer104',
+    category: 'pos',
+    label: 'POS Web3800P（G3・10.4型客表）',
+    manufacturer: '寺岡精工',
+    model: 'Web3800P (G3) 10.4型客表',
+    kind: 'register',
+    widthMm: 360,
+    depthMm: 368,
+    heightMm: 332,
+    color: '#536f93',
+    sourceUrl: 'https://www.teraokaseiko.com/jp/products/PRD00456/',
+    sourceNote: '公式外形360×368×332mm、店員15型・客10.4型、卓上本体（ドロア等別・設置未認証）',
+  },
+  {
     id: 'teraoka-web3800p',
     category: 'pos',
     label: 'POSターミナル Web3800P',
@@ -741,6 +755,7 @@ export interface AssetRenderProfile {
 }
 
 const ASSET_RENDER_PROFILES: Record<string, AssetRenderProfile> = {
+  'teraoka-web3800p-g3-customer104': { shapeKey: 'pos-compact', placementMode: 'surface' },
   'teraoka-web3800p': { shapeKey: 'pos-compact', placementMode: 'surface' },
   'teraoka-webspeeza-sl': { shapeKey: 'pos-self-checkout', placementMode: 'floor' },
   'toshibatec-willpos-one-ssu1': { shapeKey: 'pos-compact', placementMode: 'surface' },

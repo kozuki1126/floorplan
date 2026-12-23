@@ -25,8 +25,12 @@ const worktableNB = { presetId: 'tanico-tre-wt180nb', revision: '0.1.0', dimensi
 const sinkRN = { presetId: 'maruzen-bsm1-126rn', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 1200, depth: 600, height: 800 }), placementMode: 'floor' as const };
 const sandsberg = { presetId: 'ikea-sandsberg-09420394-black', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 1100, depth: 670, height: 750 }), placementMode: 'floor' as const };
 const sandsbergChair = { presetId: 'ikea-sandsberg-chair-80605430-black', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 390, depth: 470, height: 770 }), placementMode: 'floor' as const };
+const teraoka104 = { presetId: 'teraoka-web3800p-g3-customer104', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 360, depth: 368, height: 332 }), placementMode: 'surface' as const };
 const common = { fidelity: Object.freeze({ dimensions: 'manufacturer-listing-verified' }), coordinateSystem: Object.freeze({ anchor: 'support-plane-centered' }) };
 const VERIFIED_NATIVE_ASSETS: readonly VerifiedNativeAsset[] = Object.freeze([
+  Object.freeze({ ...common, ...teraoka104, lod: 'near' as const, byteLength: 79316, sha256: '3e6808bee65edd118e57166edeaeef2df8e0da90311749598a4da1480a07353c' }),
+  Object.freeze({ ...common, ...teraoka104, lod: 'mid' as const, byteLength: 24008, sha256: 'bdfdabe6a09a2528ddd6ebabb4a41d9b4ca0cc3a277edda9cdd54a42c30e7f32' }),
+  Object.freeze({ ...common, ...teraoka104, lod: 'far' as const, byteLength: 10696, sha256: '19cd672c686f76798e3023a109cb1051f9cdb8ee281b757ff846e090977f35e2' }),
   // Independently improved shell shading and support silhouette, still exact manufacturer exterior.
   // Preferred near/mid differ in appearance; fast far remains the byte-identical v0.1.2.
   Object.freeze({ ...common, ...sandsbergChair, revision: '0.1.3', lod: 'near' as const, byteLength: 216456, sha256: '3be43f5334949b0d3ea749c12dcce26069e5b6b78aa356df6c0c749c6c406f27' }),

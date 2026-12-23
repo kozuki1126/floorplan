@@ -1528,3 +1528,21 @@ it('enlarges usage swatches within their existing lanes without shifting the lab
   expect(preview).toMatch(/data-print-zone-kind="kitchen" data-print-zone-swatch="schedule"[^>]+fill="url\(#plan-gray-zone-kitchen\)"/);
   expect(preview).toMatch(/data-print-zone-kind="restroom" data-print-zone-swatch="footer"[^>]+fill="url\(#plan-gray-zone-restroom\)"/);
 });
+
+it('uses spare wide-sheet margin for registered fixture specs and surface support without changing scale',()=>{
+  const table:Fixture={...fixture,id:'qa-table',name:'SANDSBERG',kind:'table4',assetPresetId:'ikea-sandsberg-09420394-black',manufacturer:'IKEA',model:'SANDSBERG',width:1.1,depth:.67,height:.75,x:2,y:4,rotation:0,phase:'new'};
+  const chair:Fixture={...fixture,id:'qa-chair',name:'独立椅子',kind:'chair',width:.48,depth:.52,height:.85,x:3.2,y:4,rotation:0,phase:'new'};
+  const pos:Fixture={...fixture,id:'qa-pos',name:'POS',kind:'register',width:.3,depth:.2,height:.25,x:2.3,y:4.2,rotation:0,placementMode:'surface',supportFixtureId:table.id,phase:'new'};
+  const source=buildPlanSvg(floorplan({fixtures:[table,chair,pos]}));
+  expect(source).toContain('data-scale-denominator="50"');
+  expect(source).toContain('data-role="registered-fixture-schedule" data-visible-count="3" data-total-count="3"');
+  expect(source).toContain('IKEA SANDSBERG');
+  expect(source).toContain('W1100 × D670 × H750');
+  expect(source).toContain('W480 × D520 × H850');
+  expect(source).toContain('載置: SANDSBERG');
+  const panelX=Number(source.match(/data-role="registered-fixture-schedule-background"[^>]*?\sx="([^"]+)"/)?.[1]);
+  const right=Number(source.match(/data-role="frontage-dimension-line"[^>]+x2="([^"]+)"/)?.[1]);
+  expect(panelX-right).toBeGreaterThanOrEqual(18-1e-6);
+  const narrow=buildPlanSvg(floorplan({project:{...project,frontage:18,depth:8},fixtures:[table,chair,pos]}));
+  expect(narrow).not.toContain('data-role="registered-fixture-schedule"');
+});

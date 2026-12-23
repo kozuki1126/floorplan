@@ -1920,6 +1920,7 @@ export function buildPlanSvg(document: FloorplanDocument, options: PlanSvgOption
     ...voidLayouts.map((layout) => layout.bounds),
     ...planDimensionBlockers,
   ];
+  let rightmostZoneLeaderPx = -Infinity;
   zoneLabelLayouts.forEach((layout) => {
     const {
       zone,
@@ -1992,6 +1993,7 @@ export function buildPlanSvg(document: FloorplanDocument, options: PlanSvgOption
         ? routeChoices.filter((candidate) => candidate.leaderRoute.clear)
         : routeChoices).sort((first, second) => first.score - second.score)[0];
       const { leaderAnchor, labelEdge, leaderRoute, routeLength, routeClearance, bends } = routeChoice;
+      rightmostZoneLeaderPx = Math.max(rightmostZoneLeaderPx,...leaderRoute.points.map(point=>sx(point.x)));
       const anchorX = sx(leaderAnchor.x);
       const anchorY = sy(leaderAnchor.y);
       const leaderPath = leaderRoute.points.map((point, pointIndex) => `${pointIndex === 0 ? 'M' : 'L'} ${sx(point.x)} ${sy(point.y)}`).join(' ');
@@ -2304,6 +2306,39 @@ export function buildPlanSvg(document: FloorplanDocument, options: PlanSvgOption
       `<text x="${panelX + 20}" y="${panelY + panelH - 14}" font-size="${MIN_PRINT_TEXT}" fill="#697670">尺度 ${drawingScale.label}${drawingScale.mode === 'jis' ? '（A3 100%）' : '（縮尺バー参照）'} · 入口側を下 · ${activeLevel ? `対象階 ${esc(activeLevel.name)}` : '既定階'} · ${scheduleColumns > 1 ? `${scheduleColumns}列継続` : '全ゾーン'}</text>`,
       `</g>`,
     );
+  }
+
+  // Optional registered-size schedule only in verified spare sheet margin. Do not move plan/annotations.
+  if (showFixtures && showAnnotations && !sidePanelLayout && facadeUsesBottomRail && !hasLevelFootprintOverride && footprintRegions.length===1 && footprintRegions[0]!.holes.length===0) {
+    const registered = fixtures.filter(f=>f.phase!=='demolish'&&(Boolean(f.assetPresetId)||f.kind==='chair'||f.placementMode==='surface'));
+    const occupiedWorld = [
+      ...fixtures.map(fixtureBounds),
+      ...zones.map(z=>polygonBounds(zonePolygon(z))),
+      ...zoneLabelLayouts.map(z=>z.placement.rect),
+      ...accessibilityClearanceBlockers,
+      ...obstacles.map(o=>({x:o.x,y:o.y,width:o.width,depth:o.depth})),
+      ...walls.map(w=>polygonBounds(orientedSegmentRect(w.start,w.end,Math.max(.04,w.thickness)))),
+    ];
+    const occupiedRight=Math.max(footprintRight,rightmostZoneLeaderPx,...occupiedWorld.map(r=>sx(r.x+r.width)));
+    const panelX=Math.ceil(occupiedRight+18), panelW=VIEW_W-MARGIN-panelX;
+    const panelY=plotTop+40, maxPanelBottom=plotBottom-12;
+    if(registered.length && panelW>=240){
+      const priority=(f:Fixture)=> f.kind==='chair'||isTableOnlyFixture(f)||f.placementMode==='surface'?0:1;
+      const candidates=[...registered].sort((a,b)=>priority(a)-priority(b)||a.id.localeCompare(b.id));
+      const rows:string[]=[];
+      let y=panelY+44;
+      for(const f of candidates){
+        const name=[f.manufacturer,f.model].filter(Boolean).join(' ')||f.name||f.assetPresetId||f.kind;
+        const dims=`W${Math.round(f.width*1000)} × D${Math.round(f.depth*1000)} × H${f.height!==undefined&&Number.isFinite(f.height)?Math.round(f.height*1000):'未設定'}`;
+        const support=f.placementMode==='surface'?`載置: ${fixtures.find(s=>s.id===f.supportFixtureId)?.name||'台未設定'}`:'';
+        const lines=[...wrapScheduleText(name,panelW-24,MIN_PRINT_TEXT),...wrapScheduleText(dims,panelW-24,MIN_PRINT_TEXT),...(support?wrapScheduleText(support,panelW-24,MIN_PRINT_TEXT):[])];
+        const rowH=lines.length*18+10;
+        if(y+rowH>maxPanelBottom-8)break;
+        rows.push(`<g data-role="registered-fixture-row" data-fixture-id="${esc(f.id)}" data-fixture-name="${esc(name)}" data-fixture-placement="${f.placementMode??'floor'}">${lines.map((line,i)=>`<text x="${panelX+12}" y="${y+i*18}" font-size="${MIN_PRINT_TEXT}"${i===0?' font-weight="bold"':''} fill="#414c53">${esc(line.text)}</text>`).join('')}</g>`);
+        y+=rowH;
+      }
+      if(rows.length)parts.push(`<g data-role="registered-fixture-schedule" data-visible-count="${rows.length}" data-total-count="${registered.length}"><rect data-role="registered-fixture-schedule-background" x="${panelX}" y="${panelY}" width="${panelW}" height="${y-panelY+6}" rx="6" fill="#ffffff" stroke="#aeb7b4"/><text x="${panelX+12}" y="${panelY+22}" font-size="${MIN_PRINT_TEXT}" font-weight="bold" fill="#26332d">登録什器寸法 ${rows.length}/${registered.length}（mm）</text>${rows.join('')}</g>`);
+    }
   }
 
   // タイトルブロック

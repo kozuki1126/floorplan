@@ -46,3 +46,10 @@ it('keeps the independent chair SKU and table-only SKU separate',()=>{
   expect([p.widthMm,p.depthMm,p.heightMm]).toEqual([390,470,770]);
   expect(p.sourceNote).toContain('座面高450mm');
 });
+
+it('treats the Web3800P G3 10.4 customer display as an explicit counter-standing variant',()=>{
+  const p=FIXTURE_ASSET_PRESETS.find(p=>p.id==='teraoka-web3800p-g3-customer104')!;
+  expect([p.widthMm,p.depthMm,p.heightMm]).toEqual([360,368,332]);
+  expect(resolveAssetRenderProfile(p.id)).toEqual({shapeKey:'pos-compact',placementMode:'surface'});
+  expect(p.model).not.toBe(FIXTURE_ASSET_PRESETS.find(p=>p.id==='teraoka-web3800p')?.model);
+});

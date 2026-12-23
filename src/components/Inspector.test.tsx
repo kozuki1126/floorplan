@@ -35,6 +35,13 @@ describe('direct navigation to an overlapped support fixture', () => {
     expect(markup(stove,fixtures)).toContain('支持什器を選択');
     expect(markup({...stove,locked:true},[table,{...stove,locked:true}])).toContain('支持什器を選択');
   });
+  it('exposes the available countertop explicitly in the catalog without changing selection',()=>{
+    const ui=markup(stove,fixtures);
+    expect(ui).toContain('aria-label="卓上設置先"');
+    expect(ui).toContain(`value="${table.id}"`);
+    expect(ui).toContain('支持台未選択');
+    expect(ui).toContain('卓上機器だけに適用');
+  });
   it('offers bounded add-count repeats for standalone chairs but not for tabletop equipment',()=>{
     const chair = {...table,kind:'chair' as const,assetPresetId:undefined,supportFixtureId:undefined};
     const standalone=markup(chair,[chair]);

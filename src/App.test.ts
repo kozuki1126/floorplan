@@ -14,6 +14,7 @@ import {
   decideVerticalConnectionPlacement,
   decideNewFixturePlacement,
   planRepeatedFurniture,
+  planSurfaceFixtureOnSupport,
   verifiedNativeFixtureMismatch,
   verifiedNativePlacementMismatch,
   decideBuiltinPresetAttachment,
@@ -332,5 +333,33 @@ describe('bounded repeated furniture placement', () => {
     expect(planRepeatedFurniture({...source,locked:true},2,context(),ids())).toEqual({ok:false});
     expect(planRepeatedFurniture({...source,placementMode:'surface'},2,context(),ids())).toEqual({ok:false});
     expect(planRepeatedFurniture(source,2,context(),()=>source.id)).toEqual({ok:false});
+  });
+});
+
+
+describe('explicit countertop placement', () => {
+  const support=createFixtureFromPreset(findAssetPreset('tanico-tre-wt180nb')!,3,3);
+  const stove=createFixtureFromPreset(findAssetPreset('maruzen-m822e')!,3,3);
+  const pos={...createFixture('custom',3,3),width:.30,depth:.25,height:.30,placementMode:'surface' as const};
+  it('keeps two surface models contained on the selected table without assuming installation certification',()=>{
+    const first=planSurfaceFixtureOnSupport(stove,support,[support]);
+    expect(first?.supportFixtureId).toBe(support.id);
+    const context=[support,first!];
+    const before=JSON.stringify(context);
+    const second=planSurfaceFixtureOnSupport(pos,support,context);
+    expect(second?.supportFixtureId).toBe(support.id);
+    expect(second).toMatchObject({width:.30,depth:.25,height:.30});
+    expect(polygonIntersectionArea(fixturePolygon(first!),fixturePolygon(second!))).toBeLessThanOrEqual(1e-5);
+    expect(planSurfaceFixtureOnSupport(pos,support,context)).toEqual(second);
+    expect(JSON.stringify(context)).toBe(before);
+  });
+  it('returns no candidate for a full, missing-chain, demolished or cross-floor table',()=>{
+    const small={...support,width:stove.width,depth:stove.depth,rotation:0};
+    const first=planSurfaceFixtureOnSupport(stove,small,[small]);
+    expect(first?.supportFixtureId).toBe(small.id);
+    expect(planSurfaceFixtureOnSupport(pos,small,[small,first!])).toBeUndefined();
+    for(const invalid of [{...support,phase:'demolish' as const},{...support,levelId:'different'},{...support,placementMode:'surface' as const}]){
+      expect(planSurfaceFixtureOnSupport(pos,invalid,[invalid])).toBeUndefined();
+    }
   });
 });

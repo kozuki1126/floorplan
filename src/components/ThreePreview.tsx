@@ -2737,6 +2737,7 @@ const FAST_BUILTIN_PREVIEW_SPECS = Object.freeze([
   { presetId: 'hoshizaki-ssb48dt', lod: 'far' as const, revision: '0.1.0', triangles: 272, draws: 26 },
   { presetId: 'ikea-sandsberg-09420394-black', lod: 'far' as const, revision: '0.1.0', triangles: 156, draws: 3 },
   { presetId: 'ikea-sandsberg-chair-80605430-black', lod: 'far' as const, revision: '0.1.2', triangles: 440, draws: 3 },
+  { presetId: 'teraoka-web3800p-g3-customer104', lod: 'far' as const, revision: '0.1.0', triangles: 88, draws: 4 },
 ]);
 
 /** Only a canonical linked bundled asset can request an optional fast preview; document metadata
@@ -2754,7 +2755,8 @@ export function planFastBuiltinFixtureImports(fixtures: Fixture[], fixtureTypes:
     const links=presetId==='ikea-sandsberg-chair-80605430-black'
       ? ['0.1.2','0.1.3'].map(revision=>builtinAssetForPreset(presetId,'near',revision))
       : [builtinAssetForPreset(presetId)];
-    const requests=candidates.filter(({asset:selected})=>!!selected&&links.some(linked=>!!linked&&selected.id===linked.id&&selected.storageKey===linked.storageKey&&selected.byteLength===linked.byteLength&&selected.mimeType===linked.mimeType));
+    const requests=candidates.filter(({asset:selected,fixture})=>!!selected&&links.some(linked=>!!linked&&selected.id===linked.id&&selected.storageKey===linked.storageKey&&selected.byteLength===linked.byteLength&&selected.mimeType===linked.mimeType)
+      &&(presetId!=='teraoka-web3800p-g3-customer104'||(fixturePlacementMode(fixture)==='surface'&&hasGroundedGeometricSupport(fixture,fixtures))));
     const options=FAST_BUILTIN_PREVIEW_SPECS.filter(spec=>spec.presetId===presetId).flatMap(spec=>{
       const asset=builtinAssetForPreset(spec.presetId,spec.lod),manifest=builtinManifestForPreset(spec.presetId,spec.lod);
       return asset&&manifest?.revision===spec.revision?[{spec,asset}]:[];
@@ -4884,6 +4886,9 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
     && !allocatedSceneRenderingPolicy.reasons.includes('fixture-density-fast-lod')
     && committedQualityStateKey === qualityStateKey && releasedQualityStateKey === qualityStateKey;
   const fastBuiltinRefresh = fastBuiltinReady ? `${activeLevelId}:${fastBuiltinGeneration}` : '';
+  const fastPlan=useMemo(()=>fastBuiltinReady?planFastBuiltinFixtureImports(fixtures,fixtureTypes,assets,activeLevelId):null,[fastBuiltinReady,fixtures,fixtureTypes,assets,activeLevelId]);
+  const [fastBuiltinFailureFeedback,setFastBuiltinFailureFeedback]=useState<{plan:typeof fastPlan;generation:string;count:number}|null>(null);
+  const fastFailureCount=fastBuiltinFailureFeedback?.plan===fastPlan&&fastBuiltinFailureFeedback?.generation===fastBuiltinRefresh?fastBuiltinFailureFeedback.count:0;
   useEffect(() => {
     let cancelled = false;
     const loadedImportedRoots: THREE.Group[] = [];
@@ -4903,7 +4908,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
       invalidateRef.current();
     };
     refreshLevelPresentation();
-    const fastPlan=fastBuiltinReady?planFastBuiltinFixtureImports(fixtures,fixtureTypes,assets,activeLevelId):null;
+    setFastBuiltinFailureFeedback(null);
     const requestedImports = fastPlan
       ? fastPlan.requests
       : allocatedSceneViewSettings.layers.fixtures && allocatedSceneRenderingPolicy.features.importedModels
@@ -4933,6 +4938,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
       canvas.dataset.fastBuiltinTransparentMeshes = '0';
       canvas.dataset.fastBuiltinDraws = '0';
       canvas.dataset.fastBuiltinBytes = '0';
+      canvas.dataset.fastBuiltinDarkFillMaterials = '0';
       delete canvas.dataset.fastBuiltinVariant;
       delete canvas.dataset.fastBuiltinProofRenderMs;
       delete canvas.dataset.fastBuiltinProofWebglError;
@@ -5009,6 +5015,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
           renderer.domElement.dataset.fastBuiltinTransparentMeshes = String(loadedImportedRoots.reduce((n, item) => n + Number(item.userData.fastBuiltinTransparentMeshes), 0));
           renderer.domElement.dataset.fastBuiltinDraws = String(loadedImportedRoots.reduce((n, item) => n + Number(item.userData.fastBuiltinDraws), 0));
           renderer.domElement.dataset.fastBuiltinBytes = String(loadedImportedRoots.reduce((n, item) => n + Number(item.userData.fastBuiltinBytes), 0));
+          renderer.domElement.dataset.fastBuiltinDarkFillMaterials = String(loadedImportedRoots.reduce((n,item)=>n+Number(item.userData.fastBuiltinDarkFillMaterials??0),0));
         } catch (error) {
           if (importedRoot.parent === root) {
             unregisterLevelPresentationRoot(levelPresentationRef.current, importedRoot);
@@ -5047,7 +5054,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
     const work = (fastBuiltinReady ? settleFastBuiltinPreviews(importRequests, loadImport, () => cancelled) : Promise.allSettled(importRequests.map(loadImport))).then((results) => {
       if (cancelled) return;
       const failed = results.filter((result) => result.status === 'rejected').length;
-      if (fastBuiltinReady) { if (canvas) canvas.dataset.fastBuiltinFailedCount = String(failed); return; }
+      if (fastBuiltinReady) { if (canvas) canvas.dataset.fastBuiltinFailedCount = String(failed); if(failed>0)setFastBuiltinFailureFeedback({plan:fastPlan,generation:fastBuiltinRefresh,count:failed}); return; }
       if (failed > 0) throw new Error(`${failed} GLB fixture asset(s) could not be decoded.`);
     });
     const cancelReadiness = fastBuiltinReady ? () => undefined : sceneReadiness.track(work, { onCancel: () => { cancelled = true; } });
@@ -5064,7 +5071,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
         if (fastBuiltinReady) updateRetainedFixtureTransforms(root, fixturesRef.current, projectRef.current, levels, ceilingsRef.current);
       }
     };
-  }, [assets, fixtureTypes, fixtureGeometrySignature, allocatedSceneViewSettings.layers.fixtures, levels, ceilings, sceneReadiness, allocatedSceneRenderingPolicy, fastBuiltinReady, fastBuiltinRefresh]);
+  }, [assets, fixtureTypes, fixtureGeometrySignature, allocatedSceneViewSettings.layers.fixtures, levels, ceilings, sceneReadiness, allocatedSceneRenderingPolicy, fastBuiltinReady, fastBuiltinRefresh, fastPlan]);
 
   useEffect(() => {
     const root = modelRootRef.current;
@@ -5870,6 +5877,16 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
             title={`1資産あたり${Math.round(importBudgetFeedback.byteBudget / 1024 / 1024)}MBの表示予算を超えたモデルは、実寸プロキシで安全に表示します`}
           >
             高負荷GLB {importBudgetFeedback.skipped}件を実寸プロキシ表示
+          </span>
+        )}
+        {fastBuiltinReady && !!fastPlan?.budgetSkippedFixtureIds.length && (
+          <span className="model-asset-badge" role="status" aria-live="polite" aria-atomic="true" data-fast-builtin-budget-notice="true" title="軽量表示の合計資源予算を超えたため、モデルの代わりに登録寸法のプロキシを表示しています">
+            軽量表示予算により{fastPlan.budgetSkippedFixtureIds.length}件を実寸プロキシ表示
+          </span>
+        )}
+        {fastBuiltinReady && fastFailureCount>0 && (
+          <span className="model-asset-badge" role="status" aria-live="polite" aria-atomic="true" data-fast-builtin-failure-notice="true">
+            描画確認に失敗した{fastFailureCount}件を実寸プロキシ表示
           </span>
         )}
         {sceneReadinessStatus.pending > 0 && (
@@ -11220,6 +11237,19 @@ export function createFastDiningTableGeometry(kind: 'table2' | 'table4' | 'count
   return merged;
 }
 
+/** Recognizable generic proxy for a single reviewed chair envelope, not a native GLB or
+ * appearance credential. The fixture's measured dimensions and floor support must agree. */
+export function isKnownMeasuredChairProxy(fixture: Fixture): boolean {
+  const presetId='ikea-sandsberg-chair-80605430-black';
+  const manifest=builtinManifestForPreset(presetId,'far','0.1.2');
+  if(fixture.kind!=='chair'||fixture.assetPresetId!==presetId||!manifest
+    ||manifest.fidelity.dimensions!=='manufacturer-listing-verified'||manifest.coordinateSystem.anchor!=='support-plane-centered'
+    ||manifest.placementMode!=='floor'||fixturePlacementMode(fixture)!=='floor')return false;
+  const {width,depth,height}=manifest.dimensionsMm;
+  const near=(value:number,mm:number)=>Number.isFinite(value)&&Math.abs(value*1000-mm)<=1+1e-9;
+  return near(fixture.width,width)&&near(fixture.depth,depth)&&near(fixture.height??FIXTURE_KINDS.chair.height,height);
+}
+
 /** Up to seven draw units per level: ordinary body/outline, four shared semantic furniture
  * batches and the editing-only front cue. Excess enriched items remain boxes. */
 export function createFastFixtureBatch(
@@ -11233,8 +11263,9 @@ export function createFastFixtureBatch(
   root.userData = { fastFixtureBatchRoot: true };
   if (fixtures.length === 0) return root;
 
-  const enriched = new Set(fixtures.filter(f => (f.kind==='table2'||f.kind==='table4'||f.kind==='counter'||f.kind==='chair') && !f.assetPresetId && !f.shapeKey)
-    .sort((a,b)=>a.id.localeCompare(b.id)).slice(0,FAST_DINING_TABLE_LIMIT_PER_LEVEL).map(f=>f.id));
+  const measuredChairIds=new Set(fixtures.filter(isKnownMeasuredChairProxy).map(f=>f.id));
+  const enriched = new Set(fixtures.filter(f => measuredChairIds.has(f.id)||((f.kind==='table2'||f.kind==='table4'||f.kind==='counter'||f.kind==='chair') && !f.assetPresetId && !f.shapeKey))
+    .sort((a,b)=>Number(measuredChairIds.has(b.id))-Number(measuredChairIds.has(a.id))||a.id.localeCompare(b.id)).slice(0,FAST_DINING_TABLE_LIMIT_PER_LEVEL).map(f=>f.id));
   const boxFixtures = fixtures.filter(f=>!enriched.has(f.id));
   const allFixtureIds = fixtures.map(fixture=>fixture.id);
   if(boxFixtures.length) {
@@ -11300,7 +11331,7 @@ export function createFastFixtureBatch(
     const body=new THREE.InstancedMesh(createFastDiningTableGeometry(kind),new THREE.MeshBasicMaterial({color:'#ffffff',vertexColors:true,toneMapped:false}),dining.length);
     body.name=`${FAST_FIXTURE_BODY_NAME}_${kind}`;body.castShadow=true;body.receiveShadow=true;body.frustumCulled=false;
     body.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-    body.userData={selectableType:'fixture',fastFixtureBatch:true,fixtureIds:dining.map(f=>f.id),hiddenFixtureIds:[],fastFurnitureKind:kind,fastDiningTableKind:kind==='table2'||kind==='table4'?kind:undefined,fastDiningSeatCount:kind==='table4'?4:kind==='table2'?2:kind==='chair'?1:0,semanticColorFloor:.42,semanticColorCeiling:.72};
+    body.userData={selectableType:'fixture',fastFixtureBatch:true,fixtureIds:dining.map(f=>f.id),hiddenFixtureIds:[],fastFurnitureKind:kind,fastMeasuredProxyFixtureIds:dining.filter(f=>measuredChairIds.has(f.id)).map(f=>f.id),fastDiningTableKind:kind==='table2'||kind==='table4'?kind:undefined,fastDiningSeatCount:kind==='table4'?4:kind==='table2'?2:kind==='chair'?1:0,semanticColorFloor:.42,semanticColorCeiling:.72};
     root.add(body);updateFastFixtureBatchMesh(body,fixtures,project,ceilings);
   }
   const frontGeometry = new THREE.BufferGeometry();
@@ -16252,7 +16283,16 @@ export function createImportedFixtureRoot(
 
 /** A fast preview owns only its replacement lightweight lit materials. Shared parsed source geometry and
  * materials remain immutable so the detail/GLB paths retain their exact original appearance. */
-export function prepareFastBuiltinPreview(root: THREE.Group): void {
+/** Local viewing-only compensation for the two verified black furniture finishes. It is not
+ * a PBR/material certification; no change to source albedo, lights, textures or other materials. */
+export function fastBuiltinPreviewEmissive(color:THREE.Color,presetId:string,enableDarkFill=true):THREE.Color {
+  const emissive=color.clone().multiplyScalar(.08);
+  const luminance=.2126*color.r+.7152*color.g+.0722*color.b;
+  if(enableDarkFill&&(presetId==='ikea-sandsberg-09420394-black'||presetId==='ikea-sandsberg-chair-80605430-black')&&luminance<=.035)emissive.addScalar(.006);
+  return emissive;
+}
+
+export function prepareFastBuiltinPreview(root: THREE.Group, enableDarkFill=true): void {
   const spec = FAST_BUILTIN_PREVIEW_SPECS.find(item => root.userData.importedAssetVerifiedPresetId === item.presetId && root.userData.importedAssetVerifiedLod === item.lod);
   const asset = spec && builtinAssetForPreset(spec.presetId, spec.lod);
   const manifest = spec && builtinManifestForPreset(spec.presetId, spec.lod);
@@ -16291,6 +16331,7 @@ export function prepareFastBuiltinPreview(root: THREE.Group): void {
   if (allowGlass && (glassNames.size !== 0 || glassMeshes.size !== 2)) throw new Error('Fast built-in requires both original SSB glass panes');
   if (draws === 0 || draws > spec.draws || renderTriangles > spec.triangles || sources.size > (allowGlass ? 5 : 4)) throw new Error('Fast built-in draw, triangle or material budget');
   const lit = new Map<THREE.Material, THREE.MeshLambertMaterial>();
+  let darkFillMaterials=0;
   const glass = new Map<THREE.Material, THREE.MeshStandardMaterial>();
   for (const mesh of meshes) {
     const source = mesh.material as THREE.MeshStandardMaterial;
@@ -16310,9 +16351,11 @@ export function prepareFastBuiltinPreview(root: THREE.Group): void {
       // Preserve authored color separation and normals. A restrained diffuse response for the
       // metallic panels avoids a flat white silhouette without introducing specular shaders/maps.
       const metallic = THREE.MathUtils.clamp(source.metalness, 0, 1);
+      const emissive=fastBuiltinPreviewEmissive(source.color,spec.presetId,enableDarkFill);
+      if(emissive.r-source.color.r*.08>.001)darkFillMaterials++;
       material = new THREE.MeshLambertMaterial({
         color: source.color.clone().multiplyScalar(1 - 0.18 * metallic),
-        emissive: source.color.clone().multiplyScalar(0.08),
+        emissive,
         side: source.side, toneMapped: true,
       });
       lit.set(source, material);
@@ -16323,6 +16366,7 @@ export function prepareFastBuiltinPreview(root: THREE.Group): void {
   root.userData.fastBuiltinRenderTriangles = renderTriangles;
   root.userData.fastBuiltinTransparentMeshes = glassMeshes.size;
   root.userData.fastBuiltinBytes = asset.byteLength;
+  root.userData.fastBuiltinDarkFillMaterials=darkFillMaterials;
 }
 
 export type ImportedAssetRenderAudit = Readonly<{

@@ -60,6 +60,7 @@ import {
   createCandidateCompilationScene,
   createFastFixtureBatch,
   createFastDiningTableGeometry,
+  isKnownMeasuredChairProxy,
   setFastFixtureFrontIndicatorsVisible,
   createDetailedExportScene,
   createArchitecturalAlbedoTexture,
@@ -98,6 +99,7 @@ import {
   planFastBuiltinFixtureImports,
   settleFastBuiltinPreviews,
   prepareFastBuiltinPreview,
+  fastBuiltinPreviewEmissive,
   fixtureUsesDistributedContactShadows,
   fitCameraForBounds,
   hasRetainableStoreModel,
@@ -2230,6 +2232,15 @@ describe('ThreePreview production LOD', () => {
     expect(resolveSelectionFromIntersection({object:chairBody,instanceId:0})).toEqual({type:'fixture',id:'chair'});
     expect(setFastFixtureFrontIndicatorsVisible(batch,true)).toBe(true);expect(cues.visible).toBe(true);
     expect(setFastFixtureFrontIndicatorsVisible(batch,false)).toBe(true);expect(cues.visible).toBe(false);disposeTree(batch);
+  });
+
+  it('uses only the reviewed exact measured chair envelope as a recognizable non-native fallback',()=>{
+    const project=createDefaultProject('retail');const fixture={...createFixture('chair',1,1,'active'),id:'exact',assetPresetId:'ikea-sandsberg-chair-80605430-black',placementMode:'floor' as const,width:.39,depth:.47,height:.77};
+    expect(isKnownMeasuredChairProxy(fixture)).toBe(true);expect(isKnownMeasuredChairProxy({...fixture,width:.40})).toBe(false);expect(isKnownMeasuredChairProxy({...fixture,assetPresetId:'unknown'})).toBe(false);expect(isKnownMeasuredChairProxy({...fixture,placementMode:'surface'})).toBe(false);
+    const many=Array.from({length:20},(_,i)=>({...fixture,id:'exact-'+i,x:i}));
+    const batch=createFastFixtureBatch(many,project,[],false);const bodies=batch.getObjectByName('Fixture_FastBatch_Bodies_chair') as THREE.InstancedMesh;expect(bodies.count).toBe(20);expect(bodies.userData.fastMeasuredProxyFixtureIds).toEqual(many.map(f=>f.id));expect(bodies.userData.importedAssetVerifiedSha256).toBeUndefined();
+    expect(resolveSelectionFromIntersection({object:bodies,instanceId:3})).toEqual({type:'fixture',id:'exact-3'});
+    expect(setProceduralFixtureProxyVisibility(batch,'exact-3',false)).toBe(true);const hidden=new THREE.Matrix4(),other=new THREE.Matrix4();bodies.getMatrixAt(3,hidden);bodies.getMatrixAt(4,other);expect(hidden.determinant()).toBeCloseTo(0);expect(other.determinant()).toBeGreaterThan(0);disposeTree(batch);
   });
 
   it('resolves a surface appliance support across split table/body batches and restores hidden table instances',()=>{
@@ -7183,6 +7194,14 @@ describe('practical bounded native viewport priority', () => {
     const failedChair=builtinAssetForPreset('ikea-sandsberg-chair-80605430-black','near','0.1.0')!;
     expect(fastBuiltinFixtureImportRequests([chairFixture],[{...chairType,assetModelId:failedChair.id}],[failedChair],'active')).toEqual([]);
     expect(fastBuiltinFixtureImportRequests([chairFixture],[historicalType],[{...historicalChair,storageKey:'spoof'}],'active')).toEqual([]);
+    const pos=builtinAssetForPreset('teraoka-web3800p-g3-customer104')!;
+    const posType={...types[0],id:'pos-type',assetModelId:pos.id};
+    const support={...createFixture('counter',2,2,'active'),id:'pos-support',x:1,y:1,width:1.5,depth:1,height:.85,placementMode:'floor' as const};
+    const posFixture={...createFixture('register',2,2,'active'),id:'pos-native',x:1.5,y:1.3,width:.36,depth:.368,height:.332,assetPresetId:'teraoka-web3800p-g3-customer104',fixtureTypeId:posType.id,placementMode:'surface' as const,supportFixtureId:support.id};
+    const posRequest=fastBuiltinFixtureImportRequests([support,posFixture],[posType],[pos],'active');
+    expect(posRequest).toHaveLength(1);expect(posRequest[0].asset?.storageKey).toBe(builtinAssetForPreset('teraoka-web3800p-g3-customer104','far')?.storageKey);
+    expect(fastBuiltinFixtureImportRequests([posFixture],[posType],[pos],'active')).toEqual([]);
+    expect(fastBuiltinFixtureImportRequests([support,{...posFixture,placementMode:'floor'}],[posType],[pos],'active')).toEqual([]);
     // The authoritative detailed/export path continues using the original linked near media.
     expect(fixtureImportRequestsForLod('detailed',fixtures,types,assets).map(r=>r.asset?.id)).toEqual(assets.map(asset=>asset.id));
   });
@@ -7216,6 +7235,7 @@ describe('published native-scale original model assets', () => {
     ['', 'ikea-sandsberg-chair-80605430-black-v0.1.2-near.glb', 'ikea-sandsberg-chair-80605430-black', 0.39, 0.47, 0.77, 'floor'],
     ['', 'ikea-sandsberg-chair-80605430-black-v0.1.3-near.glb', 'ikea-sandsberg-chair-80605430-black', 0.39, 0.47, 0.77, 'floor'],
     ['', 'ikea-sandsberg-chair-80605430-black-v0.1.2-far.glb', 'ikea-sandsberg-chair-80605430-black', 0.39, 0.47, 0.77, 'floor'],
+    ['', 'teraoka-web3800p-g3-customer104-v0.1.0-far.glb', 'teraoka-web3800p-g3-customer104', .36, .368, .332, 'surface'],
   ] as const)('authenticates archived %s / %s and retains native scale', async (archive, member, presetId, width, depth, height, placementMode) => {
     const explicitRevision=/-v(\d+\.\d+\.\d+)-(?:near|far)\.glb$/.exec(member)?.[1];
     const buffer = archive ? await originalGlb(archive, member) : await (await getBuiltinAssetBlob(builtinAssetForPreset(presetId,member.endsWith('-near.glb')?'near':'far',explicitRevision)!.storageKey))!.arrayBuffer();
@@ -7251,7 +7271,7 @@ describe('published native-scale original model assets', () => {
       const before = new Map<THREE.Mesh, { geometry:THREE.BufferGeometry; normal:THREE.BufferAttribute | THREE.InterleavedBufferAttribute; material:THREE.Material; renderOrder:number }>();
       imported.traverse(obj=>{if(obj instanceof THREE.Mesh&&!Array.isArray(obj.material))before.set(obj,{geometry:obj.geometry,normal:obj.geometry.getAttribute('normal'),material:obj.material,renderOrder:obj.renderOrder});});
       prepareFastBuiltinPreview(imported);
-      expect(imported.userData.fastBuiltinDraws).toBe(presetId==='hoshizaki-hr75bt3'&&manifest?.lod==='far'?4:({ 'hoshizaki-hr75bt3':25, 'maruzen-m822e':15, 'tanico-tre-pr-150':2, 'tanico-tre-wt180nb':2, 'hoshizaki-ssb48dt':26, 'maruzen-bsm1-126rn':3, 'ikea-sandsberg-09420394-black':3, 'ikea-sandsberg-chair-80605430-black':3 })[presetId]);
+      expect(imported.userData.fastBuiltinDraws).toBe(presetId==='hoshizaki-hr75bt3'&&manifest?.lod==='far'?4:({ 'hoshizaki-hr75bt3':25, 'maruzen-m822e':15, 'tanico-tre-pr-150':2, 'tanico-tre-wt180nb':2, 'hoshizaki-ssb48dt':26, 'maruzen-bsm1-126rn':3, 'ikea-sandsberg-09420394-black':3, 'ikea-sandsberg-chair-80605430-black':3, 'teraoka-web3800p-g3-customer104':4 })[presetId]);
       expect(imported.userData.fastBuiltinTransparentMeshes).toBe(presetId==='hoshizaki-ssb48dt'?2:0);
       expect(imported.userData.fastBuiltinRenderTriangles).toBe(presetId==='hoshizaki-ssb48dt'?272:imported.userData.importedAssetRenderedTriangleCount);
       expect(imported.userData.fastBuiltinBytes).toBe(buffer.byteLength);
@@ -7274,6 +7294,13 @@ describe('published native-scale original model assets', () => {
 });
 
 describe('work-mode lighting and inactive-level context readability',()=>{
+  it('adds only a small neutral local fill to the two authenticated black preview finish colors without mutating source',()=>{
+    const color=new THREE.Color().setRGB(.022,.024,.025),before=color.toArray();
+    const chair='ikea-sandsberg-chair-80605430-black',table='ikea-sandsberg-09420394-black';
+    for(const id of [chair,table]){const off=fastBuiltinPreviewEmissive(color,id,false),on=fastBuiltinPreviewEmissive(color,id,true);expect(on.r-off.r).toBeCloseTo(.006);expect(on.g-off.g).toBeCloseTo(.006);expect(on.b-off.b).toBeCloseTo(.006);}
+    for(const id of ['hoshizaki-hr75bt3','hoshizaki-ssb48dt','unverified'])expect(fastBuiltinPreviewEmissive(color,id,true).toArray()).toEqual(fastBuiltinPreviewEmissive(color,id,false).toArray());
+    const bright=new THREE.Color().setRGB(.5,.55,.6);expect(fastBuiltinPreviewEmissive(bright,chair,true).toArray()).toEqual(fastBuiltinPreviewEmissive(bright,chair,false).toArray());expect(color.toArray()).toEqual(before);
+  });
   it('improves work fill without introducing a new light or changing beauty lighting',()=>{
     const project=createDefaultProject('restaurant'),rig=createLightingRig(project,4096);
     updateLightingRig(rig,project,true,4096,'presentation');

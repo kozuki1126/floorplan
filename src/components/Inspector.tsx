@@ -71,7 +71,7 @@ interface InspectorProps {
   onUpdateOpening: (id: string, patch: Partial<Opening>) => void;
   onUpdateCeiling: (id: string, patch: Partial<Ceiling>) => void;
   onAddFixture: (kind: FixtureKind) => void;
-  onAddAssetPreset: (presetId: string) => void;
+  onAddAssetPreset: (presetId: string, explicitSupportId?: string) => void;
   onAddObstacle: (kind: ObstacleKind) => void;
   onAddWall: () => void;
   onAddOpening: (kind: OpeningKind) => void;
@@ -148,6 +148,14 @@ export function Inspector({
   const openingHostLocked = Boolean(openingHostWall?.locked);
   const openingEffectivelyLocked = Boolean(opening?.locked || openingHostLocked);
   const [repeatCount, setRepeatCount] = useState(3);
+  const [catalogSupportId, setCatalogSupportId] = useState('');
+  const catalogSupports = fixtures.filter(item => isSupportFixture(item) &&
+    (fixturePlacementMode(item) === 'floor' || hasGroundedGeometricSupport(item, fixtures)));
+  const explicitCatalogSupport = catalogSupports.find(item => item.id === catalogSupportId);
+  const selectedCatalogSupport = catalogSupports.find(item => item.id === fixture?.id);
+  useEffect(() => {
+    if (catalogSupportId && !explicitCatalogSupport) setCatalogSupportId('');
+  }, [catalogSupportId, explicitCatalogSupport]);
   const [assetCategory, setAssetCategory] = useState<AssetCategory | 'all'>('all');
   const [assetQuery, setAssetQuery] = useState('');
   const [focusedPresetId, setFocusedPresetId] = useState<string | null>(FIXTURE_ASSET_PRESETS[0]?.id ?? null);
@@ -815,6 +823,14 @@ export function Inspector({
         <details ref={assetCatalogRef} className="catalog-disclosure asset-catalog">
           <summary aria-keyshortcuts="/"><span>実寸プリセット</span><span className="catalog-summary-meta"><kbd>/</kbd><span className="catalog-count">{FIXTURE_ASSET_PRESETS.length}</span></span></summary>
           <div className="catalog-content">
+            <label className="field">
+              <span>卓上設置先</span>
+              <select aria-label="卓上設置先" value={explicitCatalogSupport?.id ?? ''} disabled={readOnly} onChange={event=>setCatalogSupportId(event.target.value)}>
+                <option value="">自動（{selectedCatalogSupport ? selectedCatalogSupport.name : '支持台未選択'}）</option>
+                {catalogSupports.map(support=><option key={support.id} value={support.id}>{support.name}の天板</option>)}
+              </select>
+            </label>
+            <p className="hint">卓上機器だけに適用します。指定台の空き位置を探し、収まらない場合は追加しません。</p>
             <div className="asset-filter">
               <div className="asset-search">
                 <Search size={13} aria-hidden="true" />
@@ -911,7 +927,7 @@ export function Inspector({
                       tabIndex={preset.id === focusedPresetId ? 0 : -1}
                       onFocus={() => setFocusedPresetId(preset.id)}
                       onKeyDown={movePresetFocus}
-                      onClick={() => onAddAssetPreset(preset.id)}
+                      onClick={() => onAddAssetPreset(preset.id, explicitCatalogSupport?.id)}
                     >
                       <span className="asset-preset-main">
                         <span className="asset-preset-name">{preset.label}</span>
