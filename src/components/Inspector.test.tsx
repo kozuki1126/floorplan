@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { catalogModelAvailability, Inspector, resolveInspectorSupportFixture } from './Inspector';
+import { catalogModelAvailability, Inspector, resolveInspectorSupportFixture, fixturePoseInputValue, fixturePoseInputPatch } from './Inspector';
 import { createFixtureFromPreset, findAssetPreset } from '../data/fixtureAssets';
 import { renderToStaticMarkup } from 'react-dom/server';
 import type { Fixture } from '../types';
@@ -80,5 +80,25 @@ describe('direct navigation to an overlapped support fixture', () => {
     expect(resolveInspectorSupportFixture(stove,[{...table,levelId:'other'},stove])).toBeUndefined();
     expect(resolveInspectorSupportFixture({...stove,supportFixtureId:undefined},fixtures)).toBeUndefined();
     expect(resolveInspectorSupportFixture(table,fixtures)).toBeUndefined();
+  });
+});
+
+
+describe('exact fixture coordinate anchor',()=>{
+  const fixture={...createFixtureFromPreset(findAssetPreset('ikea-sandsberg-09420394-black')!,3,3),x:1.025,y:2.1,width:1.1,depth:.67,rotation:30};
+  it('keeps corner storage while accepting absolute center coordinates',()=>{
+    expect(fixturePoseInputValue(fixture,'x','center')).toBeCloseTo(1.575,10);
+    expect(fixturePoseInputValue(fixture,'y','center')).toBeCloseTo(2.435,10);
+    const moved={...fixture,...fixturePoseInputPatch(fixture,'x',4.1235,'center')};
+    expect(fixturePoseInputValue(moved,'x','center')).toBeCloseTo(4.1235,10);
+    expect(moved.rotation).toBe(30);
+  });
+  it('keeps center fixed during one size patch and retains legacy corner resizing',()=>{
+    const patch=fixturePoseInputPatch(fixture,'width',1.225,'center');
+    expect(patch.width).toBe(1.225);
+    expect(fixturePoseInputValue({...fixture,...patch},'x','center')).toBeCloseTo(fixturePoseInputValue(fixture,'x','center'),10);
+    const depthPatch=fixturePoseInputPatch(fixture,'depth',.735,'center');
+    expect(fixturePoseInputValue({...fixture,...depthPatch},'y','center')).toBeCloseTo(fixturePoseInputValue(fixture,'y','center'),10);
+    expect(fixturePoseInputPatch(fixture,'width',1.225,'corner')).toEqual({width:1.225});
   });
 });

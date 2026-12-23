@@ -57,6 +57,26 @@ function supportOptionLabel(support: Fixture, options: Fixture[]): string {
   return `${support.name}の天板（X${mm(support.x)} / Y${mm(support.y)}mm${sameLocation.length>1?' / '+support.id.slice(-6):''}）`;
 }
 
+export type FixtureCoordinateAnchor = 'corner' | 'center';
+type FixturePoseField = 'x' | 'y' | 'width' | 'depth' | 'height';
+/** The model stores the pre-rotation corner; its center is the rotation pivot. */
+export function fixturePoseInputValue(fixture:Fixture,key:FixturePoseField,anchor:FixtureCoordinateAnchor):number {
+  if(anchor==='center'&&key==='x')return fixture.x+fixture.width/2;
+  if(anchor==='center'&&key==='y')return fixture.y+fixture.depth/2;
+  return fixture[key]??0;
+}
+/** Only the chosen reference point changes when entering a coordinate or resizing.
+ * A center-anchored size edit is one atomic patch, not a second hidden movement. */
+export function fixturePoseInputPatch(fixture:Fixture,key:FixturePoseField,value:number,anchor:FixtureCoordinateAnchor):Partial<Fixture> {
+  if(anchor==='center'){
+    if(key==='x')return {x:value-fixture.width/2};
+    if(key==='y')return {y:value-fixture.depth/2};
+    if(key==='width')return {width:value,x:fixture.x+(fixture.width-value)/2};
+    if(key==='depth')return {depth:value,y:fixture.y+(fixture.depth-value)/2};
+  }
+  return {[key]:value};
+}
+
 interface InspectorProps {
   readOnly: boolean;
   readOnlyReason?: 'viewing' | 'level-lock' | 'processing';
@@ -165,6 +185,7 @@ export function Inspector({
   const openingEffectivelyLocked = Boolean(opening?.locked || openingHostLocked);
   const [repeatCount, setRepeatCount] = useState(3);
   const [fixtureInputUnit, setFixtureInputUnit] = useState<LengthInputUnit>('m');
+  const [fixtureCoordinateAnchor, setFixtureCoordinateAnchor] = useState<FixtureCoordinateAnchor>('corner');
   const [catalogSupportId, setCatalogSupportId] = useState('');
   const catalogSupports = fixtures.filter(item => isSupportFixture(item) &&
     (fixturePlacementMode(item) === 'floor' || hasGroundedGeometricSupport(item, fixtures)));
@@ -642,6 +663,13 @@ export function Inspector({
             </select>
           </label>
           <p className="hint">数値のみは選択単位。m・cm・mmと四則演算も可。座標入力はグリッド間隔に依存しません。</p>
+          <label className="field">
+            <span>座標基準</span>
+            <select aria-label="什器座標基準" value={fixtureCoordinateAnchor} onChange={event=>setFixtureCoordinateAnchor(event.target.value as FixtureCoordinateAnchor)}>
+              <option value="corner">回転前左上（既定）</option>
+              <option value="center">中心（幅・奥行変更時も固定）</option>
+            </select>
+          </label>
           <div className="field-grid">
             {(
               [
@@ -655,13 +683,13 @@ export function Inspector({
               <label className="field" key={key}>
                 <span>{label}</span>
                 <div className="field-input">
-                  <LengthInput value={key === 'height' ? fixture.height ?? 0 : fixture[key]} unit={fixtureInputUnit} min={key === 'width' || key === 'depth' || key === 'height' ? 0.001 : undefined} onCommit={(value) => onUpdateFixture(fixture.id, { [key]: value })} />
+                  <LengthInput value={fixturePoseInputValue(fixture,key,fixtureCoordinateAnchor)} unit={fixtureInputUnit} min={key === 'width' || key === 'depth' || key === 'height' ? 0.001 : undefined} onCommit={(value) => onUpdateFixture(fixture.id, fixturePoseInputPatch(fixture,key,value,fixtureCoordinateAnchor))} />
                   <span className="unit">{fixtureInputUnit}</span>
                 </div>
               </label>
             ))}
           </div>
-          <p className="hint">X/Yは回転前の左上基準。中心 X {formatLengthInput(fixture.x+fixture.width/2,fixtureInputUnit)} / Y {formatLengthInput(fixture.y+fixture.depth/2,fixtureInputUnit)} {fixtureInputUnit}</p>
+          <p className="hint">{fixtureCoordinateAnchor==='center'?'X/Yは中心基準（幅・奥行変更時も中心を固定）。回転前左上':'X/Yは回転前の左上基準。中心'} X {formatLengthInput(fixturePoseInputValue(fixture,'x',fixtureCoordinateAnchor==='center'?'corner':'center'),fixtureInputUnit)} / Y {formatLengthInput(fixturePoseInputValue(fixture,'y',fixtureCoordinateAnchor==='center'?'corner':'center'),fixtureInputUnit)} {fixtureInputUnit}</p>
           <label className="field">
             <span>回転角度</span>
             <div className="field-input">

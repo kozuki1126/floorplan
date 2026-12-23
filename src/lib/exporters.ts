@@ -1,3 +1,4 @@
+import { buildWallElevationSvg } from './wallElevationSvg';
 import { equipmentScheduleEntries,paginateEquipmentTable } from './equipmentSchedule';
 import { fixtureDrawingMount } from './fixtureDrawingMount';
 import { jsPDF } from 'jspdf';
@@ -1590,4 +1591,16 @@ export async function zipBlob(
   const archiveBuffer = new ArrayBuffer(archive.byteLength);
   new Uint8Array(archiveBuffer).set(archive);
   return new Blob([archiveBuffer], { type: 'application/zip' });
+}
+
+export async function wallElevationZipBlob(floorplan:FloorplanDocument,levelId:string):Promise<Blob>{
+  const walls=floorplan.walls.filter(w=>w.levelId===levelId);
+  if(!walls.length)throw new Error('現在階に登録壁がありません');
+  const zip=new JSZip();
+  const date=new Date(floorplan.updatedAt);const timestamp=Number.isFinite(date.getTime())?date:new Date('2000-01-01T00:00:00Z');
+  for(const [index,wall] of walls.entries())for(const side of [1,-1] as const){
+    const name=`wall-${String(index+1).padStart(2,'0')}-${side===1?'positive':'negative'}.svg`;
+    zip.file(name,buildWallElevationSvg(floorplan,wall.id,side),{date:timestamp});
+  }
+  return zip.generateAsync({type:'blob'});
 }
