@@ -19,6 +19,7 @@ export interface VerifiedNativeAsset extends VerifiedImportManifest {
 const refrigerator = { presetId: 'hoshizaki-hr75bt3', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 750, depth: 650, height: 1910 }), placementMode: 'floor' as const };
 const stove = { presetId: 'maruzen-m822e', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 600, depth: 320, height: 164 }), placementMode: 'surface' as const };
 const showcase = { presetId: 'hoshizaki-ssb48dt', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 485, depth: 450, height: 1410 }), placementMode: 'floor' as const };
+const satisClosed = { presetId: 'lixil-ybc-s40s-dv-s826-bw1', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 400, depth: 650, height: 542 }), placementMode: 'floor' as const };
 const totoVessel = { presetId: 'toto-ls705-nw1', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 400, depth: 400, height: 125 }), placementMode: 'surface' as const };
 const mobileCounter = { presetId: 'storeexpress-61-809-53-2-white', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 900, depth: 450, height: 920 }), placementMode: 'floor' as const };
 const nordenOneLeaf = { presetId: 'ikea-norden-70422394-white-one-leaf', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 890, depth: 800, height: 740 }), placementMode: 'floor' as const };
@@ -35,6 +36,10 @@ const teraoka104 = { presetId: 'teraoka-web3800p-g3-customer104', revision: '0.1
 const panasonicLX = { presetId: 'panasonic-cslx903d2', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 799, depth: 385, height: 295 }), placementMode: 'wall' as const };
 const common = { fidelity: Object.freeze({ dimensions: 'manufacturer-listing-verified' }), coordinateSystem: Object.freeze({ anchor: 'support-plane-centered' }) };
 const VERIFIED_NATIVE_ASSETS: readonly VerifiedNativeAsset[] = Object.freeze([
+  // Fixed closed-lid tankless exterior. No plumbing, operation or clearance certification.
+  Object.freeze({ ...common, ...satisClosed, lod: 'near' as const, byteLength: 58576, sha256: 'a1f02d5aee77971a5946b86f71fc57985a7f671c19022636035783541df1f796' }),
+  Object.freeze({ ...common, ...satisClosed, lod: 'mid' as const, byteLength: 24008, sha256: '08ff7c15c7a58df19bd4acad74f8e2b087b80794a294965e2b69027fd268c068' }),
+  Object.freeze({ ...common, ...satisClosed, lod: 'far' as const, byteLength: 12480, sha256: 'b1a76c25b0f63965cf074395ae3ce6d21e10a8b700250ea886e8a60b394f360c' }),
   // Vessel-only surface model; no faucet, drain hardware or installation certification.
   Object.freeze({ ...common, ...totoVessel, lod: 'near' as const, byteLength: 52504, sha256: '38b4d1c08461d0a23db5ec37dfe092dcb780e61fbdb3f56529fbaa307295b5c2' }),
   Object.freeze({ ...common, ...totoVessel, lod: 'mid' as const, byteLength: 19736, sha256: 'a0daa9bf7352462f0557c4a1b2f4f97e1ee211d55b17ca12e4a8b7236f5b0ab7' }),

@@ -3980,6 +3980,9 @@ function FixturePlanSymbol({ fixture, scale }: { fixture: Fixture; scale: number
     </g>;
   }
 
+  if (symbol === 'toilet-tankless-closed') {
+    return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}><rect x={x+width*.07} y={y+depth*.1} width={width*.86} height={depth*.84} rx={width*.4}/></g>;
+  }
   if (fixture.kind === 'toilet') {
     return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
       <rect x={x + width * 0.18} y={y + depth * 0.08} width={width * 0.64} height={depth * 0.24} rx={markerRadius * 0.45} />

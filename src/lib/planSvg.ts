@@ -728,6 +728,9 @@ function fixtureSymbolSvg(fixture: Fixture, sx: (m: number) => number, sy: (m: n
   if (fixture.kind === 'sink' || symbol === 'sink-single' || symbol === 'sink-multi') {
     return [open, `<rect x="${x + inset}" y="${y + inset}" width="${Math.max(1, width - inset * 2)}" height="${Math.max(1, depth - inset * 2)}" rx="${Math.min(width, depth) * 0.14}"/>`, `<circle cx="${cx}" cy="${cy}" r="${radius * 0.55}"/>`, ...(symbol === 'sink-multi' ? [`<line x1="${cx}" y1="${y + inset}" x2="${cx}" y2="${y + depth - inset}"/>`] : []), close];
   }
+  if (symbol === 'toilet-tankless-closed') {
+    return [open, `<rect data-role="fixture-tankless-lid" x="${x+width*.07}" y="${y+depth*.1}" width="${width*.86}" height="${depth*.84}" rx="${width*.4}"/>`, close];
+  }
   if (fixture.kind === 'toilet') {
     return [
       open,

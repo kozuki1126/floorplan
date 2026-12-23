@@ -33,6 +33,20 @@ export const ASSET_CATEGORY_ORDER: AssetCategory[] = ['pos', 'kitchen', 'refrige
 
 export const FIXTURE_ASSET_PRESETS: FixtureAssetPreset[] = [
   {
+    id: 'lixil-ybc-s40s-dv-s826-bw1',
+    category: 'sanitary',
+    label: 'SATIS S タンクレス便器 白（閉蓋固定）',
+    manufacturer: 'LIXIL',
+    model: 'YBC-S40S/BW1 + DV-S826/BW1',
+    kind: 'toilet',
+    widthMm: 400,
+    depthMm: 650,
+    heightMm: 542,
+    color: '#e6e9e7',
+    sourceUrl: 'https://iinavi.inax.lixil.co.jp/dw_search/hinban_search.php?textfield=DV-S815',
+    sourceNote: '公式組合せ外寸400×650×542mm。閉蓋固定の独自外形のみ。配管・開閉・機能・施工離隔は未認証。',
+  },
+  {
     id: 'toto-ls705-nw1',
     category: 'sanitary',
     label: '丸形ベッセル洗面器 白（陶器のみ）',
@@ -826,6 +840,7 @@ export interface AssetRenderProfile {
 }
 
 const ASSET_RENDER_PROFILES: Record<string, AssetRenderProfile> = {
+  'lixil-ybc-s40s-dv-s826-bw1': { shapeKey: 'toilet-tankless-closed', placementMode: 'floor' },
   'toto-ls705-nw1': { shapeKey: 'washbasin-vessel', placementMode: 'surface' },
   'teraoka-web3800p-g3-customer104': { shapeKey: 'pos-compact', placementMode: 'surface' },
   'teraoka-web3800p': { shapeKey: 'pos-compact', placementMode: 'surface' },

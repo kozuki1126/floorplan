@@ -383,7 +383,8 @@ export type FixtureShapeKey =
   | 'aircon-cassette'
   | 'aircon-wall'
   | 'table-light'
-  | 'washbasin-vessel';
+  | 'washbasin-vessel'
+  | 'toilet-tankless-closed';
 
 export type FixturePlacementMode = 'floor' | 'surface' | 'ceiling' | 'wall';
 

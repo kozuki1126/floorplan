@@ -1,3 +1,5 @@
+import satisClosedNearUrl from '../assets/builtin/lixil-ybc-s40s-dv-s826-bw1-v0.1.0-near.glb?inline';
+import satisClosedFarUrl from '../assets/builtin/lixil-ybc-s40s-dv-s826-bw1-v0.1.0-far.glb?inline';
 import totoVesselNearUrl from '../assets/builtin/toto-ls705-nw1-v0.1.1-near.glb?inline';
 import totoVesselFarUrl from '../assets/builtin/toto-ls705-nw1-v0.1.1-far.glb?inline';
 import mobileCounterNearUrl from '../assets/builtin/storeexpress-61-809-53-2-white-v0.1.0-near.glb?inline';
@@ -56,6 +58,8 @@ function record(presetId:string,lod:VerifiedNativeAsset['lod'],name:string,url:s
   };
 }
 const records=Object.freeze([
+  record('lixil-ybc-s40s-dv-s826-bw1','near','SATIS S（組込・閉蓋固定モデル）',satisClosedNearUrl),
+  record('lixil-ybc-s40s-dv-s826-bw1','far','SATIS S（組込・閉蓋軽量モデル）',satisClosedFarUrl),
   record('toto-ls705-nw1','near','LS705#NW1（組込・実寸独自モデル・要支持面）',totoVesselNearUrl),
   record('toto-ls705-nw1','far','LS705#NW1（組込・軽量独自モデル・要支持面）',totoVesselFarUrl),
   record('storeexpress-61-809-53-2-white','near','61-809-53-2（組込・実寸独自モデル）',mobileCounterNearUrl),
