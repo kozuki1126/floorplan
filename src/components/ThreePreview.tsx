@@ -2742,6 +2742,7 @@ const FAST_BUILTIN_PREVIEW_SPECS = Object.freeze([
   { presetId: 'panasonic-cslx903d2', lod: 'far' as const, revision: '0.1.2', triangles: 104, draws: 3 },
   { presetId: 'hoshizaki-rts120std', lod: 'far' as const, revision: '0.1.0', triangles: 308, draws: 6 },
   { presetId: 'okamura-63y6am-za75', lod: 'far' as const, revision: '0.1.2', triangles: 440, draws: 1 },
+  { presetId: 'tanico-tic-a2cpi', lod: 'far' as const, revision: '0.1.1', triangles: 132, draws: 4 },
 ]);
 
 /** Only a canonical linked bundled asset can request an optional fast preview; document metadata
@@ -2767,7 +2768,7 @@ export function planFastBuiltinFixtureImports(fixtures: Fixture[], fixtureTypes:
     const requests=candidates.flatMap(request=>{
       const {asset:selected,fixture}=request;
       const link=links.find(({asset:linked})=>!!selected&&selected.id===linked.id&&selected.storageKey===linked.storageKey&&selected.byteLength===linked.byteLength&&selected.mimeType===linked.mimeType);
-      if(!link||(pairedPos&&(fixturePlacementMode(fixture)!=='surface'||!hasGroundedGeometricSupport(fixture,fixtures))))return [];
+      if(!link||((pairedPos||presetId==='tanico-tic-a2cpi')&&(fixturePlacementMode(fixture)!=='surface'||!hasGroundedGeometricSupport(fixture,fixtures))))return [];
       if(presetId==='panasonic-cslx903d2'&&(!wallContext||!wallContext.levels.some(level=>level.id===fixture.levelId)||!hasValidWallFixtureHost(fixture,wallContext.walls,levelHeight(wallContext.levels,fixture.levelId,wallContext.defaultStoreyHeight),wallContext.ceilings,wallContext.openings??[])))return [];
       const allowed=pairedPos?options.filter(option=>option.spec.revision===link.revision):options;
       return allowed.length?[{request,options:allowed,cheap:[...allowed].sort((a,b)=>a.spec.triangles-b.spec.triangles||a.spec.draws-b.spec.draws||a.asset.byteLength-b.asset.byteLength)}]:[];

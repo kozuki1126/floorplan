@@ -7241,6 +7241,12 @@ describe('practical bounded native viewport priority', () => {
     expect(mixedPos.reduce((n,r)=>n+(r.asset?.byteLength??0),0)).toBe(21444);
     expect(fastBuiltinFixtureImportRequests([posFixture],[posType],[pos],'active')).toEqual([]);
     expect(fastBuiltinFixtureImportRequests([support,{...posFixture,placementMode:'floor'}],[posType],[pos],'active')).toEqual([]);
+    const tic=builtinAssetForPreset('tanico-tic-a2cpi')!;
+    const ticType={...posType,id:'tic-type',assetModelId:tic.id,width:.3,depth:.45,height:.125};
+    const ticFixture={...posFixture,id:'tic-native',fixtureTypeId:ticType.id,assetPresetId:'tanico-tic-a2cpi',width:.3,depth:.45,height:.125};
+    expect(fastBuiltinFixtureImportRequests([support,ticFixture],[ticType],[tic],'active')[0]?.asset?.storageKey).toBe(builtinAssetForPreset('tanico-tic-a2cpi','far')?.storageKey);
+    expect(fastBuiltinFixtureImportRequests([ticFixture],[ticType],[tic],'active')).toEqual([]);
+    expect(fastBuiltinFixtureImportRequests([support,{...ticFixture,x:20}],[ticType],[tic],'active')).toEqual([]);
     // The authoritative detailed/export path continues using the original linked near media.
     expect(fixtureImportRequestsForLod('detailed',fixtures,types,assets).map(r=>r.asset?.id)).toEqual(assets.map(asset=>asset.id));
   });
@@ -7310,6 +7316,8 @@ describe('published native-scale original model assets', () => {
     ['', 'hoshizaki-rts120std-v0.1.0-far.glb', 'hoshizaki-rts120std', 1.2, .45, .8, 'floor'],
     ['', 'okamura-63y6am-za75-v0.1.2-far.glb', 'okamura-63y6am-za75', 1.2, .45, 2.1, 'floor'],
     ['', 'okamura-63y6am-za75-v0.1.2-near.glb', 'okamura-63y6am-za75', 1.2, .45, 2.1, 'floor'],
+    ['', 'tanico-tic-a2cpi-v0.1.1-far.glb', 'tanico-tic-a2cpi', .3, .45, .125, 'surface'],
+    ['', 'tanico-tic-a2cpi-v0.1.1-near.glb', 'tanico-tic-a2cpi', .3, .45, .125, 'surface'],
   ] as const)('authenticates archived %s / %s and retains native scale', async (archive, member, presetId, width, depth, height, placementMode) => {
     const explicitRevision=/-v(\d+\.\d+\.\d+)-(?:near|far)\.glb$/.exec(member)?.[1];
     const buffer = archive ? await originalGlb(archive, member) : await (await getBuiltinAssetBlob(builtinAssetForPreset(presetId,member.endsWith('-near.glb')?'near':'far',explicitRevision)!.storageKey))!.arrayBuffer();
@@ -7360,7 +7368,7 @@ describe('published native-scale original model assets', () => {
         expect((base.material as THREE.MeshLambertMaterial).emissive.getHex()).toBe(0);
         expect(base.geometry.getAttribute('color')).toBe(before.get(base)!.geometry.getAttribute('color'));
       }
-      expect(imported.userData.fastBuiltinDraws).toBe(presetId==='hoshizaki-hr75bt3'&&manifest?.lod==='far'?4:({ 'hoshizaki-hr75bt3':25, 'maruzen-m822e':15, 'tanico-tre-pr-150':2, 'tanico-tre-wt180nb':2, 'hoshizaki-ssb48dt':26, 'maruzen-bsm1-126rn':3, 'ikea-sandsberg-09420394-black':3, 'ikea-sandsberg-chair-80605430-black':3, 'teraoka-web3800p-g3-customer104':4, 'hoshizaki-rts120std':6, 'okamura-63y6am-za75':1 })[presetId]);
+      expect(imported.userData.fastBuiltinDraws).toBe(presetId==='hoshizaki-hr75bt3'&&manifest?.lod==='far'?4:({ 'hoshizaki-hr75bt3':25, 'maruzen-m822e':15, 'tanico-tre-pr-150':2, 'tanico-tre-wt180nb':2, 'hoshizaki-ssb48dt':26, 'maruzen-bsm1-126rn':3, 'ikea-sandsberg-09420394-black':3, 'ikea-sandsberg-chair-80605430-black':3, 'teraoka-web3800p-g3-customer104':4, 'hoshizaki-rts120std':6, 'okamura-63y6am-za75':1, 'tanico-tic-a2cpi':4 })[presetId]);
       expect(imported.userData.fastBuiltinTransparentMeshes).toBe(presetId==='hoshizaki-ssb48dt'||presetId==='hoshizaki-rts120std'?2:0);
       expect(imported.userData.fastBuiltinRenderTriangles).toBe(presetId==='hoshizaki-ssb48dt'?272:presetId==='hoshizaki-rts120std'?308:imported.userData.importedAssetRenderedTriangleCount);
       expect(imported.userData.fastBuiltinBytes).toBe(buffer.byteLength);

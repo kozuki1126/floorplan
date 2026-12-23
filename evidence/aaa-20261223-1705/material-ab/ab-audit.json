@@ -1,0 +1,94 @@
+{
+  "baselineDistSha": "e5aad6be7e3810641556d08e0f22a360e06ee4ee3571d63e1adff2f41030830f",
+  "candidateDistSha": "9ae301a72a3878f91cba4f0bab36f0c7ded5893329a70823fe73735258fdf93c",
+  "sameSceneSha": true,
+  "nativeBefore": [
+    "12",
+    "12"
+  ],
+  "baseline": "../../1650/cutaway/after.png",
+  "candidate": "after.png",
+  "note": "Historical A from 16:50 same scene/camera sequence; 17:05 B only, not a randomized repeated GPU performance experiment. VM SwiftShader. UI crop excluded.",
+  "regions": {
+    "floor_1": {
+      "roi": [
+        391,
+        384,
+        454,
+        397
+      ],
+      "A": {
+        "meanLuma": 139.61418998778998,
+        "sdLuma": 3.0496733293939773,
+        "meanAbsAdjacentGradient": 3.795902620557454,
+        "p95AdjacentGradient": 7.140399999999971
+      },
+      "B": {
+        "meanLuma": 139.64254627594627,
+        "sdLuma": 3.0050953929335056,
+        "meanAbsAdjacentGradient": 3.737922568829015,
+        "p95AdjacentGradient": 7.06819999999999
+      }
+    },
+    "floor_2": {
+      "roi": [
+        463,
+        400,
+        511,
+        415
+      ],
+      "A": {
+        "meanLuma": 140.49847722222222,
+        "sdLuma": 3.017729861213382,
+        "meanAbsAdjacentGradient": 3.7561655673758843,
+        "p95AdjacentGradient": 7.1404
+      },
+      "B": {
+        "meanLuma": 140.5121711111111,
+        "sdLuma": 2.9883746983470756,
+        "meanAbsAdjacentGradient": 3.7128000569908792,
+        "p95AdjacentGradient": 7.140399999999971
+      }
+    },
+    "wall_left_upper": {
+      "roi": [
+        262,
+        202,
+        326,
+        226
+      ],
+      "A": {
+        "meanLuma": 57.568527734375,
+        "sdLuma": 2.8232705925323374,
+        "meanAbsAdjacentGradient": 0.5344898245197841,
+        "p95AdjacentGradient": 1.6243499999999829
+      },
+      "B": {
+        "meanLuma": 57.98542200520833,
+        "sdLuma": 5.4725559601372264,
+        "meanAbsAdjacentGradient": 0.9864927011444677,
+        "p95AdjacentGradient": 1.7324000000000055
+      }
+    },
+    "wall_back_upper": {
+      "roi": [
+        654,
+        204,
+        713,
+        222
+      ],
+      "A": {
+        "meanLuma": 122.73539340866289,
+        "sdLuma": 4.436367855718907,
+        "meanAbsAdjacentGradient": 1.0590102347173036,
+        "p95AdjacentGradient": 11.20875999999727
+      },
+      "B": {
+        "meanLuma": 122.73539340866289,
+        "sdLuma": 4.436367855718907,
+        "meanAbsAdjacentGradient": 1.0590102347173036,
+        "p95AdjacentGradient": 11.20875999999727
+      }
+    }
+  }
+}

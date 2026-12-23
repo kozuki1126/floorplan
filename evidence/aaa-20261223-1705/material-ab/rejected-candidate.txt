@@ -1,0 +1,46 @@
+REJECTED, NOT ACTIVE — fast viewing wall reception change and timber material contrast test.
+
+  if(renderingPolicy?.intent==='viewing'&&renderLod==='fast'){
+    // Separate opaque cells are precision partitions, not actual construction joints.
+    // Disable only wall-cell shadow reception in the lightweight view, avoiding self-shadow
+    // seams; keep their geometry, casting and the floor's receiving behavior intact.
+    modelRoot.traverse(object=>{
+      if(object instanceof THREE.Mesh&&(object.userData.exteriorShellSolid||object.userData.exteriorOpeningVerticalSolid)){
+        object.receiveShadow=false;object.userData.fastShellSeamControl=true;
+      }
+    });
+  }
+
+    if(heroProfile==='timber'&&renderingPolicy.intent==='viewing'&&renderingPolicy.renderLod==='fast'){
+      // Keep the same physical repeat, trilinear mips and texture wrapper count.
+      // Only this owned floor albedo source is softened; shared canonical bytes stay immutable.
+      const map=material.map;
+      if(map instanceof THREE.DataTexture&&map.image.data instanceof Uint8Array&&map.image.data.length%4===0){
+        const data=map.image.data,copy=data.slice(),mean=[0,0,0];
+        for(let i=0;i<data.length;i+=4)for(let c=0;c<3;c++)mean[c]+=data[i+c];
+        for(let c=0;c<3;c++)mean[c]/=data.length/4;
+        for(let i=0;i<data.length;i+=4)for(let c=0;c<3;c++)copy[i+c]=Math.round(mean[c]+.52*(data[i+c]-mean[c]));
+        map.source=new THREE.Source({...map.image,data:copy});map.needsUpdate=true;
+        material.normalScale.multiplyScalar(.35);
+        material.userData.fastTimberContrast=.52;
+      }
+    }
+
+  it('attenuates fast oak albedo contrast and normals without modifying full quality source maps or physical repeat',()=>{
+    const project={...createDefaultProject('restaurant'),floorFinish:'oak' as const};
+    const settings=presentationSettings();
+    const policy=(lod:'fast'|'detailed')=>deriveRenderingPolicy({intent:'viewing',viewSettings:settings,fixtureCount:2,requestedLod:lod,devicePixelRatio:1,deviceMemoryGb:8});
+    const detailed=createViewportFloorMaterial(project,8,undefined,policy('detailed'));
+    const original=detailed.map as THREE.DataTexture;const bytes=Uint8Array.from(original.image.data as Uint8Array);
+    const fast=createViewportFloorMaterial(project,8,undefined,policy('fast'));
+    const adjusted=fast.map as THREE.DataTexture;
+    expect(adjusted.source).not.toBe(original.source);expect(bytes.every((value,index)=>value===(original.image.data as Uint8Array)[index])).toBe(true);
+    expect(adjusted.repeat.toArray()).toEqual(original.repeat.toArray());
+    expect(adjusted.minFilter).toBe(THREE.LinearMipmapLinearFilter);
+    expect(fast.userData.fastTimberContrast).toBe(.52);
+    expect(fast.normalScale.x).toBeCloseTo(detailed.normalScale.x*.35);
+    expect(bytes.some((value,index)=>value!==(adjusted.image.data as Uint8Array)[index])).toBe(true);
+    expect(new Set([fast.map,fast.normalMap,fast.roughnessMap,fast.metalnessMap]).size).toBe(new Set([detailed.map,detailed.normalMap,detailed.roughnessMap,detailed.metalnessMap]).size);
+    for(const material of [fast,detailed]){new Set([material.map,material.normalMap,material.roughnessMap,material.metalnessMap]).forEach(t=>t?.dispose());material.dispose();}
+  });
+
