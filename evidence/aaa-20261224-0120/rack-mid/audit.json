@@ -1,0 +1,194 @@
+{
+  "distSha256": "cb8a2e3535ddcba3e4ea4702b903c49df56ecde4c4badbb01f9fe75a4b2c90fb",
+  "sceneSha256": "dac922796ce7f2e06e85b2458ae40fec9fcd03a5835a942094704c15d5ce2151",
+  "decision": "HOLD/reject weak visible rack mid detail; renderer candidate removed",
+  "errors": [],
+  "authoringJsonEqual": true,
+  "beforeAfterFileByteExact": true,
+  "pairwise": {
+    "a-b": {
+      "changed": 6871,
+      "maxRGBDelta": 201,
+      "modelROIPixels": 170280,
+      "modelROIChanged": 5286,
+      "modelROIChangedGe6": 526,
+      "modelROIMax": 106,
+      "regions": {
+        "foot": {
+          "xywh": [
+            283,
+            520,
+            45,
+            54
+          ],
+          "changed": 546,
+          "ge6": 125,
+          "maxDelta": 90
+        },
+        "elbow": {
+          "xywh": [
+            293,
+            204,
+            26,
+            38
+          ],
+          "changed": 256,
+          "ge6": 53,
+          "maxDelta": 84
+        },
+        "bar": {
+          "xywh": [
+            316,
+            207,
+            334,
+            18
+          ],
+          "changed": 1336,
+          "ge6": 0,
+          "maxDelta": 1
+        },
+        "upright": {
+          "xywh": [
+            297,
+            244,
+            16,
+            260
+          ],
+          "changed": 454,
+          "ge6": 0,
+          "maxDelta": 5
+        }
+      }
+    },
+    "a-a2": {
+      "changed": 550,
+      "maxRGBDelta": 76,
+      "modelROIPixels": 170280,
+      "modelROIChanged": 0,
+      "modelROIChangedGe6": 0,
+      "modelROIMax": 0,
+      "regions": {
+        "foot": {
+          "xywh": [
+            283,
+            520,
+            45,
+            54
+          ],
+          "changed": 0,
+          "ge6": 0,
+          "maxDelta": 0
+        },
+        "elbow": {
+          "xywh": [
+            293,
+            204,
+            26,
+            38
+          ],
+          "changed": 0,
+          "ge6": 0,
+          "maxDelta": 0
+        },
+        "bar": {
+          "xywh": [
+            316,
+            207,
+            334,
+            18
+          ],
+          "changed": 0,
+          "ge6": 0,
+          "maxDelta": 0
+        },
+        "upright": {
+          "xywh": [
+            297,
+            244,
+            16,
+            260
+          ],
+          "changed": 0,
+          "ge6": 0,
+          "maxDelta": 0
+        }
+      }
+    }
+  },
+  "captures": {
+    "a": {
+      "ariaPressed": "false",
+      "focusEnabled": true,
+      "dataset": {
+        "fastBuiltinReadyCount": "1",
+        "fastBuiltinRequestedCount": "1",
+        "fastBuiltinFailedCount": "0",
+        "fastBuiltinTriangles": "480",
+        "fastBuiltinDraws": "4",
+        "fastBuiltinBytes": "18656",
+        "drawCalls": "19",
+        "renderedTriangles": "1116",
+        "enhancementUploadTextureCount": "3",
+        "fastBuiltinProofWebglError": "0",
+        "cameraFrameSafe": "false",
+        "focusNativeLod": null,
+        "focusNativeFixtureId": null,
+        "selectionFitFixtureId": "qa-garment-rack"
+      }
+    },
+    "b": {
+      "ariaPressed": "true",
+      "focusEnabled": true,
+      "dataset": {
+        "fastBuiltinReadyCount": "1",
+        "fastBuiltinRequestedCount": "1",
+        "fastBuiltinFailedCount": "0",
+        "fastBuiltinTriangles": "1968",
+        "fastBuiltinDraws": "4",
+        "fastBuiltinBytes": "63188",
+        "drawCalls": "19",
+        "renderedTriangles": "2604",
+        "enhancementUploadTextureCount": "3",
+        "fastBuiltinProofWebglError": "0",
+        "cameraFrameSafe": "false",
+        "focusNativeLod": "mid",
+        "focusNativeFixtureId": "qa-garment-rack",
+        "selectionFitFixtureId": "qa-garment-rack"
+      }
+    },
+    "a2": {
+      "ariaPressed": "false",
+      "focusEnabled": true,
+      "dataset": {
+        "fastBuiltinReadyCount": "1",
+        "fastBuiltinRequestedCount": "1",
+        "fastBuiltinFailedCount": "0",
+        "fastBuiltinTriangles": "480",
+        "fastBuiltinDraws": "4",
+        "fastBuiltinBytes": "18656",
+        "drawCalls": "19",
+        "renderedTriangles": "1116",
+        "enhancementUploadTextureCount": "3",
+        "fastBuiltinProofWebglError": "0",
+        "cameraFrameSafe": "false",
+        "focusNativeLod": "far",
+        "focusNativeFixtureId": null,
+        "selectionFitFixtureId": "qa-garment-rack"
+      }
+    }
+  },
+  "modelROI": [
+    265,
+    185,
+    440,
+    387
+  ],
+  "transientResources": {
+    "triangles": 2448,
+    "bytes": 81844,
+    "meshDrawUnits": 8,
+    "sourceRoots": 2,
+    "visibleRoots": 1
+  },
+  "limitations": "Actual VM software WebGL single floor rack selection front; no hardware, other angles, actual load or deployment. Candidate rollback."
+}

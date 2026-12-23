@@ -1,0 +1,425 @@
+{
+  "app": "floorplan",
+  "assets": [
+    {
+      "byteLength": 115448,
+      "id": "builtin-yamato-pvn901ec100-0.1.2-near-38cbd1f19218",
+      "mimeType": "model/gltf-binary",
+      "name": "PVN901E-C100（組込・かごなし）",
+      "storageKey": "builtin:yamato-pvn901ec100-0.1.2-near-38cbd1f19218",
+      "updatedAt": "2026-12-23T00:00:00.000Z"
+    },
+    {
+      "byteLength": 99548,
+      "id": "builtin-yamazaki-yg41lpc-0.1.3-near-edccc222d195",
+      "mimeType": "model/gltf-binary",
+      "name": "YG-41L-PC（組込・ベルト収納）",
+      "storageKey": "builtin:yamazaki-yg41lpc-0.1.3-near-edccc222d195",
+      "updatedAt": "2026-12-23T00:00:00.000Z"
+    },
+    {
+      "byteLength": 420472,
+      "id": "builtin-yamato-sl20-red-darkgray-folded-0.1.3-near-69d3dd38cb40",
+      "mimeType": "model/gltf-binary",
+      "name": "SL-20（組込・空かご）",
+      "storageKey": "builtin:yamato-sl20-red-darkgray-folded-0.1.3-near-69d3dd38cb40",
+      "updatedAt": "2026-12-23T00:00:00.000Z"
+    },
+    {
+      "byteLength": 189684,
+      "id": "builtin-tanico-tre-wt180nb-0.1.0-near-6da7a17a2970",
+      "mimeType": "model/gltf-binary",
+      "name": "TRE-WT-180NB（組込・実寸独自モデル）",
+      "storageKey": "builtin:tanico-tre-wt180nb-0.1.0-near-6da7a17a2970",
+      "updatedAt": "2026-12-23T00:00:00.000Z"
+    },
+    {
+      "byteLength": 245208,
+      "id": "builtin-storeexpress-61-427-34-1-white-curtainless-0.1.3-near-4febfd48ddf8",
+      "mimeType": "model/gltf-binary",
+      "name": "61-427-34-1（組込・詳細床質感）",
+      "storageKey": "builtin:storeexpress-61-427-34-1-white-curtainless-0.1.3-near-4febfd48ddf8",
+      "updatedAt": "2026-12-23T00:00:00.000Z"
+    }
+  ],
+  "ceilings": [],
+  "fixtureTypes": [
+    {
+      "assetModelId": "builtin-yamato-pvn901ec100-0.1.2-near-38cbd1f19218",
+      "depth": 0.571,
+      "frontClearance": 0,
+      "height": 0.951,
+      "id": "qa-cart-type",
+      "manufacturer": "大和産業",
+      "model": "PVN901E-C100",
+      "name": "PVN901E-C100 ショッピングカート（2段・かごなし）",
+      "sideClearance": 0,
+      "utilities": [],
+      "width": 0.521
+    },
+    {
+      "assetModelId": "builtin-yamazaki-yg41lpc-0.1.3-near-edccc222d195",
+      "depth": 0.406,
+      "frontClearance": 0,
+      "height": 0.972,
+      "id": "qa-ref-type",
+      "manufacturer": "山崎産業",
+      "model": "YG-41L-PC",
+      "name": "YG-41L-PC ガイドポール",
+      "sideClearance": 0,
+      "utilities": [],
+      "width": 0.406
+    },
+    {
+      "assetModelId": "builtin-yamato-sl20-red-darkgray-folded-0.1.3-near-69d3dd38cb40",
+      "depth": 0.36,
+      "frontClearance": 0,
+      "height": 0.24,
+      "id": "qa-basket-type",
+      "manufacturer": "大和産業",
+      "model": "SL-20",
+      "name": "SL-20 買い物かご（赤・濃灰折畳取手）",
+      "sideClearance": 0,
+      "utilities": [],
+      "width": 0.51
+    },
+    {
+      "assetModelId": "builtin-tanico-tre-wt180nb-0.1.0-near-6da7a17a2970",
+      "depth": 0.6,
+      "frontClearance": 0.9,
+      "height": 0.85,
+      "id": "type_fix_mxzo9kaz_4faq7",
+      "manufacturer": "タニコー",
+      "model": "TRE-WT-180NB",
+      "name": "ステンレス作業台 1800（バックガードなし）",
+      "sideClearance": 0.1,
+      "utilities": [],
+      "width": 1.8
+    },
+    {
+      "assetModelId": "builtin-storeexpress-61-427-34-1-white-curtainless-0.1.3-near-4febfd48ddf8",
+      "depth": 0.9,
+      "frontClearance": 0,
+      "height": 2.1,
+      "id": "qa-rack-type",
+      "manufacturer": "ストア・エキスプレス",
+      "model": "61-427-34-1",
+      "name": "61-427-34-1 木製フィッティングルーム（白・カーテンなし）",
+      "sideClearance": 0,
+      "utilities": [],
+      "width": 0.87
+    }
+  ],
+  "fixtures": [
+    {
+      "assetPresetId": "yamato-pvn901ec100",
+      "color": "#a9b0b1",
+      "depth": 0.571,
+      "fixtureTypeId": "qa-cart-type",
+      "height": 0.951,
+      "id": "qa-shopping-cart",
+      "kind": "custom",
+      "levelId": "level_ground",
+      "locked": false,
+      "manufacturer": "大和産業",
+      "model": "PVN901E-C100",
+      "name": "PVN901E-C100 ショッピングカート（2段・かごなし）",
+      "phase": "existing",
+      "placementMode": "floor",
+      "rotation": 37.125,
+      "shapeKey": "shopping-cart-two-tier-empty",
+      "sourceUrl": "https://yamato-web.com/pages/121",
+      "width": 0.521,
+      "x": 3,
+      "y": 1.2145
+    },
+    {
+      "assetPresetId": "yamazaki-yg41lpc",
+      "color": "#303438",
+      "depth": 0.406,
+      "fixtureTypeId": "qa-ref-type",
+      "height": 0.972,
+      "id": "qa-yg",
+      "kind": "custom",
+      "levelId": "level_ground",
+      "locked": true,
+      "manufacturer": "山崎産業",
+      "model": "YG-41L-PC",
+      "name": "YG-41L-PC ガイドポール",
+      "phase": "new",
+      "placementMode": "floor",
+      "rotation": 0,
+      "shapeKey": "guide-pole-belt-stowed",
+      "sourceUrl": "https://product.yamazaki-sangyo.co.jp/product/YG-41L-PC",
+      "width": 0.406,
+      "x": 4.9,
+      "y": 1.3
+    },
+    {
+      "assetPresetId": "yamato-sl20-red-darkgray-folded",
+      "color": "#b92932",
+      "depth": 0.36,
+      "fixtureTypeId": "qa-basket-type",
+      "height": 0.24,
+      "id": "qa-shopping-basket",
+      "kind": "counter",
+      "levelId": "level_ground",
+      "locked": false,
+      "manufacturer": "大和産業",
+      "model": "SL-20",
+      "name": "SL-20 買い物かご（赤・濃灰折畳取手）",
+      "phase": "new",
+      "placementMode": "surface",
+      "rotation": 180,
+      "shapeKey": "shopping-basket-perforated-folded",
+      "sourceUrl": "https://shop.yamato-web.com/items/60180933",
+      "supportFixtureId": "fix_mxzo9kaz_4faq7",
+      "width": 0.51,
+      "x": 2.245,
+      "y": 3.8200000000000003
+    },
+    {
+      "assetPresetId": "tanico-tre-wt180nb",
+      "color": "#a0a8a7",
+      "depth": 0.6,
+      "fixtureTypeId": "type_fix_mxzo9kaz_4faq7",
+      "height": 0.85,
+      "id": "fix_mxzo9kaz_4faq7",
+      "kind": "counter",
+      "levelId": "level_ground",
+      "locked": false,
+      "manufacturer": "タニコー",
+      "model": "TRE-WT-180NB",
+      "name": "ステンレス作業台 1800（バックガードなし）",
+      "phase": "new",
+      "placementMode": "floor",
+      "rotation": 180,
+      "shapeKey": "worktable-open",
+      "sourceUrl": "https://www.tanico.co.jp/catalog/PDF/sougou/88.pdf",
+      "width": 1.8,
+      "x": 1.6,
+      "y": 3.7
+    },
+    {
+      "color": "#dddddd",
+      "depth": 0.05,
+      "height": 0.05,
+      "id": "qa-basket-invalid-load",
+      "kind": "custom",
+      "levelId": "level_ground",
+      "locked": false,
+      "name": "買物かご誤支持機器",
+      "phase": "new",
+      "placementMode": "surface",
+      "rotation": 0,
+      "width": 0.05,
+      "x": 2.345,
+      "y": 3.9200000000000004
+    },
+    {
+      "assetPresetId": "storeexpress-61-427-34-1-white-curtainless",
+      "color": "#e3e1df",
+      "depth": 0.9,
+      "fixtureTypeId": "qa-rack-type",
+      "height": 2.1,
+      "id": "qa-fitting-room",
+      "kind": "counter",
+      "levelId": "level_ground",
+      "locked": false,
+      "manufacturer": "ストア・エキスプレス",
+      "model": "61-427-34-1",
+      "name": "61-427-34-1 木製フィッティングルーム（白・カーテンなし）",
+      "phase": "new",
+      "placementMode": "floor",
+      "rotation": 180,
+      "shapeKey": "fitting-room-curtainless-open-top",
+      "sourceUrl": "https://www.store-express.com/shop/g/g61-427-34-1/",
+      "width": 0.87,
+      "x": 4.4,
+      "y": 4.4
+    },
+    {
+      "color": "#dddddd",
+      "depth": 0.05,
+      "height": 0.05,
+      "id": "qa-rack-invalid-load",
+      "kind": "custom",
+      "levelId": "level_ground",
+      "locked": false,
+      "name": "買物かご誤支持機器",
+      "phase": "new",
+      "placementMode": "surface",
+      "rotation": 0,
+      "width": 0.05,
+      "x": 4.5,
+      "y": 4.5
+    }
+  ],
+  "levels": [
+    {
+      "elevation": 0,
+      "height": 2.5,
+      "id": "level_ground",
+      "locked": false,
+      "name": "1階"
+    }
+  ],
+  "materials": [
+    {
+      "baseColor": "#eee9dd",
+      "category": "wall",
+      "id": "mat_wall_white",
+      "metalness": 0,
+      "name": "壁・白塗装",
+      "opacity": 1,
+      "roughness": 0.86,
+      "textureScale": 1,
+      "unitCostYen": 5600
+    },
+    {
+      "baseColor": "#f5f3ed",
+      "category": "ceiling",
+      "id": "mat_ceiling_white",
+      "metalness": 0,
+      "name": "天井・白",
+      "opacity": 1,
+      "roughness": 0.92,
+      "textureScale": 1,
+      "unitCostYen": 6200
+    },
+    {
+      "baseColor": "#b8895d",
+      "category": "floor",
+      "id": "mat_floor_oak",
+      "metalness": 0.01,
+      "name": "オーク調床",
+      "opacity": 1,
+      "roughness": 0.68,
+      "textureScale": 1.2,
+      "unitCostYen": 8900
+    },
+    {
+      "baseColor": "#bfe8ee",
+      "category": "glass",
+      "id": "mat_glass_clear",
+      "metalness": 0,
+      "name": "透明ガラス",
+      "opacity": 0.28,
+      "roughness": 0.12,
+      "textureScale": 1
+    },
+    {
+      "baseColor": "#b8c2c1",
+      "category": "metal",
+      "id": "mat_metal_steel",
+      "metalness": 0.72,
+      "name": "ステンレス",
+      "opacity": 1,
+      "roughness": 0.28,
+      "textureScale": 1
+    }
+  ],
+  "obstacles": [],
+  "openings": [],
+  "project": {
+    "aisleWidth": 1.5,
+    "budgetYen": 80000000,
+    "ceilingHeight": 2.2,
+    "depth": 6,
+    "expectedCustomers": 0,
+    "facade": {
+      "accentColor": "#b9874e",
+      "awningProjection": 1.1,
+      "frameColor": "#24322f",
+      "glassTint": "#9fc8c8",
+      "glassType": "neutral",
+      "materialPreset": "porcelain",
+      "maximumBayWidth": 1.8,
+      "panelColor": "#ddd8cc",
+      "plinthHeight": 0.32,
+      "preferredBayWidth": 1.5,
+      "signBandHeight": 0.78,
+      "signIllumination": "backlit",
+      "signLetterHeight": 0.46,
+      "signText": "ATELIER TABLE",
+      "style": "contemporary",
+      "targetGlazingRatio": 0.64
+    },
+    "floorElevation": 0,
+    "floorFinish": "concrete",
+    "footprint": {
+      "base": {
+        "id": "fps_pzekdm1pn8fjo",
+        "regions": [
+          {
+            "holes": [],
+            "id": "fpr_mjz57i1c53r4h",
+            "outer": {
+              "id": "fpring_outer_32wcy8tga43s",
+              "points": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 6,
+                  "y": 0
+                },
+                {
+                  "x": 6,
+                  "y": 6
+                },
+                {
+                  "x": 0,
+                  "y": 6
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "coordinateUnit": "m",
+      "levelOverrides": [],
+      "schemaVersion": 4
+    },
+    "frontage": 6,
+    "id": "qa-ice-isolated-1850",
+    "name": "PVN901E-C100 単体実寸検証",
+    "notes": "Synthetic empty shopping cart, actual basket fit, load, rolling, nesting, installation not certified.",
+    "staffCount": 0,
+    "storeType": "restaurant"
+  },
+  "underlays": [],
+  "updatedAt": "2026-12-23T16:23:02.849Z",
+  "version": 4,
+  "verticalConnections": [],
+  "viewSettings": {
+    "exposure": 1.08,
+    "layers": {
+      "annotations": false,
+      "ceilings": false,
+      "fixtures": true,
+      "obstacles": true,
+      "openings": false,
+      "spaces": false,
+      "underlays": true,
+      "walls": false
+    },
+    "projection": "perspective",
+    "sectionBox": {
+      "enabled": false,
+      "maxX": 100,
+      "maxY": 20,
+      "maxZ": 100,
+      "minX": -100,
+      "minY": -1,
+      "minZ": -100
+    },
+    "showEdges": true,
+    "showGrid": true,
+    "showShadows": true,
+    "template": "work"
+  },
+  "walls": [],
+  "zones": []
+}
