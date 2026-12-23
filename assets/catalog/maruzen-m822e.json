@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "assetId": "maruzen-m822e",
+  "revision": "0.1.1",
+  "manufacturer": "マルゼン",
+  "model": "M-822E",
+  "category": "kitchen",
+  "status": "candidate-unintegrated",
+  "dimensionsMm": {"width": 600, "depth": 320, "height": 164},
+  "dimensionDefinition": "Manufacturer-listed exterior envelope; assembly subdimensions not verified.",
+  "coordinateSystem": {"unit": "meter", "blenderUp": "+Z", "blenderFront": "-Y", "gltfUp": "+Y", "gltfFront": "+Z", "anchor": "support-plane-centered"},
+  "source": {"url": "https://www.maruzen-kitchen.co.jp/product/warmer-all/stove/item-conro_020/", "drawingUrl": "https://www.maruzen-kitchen.co.jp/product/search/syouninzu/M-822E.pdf", "checkedDate": "2026-12-23", "evidenceType": "manufacturer-product-specification-and-drawing", "verifiedFields": ["manufacturer", "model", "dimensionsMm", "burnerCount", "weightKg", "exteriorMaterialClasses"]},
+  "features": {"burnerCount": 2, "weightKg": 11, "exteriorMaterialClasses": ["stainless steel", "black painted cast iron", "brass burner head", "rubber feet"]},
+  "placement": {"mode": "surface", "serviceClearanceMm": null, "utilityConnectorPositions": null, "installationCertified": false},
+  "fidelity": {"dimensions": "manufacturer-listing-verified", "appearance": "original-illustrative-unverified", "installation": "unverified"},
+  "rights": {"geometry": "Independent procedural model; no manufacturer CAD or drawings embedded.", "textures": "None; original numeric PBR constants.", "thirdPartyImages": false, "manufacturerLogo": false, "manufacturerEndorsement": false, "distributionReview": "candidate source and original geometry only, no official image or CAD; release review pending"},
+  "unverified": ["body subdimensions", "exact burner and trivet geometry", "front control geometry", "connection position", "clearance and installation requirements", "support structure heat suitability"],
+  "qaTargets": {"envelopeToleranceMm": 1, "maxTriangles": 12000, "maxFileBytes": 1048576, "maxMaterials": 5, "roundTripImport": true, "lodTriangles": {"near": 12000, "mid": 3000, "far": 500}},
+  "integration": {"app": false, "renderReview": false, "drawingOutput": false}
+}
