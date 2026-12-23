@@ -18,7 +18,7 @@ import { createGltfCompatibleMaterial, exportDrawableDataTexture } from '../lib/
 import { deduplicateEmbeddedGlbImages } from '../lib/glbImageDedup';
 import { snapFixturePosition, snapRectPosition } from '../lib/magnetSnap';
 import { getAssetBlob } from '../lib/assetStore';
-import { builtinAssetForPreset } from '../lib/builtinAssets';
+import { builtinAssetForPreset, builtinManifestForPreset } from '../lib/builtinAssets';
 import { authenticateVerifiedNativeAsset, type VerifiedNativeAsset } from '../lib/verifiedImportRegistry';
 import { verifiedImportedFixtureScale } from '../lib/verifiedImportScale';
 import { levelElevation, levelHeight, levelWorldY } from '../lib/levels';
@@ -2723,18 +2723,18 @@ export function fixtureImportRequestsForLod(
     || (first.asset?.id ?? '').localeCompare(second.asset?.id ?? ''));
 }
 
-export const FAST_BUILTIN_PREVIEW_BUDGET = Object.freeze({ models: 5, bytes: 384 * 1024, triangles: 5_000, draws: 100 });
+export const FAST_BUILTIN_PREVIEW_BUDGET = Object.freeze({ models: 6, bytes: 384 * 1024, triangles: 5_000, draws: 100 });
 // Measured opaque, texture-free GLB primitive counts only. Small equipment takes priority over
 // the much denser refrigerator. The refrigerator keeps its existing near LOD when it fits.
 const FAST_BUILTIN_PREVIEW_SPECS = Object.freeze([
-  { presetId: 'maruzen-m822e', lod: 'far' as const, triangles: 244, draws: 15 },
-  { presetId: 'tanico-tre-pr-150', lod: 'far' as const, triangles: 432, draws: 36 },
-  { presetId: 'tanico-tre-wt180nb', lod: 'far' as const, triangles: 392, draws: 22 },
-  { presetId: 'maruzen-bsm1-126rn', lod: 'far' as const, triangles: 448, draws: 3 },
-  { presetId: 'hoshizaki-hr75bt3', lod: 'near' as const, triangles: 4_700, draws: 25 },
-  { presetId: 'hoshizaki-hr75bt3', lod: 'far' as const, triangles: 300, draws: 4 },
+  { presetId: 'maruzen-m822e', lod: 'far' as const, revision: '0.1.1', triangles: 244, draws: 15 },
+  { presetId: 'tanico-tre-pr-150', lod: 'far' as const, revision: '0.1.1', triangles: 432, draws: 2 },
+  { presetId: 'tanico-tre-wt180nb', lod: 'far' as const, revision: '0.1.1', triangles: 392, draws: 2 },
+  { presetId: 'maruzen-bsm1-126rn', lod: 'far' as const, revision: '0.1.0', triangles: 448, draws: 3 },
+  { presetId: 'hoshizaki-hr75bt3', lod: 'near' as const, revision: '0.1.0', triangles: 4_700, draws: 25 },
+  { presetId: 'hoshizaki-hr75bt3', lod: 'far' as const, revision: '0.1.1', triangles: 300, draws: 4 },
   // Last priority: two separately sorted double-sided BLEND sheets each require two passes.
-  { presetId: 'hoshizaki-ssb48dt', lod: 'far' as const, triangles: 272, draws: 26 },
+  { presetId: 'hoshizaki-ssb48dt', lod: 'far' as const, revision: '0.1.0', triangles: 272, draws: 26 },
 ]);
 
 /** Only a canonical linked bundled asset can request an optional fast preview; document metadata
@@ -2754,7 +2754,8 @@ export function fastBuiltinFixtureImportRequests(fixtures: Fixture[], fixtureTyp
     });
     if (!request) continue;
     const asset = builtinAssetForPreset(spec.presetId, spec.lod);
-    if (!asset || result.length >= FAST_BUILTIN_PREVIEW_BUDGET.models || bytes + asset.byteLength > FAST_BUILTIN_PREVIEW_BUDGET.bytes
+    const manifest = builtinManifestForPreset(spec.presetId, spec.lod);
+    if (!asset || manifest?.revision !== spec.revision || result.length >= FAST_BUILTIN_PREVIEW_BUDGET.models || bytes + asset.byteLength > FAST_BUILTIN_PREVIEW_BUDGET.bytes
       || triangles + spec.triangles > FAST_BUILTIN_PREVIEW_BUDGET.triangles || draws + spec.draws > FAST_BUILTIN_PREVIEW_BUDGET.draws) continue;
     result.push({ ...request, asset }); selectedPresets.add(spec.presetId); bytes += asset.byteLength; triangles += spec.triangles; draws += spec.draws;
   }
@@ -16131,7 +16132,8 @@ export function createImportedFixtureRoot(
 export function prepareFastBuiltinPreview(root: THREE.Group): void {
   const spec = FAST_BUILTIN_PREVIEW_SPECS.find(item => root.userData.importedAssetVerifiedPresetId === item.presetId && root.userData.importedAssetVerifiedLod === item.lod);
   const asset = spec && builtinAssetForPreset(spec.presetId, spec.lod);
-  if (!spec || !asset || root.userData.importedAssetScalePolicy !== 'manufacturer-envelope-native' || root.userData.importedAssetRenderedTriangleCount > spec.triangles) throw new Error('Fast built-in triangle or identity budget');
+  const manifest = spec && builtinManifestForPreset(spec.presetId, spec.lod);
+  if (!spec || !asset || !manifest || manifest.revision !== spec.revision || root.userData.importedAssetVerifiedSha256 !== manifest.sha256 || root.userData.importedAssetScalePolicy !== 'manufacturer-envelope-native' || root.userData.importedAssetRenderedTriangleCount > spec.triangles) throw new Error('Fast built-in triangle or identity budget');
   const meshes: THREE.Mesh[] = [];
   const glassMeshes = new Set<THREE.Mesh>();
   const allowGlass = spec.presetId === 'hoshizaki-ssb48dt' && spec.lod === 'far';

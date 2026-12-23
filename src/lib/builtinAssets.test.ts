@@ -105,8 +105,8 @@ describe('immutable offline original model catalogue',()=>{
   });
   it.each([
     ['hoshizaki-hr75bt3',[750,1910,650],300,4,4,25976],
-    ['tanico-tre-pr-150',[1500,1850,600],432,36,2,57020],
-    ['tanico-tre-wt180nb',[1800,850,600],392,22,2,41912],
+    ['tanico-tre-pr-150',[1500,1850,600],432,2,2,32888],
+    ['tanico-tre-wt180nb',[1800,850,600],392,2,2,28080],
   ] as const)('authenticates separate opaque compact geometry for %s without changing near attachment',async(id,dimensions,triangleCount,drawCount,materialCount,bytes)=>{
     const near=builtinAssetForPreset(id)!;
     const far=builtinAssetForPreset(id,'far')!;
@@ -241,6 +241,31 @@ describe('immutable offline original model catalogue',()=>{
     expect(heightAt(frontAlignment,.28)).toBeCloseTo(.557,3);
     expect(heightAt(frontAlignment,-.28)).toBeCloseTo(.7825,3);
     // Illustrative geometry, no plumbing, fabrication or installed safety certification.
+  });
+  it.each([
+    ['tanico-tre-pr-150',57020,32888,'5e0043acb196d7f4f962dafd7f250464fb9005350718947c97a1ebe45a249378','20e9106abd8c2c670362f46563b473375ce8c8aff1bb89d91cc4488edc921a50','cd173f5ecf9caad79791ed41acd4003247dc1605e4e1ae4f8fedc3b65194df35'],
+    ['tanico-tre-wt180nb',41912,28080,'cca9b6726e5d8eeffc66e6aa4bf0047a467a470b48f26cc03dd0ef9ac1ae630d','0c42153aaea2406ccbcc3144e6cde6d64d46462e8af94c386d74c8ba6265adbb','6da7a17a2970de848137fb943520c35833c4efc4cc9151174485ab0caecb11c7'],
+  ] as const)('prefers the batched far revision for %s but restores the legacy storage key unchanged',async(id,oldBytes,newBytes,oldSha,newSha,nearSha)=>{
+    const near=builtinAssetForPreset(id)!;
+    const preferred=builtinAssetForPreset(id,'far')!;
+    const legacy=builtinAssetForPreset(id,'far','0.1.0')!;
+    expect(builtinManifestForPreset(id)?.sha256).toBe(nearSha);
+    expect(builtinManifestForPreset(id,'far')?.revision).toBe('0.1.1');
+    expect(builtinManifestForPreset(id,'far')?.derivedFromFarSha256).toBe(oldSha);
+    expect(builtinManifestForPreset(id,'far')?.sha256).toBe(newSha);
+    expect(preferred.storageKey).not.toBe(near.storageKey);
+    expect(preferred.storageKey).not.toBe(legacy.storageKey);
+    expect(legacy.storageKey).toBe(`builtin:${id}-0.1.0-far-${oldSha.slice(0,12)}`);
+    expect(legacy.id).toBe(`builtin-${id}-0.1.0-far-${oldSha.slice(0,12)}`);
+    expect(legacy.byteLength).toBe(oldBytes);
+    expect(preferred.byteLength).toBe(newBytes);
+    const oldBlob=await getAssetBlob(legacy.storageKey);
+    const newBlob=await getAssetBlob(preferred.storageKey);
+    expect(oldBlob?.size).toBe(oldBytes);
+    expect(newBlob?.size).toBe(newBytes);
+    expect((await authenticateVerifiedNativeAsset(await oldBlob!.arrayBuffer()))?.sha256).toBe(oldSha);
+    expect((await authenticateVerifiedNativeAsset(await newBlob!.arrayBuffer()))?.sha256).toBe(newSha);
+    expect(isBuiltinAssetStorageKey(legacy.storageKey)).toBe(true);
   });
   it('does not resolve unregistered preset or keys to arbitrary sources',async()=>{
     expect(builtinAssetForPreset('unknown')).toBeNull();

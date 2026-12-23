@@ -12,6 +12,8 @@ export interface VerifiedNativeAsset extends VerifiedImportManifest {
   byteLength: number;
   /** Optional source provenance for a distinct compact revision; never an admission credential. */
   derivedFromNearSha256?: string;
+  /** Material-batched revision derived from an authenticated original far GLB. */
+  derivedFromFarSha256?: string;
   placementMode: 'floor' | 'surface';
 }
 const refrigerator = { presetId: 'hoshizaki-hr75bt3', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 750, depth: 650, height: 1910 }), placementMode: 'floor' as const };
@@ -33,9 +35,11 @@ const VERIFIED_NATIVE_ASSETS: readonly VerifiedNativeAsset[] = Object.freeze([
   Object.freeze({ ...common, ...showcase, lod: 'far' as const, byteLength: 37968, sha256: '9b1dc4afd65f14c62e1b513325bc3f16dc8cb5a33bdcf6a69c610bd0158b07c4' }),
   Object.freeze({ ...common, ...rack, lod: 'near' as const, byteLength: 338364, sha256: 'cd173f5ecf9caad79791ed41acd4003247dc1605e4e1ae4f8fedc3b65194df35' }),
   Object.freeze({ ...common, ...rack, lod: 'mid' as const, byteLength: 120912, sha256: '5ee875ee71f931d16ed3be5027c1f87382cc2a968ec18a47acbe1c62669e92d1' }),
+  Object.freeze({ ...common, ...rack, revision: '0.1.1', lod: 'far' as const, byteLength: 32888, sha256: '20e9106abd8c2c670362f46563b473375ce8c8aff1bb89d91cc4488edc921a50', derivedFromFarSha256: '5e0043acb196d7f4f962dafd7f250464fb9005350718947c97a1ebe45a249378' }),
   Object.freeze({ ...common, ...rack, lod: 'far' as const, byteLength: 57020, sha256: '5e0043acb196d7f4f962dafd7f250464fb9005350718947c97a1ebe45a249378' }),
   Object.freeze({ ...common, ...worktableNB, lod: 'near' as const, byteLength: 189684, sha256: '6da7a17a2970de848137fb943520c35833c4efc4cc9151174485ab0caecb11c7' }),
   Object.freeze({ ...common, ...worktableNB, lod: 'mid' as const, byteLength: 68296, sha256: '3524601a2cef1359fac9497f1000f79cc9af391d7d025580b6b75af3fe4a9c6c' }),
+  Object.freeze({ ...common, ...worktableNB, revision: '0.1.1', lod: 'far' as const, byteLength: 28080, sha256: '0c42153aaea2406ccbcc3144e6cde6d64d46462e8af94c386d74c8ba6265adbb', derivedFromFarSha256: 'cca9b6726e5d8eeffc66e6aa4bf0047a467a470b48f26cc03dd0ef9ac1ae630d' }),
   Object.freeze({ ...common, ...worktableNB, lod: 'far' as const, byteLength: 41912, sha256: 'cca9b6726e5d8eeffc66e6aa4bf0047a467a470b48f26cc03dd0ef9ac1ae630d' }),
   Object.freeze({ ...common, ...sinkRN, lod: 'near' as const, byteLength: 125044, sha256: '62f31a7ad8dd5f201adbb4635b3b754bfcc9904a629438454fc63947ceec4740' }),
   Object.freeze({ ...common, ...sinkRN, lod: 'mid' as const, byteLength: 64020, sha256: '4bedfec40ca0f601c005f3d0a4d2685822411ac3fa7d71c81545b25383ff6669' }),
@@ -57,6 +61,7 @@ export function hasVerifiedNativeAssetByteLength(byteLength:number):boolean {
 }
 
 /** Exact source registry metadata, not a credential for a supplied file. */
-export function verifiedNativeManifestForPreset(presetId: string, lod: VerifiedNativeAsset['lod'] = 'near'): VerifiedNativeAsset | null {
-  return VERIFIED_NATIVE_ASSETS.find(asset=>asset.presetId===presetId&&asset.lod===lod)??null;
+export function verifiedNativeManifestForPreset(presetId: string, lod: VerifiedNativeAsset['lod'] = 'near', revision?: string): VerifiedNativeAsset | null {
+  // Preferred revision comes first; an exact historical revision remains addressable.
+  return VERIFIED_NATIVE_ASSETS.find(asset=>asset.presetId===presetId&&asset.lod===lod&&(!revision||asset.revision===revision))??null;
 }

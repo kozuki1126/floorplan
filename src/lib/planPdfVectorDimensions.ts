@@ -1,5 +1,5 @@
 import type { SvgNode } from './svgCanvasRenderer';
-import { PLAN_SVG_PHYSICAL_SIZE, PLAN_SVG_SIZE } from './planSvg';
+import { PLAN_SVG_PHYSICAL_SIZE, PLAN_SVG_SIZE, PLAN_STANDARD_SCALE_DENOMINATORS } from './planSvg';
 
 export interface PdfDimensionLine {
   x1Mm: number; y1Mm: number; x2Mm: number; y2Mm: number;
@@ -40,6 +40,7 @@ export function splitOverallDimensionsForPdf(root:SvgNode):PdfDimensionSplit|nul
     counts[role]=(counts[role]??0)+1;vectorLines.push({x1Mm:x1*sx,y1Mm:y1*sy,x2Mm:x2*sx,y2Mm:y2*sy,widthMm:width*sx,rgb});
   }
   if(Object.entries(expected).some(([role,count])=>counts[role]!==count))return null;
+  if(!matchesOverallGeometry(root,group))return null;
   const rasterRoot={...root,children:root.children.filter(n=>n!==group)};
   return {...splitScaleLabels(rasterRoot),vectorLines};
 }
@@ -96,4 +97,40 @@ function splitScaleLabels(root: SvgNode): { rasterRoot:SvgNode; vectorLabels:Pdf
   }
   const cleanBar={...bar,children:bar.children.filter(n=>n!==starts[0]&&n!==ends[0]&&(!moveRects||!segments.includes(n)))};
   return { rasterRoot:{...root,children:root.children.map(n=>n===bar?cleanBar:n)}, vectorLabels,vectorRects };
+}
+
+/** Check the literal rectangular drafting geometry and displayed millimetres
+ * before changing rendering path. The regular raster PDF remains available. */
+function matchesOverallGeometry(root:SvgNode,group:SvgNode):boolean {
+  const g=group.attributes;
+  if(g.stroke!=='#57636a'||g['stroke-width']!=='1.2'||root.attributes['data-dimension-unit']!=='mm')return false;
+  const denom=Number(root.attributes['data-scale-denominator']);
+  if(!PLAN_STANDARD_SCALE_DENOMINATORS.some(n=>n===denom)||root.attributes['data-scale-label']!==`1:${denom}`)return false;
+  type Coords=[number,number,number,number];
+  const coords=(n:SvgNode):Coords=>[Number(n.attributes.x1),Number(n.attributes.y1),Number(n.attributes.x2),Number(n.attributes.y2)];
+  const role=(key:string)=>group.children.filter(n=>n.attributes['data-role']===key);
+  const nearly=(a:number,b:number)=>Math.abs(a-b)<1e-6;
+  const at=(key:string,targets:Coords[],width:number):boolean=>{
+    const nodes=role(key);
+    return nodes.length===targets.length&&targets.every(target=>nodes.filter(n=>coords(n).every((v,i)=>nearly(v,target[i]!))&&Number(n.attributes['stroke-width']??g['stroke-width'])===width).length===1);
+  };
+  const frontage=role('frontage-dimension-line')[0],depth=role('depth-dimension-line')[0];
+  if(!frontage||!depth)return false;
+  const [left,dimY,right,fy2]=coords(frontage),[dimX,top,dx2,bottom]=coords(depth);
+  if(!(right>left&&bottom>top&&nearly(dimY,fy2)&&nearly(dimX,dx2)&&nearly(dimY,bottom+18)&&nearly(dimX,left-30)))return false;
+  const mm=(key:string,label:string,span:number,physical:number,view:number)=>{
+    const nodes=root.children.filter(n=>n.name==='text'&&n.attributes['data-role']===key);
+    if(nodes.length!==1)return false;
+    const n=nodes[0]!,a=n.attributes,value=a['data-dimension-value-mm'];
+    if(a['data-dimension-unit']!=='mm'||!/^\d+$/.test(value??'')||Number(value)<=0||!Number.isSafeInteger(Number(value))||n.children.length!==1||n.children[0]!.name!=='#text'||n.children[0]!.text!==`${label} ${value}`)return false;
+    return Math.abs(span * physical / view - Number(value)/denom)<=0.5/denom+1e-6;
+  };
+  return mm('frontage-dimension','外形幅',right-left,PLAN_SVG_PHYSICAL_SIZE.widthMm,PLAN_SVG_SIZE.width)
+    &&mm('depth-dimension','外形奥行',bottom-top,PLAN_SVG_PHYSICAL_SIZE.heightMm,PLAN_SVG_SIZE.height)
+    &&at('frontage-dimension-line',[[left,dimY,right,dimY]],1.2)
+    &&at('depth-dimension-line',[[dimX,top,dimX,bottom]],1.2)
+    &&at('frontage-dimension-witness',[left,right].map(x=>[x,bottom+4,x,dimY+6] as Coords),0.8)
+    &&at('depth-dimension-witness',[top,bottom].map(y=>[left-4,y,dimX-6,y] as Coords),0.8)
+    &&at('frontage-dimension-tick',[left,right].map(x=>[x-4,dimY+4,x+4,dimY-4] as Coords),1.4)
+    &&at('depth-dimension-tick',[top,bottom].map(y=>[dimX-4,y+4,dimX+4,y-4] as Coords),1.4);
 }

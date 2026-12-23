@@ -1,0 +1,157 @@
+{
+  "blenderVersion": "4.3.2",
+  "method": "material-only batch; raw oriented world triangle map keyed by material and coordinates; independent Blender reimport",
+  "results": [
+    {
+      "assetId": "tanico-tre-pr-150",
+      "baseRevision": "0.1.0",
+      "revision": "0.1.1",
+      "before": {
+        "rawTriangles": 432,
+        "drawPrimitives": 36,
+        "bytes": 57020,
+        "sha256": "5e0043acb196d7f4f962dafd7f250464fb9005350718947c97a1ebe45a249378",
+        "bounds": {
+          "minMm": [
+            -750.0,
+            0.0,
+            -300.00001192092896
+          ],
+          "maxMm": [
+            750.0,
+            1849.9999046325684,
+            300.00001192092896
+          ],
+          "envelopeMm": [
+            1500.0,
+            1849.9999046325684,
+            600.0000238418579
+          ]
+        },
+        "blenderReimport": {
+          "triangles": 432,
+          "meshObjects": 36
+        }
+      },
+      "after": {
+        "rawTriangles": 432,
+        "drawPrimitives": 2,
+        "bytes": 32888,
+        "sha256": "20e9106abd8c2c670362f46563b473375ce8c8aff1bb89d91cc4488edc921a50",
+        "blendSha256": "385875833314b6ff45ed8b6e1b21c548d5390a336adfa8740bcb1502e5ff33fd",
+        "bounds": {
+          "minMm": [
+            -750.0,
+            0.0,
+            -300.00001192092896
+          ],
+          "maxMm": [
+            750.0,
+            1849.9999046325684,
+            300.00001192092896
+          ],
+          "envelopeMm": [
+            1500.0,
+            1849.9999046325684,
+            600.0000238418579
+          ]
+        },
+        "blenderReimport": {
+          "triangles": 432,
+          "meshObjects": 2
+        }
+      },
+      "maxMatchedCoordinateDifferenceMm": 0.0,
+      "materialNameMap": [
+        "Dark foot insert",
+        "Satin stainless steel"
+      ],
+      "checks": {
+        "rawWorldTrianglePositionMaterialWindingMap": true,
+        "sourceReimportedTriangleCount": true,
+        "materialMapUnchanged": true,
+        "noTextureBeforeAfter": true,
+        "worldBoundsUnchanged": true,
+        "drawBatch": true,
+        "nearAndFarOriginalUnchanged": true
+      },
+      "result": "PASS"
+    },
+    {
+      "assetId": "tanico-tre-wt180nb",
+      "baseRevision": "0.1.0",
+      "revision": "0.1.1",
+      "before": {
+        "rawTriangles": 392,
+        "drawPrimitives": 22,
+        "bytes": 41912,
+        "sha256": "cca9b6726e5d8eeffc66e6aa4bf0047a467a470b48f26cc03dd0ef9ac1ae630d",
+        "bounds": {
+          "minMm": [
+            -899.9999761581421,
+            0.0,
+            -300.00001192092896
+          ],
+          "maxMm": [
+            899.9999761581421,
+            849.9999642372131,
+            300.00001192092896
+          ],
+          "envelopeMm": [
+            1799.9999523162842,
+            849.9999642372131,
+            600.0000238418579
+          ]
+        },
+        "blenderReimport": {
+          "triangles": 392,
+          "meshObjects": 22
+        }
+      },
+      "after": {
+        "rawTriangles": 392,
+        "drawPrimitives": 2,
+        "bytes": 28080,
+        "sha256": "0c42153aaea2406ccbcc3144e6cde6d64d46462e8af94c386d74c8ba6265adbb",
+        "blendSha256": "d785685ece0a89a701fc363a1eaea52b92a7039d746be67fc24e5da2e6d9a2f4",
+        "bounds": {
+          "minMm": [
+            -899.9999761581421,
+            0.0,
+            -300.00001192092896
+          ],
+          "maxMm": [
+            899.9999761581421,
+            849.9999642372131,
+            300.00001192092896
+          ],
+          "envelopeMm": [
+            1799.9999523162842,
+            849.9999642372131,
+            600.0000238418579
+          ]
+        },
+        "blenderReimport": {
+          "triangles": 392,
+          "meshObjects": 2
+        }
+      },
+      "maxMatchedCoordinateDifferenceMm": 0.0,
+      "materialNameMap": [
+        "Dark floor shoe",
+        "Satin stainless steel"
+      ],
+      "checks": {
+        "rawWorldTrianglePositionMaterialWindingMap": true,
+        "sourceReimportedTriangleCount": true,
+        "materialMapUnchanged": true,
+        "noTextureBeforeAfter": true,
+        "worldBoundsUnchanged": true,
+        "drawBatch": true,
+        "nearAndFarOriginalUnchanged": true
+      },
+      "result": "PASS"
+    }
+  ],
+  "result": "PASS"
+}

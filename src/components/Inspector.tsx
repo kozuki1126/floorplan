@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Copy, Lock, LockOpen, RotateCw, Search, Trash2, X } from 'lucide-react';
 import { ZONE_KINDS, zoneKindLabel } from '../data/templates';
 import { FIXTURE_PALETTE, fixtureKindLabel } from '../data/fixtures';
-import { ASSET_CATEGORY_LABELS, ASSET_CATEGORY_ORDER, FIXTURE_ASSET_PRESETS, mm } from '../data/fixtureAssets';
+import { ASSET_CATEGORY_LABELS, ASSET_CATEGORY_ORDER, FIXTURE_ASSET_PRESETS, findAssetPreset, mm } from '../data/fixtureAssets';
 import type { AssetCategory } from '../data/fixtureAssets';
 import { OBSTACLE_KINDS, OBSTACLE_PALETTE, obstacleKindLabel } from '../data/obstacles';
 import type {
@@ -23,6 +23,22 @@ import { formatArea, zoneArea } from '../lib/geometry';
 import { isSupportFixture, isSurfacePlaceable, placeFixtureOnSupport } from '../lib/fixturePlacement';
 import { createZoneShapePreset2D, type ZoneShapePreset2D } from '../lib/zoneShapePresets2D';
 import { LengthInput } from './LengthInput';
+import { builtinManifestForPreset } from '../lib/builtinAssets';
+
+/** A catalog label describes model availability, not the current viewport, installation or appearance. */
+export function catalogModelAvailability(presetId: string): { label: string; detail: string } {
+  const preset = findAssetPreset(presetId);
+  const native = builtinManifestForPreset(presetId);
+  if (!preset || !native ||
+      native.dimensionsMm.width !== preset.widthMm ||
+      native.dimensionsMm.depth !== preset.depthMm ||
+      native.dimensionsMm.height !== preset.heightMm) {
+    return { label: '汎用3D・寸法参照', detail: '個別の実寸3Dモデルは内蔵されていません。寸法プリセットと汎用形状を使用します。' };
+  }
+  return native.placementMode === 'surface'
+    ? { label: '内蔵実寸3D・要支持面', detail: '実寸確認済みの独自近似モデル。有効な支持面が必要です。外観・施工条件は未認証です。' }
+    : { label: '内蔵実寸3D・独自近似', detail: '実寸確認済みの独自近似モデル。外観・施工条件は未認証です。' };
+}
 
 interface InspectorProps {
   readOnly: boolean;
@@ -836,14 +852,16 @@ export function Inspector({
               {ASSET_CATEGORY_ORDER.map((category) => (
                 <div className="asset-category" key={category}>
                   {filteredPresets.some((preset) => preset.category === category) && <span className="asset-category-title">{ASSET_CATEGORY_LABELS[category]}</span>}
-                  {filteredPresets.filter((preset) => preset.category === category).map((preset) => (
+                  {filteredPresets.filter((preset) => preset.category === category).map((preset) => {
+                    const availability = catalogModelAvailability(preset.id);
+                    return (
                     <button
                       key={preset.id}
                       type="button"
                       className="asset-preset"
                       data-asset-preset={preset.id}
-                      title={`${preset.label} — ${preset.sourceNote}`}
-                      aria-label={`${preset.label}、${preset.manufacturer} ${preset.model}、幅${preset.widthMm}、奥行${preset.depthMm}、高さ${preset.heightMm}ミリメートルを追加`}
+                      title={`${preset.label} — ${preset.sourceNote}。 ${availability.detail}`}
+                      aria-label={`${preset.label}、${preset.manufacturer} ${preset.model}、幅${preset.widthMm}、奥行${preset.depthMm}、高さ${preset.heightMm}ミリメートルを追加。 ${availability.label}`}
                       disabled={readOnly}
                       tabIndex={preset.id === focusedPresetId ? 0 : -1}
                       onFocus={() => setFocusedPresetId(preset.id)}
@@ -856,9 +874,11 @@ export function Inspector({
                           <span className="asset-preset-model" title={`${preset.manufacturer} / ${preset.model}`}>{preset.manufacturer} / {preset.model}</span>
                           <span className="asset-preset-size">{preset.widthMm}×{preset.depthMm}×{preset.heightMm} mm</span>
                         </small>
+                        <small className="unit" title={availability.detail}>{availability.label}</small>
                       </span>
                     </button>
-                  ))}
+                    );
+                  })}
                 </div>
               ))}
               {filteredPresets.length === 0 && (

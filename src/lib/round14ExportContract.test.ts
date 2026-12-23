@@ -117,6 +117,22 @@ it('splits actual plan dimension strokes exactly once and emits native PDF paths
   expect(split!.rasterRoot.children.some(n=>n.attributes['data-role']==='frontage-dimension')).toBe(true);
   expect(split!.rasterRoot.children.some(n=>n.attributes['data-role']==='depth-dimension')).toBe(true);
   const originalGroup=root.children.find(n=>n.attributes['data-role']==='overall-dimensions')!;
+  for(const [role,key,change] of [
+    ['frontage-dimension-line','x2',1],
+    ['depth-dimension-witness','x2',1],
+    ['frontage-dimension-tick','y2',1],
+    ['depth-dimension-tick','stroke-width',1],
+  ] as const){
+    const changed={...originalGroup,children:originalGroup.children.map(n=>n.attributes['data-role']===role?{...n,attributes:{...n.attributes,[key]:String(Number(n.attributes[key])+change)}}:n)};
+    const altered={...root,children:root.children.map(n=>n===originalGroup?changed:n)};
+    expect(splitOverallDimensionsForPdf(altered),`${role}/${key}`).toBeNull();
+    expect(altered.children).toContain(changed);
+  }
+  const originalLabel=root.children.find(n=>n.attributes['data-role']==='frontage-dimension')!;
+  const wrongLabel={...originalLabel,children:[{...originalLabel.children[0]!,text:'外形幅 11999'}]};
+  expect(splitOverallDimensionsForPdf({...root,children:root.children.map(n=>n===originalLabel?wrongLabel:n)})).toBeNull();
+  const wrongScale={...root,attributes:{...root.attributes,'data-scale-denominator':'200','data-scale-label':'1:200'}};
+  expect(splitOverallDimensionsForPdf(wrongScale)).toBeNull();
   expect(splitOverallDimensionsForPdf({...root,children:root.children.map(n=>n===originalGroup?{...n,attributes:{...n.attributes,transform:'translate(1 0)'}}:n)})).toBeNull();
   const metadata={fileId:'1234567890abcdef1234567890abcdef',title:'Hybrid dimension test preview',subject:'not a certified drawing',keywords:'preview-only',creator:'floorplan test'};
   const date="D:20260810000000+00'00'";

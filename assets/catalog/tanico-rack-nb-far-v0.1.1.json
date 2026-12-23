@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "revision": "0.1.1",
+  "status": "far-material-batch-candidates",
+  "policy": "Exact v0.1.0 far geometry/materials only; no simplification or texture changes. Canonical v0.1.0 near remains unchanged.",
+  "assets": [
+    {
+      "assetId": "tanico-tre-pr-150",
+      "model": "TRE-PR-150",
+      "dimensionsMm": [
+        1500,
+        600,
+        1850
+      ],
+      "sourceUrl": "https://www.tanico.co.jp/catalog/PDF/tanico_sougou.pdf#page=102",
+      "baseFarSha256": "5e0043acb196d7f4f962dafd7f250464fb9005350718947c97a1ebe45a249378",
+      "baseNearSha256": "cd173f5ecf9caad79791ed41acd4003247dc1605e4e1ae4f8fedc3b65194df35",
+      "baseFarTriangles": 432,
+      "baseFarDrawPrimitives": 36
+    },
+    {
+      "assetId": "tanico-tre-wt180nb",
+      "model": "TRE-WT-180NB",
+      "dimensionsMm": [
+        1800,
+        600,
+        850
+      ],
+      "sourceUrl": "https://www.tanico.co.jp/catalog/PDF/sougou/88.pdf?20250401=#page=1",
+      "baseFarSha256": "cca9b6726e5d8eeffc66e6aa4bf0047a467a470b48f26cc03dd0ef9ac1ae630d",
+      "baseNearSha256": "6da7a17a2970de848137fb943520c35833c4efc4cc9151174485ab0caecb11c7",
+      "baseFarTriangles": 392,
+      "baseFarDrawPrimitives": 22
+    }
+  ],
+  "coordinateSystem": {
+    "unit": "meter",
+    "up": "+Y",
+    "front": "+Z",
+    "anchor": "footprint-centered-bottom"
+  },
+  "rights": {
+    "geometry": "Existing independent floorplan authored geometry; no manufacturer CAD/photo/logo",
+    "textures": "none",
+    "manufacturerEndorsement": false
+  },
+  "limits": [
+    "No manufacturer aesthetic or installation certification",
+    "No actual app LOD performance or render switching certification"
+  ]
+}

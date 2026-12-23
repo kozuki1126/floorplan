@@ -191,7 +191,7 @@ export function ExportPanel({ readOnly = false, document: doc, activeLevelId, va
     {
       label: 'GLB 3Dモデル',
       icon: <Box size={15} />,
-      note: 'glTF Binary (単位m)',
+      note: '単位m・内蔵実寸モデルは表示LODに関わらず近景原本',
       handler: run('GLB 3Dモデル', async () => downloadBlob(await requestGlb(), `${projectStem()}.glb`)),
     },
     {

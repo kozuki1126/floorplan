@@ -1,3 +1,5 @@
+import rackBatchedFarUrl from '../assets/builtin/tanico-tre-pr-150-v0.1.1-far.glb?inline';
+import worktableNBBatchedFarUrl from '../assets/builtin/tanico-tre-wt180nb-v0.1.1-far.glb?inline';
 import sinkRNUrl from '../assets/builtin/maruzen-bsm1-126rn-v0.1.0-near.glb?inline';
 import sinkRNFarUrl from '../assets/builtin/maruzen-bsm1-126rn-v0.1.0-far.glb?inline';
 import showcaseFarUrl from '../assets/builtin/hoshizaki-ssb48dt-v0.1.0-far.glb?inline';
@@ -18,8 +20,8 @@ import { authenticateVerifiedNativeAsset, verifiedNativeManifestForPreset, type 
  * Models are decoded only on request, not during 2D placement or app startup.
  */
 interface BuiltinRecord { manifest: VerifiedNativeAsset; asset: AssetModel; url: string; }
-function record(presetId:string,lod:VerifiedNativeAsset['lod'],name:string,url:string): BuiltinRecord {
-  const manifest=verifiedNativeManifestForPreset(presetId,lod);
+function record(presetId:string,lod:VerifiedNativeAsset['lod'],name:string,url:string,revision?:string): BuiltinRecord {
+  const manifest=verifiedNativeManifestForPreset(presetId,lod,revision);
   if(!manifest)throw new Error('組込モデルの実寸台帳が見つかりません');
   const token=`${presetId}-${manifest.revision}-${lod}-${manifest.sha256.slice(0,12)}`;
   return {
@@ -38,19 +40,23 @@ const records=Object.freeze([
   record('hoshizaki-ssb48dt','near','SSB-48DT（組込・実寸独自モデル）',showcaseUrl),
   record('hoshizaki-ssb48dt','far','SSB-48DT（組込・軽量独自モデル）',showcaseFarUrl),
   record('tanico-tre-pr-150','near','TRE-PR-150（組込・実寸独自モデル）',rackUrl),
-  record('tanico-tre-pr-150','far','TRE-PR-150（組込・軽量独自モデル）',rackFarUrl),
+  record('tanico-tre-pr-150','far','TRE-PR-150（組込・軽量独自モデル）',rackBatchedFarUrl,'0.1.1'),
+  // Retain the previous immutable storage identity for restored documents.
+  record('tanico-tre-pr-150','far','TRE-PR-150（組込・旧軽量モデル）',rackFarUrl,'0.1.0'),
   // No-backguard variant: the legacy TRE-WT-180 is not the same physical envelope.
   record('tanico-tre-wt180nb','near','TRE-WT-180NB（組込・実寸独自モデル）',worktableNBUrl),
-  record('tanico-tre-wt180nb','far','TRE-WT-180NB（組込・軽量独自モデル）',worktableNBFarUrl),
+  record('tanico-tre-wt180nb','far','TRE-WT-180NB（組込・軽量独自モデル）',worktableNBBatchedFarUrl,'0.1.1'),
+  // Retain the previous immutable storage identity for restored documents.
+  record('tanico-tre-wt180nb','far','TRE-WT-180NB（組込・旧軽量モデル）',worktableNBFarUrl,'0.1.0'),
   // No backguard, right drainboard. Do not substitute legacy BSM1-126R.
   record('maruzen-bsm1-126rn','near','BSM1-126RN（組込・実寸独自モデル）',sinkRNUrl),
   record('maruzen-bsm1-126rn','far','BSM1-126RN（組込・軽量独自モデル）',sinkRNFarUrl),
 ]);
-export function builtinAssetForPreset(presetId:string, lod:VerifiedNativeAsset['lod']='near'):AssetModel|null {
-  return records.find(r=>r.manifest.presetId===presetId&&r.manifest.lod===lod)?.asset??null;
+export function builtinAssetForPreset(presetId:string, lod:VerifiedNativeAsset['lod']='near', revision?:string):AssetModel|null {
+  return records.find(r=>r.manifest.presetId===presetId&&r.manifest.lod===lod&&(!revision||r.manifest.revision===revision))?.asset??null;
 }
-export function builtinManifestForPreset(presetId:string,lod:VerifiedNativeAsset['lod']='near'):VerifiedNativeAsset|null {
-  return records.find(r=>r.manifest.presetId===presetId&&r.manifest.lod===lod)?.manifest??null;
+export function builtinManifestForPreset(presetId:string,lod:VerifiedNativeAsset['lod']='near',revision?:string):VerifiedNativeAsset|null {
+  return records.find(r=>r.manifest.presetId===presetId&&r.manifest.lod===lod&&(!revision||r.manifest.revision===revision))?.manifest??null;
 }
 export function isBuiltinAssetStorageKey(key:string):boolean {
   return records.some(r=>r.asset.storageKey===key);
