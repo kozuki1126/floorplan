@@ -1,0 +1,4 @@
+# Actual VM SwiftShader light-tier visual review
+- Open deployed orange bag, blue X frame, upper retaining frame and casters are recognizable.
+- Strict review: angular crease and hard center facet of far mesh make textile look rigid; blue/orange appear more saturated than Blender preview, no convincing fabric/PU correspondence; previous repetitive blurry floor and weak grounding unchanged. No high-quality tier, material appearance, manufacturer photo parity, native hardware or AAA claim.
+- Raw near GLB physical envelope XYZ 710×950×660mm within float tolerance, FL0, 2612 triangles; orange bag filter exactly 460×700×530mm, 9/9 downward interior rays reach FL181.5mm, no invented closed lid. Bag material name preserved (Orange textile nylon proxy). Not verified textile performance, bags filled/deformed, rolling, brake, folding, load, sanitation or installation.
