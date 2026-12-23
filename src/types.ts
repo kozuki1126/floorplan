@@ -397,7 +397,8 @@ export type FixtureShapeKey =
   | 'rice-cart-low'
   | 'dish-cupboard-closed'
   | 'combi-oven-closed'
-  | 'cold-worktable-closed';
+  | 'cold-worktable-closed'
+  | 'handwash-dispenser-stand';
 
 export type FixturePlacementMode = 'floor' | 'surface' | 'ceiling' | 'wall';
 

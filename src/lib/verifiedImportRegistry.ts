@@ -19,6 +19,7 @@ export interface VerifiedNativeAsset extends VerifiedImportManifest {
 const refrigerator = { presetId: 'hoshizaki-hr75bt3', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 750, depth: 650, height: 1910 }), placementMode: 'floor' as const };
 const stove = { presetId: 'maruzen-m822e', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 600, depth: 320, height: 164 }), placementMode: 'surface' as const };
 const showcase = { presetId: 'hoshizaki-ssb48dt', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 485, depth: 450, height: 1410 }), placementMode: 'floor' as const };
+const handwashStand = { presetId: 'maruzen-bshd064h', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 600, depth: 450, height: 1250 }), placementMode: 'floor' as const };
 const coldWorktable = { presetId: 'hoshizaki-rt120mncgml', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 1200, depth: 626, height: 800 }), placementMode: 'floor' as const };
 const combiOven = { presetId: 'hoshizaki-mic3a-min403', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 500, depth: 553, height: 403 }), placementMode: 'surface' as const };
 const dishCupboard = { presetId: 'maruzen-bds156', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 1500, depth: 600, height: 1800 }), placementMode: 'floor' as const };
@@ -49,6 +50,10 @@ const teraoka104 = { presetId: 'teraoka-web3800p-g3-customer104', revision: '0.1
 const panasonicLX = { presetId: 'panasonic-cslx903d2', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 799, depth: 385, height: 295 }), placementMode: 'wall' as const };
 const common = { fidelity: Object.freeze({ dimensions: 'manufacturer-listing-verified' }), coordinateSystem: Object.freeze({ anchor: 'support-plane-centered' }) };
 const VERIFIED_NATIVE_ASSETS: readonly VerifiedNativeAsset[] = Object.freeze([
+  // Dry handwash/dispenser stand, nominal height including backsplash; not a support surface.
+  Object.freeze({ ...common, ...handwashStand, lod: 'near' as const, byteLength: 69696, sha256: 'f597377f21384464bc717acb8b06ffa4144dc506487a451fd807534ac3983e06' }),
+  Object.freeze({ ...common, ...handwashStand, lod: 'mid' as const, byteLength: 44760, sha256: '738725843e3c9380c608232c1adf421f14bb330d6ceb93d67b07b8e3838a2c2d' }),
+  Object.freeze({ ...common, ...handwashStand, lod: 'far' as const, byteLength: 32608, sha256: 'b62dc2a4c36a45b0432631577230298b55f200bd89c7434b8750e8a99f9a3b52' }),
   // RT-120MNCG-ML nominal fixed stance and handle projection; no support/load claim from envelope.
   Object.freeze({ ...common, ...coldWorktable, lod: 'near' as const, byteLength: 104100, sha256: '807cd04e8f52a852620196042e3b391fbf087951faaf7ab3d270c92e98778921' }),
   Object.freeze({ ...common, ...coldWorktable, lod: 'mid' as const, byteLength: 64000, sha256: '3d23f18622e7009f72cec83a39e015c5f4453c9656f2980bb00c36d5cc9a15fd' }),

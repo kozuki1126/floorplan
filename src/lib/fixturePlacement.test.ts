@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Fixture, Level, Opening, Wall } from '../types';
-import { applyFixturePatch, findSupportFixture, fixtureMountingHeight, fixturePlacementBaseElevation, isValidFixtureSupport, normalizeFixtureSupportGraph, hasValidWallFixtureHost, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureWallGap, planFloorFixtureReferenceAlignment, measureFloorFixturePair, hasValidCeilingPanelHost, ceilingPanelHostElevation, measureFloorFixtureWall, measureSurfaceFixtureSupport, planSurfaceFixtureEdgeAlignment, measureSurfaceSiblingSpacing, planSurfaceFixtureSideDuplicate, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, isSupportFixture, isVisualOnlyRiceCart, hasGroundedGeometricSupport, planSupportedFixtureRotationGesture, planSurfaceFixtureLocalNudge, fixtureSupportPlane, placeFixtureOnSupport } from './fixturePlacement';
+import { applyFixturePatch, findSupportFixture, fixtureMountingHeight, fixturePlacementBaseElevation, isValidFixtureSupport, normalizeFixtureSupportGraph, hasValidWallFixtureHost, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureWallGap, planFloorFixtureReferenceAlignment, measureFloorFixturePair, hasValidCeilingPanelHost, ceilingPanelHostElevation, measureFloorFixtureWall, measureSurfaceFixtureSupport, planSurfaceFixtureEdgeAlignment, measureSurfaceSiblingSpacing, planSurfaceFixtureSideDuplicate, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, isSupportFixture, isVisualOnlyRiceCart, hasGroundedGeometricSupport, planSupportedFixtureRotationGesture, planSurfaceFixtureLocalNudge, fixtureSupportPlane, placeFixtureOnSupport, coldWorktableDeckOverlay, isVisualOnlyHandwashStand } from './fixturePlacement';
 
 function makeFixture(patch: Partial<Fixture> & Pick<Fixture, 'id'>): Fixture {
   const { id, ...rest } = patch;
@@ -595,5 +595,26 @@ describe('RT-120MNCG-ML exact deck contract',()=>{
     const oriented={...child,width:.4,depth:.2,x:1.4,y:1.026};expect(planSurfaceFixtureInPlaceRotation(oriented,[rt,oriented],90)).toBeNull();
     expect(planSurfaceFixtureSideDuplicate(edge,[rt,edge],'dup','front',0)).toBeNull();
     const centeredEdge=planSurfaceFixtureEdgeAlignment(child,[rt,child],'front',0)!;expect(centeredEdge.y).toBeCloseTo(1.026,12);
+  });
+});
+
+
+describe('RT exact rotated deck overlay and BSHD fail closed',()=>{
+  const rt=makeFixture({id:'rt',kind:'custom',assetPresetId:'hoshizaki-rt120mncgml',placementMode:'floor',x:1,y:1,width:1.2,depth:.626,height:.8,rotation:30});
+  it('returns real deck and handle stripe at arbitrary authored rotation without mutating fixtures',()=>{
+    const base=JSON.stringify(rt);const overlay=coldWorktableDeckOverlay([rt],rt.id)!;
+    const distance=(a:{x:number;y:number},b:{x:number;y:number})=>Math.hypot(a.x-b.x,a.y-b.y);
+    expect(distance(overlay.deck[0],overlay.deck[1])).toBeCloseTo(1.2,12);expect(distance(overlay.deck[1],overlay.deck[2])).toBeCloseTo(.6,12);
+    expect(distance(overlay.handleStrip[1],overlay.handleStrip[2])).toBeCloseTo(.026,12);expect(distance(overlay.handleStrip[2],overlay.deck[1])).toBeCloseTo(0,12);
+    const child=makeFixture({id:'child',width:.2,depth:.2,x:1.5,y:1.2,placementMode:'surface',supportFixtureId:rt.id});
+    expect(coldWorktableDeckOverlay([rt,child],child.id)).toMatchObject({selectedChild:true,fit:'inside',supportId:'rt'});
+    expect(coldWorktableDeckOverlay([{...rt,depth:.6}],rt.id)).toBeNull();expect(JSON.stringify(rt)).toBe(base);
+  });
+  it('rejects basin/backboard as support even with misleading counter or worktable shape',()=>{
+    const handwash=makeFixture({id:'sink',kind:'counter',assetPresetId:'maruzen-bshd064h',width:.6,depth:.45,height:1.25});
+    const child=makeFixture({id:'load',placementMode:'surface',supportFixtureId:handwash.id,width:.1,depth:.1});
+    for(const item of [handwash,{...handwash,shapeKey:'worktable-open' as const},{...handwash,assetPresetId:undefined,shapeKey:'handwash-dispenser-stand' as Fixture['shapeKey']}]){
+      expect(isVisualOnlyHandwashStand(item)).toBe(true);expect(fixtureSupportPlane(item)).toBeNull();expect(hasGroundedGeometricSupport(child,[item,child])).toBe(false);expect(normalizeFixtureSupportGraph([item,child])[1].supportFixtureId).toBeUndefined();
+    }
   });
 });

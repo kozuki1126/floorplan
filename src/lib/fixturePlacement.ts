@@ -120,6 +120,12 @@ export function isVisualOnlyRiceCart(fixture:Fixture):boolean {
   return fixture.assetPresetId===VISUAL_ONLY_RICE_CART_PRESET_ID||String(fixture.shapeKey)==='rice-cart-low';
 }
 
+export const VISUAL_ONLY_HANDWASH_PRESET_ID='maruzen-bshd064h';
+/** Basin H850 and back panel H1250 are not an unobstructed worktop. */
+export function isVisualOnlyHandwashStand(fixture:Fixture):boolean {
+  return fixture.assetPresetId===VISUAL_ONLY_HANDWASH_PRESET_ID||String(fixture.shapeKey)==='handwash-dispenser-stand';
+}
+
 export const COLD_WORKTABLE_PRESET_ID='hoshizaki-rt120mncgml';
 export function isColdWorktableFixture(fixture:Fixture):boolean {
   return fixture.assetPresetId===COLD_WORKTABLE_PRESET_ID||String(fixture.shapeKey)==='cold-worktable-closed';
@@ -128,7 +134,7 @@ export function isColdWorktableFixture(fixture:Fixture):boolean {
  * body/deck D600 excludes 26mm front handle protrusion. Exact ID/dimensions only. */
 export type FixtureSupportPlane={x:number;y:number;width:number;depth:number;rotation:number;height:number;strict:boolean};
 export function fixtureSupportPlane(fixture:Fixture):FixtureSupportPlane|null {
-  if(isVisualOnlyRiceCart(fixture)||fixture.phase==='demolish')return null;
+  if(isVisualOnlyRiceCart(fixture)||isVisualOnlyHandwashStand(fixture)||fixture.phase==='demolish')return null;
   const mode=fixturePlacementMode(fixture);
   if(mode==='wall'||mode==='ceiling')return null;
   if(isColdWorktableFixture(fixture)){
@@ -144,6 +150,26 @@ export function fixtureSupportPlane(fixture:Fixture):FixtureSupportPlane|null {
   if(!supportsLoad)return null;
   return {x:fixture.x,y:fixture.y,width:fixture.width,depth:fixture.depth,rotation:fixture.rotation,height:fixtureHeight(fixture),strict:false};
 }
+/** Non-mutating 2D emphasis of the certified geometric deck and excluded handle strip. */
+export function coldWorktableDeckOverlay(fixtures:Fixture[],selectedFixtureId:string):{
+  supportId:string;deck:Point[];handleStrip:Point[];selectedChild:boolean;fit:'inside'|'touching'|'overhang'|'unverified'|null;
+}|null {
+  const selected=fixtures.find(item=>item.id===selectedFixtureId);
+  if(!selected)return null;
+  const support=isColdWorktableFixture(selected)?selected:fixtures.find(item=>item.id===selected.supportFixtureId&&item.levelId===selected.levelId);
+  if(!support||!isColdWorktableFixture(support))return null;
+  const plane=fixtureSupportPlane(support);
+  if(!plane?.strict)return null;
+  const angle=support.rotation*Math.PI/180;
+  const hx=support.x+support.width/2+.3*Math.sin(angle),hy=support.y+support.depth/2-.3*Math.cos(angle);
+  const deck=fixturePolygon({...support,...plane});
+  const handleStrip=fixturePolygon({...support,x:hx-.6,y:hy-.013,width:1.2,depth:.026});
+  const selectedChild=selected.id!==support.id;
+  const measured=selectedChild?measureSurfaceFixtureSupport(selected,fixtures):null;
+  const fit=selectedChild?(measured?.status==='grounded'?measured.containment??'unverified':'unverified'):null;
+  return {supportId:support.id,deck,handleStrip,selectedChild,fit};
+}
+
 export function isSupportFixture(fixture: Fixture): boolean {return fixtureSupportPlane(fixture)!==null;}
 
 export function fixtureHeight(fixture: Fixture): number {

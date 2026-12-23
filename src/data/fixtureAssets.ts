@@ -33,6 +33,14 @@ export const ASSET_CATEGORY_ORDER: AssetCategory[] = ['pos', 'kitchen', 'refrige
 
 export const FIXTURE_ASSET_PRESETS: FixtureAssetPreset[] = [
   {
+    id: 'maruzen-bshd064h', category: 'sanitary',
+    label: 'BSHD-064H 手洗い・消毒器（天板850・全高1250・空槽）',
+    manufacturer: 'マルゼン', model: 'BSHD-064H', kind: 'custom',
+    widthMm: 600, depthMm: 450, heightMm: 1250, color: '#adb7ba',
+    sourceUrl: 'https://www.maruzen-kitchen.co.jp/catalog/pdf/44516.pdf#page=2',
+    sourceNote: 'メーカー公称600×450mm、天板850mm＋背400mm＝全高1250mm。乾いた槽・二つの固定外観ディスペンサーと水栓。支持先対象外。洗浄・消毒・薬剤・給排水・衛生・施工未認証。',
+  },
+  {
     id: 'hoshizaki-rt120mncgml', category: 'refrigeration',
     label: 'RT-120MNCG-ML 冷蔵コールドテーブル（取手込D626・閉扉）',
     manufacturer: 'ホシザキ', model: 'RT-120MNCG-ML', kind: 'custom',
@@ -992,6 +1000,7 @@ export interface AssetRenderProfile {
 }
 
 const ASSET_RENDER_PROFILES: Record<string, AssetRenderProfile> = {
+  'maruzen-bshd064h': { shapeKey: 'handwash-dispenser-stand', placementMode: 'floor' },
   'hoshizaki-rt120mncgml': { shapeKey: 'cold-worktable-closed', placementMode: 'floor' },
   'hoshizaki-mic3a-min403': { shapeKey: 'combi-oven-closed', placementMode: 'surface' },
   'maruzen-bds156': { shapeKey: 'dish-cupboard-closed', placementMode: 'floor' },

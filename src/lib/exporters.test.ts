@@ -1266,3 +1266,29 @@ it('keeps compact facade schedule below all existing geometry and other annotati
   facade.slice(1).forEach((t,i)=>expect(Number(facade[i]!.get('20'))-Number(t.get('20'))).toBeCloseTo(.39,3));
   expect(dxfComments(source).filter(c=>c.startsWith('FACADE_PRIMARY_V1')).every(c=>c.length<=160)).toBe(true);
 });
+
+
+it('exports readable ACI layer defaults, preserves warning red, and matches linetype pattern length to dash elements',async()=>{
+  const source=await dxfBlob(makeDocument(createDefaultProject('retail'),[],[],[])).text();
+  const tokens=source.split(/\r\n/);
+  const layers=new Map<string,{color:number;linetype:string}>();
+  const patterns=new Map<string,{length:number;elements:number[]}>();
+  for(let i=0;i<tokens.length-1;i+=2){
+    if(tokens[i]!=='0'||!['LAYER','LTYPE'].includes(tokens[i+1]!))continue;
+    const type=tokens[i+1],fields=new Map<string,string>(),elements:number[]=[];
+    for(let j=i+2;j<tokens.length-1&&tokens[j]!=='0';j+=2){
+      fields.set(tokens[j]!,tokens[j+1]!);if(tokens[j]==='49')elements.push(Number(tokens[j+1]));
+    }
+    const name=fields.get('2')!;
+    if(type==='LAYER')layers.set(name,{color:Number(fields.get('62')),linetype:fields.get('6')!});
+    else patterns.set(name,{length:Number(fields.get('40')),elements});
+  }
+  expect(layers.get('FIXTURE')).toEqual({color:153,linetype:'CONTINUOUS'});
+  expect(layers.get('FIXTURE_WALL_PROJECTION')).toEqual({color:135,linetype:'DASHED'});
+  expect(layers.get('FIXTURE_SURFACE')).toEqual({color:213,linetype:'CONTINUOUS'});
+  expect(layers.get('ZONE')?.color).toBe(95);expect(layers.get('TEXT')?.color).toBe(7);
+  expect(layers.get('DIMENSION')?.color).toBe(42);
+  for(const name of ['DIAGNOSTIC','WALL_DEMOLISH','FIXTURE_WALL_UNVERIFIED','FIXTURE_SURFACE_UNVERIFIED','OBSTACLE'])expect(layers.get(name)?.color).toBe(1);
+  expect(layers.get('WALL_CENTER')?.linetype).toBe('CENTER');
+  for(const p of patterns.values())expect(p.length).toBeCloseTo(p.elements.reduce((n,x)=>n+Math.abs(x),0),9);
+});

@@ -1,5 +1,5 @@
 import { isTableOnlyFixture } from '../data/fixtures';
-import { fixturePlacementMode, hasGroundedGeometricSupport } from '../lib/fixturePlacement';
+import { fixturePlacementMode, hasGroundedGeometricSupport, coldWorktableDeckOverlay } from '../lib/fixturePlacement';
 import { forwardRef, useCallback, useEffect, useId, useImperativeHandle, useMemo, useRef, useState } from 'react';
 import type { FormEvent as ReactFormEvent, KeyboardEvent as ReactKeyboardEvent, PointerEvent as ReactPointerEvent, WheelEvent as ReactWheelEvent } from 'react';
 import { Crosshair, Grid3X3, Magnet, ZoomIn, ZoomOut } from 'lucide-react';
@@ -3025,6 +3025,23 @@ export function Editor2D({
             </g>
           )}
 
+          {/* 選択RTまたはその載置機器の支持天板：モデル外形と実載置範囲を区別 */}
+          {viewSettings.layers.fixtures && selection?.type==='fixture' && (()=>{
+            const overlay=coldWorktableDeckOverlay(fixtures,selection.id);
+            if(!overlay)return null;
+            const points=(polygon:Point[])=>polygon.map(p=>`${p.x},${p.y}`).join(' ');
+            const all=[...overlay.deck,...overlay.handleStrip];
+            const labelX=(Math.min(...all.map(p=>p.x))+Math.max(...all.map(p=>p.x)))/2;
+            const labelY=Math.min(...all.map(p=>p.y))-24/scale;
+            const label=overlay.fit==='inside'?' / 包含':overlay.fit==='touching'?' / 接触':overlay.fit==='overhang'?' / はみ出し':overlay.fit==='unverified'?' / 未確認':'';
+            const deckColor=overlay.fit==='overhang'||overlay.fit==='unverified'?'#f15b4e':'#20bda7';
+            return <g data-role="cold-worktable-deck-overlay" data-support-id={overlay.supportId} data-fit-relation={overlay.fit??'support'} pointerEvents="none">
+              <polygon data-role="cold-worktable-deck" points={points(overlay.deck)} fill={deckColor} fillOpacity={0.09} stroke={deckColor} strokeWidth={1.8} strokeDasharray={`${6/scale} ${3/scale}`} vectorEffect="non-scaling-stroke" />
+              <polygon data-role="cold-worktable-handle-exclusion" points={points(overlay.handleStrip)} fill="#eea732" fillOpacity={0.72} stroke="#f3b34d" strokeWidth={1.5} vectorEffect="non-scaling-stroke" />
+              <text x={labelX} y={labelY} textAnchor="middle" fontSize={11/scale} className="dimension-label" style={{strokeWidth:3/scale}} fill={deckColor}>天板 D600 / 取手26mm除外{label}</text>
+            </g>;
+          })()}
+
           {/* 選択什器の外接枠 */}
           {viewSettings.layers.fixtures && selection?.type === 'fixture' &&
             (() => {
@@ -4066,6 +4083,14 @@ function FixturePlanSymbol({ fixture, scale }: { fixture: Fixture; scale: number
     </g>;
   }
 
+  if (symbol === 'handwash-dispenser-stand') {
+    return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
+      <rect x={x+width*.10} y={y+depth*.08} width={width*.8} height={depth*.68} rx={markerRadius*.5}/>
+      <line x1={x+width*.04} y1={y+depth*.85} x2={x+width*.96} y2={y+depth*.85}/>
+      {[.12,.70].map(t=><rect key={t} x={x+width*t} y={y+depth*.76} width={width*.18} height={depth*.18}/>)}
+      <circle cx={cx} cy={y+depth*.68} r={markerRadius*.65}/>
+    </g>;
+  }
   if (symbol === 'cold-worktable-closed') {
     return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
       <rect x={x} y={y+depth*26/626} width={width} height={depth*600/626}/>

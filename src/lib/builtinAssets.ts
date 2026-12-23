@@ -1,3 +1,5 @@
+import handwashStandNearUrl from '../assets/builtin/maruzen-bshd064h-v0.1.2-near.glb?inline';
+import handwashStandFarUrl from '../assets/builtin/maruzen-bshd064h-v0.1.2-far.glb?inline';
 import coldWorktableNearUrl from '../assets/builtin/hoshizaki-rt120mncgml-v0.1.2-near.glb?inline';
 import coldWorktableFarUrl from '../assets/builtin/hoshizaki-rt120mncgml-v0.1.2-far.glb?inline';
 import combiOvenNearUrl from '../assets/builtin/hoshizaki-mic3a-min403-v0.1.2-near.glb?inline';
@@ -84,6 +86,8 @@ function record(presetId:string,lod:VerifiedNativeAsset['lod'],name:string,url:s
   };
 }
 const records=Object.freeze([
+  record('maruzen-bshd064h','near','BSHD-064H（組込・天板850・背込1250）',handwashStandNearUrl,'0.1.2'),
+  record('maruzen-bshd064h','far','BSHD-064H（組込・軽量・空槽）',handwashStandFarUrl,'0.1.2'),
   record('hoshizaki-rt120mncgml','near','RT-120MNCG-ML（組込・取手込みD626・閉扉）',coldWorktableNearUrl,'0.1.2'),
   record('hoshizaki-rt120mncgml','far','RT-120MNCG-ML（組込・軽量・閉扉）',coldWorktableFarUrl,'0.1.2'),
   record('hoshizaki-mic3a-min403','near','MIC-3A（組込・取手込みD553・最低高403）',combiOvenNearUrl,'0.1.2'),

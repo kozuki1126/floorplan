@@ -145,3 +145,10 @@ it('lists RT-120MNCG-ML full handle depth separately from the actual deck',()=>{
   expect(p.sourceNote).toContain('天板D600');
   expect(resolveAssetRenderProfile(p.id)).toEqual({shapeKey:'cold-worktable-closed',placementMode:'floor'});
 });
+
+it('lists BSHD-064H full backsplash height separately from the basin',()=>{
+  const p=FIXTURE_ASSET_PRESETS.find(p=>p.id==='maruzen-bshd064h')!;
+  expect([p.kind,p.widthMm,p.depthMm,p.heightMm]).toEqual(['custom',600,450,1250]);
+  expect(p.sourceNote).toContain('支持先対象外');
+  expect(resolveAssetRenderProfile(p.id)).toEqual({shapeKey:'handwash-dispenser-stand',placementMode:'floor'});
+});

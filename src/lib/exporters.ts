@@ -627,22 +627,26 @@ export function dxfBlob(floorplan: FloorplanDocument, options: Pick<PlanSvgOptio
   push(0, 'SECTION', 2, 'TABLES');
   push(0, 'TABLE', 2, 'LTYPE', 70, 3);
   push(0, 'LTYPE', 2, 'CONTINUOUS', 70, 0, 3, 'Solid line', 72, 65, 73, 0, 40, 0);
-  push(0, 'LTYPE', 2, 'DASHED', 70, 0, 3, 'Demolition dashed', 72, 65, 73, 2, 40, 0.3, 49, 0.18, 74, 0, 49, -0.12, 74, 0);
-  push(0, 'LTYPE', 2, 'CENTER', 70, 0, 3, 'Center dash dot', 72, 65, 73, 4, 40, 0.5, 49, 0.25, 74, 0, 49, -0.08, 74, 0, 49, 0.04, 74, 0, 49, -0.08, 74, 0);
+  push(0, 'LTYPE', 2, 'DASHED', 70, 0, 3, 'Dashed projection or demolition', 72, 65, 73, 2, 40, 0.3, 49, 0.18, 74, 0, 49, -0.12, 74, 0);
+  push(0, 'LTYPE', 2, 'CENTER', 70, 0, 3, 'Center dash dot', 72, 65, 73, 4, 40, 0.45, 49, 0.25, 74, 0, 49, -0.08, 74, 0, 49, 0.04, 74, 0, 49, -0.08, 74, 0);
   push(0, 'ENDTAB');
+  // ACI midtones keep editable model layers distinguishable on both dark
+  // and light CAD canvases; ACI 7 adapts in common CAD viewers. Keep red
+  // reserved for diagnostics/demolition/unverified equipment. Plot styles
+  // remain a downstream CAD choice (not a JIS color or lineweight claim).
   const layers: Array<[string, number, string]> = [
-    ['SHELL', 7, 'CONTINUOUS'], ['SHELL_VOID', 8, 'CONTINUOUS'], ['ZONE', 3, 'CONTINUOUS'], ['FIXTURE', 5, 'CONTINUOUS'],
-    ['FIXTURE_WALL_PROJECTION', 4, 'DASHED'], ['FIXTURE_WALL_UNVERIFIED', 1, 'DASHED'],
-    ['FIXTURE_SURFACE', 6, 'CONTINUOUS'], ['FIXTURE_SURFACE_UNVERIFIED', 1, 'DASHED'],
+    ['SHELL', 7, 'CONTINUOUS'], ['SHELL_VOID', 8, 'CONTINUOUS'], ['ZONE', 95, 'CONTINUOUS'], ['FIXTURE', 153, 'CONTINUOUS'],
+    ['FIXTURE_WALL_PROJECTION', 135, 'DASHED'], ['FIXTURE_WALL_UNVERIFIED', 1, 'DASHED'],
+    ['FIXTURE_SURFACE', 213, 'CONTINUOUS'], ['FIXTURE_SURFACE_UNVERIFIED', 1, 'DASHED'],
     ['FIXTURE_CEILING_PROJECTION', 8, 'DASHED'],
     ['OBSTACLE', 1, 'CONTINUOUS'], ['CEILING', 8, 'DASHED'], ['WALL_EXISTING', 8, 'CENTER'],
     ['WALL_NEW', 7, 'CONTINUOUS'], ['WALL_DEMOLISH', 1, 'DASHED'], ['WALL_CENTER', 8, 'CENTER'],
-    ['OPENING_DOOR', 3, 'CONTINUOUS'], ['OPENING_WINDOW', 4, 'CONTINUOUS'], ['OPENING_PASSAGE', 6, 'CONTINUOUS'],
-    ['VERTICAL_STAIR', 3, 'CONTINUOUS'], ['VERTICAL_ELEVATOR', 4, 'CONTINUOUS'], ['VERTICAL_CLEARANCE', 6, 'DASHED'], ['VERTICAL_ANNOTATION', 2, 'CONTINUOUS'],
-    ['FACADE', 2, 'CONTINUOUS'], ['FACADE_BAY', 8, 'CENTER'], ['FACADE_AWNING', 6, 'DASHED'],
+    ['OPENING_DOOR', 95, 'CONTINUOUS'], ['OPENING_WINDOW', 135, 'CONTINUOUS'], ['OPENING_PASSAGE', 213, 'CONTINUOUS'],
+    ['VERTICAL_STAIR', 95, 'CONTINUOUS'], ['VERTICAL_ELEVATOR', 135, 'CONTINUOUS'], ['VERTICAL_CLEARANCE', 213, 'DASHED'], ['VERTICAL_ANNOTATION', 42, 'CONTINUOUS'],
+    ['FACADE', 42, 'CONTINUOUS'], ['FACADE_BAY', 8, 'CENTER'], ['FACADE_AWNING', 213, 'DASHED'],
     ['DIAGNOSTIC', 1, 'CONTINUOUS'],
-    ['DIMENSION', 2, 'CONTINUOUS'],
-    ['TEXT', 1, 'CONTINUOUS'],
+    ['DIMENSION', 42, 'CONTINUOUS'],
+    ['TEXT', 7, 'CONTINUOUS'],
   ];
   push(0, 'TABLE', 2, 'LAYER', 70, layers.length);
   layers.forEach(([name, color, lineType]) => push(0, 'LAYER', 2, name, 70, 0, 62, color, 6, lineType));
