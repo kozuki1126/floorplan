@@ -1,0 +1,32 @@
+/** Fast contact trial: one bounded untextured instanced gradient beneath authenticated floor
+ * models only, inside a simple authored rectangular slab. Not a cast shadow or collision. */
+export function createFastNativeContactBatch(imports:THREE.Group[],fixtures:Fixture[],project:StoreProject,levelId:string):THREE.InstancedMesh|null{
+  const normalized=project.footprint?normalizeProjectFootprintV4(project):null;
+  if(!normalized?.ok)return null;
+  const slab=resolveFootprintSetV4(normalized.model,levelId);
+  if(!slab||slab.regions.length!==1||slab.regions[0].holes.length||slab.regions[0].outer.points.length!==4)return null;
+  const points=slab.regions[0].outer.points;
+  const minX=Math.min(...points.map(p=>p.x)),maxX=Math.max(...points.map(p=>p.x)),minY=Math.min(...points.map(p=>p.y)),maxY=Math.max(...points.map(p=>p.y));
+  if(!points.every(p=>(p.x===minX||p.x===maxX)&&(p.y===minY||p.y===maxY)))return null;
+  const members=imports.flatMap(root=>{
+    const f=fixtures.find(x=>x.id===root.userData.selectableId);
+    if(!f||f.levelId!==levelId||fixturePlacementMode(f)!=='floor'||root.userData.importedAssetScalePolicy!=='manufacturer-envelope-native')return [];
+    const w=f.width+.14,d=f.depth+.14,cx=f.x+f.width/2,cy=f.y+f.depth/2,a=f.rotation*Math.PI/180;
+    const hx=(Math.abs(Math.cos(a))*w+Math.abs(Math.sin(a))*d)/2,hy=(Math.abs(Math.sin(a))*w+Math.abs(Math.cos(a))*d)/2;
+    return cx-hx>minX&&cx+hx<maxX&&cy-hy>minY&&cy+hy<maxY?[{root,f,w,d}]:[];
+  }).slice(0,12);
+  if(!members.length)return null;
+  const positions=[0,0,0],colors=[1,1,1,.92],indices:number[]=[];
+  for(const [r,alpha] of [[.72,.5],[1,0]])for(let i=0;i<16;i++){
+    const a=i*Math.PI/8,c=Math.cos(a),s=Math.sin(a);
+    positions.push(.5*r*Math.sign(c)*Math.sqrt(Math.abs(c)),0,.5*r*Math.sign(s)*Math.sqrt(Math.abs(s)));colors.push(1,1,1,alpha);
+  }
+  for(let i=0;i<16;i++){const n=(i+1)%16;indices.push(0,1+i,1+n,1+i,17+i,17+n,1+i,17+n,1+n);}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));g.setAttribute('color',new THREE.Float32BufferAttribute(colors,4));g.setIndex(indices);
+  const mat=new THREE.MeshBasicMaterial({color:'#14191b',vertexColors:true,transparent:true,opacity:.20,depthWrite:false,toneMapped:false,side:THREE.DoubleSide,forceSinglePass:true});
+  const batch=new THREE.InstancedMesh(g,mat,members.length);batch.name='FastNativeContactGradient';batch.renderOrder=1;batch.frustumCulled=false;
+  batch.userData={exportExcluded:true,ignoreRaycast:true,softContactShadow:true,levelId,levelElevation:project.floorElevation??0,fixtureIds:members.map(m=>m.f.id)};
+  members.forEach(({root,f,w,d},i)=>batch.setMatrixAt(i,new THREE.Matrix4().compose(root.position.clone().add(new THREE.Vector3(0,.006,0)),new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),-f.rotation*Math.PI/180),new THREE.Vector3(w,1,d))));
+  batch.instanceMatrix.needsUpdate=true;return batch;
+}
+
