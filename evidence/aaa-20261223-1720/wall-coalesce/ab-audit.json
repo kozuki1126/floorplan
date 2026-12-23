@@ -1,0 +1,176 @@
+{
+  "A_dist": "4ee6a7a978d5df8d9cf7334ddb03297fa77fe7b38fd4a2b451b7a2c4b8abc146",
+  "B_dist": "391f6bc2db78fe038dde1d2050341efef1c02af9c53d9799393c8939aa8806d5",
+  "sameSceneSha": true,
+  "A_native": "12",
+  "B_native": "12",
+  "A_draws": "138",
+  "B_draws": "138",
+  "A_triangles": "14656",
+  "B_triangles": "12928",
+  "A_cameraSafe": "true",
+  "B_cameraSafe": "true",
+  "regions": {
+    "left_upper_1": {
+      "roi": [
+        258,
+        203,
+        330,
+        225
+      ],
+      "A": {
+        "meanLuma": 57.50526060606061,
+        "horizontalGradMean": 0.5630139564660694,
+        "horizontalGradP95": 2.3111999999999995,
+        "strongHorizontalEdges": 73,
+        "horizontalEdges": 1562
+      },
+      "B": {
+        "meanLuma": 57.34021111111112,
+        "horizontalGradMean": 0.2290113956466071,
+        "horizontalGradP95": 0.07220000000000226,
+        "strongHorizontalEdges": 19,
+        "horizontalEdges": 1562
+      }
+    },
+    "left_upper_2": {
+      "roi": [
+        344,
+        179,
+        405,
+        196
+      ],
+      "A": {
+        "meanLuma": 57.24459749276759,
+        "horizontalGradMean": 0.5172956862745098,
+        "horizontalGradP95": 0.4362399999996711,
+        "strongHorizontalEdges": 51,
+        "horizontalEdges": 1020
+      },
+      "B": {
+        "meanLuma": 56.99729141755061,
+        "horizontalGradMean": 0.018403921568627624,
+        "horizontalGradP95": 0.07220000000000226,
+        "strongHorizontalEdges": 1,
+        "horizontalEdges": 1020
+      }
+    },
+    "rear_upper_1": {
+      "roi": [
+        530,
+        155,
+        580,
+        178
+      ],
+      "A": {
+        "meanLuma": 121.24312573913045,
+        "horizontalGradMean": 2.774347293700088,
+        "horizontalGradP95": 17.906240000000114,
+        "strongHorizontalEdges": 139,
+        "horizontalEdges": 1127
+      },
+      "B": {
+        "meanLuma": 122.22818382608695,
+        "horizontalGradMean": 0.7939758651286584,
+        "horizontalGradP95": 3.787399999999991,
+        "strongHorizontalEdges": 32,
+        "horizontalEdges": 1127
+      }
+    },
+    "rear_upper_2": {
+      "roi": [
+        652,
+        204,
+        713,
+        222
+      ],
+      "A": {
+        "meanLuma": 122.7569214936248,
+        "horizontalGradMean": 1.682495555555555,
+        "horizontalGradP95": 16.421199999999985,
+        "strongHorizontalEdges": 82,
+        "horizontalEdges": 1080
+      },
+      "B": {
+        "meanLuma": 123.58353041894354,
+        "horizontalGradMean": 0.10458148148148162,
+        "horizontalGradP95": 0.71520000000001,
+        "strongHorizontalEdges": 0,
+        "horizontalEdges": 1080
+      }
+    },
+    "floor_control": {
+      "roi": [
+        391,
+        384,
+        454,
+        397
+      ],
+      "A": {
+        "meanLuma": 139.61418998778998,
+        "horizontalGradMean": 3.356132754342427,
+        "horizontalGradP95": 6.1403999999999925,
+        "strongHorizontalEdges": 13,
+        "horizontalEdges": 806
+      },
+      "B": {
+        "meanLuma": 139.61418998778998,
+        "horizontalGradMean": 3.356132754342427,
+        "horizontalGradP95": 6.1403999999999925,
+        "strongHorizontalEdges": 13,
+        "horizontalEdges": 806
+      }
+    }
+  },
+  "note": "Historical exact glyph-corrected A scene/iso combined cutaway, B actual local VM software WebGL; compare material-independent wall cell union only; no formal GPU performance.",
+  "pixelControls": {
+    "geometry_viewport": {
+      "pixels": 284950,
+      "changed": 8680,
+      "changedGE6": 1280,
+      "maxDelta": 43
+    },
+    "background_upper": {
+      "pixels": 16750,
+      "changed": 0,
+      "changedGE6": 0,
+      "maxDelta": 0
+    },
+    "foreground_shelf": {
+      "pixels": 4800,
+      "changed": 0,
+      "changedGE6": 0,
+      "maxDelta": 0
+    },
+    "floor_control": {
+      "pixels": 819,
+      "changed": 0,
+      "changedGE6": 0,
+      "maxDelta": 0
+    },
+    "HVAC_front": {
+      "pixels": 512,
+      "changed": 38,
+      "changedGE6": 4,
+      "maxDelta": 38
+    },
+    "table_control": {
+      "pixels": 450,
+      "changed": 0,
+      "changedGE6": 0,
+      "maxDelta": 0
+    }
+  },
+  "B_restoreControl": {
+    "viewportCrop": [
+      0,
+      105,
+      967,
+      685
+    ],
+    "pixelCount": 560860,
+    "changed": 0,
+    "maxDelta": 0,
+    "pass": true
+  }
+}
