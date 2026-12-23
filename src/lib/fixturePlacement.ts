@@ -112,7 +112,16 @@ export function isSurfacePlaceable(fixture: Fixture): boolean {
   return fixturePlacementMode(fixture) === 'surface';
 }
 
+export const VISUAL_ONLY_RICE_CART_PRESET_ID='maruzen-cr44';
+/** CR-44 total H150 includes the raised handle; deck H100 is not the full rectangle.
+ * Until a verified usable deck polygon and support-plane contract exist, never use it
+ * as a supporting surface, even if an imported or edited kind is ordinarily supportive. */
+export function isVisualOnlyRiceCart(fixture:Fixture):boolean {
+  return fixture.assetPresetId===VISUAL_ONLY_RICE_CART_PRESET_ID||String(fixture.shapeKey)==='rice-cart-low';
+}
+
 export function isSupportFixture(fixture: Fixture): boolean {
+  if(isVisualOnlyRiceCart(fixture))return false;
   const supportsLoad = ['table2', 'table4', 'counter'].includes(fixture.kind) || fixture.shapeKey === 'worktable-open';
   const placementMode = fixturePlacementMode(fixture);
   return supportsLoad && fixture.phase !== 'demolish' && placementMode !== 'wall' && placementMode !== 'ceiling';

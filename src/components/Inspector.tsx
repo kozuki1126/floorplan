@@ -20,7 +20,7 @@ import type {
   ZoneKind,
 } from '../types';
 import { formatArea, zoneArea } from '../lib/geometry';
-import { FLOOR_WALL_GAPS_MM, CEILING_PANEL_PRESET_ID, ceilingPanelHostElevation, isCeilingPanelFixture, measureFloorFixturePair, canMeasureFloorFixtureWall, measureFloorFixtureWall, measureSurfaceFixtureSupport, measureSurfaceSiblingSpacing, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, SURFACE_ROTATION_ANGLES, SURFACE_ALIGN_GAPS_MM, type SurfaceAlignMode, type SurfaceDuplicateSide, isFloorFixtureAlignmentReference, type FloorFixtureReferenceDatum, canPreciselyNudgeFixture, fixturePlacementBaseElevation, fixturePlacementMode, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable } from '../lib/fixturePlacement';
+import { FLOOR_WALL_GAPS_MM, CEILING_PANEL_PRESET_ID, VISUAL_ONLY_RICE_CART_PRESET_ID, isVisualOnlyRiceCart, ceilingPanelHostElevation, isCeilingPanelFixture, measureFloorFixturePair, canMeasureFloorFixtureWall, measureFloorFixtureWall, measureSurfaceFixtureSupport, measureSurfaceSiblingSpacing, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, SURFACE_ROTATION_ANGLES, SURFACE_ALIGN_GAPS_MM, type SurfaceAlignMode, type SurfaceDuplicateSide, isFloorFixtureAlignmentReference, type FloorFixtureReferenceDatum, canPreciselyNudgeFixture, fixturePlacementBaseElevation, fixturePlacementMode, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable } from '../lib/fixturePlacement';
 import { createZoneShapePreset2D, type ZoneShapePreset2D } from '../lib/zoneShapePresets2D';
 import { LengthInput } from './LengthInput';
 import { formatLengthInput, type LengthInputUnit } from '../lib/units';
@@ -34,8 +34,10 @@ export function catalogModelAvailability(presetId: string): { label: string; det
       native.dimensionsMm.width !== preset.widthMm ||
       native.dimensionsMm.depth !== preset.depthMm ||
       native.dimensionsMm.height !== preset.heightMm) {
+    if(presetId===VISUAL_ONLY_RICE_CART_PRESET_ID)return {label:'汎用3D・支持対象外',detail:'台車外形の寸法参照。荷台面H100mmと全高150mmは異なります。載置面として使用できません。'};
     return { label: '汎用3D・寸法参照', detail: '個別の実寸3Dモデルは内蔵されていません。寸法プリセットと汎用形状を使用します。' };
   }
+  if(presetId===VISUAL_ONLY_RICE_CART_PRESET_ID)return {label:'内蔵実寸3D・支持対象外',detail:'台車外観の独自近似。荷台面H100mm・全高150mm。取手を除く有効載置範囲・荷重・移動条件は未認証です。'};
   if(presetId===CEILING_PANEL_PRESET_ID)return {label:'内蔵実寸3D・要天井面',detail:'化粧パネルの公称外形のみ。本体・取付施工は未認証。有効な天井面が必要です。'};
   return native.placementMode === 'surface'
     ? { label: '内蔵実寸3D・要支持面', detail: '実寸確認済みの独自近似モデル。有効な支持面が必要です。外観・施工条件は未認証です。' }
@@ -655,6 +657,11 @@ export function Inspector({
               </button>
             </div>
           </div>
+          {isVisualOnlyRiceCart(fixture)&&<div className="property-fields" role="status" aria-label="台車支持面の確認">
+            <strong>載置支持対象外（外観のみ）</strong>
+            <span>メーカー公称：荷台面 H100 mm / 取手込み全高 H150 mm</span>
+            <small className="hint">取手を除く有効載置範囲を未定義のため、全高150mmを支持高さとして使いません。荷重・移動・施工条件も未認証です。</small>
+          </div>}
           {fixture.locked && <p id="selected-element-lock-hint" className="hint element-lock-hint" role="status">この什器はロック中です。編集するにはロックを解除してください。</p>}
           {commitRepeatFurniture && ['chair','table2','table4'].includes(fixture.kind) && fixturePlacementMode(fixture) === 'floor' && !fixture.supportFixtureId && fixture.phase !== 'demolish' && (
             <div className="property-fields">

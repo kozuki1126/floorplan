@@ -1125,3 +1125,34 @@ it('keeps exact DXF equipment outlines on explicit floor, attached and unverifie
   expect(dxfComments(source).some(v=>v.startsWith('FIXTURE_MOUNT ID ac-missing ')&&v.includes('FL_BASE_MM UNKNOWN'))).toBe(true);
   expect(dxfComments(source).some(v=>v.startsWith('FIXTURE_MOUNT ID pos-missing ')&&v.includes('FL_BASE_MM UNKNOWN'))).toBe(true);
 });
+
+
+it('places the CAD project title above all emitted dimension lines and annotation ascents without moving model geometry',async()=>{
+  const base=createDefaultProject('retail');
+  for(const shifted of [false,true]){
+    const project:StoreProject={...base,name:'LONG PROJECT TITLE TO TEST ITS SEPARATE EXTERIOR ANNOTATION RAIL',frontage:10,depth:7.5,
+      ...(shifted?{footprint:{schemaVersion:4 as const,coordinateUnit:'m' as const,base:{id:'shifted-set',regions:[{id:'shifted',outer:{id:'shifted-outer',points:[{x:2,y:1},{x:9,y:1},{x:9,y:6},{x:2,y:6}]},holes:[]}]},levelOverrides:[]}}:{footprint:undefined,shellPolygon:undefined})};
+    const doc=makeDocument(project,[],[],[]);
+    const source=await dxfBlob(doc).text(),lines=dxfLines(source);
+    const tokens=source.split(/\r\n/);
+    const texts:Array<{value:string,x:number,y:number,h:number}>=[];
+    for(let i=0;i<tokens.length-1;i+=2){
+      if(tokens[i]!=='0'||tokens[i+1]!=='TEXT')continue;
+      const fields=new Map<string,string>();
+      for(let j=i+2;j<tokens.length-1&&tokens[j]!=='0';j+=2)fields.set(tokens[j]!,tokens[j+1]!);
+      texts.push({value:fields.get('1')??'',x:Number(fields.get('10')),y:Number(fields.get('20')),h:Number(fields.get('40'))});
+    }
+    const title=texts.find(t=>t.value.startsWith('PROJECT '))!;
+    const other=texts.filter(t=>t!==title);
+    expect(other.some(t=>t.value.startsWith('WIDTH '))).toBe(true);
+    expect(title.x).toBe(shifted?2:0);
+    const maxPriorY=Math.max(...lines.flatMap(l=>[l.y1,l.y2]),...other.map(t=>t.y+t.h*1.5));
+    expect(title.y-maxPriorY).toBeGreaterThanOrEqual(.45-1e-8);
+    expect(title.y-maxPriorY).toBeLessThan(.452);
+    const shell=lines.filter(l=>l.layer==='SHELL');
+    const minX=Math.min(...shell.flatMap(l=>[l.x1,l.x2])),maxX=Math.max(...shell.flatMap(l=>[l.x1,l.x2]));
+    expect(maxX-minX).toBe(shifted?7:10);
+    expect(lines.filter(l=>l.layer==='DIMENSION')).toHaveLength(10);
+    expect(other.map(t=>t.value)).toContain(shifted?'WIDTH 7000 MM':'WIDTH 10000 MM');
+  }
+});

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Fixture, Level, Opening, Wall } from '../types';
-import { applyFixturePatch, findSupportFixture, fixtureMountingHeight, fixturePlacementBaseElevation, isValidFixtureSupport, normalizeFixtureSupportGraph, hasValidWallFixtureHost, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureWallGap, planFloorFixtureReferenceAlignment, measureFloorFixturePair, hasValidCeilingPanelHost, ceilingPanelHostElevation, measureFloorFixtureWall, measureSurfaceFixtureSupport, planSurfaceFixtureEdgeAlignment, measureSurfaceSiblingSpacing, planSurfaceFixtureSideDuplicate, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation } from './fixturePlacement';
+import { applyFixturePatch, findSupportFixture, fixtureMountingHeight, fixturePlacementBaseElevation, isValidFixtureSupport, normalizeFixtureSupportGraph, hasValidWallFixtureHost, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureWallGap, planFloorFixtureReferenceAlignment, measureFloorFixturePair, hasValidCeilingPanelHost, ceilingPanelHostElevation, measureFloorFixtureWall, measureSurfaceFixtureSupport, planSurfaceFixtureEdgeAlignment, measureSurfaceSiblingSpacing, planSurfaceFixtureSideDuplicate, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, isSupportFixture, isVisualOnlyRiceCart, hasGroundedGeometricSupport } from './fixturePlacement';
 
 function makeFixture(patch: Partial<Fixture> & Pick<Fixture, 'id'>): Fixture {
   const { id, ...rest } = patch;
@@ -512,5 +512,26 @@ describe('explicit same support fixed center rotation',()=>{
     expect(planSurfaceFixtureInPlaceRotation(child,[wide,child,sibling],60)).toBeNull();
     expect(planSurfaceFixtureInPlaceRotation(child,[child],120)).toBeNull();
     expect(planSurfaceFixtureInPlaceRotation({...child,locked:true},[support,child],120)).toBeNull();
+  });
+});
+
+
+describe('CR-44 visual-only cart support fail closed',()=>{
+  const cart=makeFixture({id:'cart',kind:'custom',assetPresetId:'maruzen-cr44',width:.45,depth:.45,height:.15});
+  const child=makeFixture({id:'load',placementMode:'surface',supportFixtureId:cart.id,x:.1,y:.1,width:.2,depth:.2,height:.2});
+  it('never presents the handle-inclusive height as a support plane even with supportive kind or shape',()=>{
+    for(const candidate of [cart,{...cart,kind:'counter' as const},{...cart,shapeKey:'worktable-open' as const},{...cart,assetPresetId:undefined,shapeKey:'rice-cart-low' as Fixture['shapeKey'],kind:'counter' as const}]){
+      expect(isVisualOnlyRiceCart(candidate)).toBe(true);expect(isSupportFixture(candidate)).toBe(false);
+      expect(isValidFixtureSupport([candidate,child],child,candidate)).toBe(false);
+      expect(hasGroundedGeometricSupport(child,[candidate,child])).toBe(false);
+      expect(measureSurfaceFixtureSupport(child,[candidate,child])).toMatchObject({status:'invalid',bottomElevation:null});
+      expect(fixturePlacementBaseElevation(child,[candidate,child],3)).toBe(0);
+      expect(normalizeFixtureSupportGraph([candidate,child])[1]).toEqual({...child,supportFixtureId:undefined});
+    }
+  });
+  it('keeps an ordinary counter usable and preserves cart full-envelope object height',()=>{
+    const counter={...cart,assetPresetId:undefined,kind:'counter' as const};
+    expect(isSupportFixture(counter)).toBe(true);expect(fixturePlacementBaseElevation(child,[counter,child],3)).toBe(.15);
+    expect(cart.height).toBe(.15);
   });
 });

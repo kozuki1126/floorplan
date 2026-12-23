@@ -806,6 +806,9 @@ function fixtureSymbolSvg(fixture: Fixture, sx: (m: number) => number, sy: (m: n
   if (fixture.kind === 'sofa') {
     return [open, `<rect x="${x + inset}" y="${y + inset}" width="${Math.max(1, width - inset * 2)}" height="${Math.max(1, depth - inset * 2)}" rx="${Math.min(width, depth) * 0.14}"/>`, `<line x1="${cx}" y1="${y + inset}" x2="${cx}" y2="${y + depth - inset}"/>`, `<line x1="${x + inset}" y1="${y + depth * 0.3}" x2="${x + width - inset}" y2="${y + depth * 0.3}"/>`, close];
   }
+  if (symbol === 'rice-cart-low') {
+    return [open,`<rect data-role="fixture-rice-cart-deck" x="${x+width*.035}" y="${y+depth*.035}" width="${width*.93}" height="${depth*.93}" rx="${radius*.3}"/>`,`<path d="M ${x+width*.17} ${y+depth*.13} V ${y+depth*.055} H ${x+width*.83} V ${y+depth*.13}"/>`,close];
+  }
   if (symbol === 'fryer-counter') {
     return [open, `<rect data-role="fixture-fryer-dry-well" x="${x+width*.10}" y="${y+depth*.08}" width="${width*.8}" height="${depth*.66}" rx="${radius*.3}"/>`,`<rect x="${x+width*.06}" y="${y+depth*.78}" width="${width*.88}" height="${depth*.17}"/>`,`<circle cx="${x+width*.25}" cy="${y+depth*.865}" r="${radius*.5}"/>`,close];
   }

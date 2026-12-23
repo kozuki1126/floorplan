@@ -1,3 +1,5 @@
+import riceCartNearUrl from '../assets/builtin/maruzen-cr44-v0.1.3-near.glb?inline';
+import riceCartFarUrl from '../assets/builtin/maruzen-cr44-v0.1.3-far.glb?inline';
 import fryerNearUrl from '../assets/builtin/maruzen-mef5tae-v0.1.2-near.glb?inline';
 import fryerFarUrl from '../assets/builtin/maruzen-mef5tae-v0.1.2-far.glb?inline';
 import digitalScaleNearUrl from '../assets/builtin/yamato-uds211w10-min168-v0.1.2-near.glb?inline';
@@ -76,6 +78,8 @@ function record(presetId:string,lod:VerifiedNativeAsset['lod'],name:string,url:s
   };
 }
 const records=Object.freeze([
+  record('maruzen-cr44','near','CR-44（組込・全高150・天板100）',riceCartNearUrl,'0.1.3'),
+  record('maruzen-cr44','far','CR-44（組込・軽量・載置先対象外）',riceCartFarUrl,'0.1.3'),
   record('maruzen-mef5tae','near','MEF-5TAE（組込・実寸空槽）',fryerNearUrl,'0.1.2'),
   record('maruzen-mef5tae','far','MEF-5TAE（組込・軽量空槽）',fryerFarUrl,'0.1.2'),
   record('yamato-uds211w10-min168','near','UDS-211W-10（組込・実寸上皿はかり・最低高）',digitalScaleNearUrl,'0.1.2'),

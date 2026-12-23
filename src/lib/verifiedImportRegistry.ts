@@ -19,6 +19,7 @@ export interface VerifiedNativeAsset extends VerifiedImportManifest {
 const refrigerator = { presetId: 'hoshizaki-hr75bt3', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 750, depth: 650, height: 1910 }), placementMode: 'floor' as const };
 const stove = { presetId: 'maruzen-m822e', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 600, depth: 320, height: 164 }), placementMode: 'surface' as const };
 const showcase = { presetId: 'hoshizaki-ssb48dt', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 485, depth: 450, height: 1410 }), placementMode: 'floor' as const };
+const riceCart = { presetId: 'maruzen-cr44', revision: '0.1.3', dimensionsMm: Object.freeze({ width: 450, depth: 450, height: 150 }), placementMode: 'floor' as const };
 const fryer = { presetId: 'maruzen-mef5tae', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 300, depth: 420, height: 200 }), placementMode: 'surface' as const };
 const digitalScale = { presetId: 'yamato-uds211w10-min168', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 248, depth: 270, height: 168 }), placementMode: 'surface' as const };
 const waterDispenser = { presetId: 'hoshizaki-diw30ap', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 260, depth: 500, height: 660 }), placementMode: 'surface' as const };
@@ -45,6 +46,10 @@ const teraoka104 = { presetId: 'teraoka-web3800p-g3-customer104', revision: '0.1
 const panasonicLX = { presetId: 'panasonic-cslx903d2', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 799, depth: 385, height: 295 }), placementMode: 'wall' as const };
 const common = { fidelity: Object.freeze({ dimensions: 'manufacturer-listing-verified' }), coordinateSystem: Object.freeze({ anchor: 'support-plane-centered' }) };
 const VERIFIED_NATIVE_ASSETS: readonly VerifiedNativeAsset[] = Object.freeze([
+  // CR-44 nominal full envelope including handle; deck H100 is NOT an admitted support.
+  Object.freeze({ ...common, ...riceCart, lod: 'near' as const, byteLength: 60076, sha256: '070f9e8d39db90f7e852889a9b55656f2b19a7f318d6e170bde2c4a6e2d73a25' }),
+  Object.freeze({ ...common, ...riceCart, lod: 'mid' as const, byteLength: 46600, sha256: '2269b0870fba33d716d9f5616bbafa9042a745921899bd477e8dee6d690bb103' }),
+  Object.freeze({ ...common, ...riceCart, lod: 'far' as const, byteLength: 35680, sha256: '44ea4f3637f9dfcb482ba0d1ad5171a7ccbfaa6991c685767d3c4877bcb27e76' }),
   // Static dry empty well; no operational or installation claim.
   Object.freeze({ ...common, ...fryer, lod: 'near' as const, byteLength: 98588, sha256: '063b01db317df9155f8f7d536d17ec3b2db833ec8734ca126841121670fe94e2' }),
   Object.freeze({ ...common, ...fryer, lod: 'mid' as const, byteLength: 60144, sha256: '8848c9d7ee9ad525d6dcf412ef251457c2908fa5ff1e03fcd3a4b89255689b76' }),

@@ -33,6 +33,14 @@ export const ASSET_CATEGORY_ORDER: AssetCategory[] = ['pos', 'kitchen', 'refrige
 
 export const FIXTURE_ASSET_PRESETS: FixtureAssetPreset[] = [
   {
+    id: 'maruzen-cr44', category: 'kitchen',
+    label: 'CR-44 炊飯カート（天板高100・全高150・載置先対象外）',
+    manufacturer: 'マルゼン', model: 'CR-44', kind: 'custom',
+    widthMm: 450, depthMm: 450, heightMm: 150, color: '#858f93',
+    sourceUrl: 'https://www.maruzen-kitchen.co.jp/pdf/syouninzu/CR-.pdf#page=1',
+    sourceNote: 'メーカー承認図05749の天板450×450・高さ100mm、取手50mmを含む全高150mm。φ50キャスター固定外観。天板・障害物・荷重の支持条件未検証のため載置先対象外。耐荷重・走行・転倒・施工未認証。',
+  },
+  {
     id: 'maruzen-mef5tae', category: 'kitchen',
     label: 'MEF-5TAE 卓上電気フライヤー（空槽・固定外観）',
     manufacturer: 'マルゼン', model: 'MEF-5TAE', kind: 'custom',
@@ -960,6 +968,7 @@ export interface AssetRenderProfile {
 }
 
 const ASSET_RENDER_PROFILES: Record<string, AssetRenderProfile> = {
+  'maruzen-cr44': { shapeKey: 'rice-cart-low', placementMode: 'floor' },
   'maruzen-mef5tae': { shapeKey: 'fryer-counter', placementMode: 'surface' },
   'yamato-uds211w10-min168': { shapeKey: 'digital-scale-counter', placementMode: 'surface' },
   'hoshizaki-diw30ap': { shapeKey: 'water-dispenser-counter', placementMode: 'surface' },

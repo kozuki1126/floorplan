@@ -651,7 +651,15 @@ export function dxfBlob(floorplan: FloorplanDocument, options: Pick<PlanSvgOptio
 
   // DXFはY上向きのため、図面座標(Y下向き)を反転する。
   const fy = (y: number) => project.depth - y;
+  // Track the actual exported drawing's upper envelope in CAD coordinates,
+  // including exterior dimension/annotation lanes and displaced footprints.
+  let highestDrawingY = -Infinity;
+  const recordUpperY = (cadY:number) => {
+    if(Number.isFinite(cadY))highestDrawingY=Math.max(highestDrawingY,cadY);
+  };
   const line = (layer: string, start: Point, end: Point) => {
+    recordUpperY(Number(fy(start.y).toFixed(3)));
+    recordUpperY(Number(fy(end.y).toFixed(3)));
     push(0, 'LINE', 8, layer, 10, start.x.toFixed(3), 20, fy(start.y).toFixed(3), 30, 0, 11, end.x.toFixed(3), 21, fy(end.y).toFixed(3), 31, 0);
   };
   const rect = (layer: string, x: number, y: number, width: number, depth: number) => {
@@ -664,6 +672,9 @@ export function dxfBlob(floorplan: FloorplanDocument, options: Pick<PlanSvgOptio
     for (let index = 0; index < segmentCount; index += 1) line(layer, points[index], points[(index + 1) % points.length]);
   }
   const text = (layer: string, x: number, y: number, height: number, value: string, fallback: string) => {
+    // The standard ASCII font's cap height is DXF group 40; reserve 1.5x
+    // for ascent, avoiding dependence on a particular CAD font renderer.
+    recordUpperY(Number(fy(y).toFixed(3))+1.5*Number(height.toFixed(3)));
     push(0, 'TEXT', 8, layer, 10, x.toFixed(3), 20, fy(y).toFixed(3), 30, 0, 40, height.toFixed(3), 1, dxfAsciiText(value, fallback));
   };
 
@@ -1001,7 +1012,11 @@ export function dxfBlob(floorplan: FloorplanDocument, options: Pick<PlanSvgOptio
       `VERTICAL ELEVATOR ID ${connection.id} STOP ${geometry.stopId ?? geometry.levelId} ${directionLabel} W${Math.round(width * 1_000)} D${Math.round(depth * 1_000)} CAR${Math.round(carWidth * 1_000)}x${Math.round(carDepth * 1_000)} DOOR${Math.round(doorClearWidth * 1_000)}x${geometry.doorClearHeightMm} SILL${geometry.sillDepthMm}/GAP${geometry.sillGapMm} PIT${geometry.pitDepthMm} OVR${geometry.overrunHeightMm} CLEAR${Math.round(frontClearDepth * 1_000)}${connection.accessible ? ' ACCESSIBLE' : ''}`,
     );
   });
-  text('TEXT', 0, -0.6, 0.4, `PROJECT ${project.name} / LEVEL ${level?.name ?? 'DEFAULT'} / ${project.frontage}x${project.depth}m`, `PROJECT / LEVEL_${levelId ?? 'DEFAULT'} / ${project.frontage}x${project.depth}m`);
+  // Place the title on a separate exterior top rail after recording all
+  // emitted lines and text. The 0.45m baseline gap includes descender room.
+  const titleCadY=Number.isFinite(highestDrawingY)?Math.ceil((highestDrawingY+.45)*1000)/1000:fy(-.6);
+  const titleX=shellOuterPoints.length?Math.min(...shellOuterPoints.map(p=>p.x)):0;
+  text('TEXT', titleX, fy(titleCadY), 0.4, `PROJECT ${project.name} / LEVEL ${level?.name ?? 'DEFAULT'} / ${project.frontage}x${project.depth}m`, `PROJECT / LEVEL_${levelId ?? 'DEFAULT'} / ${project.frontage}x${project.depth}m`);
 
   push(0, 'ENDSEC', 0, 'EOF');
   return new Blob([lines.join('\r\n')], { type: 'application/dxf;charset=us-ascii' });

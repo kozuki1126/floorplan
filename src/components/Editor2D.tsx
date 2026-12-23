@@ -4053,6 +4053,12 @@ function FixturePlanSymbol({ fixture, scale }: { fixture: Fixture; scale: number
     </g>;
   }
 
+  if (symbol === 'rice-cart-low') {
+    return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
+      <rect x={x+width*.035} y={y+depth*.035} width={width*.93} height={depth*.93} rx={markerRadius*.3}/>
+      <path d={`M ${x+width*.17} ${y+depth*.13} V ${y+depth*.055} H ${x+width*.83} V ${y+depth*.13}`} />
+    </g>;
+  }
   if (symbol === 'fryer-counter') {
     return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
       <rect x={x+width*.10} y={y+depth*.08} width={width*.8} height={depth*.66} rx={markerRadius*.3}/>

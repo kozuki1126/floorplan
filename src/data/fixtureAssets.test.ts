@@ -117,3 +117,10 @@ it('lists exact nominal empty-well fryer without operational certification',()=>
   expect(p.sourceNote).toContain('未認証');
   expect(resolveAssetRenderProfile(p.id)).toEqual({shapeKey:'fryer-counter',placementMode:'surface'});
 });
+
+it('lists CR-44 full handle envelope separately from the 100mm deck with no support permission',()=>{
+  const p=FIXTURE_ASSET_PRESETS.find(p=>p.id==='maruzen-cr44')!;
+  expect([p.kind,p.widthMm,p.depthMm,p.heightMm]).toEqual(['custom',450,450,150]);
+  expect(p.sourceNote).toContain('載置先対象外');
+  expect(resolveAssetRenderProfile(p.id)).toEqual({shapeKey:'rice-cart-low',placementMode:'floor'});
+});
