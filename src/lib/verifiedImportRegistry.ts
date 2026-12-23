@@ -19,6 +19,7 @@ export interface VerifiedNativeAsset extends VerifiedImportManifest {
 const refrigerator = { presetId: 'hoshizaki-hr75bt3', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 750, depth: 650, height: 1910 }), placementMode: 'floor' as const };
 const stove = { presetId: 'maruzen-m822e', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 600, depth: 320, height: 164 }), placementMode: 'surface' as const };
 const showcase = { presetId: 'hoshizaki-ssb48dt', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 485, depth: 450, height: 1410 }), placementMode: 'floor' as const };
+const mobileCounter = { presetId: 'storeexpress-61-809-53-2-white', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 900, depth: 450, height: 920 }), placementMode: 'floor' as const };
 const nordenOneLeaf = { presetId: 'ikea-norden-70422394-white-one-leaf', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 890, depth: 800, height: 740 }), placementMode: 'floor' as const };
 const ticA2 = { presetId: 'tanico-tic-a2cpi', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 300, depth: 450, height: 125 }), placementMode: 'surface' as const };
 const okamura63 = { presetId: 'okamura-63y6am-za75', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 1200, depth: 450, height: 2100 }), placementMode: 'floor' as const };
@@ -33,6 +34,10 @@ const teraoka104 = { presetId: 'teraoka-web3800p-g3-customer104', revision: '0.1
 const panasonicLX = { presetId: 'panasonic-cslx903d2', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 799, depth: 385, height: 295 }), placementMode: 'wall' as const };
 const common = { fidelity: Object.freeze({ dimensions: 'manufacturer-listing-verified' }), coordinateSystem: Object.freeze({ anchor: 'support-plane-centered' }) };
 const VERIFIED_NATIVE_ASSETS: readonly VerifiedNativeAsset[] = Object.freeze([
+  // Retail counter with fixed caster contact plane; independent geometry, no load/mobility certification.
+  Object.freeze({ ...common, ...mobileCounter, lod: 'near' as const, byteLength: 147636, sha256: '0ac46a5af954c0514caed114ce19b2eb97c172c440cce4e07a5cf5ca188d249e' }),
+  Object.freeze({ ...common, ...mobileCounter, lod: 'mid' as const, byteLength: 81352, sha256: '32a553deead200a6b7ab2435fbc3f6c80b66f1028ff19e107f5b48830c828aef' }),
+  Object.freeze({ ...common, ...mobileCounter, lod: 'far' as const, byteLength: 26924, sha256: 'a284a1c7aa6f357f0432caf12a2511cd9cce124a0d7110bdb05d7839fa339e76' }),
   // Fixed one-leaf deployed pose; no kinematic or load certification.
   Object.freeze({ ...common, ...nordenOneLeaf, lod: 'near' as const, byteLength: 154192, sha256: '79ee08f23fcfcc62286af46b508a9d78ce02db5b17e9eec0ca58b32f1ccbba52' }),
   Object.freeze({ ...common, ...nordenOneLeaf, lod: 'mid' as const, byteLength: 77384, sha256: '86a16c651b314a9679269869a095a6ba50860c7260f05c35884c813b4cf378d5' }),
