@@ -14,7 +14,7 @@ import { OBSTACLE_KINDS } from '../data/obstacles';
 import { pointInPolygon, shellPolygon, snapValue, zoneArea, zoneCentroid, zonePolygon } from '../lib/geometry';
 import { normalizeProjectFootprintV4, resolveFootprintSetV4 } from '../lib/projectFootprintV4';
 import { fixturePlacementBaseElevation, fixturePlacementMode } from '../lib/fixturePlacement';
-import { createGltfCompatibleMaterial } from '../lib/gltfMaterialCompatibility';
+import { createGltfCompatibleMaterial, exportDrawableDataTexture } from '../lib/gltfMaterialCompatibility';
 import { snapFixturePosition, snapRectPosition } from '../lib/magnetSnap';
 import { getAssetBlob } from '../lib/assetStore';
 import { authenticateVerifiedNativeAsset, type VerifiedNativeAsset } from '../lib/verifiedImportRegistry';
@@ -16329,10 +16329,28 @@ export function createGlbExportStaging(
   if (sourceObjects.length !== stagingObjects.length) throw new Error('3D export staging hierarchy mismatch.');
   const materialCache = new Map<THREE.Material, THREE.Material>();
   const materials = new Set<THREE.Material>();
+  const textureCopies = new Map<THREE.Texture, THREE.Texture>();
+  const drawable = (texture: THREE.Texture | null): THREE.Texture | null => {
+    if (!texture || !(texture instanceof THREE.DataTexture) || typeof document === 'undefined') return texture;
+    const existing = textureCopies.get(texture);
+    if (existing) return existing;
+    const copy = exportDrawableDataTexture(texture, () => document.createElement('canvas'));
+    textureCopies.set(texture, copy);
+    return copy;
+  };
   const exportMaterial = (base: THREE.Material) => {
     const existing = materialCache.get(base);
     if (existing) return existing;
     const cloned = createGltfCompatibleMaterial(base);
+    if (cloned instanceof THREE.MeshStandardMaterial) {
+      if (cloned.metalnessMap !== cloned.roughnessMap) {
+        cloned.metalnessMap = drawable(cloned.metalnessMap);
+        cloned.roughnessMap = drawable(cloned.roughnessMap);
+      }
+      // The r185 exporter may invert normal-map channels for meshes without tangents,
+      // using the same drawImage path. A canvas source preserves its pixel inputs.
+      cloned.normalMap = drawable(cloned.normalMap);
+    }
     cloned.opacity = Number(base.userData.cutawayBaseOpacity ?? base.opacity);
     cloned.depthWrite = Boolean(base.userData.cutawayBaseDepthWrite ?? base.depthWrite);
     cloned.transparent = Boolean(base.userData.cutawayBaseTransparent ?? base.transparent);
@@ -16370,6 +16388,8 @@ export function createGlbExportStaging(
       disposed = true;
       materials.forEach((material) => material.dispose());
       materials.clear();
+      textureCopies.forEach((texture) => texture.dispose());
+      textureCopies.clear();
       stagingRoot.clear();
     },
   };

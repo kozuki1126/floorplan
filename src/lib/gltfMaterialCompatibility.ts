@@ -64,3 +64,32 @@ export function createGltfCompatibleMaterial(base: THREE.Material): THREE.Materi
   material.needsUpdate = true;
   return material;
 }
+
+/** Three r185's separate metal/roughness and normal-map channel compositor uses drawImage, which
+ * does not accept DataTexture.image's { data, width, height } object.
+ * Convert only export-staging copies to actual canvases, keeping raw linear
+ * RGBA channel bytes, UV transform, and the authored source texture intact.
+ */
+export function exportDrawableDataTexture(
+  texture: THREE.Texture,
+  createCanvas: () => HTMLCanvasElement | OffscreenCanvas,
+): THREE.Texture {
+  if (!(texture instanceof THREE.DataTexture)) return texture;
+  const { data, width, height } = texture.image as { data: Uint8Array; width: number; height: number };
+  if (texture.format !== THREE.RGBAFormat || texture.type !== THREE.UnsignedByteType
+      || !(data instanceof Uint8Array) || !Number.isInteger(width) || !Number.isInteger(height)
+      || width <= 0 || height <= 0 || data.length !== width * height * 4) {
+    throw new Error('GLB書き出し: 未対応の金属度/粗さ/法線データテクスチャ形式です');
+  }
+  const canvas = createCanvas();
+  canvas.width = width; canvas.height = height;
+  const context = canvas.getContext('2d') as CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D | null;
+  if (!context) throw new Error('GLB書き出し: テクスチャ変換用Canvasを利用できません');
+  const pixels = context.createImageData(width, height);
+  pixels.data.set(data);
+  context.putImageData(pixels, 0, 0);
+  const copy = new THREE.Texture().copy(texture);
+  // Texture.copy shares source; replace the source object, not its image property.
+  copy.source = new THREE.Source(canvas);
+  return copy;
+}
