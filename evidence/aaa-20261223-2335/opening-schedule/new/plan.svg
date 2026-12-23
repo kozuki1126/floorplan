@@ -1,0 +1,370 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 1400 990" font-family="'Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif" data-sheet-size="A3-landscape" data-drafting-profile="jis-aligned" data-drawing-profile="a3-jis-plan" data-project-id="qa-cafe-1450" data-level-id="level_ground" data-drawing-number="FP-01" data-schema-version="4" data-document-revision="2026-12-23T14:38:49.321Z" data-drawing-identity="floorplan:qa-cafe-1450:level:level_ground:profile:a3-jis-plan" data-scale-mode="jis" data-scale-denominator="50" data-scale-label="1:50" data-scale-svg-units-per-meter="66.666667" data-physical-mm-per-meter="20.000000" data-dimension-unit="mm" data-layout="wide-with-schedule" data-vertical-diagnostic-count="0">
+<title>カフェ厨房・客席 UI検証プラン 2D平面図</title>
+<desc>縮尺付きの店舗平面図。対象階1階。ゾーン4件、什器21件、壁3件、開口1件、天井0件、垂直動線0件、無効垂直動線0件、障害物0件。</desc>
+<metadata data-role="drawing-output-contract">{&quot;profile&quot;:&quot;JIS-aligned architectural concept drawing&quot;,&quot;drawingProfile&quot;:&quot;a3-jis-plan&quot;,&quot;projectId&quot;:&quot;qa-cafe-1450&quot;,&quot;levelId&quot;:&quot;level_ground&quot;,&quot;drawingNumber&quot;:&quot;FP-01&quot;,&quot;schemaVersion&quot;:4,&quot;revision&quot;:&quot;2026-12-23T14:38:49.321Z&quot;,&quot;stableIdentity&quot;:&quot;floorplan:qa-cafe-1450:level:level_ground:profile:a3-jis-plan&quot;,&quot;primaryReference&quot;:&quot;JIS A 0150:1999&quot;,&quot;crossReferences&quot;:[&quot;JIS Z 8310:2010&quot;,&quot;JIS Z 8311:1998&quot;,&quot;JIS Z 8317-1:2008&quot;],&quot;supplementaryReference&quot;:&quot;JIS B 0001:2019 (mechanical drafting scope only)&quot;,&quot;conformityClaim&quot;:&quot;not-certified&quot;,&quot;sheet&quot;:&quot;A3 landscape&quot;,&quot;widthMm&quot;:420,&quot;heightMm&quot;:297,&quot;scale&quot;:&quot;1:50&quot;,&quot;dimensionUnit&quot;:&quot;mm&quot;,&quot;printCondition&quot;:&quot;A3 100%&quot;}</metadata>
+<defs>
+<clipPath id="plan-shell-clip"><path d="M 153.66666666666663 137.83333333333331 L 820.3333333333334 137.83333333333331 L 820.3333333333334 637.8333333333334 L 153.66666666666663 637.8333333333334 Z" fill-rule="evenodd" clip-rule="evenodd"/></clipPath>
+<pattern id="plan-blocked-hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="#7d8385" fill-opacity="0.42"/><line x1="0" y1="0" x2="0" y2="12" stroke="#353b3d" stroke-width="3"/></pattern>
+<pattern id="plan-ceiling-hatch" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M -3 3 L 3 -3 M 0 14 L 14 0 M 11 17 L 17 11" stroke="#526b79" stroke-opacity="0.38" stroke-width="1.35"/><circle cx="7" cy="7" r="1.15" fill="#526b79" fill-opacity="0.28"/></pattern>
+<pattern id="plan-void-hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#f7f9f8"/><line x1="0" y1="0" x2="0" y2="10" stroke="#9ca9a4" stroke-opacity="0.5" stroke-width="1.2"/></pattern>
+<pattern id="plan-retired-footprint-hatch" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#eef1ef" fill-opacity="0.72"/><path d="M 0 6 H 12 M 6 0 V 12" stroke="#758680" stroke-opacity="0.32" stroke-width="0.8"/><circle cx="6" cy="6" r="1.35" fill="#758680" fill-opacity="0.62"/></pattern>
+<marker id="plan-dim-arrow" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto-start-reverse" markerUnits="strokeWidth"><path d="M 7 0 L 0 3.5 L 7 7 z" fill="#5c746b"/></marker>
+</defs>
+<rect width="1400" height="990" fill="#fcfbf7"/>
+<path data-role="footprint-floor" d="M 153.66666666666663 137.83333333333331 L 820.3333333333334 137.83333333333331 L 820.3333333333334 637.8333333333334 L 153.66666666666663 637.8333333333334 Z" fill="#f6f3ea" fill-rule="evenodd" stroke="none"/>
+<g id="underlays" clip-path="url(#plan-shell-clip)">
+</g>
+<g stroke="#d8d5c9" stroke-width="0.7" clip-path="url(#plan-shell-clip)">
+<line x1="153.66666666666663" y1="137.83333333333331" x2="153.66666666666663" y2="637.8333333333334"/>
+<line x1="220.33333333333331" y1="137.83333333333331" x2="220.33333333333331" y2="637.8333333333334"/>
+<line x1="287" y1="137.83333333333331" x2="287" y2="637.8333333333334"/>
+<line x1="353.66666666666663" y1="137.83333333333331" x2="353.66666666666663" y2="637.8333333333334"/>
+<line x1="420.3333333333333" y1="137.83333333333331" x2="420.3333333333333" y2="637.8333333333334"/>
+<line x1="487" y1="137.83333333333331" x2="487" y2="637.8333333333334"/>
+<line x1="553.6666666666666" y1="137.83333333333331" x2="553.6666666666666" y2="637.8333333333334"/>
+<line x1="620.3333333333333" y1="137.83333333333331" x2="620.3333333333333" y2="637.8333333333334"/>
+<line x1="687" y1="137.83333333333331" x2="687" y2="637.8333333333334"/>
+<line x1="753.6666666666666" y1="137.83333333333331" x2="753.6666666666666" y2="637.8333333333334"/>
+<line x1="820.3333333333334" y1="137.83333333333331" x2="820.3333333333334" y2="637.8333333333334"/>
+<line x1="153.66666666666663" y1="137.83333333333331" x2="820.3333333333334" y2="137.83333333333331"/>
+<line x1="153.66666666666663" y1="204.5" x2="820.3333333333334" y2="204.5"/>
+<line x1="153.66666666666663" y1="271.16666666666663" x2="820.3333333333334" y2="271.16666666666663"/>
+<line x1="153.66666666666663" y1="337.8333333333333" x2="820.3333333333334" y2="337.8333333333333"/>
+<line x1="153.66666666666663" y1="404.5" x2="820.3333333333334" y2="404.5"/>
+<line x1="153.66666666666663" y1="471.1666666666667" x2="820.3333333333334" y2="471.1666666666667"/>
+<line x1="153.66666666666663" y1="537.8333333333333" x2="820.3333333333334" y2="537.8333333333333"/>
+<line x1="153.66666666666663" y1="604.5" x2="820.3333333333334" y2="604.5"/>
+</g>
+<polygon data-print-zone-kind="kitchen" points="170.3333333333333,154.49999999999997 607,154.49999999999997 607,361.16666666666663 170.3333333333333,361.16666666666663" fill="#c76f5c" fill-opacity="0.55" stroke="#4c5a52" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon data-print-zone-kind="service" points="620.3333333333333,154.49999999999997 803.6666666666666,154.49999999999997 803.6666666666666,361.16666666666663 620.3333333333333,361.16666666666663" fill="#7fb7a8" fill-opacity="0.55" stroke="#4c5a52" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon data-print-zone-kind="dining" points="170.3333333333333,374.5 663.6666666666667,374.5 663.6666666666667,621.1666666666667 170.3333333333333,621.1666666666667" fill="#e7a977" fill-opacity="0.55" stroke="#4c5a52" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon data-print-zone-kind="entrance" points="677,497.83333333333337 803.6666666666666,497.83333333333337 803.6666666666666,621.1666666666667 677,621.1666666666667" fill="#7fb7a8" fill-opacity="0.55" stroke="#4c5a52" stroke-width="1.6" stroke-linejoin="round"/>
+<g id="fixtures" stroke="#4a443a" stroke-width="1.2" stroke-linejoin="round">
+<polygon points="236.99999999999997,217.83333333333331 186.99999999999997,217.83333333333331 186.99999999999994,174.5 236.99999999999997,174.5" fill="#8fb7c9" fill-opacity="0.88" stroke="#4a443a" data-fixture-id="fix_mxzn58tb_32erx" data-fixture-kind="fridge" data-fixture-placement="floor" data-xy-anchor="unrotated-top-left" data-plan-axes="x-right-y-down" data-registered-width-mm="750" data-registered-depth-mm="650" data-plan-x-min-mm="500" data-plan-y-min-mm="550" data-plan-x-width-mm="750" data-plan-y-width-mm="650"/>
+<line x1="222.99999999999997" y1="213.83333333333331" x2="200.99999999999997" y2="213.83333333333331" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1.5"/>
+<g transform="rotate(180 211.99999999999997 196.16666666666666)" fill="none" stroke="#26312d" stroke-opacity="0.68" stroke-width="0.8">
+<line x1="211.99999999999997" y1="180.56666666666666" x2="211.99999999999997" y2="211.76666666666668"/>
+</g>
+<polygon points="357,214.5 256.99999999999994,214.5 256.99999999999994,174.5 357,174.5" fill="#9ca4a6" fill-opacity="0.88" stroke="#4a443a" data-fixture-id="fix_mxzo9jos_3c7w6" data-fixture-kind="shelf" data-fixture-placement="floor" data-xy-anchor="unrotated-top-left" data-plan-axes="x-right-y-down" data-registered-width-mm="1500" data-registered-depth-mm="600" data-plan-x-min-mm="1550" data-plan-y-min-mm="550" data-plan-x-width-mm="1500" data-plan-y-width-mm="600"/>
+<line x1="329" y1="210.5" x2="284.99999999999994" y2="210.5" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1.5"/>
+<g transform="rotate(180 307 194.5)" fill="none" stroke="#26312d" stroke-opacity="0.68" stroke-width="0.8">
+<line x1="262.6" y1="188.1" x2="351.4" y2="188.1"/>
+<line x1="262.6" y1="200.9" x2="351.4" y2="200.9"/>
+<line x1="269" y1="180.1" x2="269" y2="208.9"/>
+<line x1="345" y1="180.1" x2="345" y2="208.9"/>
+</g>
+<polygon points="497,214.5 377,214.5 377,174.5 497,174.5" fill="#a0a8a7" fill-opacity="0.88" stroke="#4a443a" data-fixture-id="fix_mxzo9kaz_4faq7" data-fixture-kind="counter" data-fixture-placement="floor" data-xy-anchor="unrotated-top-left" data-plan-axes="x-right-y-down" data-registered-width-mm="1800" data-registered-depth-mm="600" data-plan-x-min-mm="3350" data-plan-y-min-mm="550" data-plan-x-width-mm="1800" data-plan-y-width-mm="600"/>
+<line x1="463.4" y1="210.5" x2="410.59999999999997" y2="210.5" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1.5"/>
+<g transform="rotate(180 437 194.5)" fill="none" stroke="#26312d" stroke-opacity="0.68" stroke-width="0.8">
+<rect x="382.6" y="180.1" width="108.80000000000001" height="28.799999999999997"/>
+<line x1="437" y1="180.1" x2="437" y2="208.9"/>
+</g>
+<polygon points="597,214.5 517,214.5 517,174.5 597,174.5" fill="#9aa9a8" fill-opacity="0.88" stroke="#4a443a" data-fixture-id="ground_sink" data-fixture-kind="sink" data-fixture-placement="floor" data-xy-anchor="unrotated-top-left" data-plan-axes="x-right-y-down" data-registered-width-mm="1200" data-registered-depth-mm="600" data-plan-x-min-mm="5450" data-plan-y-min-mm="550" data-plan-x-width-mm="1200" data-plan-y-width-mm="600"/>
+<line x1="574.6" y1="210.5" x2="539.4" y2="210.5" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1.5"/>
+<g transform="rotate(180 557 194.5)" fill="none" stroke="#26312d" stroke-opacity="0.68" stroke-width="0.8">
+<rect x="522.6" y="180.1" width="68.8" height="28.799999999999997" rx="5.6000000000000005"/>
+<circle cx="557" cy="194.5" r="2.2"/>
+</g>
+<polygon points="759.3333333333333,257.83333333333337 727,257.83333333333337 727,227.83333333333331 759.3333333333333,227.83333333333331" fill="#73a8c4" fill-opacity="0.88" stroke="#4a443a" data-fixture-id="fix_mxznqw8r_31ufo" data-fixture-kind="fridge" data-fixture-placement="floor" data-xy-anchor="unrotated-top-left" data-plan-axes="x-right-y-down" data-registered-width-mm="485" data-registered-depth-mm="450" data-plan-x-min-mm="8600" data-plan-y-min-mm="1350" data-plan-x-width-mm="485" data-plan-y-width-mm="450"/>
+<line x1="750.28" y1="253.83333333333334" x2="736.0533333333333" y2="253.83333333333334" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1.5"/>
+<g transform="rotate(180 743.1666666666666 242.83333333333331)" fill="none" stroke="#26312d" stroke-opacity="0.68" stroke-width="0.8">
+<line x1="743.1666666666666" y1="232.0333333333333" x2="743.1666666666666" y2="253.63333333333333"/>
+</g>
+<polygon points="223.66666666666663,422.1666666666667 297,422.1666666666667 297,466.83333333333337 223.66666666666663,466.83333333333337" fill="#282828" fill-opacity="0.88" stroke="#4a443a" data-fixture-id="fix_mxzqdw8w_3h988" data-fixture-kind="table4" data-fixture-placement="floor" data-xy-anchor="unrotated-top-left" data-plan-axes="x-right-y-down" data-registered-width-mm="1100" data-registered-depth-mm="670" data-plan-x-min-mm="1050" data-plan-y-min-mm="4265" data-plan-x-width-mm="1100" data-plan-y-width-mm="670"/>
+<line x1="244.19999999999996" y1="426.1666666666667" x2="276.46666666666664" y2="426.1666666666667" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1.5"/>
+<g transform="rotate(0 260.3333333333333 444.5)" fill="none" stroke="#26312d" stroke-opacity="0.68" stroke-width="0.8">
+<rect data-role="fixture-table-only-top" data-fixture-id="fix_mxzqdw8w_3h988" x="224.66666666666663" y="423.1666666666667" width="71.33333333333334" height="42.66666666666667" rx="1"/>
+</g>
+<polygon points="420.33333333333326,417.83333333333337 500.33333333333326,417.83333333333337 500.33333333333326,471.16666666666674 420.33333333333326,471.16666666666674" fill="#a97e52" fill-opacity="0.88" stroke="#4a443a" data-fixture-id="qa-table1" data-fixture-kind="table4" data-fixture-placement="floor" data-xy-anchor="unrotated-top-left" data-plan-axes="x-right-y-down" data-registered-width-mm="1200" data-registered-depth-mm="800" data-plan-x-min-mm="4000" data-plan-y-min-mm="4200" data-plan-x-width-mm="1200" data-plan-y-width-mm="800"/>
+<line x1="442.7333333333333" y1="421.83333333333337" x2="477.93333333333334" y2="421.83333333333337" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1.5"/>
+<g transform="rotate(0 460.3333333333333 444.50000000000006)" fill="none" stroke="#26312d" stroke-opacity="0.68" stroke-width="0.8">
+<rect x="433.1333333333333" y="427.4333333333334" width="54.400000000000006" height="34.13333333333334" rx="6.400000000000001"/>
+<rect data-role="fixture-bundled-seat" x="422.7833333333333" y="435.9666666666667" width="11.200000000000001" height="17.06666666666667" rx="2"/>
+<rect data-role="fixture-bundled-seat" x="486.68333333333334" y="435.9666666666667" width="11.200000000000001" height="17.06666666666667" rx="2"/>
+<rect data-role="fixture-bundled-seat" x="449.1333333333333" y="420.28333333333336" width="22.400000000000002" height="7.466666666666669" rx="2"/>
+<rect data-role="fixture-bundled-seat" x="449.1333333333333" y="461.2500000000001" width="22.400000000000002" height="7.466666666666669" rx="2"/>
+</g>
+<polygon points="220.33333333333331,537.8333333333333 300.3333333333333,537.8333333333333 300.3333333333333,591.1666666666667 220.33333333333331,591.1666666666667" fill="#a97e52" fill-opacity="0.88" stroke="#4a443a" data-fixture-id="qa-table2" data-fixture-kind="table4" data-fixture-placement="floor" data-xy-anchor="unrotated-top-left" data-plan-axes="x-right-y-down" data-registered-width-mm="1200" data-registered-depth-mm="800" data-plan-x-min-mm="1000" data-plan-y-min-mm="6000" data-plan-x-width-mm="1200" data-plan-y-width-mm="800"/>
+<line x1="242.7333333333333" y1="541.8333333333334" x2="277.9333333333333" y2="541.8333333333334" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1.5"/>
+<g transform="rotate(0 260.3333333333333 564.4999999999999)" fill="none" stroke="#26312d" stroke-opacity="0.68" stroke-width="0.8">
+<rect x="233.13333333333333" y="547.4333333333333" width="54.400000000000006" height="34.13333333333334" rx="6.400000000000001"/>
+<rect data-role="fixture-bundled-seat" x="222.7833333333333" y="555.9666666666666" width="11.200000000000001" height="17.06666666666667" rx="2"/>
+<rect data-role="fixture-bundled-seat" x="286.68333333333334" y="555.9666666666666" width="11.200000000000001" height="17.06666666666667" rx="2"/>
+<rect data-role="fixture-bundled-seat" x="249.13333333333333" y="540.2833333333333" width="22.400000000000002" height="7.466666666666669" rx="2"/>
+<rect data-role="fixture-bundled-seat" x="249.13333333333333" y="581.2499999999999" width="22.400000000000002" height="7.466666666666669" rx="2"/>
+</g>
+<polygon points="420.33333333333326,537.8333333333333 500.33333333333326,537.8333333333333 500.33333333333326,591.1666666666667 420.33333333333326,591.1666666666667" fill="#a97e52" fill-opacity="0.88" stroke="#4a443a" data-fixture-id="qa-table3" data-fixture-kind="table4" data-fixture-placement="floor" data-xy-anchor="unrotated-top-left" data-plan-axes="x-right-y-down" data-registered-width-mm="1200" data-registered-depth-mm="800" data-plan-x-min-mm="4000" data-plan-y-min-mm="6000" data-plan-x-width-mm="1200" data-plan-y-width-mm="800"/>
+<line x1="442.7333333333333" y1="541.8333333333334" x2="477.93333333333334" y2="541.8333333333334" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1.5"/>
+<g transform="rotate(0 460.3333333333333 564.4999999999999)" fill="none" stroke="#26312d" stroke-opacity="0.68" stroke-width="0.8">
+<rect x="433.1333333333333" y="547.4333333333333" width="54.400000000000006" height="34.13333333333334" rx="6.400000000000001"/>
+<rect data-role="fixture-bundled-seat" x="422.7833333333333" y="555.9666666666666" width="11.200000000000001" height="17.06666666666667" rx="2"/>
+<rect data-role="fixture-bundled-seat" x="486.68333333333334" y="555.9666666666666" width="11.200000000000001" height="17.06666666666667" rx="2"/>
+<rect data-role="fixture-bundled-seat" x="449.1333333333333" y="540.2833333333333" width="22.400000000000002" height="7.466666666666669" rx="2"/>
+<rect data-role="fixture-bundled-seat" x="449.1333333333333" y="581.2499999999999" width="22.400000000000002" height="7.466666666666669" rx="2"/>
+</g>
+<polygon points="642.5384194837694,275.0424564935339 722.2704848610402,335.3980506888911 698.1282471828973,367.29087683979935 618.3961818056266,306.9352826444423" fill="#967c61" fill-opacity="0.88" stroke="#4a443a" data-fixture-id="qa-service-table" data-fixture-kind="counter" data-fixture-placement="floor" data-xy-anchor="unrotated-top-left" data-plan-axes="x-right-y-down" data-registered-width-mm="1500" data-registered-depth-mm="600" data-plan-x-min-mm="6971" data-plan-y-min-mm="2058" data-plan-x-width-mm="1558" data-plan-y-width-mm="1384"/>
+<line x1="662.4491740215909" y1="295.1313054833248" x2="697.5312827875902" y2="321.6877669292819" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1.5"/>
+<g transform="rotate(37.125 670.3333333333333 321.16666666666663)" fill="none" stroke="#26312d" stroke-opacity="0.68" stroke-width="0.8">
+<rect x="625.9333333333333" y="306.76666666666665" width="88.8" height="28.799999999999997"/>
+<line x1="670.3333333333333" y1="306.76666666666665" x2="670.3333333333333" y2="335.5666666666666"/>
+</g>
+<polygon points="247.33333333333331,473.5 273.3333333333333,473.5 273.3333333333333,504.83333333333337 247.33333333333331,504.83333333333337" fill="#292929" fill-opacity="0.88" stroke="#4a443a" data-fixture-id="qa-exact-chair" data-fixture-kind="chair" data-fixture-placement="floor" data-xy-anchor="unrotated-top-left" data-plan-axes="x-right-y-down" data-registered-width-mm="390" data-registered-depth-mm="470" data-plan-x-min-mm="1405" data-plan-y-min-mm="5035" data-plan-x-width-mm="390" data-plan-y-width-mm="470"/>
+<line x1="254.6133333333333" y1="477.50000000000006" x2="266.0533333333333" y2="477.50000000000006" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1.5"/>
+<g transform="rotate(0 260.3333333333333 489.1666666666667)" fill="none" stroke="#26312d" stroke-opacity="0.68" stroke-width="0.8">
+<rect data-role="fixture-chair-seat" data-fixture-id="qa-exact-chair" x="250.97333333333333" y="477.14" width="18.720000000000002" height="24.05333333333333" rx="2.6000000000000005"/>
+<line data-role="fixture-chair-back" x1="250.97333333333333" y1="501.1933333333333" x2="269.6933333333333" y2="501.1933333333333" stroke-width="1.3"/>
+</g>
+<polygon points="276.3333333333333,415.5 244.33333333333331,415.5 244.33333333333331,380.83333333333337 276.3333333333333,380.83333333333337" fill="#554e45" fill-opacity="0.88" stroke="#4a443a" data-fixture-id="qa-standalone-chair0" data-fixture-kind="chair" data-fixture-placement="floor" data-xy-anchor="unrotated-top-left" data-plan-axes="x-right-y-down" data-registered-width-mm="480" data-registered-depth-mm="520" data-plan-x-min-mm="1360" data-plan-y-min-mm="3645" data-plan-x-width-mm="480" data-plan-y-width-mm="520"/>
+<line x1="267.37333333333333" y1="411.50000000000006" x2="253.2933333333333" y2="411.50000000000006" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1.5"/>
+<g transform="rotate(180 260.3333333333333 398.1666666666667)" fill="none" stroke="#26312d" stroke-opacity="0.68" stroke-width="0.8">
+<rect data-role="fixture-chair-seat" data-fixture-id="qa-standalone-chair0" x="248.8133333333333" y="385.3133333333334" width="23.04" height="25.70666666666667" rx="3.2"/>
+<line data-role="fixture-chair-back" x1="248.8133333333333" y1="411.02000000000004" x2="271.8533333333333" y2="411.02000000000004" stroke-width="1.3"/>
+</g>
+<polygon points="216.99999999999997,428.49999999999994 216.99999999999997,460.5 182.3333333333333,460.5 182.3333333333333,428.49999999999994" fill="#554e45" fill-opacity="0.88" stroke="#4a443a" data-fixture-id="qa-standalone-chair1" data-fixture-kind="chair" data-fixture-placement="floor" data-xy-anchor="unrotated-top-left" data-plan-axes="x-right-y-down" data-registered-width-mm="480" data-registered-depth-mm="520" data-plan-x-min-mm="430" data-plan-y-min-mm="4360" data-plan-x-width-mm="520" data-plan-y-width-mm="480"/>
+<line x1="212.99999999999994" y1="437.46" x2="212.99999999999994" y2="451.53999999999996" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1.5"/>
+<g transform="rotate(90 199.66666666666663 444.5)" fill="none" stroke="#26312d" stroke-opacity="0.68" stroke-width="0.8">
+<rect data-role="fixture-chair-seat" data-fixture-id="qa-standalone-chair1" x="188.14666666666662" y="431.6466666666667" width="23.04" height="25.70666666666667" rx="3.2"/>
+<line data-role="fixture-chair-back" x1="188.14666666666662" y1="457.35333333333335" x2="211.18666666666664" y2="457.35333333333335" stroke-width="1.3"/>
+</g>
+<polygon points="303.66666666666663,460.5 303.66666666666663,428.49999999999994 338.33333333333326,428.49999999999994 338.33333333333326,460.5" fill="#554e45" fill-opacity="0.88" stroke="#4a443a" data-fixture-id="qa-standalone-chair2" data-fixture-kind="chair" data-fixture-placement="floor" data-xy-anchor="unrotated-top-left" data-plan-axes="x-right-y-down" data-registered-width-mm="480" data-registered-depth-mm="520" data-plan-x-min-mm="2250" data-plan-y-min-mm="4360" data-plan-x-width-mm="520" data-plan-y-width-mm="480"/>
+<line x1="307.66666666666663" y1="451.53999999999996" x2="307.66666666666663" y2="437.46" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1.5"/>
+<g transform="rotate(270 321 444.5)" fill="none" stroke="#26312d" stroke-opacity="0.68" stroke-width="0.8">
+<rect data-role="fixture-chair-seat" data-fixture-id="qa-standalone-chair2" x="309.48" y="431.6466666666667" width="23.04" height="25.70666666666667" rx="3.2"/>
+<line data-role="fixture-chair-back" x1="309.48" y1="457.35333333333335" x2="332.52" y2="457.35333333333335" stroke-width="1.3"/>
+</g>
+<polygon points="668.1691050426913,304.14352867694527 687.3048007332362,318.628871283831 672.4975616239753,338.1898046563881 653.3618659334304,323.70446204950235" fill="#536f93" fill-opacity="0.88" stroke="#4a443a" data-fixture-id="fix_mxzs17sp_19kiyi" data-fixture-kind="register" data-fixture-placement="surface" data-xy-anchor="unrotated-top-left" data-plan-axes="x-right-y-down" data-registered-width-mm="360" data-registered-depth-mm="368" data-plan-x-min-mm="7495" data-plan-y-min-mm="2495" data-plan-x-width-mm="509" data-plan-y-width-mm="511" data-surface-support-id="qa-service-table" data-surface-support-status="grounded" data-reference-fl-base-mm="950"/>
+<line x1="671.1128760682296" y1="311.38870722196407" x2="679.5325821720694" y2="317.7622579689938" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1.5"/>
+<g transform="rotate(37.125 670.3333333333334 321.16666666666663)" fill="none" stroke="#26312d" stroke-opacity="0.68" stroke-width="0.8">
+<rect x="663.6133333333333" y="313.8066666666667" width="13.440000000000001" height="9.813333333333334" rx="2"/>
+<line x1="670.3333333333334" y1="323.62" x2="670.3333333333334" y2="328.52666666666664"/>
+</g>
+<polygon points="513.6666666666666,171.49999999999997 460.4,171.5 460.4,145.83333333333331 513.6666666666666,145.83333333333331" fill="#e8eceb" fill-opacity="0.18" stroke="#4a443a" stroke-dasharray="5 3" data-fixture-id="fix_mxzt58el_1hngvh" data-fixture-kind="aircon" data-fixture-placement="wall" data-xy-anchor="unrotated-top-left" data-plan-axes="x-right-y-down" data-registered-width-mm="799" data-registered-depth-mm="385" data-plan-x-min-mm="4601" data-plan-y-min-mm="120" data-plan-x-width-mm="799" data-plan-y-width-mm="385" data-projection-purpose="wall-mounted" data-wall-host-id="qa-back-wall" data-wall-host-status="valid" data-reference-fl-base-mm="2300"/>
+<line x1="498.75199999999995" y1="167.49999999999997" x2="475.31466666666665" y2="167.49999999999997" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1.5"/>
+<g transform="rotate(180 487.0333333333333 158.66666666666666)" fill="none" stroke="#26312d" stroke-opacity="0.68" stroke-width="0.8">
+<rect x="463.99333333333334" y="149.42666666666665" width="46.080000000000005" height="18.48"/>
+<line x1="463.99333333333334" y1="149.42666666666665" x2="487.0333333333333" y2="158.66666666666666"/>
+<line x1="510.07333333333327" y1="149.42666666666665" x2="487.0333333333333" y2="158.66666666666666"/>
+<line x1="463.99333333333334" y1="167.90666666666664" x2="487.0333333333333" y2="158.66666666666666"/>
+<line x1="510.07333333333327" y1="167.90666666666664" x2="487.0333333333333" y2="158.66666666666666"/>
+</g>
+<polygon points="697,204.49999999999997 617,204.5 617,174.5 697,174.49999999999997" fill="#73a8c4" fill-opacity="0.88" stroke="#4a443a" data-fixture-id="qa-rts" data-fixture-kind="fridge" data-fixture-placement="floor" data-xy-anchor="unrotated-top-left" data-plan-axes="x-right-y-down" data-registered-width-mm="1200" data-registered-depth-mm="450" data-plan-x-min-mm="6950" data-plan-y-min-mm="550" data-plan-x-width-mm="1200" data-plan-y-width-mm="450"/>
+<line x1="674.6" y1="200.5" x2="639.4" y2="200.5" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1.5"/>
+<g transform="rotate(180 657 189.5)" fill="none" stroke="#26312d" stroke-opacity="0.68" stroke-width="0.8">
+<line x1="657" y1="178.7" x2="657" y2="200.3"/>
+</g>
+<polygon points="765.3333333333333,416.16666666666663 765.3333333333333,496.16666666666663 735.3333333333333,496.16666666666663 735.3333333333333,416.16666666666663" fill="#d6d8d2" fill-opacity="0.88" stroke="#4a443a" data-fixture-id="qa-okamura" data-fixture-kind="shelf" data-fixture-placement="floor" data-xy-anchor="unrotated-top-left" data-plan-axes="x-right-y-down" data-registered-width-mm="1200" data-registered-depth-mm="450" data-plan-x-min-mm="8725" data-plan-y-min-mm="4175" data-plan-x-width-mm="450" data-plan-y-width-mm="1200"/>
+<line x1="761.3333333333333" y1="438.5666666666666" x2="761.3333333333333" y2="473.76666666666665" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1.5"/>
+<g transform="rotate(90 750.3333333333333 456.1666666666667)" fill="none" stroke="#26312d" stroke-opacity="0.68" stroke-width="0.8">
+<line x1="714.5333333333333" y1="451.3666666666667" x2="786.1333333333332" y2="451.3666666666667"/>
+<line x1="714.5333333333333" y1="460.9666666666667" x2="786.1333333333332" y2="460.9666666666667"/>
+<line x1="719.9333333333333" y1="445.3666666666667" x2="719.9333333333333" y2="466.9666666666667"/>
+<line x1="780.7333333333332" y1="445.3666666666667" x2="780.7333333333332" y2="466.9666666666667"/>
+</g>
+<polygon points="447,209.5 426.99999999999994,209.5 426.99999999999994,179.5 447,179.5" fill="#4f5255" fill-opacity="0.88" stroke="#4a443a" data-fixture-id="qa-tic-a2" data-fixture-kind="stove" data-fixture-placement="surface" data-xy-anchor="unrotated-top-left" data-plan-axes="x-right-y-down" data-registered-width-mm="300" data-registered-depth-mm="450" data-plan-x-min-mm="4100" data-plan-y-min-mm="625" data-plan-x-width-mm="300" data-plan-y-width-mm="450" data-surface-support-id="fix_mxzo9kaz_4faq7" data-surface-support-status="grounded" data-reference-fl-base-mm="850"/>
+<line x1="441.4" y1="205.5" x2="432.59999999999997" y2="205.5" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1.5"/>
+<g transform="rotate(180 436.99999999999994 194.5)" fill="none" stroke="#26312d" stroke-opacity="0.68" stroke-width="0.8">
+<circle cx="432.99999999999994" cy="189.1" r="2"/>
+<circle cx="432.99999999999994" cy="200.5" r="2"/>
+<circle cx="440.99999999999994" cy="189.1" r="2"/>
+<circle cx="440.99999999999994" cy="200.5" r="2"/>
+</g>
+<polygon points="673.5999999999999,363.5 620.3333333333333,363.5 620.3333333333333,337.8333333333333 673.5999999999999,337.8333333333333" fill="#e8eceb" fill-opacity="0.18" stroke="#4a443a" stroke-dasharray="5 3" data-fixture-id="qa-unverified-wall-projection" data-fixture-kind="aircon" data-fixture-placement="wall" data-xy-anchor="unrotated-top-left" data-plan-axes="x-right-y-down" data-registered-width-mm="799" data-registered-depth-mm="385" data-plan-x-min-mm="7000" data-plan-y-min-mm="3000" data-plan-x-width-mm="799" data-plan-y-width-mm="385" data-projection-purpose="wall-mounted" data-wall-host-id="" data-wall-host-status="needs-review"/>
+<line x1="658.6853333333333" y1="359.5" x2="635.248" y2="359.5" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1.5"/>
+<g transform="rotate(180 646.9666666666666 350.66666666666663)" fill="none" stroke="#26312d" stroke-opacity="0.68" stroke-width="0.8">
+<rect x="623.9266666666666" y="341.4266666666666" width="46.080000000000005" height="18.48"/>
+<line x1="623.9266666666666" y1="341.4266666666666" x2="646.9666666666666" y2="350.66666666666663"/>
+<line x1="670.0066666666665" y1="341.4266666666666" x2="646.9666666666666" y2="350.66666666666663"/>
+<line x1="623.9266666666666" y1="359.90666666666664" x2="646.9666666666666" y2="350.66666666666663"/>
+<line x1="670.0066666666665" y1="359.90666666666664" x2="646.9666666666666" y2="350.66666666666663"/>
+</g>
+<polygon points="580.1691050426913,483.0768620102786 599.3048007332362,497.56220461716435 584.4975616239753,517.1231379897215 565.3618659334304,502.6377953828357" fill="#536f93" fill-opacity="0.88" stroke="#4a443a" data-fixture-id="qa-rotated-unverified-pos" data-fixture-kind="register" data-fixture-placement="surface" data-xy-anchor="unrotated-top-left" data-plan-axes="x-right-y-down" data-registered-width-mm="360" data-registered-depth-mm="368" data-plan-x-min-mm="6175" data-plan-y-min-mm="5179" data-plan-x-width-mm="509" data-plan-y-width-mm="511" data-surface-support-id="" data-surface-support-status="missing"/>
+<line x1="583.1128760682296" y1="490.32204055529746" x2="591.5325821720694" y2="496.69559130232716" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1.5"/>
+<g transform="rotate(37.125 582.3333333333333 500.09999999999997)" fill="none" stroke="#26312d" stroke-opacity="0.68" stroke-width="0.8">
+<rect x="575.6133333333332" y="492.74" width="13.440000000000001" height="9.813333333333334" rx="2"/>
+<line x1="582.3333333333333" y1="502.55333333333334" x2="582.3333333333333" y2="507.46"/>
+</g>
+</g>
+<g id="obstacles" stroke="#20262a" stroke-width="1.4">
+</g>
+<g id="walls" stroke-linecap="square" stroke-linejoin="miter">
+<polygon data-wall-id="qa-back-wall" data-wall-segment="0" data-phase="new" points="153.66666666666663,145.83333333333331 264.3333333333333,145.83333333333331 264.3333333333333,137.83333333333331 153.66666666666663,137.83333333333331" fill="#dfe6e1" fill-opacity="0.94" stroke="#31433d" stroke-width="1.65"><title>背面壁（表示検証） · 新設 · t=120mm</title></polygon>
+<line data-role="wall-centerline" x1="153.66666666666663" y1="141.83333333333331" x2="264.3333333333333" y2="141.83333333333331" stroke="#31433d" stroke-opacity="0.42" stroke-width="0.85" stroke-dasharray="5 4"/>
+<polygon data-wall-id="qa-back-wall" data-wall-segment="1" data-phase="new" points="344.33333333333337,145.83333333333331 816.3333333333333,145.83333333333331 816.3333333333333,137.83333333333331 344.33333333333337,137.83333333333331" fill="#dfe6e1" fill-opacity="0.94" stroke="#31433d" stroke-width="1.65"><title>背面壁（表示検証） · 新設 · t=120mm</title></polygon>
+<line data-role="wall-centerline" x1="344.33333333333337" y1="141.83333333333331" x2="816.3333333333333" y2="141.83333333333331" stroke="#31433d" stroke-opacity="0.42" stroke-width="0.85" stroke-dasharray="5 4"/>
+<polygon data-wall-id="qa-left-wall" data-wall-segment="0" data-phase="new" points="153.66666666666663,145.83333333333331 153.66666666666663,633.8333333333334 161.66666666666663,633.8333333333334 161.66666666666663,145.83333333333331" fill="#dfe6e1" fill-opacity="0.94" stroke="#31433d" stroke-width="1.65"><title>側壁（表示検証） · 新設 · t=120mm</title></polygon>
+<line data-role="wall-centerline" x1="157.66666666666663" y1="145.83333333333331" x2="157.66666666666663" y2="633.8333333333334" stroke="#31433d" stroke-opacity="0.42" stroke-width="0.85" stroke-dasharray="5 4"/>
+<polygon data-wall-id="qa-short-wall" data-wall-segment="0" data-phase="new" points="687,475.16666666666663 707,475.16666666666663 707,467.1666666666667 687,467.1666666666667" fill="#dfe6e1" fill-opacity="0.94" stroke="#31433d" stroke-width="1.65"><title>短い検証壁 · 新設 · t=120mm</title></polygon>
+<line data-role="wall-centerline" x1="687" y1="471.1666666666667" x2="707" y2="471.1666666666667" stroke="#31433d" stroke-opacity="0.42" stroke-width="0.85" stroke-dasharray="5 4"/>
+</g>
+<g id="openings" fill="none" stroke="#244a43" stroke-linecap="square" stroke-linejoin="round">
+<g data-opening-id="qa-elevation-window" data-opening-kind="window" data-opening-mark="W01" data-operation="fixed" data-opening-variant="window" data-handing="left" data-opens-toward="positive-normal" data-leaf-count="0">
+<title>W01 · 客席側自然採光用断熱複層ガラス固定窓東面一階・窓 · 1.20m</title>
+<line data-role="opening-gap" x1="264.3333333333333" y1="141.83333333333331" x2="344.33333333333337" y2="141.83333333333331" stroke="none"/>
+<line data-role="opening-jamb" data-jamb-index="0" x1="264.3333333333333" y1="137.0333333333333" x2="264.3333333333333" y2="146.63333333333333" stroke-width="1.8"/>
+<line data-role="opening-jamb" data-jamb-index="1" x1="344.33333333333337" y1="137.0333333333333" x2="344.33333333333337" y2="146.63333333333333" stroke-width="1.8"/>
+<line data-role="window-glazing" data-glazing-index="0" x1="264.3333333333333" y1="140.16666666666666" x2="344.33333333333337" y2="140.16666666666666" stroke="#337d91" stroke-width="1.2"/>
+<line data-role="window-glazing" data-glazing-index="1" x1="264.3333333333333" y1="141.83333333333331" x2="344.33333333333337" y2="141.83333333333331" stroke="#337d91" stroke-width="1.8"/>
+<line data-role="window-glazing" data-glazing-index="2" x1="264.3333333333333" y1="143.49999999999997" x2="344.33333333333337" y2="143.49999999999997" stroke="#337d91" stroke-width="1.2"/>
+</g>
+</g>
+<path data-role="footprint-shell-outline" d="M 153.66666666666663 137.83333333333331 L 820.3333333333334 137.83333333333331 L 820.3333333333334 637.8333333333334 L 153.66666666666663 637.8333333333334 Z" fill="none" fill-rule="evenodd" stroke="#2d3936" stroke-width="3" stroke-linejoin="round"/>
+<g id="facade-design-plan" data-role="facade-design-plan" data-facade-design-id="facade-design-01x298u1xb27ag" data-facade-revision="facade-revision-1fuvixz1a73owk" data-facade-assembly-id="facade-assembly:facade-design-01x298u1xb27ag:base" data-facade-storey-role="base" data-facade-canopy-count="1" data-facade-edge-id="facade-edge-1qynd5m1g34fkl" data-facade-footprint-set-id="fps_pzekdm1pn8fjo" data-facade-boundary-count="4" data-facade-courtyard-boundary-count="0" data-facade-material-preset="porcelain" data-facade-glass-type="neutral" data-facade-material-schedule-id="facade-material-schedule-17gapqw0nwlknj" data-facade-material-profile-ids="facade-pbr-v1:porcelain:panel,facade-pbr-v1:porcelain:frame,facade-pbr-v1:porcelain:accent,facade-pbr-v1:porcelain:glass:neutral,facade-pbr-v1:porcelain:gasket,facade-pbr-v1:porcelain:metal,facade-pbr-v1:porcelain:soffit" data-facade-sign-enabled="true" data-facade-sign-text="ATELIER TABLE" data-facade-sign-illumination="backlit" data-facade-sign-overflow="false" fill="none" stroke-linejoin="round">
+<metadata data-role="facade-material-signage-schedule">MATERIAL porcelain · GLASS neutral · SIGN ATELIER TABLE · backlit · H460mm</metadata>
+<line data-role="facade-envelope-edge" data-facade-elevation-id="facade-elevation-1ts63z51ey7v0y" data-facade-edge-id="facade-edge-1qynd5m1g34fkl" data-footprint-region-id="fpr_mjz57i1c53r4h" data-footprint-ring-id="fpring_outer_32wcy8tga43s" data-footprint-ring-role="outer" x1="820.3333333333334" y1="637.8333333333334" x2="153.66666666666663" y2="637.8333333333334" stroke="#24322f" stroke-width="1.15"/>
+<line data-role="facade-envelope-edge" data-facade-elevation-id="facade-elevation-01icr2k08ufhxf" data-facade-edge-id="facade-edge-0pjmmtb05v1j1g" data-footprint-region-id="fpr_mjz57i1c53r4h" data-footprint-ring-id="fpring_outer_32wcy8tga43s" data-footprint-ring-role="outer" x1="153.66666666666663" y1="637.8333333333334" x2="153.66666666666663" y2="137.83333333333331" stroke="#24322f" stroke-width="1.15"/>
+<line data-role="facade-envelope-edge" data-facade-elevation-id="facade-elevation-02aj42y1lyco5p" data-facade-edge-id="facade-edge-0tminmm1gvlhce" data-footprint-region-id="fpr_mjz57i1c53r4h" data-footprint-ring-id="fpring_outer_32wcy8tga43s" data-footprint-ring-role="outer" x1="153.66666666666663" y1="137.83333333333331" x2="820.3333333333334" y2="137.83333333333331" stroke="#24322f" stroke-width="1.15"/>
+<line data-role="facade-envelope-edge" data-facade-elevation-id="facade-elevation-1756wog0mka713" data-facade-edge-id="facade-edge-1euyo2n13mek3s" data-footprint-region-id="fpr_mjz57i1c53r4h" data-footprint-ring-id="fpring_outer_32wcy8tga43s" data-footprint-ring-role="outer" x1="820.3333333333334" y1="137.83333333333331" x2="820.3333333333334" y2="637.8333333333334" stroke="#24322f" stroke-width="1.15"/>
+<polygon data-role="facade-awning-footprint" data-facade-canopy-kind="awning" data-facade-element-id="facade-element:facade-elevation-1ts63z51ey7v0y:awning:facade-awning-1v0inrv08d9tku:150-9850:canopy-top:sloped-top" data-facade-elevation-id="facade-elevation-1ts63z51ey7v0y" data-projection-mm="1100" points="810.3333333333334,637.8333333333334 163.66666666666666,637.8333333333334 163.66666666666666,711.1666666666667 810.3333333333334,711.1666666666667" fill="#b9874e" fill-opacity="0.15" stroke="#b9874e" stroke-width="1.4" stroke-dasharray="6 4"/>
+<line data-role="facade-primary-edge" x1="820.3333333333334" y1="637.8333333333334" x2="153.66666666666663" y2="637.8333333333334" stroke="#b9874e" stroke-width="4"/>
+<line data-role="facade-bay-axis" data-facade-bay-id="facade-bay-15kyig31sqy0r9" x1="725.1333333333333" y1="629.8333333333333" x2="725.1333333333333" y2="647.8333333333334" stroke="#6e5940" stroke-width="1.1" stroke-dasharray="2 2"/>
+<line data-role="facade-bay-axis" data-facade-bay-id="facade-bay-0zs9dzr0x218gx" x1="629.8666666666667" y1="629.8333333333333" x2="629.8666666666667" y2="647.8333333333334" stroke="#6e5940" stroke-width="1.1" stroke-dasharray="2 2"/>
+<line data-role="facade-bay-axis" data-facade-bay-id="facade-bay-0p27wi40hhce3w" x1="534.6666666666666" y1="629.8333333333333" x2="534.6666666666666" y2="647.8333333333334" stroke="#6e5940" stroke-width="1.1" stroke-dasharray="2 2"/>
+<line data-role="facade-bay-axis" data-facade-bay-id="facade-bay-1h5ev490eg3yut" x1="439.4" y1="629.8333333333333" x2="439.4" y2="647.8333333333334" stroke="#6e5940" stroke-width="1.1" stroke-dasharray="2 2"/>
+<line data-role="facade-bay-axis" data-facade-bay-id="facade-bay-0q57vrp00os3dp" x1="344.19999999999993" y1="629.8333333333333" x2="344.19999999999993" y2="647.8333333333334" stroke="#6e5940" stroke-width="1.1" stroke-dasharray="2 2"/>
+<line data-role="facade-bay-axis" data-facade-bay-id="facade-bay-1r6srvq17jspc9" x1="248.93333333333334" y1="629.8333333333333" x2="248.93333333333334" y2="647.8333333333334" stroke="#6e5940" stroke-width="1.1" stroke-dasharray="2 2"/>
+<text data-role="facade-design-label" data-annotation-rail="bottom-exterior" data-annotation-outward-offset-px="91.33" x="487" y="729.1666666666667" text-anchor="middle" font-size="14" font-weight="bold" fill="#5b452d" stroke="#fffef9" stroke-width="3" paint-order="stroke fill">FACADE 7 BAY · GL 64% · 10000mm</text>
+<text data-role="facade-material-signage-schedule" data-annotation-rail="bottom-exterior" data-annotation-outward-offset-px="113.33" x="487" y="751.1666666666667" text-anchor="middle" font-size="14" fill="#5b452d" stroke="#fffef9" stroke-width="3" paint-order="stroke fill">MATERIAL porcelain · GLASS neutral · SIGN ATELIER TABLE · backlit · H460mm</text>
+</g>
+<g data-zone-label="1" data-label-mode="internal" data-label-x="2.4166" data-label-y="1.3980" data-label-width="2.2169" data-label-depth="0.8040" data-label-screen-x="314.77" data-label-screen-y="231.03" data-label-screen-width="147.79" data-label-screen-height="53.60">
+<rect data-role="zone-label-knockout" x="314.7706666666666" y="231.03333333333333" width="147.79200000000003" height="53.6" rx="5" fill="#fffef9" fill-opacity="0.97" stroke="#ffffff" stroke-opacity="0.78" stroke-width="0.8"/>
+<text x="388.66666666666663" y="252.23333333333332" text-anchor="middle" font-size="20" fill="#26332d" font-weight="bold" paint-order="stroke fill" stroke="#fffef9" stroke-width="3" stroke-linejoin="round">1. 厨房</text>
+<text x="388.66666666666663" y="275.8333333333333" text-anchor="middle" font-size="15.600000000000001" fill="#3f4c45" paint-order="stroke fill" stroke="#fffef9" stroke-width="2.5">20.3㎡ / 6.5×3.1m</text>
+</g>
+<path data-role="zone-leader-knockout" d="M 692.5 159.16666666666666 L 826.7333333333332 159.16666666666666 L 826.7333333333332 129.6 L 692.5 129.6" fill="none" stroke="#fffef9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path data-role="zone-leader" data-zone-leader="2" data-route-mode="detour" data-route-clear="true" data-route-length="298.03" data-route-bends="2" data-route-clearance="8.23" data-anchor-world-x="8.0825" data-anchor-world-y="0.3200" data-anchor-screen-x="692.50" data-anchor-screen-y="159.17" data-end-screen-x="692.50" data-end-screen-y="129.60" data-label-radius="5.00" d="M 692.5 159.16666666666666 L 826.7333333333332 159.16666666666666 L 826.7333333333332 129.6 L 692.5 129.6" fill="none" stroke="#52675f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="692.5" cy="159.16666666666666" r="2.6" fill="#52675f" stroke="#fffef9" stroke-width="1.2"/>
+<g data-zone-label="2" data-label-mode="callout" data-label-x="7.0349" data-label-y="-0.9275" data-label-width="2.0952" data-label-depth="0.8040" data-label-screen-x="622.66" data-label-screen-y="76.00" data-label-screen-width="139.68" data-label-screen-height="53.60">
+<rect data-role="zone-label-knockout" x="622.66" y="76" width="139.68000000000004" height="53.6" rx="5" fill="#fffef9" fill-opacity="0.97" stroke="#75877f" stroke-opacity="0.92" stroke-width="1.2"/>
+<text x="692.5" y="97.20000000000002" text-anchor="middle" font-size="20" fill="#26332d" font-weight="bold" paint-order="stroke fill" stroke="#fffef9" stroke-width="3" stroke-linejoin="round">2. 提供・会計</text>
+<text x="692.5" y="120.80000000000001" text-anchor="middle" font-size="15.600000000000001" fill="#3f4c45" paint-order="stroke fill" stroke="#fffef9" stroke-width="2.5">8.5㎡ / 2.8×3.1m</text>
+</g>
+<path data-role="zone-leader-knockout" d="M 417 379.16666666666663 L 417 366.49999999999994" fill="none" stroke="#fffef9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path data-role="zone-leader" data-zone-leader="3" data-route-mode="orthogonal" data-route-clear="true" data-route-length="12.67" data-route-bends="0" data-route-clearance="38.81" data-anchor-world-x="3.9500" data-anchor-world-y="3.6200" data-anchor-screen-x="417.00" data-anchor-screen-y="379.17" data-end-screen-x="417.00" data-end-screen-y="366.50" data-label-radius="5.00" d="M 417 379.16666666666663 L 417 366.49999999999994" fill="none" stroke="#52675f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="417" cy="379.16666666666663" r="2.6" fill="#52675f" stroke="#fffef9" stroke-width="1.2"/>
+<g data-zone-label="3" data-label-mode="callout" data-label-x="2.8416" data-label-y="2.6260" data-label-width="2.2169" data-label-depth="0.8040" data-label-screen-x="343.10" data-label-screen-y="312.90" data-label-screen-width="147.79" data-label-screen-height="53.60">
+<rect data-role="zone-label-knockout" x="343.104" y="312.9" width="147.79200000000003" height="53.6" rx="5" fill="#fffef9" fill-opacity="0.97" stroke="#75877f" stroke-opacity="0.92" stroke-width="1.2"/>
+<text x="417" y="334.0999999999999" text-anchor="middle" font-size="20" fill="#26332d" font-weight="bold" paint-order="stroke fill" stroke="#fffef9" stroke-width="3" stroke-linejoin="round">3. 客席</text>
+<text x="417" y="357.69999999999993" text-anchor="middle" font-size="15.600000000000001" fill="#3f4c45" paint-order="stroke fill" stroke="#fffef9" stroke-width="2.5">27.4㎡ / 7.4×3.7m</text>
+</g>
+<path data-role="zone-leader-knockout" d="M 681.6666666666666 559.5 L 669 559.5" fill="none" stroke="#fffef9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path data-role="zone-leader" data-zone-leader="4" data-route-mode="orthogonal" data-route-clear="true" data-route-length="12.67" data-route-bends="0" data-route-clearance="81.33" data-anchor-world-x="7.9200" data-anchor-world-y="6.3250" data-anchor-screen-x="681.67" data-anchor-screen-y="559.50" data-end-screen-x="669.00" data-end-screen-y="559.50" data-label-radius="5.00" d="M 681.6666666666666 559.5 L 669 559.5" fill="none" stroke="#52675f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="681.6666666666666" cy="559.5" r="2.6" fill="#52675f" stroke="#fffef9" stroke-width="1.2"/>
+<g data-zone-label="4" data-label-mode="callout" data-label-x="5.7717" data-label-y="5.9430" data-label-width="1.9583" data-label-depth="0.7639" data-label-screen-x="538.45" data-label-screen-y="534.04" data-label-screen-width="130.55" data-label-screen-height="50.93">
+<rect data-role="zone-label-knockout" x="538.4459999999999" y="534.0350000000001" width="130.554" height="50.93" rx="5" fill="#fffef9" fill-opacity="0.97" stroke="#75877f" stroke-opacity="0.92" stroke-width="1.2"/>
+<text x="603.723" y="554.32" text-anchor="middle" font-size="18.5" fill="#26332d" font-weight="bold" paint-order="stroke fill" stroke="#fffef9" stroke-width="3" stroke-linejoin="round">4. 入口</text>
+<text x="603.723" y="576.15" text-anchor="middle" font-size="14.43" fill="#3f4c45" paint-order="stroke fill" stroke="#fffef9" stroke-width="2.5">3.5㎡ / 1.9×1.9m</text>
+</g>
+<g id="opening-tag-leaders" fill="none">
+<path data-role="opening-tag-leader-knockout" d="M 264.3333333333333 141.83333333333331 L 280.3333333333333 116.49999999999997" stroke="#fffef9" stroke-width="5" stroke-linecap="round"/>
+<path data-role="opening-tag-leader" data-opening-tag-leader="W01" d="M 264.3333333333333 141.83333333333331 L 280.3333333333333 116.49999999999997" stroke="#5c746b" stroke-width="1.25" stroke-linecap="round"/>
+</g>
+<g id="opening-tags">
+<g data-role="opening-tag" data-opening-tag="W01" data-tag-mode="reference" data-tag-x="1.9000" data-tag-y="-0.6950" data-tag-width="0.7200" data-tag-depth="0.3750" data-tag-screen-x="280.33" data-tag-screen-y="91.50" data-tag-screen-width="48.00" data-tag-screen-height="25.00" data-tag-detail="W01 W1200 @2200" transform="translate(304.3333333333333 103.99999999999997) rotate(0)">
+<title>W01 W1200 @2200</title>
+<rect x="-24" y="-12.5" width="48" height="25" rx="4" fill="#fffef9" fill-opacity="0.98" stroke="#5c746b" stroke-width="1"/>
+<text x="0" y="1" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="bold" fill="#29473f">W01</text>
+</g>
+</g>
+<g data-role="overall-dimensions" data-dimension-unit="mm" stroke="#57636a" stroke-width="1.2" fill="none">
+<line data-role="frontage-dimension-line" x1="153.66666666666663" y1="655.8333333333334" x2="820.3333333333334" y2="655.8333333333334"/>
+<line data-role="frontage-dimension-witness" x1="153.66666666666663" y1="641.8333333333334" x2="153.66666666666663" y2="661.8333333333334" stroke-width="0.8"/>
+<line data-role="frontage-dimension-tick" x1="149.66666666666663" y1="659.8333333333334" x2="157.66666666666663" y2="651.8333333333334" stroke-width="1.4"/>
+<line data-role="frontage-dimension-witness" x1="820.3333333333334" y1="641.8333333333334" x2="820.3333333333334" y2="661.8333333333334" stroke-width="0.8"/>
+<line data-role="frontage-dimension-tick" x1="816.3333333333334" y1="659.8333333333334" x2="824.3333333333334" y2="651.8333333333334" stroke-width="1.4"/>
+<line data-role="depth-dimension-line" x1="123.66666666666663" y1="137.83333333333331" x2="123.66666666666663" y2="637.8333333333334"/>
+<line data-role="depth-dimension-witness" x1="149.66666666666663" y1="137.83333333333331" x2="117.66666666666663" y2="137.83333333333331" stroke-width="0.8"/>
+<line data-role="depth-dimension-tick" x1="119.66666666666663" y1="141.83333333333331" x2="127.66666666666663" y2="133.83333333333331" stroke-width="1.4"/>
+<line data-role="depth-dimension-witness" x1="149.66666666666663" y1="637.8333333333334" x2="117.66666666666663" y2="637.8333333333334" stroke-width="0.8"/>
+<line data-role="depth-dimension-tick" x1="119.66666666666663" y1="641.8333333333334" x2="127.66666666666663" y2="633.8333333333334" stroke-width="1.4"/>
+</g>
+<rect data-role="frontage-dimension-knockout" data-render-purpose="annotation-only" x="430.68" y="656.8333333333334" width="112.63999999999999" height="23" fill="#fcfbf7" stroke="none"/>
+<text data-role="frontage-dimension" data-dimension-unit="mm" data-dimension-value-mm="10000" x="487" y="674.8333333333334" text-anchor="middle" font-size="16" fill="#3a444a">外形幅 10000</text>
+<text data-role="depth-dimension" data-dimension-unit="mm" data-dimension-value-mm="7500" x="109.66666666666663" y="387.83333333333337" text-anchor="middle" font-size="16" fill="#3a444a" transform="rotate(-90 109.66666666666663 387.83333333333337)">外形奥行 7500</text>
+<text data-role="street-label" data-annotation-rail="bottom-exterior" data-annotation-outward-offset-px="135.33" x="487" y="773.1666666666667" text-anchor="middle" font-size="14" fill="#66747a">▼ 道路・入口側</text>
+<g data-role="scale-bar" data-annotation-rail="top-sheet-margin" aria-label="縮尺バー 5メートル">
+<text data-role="scale-bar-title" x="487" y="25" font-size="14" font-weight="bold" fill="#354249">縮尺バー</text>
+<rect data-role="scale-bar-segment" data-segment-index="0" x="487" y="34" width="66.66666666666667" height="9" fill="#26342f" stroke="#26342f" stroke-width="1.2"/>
+<rect data-role="scale-bar-segment" data-segment-index="1" x="553.6666666666666" y="34" width="66.66666666666667" height="9" fill="#ffffff" stroke="#26342f" stroke-width="1.2"/>
+<rect data-role="scale-bar-segment" data-segment-index="2" x="620.3333333333334" y="34" width="66.66666666666667" height="9" fill="#26342f" stroke="#26342f" stroke-width="1.2"/>
+<rect data-role="scale-bar-segment" data-segment-index="3" x="687" y="34" width="66.66666666666667" height="9" fill="#ffffff" stroke="#26342f" stroke-width="1.2"/>
+<rect data-role="scale-bar-segment" data-segment-index="4" x="753.6666666666667" y="34" width="66.66666666666667" height="9" fill="#26342f" stroke="#26342f" stroke-width="1.2"/>
+<text data-role="scale-bar-start-label" x="487" y="59" text-anchor="middle" font-size="14" fill="#354249">0</text>
+<text data-role="scale-bar-end-label" x="820.3333333333334" y="59" text-anchor="middle" font-size="14" fill="#354249">5m</text>
+</g>
+<g id="zone-schedule" data-schedule-columns="1">
+<rect x="940" y="70" width="390" height="706" rx="8" fill="#ffffff" stroke="#aeb7b4" stroke-width="1.2"/>
+<text x="1314" y="101" text-anchor="end" font-size="14" fill="#74817c">4 ZONES</text>
+<g data-schedule-column="1">
+<text x="956" y="102" font-size="18" font-weight="bold" fill="#24312d">ゾーン表</text>
+<line x1="954" y1="118" x2="1316" y2="118" stroke="#d4dad7"/>
+<g data-schedule-zone="1">
+<rect data-print-zone-kind="kitchen" data-print-zone-swatch="schedule" x="953" y="126" width="22" height="20" rx="2" fill="#c76f5c" stroke="#59645f" stroke-width="1"/>
+<text x="979" y="142" font-size="14" font-weight="bold" fill="#26332d">1. 厨房</text>
+<text x="1316" y="142" text-anchor="end" font-size="14" fill="#53615b">20.3㎡</text>
+<text x="979" y="158" font-size="14" fill="#6e7b75">厨房 · 6.5×3.1m</text>
+</g>
+<g data-schedule-zone="2">
+<rect data-print-zone-kind="service" data-print-zone-swatch="schedule" x="953" y="164" width="22" height="20" rx="2" fill="#7fb7a8" stroke="#59645f" stroke-width="1"/>
+<text x="979" y="180" font-size="14" font-weight="bold" fill="#26332d">2. 提供・会計</text>
+<text x="1316" y="180" text-anchor="end" font-size="14" fill="#53615b">8.5㎡</text>
+<text x="979" y="196" font-size="14" fill="#6e7b75">サービスカウンター · 2.8×3.1m</text>
+</g>
+<g data-schedule-zone="3">
+<rect data-print-zone-kind="dining" data-print-zone-swatch="schedule" x="953" y="202" width="22" height="20" rx="2" fill="#e7a977" stroke="#59645f" stroke-width="1"/>
+<text x="979" y="218" font-size="14" font-weight="bold" fill="#26332d">3. 客席</text>
+<text x="1316" y="218" text-anchor="end" font-size="14" fill="#53615b">27.4㎡</text>
+<text x="979" y="234" font-size="14" fill="#6e7b75">客席 · 7.4×3.7m</text>
+</g>
+<g data-schedule-zone="4">
+<rect data-print-zone-kind="entrance" data-print-zone-swatch="schedule" x="953" y="240" width="22" height="20" rx="2" fill="#7fb7a8" stroke="#59645f" stroke-width="1"/>
+<text x="979" y="256" font-size="14" font-weight="bold" fill="#26332d">4. 入口</text>
+<text x="1316" y="256" text-anchor="end" font-size="14" fill="#53615b">3.5㎡</text>
+<text x="979" y="272" font-size="14" fill="#6e7b75">出入口 · 1.9×1.9m</text>
+</g>
+</g>
+<g id="architectural-schedules" data-detail-top="310" data-detail-bottom="700" data-row-step="21" data-opening-columns="1" data-vertical-columns="1" data-ceiling-columns="1">
+<rect x="956" y="310" width="358" height="390" rx="6" fill="#f8faf9" stroke="#cbd4d0"/>
+<text x="970" y="335" font-size="16" font-weight="bold" fill="#34413c">建築・設備表</text>
+<text x="1300" y="335" text-anchor="end" font-size="14" fill="#65726c">壁 新17.6m / 既0.0m / 撤0.0m</text>
+<line x1="968" y1="346" x2="1302" y2="346" stroke="#d4dad7"/>
+<g id="opening-schedule">
+<text x="970" y="367" font-size="14" font-weight="bold" fill="#29473f">建具表　MARK / 名称・種別 / W×H / 壁端位置 / 仕様</text>
+<text data-opening-schedule-row="W01" data-source-text="W01 客席側自然採光用断熱複層ガラス固定窓東面一階・窓 1200×1050 @2200 / SL800 FIX" data-line-count="3" data-safe-right="1288" data-row-bottom="431" x="970" y="392" font-size="14" fill="#4c5c55"><tspan data-role="opening-schedule-line" data-line-text="W01" data-estimated-width="26.88" x="970" y="392"><tspan font-weight="bold" fill="#29473f">W01</tspan></tspan><tspan data-role="opening-schedule-line" data-line-text="客席側自然採光用断熱複層ガラス固定窓東面一階" data-estimated-width="308.00" x="970" y="409">客席側自然採光用断熱複層ガラス固定窓東面一階</tspan><tspan data-role="opening-schedule-line" data-line-text="・窓 1200×1050 @2200 / SL800 FIX" data-estimated-width="259.84" x="970" y="426">・窓 1200×1050 @2200 / SL800 FIX</tspan></text>
+</g>
+<line x1="968" y1="455" x2="1302" y2="455" stroke="#d4dad7"/>
+<g id="vertical-connection-schedule" aria-label="垂直動線表">
+<text x="970" y="469" font-size="14" font-weight="bold" fill="#315b53">垂直動線表　MARK / 種別・名称 / 外形 W×D / 施工仕様</text>
+<text x="970" y="494" font-size="14" fill="#78847f">垂直動線なし</text>
+</g>
+<line x1="968" y1="523" x2="1302" y2="523" stroke="#d4dad7"/>
+<g id="ceiling-schedule">
+<text x="970" y="537" font-size="14" font-weight="bold" fill="#405f70">天井表　MARK / 名称 / レベル / 厚さ</text>
+<text x="970" y="562" font-size="14" fill="#78847f">天井なし</text>
+</g>
+</g>
+<line x1="956" y1="712" x2="1314" y2="712" stroke="#d4dad7"/>
+<g data-role="phase-legend" font-size="14" fill="#59655f" stroke-width="2">
+<rect x="960" y="725" width="28" height="11" fill="#dfe6e1" stroke="#31433d"/><text x="995" y="738" stroke="none">新設</text>
+<rect x="1052" y="725" width="28" height="11" fill="#e8ebe8" stroke="#697570" stroke-dasharray="10 5 2 5"/><text x="1087" y="738" stroke="none">既存</text>
+<rect x="1144" y="725" width="28" height="11" fill="#f5ddda" stroke="#b34943" stroke-dasharray="14 8"/><text x="1179" y="738" stroke="none">撤去</text>
+</g>
+<text x="960" y="762" font-size="14" fill="#697670">尺度 1:50（A3 100%） · 入口側を下 · 対象階 1階 · 全ゾーン</text>
+</g>
+<rect data-role="title-block" x="70" y="858" width="1260" height="122" fill="#ffffff" stroke="#39434a" stroke-width="1.6"/>
+<text x="90" y="892" font-size="24" font-weight="bold" fill="#1e262b">カフェ厨房・客席 UI検証プラン</text>
+<text x="90" y="920" font-size="15" fill="#414c53">対象階: 1階（FL +0.00m）　業態: カフェ　計画範囲: 10.0m × 7.5m（正味 75.0㎡）</text>
+<text x="90" y="944" font-size="15" fill="#414c53">主通路: 1.5m　ゾーン: 4　什器: 21　壁: 3　開口: 1　天井: 0　壁付: 破線投影・什器CSV</text>
+<text data-role="title-block-drawing-contract" x="1310" y="892" text-anchor="end" font-size="14" fill="#4f5d57"><tspan data-role="drawing-title">図名 平面図</tspan><tspan> · </tspan><tspan data-role="drawing-number">図番 FP-01</tspan><tspan> · </tspan><tspan data-role="drawing-scale">尺度 1:50</tspan><tspan> · </tspan><tspan data-role="drawing-unit">単位 mm</tspan></text>
+<text x="1310" y="915" text-anchor="end" font-size="14" fill="#67727a">floorplan · schema v4 · 2026/12/23 23:38:49 JST</text>
+<text x="1310" y="944" text-anchor="end" font-size="14" fill="#7d878d">初期検討用図面（施工・申請用途不可）</text>
+<g font-size="14" fill="#414c53">
+<rect data-print-zone-kind="kitchen" data-print-zone-swatch="footer" x="84" y="951" width="18" height="18" fill="#c76f5c" fill-opacity="0.7" stroke="#4c5a52"/>
+<text x="107" y="965">厨房</text>
+<rect data-print-zone-kind="service" data-print-zone-swatch="footer" x="202" y="951" width="18" height="18" fill="#7fb7a8" fill-opacity="0.7" stroke="#4c5a52"/>
+<text x="225" y="965">サービスカウンター</text>
+<rect data-print-zone-kind="dining" data-print-zone-swatch="footer" x="359" y="951" width="18" height="18" fill="#e7a977" fill-opacity="0.7" stroke="#4c5a52"/>
+<text x="382" y="965">客席</text>
+<rect data-print-zone-kind="entrance" data-print-zone-swatch="footer" x="477" y="951" width="18" height="18" fill="#7fb7a8" fill-opacity="0.7" stroke="#4c5a52"/>
+<text x="500" y="965">出入口</text>
+</g>
+</svg>

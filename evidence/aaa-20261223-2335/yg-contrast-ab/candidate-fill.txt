@@ -1,0 +1,6 @@
+      // YG CAP/RECESS TRIAL: restrained local ambient compensation for authenticated dark
+      // molded head and base only. Post and yellow leader remain exact.
+      if(spec.presetId==='yamazaki-yg41lpc'){
+        if(source.name==='Dark molded PA head proxy')emissive.copy(source.color).multiplyScalar(.32);
+        if(source.name==='Black molded HDPE base proxy')emissive.copy(source.color).multiplyScalar(.24);
+      }
