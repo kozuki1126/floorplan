@@ -1,3 +1,4 @@
+import {splitWallElevationVectors} from './wallElevationVectors';
 import {describe,expect,it} from 'vitest';
 import {createDefaultProject} from '../data/templates';
 import {makeDocument} from './storage';
@@ -26,6 +27,14 @@ describe('authored wall elevation preview',()=>{
     expect(svg).toContain('data-role="wall-height-dimension"');
     expect(svg).toContain('data-role="paper-border" x="10" y="10" width="400" height="277"');
     expect(svg).toContain('data-role="elevation-title-block"');
+    const split=splitWallElevationVectors(svg)!;expect(split).not.toBeNull();
+    expect(split.lines).toHaveLength(2);expect(split.rects).toHaveLength(6);
+    expect(split.lines[0]!.x2-split.lines[0]!.x1).toBeCloseTo(80,6);
+    expect(split.rasterSvg).not.toContain('data-role="wall-length-dimension"');
+    expect(split.rasterSvg).toContain('data-role="wall-mounted-reference"');
+    expect(split.rasterSvg).toContain('data-role="wall-opening"');
+    expect(splitWallElevationVectors(svg.replace('data-role="paper-border" x="10"','data-role="paper-border" x="11"'))).toBeNull();
+
     const barLength=Number(svg.match(/data-role="elevation-scale-bar" data-length-mm="(\d+)"/)?.[1]);
     const sampleWidths=[...svg.matchAll(/data-role="elevation-scale-segment"[^>]*? width="([^"]+)"/g)].map(m=>Number(m[1]));
     expect(sampleWidths).toHaveLength(4);

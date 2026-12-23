@@ -1,3 +1,4 @@
+import {splitWallElevationVectors} from './wallElevationVectors';
 import { buildWallElevationSvg } from './wallElevationSvg';
 import { equipmentScheduleEntries,paginateEquipmentTable } from './equipmentSchedule';
 import { fixtureDrawingMount } from './fixtureDrawingMount';
@@ -131,7 +132,7 @@ function deterministicHexId(document: FloorplanDocument, discriminator = 'docume
   return hashes.map((hash) => hash.toString(16).padStart(8, '0')).join('');
 }
 
-export type PdfArtifactProfile = 'a3-gray-zoning-preview' | 'a3-vector-dimensions-preview' | 'a3-jis-plan' | 'a3-fit-reference' | 'a4-level-report' | 'a4-building-report' | 'a4-building-equipment-schedule' | 'a3-wall-elevation-raster-preview';
+export type PdfArtifactProfile = 'a3-gray-zoning-preview' | 'a3-vector-dimensions-preview' | 'a3-jis-plan' | 'a3-fit-reference' | 'a4-level-report' | 'a4-building-report' | 'a4-building-equipment-schedule' | 'a3-wall-elevation-raster-preview' | 'a3-wall-elevation-hybrid-preview';
 
 export interface PdfArtifactLineage {
   projectId: string;
@@ -176,6 +177,7 @@ export function pdfArtifactLineage(
       ? 'Not-to-scale reference plan drawing'
       : drawingProfile === 'a3-vector-dimensions-preview' ? 'Derived A3 concept drawing; only dimension strokes are vector; text and others remain raster, not certified'
       : drawingProfile === 'a3-gray-zoning-preview' ? 'Derived A3 grayscale zoning concept drawing; independent usage symbols, raster output, not a certified construction document'
+      : drawingProfile==='a3-wall-elevation-hybrid-preview' ? 'Authored wall elevations with native dimension/frame/scale paths; other content raster; not certified'
       : drawingProfile==='a3-wall-elevation-raster-preview' ? 'Authored wall elevations, scale-preserving A3 raster preview; not a certified construction document'
       : drawingProfile==='a4-building-equipment-schedule' ? 'Whole-building equipment schedule; entered dimensions and reference mounting geometry; not a certified construction document'
       : buildingScope ? 'Whole-building coordinated report' : 'Level plan report';
@@ -1614,11 +1616,17 @@ export function wallElevationPdfPages(floorplan:FloorplanDocument,levelId:string
   return walls.flatMap(w=>[1,-1].map(side=>({wallId:w.id,side:side as 1|-1,svg:buildWallElevationSvg(floorplan,w.id,side as 1|-1).replace('概念展開図・施工/申請不可・JIS適合未認証','概念展開図・ラスタPDF・施工/申請不可・JIS適合未認証')})));
 }
 /** Standalone raster A3; all wall/side pages use their own authored SVG scale. */
-export async function wallElevationPdfBlob(floorplan:FloorplanDocument,levelId:string):Promise<Blob>{
+export async function wallElevationPdfBlob(floorplan:FloorplanDocument,levelId:string,hybrid=false):Promise<Blob>{
   if(typeof document==='undefined')throw new Error('壁展開図PDFにはブラウザが必要です');
-  const pages=wallElevationPdfPages(floorplan,levelId);
+  const pages=wallElevationPdfPages(floorplan,levelId).map(page=>{
+    if(!hybrid)return {...page,split:null};
+    const svg=page.svg.replace('概念展開図・ラスタPDF・施工/申請不可・JIS適合未認証','概念展開図・一部ベクター・他ラスタ・施工/申請不可・JIS未認証');
+    const split=splitWallElevationVectors(svg);
+    if(!split)throw new Error(`壁 ${page.wallId} はベクター試作条件外です。通常PDFをご利用ください。`);
+    return {...page,svg:split.rasterSvg,split};
+  });
   const pdf=new jsPDF({unit:'mm',format:'a3',orientation:'landscape',compress:true});
-  applyPdfArtifactLineage(pdf,floorplan,'a3-wall-elevation-raster-preview',levelId);
+  applyPdfArtifactLineage(pdf,floorplan,hybrid?'a3-wall-elevation-hybrid-preview':'a3-wall-elevation-raster-preview',levelId);
   pdf.setCreationDate(pdfCreationDate(floorplan.updatedAt));
   const canvas=document.createElement('canvas');canvas.width=4200;canvas.height=2970;
   const ctx=canvas.getContext('2d',{alpha:false});if(!ctx)throw new Error('Canvas unavailable');
@@ -1631,6 +1639,11 @@ export async function wallElevationPdfBlob(floorplan:FloorplanDocument,levelId:s
       ctx.drawImage(img,0,0,canvas.width,canvas.height);
       if(i)pdf.addPage('a3','landscape');
       pdf.addImage(canvas.toDataURL('image/jpeg',0.98),'JPEG',0,0,420,297);
+      if(page.split){
+        pdf.setDrawColor(34,34,34);
+        for(const l of page.split.lines){pdf.setLineWidth(l.width);pdf.line(l.x1,l.y1,l.x2,l.y2);}
+        for(const r of page.split.rects){pdf.setLineWidth(r.width);if(r.paint==='FD'){if(r.fill==='white')pdf.setFillColor(255,255,255);else pdf.setFillColor(34,34,34);}pdf.rect(r.x,r.y,r.w,r.h,r.paint);}
+      }
     }finally{URL.revokeObjectURL(url);}
   }
   return pdf.output('blob');

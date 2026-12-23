@@ -20,7 +20,7 @@ import type {
   ZoneKind,
 } from '../types';
 import { formatArea, zoneArea } from '../lib/geometry';
-import { canPreciselyNudgeFixture, fixturePlacementBaseElevation, fixturePlacementMode, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable } from '../lib/fixturePlacement';
+import { FLOOR_WALL_GAPS_MM, canPreciselyNudgeFixture, fixturePlacementBaseElevation, fixturePlacementMode, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable } from '../lib/fixturePlacement';
 import { createZoneShapePreset2D, type ZoneShapePreset2D } from '../lib/zoneShapePresets2D';
 import { LengthInput } from './LengthInput';
 import { formatLengthInput, type LengthInputUnit } from '../lib/units';
@@ -92,6 +92,7 @@ interface InspectorProps {
   onSelectSupportFixture?: (childId: string, supportId: string) => void;
   onChangeFixtureSupport?: (childId: string, targetId: string | null) => void;
   onChangeFixtureWallHost?: (fixtureId: string, wallId: string | null) => void;
+  onFloorFixtureWallGap?: (fixtureId:string,wallId:string,gapMm:number)=>void;
   onPreciseFixtureNudge?: (id:string,axis:'x'|'y',millimeters:number) => void;
   onChangeWallMountElevation?: (fixtureId:string,value:number|null) => void;
   storeyHeight?: number;
@@ -132,6 +133,7 @@ export function Inspector({
   onChangeFixtureWallHost: commitChangeFixtureWallHost,
   onChangeWallMountElevation: commitChangeWallMountElevation,
   onPreciseFixtureNudge: commitPreciseFixtureNudge,
+  onFloorFixtureWallGap: commitFloorFixtureWallGap,
   storeyHeight,
   onBulkAlign: commitBulkAlign,
   onBulkLock: commitBulkLock,
@@ -176,6 +178,7 @@ export function Inspector({
   const onRepeatFurniture = guardMutation(commitRepeatFurniture);
   const onChangeFixtureSupport = guardMutation(commitChangeFixtureSupport);
   const onChangeFixtureWallHost = guardMutation(commitChangeFixtureWallHost);
+  const onFloorFixtureWallGap = guardMutation(commitFloorFixtureWallGap);
   const onPreciseFixtureNudge = guardMutation(commitPreciseFixtureNudge);
   const onChangeWallMountElevation = guardMutation(commitChangeWallMountElevation);
   const onDelete = guardMutation(commitDelete);
@@ -192,6 +195,10 @@ export function Inspector({
   const openingHostLocked = Boolean(openingHostWall?.locked);
   const openingEffectivelyLocked = Boolean(opening?.locked || openingHostLocked);
   const [repeatCount, setRepeatCount] = useState(3);
+  const [floorGapWallId,setFloorGapWallId]=useState('');
+  const [floorWallGapMm,setFloorWallGapMm]=useState(50);
+  const floorGapWalls=fixture?walls.filter(wall=>wall.levelId===fixture.levelId&&wall.phase!=='demolish'&&!wall.id.startsWith('za-wall-')):[];
+  const chosenFloorGapWall=floorGapWalls.find(wall=>wall.id===floorGapWallId);
   const [preciseNudgeMm,setPreciseNudgeMm]=useState(10);
   const [fixtureInputUnit, setFixtureInputUnit] = useState<LengthInputUnit>('m');
   const [fixtureCoordinateAnchor, setFixtureCoordinateAnchor] = useState<FixtureCoordinateAnchor>('corner');
@@ -715,6 +722,23 @@ export function Inspector({
                 )))}
               </div>
               <small className="hint">回転に関係なく図面のX/Y軸に沿って移動。グリッド非依存・1回ごとに取消可能。衝突・設置安全性の確認ではありません。支持関係のある什器は対象外です。</small>
+            </fieldset>
+          )}
+          {commitFloorFixtureWallGap&&fixturePlacementMode(fixture)==='floor'&&floorGapWalls.length>0&&(
+            <fieldset className="property-fields" disabled={readOnly||selectedCount>1||!canPreciselyNudgeFixture(fixture,fixtures)}>
+              <label className="field"><span>基準壁</span>
+                <select aria-label="床置き什器の基準壁" value={chosenFloorGapWall?.id??''} onChange={event=>setFloorGapWallId(event.target.value)}>
+                  <option value="">基準壁を選択</option>
+                  {floorGapWalls.map(wall=><option key={wall.id} value={wall.id}>{wall.name}（X{mm(wall.start.x)} / Y{mm(wall.start.y)}mm / {wall.id.slice(-6)}）</option>)}
+                </select>
+              </label>
+              <label className="field"><span>壁面との図面上の離れ</span>
+                <select aria-label="壁面離れ" value={floorWallGapMm} onChange={event=>setFloorWallGapMm(Number(event.target.value))}>
+                  {FLOOR_WALL_GAPS_MM.map(gap=><option key={gap} value={gap}>{gap} mm</option>)}
+                </select>
+              </label>
+              <button type="button" className="secondary" disabled={!chosenFloorGapWall} onClick={()=>chosenFloorGapWall&&onFloorFixtureWallGap(fixture.id,chosenFloorGapWall.id,floorWallGapMm)}>壁面離れを合わせる</button>
+              <small className="hint">現在側へ壁に垂直移動。回転・寸法は維持し、回転した外形の最も近い点を基準にします。壁端を越える場合は不可。開口・他什器・施工離隔の確認ではありません。</small>
             </fieldset>
           )}
           <label className="field">

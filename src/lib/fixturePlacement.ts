@@ -23,6 +23,32 @@ export function preciseFixtureNudge(fixtures:Fixture[],id:string,levelId:string,
   return applyFixturePatch(fixtures,id,{[axis]:coordinate},levelId);
 }
 
+export const FLOOR_WALL_GAPS_MM=[0,10,50,100,300] as const;
+/** Translate only along the chosen authored wall normal. Distance is from the closest
+ * point of the rotated rectangular footprint to the wall face, not a service clearance. */
+export function planFloorFixtureWallGap(fixture:Fixture, fixtures:readonly Fixture[],wall:Wall,gapMm:number):Partial<Fixture>|null {
+  if(!canPreciselyNudgeFixture(fixture,fixtures)||wall.levelId!==fixture.levelId||wall.phase==='demolish'
+    ||wall.id.startsWith('za-wall-')||!FLOOR_WALL_GAPS_MM.some(gap=>gap===gapMm)
+    ||![fixture.width,fixture.depth,wall.thickness,wall.height].every(value=>Number.isFinite(value)&&value>0)
+    ||!Number.isFinite(fixture.rotation)||!Number.isFinite(wall.baseOffset)||Math.abs(wall.baseOffset)>.000001)return null;
+  const dx=wall.end.x-wall.start.x,dy=wall.end.y-wall.start.y,length=Math.hypot(dx,dy);
+  if(!Number.isFinite(length)||length<=0)return null;
+  const tx=dx/length,ty=dy/length,nx=-ty,ny=tx;
+  const cx=fixture.x+fixture.width/2-wall.start.x,cy=fixture.y+fixture.depth/2-wall.start.y;
+  const centerAcross=cx*nx+cy*ny;
+  // Side ambiguity at the wall centre is rejected rather than silently choosing a room.
+  if(!Number.isFinite(centerAcross)||Math.abs(centerAcross)<=1e-8)return null;
+  const side=centerAcross>0?1:-1;
+  const corners=fixturePolygon(fixture).map(point=>({x:point.x-wall.start.x,y:point.y-wall.start.y}));
+  const along=corners.map(point=>point.x*tx+point.y*ty);
+  if(Math.min(...along)<-1e-8||Math.max(...along)>length+1e-8)return null;
+  const nearest=Math.min(...corners.map(point=>side*(point.x*nx+point.y*ny)));
+  const delta=side*(wall.thickness/2+gapMm/1000-nearest);
+  const x=fixture.x+delta*nx,y=fixture.y+delta*ny;
+  if(![x,y].every(Number.isFinite))return null;
+  return {x,y};
+}
+
 export function isSurfacePlaceable(fixture: Fixture): boolean {
   return fixturePlacementMode(fixture) === 'surface';
 }

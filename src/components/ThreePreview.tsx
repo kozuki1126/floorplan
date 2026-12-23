@@ -2745,6 +2745,7 @@ const FAST_BUILTIN_PREVIEW_SPECS = Object.freeze([
   { presetId: 'tanico-tic-a2cpi', lod: 'far' as const, revision: '0.1.1', triangles: 132, draws: 4 },
   { presetId: 'ikea-norden-70422394-white-one-leaf', lod: 'far' as const, revision: '0.1.1', triangles: 360, draws: 2 },
   { presetId: 'storeexpress-61-809-53-2-white', lod: 'far' as const, revision: '0.1.0', triangles: 368, draws: 3 },
+  { presetId: 'toto-ls705-nw1', lod: 'far' as const, revision: '0.1.1', triangles: 384, draws: 1 },
 ]);
 
 /** Only a canonical linked bundled asset can request an optional fast preview; document metadata
@@ -2770,7 +2771,7 @@ export function planFastBuiltinFixtureImports(fixtures: Fixture[], fixtureTypes:
     const requests=candidates.flatMap(request=>{
       const {asset:selected,fixture}=request;
       const link=links.find(({asset:linked})=>!!selected&&selected.id===linked.id&&selected.storageKey===linked.storageKey&&selected.byteLength===linked.byteLength&&selected.mimeType===linked.mimeType);
-      if(!link||((pairedPos||presetId==='tanico-tic-a2cpi')&&(fixturePlacementMode(fixture)!=='surface'||!hasGroundedGeometricSupport(fixture,fixtures))))return [];
+      if(!link||((pairedPos||presetId==='tanico-tic-a2cpi'||presetId==='toto-ls705-nw1')&&(fixturePlacementMode(fixture)!=='surface'||!hasGroundedGeometricSupport(fixture,fixtures))))return [];
       if(presetId==='panasonic-cslx903d2'&&(!wallContext||!wallContext.levels.some(level=>level.id===fixture.levelId)||!hasValidWallFixtureHost(fixture,wallContext.walls,levelHeight(wallContext.levels,fixture.levelId,wallContext.defaultStoreyHeight),wallContext.ceilings,wallContext.openings??[])))return [];
       const allowed=pairedPos?options.filter(option=>option.spec.revision===link.revision):options;
       return allowed.length?[{request,options:allowed,cheap:[...allowed].sort((a,b)=>a.spec.triangles-b.spec.triangles||a.spec.draws-b.spec.draws||a.asset.byteLength-b.asset.byteLength)}]:[];
@@ -5550,6 +5551,23 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
     return () => { cancelled = true; };
   }, [sceneReadiness]);
 
+  const focusableFixture=interactionMode==='viewing'&&!overviewLock&&cameraPreset!=='walk'&&viewSettings.layers.fixtures&&selection?.type==='fixture'
+    ?fixtures.find(f=>f.id===selection.id&&f.levelId===activeLevelId):undefined;
+  const focusSelectedFixture=()=>{
+    const camera=cameraRef.current,controls=controlsRef.current;
+    if(!camera||!controls||!focusableFixture)return;
+    const bounds=measuredFixtureFocusBounds(focusableFixture,project,levels,fixtures,ceilings);
+    if(!bounds)return;
+    const fit=fitCameraForBounds(camera,activeProject,cameraPreset,bounds);
+    controls.target.copy(fit.target);controls.maxDistance=fit.maxDistance;controls.update();
+    cameraUserAdjustedRef.current=true;
+    const canvas=rendererRef.current?.domElement;
+    if(canvas){canvas.dataset.selectionFitFixtureId=focusableFixture.id;canvas.dataset.selectionFitContainsBounds=String(inspectCameraBoundsFraming(camera,bounds).safeContainsBounds);}
+    recordLiveCameraFraming(camera,collectRenderableBounds(modelRootRef.current,activeProject),'selected-fixture-fit',true);
+    if(canvas)publishLiveCameraFraming(canvas,camera);
+    invalidateRef.current();
+  };
+
   const setPreset = (preset: CameraPreset) => {
     const camera = cameraRef.current;
     const controls = controlsRef.current;
@@ -5962,6 +5980,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
         <button className={cameraPreset === 'top' ? 'icon-tool active' : 'icon-tool'} type="button" aria-label="上面表示" aria-pressed={cameraPreset === 'top'} title="上面" onClick={() => setPreset('top')}><Scan size={15} /></button>
         <button className={cameraPreset === 'front' ? 'icon-tool active' : 'icon-tool'} type="button" aria-label="正面表示" aria-pressed={cameraPreset === 'front'} title="正面（自動カットアウェイ）" onClick={() => setPreset('front')}><View size={15} /></button>
         {interactionMode==='viewing'&&cameraPreset!=='walk'&&<>{(['front','right','left','front-right'] as const).map(side=>{const label=side==='front'?'正面':side==='right'?'右側':side==='left'?'左側':'正面・右側';const active=frontWallCutaway===side;return <button key={side} type="button" className={active?'icon-tool active':'icon-tool'} aria-label={`${label}壁のみ一時非表示`} aria-pressed={active} title={`${label}外壁のみ一時非表示（閲覧専用・図面やGLBは変更しません）`} data-front-wall-cutaway={side==='front'?(active?'active':'inactive'):undefined} data-side-wall-cutaway={side!=='front'?`${side}:${active?'active':'inactive'}`:undefined} onClick={()=>setFrontWallCutaway(value=>value===side?null:side)}><EyeOff size={15}/>{side!=='front'&&<span aria-hidden="true">{side==='right'?'右':side==='left'?'左':'角'}</span>}</button>;})}</>}
+        {interactionMode==='viewing'&&cameraPreset!=='walk'&&<button type="button" className="icon-tool" aria-label="選択什器にフォーカス" title="選択した什器の実寸範囲にカメラを合わせる（全景保持を解除して使用）" disabled={!focusableFixture} onClick={focusSelectedFixture}><View size={15}/><span aria-hidden="true">選</span></button>}
         {interactionMode==='viewing'&&cameraPreset!=='walk'&&<button type="button" className={overviewLock?'icon-tool active':'icon-tool'} aria-label="全景保持" title="全景を画面内に保持（解除すると部分拡大できます）" aria-pressed={overviewLock} onClick={()=>setOverviewLock(v=>!v)}><Scan size={15}/><span aria-hidden="true">全</span></button>}
         <button className={cameraPreset === 'walk' ? 'icon-tool active' : 'icon-tool'} type="button" aria-label="ウォークスルー表示" aria-pressed={cameraPreset === 'walk'} title="ウォークスルー（WASD/矢印、Shiftで速歩）" onClick={() => setPreset('walk')}><Footprints size={15} /></button>
         {levels.length > 1 && (
@@ -12566,6 +12585,12 @@ function buildProfiledFixture(
   floorContacts: boolean,
   contactShadowBudget: ContactShadowBudget,
 ): boolean {
+  if(shapeKey==='washbasin-vessel'){
+    // Envelope-only illustrative bowl; no pedestal, faucet, drain fitting or service certification.
+    const profile=[[0,0],[.33,0],[.43,.25],[.5,.85],[.5,1],[.42,1],[.39,.82],[.29,.22],[0,.22]].map(([r,y])=>new THREE.Vector2(r,y));
+    const bowl=new THREE.Mesh(new THREE.LatheGeometry(profile,32),new THREE.MeshStandardMaterial({color:'#f5f5ef',roughness:.28,metalness:0}));
+    bowl.scale.set(w,h,d);add(bowl);return true;
+  }
   const dark = applyArchitecturalMicrostructure(new THREE.MeshStandardMaterial({ color: '#242c30', roughness: 0.42, metalness: 0.22, envMapIntensity: 0.76 }), 'powder-coat', 4, 5);
   const black = applyArchitecturalMicrostructure(new THREE.MeshStandardMaterial({ color: '#11181d', roughness: 0.3, metalness: 0.28, envMapIntensity: 0.88 }), 'powder-coat', 4, 5);
   const steel = applyArchitecturalMicrostructure(new THREE.MeshStandardMaterial({ color: '#b8c2c1', roughness: 0.24, metalness: 0.74, envMapIntensity: 1.08 }), 'brushed-metal', Math.max(3, w * 3), 8);
@@ -15075,6 +15100,17 @@ export function inspectCameraBoundsFraming(
     verticalMarginNdc,
     projectedExtents: [minX, maxX, minY, maxY] as const,
   });
+}
+
+/** Camera framing only: exact rotated authored fixture envelope, including support/FL base. */
+export function measuredFixtureFocusBounds(fixture:Fixture,project:StoreProject,levels:Level[],fixtures:Fixture[],ceilings:Ceiling[]):THREE.Box3|null{
+  const w=fixture.width,d=fixture.depth,h=fixture.height??FIXTURE_KINDS[fixture.kind].height;
+  if(![w,d,h,fixture.x,fixture.y,fixture.rotation].every(Number.isFinite)||Math.min(w,d,h)<=0)return null;
+  const base=levelWorldY(levels,fixture.levelId,fixturePlacementBaseElevation(fixture,fixtures,levelHeight(levels,fixture.levelId,project.ceilingHeight),ceilings));
+  const center=new THREE.Vector3(toSceneX(fixture.x+w/2,project),base,toSceneZ(fixture.y+d/2,project));
+  const matrix=new THREE.Matrix4().compose(center,new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),-fixture.rotation*Math.PI/180),new THREE.Vector3(1,1,1));
+  const bounds=new THREE.Box3(new THREE.Vector3(-w/2,0,-d/2),new THREE.Vector3(w/2,h,d/2)).applyMatrix4(matrix);
+  return bounds.expandByScalar(Math.max(.12,Math.max(w,d,h)*.15));
 }
 
 type OverviewCameraPose=Readonly<{position:THREE.Vector3;quaternion:THREE.Quaternion;target:THREE.Vector3;zoom:number}>;

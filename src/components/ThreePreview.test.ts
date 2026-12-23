@@ -113,6 +113,7 @@ import {
   inspectWebglRenderer,
   inspectCameraBoundsFraming,
   captureOverviewCameraPose,
+  measuredFixtureFocusBounds,
   enforceOverviewCameraPose,
   inspectImportedAssetRenderability,
   lineRaycastThreshold,
@@ -462,6 +463,20 @@ describe('ThreePreview deterministic capture camera', () => {
     const horizontalMarginPixels = (1 - Math.max(...projectedX.map(Math.abs))) * 945 / 2;
 
     expect(horizontalMarginPixels).toBeGreaterThanOrEqual(48);
+  });
+
+  it('fits the rotated, elevated measured fixture envelope without changing authored placement',()=>{
+    const project=createDefaultProject('restaurant');
+    const levels:Level[]=[{id:'active',name:'Ground',elevation:0,height:3.2,locked:false}];
+    const support={...createFixture('counter',1,1,'active'),id:'support',x:1,y:1,width:2,depth:2,height:.85,rotation:0,placementMode:'floor' as const};
+    const fixture={...createFixture('custom',1.5,1.5,'active'),id:'focus',x:1.5,y:1.5,width:.8,depth:.4,height:.2,rotation:90,placementMode:'surface' as const,supportFixtureId:support.id};
+    const before=JSON.stringify(fixture);const bounds=measuredFixtureFocusBounds(fixture,project,levels,[support,fixture],[])!;
+    expect(bounds.getSize(new THREE.Vector3()).toArray()).toEqual(expect.arrayContaining([expect.closeTo(.64,6),expect.closeTo(.44,6),expect.closeTo(1.04,6)]));
+    expect(bounds.min.y).toBeCloseTo(.73,6);expect(bounds.max.y).toBeCloseTo(1.17,6);
+    for(const camera of [new THREE.PerspectiveCamera(42,1.5,.1,500),new THREE.OrthographicCamera(-6,6,4,-4,.1,500)]){
+      fitCameraForBounds(camera,project,'iso',bounds,1.5);expect(inspectCameraBoundsFraming(camera,bounds).safeContainsBounds).toBe(true);
+    }
+    expect(JSON.stringify(fixture)).toBe(before);
   });
 
   it('rejects only overview-lock clipping, restoring exact perspective and orthographic camera pose and target',()=>{
@@ -7280,6 +7295,11 @@ describe('practical bounded native viewport priority', () => {
     expect(fastBuiltinFixtureImportRequests([support,ticFixture],[ticType],[tic],'active')[0]?.asset?.storageKey).toBe(builtinAssetForPreset('tanico-tic-a2cpi','far')?.storageKey);
     expect(fastBuiltinFixtureImportRequests([ticFixture],[ticType],[tic],'active')).toEqual([]);
     expect(fastBuiltinFixtureImportRequests([support,{...ticFixture,x:20}],[ticType],[tic],'active')).toEqual([]);
+    const toto=builtinAssetForPreset('toto-ls705-nw1')!,totoType={...posType,id:'toto-type',assetModelId:toto.id,width:.4,depth:.4,height:.125};
+    const totoFixture={...ticFixture,id:'toto-native',fixtureTypeId:totoType.id,assetPresetId:'toto-ls705-nw1',width:.4,depth:.4,height:.125};
+    expect(fastBuiltinFixtureImportRequests([support,totoFixture],[totoType],[toto],'active')[0]?.asset?.storageKey).toBe(builtinAssetForPreset('toto-ls705-nw1','far')?.storageKey);
+    expect(fastBuiltinFixtureImportRequests([totoFixture],[totoType],[toto],'active')).toEqual([]);
+    expect(fastBuiltinFixtureImportRequests([support,{...totoFixture,x:20}],[totoType],[toto],'active')).toEqual([]);
     // The authoritative detailed/export path continues using the original linked near media.
     expect(fixtureImportRequestsForLod('detailed',fixtures,types,assets).map(r=>r.asset?.id)).toEqual(assets.map(asset=>asset.id));
   });
@@ -7359,6 +7379,8 @@ describe('published native-scale original model assets', () => {
     ['', 'ikea-norden-70422394-white-one-leaf-v0.1.1-near.glb', 'ikea-norden-70422394-white-one-leaf', .89, .8, .74, 'floor'],
     ['', 'storeexpress-61-809-53-2-white-v0.1.0-far.glb', 'storeexpress-61-809-53-2-white', .9, .45, .92, 'floor'],
     ['', 'storeexpress-61-809-53-2-white-v0.1.0-near.glb', 'storeexpress-61-809-53-2-white', .9, .45, .92, 'floor'],
+    ['', 'toto-ls705-nw1-v0.1.1-far.glb', 'toto-ls705-nw1', .4, .4, .125, 'surface'],
+    ['', 'toto-ls705-nw1-v0.1.1-near.glb', 'toto-ls705-nw1', .4, .4, .125, 'surface'],
   ] as const)('authenticates archived %s / %s and retains native scale', async (archive, member, presetId, width, depth, height, placementMode) => {
     const explicitRevision=/-v(\d+\.\d+\.\d+)-(?:near|far)\.glb$/.exec(member)?.[1];
     const buffer = archive ? await originalGlb(archive, member) : await (await getBuiltinAssetBlob(builtinAssetForPreset(presetId,member.endsWith('-near.glb')?'near':'far',explicitRevision)!.storageKey))!.arrayBuffer();
@@ -7409,7 +7431,7 @@ describe('published native-scale original model assets', () => {
         expect((base.material as THREE.MeshLambertMaterial).emissive.getHex()).toBe(0);
         expect(base.geometry.getAttribute('color')).toBe(before.get(base)!.geometry.getAttribute('color'));
       }
-      expect(imported.userData.fastBuiltinDraws).toBe(presetId==='hoshizaki-hr75bt3'&&manifest?.lod==='far'?4:({ 'hoshizaki-hr75bt3':25, 'maruzen-m822e':15, 'tanico-tre-pr-150':2, 'tanico-tre-wt180nb':2, 'hoshizaki-ssb48dt':26, 'maruzen-bsm1-126rn':3, 'ikea-sandsberg-09420394-black':3, 'ikea-sandsberg-chair-80605430-black':3, 'teraoka-web3800p-g3-customer104':4, 'hoshizaki-rts120std':6, 'okamura-63y6am-za75':1, 'tanico-tic-a2cpi':4, 'ikea-norden-70422394-white-one-leaf':2, 'storeexpress-61-809-53-2-white':3 })[presetId]);
+      expect(imported.userData.fastBuiltinDraws).toBe(presetId==='hoshizaki-hr75bt3'&&manifest?.lod==='far'?4:({ 'hoshizaki-hr75bt3':25, 'maruzen-m822e':15, 'tanico-tre-pr-150':2, 'tanico-tre-wt180nb':2, 'hoshizaki-ssb48dt':26, 'maruzen-bsm1-126rn':3, 'ikea-sandsberg-09420394-black':3, 'ikea-sandsberg-chair-80605430-black':3, 'teraoka-web3800p-g3-customer104':4, 'hoshizaki-rts120std':6, 'okamura-63y6am-za75':1, 'tanico-tic-a2cpi':4, 'ikea-norden-70422394-white-one-leaf':2, 'storeexpress-61-809-53-2-white':3, 'toto-ls705-nw1':1 })[presetId]);
       expect(imported.userData.fastBuiltinTransparentMeshes).toBe(presetId==='hoshizaki-ssb48dt'||presetId==='hoshizaki-rts120std'?2:0);
       expect(imported.userData.fastBuiltinRenderTriangles).toBe(presetId==='hoshizaki-ssb48dt'?272:presetId==='hoshizaki-rts120std'?308:imported.userData.importedAssetRenderedTriangleCount);
       expect(imported.userData.fastBuiltinBytes).toBe(buffer.byteLength);

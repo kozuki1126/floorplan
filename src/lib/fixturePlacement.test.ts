@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Fixture, Level, Opening, Wall } from '../types';
-import { applyFixturePatch, findSupportFixture, fixtureMountingHeight, fixturePlacementBaseElevation, isValidFixtureSupport, normalizeFixtureSupportGraph, hasValidWallFixtureHost, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge } from './fixturePlacement';
+import { applyFixturePatch, findSupportFixture, fixtureMountingHeight, fixturePlacementBaseElevation, isValidFixtureSupport, normalizeFixtureSupportGraph, hasValidWallFixtureHost, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureWallGap } from './fixturePlacement';
 
 function makeFixture(patch: Partial<Fixture> & Pick<Fixture, 'id'>): Fixture {
   const { id, ...rest } = patch;
@@ -275,5 +275,26 @@ describe('explicit grid-independent precision nudge',()=>{
       expect(preciseFixtureNudge([{...item,...patch}],item.id,item.levelId,'x',1)).toBeNull();
     expect(preciseFixtureNudge([item],item.id,'other','x',1)).toBeNull();
     expect(preciseFixtureNudge([item],item.id,item.levelId,'x',5)).toBeNull();
+  });
+});
+
+
+describe('floor fixture explicit wall face gap',()=>{
+  const fixture=makeFixture({id:'f',x:2,y:2,width:1.2,depth:.8,rotation:30});
+  const wall:Wall={id:'authored',levelId:fixture.levelId,name:'wall',start:{x:0,y:0},end:{x:6,y:0},height:2.8,baseOffset:0,thickness:.12,phase:'new',locked:false};
+  it('preserves tangent coordinate, rotation and dimensions, uses rotated footprint nearest point',()=>{
+    const patch=planFloorFixtureWallGap(fixture,[fixture],wall,50)!;
+    const radius=.6*Math.sin(Math.PI/6)+.4*Math.cos(Math.PI/6);
+    expect(patch.x).toBe(2);expect(patch.y!+.4-radius).toBeCloseTo(.11,10);
+    expect(Object.keys(patch).sort()).toEqual(['x','y']);
+    const opposite={...fixture,y:-3};const back=planFloorFixtureWallGap(opposite,[opposite],wall,100)!;
+    expect(back.y!+.4+radius).toBeCloseTo(-.16,10);
+  });
+  it('rejects overhang, uncertain side, support child, invalid target and invalid gap',()=>{
+    expect(planFloorFixtureWallGap(fixture,[fixture],{...wall,end:{x:2.1,y:0}},50)).toBeNull();
+    expect(planFloorFixtureWallGap({...fixture,y:-.4},[fixture],wall,50)).toBeNull();
+    const child=makeFixture({id:'child',supportFixtureId:fixture.id});expect(planFloorFixtureWallGap(fixture,[fixture,child],wall,50)).toBeNull();
+    for(const patch of [{phase:'demolish' as const},{levelId:'elsewhere'},{id:'za-wall-generated'},{baseOffset:.1}])expect(planFloorFixtureWallGap(fixture,[fixture],{...wall,...patch},50)).toBeNull();
+    expect(planFloorFixtureWallGap(fixture,[fixture],wall,-10)).toBeNull();
   });
 });

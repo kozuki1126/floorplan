@@ -36,7 +36,7 @@ import {
 import { validateAndStoreAssetFile } from './lib/assetValidation';
 import { builtinAssetForPreset, builtinManifestForPreset, isBuiltinAssetStorageKey } from './lib/builtinAssets';
 import { authenticateVerifiedNativeAsset, hasVerifiedNativeAssetByteLength, type VerifiedNativeAsset } from './lib/verifiedImportRegistry';
-import { fixtureHeight, fixturePlacementMode, applyFixturePatch, detachChildren, hasGroundedGeometricSupport, hasValidWallFixtureHost, isSupportFixture, isSurfacePlaceable, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, placeFixtureOnSupport } from './lib/fixturePlacement';
+import { fixtureHeight, fixturePlacementMode, applyFixturePatch, detachChildren, hasGroundedGeometricSupport, hasValidWallFixtureHost, isSupportFixture, isSurfacePlaceable, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureWallGap, placeFixtureOnSupport } from './lib/fixturePlacement';
 import { findFreeFixturePlacement, type FixturePlacementContext, type FixturePlacementResult } from './lib/fixtureAutoPlacement';
 import { normalizeLevelPatch, selectionLevelId, type LevelEntityCollections } from './lib/levels';
 import {
@@ -1076,6 +1076,17 @@ export default function App() {
     const updated=preciseFixtureNudge(presentRef.current.fixtures,id,resolvedActiveLevelId,axis,millimeters);
     if(updated)void commit({fixtures:updated});
   },[activeLevelIsLocked,resolvedActiveLevelId,commit]);
+
+  const handleFloorFixtureWallGap = useCallback((id:string,wallId:string,gapMm:number)=>{
+    if(activeLevelIsLocked()||selection?.type!=='fixture'||selection.id!==id)return;
+    const current=presentRef.current;
+    const fixture=current.fixtures.find(item=>item.id===id&&item.levelId===resolvedActiveLevelId);
+    const wall=current.walls.find(item=>item.id===wallId&&item.levelId===resolvedActiveLevelId);
+    const patch=fixture&&wall&&planFloorFixtureWallGap(fixture,current.fixtures,wall,gapMm);
+    if(!fixture||!patch){void showAlert({title:'指定した壁面離れを適用できません',message:'同階の有効な壁と、什器外形が壁端の範囲内にあることを確認してください。',impact:'元の位置・寸法・回転は変更していません。',recovery:'基準壁または什器位置を見直してください。',tone:'warning'});return;}
+    if(Math.abs((patch.x??fixture.x)-fixture.x)<1e-9&&Math.abs((patch.y??fixture.y)-fixture.y)<1e-9)return;
+    void commit({fixtures:applyFixturePatch(current.fixtures,id,patch,resolvedActiveLevelId)});
+  },[activeLevelIsLocked,selection,resolvedActiveLevelId,commit,showAlert]);
 
   const updateObstacleCommit = useCallback(
     (id: string, patch: Partial<Obstacle>) => {
@@ -2974,6 +2985,7 @@ export default function App() {
                 onChangeFixtureWallHost={handleChangeFixtureWallHost}
                 onChangeWallMountElevation={handleChangeWallMountElevation}
                 onPreciseFixtureNudge={handlePreciseFixtureNudge}
+                onFloorFixtureWallGap={handleFloorFixtureWallGap}
                 storeyHeight={levels.find(level=>level.id===resolvedActiveLevelId)?.height}
                 onBulkAlign={handleBulkAlign}
                 onBulkLock={handleBulkLock}
