@@ -2002,3 +2002,14 @@ it('draws RFT closed full 476mm and separate 450mm support deck reference withou
  expect(JSON.stringify(d)).toBe(before);
  for(const old of [{...f,assetPresetId:'hoshizaki-rft120mncj'},{...f,shapeKey:'cold-worktable-closed' as Fixture['shapeKey']}])expect(buildPlanSvg(floorplan({fixtures:[old],zones:[]}))).not.toContain('fixture-rft-deck');
 });
+
+it('SAR open-glass plan shows separate nominal inner tray, four glass centerlines and caster centers, not old generic',()=>{
+ const f:Fixture={...fixture,id:'sar',name:'SAR-ES120FU',kind:'fridge',manufacturer:'パナソニック',model:'SAR-ES120FU',shapeKey:'showcase-island-open-glass' as Fixture['shapeKey'],assetPresetId:'panasonic-sar-es120fu-open-glass',placementMode:'floor',width:1.17,depth:.87,height:.83,x:1,y:1,rotation:30,phase:'new'};
+ const d=floorplan({fixtures:[f],zones:[]}),before=JSON.stringify(d),svg=buildPlanSvg(d);
+ const get=(role:string)=>svg.match(new RegExp(`<[^>]+data-role="${role}"[^>]*>`))?.[0]??'',n=(t:string,k:string)=>Number(t.match(new RegExp(` ${k}="([^"]+)"`))?.[1]),scale=Number(svg.match(/data-scale-svg-units-per-meter="([^"]+)"/)?.[1]);
+ const inner=get('fixture-sar-inner-tray');expect(n(inner,'width')*1000/scale).toBeCloseTo(1090,4);expect(n(inner,'height')*1000/scale).toBeCloseTo(697,4);
+ expect(inner).toContain('nominal-inner-tray-not-support');expect(svg.match(/data-role="fixture-sar-glass-reference"/g)).toHaveLength(4);expect(svg.match(/data-role="fixture-sar-caster-center-reference"/g)).toHaveLength(4);
+ expect(svg).toContain('data-sar-open-top-reference="valid" data-sar-top-support="none"');expect(svg).toContain('data-sar-tray-floor-local-reference-mm="484"');expect(JSON.stringify(d)).toBe(before);
+ for(const old of [{...f,assetPresetId:'panasonic-sar-es120fu'},{...f,shapeKey:'showcase-island' as Fixture['shapeKey']}])expect(buildPlanSvg(floorplan({fixtures:[old],zones:[]}))).not.toContain('fixture-sar-inner-tray');
+ const resized=buildPlanSvg(floorplan({fixtures:[{...f,depth:.9}],zones:[]}));expect(resized).toContain('data-sar-open-top-reference="needs-review"');expect(resized).not.toContain('data-sar-tray-floor-local-reference-mm');
+});

@@ -97,3 +97,8 @@ it('RFT-120MTCJ exact native and old RFT-120MNCJ are not aliases',()=>{
  expect(exact).toEqual(['hoshizaki-rft120mtcj-handle476']);expect(old).toContain('hoshizaki-rft120mncj');
  expect(findAssetPreset('hoshizaki-rft120mncj')?.depthMm).toBe(450);
 });
+
+it('SAR open glass native is distinct from prior same-model generic',()=>{
+ expect(searchCatalog(index,'SAR-ES120FU','refrigeration','builtin').results.map(e=>e.preset.id)).toEqual(['panasonic-sar-es120fu-open-glass']);
+ expect(searchCatalog(index,'SAR-ES120FU','refrigeration','generic').results.map(e=>e.preset.id)).toContain('panasonic-sar-es120fu');
+});

@@ -1632,3 +1632,14 @@ it('RFT exact closed plan separates 450mm deck and 26mm non-support handle band,
  expect(val(deck,'y')).toBeCloseTo(3.026,10);expect(val(deck,'height')).toBeCloseTo(.45,10);expect(val(strip,'y')).toBeCloseTo(3,10);expect(val(strip,'height')).toBeCloseTo(.026,10);expect(markup.match(/data-role="fixture-rft-handle-reference"/g)).toHaveLength(2);
  for(const old of [{...f,assetPresetId:'hoshizaki-rft120mncj'},{...f,shapeKey:'fridge-counter' as const}])expect(renderEditor(false,{fixtures:[old],initialScale:150})).not.toContain('fixture-rft-deck');
 });
+
+it('SAR open four-glass showcase exact plan marks distinguish inner tray and caster reference, no implied support/legacy marks',()=>{
+ const f:Fixture={...createFixture('fridge',2,3),id:'sar',assetPresetId:'panasonic-sar-es120fu-open-glass',shapeKey:'showcase-island-open-glass',width:1.17,depth:.87,height:.83,x:2,y:3,rotation:30,placementMode:'floor',manufacturer:'パナソニック',model:'SAR-ES120FU'};
+ const markup=renderEditor(false,{fixtures:[f],initialScale:150});
+ const inner=markup.match(/<rect[^>]*data-role="fixture-sar-inner-tray"[^>]*>/)?.[0]!,glass=[...markup.matchAll(/<line[^>]*data-role="fixture-sar-glass-reference"[^>]*>/g)].map(m=>m[0]),casters=[...markup.matchAll(/<ellipse[^>]*data-role="fixture-sar-caster-center-reference"[^>]*>/g)].map(m=>m[0]);
+ const val=(tag:string,key:string)=>Number(tag.match(new RegExp(` ${key}="([^"]+)"`))?.[1]);
+ expect(val(inner,'x')).toBeCloseTo(2.04,10);expect(val(inner,'y')).toBeCloseTo(3.0865,10);expect(val(inner,'width')).toBeCloseTo(1.09,10);expect(val(inner,'height')).toBeCloseTo(.697,10);expect(inner).toContain('nominal-inner-tray-not-support');
+ expect(glass).toHaveLength(4);expect(casters).toHaveLength(4);
+ expect(Math.max(...casters.map(c=>val(c,'cx')))-Math.min(...casters.map(c=>val(c,'cx')))).toBeCloseTo(.892,10);expect(Math.max(...casters.map(c=>val(c,'cy')))-Math.min(...casters.map(c=>val(c,'cy')))).toBeCloseTo(.506,10);
+ for(const old of [{...f,assetPresetId:'panasonic-sar-es120fu'},{...f,shapeKey:'showcase-island' as const}])expect(renderEditor(false,{fixtures:[old],initialScale:150})).not.toContain('fixture-sar-inner-tray');
+});

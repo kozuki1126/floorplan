@@ -8825,3 +8825,74 @@ describe('RFT-120MTCJ exact closed handle-envelope native admission',()=>{
   expect(model.getObjectByName('Fixture_rft')!.children.length).toBeGreaterThan(1);disposeTree(model);disposeTree(helper);
  });
 });
+
+describe('SAR-ES120FU exact empty open-top native glass admission',()=>{
+ const preset='panasonic-sar-es120fu-open-glass',project=createDefaultProject('retail'),levels:Level[]=[{id:'active',name:'Upper',elevation:4,height:3.2,locked:false}];
+ const fixture:Fixture={...createFixture('fridge',1,1,'active'),id:'sar',name:'sar',x:1,y:1,width:1.17,depth:.87,height:.83,rotation:0,placementMode:'floor',assetPresetId:preset,shapeKey:'showcase-island-open-glass',manufacturer:'パナソニック',model:'SAR-ES120FU',fixtureTypeId:'sar-type'};
+ const near=()=>builtinAssetForPreset(preset,'near','0.1.2')!;
+ const type=():FixtureTypeDefinition=>({id:'sar-type',name:'SAR-ES120FU open OFF',width:1.17,depth:.87,height:.83,assetModelId:near().id,frontClearance:0,sideClearance:0,utilities:[]});
+ const bad:Partial<Fixture>[]=[{assetPresetId:'panasonic-sar-es120fu'},{shapeKey:'showcase-island'},{manufacturer:'other'},{model:'other'},{kind:'custom'},{depth:.8705},{height:.82},{placementMode:undefined},{placementMode:'surface'},{supportFixtureId:'fake'},{hostWallId:'fake'},{hostWallSide:1},{phase:'demolish'},{levelId:'other'}];
+ it('gates exact floor linked only; cheap proxy stays open and does not paint opaque glass or lid',()=>{
+  expect(fastBuiltinFixtureImportRequests([fixture],[type()],[near()],'active')[0]?.asset?.storageKey).toBe(builtinAssetForPreset(preset,'far','0.1.2')?.storageKey);
+  for(const patch of bad)expect(fastBuiltinFixtureImportRequests([{...fixture,...patch}],[type()],[near()],'active')).toEqual([]);
+  const batch=createFastFixtureBatch([fixture],project),mesh=batch.getObjectByName('Fixture_FastBatch_Bodies_showcase-island-open-glass') as THREE.InstancedMesh;
+  expect(mesh.count).toBe(1);for(let i=0;i<3;i++){expect(mesh.geometry.boundingBox!.min.getComponent(i)).toBeCloseTo(-.5,5);expect(mesh.geometry.boundingBox!.max.getComponent(i)).toBeCloseTo(.5,5);}
+  const local=new THREE.Mesh(mesh.geometry,new THREE.MeshBasicMaterial({side:THREE.DoubleSide}));local.updateMatrixWorld(true);
+  for(const x of [-400,0,400])for(const z of [-250,0,250]){
+   const hit=new THREE.Raycaster(new THREE.Vector3(x/1170,1,z/870),new THREE.Vector3(0,-1,0)).intersectObject(local)[0];expect((hit.point.y+.5)*830).toBeCloseTo(484,3);
+  }
+  for(const x of [-446,446])for(const z of [-247,259]){
+   const hit=new THREE.Raycaster(new THREE.Vector3(x/1170,-1,z/870),new THREE.Vector3(0,1,0)).intersectObject(local)[0];expect(hit.point.y).toBeCloseTo(-.5,6);
+  }
+  local.material.dispose();disposeTree(batch);
+ });
+ it('authenticates exact one four-pane normalized RGBA mesh and 3 opaque roles; no opaque glass shadow or geometry mutation',async()=>{
+  for(const [lod,triangles,bytes,sha] of [['near',2854,155608,'f69eec6328e195344c1c6c1b19383f639399fce5bc03ac389671f1da3f9973f2'],['far',486,40116,'4d312af33786c10d0d331954e7665bbc3f8a3ae2097dfd6e57a9e03e33de1608']] as const){
+   const asset=builtinAssetForPreset(preset,lod,'0.1.2')!,buffer=await(await getBuiltinAssetBlob(asset.storageKey))!.arrayBuffer();expect(buffer.byteLength).toBe(bytes);expect((await authenticateVerifiedNativeAsset(buffer))?.sha256).toBe(sha);
+   const source=await parseImportedGltfBuffer(buffer);
+   for(const patch of bad)expect(()=>createImportedFixtureRoot(source,{...fixture,...patch},type(),asset,project,levels,[{...fixture,...patch}],[])).toThrow('SAR-ES120FU');
+   const imported=createImportedFixtureRoot(source,fixture,type(),asset,project,levels,[fixture],[]);
+   expect(imported.userData).toMatchObject({importedAssetDeviceState:'off',importedAssetDisplayState:'empty-open-top',importedAssetOpticalStatus:'illustrative-unverified',importedAssetSupportLoadStatus:'unverified',importedAssetWorldBaseElevationMm:4000,importedAssetUniformScaleMicrounits:1000000,importedAssetRenderedTriangleCount:triangles,importedAssetFittedSizeMm:{width:1170,depth:870,height:830}});
+   const world=new THREE.Box3().setFromObject(imported);expect(world.min.y).toBeCloseTo(4,6);expect(world.max.y).toBeCloseTo(4.83,6);
+   const meshes:THREE.Mesh[]=[];imported.traverse(o=>{expect(o).not.toBeInstanceOf(THREE.Light);if(o instanceof THREE.Mesh)meshes.push(o);});expect(meshes).toHaveLength(4);
+   const glass=meshes.find(m=>(m.material as THREE.Material).transparent)!,mat=glass.material as THREE.MeshStandardMaterial,color=glass.geometry.getAttribute('color') as THREE.BufferAttribute;
+   expect(glass.castShadow).toBe(false);expect(glass.receiveShadow).toBe(false);expect(mat.side).toBe(THREE.FrontSide);expect(mat.depthWrite).toBe(false);expect(mat.depthTest).toBe(true);expect(mat.opacity).toBe(1);expect(mat.emissive.getHex()).toBe(0);expect(color.normalized).toBe(true);expect(color.array).toBeInstanceOf(Uint16Array);expect(color.itemSize).toBe(4);expect(color.count).toBe(96);
+   const tuples=Array.from({length:96},(_,i)=>Array.from(color.array.slice(i*4,i*4+4)).join(','));
+   expect(tuples.filter(t=>t==='32768,43253,45875,2294')).toHaveLength(32);expect(tuples.filter(t=>t==='24903,43908,45875,34734')).toHaveLength(64);
+   for(const m of meshes.filter(m=>m!==glass)){expect(m.castShadow).toBe(true);expect((m.material as THREE.MeshStandardMaterial).emissive.getHex()).toBe(0);}
+   if(lod==='far'){
+    const old=color.array[3];color.array[3]=65535;expect(()=>prepareFastBuiltinPreview(imported)).toThrow('SAR exact RGBA');color.array[3]=old;
+    mat.depthWrite=true;expect(()=>prepareFastBuiltinPreview(imported)).toThrow('SAR exact RGBA');mat.depthWrite=false;
+    const white=meshes.find(m=>(m.material as THREE.Material).name==='White coated cabinet and tray')!.material as THREE.MeshStandardMaterial;
+    white.emissive.setRGB(.1,.1,.1);expect(()=>prepareFastBuiltinPreview(imported)).toThrow('SAR exact opaque material');white.emissive.setRGB(0,0,0);
+    const geometry=glass.geometry,order=glass.renderOrder;prepareFastBuiltinPreview(imported);
+    expect(imported.userData).toMatchObject({fastBuiltinDraws:4,fastBuiltinRenderTriangles:486,fastBuiltinTransparentMeshes:1});
+    expect(glass.geometry).toBe(geometry);expect(glass.geometry.getAttribute('color')).toBe(color);expect(glass.renderOrder).toBe(order);
+    expect(glass.material).toBeInstanceOf(THREE.MeshStandardMaterial);expect(glass.material).not.toBe(mat);
+    expect((glass.material as THREE.MeshStandardMaterial).side).toBe(THREE.FrontSide);expect((glass.material as THREE.MeshStandardMaterial).depthWrite).toBe(false);
+    for(const m of meshes.filter(m=>m!==glass)){expect(m.material).toBeInstanceOf(THREE.MeshLambertMaterial);expect((m.material as THREE.MeshLambertMaterial).emissive.getHex()).toBe(0);}
+   }else{
+    const modelRoot=new THREE.Group(),level=levelRoot('active',4),proxy=new THREE.Group();proxy.name='Fixture_Proxy_sar';proxy.userData={selectableType:'fixture',selectableId:fixture.id};proxy.add(new THREE.Mesh(new THREE.BoxGeometry(1.17,.83,.87),new THREE.MeshBasicMaterial()));level.add(proxy);modelRoot.add(level,imported);
+    const moved={...fixture,x:1.5,rotation:30};expect(updateRetainedFixtureTransforms(modelRoot,[moved],project,levels,[])).toBe(true);expect(imported.rotation.y).toBeCloseTo(-Math.PI/6,6);
+    for(const patch of [{height:.8305},{model:'spoof'},{placementMode:'surface' as const},{supportFixtureId:'fake'}])expect(updateRetainedFixtureTransforms(modelRoot,[{...moved,...patch}],project,levels,[])).toBe(false);
+    modelRoot.remove(imported);disposeTree(modelRoot);
+   }
+   disposeTree(imported);disposeTree(source);
+  }
+ });
+ it('invalid dedicated SAR uses only exact inert envelope in detailed/GLB staging; old generic remains',()=>{
+  const policy=deriveRenderingPolicy({intent:'viewing',viewSettings:{...DEFAULT_VIEW_SETTINGS,template:'work',showShadows:false},fixtureCount:1,requestedLod:'detailed'});
+  const cases:Fixture[]=[{...fixture,depth:.8705},{...fixture,model:'spoof'},{...fixture,assetPresetId:'other'},{...fixture,placementMode:'surface'}];
+  for(const value of cases){
+   const model=new THREE.Group(),helper=new THREE.Group();
+   buildStackedStoreModel(model,helper,project,levels,'active',[],[value],[],[],[],[],DEFAULT_MATERIALS,policy.effectiveViewSettings,'detailed',1,()=>new THREE.MeshStandardMaterial({color:'#ffffff'}),policy);
+   const check=(root:THREE.Group)=>{
+    const node=root.getObjectByName('Fixture_sar')!;expect(node).toBeTruthy();const meshes:THREE.Mesh[]=[];node.traverse(o=>{expect(o).not.toBeInstanceOf(THREE.Light);if(o instanceof THREE.Mesh)meshes.push(o);});expect(meshes).toHaveLength(1);
+    expect((meshes[0].material as THREE.MeshStandardMaterial).emissive.getHex()).toBe(0);const size=new THREE.Box3().setFromObject(node).getSize(new THREE.Vector3());expect(size.x).toBeCloseTo(value.width,6);expect(size.y).toBeCloseTo(value.height!,6);expect(size.z).toBeCloseTo(value.depth,6);
+   };
+   check(model);const staged=createGlbExportStaging(model,createLevelPresentationState());check(staged.root);staged.dispose();disposeTree(model);disposeTree(helper);
+  }
+  const old:Fixture={...fixture,assetPresetId:'panasonic-sar-es120fu',shapeKey:'showcase-island'};
+  expect(fastBuiltinFixtureImportRequests([old],[type()],[near()],'active')).toHaveLength(0);
+ });
+});

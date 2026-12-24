@@ -1431,3 +1431,17 @@ it('RFT parent envelope and deck metadata separate while child support FL is geo
  const invalid={...d,fixtures:[{...parent,depth:.45},child,bad]};expect(equipmentScheduleEntries(invalid)[0]!.mountNeedsReview).toBe(true);const invalidSvg=await (await svgBlob(invalid)).text();expect(invalidSvg).toContain('data-rft-support-deck-status="needs-review"');expect(invalidSvg).not.toContain('data-rft-support-deck-d-mm=');
  expect(JSON.stringify(d)).toBe(before);
 });
+
+it('SAR open-top no-support reference crossformat: no inferred FL or ceiling/surface, old unchanged',async()=>{
+ const d=makeDocument(createDefaultProject('retail'),[],[],[]),level=d.levels[0]!;
+ const f:Fixture={id:'sar',name:'SAR-ES120FU',kind:'fridge',manufacturer:'パナソニック',model:'SAR-ES120FU',assetPresetId:'panasonic-sar-es120fu-open-glass',shapeKey:'showcase-island-open-glass' as Fixture['shapeKey'],levelId:level.id,x:1,y:1,width:1.17,depth:.87,height:.83,rotation:0,color:'#888',locked:false,placementMode:'floor'};
+ const child:Fixture={id:'sar-child',name:'POS',kind:'register',levelId:level.id,x:1.4,y:1.3,width:.2,depth:.2,height:.3,rotation:0,color:'#888',locked:false,placementMode:'surface',supportFixtureId:f.id};
+ const wrong:Fixture={...f,id:'sar-resize',depth:.9};const old:Fixture={...f,id:'sar-old',assetPresetId:'panasonic-sar-es120fu',shapeKey:'showcase-island'};
+ d.fixtures=[f,child,wrong,old];const before=JSON.stringify(d);
+ const a=equipmentScheduleEntries(d);expect(a[0]!.lines[5]).toContain('上面開放・載置支持面なし');expect(a[1]!.lines[5]).toContain('要確認');expect(a[1]!.lines[5]).not.toContain('FL+');expect(a[2]!.mountNeedsReview).toBe(true);expect(a[3]!.lines[5]).toBe('床置き');
+ const csv=(await fixturesCsvBlob(d).text()).replace(/^\uFEFF/,'').split('\r\n').map(l=>l.split(','));const i=(name:string)=>csv[0]!.indexOf(name),row=(id:string)=>csv.find(l=>l[i('什器ID')]===id)!;
+ expect(row('sar')[i('奥行(mm)')]).toBe('870');expect(row('sar-child')[i('FL下端参考(mm)')]).toBe('');
+ const svg=await (await svgBlob(d)).text();expect(svg).toContain('data-sar-open-top-reference="valid" data-sar-top-support="none"');expect(svg).toContain('data-sar-open-top-reference="needs-review"');
+ const raw=await dxfBlob(d).text();expect(raw).toContain('SAR_TOP_SUPPORT=NONE');expect(raw).toContain('SAR_NOMINAL_INNER_W_MM=1090');expect(raw).toContain('SAR_TRAY_FLOOR_LOCAL_REFERENCE_MM=484');expect(dxfComments(raw)).toContain('FIXTURE_MOUNT ID sar-child LAYER FIXTURE_SURFACE_UNVERIFIED SUPPORT sar FL_BASE_MM UNKNOWN GEOMETRY_ONLY');
+ expect(JSON.stringify(d)).toBe(before);
+});

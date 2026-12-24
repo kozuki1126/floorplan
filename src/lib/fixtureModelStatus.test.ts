@@ -201,3 +201,11 @@ it('RFT exact registered new closed-envelope and geometric floor state are separ
  for(const patch of [{shapeKey:'fridge-counter' as const},{kind:'counter' as const},{manufacturer:'other'},{model:'other'}])expect(inspectFixtureModelReference({...f,...patch},state)).toMatchObject({referenceConditionsMatch:false,shapeStatus:'mismatch'});
  expect(inspectFixtureModelReference({...f,hostWallSide:1},state)).toMatchObject({referenceConditionsMatch:false,placementStatus:'unconfirmed'});
 });
+
+it('SAR exact open-glass reference remains separate from generic and edited envelope',()=>{
+ const {f,state}=setup('panasonic-sar-es120fu-open-glass');
+ expect(inspectFixtureModelReference(f,state)).toMatchObject({referenceConditionsMatch:true,dimensionStatus:'exact',shapeStatus:'matched',placementStatus:'matched'});
+ expect(inspectFixtureModelReference({...f,width:1.1705},state)).toMatchObject({referenceConditionsMatch:false,dimensionStatus:'mismatch'});
+ for(const patch of [{shapeKey:'showcase-island' as const},{kind:'counter' as const},{manufacturer:'other'},{model:'other'}])expect(inspectFixtureModelReference({...f,...patch},state)).toMatchObject({referenceConditionsMatch:false,shapeStatus:'mismatch'});
+ expect(inspectFixtureModelReference({...f,hostWallSide:1},state)).toMatchObject({referenceConditionsMatch:false,placementStatus:'unconfirmed'});
+});

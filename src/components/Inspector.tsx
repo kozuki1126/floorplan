@@ -20,7 +20,7 @@ import type {
   ZoneKind,
 } from '../types';
 import { formatArea, zoneArea, fixturePolygon } from '../lib/geometry';
-import { FLOOR_WALL_GAPS_MM, CEILING_PANEL_PRESET_ID, XFX_LIGHT_PRESET_ID, isVisualOnlyXfxLight, QT300_PRESET_ID, isVisualOnlyQt300, qt300Nominal, hasGroundedQt300Reference, directCeilingReferenceHostElevation, VISUAL_ONLY_RICE_CART_PRESET_ID, isVisualOnlyRiceCart, VISUAL_ONLY_HANDWASH_PRESET_ID, isVisualOnlyHandwashStand, VISUAL_ONLY_WASTEBIN_PRESET_ID, isVisualOnlyWastebin, VISUAL_ONLY_TEA_DISPENSER_PRESET_ID, isVisualOnlyTeaDispenser, isVisualOnlyKnifeCabinet, isVisualOnlyDishDispenser, isVisualOnlyXCart, isVisualOnlyUmbrellaStand, isVisualOnlyGuidePole, isVisualOnlySign, isVisualOnlyBakeryCart, isVisualOnlySupportChair, isVisualOnlyThreeSeatBench, isVisualOnlyShoppingCart, isVisualOnlyFoldedBasket, isVisualOnlyGarmentRack, isVisualOnlyFittingRoom, isVisualOnlyShoeMirrorStool, isVisualOnlyDigitalAFrame, isVisualOnlyDoubleBowlSink, doubleBowlSinkNominal, isVisualOnlyMshcRamp, mshcRampNominal, VISUAL_ONLY_MSHC_RAMP_PRESET_ID, measureDoubleBowlSinkReferencePoints, measureFixtureFrontProjection, measureFixtureLongitudinalEndClearance, parseFloorWallGapMm, measureFixtureAuthoredEnvelope, COLD_WORKTABLE_PRESET_ID, isColdWorktableFixture, RFT_COLD_FREEZER_PRESET_ID, isRftColdFreezerReference, fixtureSupportPlane, ceilingPanelHostElevation, isCeilingPanelFixture, measureFloorFixturePair, canMeasureFloorFixtureWall, measureFloorFixtureWall, measureSurfaceFixtureSupport, measureSurfaceSiblingSpacing, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, planPreciseSurfaceFixtureInPlaceRotation, planSurfaceFixtureLocalNudge, SURFACE_ROTATION_ANGLES, SURFACE_ALIGN_GAPS_MM, type SurfaceAlignMode, type SurfaceDuplicateSide, isFloorFixtureAlignmentReference, type FloorFixtureReferenceDatum, canPreciselyNudgeFixture, fixturePlacementBaseElevation, fixturePlacementMode, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable } from '../lib/fixturePlacement';
+import { FLOOR_WALL_GAPS_MM, CEILING_PANEL_PRESET_ID, XFX_LIGHT_PRESET_ID, isVisualOnlyXfxLight, QT300_PRESET_ID, isVisualOnlyQt300, qt300Nominal, hasGroundedQt300Reference, directCeilingReferenceHostElevation, VISUAL_ONLY_RICE_CART_PRESET_ID, isVisualOnlyRiceCart, VISUAL_ONLY_HANDWASH_PRESET_ID, isVisualOnlyHandwashStand, VISUAL_ONLY_WASTEBIN_PRESET_ID, isVisualOnlyWastebin, VISUAL_ONLY_TEA_DISPENSER_PRESET_ID, isVisualOnlyTeaDispenser, isVisualOnlyKnifeCabinet, isVisualOnlyDishDispenser, isVisualOnlyXCart, isVisualOnlyUmbrellaStand, isVisualOnlyGuidePole, isVisualOnlySign, isVisualOnlyBakeryCart, isVisualOnlySupportChair, isVisualOnlyThreeSeatBench, isVisualOnlyShoppingCart, isVisualOnlyFoldedBasket, isVisualOnlyGarmentRack, isVisualOnlyFittingRoom, isVisualOnlyShoeMirrorStool, isVisualOnlyDigitalAFrame, isVisualOnlyDoubleBowlSink, doubleBowlSinkNominal, isVisualOnlyMshcRamp, mshcRampNominal, VISUAL_ONLY_MSHC_RAMP_PRESET_ID, measureDoubleBowlSinkReferencePoints, measureFixtureFrontProjection, measureFixtureLongitudinalEndClearance, parseFloorWallGapMm, measureFixtureAuthoredEnvelope, COLD_WORKTABLE_PRESET_ID, isColdWorktableFixture, RFT_COLD_FREEZER_PRESET_ID, isRftColdFreezerReference, SAR_OPEN_GLASS_PRESET_ID, isSarOpenGlassReference, sarOpenGlassNominal, fixtureSupportPlane, ceilingPanelHostElevation, isCeilingPanelFixture, measureFloorFixturePair, canMeasureFloorFixtureWall, measureFloorFixtureWall, measureSurfaceFixtureSupport, measureSurfaceSiblingSpacing, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, planPreciseSurfaceFixtureInPlaceRotation, planSurfaceFixtureLocalNudge, SURFACE_ROTATION_ANGLES, SURFACE_ALIGN_GAPS_MM, type SurfaceAlignMode, type SurfaceDuplicateSide, isFloorFixtureAlignmentReference, type FloorFixtureReferenceDatum, canPreciselyNudgeFixture, fixturePlacementBaseElevation, fixturePlacementMode, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable } from '../lib/fixturePlacement';
 import { createZoneShapePreset2D, type ZoneShapePreset2D } from '../lib/zoneShapePresets2D';
 import { LengthInput } from './LengthInput';
 import { formatLengthInput, type LengthInputUnit } from '../lib/units';
@@ -108,6 +108,7 @@ export function catalogModelAvailability(presetId: string): { label: string; det
   const preset = findAssetPreset(presetId);
   const native = catalogNativeManifest(preset);
   if (!preset || !native) {
+    if(presetId==='panasonic-sar-es120fu')return {label:'汎用3D・旧型番参照',detail:'旧登録寸法を保持し、専用の上部開放四面ガラスモデルとは区別します。既存の配置・外観形状を自動変更しません。'};
     if(presetId==='hoshizaki-rft120mncj')return {label:'汎用3D・旧寸法要確認',detail:'旧登録D450mmを保持。別型番RFT-120MNCJのメーカー本体D600mmとの相違があり、既存配置を自動変更しません。MTCJの専用モデルとは別です。'};
     if(presetId==='toshibatec-qt300')return {label:'汎用3D・旧型番参照',detail:'旧QT-300の寸法のみ参照。15型白・最大高419mm・一体プリンターの専用内蔵GLBとは区別し、既存配置は変更しません。'};
     if(presetId==='maruzen-mshc-30se')return {label:'汎用3D・本体D1000',detail:'従来の本体のみ寸法参照。図面スロープ設置例D1300とは別で、旧配置を変更しません。'};
@@ -119,6 +120,7 @@ export function catalogModelAvailability(presetId: string): { label: string; det
   }
   if(presetId===VISUAL_ONLY_MSHC_RAMP_PRESET_ID)return {label:'内蔵実寸3D・参考スロープ',detail:'本体D1000＋図面前出300mmを含む参考占有外形D1300。上り約25mmは独自近似。閉扉・消灯、床置専用・支持対象外。標準付属・固定・施工安全・動作は未確認。'};
   if(presetId===LATERAL_SHOWCASE_PRESET)return {label:'内蔵実寸3D・支持対象外',detail:'61-830-39-2の公称外形954×419×1800mm。ガラス棚4枚・閉扉の独自近似。載置支持、開閉、耐荷重・転倒防止・施工は未認証です。'};
+  if(presetId===SAR_OPEN_GLASS_PRESET_ID)return {label:'内蔵実寸3D・上部開放・支持対象外',detail:'SAR-ES120FU公称1170×870×830mm、内寸1090×697mm・空槽、四面ガラス上部開放、4キャスター・2アジャスター。停止状態・上面支持なし。冷却・ガラス強度・耐荷重・衛生・施工未認証。'};
   if(presetId===RFT_COLD_FREEZER_PRESET_ID)return {label:'内蔵実寸3D・天板支持',detail:'取手込み閉扉外形1200×476×800mm、本体・天板1200×450mm、H800mm固定。取手出幅26mmを除外した名目幾何支持面のみ。実耐荷重・冷却・衛生・放熱・電気・施工は未認証。'};
   if(presetId===COLD_WORKTABLE_PRESET_ID)return {label:'内蔵実寸3D・天板支持',detail:'外形D626mm（取手込み）、天板D600mm・H800mmのみ載置可能。耐荷重・衛生・放熱・施工は未認証です。'};
   if(presetId===VISUAL_ONLY_TEA_DISPENSER_PRESET_ID)return {label:'内蔵実寸3D・要支持面',detail:'最低高840mmの卓上給茶機。自身に有効な支持面が必要であり、上面は他機器の載置先にしません。給排水・施工条件未認証。'};
@@ -813,6 +815,13 @@ export function Inspector({
             <span>AS-X404R2W ／ 798×396×293 mm（本体）</span>
             <button type="button" className="secondary" disabled={readOnly||selectedCount!==1||fixture.locked} onClick={()=>onUpgradeNocria(fixture.id)}>専用実寸モデルへ切替</button>
             <small className="model-reference-scope">選択1件のみ。位置・FL・壁・角度・名称・価格を保持し、1回で元に戻せます。奥行5mmの補正はしません。</small>
+          </div>}
+          {isSarOpenGlassReference(fixture)&&<div className="property-fields" role="status" aria-label="SAR-ES120FU上部開放ショーケース参照">
+            <strong>上部開放・空槽・停止状態／載置支持対象外</strong>
+            <span>登録外形1170×870×830mm / 内寸1090×697mm</span>
+            <span>空槽底 FL約484mm（推定）／ロードラインから内板H257mm（図面値）</span>
+            <small className="hint">上部に蓋・天板はありません。4キャスター・2アジャスターの静止外観。冷却・ガラス強度・耐荷重・衛生・電気・施工は未認証です。</small>
+            {!sarOpenGlassNominal(fixture)&&<strong className="model-reference-warning">専用原寸条件外。上記は登録参考値です。</strong>}
           </div>}
           {isRftColdFreezerReference(fixture)&&<div className="property-fields" role="status" aria-label="RFT-120MTCJ冷凍冷蔵作業台支持面">
             <strong>{fixtureSupportPlane(fixture)?'登録寸法基準の天板支持面（幾何確認）':'支持面未確認・載置対象外'}</strong>

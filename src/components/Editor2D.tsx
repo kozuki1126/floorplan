@@ -8,6 +8,7 @@ import { mshcRampPlanMarks } from '../lib/mshcRampPlanSymbol';
 import { xfxLinearLightPlanMarks } from '../lib/xfxLinearLightPlanSymbol';
 import { qt300PlanMarks } from '../lib/qt300PlanSymbol';
 import { rftColdTablePlanMarks } from '../lib/rftColdTablePlanSymbol';
+import { sarOpenGlassPlanMarks } from '../lib/sarOpenGlassPlanSymbol';
 import { fixtureBehindExpandedWallHit } from '../lib/wallFixtureHit';
 export { orderedPlanFixtures } from '../lib/fixturePlanPaintOrder';
 import { forwardRef, useCallback, useEffect, useId, useImperativeHandle, useMemo, useRef, useState } from 'react';
@@ -4099,6 +4100,14 @@ function FixturePlanSymbol({ fixture, scale }: { fixture: Fixture; scale: number
       <rect data-role="fixture-rft-deck" data-reference-depth-mm="450" data-reference-rear-offset-mm="13" data-reference-local="proportional-static-schematic" {...deck}/>
       <rect data-role="fixture-rft-handle-exclusion-reference" data-reference-depth-mm="26" data-reference-kind="not-support-plane" {...handleStrip} fill="#e9dfc5" fillOpacity={.35} strokeDasharray={`${3/scale} ${2/scale}`}/>
       {handles.map((line,i)=><line key={i} data-role="fixture-rft-handle-reference" data-reference-kind="independent-static-approximation" {...line}/>)}
+    </g>;
+  }
+  if(symbol==='showcase-island-open-glass'&&fixture.assetPresetId==='panasonic-sar-es120fu-open-glass'){
+    const {inner,glass,casters}=sarOpenGlassPlanMarks(cx,cy,width,depth);
+    return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
+      <rect data-role="fixture-sar-inner-tray" data-reference-width-mm="1090" data-reference-depth-mm="697" data-reference-kind="nominal-inner-tray-not-support" {...inner}/>
+      {glass.map((line,i)=><line key={i} data-role="fixture-sar-glass-reference" data-reference-kind="independent-glass-centerline" {...line}/>)}
+      {casters.map((caster,i)=><ellipse key={i} data-role="fixture-sar-caster-center-reference" data-reference-kind="nominal-center-schematic" {...caster} strokeDasharray={`${3/scale} ${2/scale}`} fill="none"/>)}
     </g>;
   }
   if (fixture.kind === 'fridge' || fixture.kind === 'freezer' || symbol === 'fridge-vertical' || symbol === 'fridge-counter') {

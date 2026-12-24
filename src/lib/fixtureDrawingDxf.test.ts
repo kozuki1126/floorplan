@@ -110,3 +110,12 @@ it('RFT raw CAD uses model-mm D476 but distinct nominal D450 layers, no legacy u
  expect(all.filter(e=>layer(e,'EQ_NOM_FRONT'))).toHaveLength(0);expect(entities(buildEquipmentDrawingDxf(d,'legacy')).filter(e=>v(e,8)?.startsWith('EQ_NOM_'))).toHaveLength(0);
  expect(JSON.stringify(d)).toBe(before);
 });
+
+it('SAR model-mm CAD exact overall, inner tray W1090 D697, four glass and eight schematic caster-center strokes; old not upgraded',()=>{
+ const f:Fixture={...bs2,id:'sar',name:'SAR-ES120FU',kind:'fridge',manufacturer:'パナソニック',model:'SAR-ES120FU',assetPresetId:'panasonic-sar-es120fu-open-glass',shapeKey:'showcase-island-open-glass' as Fixture['shapeKey'],width:1.17,depth:.87,height:.83,placementMode:'floor'};
+ const d=make([f,{...f,id:'legacy',assetPresetId:'panasonic-sar-es120fu',shapeKey:'showcase-island'}]),before=JSON.stringify(d),all=entities(buildEquipmentDrawingDxf(d,f.id));
+ expect(extent(all.filter(e=>layer(e,'EQ_ENV_FRONT')))).toEqual({x:0,y:0,w:1170,h:830});expect(extent(all.filter(e=>layer(e,'EQ_ENV_TOP'))).h).toBe(870);
+ const tray=extent(shapes(all,'equipment-reference-sar-tray','top'));expect(tray.w).toBe(1090);expect(tray.h).toBe(697);
+ expect(shapes(all,'equipment-reference-sar-glass','top')).toHaveLength(4);expect(shapes(all,'equipment-reference-sar-caster-center','top')).toHaveLength(8);
+ expect(entities(buildEquipmentDrawingDxf(d,'legacy')).filter(e=>v(e,8)?.startsWith('EQ_REF_'))).toHaveLength(0);expect(JSON.stringify(d)).toBe(before);
+});

@@ -175,3 +175,18 @@ it('RFT static 1200×476×800 occupied / 1200×450×800 manufacturer body separa
   const raw=doc();raw.fixtures=[control];const c=parseSvg(buildEquipmentDrawingSvg(raw,f.id));expect(find(c,'equipment-reference-lines')).toHaveLength(0);expect(find(c,'equipment-registered-envelope')).toHaveLength(3);expect(metadata(c).reference).toBeNull();
  }
 });
+
+it('SAR empty open 1170×870×830 has 1:20 static reference, manufacturer inner/load-line and old/current facts separated',()=>{
+ const f:Fixture={...bs2,id:'sar',name:'SAR-ES120FU',kind:'fridge',manufacturer:'パナソニック',model:'SAR-ES120FU',assetPresetId:'panasonic-sar-es120fu-open-glass',shapeKey:'showcase-island-open-glass' as Fixture['shapeKey'],placementMode:'floor',width:1.17,depth:.87,height:.83,phase:'new'};
+ const d=doc([f]),before=JSON.stringify(d),root=parseSvg(buildEquipmentDrawingSvg(d,f.id)),m=metadata(root);
+ expect(m.scaleDenominator).toBe(20);expect(m.registeredDimensionsMm).toEqual({width:1170,depth:870,height:830});expect(m.manufacturerNominalDimensionsMm).toEqual(m.registeredDimensionsMm);
+ expect(m.manufacturerNominalDetailsMm.innerLoadSpaceMm).toEqual({width:1090,depth:697,heightToLoadLine:257});expect(m.manufacturerNominalDetailsMm.casterPitchMm).toEqual([892,506]);
+ expect(m.manufacturerNominalDetailsMm.evaporatorPlateCounts).toEqual({currentProduct:2,earlierDocumentation:4});expect(m.manufacturerNominalDetailsMm.evaporatorSupportCounts).toEqual({currentProduct:1,earlierDocumentation:2});
+ expect(m.reference.nearSha256).toMatch(/^f69eec63/);expect(m.reference.modelReferenceMm.trayFloorFromBaseMm).toBe(484);expect(m.reference.modelReferenceMm.topSupport).toBe(false);
+ const views=find(root,'equipment-view');expect(views.map(v=>{const a=find(v,'equipment-registered-envelope')[0]!;return [val(a,'width'),val(a,'height')]})).toEqual([[58.5,43.5],[58.5,41.5],[43.5,41.5]]);
+ expect(find(views[0]!,'equipment-reference-sar-glass')).toHaveLength(4);expect(find(views[0]!,'equipment-reference-sar-caster-center')).toHaveLength(8);expect(find(root,'equipment-reference-sar-tray')).toHaveLength(1);
+ expect(JSON.stringify(d)).toBe(before);
+ for(const control of [{...f,assetPresetId:'panasonic-sar-es120fu'},{...f,shapeKey:'showcase-island' as Fixture['shapeKey']},{...f,depth:.9},{...f,placementMode:'surface' as const},{...f,fixtureTypeId:'unknown'}]){
+  const raw=doc();raw.fixtures=[control];const c=parseSvg(buildEquipmentDrawingSvg(raw,f.id));expect(find(c,'equipment-reference-lines')).toHaveLength(0);expect(find(c,'equipment-registered-envelope')).toHaveLength(3);expect(metadata(c).reference).toBeNull();
+ }
+});

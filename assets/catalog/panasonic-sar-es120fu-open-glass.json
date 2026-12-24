@@ -1,0 +1,628 @@
+{
+  "assetId": "panasonic-sar-es120fu-open-glass",
+  "revision": "0.1.2",
+  "manufacturer": "Panasonic",
+  "model": "SAR-ES120FU",
+  "dimensionsMm": {
+    "width": 1170,
+    "depth": 870,
+    "height": 830
+  },
+  "source": {
+    "officialProduct": "https://panasonic.co.jp/hvac-cc/biz/products/cold-chain/item/details.php?no=SAR-ES120FU",
+    "officialImage": "https://panasonic.co.jp/hvac-cc/biz/products/cold-chain/gazou/gazou/03_01_SARES120FU.jpg",
+    "manufacturerOriginDrawingSecondaryMirror": "https://www.epoch88.com/wp-content/item_spec/SAR-ES120FU.pdf",
+    "drawingNumber": "SAR-ES120FU-00 (2022-02-22), product847-000-97"
+  },
+  "fidelity": {
+    "appearance": "Independent display-only empty open-top four-sided glass island; no original imagery, logo or drawing content reused."
+  },
+  "qaTargets": {
+    "envelopeToleranceMm": 0.05,
+    "lodTriangles": {
+      "near": 12000,
+      "mid": 3000,
+      "far": 500
+    }
+  },
+  "placement": {
+    "mode": "floor",
+    "front": "Blender -Y / glTF +Z",
+    "supportSurface": false,
+    "upperOpening": true,
+    "casterPitchOfficialMm": [
+      892,
+      506
+    ],
+    "frontCasterOffsetFromEnvelopeMm": 188
+  },
+  "officialBodyReference": {
+    "mainTubWmm": 1160,
+    "mainTubDmm": 860,
+    "lowerCabinetWmm": 1000,
+    "lowerCabinetDmm": 700,
+    "lowerCabinetHIncludingCastersMm": 308,
+    "tubHmm": 255,
+    "glassUpperHReferenceMm": 267,
+    "innerWmm": 1090,
+    "innerDmm": 697,
+    "innerHLoadLineToDeckMm": 257
+  },
+  "authoredApproximation": {
+    "emptyDeckFLmm": 484,
+    "glassThicknessMm": 5,
+    "wheelRadiusMm": 22,
+    "glassWidthsAndFrameNotCertified": true
+  },
+  "limitations": [
+    "Current manufacturer lists two evaporation plates and one support; prior official page lists four and two. Internal mechanisms not modeled or certified.",
+    "Open-top empty OFF display proxy. No lid, goods, night sheet, cable, refrigeration, thermal, sanitation, glass, loads, stability, safety or installation validation.",
+    "Dedicated exact candidate identity; existing generic panasonic-sar-es120fu remains distinct, no automatic migration or replacement."
+  ],
+  "legacyCatalogPresetId": "panasonic-sar-es120fu",
+  "shapeProposal": "showcase-island-open-glass",
+  "sourceFacts": {
+    "officialCurrentProduct": {
+      "url": "https://panasonic.co.jp/hvac-cc/biz/products/cold-chain/item/details.php?no=SAR-ES120FU",
+      "model": "SAR-ES120FU",
+      "externalWdhMm": [
+        1170,
+        870,
+        830
+      ],
+      "capacityL": 195,
+      "fourSideSeeThrough": true,
+      "casters": 4,
+      "adjustBolts": 2,
+      "evaporationPlates": 2,
+      "evaporationPlateSupport": 1,
+      "doors": false,
+      "shelves": false,
+      "photo": "https://panasonic.co.jp/hvac-cc/biz/products/cold-chain/gazou/gazou/03_01_SARES120FU.jpg"
+    },
+    "officialPriorProductPage": {
+      "url": "https://panasonic.biz/appliance/cold_chain/products/sar/SAR-ES120FU/",
+      "earlierPlateCount": 4,
+      "earlierSupportCount": 2,
+      "note": "Earlier page differs; current official listing and 2022 drawing indicate 2/1. This is not modeled."
+    },
+    "manufacturerOriginDrawingDealerMirror": {
+      "url": "https://www.epoch88.com/wp-content/item_spec/SAR-ES120FU.pdf",
+      "manufacturerTitleBlock": "Panasonic Corporation",
+      "drawing": "SAR-ES120FU-00",
+      "date": "2022-02-22",
+      "productCode": "847-000-97",
+      "externalWdhMm": [
+        1170,
+        870,
+        830
+      ],
+      "mainTubWdhMm": [
+        1160,
+        860,
+        255
+      ],
+      "lowerCabinetWdMm": [
+        1000,
+        700
+      ],
+      "lowerIncludingCastersH": 308,
+      "glassHeightReferenceMm": 267,
+      "insideWdhMm": [
+        1090,
+        697,
+        257
+      ],
+      "insideHeightDatum": "load line to display tray, not total open-top clear height",
+      "casterPitchXyMm": [
+        892,
+        506
+      ],
+      "frontCasterOffsetMm": 188,
+      "adjusterOffsetFromFrontCasterMm": 64
+    },
+    "authoredVisualApproximation": {
+      "emptyDisplayDeckFLmm": 484,
+      "glassPlateThicknessMm": 5,
+      "frontBackPaneWidthMm": 1120,
+      "sidePaneDepthMm": 827,
+      "rimHeightMm": 10,
+      "casterWheelRadiusMm": 22,
+      "adjusterBottomFLmm": 10
+    },
+    "scope": "Independent empty open-top four-sided clear island; no functional mechanisms. Dealer mirror clearly carries Panasonic manufacturer drawing title block; not claimed official-hosted. Source files not redistributed."
+  },
+  "validation": {
+    "assetId": "panasonic-sar-es120fu-open-glass",
+    "revision": "0.1.2",
+    "blenderVersion": "4.3.2",
+    "targetMm": [
+      1170,
+      870,
+      830
+    ],
+    "lods": [
+      {
+        "lod": "near",
+        "source": {
+          "minMm": [
+            -584.9999785423279,
+            -435.0000023841858,
+            0.0
+          ],
+          "maxMm": [
+            584.9999785423279,
+            435.0000023841858,
+            829.9999833106995
+          ],
+          "envelopeMm": [
+            1169.9999570846558,
+            870.0000047683716,
+            829.9999833106995
+          ],
+          "triangles": 2854,
+          "materials": 4
+        },
+        "glbRoundTrip": {
+          "minMm": [
+            -584.9999785423279,
+            -435.0000023841858,
+            0.0
+          ],
+          "maxMm": [
+            584.9999785423279,
+            435.0000023841858,
+            829.9999833106995
+          ],
+          "envelopeMm": [
+            1169.9999570846558,
+            870.0000047683716,
+            829.9999833106995
+          ],
+          "triangles": 2854,
+          "materials": 4
+        },
+        "glbBytes": 155608,
+        "glbSha256": "f69eec6328e195344c1c6c1b19383f639399fce5bc03ac389671f1da3f9973f2",
+        "blendSha256": "66343b86208ad925c583bf68bd658a2a5bb7f3d519b51c2fe77a79274fd06c0a",
+        "drawPrimitives": 4,
+        "checks": {
+          "sourceEnvelope": true,
+          "roundTripEnvelope": true,
+          "roundTripAnchor": true,
+          "identityTransforms": true,
+          "triangleBudget": true,
+          "drawBudget": true,
+          "sizeBudget": true,
+          "materials": true,
+          "noExternalUri": true,
+          "assetExtras": true
+        },
+        "result": "PASS"
+      },
+      {
+        "lod": "mid",
+        "source": {
+          "minMm": [
+            -584.9999785423279,
+            -435.0000023841858,
+            0.0
+          ],
+          "maxMm": [
+            584.9999785423279,
+            435.0000023841858,
+            829.9999833106995
+          ],
+          "envelopeMm": [
+            1169.9999570846558,
+            870.0000047683716,
+            829.9999833106995
+          ],
+          "triangles": 1414,
+          "materials": 4
+        },
+        "glbRoundTrip": {
+          "minMm": [
+            -584.9999785423279,
+            -435.0000023841858,
+            0.0
+          ],
+          "maxMm": [
+            584.9999785423279,
+            435.0000023841858,
+            829.9999833106995
+          ],
+          "envelopeMm": [
+            1169.9999570846558,
+            870.0000047683716,
+            829.9999833106995
+          ],
+          "triangles": 1414,
+          "materials": 4
+        },
+        "glbBytes": 90880,
+        "glbSha256": "c9bcda71ac13c6e258f85712b82a058bb3c5ff4d7f75a96fee890a708931182f",
+        "blendSha256": null,
+        "drawPrimitives": 4,
+        "checks": {
+          "sourceEnvelope": true,
+          "roundTripEnvelope": true,
+          "roundTripAnchor": true,
+          "identityTransforms": true,
+          "triangleBudget": true,
+          "drawBudget": true,
+          "sizeBudget": true,
+          "materials": true,
+          "noExternalUri": true,
+          "assetExtras": true
+        },
+        "result": "PASS"
+      },
+      {
+        "lod": "far",
+        "source": {
+          "minMm": [
+            -584.9999785423279,
+            -435.0000023841858,
+            0.0
+          ],
+          "maxMm": [
+            584.9999785423279,
+            435.0000023841858,
+            829.9999833106995
+          ],
+          "envelopeMm": [
+            1169.9999570846558,
+            870.0000047683716,
+            829.9999833106995
+          ],
+          "triangles": 486,
+          "materials": 4
+        },
+        "glbRoundTrip": {
+          "minMm": [
+            -584.9999785423279,
+            -435.0000023841858,
+            0.0
+          ],
+          "maxMm": [
+            584.9999785423279,
+            435.0000023841858,
+            829.9999833106995
+          ],
+          "envelopeMm": [
+            1169.9999570846558,
+            870.0000047683716,
+            829.9999833106995
+          ],
+          "triangles": 486,
+          "materials": 4
+        },
+        "glbBytes": 40116,
+        "glbSha256": "4d312af33786c10d0d331954e7665bbc3f8a3ae2097dfd6e57a9e03e33de1608",
+        "blendSha256": null,
+        "drawPrimitives": 4,
+        "checks": {
+          "sourceEnvelope": true,
+          "roundTripEnvelope": true,
+          "roundTripAnchor": true,
+          "identityTransforms": true,
+          "triangleBudget": true,
+          "drawBudget": true,
+          "sizeBudget": true,
+          "materials": true,
+          "noExternalUri": true,
+          "assetExtras": true
+        },
+        "result": "PASS"
+      }
+    ],
+    "result": "PASS",
+    "limits": [
+      "No manufacturer visual endorsement, glass strength, cooling, sanitation, cashier operation, load, stability, thermal performance, installation or safety certification",
+      "No app integration"
+    ]
+  },
+  "strictValidation": [
+    {
+      "lod": "near",
+      "sha256": "f69eec6328e195344c1c6c1b19383f639399fce5bc03ac389671f1da3f9973f2",
+      "topPlaneBoundsMm": [
+        1143.0,
+        0.0,
+        842.0
+      ],
+      "rawTriangles": 2854,
+      "degenerateTriangles": 0,
+      "draws": 4,
+      "strictMinMm": [
+        -584.9999785423279,
+        0.0,
+        -435.0000023841858
+      ],
+      "strictMaxMm": [
+        584.9999785423279,
+        829.9999833106995,
+        435.0000023841858
+      ],
+      "actualMinMm": [
+        -585.0,
+        0.0,
+        -435.0
+      ],
+      "actualMaxMm": [
+        585.0,
+        830.0,
+        435.0
+      ],
+      "checks": {
+        "identity": true,
+        "strictMatchesActual": true,
+        "actualOfficialEnvelope": true,
+        "bottomAnchor": true,
+        "nonDegenerate": true,
+        "drawCap": true,
+        "rawTriangleCap": true,
+        "exactAssetExtras": true,
+        "noExternalUri": true,
+        "noTexture": true
+      },
+      "pass": true
+    },
+    {
+      "lod": "mid",
+      "sha256": "c9bcda71ac13c6e258f85712b82a058bb3c5ff4d7f75a96fee890a708931182f",
+      "topPlaneBoundsMm": [
+        1143.0,
+        0.0,
+        842.0
+      ],
+      "rawTriangles": 1414,
+      "degenerateTriangles": 0,
+      "draws": 4,
+      "strictMinMm": [
+        -584.9999785423279,
+        0.0,
+        -435.0000023841858
+      ],
+      "strictMaxMm": [
+        584.9999785423279,
+        829.9999833106995,
+        435.0000023841858
+      ],
+      "actualMinMm": [
+        -585.0,
+        0.0,
+        -435.0
+      ],
+      "actualMaxMm": [
+        585.0,
+        830.0,
+        435.0
+      ],
+      "checks": {
+        "identity": true,
+        "strictMatchesActual": true,
+        "actualOfficialEnvelope": true,
+        "bottomAnchor": true,
+        "nonDegenerate": true,
+        "drawCap": true,
+        "rawTriangleCap": true,
+        "exactAssetExtras": true,
+        "noExternalUri": true,
+        "noTexture": true
+      },
+      "pass": true
+    },
+    {
+      "lod": "far",
+      "sha256": "4d312af33786c10d0d331954e7665bbc3f8a3ae2097dfd6e57a9e03e33de1608",
+      "topPlaneBoundsMm": [
+        1146.0,
+        0.0,
+        843.5
+      ],
+      "rawTriangles": 486,
+      "degenerateTriangles": 0,
+      "draws": 4,
+      "strictMinMm": [
+        -584.9999785423279,
+        0.0,
+        -435.0000023841858
+      ],
+      "strictMaxMm": [
+        584.9999785423279,
+        829.9999833106995,
+        435.0000023841858
+      ],
+      "actualMinMm": [
+        -585.0,
+        0.0,
+        -435.0
+      ],
+      "actualMaxMm": [
+        585.0,
+        830.0,
+        435.0
+      ],
+      "checks": {
+        "identity": true,
+        "strictMatchesActual": true,
+        "actualOfficialEnvelope": true,
+        "bottomAnchor": true,
+        "nonDegenerate": true,
+        "drawCap": true,
+        "rawTriangleCap": true,
+        "exactAssetExtras": true,
+        "noExternalUri": true,
+        "noTexture": true
+      },
+      "pass": true
+    }
+  ],
+  "glassValidation": [
+    {
+      "lod": "near",
+      "glassNode": "Material batch Illustrative clear physical-thickness glass",
+      "material": "Illustrative clear physical-thickness glass",
+      "glassTriangles": 48,
+      "accessor": {
+        "bufferView": 11,
+        "componentType": 5123,
+        "count": 96,
+        "normalized": true,
+        "type": "VEC4"
+      },
+      "alphaValues": [
+        0.035,
+        0.53
+      ],
+      "checks": {
+        "glassExactlyFourPhysicalBoxes48TrianglesNoExtraCover": true,
+        "oneGlassDraw": true,
+        "rgbaVEC4NormalizedIntegerOrFloating": true,
+        "twoFaceEdgeAlphaValues": true,
+        "glassBlend": true,
+        "baseMaterialAlpha1": true,
+        "glassMaterialNoEmission": true
+      },
+      "pass": true
+    },
+    {
+      "lod": "mid",
+      "glassNode": "Material batch Illustrative clear physical-thickness glass",
+      "material": "Illustrative clear physical-thickness glass",
+      "glassTriangles": 48,
+      "accessor": {
+        "bufferView": 11,
+        "componentType": 5123,
+        "count": 96,
+        "normalized": true,
+        "type": "VEC4"
+      },
+      "alphaValues": [
+        0.035,
+        0.53
+      ],
+      "checks": {
+        "glassExactlyFourPhysicalBoxes48TrianglesNoExtraCover": true,
+        "oneGlassDraw": true,
+        "rgbaVEC4NormalizedIntegerOrFloating": true,
+        "twoFaceEdgeAlphaValues": true,
+        "glassBlend": true,
+        "baseMaterialAlpha1": true,
+        "glassMaterialNoEmission": true
+      },
+      "pass": true
+    },
+    {
+      "lod": "far",
+      "glassNode": "Material batch Illustrative clear physical-thickness glass",
+      "material": "Illustrative clear physical-thickness glass",
+      "glassTriangles": 48,
+      "accessor": {
+        "bufferView": 11,
+        "componentType": 5123,
+        "count": 96,
+        "normalized": true,
+        "type": "VEC4"
+      },
+      "alphaValues": [
+        0.035,
+        0.53
+      ],
+      "checks": {
+        "glassExactlyFourPhysicalBoxes48TrianglesNoExtraCover": true,
+        "oneGlassDraw": true,
+        "rgbaVEC4NormalizedIntegerOrFloating": true,
+        "twoFaceEdgeAlphaValues": true,
+        "glassBlend": true,
+        "baseMaterialAlpha1": true,
+        "glassMaterialNoEmission": true
+      },
+      "pass": true
+    }
+  ],
+  "additionalArchiveProofs": {
+    "geometry-validation.json": "34595aff11a35a1ef2d7e843b37c8b36a9578ed2508f62fdee4c57e6ae9ab6e0",
+    "outer-plane-overlap.json": "fe47c1423aeb07bc70edd7be4694b916c8ba0f3030addde6bfac18bcf144f06a",
+    "unchanged-near-mid-proof.json": "031635d2c43f061860382be206551fc14d283db1af66ed66fcc5b086fdb62061",
+    "visual-review.json": "fa4914b904312c94e9ad6dfb2ecb28a5c2195ee51a747ac13f5b028f7373a43f",
+    "far-vent-ab-raw.json": "0cb9bc44ef55a8989ddecd2547a14567ecba28c7d9f0296738d58d8b6c1e0bd5"
+  },
+  "presetManufacturer": "パナソニック",
+  "catalogContract": {
+    "presetId": "panasonic-sar-es120fu-open-glass",
+    "kind": "fridge",
+    "category": "refrigeration",
+    "shapeKey": "showcase-island-open-glass",
+    "placementMode": "floor",
+    "exactDimensionsMm": [
+      1170,
+      870,
+      830
+    ],
+    "ownSupport": false,
+    "upperSupport": false,
+    "legacyPresetId": "panasonic-sar-es120fu",
+    "legacyUnchanged": true
+  },
+  "sourceArchive": {
+    "path": "assets/pilots/panasonic-sar-es120fu-open-glass-v0.1.2-candidate.zip",
+    "sha256": "dcfe0a116939eb126fbc7aa9fbd4bfd067b17b85cfe50bef7cc2dee693befc6c",
+    "revision": "0.1.2"
+  },
+  "runtimeEvidence": {
+    "snapshotIndexSha256": "bc14e8dda567d7ba88b1cab646998ae375dbe4018c1d97caa144d4b2dc49dcab",
+    "sourceManifestBeforeAfterSha256": "73645bdd1d512121de582c5a621135430f61108afbf3bb370de453ba27bb384d",
+    "renderer": {
+      "environment": "VM software WebGL; not physical GPU certification",
+      "isolatedNative": 1,
+      "farTriangles": 486,
+      "farDraws": 4,
+      "fullNative": 12,
+      "fullTriangles": 4856,
+      "fullDraws": 38,
+      "invalidNative": 0,
+      "pairedNative": 2,
+      "pairedTriangles": 972,
+      "pairedDraws": 8,
+      "rawGlass": "one BLEND 48tri exact normalized Uint16 RGBA face32/edge64 per exact model, three opaque roles; 9 authored tray rays and 4 side pane ray hits; no emission",
+      "limits": "sampled overlap views only, per-pane ordering and optical correctness not certified; faint edges, dark white shell and dotted seams remain"
+    },
+    "ui": "17/17 actual; distinct legacy and exact identifiers; upper support excludes SAR; invalid pose/support clears reference without moving; 0.5mm mismatch not native; mobile 320/390, rotation and Undo, JSON reload",
+    "drawings": "A3 1:20 49 native paths (legacy/changed24), DXF R12 six audit0/fix0; A3/A4/CSV/DXF nominal W1170 D870 H830, cavity inner1090x697, four glass panes and caster positions; unknown child FL blank, no upper support; output JSON byte identical; no JIS certification",
+    "proofFiles": [
+      {
+        "path": "evidence/aaa-20261224-1505/sar-ui-actual-compact.zip",
+        "bytes": 396624,
+        "sha256": "d5eb96acbf79ab827ca69d0716cb8643734041acc7bbb5cd941dcb4a0ebf3a8d"
+      },
+      {
+        "path": "evidence/aaa-20261224-1505/sar-jis-crossformat-actual.zip",
+        "bytes": 209786,
+        "sha256": "96b9498dad97382c2fa469ea4278d7cdb068b7a572021accdd15340798fe1a2e"
+      },
+      {
+        "path": "evidence/aaa-20261224-1505/sar-jis-native-pdf-exact.zip",
+        "bytes": 390188,
+        "sha256": "1eaece4b98b1a46da33e5007eb85730a299dcdb24441bb5287c4d6559ef736d6"
+      },
+      {
+        "path": "evidence/aaa-20261224-1505/sar-jis-a3-a4-pdf.zip",
+        "bytes": 374306,
+        "sha256": "598ea9107411393017ca9b4dc4ea76e9b595a7c30c7789be3fd90f3a6e596f38"
+      },
+      {
+        "path": "evidence/aaa-20261224-1505/sar-renderer-final-actual-compact.zip",
+        "bytes": 336339,
+        "sha256": "c8e5bc8ed5d060ab6c9764a3f948b323a89e4e20dbc7d38b8967973ae0485cae"
+      }
+    ],
+    "suiteLog": {
+      "path": "evidence/aaa-20261224-1505/full-suite-final.log",
+      "sha256": "65a11f108381a74ef7f04d86b331497fee5559d2a350935d1b44eec368264990"
+    }
+  },
+  "release": "not released"
+}

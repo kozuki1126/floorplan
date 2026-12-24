@@ -380,6 +380,7 @@ export type FixtureShapeKey =
   | 'fridge-vertical'
   | 'fridge-counter'
   | 'showcase-island'
+  | 'showcase-island-open-glass'
   | 'showcase-glass'
   | 'shelf-open'
   | 'shelf-gondola'

@@ -81,3 +81,11 @@ it('RFT native PDF uses occupied D476 and separately dotted D450 body in top/rig
  expect(split.shapes.filter(v=>v.dash.join(' ')==='0.5 1').map(v=>[v.w,v.h])).toEqual([[120,45],[45,80]]);
  expect(find(split.rasterRoot,'equipment-rft-nominal-facts')).toHaveLength(1);expect(splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,'legacy')).shapes).toHaveLength(24);
 });
+
+it('SAR native PDF keeps W1170 H830 D870 plus open-top glass/inner/caster references, old only envelope',()=>{
+ const f:Fixture={...fixture,id:'sar',name:'SAR-ES120FU',kind:'fridge',manufacturer:'パナソニック',model:'SAR-ES120FU',assetPresetId:'panasonic-sar-es120fu-open-glass',shapeKey:'showcase-island-open-glass' as Fixture['shapeKey'],width:1.17,depth:.87,height:.83,placementMode:'floor'};
+ const d=makeDocument(createDefaultProject('retail'),[],[f,{...f,id:'legacy',assetPresetId:'panasonic-sar-es120fu',shapeKey:'showcase-island'}],[]);
+ const split=splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,f.id));
+ expect(split.labels.map(v=>v.text)).toEqual(['W 1170','H 830','D 870']);expect(split.shapes.filter(v=>v.kind==='rect'&&v.strokeWidth===.45).map(v=>[v.w,v.h])).toEqual([[58.5,43.5],[58.5,41.5],[43.5,41.5]]);
+ expect(split.shapes.length).toBe(49);expect(find(split.rasterRoot,'equipment-sar-nominal-facts')).toHaveLength(1);expect(splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,'legacy')).shapes).toHaveLength(24);
+});

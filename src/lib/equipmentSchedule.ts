@@ -2,6 +2,7 @@ import { DRAFT_JP_STATIC_LABELS } from './floorplanDraftJpFont';
 import type { FloorplanDocument } from '../types';
 import { fixtureKindLabel } from '../data/fixtures';
 import { fixtureDrawingMount } from './fixtureDrawingMount';
+import { sarOpenGlassDrawingReference } from './sarOpenGlassDrawingReference';
 import { rftDeckDrawingReference } from './rftDeckDrawingReference';
 import { fixtureCeilingDrawingReference } from './fixtureCeilingDrawingReference';
 export interface EquipmentEntry { fixtureId:string; lines:string[]; mountNeedsReview?:boolean; }
@@ -22,11 +23,12 @@ export function equipmentScheduleEntries(doc:FloorplanDocument):EquipmentEntry[]
     const ceilingText=ceilingReview?`${label}: 要確認 / FL下端要確認`:ceiling?.baseMm!==null&&ceiling?.baseMm!==undefined
       ?`${label} / FL+${ceiling.baseMm}mm（参考下端）`:'天井設置';
     const deck=rftDeckDrawingReference(f);
-    const placement=deck?(deck.valid?'床置き / 天板 W1200×D450・FL+800mm（参考） / 後+13・取手26mm除外':'冷凍冷蔵台: 支持天板要確認'):light?ceilingText:mount.mode==='wall'?mount.wallText:mount.mode==='surface'?mount.surfaceText:mount.mode==='ceiling'?ceilingText:'床置き';
+    const sar=sarOpenGlassDrawingReference(f);
+    const placement=sar?(sar.valid?'床置き / 上面開放・載置支持面なし（静止参考）':'開放ショーケース: 設置要確認'):deck?(deck.valid?'床置き / 天板 W1200×D450・FL+800mm（参考） / 後+13・取手26mm除外':'冷凍冷蔵台: 支持天板要確認'):light?ceilingText:mount.mode==='wall'?mount.wallText:mount.mode==='surface'?mount.surfaceText:mount.mode==='ceiling'?ceilingText:'床置き';
     // Only unresolved authored host/support/height geometry is a review flag.
     // Never infer status from user-authored names or declare installation safe.
     const mountNeedsReview=(mount.mode==='wall'&&(!mount.validWallHost||mount.referenceBaseMm===null))
-      ||(mount.mode==='surface'&&(mount.surfaceStatus!=='grounded'||mount.referenceBaseMm===null))||ceilingReview||!!deck&&!deck.valid;
+      ||(mount.mode==='surface'&&(mount.surfaceStatus!=='grounded'||mount.referenceBaseMm===null))||ceilingReview||!!deck&&!deck.valid||!!sar&&!sar.valid;
     return {fixtureId:f.id,mountNeedsReview,lines:[
       `${index+1}. ${f.name} | ${fixtureKindLabel(f.kind)} | ${level?.name??f.levelId} | ${phase}`,
       `什器ID: ${f.id} / 階ID: ${f.levelId}`,

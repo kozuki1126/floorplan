@@ -132,3 +132,8 @@ it('RFT MTCJ actual reference and older MNCJ dimensions are distinct, support re
  const old=catalogModelAvailability('hoshizaki-rft120mncj'),rft=catalogModelAvailability('hoshizaki-rft120mtcj-handle476');
  expect(old.label).toContain('旧寸法要確認');expect(old.detail).toContain('本体D600mm');expect(rft.detail).toContain('1200×476×800mm');expect(rft.detail).toContain('1200×450mm');expect(rft.detail).toContain('実耐荷重');
 });
+
+it('SAR new open glass static candidate and prior generic are distinct; cavity does not provide support',()=>{
+ const old=catalogModelAvailability('panasonic-sar-es120fu'),newref=catalogModelAvailability('panasonic-sar-es120fu-open-glass');
+ expect(old.label).toContain('旧型番参照');expect(newref.label).toContain('上部開放・支持対象外');expect(newref.detail).toContain('1170×870×830mm');expect(newref.detail).toContain('内寸1090×697mm');expect(newref.detail).toContain('ガラス強度');
+});

@@ -910,3 +910,14 @@ it('roundtrips RFT-120MTCJ exact closed-envelope support, retains distinct old M
  const altered=parseDocument(JSON.stringify({...doc,fixtures:[{...rft,depth:.4765},load,old]}))!;
  expect(altered.fixtures[1].supportFixtureId).toBeUndefined();expect(altered.fixtures[1]).toMatchObject({x:load.x,y:load.y,width:load.width,depth:load.depth,rotation:load.rotation});
 });
+
+it('SAR open four-glass static shape and nominal floor pose roundtrip without changing legacy generic or relocating invalid support',()=>{
+ const f={...createFixture('fridge',2,2),id:'sar',assetPresetId:'panasonic-sar-es120fu-open-glass',shapeKey:'showcase-island-open-glass' as const,placementMode:'floor' as const,width:1.17,depth:.87,height:.83,x:1.523,y:2.791,rotation:30,manufacturer:'パナソニック',model:'SAR-ES120FU'};
+ const old={...f,id:'legacy',assetPresetId:'panasonic-sar-es120fu',shapeKey:'showcase-island' as const,x:4,y:4};
+ const top={...createFixture('counter',2,2),id:'table',width:5,depth:5,height:.8,x:0,y:0};
+ const doc=makeDocument(createDefaultProject('retail'),[],[f,old,top],[]);const restored=parseDocument(JSON.stringify(doc))!;
+ expect(restored.fixtures[0]).toMatchObject({assetPresetId:f.assetPresetId,shapeKey:f.shapeKey,placementMode:'floor',width:1.17,depth:.87,height:.83,x:1.523,y:2.791,rotation:30});
+ expect(restored.fixtures[1]).toMatchObject({assetPresetId:old.assetPresetId,shapeKey:old.shapeKey,x:old.x,y:old.y,name:old.name});
+ const bad=parseDocument(JSON.stringify({...doc,fixtures:[{...f,placementMode:'surface',supportFixtureId:top.id},old,top]}))!;
+ expect(bad.fixtures[0]).toMatchObject({x:f.x,y:f.y,width:f.width,depth:f.depth,rotation:f.rotation,placementMode:'surface'});expect(bad.fixtures[0].supportFixtureId).toBeUndefined();
+});
