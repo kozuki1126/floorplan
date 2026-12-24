@@ -4,7 +4,7 @@ import { findAssetPreset, mm } from '../data/fixtureAssets';
 import { obstacleKindLabel } from '../data/obstacles';
 import type { Ceiling, Fixture, FixtureKind, FixtureTypeDefinition, Level, MaterialDefinition, Obstacle, Opening, Point, StoreProject, ValidationIssue, ValidationResult, VerticalConnection, Wall, Zone, ZoneKind } from '../types';
 import { convexPolygonsOverlap, fixtureBounds, fixturePolygon, orientedFixtureFront, overlapArea, pointToPolygonBoundaryDistance, polygonBounds, polygonDistance, polygonInsidePolygon, polygonInsideProjectFootprint, polygonIntersectionArea, projectFootprintBoundaryRings, rectContains, rectInsidePolygon, rectInsideProjectFootprint, rectsOverlap, shellArea, zoneArea, zonePolygon } from './geometry';
-import { isJtsb116lhReference, hasValidJtsb116lhWallReference, isGk2509s3Reference, hasValidGk2509s3WallReference, isBkw62kOpenReference, hasValidBkw62kWallReference, byfpVisibleNominal, hasValidDirectCeilingReferenceHost, isByfpVisibleReference, hasGroundedSsc05msdReference, isSsc05msdReference, hasGroundedCimbaliM26Reference, isCimbaliM26Reference, hasGroundedMih02cReference, isMih02cReference, hasGroundedMod2Reference, isMod2Reference, isKallaxUprightReference, ceilingFootprint2D, fixtureHeight, fixturePlacementBaseElevation, fixturePlacementMode, isSupportFixture, isValidFixtureSupport } from './fixturePlacement';
+import { isYh650Reference, hasValidYh650WallReference, isJtsb116lhReference, hasValidJtsb116lhWallReference, isGk2509s3Reference, hasValidGk2509s3WallReference, isBkw62kOpenReference, hasValidBkw62kWallReference, byfpVisibleNominal, hasValidDirectCeilingReferenceHost, isByfpVisibleReference, hasGroundedSsc05msdReference, isSsc05msdReference, hasGroundedCimbaliM26Reference, isCimbaliM26Reference, hasGroundedMih02cReference, isMih02cReference, hasGroundedMod2Reference, isMod2Reference, isKallaxUprightReference, ceilingFootprint2D, fixtureHeight, fixturePlacementBaseElevation, fixturePlacementMode, isSupportFixture, isValidFixtureSupport } from './fixturePlacement';
 import { analyzeDesign, scopeAnalysisInput, type AnalysisInput, type AnalysisScopeInfo } from './analysis';
 import { levelHeight } from './levels';
 import { customerSeatCapacity } from './seating';
@@ -499,6 +499,12 @@ export function validate(
         &&hasValidJtsb116lhWallReference(fixture,extras.walls??[],fixtureCeilingHeight,authoredCeilings,authoredOpenings);
       if(!hostValid)issues.push({severity:'warn',message:`壁付手乾燥機参考「${fixture.name}」の明示下端または壁参照が未確認です（FL未確認・仮表示）`,levelId:fixture.levelId,targetId:fixture.id,targetType:'fixture',category:'equipment',ruleId:'equipment.jtsb116lh.wall-host-unconfirmed'});
       issues.push({severity:'warn',message:`壁付手乾燥機参考「${fixture.name}」の手の適合・実固定・気流・水・電気・施工は未確認です`,levelId:fixture.levelId,targetId:fixture.id,targetType:'fixture',category:'equipment',ruleId:'equipment.jtsb116lh.installation-unverified'});
+    }
+    if(isYh650Reference(fixture)&&fixture.phase!=='demolish'){
+      const hostValid=(extras.levels===undefined||extras.levels.some(level=>level.id===fixture.levelId))
+        &&hasValidYh650WallReference(fixture,extras.walls??[],fixtureCeilingHeight,authoredCeilings,authoredOpenings);
+      if(!hostValid)issues.push({severity:'warn',message:`壁付空紙巻器参考「${fixture.name}」の明示下端または壁参照が未確認です（FL未確認・仮表示）`,levelId:fixture.levelId,targetId:fixture.id,targetType:'fixture',category:'equipment',ruleId:'equipment.yh650.wall-host-unconfirmed'});
+      issues.push({severity:'warn',message:`壁付空紙巻器参考「${fixture.name}」の紙適合・切断・実固定・衛生・荷重・施工は未確認です`,levelId:fixture.levelId,targetId:fixture.id,targetType:'fixture',category:'equipment',ruleId:'equipment.yh650.installation-unverified'});
     }
     if(isBkw62kOpenReference(fixture)&&fixture.phase!=='demolish'){
       const hostValid=(extras.levels===undefined||extras.levels.some(level=>level.id===fixture.levelId))

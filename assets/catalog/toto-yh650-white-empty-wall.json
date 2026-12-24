@@ -1,0 +1,168 @@
+{
+  "assetId": "toto-yh650-white-empty-wall",
+  "revision": "0.1.1",
+  "shapeKey": "paper-holder-dual-empty-wall-static",
+  "maker": "TOTO",
+  "model": "YH650#NW1",
+  "nominalMm": [
+    325,
+    110,
+    97
+  ],
+  "placementMode": "wall",
+  "supportSurface": false,
+  "qaTargets": {
+    "lodTriangles": {
+      "near": 12000,
+      "mid": 3000,
+      "far": 500
+    }
+  },
+  "fidelity": {
+    "appearance": "Independent static white ABS dual empty paper holder, 15mm top shelf, two fixed curved cover approximations and three support bands. No paper, moving mechanism, screws, physical fit, shelf load or installation certification. Independently approximated rounded shelf plan and upper bevel; not source exact."
+  },
+  "sourceFacts": {
+    "assetId": "toto-yh650-white-empty-wall",
+    "sourceFacts": [
+      {
+        "url": "https://search.toto.jp/tr/YP03244R_202011.pdf#page=2",
+        "facts": "Manufacturer drawing of empty nominal body W325 D110 H97, shelf T15; source fixing pitch200; reference shelf top mounting FL700 is not default."
+      },
+      {
+        "url": "https://www.com-et.com/jp/item_view_manual/datatype%3D1/hinban%3DYH650%20%20%20%20%20%20%23NW1/isHaiban%3D1/isNC%3D0/kensaku_info%3D2/renban%3D1/s_hinban%3DYH650/searchStr%3DYH60N/",
+        "facts": "Official exact YH650#NW1 sku page, image indicated illustrative; drawing/installation guide primary."
+      },
+      {
+        "url": "https://search.toto.jp/tr/YP03244_201701.pdf#page=1",
+        "facts": "Official family paper conditions φ120 max, width105–114 and bore38; paper excluded, fit unverified."
+      },
+      {
+        "url": "https://store.shopping.yahoo.co.jp/iisakura39/toto-accessory2017-01-z-nw1.html",
+        "facts": "Supplemental exact NW1 empty product image used only as independent visual reference; not copied."
+      }
+    ],
+    "scope": "Shelf/dual approximately curved fixed paper-cut covers, static empty side/front/rear geometry. No paper, hooks or actual mechanism, mounting screws, load, cutting, hygiene, install or operation assurance. Absence of modeled paper is deliberate; no source media copied."
+  },
+  "additionalArchiveProofs": {
+    "source-facts.json": "81e583c331483db3108d682e36094562f950d24d5d881bf56e9454dc65bef2ed",
+    "validation.json": "206c77053fb7578ce128ff8486363f6d8e0d6bad9f9d0947905ef0e90ab7b255",
+    "raw-yh650-verification.json": "2e6c250e13c9ebd123e5a1bb6ba4a24eb55a28f84e50a845b81d2d4260b36608",
+    "visual-review.json": "83ead61ba99c1299718bf4fab0f4a793a50a9ee71721d9f5463f8d587493c716",
+    "review-six.jpg": "22c059d2202fef043589c9e6b9f03e5e22b7631c0c3d759c61cd40fba25f20d1"
+  },
+  "dimensionsMm": {
+    "width": 325,
+    "depth": 110,
+    "height": 97
+  },
+  "manufacturer": "TOTO",
+  "presetManufacturer": "TOTO",
+  "catalogContract": {
+    "presetId": "toto-yh650-white-empty-wall",
+    "kind": "custom",
+    "category": "sanitary",
+    "shapeKey": "paper-holder-dual-empty-wall-static",
+    "placementMode": "wall",
+    "nominalEnvelopeMm": [
+      325,
+      110,
+      97
+    ],
+    "shelfThicknessMm": 15,
+    "shelfLocalBottomMm": 82,
+    "shelfLocalTopMm": 97,
+    "sourceMountShelfTopFLMm": 700,
+    "sourceHeightAutomaticallyApplied": false,
+    "sourceFixingPitchMm": 200,
+    "explicitWallMountBaseRequired": true,
+    "wallGeometricHostRequired": true,
+    "paperModeled": false,
+    "mechanismModeled": false,
+    "actualPhysicalMountVerified": false,
+    "operationModeled": false,
+    "upperSupport": false,
+    "supportSurface": false,
+    "legacyGenericUnchanged": true
+  },
+  "sourceArchive": {
+    "path": "assets/pilots/toto-yh650-white-empty-wall-v0.1.1-candidate.zip",
+    "bytes": 219449,
+    "sha256": "d763cef77a619d9ecdfa037cc268228914e264b8f774226d3b343111e767c81b",
+    "revision": "0.1.1"
+  },
+  "release": "not released",
+  "runtimeEvidence": {
+    "snapshotIndexSha256": "279773990a575ecc03c2bf0908ab11dc2742b640dfe44f806c141c1fe7448cad",
+    "suiteSummary": "172 files / 2520 tests / 0 failures; documentation links153/0; 207.29s; TS/Vite PASS.",
+    "environment": "Chromium158 ANGLE SwiftShader Subzero software WebGL only, native GPU, Windows, production not certified.",
+    "renderer": {
+      "isoRaw": "16/16 actual Near260tri/2 opaque, exact W325D110H97, FL600.5–697.5, shelf T15, local82–97, source FL700 not applied; regular shadow-on viewing cold program rollback HOLD. JSON exact.",
+      "fullRaw": "16/16 YH and native exports12/12; 11 prior metadata exact unchanged, JT replaced in this mix; actual normal shadow ON Far12/4666tri/41draw GL0, first1459.4ms; camera + JSON unchanged.",
+      "invalidRaw": "6/6 actual Near controls, native0, exact five dedicated inert authored boxes and prior generic proxy; no automatic base/host, JSON exact. Ordinary viewing cold rollback HOLD, not native viewing certification.",
+      "compactProof": "evidence/aaa-20261225-0200/yh650-runtime-scope-actual-compact.zip",
+      "compactProofSha256": "1bcf3808a22d1efa8762c584ff4af96ff7d590982712949c7062c698f4a1bc7d",
+      "rawGLBs": [
+        {
+          "mode": "isolated",
+          "build": "279773990a575ecc03c2bf0908ab11dc2742b640dfe44f806c141c1fe7448cad",
+          "rawSHA256": "fa58e335b54d53b079ec88d419745fe1b2048ee080ea703a9709ef372580cb8a",
+          "rawBytes": 7330780,
+          "libraryId": "libfile_fde3_f-5af634bfe00081919dea5523caf85467_82339af13d2c81919adf618810d35f9d",
+          "nativeViewing": "0",
+          "viewingPass": false,
+          "nativeNearExport": 1,
+          "nearPass": true,
+          "documentEqual": true,
+          "firstLive": "2801.8",
+          "programDelta": "5"
+        },
+        {
+          "mode": "full",
+          "build": "279773990a575ecc03c2bf0908ab11dc2742b640dfe44f806c141c1fe7448cad",
+          "rawSHA256": "186d8c7543ebdaf21146f949541de410a49c0a0e92369cdb94807caab6770baf",
+          "rawBytes": 10900372,
+          "libraryId": "libfile_fde3_f-4501764117448191bf23d05b38968cd2_82339af13d2c81919adf618810d35f9d",
+          "nativeViewing": "12",
+          "viewingPass": true,
+          "nativeNearExport": 12,
+          "nearPass": true,
+          "documentEqual": true,
+          "firstLive": "1459.4",
+          "programDelta": "0"
+        },
+        {
+          "mode": "invalid",
+          "build": "279773990a575ecc03c2bf0908ab11dc2742b640dfe44f806c141c1fe7448cad",
+          "rawSHA256": "25fcde1ba165c2358fe958ee4a17653e16a9de665cfd841f74a6ffb8adbb0f4c",
+          "rawBytes": 7633216,
+          "libraryId": "libfile_fde3_f-1fc264b7ca348191a412fd767a3085a2_82339af13d2c81919adf618810d35f9d",
+          "nativeViewing": "0",
+          "viewingPass": false,
+          "nativeNearExport": 0,
+          "nearPass": true,
+          "documentEqual": true,
+          "firstLive": "3168.5",
+          "programDelta": "6"
+        }
+      ],
+      "protectedNative": {
+        "common": 11,
+        "exact": 11,
+        "removed": [
+          "mitsubishi-jtsb116lh-wall-reference"
+        ],
+        "added": [
+          "toto-yh650-white-empty-wall"
+        ],
+        "diff": {}
+      }
+    },
+    "drawingSummary": "Actual118/118; seven variants A3 1:2 exact local42 shapes vs edited/legacy/wrongmode24;14 R12 audits and re-saves; authored FL600.5 exact/edited109.5, invalid omitted, local shelf82–97 and reference FL700 not applied; plan omits tiny symbol at actual depth7.333px by existing guard. First117/118 audit harness retained and corrected to fit the size guard, actual bytes unchanged. JSON byte exact, no formal JIS/installation claim.",
+    "drawingProof": "evidence/aaa-20261225-0200/yh650-jis-crossformat-compact.zip",
+    "drawingProofSha256": "5df79e2618c686c837c5380f8c0e15d20b260e90880ea838eaf3dee8ae484798",
+    "uiSummary": "Actual authoring22/22. Catalog add exact, no default mount, explicit600.5 same-level wall→697.5, invalid higher/clear detach then Undo, width+0.5 edit strict mismatch and valid wall geometry, 390/320, canonical JSON reload.",
+    "uiProof": "evidence/aaa-20261225-0200/yh650-ui-final-actual-compact.zip",
+    "uiProofSha256": "2dd8b0c624e727bfd6422832c05d364640628e59c454519b191ffb42048c0b5b",
+    "ledgerSummary": "Development static empty source checkpoint, actual mixed native, true geometry and drawings verified; isolated/invalid ordinary cold viewing HOLD, no release or actual function/fit/load/installation certification."
+  }
+}

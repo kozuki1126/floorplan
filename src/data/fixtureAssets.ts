@@ -1424,6 +1424,14 @@ export const FIXTURE_ASSET_PRESETS: FixtureAssetPreset[] = [
     sourceNote: '2018/4承認図・公式閉蓋外形1104×743×852mm、本体1100×690×716mm、下FL75/上FL791、後ヒンジ40mm、前余り13mm。庫内960×550×616mmと開蓋85°は資料値のみ未モデル。静止閉蓋、柔軟配線・排水・現設置占有・部品寸法・冷却・電気・開閉・車輪・載置支持・荷重・施工未認証。',
   },
   {
+    id: 'toto-yh650-white-empty-wall', category: 'sanitary',
+    label: 'YH650#NW1 棚付二連紙巻器（空・壁付参考）',
+    manufacturer: 'TOTO', model: 'YH650#NW1', kind: 'custom',
+    widthMm: 325, depthMm: 110, heightMm: 97, color: '#e4e4e1',
+    sourceUrl: 'https://search.toto.jp/tr/YP03244R_202011.pdf#page=2',
+    sourceNote: '公式YH650#NW1空本体W325×D110×H97mm、棚厚15mm（局所高さ82〜97mm）。資料棚上面FL700mm・取付ピッチ200mmは自動設定なし。左右紙切板・空状態の独自静止参考。紙・フック・可動機構・紙適合・切断・実固定・衛生・荷重・施工未確認。上面支持対象外。',
+  },
+  {
     id: 'mitsubishi-jtsb116lh-wall-reference', category: 'sanitary',
     label: 'JT-SB116LH-W ジェットタオル（壁付・停止参考）',
     manufacturer: '三菱電機', model: 'JT-SB116LH-W', kind: 'custom',
@@ -1643,6 +1651,7 @@ const ASSET_RENDER_PROFILES: Record<string, AssetRenderProfile> = {
   'panasonic-cs568cg2e': { shapeKey: 'aircon-cassette', placementMode: 'ceiling' },
   'mitsubishi-pl-zrp80ea': { shapeKey: 'aircon-cassette', placementMode: 'ceiling' },
   'mitsubishi-pl-ea7-63': { shapeKey: 'aircon-cassette', placementMode: 'ceiling' },
+  'toto-yh650-white-empty-wall': { shapeKey: 'paper-holder-dual-empty-wall-static', placementMode: 'wall' },
   'mitsubishi-jtsb116lh-wall-reference': { shapeKey: 'hand-dryer-wall-open-static', placementMode: 'wall' },
   'mitsubishi-gk2509s3-wall-reference': { shapeKey: 'air-curtain-wall-horizontal-static', placementMode: 'wall' },
   'combiwith-bkw62k-open-reference': { shapeKey: 'baby-seat-wall-open-reference', placementMode: 'wall' },
