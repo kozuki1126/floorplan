@@ -9,11 +9,13 @@ interface PlacementContext {storeyHeight?:number;walls?:Wall[];ceilings?:Ceiling
 export type ModelDimensionRow={axis:'幅'|'奥行'|'高さ';registeredMm:number;editedMm:number|null;deltaMm:number|null};
 export type FixtureModelReferenceStatus={
   headline:string;registration:string;dimensions:string|null;rows:ModelDimensionRow[];
-  placement:string;shape:string|null;reference:string|null;
+  placement:string;shape:string|null;reference:string|null;referenceNote:string|null;
   /** Only a nonmutating comparison of registered metadata and authored design geometry. */
   referenceConditionsMatch:boolean;
   dimensionStatus:'exact'|'within-tolerance'|'mismatch'|'unknown'|'none';
   registrationStatus:'matched'|'unassigned'|'external'|'invalid'|'none';
+  placementStatus:'matched'|'unconfirmed';
+  shapeStatus:'matched'|'legacy'|'mismatch'|'unknown'|'none';
 };
 
 const contract=(m:VerifiedNativeAsset|null):m is VerifiedNativeAsset=>Boolean(m&&m.fidelity.dimensions==='manufacturer-listing-verified'&&m.coordinateSystem.anchor==='support-plane-centered');
@@ -103,12 +105,15 @@ export function inspectFixtureModelReference(fixture:Fixture,state:ModelState,co
   const expectedShape=fixture.assetPresetId?resolveAssetRenderProfile(fixture.assetPresetId)?.shapeKey:undefined;
   const shapeMatch=reference?Boolean(expectedShape&&fixture.shapeKey===expectedShape):true;
   let shape:string|null=null;
-  if(fixture.assetPresetId==='storeexpress-lateral-showcase-90-180'&&fixture.shapeKey==='shelf-glass'){
-    shape='旧汎用形状・専用形状への切替前';
+  let shapeStatus:FixtureModelReferenceStatus['shapeStatus']='none';
+  if(fixture.assetPresetId==='fujitsu-as-x404r2'&&fixture.shapeKey==='aircon-wall'){
+    shape='旧汎用室内機形状・専用形状の参照は要確認';shapeStatus='legacy';
+  }else if(fixture.assetPresetId==='storeexpress-lateral-showcase-90-180'&&fixture.shapeKey==='shelf-glass'){
+    shape='旧汎用形状・専用形状への切替前';shapeStatus='legacy';
   } else if(expectedShape){
-    shape=shapeMatch?'専用形状参照が一致':'専用形状参照が不一致';
+    shape=shapeMatch?'専用形状参照が一致':'専用形状参照が不一致';shapeStatus=shapeMatch?'matched':'mismatch';
   }else if(reference){
-    shape='対応する専用形状参照が未確認';
+    shape='対応する専用形状参照が未確認';shapeStatus='unknown';
   }
   const referenceConditionsMatch=registrationStatus==='matched'&&Boolean(linked&&fixture.assetPresetId===linked.presetId)&&(dimensionStatus==='exact'||dimensionStatus==='within-tolerance')&&placementMatch&&shapeMatch;
   const headline=referenceConditionsMatch?'原寸モデルの登録参照条件一致'
@@ -118,11 +123,32 @@ export function inspectFixtureModelReference(fixture:Fixture,state:ModelState,co
     :registrationStatus==='matched'?'原寸モデルの参照条件不一致'
     :'個別実寸モデルなし';
   const referenceName=reference?findAssetPreset(reference.presetId)?.model??reference.presetId:null;
-  return {headline,registration,dimensions,rows,placement,shape,reference:reference&&referenceName?`${referenceName} / v${reference.revision} ${reference.lod}`:null,referenceConditionsMatch,dimensionStatus,registrationStatus};
+  const referenceNote=fixture.assetPresetId==='fujitsu-as-x404r2'?'本体公称奥行396mmと据付図D401mmは別寸法。5mm差や壁取付位置を自動補正しません。':null;
+  return {headline,registration,dimensions,rows,placement,shape,referenceNote,reference:reference&&referenceName?`${referenceName} / v${reference.revision} ${reference.lod}`:null,referenceConditionsMatch,dimensionStatus,registrationStatus,placementStatus:placementMatch?'matched':'unconfirmed',shapeStatus};
 }
 
 /** Human-readable mm; signed deltas are separate from the editable stored dimensions. */
 export function modelStatusMm(value:number|null,signed=false):string {
   if(value===null)return '—';
   const n=Number(value.toFixed(3));return signed&&n>0?`+${n}`:n<0?`−${Math.abs(n)}`:String(n);
+}
+
+/** Compact, noninteractive presentation. Important changes remain explicit even
+ * when the optional dimensions/reference disclosure is closed. */
+export function summarizeFixtureModelReference(status:FixtureModelReferenceStatus){
+  const abnormalDimensions=status.dimensionStatus==='mismatch'||status.dimensionStatus==='within-tolerance'||status.dimensionStatus==='unknown';
+  const activeShapeWarning=status.shapeStatus==='legacy'||status.shapeStatus==='mismatch'||status.shapeStatus==='unknown';
+  const placementWarning=status.placementStatus==='unconfirmed';
+  const registrationWarning=status.registrationStatus==='invalid'||status.registrationStatus==='unassigned'||status.registrationStatus==='external';
+  const changes=status.rows.filter(row=>row.deltaMm!==null&&Math.abs(row.deltaMm)>1e-6)
+    .map(row=>`${row.axis} ${modelStatusMm(row.deltaMm,true)} mm`);
+  return {
+    attention:abnormalDimensions||activeShapeWarning||placementWarning||registrationWarning,
+    dimensionLine:status.dimensionStatus==='exact'&&status.rows.length===3
+      ?`登録外形一致：${status.rows.map(row=>modelStatusMm(row.registeredMm)).join('×')} mm`:status.dimensions,
+    deltaLine:abnormalDimensions&&changes.length?`編集差：${changes.join(' / ')}`:null,
+    showPlacement:placementWarning,showShape:activeShapeWarning,
+    showRegistration:registrationWarning||status.registrationStatus==='matched',
+    showReferenceNote:Boolean(status.referenceNote&&(abnormalDimensions||activeShapeWarning||placementWarning)),
+  };
 }

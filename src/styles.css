@@ -1769,6 +1769,121 @@ button.wide {
   opacity: 0.68;
 }
 
+/* Compact model reference summary. Warnings are never hidden by disclosure. */
+.inspector .model-reference-card {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+  padding: 9px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--bg-input) 55%, transparent);
+}
+
+.inspector .model-reference-card[data-attention="true"] {
+  border-color: color-mix(in srgb, var(--warn) 65%, var(--border));
+  border-left: 3px solid var(--warn);
+  padding-left: 7px;
+}
+
+.inspector .model-reference-summary {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+}
+
+.inspector .model-reference-headline {
+  font-size: 13.5px;
+}
+
+.inspector .model-reference-warning {
+  color: var(--warn);
+}
+
+.inspector .model-reference-scope {
+  margin: 0;
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.inspector .model-reference-details {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.inspector .model-reference-details > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 34px;
+  padding: 5px 8px;
+  color: var(--accent-strong);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 12px;
+  list-style: none;
+  overflow-wrap: anywhere;
+}
+
+.inspector .model-reference-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.inspector .model-reference-details > summary::after {
+  content: '›';
+  flex: 0 0 auto;
+  font-size: 19px;
+  line-height: 1;
+}
+
+.inspector .model-reference-details[open] > summary::after {
+  transform: rotate(90deg);
+}
+
+.inspector .model-reference-details > summary:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 2px;
+}
+
+.inspector .model-reference-detail-body {
+  display: grid;
+  gap: 5px;
+  padding: 8px;
+  border-top: 1px solid var(--border);
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.45;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.inspector .model-dimension-row {
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr);
+  column-gap: 7px;
+  align-items: baseline;
+  font-variant-numeric: tabular-nums;
+}
+
+.inspector .property-fields.model-upgrade-cta {
+  padding: 8px 9px;
+  gap: 6px;
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, var(--border));
+  border-radius: 7px;
+}
+
+@media (max-width: 1024px) {
+  .inspector .model-reference-details > summary {
+    min-height: 44px;
+  }
+}
+
 .inspector .element-lock-hint {
   margin: 0;
   padding: 7px 9px;

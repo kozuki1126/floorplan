@@ -49,3 +49,9 @@ it('permits exact and legacy lateral envelope output without treating old shape 
  for(const id of ['lateral','old']){const result=resolveEquipmentExportSelection(d,'level_ground',{levelId:'level_ground',fixtureId:id});expect(result.enabled).toBe(true);expect(result.equipment?.id).toBe(id);expect(result.error).toBeNull();}
  expect(JSON.stringify(d)).toBe(before);
 });
+
+it('retains exact and official-body-only MEG equipment selection; both produce only their authored envelope in the correct fixture scope',()=>{
+ const m:Fixture={id:'meg',name:'MEG-066',kind:'custom',levelId:'level_ground',x:1,y:1,width:.6,depth:.63,height:.4,rotation:0,assetPresetId:'maruzen-meg066',shapeKey:'electric-griddle-countertop',placementMode:'surface',color:'#ccc',locked:false};const d=makeDocument(createDefaultProject('retail'),[],[m,{...m,id:'body',depth:.6,height:.3}],[]);const before=JSON.stringify(d);
+ for(const id of ['meg','body']){const selected=resolveEquipmentExportSelection(d,'level_ground',{levelId:'level_ground',fixtureId:id});expect(selected.enabled).toBe(true);expect(selected.equipment?.id).toBe(id);expect(selected.error).toBeNull();}
+ expect(JSON.stringify(d)).toBe(before);
+});

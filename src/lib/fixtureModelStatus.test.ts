@@ -3,7 +3,9 @@ import {createFixtureFromPreset,findAssetPreset} from '../data/fixtureAssets';
 import {createFixture} from '../data/fixtures';
 import {fixtureTypeFromFixture} from '../data/architecture';
 import {builtinAssetForPreset} from './builtinAssets';
-import {inspectFixtureModelReference,modelStatusMm} from './fixtureModelStatus';
+import {planWallFixturePlacement} from './fixturePlacement';
+import type {Wall} from '../types';
+import {inspectFixtureModelReference,modelStatusMm,summarizeFixtureModelReference} from './fixtureModelStatus';
 
 const support={...createFixture('counter',2,2),id:'table',width:1.2,depth:1.2,height:.85,x:1.4,y:1.4,rotation:0};
 const ids=['maruzen-meg066','maruzen-bs2-126n','storeexpress-lateral-showcase-90-180'] as const;
@@ -62,4 +64,44 @@ describe('selected fixture model reference comparison (metadata only)',()=>{
  it('formats exact millimeter deltas and explicit unknowns',()=>{
   expect(modelStatusMm(25,true)).toBe('+25');expect(modelStatusMm(-2.5,true)).toBe('−2.5');expect(modelStatusMm(0,true)).toBe('0');expect(modelStatusMm(null)).toBe('—');expect(modelStatusMm(.12345,true)).toBe('+0.123');
  });
+});
+
+
+describe('compact summary keeps important warnings outside optional detail disclosure',()=>{
+ it('summarizes exact nominal linked dimensions without a warning delta',()=>{
+  const {f,state}=setup(ids[0]),summary=summarizeFixtureModelReference(inspectFixtureModelReference(f,state)!);
+  expect(summary).toMatchObject({attention:false,dimensionLine:'登録外形一致：600×630×400 mm',deltaLine:null,showPlacement:false,showShape:false,showRegistration:true});
+ });
+ it('keeps out-of-tolerance signed differences and within-tolerance differences visible',()=>{
+  const {f,state}=setup(ids[1]),edited={...f,width:f.width+.025,depth:f.depth-.0025};
+  const summary=summarizeFixtureModelReference(inspectFixtureModelReference(edited,state)!);
+  expect(summary.attention).toBe(true);expect(summary.dimensionLine).toContain('寸法不一致');expect(summary.deltaLine).toBe('編集差：幅 +25 mm / 奥行 −2.5 mm');
+  const close=summarizeFixtureModelReference(inspectFixtureModelReference({...f,width:f.width+.0005},state)!);
+  expect(close.attention).toBe(true);expect(close.dimensionLine).toContain('許容範囲内');expect(close.deltaLine).toContain('+0.5 mm');
+ });
+ it('keeps missing support, unassigned identity and old shape warnings visible when dimensions are exact',()=>{
+  const {f,state}=setup(ids[0]),unsupported={...f,supportFixtureId:undefined};
+  const s=summarizeFixtureModelReference(inspectFixtureModelReference(unsupported,{...state,fixtures:[unsupported]})!);
+  expect(s).toMatchObject({attention:true,showPlacement:true,showRegistration:true});
+  const l=setup(ids[2]),old={...l.f,shapeKey:'shelf-glass' as const,fixtureTypeId:undefined};
+  const v=summarizeFixtureModelReference(inspectFixtureModelReference(old,{...l.state,fixtureTypes:[],assets:[],fixtures:[old]})!);
+  expect(v).toMatchObject({attention:true,showRegistration:true,showShape:true});
+ });
+});
+
+
+it('distinguishes Nocria X body D396 from installed drawing D401, old generic shape and wall-host geometry without editing the layout',()=>{
+ const {f,state}=setup('fujitsu-as-x404r2');const wall:Wall={id:'wall-x',name:'壁',levelId:f.levelId,start:{x:0,y:1},end:{x:6,y:1},thickness:.1,height:3.2,baseOffset:0,phase:'new',locked:false};
+ const mounted=planWallFixturePlacement(f,wall,3.2)!;const mountedState={...state,fixtures:[mounted]};const before=JSON.stringify(mountedState);
+ const status=inspectFixtureModelReference(mounted,mountedState,{storeyHeight:3.2,walls:[wall]})!;
+ expect(status.dimensionStatus).toBe('exact');expect(status.placementStatus).toBe('matched');expect(status.shapeStatus).toBe('matched');expect(status.referenceConditionsMatch).toBe(true);
+ expect(status.rows.map(r=>r.registeredMm)).toEqual([798,396,293]);expect(status.referenceNote).toContain('据付図D401mm');
+ const different={...mounted,depth:.401},edited=inspectFixtureModelReference(different,{...state,fixtures:[different]},{storeyHeight:3.2,walls:[wall]})!;
+ expect(edited.dimensionStatus).toBe('mismatch');expect(edited.rows[1].deltaMm).toBe(5);expect(summarizeFixtureModelReference(edited).showReferenceNote).toBe(true);
+ const legacy={...mounted,shapeKey:'aircon-wall' as const,model:'AS-X404R2-W',fixtureTypeId:undefined};
+ const old=inspectFixtureModelReference(legacy,{...state,fixtures:[legacy],fixtureTypes:[],assets:[]},{storeyHeight:3.2,walls:[wall]})!;
+ expect(old.shapeStatus).toBe('legacy');expect(old.registrationStatus).toBe('unassigned');expect(summarizeFixtureModelReference(old)).toMatchObject({showShape:true,showReferenceNote:true});
+ const missing=inspectFixtureModelReference(mounted,mountedState,{storeyHeight:3.2,walls:[]})!;
+ expect(missing.placementStatus).toBe('unconfirmed');expect(summarizeFixtureModelReference(missing).showPlacement).toBe(true);
+ expect(JSON.stringify(mountedState)).toBe(before);
 });

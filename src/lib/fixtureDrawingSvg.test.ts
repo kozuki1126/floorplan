@@ -77,3 +77,29 @@ it('never upgrades old shelf-glass, incorrect envelope, unsupported placement or
  }
  const assigned=doc([{...lateral,fixtureTypeId:'assigned'}]);assigned.fixtureTypes=[{id:'assigned',name:'独自',width:.954,depth:.419,height:1.8,assetModelId:'arbitrary',frontClearance:0,sideClearance:0,utilities:[]}];expect(metadata(parseSvg(buildEquipmentDrawingSvg(assigned,lateral.id))).reference).toBeNull();
 });
+
+const meg:Fixture={...bs2,id:'meg-1',name:'MEG-066',kind:'custom',manufacturer:'マルゼン',model:'MEG-066',assetPresetId:'maruzen-meg066',shapeKey:'electric-griddle-countertop',width:.6,depth:.63,height:.4,placementMode:'surface',phase:'new'};
+it('distinguishes MEG official body from the fixed protruding reference envelope in all three 1:10 views',()=>{
+ const d=doc([meg]),before=JSON.stringify(d);const root=parseSvg(buildEquipmentDrawingSvg(d,meg.id));const m=metadata(root);
+ expect(m.status).toBe('fixed-envelope-match');expect(m.scaleDenominator).toBe(10);expect(m.registeredDimensionsMm).toEqual({width:600,depth:630,height:400});expect(m.fixedReferenceEnvelopeDimensionsMm).toEqual(m.registeredDimensionsMm);expect(m.manufacturerNominalDimensionsMm).toEqual({width:600,depth:600,height:300});
+ expect(m.manufacturerNominalDetailsMm).toMatchObject({sourceDrawingNumber:'03237',frontGuardExtensionMm:30,backGuardRiseMm:100,plateOuterMm:{width:550,depth:470,thickness:20},plateEffectiveMm:{width:540,depth:460},footPitchMm:{width:496,depth:497},undersideMm:60,powerCordIncluded:false});
+ expect(m.reference.nearSha256).toBe('a1a250981dd59090ececa89ea2aa987f872137fcd63764adb894ff3eacb42043');expect(find(root,'equipment-meg-nominal-facts')).toHaveLength(1);
+ const views=find(root,'equipment-view');expect(views.map(v=>v.attributes['data-view'])).toEqual(['top','front','right']);const outline=views.map(v=>find(v,'equipment-registered-envelope')[0]!);const body=views.map(v=>find(v,'equipment-meg-nominal-body')[0]!);
+ expect(outline.map(e=>[val(e,'width'),val(e,'height')])).toEqual([[60,63],[60,40],[63,40]]);expect(body.map(e=>[val(e,'width'),val(e,'height')])).toEqual([[60,60],[60,30],[60,30]]);
+ expect((val(body[1]!,'y')-val(outline[1]!,'y'))*10).toBe(100);expect((val(body[2]!,'x')-val(outline[2]!,'x'))*10).toBe(30);expect(body.every(b=>b.attributes['stroke-dasharray']==='.5 1')).toBe(true);
+ const plate=find(root,'equipment-reference-meg-plate');expect(plate.map(e=>[val(e,'width')*10,val(e,'height')*10])).toEqual([[550,470],[550,20],[470,20]]);
+ expect(find(root,'equipment-reference-meg-backguard')).toHaveLength(3);expect(find(root,'equipment-reference-meg-frontguard')).toHaveLength(7);expect(find(root,'equipment-reference-meg-grease')).toHaveLength(1);expect(find(root,'equipment-reference-meg-control')).toHaveLength(2);
+ const frontFeet=find(views[1]!,'equipment-reference-meg-foot-pad'),rightFeet=find(views[2]!,'equipment-reference-meg-foot-pad');expect(frontFeet).toHaveLength(2);expect(rightFeet).toHaveLength(2);expect((val(frontFeet[1]!,'x')-val(frontFeet[0]!,'x'))*10).toBeCloseTo(496,8);expect((val(rightFeet[1]!,'x')-val(rightFeet[0]!,'x'))*10).toBeCloseTo(497,8);
+ for(const v of views){expect(v.children.at(-1)?.attributes['data-role']).toBe('equipment-registered-envelope');expect(find(v,'equipment-reference-lines')).toHaveLength(1);}
+ expect(JSON.stringify(d)).toBe(before);
+});
+it('refuses MEG official body-only size as a fixed-envelope match, and suppresses old/ineligible shape reference',()=>{
+ const bodyOnly={...meg,depth:.6,height:.3};const raw=doc();raw.fixtures=[bodyOnly];const body=parseSvg(buildEquipmentDrawingSvg(raw,meg.id));expect(metadata(body).status).toBe('fixed-envelope-mismatch');expect(metadata(body).manufacturerNominalDimensionsMm).toEqual(metadata(body).registeredDimensionsMm);expect(metadata(body).fixedReferenceEnvelopeDimensionsMm).toEqual({width:600,depth:630,height:400});expect(find(body,'equipment-reference-lines')).toHaveLength(0);expect(find(body,'equipment-meg-nominal-body')).toHaveLength(0);
+ const status=find(body,'equipment-status')[0]!;const statusText=status.children[0]!.text;expect(statusText).toContain('W600×D630×H400mm と不一致');expect(val(status,'x')+Array.from(statusText).length*val(status,'font-size')*1.2).toBeLessThan(400);
+ const controls:Fixture[]=[{...meg,shapeKey:'stove-tabletop'},{...meg,placementMode:'floor'},{...meg,phase:'demolish'},{...meg,hostWallId:'invalid'},{...meg,kind:'stove'},{...meg,assetPresetId:undefined}];
+ for(const fixture of controls){const raw=doc();raw.fixtures=[fixture];const root=parseSvg(buildEquipmentDrawingSvg(raw,fixture.id));expect(find(root,'equipment-reference-lines')).toHaveLength(0);expect(find(root,'equipment-meg-nominal-body')).toHaveLength(0);expect(metadata(root).reference).toBeNull();}
+ const assigned=doc([{...meg,fixtureTypeId:'assigned'}]);assigned.fixtureTypes=[{id:'assigned',name:'独自',width:.6,depth:.63,height:.4,assetModelId:'arbitrary',frontClearance:0,sideClearance:0,utilities:[]}];expect(metadata(parseSvg(buildEquipmentDrawingSvg(assigned,meg.id))).reference).toBeNull();
+ // The reference is the isolated static object. Support state is a separate
+ // geometric check in the placement/ledger workflow, not implied by this sheet.
+ const floating=doc([meg]);expect(metadata(parseSvg(buildEquipmentDrawingSvg(floating,meg.id))).status).toBe('fixed-envelope-match');
+});

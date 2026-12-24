@@ -7882,6 +7882,47 @@ describe('practical bounded native viewport priority', () => {
   });
 });
 
+describe('verified Nocria dual-side-pod wall indoor unit',()=>{
+  it('gates exact dedicated closed body and real aligned host, rejects old generic/native mismatch and opening/FL conflicts',async()=>{
+    const project=createDefaultProject('retail'),levels:Level[]=[{id:'active',name:'Ground',elevation:0,height:3.2,locked:false}];
+    const wall={...createWall(project,{x:0,y:1},{x:6,y:1},'active'),id:'wall-nocria',thickness:.1,height:3.2,baseOffset:0};
+    const fixture:Fixture={...createFixture('aircon',2,2,'active'),id:'nocria',x:2,y:.554,width:.798,depth:.396,height:.293,rotation:0,placementMode:'wall',hostWallId:wall.id,hostWallSide:-1,wallMountBaseElevation:1.9,assetPresetId:'fujitsu-as-x404r2',shapeKey:'aircon-wall-dual-side-pods',fixtureTypeId:'type-nocria'};
+    const near=builtinAssetForPreset('fujitsu-as-x404r2')!;
+    const type:FixtureTypeDefinition={id:'type-nocria',name:'AS-X404R2W',width:.798,depth:.396,height:.293,assetModelId:near.id,frontClearance:0,sideClearance:0,utilities:[]};
+    const context={walls:[wall],levels,ceilings:[],defaultStoreyHeight:3.2};
+    const opening={...createOpening(wall,'window'),id:'conflict',offset:2.399,width:1,height:.4,sillHeight:1.85};
+    expect(fastBuiltinFixtureImportRequests([fixture],[type],[near],'active')).toEqual([]);
+    expect(fastBuiltinFixtureImportRequests([fixture],[type],[near],'active',context)[0]?.asset?.storageKey).toBe(builtinAssetForPreset('fujitsu-as-x404r2','far')?.storageKey);
+    for(const invalid of [{...fixture,shapeKey:'aircon-wall' as const},{...fixture,hostWallId:undefined},{...fixture,hostWallSide:1 as const},{...fixture,y:.559},{...fixture,rotation:180},{...fixture,wallMountBaseElevation:3.1},{...fixture,depth:.401},{...fixture,placementMode:'floor' as const}])expect(fastBuiltinFixtureImportRequests([invalid],[type],[near],'active',context)).toEqual([]);
+    expect(fastBuiltinFixtureImportRequests([fixture],[type],[near],'active',{...context,walls:[{...wall,levelId:'other'}]})).toEqual([]);
+    expect(fastBuiltinFixtureImportRequests([fixture],[type],[near],'active',{...context,openings:[opening]})).toEqual([]);
+    const batch=createFastFixtureBatch([fixture],project),mesh=batch.getObjectByName('Fixture_FastBatch_Bodies_aircon-wall-dual-side-pods') as THREE.InstancedMesh;expect(mesh.count).toBe(1);
+    for(let i=0;i<3;i++){expect(mesh.geometry.boundingBox!.min.getComponent(i)).toBeCloseTo(-.5,5);expect(mesh.geometry.boundingBox!.max.getComponent(i)).toBeCloseTo(.5,5);}
+    const local=new THREE.Mesh(mesh.geometry,new THREE.MeshBasicMaterial({side:THREE.DoubleSide}));local.updateMatrixWorld(true);
+    for(const sx of [-1,1]){
+      const ray=(mm:number)=>new THREE.Raycaster(new THREE.Vector3(sx,mm/293-.5,0),new THREE.Vector3(-sx,0,0)).intersectObject(local)[0];
+      expect(ray(151).point.x*sx).toBeCloseTo(394/798,5);
+      expect(ray(167).point.x*sx).toBeGreaterThan(396/798);
+    }
+    local.material.dispose();disposeTree(batch);
+    for(const [lod,triangles,bytes]of [['near',1840,100200],['far',468,24336]] as const){
+      const asset=builtinAssetForPreset('fujitsu-as-x404r2',lod,'0.1.2')!,buffer=await (await getBuiltinAssetBlob(asset.storageKey))!.arrayBuffer();
+      expect(buffer.byteLength).toBe(bytes);const manifest=await authenticateVerifiedNativeAsset(buffer);expect(manifest?.placementMode).toBe('wall');
+      const source=await parseImportedGltfBuffer(buffer);
+      const imported=createImportedFixtureRoot(source,fixture,type,asset,project,levels,[fixture],[],1,[wall]);
+      expect(imported.userData).toMatchObject({importedAssetUniformScaleMicrounits:1000000,importedAssetFittedSizeMm:{width:798,height:293,depth:396},importedAssetWallHostId:wall.id,importedAssetWorldBaseElevationMm:1900,importedAssetRenderedTriangleCount:triangles});
+      expect(()=>createImportedFixtureRoot(source,{...fixture,shapeKey:'aircon-wall'},type,asset,project,levels,[fixture],[],1,[wall])).toThrow('壁掛け専用');
+      for(const invalid of [{...fixture,y:.559},{...fixture,hostWallId:undefined},{...fixture,hostWallSide:1 as const},{...fixture,wallMountBaseElevation:3.1}])expect(()=>createImportedFixtureRoot(source,invalid,type,asset,project,levels,[invalid],[],1,[wall])).toThrow('有効な同階壁');
+      expect(()=>createImportedFixtureRoot(source,fixture,type,asset,project,levels,[fixture],[],1,[wall],[opening])).toThrow('有効な同階壁');
+      if(lod==='far'){
+        prepareFastBuiltinPreview(imported);expect(imported.userData).toMatchObject({fastBuiltinDraws:4,fastBuiltinRenderTriangles:468,fastBuiltinBytes:24336});
+        imported.traverse(o=>{if(o instanceof THREE.Mesh){expect(o.material).toBeInstanceOf(THREE.MeshLambertMaterial);expect((o.material as THREE.MeshLambertMaterial).emissive.getHex()).toBe(0);}});
+      }
+      disposeTree(imported);disposeTree(source);
+    }
+  });
+});
+
 describe('verified authored wall host for the Panasonic native indoor unit',()=>{
   it('keeps far/near at original scale only with an aligned same-level authored host, including export placement checks',async()=>{
     const project=createDefaultProject('retail'),levels:Level[]=[{id:'active',name:'Ground',elevation:0,height:3.2,locked:false}];

@@ -1573,3 +1573,8 @@ it('renders lateral showcase reference front/back in the same local geometry as 
  const detail=renderEditor(false,{fixtures:[s],initialScale:400});expect(els('fixture-lateral-shelf-reference',detail)).toHaveLength(1);const shelf=els('fixture-lateral-shelf-reference',detail)[0]!;expect(at(shelf,'width')).toBeCloseTo(.898,10);expect(at(shelf,'height')).toBeCloseTo(.348,10);
  expect(renderEditor(false,{fixtures:[{...s,shapeKey:undefined,assetPresetId:undefined}],initialScale:150})).not.toContain('fixture-lateral-front-door');expect(JSON.stringify(s)).toBe(before);
 });
+
+it('uses the shared nocria pod/grille front basis without changing legacy wall aircon marks',()=>{
+ const f:Fixture={...createFixture('aircon',2,3),id:'nocria-ref',name:'AS-X404R2-W',shapeKey:'aircon-wall-dual-side-pods' as Fixture['shapeKey'],assetPresetId:'fujitsu-as-x404r2',width:.798,depth:.396,height:.293,x:2,y:3,rotation:30,placementMode:'wall'};const markup=renderEditor(false,{fixtures:[f],initialScale:150});const role=(name:string)=>[...markup.matchAll(new RegExp(`<[^>]+data-role="${name}"[^>]*>`,'g'))].map(m=>m[0]);const val=(t:string,k:string)=>Number(t.match(new RegExp(` ${k}="([^"]+)"`))?.[1]);const pods=role('fixture-nocria-pod-seam'),grille=role('fixture-nocria-upper-grille')[0]!,front=role('fixture-nocria-front-fascia')[0]!;
+ expect(pods).toHaveLength(2);expect(val(pods[1]!,'x1')-val(pods[0]!,'x1')).toBeCloseTo(.7,10);expect(val(grille,'width')).toBeCloseTo(.590,10);expect(val(grille,'height')).toBeCloseTo(.241,10);expect(val(front,'y1')).toBeCloseTo(3.028,10);expect(renderEditor(false,{fixtures:[{...f,shapeKey:'aircon-wall'}],initialScale:150})).not.toContain('fixture-nocria-pod-seam');
+});

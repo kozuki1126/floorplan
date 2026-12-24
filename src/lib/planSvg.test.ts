@@ -1926,3 +1926,10 @@ it('draws lateral showcase closed front glass and black back inside the unchange
  expect(svg).toMatch(/data-fixture-id="showcase"[^>]*data-registered-width-mm="954" data-registered-depth-mm="419"/);
  const generic=buildPlanSvg(floorplan({fixtures:[{...s,shapeKey:undefined,assetPresetId:undefined}],zones:[]}));expect(generic).not.toContain('fixture-lateral-front-door');expect(generic).not.toContain('fixture-lateral-black-back');
 });
+
+it('uses the dedicated nocria static pod/grille reference inside the 798×396 wall projection and keeps legacy aircon marks',()=>{
+ const f:Fixture={...fixture,id:'nocria',name:'AS-X404R2-W',kind:'aircon',shapeKey:'aircon-wall-dual-side-pods' as Fixture['shapeKey'],assetPresetId:'fujitsu-as-x404r2',placementMode:'wall',width:.798,depth:.396,height:.293,x:1,y:1,rotation:30,phase:'new'};
+ const svg=buildPlanSvg(floorplan({fixtures:[f],zones:[]}));const role=(name:string)=>[...svg.matchAll(new RegExp(`<[^>]+data-role="${name}"[^>]*>`,'g'))].map(m=>m[0]);const val=(t:string,k:string)=>Number(t.match(new RegExp(` ${k}="([^"]+)"`))?.[1]);const scale=Number(svg.match(/data-scale-svg-units-per-meter="([^"]+)"/)?.[1]);
+ const pods=role('fixture-nocria-pod-seam'),grille=role('fixture-nocria-upper-grille')[0]!,front=role('fixture-nocria-front-fascia')[0]!;expect(pods).toHaveLength(2);expect((val(pods[1]!,'x1')-val(pods[0]!,'x1'))*1000/scale).toBeCloseTo(700,4);expect(val(grille,'width')*1000/scale).toBeCloseTo(590,4);expect(val(grille,'height')*1000/scale).toBeCloseTo(241,4);expect((val(front,'y1')-val(pods[0]!,'y1'))*1000/scale).toBeCloseTo(28,4);expect(svg).toMatch(/data-fixture-id="nocria"[^>]+data-registered-width-mm="798" data-registered-depth-mm="396"/);
+ expect(buildPlanSvg(floorplan({fixtures:[{...f,shapeKey:'aircon-wall'}],zones:[]}))).not.toContain('fixture-nocria-pod-seam');
+});

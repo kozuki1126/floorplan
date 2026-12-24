@@ -303,3 +303,11 @@ it('retains existing lateral showcase ID and exact nominal size, now verifies th
   const f=createFixtureFromPreset(p,2,3);
   expect(f).toMatchObject({assetPresetId:p.id,shapeKey:'lateral-glass-showcase-closed',kind:'shelf',placementMode:'floor',width:.954,depth:.419,height:1.8,x:1.523,y:2.791});
 });
+
+it('retains AS-X404R2W existing preset exact body envelope distinctly from installation and opening dimensions',()=>{
+ const p=FIXTURE_ASSET_PRESETS.find(p=>p.id==='fujitsu-as-x404r2')!;
+ expect([p.kind,p.model,p.widthMm,p.depthMm,p.heightMm]).toEqual(['aircon','AS-X404R2W',798,396,293]);
+ expect(p.sourceNote).toContain('旧表記AS-X404R2-W');expect(p.sourceNote).toContain('据付D401・5mm差と最大開きD550は別条件');
+ expect(resolveAssetRenderProfile(p.id)).toEqual({shapeKey:'aircon-wall-dual-side-pods',placementMode:'wall'});
+ expect(createFixtureFromPreset(p,2,2)).toMatchObject({assetPresetId:p.id,shapeKey:'aircon-wall-dual-side-pods',placementMode:'wall',width:.798,depth:.396,height:.293});
+});

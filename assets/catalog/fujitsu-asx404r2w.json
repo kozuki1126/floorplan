@@ -1,0 +1,119 @@
+{
+  "assetId": "fujitsu-asx404r2w",
+  "catalogPresetId": "fujitsu-as-x404r2",
+  "revision": "0.1.2",
+  "manufacturer": "Fujitsu General / General",
+  "model": "AS-X404R2W",
+  "nameJa": "ノクリア Xシリーズ 室内機 閉状態",
+  "dimensionsMm": {
+    "width": 798,
+    "depth": 396,
+    "height": 293
+  },
+  "sourceProduct": "https://www.generalww.com/jp/products/aircon/2024/lineup/nocria-x/asx404r2.html",
+  "sourceDimension": "https://www.generalww.com/shared/jp/img-fcjp-aircon-2024-nocria-x-dimension-inner-40-56-r-01.jpg",
+  "sourcePhoto": "https://www.generalww.com/shared/jp/img-fcjp-aircon-2024-nocria-x-40-56-01.jpg",
+  "installationReferenceMm": {
+    "installedProjection": 401,
+    "staticBodyDepth": 396,
+    "additionalNominalWallOffset": 5,
+    "maximumOpenProjection": 550,
+    "sideFanMovementCallouts": [
+      30,
+      40
+    ],
+    "notes": "Manufacturer drawing's installed and maximum-open values differ from static closed body. Side fan callouts refer to dynamic trajectory, not certified installation clearance; not rendered as geometry. Flexible cord, pipe, indoor support fittings and outdoor unit excluded."
+  },
+  "placementMode": "wall",
+  "topSupportAllowed": false,
+  "fidelity": {
+    "appearance": "Independent closed, deenergized indoor unit exterior from official dimensions and photo, with double side fan case and recessed vent slots. Panel profile, seam, grille pitches, rear mounting details and colors are approximate. Revised flatter pod cap with a rounded transition, soft closed-face seams, real recessed static top grille; corrected rear bevel degeneracy. Closed vane and main face are actual separate visible surface geometry verified at 18 central rays; 9 nominal rear plane rays cover the authored wall-facing back. v0.1.1 rear studio revealed overlapping nominal back planes despite dimension QA; v0.1.2 avoids coplanarity with a recessed main casing and individually segmented nominal rear cover, verified separate 4mm recessed seams."
+  },
+  "qaTargets": {
+    "envelopeToleranceMm": 0.1,
+    "lodTriangles": {
+      "near": 12000,
+      "mid": 3000,
+      "far": 500
+    }
+  },
+  "limitations": [
+    "No airflow, thermal performance, operation, fan motion, filter, electrical, refrigerant, pipe, drainage, structural support, maintenance clearance or installation safety certification.",
+    "Closed exterior only; wall offset/installed projection and dynamic envelope are informative references, not incorporated into body. No utility routing or outdoor equipment included.",
+    "Official reference documents and product imagery not bundled."
+  ],
+  "catalogCompatibility": {
+    "existingPreset": "fujitsu-as-x404r2",
+    "existingModelLabel": "AS-X404R2-W",
+    "officialIndoorModelLabel": "AS-X404R2W",
+    "note": "Identical 2024 X-series indoor model dimensions; existing catalog ID remains unchanged, official model spelling verified."
+  },
+  "coordinateSystem": {
+    "units": "1 GLB unit = 1 metre",
+    "glbAxes": {
+      "right": "+X",
+      "up": "+Y",
+      "front": "+Z",
+      "wall-facing rear": "-Z"
+    },
+    "blenderAxes": {
+      "right": "+X",
+      "up": "+Z",
+      "front": "-Y"
+    },
+    "origin": "nominal closed body plan center at body base Y=0 (not floor location when wall-mounted)",
+    "boundsGlbMm": {
+      "min": [
+        -399,
+        0,
+        -198
+      ],
+      "max": [
+        399,
+        293,
+        198
+      ]
+    },
+    "nominalRearWallFaceZmm": -198,
+    "nominalWallOffsetMmNotModeled": 5,
+    "note": "Runtime 180-degree front alignment wrapper if authored front is -Z. Place only with validated same-level wall host and measured orientation/FL; do not infer manufacturer anchoring or actual installation compliance."
+  },
+  "geometryApproximation": {
+    "sideGrilleCenterGlbMm": {
+      "y": 151,
+      "z": 22
+    },
+    "sideGrilleApproxOvalMm": [
+      224,
+      210
+    ],
+    "sideGrilleRecessMm": 6,
+    "sideGrilleBarsPerSide": {
+      "near": 22,
+      "mid": 14,
+      "far": 8
+    },
+    "topGrilleApproxMm": [
+      590,
+      241
+    ],
+    "topGrilleRecessMm": 3,
+    "topBars": {
+      "near": 16,
+      "mid": 10,
+      "far": 6
+    },
+    "rearCoverApproxMm": [
+      553,
+      225
+    ],
+    "note": "Grille, pod casing, facade shell details, alignment and mount-reference geometry are independently approximate, not separately manufacturer measured.",
+    "rearCoverRecessMm": 4
+  },
+  "materials": [
+    "Warm white molded indoor housing",
+    "Satin ceramic-like closed face",
+    "Dark gray recessed intake and seam",
+    "Neutral gray outlet and mounting detail"
+  ]
+}

@@ -19,6 +19,7 @@ export interface VerifiedNativeAsset extends VerifiedImportManifest {
 const refrigerator = { presetId: 'hoshizaki-hr75bt3', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 750, depth: 650, height: 1910 }), placementMode: 'floor' as const };
 const stove = { presetId: 'maruzen-m822e', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 600, depth: 320, height: 164 }), placementMode: 'surface' as const };
 const showcase = { presetId: 'hoshizaki-ssb48dt', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 485, depth: 450, height: 1410 }), placementMode: 'floor' as const };
+const nocriaX = { presetId: 'fujitsu-as-x404r2', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 798, depth: 396, height: 293 }), placementMode: 'wall' as const };
 const lateralShowcase = { presetId: 'storeexpress-lateral-showcase-90-180', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 954, depth: 419, height: 1800 }), placementMode: 'floor' as const };
 const griddle = { presetId: 'maruzen-meg066', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 600, depth: 630, height: 400 }), placementMode: 'surface' as const };
 const twinSink = { presetId: 'maruzen-bs2-126n', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 1200, depth: 600, height: 800 }), placementMode: 'floor' as const };
@@ -70,6 +71,10 @@ const teraoka104 = { presetId: 'teraoka-web3800p-g3-customer104', revision: '0.1
 const panasonicLX = { presetId: 'panasonic-cslx903d2', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 799, depth: 385, height: 295 }), placementMode: 'wall' as const };
 const common = { fidelity: Object.freeze({ dimensions: 'manufacturer-listing-verified' }), coordinateSystem: Object.freeze({ anchor: 'support-plane-centered' }) };
 const VERIFIED_NATIVE_ASSETS: readonly VerifiedNativeAsset[] = Object.freeze([
+  // AS-X404R2W closed body only; manufacturer D401 installed and D550 maximum opening are separate conditions, not modeled body depth.
+  Object.freeze({ ...common, ...nocriaX, lod: 'near' as const, byteLength: 100200, sha256: '95d205080952266cd5aad273ad3782d885832f0160400012aea67fed0e5f3a93' }),
+  Object.freeze({ ...common, ...nocriaX, lod: 'mid' as const, byteLength: 69196, sha256: 'a87ed28040c428a9a27edf3fe723045e8580e593cb6a8755e5082ff201259aff' }),
+  Object.freeze({ ...common, ...nocriaX, lod: 'far' as const, byteLength: 24336, sha256: '646de38ea3e5d62a7d05b66cd817256342b54194f4b2db47e9dfc30a4cdd0122' }),
   // Existing lateral generic listing identified with official order number 61-830-39-2, exact unchanged nominal envelope. Original closed empty display, not optics/load/security verification.
   Object.freeze({ ...common, ...lateralShowcase, lod: 'near' as const, byteLength: 299048, sha256: '4b867f20384e4611899b4cbc6d66217d600c5bc9ece6114648d677019e8590c2' }),
   Object.freeze({ ...common, ...lateralShowcase, lod: 'mid' as const, byteLength: 152396, sha256: '8062290c68a985db8a6f281f1bf184853ca592f5c9eac643546edf434e8478c0' }),

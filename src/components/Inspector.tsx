@@ -26,7 +26,7 @@ import { LengthInput } from './LengthInput';
 import { formatLengthInput, type LengthInputUnit } from '../lib/units';
 import { builtinManifestForPreset } from '../lib/builtinAssets';
 import { LATERAL_SHOWCASE_PRESET, type ShowcaseUpgradeStatus } from '../lib/lateralShowcaseUpgrade';
-import { modelStatusMm, type FixtureModelReferenceStatus } from '../lib/fixtureModelStatus';
+import { modelStatusMm, summarizeFixtureModelReference, type FixtureModelReferenceStatus } from '../lib/fixtureModelStatus';
 import { floorDuplicatePreviewSpan, floorDuplicatePreviewPolygons, parsePreciseFloorHeading, type FloorCoordinateTarget, type FloorPeerGapSide, type ExactFloorCenterResult } from '../lib/fixtureAutoPlacement';
 
 /** Plan-space thumbnail only. Never enters editor selection, history or exports. */
@@ -60,6 +60,47 @@ function FloorDuplicateThumbnail({source,side,gap,count,result}:{source:Fixture;
     </div>:<small role="status" aria-label="精密複製予定の投影全長">投影全長：全件配置不可・未確定</small>}
     <small className="hint">{result.ok?'緑：全件配置可能':'赤：失敗・黄：取消・灰：未検査（全件追加なし）'}。回転外形の模式図、周辺壁・什器は省略。未確定・保存対象外。</small>
   </div>;
+}
+
+/** Selected-fixture metadata display only. Native disclosure state is local and
+ * intentionally not a project field or history action. Critical statuses are
+ * always visible; detailed registered/edit coordinates are on demand. */
+export function FixtureModelReferenceCard({status,legacyUpgradeBlockReason,lateral}:{status:FixtureModelReferenceStatus;legacyUpgradeBlockReason?:string;lateral?:boolean}) {
+  const summary=summarizeFixtureModelReference(status);
+  const attention=summary.attention||Boolean(legacyUpgradeBlockReason);
+  const abnormalDimension=status.dimensionStatus==='mismatch'||status.dimensionStatus==='within-tolerance'||status.dimensionStatus==='unknown';
+  return <section className="model-reference-card" data-attention={attention} aria-label="実寸モデル参照情報">
+    <div className="model-reference-summary" role="status" aria-label="実寸モデル参照と編集寸法">
+      <strong className="model-reference-headline">{status.headline}</strong>
+      {summary.showRegistration&&<span>{status.registration}</span>}
+      {summary.dimensionLine&&<span className={abnormalDimension?'model-reference-warning':undefined}>{summary.dimensionLine}</span>}
+      {summary.deltaLine&&<strong className="model-reference-warning">{summary.deltaLine}</strong>}
+      {summary.showShape&&status.shape&&<span className="model-reference-warning">{status.shape}</span>}
+      {summary.showPlacement&&<span className="model-reference-warning">{status.placement}</span>}
+      {summary.showReferenceNote&&status.referenceNote&&<span>{status.referenceNote}</span>}
+      {legacyUpgradeBlockReason&&<span className="model-reference-warning">専用モデル切替不可：{legacyUpgradeBlockReason}</span>}
+    </div>
+    <p className="model-reference-scope">登録情報・図面照合のみ。GLB本体・3D表示・現物・施工は未確認。</p>
+    <details className="model-reference-details">
+      <summary onKeyDown={event=>{
+        // Space is native disclosure activation here, not the editor's window-level pan shortcut.
+        if(event.key===' '||event.code==='Space')event.stopPropagation();
+      }}><span>登録・編集寸法の詳細</span></summary>
+      <div className="model-reference-detail-body">
+        {status.reference&&<span>寸法台帳：{status.reference}</span>}
+        {status.rows.length>0&&<>
+          <small>登録 → 編集（差）／mm</small>
+          {status.rows.map(row=><div className="model-dimension-row" key={row.axis} data-model-dimension={row.axis}>
+            <span>{row.axis}</span><span>{modelStatusMm(row.registeredMm)} → {modelStatusMm(row.editedMm)}（{modelStatusMm(row.deltaMm,true)}）</span>
+          </div>)}
+        </>}
+        {status.shape&&<span>{status.shape}</span>}
+        <span>{status.placement}</span>
+        {status.referenceNote&&!summary.showReferenceNote&&<span>{status.referenceNote}</span>}
+        {lateral&&<span>閉扉外観の独自近似。載置支持対象外・開閉・耐荷重は未認証。</span>}
+      </div>
+    </details>
+  </section>;
 }
 
 /** A catalog label describes model availability, not the current viewport, installation or appearance. */
@@ -771,27 +812,14 @@ export function Inspector({
               </button>
             </div>
           </div>
-          {modelReferenceStatus&&<div className="property-fields" role="status" aria-label="実寸モデル参照と編集寸法">
-            <strong>{modelReferenceStatus.headline}</strong>
-            <span>{modelReferenceStatus.registration}</span>
-            {modelReferenceStatus.reference&&<small className="hint">寸法台帳：{modelReferenceStatus.reference}</small>}
-            {modelReferenceStatus.dimensions&&<>
-              <strong>{modelReferenceStatus.dimensions}</strong>
-              <small className="hint">登録 → 編集（差）／mm</small>
-              {modelReferenceStatus.rows.map(row=><div key={row.axis} data-model-dimension={row.axis} style={{display:'grid',gridTemplateColumns:'auto minmax(0,1fr)',columnGap:6,alignItems:'baseline',fontVariantNumeric:'tabular-nums'}}>
-                <span>{row.axis}</span><span style={{overflowWrap:'anywhere'}}>{modelStatusMm(row.registeredMm)} → {modelStatusMm(row.editedMm)}（{modelStatusMm(row.deltaMm,true)}）</span>
-              </div>)}
-            </>}
-            {modelReferenceStatus.shape&&<span>{modelReferenceStatus.shape}</span>}
-            <span>{modelReferenceStatus.placement}</span>
-            <small className="hint">登録情報と図面上の比較のみ。GLB本体の照合・現在の3D描画・現物・施工条件はここでは確認していません。</small>
-          </div>}
-          {showcaseUpgradeStatus&&<div className="property-fields" role="status" aria-label="ラテラルショーケース専用モデル">
-            <strong>{showcaseUpgradeStatus.status==='registered'?'専用実寸モデル登録済み':showcaseUpgradeStatus.status==='eligible'?'旧汎用形状から専用モデルへ':'専用モデル切替対象外'}</strong>
-            <span>対応型番 61-830-39-2 ／ 原寸 954×419×1800 mm</span>
-            <small className="hint">{showcaseUpgradeStatus.detail} 独自近似・閉扉外観。載置支持対象外、耐荷重・開閉・施工は未認証。</small>
-            {showcaseUpgradeStatus.status==='eligible'&&commitUpgradeLateralShowcase&&<button type="button" className="secondary" disabled={readOnly||selectedCount!==1||fixture.locked} onClick={()=>onUpgradeLateralShowcase(fixture.id)}>専用実寸モデルへ切替</button>}
-            {showcaseUpgradeStatus.status==='eligible'&&<small className="hint">選択した1件のみ。配置・寸法・角度・名称・価格は保持し、1回で元に戻せます。</small>}
+          {modelReferenceStatus&&<FixtureModelReferenceCard key={fixture.id} status={modelReferenceStatus}
+            lateral={fixture.assetPresetId===LATERAL_SHOWCASE_PRESET}
+            legacyUpgradeBlockReason={fixture.shapeKey==='shelf-glass'&&showcaseUpgradeStatus?.status==='blocked'?showcaseUpgradeStatus.detail:undefined}/>}
+          {showcaseUpgradeStatus?.status==='eligible'&&commitUpgradeLateralShowcase&&<div className="property-fields model-upgrade-cta" role="group" aria-label="ラテラルショーケース専用モデル">
+            <strong>旧汎用形状から専用モデルへ</strong>
+            <span>61-830-39-2 ／ 954×419×1800 mm</span>
+            <button type="button" className="secondary" disabled={readOnly||selectedCount!==1||fixture.locked} onClick={()=>onUpgradeLateralShowcase(fixture.id)}>専用実寸モデルへ切替</button>
+            <small className="model-reference-scope">選択1件のみ。位置・寸法・角度・名称・価格を保持し、1回で元に戻せます。</small>
           </div>}
           {isColdWorktableFixture(fixture)&&<div className="property-fields" role="status" aria-label="冷蔵作業台支持面の確認">
             <strong>{fixtureSupportPlane(fixture)?'天板支持面（幾何確認）':'支持面未確認・載置対象外'}</strong>

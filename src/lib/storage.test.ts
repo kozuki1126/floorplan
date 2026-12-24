@@ -840,3 +840,15 @@ it('retains existing lateral showcase identity and authored legacy shelf-glass w
   const wrong=parseDocument(JSON.stringify({...doc,fixtures:[doc.fixtures[0],{...doc.fixtures[1],placementMode:'surface',supportFixtureId:counter.id}]}))!;
   expect(wrong.fixtures[1].supportFixtureId).toBeUndefined();expect(wrong.fixtures[1]).toMatchObject({assetPresetId:shelf.assetPresetId,shapeKey:shelf.shapeKey,placementMode:'surface',width:.954,depth:.419,height:1.8,x:shelf.x,y:shelf.y,rotation:37.125});
 });
+
+it('AS-X404R2W retains old aircon-wall shape and restores the authored dedicated closed wall fixture without changing dimensions or position',()=>{
+ const wall:Wall={id:'nocria-host',name:'壁',levelId:'level_ground',start:{x:0,y:1},end:{x:6,y:1},thickness:.1,height:3.2,baseOffset:0,phase:'existing',locked:false};
+ const fixture={...createFixture('aircon',2,0),id:'nocria',assetPresetId:'fujitsu-as-x404r2',shapeKey:'aircon-wall-dual-side-pods' as const,placementMode:'wall' as const,width:.798,depth:.396,height:.293,wallMountBaseElevation:2.4};
+ const mounted=planWallFixturePlacement(fixture,wall,3.2)!;
+ const project=createDefaultProject('retail');const doc=makeDocument(project,[],[mounted],[],{walls:[wall]});
+ const good=parseDocument(JSON.stringify(doc))!;expect(good.fixtures[0]).toMatchObject({shapeKey:fixture.shapeKey,width:.798,depth:.396,height:.293,x:mounted.x,y:mounted.y,wallMountBaseElevation:2.4,hostWallId:wall.id,hostWallSide:mounted.hostWallSide,rotation:mounted.rotation});
+ const old=parseDocument(JSON.stringify({...doc,fixtures:[{...mounted,shapeKey:'aircon-wall'}]}))!;
+ expect(old.fixtures[0]).toMatchObject({assetPresetId:fixture.assetPresetId,shapeKey:'aircon-wall',width:.798,depth:.396,height:.293,x:mounted.x,y:mounted.y});
+ const wrong=parseDocument(JSON.stringify({...doc,fixtures:[{...mounted,placementMode:'floor'}]}))!;
+ expect(wrong.fixtures[0].hostWallId).toBeUndefined();expect(wrong.fixtures[0]).toMatchObject({shapeKey:fixture.shapeKey,placementMode:'floor',x:mounted.x,y:mounted.y,depth:.396});
+});

@@ -2,6 +2,7 @@ import { isTableOnlyFixture } from '../data/fixtures';
 import { fixturePlacementMode, coldWorktableDeckOverlay } from '../lib/fixturePlacement';
 import { orderedPlanFixtures } from '../lib/fixturePlanPaintOrder';
 import { lateralShowcasePlanMarks } from '../lib/lateralShowcasePlanSymbol';
+import { nocriaWallPlanMarks } from '../lib/nocriaWallPlanSymbol';
 export { orderedPlanFixtures } from '../lib/fixturePlanPaintOrder';
 import { forwardRef, useCallback, useEffect, useId, useImperativeHandle, useMemo, useRef, useState } from 'react';
 import type { FormEvent as ReactFormEvent, KeyboardEvent as ReactKeyboardEvent, PointerEvent as ReactPointerEvent, WheelEvent as ReactWheelEvent } from 'react';
@@ -4283,6 +4284,14 @@ function FixturePlanSymbol({ fixture, scale }: { fixture: Fixture; scale: number
       <rect x={x+width*.06} y={y+depth*.05} width={width*.88} height={depth*.9} rx={markerRadius*.4}/>
       <line x1={x+width*.12} y1={y+depth*.12} x2={x+width*.88} y2={y+depth*.12}/>
       <line x1={x+width*.23} y1={y+depth*.2} x2={x+width*.77} y2={y+depth*.2}/>
+    </g>;
+  }
+  if (String(symbol) === 'aircon-wall-dual-side-pods') {
+    const {pods,fascia,grille}=nocriaWallPlanMarks(cx,cy,width,depth);
+    return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
+      {pods.map((p,i)=><line key={i} data-role="fixture-nocria-pod-seam" {...p}/>)}
+      <line data-role="fixture-nocria-front-fascia" {...fascia}/>
+      <rect data-role="fixture-nocria-upper-grille" {...grille}/>
     </g>;
   }
   if (symbol === 'aircon-cassette-panel') {

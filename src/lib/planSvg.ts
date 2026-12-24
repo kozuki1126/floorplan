@@ -2,6 +2,7 @@ import { storeTypeLabel, zoneKindLabel } from '../data/templates';
 import { fixtureDrawingMount } from './fixtureDrawingMount';
 import { orderedPlanFixtures } from './fixturePlanPaintOrder';
 import { lateralShowcasePlanMarks } from './lateralShowcasePlanSymbol';
+import { nocriaWallPlanMarks } from './nocriaWallPlanSymbol';
 import { ceilingPanelHostElevation, isCeilingPanelFixture } from './fixturePlacement';
 import { isTableOnlyFixture } from '../data/fixtures';
 import { OBSTACLE_KINDS } from '../data/obstacles';
@@ -916,6 +917,10 @@ function fixtureSymbolSvg(fixture: Fixture, sx: (m: number) => number, sy: (m: n
   }
   if (symbol === 'ice-maker-undercounter') {
     return [open, `<rect data-role="fixture-ice-maker-closed" x="${x+width*.06}" y="${y+depth*.05}" width="${width*.88}" height="${depth*.9}" rx="${radius*.4}"/>`,`<line x1="${x+width*.12}" y1="${y+depth*.12}" x2="${x+width*.88}" y2="${y+depth*.12}"/>`,`<line x1="${x+width*.23}" y1="${y+depth*.2}" x2="${x+width*.77}" y2="${y+depth*.2}"/>`,close];
+  }
+  if (String(symbol) === 'aircon-wall-dual-side-pods') {
+    const {pods,fascia,grille}=nocriaWallPlanMarks(cx,cy,width,depth);
+    return [open,...pods.map(p=>`<line data-role="fixture-nocria-pod-seam" x1="${p.x1}" y1="${p.y1}" x2="${p.x2}" y2="${p.y2}"/>`),`<line data-role="fixture-nocria-front-fascia" x1="${fascia.x1}" y1="${fascia.y1}" x2="${fascia.x2}" y2="${fascia.y2}"/>`,`<rect data-role="fixture-nocria-upper-grille" x="${grille.x}" y="${grille.y}" width="${grille.width}" height="${grille.height}"/>`,close];
   }
   if (symbol === 'aircon-cassette-panel') {
     return [open, `<rect data-role="fixture-cassette-panel-intake" x="${cx-width*254/950}" y="${cy-depth*254/950}" width="${width*508/950}" height="${depth*508/950}"/>`, ...[.12,.88].flatMap(t=>[`<line x1="${cx-width*265/950}" y1="${y+depth*t}" x2="${cx+width*265/950}" y2="${y+depth*t}"/>`,`<line x1="${x+width*t}" y1="${cy-depth*265/950}" x2="${x+width*t}" y2="${cy+depth*265/950}"/>`]), close];

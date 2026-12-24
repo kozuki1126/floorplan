@@ -1,3 +1,5 @@
+import nocriaNearUrl from '../assets/builtin/fujitsu-asx404r2w-v0.1.2-near.glb?inline';
+import nocriaFarUrl from '../assets/builtin/fujitsu-asx404r2w-v0.1.2-far.glb?inline';
 import lateralNearUrl from '../assets/builtin/storeexpress-61-830-39-2-v0.1.2-near.glb?inline';
 import lateralFarUrl from '../assets/builtin/storeexpress-61-830-39-2-v0.1.2-far.glb?inline';
 import griddleNearUrl from '../assets/builtin/maruzen-meg066-v0.1.2-near.glb?inline';
@@ -127,6 +129,8 @@ function record(presetId:string,lod:VerifiedNativeAsset['lod'],name:string,url:s
   };
 }
 const records=Object.freeze([
+  record('fujitsu-as-x404r2','near','AS-X404R2W（組込・壁付閉状態）',nocriaNearUrl,'0.1.2'),
+  record('fujitsu-as-x404r2','far','AS-X404R2W（組込・軽量閉状態）',nocriaFarUrl,'0.1.2'),
   record('storeexpress-lateral-showcase-90-180','near','61-830-39-2（組込・黒・ガラス棚4枚・閉扉）',lateralNearUrl,'0.1.2'),
   record('storeexpress-lateral-showcase-90-180','far','61-830-39-2（組込・軽量・ガラス棚4枚）',lateralFarUrl,'0.1.2'),
   record('maruzen-meg066','near','MEG-066（組込・卓上固定・非作動）',griddleNearUrl,'0.1.2'),

@@ -36,3 +36,13 @@ it('keeps lateral reference line order and physical geometry native without touc
  const firstEnvelope=comparison.shapes.findIndex(x=>x.kind==='rect'&&x.strokeWidth===.45);expect(comparison.shapes.slice(3,firstEnvelope).every(x=>x.dash.length>0)).toBe(true);
  const bs2=splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,fixture.id));expect(bs2.labels.map(x=>x.text)).toEqual(['W 1200','H 800','D 600']);expect(bs2.shapes.filter(x=>x.rx>0)).toHaveLength(2);
 });
+
+it('extracts the three distinct MEG nominal body extent paths and model references in source order, with fixed W/D/H native labels',()=>{
+ const meg:Fixture={...fixture,id:'meg',name:'MEG-066',kind:'custom',manufacturer:'マルゼン',model:'MEG-066',assetPresetId:'maruzen-meg066',shapeKey:'electric-griddle-countertop',width:.6,depth:.63,height:.4,placementMode:'surface'};const d=makeDocument(createDefaultProject('retail'),[],[meg,{...meg,id:'body-only',depth:.6,height:.3},fixture],[]);
+ const split=splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,meg.id));expect(split.labels.map(v=>v.text)).toEqual(['W 600','H 400','D 630']);expect(split.shapes.filter(v=>v.kind==='rect'&&v.strokeWidth===.45).map(v=>[v.w,v.h])).toEqual([[60,63],[60,40],[63,40]]);
+ const nominal=split.shapes.filter(s=>s.dash.join(' ')==='0.5 1');expect(nominal.map(v=>[v.w,v.h])).toEqual([[60,60],[60,30],[60,30]]);
+ const outlines=split.shapes.filter(v=>v.kind==='rect'&&v.strokeWidth===.45);for(const [i,b] of nominal.entries())expect(split.shapes.indexOf(b)).toBeLessThan(split.shapes.indexOf(outlines[i]!));
+ const old=splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,'body-only'));expect(old.labels.map(v=>v.text)).toEqual(['W 600','H 300','D 600']);expect(old.shapes.some(s=>s.dash.join(' ')==='0.5 1')).toBe(false);expect(old.shapes.length).toBe(24);
+ expect(find(split.rasterRoot,'equipment-meg-nominal-facts')).toHaveLength(1);
+ const bs2=splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,fixture.id));expect(bs2.shapes.length).toBe(34);expect(bs2.labels.map(v=>v.text)).toEqual(['W 1200','H 800','D 600']);
+});
