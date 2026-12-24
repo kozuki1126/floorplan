@@ -55,3 +55,11 @@ it('keeps exact Nocria static native paths and 798/293/396 dimension text distin
  expect(split.shapes.length).toBe(65);expect(find(split.rasterRoot,'equipment-nocria-nominal-facts')).toHaveLength(1);
  for(const id of ['installed','old'])expect(splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,id)).shapes).toHaveLength(24);
 });
+
+it('exports checkout static stand native W/D/H and no optional equipment lines',()=>{
+ const f:Fixture={...fixture,id:'checkout',name:'WebSpeezaSL-S',kind:'register',manufacturer:'寺岡精工',model:'WebSpeezaSL-S',assetPresetId:'teraoka-webspeeza-sl-s',shapeKey:'pos-checkout-lane-tower' as Fixture['shapeKey'],width:1.7,depth:.45,height:1.38,placementMode:'floor'};
+ const d=makeDocument(createDefaultProject('retail'),[],[f,{...f,id:'legacy',assetPresetId:'teraoka-webspeeza-sl',shapeKey:'pos-self-checkout'}],[]);const split=splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,f.id));
+ expect(split.labels.map(v=>v.text)).toEqual(['W 1700','H 1380','D 450']);expect(split.shapes.filter(v=>v.kind==='rect'&&v.strokeWidth===.45).map(v=>[v.w,v.h])).toEqual([[85,22.5],[85,69],[22.5,69]]);
+ expect(split.shapes.length).toBe(47);expect(find(split.rasterRoot,'equipment-checkout-nominal-facts')).toHaveLength(1);
+ expect(splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,'legacy')).shapes).toHaveLength(24);
+});

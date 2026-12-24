@@ -62,3 +62,8 @@ it('can select static Nocria and independent D401 or legacy envelope without mut
  for(const id of ['nocria','installed','old']){const selected=resolveEquipmentExportSelection(d,'level_ground',{levelId:'level_ground',fixtureId:id});expect(selected.enabled).toBe(true);expect(selected.equipment?.id).toBe(id);}
  expect(JSON.stringify(d)).toBe(before);
 });
+
+it('can select standalone checkout and separate legacy envelope without rewriting identity',()=>{
+ const f:Fixture={id:'checkout',name:'WebSpeezaSL-S',kind:'register',levelId:'level_ground',x:1,y:1,width:1.7,depth:.45,height:1.38,rotation:0,assetPresetId:'teraoka-webspeeza-sl-s',shapeKey:'pos-checkout-lane-tower' as Fixture['shapeKey'],placementMode:'floor',color:'#ccc',locked:false};
+ const d=makeDocument(createDefaultProject('retail'),[],[f,{...f,id:'legacy',assetPresetId:'teraoka-webspeeza-sl',shapeKey:'pos-self-checkout'}],[]),before=JSON.stringify(d);for(const id of ['checkout','legacy'])expect(resolveEquipmentExportSelection(d,'level_ground',{levelId:'level_ground',fixtureId:id}).equipment?.id).toBe(id);expect(JSON.stringify(d)).toBe(before);
+});

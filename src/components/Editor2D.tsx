@@ -3,6 +3,8 @@ import { fixturePlacementMode, coldWorktableDeckOverlay } from '../lib/fixturePl
 import { orderedPlanFixtures } from '../lib/fixturePlanPaintOrder';
 import { lateralShowcasePlanMarks } from '../lib/lateralShowcasePlanSymbol';
 import { nocriaWallPlanMarks } from '../lib/nocriaWallPlanSymbol';
+import { checkoutLanePlanMarks } from '../lib/checkoutLanePlanSymbol';
+import { fixtureBehindExpandedWallHit } from '../lib/wallFixtureHit';
 export { orderedPlanFixtures } from '../lib/fixturePlanPaintOrder';
 import { forwardRef, useCallback, useEffect, useId, useImperativeHandle, useMemo, useRef, useState } from 'react';
 import type { FormEvent as ReactFormEvent, KeyboardEvent as ReactKeyboardEvent, PointerEvent as ReactPointerEvent, WheelEvent as ReactWheelEvent } from 'react';
@@ -1725,6 +1727,28 @@ export function Editor2D({
     });
   };
 
+  const fixtureUnderWallHit = (clientX:number,clientY:number):Fixture|null => {
+    if(!viewSettings.layers.fixtures||!viewSettings.layers.walls||!svgRef.current)return null;
+    // elementsFromPoint respects real SVG transforms, rounded corners, pointer-events
+    // and painted order without changing the plan or moving the visual wall layer.
+    const elements=document.elementsFromPoint(clientX,clientY)
+      .map(element=>element.closest('[data-editor-entity]'))
+      .filter((element,index,all)=>element&&svgRef.current?.contains(element)&&all.indexOf(element)===index);
+    const hits=elements.flatMap(element=>{
+      const type=element?.getAttribute('data-editor-entity');
+      if(!type)return [];
+      if(type==='fixture'){
+        const fixture=fixtures.find(item=>element?.id===editorEntityDomId('fixture',item.id));
+        return [{type,id:fixture?.id??''}];
+      }
+      return [{type,id:element?.id??''}];
+    });
+    const bands=walls.flatMap(wall=>(wallDrafting.get(wall.id)?.solids??[]).map(solid=>({
+      start:solid.centerline.start,end:solid.centerline.end,thickness:wall.thickness,
+    })));
+    return fixtureBehindExpandedWallHit(toMeters(clientX,clientY),bands,hits,fixtures);
+  };
+
   const handleFixtureDoubleClick = (event: React.MouseEvent, fixture: Fixture) => {
     event.stopPropagation();
     onSelect({ type: 'fixture', id: fixture.id });
@@ -2284,7 +2308,7 @@ export function Editor2D({
           // Rect handlers already stop propagation, so this is a fallback, not a second toggle.
           if(readOnly)return;
           const element=document.elementFromPoint(event.clientX,event.clientY)?.closest('[data-editor-entity="fixture"]');
-          const fixture=fixtures.find(item=>element?.id===editorEntityDomId('fixture',item.id));
+          const fixture=fixtures.find(item=>element?.id===editorEntityDomId('fixture',item.id))??fixtureUnderWallHit(event.clientX,event.clientY);
           if(fixture&&!fixture.locked)handleFixtureDoubleClick(event,fixture);
         }}
         onPointerUp={handlePointerUp}
@@ -2592,7 +2616,24 @@ export function Editor2D({
                 aria-label={`壁 ${wall.name}、長さ${formatMeters(Math.hypot(wall.end.x - wall.start.x, wall.end.y - wall.start.y))}${wall.locked || readOnly ? '、閲覧専用' : ''}`}
                 aria-pressed={selected}
                 onKeyDown={(event) => handleEntityKeyDown(event, { type: 'wall', id: wall.id })}
-                onPointerDown={(event) => { event.stopPropagation(); onSelect({ type: 'wall', id: wall.id }, event.shiftKey); }}
+                onPointerDown={(event) => {
+                  if(event.button!==0||spaceRef.current||event.altKey)return;
+                  const fixture=fixtureUnderWallHit(event.clientX,event.clientY);
+                  if(fixture){
+                    // The native pointer target is still the wall path. Once its default
+                    // focus has settled, match a direct fixture click without stealing
+                    // any intervening user focus or preventing native click/double-click.
+                    const wallTarget=event.currentTarget;
+                    handleFixturePointerDown(event,fixture);
+                    requestAnimationFrame(()=>{
+                      if(document.activeElement!==wallTarget)return;
+                      const target=document.getElementById(editorEntityDomId('fixture',fixture.id));
+                      if(target instanceof SVGElement&&svgRef.current?.contains(target))target.focus({preventScroll:true});
+                    });
+                    return;
+                  }
+                  event.stopPropagation();onSelect({ type: 'wall', id: wall.id }, event.shiftKey);
+                }}
               />}
               {solidPath && <PathFocusRing d={solidPath} />}
             </g>;
@@ -4053,6 +4094,14 @@ function FixturePlanSymbol({ fixture, scale }: { fixture: Fixture; scale: number
       <line x1={cx} y1={y + inset} x2={cx} y2={y + depth - inset} />
       <line x1={cx - 2 / scale} y1={cy} x2={cx - 2 / scale} y2={y + depth * 0.75} />
       <line x1={cx + 2 / scale} y1={cy} x2={cx + 2 / scale} y2={y + depth * 0.75} />
+    </g>;
+  }
+
+  if (String(symbol)==='pos-checkout-lane-tower'&&fixture.assetPresetId==='teraoka-webspeeza-sl-s') {
+    const {tower,monitorFront}=checkoutLanePlanMarks(cx,cy,width,depth);
+    return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
+      <rect data-role="fixture-checkout-tower" data-reference-counter-top-mm="630" data-reference-tower-height-mm="750" data-reference-local="proportional-static-schematic" {...tower} strokeDasharray={`${3/scale} ${2/scale}`}/>
+      <line data-role="fixture-checkout-monitor-front" {...monitorFront}/>
     </g>;
   }
 

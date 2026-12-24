@@ -129,3 +129,19 @@ it('withholds Nocria reference on installed D401, legacy or custom shape and inv
  const assigned=doc([{...nocria,fixtureTypeId:'assigned'}]);assigned.fixtureTypes=[{id:'assigned',name:'独自',width:.798,depth:.396,height:.293,assetModelId:'arbitrary',frontClearance:0,sideClearance:0,utilities:[]}];expect(metadata(parseSvg(buildEquipmentDrawingSvg(assigned,nocria.id))).reference).toBeNull();
  const floating=doc([nocria]);expect(metadata(parseSvg(buildEquipmentDrawingSvg(floating,nocria.id))).status).toBe('nominal-match');
 });
+
+const posLane:Fixture={...bs2,id:'checkout-lane',name:'WebSpeezaSL-S',kind:'register',manufacturer:'寺岡精工',model:'WebSpeezaSL-S',assetPresetId:'teraoka-webspeeza-sl-s',shapeKey:'pos-checkout-lane-tower' as Fixture['shapeKey'],width:1.7,depth:.45,height:1.38,placementMode:'floor',phase:'new'};
+it('draws standalone checkout S at 1:20 and keeps counter, tower and optional adjacent equipment distinct',()=>{
+ const d=doc([posLane]),before=JSON.stringify(d),root=parseSvg(buildEquipmentDrawingSvg(d,posLane.id)),m=metadata(root);
+ expect(m.scaleDenominator).toBe(20);expect(m.registeredDimensionsMm).toEqual({width:1700,depth:450,height:1380});expect(m.manufacturerNominalDimensionsMm).toEqual(m.registeredDimensionsMm);
+ expect(m.manufacturerNominalDetailsMm).toMatchObject({counterTopFromBaseMm:630,towerEnvelopeMm:{width:480,depth:170,height:750},includesAdjacentEquipment:false,includesExtension:false});
+ expect(m.reference.nearSha256).toBe('67a6dadf195bccf4d913bd6c0902e3636201686e956d7bf446e216572db3bb77');
+ const views=find(root,'equipment-view'),env=views.map(v=>find(v,'equipment-registered-envelope')[0]!),tower=find(views[0]!,'equipment-reference-checkout-tower')[0]!;
+ expect(env.map(e=>[val(e,'width'),val(e,'height')])).toEqual([[85,22.5],[85,69],[22.5,69]]);
+ expect([val(tower,'width')*20,val(tower,'height')*20]).toEqual([480,170]);const c=find(views[1]!,'equipment-reference-checkout-counter-level')[0]!;
+ expect((val(env[1]!,'y')+val(env[1]!,'height')-val(c,'y1'))*20).toBeCloseTo(630,8);
+ expect(find(root,'equipment-reference-checkout-monitor-side')).toHaveLength(4);expect(find(root,'equipment-checkout-nominal-facts')).toHaveLength(1);expect(JSON.stringify(d)).toBe(before);
+ for(const f of [{...posLane,assetPresetId:'teraoka-webspeeza-sl',shapeKey:'pos-self-checkout' as const},{...posLane,width:2},{...posLane,shapeKey:'pos-self-checkout' as const},{...posLane,placementMode:'surface' as const},{...posLane,phase:'demolish' as const}]){
+  const raw=doc();raw.fixtures=[f];const r=parseSvg(buildEquipmentDrawingSvg(raw,f.id));expect(metadata(r).reference).toBeNull();expect(find(r,'equipment-reference-lines')).toHaveLength(0);
+ }
+});

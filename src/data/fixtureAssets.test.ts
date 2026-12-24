@@ -311,3 +311,16 @@ it('retains AS-X404R2W existing preset exact body envelope distinctly from insta
  expect(resolveAssetRenderProfile(p.id)).toEqual({shapeKey:'aircon-wall-dual-side-pods',placementMode:'wall'});
  expect(createFixtureFromPreset(p,2,2)).toMatchObject({assetPresetId:p.id,shapeKey:'aircon-wall-dual-side-pods',placementMode:'wall',width:.798,depth:.396,height:.293});
 });
+
+it('lists exact single-operator WebSpeezaSL-S separately from the ambiguous legacy S/W self-checkout',()=>{
+ const p=FIXTURE_ASSET_PRESETS.find(p=>p.id==='teraoka-webspeeza-sl-s')!;
+ const old=FIXTURE_ASSET_PRESETS.find(p=>p.id==='teraoka-webspeeza-sl')!;
+ expect([p.kind,p.model,p.widthMm,p.depthMm,p.heightMm]).toEqual(['register','WebSpeezaSL-S',1700,450,1380]);
+ expect(p.label).toContain('1人制');expect(p.sourceNote).toContain('天板FL630・塔部480×170×750mm');
+ expect(old.model).toBe('WebSpeezaSL-S/W');expect(old.sourceNote).toContain('型番・形状未確定');
+ expect(resolveAssetRenderProfile(p.id)).toEqual({shapeKey:'pos-checkout-lane-tower',placementMode:'floor'});
+ expect(resolveAssetRenderProfile(old.id)).toEqual({shapeKey:'pos-self-checkout',placementMode:'floor'});
+ expect(createFixtureFromPreset(p,2,2)).toMatchObject({assetPresetId:p.id,shapeKey:'pos-checkout-lane-tower',kind:'register',placementMode:'floor',width:1.7,depth:.45,height:1.38});
+ expect(createFixtureFromPreset(old,2,2)).toMatchObject({assetPresetId:old.id,shapeKey:'pos-self-checkout'});
+ expect(FIXTURE_ASSET_PRESETS.filter(x=>x.id===p.id)).toHaveLength(1);
+});

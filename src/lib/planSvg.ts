@@ -3,6 +3,7 @@ import { fixtureDrawingMount } from './fixtureDrawingMount';
 import { orderedPlanFixtures } from './fixturePlanPaintOrder';
 import { lateralShowcasePlanMarks } from './lateralShowcasePlanSymbol';
 import { nocriaWallPlanMarks } from './nocriaWallPlanSymbol';
+import { checkoutLanePlanMarks } from './checkoutLanePlanSymbol';
 import { ceilingPanelHostElevation, isCeilingPanelFixture } from './fixturePlacement';
 import { isTableOnlyFixture } from '../data/fixtures';
 import { OBSTACLE_KINDS } from '../data/obstacles';
@@ -808,6 +809,10 @@ function fixtureSymbolSvg(fixture: Fixture, sx: (m: number) => number, sy: (m: n
   }
   if (fixture.kind === 'fridge' || fixture.kind === 'freezer' || String(symbol).startsWith('fridge-')) {
     return [open, `<line x1="${cx}" y1="${y + inset}" x2="${cx}" y2="${y + depth - inset}"/>`, close];
+  }
+  if (String(symbol) === 'pos-checkout-lane-tower' && fixture.assetPresetId === 'teraoka-webspeeza-sl-s') {
+    const {tower,monitorFront}=checkoutLanePlanMarks(cx,cy,width,depth);
+    return [open,`<rect data-role="fixture-checkout-tower" data-reference-counter-top-mm="630" data-reference-tower-height-mm="750" data-reference-local="proportional-static-schematic" x="${tower.x}" y="${tower.y}" width="${tower.width}" height="${tower.height}" stroke-dasharray="3 2"/>`,`<line data-role="fixture-checkout-monitor-front" x1="${monitorFront.x1}" y1="${monitorFront.y1}" x2="${monitorFront.x2}" y2="${monitorFront.y2}"/>`,close];
   }
   if (fixture.kind === 'register' || String(symbol).startsWith('pos-')) {
     return [open, `<rect x="${x + width * 0.22}" y="${y + depth * 0.2}" width="${width * 0.56}" height="${depth * 0.4}" rx="2"/>`, `<line x1="${cx}" y1="${y + depth * 0.6}" x2="${cx}" y2="${y + depth * 0.8}"/>`, close];

@@ -19,6 +19,7 @@ export interface VerifiedNativeAsset extends VerifiedImportManifest {
 const refrigerator = { presetId: 'hoshizaki-hr75bt3', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 750, depth: 650, height: 1910 }), placementMode: 'floor' as const };
 const stove = { presetId: 'maruzen-m822e', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 600, depth: 320, height: 164 }), placementMode: 'surface' as const };
 const showcase = { presetId: 'hoshizaki-ssb48dt', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 485, depth: 450, height: 1410 }), placementMode: 'floor' as const };
+const webSpeezaS = { presetId: 'teraoka-webspeeza-sl-s', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 1700, depth: 450, height: 1380 }), placementMode: 'floor' as const };
 const nocriaX = { presetId: 'fujitsu-as-x404r2', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 798, depth: 396, height: 293 }), placementMode: 'wall' as const };
 const lateralShowcase = { presetId: 'storeexpress-lateral-showcase-90-180', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 954, depth: 419, height: 1800 }), placementMode: 'floor' as const };
 const griddle = { presetId: 'maruzen-meg066', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 600, depth: 630, height: 400 }), placementMode: 'surface' as const };
@@ -71,6 +72,10 @@ const teraoka104 = { presetId: 'teraoka-web3800p-g3-customer104', revision: '0.1
 const panasonicLX = { presetId: 'panasonic-cslx903d2', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 799, depth: 385, height: 295 }), placementMode: 'wall' as const };
 const common = { fidelity: Object.freeze({ dimensions: 'manufacturer-listing-verified' }), coordinateSystem: Object.freeze({ anchor: 'support-plane-centered' }) };
 const VERIFIED_NATIVE_ASSETS: readonly VerifiedNativeAsset[] = Object.freeze([
+  // Exact S single-operator stand, excluding extension/adjacent cashier station. Old ambiguous S/W is not authenticated.
+  Object.freeze({ ...common, ...webSpeezaS, lod: 'near' as const, byteLength: 218204, sha256: '67a6dadf195bccf4d913bd6c0902e3636201686e956d7bf446e216572db3bb77' }),
+  Object.freeze({ ...common, ...webSpeezaS, lod: 'mid' as const, byteLength: 94420, sha256: 'a135730d18721ebb2378ae4ef70586874012247fe8e1a048643ad61a0dc98f87' }),
+  Object.freeze({ ...common, ...webSpeezaS, lod: 'far' as const, byteLength: 32116, sha256: '17442c57de4f0b778f32e76d624f5626384803b06eb433a8e8ea14601ec17b9e' }),
   // AS-X404R2W closed body only; manufacturer D401 installed and D550 maximum opening are separate conditions, not modeled body depth.
   Object.freeze({ ...common, ...nocriaX, lod: 'near' as const, byteLength: 100200, sha256: '95d205080952266cd5aad273ad3782d885832f0160400012aea67fed0e5f3a93' }),
   Object.freeze({ ...common, ...nocriaX, lod: 'mid' as const, byteLength: 69196, sha256: 'a87ed28040c428a9a27edf3fe723045e8580e593cb6a8755e5082ff201259aff' }),

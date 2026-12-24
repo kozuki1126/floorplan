@@ -212,6 +212,9 @@ export function measureFixtureLongitudinalEndClearance(source:Fixture,fixtures:r
 export const VISUAL_ONLY_DIGITAL_A_FRAME_PRESET_ID='first-comabo-cm691-yellow-open';
 export function isVisualOnlyDigitalAFrame(fixture:Fixture):boolean {return fixture.assetPresetId===VISUAL_ONLY_DIGITAL_A_FRAME_PRESET_ID||String(fixture.shapeKey)==='signage-digital-a-frame-open';}
 
+export const VISUAL_ONLY_WEB_SPEEZA_S_PRESET_ID='teraoka-webspeeza-sl-s';
+/** Exact static checkout stand; no separately placed equipment or load-bearing worktop is authenticated. */
+export function isVisualOnlyWebSpeezaS(fixture:Fixture):boolean {return fixture.assetPresetId===VISUAL_ONLY_WEB_SPEEZA_S_PRESET_ID||String(fixture.shapeKey)==='pos-checkout-lane-tower';}
 export const VISUAL_ONLY_NOCRIA_X_PRESET_ID='fujitsu-as-x404r2';
 /** Static wall appliance, not a load-bearing support or tabletop appliance. */
 export function isVisualOnlyNocriaX(fixture:Fixture):boolean {return fixture.assetPresetId===VISUAL_ONLY_NOCRIA_X_PRESET_ID||String(fixture.shapeKey)==='aircon-wall-dual-side-pods';}
@@ -262,7 +265,7 @@ export function isColdWorktableFixture(fixture:Fixture):boolean {
  * body/deck D600 excludes 26mm front handle protrusion. Exact ID/dimensions only. */
 export type FixtureSupportPlane={x:number;y:number;width:number;depth:number;rotation:number;height:number;strict:boolean};
 export function fixtureSupportPlane(fixture:Fixture):FixtureSupportPlane|null {
-  if(isVisualOnlyRiceCart(fixture)||isVisualOnlyHandwashStand(fixture)||isVisualOnlyWastebin(fixture)||isVisualOnlyTeaDispenser(fixture)||isVisualOnlyKnifeCabinet(fixture)||isVisualOnlyDishDispenser(fixture)||isVisualOnlyXCart(fixture)||isVisualOnlyUmbrellaStand(fixture)||isVisualOnlyGuidePole(fixture)||isVisualOnlySign(fixture)||isVisualOnlyBakeryCart(fixture)||isVisualOnlySupportChair(fixture)||isVisualOnlyThreeSeatBench(fixture)||isVisualOnlyShoppingCart(fixture)||isVisualOnlyFoldedBasket(fixture)||isVisualOnlyGarmentRack(fixture)||isVisualOnlyFittingRoom(fixture)||isVisualOnlyShoeMirrorStool(fixture)||isVisualOnlyDigitalAFrame(fixture)||isVisualOnlyDoubleBowlSink(fixture)||isVisualOnlyElectricGriddle(fixture)||isVisualOnlyLateralShowcase(fixture)||isVisualOnlyNocriaX(fixture)||fixture.phase==='demolish')return null;
+  if(isVisualOnlyRiceCart(fixture)||isVisualOnlyHandwashStand(fixture)||isVisualOnlyWastebin(fixture)||isVisualOnlyTeaDispenser(fixture)||isVisualOnlyKnifeCabinet(fixture)||isVisualOnlyDishDispenser(fixture)||isVisualOnlyXCart(fixture)||isVisualOnlyUmbrellaStand(fixture)||isVisualOnlyGuidePole(fixture)||isVisualOnlySign(fixture)||isVisualOnlyBakeryCart(fixture)||isVisualOnlySupportChair(fixture)||isVisualOnlyThreeSeatBench(fixture)||isVisualOnlyShoppingCart(fixture)||isVisualOnlyFoldedBasket(fixture)||isVisualOnlyGarmentRack(fixture)||isVisualOnlyFittingRoom(fixture)||isVisualOnlyShoeMirrorStool(fixture)||isVisualOnlyDigitalAFrame(fixture)||isVisualOnlyDoubleBowlSink(fixture)||isVisualOnlyElectricGriddle(fixture)||isVisualOnlyLateralShowcase(fixture)||isVisualOnlyNocriaX(fixture)||isVisualOnlyWebSpeezaS(fixture)||fixture.phase==='demolish')return null;
   const mode=fixturePlacementMode(fixture);
   if(mode==='wall'||mode==='ceiling')return null;
   if(isColdWorktableFixture(fixture)){
@@ -367,7 +370,7 @@ export function fixturePlacementBaseElevation(fixture: Fixture, fixtures: Fixtur
 
 /** Wall alignment is a geometric relationship only, not a manufacturer mounting certificate. */
 function wallFixtureBasis(fixture:Fixture, wall:Wall) {
-  if(fixturePlacementMode(fixture)!=='wall'||fixture.levelId!==wall.levelId||fixture.phase==='demolish'||wall.phase==='demolish')return null;
+  if(isVisualOnlyWebSpeezaS(fixture)||fixturePlacementMode(fixture)!=='wall'||fixture.levelId!==wall.levelId||fixture.phase==='demolish'||wall.phase==='demolish')return null;
   const dx=wall.end.x-wall.start.x,dy=wall.end.y-wall.start.y,length=Math.hypot(dx,dy);
   if(![fixture.width,fixture.depth,fixtureHeight(fixture),wall.thickness,wall.height,length].every(v=>Number.isFinite(v)&&v>0)
     ||!Number.isFinite(wall.baseOffset)||length+1e-8<fixture.width)return null;
@@ -499,7 +502,7 @@ export function findSupportFixture(fixtures: Fixture[], fixture: Fixture): Fixtu
 export function isValidFixtureSupport(fixtures: Fixture[], child: Fixture, support: Fixture): boolean {
   if (child.id === support.id) return false;
   const plane=fixtureSupportPlane(support);
-  if (!isSurfacePlaceable(child) || !plane || child.levelId !== support.levelId || (isVisualOnlyElectricGriddle(child)&&child.phase==='demolish') || isVisualOnlyLateralShowcase(child) || isVisualOnlyNocriaX(child)) return false;
+  if (!isSurfacePlaceable(child) || !plane || child.levelId !== support.levelId || (isVisualOnlyElectricGriddle(child)&&child.phase==='demolish') || isVisualOnlyLateralShowcase(child) || isVisualOnlyNocriaX(child) || isVisualOnlyWebSpeezaS(child)) return false;
   if (createsSupportCycle(fixtures, child.id, support.id)) return false;
   if(plane.strict&&(![child.x,child.y,child.width,child.depth,child.rotation].every(Number.isFinite)||child.width<=0||child.depth<=0))return false;
   return polygonInsidePolygon(fixturePolygon(child), fixturePolygon({...support,...plane}), plane.strict?1e-8:0.002);
@@ -870,7 +873,7 @@ export function measureFixtureAuthoredEnvelope(fixture:Fixture,fixtures:Fixture[
   let fl:{bottom:number;top:number;reference:'floor'|'surface'|'wall'|'ceiling';withinStorey:boolean|null}|null=null;
   const mode=fixturePlacementMode(fixture);
   let bottom:number|null=null;
-  if(fixture.phase!=='demolish'&&(!isVisualOnlyElectricGriddle(fixture)||mode==='surface')&&(!isVisualOnlyLateralShowcase(fixture)||mode==='floor')&&(!isVisualOnlyNocriaX(fixture)||mode==='wall')){
+  if(fixture.phase!=='demolish'&&(!isVisualOnlyElectricGriddle(fixture)||mode==='surface')&&(!isVisualOnlyLateralShowcase(fixture)||mode==='floor')&&(!isVisualOnlyNocriaX(fixture)||mode==='wall')&&(!isVisualOnlyWebSpeezaS(fixture)||mode==='floor')){
     if(mode==='floor'&&!fixture.supportFixtureId&&!fixture.hostWallId)bottom=0;
     else if(mode==='surface'&&!fixture.hostWallId){
       const measured=measureSurfaceFixtureSupport(fixture,fixtures);

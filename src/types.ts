@@ -367,6 +367,7 @@ export type FixtureShapeKey =
   | 'pos-compact'
   | 'pos-flat'
   | 'pos-self-checkout'
+  | 'pos-checkout-lane-tower'
   | 'worktable-open'
   | 'cabinet-solid'
   | 'sink-single'

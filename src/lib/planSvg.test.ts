@@ -1933,3 +1933,15 @@ it('uses the dedicated nocria static pod/grille reference inside the 798×396 wa
  const pods=role('fixture-nocria-pod-seam'),grille=role('fixture-nocria-upper-grille')[0]!,front=role('fixture-nocria-front-fascia')[0]!;expect(pods).toHaveLength(2);expect((val(pods[1]!,'x1')-val(pods[0]!,'x1'))*1000/scale).toBeCloseTo(700,4);expect(val(grille,'width')*1000/scale).toBeCloseTo(590,4);expect(val(grille,'height')*1000/scale).toBeCloseTo(241,4);expect((val(front,'y1')-val(pods[0]!,'y1'))*1000/scale).toBeCloseTo(28,4);expect(svg).toMatch(/data-fixture-id="nocria"[^>]+data-registered-width-mm="798" data-registered-depth-mm="396"/);
  expect(buildPlanSvg(floorplan({fixtures:[{...f,shapeKey:'aircon-wall'}],zones:[]}))).not.toContain('fixture-nocria-pod-seam');
 });
+
+it('renders exact checkout lane tower separate from canonical counter and preserves ambiguous legacy POS marks',()=>{
+ const f:Fixture={...fixture,id:'checkout',name:'WebSpeezaSL-S',kind:'register',shapeKey:'pos-checkout-lane-tower' as Fixture['shapeKey'],assetPresetId:'teraoka-webspeeza-sl-s',placementMode:'floor',width:1.7,depth:.45,height:1.38,x:1,y:1,rotation:30,phase:'new'};
+ const d=floorplan({fixtures:[f],zones:[]}),before=JSON.stringify(d),svg=buildPlanSvg(d);
+ const get=(name:string)=>svg.match(new RegExp(`<[^>]+data-role="${name}"[^>]*>`))?.[0]??'',n=(t:string,k:string)=>Number(t.match(new RegExp(` ${k}="([^"]+)"`))?.[1]),scale=Number(svg.match(/data-scale-svg-units-per-meter="([^"]+)"/)?.[1]);
+ const tower=get('fixture-checkout-tower'),front=get('fixture-checkout-monitor-front');
+ expect(n(tower,'width')*1000/scale).toBeCloseTo(480,5);expect(n(tower,'height')*1000/scale).toBeCloseTo(170,5);expect(n(front,'y1')).toBe(n(tower,'y'));expect(n(front,'x1')).toBe(n(tower,'x'));expect(n(front,'x2')-n(front,'x1')).toBeCloseTo(n(tower,'width'),8);
+ expect(tower).toContain('data-reference-counter-top-mm="630"');expect(tower).toContain('data-reference-tower-height-mm="750"');expect(tower).toContain('stroke-dasharray="3 2"');
+ expect(svg).toMatch(/data-fixture-id="checkout"[^>]+data-registered-width-mm="1700" data-registered-depth-mm="450"/);
+ expect(JSON.stringify(d)).toBe(before);
+ const old=buildPlanSvg(floorplan({fixtures:[{...f,assetPresetId:'teraoka-webspeeza-sl',shapeKey:'pos-self-checkout'}],zones:[]}));expect(old).not.toContain('fixture-checkout-tower');expect(old).not.toContain('fixture-checkout-monitor-front');
+});

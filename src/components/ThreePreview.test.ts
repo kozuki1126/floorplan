@@ -8452,3 +8452,58 @@ it('authenticates only lateral showcase Near original RGBA and opaque RGB withou
  for(const [n,b,t,d] of [[2,47672,488,4],[1,47673,488,4],[1,47672,487,4],[1,47672,488,5]])expect(canStageFocusedScaleNear(n,b,t,d,preset)).toBe(false);
  disposeTree(imported);disposeTree(source);
 });
+
+it('gates exact WebSpeezaSL-S dedicated floor register only and retains physical open bays, worktop and tower in cheap proxy',()=>{
+ const project=createDefaultProject('retail'),preset='teraoka-webspeeza-sl-s';
+ const near=builtinAssetForPreset(preset,'near','0.1.2')!;
+ const fixture:Fixture={...createFixture('register',1,1,'active'),id:'speeza',width:1.7,depth:.45,height:1.38,placementMode:'floor',assetPresetId:preset,shapeKey:'pos-checkout-lane-tower'};
+ const type:FixtureTypeDefinition={id:'speeza-type',name:'WebSpeezaSL-S',assetModelId:near.id,width:1.7,depth:.45,height:1.38,frontClearance:0,sideClearance:0,utilities:[]};
+ const linked={...fixture,fixtureTypeId:type.id};
+ expect(fastBuiltinFixtureImportRequests([linked],[type],[near],'active')).toHaveLength(1);
+ for(const changed of [{...linked,assetPresetId:'teraoka-webspeeza-sl'},{...linked,shapeKey:'pos-self-checkout' as const},{...linked,kind:'custom' as const},{...linked,width:1.6},{...linked,depth:.46},{...linked,height:1.4},{...linked,placementMode:'surface' as const},{...linked,supportFixtureId:'stale'},{...linked,hostWallId:'stale'},{...linked,phase:'demolish' as const},{...linked,levelId:'other'}])expect(fastBuiltinFixtureImportRequests([changed],[type],[near],'active')).toEqual([]);
+ const batch=createFastFixtureBatch([fixture],project),mesh=batch.getObjectByName('Fixture_FastBatch_Bodies_pos-checkout-lane-tower') as THREE.InstancedMesh;
+ expect(mesh.count).toBe(1);for(let i=0;i<3;i++){expect(mesh.geometry.boundingBox!.min.getComponent(i)).toBeCloseTo(-.5,6);expect(mesh.geometry.boundingBox!.max.getComponent(i)).toBeCloseTo(.5,6);}
+ const local=new THREE.Mesh(mesh.geometry,new THREE.MeshBasicMaterial({side:THREE.DoubleSide}));local.updateMatrixWorld(true);
+ const front=(x:number,y:number)=>new THREE.Raycaster(new THREE.Vector3(-x/1700,y/1380-.5,-1),new THREE.Vector3(0,0,1)).intersectObject(local)[0].point.z*450;
+ for(const x of [-700,-550,-400,340,500,670])for(const y of [170,390])expect(front(x,y)).toBeCloseTo(189,3);
+ for(const x of [-814,-294,196,814])expect(front(x,400)).toBeCloseTo(-211,3);
+ for(const x of [310,690])expect(front(x,550)).toBeCloseTo(-213,3);
+ for(const x of [-730,-450,450,730])for(const z of [-150,0,150]){
+   const hit=new THREE.Raycaster(new THREE.Vector3(-x/1700,1,z/450),new THREE.Vector3(0,-1,0)).intersectObject(local)[0];
+   expect((hit.point.y+.5)*1380).toBeCloseTo(630,3);
+ }
+ for(const x of [-795,795])for(const z of [-181,181]){
+   const hit=new THREE.Raycaster(new THREE.Vector3(-x/1700,-1,z/450),new THREE.Vector3(0,1,0)).intersectObject(local)[0];
+   expect(hit.point.y).toBeCloseTo(-.5,6);
+ }
+ local.material.dispose();disposeTree(batch);
+});
+
+it('authenticates WebSpeezaSL-S Far four opaque inert materials and Near source unchanged; forbids old generic POS from linking native',async()=>{
+ const preset='teraoka-webspeeza-sl-s',project=createDefaultProject('retail');
+ const near=builtinAssetForPreset(preset,'near','0.1.2')!;
+ const fixture:Fixture={...createFixture('register',1,1,'active'),width:1.7,depth:.45,height:1.38,placementMode:'floor',rotation:180,assetPresetId:preset,shapeKey:'pos-checkout-lane-tower'};
+ const type:FixtureTypeDefinition={id:'speeza-type',name:'WebSpeezaSL-S',assetModelId:near.id,width:1.7,depth:.45,height:1.38,frontClearance:0,sideClearance:0,utilities:[]};
+ const levels:Level[]=[{id:'active',name:'Active',elevation:0,height:3.2,locked:false}];
+ for(const [lod,triangles,bytes,sha] of [['far',384,32116,'17442c57de4f0b778f32e76d624f5626384803b06eb433a8e8ea14601ec17b9e'],['near',4080,218204,'67a6dadf195bccf4d913bd6c0902e3636201686e956d7bf446e216572db3bb77']] as const){
+  const asset=builtinAssetForPreset(preset,lod,'0.1.2')!,buffer=await(await getBuiltinAssetBlob(asset.storageKey))!.arrayBuffer();
+  expect(buffer.byteLength).toBe(bytes);expect((await authenticateVerifiedNativeAsset(buffer))?.sha256).toBe(sha);
+  const source=await parseImportedGltfBuffer(buffer);
+  for(const changed of [{...fixture,assetPresetId:'teraoka-webspeeza-sl'},{...fixture,shapeKey:'pos-self-checkout' as const},{...fixture,kind:'custom' as const},{...fixture,phase:'demolish' as const},{...fixture,supportFixtureId:'stale'},{...fixture,hostWallId:'stale'},{...fixture,levelId:'missing'}])expect(()=>createImportedFixtureRoot(source,changed,type,asset,project,levels,[changed],[])).toThrow('専用の床置什器');
+  expect(()=>createImportedFixtureRoot(source,{...fixture,width:1.6},type,asset,project,levels,[fixture],[])).toThrow('配置寸法');
+  const imported=createImportedFixtureRoot(source,fixture,type,asset,project,levels,[fixture],[]);
+  expect(imported.userData).toMatchObject({importedAssetWorldBaseElevationMm:0,importedAssetUniformScaleMicrounits:1000000,importedAssetRenderedTriangleCount:triangles,importedAssetFittedSizeMm:{width:1700,height:1380,depth:450}});
+  const meshes:THREE.Mesh[]=[];imported.traverse(o=>{if(o instanceof THREE.Mesh)meshes.push(o);});expect(meshes).toHaveLength(4);
+  const before=meshes.map(m=>({geometry:m.geometry,normal:m.geometry.getAttribute('normal'),material:m.material as THREE.MeshStandardMaterial}));
+  for(const {geometry,material}of before){expect(geometry.getAttribute('color')).toBeUndefined();expect(material).toBeInstanceOf(THREE.MeshStandardMaterial);expect(material.transparent).toBe(false);expect(material.emissive.getHex()).toBe(0);}
+  if(lod==='far'){
+   const screen=meshes.find(m=>(m.material as THREE.Material).name.startsWith('Dark charcoal'))!,mat=screen.material as THREE.MeshStandardMaterial;
+   mat.emissive.setRGB(.1,.1,.1);expect(()=>prepareFastBuiltinPreview(imported)).toThrow('WebSpeeza exact nonemissive material');mat.emissive.setRGB(0,0,0);
+   mat.color.setRGB(.7,.7,.7);expect(()=>prepareFastBuiltinPreview(imported)).toThrow('WebSpeeza exact nonemissive material');mat.color.setRGB(.025,.031,.035);
+   prepareFastBuiltinPreview(imported);
+   expect(imported.userData).toMatchObject({fastBuiltinBytes:bytes,fastBuiltinDraws:4,fastBuiltinRenderTriangles:384,fastBuiltinTransparentMeshes:0});
+   for(const [i,m]of meshes.entries()){expect(m.geometry).toBe(before[i].geometry);expect(m.geometry.getAttribute('normal')).toBe(before[i].normal);expect(m.material).toBeInstanceOf(THREE.MeshLambertMaterial);expect((m.material as THREE.MeshLambertMaterial).emissive.getHex()).toBe(0);expect((m.material as THREE.MeshLambertMaterial).vertexColors).toBe(false);}
+  }
+  disposeTree(imported);disposeTree(source);
+ }
+});

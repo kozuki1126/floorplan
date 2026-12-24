@@ -852,3 +852,16 @@ it('AS-X404R2W retains old aircon-wall shape and restores the authored dedicated
  const wrong=parseDocument(JSON.stringify({...doc,fixtures:[{...mounted,placementMode:'floor'}]}))!;
  expect(wrong.fixtures[0].hostWallId).toBeUndefined();expect(wrong.fixtures[0]).toMatchObject({shapeKey:fixture.shapeKey,placementMode:'floor',x:mounted.x,y:mounted.y,depth:.396});
 });
+
+it('round-trips explicit WebSpeezaSL-S separately from authored legacy S/W, without silently moving or supporting either',()=>{
+ const f={...createFixture('register',2,2),id:'ws',assetPresetId:'teraoka-webspeeza-sl-s',shapeKey:'pos-checkout-lane-tower' as const,placementMode:'floor' as const,width:1.7,depth:.45,height:1.38,x:1.523,y:2.791,rotation:30};
+ const old={...f,id:'legacy',assetPresetId:'teraoka-webspeeza-sl',shapeKey:'pos-self-checkout' as const,x:4,y:3};
+ const support={...createFixture('counter',2,2),id:'support',width:4,depth:4,height:.8,x:0,y:0};
+ const doc=makeDocument(createDefaultProject('retail'),[],[f,old,support],[]);
+ const restored=parseDocument(JSON.stringify(doc))!;
+ expect(restored.fixtures[0]).toMatchObject({assetPresetId:f.assetPresetId,shapeKey:f.shapeKey,width:1.7,depth:.45,height:1.38,x:1.523,y:2.791,rotation:30,placementMode:'floor'});
+ expect(restored.fixtures[1]).toMatchObject({assetPresetId:old.assetPresetId,shapeKey:old.shapeKey,x:old.x,y:old.y});
+ const wrong=parseDocument(JSON.stringify({...doc,fixtures:[{...f,placementMode:'surface',supportFixtureId:support.id},old,support]}))!;
+ expect(wrong.fixtures[0].supportFixtureId).toBeUndefined();
+ expect(wrong.fixtures[0]).toMatchObject({shapeKey:f.shapeKey,placementMode:'surface',x:f.x,y:f.y,width:f.width,depth:f.depth});
+});

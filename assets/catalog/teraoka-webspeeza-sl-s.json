@@ -1,0 +1,255 @@
+{
+  "assetId": "teraoka-webspeeza-sl-s",
+  "revision": "0.1.2",
+  "manufacturer": "TERAOKA",
+  "model": "WebSpeezaSL-S",
+  "dimensionsMm": {
+    "width": 1700,
+    "depth": 450,
+    "height": 1380
+  },
+  "source": {
+    "url": "https://www.teraokaseiko.com/jp/products/PRD00328/",
+    "drawing": "WP05_01/02/03.jpg",
+    "facts": "1700×450×1380 checkout stand only; 630 worktop; tower 750 high, screen assembly W480 and tower D170. Optional adjacent 660×560×1416 equipment and 300 extension excluded."
+  },
+  "fidelity": {
+    "appearance": "independent static reference approximation based on manufacturer photograph and dimensional diagram; no logos, simulated screen OFF, no texture/diagram reproduction"
+  },
+  "placementMode": "floor",
+  "qaTargets": {
+    "envelopeToleranceMm": 0.1,
+    "lodTriangles": {
+      "near": 12000,
+      "mid": 3000,
+      "far": 500
+    }
+  },
+  "catalogContract": {
+    "presetId": "teraoka-webspeeza-sl-s",
+    "shapeKey": "pos-checkout-lane-tower",
+    "labelJa": "1人制レーンチェックアウト",
+    "legacyPresetId": "teraoka-webspeeza-sl",
+    "legacyPolicy": "different ambiguous S/W self-checkout generic; never auto-convert; no native SKU claimed",
+    "placementMode": "floor",
+    "supportsOthers": false,
+    "appIntegration": "not yet integrated"
+  },
+  "towerDimensionsMm": {
+    "width": 480,
+    "depth": 170,
+    "heightAboveCounter": 750,
+    "counterFL": 630,
+    "blackPerimeterFL": 626
+  },
+  "catalogPresetId": "teraoka-webspeeza-sl-s",
+  "nameJa": "1人制レーンチェックアウト",
+  "topSupportAllowed": false,
+  "coordinateSystem": {
+    "units": "1 GLB unit = 1m",
+    "glbAxes": {
+      "right": "+X",
+      "up": "+Y",
+      "front": "+Z"
+    },
+    "blenderAxes": {
+      "right": "+X",
+      "up": "+Z",
+      "front": "-Y"
+    },
+    "anchor": "support-plane-centered",
+    "boundsGlbMm": {
+      "min": [
+        -850,
+        0,
+        -225
+      ],
+      "max": [
+        850,
+        1380,
+        225
+      ]
+    },
+    "runtimeCorrection": "fixed 180° yaw to authored plan front -Y"
+  },
+  "sourceProduct": "https://www.teraokaseiko.com/jp/products/PRD00328/",
+  "sourceArchive": "assets/pilots/teraoka-webspeeza-sl-s-v0.1.2-candidate.zip",
+  "sourceArchiveSha256": "a3628fb49d5169de41cbcea601be951c4a3b7933e9584dbcfd9c52a04907d1ce",
+  "lods": [
+    {
+      "lod": "near",
+      "source": {
+        "minMm": [
+          -850.0000238418579,
+          -224.99999403953552,
+          0.0
+        ],
+        "maxMm": [
+          850.0000238418579,
+          224.99999403953552,
+          1379.9999952316284
+        ],
+        "envelopeMm": [
+          1700.0000476837158,
+          449.99998807907104,
+          1379.9999952316284
+        ],
+        "triangles": 4080,
+        "materials": 4
+      },
+      "glbRoundTrip": {
+        "minMm": [
+          -850.0000238418579,
+          -224.99999403953552,
+          0.0
+        ],
+        "maxMm": [
+          850.0000238418579,
+          224.99999403953552,
+          1379.9999952316284
+        ],
+        "envelopeMm": [
+          1700.0000476837158,
+          449.99998807907104,
+          1379.9999952316284
+        ],
+        "triangles": 4080,
+        "materials": 4
+      },
+      "glbBytes": 218204,
+      "glbSha256": "67a6dadf195bccf4d913bd6c0902e3636201686e956d7bf446e216572db3bb77",
+      "blendSha256": "beb3466bdc50e2c132a12034e5bb59d555abc10db90c1ae9302a26e086516e66",
+      "drawPrimitives": 4,
+      "checks": {
+        "sourceEnvelope": true,
+        "roundTripEnvelope": true,
+        "roundTripAnchor": true,
+        "identityTransforms": true,
+        "triangleBudget": true,
+        "drawBudget": true,
+        "sizeBudget": true,
+        "materials": true,
+        "noExternalUri": true,
+        "assetExtras": true
+      },
+      "result": "PASS"
+    },
+    {
+      "lod": "mid",
+      "source": {
+        "minMm": [
+          -850.0000238418579,
+          -224.99999403953552,
+          0.0
+        ],
+        "maxMm": [
+          850.0000238418579,
+          224.99999403953552,
+          1379.9999952316284
+        ],
+        "envelopeMm": [
+          1700.0000476837158,
+          449.99998807907104,
+          1379.9999952316284
+        ],
+        "triangles": 1560,
+        "materials": 4
+      },
+      "glbRoundTrip": {
+        "minMm": [
+          -850.0000238418579,
+          -224.99999403953552,
+          0.0
+        ],
+        "maxMm": [
+          850.0000238418579,
+          224.99999403953552,
+          1379.9999952316284
+        ],
+        "envelopeMm": [
+          1700.0000476837158,
+          449.99998807907104,
+          1379.9999952316284
+        ],
+        "triangles": 1560,
+        "materials": 4
+      },
+      "glbBytes": 94420,
+      "glbSha256": "a135730d18721ebb2378ae4ef70586874012247fe8e1a048643ad61a0dc98f87",
+      "blendSha256": null,
+      "drawPrimitives": 4,
+      "checks": {
+        "sourceEnvelope": true,
+        "roundTripEnvelope": true,
+        "roundTripAnchor": true,
+        "identityTransforms": true,
+        "triangleBudget": true,
+        "drawBudget": true,
+        "sizeBudget": true,
+        "materials": true,
+        "noExternalUri": true,
+        "assetExtras": true
+      },
+      "result": "PASS"
+    },
+    {
+      "lod": "far",
+      "source": {
+        "minMm": [
+          -850.0000238418579,
+          -224.99999403953552,
+          0.0
+        ],
+        "maxMm": [
+          850.0000238418579,
+          224.99999403953552,
+          1379.9999952316284
+        ],
+        "envelopeMm": [
+          1700.0000476837158,
+          449.99998807907104,
+          1379.9999952316284
+        ],
+        "triangles": 384,
+        "materials": 4
+      },
+      "glbRoundTrip": {
+        "minMm": [
+          -850.0000238418579,
+          -224.99999403953552,
+          0.0
+        ],
+        "maxMm": [
+          850.0000238418579,
+          224.99999403953552,
+          1379.9999952316284
+        ],
+        "envelopeMm": [
+          1700.0000476837158,
+          449.99998807907104,
+          1379.9999952316284
+        ],
+        "triangles": 384,
+        "materials": 4
+      },
+      "glbBytes": 32116,
+      "glbSha256": "17442c57de4f0b778f32e76d624f5626384803b06eb433a8e8ea14601ec17b9e",
+      "blendSha256": null,
+      "drawPrimitives": 4,
+      "checks": {
+        "sourceEnvelope": true,
+        "roundTripEnvelope": true,
+        "roundTripAnchor": true,
+        "identityTransforms": true,
+        "triangleBudget": true,
+        "drawBudget": true,
+        "sizeBudget": true,
+        "materials": true,
+        "noExternalUri": true,
+        "assetExtras": true
+      },
+      "result": "PASS"
+    }
+  ],
+  "appStatus": "registry/catalog and offline near/far bytes added; actual app validation pending"
+}

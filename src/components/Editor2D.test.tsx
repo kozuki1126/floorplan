@@ -1578,3 +1578,16 @@ it('uses the shared nocria pod/grille front basis without changing legacy wall a
  const f:Fixture={...createFixture('aircon',2,3),id:'nocria-ref',name:'AS-X404R2-W',shapeKey:'aircon-wall-dual-side-pods' as Fixture['shapeKey'],assetPresetId:'fujitsu-as-x404r2',width:.798,depth:.396,height:.293,x:2,y:3,rotation:30,placementMode:'wall'};const markup=renderEditor(false,{fixtures:[f],initialScale:150});const role=(name:string)=>[...markup.matchAll(new RegExp(`<[^>]+data-role="${name}"[^>]*>`,'g'))].map(m=>m[0]);const val=(t:string,k:string)=>Number(t.match(new RegExp(` ${k}="([^"]+)"`))?.[1]);const pods=role('fixture-nocria-pod-seam'),grille=role('fixture-nocria-upper-grille')[0]!,front=role('fixture-nocria-front-fascia')[0]!;
  expect(pods).toHaveLength(2);expect(val(pods[1]!,'x1')-val(pods[0]!,'x1')).toBeCloseTo(.7,10);expect(val(grille,'width')).toBeCloseTo(.590,10);expect(val(grille,'height')).toBeCloseTo(.241,10);expect(val(front,'y1')).toBeCloseTo(3.028,10);expect(renderEditor(false,{fixtures:[{...f,shapeKey:'aircon-wall'}],initialScale:150})).not.toContain('fixture-nocria-pod-seam');
 });
+
+it('uses exact standalone POS preset and shared proportional tower plan marks, not old generic POS',()=>{
+ const f:Fixture={...createFixture('register',2,3),id:'checkout-exact',assetPresetId:'teraoka-webspeeza-sl-s',shapeKey:'pos-checkout-lane-tower' as Fixture['shapeKey'],width:1.7,depth:.45,height:1.38,x:2,y:3,rotation:30,placementMode:'floor'};
+ const markup=renderEditor(false,{fixtures:[f],initialScale:150});
+ const tower=markup.match(/<rect[^>]*data-role="fixture-checkout-tower"[^>]*>/)?.[0]!;
+ const front=markup.match(/<line[^>]*data-role="fixture-checkout-monitor-front"[^>]*>/)?.[0]!;
+ const val=(tag:string,key:string)=>Number(tag.match(new RegExp(` ${key}="([^"]+)"`))?.[1]);
+ expect(tower).toContain('data-reference-counter-top-mm="630"');expect(tower).toContain('data-reference-tower-height-mm="750"');
+ expect(tower).toContain('data-reference-local="proportional-static-schematic"');expect(val(tower,'width')).toBeCloseTo(.48,10);expect(val(tower,'height')).toBeCloseTo(.17,10);
+ expect(val(tower,'x')).toBeCloseTo(2.61,10);expect(val(front,'y1')).toBeCloseTo(3.14,10);expect(val(front,'x2')-val(front,'x1')).toBeCloseTo(.48,10);
+ for(const old of [{...f,assetPresetId:'teraoka-webspeeza-sl',shapeKey:'pos-self-checkout' as Fixture['shapeKey']},{...f,assetPresetId:'teraoka-webspeeza-sl'},{...f,shapeKey:'pos-self-checkout' as Fixture['shapeKey']}])
+  expect(renderEditor(false,{fixtures:[old],initialScale:150})).not.toContain('fixture-checkout-tower');
+});
