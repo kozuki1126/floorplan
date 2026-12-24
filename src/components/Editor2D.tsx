@@ -3,6 +3,7 @@ import { fixturePlacementMode, coldWorktableDeckOverlay, isMgtxNominalReference 
 import { orderedPlanFixtures } from '../lib/fixturePlanPaintOrder';
 import { planFixtureOverlapCandidates, type FixtureOverlapRelation } from '../lib/fixtureOverlapSelection';
 import { lateralShowcasePlanMarks } from '../lib/lateralShowcasePlanSymbol';
+import { daikinClosedWallPlanMarks } from '../lib/daikinClosedWallPlanSymbol';
 import { nocriaWallPlanMarks } from '../lib/nocriaWallPlanSymbol';
 import { checkoutLanePlanMarks } from '../lib/checkoutLanePlanSymbol';
 import { mshcRampPlanMarks } from '../lib/mshcRampPlanSymbol';
@@ -4475,6 +4476,13 @@ function FixturePlanSymbol({ fixture, scale }: { fixture: Fixture; scale: number
     return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
       <rect x={cx-width*254/950} y={cy-depth*254/950} width={width*508/950} height={depth*508/950}/>
       {[.12,.88].map(t=><g key={t}><line x1={cx-width*265/950} y1={y+depth*t} x2={cx+width*265/950} y2={y+depth*t}/><line x1={x+width*t} y1={cy-depth*265/950} x2={x+width*t} y2={cy+depth*265/950}/></g>)}
+    </g>;
+  }
+  if (symbol==='aircon-wall-closed-rounded'&&fixture.assetPresetId==='daikin-f40ztep-w-indoor-closed') {
+    const {fascia,grille}=daikinClosedWallPlanMarks(cx,cy,width,depth);
+    return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
+      <line data-role="fixture-daikin-closed-fascia-reference" data-reference-kind="independent-static-approximation" {...fascia}/>
+      <rect data-role="fixture-daikin-top-grille-reference" data-reference-kind="independent-static-approximation" {...grille}/>
     </g>;
   }
   if (fixture.kind === 'aircon' || symbol === 'aircon-cassette' || symbol === 'aircon-wall') {

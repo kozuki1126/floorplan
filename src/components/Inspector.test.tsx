@@ -155,3 +155,7 @@ it('BILLY catalog mandatory wall anchoring warning does not certify attachment',
 it('MEHX catalog closed handle scope and old nominal reference remain distinct',()=>{
  const old=catalogModelAvailability('maruzen-mehx-t126'),fresh=catalogModelAvailability('maruzen-mehx-t126-closed632');expect(old.label).toContain('旧公称本体参照');expect(fresh.label).toContain('閉扉参考D632');expect(fresh.detail).toContain('設置占有');expect(fresh.detail).toContain('支持対象外');
 });
+
+it('DAIKIN catalog states closed body separate from plate and panel opening, legacy remains generic',()=>{
+ const old=catalogModelAvailability('daikin-e-series-f40ztep'),fresh=catalogModelAvailability('daikin-f40ztep-w-indoor-closed');expect(old.label).toContain('旧型番参照');expect(fresh.label).toContain('壁参照必須');expect(fresh.detail).toContain('770×233×285mm');expect(fresh.detail).toContain('D235mm');expect(fresh.detail).toContain('D414mm');expect(fresh.detail).toContain('施工未認証');
+});

@@ -1,0 +1,496 @@
+{
+  "assetId": "daikin-f40ztep-w-indoor-closed",
+  "revision": "0.1.0",
+  "manufacturer": "Daikin",
+  "model": "F40ZTEP-W",
+  "dimensionsMm": {
+    "width": 770,
+    "depth": 233,
+    "height": 285
+  },
+  "geometryScope": "2022 E-series white nominal closed indoor wall unit only. Manufacturer catalogue states body D233, mounting plate inclusion D235, front panel-open D414 incl plate; only static nominal body modeled. No separate mounting plate or moving/open state, electric/cooling, drain, refrigerant, power cables, outdoor unit or installation claim.",
+  "source": {
+    "catalogueAppearance": "https://ec.daikinaircon.com/ecatalog/CR22223XXX/images/CR22223XXX043.pdf",
+    "catalogueExactModel": "https://ec.daikinaircon.com/ecatalog/CR22223XXX/images/CR22223XXX044.pdf",
+    "catalogueExternalNominalDrawing": "https://ec.daikinaircon.com/ecatalog/CR22223XXX/images/CR22223XXX112.pdf",
+    "exactDrawingListing": "https://www.free.dtnet.daikin.co.jp/DT-NET/search/drawResult?age=ALL&conditions=F40ZTEP-W&new=1&renovate=0&type=0",
+    "exactDrawingNumberListing": "3D137720 (2021-11-03); not downloaded or reused"
+  },
+  "fidelity": {
+    "appearance": "Original independent white static exterior; closed cosmetic flap and blank indicator, top static shallow intake visual pattern, flat rear wall-reference surface. Unverified individual component shape and housing curve; no function or operation."
+  },
+  "placement": {
+    "mode": "wall",
+    "front": "Blender -Y / glTF +Z",
+    "wallHostReferenceRearBlenderYmm": 116.5,
+    "requiresWallSupportGeometry": true,
+    "supportSurface": false,
+    "mountingPlateExcluded": true
+  },
+  "qaTargets": {
+    "envelopeToleranceMm": 0.05,
+    "lodTriangles": {
+      "near": 12000,
+      "mid": 3000,
+      "far": 500
+    }
+  },
+  "officialReferences": {
+    "bodyWdhMm": [
+      770,
+      233,
+      285
+    ],
+    "whiteReferenceMunsell": "N9.5",
+    "dimensionIncludingMountPlateMm": 235,
+    "openFrontPanelDepthIncludingMountPlateMm": 414,
+    "wallMounted": true
+  },
+  "sourceFacts": {
+    "legacyId": "daikin-e-series-f40ztep",
+    "newExactProposal": "daikin-f40ztep-w-indoor-closed",
+    "manufacturer": "ダイキン工業",
+    "model": "F40ZTEP-W",
+    "series": "E series 2022 white indoor wall-mounted unit; S40ZTEP-W is paired system",
+    "officialCatalogueP43": "https://ec.daikinaircon.com/ecatalog/CR22223XXX/images/CR22223XXX043.pdf",
+    "officialCatalogueP44": "https://ec.daikinaircon.com/ecatalog/CR22223XXX/images/CR22223XXX044.pdf",
+    "officialCatalogueP112": "https://ec.daikinaircon.com/ecatalog/CR22223XXX/images/CR22223XXX112.pdf",
+    "catalogueDate": "2022-10",
+    "officialNominalIndoorClosedBodyWdhMm": [
+      770,
+      233,
+      285
+    ],
+    "officialColor": "white W, reference Munsell N9.5",
+    "officialInstalledReferenceDepthIncludingMountPlateMm": 235,
+    "officialOpenFrontPanelDepthIncludingMountPlateMm": 414,
+    "placement": "wall mounted static OFF indoor-only; app support wall geometry/FL/orientation separately verified; no wall fixing hardware, installation or operation certification",
+    "officialExteriorDrawingListing": "https://www.free.dtnet.daikin.co.jp/DT-NET/search/drawResult?age=ALL&conditions=F40ZTEP-W&new=1&renovate=0&type=0",
+    "drawingListingNumber": "3D137720 (2021-11-03)",
+    "drawingScope": "Public catalog p112 E/KX dimension drawing lists S40ZTEP-W. Manufacturer DT-NET exact external drawing listed, not downloaded, no agreement or proprietary CAD used.",
+    "sourceVisual": "Public E-series p43 white exterior picture with same case dimensions; p112 closed frontal and side geometry reference. Rounded white front, low closed flap and right inactive indicator area; top intake reference and rear static case independently authored. Actual panel-open and flap movement not modeled, operation not certified.",
+    "limitations": "Indoor nominal closed body only. No mounting plate, cable, refrigerant, outdoor machine, drainage, power, air/heat function, certified mounting, safety or maintenance. Source catalog photos/drawings private reference, final repo URLs/facts and independent model only."
+  },
+  "validation": {
+    "assetId": "daikin-f40ztep-w-indoor-closed",
+    "revision": "0.1.0",
+    "blenderVersion": "4.3.2",
+    "targetMm": [
+      770,
+      233,
+      285
+    ],
+    "lods": [
+      {
+        "lod": "near",
+        "source": {
+          "minMm": [
+            -384.99999046325684,
+            -116.49999767541885,
+            0.0
+          ],
+          "maxMm": [
+            384.99999046325684,
+            116.49999767541885,
+            284.9999964237213
+          ],
+          "envelopeMm": [
+            769.9999809265137,
+            232.9999953508377,
+            284.9999964237213
+          ],
+          "triangles": 402,
+          "materials": 3
+        },
+        "glbRoundTrip": {
+          "minMm": [
+            -384.99999046325684,
+            -116.49999767541885,
+            0.0
+          ],
+          "maxMm": [
+            384.99999046325684,
+            116.49999767541885,
+            284.9999964237213
+          ],
+          "envelopeMm": [
+            769.9999809265137,
+            232.9999953508377,
+            284.9999964237213
+          ],
+          "triangles": 402,
+          "materials": 3
+        },
+        "glbBytes": 23768,
+        "glbSha256": "c3fcb86cfe246d4f523f3bf2cb2777535962f33e36b6d6246ffbbfa017d4fe3a",
+        "blendSha256": "5f5424ed2404a33ab9a10c729ade6c5c248cfc0ff92305d3055a3a6c930420c5",
+        "drawPrimitives": 3,
+        "checks": {
+          "sourceEnvelope": true,
+          "roundTripEnvelope": true,
+          "roundTripAnchor": true,
+          "identityTransforms": true,
+          "triangleBudget": true,
+          "drawBudget": true,
+          "sizeBudget": true,
+          "materials": true,
+          "noExternalUri": true,
+          "assetExtras": true
+        },
+        "result": "PASS"
+      },
+      {
+        "lod": "mid",
+        "source": {
+          "minMm": [
+            -384.99999046325684,
+            -116.49999767541885,
+            0.0
+          ],
+          "maxMm": [
+            384.99999046325684,
+            116.49999767541885,
+            284.9999964237213
+          ],
+          "envelopeMm": [
+            769.9999809265137,
+            232.9999953508377,
+            284.9999964237213
+          ],
+          "triangles": 282,
+          "materials": 3
+        },
+        "glbRoundTrip": {
+          "minMm": [
+            -384.99999046325684,
+            -116.49999767541885,
+            0.0
+          ],
+          "maxMm": [
+            384.99999046325684,
+            116.49999767541885,
+            284.9999964237213
+          ],
+          "envelopeMm": [
+            769.9999809265137,
+            232.9999953508377,
+            284.9999964237213
+          ],
+          "triangles": 282,
+          "materials": 3
+        },
+        "glbBytes": 18480,
+        "glbSha256": "c9b823b08b39b1421cfcb28309d987be6e9ec7af8eb589dde30e9d6024306032",
+        "blendSha256": null,
+        "drawPrimitives": 3,
+        "checks": {
+          "sourceEnvelope": true,
+          "roundTripEnvelope": true,
+          "roundTripAnchor": true,
+          "identityTransforms": true,
+          "triangleBudget": true,
+          "drawBudget": true,
+          "sizeBudget": true,
+          "materials": true,
+          "noExternalUri": true,
+          "assetExtras": true
+        },
+        "result": "PASS"
+      },
+      {
+        "lod": "far",
+        "source": {
+          "minMm": [
+            -384.99999046325684,
+            -116.49999767541885,
+            0.0
+          ],
+          "maxMm": [
+            384.99999046325684,
+            116.49999767541885,
+            284.9999964237213
+          ],
+          "envelopeMm": [
+            769.9999809265137,
+            232.9999953508377,
+            284.9999964237213
+          ],
+          "triangles": 158,
+          "materials": 3
+        },
+        "glbRoundTrip": {
+          "minMm": [
+            -384.99999046325684,
+            -116.49999767541885,
+            0.0
+          ],
+          "maxMm": [
+            384.99999046325684,
+            116.49999767541885,
+            284.9999964237213
+          ],
+          "envelopeMm": [
+            769.9999809265137,
+            232.9999953508377,
+            284.9999964237213
+          ],
+          "triangles": 158,
+          "materials": 3
+        },
+        "glbBytes": 14084,
+        "glbSha256": "45eebae3740e72b3d009d77a404862f6912f5945e43abdc514210bf34d5666d5",
+        "blendSha256": null,
+        "drawPrimitives": 3,
+        "checks": {
+          "sourceEnvelope": true,
+          "roundTripEnvelope": true,
+          "roundTripAnchor": true,
+          "identityTransforms": true,
+          "triangleBudget": true,
+          "drawBudget": true,
+          "sizeBudget": true,
+          "materials": true,
+          "noExternalUri": true,
+          "assetExtras": true
+        },
+        "result": "PASS"
+      }
+    ],
+    "result": "PASS",
+    "limits": [
+      "No manufacturer visual endorsement, cooling, refrigerant, electrical, physical mounting, operation or safety certification",
+      "No app integration"
+    ]
+  },
+  "strictValidation": [
+    {
+      "lod": "near",
+      "sha256": "c3fcb86cfe246d4f523f3bf2cb2777535962f33e36b6d6246ffbbfa017d4fe3a",
+      "topPlaneBoundsMm": [
+        758.0,
+        0.0,
+        184.5
+      ],
+      "rawTriangles": 402,
+      "degenerateTriangles": 0,
+      "draws": 3,
+      "strictMinMm": [
+        -384.99999046325684,
+        0.0,
+        -116.49999767541885
+      ],
+      "strictMaxMm": [
+        384.99999046325684,
+        284.9999964237213,
+        116.49999767541885
+      ],
+      "actualMinMm": [
+        -385.0,
+        0.0,
+        -116.5
+      ],
+      "actualMaxMm": [
+        385.0,
+        285.0,
+        116.5
+      ],
+      "checks": {
+        "identity": true,
+        "strictMatchesActual": true,
+        "actualNominalEnvelope": true,
+        "bottomAnchor": true,
+        "nonDegenerate": true,
+        "drawCap": true,
+        "rawTriangleCap": true,
+        "exactAssetExtras": true,
+        "noExternalUri": true,
+        "noTexture": true
+      },
+      "pass": true
+    },
+    {
+      "lod": "mid",
+      "sha256": "c9b823b08b39b1421cfcb28309d987be6e9ec7af8eb589dde30e9d6024306032",
+      "topPlaneBoundsMm": [
+        758.0,
+        0.0,
+        184.5
+      ],
+      "rawTriangles": 282,
+      "degenerateTriangles": 0,
+      "draws": 3,
+      "strictMinMm": [
+        -384.99999046325684,
+        0.0,
+        -116.49999767541885
+      ],
+      "strictMaxMm": [
+        384.99999046325684,
+        284.9999964237213,
+        116.49999767541885
+      ],
+      "actualMinMm": [
+        -385.0,
+        0.0,
+        -116.5
+      ],
+      "actualMaxMm": [
+        385.0,
+        285.0,
+        116.5
+      ],
+      "checks": {
+        "identity": true,
+        "strictMatchesActual": true,
+        "actualNominalEnvelope": true,
+        "bottomAnchor": true,
+        "nonDegenerate": true,
+        "drawCap": true,
+        "rawTriangleCap": true,
+        "exactAssetExtras": true,
+        "noExternalUri": true,
+        "noTexture": true
+      },
+      "pass": true
+    },
+    {
+      "lod": "far",
+      "sha256": "45eebae3740e72b3d009d77a404862f6912f5945e43abdc514210bf34d5666d5",
+      "topPlaneBoundsMm": [
+        758.0,
+        0.0,
+        184.5
+      ],
+      "rawTriangles": 158,
+      "degenerateTriangles": 0,
+      "draws": 3,
+      "strictMinMm": [
+        -384.99999046325684,
+        0.0,
+        -116.49999767541885
+      ],
+      "strictMaxMm": [
+        384.99999046325684,
+        284.9999964237213,
+        116.49999767541885
+      ],
+      "actualMinMm": [
+        -385.0,
+        0.0,
+        -116.5
+      ],
+      "actualMaxMm": [
+        385.0,
+        285.0,
+        116.5
+      ],
+      "checks": {
+        "identity": true,
+        "strictMatchesActual": true,
+        "actualNominalEnvelope": true,
+        "bottomAnchor": true,
+        "nonDegenerate": true,
+        "drawCap": true,
+        "rawTriangleCap": true,
+        "exactAssetExtras": true,
+        "noExternalUri": true,
+        "noTexture": true
+      },
+      "pass": true
+    }
+  ],
+  "additionalArchiveProofs": {
+    "geometry-validation.json": "61cee009d4133c7e0303d321785c5a2f8bc42ed00285eb5f0f069b55ebd981e5",
+    "outer-plane-overlap.json": "00b7f6cc6814d5238ac31fcb0aa879819948889115a39496a53d08c0da7b68c0",
+    "visual-review.json": "e1017396ef2cae7ee7dc5c8b358cb94f886d71f6785941459dcbdba3686f5d0e",
+    "review-sheet.jpg": "f3308c45ee0b6add419ca4708686e8ecd41e6bb21ab462978c40831d6ff8cac4"
+  },
+  "presetManufacturer": "ダイキン工業",
+  "catalogContract": {
+    "presetId": "daikin-f40ztep-w-indoor-closed",
+    "kind": "aircon",
+    "category": "hvac",
+    "shapeKey": "aircon-wall-closed-rounded",
+    "placementMode": "wall",
+    "exactModeledClosedDimensionsMm": [
+      770,
+      233,
+      285
+    ],
+    "mountingPlateIncludedDepthMm": 235,
+    "openPanelDepthIncludingMountPlateMm": 414,
+    "wholeInstalledOccupancyUnverified": true,
+    "wallHostGeometricReferenceRequired": true,
+    "mountingPlateGeometryExcluded": true,
+    "autoPositionCorrection": false,
+    "ownSupport": false,
+    "upperSupport": false,
+    "legacyPresetId": "daikin-e-series-f40ztep",
+    "legacyGeometryIdentityUnchanged": true
+  },
+  "sourceArchive": {
+    "path": "assets/pilots/daikin-f40ztep-w-indoor-closed-v0.1.0-candidate.zip",
+    "sha256": "00507c306b5a87cfbe7b0cc97910d58f50e98098111ab6b5149f9cd63fd02251",
+    "revision": "0.1.0"
+  },
+  "runtimeEvidence": {
+    "snapshotIndexSha256": "22507431856c643234aadf91427a548a096ba2aa6744e1c918ddebbb100de4c9",
+    "sourceManifestBeforeAfterSha256": "92387e572b28e865a152b8373924d731095b70bb2cf13fc2d7591790d5a7a46f",
+    "renderer": {
+      "environment": "VM software WebGL, not physical GPU or material/optics certification",
+      "isolatedNative": 1,
+      "farTriangles": 158,
+      "farDraws": 3,
+      "farBytes": 14084,
+      "fullNative": 12,
+      "fullTriangles": 4528,
+      "fullDraws": 38,
+      "fullBytes": 314168,
+      "invalidNative": 0,
+      "rawChecks": "35/35 (16 isolated +16 full +3 invalid)",
+      "raw": "Authenticated Near402/3 and Far158/3. Isolated FL1900 and full FL2300 exact authored rear face to wall, W770 D233 H285, nine rear and nine front rays, flap3, blank non-emissive indicator, top13 bars/recess, scale1. No native on absent/5mm gap wall or edited D235. Invalid inert authored envelopes, legacy old generic depth277 retained. Full keyboard focus/Enter succeeded after transparent wall hit blocked physical selection; initial receipt retained. Existing QT child FL800 unchanged. JSON exact; ISO/full raw hash f08dc1987fc0396893ef6559beff7f907f5e8dc2a6af2509af294709f5be779c / 2625133652be195a400d73ba21289f619e3c0febaaeff0065ea10177f407baf2; invalid 2a80a0d27f687ac9291be019a3440585798c9430f1a9cc47424f1dc2c43fe5a0",
+      "limitations": "low-poly hard banding and gray/tan wall, cosmetic flap and grille only, no actual HVAC function or installation. Actual software WebGL proof only."
+    },
+    "ui": "17/17 actual, no errors. W770 D233 H285 exact valid wall FL2000–2285; D235/+0.5 mm strict mismatch yet geometrically aligned FL continued, gap/missing host FL unknown and no pose correction, old generic intact, two dedicated plan marks, no upper support, 320/390 readability, Undo/reload. Distinguish D235 installed plate reference and D414 open-panel reference; no auto adjustment or installed claim.",
+    "drawings": "A3 exact39 native paths 1:5, old and edited24; W770 D233 H285 true, D235 and D414 data only. Six independent CAD R12 audit/fix0 and resave, architectural m audit0; CSV valid FL2000, 5mm gap import clears host and FL becomes empty, SVG needs-review no FL; D235 edited host geometry FL2000 valid but nominal reference needs-review. JSON unchanged. No JIS conformity.",
+    "evidenceSummary": "Final 22507431 actual isolated1/full12/invalid0 raw35/35; UI17/17; A3 native39/6 CAD audit0; static closed reference and actual authored wall contact, old generic untouched; suite114/1976/0 failure; docs167/0",
+    "visualSummary": "Software WebGL actual isolated/full and studio4 views pass, Far158/3; low-poly hard banding and gray/tan wall, no physical GPU/optics or AAA certification. Static closed OFF white shell and faint dark indicator, no real machine function.",
+    "proofFiles": [
+      {
+        "path": "evidence/aaa-20261224-1720/daikin-jis-crossformat-actual.zip",
+        "bytes": 165690,
+        "sha256": "8ef58df2dfb35a3ca4f75992c1fd5243a037e2ef5d330cf5e838851039e2f88d"
+      },
+      {
+        "path": "evidence/aaa-20261224-1720/daikin-jis-native-pdf-exact.zip",
+        "bytes": 392241,
+        "sha256": "d030e3a30eb98b61732cf873c321af5f9d9ad9baaf7e86b721cf8ef79bb70ecd"
+      },
+      {
+        "path": "evidence/aaa-20261224-1720/daikin-jis-a3-a4-pdf.zip",
+        "bytes": 506163,
+        "sha256": "7c7718c29c9de08c38e1584817e76cbd2a938e88ae05cdc3165f4babe03cb3f4"
+      },
+      {
+        "path": "evidence/aaa-20261224-1720/daikin-jis-native-pdf-controls.zip",
+        "bytes": 600702,
+        "sha256": "3f029f75e7c62aa596e7e8970e6e77a27cba2c8c7931fad99491e39691b117a6"
+      },
+      {
+        "path": "evidence/aaa-20261224-1720/daikin-renderer-final-actual-compact.zip",
+        "bytes": 328161,
+        "sha256": "0abfba5260fb138fe01a257bfc12881abc574313f6fe5c73b5368f6a2aab43f6"
+      },
+      {
+        "path": "evidence/aaa-20261224-1720/daikin-ui-actual.zip",
+        "bytes": 2346542,
+        "sha256": "e4ef4b39b4ff24b9a29e891fb0cac38c171141246e4e5d624f1d997b68d02f49"
+      }
+    ],
+    "suiteLog": {
+      "path": "evidence/aaa-20261224-1720/full-suite-final.log",
+      "sha256": "b64da3c92ca83b130d73e598e5631e67e3cb67784fe35011519bd0f22e2f942f"
+    }
+  },
+  "release": "not released"
+}

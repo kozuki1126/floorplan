@@ -155,3 +155,10 @@ it('MEHX native closed D632 and nominal D600 short dash; visible window/shelf re
  expect(split.shapes).toHaveLength(48);expect(split.shapes.filter(x=>x.dash.join(',')==='0.5,1')).toHaveLength(2);
  expect(splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,'legacy')).shapes).toHaveLength(24);
 });
+
+it('Daikin native closed D233 dimensions, no opened or mounting plate geometry',()=>{
+ const f:Fixture={...fixture,id:'daikin',name:'F40ZTEP-W',kind:'aircon',manufacturer:'ダイキン工業',model:'F40ZTEP-W',assetPresetId:'daikin-f40ztep-w-indoor-closed',shapeKey:'aircon-wall-closed-rounded',width:.77,depth:.233,height:.285,placementMode:'wall'};
+ const d=makeDocument(createDefaultProject('retail'),[],[f,{...f,id:'legacy',assetPresetId:'daikin-e-series-f40ztep',shapeKey:'aircon-wall'}],[]);
+ const split=splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,f.id));expect(split.labels.map(v=>v.text)).toEqual(['W 770','H 285','D 233']);expect(split.shapes.filter(x=>x.kind==='rect'&&x.strokeWidth===.45).map(x=>[x.w,x.h])).toEqual([[154,46.6],[154,57],[46.6,57]]);
+ expect(split.shapes).toHaveLength(39);expect(splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,'legacy')).shapes).toHaveLength(24);
+});

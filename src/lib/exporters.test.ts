@@ -1490,3 +1490,18 @@ it('MEHX closed reference body and handle distinction cross-format, no inferred 
  const svg=await (await svgBlob(d)).text();expect(svg).toContain('data-mehx-reference-status="valid"');expect(svg).toContain('data-mehx-reference-status="needs-review"');
  const raw=await dxfBlob(d).text();expect(raw).toContain('MEHX_CLOSED_REFERENCE_D_MM=632');expect(raw).toContain('MEHX_NOMINAL_BODY_D_MM=600');expect(raw).toContain('MEHX_TOP_SUPPORT=NONE');expect(JSON.stringify(d)).toBe(before);
 });
+
+it('Daikin closed body source notes and canonical wall FL agree in A4 SVG CSV DXF, invalid host is unknown',async()=>{
+ const d=makeDocument(createDefaultProject('retail'),[],[],[]),level=d.levels[0]!;
+ const wall:Wall={id:'daikin-wall',levelId:level.id,name:'Wall',start:{x:1,y:2},end:{x:8,y:2},height:2.8,thickness:.12,baseOffset:0,phase:'new',locked:false};
+ const f:Fixture={id:'daikin',name:'F40ZTEP-W',kind:'aircon',manufacturer:'ダイキン工業',model:'F40ZTEP-W',assetPresetId:'daikin-f40ztep-w-indoor-closed',shapeKey:'aircon-wall-closed-rounded',levelId:level.id,x:3,y:2,width:.77,depth:.233,height:.285,rotation:0,color:'#fff',locked:false,placementMode:'wall',wallMountBaseElevation:2};
+ const hosted=planWallFixturePlacement(f,wall,level.height)!;expect(hosted).toBeDefined();
+ d.walls=[wall];d.fixtures=[hosted,{...hosted,id:'invalid',hostWallId:'missing',x:5},{...hosted,id:'old-daikin',assetPresetId:'daikin-e-series-f40ztep',shapeKey:'aircon-wall',x:6}];const before=JSON.stringify(d);
+ const a=equipmentScheduleEntries(d);
+ expect(a[0]!.lines[5]).toContain('FL+2000mm');expect(a[0]!.lines[5]).toContain('閉本体D233・据付235/開414は資料値・固定未確認');
+ expect(a[1]!.mountNeedsReview).toBe(true);expect(a[1]!.lines[5]).not.toContain('FL+2000mm');expect(a[2]!.lines[5]).not.toContain('閉本体D233');
+ const csv=(await fixturesCsvBlob(d).text()).replace(/^\uFEFF/,'').split('\r\n').map(l=>l.split(','));const i=(name:string)=>csv[0]!.indexOf(name);
+ expect(csv[1]![i('FL下端参考(mm)')]).toBe('2000');expect(csv[2]![i('FL下端参考(mm)')]).toBe('');expect(csv[1]![i('XY位置基準')]).toContain('据付235/開414は資料値');
+ const svg=await (await svgBlob(d)).text();expect(svg).toContain('data-daikin-closed-reference-status="valid"');expect(svg).toContain('data-daikin-actual-fixing-status="unverified"');
+ const raw=await dxfBlob(d).text();expect(raw).toContain('DAIKIN_CLOSED_BODY_D_MM=233');expect(raw).toContain('DAIKIN_INSTALLED_REFERENCE_D_MM=235');expect(raw).toContain('DAIKIN_OPEN_REFERENCE_D_MM=414');expect(dxfComments(raw).some(v=>v.startsWith('FIXTURE_MOUNT ID invalid ')&&v.includes('FL_BASE_MM UNKNOWN'))).toBe(true);expect(JSON.stringify(d)).toBe(before);
+});

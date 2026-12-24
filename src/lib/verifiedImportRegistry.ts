@@ -24,6 +24,7 @@ const showcase = { presetId: 'hoshizaki-ssb48dt', revision: '0.1.0', dimensionsM
 const mgtxNominalAsset={presetId:'maruzen-mgtx126f-backguard1000',revision:'0.1.3',dimensionsMm:Object.freeze({width:1200,depth:600,height:1000}),placementMode:'floor' as const,dimensionScope:'nominal-body-with-fixed-backguard-front-projection-unverified' as const};
 const sarOpenGlass = { presetId: 'panasonic-sar-es120fu-open-glass', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 1170, depth: 870, height: 830 }), placementMode: 'floor' as const };
 const rftColdFreezer = { presetId: 'hoshizaki-rft120mtcj-handle476', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 1200, depth: 476, height: 800 }), placementMode: 'floor' as const };
+const daikin = { presetId: 'daikin-f40ztep-w-indoor-closed', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 770, depth: 233, height: 285 }), placementMode: 'wall' as const };
 const mehx = { presetId: 'maruzen-mehx-t126-closed632', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 1200, depth: 632, height: 800 }), placementMode: 'floor' as const, dimensionScope: 'derived-closed-body-with-handle-open-installation-clearance-unverified' as const };
 const billy = { presetId: 'ikea-billy-80-202', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 800, depth: 280, height: 2020 }), placementMode: 'floor' as const };
 const qt30h = { presetId: 'toshibatec-qt30h-12-black-18deg', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 295, depth: 265, height: 142 }), placementMode: 'surface' as const };
@@ -94,6 +95,9 @@ const VERIFIED_NATIVE_ASSETS: readonly VerifiedNativeAsset[] = Object.freeze([
   Object.freeze({ ...common, ...rftColdFreezer, lod: 'near' as const, byteLength: 129832, sha256: '9cd6fb6c2dc371d2f7962545bca5420422e2d7986acc7c774d9d6dcc94eaf48b' }),
   Object.freeze({ ...common, ...rftColdFreezer, lod: 'mid' as const, byteLength: 79024, sha256: '62eef138bebf9f9f37ce49101f8993c76fac4429794f4cc7ddc8852446c0f6a6' }),
   Object.freeze({ ...common, ...rftColdFreezer, lod: 'far' as const, byteLength: 36008, sha256: 'f69e3c079805034074834134f3b9fda86e3224c82811ba14bc5365337508aab8' }),
+  Object.freeze({ ...common, ...daikin, lod: 'near' as const, byteLength: 23768, sha256: 'c3fcb86cfe246d4f523f3bf2cb2777535962f33e36b6d6246ffbbfa017d4fe3a' }),
+  Object.freeze({ ...common, ...daikin, lod: 'mid' as const, byteLength: 18480, sha256: 'c9b823b08b39b1421cfcb28309d987be6e9ec7af8eb589dde30e9d6024306032' }),
+  Object.freeze({ ...common, ...daikin, lod: 'far' as const, byteLength: 14084, sha256: '45eebae3740e72b3d009d77a404862f6912f5945e43abdc514210bf34d5666d5' }),
   Object.freeze({ ...common, ...mehx, lod: 'near' as const, byteLength: 307308, sha256: '643e79169062ec28d53c2a5ce1cf5a32a200b4e8ca148e8352edd88c6ca881fd' }),
   Object.freeze({ ...common, ...mehx, lod: 'mid' as const, byteLength: 122096, sha256: '3dce59c519d9c527e12f800117c3e397b37e308e3443ee29509e2b856dbbb9de' }),
   Object.freeze({ ...common, ...mehx, lod: 'far' as const, byteLength: 37884, sha256: '1ed40bb6a1a3f134a3cb1ce1d1c111c2ac0665b567bd3cfabc73346966a25da6' }),

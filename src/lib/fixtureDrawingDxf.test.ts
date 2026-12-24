@@ -153,3 +153,11 @@ it('MEHX true model-mm closed D632, EQ_NOM body600, no open clearance or upper s
  expect(shapes(all,'equipment-reference-mehx-glass','front')).toHaveLength(8);expect(shapes(all,'equipment-reference-mehx-shelf','front')).toHaveLength(6);expect(raw).toContain('MEHX_TOP_SUPPORT=NONE');expect(raw).toContain('MEHX_CLOSED_HANDLE_MM=32');
  expect(entities(buildEquipmentDrawingDxf(d,'legacy')).filter(e=>v(e,8)?.startsWith('EQ_REF_'))).toHaveLength(0);expect(JSON.stringify(d)).toBe(before);
 });
+
+it('Daikin true closed model-mm D233, nominal installed/open figures only metadata/notes',()=>{
+ const f:Fixture={...bs2,id:'daikin',name:'F40ZTEP-W',kind:'aircon',manufacturer:'ダイキン工業',model:'F40ZTEP-W',assetPresetId:'daikin-f40ztep-w-indoor-closed',shapeKey:'aircon-wall-closed-rounded',width:.77,depth:.233,height:.285,placementMode:'wall'};
+ const d=make([f,{...f,id:'legacy',assetPresetId:'daikin-e-series-f40ztep',shapeKey:'aircon-wall'}]),before=JSON.stringify(d),raw=buildEquipmentDrawingDxf(d,f.id),all=entities(raw);
+ expect(extent(all.filter(e=>layer(e,'EQ_ENV_FRONT')))).toEqual({x:0,y:0,w:770,h:285});expect(extent(all.filter(e=>layer(e,'EQ_ENV_TOP'))).h).toBe(233);expect(shapes(all,'equipment-reference-daikin-static-profile','right')).toHaveLength(11);
+ expect(raw).toContain('DAIKIN_INSTALLED_REFERENCE_D_MM=235');expect(raw).toContain('DAIKIN_OPEN_REFERENCE_D_MM=414');expect(raw).toContain('DAIKIN_ACTUAL_FIXING_STATUS=UNVERIFIED');
+ expect(entities(buildEquipmentDrawingDxf(d,'legacy')).filter(e=>v(e,8)?.startsWith('EQ_REF_'))).toHaveLength(0);expect(JSON.stringify(d)).toBe(before);
+});

@@ -1701,3 +1701,9 @@ it('MEHX new closed reference plan body plus handle strip only, legacy remains g
  const markup=renderEditor(false,{fixtures:[f],initialScale:150});expect(markup.match(/data-role="fixture-mehx-nominal-body-reference"/g)).toHaveLength(1);expect(markup.match(/data-role="fixture-mehx-closed-handle-band-reference"/g)).toHaveLength(1);expect(markup.match(/data-role="fixture-mehx-closed-handle-reference"/g)).toHaveLength(2);expect(markup).toContain('not-support-plane');
  const old={...f,assetPresetId:'maruzen-mehx-t126',shapeKey:'cabinet-solid' as const,depth:.6};expect(renderEditor(false,{fixtures:[old],initialScale:150})).not.toContain('fixture-mehx-nominal-body-reference');
 });
+
+it('DAIKIN closed native plan symbol has only independent fascia/grille, old generic stays generic',()=>{
+ const f:Fixture={...createFixture('aircon',2,3),id:'daikin',assetPresetId:'daikin-f40ztep-w-indoor-closed',shapeKey:'aircon-wall-closed-rounded',width:.770,depth:.233,height:.285,x:2,y:3,rotation:30,placementMode:'wall'};
+ const markup=renderEditor(false,{fixtures:[f],initialScale:150});expect(markup.match(/data-role="fixture-daikin-closed-fascia-reference"/g)).toHaveLength(1);expect(markup.match(/data-role="fixture-daikin-top-grille-reference"/g)).toHaveLength(1);
+ const old={...f,assetPresetId:'daikin-e-series-f40ztep',shapeKey:'aircon-wall' as const};expect(renderEditor(false,{fixtures:[old],initialScale:150})).not.toContain('fixture-daikin-top-grille-reference');
+});

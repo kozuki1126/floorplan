@@ -238,3 +238,14 @@ it('MEHX separate current nominal body D600 and derived closed D632; exact shape
   if(control.assetPresetId===f.assetPresetId)expect(metadata(c).fixedReferenceEnvelopeDimensionsMm.depth).toBe(632);
  }
 });
+
+it('Daikin static closed body D233 distinct from installed D235 and opened D414 source facts',()=>{
+ const f:Fixture={...bs2,id:'daikin',name:'F40ZTEP-W',kind:'aircon',manufacturer:'ダイキン工業',model:'F40ZTEP-W',assetPresetId:'daikin-f40ztep-w-indoor-closed',shapeKey:'aircon-wall-closed-rounded',placementMode:'wall',width:.77,depth:.233,height:.285,phase:'new'};
+ const d=doc([f]),before=JSON.stringify(d),root=parseSvg(buildEquipmentDrawingSvg(d,f.id)),m=metadata(root);
+ expect(m.scaleDenominator).toBe(5);expect(m.registeredDimensionsMm).toEqual({width:770,depth:233,height:285});expect(m.manufacturerNominalDimensionsMm).toEqual({width:770,depth:233,height:285});expect(m.fixedReferenceEnvelopeDimensionsMm).toBeUndefined();
+ expect(m.manufacturerNominalDetailsMm.mountPlateInclusiveDepthMm).toBe(235);expect(m.manufacturerNominalDetailsMm.frontPanelOpenIncludingMountPlateDepthMm).toBe(414);expect(m.manufacturerNominalDetailsMm.mountPlateModeled).toBe(false);expect(m.reference.nearSha256).toMatch(/^c3fcb86c/);
+ expect(find(root,'equipment-reference-daikin-upper-grille')).toHaveLength(1);expect(find(root,'equipment-reference-daikin-static-profile')).toHaveLength(11);expect(JSON.stringify(d)).toBe(before);
+ for(const control of [{...f,assetPresetId:'daikin-e-series-f40ztep',shapeKey:'aircon-wall' as const},{...f,depth:.235},{...f,depth:.414},{...f,placementMode:'floor' as const},{...f,fixtureTypeId:'unknown'}]){
+  const c=parseSvg(buildEquipmentDrawingSvg(doc([control]),f.id));expect(find(c,'equipment-reference-lines')).toHaveLength(0);expect(metadata(c).reference).toBeNull();
+ }
+});

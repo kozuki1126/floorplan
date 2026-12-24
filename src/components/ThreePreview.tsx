@@ -14,7 +14,7 @@ import { resolveAssetRenderProfile } from '../data/fixtureAssets';
 import { OBSTACLE_KINDS } from '../data/obstacles';
 import { pointInPolygon, shellPolygon, snapValue, zoneArea, zoneCentroid, zonePolygon } from '../lib/geometry';
 import { normalizeProjectFootprintV4, resolveFootprintSetV4 } from '../lib/projectFootprintV4';
-import { fixturePlacementBaseElevation, fixturePlacementMode, mshcRampNominal, isMgtxNominalReference, mgtxNominal, isMehxClosedReference, mehxClosedNominal, isSarOpenGlassReference, sarOpenGlassNominal, isRftColdFreezerReference, rftColdFreezerNominal, isVisualOnlyQt300, qt300Nominal, hasValidQt300Support, isVisualOnlyQt30h, qt30hNominal, hasValidQt30hSupport, BILLY_PRESET_ID, isBillyAnchoringReference, isBillyKnownFamily, billyNominal, hasGroundedGeometricSupport, hasValidWallFixtureHost, hasValidCeilingPanelHost, XFX_LIGHT_PRESET_ID, isVisualOnlyXfxLight, xfxLightNominal, hasValidDirectCeilingReferenceHost, unconfirmedDirectCeilingReferenceIds } from '../lib/fixturePlacement';
+import { fixturePlacementBaseElevation, fixturePlacementMode, mshcRampNominal, isMgtxNominalReference, mgtxNominal, isDaikinClosedReference, daikinClosedNominal, hasValidDaikinWallReference, isMehxClosedReference, mehxClosedNominal, isSarOpenGlassReference, sarOpenGlassNominal, isRftColdFreezerReference, rftColdFreezerNominal, isVisualOnlyQt300, qt300Nominal, hasValidQt300Support, isVisualOnlyQt30h, qt30hNominal, hasValidQt30hSupport, BILLY_PRESET_ID, isBillyAnchoringReference, isBillyKnownFamily, billyNominal, hasGroundedGeometricSupport, hasValidWallFixtureHost, hasValidCeilingPanelHost, XFX_LIGHT_PRESET_ID, isVisualOnlyXfxLight, xfxLightNominal, hasValidDirectCeilingReferenceHost, unconfirmedDirectCeilingReferenceIds } from '../lib/fixturePlacement';
 import { createGltfCompatibleMaterial, exportDrawableDataTexture } from '../lib/gltfMaterialCompatibility';
 import { deduplicateEmbeddedGlbImages } from '../lib/glbImageDedup';
 import { snapFixturePosition, snapRectPosition } from '../lib/magnetSnap';
@@ -2757,6 +2757,7 @@ const FAST_BUILTIN_PREVIEW_SPECS = Object.freeze([
   { presetId: 'maruzen-mshc30se-ramp-reference', lod: 'far' as const, revision: '0.1.2', triangles: 444, draws: 4 },
   { presetId: 'teraoka-web3800p-g3-customer104', lod: 'far' as const, revision: '0.1.1', triangles: 88, draws: 4 },
   { presetId: 'teraoka-web3800p-g3-customer104', lod: 'far' as const, revision: '0.1.0', triangles: 88, draws: 4 },
+  { presetId: 'daikin-f40ztep-w-indoor-closed', lod: 'far' as const, revision: '0.1.0', triangles: 158, draws: 3 },
   { presetId: 'fujitsu-as-x404r2', lod: 'far' as const, revision: '0.1.2', triangles: 468, draws: 4 },
   { presetId: 'panasonic-cslx903d2', lod: 'far' as const, revision: '0.1.2', triangles: 104, draws: 3 },
   { presetId: 'hoshizaki-rts120std', lod: 'far' as const, revision: '0.1.0', triangles: 308, draws: 6 },
@@ -2834,9 +2835,11 @@ export function planFastBuiltinFixtureImports(fixtures: Fixture[], fixtureTypes:
       if(isBillyAnchoringReference(fixture)&&presetId!==BILLY_PRESET_ID)return [];
       if(isRftColdFreezerReference(fixture)&&presetId!=='hoshizaki-rft120mtcj-handle476')return [];
       if(isSarOpenGlassReference(fixture)&&presetId!=='panasonic-sar-es120fu-open-glass')return [];
+      if(isDaikinClosedReference(fixture)&&presetId!=='daikin-f40ztep-w-indoor-closed')return [];
       if(isMehxClosedReference(fixture)&&presetId!=='maruzen-mehx-t126-closed632')return [];
       if(isMgtxNominalReference(fixture)&&presetId!=='maruzen-mgtx126f-backguard1000')return [];
       if(!link||((pairedPos||presetId==='tanico-tic-a2cpi'||presetId==='toto-ls705-nw1'||presetId==='hoshizaki-hmn18d'||presetId==='tiger-jno-a361xs'||presetId==='hoshizaki-diw30ap'||presetId==='yamato-uds211w10-min168'||presetId==='maruzen-mef5tae'||presetId==='maruzen-meg066'||presetId==='hoshizaki-mic3a-min403'||presetId==='hoshizaki-pte100h3wb-wh-min840'||presetId==='yamato-sl20-red-darkgray-folded')&&(fixturePlacementMode(fixture)!=='surface'||!hasGroundedGeometricSupport(fixture,fixtures))))return [];
+      if(presetId==='daikin-f40ztep-w-indoor-closed'&&(!wallContext||!wallContext.levels.some(level=>level.id===fixture.levelId)||!daikinClosedNominal(fixture)||!hasValidDaikinWallReference(fixture,wallContext.walls,levelHeight(wallContext.levels,fixture.levelId,wallContext.defaultStoreyHeight),wallContext.ceilings,wallContext.openings??[])))return [];
       if(presetId==='fujitsu-as-x404r2'&&(knownMeasuredSanitaryProxy(fixture,fixtures)!=='aircon-wall-dual-side-pods'||!wallContext||!wallContext.levels.some(level=>level.id===fixture.levelId)||!hasValidWallFixtureHost(fixture,wallContext.walls,levelHeight(wallContext.levels,fixture.levelId,wallContext.defaultStoreyHeight),wallContext.ceilings,wallContext.openings??[])))return [];
       if(presetId==='panasonic-cslx903d2'&&(!wallContext||!wallContext.levels.some(level=>level.id===fixture.levelId)||!hasValidWallFixtureHost(fixture,wallContext.walls,levelHeight(wallContext.levels,fixture.levelId,wallContext.defaultStoreyHeight),wallContext.ceilings,wallContext.openings??[])))return [];
       if(presetId==='hoshizaki-im25m2'&&!isKnownMeasuredIceMakerProxy(fixture))return [];
@@ -3359,7 +3362,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
   const allocatedStructuralSignature = allocatedStructuralSignatureRef.current;
   const fixtureGeometrySignature = useMemo(() => JSON.stringify(fixtures.map(fixture => {
     const { id, levelId, kind, width, depth, height, color, assetPresetId, shapeKey, fixtureTypeId, supportFixtureId, placementMode, wallMountBaseElevation }=fixture;
-    return { id, levelId, kind, width, depth, height, color, assetPresetId, shapeKey, fixtureTypeId, supportFixtureId, placementMode, wallMountBaseElevation, sanitaryProxy:knownMeasuredSanitaryProxy(fixture,fixtures), xfxNominal:isVisualOnlyXfxLight(fixture)?xfxLightNominal(fixture):undefined, qt300Nominal:isVisualOnlyQt300(fixture)?qt300Nominal(fixture):undefined, qt30hNominal:isVisualOnlyQt30h(fixture)?qt30hNominal(fixture):undefined, billyNominal:isBillyKnownFamily(fixture)?billyNominal(fixture):undefined, rftNominal:isRftColdFreezerReference(fixture)?rftColdFreezerNominal(fixture):undefined, sarNominal:isSarOpenGlassReference(fixture)?sarOpenGlassNominal(fixture):undefined, mehxNominal:isMehxClosedReference(fixture)?mehxClosedNominal(fixture):undefined, mgtxNominal:isMgtxNominalReference(fixture)?mgtxNominal(fixture):undefined };
+    return { id, levelId, kind, width, depth, height, color, assetPresetId, shapeKey, fixtureTypeId, supportFixtureId, placementMode, wallMountBaseElevation, sanitaryProxy:knownMeasuredSanitaryProxy(fixture,fixtures), xfxNominal:isVisualOnlyXfxLight(fixture)?xfxLightNominal(fixture):undefined, qt300Nominal:isVisualOnlyQt300(fixture)?qt300Nominal(fixture):undefined, qt30hNominal:isVisualOnlyQt30h(fixture)?qt30hNominal(fixture):undefined, billyNominal:isBillyKnownFamily(fixture)?billyNominal(fixture):undefined, rftNominal:isRftColdFreezerReference(fixture)?rftColdFreezerNominal(fixture):undefined, sarNominal:isSarOpenGlassReference(fixture)?sarOpenGlassNominal(fixture):undefined, daikinNominal:isDaikinClosedReference(fixture)?daikinClosedNominal(fixture):undefined, mehxNominal:isMehxClosedReference(fixture)?mehxClosedNominal(fixture):undefined, mgtxNominal:isMgtxNominalReference(fixture)?mgtxNominal(fixture):undefined };
   })), [fixtures]);
   const keyboardSelections = useMemo(
     () => selectable3DEntities(activeLevelId, zones, fixtures, obstacles, walls, openings, ceilings, effectiveViewSettings.layers),
@@ -4287,7 +4290,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
     const canRetain = structuralSignatureRef.current === structuralSignature
       && fixtureGeometrySignatureRef.current === `${fixtureGeometrySignature}:${sceneRenderingPolicy.renderLod}`
       && hasRetainableStoreModel(modelRoot, levels);
-    if (canRetain && updateRetainedFixtureTransforms(modelRoot, fixtures, project, levels, ceilings)) {
+    if (canRetain && updateRetainedFixtureTransforms(modelRoot, fixtures, project, levels, ceilings, walls, openings)) {
       updateRetainedLevelMetadata(modelRoot, helperRoot, levels);
       const nextPresentationSettings = JSON.stringify({ sectionBox: sceneViewSettings.sectionBox, shadows: sceneViewSettings.showShadows, renderLod: sceneRenderingPolicy.renderLod });
       if (presentationSceneSettingsRef.current !== nextPresentationSettings) {
@@ -5212,7 +5215,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
       disposeObject(child);
     });
     resetProceduralFixtureProxyVisibility(root);
-    updateRetainedFixtureTransforms(root, fixturesRef.current, projectRef.current, levels, ceilingsRef.current);
+    updateRetainedFixtureTransforms(root, fixturesRef.current, projectRef.current, levels, ceilingsRef.current, walls, openings);
     const refreshLevelPresentation = () => {
       const helperRoot = helperRootRef.current;
       if (!helperRoot || cancelled) return;
@@ -5343,7 +5346,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
             unregisterLevelPresentationRoot(levelPresentationRef.current, importedRoot);
             root.remove(importedRoot);
             setProceduralFixtureProxyVisibility(root, fixture.id, true);
-            updateRetainedFixtureTransforms(root, fixturesRef.current, projectRef.current, levels, ceilingsRef.current);
+            updateRetainedFixtureTransforms(root, fixturesRef.current, projectRef.current, levels, ceilingsRef.current, walls, openings);
             refreshLevelPresentation();
           }
           disposeObject(importedRoot); throw error;
@@ -5588,7 +5591,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
         }
         if(modelRootRef.current===root&&!cancelled){
           for(const id of touched)setProceduralFixtureProxyVisibility(root,id,true);
-          if(touched.size){updateRetainedFixtureTransforms(root,fixturesRef.current,projectRef.current,levels,ceilingsRef.current);refreshLevelPresentation();}
+          if(touched.size){updateRetainedFixtureTransforms(root,fixturesRef.current,projectRef.current,levels,ceilingsRef.current,walls,openings);refreshLevelPresentation();}
           if(loadedImportedRoots.length){loadedImportedRoots.length=0;publishFastNativeRoots(batchRenderer);}
           delete canvas.dataset.fastBuiltinVariant;delete canvas.dataset.fastBuiltinProofWebglError;
           delete canvas.dataset.fastBuiltinProofContextLost;delete canvas.dataset.fastBuiltinProofRenderMs;
@@ -5619,7 +5622,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
       });
       if (modelRootRef.current === root) {
         resetProceduralFixtureProxyVisibility(root);
-        if (fastBuiltinReady) updateRetainedFixtureTransforms(root, fixturesRef.current, projectRef.current, levels, ceilingsRef.current);
+        if (fastBuiltinReady) updateRetainedFixtureTransforms(root, fixturesRef.current, projectRef.current, levels, ceilingsRef.current, walls, openings);
       }
     };
   }, [assets, fixtureTypes, fixtureGeometrySignature, allocatedSceneViewSettings.layers.fixtures, levels, ceilings, sceneReadiness, allocatedSceneRenderingPolicy, fastBuiltinReady, fastBuiltinRefresh, fastPlan, walls, openings, wallImportHostSignature, xfxImportHostSignature, qt300ImportSupportSignature, qt30hImportSupportSignature]);
@@ -12841,6 +12844,7 @@ function knownMeasuredSanitaryProxy(fixture:Fixture,fixtures:Fixture[]):Sanitary
   if(isBillyAnchoringReference(fixture)&&!billyNominal(fixture))return null;
   if(isRftColdFreezerReference(fixture)&&!rftColdFreezerNominal(fixture))return null;
   if(isSarOpenGlassReference(fixture)&&!sarOpenGlassNominal(fixture))return null;
+  if(isDaikinClosedReference(fixture))return null; // Authored envelope until exact authenticated native host.
   if(isMehxClosedReference(fixture)&&!mehxClosedNominal(fixture))return null;
   if(isMgtxNominalReference(fixture)&&!mgtxNominal(fixture))return null;
   const vessel=fixture.assetPresetId==='toto-ls705-nw1'&&fixture.kind==='washbasin';
@@ -12906,10 +12910,10 @@ export function createFastFixtureBatch(
   root.userData = { fastFixtureBatchRoot: true };
   if (fixtures.length === 0) return root;
 
-  const measuredChairIds=new Set(fixtures.filter(f=>!isVisualOnlyQt300(f)&&!isVisualOnlyQt30h(f)&&!isBillyAnchoringReference(f)&&!isRftColdFreezerReference(f)&&!isSarOpenGlassReference(f)&&!isMehxClosedReference(f)&&!isMgtxNominalReference(f)&&isKnownMeasuredChairProxy(f)).map(f=>f.id));
-  const measuredHighChairIds=new Set(fixtures.filter(f=>!isVisualOnlyQt300(f)&&!isVisualOnlyQt30h(f)&&!isBillyAnchoringReference(f)&&!isRftColdFreezerReference(f)&&!isSarOpenGlassReference(f)&&!isMehxClosedReference(f)&&!isMgtxNominalReference(f)&&isKnownMeasuredHighChairProxy(f)).map(f=>f.id));
-  const measuredIceMakerIds=new Set(fixtures.filter(f=>!isVisualOnlyQt300(f)&&!isVisualOnlyQt30h(f)&&!isBillyAnchoringReference(f)&&!isRftColdFreezerReference(f)&&!isSarOpenGlassReference(f)&&!isMehxClosedReference(f)&&!isMgtxNominalReference(f)&&isKnownMeasuredIceMakerProxy(f)).map(f=>f.id));
-  const measuredDishwasherIds=new Set(fixtures.filter(f=>!isVisualOnlyQt300(f)&&!isVisualOnlyQt30h(f)&&!isBillyAnchoringReference(f)&&!isRftColdFreezerReference(f)&&!isSarOpenGlassReference(f)&&!isMehxClosedReference(f)&&!isMgtxNominalReference(f)&&isKnownMeasuredDishwasherProxy(f)).map(f=>f.id));
+  const measuredChairIds=new Set(fixtures.filter(f=>!isVisualOnlyQt300(f)&&!isVisualOnlyQt30h(f)&&!isBillyAnchoringReference(f)&&!isRftColdFreezerReference(f)&&!isSarOpenGlassReference(f)&&!isDaikinClosedReference(f)&&!isMehxClosedReference(f)&&!isMgtxNominalReference(f)&&isKnownMeasuredChairProxy(f)).map(f=>f.id));
+  const measuredHighChairIds=new Set(fixtures.filter(f=>!isVisualOnlyQt300(f)&&!isVisualOnlyQt30h(f)&&!isBillyAnchoringReference(f)&&!isRftColdFreezerReference(f)&&!isSarOpenGlassReference(f)&&!isDaikinClosedReference(f)&&!isMehxClosedReference(f)&&!isMgtxNominalReference(f)&&isKnownMeasuredHighChairProxy(f)).map(f=>f.id));
+  const measuredIceMakerIds=new Set(fixtures.filter(f=>!isVisualOnlyQt300(f)&&!isVisualOnlyQt30h(f)&&!isBillyAnchoringReference(f)&&!isRftColdFreezerReference(f)&&!isSarOpenGlassReference(f)&&!isDaikinClosedReference(f)&&!isMehxClosedReference(f)&&!isMgtxNominalReference(f)&&isKnownMeasuredIceMakerProxy(f)).map(f=>f.id));
+  const measuredDishwasherIds=new Set(fixtures.filter(f=>!isVisualOnlyQt300(f)&&!isVisualOnlyQt30h(f)&&!isBillyAnchoringReference(f)&&!isRftColdFreezerReference(f)&&!isSarOpenGlassReference(f)&&!isDaikinClosedReference(f)&&!isMehxClosedReference(f)&&!isMgtxNominalReference(f)&&isKnownMeasuredDishwasherProxy(f)).map(f=>f.id));
   const sanitary=new Map(fixtures.flatMap(f=>{const shape=knownMeasuredSanitaryProxy(f,fixtures);return shape?[[f.id,shape] as const]:[];}));
   const measured=(id:string)=>measuredChairIds.has(id)||measuredHighChairIds.has(id)||measuredIceMakerIds.has(id)||measuredDishwasherIds.has(id)||sanitary.has(id);
   const enriched = new Set(fixtures.filter(f => measured(f.id)||((f.kind==='table2'||f.kind==='table4'||f.kind==='counter'||f.kind==='chair') && !f.assetPresetId && !f.shapeKey))
@@ -13398,6 +13402,9 @@ function buildFixtureMesh(
     const body=boxMesh(w,h,d,material);body.position.y=h/2;add(body);return finish();
   }
   if(isMgtxNominalReference(fixture)&&!mgtxNominal(fixture)){
+    const body=boxMesh(w,h,d,material);body.position.y=h/2;add(body);return finish();
+  }
+  if(isDaikinClosedReference(fixture)){
     const body=boxMesh(w,h,d,material);body.position.y=h/2;add(body);return finish();
   }
   if(isMehxClosedReference(fixture)&&!mehxClosedNominal(fixture)){
@@ -17903,7 +17910,7 @@ export function hasRetainableStoreModel(root: THREE.Group, levels: Level[]): boo
   return !new THREE.Box3().setFromObject(root).isEmpty();
 }
 
-export function updateRetainedFixtureTransforms(root: THREE.Group, fixtures: Fixture[], project: StoreProject, levels: Level[], ceilings: Ceiling[]): boolean {
+export function updateRetainedFixtureTransforms(root: THREE.Group, fixtures: Fixture[], project: StoreProject, levels: Level[], ceilings: Ceiling[], walls: Wall[] = [], openings: Opening[] = []): boolean {
   if (!hasRetainableStoreModel(root, levels)) return false;
   const procedural: THREE.Object3D[] = [];
   const batches: THREE.InstancedMesh[] = [];
@@ -17945,6 +17952,10 @@ export function updateRetainedFixtureTransforms(root: THREE.Group, fixtures: Fix
     const fixture=byId.get(child.userData.selectableId as string);
     return !fixture||!levels.some(level=>level.id===fixture.levelId)||!rftColdFreezerNominal(fixture);
   })()))return false;
+  if(root.children.some(child=>child.userData.importedAssetVerifiedPresetId==='daikin-f40ztep-w-indoor-closed'&&(()=>{
+    const fixture=byId.get(child.userData.selectableId as string);
+    return !fixture||!levels.some(level=>level.id===fixture.levelId)||!daikinClosedNominal(fixture)||!hasValidDaikinWallReference(fixture,walls,levelHeight(levels,fixture.levelId,project.ceilingHeight),ceilings,openings);
+  })()))return false;
   if(root.children.some(child=>child.userData.importedAssetVerifiedPresetId==='maruzen-mehx-t126-closed632'&&(()=>{
     const fixture=byId.get(child.userData.selectableId as string);
     return !fixture||!levels.some(level=>level.id===fixture.levelId)||!mehxClosedNominal(fixture);
@@ -17982,6 +17993,7 @@ export function updateRetainedFixtureTransforms(root: THREE.Group, fixtures: Fix
         importedAssetWorldBaseElevationMm: Math.round((elevation + placedBaseElevation) * 1_000),
         importedAssetRotationMilliDegrees: Math.round(fixture.rotation * 1_000),
         ...((object.userData.importedAssetVerifiedPresetId==='toshibatec-qt300-15-white-max419'||object.userData.importedAssetVerifiedPresetId==='toshibatec-qt30h-12-black-18deg')?{importedAssetSurfaceSupportId:fixture.supportFixtureId}:{}),
+        ...(object.userData.importedAssetVerifiedPresetId==='daikin-f40ztep-w-indoor-closed'?{importedAssetWallHostId:fixture.hostWallId,importedAssetWallHostSide:fixture.hostWallSide}:{}),
         ...(object.userData.importedAssetVerifiedPresetId===XFX_LIGHT_PRESET_ID?{importedAssetDirectCeilingTopElevationMm:Math.round((placedBaseElevation+(fixture.height??.05))*1000)}:{}),
       };
     }
@@ -18115,6 +18127,10 @@ export function createImportedFixtureRoot(
   if((isMgtxNominalReference(fixture)||verified?.presetId==='maruzen-mgtx126f-backguard1000')&&(verified?.presetId!=='maruzen-mgtx126f-backguard1000'||!levels.some(level=>level.id===fixture.levelId)||!mgtxNominal(fixture))){
     throw new Error('MGTX-126Fの専用公称本体・固定バックガード構成と床置条件を確認できません。計測用プロキシを維持します。実前方突出・ガス動作・施工は未認証です。');
   }
+  if((isDaikinClosedReference(fixture)||verified?.presetId==='daikin-f40ztep-w-indoor-closed')&&(verified?.presetId!=='daikin-f40ztep-w-indoor-closed'||!levels.some(level=>level.id===fixture.levelId)||!daikinClosedNominal(fixture)||!hasValidDaikinWallReference(fixture,walls,fixtureProject.ceilingHeight,ceilings,openings))){
+    throw new Error('F40ZTEP-Wの原寸閉状態と有効な同階壁を確認できません。計測用プロキシを維持します。施工・運転は未認証です。');
+  }
+  if(verified?.presetId==='daikin-f40ztep-w-indoor-closed')assertDaikinVerifiedMaterialRoles(object,verified.lod);
   if((isMehxClosedReference(fixture)||verified?.presetId==='maruzen-mehx-t126-closed632')&&(verified?.presetId!=='maruzen-mehx-t126-closed632'||!levels.some(level=>level.id===fixture.levelId)||!mehxClosedNominal(fixture))){
     throw new Error('MEHX-T126の専用閉扉原寸構成と床置条件を確認できません。計測用プロキシを維持します。加熱・開扉・施工は未認証です。');
   }
@@ -18252,6 +18268,7 @@ export function createImportedFixtureRoot(
       importedAssetFrontCorrectionMilliDegrees: 180000,
       importedAssetInstallationStatus: 'unverified',
       importedAssetAppearanceStatus: 'illustrative-unverified',
+      ...(verified.presetId==='daikin-f40ztep-w-indoor-closed'?{importedAssetDeviceState:'off',importedAssetFlapState:'closed',importedAssetDimensionScope:'nominal-indoor-body-closed-d233',importedAssetInstalledReferenceDepthMm:235,importedAssetOpenReferenceDepthMm:414,importedAssetInstallationClearanceStatus:'unverified'}:{}),
       ...(verified.placementMode==='wall'?{importedAssetWallHostId:fixture.hostWallId,importedAssetWallHostSide:fixture.hostWallSide}:{}),
       ...(verified.placementMode==='ceiling'&&verified.presetId!==XFX_LIGHT_PRESET_ID?{importedAssetCeilingPanelHostVerified:true,importedAssetCeilingPanelTopElevationMm:Math.round((placedBaseElevation+targetHeight)*1000)}:{}),
       ...(verified.presetId==='maruzen-mgtx126f-backguard1000'?{importedAssetDimensionScope:'nominal-body-with-fixed-backguard-front-projection-unverified',importedAssetActualFrontProjectionStatus:'unverified',importedAssetDeviceState:'off',importedAssetSupportLoadStatus:'unverified'}:{}),
@@ -18305,6 +18322,28 @@ export function canStageFocusedScaleNear(models:number,bytes:number,triangles:nu
   if(spec?.presetId==='maruzen-bs2-126n'&&(bytes!==28912||triangles!==496||draws!==4))return false;
   return !!spec&&models===(spec.presetId==='yamato-sl20-red-darkgray-folded'?2:1)&&[bytes,triangles,draws].every(v=>Number.isFinite(v)&&v>=0)&&bytes+spec.bytes<=FAST_BUILTIN_PREVIEW_BUDGET.bytes&&triangles+spec.triangles<=FAST_BUILTIN_PREVIEW_BUDGET.triangles&&draws+spec.draws<=FAST_BUILTIN_PREVIEW_BUDGET.draws;
 }
+function assertDaikinVerifiedMaterialRoles(root:THREE.Group,lod:string):void{
+  const near=lod==='near',mid=lod==='mid';
+  if(!near&&!mid&&lod!=='far')throw Error('DAIKIN exact LOD');
+  const roles=new Map<string,{triangles:number;rgb:number[];rough:number}>([
+    ['Muted dark inlet recess and inactive indicator',{triangles:18,rgb:[.035,.041,.043],rough:.64}],
+    ['White molded room-unit closed housing',{triangles:near?176:mid?116:40,rgb:[.82,.835,.83],rough:.35}],
+    ['White static closed flap and top intake trim',{triangles:near?208:mid?148:100,rgb:[.77,.785,.782],rough:.42}],
+  ]);
+  root.traverse(object=>{
+    if(object instanceof THREE.Light)throw Error('DAIKIN exact OFF nonemissive roles');
+    if(!(object instanceof THREE.Mesh))return;
+    const material=object.material;
+    if(Array.isArray(material)||!(material instanceof THREE.MeshStandardMaterial)||material instanceof THREE.MeshPhysicalMaterial||object instanceof THREE.SkinnedMesh||object instanceof THREE.InstancedMesh)throw Error('DAIKIN exact static role');
+    const role=roles.get(material.name),tri=(object.geometry.index?.count??object.geometry.getAttribute('position').count)/3;
+    if(!role||tri!==role.triangles||!role.rgb.every((v,i)=>Math.abs(v-material.color.toArray()[i])<1e-6)
+      ||Math.abs(material.roughness-role.rough)>1e-6||material.metalness!==0||material.vertexColors||object.geometry.getAttribute('color')||material.emissive.getHex()!==0
+      ||material.transparent||material.opacity!==1||material.side!==THREE.DoubleSide||!material.depthWrite||!material.depthTest||!material.colorWrite||material.alphaTest!==0||material.blending!==THREE.NormalBlending||Object.values(material).some(v=>v instanceof THREE.Texture))throw Error('DAIKIN exact opaque nonemissive material');
+    roles.delete(material.name);
+  });
+  if(roles.size!==0)throw Error('DAIKIN exact complete material roles');
+}
+
 function assertBillyVerifiedMaterialRoles(root:THREE.Group,lod:string):void{
   const near=lod==='near',mid=lod==='mid';
   if(!near&&!mid&&lod!=='far')throw Error('BILLY exact LOD');
@@ -18435,6 +18474,11 @@ export function prepareFastBuiltinPreview(root: THREE.Group, enableDarkFill=true
     ['Off-white counter and molded tower',{triangles:120,rgb:[.89,.90,.89],metal:0,rough:.46}],
   ]);
   if(webSpeeza&&manifest.sha256!=='17442c57de4f0b778f32e76d624f5626384803b06eb433a8e8ea14601ec17b9e')throw Error('Fast built-in WebSpeeza exact identity');
+  const daikin=spec.presetId==='daikin-f40ztep-w-indoor-closed'&&spec.lod==='far';
+  if(daikin){
+    if(manifest.sha256!=='45eebae3740e72b3d009d77a404862f6912f5945e43abdc514210bf34d5666d5')throw Error('Fast built-in DAIKIN exact identity');
+    assertDaikinVerifiedMaterialRoles(root,'far');
+  }
   const nocria=spec.presetId==='fujitsu-as-x404r2'&&spec.lod==='far';
   const nocriaRoles=new Map([['Dark gray recessed intake and seam',32],['Neutral gray outlet and mounting detail',88],['Satin ceramic-like closed face',32],['Warm white molded indoor housing',316]]);
   if(nocria&&manifest.sha256!=='646de38ea3e5d62a7d05b66cd817256342b54194f4b2db47e9dfc30a4cdd0122')throw Error('Fast built-in nocria exact identity');
@@ -18607,6 +18651,7 @@ export function prepareFastBuiltinPreview(root: THREE.Group, enableDarkFill=true
   if(qt30h&&(draws!==4||renderTriangles!==216||sources.size!==4))throw Error('Fast built-in QT-30H four opaque batches');
   if(qt300&&(qt300Roles.size!==0||draws!==4||renderTriangles!==456||sources.size!==4))throw Error('Fast built-in QT-300 four opaque batches');
   if(webSpeeza&&(webSpeezaRoles.size!==0||draws!==4||renderTriangles!==384||sources.size!==4))throw Error('Fast built-in WebSpeeza four opaque batches');
+  if(daikin&&(draws!==3||renderTriangles!==158||sources.size!==3))throw Error('Fast built-in DAIKIN three opaque batches');
   if(nocria&&(nocriaRoles.size!==0||draws!==4||renderTriangles!==468||sources.size!==4))throw Error('Fast built-in nocria four opaque batches');
   if(lateralGlass&&(lateralPanes.size!==0||glassMeshes.size!==3||lateralOpaqueMeshes!==1||draws!==4||renderTriangles!==(lateralNear?4072:488)||sources.size!==2))throw Error('Fast built-in showcase complete four-batch contract');
   if (allowGlass && (glassNames.size !== 0 || glassMeshes.size !== 2)) throw new Error('Fast built-in requires both original glass panes');
@@ -18654,7 +18699,7 @@ export function prepareFastBuiltinPreview(root: THREE.Group, enableDarkFill=true
       });
       // A constant white emissive would wash out the black vertex-painted trim. The RGB
       // attribute participates in Lambert diffuse lighting, not emission.
-      if ((rtsGlass||megColor||lateralGlass) && source.vertexColors||nocria||webSpeeza||mshc||xfx||qt300||qt30h||billy||rft||sar||mehx||mgtx) material.emissive.setRGB(0,0,0);
+      if ((rtsGlass||megColor||lateralGlass) && source.vertexColors||daikin||nocria||webSpeeza||mshc||xfx||qt300||qt30h||billy||rft||sar||mehx||mgtx) material.emissive.setRGB(0,0,0);
       lit.set(source, material);
     }
     mesh.material = material; mesh.castShadow = false; mesh.receiveShadow = false;

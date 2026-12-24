@@ -392,6 +392,7 @@ export type FixtureShapeKey =
   | 'lateral-glass-showcase-closed'
   | 'aircon-cassette'
   | 'aircon-wall'
+  | 'aircon-wall-closed-rounded'
   | 'aircon-wall-dual-side-pods'
   | 'table-light'
   | 'washbasin-vessel'

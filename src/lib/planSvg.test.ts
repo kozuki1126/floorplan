@@ -2047,3 +2047,12 @@ it('MEHX plan marks separate closed handle band from body; never support',()=>{
  const old=buildPlanSvg(floorplan({fixtures:[{...f,assetPresetId:'maruzen-mehx-t126',shapeKey:'cabinet-solid',depth:.6}],zones:[]}));expect(old).not.toContain('fixture-mehx-');expect(old).not.toContain('data-mehx-reference-status');
  const edited=buildPlanSvg(floorplan({fixtures:[{...f,depth:.6}],zones:[]}));expect(edited).toContain('data-mehx-reference-status="needs-review"');expect(edited).not.toContain('data-mehx-closed-reference-d-mm="632"');
 });
+
+it('Daikin static closed wall marks and explicit installed/open source-only metadata; old generic unchanged',()=>{
+ const f:Fixture={...fixture,id:'daikin',name:'F40ZTEP-W',kind:'aircon',manufacturer:'ダイキン工業',model:'F40ZTEP-W',shapeKey:'aircon-wall-closed-rounded',assetPresetId:'daikin-f40ztep-w-indoor-closed',placementMode:'wall',width:.77,depth:.233,height:.285,x:1,y:1,rotation:0,phase:'new'};
+ const d=floorplan({fixtures:[f],zones:[]}),before=JSON.stringify(d),svg=buildPlanSvg(d);
+ expect(svg).toContain('data-daikin-closed-reference-status="valid" data-daikin-closed-body-d-mm="233" data-daikin-installed-reference-d-mm="235" data-daikin-open-reference-d-mm="414" data-daikin-actual-fixing-status="unverified"');
+ expect(JSON.stringify(d)).toBe(before);
+ const old=buildPlanSvg(floorplan({fixtures:[{...f,assetPresetId:'daikin-e-series-f40ztep',shapeKey:'aircon-wall'}],zones:[]}));expect(old).not.toContain('fixture-daikin-');expect(old).not.toContain('data-daikin-closed-reference-status');
+ const edited=buildPlanSvg(floorplan({fixtures:[{...f,depth:.235}],zones:[]}));expect(edited).toContain('data-daikin-closed-reference-status="needs-review"');expect(edited).not.toContain('data-daikin-closed-body-d-mm="233"');
+});
