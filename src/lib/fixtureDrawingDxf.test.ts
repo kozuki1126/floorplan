@@ -264,3 +264,11 @@ it('ZAP A25706 true standalone CAD 925x515, nominal 900x450 and base110 source o
  expect(shapes(all,'equipment-reference-zap-grid','front')).toHaveLength(12);expect(shapes(all,'equipment-reference-zap-base','front')).toHaveLength(4);expect(raw).toContain('ZAP_A25706_STANDALONE_W_MM=925');expect(raw).toContain('ZAP_A25706_CATALOGUE_D_MM=450');expect(raw).toContain('ZAP_A25706_BASE_FL_MM=110');expect(raw).toContain('ZAP_A25706_UPPER_SHELVES=EXCLUDED');
  expect(entities(buildEquipmentDrawingDxf(d,'legacy')).filter(e=>v(e,8)?.startsWith('EQ_REF_'))).toHaveLength(0);expect(JSON.stringify(d)).toBe(before);
 });
+
+it('AGV-G390X exact native CAD depth474.5 and D460 nominal layer',()=>{
+ const f:Fixture={...bs2,id:'agv',name:'AGV-G390X',kind:'fridge',manufacturer:'ＳＤＲＳ',model:'AGV-G390X',assetPresetId:'sdrs-agvg390x-handle4745',shapeKey:'showcase-three-glass-mirror-closed',width:.423,depth:.4745,height:1.378,placementMode:'floor'};
+ const d=make([f,{...f,id:'legacy',assetPresetId:'sanden-agv90x',shapeKey:'showcase-glass',manufacturer:'サンデン',model:'AGV-90X-E',depth:.475}]),before=JSON.stringify(d),raw=buildEquipmentDrawingDxf(d,f.id),all=entities(raw);
+ expect(extent(all.filter(e=>layer(e,'EQ_ENV_FRONT')))).toEqual({x:0,y:0,w:423,h:1378});expect(extent(all.filter(e=>layer(e,'EQ_ENV_TOP'))).h).toBeCloseTo(474.5,7);expect(extent(all.filter(e=>layer(e,'EQ_NOM_TOP'))).h).toBeCloseTo(460,7);
+ expect(shapes(all,'equipment-reference-agv-shelf','front')).toHaveLength(4);expect(raw).toContain('AGV_BODY_D_MM=460');expect(raw).toContain('AGV_CLOSED_D_MM=474.5');expect(raw).toContain('AGV_HANDLE_PROJECTION_MM=14.5');expect(raw).toContain('AGV_INTERIOR_D_MM=418.5');
+ expect(entities(buildEquipmentDrawingDxf(d,'legacy')).filter(e=>v(e,8)?.startsWith('EQ_REF_'))).toHaveLength(0);expect(JSON.stringify(d)).toBe(before);
+});

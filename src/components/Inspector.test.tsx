@@ -220,3 +220,7 @@ it('TRE standard worktop differs from full backguard H1000 with source depth but
 it('ZAP A25706 catalog shows standalone actual dimensions, supplied base only, old catalog generic',()=>{
  const fresh=catalogModelAvailability('zap-a25706-single-mesh-925515'),old=catalogModelAvailability('zap-gondola-900-450-1200');expect(fresh.detail).toContain('925×515×1200mm');expect(fresh.detail).toContain('呼称900×450mm');expect(fresh.detail).toContain('基台FL110mm');expect(fresh.detail).toContain('上段棚・フック別売');expect(fresh.detail).toContain('独自参考形状');expect(old.label).not.toContain('内蔵実寸3D');
 });
+
+it('AGV-G390X closed depth 474.5 exact and 3-pane appearance separate from old generic',()=>{
+ const fresh=catalogModelAvailability('sdrs-agvg390x-handle4745'),old=catalogModelAvailability('sanden-agv90x');expect(fresh.detail).toContain('423×460×1378mm');expect(fresh.detail).toContain('取手14.5mm込みD474.5mm');expect(fresh.detail).toContain('網棚317×367mm×4');expect(fresh.detail).toContain('三面ガラス');expect(fresh.detail).toContain('光学');expect(old.label).not.toContain('内蔵実寸3D');
+});

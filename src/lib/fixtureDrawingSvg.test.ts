@@ -381,3 +381,13 @@ it('ZAP A25706 true standalone envelope and catalogue nominal distinct; base110 
   const c=parseSvg(buildEquipmentDrawingSvg(doc([control]),f.id));expect(metadata(c).reference).toBeNull();expect(find(c,'equipment-reference-lines')).toHaveLength(0);
  }
 });
+
+it('AGV-G390X half-mm closed envelope D474.5, nominal body460, no old detail',()=>{
+ const f:Fixture={...bs2,id:'agv',name:'AGV-G390X',kind:'fridge',manufacturer:'ＳＤＲＳ',model:'AGV-G390X',assetPresetId:'sdrs-agvg390x-handle4745',shapeKey:'showcase-three-glass-mirror-closed',placementMode:'floor',width:.423,depth:.4745,height:1.378,phase:'new'};
+ const d=doc([f]),before=JSON.stringify(d),root=parseSvg(buildEquipmentDrawingSvg(d,f.id)),m=metadata(root);
+ expect(m.scaleDenominator).toBe(20);expect(m.registeredDimensionsMm).toEqual({width:423,depth:474.5,height:1378});expect(m.manufacturerNominalDimensionsMm.depth).toBe(460);expect(m.fixedReferenceEnvelopeDimensionsMm.depth).toBe(474.5);expect(m.manufacturerNominalDetailsMm.interiorMm).toEqual([380,418.5,825]);expect(m.manufacturerNominalDetailsMm.fourShelfEffectiveMm).toEqual([317,367]);expect(m.manufacturerNominalDetailsMm.frontOpeningMm).toEqual([349,785]);expect(m.manufacturerNominalDetailsMm.lowerUnitHeightMm).toBe(510);expect(m.topSupport).toBe(false);expect(m.reference.nearSha256).toMatch(/^908dcfc0/);
+ expect(find(root,'equipment-agv-nominal-body')).toHaveLength(2);expect(find(root,'equipment-reference-agv-shelf')).toHaveLength(8);expect(find(root,'equipment-reference-agv-opaque-rear')).toHaveLength(1);expect(JSON.stringify(d)).toBe(before);
+ for(const control of [{...f,assetPresetId:'sanden-agv90x',shapeKey:'showcase-glass' as const,manufacturer:'サンデン',model:'AGV-90X-E',depth:.475},{...f,depth:.4746},{...f,placementMode:'wall' as const},{...f,fixtureTypeId:'unknown'}]){
+  const c=parseSvg(buildEquipmentDrawingSvg(doc([control]),f.id));expect(metadata(c).reference).toBeNull();expect(find(c,'equipment-reference-lines')).toHaveLength(0);
+ }
+});

@@ -9860,3 +9860,54 @@ describe('ZAP A25706 exact single starter open mesh base-only native admission',
   const old:Fixture={...fixture,assetPresetId:'zap-gondola-900-450-1200',shapeKey:'shelf-gondola',manufacturer:'ZAP / 店舗什器カタログ',model:'W900 D450 H1200',width:.9,depth:.45};expect(fastBuiltinFixtureImportRequests([old],[type()],[near()],'active')).toHaveLength(0);
  });
 });
+
+describe('AGV-G390X strict three-pane closed D474.5 scope and exact floor native admission',()=>{
+ const preset='sdrs-agvg390x-handle4745',project=createDefaultProject('retail'),levels:Level[]=[{id:'active',name:'Upper',elevation:4.0005,height:3.2,locked:false}];
+ const fixture:Fixture={...createFixture('fridge',1,1,'active'),id:'agv',name:'agv',x:1,y:1,width:.423,depth:.4745,height:1.378,rotation:0,placementMode:'floor',assetPresetId:preset,shapeKey:'showcase-three-glass-mirror-closed',manufacturer:'ＳＤＲＳ',model:'AGV-G390X',fixtureTypeId:'agv-type'};
+ const near=()=>builtinAssetForPreset(preset,'near','0.1.2')!;
+ const type=():FixtureTypeDefinition=>({id:'agv-type',name:'AGV-G390X closed static three-pane',width:.423,depth:.4745,height:1.378,assetModelId:near().id,frontClearance:0,sideClearance:0,utilities:[]});
+ const bad:Partial<Fixture>[]=[{assetPresetId:'sanden-agv90x'},{shapeKey:'showcase-glass'},{manufacturer:'other'},{model:'spoof'},{kind:'custom'},{height:1.3785},{depth:.46},{depth:.475},{width:.424},{placementMode:undefined},{placementMode:'surface'},{supportFixtureId:'fake'},{hostWallId:'fake'},{hostWallSide:1},{phase:'demolish'},{levelId:'other'}];
+ it('admits exact fractional nominal D474.5 only and has no fake glass in measuring proxy',()=>{
+  expect(fastBuiltinFixtureImportRequests([fixture],[type()],[near()],'active')[0]?.asset?.storageKey).toBe(builtinAssetForPreset(preset,'far','0.1.2')?.storageKey);
+  for(const patch of bad)expect(fastBuiltinFixtureImportRequests([{...fixture,...patch}],[type()],[near()],'active')).toEqual([]);
+  const batch=createFastFixtureBatch([fixture],project),mesh=batch.getObjectByName('Fixture_FastBatch_Bodies_showcase-three-glass-mirror-closed') as THREE.InstancedMesh;
+  expect(mesh.count).toBe(1);for(let i=0;i<3;i++){expect(mesh.geometry.boundingBox!.min.getComponent(i)).toBeCloseTo(-.5,5);expect(mesh.geometry.boundingBox!.max.getComponent(i)).toBeCloseTo(.5,5);}
+  const local=new THREE.Mesh(mesh.geometry,new THREE.MeshBasicMaterial({side:THREE.DoubleSide}));local.updateMatrixWorld(true);
+  const front=new THREE.Raycaster(new THREE.Vector3(0,900/1378-.5,-1),new THREE.Vector3(0,0,1)).intersectObject(local)[0];expect(front.point.z*474.5).toBeCloseTo(208.75,3);
+  local.material.dispose();disposeTree(batch);
+ });
+ it('exact Near/Far RGBA glass and opaque satin rear; preserves half-mm metadata and retained FL',async()=>{
+  for(const [lod,tri,bytes,sha]of [['near',2192,122228,'908dcfc0187ffbc695918d0c13ef68b3f09372751763903cc83d7e47c9e152f0'],['far',500,32380,'2d1551d732a7d7f9745045d09bc2664dfa74e222727cb34b2834502aa9f0a5ba']]as const){
+   const asset=builtinAssetForPreset(preset,lod,'0.1.2')!,buf=await(await getBuiltinAssetBlob(asset.storageKey))!.arrayBuffer();expect(buf.byteLength).toBe(bytes);expect((await authenticateVerifiedNativeAsset(buf))?.sha256).toBe(sha);
+   const source=await parseImportedGltfBuffer(buf);
+   for(const patch of bad)expect(()=>createImportedFixtureRoot(source,{...fixture,...patch},type(),asset,project,levels,[{...fixture,...patch}],[])).toThrow('AGV-G390X');
+   const imported=createImportedFixtureRoot(source,fixture,type(),asset,project,levels,[fixture],[]);
+   expect(imported.userData).toMatchObject({importedAssetDeviceState:'off',importedAssetDoorState:'closed',importedAssetReferenceBodyDepthMm:460,importedAssetClosedHandleProjectionMm:14.5,importedAssetReferenceInteriorEnvelopeMm:{width:380,depth:418.5,height:825},importedAssetMirrorStatus:'opaque-satin-visual-reference-unverified',importedAssetOpticalStatus:'illustrative-unverified',importedAssetSupportSurfaceStatus:'excluded-reference-only',importedAssetWorldBaseElevationMm:4000.5,importedAssetUniformScaleMicrounits:1000000,importedAssetRenderedTriangleCount:tri,importedAssetSourceBoundsMm:{minX:-211.5,minY:0,minZ:-237.25,maxX:211.5,maxY:1378,maxZ:237.25},importedAssetSourceSizeMm:{width:423,depth:474.5,height:1378},importedAssetTargetEnvelopeMm:{width:423,depth:474.5,height:1378},importedAssetFittedSizeMm:{width:423,depth:474.5,height:1378}});
+   const world=new THREE.Box3().setFromObject(imported);expect(world.min.y).toBeCloseTo(4.0005,6);expect(world.max.y).toBeCloseTo(5.3785,6);
+   const meshes:THREE.Mesh[]=[];imported.traverse(o=>{expect(o).not.toBeInstanceOf(THREE.Light);if(o instanceof THREE.Mesh)meshes.push(o);});expect(meshes).toHaveLength(4);
+   const glass=meshes.find(m=>(m.material as THREE.Material).transparent)!;const rear=meshes.find(m=>(m.material as THREE.Material).name==='Satin stainless rear mirror visual reference')!;const g=glass.geometry.getAttribute('color');
+   expect(g.itemSize).toBe(4);expect(g.array).toBeInstanceOf(Uint16Array);expect(g.normalized).toBe(true);expect(g.count).toBe(72);
+   expect(glass.castShadow).toBe(false);expect(glass.receiveShadow).toBe(false);expect((glass.material as THREE.Material).side).toBe(THREE.FrontSide);expect((glass.material as THREE.Material).depthWrite).toBe(false);
+   expect((rear.material as THREE.Material).transparent).toBe(false);expect(rear.geometry.getAttribute('color')).toBeUndefined();
+   if(lod==='far'){
+    const a=g.array[3];g.array[3]=0;expect(()=>prepareFastBuiltinPreview(imported)).toThrow('AGV exact RGBA');g.array[3]=a;
+    const mat=rear.material as THREE.MeshStandardMaterial;mat.emissive.setRGB(.1,.1,.1);expect(()=>prepareFastBuiltinPreview(imported)).toThrow('AGV exact opaque');mat.emissive.setRGB(0,0,0);
+    prepareFastBuiltinPreview(imported);expect(imported.userData).toMatchObject({fastBuiltinDraws:4,fastBuiltinRenderTriangles:500,fastBuiltinTransparentMeshes:1});
+    expect(glass.material).toBeInstanceOf(THREE.MeshStandardMaterial);expect(glass.geometry.getAttribute('color')).toBe(g);expect(rear.material).toBeInstanceOf(THREE.MeshLambertMaterial);
+    for(const x of meshes)expect((x.material as THREE.MeshStandardMaterial).emissive.getHex()).toBe(0);
+   }else{const modelRoot=new THREE.Group(),level=levelRoot('active',4.0005),proxy=new THREE.Group();proxy.name='Fixture_Proxy_agv';proxy.userData={selectableType:'fixture',selectableId:fixture.id};proxy.add(new THREE.Mesh(new THREE.BoxGeometry(.423,1.378,.4745),new THREE.MeshBasicMaterial()));level.add(proxy);modelRoot.add(level,imported);
+    const moved={...fixture,x:1.5,rotation:30};const raised=[{...levels[0],elevation:4.1235}];
+    expect(updateRetainedFixtureTransforms(modelRoot,[moved],project,raised,[])).toBe(true);expect(imported.userData.importedAssetWorldBaseElevationMm).toBe(4123.5);expect(imported.userData.importedAssetFittedSizeMm.depth).toBe(474.5);
+    for(const patch of [{depth:.475},{model:'spoof'},{placementMode:'surface' as const},{supportFixtureId:'fake'}])expect(updateRetainedFixtureTransforms(modelRoot,[{...moved,...patch}],project,raised,[])).toBe(false);modelRoot.remove(imported);disposeTree(modelRoot);}
+   disposeTree(imported);disposeTree(source);
+  }
+ });
+ it('invalid dedicated exact closed inert box, old actual four-side generic stays native denied',()=>{
+  const policy=deriveRenderingPolicy({intent:'viewing',viewSettings:{...DEFAULT_VIEW_SETTINGS,template:'work',showShadows:false},fixtureCount:1,requestedLod:'detailed'});
+  for(const value of [{...fixture,height:1.3785},{...fixture,depth:.46},{...fixture,depth:.475},{...fixture,model:'spoof'},{...fixture,assetPresetId:'other'},{...fixture,placementMode:'surface' as const}]){
+   const model=new THREE.Group(),helper=new THREE.Group();buildStackedStoreModel(model,helper,project,levels,'active',[],[value],[],[],[],[],DEFAULT_MATERIALS,policy.effectiveViewSettings,'detailed',1,()=>new THREE.MeshStandardMaterial({color:'#fff'}),policy);
+   const check=(root:THREE.Group)=>{const node=root.getObjectByName('Fixture_agv')!;const meshes:THREE.Mesh[]=[];node.traverse(o=>{expect(o).not.toBeInstanceOf(THREE.Light);if(o instanceof THREE.Mesh)meshes.push(o);});expect(meshes).toHaveLength(1);expect((meshes[0].material as THREE.MeshStandardMaterial).emissive.getHex()).toBe(0);const size=new THREE.Box3().setFromObject(node).getSize(new THREE.Vector3());expect(size.x).toBeCloseTo(value.width,6);expect(size.y).toBeCloseTo(value.height!,6);expect(size.z).toBeCloseTo(value.depth,6);};check(model);const staged=createGlbExportStaging(model,createLevelPresentationState());check(staged.root);staged.dispose();disposeTree(model);disposeTree(helper);
+  }
+  const old:Fixture={...fixture,assetPresetId:'sanden-agv90x',shapeKey:'showcase-glass',depth:.46};expect(fastBuiltinFixtureImportRequests([old],[type()],[near()],'active')).toHaveLength(0);
+ });
+});

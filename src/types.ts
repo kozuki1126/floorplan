@@ -398,6 +398,7 @@ export type FixtureShapeKey =
   | 'shelf-gondola'
   | 'gondola-single-two-shelves'
   | 'gondola-single-mesh-base'
+  | 'showcase-three-glass-mirror-closed'
   | 'shelf-glass'
   | 'lateral-glass-showcase-closed'
   | 'aircon-cassette'

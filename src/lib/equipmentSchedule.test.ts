@@ -163,3 +163,11 @@ it('SS-U1 exact H657.5 is eligible for native decimal schedule cell',()=>{
  expect(entry.lines[3]).toBe('登録寸法 W237 × D200 × H657.5 mm');
  const matches=pages.flat().flatMap(row=>row.cells).map(c=>equipmentNativeCellText(entry,c));expect(matches).toContain(entry.lines[3]);
 });
+
+it('AGV-G390X native selectable registered D474.5 includes decimal rather than rounded 475',()=>{
+ const d=makeDocument(createDefaultProject('retail'),[],[],[]),level=d.levels[0]!;
+ const f:Fixture={id:'agv',name:'AGV-G390X',kind:'fridge',manufacturer:'ＳＤＲＳ',model:'AGV-G390X',assetPresetId:'sdrs-agvg390x-handle4745',shapeKey:'showcase-three-glass-mirror-closed',levelId:level.id,x:1,y:1,width:.423,depth:.4745,height:1.378,rotation:0,color:'#888',locked:false,placementMode:'floor'};
+ d.fixtures=[f];const entry=equipmentScheduleEntries(d)[0]!;expect(entry.lines[3]).toBe('登録寸法 W423 × D474.5 × H1378 mm');
+ const cell=paginateEquipmentTable([entry],s=>Array.from(s).length,1120,40,32).flat().flatMap(r=>r.cells).find(c=>c.sourceIndex===3)!;
+ expect(equipmentNativeCellText(entry,cell)).toBe(entry.lines[3]);
+});

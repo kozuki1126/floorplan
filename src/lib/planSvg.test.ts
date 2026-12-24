@@ -2159,3 +2159,11 @@ it('ZAP A25706 standalone base-only plan, no optional shelf positions and no old
  }
  const old=buildPlanSvg(floorplan({fixtures:[{...f,assetPresetId:'zap-gondola-900-450-1200',shapeKey:'shelf-gondola',manufacturer:'ZAP / 店舗什器カタログ',model:'W900 D450 H1200',width:.9,depth:.45}],zones:[]}));expect(old).not.toContain('fixture-zap-stage-reference');expect(old).not.toContain('data-zap-a25706-reference-status');
 });
+
+it('AGV-G390X closed 474.5 visual projection exact, old 475 and edited 474.6 distinct',()=>{
+ const f:Fixture={...fixture,id:'agv',name:'AGV-G390X',kind:'fridge',manufacturer:'ＳＤＲＳ',model:'AGV-G390X',shapeKey:'showcase-three-glass-mirror-closed',assetPresetId:'sdrs-agvg390x-handle4745',placementMode:'floor',width:.423,depth:.4745,height:1.378,x:1,y:1,rotation:30,phase:'new'};
+ const d=floorplan({fixtures:[f],zones:[]}),before=JSON.stringify(d),svg=buildPlanSvg(d);
+ expect(svg).toContain('data-registered-depth-mm="474.5"');expect(svg).toContain('data-agv-reference-status="valid" data-agv-body-d-mm="460" data-agv-closed-d-mm="474.5" data-agv-handle-projection-mm="14.5" data-agv-glass-sides="3" data-agv-top-support="unverified"');expect(svg.match(/data-role="fixture-agv-glass-reference"/g)).toHaveLength(3);expect(svg).toContain('data-role="fixture-agv-opaque-rear-reference" data-reference-kind="independent-projection-not-optical"');expect(JSON.stringify(d)).toBe(before);
+ const edited=buildPlanSvg(floorplan({fixtures:[{...f,depth:.4746}],zones:[]}));expect(edited).toContain('data-registered-depth-mm="474.6"');expect(edited).not.toContain('fixture-agv-body-reference');expect(edited).toContain('data-agv-reference-status="needs-review"');
+ const old=buildPlanSvg(floorplan({fixtures:[{...f,assetPresetId:'sanden-agv90x',shapeKey:'showcase-glass',manufacturer:'サンデン',model:'AGV-90X-E',depth:.475}],zones:[]}));expect(old).toContain('data-registered-depth-mm="475"');expect(old).not.toContain('fixture-agv-body-reference');expect(old).not.toContain('data-agv-reference-status');
+});

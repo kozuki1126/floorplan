@@ -14,7 +14,8 @@ import { byfpPlanMarks } from '../lib/byfpPlanSymbol';
 import { vedboPlanMarks } from '../lib/vedboPlanSymbol';
 import { fosSinglePlanMarks } from '../lib/fosSinglePlanSymbol';
 import { zapA25706PlanMarks } from '../lib/zapA25706PlanSymbol';
-import { zapA25706Nominal } from '../lib/fixturePlacement';
+import { agvPlanMarks } from '../lib/agvPlanSymbol';
+import { zapA25706Nominal, agvG390xNominal } from '../lib/fixturePlacement';
 import { frbcClosedPlanMarks } from '../lib/frbcClosedPlanSymbol';
 import { bsm126rPlanMarks } from '../lib/bsm126rPlanSymbol';
 import { daikinClosedWallPlanMarks } from '../lib/daikinClosedWallPlanSymbol';
@@ -4202,6 +4203,16 @@ function FixturePlanSymbol({ fixture, scale }: { fixture: Fixture; scale: number
     const {back}=billyPlanMarks(cx,cy,width,depth);
     return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
       <line data-role="fixture-billy-back-reference" data-reference-kind="independent-rear-board-not-anchor" {...back} strokeDasharray={`${3/scale} ${2/scale}`}/>
+    </g>;
+  }
+  if(symbol==='showcase-three-glass-mirror-closed'&&agvG390xNominal(fixture)){
+    const {body,handleStrip,handle,glass,mirror}=agvPlanMarks(cx,cy,width,depth);
+    return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
+      <rect data-role="fixture-agv-body-reference" {...body}/>
+      <rect data-role="fixture-agv-handle-exclusion-reference" data-reference-kind="not-support-plane" {...handleStrip} strokeDasharray={`${3/scale} ${2/scale}`}/>
+      <line data-role="fixture-agv-handle-reference" {...handle}/>
+      {glass.map((line,i)=><line key={i} data-role="fixture-agv-glass-reference" data-reference-kind="independent-projection" {...line}/>)}
+      <line data-role="fixture-agv-opaque-rear-reference" data-reference-kind="independent-projection-not-optical" {...mirror}/>
     </g>;
   }
   if(symbol==='gondola-single-mesh-base'&&zapA25706Nominal(fixture)){

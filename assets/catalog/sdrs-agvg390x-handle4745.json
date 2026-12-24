@@ -1,0 +1,255 @@
+{
+  "assetId": "sdrs-agvg390x-handle4745",
+  "revision": "0.1.2",
+  "shapeKey": "showcase-three-glass-mirror-closed",
+  "maker": "ＳＤＲＳ",
+  "model": "AGV-G390X",
+  "nominalMm": [
+    423,
+    474.5,
+    1378
+  ],
+  "nominalBodyMm": [
+    423,
+    460,
+    1378
+  ],
+  "frontHandleProjectionMm": 14.5,
+  "interiorMm": [
+    380,
+    418.5,
+    825
+  ],
+  "placementMode": "floor",
+  "supportSurface": false,
+  "fidelity": {
+    "appearance": "Independent static white three glass closed showcase, opaque satin mirror rear visual cue, 4 actual wire shelves. Approx components and adjustable shelf pose. OFF, no refrigeration or optical certification."
+  },
+  "qaTargets": {
+    "lodTriangles": {
+      "near": 12000,
+      "mid": 3000,
+      "far": 500
+    }
+  },
+  "sourceFacts": {
+    "model": "AGV-G390X",
+    "makerCurrent": "SDRS",
+    "makerDrawing2020": "サンデン・リテールシステム",
+    "identity": "Three-side glass, opaque stainless mirror rear. Not old AGV-90X-E four-sided glass. Existing sanden-agv90x remains independent.",
+    "sourceUrls": [
+      {
+        "url": "https://www.sdrs.inc/product/showcase/sprati0000000al4-att/AGV-G390X.pdf",
+        "facts": "Manufacturer drawing RQF-ED-0074-01, 2020-04-23, exact name. W423 D460+14.5 front handle =474.5 closed H1378. Inner W380 D418.5 H825. Lower unit reference H510, front door H833, top front cap H35, side upper H828. Front opening W349 H785. Four shelves effective W317 D367, bottom W316 D367. Caster pitch350×342, body front78/rear40 offset. Actual open door span D851.5 reference only, maximum 160 degree, no swing modeled. No lighting."
+      },
+      {
+        "url": "https://www.sdrs.inc/product/showcase/vertical.html",
+        "facts": "Current product exact AGV-G390X, listed rounded W423 D475 H1378, 5 stages with 4 removable shelves and casters. 3 glass sides. Exact drawing takes precedence for half-mm D."
+      },
+      {
+        "url": "https://www.sdrs.inc/product/sprati00000023d7-att/SDRS_catalog#page=15",
+        "facts": "2026 catalogue B-7 exact AGV-G390X product photo, white slim cabinet, 3 glass sides, lower white equipment base; catalogue D474 rounding. No OEM photo copied."
+      },
+      {
+        "url": "https://www.sdrs.inc/product/showcase/qiaskd0000002vu8-att/AGV-G390Xser.pdf#page=7",
+        "facts": "Exact AGV-G390X parts image, rear stainless mirror, front handle, side louvers, caster/adjuster. Facts only, not reproduced manual."
+      },
+      {
+        "url": "https://www.sdrs.inc/product/showcase/manual.html",
+        "facts": "Manufacturer name changed to SDRS on 2026-04-01."
+      }
+    ],
+    "modelingScope": {
+      "envelopeMm": [
+        423,
+        474.5,
+        1378
+      ],
+      "bodyMm": [
+        423,
+        460,
+        1378
+      ],
+      "frontHandleProjectionMm": 14.5,
+      "closedPose": true,
+      "floorOnly": true,
+      "supportSurface": false,
+      "interiorMm": [
+        380,
+        418.5,
+        825
+      ],
+      "fourShelfEffectivePlanMm": [
+        317,
+        367
+      ],
+      "baseEffectivePlanMm": [
+        316,
+        367
+      ],
+      "casterPitchMm": [
+        350,
+        342
+      ],
+      "sourceBodyFrontY": -222.75,
+      "sourceBodyRearY": 237.25,
+      "frontHandleY": -237.25,
+      "casterCentersX": [
+        -175,
+        175
+      ],
+      "casterCentersY": [
+        -144.75,
+        197.25
+      ],
+      "shelfReferenceTopFLApprox": [
+        680,
+        840,
+        1000,
+        1160
+      ],
+      "appearanceOnly": "White casing, opaque rear stainless mirror cue (no true optical certification), 3 static glass panes with face/edge alpha, 4 actual open mesh shelf decks, empty, OFF, no LED or labels. Component pane thickness and shelf position approximate. v0.1.2 white coated wire material, approximate side shelf visual connection tabs and brighter opaque satin rear are independent appearance choices, exact rail placement and physical support unverified."
+    },
+    "limits": "No cooling, electrical, airflow, drainage, lock, caster dynamics, load, assembly, optical or installation/safety/JIS certification. Optional flip door not modeled. No source drawing/photo/texture/logo or manual copied."
+  },
+  "limits": [
+    "Original closed pose, no source media/CAD copied. No cooling, lock, glass optical, electrical, airflow, caster dynamic, load, installation, safety or JIS certification. Old four-sided AGV-90X-E generic stays separate."
+  ],
+  "additionalArchiveProofs": {
+    "source-facts.json": "67de1d831c4ab16a6a0116b06def752d2baf0cf04df089ae7176bf0b3cac2273",
+    "validation.json": "d091d38e57bccf89db653f004fa660e7a4457bf5e54a880aa993483d1e79e105",
+    "strict-validation.json": "1c92a50bce663c82df4c41fd2d4535f7bce14b6a45a43bc0ea3e393723dec96a",
+    "geometry-validation.json": "51d32581642d39aaac7de349efa0775ae1eb2db3655e45c40b53ed078259227a",
+    "outer-plane-overlap.json": "8d1f19febca9107cab6b2403084b85e60c10c8b109a63944dc6eff9252d0738e",
+    "review-four.jpg": "c37b56f7011cacac6d9871be9e50f53df1e6f209f85ed881e01ffdcd47e701b4",
+    "review-ab.jpg": "3698a693e5f76b2d18a3f2b50838f03f5295fa7c046bb61708feef94b6f9141e",
+    "visual-review.json": "79ecf5fe6f31bd53b1910d92d7dc6ec26ef47f1292aa682a1cd637925b92e136"
+  },
+  "dimensionsMm": {
+    "width": 423,
+    "depth": 474.5,
+    "height": 1378
+  },
+  "manufacturer": "ＳＤＲＳ",
+  "presetManufacturer": "ＳＤＲＳ",
+  "catalogContract": {
+    "presetId": "sdrs-agvg390x-handle4745",
+    "kind": "fridge",
+    "category": "refrigeration",
+    "shapeKey": "showcase-three-glass-mirror-closed",
+    "placementMode": "floor",
+    "closedEnvelopeMm": [
+      423,
+      474.5,
+      1378
+    ],
+    "bodyEnvelopeMm": [
+      423,
+      460,
+      1378
+    ],
+    "fixedHandleProjectionMm": 14.5,
+    "nominalDepthRoundedSourceMm": [
+      474,
+      475
+    ],
+    "interiorMm": [
+      380,
+      418.5,
+      825
+    ],
+    "shelfEffectiveMm": [
+      317,
+      367
+    ],
+    "shelfCount": 4,
+    "glassPaneCount": 3,
+    "opaqueRearReference": true,
+    "actualOpticsNotCertified": true,
+    "supportSurface": false,
+    "ownSurfaceSupport": false,
+    "upperSupport": false,
+    "legacyPresetId": "sanden-agv90x",
+    "legacy423x475x1378Unchanged": true
+  },
+  "sourceArchive": {
+    "path": "assets/pilots/sdrs-agvg390x-handle4745-v0.1.2-candidate.zip",
+    "bytes": 624820,
+    "sha256": "12f70e75d9e7c87e6365c75f09bf876ffaf700f9832a97501bc5b94441a451ff",
+    "revision": "0.1.2"
+  },
+  "release": "not released",
+  "runtimeEvidence": {
+    "snapshotIndexSha256": "7d02ca87760589ed42e76495eae1e7c71cb4f94dbb40f185ab5ab90ba0a5506d",
+    "sourceManifestBeforeAfterSha256": "d2ed4a444ebe316edc78f0d840a3653a7f60f3905ee7f59463b8c4cae283b224",
+    "suiteSummary": "143 files / 2256 passed / 0 failed; docs167/0, duration79.16s; final suite SHA0cfd80aaf359be23b0316825f03514a32e46c89894ef341a23686dfabe178b46",
+    "renderer": {
+      "environment": "VM software WebGL only; no physical GPU or optical/equipment certification",
+      "isolatedNative": 1,
+      "farTriangles": 500,
+      "farDraws": 4,
+      "farBytes": 32380,
+      "isolatedRawChecks": "25/25",
+      "isolatedGlb": {
+        "bytes": 897452,
+        "sha256": "426875dcbba4fc3ffb111017a7a55e37393f2ec4bbcd4880eaeb63d22c8b10a9"
+      },
+      "isolatedRaw": "Far500/4, Near2192/4, exact source/target/fitted D474.5 and local ±237.25; 36 transparent triangles and exact Uint16 RGBA bytes, three glass inner rays, opaque rear, four wire shelves317×367 and 36 wire/36 clear gap perLOD, body460+handle14.5. No texture, emission or light. 64 actual frames and JSON exact. Front dark but wire shelves visible; no optical certification.",
+      "fullNative": 12,
+      "fullTriangles": 4544,
+      "fullDraws": 42,
+      "fullBytes": 306444,
+      "fullRawChecks": "26/26",
+      "fullGlb": {
+        "bytes": 10094908,
+        "sha256": "6d1c063968957c15f953e00852b76e65b0241c04055a3ba710a2e3269f2bb5eb"
+      },
+      "fullRaw": "All Near, native12 and transparent2 (AGV+EPD), GL0, exact D474.5, three panes, protected BYFP/EPD/ZAP/SSU/TRE/BW/FT; JSON exact.",
+      "invalidNative": 0,
+      "invalidRawChecks": "5/5",
+      "invalidGlb": {
+        "bytes": 1828268,
+        "sha256": "9c981e48cfeb0b527e8b365a5badb5c3a7f03087310f0a234fcabdda7d090421"
+      },
+      "invalidRaw": "Old Sanden actual generic9draw, historical visual depth532.5 versus authored475 preserved; four new D474.6,D475,wrong wall mode, spoof exact inert box1 draw each no emission/light. JSON exact.",
+      "pairedNative": 2,
+      "pairedTriangles": 1000,
+      "pairedDraws": 8,
+      "pairedBytes": 64760,
+      "pairedRawChecks": "50/50",
+      "rawChecks": "106/106 (25 isolated,26 full,5 invalid,25+25 paired)",
+      "pairedGlb": {
+        "bytes": 901576,
+        "sha256": "8ed9fe0eed55b41a67b1b8bdbc4ebe75acf888b5c5f727c5dda0b1d5c6a56e00"
+      },
+      "pairedRaw": "Two physically nonoverlapping cases, first X[-1300,-877], second rotated30 X[-490.289,106.039], AABB gap386.711mm; overlapping on screen only, two glass objects, interiors visible and rear opaque. JSON exact; no optical certification."
+    },
+    "drawingSummary": "A3 native48/1:20 exact closed envelope D474.5, old D475 and edited D474.6 native24/generic, A4 selectable D474.5/474.6/475, CSV/plan/registered depth exact. Six R12 CAD re-save audit0; architecture metre CAD 0° negligible error, rotated30° edge max0.000819177mm before/after re-save (AGV-only precision 1e−6m, default old unchanged). Actual entire project ZIP 3,219,566 B SHA575e2faa4097b6d667cc0f641d7fc46417e432c9257aac411bf74c0752f637da 22 entries CRC pass including scene.glb and 3D-preview.png; summary and fixtures CSV exact 474.5/474.6/475/rotated474.5; input/output JSON exact, errors0. No formal JIS conformance.",
+    "evidenceFiles": {
+      "rendererCompact": "evidence/aaa-20261224-2105/agv-renderer-final-actual-compact.zip",
+      "crossformat": "evidence/aaa-20261224-2105/agv-jis-crossformat-actual.zip",
+      "nativePdf": "evidence/aaa-20261224-2105/agv-jis-native-pdf.zip",
+      "planSchedule": "evidence/aaa-20261224-2105/agv-jis-a3-a4-pdf.zip",
+      "legacyPdf": "evidence/aaa-20261224-2105/agv-jis-legacy-pdf.zip",
+      "editedPdf": "evidence/aaa-20261224-2105/agv-jis-edited-pdf.zip",
+      "projectZipProof": "evidence/aaa-20261224-2105/agv-project-zip-proof.zip",
+      "projectZipOriginal": "evidence/aaa-20261224-2105/agv-project-zip-original.zip",
+      "suite": "evidence/aaa-20261224-2105/full-suite-final.log",
+      "ui": "evidence/aaa-20261224-2105/agvg390x-ui-final-actual.zip"
+    },
+    "uiSummary": "Actual final24/24 errors0 same immutable, first21/24 due repeated harness expected generic wording instead of correct closed reference wording preserved; label-only correction rerun passes. Exact D474.5, D474.6/+0.1 and D475 nonmatch, geometric FL0–1378, old475 unchanged, 3 glass schematic/opaque rear, no support, rotation/Undo and 320/390, invalid 0.5mm input restores prior D474.5 and byte-identical JSON no mutation.",
+    "evidenceSha256": {
+      "rendererCompact": "950259c96e8e5593116f6530f9188fff4fcb8b57dc795f9059884b84b5b34b64",
+      "crossformat": "e5b4616e62f403dd22d7ed1fffb947cb1e21b7b88ec9bc02450ec0af8a017a71",
+      "nativePdf": "e4bacd77bfb5531f7e5c5fef9c46c19917f78e9f5c2b4294a774f3b1a2ed6e18",
+      "planSchedule": "9a9ed43997d945b149745d0aadad8d600831e8c5560916379170e9765140e807",
+      "legacyPdf": "f43607acc519e92b8868000752c46da879278eb5805514d0a10c0de7f02a4043",
+      "editedPdf": "67228f272e7d9fe68c9fdb2c92f6413aa713dd0103441a2ee4ed8c03a7cd35bf",
+      "projectZipProof": "aa301b94325471ca3ad7ba452a52f92cbfd3f9d7852e74c24561a52474cac0ef",
+      "projectZipOriginal": "575e2faa4097b6d667cc0f641d7fc46417e432c9257aac411bf74c0752f637da",
+      "suite": "0cfd80aaf359be23b0316825f03514a32e46c89894ef341a23686dfabe178b46",
+      "ui": "927656c63aed0ab7272ea1da01bab0523d5c66e2037b4411de14af06501400f8"
+    },
+    "ledgerSummary": "AGV frozen7d02ca87 actual ISO1/full12/invalid0/paired2 raw106/106, UI24/24 (first harness wording retained), native48 JIS/6 CAD audit0, rotated30 max0.000819177mm, project original ZIP22 CRC all exact, 143/2256/0. evidence/aaa-20261224-2105/agv-renderer-final-actual-compact.zip; evidence/aaa-20261224-2105/agv-jis-crossformat-actual.zip; evidence/aaa-20261224-2105/agv-jis-native-pdf.zip; evidence/aaa-20261224-2105/agv-jis-a3-a4-pdf.zip; evidence/aaa-20261224-2105/agv-jis-legacy-pdf.zip; evidence/aaa-20261224-2105/agv-jis-edited-pdf.zip; evidence/aaa-20261224-2105/agv-project-zip-proof.zip; evidence/aaa-20261224-2105/agv-project-zip-original.zip; evidence/aaa-20261224-2105/full-suite-final.log; evidence/aaa-20261224-2105/agvg390x-ui-final-actual.zip"
+  }
+}

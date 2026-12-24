@@ -46,3 +46,14 @@ it('admits only the reviewed SS-U1 fractional registry revision at exact declare
  expect(verifiedImportedFixtureScale(ssu,raw,{...envelope,height:.658})).toBeNull();
  expect(verifiedImportedFixtureScale(ssu,raw.clone().translate(new Vector3(.0001,0,0)),envelope)).toBeNull();
 });
+
+it('admits only the exact reviewed AGV fractional depth registry revision',()=>{
+ const agv={...manifest,presetId:'sdrs-agvg390x-handle4745',revision:'0.1.2',dimensionsMm:{width:423,depth:474.5,height:1378}};
+ const envelope={width:.423,depth:.4745,height:1.378},raw=new Box3(new Vector3(-.2115,0,-.23725),new Vector3(.2115,1.378,.23725));
+ expect(verifiedImportedFixtureScale(agv,raw,envelope)).toBe(1);
+ expect(verifiedImportedFixtureScale({...agv,presetId:'other'},raw,envelope)).toBeNull();
+ expect(verifiedImportedFixtureScale({...agv,revision:'0.0.0'},raw,envelope)).toBeNull();
+ expect(verifiedImportedFixtureScale({...agv,dimensionsMm:{...agv.dimensionsMm,depth:475}},raw,envelope)).toBeNull();
+ expect(verifiedImportedFixtureScale(agv,raw,{...envelope,depth:.475})).toBeNull();
+ expect(verifiedImportedFixtureScale(agv,raw.clone().translate(new Vector3(0,0,.0001)),envelope)).toBeNull();
+});

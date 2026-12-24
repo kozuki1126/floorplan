@@ -1886,3 +1886,9 @@ it('ZAP standalone base-only projection omits upper shelves and old/edited gener
  const markup=renderEditor(false,{fixtures:[f],initialScale:150});expect(markup.match(/data-role="fixture-zap-stage-reference"/g)).toHaveLength(1);expect(markup.match(/data-role="fixture-zap-price-rail-reference"/g)).toHaveLength(1);expect(markup.match(/data-role="fixture-zap-post-reference"/g)).toHaveLength(2);expect(markup.match(/data-role="fixture-zap-mesh-reference"/g)).toHaveLength(1);expect(markup).not.toContain('fixture-zap-upper');
  for(const g of [{...f,width:.9},{...f,assetPresetId:'zap-gondola-900-450-1200',shapeKey:'shelf-gondola' as const}])expect(renderEditor(false,{fixtures:[g],initialScale:150})).not.toContain('fixture-zap-stage-reference');
 });
+
+it('AGV exact 474.5 closed envelope exposes three schematic glass projections and one non-optical rear only',()=>{
+ const f:Fixture={...createFixture('fridge',2,3),id:'agv',assetPresetId:'sdrs-agvg390x-handle4745',shapeKey:'showcase-three-glass-mirror-closed',manufacturer:'ＳＤＲＳ',model:'AGV-G390X',width:.423,depth:.4745,height:1.378,x:2,y:3,rotation:30,placementMode:'floor'};
+ const markup=renderEditor(false,{fixtures:[f],initialScale:150});expect(markup.match(/data-role="fixture-agv-body-reference"/g)).toHaveLength(1);expect(markup.match(/data-role="fixture-agv-handle-exclusion-reference"/g)).toHaveLength(1);expect(markup.match(/data-role="fixture-agv-handle-reference"/g)).toHaveLength(1);expect(markup.match(/data-role="fixture-agv-glass-reference"/g)).toHaveLength(3);expect(markup.match(/data-role="fixture-agv-opaque-rear-reference"/g)).toHaveLength(1);
+ for(const g of [{...f,depth:.475},{...f,assetPresetId:'sanden-agv90x',shapeKey:'showcase-glass' as const}])expect(renderEditor(false,{fixtures:[g],initialScale:150})).not.toContain('fixture-agv-body-reference');
+});

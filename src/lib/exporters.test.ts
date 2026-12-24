@@ -1664,3 +1664,26 @@ it('ZAP A25706 standalone versus nominal and supplied base level across formats,
  const svg=await (await svgBlob(d)).text();expect(svg).toContain('data-zap-a25706-reference-status="valid"');expect(svg).toContain('data-zap-a25706-reference-status="needs-review"');
  const raw=await dxfBlob(d).text();expect(raw).toContain('ZAP_A25706_STANDALONE_W_MM=925');expect(raw).toContain('ZAP_A25706_CATALOGUE_D_MM=450');expect(raw).toContain('ZAP_A25706_BASE_FL_MM=110');expect(raw).toContain('ZAP_A25706_UPPER_SHELVES=EXCLUDED');expect(JSON.stringify(d)).toBe(before);
 });
+
+it('AGV-G390X precision depth474.5/474.6 and old475 across CSV/A4/SVG/native metre DXF',async()=>{
+ const d=makeDocument(createDefaultProject('retail'),[],[],[]),level=d.levels[0]!;
+ const f:Fixture={id:'agv',name:'AGV-G390X exact',kind:'fridge',manufacturer:'ＳＤＲＳ',model:'AGV-G390X',assetPresetId:'sdrs-agvg390x-handle4745',shapeKey:'showcase-three-glass-mirror-closed',levelId:level.id,x:1,y:1,width:.423,depth:.4745,height:1.378,rotation:0,color:'#888',locked:false,placementMode:'floor'};
+ const r={...f,id:'rotated',rotation:30,x:3},e={...f,id:'edited',depth:.4746,x:5},l={...f,id:'legacy',assetPresetId:'sanden-agv90x',shapeKey:'showcase-glass' as const,manufacturer:'サンデン',model:'AGV-90X-E',depth:.475,x:7};d.fixtures=[f,r,e,l];const before=JSON.stringify(d);const a=equipmentScheduleEntries(d);
+ expect(a[0]!.lines[3]).toContain('D474.5');expect(a[2]!.lines[3]).toContain('D474.6');expect(a[3]!.lines[3]).toContain('D475');expect(a[0]!.lines[5]).toContain('本体D460＋取手14.5＝閉時D474.5');expect(a[2]!.mountNeedsReview).toBe(true);expect(a[3]!.lines[5]).toBe('床置き');
+ const csv=(await fixturesCsvBlob(d).text()).replace(/^\uFEFF/,'').split('\r\n').map(l=>l.split(','));const i=(name:string)=>csv[0]!.indexOf(name);
+ expect([csv[1]!,csv[2]!,csv[3]!,csv[4]!].map(v=>v[i('奥行(mm)')])).toEqual(['474.5','474.5','474.6','475']);
+ const svg=await (await svgBlob(d)).text();expect(svg).toContain('data-registered-depth-mm="474.5"');expect(svg).toContain('data-registered-depth-mm="474.6"');expect(svg).toContain('data-registered-depth-mm="475"');
+ const raw=await dxfBlob(d).text();expect(raw).toContain('REG_D_MM=474.5');expect(raw).toContain('REG_D_MM=474.6');expect(raw).toContain('REG_D_MM=475');expect(raw).toContain('AGV_COORD_PRECISION_M=0.000001');expect(raw).toContain('AGV-G390X ROLE ONLY');
+ const lines=dxfLines(raw).filter(v=>v.layer==='FIXTURE');expect(lines).toHaveLength(16);
+ for(const [index,D] of [[0,474.5],[4,474.5],[8,474.6],[12,475]]){const lens=lines.slice(index,index+4).map(q=>Math.hypot(q.x2-q.x1,q.y2-q.y1)*1000).sort((a,b)=>a-b);expect(Math.abs(lens[0]!-423)).toBeLessThanOrEqual(.001);expect(Math.abs(lens[2]!-D)).toBeLessThanOrEqual(.001);}
+ const old=await dxfBlob({...d,fixtures:[l]}).text();expect(old).not.toContain('AGV-G390X ROLE ONLY');expect(old).not.toContain('AGV_COORD_PRECISION_M');expect(JSON.stringify(d)).toBe(before);
+});
+it('AGV-G390X project ZIP summary preserves precise D474.5 and edited474.6, legacy475',async()=>{
+ const d=makeDocument(createDefaultProject('retail'),[],[],[]),level=d.levels[0]!;
+ const f:Fixture={id:'agv',name:'AGV exact',kind:'fridge',manufacturer:'ＳＤＲＳ',model:'AGV-G390X',assetPresetId:'sdrs-agvg390x-handle4745',shapeKey:'showcase-three-glass-mirror-closed',levelId:level.id,x:1,y:1,width:.423,depth:.4745,height:1.378,rotation:0,color:'#888',locked:false,placementMode:'floor'};
+ d.fixtures=[f,{...f,id:'edited',name:'AGV edited',depth:.4746,x:3},{...f,id:'legacy',name:'AGV legacy',assetPresetId:'sanden-agv90x',shapeKey:'showcase-glass',manufacturer:'サンデン',model:'AGV-90X-E',depth:.475,x:5}];const before=JSON.stringify(d);
+ const raw=await zipBlob(d,{issues:[],score:100},null,null,{loadAssetBlob:async()=>null,renderPng:async()=>new Blob(['PNG'],{type:'image/png'}),renderDrawingPdf:async()=>new Blob(['A3'],{type:'application/pdf'}),renderPdf:async()=>new Blob(['PDF'],{type:'application/pdf'})});
+ const archive=await JSZip.loadAsync(await raw.arrayBuffer(),{checkCRC32:true}),summaryPath=Object.keys(archive.files).find(k=>k.endsWith('/summary.md'))!,csvPath=Object.keys(archive.files).find(k=>k.endsWith('/fixtures.csv'))!;
+ const summary=await archive.file(summaryPath)!.async('string'),csv=await archive.file(csvPath)!.async('string');for(const [name,D] of [['exact','474.5'],['edited','474.6'],['legacy','475']])expect(summary.split('\n').find(l=>l.startsWith('- AGV '+name+':'))).toContain('423×'+D+'×1378mm');
+ expect(csv).toContain(',474.5,');expect(csv).toContain(',474.6,');expect(csv).toContain(',475,');expect(JSON.stringify(d)).toBe(before);
+});
