@@ -1498,6 +1498,31 @@ describe('Editor2D selection affordances', () => {
 });
 
 
+describe('explicit plan overlap disclosure',()=>{
+  const parent={...createFixture('counter',4,4),id:'rft-underneath',levelId:'level_ground',width:1.2,depth:.476,rotation:0};
+  const child={...createFixture('custom',4,4),id:'qt-above',levelId:'level_ground',x:parent.x+.42,y:parent.y+.08,width:.359,depth:.28,height:.419,placementMode:'surface' as const,supportFixtureId:parent.id};
+  it('is a closed accessible disclosure in both editing and viewing without changing SVG paint order',()=>{
+    for(const readOnly of [false,true]){
+      const html=renderEditor(readOnly,{fixtures:[parent,child],selection:{type:'fixture',id:child.id}});
+      const button=html.match(/<button[^>]*aria-label="選択什器に重なる什器を選択"[^>]*>/)?.[0]??'';
+      expect(button).toContain('aria-expanded="false"');
+      const panelId=button.match(/aria-controls="([^"]+)"/)?.[1];
+      expect(panelId).toBeTruthy();
+      expect(html).toContain(`id="${panelId}" class="fixture-overlap-panel"`);
+      expect(html).toMatch(/role="region" aria-label="選択中の重なり什器" tabindex="-1" hidden=""/);
+      expect(html).not.toContain('data-overlap-candidate-id');
+      expect(html.indexOf('id="floorplan-editor-fixture-rft-underneath"')).toBeLessThan(html.indexOf('id="floorplan-editor-fixture-qt-above"'));
+    }
+  });
+  it('omits disclosure for no selection, multiple selection or hidden fixture layer',()=>{
+    const fixtures=[parent,child];
+    const a={type:'fixture' as const,id:child.id},b={type:'fixture' as const,id:parent.id};
+    expect(renderEditor(false,{fixtures,selection:null})).not.toContain('選択什器に重なる什器を選択');
+    expect(renderEditor(false,{fixtures,selection:a,selections:[a,b]})).not.toContain('選択什器に重なる什器を選択');
+    expect(renderEditor(false,{fixtures,selection:a,viewSettings:{...DEFAULT_VIEW_SETTINGS,layers:{...DEFAULT_VIEW_SETTINGS.layers,fixtures:false}}})).not.toContain('選択什器に重なる什器を選択');
+  });
+});
+
 describe('support-aware fixture paint order',()=>{
   it('paints reparented surface fixtures after their later-created support without changing entities',()=>{
     const parent={...createFixture('counter',4,4),id:'later-counter',width:1.8,depth:.6,rotation:0};

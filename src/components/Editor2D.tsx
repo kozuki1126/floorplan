@@ -1,6 +1,7 @@
 import { isTableOnlyFixture } from '../data/fixtures';
 import { fixturePlacementMode, coldWorktableDeckOverlay } from '../lib/fixturePlacement';
 import { orderedPlanFixtures } from '../lib/fixturePlanPaintOrder';
+import { planFixtureOverlapCandidates, type FixtureOverlapRelation } from '../lib/fixtureOverlapSelection';
 import { lateralShowcasePlanMarks } from '../lib/lateralShowcasePlanSymbol';
 import { nocriaWallPlanMarks } from '../lib/nocriaWallPlanSymbol';
 import { checkoutLanePlanMarks } from '../lib/checkoutLanePlanSymbol';
@@ -967,6 +968,10 @@ export function Editor2D({
   const cursorReadoutRef = useRef<CursorReadoutHandle2D>(null);
   const footprintLengthInputRef = useRef<HTMLInputElement>(null);
   const [rotationFixtureId, setRotationFixtureId] = useState<string | null>(null);
+  const overlapPanelId = useId();
+  const overlapButtonRef = useRef<HTMLButtonElement>(null);
+  const overlapPanelRef = useRef<HTMLDivElement>(null);
+  const [overlapSourceId, setOverlapSourceId] = useState<string | null>(null);
   const [shellEditMode, setShellEditMode] = useState(false);
   const [shellEditFeedback, setShellEditFeedback] = useState<string | null>(null);
   const [footprintDraft, setFootprintDraft] = useState<FootprintDraftState2D | null>(null);
@@ -999,6 +1004,23 @@ export function Editor2D({
     commitSelect(nextSelection, additive);
   };
   const fixturePaintOrder = useMemo(() => orderedPlanFixtures(fixtures), [fixtures]);
+  const overlapSource = selection?.type === 'fixture' && selections.length === 1 && viewSettings.layers.fixtures
+    && !shellEditMode && !footprintDraft
+    ? fixtures.find(item => item.id === selection.id && item.levelId === activeLevelId) : undefined;
+  const overlapOpen = !!overlapSource && overlapSource.id === overlapSourceId;
+  const overlapCandidates = useMemo(() => overlapOpen && overlapSource
+    ? planFixtureOverlapCandidates(fixturePaintOrder, overlapSource.id, activeLevelId) : [],
+    [overlapOpen, overlapSource, fixturePaintOrder, activeLevelId]);
+  const overlapRelationLabel: Record<FixtureOverlapRelation, string> = {
+    'registered-support': '登録支持先', 'registered-child': '登録載置機器',
+    'registered-cycle': '相互登録参照（未確認）', 'plan-overlap': '平面外形の重なり',
+  };
+  const closeOverlapPanel = (restoreFocus = false) => {
+    setOverlapSourceId(null);
+    if (restoreFocus) overlapButtonRef.current?.focus({ preventScroll: true });
+  };
+  useEffect(() => { if (!overlapOpen) setOverlapSourceId(null); }, [overlapOpen]);
+  useEffect(() => { if (overlapOpen) overlapPanelRef.current?.focus({ preventScroll: true }); }, [overlapOpen]);
   const keyboardEntities = useMemo((): EntitySelection[] => [
     ...(viewSettings.layers.ceilings ? ceilings.map((item) => ({ type: 'ceiling' as const, id: item.id })) : []),
     ...(viewSettings.layers.spaces ? zones.map((item) => ({ type: 'zone' as const, id: item.id })) : []),
@@ -2305,6 +2327,7 @@ export function Editor2D({
         ref={svgRef}
         className="editor2d-svg"
         onWheel={handleWheel}
+        onPointerDownCapture={() => { if (overlapOpen) closeOverlapPanel(); }}
         onPointerDown={handleBackgroundPointerDown}
         onPointerMove={handlePointerMove}
         onDoubleClick={(event)=>{
@@ -3852,7 +3875,44 @@ export function Editor2D({
         <button type="button" className="icon-tool" title="全体表示" aria-label="図面全体を表示" onClick={fitView}>
           <Crosshair size={15} aria-hidden="true" />
         </button>
+        {overlapSource && <button type="button" ref={overlapButtonRef}
+          className={overlapOpen ? 'icon-tool active fixture-overlap-tool' : 'icon-tool fixture-overlap-tool'}
+          aria-label="選択什器に重なる什器を選択" aria-expanded={overlapOpen} aria-controls={overlapPanelId}
+          title="選択什器と図面上で重なる別の什器を選択（図面の変更なし）"
+          onClick={() => overlapOpen ? closeOverlapPanel() : setOverlapSourceId(overlapSource.id)}>
+          重なり
+        </button>}
       </div>
+      {overlapSource && <div id={overlapPanelId} ref={overlapPanelRef} className="fixture-overlap-panel"
+        role="region" aria-label="選択中の重なり什器" tabIndex={-1} hidden={!overlapOpen}
+        data-overlap-source-id={overlapSource.id}
+        onKeyDown={event => {
+          // Picker focus must never invoke App-level Delete/nudge/rotate/Undo shortcuts.
+          event.stopPropagation();
+          if (event.key === 'Escape') { event.preventDefault(); closeOverlapPanel(true); }
+        }}>
+        <div className="fixture-overlap-heading">
+          <strong>重なり候補 {overlapCandidates.length}件</strong>
+          <button type="button" className="icon-tool" aria-label="重なり候補を閉じる" onClick={() => closeOverlapPanel(true)}>×</button>
+        </div>
+        <p>選択中：{overlapSource.name}</p>
+        <p>平面外形・登録参照のみ。支持有効性や施工条件の確認ではありません。</p>
+        {overlapCandidates.length === 0 ? <p role="status">図面上で重なる別の什器はありません。</p> :
+          <ul>{overlapCandidates.map(({ fixture, relation }) => <li key={fixture.id}>
+            <button type="button" data-overlap-candidate-id={fixture.id}
+              aria-label={`重なり候補を選択: ${fixture.name}（${fixture.id}）`}
+              onClick={() => {
+                closeOverlapPanel();
+                setRotationFixtureId(null);
+                onSelect({ type: 'fixture', id: fixture.id });
+                svgRef.current?.focus({ preventScroll: true });
+              }}>
+              <strong>{fixture.name}</strong>
+              <small>{overlapRelationLabel[relation]} · {Math.round(fixture.width * 1000)}×{Math.round(fixture.depth * 1000)}mm{fixture.locked ? ' · ロック中' : ''}{fixture.phase === 'demolish' ? ' · 撤去' : ''}</small>
+              <small>登録ID: {fixture.id}</small>
+            </button>
+          </li>)}</ul>}
+      </div>}
 
       <form
         className="footprint-numeric-entry"

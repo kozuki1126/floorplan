@@ -4055,3 +4055,49 @@ button.text-danger:disabled {
     overscroll-behavior: contain;
   }
 }
+
+/* Explicit read-only projected-overlap chooser. It never intercepts canvas drag. */
+.fixture-overlap-tool {
+  width: auto;
+  min-width: 44px;
+  padding-inline: 6px;
+  white-space: nowrap;
+  font-size: 11px;
+}
+.fixture-overlap-panel {
+  position: absolute;
+  z-index: 5;
+  left: 10px;
+  bottom: 65px;
+  width: min(330px, calc(100% - 20px));
+  max-height: min(42%, 320px);
+  overflow: auto;
+  padding: 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+  color: var(--text);
+  background: rgba(20,24,27,.97);
+  box-shadow: 0 6px 20px rgba(0,0,0,.32);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.fixture-overlap-panel[hidden] { display: none; }
+.fixture-overlap-heading { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.fixture-overlap-panel p { margin: 5px 0; font-size: 11px; line-height: 1.4; }
+.fixture-overlap-panel ul { list-style: none; margin: 5px 0 0; padding: 0; display: grid; gap: 5px; }
+.fixture-overlap-panel li button {
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  min-height: 44px;
+  text-align: left;
+  color: var(--text);
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 7px;
+  font: inherit;
+  cursor: pointer;
+}
+.fixture-overlap-panel li button:hover { border-color: var(--accent); }
+.fixture-overlap-panel li small { display: block; color: var(--text-dim); font-size: 11px; }
