@@ -667,6 +667,12 @@ body.resizing-workspace[data-workspace-resize-axis="columns"] * {
   flex-shrink: 0;
 }
 
+/* Strict selected fixture dimensions only: keep the input/unit row and announce the error below. */
+.field-input:has(> .length-input-error) { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px 6px; }
+.field-input:has(> .length-input-error) > input { grid-column:1; grid-row:1; min-width:0; }
+.field-input:has(> .length-input-error) > .unit { grid-column:2; grid-row:1; }
+.length-input-error { grid-column:1/-1; grid-row:2; color:var(--danger); font-size:11px; line-height:1.35; overflow-wrap:anywhere; min-width:0; }
+
 .field-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;

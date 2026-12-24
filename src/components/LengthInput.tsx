@@ -7,33 +7,46 @@ interface LengthInputProps {
   min?: number;
   title?: string;
   unit?: LengthInputUnit;
+  rejectBelowMin?: boolean;
 }
 
-export function LengthInput({ value, onCommit, min, unit = 'm', title = `数値のみは${unit}、m・cm・mmと四則演算に対応` }: LengthInputProps) {
+export function resolveLengthInputCommit(raw:string,unit:LengthInputUnit,min?:number,rejectBelowMin=false):{ok:true;value:number}|{ok:false;reason:'format'|'minimum'} {
+  const parsed=parseLengthExpression(raw,unit);
+  if(parsed===null)return {ok:false,reason:'format'};
+  // Tolerance is only for floating-point arithmetic at the exact lower boundary.
+  if(rejectBelowMin&&min!==undefined&&parsed<min-1e-12)return {ok:false,reason:'minimum'};
+  return {ok:true,value:min===undefined?parsed:Math.max(min,parsed)};
+}
+
+export function LengthInput({ value, onCommit, min, unit = 'm', rejectBelowMin=false, title = `数値のみは${unit}、m・cm・mmと四則演算に対応` }: LengthInputProps) {
   const [text, setText] = useState(() => formatLengthInput(value, unit));
-  const [invalid, setInvalid] = useState(false);
+  const [error, setError] = useState<string|null>(null);
   const errorId = useId();
   const dirty = useRef(false);
-  useEffect(() => { dirty.current = false; setText(formatLengthInput(value, unit)); }, [value, unit]);
+  useEffect(() => { dirty.current = false; setText(formatLengthInput(value, unit)); if(rejectBelowMin)setError(null); }, [value, unit, rejectBelowMin]);
   const commit = (raw: string) => {
     if (!dirty.current) return;
     dirty.current = false;
-    const parsed = parseLengthExpression(raw, unit);
+    const result=resolveLengthInputCommit(raw,unit,min,rejectBelowMin);
     setText(formatLengthInput(value, unit));
-    if (parsed === null) { setInvalid(true); return; }
-    setInvalid(false);
-    const next = min === undefined ? parsed : Math.max(min, parsed);
-    if (next !== value) onCommit(next);
+    if(!result.ok){
+      setError(result.reason==='minimum'&&min!==undefined
+        ?`最小${formatLengthInput(min,unit)}${unit}です。元の値に戻しました。`
+        :'長さの入力形式が正しくありません。元の値へ戻しました。');
+      return;
+    }
+    setError(null);
+    if(result.value!==value)onCommit(result.value);
   };
   return <>
     <input
-      className={invalid ? 'invalid' : undefined}
+      className={error ? 'invalid' : undefined}
       value={text}
       title={title}
       inputMode="decimal"
-      aria-invalid={invalid}
-      aria-errormessage={invalid ? errorId : undefined}
-      onChange={(event) => { dirty.current = true; setInvalid(false); setText(event.currentTarget.value); }}
+      aria-invalid={Boolean(error)}
+      aria-errormessage={error ? errorId : undefined}
+      onChange={(event) => { dirty.current = true; setError(null); setText(event.currentTarget.value); }}
       onBlur={(event) => commit(event.currentTarget.value)}
       onKeyDown={(event) => {
         if (event.nativeEvent.isComposing) return;
@@ -44,12 +57,12 @@ export function LengthInput({ value, onCommit, min, unit = 'm', title = `数値�
           event.preventDefault();
           event.stopPropagation();
           dirty.current = false;
-          setInvalid(false);
+          setError(null);
           setText(formatLengthInput(value, unit));
           event.currentTarget.blur();
         }
       }}
     />
-    {invalid && <span id={errorId} className="sr-only" role="alert">長さの入力形式が正しくありません。元の値へ戻しました。</span>}
+    {error && <span id={errorId} className={rejectBelowMin?'length-input-error':'sr-only'} role="alert">{error}</span>}
   </>;
 }

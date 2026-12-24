@@ -1327,10 +1327,10 @@ export function Inspector({
                 ['高さ', 'height', 0.001],
               ] as const
             ).map(([label, key]) => (
-              <label className="field" key={key}>
+              <label className="field" key={key==='width'||key==='depth'||key==='height'?`${fixture.id}:${key}`:key}>
                 <span>{label}</span>
                 <div className="field-input">
-                  <LengthInput value={fixturePoseInputValue(fixture,key,fixtureCoordinateAnchor)} unit={fixtureInputUnit} min={key === 'width' || key === 'depth' || key === 'height' ? 0.001 : undefined} onCommit={(value) => onUpdateFixture(fixture.id, fixturePoseInputPatch(fixture,key,value,fixtureCoordinateAnchor))} />
+                  <LengthInput value={fixturePoseInputValue(fixture,key,fixtureCoordinateAnchor)} unit={fixtureInputUnit} min={key === 'width' || key === 'depth' || key === 'height' ? 0.001 : undefined} rejectBelowMin={key==='width'||key==='depth'||key==='height'} onCommit={(value) => onUpdateFixture(fixture.id, fixturePoseInputPatch(fixture,key,value,fixtureCoordinateAnchor))} />
                   <span className="unit">{fixtureInputUnit}</span>
                 </div>
               </label>
