@@ -1848,3 +1848,10 @@ it('draws the A-frame signage front and rear independently with front screen mar
   expect(svg.match(/<rect data-role="fixture-signage-rear-panel"[^>]+>/g)).toHaveLength(1);
   expect(svg.match(/<line data-role="fixture-signage-screen-front"[^>]+>/g)).toHaveLength(1);
 });
+
+it('draws two separate sink bowl symbols and two drain marks',()=>{
+  const p:Fixture={...fixture,id:'bs2-test',kind:'custom',phase:'new',name:'BS2-126N',assetPresetId:'maruzen-bs2-126n',shapeKey:'sink-double-no-backguard',placementMode:'floor',width:1.2,depth:.6,height:.8,rotation:180};
+  const svg=buildPlanSvg(floorplan({zones:[],fixtures:[p]}));
+  expect(svg.match(/<rect data-role="fixture-twin-sink-bowl"[^>]+>/g)).toHaveLength(2);
+  expect(svg.match(/<ellipse data-role="fixture-twin-sink-drain"[^>]+>/g)).toHaveLength(2);
+});

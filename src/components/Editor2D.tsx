@@ -4083,6 +4083,11 @@ function FixturePlanSymbol({ fixture, scale }: { fixture: Fixture; scale: number
     </g>;
   }
 
+  if (symbol === 'sink-double-no-backguard') {
+    return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
+      {[-1,1].map(d=><g key={d}><rect x={cx+width*(d*287.5-272.5)/1200} y={cy-depth*230/600} width={width*545/1200} height={depth*460/600} rx={Math.min(width,depth)*18/600}/><ellipse cx={cx+d*width*290/1200} cy={cy+depth*25/600} rx={width*24/1200} ry={depth*24/600}/></g>)}
+    </g>;
+  }
   if (symbol === 'signage-digital-a-frame-open') {
     return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
       <rect x={x+width*.04} y={y+depth*.05} width={width*.92} height={depth*.44}/>

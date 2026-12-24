@@ -1,3 +1,5 @@
+import twinSinkNearUrl from '../assets/builtin/maruzen-bs2-126n-v0.1.1-near.glb?inline';
+import twinSinkFarUrl from '../assets/builtin/maruzen-bs2-126n-v0.1.1-far.glb?inline';
 import digitalSignageNearUrl from '../assets/builtin/first-comabo-cm691-yellow-open-v0.1.2-near.glb?inline';
 import digitalSignageFarUrl from '../assets/builtin/first-comabo-cm691-yellow-open-v0.1.2-far.glb?inline';
 import shoeMirrorStoolNearUrl from '../assets/builtin/storeexpress-61-139-7-1-shoe-mirror-stool-v0.1.1-near.glb?inline';
@@ -121,6 +123,8 @@ function record(presetId:string,lod:VerifiedNativeAsset['lod'],name:string,url:s
   };
 }
 const records=Object.freeze([
+  record('maruzen-bs2-126n','near','BS2-126N（組込・二槽空槽）',twinSinkNearUrl,'0.1.1'),
+  record('maruzen-bs2-126n','far','BS2-126N（組込・軽量）',twinSinkFarUrl,'0.1.1'),
   record('first-comabo-cm691-yellow-open','near','CM-691（組込・展開消灯）',digitalSignageNearUrl,'0.1.2'),
   record('first-comabo-cm691-yellow-open','far','CM-691（組込・軽量）',digitalSignageFarUrl,'0.1.2'),
   record('storeexpress-61-139-7-1-shoe-mirror-stool','near','61-139-7-1（組込・双方向鏡）',shoeMirrorStoolNearUrl,'0.1.1'),

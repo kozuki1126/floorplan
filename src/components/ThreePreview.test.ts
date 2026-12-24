@@ -2718,6 +2718,26 @@ describe('ThreePreview production LOD', () => {
     local.material.dispose();disposeTree(batch);
   });
 
+  it('admits exact BS2-126N and keeps two recessed open wells without a false countertop',()=>{
+    const project=createDefaultProject('restaurant');
+    const fixture={...createFixture('custom',1,1,'active'),id:'twin-sink',width:1.2,depth:.6,height:.8,placementMode:'floor' as const,assetPresetId:'maruzen-bs2-126n',shapeKey:'sink-double-no-backguard' as const};
+    const near=builtinAssetForPreset('maruzen-bs2-126n')!;
+    const type:FixtureTypeDefinition={id:'sink-type',name:'BS2-126N',assetModelId:near.id,width:1.2,depth:.6,height:.8,frontClearance:0,sideClearance:0,utilities:[]};
+    const linked={...fixture,fixtureTypeId:type.id};
+    expect(fastBuiltinFixtureImportRequests([linked],[type],[near],'active')).toHaveLength(1);
+    expect(fastBuiltinFixtureImportRequests([{...linked,width:1.21}],[type],[near],'active')).toEqual([]);
+    expect(fastBuiltinFixtureImportRequests([{...linked,shapeKey:'sink-single'}],[type],[near],'active')).toEqual([]);
+    const batch=createFastFixtureBatch([fixture],project),mesh=batch.getObjectByName('Fixture_FastBatch_Bodies_sink-double-no-backguard') as THREE.InstancedMesh;
+    expect(mesh.count).toBe(1);
+    for(let i=0;i<3;i++){expect(mesh.geometry.boundingBox!.min.getComponent(i)).toBeCloseTo(-.5,6);expect(mesh.geometry.boundingBox!.max.getComponent(i)).toBeCloseTo(.5,6);}
+    const local=new THREE.Mesh(mesh.geometry,new THREE.MeshBasicMaterial({side:THREE.DoubleSide}));local.updateMatrixWorld(true);
+    const topRay=(x:number,z:number)=>new THREE.Raycaster(new THREE.Vector3(x,1,z),new THREE.Vector3(0,-1,0)).intersectObject(local)[0];
+    for(const center of [-297.5/1200,297.5/1200])for(const [dx,z] of [[0,0],[-.12,-.2],[.12,-.2],[-.12,.2],[.12,.2]])expect(topRay(center+dx,z).point.y).toBeCloseTo(.1875,5);
+    expect(topRay(0,0).point.y).toBeCloseTo(.5,5);
+    expect(new THREE.Raycaster(new THREE.Vector3(0,-.15,-1),new THREE.Vector3(0,0,1)).intersectObject(local)).toHaveLength(0);
+    local.material.dispose();disposeTree(batch);
+  });
+
   it('renders fast fixture bodies unlit and keeps front cues aligned with all cardinal 2D rotations', () => {
     const project = createDefaultProject('retail');
     const rotations = [0, 90, 180, 270];

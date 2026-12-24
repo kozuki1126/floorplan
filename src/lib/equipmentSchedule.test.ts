@@ -113,3 +113,28 @@ it('selects complete exact catalog maker and ASCII model cells without claiming 
   expect(equipmentNativeCellText(entry,{...cell,text:'メーカー: ホシザキ / 型'})).toBeNull();
   expect(equipmentNativeCellText(entry,{...cell,column:'left'})).toBeNull();
 });
+
+
+it('reviews only the exact Mitsubishi ceiling panel when full-cover host geometry fails and restores reference FL with the previous ceiling',()=>{
+  const doc=makeDocument(createDefaultProject('retail'),[],[],[]);
+  const level=doc.levels[0]!;
+  const panel:Fixture={id:'panel',name:'PLP-P160EWF',kind:'aircon',levelId:level.id,x:1,y:1,width:.95,depth:.95,height:.04,rotation:30,color:'#fff',locked:false,placementMode:'ceiling',assetPresetId:'mitsubishi-pl-zrp80ea-plp-p160ewf-panel'};
+  const generic:Fixture={...panel,id:'generic',name:'一般天井機器',assetPresetId:undefined};
+  const floor:Fixture={...generic,id:'floor',placementMode:'floor'};
+  const ceiling={id:'qa-ceiling',name:'天井',levelId:level.id,x:0,y:0,width:3,depth:3,elevation:2.4,thickness:.08,locked:false};
+  doc.fixtures=[panel,generic,floor];doc.ceilings=[ceiling];
+  const valid=equipmentScheduleEntries(doc);
+  expect(valid.map(e=>e.mountNeedsReview)).toEqual([false,false,false]);
+  expect(valid[0]!.lines[5]).toBe('天井設置 / FL+2360mm（参考下端）');
+  expect(valid[1]!.lines[5]).toBe('天井設置');
+  const before=JSON.stringify(doc);
+  const invalid=equipmentScheduleEntries({...doc,ceilings:[{...ceiling,width:1.5}]});
+  expect(invalid[0]!.mountNeedsReview).toBe(true);
+  expect(invalid[0]!.lines[5]).toBe('天井設置: 要確認 / FL下端要確認');
+  expect(invalid[0]!.lines[5]).not.toContain('FL+');
+  expect(invalid[0]!.lines.slice(0,5)).toEqual(valid[0]!.lines.slice(0,5));
+  expect(invalid.slice(1)).toEqual(valid.slice(1));
+  for(const ceilings of [[],[{...ceiling,levelId:'other'}],[ceiling,{...ceiling,id:'conflict',elevation:2.5}]])expect(equipmentScheduleEntries({...doc,ceilings})[0]!.mountNeedsReview).toBe(true);
+  expect(equipmentScheduleEntries(JSON.parse(before))).toEqual(valid);
+  expect(JSON.stringify(doc)).toBe(before);
+});

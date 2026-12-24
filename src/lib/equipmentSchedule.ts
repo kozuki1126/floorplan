@@ -2,6 +2,7 @@ import { DRAFT_JP_STATIC_LABELS } from './floorplanDraftJpFont';
 import type { FloorplanDocument } from '../types';
 import { fixtureKindLabel } from '../data/fixtures';
 import { fixtureDrawingMount } from './fixtureDrawingMount';
+import { ceilingPanelHostElevation, isCeilingPanelFixture } from './fixturePlacement';
 export interface EquipmentEntry { fixtureId:string; lines:string[]; mountNeedsReview?:boolean; }
 export interface EquipmentLine { fixtureId:string; text:string; bold:boolean; }
 const mm=(value:number|undefined)=>value!==undefined&&Number.isFinite(value)?String(Math.round(value*1000)):'未設定';
@@ -11,11 +12,18 @@ export function equipmentScheduleEntries(doc:FloorplanDocument):EquipmentEntry[]
     const level=doc.levels.find(l=>l.id===f.levelId);
     const mount=fixtureDrawingMount(f,doc.fixtures,doc.walls,doc.ceilings,level?.height??doc.project.ceilingHeight,doc.openings);
     const phase=f.phase==='demolish'?'撤去':f.phase==='existing'?'既存':'新設';
-    const placement=mount.mode==='wall'?mount.wallText:mount.mode==='surface'?mount.surfaceText:mount.mode==='ceiling'?'天井設置':'床置き';
+    // Match the native 3D panel's full-cover host gate, including the authored level.
+    // Generic ceiling fixtures retain their existing reference-only label.
+    const exactPanel=mount.mode==='ceiling'&&isCeilingPanelFixture(f);
+    const ceilingElevation=exactPanel&&level?ceilingPanelHostElevation(f,level.height,doc.ceilings):null;
+    const ceilingReview=exactPanel&&ceilingElevation===null;
+    const ceilingText=ceilingReview?'天井設置: 要確認 / FL下端要確認':exactPanel&&ceilingElevation!==null
+      ?`天井設置 / FL+${Math.round((ceilingElevation-.04)*1000)}mm（参考下端）`:'天井設置';
+    const placement=mount.mode==='wall'?mount.wallText:mount.mode==='surface'?mount.surfaceText:mount.mode==='ceiling'?ceilingText:'床置き';
     // Only unresolved authored host/support/height geometry is a review flag.
     // Never infer status from user-authored names or declare installation safe.
     const mountNeedsReview=(mount.mode==='wall'&&(!mount.validWallHost||mount.referenceBaseMm===null))
-      ||(mount.mode==='surface'&&(mount.surfaceStatus!=='grounded'||mount.referenceBaseMm===null));
+      ||(mount.mode==='surface'&&(mount.surfaceStatus!=='grounded'||mount.referenceBaseMm===null))||ceilingReview;
     return {fixtureId:f.id,mountNeedsReview,lines:[
       `${index+1}. ${f.name} | ${fixtureKindLabel(f.kind)} | ${level?.name??f.levelId} | ${phase}`,
       `什器ID: ${f.id} / 階ID: ${f.levelId}`,

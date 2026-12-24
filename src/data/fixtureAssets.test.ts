@@ -271,3 +271,10 @@ it('lists the open static CM691 signage, no display operation',()=>{
   expect(p.sourceNote).toContain('画面消灯');
   expect(resolveAssetRenderProfile(p.id)).toEqual({shapeKey:'signage-digital-a-frame-open',placementMode:'floor'});
 });
+
+it('lists BS2-126N as a twin independent empty sink, not a worktable',()=>{
+  const p=FIXTURE_ASSET_PRESETS.find(p=>p.id==='maruzen-bs2-126n')!;
+  expect([p.kind,p.widthMm,p.depthMm,p.heightMm]).toEqual(['custom',1200,600,800]);
+  expect(p.sourceNote).toContain('各槽545×460×250mm');
+  expect(resolveAssetRenderProfile(p.id)).toEqual({shapeKey:'sink-double-no-backguard',placementMode:'floor'});
+});

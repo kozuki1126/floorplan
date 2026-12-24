@@ -400,6 +400,7 @@ export type FixtureShapeKey =
   | 'cold-worktable-closed'
   | 'handwash-dispenser-stand'
   | 'dual-inlet-wastebin'
+  | 'sink-double-no-backguard'
   | 'signage-digital-a-frame-open'
   | 'shoe-mirror-stool-dual-ended'
   | 'fitting-room-curtainless-open-top'

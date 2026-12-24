@@ -212,6 +212,14 @@ export function measureFixtureLongitudinalEndClearance(source:Fixture,fixtures:r
 export const VISUAL_ONLY_DIGITAL_A_FRAME_PRESET_ID='first-comabo-cm691-yellow-open';
 export function isVisualOnlyDigitalAFrame(fixture:Fixture):boolean {return fixture.assetPresetId===VISUAL_ONLY_DIGITAL_A_FRAME_PRESET_ID||String(fixture.shapeKey)==='signage-digital-a-frame-open';}
 
+export const VISUAL_ONLY_DOUBLE_BOWL_SINK_PRESET_ID='maruzen-bs2-126n';
+export function isVisualOnlyDoubleBowlSink(fixture:Fixture):boolean {return fixture.assetPresetId===VISUAL_ONLY_DOUBLE_BOWL_SINK_PRESET_ID||String(fixture.shapeKey)==='sink-double-no-backguard';}
+/** Published nominal bowl dimensions are only shown for the matching catalog identity and envelope. */
+export function doubleBowlSinkNominal(fixture:Fixture){
+  if(fixture.assetPresetId!==VISUAL_ONLY_DOUBLE_BOWL_SINK_PRESET_ID||String(fixture.shapeKey)!=='sink-double-no-backguard'||Math.abs(fixture.width-1.2)>1e-6||Math.abs(fixture.depth-.6)>1e-6||Math.abs((fixture.height??NaN)-.8)>1e-6||![fixture.width,fixture.depth,fixture.height].every(Number.isFinite))return null;
+  return {count:2,widthMm:545,depthMm:460,heightMm:250};
+}
+
 /** Plan-authored front is local -Y, not screen visibility. Rotate the measurement
  * coordinate frame -90° with swapped dimensions, preserving the exact footprint. */
 export function measureFixtureFrontProjection(source:Fixture,fixtures:readonly Fixture[]){
@@ -228,7 +236,7 @@ export function isColdWorktableFixture(fixture:Fixture):boolean {
  * body/deck D600 excludes 26mm front handle protrusion. Exact ID/dimensions only. */
 export type FixtureSupportPlane={x:number;y:number;width:number;depth:number;rotation:number;height:number;strict:boolean};
 export function fixtureSupportPlane(fixture:Fixture):FixtureSupportPlane|null {
-  if(isVisualOnlyRiceCart(fixture)||isVisualOnlyHandwashStand(fixture)||isVisualOnlyWastebin(fixture)||isVisualOnlyTeaDispenser(fixture)||isVisualOnlyKnifeCabinet(fixture)||isVisualOnlyDishDispenser(fixture)||isVisualOnlyXCart(fixture)||isVisualOnlyUmbrellaStand(fixture)||isVisualOnlyGuidePole(fixture)||isVisualOnlySign(fixture)||isVisualOnlyBakeryCart(fixture)||isVisualOnlySupportChair(fixture)||isVisualOnlyThreeSeatBench(fixture)||isVisualOnlyShoppingCart(fixture)||isVisualOnlyFoldedBasket(fixture)||isVisualOnlyGarmentRack(fixture)||isVisualOnlyFittingRoom(fixture)||isVisualOnlyShoeMirrorStool(fixture)||isVisualOnlyDigitalAFrame(fixture)||fixture.phase==='demolish')return null;
+  if(isVisualOnlyRiceCart(fixture)||isVisualOnlyHandwashStand(fixture)||isVisualOnlyWastebin(fixture)||isVisualOnlyTeaDispenser(fixture)||isVisualOnlyKnifeCabinet(fixture)||isVisualOnlyDishDispenser(fixture)||isVisualOnlyXCart(fixture)||isVisualOnlyUmbrellaStand(fixture)||isVisualOnlyGuidePole(fixture)||isVisualOnlySign(fixture)||isVisualOnlyBakeryCart(fixture)||isVisualOnlySupportChair(fixture)||isVisualOnlyThreeSeatBench(fixture)||isVisualOnlyShoppingCart(fixture)||isVisualOnlyFoldedBasket(fixture)||isVisualOnlyGarmentRack(fixture)||isVisualOnlyFittingRoom(fixture)||isVisualOnlyShoeMirrorStool(fixture)||isVisualOnlyDigitalAFrame(fixture)||isVisualOnlyDoubleBowlSink(fixture)||fixture.phase==='demolish')return null;
   const mode=fixturePlacementMode(fixture);
   if(mode==='wall'||mode==='ceiling')return null;
   if(isColdWorktableFixture(fixture)){

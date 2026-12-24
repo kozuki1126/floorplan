@@ -33,6 +33,14 @@ export const ASSET_CATEGORY_ORDER: AssetCategory[] = ['pos', 'kitchen', 'refrige
 
 export const FIXTURE_ASSET_PRESETS: FixtureAssetPreset[] = [
   {
+    id: 'maruzen-bs2-126n', category: 'kitchen',
+    label: 'BS2-126N 二槽シンク（バックガードなし・空槽）',
+    manufacturer: 'マルゼン', model: 'BS2-126N', kind: 'custom',
+    widthMm: 1200, depthMm: 600, heightMm: 800, color: '#aeb5b7',
+    sourceUrl: 'https://www.maruzen-kitchen.co.jp/pdf/syouninzu/BS2-126N.pdf',
+    sourceNote: 'メーカー公称1200×600×800mm、各槽545×460×250mm、脚φ38、PP排水金具φ186/50A×2。バックガード・水栓・配管なし。独自近似。支持先対象外。排水機能・耐荷重・衛生・施工未認証。',
+  },
+  {
     id: 'first-comabo-cm691-yellow-open', category: 'display',
     label: 'CM-691 Comabo 18.5型デジタルサイネージ（黄・展開固定・消灯）',
     manufacturer: 'FIRST / Comabo', model: 'CM-691', kind: 'custom',
@@ -1136,6 +1144,7 @@ export interface AssetRenderProfile {
 }
 
 const ASSET_RENDER_PROFILES: Record<string, AssetRenderProfile> = {
+  'maruzen-bs2-126n': { shapeKey: 'sink-double-no-backguard', placementMode: 'floor' },
   'first-comabo-cm691-yellow-open': { shapeKey: 'signage-digital-a-frame-open', placementMode: 'floor' },
   'storeexpress-61-139-7-1-shoe-mirror-stool': { shapeKey: 'shoe-mirror-stool-dual-ended', placementMode: 'floor' },
   'storeexpress-61-427-34-1-white-curtainless': { shapeKey: 'fitting-room-curtainless-open-top', placementMode: 'floor' },

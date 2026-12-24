@@ -806,6 +806,9 @@ function fixtureSymbolSvg(fixture: Fixture, sx: (m: number) => number, sy: (m: n
   if (fixture.kind === 'sofa') {
     return [open, `<rect x="${x + inset}" y="${y + inset}" width="${Math.max(1, width - inset * 2)}" height="${Math.max(1, depth - inset * 2)}" rx="${Math.min(width, depth) * 0.14}"/>`, `<line x1="${cx}" y1="${y + inset}" x2="${cx}" y2="${y + depth - inset}"/>`, `<line x1="${x + inset}" y1="${y + depth * 0.3}" x2="${x + width - inset}" y2="${y + depth * 0.3}"/>`, close];
   }
+  if (symbol === 'sink-double-no-backguard') {
+    return [open,...[-1,1].flatMap(d=>[`<rect data-role="fixture-twin-sink-bowl" x="${cx+width*(d*287.5-272.5)/1200}" y="${cy-depth*230/600}" width="${width*545/1200}" height="${depth*460/600}" rx="${Math.min(width,depth)*18/600}"/>`,`<ellipse data-role="fixture-twin-sink-drain" cx="${cx+d*width*290/1200}" cy="${cy+depth*25/600}" rx="${width*24/1200}" ry="${depth*24/600}"/>`]),close];
+  }
   if (symbol === 'signage-digital-a-frame-open') {
     return [open,`<rect data-role="fixture-signage-front-panel" x="${x+width*.04}" y="${y+depth*.05}" width="${width*.92}" height="${depth*.44}"/>`,`<rect data-role="fixture-signage-rear-panel" x="${x+width*.04}" y="${y+depth*.51}" width="${width*.92}" height="${depth*.44}"/>`,`<line data-role="fixture-signage-screen-front" x1="${cx-width*114/330}" y1="${y+depth*.18}" x2="${cx+width*114/330}" y2="${y+depth*.18}"/>`,close];
   }
