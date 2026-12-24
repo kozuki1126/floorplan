@@ -412,6 +412,7 @@ export type FixtureShapeKey =
   | 'aircon-cassette'
   | 'aircon-wall'
   | 'aircon-wall-closed-rounded'
+  | 'air-curtain-wall-horizontal-static'
   | 'baby-seat-wall-open-reference'
   | 'aircon-wall-dual-side-pods'
   | 'table-light'

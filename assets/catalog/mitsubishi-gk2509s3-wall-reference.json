@@ -1,0 +1,154 @@
+{
+  "assetId": "mitsubishi-gk2509s3-wall-reference",
+  "revision": "0.1.1",
+  "shapeKey": "air-curtain-wall-horizontal-static",
+  "maker": "三菱電機",
+  "model": "GK-2509S3",
+  "nominalMm": [
+    900,
+    215,
+    153
+  ],
+  "placementMode": "wall",
+  "supportSurface": false,
+  "fidelity": {
+    "appearance": "Static horizontal ivory wall air curtain, main body D190 and independent rear fixed reference plate depth25, opaque-backed shallow top grille and lower slots. No actual fans, airflow, wiring, functioning or installation certification."
+  },
+  "qaTargets": {
+    "lodTriangles": {
+      "near": 12000,
+      "mid": 3000,
+      "far": 500
+    }
+  },
+  "sourceFacts": {
+    "assetId": "mitsubishi-gk2509s3-wall-reference",
+    "shapeKey": "air-curtain-wall-horizontal-static",
+    "maker": "三菱電機",
+    "model": "GK-2509S3",
+    "jan": "4902901954283",
+    "nominalMm": [
+      900,
+      215,
+      153
+    ],
+    "bodyMm": [
+      900,
+      190,
+      153
+    ],
+    "rearBracketDepthReferenceMm": 25,
+    "placementMode": "wall",
+    "supportSurface": false,
+    "sources": [
+      {
+        "url": "https://www.mitsubishielectric.co.jp/ldg/wink/ssl/displayProduct.do?ccd=20201816&pid=318886",
+        "facts": "Official exact model GK-2509S3 commercial air curtain, JAN4902901954283, launched2022.06.01. Current primary product image and separate spec/drawing. Static reference only."
+      },
+      {
+        "url": "https://www.mitsubishielectric.co.jp/ldg/wink/ssl/sp/displayProductSpec.do?ccd=20201816&pid=318886&spid=",
+        "facts": "Official exact external H153×W900×D215mm. Body depth and wall projection split by source approval drawing."
+      },
+      {
+        "url": "https://dl.mitsubishielectric.co.jp/dl/ldg/wink/ssl/wink_doc/m_contents/wink/FAN_SN/gk-2509s3_1_sn.pdf",
+        "facts": "Official exact N21KBGD0913A-50 dated2025.6.1, directly visually reviewed page1. W900 body, D190 body + rear wall plate/spacing25 = D215, total H153; side drawing wall plate H105 top offset20, rear fixing reference pitch750 and70, source top grille width870 with five underlying circular stations pictured. Bottom-view span130 and central band80. Munsell0.7Y8.6/1 powder coating source color; independent approximate appearance. Actual fasteners, motor/fans, airflow, electrical wiring, installation and clearances not modeled."
+      },
+      {
+        "url": "https://dl.mitsubishielectric.co.jp/dl/ldg/wink/ssl/wink_doc/contents/doc/photo/image/GK-2509S3.jpg",
+        "facts": "Exact official named image reviewed: pale ivory smooth horizontal front, softly curved lower edges, two long underside dark narrow slots around a solid central strip. Do not use generic linked family photo (id2506) as exact model. No media copied."
+      }
+    ],
+    "sourceReference": {
+      "topGrilleWidthMm": 870,
+      "topCircularStationsVisualCount": 5,
+      "rearPlateHeightMm": 105,
+      "rearPlateTopOffsetMm": 20,
+      "rearFixingPitchSourceMm": [
+        750,
+        70
+      ],
+      "undersideSpanReferenceMm": 130,
+      "undersideCentralBandReferenceMm": 80
+    },
+    "scope": "Static horizontal wall-mounted reference only, overall W900 D215 H153, main casing D190, simplified fixed rear reference bracket/spacing25 distinct. Ivory smooth front, genuine shallow inset top grille and underside slot cues with opaque backing, fixed static panel. No hidden fan/motor/blades, moving louvers, actual ventilation or airflow, heating, electrical power/wire, real attachment hardware, structural or mounting/installation certification. Alternative vertical/ceiling/recessed installations and separate optional panels excluded. Wall support requires separately verified geometric host; no own upper support. No copying source media."
+  },
+  "additionalArchiveProofs": {
+    "source-facts.json": "499bc70ca8d187d3367fff8390400e390c7ec70416c72c3fdf3d63a1f4f35e64",
+    "validation.json": "e65252179fd5e873ee4e5f9003b2445c966dd701b5414eeb8d2d00d6c2f460dc",
+    "strict-validation.json": "769490c92b359bb5885e094b3e3fc9e81098c555b0e9c0443907b2c34eaadbc1",
+    "geometry-validation.json": "567fad09a017d0b2815528d08961c8d6c33534904abfa31fe02f8b9e88337d11",
+    "outer-plane-overlap.json": "a47539b3882871aec43243feda36050970ddacf18946083d1fd731ba8ab8277c",
+    "material-only-validation.json": "9cb9060c66d4afeb55aff470fa61c04d6eba9908278dfa20f73e82c863619056",
+    "visual-review.json": "e09e2213141e5c2ad86ed9d766ff848ccbde8694f84c489cc7706029dddbb339",
+    "review-four.jpg": "73142f7f958c11033c2c62940bf69e678e0ade731447b0cabf769c2c086a6916",
+    "slot-ab.jpg": "714b7702bcd0f02bc867621f989af24a5015fb55c137eaca73df11ad7aa324de"
+  },
+  "dimensionsMm": {
+    "width": 900,
+    "depth": 215,
+    "height": 153
+  },
+  "manufacturer": "三菱電機",
+  "presetManufacturer": "三菱電機",
+  "catalogContract": {
+    "presetId": "mitsubishi-gk2509s3-wall-reference",
+    "kind": "aircon",
+    "category": "hvac",
+    "shapeKey": "air-curtain-wall-horizontal-static",
+    "placementMode": "wall",
+    "nominalEnvelopeMm": [
+      900,
+      215,
+      153
+    ],
+    "manufacturerBodyReferenceMm": [
+      900,
+      190,
+      153
+    ],
+    "rearProjectionSourceMm": 25,
+    "explicitWallMountBaseRequired": true,
+    "wallGeometricHostRequired": true,
+    "actualPhysicalMountVerified": false,
+    "airflowVerified": false,
+    "operationModeled": false,
+    "upperSupport": false,
+    "supportSurface": false,
+    "ownSurfaceSupport": false,
+    "legacyGenericUnchanged": true
+  },
+  "sourceArchive": {
+    "path": "assets/pilots/mitsubishi-gk2509s3-wall-reference-v0.1.1-candidate.zip",
+    "bytes": 512839,
+    "sha256": "98e09b70e447b588a18800ac3183675a9be6a5c173c0296e4272e07ec03c7153",
+    "revision": "0.1.1"
+  },
+  "release": "not released",
+  "runtimeEvidence": {
+    "sourceManifestBeforeAfterSha256": "71458049700a0d6cca6e28c40f8a97044f103c1fca7ca927f401058fec83aa7e",
+    "snapshotIndexSha256": "e917d7834b74bb4c7d48713c587f02615ef40f565d3721e1f1c73a5eea6eae2b",
+    "suiteSummary": "165 files / 2478 tests / 0 failures; documentation links153/0; 199.71s; TS/Vite PASS.",
+    "environment": "Chromium 158.0.8127.0, ANGLE SwiftShader Subzero software WebGL; native GPU, Windows and production unverified. Fresh VM recovery; old BKW same-build control reproduces bounded cold shader stabilization failure.",
+    "renderer": {
+      "isoRaw": "23/23 twice, Near504tri/4 opaque, exact source metadata, FL1900.5–2053.5, rear plate contact; ordinary viewing attempts rolled back, separate actual native Far432/4/26400B diagnostic PASS GL error0.",
+      "fullRaw": "24/24; exact GK and protected existing model metadata, allNear native12/12, unchanged document; viewing rollback HOLD.",
+      "invalidRaw": "6/6 fixture controls + no automatic FL; native0, exact authored envelopes for five dedicated invalids, legacy proxy unchanged, unchanged JSON; viewing rollback HOLD.",
+      "initialHoldProof": "evidence/aaa-20261225-0030/gk-actual-initial-HOLD-diagnostic-PASS.zip",
+      "legacyControlProof": "evidence/aaa-20261225-0030/gk-bkw-software-transaction-control-HOLD.zip",
+      "fastViewingRelease": "HOLD; cold program stabilization exceeds existing 3s / max6 frames in same-software old control; not GK material gate, no gate weakening.",
+      "compactProof": "evidence/aaa-20261225-0030/gk-final-actual-near-PASS-viewing-HOLD.zip",
+      "compactProofSha256": "94be56d2c1bd0fd0a95bfe6da268dcbb3b284a67e4ddf51d6aac76256209c311",
+      "isoRawZipLibrary": "libfile_fde3_f-3f9dea0af40481918eae5ac3abd26225_82339af13d2c81919adf618810d35f9d",
+      "isoRawZipSha256": "f025780cbbe22d8d03130b41477fde4a470fabf51b067e5b56344a3b79deb2d8",
+      "fullRawZipLibrary": "libfile_fde3_f-583b68798ba081919d25ee8e3f99e4a0_82339af13d2c81919adf618810d35f9d",
+      "fullRawZipSha256": "9324deceb57b30cc948610552d023aa4413d6fc5e758da8c7623bfd39ebb1d4a",
+      "invalidRawZipLibrary": "libfile_fde3_f-3c27010aef2c8191bdfb66b216324c78_82339af13d2c81919adf618810d35f9d",
+      "invalidRawZipSha256": "78a9b4b3401adbba5345aeaf19ec027dcee6238cc8505d2f1fc82835f0d40445"
+    },
+    "drawingSummary": "Actual 106/106; local exact/missing/no-base/offset A3 1:5 native46; edited/legacy24; six variants R12 audit/re-save x12 zero errors/fix. Body D190 vs projected D215, rear25, explicit valid/edited FL1900.5, invalid unknown, JSON exact. No formal JIS or physical certification.",
+    "drawingProof": "evidence/aaa-20261225-0030/gk-jis-crossformat-compact.zip",
+    "drawingProofSha256": "6d8443a17cbf0412c8f139bedffdc224853aed02f2d870e7e3cd6b79b9fc75ea",
+    "uiSummary": "Actual imported scenes, inspector and camera views verified; dedicated authoring interaction E2E remains pending. Source guard unit tests12 targeted and full suite recorded separately.",
+    "ledgerSummary": "Development integration checkpoint, full near and output proofs verified; normal viewing mode stability HOLD (old control also fails), no AAA/model function/physical GPU/install certification."
+  }
+}

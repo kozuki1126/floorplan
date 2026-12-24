@@ -41,7 +41,7 @@ import { inspectLateralShowcaseUpgrade, planLateralShowcaseUpgrade } from './lib
 import { inspectNocriaUpgrade, planNocriaUpgrade } from './lib/nocriaUpgrade';
 import { inspectFixtureModelReference } from './lib/fixtureModelStatus';
 import { authenticateVerifiedNativeAsset, hasVerifiedNativeAssetByteLength, type VerifiedNativeAsset } from './lib/verifiedImportRegistry';
-import { fixtureHeight, fixturePlacementMode, applyFixturePatch, detachChildren, hasGroundedGeometricSupport, isBkw62kOpenReference, hasValidWallFixtureHost, isSupportFixture, isSurfacePlaceable, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, type FloorFixtureReferenceDatum, planSurfaceFixtureEdgeAlignment, type SurfaceAlignMode, planSurfaceFixtureSideDuplicate, type SurfaceDuplicateSide, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, planPreciseSurfaceFixtureInPlaceRotation, planSupportedFixtureRotationGesture, planSurfaceFixtureLocalNudge, fixtureSupportPlane, placeFixtureOnSupport } from './lib/fixturePlacement';
+import { fixtureHeight, fixturePlacementMode, applyFixturePatch, detachChildren, hasGroundedGeometricSupport, isBkw62kOpenReference, isGk2509s3Reference, hasValidWallFixtureHost, isSupportFixture, isSurfacePlaceable, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, type FloorFixtureReferenceDatum, planSurfaceFixtureEdgeAlignment, type SurfaceAlignMode, planSurfaceFixtureSideDuplicate, type SurfaceDuplicateSide, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, planPreciseSurfaceFixtureInPlaceRotation, planSupportedFixtureRotationGesture, planSurfaceFixtureLocalNudge, fixtureSupportPlane, placeFixtureOnSupport } from './lib/fixturePlacement';
 import { findFreeFixturePlacement, planExactFloorFixtureCenter, planExactFloorFixtureHeading, planStrictFloorFixtureWallGap, planStrictFloorFixturePeerGap, planStrictFloorFixtureDuplicate, planStrictFloorFixtureRepeatedDuplicate, type FloorPeerGapSide, planExactFloorFixtureProjectedCorner, type FloorCoordinateTarget, planPreciseFloorFixtureHeading, planPreciseSupportAssemblyHeading, planExactSupportAssemblyHeading, planExactSupportAssemblyCenter, type FixturePlacementContext, type FixturePlacementResult } from './lib/fixtureAutoPlacement';
 import { normalizeLevelPatch, selectionLevelId, type LevelEntityCollections } from './lib/levels';
 import {
@@ -2247,7 +2247,7 @@ export default function App() {
       return;
     }
     const wall=current.walls.find(item=>item.id===wallId&&item.levelId===resolvedActiveLevelId);
-    const candidate=wall&&(!isBkw62kOpenReference(fixture)||current.walls.filter(item=>item.id===wallId).length===1)&&planWallFixturePlacement(fixture,wall,level.height,current.ceilings,current.openings);
+    const candidate=wall&&(!(isBkw62kOpenReference(fixture)||isGk2509s3Reference(fixture))||current.walls.filter(item=>item.id===wallId).length===1)&&planWallFixturePlacement(fixture,wall,level.height,current.ceilings,current.openings);
     if(!candidate){
       void showAlert({
         title:'指定した壁に配置できません',
@@ -2269,7 +2269,7 @@ export default function App() {
     const level=current.levels.find(item=>item.id===resolvedActiveLevelId);
     if(!fixture||!level||fixture.locked||fixturePlacementMode(fixture)!=='wall')return;
     const candidate={...fixture,wallMountBaseElevation:value===null?undefined:value};
-    if(isBkw62kOpenReference(fixture)){
+    if(isBkw62kOpenReference(fixture)||isGk2509s3Reference(fixture)){
       if(value!==null&&(!Number.isFinite(value)||value<0))return;
       // Explicit authoring is allowed before a host exists; no inferred mount or FL.
       if(value===null||!fixture.hostWallId||!hasValidWallFixtureHost(candidate,current.walls,level.height,current.ceilings,current.openings)){

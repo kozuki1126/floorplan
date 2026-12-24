@@ -1,12 +1,12 @@
 import { FIXTURE_KINDS, isTableOnlyFixture } from '../data/fixtures';
 import type { Fixture, Zone } from '../types';
-import { fixturePlacementMode, isBkw62kOpenReference } from './fixturePlacement';
+import { fixturePlacementMode, isBkw62kOpenReference, isGk2509s3Reference } from './fixturePlacement';
 import { fixturePolygon, polygonDistance, polygonInsidePolygon, zonePolygon } from './geometry';
 
 /** Actual footprint, not only the catalog kind, determines usable seat capacity. */
 export function fixtureSeatCapacity(fixture: Fixture): number {
   const meta = FIXTURE_KINDS[fixture.kind];
-  if (isBkw62kOpenReference(fixture)||meta.seats <= 0 || isTableOnlyFixture(fixture)) return 0;
+  if (isBkw62kOpenReference(fixture)||isGk2509s3Reference(fixture)||meta.seats <= 0 || isTableOnlyFixture(fixture)) return 0;
   if (fixturePlacementMode(fixture) !== 'floor') return 0;
   const height = fixture.height ?? meta.height;
   if (![fixture.width, fixture.depth, height].every((value) => Number.isFinite(value) && value > 0)) return 0;
@@ -49,7 +49,7 @@ export function customerSeatCapacity(zones: Zone[], fixtures: Fixture[]): number
   const tables = fixtures.filter(fixture => fixture.phase !== 'demolish'
     && fixturePlacementMode(fixture) === 'floor'
     && [fixture.width, fixture.depth, fixture.height ?? FIXTURE_KINDS[fixture.kind].height].every(value => Number.isFinite(value) && value > 0)
-    && !isBkw62kOpenReference(fixture)
+    && !isBkw62kOpenReference(fixture) && !isGk2509s3Reference(fixture)
     && ['table2', 'table4', 'counter'].includes(fixture.kind)
     && (isTableOnlyFixture(fixture) || fixtureSeatCapacity(fixture) > 0))
     .map(fixture => ({ fixture, zones: memberships(fixture), polygon: fixturePolygon(fixture) }));

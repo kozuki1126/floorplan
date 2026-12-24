@@ -1416,6 +1416,14 @@ export const FIXTURE_ASSET_PRESETS: FixtureAssetPreset[] = [
     sourceNote: '2018/4承認図・公式閉蓋外形1104×743×852mm、本体1100×690×716mm、下FL75/上FL791、後ヒンジ40mm、前余り13mm。庫内960×550×616mmと開蓋85°は資料値のみ未モデル。静止閉蓋、柔軟配線・排水・現設置占有・部品寸法・冷却・電気・開閉・車輪・載置支持・荷重・施工未認証。',
   },
   {
+    id: 'mitsubishi-gk2509s3-wall-reference', category: 'hvac',
+    label: 'GK-2509S3 エアーカーテン（水平壁付・静止参考）',
+    manufacturer: '三菱電機', model: 'GK-2509S3', kind: 'aircon',
+    widthMm: 900, depthMm: 215, heightMm: 153, color: '#c9c2a8',
+    sourceUrl: 'https://dl.mitsubishielectric.co.jp/dl/ldg/wink/ssl/wink_doc/m_contents/wink/FAN_SN/gk-2509s3_1_sn.pdf',
+    sourceNote: '公式GK-2509S3水平壁付参考外形900×215×153mm（本体D190＋後25mm参考）。上部吸込W870・5区画、下部130/中央80mmは資料値。浅い不透過スリット・背面板等は独自近似、静止非作動。固定・気流・電気・施工・安全・載置支持未確認。',
+  },
+  {
     id: 'combiwith-bkw62k-open-reference', category: 'sanitary',
     label: 'BK-W62K 壁付ベビーキープ（開状態参考）',
     manufacturer: 'コンビウィズ', model: 'BK-W62K', kind: 'custom',
@@ -1618,6 +1626,7 @@ const ASSET_RENDER_PROFILES: Record<string, AssetRenderProfile> = {
   'panasonic-cs568cg2e': { shapeKey: 'aircon-cassette', placementMode: 'ceiling' },
   'mitsubishi-pl-zrp80ea': { shapeKey: 'aircon-cassette', placementMode: 'ceiling' },
   'mitsubishi-pl-ea7-63': { shapeKey: 'aircon-cassette', placementMode: 'ceiling' },
+  'mitsubishi-gk2509s3-wall-reference': { shapeKey: 'air-curtain-wall-horizontal-static', placementMode: 'wall' },
   'combiwith-bkw62k-open-reference': { shapeKey: 'baby-seat-wall-open-reference', placementMode: 'wall' },
   'daikin-f40ztep-w-indoor-closed': { shapeKey: 'aircon-wall-closed-rounded', placementMode: 'wall' },
   'daikin-e-series-f40ztep': { shapeKey: 'aircon-wall', placementMode: 'wall' },
