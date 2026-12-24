@@ -1991,3 +1991,14 @@ it('draws QT300 static base and approximate screen only for the new exact ID/sha
  expect(screen).toContain('data-reference-kind="independent-static-approximation"');expect(JSON.stringify(d)).toBe(before);
  for(const old of [{...f,assetPresetId:'toshibatec-qt300'},{...f,shapeKey:'pos-register' as Fixture['shapeKey']}])expect(buildPlanSvg(floorplan({fixtures:[old],zones:[]}))).not.toContain('fixture-qt300-base');
 });
+
+it('draws RFT closed full 476mm and separate 450mm support deck reference without changing legacy freezer symbols',()=>{
+ const f:Fixture={...fixture,id:'rft',name:'RFT-120MTCJ',kind:'freezer',shapeKey:'cold-freezer-worktable-closed' as Fixture['shapeKey'],assetPresetId:'hoshizaki-rft120mtcj-handle476',placementMode:'floor',width:1.2,depth:.476,height:.8,x:1,y:1,rotation:30,phase:'new'};
+ const d=floorplan({fixtures:[f],zones:[]}),before=JSON.stringify(d),svg=buildPlanSvg(d);
+ const get=(role:string)=>svg.match(new RegExp(`<[^>]+data-role="${role}"[^>]*>`))?.[0]??'',n=(t:string,k:string)=>Number(t.match(new RegExp(` ${k}="([^"]+)"`))?.[1]),scale=Number(svg.match(/data-scale-svg-units-per-meter="([^"]+)"/)?.[1]);
+ const deck=get('fixture-rft-deck'),strip=get('fixture-rft-handle-exclusion-reference');
+ expect(n(deck,'height')*1000/scale).toBeCloseTo(450,5);expect(n(strip,'height')*1000/scale).toBeCloseTo(26,5);expect(n(deck,'y')-n(strip,'y')).toBeCloseTo(n(strip,'height'),8);
+ expect(deck).toContain('data-reference-rear-offset-mm="13"');expect(svg.match(/data-role="fixture-rft-handle-reference"/g)).toHaveLength(2);
+ expect(JSON.stringify(d)).toBe(before);
+ for(const old of [{...f,assetPresetId:'hoshizaki-rft120mncj'},{...f,shapeKey:'cold-worktable-closed' as Fixture['shapeKey']}])expect(buildPlanSvg(floorplan({fixtures:[old],zones:[]}))).not.toContain('fixture-rft-deck');
+});

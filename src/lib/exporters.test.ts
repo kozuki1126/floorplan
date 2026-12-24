@@ -1417,3 +1417,17 @@ it('QT300 full-envelope support across SVG, CSV, DXF and A4; millimeter spill or
  expect(dxfComments(dxf)).toContain('FIXTURE_MOUNT ID qt-spill LAYER FIXTURE_SURFACE_UNVERIFIED SUPPORT qt-deck FL_BASE_MM UNKNOWN GEOMETRY_ONLY');
  expect(JSON.stringify(doc)).toBe(before);
 });
+
+it('RFT parent envelope and deck metadata separate while child support FL is geometry-only and CSV unchanged schema',async()=>{
+ const d=makeDocument(createDefaultProject('retail'),[],[],[]),level=d.levels[0]!;
+ const parent:Fixture={id:'rft',name:'RFT-120MTCJ',kind:'freezer',manufacturer:'ホシザキ',model:'RFT-120MTCJ',assetPresetId:'hoshizaki-rft120mtcj-handle476',shapeKey:'cold-freezer-worktable-closed' as Fixture['shapeKey'],levelId:level.id,x:1,y:1,width:1.2,depth:.476,height:.8,rotation:0,color:'#888',locked:false,placementMode:'floor'};
+ const child:Fixture={id:'child',name:'POS',kind:'register',levelId:level.id,x:1.5,y:1.026,width:.2,depth:.2,height:.3,rotation:0,color:'#888',locked:false,placementMode:'surface',supportFixtureId:'rft'};
+ const bad={...child,id:'spill',y:1.025};d.fixtures=[parent,child,bad];const before=JSON.stringify(d);
+ const a=equipmentScheduleEntries(d);expect(a[0]!.lines[5]).toContain('D450');expect(a[0]!.lines[5]).toContain('取手26mm除外');expect(a[1]!.lines[5]).toContain('FL+800mm');expect(a[2]!.lines[5]).toContain('要確認');expect(a[2]!.lines[5]).not.toContain('FL+');
+ const csv=(await fixturesCsvBlob(d).text()).replace(/^\uFEFF/,'').split('\r\n').map(l=>l.split(','));const i=(name:string)=>csv[0]!.indexOf(name),row=(id:string)=>csv.find(l=>l[i('什器ID')]===id)!;
+ expect(row('rft')[i('奥行(mm)')]).toBe('476');expect(row('child')[i('FL下端参考(mm)')]).toBe('800');expect(row('spill')[i('FL下端参考(mm)')]).toBe('');expect(csv[0]!.some(s=>s.includes('天板'))).toBe(false);
+ const svg=await (await svgBlob(d)).text();expect(svg).toContain('data-rft-support-deck-status="valid" data-rft-support-deck-w-mm="1200" data-rft-support-deck-d-mm="450"');expect(svg).toContain('data-rft-excluded-handle-mm="26"');
+ const raw=await dxfBlob(d).text();expect(raw).toContain('RFT_DECK_D_MM=450');expect(raw).toContain('RFT_EXCLUDED_HANDLE_MM=26');expect(dxfComments(raw)).toContain('FIXTURE_MOUNT ID child LAYER FIXTURE_SURFACE SUPPORT rft FL_BASE_MM 800 GEOMETRY_ONLY');
+ const invalid={...d,fixtures:[{...parent,depth:.45},child,bad]};expect(equipmentScheduleEntries(invalid)[0]!.mountNeedsReview).toBe(true);const invalidSvg=await (await svgBlob(invalid)).text();expect(invalidSvg).toContain('data-rft-support-deck-status="needs-review"');expect(invalidSvg).not.toContain('data-rft-support-deck-d-mm=');
+ expect(JSON.stringify(d)).toBe(before);
+});

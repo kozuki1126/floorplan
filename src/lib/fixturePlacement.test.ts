@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Fixture, Level, Opening, Wall } from '../types';
-import { applyFixturePatch, findSupportFixture, fixtureMountingHeight, fixturePlacementBaseElevation, isValidFixtureSupport, normalizeFixtureSupportGraph, hasValidWallFixtureHost, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureWallGap, planFloorFixtureReferenceAlignment, measureFloorFixturePair, hasValidCeilingPanelHost, ceilingPanelHostElevation, directCeilingReferenceHostElevation, hasValidDirectCeilingReferenceHost, xfxLightNominal, isDirectCeilingReference, qt300Nominal, hasValidQt300Support, hasGroundedQt300Reference, measureFloorFixtureWall, measureSurfaceFixtureSupport, planSurfaceFixtureEdgeAlignment, measureSurfaceSiblingSpacing, planSurfaceFixtureSideDuplicate, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, planPreciseSurfaceFixtureInPlaceRotation, isSupportFixture, isVisualOnlyRiceCart, hasGroundedGeometricSupport, planSupportedFixtureRotationGesture, planSurfaceFixtureLocalNudge, fixtureSupportPlane, placeFixtureOnSupport, coldWorktableDeckOverlay, isVisualOnlyHandwashStand, isVisualOnlyWastebin, isVisualOnlyTeaDispenser, isVisualOnlyKnifeCabinet, isVisualOnlyDishDispenser, isVisualOnlyXCart, isVisualOnlyUmbrellaStand, isVisualOnlyGuidePole, isVisualOnlySign, isVisualOnlyBakeryCart, isVisualOnlySupportChair, isVisualOnlyThreeSeatBench, isVisualOnlyShoppingCart, isVisualOnlyFoldedBasket, isVisualOnlyGarmentRack, isVisualOnlyFittingRoom, isVisualOnlyShoeMirrorStool, isVisualOnlyDigitalAFrame, isVisualOnlyDoubleBowlSink, isVisualOnlyElectricGriddle, isVisualOnlyLateralShowcase, isVisualOnlyNocriaX, isVisualOnlyWebSpeezaS, isVisualOnlyMshcRamp, mshcRampNominal, doubleBowlSinkNominal, measureDoubleBowlSinkReferencePoints, measureFixtureFrontProjection, measureFixtureLongitudinalEndClearance, parseFloorWallGapMm, measureFixtureAuthoredEnvelope } from './fixturePlacement';
+import { applyFixturePatch, findSupportFixture, fixtureMountingHeight, fixturePlacementBaseElevation, isValidFixtureSupport, normalizeFixtureSupportGraph, hasValidWallFixtureHost, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureWallGap, planFloorFixtureReferenceAlignment, measureFloorFixturePair, hasValidCeilingPanelHost, ceilingPanelHostElevation, directCeilingReferenceHostElevation, hasValidDirectCeilingReferenceHost, xfxLightNominal, isDirectCeilingReference, qt300Nominal, rftColdFreezerNominal, hasValidQt300Support, hasGroundedQt300Reference, measureFloorFixtureWall, measureSurfaceFixtureSupport, planSurfaceFixtureEdgeAlignment, measureSurfaceSiblingSpacing, planSurfaceFixtureSideDuplicate, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, planPreciseSurfaceFixtureInPlaceRotation, isSupportFixture, isVisualOnlyRiceCart, hasGroundedGeometricSupport, planSupportedFixtureRotationGesture, planSurfaceFixtureLocalNudge, fixtureSupportPlane, placeFixtureOnSupport, coldWorktableDeckOverlay, isVisualOnlyHandwashStand, isVisualOnlyWastebin, isVisualOnlyTeaDispenser, isVisualOnlyKnifeCabinet, isVisualOnlyDishDispenser, isVisualOnlyXCart, isVisualOnlyUmbrellaStand, isVisualOnlyGuidePole, isVisualOnlySign, isVisualOnlyBakeryCart, isVisualOnlySupportChair, isVisualOnlyThreeSeatBench, isVisualOnlyShoppingCart, isVisualOnlyFoldedBasket, isVisualOnlyGarmentRack, isVisualOnlyFittingRoom, isVisualOnlyShoeMirrorStool, isVisualOnlyDigitalAFrame, isVisualOnlyDoubleBowlSink, isVisualOnlyElectricGriddle, isVisualOnlyLateralShowcase, isVisualOnlyNocriaX, isVisualOnlyWebSpeezaS, isVisualOnlyMshcRamp, mshcRampNominal, doubleBowlSinkNominal, measureDoubleBowlSinkReferencePoints, measureFixtureFrontProjection, measureFixtureLongitudinalEndClearance, parseFloorWallGapMm, measureFixtureAuthoredEnvelope } from './fixturePlacement';
 
 function makeFixture(patch: Partial<Fixture> & Pick<Fixture, 'id'>): Fixture {
   const { id, ...rest } = patch;
@@ -1045,5 +1045,32 @@ describe('QT300 exact maximum-height integrated POS support contract',()=>{
    const f={...qt,...patch} as Fixture;expect(hasValidQt300Support(f,[f,desk])).toBe(false);expect(isSupportFixture(f)).toBe(false);
   }
   for(const placementMode of ['floor','wall','ceiling'] as const){const f={...qt,placementMode,supportFixtureId:undefined};expect(measureFixtureAuthoredEnvelope(f,[f,desk],3)?.fl).toBeNull();}
+ });
+});
+
+describe('RFT-120MTCJ exact closed handle envelope and nominal deck',()=>{
+ const rft=makeFixture({id:'rft',assetPresetId:'hoshizaki-rft120mtcj-handle476',shapeKey:'cold-freezer-worktable-closed',kind:'freezer',manufacturer:'ホシザキ',model:'RFT-120MTCJ',placementMode:'floor',width:1.2,depth:.476,height:.8,x:1,y:1,rotation:0});
+ const load=makeFixture({id:'load',placementMode:'surface',supportFixtureId:rft.id,x:1.5,y:1.026,width:.2,depth:.2,height:.3});
+ it('separates D476 from D450 deck, exactly excludes front 26mm and uses FL800',()=>{
+  expect(rftColdFreezerNominal(rft)).toBe(true);const deck=fixtureSupportPlane(rft)!;
+  expect(deck).toMatchObject({width:1.2,depth:.45,height:.8,strict:true});expect(deck.x).toBeCloseTo(1,12);expect(deck.y).toBeCloseTo(1.026,12);
+  expect(fixtureSupportPlane({...rft,rotation:180})?.y).toBeCloseTo(1,12);
+  const ninety=fixtureSupportPlane({...rft,rotation:90})!;expect(ninety.x).toBeCloseTo(.987,12);expect(ninety.y).toBeCloseTo(1.013,12);
+  expect(isValidFixtureSupport([rft,load],load,rft)).toBe(true);expect(measureSurfaceFixtureSupport(load,[rft,load])?.bottomElevation).toBe(.8);
+  const over={...load,y:1.0255};expect(isValidFixtureSupport([rft,over],over,rft)).toBe(false);
+  expect(normalizeFixtureSupportGraph([rft,over])[1]).toMatchObject({x:over.x,y:over.y,width:over.width,depth:over.depth});expect(normalizeFixtureSupportGraph([rft,over])[1].supportFixtureId).toBeUndefined();
+  for(const patch of [{depth:.4765},{height:.8005},{manufacturer:'other'},{model:'other'},{hostWallSide:1 as const},{wallMountBaseElevation:.8}]){
+   const resized=applyFixturePatch([rft,load],rft.id,patch,rft.levelId);expect(resized[1].supportFixtureId).toBeUndefined();expect(resized[1]).toMatchObject({x:load.x,y:load.y,rotation:load.rotation});
+  }
+ });
+ it('uses rotated support and overlay, preserves old RT deck and rejects wrong identity/ref/pose',()=>{
+  const rotated={...rft,rotation:30};const before=JSON.stringify(rotated);const overlay=coldWorktableDeckOverlay([rotated],rotated.id)!;
+  const dist=(a:{x:number;y:number},b:{x:number;y:number})=>Math.hypot(a.x-b.x,a.y-b.y);
+  expect(overlay.deckDepthMm).toBe(450);expect(dist(overlay.deck[1],overlay.deck[2])).toBeCloseTo(.45,12);expect(dist(overlay.handleStrip[1],overlay.handleStrip[2])).toBeCloseTo(.026,12);expect(dist(overlay.handleStrip[2],overlay.deck[1])).toBeCloseTo(0,12);expect(JSON.stringify(rotated)).toBe(before);
+  const rt=makeFixture({id:'rt',kind:'custom',assetPresetId:'hoshizaki-rt120mncgml',placementMode:'floor',x:1,y:1,width:1.2,depth:.626,height:.8});expect(coldWorktableDeckOverlay([rt],rt.id)?.deckDepthMm).toBe(600);
+  for(const patch of [{assetPresetId:'hoshizaki-rft120mncj'},{shapeKey:'fridge-counter'},{kind:'counter'},{manufacturer:'other'},{model:'other'},{depth:.4765},{height:.8005},{placementMode:'surface'},{placementMode:'wall'},{placementMode:'ceiling'},{placementMode:undefined},{phase:'demolish'},{supportFixtureId:'fake'},{hostWallId:'fake'},{hostWallSide:1},{wallMountBaseElevation:.8}]){
+   const f={...rft,...patch} as Fixture;expect(rftColdFreezerNominal(f)).toBe(false);expect(fixtureSupportPlane(f)).toBeNull();
+  }
+  for(const placementMode of ['surface','wall','ceiling'] as const){const f={...rft,placementMode,supportFixtureId:rt.id};expect(isValidFixtureSupport([f,rt],f,rt)).toBe(false);expect(measureFixtureAuthoredEnvelope(f,[f,rt],3)?.fl).toBeNull();}
  });
 });

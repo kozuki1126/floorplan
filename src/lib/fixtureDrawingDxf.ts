@@ -115,7 +115,7 @@ export function buildEquipmentDrawingDxf(doc:FloorplanDocument,fixtureId:string)
       const role=e.attributes['data-role']??'';
       if(e===envelope||e.name==='text')return;
       if(e.name==='g'&&role==='equipment-reference-lines'){e.children.forEach(visit);return;}
-      const nominalBody=role==='equipment-meg-nominal-body';
+      const nominalBody=role==='equipment-meg-nominal-body'||role==='equipment-rft-nominal-body';
       if((!nominalBody&&!role.startsWith('equipment-reference-'))||!['line','rect'].includes(e.name)||e.attributes.transform||e.children.length)throw new Error('機器DXF参考線形式を確認してください');
       if(!meta.reference)throw new Error('機器DXF未確認参考線を拒否しました');
       const layer=`EQ_${nominalBody?'NOM':'REF'}_${v.toUpperCase()}`,fields={ROLE:role,VIEW:v};

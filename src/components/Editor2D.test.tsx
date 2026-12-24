@@ -1623,3 +1623,12 @@ it('QT300 base and inactive display projection share local coordinates, legacy g
  expect(val(screen,'x')).toBeCloseTo(2,10);expect(val(screen,'y')).toBeCloseTo(3,10);expect(val(screen,'width')).toBeCloseTo(.359,10);expect(val(screen,'height')).toBeCloseTo(.118,10);expect(screen).toContain('independent-static-approximation');
  for(const old of [{...f,assetPresetId:'toshibatec-qt300'},{...f,shapeKey:'pos-compact' as const}])expect(renderEditor(false,{fixtures:[old],initialScale:150})).not.toContain('fixture-qt300-base');
 });
+
+it('RFT exact closed plan separates 450mm deck and 26mm non-support handle band, old MNCJ remains generic',()=>{
+ const f:Fixture={...createFixture('freezer',2,3),id:'rft',assetPresetId:'hoshizaki-rft120mtcj-handle476',shapeKey:'cold-freezer-worktable-closed',width:1.2,depth:.476,height:.8,x:2,y:3,rotation:30,placementMode:'floor',manufacturer:'ホシザキ',model:'RFT-120MTCJ'};
+ const markup=renderEditor(false,{fixtures:[f],initialScale:150});
+ const deck=markup.match(/<rect[^>]*data-role="fixture-rft-deck"[^>]*>/)?.[0]!,strip=markup.match(/<rect[^>]*data-role="fixture-rft-handle-exclusion-reference"[^>]*>/)?.[0]!;
+ const val=(tag:string,key:string)=>Number(tag.match(new RegExp(` ${key}="([^"]+)"`))?.[1]);
+ expect(val(deck,'y')).toBeCloseTo(3.026,10);expect(val(deck,'height')).toBeCloseTo(.45,10);expect(val(strip,'y')).toBeCloseTo(3,10);expect(val(strip,'height')).toBeCloseTo(.026,10);expect(markup.match(/data-role="fixture-rft-handle-reference"/g)).toHaveLength(2);
+ for(const old of [{...f,assetPresetId:'hoshizaki-rft120mncj'},{...f,shapeKey:'fridge-counter' as const}])expect(renderEditor(false,{fixtures:[old],initialScale:150})).not.toContain('fixture-rft-deck');
+});

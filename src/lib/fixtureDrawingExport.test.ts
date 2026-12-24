@@ -72,3 +72,12 @@ it('QT300 native PDF paths preserve exact W/D/H and legacy envelope-only control
  expect(split.shapes.length).toBe(52);expect(find(split.rasterRoot,'equipment-qt-nominal-facts')).toHaveLength(1);
  expect(splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,'legacy')).shapes).toHaveLength(24);
 });
+
+it('RFT native PDF uses occupied D476 and separately dotted D450 body in top/right, not duplicate front outline',()=>{
+ const f:Fixture={...fixture,id:'rft',name:'RFT-120MTCJ',kind:'freezer',manufacturer:'ホシザキ',model:'RFT-120MTCJ',assetPresetId:'hoshizaki-rft120mtcj-handle476',shapeKey:'cold-freezer-worktable-closed' as Fixture['shapeKey'],width:1.2,depth:.476,height:.8,placementMode:'floor'};
+ const d=makeDocument(createDefaultProject('retail'),[],[f,{...f,id:'legacy',assetPresetId:'hoshizaki-rft120mncj',depth:.45}],[]);
+ const split=splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,f.id));
+ expect(split.labels.map(v=>v.text)).toEqual(['W 1200','H 800','D 476']);expect(split.shapes.filter(v=>v.kind==='rect'&&v.strokeWidth===.45).map(v=>[v.w,v.h])).toEqual([[120,47.6],[120,80],[47.6,80]]);
+ expect(split.shapes.filter(v=>v.dash.join(' ')==='0.5 1').map(v=>[v.w,v.h])).toEqual([[120,45],[45,80]]);
+ expect(find(split.rasterRoot,'equipment-rft-nominal-facts')).toHaveLength(1);expect(splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,'legacy')).shapes).toHaveLength(24);
+});

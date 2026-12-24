@@ -77,6 +77,7 @@ export function inspectFixtureModelReference(fixture:Fixture,state:ModelState,co
   if(reference){
     if(rows.some(r=>r.editedMm===null||r.editedMm<=0)){dimensionStatus='unknown';dimensions='登録外形と編集寸法を照合できません';}
     else if(rows.every(r=>Math.abs(r.deltaMm!)<=1e-6)){dimensionStatus='exact';dimensions='登録外形と編集寸法が一致';}
+    else if(fixture.assetPresetId==='hoshizaki-rft120mtcj-handle476'){dimensionStatus='mismatch';dimensions='寸法不一致・取手込み固定原寸条件外';}
     else if(fixture.assetPresetId==='toshibatec-qt300-15-white-max419'){dimensionStatus='mismatch';dimensions='寸法不一致・最大高固定POSの厳密原寸条件外';}
     else if(fixture.assetPresetId==='panasonic-xfx450denle9'){dimensionStatus='mismatch';dimensions='寸法不一致・天井直付照明の厳密原寸条件外';}
     else if(fixture.assetPresetId==='maruzen-mshc30se-ramp-reference'){dimensionStatus='mismatch';dimensions='寸法不一致・図面スロープ参考の厳密原寸条件外';}
@@ -101,7 +102,7 @@ export function inspectFixtureModelReference(fixture:Fixture,state:ModelState,co
     placementMatch=context.storeyHeight!==undefined&&hasValidDirectCeilingReferenceHost(fixture,context.storeyHeight,context.ceilings);
     placement=placementMatch?'天井支持面の図面上の幾何条件一致':'天井支持面未確認・原寸表示の支持条件外';
   }else{
-    placementMatch=!fixture.supportFixtureId&&!fixture.hostWallId;
+    placementMatch=!fixture.supportFixtureId&&!fixture.hostWallId&&(fixture.assetPresetId!=='hoshizaki-rft120mtcj-handle476'||(fixture.placementMode==='floor'&&fixture.hostWallSide===undefined&&fixture.wallMountBaseElevation===undefined));
     placement=placementMatch?'床置き指定（現地設置は未確認）':'床置きと支持参照が不一致';
   }
 
@@ -122,7 +123,9 @@ export function inspectFixtureModelReference(fixture:Fixture,state:ModelState,co
     ||(fixture.kind==='custom'&&fixture.manufacturer==='パナソニック エレクトリックワークス'&&fixture.model==='XFX450DEN LE9');
   const qt300IdentityMatch=fixture.assetPresetId!=='toshibatec-qt300-15-white-max419'
     ||(fixture.kind==='register'&&fixture.manufacturer==='東芝テック'&&fixture.model==='QT-300');
-  const shapeMatch=reference?Boolean(expectedShape&&fixture.shapeKey===expectedShape&&mshcIdentityMatch&&xfxIdentityMatch&&qt300IdentityMatch||defaultChairShapeMatch):true;
+  const rftIdentityMatch=fixture.assetPresetId!=='hoshizaki-rft120mtcj-handle476'
+    ||(fixture.kind==='freezer'&&fixture.manufacturer==='ホシザキ'&&fixture.model==='RFT-120MTCJ');
+  const shapeMatch=reference?Boolean(expectedShape&&fixture.shapeKey===expectedShape&&mshcIdentityMatch&&xfxIdentityMatch&&qt300IdentityMatch&&rftIdentityMatch||defaultChairShapeMatch):true;
   let shape:string|null=null;
   let shapeStatus:FixtureModelReferenceStatus['shapeStatus']='none';
   if(fixture.assetPresetId==='fujitsu-as-x404r2'&&fixture.shapeKey==='aircon-wall'){

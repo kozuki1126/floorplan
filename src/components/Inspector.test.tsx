@@ -127,3 +127,8 @@ it('QT300 new registered 15-inch white max419 static OFF differs from old generi
  const legacy=catalogModelAvailability('toshibatec-qt300'),native=catalogModelAvailability('toshibatec-qt300-15-white-max419');
  expect(legacy.label).toContain('旧型番参照');expect(native.label).toContain('要支持面・消灯');expect(native.detail).toContain('ベース265×271mm');expect(native.detail).toContain('決済・印刷・電気・耐荷重・施工は未認証');
 });
+
+it('RFT MTCJ actual reference and older MNCJ dimensions are distinct, support remains geometry only',()=>{
+ const old=catalogModelAvailability('hoshizaki-rft120mncj'),rft=catalogModelAvailability('hoshizaki-rft120mtcj-handle476');
+ expect(old.label).toContain('旧寸法要確認');expect(old.detail).toContain('本体D600mm');expect(rft.detail).toContain('1200×476×800mm');expect(rft.detail).toContain('1200×450mm');expect(rft.detail).toContain('実耐荷重');
+});

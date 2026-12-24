@@ -3992,3 +3992,66 @@ button.text-danger:disabled {
     height: 13px;
   }
 }
+
+/* Compact phone viewport: warning and rendering statuses remain visible, while
+   the secondary camera/edit controls can be disclosed without covering the view.
+   display: contents preserves the original desktop flex items and order. */
+.three-tools-secondary {
+  display: contents;
+}
+.three-tools > .three-tools-phone-only {
+  display: none;
+}
+
+@media (max-width: 480px) {
+  .three-tools {
+    left: 10px;
+    right: 10px;
+    max-width: none;
+    justify-content: flex-start;
+    gap: 3px;
+    padding: 4px;
+  }
+  .three-tools .model-asset-badge {
+    max-width: 100% !important;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-size: 11px;
+    line-height: 1.25;
+  }
+  .three-tools > [data-direct-ceiling-unconfirmed-count] {
+    flex-basis: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+  .three-tools > button,
+  .three-tools-secondary button {
+    flex: none;
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .three-tools > button {
+    order: 1;
+  }
+  .three-tools > .three-tools-phone-only {
+    display: inline-flex;
+  }
+  .three-tools > .three-tools-disclosure {
+    width: auto;
+    padding-inline: 7px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+  .three-tools[data-mobile-tools-expanded="false"] > .three-tools-secondary {
+    display: none;
+  }
+  .three-tools-secondary > * {
+    order: 2;
+  }
+  .three-tools[data-mobile-tools-expanded="true"] {
+    max-height: 60%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}

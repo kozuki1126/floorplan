@@ -4935,6 +4935,25 @@ describe('read-only direct ceiling reference warning in the 3D toolbar', () => {
     expect(html).not.toContain('data-fast-builtin-failure-notice');
     expect(html).not.toContain('FL上端');
   });
+  it('keeps warning outside mobile disclosure, links all secondary controls and preserves desktop control order', () => {
+    const html=render([light],[]);
+    expect(html).toContain('data-mobile-tools-expanded="false"');
+    const warningIndex=html.indexOf('data-direct-ceiling-unconfirmed-count="1"');
+    const disclosure=html.match(/<button[^>]*aria-label="視点・編集ツールを開く"[^>]*>/)?.[0]??'';
+    expect(disclosure).toContain('aria-expanded="false"');
+    const controlledIds=disclosure.match(/aria-controls="([^"]+)"/)?.[1]?.split(' ')??[];
+    expect(controlledIds).toHaveLength(3);
+    expect(new Set(controlledIds).size).toBe(3);
+    for (const id of controlledIds) {
+      const groupIndex=html.indexOf(`id="${id}" class="three-tools-secondary"`);
+      expect(groupIndex).toBeGreaterThan(warningIndex);
+    }
+    const cameraLabelOrder=['アイソメ表示','上面表示','正面表示','正面壁のみ一時非表示','右側壁のみ一時非表示','左側壁のみ一時非表示','正面・右側壁のみ一時非表示','選択什器にフォーカス','選択什器の正面にフォーカス','全景保持','ウォークスルー表示','アクティブ階のみ表示','他の階をゴースト表示','全階を通常表示','3Dマグネットスナップ','3D移動モード','3D軸回転モード','3D描画品質'];
+    const indices=cameraLabelOrder.map(label=>html.indexOf(`aria-label="${label}"`));
+    expect(indices.every((index,position)=>index>=0&&(position===0||index>indices[position-1]))).toBe(true);
+    expect(html).toMatch(/class="icon-tool three-tools-phone-only"[^>]*aria-label="現在の視点をリセット"/);
+    expect(html).toContain('Home:リセット');
+  });
   it('suppresses the warning for confirmed XFX and legacy panels; duplicate host only invalidates XFX', () => {
     expect(render([light,panel],[ceiling])).not.toContain('data-direct-ceiling-unconfirmed-count');
     expect(render([light,panel],[ceiling,{...ceiling,id:'duplicate'}])).toContain('data-direct-ceiling-unconfirmed-count="1"');
@@ -8727,4 +8746,82 @@ it('QT-300 exact invalid dedicated references use an inert exact-envelope detail
  expect(validNode.children.length).toBeGreaterThan(0);expect(oldNode.children.length).toBeGreaterThan(1);
  let oldEmission=false;oldNode.traverse(o=>{if(o instanceof THREE.Mesh&&o.material instanceof THREE.MeshStandardMaterial&&o.material.emissive.getHex()!==0)oldEmission=true;});expect(oldEmission).toBe(true);
  disposeTree(model);disposeTree(helper);
+});
+
+describe('RFT-120MTCJ exact closed handle-envelope native admission',()=>{
+ const preset='hoshizaki-rft120mtcj-handle476',project=createDefaultProject('retail'),levels:Level[]=[{id:'active',name:'Upper',elevation:4,height:3.2,locked:false}];
+ const fixture:Fixture={...createFixture('freezer',1,1,'active'),id:'rft',name:'rft',x:1,y:1,width:1.2,depth:.476,height:.8,rotation:0,placementMode:'floor',assetPresetId:preset,shapeKey:'cold-freezer-worktable-closed',manufacturer:'ホシザキ',model:'RFT-120MTCJ',fixtureTypeId:'rft-type'};
+ const near=()=>builtinAssetForPreset(preset,'near','0.1.2')!;
+ const type=():FixtureTypeDefinition=>({id:'rft-type',name:'RFT-120MTCJ closed OFF',width:1.2,depth:.476,height:.8,assetModelId:near().id,frontClearance:0,sideClearance:0,utilities:[]});
+ const bad:Partial<Fixture>[]=[{assetPresetId:'hoshizaki-rft120mncj'},{shapeKey:'fridge-counter'},{manufacturer:'other'},{model:'RFT-120MNCJ'},{kind:'custom'},{depth:.45},{depth:.4765},{height:.79},{placementMode:undefined},{placementMode:'surface'},{supportFixtureId:'fake'},{hostWallId:'fake'},{hostWallSide:1},{phase:'demolish'},{levelId:'other'}];
+ it('gates exact nominal floor only; top is the real 450mm deck rather than the 26mm handle strip',()=>{
+  expect(fastBuiltinFixtureImportRequests([fixture],[type()],[near()],'active')[0]?.asset?.storageKey).toBe(builtinAssetForPreset(preset,'far','0.1.2')?.storageKey);
+  for(const patch of bad)expect(fastBuiltinFixtureImportRequests([{...fixture,...patch}],[type()],[near()],'active')).toEqual([]);
+  const batch=createFastFixtureBatch([fixture],project),mesh=batch.getObjectByName('Fixture_FastBatch_Bodies_cold-freezer-worktable-closed') as THREE.InstancedMesh;
+  expect(mesh.count).toBe(1);for(let i=0;i<3;i++){expect(mesh.geometry.boundingBox!.min.getComponent(i)).toBeCloseTo(-.5,5);expect(mesh.geometry.boundingBox!.max.getComponent(i)).toBeCloseTo(.5,5);}
+  const local=new THREE.Mesh(mesh.geometry,new THREE.MeshBasicMaterial({side:THREE.DoubleSide}));local.updateMatrixWorld(true);
+  const fromTop=(x:number,z:number)=>new THREE.Raycaster(new THREE.Vector3(x/1200,1,z/476),new THREE.Vector3(0,-1,0)).intersectObject(local)[0];
+  for(const x of [-580,0,580])for(const z of [-210,13,236])expect((fromTop(x,z).point.y+.5)*800).toBeCloseTo(800,3);
+  for(const x of [78,-370])expect((fromTop(x,-235).point.y+.5)*800).toBeLessThan(750);
+  for(const x of [281,-539])for(const z of [-99,175]){
+   const hit=new THREE.Raycaster(new THREE.Vector3(x/1200,-1,z/476),new THREE.Vector3(0,1,0)).intersectObject(local)[0];expect(hit.point.y).toBeCloseTo(-.5,6);
+  }
+  local.material.dispose();disposeTree(batch);
+  const qtAsset=builtinAssetForPreset('toshibatec-qt300-15-white-max419','near','0.1.1')!;
+  const qtType:FixtureTypeDefinition={id:'qt-type',name:'QT300',assetModelId:qtAsset.id,width:.359,depth:.28,height:.419,frontClearance:0,sideClearance:0,utilities:[]};
+  const qt:Fixture={...createFixture('register',1,1,'active'),id:'qt-rft-child',name:'child',x:1.4,y:1.07,width:.359,depth:.28,height:.419,placementMode:'surface',rotation:0,supportFixtureId:fixture.id,assetPresetId:'toshibatec-qt300-15-white-max419',shapeKey:'pos-compact-15-integrated-printer',manufacturer:'東芝テック',model:'QT-300',fixtureTypeId:qtType.id};
+  expect(fastBuiltinFixtureImportRequests([fixture,qt],[qtType],[qtAsset],'active')).toHaveLength(1);
+  expect(fastBuiltinFixtureImportRequests([fixture,{...qt,y:1.01}],[qtType],[qtAsset],'active')).toHaveLength(0);
+  expect(fastBuiltinFixtureImportRequests([{...fixture,depth:.4765},qt],[qtType],[qtAsset],'active')).toHaveLength(0);
+ });
+ it('authenticates exact Near/Far original 4 static materials, never upgrades old model or stale retained transform',async()=>{
+  for(const [lod,triangles,bytes,sha] of [['near',2410,129832,'9cd6fb6c2dc371d2f7962545bca5420422e2d7986acc7c774d9d6dcc94eaf48b'],['far',478,36008,'f69e3c079805034074834134f3b9fda86e3224c82811ba14bc5365337508aab8']] as const){
+   const asset=builtinAssetForPreset(preset,lod,'0.1.2')!,buffer=await(await getBuiltinAssetBlob(asset.storageKey))!.arrayBuffer();expect(buffer.byteLength).toBe(bytes);expect((await authenticateVerifiedNativeAsset(buffer))?.sha256).toBe(sha);
+   const source=await parseImportedGltfBuffer(buffer);
+   for(const patch of bad)expect(()=>createImportedFixtureRoot(source,{...fixture,...patch},type(),asset,project,levels,[{...fixture,...patch}],[])).toThrow('RFT-120MTCJ');
+   const imported=createImportedFixtureRoot(source,fixture,type(),asset,project,levels,[fixture],[]);
+   expect(imported.userData).toMatchObject({importedAssetReferenceDeckMm:{width:1200,depth:450,height:800,rearOffset:13},importedAssetDeviceState:'off',importedAssetDoorState:'closed',importedAssetSupportLoadStatus:'unverified',importedAssetPlacementBaseElevationMm:0,importedAssetWorldBaseElevationMm:4000,importedAssetUniformScaleMicrounits:1000000,importedAssetRenderedTriangleCount:triangles,importedAssetFittedSizeMm:{width:1200,depth:476,height:800}});
+   const world=new THREE.Box3().setFromObject(imported);expect(world.min.y).toBeCloseTo(4,6);expect(world.max.y).toBeCloseTo(4.8,6);
+   const meshes:THREE.Mesh[]=[];imported.traverse(o=>{expect(o).not.toBeInstanceOf(THREE.Light);if(o instanceof THREE.Mesh)meshes.push(o);});expect(meshes).toHaveLength(4);
+   const geometry=meshes.map(m=>m.geometry);
+   for(const mesh of meshes){const mat=mesh.material as THREE.MeshStandardMaterial;expect(mat.transparent).toBe(false);expect(mat.emissive.getHex()).toBe(0);expect(mesh.geometry.getAttribute('color')).toBeUndefined();}
+   if(lod==='far'){
+    const m=meshes.find(m=>(m.material as THREE.Material).name==='Satin stainless cabinet and tabletop')!,mat=m.material as THREE.MeshStandardMaterial;
+    mat.emissive.setRGB(.1,.1,.1);expect(()=>prepareFastBuiltinPreview(imported)).toThrow('RFT exact nonemissive material');mat.emissive.setRGB(0,0,0);
+    mat.color.setRGB(.1,.1,.1);expect(()=>prepareFastBuiltinPreview(imported)).toThrow('RFT exact nonemissive material');mat.color.setRGB(.35,.37,.38);
+    prepareFastBuiltinPreview(imported);expect(imported.userData).toMatchObject({fastBuiltinDraws:4,fastBuiltinRenderTriangles:478,fastBuiltinTransparentMeshes:0});
+    for(const [i,m]of meshes.entries()){expect(m.geometry).toBe(geometry[i]);expect(m.material).toBeInstanceOf(THREE.MeshLambertMaterial);expect((m.material as THREE.MeshLambertMaterial).emissive.getHex()).toBe(0);}
+   }else{
+    const modelRoot=new THREE.Group(),level=levelRoot('active',4),proxy=new THREE.Group();proxy.name='Fixture_Proxy_rft';proxy.userData={selectableType:'fixture',selectableId:fixture.id};proxy.add(new THREE.Mesh(new THREE.BoxGeometry(1.2,.8,.476),new THREE.MeshBasicMaterial()));level.add(proxy);modelRoot.add(level,imported);
+    const moved={...fixture,x:1.5,rotation:30};expect(updateRetainedFixtureTransforms(modelRoot,[moved],project,levels,[])).toBe(true);expect(imported.rotation.y).toBeCloseTo(-Math.PI/6,6);
+    for(const patch of [{depth:.4765},{model:'RFT-120MNCJ'},{placementMode:'surface' as const},{supportFixtureId:'fake'}])expect(updateRetainedFixtureTransforms(modelRoot,[{...moved,...patch}],project,levels,[])).toBe(false);
+    modelRoot.remove(imported);disposeTree(modelRoot);
+   }
+   disposeTree(imported);disposeTree(source);
+  }
+ });
+ it('invalid dedicated RFT uses a nonemissive exact authored box in detailed and GLB staging; previous generic and RT remain',()=>{
+  const policy=deriveRenderingPolicy({intent:'viewing',viewSettings:{...DEFAULT_VIEW_SETTINGS,template:'work',showShadows:false},fixtureCount:1,requestedLod:'detailed'});
+  const cases:Fixture[]=[{...fixture,depth:.45},{...fixture,depth:.4765},{...fixture,model:'RFT-120MNCJ'},{...fixture,assetPresetId:'other'},{...fixture,placementMode:'surface'}];
+  for(const value of cases){
+   const model=new THREE.Group(),helper=new THREE.Group();
+   buildStackedStoreModel(model,helper,project,levels,'active',[],[value],[],[],[],[],DEFAULT_MATERIALS,policy.effectiveViewSettings,'detailed',1,()=>new THREE.MeshStandardMaterial({color:'#ffffff'}),policy);
+   const check=(root:THREE.Group)=>{
+    const node=root.getObjectByName('Fixture_rft')!;expect(node).toBeTruthy();const meshes:THREE.Mesh[]=[];
+    node.traverse(o=>{expect(o).not.toBeInstanceOf(THREE.Light);if(o instanceof THREE.Mesh)meshes.push(o);});expect(meshes).toHaveLength(1);
+    expect((meshes[0].material as THREE.MeshStandardMaterial).emissive.getHex()).toBe(0);
+    const size=new THREE.Box3().setFromObject(node).getSize(new THREE.Vector3());expect(size.x).toBeCloseTo(value.width,6);expect(size.y).toBeCloseTo(value.height!,6);expect(size.z).toBeCloseTo(value.depth,6);
+   };
+   check(model);const staged=createGlbExportStaging(model,createLevelPresentationState());check(staged.root);staged.dispose();disposeTree(model);disposeTree(helper);
+  }
+  const oldRtAsset=builtinAssetForPreset('hoshizaki-rt120mncgml','near','0.1.2')!;
+  const oldRt:Fixture={...fixture,id:'old-rt',name:'old-rt',kind:'custom',assetPresetId:'hoshizaki-rt120mncgml',model:'RT-120MNCG-ML',shapeKey:'cold-worktable-closed',depth:.626,fixtureTypeId:'old-rt-type'};
+  const oldRtType={...type(),id:oldRt.fixtureTypeId!,depth:.626,assetModelId:oldRtAsset.id};
+  expect(fastBuiltinFixtureImportRequests([oldRt],[oldRtType],[oldRtAsset],'active')).toHaveLength(1);
+  const oldGeneric:Fixture={...fixture,assetPresetId:'hoshizaki-rft120mncj',shapeKey:'fridge-counter',depth:.45,model:'RFT-120MNCJ'};
+  expect(fastBuiltinFixtureImportRequests([oldGeneric],[type()],[near()],'active')).toHaveLength(0);
+  const model=new THREE.Group(),helper=new THREE.Group();
+  buildStackedStoreModel(model,helper,project,levels,'active',[],[oldGeneric],[],[],[],[],DEFAULT_MATERIALS,policy.effectiveViewSettings,'detailed',1,()=>new THREE.MeshStandardMaterial({color:'#ffffff'}),policy);
+  expect(model.getObjectByName('Fixture_rft')!.children.length).toBeGreaterThan(1);disposeTree(model);disposeTree(helper);
+ });
 });

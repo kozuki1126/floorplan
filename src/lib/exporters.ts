@@ -3,6 +3,7 @@ import {splitWallElevationVectors} from './wallElevationVectors';
 import { buildWallElevationSvg } from './wallElevationSvg';
 import { equipmentNativeCellText,equipmentScheduleEntries,paginateEquipmentTable } from './equipmentSchedule';
 import { fixtureDrawingMount } from './fixtureDrawingMount';
+import { rftDeckDrawingReference } from './rftDeckDrawingReference';
 import { fixtureCeilingDrawingReference } from './fixtureCeilingDrawingReference';
 import { jsPDF } from 'jspdf';
 import JSZip from 'jszip';
@@ -931,7 +932,8 @@ export function dxfBlob(floorplan: FloorplanDocument, options: Pick<PlanSvgOptio
       :mount.mode==='surface'?(mount.surfaceStatus==='grounded'?'FIXTURE_SURFACE':'FIXTURE_SURFACE_UNVERIFIED')
       :mount.mode==='ceiling'?'FIXTURE_CEILING_PROJECTION':'FIXTURE';
     const projected=fixtureBounds(fixture);
-    polyline(layer,fixturePolygon(fixture),true,{ROLE:'FIXTURE',FIXTURE_ID:fixture.id,NAME:fixture.name,LEVEL_ID:fixture.levelId,PLACEMENT:mount.mode,HOST_ID:fixture.hostWallId??'',SUPPORT_ID:fixture.supportFixtureId??'',XY_ANCHOR:'UNROTATED_TOP_LEFT',PLAN_AXES:'X_RIGHT_Y_DOWN',REG_W_MM:String(Math.round(fixture.width*1000)),REG_D_MM:String(Math.round(fixture.depth*1000)),PLAN_X_MIN_MM:String(Math.round(projected.x*1000)),PLAN_Y_MIN_MM:String(Math.round(projected.y*1000)),PLAN_X_WIDTH_MM:String(Math.round(projected.width*1000)),PLAN_Y_WIDTH_MM:String(Math.round(projected.depth*1000)),...(light?{PROJECTION_PURPOSE:'CEILING_LIGHT',CEILING_HOST_STATUS:light.valid?'VALID':'NEEDS_REVIEW',FL_BASE_MM:light.baseMm===null?'UNKNOWN':String(light.baseMm)}:mount.mode==='surface'?{SUPPORT_STATUS:mount.surfaceStatus??'UNKNOWN',FL_BASE_MM:mount.referenceBaseMm===null?'UNKNOWN':String(mount.referenceBaseMm)}:{})});
+    const rftDeck=rftDeckDrawingReference(fixture);
+    polyline(layer,fixturePolygon(fixture),true,{ROLE:'FIXTURE',FIXTURE_ID:fixture.id,NAME:fixture.name,LEVEL_ID:fixture.levelId,PLACEMENT:mount.mode,HOST_ID:fixture.hostWallId??'',SUPPORT_ID:fixture.supportFixtureId??'',XY_ANCHOR:'UNROTATED_TOP_LEFT',PLAN_AXES:'X_RIGHT_Y_DOWN',REG_W_MM:String(Math.round(fixture.width*1000)),REG_D_MM:String(Math.round(fixture.depth*1000)),PLAN_X_MIN_MM:String(Math.round(projected.x*1000)),PLAN_Y_MIN_MM:String(Math.round(projected.y*1000)),PLAN_X_WIDTH_MM:String(Math.round(projected.width*1000)),PLAN_Y_WIDTH_MM:String(Math.round(projected.depth*1000)),...(rftDeck?(rftDeck.valid?{RFT_DECK_STATUS:'VALID',RFT_DECK_W_MM:'1200',RFT_DECK_D_MM:'450',RFT_DECK_TOP_MM:'800',RFT_DECK_REAR_OFFSET_MM:'13',RFT_EXCLUDED_HANDLE_MM:'26'}:{RFT_DECK_STATUS:'NEEDS_REVIEW'}):{}),...(light?{PROJECTION_PURPOSE:'CEILING_LIGHT',CEILING_HOST_STATUS:light.valid?'VALID':'NEEDS_REVIEW',FL_BASE_MM:light.baseMm===null?'UNKNOWN':String(light.baseMm)}:mount.mode==='surface'?{SUPPORT_STATUS:mount.surfaceStatus??'UNKNOWN',FL_BASE_MM:mount.referenceBaseMm===null?'UNKNOWN':String(mount.referenceBaseMm)}:{})});
     if(light){
       const base=light.baseMm===null?'UNKNOWN':String(light.baseMm),status=light.valid?'VALID':'NEEDS_REVIEW';
       push(999,dxfAsciiText(`FIXTURE_MOUNT ID ${fixture.id} LAYER ${layer} CEILING_HOST ${status} FL_BASE_MM ${base} GEOMETRY_ONLY`,`FIXTURE_MOUNT LAYER ${layer} CEILING_HOST ${status} FL_BASE_MM ${base} GEOMETRY_ONLY`));

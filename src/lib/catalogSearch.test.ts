@@ -90,3 +90,10 @@ it('QT300 dedicated white max-height registered candidate and old generic stay d
  const generic=searchCatalog(index,'QT-300','pos','generic').results.map(e=>e.preset.id);
  expect(builtin).toContain('toshibatec-qt300-15-white-max419');expect(generic).toContain('toshibatec-qt300');expect(generic).not.toContain('toshibatec-qt300-15-white-max419');
 });
+
+it('RFT-120MTCJ exact native and old RFT-120MNCJ are not aliases',()=>{
+ const exact=searchCatalog(index,'RFT-120MTCJ','refrigeration','builtin').results.map(e=>e.preset.id);
+ const old=searchCatalog(index,'RFT-120MNCJ','refrigeration','generic').results.map(e=>e.preset.id);
+ expect(exact).toEqual(['hoshizaki-rft120mtcj-handle476']);expect(old).toContain('hoshizaki-rft120mncj');
+ expect(findAssetPreset('hoshizaki-rft120mncj')?.depthMm).toBe(450);
+});

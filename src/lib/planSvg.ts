@@ -5,6 +5,8 @@ import { lateralShowcasePlanMarks } from './lateralShowcasePlanSymbol';
 import { nocriaWallPlanMarks } from './nocriaWallPlanSymbol';
 import { checkoutLanePlanMarks } from './checkoutLanePlanSymbol';
 import { qt300PlanMarks } from './qt300PlanSymbol';
+import { rftDeckDrawingReference } from './rftDeckDrawingReference';
+import { rftColdTablePlanMarks } from './rftColdTablePlanSymbol';
 import { mshcRampPlanMarks } from './mshcRampPlanSymbol';
 import { fixtureCeilingDrawingReference } from './fixtureCeilingDrawingReference';
 import { xfxLinearLightPlanMarks } from './xfxLinearLightPlanSymbol';
@@ -814,6 +816,10 @@ function fixtureSymbolSvg(fixture: Fixture, sx: (m: number) => number, sy: (m: n
   if (fixture.kind === 'counter' || symbol === 'worktable-open' || symbol === 'cabinet-solid') {
     return [open, `<rect x="${x + inset}" y="${y + inset}" width="${Math.max(1, width - inset * 2)}" height="${Math.max(1, depth - inset * 2)}"/>`, `<line x1="${cx}" y1="${y + inset}" x2="${cx}" y2="${y + depth - inset}"/>`, close];
   }
+  if (String(symbol) === 'cold-freezer-worktable-closed' && fixture.assetPresetId === 'hoshizaki-rft120mtcj-handle476') {
+    const {deck,handleStrip,handles}=rftColdTablePlanMarks(cx,cy,width,depth);
+    return [open,`<rect data-role="fixture-rft-deck" data-reference-depth-mm="450" data-reference-rear-offset-mm="13" data-reference-local="proportional-static-schematic" x="${deck.x}" y="${deck.y}" width="${deck.width}" height="${deck.height}"/>`,`<rect data-role="fixture-rft-handle-exclusion-reference" data-reference-depth-mm="26" data-reference-kind="not-support-plane" x="${handleStrip.x}" y="${handleStrip.y}" width="${handleStrip.width}" height="${handleStrip.height}" fill="#e9dfc5" fill-opacity="0.35" stroke-dasharray="3 2"/>`,...handles.map(h=>`<line data-role="fixture-rft-handle-reference" data-reference-kind="independent-static-approximation" x1="${h.x1}" y1="${h.y1}" x2="${h.x2}" y2="${h.y2}"/>`),close];
+  }
   if (fixture.kind === 'fridge' || fixture.kind === 'freezer' || String(symbol).startsWith('fridge-')) {
     return [open, `<line x1="${cx}" y1="${y + inset}" x2="${cx}" y2="${y + depth - inset}"/>`, close];
   }
@@ -994,6 +1000,7 @@ export function buildPlanSvg(document: FloorplanDocument, options: PlanSvgOption
     return diagnostic ? [{ connection, diagnostic }] : [];
   });
   const activeLevel = levels.find((level) => level.id === activeLevelId) ?? levels[0];
+  const rftDecks=new Map(fixtures.map(f=>[f.id,rftDeckDrawingReference(f)] as const));
   const fixtureMounts=new Map(fixtures.map(f=>[f.id,fixtureDrawingMount(f,fixtures,walls,ceilings,activeLevel?.height??project.ceilingHeight,openings)] as const));
   // Same explicit direct-ceiling host gate as native geometry and A4 ledger.
   // An XFX record with wrong authored mode or spoofed identity still needs
@@ -1534,7 +1541,7 @@ export function buildPlanSvg(document: FloorplanDocument, options: PlanSvgOption
     const panelReview=panelProjection&&!panelMount.valid;
     const phaseStroke = fixture.phase === 'demolish' ? '#bd4f49' : panelReview?'#995500':panelProjection?'#526b79':'#4a443a';
     parts.push(
-      `<polygon points="${points}" fill="${safeColor(fixture.color, '#a7a094')}" fill-opacity="${wallProjection||panelProjection?'0.18':'0.88'}" stroke="${phaseStroke}"${fixture.phase === 'demolish' ? ' stroke-dasharray="7 4"' : wallProjection||panelProjection?(panelReview?' stroke-dasharray="2 2" stroke-width="2"':' stroke-dasharray="5 3"'):''} data-fixture-id="${esc(fixture.id)}" data-fixture-kind="${fixture.kind}" data-fixture-placement="${mount.mode}" data-xy-anchor="unrotated-top-left" data-plan-axes="x-right-y-down" data-registered-width-mm="${Math.round(fixture.width*1000)}" data-registered-depth-mm="${Math.round(fixture.depth*1000)}" data-plan-x-min-mm="${Math.round(projected.x*1000)}" data-plan-y-min-mm="${Math.round(projected.y*1000)}" data-plan-x-width-mm="${Math.round(projected.width*1000)}" data-plan-y-width-mm="${Math.round(projected.depth*1000)}"${panelMount?` data-projection-purpose="${panelMount.light?'ceiling-light':'ceiling-panel'}" data-ceiling-host-status="${panelMount.valid?'valid':'needs-review'}"${panelMount.baseMm!==null?` data-reference-fl-base-mm="${panelMount.baseMm}"`:''}`:wallProjection?` data-projection-purpose="wall-mounted" data-wall-host-id="${esc(mount.hostId)}" data-wall-host-status="${mount.validWallHost?'valid':'needs-review'}"${mount.referenceBaseMm!==null?` data-reference-fl-base-mm="${mount.referenceBaseMm}"`:''}`:mount.mode==='surface'?` data-surface-support-id="${esc(mount.supportId)}" data-surface-support-status="${mount.surfaceStatus}"${mount.referenceBaseMm!==null?` data-reference-fl-base-mm="${mount.referenceBaseMm}"`:''}`:''}/>`,
+      `<polygon points="${points}" fill="${safeColor(fixture.color, '#a7a094')}" fill-opacity="${wallProjection||panelProjection?'0.18':'0.88'}" stroke="${phaseStroke}"${fixture.phase === 'demolish' ? ' stroke-dasharray="7 4"' : wallProjection||panelProjection?(panelReview?' stroke-dasharray="2 2" stroke-width="2"':' stroke-dasharray="5 3"'):''} data-fixture-id="${esc(fixture.id)}" data-fixture-kind="${fixture.kind}" data-fixture-placement="${mount.mode}" data-xy-anchor="unrotated-top-left" data-plan-axes="x-right-y-down" data-registered-width-mm="${Math.round(fixture.width*1000)}" data-registered-depth-mm="${Math.round(fixture.depth*1000)}" data-plan-x-min-mm="${Math.round(projected.x*1000)}" data-plan-y-min-mm="${Math.round(projected.y*1000)}" data-plan-x-width-mm="${Math.round(projected.width*1000)}" data-plan-y-width-mm="${Math.round(projected.depth*1000)}"${(()=>{const deck=rftDecks.get(fixture.id);return deck?(deck.valid?' data-rft-support-deck-status="valid" data-rft-support-deck-w-mm="1200" data-rft-support-deck-d-mm="450" data-rft-support-deck-top-mm="800" data-rft-support-deck-rear-offset-mm="13" data-rft-excluded-handle-mm="26"':' data-rft-support-deck-status="needs-review"'):'';})()}${panelMount?` data-projection-purpose="${panelMount.light?'ceiling-light':'ceiling-panel'}" data-ceiling-host-status="${panelMount.valid?'valid':'needs-review'}"${panelMount.baseMm!==null?` data-reference-fl-base-mm="${panelMount.baseMm}"`:''}`:wallProjection?` data-projection-purpose="wall-mounted" data-wall-host-id="${esc(mount.hostId)}" data-wall-host-status="${mount.validWallHost?'valid':'needs-review'}"${mount.referenceBaseMm!==null?` data-reference-fl-base-mm="${mount.referenceBaseMm}"`:''}`:mount.mode==='surface'?` data-surface-support-id="${esc(mount.supportId)}" data-surface-support-status="${mount.surfaceStatus}"${mount.referenceBaseMm!==null?` data-reference-fl-base-mm="${mount.referenceBaseMm}"`:''}`:''}/>`,
       `<line x1="${notchA.x}" y1="${notchA.y}" x2="${notchB.x}" y2="${notchB.y}" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1.5"/>`,
       ...fixtureSymbolSvg(fixture, sx, sy, scale),
       // A non-color review sign within the fixture's own footprint, omitted

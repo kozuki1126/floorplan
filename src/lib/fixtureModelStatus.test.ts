@@ -194,3 +194,10 @@ it('QT300 geometric support remains distinct from exact static max-height model 
  expect(inspectFixtureModelReference({...supported,supportFixtureId:undefined},base)).toMatchObject({referenceConditionsMatch:false,placementStatus:'unconfirmed'});
  for(const change of [{kind:'counter' as const},{manufacturer:'other'},{model:'other'},{shapeKey:'pos-compact' as const}])expect(inspectFixtureModelReference({...supported,...change},base)).toMatchObject({referenceConditionsMatch:false,shapeStatus:'mismatch'});
 });
+
+it('RFT exact registered new closed-envelope and geometric floor state are separate from arbitrary dimensions or external metadata',()=>{
+ const {f,state}=setup('hoshizaki-rft120mtcj-handle476');expect(inspectFixtureModelReference(f,state)).toMatchObject({referenceConditionsMatch:true,dimensionStatus:'exact',shapeStatus:'matched',placementStatus:'matched'});
+ expect(inspectFixtureModelReference({...f,depth:.4765},state)).toMatchObject({referenceConditionsMatch:false,dimensionStatus:'mismatch'});
+ for(const patch of [{shapeKey:'fridge-counter' as const},{kind:'counter' as const},{manufacturer:'other'},{model:'other'}])expect(inspectFixtureModelReference({...f,...patch},state)).toMatchObject({referenceConditionsMatch:false,shapeStatus:'mismatch'});
+ expect(inspectFixtureModelReference({...f,hostWallSide:1},state)).toMatchObject({referenceConditionsMatch:false,placementStatus:'unconfirmed'});
+});

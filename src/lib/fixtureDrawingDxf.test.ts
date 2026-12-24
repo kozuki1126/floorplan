@@ -101,3 +101,12 @@ it('QT300 static CAD uses 359×280×419 model millimeters, legacy no details and
  expect(entities(buildEquipmentDrawingDxf(d,'legacy')).filter(e=>v(e,8)?.startsWith('EQ_REF_'))).toHaveLength(0);
  expect(JSON.stringify(d)).toBe(before);
 });
+
+it('RFT raw CAD uses model-mm D476 but distinct nominal D450 layers, no legacy upgrade',()=>{
+ const f:Fixture={...bs2,id:'rft',name:'RFT-120MTCJ',kind:'freezer',manufacturer:'ホシザキ',model:'RFT-120MTCJ',assetPresetId:'hoshizaki-rft120mtcj-handle476',shapeKey:'cold-freezer-worktable-closed' as Fixture['shapeKey'],width:1.2,depth:.476,height:.8,placementMode:'floor'};
+ const d=make([f,{...f,id:'legacy',assetPresetId:'hoshizaki-rft120mncj',depth:.45}]),before=JSON.stringify(d),all=entities(buildEquipmentDrawingDxf(d,f.id));
+ expect(extent(all.filter(e=>layer(e,'EQ_ENV_FRONT')))).toEqual({x:0,y:0,w:1200,h:800});
+ expect(extent(all.filter(e=>layer(e,'EQ_ENV_TOP'))).h).toBe(476);expect(extent(all.filter(e=>layer(e,'EQ_NOM_TOP'))).h).toBe(450);expect(extent(all.filter(e=>layer(e,'EQ_NOM_RIGHT'))).w).toBe(450);
+ expect(all.filter(e=>layer(e,'EQ_NOM_FRONT'))).toHaveLength(0);expect(entities(buildEquipmentDrawingDxf(d,'legacy')).filter(e=>v(e,8)?.startsWith('EQ_NOM_'))).toHaveLength(0);
+ expect(JSON.stringify(d)).toBe(before);
+});

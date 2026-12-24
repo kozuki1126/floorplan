@@ -7,6 +7,7 @@ import { checkoutLanePlanMarks } from '../lib/checkoutLanePlanSymbol';
 import { mshcRampPlanMarks } from '../lib/mshcRampPlanSymbol';
 import { xfxLinearLightPlanMarks } from '../lib/xfxLinearLightPlanSymbol';
 import { qt300PlanMarks } from '../lib/qt300PlanSymbol';
+import { rftColdTablePlanMarks } from '../lib/rftColdTablePlanSymbol';
 import { fixtureBehindExpandedWallHit } from '../lib/wallFixtureHit';
 export { orderedPlanFixtures } from '../lib/fixturePlanPaintOrder';
 import { forwardRef, useCallback, useEffect, useId, useImperativeHandle, useMemo, useRef, useState } from 'react';
@@ -3063,7 +3064,7 @@ export function Editor2D({
             return <g data-role="cold-worktable-deck-overlay" data-support-id={overlay.supportId} data-fit-relation={overlay.fit??'support'} pointerEvents="none">
               <polygon data-role="cold-worktable-deck" points={points(overlay.deck)} fill={deckColor} fillOpacity={0.09} stroke={deckColor} strokeWidth={1.8} strokeDasharray={`${6/scale} ${3/scale}`} vectorEffect="non-scaling-stroke" />
               <polygon data-role="cold-worktable-handle-exclusion" points={points(overlay.handleStrip)} fill="#eea732" fillOpacity={0.72} stroke="#f3b34d" strokeWidth={1.5} vectorEffect="non-scaling-stroke" />
-              <text x={labelX} y={labelY} textAnchor="middle" fontSize={11/scale} className="dimension-label" style={{strokeWidth:3/scale}} fill={deckColor}>天板 D600 / 取手26mm除外{label}</text>
+              <text x={labelX} y={labelY} textAnchor="middle" fontSize={11/scale} className="dimension-label" style={{strokeWidth:3/scale}} fill={deckColor}>天板 D{overlay.deckDepthMm} / 取手26mm除外{label}</text>
             </g>;
           })()}
 
@@ -4092,6 +4093,14 @@ function FixturePlanSymbol({ fixture, scale }: { fixture: Fixture; scale: number
     </g>;
   }
 
+  if(symbol==='cold-freezer-worktable-closed'&&fixture.assetPresetId==='hoshizaki-rft120mtcj-handle476'){
+    const {deck,handleStrip,handles}=rftColdTablePlanMarks(cx,cy,width,depth);
+    return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
+      <rect data-role="fixture-rft-deck" data-reference-depth-mm="450" data-reference-rear-offset-mm="13" data-reference-local="proportional-static-schematic" {...deck}/>
+      <rect data-role="fixture-rft-handle-exclusion-reference" data-reference-depth-mm="26" data-reference-kind="not-support-plane" {...handleStrip} fill="#e9dfc5" fillOpacity={.35} strokeDasharray={`${3/scale} ${2/scale}`}/>
+      {handles.map((line,i)=><line key={i} data-role="fixture-rft-handle-reference" data-reference-kind="independent-static-approximation" {...line}/>)}
+    </g>;
+  }
   if (fixture.kind === 'fridge' || fixture.kind === 'freezer' || symbol === 'fridge-vertical' || symbol === 'fridge-counter') {
     return <g pointerEvents="none" aria-hidden="true" opacity={0.68} {...shared}>
       <line x1={cx} y1={y + inset} x2={cx} y2={y + depth - inset} />

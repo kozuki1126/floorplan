@@ -1,0 +1,478 @@
+{
+  "assetId": "hoshizaki-rft120mtcj-handle476",
+  "revision": "0.1.2",
+  "manufacturer": "Hoshizaki",
+  "model": "RFT-120MTCJ",
+  "dimensionsMm": {
+    "width": 1200,
+    "depth": 476,
+    "height": 800
+  },
+  "nominalBodyMm": {
+    "width": 1200,
+    "depth": 450,
+    "height": 800
+  },
+  "source": {
+    "product": "https://www.hoshizaki.co.jp/p/f-refrigerator/table/rft-120mtc/",
+    "dimensionDrawing": "https://www.hoshizaki.co.jp/dimensions/pdf/dimensions.php",
+    "drawingRequest": "MODEL=RFT-120MTCJ (POST)",
+    "drawingNumber": "D38340 revision 1 2024-10-16",
+    "manufacturerImage": "https://www.hoshizaki.co.jp/storage/images/f-refrigerator/rft-120mtc.jpg"
+  },
+  "fidelity": {
+    "appearance": "Independent approximate physical closed-state geometry, no manufacturer endorsement",
+    "dimensions": "manufacturer-listing-verified"
+  },
+  "qaTargets": {
+    "envelopeToleranceMm": 0.05,
+    "lodTriangles": {
+      "near": 12000,
+      "mid": 3000,
+      "far": 500
+    }
+  },
+  "placement": {
+    "mode": "floor",
+    "front": "Blender -Y / glTF +Z",
+    "closedHandleProjectionMm": 26,
+    "feetPitchMm": [
+      820,
+      274
+    ],
+    "adjustableHeightRangeMm": [
+      790,
+      830
+    ],
+    "openDoorDepthMm": 843,
+    "topPlane": {
+      "widthMm": 1200,
+      "depthMm": 450,
+      "heightMm": 800,
+      "rearwardOffsetMm": 13
+    },
+    "supportLoadCertification": false,
+    "installationCertification": false
+  },
+  "limitations": [
+    "Closed door OFF display-only proxy. No door movement, cable, hose, electrical/drain, cooling, installation or support-load validation.",
+    "Manufacturer image and drawing are references only, not distributed.",
+    "Handle contour, visible seams and aperture styling approximate. Independent no logos or printed markings.",
+    "Existing ambiguous catalog model RFT-120MNCJ is not revised or auto migrated."
+  ],
+  "presetManufacturer": "ホシザキ",
+  "catalogContract": {
+    "newPresetId": "hoshizaki-rft120mtcj-handle476",
+    "legacyPresetId": "hoshizaki-rft120mncj",
+    "legacyPolicy": "Existing old catalog and persisted records W1200 D450 H800 remain unchanged despite separately documented manufacturer RFT-120MNCJ body D600; user-visible discrepancy warning only. No automatic conversion. RT-120MNCG-ML D626 / deck600 remains separate.",
+    "category": "refrigeration",
+    "kind": "freezer",
+    "shapeKey": "cold-freezer-worktable-closed",
+    "placementMode": "floor",
+    "appIntegration": "runtime integrated; software VM actual viewport/GLB and drawing output verified; not released",
+    "nominalDeckGeometry": "Strict registered exact identity, explicit floor, W1200 D476 H800 tolerance 1e-9m, no own support/wall/elevation refs, non-demolished. Deck W1200 D450 H800 center rear+13, excludes front handle band26. Actual load/placement/installation and any GLB assignment not certified by the geometric support relation. Edits invalidating nominal deck clear child support reference without moving child; old RT/MNCJ unaffected."
+  },
+  "sourceFacts": {
+    "product": {
+      "model": "RFT-120MTCJ",
+      "url": "https://www.hoshizaki.co.jp/p/f-refrigerator/table/rft-120mtc/"
+    },
+    "drawing": {
+      "endpoint": "https://www.hoshizaki.co.jp/dimensions/pdf/dimensions.php",
+      "method": "POST",
+      "form": {
+        "MODEL": "RFT-120MTCJ"
+      },
+      "document": "D38340",
+      "revision": 1,
+      "date": "2024-10-16",
+      "note": "Manufacturer states printing scale is not exact; only annotated numerical dimensions are authoritative."
+    },
+    "dimensionsOfficialMm": {
+      "bodyW": 1200,
+      "bodyD": 450,
+      "nominalH": 800,
+      "adjustableHMin": 790,
+      "adjustableHMax": 830,
+      "bodyWidthExcludingTop": 1198,
+      "topThickness": 40,
+      "handleProtrusionParenthesized": 26,
+      "closedHandleEnvelopeDComputed": 476,
+      "doorW": 420,
+      "doorH": 623,
+      "doorOpeningW": 352,
+      "doorSeparation": 28,
+      "rightDoorEdgeOffset": 20,
+      "footHeightNominal": 100,
+      "footPitchX": 820,
+      "footPitchY": 274,
+      "footOffsetXLeft": 319,
+      "footOffsetXRight": 61,
+      "footOffsetYFront": 113,
+      "footOffsetYRear": 61,
+      "doorOpenDepthParenthesized": 843,
+      "frontSwingDepthParenthesized": 393,
+      "sideSwingParenthesized": 148
+    },
+    "derivedLocalPlanMm": {
+      "bodyFrontY": -212,
+      "bodyRearY": 238,
+      "topCenterY": 13,
+      "feetX": [
+        -281,
+        539
+      ],
+      "feetY": [
+        -99,
+        175
+      ],
+      "doorCentersX": [
+        -78,
+        370
+      ],
+      "frontNativeGLTFPositiveZ": 238
+    },
+    "manufacturerImage": "https://www.hoshizaki.co.jp/storage/images/f-refrigerator/rft-120mtc.jpg",
+    "comparisonOldCatalog": {
+      "id": "hoshizaki-rft120mncj",
+      "recordedModel": "RFT-120MNCJ",
+      "recordedBodyD": 450,
+      "differentManufacturerOfficialBodyD": 600,
+      "source": "https://www.hoshizaki.co.jp/p/f-refrigerator/table/rft-120mnc/"
+    },
+    "limitations": [
+      "Numeric dimensions are a reference, not certification. Handle profile, sheet slots, control arrangement and other visible dimensions are independent approximations.",
+      "No reproduction of manufacturer source files, logos or printed image artwork."
+    ]
+  },
+  "sourceArchive": {
+    "path": "assets/pilots/hoshizaki-rft120mtcj-handle476-v0.1.2-candidate.zip",
+    "sha256": "e7b7b16a33e40fcae1fae522bc149217fcfc2da85538c6799bcf3c4bf4017826",
+    "rejectedPriorRevision": "0.1.1 retained review comparison only; 0.1.2 registered"
+  },
+  "coordinateSystem": {
+    "units": "1 GLB unit = 1 metre",
+    "anchor": "support-plane-centered",
+    "glbAxes": {
+      "right": "+X",
+      "up": "+Y",
+      "front": "+Z"
+    },
+    "planFront": "local -Y",
+    "glbBoundsMm": {
+      "min": [
+        -600,
+        0,
+        -238
+      ],
+      "max": [
+        600,
+        800,
+        238
+      ]
+    },
+    "planBodyFrontYmm": -212,
+    "planBodyRearYmm": 238,
+    "deckCenterRearwardMm": 13
+  },
+  "validation": {
+    "assetId": "hoshizaki-rft120mtcj-handle476",
+    "revision": "0.1.2",
+    "blenderVersion": "4.3.2",
+    "targetMm": [
+      1200,
+      476,
+      800
+    ],
+    "lods": [
+      {
+        "lod": "near",
+        "source": {
+          "minMm": [
+            -600.0000238418579,
+            -238.00000548362732,
+            0.0
+          ],
+          "maxMm": [
+            600.0000238418579,
+            238.00000548362732,
+            799.9999523162842
+          ],
+          "envelopeMm": [
+            1200.0000476837158,
+            476.00001096725464,
+            799.9999523162842
+          ],
+          "triangles": 2410,
+          "materials": 4
+        },
+        "glbRoundTrip": {
+          "minMm": [
+            -600.0000238418579,
+            -238.00000548362732,
+            0.0
+          ],
+          "maxMm": [
+            600.0000238418579,
+            238.00000548362732,
+            799.9999523162842
+          ],
+          "envelopeMm": [
+            1200.0000476837158,
+            476.00001096725464,
+            799.9999523162842
+          ],
+          "triangles": 2410,
+          "materials": 4
+        },
+        "glbBytes": 129832,
+        "glbSha256": "9cd6fb6c2dc371d2f7962545bca5420422e2d7986acc7c774d9d6dcc94eaf48b",
+        "blendSha256": "e492d3527994a065fd7f3a3b7f719f0b7996511749a389a5383ac09120a64ce4",
+        "drawPrimitives": 4,
+        "checks": {
+          "sourceEnvelope": true,
+          "roundTripEnvelope": true,
+          "roundTripAnchor": true,
+          "identityTransforms": true,
+          "triangleBudget": true,
+          "drawBudget": true,
+          "sizeBudget": true,
+          "materials": true,
+          "noExternalUri": true,
+          "assetExtras": true
+        },
+        "result": "PASS"
+      },
+      {
+        "lod": "mid",
+        "source": {
+          "minMm": [
+            -600.0000238418579,
+            -238.00000548362732,
+            0.0
+          ],
+          "maxMm": [
+            600.0000238418579,
+            238.00000548362732,
+            799.9999523162842
+          ],
+          "envelopeMm": [
+            1200.0000476837158,
+            476.00001096725464,
+            799.9999523162842
+          ],
+          "triangles": 1262,
+          "materials": 4
+        },
+        "glbRoundTrip": {
+          "minMm": [
+            -600.0000238418579,
+            -238.00000548362732,
+            0.0
+          ],
+          "maxMm": [
+            600.0000238418579,
+            238.00000548362732,
+            799.9999523162842
+          ],
+          "envelopeMm": [
+            1200.0000476837158,
+            476.00001096725464,
+            799.9999523162842
+          ],
+          "triangles": 1262,
+          "materials": 4
+        },
+        "glbBytes": 79024,
+        "glbSha256": "62eef138bebf9f9f37ce49101f8993c76fac4429794f4cc7ddc8852446c0f6a6",
+        "blendSha256": null,
+        "drawPrimitives": 4,
+        "checks": {
+          "sourceEnvelope": true,
+          "roundTripEnvelope": true,
+          "roundTripAnchor": true,
+          "identityTransforms": true,
+          "triangleBudget": true,
+          "drawBudget": true,
+          "sizeBudget": true,
+          "materials": true,
+          "noExternalUri": true,
+          "assetExtras": true
+        },
+        "result": "PASS"
+      },
+      {
+        "lod": "far",
+        "source": {
+          "minMm": [
+            -600.0000238418579,
+            -238.00000548362732,
+            0.0
+          ],
+          "maxMm": [
+            600.0000238418579,
+            238.00000548362732,
+            799.9999523162842
+          ],
+          "envelopeMm": [
+            1200.0000476837158,
+            476.00001096725464,
+            799.9999523162842
+          ],
+          "triangles": 478,
+          "materials": 4
+        },
+        "glbRoundTrip": {
+          "minMm": [
+            -600.0000238418579,
+            -238.00000548362732,
+            0.0
+          ],
+          "maxMm": [
+            600.0000238418579,
+            238.00000548362732,
+            799.9999523162842
+          ],
+          "envelopeMm": [
+            1200.0000476837158,
+            476.00001096725464,
+            799.9999523162842
+          ],
+          "triangles": 478,
+          "materials": 4
+        },
+        "glbBytes": 36008,
+        "glbSha256": "f69e3c079805034074834134f3b9fda86e3224c82811ba14bc5365337508aab8",
+        "blendSha256": null,
+        "drawPrimitives": 4,
+        "checks": {
+          "sourceEnvelope": true,
+          "roundTripEnvelope": true,
+          "roundTripAnchor": true,
+          "identityTransforms": true,
+          "triangleBudget": true,
+          "drawBudget": true,
+          "sizeBudget": true,
+          "materials": true,
+          "noExternalUri": true,
+          "assetExtras": true
+        },
+        "result": "PASS"
+      }
+    ],
+    "result": "PASS",
+    "limits": [
+      "No manufacturer visual endorsement, refrigeration function, thermal performance, electrical, drain, loads, installation or safety certification",
+      "No app integration"
+    ]
+  },
+  "strictValidation": [
+    {
+      "lod": "near",
+      "sha256": "9cd6fb6c2dc371d2f7962545bca5420422e2d7986acc7c774d9d6dcc94eaf48b",
+      "bytes": 129832,
+      "triangles": 2410,
+      "draws": 4,
+      "modelPass": true,
+      "bundled": true,
+      "registry": true,
+      "sourceArchiveMember": "hoshizaki-rft120mtcj-handle476-near.glb"
+    },
+    {
+      "lod": "mid",
+      "sha256": "62eef138bebf9f9f37ce49101f8993c76fac4429794f4cc7ddc8852446c0f6a6",
+      "bytes": 79024,
+      "triangles": 1262,
+      "draws": 4,
+      "modelPass": true,
+      "bundled": false,
+      "registry": true,
+      "sourceArchiveMember": "hoshizaki-rft120mtcj-handle476-mid.glb"
+    },
+    {
+      "lod": "far",
+      "sha256": "f69e3c079805034074834134f3b9fda86e3224c82811ba14bc5365337508aab8",
+      "bytes": 36008,
+      "triangles": 478,
+      "draws": 4,
+      "modelPass": true,
+      "bundled": true,
+      "registry": true,
+      "sourceArchiveMember": "hoshizaki-rft120mtcj-handle476-far.glb"
+    }
+  ],
+  "runtimeEvidence": {
+    "status": "verified software VM only; physical/hardware/AAA visual fidelity and production release unverified",
+    "snapshotSha256": "8314af826c0c20d46a92e81a2dbbafbc3c4521aeb49cc2e0a79f77a3bf37a720",
+    "proofArchives": [
+      {
+        "path": "evidence/aaa-20261224-1450/rft-renderer-final-actual-compact.zip",
+        "sha256": "4e357304ca05038a5af8c3f6c5b78f9361cac14e62e75ebb59b3fcb6ece3cb45"
+      },
+      {
+        "path": "evidence/aaa-20261224-1450/rft-ui-actual-compact.zip",
+        "sha256": "c4cfaf41a8e68faa3d6e03b5f6bacf6ddbd84fb33b6ceaf4e9260d0fce3fc5b0"
+      },
+      {
+        "path": "evidence/aaa-20261224-1450/rft-jis-a3-a4-pdf.zip",
+        "sha256": "1a7781613099c9131294d486a7eb2ba330737f2bdc3d8be1a80e6e07685cd372"
+      },
+      {
+        "path": "evidence/aaa-20261224-1450/rft-jis-crossformat-actual.zip",
+        "sha256": "d3f5b95e17d7b61895aef35c9fe984eea578e2c06b95277cd8505c84d9c060cf"
+      },
+      {
+        "path": "evidence/aaa-20261224-1450/rft-jis-native-pdf-exact.zip",
+        "sha256": "4f2ddfcaab6d1eb40bba4954e668e084a236b6f7e6f22707d27e870b721c392a"
+      }
+    ],
+    "nativeCounts": {
+      "isolated": 1,
+      "full": 12,
+      "invalid": 0
+    },
+    "rawChecks": {
+      "isolated": "13/13",
+      "full": "14/14",
+      "invalid": "4/4"
+    },
+    "documentEqual": true,
+    "uiActual": "17/17 pass, zero page errors; exact new and old D450 legacy warning, support geometry 450/26, QT child center rear13 FL800–1219, rotation follower and Undo, depth +0.5 clears only support, 320/390 readable, overhang +0.5 denied with pose invariant, reload.",
+    "targetFar": {
+      "triangles": 478,
+      "draws": 4,
+      "bytes": 36008
+    },
+    "targetNear": {
+      "triangles": 2410,
+      "draws": 4,
+      "bytes": 129832
+    },
+    "fullFarBudget": {
+      "triangles": 4858,
+      "draws": 38,
+      "bytes": 350628
+    },
+    "validFLMm": {
+      "floorBottom": 0,
+      "deckTop": 800,
+      "qtChildBottom": 800,
+      "qtChildTop": 1219
+    },
+    "glbExport": {
+      "isolatedBytes": 7445872,
+      "isolatedSha256": "286833d3bd2f2bffbac4204e087ec16d27d5a76cf92e1387bef03d80a0f0724b",
+      "fullBytes": 11071260,
+      "fullSha256": "620491add4ca8a9ff7a824513bdffa9c3fc7fe10fdfee25d1b17c9d25d1054d9",
+      "invalidSha256": "a7abbb0cef0ded4a9b76e38765ba9451ac45b71c0987707b129bbc0edaf067c6",
+      "sourceNearSha256": "9cd6fb6c2dc371d2f7962545bca5420422e2d7986acc7c774d9d6dcc94eaf48b",
+      "scale": 1,
+      "noEmission": true,
+      "deckNineRays": true,
+      "handleStripExcluded": true,
+      "footPitchFour": true
+    },
+    "visualReview": "VM actual Far distinct closed twin doors, handles, feet and rear/side vents; stainless front too dark, black OFF control low contrast, weak contact shadow. Nominal deck and rays are geometric only, not physical load certification. Full first pointer clicked QT child correctly; explicit parent selection retry passed same source/scene."
+  },
+  "release": "not released"
+}

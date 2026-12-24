@@ -160,3 +160,18 @@ it('QT300 15-inch fixed max height has local 1:5 views; range and independent mo
    const raw=doc();raw.fixtures=[control];const c=parseSvg(buildEquipmentDrawingSvg(raw,f.id));expect(find(c,'equipment-reference-lines')).toHaveLength(0);expect(find(c,'equipment-registered-envelope')).toHaveLength(3);expect(metadata(c).reference).toBeNull();
  }
 });
+
+it('RFT static 1200×476×800 occupied / 1200×450×800 manufacturer body separated; old and resized have envelope only',()=>{
+ const f:Fixture={...bs2,id:'rft',name:'RFT-120MTCJ',kind:'freezer',manufacturer:'ホシザキ',model:'RFT-120MTCJ',assetPresetId:'hoshizaki-rft120mtcj-handle476',shapeKey:'cold-freezer-worktable-closed' as Fixture['shapeKey'],placementMode:'floor',width:1.2,depth:.476,height:.8,phase:'new'};
+ const d=doc([f]),before=JSON.stringify(d),root=parseSvg(buildEquipmentDrawingSvg(d,f.id)),m=metadata(root);
+ expect(m.scaleDenominator).toBe(10);expect(m.registeredDimensionsMm).toEqual({width:1200,depth:476,height:800});
+ expect(m.fixedReferenceEnvelopeDimensionsMm).toEqual(m.registeredDimensionsMm);expect(m.manufacturerNominalDimensionsMm).toEqual({width:1200,depth:450,height:800});
+ expect(m.manufacturerNominalDetailsMm.deckMm).toEqual({width:1200,depth:450,top:800,rearOffset:13});
+ expect(m.reference.nearSha256).toMatch(/^9cd6fb6c/);expect(find(root,'equipment-rft-nominal-body')).toHaveLength(2);
+ expect(find(root,'equipment-reference-rft-door')).toHaveLength(2);expect(find(root,'equipment-reference-rft-foot')).toHaveLength(4);
+ expect(find(root,'equipment-view').map(v=>{const a=find(v,'equipment-registered-envelope')[0]!;return [val(a,'width'),val(a,'height')]})).toEqual([[120,47.6],[120,80],[47.6,80]]);
+ expect(JSON.stringify(d)).toBe(before);
+ for(const control of [{...f,assetPresetId:'hoshizaki-rft120mncj'},{...f,shapeKey:'cold-worktable-closed' as Fixture['shapeKey']},{...f,depth:.45},{...f,placementMode:'surface' as const},{...f,fixtureTypeId:'override'}]){
+  const raw=doc();raw.fixtures=[control];const c=parseSvg(buildEquipmentDrawingSvg(raw,f.id));expect(find(c,'equipment-reference-lines')).toHaveLength(0);expect(find(c,'equipment-registered-envelope')).toHaveLength(3);expect(metadata(c).reference).toBeNull();
+ }
+});

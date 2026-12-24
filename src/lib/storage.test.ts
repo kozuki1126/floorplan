@@ -900,3 +900,13 @@ it('QT300 exact static white shape keeps authored support pose and legacy generi
  const invalid=parseDocument(JSON.stringify({...doc,fixtures:[support,{...fixture,x:4},old]}))!;
  expect(invalid.fixtures[1]).toMatchObject({x:4,y:.4,width:.359,depth:.28,height:.419,rotation:30});expect(invalid.fixtures[1].supportFixtureId).toBeUndefined();
 });
+
+it('roundtrips RFT-120MTCJ exact closed-envelope support, retains distinct old MNCJ and clears changed deck link only',()=>{
+ const rft={...createFixture('freezer',2,2),id:'rft',assetPresetId:'hoshizaki-rft120mtcj-handle476',shapeKey:'cold-freezer-worktable-closed' as const,placementMode:'floor' as const,width:1.2,depth:.476,height:.8,x:1,y:1,rotation:0,manufacturer:'ホシザキ',model:'RFT-120MTCJ'};
+ const load={...createFixture('register',1.6,1.2),id:'load',placementMode:'surface' as const,supportFixtureId:rft.id,x:1.4,y:1.1,width:.2,depth:.2,height:.3,rotation:0};
+ const old={...rft,id:'old-mncj',assetPresetId:'hoshizaki-rft120mncj',shapeKey:'fridge-counter' as const,depth:.45,model:'RFT-120MNCJ',x:4,y:4};
+ const doc=makeDocument(createDefaultProject('retail'),[],[rft,load,old],[]);const restored=parseDocument(JSON.stringify(doc))!;
+ expect(restored.fixtures[0]).toMatchObject({assetPresetId:rft.assetPresetId,shapeKey:rft.shapeKey,depth:.476,rotation:0});expect(restored.fixtures[1].supportFixtureId).toBe(rft.id);expect(restored.fixtures[2]).toMatchObject({assetPresetId:old.assetPresetId,shapeKey:old.shapeKey,depth:.45,name:old.name,x:old.x,y:old.y});
+ const altered=parseDocument(JSON.stringify({...doc,fixtures:[{...rft,depth:.4765},load,old]}))!;
+ expect(altered.fixtures[1].supportFixtureId).toBeUndefined();expect(altered.fixtures[1]).toMatchObject({x:load.x,y:load.y,width:load.width,depth:load.depth,rotation:load.rotation});
+});
