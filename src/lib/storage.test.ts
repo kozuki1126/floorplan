@@ -921,3 +921,13 @@ it('SAR open four-glass static shape and nominal floor pose roundtrip without ch
  const bad=parseDocument(JSON.stringify({...doc,fixtures:[{...f,placementMode:'surface',supportFixtureId:top.id},old,top]}))!;
  expect(bad.fixtures[0]).toMatchObject({x:f.x,y:f.y,width:f.width,depth:f.depth,rotation:f.rotation,placementMode:'surface'});expect(bad.fixtures[0].supportFixtureId).toBeUndefined();
 });
+
+it('MGTX nominal B/G H1000 reference remains distinct from old E H800 with invalid support cleared only',()=>{
+ const f={...createFixture('stove',2,2),id:'mgtx',assetPresetId:'maruzen-mgtx126f-backguard1000',shapeKey:'gas-table-four-ring-backguard-nominal' as const,placementMode:'floor' as const,width:1.2,depth:.6,height:1,x:1.523,y:2.791,rotation:30,manufacturer:'マルゼン',model:'MGTX-126F'};
+ const old={...f,id:'old-e',assetPresetId:'maruzen-mgtx-126e',shapeKey:'stove-range' as const,model:'MGTX-126E',height:.8,x:4,y:4};
+ const table={...createFixture('counter',2,2),id:'table',width:5,depth:5,height:.8,x:0,y:0};
+ const doc=makeDocument(createDefaultProject('retail'),[],[f,old,table],[]);const restored=parseDocument(JSON.stringify(doc))!;
+ expect(restored.fixtures[0]).toMatchObject({assetPresetId:f.assetPresetId,shapeKey:f.shapeKey,height:1,x:f.x,y:f.y,rotation:30});
+ expect(restored.fixtures[1]).toMatchObject({assetPresetId:old.assetPresetId,shapeKey:old.shapeKey,height:.8,x:old.x,y:old.y});
+ const bad=parseDocument(JSON.stringify({...doc,fixtures:[{...f,placementMode:'surface',supportFixtureId:table.id},old,table]}))!;expect(bad.fixtures[0].supportFixtureId).toBeUndefined();expect(bad.fixtures[0]).toMatchObject({x:f.x,y:f.y,height:1,placementMode:'surface'});
+});

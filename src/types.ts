@@ -377,6 +377,7 @@ export type FixtureShapeKey =
   | 'sink-multi'
   | 'stove-tabletop'
   | 'stove-range'
+  | 'gas-table-four-ring-backguard-nominal'
   | 'fridge-vertical'
   | 'fridge-counter'
   | 'showcase-island'

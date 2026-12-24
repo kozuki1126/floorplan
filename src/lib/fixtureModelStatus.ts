@@ -2,13 +2,15 @@ import type { AssetModel, Ceiling, Fixture, FixtureTypeDefinition, Opening, Wall
 import { builtinAssetForPreset, builtinManifestForPreset, isReservedBuiltinStorageKey } from './builtinAssets';
 import type { VerifiedNativeAsset } from './verifiedImportRegistry';
 import { findAssetPreset, resolveAssetRenderProfile } from '../data/fixtureAssets';
-import { fixturePlacementMode, hasGroundedGeometricSupport, hasValidDirectCeilingReferenceHost, hasValidWallFixtureHost, isVisualOnlyQt300, hasGroundedQt300Reference } from './fixturePlacement';
+import { fixturePlacementMode, hasGroundedGeometricSupport, hasValidDirectCeilingReferenceHost, hasValidWallFixtureHost, isVisualOnlyQt300, hasGroundedQt300Reference, mgtxNominal } from './fixturePlacement';
 
 interface ModelState { fixtures:Fixture[];fixtureTypes:FixtureTypeDefinition[];assets:AssetModel[] }
 interface PlacementContext {storeyHeight?:number;walls?:Wall[];ceilings?:Ceiling[];openings?:Opening[]}
 export type ModelDimensionRow={axis:'幅'|'奥行'|'高さ';registeredMm:number;editedMm:number|null;deltaMm:number|null};
 export type FixtureModelReferenceStatus={
   headline:string;registration:string;dimensions:string|null;rows:ModelDimensionRow[];
+  /** A model can match the published nominal body without proving occupied extent. */
+  dimensionScope?:'nominal-body-with-fixed-backguard-front-projection-unverified';
   placement:string;shape:string|null;reference:string|null;referenceNote:string|null;
   /** Only a nonmutating comparison of registered metadata and authored design geometry. */
   referenceConditionsMatch:boolean;
@@ -76,7 +78,8 @@ export function inspectFixtureModelReference(fixture:Fixture,state:ModelState,co
   let dimensionStatus:FixtureModelReferenceStatus['dimensionStatus']='none',dimensions:string|null=null;
   if(reference){
     if(rows.some(r=>r.editedMm===null||r.editedMm<=0)){dimensionStatus='unknown';dimensions='登録外形と編集寸法を照合できません';}
-    else if(rows.every(r=>Math.abs(r.deltaMm!)<=1e-6)){dimensionStatus='exact';dimensions='登録外形と編集寸法が一致';}
+    else if(rows.every(r=>Math.abs(r.deltaMm!)<=1e-6)){dimensionStatus='exact';dimensions=fixture.assetPresetId==='maruzen-mgtx126f-backguard1000'?'登録公称参考と編集寸法が一致':'登録外形と編集寸法が一致';}
+    else if(fixture.assetPresetId==='maruzen-mgtx126f-backguard1000'){dimensionStatus='mismatch';dimensions='寸法不一致・公称本体寸法条件外（前面突出未確認）';}
     else if(fixture.assetPresetId==='panasonic-sar-es120fu-open-glass'){dimensionStatus='mismatch';dimensions='寸法不一致・上部開放ショーケースの厳密原寸条件外';}
     else if(fixture.assetPresetId==='hoshizaki-rft120mtcj-handle476'){dimensionStatus='mismatch';dimensions='寸法不一致・取手込み固定原寸条件外';}
     else if(fixture.assetPresetId==='toshibatec-qt300-15-white-max419'){dimensionStatus='mismatch';dimensions='寸法不一致・最大高固定POSの厳密原寸条件外';}
@@ -103,7 +106,7 @@ export function inspectFixtureModelReference(fixture:Fixture,state:ModelState,co
     placementMatch=context.storeyHeight!==undefined&&hasValidDirectCeilingReferenceHost(fixture,context.storeyHeight,context.ceilings);
     placement=placementMatch?'天井支持面の図面上の幾何条件一致':'天井支持面未確認・原寸表示の支持条件外';
   }else{
-    placementMatch=!fixture.supportFixtureId&&!fixture.hostWallId&&(!['hoshizaki-rft120mtcj-handle476','panasonic-sar-es120fu-open-glass'].includes(fixture.assetPresetId??'')||(fixture.placementMode==='floor'&&fixture.hostWallSide===undefined&&fixture.wallMountBaseElevation===undefined));
+    placementMatch=!fixture.supportFixtureId&&!fixture.hostWallId&&(!['hoshizaki-rft120mtcj-handle476','panasonic-sar-es120fu-open-glass','maruzen-mgtx126f-backguard1000'].includes(fixture.assetPresetId??'')||(fixture.placementMode==='floor'&&fixture.hostWallSide===undefined&&fixture.wallMountBaseElevation===undefined));
     placement=placementMatch?'床置き指定（現地設置は未確認）':'床置きと支持参照が不一致';
   }
 
@@ -128,7 +131,9 @@ export function inspectFixtureModelReference(fixture:Fixture,state:ModelState,co
     ||(fixture.kind==='freezer'&&fixture.manufacturer==='ホシザキ'&&fixture.model==='RFT-120MTCJ');
   const sarIdentityMatch=fixture.assetPresetId!=='panasonic-sar-es120fu-open-glass'
     ||(fixture.kind==='fridge'&&fixture.manufacturer==='パナソニック'&&fixture.model==='SAR-ES120FU');
-  const shapeMatch=reference?Boolean(expectedShape&&fixture.shapeKey===expectedShape&&mshcIdentityMatch&&xfxIdentityMatch&&qt300IdentityMatch&&rftIdentityMatch&&sarIdentityMatch||defaultChairShapeMatch):true;
+  const mgtxIdentityMatch=fixture.assetPresetId!=='maruzen-mgtx126f-backguard1000'
+    ||(fixture.kind==='stove'&&fixture.manufacturer==='マルゼン'&&fixture.model==='MGTX-126F');
+  const shapeMatch=reference?Boolean(expectedShape&&fixture.shapeKey===expectedShape&&mshcIdentityMatch&&xfxIdentityMatch&&qt300IdentityMatch&&rftIdentityMatch&&sarIdentityMatch&&mgtxIdentityMatch||defaultChairShapeMatch):true;
   let shape:string|null=null;
   let shapeStatus:FixtureModelReferenceStatus['shapeStatus']='none';
   if(fixture.assetPresetId==='fujitsu-as-x404r2'&&fixture.shapeKey==='aircon-wall'){
@@ -143,17 +148,18 @@ export function inspectFixtureModelReference(fixture:Fixture,state:ModelState,co
   }else if(reference){
     shape='対応する専用形状参照が未確認';shapeStatus='unknown';
   }
-  const referenceConditionsMatch=registrationStatus==='matched'&&Boolean(linked&&fixture.assetPresetId===linked.presetId)&&(dimensionStatus==='exact'||dimensionStatus==='within-tolerance')&&placementMatch&&shapeMatch;
-  const headline=referenceConditionsMatch?'原寸モデルの登録参照条件一致'
+  const referenceConditionsMatch=registrationStatus==='matched'&&Boolean(linked&&fixture.assetPresetId===linked.presetId)&&(dimensionStatus==='exact'||dimensionStatus==='within-tolerance')&&placementMatch&&shapeMatch&&(fixture.assetPresetId!=='maruzen-mgtx126f-backguard1000'||mgtxNominal(fixture));
+  const dimensionScope=fixture.assetPresetId==='maruzen-mgtx126f-backguard1000'?'nominal-body-with-fixed-backguard-front-projection-unverified' as const:undefined;
+  const headline=referenceConditionsMatch?(dimensionScope?'公称寸法モデルの登録参照条件一致（全占有未確認）':'原寸モデルの登録参照条件一致')
     :registrationStatus==='unassigned'?'内蔵モデル未割当・寸法参照'
     :registrationStatus==='external'?'外部GLB参照・実寸未照合'
     :registrationStatus==='invalid'?'モデル登録参照の確認が必要'
-    :registrationStatus==='matched'?'原寸モデルの参照条件不一致'
+    :registrationStatus==='matched'?(dimensionScope?'公称寸法モデルの参照条件不一致':'原寸モデルの参照条件不一致')
     :'個別実寸モデルなし';
   const referenceName=reference?findAssetPreset(reference.presetId)?.model??reference.presetId:null;
-  const referenceNote=fixture.assetPresetId==='fujitsu-as-x404r2'?'本体公称奥行396mmと据付図D401mmは別寸法。5mm差や壁取付位置を自動補正しません。'
+  const referenceNote=dimensionScope?'公称本体1200×600×800mm、固定背板込H1000mm。実つまみ突出・全奥行・施工離隔未確認。図面参考のみ。':fixture.assetPresetId==='fujitsu-as-x404r2'?'本体公称奥行396mmと据付図D401mmは別寸法。5mm差や壁取付位置を自動補正しません。'
     :fixture.assetPresetId==='maruzen-mshc30se-ramp-reference'?'本体D1000と前出300mmの図面スロープ設置例を合算した参考D1300です。標準付属・固定・上り実寸・施工安全は未確認。':null;
-  return {headline,registration,dimensions,rows,placement,shape,referenceNote,reference:reference&&referenceName?`${referenceName} / v${reference.revision} ${reference.lod}`:null,referenceConditionsMatch,dimensionStatus,registrationStatus,placementStatus:placementMatch?'matched':'unconfirmed',shapeStatus};
+  return {headline,registration,dimensions,rows,...(dimensionScope?{dimensionScope}:{}),placement,shape,referenceNote,reference:reference&&referenceName?`${referenceName} / v${reference.revision} ${reference.lod}`:null,referenceConditionsMatch,dimensionStatus,registrationStatus,placementStatus:placementMatch?'matched':'unconfirmed',shapeStatus};
 }
 
 /** Human-readable mm; signed deltas are separate from the editable stored dimensions. */
@@ -174,10 +180,10 @@ export function summarizeFixtureModelReference(status:FixtureModelReferenceStatu
   return {
     attention:abnormalDimensions||activeShapeWarning||placementWarning||registrationWarning,
     dimensionLine:status.dimensionStatus==='exact'&&status.rows.length===3
-      ?`登録外形一致：${status.rows.map(row=>modelStatusMm(row.registeredMm)).join('×')} mm`:status.dimensions,
+      ?`${status.dimensionScope?'登録公称参考一致':'登録外形一致'}：${status.rows.map(row=>modelStatusMm(row.registeredMm)).join('×')} mm`:status.dimensions,
     deltaLine:abnormalDimensions&&changes.length?`編集差：${changes.join(' / ')}`:null,
     showPlacement:placementWarning,showShape:activeShapeWarning,
     showRegistration:registrationWarning||status.registrationStatus==='matched',
-    showReferenceNote:Boolean(status.referenceNote&&(abnormalDimensions||activeShapeWarning||placementWarning)),
+    showReferenceNote:Boolean(status.referenceNote&&(status.dimensionScope||abnormalDimensions||activeShapeWarning||placementWarning)),
   };
 }

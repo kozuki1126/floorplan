@@ -2,6 +2,7 @@ import { DRAFT_JP_STATIC_LABELS } from './floorplanDraftJpFont';
 import type { FloorplanDocument } from '../types';
 import { fixtureKindLabel } from '../data/fixtures';
 import { fixtureDrawingMount } from './fixtureDrawingMount';
+import { mgtxDrawingReference } from './mgtxDrawingReference';
 import { sarOpenGlassDrawingReference } from './sarOpenGlassDrawingReference';
 import { rftDeckDrawingReference } from './rftDeckDrawingReference';
 import { fixtureCeilingDrawingReference } from './fixtureCeilingDrawingReference';
@@ -24,16 +25,17 @@ export function equipmentScheduleEntries(doc:FloorplanDocument):EquipmentEntry[]
       ?`${label} / FL+${ceiling.baseMm}mm（参考下端）`:'天井設置';
     const deck=rftDeckDrawingReference(f);
     const sar=sarOpenGlassDrawingReference(f);
-    const placement=sar?(sar.valid?'床置き / 上面開放・載置支持面なし（静止参考）':'開放ショーケース: 設置要確認'):deck?(deck.valid?'床置き / 天板 W1200×D450・FL+800mm（参考） / 後+13・取手26mm除外':'冷凍冷蔵台: 支持天板要確認'):light?ceilingText:mount.mode==='wall'?mount.wallText:mount.mode==='surface'?mount.surfaceText:mount.mode==='ceiling'?ceilingText:'床置き';
+    const mgtx=mgtxDrawingReference(f);
+    const placement=mgtx?(mgtx.valid?'床置き / 公称本体H800・背板200 / 前面突出・全占有未確認':'公称参考: 寸法・設置要確認 / 前面突出・全占有未確認'):sar?(sar.valid?'床置き / 上面開放・載置支持面なし（静止参考）':'開放ショーケース: 設置要確認'):deck?(deck.valid?'床置き / 天板 W1200×D450・FL+800mm（参考） / 後+13・取手26mm除外':'冷凍冷蔵台: 支持天板要確認'):light?ceilingText:mount.mode==='wall'?mount.wallText:mount.mode==='surface'?mount.surfaceText:mount.mode==='ceiling'?ceilingText:'床置き';
     // Only unresolved authored host/support/height geometry is a review flag.
     // Never infer status from user-authored names or declare installation safe.
     const mountNeedsReview=(mount.mode==='wall'&&(!mount.validWallHost||mount.referenceBaseMm===null))
-      ||(mount.mode==='surface'&&(mount.surfaceStatus!=='grounded'||mount.referenceBaseMm===null))||ceilingReview||!!deck&&!deck.valid||!!sar&&!sar.valid;
+      ||(mount.mode==='surface'&&(mount.surfaceStatus!=='grounded'||mount.referenceBaseMm===null))||ceilingReview||!!deck&&!deck.valid||!!sar&&!sar.valid||!!mgtx;
     return {fixtureId:f.id,mountNeedsReview,lines:[
       `${index+1}. ${f.name} | ${fixtureKindLabel(f.kind)} | ${level?.name??f.levelId} | ${phase}`,
       `什器ID: ${f.id} / 階ID: ${f.levelId}`,
       `メーカー: ${f.manufacturer??'未設定'} / 型番: ${f.model??'未設定'}`,
-      `登録寸法 W${mm(f.width)} × D${mm(f.depth)} × H${mm(f.height)} mm`,
+      `${mgtx?'登録公称参考':'登録寸法'} W${mm(f.width)} × D${mm(f.depth)} × H${mm(f.height)} mm`,
       `座標 X${num(f.x)}m Y${num(f.y)}m / 回転 ${num(f.rotation,3)}°`,
       placement+(!light&&mount.mode==='wall'&&mount.hostSide!==null?` / 側 ${mount.hostSide===1?'+1':'-1'}`:''),
     ]};

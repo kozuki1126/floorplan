@@ -1445,3 +1445,13 @@ it('SAR open-top no-support reference crossformat: no inferred FL or ceiling/sur
  const raw=await dxfBlob(d).text();expect(raw).toContain('SAR_TOP_SUPPORT=NONE');expect(raw).toContain('SAR_NOMINAL_INNER_W_MM=1090');expect(raw).toContain('SAR_TRAY_FLOOR_LOCAL_REFERENCE_MM=484');expect(dxfComments(raw)).toContain('FIXTURE_MOUNT ID sar-child LAYER FIXTURE_SURFACE_UNVERIFIED SUPPORT sar FL_BASE_MM UNKNOWN GEOMETRY_ONLY');
  expect(JSON.stringify(d)).toBe(before);
 });
+
+it('MGTX CSV same schema nominal caveat and A4/SVG/DXF explicitly unknown actual projection, no false FL',async()=>{
+ const d=makeDocument(createDefaultProject('retail'),[],[],[]),level=d.levels[0]!;
+ const f:Fixture={id:'mgtx',name:'MGTX-126F',kind:'stove',manufacturer:'マルゼン',model:'MGTX-126F',assetPresetId:'maruzen-mgtx126f-backguard1000',shapeKey:'gas-table-four-ring-backguard-nominal' as Fixture['shapeKey'],levelId:level.id,x:1,y:1,width:1.2,depth:.6,height:1,rotation:0,color:'#888',locked:false,placementMode:'floor'};
+ d.fixtures=[f];const before=JSON.stringify(d);const a=equipmentScheduleEntries(d);expect(a[0]!.mountNeedsReview).toBe(true);expect(a[0]!.lines[3]).toContain('公称参考');expect(a[0]!.lines[5]).toContain('前面突出・全占有未確認');
+ const csv=(await fixturesCsvBlob(d).text()).replace(/^\uFEFF/,'').split('\r\n').map(l=>l.split(','));const i=(name:string)=>csv[0]!.indexOf(name);
+ expect(csv[1]![i('奥行(mm)')]).toBe('600');expect(csv[1]![i('FL下端参考(mm)')]).toBe('');expect(csv[1]![i('XY位置基準')]).toContain('前面突出・全占有未確認');
+ const svg=await (await svgBlob(d)).text();expect(svg).toContain('data-actual-front-projection-status="unverified"');expect(svg).toContain('data-mgtx-top-support="none"');
+ const raw=await dxfBlob(d).text();expect(raw).toContain('ACTUAL_FRONT_PROJECTION_STATUS=UNVERIFIED');expect(raw).toContain('MGTX_WORK_HEIGHT_MM=800');expect(raw).toContain('MGTX_TOP_SUPPORT=NONE');expect(JSON.stringify(d)).toBe(before);
+});

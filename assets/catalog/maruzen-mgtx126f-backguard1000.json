@@ -1,0 +1,583 @@
+{
+  "assetId": "maruzen-mgtx126f-backguard1000",
+  "revision": "0.1.3",
+  "manufacturer": "Maruzen",
+  "model": "MGTX-126F",
+  "dimensionsMm": {
+    "width": 1200,
+    "depth": 600,
+    "height": 1000
+  },
+  "geometryScope": "Published nominal W1200×D600×work height800 body + official 200mm rear backguard. Actual unannotated front control protrusion is not part of certified/full envelope. Authored visual knobs remain within nominal depth. Grate styling, shelf holes and trim approximate.",
+  "source": {
+    "officialProduct": "https://www.maruzen-kitchen.co.jp/product/warmer-all/gas-range/item-rgr_140/",
+    "officialDrawing": "https://www.maruzen-kitchen.co.jp/pdf/syouninzu/MGTX-126F.pdf",
+    "officialPhoto": "https://www.maruzen-kitchen.co.jp/maruzen-cms/wp-content/uploads/2025/10/MGTX-126F.jpg",
+    "drawingNumber": "09812 (2024-08)"
+  },
+  "fidelity": {
+    "appearance": "Independent static decorative nominal kitchen appliance visualization; no gas, flame, combustion, operating controls, internal burners, piping or certified installation."
+  },
+  "qaTargets": {
+    "envelopeToleranceMm": 0.05,
+    "lodTriangles": {
+      "near": 12000,
+      "mid": 3000,
+      "far": 500
+    }
+  },
+  "placement": {
+    "mode": "floor",
+    "front": "Blender -Y / glTF +Z",
+    "supportSurface": false,
+    "nominalBodyDepthOnly": true,
+    "actualFrontProjectionUnverified": true
+  },
+  "officialReferences": {
+    "nominalWorkHeightMm": 800,
+    "backguardHeightMm": 200,
+    "backguardPlanThicknessMm": 20,
+    "mainBodyBottomFLmm": 615,
+    "shelfTopFLmm": 200,
+    "shelfEffectiveHeightMm": 400,
+    "legDiameterMm": 38,
+    "legPitchXyMm": [
+      1102,
+      465
+    ],
+    "frontLegOffsetMm": 78,
+    "rearLegOffsetMm": 57,
+    "largeVisualRingCentersMm": [
+      [
+        -350,
+        -80
+      ],
+      [
+        150,
+        -80
+      ]
+    ],
+    "smallVisualRingCentersMm": [
+      [
+        -100,
+        155
+      ],
+      [
+        400,
+        155
+      ]
+    ],
+    "largeVisualRingDiameterMm": 165,
+    "smallVisualRingDiameterMm": 80
+  },
+  "limitations": [
+    "No fire, gas connection/pressure, operational ignition, heat, appliance certification, safe clearances, structural or load certification. No functional internal components reproduced.",
+    "Existing old MGTX-126E generic ID unchanged. The new exact current F candidate includes H1000 backguard reference, not an auto migration.",
+    "Images and official drawing consulted as references; no original files distributed."
+  ],
+  "sourceFacts": {
+    "officialCurrentProduct": {
+      "model": "MGTX-126F",
+      "url": "https://www.maruzen-kitchen.co.jp/product/warmer-all/gas-range/item-rgr_140/",
+      "photo": "https://www.maruzen-kitchen.co.jp/maruzen-cms/wp-content/uploads/2025/10/MGTX-126F.jpg",
+      "nominalWdhMm": [
+        1200,
+        600,
+        800
+      ],
+      "fixedBackguardHFromWorktopMm": 200,
+      "burnerCount": {
+        "large": 2,
+        "small": 2
+      }
+    },
+    "officialApprovalDrawing": {
+      "url": "https://www.maruzen-kitchen.co.jp/pdf/syouninzu/MGTX-126F.pdf",
+      "document": "09812",
+      "date": "2024-08",
+      "nominalWdhMm": [
+        1200,
+        600,
+        800
+      ],
+      "backguardH": 200,
+      "backguardPlanT": 20,
+      "bodyBottomFL": 615,
+      "lowerShelfTopFL": 200,
+      "shelfEffectiveHeight": 400,
+      "threePieceShelf": true,
+      "legDiameter": 38,
+      "legPitchX": 1102,
+      "legPitchY": 465,
+      "frontLegOffset": 78,
+      "rearLegOffset": 57,
+      "largeDecorativeRingDiameter": 165,
+      "smallDecorativeRingDiameter": 80,
+      "frontControlsVisible": 6,
+      "fullFrontProtrusionDepthNotAnnotated": true
+    },
+    "derivedNominalReference": {
+      "modeledNominalWdhIncludingBackguardMm": [
+        1200,
+        600,
+        1000
+      ],
+      "BlenderFront": "-Y",
+      "legXmm": [
+        -551,
+        551
+      ],
+      "legYmm": [
+        -222,
+        243
+      ],
+      "largeRingCentersMm": [
+        [
+          -350,
+          -80
+        ],
+        [
+          150,
+          -80
+        ]
+      ],
+      "smallRingCentersMm": [
+        [
+          -100,
+          155
+        ],
+        [
+          400,
+          155
+        ]
+      ]
+    },
+    "authoredVisualApproximation": {
+      "grateTopFL": 820,
+      "ringTopFL": 805,
+      "frontControlXmm": [
+        -421,
+        -310,
+        -100,
+        77,
+        188,
+        400
+      ],
+      "frontControlsKeptWithinNominalDepth": true,
+      "lowerShelfSlotLayoutApproximate": true
+    },
+    "limits": "Published nominal only, not full front knob projection or installation envelope; no functional gas mechanism, functioning controls, combustion, flame, heat, load, certification or safety claim. Existing MGTX-126E kept separate."
+  },
+  "validation": {
+    "assetId": "maruzen-mgtx126f-backguard1000",
+    "revision": "0.1.3",
+    "blenderVersion": "4.3.2",
+    "targetMm": [
+      1200,
+      600,
+      1000
+    ],
+    "lods": [
+      {
+        "lod": "near",
+        "source": {
+          "minMm": [
+            -600.0000238418579,
+            -300.00001192092896,
+            0.0
+          ],
+          "maxMm": [
+            600.0000238418579,
+            300.00001192092896,
+            1000.0
+          ],
+          "envelopeMm": [
+            1200.0000476837158,
+            600.0000238418579,
+            1000.0
+          ],
+          "triangles": 7670,
+          "materials": 4
+        },
+        "glbRoundTrip": {
+          "minMm": [
+            -600.0000238418579,
+            -300.00001192092896,
+            0.0
+          ],
+          "maxMm": [
+            600.0000238418579,
+            300.00001192092896,
+            1000.0
+          ],
+          "envelopeMm": [
+            1200.0000476837158,
+            600.0000238418579,
+            1000.0
+          ],
+          "triangles": 7670,
+          "materials": 4
+        },
+        "glbBytes": 353144,
+        "glbSha256": "c8457ad295b7bf758901f4acbe185087263f213f5bfe805042f41b8a6ee72e15",
+        "blendSha256": "bd8c796855c0bb44acba7be84fb42d939c3653dd66c14bab94c3d630197815d9",
+        "drawPrimitives": 4,
+        "checks": {
+          "sourceEnvelope": true,
+          "roundTripEnvelope": true,
+          "roundTripAnchor": true,
+          "identityTransforms": true,
+          "triangleBudget": true,
+          "drawBudget": true,
+          "sizeBudget": true,
+          "materials": true,
+          "noExternalUri": true,
+          "assetExtras": true
+        },
+        "result": "PASS"
+      },
+      {
+        "lod": "mid",
+        "source": {
+          "minMm": [
+            -600.0000238418579,
+            -300.00001192092896,
+            0.0
+          ],
+          "maxMm": [
+            600.0000238418579,
+            300.00001192092896,
+            1000.0
+          ],
+          "envelopeMm": [
+            1200.0000476837158,
+            600.0000238418579,
+            1000.0
+          ],
+          "triangles": 1654,
+          "materials": 4
+        },
+        "glbRoundTrip": {
+          "minMm": [
+            -600.0000238418579,
+            -300.00001192092896,
+            0.0
+          ],
+          "maxMm": [
+            600.0000238418579,
+            300.00001192092896,
+            1000.0
+          ],
+          "envelopeMm": [
+            1200.0000476837158,
+            600.0000238418579,
+            1000.0
+          ],
+          "triangles": 1654,
+          "materials": 4
+        },
+        "glbBytes": 92984,
+        "glbSha256": "cf3516f84c9e3c4d7376132862ff3efc805fb301e78eb43acc5f6c9201a947ea",
+        "blendSha256": null,
+        "drawPrimitives": 4,
+        "checks": {
+          "sourceEnvelope": true,
+          "roundTripEnvelope": true,
+          "roundTripAnchor": true,
+          "identityTransforms": true,
+          "triangleBudget": true,
+          "drawBudget": true,
+          "sizeBudget": true,
+          "materials": true,
+          "noExternalUri": true,
+          "assetExtras": true
+        },
+        "result": "PASS"
+      },
+      {
+        "lod": "far",
+        "source": {
+          "minMm": [
+            -600.0000238418579,
+            -300.00001192092896,
+            0.0
+          ],
+          "maxMm": [
+            600.0000238418579,
+            300.00001192092896,
+            1000.0
+          ],
+          "envelopeMm": [
+            1200.0000476837158,
+            600.0000238418579,
+            1000.0
+          ],
+          "triangles": 498,
+          "materials": 4
+        },
+        "glbRoundTrip": {
+          "minMm": [
+            -600.0000238418579,
+            -300.00001192092896,
+            0.0
+          ],
+          "maxMm": [
+            600.0000238418579,
+            300.00001192092896,
+            1000.0
+          ],
+          "envelopeMm": [
+            1200.0000476837158,
+            600.0000238418579,
+            1000.0
+          ],
+          "triangles": 498,
+          "materials": 4
+        },
+        "glbBytes": 32852,
+        "glbSha256": "36ad4215154f645f06111c90f958daf0876c26aff7716b193aef14a58314c4db",
+        "blendSha256": null,
+        "drawPrimitives": 4,
+        "checks": {
+          "sourceEnvelope": true,
+          "roundTripEnvelope": true,
+          "roundTripAnchor": true,
+          "identityTransforms": true,
+          "triangleBudget": true,
+          "drawBudget": true,
+          "sizeBudget": true,
+          "materials": true,
+          "noExternalUri": true,
+          "assetExtras": true
+        },
+        "result": "PASS"
+      }
+    ],
+    "result": "PASS",
+    "limits": [
+      "No manufacturer visual endorsement, combustion, gas connection, functioning controls, heat, loads, installation or safety certification",
+      "No app integration"
+    ]
+  },
+  "strictValidation": [
+    {
+      "lod": "near",
+      "sha256": "c8457ad295b7bf758901f4acbe185087263f213f5bfe805042f41b8a6ee72e15",
+      "topPlaneBoundsMm": [
+        1197.0,
+        0.0,
+        17.000030517578125
+      ],
+      "rawTriangles": 7670,
+      "degenerateTriangles": 0,
+      "draws": 4,
+      "strictMinMm": [
+        -600.0000238418579,
+        0.0,
+        -300.00001192092896
+      ],
+      "strictMaxMm": [
+        600.0000238418579,
+        1000.0,
+        300.00001192092896
+      ],
+      "actualMinMm": [
+        -600.0,
+        0.0,
+        -300.0
+      ],
+      "actualMaxMm": [
+        600.0,
+        1000.0,
+        300.0
+      ],
+      "checks": {
+        "identity": true,
+        "strictMatchesActual": true,
+        "actualNominalEnvelope": true,
+        "bottomAnchor": true,
+        "nonDegenerate": true,
+        "drawCap": true,
+        "rawTriangleCap": true,
+        "exactAssetExtras": true,
+        "noExternalUri": true,
+        "noTexture": true
+      },
+      "pass": true
+    },
+    {
+      "lod": "mid",
+      "sha256": "cf3516f84c9e3c4d7376132862ff3efc805fb301e78eb43acc5f6c9201a947ea",
+      "topPlaneBoundsMm": [
+        1200.0,
+        0.0,
+        19.999969482421875
+      ],
+      "rawTriangles": 1654,
+      "degenerateTriangles": 0,
+      "draws": 4,
+      "strictMinMm": [
+        -600.0000238418579,
+        0.0,
+        -300.00001192092896
+      ],
+      "strictMaxMm": [
+        600.0000238418579,
+        1000.0,
+        300.00001192092896
+      ],
+      "actualMinMm": [
+        -600.0,
+        0.0,
+        -300.0
+      ],
+      "actualMaxMm": [
+        600.0,
+        1000.0,
+        300.0
+      ],
+      "checks": {
+        "identity": true,
+        "strictMatchesActual": true,
+        "actualNominalEnvelope": true,
+        "bottomAnchor": true,
+        "nonDegenerate": true,
+        "drawCap": true,
+        "rawTriangleCap": true,
+        "exactAssetExtras": true,
+        "noExternalUri": true,
+        "noTexture": true
+      },
+      "pass": true
+    },
+    {
+      "lod": "far",
+      "sha256": "36ad4215154f645f06111c90f958daf0876c26aff7716b193aef14a58314c4db",
+      "topPlaneBoundsMm": [
+        1200.0,
+        0.0,
+        19.999969482421875
+      ],
+      "rawTriangles": 498,
+      "degenerateTriangles": 0,
+      "draws": 4,
+      "strictMinMm": [
+        -600.0000238418579,
+        0.0,
+        -300.00001192092896
+      ],
+      "strictMaxMm": [
+        600.0000238418579,
+        1000.0,
+        300.00001192092896
+      ],
+      "actualMinMm": [
+        -600.0,
+        0.0,
+        -300.0
+      ],
+      "actualMaxMm": [
+        600.0,
+        1000.0,
+        300.0
+      ],
+      "checks": {
+        "identity": true,
+        "strictMatchesActual": true,
+        "actualNominalEnvelope": true,
+        "bottomAnchor": true,
+        "nonDegenerate": true,
+        "drawCap": true,
+        "rawTriangleCap": true,
+        "exactAssetExtras": true,
+        "noExternalUri": true,
+        "noTexture": true
+      },
+      "pass": true
+    }
+  ],
+  "additionalArchiveProofs": {
+    "geometry-validation.json": "438604749e472789397856e6dae4ac3e6bfe04f9fa1f3b42312fc0714fddfdf8",
+    "outer-plane-overlap.json": "8458b93d67f3c8b1492f3b2f381a2392cd238b1e02cf08270b619e9199755114",
+    "inherited-view-validation.json": "c7bfee1abf1063e6290192222192293ec9a1cd13602107d68eec55e4eccca1a8",
+    "visual-review.json": "cc7b7cedb35a62b530297e82babba8b56c0f0f45b94b504b7ee6d70c840b9eea",
+    "far-v012-v013-ab.jpg": "2504e54c4594a164d0b873ac90983cd8ddda479c0947377cd25036697c92a35c"
+  },
+  "presetManufacturer": "マルゼン",
+  "catalogContract": {
+    "presetId": "maruzen-mgtx126f-backguard1000",
+    "kind": "stove",
+    "category": "kitchen",
+    "shapeKey": "gas-table-four-ring-backguard-nominal",
+    "placementMode": "floor",
+    "exactModeledNominalDimensionsMm": [
+      1200,
+      600,
+      1000
+    ],
+    "nominalBodyWorktopHeightMm": 800,
+    "fixedBackguardHeightMm": 200,
+    "dimensionScope": "nominal-body-with-fixed-backguard-front-projection-unverified",
+    "actualFrontProjectionUnverified": true,
+    "actualOccupiedExtentUnverified": true,
+    "ownSupport": false,
+    "upperSupport": false,
+    "legacyPresetId": "maruzen-mgtx-126e",
+    "legacyUnchanged": true
+  },
+  "sourceArchive": {
+    "path": "assets/pilots/maruzen-mgtx126f-backguard1000-v0.1.3-candidate.zip",
+    "sha256": "418e6a3a13fc3d044693d32f72a1d12844ff92a32ec9c85a12e6551a9668f0d3",
+    "revision": "0.1.3"
+  },
+  "runtimeEvidence": {
+    "snapshotIndexSha256": "10e9198510d2d7d88ae380aa4d119c9a27498a3605ab2e7f0dd2754726f0c715",
+    "sourceManifestBeforeAfterSha256": "cc2bca97995f34c2b0084f72b48cf792c76f5926846f2ab116ee6efdd2e3bcaa",
+    "renderer": {
+      "environment": "VM software WebGL; not physical GPU certification",
+      "isolatedNative": 1,
+      "farTriangles": 498,
+      "farDraws": 4,
+      "fullNative": 12,
+      "fullTriangles": 4868,
+      "fullDraws": 38,
+      "invalidNative": 0,
+      "raw": "Near 7670/4; 3 worktop rays at FL800, 3 backguard rays at FL1000, 4 foot FL0, 8 decorative rim hits FL805, four dark center FL788, nonemissive OFF; only nominal modeled extent, front projection unverified",
+      "limitations": "dark top ring outlines and control contrast under work light, not AAA or physical feature verification"
+    },
+    "ui": "17/17 exact F nominal headline distinct from E generic, model H1000 vs H800; 0.5mm mismatch, mobile, rotation/Undo, no support and invalid references cleared without pose change",
+    "drawings": "A3 99 native paths (legacy/resized24), six CAD R12 re-save audit/fix0; W1200 D600 modeled nominal and H1000 BG, bodyH800; actual front projection and occupied extent UNKNOWN; no fixed occupied flags, unconfirmed FL empty, JSON unchanged; some small ring reference dashes visually near continuous. No JIS conformity.",
+    "proofFiles": [
+      {
+        "path": "evidence/aaa-20261224-1550/mgtx-ui-actual-compact.zip",
+        "bytes": 1527127,
+        "sha256": "4085e6762e6d9f5617c3b5724ea6135c9b65c37a81fbfd19a59d133c020969b4"
+      },
+      {
+        "path": "evidence/aaa-20261224-1550/mgtx-jis-crossformat-actual.zip",
+        "bytes": 215373,
+        "sha256": "1515456210eadc9f9c08010f02203f453957f66664d0f5c17feef3b29a169930"
+      },
+      {
+        "path": "evidence/aaa-20261224-1550/mgtx-jis-native-pdf-exact.zip",
+        "bytes": 393783,
+        "sha256": "8e498c3a3f83b858b426fb85069fbc37bbe361842e3b7e7140718bcb90126d06"
+      },
+      {
+        "path": "evidence/aaa-20261224-1550/mgtx-jis-a3-a4-pdf.zip",
+        "bytes": 431231,
+        "sha256": "fc49fa57bc2d0f3eef6918a41d24d4dc411ddfd00552a943f36e7bec9282a3f8"
+      },
+      {
+        "path": "evidence/aaa-20261224-1550/mgtx-renderer-final-actual-compact.zip",
+        "bytes": 259683,
+        "sha256": "9b515264397acca37c8a80b747d6da160a44a1d467d50c0a414e07342036d25b"
+      }
+    ],
+    "suiteLog": {
+      "path": "evidence/aaa-20261224-1550/full-suite-final.log",
+      "sha256": "7ba0a060a9e1cc4b47a467b86e9a297535b65d44e2e38c8e98033d0ada19fbd2"
+    }
+  },
+  "release": "not released"
+}

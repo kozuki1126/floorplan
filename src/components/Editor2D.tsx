@@ -1,5 +1,5 @@
 import { isTableOnlyFixture } from '../data/fixtures';
-import { fixturePlacementMode, coldWorktableDeckOverlay } from '../lib/fixturePlacement';
+import { fixturePlacementMode, coldWorktableDeckOverlay, isMgtxNominalReference } from '../lib/fixturePlacement';
 import { orderedPlanFixtures } from '../lib/fixturePlanPaintOrder';
 import { planFixtureOverlapCandidates, type FixtureOverlapRelation } from '../lib/fixtureOverlapSelection';
 import { lateralShowcasePlanMarks } from '../lib/lateralShowcasePlanSymbol';
@@ -9,6 +9,7 @@ import { mshcRampPlanMarks } from '../lib/mshcRampPlanSymbol';
 import { xfxLinearLightPlanMarks } from '../lib/xfxLinearLightPlanSymbol';
 import { qt300PlanMarks } from '../lib/qt300PlanSymbol';
 import { rftColdTablePlanMarks } from '../lib/rftColdTablePlanSymbol';
+import { mgtxNominalPlanMarks } from '../lib/mgtxNominalPlanSymbol';
 import { sarOpenGlassPlanMarks } from '../lib/sarOpenGlassPlanSymbol';
 import { fixtureBehindExpandedWallHit } from '../lib/wallFixtureHit';
 export { orderedPlanFixtures } from '../lib/fixturePlanPaintOrder';
@@ -2507,7 +2508,7 @@ export function Editor2D({
                   style={readOnly ? { cursor: 'pointer' } : fixture.locked ? { cursor: 'not-allowed' } : undefined}
                   role="button"
                   tabIndex={-1}
-                  aria-label={`什器 ${fixture.name}、幅${formatMeters(fixture.width)}、奥行${formatMeters(fixture.depth)}、回転${formatFixtureHeading(fixture.rotation)}度${fixture.locked || readOnly ? '、閲覧専用' : ''}`}
+                  aria-label={`什器 ${fixture.name}、幅${formatMeters(fixture.width)}、奥行${formatMeters(fixture.depth)}、回転${formatFixtureHeading(fixture.rotation)}度${isMgtxNominalReference(fixture)?'、公称参考外形・実前面突出未確認':''}${fixture.locked || readOnly ? '、閲覧専用' : ''}`}
                   aria-pressed={isSelected}
                   onKeyDown={(event) => handleEntityKeyDown(event, { type: 'fixture', id: fixture.id })}
                   onPointerDown={(event) => handleFixturePointerDown(event, fixture)}
@@ -3119,6 +3120,7 @@ export function Editor2D({
                     {interactionMode === 'viewing'
                       ? `${Math.round(fixture.width * 1_000)} × ${Math.round(fixture.depth * 1_000)} · ${formatFixtureHeading(fixture.rotation)}°`
                       : `${fixture.width.toFixed(3)} × ${fixture.depth.toFixed(3)}m · ${formatFixtureHeading(fixture.rotation)}°`}
+                    {isMgtxNominalReference(fixture)?' 公称参考・突出未確認':''}
                   </text>
                   {!readOnly && (rotating ? (
                     <g fill="none" stroke="#43d8b4">
@@ -4147,6 +4149,14 @@ function FixturePlanSymbol({ fixture, scale }: { fixture: Fixture; scale: number
     </g>;
   }
 
+  if(symbol==='gas-table-four-ring-backguard-nominal'&&fixture.assetPresetId==='maruzen-mgtx126f-backguard1000'){
+    const {guard,large,small}=mgtxNominalPlanMarks(cx,cy,width,depth);
+    return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
+      <rect data-role="fixture-mgtx-backguard" data-reference-depth-mm="20" data-reference-kind="nominal-fixed-backguard" {...guard}/>
+      {large.map((r,i)=><ellipse key={i} data-role="fixture-mgtx-visual-ring-large" data-reference-kind="nominal-visual-ring-only" {...r}/>)}
+      {small.map((r,i)=><ellipse key={i} data-role="fixture-mgtx-visual-ring-small" data-reference-kind="nominal-visual-ring-only" {...r}/>)}
+    </g>;
+  }
   if (fixture.kind === 'stove' || symbol === 'stove-tabletop' || symbol === 'stove-range') {
     const radius = Math.max(1.5 / scale, Math.min(width, depth) * 0.12);
     return <g pointerEvents="none" aria-hidden="true" opacity={0.74} {...shared}>

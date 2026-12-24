@@ -190,3 +190,14 @@ it('SAR empty open 1170×870×830 has 1:20 static reference, manufacturer inner/
   const raw=doc();raw.fixtures=[control];const c=parseSvg(buildEquipmentDrawingSvg(raw,f.id));expect(find(c,'equipment-reference-lines')).toHaveLength(0);expect(find(c,'equipment-registered-envelope')).toHaveLength(3);expect(metadata(c).reference).toBeNull();
  }
 });
+
+it('MGTX nominal display H1000 vs bodyH800, front projection/actual occupancy unknown, only exact decorative reference',()=>{
+ const f:Fixture={...bs2,id:'mgtx',name:'MGTX-126F',kind:'stove',manufacturer:'マルゼン',model:'MGTX-126F',assetPresetId:'maruzen-mgtx126f-backguard1000',shapeKey:'gas-table-four-ring-backguard-nominal' as Fixture['shapeKey'],placementMode:'floor',width:1.2,depth:.6,height:1,phase:'new'};
+ const d=doc([f]),before=JSON.stringify(d),root=parseSvg(buildEquipmentDrawingSvg(d,f.id)),m=metadata(root);
+ expect(m.scaleDenominator).toBe(20);expect(m.registeredDimensionsMm).toEqual({width:1200,depth:600,height:1000});expect(m.manufacturerNominalDimensionsMm).toEqual({width:1200,depth:600,height:800});
+ expect(m.dimensionScope).toBe('nominal-body-with-fixed-backguard-front-projection-unverified');expect(m.actualFrontProjectionStatus).toBe('unverified');expect(m.fixedReferenceEnvelopeDimensionsMm).toBeUndefined();expect(m.reference.nearSha256).toMatch(/^c8457ad2/);
+ expect(find(root,'equipment-reference-mgtx-visual-ring')).toHaveLength(64);expect(find(root,'equipment-reference-mgtx-leg')).toHaveLength(4);expect(find(root,'equipment-mgtx-nominal-facts')).toHaveLength(1);expect(JSON.stringify(d)).toBe(before);
+ for(const control of [{...f,assetPresetId:'maruzen-mgtx126e',shapeKey:'stove-range' as Fixture['shapeKey']},{...f,depth:.65},{...f,placementMode:'surface' as const},{...f,fixtureTypeId:'unknown'}]){
+  const raw=doc();raw.fixtures=[control];const c=parseSvg(buildEquipmentDrawingSvg(raw,f.id));expect(find(c,'equipment-reference-lines')).toHaveLength(0);expect(metadata(c).reference).toBeNull();if(control.assetPresetId===f.assetPresetId)expect(metadata(c).actualFrontProjectionStatus).toBe('unverified');
+ }
+});

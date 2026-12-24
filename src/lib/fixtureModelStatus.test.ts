@@ -209,3 +209,12 @@ it('SAR exact open-glass reference remains separate from generic and edited enve
  for(const patch of [{shapeKey:'showcase-island' as const},{kind:'counter' as const},{manufacturer:'other'},{model:'other'}])expect(inspectFixtureModelReference({...f,...patch},state)).toMatchObject({referenceConditionsMatch:false,shapeStatus:'mismatch'});
  expect(inspectFixtureModelReference({...f,hostWallSide:1},state)).toMatchObject({referenceConditionsMatch:false,placementStatus:'unconfirmed'});
 });
+
+it('MGTX nominal model matching never claims occupied envelope, visible exact caveat and strict resize',()=>{
+ const {f,state}=setup('maruzen-mgtx126f-backguard1000'),status=inspectFixtureModelReference(f,state)!;
+ expect(status).toMatchObject({referenceConditionsMatch:true,dimensionStatus:'exact',shapeStatus:'matched',placementStatus:'matched',dimensionScope:'nominal-body-with-fixed-backguard-front-projection-unverified'});
+ expect(status.headline).toContain('全占有未確認');expect(status.referenceNote).toContain('実つまみ突出・全奥行・施工離隔未確認');
+ const summary=summarizeFixtureModelReference(status);expect(summary.dimensionLine).toContain('登録公称参考一致');expect(summary.showReferenceNote).toBe(true);
+ expect(inspectFixtureModelReference({...f,depth:.6005},state)).toMatchObject({referenceConditionsMatch:false,dimensionStatus:'mismatch'});
+ expect(inspectFixtureModelReference({...f,model:'MGTX-126E'},state)).toMatchObject({referenceConditionsMatch:false,shapeStatus:'mismatch'});
+});

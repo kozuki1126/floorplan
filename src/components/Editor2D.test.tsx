@@ -1668,3 +1668,14 @@ it('SAR open four-glass showcase exact plan marks distinguish inner tray and cas
  expect(Math.max(...casters.map(c=>val(c,'cx')))-Math.min(...casters.map(c=>val(c,'cx')))).toBeCloseTo(.892,10);expect(Math.max(...casters.map(c=>val(c,'cy')))-Math.min(...casters.map(c=>val(c,'cy')))).toBeCloseTo(.506,10);
  for(const old of [{...f,assetPresetId:'panasonic-sar-es120fu'},{...f,shapeKey:'showcase-island' as const}])expect(renderEditor(false,{fixtures:[old],initialScale:150})).not.toContain('fixture-sar-inner-tray');
 });
+
+it('MGTX nominal F plan backguard and visual ring refs are distinct from legacy E',()=>{
+ const base={...createFixture('stove',4,4),id:'mgtx',width:1.2,depth:.6,height:1,assetPresetId:'maruzen-mgtx126f-backguard1000',shapeKey:'gas-table-four-ring-backguard-nominal' as const};
+ const markup=renderEditor(false,{fixtures:[base],selection:{type:'fixture',id:base.id}});
+ expect(markup.match(/data-role="fixture-mgtx-backguard"/g)).toHaveLength(1);
+ expect(markup.match(/data-role="fixture-mgtx-visual-ring-large"/g)).toHaveLength(2);
+ expect(markup.match(/data-role="fixture-mgtx-visual-ring-small"/g)).toHaveLength(2);
+ expect(markup).toContain('実前面突出未確認');
+ const legacy={...base,assetPresetId:'maruzen-mgtx-126e',shapeKey:'stove-range' as const,height:.8};
+ expect(renderEditor(false,{fixtures:[legacy]})).not.toContain('fixture-mgtx-backguard');
+});

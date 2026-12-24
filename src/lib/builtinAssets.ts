@@ -1,3 +1,5 @@
+import mgtxNominalNearUrl from '../assets/builtin/maruzen-mgtx126f-backguard1000-v0.1.3-near.glb?inline';
+import mgtxNominalFarUrl from '../assets/builtin/maruzen-mgtx126f-backguard1000-v0.1.3-far.glb?inline';
 import sarOpenGlassNearUrl from '../assets/builtin/panasonic-sar-es120fu-open-glass-v0.1.2-near.glb?inline';
 import sarOpenGlassFarUrl from '../assets/builtin/panasonic-sar-es120fu-open-glass-v0.1.2-far.glb?inline';
 import rftColdFreezerNearUrl from '../assets/builtin/hoshizaki-rft120mtcj-handle476-v0.1.2-near.glb?inline';
@@ -141,6 +143,8 @@ function record(presetId:string,lod:VerifiedNativeAsset['lod'],name:string,url:s
   };
 }
 const records=Object.freeze([
+  record('maruzen-mgtx126f-backguard1000','near','MGTX-126F（組込・公称参考・背板込）',mgtxNominalNearUrl,'0.1.3'),
+  record('maruzen-mgtx126f-backguard1000','far','MGTX-126F（組込・軽量公称参考）',mgtxNominalFarUrl,'0.1.3'),
   record('panasonic-sar-es120fu-open-glass','near','SAR-ES120FU（組込・上部開放・空槽）',sarOpenGlassNearUrl,'0.1.2'),
   record('panasonic-sar-es120fu-open-glass','far','SAR-ES120FU（組込・軽量・上部開放）',sarOpenGlassFarUrl,'0.1.2'),
   record('hoshizaki-rft120mtcj-handle476','near','RFT-120MTCJ（組込・取手込D476・閉扉）',rftColdFreezerNearUrl,'0.1.2'),

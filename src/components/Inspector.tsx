@@ -20,7 +20,7 @@ import type {
   ZoneKind,
 } from '../types';
 import { formatArea, zoneArea, fixturePolygon } from '../lib/geometry';
-import { FLOOR_WALL_GAPS_MM, CEILING_PANEL_PRESET_ID, XFX_LIGHT_PRESET_ID, isVisualOnlyXfxLight, QT300_PRESET_ID, isVisualOnlyQt300, qt300Nominal, hasGroundedQt300Reference, directCeilingReferenceHostElevation, VISUAL_ONLY_RICE_CART_PRESET_ID, isVisualOnlyRiceCart, VISUAL_ONLY_HANDWASH_PRESET_ID, isVisualOnlyHandwashStand, VISUAL_ONLY_WASTEBIN_PRESET_ID, isVisualOnlyWastebin, VISUAL_ONLY_TEA_DISPENSER_PRESET_ID, isVisualOnlyTeaDispenser, isVisualOnlyKnifeCabinet, isVisualOnlyDishDispenser, isVisualOnlyXCart, isVisualOnlyUmbrellaStand, isVisualOnlyGuidePole, isVisualOnlySign, isVisualOnlyBakeryCart, isVisualOnlySupportChair, isVisualOnlyThreeSeatBench, isVisualOnlyShoppingCart, isVisualOnlyFoldedBasket, isVisualOnlyGarmentRack, isVisualOnlyFittingRoom, isVisualOnlyShoeMirrorStool, isVisualOnlyDigitalAFrame, isVisualOnlyDoubleBowlSink, doubleBowlSinkNominal, isVisualOnlyMshcRamp, mshcRampNominal, VISUAL_ONLY_MSHC_RAMP_PRESET_ID, measureDoubleBowlSinkReferencePoints, measureFixtureFrontProjection, measureFixtureLongitudinalEndClearance, parseFloorWallGapMm, measureFixtureAuthoredEnvelope, COLD_WORKTABLE_PRESET_ID, isColdWorktableFixture, RFT_COLD_FREEZER_PRESET_ID, isRftColdFreezerReference, SAR_OPEN_GLASS_PRESET_ID, isSarOpenGlassReference, sarOpenGlassNominal, fixtureSupportPlane, ceilingPanelHostElevation, isCeilingPanelFixture, measureFloorFixturePair, canMeasureFloorFixtureWall, measureFloorFixtureWall, measureSurfaceFixtureSupport, measureSurfaceSiblingSpacing, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, planPreciseSurfaceFixtureInPlaceRotation, planSurfaceFixtureLocalNudge, SURFACE_ROTATION_ANGLES, SURFACE_ALIGN_GAPS_MM, type SurfaceAlignMode, type SurfaceDuplicateSide, isFloorFixtureAlignmentReference, type FloorFixtureReferenceDatum, canPreciselyNudgeFixture, fixturePlacementBaseElevation, fixturePlacementMode, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable } from '../lib/fixturePlacement';
+import { FLOOR_WALL_GAPS_MM, CEILING_PANEL_PRESET_ID, XFX_LIGHT_PRESET_ID, isVisualOnlyXfxLight, QT300_PRESET_ID, isVisualOnlyQt300, qt300Nominal, hasGroundedQt300Reference, directCeilingReferenceHostElevation, VISUAL_ONLY_RICE_CART_PRESET_ID, isVisualOnlyRiceCart, VISUAL_ONLY_HANDWASH_PRESET_ID, isVisualOnlyHandwashStand, VISUAL_ONLY_WASTEBIN_PRESET_ID, isVisualOnlyWastebin, VISUAL_ONLY_TEA_DISPENSER_PRESET_ID, isVisualOnlyTeaDispenser, isVisualOnlyKnifeCabinet, isVisualOnlyDishDispenser, isVisualOnlyXCart, isVisualOnlyUmbrellaStand, isVisualOnlyGuidePole, isVisualOnlySign, isVisualOnlyBakeryCart, isVisualOnlySupportChair, isVisualOnlyThreeSeatBench, isVisualOnlyShoppingCart, isVisualOnlyFoldedBasket, isVisualOnlyGarmentRack, isVisualOnlyFittingRoom, isVisualOnlyShoeMirrorStool, isVisualOnlyDigitalAFrame, isVisualOnlyDoubleBowlSink, doubleBowlSinkNominal, isVisualOnlyMshcRamp, mshcRampNominal, VISUAL_ONLY_MSHC_RAMP_PRESET_ID, measureDoubleBowlSinkReferencePoints, measureFixtureFrontProjection, measureFixtureLongitudinalEndClearance, parseFloorWallGapMm, measureFixtureAuthoredEnvelope, COLD_WORKTABLE_PRESET_ID, isColdWorktableFixture, RFT_COLD_FREEZER_PRESET_ID, isRftColdFreezerReference, SAR_OPEN_GLASS_PRESET_ID, isSarOpenGlassReference, sarOpenGlassNominal, MGTX_NOMINAL_PRESET_ID, isMgtxNominalReference, mgtxNominal, fixtureSupportPlane, ceilingPanelHostElevation, isCeilingPanelFixture, measureFloorFixturePair, canMeasureFloorFixtureWall, measureFloorFixtureWall, measureSurfaceFixtureSupport, measureSurfaceSiblingSpacing, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, planPreciseSurfaceFixtureInPlaceRotation, planSurfaceFixtureLocalNudge, SURFACE_ROTATION_ANGLES, SURFACE_ALIGN_GAPS_MM, type SurfaceAlignMode, type SurfaceDuplicateSide, isFloorFixtureAlignmentReference, type FloorFixtureReferenceDatum, canPreciselyNudgeFixture, fixturePlacementBaseElevation, fixturePlacementMode, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable } from '../lib/fixturePlacement';
 import { createZoneShapePreset2D, type ZoneShapePreset2D } from '../lib/zoneShapePresets2D';
 import { LengthInput } from './LengthInput';
 import { formatLengthInput, type LengthInputUnit } from '../lib/units';
@@ -108,6 +108,7 @@ export function catalogModelAvailability(presetId: string): { label: string; det
   const preset = findAssetPreset(presetId);
   const native = catalogNativeManifest(preset);
   if (!preset || !native) {
+    if(presetId==='maruzen-mgtx-126e')return {label:'汎用3D・旧型番参照',detail:'従来MGTX-126EのW1200 D600 H800mmを保持し、新F型の固定背板込み公称モデルとは区別します。既存配置を自動変更しません。'};
     if(presetId==='panasonic-sar-es120fu')return {label:'汎用3D・旧型番参照',detail:'旧登録寸法を保持し、専用の上部開放四面ガラスモデルとは区別します。既存の配置・外観形状を自動変更しません。'};
     if(presetId==='hoshizaki-rft120mncj')return {label:'汎用3D・旧寸法要確認',detail:'旧登録D450mmを保持。別型番RFT-120MNCJのメーカー本体D600mmとの相違があり、既存配置を自動変更しません。MTCJの専用モデルとは別です。'};
     if(presetId==='toshibatec-qt300')return {label:'汎用3D・旧型番参照',detail:'旧QT-300の寸法のみ参照。15型白・最大高419mm・一体プリンターの専用内蔵GLBとは区別し、既存配置は変更しません。'};
@@ -120,6 +121,7 @@ export function catalogModelAvailability(presetId: string): { label: string; det
   }
   if(presetId===VISUAL_ONLY_MSHC_RAMP_PRESET_ID)return {label:'内蔵実寸3D・参考スロープ',detail:'本体D1000＋図面前出300mmを含む参考占有外形D1300。上り約25mmは独自近似。閉扉・消灯、床置専用・支持対象外。標準付属・固定・施工安全・動作は未確認。'};
   if(presetId===LATERAL_SHOWCASE_PRESET)return {label:'内蔵実寸3D・支持対象外',detail:'61-830-39-2の公称外形954×419×1800mm。ガラス棚4枚・閉扉の独自近似。載置支持、開閉、耐荷重・転倒防止・施工は未認証です。'};
+  if(presetId===MGTX_NOMINAL_PRESET_ID)return {label:'内蔵公称寸法3D・前面突出未確認',detail:'MGTX-126F 公称本体1200×600×800mm、固定背板200mm込H1000mm。実つまみ突出と全占有奥行未確認。静止4口・6停止表示、載置支持対象外。燃焼・接続・熱・荷重・離隔・安全・施工未認証。'};
   if(presetId===SAR_OPEN_GLASS_PRESET_ID)return {label:'内蔵実寸3D・上部開放・支持対象外',detail:'SAR-ES120FU公称1170×870×830mm、内寸1090×697mm・空槽、四面ガラス上部開放、4キャスター・2アジャスター。停止状態・上面支持なし。冷却・ガラス強度・耐荷重・衛生・施工未認証。'};
   if(presetId===RFT_COLD_FREEZER_PRESET_ID)return {label:'内蔵実寸3D・天板支持',detail:'取手込み閉扉外形1200×476×800mm、本体・天板1200×450mm、H800mm固定。取手出幅26mmを除外した名目幾何支持面のみ。実耐荷重・冷却・衛生・放熱・電気・施工は未認証。'};
   if(presetId===COLD_WORKTABLE_PRESET_ID)return {label:'内蔵実寸3D・天板支持',detail:'外形D626mm（取手込み）、天板D600mm・H800mmのみ載置可能。耐荷重・衛生・放熱・施工は未認証です。'};
@@ -816,6 +818,12 @@ export function Inspector({
             <button type="button" className="secondary" disabled={readOnly||selectedCount!==1||fixture.locked} onClick={()=>onUpgradeNocria(fixture.id)}>専用実寸モデルへ切替</button>
             <small className="model-reference-scope">選択1件のみ。位置・FL・壁・角度・名称・価格を保持し、1回で元に戻せます。奥行5mmの補正はしません。</small>
           </div>}
+          {isMgtxNominalReference(fixture)&&<div className="property-fields" role="status" aria-label="MGTX-126F公称本体・背板参照">
+            <strong>公称寸法モデル／実前面突出・全占有未確認</strong>
+            <span>公称本体1200×600×800mm／固定背板200mm込H1000mm</span>
+            <small className="hint">静止4口・6停止表示、上面・棚の載置支持なし。図面外形は公称参考のみ。実つまみ突出、離隔、燃焼、接続、熱、荷重、施工・安全性は未認証。</small>
+            {!mgtxNominal(fixture)&&<strong className="model-reference-warning">専用公称寸法条件外。上記は登録参考値です。</strong>}
+          </div>}
           {isSarOpenGlassReference(fixture)&&<div className="property-fields" role="status" aria-label="SAR-ES120FU上部開放ショーケース参照">
             <strong>上部開放・空槽・停止状態／載置支持対象外</strong>
             <span>登録外形1170×870×830mm / 内寸1090×697mm</span>
@@ -916,7 +924,7 @@ export function Inspector({
             <small className="hint">取手を除く有効載置範囲を未定義のため、全高150mmを支持高さとして使いません。荷重・移動・施工条件も未認証です。</small>
           </div>}
           {authoredEnvelope?<div className="property-fields" role="status" aria-label="回転後図面外形とFL">
-            <strong>回転後の図面外形（mm）</strong>
+            <strong>{isMgtxNominalReference(fixture)?'回転後の公称参考外形（mm）':'回転後の図面外形（mm）'}</strong>
             <span>X {formatLengthInput(authoredEnvelope.xMin,'mm')} ～ {formatLengthInput(authoredEnvelope.xMax,'mm')} / 幅 {formatLengthInput(authoredEnvelope.spanX,'mm')}</span>
             <span>Y {formatLengthInput(authoredEnvelope.yMin,'mm')} ～ {formatLengthInput(authoredEnvelope.yMax,'mm')} / 奥行 {formatLengthInput(authoredEnvelope.spanY,'mm')}</span>
             <span>中心 X {formatLengthInput(authoredEnvelope.centerX,'mm')} / Y {formatLengthInput(authoredEnvelope.centerY,'mm')}</span>
@@ -934,6 +942,7 @@ export function Inspector({
               <small role="status" aria-label="床置き精密複製確認">{floorDuplicateGapMm===null?'0～3000mm・小数1桁まで入力':floorDuplicatePreview?.ok?(floorDuplicateCount===1?`指定投影間隔 ${floorDuplicateGapMm} mm に複製可能`:`全${floorDuplicateCount}件を等間隔 ${floorDuplicateGapMm} mm で複製可能`):floorDuplicatePreview?`複製不可：${floorDuplicatePreview.failedIndex?`追加${floorDuplicatePreview.failedIndex}件目・`:''}${{invalid:'対象/形状未確認',outside:'建物外形・空洞',fixture:'他の床置き什器',wall:'壁外形',obstacle:'障害物',core:'階段・EV等'}[floorDuplicatePreview.reason]}${floorDuplicatePreview.blocker?' '+floorDuplicatePreview.blocker:''}`:'未確認'}</small>
               {floorDuplicatePreview&&floorDuplicateGapMm!==null&&canPreciselyNudgeFixture(fixture,fixtures)&&!readOnly&&selectedCount<=1&&<FloorDuplicateThumbnail source={fixture} side={floorDuplicateSide} gap={floorDuplicateGapMm} count={floorDuplicateCount} result={floorDuplicatePreview}/>}
               <button type="button" className="secondary" disabled={floorDuplicateGapMm===null} onClick={()=>floorDuplicateGapMm!==null&&onFloorFixtureDuplicate(fixture.id,floorDuplicateSide,floorDuplicateGapMm,floorDuplicateCount)}>{`指定投影間隔で${floorDuplicateCount}件複製`}</button>
+              {(isMgtxNominalReference(fixture))&&<small className="hint model-reference-warning" data-role="mgtx-nominal-precision-scope">公称図面外形のみ確認。実前面突出・全占有・安全離隔は未確認です。</small>}
               <small className="hint">同じ型・実寸3Dを参照する新規什器を等間隔で追加。1件でも重なる場合は全件追加しません。指定方向・間隔だけを使い、他軸・角度・寸法維持。支持関係がある什器は対象外。自動探索・余裕緩和なし、実使用クリアランス・施工条件は未確認です。</small>
             </fieldset>
           )}
@@ -1116,6 +1125,7 @@ export function Inspector({
                 <span>中心間距離</span><strong>{formatLengthInput(measurement.centerDistance,'mm')} mm</strong>
                 <span>中心差（対象−選択）</span><strong>X {formatLengthInput(measurement.centerDx,'mm')} / Y {formatLengthInput(measurement.centerDy,'mm')} mm</strong>
               </div>}
+              {(isMgtxNominalReference(fixture)||Boolean(measurementReference&&isMgtxNominalReference(measurementReference)))&&<small className="hint model-reference-warning" data-role="mgtx-nominal-precision-scope">公称図面外形のみ確認。実前面突出・全占有・安全離隔は未確認です。</small>}
               <small className="hint">回転後の矩形外形を図面上で測定（同階床置きのみ）。設計値のみで、他の障害物・通行・施工安全性は確認しません。設計データは変更されません。</small>
             </div>
           )}
@@ -1132,6 +1142,7 @@ export function Inspector({
                 <span>外形関係</span><strong>{wallMeasurement.relation==='overlapping'?'重なり':wallMeasurement.relation==='touching'?'接触':'離隔あり'}</strong>
                 <span>壁の長さ / 厚さ</span><strong>{formatLengthInput(wallMeasurement.wallLength,'mm')} / {formatLengthInput(wallMeasurement.wallThickness,'mm')} mm</strong>
               </div>}
+              {(isMgtxNominalReference(fixture))&&<small className="hint model-reference-warning" data-role="mgtx-nominal-precision-scope">公称図面外形のみ確認。実前面突出・全占有・安全離隔は未確認です。</small>}
               <small className="hint">同階の床置き什器とFLから立つ基準壁を回転後の矩形外形・有限長で測定。壁端も含む図面値です。壁継手・開口・通行や施工安全性は確認せず、設計データを変更しません。</small>
             </div>
           )}
@@ -1190,9 +1201,10 @@ export function Inspector({
               </select></label>
               <label className="field"><span>{targetAnchor==='center'?'移動先中心X':targetAnchor==='projected-min'?'移動先投影最小X':'移動先投影最大X'}（{fixtureInputUnit}）</span><LengthInput value={floorCenter.x} unit={fixtureInputUnit} onCommit={x=>setFloorCenterDraft({...floorCenter,x})}/></label>
               <label className="field"><span>{targetAnchor==='center'?'移動先中心Y':targetAnchor==='projected-min'?'移動先投影最小Y':'移動先投影最大Y'}（{fixtureInputUnit}）</span><LengthInput value={floorCenter.y} unit={fixtureInputUnit} onCommit={y=>setFloorCenterDraft({...floorCenter,y})}/></label>
-              {floorCenterPreview&&<small role="status" aria-label="床置き移動先確認">{floorCenterPreview.ok?(assemblyChildCount?`支持台と機器${assemblyChildCount}件を一括移動可能`:targetAnchor==='center'?'指定中心に外形配置可能':'指定投影外形端に配置可能'):`配置不可：${{invalid:'対象/形状未確認',outside:'建物外形・空洞',fixture:'他の床置き什器',wall:'壁外形',obstacle:'障害物',core:'階段・EV等'}[floorCenterPreview.reason]}${floorCenterPreview.blocker?' '+floorCenterPreview.blocker:''}`}</small>}
+              {floorCenterPreview&&<small role="status" aria-label="床置き移動先確認">{floorCenterPreview.ok?(assemblyChildCount?`支持台と機器${assemblyChildCount}件を一括移動可能`:targetAnchor==='center'?isMgtxNominalReference(fixture)?'指定中心に公称参考配置可能':'指定中心に外形配置可能':isMgtxNominalReference(fixture)?'指定公称投影端に参考配置可能':'指定投影外形端に配置可能'):`配置不可：${{invalid:'対象/形状未確認',outside:'建物外形・空洞',fixture:'他の床置き什器',wall:'壁外形',obstacle:'障害物',core:'階段・EV等'}[floorCenterPreview.reason]}${floorCenterPreview.blocker?' '+floorCenterPreview.blocker:''}`}</small>}
               <button type="button" className="secondary" onClick={()=>onApplyFloorCenter(fixture.id,floorCenter.x,floorCenter.y,targetAnchor)}>{assemblyChildCount?`支持台と機器${assemblyChildCount}件を一括移動`:targetAnchor==='center'?'指定中心へ移動':'指定投影外形端へ移動'}</button>
               <button type="button" className="secondary" onClick={()=>setFloorCenterDraft(null)}>入力を現在位置へ戻す</button>
+              {(isMgtxNominalReference(fixture))&&<small className="hint model-reference-warning" data-role="mgtx-nominal-precision-scope">公称図面外形のみ確認。実前面突出・全占有・安全離隔は未確認です。</small>}
               <small className="hint">支持機器がある場合は同一支持面の直接の機器も一括移動します。重ね載置・ロック・不正支持は対象外です。単体では中心または回転後の図面投影外形の最小/最大X/Yを指定できます。投影外形端は実際の頂点とは限りません。指定位置の平面外形だけを事前確認し、障害物と重なる場合は移動しません。入力だけでは設計を変更せず、回転・寸法を維持します。通行幅、開口の操作、施工安全性は未確認です。</small>
             </fieldset>
           )}
@@ -1204,8 +1216,9 @@ export function Inspector({
                   {SURFACE_ROTATION_ANGLES.map(angle=><option key={angle} value={angle}>{angle}°</option>)}
                 </select>
               </label>
-              {floorHeadingPreview&&<small role="status" aria-label="床置き回転確認">{!SURFACE_ROTATION_ANGLES.includes(floorHeading)&&floorHeading===fixture.rotation?'現在の任意角度を保持（操作は30°刻み）':floorHeadingPreview.ok?(assemblyChildCount?`支持台と機器${assemblyChildCount}件を一括回転可能`:'指定角に外形配置可能'):`配置不可：${{invalid:'対象/形状未確認',outside:'建物外形・空洞',fixture:'他の床置き什器',wall:'壁外形',obstacle:'障害物',core:'階段・EV等'}[floorHeadingPreview.reason]}${floorHeadingPreview.blocker?' '+floorHeadingPreview.blocker:''}`}</small>}
+              {floorHeadingPreview&&<small role="status" aria-label="床置き回転確認">{!SURFACE_ROTATION_ANGLES.includes(floorHeading)&&floorHeading===fixture.rotation?'現在の任意角度を保持（操作は30°刻み）':floorHeadingPreview.ok?(assemblyChildCount?`支持台と機器${assemblyChildCount}件を一括回転可能`:isMgtxNominalReference(fixture)?'指定角に公称参考配置可能':'指定角に外形配置可能'):`配置不可：${{invalid:'対象/形状未確認',outside:'建物外形・空洞',fixture:'他の床置き什器',wall:'壁外形',obstacle:'障害物',core:'階段・EV等'}[floorHeadingPreview.reason]}${floorHeadingPreview.blocker?' '+floorHeadingPreview.blocker:''}`}</small>}
               <button type="button" className="secondary" disabled={!SURFACE_ROTATION_ANGLES.includes(floorHeading)} onClick={()=>onApplyFloorHeading(fixture.id,floorHeading)}>{assemblyChildCount?`支持台と機器${assemblyChildCount}件を一括回転`:'中心固定で指定角へ回転'}</button>
+              {(isMgtxNominalReference(fixture))&&<small className="hint model-reference-warning" data-role="mgtx-nominal-precision-scope">公称図面外形のみ確認。実前面突出・全占有・安全離隔は未確認です。</small>}
               <small className="hint">指定角（30°刻み）で現在中心を固定し、回転後の外形と障害物の重なりを確認します。直接支持機器も一括で回転し、支持面上の相対配置を保持します。ロック・多段支持は対象外。回転途中の掃引・通路幅・開口操作・施工条件は未確認です。</small>
             </fieldset>
           )}
@@ -1214,9 +1227,10 @@ export function Inspector({
               <label className="field"><span>{assemblyChildCount?'任意角度（支持台・機器一括）':'任意角度（単体・中心固定）'}</span>
                 <input type="text" inputMode="decimal" aria-label="床置き任意回転角" value={preciseHeadingText} onChange={event=>setPreciseHeadingDraft({id:fixture.id,text:event.target.value})}/>
               </label>
-              <small role="status" aria-label="床置き任意回転確認">{preciseHeading===null?'0～360°・小数3桁まで入力':preciseHeadingPreview?.ok?(assemblyChildCount?`支持台と機器${assemblyChildCount}件を一括回転可能`:'指定角に外形配置可能'):`配置不可：${preciseHeadingPreview?({invalid:'対象/形状未確認',outside:'建物外形・空洞',fixture:'他の床置き什器',wall:'壁外形',obstacle:'障害物',core:'階段・EV等'}[preciseHeadingPreview.reason]+(preciseHeadingPreview.blocker?' '+preciseHeadingPreview.blocker:'')):'未確認'}`}</small>
+              <small role="status" aria-label="床置き任意回転確認">{preciseHeading===null?'0～360°・小数3桁まで入力':preciseHeadingPreview?.ok?(assemblyChildCount?`支持台と機器${assemblyChildCount}件を一括回転可能`:isMgtxNominalReference(fixture)?'指定角に公称参考配置可能':'指定角に外形配置可能'):`配置不可：${preciseHeadingPreview?({invalid:'対象/形状未確認',outside:'建物外形・空洞',fixture:'他の床置き什器',wall:'壁外形',obstacle:'障害物',core:'階段・EV等'}[preciseHeadingPreview.reason]+(preciseHeadingPreview.blocker?' '+preciseHeadingPreview.blocker:'')):'未確認'}`}</small>
               <button type="button" className="secondary" disabled={preciseHeading===null} onClick={()=>preciseHeading!==null&&onApplyFloorHeading(fixture.id,preciseHeading,true)}>{assemblyChildCount?`任意角度へ支持台と機器${assemblyChildCount}件を一括回転`:'任意角度へ中心固定回転'}</button>
               <button type="button" className="secondary" onClick={()=>setPreciseHeadingDraft(null)}>任意角入力を現在値へ戻す</button>
+              {(isMgtxNominalReference(fixture))&&<small className="hint model-reference-warning" data-role="mgtx-nominal-precision-scope">公称図面外形のみ確認。実前面突出・全占有・安全離隔は未確認です。</small>}
               <small className="hint">0～360°（360°は0°）・小数3桁まで。入力だけでは設計変更なし。床置き中心・寸法維持。支持台と直接載置機器は相対位置・角度・FLを保って一括回転します。ロック・多段支持・不正支持は対象外。最終外形を確認し、回転途中の掃引・通行・施工条件は未確認です。</small>
             </fieldset>
           )}
@@ -1252,8 +1266,9 @@ export function Inspector({
                 </select>
               </label>
               <label className="field"><span>任意壁面離れ（mm）</span><input type="text" inputMode="decimal" aria-label="任意壁面離れ" placeholder="空欄で上の定型寸法" value={exactWallGapText} onChange={event=>setExactWallGapDraft({id:fixture.id,text:event.target.value})}/></label>
-              <small role="status" aria-label="壁面離れ配置確認">{wallGapTarget===null?'0～3000mm・小数1桁まで入力':!chosenFloorGapWall?'基準壁を選択':wallGapPreview?.ok?`指定離れ ${wallGapTarget} mm に外形配置可能`:wallGapPreview?`配置不可：${{invalid:'対象/壁端/形状未確認',outside:'建物外形・空洞',fixture:'他の床置き什器',wall:'壁外形',obstacle:'障害物',core:'階段・EV等'}[wallGapPreview.reason]}${wallGapPreview.blocker?' '+wallGapPreview.blocker:''}`:'未確認'}</small>
+              <small role="status" aria-label="壁面離れ配置確認">{wallGapTarget===null?'0～3000mm・小数1桁まで入力':!chosenFloorGapWall?'基準壁を選択':wallGapPreview?.ok?`指定離れ ${wallGapTarget} mm に${isMgtxNominalReference(fixture)?'公称参考':'外形'}配置可能`:wallGapPreview?`配置不可：${{invalid:'対象/壁端/形状未確認',outside:'建物外形・空洞',fixture:'他の床置き什器',wall:'壁外形',obstacle:'障害物',core:'階段・EV等'}[wallGapPreview.reason]}${wallGapPreview.blocker?' '+wallGapPreview.blocker:''}`:'未確認'}</small>
               <button type="button" className="secondary" disabled={!chosenFloorGapWall||wallGapTarget===null} onClick={()=>chosenFloorGapWall&&wallGapTarget!==null&&onFloorFixtureWallGap(fixture.id,chosenFloorGapWall.id,wallGapTarget)}>壁面離れを合わせる</button>
+              {(isMgtxNominalReference(fixture))&&<small className="hint model-reference-warning" data-role="mgtx-nominal-precision-scope">公称図面外形のみ確認。実前面突出・全占有・安全離隔は未確認です。</small>}
               <small className="hint">現在側へ壁に垂直移動。回転・寸法は維持し、回転した外形の最も近い点を基準にします。壁端・建物外・他什器・壁・障害物との重なりは拒否します。開口操作・通路幅・施工離隔は未確認です。</small>
             </fieldset>
           )}
@@ -1273,15 +1288,17 @@ export function Inspector({
                 </select>
               </label>
               <button type="button" className="secondary" disabled={!chosenFloorReference} onClick={()=>chosenFloorReference&&onFloorFixtureReferenceAlign(fixture.id,chosenFloorReference.id,floorReferenceDatum)}>基準什器に整列</button>
+              {(isMgtxNominalReference(fixture)||Boolean(chosenFloorReference&&isMgtxNominalReference(chosenFloorReference)))&&<small className="hint model-reference-warning" data-role="mgtx-nominal-precision-scope">公称図面外形のみ確認。実前面突出・全占有・安全離隔は未確認です。</small>}
               <small className="hint">回転後の外形の端または中心を図面軸1方向だけで揃えます。基準什器と回転・寸法は不変です。重なりや設置安全性は別途確認してください。</small>
               {onCheckFloorFixturePeerGap&&commitFloorFixturePeerGap&&<>
                 <label className="field"><span>基準什器に対する配置側</span><select aria-label="什器間隔配置側" value={peerGapSide} onChange={event=>setPeerGapSide(event.target.value as FloorPeerGapSide)}>
                   <option value="x-before">左側（−X）</option><option value="x-after">右側（＋X）</option><option value="y-before">上側（−Y）</option><option value="y-after">下側（＋Y）</option>
                 </select></label>
                 <label className="field"><span>図面投影端間隔（mm）</span><input type="text" inputMode="decimal" aria-label="什器投影端間隔" value={peerGapText} onChange={event=>setPeerGapDraft({id:fixture.id,text:event.target.value})}/></label>
-                <small role="status" aria-label="什器投影端間隔確認">{peerGapMm===null?'0～3000mm・小数1桁まで入力':!chosenFloorReference?'基準什器を選択':peerGapPreview?.ok?`指定投影間隔 ${peerGapMm} mm に外形配置可能`:peerGapPreview?`配置不可：${{invalid:'対象/形状未確認',outside:'建物外形・空洞',fixture:'他の床置き什器',wall:'壁外形',obstacle:'障害物',core:'階段・EV等'}[peerGapPreview.reason]}${peerGapPreview.blocker?' '+peerGapPreview.blocker:''}`:'未確認'}</small>
+                <small role="status" aria-label="什器投影端間隔確認">{peerGapMm===null?'0～3000mm・小数1桁まで入力':!chosenFloorReference?'基準什器を選択':peerGapPreview?.ok?`指定投影間隔 ${peerGapMm} mm に${isMgtxNominalReference(fixture)||(chosenFloorReference&&isMgtxNominalReference(chosenFloorReference))?'公称参考':'外形'}配置可能`:peerGapPreview?`配置不可：${{invalid:'対象/形状未確認',outside:'建物外形・空洞',fixture:'他の床置き什器',wall:'壁外形',obstacle:'障害物',core:'階段・EV等'}[peerGapPreview.reason]}${peerGapPreview.blocker?' '+peerGapPreview.blocker:''}`:'未確認'}</small>
                 <button type="button" className="secondary" disabled={!chosenFloorReference||peerGapMm===null} onClick={()=>chosenFloorReference&&peerGapMm!==null&&onFloorFixturePeerGap(fixture.id,chosenFloorReference.id,peerGapSide,peerGapMm)}>指定投影間隔へ移動</button>
-                <small className="hint">指定側の回転後投影端を1軸だけ離す。もう一方の軸・角度・寸法・基準什器は不変。図面最短距離や実使用クリアランスではありません。最終外形重なりのみ確認し、移動経路・施工条件は未確認です。</small>
+                {(isMgtxNominalReference(fixture)||Boolean(chosenFloorReference&&isMgtxNominalReference(chosenFloorReference)))&&<small className="hint model-reference-warning" data-role="mgtx-nominal-precision-scope">公称図面外形のみ確認。実前面突出・全占有・安全離隔は未確認です。</small>}
+              <small className="hint">指定側の回転後投影端を1軸だけ離す。もう一方の軸・角度・寸法・基準什器は不変。図面最短距離や実使用クリアランスではありません。最終外形重なりのみ確認し、移動経路・施工条件は未確認です。</small>
               </>}
             </fieldset>
           )}

@@ -137,3 +137,8 @@ it('SAR new open glass static candidate and prior generic are distinct; cavity d
  const old=catalogModelAvailability('panasonic-sar-es120fu'),newref=catalogModelAvailability('panasonic-sar-es120fu-open-glass');
  expect(old.label).toContain('旧型番参照');expect(newref.label).toContain('上部開放・支持対象外');expect(newref.detail).toContain('1170×870×830mm');expect(newref.detail).toContain('内寸1090×697mm');expect(newref.detail).toContain('ガラス強度');
 });
+
+it('MGTX nominal body and fixed backguard candidate never claims actual knob projection or certified occupied depth',()=>{
+ const old=catalogModelAvailability('maruzen-mgtx-126e'),next=catalogModelAvailability('maruzen-mgtx126f-backguard1000');
+ expect(old.label).toContain('旧型番参照');expect(next.label).toContain('前面突出未確認');expect(next.detail).toContain('全占有奥行未確認');expect(next.detail).toContain('燃焼・接続・熱・荷重・離隔・安全・施工未認証');
+});

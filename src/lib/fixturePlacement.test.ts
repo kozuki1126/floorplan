@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Fixture, Level, Opening, Wall } from '../types';
-import { applyFixturePatch, findSupportFixture, fixtureMountingHeight, fixturePlacementBaseElevation, isValidFixtureSupport, normalizeFixtureSupportGraph, hasValidWallFixtureHost, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureWallGap, planFloorFixtureReferenceAlignment, measureFloorFixturePair, hasValidCeilingPanelHost, ceilingPanelHostElevation, directCeilingReferenceHostElevation, hasValidDirectCeilingReferenceHost, xfxLightNominal, isDirectCeilingReference, qt300Nominal, rftColdFreezerNominal, sarOpenGlassNominal, hasValidQt300Support, hasGroundedQt300Reference, measureFloorFixtureWall, measureSurfaceFixtureSupport, planSurfaceFixtureEdgeAlignment, measureSurfaceSiblingSpacing, planSurfaceFixtureSideDuplicate, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, planPreciseSurfaceFixtureInPlaceRotation, isSupportFixture, isVisualOnlyRiceCart, hasGroundedGeometricSupport, planSupportedFixtureRotationGesture, planSurfaceFixtureLocalNudge, fixtureSupportPlane, placeFixtureOnSupport, coldWorktableDeckOverlay, isVisualOnlyHandwashStand, isVisualOnlyWastebin, isVisualOnlyTeaDispenser, isVisualOnlyKnifeCabinet, isVisualOnlyDishDispenser, isVisualOnlyXCart, isVisualOnlyUmbrellaStand, isVisualOnlyGuidePole, isVisualOnlySign, isVisualOnlyBakeryCart, isVisualOnlySupportChair, isVisualOnlyThreeSeatBench, isVisualOnlyShoppingCart, isVisualOnlyFoldedBasket, isVisualOnlyGarmentRack, isVisualOnlyFittingRoom, isVisualOnlyShoeMirrorStool, isVisualOnlyDigitalAFrame, isVisualOnlyDoubleBowlSink, isVisualOnlyElectricGriddle, isVisualOnlyLateralShowcase, isVisualOnlyNocriaX, isVisualOnlyWebSpeezaS, isVisualOnlyMshcRamp, mshcRampNominal, doubleBowlSinkNominal, measureDoubleBowlSinkReferencePoints, measureFixtureFrontProjection, measureFixtureLongitudinalEndClearance, parseFloorWallGapMm, measureFixtureAuthoredEnvelope } from './fixturePlacement';
+import { applyFixturePatch, findSupportFixture, fixtureMountingHeight, fixturePlacementBaseElevation, isValidFixtureSupport, normalizeFixtureSupportGraph, hasValidWallFixtureHost, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureWallGap, planFloorFixtureReferenceAlignment, measureFloorFixturePair, hasValidCeilingPanelHost, ceilingPanelHostElevation, directCeilingReferenceHostElevation, hasValidDirectCeilingReferenceHost, xfxLightNominal, isDirectCeilingReference, qt300Nominal, rftColdFreezerNominal, sarOpenGlassNominal, mgtxNominal, hasValidQt300Support, hasGroundedQt300Reference, measureFloorFixtureWall, measureSurfaceFixtureSupport, planSurfaceFixtureEdgeAlignment, measureSurfaceSiblingSpacing, planSurfaceFixtureSideDuplicate, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, planPreciseSurfaceFixtureInPlaceRotation, isSupportFixture, isVisualOnlyRiceCart, hasGroundedGeometricSupport, planSupportedFixtureRotationGesture, planSurfaceFixtureLocalNudge, fixtureSupportPlane, placeFixtureOnSupport, coldWorktableDeckOverlay, isVisualOnlyHandwashStand, isVisualOnlyWastebin, isVisualOnlyTeaDispenser, isVisualOnlyKnifeCabinet, isVisualOnlyDishDispenser, isVisualOnlyXCart, isVisualOnlyUmbrellaStand, isVisualOnlyGuidePole, isVisualOnlySign, isVisualOnlyBakeryCart, isVisualOnlySupportChair, isVisualOnlyThreeSeatBench, isVisualOnlyShoppingCart, isVisualOnlyFoldedBasket, isVisualOnlyGarmentRack, isVisualOnlyFittingRoom, isVisualOnlyShoeMirrorStool, isVisualOnlyDigitalAFrame, isVisualOnlyDoubleBowlSink, isVisualOnlyElectricGriddle, isVisualOnlyLateralShowcase, isVisualOnlyNocriaX, isVisualOnlyWebSpeezaS, isVisualOnlyMshcRamp, mshcRampNominal, doubleBowlSinkNominal, measureDoubleBowlSinkReferencePoints, measureFixtureFrontProjection, measureFixtureLongitudinalEndClearance, parseFloorWallGapMm, measureFixtureAuthoredEnvelope } from './fixturePlacement';
 
 function makeFixture(patch: Partial<Fixture> & Pick<Fixture, 'id'>): Fixture {
   const { id, ...rest } = patch;
@@ -1090,5 +1090,25 @@ describe('SAR exact open-top floor showcase has no upper supporting plane',()=>{
   for(const patch of [{placementMode:undefined},{hostWallSide:1 as const},{wallMountBaseElevation:1}]){const f={...sar,...patch};expect(measureFixtureAuthoredEnvelope(f,[f],3)?.fl).toBeNull();}
   const edited={...sar,width:1.1705};expect(measureFixtureAuthoredEnvelope(edited,[edited],3)?.fl).toMatchObject({bottom:0,top:.83});
 
+ });
+});
+
+describe('MGTX F nominal body+fixed backguard reference only',()=>{
+ const f=makeFixture({id:'mgtx',assetPresetId:'maruzen-mgtx126f-backguard1000',shapeKey:'gas-table-four-ring-backguard-nominal',kind:'stove',manufacturer:'マルゼン',model:'MGTX-126F',placementMode:'floor',width:1.2,depth:.6,height:1,x:1,y:1,rotation:30});
+ const desk=makeFixture({id:'desk',kind:'counter',placementMode:'floor',width:2,depth:2,height:.85,x:0,y:0});
+ it('strict nominal scope and floor model FL, not occupied depth or supporting plane',()=>{
+  expect(mgtxNominal(f)).toBe(true);expect(isSupportFixture(f)).toBe(false);
+  expect(measureFixtureAuthoredEnvelope(f,[f],3)?.fl).toMatchObject({bottom:0,top:1,reference:'floor'});
+  const edited={...f,depth:.6005};expect(mgtxNominal(edited)).toBe(false);expect(measureFixtureAuthoredEnvelope(edited,[edited],3)?.fl).toMatchObject({bottom:0,top:1});
+  const child=makeFixture({id:'load',placementMode:'surface',supportFixtureId:f.id,width:.2,depth:.2,x:1.5,y:1.2});expect(isValidFixtureSupport([f,child],child,f)).toBe(false);
+ });
+ it('rejects role spoofer, wrong mode and orphan mount reference without loosening old legacy',()=>{
+  for(const patch of [{assetPresetId:'maruzen-mgtx-126e'},{shapeKey:'stove-range'},{kind:'counter'},{manufacturer:'other'},{model:'MGTX-126E'},{height:.8},{depth:.6005},{placementMode:'surface'},{placementMode:'wall'},{placementMode:'ceiling'},{placementMode:undefined},{phase:'demolish'},{supportFixtureId:'desk'},{hostWallId:'fake'},{hostWallSide:1},{wallMountBaseElevation:.8}]){
+   const fake={...f,...patch} as Fixture;expect(mgtxNominal(fake)).toBe(false);expect(fixtureSupportPlane(fake)).toBeNull();
+  }
+  for(const patch of [{placementMode:'surface' as const,supportFixtureId:desk.id},{placementMode:'wall' as const},{placementMode:'ceiling' as const},{placementMode:undefined},{hostWallSide:1 as const},{wallMountBaseElevation:.8}]){
+   const fake={...f,...patch};expect(measureFixtureAuthoredEnvelope(fake,[fake,desk],3)?.fl).toBeNull();
+  }
+  const old={...f,assetPresetId:'maruzen-mgtx-126e',shapeKey:'stove-range' as const,model:'MGTX-126E',height:.8};expect(measureFixtureAuthoredEnvelope(old,[old],3)?.fl).toMatchObject({bottom:0,top:.8});
  });
 });

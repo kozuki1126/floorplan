@@ -119,3 +119,11 @@ it('SAR model-mm CAD exact overall, inner tray W1090 D697, four glass and eight 
  expect(shapes(all,'equipment-reference-sar-glass','top')).toHaveLength(4);expect(shapes(all,'equipment-reference-sar-caster-center','top')).toHaveLength(8);
  expect(entities(buildEquipmentDrawingDxf(d,'legacy')).filter(e=>v(e,8)?.startsWith('EQ_REF_'))).toHaveLength(0);expect(JSON.stringify(d)).toBe(before);
 });
+
+it('MGTX model-mm DXF explicitly nominal display and unknown actual front/occupancy, no false fixed envelope',()=>{
+ const f:Fixture={...bs2,id:'mgtx',name:'MGTX-126F',kind:'stove',manufacturer:'マルゼン',model:'MGTX-126F',assetPresetId:'maruzen-mgtx126f-backguard1000',shapeKey:'gas-table-four-ring-backguard-nominal' as Fixture['shapeKey'],width:1.2,depth:.6,height:1,placementMode:'floor'};
+ const d=make([f]),raw=buildEquipmentDrawingDxf(d,f.id),all=entities(raw);
+ expect(extent(all.filter(e=>layer(e,'EQ_ENV_FRONT')))).toEqual({x:0,y:0,w:1200,h:1000});expect(extent(all.filter(e=>layer(e,'EQ_ENV_TOP'))).h).toBe(600);
+ expect(raw).toContain('ACTUAL_FRONT_PROJECTION_STATUS=UNVERIFIED');expect(raw).toContain('ACTUAL_OCCUPIED_ENVELOPE_STATUS=UNVERIFIED');expect(raw).toContain('REGISTERED NOMINAL DISPLAY');expect(raw).not.toContain('FIXED_ENV_D_MM');
+ expect(shapes(all,'equipment-reference-mgtx-visual-ring','top')).toHaveLength(64);
+});

@@ -8896,3 +8896,66 @@ describe('SAR-ES120FU exact empty open-top native glass admission',()=>{
   expect(fastBuiltinFixtureImportRequests([old],[type()],[near()],'active')).toHaveLength(0);
  });
 });
+
+describe('MGTX-126F exact nominal body/backguard native reference',()=>{
+ const preset='maruzen-mgtx126f-backguard1000',project=createDefaultProject('restaurant'),levels:Level[]=[{id:'active',name:'Upper',elevation:4,height:3.2,locked:false}];
+ const fixture:Fixture={...createFixture('stove',1,1,'active'),id:'mgtx',name:'mgtx',x:1,y:1,width:1.2,depth:.6,height:1,rotation:0,placementMode:'floor',assetPresetId:preset,shapeKey:'gas-table-four-ring-backguard-nominal',manufacturer:'マルゼン',model:'MGTX-126F',fixtureTypeId:'mgtx-type'};
+ const near=()=>builtinAssetForPreset(preset,'near','0.1.3')!;
+ const type=():FixtureTypeDefinition=>({id:'mgtx-type',name:'MGTX-126F nominal static',width:1.2,depth:.6,height:1,assetModelId:near().id,frontClearance:0,sideClearance:0,utilities:[]});
+ const bad:Partial<Fixture>[]=[{assetPresetId:'maruzen-mgtx-126e'},{shapeKey:'stove-range'},{manufacturer:'other'},{model:'MGTX-126E'},{kind:'custom'},{depth:.6005},{height:.8},{placementMode:undefined},{placementMode:'surface'},{supportFixtureId:'fake'},{hostWallId:'fake'},{hostWallSide:1},{phase:'demolish'},{levelId:'other'}];
+ it('gates only exact static floor nominal model and proxy has explicit rear backguard, body-height top and grounded legs',()=>{
+  expect(fastBuiltinFixtureImportRequests([fixture],[type()],[near()],'active')[0]?.asset?.storageKey).toBe(builtinAssetForPreset(preset,'far','0.1.3')?.storageKey);
+  for(const patch of bad)expect(fastBuiltinFixtureImportRequests([{...fixture,...patch}],[type()],[near()],'active')).toEqual([]);
+  const batch=createFastFixtureBatch([fixture],project),mesh=batch.getObjectByName('Fixture_FastBatch_Bodies_gas-table-four-ring-backguard-nominal') as THREE.InstancedMesh;
+  expect(mesh.count).toBe(1);for(let i=0;i<3;i++){expect(mesh.geometry.boundingBox!.min.getComponent(i)).toBeCloseTo(-.5,5);expect(mesh.geometry.boundingBox!.max.getComponent(i)).toBeCloseTo(.5,5);}
+  const local=new THREE.Mesh(mesh.geometry,new THREE.MeshBasicMaterial({side:THREE.DoubleSide}));local.updateMatrixWorld(true);
+  const top=(x:number,z:number)=>new THREE.Raycaster(new THREE.Vector3(x/1200,1,z/600),new THREE.Vector3(0,-1,0)).intersectObject(local)[0];
+  for(const x of [-500,0,500])expect((top(x,290).point.y+.5)*1000).toBeCloseTo(1000,3);
+  for(const x of [-500,0,500])expect((top(x,-293).point.y+.5)*1000).toBeCloseTo(800,3);
+  for(const x of [-551,551])for(const z of [-222,243]){
+   const hit=new THREE.Raycaster(new THREE.Vector3(x/1200,-1,z/600),new THREE.Vector3(0,1,0)).intersectObject(local)[0];expect(hit.point.y).toBeCloseTo(-.5,6);
+  }
+  local.material.dispose();disposeTree(batch);
+ });
+ it('authenticates four original inert materials and exact modeled nominal dimensions, not actual physical occupied depth',async()=>{
+  for(const [lod,triangles,bytes,sha] of [['near',7670,353144,'c8457ad295b7bf758901f4acbe185087263f213f5bfe805042f41b8a6ee72e15'],['far',498,32852,'36ad4215154f645f06111c90f958daf0876c26aff7716b193aef14a58314c4db']] as const){
+   const asset=builtinAssetForPreset(preset,lod,'0.1.3')!,buffer=await(await getBuiltinAssetBlob(asset.storageKey))!.arrayBuffer();expect(buffer.byteLength).toBe(bytes);expect((await authenticateVerifiedNativeAsset(buffer))?.sha256).toBe(sha);
+   const source=await parseImportedGltfBuffer(buffer);
+   for(const patch of bad)expect(()=>createImportedFixtureRoot(source,{...fixture,...patch},type(),asset,project,levels,[{...fixture,...patch}],[])).toThrow('MGTX-126F');
+   const imported=createImportedFixtureRoot(source,fixture,type(),asset,project,levels,[fixture],[]);
+   expect(imported.userData).toMatchObject({importedAssetDimensionScope:'nominal-body-with-fixed-backguard-front-projection-unverified',importedAssetActualFrontProjectionStatus:'unverified',importedAssetDeviceState:'off',importedAssetSupportLoadStatus:'unverified',importedAssetWorldBaseElevationMm:4000,importedAssetUniformScaleMicrounits:1000000,importedAssetRenderedTriangleCount:triangles,importedAssetFittedSizeMm:{width:1200,depth:600,height:1000}});
+   const world=new THREE.Box3().setFromObject(imported);expect(world.min.y).toBeCloseTo(4,6);expect(world.max.y).toBeCloseTo(5,6);
+   const meshes:THREE.Mesh[]=[];imported.traverse(o=>{expect(o).not.toBeInstanceOf(THREE.Light);if(o instanceof THREE.Mesh)meshes.push(o);});expect(meshes).toHaveLength(4);
+   const geometry=meshes.map(m=>m.geometry);
+   for(const mesh of meshes){const mat=mesh.material as THREE.MeshStandardMaterial;expect(mat.transparent).toBe(false);expect(mat.emissive.getHex()).toBe(0);expect(mesh.geometry.getAttribute('color')).toBeUndefined();}
+   if(lod==='far'){
+    const m=meshes.find(m=>(m.material as THREE.Material).name==='Dark cast iron visual grate and rings')!,mat=m.material as THREE.MeshStandardMaterial;
+    mat.emissive.setRGB(.1,.1,.1);expect(()=>prepareFastBuiltinPreview(imported)).toThrow('MGTX exact nonemissive material');mat.emissive.setRGB(0,0,0);
+    mat.color.setRGB(.1,.1,.1);expect(()=>prepareFastBuiltinPreview(imported)).toThrow('MGTX exact nonemissive material');mat.color.setRGB(.014,.012,.012);
+    prepareFastBuiltinPreview(imported);expect(imported.userData).toMatchObject({fastBuiltinDraws:4,fastBuiltinRenderTriangles:498,fastBuiltinTransparentMeshes:0});
+    for(const [i,m]of meshes.entries()){expect(m.geometry).toBe(geometry[i]);expect(m.material).toBeInstanceOf(THREE.MeshLambertMaterial);expect((m.material as THREE.MeshLambertMaterial).emissive.getHex()).toBe(0);}
+   }else{
+    const modelRoot=new THREE.Group(),level=levelRoot('active',4),proxy=new THREE.Group();proxy.name='Fixture_Proxy_mgtx';proxy.userData={selectableType:'fixture',selectableId:fixture.id};proxy.add(new THREE.Mesh(new THREE.BoxGeometry(1.2,1,.6),new THREE.MeshBasicMaterial()));level.add(proxy);modelRoot.add(level,imported);
+    const moved={...fixture,x:1.5,rotation:30};expect(updateRetainedFixtureTransforms(modelRoot,[moved],project,levels,[])).toBe(true);expect(imported.rotation.y).toBeCloseTo(-Math.PI/6,6);
+    for(const patch of [{depth:.6005},{model:'MGTX-126E'},{placementMode:'surface' as const},{supportFixtureId:'fake'}])expect(updateRetainedFixtureTransforms(modelRoot,[{...moved,...patch}],project,levels,[])).toBe(false);
+    modelRoot.remove(imported);disposeTree(modelRoot);
+   }
+   disposeTree(imported);disposeTree(source);
+  }
+ });
+ it('invalid nominal reference uses nonemissive exact authored box in detailed and GLB staging; old generic is not promoted',()=>{
+  const policy=deriveRenderingPolicy({intent:'viewing',viewSettings:{...DEFAULT_VIEW_SETTINGS,template:'work',showShadows:false},fixtureCount:1,requestedLod:'detailed'});
+  const cases:Fixture[]=[{...fixture,depth:.6005},{...fixture,height:.8},{...fixture,model:'MGTX-126E'},{...fixture,assetPresetId:'other'},{...fixture,placementMode:'surface'}];
+  for(const value of cases){
+   const model=new THREE.Group(),helper=new THREE.Group();
+   buildStackedStoreModel(model,helper,project,levels,'active',[],[value],[],[],[],[],DEFAULT_MATERIALS,policy.effectiveViewSettings,'detailed',1,()=>new THREE.MeshStandardMaterial({color:'#ffffff'}),policy);
+   const check=(root:THREE.Group)=>{
+    const node=root.getObjectByName('Fixture_mgtx')!;expect(node).toBeTruthy();const meshes:THREE.Mesh[]=[];node.traverse(o=>{expect(o).not.toBeInstanceOf(THREE.Light);if(o instanceof THREE.Mesh)meshes.push(o);});expect(meshes).toHaveLength(1);
+    expect((meshes[0].material as THREE.MeshStandardMaterial).emissive.getHex()).toBe(0);const size=new THREE.Box3().setFromObject(node).getSize(new THREE.Vector3());expect(size.x).toBeCloseTo(value.width,6);expect(size.y).toBeCloseTo(value.height!,6);expect(size.z).toBeCloseTo(value.depth,6);
+   };
+   check(model);const staged=createGlbExportStaging(model,createLevelPresentationState());check(staged.root);staged.dispose();disposeTree(model);disposeTree(helper);
+  }
+  const old:Fixture={...fixture,assetPresetId:'maruzen-mgtx-126e',shapeKey:'stove-range',model:'MGTX-126E'};
+  expect(fastBuiltinFixtureImportRequests([old],[type()],[near()],'active')).toHaveLength(0);
+ });
+});

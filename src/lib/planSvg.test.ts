@@ -2013,3 +2013,11 @@ it('SAR open-glass plan shows separate nominal inner tray, four glass centerline
  for(const old of [{...f,assetPresetId:'panasonic-sar-es120fu'},{...f,shapeKey:'showcase-island' as Fixture['shapeKey']}])expect(buildPlanSvg(floorplan({fixtures:[old],zones:[]}))).not.toContain('fixture-sar-inner-tray');
  const resized=buildPlanSvg(floorplan({fixtures:[{...f,depth:.9}],zones:[]}));expect(resized).toContain('data-sar-open-top-reference="needs-review"');expect(resized).not.toContain('data-sar-tray-floor-local-reference-mm');
 });
+
+it('MGTX nominal plan keeps rear guard, asymmetric rotated-native visual rings and explicit unknown actual projection',()=>{
+ const f:Fixture={...fixture,id:'mgtx',name:'MGTX-126F',kind:'stove',manufacturer:'マルゼン',model:'MGTX-126F',shapeKey:'gas-table-four-ring-backguard-nominal' as Fixture['shapeKey'],assetPresetId:'maruzen-mgtx126f-backguard1000',placementMode:'floor',width:1.2,depth:.6,height:1,x:1,y:1,rotation:30,phase:'new'};
+ const d=floorplan({fixtures:[f],zones:[]}),before=JSON.stringify(d),svg=buildPlanSvg(d);
+ expect(svg.match(/data-role="fixture-mgtx-visual-ring-large"/g)).toHaveLength(2);expect(svg.match(/data-role="fixture-mgtx-visual-ring-small"/g)).toHaveLength(2);
+ expect(svg).toContain('data-reference-depth-mm="20" data-reference-kind="nominal-fixed-backguard"');expect(svg).toContain('data-actual-front-projection-status="unverified"');expect(svg).toContain('data-mgtx-work-height-mm="800"');expect(JSON.stringify(d)).toBe(before);
+ const old=buildPlanSvg(floorplan({fixtures:[{...f,assetPresetId:'maruzen-mgtx126e',shapeKey:'stove-range'}],zones:[]}));expect(old).not.toContain('fixture-mgtx-backguard');expect(old).not.toContain('data-actual-front-projection-status');
+});

@@ -102,3 +102,9 @@ it('SAR open glass native is distinct from prior same-model generic',()=>{
  expect(searchCatalog(index,'SAR-ES120FU','refrigeration','builtin').results.map(e=>e.preset.id)).toEqual(['panasonic-sar-es120fu-open-glass']);
  expect(searchCatalog(index,'SAR-ES120FU','refrigeration','generic').results.map(e=>e.preset.id)).toContain('panasonic-sar-es120fu');
 });
+
+it('MGTX nominal F and prior E generic exact model results remain separate',()=>{
+ expect(searchCatalog(index,'MGTX-126F','kitchen','builtin').results.map(e=>e.preset.id)).toEqual(['maruzen-mgtx126f-backguard1000']);
+ expect(searchCatalog(index,'MGTX-126E','kitchen','generic').results.map(e=>e.preset.id)).toContain('maruzen-mgtx-126e');
+ expect(findAssetPreset('maruzen-mgtx-126e')?.heightMm).toBe(800);
+});
