@@ -1159,3 +1159,26 @@ describe('SSC-05MSD grounded surface validation parity',()=>{
     expect(warnings(mic,[])).toHaveLength(0);expect(warnings({...exact,phase:'demolish'},[])).toHaveLength(0);
   });
 });
+
+
+describe('Cimbali M26 grounded surface validation parity',()=>{
+  const project=createDefaultProject('retail');
+  const desk:Fixture={...createFixture('counter',2,2),id:'cimbali-desk',x:0,y:0,width:4,depth:3,height:.8005,rotation:0,placementMode:'floor',phase:'new'};
+  const exact:Fixture={...createFixtureFromPreset(findAssetPreset('cimbali-m26dt2cptts-handle600')!,1,1),id:'cimbali',x:1,y:1,rotation:0,supportFixtureId:desk.id,phase:'new'};
+  const warnings=(fixture:Fixture,parents:Fixture[])=>validate(project,[],[fixture,...parents]).issues.filter(issue=>issue.ruleId==='equipment.cimbali.surface-host-unconfirmed');
+  it('keeps geometric support independent of the strict registered handle pose dimensions',()=>{
+    expect(warnings(exact,[desk])).toHaveLength(0);
+    expect(warnings({...exact,depth:.6005},[desk])).toHaveLength(0);
+  });
+  it('locates missing, duplicate, half-mm overhang, retired, ungrounded and wrong-mode support without invented FL',()=>{
+    const cases:Array<[Fixture,Fixture[]]>=[[{...exact,supportFixtureId:undefined},[desk]],[exact,[]],[exact,[desk,{...desk,name:'duplicate'}]],[{...exact,x:4-.604+.0005},[desk]],[exact,[{...desk,phase:'demolish'}]],[exact,[{...desk,placementMode:'surface',supportFixtureId:'missing'}]],[{...exact,placementMode:'floor'},[desk]],[{...exact,placementMode:'wall'},[desk]],[{...exact,placementMode:'ceiling'},[desk]],[exact,[{...desk,levelId:'other'}]]];
+    for(const [fixture,parents]of cases){const result=warnings(fixture,parents);expect(result).toHaveLength(1);expect(result[0]).toMatchObject({severity:'warn',targetId:fixture.id,targetType:'fixture',levelId:fixture.levelId,category:'equipment'});expect(result[0].message).toContain('FL未確認・仮表示');}
+  });
+  it('keeps legacy MIC and SSC warning families separate and retired Cimbali excluded',()=>{
+    const mic={...createFixtureFromPreset(findAssetPreset('hoshizaki-mic3a-min403')!,1,1),id:'mic'};
+    const ssc={...createFixtureFromPreset(findAssetPreset('maruzen-ssc05msd-fixed740625715')!,1,1),id:'ssc'};
+    expect(warnings(mic,[])).toHaveLength(0);expect(warnings(ssc,[])).toHaveLength(0);
+    expect(validate(project,[],[ssc]).issues).toContainEqual(expect.objectContaining({ruleId:'equipment.ssc.surface-host-unconfirmed',targetId:'ssc'}));
+    expect(warnings({...exact,phase:'demolish'},[])).toHaveLength(0);
+  });
+});

@@ -210,6 +210,14 @@ export const FIXTURE_ASSET_PRESETS: FixtureAssetPreset[] = [
     sourceNote: 'メーカー図面D22287の公称本体1200×600×800mm（脚可変790〜830）、取手参考突出26mmを含む奥行626mm計画値、標準脚100mm。天板D600は全外形と区別。閉扉独自外観、冷却・容量・耐荷重・衛生・施工未認証。',
   },
   {
+    id: 'cimbali-m26dt2cptts-handle600', category: 'kitchen',
+    label: 'M26-DT/2CPT(TS) 2連エスプレッソ機（固定参考・停止）',
+    manufacturer: 'ラ・チンバリ', model: 'M26-DT/2CPT(TS)', kind: 'custom',
+    widthMm: 604, depthMm: 600, heightMm: 558, color: '#4a5158',
+    sourceUrl: 'https://www.fmi.co.jp/app/wp-content/uploads/2025/12/RRL-161C_M26-DT_2CPT_TS.pdf',
+    sourceNote: '公式図面RRL-161C公称604×547×558mm、図示固定ポルタフィルター含D600mm参考。脚φ50・ピッチ340×315、トレーFL190、抽出口上121mm、筐体H548+レール10。全固定参考外形の幾何支持必要。別姿勢・接続配管・保守空間別、現占有未確認、静止停止、抽出・蒸気・圧力・荷重・電気・施工未確認。',
+  },
+  {
     id: 'maruzen-ssc05msd-fixed740625715', category: 'kitchen',
     label: 'SSC-05MSD スチコン（固定部品込図面参考・閉扉停止）',
     manufacturer: 'マルゼン', model: 'SSC-05MSD', kind: 'custom',
@@ -1482,6 +1490,7 @@ const ASSET_RENDER_PROFILES: Record<string, AssetRenderProfile> = {
   'yamazaki-yw20lid': { shapeKey: 'dual-inlet-wastebin', placementMode: 'floor' },
   'maruzen-bshd064h': { shapeKey: 'handwash-dispenser-stand', placementMode: 'floor' },
   'hoshizaki-rt120mncgml': { shapeKey: 'cold-worktable-closed', placementMode: 'floor' },
+  'cimbali-m26dt2cptts-handle600': { shapeKey: 'espresso-two-group-static', placementMode: 'surface' },
   'maruzen-ssc05msd-fixed740625715': { shapeKey: 'combi-oven-static-glass-closed', placementMode: 'surface' },
   'hoshizaki-mic3a-min403': { shapeKey: 'combi-oven-closed', placementMode: 'surface' },
   'maruzen-bds156': { shapeKey: 'dish-cupboard-closed', placementMode: 'floor' },

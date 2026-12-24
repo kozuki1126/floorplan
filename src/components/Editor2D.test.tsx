@@ -1899,3 +1899,10 @@ it('SSC fixed-reference plan marks require exact full grounded envelope, no mark
  const markup=renderEditor(false,{fixtures:[desk,f],initialScale:150});expect(markup.match(/data-role="fixture-ssc-body-reference"/g)).toHaveLength(1);expect(markup.match(/data-role="fixture-ssc-handle-reference"/g)).toHaveLength(1);expect(markup.match(/data-role="fixture-ssc-valve-reference"/g)).toHaveLength(1);expect(markup.match(/data-role="fixture-ssc-top-cap-reference"/g)).toHaveLength(2);
  for(const g of [{...f,depth:.6255},{...f,supportFixtureId:undefined},{...f,assetPresetId:'hoshizaki-mic3a-min403',shapeKey:'combi-oven-closed' as const}])expect(renderEditor(false,{fixtures:[desk,g],initialScale:150})).not.toContain('fixture-ssc-body-reference');
 });
+
+it('Cimbali fixed shown handle plan marks require exact whole grounded envelope',()=>{
+ const f:Fixture={...createFixture('custom',2,3),id:'cimbali',assetPresetId:'cimbali-m26dt2cptts-handle600',shapeKey:'espresso-two-group-static',manufacturer:'ラ・チンバリ',model:'M26-DT/2CPT(TS)',width:.604,depth:.6,height:.558,x:2,y:3,rotation:30,placementMode:'surface',supportFixtureId:'desk'};
+ const desk:Fixture={...createFixture('counter',1,2),id:'desk',levelId:f.levelId,x:1.5,y:2.5,width:1.8,depth:1.8,height:.8,rotation:0,placementMode:'floor'};
+ const markup=renderEditor(false,{fixtures:[desk,f],initialScale:150});expect(markup.match(/data-role="fixture-cimbali-body-reference"/g)).toHaveLength(1);expect(markup.match(/data-role="fixture-cimbali-handle-reference"/g)).toHaveLength(2);expect(markup.match(/data-role="fixture-cimbali-cup-table-reference"/g)).toHaveLength(1);expect(markup.match(/data-role="fixture-cimbali-cup-rail-reference"/g)).toHaveLength(2);
+ for(const g of [{...f,depth:.6005},{...f,supportFixtureId:undefined},{...f,assetPresetId:'hoshizaki-mic3a-min403',shapeKey:'combi-oven-closed' as const}])expect(renderEditor(false,{fixtures:[desk,g],initialScale:150})).not.toContain('fixture-cimbali-body-reference');
+});

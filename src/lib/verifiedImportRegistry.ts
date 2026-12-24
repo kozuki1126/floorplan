@@ -40,6 +40,7 @@ const frbc121ebClosed = { presetId: 'fujimak-frbc121eb-closed', revision: '0.1.2
 const bsm126rBg = { presetId: 'maruzen-bsm1-126r-bg950', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 1200, depth: 600, height: 950 }), placementMode: 'floor' as const };
 const mehx = { presetId: 'maruzen-mehx-t126-closed632', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 1200, depth: 632, height: 800 }), placementMode: 'floor' as const, dimensionScope: 'derived-closed-body-with-handle-open-installation-clearance-unverified' as const };
 const billy = { presetId: 'ikea-billy-80-202', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 800, depth: 280, height: 2020 }), placementMode: 'floor' as const };
+const cimbaliM26 = { presetId: 'cimbali-m26dt2cptts-handle600', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 604, depth: 600, height: 558 }), placementMode: 'surface' as const };
 const ssc05msd = { presetId: 'maruzen-ssc05msd-fixed740625715', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 740, depth: 625, height: 715 }), placementMode: 'surface' as const };
 const ssu1 = { presetId: 'toshibatec-ssu1-156-20deg', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 237, depth: 200, height: 657.5 }), placementMode: 'surface' as const };
 const qt30h = { presetId: 'toshibatec-qt30h-12-black-18deg', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 295, depth: 265, height: 142 }), placementMode: 'surface' as const };
@@ -158,6 +159,9 @@ const VERIFIED_NATIVE_ASSETS: readonly VerifiedNativeAsset[] = Object.freeze([
   Object.freeze({ ...common, ...billy, lod: 'near' as const, byteLength: 99820, sha256: '67f8b22806f2d2907e3d4c1c7594a4f14dfc5025f8c5f6adc9d20cb68cf8abf0' }),
   Object.freeze({ ...common, ...billy, lod: 'mid' as const, byteLength: 46272, sha256: '9fc330790fb1ffc1e8485a2b87e53c5013b8a49fbd25d6729ba7d180044f91c1' }),
   Object.freeze({ ...common, ...billy, lod: 'far' as const, byteLength: 12088, sha256: '5fe2d149ce854fa0962494366b3725007ff5005a4e4f09e5a0e7fccf2e8ff1c1' }),
+  Object.freeze({ ...common, ...cimbaliM26, lod: 'near' as const, byteLength: 210868, sha256: 'e3951d04a35c65b464307e0a2420a4f4b40f4263fdd95371024453b9540152c1' }),
+  Object.freeze({ ...common, ...cimbaliM26, lod: 'mid' as const, byteLength: 150144, sha256: '25d3221de7cfbdc856e71f2606b3fe64f90328a27bff390a4695b66e77534874' }),
+  Object.freeze({ ...common, ...cimbaliM26, lod: 'far' as const, byteLength: 33532, sha256: '29fc70057ac2dd671ddd3274b055709894ab5f7e8ddcf7070e0ce9024e058cf2' }),
   Object.freeze({ ...common, ...ssc05msd, lod: 'near' as const, byteLength: 142768, sha256: '1b5316504349744ac011ae1166ae0f4bbfad5e471cfb02181106115fd7d2be3a' }),
   Object.freeze({ ...common, ...ssc05msd, lod: 'mid' as const, byteLength: 103976, sha256: '1beeb000580b609943ebc4c1367fa150fc3300c9b91612c22fa0d481cb4a8c44' }),
   Object.freeze({ ...common, ...ssc05msd, lod: 'far' as const, byteLength: 34564, sha256: 'e7bdf19ad0598fe3a5f8ae2f0716175dfbcc4e4a6eab2f55a1b54c46d4beab2d' }),

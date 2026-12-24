@@ -1,0 +1,231 @@
+{
+  "assetId": "cimbali-m26dt2cptts-handle600",
+  "revision": "0.1.2",
+  "shapeKey": "espresso-two-group-static",
+  "maker": "ラ・チンバリ",
+  "model": "M26-DT/2CPT(TS)",
+  "nominalMm": [
+    604,
+    600,
+    558
+  ],
+  "nominalBodyMm": [
+    604,
+    547,
+    558
+  ],
+  "referenceScope": "Official 2025 drawing RRL-161C shows fixed portafilter protrusions included D600, nominal D547 separate. No alternative handle pose or connected utilities.",
+  "placementMode": "surface",
+  "supportSurface": false,
+  "fidelity": {
+    "appearance": "Independent static compact two-group espresso machine, C-shell side profile and serving cavity, steel drip grate, two capped static groupheads/handles and wand visual cues, black inactive control fascia, top cup rail. No cup, coffee, fluid, steam, operation or OEM logo."
+  },
+  "qaTargets": {
+    "lodTriangles": {
+      "near": 12000,
+      "mid": 3000,
+      "far": 500
+    }
+  },
+  "sourceFacts": {
+    "model": "M26-DT/2CPT(TS)",
+    "brand": "La Cimbali",
+    "distributor": "株式会社エフ・エム・アイ",
+    "candidateScope": "DRAFT source-only next category, no geometry generated. Exact 2025 drawing shown static portafilter pose, not installed or dynamic envelope.",
+    "sources": [
+      {
+        "url": "https://www.fmi.co.jp/products/_m26-dt2cptts.html",
+        "facts": "Exact compact two-group model M26-DT/2CPT(TS), nominal W604 D547 H558. Source distinguishes compact model CPT from 804mm standard DT/2 and one group DT/1."
+      },
+      {
+        "url": "https://www.fmi.co.jp/app/wp-content/uploads/2025/12/RRL-161C_M26-DT_2CPT_TS.pdf",
+        "facts": "Official distributor external dimension drawing RRL-161C dated 2025-02-07 model code2773. Nominal W604 D547 H558, expressly D600 including shown protrusions. Static shown front portafilters extend beyond nominal front; upper casing depth495 (rear to front shell), lower drip base depth528, four cylindrical feet diameter50 with plan pitch W340 D315, rear offset105 mm, foot/reference base height65. Body top H548, rail maximum558, drip tray height190. Drawing depicts two actual extraction heads, left/right nozzle visual positions and central hot-water nozzle, upper cup table, full front open recess. No connected utilities or moving pose included. Manufacturer source specifies separate surrounding wall/objects100mm and under-counter equipment/pipe space; not part of model or verified install."
+      },
+      {
+        "url": "https://www.fmi.co.jp/app/wp-content/uploads/2024/01/cimbali_M26-DT2CPTTS.jpg",
+        "facts": "Exact official product image viewed. Dark charcoal upper fascia with paired light non-emitting button cues, round knobs, two reflective steel groupheads and black handles, vertical right/left wand cues, central hot-water head, stainless rear cavity and drip tray, dark side cheeks, four feet, upper cup rack rail. No source logo/labels/photo/cad copied."
+      }
+    ],
+    "proposal": {
+      "assetId": "cimbali-m26dt2cptts-handle600",
+      "shapeKey": "espresso-two-group-static",
+      "kind": "custom",
+      "envelopeMm": [
+        604,
+        600,
+        558
+      ],
+      "nominalMm": [
+        604,
+        547,
+        558
+      ],
+      "placementMode": "surface",
+      "supportSurface": false,
+      "frame": "Blender native front -Y / glTF native front +Z",
+      "boundsMm": {
+        "x": [
+          -302,
+          302
+        ],
+        "y": [
+          -300,
+          300
+        ],
+        "z": [
+          0,
+          558
+        ]
+      },
+      "nominalFrontY": -247,
+      "upperCaseFrontY": -195,
+      "lowerBaseFrontY": -228,
+      "feetCentersX": [
+        -170,
+        170
+      ],
+      "feetCentersY": [
+        -120,
+        195
+      ],
+      "feetDiameter": 50,
+      "feetPitch": [
+        340,
+        315
+      ],
+      "footReferenceHeight": 65,
+      "cupTrayFL": 190,
+      "bodyTopFL": 548,
+      "railTopFL": 558
+    },
+    "proposedIndependentVisualApproximation": "Two actual visually connected groupheads with fixed portafilter handles at drawing-shown D600 limit; side shell shape and curve radius approximate; actual open serving recess and sparse drip grate visual geometry; non-emitting controls/opaque display/knobs; no liquids, cup, beans, pressure/heat/water or internal operation; component dimensions other than documented ones are approximate. No functional fitting/nozzle/steam path, physical load or safety, installation or JIS certification."
+  },
+  "limits": [
+    "No functional equipment, optics, electrical, steam, pressure, plumbing, hot surfaces, physical load/installation/safety/JIS certification or current occupied installed envelope. Source product image/drawing/CAD not copied. Conservative full 604x600 geometric support footprint requires known valid surface. No own upper support."
+  ],
+  "additionalArchiveProofs": {
+    "source-facts.json": "cf09c4c8ce2a02b074074101786f3f233931f93fb707a3ca3184fdb859ac4010",
+    "validation.json": "408d66db550b400061f3f7cf2e31b74106d30101d77dbe900d5a2ed1b1688925",
+    "strict-validation.json": "8e43cc0cde45195290e5dd48135a32cfc9a6bdc0192d6552c27cbdf8f34d14d5",
+    "geometry-validation.json": "bd688e0fd125fce3f9f0131651e3373ec06f88e488f3a100438d2af2bf6ebde1",
+    "outer-plane-overlap.json": "3536ccfcab38f79517579a5b985461510212a484f73af82ac96d37cf462147e6",
+    "review-four.jpg": "6fc2204497e04a46e63803d5498c52e3e835882807ea2192319380e8bc4a5e8c",
+    "review-ab-v010-v012.jpg": "8697646a377135c817b75d28efbce2dfe6107b1ed65cdaaec5e6a798cace4685",
+    "review-ab-v012.jpg": "5a2b5e6584f26e87211d4086c2dcd7da931396a312350725facd91041ce77bdc",
+    "visual-review.json": "e1b1b310fd99db2c05fbcf1d09ffa0618aa4d18a869375ae8a14e28d8446b830"
+  },
+  "dimensionsMm": {
+    "width": 604,
+    "depth": 600,
+    "height": 558
+  },
+  "manufacturer": "ラ・チンバリ",
+  "presetManufacturer": "ラ・チンバリ",
+  "catalogContract": {
+    "presetId": "cimbali-m26dt2cptts-handle600",
+    "kind": "custom",
+    "category": "kitchen",
+    "shapeKey": "espresso-two-group-static",
+    "placementMode": "surface",
+    "fixedReferenceEnvelopeMm": [
+      604,
+      600,
+      558
+    ],
+    "nominalEnvelopeMm": [
+      604,
+      547,
+      558
+    ],
+    "bodyTopHeightMm": 548,
+    "railTopHeightMm": 558,
+    "groupCount": 2,
+    "dripTrayFlMm": 190,
+    "groupOutletFlMm": 311,
+    "cupClearanceMm": 121,
+    "feetDiameterMm": 50,
+    "feetPitchMm": [
+      340,
+      315
+    ],
+    "shownFixedPortafilters": true,
+    "fullConservativeEnvelopeGeometricSupportRequired": true,
+    "actualInstalledOccupiedExtentUnverified": true,
+    "supportSurface": false,
+    "ownSurfaceSupport": false,
+    "upperSupport": false,
+    "legacySSCAndMIC3AUnchanged": true
+  },
+  "sourceArchive": {
+    "path": "assets/pilots/cimbali-m26dt2cptts-handle600-v0.1.2-candidate.zip",
+    "bytes": 1255269,
+    "sha256": "b4e2b09fb325f7139b1cb4767662f90364ac5f61e4fd6df035fb784c1847b79f",
+    "revision": "0.1.2"
+  },
+  "release": "not released",
+  "runtimeEvidence": {
+    "snapshotIndexSha256": "e0f5e4aed3fea482e5837617a842ae6b19586001a3a537a85e0ef44e045710b4",
+    "sourceManifestBeforeAfterSha256": "930dbc8c31f47cfc8553462177501e6028fcfa9360abff9989277e662060bc76",
+    "suiteSummary": "148 files / 2305 passed / 0 failed, docs167/0, duration80.92s; final log SHA5bfc04563532b723c867500fa9efd6542a2a5e4904f542f1a938b2df71a1bd66. First quiet2304/2305 because test expected two SVG rectangles as 2 DXF entities; actual 8 LINE correct, test-only correction checks all8 LINE, production snapshot unchanged.",
+    "renderer": {
+      "environment": "VM software WebGL only, not hardware GPU or physical equipment",
+      "isolatedNative": 1,
+      "farTriangles": 500,
+      "farDraws": 3,
+      "farBytes": 33532,
+      "isolatedRawChecks": "19/19",
+      "isolatedGlb": {
+        "bytes": 8168384,
+        "sha256": "523740420fe428ec70bd43705576c4de6226a8ac62adeaefda283ac1b319c478"
+      },
+      "isolatedRaw": "Near3898 triangles/3draw exact opaque source RGB bytes, fixed envelope604×600×558 and bodyD547, two outlets FL311, two fixed front handles, six genuine open serving recess and 9 real grate strips/9 gaps backed FL187 + tray190, no lights/emission or actual function. Native scale1, valid geometric support FL800.5→1358.5. JSON exact, actual 65 frames. First ISO harness selector parser slash failure preserved, rerun stable ID same scene/source.",
+      "fullNative": 12,
+      "fullTriangles": 4684,
+      "fullDraws": 41,
+      "fullBytes": 318148,
+      "fullRawChecks": "20/20",
+      "fullGlb": {
+        "bytes": 11216932,
+        "sha256": "ecee8f2bd54795413c7950a8a731c9b88e098a5fe74141d0a6da16efdfac8f15"
+      },
+      "fullRaw": "Native12 GL0 and transparent2 (SSC+EPD); all Near source geometry and proper SSC FL800.5/MIC prior model retained, exact M26 and JSON.",
+      "invalidNative": 0,
+      "invalidRawChecks": "4/4",
+      "rawChecks": "43/43 (19 isolated,20 full,4 invalid)",
+      "invalidGlb": {
+        "bytes": 8467912,
+        "sha256": "f005321f6783a088c6a1c944ca7262034a0660b8cd8d0e1f56aec3f9cb1383a7"
+      },
+      "invalidRaw": "Unsupported/partial D547 host normalized detach; edited D547 with valid geometric support still no authenticated native. New three exact authored boxes no emission/light, old wrong MIC link static box while correct MIC and SSC retained actual full. All JSON exact; no physical product function or installation certification."
+    },
+    "drawingSummary": "Actual A3 native51 paths 1:10 true W604 D600 H558, nominal604×547×558 and body top548/rail558 separate, front two logical group rectangles independently become exactly eight LINE entities. Old MIC, edited and support missing generic24. Full projected valid surface FL800.5→1358.5, edited H557 geometric top1357.5, invalid host FL blank. Eight native/base R12 CAD re-save plus architectural CAD audit0/0, six standard formats JSON byte exact. Project ZIP summary unit validated, no actual ZIP run. No formal JIS conformance.",
+    "evidenceFiles": {
+      "rendererCompact": "evidence/aaa-20261224-2205/m26-renderer-final-actual-compact.zip",
+      "crossformat": "evidence/aaa-20261224-2205/cimbali-jis-crossformat-actual.zip",
+      "nativePdf": "evidence/aaa-20261224-2205/cimbali-jis-native-pdf.zip",
+      "planPdf": "evidence/aaa-20261224-2205/cimbali-jis-plan-pdf.zip",
+      "schedulePdf": "evidence/aaa-20261224-2205/cimbali-jis-schedule-pdf.zip",
+      "legacyPdf": "evidence/aaa-20261224-2205/cimbali-jis-legacy-pdf.zip",
+      "editedPdf": "evidence/aaa-20261224-2205/cimbali-jis-edited-pdf.zip",
+      "missingPdf": "evidence/aaa-20261224-2205/cimbali-jis-missing-pdf.zip",
+      "suite": "evidence/aaa-20261224-2205/full-suite-final.log",
+      "firstSuiteHold": "evidence/aaa-20261224-2205/cimbali-first-suite-1failed-HOLD.log",
+      "ui": "evidence/aaa-20261224-2205/cimbali-m26-ui-final-actual.zip"
+    },
+    "uiSummary": "Final actual33/33 errors0 same immutable, first7/7 before harness JS quote syntax error preserved; bounding_box direct read corrected harness only; rerun all33. Exact FL800.5–1358.5, D600.5 strict mismatch while authored geometric FL retained, old SSC separate unchanged, duplicate generic input rejection and canonical JSON exact, validation target focus no data mutation, support selector proximal gap31px valid/37px missing ≤56px. No app source edit/harness failure adoption.",
+    "evidenceSha256": {
+      "rendererCompact": "603815487c81aa00f3a09b22602df5c63a3d0ed881d62f386cbba20a2b3059f7",
+      "crossformat": "306e5b05c5848f5396dd655177e1cd88e6ffd4438b52653d080b8c28a36a12bf",
+      "nativePdf": "c55d7787ae71b8b2a11b927e730e6dd4d930d88ac61b52548941b1e9838bd3ed",
+      "planPdf": "2ff24564d649dfd647461e86b4d77c38faacfbe0e68c6873f0ac58a0e9199103",
+      "schedulePdf": "11a209775df5c7c7ba08601b3a9f275102602909a0855c628e4a521bf743eb3d",
+      "legacyPdf": "61e736f7b4577d4453aa21f9021d8c677a0664973fd4d038729ffd19c2d2f9b3",
+      "editedPdf": "5e1207aed56ad1b24ee44c7e09365a27bb4deacdf51576bcc3b1e4e6072dd492",
+      "missingPdf": "98181f08550fa9dba2cd6c1243e8a666d689684ec49d718ada3a5579fe4588de",
+      "suite": "5bfc04563532b723c867500fa9efd6542a2a5e4904f542f1a938b2df71a1bd66",
+      "firstSuiteHold": "798cd18e7f72ea02acb28d565525fa151ee94242b4e70b5465bf0512e1ecddbf",
+      "ui": "aedb91060da2ca51a6628bdaeac440bb43c3360a253ebed392bee8045b7f2d19"
+    },
+    "ledgerSummary": "Cimbali frozen e0f5e4ae actual ISO1/full12/invalid0 raw43/43, UI33/33, JIS native51/8 CAD resaved + 8 front LINE exact, arch audit0, 148/2305/0. First test-only and harness failures preserved; project ZIP actual not run. evidence/aaa-20261224-2205/m26-renderer-final-actual-compact.zip; evidence/aaa-20261224-2205/cimbali-jis-crossformat-actual.zip; evidence/aaa-20261224-2205/cimbali-jis-native-pdf.zip; evidence/aaa-20261224-2205/cimbali-jis-plan-pdf.zip; evidence/aaa-20261224-2205/cimbali-jis-schedule-pdf.zip; evidence/aaa-20261224-2205/cimbali-jis-legacy-pdf.zip; evidence/aaa-20261224-2205/cimbali-jis-edited-pdf.zip; evidence/aaa-20261224-2205/cimbali-jis-missing-pdf.zip; evidence/aaa-20261224-2205/full-suite-final.log; evidence/aaa-20261224-2205/cimbali-first-suite-1failed-HOLD.log; evidence/aaa-20261224-2205/cimbali-m26-ui-final-actual.zip"
+  }
+}

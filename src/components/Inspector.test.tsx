@@ -251,3 +251,7 @@ it('AGV selected meta-row retains exact half-mm depth, rather than rounded legac
 it('SSC fixed-components drawing reference clearly separates published body and maintenance',()=>{
  const status=catalogModelAvailability('maruzen-ssc05msd-fixed740625715');expect(status.detail).toContain('680×560×685mm');expect(status.detail).toContain('740×625×715mm');expect(status.detail).toContain('付属網3');expect(status.detail).toContain('後300/左500mm');expect(status.detail).toContain('現行占有');
 });
+
+it('Cimbali shown fixed handle envelope separates body depth, tray and real support scope',()=>{
+ const status=catalogModelAvailability('cimbali-m26dt2cptts-handle600');expect(status.detail).toContain('604×547×558mm');expect(status.detail).toContain('604×600×558mm');expect(status.detail).toContain('トレーFL190mm');expect(status.detail).toContain('上121mm');expect(status.detail).toContain('全外形支持必要');expect(status.detail).toContain('施工未確認');
+});

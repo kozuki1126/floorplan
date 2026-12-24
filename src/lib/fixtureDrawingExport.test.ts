@@ -269,3 +269,11 @@ it('SSC-05MSD grounded fixed-component reference A3 native48, no support means24
  const split=splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,f.id));expect(split.labels.map(v=>v.text)).toEqual(['W 740','H 715','D 625']);expect(split.shapes.filter(x=>x.kind==='rect'&&x.strokeWidth===.45).map(x=>[x.w,x.h])).toEqual([[74,62.5],[74,71.5],[62.5,71.5]]);
  expect(split.shapes).toHaveLength(48);expect(split.shapes.filter(x=>x.dash.join(',')==='0.5,1')).toHaveLength(3);expect(splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,'missing')).shapes).toHaveLength(24);
 });
+
+it('M26-DT/2CPT(TS) grounded fixed-component reference A3 native51, no support means24',()=>{
+ const f:Fixture={...fixture,id:'cimbali',name:'M26-DT/2CPT(TS)',kind:'custom',manufacturer:'ラ・チンバリ',model:'M26-DT/2CPT(TS)',assetPresetId:'cimbali-m26dt2cptts-handle600',shapeKey:'espresso-two-group-static',width:.604,depth:.6,height:.558,x:1,y:1,rotation:0,placementMode:'surface',supportFixtureId:'host'};
+ const h:Fixture={...f,id:'host',name:'Host',kind:'counter',shapeKey:'worktable-open',assetPresetId:undefined,placementMode:'floor',supportFixtureId:undefined,width:1.4,depth:1.2,height:.8005,x:.7,y:.7};
+ const d=makeDocument(createDefaultProject('retail'),[],[h,f,{...f,id:'missing',supportFixtureId:'absent'}],[]);
+ const split=splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,f.id));expect(split.labels.map(v=>v.text)).toEqual(['W 604','H 558','D 600']);expect(split.shapes.filter(x=>x.kind==='rect'&&x.strokeWidth===.45).map(x=>[x.w,x.h])).toEqual([[60.4,60],[60.4,55.8],[60,55.8]]);
+ expect(split.shapes).toHaveLength(51);expect(split.shapes.filter(x=>x.dash.join(',')==='0.5,1')).toHaveLength(2);expect(splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,'missing')).shapes).toHaveLength(24);
+});

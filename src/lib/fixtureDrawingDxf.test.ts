@@ -281,3 +281,12 @@ it('SSC-05MSD CAD fixed reference envelope and nominal body separate, ungrounded
  expect(shapes(all,'equipment-reference-ssc-grid','front')).toHaveLength(2);expect(raw).toContain('SSC_FIXED_W_MM=740');expect(raw).toContain('SSC_BODY_D_MM=560');expect(raw).toContain('SSC_CURRENT_OCCUPIED_EXTENT=UNVERIFIED');expect(raw).toContain('REGISTERED DRAWING FIXED REFERENCE');
  expect(entities(buildEquipmentDrawingDxf(d,'missing')).filter(e=>v(e,8)?.startsWith('EQ_REF_'))).toHaveLength(0);expect(JSON.stringify(d)).toBe(before);
 });
+
+it('M26-DT/2CPT(TS) CAD fixed reference envelope and nominal body separate, ungrounded no detail',()=>{
+ const f:Fixture={...bs2,id:'cimbali',name:'M26-DT/2CPT(TS)',kind:'custom',manufacturer:'ラ・チンバリ',model:'M26-DT/2CPT(TS)',assetPresetId:'cimbali-m26dt2cptts-handle600',shapeKey:'espresso-two-group-static',width:.604,depth:.6,height:.558,x:1,y:1,rotation:0,placementMode:'surface',supportFixtureId:'host'};
+ const h:Fixture={...f,id:'host',name:'Host',kind:'counter',shapeKey:'worktable-open',assetPresetId:undefined,placementMode:'floor',supportFixtureId:undefined,width:1.4,depth:1.2,height:.8005,x:.7,y:.7};
+ const d=make([h,f,{...f,id:'missing',supportFixtureId:'absent'}]),before=JSON.stringify(d),raw=buildEquipmentDrawingDxf(d,f.id),all=entities(raw);
+ expect(extent(all.filter(e=>layer(e,'EQ_ENV_FRONT')))).toEqual({x:0,y:0,w:604,h:558});expect(extent(all.filter(e=>layer(e,'EQ_ENV_TOP'))).h).toBe(600);expect(extent(all.filter(e=>layer(e,'EQ_NOM_TOP'))).h).toBe(547);
+ const groupLines=shapes(all,'equipment-reference-cimbali-group','front');expect(groupLines).toHaveLength(8);expect(groupLines.every(e=>v(e,0)==='LINE')).toBe(true);expect(raw).toContain('CIMBALI_FIXED_W_MM=604');expect(raw).toContain('CIMBALI_NOMINAL_D_MM=547');expect(raw).toContain('CIMBALI_CURRENT_OCCUPIED_EXTENT=UNVERIFIED');expect(raw).toContain('REGISTERED DRAWING FIXED REFERENCE');
+ expect(entities(buildEquipmentDrawingDxf(d,'missing')).filter(e=>v(e,8)?.startsWith('EQ_REF_'))).toHaveLength(0);expect(JSON.stringify(d)).toBe(before);
+});

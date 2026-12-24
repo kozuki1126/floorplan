@@ -16,7 +16,8 @@ import { fosSinglePlanMarks } from '../lib/fosSinglePlanSymbol';
 import { zapA25706PlanMarks } from '../lib/zapA25706PlanSymbol';
 import { agvPlanMarks } from '../lib/agvPlanSymbol';
 import { ssc05msdPlanMarks } from '../lib/ssc05msdPlanSymbol';
-import { zapA25706Nominal, agvG390xNominal, hasValidSsc05msdSupport } from '../lib/fixturePlacement';
+import { cimbaliM26PlanMarks } from '../lib/cimbaliM26PlanSymbol';
+import { zapA25706Nominal, agvG390xNominal, hasValidSsc05msdSupport, hasValidCimbaliM26Support } from '../lib/fixturePlacement';
 import { frbcClosedPlanMarks } from '../lib/frbcClosedPlanSymbol';
 import { bsm126rPlanMarks } from '../lib/bsm126rPlanSymbol';
 import { daikinClosedWallPlanMarks } from '../lib/daikinClosedWallPlanSymbol';
@@ -4204,6 +4205,15 @@ function FixturePlanSymbol({ fixture, fixtures, scale }: { fixture: Fixture; fix
     const {back}=billyPlanMarks(cx,cy,width,depth);
     return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
       <line data-role="fixture-billy-back-reference" data-reference-kind="independent-rear-board-not-anchor" {...back} strokeDasharray={`${3/scale} ${2/scale}`}/>
+    </g>;
+  }
+  if(symbol==='espresso-two-group-static'&&hasValidCimbaliM26Support(fixture,fixtures)){
+    const {body,handles,cupTable,cupRail}=cimbaliM26PlanMarks(cx,cy,width,depth);
+    return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
+      <rect data-role="fixture-cimbali-body-reference" data-reference-kind="independent-fixed-reference" {...body}/>
+      {handles.map((handle,i)=><rect key={i} data-role="fixture-cimbali-handle-reference" data-reference-kind="independent-projection" {...handle}/>)}
+      <rect data-role="fixture-cimbali-cup-table-reference" data-reference-kind="not-support-plane" {...cupTable}/>
+      {cupRail.map((rail,i)=><rect key={i} data-role="fixture-cimbali-cup-rail-reference" data-reference-kind="not-support-plane" {...rail}/>)}
     </g>;
   }
   if(symbol==='combi-oven-static-glass-closed'&&hasValidSsc05msdSupport(fixture,fixtures)){

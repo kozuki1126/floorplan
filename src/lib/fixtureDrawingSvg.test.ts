@@ -402,3 +402,14 @@ it('SSC-05MSD fixed drawing envelope requires complete geometric support, unveri
   const c=parseSvg(buildEquipmentDrawingSvg({...doc([h,f]),fixtures:g},f.id));expect(metadata(c).reference).toBeNull();expect(find(c,'equipment-reference-lines')).toHaveLength(0);
  }
 });
+
+it('M26-DT/2CPT(TS) fixed drawing envelope requires complete geometric support, unverified current extent',()=>{
+ const f:Fixture={...bs2,id:'cimbali',name:'M26-DT/2CPT(TS)',kind:'custom',manufacturer:'ラ・チンバリ',model:'M26-DT/2CPT(TS)',assetPresetId:'cimbali-m26dt2cptts-handle600',shapeKey:'espresso-two-group-static',placementMode:'surface',supportFixtureId:'host',width:.604,depth:.6,height:.558,x:1,y:1,rotation:0,phase:'new'};
+ const h:Fixture={...f,id:'host',name:'Host',kind:'counter',shapeKey:'worktable-open',assetPresetId:undefined,placementMode:'floor',supportFixtureId:undefined,width:1.4,depth:1.2,height:.8005,x:.7,y:.7};
+ const d=doc([h,f]),before=JSON.stringify(d),svg=buildEquipmentDrawingSvg(d,f.id),root=parseSvg(svg),m=metadata(root);
+ expect(m.scaleDenominator).toBe(10);expect(m.registeredDimensionsMm).toEqual({width:604,depth:600,height:558});expect(m.manufacturerNominalDimensionsMm).toEqual({width:604,depth:547,height:558});expect(m.fixedReferenceEnvelopeDimensionsMm).toEqual({width:604,depth:600,height:558});expect(m.actualOccupiedEnvelopeStatus).toBe('unverified');expect(m.manufacturerNominalDetailsMm.feetPitchMm).toEqual([340,315]);expect(m.manufacturerNominalDetailsMm.cupClearanceMm).toBe(121);expect(m.manufacturerNominalDetailsMm.railTopFLMm).toBe(558);expect(m.topSupport).toBe(false);expect(m.reference.nearSha256).toMatch(/^e3951d04/);
+ expect(find(root,'equipment-cimbali-nominal-body')).toHaveLength(2);expect(find(root,'equipment-reference-cimbali-group')).toHaveLength(3);expect(find(root,'equipment-reference-cimbali-fascia')).toHaveLength(1);expect(svg).toContain('現占有未確認');expect(JSON.stringify(d)).toBe(before);
+ for(const g of [[f],[h,{...f,width:.603}],[{...h,x:1,width:.58},f],[h,{...f,fixtureTypeId:'unknown'}],[h,{...h},f]]){
+  const c=parseSvg(buildEquipmentDrawingSvg({...doc([h,f]),fixtures:g},f.id));expect(metadata(c).reference).toBeNull();expect(find(c,'equipment-reference-lines')).toHaveLength(0);
+ }
+});

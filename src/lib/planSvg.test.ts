@@ -2178,3 +2178,14 @@ it('SSC-05MSD fixed reference exact and whole footprint grounded only, edited ge
   const t=buildPlanSvg(floorplan({fixtures:bad,zones:[]}));expect(t).not.toContain('fixture-ssc-body-reference');expect(t).toContain('data-ssc-reference-status="needs-review"');expect(t).not.toContain('data-ssc-reference-fl-top-mm');expect(t).not.toContain('data-reference-fl-base-mm');
  }
 });
+
+it('M26-DT/2CPT(TS) fixed reference exact and whole footprint grounded only, edited geometry may retain FL',()=>{
+ const f:Fixture={...fixture,id:'cimbali',name:'M26-DT/2CPT(TS)',kind:'custom',manufacturer:'ラ・チンバリ',model:'M26-DT/2CPT(TS)',shapeKey:'espresso-two-group-static',assetPresetId:'cimbali-m26dt2cptts-handle600',placementMode:'surface',supportFixtureId:'host',width:.604,depth:.6,height:.558,x:1,y:1,rotation:0,phase:'new'};
+ const h:Fixture={...fixture,id:'host',name:'Host',kind:'counter',shapeKey:'worktable-open',assetPresetId:undefined,width:1.4,depth:1.2,height:.8005,x:.7,y:.7,rotation:0,placementMode:'floor',phase:'new'};
+ const d=floorplan({fixtures:[h,f],zones:[]}),before=JSON.stringify(d),svg=buildPlanSvg(d);
+ expect(svg).toContain('data-role="fixture-cimbali-body-reference" data-reference-kind="independent-fixed-reference"');expect(svg.match(/data-role="fixture-cimbali-handle-reference"/g)).toHaveLength(2);expect(svg).toContain('data-cimbali-reference-status="valid" data-cimbali-fixed-reference-mm="604 600 558" data-cimbali-nominal-mm="604 547 558" data-cimbali-actual-occupied-status="unverified" data-cimbali-reference-fl-top-mm="1358.5"');expect(svg).toContain('data-reference-fl-base-mm="800.5"');expect(JSON.stringify(d)).toBe(before);
+ const edited=buildPlanSvg(floorplan({fixtures:[h,{...f,width:.603}],zones:[]}));expect(edited).not.toContain('fixture-cimbali-body-reference');expect(edited).toContain('data-cimbali-reference-status="needs-review"');expect(edited).toContain('data-reference-fl-base-mm="800.5"');
+ for(const bad of [[{...h,x:1,width:.58},f],[h,{...f,supportFixtureId:undefined}],[h,{...f,placementMode:'floor' as const}],[h,{...h},f]]){
+  const t=buildPlanSvg(floorplan({fixtures:bad,zones:[]}));expect(t).not.toContain('fixture-cimbali-body-reference');expect(t).toContain('data-cimbali-reference-status="needs-review"');expect(t).not.toContain('data-cimbali-reference-fl-top-mm');expect(t).not.toContain('data-reference-fl-base-mm');
+ }
+});

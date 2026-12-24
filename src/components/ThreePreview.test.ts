@@ -9969,3 +9969,60 @@ describe('SSC-05MSD fixed drawing envelope strict grounded native and two-pane s
   }
  });
 });
+
+describe('Cimbali M26-DT/2CPT(TS) handle-inclusive strict grounded static reference',()=>{
+ const preset='cimbali-m26dt2cptts-handle600',project=createDefaultProject('retail'),levels:Level[]=[{id:'active',name:'Upper',elevation:4.0005,height:3.2,locked:false}];
+ const desk:Fixture={...createFixture('table2',2,2,'active'),id:'m26-desk',x:1,y:1,width:1.2,depth:1.0,height:.8005,rotation:0,placementMode:'floor'};
+ const fixture:Fixture={...createFixture('custom',2,2,'active'),id:'m26',name:'m26',x:1.2,y:1.2,width:.604,depth:.6,height:.558,rotation:0,placementMode:'surface',supportFixtureId:desk.id,shapeKey:'espresso-two-group-static',assetPresetId:preset,manufacturer:'ラ・チンバリ',model:'M26-DT/2CPT(TS)',fixtureTypeId:'type-m26'};
+ const near=()=>builtinAssetForPreset(preset,'near','0.1.2')!;
+ const type=():FixtureTypeDefinition=>({id:'type-m26',name:'M26-DT/2CPT(TS) static OFF',width:.604,depth:.6,height:.558,assetModelId:near().id,frontClearance:0,sideClearance:0,utilities:[]});
+ const badFixtures:Partial<Fixture>[]=[{assetPresetId:'hoshizaki-mic3a-min403'},{shapeKey:'combi-oven-closed'},{manufacturer:'other'},{model:'spoof'},{kind:'chair'},{width:.6045},{depth:.547},{height:.5575},{placementMode:undefined},{placementMode:'floor'},{supportFixtureId:undefined},{hostWallId:'fake'},{phase:'demolish'},{x:5},{levelId:'other'}];
+ const badDesks:Fixture[][]=[[],[{...desk,levelId:'other'}],[{...desk,height:undefined}],[{...desk,phase:'demolish'}],[{...desk,depth:.547}],[desk,{...desk}]];
+ it('admits exact whole handle-inclusive support only; static measuring proxy has actual open recess',()=>{
+  expect(fastBuiltinFixtureImportRequests([fixture,desk],[type()],[near()],'active')[0]?.asset?.storageKey).toBe(builtinAssetForPreset(preset,'far','0.1.2')?.storageKey);
+  for(const patch of badFixtures)expect(fastBuiltinFixtureImportRequests([{...fixture,...patch},desk],[type()],[near()],'active')).toEqual([]);
+  for(const supports of badDesks)expect(fastBuiltinFixtureImportRequests([fixture,...supports],[type()],[near()],'active')).toEqual([]);
+  const batch=createFastFixtureBatch([fixture,desk],project),mesh=batch.getObjectByName('Fixture_FastBatch_Bodies_espresso-two-group-static') as THREE.InstancedMesh;
+  expect(mesh.count).toBe(1);for(let i=0;i<3;i++){expect(mesh.geometry.boundingBox!.min.getComponent(i)).toBeCloseTo(-.5,5);expect(mesh.geometry.boundingBox!.max.getComponent(i)).toBeCloseTo(.5,5);}
+  const local=new THREE.Mesh(mesh.geometry,new THREE.MeshBasicMaterial({side:THREE.DoubleSide}));local.updateMatrixWorld(true);const front=new THREE.Raycaster(new THREE.Vector3(0,260/558-.5,-1),new THREE.Vector3(0,0,1)).intersectObject(local)[0];expect(front.point.z*600).toBeCloseTo(240,3);
+  const invalid=createFastFixtureBatch([{...fixture,x:5},desk],project);expect(invalid.getObjectByName('Fixture_FastBatch_Bodies_espresso-two-group-static')).toBeUndefined();local.material.dispose();disposeTree(batch);disposeTree(invalid);
+ });
+ it('authenticates Near/Far exact three material roles and authored RGB without emission, retains fractional support FL',async()=>{
+  for(const [lod,tri,bytes,sha,rgbVertices]of [['near',3898,210868,'e3951d04a35c65b464307e0a2420a4f4b40f4263fdd95371024453b9540152c1',2296],['far',500,33532,'29fc70057ac2dd671ddd3274b055709894ab5f7e8ddcf7070e0ce9024e058cf2',440]]as const){
+   const asset=builtinAssetForPreset(preset,lod,'0.1.2')!,buf=await(await getBuiltinAssetBlob(asset.storageKey))!.arrayBuffer();expect(buf.byteLength).toBe(bytes);expect((await authenticateVerifiedNativeAsset(buf))?.sha256).toBe(sha);
+   const source=await parseImportedGltfBuffer(buf);
+   for(const patch of badFixtures){const changed={...fixture,...patch};expect(()=>createImportedFixtureRoot(source,changed,type(),asset,project,levels,[changed,desk],[])).toThrow('M26-DT');}
+   for(const supports of badDesks)expect(()=>createImportedFixtureRoot(source,fixture,type(),asset,project,levels,[fixture,...supports],[])).toThrow('M26-DT');
+   const imported=createImportedFixtureRoot(source,fixture,type(),asset,project,levels,[fixture,desk],[]);
+   expect(imported.userData).toMatchObject({importedAssetSurfaceSupportVerified:true,importedAssetSurfaceSupportId:desk.id,importedAssetDeviceState:'off',importedAssetPlacementBaseElevationMm:800.5,importedAssetWorldBaseElevationMm:4801,importedAssetUniformScaleMicrounits:1000000,importedAssetRenderedTriangleCount:tri,importedAssetFittedSizeMm:{width:604,depth:600,height:558},importedAssetReferenceNominalBodyEnvelopeMm:{width:604,depth:547,height:558},importedAssetReferenceGroupCount:2,importedAssetReferenceServingTrayElevationMm:190,importedAssetReferenceGroupOutletElevationMm:311,importedAssetSupportLoadStatus:'unverified'});
+   const world=new THREE.Box3().setFromObject(imported);expect(world.min.y).toBeCloseTo(4.801,6);expect(world.max.y).toBeCloseTo(5.359,6);
+   const meshes:THREE.Mesh[]=[];imported.traverse(o=>{expect(o).not.toBeInstanceOf(THREE.Light);if(o instanceof THREE.Mesh)meshes.push(o);});expect(meshes).toHaveLength(3);
+   const opaque=meshes.find(m=>(m.material as THREE.Material).name==='Opaque vertex RGB controls dark side cheeks and grips')!;const rgb=opaque.geometry.getAttribute('color');
+   expect(rgb.itemSize).toBe(3);expect(rgb.array).toBeInstanceOf(Float32Array);expect(rgb.normalized).toBe(false);expect(rgb.count).toBe(rgbVertices);
+   for(const m of meshes){expect((m.material as THREE.MeshStandardMaterial).transparent).toBe(false);expect((m.material as THREE.MeshStandardMaterial).emissive.getHex()).toBe(0);if(m!==opaque)expect(m.geometry.getAttribute('color')).toBeUndefined();}
+   if(lod==='far'){
+    const col=rgb.array[0];rgb.array[0]=1;expect(()=>prepareFastBuiltinPreview(imported)).toThrow('Cimbali exact opaque RGB colors');rgb.array[0]=col;
+    const mat=opaque.material as THREE.MeshStandardMaterial;mat.emissive.setRGB(.1,.1,.1);expect(()=>prepareFastBuiltinPreview(imported)).toThrow('Cimbali exact opaque');mat.emissive.setRGB(0,0,0);
+    prepareFastBuiltinPreview(imported);expect(imported.userData).toMatchObject({fastBuiltinDraws:3,fastBuiltinRenderTriangles:500,fastBuiltinTransparentMeshes:0});
+    expect(opaque.material).toBeInstanceOf(THREE.MeshLambertMaterial);expect((opaque.material as THREE.MeshLambertMaterial).vertexColors).toBe(true);expect(opaque.geometry.getAttribute('color')).toBe(rgb);
+    for(const m of meshes)expect((m.material as THREE.MeshLambertMaterial).emissive.getHex()).toBe(0);
+   }else{
+    const staged=createGlbExportStaging(imported,createLevelPresentationState());let vertices=0;staged.root.traverse(o=>{if(o instanceof THREE.Mesh&&o.geometry.getAttribute('color'))vertices+=o.geometry.getAttribute('color').count;});expect(vertices).toBe(rgbVertices);staged.dispose();
+    const modelRoot=new THREE.Group(),level=levelRoot('active',4.0005);
+    for(const f of [fixture,desk]){const proxy=new THREE.Group();proxy.name='Fixture_Proxy_'+f.id;proxy.userData={selectableType:'fixture',selectableId:f.id};proxy.add(new THREE.Mesh(new THREE.BoxGeometry(f.width,f.height??1,f.depth),new THREE.MeshBasicMaterial()));level.add(proxy);}
+    modelRoot.add(level,imported);const raised={...desk,height:.9015},moved={...fixture,x:1.25,rotation:10};
+    expect(updateRetainedFixtureTransforms(modelRoot,[moved,raised],project,levels,[])).toBe(true);expect(imported.userData.importedAssetPlacementBaseElevationMm).toBe(901.5);expect(imported.userData.importedAssetWorldBaseElevationMm).toBe(4902);expect(imported.userData.importedAssetSurfaceSupportId).toBe(desk.id);
+    expect(updateRetainedFixtureTransforms(modelRoot,[{...moved,x:5},raised],project,levels,[])).toBe(false);expect(updateRetainedFixtureTransforms(modelRoot,[moved,{...raised,depth:.547}],project,levels,[])).toBe(false);expect(updateRetainedFixtureTransforms(modelRoot,[{...moved,model:'spoof'},raised],project,levels,[])).toBe(false);
+    modelRoot.remove(imported);disposeTree(modelRoot);
+   }
+   disposeTree(imported);disposeTree(source);
+  }
+ });
+ it('invalid dedicated static box only in detailed/export with authored D547 not misrepresented as handle-inclusive',()=>{
+  const cases:Fixture[]=[{...fixture,supportFixtureId:undefined},{...fixture,x:5},{...fixture,depth:.547},{...fixture,manufacturer:'unknown'},{...fixture,assetPresetId:'other'}];
+  for(const value of cases){
+   const model=new THREE.Group(),helper=new THREE.Group();buildStackedStoreModel(model,helper,project,levels,'active',[],[value,desk],[],[],[],[],DEFAULT_MATERIALS,{...DEFAULT_VIEW_SETTINGS,showShadows:false},'detailed',1,()=>new THREE.MeshStandardMaterial({color:'#ffffff'}));
+   const check=(root:THREE.Group)=>{const node=root.getObjectByName('Fixture_m26')!;const meshes:THREE.Mesh[]=[];node.traverse(o=>{expect(o).not.toBeInstanceOf(THREE.Light);if(o instanceof THREE.Mesh)meshes.push(o);});expect(meshes).toHaveLength(1);expect((meshes[0].material as THREE.MeshStandardMaterial).emissive.getHex()).toBe(0);const size=new THREE.Box3().setFromObject(node).getSize(new THREE.Vector3());expect(size.x).toBeCloseTo(value.width,6);expect(size.y).toBeCloseTo(value.height!,6);expect(size.z).toBeCloseTo(value.depth,6);};check(model);const staged=createGlbExportStaging(model,createLevelPresentationState());check(staged.root);staged.dispose();disposeTree(model);disposeTree(helper);
+  }
+ });
+});
