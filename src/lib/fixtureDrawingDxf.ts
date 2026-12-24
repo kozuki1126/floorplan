@@ -1,0 +1,159 @@
+import type { FloorplanDocument } from '../types';
+import { buildEquipmentDrawingSvg } from './fixtureDrawingSvg';
+import { parseSvg,type SvgNode } from './svgCanvasRenderer';
+
+/** Native R12 model-space concept orthographic drawing. This is intentionally
+ * separate from the architectural metre DXF and the scaled A3 SVG/PDF.
+ * The body envelope is registered local millimetres, not world location.
+ * No formal JIS, manufacturing, installation or tolerance certification. */
+export const EQUIPMENT_DXF_PROFILE='equipment-orthographic-r12-mm';
+const APP='FLOORPLAN_EQ';
+type View='front'|'top'|'right';
+type Dims={width:number;depth:number;height:number};
+type Point={x:number;y:number};
+type Meta={
+ projectId:string;levelId:string;fixtureId:string;revision:string;registeredDimensionsMm:Dims;
+ manufacturerNominalDimensionsMm:Dims|null;fixedReferenceEnvelopeDimensionsMm?:Dims|null;
+ status:string;scaleDenominator:number;conformityClaim:string;drawingProfile:string;
+ reference:{presetId:string;revision:string;nearSha256:string;sourceUrl:string}|null;
+ model?:string|null;manufacturer?:string|null;nominalSourceUrl?:string|null;manufacturerNominalDetailsMm?:unknown;
+};
+const num=(v:number)=>{if(!Number.isFinite(v))throw new Error('機器DXF座標を確認してください');return Number(v.toFixed(6)).toString();};
+const at=(e:SvgNode,k:string)=>{const a=e.attributes[k],n=Number(a);if(a===undefined||a.trim()===''||!Number.isFinite(n))throw new Error('機器DXF参考座標を確認してください');return n;};
+const hex=(s:string)=>Array.from(new TextEncoder().encode(s),b=>b.toString(16).padStart(2,'0')).join('').toUpperCase();
+const ascii=(s:string,fallback:string)=>/^[ -~]+$/.test(s)&&s.length<=120?s:fallback;
+const dimensionText=(d:Dims)=>`W ${num(d.width)} D ${num(d.depth)} H ${num(d.height)}`;
+const views:View[]=['front','top','right'];
+export function buildEquipmentDrawingDxf(doc:FloorplanDocument,fixtureId:string):string{
+  const root=parseSvg(buildEquipmentDrawingSvg(doc,fixtureId));
+  const meta=JSON.parse(root.children.find(n=>n.name==='metadata')?.children[0]?.text??'null') as Meta|null;
+  if(!meta||meta.conformityClaim!=='not-certified'||meta.drawingProfile!=='a3-equipment-orthographic-preview'||meta.fixtureId!==fixtureId)throw new Error('機器DXF識別を確認してください');
+  const d=meta.registeredDimensionsMm,W=d.width,D=d.depth,H=d.height,den=meta.scaleDenominator;
+  if(![W,D,H,den].every(n=>Number.isFinite(n)&&n>0))throw new Error('機器DXF登録寸法を確認してください');
+  const gap=Math.max(.1,Math.max(W,D,H)*.3),th=Math.max(.001,Math.min(Math.max(W,D,H)*.025,(W+D+gap)/95)),offset=gap*.27,tick=gap*.028;
+  const layout:Record<View,{x:number;y:number;w:number;h:number}>={front:{x:0,y:0,w:W,h:H},top:{x:0,y:H+gap,w:W,h:D},right:{x:W+gap,y:0,w:D,h:H}};
+  const out:string[]=[];
+  const push=(...pairs:(string|number)[])=>out.push(...pairs.map(String));
+  const layers:[string,number,string][]=[
+    ...views.flatMap(v=>[[`EQ_ENV_${v.toUpperCase()}`,7,'CONTINUOUS'],[`EQ_REF_${v.toUpperCase()}`,8,'EQ_REF'],[`EQ_NOM_${v.toUpperCase()}`,42,'EQ_NOM']] as [string,number,string][]),
+    ['EQ_DIM',7,'CONTINUOUS'],['EQ_TEXT',7,'CONTINUOUS'],['EQ_INFO',7,'CONTINUOUS'],
+  ];
+  push(0,'SECTION',2,'HEADER',9,'$ACADVER',1,'AC1009',9,'$LUNITS',70,2,9,'$LUPREC',70,3,0,'ENDSEC');
+  push(999,'EQUIPMENT CONCEPT ORTHOGRAPHIC - NOT CERTIFIED - NO FABRICATION/INSTALLATION');
+  push(999,'MODEL SPACE 1 UNIT = 1 MM; SCALE 1:1; SET CAD INSERT/IMPORT SOURCE UNITS TO MILLIMETRES; R12 AUTO SCALING NOT GUARANTEED');
+  push(999,'ARCHITECTURAL DXF IS A DIFFERENT PROFILE AND USES METRES. DO NOT MERGE WITHOUT UNIT CONVERSION.');
+  push(999,`PROFILE ${EQUIPMENT_DXF_PROFILE}; TOP FRONT EDGE AT BOTTOM; RIGHT FRONT EDGE AT LEFT`);
+  const identity={PROJECT_ID:meta.projectId,LEVEL_ID:meta.levelId,FIXTURE_ID:meta.fixtureId,REVISION:meta.revision,STABLE_ID:`floorplan:${meta.projectId}:level:${meta.levelId}:fixture:${meta.fixtureId}:profile:${EQUIPMENT_DXF_PROFILE}`};
+  for(const [field,value]of Object.entries(identity)){
+    const parts=hex(value).match(/.{1,96}/g)??[''];parts.forEach((part,i)=>push(999,`EQ_LINEAGE_V1 FIELD ${field} UTF8HEX ${i+1}/${parts.length} ${part}`));
+  }
+  push(0,'SECTION',2,'TABLES',0,'TABLE',2,'LTYPE',70,3);
+  push(0,'LTYPE',2,'CONTINUOUS',70,0,3,'Registered envelope or annotation',72,65,73,0,40,0);
+  const dash=(name:string,a:number,b:number,description:string)=>push(0,'LTYPE',2,name,70,0,3,description,72,65,73,2,40,num(a+b),49,num(a),74,0,49,num(-b),74,0);
+  // Model-mm line-type lengths correspond with source paper reference at its
+  // chosen plot scale; CAD plot weights remain downstream settings.
+  dash('EQ_REF',den*1.5,den,'Independent model reference, not hidden');dash('EQ_NOM',den*.5,den,'Official nominal body range');
+  push(0,'ENDTAB',0,'TABLE',2,'APPID',70,1,0,'APPID',2,APP,70,0,0,'ENDTAB');
+  push(0,'TABLE',2,'LAYER',70,layers.length);layers.forEach(([name,color,lt])=>push(0,'LAYER',2,name,70,0,62,color,6,lt));push(0,'ENDTAB',0,'ENDSEC',0,'SECTION',2,'ENTITIES');
+  const xdata=(fields:Record<string,string>)=>{
+    push(1001,APP,1000,'SCHEMA=1',1000,'MODEL_UNIT=MM',1000,'MM_PER_UNIT=1',1000,'METRES_PER_UNIT=0.001',1000,'MODEL_SCALE=1:1',1000,`PROFILE=${EQUIPMENT_DXF_PROFILE}`);
+    let budget=0;
+    for(const [key,val]of Object.entries(fields)){
+      if(/^[A-Za-z0-9_.:/-]+$/.test(val)&&val.length<=120){push(1000,`${key}=${val}`);budget+=val.length+key.length;continue;}
+      const encoded=hex(val),parts=encoded.match(/.{1,96}/g)??[''];budget+=encoded.length+parts.length*(key.length+24);
+      if(budget>10000)throw new Error('機器DXF識別情報が長すぎます');
+      parts.forEach((part,i)=>push(1000,`${key} UTF8HEX ${i+1}/${parts.length} ${part}`));
+    }
+  };
+  const line=(layer:string,p:Point,q:Point,fields:Record<string,string>)=>{
+    if(num(p.x)===num(q.x)&&num(p.y)===num(q.y))return;
+    push(0,'LINE',8,layer,10,num(p.x),20,num(p.y),30,0,11,num(q.x),21,num(q.y),31,0);xdata(fields);
+  };
+  const arc=(layer:string,c:Point,r:number,a:number,b:number,fields:Record<string,string>)=>{
+    if(r<=0)throw new Error('機器DXF円弧寸法を確認してください');
+    push(0,'ARC',8,layer,10,num(c.x),20,num(c.y),30,0,40,num(r),50,a,51,b);xdata(fields);
+  };
+  const rect=(layer:string,x:number,y:number,w:number,h:number,r:number,fields:Record<string,string>)=>{
+    if(w<=0||h<=0||r<0||r>Math.min(w,h)/2)throw new Error('機器DXF矩形寸法を確認してください');
+    const x2=x+w,y2=y+h;
+    line(layer,{x:x+r,y},{x:x2-r,y},fields);line(layer,{x:x2,y:y+r},{x:x2,y:y2-r},fields);
+    line(layer,{x:x2-r,y:y2},{x:x+r,y:y2},fields);line(layer,{x,y:y2-r},{x,y:y+r},fields);
+    if(r){arc(layer,{x:x2-r,y:y+r},r,270,360,fields);arc(layer,{x:x2-r,y:y2-r},r,0,90,fields);arc(layer,{x:x+r,y:y2-r},r,90,180,fields);arc(layer,{x:x+r,y:y+r},r,180,270,fields);}
+  };
+  const text=(layer:string,x:number,y:number,value:string,fields:Record<string,string>,align=false,angle=0)=>{
+    if(!/^[ -~]+$/.test(value)||value.length>200)throw new Error('機器DXF注記を確認してください');
+    push(0,'TEXT',8,layer,10,num(x),20,num(y),30,0,40,num(th),1,value,50,angle);
+    if(align)push(72,1,11,num(x),21,num(y),31,0,73,0);
+    xdata(fields);
+  };
+  const dimensions={REGISTERED_W_MM:num(W),REGISTERED_D_MM:num(D),REGISTERED_H_MM:num(H),REFERENCE_STATUS:meta.status,CONFORMITY:'NOT_CERTIFIED'};
+  const nominal=meta.manufacturerNominalDimensionsMm;
+  const official:Record<string,string>=nominal?{NOMINAL_W_MM:num(nominal.width),NOMINAL_D_MM:num(nominal.depth),NOMINAL_H_MM:num(nominal.height),...(meta.nominalSourceUrl?{NOMINAL_SOURCE_URL:meta.nominalSourceUrl}:{}),...(meta.manufacturerNominalDetailsMm?{NOMINAL_DETAIL_JSON:JSON.stringify(meta.manufacturerNominalDetailsMm)}:{})}:{};
+  const fixed=meta.fixedReferenceEnvelopeDimensionsMm;
+  const fixedFields:Record<string,string>=fixed?{FIXED_ENV_W_MM:num(fixed.width),FIXED_ENV_D_MM:num(fixed.depth),FIXED_ENV_H_MM:num(fixed.height)}:{};
+  const refFields:Record<string,string>=meta.reference?{REFERENCE_PRESET:meta.reference.presetId,REFERENCE_REVISION:meta.reference.revision,REFERENCE_SHA256:meta.reference.nearSha256,REFERENCE_URL:meta.reference.sourceUrl}:{};
+  // Every projection has independent extent identity in entity XDATA. Shape
+  // reference primitives get their own role/view; unrelated source floor pose
+  // is intentionally not included in model-space geometry.
+  for(const v of views){
+    const l=layout[v],view=root.children.find(n=>n.attributes['data-role']==='equipment-view'&&n.attributes['data-view']===v);
+    if(!view)throw new Error('機器DXF三面図を確認してください');
+    const envelope=view.children.find(n=>n.attributes['data-role']==='equipment-registered-envelope');
+    if(!envelope)throw new Error('機器DXF登録包絡を確認してください');
+    const ex=at(envelope,'x'),ey=at(envelope,'y');
+    // The source SVG is rounded in paper space; registered CAD extents are
+    // directly the authored mm. Reference geometry uses local deltas only.
+    const map=(x:number,y:number):Point=>({x:l.x+(x-ex)*den,y:l.y+l.h-(y-ey)*den});
+    const visit=(e:SvgNode)=>{
+      const role=e.attributes['data-role']??'';
+      if(e===envelope||e.name==='text')return;
+      if(e.name==='g'&&role==='equipment-reference-lines'){e.children.forEach(visit);return;}
+      const nominalBody=role==='equipment-meg-nominal-body';
+      if((!nominalBody&&!role.startsWith('equipment-reference-'))||!['line','rect'].includes(e.name)||e.attributes.transform||e.children.length)throw new Error('機器DXF参考線形式を確認してください');
+      if(!meta.reference)throw new Error('機器DXF未確認参考線を拒否しました');
+      const layer=`EQ_${nominalBody?'NOM':'REF'}_${v.toUpperCase()}`,fields={ROLE:role,VIEW:v};
+      if(e.name==='line')line(layer,map(at(e,'x1'),at(e,'y1')),map(at(e,'x2'),at(e,'y2')),fields);
+      else{const x=at(e,'x'),y=at(e,'y'),w=at(e,'width'),h=at(e,'height'),p=map(x,y+h);rect(layer,p.x,p.y,w*den,h*den,e.attributes.rx===undefined?0:at(e,'rx')*den,fields);}
+    };
+    view.children.forEach(visit);
+    rect(`EQ_ENV_${v.toUpperCase()}`,l.x,l.y,l.w,l.h,0,{ROLE:'registered-envelope',VIEW:v,...identity,...dimensions,...official,...fixedFields,...refFields});
+    const label=v==='front'?'FRONT / LOCAL BASE':v==='top'?'TOP / FRONT EDGE BELOW':'RIGHT / FRONT EDGE LEFT';
+    text('EQ_TEXT',l.x,l.y+l.h+th*1.5,label,{ROLE:'view-label',VIEW:v});
+  }
+  const horizontal=(view:View,axis:'W'|'D',value:number)=>{
+    const l=layout[view],x=l.x,y=-offset,x2=x+l.w,f={ROLE:'dimension',AXIS:axis,VALUE_MM:num(value),VIEW:view};
+    line('EQ_DIM',{x,y},{x:x2,y},f);
+    for(const v of [x,x2]){
+      line('EQ_DIM',{x:v,y:0},{x:v,y:y-tick},{...f,ROLE:'dimension-witness'});
+      line('EQ_DIM',{x:v-tick,y:y-tick},{x:v+tick,y:y+tick},{...f,ROLE:'dimension-tick'});
+    }
+    text('EQ_DIM',x+l.w/2,y-th*1.6,`${axis} ${num(value)}`,{...f,ROLE:'dimension-label'},true);
+  };
+  horizontal('front','W',W);horizontal('right','D',D);
+  const hfields={ROLE:'dimension',AXIS:'H',VALUE_MM:num(H),VIEW:'front'};
+  line('EQ_DIM',{x:-offset,y:0},{x:-offset,y:H},hfields);
+  for(const y of [0,H]){
+    line('EQ_DIM',{x:0,y},{x:-offset-tick,y},{...hfields,ROLE:'dimension-witness'});
+    line('EQ_DIM',{x:-offset-tick,y:y-tick},{x:-offset+tick,y:y+tick},{...hfields,ROLE:'dimension-tick'});
+  }
+  text('EQ_DIM',-offset-th*1.6,H/2,`H ${num(H)}`,{...hfields,ROLE:'dimension-label'},true,90);
+  const top=layout.top.y+D+gap*.30;
+  const labels=[
+    'EQUIPMENT CONCEPT ORTHOGRAPHIC - NOT CERTIFIED',
+    'MODEL SPACE 1:1 - 1 UNIT = 1 MM - SET CAD IMPORT TO MM',
+    'BUILDING PLAN DXF USES METRES - DO NOT COMBINE WITHOUT CONVERSION',
+    `FIXTURE: ${ascii(meta.fixtureId,'SEE XDATA')} / LEVEL: ${ascii(meta.levelId,'SEE XDATA')}`.slice(0,200),
+    `MODEL: ${ascii(meta.model??'','SEE SVG METADATA')}`,
+    `REGISTERED ${dimensionText(d)} MM`,
+    nominal?`MANUFACTURER NOMINAL ${fixed?'BODY ':''}${dimensionText(nominal)} MM`:'MANUFACTURER NOMINAL: UNVERIFIED',
+    ...(fixed?[`FIXED REFERENCE ENVELOPE ${dimensionText(fixed)} MM`]:[]),
+    meta.reference?'SOLID: REGISTERED ENVELOPE / DASHED: INDEPENDENT MODEL REFERENCE': 'SOLID: REGISTERED ENVELOPE / NO VERIFIED REFERENCE GEOMETRY',
+    ...(meta.reference&&fixed?['SHORT DASH: OFFICIAL NOMINAL BODY RANGE']:[]),
+    `STATUS: ${ascii(meta.status.toUpperCase(),'SEE XDATA')}`,
+    'NOT FOR FABRICATION, INSTALLATION OR APPROVAL - NOT JIS CERTIFIED',
+  ];
+  labels.forEach((v,i)=>text('EQ_INFO',0,top+(labels.length-1-i)*th*1.7,v,{ROLE:'drawing-info',...(!i?{...identity,...dimensions,...official,...fixedFields,...refFields}:{})}));
+  push(0,'ENDSEC',0,'EOF');
+  return out.join('\r\n')+'\r\n';
+}
+export function equipmentDrawingDxfBlob(doc:FloorplanDocument,fixtureId:string):Blob{return new Blob([buildEquipmentDrawingDxf(doc,fixtureId)],{type:'application/dxf'});}

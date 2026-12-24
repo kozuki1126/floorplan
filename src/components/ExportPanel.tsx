@@ -33,6 +33,7 @@ import { grayscalePlanPreview } from '../lib/planGrayPreview';
 import { prewarmPlanExportWorker } from '../lib/planSvgAsync';
 import { equipmentDrawingSvgBlob,equipmentDrawingPdfBlob } from '../lib/fixtureDrawingExport';
 import { buildEquipmentDrawingSvg } from '../lib/fixtureDrawingSvg';
+import { equipmentDrawingDxfBlob } from '../lib/fixtureDrawingDxf';
 
 interface ExportPanelProps {
   readOnly?: boolean;
@@ -302,6 +303,7 @@ export function ExportPanel({ readOnly = false, document: doc, activeLevelId, va
         <div className="export-grid" aria-busy={busy!==null}>
           <button type="button" className="export-item" disabled={busy!==null||!equipmentEnabled} aria-busy={busy==='単体機器SVG（試作）'} onClick={run('単体機器SVG（試作）',()=>{if(!equipmentEnabled||!equipment)throw new Error('対象設備を確認してください');downloadBlob(equipmentDrawingSvgBlob(doc,equipment.id),`${equipmentStem(equipment.id)}.svg`);})}><span className="export-icon"><FileType2 size={15}/></span><span className="export-text">{busy==='単体機器SVG（試作）'?'書き出し中…':'単体機器SVG（試作）'}<small>A3・正面/上面/右側面・登録包絡と参考線</small></span></button>
           <button type="button" className="export-item" disabled={busy!==null||!equipmentEnabled} aria-busy={busy==='単体機器PDF（試作）'} onClick={run('単体機器PDF（試作）',async()=>{if(!equipmentEnabled||!equipment)throw new Error('対象設備を確認してください');downloadBlob(await equipmentDrawingPdfBlob(doc,equipment.id),`${equipmentStem(equipment.id)}_A3.pdf`);})}><span className="export-icon"><FileText size={15}/></span><span className="export-text">{busy==='単体機器PDF（試作）'?'書き出し中…':'単体機器PDF（試作）'}<small>A3 100%印刷・線/寸法値ベクター、他文字ラスタ</small></span></button>
+          <button type="button" className="export-item" disabled={busy!==null||!equipmentEnabled} aria-busy={busy==='単体機器DXF（試作）'} onClick={run('単体機器DXF（試作）',()=>{if(!equipmentEnabled||!equipment)throw new Error('対象設備を確認してください');downloadBlob(equipmentDrawingDxfBlob(doc,equipment.id),`${equipmentStem(equipment.id)}_1unit-1mm_R12.dxf`);})}><span className="export-icon"><FileType2 size={15}/></span><span className="export-text">{busy==='単体機器DXF（試作）'?'書き出し中…':'単体機器DXF（試作）'}<small>R12・原寸1 unit = 1 mm・CAD取込単位mm（建築DXFはm）</small></span></button>
         </div>
       </section>
       <section className="panel-block grow">

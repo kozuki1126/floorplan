@@ -827,6 +827,11 @@ export default function App() {
     requestAnimationFrame(() => focusables()[0]?.focus({ preventScroll: true }));
     const containFocus = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
+        // A nonempty catalog query clears first; an empty query still closes
+        // the drawer. Do not steal an IME's native cancel/composition event.
+        const target=event.target;
+        if(target instanceof HTMLInputElement&&target.matches('[data-catalog-search]')&&panel.contains(target)
+          &&(target.value!==''||event.isComposing||event.keyCode===229))return;
         event.preventDefault();
         event.stopImmediatePropagation();
         closeDrawer(activeDrawer);

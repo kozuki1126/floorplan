@@ -1,0 +1,74 @@
+import {expect,it} from 'vitest';
+import type {Fixture,FloorplanDocument} from '../types';
+import {createDefaultProject} from '../data/templates';
+import {makeDocument} from './storage';
+import {buildEquipmentDrawingDxf,equipmentDrawingDxfBlob,EQUIPMENT_DXF_PROFILE} from './fixtureDrawingDxf';
+import {dxfBlob} from './exporters';
+
+const bs2:Fixture={id:'bs2-図<&>',name:'二槽シンク',kind:'custom',manufacturer:'マルゼン',model:'BS2-126N',color:'#aaa',levelId:'level_ground',x:3.12,y:1.32,width:1.2,depth:.6,height:.8,rotation:37.125,placementMode:'floor',assetPresetId:'maruzen-bs2-126n',shapeKey:'sink-double-no-backguard',locked:false};
+const make=(fixtures:Fixture[]):FloorplanDocument=>makeDocument(createDefaultProject('retail'),[],fixtures.map(f=>({...f})),[]);
+type Tag=[number,string];
+function entities(src:string){
+ const lines=src.trimEnd().split('\r\n'),tags:Tag[]=[];
+ for(let i=0;i<lines.length;i+=2){expect(lines[i+1]).not.toBeUndefined();tags.push([Number(lines[i]),lines[i+1]!]);}
+ const start=tags.findIndex(t=>t[0]===2&&t[1]==='ENTITIES')+1,end=tags.findIndex((t,i)=>i>start&&t[0]===0&&t[1]==='ENDSEC');
+ const result:Tag[][]=[];
+ for(const tag of tags.slice(start,end)){if(tag[0]===0)result.push([tag]);else result.at(-1)!.push(tag);}
+ return result;
+}
+const v=(tags:Tag[],code:number)=>tags.find(t=>t[0]===code)?.[1];
+const xdata=(tags:Tag[])=>tags.filter(t=>t[0]===1000).map(t=>t[1]);
+const layer=(e:Tag[],name:string)=>v(e,8)===name;
+const extent=(e:Tag[][])=>{const xs=e.flatMap(t=>[Number(v(t,10)),Number(v(t,11))]),ys=e.flatMap(t=>[Number(v(t,20)),Number(v(t,21))]);return {x:Math.min(...xs),y:Math.min(...ys),w:Math.max(...xs)-Math.min(...xs),h:Math.max(...ys)-Math.min(...ys)};};
+const decodeField=(e:Tag[],key:string)=>{const records=xdata(e),direct=records.find(s=>s.startsWith(key+'='));if(direct)return direct.slice(key.length+1);const parts=records.filter(s=>s.startsWith(key+' UTF8HEX ')).map(s=>s.split(' '));const hex=parts.sort((a,b)=>parseInt(a[2]!,10)-parseInt(b[2]!,10)).map(s=>s[3]).join('');return new TextDecoder().decode(new Uint8Array(hex.match(/../g)?.map(s=>parseInt(s,16))??[]));};
+const shapes=(all:Tag[][],role:string,view?:string)=>all.filter(e=>xdata(e).includes('ROLE='+role)&&(!view||xdata(e).includes('VIEW='+view)));
+
+it('exports physical 1:1 local W/D/H, exact R12 native lines and rounded bowl arcs, with lossless ASCII/XDATA scope',async()=>{
+ const d=make([bs2]),before=JSON.stringify(d);d.project.id='テスト project';d.levels[0]!.id='一階\nID';d.fixtures[0]!.levelId=d.levels[0]!.id;const beforeActual=JSON.stringify(d);
+ const src=buildEquipmentDrawingDxf(d,bs2.id),all=entities(src);
+ expect(src).toContain('9\r\n$ACADVER\r\n1\r\nAC1009');expect(src).not.toContain('$INSUNITS');expect(src).toContain('1 UNIT = 1 MM');expect(src).toContain('APPID\r\n2\r\nFLOORPLAN_EQ');expect([...src].every(c=>c.charCodeAt(0)<=127)).toBe(true);expect(src).not.toContain('二槽');
+ for(const [view,expected]of [['FRONT',{x:0,y:0,w:1200,h:800}],['TOP',{x:0,y:1160,w:1200,h:600}],['RIGHT',{x:1560,y:0,w:600,h:800}]] as const){
+  const e=all.filter(t=>layer(t,'EQ_ENV_'+view));expect(e).toHaveLength(4);expect(extent(e)).toEqual(expected);
+  for(const t of e){expect(xdata(t)).toContain('MODEL_UNIT=MM');expect(xdata(t)).toContain('MM_PER_UNIT=1');expect(xdata(t)).toContain('PROFILE='+EQUIPMENT_DXF_PROFILE);expect(decodeField(t,'FIXTURE_ID')).toBe(bs2.id);expect(decodeField(t,'PROJECT_ID')).toBe(d.project.id);expect(decodeField(t,'LEVEL_ID')).toBe(d.levels[0]!.id);}
+ }
+ const arcs=shapes(all,'equipment-reference-bowl','top').filter(e=>v(e,0)==='ARC');
+ expect(arcs).toHaveLength(8);expect(arcs.map(e=>Number(v(e,40)))).toEqual(Array(8).fill(5));expect(arcs.every(e=>layer(e,'EQ_REF_TOP'))).toBe(true);
+ expect(shapes(all,'dimension-label').map(e=>v(e,1))).toEqual(['W 1200','D 600','H 800']);
+ expect(shapes(all,'dimension-label').map(e=>Number(v(e,50)))).toEqual([0,0,90]);
+ for(const e of shapes(all,'dimension'))expect(Math.hypot(Number(v(e,10))-Number(v(e,11)),Number(v(e,20))-Number(v(e,21)))).toBeCloseTo(Number(decodeField(e,'VALUE_MM')),6);
+ expect(JSON.stringify(d)).toBe(beforeActual);expect(before).not.toBe(beforeActual);
+ expect(await equipmentDrawingDxfBlob(d,bs2.id).text()).toBe(src);
+ const arch=await dxfBlob(d,{levelId:d.levels[0]!.id}).text();expect(arch).toContain('1_UNIT=1_METRE');expect(arch).not.toContain('FLOORPLAN_EQ');expect(arch).not.toContain(EQUIPMENT_DXF_PROFILE);
+ const moved={...d,fixtures:[{...d.fixtures[0]!,x:999,y:-99,rotation:123}]};expect(buildEquipmentDrawingDxf(moved,bs2.id)).toBe(src);
+});
+
+it('only emits registered envelope for unknown, legacy, dimension mismatch or externally assigned references',()=>{
+ const generic:Fixture={...bs2,assetPresetId:undefined,shapeKey:undefined,width:.712345678,depth:.431234567,height:.653456789};
+ const d=make([generic]),all=entities(buildEquipmentDrawingDxf(d,generic.id)),front=all.filter(e=>layer(e,'EQ_ENV_FRONT'));expect(extent(front)).toEqual({x:0,y:0,w:712.345678,h:653.456789});expect(all.filter(e=>v(e,8)?.startsWith('EQ_REF_'))).toHaveLength(0);
+ const mismatched=make([{...bs2,width:1.25}]);expect(entities(buildEquipmentDrawingDxf(mismatched,bs2.id)).filter(e=>v(e,8)?.startsWith('EQ_REF_'))).toHaveLength(0);
+ const assigned=make([{...bs2,fixtureTypeId:'assigned'}]);assigned.fixtureTypes=[{id:'assigned',name:'custom',width:1.2,depth:.6,height:.8,assetModelId:'arbitrary',frontClearance:0,sideClearance:0,utilities:[]}];expect(entities(buildEquipmentDrawingDxf(assigned,bs2.id)).filter(e=>v(e,8)?.startsWith('EQ_REF_'))).toHaveLength(0);
+ for(const f of [{...bs2,height:undefined},{...bs2,width:0},{...bs2,depth:-1},{...bs2,height:NaN}]){const raw=make([]);raw.fixtures=[f];expect(()=>buildEquipmentDrawingDxf(raw,bs2.id)).toThrow();}
+});
+
+it('distinguishes MEG fixed occupied protrusions from official body in real CAD model space',()=>{
+ const f:Fixture={...bs2,id:'meg',name:'MEG',kind:'custom',assetPresetId:'maruzen-meg066',shapeKey:'electric-griddle-countertop',width:.6,depth:.63,height:.4,placementMode:'surface'};
+ const all=entities(buildEquipmentDrawingDxf(make([f]),f.id));expect(extent(all.filter(t=>layer(t,'EQ_ENV_FRONT')))).toEqual({x:0,y:0,w:600,h:400});
+ expect(extent(all.filter(t=>layer(t,'EQ_NOM_FRONT')))).toEqual({x:0,y:0,w:600,h:300});
+ expect(extent(all.filter(t=>layer(t,'EQ_NOM_RIGHT')))).toEqual({x:819,y:0,w:600,h:300});
+ const e=all.find(t=>layer(t,'EQ_ENV_FRONT'))!;expect(decodeField(e,'NOMINAL_D_MM')).toBe('600');expect(decodeField(e,'FIXED_ENV_D_MM')).toBe('630');expect(decodeField(e,'REGISTERED_D_MM')).toBe('630');expect(JSON.parse(decodeField(e,'NOMINAL_DETAIL_JSON')).plateEffectiveMm).toEqual({width:540,depth:460});
+ expect(shapes(all,'dimension-label').map(e=>v(e,1))).toEqual(['W 600','D 630','H 400']);
+ const mismatch=entities(buildEquipmentDrawingDxf(make([{...f,depth:.6,height:.3}]),f.id));expect(mismatch.filter(e=>v(e,8)?.startsWith('EQ_NOM_')||v(e,8)?.startsWith('EQ_REF_'))).toHaveLength(0);
+});
+
+it('preserves Nocria, lateral and checkout local reference coordinates without operating or optional component geometry',()=>{
+ const n:Fixture={...bs2,id:'nocria',name:'AS-X404R2W',kind:'aircon',assetPresetId:'fujitsu-as-x404r2',shapeKey:'aircon-wall-dual-side-pods',width:.798,depth:.396,height:.293,placementMode:'wall'};
+ const c:Fixture={...bs2,id:'pos',name:'WebSpeezaSL-S',kind:'register',assetPresetId:'teraoka-webspeeza-sl-s',shapeKey:'pos-checkout-lane-tower',width:1.7,depth:.45,height:1.38,placementMode:'floor'};
+ const l:Fixture={...bs2,id:'showcase',name:'61-830-39-2',kind:'shelf',assetPresetId:'storeexpress-lateral-showcase-90-180',shapeKey:'lateral-glass-showcase-closed',width:.954,depth:.419,height:1.8,placementMode:'floor'};
+ const d=make([n,c,l]),a=entities(buildEquipmentDrawingDxf(d,n.id)),b=entities(buildEquipmentDrawingDxf(d,c.id)),z=entities(buildEquipmentDrawingDxf(d,l.id));
+ expect(extent(shapes(a,'equipment-reference-nocria-upper-grille','top'))).toMatchObject({w:590,h:241});
+ expect(extent(shapes(b,'equipment-reference-checkout-tower','top'))).toMatchObject({w:480,h:170});
+ expect(shapes(z,'equipment-reference-lateral-shelf','front')).toHaveLength(4);
+ expect(shapes(a,'dimension-label').map(e=>v(e,1))).toEqual(['W 798','D 396','H 293']);
+ expect(shapes(b,'dimension-label').map(e=>v(e,1))).toEqual(['W 1700','D 450','H 1380']);
+ expect(shapes(z,'dimension-label').map(e=>v(e,1))).toEqual(['W 954','D 419','H 1800']);
+});

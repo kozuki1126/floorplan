@@ -67,3 +67,10 @@ it('can select standalone checkout and separate legacy envelope without rewritin
  const f:Fixture={id:'checkout',name:'WebSpeezaSL-S',kind:'register',levelId:'level_ground',x:1,y:1,width:1.7,depth:.45,height:1.38,rotation:0,assetPresetId:'teraoka-webspeeza-sl-s',shapeKey:'pos-checkout-lane-tower' as Fixture['shapeKey'],placementMode:'floor',color:'#ccc',locked:false};
  const d=makeDocument(createDefaultProject('retail'),[],[f,{...f,id:'legacy',assetPresetId:'teraoka-webspeeza-sl',shapeKey:'pos-self-checkout'}],[]),before=JSON.stringify(d);for(const id of ['checkout','legacy'])expect(resolveEquipmentExportSelection(d,'level_ground',{levelId:'level_ground',fixtureId:id}).equipment?.id).toBe(id);expect(JSON.stringify(d)).toBe(before);
 });
+
+it('keeps equipment CAD scope distinct from building DXF and refuses stale floor target',async()=>{
+ const {equipmentDrawingDxfBlob}=await import('../lib/fixtureDrawingDxf');
+ const f:Fixture={id:'cad-entity',name:'機器',kind:'custom',levelId:'level_ground',x:1,y:2,width:.8,depth:.5,height:.9,rotation:30,color:'#bbb',locked:false};
+ const d=makeDocument(createDefaultProject('retail'),[],[f],[]);const selection=resolveEquipmentExportSelection(d,'level_ground',{levelId:'level_ground',fixtureId:f.id});
+ expect(selection.enabled).toBe(true);expect(await equipmentDrawingDxfBlob(d,selection.equipment!.id).text()).toContain('1 UNIT = 1 MM');expect(resolveEquipmentExportSelection(d,'level_second',{levelId:'level_ground',fixtureId:f.id}).enabled).toBe(false);
+});

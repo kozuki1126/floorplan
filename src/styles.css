@@ -2071,6 +2071,12 @@ button.wide {
   padding: 7px 0;
 }
 
+/* Keep one labelled clear action; avoid the redundant native WebKit X. */
+.asset-search input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
 .asset-search-clear {
   display: inline-flex;
   align-items: center;
@@ -2108,10 +2114,24 @@ button.wide {
 
 .asset-filter-meta {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 4px 8px;
   color: var(--text-dim);
   font-size: 10px;
+}
+
+.asset-reset-filter {
+  color: var(--accent-strong);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  min-height: 26px;
+  min-width: 44px;
+  padding: 3px 6px;
+  font: inherit;
+  cursor: pointer;
 }
 
 .asset-category-tabs {
@@ -2204,21 +2224,61 @@ button.wide {
   white-space: normal;
 }
 
-.asset-preset-details {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+.asset-model-filter {
+  display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
+  min-width: 0;
+  color: var(--text-dim);
+  font-size: 11px;
+}
+
+.asset-model-filter select {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 32px;
+  padding: 5px 6px;
+  color: var(--text);
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font: inherit;
+}
+
+.asset-catalog-scope {
+  color: var(--text-dim);
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.asset-preset-details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 6px;
   min-width: 0;
   color: var(--text-dim);
   font-size: 10.5px;
 }
 
 .asset-preset-model {
+  flex: 1 1 100%;
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  color: var(--text);
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.asset-availability {
+  color: var(--text-dim);
+  font-size: 10.5px;
+  overflow-wrap: anywhere;
+}
+
+.asset-availability[data-native="true"] {
+  color: var(--accent-strong);
+  font-weight: 600;
 }
 
 .asset-preset-size {
@@ -3621,6 +3681,8 @@ button.text-danger:disabled {
   .catalog-disclosure > summary {
     min-height: 44px;
   }
+
+  .asset-model-filter select, .asset-reset-filter { min-height: 44px; }
 
   .asset-search-clear {
     width: 44px;

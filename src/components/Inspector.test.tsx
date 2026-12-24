@@ -102,3 +102,12 @@ describe('exact fixture coordinate anchor',()=>{
     expect(fixturePoseInputPatch(fixture,'width',1.225,'corner')).toEqual({width:1.225});
   });
 });
+
+describe('catalog exact/native versus generic metadata',()=>{
+ it('does not label ambiguous S/W as the native exact S or infer installed wall support',()=>{
+  expect(catalogModelAvailability('teraoka-webspeeza-sl').label).toBe('汎用3D・寸法参照');
+  expect(catalogModelAvailability('teraoka-webspeeza-sl-s').label).toBe('内蔵実寸3D・独自近似');
+  expect(catalogModelAvailability('fujitsu-as-x404r2').label).toBe('内蔵実寸3D・要壁面');
+  expect(catalogModelAvailability('fujitsu-as-x404r2').detail).toContain('取付施工条件は未認証');
+ });
+});

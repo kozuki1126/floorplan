@@ -256,6 +256,12 @@ describe('read-only panel controls', () => {
     expect(search).toBeDefined();
     expect(search).not.toContain('disabled');
     expect(search).toContain('aria-label="実寸プリセットを検索"');
+    const modelFilter=markup.match(/<select[^>]*aria-label="3Dモデル種別"[^>]*>/)?.[0];
+    expect(modelFilter).toBeDefined();
+    expect(modelFilter).not.toContain('disabled');
+    expect(markup).toContain('内蔵候補は登録情報の照合のみ。外観・表示・施工は未確認。');
+    expect(markup).toContain('data-asset-preset="teraoka-webspeeza-sl" data-asset-availability="generic"');
+    expect(markup).toContain('data-asset-preset="teraoka-webspeeza-sl-s" data-asset-availability="builtin"');
     expect(categoryTab).toBeDefined();
     expect(categoryTab).not.toContain('disabled');
     expect(categoryTab).toContain('aria-pressed="true"');

@@ -24,7 +24,7 @@ import { FLOOR_WALL_GAPS_MM, CEILING_PANEL_PRESET_ID, VISUAL_ONLY_RICE_CART_PRES
 import { createZoneShapePreset2D, type ZoneShapePreset2D } from '../lib/zoneShapePresets2D';
 import { LengthInput } from './LengthInput';
 import { formatLengthInput, type LengthInputUnit } from '../lib/units';
-import { builtinManifestForPreset } from '../lib/builtinAssets';
+import { buildCatalogSearchIndex, catalogNativeManifest, searchCatalog, type CatalogModelFilter } from '../lib/catalogSearch';
 import { LATERAL_SHOWCASE_PRESET, type ShowcaseUpgradeStatus } from '../lib/lateralShowcaseUpgrade';
 import { modelStatusMm, summarizeFixtureModelReference, type FixtureModelReferenceStatus } from '../lib/fixtureModelStatus';
 import { floorDuplicatePreviewSpan, floorDuplicatePreviewPolygons, parsePreciseFloorHeading, type FloorCoordinateTarget, type FloorPeerGapSide, type ExactFloorCenterResult } from '../lib/fixtureAutoPlacement';
@@ -106,11 +106,8 @@ export function FixtureModelReferenceCard({status,legacyUpgradeBlockReason,later
 /** A catalog label describes model availability, not the current viewport, installation or appearance. */
 export function catalogModelAvailability(presetId: string): { label: string; detail: string } {
   const preset = findAssetPreset(presetId);
-  const native = builtinManifestForPreset(presetId);
-  if (!preset || !native ||
-      native.dimensionsMm.width !== preset.widthMm ||
-      native.dimensionsMm.depth !== preset.depthMm ||
-      native.dimensionsMm.height !== preset.heightMm) {
+  const native = catalogNativeManifest(preset);
+  if (!preset || !native) {
     if(presetId===VISUAL_ONLY_TEA_DISPENSER_PRESET_ID)return {label:'汎用3D・載置先対象外',detail:'給茶機は卓上に設置する外観寸法参照。機器上面は載置支持面になりません。'};
     if(presetId===VISUAL_ONLY_WASTEBIN_PRESET_ID)return {label:'汎用3D・支持対象外',detail:'ごみ箱外形の寸法参照。双方向投入口を含む全高は載置面ではありません。'};
     if(presetId===VISUAL_ONLY_HANDWASH_PRESET_ID)return {label:'汎用3D・支持対象外',detail:'手洗台の外形寸法参照。ボウル上端850mm・背板上端1250mmで、載置用の天板ではありません。'};
@@ -124,6 +121,7 @@ export function catalogModelAvailability(presetId: string): { label: string; det
   if(presetId===VISUAL_ONLY_HANDWASH_PRESET_ID)return {label:'内蔵実寸3D・支持対象外',detail:'手洗台外観の独自近似。ボウル上端850mm・背板上端1250mm。載置面、荷重、給排水、施工は未認証です。'};
   if(presetId===VISUAL_ONLY_RICE_CART_PRESET_ID)return {label:'内蔵実寸3D・支持対象外',detail:'台車外観の独自近似。荷台面H100mm・全高150mm。取手を除く有効載置範囲・荷重・移動条件は未認証です。'};
   if(presetId===CEILING_PANEL_PRESET_ID)return {label:'内蔵実寸3D・要天井面',detail:'化粧パネルの公称外形のみ。本体・取付施工は未認証。有効な天井面が必要です。'};
+  if(native.placementMode==='wall')return {label:'内蔵実寸3D・要壁面',detail:'本体外形の独自近似。図面上の有効な壁支持面が必要です。外観・取付施工条件は未認証です。'};
   return native.placementMode === 'surface'
     ? { label: '内蔵実寸3D・要支持面', detail: '実寸確認済みの独自近似モデル。有効な支持面が必要です。外観・施工条件は未認証です。' }
     : { label: '内蔵実寸3D・独自近似', detail: '実寸確認済みの独自近似モデル。外観・施工条件は未認証です。' };
@@ -416,6 +414,7 @@ export function Inspector({
   }, [catalogSupportId, explicitCatalogSupport]);
   const [assetCategory, setAssetCategory] = useState<AssetCategory | 'all'>('all');
   const [assetQuery, setAssetQuery] = useState('');
+  const [assetModelFilter,setAssetModelFilter]=useState<CatalogModelFilter>('all');
   const [focusedPresetId, setFocusedPresetId] = useState<string | null>(FIXTURE_ASSET_PRESETS[0]?.id ?? null);
   const selectedPanelRef = useRef<HTMLFieldSetElement>(null);
   const assetSearchRef = useRef<HTMLInputElement>(null);
@@ -426,35 +425,11 @@ export function Inspector({
     const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
     requestAnimationFrame(() => selectedPanelRef.current?.scrollIntoView({ block: 'start', behavior }));
   }, [selection?.id, selection?.type]);
-  const filteredPresets = useMemo(() => {
-    const q = assetQuery.trim().toLowerCase();
-    return FIXTURE_ASSET_PRESETS.filter((preset) => {
-      if (assetCategory !== 'all' && preset.category !== assetCategory) return false;
-      if (!q) return true;
-      const haystack = [
-        ASSET_CATEGORY_LABELS[preset.category],
-        preset.label,
-        preset.manufacturer,
-        preset.model,
-        preset.kind,
-        fixtureKindLabel(preset.kind),
-        preset.sourceNote,
-        `${preset.widthMm}x${preset.depthMm}x${preset.heightMm}`,
-        `${preset.widthMm}×${preset.depthMm}×${preset.heightMm}`,
-      ]
-        .join(' ')
-        .toLowerCase();
-      return haystack.includes(q);
-    });
-  }, [assetCategory, assetQuery]);
-  const presetCounts = useMemo(
-    () =>
-      ASSET_CATEGORY_ORDER.reduce<Record<AssetCategory, number>>((acc, category) => {
-        acc[category] = FIXTURE_ASSET_PRESETS.filter((preset) => preset.category === category).length;
-        return acc;
-      }, {} as Record<AssetCategory, number>),
-    [],
-  );
+  const catalogIndex=useMemo(()=>buildCatalogSearchIndex(FIXTURE_ASSET_PRESETS),[]);
+  const catalogResults=useMemo(()=>searchCatalog(catalogIndex,assetQuery,assetCategory,assetModelFilter),[catalogIndex,assetQuery,assetCategory,assetModelFilter]);
+  const filteredPresets=useMemo(()=>catalogResults.results.map(entry=>entry.preset),[catalogResults]);
+  const presetCounts=catalogResults.categoryCounts;
+  const resetCatalogFilters=()=>{setAssetQuery('');setAssetCategory('all');setAssetModelFilter('all');assetSearchRef.current?.focus();};
   const categoryOptions = useMemo(() => ['all', ...ASSET_CATEGORY_ORDER] as const, []);
 
   useEffect(() => {
@@ -464,12 +439,12 @@ export function Inspector({
 
   useEffect(() => {
     const focusPresetSearch = (event: KeyboardEvent) => {
-      if (event.key !== '/' || event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.key !== '/' || event.altKey || event.ctrlKey || event.metaKey || event.isComposing || event.defaultPrevented) return;
       const target = event.target as HTMLElement | null;
       if (target && (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName))) return;
       event.preventDefault();
       if (assetCatalogRef.current) assetCatalogRef.current.open = true;
-      requestAnimationFrame(() => assetSearchRef.current?.focus({ preventScroll: true }));
+      requestAnimationFrame(() => { const search=assetSearchRef.current; search?.focus({ preventScroll: true }); search?.scrollIntoView({block:'nearest'}); });
     };
     window.addEventListener('keydown', focusPresetSearch);
     return () => window.removeEventListener('keydown', focusPresetSearch);
@@ -1506,7 +1481,7 @@ export function Inspector({
         </details>
 
         <details ref={assetCatalogRef} className="catalog-disclosure asset-catalog">
-          <summary aria-keyshortcuts="/"><span>実寸プリセット</span><span className="catalog-summary-meta"><kbd>/</kbd><span className="catalog-count">{FIXTURE_ASSET_PRESETS.length}</span></span></summary>
+          <summary aria-keyshortcuts="/" onKeyDown={event=>{if(event.key===' '||event.code==='Space')event.stopPropagation();}}><span>実寸プリセット</span><span className="catalog-summary-meta"><kbd>/</kbd><span className="catalog-count">{FIXTURE_ASSET_PRESETS.length}</span></span></summary>
           <div className="catalog-content">
             <label className="field">
               <span>卓上設置先</span>
@@ -1522,20 +1497,22 @@ export function Inspector({
                 <input
                   ref={assetSearchRef}
                   type="search"
+                  data-catalog-search="true"
                   value={assetQuery}
                   aria-label="実寸プリセットを検索"
                   aria-controls="asset-preset-results"
                   aria-describedby="asset-result-count"
                   aria-keyshortcuts="/"
-                  placeholder="メーカー・型番・寸法で検索"
+                  placeholder="メーカー・型番・商品名"
                   onChange={(event) => setAssetQuery(event.target.value)}
                   onKeyDown={(event) => {
+                    if(event.nativeEvent.isComposing||event.nativeEvent.keyCode===229)return;
                     if (event.key === 'Escape') {
-                      event.preventDefault();
+                      event.preventDefault();event.stopPropagation();
                       if (assetQuery) setAssetQuery('');
                       else event.currentTarget.blur();
                     }
-                    if (event.key === 'ArrowDown' && filteredPresets.length > 0) {
+                    if (event.key === 'ArrowDown' && filteredPresets.length > 0 && !readOnly) {
                       event.preventDefault();
                       const first = assetPresetListRef.current?.querySelector<HTMLButtonElement>('[data-asset-preset]');
                       if (first) {
@@ -1555,7 +1532,8 @@ export function Inspector({
                 <span id="asset-result-count" className="asset-result-count" role="status" aria-live="polite" aria-atomic="true">
                   {filteredPresets.length} / {FIXTURE_ASSET_PRESETS.length}件
                 </span>
-                <span>↓で結果へ</span>
+                <span>{readOnly?'閲覧専用':'↓で結果へ'}</span>
+                {filteredPresets.length>0&&(assetQuery||assetCategory!=='all'||assetModelFilter!=='all')&&<button type="button" className="asset-reset-filter" aria-label="検索・カテゴリ・3Dモデル絞り込みを解除" onClick={resetCatalogFilters}>全解除</button>}
               </div>
               <div
                 className="asset-category-tabs"
@@ -1572,7 +1550,7 @@ export function Inspector({
                   tabIndex={assetCategory === 'all' ? 0 : -1}
                   onClick={() => setAssetCategory('all')}
                 >
-                  全て <span>{FIXTURE_ASSET_PRESETS.length}</span>
+                  全て <span>{catalogResults.categoryAll}</span>
                 </button>
                 {ASSET_CATEGORY_ORDER.map((category) => (
                   <button
@@ -1588,6 +1566,15 @@ export function Inspector({
                   </button>
                 ))}
               </div>
+              <label className="asset-model-filter">
+                <span>3Dモデル</span>
+                <select aria-label="3Dモデル種別" aria-controls="asset-preset-results" aria-describedby="asset-catalog-scope" value={assetModelFilter} onChange={event=>setAssetModelFilter(event.target.value as CatalogModelFilter)}>
+                  <option value="all">全て（{catalogResults.modelCounts.all}）</option>
+                  <option value="builtin">内蔵モデル候補（{catalogResults.modelCounts.builtin}）</option>
+                  <option value="generic">汎用形状（{catalogResults.modelCounts.generic}）</option>
+                </select>
+              </label>
+              <small id="asset-catalog-scope" className="asset-catalog-scope">内蔵候補は登録情報の照合のみ。外観・表示・施工は未確認。</small>
             </div>
             <div
               ref={assetPresetListRef}
@@ -1595,10 +1582,10 @@ export function Inspector({
               className="asset-preset-list"
               aria-label="実寸プリセット検索結果。上下矢印、Page Up、Page Down、Home、Endで移動"
             >
-              {ASSET_CATEGORY_ORDER.map((category) => (
+              {ASSET_CATEGORY_ORDER.filter(category=>filteredPresets.some(preset=>preset.category===category)).map((category) => (
                 <div className="asset-category" key={category}>
-                  {filteredPresets.some((preset) => preset.category === category) && <span className="asset-category-title">{ASSET_CATEGORY_LABELS[category]}</span>}
-                  {filteredPresets.filter((preset) => preset.category === category).map((preset) => {
+                  <span className="asset-category-title">{ASSET_CATEGORY_LABELS[category]}</span>
+                  {catalogResults.results.filter(entry=>entry.preset.category===category).map(({preset,native}) => {
                     const availability = catalogModelAvailability(preset.id);
                     return (
                     <button
@@ -1606,6 +1593,7 @@ export function Inspector({
                       type="button"
                       className="asset-preset"
                       data-asset-preset={preset.id}
+                      data-asset-availability={native?'builtin':'generic'}
                       title={`${preset.label} — ${preset.sourceNote}。 ${availability.detail}`}
                       aria-label={`${preset.label}、${preset.manufacturer} ${preset.model}、幅${preset.widthMm}、奥行${preset.depthMm}、高さ${preset.heightMm}ミリメートルを追加。 ${availability.label}`}
                       disabled={readOnly}
@@ -1619,8 +1607,8 @@ export function Inspector({
                         <small className="asset-preset-details">
                           <span className="asset-preset-model" title={`${preset.manufacturer} / ${preset.model}`}>{preset.manufacturer} / {preset.model}</span>
                           <span className="asset-preset-size">{preset.widthMm}×{preset.depthMm}×{preset.heightMm} mm</span>
+                          <span className="asset-availability" data-native={native} title={availability.detail}>{availability.label}</span>
                         </small>
-                        <small className="unit" title={availability.detail}>{availability.label}</small>
                       </span>
                     </button>
                     );
@@ -1630,7 +1618,7 @@ export function Inspector({
               {filteredPresets.length === 0 && (
                 <div className="asset-empty" role="status">
                   <p className="empty">一致するプリセットがありません</p>
-                  <button type="button" className="secondary" onClick={() => { setAssetQuery(''); setAssetCategory('all'); assetSearchRef.current?.focus(); }}>絞り込みを解除</button>
+                  <button type="button" className="secondary" onClick={resetCatalogFilters}>絞り込みを解除</button>
                 </div>
               )}
             </div>
