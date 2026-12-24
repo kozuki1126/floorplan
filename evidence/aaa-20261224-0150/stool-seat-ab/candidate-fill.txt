@@ -1,0 +1,3 @@
+      // STOOL SEAT TRIAL: modest ambient compensation for only the exact black matte seat.
+      // Keep authored black hue and separate chrome, rubber backing, mirror and room unchanged.
+      if(spec.presetId==='storeexpress-61-139-7-1-shoe-mirror-stool'&&source.name==='Black synthetic leather upholstered seat')emissive.copy(source.color).multiplyScalar(.40);
