@@ -1165,6 +1165,25 @@ export function Inspector({
               <small className="hint">支持什器の回転後の前後左右を基準に矩形外形を測定。負値ははみ出しです。設計上の載置関係のみで、天板実形状・耐荷重・放熱・施工条件は確認しません。測定で設計は変わりません。</small>
             </div>
           )}
+          {isSurfacePlaceable(fixture) && (
+            <label className="field">
+              <span>設置先</span>
+              <select
+                aria-label="設置先"
+                value={fixture.supportFixtureId ?? ''}
+                disabled={!commitChangeFixtureSupport || readOnly || fixture.locked || selectedCount > 1}
+                onChange={(event)=>onChangeFixtureSupport(fixture.id,event.target.value||null)}
+              >
+                <option value="">支持面未設定（仮配置）</option>
+                {fixture.supportFixtureId && !supportOptions.some(item=>item.id===fixture.supportFixtureId) &&
+                  <option value={fixture.supportFixtureId} disabled>元の支持面（無効）</option>}
+                {supportOptions.map((support) => (
+                  <option key={support.id} value={support.id}>{supportOptionLabel(support,supportOptions)}</option>
+                ))}
+              </select>
+              <small className="hint">支持面内の非重複位置を探します。設備クリアランスや耐荷重の確認ではありません。</small>
+            </label>
+          )}
           {selectedCount===1&&siblingSpacing&&(
             <div className="property-fields" aria-label="同面の卓上機器間測定">
               <span>同じ支持面の確認済み機器 {siblingSpacing.siblings.length} 件 / 未確認 {siblingSpacing.unverifiedCount} 件</span>
@@ -1544,25 +1563,6 @@ export function Inspector({
                 <button type="button" className="secondary" onClick={()=>onChangeWallMountElevation(fixture.id,null)}>既定高さに戻す</button>
               )}
             </fieldset>
-          )}
-          {isSurfacePlaceable(fixture) && (
-            <label className="field">
-              <span>設置先</span>
-              <select
-                aria-label="設置先"
-                value={fixture.supportFixtureId ?? ''}
-                disabled={!commitChangeFixtureSupport || readOnly || fixture.locked || selectedCount > 1}
-                onChange={(event)=>onChangeFixtureSupport(fixture.id,event.target.value||null)}
-              >
-                <option value="">支持面未設定（仮配置）</option>
-                {fixture.supportFixtureId && !supportOptions.some(item=>item.id===fixture.supportFixtureId) &&
-                  <option value={fixture.supportFixtureId} disabled>元の支持面（無効）</option>}
-                {supportOptions.map((support) => (
-                  <option key={support.id} value={support.id}>{supportOptionLabel(support,supportOptions)}</option>
-                ))}
-              </select>
-              <small className="hint">支持面内の非重複位置を探します。設備クリアランスや耐荷重の確認ではありません。</small>
-            </label>
           )}
           <label className="field">
             <span>カラー</span>

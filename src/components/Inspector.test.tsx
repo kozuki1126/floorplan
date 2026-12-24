@@ -55,6 +55,23 @@ describe('direct navigation to an overlapped support fixture', () => {
     expect(ui).toContain('支持面未設定（仮配置）');
     expect(ui).toContain('設備クリアランスや耐荷重の確認ではありません');
   });
+  it('keeps one editable support selector beside the authored support measurement',()=>{
+    for(const child of [stove,{...stove,supportFixtureId:undefined},{...stove,supportFixtureId:'missing'}]){
+      const ui=markup(child,[table,child]);
+      const measurement=ui.indexOf('aria-label="卓上支持寸法の確認"');
+      const selector=ui.indexOf('aria-label="設置先"');
+      expect(measurement).toBeGreaterThan(-1);
+      expect(selector).toBeGreaterThan(measurement);
+      expect(ui.slice(measurement,selector)).not.toContain('同面の卓上機器間測定');
+      expect(ui.match(/aria-label="設置先"/g)).toHaveLength(1);
+      expect(ui).toContain('aria-label="卓上設置先"');
+    }
+    const locked={...stove,locked:true};
+    for(const ui of [markup(locked,[table,locked]),markup(stove,fixtures,true)]){
+      expect(ui.match(/<select[^>]*aria-label="設置先"[^>]*>/)?.[0]).toContain('disabled');
+    }
+    expect(markup(table,fixtures)).not.toContain('aria-label="設置先"');
+  });
   it('exposes the available countertop explicitly in the catalog without changing selection',()=>{
     const ui=markup(stove,fixtures);
     expect(ui).toContain('aria-label="卓上設置先"');
