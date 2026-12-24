@@ -35,6 +35,7 @@ import { equipmentDrawingSvgBlob,equipmentDrawingPdfBlob } from '../lib/fixtureD
 import { buildEquipmentDrawingSvg } from '../lib/fixtureDrawingSvg';
 import { equipmentDrawingDxfBlob } from '../lib/fixtureDrawingDxf';
 import { equipmentDrawingDimensionDxfBlob } from '../lib/fixtureDrawingDxfDimension';
+import { BUSINESS_SAMPLE_CHOICES,resolveBusinessSampleSelection,loadBusinessSample } from '../lib/businessSampleLibrary';
 
 interface ExportPanelProps {
   readOnly?: boolean;
@@ -94,6 +95,11 @@ export function resolveEquipmentExportSelection(doc:FloorplanDocument,levelId:st
 
 export function ExportPanel({ readOnly = false, document: doc, activeLevelId, validation, requestGlb, requestThreePng, onImport }: ExportPanelProps) {
   const fileRef = useRef<HTMLInputElement>(null);
+  const [businessSampleId,setBusinessSampleId]=useState(BUSINESS_SAMPLE_CHOICES[0]?.id??'');
+  const [sampleBusy,setSampleBusy]=useState(false);
+  const sampleBusyRef=useRef(false);
+  const sampleChoice=resolveBusinessSampleSelection(businessSampleId);
+
   const [equipmentSelection,setEquipmentSelection] = useState({levelId:'',fixtureId:''});
   const [busy, setBusy] = useState<string | null>(null);
   const [message, setMessage] = useState<{ text: string; tone: 'success' | 'warning' | 'error' | 'neutral' } | null>(null);
@@ -302,6 +308,22 @@ export function ExportPanel({ readOnly = false, document: doc, activeLevelId, va
           }}
         />
         <p className="hint">floorplan v2 / 旧StoreDraft Studio形式のJSONに対応しています。</p>
+        <div className="business-sample-load">
+          <label className="field"><span>業態別設計サンプル</span>
+            <select aria-label="業態別設計サンプル" disabled={readOnly||sampleBusy} value={businessSampleId} onChange={e=>setBusinessSampleId(e.currentTarget.value)}>
+              {BUSINESS_SAMPLE_CHOICES.map(v=><option key={v.id} value={v.id}>{v.title}</option>)}
+            </select>
+          </label>
+          {sampleChoice&&<p className="hint">初期サンプル: {sampleChoice.footprintMm[0]/1000} × {sampleChoice.footprintMm[1]/1000} m／登録什器 {sampleChoice.fixtureCount} 件／未配置・要調査 {sampleChoice.gapCount} 件。未配置は設備や見積数量に含めません。</p>}
+          <button type="button" className="secondary wide" disabled={readOnly||sampleBusy||!sampleChoice} aria-label="選択中の業態サンプルを読み込む" onClick={async()=>{
+            if(sampleBusyRef.current||readOnly)return;sampleBusyRef.current=true;setSampleBusy(true);
+            try{const ok=await loadBusinessSample(businessSampleId,readOnly,onImport);setMessage(ok?{text:'業態サンプルを読み込みました',tone:'success'}:{text:'読み込みをキャンセルしました',tone:'neutral'});}
+            catch(error){setMessage({text:'サンプル読み込みに失敗: '+(error instanceof Error?error.message:String(error)),tone:'error'});}
+            finally{sampleBusyRef.current=false;setSampleBusy(false);}
+          }}>業態サンプルを読み込む</button>
+          <p className="hint">全体置換・元のUndo履歴は失われます。先にJSONやスナップショットを保存してください。法令・施工・実測未確認の設計例です。</p>
+        </div>
+
       </section>
       <section className="panel-block" aria-label="単体機器外形図（試作）">
         <h2>単体機器外形図（試作）</h2>

@@ -4133,3 +4133,13 @@ button.text-danger:disabled {
   .inspector .mehx-reference-fields { gap: 4px; }
   .inspector details.mehx-mobile-only > summary { min-height: 44px; box-sizing: border-box; }
 }
+
+/* Business sample loader and authored specification audit */
+.business-sample-load { display:grid; gap:8px; padding-top:12px; margin-top:10px; border-top:1px solid var(--border); }
+.inspector .business-specification-card { display:block; min-width:0; font-size:12px; overflow-wrap:anywhere; line-height:1.45; }
+.inspector .business-specification-card > summary { cursor:pointer; font-size:13px; font-weight:600; color:var(--text); }
+.inspector .business-specification-card[open] > *:not(summary) { display:block; margin-top:7px; }
+.inspector .business-specification-card[open] > .field { display:grid; gap:4px; }
+.inspector .business-spec-dimension { border-bottom:1px solid var(--border); padding-bottom:4px; }
+.inspector .business-spec-dimension small { display:block; color:var(--text-dim); }
+.inspector .business-specification-card input, .inspector .business-specification-card select { box-sizing:border-box; min-width:0; max-width:100%; }
