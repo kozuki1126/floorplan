@@ -36,7 +36,8 @@ describe('standalone equipment orthographic concept sheet',()=>{
    const base=doc(),r=buildEquipmentDrawingSvg(base,bs2.id);const moved=doc([{...bs2,x:999,y:-23,rotation:137}]);moved.updatedAt=base.updatedAt;moved.project.id=base.project.id;
    expect(buildEquipmentDrawingSvg(moved,bs2.id)).toEqual(r);
    for(const f of [{...bs2,width:1.25},{...bs2,shapeKey:undefined},{...bs2,placementMode:'wall' as const}]){
-    const root=parseSvg(buildEquipmentDrawingSvg(doc([f]),f.id));expect(find(root,'equipment-reference-lines')).toHaveLength(0);expect(find(root,'equipment-registered-envelope')).toHaveLength(3);expect(metadata(root).reference).toBeNull();expect(metadata(root).nominalSourceUrl).toContain('BS2-126N.pdf');
+    const raw=doc();raw.fixtures=[f]; // exercise the output gate without import/normalization clearing invalid authored links
+  const root=parseSvg(buildEquipmentDrawingSvg(raw,f.id));expect(find(root,'equipment-reference-lines')).toHaveLength(0);expect(find(root,'equipment-registered-envelope')).toHaveLength(3);expect(metadata(root).reference).toBeNull();expect(metadata(root).nominalSourceUrl).toContain('BS2-126N.pdf');
    }
    const resized=parseSvg(buildEquipmentDrawingSvg(doc([{...bs2,width:1.25}]),bs2.id));expect(resized.attributes['data-reference-status']).toBe('nominal-mismatch');
    const assigned=doc([{...bs2,fixtureTypeId:'assigned'}]);assigned.fixtureTypes=[{id:'assigned',name:'独自',width:1.2,depth:.6,height:.8,assetModelId:'custom-glb',frontClearance:0,sideClearance:0,utilities:[]}];expect(find(parseSvg(buildEquipmentDrawingSvg(assigned,bs2.id)),'equipment-reference-lines')).toHaveLength(0);
@@ -48,4 +49,31 @@ describe('standalone equipment orthographic concept sheet',()=>{
    expect(()=>buildEquipmentDrawingSvg(doc([bs2,bs2]),bs2.id)).toThrow();expect(()=>buildEquipmentDrawingSvg(doc(), 'missing')).toThrow();
    expect(()=>resolveEquipmentDrawingScale({width:1e12,depth:100,height:100})).toThrow();
  });
+});
+
+const lateral:Fixture={...bs2,id:'lateral-1',name:'61-830-39-2',kind:'shelf',manufacturer:'ストア・エキスプレス',model:'61-830-39-2',assetPresetId:'storeexpress-lateral-showcase-90-180',shapeKey:'lateral-glass-showcase-closed',width:.954,depth:.419,height:1.8,placementMode:'floor',phase:'new'};
+it('draws the exact closed lateral in three aligned 1:20 views, separating official interior/material facts from model-derived shelf/door/leg reference lines',()=>{
+ const d=doc([lateral]);const before=JSON.stringify(d);const root=parseSvg(buildEquipmentDrawingSvg(d,lateral.id));const m=metadata(root);
+ expect(m.scaleDenominator).toBe(20);expect(m.registeredDimensionsMm).toEqual({width:954,depth:419,height:1800});expect(m.manufacturerNominalDimensionsMm).toEqual(m.registeredDimensionsMm);
+ expect(m.manufacturerNominalDetailsMm).toEqual({interiorMm:{width:904,depth:369,height:1422},shelfMm:{width:898,depth:348,thickness:5,count:4},glassThicknessMm:{side:3,doorAndTop:5},backPanelMm:5,bottomPanelMm:12});
+ expect(m.reference.nearSha256).toBe('4b867f20384e4611899b4cbc6d66217d600c5bc9ece6114648d677019e8590c2');expect(m.reference.modelReferenceMm.shelfCentersFromFloorMm).toEqual([637.4,921.8,1206.2,1490.6]);expect(m.reference.kind).toContain('not manufacturer fixed');
+ const views=find(root,'equipment-view');expect(views.map(v=>v.attributes['data-view'])).toEqual(['top','front','right']);const outline=views.map(v=>find(v,'equipment-registered-envelope')[0]!);
+ expect(outline.map(e=>[val(e,'width'),val(e,'height')])).toEqual([[47.7,20.95],[47.7,90],[20.95,90]]);expect(val(outline[0]!,'x')).toBe(val(outline[1]!,'x'));expect(val(outline[1]!,'y')).toBe(val(outline[2]!,'y'));
+ const doors=find(views[1]!,'equipment-reference-lateral-door');expect(doors).toHaveLength(2);expect(doors.map(x=>[val(x,'width')*20,val(x,'height')*20])).toEqual([[462,1418],[462,1418]]);
+ expect(find(views[0]!,'equipment-reference-lateral-door-track')).toHaveLength(2);expect(find(views[2]!,'equipment-reference-lateral-door-track')).toHaveLength(2);
+ for(const [index,span] of [[1,898],[2,348]] as const){const shelves=find(views[index]!,'equipment-reference-lateral-shelf');expect(shelves).toHaveLength(4);for(const [i,s] of shelves.entries()){
+  expect((val(s,'x2')-val(s,'x1'))*20).toBeCloseTo(span,6);
+  expect((val(outline[index]!,'y')+val(outline[index]!,'height')-val(s,'y1'))*20).toBeCloseTo(m.reference.modelReferenceMm.shelfCentersFromFloorMm[i],6);
+ }}
+ expect(find(root,'equipment-reference-lateral-back')).toHaveLength(2);expect(find(root,'equipment-reference-lateral-foot')).toHaveLength(4);expect(find(root,'equipment-lateral-nominal-facts')).toHaveLength(1);
+ for(const view of views){const children=view.children;expect(children.at(-1)?.attributes['data-role']).toBe('equipment-registered-envelope');}
+ expect(JSON.stringify(d)).toBe(before);
+});
+it('never upgrades old shelf-glass, incorrect envelope, unsupported placement or assigned shapes into lateral reference geometry',()=>{
+ const controls:Fixture[]=[{...lateral,shapeKey:'shelf-glass'},{...lateral,width:1},{...lateral,height:undefined},{...lateral,kind:'custom'},{...lateral,placementMode:'surface'},{...lateral,phase:'demolish'},{...lateral,supportFixtureId:'wrong'},{...lateral,hostWallId:'wrong'},{...lateral,assetPresetId:undefined}];
+ for(const f of controls){if(f.height===undefined){expect(()=>buildEquipmentDrawingSvg(doc([f]),f.id)).toThrow('登録W/D/H');continue;}
+  const raw=doc();raw.fixtures=[f]; // exercise the output gate without import/normalization clearing invalid authored links
+  const root=parseSvg(buildEquipmentDrawingSvg(raw,f.id));expect(find(root,'equipment-reference-lines')).toHaveLength(0);expect(find(root,'equipment-lateral-nominal-facts')).toHaveLength(0);expect(metadata(root).reference).toBeNull();expect(find(root,'equipment-registered-envelope')).toHaveLength(3);
+ }
+ const assigned=doc([{...lateral,fixtureTypeId:'assigned'}]);assigned.fixtureTypes=[{id:'assigned',name:'独自',width:.954,depth:.419,height:1.8,assetModelId:'arbitrary',frontClearance:0,sideClearance:0,utilities:[]}];expect(metadata(parseSvg(buildEquipmentDrawingSvg(assigned,lateral.id))).reference).toBeNull();
 });

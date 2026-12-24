@@ -26,6 +26,7 @@ import { LengthInput } from './LengthInput';
 import { formatLengthInput, type LengthInputUnit } from '../lib/units';
 import { builtinManifestForPreset } from '../lib/builtinAssets';
 import { LATERAL_SHOWCASE_PRESET, type ShowcaseUpgradeStatus } from '../lib/lateralShowcaseUpgrade';
+import { modelStatusMm, type FixtureModelReferenceStatus } from '../lib/fixtureModelStatus';
 import { floorDuplicatePreviewSpan, floorDuplicatePreviewPolygons, parsePreciseFloorHeading, type FloorCoordinateTarget, type FloorPeerGapSide, type ExactFloorCenterResult } from '../lib/fixtureAutoPlacement';
 
 /** Plan-space thumbnail only. Never enters editor selection, history or exports. */
@@ -139,6 +140,7 @@ interface InspectorProps {
   onSurfaceFixtureCenterTransfer?: (childId:string,targetId:string)=>void;
   onApplyPreciseSurfaceHeading?: (fixtureId:string,rotation:number)=>void;
   showcaseUpgradeStatus?: ShowcaseUpgradeStatus|null;
+  modelReferenceStatus?: FixtureModelReferenceStatus|null;
   onUpgradeLateralShowcase?: (fixtureId:string)=>void;
   onSurfaceFixtureSideDuplicate?: (childId:string,side:SurfaceDuplicateSide,gapMm:number)=>void;
   onSurfaceFixtureLocalNudge?: (childId:string,axis:'x'|'y',millimeters:number)=>void;
@@ -199,6 +201,7 @@ export function Inspector({
   onSurfaceFixtureCenterTransfer: commitSurfaceFixtureCenterTransfer,
   onApplyPreciseSurfaceHeading: commitApplyPreciseSurfaceHeading,
   showcaseUpgradeStatus,
+  modelReferenceStatus,
   onUpgradeLateralShowcase: commitUpgradeLateralShowcase,
   onChangeFixtureWallHost: commitChangeFixtureWallHost,
   onChangeWallMountElevation: commitChangeWallMountElevation,
@@ -768,6 +771,21 @@ export function Inspector({
               </button>
             </div>
           </div>
+          {modelReferenceStatus&&<div className="property-fields" role="status" aria-label="実寸モデル参照と編集寸法">
+            <strong>{modelReferenceStatus.headline}</strong>
+            <span>{modelReferenceStatus.registration}</span>
+            {modelReferenceStatus.reference&&<small className="hint">寸法台帳：{modelReferenceStatus.reference}</small>}
+            {modelReferenceStatus.dimensions&&<>
+              <strong>{modelReferenceStatus.dimensions}</strong>
+              <small className="hint">登録 → 編集（差）／mm</small>
+              {modelReferenceStatus.rows.map(row=><div key={row.axis} data-model-dimension={row.axis} style={{display:'grid',gridTemplateColumns:'auto minmax(0,1fr)',columnGap:6,alignItems:'baseline',fontVariantNumeric:'tabular-nums'}}>
+                <span>{row.axis}</span><span style={{overflowWrap:'anywhere'}}>{modelStatusMm(row.registeredMm)} → {modelStatusMm(row.editedMm)}（{modelStatusMm(row.deltaMm,true)}）</span>
+              </div>)}
+            </>}
+            {modelReferenceStatus.shape&&<span>{modelReferenceStatus.shape}</span>}
+            <span>{modelReferenceStatus.placement}</span>
+            <small className="hint">登録情報と図面上の比較のみ。GLB本体の照合・現在の3D描画・現物・施工条件はここでは確認していません。</small>
+          </div>}
           {showcaseUpgradeStatus&&<div className="property-fields" role="status" aria-label="ラテラルショーケース専用モデル">
             <strong>{showcaseUpgradeStatus.status==='registered'?'専用実寸モデル登録済み':showcaseUpgradeStatus.status==='eligible'?'旧汎用形状から専用モデルへ':'専用モデル切替対象外'}</strong>
             <span>対応型番 61-830-39-2 ／ 原寸 954×419×1800 mm</span>

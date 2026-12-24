@@ -1,0 +1,128 @@
+import type { AssetModel, Ceiling, Fixture, FixtureTypeDefinition, Opening, Wall } from '../types';
+import { builtinAssetForPreset, builtinManifestForPreset, isReservedBuiltinStorageKey } from './builtinAssets';
+import type { VerifiedNativeAsset } from './verifiedImportRegistry';
+import { findAssetPreset, resolveAssetRenderProfile } from '../data/fixtureAssets';
+import { fixturePlacementMode, hasGroundedGeometricSupport, hasValidCeilingPanelHost, hasValidWallFixtureHost } from './fixturePlacement';
+
+interface ModelState { fixtures:Fixture[];fixtureTypes:FixtureTypeDefinition[];assets:AssetModel[] }
+interface PlacementContext {storeyHeight?:number;walls?:Wall[];ceilings?:Ceiling[];openings?:Opening[]}
+export type ModelDimensionRow={axis:'幅'|'奥行'|'高さ';registeredMm:number;editedMm:number|null;deltaMm:number|null};
+export type FixtureModelReferenceStatus={
+  headline:string;registration:string;dimensions:string|null;rows:ModelDimensionRow[];
+  placement:string;shape:string|null;reference:string|null;
+  /** Only a nonmutating comparison of registered metadata and authored design geometry. */
+  referenceConditionsMatch:boolean;
+  dimensionStatus:'exact'|'within-tolerance'|'mismatch'|'unknown'|'none';
+  registrationStatus:'matched'|'unassigned'|'external'|'invalid'|'none';
+};
+
+const contract=(m:VerifiedNativeAsset|null):m is VerifiedNativeAsset=>Boolean(m&&m.fidelity.dimensions==='manufacturer-listing-verified'&&m.coordinateSystem.anchor==='support-plane-centered');
+function exactBuiltinMetadata(asset:AssetModel):VerifiedNativeAsset|null {
+  // Parse only to locate a record; the exact immutable registered fields must all agree.
+  // A JSON token is not proof that bytes were decoded, authenticated or rendered.
+  const match=/^builtin:(.+)-(\d+\.\d+\.\d+)-(near|mid|far)-[0-9a-f]{12}$/.exec(asset.storageKey);
+  if(!match)return null;
+  const [,presetId,revision,lod]=match;
+  if(lod!=='near'&&lod!=='mid'&&lod!=='far')return null;
+  const expected=builtinAssetForPreset(presetId,lod,revision);
+  const manifest=builtinManifestForPreset(presetId,lod,revision);
+  return expected&&contract(manifest)&&asset.id===expected.id&&asset.storageKey===expected.storageKey
+    &&asset.mimeType===expected.mimeType&&asset.byteLength===expected.byteLength&&expected.byteLength===manifest.byteLength?manifest:null;
+}
+const mm=(value:number|undefined)=>typeof value==='number'&&Number.isFinite(value)?Number((value*1000).toFixed(6)):null;
+const delta=(a:number|null,b:number)=>a===null?null:Number((a-b).toFixed(6));
+
+export function inspectFixtureModelReference(fixture:Fixture,state:ModelState,context:PlacementContext={}):FixtureModelReferenceStatus|null {
+  if(!fixture.assetPresetId&&!fixture.fixtureTypeId)return null;
+  const typeMatches=fixture.fixtureTypeId?state.fixtureTypes.filter(t=>t.id===fixture.fixtureTypeId):[];
+  const type=typeMatches[0];const intended=fixture.assetPresetId?builtinManifestForPreset(fixture.assetPresetId):null;
+  const assetMatches=type?.assetModelId?state.assets.filter(a=>a.id===type.assetModelId):[];
+  const asset=assetMatches[0];
+  const linked=asset&&assetMatches.length===1&&!state.assets.some(a=>a!==asset&&a.storageKey===asset.storageKey)?exactBuiltinMetadata(asset):null;
+  const reference=linked&&(!fixture.assetPresetId||linked.presetId===fixture.assetPresetId)?linked:contract(intended)?intended:linked;
+  let registrationStatus:FixtureModelReferenceStatus['registrationStatus']='none';
+  let registration='個別内蔵実寸モデルなし';
+  if(fixture.fixtureTypeId&&typeMatches.length!==1) {
+    registrationStatus='invalid';registration='什器型の参照が未確認';
+  }else if(type?.assetModelId&&(!asset||assetMatches.length!==1)){
+    registrationStatus='invalid';registration='3Dモデル登録参照が欠損・重複';
+  }else if(asset){
+    if(asset.mimeType!=='model/gltf-binary'){registrationStatus='invalid';registration='3Dモデルと登録形式が不一致';}
+    else if(linked){
+      if(fixture.assetPresetId&&linked.presetId!==fixture.assetPresetId){
+        registrationStatus='invalid';registration='割当内蔵モデルとプリセットが不一致';
+      }else{
+        registrationStatus='matched';registration=fixture.assetPresetId?'内蔵GLBの登録参照一致':'内蔵GLB登録参照一致・対応プリセット未指定';
+      }
+    }else if(isReservedBuiltinStorageKey(asset.storageKey)){
+      registrationStatus='invalid';registration='内蔵GLBの登録情報が不一致';
+    }else{
+      registrationStatus='external';registration='外部GLB登録・実寸照合未実施';
+    }
+  }else if(reference){
+    registrationStatus='unassigned';registration='内蔵候補あり・GLB未割当';
+  }else if(!fixture.assetPresetId&&!type?.assetModelId){
+    // Do not add another card to every ordinary non-catalog fixture with a type.
+    return null;
+  }
+
+  const rows:ModelDimensionRow[]=reference?([
+    ['幅',reference.dimensionsMm.width,mm(fixture.width)],
+    ['奥行',reference.dimensionsMm.depth,mm(fixture.depth)],
+    ['高さ',reference.dimensionsMm.height,mm(fixture.height)],
+  ] as const).map(([axis,registeredMm,editedMm])=>({axis,registeredMm,editedMm,deltaMm:delta(editedMm,registeredMm)})):[];
+  let dimensionStatus:FixtureModelReferenceStatus['dimensionStatus']='none',dimensions:string|null=null;
+  if(reference){
+    if(rows.some(r=>r.editedMm===null||r.editedMm<=0)){dimensionStatus='unknown';dimensions='登録外形と編集寸法を照合できません';}
+    else if(rows.every(r=>Math.abs(r.deltaMm!)<=1e-6)){dimensionStatus='exact';dimensions='登録外形と編集寸法が一致';}
+    else if(rows.every(r=>Math.abs(r.deltaMm!)<=1+1e-9)){dimensionStatus='within-tolerance';dimensions='差あり・原寸表示の寸法許容範囲内（各軸1mm）';}
+    else{dimensionStatus='mismatch';dimensions='寸法不一致・原寸表示の寸法条件外';}
+  }
+
+  const mode=fixturePlacementMode(fixture);
+  const modeLabel={floor:'床',surface:'卓上',wall:'壁',ceiling:'天井'} as const;
+  let placement:string,placementMatch=false;
+  const finitePose=[fixture.x,fixture.y,fixture.rotation,fixture.width,fixture.depth].every(Number.isFinite)&&fixture.width>0&&fixture.depth>0;
+  if(fixture.phase==='demolish')placement='撤去フェーズ・表示参照条件外';
+  else if(!finitePose)placement='位置または外形が未確認';
+  else if(reference&&mode!==reference.placementMode)placement=`設置方式不一致（登録 ${modeLabel[reference.placementMode]}／編集 ${modeLabel[mode]}）`;
+  else if(mode==='surface'){
+    placementMatch=hasGroundedGeometricSupport(fixture,state.fixtures);
+    placement=placementMatch?'卓上支持面の図面上の幾何条件一致':'卓上支持面が未確認・原寸表示の支持条件外';
+  }else if(mode==='wall'){
+    placementMatch=context.storeyHeight!==undefined&&hasValidWallFixtureHost(fixture,context.walls??[],context.storeyHeight,context.ceilings,context.openings);
+    placement=placementMatch?'壁支持面の図面上の幾何条件一致':'壁支持面未確認・原寸表示の支持条件外';
+  }else if(mode==='ceiling'){
+    placementMatch=context.storeyHeight!==undefined&&hasValidCeilingPanelHost(fixture,context.storeyHeight,context.ceilings);
+    placement=placementMatch?'天井支持面の図面上の幾何条件一致':'天井支持面未確認・原寸表示の支持条件外';
+  }else{
+    placementMatch=!fixture.supportFixtureId&&!fixture.hostWallId;
+    placement=placementMatch?'床置き指定（現地設置は未確認）':'床置きと支持参照が不一致';
+  }
+
+  const expectedShape=fixture.assetPresetId?resolveAssetRenderProfile(fixture.assetPresetId)?.shapeKey:undefined;
+  const shapeMatch=reference?Boolean(expectedShape&&fixture.shapeKey===expectedShape):true;
+  let shape:string|null=null;
+  if(fixture.assetPresetId==='storeexpress-lateral-showcase-90-180'&&fixture.shapeKey==='shelf-glass'){
+    shape='旧汎用形状・専用形状への切替前';
+  } else if(expectedShape){
+    shape=shapeMatch?'専用形状参照が一致':'専用形状参照が不一致';
+  }else if(reference){
+    shape='対応する専用形状参照が未確認';
+  }
+  const referenceConditionsMatch=registrationStatus==='matched'&&Boolean(linked&&fixture.assetPresetId===linked.presetId)&&(dimensionStatus==='exact'||dimensionStatus==='within-tolerance')&&placementMatch&&shapeMatch;
+  const headline=referenceConditionsMatch?'原寸モデルの登録参照条件一致'
+    :registrationStatus==='unassigned'?'内蔵モデル未割当・寸法参照'
+    :registrationStatus==='external'?'外部GLB参照・実寸未照合'
+    :registrationStatus==='invalid'?'モデル登録参照の確認が必要'
+    :registrationStatus==='matched'?'原寸モデルの参照条件不一致'
+    :'個別実寸モデルなし';
+  const referenceName=reference?findAssetPreset(reference.presetId)?.model??reference.presetId:null;
+  return {headline,registration,dimensions,rows,placement,shape,reference:reference&&referenceName?`${referenceName} / v${reference.revision} ${reference.lod}`:null,referenceConditionsMatch,dimensionStatus,registrationStatus};
+}
+
+/** Human-readable mm; signed deltas are separate from the editable stored dimensions. */
+export function modelStatusMm(value:number|null,signed=false):string {
+  if(value===null)return '—';
+  const n=Number(value.toFixed(3));return signed&&n>0?`+${n}`:n<0?`−${Math.abs(n)}`:String(n);
+}

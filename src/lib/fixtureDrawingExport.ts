@@ -4,7 +4,7 @@ import { buildEquipmentDrawingSvg } from './fixtureDrawingSvg';
 import { parseSvg,renderSvgToContext,type SvgNode } from './svgCanvasRenderer';
 
 const PROFILE='a3-equipment-orthographic-preview';
-const nativeRoles=new Set(['equipment-paper-border','equipment-scale-segment','equipment-registered-envelope','equipment-reference-bowl','equipment-reference-fascia','equipment-reference-leg','equipment-reference-shelf','equipment-dimension-line','equipment-dimension-witness','equipment-dimension-tick','equipment-envelope-legend','equipment-reference-legend','equipment-title-block']);
+const nativeRoles=new Set(['equipment-paper-border','equipment-scale-segment','equipment-registered-envelope','equipment-reference-bowl','equipment-reference-fascia','equipment-reference-leg','equipment-reference-shelf','equipment-reference-lateral-top-glass','equipment-reference-lateral-door-track','equipment-reference-lateral-back','equipment-reference-lateral-door','equipment-reference-lateral-side-glass','equipment-reference-lateral-shelf','equipment-reference-lateral-deck','equipment-reference-lateral-leg','equipment-reference-lateral-foot','equipment-dimension-line','equipment-dimension-witness','equipment-dimension-tick','equipment-envelope-legend','equipment-reference-legend','equipment-title-block']);
 type RGB=[number,number,number];
 interface Paint {fill:RGB|null;stroke:RGB|null;strokeWidth:number;dash:number[];}
 interface NativeShape extends Paint {kind:'line'|'rect';x:number;y:number;w:number;h:number;rx:number;}

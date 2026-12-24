@@ -23,3 +23,16 @@ describe('separate equipment export contract',()=>{
   expect(()=>equipmentDrawingSvgBlob(d,'missing')).toThrow();await expect(equipmentDrawingPdfBlob({...d,fixtures:[{...fixture,height:undefined}]},fixture.id)).rejects.toThrow('登録W/D/H');
  });
 });
+
+it('keeps lateral reference line order and physical geometry native without touching the old BS2 contract',()=>{
+ const lateral:Fixture={...fixture,id:'lateral',name:'61-830-39-2',kind:'shelf',manufacturer:'ストア・エキスプレス',model:'61-830-39-2',assetPresetId:'storeexpress-lateral-showcase-90-180',shapeKey:'lateral-glass-showcase-closed',width:.954,depth:.419,height:1.8};
+ const d=makeDocument(createDefaultProject('retail'),[],[lateral,{...lateral,id:'old',shapeKey:'shelf-glass'},fixture],[]);
+ const comparison=splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,lateral.id));expect(comparison.labels.map(x=>x.text)).toEqual(['W 954','H 1800','D 419']);
+ expect(comparison.shapes.filter(x=>x.kind==='rect'&&x.strokeWidth===.45).map(x=>[x.w,x.h])).toEqual([[47.7,20.95],[47.7,90],[20.95,90]]);
+ expect(comparison.shapes.filter(x=>x.kind==='rect'&&x.w===23.1&&x.h===70.9)).toHaveLength(2);
+ const old=splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,'old'));expect(old.shapes.filter(x=>x.dash.length&&x.strokeWidth===.25)).toHaveLength(1); // legend only
+ expect(comparison.shapes.length-old.shapes.length).toBe(28); // all validated lateral paths
+ expect(find(comparison.rasterRoot,'equipment-lateral-nominal-facts')).toHaveLength(1);
+ const firstEnvelope=comparison.shapes.findIndex(x=>x.kind==='rect'&&x.strokeWidth===.45);expect(comparison.shapes.slice(3,firstEnvelope).every(x=>x.dash.length>0)).toBe(true);
+ const bs2=splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,fixture.id));expect(bs2.labels.map(x=>x.text)).toEqual(['W 1200','H 800','D 600']);expect(bs2.shapes.filter(x=>x.rx>0)).toHaveLength(2);
+});

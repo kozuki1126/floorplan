@@ -42,3 +42,10 @@ it('requires an explicit current-floor equipment selection and refuses missing h
   expect(resolveEquipmentExportSelection(d,'level_second',{levelId:'level_ground',fixtureId:'a'})).toMatchObject({enabled:false,equipment:undefined});
   expect(resolveEquipmentExportSelection(d,'level_second',{levelId:'level_second',fixtureId:'second'}).enabled).toBe(true);
 });
+
+it('permits exact and legacy lateral envelope output without treating old shape as an error or changing device selection',()=>{
+ const ref:Fixture={id:'lateral',name:'61-830-39-2',kind:'shelf',levelId:'level_ground',x:1,y:1,width:.954,depth:.419,height:1.8,rotation:30,assetPresetId:'storeexpress-lateral-showcase-90-180',shapeKey:'lateral-glass-showcase-closed',placementMode:'floor',color:'#222',locked:false};
+ const d=makeDocument(createDefaultProject('retail'),[],[ref,{...ref,id:'old',shapeKey:'shelf-glass'}],[]);const before=JSON.stringify(d);
+ for(const id of ['lateral','old']){const result=resolveEquipmentExportSelection(d,'level_ground',{levelId:'level_ground',fixtureId:id});expect(result.enabled).toBe(true);expect(result.equipment?.id).toBe(id);expect(result.error).toBeNull();}
+ expect(JSON.stringify(d)).toBe(before);
+});

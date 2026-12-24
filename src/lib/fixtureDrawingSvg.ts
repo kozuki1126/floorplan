@@ -10,6 +10,13 @@ const BS2_PRESET='maruzen-bs2-126n';
 const BS2_REVISION='0.1.1';
 const BS2_SHA='53d8110509d3d920663c99c653059435e277d8bb334e8db836542bd4794a1c4a';
 const BS2_SOURCE='https://www.maruzen-kitchen.co.jp/pdf/syouninzu/BS2-126N.pdf';
+const LATERAL_PRESET='storeexpress-lateral-showcase-90-180';
+const LATERAL_REVISION='0.1.2';
+const LATERAL_SHA='4b867f20384e4611899b4cbc6d66217d600c5bc9ece6114648d677019e8590c2';
+const LATERAL_SOURCE='https://www.store-express.com/shop/g/g61-830-39-2/';
+const LATERAL_NOMINAL_DETAILS=Object.freeze({interiorMm:{width:904,depth:369,height:1422},shelfMm:{width:898,depth:348,thickness:5,count:4},glassThicknessMm:{side:3,doorAndTop:5},backPanelMm:5,bottomPanelMm:12});
+// Original independently authored near v0.1.2, not a manufacturer part/assembly drawing.
+const LATERAL_MODEL_REFERENCE=Object.freeze({doorWidthMm:462,doorHeightMm:1418,doorCenterXFromLeftMm:[256,698],doorCenterDepthFromRearMm:[406.5,396.5],shelfCentersFromFloorMm:[637.4,921.8,1206.2,1490.6],legCentersFromLeftMm:[12.5,941.5],legCentersFromFrontMm:[12.5,406.5],legSectionMm:25,footPadDiameterMm:22,interiorBottomFromFloorMm:353});
 const esc=(s:string)=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&apos;');
 const n=(x:number)=>String(Number(x.toFixed(6)));
 const mm=(x:number)=>Number((x*1000).toFixed(6));
@@ -68,6 +75,49 @@ function bs2Reference(view:View,den:number):string{
   return `<g data-role="equipment-reference-lines" data-reference-source="independent-bs2-near-v0.1.1" fill="none" stroke="#64727b" stroke-width=".25" stroke-dasharray="1.5 1" stroke-linejoin="round">${features.join('')}</g>`;
 }
 
+/** Closed static lateral showcase, local original front +Z. Thin glass/panel
+ * features are center reference paths rather than doubled thickness lines at
+ * 1:20. Actual material thicknesses are catalog facts printed separately.
+ * Approximate door, shelf center heights and feet are explicitly model derived. */
+function lateralReference(view:View,den:number):string{
+  const X=(v:number)=>view.x+v/den,Y=(v:number)=>view.y+v/den;
+  const r=(role:string,x:number,y:number,w:number,h:number,extra='')=>rect(role,X(x),Y(y),w/den,h/den,extra);
+  const l=(role:string,x1:number,y1:number,x2:number,y2:number,extra='')=>line(role,X(x1),Y(y1),X(x2),Y(y2),extra);
+  const features:string[]=[];
+  if(view.name==='top'){
+    // Front is at the lower edge of top view, so the original +Z maps to +paper-Y.
+    features.push(r('equipment-reference-lateral-top-glass',25,25,904,369));
+    features.push(l('equipment-reference-lateral-door-track',25,406.5,487,406.5,' data-door-index="1"'));
+    features.push(l('equipment-reference-lateral-door-track',467,396.5,929,396.5,' data-door-index="2"'));
+    features.push(l('equipment-reference-lateral-back',25,22.5,929,22.5,' stroke="#30393e"'));
+  }else{
+    const isFront=view.name==='front',sideCenters=isFront?LATERAL_MODEL_REFERENCE.legCentersFromLeftMm:LATERAL_MODEL_REFERENCE.legCentersFromFrontMm;
+    if(isFront){
+      // Two independent closed glass panes; dimensions here are model-derived.
+      LATERAL_MODEL_REFERENCE.doorCenterXFromLeftMm.forEach((c,i)=>features.push(r('equipment-reference-lateral-door',c-231,27,462,1418,` data-door-index="${i+1}" data-model-width-mm="462" data-model-height-mm="1418"`)));
+    }else{
+      // Right elevation: original front is at the left edge. One side-glass
+      // outline and a single black rear centerline, not thickness dimensions.
+      features.push(r('equipment-reference-lateral-side-glass',25,25,369,1422));
+      features.push(l('equipment-reference-lateral-back',396.5,25,396.5,1447,' stroke="#30393e"'));
+      features.push(l('equipment-reference-lateral-door-track',12.5,27,12.5,1445,' data-door-index="1"'));
+      features.push(l('equipment-reference-lateral-door-track',22.5,27,22.5,1445,' data-door-index="2"'));
+    }
+    LATERAL_MODEL_REFERENCE.shelfCentersFromFloorMm.forEach((z,i)=>{
+      const yy=1800-z;
+      features.push(l('equipment-reference-lateral-shelf',isFront?28:35.5,yy,isFront?926:383.5,yy,` data-shelf-index="${i+1}" data-model-center-from-floor-mm="${n(z)}"`));
+    });
+    // Deck and lower exposed frame; projected front/right legs overlap two
+    // by two. Four axes/feet are preserved in the metadata, no door travel.
+    features.push(l('equipment-reference-lateral-deck',25,1447,isFront?929:394,1447));
+    for(const c of sideCenters){
+      features.push(l('equipment-reference-lateral-leg',c,1447,c,1788,' stroke="#30393e"'));
+      features.push(l('equipment-reference-lateral-foot',c-11,1794,c+11,1794,' stroke="#30393e"'));
+    }
+  }
+  return `<g data-role="equipment-reference-lines" data-reference-source="independent-lateral-near-v0.1.2" fill="none" stroke="#64727b" stroke-width=".25" stroke-dasharray="1.5 1" stroke-linejoin="round">${features.join('')}</g>`;
+}
+
 export function buildEquipmentDrawingSvg(doc:FloorplanDocument,fixtureId:string):string{
   const matches=doc.fixtures.filter(f=>f.id===fixtureId);
   if(matches.length!==1)throw new Error('対象機器を一意に特定できません');
@@ -76,12 +126,18 @@ export function buildEquipmentDrawingSvg(doc:FloorplanDocument,fixtureId:string)
   if(![f.width,f.depth,f.height].every(v=>typeof v==='number'&&Number.isFinite(v)&&v>0)||f.height===undefined)throw new Error('登録W/D/H寸法を確認してください');
   const d={width:mm(f.width),depth:mm(f.depth),height:mm(f.height)};
   const den=resolveEquipmentDrawingScale(d);
-  const manifest=f.assetPresetId===BS2_PRESET?verifiedNativeManifestForPreset(BS2_PRESET,'near',BS2_REVISION):null;
-  const knownNominal=manifest?.sha256===BS2_SHA?manifest.dimensionsMm:null;
+  const isLateral=f.assetPresetId===LATERAL_PRESET;
+  const manifest=f.assetPresetId===BS2_PRESET?verifiedNativeManifestForPreset(BS2_PRESET,'near',BS2_REVISION):isLateral?verifiedNativeManifestForPreset(LATERAL_PRESET,'near',LATERAL_REVISION):null;
+  const knownNominal=manifest?.sha256===(isLateral?LATERAL_SHA:BS2_SHA)?manifest.dimensionsMm:null;
   const matched=!!knownNominal&&(['width','depth','height'] as const).every(k=>Math.abs(d[k]-knownNominal[k])<=.00001);
   // Custom assigned geometry is not the authenticated built-in reference.
   const customAssigned=!!doc.fixtureTypes.find(t=>t.id===f.fixtureTypeId)?.assetModelId;
-  const reference=matched&&!customAssigned&&f.shapeKey==='sink-double-no-backguard'&&(f.placementMode===undefined||f.placementMode==='floor');
+  const floorReference=f.placementMode===undefined||f.placementMode==='floor';
+  const bs2=matched&&!isLateral&&!customAssigned&&f.shapeKey==='sink-double-no-backguard'&&floorReference;
+  // Exact new, closed, independently validated lateral shape only. In particular
+  // the old shelf-glass slot cannot acquire certified-looking geometry by ID alone.
+  const lateral=matched&&isLateral&&!customAssigned&&f.shapeKey==='lateral-glass-showcase-closed'&&f.kind==='shelf'&&floorReference&&f.phase!=='demolish'&&!f.supportFixtureId&&!f.hostWallId;
+  const reference=bs2||lateral;
   const status=knownNominal?(matched?(!reference?'custom-geometry-envelope-only':'nominal-match'):'nominal-mismatch'):'registered-envelope-only';
   const W=d.width/den,D=d.depth/den,H=d.height/den;
   const top:View={name:'top',x:42,y:50,w:W,h:D};
@@ -89,11 +145,13 @@ export function buildEquipmentDrawingSvg(doc:FloorplanDocument,fixtureId:string)
   const right:View={name:'right',x:42+W+52,y:front.y,w:D,h:H};
   const dimsTxt=`登録 W${n(d.width)} × D${n(d.depth)} × H${n(d.height)} mm`;
   const nominalTxt=knownNominal?`公称 W${knownNominal.width} × D${knownNominal.depth} × H${knownNominal.height} mm`:'公称寸法: 未確認';
-  const statusTxt=status==='nominal-mismatch'?'公称不一致・要確認 / 参考線なし':status==='custom-geometry-envelope-only'?'登録寸法一致 / カスタム形状・参考線なし':reference?'登録寸法と公称一致 / 独自モデル参考線':'登録包絡のみ / 外観参考未生成';
+  const statusTxt=status==='nominal-mismatch'?'公称不一致・要確認 / 参考線なし':status==='custom-geometry-envelope-only'?(isLateral?'公称寸法一致 / 旧・未確認形状 / 参考線なし':'登録寸法一致 / カスタム形状・参考線なし'):reference?'登録寸法と公称一致 / 独自モデル参考線':'登録包絡のみ / 外観参考未生成';
   const stableIdentity=`floorplan:${doc.project.id}:level:${f.levelId}:fixture:${f.id}:profile:${PROFILE}`;
-  const metadata={drawingProfile:PROFILE,conformityClaim:'not-certified',stableIdentity,projectId:doc.project.id,levelId:f.levelId,fixtureId:f.id,revision:doc.updatedAt,registeredDimensionsMm:d,manufacturerNominalDimensionsMm:knownNominal,nominalSourceUrl:knownNominal?BS2_SOURCE:null,status,scaleDenominator:den,projection:'orthographic-front-top-right-layout',frontDirection:'local front (not floorplan orientation)',reference:reference?{presetId:BS2_PRESET,revision:BS2_REVISION,nearSha256:BS2_SHA,sourceUrl:BS2_SOURCE,kind:'simplified independently verified model reference lines, not hidden lines',bowlOpeningMm:[545,460],bowlCenterXFromEnvelopeLeftMm:[312.5,887.5],bowlDepthMm:250}:null,name:f.name,manufacturer:f.manufacturer??null,model:f.model??null};
+  const metadata={drawingProfile:PROFILE,conformityClaim:'not-certified',stableIdentity,projectId:doc.project.id,levelId:f.levelId,fixtureId:f.id,revision:doc.updatedAt,registeredDimensionsMm:d,manufacturerNominalDimensionsMm:knownNominal,nominalSourceUrl:knownNominal?(isLateral?LATERAL_SOURCE:BS2_SOURCE):null,status,scaleDenominator:den,projection:'orthographic-front-top-right-layout',frontDirection:'local front (not floorplan orientation)',...(isLateral&&knownNominal?{manufacturerNominalDetailsMm:LATERAL_NOMINAL_DETAILS}:{}),reference:bs2?{presetId:BS2_PRESET,revision:BS2_REVISION,nearSha256:BS2_SHA,sourceUrl:BS2_SOURCE,kind:'simplified independently verified model reference lines, not hidden lines',bowlOpeningMm:[545,460],bowlCenterXFromEnvelopeLeftMm:[312.5,887.5],bowlDepthMm:250}:lateral?{presetId:LATERAL_PRESET,revision:LATERAL_REVISION,nearSha256:LATERAL_SHA,sourceUrl:LATERAL_SOURCE,kind:'simplified independently verified model reference lines, not hidden lines; model shelf heights/door dimensions/legs are not manufacturer fixed',modelReferenceMm:LATERAL_MODEL_REFERENCE}:null,name:f.name,manufacturer:f.manufacturer??null,model:f.model??null};
   const viewTitles={top:'上面（正面側＝下）',front:'正面',right:'右側面（正面側＝左）'};
-  const views=[top,front,right].map(v=>`<g data-role="equipment-view" data-view="${v.name}" data-envelope-width-mm="${n(v.w*den)}" data-envelope-height-mm="${n(v.h*den)}">${text(Math.min(v.x,350),v.y-5,viewTitles[v.name],' data-role="equipment-view-title" font-size="4" font-weight="bold"')}${reference?bs2Reference(v,den):''}${rect('equipment-registered-envelope',v.x,v.y,v.w,v.h,' fill="none" stroke="#222" stroke-width=".45"')}</g>`).join('');
+  const views=[top,front,right].map(v=>`<g data-role="equipment-view" data-view="${v.name}" data-envelope-width-mm="${n(v.w*den)}" data-envelope-height-mm="${n(v.h*den)}">${text(Math.min(v.x,350),v.y-5,viewTitles[v.name],' data-role="equipment-view-title" font-size="4" font-weight="bold"')}${bs2?bs2Reference(v,den):lateral?lateralReference(v,den):''}${rect('equipment-registered-envelope',v.x,v.y,v.w,v.h,' fill="none" stroke="#222" stroke-width=".45"')}</g>`).join('');
   const barMm=den*20,barX=366,barY=23;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${PAPER_W}mm" height="${PAPER_H}mm" viewBox="0 0 ${PAPER_W} ${PAPER_H}" font-family="sans-serif" data-drawing-profile="${PROFILE}" data-fixture-id="${esc(f.id)}" data-level-id="${esc(f.levelId)}" data-scale-denominator="${den}" data-conformity="not-certified" data-reference-status="${status}"><title>${esc(f.name)} 単体機器外形図（試作）</title><metadata>${esc(JSON.stringify(metadata))}</metadata><rect width="420" height="297" fill="#fff"/>${rect('equipment-paper-border',10,10,400,277,' fill="none" stroke="#222" stroke-width=".35"')}${text(20,19,'単体機器外形図（試作）',' font-size="6" font-weight="bold"')}${text(20,27,`機器 ${short([f.manufacturer,f.model].filter(Boolean).join(' ')||f.name,42)} / ID ${short(f.id,30)}`,' font-size="3.8"')}${text(20,34,`${dimsTxt}　|　${nominalTxt}`,' font-size="3.6"')}${text(210,41,statusTxt,` data-role="equipment-status" font-size="3.6" fill="${status==='nominal-mismatch'?'#8a4a00':'#475762'}"`)}<g data-role="equipment-scale-bar" data-length-mm="${barMm}">${text(barX,20,`1:${den} / A3 100%`,' font-size="3.2"')}${rect('equipment-scale-segment',barX,barY,10,2,' fill="#222" stroke="#222" stroke-width=".2"')}${rect('equipment-scale-segment',barX+10,barY,10,2,' fill="#fff" stroke="#222" stroke-width=".2"')}${text(barX,29,'0',' font-size="3.2"')}${text(barX+20,29,`${barMm}mm`,' text-anchor="end" font-size="3.2"')}</g>${views}${dimensionHorizontal('width',front,d.width)}${dimensionVertical(front,d.height)}${dimensionHorizontal('depth',right,d.depth)}<g data-role="equipment-legend">${line('equipment-envelope-legend',20,245,34,245,' stroke="#222" stroke-width=".45"')}${text(38,246,'実線：登録包絡（現物輪郭・加工図ではない）',' font-size="3.4"')}${line('equipment-reference-legend',180,245,194,245,' stroke="#64727b" stroke-width=".25" stroke-dasharray="1.5 1"')}${text(198,246,'破線：独自モデル外観参考（隠れ線ではない）',' font-size="3.4"')}</g>${reference?text(20,254,'BS2参考: 2槽口 各545×460mm、槽深250mm / 公称出典: 2018.8承認図 No07276（配管・加工・施工寸法なし）',' font-size="3.2"'):text(20,254,'部品寸法・材質・公差・接続・外観は未確認。建築内取付位置・FLは平面図／什器台帳参照。',' font-size="3.2"')}${text(20,262,`対象階 ${short(level.name,20)} / 取付座標・回転は別図 / 単位 mm / ${den===1?'実寸尺度':'縮尺 '+den+'分の1'}`,' font-size="3.4"')}${rect('equipment-title-block',10,269,400,18,' fill="none" stroke="#222" stroke-width=".35"')}${text(20,277,'機器単体の概念正投影・JIS B 0001 / Z 8315-2 参照候補・規格適合未認証',' font-size="3.2"')}${text(20,283,'加工・施工・申請用途不可。図示参考線は製造元承認図ではない。完全識別情報はSVG metadata。',' font-size="3.2"')}${text(400,277,`1:${den} / mm`,' text-anchor="end" font-size="3.2"')}</svg>`;
+  // Exact showcase fits the separate upper-right fact panel at its 1:20 scale.
+  const nominalDetails=lateral?`<g data-role="equipment-lateral-nominal-facts">${text(210,53,'メーカー公称（外形と内部寸法は別）',' font-size="4" font-weight="bold"')}${text(210,61,'内寸 W904 × D369 × H1422 mm',' font-size="3.6"')}${text(210,68,'ガラス棚 4枚 各898 × 348 × 5 mm',' font-size="3.6"')}${text(210,75,'側ガラス 3 / 扉・天板ガラス 5 mm',' font-size="3.6"')}${text(210,82,'背板 5 / 底板 12 mm',' font-size="3.6"')}${text(210,89,'扉寸法・棚高さ・脚位置は独自モデル参考',' font-size="3.3" fill="#475762"')}</g>`:'';
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${PAPER_W}mm" height="${PAPER_H}mm" viewBox="0 0 ${PAPER_W} ${PAPER_H}" font-family="sans-serif" data-drawing-profile="${PROFILE}" data-fixture-id="${esc(f.id)}" data-level-id="${esc(f.levelId)}" data-scale-denominator="${den}" data-conformity="not-certified" data-reference-status="${status}"><title>${esc(f.name)} 単体機器外形図（試作）</title><metadata>${esc(JSON.stringify(metadata))}</metadata><rect width="420" height="297" fill="#fff"/>${rect('equipment-paper-border',10,10,400,277,' fill="none" stroke="#222" stroke-width=".35"')}${text(20,19,'単体機器外形図（試作）',' font-size="6" font-weight="bold"')}${text(20,27,`機器 ${short([f.manufacturer,f.model].filter(Boolean).join(' ')||f.name,42)} / ID ${short(f.id,30)}`,' font-size="3.8"')}${text(20,34,`${dimsTxt}　|　${nominalTxt}`,' font-size="3.6"')}${text(210,41,statusTxt,` data-role="equipment-status" font-size="3.6" fill="${status==='nominal-mismatch'?'#8a4a00':'#475762'}"`)}<g data-role="equipment-scale-bar" data-length-mm="${barMm}">${text(barX,20,`1:${den} / A3 100%`,' font-size="3.2"')}${rect('equipment-scale-segment',barX,barY,10,2,' fill="#222" stroke="#222" stroke-width=".2"')}${rect('equipment-scale-segment',barX+10,barY,10,2,' fill="#fff" stroke="#222" stroke-width=".2"')}${text(barX,29,'0',' font-size="3.2"')}${text(barX+20,29,`${barMm}mm`,' text-anchor="end" font-size="3.2"')}</g>${nominalDetails}${views}${dimensionHorizontal('width',front,d.width)}${dimensionVertical(front,d.height)}${dimensionHorizontal('depth',right,d.depth)}<g data-role="equipment-legend">${line('equipment-envelope-legend',20,245,34,245,' stroke="#222" stroke-width=".45"')}${text(38,246,'実線：登録包絡（現物輪郭・加工図ではない）',' font-size="3.4"')}${line('equipment-reference-legend',180,245,194,245,' stroke="#64727b" stroke-width=".25" stroke-dasharray="1.5 1"')}${text(198,246,'破線：独自モデル外観参考（隠れ線ではない）',' font-size="3.4"')}</g>${bs2?text(20,254,'BS2参考: 2槽口 各545×460mm、槽深250mm / 公称出典: 2018.8承認図 No07276（配管・加工・施工寸法なし）',' font-size="3.2"'):lateral?text(20,254,'閉扉2枚・棚4段・黒背・四脚のモデル参考。製造元資料 61-830-39-2（錠・耐荷重・組立・施工未認証）',' font-size="3.2"'):text(20,254,'部品寸法・材質・公差・接続・外観は未確認。建築内取付位置・FLは平面図／什器台帳参照。',' font-size="3.2"')}${text(20,262,`対象階 ${short(level.name,20)} / 取付座標・回転は別図 / 単位 mm / ${den===1?'実寸尺度':'縮尺 '+den+'分の1'}`,' font-size="3.4"')}${rect('equipment-title-block',10,269,400,18,' fill="none" stroke="#222" stroke-width=".35"')}${text(20,277,'機器単体の概念正投影・JIS B 0001 / Z 8315-2 参照候補・規格適合未認証',' font-size="3.2"')}${text(20,283,'加工・施工・申請用途不可。図示参考線は製造元承認図ではない。完全識別情報はSVG metadata。',' font-size="3.2"')}${text(400,277,`1:${den} / mm`,' text-anchor="end" font-size="3.2"')}</svg>`;
 }

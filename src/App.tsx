@@ -36,6 +36,7 @@ import {
 import { validateAndStoreAssetFile } from './lib/assetValidation';
 import { builtinAssetForPreset, builtinManifestForPreset, isBuiltinAssetStorageKey } from './lib/builtinAssets';
 import { inspectLateralShowcaseUpgrade, planLateralShowcaseUpgrade } from './lib/lateralShowcaseUpgrade';
+import { inspectFixtureModelReference } from './lib/fixtureModelStatus';
 import { authenticateVerifiedNativeAsset, hasVerifiedNativeAssetByteLength, type VerifiedNativeAsset } from './lib/verifiedImportRegistry';
 import { fixtureHeight, fixturePlacementMode, applyFixturePatch, detachChildren, hasGroundedGeometricSupport, hasValidWallFixtureHost, isSupportFixture, isSurfacePlaceable, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureReferenceAlignment, type FloorFixtureReferenceDatum, planSurfaceFixtureEdgeAlignment, type SurfaceAlignMode, planSurfaceFixtureSideDuplicate, type SurfaceDuplicateSide, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, planPreciseSurfaceFixtureInPlaceRotation, planSupportedFixtureRotationGesture, planSurfaceFixtureLocalNudge, fixtureSupportPlane, placeFixtureOnSupport } from './lib/fixturePlacement';
 import { findFreeFixturePlacement, planExactFloorFixtureCenter, planExactFloorFixtureHeading, planStrictFloorFixtureWallGap, planStrictFloorFixturePeerGap, planStrictFloorFixtureDuplicate, planStrictFloorFixtureRepeatedDuplicate, type FloorPeerGapSide, planExactFloorFixtureProjectedCorner, type FloorCoordinateTarget, planPreciseFloorFixtureHeading, planPreciseSupportAssemblyHeading, planExactSupportAssemblyHeading, planExactSupportAssemblyCenter, type FixturePlacementContext, type FixturePlacementResult } from './lib/fixtureAutoPlacement';
@@ -642,6 +643,7 @@ export default function App() {
     : undefined;
   const selectedFixtureIsReadOnly = Boolean(selectedFixture && (workspaceReadOnly || selectedFixture.locked));
   const showcaseUpgradeStatus=selectedFixture?inspectLateralShowcaseUpgrade(history.present,selectedFixture.id,resolvedActiveLevelId):null;
+  const selectedModelReference=selectedFixture?inspectFixtureModelReference(selectedFixture,history.present,{storeyHeight:activeLevel?.height,walls:activeWalls,ceilings:activeCeilings,openings:activeOpenings}):null;
   const selectedFixtureAssetId = selectedFixture?.fixtureTypeId
     ? fixtureTypes.find((type) => type.id === selectedFixture.fixtureTypeId)?.assetModelId
     : undefined;
@@ -3179,6 +3181,7 @@ export default function App() {
                 onSurfaceFixtureCenterTransfer={handleSurfaceFixtureCenterTransfer}
                 onApplyPreciseSurfaceHeading={handleApplyPreciseSurfaceHeading}
                 showcaseUpgradeStatus={showcaseUpgradeStatus}
+                modelReferenceStatus={selectedModelReference}
                 onUpgradeLateralShowcase={handleUpgradeLateralShowcase}
                 onChangeFixtureWallHost={handleChangeFixtureWallHost}
                 onChangeWallMountElevation={handleChangeWallMountElevation}
