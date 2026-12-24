@@ -361,3 +361,13 @@ it('EPD0945C-M source inner H272 only, independent pane/waist and static OFF bar
   const c=parseSvg(buildEquipmentDrawingSvg(doc([control]),f.id));expect(metadata(c).reference).toBeNull();expect(find(c,'equipment-reference-lines')).toHaveLength(0);
  }
 });
+
+it('BYFP56D true room-facing underside, visible-only eight-mm envelope, hidden source facts not geometry',()=>{
+ const f:Fixture={...bs2,id:'byfp',name:'BYFP56D',kind:'aircon',manufacturer:'ダイキン工業',model:'BYFP56D フレッシュホワイト',assetPresetId:'daikin-byfp56d-visible8',shapeKey:'ceiling-cassette-compact-panel-visible',placementMode:'ceiling',width:.62,depth:.62,height:.008,phase:'new'};
+ const d=doc([f]),before=JSON.stringify(d),svg=buildEquipmentDrawingSvg(d,f.id),root=parseSvg(svg),m=metadata(root);
+ expect(m.scaleDenominator).toBe(5);expect(m.registeredDimensionsMm).toEqual({width:620,depth:620,height:8});expect(m.manufacturerNominalDetailsMm.visibleLipMm).toBe(8);expect(m.manufacturerNominalDetailsMm.wholeAssemblyReferenceMm).toBe(46);expect(m.manufacturerNominalDetailsMm.concealedBodyReferenceMm).toBe(575);expect(m.manufacturerNominalDetailsMm.ceilingOpeningReferenceMm).toEqual([585,595]);expect(m.manufacturerNominalDetailsMm.concealedAssemblyModeled).toBe(false);expect(m.topViewOrientation).toBe('room-facing-underside');expect(svg).toContain('下面（室内側）');expect(m.reference.nearSha256).toMatch(/^f49ff156/);
+ expect(find(root,'equipment-reference-byfp-intake')).toHaveLength(1);expect(find(root,'equipment-reference-byfp-outlet')).toHaveLength(4);expect(find(root,'equipment-reference-byfp-grille')).toHaveLength(8);expect(JSON.stringify(d)).toBe(before);
+ for(const control of [{...f,assetPresetId:'daikin-cassette-multiflow',shapeKey:'aircon-cassette' as const,manufacturer:'ダイキン',model:'大規模店舗用マルチフロー P40-P71相当',width:.71,depth:.78,height:.256},{...f,height:.046},{...f,placementMode:'floor' as const},{...f,fixtureTypeId:'unknown'}]){
+  const c=parseSvg(buildEquipmentDrawingSvg(doc([control]),f.id));expect(metadata(c).reference).toBeNull();expect(find(c,'equipment-reference-lines')).toHaveLength(0);
+ }
+});

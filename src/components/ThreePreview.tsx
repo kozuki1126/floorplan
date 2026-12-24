@@ -14,7 +14,7 @@ import { resolveAssetRenderProfile } from '../data/fixtureAssets';
 import { OBSTACLE_KINDS } from '../data/obstacles';
 import { pointInPolygon, shellPolygon, snapValue, zoneArea, zoneCentroid, zonePolygon } from '../lib/geometry';
 import { normalizeProjectFootprintV4, resolveFootprintSetV4 } from '../lib/projectFootprintV4';
-import { fixturePlacementBaseElevation, fixturePlacementMode, mshcRampNominal, isVedboWhiteReference, vedboWhiteNominal, isFosSingleReference, fosSingleNominal, isFrbc121ebClosedReference, frbc121ebClosedNominal, isTre3s120BgReference, tre3s120BgNominal, isBw126BgReference, bw126BgNominal, isFt90ClosedReference, ft90ClosedNominal, isH80OpenDrawerReference, h80OpenDrawerNominal, isEpdClosedReference, epdClosedNominal, isOkamura6hSingleReference, okamura6hSingleNominal, isBsm126rBgReference, bsm126rBgNominal, isMgtxNominalReference, mgtxNominal, isDaikinClosedReference, daikinClosedNominal, hasValidDaikinWallReference, isMehxClosedReference, mehxClosedNominal, isSarOpenGlassReference, sarOpenGlassNominal, isRftColdFreezerReference, rftColdFreezerNominal, isVisualOnlyQt300, qt300Nominal, hasValidQt300Support, isVisualOnlySsu1, ssu1Nominal, hasValidSsu1Support, isVisualOnlyQt30h, qt30hNominal, hasValidQt30hSupport, BILLY_PRESET_ID, isBillyAnchoringReference, isBillyKnownFamily, billyNominal, hasGroundedGeometricSupport, hasValidWallFixtureHost, hasValidCeilingPanelHost, XFX_LIGHT_PRESET_ID, isVisualOnlyXfxLight, xfxLightNominal, hasValidDirectCeilingReferenceHost, unconfirmedDirectCeilingReferenceIds } from '../lib/fixturePlacement';
+import { fixturePlacementBaseElevation, fixturePlacementMode, mshcRampNominal, isVedboWhiteReference, vedboWhiteNominal, isFosSingleReference, fosSingleNominal, isFrbc121ebClosedReference, frbc121ebClosedNominal, isTre3s120BgReference, tre3s120BgNominal, isBw126BgReference, bw126BgNominal, isFt90ClosedReference, ft90ClosedNominal, isH80OpenDrawerReference, h80OpenDrawerNominal, isEpdClosedReference, epdClosedNominal, isOkamura6hSingleReference, okamura6hSingleNominal, isBsm126rBgReference, bsm126rBgNominal, isMgtxNominalReference, mgtxNominal, isDaikinClosedReference, daikinClosedNominal, hasValidDaikinWallReference, isMehxClosedReference, mehxClosedNominal, isSarOpenGlassReference, sarOpenGlassNominal, isRftColdFreezerReference, rftColdFreezerNominal, isVisualOnlyQt300, qt300Nominal, hasValidQt300Support, isVisualOnlySsu1, ssu1Nominal, hasValidSsu1Support, isVisualOnlyQt30h, qt30hNominal, hasValidQt30hSupport, BILLY_PRESET_ID, isBillyAnchoringReference, isBillyKnownFamily, billyNominal, hasGroundedGeometricSupport, hasValidWallFixtureHost, hasValidCeilingPanelHost, BYFP_VISIBLE_PRESET_ID, isByfpVisibleReference, byfpVisibleNominal, XFX_LIGHT_PRESET_ID, isVisualOnlyXfxLight, xfxLightNominal, hasValidDirectCeilingReferenceHost, unconfirmedDirectCeilingReferenceIds } from '../lib/fixturePlacement';
 import { createGltfCompatibleMaterial, exportDrawableDataTexture } from '../lib/gltfMaterialCompatibility';
 import { deduplicateEmbeddedGlbImages } from '../lib/glbImageDedup';
 import { snapFixturePosition, snapRectPosition } from '../lib/magnetSnap';
@@ -2764,6 +2764,7 @@ const FAST_BUILTIN_PREVIEW_SPECS = Object.freeze([
   { presetId: 'toshibatec-ssu1-156-20deg', lod: 'far' as const, revision: '0.1.1', triangles: 216, draws: 4 },
   { presetId: 'toshibatec-qt30h-12-black-18deg', lod: 'far' as const, revision: '0.1.2', triangles: 216, draws: 4 },
   { presetId: BILLY_PRESET_ID, lod: 'far' as const, revision: '0.1.1', triangles: 132, draws: 2 },
+  { presetId: BYFP_VISIBLE_PRESET_ID, lod: 'far' as const, revision: '0.1.2', triangles: 400, draws: 2 },
   { presetId: XFX_LIGHT_PRESET_ID, lod: 'far' as const, revision: '0.1.1', triangles: 500, draws: 3 },
   { presetId: 'maruzen-mshc30se-ramp-reference', lod: 'far' as const, revision: '0.1.2', triangles: 444, draws: 4 },
   { presetId: 'teraoka-web3800p-g3-customer104', lod: 'far' as const, revision: '0.1.1', triangles: 88, draws: 4 },
@@ -2841,6 +2842,7 @@ export function planFastBuiltinFixtureImports(fixtures: Fixture[], fixtureTypes:
     const requests=candidates.flatMap(request=>{
       const {asset:selected,fixture}=request;
       const link=links.find(({asset:linked})=>!!selected&&selected.id===linked.id&&selected.storageKey===linked.storageKey&&selected.byteLength===linked.byteLength&&selected.mimeType===linked.mimeType);
+      if(isByfpVisibleReference(fixture)&&presetId!==BYFP_VISIBLE_PRESET_ID)return [];
       if(isVisualOnlyQt300(fixture)&&presetId!=='toshibatec-qt300-15-white-max419')return [];
       if(isVisualOnlySsu1(fixture)&&presetId!=='toshibatec-ssu1-156-20deg')return [];
       if(isVisualOnlyQt30h(fixture)&&presetId!=='toshibatec-qt30h-12-black-18deg')return [];
@@ -2916,6 +2918,7 @@ export function planFastBuiltinFixtureImports(fixtures: Fixture[], fixtureTypes:
       if(presetId==='maruzen-bs2-126n'&&knownMeasuredSanitaryProxy(fixture,fixtures)!=='sink-double-no-backguard')return [];
       if(presetId==='first-comabo-cm691-yellow-open'&&knownMeasuredSanitaryProxy(fixture,fixtures)!=='signage-digital-a-frame-open')return [];
       if(presetId==='mitsubishi-pl-zrp80ea-plp-p160ewf-panel'&&(!wallContext||!wallContext.levels.some(level=>level.id===fixture.levelId)||!hasValidCeilingPanelHost(fixture,levelHeight(wallContext.levels,fixture.levelId,wallContext.defaultStoreyHeight),wallContext.ceilings)))return [];
+      if(presetId===BYFP_VISIBLE_PRESET_ID&&(!wallContext||!byfpVisibleNominal(fixture)||!wallContext.levels.some(level=>level.id===fixture.levelId)||!hasValidDirectCeilingReferenceHost(fixture,levelHeight(wallContext.levels,fixture.levelId,wallContext.defaultStoreyHeight),wallContext.ceilings)))return [];
       if(presetId===XFX_LIGHT_PRESET_ID&&(!wallContext||!xfxLightNominal(fixture)||!wallContext.levels.some(level=>level.id===fixture.levelId)||!hasValidDirectCeilingReferenceHost(fixture,levelHeight(wallContext.levels,fixture.levelId,wallContext.defaultStoreyHeight),wallContext.ceilings)))return [];
       const allowed=pairedPos?options.filter(option=>option.spec.revision===link.revision):options;
       return allowed.length?[{request,options:allowed,cheap:[...allowed].sort((a,b)=>a.spec.triangles-b.spec.triangles||a.spec.draws-b.spec.draws||a.asset.byteLength-b.asset.byteLength)}]:[];
@@ -3395,7 +3398,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
   const allocatedStructuralSignature = allocatedStructuralSignatureRef.current;
   const fixtureGeometrySignature = useMemo(() => JSON.stringify(fixtures.map(fixture => {
     const { id, levelId, kind, width, depth, height, color, assetPresetId, shapeKey, fixtureTypeId, supportFixtureId, placementMode, wallMountBaseElevation }=fixture;
-    return { id, levelId, kind, width, depth, height, color, assetPresetId, shapeKey, fixtureTypeId, supportFixtureId, placementMode, wallMountBaseElevation, sanitaryProxy:knownMeasuredSanitaryProxy(fixture,fixtures), xfxNominal:isVisualOnlyXfxLight(fixture)?xfxLightNominal(fixture):undefined, qt300Nominal:isVisualOnlyQt300(fixture)?qt300Nominal(fixture):undefined, ssu1Nominal:isVisualOnlySsu1(fixture)?ssu1Nominal(fixture):undefined, qt30hNominal:isVisualOnlyQt30h(fixture)?qt30hNominal(fixture):undefined, billyNominal:isBillyKnownFamily(fixture)?billyNominal(fixture):undefined, rftNominal:isRftColdFreezerReference(fixture)?rftColdFreezerNominal(fixture):undefined, sarNominal:isSarOpenGlassReference(fixture)?sarOpenGlassNominal(fixture):undefined, daikinNominal:isDaikinClosedReference(fixture)?daikinClosedNominal(fixture):undefined, mehxNominal:isMehxClosedReference(fixture)?mehxClosedNominal(fixture):undefined, vedboNominal:isVedboWhiteReference(fixture)?vedboWhiteNominal(fixture):undefined, fosNominal:isFosSingleReference(fixture)?fosSingleNominal(fixture):undefined, frbcNominal:isFrbc121ebClosedReference(fixture)?frbc121ebClosedNominal(fixture):undefined, treNominal:isTre3s120BgReference(fixture)?tre3s120BgNominal(fixture):undefined, bwNominal:isBw126BgReference(fixture)?bw126BgNominal(fixture):undefined, ftNominal:isFt90ClosedReference(fixture)?ft90ClosedNominal(fixture):undefined, h80Nominal:isH80OpenDrawerReference(fixture)?h80OpenDrawerNominal(fixture):undefined, epdNominal:isEpdClosedReference(fixture)?epdClosedNominal(fixture):undefined, sixhNominal:isOkamura6hSingleReference(fixture)?okamura6hSingleNominal(fixture):undefined, bsmNominal:isBsm126rBgReference(fixture)?bsm126rBgNominal(fixture):undefined, mgtxNominal:isMgtxNominalReference(fixture)?mgtxNominal(fixture):undefined };
+    return { id, levelId, kind, width, depth, height, color, assetPresetId, shapeKey, fixtureTypeId, supportFixtureId, placementMode, wallMountBaseElevation, sanitaryProxy:knownMeasuredSanitaryProxy(fixture,fixtures), byfpNominal:isByfpVisibleReference(fixture)?byfpVisibleNominal(fixture):undefined, xfxNominal:isVisualOnlyXfxLight(fixture)?xfxLightNominal(fixture):undefined, qt300Nominal:isVisualOnlyQt300(fixture)?qt300Nominal(fixture):undefined, ssu1Nominal:isVisualOnlySsu1(fixture)?ssu1Nominal(fixture):undefined, qt30hNominal:isVisualOnlyQt30h(fixture)?qt30hNominal(fixture):undefined, billyNominal:isBillyKnownFamily(fixture)?billyNominal(fixture):undefined, rftNominal:isRftColdFreezerReference(fixture)?rftColdFreezerNominal(fixture):undefined, sarNominal:isSarOpenGlassReference(fixture)?sarOpenGlassNominal(fixture):undefined, daikinNominal:isDaikinClosedReference(fixture)?daikinClosedNominal(fixture):undefined, mehxNominal:isMehxClosedReference(fixture)?mehxClosedNominal(fixture):undefined, vedboNominal:isVedboWhiteReference(fixture)?vedboWhiteNominal(fixture):undefined, fosNominal:isFosSingleReference(fixture)?fosSingleNominal(fixture):undefined, frbcNominal:isFrbc121ebClosedReference(fixture)?frbc121ebClosedNominal(fixture):undefined, treNominal:isTre3s120BgReference(fixture)?tre3s120BgNominal(fixture):undefined, bwNominal:isBw126BgReference(fixture)?bw126BgNominal(fixture):undefined, ftNominal:isFt90ClosedReference(fixture)?ft90ClosedNominal(fixture):undefined, h80Nominal:isH80OpenDrawerReference(fixture)?h80OpenDrawerNominal(fixture):undefined, epdNominal:isEpdClosedReference(fixture)?epdClosedNominal(fixture):undefined, sixhNominal:isOkamura6hSingleReference(fixture)?okamura6hSingleNominal(fixture):undefined, bsmNominal:isBsm126rBgReference(fixture)?bsm126rBgNominal(fixture):undefined, mgtxNominal:isMgtxNominalReference(fixture)?mgtxNominal(fixture):undefined };
   })), [fixtures]);
   const keyboardSelections = useMemo(
     () => selectable3DEntities(activeLevelId, zones, fixtures, obstacles, walls, openings, ceilings, effectiveViewSettings.layers),
@@ -5232,7 +5235,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
   const fastBuiltinRefresh = fastBuiltinReady ? `${activeLevelId}:${fastBuiltinGeneration}` : '';
   const fastPlan=useMemo(()=>fastBuiltinReady?planFastBuiltinFixtureImports(fixtures,fixtureTypes,assets,activeLevelId,{walls,levels,ceilings,openings,defaultStoreyHeight:project.ceilingHeight}):null,[fastBuiltinReady,fixtures,fixtureTypes,assets,activeLevelId,walls,levels,ceilings,openings,project.ceilingHeight]);
   const wallImportHostSignature=useMemo(()=>allocatedSceneRenderingPolicy.intent==='viewing'?JSON.stringify(fixtures.filter(f=>fixturePlacementMode(f)==='wall'||f.assetPresetId==='mitsubishi-pl-zrp80ea-plp-p160ewf-panel').map(f=>[f.id,f.levelId,f.x,f.y,f.rotation,f.hostWallId,f.hostWallSide,f.wallMountBaseElevation])):'',[fixtures,allocatedSceneRenderingPolicy.intent]);
-  const xfxImportHostSignature=useMemo(()=>JSON.stringify(fixtures.filter(isVisualOnlyXfxLight).map(f=>[f.id,f.levelId,f.x,f.y,f.rotation,xfxLightNominal(f),f.hostWallId,f.hostWallSide,f.wallMountBaseElevation])),[fixtures]);
+  const xfxImportHostSignature=useMemo(()=>JSON.stringify(fixtures.filter(f=>isVisualOnlyXfxLight(f)||isByfpVisibleReference(f)).map(f=>[f.id,f.levelId,f.x,f.y,f.rotation,isByfpVisibleReference(f)?byfpVisibleNominal(f):xfxLightNominal(f),f.hostWallId,f.hostWallSide,f.wallMountBaseElevation])),[fixtures]);
   const qt300ImportSupportSignature=useMemo(()=>JSON.stringify(fixtures.filter(isVisualOnlyQt300).map(f=>[f.id,f.levelId,f.x,f.y,f.rotation,qt300Nominal(f),f.supportFixtureId,hasValidQt300Support(f,fixtures)])),[fixtures]);
   const ssu1ImportSupportSignature=useMemo(()=>JSON.stringify(fixtures.filter(isVisualOnlySsu1).map(f=>[f.id,f.levelId,f.x,f.y,f.rotation,ssu1Nominal(f),f.supportFixtureId,hasValidSsu1Support(f,fixtures)])),[fixtures]);
   const qt30hImportSupportSignature=useMemo(()=>JSON.stringify(fixtures.filter(isVisualOnlyQt30h).map(f=>[f.id,f.levelId,f.x,f.y,f.rotation,qt30hNominal(f),f.supportFixtureId,hasValidQt30hSupport(f,fixtures)])),[fixtures]);
@@ -13036,6 +13039,7 @@ function knownMeasuredSanitaryProxy(fixture:Fixture,fixtures:Fixture[]):Sanitary
   if(isBillyAnchoringReference(fixture)&&!billyNominal(fixture))return null;
   if(isRftColdFreezerReference(fixture)&&!rftColdFreezerNominal(fixture))return null;
   if(isSarOpenGlassReference(fixture)&&!sarOpenGlassNominal(fixture))return null;
+  if(isByfpVisibleReference(fixture))return null; // Exact static visible envelope until authenticated ceiling host.
   if(isDaikinClosedReference(fixture))return null; // Authored envelope until exact authenticated native host.
   if(isMehxClosedReference(fixture)&&!mehxClosedNominal(fixture))return null;
   if(isVedboWhiteReference(fixture)&&!vedboWhiteNominal(fixture))return null;
@@ -13123,10 +13127,10 @@ export function createFastFixtureBatch(
   root.userData = { fastFixtureBatchRoot: true };
   if (fixtures.length === 0) return root;
 
-  const measuredChairIds=new Set(fixtures.filter(f=>!isVisualOnlyQt300(f)&&!isVisualOnlySsu1(f)&&!isVisualOnlyQt30h(f)&&!isBillyAnchoringReference(f)&&!isRftColdFreezerReference(f)&&!isSarOpenGlassReference(f)&&!isDaikinClosedReference(f)&&!isMehxClosedReference(f)&&!isVedboWhiteReference(f)&&!isFosSingleReference(f)&&!isFrbc121ebClosedReference(f)&&!isTre3s120BgReference(f)&&!isBw126BgReference(f)&&!isFt90ClosedReference(f)&&!isH80OpenDrawerReference(f)&&!isEpdClosedReference(f)&&!isOkamura6hSingleReference(f)&&!isBsm126rBgReference(f)&&!isMgtxNominalReference(f)&&isKnownMeasuredChairProxy(f)).map(f=>f.id));
-  const measuredHighChairIds=new Set(fixtures.filter(f=>!isVisualOnlyQt300(f)&&!isVisualOnlySsu1(f)&&!isVisualOnlyQt30h(f)&&!isBillyAnchoringReference(f)&&!isRftColdFreezerReference(f)&&!isSarOpenGlassReference(f)&&!isDaikinClosedReference(f)&&!isMehxClosedReference(f)&&!isVedboWhiteReference(f)&&!isFosSingleReference(f)&&!isFrbc121ebClosedReference(f)&&!isTre3s120BgReference(f)&&!isBw126BgReference(f)&&!isFt90ClosedReference(f)&&!isH80OpenDrawerReference(f)&&!isEpdClosedReference(f)&&!isOkamura6hSingleReference(f)&&!isBsm126rBgReference(f)&&!isMgtxNominalReference(f)&&isKnownMeasuredHighChairProxy(f)).map(f=>f.id));
-  const measuredIceMakerIds=new Set(fixtures.filter(f=>!isVisualOnlyQt300(f)&&!isVisualOnlySsu1(f)&&!isVisualOnlyQt30h(f)&&!isBillyAnchoringReference(f)&&!isRftColdFreezerReference(f)&&!isSarOpenGlassReference(f)&&!isDaikinClosedReference(f)&&!isMehxClosedReference(f)&&!isVedboWhiteReference(f)&&!isFosSingleReference(f)&&!isFrbc121ebClosedReference(f)&&!isTre3s120BgReference(f)&&!isBw126BgReference(f)&&!isFt90ClosedReference(f)&&!isH80OpenDrawerReference(f)&&!isEpdClosedReference(f)&&!isOkamura6hSingleReference(f)&&!isBsm126rBgReference(f)&&!isMgtxNominalReference(f)&&isKnownMeasuredIceMakerProxy(f)).map(f=>f.id));
-  const measuredDishwasherIds=new Set(fixtures.filter(f=>!isVisualOnlyQt300(f)&&!isVisualOnlySsu1(f)&&!isVisualOnlyQt30h(f)&&!isBillyAnchoringReference(f)&&!isRftColdFreezerReference(f)&&!isSarOpenGlassReference(f)&&!isDaikinClosedReference(f)&&!isMehxClosedReference(f)&&!isVedboWhiteReference(f)&&!isFosSingleReference(f)&&!isFrbc121ebClosedReference(f)&&!isTre3s120BgReference(f)&&!isBw126BgReference(f)&&!isFt90ClosedReference(f)&&!isH80OpenDrawerReference(f)&&!isEpdClosedReference(f)&&!isOkamura6hSingleReference(f)&&!isBsm126rBgReference(f)&&!isMgtxNominalReference(f)&&isKnownMeasuredDishwasherProxy(f)).map(f=>f.id));
+  const measuredChairIds=new Set(fixtures.filter(f=>!isByfpVisibleReference(f)&&!isVisualOnlyQt300(f)&&!isVisualOnlySsu1(f)&&!isVisualOnlyQt30h(f)&&!isBillyAnchoringReference(f)&&!isRftColdFreezerReference(f)&&!isSarOpenGlassReference(f)&&!isDaikinClosedReference(f)&&!isMehxClosedReference(f)&&!isVedboWhiteReference(f)&&!isFosSingleReference(f)&&!isFrbc121ebClosedReference(f)&&!isTre3s120BgReference(f)&&!isBw126BgReference(f)&&!isFt90ClosedReference(f)&&!isH80OpenDrawerReference(f)&&!isEpdClosedReference(f)&&!isOkamura6hSingleReference(f)&&!isBsm126rBgReference(f)&&!isMgtxNominalReference(f)&&isKnownMeasuredChairProxy(f)).map(f=>f.id));
+  const measuredHighChairIds=new Set(fixtures.filter(f=>!isByfpVisibleReference(f)&&!isVisualOnlyQt300(f)&&!isVisualOnlySsu1(f)&&!isVisualOnlyQt30h(f)&&!isBillyAnchoringReference(f)&&!isRftColdFreezerReference(f)&&!isSarOpenGlassReference(f)&&!isDaikinClosedReference(f)&&!isMehxClosedReference(f)&&!isVedboWhiteReference(f)&&!isFosSingleReference(f)&&!isFrbc121ebClosedReference(f)&&!isTre3s120BgReference(f)&&!isBw126BgReference(f)&&!isFt90ClosedReference(f)&&!isH80OpenDrawerReference(f)&&!isEpdClosedReference(f)&&!isOkamura6hSingleReference(f)&&!isBsm126rBgReference(f)&&!isMgtxNominalReference(f)&&isKnownMeasuredHighChairProxy(f)).map(f=>f.id));
+  const measuredIceMakerIds=new Set(fixtures.filter(f=>!isByfpVisibleReference(f)&&!isVisualOnlyQt300(f)&&!isVisualOnlySsu1(f)&&!isVisualOnlyQt30h(f)&&!isBillyAnchoringReference(f)&&!isRftColdFreezerReference(f)&&!isSarOpenGlassReference(f)&&!isDaikinClosedReference(f)&&!isMehxClosedReference(f)&&!isVedboWhiteReference(f)&&!isFosSingleReference(f)&&!isFrbc121ebClosedReference(f)&&!isTre3s120BgReference(f)&&!isBw126BgReference(f)&&!isFt90ClosedReference(f)&&!isH80OpenDrawerReference(f)&&!isEpdClosedReference(f)&&!isOkamura6hSingleReference(f)&&!isBsm126rBgReference(f)&&!isMgtxNominalReference(f)&&isKnownMeasuredIceMakerProxy(f)).map(f=>f.id));
+  const measuredDishwasherIds=new Set(fixtures.filter(f=>!isByfpVisibleReference(f)&&!isVisualOnlyQt300(f)&&!isVisualOnlySsu1(f)&&!isVisualOnlyQt30h(f)&&!isBillyAnchoringReference(f)&&!isRftColdFreezerReference(f)&&!isSarOpenGlassReference(f)&&!isDaikinClosedReference(f)&&!isMehxClosedReference(f)&&!isVedboWhiteReference(f)&&!isFosSingleReference(f)&&!isFrbc121ebClosedReference(f)&&!isTre3s120BgReference(f)&&!isBw126BgReference(f)&&!isFt90ClosedReference(f)&&!isH80OpenDrawerReference(f)&&!isEpdClosedReference(f)&&!isOkamura6hSingleReference(f)&&!isBsm126rBgReference(f)&&!isMgtxNominalReference(f)&&isKnownMeasuredDishwasherProxy(f)).map(f=>f.id));
   const sanitary=new Map(fixtures.flatMap(f=>{const shape=knownMeasuredSanitaryProxy(f,fixtures);return shape?[[f.id,shape] as const]:[];}));
   const measured=(id:string)=>measuredChairIds.has(id)||measuredHighChairIds.has(id)||measuredIceMakerIds.has(id)||measuredDishwasherIds.has(id)||sanitary.has(id);
   const enriched = new Set(fixtures.filter(f => measured(f.id)||((f.kind==='table2'||f.kind==='table4'||f.kind==='counter'||f.kind==='chair') && !f.assetPresetId && !f.shapeKey))
@@ -13645,6 +13649,9 @@ function buildFixtureMesh(
     const body=boxMesh(w,h,d,material);body.position.y=h/2;add(body);return finish();
   }
   if(isMgtxNominalReference(fixture)&&!mgtxNominal(fixture)){
+    const body=boxMesh(w,h,d,material);body.position.y=h/2;add(body);return finish();
+  }
+  if(isByfpVisibleReference(fixture)){
     const body=boxMesh(w,h,d,material);body.position.y=h/2;add(body);return finish();
   }
   if(isDaikinClosedReference(fixture)){
@@ -18230,6 +18237,10 @@ export function updateRetainedFixtureTransforms(root: THREE.Group, fixtures: Fix
     const fixture=byId.get(child.userData.selectableId as string);
     return !fixture||!levels.some(level=>level.id===fixture.levelId)||!hasValidCeilingPanelHost(fixture,levelHeight(levels,fixture.levelId,project.ceilingHeight),ceilings);
   })()))return false;
+  if(root.children.some(child=>child.userData.importedAssetVerifiedPresetId===BYFP_VISIBLE_PRESET_ID&&(()=>{
+    const fixture=byId.get(child.userData.selectableId as string);
+    return !fixture||!byfpVisibleNominal(fixture)||!levels.some(level=>level.id===fixture.levelId)||!hasValidDirectCeilingReferenceHost(fixture,levelHeight(levels,fixture.levelId,project.ceilingHeight),ceilings);
+  })()))return false;
   if(root.children.some(child=>child.userData.importedAssetVerifiedPresetId===XFX_LIGHT_PRESET_ID&&(()=>{
     const fixture=byId.get(child.userData.selectableId as string);
     return !fixture||!xfxLightNominal(fixture)||!levels.some(level=>level.id===fixture.levelId)||!hasValidDirectCeilingReferenceHost(fixture,levelHeight(levels,fixture.levelId,project.ceilingHeight),ceilings);
@@ -18327,7 +18338,7 @@ export function updateRetainedFixtureTransforms(root: THREE.Group, fixtures: Fix
     );
     object.rotation.y = (-fixture.rotation * Math.PI) / 180;
     if (imported) {
-      const positionMm=(m:number)=>object.userData.importedAssetVerifiedPresetId==='toshibatec-ssu1-156-20deg'?Math.round(m*1e9)/1e6:Math.round(m*1000);
+      const positionMm=(m:number)=>(object.userData.importedAssetVerifiedPresetId==='toshibatec-ssu1-156-20deg'||object.userData.importedAssetVerifiedPresetId===BYFP_VISIBLE_PRESET_ID)?Math.round(m*1e9)/1e6:Math.round(m*1000);
       object.userData = {
         ...object.userData,
         levelId: fixture.levelId,
@@ -18337,6 +18348,7 @@ export function updateRetainedFixtureTransforms(root: THREE.Group, fixtures: Fix
         importedAssetRotationMilliDegrees: Math.round(fixture.rotation * 1_000),
         ...((object.userData.importedAssetVerifiedPresetId==='toshibatec-qt300-15-white-max419'||object.userData.importedAssetVerifiedPresetId==='toshibatec-qt30h-12-black-18deg'||object.userData.importedAssetVerifiedPresetId==='toshibatec-ssu1-156-20deg')?{importedAssetSurfaceSupportId:fixture.supportFixtureId}:{}),
         ...(object.userData.importedAssetVerifiedPresetId==='daikin-f40ztep-w-indoor-closed'?{importedAssetWallHostId:fixture.hostWallId,importedAssetWallHostSide:fixture.hostWallSide}:{}),
+        ...(object.userData.importedAssetVerifiedPresetId===BYFP_VISIBLE_PRESET_ID?{importedAssetDirectCeilingTopElevationMm:positionMm(placedBaseElevation+(fixture.height??.008))}:{}),
         ...(object.userData.importedAssetVerifiedPresetId===XFX_LIGHT_PRESET_ID?{importedAssetDirectCeilingTopElevationMm:Math.round((placedBaseElevation+(fixture.height??.05))*1000)}:{}),
       };
     }
@@ -18379,6 +18391,24 @@ export function attachImportedFixtureRootDeterministically(root: THREE.Group, im
 
 // Separate from GLB userData: an author-supplied extras field cannot grant admission.
 const verifiedNativeScenes = new WeakMap<THREE.Group, VerifiedNativeAsset>();
+
+function assertByfpVerifiedRoles(root:THREE.Group,lod:string):void{
+  const near=lod==='near',mid=lod==='mid';if(!near&&!mid&&lod!=='far')throw Error('BYFP exact LOD');
+  const roles=new Map<string,{triangles:number;rgb:number[];metal:number;rough:number}>([
+    ['Dark neutral shallow nonfunctional recess backing',{triangles:60,rgb:[.11,.12,.12],metal:0,rough:.70}],
+    ['Fresh white static visible resin panel and fixed flaps',{triangles:near?7740:mid?2268:340,rgb:[.82,.83,.81],metal:0,rough:.55}],
+  ]);if(near||mid)roles.set('Pale grey decorative grille frame and details',{triangles:24,rgb:[.70,.72,.70],metal:0,rough:.58});
+  root.traverse(object=>{
+    if(object instanceof THREE.Light)throw Error('BYFP static OFF only');
+    if(!(object instanceof THREE.Mesh))return;
+    const material=object.material;
+    if(Array.isArray(material)||!(material instanceof THREE.MeshStandardMaterial)||material instanceof THREE.MeshPhysicalMaterial||object instanceof THREE.SkinnedMesh||object instanceof THREE.InstancedMesh)throw Error('BYFP exact static role');
+    const role=roles.get(material.name),tri=(object.geometry.index?.count??object.geometry.getAttribute('position').count)/3;
+    if(!role||tri!==role.triangles||!role.rgb.every((v,i)=>Math.abs(v-material.color.toArray()[i])<1e-6)||Math.abs(material.roughness-role.rough)>1e-6||material.metalness!==role.metal||material.transparent||material.opacity!==1||material.side!==THREE.DoubleSide||!material.depthWrite||!material.depthTest||!material.colorWrite||material.alphaTest!==0||material.blending!==THREE.NormalBlending||material.vertexColors||object.geometry.getAttribute('color')||material.emissive.getHex()!==0||Object.values(material).some(v=>v instanceof THREE.Texture))throw Error('BYFP exact opaque nonemissive roles');
+    roles.delete(material.name);
+  });
+  if(roles.size!==0)throw Error('BYFP exact complete visible roles');
+}
 
 function assertEpdVerifiedGlass(mesh:THREE.Mesh, material:THREE.Material, lod:string):void{
   const near=lod==='near',mid=lod==='mid',color=mesh.geometry.getAttribute('color'),tri=(mesh.geometry.index?.count??mesh.geometry.getAttribute('position').count)/3;
@@ -18509,6 +18539,10 @@ export function createImportedFixtureRoot(
   const size = box.getSize(new THREE.Vector3());
   const targetHeight = fixture.height ?? type.height ?? 1;
   const verified = verifiedNativeScenes.get(source);
+  if((isByfpVisibleReference(fixture)||verified?.presetId===BYFP_VISIBLE_PRESET_ID)&&(verified?.presetId!==BYFP_VISIBLE_PRESET_ID||!byfpVisibleNominal(fixture)||!levels.some(level=>level.id===fixture.levelId)||!hasValidDirectCeilingReferenceHost(fixture,fixtureProject.ceilingHeight,ceilings))){
+    throw new Error('BYFP56D室内露出8mm専用原寸と同階天井面を確認できません。計測用プロキシを維持します。施工・気流・吊り支持は未認証です。');
+  }
+  if(verified?.presetId===BYFP_VISIBLE_PRESET_ID)assertByfpVerifiedRoles(object,verified.lod);
   if((isVisualOnlyXfxLight(fixture)||verified?.presetId===XFX_LIGHT_PRESET_ID)&&(verified?.presetId!==XFX_LIGHT_PRESET_ID||!xfxLightNominal(fixture)||!levels.some(level=>level.id===fixture.levelId)||!hasValidDirectCeilingReferenceHost(fixture,fixtureProject.ceilingHeight,ceilings))){
     throw new Error('天井直付照明の原寸・有効な同階天井面を確認できません。計測用プロキシを維持します。施工・配光条件は未認証です。');
   }
@@ -18609,7 +18643,7 @@ export function createImportedFixtureRoot(
   if(verified?.placementMode==='wall'&&(!levels.some(level=>level.id===fixture.levelId)||!hasValidWallFixtureHost(fixture,walls,fixtureProject.ceilingHeight,ceilings,openings))){
     throw new Error('壁掛け実寸GLBの有効な同階壁・背面接触・取付高さが確認できません。計測用プロキシを維持します。施工条件は未認証です。');
   }
-  if(verified?.placementMode==='ceiling'&&verified.presetId!==XFX_LIGHT_PRESET_ID&&(!levels.some(level=>level.id===fixture.levelId)||!hasValidCeilingPanelHost(fixture,fixtureProject.ceilingHeight,ceilings))){
+  if(verified?.placementMode==='ceiling'&&verified.presetId!==XFX_LIGHT_PRESET_ID&&verified.presetId!==BYFP_VISIBLE_PRESET_ID&&(!levels.some(level=>level.id===fixture.levelId)||!hasValidCeilingPanelHost(fixture,fixtureProject.ceilingHeight,ceilings))){
     throw new Error('天井パネル実寸GLBの有効な同階・同一面の天井支持範囲が確認できません。計測用プロキシを維持します。施工条件は未認証です。');
   }
   const scale = verified ? 1 : Math.min(
@@ -18664,9 +18698,9 @@ export function createImportedFixtureRoot(
   // Preserve the authenticated SS-U1 half-millimeter nominal / fractional support datum.
   // Measured Float32 bounds use 0.001 mm precision; authored values 0.000001 mm.
   // Historical integer metadata contract remains unchanged for every other asset.
-  const preciseSsu1=verified?.presetId==='toshibatec-ssu1-156-20deg';
-  const measuredMm=(m:number)=>preciseSsu1?Math.round(m*1e6)/1e3:Math.round(m*1000);
-  const authoredMm=(m:number)=>preciseSsu1?Math.round(m*1e9)/1e6:Math.round(m*1000);
+  const preciseMetadata=verified?.presetId==='toshibatec-ssu1-156-20deg'||verified?.presetId===BYFP_VISIBLE_PRESET_ID;
+  const measuredMm=(m:number)=>preciseMetadata?Math.round(m*1e6)/1e3:Math.round(m*1000);
+  const authoredMm=(m:number)=>preciseMetadata?Math.round(m*1e9)/1e6:Math.round(m*1000);
   importedRoot.userData = {
     selectableType: 'fixture',
     selectableId: fixture.id,
@@ -18713,7 +18747,7 @@ export function createImportedFixtureRoot(
       importedAssetAppearanceStatus: 'illustrative-unverified',
       ...(verified.presetId==='daikin-f40ztep-w-indoor-closed'?{importedAssetDeviceState:'off',importedAssetFlapState:'closed',importedAssetDimensionScope:'nominal-indoor-body-closed-d233',importedAssetInstalledReferenceDepthMm:235,importedAssetOpenReferenceDepthMm:414,importedAssetInstallationClearanceStatus:'unverified'}:{}),
       ...(verified.placementMode==='wall'?{importedAssetWallHostId:fixture.hostWallId,importedAssetWallHostSide:fixture.hostWallSide}:{}),
-      ...(verified.placementMode==='ceiling'&&verified.presetId!==XFX_LIGHT_PRESET_ID?{importedAssetCeilingPanelHostVerified:true,importedAssetCeilingPanelTopElevationMm:Math.round((placedBaseElevation+targetHeight)*1000)}:{}),
+      ...(verified.placementMode==='ceiling'&&verified.presetId!==XFX_LIGHT_PRESET_ID&&verified.presetId!==BYFP_VISIBLE_PRESET_ID?{importedAssetCeilingPanelHostVerified:true,importedAssetCeilingPanelTopElevationMm:Math.round((placedBaseElevation+targetHeight)*1000)}:{}),
       ...(verified.presetId==='ikea-vedbo-10417456-white'?{importedAssetDimensionScope:'nominal-table-only-rounded-splayed-reference',importedAssetSeatCountReference:0,importedAssetSupportLoadStatus:'unverified'}:{}),
       ...(verified.presetId==='rakudana-fos-900-470-1500-single-2shelf'?{importedAssetDimensionScope:'nominal-single-sided-two-shelf-reference',importedAssetDisplayState:'empty-single-sided-two-shelves-and-base',importedAssetReferenceStageMm:{width:880,depth:410,height:100},importedAssetReferenceShelvesMm:{width:875,depth:360,levels:[650,1200]},importedAssetShelfLevelStatus:'illustrative-adjustable-reference',importedAssetSupportLoadStatus:'unverified'}:{}),
       ...(verified.presetId==='fujimak-frbc121eb-closed'?{importedAssetDeviceState:'off',importedAssetDoorState:'closed',importedAssetDimensionScope:'nominal-handleless-split-closed',importedAssetMaintenancePanelSide:'left-native-front',importedAssetLoadingPanelSide:'right-native-front',importedAssetDecorativeGrilleRows:4,importedAssetThermalStatus:'unverified',importedAssetSupportLoadStatus:'unverified'}:{}),
@@ -18732,6 +18766,7 @@ export function createImportedFixtureRoot(
       ...(verified.presetId==='toshibatec-ssu1-156-20deg'?{importedAssetSurfaceSupportVerified:true,importedAssetSurfaceSupportId:fixture.supportFixtureId,importedAssetDeviceState:'off',importedAssetFixedDisplayTiltMilliDegrees:20000,importedAssetDimensionScope:'nominal-fixed-20-degree-portrait-without-optional-accessories',importedAssetReferenceBaseFootprintMm:{width:150,depth:200},importedAssetReferenceNominalEnvelopeMm:{width:237,depth:200,height:657.5},importedAssetSupportFootprintPolicy:'complete-projected-envelope',importedAssetSupportLoadStatus:'unverified'}:{}),
       ...(verified.presetId==='toshibatec-qt30h-12-black-18deg'?{importedAssetSurfaceSupportVerified:true,importedAssetSurfaceSupportId:fixture.supportFixtureId,importedAssetDeviceState:'off',importedAssetFixedDisplayTiltMilliDegrees:18000,importedAssetDimensionScope:'nominal-fixed-18-degree-without-reader-peripherals',importedAssetSupportLoadStatus:'unverified'}:{}),
       ...(verified.presetId===BILLY_PRESET_ID?{importedAssetWallAnchoringRequired:true,importedAssetWallAnchoringStatus:'unverified',importedAssetSupportLoadStatus:'unverified',importedAssetDisplayState:'empty-six-bay'}:{}),
+      ...(verified.presetId===BYFP_VISIBLE_PRESET_ID?{importedAssetDirectCeilingHostVerified:true,importedAssetDirectCeilingTopElevationMm:authoredMm(placedBaseElevation+targetHeight),importedAssetDeviceState:'off',importedAssetDimensionScope:'nominal-room-visible-lip-only',importedAssetReferenceVisibleOffsetMm:8,importedAssetHiddenBodyOmitted:true,importedAssetAirflowStatus:'unverified',importedAssetSupportLoadStatus:'unverified'}:{}),
       ...(verified.presetId===XFX_LIGHT_PRESET_ID?{importedAssetDirectCeilingHostVerified:true,importedAssetDirectCeilingTopElevationMm:Math.round((placedBaseElevation+targetHeight)*1000),importedAssetLightState:'off'}:{}),
     } : {}),
     importedAssetPlacementBaseElevationMm: authoredMm(placedBaseElevation),
@@ -19085,6 +19120,11 @@ export function prepareFastBuiltinPreview(root: THREE.Group, enableDarkFill=true
   const glassMeshes = new Set<THREE.Mesh>();
   const rtsGlass = spec.presetId === 'hoshizaki-rts120std' && spec.lod === 'far';
   const megColor = spec.presetId==='maruzen-meg066'&&spec.lod==='far';
+  const byfp=spec.presetId===BYFP_VISIBLE_PRESET_ID&&spec.lod==='far';
+  if(byfp){
+    if(manifest.sha256!=='1220abb7e60132abdb7a0acf048e24c53664e7c9541ff5ce803a37e450d7a093')throw Error('Fast built-in BYFP exact identity');
+    assertByfpVerifiedRoles(root,'far');
+  }
   const xfx=spec.presetId===XFX_LIGHT_PRESET_ID&&spec.lod==='far';
   const xfxRoles=new Map<string,{triangles:number;rgb:number[];metal:number;rough:number}>([
     ['Milky polycarbonate inactive diffuser',{triangles:40,rgb:[.89,.90,.88],metal:0,rough:.45}],
@@ -19379,6 +19419,7 @@ export function prepareFastBuiltinPreview(root: THREE.Group, enableDarkFill=true
     }
     meshes.push(object);
   });
+  if(byfp&&(draws!==2||renderTriangles!==400||sources.size!==2))throw Error('Fast built-in BYFP exact two opaque batches');
   if(xfx&&(xfxRoles.size!==0||draws!==3||renderTriangles!==500||sources.size!==3))throw Error('Fast built-in XFX three opaque batches');
   if(mshc&&(mshcRoles.size!==0||draws!==4||renderTriangles!==444||sources.size!==4))throw Error('Fast built-in MSHC four opaque batches');
   if(vedbo&&(draws!==2||renderTriangles!==348||sources.size!==2))throw Error('Fast built-in VEDBO two opaque batches');
@@ -19448,7 +19489,7 @@ export function prepareFastBuiltinPreview(root: THREE.Group, enableDarkFill=true
       });
       // A constant white emissive would wash out the black vertex-painted trim. The RGB
       // attribute participates in Lambert diffuse lighting, not emission.
-      if ((rtsGlass||megColor||lateralGlass) && source.vertexColors||daikin||nocria||webSpeeza||mshc||xfx||qt300||ssu1||qt30h||billy||rft||sar||mehx||vedbo||fos||frbc||tre||bw||ft||h80||sixh||bsm||mgtx||epd) material.emissive.setRGB(0,0,0);
+      if ((rtsGlass||megColor||lateralGlass) && source.vertexColors||daikin||nocria||webSpeeza||mshc||xfx||qt300||ssu1||qt30h||billy||rft||sar||mehx||vedbo||fos||frbc||tre||bw||ft||h80||sixh||bsm||mgtx||epd||byfp) material.emissive.setRGB(0,0,0);
       lit.set(source, material);
     }
     mesh.material = material; mesh.castShadow = false; mesh.receiveShadow = false;

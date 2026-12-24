@@ -1,0 +1,184 @@
+{
+  "assetId": "daikin-byfp56d-visible8",
+  "revision": "0.1.2",
+  "shapeKey": "ceiling-cassette-compact-panel-visible",
+  "maker": "ダイキン工業",
+  "model": "BYFP56D フレッシュホワイト",
+  "nominalMm": [
+    620,
+    620,
+    8
+  ],
+  "ceilingPlaneOffsetMm": 8,
+  "placementMode": "ceiling",
+  "supportSurface": false,
+  "visibleOnly": true,
+  "fidelity": {
+    "appearance": "Independent visible-only shallow 8mm room-facing lip, fresh white. Square lattice intake and four fixed outlet flaps decorative; opening sizes/locations and rib pattern independently approximate."
+  },
+  "sources": [
+    {
+      "url": "https://ec.daikinaircon.com/ecatalog/CP20015-2X/images/CP20015-2X038.pdf#page=1",
+      "facts": "2020 p38 FXYZP22/28/36/45/56DA standard BYFP56D fresh white N9.5, A underside 620×620, side section shows 8mm room-side lip between ceiling datum and lower face. Separate 46mm and hidden main 575 dimensions not part of model."
+    },
+    {
+      "url": "https://ec.daikinaircon.com/ecatalog/CP22187XXX/images/CP22187XXX036.pdf#page=1",
+      "facts": "2022 p36 FXYZP56EA drawing repeats BYFP56D exact 620×620 and 8mm visible lower lip. Ceiling opening585–595, hidden body575, separately shown 46; not modeled."
+    }
+  ],
+  "qaTargets": {
+    "lodTriangles": {
+      "near": 12000,
+      "mid": 3000,
+      "far": 500
+    }
+  },
+  "limits": [
+    "Visible-only reference 8mm (drawings), not whole panel assembly thickness. No hidden unit, optional sensors, filters, wires, ducts, airflow, moving vanes, electrical operation, installation, anchoring, safety or JIS certification. Requires separately verified ceiling host in app; no runtime claim.",
+    "Old daikin-cassette-multiflow generic remains independent. No source images, CAD, drawings, logos or copied textures."
+  ],
+  "dimensionsMm": {
+    "width": 620,
+    "depth": 620,
+    "height": 8
+  },
+  "manufacturer": "ダイキン工業",
+  "additionalArchiveProofs": {
+    "validation.json": "cc1def02cf232c5f3da44fa1c4c2cb510830dde974d94fc94e37b04797d21616",
+    "strict-validation.json": "419a16bc00cfd15003028e3ddba08f941132422655c0c8a99ab1d1eaad3706ee",
+    "geometry-validation.json": "9c566d4af6da33707819c74ba9b357ceec0ba2e33cffc007b36708a9c59dd939",
+    "outer-plane-overlap.json": "bd8d1ab7c67b701972af85186c9ba7ff012e3a33d62fd717336cc85c218de926",
+    "review-four.jpg": "c48318d1d3cb16f123fb10695c902a589de83d6d0813dca5e598cc002b0a6c12",
+    "near-mid-equality.json": "eac13c50366e3b365e78e1f3655badfdc65aaa8bb36f266af99e2df017f00927",
+    "near-mid-equality-v011-v012.json": "eac13c50366e3b365e78e1f3655badfdc65aaa8bb36f266af99e2df017f00927"
+  },
+  "presetManufacturer": "ダイキン工業",
+  "catalogContract": {
+    "presetId": "daikin-byfp56d-visible8",
+    "kind": "aircon",
+    "category": "hvac",
+    "shapeKey": "ceiling-cassette-compact-panel-visible",
+    "placementMode": "ceiling",
+    "exactRoomVisibleEnvelopeMm": [
+      620,
+      620,
+      8
+    ],
+    "visibleOnly": true,
+    "assemblyHeightReferenceMm": 46,
+    "hiddenBodyReferenceMm": 575,
+    "openingReferenceMm": [
+      585,
+      595
+    ],
+    "assemblyBodyAndOpeningNotModeled": true,
+    "ceilingHostRule": "one unique full authored same-level ceiling, exact identity and dims; visible lower FL=C−.008 upperFL=C",
+    "geometricOnly": true,
+    "supportSurface": false,
+    "ownSurfaceSupport": false,
+    "upperSupport": false,
+    "legacyPresetId": "daikin-cassette-multiflow",
+    "legacy710x780x256Unchanged": true
+  },
+  "sourceArchive": {
+    "path": "assets/pilots/daikin-byfp56d-visible8-v0.1.2-candidate.zip",
+    "bytes": 696392,
+    "sha256": "0e00d0afe75b75d233b2f8eb54346bd260f2d6f7522b26e201c18f92a529eafd",
+    "revision": "0.1.2"
+  },
+  "runtimeEvidence": {
+    "snapshotIndexSha256": "6109827670e58104e6a4f8d4ab72559990c5d40c90dbf505aaf841b8b7cc5632",
+    "sourceManifestBeforeAfterSha256": "4892534b68e355b513fe13041373411ccb9bbb293d01a7c95b8b453f393d0650",
+    "suiteSummary": "138/2205/0, docs167/0",
+    "renderer": {
+      "environment": "VM SwiftShader software WebGL only, not hardware GPU/actual HVAC/AAA",
+      "isolatedNative": 1,
+      "farTriangles": 400,
+      "farDraws": 2,
+      "farBytes": 24344,
+      "fullNative": 12,
+      "fullTriangles": 4570,
+      "fullDraws": 40,
+      "fullBytes": 302880,
+      "invalidNative": 0,
+      "rawChecks": "41/41 (17 isolated,18 full,6 invalid)",
+      "raw": "Near7824/3 and Far400/2 footprint620×620×8 exact scale1 and floor-relative C2700.5 lower2692.5/top2700.5, 576 cell and 552+552 rib rays,12+12 flap/gap,4 corners/9 ceiling interface. Only room-visible panel, no hidden body/light/texture/emission. Full12 allNear and prior protected EPD/SSU/TRE/BW/FT/H80/6H metadata. Invalid old catalog aircon-cassette9draw H275 approximate vs authored256 preserved; new nohost/partial/duplicate/H8.5/floor five exact inert boxes no light. Each JSON exact.",
+      "isolatedGlb": {
+        "bytes": 1200792,
+        "sha256": "1abd187f6d3a07e1db11d26e441bfe815d0961aaac7bd7fc6ba5822b10520480"
+      },
+      "fullGlb": {
+        "bytes": 10008260,
+        "sha256": "b2f81983dbfb9efc410bc675cb1c72be60764f8848a3eeb0a8a91f812b6c9f56"
+      },
+      "invalidGlb": {
+        "bytes": 1778860,
+        "sha256": "85f07a7dbb3405df73600911c886668efba1ace517e0d78b45e8d7f304325e91"
+      },
+      "harnessHolds": "First walkthrough harness tried hidden focus button, captured rendered native1 but no export; fixed harness, same immutable, rerun ISO final. First invalid harness wrongly gave old generic Mitsubishi panel shape instead of actual legacy Daikin aircon-cassette; first receipt/export/raw archived, corrected catalog scene only and rerun 6/6. No app source changes. No claim real airflow or optics.",
+      "limitations": "Fast shallow ceiling grid discernible in actual underside view but dark, decorative intake/outlet geometry approximate. No functional vanes, airflow, hidden body, opening, suspension, maintenance, electrical, physical installation, safety or HVAC certification."
+    },
+    "uiSummary": "27/27 combined staged actual; initial catalogue locator timeout and first main21/27 due 6 old generic phase absent normalized to new, explicit phase re-entry6/6 pass all fixtures byte exact. Exact room-visible620×620×8, C2700.5→2692.5 and raised C2800.5→2792.5 Undo, invalid nohost/partial/duplicate/conflict/.5mm overhang/otherlevel unknown FL, edited8.5 mismatch, old710/780/256 generic preserved, mobile/JSON. Valid8mm no false dimension error, unconfirmed host validation location link selects/halo, no inferred FL/no write.",
+    "drawingSummary": "A3 1:5 native37 paths/28 reference marks explicitly room-facing underside, exact W620 D620 H8, source-only assembly46/body575/opening585–595. Imported fractional C2400.5→FL2392.5–2400.5, invalid no numeric in CSV/SVG/DXF/A4. old and edited H46 generic24/ref0; prior Mitsubishi FL2360 and XFX2350 unchanged. R12 6 CAD audit0/fix0/true dimensions on re-save, arch m audit0, JSON exact. No formal JIS certification.",
+    "validationCorrection": "First build unused test import TS error preserved; then complete initial quiet2202 passed but independent QA discovered valid8mm would be misclassified by generic 20mm min threshold. Narrow exact byfpVisibleNominal exemption and BYFP-only targeted unconfirmed host warning without numeric fallback; explicit missing level fails closed. Targeted50 and final quiet2205 pass; older/generic limits and valid ceiling clearance unchanged.",
+    "ledgerRenderer": "ISO1/full12/invalid0 raw41/41, half-mm host FL exact, visible only and no actual hidden HVAC",
+    "proofFiles": [
+      {
+        "path": "evidence/aaa-20261224-2020/byfp-jis-crossformat-actual.zip",
+        "bytes": 189526,
+        "sha256": "144dd63ce15fd07a07df0e5fc83056eb060e45d718dcd4cd020c46c39ae06046"
+      },
+      {
+        "path": "evidence/aaa-20261224-2020/byfp-jis-native-pdf.zip",
+        "bytes": 397452,
+        "sha256": "8f173e118656136b00df4cee3ca2fa3dc97a28592de4f3ed5d4167c92363de90"
+      },
+      {
+        "path": "evidence/aaa-20261224-2020/byfp-jis-plan-a3-pdf.zip",
+        "bytes": 515518,
+        "sha256": "4ff628d2531dd7532499b25d175da7658b4a6756bf6d499cee979351331419f9"
+      },
+      {
+        "path": "evidence/aaa-20261224-2020/byfp-jis-schedule-a4-pdf.zip",
+        "bytes": 316569,
+        "sha256": "76717e85a4b4625fa26a844769922d2c0ce1a9ab5899b2e9c4d22721f92a7f9a"
+      },
+      {
+        "path": "evidence/aaa-20261224-2020/byfp-jis-legacy-pdf.zip",
+        "bytes": 305147,
+        "sha256": "de0d37c50beddc4be0e90cf2dd886a468b2dcf4de06a1d5c0a5e51ae70b68ae0"
+      },
+      {
+        "path": "evidence/aaa-20261224-2020/byfp-jis-edited-pdf.zip",
+        "bytes": 303489,
+        "sha256": "08bbb73df815270ea796c47a81c8bd0a7ded8dbd8f12c1a643d8200f2e7bf370"
+      },
+      {
+        "path": "evidence/aaa-20261224-2020/byfp56d-ui-final-actual.zip",
+        "bytes": 3588542,
+        "sha256": "f3a819a48a099bb3a7d45c5681182862427ea858400fbda397ccd96b0e5e9494"
+      },
+      {
+        "path": "evidence/aaa-20261224-2020/byfp-renderer-final-actual-compact.zip",
+        "bytes": 307041,
+        "sha256": "ffa0824c7569e3a3e8211ce3f9170c4ba9b188b19cfc9bec31513678f47964a9"
+      }
+    ],
+    "suiteLog": {
+      "path": "evidence/aaa-20261224-2020/full-suite-final.log",
+      "bytes": 521,
+      "sha256": "837f6b6e8dc1a0374a194e3da297260ebace4b266249a6ae637e2595054aaaeb"
+    },
+    "initialBuildHold": {
+      "path": "evidence/aaa-20261224-2020/full-build-first-unused-test-import-HOLD.log",
+      "bytes": 343,
+      "sha256": "7278681b6d3886ee7c952a01402747f50fe6a2cd07b664e517277deb7b232739"
+    },
+    "initialCoverageGap": {
+      "path": "evidence/aaa-20261224-2020/first-suite-before-8mm-validation-correction.log",
+      "bytes": 520,
+      "sha256": "cc88aca63017a7d99e419525ee1bf3b1dd295b19842f0cd9710ceccdc22f4206"
+    }
+  },
+  "release": "not released"
+}

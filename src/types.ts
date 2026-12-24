@@ -409,6 +409,7 @@ export type FixtureShapeKey =
   | 'toilet-tankless-closed'
   | 'chair-counter-high'
   | 'aircon-cassette-panel'
+  | 'ceiling-cassette-compact-panel-visible'
   | 'ice-maker-undercounter'
   | 'microwave-counter'
   | 'dishwasher-undercounter'

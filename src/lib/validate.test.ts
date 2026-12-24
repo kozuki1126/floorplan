@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { autoGenerateFixtures, createFixture } from '../data/fixtures';
+import { createFixtureFromPreset, findAssetPreset } from '../data/fixtureAssets';
 import { createObstacle } from '../data/obstacles';
 import { createDefaultProject, generateZones } from '../data/templates';
 import { createCeiling, createDefaultLevel, createOpening, createWall } from '../data/architecture';
@@ -1095,5 +1096,46 @@ describe('multi-level validation', () => {
     expect(result.issues).toContainEqual(expect.objectContaining({ targetId: gapZone.id, message: expect.stringContaining('区画からはみ出') }));
     expect(result.issues).toContainEqual(expect.objectContaining({ targetId: courtyardFixture.id, message: expect.stringContaining('区画からはみ出') }));
     expect(result.issues).toContainEqual(expect.objectContaining({ targetId: courtyardObstacle.id, ruleId: 'geometry.obstacle.outside-shell' }));
+  });
+});
+
+
+describe('BYFP56D exact visible thickness validation',()=>{
+  const project=createDefaultProject('retail');
+  const exact:Fixture={...createFixtureFromPreset(findAssetPreset('daikin-byfp56d-visible8')!,2,2),id:'byfp-valid',rotation:0,phase:'new'};
+  const level:Level={id:exact.levelId,name:'1F',elevation:0,height:3.2,locked:false};
+  const host={...createCeiling(project),id:'host',levelId:exact.levelId,x:0,y:0,width:5,depth:5,elevation:2.7005,thickness:.08,locked:false};
+  const invalid=(fixture:Fixture,ceilings:typeof host[])=>validate(project,[],[fixture],[],{levels:[level],ceilings}).issues.some(issue=>issue.ruleId==='geometry.fixture.invalid-dimensions'&&issue.targetId===fixture.id);
+  it('admits the exact registered 620×620×8mm dimension even when authored ceiling is absent or invalid',()=>{
+    expect(exact.height).toBe(.008);
+    for(const ceilings of [[host],[],[{...host,width:.1}], [{...host,levelId:'other'}]])expect(invalid(exact,ceilings)).toBe(false);
+  });
+  it('links BYFP-only unconfirmed host warning to the selected fixture, without estimated FL',()=>{
+    const check=(fixture:Fixture,ceilings:typeof host[])=>validate(project,[],[fixture],[],{levels:[level],ceilings}).issues;
+    const warnings=(fixture:Fixture,ceilings:typeof host[])=>check(fixture,ceilings).filter(i=>i.ruleId==='equipment.byfp.ceiling-host-unconfirmed');
+    expect(warnings(exact,[host])).toHaveLength(0);
+    for(const hosts of [[],[{...host,width:.1}],[host,{...host,id:'duplicate'}],[{...host,levelId:'other'}],[host,{...host,id:'conflict',elevation:2.5}],[{...host,elevation:.5,thickness:0}]] ){
+      const w=warnings(exact,hosts);expect(w).toHaveLength(1);
+      expect(w[0]).toMatchObject({severity:'warn',targetId:exact.id,targetType:'fixture',levelId:exact.levelId,category:'equipment'});
+      expect(w[0].message).toContain('FL未確認・仮表示');
+      expect(check(exact,hosts).some(i=>i.ruleId==='geometry.fixture.ceiling-clearance')).toBe(false);
+    }
+    expect(warnings({...exact,placementMode:'floor'},[host])).toHaveLength(1);
+    const missingLevel=validate(project,[],[exact],[],{levels:[{...level,id:'other'}],ceilings:[host]}).issues;
+    expect(missingLevel).toContainEqual(expect.objectContaining({ruleId:'equipment.byfp.ceiling-host-unconfirmed',targetId:exact.id,levelId:exact.levelId}));
+    expect(warnings({...exact,height:.0085},[host])).toHaveLength(1);
+    expect(warnings({...exact,phase:'demolish'},[])).toHaveLength(0);
+    const legacy=createFixtureFromPreset(findAssetPreset('daikin-cassette-multiflow')!,2,2);
+    expect(warnings(legacy,[])).toHaveLength(0);
+    expect(warnings(exact,[{...host,elevation:1.9}])).toHaveLength(0);
+    expect(check(exact,[{...host,elevation:1.9}]).some(i=>i.ruleId==='geometry.fixture.ceiling-clearance')).toBe(true);
+  });
+  it('does not exempt edited or spoofed thin references, or unrelated geometry',()=>{
+    for(const patch of [{width:.6205},{depth:.6205},{height:.0085},{height:.0075},{manufacturer:'other'},{model:'other'},{shapeKey:'aircon-cassette'},{assetPresetId:'daikin-cassette-multiflow'},{placementMode:'floor'},{kind:'custom'}])expect(invalid({...exact,...patch} as Fixture, [host])).toBe(true);
+    const generic:Fixture={...createFixture('custom',2,2),id:'generic',width:.62,depth:.62,height:.008};
+    expect(invalid(generic,[host])).toBe(true);
+    expect(invalid({...generic,height:.019999},[host])).toBe(true);
+    expect(invalid({...generic,height:.02},[host])).toBe(false);
+    expect(invalid({...generic,height:.02,width:.019999},[host])).toBe(true);
   });
 });

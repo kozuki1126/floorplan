@@ -1641,3 +1641,15 @@ it('EPD0945C-M exact source interior H272 with closed static OFF reference acros
  const svg=await (await svgBlob(d)).text();expect(svg).toContain('data-epd-reference-status="valid"');expect(svg).toContain('data-epd-reference-status="needs-review"');
  const raw=await dxfBlob(d).text();expect(raw).toContain('EPD_DISPLAY_INNER_H_MM=272');expect(raw).toContain('EPD_DISPLAY_INNER_W_D=UNVERIFIED');expect(raw).toContain('EPD_LIGHT_STATE=OFF_REFERENCE');expect(raw).toContain('EPD_TOP_SUPPORT=UNVERIFIED');expect(JSON.stringify(d)).toBe(before);
 });
+
+it('BYFP56D exact C−8..C direct ceiling FL with fractional host, invalid unknown, old generic unaffected',async()=>{
+ const d=makeDocument(createDefaultProject('retail'),[],[],[]),level=d.levels[0]!;
+ const f:Fixture={id:'byfp',name:'BYFP56D',kind:'aircon',manufacturer:'ダイキン工業',model:'BYFP56D フレッシュホワイト',assetPresetId:'daikin-byfp56d-visible8',shapeKey:'ceiling-cassette-compact-panel-visible',levelId:level.id,x:1,y:1,width:.62,depth:.62,height:.008,rotation:30,color:'#fff',locked:false,placementMode:'ceiling'};
+ const host:Ceiling={id:'host-byfp',name:'天井',levelId:level.id,x:0,y:0,width:3,depth:3,elevation:2.4005,thickness:.08,locked:false};
+ d.fixtures=[f,{...f,id:'invalid',x:4},{...f,id:'wrong-mode',placementMode:'floor',x:6},{...f,id:'legacy',assetPresetId:'daikin-cassette-multiflow',shapeKey:'aircon-cassette',manufacturer:'ダイキン',model:'大規模店舗用マルチフロー P40-P71相当',width:.71,depth:.78,height:.256,x:8}];d.ceilings=[host];const before=JSON.stringify(d),a=equipmentScheduleEntries(d);
+ expect(a[0]!.lines[5]).toContain('FL+2392.5mm（参考下端） / FL上端2400.5mm');expect(a[0]!.mountNeedsReview).toBe(false);expect(a[1]!.mountNeedsReview).toBe(true);expect(a[2]!.mountNeedsReview).toBe(true);
+ const csv=(await fixturesCsvBlob(d).text()).replace(/^\uFEFF/,'').split('\r\n').map(l=>l.split(',')),i=(name:string)=>csv[0]!.indexOf(name);
+ expect(csv[1]![i('FL下端参考(mm)')]).toBe('2392.5');expect(csv[2]![i('FL下端参考(mm)')]).toBe('');expect(csv[3]![i('FL下端参考(mm)')]).toBe('');expect(csv[4]![i('FL下端参考(mm)')]).toBe('');expect(csv[1]![i('XY位置基準')]).toContain('BYFP56D室内露出8mm資料・隠蔽未モデル');expect(csv[2]![i('XY位置基準')]).toContain('天井面未確認');
+ const svg=await (await svgBlob(d)).text();expect(svg).toContain('data-byfp-reference-fl-top-mm="2400.5"');expect(svg).toContain('data-ceiling-host-status="valid" data-reference-fl-base-mm="2392.5"');
+ const raw=await dxfBlob(d).text();expect(raw).toContain('FL_BASE_MM=2392.5');expect(raw).toContain('BYFP_FL_TOP_MM=2400.5');expect(raw).toContain('FL_BASE_MM=UNKNOWN');expect(raw).toContain('BYFP_FL_TOP_MM=UNKNOWN');expect(raw).toContain('BYFP_CONCEALED_MODELED=NO');expect(JSON.stringify(d)).toBe(before);
+});

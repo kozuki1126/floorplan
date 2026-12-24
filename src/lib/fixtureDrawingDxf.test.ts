@@ -248,3 +248,11 @@ it('EPD0945C-M closed DXF exact envelope and source interior H272, no certified 
  expect(shapes(all,'equipment-reference-epd-rear-pane','top')).toHaveLength(2);expect(shapes(all,'equipment-reference-epd-stage','top')).toHaveLength(4);expect(raw).toContain('EPD_DISPLAY_INNER_H_MM=272');expect(raw).toContain('EPD_DISPLAY_INNER_W_D=UNVERIFIED');expect(raw).toContain('EPD_LIGHT_STATE=OFF_REFERENCE');expect(raw).toContain('EPD_TOP_SUPPORT=UNVERIFIED');
  expect(entities(buildEquipmentDrawingDxf(d,'legacy')).filter(e=>v(e,8)?.startsWith('EQ_REF_'))).toHaveLength(0);expect(JSON.stringify(d)).toBe(before);
 });
+
+it('BYFP56D room-facing underside layer and visible envelope only, hidden dimensions source remarks',()=>{
+ const f:Fixture={...bs2,id:'byfp',name:'BYFP56D',kind:'aircon',manufacturer:'ダイキン工業',model:'BYFP56D フレッシュホワイト',assetPresetId:'daikin-byfp56d-visible8',shapeKey:'ceiling-cassette-compact-panel-visible',width:.62,depth:.62,height:.008,placementMode:'ceiling'};
+ const d=make([f,{...f,id:'legacy',assetPresetId:'daikin-cassette-multiflow',shapeKey:'aircon-cassette',manufacturer:'ダイキン',model:'大規模店舗用マルチフロー P40-P71相当',width:.71,depth:.78,height:.256}]),before=JSON.stringify(d),raw=buildEquipmentDrawingDxf(d,f.id),all=entities(raw);
+ expect(extent(all.filter(e=>layer(e,'EQ_ENV_FRONT')))).toEqual({x:0,y:0,w:620,h:8});expect(extent(all.filter(e=>layer(e,'EQ_ENV_TOP'))).h).toBe(620);
+ expect(shapes(all,'equipment-reference-byfp-outlet','top')).toHaveLength(16);expect(shapes(all,'equipment-reference-byfp-grille','top')).toHaveLength(8);expect(raw).toContain('BYFP_VISIBLE_LIP_MM=8');expect(raw).toContain('BYFP_ASSEMBLY_REF_MM=46');expect(raw).toContain('BYFP_CONCEALED_MODELED=NO');expect(raw).toContain('BYFP_TOP_SLOT=ROOM_FACING_UNDERSIDE');expect(raw).toContain('UNDERSIDE / ROOM FACING');
+ expect(entities(buildEquipmentDrawingDxf(d,'legacy')).filter(e=>v(e,8)?.startsWith('EQ_REF_'))).toHaveLength(0);expect(JSON.stringify(d)).toBe(before);
+});

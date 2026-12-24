@@ -4,7 +4,7 @@ import { findAssetPreset, mm } from '../data/fixtureAssets';
 import { obstacleKindLabel } from '../data/obstacles';
 import type { Ceiling, Fixture, FixtureKind, FixtureTypeDefinition, Level, MaterialDefinition, Obstacle, Opening, Point, StoreProject, ValidationIssue, ValidationResult, VerticalConnection, Wall, Zone, ZoneKind } from '../types';
 import { convexPolygonsOverlap, fixtureBounds, fixturePolygon, orientedFixtureFront, overlapArea, pointToPolygonBoundaryDistance, polygonBounds, polygonDistance, polygonInsidePolygon, polygonInsideProjectFootprint, polygonIntersectionArea, projectFootprintBoundaryRings, rectContains, rectInsidePolygon, rectInsideProjectFootprint, rectsOverlap, shellArea, zoneArea, zonePolygon } from './geometry';
-import { ceilingFootprint2D, fixtureHeight, fixturePlacementBaseElevation, fixturePlacementMode, isSupportFixture, isValidFixtureSupport } from './fixturePlacement';
+import { byfpVisibleNominal, hasValidDirectCeilingReferenceHost, isByfpVisibleReference, ceilingFootprint2D, fixtureHeight, fixturePlacementBaseElevation, fixturePlacementMode, isSupportFixture, isValidFixtureSupport } from './fixturePlacement';
 import { analyzeDesign, scopeAnalysisInput, type AnalysisInput, type AnalysisScopeInfo } from './analysis';
 import { levelHeight } from './levels';
 import { customerSeatCapacity } from './seating';
@@ -430,7 +430,10 @@ export function validate(
   fixtures.forEach((fixture) => {
     const bounds = fixtureBoundsByFixture.get(fixture)!;
     const height = fixture.height ?? FIXTURE_KINDS[fixture.kind].height;
-    if (![fixture.width, fixture.depth, height].every((value) => Number.isFinite(value) && value >= 0.02)) {
+    // Only the exact registered BYFP56D room-visible reference is legitimately 8mm thick.
+    // Its dimension validity is independent from authored ceiling host admission.
+    if (![fixture.width, fixture.depth].every((value) => Number.isFinite(value) && value >= 0.02)
+      || !Number.isFinite(height) || (height < 0.02 && !byfpVisibleNominal(fixture))) {
       issues.push({
         severity: 'error',
         message: `什器「${fixture.name}」の幅・奥行・高さが有効な実寸ではありません`,
@@ -457,6 +460,17 @@ export function validate(
       });
     }
     const fixtureCeilingHeight = levelHeight(extras.levels ?? [], fixture.levelId, project.ceilingHeight);
+    const byfpHostUnconfirmed=isByfpVisibleReference(fixture)&&fixture.phase!=='demolish'
+      && ((extras.levels!==undefined&&!extras.levels.some(level=>level.id===fixture.levelId))
+        || !hasValidDirectCeilingReferenceHost(fixture,fixtureCeilingHeight,authoredCeilings));
+    if(byfpHostUnconfirmed){
+      issues.push({
+        severity:'warn',
+        message:`天井直付パネル「${fixture.name}」の取付面が未確認です（FL未確認・仮表示）。登録外形と、全体を覆う同一階の天井面を確認してください`,
+        levelId:fixture.levelId,targetId:fixture.id,targetType:'fixture',
+        category:'equipment',ruleId:'equipment.byfp.ceiling-host-unconfirmed',
+      });
+    }
     const baseElevation = fixturePlacementBaseElevation(fixture, fixtures, fixtureCeilingHeight, authoredCeilings);
     if (baseElevation + height > fixtureCeilingHeight + 0.001) {
       issues.push({
@@ -562,7 +576,7 @@ export function validate(
         });
       }
     }
-    if (placementMode === 'ceiling' && baseElevation < 2.05) {
+    if (placementMode === 'ceiling' && !byfpHostUnconfirmed && baseElevation < 2.05) {
       issues.push({
         severity: 'warn',
         message: `天井設置什器「${fixture.name}」の下面高さが${baseElevation.toFixed(2)}mです（機器高${mm(height)}mm）`,

@@ -25,6 +25,7 @@ const mgtxNominalAsset={presetId:'maruzen-mgtx126f-backguard1000',revision:'0.1.
 const sarOpenGlass = { presetId: 'panasonic-sar-es120fu-open-glass', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 1170, depth: 870, height: 830 }), placementMode: 'floor' as const };
 const rftColdFreezer = { presetId: 'hoshizaki-rft120mtcj-handle476', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 1200, depth: 476, height: 800 }), placementMode: 'floor' as const };
 const daikin = { presetId: 'daikin-f40ztep-w-indoor-closed', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 770, depth: 233, height: 285 }), placementMode: 'wall' as const };
+const byfpVisible = { presetId: 'daikin-byfp56d-visible8', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 620, depth: 620, height: 8 }), placementMode: 'ceiling' as const };
 const epdClosed = { presetId: 'chiyoda-epd0945c-m-closed', revision: '0.1.3', dimensionsMm: Object.freeze({ width: 900, depth: 450, height: 900 }), placementMode: 'floor' as const };
 const sixhSingle = { presetId: 'okamura-6h75lg-za75-single1240', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 1240, depth: 450, height: 2100 }), placementMode: 'floor' as const };
 const h80OpenDrawer = { presetId: 'ikea-metod-h80-5-open-drawers', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 800, depth: 405, height: 2080 }), placementMode: 'floor' as const };
@@ -109,6 +110,9 @@ const VERIFIED_NATIVE_ASSETS: readonly VerifiedNativeAsset[] = Object.freeze([
   Object.freeze({ ...common, ...daikin, lod: 'near' as const, byteLength: 23768, sha256: 'c3fcb86cfe246d4f523f3bf2cb2777535962f33e36b6d6246ffbbfa017d4fe3a' }),
   Object.freeze({ ...common, ...daikin, lod: 'mid' as const, byteLength: 18480, sha256: 'c9b823b08b39b1421cfcb28309d987be6e9ec7af8eb589dde30e9d6024306032' }),
   Object.freeze({ ...common, ...daikin, lod: 'far' as const, byteLength: 14084, sha256: '45eebae3740e72b3d009d77a404862f6912f5945e43abdc514210bf34d5666d5' }),
+  Object.freeze({ ...common, ...byfpVisible, lod: 'near' as const, byteLength: 426220, sha256: 'f49ff1566f864eea730b41c1ca46e6082ca05aec039b8b89e106b22f9721c309' }),
+  Object.freeze({ ...common, ...byfpVisible, lod: 'mid' as const, byteLength: 130724, sha256: '837b1205fdf1149a41f021ea9950a2df8baa649ba5d0c85fb54026ebd667d298' }),
+  Object.freeze({ ...common, ...byfpVisible, lod: 'far' as const, byteLength: 24344, sha256: '1220abb7e60132abdb7a0acf048e24c53664e7c9541ff5ce803a37e450d7a093' }),
   Object.freeze({ ...common, ...epdClosed, lod: 'near' as const, byteLength: 750508, sha256: '509d1e182513c7f24b07123ff8f889b22a2404a9b4341431ed0a2b5dee135df3' }),
   Object.freeze({ ...common, ...epdClosed, lod: 'mid' as const, byteLength: 205988, sha256: '164db32c276f9c8397930bfc7a7c4d14c3d6e589d7acf2c6c3f3027f8cf04218' }),
   Object.freeze({ ...common, ...epdClosed, lod: 'far' as const, byteLength: 29188, sha256: '87b65c2e7cdeb22ea32c2a454658e9f41e971c5dab4ed9bfd0874025f911b235' }),

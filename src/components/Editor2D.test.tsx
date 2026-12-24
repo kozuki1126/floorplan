@@ -1874,3 +1874,9 @@ it('EPD closed glass plan staged geometry and static off light, old generic unch
  const markup=renderEditor(false,{fixtures:[f],initialScale:150});expect(markup.match(/data-role="fixture-epd-stage-reference"/g)).toHaveLength(1);expect(markup.match(/data-role="fixture-epd-glass-reference"/g)).toHaveLength(5);expect(markup.match(/data-role="fixture-epd-off-light-bar-reference"/g)).toHaveLength(1);expect(markup).toContain('independent-geometry-not-support');expect(markup).toContain('static-off');
  const old={...f,assetPresetId:'chiyoda-esplendor-900-450',shapeKey:'shelf-glass' as const};expect(renderEditor(false,{fixtures:[old],initialScale:150})).not.toContain('fixture-epd-glass-reference');
 });
+
+it('BYFP room-visible projection intake and four outlets, not hidden AC or legacy generic',()=>{
+ const f:Fixture={...createFixture('aircon',2,3),id:'byfp',assetPresetId:'daikin-byfp56d-visible8',shapeKey:'ceiling-cassette-compact-panel-visible',width:.62,depth:.62,height:.008,x:2,y:3,rotation:30,placementMode:'ceiling'};
+ const markup=renderEditor(false,{fixtures:[f],initialScale:150});expect(markup.match(/data-role="fixture-byfp-intake-reference"/g)).toHaveLength(1);expect(markup.match(/data-role="fixture-byfp-outlet-reference"/g)).toHaveLength(4);expect(markup).toContain('independent-visible-projection');
+ const old={...f,assetPresetId:'daikin-cassette-multiflow',shapeKey:'aircon-cassette' as const,width:.71,depth:.78,height:.256};expect(renderEditor(false,{fixtures:[old],initialScale:150})).not.toContain('fixture-byfp-outlet-reference');
+});

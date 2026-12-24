@@ -10,6 +10,7 @@ import { ft90PlanMarks } from '../lib/ft90PlanSymbol';
 import { metodH80PlanMarks } from '../lib/metodH80PlanSymbol';
 import { okamura6hPlanMarks } from '../lib/okamura6hPlanSymbol';
 import { epdPlanMarks } from '../lib/epdPlanSymbol';
+import { byfpPlanMarks } from '../lib/byfpPlanSymbol';
 import { vedboPlanMarks } from '../lib/vedboPlanSymbol';
 import { fosSinglePlanMarks } from '../lib/fosSinglePlanSymbol';
 import { frbcClosedPlanMarks } from '../lib/frbcClosedPlanSymbol';
@@ -4647,6 +4648,13 @@ function FixturePlanSymbol({ fixture, scale }: { fixture: Fixture; scale: number
     const {cover}=xfxLinearLightPlanMarks(cx,cy,width,depth);
     return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
       <rect data-role="fixture-xfx-cover-reference" data-reference-kind="independent-static-approximation" {...cover}/>
+    </g>;
+  }
+  if(symbol==='ceiling-cassette-compact-panel-visible'&&fixture.assetPresetId==='daikin-byfp56d-visible8'){
+    const {intake,outlets}=byfpPlanMarks(cx,cy,width,depth);
+    return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
+      <rect data-role="fixture-byfp-intake-reference" data-reference-kind="independent-visible-projection" {...intake}/>
+      {outlets.map((outlet,i)=><rect key={i} data-role="fixture-byfp-outlet-reference" data-reference-kind="independent-visible-projection" {...outlet}/>)}
     </g>;
   }
   if (symbol === 'aircon-cassette-panel') {

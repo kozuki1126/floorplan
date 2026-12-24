@@ -9756,3 +9756,65 @@ describe('EPD0945C-M strict closed six-pane and opaque RGB laminate admission',(
   const old:Fixture={...fixture,assetPresetId:'generic-epd-legacy',shapeKey:'shelf-open'};expect(fastBuiltinFixtureImportRequests([old],[type()],[near()],'active')).toHaveLength(0);
  });
 });
+describe('BYFP56D exact visible-only direct-ceiling native admission',()=>{
+ it('authenticates near/far and one full ceiling, maintains direct-contact FL and never emits',async()=>{
+  const project=createDefaultProject('retail'),preset='daikin-byfp56d-visible8',levels:Level[]=[{id:'active',name:'Upper',elevation:4,height:3.2,locked:false}];
+  const host:Ceiling={id:'host',name:'ceiling',levelId:'active',x:0,y:0,width:4,depth:4,elevation:2.7005,thickness:.12,locked:false};
+  const fixture:Fixture={...createFixture('aircon',2,2,'active'),id:'byfp',x:1.4,y:1.8,width:.62,depth:.62,height:.008,rotation:45,placementMode:'ceiling',shapeKey:'ceiling-cassette-compact-panel-visible',assetPresetId:preset,manufacturer:'ダイキン工業',model:'BYFP56D フレッシュホワイト',fixtureTypeId:'type-byfp'};
+  const near=builtinAssetForPreset(preset,'near','0.1.2')!;
+  const type:FixtureTypeDefinition={id:'type-byfp',name:'BYFP56D visible OFF',width:.62,depth:.62,height:.008,assetModelId:near.id,frontClearance:0,sideClearance:0,utilities:[]};
+  const ctx={walls:[],levels,ceilings:[host],defaultStoreyHeight:3.2};
+  expect(fastBuiltinFixtureImportRequests([fixture],[type],[near],'active')).toEqual([]);
+  expect(fastBuiltinFixtureImportRequests([fixture],[type],[near],'active',ctx)[0]?.asset?.storageKey).toBe(builtinAssetForPreset(preset,'far','0.1.2')?.storageKey);
+  const badHosts:Ceiling[][]=[[],[{...host,width:1}],[{...host,levelId:'other'}],[host,{...host,id:'duplicate'}],[host,{...host,id:'conflict',elevation:2.6}]];
+  const badFixtures:Partial<Fixture>[]=[{assetPresetId:'other'},{shapeKey:'aircon-cassette-panel'},{kind:'custom'},{manufacturer:'other'},{model:'other'},{width:.6205},{height:.0085},{placementMode:'floor'},{placementMode:'surface'},{placementMode:undefined},{hostWallId:'bad'},{hostWallSide:1},{supportFixtureId:'bad'},{phase:'demolish'}];
+  for(const h of badHosts)expect(fastBuiltinFixtureImportRequests([fixture],[type],[near],'active',{...ctx,ceilings:h})).toEqual([]);
+  for(const patch of badFixtures)expect(fastBuiltinFixtureImportRequests([{...fixture,...patch}],[type],[near],'active',ctx)).toEqual([]);
+  for(const [lod,triangles,bytes,sha] of [['near',7824,426220,'f49ff1566f864eea730b41c1ca46e6082ca05aec039b8b89e106b22f9721c309'],['far',400,24344,'1220abb7e60132abdb7a0acf048e24c53664e7c9541ff5ce803a37e450d7a093']] as const){
+   const asset=builtinAssetForPreset(preset,lod,'0.1.2')!,buffer=await(await getBuiltinAssetBlob(asset.storageKey))!.arrayBuffer();
+   expect(buffer.byteLength).toBe(bytes);expect((await authenticateVerifiedNativeAsset(buffer))?.sha256).toBe(sha);
+   const source=await parseImportedGltfBuffer(buffer);
+   for(const h of badHosts)expect(()=>createImportedFixtureRoot(source,fixture,type,asset,project,levels,[fixture],h)).toThrow('BYFP56D');
+   for(const patch of badFixtures)expect(()=>createImportedFixtureRoot(source,{...fixture,...patch},type,asset,project,levels,[fixture],[host])).toThrow('BYFP56D');
+   const imported=createImportedFixtureRoot(source,fixture,type,asset,project,levels,[fixture],[host]);
+   expect(imported.position.y).toBeCloseTo(6.6925,6);
+   expect(imported.userData).toMatchObject({importedAssetDirectCeilingHostVerified:true,importedAssetDirectCeilingTopElevationMm:2700.5,importedAssetDeviceState:'off',importedAssetDimensionScope:'nominal-room-visible-lip-only',importedAssetHiddenBodyOmitted:true,importedAssetReferenceVisibleOffsetMm:8,importedAssetPlacementBaseElevationMm:2692.5,importedAssetWorldBaseElevationMm:6692.5,importedAssetUniformScaleMicrounits:1000000,importedAssetRenderedTriangleCount:triangles,importedAssetFittedSizeMm:{width:620,depth:620,height:8},importedAssetInstallationStatus:'unverified'});
+   const world=new THREE.Box3().setFromObject(imported);expect(world.min.y).toBeCloseTo(6.6925,6);expect(world.max.y).toBeCloseTo(6.7005,6);
+   const meshes:THREE.Mesh[]=[];imported.traverse(o=>{expect(o).not.toBeInstanceOf(THREE.Light);if(o instanceof THREE.Mesh)meshes.push(o);});
+   expect(meshes).toHaveLength(lod==='near'?3:2);for(const mesh of meshes){const mat=mesh.material as THREE.MeshStandardMaterial;expect(mat.transparent).toBe(false);expect(mat.emissive.getHex()).toBe(0);}
+   if(lod==='far'){
+    const mat=meshes[0].material as THREE.MeshStandardMaterial;mat.emissive.setRGB(.1,.1,.1);expect(()=>prepareFastBuiltinPreview(imported)).toThrow('BYFP exact opaque nonemissive roles');mat.emissive.setRGB(0,0,0);
+    prepareFastBuiltinPreview(imported);expect(imported.userData).toMatchObject({fastBuiltinDraws:2,fastBuiltinRenderTriangles:400,fastBuiltinTransparentMeshes:0});
+    for(const mesh of meshes){expect(mesh.material).toBeInstanceOf(THREE.MeshLambertMaterial);expect((mesh.material as THREE.MeshLambertMaterial).emissive.getHex()).toBe(0);}
+   }
+   if(lod==='near'){
+    const modelRoot=new THREE.Group(),level=levelRoot('active',4),proxy=new THREE.Group();
+    proxy.name='Fixture_Proxy_byfp';proxy.userData={selectableType:'fixture',selectableId:fixture.id};proxy.add(new THREE.Mesh(new THREE.BoxGeometry(.62,.008,.62),new THREE.MeshBasicMaterial()));level.add(proxy);modelRoot.add(level,imported);
+    const moved={...fixture,x:1.5,y:1.9,rotation:-45},raised={...host,elevation:2.8005};
+    expect(updateRetainedFixtureTransforms(modelRoot,[moved],project,levels,[raised])).toBe(true);
+    expect(imported.position.y).toBeCloseTo(6.7925,6);expect(imported.userData.importedAssetDirectCeilingTopElevationMm).toBe(2800.5);expect(imported.rotation.y).toBeCloseTo(Math.PI/4,6);
+    expect(updateRetainedFixtureTransforms(modelRoot,[{...moved,x:20}],project,levels,[raised])).toBe(false);
+    expect(updateRetainedFixtureTransforms(modelRoot,[moved],project,levels,[raised,{...raised,id:'duplicate'}])).toBe(false);
+    expect(updateRetainedFixtureTransforms(modelRoot,[{...moved,model:'spoof'}],project,levels,[raised])).toBe(false);
+    modelRoot.remove(imported);disposeTree(modelRoot);
+   }
+   disposeTree(imported);disposeTree(source);
+  }
+ });
+});
+
+describe('BYFP56D invalid always inert authored visible envelope',()=>{
+ const project=createDefaultProject('retail'),levels:Level[]=[{id:'active',name:'Upper',elevation:4,height:3.2,locked:false}];
+ const fixture:Fixture={...createFixture('aircon',1,1,'active'),id:'byfp',name:'byfp',width:.62,depth:.62,height:.008,rotation:0,placementMode:'ceiling',shapeKey:'ceiling-cassette-compact-panel-visible',assetPresetId:'daikin-byfp56d-visible8',manufacturer:'ダイキン工業',model:'BYFP56D フレッシュホワイト'};
+ it('does not fabricate hidden equipment or emit even with invalid host, shape or height',()=>{
+  const policy=deriveRenderingPolicy({intent:'viewing',viewSettings:{...DEFAULT_VIEW_SETTINGS,template:'work',showShadows:false},fixtureCount:1,requestedLod:'detailed'});
+  for(const value of [fixture,{...fixture,height:.0085},{...fixture,model:'spoof'},{...fixture,shapeKey:'aircon-cassette-panel' as const},{...fixture,assetPresetId:'other'},{...fixture,placementMode:'floor' as const}]){
+   const model=new THREE.Group(),helper=new THREE.Group();buildStackedStoreModel(model,helper,project,levels,'active',[],[value],[],[],[],[],DEFAULT_MATERIALS,policy.effectiveViewSettings,'detailed',1,()=>new THREE.MeshStandardMaterial({color:'#fff'}),policy);
+   const check=(root:THREE.Group)=>{const node=root.getObjectByName('Fixture_byfp')!;const meshes:THREE.Mesh[]=[];node.traverse(o=>{expect(o).not.toBeInstanceOf(THREE.Light);if(o instanceof THREE.Mesh)meshes.push(o);});expect(meshes).toHaveLength(1);expect((meshes[0].material as THREE.MeshStandardMaterial).emissive.getHex()).toBe(0);const size=new THREE.Box3().setFromObject(node).getSize(new THREE.Vector3());expect(size.x).toBeCloseTo(value.width,6);expect(size.y).toBeCloseTo(value.height!,6);expect(size.z).toBeCloseTo(value.depth,6);};check(model);const staged=createGlbExportStaging(model,createLevelPresentationState());check(staged.root);staged.dispose();disposeTree(model);disposeTree(helper);
+  }
+  const near=builtinAssetForPreset('daikin-byfp56d-visible8','near','0.1.2')!;
+  const old:Fixture={...fixture,assetPresetId:'daikin-cassette-multiflow',shapeKey:'aircon-cassette-panel',fixtureTypeId:'old-type',width:.71,depth:.78,height:.256};
+  const type:FixtureTypeDefinition={id:'old-type',name:'old generic',width:.71,depth:.78,height:.256,assetModelId:near.id,frontClearance:0,sideClearance:0,utilities:[]};
+  expect(fastBuiltinFixtureImportRequests([old],[type],[near],'active')).toEqual([]);
+ });
+});

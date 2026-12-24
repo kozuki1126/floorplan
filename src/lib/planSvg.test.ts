@@ -2138,3 +2138,14 @@ it('EPD0945C-M closed glass projection and static OFF bar are visual references,
  expect(svg).toContain('data-epd-reference-status="valid" data-epd-display-inner-h-mm="272" data-epd-display-inner-w-d="unverified" data-epd-closed-reference="static" data-epd-light-state="off-reference" data-epd-top-support="unverified"');expect(svg).toContain('data-role="fixture-epd-stage-reference" data-reference-kind="independent-geometry-not-support"');expect(svg.match(/data-role="fixture-epd-glass-reference"/g)).toHaveLength(5);expect(svg).toContain('data-role="fixture-epd-off-light-bar-reference" data-reference-kind="static-off"');expect(JSON.stringify(d)).toBe(before);
  const old=buildPlanSvg(floorplan({fixtures:[{...f,assetPresetId:'chiyoda-esplendor-900-450',shapeKey:'shelf-glass',model:'エスプランドル W900 D450'}],zones:[]}));expect(old).not.toContain('fixture-epd-');expect(old).not.toContain('data-epd-reference-status');
 });
+
+it('BYFP56D visible-only room-facing ceiling panel uses precise eight-mm FL and no fake host',()=>{
+ const f:Fixture={...fixture,id:'byfp',name:'BYFP56D',kind:'aircon',manufacturer:'ダイキン工業',model:'BYFP56D フレッシュホワイト',shapeKey:'ceiling-cassette-compact-panel-visible',assetPresetId:'daikin-byfp56d-visible8',placementMode:'ceiling',width:.62,depth:.62,height:.008,x:1,y:1,rotation:30,phase:'new'};
+ const c:Ceiling={id:'panel-host',name:'天井',levelId:f.levelId,x:0,y:0,width:3,depth:3,elevation:2.4005,thickness:.08,locked:false};
+ const d=floorplan({fixtures:[f],ceilings:[c],zones:[]}),before=JSON.stringify(d),svg=buildPlanSvg(d);
+ expect(svg).toContain('data-role="fixture-byfp-intake-reference" data-reference-kind="independent-visible-projection"');expect(svg.match(/data-role="fixture-byfp-outlet-reference"/g)).toHaveLength(4);expect(svg).toContain('data-byfp-visible-only="true" data-byfp-visible-lip-mm="8" data-byfp-hidden-assembly-modeled="false" data-byfp-reference-fl-top-mm="2400.5"');expect(svg).toContain('data-ceiling-host-status="valid" data-reference-fl-base-mm="2392.5"');expect(JSON.stringify(d)).toBe(before);
+ for(const bad of [{...d,ceilings:[{...c,width:1.3}]},{...d,fixtures:[{...f,height:.046}]},{...d,fixtures:[{...f,placementMode:'floor' as const}]}]){
+  const t=buildPlanSvg(bad);expect(t).toContain('data-ceiling-host-status="needs-review"');expect(t).not.toContain('data-byfp-reference-fl-top-mm');expect(t).not.toContain('data-reference-fl-base-mm');
+ }
+ const old=buildPlanSvg(floorplan({fixtures:[{...f,assetPresetId:'daikin-cassette-multiflow',shapeKey:'aircon-cassette',manufacturer:'ダイキン',model:'大規模店舗用マルチフロー P40-P71相当',width:.71,depth:.78,height:.256}],ceilings:[c],zones:[]}));expect(old).not.toContain('fixture-byfp-');expect(old).not.toContain('data-byfp-visible-only');
+});

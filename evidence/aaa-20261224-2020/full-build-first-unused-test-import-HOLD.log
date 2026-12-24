@@ -1,0 +1,6 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> floorplan@3.0.0 build
+> tsc --noEmit -p tsconfig.app.json && vite build
+
+src/lib/byfpReference.test.ts(7,102): error TS6133: 'isValidFixtureSupport' is declared but its value is never read.
