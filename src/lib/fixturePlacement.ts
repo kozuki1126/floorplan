@@ -227,6 +227,40 @@ export function mshcRampNominal(fixture:Fixture){
   return {widthMm:1350,depthMm:1300,heightMm:2000,bodyDepthMm:1000,rampDepthMm:300,estimatedRiseMm:25};
 }
 
+export const QT300_PRESET_ID='toshibatec-qt300-15-white-max419';
+/** Static terminal, not a load-bearing support surface or authenticated floor/wall/ceiling object. */
+export function isVisualOnlyQt300(fixture:Fixture):boolean {return fixture.assetPresetId===QT300_PRESET_ID||fixture.shapeKey==='pos-compact-15-integrated-printer';}
+export function qt300Nominal(fixture:Fixture):boolean {
+  return fixture.assetPresetId===QT300_PRESET_ID&&fixture.shapeKey==='pos-compact-15-integrated-printer'
+    &&fixture.kind==='register'&&fixture.manufacturer==='東芝テック'&&fixture.model==='QT-300'
+    &&fixture.placementMode==='surface'&&fixture.phase!=='demolish'
+    &&!fixture.hostWallId&&fixture.hostWallSide===undefined&&fixture.wallMountBaseElevation===undefined
+    &&[fixture.x,fixture.y,fixture.rotation,fixture.width,fixture.depth,fixture.height].every(Number.isFinite)
+    &&Math.abs(fixture.width-.359)<=1e-9&&Math.abs(fixture.depth-.28)<=1e-9&&Math.abs((fixture.height??0)-.419)<=1e-9;
+}
+/** Native reference only: grounded whole rectangular envelope, unique authored chain.
+ * No structural capacity, physical stability, payment, electricity or actual printer functionality. */
+export function hasGroundedQt300Reference(fixture:Fixture,fixtures:Fixture[]):boolean {
+  if(!isVisualOnlyQt300(fixture)||fixture.placementMode!=='surface'||fixture.phase==='demolish'
+    ||!Number.isFinite(fixture.height)||fixture.height!<=0||fixtures.filter(item=>item.id===fixture.id).length!==1
+    ||!hasGroundedGeometricSupport(fixture,fixtures))return false;
+  let child=fixture;const visited=new Set<string>();
+  while(fixturePlacementMode(child)==='surface'){
+    if(visited.has(child.id)||child.hostWallId||child.hostWallSide!==undefined||child.wallMountBaseElevation!==undefined)return false;
+    visited.add(child.id);
+    const matches=fixtures.filter(item=>item.id===child.supportFixtureId);
+    if(matches.length!==1)return false;
+    const parent=matches[0],plane=fixtureSupportPlane(parent);
+    if(!plane||!Number.isFinite(parent.height)||parent.height!<=0||![plane.x,plane.y,plane.width,plane.depth,plane.rotation,plane.height].every(Number.isFinite)||plane.width<=0||plane.depth<=0||plane.height<=0
+      ||!polygonInsidePolygon(fixturePolygon(child),fixturePolygon({...parent,...plane}),1e-9))return false;
+    child=parent;
+  }
+  return fixturePlacementMode(child)==='floor'&&!child.supportFixtureId&&!child.hostWallId&&child.hostWallSide===undefined&&child.wallMountBaseElevation===undefined;
+}
+export function hasValidQt300Support(fixture:Fixture,fixtures:Fixture[]):boolean {
+  return qt300Nominal(fixture)&&hasGroundedQt300Reference(fixture,fixtures);
+}
+
 export const VISUAL_ONLY_WEB_SPEEZA_S_PRESET_ID='teraoka-webspeeza-sl-s';
 /** Exact static checkout stand; no separately placed equipment or load-bearing worktop is authenticated. */
 export function isVisualOnlyWebSpeezaS(fixture:Fixture):boolean {return fixture.assetPresetId===VISUAL_ONLY_WEB_SPEEZA_S_PRESET_ID||String(fixture.shapeKey)==='pos-checkout-lane-tower';}
@@ -280,7 +314,7 @@ export function isColdWorktableFixture(fixture:Fixture):boolean {
  * body/deck D600 excludes 26mm front handle protrusion. Exact ID/dimensions only. */
 export type FixtureSupportPlane={x:number;y:number;width:number;depth:number;rotation:number;height:number;strict:boolean};
 export function fixtureSupportPlane(fixture:Fixture):FixtureSupportPlane|null {
-  if(isVisualOnlyRiceCart(fixture)||isVisualOnlyHandwashStand(fixture)||isVisualOnlyWastebin(fixture)||isVisualOnlyTeaDispenser(fixture)||isVisualOnlyKnifeCabinet(fixture)||isVisualOnlyDishDispenser(fixture)||isVisualOnlyXCart(fixture)||isVisualOnlyUmbrellaStand(fixture)||isVisualOnlyGuidePole(fixture)||isVisualOnlySign(fixture)||isVisualOnlyBakeryCart(fixture)||isVisualOnlySupportChair(fixture)||isVisualOnlyThreeSeatBench(fixture)||isVisualOnlyShoppingCart(fixture)||isVisualOnlyFoldedBasket(fixture)||isVisualOnlyGarmentRack(fixture)||isVisualOnlyFittingRoom(fixture)||isVisualOnlyShoeMirrorStool(fixture)||isVisualOnlyDigitalAFrame(fixture)||isVisualOnlyDoubleBowlSink(fixture)||isVisualOnlyElectricGriddle(fixture)||isVisualOnlyLateralShowcase(fixture)||isVisualOnlyNocriaX(fixture)||isVisualOnlyWebSpeezaS(fixture)||isVisualOnlyMshcRamp(fixture)||isVisualOnlyXfxLight(fixture)||fixture.phase==='demolish')return null;
+  if(isVisualOnlyRiceCart(fixture)||isVisualOnlyHandwashStand(fixture)||isVisualOnlyWastebin(fixture)||isVisualOnlyTeaDispenser(fixture)||isVisualOnlyKnifeCabinet(fixture)||isVisualOnlyDishDispenser(fixture)||isVisualOnlyXCart(fixture)||isVisualOnlyUmbrellaStand(fixture)||isVisualOnlyGuidePole(fixture)||isVisualOnlySign(fixture)||isVisualOnlyBakeryCart(fixture)||isVisualOnlySupportChair(fixture)||isVisualOnlyThreeSeatBench(fixture)||isVisualOnlyShoppingCart(fixture)||isVisualOnlyFoldedBasket(fixture)||isVisualOnlyGarmentRack(fixture)||isVisualOnlyFittingRoom(fixture)||isVisualOnlyShoeMirrorStool(fixture)||isVisualOnlyDigitalAFrame(fixture)||isVisualOnlyDoubleBowlSink(fixture)||isVisualOnlyElectricGriddle(fixture)||isVisualOnlyLateralShowcase(fixture)||isVisualOnlyNocriaX(fixture)||isVisualOnlyWebSpeezaS(fixture)||isVisualOnlyMshcRamp(fixture)||isVisualOnlyXfxLight(fixture)||isVisualOnlyQt300(fixture)||fixture.phase==='demolish')return null;
   const mode=fixturePlacementMode(fixture);
   if(mode==='wall'||mode==='ceiling')return null;
   if(isColdWorktableFixture(fixture)){
@@ -384,6 +418,22 @@ export function hasValidDirectCeilingReferenceHost(fixture:Fixture,storeyHeight:
   return directCeilingReferenceHostElevation(fixture,storeyHeight,ceilings)!==null;
 }
 
+/** Read-only authored scope for the placement warning. This is not native-render readiness,
+ * geometry/export mutation, or a construction/installation compliance score. */
+export function unconfirmedDirectCeilingReferenceIds(
+  fixtures: readonly Fixture[],
+  levels: readonly Level[],
+  activeLevelId: string,
+  ceilings: Ceiling[] = [],
+): string[] {
+  const level=levels.find(item=>item.id===activeLevelId);
+  return [...new Set(fixtures
+    .filter(fixture=>fixture.levelId===activeLevelId&&fixture.phase!=='demolish'&&isDirectCeilingReference(fixture)
+      &&(!level||!hasValidDirectCeilingReferenceHost(fixture,level.height,ceilings)))
+    .map(fixture=>fixture.id))];
+}
+
+
 /**
  * FL基準の3D・検証共通設置高さを返す。
  * floorはFL、surfaceは有効な支持連鎖の上端、ceiling/wallは階高内の既定クリアランスに配置する。
@@ -407,7 +457,7 @@ export function fixturePlacementBaseElevation(fixture: Fixture, fixtures: Fixtur
 
 /** Wall alignment is a geometric relationship only, not a manufacturer mounting certificate. */
 function wallFixtureBasis(fixture:Fixture, wall:Wall) {
-  if(isVisualOnlyWebSpeezaS(fixture)||isVisualOnlyMshcRamp(fixture)||isVisualOnlyXfxLight(fixture)||fixturePlacementMode(fixture)!=='wall'||fixture.levelId!==wall.levelId||fixture.phase==='demolish'||wall.phase==='demolish')return null;
+  if(isVisualOnlyWebSpeezaS(fixture)||isVisualOnlyMshcRamp(fixture)||isVisualOnlyXfxLight(fixture)||isVisualOnlyQt300(fixture)||fixturePlacementMode(fixture)!=='wall'||fixture.levelId!==wall.levelId||fixture.phase==='demolish'||wall.phase==='demolish')return null;
   const dx=wall.end.x-wall.start.x,dy=wall.end.y-wall.start.y,length=Math.hypot(dx,dy);
   if(![fixture.width,fixture.depth,fixtureHeight(fixture),wall.thickness,wall.height,length].every(v=>Number.isFinite(v)&&v>0)
     ||!Number.isFinite(wall.baseOffset)||length+1e-8<fixture.width)return null;
@@ -539,10 +589,10 @@ export function findSupportFixture(fixtures: Fixture[], fixture: Fixture): Fixtu
 export function isValidFixtureSupport(fixtures: Fixture[], child: Fixture, support: Fixture): boolean {
   if (child.id === support.id) return false;
   const plane=fixtureSupportPlane(support);
-  if (!isSurfacePlaceable(child) || !plane || child.levelId !== support.levelId || (isVisualOnlyElectricGriddle(child)&&child.phase==='demolish') || isVisualOnlyLateralShowcase(child) || isVisualOnlyNocriaX(child) || isVisualOnlyWebSpeezaS(child) || isVisualOnlyMshcRamp(child) || isVisualOnlyXfxLight(child)) return false;
+  if (!isSurfacePlaceable(child) || !plane || child.levelId !== support.levelId || ((isVisualOnlyElectricGriddle(child)||isVisualOnlyQt300(child))&&child.phase==='demolish') || isVisualOnlyLateralShowcase(child) || isVisualOnlyNocriaX(child) || isVisualOnlyWebSpeezaS(child) || isVisualOnlyMshcRamp(child) || isVisualOnlyXfxLight(child)) return false;
   if (createsSupportCycle(fixtures, child.id, support.id)) return false;
-  if(plane.strict&&(![child.x,child.y,child.width,child.depth,child.rotation].every(Number.isFinite)||child.width<=0||child.depth<=0))return false;
-  return polygonInsidePolygon(fixturePolygon(child), fixturePolygon({...support,...plane}), plane.strict?1e-8:0.002);
+  if((plane.strict||isVisualOnlyQt300(child))&&(![child.x,child.y,child.width,child.depth,child.rotation].every(Number.isFinite)||child.width<=0||child.depth<=0))return false;
+  return polygonInsidePolygon(fixturePolygon(child), fixturePolygon({...support,...plane}), isVisualOnlyQt300(child)?1e-9:plane.strict?1e-8:0.002);
 }
 
 /** Read-only geometry inspection of the exact authored support, not a placement solver. */
@@ -564,7 +614,7 @@ export function measureSurfaceFixtureSupport(child:Fixture,fixtures:Fixture[]):{
   const front=Math.min(...local.map(p=>p.y))+plane.depth/2,back=plane.depth/2-Math.max(...local.map(p=>p.y));
   const minimum=Math.min(left,right,front,back);
   if(![left,right,front,back,minimum].every(Number.isFinite))return {status:'invalid',supportId:support.id,...empty};
-  const grounded=hasGroundedGeometricSupport(child,fixtures);
+  const grounded=isVisualOnlyQt300(child)?hasGroundedQt300Reference(child,fixtures):hasGroundedGeometricSupport(child,fixtures);
   const base=grounded?fixtureBaseElevation(child,fixtures):null;
   const margins={left,right,front,back,minimum};
   const valid=grounded&&base!==null&&Number.isFinite(base)&&base>0;
@@ -910,9 +960,9 @@ export function measureFixtureAuthoredEnvelope(fixture:Fixture,fixtures:Fixture[
   let fl:{bottom:number;top:number;reference:'floor'|'surface'|'wall'|'ceiling';withinStorey:boolean|null}|null=null;
   const mode=fixturePlacementMode(fixture);
   let bottom:number|null=null;
-  if(fixture.phase!=='demolish'&&(!isVisualOnlyElectricGriddle(fixture)||mode==='surface')&&(!isVisualOnlyLateralShowcase(fixture)||mode==='floor')&&(!isVisualOnlyNocriaX(fixture)||mode==='wall')&&(!isVisualOnlyWebSpeezaS(fixture)||mode==='floor')&&(!isVisualOnlyMshcRamp(fixture)||mode==='floor')&&(!isVisualOnlyXfxLight(fixture)||mode==='ceiling')){
+  if(fixture.phase!=='demolish'&&(!isVisualOnlyElectricGriddle(fixture)||mode==='surface')&&(!isVisualOnlyLateralShowcase(fixture)||mode==='floor')&&(!isVisualOnlyNocriaX(fixture)||mode==='wall')&&(!isVisualOnlyWebSpeezaS(fixture)||mode==='floor')&&(!isVisualOnlyMshcRamp(fixture)||mode==='floor')&&(!isVisualOnlyXfxLight(fixture)||mode==='ceiling')&&(!isVisualOnlyQt300(fixture)||mode==='surface')){
     if(mode==='floor'&&!fixture.supportFixtureId&&!fixture.hostWallId)bottom=0;
-    else if(mode==='surface'&&!fixture.hostWallId){
+    else if(mode==='surface'&&!fixture.hostWallId&&(!isVisualOnlyQt300(fixture)||hasGroundedQt300Reference(fixture,fixtures))){
       const measured=measureSurfaceFixtureSupport(fixture,fixtures);
       if(measured?.status==='grounded'&&measured.margins&&measured.margins.minimum>=-1e-9)bottom=measured.bottomElevation;
     }else if(mode==='wall'&&storeyHeight!==undefined&&hasValidWallFixtureHost(fixture,walls,storeyHeight,ceilings,openings))bottom=fixturePlacementBaseElevation(fixture,fixtures,storeyHeight,ceilings);

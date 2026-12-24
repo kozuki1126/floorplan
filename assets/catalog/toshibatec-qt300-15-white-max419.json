@@ -1,0 +1,380 @@
+{
+  "assetId": "toshibatec-qt300-15-white-max419",
+  "revision": "0.1.1",
+  "manufacturer": "Toshiba Tec",
+  "model": "QT-300",
+  "nameJa": "WILLPOS-Mini QT-300 15型 ピュアホワイト 一体型・最大高419mm固定",
+  "dimensionsMm": {
+    "width": 359,
+    "depth": 280,
+    "height": 419
+  },
+  "sourceProduct": "https://www.toshibatec.co.jp/product/pos-store/pos/qt300/",
+  "sourceCatalog": "https://www.toshibatec.co.jp/product/pdf/No3060-QT-300.pdf",
+  "sourceFacts": {
+    "officialDimensions": "15型TFT W359×D280×H403–419; 70° and 45° side view references; fixed high closed 419mm appearance; no additional display or keyboard",
+    "baseNominalWidthMm": 265,
+    "baseNominalDepthMm": 271,
+    "screenSizeIn": 15,
+    "receiptPaperWidthMm": 58,
+    "photoReference": "catalog p3 pure white 15型 / no keyboard; p8 dimensional diagram and optional item projections",
+    "visualSubdimensions": {
+      "approxScreenArea": "15 inch 4:3 proportions illustrated; modeled inset 304.8×228.6 from diagonal, not manufacturer panel certification",
+      "sideSlots": "real slots, approximate count/shape",
+      "printer": "58mm paper width source, 68mm schematic aperture, no actual paper path or operation"
+    }
+  },
+  "placementMode": "surface",
+  "topSupportAllowed": false,
+  "catalogContract": {
+    "newPresetId": "toshibatec-qt300-15-white-max419",
+    "proposedShapeKey": "pos-compact-15-integrated-printer",
+    "legacyPresetId": "toshibatec-qt300",
+    "legacyPolicy": "existing generic color/pose not authenticated; no automatic conversion",
+    "appIntegration": "runtime integrated; final actual VM software WebGL and GLB export verified; not released",
+    "category": "pos",
+    "kind": "register",
+    "shapeKey": "pos-compact-15-integrated-printer",
+    "placementMode": "surface",
+    "topSupportAllowed": false,
+    "hostPolicy": "Exact ID, shape, kind, maker/model, explicit surface, dimensions (1e-9 m tolerance), no wall refs; whole rotated authored footprint on a uniquely referenced, grounded same-level support chain with explicit positive authored height and no false refs. No top support of other fixtures. Geometric FL may remain valid with edited dimensions while native exact admission is denied. Invalid no host, 0.5mm overhang, retired host fail closed; source pose retained. Legacy generic untouched."
+  },
+  "fidelity": {
+    "appearance": "independent fixed high 15-inch display, pure-white shell, inactive dark screen, integrated printer opening, molded side slots. Excludes keyboard, magnetic reader, customer display, receipt, cash drawer and wiring. No manufacturer images, textures, logos or display UI reproduced.",
+    "dimensions": "manufacturer-listing-verified"
+  },
+  "qaTargets": {
+    "envelopeToleranceMm": 0.1,
+    "lodTriangles": {
+      "near": 12000,
+      "mid": 3000,
+      "far": 500
+    }
+  },
+  "coordinateSystem": {
+    "units": "1 GLB unit=1m",
+    "nativeAxes": {
+      "right": "+X",
+      "up": "+Y",
+      "front": "+Z"
+    },
+    "glbBoundsMm": {
+      "min": [
+        -179.5,
+        0,
+        -140
+      ],
+      "max": [
+        179.5,
+        419,
+        140
+      ]
+    },
+    "bodyReferenceMm": {
+      "width": 265,
+      "depth": 271
+    },
+    "anchor": "support-plane-centered at FL0 (local support, not floor)",
+    "installationReference": "surface only on verified same-level real fixed support under complete authored footprint, no own load-bearing support plane, no floor/ceiling/wall mounting inferred",
+    "runtimeAnchor": "support-plane-centered, local bottom Y0; FL=confirmed authored support height"
+  },
+  "presetManufacturer": "東芝テック",
+  "sourceArchive": {
+    "path": "assets/pilots/toshibatec-qt300-15-white-max419-v0.1.1-candidate.zip",
+    "sha256": "75f09c18baacd2d669938d4821e023187e96b0b30443e459bcc2ed77f4c286b7",
+    "rejectedRevision": "0.1.0 retained as review evidence; registered 0.1.1"
+  },
+  "validation": {
+    "assetId": "toshibatec-qt300-15-white-max419",
+    "revision": "0.1.1",
+    "blenderVersion": "4.3.2",
+    "targetMm": [
+      359,
+      280,
+      419
+    ],
+    "lods": [
+      {
+        "lod": "near",
+        "source": {
+          "minMm": [
+            -179.49999868869781,
+            -140.00000059604645,
+            0.0
+          ],
+          "maxMm": [
+            179.49999868869781,
+            140.00000059604645,
+            418.9999997615814
+          ],
+          "envelopeMm": [
+            358.99999737739563,
+            280.0000011920929,
+            418.9999997615814
+          ],
+          "triangles": 1020,
+          "materials": 4
+        },
+        "glbRoundTrip": {
+          "minMm": [
+            -179.49999868869781,
+            -140.00000059604645,
+            0.0
+          ],
+          "maxMm": [
+            179.49999868869781,
+            140.00000059604645,
+            418.9999997615814
+          ],
+          "envelopeMm": [
+            358.99999737739563,
+            280.0000011920929,
+            418.9999997615814
+          ],
+          "triangles": 1020,
+          "materials": 4
+        },
+        "glbBytes": 52540,
+        "glbSha256": "d3bf40ddd50fe883c67517f370b6a185ecd5739d0d9b474795ac09681354d88c",
+        "blendSha256": "052ca45b15d984622f11787fb317ba3bf3b5b2cafff842bb55fee67810c775c4",
+        "drawPrimitives": 4,
+        "checks": {
+          "sourceEnvelope": true,
+          "roundTripEnvelope": true,
+          "roundTripAnchor": true,
+          "identityTransforms": true,
+          "triangleBudget": true,
+          "drawBudget": true,
+          "sizeBudget": true,
+          "materials": true,
+          "noExternalUri": true,
+          "assetExtras": true
+        },
+        "result": "PASS"
+      },
+      {
+        "lod": "mid",
+        "source": {
+          "minMm": [
+            -179.49999868869781,
+            -140.00000059604645,
+            0.0
+          ],
+          "maxMm": [
+            179.49999868869781,
+            140.00000059604645,
+            418.9999997615814
+          ],
+          "envelopeMm": [
+            358.99999737739563,
+            280.0000011920929,
+            418.9999997615814
+          ],
+          "triangles": 644,
+          "materials": 4
+        },
+        "glbRoundTrip": {
+          "minMm": [
+            -179.49999868869781,
+            -140.00000059604645,
+            0.0
+          ],
+          "maxMm": [
+            179.49999868869781,
+            140.00000059604645,
+            418.9999997615814
+          ],
+          "envelopeMm": [
+            358.99999737739563,
+            280.0000011920929,
+            418.9999997615814
+          ],
+          "triangles": 644,
+          "materials": 4
+        },
+        "glbBytes": 34984,
+        "glbSha256": "ea7f8aea1d4a28c9098bdd51c3cfc08f4b14588a6a2b82010bdff9aa518a0acb",
+        "blendSha256": null,
+        "drawPrimitives": 4,
+        "checks": {
+          "sourceEnvelope": true,
+          "roundTripEnvelope": true,
+          "roundTripAnchor": true,
+          "identityTransforms": true,
+          "triangleBudget": true,
+          "drawBudget": true,
+          "sizeBudget": true,
+          "materials": true,
+          "noExternalUri": true,
+          "assetExtras": true
+        },
+        "result": "PASS"
+      },
+      {
+        "lod": "far",
+        "source": {
+          "minMm": [
+            -179.49999868869781,
+            -140.00000059604645,
+            0.0
+          ],
+          "maxMm": [
+            179.49999868869781,
+            140.00000059604645,
+            418.9999997615814
+          ],
+          "envelopeMm": [
+            358.99999737739563,
+            280.0000011920929,
+            418.9999997615814
+          ],
+          "triangles": 456,
+          "materials": 4
+        },
+        "glbRoundTrip": {
+          "minMm": [
+            -179.49999868869781,
+            -140.00000059604645,
+            0.0
+          ],
+          "maxMm": [
+            179.49999868869781,
+            140.00000059604645,
+            418.9999997615814
+          ],
+          "envelopeMm": [
+            358.99999737739563,
+            280.0000011920929,
+            418.9999997615814
+          ],
+          "triangles": 456,
+          "materials": 4
+        },
+        "glbBytes": 25620,
+        "glbSha256": "8bdbf0857682fd38f38e18c7ad7011a3e42d12cf5d1c21ba2e27f72127fe584e",
+        "blendSha256": null,
+        "drawPrimitives": 4,
+        "checks": {
+          "sourceEnvelope": true,
+          "roundTripEnvelope": true,
+          "roundTripAnchor": true,
+          "identityTransforms": true,
+          "triangleBudget": true,
+          "drawBudget": true,
+          "sizeBudget": true,
+          "materials": true,
+          "noExternalUri": true,
+          "assetExtras": true
+        },
+        "result": "PASS"
+      }
+    ],
+    "result": "PASS",
+    "limits": [
+      "No manufacturer visual, display operation, payment, receipt printer mechanism, electrical, mounting or safety certification",
+      "No app integration"
+    ]
+  },
+  "strictValidation": [
+    {
+      "lod": "near",
+      "sha256": "d3bf40ddd50fe883c67517f370b6a185ecd5739d0d9b474795ac09681354d88c",
+      "bytes": 52540,
+      "triangles": 1020,
+      "draws": 4,
+      "modelPass": true,
+      "bundled": true,
+      "registry": true,
+      "sourceArchiveMember": "toshibatec-qt300-15-white-max419-near.glb"
+    },
+    {
+      "lod": "mid",
+      "sha256": "ea7f8aea1d4a28c9098bdd51c3cfc08f4b14588a6a2b82010bdff9aa518a0acb",
+      "bytes": 34984,
+      "triangles": 644,
+      "draws": 4,
+      "modelPass": true,
+      "bundled": false,
+      "registry": true,
+      "sourceArchiveMember": "toshibatec-qt300-15-white-max419-mid.glb"
+    },
+    {
+      "lod": "far",
+      "sha256": "8bdbf0857682fd38f38e18c7ad7011a3e42d12cf5d1c21ba2e27f72127fe584e",
+      "bytes": 25620,
+      "triangles": 456,
+      "draws": 4,
+      "modelPass": true,
+      "bundled": true,
+      "registry": true,
+      "sourceArchiveMember": "toshibatec-qt300-15-white-max419-far.glb"
+    }
+  ],
+  "runtimeEvidence": {
+    "status": "verified software VM only; hardware, appearance AAA, real operation and production release unverified",
+    "snapshotSha256": "2caf23d22bf4bc252920d26b96aa9cab06f04df7b4cff1e6a1113ad2ec6b7a80",
+    "priorCandidateSha256": "65bad376810d600083db4b653b1fd8d4bcf0134629288f60805b4f4388747e9d",
+    "proofArchives": [
+      {
+        "path": "evidence/aaa-20261224-1435/qt300-renderer-final-actual-compact.zip",
+        "sha256": "6b991e6b154f21e0e809733834d0aa688fbf687c02cbc41ec3aca9655185500b"
+      },
+      {
+        "path": "evidence/aaa-20261224-1435/qt300-ui-actual-compact.zip",
+        "sha256": "e6ab7cae5ed0484b33bd51a6f294b0b770b11276dc0210d5ace4ea8d92e9b7dd"
+      },
+      {
+        "path": "evidence/aaa-20261224-1435/qt300-jis-a3-a4-pdf.zip",
+        "sha256": "da076e06bf28d808f793f7216f6afc402991e47649f7181d1a679d740f813530"
+      },
+      {
+        "path": "evidence/aaa-20261224-1435/qt300-jis-crossformat-actual.zip",
+        "sha256": "e66e237a0979dd28a532be5b8a651eeae62e711172fba40857bb2804963cef59"
+      },
+      {
+        "path": "evidence/aaa-20261224-1435/qt300-jis-native-pdf-exact.zip",
+        "sha256": "304d9fb70205ea73235e09e51ba5eadef0eb0a7ee1b67203b0bb35238b40d523"
+      }
+    ],
+    "nativeCounts": {
+      "isolated": 1,
+      "full": 12,
+      "invalid": 0
+    },
+    "rawAudit": "isolated/full valid exact native near; three new invalid exact envelope one-draw nonemissive proxy and no native, legacy generic remains prior behavior",
+    "documentEqual": true,
+    "uiActual": "19/19 and zero page errors; candidate6 pass before expected blocked modal harness timeout; final rejection+no write, valid rotated separate scene +Undo; FL geometry independent of width +0.5mm, invalid no support, overhang, retired host;",
+    "validFLMm": {
+      "lower": 850,
+      "upper": 1269
+    },
+    "targetFar": {
+      "triangles": 456,
+      "draws": 4,
+      "bytes": 25620
+    },
+    "targetNear": {
+      "triangles": 1020,
+      "draws": 4,
+      "bytes": 52540
+    },
+    "fullFarBudget": {
+      "triangles": 4680,
+      "draws": 38,
+      "bytes": 340596
+    },
+    "glbExport": {
+      "isolatedBytes": 8009980,
+      "isolatedSha256": "b3b04acbaa962b282f4075c215844096523bd59911f8ddba4c56ca7847b41171",
+      "fullSha256": "0e222bcb76ae0a5aae68c56d064cc6f4b837f229d9d9e8ee03861eeff3db4f1d",
+      "sourceNearSha256": "d3bf40ddd50fe883c67517f370b6a185ecd5739d0d9b474795ac09681354d88c",
+      "scale": 1,
+      "deviceState": "off",
+      "validMaterialEmission": false,
+      "newInvalidMaterialEmission": false,
+      "priorAndFinalValidGLBByteIdentical": true
+    },
+    "visualReview": "Actual Far static closed high white-gray 15-inch POS, inset printer and dark OFF screen, side vents; casing angular/flat shadow remains; no hardware/appearance/operation certification. No performance claim."
+  },
+  "release": "not released"
+}

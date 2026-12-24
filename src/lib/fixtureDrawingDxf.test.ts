@@ -89,3 +89,15 @@ it('uses adaptive ACI 7 for reference/nominal layers and larger native labels wi
  expect(extent(all.filter(t=>layer(t,'EQ_NOM_FRONT')))).toEqual({x:0,y:0,w:600,h:300});
  expect(all.filter(t=>v(t,8)?.startsWith('EQ_REF_'))).toHaveLength(72);
 });
+
+it('QT300 static CAD uses 359×280×419 model millimeters, legacy no details and authenticated reference SHA',()=>{
+ const q:Fixture={...bs2,id:'qt',name:'QT-300',kind:'register',manufacturer:'東芝テック',model:'QT-300',assetPresetId:'toshibatec-qt300-15-white-max419',shapeKey:'pos-compact-15-integrated-printer',width:.359,depth:.28,height:.419,placementMode:'surface'};
+ const d=make([q,{...q,id:'legacy',assetPresetId:'toshibatec-qt300',shapeKey:'pos-compact'}]),before=JSON.stringify(d),all=entities(buildEquipmentDrawingDxf(d,q.id));
+ expect(extent(all.filter(e=>layer(e,'EQ_ENV_FRONT')))).toEqual({x:0,y:0,w:359,h:419});
+ expect(extent(all.filter(e=>layer(e,'EQ_ENV_TOP'))).h).toBeCloseTo(280,5);
+ expect(extent(all.filter(e=>layer(e,'EQ_ENV_RIGHT'))).w).toBeCloseTo(280,5);
+ expect(shapes(all,'equipment-reference-qt-printer','front')).toHaveLength(4);
+ expect(shapes(all,'equipment-reference-qt-screen-side','right')).toHaveLength(4);
+ expect(entities(buildEquipmentDrawingDxf(d,'legacy')).filter(e=>v(e,8)?.startsWith('EQ_REF_'))).toHaveLength(0);
+ expect(JSON.stringify(d)).toBe(before);
+});

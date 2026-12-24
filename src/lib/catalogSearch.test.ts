@@ -84,3 +84,9 @@ it('finds XFX by formal kit model and dedicated lighting category, not HVAC',()=
  expect(searchCatalog(index,'XFX450DEN LE9','lighting','builtin').results.map(e=>e.preset.id)).toEqual(['panasonic-xfx450denle9']);
  expect(searchCatalog(index,'XFX450DEN LE9','hvac','all').results).toHaveLength(0);
 });
+
+it('QT300 dedicated white max-height registered candidate and old generic stay distinct',()=>{
+ const builtin=searchCatalog(index,'QT-300','pos','builtin').results.map(e=>e.preset.id);
+ const generic=searchCatalog(index,'QT-300','pos','generic').results.map(e=>e.preset.id);
+ expect(builtin).toContain('toshibatec-qt300-15-white-max419');expect(generic).toContain('toshibatec-qt300');expect(generic).not.toContain('toshibatec-qt300-15-white-max419');
+});

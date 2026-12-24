@@ -1980,3 +1980,14 @@ it('draws XFX direct ceiling review from the same host gate, no false FL for spo
  expect(JSON.stringify(d)).toBe(before);expect(buildPlanSvg(d)).toBe(svg);
  for(const s of [svg,invalid])expect(splitOverallDimensionsForPdf(parseSvg(s),true)?.vectorRects.some(r=>r.widthMm===378&&r.heightMm===36.6)).toBe(true);
 });
+
+it('draws QT300 static base and approximate screen only for the new exact ID/shape',()=>{
+ const f:Fixture={...fixture,id:'qt300',name:'QT-300',kind:'register',shapeKey:'pos-compact-15-integrated-printer' as Fixture['shapeKey'],assetPresetId:'toshibatec-qt300-15-white-max419',placementMode:'surface',width:.359,depth:.28,height:.419,x:1,y:1,rotation:30,phase:'new'};
+ const d=floorplan({fixtures:[f],zones:[]}),before=JSON.stringify(d),svg=buildPlanSvg(d);
+ const get=(role:string)=>svg.match(new RegExp(`<[^>]+data-role="${role}"[^>]*>`))?.[0]??'',n=(t:string,k:string)=>Number(t.match(new RegExp(` ${k}="([^"]+)"`))?.[1]),scale=Number(svg.match(/data-scale-svg-units-per-meter="([^"]+)"/)?.[1]);
+ const base=get('fixture-qt300-base'),screen=get('fixture-qt300-screen-reference');
+ expect(n(base,'width')*1000/scale).toBeCloseTo(265,5);expect(n(base,'height')*1000/scale).toBeCloseTo(271,5);
+ expect(n(screen,'width')*1000/scale).toBeCloseTo(359,5);expect(n(screen,'height')*1000/scale).toBeCloseTo(118,5);expect(n(base,'y')-n(screen,'y')).toBeCloseTo(9*scale/1000,5);
+ expect(screen).toContain('data-reference-kind="independent-static-approximation"');expect(JSON.stringify(d)).toBe(before);
+ for(const old of [{...f,assetPresetId:'toshibatec-qt300'},{...f,shapeKey:'pos-register' as Fixture['shapeKey']}])expect(buildPlanSvg(floorplan({fixtures:[old],zones:[]}))).not.toContain('fixture-qt300-base');
+});

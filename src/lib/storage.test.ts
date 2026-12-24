@@ -888,3 +888,15 @@ it('XFX ceiling shape, dimensions and pose roundtrip; invalid support references
  expect(wrong.fixtures[0].supportFixtureId).toBeUndefined();
  expect(wrong.fixtures[0]).toMatchObject({shapeKey:f.shapeKey,placementMode:'surface',x:f.x,y:f.y,width:f.width,depth:f.depth,rotation:30});
 });
+
+it('QT300 exact static white shape keeps authored support pose and legacy generic unchanged across storage',()=>{
+ const support={...createFixture('counter',2,2),id:'support',width:1.5,depth:1.5,height:.85,x:0,y:0};
+ const fixture={...createFixture('register',.6,.6),id:'qt',assetPresetId:'toshibatec-qt300-15-white-max419',shapeKey:'pos-compact-15-integrated-printer' as const,placementMode:'surface' as const,width:.359,depth:.28,height:.419,x:.4,y:.4,rotation:30,supportFixtureId:support.id,manufacturer:'東芝テック',model:'QT-300'};
+ const old={...fixture,id:'old',assetPresetId:'toshibatec-qt300',shapeKey:'pos-compact' as const,x:.9,y:.9};
+ const doc=makeDocument(createDefaultProject('retail'),[],[support,fixture,old],[]);
+ const restored=parseDocument(JSON.stringify(doc))!;
+ expect(restored.fixtures[1]).toMatchObject({assetPresetId:fixture.assetPresetId,shapeKey:fixture.shapeKey,x:.4,y:.4,width:.359,depth:.28,height:.419,rotation:30,supportFixtureId:support.id});
+ expect(restored.fixtures[2]).toMatchObject({assetPresetId:old.assetPresetId,shapeKey:old.shapeKey,x:old.x,y:old.y,name:old.name});
+ const invalid=parseDocument(JSON.stringify({...doc,fixtures:[support,{...fixture,x:4},old]}))!;
+ expect(invalid.fixtures[1]).toMatchObject({x:4,y:.4,width:.359,depth:.28,height:.419,rotation:30});expect(invalid.fixtures[1].supportFixtureId).toBeUndefined();
+});

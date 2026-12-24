@@ -184,3 +184,13 @@ it('XFX static direct-ceiling reference distinguishes registered exact data from
    expect(inspectFixtureModelReference({...f,...patch},state,context)).toMatchObject({shapeStatus:'mismatch',referenceConditionsMatch:false});
  expect(inspectFixtureModelReference(f,state,{...context,ceilings:[ceiling,{...ceiling,id:'duplicate'}]})).toMatchObject({placementStatus:'unconfirmed',referenceConditionsMatch:false});
 });
+
+it('QT300 geometric support remains distinct from exact static max-height model conditions',()=>{
+ const {f,state}=setup('toshibatec-qt300-15-white-max419');
+ const supported={...f,supportFixtureId:support.id},base={...state,fixtures:[support,supported]};
+ expect(inspectFixtureModelReference(supported,base)).toMatchObject({referenceConditionsMatch:true,dimensionStatus:'exact',shapeStatus:'matched',placementStatus:'matched'});
+ const resized={...supported,width:.3595},edited={...base,fixtures:[support,resized]};
+ expect(inspectFixtureModelReference(resized,edited)).toMatchObject({referenceConditionsMatch:false,dimensionStatus:'mismatch',placementStatus:'matched'});
+ expect(inspectFixtureModelReference({...supported,supportFixtureId:undefined},base)).toMatchObject({referenceConditionsMatch:false,placementStatus:'unconfirmed'});
+ for(const change of [{kind:'counter' as const},{manufacturer:'other'},{model:'other'},{shapeKey:'pos-compact' as const}])expect(inspectFixtureModelReference({...supported,...change},base)).toMatchObject({referenceConditionsMatch:false,shapeStatus:'mismatch'});
+});

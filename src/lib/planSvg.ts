@@ -4,6 +4,7 @@ import { orderedPlanFixtures } from './fixturePlanPaintOrder';
 import { lateralShowcasePlanMarks } from './lateralShowcasePlanSymbol';
 import { nocriaWallPlanMarks } from './nocriaWallPlanSymbol';
 import { checkoutLanePlanMarks } from './checkoutLanePlanSymbol';
+import { qt300PlanMarks } from './qt300PlanSymbol';
 import { mshcRampPlanMarks } from './mshcRampPlanSymbol';
 import { fixtureCeilingDrawingReference } from './fixtureCeilingDrawingReference';
 import { xfxLinearLightPlanMarks } from './xfxLinearLightPlanSymbol';
@@ -819,6 +820,10 @@ function fixtureSymbolSvg(fixture: Fixture, sx: (m: number) => number, sy: (m: n
   if (String(symbol) === 'pos-checkout-lane-tower' && fixture.assetPresetId === 'teraoka-webspeeza-sl-s') {
     const {tower,monitorFront}=checkoutLanePlanMarks(cx,cy,width,depth);
     return [open,`<rect data-role="fixture-checkout-tower" data-reference-counter-top-mm="630" data-reference-tower-height-mm="750" data-reference-local="proportional-static-schematic" x="${tower.x}" y="${tower.y}" width="${tower.width}" height="${tower.height}" stroke-dasharray="3 2"/>`,`<line data-role="fixture-checkout-monitor-front" x1="${monitorFront.x1}" y1="${monitorFront.y1}" x2="${monitorFront.x2}" y2="${monitorFront.y2}"/>`,close];
+  }
+  if (String(symbol) === 'pos-compact-15-integrated-printer' && fixture.assetPresetId === 'toshibatec-qt300-15-white-max419') {
+    const {base,screen}=qt300PlanMarks(cx,cy,width,depth);
+    return [open,`<rect data-role="fixture-qt300-base" data-reference-local="proportional-static-schematic" x="${base.x}" y="${base.y}" width="${base.width}" height="${base.height}"/>`,`<rect data-role="fixture-qt300-screen-reference" data-reference-kind="independent-static-approximation" x="${screen.x}" y="${screen.y}" width="${screen.width}" height="${screen.height}" stroke-dasharray="3 2"/>`,close];
   }
   if (fixture.kind === 'register' || String(symbol).startsWith('pos-')) {
     return [open, `<rect x="${x + width * 0.22}" y="${y + depth * 0.2}" width="${width * 0.56}" height="${depth * 0.4}" rx="2"/>`, `<line x1="${cx}" y1="${y + depth * 0.6}" x2="${cx}" y2="${y + depth * 0.8}"/>`, close];

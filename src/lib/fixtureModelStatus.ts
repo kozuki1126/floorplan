@@ -2,7 +2,7 @@ import type { AssetModel, Ceiling, Fixture, FixtureTypeDefinition, Opening, Wall
 import { builtinAssetForPreset, builtinManifestForPreset, isReservedBuiltinStorageKey } from './builtinAssets';
 import type { VerifiedNativeAsset } from './verifiedImportRegistry';
 import { findAssetPreset, resolveAssetRenderProfile } from '../data/fixtureAssets';
-import { fixturePlacementMode, hasGroundedGeometricSupport, hasValidDirectCeilingReferenceHost, hasValidWallFixtureHost } from './fixturePlacement';
+import { fixturePlacementMode, hasGroundedGeometricSupport, hasValidDirectCeilingReferenceHost, hasValidWallFixtureHost, isVisualOnlyQt300, hasGroundedQt300Reference } from './fixturePlacement';
 
 interface ModelState { fixtures:Fixture[];fixtureTypes:FixtureTypeDefinition[];assets:AssetModel[] }
 interface PlacementContext {storeyHeight?:number;walls?:Wall[];ceilings?:Ceiling[];openings?:Opening[]}
@@ -77,6 +77,7 @@ export function inspectFixtureModelReference(fixture:Fixture,state:ModelState,co
   if(reference){
     if(rows.some(r=>r.editedMm===null||r.editedMm<=0)){dimensionStatus='unknown';dimensions='登録外形と編集寸法を照合できません';}
     else if(rows.every(r=>Math.abs(r.deltaMm!)<=1e-6)){dimensionStatus='exact';dimensions='登録外形と編集寸法が一致';}
+    else if(fixture.assetPresetId==='toshibatec-qt300-15-white-max419'){dimensionStatus='mismatch';dimensions='寸法不一致・最大高固定POSの厳密原寸条件外';}
     else if(fixture.assetPresetId==='panasonic-xfx450denle9'){dimensionStatus='mismatch';dimensions='寸法不一致・天井直付照明の厳密原寸条件外';}
     else if(fixture.assetPresetId==='maruzen-mshc30se-ramp-reference'){dimensionStatus='mismatch';dimensions='寸法不一致・図面スロープ参考の厳密原寸条件外';}
     else if(rows.every(r=>Math.abs(r.deltaMm!)<=1+1e-9)){dimensionStatus='within-tolerance';dimensions='差あり・原寸表示の寸法許容範囲内（各軸1mm）';}
@@ -91,7 +92,7 @@ export function inspectFixtureModelReference(fixture:Fixture,state:ModelState,co
   else if(!finitePose)placement='位置または外形が未確認';
   else if(reference&&mode!==reference.placementMode)placement=`設置方式不一致（登録 ${modeLabel[reference.placementMode]}／編集 ${modeLabel[mode]}）`;
   else if(mode==='surface'){
-    placementMatch=hasGroundedGeometricSupport(fixture,state.fixtures);
+    placementMatch=isVisualOnlyQt300(fixture)?hasGroundedQt300Reference(fixture,state.fixtures):hasGroundedGeometricSupport(fixture,state.fixtures);
     placement=placementMatch?'卓上支持面の図面上の幾何条件一致':'卓上支持面が未確認・原寸表示の支持条件外';
   }else if(mode==='wall'){
     placementMatch=context.storeyHeight!==undefined&&hasValidWallFixtureHost(fixture,context.walls??[],context.storeyHeight,context.ceilings,context.openings);
@@ -119,7 +120,9 @@ export function inspectFixtureModelReference(fixture:Fixture,state:ModelState,co
     ||(fixture.kind==='custom'&&fixture.manufacturer==='マルゼン'&&fixture.model==='MSHC-30SE');
   const xfxIdentityMatch=fixture.assetPresetId!=='panasonic-xfx450denle9'
     ||(fixture.kind==='custom'&&fixture.manufacturer==='パナソニック エレクトリックワークス'&&fixture.model==='XFX450DEN LE9');
-  const shapeMatch=reference?Boolean(expectedShape&&fixture.shapeKey===expectedShape&&mshcIdentityMatch&&xfxIdentityMatch||defaultChairShapeMatch):true;
+  const qt300IdentityMatch=fixture.assetPresetId!=='toshibatec-qt300-15-white-max419'
+    ||(fixture.kind==='register'&&fixture.manufacturer==='東芝テック'&&fixture.model==='QT-300');
+  const shapeMatch=reference?Boolean(expectedShape&&fixture.shapeKey===expectedShape&&mshcIdentityMatch&&xfxIdentityMatch&&qt300IdentityMatch||defaultChairShapeMatch):true;
   let shape:string|null=null;
   let shapeStatus:FixtureModelReferenceStatus['shapeStatus']='none';
   if(fixture.assetPresetId==='fujitsu-as-x404r2'&&fixture.shapeKey==='aircon-wall'){

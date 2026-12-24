@@ -1400,3 +1400,20 @@ it('uses XFX direct-ceiling validated FL in existing CSV and DXF XDATA only, pre
  const bad={...doc,fixtures:[{...light,placementMode:'floor' as const},panel]};expect((await csv(bad))[1]![index]).toBe('');expect(xdata(await dxfBlob(bad).text(),light.id)).toEqual(expect.arrayContaining(['CEILING_HOST_STATUS=NEEDS_REVIEW','FL_BASE_MM=UNKNOWN','PLACEMENT UTF8HEX 1/1 666C6F6F72']));
  expect(JSON.stringify(doc)).toBe(before);
 });
+
+it('QT300 full-envelope support across SVG, CSV, DXF and A4; millimeter spill or absent host never fabricates FL',async()=>{
+ const doc=makeDocument(createDefaultProject('retail'),[],[],[]),level=doc.levels[0]!;
+ const support:Fixture={id:'qt-deck',name:'Support',kind:'counter',levelId:level.id,x:2,y:2,width:.6,depth:.4,height:.8,rotation:0,color:'#888',locked:false,placementMode:'floor'};
+ const qt:Fixture={...support,id:'qt',name:'QT300',kind:'register',manufacturer:'東芝テック',model:'QT-300',assetPresetId:'toshibatec-qt300-15-white-max419',shapeKey:'pos-compact-15-integrated-printer',x:2.1,y:2.06,width:.359,depth:.28,height:.419,placementMode:'surface',supportFixtureId:support.id};
+ const invalid={...qt,id:'qt-spill',x:2.242},missing={...qt,id:'qt-missing',supportFixtureId:undefined};
+ doc.fixtures=[support,qt,invalid,missing];const before=JSON.stringify(doc);
+ const csv=(await fixturesCsvBlob(doc).text()).replace(/^\uFEFF/,'').split('\r\n').map(l=>l.split(','));
+ const index=(name:string)=>csv[0]!.indexOf(name),row=(id:string)=>csv.find(l=>l[index('什器ID')]===id)!;
+ expect(row(qt.id)[index('FL下端参考(mm)')]).toBe('800');for(const f of [invalid,missing])expect(row(f.id)[index('FL下端参考(mm)')]).toBe('');
+ const a4=equipmentScheduleEntries(doc);expect(a4[1]!.lines[5]).toContain('FL+800mm');for(const r of a4.slice(2)){expect(r.lines[5]).toContain('要確認');expect(r.lines[5]).not.toContain('FL+');}
+ const svg=await (await svgBlob(doc)).text(),polygon=(id:string)=>svg.match(new RegExp('<polygon[^>]*data-fixture-id="'+id+'"[^>]*/>'))?.[0]??'';
+ expect(polygon(qt.id)).toContain('data-reference-fl-base-mm="800"');for(const f of [invalid,missing])expect(polygon(f.id)).not.toContain('data-reference-fl-base-mm');
+ const dxf=await dxfBlob(doc).text();expect(dxfComments(dxf)).toContain('FIXTURE_MOUNT ID qt LAYER FIXTURE_SURFACE SUPPORT qt-deck FL_BASE_MM 800 GEOMETRY_ONLY');
+ expect(dxfComments(dxf)).toContain('FIXTURE_MOUNT ID qt-spill LAYER FIXTURE_SURFACE_UNVERIFIED SUPPORT qt-deck FL_BASE_MM UNKNOWN GEOMETRY_ONLY');
+ expect(JSON.stringify(doc)).toBe(before);
+});

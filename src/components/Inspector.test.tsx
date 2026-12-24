@@ -122,3 +122,8 @@ it('describes XFX as static registered geometry requiring ceiling host, not emit
  const status=catalogModelAvailability('panasonic-xfx450denle9');
  expect(status.label).toContain('要天井面・消灯');expect(status.detail).toContain('1250×230×50mm');expect(status.detail).toContain('発光・照度・配光・電気・取付施工は未認証');
 });
+
+it('QT300 new registered 15-inch white max419 static OFF differs from old generic',()=>{
+ const legacy=catalogModelAvailability('toshibatec-qt300'),native=catalogModelAvailability('toshibatec-qt300-15-white-max419');
+ expect(legacy.label).toContain('旧型番参照');expect(native.label).toContain('要支持面・消灯');expect(native.detail).toContain('ベース265×271mm');expect(native.detail).toContain('決済・印刷・電気・耐荷重・施工は未認証');
+});

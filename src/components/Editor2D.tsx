@@ -6,6 +6,7 @@ import { nocriaWallPlanMarks } from '../lib/nocriaWallPlanSymbol';
 import { checkoutLanePlanMarks } from '../lib/checkoutLanePlanSymbol';
 import { mshcRampPlanMarks } from '../lib/mshcRampPlanSymbol';
 import { xfxLinearLightPlanMarks } from '../lib/xfxLinearLightPlanSymbol';
+import { qt300PlanMarks } from '../lib/qt300PlanSymbol';
 import { fixtureBehindExpandedWallHit } from '../lib/wallFixtureHit';
 export { orderedPlanFixtures } from '../lib/fixturePlanPaintOrder';
 import { forwardRef, useCallback, useEffect, useId, useImperativeHandle, useMemo, useRef, useState } from 'react';
@@ -4116,6 +4117,13 @@ function FixturePlanSymbol({ fixture, scale }: { fixture: Fixture; scale: number
     </g>;
   }
 
+  if(symbol==='pos-compact-15-integrated-printer'&&fixture.assetPresetId==='toshibatec-qt300-15-white-max419'){
+    const {base,screen}=qt300PlanMarks(cx,cy,width,depth);
+    return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
+      <rect data-role="fixture-qt300-base" data-reference-local="proportional-static-schematic" {...base}/>
+      <rect data-role="fixture-qt300-screen-reference" data-reference-kind="independent-static-approximation" {...screen} strokeDasharray={`${3/scale} ${2/scale}`}/>
+    </g>;
+  }
   if (fixture.kind === 'register' || symbol === 'pos-compact' || symbol === 'pos-flat' || symbol === 'pos-self-checkout') {
     return <g pointerEvents="none" aria-hidden="true" opacity={0.74} {...shared}>
       <rect x={x + width * 0.22} y={y + depth * 0.2} width={width * 0.56} height={depth * 0.38} rx={Math.min(width, depth) * 0.08} />

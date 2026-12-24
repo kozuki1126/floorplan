@@ -4904,6 +4904,50 @@ describe('ThreePreview v4 footprint rendering', () => {
   });
 });
 
+
+
+describe('read-only direct ceiling reference warning in the 3D toolbar', () => {
+  const level: Level = { id: 'ground', name: '1階', elevation: 0, height: 3, locked: false };
+  const other: Level = { ...level, id: 'upper', name: '2階', elevation: 3 };
+  const light: Fixture = { id: 'xfx', name: 'XFX450DEN LE9', kind: 'custom', levelId: level.id,
+    x: .875, y: 1.385, width: 1.25, depth: .23, height: .05, rotation: 0, color: '#e8e7e2',
+    locked: false, assetPresetId: 'panasonic-xfx450denle9', shapeKey: 'linear-led-base-light-surface',
+    manufacturer: 'パナソニック エレクトリックワークス', model: 'XFX450DEN LE9', placementMode: 'ceiling' };
+  const ceiling: Ceiling = { id: 'host', name: '検証天井', levelId: level.id, x: 0, y: 0, width: 3,
+    depth: 3, elevation: 2.4, thickness: .08, locked: false };
+  const panel: Fixture = { ...light, id: 'mitsu', name: 'PLP-P160EWF', kind: 'aircon',
+    assetPresetId: 'mitsubishi-pl-zrp80ea-plp-p160ewf-panel', shapeKey: 'aircon-cassette-panel',
+    manufacturer: '三菱電機', model: 'PLP-P160EWF', x: 1, y: 1, width: .95, depth: .95, height: .04 };
+  const render = (fixtures: Fixture[], ceilings: Ceiling[], showFixtures = true) => renderToStaticMarkup(createElement(ThreePreview, {
+    project: createDefaultProject('retail'), levels: [level,other], activeLevelId: level.id,
+    zones: [], fixtures, fixtureTypes: [], obstacles: [], walls: [], openings: [], ceilings, materials: DEFAULT_MATERIALS,
+    assets: [], viewSettings: { ...DEFAULT_VIEW_SETTINGS, template: 'work', layers: { ...DEFAULT_VIEW_SETTINGS.layers, fixtures: showFixtures } },
+    interactionMode: 'viewing', selection: null, readOnly: true, snapEnabled: true, snapStep: .1,
+    onToggleSnap: () => undefined, onSelect: () => undefined, onBeginGesture: () => undefined,
+    onEndGesture: () => undefined, onUpdateZone: () => undefined, onUpdateFixture: () => undefined,
+    onUpdateObstacle: () => undefined,
+  }));
+  it('shows one amber authored-scope warning for a missing host, independently of native proof failures', () => {
+    const html=render([light],[]);
+    expect(html).toContain('data-direct-ceiling-unconfirmed-count="1"');
+    expect(html).toContain('選択階の天井直付未確認 1件（FL未確認・仮表示対象）');
+    expect(html).toMatch(/role="status" aria-live="polite" aria-atomic="true" data-direct-ceiling-unconfirmed-count="1"/);
+    expect(html).not.toContain('data-fast-builtin-failure-notice');
+    expect(html).not.toContain('FL上端');
+  });
+  it('suppresses the warning for confirmed XFX and legacy panels; duplicate host only invalidates XFX', () => {
+    expect(render([light,panel],[ceiling])).not.toContain('data-direct-ceiling-unconfirmed-count');
+    expect(render([light,panel],[ceiling,{...ceiling,id:'duplicate'}])).toContain('data-direct-ceiling-unconfirmed-count="1"');
+  });
+  it('labels authored active floor explicitly even with fixture display layer off, ignoring other-level and demolished references', () => {
+    const html=render([light,panel,{...light,id:'upper-light',levelId:other.id},{...panel,id:'demolished',phase:'demolish'}],[],false);
+    expect(html).toContain('data-direct-ceiling-unconfirmed-count="2"');
+    expect(html).toContain('選択階の天井直付未確認 2件（FL未確認・仮表示対象）');
+    expect(html).toContain('表示レイヤーやGLB描画結果とは別の集計');
+    expect(render([{...light,levelId:other.id},{...panel,phase:'demolish'}],[])).not.toContain('data-direct-ceiling-unconfirmed-count');
+  });
+});
+
 describe('ThreePreview interaction rendering policy integration', () => {
   const presentationSettings = (): ViewSettings => ({
     ...DEFAULT_VIEW_SETTINGS,
@@ -8602,4 +8646,85 @@ describe('XFX exact static direct-ceiling native admission',()=>{
    disposeTree(imported);disposeTree(source);
   }
  });
+});
+
+describe('QT-300 exact static maximum-height surface native admission',()=>{
+ const preset='toshibatec-qt300-15-white-max419';
+ const project=createDefaultProject('retail'),levels:Level[]=[{id:'active',name:'Upper',elevation:4,height:3.2,locked:false}];
+ const desk:Fixture={...createFixture('table2',2,2,'active'),id:'qt-desk',x:1,y:1,width:1,depth:.7,height:.85,rotation:0,placementMode:'floor'};
+ const fixture:Fixture={...createFixture('register',2,2,'active'),id:'qt',x:1.3,y:1.2,width:.359,depth:.28,height:.419,rotation:30,placementMode:'surface',supportFixtureId:desk.id,shapeKey:'pos-compact-15-integrated-printer',assetPresetId:preset,manufacturer:'東芝テック',model:'QT-300',fixtureTypeId:'type-qt'};
+ const near=builtinAssetForPreset(preset,'near','0.1.1')!;
+ const type:FixtureTypeDefinition={id:'type-qt',name:'QT-300 15型 white OFF',width:.359,depth:.28,height:.419,assetModelId:near.id,frontClearance:0,sideClearance:0,utilities:[]};
+ const badFixtures:Partial<Fixture>[]=[{assetPresetId:'toshibatec-qt300'},{shapeKey:'pos-compact'},{manufacturer:'other'},{model:'other'},{kind:'custom'},{width:.3595},{depth:.2805},{height:.403},{placementMode:undefined},{placementMode:'floor'},{supportFixtureId:undefined},{hostWallId:'fake'},{hostWallSide:1},{phase:'demolish'},{x:5},{levelId:'other'}];
+ const badDesks:Fixture[][]=[[],[{...desk,levelId:'other'}],[{...desk,height:undefined}],[{...desk,phase:'demolish'}],[{...desk,width:.3}],[desk,{...desk}]];
+ it('admits exact linked grounded support only and keeps inert proxy within the measured envelope',()=>{
+  expect(fastBuiltinFixtureImportRequests([fixture,desk],[type],[near],'active')[0]?.asset?.storageKey).toBe(builtinAssetForPreset(preset,'far','0.1.1')?.storageKey);
+  for(const patch of badFixtures)expect(fastBuiltinFixtureImportRequests([{...fixture,...patch},desk],[type],[near],'active')).toEqual([]);
+  for(const supports of badDesks)expect(fastBuiltinFixtureImportRequests([fixture,...supports],[type],[near],'active')).toEqual([]);
+  const batch=createFastFixtureBatch([fixture,desk],project),mesh=batch.getObjectByName('Fixture_FastBatch_Bodies_pos-compact-15-integrated-printer') as THREE.InstancedMesh;
+  expect(mesh.count).toBe(1);for(let i=0;i<3;i++){expect(mesh.geometry.boundingBox!.min.getComponent(i)).toBeCloseTo(-.5,5);expect(mesh.geometry.boundingBox!.max.getComponent(i)).toBeCloseTo(.5,5);}
+  const colors=mesh.geometry.getAttribute('color');expect(colors.count).toBe(mesh.geometry.getAttribute('position').count);expect(Array.from(colors.array).some(v=>v<.02)).toBe(true);
+  const invalid=createFastFixtureBatch([{...fixture,x:5},desk],project);
+  expect(invalid.getObjectByName('Fixture_FastBatch_Bodies_pos-compact-15-integrated-printer')).toBeUndefined();
+  disposeTree(batch);disposeTree(invalid);
+ });
+ it('authenticates Near/Far, rejects old or unsupported native links, preserves exact support FL/materials and rejects retained stale transforms',async()=>{
+  for(const [lod,triangles,bytes,sha] of [['near',1020,52540,'d3bf40ddd50fe883c67517f370b6a185ecd5739d0d9b474795ac09681354d88c'],['far',456,25620,'8bdbf0857682fd38f38e18c7ad7011a3e42d12cf5d1c21ba2e27f72127fe584e']] as const){
+   const asset=builtinAssetForPreset(preset,lod,'0.1.1')!,buffer=await(await getBuiltinAssetBlob(asset.storageKey))!.arrayBuffer();
+   expect(buffer.byteLength).toBe(bytes);expect((await authenticateVerifiedNativeAsset(buffer))?.sha256).toBe(sha);
+   const source=await parseImportedGltfBuffer(buffer);
+   for(const patch of badFixtures){const changed={...fixture,...patch};expect(()=>createImportedFixtureRoot(source,changed,type,asset,project,levels,[changed,desk],[])).toThrow('QT-300');}
+   for(const supports of badDesks)expect(()=>createImportedFixtureRoot(source,fixture,type,asset,project,levels,[fixture,...supports],[])).toThrow('QT-300');
+   const imported=createImportedFixtureRoot(source,fixture,type,asset,project,levels,[fixture,desk],[]);
+   expect(imported.userData).toMatchObject({importedAssetSurfaceSupportVerified:true,importedAssetSurfaceSupportId:desk.id,importedAssetDeviceState:'off',importedAssetPlacementBaseElevationMm:850,importedAssetWorldBaseElevationMm:4850,importedAssetUniformScaleMicrounits:1000000,importedAssetRenderedTriangleCount:triangles,importedAssetFittedSizeMm:{width:359,depth:280,height:419},importedAssetInstallationStatus:'unverified'});
+   const world=new THREE.Box3().setFromObject(imported);expect(world.min.y).toBeCloseTo(4.85,6);expect(world.max.y).toBeCloseTo(5.269,6);
+   const meshes:THREE.Mesh[]=[];imported.traverse(o=>{expect(o).not.toBeInstanceOf(THREE.Light);if(o instanceof THREE.Mesh)meshes.push(o);});
+   expect(meshes).toHaveLength(4);const geometry=meshes.map(m=>m.geometry);
+   for(const m of meshes){const mat=m.material as THREE.MeshStandardMaterial;expect(mat.transparent).toBe(false);expect(mat.emissive.getHex()).toBe(0);expect(m.geometry.getAttribute('color')).toBeUndefined();}
+   if(lod==='far'){
+    const m=meshes.find(m=>(m.material as THREE.Material).name==='Inactive touch screen surface')!,mat=m.material as THREE.MeshStandardMaterial;
+    mat.emissive.setRGB(.1,.1,.1);expect(()=>prepareFastBuiltinPreview(imported)).toThrow('QT-300 exact nonemissive material');mat.emissive.setRGB(0,0,0);
+    mat.color.setRGB(.1,.1,.1);expect(()=>prepareFastBuiltinPreview(imported)).toThrow('QT-300 exact nonemissive material');mat.color.setRGB(.027,.033,.037);
+    prepareFastBuiltinPreview(imported);expect(imported.userData).toMatchObject({fastBuiltinDraws:4,fastBuiltinRenderTriangles:456,fastBuiltinTransparentMeshes:0});
+    for(const [i,m]of meshes.entries()){expect(m.geometry).toBe(geometry[i]);expect(m.material).toBeInstanceOf(THREE.MeshLambertMaterial);expect((m.material as THREE.MeshLambertMaterial).emissive.getHex()).toBe(0);}
+   }else{
+    const modelRoot=new THREE.Group(),level=levelRoot('active',4);
+    for(const f of [fixture,desk]){const proxy=new THREE.Group();proxy.name='Fixture_Proxy_'+f.id;proxy.userData={selectableType:'fixture',selectableId:f.id};proxy.add(new THREE.Mesh(new THREE.BoxGeometry(f.width,f.height??1,f.depth),new THREE.MeshBasicMaterial()));level.add(proxy);}
+    modelRoot.add(level,imported);
+    const raised={...desk,height:.9},moved={...fixture,x:1.31,rotation:-30};
+    expect(updateRetainedFixtureTransforms(modelRoot,[moved,raised],project,levels,[])).toBe(true);expect(imported.position.y).toBeCloseTo(4.9,6);expect(imported.rotation.y).toBeCloseTo(Math.PI/6,6);
+    expect(updateRetainedFixtureTransforms(modelRoot,[{...moved,x:5},raised],project,levels,[])).toBe(false);
+    expect(updateRetainedFixtureTransforms(modelRoot,[moved,{...raised,width:.2}],project,levels,[])).toBe(false);
+    expect(updateRetainedFixtureTransforms(modelRoot,[{...moved,model:'spoof'},raised],project,levels,[])).toBe(false);
+    modelRoot.remove(imported);disposeTree(modelRoot);
+   }
+   disposeTree(imported);disposeTree(source);
+  }
+ });
+});
+
+it('QT-300 exact invalid dedicated references use an inert exact-envelope detailed/GLB proxy; old generic remains unchanged',()=>{
+ const project=createDefaultProject('retail'),level:Level={id:'active',name:'Active',elevation:0,height:3.2,locked:false};
+ const desk:Fixture={...createFixture('counter',1,1,'active'),id:'desk-qt',name:'desk',x:1,y:1,width:1.2,depth:.8,height:.85,rotation:0,placementMode:'floor'};
+ const qt:Fixture={...createFixture('register',1,1,'active'),id:'qt-inert',name:'qt-inert',x:1.3,y:1.2,width:.359,depth:.28,height:.419,rotation:0,placementMode:'surface',supportFixtureId:desk.id,assetPresetId:'toshibatec-qt300-15-white-max419',shapeKey:'pos-compact-15-integrated-printer',manufacturer:'東芝テック',model:'QT-300'};
+ const cases:Fixture[]=[{...qt,supportFixtureId:undefined},{...qt,x:5},{...qt,width:.3595},{...qt,manufacturer:'unknown'},{...qt,assetPresetId:'other'}];
+ for(const value of cases){
+  const model=new THREE.Group(),helper=new THREE.Group();
+  buildStackedStoreModel(model,helper,project,[level],level.id,[],[value,desk],[],[],[],[],DEFAULT_MATERIALS,DEFAULT_VIEW_SETTINGS,'detailed',1,()=>new THREE.MeshStandardMaterial({color:'#ffffff'}));
+  const check=(root:THREE.Group)=>{
+   const node=root.getObjectByName('Fixture_qt-inert')!;expect(node).toBeTruthy();
+   const meshes:THREE.Mesh[]=[];node.traverse(o=>{expect(o).not.toBeInstanceOf(THREE.Light);if(o instanceof THREE.Mesh)meshes.push(o);});expect(meshes).toHaveLength(1);
+   const mat=meshes[0].material as THREE.MeshStandardMaterial;expect(mat.emissive.getHex()).toBe(0);
+   const bounds=new THREE.Box3().setFromObject(node),size=bounds.getSize(new THREE.Vector3());
+   expect(size.x).toBeCloseTo(value.width,6);expect(size.y).toBeCloseTo(value.height!,6);expect(size.z).toBeCloseTo(value.depth,6);
+  };
+  check(model);const staging=createGlbExportStaging(model,createLevelPresentationState());check(staging.root);staging.dispose();disposeTree(model);disposeTree(helper);
+ }
+ const model=new THREE.Group(),helper=new THREE.Group();
+ const valid={...qt},old:Fixture={...qt,id:'legacy-qt',name:'legacy-qt',assetPresetId:'toshibatec-qt300',shapeKey:'pos-compact'};
+ buildStackedStoreModel(model,helper,project,[level],level.id,[],[valid,old,desk],[],[],[],[],DEFAULT_MATERIALS,DEFAULT_VIEW_SETTINGS,'detailed',1,()=>new THREE.MeshStandardMaterial({color:'#ffffff'}));
+ const validNode=model.getObjectByName('Fixture_qt-inert')!,oldNode=model.getObjectByName('Fixture_legacy-qt')!;
+ expect(validNode.children.length).toBeGreaterThan(0);expect(oldNode.children.length).toBeGreaterThan(1);
+ let oldEmission=false;oldNode.traverse(o=>{if(o instanceof THREE.Mesh&&o.material instanceof THREE.MeshStandardMaterial&&o.material.emissive.getHex()!==0)oldEmission=true;});expect(oldEmission).toBe(true);
+ disposeTree(model);disposeTree(helper);
 });

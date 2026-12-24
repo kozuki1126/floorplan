@@ -145,3 +145,18 @@ it('draws standalone checkout S at 1:20 and keeps counter, tower and optional ad
   const raw=doc();raw.fixtures=[f];const r=parseSvg(buildEquipmentDrawingSvg(raw,f.id));expect(metadata(r).reference).toBeNull();expect(find(r,'equipment-reference-lines')).toHaveLength(0);
  }
 });
+
+it('QT300 15-inch fixed max height has local 1:5 views; range and independent model facts are separate',()=>{
+ const f:Fixture={...bs2,id:'qt',name:'QT-300',kind:'register',manufacturer:'東芝テック',model:'QT-300',assetPresetId:'toshibatec-qt300-15-white-max419',shapeKey:'pos-compact-15-integrated-printer',placementMode:'surface',width:.359,depth:.28,height:.419,phase:'new'};
+ const d=doc([f]),before=JSON.stringify(d),root=parseSvg(buildEquipmentDrawingSvg(d,f.id)),m=metadata(root);
+ expect(m.scaleDenominator).toBe(5);expect(m.registeredDimensionsMm).toEqual({width:359,depth:280,height:419});
+ expect(m.manufacturerNominalDetailsMm.nominalHeightRangeMm).toEqual([403,419]);
+ expect(m.reference.nearSha256).toMatch(/^d3bf40dd/);expect(m.reference.modelReferenceMm.screenProjectionApproxMm).toEqual({width:359,depth:118});
+ expect(find(root,'equipment-reference-lines')).toHaveLength(3);
+ expect(find(root,'equipment-view').map(v=>{const a=find(v,'equipment-registered-envelope')[0]!;return [val(a,'width'),val(a,'height')]})).toEqual([[71.8,56],[71.8,83.8],[56,83.8]]);
+ expect(find(root,'equipment-reference-qt-printer')).toHaveLength(1);expect(find(root,'equipment-reference-qt-screen-side')).toHaveLength(4);
+ expect(JSON.stringify(d)).toBe(before);
+ for(const control of [{...f,assetPresetId:'toshibatec-qt300'},{...f,shapeKey:'pos-compact' as Fixture['shapeKey']},{...f,height:.403},{...f,placementMode:'floor' as const},{...f,manufacturer:'other'}]){
+   const raw=doc();raw.fixtures=[control];const c=parseSvg(buildEquipmentDrawingSvg(raw,f.id));expect(find(c,'equipment-reference-lines')).toHaveLength(0);expect(find(c,'equipment-registered-envelope')).toHaveLength(3);expect(metadata(c).reference).toBeNull();
+ }
+});

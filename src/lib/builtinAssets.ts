@@ -1,3 +1,5 @@
+import qt300NearUrl from '../assets/builtin/toshibatec-qt300-15-white-max419-v0.1.1-near.glb?inline';
+import qt300FarUrl from '../assets/builtin/toshibatec-qt300-15-white-max419-v0.1.1-far.glb?inline';
 import xfxLightNearUrl from '../assets/builtin/panasonic-xfx450denle9-v0.1.1-near.glb?inline';
 import xfxLightFarUrl from '../assets/builtin/panasonic-xfx450denle9-v0.1.1-far.glb?inline';
 import mshcRampNearUrl from '../assets/builtin/maruzen-mshc30se-ramp-reference-v0.1.2-near.glb?inline';
@@ -135,6 +137,8 @@ function record(presetId:string,lod:VerifiedNativeAsset['lod'],name:string,url:s
   };
 }
 const records=Object.freeze([
+  record('toshibatec-qt300-15-white-max419','near','QT-300 15型白（組込・最大高・消灯）',qt300NearUrl,'0.1.1'),
+  record('toshibatec-qt300-15-white-max419','far','QT-300 15型白（組込・軽量・消灯）',qt300FarUrl,'0.1.1'),
   record('panasonic-xfx450denle9','near','XFX450DEN LE9（組込・直付・消灯）',xfxLightNearUrl,'0.1.1'),
   record('panasonic-xfx450denle9','far','XFX450DEN LE9（組込・軽量・消灯）',xfxLightFarUrl,'0.1.1'),
   record('maruzen-mshc30se-ramp-reference','near','MSHC-30SE（組込・閉扉・図面スロープ参考）',mshcRampNearUrl,'0.1.2'),

@@ -63,3 +63,12 @@ it('exports checkout static stand native W/D/H and no optional equipment lines',
  expect(split.shapes.length).toBe(47);expect(find(split.rasterRoot,'equipment-checkout-nominal-facts')).toHaveLength(1);
  expect(splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,'legacy')).shapes).toHaveLength(24);
 });
+
+it('QT300 native PDF paths preserve exact W/D/H and legacy envelope-only control',()=>{
+ const f:Fixture={...fixture,id:'qt',name:'QT-300',kind:'register',manufacturer:'東芝テック',model:'QT-300',assetPresetId:'toshibatec-qt300-15-white-max419',shapeKey:'pos-compact-15-integrated-printer',width:.359,depth:.28,height:.419,placementMode:'surface'};
+ const d=makeDocument(createDefaultProject('retail'),[],[f,{...f,id:'legacy',assetPresetId:'toshibatec-qt300',shapeKey:'pos-compact'}],[]);
+ const split=splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,f.id));
+ expect(split.labels.map(v=>v.text)).toEqual(['W 359','H 419','D 280']);expect(split.shapes.filter(v=>v.kind==='rect'&&v.strokeWidth===.45).map(v=>[v.w,v.h])).toEqual([[71.8,56],[71.8,83.8],[56,83.8]]);
+ expect(split.shapes.length).toBe(52);expect(find(split.rasterRoot,'equipment-qt-nominal-facts')).toHaveLength(1);
+ expect(splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,'legacy')).shapes).toHaveLength(24);
+});

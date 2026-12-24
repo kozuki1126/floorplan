@@ -3305,8 +3305,8 @@ export default function App() {
           <span className="status-compact">{activeLevel?.name ?? '階'} · {totalArea.toFixed(0)}㎡ · {Math.round(zonedRatio * 100)}%</span>
         </span>
         <span className="status-counts">ゾーン {activeZones.length} ・ 什器 {activeFixtures.length}{activeObstacles.length > 0 ? ` ・ 障害物 ${activeObstacles.length}` : ''}</span>
-        <span className={validationPending ? 'score fair' : validation.score >= 80 ? 'score good' : validation.score >= 55 ? 'score fair' : 'score poor'}>
-          {validationPending ? '検証更新中…' : `検証スコア ${validation.score}`} · {scopedAnalysisInput.scope.kind === 'active-level' ? (activeLevel?.name ?? '現在階') : '全館'}
+        <span className={validationPending ? 'score fair' : validation.score >= 80 ? 'score good' : validation.score >= 55 ? 'score fair' : 'score poor'} title="計画の検証スコアです。施工・個別機器の取付適合を保証するものではありません。">
+          {validationPending ? '検証更新中…' : `計画検証スコア ${validation.score}`} · {scopedAnalysisInput.scope.kind === 'active-level' ? (activeLevel?.name ?? '現在階') : '全館'}
         </span>
         <span className={`autosave-status${autosaveStatus === 'quota' || autosaveStatus === 'unavailable' ? ' error' : ' dim'}`}>{autosaveStatus === 'pending' ? '自動保存: 保存中…' : autosaveStatus === 'saved' ? '自動保存: 保存済み' : autosaveStatus === 'quota' ? '自動保存失敗: 容量不足' : autosaveStatus === 'unavailable' ? '自動保存失敗: ストレージ利用不可' : '自動保存: 待機中'}</span>
         {focusMode && <span className="workspace-state">集中表示</span>}

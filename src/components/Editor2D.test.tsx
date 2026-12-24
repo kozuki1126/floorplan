@@ -1613,3 +1613,13 @@ it('draws XFX exact ID/shape cover approximation in local centered plan coordina
  for(const old of [{...f,assetPresetId:undefined},{...f,shapeKey:'aircon-cassette-panel' as const}])
   expect(renderEditor(false,{fixtures:[old],initialScale:150})).not.toContain('fixture-xfx-cover-reference');
 });
+
+it('QT300 base and inactive display projection share local coordinates, legacy generic has no dedicated marks',()=>{
+ const f:Fixture={...createFixture('register',2,3),id:'qt',assetPresetId:'toshibatec-qt300-15-white-max419',shapeKey:'pos-compact-15-integrated-printer',width:.359,depth:.28,height:.419,x:2,y:3,rotation:30,placementMode:'surface'};
+ const markup=renderEditor(false,{fixtures:[f],initialScale:150});
+ const base=markup.match(/<rect[^>]*data-role="fixture-qt300-base"[^>]*>/)?.[0]!,screen=markup.match(/<rect[^>]*data-role="fixture-qt300-screen-reference"[^>]*>/)?.[0]!;
+ const val=(tag:string,key:string)=>Number(tag.match(new RegExp(` ${key}="([^"]+)"`))?.[1]);
+ expect(val(base,'x')).toBeCloseTo(2.047,10);expect(val(base,'y')).toBeCloseTo(3.009,10);expect(val(base,'width')).toBeCloseTo(.265,10);expect(val(base,'height')).toBeCloseTo(.271,10);
+ expect(val(screen,'x')).toBeCloseTo(2,10);expect(val(screen,'y')).toBeCloseTo(3,10);expect(val(screen,'width')).toBeCloseTo(.359,10);expect(val(screen,'height')).toBeCloseTo(.118,10);expect(screen).toContain('independent-static-approximation');
+ for(const old of [{...f,assetPresetId:'toshibatec-qt300'},{...f,shapeKey:'pos-compact' as const}])expect(renderEditor(false,{fixtures:[old],initialScale:150})).not.toContain('fixture-qt300-base');
+});

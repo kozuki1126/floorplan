@@ -20,7 +20,7 @@ import type {
   ZoneKind,
 } from '../types';
 import { formatArea, zoneArea, fixturePolygon } from '../lib/geometry';
-import { FLOOR_WALL_GAPS_MM, CEILING_PANEL_PRESET_ID, XFX_LIGHT_PRESET_ID, isVisualOnlyXfxLight, directCeilingReferenceHostElevation, VISUAL_ONLY_RICE_CART_PRESET_ID, isVisualOnlyRiceCart, VISUAL_ONLY_HANDWASH_PRESET_ID, isVisualOnlyHandwashStand, VISUAL_ONLY_WASTEBIN_PRESET_ID, isVisualOnlyWastebin, VISUAL_ONLY_TEA_DISPENSER_PRESET_ID, isVisualOnlyTeaDispenser, isVisualOnlyKnifeCabinet, isVisualOnlyDishDispenser, isVisualOnlyXCart, isVisualOnlyUmbrellaStand, isVisualOnlyGuidePole, isVisualOnlySign, isVisualOnlyBakeryCart, isVisualOnlySupportChair, isVisualOnlyThreeSeatBench, isVisualOnlyShoppingCart, isVisualOnlyFoldedBasket, isVisualOnlyGarmentRack, isVisualOnlyFittingRoom, isVisualOnlyShoeMirrorStool, isVisualOnlyDigitalAFrame, isVisualOnlyDoubleBowlSink, doubleBowlSinkNominal, isVisualOnlyMshcRamp, mshcRampNominal, VISUAL_ONLY_MSHC_RAMP_PRESET_ID, measureDoubleBowlSinkReferencePoints, measureFixtureFrontProjection, measureFixtureLongitudinalEndClearance, parseFloorWallGapMm, measureFixtureAuthoredEnvelope, COLD_WORKTABLE_PRESET_ID, isColdWorktableFixture, fixtureSupportPlane, ceilingPanelHostElevation, isCeilingPanelFixture, measureFloorFixturePair, canMeasureFloorFixtureWall, measureFloorFixtureWall, measureSurfaceFixtureSupport, measureSurfaceSiblingSpacing, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, planPreciseSurfaceFixtureInPlaceRotation, planSurfaceFixtureLocalNudge, SURFACE_ROTATION_ANGLES, SURFACE_ALIGN_GAPS_MM, type SurfaceAlignMode, type SurfaceDuplicateSide, isFloorFixtureAlignmentReference, type FloorFixtureReferenceDatum, canPreciselyNudgeFixture, fixturePlacementBaseElevation, fixturePlacementMode, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable } from '../lib/fixturePlacement';
+import { FLOOR_WALL_GAPS_MM, CEILING_PANEL_PRESET_ID, XFX_LIGHT_PRESET_ID, isVisualOnlyXfxLight, QT300_PRESET_ID, isVisualOnlyQt300, qt300Nominal, hasGroundedQt300Reference, directCeilingReferenceHostElevation, VISUAL_ONLY_RICE_CART_PRESET_ID, isVisualOnlyRiceCart, VISUAL_ONLY_HANDWASH_PRESET_ID, isVisualOnlyHandwashStand, VISUAL_ONLY_WASTEBIN_PRESET_ID, isVisualOnlyWastebin, VISUAL_ONLY_TEA_DISPENSER_PRESET_ID, isVisualOnlyTeaDispenser, isVisualOnlyKnifeCabinet, isVisualOnlyDishDispenser, isVisualOnlyXCart, isVisualOnlyUmbrellaStand, isVisualOnlyGuidePole, isVisualOnlySign, isVisualOnlyBakeryCart, isVisualOnlySupportChair, isVisualOnlyThreeSeatBench, isVisualOnlyShoppingCart, isVisualOnlyFoldedBasket, isVisualOnlyGarmentRack, isVisualOnlyFittingRoom, isVisualOnlyShoeMirrorStool, isVisualOnlyDigitalAFrame, isVisualOnlyDoubleBowlSink, doubleBowlSinkNominal, isVisualOnlyMshcRamp, mshcRampNominal, VISUAL_ONLY_MSHC_RAMP_PRESET_ID, measureDoubleBowlSinkReferencePoints, measureFixtureFrontProjection, measureFixtureLongitudinalEndClearance, parseFloorWallGapMm, measureFixtureAuthoredEnvelope, COLD_WORKTABLE_PRESET_ID, isColdWorktableFixture, fixtureSupportPlane, ceilingPanelHostElevation, isCeilingPanelFixture, measureFloorFixturePair, canMeasureFloorFixtureWall, measureFloorFixtureWall, measureSurfaceFixtureSupport, measureSurfaceSiblingSpacing, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, planPreciseSurfaceFixtureInPlaceRotation, planSurfaceFixtureLocalNudge, SURFACE_ROTATION_ANGLES, SURFACE_ALIGN_GAPS_MM, type SurfaceAlignMode, type SurfaceDuplicateSide, isFloorFixtureAlignmentReference, type FloorFixtureReferenceDatum, canPreciselyNudgeFixture, fixturePlacementBaseElevation, fixturePlacementMode, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable } from '../lib/fixturePlacement';
 import { createZoneShapePreset2D, type ZoneShapePreset2D } from '../lib/zoneShapePresets2D';
 import { LengthInput } from './LengthInput';
 import { formatLengthInput, type LengthInputUnit } from '../lib/units';
@@ -108,6 +108,7 @@ export function catalogModelAvailability(presetId: string): { label: string; det
   const preset = findAssetPreset(presetId);
   const native = catalogNativeManifest(preset);
   if (!preset || !native) {
+    if(presetId==='toshibatec-qt300')return {label:'汎用3D・旧型番参照',detail:'旧QT-300の寸法のみ参照。15型白・最大高419mm・一体プリンターの専用内蔵GLBとは区別し、既存配置は変更しません。'};
     if(presetId==='maruzen-mshc-30se')return {label:'汎用3D・本体D1000',detail:'従来の本体のみ寸法参照。図面スロープ設置例D1300とは別で、旧配置を変更しません。'};
     if(presetId===VISUAL_ONLY_TEA_DISPENSER_PRESET_ID)return {label:'汎用3D・載置先対象外',detail:'給茶機は卓上に設置する外観寸法参照。機器上面は載置支持面になりません。'};
     if(presetId===VISUAL_ONLY_WASTEBIN_PRESET_ID)return {label:'汎用3D・支持対象外',detail:'ごみ箱外形の寸法参照。双方向投入口を含む全高は載置面ではありません。'};
@@ -122,6 +123,7 @@ export function catalogModelAvailability(presetId: string): { label: string; det
   if(presetId===VISUAL_ONLY_WASTEBIN_PRESET_ID)return {label:'内蔵実寸3D・支持対象外',detail:'双方向投入口を持つごみ箱の外観近似。上面を載置用の支持面にしません。衛生・使用・施工条件は未認証です。'};
   if(presetId===VISUAL_ONLY_HANDWASH_PRESET_ID)return {label:'内蔵実寸3D・支持対象外',detail:'手洗台外観の独自近似。ボウル上端850mm・背板上端1250mm。載置面、荷重、給排水、施工は未認証です。'};
   if(presetId===VISUAL_ONLY_RICE_CART_PRESET_ID)return {label:'内蔵実寸3D・支持対象外',detail:'台車外観の独自近似。荷台面H100mm・全高150mm。取手を除く有効載置範囲・荷重・移動条件は未認証です。'};
+  if(presetId===QT300_PRESET_ID)return {label:'内蔵実寸3D・要支持面・消灯',detail:'QT-300 15型白・最大高419mm固定の静止形状。登録外形359×280×419mm、ベース265×271mm。全外形を覆う同階の支持面が必要で、載置先対象外。決済・印刷・電気・耐荷重・施工は未認証。'};
   if(presetId===XFX_LIGHT_PRESET_ID)return {label:'内蔵実寸3D・要天井面・消灯',detail:'天井直付型ベースライト1250×230×50mm。全外形を覆う同階の天井面が必要です。静止消灯形状で、発光・照度・配光・電気・取付施工は未認証です。'};
   if(presetId===CEILING_PANEL_PRESET_ID)return {label:'内蔵実寸3D・要天井面',detail:'化粧パネルの公称外形のみ。本体・取付施工は未認証。有効な天井面が必要です。'};
   if(native.placementMode==='wall')return {label:'内蔵実寸3D・要壁面',detail:'本体外形の独自近似。図面上の有効な壁支持面が必要です。外観・取付施工条件は未認証です。'};
@@ -814,6 +816,13 @@ export function Inspector({
             <strong>{fixtureSupportPlane(fixture)?'天板支持面（幾何確認）':'支持面未確認・載置対象外'}</strong>
             <span>全外形 1200×626×800 mm / 天板 1200×600 mm・H800 mm</span>
             <small className="hint">前面取手の出幅26mmを除外した天板だけを支持面とします。外寸が変更された場合は支持面を無効化します。耐荷重・衛生・放熱・施工条件は未認証です。</small>
+          </div>}
+          {isVisualOnlyQt300(fixture)&&<div className="property-fields" role="status" aria-label="QT-300最大高固定POS参照">
+            <strong>15型白・最大高419mm固定・消灯</strong>
+            <span>登録外形359×280×419mm / ベース265×271mm</span>
+            <small className="hint">全外形を覆う同階の天板が必要です。載置先対象外。決済・印刷・電気・耐荷重・施工は未認証。</small>
+            {!qt300Nominal(fixture)&&<strong className="model-reference-warning">専用原寸条件外。上記は登録参考値です。</strong>}
+            {!hasGroundedQt300Reference(fixture,fixtures)&&<strong className="model-reference-warning">支持面未確認・FL下端未確認</strong>}
           </div>}
           {isVisualOnlyMshcRamp(fixture)&&<div className="property-fields" role="status" aria-label="MSHC-30SEスロープ参考外形">
             <strong>図面スロープ設置例（床置・載置支持対象外）</strong>
