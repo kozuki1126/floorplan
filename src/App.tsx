@@ -3181,6 +3181,7 @@ export default function App() {
                 readOnlyReason={topologyPending ? 'processing' : interactionMode === 'viewing' ? 'viewing' : 'level-lock'}
                 zones={activeZones}
                 fixtures={activeFixtures}
+                fixtureTypes={fixtureTypes}
                 obstacles={activeObstacles}
                 walls={activeWalls}
                 openings={activeOpenings}

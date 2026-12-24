@@ -9,6 +9,7 @@ import type {
   Ceiling,
   Fixture,
   FixtureKind,
+  FixtureTypeDefinition,
   MaterialDefinition,
   Obstacle,
   ObstacleKind,
@@ -23,6 +24,7 @@ import { formatArea, zoneArea, fixturePolygon } from '../lib/geometry';
 import { FLOOR_WALL_GAPS_MM, CEILING_PANEL_PRESET_ID, XFX_LIGHT_PRESET_ID, isVisualOnlyXfxLight, QT300_PRESET_ID, isVisualOnlyQt300, qt300Nominal, hasGroundedQt300Reference, QT30H_PRESET_ID, isVisualOnlyQt30h, qt30hNominal, hasGroundedQt30hReference, CIMBALI_M26_PRESET_ID, isCimbaliM26Reference, cimbaliM26Nominal, hasGroundedCimbaliM26Reference, SSC05MSD_PRESET_ID, isSsc05msdReference, ssc05msdNominal, hasGroundedSsc05msdReference, SSU1_PRESET_ID, isVisualOnlySsu1, ssu1Nominal, hasGroundedSsu1Reference, directCeilingReferenceHostElevation, VISUAL_ONLY_RICE_CART_PRESET_ID, isVisualOnlyRiceCart, VISUAL_ONLY_HANDWASH_PRESET_ID, isVisualOnlyHandwashStand, VISUAL_ONLY_WASTEBIN_PRESET_ID, isVisualOnlyWastebin, VISUAL_ONLY_TEA_DISPENSER_PRESET_ID, isVisualOnlyTeaDispenser, isVisualOnlyKnifeCabinet, isVisualOnlyDishDispenser, isVisualOnlyXCart, isVisualOnlyUmbrellaStand, isVisualOnlyGuidePole, isVisualOnlySign, isVisualOnlyBakeryCart, isVisualOnlySupportChair, isVisualOnlyThreeSeatBench, isVisualOnlyShoppingCart, isVisualOnlyFoldedBasket, isVisualOnlyGarmentRack, isVisualOnlyFittingRoom, isVisualOnlyShoeMirrorStool, isVisualOnlyDigitalAFrame, isVisualOnlyDoubleBowlSink, doubleBowlSinkNominal, isVisualOnlyMshcRamp, mshcRampNominal, VISUAL_ONLY_MSHC_RAMP_PRESET_ID, measureDoubleBowlSinkReferencePoints, measureFixtureFrontProjection, measureFixtureLongitudinalEndClearance, parseFloorWallGapMm, measureFixtureAuthoredEnvelope, COLD_WORKTABLE_PRESET_ID, isColdWorktableFixture, RFT_COLD_FREEZER_PRESET_ID, isRftColdFreezerReference, SAR_OPEN_GLASS_PRESET_ID, isSarOpenGlassReference, sarOpenGlassNominal, MGTX_NOMINAL_PRESET_ID, isMgtxNominalReference, mgtxNominal, KALLAX_UPRIGHT_PRESET_ID, isKallaxUprightReference, kallaxUprightNominal, BILLY_PRESET_ID, isBillyKnownFamily, isBillyAnchoringReference, billyNominal, MEHX_CLOSED_PRESET_ID, isMehxClosedReference, mehxClosedNominal, DAIKIN_CLOSED_PRESET_ID, isDaikinClosedReference, daikinClosedNominal, hasValidDaikinWallReference, BSM126R_BG_PRESET_ID, isBsm126rBgReference, bsm126rBgNominal, FRBC121EB_CLOSED_PRESET_ID, isFrbc121ebClosedReference, frbc121ebClosedNominal, AGV_G390X_PRESET_ID, isAgvG390xReference, agvG390xNominal, ZAP_A25706_PRESET_ID, isZapA25706Reference, zapA25706Nominal, FOS_SINGLE_PRESET_ID, isFosSingleReference, fosSingleNominal, VEDBO_PRESET_ID, isVedboWhiteReference, vedboWhiteNominal, TRE3S120_BG_PRESET_ID, isTre3s120BgReference, tre3s120BgNominal, BW126_BG_PRESET_ID, isBw126BgReference, bw126BgNominal, FT90_CLOSED_PRESET_ID, isFt90ClosedReference, ft90ClosedNominal, H80_OPEN_DRAWER_PRESET_ID, isH80OpenDrawerReference, h80OpenDrawerNominal, OKAMURA_6H_SINGLE_PRESET_ID, isOkamura6hSingleReference, okamura6hSingleNominal, EPD_CLOSED_PRESET_ID, isEpdClosedReference, epdClosedNominal, BYFP_VISIBLE_PRESET_ID, isByfpVisibleReference, byfpVisibleNominal, fixtureSupportPlane, ceilingPanelHostElevation, isCeilingPanelFixture, measureFloorFixturePair, canMeasureFloorFixtureWall, measureFloorFixtureWall, measureSurfaceFixtureSupport, measureSurfaceSiblingSpacing, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, planPreciseSurfaceFixtureInPlaceRotation, planSurfaceFixtureLocalNudge, SURFACE_ROTATION_ANGLES, SURFACE_ALIGN_GAPS_MM, type SurfaceAlignMode, type SurfaceDuplicateSide, isFloorFixtureAlignmentReference, type FloorFixtureReferenceDatum, canPreciselyNudgeFixture, fixturePlacementBaseElevation, fixturePlacementMode, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable } from '../lib/fixturePlacement';
 import { createZoneShapePreset2D, type ZoneShapePreset2D } from '../lib/zoneShapePresets2D';
 import { LengthInput } from './LengthInput';
+import { FixtureUnitCostInput, fixtureUnitCostReference } from './FixtureUnitCostInput';
 import { BasicFixtureAngleInput } from './BasicFixtureAngleInput';
 import { formatLengthInput, type LengthInputUnit } from '../lib/units';
 import { buildCatalogSearchIndex, catalogNativeManifest, searchCatalog, type CatalogModelFilter } from '../lib/catalogSearch';
@@ -220,6 +222,7 @@ interface InspectorProps {
   readOnlyReason?: 'viewing' | 'level-lock' | 'processing';
   zones: Zone[];
   fixtures: Fixture[];
+  fixtureTypes?: FixtureTypeDefinition[];
   obstacles: Obstacle[];
   walls: Wall[];
   openings: Opening[];
@@ -279,6 +282,7 @@ export function Inspector({
   readOnlyReason = 'level-lock',
   zones,
   fixtures,
+  fixtureTypes = [],
   obstacles,
   walls,
   openings,
@@ -1353,7 +1357,8 @@ export function Inspector({
           </label>
           <label className="field">
             <span>概算単価</span>
-            <div className="field-input"><input type="number" min={0} step={1000} value={fixture.unitCostYen ?? ''} placeholder="種別既定値" onChange={(event) => onUpdateFixture(fixture.id, { unitCostYen: event.target.value === '' ? undefined : Math.max(0, Number(event.target.value)) })} /><span className="unit">円</span></div>
+            {(()=>{const reference=fixtureUnitCostReference(fixture,fixtureTypes);return <FixtureUnitCostInput key={fixture.id} value={fixture.unitCostYen} effectivePrice={reference.price} source={reference.source}
+              disabled={readOnly||fixture.locked} onCommit={value=>onUpdateFixture(fixture.id,{unitCostYen:value})}/>;})()}
           </label>
           <label className="field">
             <span>寸法入力単位</span>
