@@ -89,3 +89,23 @@ it('SAR native PDF keeps W1170 H830 D870 plus open-top glass/inner/caster refere
  expect(split.labels.map(v=>v.text)).toEqual(['W 1170','H 830','D 870']);expect(split.shapes.filter(v=>v.kind==='rect'&&v.strokeWidth===.45).map(v=>[v.w,v.h])).toEqual([[58.5,43.5],[58.5,41.5],[43.5,41.5]]);
  expect(split.shapes.length).toBe(49);expect(find(split.rasterRoot,'equipment-sar-nominal-facts')).toHaveLength(1);expect(splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,'legacy')).shapes).toHaveLength(24);
 });
+
+it('increases only authenticated reference stroke contrast while preserving nominal dotted lines, path geometry and generic legend',()=>{
+ const meg:Fixture={...fixture,id:'contrast-meg',name:'MEG-066',kind:'custom',manufacturer:'マルゼン',model:'MEG-066',assetPresetId:'maruzen-meg066',shapeKey:'electric-griddle-countertop',width:.6,depth:.63,height:.4,placementMode:'surface'};
+ const generic:Fixture={...fixture,id:'contrast-generic',assetPresetId:undefined,shapeKey:undefined};
+ const d=makeDocument(createDefaultProject('retail'),[],[fixture,meg,generic],[]);
+ const before=JSON.stringify(d);
+ for(const f of [fixture,meg]){
+  const svg=buildEquipmentDrawingSvg(d,f.id),split=splitEquipmentDrawingForPdf(svg);
+  const old=splitEquipmentDrawingForPdf(svg.replaceAll('stroke="#36434e"','stroke="#64727b"'));
+  expect(split.shapes.filter(s=>s.stroke?.join(',')==='54,67,78').length).toBeGreaterThan(1);
+  expect(split.shapes.filter(s=>s.stroke?.join(',')==='54,67,78').every(s=>s.strokeWidth===.25&&s.dash.join(' ')==='1.5 1')).toBe(true);
+  expect(split.shapes.map(s=>s.stroke?.join(',')==='54,67,78'?{...s,stroke:[100,114,123]}:s)).toEqual(old.shapes);
+  expect(split.labels).toEqual(old.labels);
+  expect(JSON.stringify(split.rasterRoot).replaceAll('#36434e','#64727b')).toBe(JSON.stringify(old.rasterRoot));
+ }
+ const nominal=splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,meg.id)).shapes.filter(s=>s.dash.join(' ')==='0.5 1');
+ expect(nominal).toHaveLength(3);expect(nominal.every(s=>s.stroke?.join(',')==='138,90,32'&&s.strokeWidth===.25)).toBe(true);
+ const oldGeneric=buildEquipmentDrawingSvg(d,generic.id);expect(oldGeneric).not.toContain('#36434e');expect(oldGeneric).toContain('stroke="#64727b"');
+ expect(JSON.stringify(d)).toBe(before);
+});
