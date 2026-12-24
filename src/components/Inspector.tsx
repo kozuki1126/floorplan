@@ -28,6 +28,7 @@ import { FixtureUnitCostInput, fixtureUnitCostReference } from './FixtureUnitCos
 import { FixturePairMeasurementThumbnail } from './FixturePairMeasurementThumbnail';
 import { BasicFixtureAngleInput } from './BasicFixtureAngleInput';
 import { formatLengthInput, type LengthInputUnit } from '../lib/units';
+import { referenceAlignmentWarningMessage, type ReferenceAlignmentPreview } from '../lib/referenceAlignmentPreview';
 import { buildCatalogSearchIndex, catalogNativeManifest, searchCatalog, type CatalogModelFilter } from '../lib/catalogSearch';
 import { LATERAL_SHOWCASE_PRESET, type ShowcaseUpgradeStatus } from '../lib/lateralShowcaseUpgrade';
 import { modelStatusMm, summarizeFixtureModelReference, type FixtureModelReferenceStatus } from '../lib/fixtureModelStatus';
@@ -255,6 +256,7 @@ interface InspectorProps {
   onApplyFloorHeading?: (fixtureId:string,rotation:number,precise?:boolean)=>void;
   onCheckFloorCenter?: (fixtureId:string,x:number,y:number,anchor?:FloorCoordinateTarget)=>ExactFloorCenterResult;
   onApplyFloorCenter?: (fixtureId:string,x:number,y:number,anchor?:FloorCoordinateTarget)=>void;
+  onCheckFloorFixtureReferenceAlign?: (fixtureId:string,referenceId:string,datum:FloorFixtureReferenceDatum)=>ReferenceAlignmentPreview;
   onFloorFixtureReferenceAlign?: (fixtureId:string,referenceId:string,datum:FloorFixtureReferenceDatum)=>void;
   onCheckFloorFixtureDuplicate?: (fixtureId:string,side:FloorPeerGapSide,gapMm:number,count?:number)=>ExactFloorCenterResult;
   onFloorFixtureDuplicate?: (fixtureId:string,side:FloorPeerGapSide,gapMm:number,count?:number)=>void;
@@ -316,6 +318,7 @@ export function Inspector({
   onChangeWallMountElevation: commitChangeWallMountElevation,
   onPreciseFixtureNudge: commitPreciseFixtureNudge,
   onCheckFloorFixtureWallGap, onFloorFixtureWallGap: commitFloorFixtureWallGap,
+  onCheckFloorFixtureReferenceAlign,
   onFloorFixtureReferenceAlign: commitFloorFixtureReferenceAlign,
   onCheckFloorFixtureDuplicate, onFloorFixtureDuplicate: commitFloorFixtureDuplicate,
   onCheckFloorFixturePeerGap, onFloorFixturePeerGap: commitFloorFixturePeerGap,
@@ -430,6 +433,9 @@ export function Inspector({
   const [floorReferenceDatum,setFloorReferenceDatum]=useState<FloorFixtureReferenceDatum>('x-center');
   const floorReferences=fixture?fixtures.filter(reference=>isFloorFixtureAlignmentReference(fixture,reference)):[];
   const chosenFloorReference=floorReferences.find(reference=>reference.id===floorReferenceId);
+  const floorAlignmentPreview=fixture&&chosenFloorReference&&selectedCount===1&&!readOnly&&canPreciselyNudgeFixture(fixture,fixtures)&&onCheckFloorFixtureReferenceAlign
+    ?onCheckFloorFixtureReferenceAlign(fixture.id,chosenFloorReference.id,floorReferenceDatum):null;
+
   const [peerGapSide,setPeerGapSide]=useState<FloorPeerGapSide>('x-after');
   const [peerGapDraft,setPeerGapDraft]=useState<{id:string;text:string}|null>(null);
   const peerGapText=fixture&&peerGapDraft?.id===fixture.id?peerGapDraft.text:'100';
@@ -1540,7 +1546,10 @@ export function Inspector({
                   <option value="y-min">上端（最小Y）</option><option value="y-max">下端（最大Y）</option>
                 </select>
               </label>
-              <button type="button" className="secondary" disabled={!chosenFloorReference} onClick={()=>chosenFloorReference&&onFloorFixtureReferenceAlign(fixture.id,chosenFloorReference.id,floorReferenceDatum)}>基準什器に整列</button>
+              {onCheckFloorFixtureReferenceAlign&&<small role="status" aria-label="整列先の外形確認" className={floorAlignmentPreview?.status==='warning'?'model-reference-warning':undefined}>
+                {floorAlignmentPreview?.status==='warning'?`整列先の外形確認：${referenceAlignmentWarningMessage(floorAlignmentPreview)}（続行前に確認）`:floorAlignmentPreview?.status==='clear'?'整列先の図面外形：確認範囲で重なりなし':floorAlignmentPreview?.status==='unchanged'?'指定の基準とすでに一致':floorAlignmentPreview?.status==='invalid'?'整列条件未確認':'基準什器を選択'}
+              </small>}
+              <button type="button" className="secondary" disabled={!chosenFloorReference||floorAlignmentPreview?.status==='invalid'||floorAlignmentPreview?.status==='unchanged'} onClick={()=>chosenFloorReference&&onFloorFixtureReferenceAlign(fixture.id,chosenFloorReference.id,floorReferenceDatum)}>{floorAlignmentPreview?.status==='warning'?'整列前に確認':'基準什器に整列'}</button>
               {(isMgtxNominalReference(fixture)||Boolean(chosenFloorReference&&isMgtxNominalReference(chosenFloorReference)))&&<small className="hint model-reference-warning" data-role="mgtx-nominal-precision-scope">公称図面外形のみ確認。実前面突出・全占有・安全離隔は未確認です。</small>}
               <small className="hint">回転後の外形の端または中心を図面軸1方向だけで揃えます。基準什器と回転・寸法は不変です。重なりや設置安全性は別途確認してください。</small>
               {onCheckFloorFixturePeerGap&&commitFloorFixturePeerGap&&<>

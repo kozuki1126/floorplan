@@ -1,5 +1,6 @@
 import { startTransition, useCallback, useEffect, useMemo, useReducer, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
 import type { LengthInputUnit } from './lib/units';
+import { previewFloorReferenceAlignment, referenceAlignmentWarningMessage, referenceAlignmentStillCurrent, referenceAlignmentSameWarning, type ReferenceAlignmentOwnership, type ReferenceAlignmentPreview } from './lib/referenceAlignmentPreview';
 import { Header } from './components/Header';
 import { Sidebar } from './components/Sidebar';
 import { Editor2D } from './components/Editor2D';
@@ -40,7 +41,7 @@ import { inspectLateralShowcaseUpgrade, planLateralShowcaseUpgrade } from './lib
 import { inspectNocriaUpgrade, planNocriaUpgrade } from './lib/nocriaUpgrade';
 import { inspectFixtureModelReference } from './lib/fixtureModelStatus';
 import { authenticateVerifiedNativeAsset, hasVerifiedNativeAssetByteLength, type VerifiedNativeAsset } from './lib/verifiedImportRegistry';
-import { fixtureHeight, fixturePlacementMode, applyFixturePatch, detachChildren, hasGroundedGeometricSupport, isBkw62kOpenReference, hasValidWallFixtureHost, isSupportFixture, isSurfacePlaceable, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureReferenceAlignment, type FloorFixtureReferenceDatum, planSurfaceFixtureEdgeAlignment, type SurfaceAlignMode, planSurfaceFixtureSideDuplicate, type SurfaceDuplicateSide, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, planPreciseSurfaceFixtureInPlaceRotation, planSupportedFixtureRotationGesture, planSurfaceFixtureLocalNudge, fixtureSupportPlane, placeFixtureOnSupport } from './lib/fixturePlacement';
+import { fixtureHeight, fixturePlacementMode, applyFixturePatch, detachChildren, hasGroundedGeometricSupport, isBkw62kOpenReference, hasValidWallFixtureHost, isSupportFixture, isSurfacePlaceable, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, type FloorFixtureReferenceDatum, planSurfaceFixtureEdgeAlignment, type SurfaceAlignMode, planSurfaceFixtureSideDuplicate, type SurfaceDuplicateSide, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, planPreciseSurfaceFixtureInPlaceRotation, planSupportedFixtureRotationGesture, planSurfaceFixtureLocalNudge, fixtureSupportPlane, placeFixtureOnSupport } from './lib/fixturePlacement';
 import { findFreeFixturePlacement, planExactFloorFixtureCenter, planExactFloorFixtureHeading, planStrictFloorFixtureWallGap, planStrictFloorFixturePeerGap, planStrictFloorFixtureDuplicate, planStrictFloorFixtureRepeatedDuplicate, type FloorPeerGapSide, planExactFloorFixtureProjectedCorner, type FloorCoordinateTarget, planPreciseFloorFixtureHeading, planPreciseSupportAssemblyHeading, planExactSupportAssemblyHeading, planExactSupportAssemblyCenter, type FixturePlacementContext, type FixturePlacementResult } from './lib/fixtureAutoPlacement';
 import { normalizeLevelPatch, selectionLevelId, type LevelEntityCollections } from './lib/levels';
 import {
@@ -688,6 +689,15 @@ export default function App() {
   const presentRef = useRef(history.present);
   presentRef.current = history.present;
   interactionModeRef.current = interactionMode;
+  const floorAlignmentViewRef=useRef({selection,selections,resolvedActiveLevelId,interactionMode,topologyPending,rightTab});
+  floorAlignmentViewRef.current={selection,selections,resolvedActiveLevelId,interactionMode,topologyPending,rightTab};
+  const captureFloorAlignmentOwnership=():ReferenceAlignmentOwnership=>{
+    const live=floorAlignmentViewRef.current;
+    return {document:presentRef.current,selection:live.selection,selections:live.selections,levelId:live.resolvedActiveLevelId,
+      levelGeneration:levelSelectionGenerationRef.current,modeGeneration:interactionModeTransitionGenerationRef.current,
+      editing:live.interactionMode==='editing',topologyPending:live.topologyPending,editTab:live.rightTab==='edit'};
+  };
+
   const claimActiveLevel = useCallback((id: string, candidateLevels: readonly Level[] = presentRef.current.levels) => {
     if (!candidateLevels.some((level) => level.id === id)) return false;
     const ownership = nextLevelSelectionOwnership(id, levelSelectionGenerationRef.current);
@@ -1218,16 +1228,26 @@ export default function App() {
     void commit({fixtures:current.fixtures.map(item=>item.id===id?result.fixture:item)});
   },[activeLevelIsLocked,selection,resolvedActiveLevelId,checkFloorFixturePeerGap,commit,showAlert]);
 
-  const handleFloorFixtureReferenceAlign = useCallback((id:string,referenceId:string,datum:FloorFixtureReferenceDatum)=>{
-    if(activeLevelIsLocked()||selection?.type!=='fixture'||selection.id!==id)return;
+  const checkFloorReferenceAlignment = useCallback((id:string,referenceId:string,datum:FloorFixtureReferenceDatum):ReferenceAlignmentPreview=>{
+    const current=presentRef.current,levelId=floorAlignmentViewRef.current.resolvedActiveLevelId;
+    const fixture=current.fixtures.find(item=>item.id===id&&item.levelId===levelId);
+    const reference=current.fixtures.find(item=>item.id===referenceId&&item.levelId===levelId);
+    return fixture&&reference?previewFloorReferenceAlignment(fixture,reference,datum,{project:current.project,levelId,levels:current.levels,fixtures:current.fixtures,walls:current.walls,obstacles:current.obstacles,verticalConnections:current.verticalConnections}):{status:'invalid'};
+  },[]);
+  const handleFloorFixtureReferenceAlign = useCallback(async(id:string,referenceId:string,datum:FloorFixtureReferenceDatum)=>{
+    const before=captureFloorAlignmentOwnership();
+    if(activeLevelIsLocked()||!referenceAlignmentStillCurrent(before,before,id))return;
+    const result=checkFloorReferenceAlignment(id,referenceId,datum);
+    if(result.status==='invalid'){void showAlert({title:'指定した什器に整列できません',message:'同階の床置き基準什器と選択中の什器の支持関係・ロックを確認してください。',impact:'元の位置・寸法・回転は変更していません。',recovery:'有効な基準什器を選択してください。',tone:'warning'});return;}
+    if(result.status==='unchanged')return;
+    if(result.status==='warning'){
+      const accepted=await showConfirm({title:'整列先の図面外形を確認',message:referenceAlignmentWarningMessage(result),impact:'続行するとこの図面上の注意点を承知して、従来の指定整列位置へ移動します。',recovery:'取り消すと元の位置を保持します。施工・通路・安全は未確認です。',tone:'warning',confirmLabel:'承知して整列'});
+      if(!accepted||!appMountedRef.current||!referenceAlignmentStillCurrent(before,captureFloorAlignmentOwnership(),id))return;
+      if(!referenceAlignmentSameWarning(result,checkFloorReferenceAlignment(id,referenceId,datum)))return;
+    }
     const current=presentRef.current;
-    const fixture=current.fixtures.find(item=>item.id===id&&item.levelId===resolvedActiveLevelId);
-    const reference=current.fixtures.find(item=>item.id===referenceId&&item.levelId===resolvedActiveLevelId);
-    const patch=fixture&&reference&&planFloorFixtureReferenceAlignment(fixture,current.fixtures,reference,datum);
-    if(!fixture||!patch){void showAlert({title:'指定した什器に整列できません',message:'同階の床置き基準什器と選択中の什器の支持関係・ロックを確認してください。',impact:'元の位置・寸法・回転は変更していません。',recovery:'有効な基準什器を選択してください。',tone:'warning'});return;}
-    if(Math.abs((patch.x??fixture.x)-fixture.x)<1e-9&&Math.abs((patch.y??fixture.y)-fixture.y)<1e-9)return;
-    void commit({fixtures:applyFixturePatch(current.fixtures,id,patch,resolvedActiveLevelId)});
-  },[activeLevelIsLocked,selection,resolvedActiveLevelId,commit,showAlert]);
+    void commit({fixtures:applyFixturePatch(current.fixtures,id,result.patch,before.levelId)});
+  },[activeLevelIsLocked,checkFloorReferenceAlignment,commit,showAlert,showConfirm]);
 
   const updateObstacleCommit = useCallback(
     (id: string, patch: Partial<Obstacle>) => {
@@ -3229,6 +3249,7 @@ export default function App() {
                 onFloorFixtureDuplicate={handleFloorFixtureDuplicate}
                 onCheckFloorFixturePeerGap={checkFloorFixturePeerGap}
                 onFloorFixturePeerGap={handleFloorFixturePeerGap}
+                onCheckFloorFixtureReferenceAlign={checkFloorReferenceAlignment}
                 onFloorFixtureReferenceAlign={handleFloorFixtureReferenceAlign}
                 storeyHeight={levels.find(level=>level.id===resolvedActiveLevelId)?.height}
                 onBulkAlign={handleBulkAlign}
