@@ -1759,3 +1759,16 @@ it('three-tier basket source dims and approximate mesh/elevations crossformat, g
  const svg=await (await svgBlob(d)).text();expect(svg).toContain('data-basketstand-reference-status="valid"');expect(svg).toContain('data-basketstand-reference-status="needs-review"');
  const raw=await dxfBlob(d).text();expect(raw).toContain('BASKET_STAND_QUANTITY=3');expect(raw).toContain('BASKET_STAND_MESH_DRAWING=SCHEMATIC');expect(summaryMarkdown(d,{issues:[],score:100})).toContain('320×345×900mm（3段カゴ・段位置／網目／荷重未確認）');expect(JSON.stringify(d)).toBe(before);
 });
+
+it('BK-W62K explicit authored wall base only, source seat450 independent of actual mount, mandatory reinforcement',async()=>{
+ const d=makeDocument(createDefaultProject('retail'),[],[],[]),level=d.levels[0]!;
+ const wall:Wall={id:'bkw-wall',levelId:level.id,name:'Wall',start:{x:1,y:2},end:{x:8,y:2},height:2.8,thickness:.12,baseOffset:0,phase:'new',locked:false};
+ const f:Fixture={id:'bkw',name:'BK-W62K',kind:'custom',manufacturer:'コンビウィズ',model:'BK-W62K',assetPresetId:'combiwith-bkw62k-open-reference',shapeKey:'baby-seat-wall-open-reference',width:.286,depth:.28,height:.676,placementMode:'wall',wallMountBaseElevation:.3005,levelId:level.id,x:3,y:2,rotation:0,color:'#eee',locked:false};
+ const hosted=planWallFixturePlacement(f,wall,level.height)!;expect(hosted).toBeDefined();
+ d.walls=[wall];d.fixtures=[hosted,{...hosted,id:'missing',hostWallId:'missing',x:4},{...hosted,id:'no-base',wallMountBaseElevation:undefined,x:5},{...hosted,id:'legacy',assetPresetId:undefined,shapeKey:undefined,model:'generic',x:6}];const before=JSON.stringify(d),a=equipmentScheduleEntries(d);
+ expect(a[0]!.lines[5]).toContain('FL+300.5mm（参考下端）');expect(a[0]!.lines[5]).toContain('座面FL450は資料のみ');expect(a[0]!.mountNeedsReview).toBe(true);expect(a[1]!.mountNeedsReview).toBe(true);expect(a[2]!.mountNeedsReview).toBe(true);expect(a[1]!.lines[5]).not.toContain('FL+');expect(a[2]!.lines[5]).not.toContain('FL+');expect(a[3]!.lines[5]).not.toContain('壁固定・補強必須');
+ const csv=(await fixturesCsvBlob(d).text()).replace(/^\uFEFF/,'').split('\r\n').map(l=>l.split(','));const i=(name:string)=>csv[0]!.indexOf(name);
+ expect(csv[1]![i('FL下端参考(mm)')]).toBe('300.5');expect(csv[2]![i('FL下端参考(mm)')]).toBe('');expect(csv[3]![i('FL下端参考(mm)')]).toBe('');expect(csv[1]![i('XY位置基準')]).toContain('座面FL450は資料のみ');
+ const svg=await (await svgBlob(d)).text();expect(svg).toContain('data-bkw62k-reference-status="valid"');expect(svg).toContain('data-bkw62k-reference-status="needs-review"');expect(svg).toContain('BK-W62K: 壁固定・補強必須・未確認');
+ const raw=await dxfBlob(d).text();expect(raw).toContain('BKW62K_SEAT_FL_SOURCE_MM=450');expect(raw).toContain('BKW62K_REINFORCEMENT=REQUIRED');expect(raw).toContain('BKW62K_ACTUAL_SEAT_FL=UNVERIFIED');expect(summaryMarkdown(d,{issues:[],score:100})).toContain('286×280×676mm（壁固定・補強必須・未確認／座面FL450資料のみ）');expect(JSON.stringify(d)).toBe(before);
+});

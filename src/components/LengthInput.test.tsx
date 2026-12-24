@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { resolveLengthInputCommit } from './LengthInput';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { LengthInput, resolveLengthInputCommit } from './LengthInput';
 
 describe('strict selected fixture dimension commits',()=>{
   it('rejects below-minimum direct values and arithmetic without clamp or commit value',()=>{
@@ -16,4 +17,11 @@ describe('strict selected fixture dimension commits',()=>{
     expect(resolveLengthInputCommit('-5','mm')).toEqual({ok:true,value:-.005});
     for(const raw of ['','abc','1/0'])expect(resolveLengthInputCommit(raw,'mm',.001,true)).toEqual({ok:false,reason:'format'});
   });
+});
+
+it('unassigned lower elevation renders blank distinctly from explicit or legacy zero',()=>{
+ const raw=(unassigned?:boolean)=>renderToStaticMarkup(<LengthInput value={0} unassigned={unassigned} unit="mm" min={0} rejectBelowMin onCommit={()=>undefined}/>);
+ expect(raw(true)).toContain('value=""');expect(raw(false)).toContain('value="0"');expect(raw()).toContain('value="0"');
+ expect(resolveLengthInputCommit('0','mm',0,true)).toEqual({ok:true,value:0});
+ expect(resolveLengthInputCommit('-0.1','mm',0,true)).toEqual({ok:false,reason:'minimum'});
 });

@@ -323,3 +323,11 @@ it('three-tier stand exact CAD W/D/H and three separate schematic open basket ra
  expect(shapes(all,'equipment-reference-basketstand-basket-outline','front')).toHaveLength(12);expect(shapes(all,'equipment-reference-basketstand-side-basket','right')).toHaveLength(12);expect(shapes(all,'equipment-reference-basketstand-schematic-wire','top')).toHaveLength(7);expect(raw).toContain('BASKET_STAND_QUANTITY=3');expect(raw).toContain('BASKET_STAND_ELEVATIONS=APPROXIMATE');expect(raw).toContain('BASKET_STAND_MESH_DRAWING=SCHEMATIC');
  expect(entities(buildEquipmentDrawingDxf(d,'legacy')).filter(e=>v(e,8)?.startsWith('EQ_REF_'))).toHaveLength(0);expect(JSON.stringify(d)).toBe(before);
 });
+
+it('BK-W62K open CAD dimensions with source-only closed D98, seat450 and mandatory wall reinforcement unverified',()=>{
+ const f:Fixture={...bs2,id:'bkw',name:'BK-W62K',kind:'custom',manufacturer:'コンビウィズ',model:'BK-W62K',assetPresetId:'combiwith-bkw62k-open-reference',shapeKey:'baby-seat-wall-open-reference',width:.286,depth:.28,height:.676,placementMode:'wall',wallMountBaseElevation:.3005};
+ const d=make([f,{...f,id:'legacy',assetPresetId:undefined,shapeKey:undefined,model:'generic'}]),before=JSON.stringify(d),raw=buildEquipmentDrawingDxf(d,f.id),all=entities(raw);
+ expect(extent(all.filter(e=>layer(e,'EQ_ENV_FRONT')))).toEqual({x:0,y:0,w:286,h:676});expect(extent(all.filter(e=>layer(e,'EQ_ENV_TOP'))).h).toBe(280);
+ expect(shapes(all,'equipment-reference-bkw62k-guard','top')).toHaveLength(10);expect(raw).toContain('BKW62K_CLOSED_D_SOURCE_MM=98');expect(raw).toContain('BKW62K_SEAT_FL_SOURCE_MM=450');expect(raw).toContain('BKW62K_REINFORCEMENT=REQUIRED');expect(raw).toContain('BKW62K_ACTUAL_SEAT_FL=UNVERIFIED');expect(raw).not.toContain('BILLY_WALL_ANCHORING');
+ expect(entities(buildEquipmentDrawingDxf(d,'legacy')).filter(e=>v(e,8)?.startsWith('EQ_REF_'))).toHaveLength(0);expect(JSON.stringify(d)).toBe(before);
+});

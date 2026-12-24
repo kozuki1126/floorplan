@@ -19,8 +19,9 @@ import { ssc05msdPlanMarks } from '../lib/ssc05msdPlanSymbol';
 import { cimbaliM26PlanMarks } from '../lib/cimbaliM26PlanSymbol';
 import { wireWagonPlanMarks } from '../lib/wireWagonPlanSymbol';
 import { jcmc310PlanMarks } from '../lib/jcmc310PlanSymbol';
+import { bkw62kPlanMarks } from '../lib/bkw62kPlanSymbol';
 import { netBasketStandPlanMarks } from '../lib/netBasketStandPlanSymbol';
-import { zapA25706Nominal, agvG390xNominal, hasValidSsc05msdSupport, hasValidCimbaliM26Support, wireWagonNominal, jcmc310ClosedNominal, basketStandNominal } from '../lib/fixturePlacement';
+import { zapA25706Nominal, agvG390xNominal, hasValidSsc05msdSupport, hasValidCimbaliM26Support, wireWagonNominal, jcmc310ClosedNominal, basketStandNominal, bkw62kOpenNominal, hasValidBkw62kWallReference } from '../lib/fixturePlacement';
 import { frbcClosedPlanMarks } from '../lib/frbcClosedPlanSymbol';
 import { bsm126rPlanMarks } from '../lib/bsm126rPlanSymbol';
 import { daikinClosedWallPlanMarks } from '../lib/daikinClosedWallPlanSymbol';
@@ -2644,7 +2645,7 @@ export function Editor2D({
                   strokeWidth={1.4 / scale}
                   pointerEvents="none"
                 />
-                <FixturePlanSymbol fixture={fixture} fixtures={fixtures} scale={scale} />
+                <FixturePlanSymbol fixture={fixture} fixtures={fixtures} scale={scale} bkwHostValid={levels.some(level=>level.id===fixture.levelId&&hasValidBkw62kWallReference(fixture,walls,level.height,ceilings,openings))} />
               </g>
             );
           })}
@@ -4149,7 +4150,7 @@ export function Editor2D({
   );
 }
 
-function FixturePlanSymbol({ fixture, fixtures, scale }: { fixture: Fixture; fixtures: Fixture[]; scale: number }) {
+function FixturePlanSymbol({ fixture, fixtures, scale, bkwHostValid }: { fixture: Fixture; fixtures: Fixture[]; scale: number; bkwHostValid:boolean }) {
   if (Math.min(fixture.width, fixture.depth) * scale < 12) return null;
   const { x, y, width, depth } = fixture;
   const cx = x + width / 2;
@@ -4213,6 +4214,16 @@ function FixturePlanSymbol({ fixture, fixtures, scale }: { fixture: Fixture; fix
   // Upright KALLAX has a closed top board: do not draw hidden bay or anchoring geometry.
   if(symbol==='shelf-cube-eight-open-upright')return null;
 
+  if(symbol==='baby-seat-wall-open-reference'){
+    if(!bkw62kOpenNominal(fixture)||!bkwHostValid)return null;
+    const {back,seat,guardLines,frontCover}=bkw62kPlanMarks(cx,cy,width,depth);
+    return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
+      <rect data-role="fixture-bkw62k-back-reference" data-reference-kind="static-visual-not-restraint" {...back}/>
+      <rect data-role="fixture-bkw62k-seat-reference" data-reference-kind="static-visual-not-restraint" {...seat}/>
+      {guardLines.map((line,i)=><line key={i} data-role="fixture-bkw62k-guard-reference" data-reference-kind="static-visual-not-restraint" {...line}/>)}
+      <rect data-role="fixture-bkw62k-front-cover-reference" data-reference-kind="static-visual-not-restraint" {...frontCover}/>
+    </g>;
+  }
   if(symbol==='basket-stand-three-tier-open'){
     if(!basketStandNominal(fixture))return null;
     const {basket,gridLines,feet}=netBasketStandPlanMarks(cx,cy,width,depth);

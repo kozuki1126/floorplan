@@ -4,6 +4,8 @@ import sarOpenGlassNearUrl from '../assets/builtin/panasonic-sar-es120fu-open-gl
 import sarOpenGlassFarUrl from '../assets/builtin/panasonic-sar-es120fu-open-glass-v0.1.2-far.glb?inline';
 import rftColdFreezerNearUrl from '../assets/builtin/hoshizaki-rft120mtcj-handle476-v0.1.2-near.glb?inline';
 import rftColdFreezerFarUrl from '../assets/builtin/hoshizaki-rft120mtcj-handle476-v0.1.2-far.glb?inline';
+import bkw62kNearUrl from '../assets/builtin/combiwith-bkw62k-open-reference-v0.1.0-near.glb?inline';
+import bkw62kFarUrl from '../assets/builtin/combiwith-bkw62k-open-reference-v0.1.0-far.glb?inline';
 import daikinNearUrl from '../assets/builtin/daikin-f40ztep-w-indoor-closed-v0.1.0-near.glb?inline';
 import daikinFarUrl from '../assets/builtin/daikin-f40ztep-w-indoor-closed-v0.1.0-far.glb?inline';
 import byfpNearUrl from '../assets/builtin/daikin-byfp56d-visible8-v0.1.2-near.glb?inline';
@@ -197,6 +199,8 @@ const records=Object.freeze([
   record('panasonic-sar-es120fu-open-glass','far','SAR-ES120FU（組込・軽量・上部開放）',sarOpenGlassFarUrl,'0.1.2'),
   record('hoshizaki-rft120mtcj-handle476','near','RFT-120MTCJ（組込・取手込D476・閉扉）',rftColdFreezerNearUrl,'0.1.2'),
   record('hoshizaki-rft120mtcj-handle476','far','RFT-120MTCJ（組込・軽量・取手込D476）',rftColdFreezerFarUrl,'0.1.2'),
+  record('combiwith-bkw62k-open-reference','near','BK-W62K（組込・開状態参考）',bkw62kNearUrl,'0.1.0'),
+  record('combiwith-bkw62k-open-reference','far','BK-W62K（軽量・開状態参考）',bkw62kFarUrl,'0.1.0'),
   record('daikin-f40ztep-w-indoor-closed','near','F40ZTEP-W（組込・閉状態本体）',daikinNearUrl,'0.1.0'),
   record('daikin-f40ztep-w-indoor-closed','far','F40ZTEP-W（組込・軽量閉状態本体）',daikinFarUrl,'0.1.0'),
   record('daikin-byfp56d-visible8','near','BYFP56D（組込・室内露出部8mm）',byfpNearUrl,'0.1.2'),

@@ -8,6 +8,7 @@ interface LengthInputProps {
   title?: string;
   unit?: LengthInputUnit;
   rejectBelowMin?: boolean;
+  unassigned?: boolean;
 }
 
 export function resolveLengthInputCommit(raw:string,unit:LengthInputUnit,min?:number,rejectBelowMin=false):{ok:true;value:number}|{ok:false;reason:'format'|'minimum'} {
@@ -18,17 +19,18 @@ export function resolveLengthInputCommit(raw:string,unit:LengthInputUnit,min?:nu
   return {ok:true,value:min===undefined?parsed:Math.max(min,parsed)};
 }
 
-export function LengthInput({ value, onCommit, min, unit = 'm', rejectBelowMin=false, title = `数値のみは${unit}、m・cm・mmと四則演算に対応` }: LengthInputProps) {
-  const [text, setText] = useState(() => formatLengthInput(value, unit));
+export function LengthInput({ value, onCommit, min, unit = 'm', rejectBelowMin=false, unassigned=false, title = `数値のみは${unit}、m・cm・mmと四則演算に対応` }: LengthInputProps) {
+  const displayed=unassigned?'':formatLengthInput(value,unit);
+  const [text, setText] = useState(displayed);
   const [error, setError] = useState<string|null>(null);
   const errorId = useId();
   const dirty = useRef(false);
-  useEffect(() => { dirty.current = false; setText(formatLengthInput(value, unit)); if(rejectBelowMin)setError(null); }, [value, unit, rejectBelowMin]);
+  useEffect(() => { dirty.current = false; setText(displayed); if(rejectBelowMin)setError(null); }, [displayed, value, unit, rejectBelowMin, unassigned]);
   const commit = (raw: string) => {
     if (!dirty.current) return;
     dirty.current = false;
     const result=resolveLengthInputCommit(raw,unit,min,rejectBelowMin);
-    setText(formatLengthInput(value, unit));
+    setText(displayed);
     if(!result.ok){
       setError(result.reason==='minimum'&&min!==undefined
         ?`最小${formatLengthInput(min,unit)}${unit}です。元の値に戻しました。`
@@ -36,7 +38,7 @@ export function LengthInput({ value, onCommit, min, unit = 'm', rejectBelowMin=f
       return;
     }
     setError(null);
-    if(result.value!==value)onCommit(result.value);
+    if(unassigned||result.value!==value)onCommit(result.value);
   };
   return <>
     <input
@@ -58,7 +60,7 @@ export function LengthInput({ value, onCommit, min, unit = 'm', rejectBelowMin=f
           event.stopPropagation();
           dirty.current = false;
           setError(null);
-          setText(formatLengthInput(value, unit));
+          setText(displayed);
           event.currentTarget.blur();
         }
       }}

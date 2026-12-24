@@ -1,0 +1,134 @@
+
+ RUN  v4.1.10 /workspace/scratch/ccdb7c42ce26/bkw62k-core-scratch
+
+ ❯ src/lib/planSvg.test.ts (98 tests | 1 failed) 1611ms
+   × BK-W62K open wall reference only valid authored host and mandatory warning even hidden 26ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/planSvg.test.ts > BK-W62K open wall reference only valid authored host and mandatory warning even hidden
+AssertionError: expected '<svg xmlns="http://www.w3.org/2000/sv…' not to contain 'data-reference-fl-base-mm'
+
+- Expected
++ Received
+
+- data-reference-fl-base-mm
++ <svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 1400 990" font-family="'Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif" data-sheet-size="A3-landscape" data-drafting-profile="jis-aligned" data-drawing-profile="a3-jis-plan" data-project-id="project" data-level-id="level_ground" data-drawing-number="FP-01" data-schema-version="4" data-document-revision="2026-12-24T14:00:09.148Z" data-drawing-identity="floorplan:project:level:level_ground:profile:a3-jis-plan" data-scale-mode="jis" data-scale-denominator="50" data-scale-label="1:50" data-scale-svg-units-per-meter="66.666667" data-physical-mm-per-meter="20.000000" data-dimension-unit="mm" data-layout="wide" data-vertical-diagnostic-count="0">
++ <title>旗艦店 &lt;計画&gt; 2D平面図</title>
++ <desc>縮尺付きの店舗平面図。対象階1階。ゾーン0件、什器1件、壁1件、開口0件、天井0件、垂直動線0件、無効垂直動線0件、障害物0件。</desc>
++ <metadata data-role="drawing-output-contract">{&quot;profile&quot;:&quot;JIS-aligned architectural concept drawing&quot;,&quot;drawingProfile&quot;:&quot;a3-jis-plan&quot;,&quot;projectId&quot;:&quot;project&quot;,&quot;levelId&quot;:&quot;level_ground&quot;,&quot;drawingNumber&quot;:&quot;FP-01&quot;,&quot;schemaVersion&quot;:4,&quot;revision&quot;:&quot;2026-12-24T14:00:09.148Z&quot;,&quot;stableIdentity&quot;:&quot;floorplan:project:level:level_ground:profile:a3-jis-plan&quot;,&quot;primaryReference&quot;:&quot;JIS A 0150:1999&quot;,&quot;crossReferences&quot;:[&quot;JIS Z 8310:2010&quot;,&quot;JIS Z 8311:1998&quot;,&quot;JIS Z 8317-1:2008&quot;],&quot;supplementaryReference&quot;:&quot;JIS B 0001:2019 (mechanical drafting scope only)&quot;,&quot;conformityClaim&quot;:&quot;not-certified&quot;,&quot;sheet&quot;:&quot;A3 landscape&quot;,&quot;widthMm&quot;:420,&quot;heightMm&quot;:297,&quot;scale&quot;:&quot;1:50&quot;,&quot;dimensionUnit&quot;:&quot;mm&quot;,&quot;printCondition&quot;:&quot;A3 100%&quot;}</metadata>
++ <defs>
++ <clipPath id="plan-shell-clip"><path d="M 366.66666666666663 127.83333333333331 L 1033.3333333333335 127.83333333333331 L 1033.3333333333335 661.1666666666667 L 366.66666666666663 661.1666666666667 Z" fill-rule="evenodd" clip-rule="evenodd"/></clipPath>
++ <pattern id="plan-blocked-hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="#7d8385" fill-opacity="0.42"/><line x1="0" y1="0" x2="0" y2="12" stroke="#353b3d" stroke-width="3"/></pattern>
++ <pattern id="plan-ceiling-hatch" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M -3 3 L 3 -3 M 0 14 L 14 0 M 11 17 L 17 11" stroke="#526b79" stroke-opacity="0.38" stroke-width="1.35"/><circle cx="7" cy="7" r="1.15" fill="#526b79" fill-opacity="0.28"/></pattern>
++ <pattern id="plan-void-hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#f7f9f8"/><line x1="0" y1="0" x2="0" y2="10" stroke="#9ca9a4" stroke-opacity="0.5" stroke-width="1.2"/></pattern>
++ <pattern id="plan-retired-footprint-hatch" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#eef1ef" fill-opacity="0.72"/><path d="M 0 6 H 12 M 6 0 V 12" stroke="#758680" stroke-opacity="0.32" stroke-width="0.8"/><circle cx="6" cy="6" r="1.35" fill="#758680" fill-opacity="0.62"/></pattern>
++ <marker id="plan-dim-arrow" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto-start-reverse" markerUnits="strokeWidth"><path d="M 7 0 L 0 3.5 L 7 7 z" fill="#5c746b"/></marker>
++ </defs>
++ <rect width="1400" height="990" fill="#fcfbf7"/>
++ <path data-role="footprint-floor" d="M 366.66666666666663 127.83333333333331 L 1033.3333333333335 127.83333333333331 L 1033.3333333333335 661.1666666666667 L 366.66666666666663 661.1666666666667 Z" fill="#f6f3ea" fill-rule="evenodd" stroke="none"/>
++ <g id="underlays" clip-path="url(#plan-shell-clip)">
++ </g>
++ <g stroke="#d8d5c9" stroke-width="0.7" clip-path="url(#plan-shell-clip)">
++ <line x1="366.66666666666663" y1="127.83333333333331" x2="366.66666666666663" y2="661.1666666666667"/>
++ <line x1="433.3333333333333" y1="127.83333333333331" x2="433.3333333333333" y2="661.1666666666667"/>
++ <line x1="500" y1="127.83333333333331" x2="500" y2="661.1666666666667"/>
++ <line x1="566.6666666666666" y1="127.83333333333331" x2="566.6666666666666" y2="661.1666666666667"/>
++ <line x1="633.3333333333333" y1="127.83333333333331" x2="633.3333333333333" y2="661.1666666666667"/>
++ <line x1="700" y1="127.83333333333331" x2="700" y2="661.1666666666667"/>
++ <line x1="766.6666666666666" y1="127.83333333333331" x2="766.6666666666666" y2="661.1666666666667"/>
++ <line x1="833.3333333333333" y1="127.83333333333331" x2="833.3333333333333" y2="661.1666666666667"/>
++ <line x1="900" y1="127.83333333333331" x2="900" y2="661.1666666666667"/>
++ <line x1="966.6666666666666" y1="127.83333333333331" x2="966.6666666666666" y2="661.1666666666667"/>
++ <line x1="1033.3333333333335" y1="127.83333333333331" x2="1033.3333333333335" y2="661.1666666666667"/>
++ <line x1="366.66666666666663" y1="127.83333333333331" x2="1033.3333333333335" y2="127.83333333333331"/>
++ <line x1="366.66666666666663" y1="194.5" x2="1033.3333333333335" y2="194.5"/>
++ <line x1="366.66666666666663" y1="261.16666666666663" x2="1033.3333333333335" y2="261.16666666666663"/>
++ <line x1="366.66666666666663" y1="327.8333333333333" x2="1033.3333333333335" y2="327.8333333333333"/>
++ <line x1="366.66666666666663" y1="394.5" x2="1033.3333333333335" y2="394.5"/>
++ <line x1="366.66666666666663" y1="461.1666666666667" x2="1033.3333333333335" y2="461.1666666666667"/>
++ <line x1="366.66666666666663" y1="527.8333333333333" x2="1033.3333333333335" y2="527.8333333333333"/>
++ <line x1="366.66666666666663" y1="594.5" x2="1033.3333333333335" y2="594.5"/>
++ <line x1="366.66666666666663" y1="661.1666666666667" x2="1033.3333333333335" y2="661.1666666666667"/>
++ </g>
++ <g id="fixtures" stroke="#4a443a" stroke-width="1.2" stroke-linejoin="round">
++ <polygon points="585.7333333333333,283.76666666666665 566.6666666666666,283.76666666666665 566.6666666666666,265.16666666666663 585.7333333333333,265.16666666666663" fill="#123456" fill-opacity="0.18" stroke="#4a443a" stroke-dasharray="5 3" data-fixture-id="bkw" data-fixture-kind="custom" data-fixture-placement="wall" data-xy-anchor="unrotated-top-left" data-plan-axes="x-right-y-down" data-registered-width-mm="286" data-registered-depth-mm="279" data-plan-x-min-mm="3000" data-plan-y-min-mm="2060" data-plan-x-width-mm="286" data-plan-y-width-mm="279" data-bkw62k-wall-fixing-required="true" data-bkw62k-reinforcement-required="true" data-bkw62k-install-status="unverified" data-bkw62k-reference-status="needs-review" data-projection-purpose="wall-mounted" data-wall-host-id="bkw-wall" data-wall-host-status="valid" data-reference-fl-base-mm="300.5"/>
++ <line x1="580.3946666666666" y1="280.4186666666667" x2="572.0053333333333" y2="280.4186666666667" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1.5"/>
++ </g>
++ <g id="obstacles" stroke="#20262a" stroke-width="1.4">
++ </g>
++ <g id="walls" stroke-linecap="square" stroke-linejoin="miter">
++ <polygon data-wall-id="bkw-wall" data-wall-segment="0" data-phase="new" points="433.3333333333333,265.16666666666663 900,265.16666666666663 900,257.16666666666663 433.3333333333333,257.16666666666663" fill="#dfe6e1" fill-opacity="0.94" stroke="#31433d" stroke-width="1.65"><title>Wall · 新設 · t=120mm</title></polygon>
++ <line data-role="wall-centerline" x1="433.3333333333333" y1="261.16666666666663" x2="900" y2="261.16666666666663" stroke="#31433d" stroke-opacity="0.42" stroke-width="0.85" stroke-dasharray="5 4"/>
++ </g>
++ <path data-role="footprint-shell-outline" d="M 366.66666666666663 127.83333333333331 L 1033.3333333333335 127.83333333333331 L 1033.3333333333335 661.1666666666667 L 366.66666666666663 661.1666666666667 Z" fill="none" fill-rule="evenodd" stroke="#2d3936" stroke-width="3" stroke-linejoin="round"/>
++ <g id="facade-design-plan" data-role="facade-design-plan" data-facade-design-id="facade-design-1jgkqaq1y2hso8" data-facade-revision="facade-revision-1usvahb1gjsc2b" data-facade-assembly-id="facade-assembly:facade-design-1jgkqaq1y2hso8:base" data-facade-storey-role="base" data-facade-canopy-count="1" data-facade-edge-id="facade-edge-1n1jitg0rkkcsj" data-facade-footprint-set-id="fps_1uemrf6nn6gzv" data-facade-boundary-count="4" data-facade-courtyard-boundary-count="0" data-facade-material-preset="warm-stone" data-facade-glass-type="clear-low-e" data-facade-material-schedule-id="facade-material-schedule-1xcaqly0h87g3f" data-facade-material-profile-ids="facade-pbr-v1:warm-stone:panel,facade-pbr-v1:warm-stone:frame,facade-pbr-v1:warm-stone:accent,facade-pbr-v1:warm-stone:glass:clear-low-e,facade-pbr-v1:warm-stone:gasket,facade-pbr-v1:warm-stone:metal,facade-pbr-v1:warm-stone:soffit" data-facade-sign-enabled="true" data-facade-sign-text="STORE" data-facade-sign-illumination="halo" data-facade-sign-overflow="false" fill="none" stroke-linejoin="round">
++ <metadata data-role="facade-material-signage-schedule">MATERIAL warm-stone · GLASS clear-low-e · SIGN STORE · halo · H420mm</metadata>
++ <line data-role="facade-envelope-edge" data-facade-elevation-id="facade-elevation-1usefao1nknhcj" data-facade-edge-id="facade-edge-1n1jitg0rkkcsj" data-footprint-region-id="fpr_5e2pdy1eozh0f" data-footprint-ring-id="fpring_outer_f4312w94032y" data-footprint-ring-role="outer" x1="1033.3333333333335" y1="661.1666666666667" x2="366.66666666666663" y2="661.1666666666667" stroke="#24322f" stroke-width="1.15"/>
++ <line data-role="facade-envelope-edge" data-facade-elevation-id="facade-elevation-1bed6fu0gsc9ex" data-facade-edge-id="facade-edge-077zms51z11elg" data-footprint-region-id="fpr_5e2pdy1eozh0f" data-footprint-ring-id="fpring_outer_f4312w94032y" data-footprint-ring-role="outer" x1="366.66666666666663" y1="661.1666666666667" x2="366.66666666666663" y2="127.83333333333331" stroke="#24322f" stroke-width="1.15"/>
++ <line data-role="facade-envelope-edge" data-facade-elevation-id="facade-elevation-10pe7nf06wi3gu" data-facade-edge-id="facade-edge-0autnax1h34h9g" data-footprint-region-id="fpr_5e2pdy1eozh0f" data-footprint-ring-id="fpring_outer_f4312w94032y" data-footprint-ring-role="outer" x1="1033.3333333333335" y1="127.83333333333331" x2="1033.3333333333335" y2="661.1666666666667" stroke="#24322f" stroke-width="1.15"/>
++ <line data-role="facade-envelope-edge" data-facade-elevation-id="facade-elevation-0ye5f7114poyvk" data-facade-edge-id="facade-edge-143wco40l7to3s" data-footprint-region-id="fpr_5e2pdy1eozh0f" data-footprint-ring-id="fpring_outer_f4312w94032y" data-footprint-ring-role="outer" x1="366.66666666666663" y1="127.83333333333331" x2="1033.3333333333335" y2="127.83333333333331" stroke="#24322f" stroke-width="1.15"/>
++ <polygon data-role="facade-awning-footprint" data-facade-canopy-kind="awning" data-facade-element-id="facade-element:facade-elevation-1usefao1nknhcj:awning:facade-awning-0n81mlz1xb0qfy:150-9850:canopy-top:sloped-top" data-facade-elevation-id="facade-elevation-1usefao1nknhcj" data-projection-mm="900" points="1023.3333333333334,661.1666666666667 376.66666666666663,661.1666666666667 376.66666666666663,721.1666666666667 1023.3333333333334,721.1666666666667" fill="#b9874e" fill-opacity="0.15" stroke="#b9874e" stroke-width="1.4" stroke-dasharray="6 4"/>
++ <line data-role="facade-primary-edge" x1="1033.3333333333335" y1="661.1666666666667" x2="366.66666666666663" y2="661.1666666666667" stroke="#b9874e" stroke-width="4"/>
++ <line data-role="facade-bay-axis" data-facade-bay-id="facade-bay-1cn2x9o0cmd0eq" x1="938.1333333333333" y1="653.1666666666667" x2="938.1333333333333" y2="671.1666666666667" stroke="#6e5940" stroke-width="1.1" stroke-dasharray="2 2"/>
++ <line data-role="facade-bay-axis" data-facade-bay-id="facade-bay-048frc8122t2ja" x1="842.8666666666667" y1="653.1666666666667" x2="842.8666666666667" y2="671.1666666666667" stroke="#6e5940" stroke-width="1.1" stroke-dasharray="2 2"/>
++ <line data-role="facade-bay-axis" data-facade-bay-id="facade-bay-0bi38zn1pts843" x1="747.6666666666666" y1="653.1666666666667" x2="747.6666666666666" y2="671.1666666666667" stroke="#6e5940" stroke-width="1.1" stroke-dasharray="2 2"/>
++ <line data-role="facade-bay-axis" data-facade-bay-id="facade-bay-1svuen61dce69q" x1="652.4" y1="653.1666666666667" x2="652.4" y2="671.1666666666667" stroke="#6e5940" stroke-width="1.1" stroke-dasharray="2 2"/>
++ <line data-role="facade-bay-axis" data-facade-bay-id="facade-bay-1x3klxi10euxly" x1="557.1999999999999" y1="653.1666666666667" x2="557.1999999999999" y2="671.1666666666667" stroke="#6e5940" stroke-width="1.1" stroke-dasharray="2 2"/>
++ <line data-role="facade-bay-axis" data-facade-bay-id="facade-bay-0mxdpr716p6syg" x1="461.93333333333334" y1="653.1666666666667" x2="461.93333333333334" y2="671.1666666666667" stroke="#6e5940" stroke-width="1.1" stroke-dasharray="2 2"/>
++ <text data-role="facade-design-label" data-annotation-rail="bottom-exterior" data-annotation-outward-offset-px="78.00" x="700" y="739.1666666666667" text-anchor="middle" font-size="14" font-weight="bold" fill="#5b452d" stroke="#fffef9" stroke-width="3" paint-order="stroke fill">FACADE 7 BAY · GL 62% · 10000mm</text>
++ <text data-role="facade-material-signage-schedule" data-annotation-rail="bottom-exterior" data-annotation-outward-offset-px="100.00" x="700" y="761.1666666666667" text-anchor="middle" font-size="14" fill="#5b452d" stroke="#fffef9" stroke-width="3" paint-order="stroke fill">MATERIAL warm-stone · GLASS clear-low-e · SIGN STORE · halo · H420mm</text>
++ </g>
++ <g data-role="overall-dimensions" data-dimension-unit="mm" stroke="#57636a" stroke-width="1.2" fill="none">
++ <line data-role="frontage-dimension-line" x1="366.66666666666663" y1="679.1666666666667" x2="1033.3333333333335" y2="679.1666666666667"/>
++ <line data-role="frontage-dimension-witness" x1="366.66666666666663" y1="665.1666666666667" x2="366.66666666666663" y2="685.1666666666667" stroke-width="0.8"/>
++ <line data-role="frontage-dimension-tick" x1="362.66666666666663" y1="683.1666666666667" x2="370.66666666666663" y2="675.1666666666667" stroke-width="1.4"/>
++ <line data-role="frontage-dimension-witness" x1="1033.3333333333335" y1="665.1666666666667" x2="1033.3333333333335" y2="685.1666666666667" stroke-width="0.8"/>
++ <line data-role="frontage-dimension-tick" x1="1029.3333333333335" y1="683.1666666666667" x2="1037.3333333333335" y2="675.1666666666667" stroke-width="1.4"/>
++ <line data-role="depth-dimension-line" x1="336.66666666666663" y1="127.83333333333331" x2="336.66666666666663" y2="661.1666666666667"/>
++ <line data-role="depth-dimension-witness" x1="362.66666666666663" y1="127.83333333333331" x2="330.66666666666663" y2="127.83333333333331" stroke-width="0.8"/>
++ <line data-role="depth-dimension-tick" x1="332.66666666666663" y1="131.83333333333331" x2="340.66666666666663" y2="123.83333333333331" stroke-width="1.4"/>
++ <line data-role="depth-dimension-witness" x1="362.66666666666663" y1="661.1666666666667" x2="330.66666666666663" y2="661.1666666666667" stroke-width="0.8"/>
++ <line data-role="depth-dimension-tick" x1="332.66666666666663" y1="665.1666666666667" x2="340.66666666666663" y2="657.1666666666667" stroke-width="1.4"/>
++ </g>
++ <rect data-role="frontage-dimension-knockout" data-render-purpose="annotation-only" x="643.6800000000001" y="680.1666666666667" width="112.63999999999999" height="23" fill="#fcfbf7" stroke="none"/>
++ <text data-role="frontage-dimension" data-dimension-unit="mm" data-dimension-value-mm="10000" x="700" y="698.1666666666667" text-anchor="middle" font-size="16" fill="#3a444a">外形幅 10000</text>
++ <text data-role="depth-dimension" data-dimension-unit="mm" data-dimension-value-mm="8000" x="322.66666666666663" y="394.5" text-anchor="middle" font-size="16" fill="#3a444a" transform="rotate(-90 322.66666666666663 394.5)">外形奥行 8000</text>
++ <text data-role="street-label" data-annotation-rail="bottom-exterior" data-annotation-outward-offset-px="122.00" x="700" y="783.1666666666667" text-anchor="middle" font-size="14" fill="#66747a">▼ 道路・入口側</text>
++ <g data-role="scale-bar" data-annotation-rail="top-sheet-margin" aria-label="縮尺バー 5メートル">
++ <text data-role="scale-bar-title" x="700.0000000000001" y="25" font-size="14" font-weight="bold" fill="#354249">縮尺バー</text>
++ <rect data-role="scale-bar-segment" data-segment-index="0" x="700.0000000000001" y="34" width="66.66666666666667" height="9" fill="#26342f" stroke="#26342f" stroke-width="1.2"/>
++ <rect data-role="scale-bar-segment" data-segment-index="1" x="766.6666666666667" y="34" width="66.66666666666667" height="9" fill="#ffffff" stroke="#26342f" stroke-width="1.2"/>
++ <rect data-role="scale-bar-segment" data-segment-index="2" x="833.3333333333335" y="34" width="66.66666666666667" height="9" fill="#26342f" stroke="#26342f" stroke-width="1.2"/>
++ <rect data-role="scale-bar-segment" data-segment-index="3" x="900.0000000000001" y="34" width="66.66666666666667" height="9" fill="#ffffff" stroke="#26342f" stroke-width="1.2"/>
++ <rect data-role="scale-bar-segment" data-segment-index="4" x="966.6666666666667" y="34" width="66.66666666666667" height="9" fill="#26342f" stroke="#26342f" stroke-width="1.2"/>
++ <text data-role="scale-bar-start-label" x="700.0000000000001" y="59" text-anchor="middle" font-size="14" fill="#354249">0</text>
++ <text data-role="scale-bar-end-label" x="1033.3333333333335" y="59" text-anchor="middle" font-size="14" fill="#354249">5m</text>
++ <text data-role="scale-bar-intermediate-label" data-meter-mark="1" x="766.6666666666667" y="59" text-anchor="middle" font-size="14" fill="#354249">1</text>
++ <text data-role="scale-bar-intermediate-label" data-meter-mark="2" x="833.3333333333335" y="59" text-anchor="middle" font-size="14" fill="#354249">2</text>
++ <text data-role="scale-bar-intermediate-label" data-meter-mark="3" x="900.0000000000001" y="59" text-anchor="middle" font-size="14" fill="#354249">3</text>
++ <text data-role="scale-bar-intermediate-label" data-meter-mark="4" x="966.6666666666667" y="59" text-anchor="middle" font-size="14" fill="#354249">4</text>
++ </g>
++ <g data-role="registered-fixture-schedule" data-visible-count="1" data-total-count="1" data-visible-group-count="1" data-total-group-count="1"><rect data-role="registered-fixture-schedule-background" x="1052" y="110" width="278" height="168" rx="6" fill="#ffffff" stroke="#aeb7b4"/><text x="1064" y="132" font-size="14" font-weight="bold" fill="#26332d">登録寸法 1/1点・1組（mm）</text><g data-role="registered-fixture-row" data-fixture-id="bkw" data-fixture-ids="[&quot;bkw&quot;]" data-quantity="1" data-phase="new" data-fixture-name="コンビウィズ BK-W62K" data-fixture-placement="wall"><text x="1064" y="154" font-size="14" font-weight="bold" fill="#414c53">コンビウィズ BK-W62K</text><text x="1064" y="172" font-size="14" fill="#414c53">W286 × D279 × H676</text><text x="1064" y="190" font-size="14" fill="#414c53">壁付: Wall [bkw-wall] /</text><text x="1064" y="208" font-size="14" fill="#414c53">FL+300.5mm（参考下端） /</text><text x="1064" y="226" font-size="14" fill="#414c53">BK-W62K寸法／設置要確認・壁固定・</text><text x="1064" y="244" font-size="14" fill="#414c53">補強必須・未確認</text></g></g>
++ <rect data-role="title-block" x="70" y="858" width="1260" height="122" fill="#ffffff" stroke="#39434a" stroke-width="1.6"/>
++ <text x="90" y="892" font-size="24" font-weight="bold" fill="#1e262b">旗艦店 &lt;計画&gt;</text>
++ <text x="90" y="920" font-size="15" fill="#414c53">対象階: 1階（FL +0.00m）　業態: 小売店　計画範囲: 10.0m × 8.0m（正味 80.0㎡）</text>
++ <text data-role="title-bkw62k-anchoring-warning" data-bkw62k-wall-fixing-required="true" data-bkw62k-reinforcement-required="true" x="90" y="944" font-size="15" fill="#8a4a00">主通路: 1.2m　ゾーン: 0　什器: 1　壁: 1　開口: 0　天井: 0　壁付: 破線投影・什器CSV　BK-W62K: 壁固定・補強必須・未確認</text>
++ <text data-role="title-block-drawing-contract" x="1310" y="892" text-anchor="end" font-size="14" fill="#4f5d57"><tspan data-role="drawing-title">図名 平面図</tspan><tspan> · </tspan><tspan data-role="drawing-number">図番 FP-01</tspan><tspan> · </tspan><tspan data-role="drawing-scale">尺度 1:50</tspan><tspan> · </tspan><tspan data-role="drawing-unit">単位 mm</tspan></text>
++ <text x="1310" y="915" text-anchor="end" font-size="14" fill="#67727a">floorplan · schema v4 · 2026/12/24 23:00:09 JST</text>
++ <text x="1310" y="944" text-anchor="end" font-size="14" fill="#7d878d">初期検討用図面（施工・申請用途不可）</text>
++ <g font-size="14" fill="#414c53">
++ </g>
++ </svg>
+
+ ❯ src/lib/planSvg.test.ts:2238:160
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 14 passed (15)
+      Tests  1 failed | 1277 passed (1278)
+   Start at  22:59:22
+   Duration  62.66s (transform 10.53s, setup 0ms, import 21.86s, tests 36.68s, environment 2ms)
+

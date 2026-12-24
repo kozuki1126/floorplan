@@ -1408,6 +1408,14 @@ export const FIXTURE_ASSET_PRESETS: FixtureAssetPreset[] = [
     sourceNote: '2018/4承認図・公式閉蓋外形1104×743×852mm、本体1100×690×716mm、下FL75/上FL791、後ヒンジ40mm、前余り13mm。庫内960×550×616mmと開蓋85°は資料値のみ未モデル。静止閉蓋、柔軟配線・排水・現設置占有・部品寸法・冷却・電気・開閉・車輪・載置支持・荷重・施工未認証。',
   },
   {
+    id: 'combiwith-bkw62k-open-reference', category: 'sanitary',
+    label: 'BK-W62K 壁付ベビーキープ（開状態参考）',
+    manufacturer: 'コンビウィズ', model: 'BK-W62K', kind: 'custom',
+    widthMm: 286, depthMm: 280, heightMm: 676, color: '#e6e0d6',
+    sourceUrl: 'https://www.combiwith.co.jp/biz/toilet/bk_w62k/',
+    sourceNote: '公式開状態286×280×676mm、閉状態D98mmとメーカー座面取付FL450mmは資料値のみ。空席・静止開状態の独自参考外観。壁固定・下地補強必須、実固定・取付高さ・安全性・乳幼児適合・荷重・利用動作・車いすアクセス・施工未確認。載置支持・客席数対象外。',
+  },
+  {
     id: 'storeexpress-61-778-61-2-black-net-basket-three-tier', category: 'furniture',
     label: '61-778-61-2 黒ネットバスケット3段スタンド',
     manufacturer: 'ストア・エキスプレス', model: '61-778-61-2', kind: 'shelf',
@@ -1593,6 +1601,7 @@ const ASSET_RENDER_PROFILES: Record<string, AssetRenderProfile> = {
   'panasonic-cs568cg2e': { shapeKey: 'aircon-cassette', placementMode: 'ceiling' },
   'mitsubishi-pl-zrp80ea': { shapeKey: 'aircon-cassette', placementMode: 'ceiling' },
   'mitsubishi-pl-ea7-63': { shapeKey: 'aircon-cassette', placementMode: 'ceiling' },
+  'combiwith-bkw62k-open-reference': { shapeKey: 'baby-seat-wall-open-reference', placementMode: 'wall' },
   'daikin-f40ztep-w-indoor-closed': { shapeKey: 'aircon-wall-closed-rounded', placementMode: 'wall' },
   'daikin-e-series-f40ztep': { shapeKey: 'aircon-wall', placementMode: 'wall' },
   'fujitsu-as-x404r2': { shapeKey: 'aircon-wall-dual-side-pods', placementMode: 'wall' },

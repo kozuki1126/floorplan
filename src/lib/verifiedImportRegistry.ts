@@ -24,6 +24,7 @@ const showcase = { presetId: 'hoshizaki-ssb48dt', revision: '0.1.0', dimensionsM
 const mgtxNominalAsset={presetId:'maruzen-mgtx126f-backguard1000',revision:'0.1.3',dimensionsMm:Object.freeze({width:1200,depth:600,height:1000}),placementMode:'floor' as const,dimensionScope:'nominal-body-with-fixed-backguard-front-projection-unverified' as const};
 const sarOpenGlass = { presetId: 'panasonic-sar-es120fu-open-glass', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 1170, depth: 870, height: 830 }), placementMode: 'floor' as const };
 const rftColdFreezer = { presetId: 'hoshizaki-rft120mtcj-handle476', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 1200, depth: 476, height: 800 }), placementMode: 'floor' as const };
+const bkw62k = { presetId: 'combiwith-bkw62k-open-reference', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 286, depth: 280, height: 676 }), placementMode: 'wall' as const };
 const daikin = { presetId: 'daikin-f40ztep-w-indoor-closed', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 770, depth: 233, height: 285 }), placementMode: 'wall' as const };
 const byfpVisible = { presetId: 'daikin-byfp56d-visible8', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 620, depth: 620, height: 8 }), placementMode: 'ceiling' as const };
 const epdClosed = { presetId: 'chiyoda-epd0945c-m-closed', revision: '0.1.3', dimensionsMm: Object.freeze({ width: 900, depth: 450, height: 900 }), placementMode: 'floor' as const };
@@ -115,6 +116,9 @@ const VERIFIED_NATIVE_ASSETS: readonly VerifiedNativeAsset[] = Object.freeze([
   Object.freeze({ ...common, ...rftColdFreezer, lod: 'near' as const, byteLength: 129832, sha256: '9cd6fb6c2dc371d2f7962545bca5420422e2d7986acc7c774d9d6dcc94eaf48b' }),
   Object.freeze({ ...common, ...rftColdFreezer, lod: 'mid' as const, byteLength: 79024, sha256: '62eef138bebf9f9f37ce49101f8993c76fac4429794f4cc7ddc8852446c0f6a6' }),
   Object.freeze({ ...common, ...rftColdFreezer, lod: 'far' as const, byteLength: 36008, sha256: 'f69e3c079805034074834134f3b9fda86e3224c82811ba14bc5365337508aab8' }),
+  Object.freeze({ ...common, ...bkw62k, lod: 'near' as const, byteLength: 47824, sha256: '40c3da706114fe808dc5be3e11751c490633683aa835e29f258287713c681d47' }),
+  Object.freeze({ ...common, ...bkw62k, lod: 'mid' as const, byteLength: 27608, sha256: '97aa6c186e50dd7439380c1bb5d0ac8f2d797ca1513a229b4eae29e80ab450cc' }),
+  Object.freeze({ ...common, ...bkw62k, lod: 'far' as const, byteLength: 17560, sha256: '75e87f8bd7934472a53bd6bea856b8d7a1b439dddbcc46364b9e217a5af8ba9b' }),
   Object.freeze({ ...common, ...daikin, lod: 'near' as const, byteLength: 23768, sha256: 'c3fcb86cfe246d4f523f3bf2cb2777535962f33e36b6d6246ffbbfa017d4fe3a' }),
   Object.freeze({ ...common, ...daikin, lod: 'mid' as const, byteLength: 18480, sha256: 'c9b823b08b39b1421cfcb28309d987be6e9ec7af8eb589dde30e9d6024306032' }),
   Object.freeze({ ...common, ...daikin, lod: 'far' as const, byteLength: 14084, sha256: '45eebae3740e72b3d009d77a404862f6912f5945e43abdc514210bf34d5666d5' }),

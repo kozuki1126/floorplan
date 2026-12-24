@@ -39,7 +39,7 @@ import { inspectLateralShowcaseUpgrade, planLateralShowcaseUpgrade } from './lib
 import { inspectNocriaUpgrade, planNocriaUpgrade } from './lib/nocriaUpgrade';
 import { inspectFixtureModelReference } from './lib/fixtureModelStatus';
 import { authenticateVerifiedNativeAsset, hasVerifiedNativeAssetByteLength, type VerifiedNativeAsset } from './lib/verifiedImportRegistry';
-import { fixtureHeight, fixturePlacementMode, applyFixturePatch, detachChildren, hasGroundedGeometricSupport, hasValidWallFixtureHost, isSupportFixture, isSurfacePlaceable, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureReferenceAlignment, type FloorFixtureReferenceDatum, planSurfaceFixtureEdgeAlignment, type SurfaceAlignMode, planSurfaceFixtureSideDuplicate, type SurfaceDuplicateSide, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, planPreciseSurfaceFixtureInPlaceRotation, planSupportedFixtureRotationGesture, planSurfaceFixtureLocalNudge, fixtureSupportPlane, placeFixtureOnSupport } from './lib/fixturePlacement';
+import { fixtureHeight, fixturePlacementMode, applyFixturePatch, detachChildren, hasGroundedGeometricSupport, isBkw62kOpenReference, hasValidWallFixtureHost, isSupportFixture, isSurfacePlaceable, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureReferenceAlignment, type FloorFixtureReferenceDatum, planSurfaceFixtureEdgeAlignment, type SurfaceAlignMode, planSurfaceFixtureSideDuplicate, type SurfaceDuplicateSide, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, planPreciseSurfaceFixtureInPlaceRotation, planSupportedFixtureRotationGesture, planSurfaceFixtureLocalNudge, fixtureSupportPlane, placeFixtureOnSupport } from './lib/fixturePlacement';
 import { findFreeFixturePlacement, planExactFloorFixtureCenter, planExactFloorFixtureHeading, planStrictFloorFixtureWallGap, planStrictFloorFixturePeerGap, planStrictFloorFixtureDuplicate, planStrictFloorFixtureRepeatedDuplicate, type FloorPeerGapSide, planExactFloorFixtureProjectedCorner, type FloorCoordinateTarget, planPreciseFloorFixtureHeading, planPreciseSupportAssemblyHeading, planExactSupportAssemblyHeading, planExactSupportAssemblyCenter, type FixturePlacementContext, type FixturePlacementResult } from './lib/fixtureAutoPlacement';
 import { normalizeLevelPatch, selectionLevelId, type LevelEntityCollections } from './lib/levels';
 import {
@@ -2224,7 +2224,7 @@ export default function App() {
       return;
     }
     const wall=current.walls.find(item=>item.id===wallId&&item.levelId===resolvedActiveLevelId);
-    const candidate=wall&&planWallFixturePlacement(fixture,wall,level.height,current.ceilings,current.openings);
+    const candidate=wall&&(!isBkw62kOpenReference(fixture)||current.walls.filter(item=>item.id===wallId).length===1)&&planWallFixturePlacement(fixture,wall,level.height,current.ceilings,current.openings);
     if(!candidate){
       void showAlert({
         title:'指定した壁に配置できません',
@@ -2246,6 +2246,16 @@ export default function App() {
     const level=current.levels.find(item=>item.id===resolvedActiveLevelId);
     if(!fixture||!level||fixture.locked||fixturePlacementMode(fixture)!=='wall')return;
     const candidate={...fixture,wallMountBaseElevation:value===null?undefined:value};
+    if(isBkw62kOpenReference(fixture)){
+      if(value!==null&&(!Number.isFinite(value)||value<0))return;
+      // Explicit authoring is allowed before a host exists; no inferred mount or FL.
+      if(value===null||!fixture.hostWallId||!hasValidWallFixtureHost(candidate,current.walls,level.height,current.ceilings,current.openings)){
+        if(candidate.wallMountBaseElevation===fixture.wallMountBaseElevation)return;
+        const pending={...candidate,hostWallId:undefined,hostWallSide:undefined};
+        void commit({fixtures:current.fixtures.map(item=>item.id===fixture.id?pending:item)});
+        return;
+      }
+    }
     if(!hasValidWallFixtureHost(candidate,current.walls,level.height,current.ceilings,current.openings)){
       void showAlert({title:'指定したFL下端高さを適用できません',
         message:'支持壁の有効高さ・天井・建具開口との干渉条件を確認してください。',

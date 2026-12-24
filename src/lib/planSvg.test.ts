@@ -4,6 +4,7 @@ import type { Ceiling, Fixture, FloorplanDocument, Level, Opening, StoreProject,
 import { fixtureBounds, orientedSegmentRect, polygonBounds, polygonDistance, polygonIntersectionArea } from './geometry';
 import { normalizeFacadeSpecification } from './facadeSettings';
 import { makeDocument } from './storage';
+import {planWallFixturePlacement} from './fixturePlacement';
 import { buildPlanSvg, resolvePlanDrawingScale } from './planSvg';
 import { grayscalePlanPreview } from './planGrayPreview';
 import { parseSvg } from './svgCanvasRenderer';
@@ -2224,4 +2225,19 @@ it('three basket stand one co-spatial sparse top projection and no edited dedica
  expect(svg).toContain('data-basketstand-reference-status="valid"');expect(svg).toContain('data-basketstand-count="3" data-basketstand-basket-mm="290 330 200"');expect(svg).toContain('data-reference-kind="schematic-overlapping-three-baskets" data-basket-count="3"');expect(svg.match(/data-role="fixture-netbasket-projection-reference"/g)).toHaveLength(1);expect(svg.match(/data-role="fixture-netbasket-schematic-wire"/g)).toHaveLength(7);expect(svg.match(/data-role="fixture-netbasket-foot-reference"/g)).toHaveLength(4);expect(JSON.stringify(d)).toBe(before);
  const edited=buildPlanSvg(floorplan({fixtures:[{...f,height:.899}],zones:[]}));expect(edited).toContain('data-basketstand-reference-status="needs-review"');expect(edited).not.toContain('fixture-netbasket-projection-reference');
  const legacy=buildPlanSvg(floorplan({fixtures:[{...f,assetPresetId:undefined,shapeKey:'shelf-open',model:'generic'}],zones:[]}));expect(legacy).not.toContain('data-basketstand-reference-status');
+});
+
+it('BK-W62K open wall reference only valid authored host and mandatory warning even hidden',()=>{
+ const f:Fixture={...fixture,id:'bkw',name:'BK-W62K',kind:'custom',manufacturer:'コンビウィズ',model:'BK-W62K',assetPresetId:'combiwith-bkw62k-open-reference',shapeKey:'baby-seat-wall-open-reference',width:.286,depth:.28,height:.676,placementMode:'wall',wallMountBaseElevation:.3005,x:3,y:2,rotation:0,phase:'new'};
+ const wall:Wall={id:'bkw-wall',levelId:f.levelId,name:'Wall',start:{x:1,y:2},end:{x:8,y:2},height:2.8,thickness:.12,baseOffset:0,phase:'new',locked:false};
+ const base=floorplan(),hosted=planWallFixturePlacement(f,wall,base.levels[0]!.height)!;expect(hosted).toBeDefined();
+ const d=floorplan({walls:[wall],fixtures:[hosted],zones:[]}),before=JSON.stringify(d),svg=buildPlanSvg(d);
+ expect(svg).toContain('data-bkw62k-reference-status="valid"');expect(svg).toContain('data-bkw62k-seat-fl-source-mm="450"');expect(svg).toContain('data-reference-fl-base-mm="300.5"');expect(svg).toContain('BK-W62K: 壁固定・補強必須・未確認');expect(JSON.stringify(d)).toBe(before);
+ const hidden=buildPlanSvg({...d,viewSettings:{...d.viewSettings,layers:{...d.viewSettings.layers,fixtures:false}}},{respectLayerVisibility:true});expect(hidden).not.toContain('data-fixture-id="bkw"');expect(hidden).toContain('BK-W62K: 壁固定・補強必須・未確認');
+ for(const invalid of [{...hosted,hostWallId:'missing'},{...hosted,wallMountBaseElevation:undefined}]){
+  const t=buildPlanSvg(floorplan({walls:[wall],fixtures:[invalid],zones:[]}));expect(t).toContain('data-bkw62k-reference-status="needs-review"');expect(t).not.toContain('data-reference-fl-base-mm');expect(t).not.toContain('fixture-bkw62k-guard-reference');
+ }
+ // Side +1 leaves the back face on the same plane when depth is edited; geometry FL remains valid, native marks do not.
+ const edited=buildPlanSvg(floorplan({walls:[wall],fixtures:[{...hosted,depth:.279}],zones:[]}));
+ expect(edited).toContain('data-bkw62k-reference-status="needs-review"');expect(edited).toContain('data-reference-fl-base-mm="300.5"');expect(edited).not.toContain('fixture-bkw62k-guard-reference');
 });

@@ -63,3 +63,13 @@ describe('explicit chair and table-only seating', () => {
     expect(customerSeatCapacity([dining],[generic,{...chair,levelId:'other'}])).toBe(4);
   });
 });
+
+it('wall baby-seat family never contributes guest seats or replaces adjacent seats when spoofed',()=>{
+ const dining=area('dining','dining',0);
+ const generic=createFixture('table4',2,2),chair=createFixture('chair',2,2.7);
+ const distant=createFixture('chair',.5,.5);
+ const spoof={...generic,id:'not-a-dining-table',assetPresetId:'combiwith-bkw62k-open-reference',x:chair.x,y:chair.y};
+ const sofa={...createFixture('sofa',1,1),id:'not-a-sofa',shapeKey:'baby-seat-wall-open-reference' as const};
+ expect(fixtureSeatCapacity(spoof)).toBe(0);expect(fixtureSeatCapacity(sofa)).toBe(0);
+ expect(customerSeatCapacity([dining],[generic,chair,distant,spoof,sofa])).toBe(customerSeatCapacity([dining],[generic,chair,distant]));
+});
