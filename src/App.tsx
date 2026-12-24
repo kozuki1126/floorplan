@@ -36,7 +36,7 @@ import {
 import { validateAndStoreAssetFile } from './lib/assetValidation';
 import { builtinAssetForPreset, builtinManifestForPreset, isBuiltinAssetStorageKey } from './lib/builtinAssets';
 import { authenticateVerifiedNativeAsset, hasVerifiedNativeAssetByteLength, type VerifiedNativeAsset } from './lib/verifiedImportRegistry';
-import { fixtureHeight, fixturePlacementMode, applyFixturePatch, detachChildren, hasGroundedGeometricSupport, hasValidWallFixtureHost, isSupportFixture, isSurfacePlaceable, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureReferenceAlignment, type FloorFixtureReferenceDatum, planSurfaceFixtureEdgeAlignment, type SurfaceAlignMode, planSurfaceFixtureSideDuplicate, type SurfaceDuplicateSide, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, planSupportedFixtureRotationGesture, planSurfaceFixtureLocalNudge, fixtureSupportPlane, placeFixtureOnSupport } from './lib/fixturePlacement';
+import { fixtureHeight, fixturePlacementMode, applyFixturePatch, detachChildren, hasGroundedGeometricSupport, hasValidWallFixtureHost, isSupportFixture, isSurfacePlaceable, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureReferenceAlignment, type FloorFixtureReferenceDatum, planSurfaceFixtureEdgeAlignment, type SurfaceAlignMode, planSurfaceFixtureSideDuplicate, type SurfaceDuplicateSide, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, planPreciseSurfaceFixtureInPlaceRotation, planSupportedFixtureRotationGesture, planSurfaceFixtureLocalNudge, fixtureSupportPlane, placeFixtureOnSupport } from './lib/fixturePlacement';
 import { findFreeFixturePlacement, planExactFloorFixtureCenter, planExactFloorFixtureHeading, planStrictFloorFixtureWallGap, planStrictFloorFixturePeerGap, planStrictFloorFixtureDuplicate, planStrictFloorFixtureRepeatedDuplicate, type FloorPeerGapSide, planExactFloorFixtureProjectedCorner, type FloorCoordinateTarget, planPreciseFloorFixtureHeading, planPreciseSupportAssemblyHeading, planExactSupportAssemblyHeading, planExactSupportAssemblyCenter, type FixturePlacementContext, type FixturePlacementResult } from './lib/fixtureAutoPlacement';
 import { normalizeLevelPatch, selectionLevelId, type LevelEntityCollections } from './lib/levels';
 import {
@@ -1082,6 +1082,17 @@ export default function App() {
     },
     [activeLevelIsLocked, commit, resolvedActiveLevelId, showAlert],
   );
+
+  const handleApplyPreciseSurfaceHeading = useCallback((id:string,rotation:number)=>{
+    if(activeLevelIsLocked()||selection?.type!=='fixture'||selection.id!==id||selections.length>1)return;
+    const current=presentRef.current;
+    const source=current.fixtures.find(item=>item.id===id&&item.levelId===resolvedActiveLevelId);
+    if(!source)return;
+    const candidate=planPreciseSurfaceFixtureInPlaceRotation(source,current.fixtures,rotation);
+    if(!candidate){void showAlert({title:'指定任意角で台上回転できません',message:'同じ支持面の外形・他の機器と重なるか、支持関係を確認できません。',impact:'元の中心・寸法・回転・支持面・FLは変更していません。',recovery:'角度や支持面上の空きを確認してください。',tone:'warning'});return;}
+    if(candidate.rotation===source.rotation)return;
+    void commit({fixtures:current.fixtures.map(item=>item===source?candidate:item)});
+  },[activeLevelIsLocked,selection,selections.length,resolvedActiveLevelId,commit,showAlert]);
 
   const checkFloorCenter = useCallback((id:string,x:number,y:number,anchor:FloorCoordinateTarget='center')=>{
     const current=presentRef.current;
@@ -3156,6 +3167,7 @@ export default function App() {
                 onSurfaceFixtureLocalNudge={handleSurfaceFixtureLocalNudge}
                 onSurfaceFixtureSideDuplicate={handleSurfaceFixtureSideDuplicate}
                 onSurfaceFixtureCenterTransfer={handleSurfaceFixtureCenterTransfer}
+                onApplyPreciseSurfaceHeading={handleApplyPreciseSurfaceHeading}
                 onChangeFixtureWallHost={handleChangeFixtureWallHost}
                 onChangeWallMountElevation={handleChangeWallMountElevation}
                 onPreciseFixtureNudge={handlePreciseFixtureNudge}

@@ -1556,3 +1556,10 @@ describe('MEG-066 illustrative plan symbol',()=>{
     expect(renderEditor(false,{fixtures:[tiny],initialScale:150})).not.toContain('data-role="fixture-meg-plate"');
   });
 });
+
+
+it('presents an authored 37.125 degree heading in accessible and selection text without changing SVG pose',()=>{
+  const authored={...fixture,id:'precise-heading',rotation:37.125,x:2.1235,y:3.4567};
+  const markup=renderEditor(false,{fixtures:[authored],initialScale:150,selection:{type:'fixture',id:authored.id}});
+  expect(markup).toContain('回転37.125度');expect(markup).toContain('37.125°');expect(markup).toContain('rotate(37.125 ');
+});

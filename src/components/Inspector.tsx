@@ -20,7 +20,7 @@ import type {
   ZoneKind,
 } from '../types';
 import { formatArea, zoneArea, fixturePolygon } from '../lib/geometry';
-import { FLOOR_WALL_GAPS_MM, CEILING_PANEL_PRESET_ID, VISUAL_ONLY_RICE_CART_PRESET_ID, isVisualOnlyRiceCart, VISUAL_ONLY_HANDWASH_PRESET_ID, isVisualOnlyHandwashStand, VISUAL_ONLY_WASTEBIN_PRESET_ID, isVisualOnlyWastebin, VISUAL_ONLY_TEA_DISPENSER_PRESET_ID, isVisualOnlyTeaDispenser, isVisualOnlyKnifeCabinet, isVisualOnlyDishDispenser, isVisualOnlyXCart, isVisualOnlyUmbrellaStand, isVisualOnlyGuidePole, isVisualOnlySign, isVisualOnlyBakeryCart, isVisualOnlySupportChair, isVisualOnlyThreeSeatBench, isVisualOnlyShoppingCart, isVisualOnlyFoldedBasket, isVisualOnlyGarmentRack, isVisualOnlyFittingRoom, isVisualOnlyShoeMirrorStool, isVisualOnlyDigitalAFrame, isVisualOnlyDoubleBowlSink, doubleBowlSinkNominal, measureDoubleBowlSinkReferencePoints, measureFixtureFrontProjection, measureFixtureLongitudinalEndClearance, parseFloorWallGapMm, measureFixtureAuthoredEnvelope, COLD_WORKTABLE_PRESET_ID, isColdWorktableFixture, fixtureSupportPlane, ceilingPanelHostElevation, isCeilingPanelFixture, measureFloorFixturePair, canMeasureFloorFixtureWall, measureFloorFixtureWall, measureSurfaceFixtureSupport, measureSurfaceSiblingSpacing, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, planSurfaceFixtureLocalNudge, SURFACE_ROTATION_ANGLES, SURFACE_ALIGN_GAPS_MM, type SurfaceAlignMode, type SurfaceDuplicateSide, isFloorFixtureAlignmentReference, type FloorFixtureReferenceDatum, canPreciselyNudgeFixture, fixturePlacementBaseElevation, fixturePlacementMode, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable } from '../lib/fixturePlacement';
+import { FLOOR_WALL_GAPS_MM, CEILING_PANEL_PRESET_ID, VISUAL_ONLY_RICE_CART_PRESET_ID, isVisualOnlyRiceCart, VISUAL_ONLY_HANDWASH_PRESET_ID, isVisualOnlyHandwashStand, VISUAL_ONLY_WASTEBIN_PRESET_ID, isVisualOnlyWastebin, VISUAL_ONLY_TEA_DISPENSER_PRESET_ID, isVisualOnlyTeaDispenser, isVisualOnlyKnifeCabinet, isVisualOnlyDishDispenser, isVisualOnlyXCart, isVisualOnlyUmbrellaStand, isVisualOnlyGuidePole, isVisualOnlySign, isVisualOnlyBakeryCart, isVisualOnlySupportChair, isVisualOnlyThreeSeatBench, isVisualOnlyShoppingCart, isVisualOnlyFoldedBasket, isVisualOnlyGarmentRack, isVisualOnlyFittingRoom, isVisualOnlyShoeMirrorStool, isVisualOnlyDigitalAFrame, isVisualOnlyDoubleBowlSink, doubleBowlSinkNominal, measureDoubleBowlSinkReferencePoints, measureFixtureFrontProjection, measureFixtureLongitudinalEndClearance, parseFloorWallGapMm, measureFixtureAuthoredEnvelope, COLD_WORKTABLE_PRESET_ID, isColdWorktableFixture, fixtureSupportPlane, ceilingPanelHostElevation, isCeilingPanelFixture, measureFloorFixturePair, canMeasureFloorFixtureWall, measureFloorFixtureWall, measureSurfaceFixtureSupport, measureSurfaceSiblingSpacing, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, planPreciseSurfaceFixtureInPlaceRotation, planSurfaceFixtureLocalNudge, SURFACE_ROTATION_ANGLES, SURFACE_ALIGN_GAPS_MM, type SurfaceAlignMode, type SurfaceDuplicateSide, isFloorFixtureAlignmentReference, type FloorFixtureReferenceDatum, canPreciselyNudgeFixture, fixturePlacementBaseElevation, fixturePlacementMode, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable } from '../lib/fixturePlacement';
 import { createZoneShapePreset2D, type ZoneShapePreset2D } from '../lib/zoneShapePresets2D';
 import { LengthInput } from './LengthInput';
 import { formatLengthInput, type LengthInputUnit } from '../lib/units';
@@ -135,6 +135,7 @@ interface InspectorProps {
   selectedCount?: number;
   onSelectSupportFixture?: (childId: string, supportId: string) => void;
   onSurfaceFixtureCenterTransfer?: (childId:string,targetId:string)=>void;
+  onApplyPreciseSurfaceHeading?: (fixtureId:string,rotation:number)=>void;
   onSurfaceFixtureSideDuplicate?: (childId:string,side:SurfaceDuplicateSide,gapMm:number)=>void;
   onSurfaceFixtureLocalNudge?: (childId:string,axis:'x'|'y',millimeters:number)=>void;
   onSurfaceFixtureEdgeAlign?: (childId:string,mode:SurfaceAlignMode,gapMm:number)=>void;
@@ -192,6 +193,7 @@ export function Inspector({
   onSurfaceFixtureLocalNudge: commitSurfaceFixtureLocalNudge,
   onSurfaceFixtureSideDuplicate: commitSurfaceFixtureSideDuplicate,
   onSurfaceFixtureCenterTransfer: commitSurfaceFixtureCenterTransfer,
+  onApplyPreciseSurfaceHeading: commitApplyPreciseSurfaceHeading,
   onChangeFixtureWallHost: commitChangeFixtureWallHost,
   onChangeWallMountElevation: commitChangeWallMountElevation,
   onPreciseFixtureNudge: commitPreciseFixtureNudge,
@@ -244,6 +246,7 @@ export function Inspector({
   const onDuplicate = guardMutation(commitDuplicate);
   const onRepeatFurniture = guardMutation(commitRepeatFurniture);
   const onSurfaceFixtureCenterTransfer = guardMutation(commitSurfaceFixtureCenterTransfer);
+  const onApplyPreciseSurfaceHeading = guardMutation(commitApplyPreciseSurfaceHeading);
   const onSurfaceFixtureSideDuplicate = guardMutation(commitSurfaceFixtureSideDuplicate);
   const onSurfaceFixtureLocalNudge = guardMutation(commitSurfaceFixtureLocalNudge);
   const onSurfaceFixtureEdgeAlign = guardMutation(commitSurfaceFixtureEdgeAlign);
@@ -267,6 +270,12 @@ export function Inspector({
   const [surfaceRotationAngle,setSurfaceRotationAngle]=useState<number|null>(null);
   const pendingSurfaceRotationAngle=surfaceRotationAngle??fixture?.rotation??0;
   const surfaceRotationCandidate=fixture&&supportMeasurement?.status==='grounded'?planSurfaceFixtureInPlaceRotation(fixture,fixtures,pendingSurfaceRotationAngle):null;
+  const [preciseSurfaceHeadingDraft,setPreciseSurfaceHeadingDraft]=useState<{id:string;text:string}|null>(null);
+  const preciseSurfaceHeadingText=fixture?(preciseSurfaceHeadingDraft?.id===fixture.id?preciseSurfaceHeadingDraft.text:String(fixture.rotation)):'';
+  const preciseSurfaceHeading=parsePreciseFloorHeading(preciseSurfaceHeadingText);
+  const preciseSurfaceCandidate=fixture&&supportMeasurement?.status==='grounded'&&preciseSurfaceHeading!==null?planPreciseSurfaceFixtureInPlaceRotation(fixture,fixtures,preciseSurfaceHeading):null;
+  useEffect(()=>setPreciseSurfaceHeadingDraft(null),[fixture?.id,fixture?.rotation]);
+
   const [surfaceTransferTargetId,setSurfaceTransferTargetId]=useState('');
   const surfaceTransferTargets=supportOptions.filter(item=>item.id!==fixture?.supportFixtureId);
   const surfaceTransferTarget=surfaceTransferTargets.find(item=>item.id===surfaceTransferTargetId);
@@ -998,6 +1007,17 @@ export function Inspector({
               <small className="hint">現在の中心・天板・FLを維持し、指定角（30°刻み）で回転します。天板外形と同面他機器の重なりを確認し、合わない場合は移動も回転もしません。施工・操作条件は未認証です。</small>
             </fieldset>
           )}
+          {commitApplyPreciseSurfaceHeading&&selectedSupportFixture&&supportMeasurement?.status==='grounded'&&(
+            <fieldset className="property-fields" disabled={readOnly||selectedCount>1||fixture.locked||fixture.phase==='demolish'||fixtures.some(child=>child.supportFixtureId===fixture.id)}>
+              <label className="field"><span>台上任意角度（中心固定）</span>
+                <input type="text" inputMode="decimal" aria-label="台上任意回転角" aria-invalid={preciseSurfaceHeading===null} value={preciseSurfaceHeadingText} onChange={event=>setPreciseSurfaceHeadingDraft({id:fixture.id,text:event.target.value})}/>
+              </label>
+              <small role="status" aria-label="台上任意回転確認">{preciseSurfaceHeading===null?'0～360°・小数3桁まで入力':preciseSurfaceCandidate?(preciseSurfaceCandidate.rotation===fixture.rotation?'現在の角度を保持':'指定角で同じ支持面に外形配置可能'):'配置不可：支持面の外形・同面他機器・支持関係を確認'}</small>
+              <button type="button" className="secondary" disabled={!preciseSurfaceCandidate||preciseSurfaceCandidate.rotation===fixture.rotation} onClick={()=>{if(preciseSurfaceHeading!==null){onApplyPreciseSurfaceHeading(fixture.id,preciseSurfaceHeading);setPreciseSurfaceHeadingDraft(null);}}}>任意角度へ台上中心固定回転</button>
+              <button type="button" className="secondary" onClick={()=>setPreciseSurfaceHeadingDraft(null)}>台上任意角入力を現在値へ戻す</button>
+              <small className="hint">0～360°（360°は0°）・小数3桁まで。入力のみでは設計変更なし。中心・寸法・支持ID・FLを保ち、最終の回転外形と同じ支持面の他機器を確認します。回転途中の掃引・荷重・施工条件は未確認です。</small>
+            </fieldset>
+          )}
           {selectedCount===1&&measurementReferences.length>0&&(
             <div className="property-fields" aria-label="什器間の図面測定">
               <label className="field"><span>測定対象什器</span>
@@ -1182,13 +1202,14 @@ export function Inspector({
             </fieldset>
           )}
           <label className="field">
-            <span>回転角度</span>
+            <span>回転角度（30°刻み）</span>
             <div className="field-input">
               <input
                 type="number"
                 min={0}
                 max={359.999999}
                 step={30}
+                title="30°刻みに丸めます。任意角度は中心固定回転を使用してください。"
                 disabled={Boolean(selectedSupportFixture)}
                 value={fixture.rotation}
                 onChange={(event) => {

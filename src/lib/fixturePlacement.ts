@@ -631,10 +631,21 @@ export function planSurfaceFixtureCenterTransfer(source:Fixture,target:Fixture,f
 }
 
 export const SURFACE_ROTATION_ANGLES=Array.from({length:12},(_,index)=>index*30);
-/** Rotate exactly at the current center, retaining the authored support and FL. The
- * existing persisted angle grid is 30 degrees; never silently round an input angle. */
+/** Quick rotations remain explicitly constrained to the original 30-degree grid. */
 export function planSurfaceFixtureInPlaceRotation(source:Fixture,fixtures:Fixture[],rotation:number):Fixture|null {
-  if(source.locked||source.phase==='demolish'||!SURFACE_ROTATION_ANGLES.includes(rotation)
+  return SURFACE_ROTATION_ANGLES.includes(rotation)?planSurfaceFixtureRotationAt(source,fixtures,rotation):null;
+}
+
+/** Explicit decimal heading at the current center; no snap, inferred host, or move.
+ * The *entire* final rotated footprint must fit on the same valid support plane,
+ * clear every sibling, and retain FL. This is not a swept-volume/installation check. */
+export function planPreciseSurfaceFixtureInPlaceRotation(source:Fixture,fixtures:Fixture[],rotation:number):Fixture|null {
+  if(!Number.isFinite(rotation)||rotation<0||rotation>360||Math.abs(rotation*1000-Math.round(rotation*1000))>1e-7)return null;
+  return planSurfaceFixtureRotationAt(source,fixtures,rotation===360?0:rotation);
+}
+
+function planSurfaceFixtureRotationAt(source:Fixture,fixtures:Fixture[],rotation:number):Fixture|null {
+  if(source.locked||source.phase==='demolish'
     ||fixtures.some(item=>item.supportFixtureId===source.id))return null;
   const before=measureSurfaceFixtureSupport(source,fixtures);
   if(before?.status!=='grounded'||!source.supportFixtureId)return null;

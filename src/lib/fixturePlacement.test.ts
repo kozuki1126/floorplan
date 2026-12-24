@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Fixture, Level, Opening, Wall } from '../types';
-import { applyFixturePatch, findSupportFixture, fixtureMountingHeight, fixturePlacementBaseElevation, isValidFixtureSupport, normalizeFixtureSupportGraph, hasValidWallFixtureHost, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureWallGap, planFloorFixtureReferenceAlignment, measureFloorFixturePair, hasValidCeilingPanelHost, ceilingPanelHostElevation, measureFloorFixtureWall, measureSurfaceFixtureSupport, planSurfaceFixtureEdgeAlignment, measureSurfaceSiblingSpacing, planSurfaceFixtureSideDuplicate, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, isSupportFixture, isVisualOnlyRiceCart, hasGroundedGeometricSupport, planSupportedFixtureRotationGesture, planSurfaceFixtureLocalNudge, fixtureSupportPlane, placeFixtureOnSupport, coldWorktableDeckOverlay, isVisualOnlyHandwashStand, isVisualOnlyWastebin, isVisualOnlyTeaDispenser, isVisualOnlyKnifeCabinet, isVisualOnlyDishDispenser, isVisualOnlyXCart, isVisualOnlyUmbrellaStand, isVisualOnlyGuidePole, isVisualOnlySign, isVisualOnlyBakeryCart, isVisualOnlySupportChair, isVisualOnlyThreeSeatBench, isVisualOnlyShoppingCart, isVisualOnlyFoldedBasket, isVisualOnlyGarmentRack, isVisualOnlyFittingRoom, isVisualOnlyShoeMirrorStool, isVisualOnlyDigitalAFrame, isVisualOnlyDoubleBowlSink, isVisualOnlyElectricGriddle, doubleBowlSinkNominal, measureDoubleBowlSinkReferencePoints, measureFixtureFrontProjection, measureFixtureLongitudinalEndClearance, parseFloorWallGapMm, measureFixtureAuthoredEnvelope } from './fixturePlacement';
+import { applyFixturePatch, findSupportFixture, fixtureMountingHeight, fixturePlacementBaseElevation, isValidFixtureSupport, normalizeFixtureSupportGraph, hasValidWallFixtureHost, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureWallGap, planFloorFixtureReferenceAlignment, measureFloorFixturePair, hasValidCeilingPanelHost, ceilingPanelHostElevation, measureFloorFixtureWall, measureSurfaceFixtureSupport, planSurfaceFixtureEdgeAlignment, measureSurfaceSiblingSpacing, planSurfaceFixtureSideDuplicate, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, planPreciseSurfaceFixtureInPlaceRotation, isSupportFixture, isVisualOnlyRiceCart, hasGroundedGeometricSupport, planSupportedFixtureRotationGesture, planSurfaceFixtureLocalNudge, fixtureSupportPlane, placeFixtureOnSupport, coldWorktableDeckOverlay, isVisualOnlyHandwashStand, isVisualOnlyWastebin, isVisualOnlyTeaDispenser, isVisualOnlyKnifeCabinet, isVisualOnlyDishDispenser, isVisualOnlyXCart, isVisualOnlyUmbrellaStand, isVisualOnlyGuidePole, isVisualOnlySign, isVisualOnlyBakeryCart, isVisualOnlySupportChair, isVisualOnlyThreeSeatBench, isVisualOnlyShoppingCart, isVisualOnlyFoldedBasket, isVisualOnlyGarmentRack, isVisualOnlyFittingRoom, isVisualOnlyShoeMirrorStool, isVisualOnlyDigitalAFrame, isVisualOnlyDoubleBowlSink, isVisualOnlyElectricGriddle, doubleBowlSinkNominal, measureDoubleBowlSinkReferencePoints, measureFixtureFrontProjection, measureFixtureLongitudinalEndClearance, parseFloorWallGapMm, measureFixtureAuthoredEnvelope } from './fixturePlacement';
 
 function makeFixture(patch: Partial<Fixture> & Pick<Fixture, 'id'>): Fixture {
   const { id, ...rest } = patch;
@@ -887,4 +887,34 @@ it('keeps MEG-066 at unchanged fixed envelope on a genuine same-level support on
     expect(normalizeFixtureSupportGraph([invalidParent,fakeLoad])[1].supportFixtureId).toBeUndefined();
   }
   expect(JSON.stringify(g)).toBe(original);
+});
+
+
+describe('explicit precise surface heading separate from the legacy 30-degree gesture',()=>{
+  const support=makeFixture({id:'precise-support',kind:'counter',width:1.2,depth:1.2,height:.85,x:1,y:1});
+  const child=makeFixture({id:'precise-child',kind:'custom',width:.6,depth:.63,height:.4,x:1.3,y:1.285,placementMode:'surface',supportFixtureId:support.id,rotation:0});
+  it('accepts exact 37.125 degrees, maintains complete final rotated containment, identity, FL and canonical 360→0',()=>{
+    const fixtures=[support,child], before=JSON.stringify(fixtures);
+    expect(planSurfaceFixtureInPlaceRotation(child,fixtures,37.125)).toBeNull();
+    const precise=planPreciseSurfaceFixtureInPlaceRotation(child,fixtures,37.125)!;
+    expect(precise).toEqual({...child,rotation:37.125});
+    const measured=measureSurfaceFixtureSupport(precise,[support,precise]);
+    expect(measured?.status).toBe('grounded');expect(measured?.margins?.minimum).toBeGreaterThan(0);expect(measured?.bottomElevation).toBe(.85);
+    expect(planPreciseSurfaceFixtureInPlaceRotation(precise,[support,precise],360)).toEqual(child);
+    expect(planPreciseSurfaceFixtureInPlaceRotation(child,fixtures,359.999)?.rotation).toBe(359.999);
+    for(const invalid of [-1,360.001,37.1251,NaN,Infinity])expect(planPreciseSurfaceFixtureInPlaceRotation(child,fixtures,invalid)).toBeNull();
+    expect(JSON.stringify(fixtures)).toBe(before);
+  });
+  it('rejects a fully supported original whose target corner overhangs, collides with a same-surface peer, or is locked, nested or no longer supported',()=>{
+    const tight={...support,width:.8,depth:.8},close={...child,x:1.1,y:1.085};
+    expect(measureSurfaceFixtureSupport(close,[tight,close])?.status).toBe('grounded');
+    expect(planPreciseSurfaceFixtureInPlaceRotation(close,[tight,close],37.125)).toBeNull();
+    const small=makeFixture({id:'sibling',kind:'custom',width:.1,depth:.1,x:1.92,y:1.58,placementMode:'surface',supportFixtureId:support.id});
+    expect(planPreciseSurfaceFixtureInPlaceRotation(child,[support,child,small],37.125)).toBeNull();
+    expect(planPreciseSurfaceFixtureInPlaceRotation({...child,locked:true},[support,child],37.125)).toBeNull();
+    expect(planPreciseSurfaceFixtureInPlaceRotation(child,[child],37.125)).toBeNull();
+    expect(planPreciseSurfaceFixtureInPlaceRotation({...child,phase:'demolish'},[support,child],37.125)).toBeNull();
+    const hosted=makeFixture({id:'nested',supportFixtureId:child.id,placementMode:'surface'});
+    expect(planPreciseSurfaceFixtureInPlaceRotation(child,[support,child,hosted],37.125)).toBeNull();
+  });
 });

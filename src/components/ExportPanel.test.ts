@@ -1,5 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { yieldToExportPaint } from './ExportPanel';
+import { yieldToExportPaint,resolveEquipmentExportSelection } from './ExportPanel';
+import { makeDocument } from '../lib/storage';
+import { createDefaultProject } from '../data/templates';
+import type { Fixture } from '../types';
 
 describe('ExportPanel paint barrier', () => {
   afterEach(() => vi.unstubAllGlobals());
@@ -26,4 +29,16 @@ describe('ExportPanel paint barrier', () => {
     await barrier;
     expect(resumed).toBe(true);
   });
+});
+
+
+it('requires an explicit current-floor equipment selection and refuses missing height or stale off-level IDs',()=>{
+  const a:Fixture={id:'a',name:'fixture',kind:'custom',levelId:'level_ground',x:1,y:1,width:1,depth:.6,height:.8,rotation:0,color:'#ddd',locked:false};
+  const d=makeDocument(createDefaultProject('retail'),[],[a,{...a,id:'unknown-h',height:undefined}],[]);
+  d.levels.push({...d.levels[0]!,id:'level_second',name:'2階',elevation:3});d.fixtures.push({...a,id:'second',levelId:'level_second'});
+  const empty=resolveEquipmentExportSelection(d,'level_ground',{levelId:'',fixtureId:''});expect(empty.enabled).toBe(false);expect(empty.options.map(f=>f.id)).toEqual(['a','unknown-h']);
+  expect(resolveEquipmentExportSelection(d,'level_ground',{levelId:'level_ground',fixtureId:'a'}).enabled).toBe(true);
+  expect(resolveEquipmentExportSelection(d,'level_ground',{levelId:'level_ground',fixtureId:'unknown-h'})).toMatchObject({enabled:false,error:'登録W/D/H寸法を確認してください'});
+  expect(resolveEquipmentExportSelection(d,'level_second',{levelId:'level_ground',fixtureId:'a'})).toMatchObject({enabled:false,equipment:undefined});
+  expect(resolveEquipmentExportSelection(d,'level_second',{levelId:'level_second',fixtureId:'second'}).enabled).toBe(true);
 });

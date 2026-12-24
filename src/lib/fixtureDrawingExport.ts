@@ -1,0 +1,111 @@
+import { jsPDF } from 'jspdf';
+import type { FloorplanDocument } from '../types';
+import { buildEquipmentDrawingSvg } from './fixtureDrawingSvg';
+import { parseSvg,renderSvgToContext,type SvgNode } from './svgCanvasRenderer';
+
+const PROFILE='a3-equipment-orthographic-preview';
+const nativeRoles=new Set(['equipment-paper-border','equipment-scale-segment','equipment-registered-envelope','equipment-reference-bowl','equipment-reference-fascia','equipment-reference-leg','equipment-reference-shelf','equipment-dimension-line','equipment-dimension-witness','equipment-dimension-tick','equipment-envelope-legend','equipment-reference-legend','equipment-title-block']);
+type RGB=[number,number,number];
+interface Paint {fill:RGB|null;stroke:RGB|null;strokeWidth:number;dash:number[];}
+interface NativeShape extends Paint {kind:'line'|'rect';x:number;y:number;w:number;h:number;rx:number;}
+interface NativeLabel {text:string;x:number;y:number;fontSizeMm:number;vertical:boolean;}
+export interface EquipmentDrawingSplit {rasterRoot:SvgNode;shapes:NativeShape[];labels:NativeLabel[];}
+const number=(v:string|undefined,label:string)=>{const n=Number(v);if(v===undefined||v.trim()===''||!Number.isFinite(n))throw new Error(`機器図の${label}を確認してください`);return n;};
+const color=(value:string):RGB|null=>{
+  if(value==='none')return null;
+  if(!/^#[0-9a-fA-F]{3}(?:[0-9a-fA-F]{3})?$/.test(value))throw new Error('機器図の線色を確認してください');
+  const h=value.length===4?Array.from(value.slice(1)).map(c=>c+c).join(''):value.slice(1);
+  return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)];
+};
+function paintFor(a:Record<string,string>,parent:Paint):Paint{
+  const dash=a['stroke-dasharray']===undefined?parent.dash:a['stroke-dasharray']==='none'?[]:a['stroke-dasharray'].split(/\s+/).map(v=>number(v,'線種'));
+  const strokeWidth=a['stroke-width']===undefined?parent.strokeWidth:number(a['stroke-width'],'線幅');
+  if(strokeWidth<0||dash.some(v=>v<=0))throw new Error('機器図の線種を確認してください');
+  return {fill:a.fill===undefined?parent.fill:color(a.fill),stroke:a.stroke===undefined?parent.stroke:color(a.stroke),strokeWidth,dash};
+}
+const safeAttributes=(a:Record<string,string>,keys:readonly string[])=>Object.keys(a).every(k=>k.startsWith('data-')||keys.includes(k));
+/** Extract exact known, untransformed paper-mm paths from the internally generated
+ * SVG. Text outside the three ASCII measurement labels remains raster so arbitrary
+ * Japanese/user strings never get mistransliterated or substituted. Fail closed if
+ * a new path/style is added without its corresponding PDF contract. */
+export function splitEquipmentDrawingForPdf(svg:string):EquipmentDrawingSplit{
+  const root=parseSvg(svg),a=root.attributes;
+  if(a.width!=='420mm'||a.height!=='297mm'||a.viewBox!=='0 0 420 297'||a['data-drawing-profile']!==PROFILE||a['data-conformity']!=='not-certified')throw new Error('単体機器図の出力形式を確認してください');
+  const shapes:NativeShape[]=[],labels:NativeLabel[]=[];
+  const initial:Paint={fill:[0,0,0],stroke:null,strokeWidth:1,dash:[]};
+  const walk=(node:SvgNode,parent:Paint):SvgNode|null=>{
+    const a=node.attributes,role=a['data-role'];
+    if(node.name==='g'||node.name==='svg'){
+      if(!safeAttributes(a,['xmlns','width','height','viewBox','font-family','fill','stroke','stroke-width','stroke-dasharray','stroke-linejoin']))throw new Error('機器図グループの描画形式を確認してください');
+      const paint=paintFor(a,parent);return {...node,children:node.children.flatMap(n=>{const child=walk(n,paint);return child?[child]:[];})};
+    }
+    if(node.name==='rect'||node.name==='line'){
+      // Keep only the full white canvas in the raster layer; every known path is native.
+      if(!role&&node.name==='rect'&&Object.keys(a).length===3&&a.width==='420'&&a.height==='297'&&a.fill==='#fff')return node;
+      const keys=node.name==='rect'?['x','y','width','height','rx','fill','stroke','stroke-width','stroke-dasharray']:['x1','y1','x2','y2','fill','stroke','stroke-width','stroke-dasharray'];
+      if(!role||!nativeRoles.has(role)||node.children.length||!safeAttributes(a,keys))throw new Error('未対応の機器図パスです');
+      const p=paintFor(a,parent),kind=node.name;
+      if(!p.stroke||p.strokeWidth<=0||(kind==='line'&&p.fill!==null&&role!=='equipment-envelope-legend'&&role!=='equipment-reference-legend'))throw new Error('機器図パスの描画形式を確認してください');
+      const x=number(a[kind==='rect'?'x':'x1'],'X座標'),y=number(a[kind==='rect'?'y':'y1'],'Y座標');
+      const w=number(a[kind==='rect'?'width':'x2'],'幅'),h=number(a[kind==='rect'?'height':'y2'],'高さ');
+      const rx=a.rx===undefined?0:number(a.rx,'角丸');
+      const ex=kind==='rect'?x+w:w,ey=kind==='rect'?y+h:h;
+      if(x<0||x>420||ex<0||ex>420||y<0||y>297||ey<0||ey>297||(kind==='rect'&&(w<=0||h<=0||rx<0||rx>Math.min(w,h)/2)))throw new Error('機器図パスが用紙外です');
+      shapes.push({...p,kind,x,y,w,h,rx});return null;
+    }
+    if(node.name==='text'&&role==='equipment-dimension-label'){
+      const value=node.children.length===1&&node.children[0]!.name==='#text'?node.children[0]!.text:'';
+      const x=number(a.x,'文字X'),y=number(a.y,'文字Y'),fontSizeMm=number(a['font-size'],'文字高さ');
+      const vertical=value.startsWith('H ');
+      if(!/^([WDH]) \d+(?:\.\d+)?$/.test(value)||fontSizeMm!==3.6||a['text-anchor']!=='middle'||a.fill!=='#222'||a.stroke!=='none'||!safeAttributes(a,['x','y','font-size','text-anchor','fill','stroke','transform'])||(vertical?a.transform!==`rotate(-90 ${x} ${y})`:a.transform!==undefined))throw new Error('機器図寸法文字を確認してください');
+      labels.push({text:value,x,y,fontSizeMm,vertical});return null;
+    }
+    if(['text','title','metadata','#text'].includes(node.name))return node;
+    throw new Error('未対応の機器図要素です');
+  };
+  const rasterRoot=walk(root,initial)!;
+  if(labels.length!==3||new Set(labels.map(v=>v.text[0])).size!==3||shapes.length<20)throw new Error('機器図の寸法・パスが不足しています');
+  return {rasterRoot,shapes,labels};
+}
+
+export function equipmentDrawingFileLineage(svg:string){
+  const root=parseSvg(svg),meta=JSON.parse(root.children.find(n=>n.name==='metadata')?.children[0]?.text??'null') as {stableIdentity:string;projectId:string;levelId:string;fixtureId:string;revision:string;scaleDenominator:number;drawingProfile:string;conformityClaim:string}|null;
+  if(!meta||meta.drawingProfile!==PROFILE||meta.conformityClaim!=='not-certified'||typeof meta.stableIdentity!=='string')throw new Error('機器図の識別情報を確認してください');
+  // Independent deterministic ID. The exact generated SVG includes scope + revision
+  // + metrology, so a different fixture/revision cannot silently reuse the plan ID.
+  const hashes=[0x811c9dc5,0x9e3779b9,0x85ebca6b,0xc2b2ae35];
+  for(let i=0;i<svg.length;i++){const code=svg.charCodeAt(i);hashes.forEach((h,j)=>{hashes[j]=Math.imul(h^(code+j*0x101),0x01000193)>>>0;});}
+  const fileId=hashes.map(h=>h.toString(16).padStart(8,'0')).join('').toUpperCase();
+  return {...meta,fileId};
+}
+export function equipmentDrawingSvgBlob(doc:FloorplanDocument,fixtureId:string):Blob{
+  return new Blob([buildEquipmentDrawingSvg(doc,fixtureId)],{type:'image/svg+xml'});
+}
+/** Separate equipment PDF artifact; actual app export. All known reference/extent
+ * paths and the three measurement labels are vector, other text is raster. */
+export async function equipmentDrawingPdfBlob(doc:FloorplanDocument,fixtureId:string):Promise<Blob>{
+  const svg=buildEquipmentDrawingSvg(doc,fixtureId),split=splitEquipmentDrawingForPdf(svg),meta=equipmentDrawingFileLineage(svg);
+  if(typeof document==='undefined')throw new Error('単体機器PDFにはブラウザが必要です');
+  const canvas=document.createElement('canvas');canvas.width=4200;canvas.height=2970;
+  const ctx=canvas.getContext('2d',{alpha:false});if(!ctx)throw new Error('PDF描画領域を確保できません');
+  renderSvgToContext(ctx,split.rasterRoot,{width:canvas.width,height:canvas.height,background:'#fff'});
+  const pdf=new jsPDF({unit:'mm',format:'a3',orientation:'landscape',compress:true,precision:10});
+  pdf.setFileId(meta.fileId);
+  const created=new Date(meta.revision);pdf.setCreationDate(Number.isFinite(created.getTime())?created:new Date('2000-01-01T00:00:00.000Z'));
+  pdf.setProperties({title:`Equipment orthographic preview - ${meta.fixtureId}`,subject:`${PROFILE}; fixture:${meta.fixtureId}; level:${meta.levelId}; scale=1:${meta.scaleDenominator}; not certified; paths/W/D/H native, other text raster`,keywords:meta.stableIdentity,creator:'floorplan'});
+  // jsPDF A3 paper definition is 420x297mm. Draw at exact sheet coordinates.
+  pdf.addImage(canvas.toDataURL('image/jpeg',.98),'JPEG',0,0,420,297);
+  for(const s of split.shapes){
+    if(s.stroke)pdf.setDrawColor(...s.stroke);if(s.fill)pdf.setFillColor(...s.fill);pdf.setLineWidth(s.strokeWidth);pdf.setLineDashPattern(s.dash,0);
+    if(s.kind==='line')pdf.line(s.x,s.y,s.w,s.h);
+    else if(s.rx>0)pdf.roundedRect(s.x,s.y,s.w,s.h,s.rx,s.rx,s.fill?'FD':'S');
+    else pdf.rect(s.x,s.y,s.w,s.h,s.fill?'FD':'S');
+  }
+  pdf.setLineDashPattern([],0);pdf.setFont('helvetica','normal');pdf.setTextColor(34,34,34);
+  for(const label of split.labels){
+    pdf.setFontSize(label.fontSizeMm*72/25.4);
+    if(label.vertical)pdf.text(label.text,label.x,label.y+pdf.getTextWidth(label.text)/2,{align:'left',angle:90,baseline:'alphabetic'});
+    else pdf.text(label.text,label.x,label.y,{align:'center',baseline:'alphabetic'});
+  }
+  return pdf.output('blob');
+}

@@ -31,6 +31,8 @@ import {
 } from '../lib/exporters';
 import { grayscalePlanPreview } from '../lib/planGrayPreview';
 import { prewarmPlanExportWorker } from '../lib/planSvgAsync';
+import { equipmentDrawingSvgBlob,equipmentDrawingPdfBlob } from '../lib/fixtureDrawingExport';
+import { buildEquipmentDrawingSvg } from '../lib/fixtureDrawingSvg';
 
 interface ExportPanelProps {
   readOnly?: boolean;
@@ -67,8 +69,18 @@ export function yieldToExportPaint(): Promise<void> {
   return new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
 }
 
+/** A UI-only selection. A level change must not export a stale off-level fixture. */
+export function resolveEquipmentExportSelection(doc:FloorplanDocument,levelId:string|undefined,selection:{levelId:string;fixtureId:string}){
+  const options=levelId&&doc.levels.some(l=>l.id===levelId)?doc.fixtures.filter(f=>f.levelId===levelId):[];
+  const equipment=selection.levelId===levelId?options.find(f=>f.id===selection.fixtureId):undefined;
+  let error:string|null=null;
+  if(equipment){try{buildEquipmentDrawingSvg(doc,equipment.id);}catch(cause){error=cause instanceof Error?cause.message:String(cause);}}
+  return {options,equipment,error,enabled:!!equipment&&!error};
+}
+
 export function ExportPanel({ readOnly = false, document: doc, activeLevelId, validation, requestGlb, requestThreePng, onImport }: ExportPanelProps) {
   const fileRef = useRef<HTMLInputElement>(null);
+  const [equipmentSelection,setEquipmentSelection] = useState({levelId:'',fixtureId:''});
   const [busy, setBusy] = useState<string | null>(null);
   const [message, setMessage] = useState<{ text: string; tone: 'success' | 'warning' | 'error' | 'neutral' } | null>(null);
   const { project } = doc;
@@ -78,6 +90,9 @@ export function ExportPanel({ readOnly = false, document: doc, activeLevelId, va
   const safeLevelName = levelName.trim().replace(/[\\/:*?"<>|\s]+/g, '_') || 'level';
   const drawingStem = () => `${projectStem()}_${safeLevelName}`;
   const levelOptions = { levelId: activeLevel?.id ?? activeLevelId, drawingScaleMode: 'jis' as const };
+  const equipmentLevel=activeLevel?.id;
+  const {options:equipmentOptions,equipment,error:equipmentError,enabled:equipmentEnabled}=resolveEquipmentExportSelection(doc,equipmentLevel,equipmentSelection);
+  const equipmentStem=(id:string)=>`${drawingStem()}_equipment_${id.replace(/[\\/:*?"<>|\s]+/g,'_').replace(/^\.+|\.+$/g,'')||'fixture'}`;
 
   useEffect(() => {
     // Warm the off-thread drawing Worker while the user reads the export list.
@@ -273,6 +288,21 @@ export function ExportPanel({ readOnly = false, document: doc, activeLevelId, va
           }}
         />
         <p className="hint">floorplan v2 / 旧StoreDraft Studio形式のJSONに対応しています。</p>
+      </section>
+      <section className="panel-block" aria-label="単体機器外形図（試作）">
+        <h2>単体機器外形図（試作）</h2>
+        <p className="hint">機械製図 JIS B 0001・正投影 Z 8315-2 の参照候補。建築平面図・全館什器台帳とは別の機器包絡図です。規格適合・加工/施工用途未認証。</p>
+        <p className="hint">対象階: <strong>{levelName}</strong></p>
+        <label className="field"><span>対象設備（現在階）</span><select aria-label="単体機器の対象設備" value={equipment?.id??''} disabled={busy!==null||equipmentOptions.length===0} onChange={event=>setEquipmentSelection({levelId:equipmentLevel??'',fixtureId:event.target.value})}>
+          <option value="">{equipmentOptions.length?'設備を選択':'現在階に設備なし'}</option>
+          {equipmentOptions.map(f=><option key={f.id} value={f.id}>{[f.manufacturer,f.model].filter(Boolean).join(' ')||f.name} [{f.id}]</option>)}
+        </select></label>
+        {equipment&&<p className="hint">選択設備: {equipment.name} / ID {equipment.id}</p>}
+        {equipmentError&&<p role="alert" className="hint">出力不可: {equipmentError}</p>}
+        <div className="export-grid" aria-busy={busy!==null}>
+          <button type="button" className="export-item" disabled={busy!==null||!equipmentEnabled} aria-busy={busy==='単体機器SVG（試作）'} onClick={run('単体機器SVG（試作）',()=>{if(!equipmentEnabled||!equipment)throw new Error('対象設備を確認してください');downloadBlob(equipmentDrawingSvgBlob(doc,equipment.id),`${equipmentStem(equipment.id)}.svg`);})}><span className="export-icon"><FileType2 size={15}/></span><span className="export-text">{busy==='単体機器SVG（試作）'?'書き出し中…':'単体機器SVG（試作）'}<small>A3・正面/上面/右側面・登録包絡と参考線</small></span></button>
+          <button type="button" className="export-item" disabled={busy!==null||!equipmentEnabled} aria-busy={busy==='単体機器PDF（試作）'} onClick={run('単体機器PDF（試作）',async()=>{if(!equipmentEnabled||!equipment)throw new Error('対象設備を確認してください');downloadBlob(await equipmentDrawingPdfBlob(doc,equipment.id),`${equipmentStem(equipment.id)}_A3.pdf`);})}><span className="export-icon"><FileText size={15}/></span><span className="export-text">{busy==='単体機器PDF（試作）'?'書き出し中…':'単体機器PDF（試作）'}<small>A3 100%印刷・線/寸法値ベクター、他文字ラスタ</small></span></button>
+        </div>
       </section>
       <section className="panel-block grow">
         <h2>書き出し</h2>

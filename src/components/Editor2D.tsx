@@ -2474,7 +2474,7 @@ export function Editor2D({
                   style={readOnly ? { cursor: 'pointer' } : fixture.locked ? { cursor: 'not-allowed' } : undefined}
                   role="button"
                   tabIndex={-1}
-                  aria-label={`什器 ${fixture.name}、幅${formatMeters(fixture.width)}、奥行${formatMeters(fixture.depth)}、回転${normalizeAngle(fixture.rotation)}度${fixture.locked || readOnly ? '、閲覧専用' : ''}`}
+                  aria-label={`什器 ${fixture.name}、幅${formatMeters(fixture.width)}、奥行${formatMeters(fixture.depth)}、回転${formatFixtureHeading(fixture.rotation)}度${fixture.locked || readOnly ? '、閲覧専用' : ''}`}
                   aria-pressed={isSelected}
                   onKeyDown={(event) => handleEntityKeyDown(event, { type: 'fixture', id: fixture.id })}
                   onPointerDown={(event) => handleFixturePointerDown(event, fixture)}
@@ -3067,8 +3067,8 @@ export function Editor2D({
                   />
                   <text x={b.x + b.width / 2} y={b.y - 8 / scale} textAnchor="middle" className="dimension-label" fontSize={10 / scale} style={{ strokeWidth: 3 / scale }}>
                     {interactionMode === 'viewing'
-                      ? `${Math.round(fixture.width * 1_000)} × ${Math.round(fixture.depth * 1_000)} · ${normalizeAngle(fixture.rotation)}°`
-                      : `${fixture.width.toFixed(3)} × ${fixture.depth.toFixed(3)}m · ${normalizeAngle(fixture.rotation)}°`}
+                      ? `${Math.round(fixture.width * 1_000)} × ${Math.round(fixture.depth * 1_000)} · ${formatFixtureHeading(fixture.rotation)}°`
+                      : `${fixture.width.toFixed(3)} × ${fixture.depth.toFixed(3)}m · ${formatFixtureHeading(fixture.rotation)}°`}
                   </text>
                   {!readOnly && (rotating ? (
                     <g fill="none" stroke="#43d8b4">
@@ -4335,6 +4335,15 @@ function normalizeRotation30(value: number): number {
 function normalizeAngle(value: number): number {
   return Math.round((((value % 360) + 360) % 360) * 10) / 10;
 }
+
+/** Display the authored heading to the supported 0.001° input precision; do not
+ * change the deliberately coarser transient rotation-gesture policy above. */
+function formatFixtureHeading(value:number):number {
+  if(!Number.isFinite(value))return 0;
+  const normalized=value>=0&&value<360?value:((value%360)+360)%360;
+  return Number(normalized.toFixed(3))%360;
+}
+
 
 /**
  * Eight handles place an edge midpoint between each pair of corners. Requiring
