@@ -5233,14 +5233,16 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
       const asset=specification&&builtinAssetForPreset(specification.presetId,specification.lod,specification.revision);
       const selected=fixturesRef.current.find(f=>f.id===id);
       const basket=specification?.presetId==='yamato-sl20-red-darkgray-folded';
+      const twinSink=specification?.presetId==='maruzen-bs2-126n';
       const support=basket&&selected?loadedImportedRoots.find(item=>item.userData.selectableId===selected.supportFixtureId&&item.userData.importedAssetVerifiedPresetId==='tanico-tre-wt180nb'&&item.userData.importedAssetVerifiedLod==='far'&&item.parent===root):undefined;
       if(!asset||!specification||!selected||far.parent!==root||far.userData.importedAssetVerifiedLod!=='far'
         ||(basket?fixturesRef.current.length!==2||loadedImportedRoots.length!==2||!support||!hasGroundedGeometricSupport(selected,fixturesRef.current):loadedImportedRoots.length!==1)
-        ||(specification.presetId==='yamato-pvn901ec100'&&fixturesRef.current.length!==1)
+        ||((specification.presetId==='yamato-pvn901ec100'||twinSink)&&fixturesRef.current.length!==1)
+        ||(twinSink&&(far.userData.importedAssetVerifiedSha256!=='8d417d22f12210b00eff5849e624067d7cd4b2086eb53f04c0799d62398c8f93'||knownMeasuredSanitaryProxy(selected,fixturesRef.current)!=='sink-double-no-backguard'))
         ||!canStageFocusedScaleNear(loadedImportedRoots.length,loadedImportedRoots.reduce((n,m)=>n+Number(m.userData.fastBuiltinBytes),0),loadedImportedRoots.reduce((n,m)=>n+Number(m.userData.fastBuiltinRenderTriangles),0),loadedImportedRoots.reduce((n,m)=>n+Number(m.userData.fastBuiltinDraws),0),specification.presetId)){setFocusNearStatus('fallback');return;}
       const epoch=++focusEpoch;
       focusNearBusy.current=true;setFocusNearPending(true);setFocusNearStatus('loading');
-      const current=()=>!cancelled&&epoch===focusEpoch&&modelRootRef.current===root&&far.parent===root&&(!basket||(support?.parent===root&&hasGroundedGeometricSupport(selected,fixturesRef.current)))&&!overviewLockRef.current&&canvas?.dataset.selectionFitFixtureId===id&&!pendingQualityFrameRef.current&&qualityStateKeyRef.current===qualityStateKey;
+      const current=()=>!cancelled&&epoch===focusEpoch&&modelRootRef.current===root&&far.parent===root&&(!basket||(support?.parent===root&&hasGroundedGeometricSupport(selected,fixturesRef.current)))&&(!twinSink||fixturesRef.current.length===1)&&!overviewLockRef.current&&canvas?.dataset.selectionFitFixtureId===id&&!pendingQualityFrameRef.current&&qualityStateKeyRef.current===qualityStateKey;
       void (async()=>{
         let source:THREE.Group|undefined,near:THREE.Group|undefined;
         try{
@@ -5718,6 +5720,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
 
   const focusableFixture=interactionMode==='viewing'&&!overviewLock&&cameraPreset!=='walk'&&viewSettings.layers.fixtures&&selection?.type==='fixture'
     ?fixtures.find(f=>f.id===selection.id&&f.levelId===activeLevelId):undefined;
+  const focusedTwinSinkEligible=!!focusableFixture&&fixtures.length===1&&knownMeasuredSanitaryProxy(focusableFixture,fixtures)==='sink-double-no-backguard';
   useEffect(()=>{
     const canvas=rendererRef.current?.domElement;
     if(canvas&&canvas.dataset.selectionFitFixtureId&&canvas.dataset.selectionFitFixtureId!==focusableFixture?.id){
@@ -6257,10 +6260,10 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
         </button>
       </div>
       {viewIsolationEligible&&<button type="button" className={viewIsolationId?'icon-tool active':'icon-tool'} aria-label="選択什器のみ一時表示" aria-pressed={!!viewIsolationId} title="全て実寸ロード済みの単階・床置什器のみ対応。他什器は一時表示せず設計・GLBを変更しません" style={{position:'absolute',right:62,bottom:44,zIndex:3,background:'rgba(22,32,35,.92)',padding:'5px 9px',border:'1px solid var(--border)',borderRadius:8,display:'inline-flex',alignItems:'center'}} onClick={()=>{if(viewIsolationId){setViewIsolationId(null);return;}if(selection&&nativeFixtureIsolationTargets(modelRootRef.current,{id:selection.id,ids:fixtures.map(f=>f.id)}))setViewIsolationId(selection.id);}}><EyeOff size={15}/><span style={{whiteSpace:'nowrap',fontSize:11}}>単</span></button>}
-      {interactionMode==='viewing'&&selection?.type==='fixture'&&!validationFocus&&<button type="button" className={viewingSelectionHidden?'icon-tool active':'icon-tool'} aria-label="選択枠を一時非表示" aria-pressed={viewingSelectionHidden} title="閲覧時のみ選択枠を隠す（選択・設計・GLBは変えません）" style={{position:'absolute',right:12,bottom:(focusableFixture?.assetPresetId==='yamato-uds211w10-min168'||focusableFixture?.assetPresetId==='yamato-pvn901ec100'||focusableFixture?.assetPresetId==='yamato-sl20-red-darkgray-folded')?86:44,zIndex:3,background:'rgba(22,32,35,.92)',padding:'5px 9px',border:'1px solid var(--border)',borderRadius:8,display:'inline-flex',gap:5,alignItems:'center'}} onClick={()=>setHideViewingSelection(v=>!v)}><EyeOff size={15}/><span style={{whiteSpace:'nowrap',fontSize:11}}>枠</span></button>}
-      {fastBuiltinReady&&((focusableFixture?.assetPresetId==='yamato-uds211w10-min168'&&fixtures.length<=2)||(focusableFixture?.assetPresetId==='yamato-pvn901ec100'&&fixtures.length===1)||(focusableFixture?.assetPresetId==='yamato-sl20-red-darkgray-folded'&&fixtures.length===2))&&(
-        <div role="group" aria-label={focusableFixture?.assetPresetId==='yamato-sl20-red-darkgray-folded'?'バスケット中景詳細表示':focusableFixture?.assetPresetId==='yamato-pvn901ec100'?'カート単体近景表示':'はかり単体近景表示'} style={{position:'absolute',right:12,bottom:44,zIndex:3,display:'flex',alignItems:'center',gap:8,background:'rgba(22,32,35,.92)',padding:'5px 9px',borderRadius:8,border:'1px solid var(--border)'}}>
-          <button type="button" className={focusNearStatus==='near'?'icon-tool active':'icon-tool'} aria-label={focusableFixture?.assetPresetId==='yamato-sl20-red-darkgray-folded'?'選択バスケットの中景詳細':focusableFixture?.assetPresetId==='yamato-pvn901ec100'?'選択カートの近景詳細':'選択はかりの近景詳細'} aria-pressed={focusNearStatus==='near'} disabled={focusNearPending} title="単体検証用近景（全景・選択変更で遠景に戻ります）" onClick={()=>{if(focusNearStatus==='near'){focusNearRef.current?.clear();return;}focusSelectedFixture(true);focusNearRef.current?.request(focusableFixture.id);}}><View size={15}/><span aria-hidden="true">詳</span></button>
+      {interactionMode==='viewing'&&selection?.type==='fixture'&&!validationFocus&&<button type="button" className={viewingSelectionHidden?'icon-tool active':'icon-tool'} aria-label="選択枠を一時非表示" aria-pressed={viewingSelectionHidden} title="閲覧時のみ選択枠を隠す（選択・設計・GLBは変えません）" style={{position:'absolute',right:12,bottom:(focusableFixture?.assetPresetId==='yamato-uds211w10-min168'||focusableFixture?.assetPresetId==='yamato-pvn901ec100'||focusableFixture?.assetPresetId==='yamato-sl20-red-darkgray-folded'||focusedTwinSinkEligible)?86:44,zIndex:3,background:'rgba(22,32,35,.92)',padding:'5px 9px',border:'1px solid var(--border)',borderRadius:8,display:'inline-flex',gap:5,alignItems:'center'}} onClick={()=>setHideViewingSelection(v=>!v)}><EyeOff size={15}/><span style={{whiteSpace:'nowrap',fontSize:11}}>枠</span></button>}
+      {fastBuiltinReady&&((focusableFixture?.assetPresetId==='yamato-uds211w10-min168'&&fixtures.length<=2)||(focusableFixture?.assetPresetId==='yamato-pvn901ec100'&&fixtures.length===1)||(focusableFixture?.assetPresetId==='yamato-sl20-red-darkgray-folded'&&fixtures.length===2)||focusedTwinSinkEligible)&&focusableFixture&&(
+        <div role="group" aria-label={focusableFixture?.assetPresetId==='yamato-sl20-red-darkgray-folded'?'バスケット中景詳細表示':focusableFixture?.assetPresetId==='yamato-pvn901ec100'?'カート単体近景表示':focusedTwinSinkEligible?'二槽シンク単体近景表示':'はかり単体近景表示'} style={{position:'absolute',right:12,bottom:44,zIndex:3,display:'flex',alignItems:'center',gap:8,background:'rgba(22,32,35,.92)',padding:'5px 9px',borderRadius:8,border:'1px solid var(--border)'}}>
+          <button type="button" className={focusNearStatus==='near'?'icon-tool active':'icon-tool'} aria-label={focusableFixture?.assetPresetId==='yamato-sl20-red-darkgray-folded'?'選択バスケットの中景詳細':focusableFixture?.assetPresetId==='yamato-pvn901ec100'?'選択カートの近景詳細':focusedTwinSinkEligible?'選択シンクの近景詳細':'選択はかりの近景詳細'} aria-pressed={focusNearStatus==='near'} disabled={focusNearPending} title="単体検証用近景（全景・選択変更で遠景に戻ります）" onClick={()=>{if(focusNearStatus==='near'){focusNearRef.current?.clear();return;}focusSelectedFixture(!focusedTwinSinkEligible);focusNearRef.current?.request(focusableFixture.id);}}><View size={15}/><span aria-hidden="true">詳</span></button>
           <span role="status" aria-live="polite" data-focus-near-status={focusNearPending&&focusNearStatus!=='loading'?'waiting':focusNearStatus} style={{fontSize:11,color:'var(--text)',whiteSpace:'nowrap'}}>{focusNearPending&&focusNearStatus!=='loading'?'取消処理中…遠景保持':focusNearStatus==='near'?(focusableFixture?.assetPresetId==='yamato-sl20-red-darkgray-folded'?'中景詳細表示':'近景詳細表示'):focusNearStatus==='loading'?'近景確認中…':focusNearStatus==='fallback'?'遠景保持・再試行可':'軽量遠景表示'}</span>
         </div>
       )}
@@ -17192,12 +17195,15 @@ export function fastBuiltinPreviewEmissive(color:THREE.Color,presetId:string,ena
 }
 
 const FOCUSED_NATIVE_NEAR_SPECS=[
+  // Exact static twin-basin asset; keep global far budget and explicit one-fixture inspection.
+  {presetId:'maruzen-bs2-126n',lod:'near' as const,revision:'0.1.1',triangles:3376,draws:4,bytes:173480,sha:'53d8110509d3d920663c99c653059435e277d8bb334e8db836542bd4794a1c4a',shape:'sink-double-no-backguard'},
   {presetId:'yamato-uds211w10-min168',lod:'near' as const,revision:'0.1.2',triangles:1260,draws:4,bytes:64440,sha:'7327b6714950bd1367b15df35515a2dd875ae757ec32f4a800c2344d7fc8e924',shape:'digital-scale-counter'},
   {presetId:'yamato-pvn901ec100',lod:'near' as const,revision:'0.1.2',triangles:3128,draws:4,bytes:115448,sha:'38cbd1f19218ce412274eb245c7e993ed629ca6a42bcec6b081e87e143178ebe',shape:'shopping-cart-two-tier-empty'},
   {presetId:'yamato-sl20-red-darkgray-folded',lod:'mid' as const,revision:'0.1.3',triangles:2382,draws:3,bytes:150516,sha:'993a7780bd1c9a3a76b3edcf6b8d09ecb63c1ff9701beb9461c92983af329779',shape:'shopping-basket-perforated-folded'},
 ] as const;
 export function canStageFocusedScaleNear(models:number,bytes:number,triangles:number,draws:number,presetId='yamato-uds211w10-min168'):boolean{
   const spec=FOCUSED_NATIVE_NEAR_SPECS.find(s=>s.presetId===presetId);
+  if(spec?.presetId==='maruzen-bs2-126n'&&(bytes!==28912||triangles!==496||draws!==4))return false;
   return !!spec&&models===(spec.presetId==='yamato-sl20-red-darkgray-folded'?2:1)&&[bytes,triangles,draws].every(v=>Number.isFinite(v)&&v>=0)&&bytes+spec.bytes<=FAST_BUILTIN_PREVIEW_BUDGET.bytes&&triangles+spec.triangles<=FAST_BUILTIN_PREVIEW_BUDGET.triangles&&draws+spec.draws<=FAST_BUILTIN_PREVIEW_BUDGET.draws;
 }
 export function prepareFastBuiltinPreview(root: THREE.Group, enableDarkFill=true,focusedScaleNear=false): void {

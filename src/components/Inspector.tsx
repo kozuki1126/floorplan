@@ -20,7 +20,7 @@ import type {
   ZoneKind,
 } from '../types';
 import { formatArea, zoneArea, fixturePolygon } from '../lib/geometry';
-import { FLOOR_WALL_GAPS_MM, CEILING_PANEL_PRESET_ID, VISUAL_ONLY_RICE_CART_PRESET_ID, isVisualOnlyRiceCart, VISUAL_ONLY_HANDWASH_PRESET_ID, isVisualOnlyHandwashStand, VISUAL_ONLY_WASTEBIN_PRESET_ID, isVisualOnlyWastebin, VISUAL_ONLY_TEA_DISPENSER_PRESET_ID, isVisualOnlyTeaDispenser, isVisualOnlyKnifeCabinet, isVisualOnlyDishDispenser, isVisualOnlyXCart, isVisualOnlyUmbrellaStand, isVisualOnlyGuidePole, isVisualOnlySign, isVisualOnlyBakeryCart, isVisualOnlySupportChair, isVisualOnlyThreeSeatBench, isVisualOnlyShoppingCart, isVisualOnlyFoldedBasket, isVisualOnlyGarmentRack, isVisualOnlyFittingRoom, isVisualOnlyShoeMirrorStool, isVisualOnlyDigitalAFrame, isVisualOnlyDoubleBowlSink, doubleBowlSinkNominal, measureFixtureFrontProjection, measureFixtureLongitudinalEndClearance, parseFloorWallGapMm, measureFixtureAuthoredEnvelope, COLD_WORKTABLE_PRESET_ID, isColdWorktableFixture, fixtureSupportPlane, ceilingPanelHostElevation, isCeilingPanelFixture, measureFloorFixturePair, canMeasureFloorFixtureWall, measureFloorFixtureWall, measureSurfaceFixtureSupport, measureSurfaceSiblingSpacing, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, planSurfaceFixtureLocalNudge, SURFACE_ROTATION_ANGLES, SURFACE_ALIGN_GAPS_MM, type SurfaceAlignMode, type SurfaceDuplicateSide, isFloorFixtureAlignmentReference, type FloorFixtureReferenceDatum, canPreciselyNudgeFixture, fixturePlacementBaseElevation, fixturePlacementMode, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable } from '../lib/fixturePlacement';
+import { FLOOR_WALL_GAPS_MM, CEILING_PANEL_PRESET_ID, VISUAL_ONLY_RICE_CART_PRESET_ID, isVisualOnlyRiceCart, VISUAL_ONLY_HANDWASH_PRESET_ID, isVisualOnlyHandwashStand, VISUAL_ONLY_WASTEBIN_PRESET_ID, isVisualOnlyWastebin, VISUAL_ONLY_TEA_DISPENSER_PRESET_ID, isVisualOnlyTeaDispenser, isVisualOnlyKnifeCabinet, isVisualOnlyDishDispenser, isVisualOnlyXCart, isVisualOnlyUmbrellaStand, isVisualOnlyGuidePole, isVisualOnlySign, isVisualOnlyBakeryCart, isVisualOnlySupportChair, isVisualOnlyThreeSeatBench, isVisualOnlyShoppingCart, isVisualOnlyFoldedBasket, isVisualOnlyGarmentRack, isVisualOnlyFittingRoom, isVisualOnlyShoeMirrorStool, isVisualOnlyDigitalAFrame, isVisualOnlyDoubleBowlSink, doubleBowlSinkNominal, measureDoubleBowlSinkReferencePoints, measureFixtureFrontProjection, measureFixtureLongitudinalEndClearance, parseFloorWallGapMm, measureFixtureAuthoredEnvelope, COLD_WORKTABLE_PRESET_ID, isColdWorktableFixture, fixtureSupportPlane, ceilingPanelHostElevation, isCeilingPanelFixture, measureFloorFixturePair, canMeasureFloorFixtureWall, measureFloorFixtureWall, measureSurfaceFixtureSupport, measureSurfaceSiblingSpacing, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, planSurfaceFixtureLocalNudge, SURFACE_ROTATION_ANGLES, SURFACE_ALIGN_GAPS_MM, type SurfaceAlignMode, type SurfaceDuplicateSide, isFloorFixtureAlignmentReference, type FloorFixtureReferenceDatum, canPreciselyNudgeFixture, fixturePlacementBaseElevation, fixturePlacementMode, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable } from '../lib/fixturePlacement';
 import { createZoneShapePreset2D, type ZoneShapePreset2D } from '../lib/zoneShapePresets2D';
 import { LengthInput } from './LengthInput';
 import { formatLengthInput, type LengthInputUnit } from '../lib/units';
@@ -323,6 +323,7 @@ export function Inspector({
   const [floorHeadingDraft,setFloorHeadingDraft]=useState<{id:string;rotation:number}|null>(null);
   const floorHeading=fixture?(floorHeadingDraft?.id===fixture.id?floorHeadingDraft.rotation:fixture.rotation):0;
   const digitalSignFront=fixture&&isVisualOnlyDigitalAFrame(fixture)?measureFixtureFrontProjection(fixture,fixtures):null;
+  const sinkReferencePoints=fixture?measureDoubleBowlSinkReferencePoints(fixture):null;
   const shoeMirrorEnds=fixture&&isVisualOnlyShoeMirrorStool(fixture)?measureFixtureLongitudinalEndClearance(fixture,fixtures):null;
   const authoredEnvelope=fixture?measureFixtureAuthoredEnvelope(fixture,fixtures,storeyHeight,ceilings,walls,openings):null;
   const [preciseHeadingDraft,setPreciseHeadingDraft]=useState<{id:string;text:string}|null>(null);
@@ -760,6 +761,15 @@ export function Inspector({
             <strong>載置支持対象外（外観のみ）</strong>
             {doubleBowlSinkNominal(fixture)&&<span>公称内槽 2槽・各 545×460×250 mm</span>}
             <small className="hint">槽の開口部は平坦な載置面ではありません。排水・配管・接続・荷重・衛生・施工条件は未認証です。</small>
+          </div>}
+          {sinkReferencePoints&&<div className="property-fields" role="status" aria-label="二槽シンクモデル参考座標">
+            <strong>モデル参考座標（mm）</strong>
+            {sinkReferencePoints.map(({side,mouth,fitting})=><div key={side} data-sink-side={side} style={{display:'grid',gap:2}}>
+              <strong>局所{side<0?'−X':'＋X'}側</strong>
+              <span>槽開口中心 X {formatLengthInput(mouth.x,'mm')} / Y {formatLengthInput(mouth.y,'mm')}</span>
+              <span>排水金具モデル中心 X {formatLengthInput(fitting.x,'mm')} / Y {formatLengthInput(fitting.y,'mm')}</span>
+            </div>)}
+            <small className="hint">図面座標（回転反映）。独自近似モデルの固定参考点で、メーカー施工寸法・排水接続位置・交換GLBとの一致を保証しません。</small>
           </div>}
           {isVisualOnlyDigitalAFrame(fixture)&&<div className="property-fields" role="status" aria-label="デジタルサイネージ支持面の確認"><strong>載置支持対象外（外観のみ）</strong><small className="hint">A型脚・表示面は固定作業天板ではありません。開閉・荷重・転倒・電源条件は未認証です。</small></div>}
           {digitalSignFront&&<div className="property-fields" role="status" aria-label="画面正面の向きと図面距離">

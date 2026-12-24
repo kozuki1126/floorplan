@@ -1,5 +1,6 @@
 import { storeTypeLabel, zoneKindLabel } from '../data/templates';
 import { fixtureDrawingMount } from './fixtureDrawingMount';
+import { ceilingPanelHostElevation, isCeilingPanelFixture } from './fixturePlacement';
 import { isTableOnlyFixture } from '../data/fixtures';
 import { OBSTACLE_KINDS } from '../data/obstacles';
 import type { Ceiling, Fixture, FloorplanDocument, Opening, Point, ProjectPhase, VerticalConnection, Wall, Zone } from '../types';
@@ -951,6 +952,13 @@ export function buildPlanSvg(document: FloorplanDocument, options: PlanSvgOption
   });
   const activeLevel = levels.find((level) => level.id === activeLevelId) ?? levels[0];
   const fixtureMounts=new Map(fixtures.map(f=>[f.id,fixtureDrawingMount(f,fixtures,walls,ceilings,activeLevel?.height??project.ceilingHeight,openings)] as const));
+  // Same explicit full-cover ceiling gate as the native panel and A4 ledger.
+  // Generic ceiling fixtures and floor geometry are unchanged.
+  const ceilingPanelMounts=new Map(fixtures.filter(f=>fixtureMounts.get(f.id)!.mode==='ceiling'&&isCeilingPanelFixture(f)).map(f=>{
+    const level=levels.find(l=>l.id===f.levelId);
+    const elevation=level?ceilingPanelHostElevation(f,level.height,ceilings):null;
+    return [f.id,{valid:elevation!==null,baseMm:elevation===null?null:Math.round((elevation-.04)*1000)}] as const;
+  }));
   const resolvedLevelId = activeLevel?.id ?? activeLevelId ?? 'default';
   const activeLevelIndex = Math.max(0, levels.findIndex((level) => level.id === resolvedLevelId));
   const drawingNumber = `FP-${String(activeLevelIndex + 1).padStart(2, '0')}`;
@@ -1476,11 +1484,17 @@ export function buildPlanSvg(document: FloorplanDocument, options: PlanSvgOption
     const notchB = transform(frontHalf, frontY);
     const mount=fixtureMounts.get(fixture.id)!;const wallProjection=mount.mode==='wall';
     const projected=fixtureBounds(fixture);
-    const phaseStroke = fixture.phase === 'demolish' ? '#bd4f49' : '#4a443a';
+    const panelMount=ceilingPanelMounts.get(fixture.id);
+    const panelProjection=!!panelMount&&fixture.phase!=='demolish';
+    const panelReview=panelProjection&&!panelMount.valid;
+    const phaseStroke = fixture.phase === 'demolish' ? '#bd4f49' : panelReview?'#995500':panelProjection?'#526b79':'#4a443a';
     parts.push(
-      `<polygon points="${points}" fill="${safeColor(fixture.color, '#a7a094')}" fill-opacity="${wallProjection?'0.18':'0.88'}" stroke="${phaseStroke}"${fixture.phase === 'demolish' ? ' stroke-dasharray="7 4"' : wallProjection?' stroke-dasharray="5 3"':''} data-fixture-id="${esc(fixture.id)}" data-fixture-kind="${fixture.kind}" data-fixture-placement="${mount.mode}" data-xy-anchor="unrotated-top-left" data-plan-axes="x-right-y-down" data-registered-width-mm="${Math.round(fixture.width*1000)}" data-registered-depth-mm="${Math.round(fixture.depth*1000)}" data-plan-x-min-mm="${Math.round(projected.x*1000)}" data-plan-y-min-mm="${Math.round(projected.y*1000)}" data-plan-x-width-mm="${Math.round(projected.width*1000)}" data-plan-y-width-mm="${Math.round(projected.depth*1000)}"${wallProjection?` data-projection-purpose="wall-mounted" data-wall-host-id="${esc(mount.hostId)}" data-wall-host-status="${mount.validWallHost?'valid':'needs-review'}"${mount.referenceBaseMm!==null?` data-reference-fl-base-mm="${mount.referenceBaseMm}"`:''}`:mount.mode==='surface'?` data-surface-support-id="${esc(mount.supportId)}" data-surface-support-status="${mount.surfaceStatus}"${mount.referenceBaseMm!==null?` data-reference-fl-base-mm="${mount.referenceBaseMm}"`:''}`:''}/>`,
+      `<polygon points="${points}" fill="${safeColor(fixture.color, '#a7a094')}" fill-opacity="${wallProjection||panelProjection?'0.18':'0.88'}" stroke="${phaseStroke}"${fixture.phase === 'demolish' ? ' stroke-dasharray="7 4"' : wallProjection||panelProjection?(panelReview?' stroke-dasharray="2 2" stroke-width="2"':' stroke-dasharray="5 3"'):''} data-fixture-id="${esc(fixture.id)}" data-fixture-kind="${fixture.kind}" data-fixture-placement="${mount.mode}" data-xy-anchor="unrotated-top-left" data-plan-axes="x-right-y-down" data-registered-width-mm="${Math.round(fixture.width*1000)}" data-registered-depth-mm="${Math.round(fixture.depth*1000)}" data-plan-x-min-mm="${Math.round(projected.x*1000)}" data-plan-y-min-mm="${Math.round(projected.y*1000)}" data-plan-x-width-mm="${Math.round(projected.width*1000)}" data-plan-y-width-mm="${Math.round(projected.depth*1000)}"${wallProjection?` data-projection-purpose="wall-mounted" data-wall-host-id="${esc(mount.hostId)}" data-wall-host-status="${mount.validWallHost?'valid':'needs-review'}"${mount.referenceBaseMm!==null?` data-reference-fl-base-mm="${mount.referenceBaseMm}"`:''}`:mount.mode==='surface'?` data-surface-support-id="${esc(mount.supportId)}" data-surface-support-status="${mount.surfaceStatus}"${mount.referenceBaseMm!==null?` data-reference-fl-base-mm="${mount.referenceBaseMm}"`:''}`:panelMount?` data-projection-purpose="ceiling-panel" data-ceiling-host-status="${panelMount.valid?'valid':'needs-review'}"${panelMount.baseMm!==null?` data-reference-fl-base-mm="${panelMount.baseMm}"`:''}`:''}/>`,
       `<line x1="${notchA.x}" y1="${notchA.y}" x2="${notchB.x}" y2="${notchB.y}" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1.5"/>`,
       ...fixtureSymbolSvg(fixture, sx, sy, scale),
+      // A non-color review sign within the fixture's own footprint, omitted
+      // at tiny scales where the legend/metadata remain the safer signal.
+      ...(panelReview&&Math.min(fixture.width,fixture.depth)*scale>=20?[`<g data-role="ceiling-panel-review-sign" data-ceiling-panel-review-id="${esc(fixture.id)}" pointer-events="none"><circle cx="${sx(cx)}" cy="${sy(cy)}" r="6.5" fill="#fffef8" stroke="#995500" stroke-width="1.5"/><text x="${sx(cx)}" y="${sy(cy)+3.5}" text-anchor="middle" font-size="10" font-weight="bold" fill="#995500" stroke="none">!</text></g>`]:[]),
     );
   });
   if (showFixtures) parts.push('</g>');
@@ -2558,7 +2572,8 @@ export function buildPlanSvg(document: FloorplanDocument, options: PlanSvgOption
   const totalArea = shellArea(project, activeLevelId);
   const countLine=`主通路: ${project.aisleWidth.toFixed(1)}m　ゾーン: ${zones.length}　什器: ${fixtures.length}　壁: ${walls.length}　開口: ${planOpenings.length}　天井: ${ceilings.length}`;
   const csvNote=fixtures.some(f=>fixtureMounts.get(f.id)!.mode==='wall')?'　壁付: 破線投影・什器CSV':listedRegisteredCount<registered.length?'　登録寸法: 什器CSV':'';
-  const titleCountLine=estimateScheduleTextWidth(countLine+csvNote,15)+estimateScheduleTextWidth('初期検討用図面（施工・申請用途不可）',MIN_PRINT_TEXT)+24 < VIEW_W-2*MARGIN-40 ? countLine+csvNote:countLine;
+  const panelNote=showFixtures&&fixtures.some(f=>f.phase!=='demolish'&&ceilingPanelMounts.has(f.id))?'　天井パネル:破線・!要確認':'';
+  const titleCountLine=[countLine+csvNote+panelNote,countLine+panelNote,countLine+csvNote,countLine].find(text=>estimateScheduleTextWidth(text,15)+estimateScheduleTextWidth('初期検討用図面（施工・申請用途不可）',MIN_PRINT_TEXT)+24 < VIEW_W-2*MARGIN-40)??countLine;
   // Reserve the right-hand drawing contract and the lower project metadata.
   // Normal short names retain their original 24 px title. Long names wrap
   // within the left title cell instead of covering the drawing number/scale.

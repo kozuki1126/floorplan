@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Fixture, Level, Opening, Wall } from '../types';
-import { applyFixturePatch, findSupportFixture, fixtureMountingHeight, fixturePlacementBaseElevation, isValidFixtureSupport, normalizeFixtureSupportGraph, hasValidWallFixtureHost, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureWallGap, planFloorFixtureReferenceAlignment, measureFloorFixturePair, hasValidCeilingPanelHost, ceilingPanelHostElevation, measureFloorFixtureWall, measureSurfaceFixtureSupport, planSurfaceFixtureEdgeAlignment, measureSurfaceSiblingSpacing, planSurfaceFixtureSideDuplicate, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, isSupportFixture, isVisualOnlyRiceCart, hasGroundedGeometricSupport, planSupportedFixtureRotationGesture, planSurfaceFixtureLocalNudge, fixtureSupportPlane, placeFixtureOnSupport, coldWorktableDeckOverlay, isVisualOnlyHandwashStand, isVisualOnlyWastebin, isVisualOnlyTeaDispenser, isVisualOnlyKnifeCabinet, isVisualOnlyDishDispenser, isVisualOnlyXCart, isVisualOnlyUmbrellaStand, isVisualOnlyGuidePole, isVisualOnlySign, isVisualOnlyBakeryCart, isVisualOnlySupportChair, isVisualOnlyThreeSeatBench, isVisualOnlyShoppingCart, isVisualOnlyFoldedBasket, isVisualOnlyGarmentRack, isVisualOnlyFittingRoom, isVisualOnlyShoeMirrorStool, isVisualOnlyDigitalAFrame, isVisualOnlyDoubleBowlSink, doubleBowlSinkNominal, measureFixtureFrontProjection, measureFixtureLongitudinalEndClearance, parseFloorWallGapMm, measureFixtureAuthoredEnvelope } from './fixturePlacement';
+import { applyFixturePatch, findSupportFixture, fixtureMountingHeight, fixturePlacementBaseElevation, isValidFixtureSupport, normalizeFixtureSupportGraph, hasValidWallFixtureHost, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureWallGap, planFloorFixtureReferenceAlignment, measureFloorFixturePair, hasValidCeilingPanelHost, ceilingPanelHostElevation, measureFloorFixtureWall, measureSurfaceFixtureSupport, planSurfaceFixtureEdgeAlignment, measureSurfaceSiblingSpacing, planSurfaceFixtureSideDuplicate, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, isSupportFixture, isVisualOnlyRiceCart, hasGroundedGeometricSupport, planSupportedFixtureRotationGesture, planSurfaceFixtureLocalNudge, fixtureSupportPlane, placeFixtureOnSupport, coldWorktableDeckOverlay, isVisualOnlyHandwashStand, isVisualOnlyWastebin, isVisualOnlyTeaDispenser, isVisualOnlyKnifeCabinet, isVisualOnlyDishDispenser, isVisualOnlyXCart, isVisualOnlyUmbrellaStand, isVisualOnlyGuidePole, isVisualOnlySign, isVisualOnlyBakeryCart, isVisualOnlySupportChair, isVisualOnlyThreeSeatBench, isVisualOnlyShoppingCart, isVisualOnlyFoldedBasket, isVisualOnlyGarmentRack, isVisualOnlyFittingRoom, isVisualOnlyShoeMirrorStool, isVisualOnlyDigitalAFrame, isVisualOnlyDoubleBowlSink, doubleBowlSinkNominal, measureDoubleBowlSinkReferencePoints, measureFixtureFrontProjection, measureFixtureLongitudinalEndClearance, parseFloorWallGapMm, measureFixtureAuthoredEnvelope } from './fixturePlacement';
 
 function makeFixture(patch: Partial<Fixture> & Pick<Fixture, 'id'>): Fixture {
   const { id, ...rest } = patch;
@@ -834,4 +834,27 @@ it('two open sink bowls never qualify as a flat equipment support, and nominal r
  }
  expect(doubleBowlSinkNominal(sink)).toEqual({count:2,widthMm:545,depthMm:460,heightMm:250});
  for(const candidate of [{...sink,assetPresetId:undefined},{...sink,width:1.21},{...sink,depth:NaN},{...sink,shapeKey:'worktable-open' as const}])expect(doubleBowlSinkNominal(candidate)).toBeNull();
+});
+
+it('projects BS2-126N model-reference points using the corrected 180-degree front basis, retaining exact authored coordinates',()=>{
+ const sink=makeFixture({id:'sink',kind:'custom',assetPresetId:'maruzen-bs2-126n',shapeKey:'sink-double-no-backguard' as Fixture['shapeKey'],width:1.2,depth:.6,height:.8,placementMode:'floor',x:2.1235,y:4.5678,rotation:0});
+ const original=JSON.stringify(sink);
+ const points=measureDoubleBowlSinkReferencePoints(sink)!;
+ expect(points.map(p=>p.side)).toEqual([-1,1]);
+ expect(points[0].mouth.x).toBeCloseTo(2.436,12);
+ expect(points[0].mouth.y).toBeCloseTo(4.8678,12);
+ expect(points[1].mouth.x).toBeCloseTo(3.011,12);
+ expect(points[1].fitting.x).toBeCloseTo(3.0135,12);
+ expect(points[1].fitting.y).toBeCloseTo(4.8928,12);
+ const rotated=measureDoubleBowlSinkReferencePoints({...sink,rotation:90})!;
+ expect(rotated[0].mouth.x).toBeCloseTo(2.7235,12);expect(rotated[0].mouth.y).toBeCloseTo(4.5803,12);
+ expect(rotated[1].fitting.x).toBeCloseTo(2.6985,12);expect(rotated[1].fitting.y).toBeCloseTo(5.1578,12);
+ const theta=37.125*Math.PI/180, q=measureDoubleBowlSinkReferencePoints({...sink,rotation:37.125})!;
+ expect(q[0].fitting.x).toBeCloseTo(2.7235-.290*Math.cos(theta)-.025*Math.sin(theta),12);
+ expect(q[0].fitting.y).toBeCloseTo(4.8678-.290*Math.sin(theta)+.025*Math.cos(theta),12);
+ expect(JSON.stringify(sink)).toBe(original);
+});
+it('withholds sink reference coordinates for unsupported dimensions, posing or identity including nonfinite values',()=>{
+ const sink=makeFixture({id:'sink',assetPresetId:'maruzen-bs2-126n',shapeKey:'sink-double-no-backguard' as Fixture['shapeKey'],width:1.2,depth:.6,height:.8,placementMode:'floor'});
+ for(const f of [{...sink,assetPresetId:undefined},{...sink,width:1.201},{...sink,placementMode:'surface' as const},{...sink,hostWallId:'wall'},{...sink,supportFixtureId:'table'},{...sink,phase:'demolish' as const},{...sink,x:NaN},{...sink,y:Infinity},{...sink,rotation:Infinity},{...sink,height:undefined}])expect(measureDoubleBowlSinkReferencePoints(f)).toBeNull();
 });

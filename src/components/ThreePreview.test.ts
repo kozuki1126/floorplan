@@ -8191,8 +8191,42 @@ it('fits the authored fixture front for four rotations without clipping measured
  }
 });
 
+it('authenticates BS2-126N focused near separately and preserves native geometry and normal attributes',async()=>{
+ const preset='maruzen-bs2-126n';
+ const project=createDefaultProject('retail');
+ const levels:Level[]=[{id:'active',name:'Active',elevation:0,height:3.2,locked:false}];
+ const fixture:Fixture={...createFixture('custom',2,3,'active'),width:1.2,depth:.6,height:.8,rotation:180,placementMode:'floor',assetPresetId:preset,shapeKey:'sink-double-no-backguard'};
+ for(const [lod,triangles,bytes] of [['far',496,28912],['near',3376,173480]] as const){
+  const asset=builtinAssetForPreset(preset,lod,'0.1.1')!;
+  const type:FixtureTypeDefinition={id:'type-test',name:'BS2',width:1.2,depth:.6,height:.8,assetModelId:asset.id,frontClearance:0,sideClearance:0,utilities:[]};
+  const liveFixture={...fixture,fixtureTypeId:type.id};
+  const buffer=await (await getBuiltinAssetBlob(asset.storageKey))!.arrayBuffer();
+  const manifest=await authenticateVerifiedNativeAsset(buffer);
+  expect(manifest?.lod).toBe(lod);expect(buffer.byteLength).toBe(bytes);
+  const source=await parseImportedGltfBuffer(buffer);
+  const imported=createImportedFixtureRoot(source,liveFixture,type,asset,project,levels,[liveFixture],[]);
+  const before=new Map<THREE.Mesh,{geometry:THREE.BufferGeometry;normal:THREE.BufferAttribute|THREE.InterleavedBufferAttribute;material:THREE.Material}>();
+  imported.traverse(obj=>{if(obj instanceof THREE.Mesh&&!Array.isArray(obj.material))before.set(obj,{geometry:obj.geometry,normal:obj.geometry.getAttribute('normal'),material:obj.material});});
+  expect(()=>prepareFastBuiltinPreview(imported,true,lod==='far')).toThrow('identity budget');
+  const sha=imported.userData.importedAssetVerifiedSha256;imported.userData.importedAssetVerifiedSha256='wrong';
+  expect(()=>prepareFastBuiltinPreview(imported,true,lod==='near')).toThrow('identity budget');imported.userData.importedAssetVerifiedSha256=sha;
+  prepareFastBuiltinPreview(imported,true,lod==='near');
+  expect(imported.userData).toMatchObject({fastBuiltinBytes:bytes,fastBuiltinDraws:4,fastBuiltinRenderTriangles:triangles,importedAssetUniformScaleMicrounits:1000000,importedAssetFittedSizeMm:{width:1200,height:800,depth:600}});
+  expect(before.size).toBe(4);
+  imported.traverse(obj=>{if(obj instanceof THREE.Mesh){
+    expect(obj.geometry).toBe(before.get(obj)!.geometry);
+    expect(obj.geometry.getAttribute('normal')).toBe(before.get(obj)!.normal);
+    expect(before.get(obj)!.material).toBeInstanceOf(THREE.MeshStandardMaterial);
+    expect(obj.material).toBeInstanceOf(THREE.MeshLambertMaterial);
+  }});
+  disposeTree(imported);disposeTree(source);
+ }
+});
+
 it('admits only isolated bounded focused scale staging',()=>{
  expect(canStageFocusedScaleNear(1,23544,308,4)).toBe(true);
+ expect(canStageFocusedScaleNear(1,28912,496,4,'maruzen-bs2-126n')).toBe(true);
+ for(const [n,b,t,d] of [[2,28912,496,4],[1,28913,496,4],[1,28912,495,4],[1,28912,496,5]])expect(canStageFocusedScaleNear(n,b,t,d,'maruzen-bs2-126n')).toBe(false);
  expect(canStageFocusedScaleNear(1,20568,496,4,'yamato-pvn901ec100')).toBe(true);
  expect(canStageFocusedScaleNear(2,31308+28080,458+392,3+2,'yamato-sl20-red-darkgray-folded')).toBe(true);
  expect(canStageFocusedScaleNear(1,31308,458,3,'yamato-sl20-red-darkgray-folded')).toBe(false);

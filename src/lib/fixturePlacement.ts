@@ -220,6 +220,20 @@ export function doubleBowlSinkNominal(fixture:Fixture){
   return {count:2,widthMm:545,depthMm:460,heightMm:250};
 }
 
+/** BS2-126N v0.1.1 authored illustrative reference points (not installation dimensions).
+ * GLB original center offsets X ±287.5/±290, Z 0/-25mm. The verified asset
+ * receives the fixed 180° front correction; in the plan basis the nominal
+ * mouth is Y=0 and the modeled drain fitting Y=+25mm, not local front (-Y).
+ * Convert only the exact floor fixture envelope, without inferring plumbing. */
+export function measureDoubleBowlSinkReferencePoints(fixture:Fixture){
+  if(!doubleBowlSinkNominal(fixture)||fixturePlacementMode(fixture)!=='floor'||fixture.phase==='demolish'||fixture.supportFixtureId||fixture.hostWallId||![fixture.x,fixture.y,fixture.rotation].every(Number.isFinite))return null;
+  const cx=fixture.x+fixture.width/2,cy=fixture.y+fixture.depth/2;
+  const rad=(fixture.rotation%360)*Math.PI/180,c=Math.cos(rad),s=Math.sin(rad);
+  const rotate=(x:number,y:number):Point=>({x:cx+c*x-s*y,y:cy+s*x+c*y});
+  const points=[-1,1].map(side=>({side,mouth:rotate(side*.2875,0),fitting:rotate(side*.290,.025)}));
+  return points.every(({mouth,fitting})=>[mouth.x,mouth.y,fitting.x,fitting.y].every(Number.isFinite))?points:null;
+}
+
 /** Plan-authored front is local -Y, not screen visibility. Rotate the measurement
  * coordinate frame -90° with swapped dimensions, preserving the exact footprint. */
 export function measureFixtureFrontProjection(source:Fixture,fixtures:readonly Fixture[]){

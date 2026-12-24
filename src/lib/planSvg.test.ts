@@ -6,6 +6,8 @@ import { normalizeFacadeSpecification } from './facadeSettings';
 import { makeDocument } from './storage';
 import { buildPlanSvg, resolvePlanDrawingScale } from './planSvg';
 import { grayscalePlanPreview } from './planGrayPreview';
+import { parseSvg } from './svgCanvasRenderer';
+import { splitOverallDimensionsForPdf } from './planPdfVectorDimensions';
 import { deriveVerticalConnectionDesign } from './verticalCirculationDesign';
 import { resolveVerticalPlanGeometryMm } from './verticalPlanGeometry2D';
 
@@ -1854,4 +1856,29 @@ it('draws two separate sink bowl symbols and two drain marks',()=>{
   const svg=buildPlanSvg(floorplan({zones:[],fixtures:[p]}));
   expect(svg.match(/<rect data-role="fixture-twin-sink-bowl"[^>]+>/g)).toHaveLength(2);
   expect(svg.match(/<ellipse data-role="fixture-twin-sink-drain"[^>]+>/g)).toHaveLength(2);
+});
+
+it('projects the exact ceiling panel with the native full-cover gate, no false FL and an unchanged generic control',()=>{
+  const panel:Fixture={...fixture,id:'panel-plan',name:'PLP-P160EWF',kind:'aircon',placementMode:'ceiling',assetPresetId:'mitsubishi-pl-zrp80ea-plp-p160ewf-panel',shapeKey:'aircon-cassette-panel',x:1,y:1,width:.95,depth:.95,height:.04,rotation:30,phase:'new'};
+  const generic:Fixture={...panel,id:'generic-plan',assetPresetId:undefined,name:'一般天井機器',x:4};
+  const ceiling:Ceiling={id:'panel-ceiling',levelId:LEVEL_ID,name:'天井',x:0,y:0,width:3,depth:3,elevation:2.4,thickness:.08,locked:false};
+  const d=floorplan({fixtures:[panel,generic],ceilings:[ceiling]});
+  const valid=buildPlanSvg(d),invalid=buildPlanSvg({...d,ceilings:[{...ceiling,width:1.5}]});
+  const tag=(svg:string,id:string)=>svg.match(new RegExp(`<polygon[^>]+data-fixture-id="${id}"[^>]*>`))?.[0]??'';
+  const a=tag(valid,panel.id),b=tag(invalid,panel.id);
+  expect(a).toContain('data-ceiling-host-status="valid" data-reference-fl-base-mm="2360"');
+  expect(a).toContain('stroke-dasharray="5 3"');
+  expect(b).toContain('data-ceiling-host-status="needs-review"');expect(b).not.toContain('data-reference-fl-base-mm');
+  expect(b).toContain('stroke-dasharray="2 2"');expect(invalid).toContain('data-role="ceiling-panel-review-sign"');
+  expect(valid).not.toContain('data-role="ceiling-panel-review-sign"');
+  expect(tag(valid,generic.id)).toEqual(tag(invalid,generic.id));expect(tag(valid,generic.id)).not.toContain('data-ceiling-host-status');
+  for(const key of ['points','data-registered-width-mm','data-registered-depth-mm','data-plan-x-min-mm','data-plan-y-min-mm','data-plan-x-width-mm','data-plan-y-width-mm']){
+    const attr=(t:string)=>t.match(new RegExp(` ${key}="([^"]*)"`))?.[1];expect(attr(a)).toEqual(attr(b));
+  }
+  expect(valid.match(/data-scale-denominator="[^"]+"/)?.[0]).toEqual(invalid.match(/data-scale-denominator="[^"]+"/)?.[0]);
+  expect(valid).toContain('天井パネル:破線・!要確認');expect(invalid).toContain('天井パネル:破線・!要確認');
+  const preview=grayscalePlanPreview(invalid);expect(preview).toContain('stroke-dasharray="2 2"');expect(preview).toContain('data-role="ceiling-panel-review-sign"');
+  expect(buildPlanSvg(d)).toEqual(valid);
+  // Short mark legend must keep the native title-block frame eligible.
+  for(const svg of [valid,invalid])expect(splitOverallDimensionsForPdf(parseSvg(svg),true)?.vectorRects.some(r=>r.widthMm===378&&r.heightMm===36.6)).toBe(true);
 });
