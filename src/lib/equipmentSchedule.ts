@@ -1,3 +1,4 @@
+import { fixtureAuthoredMm } from './fixtureAuthoredDimensions';
 import { DRAFT_JP_STATIC_LABELS } from './floorplanDraftJpFont';
 import type { FloorplanDocument } from '../types';
 import { fixtureKindLabel } from '../data/fixtures';
@@ -35,7 +36,7 @@ import { rftDeckDrawingReference } from './rftDeckDrawingReference';
 import { fixtureCeilingDrawingReference } from './fixtureCeilingDrawingReference';
 export interface EquipmentEntry { fixtureId:string; lines:string[]; mountNeedsReview?:boolean; }
 export interface EquipmentLine { fixtureId:string; text:string; bold:boolean; }
-const mm=(value:number|undefined)=>value!==undefined&&Number.isFinite(value)?String(Math.round(value*1000)):'未設定';
+const mm=(value:number|undefined)=>value!==undefined&&Number.isFinite(value)?String(fixtureAuthoredMm(value)):'未設定';
 const num=(value:number,precision=3)=>Number.isFinite(value)?String(Number(value.toFixed(precision))):'未設定';
 export function equipmentScheduleEntries(doc:FloorplanDocument):EquipmentEntry[]{
   return doc.fixtures.map((f,index)=>{
@@ -190,7 +191,7 @@ export function equipmentNativeCellText(entry:EquipmentEntry|undefined,cell:Equi
     return Array.from(cell.text).every(c=>DRAFT_JP_STATIC_LABELS.includes(c))?cell.text:null;
   }
   if(cell.column!=='left')return null;
-  const dim=/^登録寸法 W(?:-?\d+|未設定) × D(?:-?\d+(?:\.\d+)?|未設定) × H(?:-?\d+(?:\.\d+)?|未設定) mm$/;
+  const dim=/^登録寸法 W(?:-?\d+(?:\.\d+)?|未設定) × D(?:-?\d+(?:\.\d+)?|未設定) × H(?:-?\d+(?:\.\d+)?|未設定) mm$/;
   const value='(?:-?\\d+(?:\\.\\d+)?|未設定)';
   const pose=new RegExp('^座標 X'+value+'m Y'+value+'m / 回転 '+value+'°$');
   if(!(cell.sourceIndex===3&&dim.test(cell.text)||cell.sourceIndex===4&&pose.test(cell.text)))return null;
