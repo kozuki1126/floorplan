@@ -20,6 +20,7 @@ import { snapFixturePosition, snapRectPosition } from '../lib/magnetSnap';
 import { getAssetBlob } from '../lib/assetStore';
 import { builtinAssetForPreset, builtinManifestForPreset } from '../lib/builtinAssets';
 import { authenticateVerifiedNativeAsset, type VerifiedNativeAsset } from '../lib/verifiedImportRegistry';
+import { stageAtomicNativePreview, validateNativeBatchPlan, verifyNativeBatchEvidence } from '../lib/atomicNativePreview';
 import { verifiedImportedFixtureScale } from '../lib/verifiedImportScale';
 import { decideCameraViewRequest, isSafeSelectedNdc, validateCameraViewToken, type CameraViewFrame, type CameraViewToken } from '../lib/cameraViewContract';
 import { levelElevation, levelHeight, levelWorldY } from '../lib/levels';
@@ -5113,6 +5114,9 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
       delete canvas.dataset.fastBuiltinProofRenderMs;
       delete canvas.dataset.fastBuiltinProofWebglError;
       delete canvas.dataset.fastBuiltinProofContextLost;
+      delete canvas.dataset.fastBuiltinBatchProof;
+      delete canvas.dataset.fastBuiltinBatchState;
+      delete canvas.dataset.fastBuiltinBatchFailureReason;
     }
     const skippedByBudget = requestedImports.length - importRequests.length;
     setImportBudgetFeedback(skippedByBudget > 0 ? {
@@ -5124,7 +5128,17 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
       importRequests.flatMap(({ asset }) => asset ? [asset] : []),
     );
     if (importRequests.length === 0) return;
-    const loadImport = async ({ fixture, type, asset }: FixtureImportRequest) => {
+    const publishFastNativeRoots=(renderer:THREE.WebGLRenderer)=>{
+      renderer.domElement.dataset.fastBuiltinVariant = 'authenticated-native-lambert';
+      renderer.domElement.dataset.fastBuiltinReadyCount = String(loadedImportedRoots.length);
+      renderer.domElement.dataset.fastBuiltinTriangles = String(loadedImportedRoots.reduce((n, item) => n + Number(item.userData.fastBuiltinRenderTriangles), 0));
+      renderer.domElement.dataset.fastBuiltinSourceTriangles = String(loadedImportedRoots.reduce((n, item) => n + Number(item.userData.importedAssetRenderedTriangleCount), 0));
+      renderer.domElement.dataset.fastBuiltinTransparentMeshes = String(loadedImportedRoots.reduce((n, item) => n + Number(item.userData.fastBuiltinTransparentMeshes), 0));
+      renderer.domElement.dataset.fastBuiltinDraws = String(loadedImportedRoots.reduce((n, item) => n + Number(item.userData.fastBuiltinDraws), 0));
+      renderer.domElement.dataset.fastBuiltinBytes = String(loadedImportedRoots.reduce((n, item) => n + Number(item.userData.fastBuiltinBytes), 0));
+      renderer.domElement.dataset.fastBuiltinDarkFillMaterials = String(loadedImportedRoots.reduce((n,item)=>n+Number(item.userData.fastBuiltinDarkFillMaterials??0),0));
+    };
+    const loadImport = async ({ fixture, type, asset }: FixtureImportRequest, stageOnly=false):Promise<THREE.Group|undefined> => {
       if (!asset) throw new Error(`GLB asset is unavailable for fixture type: ${type.id}`);
       const source = await getCachedGltfScene(gltfCacheRef.current, asset);
       if (cancelled) return;
@@ -5162,6 +5176,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
           if (cancelled || modelRootRef.current !== root || pendingQualityFrameRef.current || qualityStateKeyRef.current !== qualityStateKey) {
             disposeObject(importedRoot); return;
           }
+          if(stageOnly)return importedRoot;
           attachImportedFixtureRootDeterministically(root, importedRoot);
           applySectionBox(importedRoot, sectionBoxRef.current, currentProject);
           if (!setProceduralFixtureProxyVisibility(root, fixture.id, false)) throw new Error('Measured proxy unavailable');
@@ -5180,14 +5195,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
           renderer.domElement.dataset.fastBuiltinProofRenderMs = (performance.now() - renderStartedAt).toFixed(1);
           if (lost || glError !== context.NO_ERROR || renderer.info.render.calls <= 0) throw new Error('Fast built-in WebGL proof failed');
           loadedImportedRoots.push(importedRoot);
-          renderer.domElement.dataset.fastBuiltinVariant = 'authenticated-native-lambert';
-          renderer.domElement.dataset.fastBuiltinReadyCount = String(loadedImportedRoots.length);
-          renderer.domElement.dataset.fastBuiltinTriangles = String(loadedImportedRoots.reduce((n, item) => n + Number(item.userData.fastBuiltinRenderTriangles), 0));
-          renderer.domElement.dataset.fastBuiltinSourceTriangles = String(loadedImportedRoots.reduce((n, item) => n + Number(item.userData.importedAssetRenderedTriangleCount), 0));
-          renderer.domElement.dataset.fastBuiltinTransparentMeshes = String(loadedImportedRoots.reduce((n, item) => n + Number(item.userData.fastBuiltinTransparentMeshes), 0));
-          renderer.domElement.dataset.fastBuiltinDraws = String(loadedImportedRoots.reduce((n, item) => n + Number(item.userData.fastBuiltinDraws), 0));
-          renderer.domElement.dataset.fastBuiltinBytes = String(loadedImportedRoots.reduce((n, item) => n + Number(item.userData.fastBuiltinBytes), 0));
-          renderer.domElement.dataset.fastBuiltinDarkFillMaterials = String(loadedImportedRoots.reduce((n,item)=>n+Number(item.userData.fastBuiltinDarkFillMaterials??0),0));
+          publishFastNativeRoots(renderer);
         } catch (error) {
           if (importedRoot.parent === root) {
             unregisterLevelPresentationRoot(levelPresentationRef.current, importedRoot);
@@ -5362,7 +5370,96 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
     };
     const focusController={request:requestFocus,clear:clearFocus};
     focusNearRef.current=focusController;
-    const work = (fastBuiltinReady ? settleFastBuiltinPreviews(importRequests, loadImport, () => cancelled) : Promise.allSettled(importRequests.map(loadImport))).then((results) => {
+    // Strict initial pilot: software, overview, one active level, no clipping/isolation, full 12-model budget only.
+    // Existing hardware, Near, user-adjusted views, sections and small populations retain their exact path.
+    const batchRenderer=rendererRef.current,batchCamera=cameraRef.current,batchScene=sceneRef.current;
+    const batchEligible=fastBuiltinReady&&webglRendererClass==='software'&&importRequests.length===FAST_BUILTIN_PREVIEW_BUDGET.models
+      &&levels.length===1&&!validationFocus&&!sectionBoxRef.current.enabled&&!viewIsolationRef.current
+      &&cameraPresetRef.current==='iso'&&!cameraUserAdjustedRef.current&&canvas?.dataset.cameraFrameSafe==='true'
+      &&!!batchRenderer&&!!batchCamera&&!!batchScene&&importRequests.every(({fixture})=>fixture.levelId===activeLevelIdRef.current);
+    const runFastBatch=async()=>{
+      if(!batchRenderer||!batchCamera||!batchScene||!canvas)throw Error('Native batch context unavailable');
+      const position=batchCamera.position.clone(),quaternion=batchCamera.quaternion.clone(),projection=batchCamera.projectionMatrix.elements.slice();
+      const batchFixtures=fixturesRef.current,batchLevel=activeLevelIdRef.current;
+      const valid=()=>!cancelled&&modelRootRef.current===root&&rendererRef.current===batchRenderer&&cameraRef.current===batchCamera&&sceneRef.current===batchScene
+        &&!pendingQualityFrameRef.current&&qualityStateKeyRef.current===qualityStateKey&&!sectionBoxRef.current.enabled&&!viewIsolationRef.current
+        &&fixturesRef.current===batchFixtures&&activeLevelIdRef.current===batchLevel&&interactionModeRef.current==='viewing'
+        &&cameraPresetRef.current==='iso'&&!cameraUserAdjustedRef.current&&batchCamera.position.distanceToSquared(position)<1e-12
+        &&batchCamera.quaternion.angleTo(quaternion)<1e-5&&batchCamera.projectionMatrix.elements.every((v,i)=>Math.abs(v-projection[i])<1e-8);
+      const touched=new Set<string>();let drawStarted=false;
+      canvas.dataset.fastBuiltinBatchState='staging';
+      const results=await stageAtomicNativePreview(importRequests,request=>loadImport(request,true),valid,staged=>{
+        const costs=staged.map(item=>({id:String(item.userData.selectableId),draws:Number(item.userData.fastBuiltinDraws),triangles:Number(item.userData.fastBuiltinRenderTriangles),bytes:Number(item.userData.fastBuiltinBytes)}));
+        if(!validateNativeBatchPlan(costs,importRequests.map(({fixture})=>fixture.id),FAST_BUILTIN_PREVIEW_BUDGET))throw Error('Native batch identity or budget');
+        const expectedDraws=costs.reduce((n,item)=>n+item.draws,0);
+        const context=batchRenderer.getContext(),start=performance.now();
+        if(context.isContextLost())throw Error('Native batch context lost before proof');
+        const pre=context.getError(),preMs=performance.now()-start;
+        canvas.dataset.fastBuiltinBatchProof=JSON.stringify({roots:staged.length,expectedNativeDraws:expectedDraws,preGlError:pre,preMs});
+        if(pre!==context.NO_ERROR)throw Error('Native batch pre-existing WebGL error');
+        if(!valid())throw Error('Native batch stale prior attachment');
+        const expected=new Map<string,number>(),observed=new Map<string,number>(),observedDraws=new Map<string,number>();
+        const hooks:Array<{mesh:THREE.Mesh;before:THREE.Mesh['onBeforeRender'];after:THREE.Mesh['onAfterRender']}>=[];let post=-1,lost=false,renderMs=0,postMs=0;
+        try {
+          for(const item of staged){
+            touched.add(String(item.userData.selectableId));attachImportedFixtureRootDeterministically(root,item);
+            applySectionBox(item,sectionBoxRef.current,projectRef.current);
+            if(!setProceduralFixtureProxyVisibility(root,String(item.userData.selectableId),false))throw Error('Native batch proxy unavailable');
+            item.traverse(o=>{
+              if(!(o instanceof THREE.Mesh))return;
+              if(Array.isArray(o.material)||expected.has(o.uuid))throw Error('Native batch nonexclusive mesh');
+              const m=o.material,draws=m.transparent&&m.side===THREE.DoubleSide&&!m.forceSinglePass?2:1;
+              expected.set(o.uuid,draws);
+              const before=o.onBeforeRender,after=o.onAfterRender;hooks.push({mesh:o,before,after});
+              let callsBefore:number|undefined;
+              o.onBeforeRender=(...args:Parameters<THREE.Mesh['onBeforeRender']>)=>{
+                before.apply(o,args);
+                if(args[0]===batchRenderer&&args[1]===batchScene&&args[2]===batchCamera)callsBefore=batchRenderer.info.render.calls;
+              };
+              o.onAfterRender=(...args:Parameters<THREE.Mesh['onAfterRender']>)=>{
+                if(args[0]===batchRenderer&&args[1]===batchScene&&args[2]===batchCamera&&callsBefore!==undefined){
+                  observed.set(o.uuid,(observed.get(o.uuid)??0)+1);
+                  observedDraws.set(o.uuid,(observedDraws.get(o.uuid)??0)+batchRenderer.info.render.calls-callsBefore);
+                  callsBefore=undefined;
+                }
+                after.apply(o,args);
+              };
+            });
+          }
+          refreshLevelPresentation();
+          if(!valid())throw Error('Native batch stale prior proof');
+          const renderStart=performance.now();drawStarted=true;
+          batchRenderer.render(batchScene,batchCamera);renderMs=performance.now()-renderStart;
+          const postStart=performance.now();post=context.getError();lost=context.isContextLost();postMs=performance.now()-postStart;
+          canvas.dataset.fastBuiltinBatchProof=JSON.stringify({roots:staged.length,expectedMeshes:expected.size,observedMeshes:observed.size,expectedNativeDraws:expectedDraws,observedNativeDraws:[...observedDraws.values()].reduce((a,b)=>a+b,0),sceneCalls:batchRenderer.info.render.calls,preGlError:pre,postGlError:post,contextLost:lost,preMs,renderMs,postMs});
+          if(!valid()||!verifyNativeBatchEvidence(expected,observed,observedDraws,expectedDraws,batchRenderer.info.render.calls,pre,post,lost))throw Error('Native batch exact WebGL or per-mesh proof failed');
+        } finally {for(const {mesh,before,after}of hooks){mesh.onBeforeRender=before;mesh.onAfterRender=after;}}
+        loadedImportedRoots.push(...staged);
+        canvas.dataset.fastBuiltinProofWebglError=String(post);canvas.dataset.fastBuiltinProofContextLost=String(lost);
+        canvas.dataset.fastBuiltinProofRenderMs=(renderMs+postMs).toFixed(1);
+        canvas.dataset.fastBuiltinBatchState='committed';publishFastNativeRoots(batchRenderer);
+      },staged=>{
+        for(const item of staged){
+          unregisterLevelPresentationRoot(levelPresentationRef.current,item);
+          if(item.parent===root)root.remove(item);
+          disposeObject(item);
+        }
+        if(modelRootRef.current===root&&!cancelled){
+          for(const id of touched)setProceduralFixtureProxyVisibility(root,id,true);
+          if(touched.size){updateRetainedFixtureTransforms(root,fixturesRef.current,projectRef.current,levels,ceilingsRef.current);refreshLevelPresentation();}
+          if(loadedImportedRoots.length){loadedImportedRoots.length=0;publishFastNativeRoots(batchRenderer);}
+          delete canvas.dataset.fastBuiltinVariant;delete canvas.dataset.fastBuiltinProofWebglError;
+          delete canvas.dataset.fastBuiltinProofContextLost;delete canvas.dataset.fastBuiltinProofRenderMs;
+          canvas.dataset.fastBuiltinBatchState='rolled-back';
+          if(drawStarted&&!batchRenderer.getContext().isContextLost())batchRenderer.render(batchScene,batchCamera);
+        }
+      });
+      if(!cancelled&&modelRootRef.current===root){const failed=results.find(r=>r.status==='rejected');if(failed?.status==='rejected')canvas.dataset.fastBuiltinBatchFailureReason=String(failed.reason);}
+      return results;
+    };
+    const work = (fastBuiltinReady
+      ? (batchEligible?runFastBatch():settleFastBuiltinPreviews(importRequests, async request=>{await loadImport(request)}, () => cancelled))
+      : Promise.allSettled(importRequests.map(request=>loadImport(request)))).then((results) => {
       if (cancelled) return;
       const failed = results.filter((result) => result.status === 'rejected').length;
       if (fastBuiltinReady) { if (canvas) canvas.dataset.fastBuiltinFailedCount = String(failed); if(failed>0)setFastBuiltinFailureFeedback({plan:fastPlan,generation:fastBuiltinRefresh,count:failed}); return; }

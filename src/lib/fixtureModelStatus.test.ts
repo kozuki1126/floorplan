@@ -1,8 +1,8 @@
 import {describe,it,expect} from 'vitest';
-import {createFixtureFromPreset,findAssetPreset} from '../data/fixtureAssets';
+import {createFixtureFromPreset,findAssetPreset,FIXTURE_ASSET_PRESETS,resolveAssetRenderProfile} from '../data/fixtureAssets';
 import {createFixture} from '../data/fixtures';
 import {fixtureTypeFromFixture} from '../data/architecture';
-import {builtinAssetForPreset} from './builtinAssets';
+import {builtinAssetForPreset,builtinManifestForPreset} from './builtinAssets';
 import {planWallFixturePlacement} from './fixturePlacement';
 import type {Wall} from '../types';
 import {inspectFixtureModelReference,modelStatusMm,summarizeFixtureModelReference} from './fixtureModelStatus';
@@ -104,4 +104,56 @@ it('distinguishes Nocria X body D396 from installed drawing D401, old generic sh
  const missing=inspectFixtureModelReference(mounted,mountedState,{storeyHeight:3.2,walls:[]})!;
  expect(missing.placementStatus).toBe('unconfirmed');expect(summarizeFixtureModelReference(missing).showPlacement).toBe(true);
  expect(JSON.stringify(mountedState)).toBe(before);
+});
+
+
+describe('profile-less exact SANDSBERG default shape reference only',()=>{
+ const id='ikea-sandsberg-chair-80605430-black';
+ it('audits profile-less registered near catalog candidates without allowing future unidentified defaults',()=>{
+  const profileless=FIXTURE_ASSET_PRESETS.filter(p=>builtinManifestForPreset(p.id)&&!resolveAssetRenderProfile(p.id)?.shapeKey).map(p=>p.id);
+  expect(profileless).toEqual([id]);
+ });
+ it('recognizes exact metadata and authored default chair (no shapeKey), not a visual/installation credential',()=>{
+  const {f,state}=setup(id),before=JSON.stringify(state),status=inspectFixtureModelReference(f,state)!;
+  expect(f.shapeKey).toBeUndefined();expect(f.kind).toBe('chair');expect(f.placementMode).toBeUndefined();
+  expect(status).toMatchObject({registrationStatus:'matched',dimensionStatus:'exact',placementStatus:'matched',shapeStatus:'matched',referenceConditionsMatch:true});
+  expect(status.shape).toContain('既定の椅子形状参照が一致');expect(status.shape).toContain('専用形状指定なし');
+  expect(status.rows.map(r=>r.registeredMm)).toEqual([390,470,770]);expect(summarizeFixtureModelReference(status).attention).toBe(false);
+  expect(JSON.stringify(state)).toBe(before);
+ });
+ it('keeps unassigned, foreign/forged references and incorrect identity/shape fail-closed',()=>{
+  const {f,state,asset}=setup(id);
+  const unassigned={...f,fixtureTypeId:undefined};
+  const un=inspectFixtureModelReference(unassigned,{...state,fixtureTypes:[],assets:[]})!;
+  expect(un.registrationStatus).toBe('unassigned');expect(un.shapeStatus).toBe('matched');expect(un.referenceConditionsMatch).toBe(false);expect(summarizeFixtureModelReference(un).attention).toBe(true);
+  const invalid=inspectFixtureModelReference(f,{...state,assets:[{...asset,byteLength:asset.byteLength+1}]})!;
+  expect(invalid.registrationStatus).toBe('invalid');expect(invalid.referenceConditionsMatch).toBe(false);
+  for(const altered of [{...f,kind:'custom' as const},{...f,model:'SANDSBERG other'},{...f,manufacturer:'other'},{...f,shapeKey:'chair-counter-high' as const}]){
+   const status=inspectFixtureModelReference(altered,state)!;
+   expect(status.shapeStatus).toBe('mismatch');expect(status.referenceConditionsMatch).toBe(false);expect(summarizeFixtureModelReference(status).showShape).toBe(true);
+  }
+ });
+ it('keeps resized, non-floor, unsupported and demolished conditions independent of default shape',()=>{
+  const {f,state}=setup(id),changed={...f,width:.415},status=inspectFixtureModelReference(changed,state)!;
+  expect(status.shapeStatus).toBe('matched');expect(status.dimensionStatus).toBe('mismatch');expect(status.rows[0].deltaMm).toBe(25);
+  expect(status.referenceConditionsMatch).toBe(false);expect(summarizeFixtureModelReference(status).deltaLine).toContain('+25 mm');
+  const tolerance=inspectFixtureModelReference({...f,width:.3905},state)!;
+  expect(tolerance.dimensionStatus).toBe('within-tolerance');expect(tolerance.referenceConditionsMatch).toBe(true);
+  for(const altered of [{...f,placementMode:'surface' as const},{...f,supportFixtureId:'other'},{...f,hostWallId:'wall'},{...f,phase:'demolish' as const}]){
+   const mismatch=inspectFixtureModelReference(altered,state)!;expect(mismatch.shapeStatus).toBe('matched');expect(mismatch.placementStatus).toBe('unconfirmed');expect(mismatch.referenceConditionsMatch).toBe(false);
+  }
+ });
+ it('retains all historical exact near chairs and does not soften dedicated legacy profiles',()=>{
+  const {f,state}=setup(id);
+  for(const revision of ['0.1.2','0.1.3']){
+   const asset=builtinAssetForPreset(id,'near',revision)!;
+   const result=inspectFixtureModelReference(f,{...state,fixtureTypes:[{...state.fixtureTypes[0],assetModelId:asset.id}],assets:[asset]})!;
+   expect(result.reference).toContain('v'+revision);expect(result.referenceConditionsMatch).toBe(true);
+  }
+  for(const [preset,shape]of [['fujitsu-as-x404r2','aircon-wall'],['storeexpress-lateral-showcase-90-180','shelf-glass'],['teraoka-webspeeza-sl-s','pos-self-checkout']]as const){
+   const {f,state}=setup(preset),old={...f,shapeKey:shape};
+   const status=inspectFixtureModelReference(old,state)!;
+   expect(status.registrationStatus).toBe('matched');expect(['legacy','mismatch']).toContain(status.shapeStatus);expect(status.referenceConditionsMatch).toBe(false);
+  }
+ });
 });

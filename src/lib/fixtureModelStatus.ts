@@ -103,7 +103,17 @@ export function inspectFixtureModelReference(fixture:Fixture,state:ModelState,co
   }
 
   const expectedShape=fixture.assetPresetId?resolveAssetRenderProfile(fixture.assetPresetId)?.shapeKey:undefined;
-  const shapeMatch=reference?Boolean(expectedShape&&fixture.shapeKey===expectedShape):true;
+  // The exact SANDSBERG chair is the reviewed profile-less native preset.
+  // Its authored catalog default is kind=chair, no shapeKey, floor mode.
+  // Do not generalize absent shapes to other native IDs (especially dedicated
+  // legacy-upgrade presets); identity, dimensions and placement stay separate.
+  const defaultChairPreset=fixture.assetPresetId==='ikea-sandsberg-chair-80605430-black'
+    &&reference?.presetId===fixture.assetPresetId&&reference.placementMode==='floor'&&!expectedShape
+    ?findAssetPreset(fixture.assetPresetId):undefined;
+  const defaultChairShapeMatch=Boolean(defaultChairPreset&&defaultChairPreset.kind==='chair'
+    &&fixture.kind===defaultChairPreset.kind&&fixture.manufacturer===defaultChairPreset.manufacturer
+    &&fixture.model===defaultChairPreset.model&&fixture.shapeKey===undefined);
+  const shapeMatch=reference?Boolean(expectedShape&&fixture.shapeKey===expectedShape||defaultChairShapeMatch):true;
   let shape:string|null=null;
   let shapeStatus:FixtureModelReferenceStatus['shapeStatus']='none';
   if(fixture.assetPresetId==='fujitsu-as-x404r2'&&fixture.shapeKey==='aircon-wall'){
@@ -112,6 +122,9 @@ export function inspectFixtureModelReference(fixture:Fixture,state:ModelState,co
     shape='旧汎用形状・専用形状への切替前';shapeStatus='legacy';
   } else if(expectedShape){
     shape=shapeMatch?'専用形状参照が一致':'専用形状参照が不一致';shapeStatus=shapeMatch?'matched':'mismatch';
+  }else if(defaultChairPreset){
+    shape=defaultChairShapeMatch?'既定の椅子形状参照が一致（専用形状指定なし）':'既定椅子の型番・種類・形状参照が不一致';
+    shapeStatus=defaultChairShapeMatch?'matched':'mismatch';
   }else if(reference){
     shape='対応する専用形状参照が未確認';shapeStatus='unknown';
   }

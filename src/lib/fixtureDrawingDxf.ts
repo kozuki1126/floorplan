@@ -34,8 +34,11 @@ export function buildEquipmentDrawingDxf(doc:FloorplanDocument,fixtureId:string)
   const layout:Record<View,{x:number;y:number;w:number;h:number}>={front:{x:0,y:0,w:W,h:H},top:{x:0,y:H+gap,w:W,h:D},right:{x:W+gap,y:0,w:D,h:H}};
   const out:string[]=[];
   const push=(...pairs:(string|number)[])=>out.push(...pairs.map(String));
+  // ACI 7 adapts to white/black CAD backgrounds. Meaning remains in the
+  // distinct layers and simple R12 line patterns, not a color cue alone.
+  // Do not add R2000 lineweight tags to this R12 model-space file.
   const layers:[string,number,string][]=[
-    ...views.flatMap(v=>[[`EQ_ENV_${v.toUpperCase()}`,7,'CONTINUOUS'],[`EQ_REF_${v.toUpperCase()}`,8,'EQ_REF'],[`EQ_NOM_${v.toUpperCase()}`,42,'EQ_NOM']] as [string,number,string][]),
+    ...views.flatMap(v=>[[`EQ_ENV_${v.toUpperCase()}`,7,'CONTINUOUS'],[`EQ_REF_${v.toUpperCase()}`,7,'EQ_REF'],[`EQ_NOM_${v.toUpperCase()}`,7,'EQ_NOM']] as [string,number,string][]),
     ['EQ_DIM',7,'CONTINUOUS'],['EQ_TEXT',7,'CONTINUOUS'],['EQ_INFO',7,'CONTINUOUS'],
   ];
   push(0,'SECTION',2,'HEADER',9,'$ACADVER',1,'AC1009',9,'$LUNITS',70,2,9,'$LUPREC',70,3,0,'ENDSEC');
@@ -82,7 +85,11 @@ export function buildEquipmentDrawingDxf(doc:FloorplanDocument,fixtureId:string)
   };
   const text=(layer:string,x:number,y:number,value:string,fields:Record<string,string>,align=false,angle=0)=>{
     if(!/^[ -~]+$/.test(value)||value.length>200)throw new Error('機器DXF注記を確認してください');
-    push(0,'TEXT',8,layer,10,num(x),20,num(y),30,0,40,num(th),1,value,50,angle);
+    // Increase native cap height only; preserve annotation anchors and all
+    // physical geometry. Existing row/dimension spacing uses original th.
+    // Quantize the original height before the tested display-only multiplier.
+    const height=Number(num(th))*(fields.ROLE==='dimension-label'?1.25:1.12);
+    push(0,'TEXT',8,layer,10,num(x),20,num(y),30,0,40,num(height),1,value,50,angle);
     if(align)push(72,1,11,num(x),21,num(y),31,0,73,0);
     xdata(fields);
   };

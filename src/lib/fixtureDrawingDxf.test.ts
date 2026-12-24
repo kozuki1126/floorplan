@@ -72,3 +72,20 @@ it('preserves Nocria, lateral and checkout local reference coordinates without o
  expect(shapes(b,'dimension-label').map(e=>v(e,1))).toEqual(['W 1700','D 450','H 1380']);
  expect(shapes(z,'dimension-label').map(e=>v(e,1))).toEqual(['W 954','D 419','H 1800']);
 });
+
+it('uses adaptive ACI 7 for reference/nominal layers and larger native labels without R2000 lineweights or topology changes',()=>{
+ const f:Fixture={...bs2,id:'meg-style',name:'MEG-066',kind:'custom',assetPresetId:'maruzen-meg066',shapeKey:'electric-griddle-countertop',width:.6,depth:.63,height:.4,placementMode:'surface'};
+ const src=buildEquipmentDrawingDxf(make([f]),f.id),all=entities(src);
+ for(const view of ['FRONT','TOP','RIGHT'])for(const kind of ['ENV','REF','NOM']){
+  const layerName=`EQ_${kind}_${view}`,linetype=kind==='ENV'?'CONTINUOUS':`EQ_${kind}`;
+  expect(src).toContain(`0\r\nLAYER\r\n2\r\n${layerName}\r\n70\r\n0\r\n62\r\n7\r\n6\r\n${linetype}`);
+ }
+ // 370 is the modern lineweight code, not an R12 layer attribute.
+ expect(src.split('\r\n').filter((_,i)=>i%2===0)).not.toContain('370');expect(src).not.toContain('$LWDISPLAY');
+ const base=Number(Math.min(630*.025,(600+630+189)/95).toFixed(6));
+ expect(shapes(all,'dimension-label').map(e=>Number(v(e,40)))).toEqual(Array(3).fill(Number((base*1.25).toFixed(6))));
+ expect(shapes(all,'view-label').map(e=>Number(v(e,40)))).toEqual(Array(3).fill(Number((base*1.12).toFixed(6))));
+ expect(extent(all.filter(t=>layer(t,'EQ_ENV_FRONT')))).toEqual({x:0,y:0,w:600,h:400});
+ expect(extent(all.filter(t=>layer(t,'EQ_NOM_FRONT')))).toEqual({x:0,y:0,w:600,h:300});
+ expect(all.filter(t=>v(t,8)?.startsWith('EQ_REF_'))).toHaveLength(72);
+});
