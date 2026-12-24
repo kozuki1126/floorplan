@@ -46,6 +46,8 @@ import kallaxUprightNearUrl from '../assets/builtin/ikea-kallax-20351884-white-u
 import kallaxUprightFarUrl from '../assets/builtin/ikea-kallax-20351884-white-upright-v0.1.0-far.glb?inline';
 import billyNearUrl from '../assets/builtin/ikea-billy-80-202-v0.1.1-near.glb?inline';
 import billyFarUrl from '../assets/builtin/ikea-billy-80-202-v0.1.1-far.glb?inline';
+import mod2NearUrl from '../assets/builtin/cimbali-mod2-empty-hopper-v0.1.1-near.glb?inline';
+import mod2FarUrl from '../assets/builtin/cimbali-mod2-empty-hopper-v0.1.1-far.glb?inline';
 import cimbaliM26NearUrl from '../assets/builtin/cimbali-m26dt2cptts-handle600-v0.1.2-near.glb?inline';
 import cimbaliM26FarUrl from '../assets/builtin/cimbali-m26dt2cptts-handle600-v0.1.2-far.glb?inline';
 import ssc05msdNearUrl from '../assets/builtin/maruzen-ssc05msd-fixed740625715-v0.1.2-near.glb?inline';
@@ -241,6 +243,8 @@ const records=Object.freeze([
   record('ikea-kallax-20351884-white-upright','far','KALLAX白縦置き（軽量・壁固定必須）',kallaxUprightFarUrl,'0.1.0'),
   record('ikea-billy-80-202','near','BILLY 白（組込・壁固定必須・固定未確認）',billyNearUrl,'0.1.1'),
   record('ikea-billy-80-202','far','BILLY 白（組込・軽量・壁固定必須）',billyFarUrl,'0.1.1'),
+  record('cimbali-mod2-empty-hopper','near','MOD-2（組込・空ホッパー・停止）',mod2NearUrl,'0.1.1'),
+  record('cimbali-mod2-empty-hopper','far','MOD-2（軽量・空ホッパー・停止）',mod2FarUrl,'0.1.1'),
   record('cimbali-m26dt2cptts-handle600','near','M26-DT/2CPT(TS) 固定参考（組込・停止）',cimbaliM26NearUrl,'0.1.2'),
   record('cimbali-m26dt2cptts-handle600','far','M26-DT/2CPT(TS) 固定参考（軽量・停止）',cimbaliM26FarUrl,'0.1.2'),
   record('maruzen-ssc05msd-fixed740625715','near','SSC-05MSD 図面固定部品参考（組込・閉扉停止）',ssc05msdNearUrl,'0.1.2'),

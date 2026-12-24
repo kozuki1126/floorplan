@@ -2241,3 +2241,14 @@ it('BK-W62K open wall reference only valid authored host and mandatory warning e
  const edited=buildPlanSvg(floorplan({walls:[wall],fixtures:[{...hosted,depth:.279}],zones:[]}));
  expect(edited).toContain('data-bkw62k-reference-status="needs-review"');expect(edited).toContain('data-reference-fl-base-mm="300.5"');expect(edited).not.toContain('fixture-bkw62k-guard-reference');
 });
+
+it('MOD-2 exact complete support and empty hopper projection, edited authored FL but no native details',()=>{
+ const f:Fixture={...fixture,id:'mod2',name:'MOD-2',kind:'custom',manufacturer:'ラ・チンバリ',model:'MOD-2 (MAGNUM ON DEMAND)',assetPresetId:'cimbali-mod2-empty-hopper',shapeKey:'coffee-grinder-empty-hopper-static',width:.215,depth:.405,height:.625,placementMode:'surface',supportFixtureId:'host',x:1,y:1,rotation:0,phase:'new'};
+ const h:Fixture={...f,id:'host',name:'Host',kind:'counter',shapeKey:'worktable-open',assetPresetId:undefined,placementMode:'floor',supportFixtureId:undefined,width:1.4,depth:1.2,height:.8005,x:.7,y:.7};
+ const d=floorplan({fixtures:[h,f],zones:[]}),before=JSON.stringify(d),svg=buildPlanSvg(d);
+ expect(svg).toContain('data-mod2-reference-status="valid"');expect(svg).toContain('data-mod2-empty-hopper="yes"');expect(svg).toContain('data-mod2-reference-fl-top-mm="1425.5"');expect(svg).toContain('data-reference-fl-base-mm="800.5"');expect(JSON.stringify(d)).toBe(before);
+ const edited=buildPlanSvg(floorplan({fixtures:[h,{...f,height:.624}],zones:[]}));expect(edited).toContain('data-mod2-reference-status="needs-review"');expect(edited).toContain('data-mod2-reference-fl-top-mm="1424.5"');expect(edited).not.toContain('fixture-mod2-hopper-reference');
+ for(const bad of [[{...h,x:1,width:.2},f],[h,{...f,supportFixtureId:undefined}],[h,{...h},f]]){
+  const t=buildPlanSvg(floorplan({fixtures:bad,zones:[]}));expect(t).toContain('data-mod2-reference-status="needs-review"');expect(t).not.toContain('data-mod2-reference-fl-top-mm');expect(t).not.toContain('data-reference-fl-base-mm');
+ }
+});

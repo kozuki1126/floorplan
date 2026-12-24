@@ -10266,3 +10266,57 @@ describe('BK-W62K static open unoccupied exact wall native admission',()=>{
  });
 });
 
+
+describe('MOD-2 empty hopper strict grounded static reference',()=>{
+ const preset='cimbali-mod2-empty-hopper',project=createDefaultProject('retail'),levels:Level[]=[{id:'active',name:'Upper',elevation:4.0005,height:3.2,locked:false}];
+ const desk:Fixture={...createFixture('table2',2,2,'active'),id:'mod2-desk',x:1,y:1,width:1.2,depth:1.,height:.8005,rotation:0,placementMode:'floor'};
+ const fixture:Fixture={...createFixture('custom',2,2,'active'),id:'mod2',name:'MOD-2',x:1.2,y:1.2,width:.215,depth:.405,height:.625,rotation:0,placementMode:'surface',supportFixtureId:desk.id,shapeKey:'coffee-grinder-empty-hopper-static',assetPresetId:preset,manufacturer:'ラ・チンバリ',model:'MOD-2 (MAGNUM ON DEMAND)',fixtureTypeId:'type-mod2'};
+ const near=()=>builtinAssetForPreset(preset,'near','0.1.1')!;
+ const type=():FixtureTypeDefinition=>({id:'type-mod2',name:'MOD-2 static OFF',width:.215,depth:.405,height:.625,assetModelId:near().id,frontClearance:0,sideClearance:0,utilities:[]});
+ const badFixtures:Partial<Fixture>[]=[{assetPresetId:'cimbali-m26dt2cptts-handle600'},{shapeKey:'espresso-two-group-static'},{manufacturer:'other'},{model:'spoof'},{kind:'chair'},{width:.2155},{depth:.404},{height:.6245},{placementMode:undefined},{placementMode:'floor'},{supportFixtureId:undefined},{hostWallId:'fake'},{phase:'demolish'},{x:5},{levelId:'other'}];
+ const badDesks:Fixture[][]=[[],[{...desk,levelId:'other'}],[{...desk,height:undefined}],[{...desk,phase:'demolish'}],[{...desk,depth:.35}],[desk,{...desk}]];
+ it('admits exact whole projected grounded support only, prior generic identity not migrated',()=>{
+  expect(fastBuiltinFixtureImportRequests([fixture,desk],[type()],[near()],'active')[0]?.asset?.storageKey).toBe(builtinAssetForPreset(preset,'far','0.1.1')?.storageKey);
+  for(const patch of badFixtures)expect(fastBuiltinFixtureImportRequests([{...fixture,...patch},desk],[type()],[near()],'active')).toEqual([]);
+  for(const supports of badDesks)expect(fastBuiltinFixtureImportRequests([fixture,...supports],[type()],[near()],'active')).toEqual([]);
+  const old:Fixture={...fixture,assetPresetId:'legacy-custom',shapeKey:'cabinet-solid'};expect(fastBuiltinFixtureImportRequests([old,desk],[type()],[near()],'active')).toEqual([]);
+ });
+ it('authenticates exact three opaque and one tinted double-sided hopper; counts both draw passes and retains fractional FL',async()=>{
+  for(const [lod,tri,bytes,sha]of [['near',1360,42216,'fbb424b1616f3791139e88cbf87082f62210ef5f714ee6fddfbed1ec746eea6c'],['far',390,16704,'2210ea9154d60fd2095642086d00dcbecac200b7cdc21f926267cac82b5959c8']]as const){
+   const asset=builtinAssetForPreset(preset,lod,'0.1.1')!,buf=await(await getBuiltinAssetBlob(asset.storageKey))!.arrayBuffer();expect(buf.byteLength).toBe(bytes);expect((await authenticateVerifiedNativeAsset(buf))?.sha256).toBe(sha);
+   const source=await parseImportedGltfBuffer(buf);
+   for(const patch of badFixtures){const changed={...fixture,...patch};expect(()=>createImportedFixtureRoot(source,changed,type(),asset,project,levels,[changed,desk],[])).toThrow('MOD-2');}
+   for(const supports of badDesks)expect(()=>createImportedFixtureRoot(source,fixture,type(),asset,project,levels,[fixture,...supports],[])).toThrow('MOD-2');
+   const imported=createImportedFixtureRoot(source,fixture,type(),asset,project,levels,[fixture,desk],[]);
+   expect(imported.userData).toMatchObject({importedAssetSurfaceSupportVerified:true,importedAssetSurfaceSupportId:desk.id,importedAssetDeviceState:'off',importedAssetPlacementBaseElevationMm:800.5,importedAssetWorldBaseElevationMm:4801,importedAssetUniformScaleMicrounits:1000000,importedAssetRenderedTriangleCount:tri,importedAssetFittedSizeMm:{width:215,depth:405,height:625},importedAssetSourceBoundsMm:{minX:-107.5,minY:0,minZ:-202.5,maxX:107.5,maxY:625,maxZ:202.5},importedAssetHopperState:'empty-closed-static',importedAssetReferenceHopperDiameterMm:190,importedAssetReferenceHopperHeightMm:200,importedAssetReferenceTrayTopFLMm:50,importedAssetReferenceFixedReceiverHeightMm:125,importedAssetInternalMechanismStatus:'not-modeled',importedAssetSupportLoadStatus:'unverified',importedAssetSupportSurfaceStatus:'excluded-reference-only'});
+   const world=new THREE.Box3().setFromObject(imported);expect(world.min.y).toBeCloseTo(4.801,6);expect(world.max.y).toBeCloseTo(5.426,6);
+   const meshes:THREE.Mesh[]=[];imported.traverse(o=>{expect(o).not.toBeInstanceOf(THREE.Light);if(o instanceof THREE.Mesh)meshes.push(o);});expect(meshes).toHaveLength(4);
+   const hopper=meshes.find(m=>(m.material as THREE.Material).name==='Tinted transparent empty hopper shell')!;
+   const checkHopper=(material:THREE.MeshStandardMaterial)=>{expect(material).toBeInstanceOf(THREE.MeshStandardMaterial);expect(material.transparent).toBe(true);expect(material.opacity).toBeCloseTo(.22,6);expect(material.side).toBe(THREE.DoubleSide);expect(material.forceSinglePass).toBe(false);expect(material.depthWrite).toBe(false);expect(material.depthTest).toBe(true);expect(material.emissive.getHex()).toBe(0);expect(material.vertexColors).toBe(false);};
+   checkHopper(hopper.material as THREE.MeshStandardMaterial);expect(hopper.castShadow).toBe(false);expect(hopper.receiveShadow).toBe(false);
+   for(const m of meshes){expect(m.geometry.getAttribute('color')).toBeUndefined();expect((m.material as THREE.MeshStandardMaterial).emissive.getHex()).toBe(0);if(m!==hopper){expect((m.material as THREE.MeshStandardMaterial).transparent).toBe(false);expect((m.material as THREE.MeshStandardMaterial).opacity).toBe(1);}}
+   if(lod==='far'){
+    const mat=hopper.material as THREE.MeshStandardMaterial;mat.opacity=.24;expect(()=>prepareFastBuiltinPreview(imported)).toThrow('MOD-2 exact double-sided transparent hopper');mat.opacity=.22;
+    mat.forceSinglePass=true;expect(()=>prepareFastBuiltinPreview(imported)).toThrow('MOD-2 exact double-sided transparent hopper');mat.forceSinglePass=false;
+    prepareFastBuiltinPreview(imported);expect(imported.userData).toMatchObject({fastBuiltinDraws:5,fastBuiltinRenderTriangles:454,fastBuiltinTransparentMeshes:1});checkHopper(hopper.material as THREE.MeshStandardMaterial);
+    for(const m of meshes.filter(m=>m!==hopper)){expect(m.material).toBeInstanceOf(THREE.MeshLambertMaterial);expect((m.material as THREE.MeshLambertMaterial).emissive.getHex()).toBe(0);}
+   }else{
+    const staged=createGlbExportStaging(imported,createLevelPresentationState());let count=0;staged.root.traverse(o=>{if(o instanceof THREE.Mesh&&(o.material as THREE.Material).name==='Tinted transparent empty hopper shell'){checkHopper(o.material as THREE.MeshStandardMaterial);count++;}});expect(count).toBe(1);staged.dispose();
+    const modelRoot=new THREE.Group(),level=levelRoot('active',4.0005);
+    for(const f of [fixture,desk]){const proxy=new THREE.Group();proxy.name='Fixture_Proxy_'+f.id;proxy.userData={selectableType:'fixture',selectableId:f.id};proxy.add(new THREE.Mesh(new THREE.BoxGeometry(f.width,f.height??1,f.depth),new THREE.MeshBasicMaterial()));level.add(proxy);}
+    modelRoot.add(level,imported);const raised={...desk,height:.9015},moved={...fixture,x:1.25,rotation:10};
+    expect(updateRetainedFixtureTransforms(modelRoot,[moved,raised],project,levels,[])).toBe(true);expect(imported.userData.importedAssetPlacementBaseElevationMm).toBe(901.5);expect(imported.userData.importedAssetWorldBaseElevationMm).toBe(4902);expect(imported.userData.importedAssetSurfaceSupportId).toBe(desk.id);expect(imported.userData.importedAssetSourceBoundsMm).toMatchObject({minX:-107.5,maxX:107.5,minZ:-202.5,maxZ:202.5});
+    expect(updateRetainedFixtureTransforms(modelRoot,[{...moved,x:5},raised],project,levels,[])).toBe(false);expect(updateRetainedFixtureTransforms(modelRoot,[moved,{...raised,depth:.35}],project,levels,[])).toBe(false);expect(updateRetainedFixtureTransforms(modelRoot,[{...moved,model:'spoof'},raised],project,levels,[])).toBe(false);
+    modelRoot.remove(imported);disposeTree(modelRoot);
+   }
+   disposeTree(imported);disposeTree(source);
+  }
+ });
+ it('invalid dedicated static box only in detailed/export, no fake hopper or operation',()=>{
+  const cases:Fixture[]=[{...fixture,supportFixtureId:undefined},{...fixture,x:5},{...fixture,depth:.404},{...fixture,manufacturer:'unknown'},{...fixture,assetPresetId:'other'}];
+  for(const value of cases){
+   const model=new THREE.Group(),helper=new THREE.Group();buildStackedStoreModel(model,helper,project,levels,'active',[],[value,desk],[],[],[],[],DEFAULT_MATERIALS,{...DEFAULT_VIEW_SETTINGS,showShadows:false},'detailed',1,()=>new THREE.MeshStandardMaterial({color:'#ffffff'}));
+   const check=(root:THREE.Group)=>{const node=root.getObjectByName('Fixture_MOD-2')!;expect(node).toBeTruthy();expect(node.userData.selectableId).toBe(value.id);const meshes:THREE.Mesh[]=[];node.traverse(o=>{expect(o).not.toBeInstanceOf(THREE.Light);if(o instanceof THREE.Mesh)meshes.push(o);});expect(meshes).toHaveLength(1);expect((meshes[0].material as THREE.MeshStandardMaterial).emissive.getHex()).toBe(0);expect((meshes[0].material as THREE.MeshStandardMaterial).transparent).toBe(false);const size=new THREE.Box3().setFromObject(node).getSize(new THREE.Vector3());expect(size.x).toBeCloseTo(value.width,6);expect(size.y).toBeCloseTo(value.height!,6);expect(size.z).toBeCloseTo(value.depth,6);};check(model);const staged=createGlbExportStaging(model,createLevelPresentationState());check(staged.root);staged.dispose();disposeTree(model);disposeTree(helper);
+  }
+ });
+});

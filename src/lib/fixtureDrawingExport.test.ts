@@ -308,3 +308,10 @@ it('BK-W62K 50 native open local reference paths, no closed geometry',()=>{
  const d=makeDocument(createDefaultProject('retail'),[],[f,{...f,id:'legacy',assetPresetId:undefined,shapeKey:undefined,model:'generic'}],[]);
  const split=splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,f.id));expect(split.labels.map(v=>v.text)).toEqual(['W 286','H 676','D 280']);expect(split.shapes.filter(x=>x.kind==='rect'&&x.strokeWidth===.45).map(x=>[x.w,x.h])).toEqual([[28.6,28],[28.6,67.6],[28,67.6]]);expect(split.shapes).toHaveLength(50);expect(splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,'legacy')).shapes).toHaveLength(24);
 });
+
+it('MOD-2 51 native static reference paths and true W/D/H, no support means24',()=>{
+ const f:Fixture={...fixture,id:'mod2',name:'MOD-2',kind:'custom',manufacturer:'ラ・チンバリ',model:'MOD-2 (MAGNUM ON DEMAND)',assetPresetId:'cimbali-mod2-empty-hopper',shapeKey:'coffee-grinder-empty-hopper-static',width:.215,depth:.405,height:.625,placementMode:'surface',supportFixtureId:'host',x:1,y:1,rotation:0};
+ const h:Fixture={...f,id:'host',name:'Host',kind:'counter',shapeKey:'worktable-open',assetPresetId:undefined,placementMode:'floor',supportFixtureId:undefined,width:1.4,depth:1.2,height:.8005,x:.7,y:.7};
+ const d=makeDocument(createDefaultProject('retail'),[],[h,f,{...f,id:'missing',supportFixtureId:'absent'}],[]);
+ const split=splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,f.id));expect(split.labels.map(v=>v.text)).toEqual(['W 215','H 625','D 405']);expect(split.shapes.filter(x=>x.kind==='rect'&&x.strokeWidth===.45).map(x=>[x.w,x.h])).toEqual([[21.5,40.5],[21.5,62.5],[40.5,62.5]]);expect(split.shapes).toHaveLength(51);expect(splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,'missing')).shapes).toHaveLength(24);
+});

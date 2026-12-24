@@ -4,7 +4,7 @@ import { findAssetPreset, mm } from '../data/fixtureAssets';
 import { obstacleKindLabel } from '../data/obstacles';
 import type { Ceiling, Fixture, FixtureKind, FixtureTypeDefinition, Level, MaterialDefinition, Obstacle, Opening, Point, StoreProject, ValidationIssue, ValidationResult, VerticalConnection, Wall, Zone, ZoneKind } from '../types';
 import { convexPolygonsOverlap, fixtureBounds, fixturePolygon, orientedFixtureFront, overlapArea, pointToPolygonBoundaryDistance, polygonBounds, polygonDistance, polygonInsidePolygon, polygonInsideProjectFootprint, polygonIntersectionArea, projectFootprintBoundaryRings, rectContains, rectInsidePolygon, rectInsideProjectFootprint, rectsOverlap, shellArea, zoneArea, zonePolygon } from './geometry';
-import { isBkw62kOpenReference, hasValidBkw62kWallReference, byfpVisibleNominal, hasValidDirectCeilingReferenceHost, isByfpVisibleReference, hasGroundedSsc05msdReference, isSsc05msdReference, hasGroundedCimbaliM26Reference, isCimbaliM26Reference, isKallaxUprightReference, ceilingFootprint2D, fixtureHeight, fixturePlacementBaseElevation, fixturePlacementMode, isSupportFixture, isValidFixtureSupport } from './fixturePlacement';
+import { isBkw62kOpenReference, hasValidBkw62kWallReference, byfpVisibleNominal, hasValidDirectCeilingReferenceHost, isByfpVisibleReference, hasGroundedSsc05msdReference, isSsc05msdReference, hasGroundedCimbaliM26Reference, isCimbaliM26Reference, hasGroundedMod2Reference, isMod2Reference, isKallaxUprightReference, ceilingFootprint2D, fixtureHeight, fixturePlacementBaseElevation, fixturePlacementMode, isSupportFixture, isValidFixtureSupport } from './fixturePlacement';
 import { analyzeDesign, scopeAnalysisInput, type AnalysisInput, type AnalysisScopeInfo } from './analysis';
 import { levelHeight } from './levels';
 import { customerSeatCapacity } from './seating';
@@ -475,6 +475,10 @@ export function validate(
     if(isSsc05msdReference(fixture)&&fixture.phase!=='demolish'&&!hasGroundedSsc05msdReference(fixture,fixtures)){
       issues.push({severity:'warn',message:`卓上機器「${fixture.name}」の全外形の支持面が未確認です（FL未確認・仮表示）。同一階の既知高支持面、外形包含、支持参照を確認してください`,
         levelId:fixture.levelId,targetId:fixture.id,targetType:'fixture',category:'equipment',ruleId:'equipment.ssc.surface-host-unconfirmed'});
+    }
+    // MOD-2 exact nominal identity is separate from a grounded geometric whole-envelope support.
+    if(isMod2Reference(fixture)&&fixture.phase!=='demolish'&&!hasGroundedMod2Reference(fixture,fixtures)){
+      issues.push({severity:'warn',message:`卓上機器「${fixture.name}」の全外形の支持面が未確認です（FL未確認・仮表示）。同一階の既知高支持面、外形包含、支持参照を確認してください`,levelId:fixture.levelId,targetId:fixture.id,targetType:'fixture',category:'equipment',ruleId:'equipment.mod2.surface-host-unconfirmed'});
     }
     // Cimbali full-envelope support is geometric and independent of exact nominal model identity.
     if(isCimbaliM26Reference(fixture)&&fixture.phase!=='demolish'&&!hasGroundedCimbaliM26Reference(fixture,fixtures)){

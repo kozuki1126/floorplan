@@ -1772,3 +1772,16 @@ it('BK-W62K explicit authored wall base only, source seat450 independent of actu
  const svg=await (await svgBlob(d)).text();expect(svg).toContain('data-bkw62k-reference-status="valid"');expect(svg).toContain('data-bkw62k-reference-status="needs-review"');expect(svg).toContain('BK-W62K: 壁固定・補強必須・未確認');
  const raw=await dxfBlob(d).text();expect(raw).toContain('BKW62K_SEAT_FL_SOURCE_MM=450');expect(raw).toContain('BKW62K_REINFORCEMENT=REQUIRED');expect(raw).toContain('BKW62K_ACTUAL_SEAT_FL=UNVERIFIED');expect(summaryMarkdown(d,{issues:[],score:100})).toContain('286×280×676mm（壁固定・補強必須・未確認／座面FL450資料のみ）');expect(JSON.stringify(d)).toBe(before);
 });
+
+it('MOD-2 strict complete grounded support and precise authored FL, invalid no FL and old generic unaffected',async()=>{
+ const d=makeDocument(createDefaultProject('retail'),[],[],[]),level=d.levels[0]!;
+ const f:Fixture={id:'mod2',name:'MOD-2',kind:'custom',manufacturer:'ラ・チンバリ',model:'MOD-2 (MAGNUM ON DEMAND)',assetPresetId:'cimbali-mod2-empty-hopper',shapeKey:'coffee-grinder-empty-hopper-static',width:.215,depth:.405,height:.625,placementMode:'surface',supportFixtureId:'host',levelId:level.id,x:1,y:1,rotation:0,color:'#eee',locked:false};
+ const h:Fixture={...f,id:'host',name:'Host',kind:'counter',shapeKey:'worktable-open',assetPresetId:undefined,placementMode:'floor',supportFixtureId:undefined,width:1.4,depth:1.2,height:.8005,x:.7,y:.7};
+ d.fixtures=[h,f,{...f,id:'edited',height:.624},{...f,id:'edge',x:2.05},{...f,id:'missing',supportFixtureId:'absent'},{...f,id:'legacy',assetPresetId:undefined,shapeKey:undefined,model:'generic'}];const before=JSON.stringify(d),a=equipmentScheduleEntries(d);
+ expect(a[1]!.lines[5]).toContain('FL+800.5mm（参考下端）');expect(a[1]!.lines[5]).toContain('FL+1425.5mm（参考上端）');expect(a[1]!.lines[5]).toContain('空ホッパー');expect(a[1]!.mountNeedsReview).toBe(false);expect(a[2]!.lines[5]).toContain('FL+1424.5mm（参考上端）');expect(a[2]!.mountNeedsReview).toBe(true);
+ for(const e of a.slice(3,5)){expect(e.mountNeedsReview).toBe(true);expect(e.lines[5]).not.toContain('FL+');}expect(a[5]!.lines[5]).not.toContain('空ホッパー');
+ const csv=(await fixturesCsvBlob(d).text()).replace(/^\uFEFF/,'').split('\r\n').map(l=>l.split(','));const i=(name:string)=>csv[0]!.indexOf(name);
+ expect(csv[2]![i('FL下端参考(mm)')]).toBe('800.5');expect(csv[3]![i('FL下端参考(mm)')]).toBe('800.5');expect(csv[4]![i('FL下端参考(mm)')]).toBe('');expect(csv[5]![i('FL下端参考(mm)')]).toBe('');
+ const svg=await (await svgBlob(d)).text();expect(svg).toContain('data-mod2-reference-status="valid"');expect(svg).toContain('data-mod2-reference-status="needs-review"');
+ const raw=await dxfBlob(d).text();expect(raw).toContain('MOD2_HOPPER_DIA_MM=190');expect(raw).toContain('MOD2_FL_TOP_MM=1425.5');expect(raw).toContain('MOD2_FL_TOP_MM=1424.5');expect(raw).toContain('MOD2_FL_TOP_MM=UNKNOWN');expect(summaryMarkdown(d,{issues:[],score:100})).toContain('215×405×625mm（空ホッパー・作動／荷重未確認）');expect(JSON.stringify(d)).toBe(before);
+});

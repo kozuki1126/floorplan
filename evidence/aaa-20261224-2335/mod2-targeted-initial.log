@@ -1,0 +1,22 @@
+
+ RUN  v4.1.10 /workspace/scratch/ccdb7c42ce26/mod2-core-scratch
+
+ ❯ src/components/ThreePreview.test.ts (415 tests | 1 failed) 28230ms
+     × invalid dedicated static box only in detailed/export, no fake hopper or operation 84ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/ThreePreview.test.ts > MOD-2 empty hopper strict grounded static reference > invalid dedicated static box only in detailed/export, no fake hopper or operation
+TypeError: Cannot read properties of undefined (reading 'traverse')
+ ❯ check src/components/ThreePreview.test.ts:10319:120
+
+ ❯ src/components/ThreePreview.test.ts:10319:626
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 12 passed (13)
+      Tests  1 failed | 1279 passed (1280)
+   Start at  23:19:04
+   Duration  74.66s (transform 13.66s, setup 0ms, import 26.99s, tests 43.42s, environment 2ms)
+

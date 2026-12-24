@@ -45,6 +45,7 @@ const jcmc310 = { presetId: 'jcm-jcmc310-closed', revision: '0.1.2', dimensionsM
 const basketStand = { presetId: 'storeexpress-61-778-61-2-black-net-basket-three-tier', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 320, depth: 345, height: 900 }), placementMode: 'floor' as const };
 const kallaxUpright = { presetId: 'ikea-kallax-20351884-white-upright', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 765, depth: 390, height: 1465 }), placementMode: 'floor' as const };
 const billy = { presetId: 'ikea-billy-80-202', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 800, depth: 280, height: 2020 }), placementMode: 'floor' as const };
+const mod2 = { presetId: 'cimbali-mod2-empty-hopper', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 215, depth: 405, height: 625 }), placementMode: 'surface' as const };
 const cimbaliM26 = { presetId: 'cimbali-m26dt2cptts-handle600', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 604, depth: 600, height: 558 }), placementMode: 'surface' as const };
 const ssc05msd = { presetId: 'maruzen-ssc05msd-fixed740625715', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 740, depth: 625, height: 715 }), placementMode: 'surface' as const };
 const ssu1 = { presetId: 'toshibatec-ssu1-156-20deg', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 237, depth: 200, height: 657.5 }), placementMode: 'surface' as const };
@@ -179,6 +180,9 @@ const VERIFIED_NATIVE_ASSETS: readonly VerifiedNativeAsset[] = Object.freeze([
   Object.freeze({ ...common, ...billy, lod: 'near' as const, byteLength: 99820, sha256: '67f8b22806f2d2907e3d4c1c7594a4f14dfc5025f8c5f6adc9d20cb68cf8abf0' }),
   Object.freeze({ ...common, ...billy, lod: 'mid' as const, byteLength: 46272, sha256: '9fc330790fb1ffc1e8485a2b87e53c5013b8a49fbd25d6729ba7d180044f91c1' }),
   Object.freeze({ ...common, ...billy, lod: 'far' as const, byteLength: 12088, sha256: '5fe2d149ce854fa0962494366b3725007ff5005a4e4f09e5a0e7fccf2e8ff1c1' }),
+  Object.freeze({ ...common, ...mod2, lod: 'near' as const, byteLength: 42216, sha256: 'fbb424b1616f3791139e88cbf87082f62210ef5f714ee6fddfbed1ec746eea6c' }),
+  Object.freeze({ ...common, ...mod2, lod: 'mid' as const, byteLength: 26080, sha256: '8e796932edee529d128d55f03f3c035729a4f504fb05a38afa91fd65f4a1485d' }),
+  Object.freeze({ ...common, ...mod2, lod: 'far' as const, byteLength: 16704, sha256: '2210ea9154d60fd2095642086d00dcbecac200b7cdc21f926267cac82b5959c8' }),
   Object.freeze({ ...common, ...cimbaliM26, lod: 'near' as const, byteLength: 210868, sha256: 'e3951d04a35c65b464307e0a2420a4f4b40f4263fdd95371024453b9540152c1' }),
   Object.freeze({ ...common, ...cimbaliM26, lod: 'mid' as const, byteLength: 150144, sha256: '25d3221de7cfbdc856e71f2606b3fe64f90328a27bff390a4695b66e77534874' }),
   Object.freeze({ ...common, ...cimbaliM26, lod: 'far' as const, byteLength: 33532, sha256: '29fc70057ac2dd671ddd3274b055709894ab5f7e8ddcf7070e0ce9024e058cf2' }),

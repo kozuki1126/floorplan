@@ -1,0 +1,182 @@
+{
+  "assetId": "cimbali-mod2-empty-hopper",
+  "revision": "0.1.1",
+  "shapeKey": "coffee-grinder-empty-hopper-static",
+  "maker": "ラ・チンバリ",
+  "model": "MOD-2 (MAGNUM ON DEMAND)",
+  "nominalMm": [
+    215,
+    405,
+    625
+  ],
+  "placementMode": "surface",
+  "supportSurface": false,
+  "fidelity": {
+    "appearance": "Static OFF silver commercial espresso grinder, empty tinted transparent hopper and closed lid; dark base with true tray recess, static front control and fork. Independent appearance, no blades/operation/installation/load certification."
+  },
+  "qaTargets": {
+    "lodTriangles": {
+      "near": 12000,
+      "mid": 3000,
+      "far": 500
+    }
+  },
+  "sourceFacts": {
+    "assetId": "cimbali-mod2-empty-hopper",
+    "shapeKey": "coffee-grinder-empty-hopper-static",
+    "maker": "ラ・チンバリ",
+    "model": "MOD-2 (MAGNUM ON DEMAND)",
+    "nominalMm": [
+      215,
+      405,
+      625
+    ],
+    "placementMode": "surface",
+    "supportSurface": false,
+    "sources": [
+      {
+        "url": "https://www.fmi.co.jp/app/wp-content/uploads/2024/01/RRL-117E_MOD-2.pdf",
+        "facts": "FMI exact approval drawing RRL-117E 2021-12-13, directly visually reviewed. Overall W215 D405 H625. Vertical subdivision lower352, collar73, closed hopper200 (FL425..625). Hopper external phi190. Tray top dimension W160, front reference180 (see side view). Drawing gives detachable receiver fork adjustment height125–140 above tray top FL50; select static lowest displayed reference125, no moving or load claim. Four rubber feet phi22, side reference 150+195+60=405 and front reference spacing140; independently model 4 foot contacts without asserting manufacturer physical loading. Cord and separate tools excluded. Static aluminum body and visible stainless fork, plastic hopper/tray/cover; no source media copied."
+      },
+      {
+        "url": "https://www.fmi.co.jp/app/wp-content/uploads/2024/01/manual_MOD-2.pdf",
+        "facts": "Official exact MOD-2 manual dimensions and external parts: transparent hopper and lid, tray, fork and housing; separate tamper excluded. No mechanism, settings, blade, operation or internal assembly modeled."
+      },
+      {
+        "url": "https://www.fmi.co.jp/app/wp-content/uploads/2023/12/202309_cimbali_catalog.pdf#page=12",
+        "facts": "Official catalogue exact MOD-2 current model dimensions, silver housing with dark control/trim and visible tinted hopper. Source photo not copied."
+      },
+      {
+        "url": "https://store.shopping.yahoo.co.jp/prokaden/cimbali-mod2.html",
+        "facts": "Secondary exact model photo visually reviewed: curved/tapered silver body, black bezel and display above front fork recess, dark oval tray and black lid, tinted clear hopper. For appearance corroboration only, official approval drawing authoritative for nominal dimensions. No beans or source photo content reproduced."
+      }
+    ],
+    "sourceReferences": {
+      "hopperDiameterMm": 190,
+      "hopperHeightMm": 200,
+      "collarHeightMm": 73,
+      "bodyHeightMm": 352,
+      "trayTopFLMm": 50,
+      "trayWidthMm": 160,
+      "trayForwardReferenceMm": 180,
+      "receiverHeightAboveTrayMm": [
+        125,
+        140
+      ],
+      "fixedReferenceReceiverHeightMm": 125,
+      "footDiameterMm": 22,
+      "footReferencePitchMm": [
+        140,
+        195
+      ],
+      "footSideReferenceFromFrontMm": 150,
+      "footRearReferenceMm": 60
+    },
+    "limits": "Empty hopper and closed lid static reference; transparent tinted shell true geometry independent approximation, no beans or hidden grinder mechanism, no blades, no power/heat/control operation, dose, load, hygiene, installation, clearance or electrical certification. Whole nominal projected rectangle for conservative surface placement, no upper support. No copying of source media, labels, logos. Source dimensioned exterior/reference dimensions distinguish from independently approximated local component contours."
+  },
+  "additionalArchiveProofs": {
+    "source-facts.json": "7b5d0faaf9550df03919a0667a28e9b8b2ef34ee2e92868bd929ab4fc1e6e5ae",
+    "validation.json": "e06f77e90013b696bfadfd4f57410554f8a77b72f0c6fee2e5cbe63e3e66f19e",
+    "strict-validation.json": "be1a0b96b7e58ac6fe916dbb7cf5a33f770acdec2f5ff9e67a5716fffb394e92",
+    "geometry-validation.json": "ac54cb3005c4839aff084d8016ce90a080b63f64311198ad731e784ac1a6f69f",
+    "outer-plane-overlap.json": "62fb37cb7343c3ac776c8adbe9f56b484b4626ac996192644d85b7ae69353053",
+    "review-four.jpg": "35583b34eae0937fb6288187c7faf4bd4cc7904b3d348b2d175f346bf50854b4",
+    "visual-review.json": "c38746e011a5f69b49b248115282c070aca1aa93a3459b3c62b82d20e5921693"
+  },
+  "dimensionsMm": {
+    "width": 215,
+    "depth": 405,
+    "height": 625
+  },
+  "manufacturer": "ラ・チンバリ",
+  "presetManufacturer": "ラ・チンバリ",
+  "catalogContract": {
+    "presetId": "cimbali-mod2-empty-hopper",
+    "kind": "custom",
+    "category": "kitchen",
+    "shapeKey": "coffee-grinder-empty-hopper-static",
+    "placementMode": "surface",
+    "nominalEnvelopeMm": [
+      215,
+      405,
+      625
+    ],
+    "conservativeSupportFootprintMm": [
+      215,
+      405
+    ],
+    "terminalGroundedSupportRequired": true,
+    "upperSupport": false,
+    "supportSurface": false,
+    "ownSurfaceSupport": false,
+    "sourceHopperDiaHeightMm": [
+      190,
+      200
+    ],
+    "sourceHopperLocalZMm": [
+      425,
+      625
+    ],
+    "sourceBodyCollarMm": [
+      352,
+      73
+    ],
+    "sourceTrayHeightWidthMm": [
+      50,
+      160
+    ],
+    "sourceForkAdjustmentReferenceMm": [
+      125,
+      140
+    ],
+    "staticForkReferenceMm": 175,
+    "emptyHopper": true,
+    "hopperOpacityReference": 0.22,
+    "operationCertified": false,
+    "legacyGenericUnchanged": true
+  },
+  "sourceArchive": {
+    "path": "assets/pilots/cimbali-mod2-empty-hopper-v0.1.1-candidate.zip",
+    "bytes": 355145,
+    "sha256": "cdf9ebd18feb54169a092869aed4ff56196ee356df005578f1d91f56ca38cdc1",
+    "revision": "0.1.1"
+  },
+  "release": "not released",
+  "runtimeEvidence": {
+    "sourceManifestBeforeAfterSha256": "b98af81947289a121f497e94f06971d33a04bb798e543b36601e85bc386e9dcf",
+    "snapshotIndexSha256": "e772cd9364574e92655d291560161a30ab38efd98ffc16e7581f27958a93178c",
+    "suiteSummary": "161 files / 2440 tests / 0 failures; doc links167/0; 96.98s; TS/Vite pass. Isolated initial1279/1280 new test incorrect fixture group name, corrected focused3/3 with explicit selectable ID; no production changes.",
+    "renderer": {
+      "isoRaw": "25/25; exact RFT native2 aggregate Far932 submitted/9draw/52712B/1 transparent; GL0; actual deck799.9999523mm, four foot gap +0.0000477mm, 9 entire footprint probes; target FL800–1425",
+      "fullRaw": "26/26; corrected budget-valid native12, 4946 submitted/42draw/321296B/2 transparent; GL0 JSON exact; prior M26/POS/SSC/DAIKIN/JCMC/Wagon/Basket/BYFP/MIC metadata",
+      "invalidRaw": "5/5; native0, four exact inert new boxes with no emission/light, old generic4draw preserved, missing/off-support refs absent",
+      "pairedRaw": "52/52 (26 each), native3 aggregate1386/14/2 transparent GL0 JSON exact, two nonoverlap footprints gap345mm on same RFT, each exact FL800 and all feet/probes, .22 BLEND DoubleSide one shell each; no optical certification",
+      "isoRawGlbSha256": "8eb7a5557e72aee24287555dc5a71c424bff50a33ce6c44fb2dab1106a1d63c3",
+      "fullRawGlbSha256": "defbc856cd9ec601a83c43b6927712f2176fab847737ca300224ced2e5e0107a",
+      "invalidRawGlbSha256": "bb571327673c04678b10238781cb1c83a4d851b7a762682652d93855a4878afc",
+      "pairedRawGlbSha256": "e94c036fc75618154495d53a1854e22904ec08ab7cc270d4d695eea4cb4d5a5a",
+      "compactProof": "evidence/aaa-20261224-2335/mod2-renderer-final-actual-compact.zip",
+      "compactProofSha256": "4c539c2b4fb3af0b40a462e877aa63b545b6a7d8ecb9f68b937b1804f9447c66",
+      "genericCounterHoldProof": "evidence/aaa-20261224-2335/mod2-initial-generic-counter-host-HOLD.zip",
+      "genericCounterHoldSha256": "a14df813b23b7c119b905730b4a8ed295750fa455e06bb2f933f62979a730443",
+      "genericCounterKnownDiscrepancy": "Original actual generic authored counter FL800.5 top measured838.0, MOD2 feet penetrate visual tabletop37.5mm; actual ISO22/23 HOLD, exact source/JSON preserved. Generic geometric PL/FL is not visual contact or load certification; separate correction candidate in progress.",
+      "initialBudgetFallbackProof": "evidence/aaa-20261224-2335/mod2-initial-full-budget-fallback-HOLD.zip",
+      "initialBudgetFallbackSha256": "3e24ce4a73aa5aae49b8a2b737e25f0a461eb7163758984e104d9e8a64039730",
+      "budgetFallback": "Original full12 authored export exact Near and raw26/26, only11 native admitted (4794 triangles) because intended 5000 triangle cap, expected all12 would be5272. Corrected scene low-cost DAIKIN instead of BKW gives4946; no policy change."
+    },
+    "uiSummary": "31/31 actual first run errors0: generic authored geometric FL800.5–1425.5 with explicit text no verification of actual top, D405.5 strict mismatch valid geometry; 0.5mm overhang, missing, wrong mode, retired, duplicate invalid; old M26/price/unit, Undo, no write and 320/390. Separate exact native RFT support control FL800–1425, full D405 footprint on W1200×D450 deck with front/rear22.5mm margins, dedicated marks1/1/1. Existing generic visual discrepancy separately HOLD and not certified by UI.",
+    "uiProof": "evidence/aaa-20261224-2335/mod2-ui-final-actual.zip",
+    "uiProofSha256": "74f479cca19c5c40fd80b263747c3ecaceb3e0c2d23f2b1816d08e2032741c99",
+    "drawingSummary": "6 actual formats, A3 native51/1:10 true215×405×625, native front fork8 LINE z167..175/no top hidden, empty hopper source190 etc, no beans/blades. Valid authored geometric support800.5→1425.5, edited624→1424.5 detail24, invalid noFL/detail24, legacy MIC24. A4 actual2 pages, eight R12 resave audit0/0 arch0, JSON exact. Generic counter visual mismatch HOLD not a drawing geometry or load certification. Whole project ZIP not actual; formal JIS compliance not claimed.",
+    "drawingProofs": {
+      "crossformat": "evidence/aaa-20261224-2335/mod2-jis-crossformat-actual.zip",
+      "native": "evidence/aaa-20261224-2335/mod2-jis-native-pdf.zip",
+      "plan": "evidence/aaa-20261224-2335/mod2-jis-plan-pdf.zip",
+      "schedule": "evidence/aaa-20261224-2335/mod2-jis-schedule-pdf.zip",
+      "legacy": "evidence/aaa-20261224-2335/mod2-jis-legacy-pdf.zip",
+      "edited": "evidence/aaa-20261224-2335/mod2-jis-edited-pdf.zip",
+      "missing": "evidence/aaa-20261224-2335/mod2-jis-missing-pdf.zip"
+    },
+    "ledgerSummary": "Actual verified RFT ISO25/full26/invalid5/pair52=108, UI31/31, A3 native51/1:10, six output formats/eight R12 rereads/arch audit0/0, JSON exact, full suite2440/2440. Exact native RFT contact geometry at FL800 only; generic authored FL800.5 separate with actual detailed countertop +37.5 discrepancy HOLD. Initial full 11/12 budget fallback intentional; budget-valid native12 at4946; paired transparency static, no optical/use/load certification."
+  }
+}

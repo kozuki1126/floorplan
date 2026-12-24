@@ -456,3 +456,14 @@ it('BK-W62K exact local open dimensions, manufacturer seat height source only an
  expect(find(root,'equipment-reference-bkw62k-guard')).toHaveLength(12);expect(JSON.stringify(d)).toBe(before);
  for(const control of [{...f,depth:.279},{...f,placementMode:'floor' as const},{...f,fixtureTypeId:'unknown'}]){const c=parseSvg(buildEquipmentDrawingSvg(doc([control]),f.id));expect(metadata(c).reference).toBeNull();expect(metadata(c).wallAnchoringRequired).toBe(true);expect(metadata(c).bkw62kReinforcementRequired).toBe(true);expect(find(c,'equipment-reference-lines')).toHaveLength(0);}
 });
+
+it('MOD-2 nominal empty hopper and source receiver, full support required and no operation',()=>{
+ const f:Fixture={...bs2,id:'mod2',name:'MOD-2',kind:'custom',manufacturer:'ラ・チンバリ',model:'MOD-2 (MAGNUM ON DEMAND)',assetPresetId:'cimbali-mod2-empty-hopper',shapeKey:'coffee-grinder-empty-hopper-static',width:.215,depth:.405,height:.625,placementMode:'surface',supportFixtureId:'host',x:1,y:1,rotation:0,phase:'new'};
+ const h:Fixture={...f,id:'host',name:'Host',kind:'counter',shapeKey:'worktable-open',assetPresetId:undefined,placementMode:'floor',supportFixtureId:undefined,width:1.4,depth:1.2,height:.8005,x:.7,y:.7};
+ const d=doc([h,f]),before=JSON.stringify(d),root=parseSvg(buildEquipmentDrawingSvg(d,f.id)),m=metadata(root);
+ expect(m.scaleDenominator).toBe(10);expect(m.registeredDimensionsMm).toEqual({width:215,depth:405,height:625});expect(m.manufacturerNominalDimensionsMm).toEqual(m.registeredDimensionsMm);expect(m.manufacturerNominalDetailsMm.hopperDiameterMm).toBe(190);expect(m.manufacturerNominalDetailsMm.hopperHeightMm).toBe(200);expect(m.manufacturerNominalDetailsMm.receiverAboveTrayReferenceMm).toEqual([125,140]);expect(m.manufacturerNominalDetailsMm.selectedReceiverFLMm).toBe(175);expect(m.reference.modelReferenceMm.emptyHopper).toBe(true);expect(m.reference.modelReferenceMm.operationModeled).toBe(false);expect(m.topSupport).toBe(false);expect(m.reference.nearSha256).toMatch(/^fbb424b1/);
+ expect(find(root,'equipment-reference-mod2-hopper')).toHaveLength(9);expect(find(root,'equipment-reference-mod2-fork')).toHaveLength(3);expect(JSON.stringify(d)).toBe(before);
+ for(const g of [[f],[h,{...f,height:.624}],[{...h,x:1,width:.2},f],[h,{...f,fixtureTypeId:'unknown'}],[h,{...h},f]]){
+  const c=parseSvg(buildEquipmentDrawingSvg({...doc([h,f]),fixtures:g},f.id));expect(metadata(c).reference).toBeNull();expect(find(c,'equipment-reference-lines')).toHaveLength(0);
+ }
+});

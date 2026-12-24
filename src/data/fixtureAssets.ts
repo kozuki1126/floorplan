@@ -210,6 +210,14 @@ export const FIXTURE_ASSET_PRESETS: FixtureAssetPreset[] = [
     sourceNote: 'メーカー図面D22287の公称本体1200×600×800mm（脚可変790〜830）、取手参考突出26mmを含む奥行626mm計画値、標準脚100mm。天板D600は全外形と区別。閉扉独自外観、冷却・容量・耐荷重・衛生・施工未認証。',
   },
   {
+    id: 'cimbali-mod2-empty-hopper', category: 'kitchen',
+    label: 'MOD-2 MAGNUM ON DEMAND（空ホッパー・停止参考）',
+    manufacturer: 'ラ・チンバリ', model: 'MOD-2 (MAGNUM ON DEMAND)', kind: 'custom',
+    widthMm: 215, depthMm: 405, heightMm: 625, color: '#b6b9ba',
+    sourceUrl: 'https://www.fmi.co.jp/app/wp-content/uploads/2024/01/RRL-117E_MOD-2.pdf',
+    sourceNote: '公式FMI図面RRL-117E 215×405×625mm、下部352・カラー73・透明ホッパーφ190×200mm（蓋閉・空）、トレーW160/FL50、前方参考180。受けフォーク125–140mm調整は資料値、125mm固定参考。脚φ22・ピッチ140×195mm資料値、部品輪郭独自近似。全投影外形の同階既知高支持面必須、上面載置支持対象外。電源OFF、豆・刃・機構・動作・調整・荷重・衛生・電気・施工未認証。',
+  },
+  {
     id: 'cimbali-m26dt2cptts-handle600', category: 'kitchen',
     label: 'M26-DT/2CPT(TS) 2連エスプレッソ機（固定参考・停止）',
     manufacturer: 'ラ・チンバリ', model: 'M26-DT/2CPT(TS)', kind: 'custom',
@@ -1532,6 +1540,7 @@ const ASSET_RENDER_PROFILES: Record<string, AssetRenderProfile> = {
   'yamazaki-yw20lid': { shapeKey: 'dual-inlet-wastebin', placementMode: 'floor' },
   'maruzen-bshd064h': { shapeKey: 'handwash-dispenser-stand', placementMode: 'floor' },
   'hoshizaki-rt120mncgml': { shapeKey: 'cold-worktable-closed', placementMode: 'floor' },
+  'cimbali-mod2-empty-hopper': { shapeKey: 'coffee-grinder-empty-hopper-static', placementMode: 'surface' },
   'cimbali-m26dt2cptts-handle600': { shapeKey: 'espresso-two-group-static', placementMode: 'surface' },
   'maruzen-ssc05msd-fixed740625715': { shapeKey: 'combi-oven-static-glass-closed', placementMode: 'surface' },
   'hoshizaki-mic3a-min403': { shapeKey: 'combi-oven-closed', placementMode: 'surface' },

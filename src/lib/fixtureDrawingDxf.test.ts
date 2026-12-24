@@ -331,3 +331,12 @@ it('BK-W62K open CAD dimensions with source-only closed D98, seat450 and mandato
  expect(shapes(all,'equipment-reference-bkw62k-guard','top')).toHaveLength(10);expect(raw).toContain('BKW62K_CLOSED_D_SOURCE_MM=98');expect(raw).toContain('BKW62K_SEAT_FL_SOURCE_MM=450');expect(raw).toContain('BKW62K_REINFORCEMENT=REQUIRED');expect(raw).toContain('BKW62K_ACTUAL_SEAT_FL=UNVERIFIED');expect(raw).not.toContain('BILLY_WALL_ANCHORING');
  expect(entities(buildEquipmentDrawingDxf(d,'legacy')).filter(e=>v(e,8)?.startsWith('EQ_REF_'))).toHaveLength(0);expect(JSON.stringify(d)).toBe(before);
 });
+
+it('MOD-2 precise source outer CAD and inert fork reference; ungrounded no detail',()=>{
+ const f:Fixture={...bs2,id:'mod2',name:'MOD-2',kind:'custom',manufacturer:'ラ・チンバリ',model:'MOD-2 (MAGNUM ON DEMAND)',assetPresetId:'cimbali-mod2-empty-hopper',shapeKey:'coffee-grinder-empty-hopper-static',width:.215,depth:.405,height:.625,placementMode:'surface',supportFixtureId:'host',x:1,y:1,rotation:0};
+ const h:Fixture={...f,id:'host',name:'Host',kind:'counter',shapeKey:'worktable-open',assetPresetId:undefined,placementMode:'floor',supportFixtureId:undefined,width:1.4,depth:1.2,height:.8005,x:.7,y:.7};
+ const d=make([h,f,{...f,id:'missing',supportFixtureId:'absent'}]),before=JSON.stringify(d),raw=buildEquipmentDrawingDxf(d,f.id),all=entities(raw);
+ expect(extent(all.filter(e=>layer(e,'EQ_ENV_FRONT')))).toEqual({x:0,y:0,w:215,h:625});expect(extent(all.filter(e=>layer(e,'EQ_ENV_TOP'))).h).toBe(405);
+ expect(shapes(all,'equipment-reference-mod2-fork','front')).toHaveLength(8);expect(shapes(all,'equipment-reference-mod2-fork','top')).toHaveLength(0);expect(raw).toContain('MOD2_RECEIVER_FL_REFERENCE_MM=175');expect(raw).toContain('MOD2_HOPPER_DIA_MM=190');expect(raw).toContain('MOD2_OPERATION_STATUS=UNVERIFIED');
+ expect(entities(buildEquipmentDrawingDxf(d,'missing')).filter(e=>v(e,8)?.startsWith('EQ_REF_'))).toHaveLength(0);expect(JSON.stringify(d)).toBe(before);
+});

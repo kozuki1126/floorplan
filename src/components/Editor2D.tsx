@@ -16,12 +16,13 @@ import { fosSinglePlanMarks } from '../lib/fosSinglePlanSymbol';
 import { zapA25706PlanMarks } from '../lib/zapA25706PlanSymbol';
 import { agvPlanMarks } from '../lib/agvPlanSymbol';
 import { ssc05msdPlanMarks } from '../lib/ssc05msdPlanSymbol';
+import { mod2PlanMarks } from '../lib/mod2PlanSymbol';
 import { cimbaliM26PlanMarks } from '../lib/cimbaliM26PlanSymbol';
 import { wireWagonPlanMarks } from '../lib/wireWagonPlanSymbol';
 import { jcmc310PlanMarks } from '../lib/jcmc310PlanSymbol';
 import { bkw62kPlanMarks } from '../lib/bkw62kPlanSymbol';
 import { netBasketStandPlanMarks } from '../lib/netBasketStandPlanSymbol';
-import { zapA25706Nominal, agvG390xNominal, hasValidSsc05msdSupport, hasValidCimbaliM26Support, wireWagonNominal, jcmc310ClosedNominal, basketStandNominal, bkw62kOpenNominal, hasValidBkw62kWallReference } from '../lib/fixturePlacement';
+import { zapA25706Nominal, agvG390xNominal, hasValidSsc05msdSupport, hasValidCimbaliM26Support, hasValidMod2Support, wireWagonNominal, jcmc310ClosedNominal, basketStandNominal, bkw62kOpenNominal, hasValidBkw62kWallReference } from '../lib/fixturePlacement';
 import { frbcClosedPlanMarks } from '../lib/frbcClosedPlanSymbol';
 import { bsm126rPlanMarks } from '../lib/bsm126rPlanSymbol';
 import { daikinClosedWallPlanMarks } from '../lib/daikinClosedWallPlanSymbol';
@@ -4250,6 +4251,15 @@ function FixturePlanSymbol({ fixture, fixtures, scale, bkwHostValid }: { fixture
     </g>;
   }
 
+  if(symbol==='coffee-grinder-empty-hopper-static'){
+    if(!hasValidMod2Support(fixture,fixtures))return null;
+    const {hopper,tray,bezel}=mod2PlanMarks(cx,cy,width,depth);
+    return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
+      <ellipse data-role="fixture-mod2-hopper-reference" data-reference-kind="static-approximation" {...hopper}/>
+      <ellipse data-role="fixture-mod2-tray-reference" data-reference-kind="static-approximation" {...tray}/>
+      <rect data-role="fixture-mod2-bezel-reference" data-reference-kind="static-approximation" {...bezel}/>
+    </g>;
+  }
   if(symbol==='espresso-two-group-static'&&hasValidCimbaliM26Support(fixture,fixtures)){
     const {body,handles,cupTable,cupRail}=cimbaliM26PlanMarks(cx,cy,width,depth);
     return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
