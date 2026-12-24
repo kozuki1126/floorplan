@@ -13,6 +13,15 @@ interface MetricsPanelProps {
   onScopeChange: (scope: AnalysisScopeInfo['kind']) => void;
 }
 
+/** Exact authored unit/subtotal number for individual fixture estimate rows only. */
+export function formatFixtureCostYenExact(value:number):string {
+  if(!Number.isFinite(value))return '—';
+  const text=String(value===0?0:value);
+  if(/[eE]/.test(text))return text+'円';
+  const [integer,fraction]=text.split('.');
+  return integer.replace(/\B(?=(\d{3})+(?!\d))/g,',')+(fraction===undefined?'':'.'+fraction)+'円';
+}
+
 export function MetricsPanel({ project, zones, fixtures, analysis, scope, onScopeChange }: MetricsPanelProps) {
   const m = computeMetrics(project, zones, fixtures, scope.levelCount, scope.kind, scope.levelId);
   const isFood = project.storeType === 'restaurant' || project.storeType === 'cafe';
@@ -121,8 +130,8 @@ export function MetricsPanel({ project, zones, fixtures, analysis, scope, onScop
                 <tr key={`${line.label}-${index}`}>
                   <td>{line.label}</td>
                   <td className="num">{line.quantity.toFixed(line.quantity % 1 === 0 ? 0 : 1)}</td>
-                  <td className="num">{formatYen(line.unitPriceYen)}</td>
-                  <td className="num">{formatYen(Math.round(line.subtotalYen))}</td>
+                  <td className="num fixture-cost-exact" data-role="fixture-cost-unit-exact" aria-label={`概算単価 ${formatFixtureCostYenExact(line.unitPriceYen)}`}>{formatFixtureCostYenExact(line.unitPriceYen)}</td>
+                  <td className="num fixture-cost-exact" data-role="fixture-cost-subtotal-exact" aria-label={`概算小計 ${formatFixtureCostYenExact(line.subtotalYen)}`}>{formatFixtureCostYenExact(line.subtotalYen)}</td>
                 </tr>
               ))}
             </tbody>

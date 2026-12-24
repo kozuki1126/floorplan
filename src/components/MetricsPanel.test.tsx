@@ -4,7 +4,7 @@ import { createFixture } from '../data/fixtures';
 import { createDefaultProject } from '../data/templates';
 import { analyzeDesign } from '../lib/analysis';
 import type { Level, VerticalConnection, Zone } from '../types';
-import { MetricsPanel } from './MetricsPanel';
+import { MetricsPanel, formatFixtureCostYenExact } from './MetricsPanel';
 
 describe('MetricsPanel scope-aware global metrics', () => {
   it('defers register load and budget comparison on active floor while retaining building totals', () => {
@@ -91,4 +91,24 @@ describe('MetricsPanel scope-aware global metrics', () => {
     expect(markup).toContain('階間避難 接続済み / バリアフリー 未接続あり');
     expect(markup).not.toContain('階間避難 接続済み / バリアフリー 接続済み');
   });
+});
+
+describe('individual fixture cost row exact yen display',()=>{
+ it('does not round amounts or fractions, preserves zero and exponent representation',()=>{
+  for(const [input,expected] of [[15000,'15,000円'],[10001,'10,001円'],[0,'0円'],[12.34567,'12.34567円'],[1e9,'1,000,000,000円'],[1e-7,'1e-7円'],[NaN,'—']] as const)expect(formatFixtureCostYenExact(input)).toBe(expected);
+ });
+ it('limits exact display to individual new fixture rows, preserving aggregate and filtering',()=>{
+  const project=createDefaultProject('retail');
+  const a={...createFixture('shelf',1,1),id:'exact-price',name:'exact',unitCostYen:15000,phase:'new' as const};
+  const b={...createFixture('shelf',4,1),id:'fraction-price',name:'fraction',unitCostYen:12.34567,phase:'new' as const};
+  const retired={...createFixture('shelf',6,1),id:'retired-price',name:'retired',unitCostYen:1000000000,phase:'demolish' as const};
+  const fixtures=[a,b,retired],analysis=analyzeDesign({project,zones:[],fixtures});
+  const markup=renderToStaticMarkup(<MetricsPanel project={project} zones={[]} fixtures={fixtures} analysis={analysis} scope={{kind:'building',label:'全館',levelCount:1}} onScopeChange={vi.fn()}/>);
+  expect(markup.match(/data-role="fixture-cost-unit-exact"/g)).toHaveLength(2);
+  expect(markup.match(/data-role="fixture-cost-subtotal-exact"/g)).toHaveLength(2);
+  expect(markup).toContain('aria-label="概算単価 15,000円"');
+  expect(markup).toContain('aria-label="概算小計 12.34567円"');
+  expect(markup).not.toContain('1,000,000,000円');
+  expect(markup.match(/<tfoot>[\s\S]*?<\/tfoot>/)?.[0]).toContain('2万円');
+ });
 });
