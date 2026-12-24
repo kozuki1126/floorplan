@@ -306,3 +306,12 @@ it('wire wagon exact CAD W/D/H with one low shelf and schematic rail/wire cues',
  expect(shapes(all,'equipment-reference-wirewagon-single-shelf','front')).toHaveLength(1);expect(shapes(all,'equipment-reference-wirewagon-single-shelf','right')).toHaveLength(1);expect(shapes(all,'equipment-reference-wirewagon-schematic-wire','top')).toHaveLength(10);expect(raw).toContain('WIRE_WAGON_MESH_DRAWING=SCHEMATIC');expect(raw).toContain('WIRE_WAGON_SHELF_FL_STATUS=APPROXIMATE');expect(raw).toContain('WIRE_WAGON_ADJUSTMENT_STATUS=UNVERIFIED');
  expect(entities(buildEquipmentDrawingDxf(d,'legacy')).filter(e=>v(e,8)?.startsWith('EQ_REF_'))).toHaveLength(0);expect(JSON.stringify(d)).toBe(before);
 });
+
+it('JCMC exact closed CAD W/D/H and lower body native reference, open source only',()=>{
+ const f:Fixture={...bs2,id:'jcmc',name:'JCMC-310',kind:'fridge',manufacturer:'JCM',model:'JCMC-310',assetPresetId:'jcm-jcmc310-closed',shapeKey:'chest-freezer-lid-closed',width:1.104,depth:.743,height:.852,placementMode:'floor'};
+ const d=make([f,{...f,id:'legacy',assetPresetId:undefined,shapeKey:'fridge-vertical',model:'generic'}]),before=JSON.stringify(d),raw=buildEquipmentDrawingDxf(d,f.id),all=entities(raw);
+ expect(extent(all.filter(e=>layer(e,'EQ_ENV_FRONT')))).toEqual({x:0,y:0,w:1104,h:852});expect(extent(all.filter(e=>layer(e,'EQ_ENV_TOP'))).h).toBe(743);
+ expect(extent(all.filter(e=>layer(e,'EQ_NOM_FRONT')))).toEqual({x:2,y:75,w:1100,h:716});expect(extent(all.filter(e=>layer(e,'EQ_NOM_TOP'))).h).toBe(690);
+ expect(shapes(all,'equipment-reference-jcmc-grip','front')).toHaveLength(4);expect(shapes(all,'equipment-reference-jcmc-grip','top')).toHaveLength(0);expect(raw).toContain('JCMC_BODY_D_MM=690');expect(raw).toContain('JCMC_SOURCE_OPEN_ANGLE_DEG=85');expect(raw).toContain('JCMC_INTERIOR_MODELED=NO');
+ expect(entities(buildEquipmentDrawingDxf(d,'legacy')).filter(e=>v(e,8)?.startsWith('EQ_REF_'))).toHaveLength(0);expect(JSON.stringify(d)).toBe(before);
+});

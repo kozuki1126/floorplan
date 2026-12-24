@@ -1400,6 +1400,14 @@ export const FIXTURE_ASSET_PRESETS: FixtureAssetPreset[] = [
     sourceNote: '公式外形600×450×860mm、黒粉体塗装スチール、線材φ2.5・枠φ8・キャスターφ50。1棚、5段階調整・最大カゴ深710mmは公式値。FL150mm最深参考棚は独自固定近似（測定基点・レール位置未確認）。車輪・ブレーキ・折畳み・調整・載置支持・耐荷重・商品保持・組立・施工未認証。',
   },
   {
+    id: 'jcm-jcmc310-closed', category: 'refrigeration',
+    label: 'JCMC-310 チェストフリーザー（閉蓋・停止）',
+    manufacturer: 'JCM', model: 'JCMC-310', kind: 'fridge',
+    widthMm: 1104, depthMm: 743, heightMm: 852, color: '#e4e4df',
+    sourceUrl: 'https://www.jcm3.co.jp/products/detail/96',
+    sourceNote: '2018/4承認図・公式閉蓋外形1104×743×852mm、本体1100×690×716mm、下FL75/上FL791、後ヒンジ40mm、前余り13mm。庫内960×550×616mmと開蓋85°は資料値のみ未モデル。静止閉蓋、柔軟配線・排水・現設置占有・部品寸法・冷却・電気・開閉・車輪・載置支持・荷重・施工未認証。',
+  },
+  {
     id: 'ikea-kallax-20351884-white-upright',
     category: 'furniture',
     label: 'KALLAX 203.518.84 白（縦置き8区画・壁固定必須）',
@@ -1598,6 +1606,7 @@ const ASSET_RENDER_PROFILES: Record<string, AssetRenderProfile> = {
   'ikea-metod-h80-5-open-drawers': { shapeKey: 'cabinet-open-three-drawers', placementMode: 'floor' },
   'ikea-kitchen-cabinet-h80': { shapeKey: 'shelf-open', placementMode: 'floor' },
   'storeexpress-61-753-26-4-black-wire-maxdepth': { shapeKey: 'wire-wagon-single-lowest-reference', placementMode: 'floor' },
+  'jcm-jcmc310-closed': { shapeKey: 'chest-freezer-lid-closed', placementMode: 'floor' },
   'ikea-kallax-20351884-white-upright': { shapeKey: 'shelf-cube-eight-open-upright', placementMode: 'floor' },
   'ikea-billy-80-202': { shapeKey: 'bookcase-six-bay-anchoring-reference', placementMode: 'floor' },
   'ikea-norden-70422394-white-one-leaf': { shapeKey: 'table-light', placementMode: 'floor' },

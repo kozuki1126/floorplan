@@ -290,3 +290,9 @@ it('wire wagon 59 native schematic paths and physical outline, generic no detail
  const d=makeDocument(createDefaultProject('retail'),[],[f,{...f,id:'legacy',assetPresetId:undefined,shapeKey:'shelf-open',model:'generic'}],[]);
  const split=splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,f.id));expect(split.labels.map(v=>v.text)).toEqual(['W 600','H 860','D 450']);expect(split.shapes.filter(x=>x.kind==='rect'&&x.strokeWidth===.45).map(x=>[x.w,x.h])).toEqual([[60,45],[60,86],[45,86]]);expect(split.shapes).toHaveLength(59);expect(splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,'legacy')).shapes).toHaveLength(24);
 });
+
+it('JCMC closed exterior 45 native paths plus exact registered outline, generic no detail',()=>{
+ const f:Fixture={...fixture,id:'jcmc',name:'JCMC-310',kind:'fridge',manufacturer:'JCM',model:'JCMC-310',assetPresetId:'jcm-jcmc310-closed',shapeKey:'chest-freezer-lid-closed',width:1.104,depth:.743,height:.852,placementMode:'floor'};
+ const d=makeDocument(createDefaultProject('retail'),[],[f,{...f,id:'legacy',assetPresetId:undefined,shapeKey:'fridge-vertical',model:'generic'}],[]);
+ const split=splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,f.id));expect(split.labels.map(v=>v.text)).toEqual(['W 1104','H 852','D 743']);expect(split.shapes.filter(x=>x.kind==='rect'&&x.strokeWidth===.45).map(x=>[x.w,x.h])).toEqual([[55.2,37.15],[55.2,42.6],[37.15,42.6]]);expect(split.shapes).toHaveLength(45);expect(split.shapes.filter(x=>x.dash.join(',')==='0.5,1')).toHaveLength(3);expect(splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,'legacy')).shapes).toHaveLength(24);
+});

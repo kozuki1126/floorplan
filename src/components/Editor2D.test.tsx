@@ -1920,3 +1920,12 @@ it('wire wagon plan shows one schematic lowest shelf, not wire pitch or support;
  expect(markup).toContain('schematic-lowest-shelf-projection-not-wire-spacing');
  for(const g of [{...f,depth:.4505},{...f,placementMode:'surface' as const},{...f,assetPresetId:undefined},{...f,manufacturer:'other'},{...f,shapeKey:'shelf-open' as const}])expect(renderEditor(false,{fixtures:[g],initialScale:150})).not.toContain('fixture-wirewagon-shelf-reference');
 });
+
+it('JCMC exact closed lid and two static rear hinge projections; no hidden interior or supports',()=>{
+ const f:Fixture={...createFixture('fridge',2,3),id:'jcmc',assetPresetId:'jcm-jcmc310-closed',shapeKey:'chest-freezer-lid-closed',manufacturer:'JCM',model:'JCMC-310',width:1.104,depth:.743,height:.852,x:2,y:3,rotation:30,placementMode:'floor'};
+ const markup=renderEditor(false,{fixtures:[f],initialScale:150});
+ expect(markup.match(/data-role="fixture-jcmc-lid-reference"/g)).toHaveLength(1);
+ expect(markup.match(/data-role="fixture-jcmc-hinge-reference"/g)).toHaveLength(2);
+ expect(markup).toContain('opaque-closed-not-support');expect(markup).toContain('static-approximate');
+ for(const g of [{...f,depth:.7435},{...f,placementMode:'surface' as const},{...f,assetPresetId:undefined},{...f,manufacturer:'other'},{...f,shapeKey:'fridge-counter' as const}])expect(renderEditor(false,{fixtures:[g],initialScale:150})).not.toContain('fixture-jcmc-lid-reference');
+});

@@ -402,6 +402,7 @@ export type FixtureShapeKey =
   | 'combi-oven-static-glass-closed'
   | 'espresso-two-group-static'
   | 'shelf-cube-eight-open-upright'
+  | 'chest-freezer-lid-closed'
   | 'wire-wagon-single-lowest-reference'
   | 'shelf-glass'
   | 'lateral-glass-showcase-closed'

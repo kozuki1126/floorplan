@@ -1,0 +1,180 @@
+{
+  "assetId": "jcm-jcmc310-closed",
+  "revision": "0.1.2",
+  "shapeKey": "chest-freezer-lid-closed",
+  "maker": "JCM",
+  "model": "JCMC-310",
+  "nominalMm": [
+    1104,
+    743,
+    852
+  ],
+  "nominalBodyMm": [
+    1100,
+    690,
+    716
+  ],
+  "placementMode": "floor",
+  "supportSurface": false,
+  "fidelity": {
+    "appearance": "Independent opaque closed white chest freezer, rounded casing cues, lid and actual recessed handle, dark gasket seam, inactive latch and control, right side decorative vent markings, two static rear hinge housings, four stationary approximate caster wheels. No hidden interior, cord, drain hose, open lid or operation."
+  },
+  "qaTargets": {
+    "lodTriangles": {
+      "near": 12000,
+      "mid": 3000,
+      "far": 500
+    }
+  },
+  "sourceFacts": {
+    "maker": "JCM（ジェーシーエム）",
+    "model": "JCMC-310",
+    "sources": [
+      {
+        "url": "https://www.jcm3.co.jp/products/detail/96",
+        "facts": "Exact current product JCMC-310 top-opening freezer, nominal W1104 D743 H852, four casters. Current closed front product image includes lower right control. No operating state or installed dimensions endorsed."
+      },
+      {
+        "url": "https://www.jcm3.co.jp/html/upload/save_pdf/jcmc-310_%E6%89%BF%E8%AA%8D%E5%9B%B3_20251021205715.pdf",
+        "facts": "Exact linked approval drawing 2018/4 JCMC-310 W1104 D743 H852, body lower W1100 D690, reference caster/base FL75 and side body height716, hence lid interface FL791 and top H852; rear local hinge projection40, remaining front edge allowance13 derived from total743−690−40. Interior960×550×616, open lid85deg, right-side control, side vent, center latch and recessed top handle. Internal volume/cavity not modeled because lid closed. Separate flexible cord/drain, open clearance and other installed occupancy excluded."
+      },
+      {
+        "url": "https://www.jcm3.co.jp/html/upload/save_image/1020170452_68f5ed245ef28.jpg",
+        "facts": "Exact current manufacturer photo viewed: closed white chest body/lid, dark gray thin gasket band and inset black handle, slightly offset latch, lower right blank control, four static casters. No OEM logo, labels or photo copied."
+      },
+      {
+        "url": "https://www.jcm3.co.jp/html/upload/save_image/1008093154_68e5b0fa831a4.jpg",
+        "facts": "Exact current manufacturer dimension photo open pose confirms W1104 D743 H852 and internal960×550×616 and chamber step225×255, not modeled in opaque closed reference. Open configuration not included."
+      },
+      {
+        "url": "https://www.jcm3.co.jp/html/upload/save_image/1128191520_583c03b805272.png",
+        "facts": "Additional official closed three-quarter white chest photo; older appearance may omit front control, exact current primary/drawing used. White casing corner curves are independently approximated."
+      }
+    ],
+    "proposal": {
+      "assetId": "jcm-jcmc310-closed",
+      "shapeKey": "chest-freezer-lid-closed",
+      "kind": "fridge",
+      "nominalMm": [
+        1104,
+        743,
+        852
+      ],
+      "bodyMm": [
+        1100,
+        690,
+        716
+      ],
+      "bodyBottomFL": 75,
+      "bodyTopFL": 791,
+      "bodyY": [
+        -358.5,
+        331.5
+      ],
+      "rearHingeProjectionMm": 40,
+      "frontRemainingEdgeAllowanceMm": 13,
+      "internalReferenceMm": [
+        960,
+        550,
+        616
+      ],
+      "lidOpeningAngleSourceOnly": 85,
+      "placementMode": "floor",
+      "supportSurface": false
+    },
+    "limits": "Static opaque closed reference, no inner cavity reconstruction or missing parts. Component caster diameter/positions, latch/handle/controller/vent geometry and corner radii approximate. Source exact external and body dimensions retained. Flexible drain/cord, hinge motion, opening clearance, cooling/refrigerant/electrical/load/lock/installation/safety/JIS certifications not included. No source images/drawing/CAD/logo copied."
+  },
+  "limits": [
+    "No actual cooling, refrigerant, electrical, hinge, lock, wheel, load or installation/safety/JIS certification, no installed service clearance. Exact source external closed reference, body geometry separate; unknown component geometry approximated. No own upper support or copied source media."
+  ],
+  "additionalArchiveProofs": {
+    "source-facts.json": "ab27e111ccd7141b3ba3f2582e9ea9b82d7493dbe55a565875b8e6aeb67942a8",
+    "validation.json": "fed12bb0d673dafc953d6b5d07bc4ac2100f34d552543a3a604eff81b66a728d",
+    "strict-validation.json": "328c87e1186fa00357a7515247ba103e1672d8a81dd61f32876eacc5b6c51244",
+    "geometry-validation.json": "18726a418d3e6ff2cb653cb14f568414d46bd93a26800f84dd1d1a0419074efc",
+    "outer-plane-overlap.json": "e289ddf76b4c062db1671e57c70833d0326b34f6ad8c7f1bd629dd3103acb1db",
+    "inheritance-validation.json": "82caf7e6b27b993c6cbb30b5814f24f4a0a67999079d72294acc0bb6564e2a71",
+    "review-four.jpg": "da3a6c7fca9aaad7160d62a7359e239c27aa0f84659ea965412315429e4077da",
+    "visual-review.json": "a8df76aa8726739b5836bad6b13fc424d6d78bcb3982ba863483e9ab39e6ac54",
+    "far-ab.jpg": "f6e5e017bc75b14d1bc116712cfa9380af73db4ec9ef1ece916bb32a8e3d1c83"
+  },
+  "dimensionsMm": {
+    "width": 1104,
+    "depth": 743,
+    "height": 852
+  },
+  "manufacturer": "JCM",
+  "presetManufacturer": "JCM",
+  "catalogContract": {
+    "presetId": "jcm-jcmc310-closed",
+    "kind": "fridge",
+    "category": "refrigeration",
+    "shapeKey": "chest-freezer-lid-closed",
+    "placementMode": "floor",
+    "nominalClosedEnvelopeMm": [
+      1104,
+      743,
+      852
+    ],
+    "nominalBodyMm": [
+      1100,
+      690,
+      716
+    ],
+    "lowerBodyFlMm": [
+      75,
+      791
+    ],
+    "rearHingeProjectionMm": 40,
+    "derivedFrontResidualMm": 13,
+    "sourceInteriorReferenceMm": [
+      960,
+      550,
+      616
+    ],
+    "sourceOpeningAngleDeg": 85,
+    "hiddenInteriorModeled": false,
+    "closedStaticOnly": true,
+    "decorativeOpaqueBackedVentCues": true,
+    "upperSupport": false,
+    "supportSurface": false,
+    "ownSurfaceSupport": false,
+    "functionCertified": false,
+    "legacyGenericUnchanged": true
+  },
+  "sourceArchive": {
+    "path": "assets/pilots/jcm-jcmc310-closed-v0.1.2-candidate.zip",
+    "bytes": 646073,
+    "sha256": "8269ee9a49411054c1b7cdb89479e4e99be9aa53d4d968e3b4a6c1632441c655",
+    "revision": "0.1.2"
+  },
+  "release": "not released",
+  "runtimeEvidence": {
+    "sourceManifestBeforeAfterSha256": "ee4888cea8ac139a22257353ca7a8af7c5210277e8732b1725abf8dc5de3b950",
+    "snapshotIndexSha256": "640f24cfeac9d1c54684d4968aab40af491efbfafa1bfe3ef02c18106546907e",
+    "suiteSummary": "154 files / 2379 tests / 0 failures; doc links167/0; 83.67s; TS/Vite pass. Isolated 11 files 1067/1067 pass.",
+    "renderer": {
+      "isoRaw": "25/25; native1/448 tri/4draw/25920B; GL0 transparency0; exact source metadata X±552/Z±371.5/Y0..852",
+      "fullRaw": "26/26; native12/4792tri/38draw/313984B; GL0 transparency1; prior Wagon/KALLAX/BILLY etc preserved",
+      "invalidRaw": "4/4; native0, three exact inert boxes/no emission/light; old generic historical 9draw unchanged",
+      "isoRawGlbSha256": "1c835daf3f378fd9c1323c9c47aa9e7fbb2d41ef0ce4b00695ff106fab4b7e8f",
+      "fullRawGlbSha256": "9ad539ec9599eedeb6c4d0a913368a5ba48c56cfe88c2d4ed21ee0f0358234b5",
+      "invalidRawGlbSha256": "7136b55b117ed66ca2dbe88a6061c2ccb8176b8c80d233335f74be8751e96861",
+      "compactProof": "evidence/aaa-20261224-2250/jcmc-renderer-final-actual-compact.zip",
+      "compactProofSha256": "7c75e6e414873578c1d7665e0468ac3ac0a25483b0291299ade79509b9cf2efb",
+      "sourceLimits": "Actual closed body D690 FL75–791; lidD703, hinge40, residual13; handle recess approximation; opaque-backed vent gaps, no airflow; four static casters and OFF; no hidden interior or upper support."
+    },
+    "uiSummary": "First-run22/22, errors0, settled reload lid1+hinge2, closed exact FL0–852, D743.5 strict mismatch, prior Wagon/KALLAX/BILLY preserved, prior price rejection, Undo, viewport320/390, no support. Rotate/editUndo updatedAt only, browse/price reject byte exact, reload canonical phase:new/updatedAt only.",
+    "uiProof": "evidence/aaa-20261224-2250/jcmc310-ui-final-actual.zip",
+    "uiProofSha256": "762893b595d741331e19722acf81efcc28674c330f8d72f7b085c101150b9cbb",
+    "drawingSummary": "6 actual output formats; A3 1:20 native45, closed 1104×743×852, nominal lower W1100 D690 H716 FL75..791 separately; CAD63 reference lines; front grip only, closed top and 2 hinge cues, no hidden/open/interior. Edited H851/legacy24 generic. Six R12 resave audit0/0, arch audit0, A4 PDF actual, JSON exact. Whole project ZIP not actual; formal JIS conformity not claimed.",
+    "drawingProofs": {
+      "crossformat": "evidence/aaa-20261224-2250/jcmc-jis-crossformat-actual.zip",
+      "native": "evidence/aaa-20261224-2250/jcmc-jis-native-pdf.zip",
+      "a3a4": "evidence/aaa-20261224-2250/jcmc-jis-a3-a4-pdf.zip",
+      "legacy": "evidence/aaa-20261224-2250/jcmc-jis-legacy-pdf.zip",
+      "edited": "evidence/aaa-20261224-2250/jcmc-jis-edited-pdf.zip"
+    },
+    "ledgerSummary": "Actual ISO25/full26/invalid4, UI22/22 first run, exact X±552/Z±371.5 source metadata, A3 native45 paths 1:20; six output formats / six R12 rereads / architectural audit0/0; export JSON exact, UI standard reload normalization only. Full suite2379/2379. Closed reference only; actual cooling/electrical/installation/load not certified."
+  }
+}

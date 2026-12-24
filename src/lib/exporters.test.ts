@@ -1737,3 +1737,14 @@ it('wire wagon static approximate shelf and adjustment caveats crossformat, gene
  const svg=await (await svgBlob(d)).text();expect(svg).toContain('data-wirewagon-reference-status="valid"');expect(svg).toContain('data-wirewagon-reference-status="needs-review"');
  const raw=await dxfBlob(d).text();expect(raw).toContain('WIRE_WAGON_SHELF_FL_STATUS=APPROXIMATE');expect(raw).toContain('WIRE_WAGON_ADJUSTMENT_STATUS=UNVERIFIED');expect(summaryMarkdown(d,{issues:[],score:100})).toContain('600×450×860mm（最深棚参考・調整／荷重／走行未確認）');expect(JSON.stringify(d)).toBe(before);
 });
+
+it('JCMC closed and lower body nominal exports, current occupation/opening unverified, generic untouched',async()=>{
+ const d=makeDocument(createDefaultProject('retail'),[],[],[]),level=d.levels[0]!;
+ const f:Fixture={id:'jcmc',name:'JCMC-310',kind:'fridge',manufacturer:'JCM',model:'JCMC-310',assetPresetId:'jcm-jcmc310-closed',shapeKey:'chest-freezer-lid-closed',width:1.104,depth:.743,height:.852,placementMode:'floor',levelId:level.id,x:1,y:1,rotation:0,color:'#eee',locked:false};
+ d.fixtures=[f,{...f,id:'edited',height:.851,x:3},{...f,id:'legacy',assetPresetId:undefined,shapeKey:'fridge-vertical',model:'generic',x:5}];const before=JSON.stringify(d),a=equipmentScheduleEntries(d);
+ expect(a[0]!.lines[5]).toContain('閉時1104×743×852（下部本体1100×690×716）・現占有／開蓋未確認');expect(a[0]!.mountNeedsReview).toBe(false);expect(a[1]!.mountNeedsReview).toBe(true);expect(a[2]!.lines[5]).toBe('床置き');
+ const csv=(await fixturesCsvBlob(d).text()).replace(/^\uFEFF/,'').split('\r\n').map(l=>l.split(','));const i=(name:string)=>csv[0]!.indexOf(name);
+ expect(csv[1]![i('奥行(mm)')]).toBe('743');expect(csv[1]![i('XY位置基準')]).toContain('下部本体1100×690×716');expect(csv[2]![i('XY位置基準')]).toContain('要確認');expect(csv[3]![i('XY位置基準')]).not.toContain('開蓋');
+ const svg=await (await svgBlob(d)).text();expect(svg).toContain('data-jcmc-reference-status="valid"');expect(svg).toContain('data-jcmc-reference-status="needs-review"');
+ const raw=await dxfBlob(d).text();expect(raw).toContain('JCMC_BODY_D_MM=690');expect(raw).toContain('JCMC_ACTUAL_OCCUPIED_EXTENT=UNVERIFIED');expect(summaryMarkdown(d,{issues:[],score:100})).toContain('1104×743×852mm（閉時参考・現占有／開蓋未確認）');expect(JSON.stringify(d)).toBe(before);
+});

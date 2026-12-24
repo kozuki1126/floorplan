@@ -267,3 +267,11 @@ it('labels wire wagon one static lowest shelf and does not promise physical load
  expect(status.detail).toContain('FL150mm固定棚は独自近似');
  expect(status.detail).toContain('載置支持・荷重');
 });
+
+it('labels JCMC closed-lid reference, distinct internal/open values and no support',()=>{
+ const status=catalogModelAvailability('jcm-jcmc310-closed');
+ expect(status.detail).toContain('1104×743×852mm');
+ expect(status.detail).toContain('1100×690×716mm');
+ expect(status.detail).toContain('庫内/開蓋は資料値のみ未モデル');
+ expect(status.detail).toContain('載置支持・荷重');
+});

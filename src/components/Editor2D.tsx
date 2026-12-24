@@ -18,7 +18,8 @@ import { agvPlanMarks } from '../lib/agvPlanSymbol';
 import { ssc05msdPlanMarks } from '../lib/ssc05msdPlanSymbol';
 import { cimbaliM26PlanMarks } from '../lib/cimbaliM26PlanSymbol';
 import { wireWagonPlanMarks } from '../lib/wireWagonPlanSymbol';
-import { zapA25706Nominal, agvG390xNominal, hasValidSsc05msdSupport, hasValidCimbaliM26Support, wireWagonNominal } from '../lib/fixturePlacement';
+import { jcmc310PlanMarks } from '../lib/jcmc310PlanSymbol';
+import { zapA25706Nominal, agvG390xNominal, hasValidSsc05msdSupport, hasValidCimbaliM26Support, wireWagonNominal, jcmc310ClosedNominal } from '../lib/fixturePlacement';
 import { frbcClosedPlanMarks } from '../lib/frbcClosedPlanSymbol';
 import { bsm126rPlanMarks } from '../lib/bsm126rPlanSymbol';
 import { daikinClosedWallPlanMarks } from '../lib/daikinClosedWallPlanSymbol';
@@ -4210,6 +4211,15 @@ function FixturePlanSymbol({ fixture, fixtures, scale }: { fixture: Fixture; fix
   }
   // Upright KALLAX has a closed top board: do not draw hidden bay or anchoring geometry.
   if(symbol==='shelf-cube-eight-open-upright')return null;
+
+  if(symbol==='chest-freezer-lid-closed'){
+    if(!jcmc310ClosedNominal(fixture))return null;
+    const {lid,hinges}=jcmc310PlanMarks(cx,cy,width,depth);
+    return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
+      <rect data-role="fixture-jcmc-lid-reference" data-reference-kind="opaque-closed-not-support" {...lid}/>
+      {hinges.map((hinge,i)=><rect key={i} data-role="fixture-jcmc-hinge-reference" data-reference-kind="static-approximate" {...hinge}/>)}
+    </g>;
+  }
   if(symbol==='wire-wagon-single-lowest-reference'){
     if(!wireWagonNominal(fixture))return null;
     const {shelf,gridLines}=wireWagonPlanMarks(cx,cy,width,depth);

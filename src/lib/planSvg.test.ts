@@ -2209,3 +2209,11 @@ it('wire wagon static lowest shelf sparse schematic, no edited dedicated marks',
  const edited=buildPlanSvg(floorplan({fixtures:[{...f,height:.859}],zones:[]}));expect(edited).toContain('data-wirewagon-reference-status="needs-review"');expect(edited).not.toContain('fixture-wirewagon-shelf-reference');
  const legacy=buildPlanSvg(floorplan({fixtures:[{...f,assetPresetId:undefined,shapeKey:'shelf-open',model:'generic'}],zones:[]}));expect(legacy).not.toContain('data-wirewagon-reference-status');
 });
+
+it('JCMC closed lid and static rear hinges only, separate source lower body and no edited dedicated marks',()=>{
+ const f:Fixture={...fixture,id:'jcmc',name:'JCMC-310',kind:'fridge',manufacturer:'JCM',model:'JCMC-310',assetPresetId:'jcm-jcmc310-closed',shapeKey:'chest-freezer-lid-closed',width:1.104,depth:.743,height:.852,placementMode:'floor',x:1,y:1,rotation:0,phase:'new'};
+ const d=floorplan({fixtures:[f],zones:[]}),before=JSON.stringify(d),svg=buildPlanSvg(d);
+ expect(svg).toContain('data-jcmc-reference-status="valid"');expect(svg).toContain('data-jcmc-closed-mm="1104 743 852" data-jcmc-body-mm="1100 690 716"');expect(svg).toContain('data-reference-kind="opaque-closed-not-support"');expect(svg.match(/data-role="fixture-jcmc-hinge-reference"/g)).toHaveLength(2);expect(svg).not.toContain('fixture-jcmc-grip');expect(JSON.stringify(d)).toBe(before);
+ const edited=buildPlanSvg(floorplan({fixtures:[{...f,height:.851}],zones:[]}));expect(edited).toContain('data-jcmc-reference-status="needs-review"');expect(edited).not.toContain('fixture-jcmc-lid-reference');
+ const legacy=buildPlanSvg(floorplan({fixtures:[{...f,assetPresetId:undefined,shapeKey:'fridge-vertical',model:'generic'}],zones:[]}));expect(legacy).not.toContain('data-jcmc-reference-status');
+});
