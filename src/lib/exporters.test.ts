@@ -1619,3 +1619,14 @@ it('METOD H80-5 wall fixing required and rail depth reference crossformat, legac
  const svg=await (await svgBlob(d)).text();expect(svg).toContain('data-h80-reference-status="valid"');expect(svg).toContain('data-h80-reference-status="needs-review"');expect(svg).toContain('METOD H80-5: 壁固定必須・未確認');
  const raw=await dxfBlob(d).text();expect(raw).toContain('H80_WALL_ANCHORING=REQUIRED');expect(raw).toContain('H80_ANCHORING_STATUS=UNVERIFIED');expect(raw).toContain('H80_RAIL_INCLUSIVE_D_REFERENCE_MM=415');expect(raw).toContain('METOD H80-5: WALL FIXING REQUIRED / ACTUAL FIXING UNVERIFIED');expect(JSON.stringify(d)).toBe(before);
 });
+
+it('6H75LG actual 1240, catalogue nominal linked 1200, legacy 940 unchanged crossformat',async()=>{
+ const d=makeDocument(createDefaultProject('retail'),[],[],[]),level=d.levels[0]!;
+ const f:Fixture={id:'6h',name:'6H75LG ZA75',kind:'shelf',manufacturer:'オカムラ',model:'6H75LG ZA75',assetPresetId:'okamura-6h75lg-za75-single1240',shapeKey:'rack-five-level-open-medium',levelId:level.id,x:1,y:1,width:1.24,depth:.45,height:2.1,rotation:0,color:'#888',locked:false,placementMode:'floor'};
+ d.fixtures=[f,{...f,id:'edited',width:1.2,x:3},{...f,id:'legacy',assetPresetId:'okamura-6h-shelf',shapeKey:'shelf-open',width:.94,x:5}];const before=JSON.stringify(d);const a=equipmentScheduleEntries(d);
+ expect(a[0]!.lines[5]).toContain('単体W1240・呼称／連結W1200別・棚5段・支持未認証');expect(a[1]!.mountNeedsReview).toBe(true);expect(a[2]!.lines[5]).toBe('床置き');
+ const csv=(await fixturesCsvBlob(d).text()).replace(/^\uFEFF/,'').split('\r\n').map(l=>l.split(','));const i=(name:string)=>csv[0]!.indexOf(name);
+ expect(csv[1]![i('幅(mm)')]).toBe('1240');expect(csv[1]![i('XY位置基準')]).toContain('単体W1240');expect(csv[2]![i('幅(mm)')]).toBe('1200');expect(csv[2]![i('XY位置基準')]).toContain('要確認');expect(csv[3]![i('幅(mm)')]).toBe('940');expect(csv[3]![i('XY位置基準')]).not.toContain('単体W1240');
+ const svg=await (await svgBlob(d)).text();expect(svg).toContain('data-6h-reference-status="valid"');expect(svg).toContain('data-6h-reference-status="needs-review"');
+ const raw=await dxfBlob(d).text();expect(raw).toContain('OKAMURA6H_STANDALONE_W_MM=1240');expect(raw).toContain('OKAMURA6H_CATALOGUE_NOMINAL_W_MM=1200');expect(raw).toContain('OKAMURA6H_SHELF_POSITIONS=APPROXIMATE');expect(raw).toContain('OKAMURA6H_TOP_SUPPORT=UNVERIFIED');expect(JSON.stringify(d)).toBe(before);
+});

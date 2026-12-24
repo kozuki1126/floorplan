@@ -2124,3 +2124,10 @@ it('METOD H80-5 rear panel projection is not rail and mandatory wall warning sur
  const billy={...f,id:'billy',assetPresetId:'ikea-billy-80-202',shapeKey:'shelf-open' as const,model:'BILLY 80×28×202',x:3};
  const both=buildPlanSvg(floorplan({fixtures:[f,billy],zones:[]}));expect(both).toContain('data-role="title-billy-anchoring-warning" data-h80-wall-anchoring-required="true"');expect(both).toContain('METOD H80-5: 壁固定必須・未確認');expect(both).toMatch(/(?:BILLY: 壁固定必須・未確認|BILLY \/ METOD H80-5: 壁固定必須・未確認)/);
 });
+
+it('6H75LG standalone 1240 plan with posts/top deck, catalogue 1200 and legacy 940 distinct',()=>{
+ const f:Fixture={...fixture,id:'6h',name:'6H75LG ZA75',kind:'shelf',manufacturer:'オカムラ',model:'6H75LG ZA75',shapeKey:'rack-five-level-open-medium',assetPresetId:'okamura-6h75lg-za75-single1240',placementMode:'floor',width:1.24,depth:.45,height:2.1,x:1,y:1,rotation:0,phase:'new'};
+ const d=floorplan({fixtures:[f],zones:[]}),before=JSON.stringify(d),svg=buildPlanSvg(d);
+ expect(svg).toContain('data-6h-reference-status="valid" data-6h-standalone-w-mm="1240" data-6h-catalogue-nominal-w-mm="1200" data-6h-linked-w-reference-mm="1200" data-6h-shelf-count="5" data-6h-shelf-positions="approximate" data-6h-top-support="unverified"');expect(svg).toContain('data-role="fixture-6h-top-deck-reference" data-reference-kind="independent-geometry-not-support"');expect(svg.match(/data-role="fixture-6h-post-reference"/g)).toHaveLength(4);expect(JSON.stringify(d)).toBe(before);
+ const old=buildPlanSvg(floorplan({fixtures:[{...f,assetPresetId:'okamura-6h-shelf',shapeKey:'shelf-open',width:.94}],zones:[]}));expect(old).not.toContain('fixture-6h-');expect(old).not.toContain('data-6h-reference-status');
+});

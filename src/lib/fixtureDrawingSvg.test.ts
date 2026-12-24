@@ -341,3 +341,13 @@ it('METOD H80-5 exact BOM with rail omitted and mandatory wall fixing even edite
   const c=parseSvg(buildEquipmentDrawingSvg(doc([control]),f.id));expect(metadata(c).reference).toBeNull();expect(metadata(c).wallAnchoringRequired).toBe(true);expect(find(c,'equipment-reference-lines')).toHaveLength(0);
  }
 });
+
+it('6H75LG standalone W1240 and catalogue/linked W1200 separate, no migrated generic or certified shelf placement',()=>{
+ const f:Fixture={...bs2,id:'6h',name:'6H75LG ZA75',kind:'shelf',manufacturer:'オカムラ',model:'6H75LG ZA75',assetPresetId:'okamura-6h75lg-za75-single1240',shapeKey:'rack-five-level-open-medium',placementMode:'floor',width:1.24,depth:.45,height:2.1,phase:'new'};
+ const d=doc([f]),before=JSON.stringify(d),root=parseSvg(buildEquipmentDrawingSvg(d,f.id)),m=metadata(root);
+ expect(m.scaleDenominator).toBe(20);expect(m.registeredDimensionsMm).toEqual({width:1240,depth:450,height:2100});expect(m.manufacturerNominalDimensionsMm.width).toBe(1240);expect(m.manufacturerNominalDetailsMm.catalogueNominalWidthMm).toBe(1200);expect(m.manufacturerNominalDetailsMm.linkedWidthMm).toBe(1200);expect(m.manufacturerNominalDetailsMm.shelfLevels).toBe(5);expect(m.manufacturerNominalDetailsMm.loadCertified).toBe(false);expect(m.topSupport).toBe(false);expect(m.reference.nearSha256).toMatch(/^83fa38b5/);
+ expect(find(root,'equipment-reference-6h-top-deck')).toHaveLength(1);expect(find(root,'equipment-reference-6h-post')).toHaveLength(8);expect(find(root,'equipment-reference-6h-shelf')).toHaveLength(10);expect(JSON.stringify(d)).toBe(before);
+ for(const control of [{...f,assetPresetId:'okamura-6h-shelf',shapeKey:'shelf-open' as const,width:.94},{...f,width:1.2},{...f,placementMode:'wall' as const},{...f,fixtureTypeId:'unknown'}]){
+  const c=parseSvg(buildEquipmentDrawingSvg(doc([control]),f.id));expect(metadata(c).reference).toBeNull();expect(find(c,'equipment-reference-lines')).toHaveLength(0);
+ }
+});

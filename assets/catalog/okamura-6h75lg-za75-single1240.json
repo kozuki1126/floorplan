@@ -1,0 +1,185 @@
+{
+  "assetId": "okamura-6h75lg-za75-single1240",
+  "revision": "0.1.1",
+  "shapeKey": "rack-five-level-open-medium",
+  "model": "6H75LG ZA75",
+  "maker": "オカムラ",
+  "nominalMm": [
+    1240,
+    450,
+    2100
+  ],
+  "nominalCatalogueWidthMm": 1200,
+  "placementMode": "floor",
+  "supportSurface": false,
+  "fidelity": {
+    "appearance": "Independent static approximate open single-unit 5 shelves, 40mm post envelope and neo-white ZA75; no panels/options, adaptive shelf positions representative"
+  },
+  "sources": [
+    {
+      "url": "https://gmd.okamura.jp/iportal/CatalogPageGroupDetail.do?catalogID=27936770000&method=initial_screen&pageGroupID=348&volumeID=OKM05",
+      "facts": "p693 exact 6H75LG, 1200W nominal, W1=1240 standalone, W2=1200 extension, D450 H2100 five shelf levels, neo-white ZA75. 200kg grade reference only, not certified here."
+    },
+    {
+      "url": "https://gmd.okamura.jp/iportal/CatalogPageGroupDetail.do?catalogID=28260970000&method=initial_screen&pageGroupID=346&volumeID=OKM05",
+      "facts": "family post 40, internal width1160, depth370 at D450, 25mm pitch"
+    },
+    {
+      "url": "https://gmd.okamura.jp/iportal/CatalogPageGroupDetail.do?catalogID=28158570000&method=initial_screen&pageGroupID=36&volumeID=OKM05",
+      "facts": "boltless open shelving, resin baseplates, optional earthquake/anchor accessories not modeled"
+    },
+    {
+      "url": "https://www.offinet.com/furniture/6712664/",
+      "facts": "secondary family 6H75LS, different width; diagram shows lower three clear gaps462 and upper431; representative adjustable pose only, not exact installation or certified positions"
+    }
+  ],
+  "qaTargets": {
+    "lodTriangles": {
+      "near": 12000,
+      "mid": 3000,
+      "far": 500
+    }
+  },
+  "limits": [
+    "Old W940 generic remains independent; do not auto migrate",
+    "No load certification, JIS certification, fixing, assembly or real installation verification",
+    "No original manufacturer photos/drawings copied"
+  ],
+  "dimensionsMm": {
+    "width": 1240,
+    "depth": 450,
+    "height": 2100
+  },
+  "manufacturer": "オカムラ",
+  "additionalArchiveProofs": {
+    "validation.json": "ac225f52dfa73943477dc4ce0d1e0bde3364a80648b1723f5d7a4414139a3fc5",
+    "strict-validation.json": "825efe20f38bc967d7c09c6b070c3183cece0bcde2b4ad9dcdf4d8f213466b41",
+    "geometry-validation.json": "7d1d1351ae59922707bd0dfde989b2de5dd7184d48cbd51dac372bd4ef2b8f35",
+    "outer-plane-overlap.json": "f31d997edbbd4ccfdee610f7ddf6b83c9d23c6c7ad19a7c244f4b972acc6268c",
+    "review-four.jpg": "2a3598486827641d1c9cf0c506a3fee9ab92eb3364dd87e60904656e28aee493",
+    "review-ab.jpg": "23fc96cbd2302e3c4dc7498452c699cc0fd1432b2f1232425816a68a168d0959"
+  },
+  "presetManufacturer": "オカムラ",
+  "catalogContract": {
+    "presetId": "okamura-6h75lg-za75-single1240",
+    "kind": "shelf",
+    "category": "display",
+    "shapeKey": "rack-five-level-open-medium",
+    "placementMode": "floor",
+    "exactStandaloneEnvelopeMm": [
+      1240,
+      450,
+      2100
+    ],
+    "catalogueNominalWidthMm": 1200,
+    "linkedWidthMm": 1200,
+    "cataloguePostWidthMm": 40,
+    "cataloguePostPitchMm": 25,
+    "familyInnerWidthDepthMm": [
+      1160,
+      370
+    ],
+    "modeledTopDeckWidthDepthMm": [
+      1160,
+      450
+    ],
+    "shelfCount": 5,
+    "referenceShelfTopMm": [
+      105,
+      605,
+      1105,
+      1605,
+      2074
+    ],
+    "referenceShelfPoseApproximate": true,
+    "supportSurface": false,
+    "ownSupport": false,
+    "upperSupport": false,
+    "legacyPresetId": "okamura-6h-shelf",
+    "legacyW940Unchanged": true
+  },
+  "sourceArchive": {
+    "path": "assets/pilots/okamura-6h75lg-za75-single1240-v0.1.1-candidate.zip",
+    "bytes": 506293,
+    "sha256": "99a910bab91fc92228a8f44d585a0fdebcf37b57c17a97c41d62071edd1f1035",
+    "revision": "0.1.1"
+  },
+  "runtimeEvidence": {
+    "snapshotIndexSha256": "8966b2f8ec479f7087ae7f3a62808cef84a5df7618d002f828768c8435208136",
+    "sourceManifestBeforeAfterSha256": "6cf10a4d23c263f3880decef7a6bbe53be02b1807a89724e198b398a11510a22",
+    "suiteSummary": "134/2166/0, docs167/0",
+    "renderer": {
+      "environment": "VM SwiftShader software WebGL only, not actual hardware GPU or AAA",
+      "isolatedNative": 1,
+      "farTriangles": 460,
+      "farDraws": 3,
+      "farBytes": 28484,
+      "fullNative": 12,
+      "fullTriangles": 4292,
+      "fullDraws": 39,
+      "fullBytes": 279532,
+      "invalidNative": 0,
+      "rawChecks": "33/33 (14 isolated,15 full,4 invalid)",
+      "raw": "Near1212/3 and Far460/3 exact W1240 D450 H2100 scale1; five modeled deck levels45 vertical rays at FL105/605/1105/1605/2074, 12 front/rear and 12 side clear openings, four feet, no support/load/anchor/light/texture/emission. Full12 allNear prior H80/FT/BW/TRE/VEDBO/SSU exact protected metadata. Invalid old W940 generic9draw H2101 approximate vs authored2100, three new W1200/H2100.5/spoof each exact1 inert no light/emission. JSON exact.",
+      "isolatedGlb": {
+        "bytes": 843808,
+        "sha256": "a6ff6bfc53830d9f4c86e44217f6100ce81d4f2dbb80223bff02dbe991e4d4bd"
+      },
+      "fullGlb": {
+        "bytes": 8889692,
+        "sha256": "8e848c009b7f4c4620602b7767b3e4a2e15bc3a371c3d06cef21a31fa02c62a6"
+      },
+      "invalidGlb": {
+        "bytes": 1381392,
+        "sha256": "fdc52c76921b0710cd7a3caa6a7d5611bec25bad120fa74eb79ccf2f4bb7c5a9"
+      },
+      "limitations": "Fast white five shelf silhouettes readable, flat powdercoated steel, simplified post pitch and shelf joints, not physical material certification. Adjustable shelf levels illustrative, no installation/load/linked module certification."
+    },
+    "uiSummary": "21/21 errors0, exact standalone W1240 vs catalogue/linked1200 vs old940, five adjustable reference decks, deck projection and 4 posts, +0.5 and W1200 strict mismatch, FL geometry no fake support, Undo/reload/mobile/layer hide restore",
+    "drawingSummary": "A3 1:20 native43 paths/76 references, W1240 D450 H2100 exact, W1200 nominal/linked source only, old W940 and edited1200 generic24/ref0 each, CAD6 R12 audit0/fix0/re-save true dimensions, architecture m audit0, CSV/A4/SVG/JSON exact; no formal JIS",
+    "ledgerRenderer": "ISO1/full12/invalid0 raw33/33, standalone native exact no upper/own support",
+    "proofFiles": [
+      {
+        "path": "evidence/aaa-20261224-1950/okamura6h-jis-crossformat-actual.zip",
+        "bytes": 159441,
+        "sha256": "447a8cb605dd6dca138112ca7f689b502f08e60a629d96870ee4c201d90935de"
+      },
+      {
+        "path": "evidence/aaa-20261224-1950/okamura6h-jis-native-pdf.zip",
+        "bytes": 390979,
+        "sha256": "f81454560749071cfcfe76ebad08c1a0f323fdc469d283b654b9283b348c1a2e"
+      },
+      {
+        "path": "evidence/aaa-20261224-1950/okamura6h-jis-a3-a4-pdf.zip",
+        "bytes": 328607,
+        "sha256": "e6e74d039bf31dc714a5d0599886dbd593ffe33449bd1b5aa9d53cb5de950c95"
+      },
+      {
+        "path": "evidence/aaa-20261224-1950/okamura6h-jis-legacy-pdf.zip",
+        "bytes": 293043,
+        "sha256": "efc3e4f34341465defd63cee734cee516db386c55caa1cfebc0714f4460cbda6"
+      },
+      {
+        "path": "evidence/aaa-20261224-1950/okamura6h-jis-edited-pdf.zip",
+        "bytes": 301255,
+        "sha256": "5f0f47315f413fb27497c9bef66d97323d83a03d696c3708a31865a74f7bffec"
+      },
+      {
+        "path": "evidence/aaa-20261224-1950/6h75lg-ui-final-actual.zip",
+        "bytes": 1909601,
+        "sha256": "cfde3c1f7ff98e62b26686ee7bfabd5c2e8cb73d062d5c6b80edccab1559dc23"
+      },
+      {
+        "path": "evidence/aaa-20261224-1950/sixh-renderer-final-actual-compact.zip",
+        "bytes": 363930,
+        "sha256": "8d2fd60834710de45f2936a532890b3387421a66a52eb0b07b3c254a57b7900e"
+      }
+    ],
+    "suiteLog": {
+      "path": "evidence/aaa-20261224-1950/full-suite-final.log",
+      "bytes": 520,
+      "sha256": "b148cdf5824bc734fa7c7f0612cc3440524d84dcf5d849d4619e4d8fd0f5d08e"
+    }
+  },
+  "release": "not released"
+}

@@ -226,3 +226,10 @@ it('METOD H80-5 39 native paths and exact 405 uninstalled depth, legacy no refer
  const split=splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,f.id));expect(split.labels.map(v=>v.text)).toEqual(['W 800','H 2080','D 405']);expect(split.shapes.filter(x=>x.kind==='rect'&&x.strokeWidth===.45).map(x=>[x.w,x.h])).toEqual([[40,20.25],[40,104],[20.25,104]]);
  expect(split.shapes).toHaveLength(39);expect(splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,'legacy')).shapes).toHaveLength(24);
 });
+
+it('6H75LG standalone 1240 native 43 paths, old 940 envelope unchanged',()=>{
+ const f:Fixture={...fixture,id:'6h',name:'6H75LG ZA75',kind:'shelf',manufacturer:'オカムラ',model:'6H75LG ZA75',assetPresetId:'okamura-6h75lg-za75-single1240',shapeKey:'rack-five-level-open-medium',width:1.24,depth:.45,height:2.1,placementMode:'floor'};
+ const d=makeDocument(createDefaultProject('retail'),[],[f,{...f,id:'legacy',assetPresetId:'okamura-6h-shelf',shapeKey:'shelf-open',width:.94}],[]);
+ const split=splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,f.id));expect(split.labels.map(v=>v.text)).toEqual(['W 1240','H 2100','D 450']);expect(split.shapes.filter(x=>x.kind==='rect'&&x.strokeWidth===.45).map(x=>[x.w,x.h])).toEqual([[62,22.5],[62,105],[22.5,105]]);
+ expect(split.shapes).toHaveLength(43);expect(splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,'legacy')).shapes).toHaveLength(24);
+});

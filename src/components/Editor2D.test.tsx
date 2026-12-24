@@ -1821,3 +1821,9 @@ describe('Overlap candidate row identification',()=>{
     expect(overlapFixtureAriaLabel({...b,name:'SS-U1 terminal'})).not.toContain('型番SS-U1');
   });
 });
+
+it('6H exact standalone plan top deck and four posts, old W940 generic unchanged',()=>{
+ const f:Fixture={...createFixture('shelf',2,3),id:'sixh',assetPresetId:'okamura-6h75lg-za75-single1240',shapeKey:'rack-five-level-open-medium',width:1.24,depth:.45,height:2.1,x:2,y:3,rotation:30,placementMode:'floor'};
+ const markup=renderEditor(false,{fixtures:[f],initialScale:150});expect(markup.match(/data-role="fixture-6h-top-deck-reference"/g)).toHaveLength(1);expect(markup.match(/data-role="fixture-6h-post-reference"/g)).toHaveLength(4);expect(markup).toContain('independent-geometry-not-support');
+ const old={...f,assetPresetId:'okamura-6h-shelf',shapeKey:'shelf-open' as const,width:.94};expect(renderEditor(false,{fixtures:[old],initialScale:150})).not.toContain('fixture-6h-post-reference');
+});

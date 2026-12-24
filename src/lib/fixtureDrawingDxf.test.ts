@@ -232,3 +232,11 @@ it('METOD H80-5 exact 405 native outline with mandatory wall fixing and no model
  expect(shapes(all,'equipment-reference-h80-drawer-front','front')).toHaveLength(12);expect(shapes(all,'equipment-reference-h80-shelf','front')).toHaveLength(12);expect(raw).toContain('H80_WALL_ANCHORING=REQUIRED');expect(raw).toContain('H80_ANCHORING_STATUS=UNVERIFIED');expect(raw).toContain('H80_RAIL_INCLUSIVE_D_REFERENCE_MM=415');expect(raw).not.toContain('BILLY_WALL_ANCHORING');
  expect(entities(buildEquipmentDrawingDxf(d,'legacy')).filter(e=>v(e,8)?.startsWith('EQ_REF_'))).toHaveLength(0);expect(JSON.stringify(d)).toBe(before);
 });
+
+it('6H75LG standalone CAD 1240 native width, 1200 linked info only',()=>{
+ const f:Fixture={...bs2,id:'6h',name:'6H75LG ZA75',kind:'shelf',manufacturer:'オカムラ',model:'6H75LG ZA75',assetPresetId:'okamura-6h75lg-za75-single1240',shapeKey:'rack-five-level-open-medium',width:1.24,depth:.45,height:2.1,placementMode:'floor'};
+ const d=make([f,{...f,id:'legacy',assetPresetId:'okamura-6h-shelf',shapeKey:'shelf-open',width:.94}]),before=JSON.stringify(d),raw=buildEquipmentDrawingDxf(d,f.id),all=entities(raw);
+ expect(extent(all.filter(e=>layer(e,'EQ_ENV_FRONT')))).toEqual({x:0,y:0,w:1240,h:2100});expect(extent(all.filter(e=>layer(e,'EQ_ENV_TOP'))).h).toBe(450);
+ expect(shapes(all,'equipment-reference-6h-post','top')).toHaveLength(16);expect(shapes(all,'equipment-reference-6h-shelf','front')).toHaveLength(20);expect(raw).toContain('OKAMURA6H_STANDALONE_W_MM=1240');expect(raw).toContain('OKAMURA6H_CATALOGUE_NOMINAL_W_MM=1200');expect(raw).toContain('OKAMURA6H_TOP_SUPPORT=UNVERIFIED');
+ expect(entities(buildEquipmentDrawingDxf(d,'legacy')).filter(e=>v(e,8)?.startsWith('EQ_REF_'))).toHaveLength(0);expect(JSON.stringify(d)).toBe(before);
+});

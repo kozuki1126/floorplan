@@ -8,6 +8,7 @@ import { tre3sPlanMarks } from '../lib/tre3sPlanSymbol';
 import { bw126PlanMarks } from '../lib/bw126PlanSymbol';
 import { ft90PlanMarks } from '../lib/ft90PlanSymbol';
 import { metodH80PlanMarks } from '../lib/metodH80PlanSymbol';
+import { okamura6hPlanMarks } from '../lib/okamura6hPlanSymbol';
 import { vedboPlanMarks } from '../lib/vedboPlanSymbol';
 import { fosSinglePlanMarks } from '../lib/fosSinglePlanSymbol';
 import { frbcClosedPlanMarks } from '../lib/frbcClosedPlanSymbol';
@@ -4151,6 +4152,13 @@ function FixturePlanSymbol({ fixture, scale }: { fixture: Fixture; scale: number
       <rect data-role="fixture-fos-upper-shelves-reference" data-reference-kind="overlapping-projection-not-support-plane" data-reference-count="2" {...upper} strokeDasharray={`${3/scale} ${2/scale}`}/>
       {posts.map((post,i)=><rect key={i} data-role="fixture-fos-upright-reference" data-reference-kind="independent-static-approximation" {...post}/>)}
       <line data-role="fixture-fos-back-reference" data-reference-kind="independent-static-approximation" {...back}/>
+    </g>;
+  }
+  if(symbol==='rack-five-level-open-medium'&&fixture.assetPresetId==='okamura-6h75lg-za75-single1240'){
+    const {deck,posts}=okamura6hPlanMarks(cx,cy,width,depth);
+    return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
+      <rect data-role="fixture-6h-top-deck-reference" data-reference-kind="independent-geometry-not-support" {...deck}/>
+      {posts.map((post,i)=><rect key={i} data-role="fixture-6h-post-reference" data-reference-kind="independent-static-approximation" {...post}/>)}
     </g>;
   }
   if(symbol==='cabinet-open-three-drawers'&&fixture.assetPresetId==='ikea-metod-h80-5-open-drawers'){

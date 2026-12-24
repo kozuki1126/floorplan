@@ -392,6 +392,7 @@ export type FixtureShapeKey =
   | 'showcase-glass'
   | 'shelf-open'
   | 'cabinet-open-three-drawers'
+  | 'rack-five-level-open-medium'
   | 'bookcase-six-bay-anchoring-reference'
   | 'shelf-gondola'
   | 'gondola-single-two-shelves'
