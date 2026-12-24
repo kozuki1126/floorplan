@@ -55,3 +55,10 @@ it('retains exact and official-body-only MEG equipment selection; both produce o
  for(const id of ['meg','body']){const selected=resolveEquipmentExportSelection(d,'level_ground',{levelId:'level_ground',fixtureId:id});expect(selected.enabled).toBe(true);expect(selected.equipment?.id).toBe(id);expect(selected.error).toBeNull();}
  expect(JSON.stringify(d)).toBe(before);
 });
+
+it('can select static Nocria and independent D401 or legacy envelope without mutating model',()=>{
+ const f:Fixture={id:'nocria',name:'AS-X404R2W',kind:'aircon',levelId:'level_ground',x:1,y:1,width:.798,depth:.396,height:.293,rotation:0,assetPresetId:'fujitsu-as-x404r2',shapeKey:'aircon-wall-dual-side-pods',placementMode:'wall',color:'#ccc',locked:false};
+ const d=makeDocument(createDefaultProject('retail'),[],[f,{...f,id:'installed',depth:.401},{...f,id:'old',shapeKey:'aircon-wall'}],[]),before=JSON.stringify(d);
+ for(const id of ['nocria','installed','old']){const selected=resolveEquipmentExportSelection(d,'level_ground',{levelId:'level_ground',fixtureId:id});expect(selected.enabled).toBe(true);expect(selected.equipment?.id).toBe(id);}
+ expect(JSON.stringify(d)).toBe(before);
+});

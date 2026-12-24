@@ -46,3 +46,12 @@ it('extracts the three distinct MEG nominal body extent paths and model referenc
  expect(find(split.rasterRoot,'equipment-meg-nominal-facts')).toHaveLength(1);
  const bs2=splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,fixture.id));expect(bs2.shapes.length).toBe(34);expect(bs2.labels.map(v=>v.text)).toEqual(['W 1200','H 800','D 600']);
 });
+
+it('keeps exact Nocria static native paths and 798/293/396 dimension text distinct from installed depth',()=>{
+ const unit:Fixture={...fixture,id:'nocria',name:'AS-X404R2W',kind:'aircon',manufacturer:'富士通ゼネラル',model:'AS-X404R2W',assetPresetId:'fujitsu-as-x404r2',shapeKey:'aircon-wall-dual-side-pods',width:.798,depth:.396,height:.293,placementMode:'wall'};
+ const d=makeDocument(createDefaultProject('retail'),[],[unit,{...unit,id:'installed',depth:.401},{...unit,id:'old',shapeKey:'aircon-wall'}],[]);
+ const split=splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,unit.id));
+ expect(split.labels.map(v=>v.text)).toEqual(['W 798','H 293','D 396']);expect(split.shapes.filter(v=>v.kind==='rect'&&v.strokeWidth===.45).map(v=>[v.w,v.h])).toEqual([[159.6,79.2],[159.6,58.6],[79.2,58.6]]);
+ expect(split.shapes.length).toBe(65);expect(find(split.rasterRoot,'equipment-nocria-nominal-facts')).toHaveLength(1);
+ for(const id of ['installed','old'])expect(splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,id)).shapes).toHaveLength(24);
+});

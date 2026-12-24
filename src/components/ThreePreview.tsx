@@ -21,6 +21,7 @@ import { getAssetBlob } from '../lib/assetStore';
 import { builtinAssetForPreset, builtinManifestForPreset } from '../lib/builtinAssets';
 import { authenticateVerifiedNativeAsset, type VerifiedNativeAsset } from '../lib/verifiedImportRegistry';
 import { verifiedImportedFixtureScale } from '../lib/verifiedImportScale';
+import { decideCameraViewRequest, isSafeSelectedNdc, validateCameraViewToken, type CameraViewFrame, type CameraViewToken } from '../lib/cameraViewContract';
 import { levelElevation, levelHeight, levelWorldY } from '../lib/levels';
 import { buildOpeningPlanGeometry, resolveOpeningPlanSemantics } from '../lib/openingGeometry2D';
 import {
@@ -3050,6 +3051,14 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
   const modelRootRef = useRef<THREE.Group | null>(null);
   const focusNearRef=useRef<{request:(id:string)=>void;clear:()=>void}|null>(null);
   const focusNearBusy=useRef(false);
+  const focusViewFrameSerialRef=useRef(0);
+  const focusViewGestureRef=useRef(false);
+  const focusViewProbeRef=useRef<null|(()=>void)>(null);
+  const focusViewProbeCancelRef=useRef<null|(()=>void)>(null);
+  const focusViewMonitorRef=useRef<null|(()=>void)>(null);
+  const focusViewSelectionRef=useRef(selection);
+  focusViewSelectionRef.current=selection;
+  const [focusViewReason,setFocusViewReason]=useState('');
   const [focusNearPending,setFocusNearPending]=useState(false);
   const [focusNearStatus,setFocusNearStatus]=useState<'far'|'loading'|'near'|'fallback'>('far');
   const helperRootRef = useRef<THREE.Group | null>(null);
@@ -3632,6 +3641,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
       animationRef.current = null;
       controls.update();
       const activeCamera = cameraRef.current ?? camera;
+      focusViewMonitorRef.current?.();
       publishLiveCameraFraming(renderer.domElement, activeCamera);
       updateArchitecturalCutaway(cutawayTargetsRef.current, activeCamera, cameraPresetRef.current, controls.target, frontWallCutawayRef.current);
       updateFixtureSelectionOverlayForCamera(selectionRoot, activeCamera, modelRootRef.current ?? modelRoot, renderer.domElement.clientHeight);
@@ -3658,6 +3668,9 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
         renderer.domElement.dataset.renderedTriangles = String(renderer.info.render.triangles);
         renderer.domElement.dataset.renderedLines = String(renderer.info.render.lines);
         renderer.domElement.dataset.shaderProgramCount = String(renderer.info.programs?.length ?? 0);
+        focusViewFrameSerialRef.current++;
+        if(renderer.domElement.dataset.focusViewAudit)renderer.domElement.dataset.focusViewResources=JSON.stringify({programs:renderer.info.programs?.length,textures:renderer.info.memory.textures});
+        focusViewProbeRef.current?.();
       } catch (error) {
         if (pending) rollbackPendingQualitySwap(pending, 'failed');
         console.error('3D quality candidate render failed; the previously rendered scene was restored.', error);
@@ -3865,6 +3878,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
     let controlGestureActive = false;
     let overviewGesture:{bounds:THREE.Box3;pose:OverviewCameraPose}|null=null;
     const onControlStart = () => {
+      focusViewGestureRef.current=true;
       focusNearRef.current?.clear();
       controlGestureActive = true;
       overviewGesture=null;
@@ -3891,6 +3905,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
       invalidateRef.current();
     };
     const onControlEnd = () => {
+      focusViewGestureRef.current=false;
       controlGestureActive = false;overviewGesture=null;
       const activeCamera = cameraRef.current ?? camera;
       recordLiveCameraFraming(
@@ -5221,12 +5236,23 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
     };
     const clearFocus=()=>{
       focusEpoch++;
+      focusViewProbeCancelRef.current?.();
+      focusViewProbeCancelRef.current=null;
+      focusViewProbeRef.current=null;
+      focusViewMonitorRef.current=null;
       setFocusNearStatus('far');
       if(promoted){
         const {far,near,source}=promoted;promoted=null;
+        const lateral=far.userData.importedAssetVerifiedPresetId==='storeexpress-lateral-showcase-90-180';
+        if(lateral&&canvas)canvas.dataset.focusViewReturnPose=JSON.stringify({before:cameraRef.current&&controlsRef.current?{position:cameraRef.current.position.toArray(),quaternion:cameraRef.current.quaternion.toArray(),target:controlsRef.current.target.toArray(),projection:cameraRef.current.projectionMatrix.toArray(),reason:canvas.dataset.cameraFrameReason}:null});
         unregisterLevelPresentationRoot(levelPresentationRef.current,near);
         root.remove(near);disposeObject(near);disposeObject(source,true);
-        if(modelRootRef.current===root&&!cancelled){if(far.parent!==root)attachImportedFixtureRootDeterministically(root,far);refreshLevelPresentation();publishFocus(far,'far');}
+        if(modelRootRef.current===root&&!cancelled){if(far.parent!==root)attachImportedFixtureRootDeterministically(root,far);refreshLevelPresentation();publishFocus(far,'far');
+          if(lateral&&canvas&&cameraRef.current&&controlsRef.current){
+            const prev=JSON.parse(canvas.dataset.focusViewReturnPose??'{}');
+            canvas.dataset.focusViewReturnPose=JSON.stringify({...prev,after:{position:cameraRef.current.position.toArray(),quaternion:cameraRef.current.quaternion.toArray(),target:controlsRef.current.target.toArray(),projection:cameraRef.current.projectionMatrix.toArray(),reason:canvas.dataset.cameraFrameReason}});
+          }
+        }
       }
       if(canvas)delete canvas.dataset.focusNativeFixtureId;
     };
@@ -5240,18 +5266,74 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
       const selected=fixturesRef.current.find(f=>f.id===id);
       const basket=specification?.presetId==='yamato-sl20-red-darkgray-folded';
       const twinSink=specification?.presetId==='maruzen-bs2-126n';
+      const lateral=specification?.presetId==='storeexpress-lateral-showcase-90-180';
       const support=basket&&selected?loadedImportedRoots.find(item=>item.userData.selectableId===selected.supportFixtureId&&item.userData.importedAssetVerifiedPresetId==='tanico-tre-wt180nb'&&item.userData.importedAssetVerifiedLod==='far'&&item.parent===root):undefined;
       if(!asset||!specification||!selected||far.parent!==root||far.userData.importedAssetVerifiedLod!=='far'
         ||(basket?fixturesRef.current.length!==2||loadedImportedRoots.length!==2||!support||!hasGroundedGeometricSupport(selected,fixturesRef.current):loadedImportedRoots.length!==1)
-        ||((specification.presetId==='yamato-pvn901ec100'||twinSink)&&fixturesRef.current.length!==1)
+        ||((specification.presetId==='yamato-pvn901ec100'||twinSink||lateral)&&fixturesRef.current.length!==1)
         ||(twinSink&&(far.userData.importedAssetVerifiedSha256!=='8d417d22f12210b00eff5849e624067d7cd4b2086eb53f04c0799d62398c8f93'||knownMeasuredSanitaryProxy(selected,fixturesRef.current)!=='sink-double-no-backguard'))
+        ||(lateral&&(far.userData.importedAssetVerifiedSha256!=='fd29178ca5d6b6cbb49d4363375e89c862f873f4c17e0d0e56bb27d8ae7aaf89'||knownMeasuredSanitaryProxy(selected,fixturesRef.current)!=='lateral-glass-showcase-closed'))
         ||!canStageFocusedScaleNear(loadedImportedRoots.length,loadedImportedRoots.reduce((n,m)=>n+Number(m.userData.fastBuiltinBytes),0),loadedImportedRoots.reduce((n,m)=>n+Number(m.userData.fastBuiltinRenderTriangles),0),loadedImportedRoots.reduce((n,m)=>n+Number(m.userData.fastBuiltinDraws),0),specification.presetId)){setFocusNearStatus('fallback');return;}
+      const snapshot=():CameraViewFrame|null=>{
+        const camera=cameraRef.current,controls=controlsRef.current,renderer=rendererRef.current;
+        const f=fixturesRef.current.find(f=>f.id===id),s=focusViewSelectionRef.current;
+        if(!camera||!controls||!renderer||!canvas||!f||s?.type!=='fixture'||s.id!==id||activeLevelIdRef.current!==f.levelId||interactionModeRef.current!=='viewing'||overviewLockRef.current||cameraPresetRef.current==='walk'||modelRootRef.current!==root||pendingQualityFrameRef.current)return null;
+        const bounds=measuredFixtureFocusBounds(f,projectRef.current,levels,fixturesRef.current,ceilingsRef.current);
+        if(!bounds)return null;
+        return selectedCameraViewFrame(camera,controls.target,bounds,{cameraGeneration:root.id,cameraId:camera.uuid,selectionId:id,levelId:f.levelId,qualityKey:qualityStateKeyRef.current,boundsKey:JSON.stringify([far.uuid,...bounds.min.toArray(),...bounds.max.toArray()]),viewportWidth:canvas.clientWidth,viewportHeight:canvas.clientHeight,pixelRatio:renderer.getPixelRatio()},focusViewFrameSerialRef.current,focusViewGestureRef.current);
+      };
+      const audit=(stage:string,frame:CameraViewFrame|null,reason?:string)=>{
+        if(!lateral||!canvas)return;
+        const history=JSON.parse(canvas.dataset.focusViewAudit??'[]') as unknown[];
+        history.push({stage,epoch:focusEpoch,root:root.uuid,selectedRoot:far.uuid,frame,zoom:cameraRef.current?.zoom,reason:reason??canvas.dataset.cameraFrameReason,programs:rendererRef.current?.info.programs?.length,textures:rendererRef.current?.info.memory.textures});
+        canvas.dataset.focusViewAudit=JSON.stringify(history.slice(-48));
+        if(reason)canvas.dataset.focusViewReason=reason;
+      };
+      const rejectView=(reason:string,frame:CameraViewFrame|null)=>{
+        audit('reject',frame,reason);setFocusViewReason(reason);setFocusNearStatus('fallback');
+      };
+      const clickFrame=lateral?snapshot():null;
+      if(lateral){
+        setFocusViewReason('');
+        audit('click',clickFrame);
+        if(!clickFrame||clickFrame.gestureActive||!isSafeSelectedNdc(clickFrame.projectedExtents)){
+          rejectView(!clickFrame?'missing-frame':clickFrame.gestureActive?'gesture-active':'unsafe-current-view',clickFrame);return;
+        }
+      }
       const epoch=++focusEpoch;
+      let viewToken:CameraViewToken|null=null;
       focusNearBusy.current=true;setFocusNearPending(true);setFocusNearStatus('loading');
-      const current=()=>!cancelled&&epoch===focusEpoch&&modelRootRef.current===root&&far.parent===root&&(!basket||(support?.parent===root&&hasGroundedGeometricSupport(selected,fixturesRef.current)))&&(!twinSink||fixturesRef.current.length===1)&&!overviewLockRef.current&&canvas?.dataset.selectionFitFixtureId===id&&!pendingQualityFrameRef.current&&qualityStateKeyRef.current===qualityStateKey;
+      const current=()=>!cancelled&&epoch===focusEpoch&&modelRootRef.current===root&&far.parent===root&&(!basket||(support?.parent===root&&hasGroundedGeometricSupport(selected,fixturesRef.current)))&&(!twinSink||fixturesRef.current.length===1)&&!overviewLockRef.current&&(!lateral?canvas?.dataset.selectionFitFixtureId===id:!!viewToken&&validViewToken())&&!pendingQualityFrameRef.current&&qualityStateKeyRef.current===qualityStateKey;
+      const validViewToken=()=>{
+        const frame=snapshot(),reason=viewToken&&frame?validateCameraViewToken(viewToken,frame):'missing-frame';
+        if(reason){rejectView(reason,frame);return false;}return true;
+      };
+      const settleView=()=>new Promise<CameraViewToken|null>(resolve=>{
+        if(!clickFrame){resolve(null);return;}
+        const frames:CameraViewFrame[]=[];
+        let done=false;
+        const finish=(token:CameraViewToken|null)=>{if(done)return;done=true;if(focusViewProbeRef.current===probe){focusViewProbeRef.current=null;focusViewProbeCancelRef.current=null;}window.clearTimeout(timeout);resolve(token);};
+        const probe=()=>{
+          const frame=snapshot();
+          if(epoch!==focusEpoch||cancelled||!frame){finish(null);return;}
+          frames.push(frame);
+          if(frames.length<3){invalidateRef.current();return;}
+          const decision=decideCameraViewRequest('inspect-near',frames,id);
+          if(decision.kind==='preserve'){
+            // The click itself must represent the rendered pose; don't silently settle to a new angle.
+            const reason=validateCameraViewToken(decision.token,{...clickFrame,renderSerial:decision.token.frameSerial});
+            if(!reason){audit('settled',frame);finish(decision.token);return;}
+            rejectView(reason,frame);
+          }else rejectView(decision.kind==='reject'?decision.reason:'not-settled',frame);
+          finish(null);
+        };
+        const timeout=window.setTimeout(()=>{if(epoch===focusEpoch)rejectView('not-settled',snapshot());finish(null);},5000);
+        focusViewProbeRef.current=probe;focusViewProbeCancelRef.current=()=>finish(null);invalidateRef.current();
+      });
       void (async()=>{
         let source:THREE.Group|undefined,near:THREE.Group|undefined;
         try{
+          if(lateral){viewToken=await settleView();if(!viewToken||!current())return;}
           const blob=await getAssetBlob(asset.storageKey);if(!blob||!current())return;
           source=await parseImportedGltfBuffer(await blob.arrayBuffer());if(!current())return;
           const verified=verifiedNativeScenes.get(source);
@@ -5261,11 +5343,17 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
           prepareFastBuiltinPreview(near,true,true);
           const renderer=rendererRef.current,camera=cameraRef.current,scene=sceneRef.current;if(!renderer||!camera||!scene)return;
           await renderer.compileAsync(near,camera,scene);if(!current())return;
+          if(lateral)audit('pre-swap',snapshot());
           promoted={far,near,source};near=undefined;source=undefined;
           unregisterLevelPresentationRoot(levelPresentationRef.current,far);root.remove(far);
           attachImportedFixtureRootDeterministically(root,promoted.near);applySectionBox(promoted.near,sectionBoxRef.current,projectRef.current);
           refreshLevelPresentation();const gl=renderer.getContext();renderer.render(scene,camera);
           if(gl.isContextLost()||gl.getError()!==gl.NO_ERROR||renderer.info.render.calls<=0)throw Error('focus near WebGL proof');
+          if(lateral){
+            if(!validViewToken())throw Error('focus view changed during swap');
+            audit('post-swap',snapshot());
+            focusViewMonitorRef.current=()=>{if(!validViewToken()){clearFocus();setFocusNearStatus('fallback');}};
+          }
           publishFocus(promoted.near,specification.lod);setFocusNearStatus('near');if(canvas)canvas.dataset.focusNativeFixtureId=id;
         }catch{if(epoch===focusEpoch&&!cancelled){clearFocus();setFocusNearStatus('fallback');}}finally{if(near)disposeObject(near);if(source)disposeObject(source,true);if(epoch===focusEpoch&&!cancelled&&!promoted)setFocusNearStatus('fallback');focusNearBusy.current=false;setFocusNearPending(false);}
       })();
@@ -5727,12 +5815,13 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
   const focusableFixture=interactionMode==='viewing'&&!overviewLock&&cameraPreset!=='walk'&&viewSettings.layers.fixtures&&selection?.type==='fixture'
     ?fixtures.find(f=>f.id===selection.id&&f.levelId===activeLevelId):undefined;
   const focusedTwinSinkEligible=!!focusableFixture&&fixtures.length===1&&knownMeasuredSanitaryProxy(focusableFixture,fixtures)==='sink-double-no-backguard';
+  const focusedLateralEligible=!!focusableFixture&&fixtures.length===1&&knownMeasuredSanitaryProxy(focusableFixture,fixtures)==='lateral-glass-showcase-closed';
   useEffect(()=>{
     const canvas=rendererRef.current?.domElement;
     if(canvas&&canvas.dataset.selectionFitFixtureId&&canvas.dataset.selectionFitFixtureId!==focusableFixture?.id){
       delete canvas.dataset.selectionFitFixtureId;delete canvas.dataset.selectionFitContainsBounds;delete canvas.dataset.selectionFitDirection;
     }
-    focusNearRef.current?.clear();
+    focusNearRef.current?.clear();setFocusViewReason('');
   },[focusableFixture?.id]);
   const focusSelectedFixture=(front=false)=>{
     focusNearRef.current?.clear();
@@ -5750,6 +5839,34 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
     invalidateRef.current();
   };
 
+  const fitLateralCurrentAngle=()=>{
+    if(!focusedLateralEligible||!focusableFixture)return;
+    focusNearRef.current?.clear();setFocusViewReason('');
+    const camera=cameraRef.current,controls=controlsRef.current,renderer=rendererRef.current;
+    if(!camera||!controls||!renderer)return;
+    const bounds=measuredFixtureFocusBounds(focusableFixture,project,levels,fixtures,ceilings);
+    if(!bounds)return;
+    const frame=selectedCameraViewFrame(camera,controls.target,bounds,{cameraGeneration:modelRootRef.current?.id??0,cameraId:camera.uuid,selectionId:focusableFixture.id,levelId:focusableFixture.levelId,qualityKey:qualityStateKey,boundsKey:bounds.min.toArray().concat(bounds.max.toArray()).join(','),viewportWidth:renderer.domElement.clientWidth,viewportHeight:renderer.domElement.clientHeight,pixelRatio:renderer.getPixelRatio()},focusViewFrameSerialRef.current,focusViewGestureRef.current);
+    const decision=decideCameraViewRequest('explicit-fit-current-angle',[frame],focusableFixture.id);
+    if(decision.kind!=='explicit-fit-current-angle')return;
+    const target=bounds.getCenter(new THREE.Vector3()),direction=new THREE.Vector3(...decision.direction);
+    // OrbitControls may retain an unapplied damping delta after a completed drag.
+    // Flush only for this explicit operator command, restore the captured pose,
+    // then fit from that exact direction. Normal orbit, Home and top are unchanged.
+    const captured=camera.clone(),capturedTarget=controls.target.clone(),damping=controls.enableDamping;
+    controls.enableDamping=false;
+    try{
+      controls.update();
+      if(camera instanceof THREE.PerspectiveCamera&&captured instanceof THREE.PerspectiveCamera)camera.copy(captured);
+      else if(camera instanceof THREE.OrthographicCamera&&captured instanceof THREE.OrthographicCamera)camera.copy(captured);
+      controls.target.copy(capturedTarget);
+      if(!fitSelectedBoundsCurrentAngle(camera,target,direction,bounds)){controls.update();return;}
+      controls.target.copy(target);controls.maxDistance=cameraLimitsForBounds(bounds,camera.position).maxDistance;controls.update();
+    }finally{controls.enableDamping=damping;}
+    cameraUserAdjustedRef.current=true;recordLiveCameraFraming(camera,collectRenderableBounds(modelRootRef.current,activeProject),'selected-fixture-explicit-angle-fit',true);
+    renderer.domElement.dataset.focusViewExplicitFit=JSON.stringify({direction:decision.direction,now:camera.position.clone().sub(controls.target).normalize().toArray(),safe:inspectCameraBoundsFraming(camera,bounds).safeContainsBounds});
+    publishLiveCameraFraming(renderer.domElement,camera);invalidateRef.current();
+  };
   const setPreset = (preset: CameraPreset) => {
     focusNearRef.current?.clear();
     const camera = cameraRef.current;
@@ -6266,11 +6383,12 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
         </button>
       </div>
       {viewIsolationEligible&&<button type="button" className={viewIsolationId?'icon-tool active':'icon-tool'} aria-label="選択什器のみ一時表示" aria-pressed={!!viewIsolationId} title="全て実寸ロード済みの単階・床置什器のみ対応。他什器は一時表示せず設計・GLBを変更しません" style={{position:'absolute',right:62,bottom:44,zIndex:3,background:'rgba(22,32,35,.92)',padding:'5px 9px',border:'1px solid var(--border)',borderRadius:8,display:'inline-flex',alignItems:'center'}} onClick={()=>{if(viewIsolationId){setViewIsolationId(null);return;}if(selection&&nativeFixtureIsolationTargets(modelRootRef.current,{id:selection.id,ids:fixtures.map(f=>f.id)}))setViewIsolationId(selection.id);}}><EyeOff size={15}/><span style={{whiteSpace:'nowrap',fontSize:11}}>単</span></button>}
-      {interactionMode==='viewing'&&selection?.type==='fixture'&&!validationFocus&&<button type="button" className={viewingSelectionHidden?'icon-tool active':'icon-tool'} aria-label="選択枠を一時非表示" aria-pressed={viewingSelectionHidden} title="閲覧時のみ選択枠を隠す（選択・設計・GLBは変えません）" style={{position:'absolute',right:12,bottom:(focusableFixture?.assetPresetId==='yamato-uds211w10-min168'||focusableFixture?.assetPresetId==='yamato-pvn901ec100'||focusableFixture?.assetPresetId==='yamato-sl20-red-darkgray-folded'||focusedTwinSinkEligible)?86:44,zIndex:3,background:'rgba(22,32,35,.92)',padding:'5px 9px',border:'1px solid var(--border)',borderRadius:8,display:'inline-flex',gap:5,alignItems:'center'}} onClick={()=>setHideViewingSelection(v=>!v)}><EyeOff size={15}/><span style={{whiteSpace:'nowrap',fontSize:11}}>枠</span></button>}
-      {fastBuiltinReady&&((focusableFixture?.assetPresetId==='yamato-uds211w10-min168'&&fixtures.length<=2)||(focusableFixture?.assetPresetId==='yamato-pvn901ec100'&&fixtures.length===1)||(focusableFixture?.assetPresetId==='yamato-sl20-red-darkgray-folded'&&fixtures.length===2)||focusedTwinSinkEligible)&&focusableFixture&&(
-        <div role="group" aria-label={focusableFixture?.assetPresetId==='yamato-sl20-red-darkgray-folded'?'バスケット中景詳細表示':focusableFixture?.assetPresetId==='yamato-pvn901ec100'?'カート単体近景表示':focusedTwinSinkEligible?'二槽シンク単体近景表示':'はかり単体近景表示'} style={{position:'absolute',right:12,bottom:44,zIndex:3,display:'flex',alignItems:'center',gap:8,background:'rgba(22,32,35,.92)',padding:'5px 9px',borderRadius:8,border:'1px solid var(--border)'}}>
-          <button type="button" className={focusNearStatus==='near'?'icon-tool active':'icon-tool'} aria-label={focusableFixture?.assetPresetId==='yamato-sl20-red-darkgray-folded'?'選択バスケットの中景詳細':focusableFixture?.assetPresetId==='yamato-pvn901ec100'?'選択カートの近景詳細':focusedTwinSinkEligible?'選択シンクの近景詳細':'選択はかりの近景詳細'} aria-pressed={focusNearStatus==='near'} disabled={focusNearPending} title="単体検証用近景（全景・選択変更で遠景に戻ります）" onClick={()=>{if(focusNearStatus==='near'){focusNearRef.current?.clear();return;}focusSelectedFixture(!focusedTwinSinkEligible);focusNearRef.current?.request(focusableFixture.id);}}><View size={15}/><span aria-hidden="true">詳</span></button>
-          <span role="status" aria-live="polite" data-focus-near-status={focusNearPending&&focusNearStatus!=='loading'?'waiting':focusNearStatus} style={{fontSize:11,color:'var(--text)',whiteSpace:'nowrap'}}>{focusNearPending&&focusNearStatus!=='loading'?'取消処理中…遠景保持':focusNearStatus==='near'?(focusableFixture?.assetPresetId==='yamato-sl20-red-darkgray-folded'?'中景詳細表示':'近景詳細表示'):focusNearStatus==='loading'?'近景確認中…':focusNearStatus==='fallback'?'遠景保持・再試行可':'軽量遠景表示'}</span>
+      {interactionMode==='viewing'&&selection?.type==='fixture'&&!validationFocus&&<button type="button" className={viewingSelectionHidden?'icon-tool active':'icon-tool'} aria-label="選択枠を一時非表示" aria-pressed={viewingSelectionHidden} title="閲覧時のみ選択枠を隠す（選択・設計・GLBは変えません）" style={{position:'absolute',right:12,bottom:(focusableFixture?.assetPresetId==='yamato-uds211w10-min168'||focusableFixture?.assetPresetId==='yamato-pvn901ec100'||focusableFixture?.assetPresetId==='yamato-sl20-red-darkgray-folded'||focusedTwinSinkEligible||focusedLateralEligible)?86:44,zIndex:3,background:'rgba(22,32,35,.92)',padding:'5px 9px',border:'1px solid var(--border)',borderRadius:8,display:'inline-flex',gap:5,alignItems:'center'}} onClick={()=>setHideViewingSelection(v=>!v)}><EyeOff size={15}/><span style={{whiteSpace:'nowrap',fontSize:11}}>枠</span></button>}
+      {fastBuiltinReady&&((focusableFixture?.assetPresetId==='yamato-uds211w10-min168'&&fixtures.length<=2)||(focusableFixture?.assetPresetId==='yamato-pvn901ec100'&&fixtures.length===1)||(focusableFixture?.assetPresetId==='yamato-sl20-red-darkgray-folded'&&fixtures.length===2)||focusedTwinSinkEligible||focusedLateralEligible)&&focusableFixture&&(
+        <div role="group" aria-label={focusableFixture?.assetPresetId==='yamato-sl20-red-darkgray-folded'?'バスケット中景詳細表示':focusableFixture?.assetPresetId==='yamato-pvn901ec100'?'カート単体近景表示':focusedTwinSinkEligible?'二槽シンク単体近景表示':focusedLateralEligible?'ショーケース単体近景表示':'はかり単体近景表示'} style={{position:'absolute',right:12,bottom:44,zIndex:3,display:'flex',alignItems:'center',gap:8,background:'rgba(22,32,35,.92)',padding:'5px 9px',borderRadius:8,border:'1px solid var(--border)'}}>
+          <button type="button" className={focusNearStatus==='near'?'icon-tool active':'icon-tool'} aria-label={focusableFixture?.assetPresetId==='yamato-sl20-red-darkgray-folded'?'選択バスケットの中景詳細':focusableFixture?.assetPresetId==='yamato-pvn901ec100'?'選択カートの近景詳細':focusedTwinSinkEligible?'選択シンクの近景詳細':focusedLateralEligible?'選択ショーケースの近景詳細':'選択はかりの近景詳細'} aria-pressed={focusNearStatus==='near'} disabled={focusNearPending} title="単体検証用近景（全景・選択変更で遠景に戻ります）" onClick={()=>{if(focusNearStatus==='near'){focusNearRef.current?.clear();return;}if(!focusedLateralEligible)focusSelectedFixture(!focusedTwinSinkEligible);focusNearRef.current?.request(focusableFixture.id);}}><View size={15}/><span aria-hidden="true">詳</span></button>
+          {focusedLateralEligible&&<button type="button" className="icon-tool" aria-label="現在角度で選択什器を収める" title="現在角度を保ち選択什器全体を収める（明示操作）" disabled={focusNearPending} onClick={fitLateralCurrentAngle}><Scan size={15}/><span aria-hidden="true">収</span></button>}
+          <span role="status" aria-live="polite" data-focus-near-status={focusNearPending&&focusNearStatus!=='loading'?'waiting':focusNearStatus} style={{fontSize:11,color:'var(--text)',whiteSpace:'nowrap'}}>{focusNearPending&&focusNearStatus!=='loading'?'取消処理中…遠景保持':focusNearStatus==='near'?(focusableFixture?.assetPresetId==='yamato-sl20-red-darkgray-folded'?'中景詳細表示':'近景詳細表示'):focusNearStatus==='loading'?'近景確認中…':focusNearStatus==='fallback'?(focusedLateralEligible&&focusViewReason==='unsafe-current-view'?'遠景保持・収める操作へ':'遠景保持・再試行可'):'軽量遠景表示'}</span>
         </div>
       )}
       <div id="three-keyboard-help" className="three-overlay-note">
@@ -15936,6 +16054,38 @@ export function measuredFixtureFocusBounds(fixture:Fixture,project:StoreProject,
   return bounds.expandByScalar(Math.max(.12,Math.max(w,d,h)*.15));
 }
 
+/** Snapshot the actual projection and pose without controls update or camera fit. */
+export function selectedCameraViewFrame(camera:THREE.PerspectiveCamera|THREE.OrthographicCamera,target:THREE.Vector3,bounds:THREE.Box3,context:CameraViewFrame['context'],renderSerial:number,gestureActive:boolean):CameraViewFrame{
+  camera.updateMatrixWorld(true);
+  const xyz=boundsCorners(bounds).map(p=>p.project(camera));
+  const extent=(axis:'x'|'y'|'z')=>[Math.min(...xyz.map(p=>p[axis])),Math.max(...xyz.map(p=>p[axis]))] as const;
+  return {renderSerial,context,gestureActive,pose:{position:camera.position.toArray(),quaternion:camera.quaternion.toArray(),target:target.toArray(),up:camera.up.toArray(),projectionMatrix:camera.projectionMatrix.toArray()},projectedExtents:[...extent('x'),...extent('y'),...extent('z')]};
+}
+/** Explicit operator action only. Recenter along the current optical axis, keeping up/projection type. */
+export function fitSelectedBoundsCurrentAngle(camera:THREE.PerspectiveCamera|THREE.OrthographicCamera,target:THREE.Vector3,direction:THREE.Vector3,bounds:THREE.Box3):boolean{
+  if(bounds.isEmpty()||!direction.lengthSq())return false;
+  const candidate=camera.clone();
+  const size=bounds.getSize(new THREE.Vector3());
+  const distance= camera instanceof THREE.PerspectiveCamera?fitProjectedBoundsDistance(bounds,target,direction,camera,camera.aspect):Math.max(3,size.length()*2);
+  candidate.position.copy(target).addScaledVector(direction,distance);
+  if(candidate instanceof THREE.OrthographicCamera){
+    const aspect=(candidate.right-candidate.left)/Math.max(.001,candidate.top-candidate.bottom);
+    candidate.zoom=1;fitOrthographicBounds(candidate,bounds,target,direction,aspect);
+  }
+  candidate.lookAt(target);
+  candidate.far=cameraLimitsForBounds(bounds,candidate.position).far;
+  candidate.updateProjectionMatrix();
+  for(let i=0;i<12&&!inspectCameraBoundsFraming(candidate,bounds).safeContainsBounds;i++){
+    if(candidate instanceof THREE.PerspectiveCamera)candidate.position.copy(target).addScaledVector(direction,candidate.position.distanceTo(target)*1.2);
+    else candidate.zoom/=1.2;
+    candidate.far=cameraLimitsForBounds(bounds,candidate.position).far;candidate.updateProjectionMatrix();
+  }
+  if(!inspectCameraBoundsFraming(candidate,bounds).safeContainsBounds)return false;
+  if(camera instanceof THREE.PerspectiveCamera&&candidate instanceof THREE.PerspectiveCamera)camera.copy(candidate);
+  else if(camera instanceof THREE.OrthographicCamera&&candidate instanceof THREE.OrthographicCamera)camera.copy(candidate);
+  else return false;
+  return true;
+}
 type OverviewCameraPose=Readonly<{position:THREE.Vector3;quaternion:THREE.Quaternion;target:THREE.Vector3;zoom:number}>;
 export function captureOverviewCameraPose(camera:THREE.PerspectiveCamera|THREE.OrthographicCamera,target:THREE.Vector3):OverviewCameraPose{
   return {position:camera.position.clone(),quaternion:camera.quaternion.clone(),target:target.clone(),zoom:camera.zoom};
@@ -17294,6 +17444,7 @@ export function fastBuiltinPreviewEmissive(color:THREE.Color,presetId:string,ena
 }
 
 const FOCUSED_NATIVE_NEAR_SPECS=[
+  {presetId:'storeexpress-lateral-showcase-90-180',lod:'near' as const,revision:'0.1.2',triangles:4072,draws:4,bytes:299048,sha:'4b867f20384e4611899b4cbc6d66217d600c5bc9ece6114648d677019e8590c2',shape:'lateral-glass-showcase-closed'},
   // Exact static twin-basin asset; keep global far budget and explicit one-fixture inspection.
   {presetId:'maruzen-bs2-126n',lod:'near' as const,revision:'0.1.1',triangles:3376,draws:4,bytes:173480,sha:'53d8110509d3d920663c99c653059435e277d8bb334e8db836542bd4794a1c4a',shape:'sink-double-no-backguard'},
   {presetId:'yamato-uds211w10-min168',lod:'near' as const,revision:'0.1.2',triangles:1260,draws:4,bytes:64440,sha:'7327b6714950bd1367b15df35515a2dd875ae757ec32f4a800c2344d7fc8e924',shape:'digital-scale-counter'},
@@ -17302,6 +17453,7 @@ const FOCUSED_NATIVE_NEAR_SPECS=[
 ] as const;
 export function canStageFocusedScaleNear(models:number,bytes:number,triangles:number,draws:number,presetId='yamato-uds211w10-min168'):boolean{
   const spec=FOCUSED_NATIVE_NEAR_SPECS.find(s=>s.presetId===presetId);
+  if(spec?.presetId==='storeexpress-lateral-showcase-90-180'&&(bytes!==47672||triangles!==488||draws!==4))return false;
   if(spec?.presetId==='maruzen-bs2-126n'&&(bytes!==28912||triangles!==496||draws!==4))return false;
   return !!spec&&models===(spec.presetId==='yamato-sl20-red-darkgray-folded'?2:1)&&[bytes,triangles,draws].every(v=>Number.isFinite(v)&&v>=0)&&bytes+spec.bytes<=FAST_BUILTIN_PREVIEW_BUDGET.bytes&&triangles+spec.triangles<=FAST_BUILTIN_PREVIEW_BUDGET.triangles&&draws+spec.draws<=FAST_BUILTIN_PREVIEW_BUDGET.draws;
 }
@@ -17319,8 +17471,9 @@ export function prepareFastBuiltinPreview(root: THREE.Group, enableDarkFill=true
   const nocria=spec.presetId==='fujitsu-as-x404r2'&&spec.lod==='far';
   const nocriaRoles=new Map([['Dark gray recessed intake and seam',32],['Neutral gray outlet and mounting detail',88],['Satin ceramic-like closed face',32],['Warm white molded indoor housing',316]]);
   if(nocria&&manifest.sha256!=='646de38ea3e5d62a7d05b66cd817256342b54194f4b2db47e9dfc30a4cdd0122')throw Error('Fast built-in nocria exact identity');
-  const lateralGlass=spec.presetId==='storeexpress-lateral-showcase-90-180'&&spec.lod==='far';
-  if(lateralGlass&&manifest.sha256!=='fd29178ca5d6b6cbb49d4363375e89c862f873f4c17e0d0e56bb27d8ae7aaf89')throw Error('Fast built-in showcase exact identity');
+  const lateralGlass=spec.presetId==='storeexpress-lateral-showcase-90-180'&&(spec.lod==='far'||spec.lod==='near');
+  const lateralNear=lateralGlass&&spec.lod==='near';
+  if(lateralGlass&&manifest.sha256!==(lateralNear?'4b867f20384e4611899b4cbc6d66217d600c5bc9ece6114648d677019e8590c2':'fd29178ca5d6b6cbb49d4363375e89c862f873f4c17e0d0e56bb27d8ae7aaf89'))throw Error('Fast built-in showcase exact identity');
   const lateralPanes=new Map([
     ['Material_batch_interiorAndSideGlass',{role:'interiorAndSideGlass',triangles:84,vertices:168,face:56,edge:112}],
     ['Material_batch_leftDoorGlass',{role:'leftDoorGlass',triangles:12,vertices:24,face:8,edge:16}],
@@ -17383,15 +17536,15 @@ export function prepareFastBuiltinPreview(root: THREE.Group, enableDarkFill=true
         }
         if(lateralGlass){
           const color=object.geometry.getAttribute('color');
-          if(object.name!=='Material_batch_opaque'||object.userData.batchRole!=='opaque'||triangles!==380
+          if(object.name!=='Material_batch_opaque'||object.userData.batchRole!=='opaque'||triangles!==(lateralNear?3964:380)
             ||material.name!=='Opaque black powder-coated frame and laminate'||!material.vertexColors||material.side!==THREE.DoubleSide
-            ||!(color instanceof THREE.BufferAttribute)||!(color.array instanceof Float32Array)||color.normalized||color.itemSize!==3||color.count!==704
+            ||!(color instanceof THREE.BufferAttribute)||!(color.array instanceof Float32Array)||color.normalized||color.itemSize!==3||color.count!==(lateralNear?5928:704)
             ||color.count!==object.geometry.getAttribute('position').count||!material.depthWrite||!material.depthTest||material.blending!==THREE.NormalBlending
             ||material.alphaTest!==0||material.alphaHash||!material.colorWrite||material.color.r!==1||material.color.g!==1||material.color.b!==1
             ||Math.abs(material.metalness-.1)>1e-6||Math.abs(material.roughness-.43)>1e-6)throw Error('Fast built-in showcase exact opaque RGB batch');
-          const rows=[[.008,.010,.013,48],[.010,.012,.015,288],[.014,.016,.020,48],[.40,.43,.47,320]].map(([r,g,b,n])=>({rgb:[r,g,b].map(Math.fround),remaining:n}));
+          const rows=(lateralNear?[[.008,.010,.013,419],[.010,.012,.015,1963],[.014,.016,.020,48],[.40,.43,.47,3498]]:[[.008,.010,.013,48],[.010,.012,.015,288],[.014,.016,.020,48],[.40,.43,.47,320]]).map(([r,g,b,n])=>({rgb:[r,g,b].map(Math.fround),remaining:n}));
           for(let i=0;i<color.array.length;i+=3){
-            const row=rows.find(row=>row.rgb.every((v,k)=>color.array[i+k]===v));
+            const row=rows.find(row=>row.rgb.every((v,k)=>lateralNear?Math.abs(color.array[i+k]-v)<=1e-7:color.array[i+k]===v));
             if(!row||--row.remaining<0)throw Error('Fast built-in showcase invalid authored opaque RGB');
           }
           if(rows.some(row=>row.remaining!==0))throw Error('Fast built-in showcase opaque color counts');
@@ -17421,7 +17574,7 @@ export function prepareFastBuiltinPreview(root: THREE.Group, enableDarkFill=true
     meshes.push(object);
   });
   if(nocria&&(nocriaRoles.size!==0||draws!==4||renderTriangles!==468||sources.size!==4))throw Error('Fast built-in nocria four opaque batches');
-  if(lateralGlass&&(lateralPanes.size!==0||glassMeshes.size!==3||lateralOpaqueMeshes!==1||draws!==4||renderTriangles!==488||sources.size!==2))throw Error('Fast built-in showcase complete four-batch contract');
+  if(lateralGlass&&(lateralPanes.size!==0||glassMeshes.size!==3||lateralOpaqueMeshes!==1||draws!==4||renderTriangles!==(lateralNear?4072:488)||sources.size!==2))throw Error('Fast built-in showcase complete four-batch contract');
   if (allowGlass && (glassNames.size !== 0 || glassMeshes.size !== 2)) throw new Error('Fast built-in requires both original glass panes');
   if (rtsGlass && rtsVertexColorMeshes !== 1) throw new Error('Fast built-in RTS requires original vertex colors');
   if (megColor && megVertexColorMeshes !== 1) throw new Error('Fast built-in MEG requires original control vertex colors');

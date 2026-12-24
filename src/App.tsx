@@ -36,6 +36,7 @@ import {
 import { validateAndStoreAssetFile } from './lib/assetValidation';
 import { builtinAssetForPreset, builtinManifestForPreset, isBuiltinAssetStorageKey } from './lib/builtinAssets';
 import { inspectLateralShowcaseUpgrade, planLateralShowcaseUpgrade } from './lib/lateralShowcaseUpgrade';
+import { inspectNocriaUpgrade, planNocriaUpgrade } from './lib/nocriaUpgrade';
 import { inspectFixtureModelReference } from './lib/fixtureModelStatus';
 import { authenticateVerifiedNativeAsset, hasVerifiedNativeAssetByteLength, type VerifiedNativeAsset } from './lib/verifiedImportRegistry';
 import { fixtureHeight, fixturePlacementMode, applyFixturePatch, detachChildren, hasGroundedGeometricSupport, hasValidWallFixtureHost, isSupportFixture, isSurfacePlaceable, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureReferenceAlignment, type FloorFixtureReferenceDatum, planSurfaceFixtureEdgeAlignment, type SurfaceAlignMode, planSurfaceFixtureSideDuplicate, type SurfaceDuplicateSide, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, planPreciseSurfaceFixtureInPlaceRotation, planSupportedFixtureRotationGesture, planSurfaceFixtureLocalNudge, fixtureSupportPlane, placeFixtureOnSupport } from './lib/fixturePlacement';
@@ -643,6 +644,7 @@ export default function App() {
     : undefined;
   const selectedFixtureIsReadOnly = Boolean(selectedFixture && (workspaceReadOnly || selectedFixture.locked));
   const showcaseUpgradeStatus=selectedFixture?inspectLateralShowcaseUpgrade(history.present,selectedFixture.id,resolvedActiveLevelId):null;
+  const nocriaUpgradeStatus=selectedFixture?inspectNocriaUpgrade(history.present,selectedFixture.id,resolvedActiveLevelId):null;
   const selectedModelReference=selectedFixture?inspectFixtureModelReference(selectedFixture,history.present,{storeyHeight:activeLevel?.height,walls:activeWalls,ceilings:activeCeilings,openings:activeOpenings}):null;
   const selectedFixtureAssetId = selectedFixture?.fixtureTypeId
     ? fixtureTypes.find((type) => type.id === selectedFixture.fixtureTypeId)?.assetModelId
@@ -1091,6 +1093,13 @@ export default function App() {
     if(activeLevelIsLocked()||selection?.type!=='fixture'||selection.id!==id||selections.length>1)return;
     const current=presentRef.current;
     const result=planLateralShowcaseUpgrade(current,id,resolvedActiveLevelId);
+    if(!result)return;
+    void commit({fixtures:result.fixtures,fixtureTypes:result.fixtureTypes,assets:result.assets});
+  },[activeLevelIsLocked,selection,selections.length,resolvedActiveLevelId,commit]);
+
+  const handleUpgradeNocria=useCallback((id:string)=>{
+    if(activeLevelIsLocked()||selection?.type!=='fixture'||selection.id!==id||selections.length>1)return;
+    const result=planNocriaUpgrade(presentRef.current,id,resolvedActiveLevelId);
     if(!result)return;
     void commit({fixtures:result.fixtures,fixtureTypes:result.fixtureTypes,assets:result.assets});
   },[activeLevelIsLocked,selection,selections.length,resolvedActiveLevelId,commit]);
@@ -3183,6 +3192,8 @@ export default function App() {
                 showcaseUpgradeStatus={showcaseUpgradeStatus}
                 modelReferenceStatus={selectedModelReference}
                 onUpgradeLateralShowcase={handleUpgradeLateralShowcase}
+                nocriaUpgradeStatus={nocriaUpgradeStatus}
+                onUpgradeNocria={handleUpgradeNocria}
                 onChangeFixtureWallHost={handleChangeFixtureWallHost}
                 onChangeWallMountElevation={handleChangeWallMountElevation}
                 onPreciseFixtureNudge={handlePreciseFixtureNudge}

@@ -103,3 +103,29 @@ it('refuses MEG official body-only size as a fixed-envelope match, and suppresse
  // geometric check in the placement/ledger workflow, not implied by this sheet.
  const floating=doc([meg]);expect(metadata(parseSvg(buildEquipmentDrawingSvg(floating,meg.id))).status).toBe('fixed-envelope-match');
 });
+
+const nocria:Fixture={...bs2,id:'nocria-1',name:'AS-X404R2W',kind:'aircon',manufacturer:'富士通ゼネラル',model:'AS-X404R2W',assetPresetId:'fujitsu-as-x404r2',shapeKey:'aircon-wall-dual-side-pods',width:.798,depth:.396,height:.293,placementMode:'wall',phase:'new'};
+it('shows static Nocria body at 1:5 and separates installed and dynamic facts from model geometry',()=>{
+ const d=doc([nocria]),before=JSON.stringify(d);const root=parseSvg(buildEquipmentDrawingSvg(d,nocria.id)),m=metadata(root);
+ expect(m.registeredDimensionsMm).toEqual({width:798,depth:396,height:293});expect(m.manufacturerNominalDimensionsMm).toEqual(m.registeredDimensionsMm);
+ expect(m.manufacturerNominalDetailsMm).toMatchObject({installedProjectionMm:401,additionalNominalWallOffsetMm:5,maximumOpenProjectionMm:550,sideFanMovementCalloutsMm:[30,40],dynamicDimensionsAreNotClearanceCertification:true});
+ expect(m.scaleDenominator).toBe(5);expect(m.reference.nearSha256).toBe('95d205080952266cd5aad273ad3782d885832f0160400012aea67fed0e5f3a93');
+ const views=find(root,'equipment-view'),envelopes=views.map(v=>find(v,'equipment-registered-envelope')[0]!);
+ expect(envelopes.map(e=>[val(e,'width'),val(e,'height')])).toEqual([[159.6,79.2],[159.6,58.6],[79.2,58.6]]);
+ const panel=find(views[1]!,'equipment-reference-nocria-front-panel')[0]!,grille=find(views[0]!,'equipment-reference-nocria-upper-grille')[0]!;
+ expect([val(panel,'width')*5,val(panel,'height')*5]).toEqual([688,205]);expect([val(grille,'width')*5,val(grille,'height')*5]).toEqual([590,241]);
+ expect((val(grille,'y')-val(envelopes[0]!,'y'))*5).toBeCloseTo(47,8);
+ const pods=find(root,'equipment-reference-nocria-pod-seam');expect(pods).toHaveLength(4);expect((val(pods[0]!,'x1')-val(envelopes[0]!,'x'))*5).toBeCloseTo(49,8);
+ const oval=find(views[2]!,'equipment-reference-nocria-side-grille');expect(oval).toHaveLength(16);
+ const xs=oval.flatMap(n=>[val(n,'x1'),val(n,'x2')]),ys=oval.flatMap(n=>[val(n,'y1'),val(n,'y2')]);
+ expect((Math.max(...xs)-Math.min(...xs))*5).toBeCloseTo(224,6);expect((Math.max(...ys)-Math.min(...ys))*5).toBeCloseTo(210,6);
+ for(const view of views){const e=find(view,'equipment-registered-envelope')[0]!,a=val(e,'x'),b=val(e,'y'),c=a+val(e,'width'),g=b+val(e,'height');for(const ref of find(view,'equipment-reference-lines')[0]!.children){if(ref.name==='line'){for(const xx of ['x1','x2'])expect(val(ref,xx)).toBeGreaterThanOrEqual(a-.00001),expect(val(ref,xx)).toBeLessThanOrEqual(c+.00001);for(const yy of ['y1','y2'])expect(val(ref,yy)).toBeGreaterThanOrEqual(b-.00001),expect(val(ref,yy)).toBeLessThanOrEqual(g+.00001);} }}
+ expect(find(root,'equipment-nocria-nominal-facts')).toHaveLength(1);expect(JSON.stringify(d)).toBe(before);
+});
+it('withholds Nocria reference on installed D401, legacy or custom shape and invalid wall-mode; no host/FL claim',()=>{
+ for(const f of [{...nocria,depth:.401},{...nocria,shapeKey:'aircon-wall' as const},{...nocria,placementMode:'floor' as const},{...nocria,phase:'demolish' as const},{...nocria,supportFixtureId:'not-wall'},{...nocria,assetPresetId:undefined}]){
+  const raw=doc();raw.fixtures=[f];const root=parseSvg(buildEquipmentDrawingSvg(raw,f.id));expect(metadata(root).reference).toBeNull();expect(find(root,'equipment-reference-lines')).toHaveLength(0);expect(find(root,'equipment-registered-envelope')).toHaveLength(3);
+ }
+ const assigned=doc([{...nocria,fixtureTypeId:'assigned'}]);assigned.fixtureTypes=[{id:'assigned',name:'独自',width:.798,depth:.396,height:.293,assetModelId:'arbitrary',frontClearance:0,sideClearance:0,utilities:[]}];expect(metadata(parseSvg(buildEquipmentDrawingSvg(assigned,nocria.id))).reference).toBeNull();
+ const floating=doc([nocria]);expect(metadata(parseSvg(buildEquipmentDrawingSvg(floating,nocria.id))).status).toBe('nominal-match');
+});

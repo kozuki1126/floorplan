@@ -110,6 +110,8 @@ import {
   fastBuiltinPreviewEmissive,
   fixtureUsesDistributedContactShadows,
   fitCameraForBounds,
+  fitSelectedBoundsCurrentAngle,
+  selectedCameraViewFrame,
   fixtureFrontFocusDirection,
   hasRetainableStoreModel,
   hasRenderableModelContent,
@@ -8404,4 +8406,49 @@ it('admits only isolated bounded focused scale staging',()=>{
  expect(canStageFocusedScaleNear(1,23544,3741,4)).toBe(false);
  expect(canStageFocusedScaleNear(1,23544,308,97)).toBe(false);
  expect(canStageFocusedScaleNear(1,NaN,308,4)).toBe(false);
+});
+
+
+it('explicit selected angle fit preserves the current optical axis, supports orthographic and perspective, and snapshots the exact actual pose',()=>{
+ const bounds=new THREE.Box3(new THREE.Vector3(-.7,.1,-.5),new THREE.Vector3(.7,2.2,.5));
+ for(const camera of [new THREE.PerspectiveCamera(42,1.5,.001,520),new THREE.OrthographicCamera(-.3,.3,.2,-.2,.001,520)]){
+  const target=bounds.getCenter(new THREE.Vector3()),dir=new THREE.Vector3(.4,.18,1).normalize();
+  camera.position.copy(target).addScaledVector(dir,.5);camera.lookAt(target);camera.updateProjectionMatrix();
+  expect(inspectCameraBoundsFraming(camera,bounds).safeContainsBounds).toBe(false);
+  expect(fitSelectedBoundsCurrentAngle(camera,target,dir,bounds)).toBe(true);
+  expect(camera.position.clone().sub(target).normalize().dot(dir)).toBeCloseTo(1,10);
+  expect(inspectCameraBoundsFraming(camera,bounds).safeContainsBounds).toBe(true);
+  const context={cameraGeneration:1,cameraId:camera.uuid,selectionId:'fixture',levelId:'L1',qualityKey:'q',boundsKey:'box',viewportWidth:900,viewportHeight:600,pixelRatio:1};
+  const f=selectedCameraViewFrame(camera,target,bounds,context,3,false);
+  expect(f.pose.position).toEqual(camera.position.toArray());expect(f.pose.projectionMatrix).toEqual(camera.projectionMatrix.toArray());
+  expect(f.projectedExtents.slice(0,4)).toEqual(inspectCameraBoundsFraming(camera,bounds).projectedExtents);
+ }
+});
+
+it('authenticates only lateral showcase Near original RGBA and opaque RGB without changing geometry or blending',async()=>{
+ const preset='storeexpress-lateral-showcase-90-180',project=createDefaultProject('retail');
+ const asset=builtinAssetForPreset(preset,'near','0.1.2')!;
+ const fixture:Fixture={...createFixture('shelf',2,3,'active'),width:.954,depth:.419,height:1.8,rotation:180,placementMode:'floor',assetPresetId:preset,shapeKey:'lateral-glass-showcase-closed'};
+ const type:FixtureTypeDefinition={id:'lateral-type',name:'61-830-39-2',width:.954,depth:.419,height:1.8,assetModelId:asset.id,frontClearance:0,sideClearance:0,utilities:[]};
+ const levels:Level[]=[{id:'active',name:'Active',elevation:0,height:3.2,locked:false}];
+ const buffer=await (await getBuiltinAssetBlob(asset.storageKey))!.arrayBuffer();expect(buffer.byteLength).toBe(299048);
+ expect((await authenticateVerifiedNativeAsset(buffer))?.sha256).toBe('4b867f20384e4611899b4cbc6d66217d600c5bc9ece6114648d677019e8590c2');
+ const source=await parseImportedGltfBuffer(buffer),imported=createImportedFixtureRoot(source,fixture,type,asset,project,levels,[fixture],[]);
+ const meshes:THREE.Mesh[]=[];imported.traverse(o=>{if(o instanceof THREE.Mesh)meshes.push(o);});expect(meshes).toHaveLength(4);
+ const before=meshes.map(m=>({geometry:m.geometry,color:m.geometry.getAttribute('color'),normal:m.geometry.getAttribute('normal'),material:m.material as THREE.MeshStandardMaterial,order:m.renderOrder}));
+ expect(()=>prepareFastBuiltinPreview(imported)).toThrow('identity budget');
+ const opaque=meshes.find(m=>!(m.material as THREE.Material).transparent)!;
+ const color=opaque.geometry.getAttribute('color') as THREE.BufferAttribute,old=color.array[0];color.array[0]=1;
+ expect(()=>prepareFastBuiltinPreview(imported,true,true)).toThrow('showcase invalid authored opaque RGB');color.array[0]=old;
+ prepareFastBuiltinPreview(imported,true,true);
+ expect(imported.userData).toMatchObject({fastBuiltinBytes:299048,fastBuiltinRenderTriangles:4072,fastBuiltinDraws:4,fastBuiltinTransparentMeshes:3});
+ for(const [i,m] of meshes.entries()){
+  const a=before[i],mat=m.material as THREE.MeshStandardMaterial;
+  expect(m.geometry).toBe(a.geometry);expect(m.geometry.getAttribute('color')).toBe(a.color);expect(m.geometry.getAttribute('normal')).toBe(a.normal);expect(m.renderOrder).toBe(a.order);
+  if(a.material.transparent){expect(mat).toBeInstanceOf(THREE.MeshStandardMaterial);expect(mat.transparent).toBe(true);expect(mat.depthWrite).toBe(false);expect(mat.opacity).toBe(1);expect(mat.side).toBe(THREE.FrontSide);expect(mat.blending).toBe(THREE.NormalBlending);}
+  else {expect(mat).toBeInstanceOf(THREE.MeshLambertMaterial);expect(mat.vertexColors).toBe(true);expect(mat.emissive.getHex()).toBe(0);}
+ }
+ expect(canStageFocusedScaleNear(1,47672,488,4,preset)).toBe(true);
+ for(const [n,b,t,d] of [[2,47672,488,4],[1,47673,488,4],[1,47672,487,4],[1,47672,488,5]])expect(canStageFocusedScaleNear(n,b,t,d,preset)).toBe(false);
+ disposeTree(imported);disposeTree(source);
 });

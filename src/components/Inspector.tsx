@@ -183,6 +183,8 @@ interface InspectorProps {
   showcaseUpgradeStatus?: ShowcaseUpgradeStatus|null;
   modelReferenceStatus?: FixtureModelReferenceStatus|null;
   onUpgradeLateralShowcase?: (fixtureId:string)=>void;
+  nocriaUpgradeStatus?: ShowcaseUpgradeStatus|null;
+  onUpgradeNocria?: (fixtureId:string)=>void;
   onSurfaceFixtureSideDuplicate?: (childId:string,side:SurfaceDuplicateSide,gapMm:number)=>void;
   onSurfaceFixtureLocalNudge?: (childId:string,axis:'x'|'y',millimeters:number)=>void;
   onSurfaceFixtureEdgeAlign?: (childId:string,mode:SurfaceAlignMode,gapMm:number)=>void;
@@ -244,6 +246,8 @@ export function Inspector({
   showcaseUpgradeStatus,
   modelReferenceStatus,
   onUpgradeLateralShowcase: commitUpgradeLateralShowcase,
+  nocriaUpgradeStatus,
+  onUpgradeNocria: commitUpgradeNocria,
   onChangeFixtureWallHost: commitChangeFixtureWallHost,
   onChangeWallMountElevation: commitChangeWallMountElevation,
   onPreciseFixtureNudge: commitPreciseFixtureNudge,
@@ -297,6 +301,7 @@ export function Inspector({
   const onRepeatFurniture = guardMutation(commitRepeatFurniture);
   const onSurfaceFixtureCenterTransfer = guardMutation(commitSurfaceFixtureCenterTransfer);
   const onApplyPreciseSurfaceHeading = guardMutation(commitApplyPreciseSurfaceHeading);
+  const onUpgradeNocria = guardMutation(commitUpgradeNocria);
   const onUpgradeLateralShowcase = guardMutation(commitUpgradeLateralShowcase);
   const onSurfaceFixtureSideDuplicate = guardMutation(commitSurfaceFixtureSideDuplicate);
   const onSurfaceFixtureLocalNudge = guardMutation(commitSurfaceFixtureLocalNudge);
@@ -814,12 +819,18 @@ export function Inspector({
           </div>
           {modelReferenceStatus&&<FixtureModelReferenceCard key={fixture.id} status={modelReferenceStatus}
             lateral={fixture.assetPresetId===LATERAL_SHOWCASE_PRESET}
-            legacyUpgradeBlockReason={fixture.shapeKey==='shelf-glass'&&showcaseUpgradeStatus?.status==='blocked'?showcaseUpgradeStatus.detail:undefined}/>}
+            legacyUpgradeBlockReason={fixture.shapeKey==='shelf-glass'&&showcaseUpgradeStatus?.status==='blocked'?showcaseUpgradeStatus.detail:fixture.shapeKey==='aircon-wall'&&nocriaUpgradeStatus?.status==='blocked'?nocriaUpgradeStatus.detail:undefined}/>}
           {showcaseUpgradeStatus?.status==='eligible'&&commitUpgradeLateralShowcase&&<div className="property-fields model-upgrade-cta" role="group" aria-label="ラテラルショーケース専用モデル">
             <strong>旧汎用形状から専用モデルへ</strong>
             <span>61-830-39-2 ／ 954×419×1800 mm</span>
             <button type="button" className="secondary" disabled={readOnly||selectedCount!==1||fixture.locked} onClick={()=>onUpgradeLateralShowcase(fixture.id)}>専用実寸モデルへ切替</button>
             <small className="model-reference-scope">選択1件のみ。位置・寸法・角度・名称・価格を保持し、1回で元に戻せます。</small>
+          </div>}
+          {nocriaUpgradeStatus?.status==='eligible'&&commitUpgradeNocria&&<div className="property-fields model-upgrade-cta" role="group" aria-label="ノクリアX専用モデル">
+            <strong>旧汎用室内機から専用モデルへ</strong>
+            <span>AS-X404R2W ／ 798×396×293 mm（本体）</span>
+            <button type="button" className="secondary" disabled={readOnly||selectedCount!==1||fixture.locked} onClick={()=>onUpgradeNocria(fixture.id)}>専用実寸モデルへ切替</button>
+            <small className="model-reference-scope">選択1件のみ。位置・FL・壁・角度・名称・価格を保持し、1回で元に戻せます。奥行5mmの補正はしません。</small>
           </div>}
           {isColdWorktableFixture(fixture)&&<div className="property-fields" role="status" aria-label="冷蔵作業台支持面の確認">
             <strong>{fixtureSupportPlane(fixture)?'天板支持面（幾何確認）':'支持面未確認・載置対象外'}</strong>
