@@ -309,3 +309,13 @@ it('TRE-3S-120 full H1000 vs standard worktop850, 3 independent approximate open
   const c=parseSvg(buildEquipmentDrawingSvg(doc([control]),f.id));expect(metadata(c).reference).toBeNull();expect(find(c,'equipment-reference-lines')).toHaveLength(0);
  }
 });
+
+it('BW-126 nominal deck and modeled flat plane explicit, no support certificate',()=>{
+ const f:Fixture={...bs2,id:'bw',name:'BW-126',kind:'counter',manufacturer:'マルゼン',model:'BW-126',assetPresetId:'maruzen-bw126-bg950',shapeKey:'worktable-backguard-shelf-open',placementMode:'floor',width:1.2,depth:.6,height:.95,phase:'new'};
+ const d=doc([f]),before=JSON.stringify(d),root=parseSvg(buildEquipmentDrawingSvg(d,f.id)),m=metadata(root);
+ expect(m.scaleDenominator).toBe(20);expect(m.registeredDimensionsMm).toEqual({width:1200,depth:600,height:950});expect(m.manufacturerNominalDimensionsMm.height).toBe(800);expect(m.fixedReferenceEnvelopeDimensionsMm.height).toBe(950);expect(m.manufacturerNominalDetailsMm.nominalDeckDepthMm).toBe(540);expect(m.reference.modelReferenceMm.flatDeckMm).toEqual({width:1200,depth:530});expect(m.manufacturerNominalDetailsMm.legPitchMm).toEqual([1134,495]);expect(m.topSupport).toBe(false);expect(m.reference.nearSha256).toMatch(/^f53bbf15/);
+ expect(find(root,'equipment-reference-bw126-flat-deck')).toHaveLength(1);expect(find(root,'equipment-reference-bw126-leg')).toHaveLength(4);expect(find(root,'equipment-bw126-nominal-body')).toHaveLength(2);expect(find(root,'equipment-reference-bw126-shelf')).toHaveLength(2);expect(JSON.stringify(d)).toBe(before);
+ for(const control of [{...f,assetPresetId:'maruzen-bw126',shapeKey:'worktable-open' as const,height:.8},{...f,height:.8},{...f,placementMode:'wall' as const},{...f,fixtureTypeId:'unknown'}]){
+  const c=parseSvg(buildEquipmentDrawingSvg(doc([control]),f.id));expect(metadata(c).reference).toBeNull();expect(find(c,'equipment-reference-lines')).toHaveLength(0);
+ }
+});

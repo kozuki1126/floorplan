@@ -208,3 +208,11 @@ it('TRE triple sink model mm H1000 vs nominal850, depth280 official only, W/D ap
  expect(shapes(all,'equipment-reference-tre3s-bowl','top')).toHaveLength(12);expect(shapes(all,'equipment-reference-tre3s-drain-center','top')).toHaveLength(6);expect(raw).toContain('TRE3S_BOWL_DEPTH_MM=280');expect(raw).toContain('TRE3S_BOWL_PLAN=APPROXIMATE');expect(raw).toContain('TRE3S_TOP_SUPPORT=NONE');
  expect(entities(buildEquipmentDrawingDxf(d,'legacy')).filter(e=>v(e,8)?.startsWith('EQ_REF_'))).toHaveLength(0);expect(JSON.stringify(d)).toBe(before);
 });
+
+it('BW-126 native CAD actual full dimensions and nominal worktop, independently measured deck',()=>{
+ const f:Fixture={...bs2,id:'bw',name:'BW-126',kind:'counter',manufacturer:'マルゼン',model:'BW-126',assetPresetId:'maruzen-bw126-bg950',shapeKey:'worktable-backguard-shelf-open',width:1.2,depth:.6,height:.95,placementMode:'floor'};
+ const d=make([f,{...f,id:'legacy',assetPresetId:'maruzen-bw126',shapeKey:'worktable-open',height:.8}]),before=JSON.stringify(d),raw=buildEquipmentDrawingDxf(d,f.id),all=entities(raw);
+ expect(extent(all.filter(e=>layer(e,'EQ_ENV_FRONT')))).toEqual({x:0,y:0,w:1200,h:950});expect(extent(all.filter(e=>layer(e,'EQ_ENV_TOP'))).h).toBe(600);expect(extent(all.filter(e=>layer(e,'EQ_NOM_FRONT'))).h).toBe(800);
+ expect(shapes(all,'equipment-reference-bw126-flat-deck','top')).toHaveLength(4);expect(extent(shapes(all,'equipment-reference-bw126-flat-deck','top')).h).toBe(530);expect(raw).toContain('BW126_NOMINAL_DECK_D_MM=540');expect(raw).toContain('BW126_MODEL_FLAT_D_MM=530');expect(raw).toContain('BW126_TOP_SUPPORT=UNVERIFIED');
+ expect(entities(buildEquipmentDrawingDxf(d,'legacy')).filter(e=>v(e,8)?.startsWith('EQ_REF_'))).toHaveLength(0);expect(JSON.stringify(d)).toBe(before);
+});

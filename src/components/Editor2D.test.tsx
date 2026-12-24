@@ -1756,3 +1756,9 @@ it('TRE new plan symbol shows approximate three bowls, backguard and schematic d
  const markup=renderEditor(false,{fixtures:[f],initialScale:150});expect(markup.match(/data-role="fixture-tre3s-backguard-reference"/g)).toHaveLength(1);expect(markup.match(/data-role="fixture-tre3s-bowl-reference"/g)).toHaveLength(3);expect(markup.match(/data-role="fixture-tre3s-drain-center-reference"/g)).toHaveLength(6);expect(markup).toContain('schematic-center-only');
  const old={...f,assetPresetId:'tanico-tre-3s-120',shapeKey:'sink-multi' as const,height:.85};expect(renderEditor(false,{fixtures:[old],initialScale:150})).not.toContain('fixture-tre3s-bowl-reference');
 });
+
+it('BW new plan symbol separates BG and flat reference, old generic unchanged',()=>{
+ const f:Fixture={...createFixture('counter',2,3),id:'bw',assetPresetId:'maruzen-bw126-bg950',shapeKey:'worktable-backguard-shelf-open',width:1.2,depth:.6,height:.95,x:2,y:3,rotation:30,placementMode:'floor'};
+ const markup=renderEditor(false,{fixtures:[f],initialScale:150});expect(markup.match(/data-role="fixture-bw126-backguard-reference"/g)).toHaveLength(1);expect(markup.match(/data-role="fixture-bw126-flat-deck-reference"/g)).toHaveLength(1);expect(markup).toContain('independent-geometry-not-support');
+ const old={...f,assetPresetId:'maruzen-bw126',shapeKey:'worktable-open' as const,height:.8};expect(renderEditor(false,{fixtures:[old],initialScale:150})).not.toContain('fixture-bw126-flat-deck-reference');
+});

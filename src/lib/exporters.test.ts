@@ -1586,3 +1586,14 @@ it('TRE triple sink nominal850/full1000 crossformat, depth source and no support
  const svg=await (await svgBlob(d)).text();expect(svg).toContain('data-tre3s-reference-status="valid"');expect(svg).toContain('data-tre3s-reference-status="needs-review"');
  const raw=await dxfBlob(d).text();expect(raw).toContain('TRE3S_FULL_REFERENCE_H_MM=1000');expect(raw).toContain('TRE3S_BOWL_DEPTH_MM=280');expect(raw).toContain('TRE3S_BOWL_PLAN=APPROXIMATE');expect(raw).toContain('TRE3S_TOP_SUPPORT=NONE');expect(JSON.stringify(d)).toBe(before);
 });
+
+it('BW-126 registered fullness versus worktop and model flat deck across formats, legacy unchanged',async()=>{
+ const d=makeDocument(createDefaultProject('retail'),[],[],[]),level=d.levels[0]!;
+ const f:Fixture={id:'bw',name:'BW-126',kind:'counter',manufacturer:'マルゼン',model:'BW-126',assetPresetId:'maruzen-bw126-bg950',shapeKey:'worktable-backguard-shelf-open',levelId:level.id,x:1,y:1,width:1.2,depth:.6,height:.95,rotation:0,color:'#888',locked:false,placementMode:'floor'};
+ d.fixtures=[f,{...f,id:'edited',height:.8,x:3},{...f,id:'legacy',assetPresetId:'maruzen-bw126',shapeKey:'worktable-open',height:.8,x:5}];const before=JSON.stringify(d);const a=equipmentScheduleEntries(d);
+ expect(a[0]!.lines[5]).toContain('天板H800＋背板150＝参考全高950・平面D530参考・上面支持未認証');expect(a[1]!.mountNeedsReview).toBe(true);expect(a[2]!.lines[5]).toBe('床置き');
+ const csv=(await fixturesCsvBlob(d).text()).replace(/^\uFEFF/,'').split('\r\n').map(l=>l.split(','));const i=(name:string)=>csv[0]!.indexOf(name);
+ expect(csv[1]![i('高さ(mm)')]).toBe('950');expect(csv[1]![i('XY位置基準')]).toContain('天板H800＋背板150');expect(csv[2]![i('XY位置基準')]).toContain('要確認');expect(csv[3]![i('XY位置基準')]).not.toContain('BW-126');
+ const svg=await (await svgBlob(d)).text();expect(svg).toContain('data-bw126-reference-status="valid"');expect(svg).toContain('data-bw126-reference-status="needs-review"');
+ const raw=await dxfBlob(d).text();expect(raw).toContain('BW126_FULL_REFERENCE_H_MM=950');expect(raw).toContain('BW126_NOMINAL_DECK_D_MM=540');expect(raw).toContain('BW126_MODEL_FLAT_D_MM=530');expect(raw).toContain('BW126_TOP_SUPPORT=UNVERIFIED');expect(JSON.stringify(d)).toBe(before);
+});

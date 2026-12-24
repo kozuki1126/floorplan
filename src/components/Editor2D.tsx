@@ -4,6 +4,7 @@ import { orderedPlanFixtures } from '../lib/fixturePlanPaintOrder';
 import { planFixtureOverlapCandidates, type FixtureOverlapRelation } from '../lib/fixtureOverlapSelection';
 import { lateralShowcasePlanMarks } from '../lib/lateralShowcasePlanSymbol';
 import { tre3sPlanMarks } from '../lib/tre3sPlanSymbol';
+import { bw126PlanMarks } from '../lib/bw126PlanSymbol';
 import { vedboPlanMarks } from '../lib/vedboPlanSymbol';
 import { fosSinglePlanMarks } from '../lib/fosSinglePlanSymbol';
 import { frbcClosedPlanMarks } from '../lib/frbcClosedPlanSymbol';
@@ -4169,6 +4170,13 @@ function FixturePlanSymbol({ fixture, scale }: { fixture: Fixture; scale: number
       <rect data-role="fixture-bsm126r-drainboard-reference" data-reference-kind="not-support-plane" {...drainboard}/>
       <line data-role="fixture-bsm126r-drain-center-reference" data-reference-kind="schematic-center-only" x1={drainCenter.x-dx} y1={drainCenter.y} x2={drainCenter.x+dx} y2={drainCenter.y}/>
       <line data-role="fixture-bsm126r-drain-center-reference" data-reference-kind="schematic-center-only" x1={drainCenter.x} y1={drainCenter.y-dy} x2={drainCenter.x} y2={drainCenter.y+dy}/>
+    </g>;
+  }
+  if(symbol==='worktable-backguard-shelf-open'&&fixture.assetPresetId==='maruzen-bw126-bg950'){
+    const {backguard,flatDeck}=bw126PlanMarks(cx,cy,width,depth);
+    return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
+      <rect data-role="fixture-bw126-backguard-reference" data-reference-kind="independent-static-approximation" {...backguard}/>
+      <rect data-role="fixture-bw126-flat-deck-reference" data-reference-kind="independent-geometry-not-support" strokeDasharray={`${width*2/1200} ${width/1200}`} {...flatDeck}/>
     </g>;
   }
   if(symbol==='sink-triple-backguard-open'&&fixture.assetPresetId==='tanico-tre3s120-bg1000'){

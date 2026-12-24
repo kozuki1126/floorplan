@@ -369,6 +369,7 @@ export type FixtureShapeKey =
   | 'pos-self-checkout'
   | 'pos-checkout-lane-tower'
   | 'worktable-open'
+  | 'worktable-backguard-shelf-open'
   | 'cabinet-solid'
   | 'cart-in-disinfection-cabinet-ramp-reference'
   | 'linear-led-base-light-surface'

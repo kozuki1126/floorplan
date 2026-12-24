@@ -205,3 +205,10 @@ it('TRE-3S-120 full H1000 native 47 paths, nominal850 and reference bowls, old g
  const split=splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,f.id));expect(split.labels.map(v=>v.text)).toEqual(['W 1200','H 1000','D 600']);expect(split.shapes.filter(x=>x.kind==='rect'&&x.strokeWidth===.45).map(x=>[x.w,x.h])).toEqual([[60,30],[60,50],[30,50]]);
  expect(split.shapes).toHaveLength(47);expect(split.shapes.filter(x=>x.dash.join(',')==='0.5,1')).toHaveLength(2);expect(splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,'legacy')).shapes).toHaveLength(24);
 });
+
+it('BW-126 full H950 native 42 paths, H800 body and D530 modeled deck',()=>{
+ const f:Fixture={...fixture,id:'bw',name:'BW-126',kind:'counter',manufacturer:'マルゼン',model:'BW-126',assetPresetId:'maruzen-bw126-bg950',shapeKey:'worktable-backguard-shelf-open',width:1.2,depth:.6,height:.95,placementMode:'floor'};
+ const d=makeDocument(createDefaultProject('retail'),[],[f,{...f,id:'legacy',assetPresetId:'maruzen-bw126',shapeKey:'worktable-open',height:.8}],[]);
+ const split=splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,f.id));expect(split.labels.map(v=>v.text)).toEqual(['W 1200','H 950','D 600']);expect(split.shapes.filter(x=>x.kind==='rect'&&x.strokeWidth===.45).map(x=>[x.w,x.h])).toEqual([[60,30],[60,47.5],[30,47.5]]);
+ expect(split.shapes).toHaveLength(42);expect(split.shapes.filter(x=>x.dash.join(',')==='0.5,1')).toHaveLength(2);expect(splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,'legacy')).shapes).toHaveLength(24);
+});

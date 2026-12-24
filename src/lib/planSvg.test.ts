@@ -2100,3 +2100,10 @@ it('TRE triple sink app plan three approximate bowls and backguard, no support, 
  expect(svg).toContain('data-tre3s-reference-status="valid" data-tre3s-worktop-h-mm="850" data-tre3s-backguard-h-mm="150" data-tre3s-backguard-d-mm="60" data-tre3s-full-reference-h-mm="1000" data-tre3s-bowl-depth-mm="280" data-tre3s-bowl-plan="approximate" data-tre3s-top-support="none"');expect(svg.match(/data-role="fixture-tre3s-bowl-reference"/g)).toHaveLength(3);expect(JSON.stringify(d)).toBe(before);
  const old=buildPlanSvg(floorplan({fixtures:[{...f,assetPresetId:'tanico-tre-3s-120',shapeKey:'sink-multi',height:.85}],zones:[]}));expect(old).not.toContain('fixture-tre3s-');expect(old).not.toContain('data-tre3s-reference-status');
 });
+
+it('BW-126 plan distinguishes backguard and independent flat deck without support',()=>{
+ const f:Fixture={...fixture,id:'bw',name:'BW-126',kind:'counter',manufacturer:'マルゼン',model:'BW-126',shapeKey:'worktable-backguard-shelf-open',assetPresetId:'maruzen-bw126-bg950',placementMode:'floor',width:1.2,depth:.6,height:.95,x:1,y:1,rotation:0,phase:'new'};
+ const d=floorplan({fixtures:[f],zones:[]}),before=JSON.stringify(d),svg=buildPlanSvg(d);
+ expect(svg).toContain('data-bw126-reference-status="valid" data-bw126-worktop-h-mm="800" data-bw126-backguard-h-mm="150" data-bw126-backguard-d-mm="60" data-bw126-full-reference-h-mm="950" data-bw126-nominal-deck-d-mm="540" data-bw126-model-flat-d-mm="530" data-bw126-top-support="unverified"');expect(svg).toContain('data-role="fixture-bw126-flat-deck-reference" data-reference-kind="independent-geometry-not-support"');expect(svg).toContain('data-role="fixture-bw126-backguard-reference"');expect(JSON.stringify(d)).toBe(before);
+ const old=buildPlanSvg(floorplan({fixtures:[{...f,assetPresetId:'maruzen-bw126',shapeKey:'worktable-open',height:.8}],zones:[]}));expect(old).not.toContain('fixture-bw126-');expect(old).not.toContain('data-bw126-reference-status');
+});

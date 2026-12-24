@@ -1,0 +1,188 @@
+{
+  "assetId": "maruzen-bw126-bg950",
+  "revision": "0.1.1",
+  "manufacturer": "マルゼン",
+  "model": "BW-126",
+  "shapeProposal": "worktable-backguard-shelf-open",
+  "dimensionsMm": {
+    "width": 1200,
+    "depth": 600,
+    "height": 950
+  },
+  "nominalWorktopHeightMm": 800,
+  "backguardMm": {
+    "height": 150,
+    "depth": 60
+  },
+  "foldedTopHeightMm": 40,
+  "drawingRadiusMm": 5,
+  "lowerShelfHeightMm": 200,
+  "legDiameterMm": 38,
+  "legPitchMm": {
+    "width": 1134,
+    "depth": 495,
+    "frontInset": 30,
+    "rearInset": 75,
+    "sideInset": 33
+  },
+  "qaTargets": {
+    "lodTriangles": {
+      "near": 12000,
+      "mid": 3000,
+      "far": 500
+    }
+  },
+  "fidelity": {
+    "appearance": "Independent static SUS430 worktable, verified primary approval drawing dimensions, family BW106 photo visual reference only. Unspecified details approximate."
+  },
+  "placement": {
+    "mode": "floor",
+    "supportSurface": false
+  },
+  "sources": [
+    "https://www.maruzen-kitchen.co.jp/pdf/syouninzu/BW-126.pdf",
+    "https://www.maruzen-kitchen.co.jp/product/work-equipment/cooking-table/item-ct_030/",
+    "https://www.maruzen-kitchen.co.jp/catalog/pdf/48010.pdf#page=31",
+    "https://www.tenpos.com/c/outlet-sink-all/outlet-equipment-stand1/k2c-wt0414st"
+  ],
+  "limits": [
+    "H800 worktop and BG150 => static full H950; alternative N/H/T/C models excluded",
+    "Geometric flat deck ray evidence only, not admitted as app support surface; load and structural/installation/assembly/safety/hygiene unverified."
+  ],
+  "additionalArchiveProofs": {
+    "source-facts.json": "13e5dcadf1c6f9406528f319c3703a6d5ecb1125464aa69a53a74cb13f87a0b0",
+    "validation.json": "269ad7e1e512a0254877594fd3ec6e36ae69d102c1c999ac4f353c050fd16357",
+    "strict-validation.json": "271a38576aea9a14154df12a69b8154b1458cbeee5cfac16dfede5d8c8537a65",
+    "geometry-validation.json": "a251706d92cc885e406214ddb837f47441f53629fc7044c313df3dddb2be22df",
+    "outer-plane-overlap.json": "3846705748f91febb8e259e0e4d4c99abde41ddb03da6ae9f4dd5f9105a530f2",
+    "review-four.jpg": "6d3ec5049816b12c2125f6abcf9714e5ba972b1f91b855eb27bdacf4c4ef86fd"
+  },
+  "presetManufacturer": "マルゼン",
+  "catalogContract": {
+    "presetId": "maruzen-bw126-bg950",
+    "kind": "counter",
+    "category": "kitchen",
+    "shapeKey": "worktable-backguard-shelf-open",
+    "placementMode": "floor",
+    "exactModeledDimensionsMm": [
+      1200,
+      600,
+      950
+    ],
+    "nominalWorktopHeightMm": 800,
+    "backguardMm": [
+      150,
+      60
+    ],
+    "nominalDeckDepthMm": 540,
+    "modeledFlatDeckDepthMm": 530,
+    "foldedTopHeightMm": 40,
+    "drawingRadiusMm": 5,
+    "legDiameterMm": 38,
+    "legPitchMm": [
+      1134,
+      495
+    ],
+    "lowerShelfHeightMm": 200,
+    "ownSupport": false,
+    "upperSupport": false,
+    "legacyPresetId": "maruzen-bw126",
+    "legacyH800AndSupportUnchanged": true
+  },
+  "sourceArchive": {
+    "path": "assets/pilots/maruzen-bw126-bg950-v0.1.1-candidate.zip",
+    "bytes": 418025,
+    "sha256": "08a7d2d568965c3b1a1e1890fa7a2a194a9d6c29f08294b80f9a19377f47aa58",
+    "revision": "0.1.1"
+  },
+  "runtimeEvidence": {
+    "snapshotIndexSha256": "016ce8a8011939a6b788e12da1304a9922d667ce696f755647bc238f45095538",
+    "sourceManifestBeforeAfterSha256": "aa80d61da553fca6ed84c1f5c48209f4ddc06602e9dd472c97a625afa367bef8",
+    "renderer": {
+      "environment": "VM software WebGL only, not physical GPU or AAA certification",
+      "isolatedNative": 1,
+      "farTriangles": 248,
+      "farDraws": 2,
+      "farBytes": 11772,
+      "fullNative": 12,
+      "fullTriangles": 4278,
+      "fullDraws": 39,
+      "fullBytes": 288432,
+      "invalidNative": 0,
+      "rawChecks": "35/35 (15 isolated, 16 full, 4 invalid)",
+      "raw": "Near1408/2 and Far248/2 exact W1200 D600 H950, unit scale. 25 worktop FL800 rays, nine shelf FL200 rays, BG to950, four leg pitch1134×495, open under-deck; no upper/own support metadata, no emission/light/texture. Full12 allNear, previous VEDBO and SSU metadata retained. Invalid three new exact authored inert boxes, old generic11draw H920/D605.5 historical proxy vs authored H800 retained, not certified. JSON exact.",
+      "isolatedGlb": {
+        "sha256": "02d8bc48dae5b64183a2a7cbcf4eeb394f923a3d4985534bf2abb534c4c9bacd",
+        "bytes": 822388
+      },
+      "fullGlb": {
+        "sha256": "ded9d739cd36b243b78632198f4b6ab1c0f12c232e062ef1fd061ac579433cc6",
+        "bytes": 9273764
+      },
+      "invalidGlb": {
+        "sha256": "b5e1407048ffff8e7305d5b8bbb85c84e987b0f88cd0e7d4eba05338abb9b733",
+        "bytes": 1068460
+      },
+      "initialHold": "First harness erroneous 13-char vs required 12-char SHA storage token, preserved. Corrected initial full viewing retained previous editing frame/native0, raw16/16. Solo retry exact source/scene rendered native12/36 program validation/GL0, GLB byte identical; no causal attribution or hardware SLA.",
+      "limitations": "Fast steel dull blue-grey and weak R5 edge/foot detailing, no optics/physical GPU/AAA claim."
+    },
+    "ui": "19/19 final actual; initial absent phase normalized to new in old support scenario, preserved and focused explicit phase 2/2 retry exact. New BG950 vs top800 no support, old H800 support child FL800–1100 unchanged, +0.5 reference mismatch, invalid support ref clear with no movement and FL unconfirmed, mobile/Undo/JSON.",
+    "drawings": "A3 1:20 42 native paths/64 references W1200 D600 H950, EQ_NOM H800; D540 nominal vs D530 model. Old and edited24 paths no dedicated detail. Six R12 CAD audit/fix0, CSV/A4/SVG/DXF/JSON exact. Not formal JIS certification.",
+    "compactPath": "evidence/aaa-20261224-1905/bw-renderer-final-actual-compact.zip",
+    "ledgerRenderer": "final ISO1/full12/invalid0 raw35/35, retained first full native0 preserved and solo retry passes",
+    "proofFiles": [
+      {
+        "path": "evidence/aaa-20261224-1905/bw126-jis-crossformat-actual.zip",
+        "bytes": 153412,
+        "sha256": "ce2ae6da52df00485e673eff40905419a5476dc167b82a397cbc5d18de37a7e7"
+      },
+      {
+        "path": "evidence/aaa-20261224-1905/bw126-jis-native-pdf.zip",
+        "bytes": 401506,
+        "sha256": "28d18e884c7ea0c850cfa28002103927da69a6aee917ec40523cd8e0a7c77479"
+      },
+      {
+        "path": "evidence/aaa-20261224-1905/bw126-jis-a3-a4-pdf.zip",
+        "bytes": 328912,
+        "sha256": "2f45a950a963630f6cda89fa8c7aa7b6de4d831e9abb31d1c5f2686f7e43235d"
+      },
+      {
+        "path": "evidence/aaa-20261224-1905/bw126-jis-legacy-pdf.zip",
+        "bytes": 290542,
+        "sha256": "5785a8fae10c40e650eb84ec5b4f0afdb1b65c36d7fc602ca16c25f238a73bee"
+      },
+      {
+        "path": "evidence/aaa-20261224-1905/bw126-jis-edited-pdf.zip",
+        "bytes": 300086,
+        "sha256": "660bb22b530adccc7f1da66fdf10e05172a45e6862ea4de7b99abc7afae7d90a"
+      },
+      {
+        "path": "evidence/aaa-20261224-1905/bw126-ui-final-actual.zip",
+        "bytes": 2079439,
+        "sha256": "8406cb180f5543b794e48e6745df68c2589539d3a4f04aa2bf35f17318364a01"
+      },
+      {
+        "path": "evidence/aaa-20261224-1905/bw-harness-first-token-HOLD.zip",
+        "bytes": 464225,
+        "sha256": "34dbee8a3d9a585e663f88365014bc888ab9f382715d88a98d2272ee027beb5c"
+      },
+      {
+        "path": "evidence/aaa-20261224-1905/bw-renderer-final-actual-compact.zip",
+        "bytes": 360601,
+        "sha256": "eb17a7a3e66f7bc2318254fec09a462d4ed89845f2323c07ecfe63b95ec82b59"
+      }
+    ],
+    "suiteLog": {
+      "path": "evidence/aaa-20261224-1905/full-suite-final.log",
+      "bytes": 520,
+      "sha256": "691fc6b87ca3d31c93aa3be04d3f06a892321a53cf18a9a71ecff08eedc01207"
+    },
+    "separateGeometryOnlyHold": {
+      "path": "evidence/aaa-20261224-1905/bw126-future-support-geometry-HOLD.zip",
+      "bytes": 3200,
+      "sha256": "3bb643bb788dd51c6c1b02bed8c77d8b521d7c75d49d1fac939a61098ceff062",
+      "note": "Not admitted; model-link context must be unified across app/JSON/export first."
+    }
+  },
+  "release": "not released"
+}
