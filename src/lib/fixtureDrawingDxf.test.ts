@@ -315,3 +315,11 @@ it('JCMC exact closed CAD W/D/H and lower body native reference, open source onl
  expect(shapes(all,'equipment-reference-jcmc-grip','front')).toHaveLength(4);expect(shapes(all,'equipment-reference-jcmc-grip','top')).toHaveLength(0);expect(raw).toContain('JCMC_BODY_D_MM=690');expect(raw).toContain('JCMC_SOURCE_OPEN_ANGLE_DEG=85');expect(raw).toContain('JCMC_INTERIOR_MODELED=NO');
  expect(entities(buildEquipmentDrawingDxf(d,'legacy')).filter(e=>v(e,8)?.startsWith('EQ_REF_'))).toHaveLength(0);expect(JSON.stringify(d)).toBe(before);
 });
+
+it('three-tier stand exact CAD W/D/H and three separate schematic open basket ranges',()=>{
+ const f:Fixture={...bs2,id:'basketstand',name:'61-778-61-2',kind:'shelf',manufacturer:'ストア・エキスプレス',model:'61-778-61-2',assetPresetId:'storeexpress-61-778-61-2-black-net-basket-three-tier',shapeKey:'basket-stand-three-tier-open',width:.32,depth:.345,height:.9,placementMode:'floor'};
+ const d=make([f,{...f,id:'legacy',assetPresetId:undefined,shapeKey:'shelf-open',model:'generic'}]),before=JSON.stringify(d),raw=buildEquipmentDrawingDxf(d,f.id),all=entities(raw);
+ expect(extent(all.filter(e=>layer(e,'EQ_ENV_FRONT')))).toEqual({x:0,y:0,w:320,h:900});expect(extent(all.filter(e=>layer(e,'EQ_ENV_TOP'))).h).toBe(345);
+ expect(shapes(all,'equipment-reference-basketstand-basket-outline','front')).toHaveLength(12);expect(shapes(all,'equipment-reference-basketstand-side-basket','right')).toHaveLength(12);expect(shapes(all,'equipment-reference-basketstand-schematic-wire','top')).toHaveLength(7);expect(raw).toContain('BASKET_STAND_QUANTITY=3');expect(raw).toContain('BASKET_STAND_ELEVATIONS=APPROXIMATE');expect(raw).toContain('BASKET_STAND_MESH_DRAWING=SCHEMATIC');
+ expect(entities(buildEquipmentDrawingDxf(d,'legacy')).filter(e=>v(e,8)?.startsWith('EQ_REF_'))).toHaveLength(0);expect(JSON.stringify(d)).toBe(before);
+});

@@ -2217,3 +2217,11 @@ it('JCMC closed lid and static rear hinges only, separate source lower body and 
  const edited=buildPlanSvg(floorplan({fixtures:[{...f,height:.851}],zones:[]}));expect(edited).toContain('data-jcmc-reference-status="needs-review"');expect(edited).not.toContain('fixture-jcmc-lid-reference');
  const legacy=buildPlanSvg(floorplan({fixtures:[{...f,assetPresetId:undefined,shapeKey:'fridge-vertical',model:'generic'}],zones:[]}));expect(legacy).not.toContain('data-jcmc-reference-status');
 });
+
+it('three basket stand one co-spatial sparse top projection and no edited dedicated marks',()=>{
+ const f:Fixture={...fixture,id:'basketstand',name:'61-778-61-2',kind:'shelf',manufacturer:'ストア・エキスプレス',model:'61-778-61-2',assetPresetId:'storeexpress-61-778-61-2-black-net-basket-three-tier',shapeKey:'basket-stand-three-tier-open',width:.32,depth:.345,height:.9,placementMode:'floor',x:1,y:1,rotation:0,phase:'new'};
+ const d=floorplan({fixtures:[f],zones:[]}),before=JSON.stringify(d),svg=buildPlanSvg(d);
+ expect(svg).toContain('data-basketstand-reference-status="valid"');expect(svg).toContain('data-basketstand-count="3" data-basketstand-basket-mm="290 330 200"');expect(svg).toContain('data-reference-kind="schematic-overlapping-three-baskets" data-basket-count="3"');expect(svg.match(/data-role="fixture-netbasket-projection-reference"/g)).toHaveLength(1);expect(svg.match(/data-role="fixture-netbasket-schematic-wire"/g)).toHaveLength(7);expect(svg.match(/data-role="fixture-netbasket-foot-reference"/g)).toHaveLength(4);expect(JSON.stringify(d)).toBe(before);
+ const edited=buildPlanSvg(floorplan({fixtures:[{...f,height:.899}],zones:[]}));expect(edited).toContain('data-basketstand-reference-status="needs-review"');expect(edited).not.toContain('fixture-netbasket-projection-reference');
+ const legacy=buildPlanSvg(floorplan({fixtures:[{...f,assetPresetId:undefined,shapeKey:'shelf-open',model:'generic'}],zones:[]}));expect(legacy).not.toContain('data-basketstand-reference-status');
+});

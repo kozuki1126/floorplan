@@ -1748,3 +1748,14 @@ it('JCMC closed and lower body nominal exports, current occupation/opening unver
  const svg=await (await svgBlob(d)).text();expect(svg).toContain('data-jcmc-reference-status="valid"');expect(svg).toContain('data-jcmc-reference-status="needs-review"');
  const raw=await dxfBlob(d).text();expect(raw).toContain('JCMC_BODY_D_MM=690');expect(raw).toContain('JCMC_ACTUAL_OCCUPIED_EXTENT=UNVERIFIED');expect(summaryMarkdown(d,{issues:[],score:100})).toContain('1104×743×852mm（閉時参考・現占有／開蓋未確認）');expect(JSON.stringify(d)).toBe(before);
 });
+
+it('three-tier basket source dims and approximate mesh/elevations crossformat, generic untouched',async()=>{
+ const d=makeDocument(createDefaultProject('retail'),[],[],[]),level=d.levels[0]!;
+ const f:Fixture={id:'basketstand',name:'61-778-61-2',kind:'shelf',manufacturer:'ストア・エキスプレス',model:'61-778-61-2',assetPresetId:'storeexpress-61-778-61-2-black-net-basket-three-tier',shapeKey:'basket-stand-three-tier-open',width:.32,depth:.345,height:.9,placementMode:'floor',levelId:level.id,x:1,y:1,rotation:0,color:'#333',locked:false};
+ d.fixtures=[f,{...f,id:'edited',height:.899,x:3},{...f,id:'legacy',assetPresetId:undefined,shapeKey:'shelf-open',model:'generic',x:5}];const before=JSON.stringify(d),a=equipmentScheduleEntries(d);
+ expect(a[0]!.lines[5]).toContain('カゴ3個290×330×200／段位置・網目独自参考・荷重未確認');expect(a[0]!.mountNeedsReview).toBe(false);expect(a[1]!.mountNeedsReview).toBe(true);expect(a[2]!.lines[5]).toBe('床置き');
+ const csv=(await fixturesCsvBlob(d).text()).replace(/^\uFEFF/,'').split('\r\n').map(l=>l.split(','));const i=(name:string)=>csv[0]!.indexOf(name);
+ expect(csv[1]![i('奥行(mm)')]).toBe('345');expect(csv[1]![i('XY位置基準')]).toContain('カゴ3個290×330×200');expect(csv[2]![i('XY位置基準')]).toContain('要確認');expect(csv[3]![i('XY位置基準')]).not.toContain('網目');
+ const svg=await (await svgBlob(d)).text();expect(svg).toContain('data-basketstand-reference-status="valid"');expect(svg).toContain('data-basketstand-reference-status="needs-review"');
+ const raw=await dxfBlob(d).text();expect(raw).toContain('BASKET_STAND_QUANTITY=3');expect(raw).toContain('BASKET_STAND_MESH_DRAWING=SCHEMATIC');expect(summaryMarkdown(d,{issues:[],score:100})).toContain('320×345×900mm（3段カゴ・段位置／網目／荷重未確認）');expect(JSON.stringify(d)).toBe(before);
+});

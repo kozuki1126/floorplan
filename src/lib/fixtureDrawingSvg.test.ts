@@ -440,3 +440,11 @@ it('JCMC true closed envelope and manufacturer lower body source separate, no in
  expect(find(root,'equipment-jcmc-nominal-body')).toHaveLength(3);expect(find(root,'equipment-reference-jcmc-grip')).toHaveLength(1);expect(find(root,'equipment-reference-jcmc-hinge')).toHaveLength(3);expect(JSON.stringify(d)).toBe(before);
  for(const control of [{...f,height:.851},{...f,placementMode:'wall' as const},{...f,fixtureTypeId:'unknown'}]){const c=parseSvg(buildEquipmentDrawingSvg(doc([control]),f.id));expect(metadata(c).reference).toBeNull();expect(find(c,'equipment-reference-lines')).toHaveLength(0);}
 });
+
+it('three-tier stand true outer and individual basket source dimensions, distinct front and sloped side references',()=>{
+ const f:Fixture={...bs2,id:'basketstand',name:'61-778-61-2',kind:'shelf',manufacturer:'ストア・エキスプレス',model:'61-778-61-2',assetPresetId:'storeexpress-61-778-61-2-black-net-basket-three-tier',shapeKey:'basket-stand-three-tier-open',width:.32,depth:.345,height:.9,placementMode:'floor',phase:'new'};
+ const d=doc([f]),before=JSON.stringify(d),root=parseSvg(buildEquipmentDrawingSvg(d,f.id)),m=metadata(root);
+ expect(m.scaleDenominator).toBe(10);expect(m.registeredDimensionsMm).toEqual({width:320,depth:345,height:900});expect(m.manufacturerNominalDimensionsMm).toEqual(m.registeredDimensionsMm);expect(m.manufacturerNominalDetailsMm.basketNominalMm).toEqual([290,330,200]);expect(m.manufacturerNominalDetailsMm.basketQuantity).toBe(3);expect(m.reference.modelReferenceMm.approximateBasketBottomFLMm).toEqual([90,350,610]);expect(m.reference.modelReferenceMm.wirePitchVerified).toBe(false);expect(m.topSupport).toBe(false);expect(m.reference.nearSha256).toMatch(/^a0a66e89/);
+ expect(find(root,'equipment-reference-basketstand-projection')).toHaveLength(1);expect(find(root,'equipment-reference-basketstand-basket-outline')).toHaveLength(3);expect(find(root,'equipment-reference-basketstand-side-basket')).toHaveLength(12);expect(find(root,'equipment-reference-basketstand-front-lip')).toHaveLength(3);expect(JSON.stringify(d)).toBe(before);
+ for(const control of [{...f,height:.899},{...f,placementMode:'wall' as const},{...f,fixtureTypeId:'unknown'}]){const c=parseSvg(buildEquipmentDrawingSvg(doc([control]),f.id));expect(metadata(c).reference).toBeNull();expect(find(c,'equipment-reference-lines')).toHaveLength(0);}
+});

@@ -275,3 +275,11 @@ it('labels JCMC closed-lid reference, distinct internal/open values and no suppo
  expect(status.detail).toContain('庫内/開蓋は資料値のみ未モデル');
  expect(status.detail).toContain('載置支持・荷重');
 });
+
+it('labels the stationary three-basket stand and its independent reference basket heights',()=>{
+ const status=catalogModelAvailability('storeexpress-61-778-61-2-black-net-basket-three-tier');
+ expect(status.detail).toContain('320×345×900mm');
+ expect(status.detail).toContain('290×330×200mm×3');
+ expect(status.detail).toContain('FL90/350/610mm独自参考');
+ expect(status.detail).toContain('載置支持・荷重');
+});

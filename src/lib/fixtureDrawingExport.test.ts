@@ -296,3 +296,9 @@ it('JCMC closed exterior 45 native paths plus exact registered outline, generic 
  const d=makeDocument(createDefaultProject('retail'),[],[f,{...f,id:'legacy',assetPresetId:undefined,shapeKey:'fridge-vertical',model:'generic'}],[]);
  const split=splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,f.id));expect(split.labels.map(v=>v.text)).toEqual(['W 1104','H 852','D 743']);expect(split.shapes.filter(x=>x.kind==='rect'&&x.strokeWidth===.45).map(x=>[x.w,x.h])).toEqual([[55.2,37.15],[55.2,42.6],[37.15,42.6]]);expect(split.shapes).toHaveLength(45);expect(split.shapes.filter(x=>x.dash.join(',')==='0.5,1')).toHaveLength(3);expect(splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,'legacy')).shapes).toHaveLength(24);
 });
+
+it('three-tier stand 83 native schematic paths and exact outer dimensions, generic only outline',()=>{
+ const f:Fixture={...fixture,id:'basketstand',name:'61-778-61-2',kind:'shelf',manufacturer:'ストア・エキスプレス',model:'61-778-61-2',assetPresetId:'storeexpress-61-778-61-2-black-net-basket-three-tier',shapeKey:'basket-stand-three-tier-open',width:.32,depth:.345,height:.9,placementMode:'floor'};
+ const d=makeDocument(createDefaultProject('retail'),[],[f,{...f,id:'legacy',assetPresetId:undefined,shapeKey:'shelf-open',model:'generic'}],[]);
+ const split=splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,f.id));expect(split.labels.map(v=>v.text)).toEqual(['W 320','H 900','D 345']);expect(split.shapes.filter(x=>x.kind==='rect'&&x.strokeWidth===.45).map(x=>[x.w,x.h])).toEqual([[32,34.5],[32,90],[34.5,90]]);expect(split.shapes).toHaveLength(83);expect(splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,'legacy')).shapes).toHaveLength(24);
+});

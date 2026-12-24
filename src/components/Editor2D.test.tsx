@@ -1929,3 +1929,13 @@ it('JCMC exact closed lid and two static rear hinge projections; no hidden inter
  expect(markup).toContain('opaque-closed-not-support');expect(markup).toContain('static-approximate');
  for(const g of [{...f,depth:.7435},{...f,placementMode:'surface' as const},{...f,assetPresetId:undefined},{...f,manufacturer:'other'},{...f,shapeKey:'fridge-counter' as const}])expect(renderEditor(false,{fixtures:[g],initialScale:150})).not.toContain('fixture-jcmc-lid-reference');
 });
+
+it('net basket stand shows one co-spatial three-basket schematic, seven wires and four stationary feet only when exact',()=>{
+ const f:Fixture={...createFixture('shelf',2,3),id:'basket-stand',assetPresetId:'storeexpress-61-778-61-2-black-net-basket-three-tier',shapeKey:'basket-stand-three-tier-open',manufacturer:'ストア・エキスプレス',model:'61-778-61-2',width:.32,depth:.345,height:.9,x:2,y:3,rotation:30,placementMode:'floor'};
+ const markup=renderEditor(false,{fixtures:[f],initialScale:150});
+ expect(markup.match(/data-role="fixture-netbasket-projection-reference"/g)).toHaveLength(1);
+ expect(markup.match(/data-role="fixture-netbasket-schematic-wire"/g)).toHaveLength(7);
+ expect(markup.match(/data-role="fixture-netbasket-foot-reference"/g)).toHaveLength(4);
+ expect(markup).toContain('data-basket-count="3"');expect(markup).toContain('schematic-overlapping-three-baskets');
+ for(const g of [{...f,depth:.3455},{...f,placementMode:'surface' as const},{...f,assetPresetId:undefined},{...f,model:'other'},{...f,shapeKey:'shelf-open' as const}])expect(renderEditor(false,{fixtures:[g],initialScale:150})).not.toContain('fixture-netbasket-projection-reference');
+});

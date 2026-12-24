@@ -41,6 +41,7 @@ const bsm126rBg = { presetId: 'maruzen-bsm1-126r-bg950', revision: '0.1.1', dime
 const mehx = { presetId: 'maruzen-mehx-t126-closed632', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 1200, depth: 632, height: 800 }), placementMode: 'floor' as const, dimensionScope: 'derived-closed-body-with-handle-open-installation-clearance-unverified' as const };
 const wireWagon = { presetId: 'storeexpress-61-753-26-4-black-wire-maxdepth', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 600, depth: 450, height: 860 }), placementMode: 'floor' as const };
 const jcmc310 = { presetId: 'jcm-jcmc310-closed', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 1104, depth: 743, height: 852 }), placementMode: 'floor' as const };
+const basketStand = { presetId: 'storeexpress-61-778-61-2-black-net-basket-three-tier', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 320, depth: 345, height: 900 }), placementMode: 'floor' as const };
 const kallaxUpright = { presetId: 'ikea-kallax-20351884-white-upright', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 765, depth: 390, height: 1465 }), placementMode: 'floor' as const };
 const billy = { presetId: 'ikea-billy-80-202', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 800, depth: 280, height: 2020 }), placementMode: 'floor' as const };
 const cimbaliM26 = { presetId: 'cimbali-m26dt2cptts-handle600', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 604, depth: 600, height: 558 }), placementMode: 'surface' as const };
@@ -165,6 +166,9 @@ const VERIFIED_NATIVE_ASSETS: readonly VerifiedNativeAsset[] = Object.freeze([
   Object.freeze({ ...common, ...jcmc310, lod: 'near' as const, byteLength: 71868, sha256: '2cfcdfe81d7f8b571b326c638d2cc7a5905cb5f8b4fa4ce82b4b3e7a3f0def32' }),
   Object.freeze({ ...common, ...jcmc310, lod: 'mid' as const, byteLength: 39992, sha256: '3c3ab6fe853945e1637874dede190261d8176174547a4d8701fee2719d6ec067' }),
   Object.freeze({ ...common, ...jcmc310, lod: 'far' as const, byteLength: 25920, sha256: '5d1f31d7e94eb7b7b1ac13218eccba9f18c84c230e6e1163f6f37e2047d98dc8' }),
+  Object.freeze({ ...common, ...basketStand, lod: 'near' as const, byteLength: 484000, sha256: 'a0a66e89ded6a9fb079bd9472cf7575f27f7abea04fca525dc9bfc9dd6365c96' }),
+  Object.freeze({ ...common, ...basketStand, lod: 'mid' as const, byteLength: 162068, sha256: '9a92bd0b87ac63ddf4298cf03ba3cd4f442f8ac878bcb54cc8767210305ac3fa' }),
+  Object.freeze({ ...common, ...basketStand, lod: 'far' as const, byteLength: 28876, sha256: '29d8bb834d1a9b36d9f784e50e4cc5ede88e3d3a836ae2afb51a981b2baf556c' }),
   Object.freeze({ ...common, ...kallaxUpright, lod: 'near' as const, byteLength: 76888, sha256: '60439b0b8e0faa1c2d0f6d8ae9be3368fd21a942ffcbcd12d97dc321e2af574b' }),
   Object.freeze({ ...common, ...kallaxUpright, lod: 'mid' as const, byteLength: 37284, sha256: '096391a2f021f4e9e72464a7de98f7052c1f2c359d73c6bcc0f9e4cf21b4bb6a' }),
   Object.freeze({ ...common, ...kallaxUpright, lod: 'far' as const, byteLength: 14428, sha256: 'e46774f1b5980f2b3fbfda1fcd7ec75b83496e9b7007bef445a8c848f33b5f4a' }),

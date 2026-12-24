@@ -1408,6 +1408,14 @@ export const FIXTURE_ASSET_PRESETS: FixtureAssetPreset[] = [
     sourceNote: '2018/4承認図・公式閉蓋外形1104×743×852mm、本体1100×690×716mm、下FL75/上FL791、後ヒンジ40mm、前余り13mm。庫内960×550×616mmと開蓋85°は資料値のみ未モデル。静止閉蓋、柔軟配線・排水・現設置占有・部品寸法・冷却・電気・開閉・車輪・載置支持・荷重・施工未認証。',
   },
   {
+    id: 'storeexpress-61-778-61-2-black-net-basket-three-tier', category: 'furniture',
+    label: '61-778-61-2 黒ネットバスケット3段スタンド',
+    manufacturer: 'ストア・エキスプレス', model: '61-778-61-2', kind: 'shelf',
+    widthMm: 320, depthMm: 345, heightMm: 900, color: '#24282a',
+    sourceUrl: 'https://www.store-express.com/shop/g/g61-778-61-2/',
+    sourceNote: '公式外形320×345×900mm、カゴ290×330×200mm×3、縁線φ4。黒粉体塗装スチールとPE被覆カゴ、静止脚・キャスターなし。カゴ底FL90/350/610、前縁・上縁傾斜・線間隔は独自参考。載置支持・荷重・安定・固定・商品保持・組立・施工未認証。',
+  },
+  {
     id: 'ikea-kallax-20351884-white-upright',
     category: 'furniture',
     label: 'KALLAX 203.518.84 白（縦置き8区画・壁固定必須）',
@@ -1607,6 +1615,7 @@ const ASSET_RENDER_PROFILES: Record<string, AssetRenderProfile> = {
   'ikea-kitchen-cabinet-h80': { shapeKey: 'shelf-open', placementMode: 'floor' },
   'storeexpress-61-753-26-4-black-wire-maxdepth': { shapeKey: 'wire-wagon-single-lowest-reference', placementMode: 'floor' },
   'jcm-jcmc310-closed': { shapeKey: 'chest-freezer-lid-closed', placementMode: 'floor' },
+  'storeexpress-61-778-61-2-black-net-basket-three-tier': { shapeKey: 'basket-stand-three-tier-open', placementMode: 'floor' },
   'ikea-kallax-20351884-white-upright': { shapeKey: 'shelf-cube-eight-open-upright', placementMode: 'floor' },
   'ikea-billy-80-202': { shapeKey: 'bookcase-six-bay-anchoring-reference', placementMode: 'floor' },
   'ikea-norden-70422394-white-one-leaf': { shapeKey: 'table-light', placementMode: 'floor' },

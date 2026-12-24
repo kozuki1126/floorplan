@@ -10172,3 +10172,50 @@ describe('JCMC-310 static closed chest strict reference',()=>{
   const old:Fixture={...fixture,assetPresetId:'other',shapeKey:'shelf-open'};expect(fastBuiltinFixtureImportRequests([old],[type()],[near()],'active')).toHaveLength(0);
  });
 });
+
+describe('Three tier static empty open basket stand strict reference',()=>{
+ const preset='storeexpress-61-778-61-2-black-net-basket-three-tier',project=createDefaultProject('retail'),levels:Level[]=[{id:'active',name:'Upper',elevation:4.0005,height:3.2,locked:false}];
+ const fixture:Fixture={...createFixture('shelf',1,1,'active'),id:'basket-stand',name:'basket-stand',x:1,y:1,width:.320,depth:.345,height:.900,rotation:0,placementMode:'floor',assetPresetId:preset,shapeKey:'basket-stand-three-tier-open',manufacturer:'ストア・エキスプレス',model:'61-778-61-2',fixtureTypeId:'basket-stand-type'};
+ const near=()=>builtinAssetForPreset(preset,'near','0.1.2')!;
+ const type=():FixtureTypeDefinition=>({id:'basket-stand-type',name:'61-778-61-2 black open reference',width:.320,depth:.345,height:.900,assetModelId:near().id,frontClearance:0,sideClearance:0,utilities:[]});
+ const bad:Partial<Fixture>[]=[{assetPresetId:'other'},{shapeKey:'shelf-open'},{manufacturer:'other'},{model:'spoof'},{kind:'chair'},{width:.321},{depth:.346},{height:.9005},{placementMode:undefined},{placementMode:'surface'},{hostWallId:'fake'},{supportFixtureId:'fake'},{phase:'demolish'},{levelId:'other'}];
+ it('strict floor native admission, opaque open measuring shape',()=>{
+  expect(fastBuiltinFixtureImportRequests([fixture],[type()],[near()],'active')[0]?.asset?.storageKey).toBe(builtinAssetForPreset(preset,'far','0.1.2')?.storageKey);
+  for(const patch of bad)expect(fastBuiltinFixtureImportRequests([{...fixture,...patch}],[type()],[near()],'active')).toEqual([]);
+  const batch=createFastFixtureBatch([fixture],project),mesh=batch.getObjectByName('Fixture_FastBatch_Bodies_basket-stand-three-tier-open') as THREE.InstancedMesh;
+  expect(mesh.count).toBe(1);for(let i=0;i<3;i++){expect(mesh.geometry.boundingBox!.min.getComponent(i)).toBeCloseTo(-.5,5);expect(mesh.geometry.boundingBox!.max.getComponent(i)).toBeCloseTo(.5,5);}
+  const local=new THREE.Mesh(mesh.geometry,new THREE.MeshBasicMaterial({side:THREE.DoubleSide}));local.updateMatrixWorld(true);
+  expect(new THREE.Raycaster(new THREE.Vector3(.025,1,.035),new THREE.Vector3(0,-1,0)).intersectObject(local).length).toBe(0);
+  local.material.dispose();disposeTree(batch);
+ });
+ it('authenticates Near/Far exact four opaque nonemissive fast roles, exact half-mm metadata and static open; retained identity guard',async()=>{
+  for(const [lod,tri,bytes,sha]of [['near',10568,484000,'a0a66e89ded6a9fb079bd9472cf7575f27f7abea04fca525dc9bfc9dd6365c96'],['far',450,28876,'29d8bb834d1a9b36d9f784e50e4cc5ede88e3d3a836ae2afb51a981b2baf556c']]as const){
+   const asset=builtinAssetForPreset(preset,lod,'0.1.2')!,buf=await(await getBuiltinAssetBlob(asset.storageKey))!.arrayBuffer();expect(buf.byteLength).toBe(bytes);expect((await authenticateVerifiedNativeAsset(buf))?.sha256).toBe(sha);
+   const source=await parseImportedGltfBuffer(buf);
+   for(const patch of bad){const changed={...fixture,...patch};expect(()=>createImportedFixtureRoot(source,changed,type(),asset,project,levels,[changed],[])).toThrow('三段ネットバスケット');}
+   const imported=createImportedFixtureRoot(source,fixture,type(),asset,project,levels,[fixture],[]);
+   expect(imported.userData).toMatchObject({importedAssetReferenceBasketCount:3,importedAssetReferenceBasketEnvelopeMm:{width:290,depth:330,height:200},importedAssetReferenceBasketBottomLevelsMm:[90,350,610],importedAssetReferenceFrontLipHeightMm:86,importedAssetReferenceRearHeightMm:200,importedAssetBasketState:'empty-open-three-tier',importedAssetMobilityStatus:'stationary-illustrative-feet',importedAssetSupportLoadStatus:'unverified',importedAssetSupportSurfaceStatus:'excluded-reference-only',importedAssetWorldBaseElevationMm:4000.5,importedAssetSourceBoundsMm:{minX:-160,minY:0,minZ:-172.5,maxX:160,maxY:900,maxZ:172.5},importedAssetUniformScaleMicrounits:1000000,importedAssetRenderedTriangleCount:tri,importedAssetFittedSizeMm:{width:320,depth:345,height:900}});
+   const world=new THREE.Box3().setFromObject(imported);expect(world.min.y).toBeCloseTo(4.0005,6);expect(world.max.y).toBeCloseTo(4.9005,6);
+   const meshes:THREE.Mesh[]=[];imported.traverse(o=>{expect(o).not.toBeInstanceOf(THREE.Light);if(o instanceof THREE.Mesh)meshes.push(o);});expect(meshes).toHaveLength(4);
+   for(const m of meshes){expect((m.material as THREE.MeshStandardMaterial).transparent).toBe(false);expect((m.material as THREE.MeshStandardMaterial).emissive.getHex()).toBe(0);expect(m.geometry.getAttribute('color')).toBeUndefined();}
+   if(lod==='far'){
+    const mat=meshes[0].material as THREE.MeshStandardMaterial;mat.emissive.setRGB(.1,.1,.1);expect(()=>prepareFastBuiltinPreview(imported)).toThrow('Basket stand exact opaque');mat.emissive.setRGB(0,0,0);
+    prepareFastBuiltinPreview(imported);expect(imported.userData).toMatchObject({fastBuiltinDraws:4,fastBuiltinRenderTriangles:450,fastBuiltinTransparentMeshes:0});
+    for(const m of meshes){expect(m.material).toBeInstanceOf(THREE.MeshLambertMaterial);expect((m.material as THREE.MeshLambertMaterial).emissive.getHex()).toBe(0);}
+   }else{
+    const modelRoot=new THREE.Group(),level=levelRoot('active',4.0005),proxy=new THREE.Group();proxy.name='Fixture_Proxy_basket-stand';proxy.userData={selectableType:'fixture',selectableId:fixture.id};proxy.add(new THREE.Mesh(new THREE.BoxGeometry(.320,.900,.345),new THREE.MeshBasicMaterial()));level.add(proxy);modelRoot.add(level,imported);
+    const moved={...fixture,x:1.5,rotation:30};const raised=[{...levels[0],elevation:4.1235}];expect(updateRetainedFixtureTransforms(modelRoot,[moved],project,raised,[])).toBe(true);expect(imported.userData.importedAssetBasketState).toBe('empty-open-three-tier');expect(imported.userData.importedAssetWorldBaseElevationMm).toBe(4123.5);expect(imported.userData.importedAssetSourceBoundsMm).toMatchObject({minZ:-172.5,maxZ:172.5});
+    for(const patch of [{depth:.346},{model:'spoof'},{placementMode:'surface' as const},{supportFixtureId:'fake'}])expect(updateRetainedFixtureTransforms(modelRoot,[{...moved,...patch}],project,levels,[])).toBe(false);
+    modelRoot.remove(imported);disposeTree(modelRoot);
+   }
+   disposeTree(imported);disposeTree(source);
+  }
+ });
+ it('invalid dedicated authored envelope is static nonemissive box; generic shelf not migrated',()=>{
+  for(const patch of [{depth:.346},{height:.901},{model:'spoof'},{assetPresetId:'other'}]){
+   const value={...fixture,...patch},model=new THREE.Group(),helper=new THREE.Group();buildStackedStoreModel(model,helper,project,levels,'active',[],[value],[],[],[],[],DEFAULT_MATERIALS,{...DEFAULT_VIEW_SETTINGS,showShadows:false},'detailed',1,()=>new THREE.MeshStandardMaterial({color:'#ffffff'}));
+   const check=(root:THREE.Group)=>{const node=root.getObjectByName('Fixture_basket-stand')!;const meshes:THREE.Mesh[]=[];node.traverse(o=>{expect(o).not.toBeInstanceOf(THREE.Light);if(o instanceof THREE.Mesh)meshes.push(o);});expect(meshes).toHaveLength(1);expect((meshes[0].material as THREE.MeshStandardMaterial).emissive.getHex()).toBe(0);const size=new THREE.Box3().setFromObject(node).getSize(new THREE.Vector3());expect(size.x).toBeCloseTo(value.width,6);expect(size.y).toBeCloseTo(value.height!,6);expect(size.z).toBeCloseTo(value.depth,6);};check(model);const staged=createGlbExportStaging(model,createLevelPresentationState());check(staged.root);staged.dispose();disposeTree(model);disposeTree(helper);
+  }
+  const old:Fixture={...fixture,assetPresetId:'other',shapeKey:'shelf-open'};expect(fastBuiltinFixtureImportRequests([old],[type()],[near()],'active')).toHaveLength(0);
+ });
+});
