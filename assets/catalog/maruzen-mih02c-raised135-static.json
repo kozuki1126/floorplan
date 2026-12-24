@@ -1,0 +1,150 @@
+{
+  "assetId": "maruzen-mih02c-raised135-static",
+  "revision": "0.1.2",
+  "shapeKey": "induction-single-raised-rear-static",
+  "maker": "マルゼン",
+  "model": "MIH-02C",
+  "nominalMm": [
+    300,
+    450,
+    135
+  ],
+  "manufacturerCatalogNominalMm": [
+    300,
+    450,
+    120
+  ],
+  "placementMode": "surface",
+  "supportSurface": false,
+  "fidelity": {
+    "appearance": "Static OFF one-burner countertop induction, W300 D450 H135 fixed projected reference, catalog body top H120 plus rear raised 15mm; true plate W275 D300, shallow opaque-backed rear grille, approximate non-glowing concentric marks and single knob; no electrical, heat, cookware, air path, cord, support load, installation or safety certification. v0.1.1: material-only contrast refinement, steel/ceramic/mark contrast, no geometry change. v0.1.2: Far-only ring facet refinement (20 angular intervals), near/mid geometry unchanged."
+  },
+  "qaTargets": {
+    "lodTriangles": {
+      "near": 12000,
+      "mid": 3000,
+      "far": 500
+    }
+  },
+  "sourceFacts": {
+    "assetId": "maruzen-mih02c-raised135-static",
+    "maker": "マルゼン",
+    "model": "MIH-02C",
+    "sources": [
+      {
+        "url": "https://www.maruzen-kitchen.co.jp/product/warmer-all/ih-stove/item-ih_rtcs_030/",
+        "facts": "Official MIH-02C product, catalog W300 D450 H120, plate W275 D300."
+      },
+      {
+        "url": "https://www.maruzen-kitchen.co.jp/pdf/syouninzu/MIH-02C.pdf",
+        "facts": "Official approval drawing: projected rear lip +15 above H120 deck, frontmost top datum aligns knob in side projection, plate front75 + depth300 + rear gap35 + rear lip40; foot pitch266×325, side offsets17 and front60/rear65, lower body FL14; source material SUS304 top, SUS430 sides, ceramic, rubber/nylon. Static independent envelope W300 D450 H135, actual knob clearance and manufacturing tolerances not measured, cable/plug omitted."
+      },
+      {
+        "url": "https://www.maruzen-kitchen.co.jp/maruzen-cms/wp-content/uploads/2025/10/MIH-02C.jpg",
+        "facts": "Official exact product photo independently visually reviewed, dark ceramic cooking plate with ring marks, stainless body, front dark panel one black knob with muted red surround, rear exhaust slit visual. No source image or CAD copied."
+      }
+    ],
+    "scope": "Independent static OFF appearance; no conversion of historical Tanico TIC-2CPI variant, seating or upper support; separately verified projected full footprint reference only, not physical support load, cooking, heat, electrical, installation or safety."
+  },
+  "additionalArchiveProofs": {
+    "source-facts.json": "5b602dd97108eafe07e2ae72cd10707a8136bd40c8b7a56af024bba2430e96ad",
+    "validation.json": "757efdcb412a1656a232df7a4e31f3081c0dbaf9f56cd0009f9721cb42ba7aef",
+    "raw-mih02c-verification.json": "d85e90b764fd57d1563e41dd91c3addb4e5cde6666f9c09fa4202b2897bbf114",
+    "far-only-comparison.json": "c746ba3926f2fd9132c60aff10dda6a74088dcc47963d052b0725bb77016b2f3",
+    "visual-review.json": "e564f54f2cbd8187067719970650c0639f7a219c71afbbb5b74930ddac10c5b8",
+    "review-four.jpg": "a574cda3fee55b409c7ae0f2421e015dc288fad7becacd6dee483b5753363fd2",
+    "actual-ab.jpg": "3d2fcf778dc3e49a9aa3d7efeb2f2b375947ce3e15a14eed0e2ba3ed8a443bab"
+  },
+  "dimensionsMm": {
+    "width": 300,
+    "depth": 450,
+    "height": 135
+  },
+  "manufacturer": "マルゼン",
+  "presetManufacturer": "マルゼン",
+  "catalogContract": {
+    "presetId": "maruzen-mih02c-raised135-static",
+    "kind": "custom",
+    "category": "kitchen",
+    "shapeKey": "induction-single-raised-rear-static",
+    "placementMode": "surface",
+    "nominalEnvelopeMm": [
+      300,
+      450,
+      135
+    ],
+    "manufacturerCatalogNominalMm": [
+      300,
+      450,
+      120
+    ],
+    "rearLipSourceMm": 15,
+    "plateSourceMm": [
+      275,
+      300
+    ],
+    "footPitchSourceMm": [
+      266,
+      325
+    ],
+    "fullProjectedGeometricSupportRequired": true,
+    "actualPhysicalSupportLoadVerified": false,
+    "staticOff": true,
+    "operationModeled": false,
+    "cordModeled": false,
+    "upperSupport": false,
+    "supportSurface": false,
+    "legacyGenericUnchanged": true
+  },
+  "sourceArchive": {
+    "path": "assets/pilots/maruzen-mih02c-raised135-static-v0.1.2-candidate.zip",
+    "bytes": 604527,
+    "sha256": "c26ce5bbc8abdf27e7c5600399a534385b46f72d755c6b5309f6e7afe681505f",
+    "revision": "0.1.2"
+  },
+  "release": "not released",
+  "runtimeEvidence": {
+    "sourceManifestBeforeAfterSha256": "b9723c84e28f988e14594eaeb99da5a72c6f7a018db38125e184bda8ac88a66a",
+    "snapshotIndexSha256": "091e40988bbfd1edbb6a71406b9aeafda94ff80056201a820849078ca5af7e05",
+    "suiteSummary": "168 files / 2494 tests / 0 failures; documentation links153/0; 222.85s; TS/Vite PASS.",
+    "environment": "Chromium 158.0.8127.0, ANGLE SwiftShader Subzero software WebGL only; real hardware, Windows, production unverified.",
+    "renderer": {
+      "isoRaw": "21/21; Near1298 tri/5 opaque, Far490/5/32436B actual native1 GL0, exact full footprint FL800.5–935.5, actual four foot contact gap −0.00000149mm and support plane800.50000149mm (Float32), camera/JSON exact.",
+      "fullRaw": "22/22; all12 Near native actual, full Far12/4982tri/42draw/337028B GL0; protected source metadata, whole footprint support geometry, camera/JSON exact.",
+      "invalidRaw": "6/6 fixture controls; rendered viewing:fast:work native0, exact five new authored inert boxes + old generic TIC, no light/emit/no auto support, JSON exact. Original harness fastPass false only because nativeProofWebGL absent at zero-native; no invalid native GL claim.",
+      "compactProof": "evidence/aaa-20261225-0100/mih-final-actual-compact.zip",
+      "compactProofSha256": "14fbc32f52f29d969bd0ae2b69054cf3cc3a47b0a200cd0bbf2ea1136d66d266",
+      "rawZips": [
+        {
+          "mode": "isolated",
+          "path": "mih-isolated-raw-glb.zip",
+          "bytes": 1093740,
+          "sha256": "35efcb768e7a0a03aecd6dddb300a1bec54dad3a4dec8259e17a9af9a4d29047",
+          "glbSha256": "350ddbfc19d8ac5897d51bbdb5b2238a12c73e29575088e4490ade839c9654ba",
+          "libraryId": "libfile_fde3_f-9166015f6f1481919d361ac87eeea0ef_82339af13d2c81919adf618810d35f9d"
+        },
+        {
+          "mode": "full",
+          "path": "mih-full-raw-glb.zip",
+          "bytes": 2488850,
+          "sha256": "6bea941c81c26a7bfc326c14fcccdb71ef2a9cfaf89dd5d07218ac69400d1694",
+          "glbSha256": "3fd9a1c0ad73d03e9ec29d6df896ec1c53c9f7fa2b55edd07ccfd8d52ac22838",
+          "libraryId": "libfile_fde3_f-133a81f0cf608191b5b7f602bd7f65c7_82339af13d2c81919adf618810d35f9d"
+        },
+        {
+          "mode": "invalid",
+          "path": "mih-invalid-raw-glb.zip",
+          "bytes": 1610767,
+          "sha256": "45726674a69f394ec73a40643d37904319205a116d552d587dd1073b2afdaf66",
+          "glbSha256": "bb2bebee5aeed9406feefbaf17795a24c8ab4757ea4f5aca3514eb53b62e0d1d",
+          "libraryId": "libfile_fde3_f-e45e4db421248191a20b5a7c5b4a92e2_82339af13d2c81919adf618810d35f9d"
+        }
+      ]
+    },
+    "drawingSummary": "Actual125/125; local exact/missing/overhang/nohost47 A3 1:5; edited134.5/wrong-mode/legacy24; 14 R12 audit/resaves0 errors0 fixes; exact valid FL800.5→935.5, edited935, invalid unknown; A4 native and CSV/SVG/arch DXF fractional precision, JSON exact. Catalog H120 vs fixed H135 +rear15. No formal JIS or physical installation.",
+    "drawingProof": "evidence/aaa-20261225-0100/mih-jis-crossformat-compact.zip",
+    "drawingProofSha256": "ff06299e7669587b4fa341e1f6367483f7ff3c73bdf9b6d825f5b4624ec16032",
+    "uiSummary": "Actual imported scenes and real mode-switch/focus/front/oblique/top/overview/Home, native geometry and inspector, no project changes. Dedicated authoring interaction E2E pending.",
+    "ledgerSummary": "Development static MIH reference integrated; exact published source + independent 3LOD Blender geometry/material review, actual raw/camera/JIS proofs; no actual appliance function, physical support/load or release certification."
+  }
+}

@@ -10368,6 +10368,57 @@ describe('MOD-2 empty hopper strict grounded static reference',()=>{
  });
 });
 
+describe('MIH-02C induction strict grounded static reference',()=>{
+ const preset='maruzen-mih02c-raised135-static',project=createDefaultProject('retail'),levels:Level[]=[{id:'active',name:'Upper',elevation:4.0005,height:3.2,locked:false}];
+ const desk:Fixture={...createFixture('table2',2,2,'active'),id:'mih02c-desk',x:1,y:1,width:1.2,depth:1.,height:.8005,rotation:0,placementMode:'floor'};
+ const fixture:Fixture={...createFixture('custom',2,2,'active'),id:'mih02c',name:'MIH-02C',x:1.2,y:1.2,width:.3,depth:.45,height:.135,rotation:0,placementMode:'surface',supportFixtureId:desk.id,shapeKey:'induction-single-raised-rear-static',assetPresetId:preset,manufacturer:'マルゼン',model:'MIH-02C',fixtureTypeId:'type-mih02c'};
+ const near=()=>builtinAssetForPreset(preset,'near','0.1.2')!;
+ const type=():FixtureTypeDefinition=>({id:'type-mih02c',name:'MIH-02C static OFF',width:.3,depth:.45,height:.135,assetModelId:near().id,frontClearance:0,sideClearance:0,utilities:[]});
+ const badFixtures:Partial<Fixture>[]=[{assetPresetId:'tanico-tic-2cpi'},{shapeKey:'electric-griddle-countertop'},{manufacturer:'other'},{model:'spoof'},{kind:'chair'},{width:.3005},{depth:.449},{height:.1345},{placementMode:undefined},{placementMode:'floor'},{supportFixtureId:undefined},{hostWallId:'fake'},{phase:'demolish'},{x:5},{levelId:'other'}];
+ const badDesks:Fixture[][]=[[],[{...desk,levelId:'other'}],[{...desk,height:undefined}],[{...desk,phase:'demolish'}],[{...desk,depth:.35}],[desk,{...desk}]];
+ it('admits exact whole projected grounded support only, prior generic identity not migrated',()=>{
+  expect(fastBuiltinFixtureImportRequests([fixture,desk],[type()],[near()],'active')[0]?.asset?.storageKey).toBe(builtinAssetForPreset(preset,'far','0.1.2')?.storageKey);
+  for(const patch of badFixtures)expect(fastBuiltinFixtureImportRequests([{...fixture,...patch},desk],[type()],[near()],'active')).toEqual([]);
+  for(const supports of badDesks)expect(fastBuiltinFixtureImportRequests([fixture,...supports],[type()],[near()],'active')).toEqual([]);
+  const old:Fixture={...fixture,assetPresetId:'tanico-tic-2cpi',shapeKey:'electric-griddle-countertop'};expect(fastBuiltinFixtureImportRequests([old,desk],[type()],[near()],'active')).toEqual([]);
+ });
+ it('authenticates exact five opaque OFF reference roles and retains fractional FL',async()=>{
+  for(const [lod,tri,bytes,sha]of [['near',1298,74836,'7166dbda083841a586909572f54d361f418956ec145a740994d6ed6845987de6'],['far',490,32436,'35bbe938bf5645095a815573b9830960d5e394d5f21775b8c09165bcbe0ef321']]as const){
+   const asset=builtinAssetForPreset(preset,lod,'0.1.2')!,buf=await(await getBuiltinAssetBlob(asset.storageKey))!.arrayBuffer();expect(buf.byteLength).toBe(bytes);expect((await authenticateVerifiedNativeAsset(buf))?.sha256).toBe(sha);
+   const source=await parseImportedGltfBuffer(buf);
+   for(const patch of badFixtures){const changed={...fixture,...patch};expect(()=>createImportedFixtureRoot(source,changed,type(),asset,project,levels,[changed,desk],[])).toThrow('MIH-02C');}
+   for(const supports of badDesks)expect(()=>createImportedFixtureRoot(source,fixture,type(),asset,project,levels,[fixture,...supports],[])).toThrow('MIH-02C');
+   const imported=createImportedFixtureRoot(source,fixture,type(),asset,project,levels,[fixture,desk],[]);
+   expect(imported.userData).toMatchObject({importedAssetSurfaceSupportVerified:true,importedAssetSurfaceSupportId:desk.id,importedAssetDeviceState:'off',importedAssetPlacementBaseElevationMm:800.5,importedAssetWorldBaseElevationMm:4801,importedAssetUniformScaleMicrounits:1000000,importedAssetRenderedTriangleCount:tri,importedAssetFittedSizeMm:{width:300,depth:450,height:135},importedAssetSourceBoundsMm:{minX:-150,minY:0,minZ:-225,maxX:150,maxY:135,maxZ:225},importedAssetManufacturerNominalDimensionsMm:{width:300,depth:450,height:120},importedAssetReferenceRearLipHeightMm:15,importedAssetReferencePlateMm:[275,300],importedAssetReferenceFootPitchMm:[266,325],importedAssetOperationStatus:'not-modeled',importedAssetElectricalStatus:'unverified',importedAssetSupportLoadStatus:'unverified',importedAssetSupportSurfaceStatus:'excluded-reference-only'});
+   const world=new THREE.Box3().setFromObject(imported);expect(world.min.y).toBeCloseTo(4.801,6);expect(world.max.y).toBeCloseTo(4.936,6);
+   const meshes:THREE.Mesh[]=[];imported.traverse(o=>{expect(o).not.toBeInstanceOf(THREE.Light);if(o instanceof THREE.Mesh)meshes.push(o);});expect(meshes).toHaveLength(5);
+   for(const m of meshes){const material=m.material as THREE.MeshStandardMaterial;expect(material).toBeInstanceOf(THREE.MeshStandardMaterial);expect(material.transparent).toBe(false);expect(material.opacity).toBe(1);expect(material.emissive.getHex()).toBe(0);expect(material.side).toBe(THREE.DoubleSide);expect(m.geometry.getAttribute('color')).toBeUndefined();expect(material.vertexColors).toBe(false);}
+   if(lod==='far'){
+    const mat=meshes[0]!.material as THREE.MeshStandardMaterial;mat.emissive.setRGB(.1,.1,.1);expect(()=>prepareFastBuiltinPreview(imported)).toThrow('MIH-02C exact opaque');mat.emissive.setRGB(0,0,0);
+    mat.opacity=.9;expect(()=>prepareFastBuiltinPreview(imported)).toThrow('MIH-02C exact opaque');mat.opacity=1;
+    prepareFastBuiltinPreview(imported);expect(imported.userData).toMatchObject({fastBuiltinDraws:5,fastBuiltinRenderTriangles:490,fastBuiltinTransparentMeshes:0});
+    for(const m of meshes){expect(m.material).toBeInstanceOf(THREE.MeshLambertMaterial);expect((m.material as THREE.MeshLambertMaterial).emissive.getHex()).toBe(0);}
+   }else{
+    const staged=createGlbExportStaging(imported,createLevelPresentationState());let count=0;staged.root.traverse(o=>{if(o instanceof THREE.Mesh){expect(o.material).toBeInstanceOf(THREE.MeshStandardMaterial);expect((o.material as THREE.MeshStandardMaterial).transparent).toBe(false);count++;}});expect(count).toBe(5);staged.dispose();
+    const modelRoot=new THREE.Group(),level=levelRoot('active',4.0005);
+    for(const f of [fixture,desk]){const proxy=new THREE.Group();proxy.name='Fixture_Proxy_'+f.id;proxy.userData={selectableType:'fixture',selectableId:f.id};proxy.add(new THREE.Mesh(new THREE.BoxGeometry(f.width,f.height??1,f.depth),new THREE.MeshBasicMaterial()));level.add(proxy);}
+    modelRoot.add(level,imported);const raised={...desk,height:.9015},moved={...fixture,x:1.25,rotation:10};
+    expect(updateRetainedFixtureTransforms(modelRoot,[moved,raised],project,levels,[])).toBe(true);expect(imported.userData.importedAssetPlacementBaseElevationMm).toBe(901.5);expect(imported.userData.importedAssetWorldBaseElevationMm).toBe(4902);expect(imported.userData.importedAssetSurfaceSupportId).toBe(desk.id);expect(imported.userData.importedAssetSourceBoundsMm).toMatchObject({minX:-150,maxX:150,minZ:-225,maxZ:225});
+    expect(updateRetainedFixtureTransforms(modelRoot,[{...moved,x:5},raised],project,levels,[])).toBe(false);expect(updateRetainedFixtureTransforms(modelRoot,[moved,{...raised,depth:.35}],project,levels,[])).toBe(false);expect(updateRetainedFixtureTransforms(modelRoot,[{...moved,model:'spoof'},raised],project,levels,[])).toBe(false);
+    modelRoot.remove(imported);disposeTree(modelRoot);
+   }
+   disposeTree(imported);disposeTree(source);
+  }
+ });
+ it('invalid dedicated static box only in detailed/export, no heating or operation',()=>{
+  const cases:Fixture[]=[{...fixture,supportFixtureId:undefined},{...fixture,x:5},{...fixture,depth:.449},{...fixture,manufacturer:'unknown'},{...fixture,assetPresetId:'other'}];
+  for(const value of cases){
+   const model=new THREE.Group(),helper=new THREE.Group();buildStackedStoreModel(model,helper,project,levels,'active',[],[value,desk],[],[],[],[],DEFAULT_MATERIALS,{...DEFAULT_VIEW_SETTINGS,showShadows:false},'detailed',1,()=>new THREE.MeshStandardMaterial({color:'#ffffff'}));
+   const check=(root:THREE.Group)=>{const node=root.getObjectByName('Fixture_MIH-02C')!;expect(node).toBeTruthy();expect(node.userData.selectableId).toBe(value.id);const meshes:THREE.Mesh[]=[];node.traverse(o=>{expect(o).not.toBeInstanceOf(THREE.Light);if(o instanceof THREE.Mesh)meshes.push(o);});expect(meshes).toHaveLength(1);expect((meshes[0].material as THREE.MeshStandardMaterial).emissive.getHex()).toBe(0);expect((meshes[0].material as THREE.MeshStandardMaterial).transparent).toBe(false);const size=new THREE.Box3().setFromObject(node).getSize(new THREE.Vector3());expect(size.x).toBeCloseTo(value.width,6);expect(size.y).toBeCloseTo(value.height!,6);expect(size.z).toBeCloseTo(value.depth,6);};check(model);const staged=createGlbExportStaging(model,createLevelPresentationState());check(staged.root);staged.dispose();disposeTree(model);disposeTree(helper);
+  }
+ });
+});
+
 describe('detailed generic counter authored top height',()=>{
  const project=createDefaultProject('retail'),levels:Level[]=[{id:'active',name:'Level',height:3,elevation:0,locked:false}];
  const host:Fixture={...createFixture('counter',2,2,'active'),id:'generic-counter',name:'generic-counter',kind:'counter',x:1,y:1,width:1.4,depth:1.2,height:.8005,rotation:0,placementMode:'floor',assetPresetId:undefined,shapeKey:undefined};

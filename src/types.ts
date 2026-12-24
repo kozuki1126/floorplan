@@ -401,6 +401,7 @@ export type FixtureShapeKey =
   | 'showcase-three-glass-mirror-closed'
   | 'combi-oven-static-glass-closed'
   | 'espresso-two-group-static'
+  | 'induction-single-raised-rear-static'
   | 'coffee-grinder-empty-hopper-static'
   | 'shelf-cube-eight-open-upright'
   | 'basket-stand-three-tier-open'

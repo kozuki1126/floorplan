@@ -210,6 +210,14 @@ export const FIXTURE_ASSET_PRESETS: FixtureAssetPreset[] = [
     sourceNote: 'メーカー図面D22287の公称本体1200×600×800mm（脚可変790〜830）、取手参考突出26mmを含む奥行626mm計画値、標準脚100mm。天板D600は全外形と区別。閉扉独自外観、冷却・容量・耐荷重・衛生・施工未認証。',
   },
   {
+    id: 'maruzen-mih02c-raised135-static', category: 'kitchen',
+    label: 'MIH-02C 業務用IH調理器（後部突出・静止参考）',
+    manufacturer: 'マルゼン', model: 'MIH-02C', kind: 'custom',
+    widthMm: 300, depthMm: 450, heightMm: 135, color: '#707779',
+    sourceUrl: 'https://www.maruzen-kitchen.co.jp/pdf/syouninzu/MIH-02C.pdf',
+    sourceNote: '公式MIH-02C公称W300×D450×H120mm、後端排気口+15mmの固定参考H135mm。プレート275×300mm、脚ピッチ266×325mmは資料値。静止OFF、鋼板・リング・ノブ等は独自近似、コード・熱・作動・電気・送風・荷重・施工未確認。全固定参考外形の幾何支持が必要、上面支持対象外。',
+  },
+  {
     id: 'cimbali-mod2-empty-hopper', category: 'kitchen',
     label: 'MOD-2 MAGNUM ON DEMAND（空ホッパー・停止参考）',
     manufacturer: 'ラ・チンバリ', model: 'MOD-2 (MAGNUM ON DEMAND)', kind: 'custom',
@@ -1556,6 +1564,7 @@ const ASSET_RENDER_PROFILES: Record<string, AssetRenderProfile> = {
   'yamazaki-yw20lid': { shapeKey: 'dual-inlet-wastebin', placementMode: 'floor' },
   'maruzen-bshd064h': { shapeKey: 'handwash-dispenser-stand', placementMode: 'floor' },
   'hoshizaki-rt120mncgml': { shapeKey: 'cold-worktable-closed', placementMode: 'floor' },
+  'maruzen-mih02c-raised135-static': { shapeKey: 'induction-single-raised-rear-static', placementMode: 'surface' },
   'cimbali-mod2-empty-hopper': { shapeKey: 'coffee-grinder-empty-hopper-static', placementMode: 'surface' },
   'cimbali-m26dt2cptts-handle600': { shapeKey: 'espresso-two-group-static', placementMode: 'surface' },
   'maruzen-ssc05msd-fixed740625715': { shapeKey: 'combi-oven-static-glass-closed', placementMode: 'surface' },
