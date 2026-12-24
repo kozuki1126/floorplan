@@ -2056,3 +2056,10 @@ it('Daikin static closed wall marks and explicit installed/open source-only meta
  const old=buildPlanSvg(floorplan({fixtures:[{...f,assetPresetId:'daikin-e-series-f40ztep',shapeKey:'aircon-wall'}],zones:[]}));expect(old).not.toContain('fixture-daikin-');expect(old).not.toContain('data-daikin-closed-reference-status');
  const edited=buildPlanSvg(floorplan({fixtures:[{...f,depth:.235}],zones:[]}));expect(edited).toContain('data-daikin-closed-reference-status="needs-review"');expect(edited).not.toContain('data-daikin-closed-body-d-mm="233"');
 });
+
+it('SS-U1 plan retains fractional registered H and no narrower support assumption',()=>{
+ const f:Fixture={...fixture,id:'ssu1',name:'SS-U1',kind:'register',manufacturer:'東芝テック',model:'WILLPOS-One SS-U1 15.6型 対面POS/セルフレジタイプ',shapeKey:'pos-portrait-156-fixed20',assetPresetId:'toshibatec-ssu1-156-20deg',placementMode:'surface',width:.237,depth:.2,height:.6575,x:1,y:1,rotation:0,phase:'new'};
+ const d=floorplan({fixtures:[f],zones:[]}),before=JSON.stringify(d),svg=buildPlanSvg(d);
+ expect(svg).toContain('data-ssu1-reference-status="valid" data-registered-height-mm="657.5" data-ssu1-fixed-tilt-deg="20" data-ssu1-base-w-mm="150" data-ssu1-base-d-mm="200"');expect(svg).not.toContain('data-reference-fl-top-mm');expect(JSON.stringify(d)).toBe(before);
+ const old=buildPlanSvg(floorplan({fixtures:[{...f,assetPresetId:'toshibatec-willpos-one-ssu1',model:'WILLPOS-One SS-U1',shapeKey:'pos-compact',height:.658}],zones:[]}));expect(old).not.toContain('data-ssu1-reference-status');expect(old).not.toContain('data-registered-height-mm');
+});

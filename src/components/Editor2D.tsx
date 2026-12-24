@@ -10,6 +10,7 @@ import { mshcRampPlanMarks } from '../lib/mshcRampPlanSymbol';
 import { xfxLinearLightPlanMarks } from '../lib/xfxLinearLightPlanSymbol';
 import { mehxClosedPlanMarks } from '../lib/mehxClosedPlanSymbol';
 import { billyPlanMarks } from '../lib/billyPlanSymbol';
+import { ssu1PlanMarks } from '../lib/ssu1PlanSymbol';
 import { qt30hPlanMarks } from '../lib/qt30hPlanSymbol';
 import { qt300PlanMarks } from '../lib/qt300PlanSymbol';
 import { rftColdTablePlanMarks } from '../lib/rftColdTablePlanSymbol';
@@ -4215,6 +4216,13 @@ function FixturePlanSymbol({ fixture, scale }: { fixture: Fixture; scale: number
     </g>;
   }
 
+  if(symbol==='pos-portrait-156-fixed20'&&fixture.assetPresetId==='toshibatec-ssu1-156-20deg'){
+    const {base,screen}=ssu1PlanMarks(cx,cy,width,depth);
+    return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
+      <rect data-role="fixture-ssu1-base-reference" data-reference-kind="not-support-plane" {...base}/>
+      <rect data-role="fixture-ssu1-screen-reference" data-reference-kind="independent-static-approximation" data-reference-tilt-deg="20" {...screen} strokeDasharray={`${3/scale} ${2/scale}`}/>
+    </g>;
+  }
   if(symbol==='pos-flat-12-fixed18'&&fixture.assetPresetId==='toshibatec-qt30h-12-black-18deg'){
     const {screen}=qt30hPlanMarks(cx,cy,width,depth);
     return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>

@@ -162,3 +162,10 @@ it('Daikin native closed D233 dimensions, no opened or mounting plate geometry',
  const split=splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,f.id));expect(split.labels.map(v=>v.text)).toEqual(['W 770','H 285','D 233']);expect(split.shapes.filter(x=>x.kind==='rect'&&x.strokeWidth===.45).map(x=>[x.w,x.h])).toEqual([[154,46.6],[154,57],[46.6,57]]);
  expect(split.shapes).toHaveLength(39);expect(splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,'legacy')).shapes).toHaveLength(24);
 });
+
+it('SS-U1 sub-mm H657.5 kept as physical paper height65.75 and native label',()=>{
+ const f:Fixture={...fixture,id:'ssu1',name:'SS-U1',kind:'register',manufacturer:'東芝テック',model:'WILLPOS-One SS-U1 15.6型 対面POS/セルフレジタイプ',assetPresetId:'toshibatec-ssu1-156-20deg',shapeKey:'pos-portrait-156-fixed20',width:.237,depth:.2,height:.6575,placementMode:'surface'};
+ const d=makeDocument(createDefaultProject('retail'),[],[f,{...f,id:'legacy',assetPresetId:'toshibatec-willpos-one-ssu1',model:'WILLPOS-One SS-U1',shapeKey:'pos-compact',height:.658}],[]);
+ const split=splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,f.id));expect(split.labels.map(v=>v.text)).toEqual(['W 237','H 657.5','D 200']);expect(split.shapes.filter(x=>x.kind==='rect'&&x.strokeWidth===.45).map(x=>[x.w,x.h])).toEqual([[23.7,20],[23.7,65.75],[20,65.75]]);
+ expect(split.shapes).toHaveLength(32);expect(splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,'legacy')).shapes).toHaveLength(24);
+});

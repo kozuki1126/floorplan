@@ -35,3 +35,14 @@ describe('manufacturer verified import native scale admission', () => {
     expect(verifiedImportedFixtureScale(manifest, new Box3(), fixture)).toBeNull();
   });
 });
+
+it('admits only the reviewed SS-U1 fractional registry revision at exact declared dimensions',()=>{
+ const ssu={...manifest,presetId:'toshibatec-ssu1-156-20deg',revision:'0.1.1',dimensionsMm:{width:237,depth:200,height:657.5}};
+ const envelope={width:.237,depth:.2,height:.6575},raw=new Box3(new Vector3(-.1185,0,-.1),new Vector3(.1185,.6575,.1));
+ expect(verifiedImportedFixtureScale(ssu,raw,envelope)).toBe(1);
+ expect(verifiedImportedFixtureScale({...ssu,presetId:'other'},raw,envelope)).toBeNull();
+ expect(verifiedImportedFixtureScale({...ssu,revision:'0.1.0'},raw,envelope)).toBeNull();
+ expect(verifiedImportedFixtureScale({...ssu,dimensionsMm:{...ssu.dimensionsMm,height:658}},raw,envelope)).toBeNull();
+ expect(verifiedImportedFixtureScale(ssu,raw,{...envelope,height:.658})).toBeNull();
+ expect(verifiedImportedFixtureScale(ssu,raw.clone().translate(new Vector3(.0001,0,0)),envelope)).toBeNull();
+});

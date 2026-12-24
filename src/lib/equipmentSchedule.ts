@@ -2,6 +2,7 @@ import { DRAFT_JP_STATIC_LABELS } from './floorplanDraftJpFont';
 import type { FloorplanDocument } from '../types';
 import { fixtureKindLabel } from '../data/fixtures';
 import { fixtureDrawingMount } from './fixtureDrawingMount';
+import {ssu1DrawingReference,SSU1_CLOSED_NOTE,SSU1_REVIEW_NOTE,ssu1TopNote} from './ssu1DrawingReference';
 import {daikinDrawingReference,DAIKIN_CLOSED_NOTE,DAIKIN_REVIEW_NOTE} from './daikinDrawingReference';
 import {mehxDrawingReference,MEHX_CLOSED_WARNING,MEHX_REVIEW_WARNING} from './mehxDrawingReference';
 import { billyDrawingReference } from './billyDrawingReference';
@@ -34,16 +35,17 @@ export function equipmentScheduleEntries(doc:FloorplanDocument):EquipmentEntry[]
     const billy=billyDrawingReference(f);
     const mehx=mehxDrawingReference(f);
     const daikin=daikinDrawingReference(f);
-    const placement=daikin?(mount.mode==='wall'?[mount.wallText,daikin.valid?DAIKIN_CLOSED_NOTE:DAIKIN_REVIEW_NOTE].join(' / '):DAIKIN_REVIEW_NOTE):mehx?(mehx.valid?'床置き / '+MEHX_CLOSED_WARNING:MEHX_REVIEW_WARNING):billy?`${mount.mode==='floor'?'床置き':'設置方式要確認'} / 壁固定必須（メーカー指定）・固定未確認`:qt30h?(mount.mode==='surface'?(mount.surfaceText+(qt30h.valid?' / 固定18°参考':' / 固定18°外観未照合')):'QT-30H: 設置要確認 / 固定18°外観未照合'):mgtx?(mgtx.valid?'床置き / 公称本体H800・背板200 / 前面突出・全占有未確認':'公称参考: 寸法・設置要確認 / 前面突出・全占有未確認'):sar?(sar.valid?'床置き / 上面開放・載置支持面なし（静止参考）':'開放ショーケース: 設置要確認'):deck?(deck.valid?'床置き / 天板 W1200×D450・FL+800mm（参考） / 後+13・取手26mm除外':'冷凍冷蔵台: 支持天板要確認'):light?ceilingText:mount.mode==='wall'?mount.wallText:mount.mode==='surface'?mount.surfaceText:mount.mode==='ceiling'?ceilingText:'床置き';
+    const ssu1=ssu1DrawingReference(f,mount);
+    const placement=ssu1?(mount.mode==='surface'?[mount.surfaceText,ssu1.valid?SSU1_CLOSED_NOTE:SSU1_REVIEW_NOTE].join(' / ')+ssu1TopNote(ssu1.topMm):SSU1_REVIEW_NOTE):daikin?(mount.mode==='wall'?[mount.wallText,daikin.valid?DAIKIN_CLOSED_NOTE:DAIKIN_REVIEW_NOTE].join(' / '):DAIKIN_REVIEW_NOTE):mehx?(mehx.valid?'床置き / '+MEHX_CLOSED_WARNING:MEHX_REVIEW_WARNING):billy?`${mount.mode==='floor'?'床置き':'設置方式要確認'} / 壁固定必須（メーカー指定）・固定未確認`:qt30h?(mount.mode==='surface'?(mount.surfaceText+(qt30h.valid?' / 固定18°参考':' / 固定18°外観未照合')):'QT-30H: 設置要確認 / 固定18°外観未照合'):mgtx?(mgtx.valid?'床置き / 公称本体H800・背板200 / 前面突出・全占有未確認':'公称参考: 寸法・設置要確認 / 前面突出・全占有未確認'):sar?(sar.valid?'床置き / 上面開放・載置支持面なし（静止参考）':'開放ショーケース: 設置要確認'):deck?(deck.valid?'床置き / 天板 W1200×D450・FL+800mm（参考） / 後+13・取手26mm除外':'冷凍冷蔵台: 支持天板要確認'):light?ceilingText:mount.mode==='wall'?mount.wallText:mount.mode==='surface'?mount.surfaceText:mount.mode==='ceiling'?ceilingText:'床置き';
     // Only unresolved authored host/support/height geometry is a review flag.
     // Never infer status from user-authored names or declare installation safe.
     const mountNeedsReview=(mount.mode==='wall'&&(!mount.validWallHost||mount.referenceBaseMm===null))
-      ||(mount.mode==='surface'&&(mount.surfaceStatus!=='grounded'||mount.referenceBaseMm===null))||ceilingReview||!!deck&&!deck.valid||!!sar&&!sar.valid||!!mgtx||!!qt30h&&!qt30h.valid||!!billy||!!mehx&&!mehx.valid||!!daikin&&(!daikin.valid||!mount.validWallHost||mount.referenceBaseMm===null);
+      ||(mount.mode==='surface'&&(mount.surfaceStatus!=='grounded'||mount.referenceBaseMm===null))||ceilingReview||!!deck&&!deck.valid||!!sar&&!sar.valid||!!mgtx||!!qt30h&&!qt30h.valid||!!billy||!!mehx&&!mehx.valid||!!daikin&&(!daikin.valid||!mount.validWallHost||mount.referenceBaseMm===null)||!!ssu1&&(!ssu1.valid||mount.mode!=='surface'||mount.surfaceStatus!=='grounded'||mount.referenceBaseMm===null);
     return {fixtureId:f.id,mountNeedsReview,lines:[
       `${index+1}. ${f.name} | ${fixtureKindLabel(f.kind)} | ${level?.name??f.levelId} | ${phase}`,
       `什器ID: ${f.id} / 階ID: ${f.levelId}`,
       `メーカー: ${f.manufacturer??'未設定'} / 型番: ${f.model??'未設定'}`,
-      `${mgtx?'登録公称参考':'登録寸法'} W${mm(f.width)} × D${mm(f.depth)} × H${mm(f.height)} mm`,
+      `${mgtx?'登録公称参考':'登録寸法'} W${mm(f.width)} × D${mm(f.depth)} × H${ssu1?(ssu1.heightMm??'未設定'):mm(f.height)} mm`,
       `座標 X${num(f.x)}m Y${num(f.y)}m / 回転 ${num(f.rotation,3)}°`,
       placement+(!light&&mount.mode==='wall'&&mount.hostSide!==null?` / 側 ${mount.hostSide===1?'+1':'-1'}`:''),
     ]};
@@ -143,7 +145,7 @@ export function equipmentNativeCellText(entry:EquipmentEntry|undefined,cell:Equi
     return Array.from(cell.text).every(c=>DRAFT_JP_STATIC_LABELS.includes(c))?cell.text:null;
   }
   if(cell.column!=='left')return null;
-  const dim=/^登録寸法 W(?:-?\d+|未設定) × D(?:-?\d+|未設定) × H(?:-?\d+|未設定) mm$/;
+  const dim=/^登録寸法 W(?:-?\d+|未設定) × D(?:-?\d+|未設定) × H(?:-?\d+(?:\.\d+)?|未設定) mm$/;
   const value='(?:-?\\d+(?:\\.\\d+)?|未設定)';
   const pose=new RegExp('^座標 X'+value+'m Y'+value+'m / 回転 '+value+'°$');
   if(!(cell.sourceIndex===3&&dim.test(cell.text)||cell.sourceIndex===4&&pose.test(cell.text)))return null;

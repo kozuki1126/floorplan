@@ -1505,3 +1505,15 @@ it('Daikin closed body source notes and canonical wall FL agree in A4 SVG CSV DX
  const svg=await (await svgBlob(d)).text();expect(svg).toContain('data-daikin-closed-reference-status="valid"');expect(svg).toContain('data-daikin-actual-fixing-status="unverified"');
  const raw=await dxfBlob(d).text();expect(raw).toContain('DAIKIN_CLOSED_BODY_D_MM=233');expect(raw).toContain('DAIKIN_INSTALLED_REFERENCE_D_MM=235');expect(raw).toContain('DAIKIN_OPEN_REFERENCE_D_MM=414');expect(dxfComments(raw).some(v=>v.startsWith('FIXTURE_MOUNT ID invalid ')&&v.includes('FL_BASE_MM UNKNOWN'))).toBe(true);expect(JSON.stringify(d)).toBe(before);
 });
+
+it('SS-U1 crossformat exact fractional height and support FL, invalid base-only support unknown; legacy rounding unchanged',async()=>{
+ const d=makeDocument(createDefaultProject('retail'),[],[],[]),level=d.levels[0]!;
+ const support:Fixture={id:'deck',name:'Support',kind:'counter',levelId:level.id,x:2,y:2,width:.6,depth:.4,height:.8005,rotation:0,color:'#888',locked:false,placementMode:'floor'};
+ const f:Fixture={...support,id:'ssu1',name:'SS-U1',kind:'register',manufacturer:'東芝テック',model:'WILLPOS-One SS-U1 15.6型 対面POS/セルフレジタイプ',assetPresetId:'toshibatec-ssu1-156-20deg',shapeKey:'pos-portrait-156-fixed20',x:2.1,y:2.06,width:.237,depth:.2,height:.6575,placementMode:'surface',supportFixtureId:support.id};
+ const narrow={...support,id:'narrow',x:4,width:.15},bad={...f,id:'base-only',x:3.9565,supportFixtureId:narrow.id},legacy={...f,id:'old-ssu1',assetPresetId:'toshibatec-willpos-one-ssu1',model:'WILLPOS-One SS-U1',shapeKey:'pos-compact' as const,height:.658};d.fixtures=[support,f,narrow,bad,legacy];const before=JSON.stringify(d);
+ const a=equipmentScheduleEntries(d);expect(a[1]!.lines[3]).toContain('H657.5 mm');expect(a[1]!.lines[5]).toContain('FL+800.5mm');expect(a[1]!.lines[5]).toContain('FL+1458mm');expect(a[3]!.mountNeedsReview).toBe(true);expect(a[3]!.lines[5]).not.toContain('FL+');expect(a[4]!.lines[3]).toContain('H658 mm');
+ const csv=(await fixturesCsvBlob(d).text()).replace(/^\uFEFF/,'').split('\r\n').map(l=>l.split(','));const i=(name:string)=>csv[0]!.indexOf(name);
+ expect(csv[2]![i('高さ(mm)')]).toBe('657.5');expect(csv[2]![i('FL下端参考(mm)')]).toBe('800.5');expect(csv[2]![i('XY位置基準')]).toContain('FL+1458mm');expect(csv[4]![i('FL下端参考(mm)')]).toBe('');expect(csv[5]![i('高さ(mm)')]).toBe('658');expect(csv[5]![i('FL下端参考(mm)')]).toBe('801');
+ const svg=await (await svgBlob(d)).text();expect(svg).toContain('data-registered-height-mm="657.5"');expect(svg).toContain('data-reference-fl-top-mm="1458"');
+ const raw=await dxfBlob(d).text();expect(raw).toContain('REG_H_MM=657.5');expect(raw).toContain('SSU1_FL_TOP_MM=1458');expect(raw).toContain('SSU1_FL_TOP_MM=UNKNOWN');expect(dxfComments(raw)).toContain('FIXTURE_MOUNT ID ssu1 LAYER FIXTURE_SURFACE SUPPORT deck FL_BASE_MM 800.5 GEOMETRY_ONLY');expect(JSON.stringify(d)).toBe(before);
+});

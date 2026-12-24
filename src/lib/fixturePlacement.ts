@@ -227,6 +227,17 @@ export function mshcRampNominal(fixture:Fixture){
   return {widthMm:1350,depthMm:1300,heightMm:2000,bodyDepthMm:1000,rampDepthMm:300,estimatedRiseMm:25};
 }
 
+export const SSU1_PRESET_ID='toshibatec-ssu1-156-20deg';
+/** Static portrait terminal at 20 degrees; full envelope support, not base-only. */
+export function isVisualOnlySsu1(fixture:Fixture):boolean {return fixture.assetPresetId===SSU1_PRESET_ID||fixture.shapeKey==='pos-portrait-156-fixed20';}
+export function ssu1Nominal(fixture:Fixture):boolean {
+ return fixture.assetPresetId===SSU1_PRESET_ID&&fixture.shapeKey==='pos-portrait-156-fixed20'
+  &&fixture.kind==='register'&&fixture.manufacturer==='東芝テック'&&fixture.model==='WILLPOS-One SS-U1 15.6型 対面POS/セルフレジタイプ'
+  &&fixture.placementMode==='surface'&&fixture.phase!=='demolish'
+  &&!fixture.hostWallId&&fixture.hostWallSide===undefined&&fixture.wallMountBaseElevation===undefined
+  &&[fixture.x,fixture.y,fixture.rotation,fixture.width,fixture.depth,fixture.height].every(Number.isFinite)
+  &&Math.abs(fixture.width-.237)<=1e-9&&Math.abs(fixture.depth-.200)<=1e-9&&Math.abs((fixture.height??0)-.6575)<=1e-9;
+}
 export const QT30H_PRESET_ID='toshibatec-qt30h-12-black-18deg';
 /** Independent static black terminal fixed at 18 degrees: not a support surface or operated device. */
 export function isVisualOnlyQt30h(fixture:Fixture):boolean {return fixture.assetPresetId===QT30H_PRESET_ID||fixture.shapeKey==='pos-flat-12-fixed18';}
@@ -271,6 +282,12 @@ function hasGroundedStrictTerminalReference(fixture:Fixture,fixtures:Fixture[]):
 }
 export function hasGroundedQt300Reference(fixture:Fixture,fixtures:Fixture[]):boolean {
   return isVisualOnlyQt300(fixture)&&hasGroundedStrictTerminalReference(fixture,fixtures);
+}
+export function hasGroundedSsu1Reference(fixture:Fixture,fixtures:Fixture[]):boolean {
+  return isVisualOnlySsu1(fixture)&&hasGroundedStrictTerminalReference(fixture,fixtures);
+}
+export function hasValidSsu1Support(fixture:Fixture,fixtures:Fixture[]):boolean {
+  return ssu1Nominal(fixture)&&hasGroundedSsu1Reference(fixture,fixtures);
 }
 export function hasGroundedQt30hReference(fixture:Fixture,fixtures:Fixture[]):boolean {
   return isVisualOnlyQt30h(fixture)&&hasGroundedStrictTerminalReference(fixture,fixtures);
@@ -409,7 +426,7 @@ export function isColdWorktableFixture(fixture:Fixture):boolean {
  * body/deck D600 excludes 26mm front handle protrusion. Exact ID/dimensions only. */
 export type FixtureSupportPlane={x:number;y:number;width:number;depth:number;rotation:number;height:number;strict:boolean};
 export function fixtureSupportPlane(fixture:Fixture):FixtureSupportPlane|null {
-  if(isVisualOnlyRiceCart(fixture)||isVisualOnlyHandwashStand(fixture)||isVisualOnlyWastebin(fixture)||isVisualOnlyTeaDispenser(fixture)||isVisualOnlyKnifeCabinet(fixture)||isVisualOnlyDishDispenser(fixture)||isVisualOnlyXCart(fixture)||isVisualOnlyUmbrellaStand(fixture)||isVisualOnlyGuidePole(fixture)||isVisualOnlySign(fixture)||isVisualOnlyBakeryCart(fixture)||isVisualOnlySupportChair(fixture)||isVisualOnlyThreeSeatBench(fixture)||isVisualOnlyShoppingCart(fixture)||isVisualOnlyFoldedBasket(fixture)||isVisualOnlyGarmentRack(fixture)||isVisualOnlyFittingRoom(fixture)||isVisualOnlyShoeMirrorStool(fixture)||isVisualOnlyDigitalAFrame(fixture)||isVisualOnlyDoubleBowlSink(fixture)||isVisualOnlyElectricGriddle(fixture)||isVisualOnlyLateralShowcase(fixture)||isVisualOnlyNocriaX(fixture)||isVisualOnlyWebSpeezaS(fixture)||isVisualOnlyMshcRamp(fixture)||isVisualOnlyXfxLight(fixture)||isVisualOnlyQt300(fixture)||isVisualOnlyQt30h(fixture)||isSarOpenGlassReference(fixture)||isMgtxNominalReference(fixture)||isBillyAnchoringReference(fixture)||isMehxClosedReference(fixture)||isDaikinClosedReference(fixture)||fixture.phase==='demolish')return null;
+  if(isVisualOnlyRiceCart(fixture)||isVisualOnlyHandwashStand(fixture)||isVisualOnlyWastebin(fixture)||isVisualOnlyTeaDispenser(fixture)||isVisualOnlyKnifeCabinet(fixture)||isVisualOnlyDishDispenser(fixture)||isVisualOnlyXCart(fixture)||isVisualOnlyUmbrellaStand(fixture)||isVisualOnlyGuidePole(fixture)||isVisualOnlySign(fixture)||isVisualOnlyBakeryCart(fixture)||isVisualOnlySupportChair(fixture)||isVisualOnlyThreeSeatBench(fixture)||isVisualOnlyShoppingCart(fixture)||isVisualOnlyFoldedBasket(fixture)||isVisualOnlyGarmentRack(fixture)||isVisualOnlyFittingRoom(fixture)||isVisualOnlyShoeMirrorStool(fixture)||isVisualOnlyDigitalAFrame(fixture)||isVisualOnlyDoubleBowlSink(fixture)||isVisualOnlyElectricGriddle(fixture)||isVisualOnlyLateralShowcase(fixture)||isVisualOnlyNocriaX(fixture)||isVisualOnlyWebSpeezaS(fixture)||isVisualOnlyMshcRamp(fixture)||isVisualOnlyXfxLight(fixture)||isVisualOnlyQt300(fixture)||isVisualOnlyQt30h(fixture)||isVisualOnlySsu1(fixture)||isSarOpenGlassReference(fixture)||isMgtxNominalReference(fixture)||isBillyAnchoringReference(fixture)||isMehxClosedReference(fixture)||isDaikinClosedReference(fixture)||fixture.phase==='demolish')return null;
   const mode=fixturePlacementMode(fixture);
   if(mode==='wall'||mode==='ceiling')return null;
   if(isRftColdFreezerReference(fixture)){
@@ -560,7 +577,7 @@ export function fixturePlacementBaseElevation(fixture: Fixture, fixtures: Fixtur
 /** Wall alignment is a geometric relationship only, not a manufacturer mounting certificate. */
 function wallFixtureBasis(fixture:Fixture, wall:Wall) {
   if(isDaikinClosedReference(fixture)&&(fixture.placementMode!=='wall'||fixture.supportFixtureId||!Number.isFinite(fixture.height)||(fixture.height??0)<=0||![fixture.x,fixture.y,fixture.rotation,fixture.width,fixture.depth].every(Number.isFinite)))return null;
-  if(isVisualOnlyWebSpeezaS(fixture)||isVisualOnlyMshcRamp(fixture)||isVisualOnlyXfxLight(fixture)||isVisualOnlyQt300(fixture)||isVisualOnlyQt30h(fixture)||isRftColdFreezerReference(fixture)||isSarOpenGlassReference(fixture)||isMgtxNominalReference(fixture)||isBillyAnchoringReference(fixture)||isMehxClosedReference(fixture)||fixturePlacementMode(fixture)!=='wall'||fixture.levelId!==wall.levelId||fixture.phase==='demolish'||wall.phase==='demolish')return null;
+  if(isVisualOnlyWebSpeezaS(fixture)||isVisualOnlyMshcRamp(fixture)||isVisualOnlyXfxLight(fixture)||isVisualOnlyQt300(fixture)||isVisualOnlyQt30h(fixture)||isVisualOnlySsu1(fixture)||isRftColdFreezerReference(fixture)||isSarOpenGlassReference(fixture)||isMgtxNominalReference(fixture)||isBillyAnchoringReference(fixture)||isMehxClosedReference(fixture)||fixturePlacementMode(fixture)!=='wall'||fixture.levelId!==wall.levelId||fixture.phase==='demolish'||wall.phase==='demolish')return null;
   const dx=wall.end.x-wall.start.x,dy=wall.end.y-wall.start.y,length=Math.hypot(dx,dy);
   if(![fixture.width,fixture.depth,fixtureHeight(fixture),wall.thickness,wall.height,length].every(v=>Number.isFinite(v)&&v>0)
     ||!Number.isFinite(wall.baseOffset)||length+1e-8<fixture.width)return null;
@@ -697,10 +714,10 @@ export function findSupportFixture(fixtures: Fixture[], fixture: Fixture): Fixtu
 export function isValidFixtureSupport(fixtures: Fixture[], child: Fixture, support: Fixture): boolean {
   if (child.id === support.id) return false;
   const plane=fixtureSupportPlane(support);
-  if (!isSurfacePlaceable(child) || !plane || child.levelId !== support.levelId || ((isVisualOnlyElectricGriddle(child)||isVisualOnlyQt300(child)||isVisualOnlyQt30h(child))&&child.phase==='demolish') || isVisualOnlyLateralShowcase(child) || isVisualOnlyNocriaX(child) || isVisualOnlyWebSpeezaS(child) || isVisualOnlyMshcRamp(child) || isVisualOnlyXfxLight(child) || isRftColdFreezerReference(child) || isSarOpenGlassReference(child) || isMgtxNominalReference(child) || isBillyAnchoringReference(child) || isMehxClosedReference(child) || isDaikinClosedReference(child)) return false;
+  if (!isSurfacePlaceable(child) || !plane || child.levelId !== support.levelId || ((isVisualOnlyElectricGriddle(child)||isVisualOnlyQt300(child)||isVisualOnlyQt30h(child)||isVisualOnlySsu1(child))&&child.phase==='demolish') || isVisualOnlyLateralShowcase(child) || isVisualOnlyNocriaX(child) || isVisualOnlyWebSpeezaS(child) || isVisualOnlyMshcRamp(child) || isVisualOnlyXfxLight(child) || isRftColdFreezerReference(child) || isSarOpenGlassReference(child) || isMgtxNominalReference(child) || isBillyAnchoringReference(child) || isMehxClosedReference(child) || isDaikinClosedReference(child)) return false;
   if (createsSupportCycle(fixtures, child.id, support.id)) return false;
-  if((plane.strict||isVisualOnlyQt300(child)||isVisualOnlyQt30h(child))&&(![child.x,child.y,child.width,child.depth,child.rotation].every(Number.isFinite)||child.width<=0||child.depth<=0))return false;
-  return polygonInsidePolygon(fixturePolygon(child), fixturePolygon({...support,...plane}), (isVisualOnlyQt300(child)||isVisualOnlyQt30h(child))?1e-9:plane.strict?1e-8:0.002);
+  if((plane.strict||isVisualOnlyQt300(child)||isVisualOnlyQt30h(child)||isVisualOnlySsu1(child))&&(![child.x,child.y,child.width,child.depth,child.rotation].every(Number.isFinite)||child.width<=0||child.depth<=0))return false;
+  return polygonInsidePolygon(fixturePolygon(child), fixturePolygon({...support,...plane}), (isVisualOnlyQt300(child)||isVisualOnlyQt30h(child)||isVisualOnlySsu1(child))?1e-9:plane.strict?1e-8:0.002);
 }
 
 /** Read-only geometry inspection of the exact authored support, not a placement solver. */
@@ -722,7 +739,7 @@ export function measureSurfaceFixtureSupport(child:Fixture,fixtures:Fixture[]):{
   const front=Math.min(...local.map(p=>p.y))+plane.depth/2,back=plane.depth/2-Math.max(...local.map(p=>p.y));
   const minimum=Math.min(left,right,front,back);
   if(![left,right,front,back,minimum].every(Number.isFinite))return {status:'invalid',supportId:support.id,...empty};
-  const grounded=isVisualOnlyQt30h(child)?hasGroundedQt30hReference(child,fixtures):isVisualOnlyQt300(child)?hasGroundedQt300Reference(child,fixtures):hasGroundedGeometricSupport(child,fixtures);
+  const grounded=isVisualOnlySsu1(child)?hasGroundedSsu1Reference(child,fixtures):isVisualOnlyQt30h(child)?hasGroundedQt30hReference(child,fixtures):isVisualOnlyQt300(child)?hasGroundedQt300Reference(child,fixtures):hasGroundedGeometricSupport(child,fixtures);
   const base=grounded?fixtureBaseElevation(child,fixtures):null;
   const margins={left,right,front,back,minimum};
   const valid=grounded&&base!==null&&Number.isFinite(base)&&base>0;
@@ -1069,9 +1086,9 @@ export function measureFixtureAuthoredEnvelope(fixture:Fixture,fixtures:Fixture[
   let fl:{bottom:number;top:number;reference:'floor'|'surface'|'wall'|'ceiling';withinStorey:boolean|null}|null=null;
   const mode=fixturePlacementMode(fixture);
   let bottom:number|null=null;
-  if(fixture.phase!=='demolish'&&(!isVisualOnlyElectricGriddle(fixture)||mode==='surface')&&(!isVisualOnlyLateralShowcase(fixture)||mode==='floor')&&(!isVisualOnlyNocriaX(fixture)||mode==='wall')&&(!isVisualOnlyWebSpeezaS(fixture)||mode==='floor')&&(!isVisualOnlyMshcRamp(fixture)||mode==='floor')&&(!isVisualOnlyXfxLight(fixture)||mode==='ceiling')&&(!isVisualOnlyQt300(fixture)||mode==='surface')&&(!isVisualOnlyQt30h(fixture)||mode==='surface')&&(!isRftColdFreezerReference(fixture)||mode==='floor')&&(!isSarOpenGlassReference(fixture)||mode==='floor')&&(!isMgtxNominalReference(fixture)||mode==='floor')&&(!isBillyAnchoringReference(fixture)||mode==='floor')&&(!isMehxClosedReference(fixture)||mode==='floor')&&(!isDaikinClosedReference(fixture)||mode==='wall')){
+  if(fixture.phase!=='demolish'&&(!isVisualOnlyElectricGriddle(fixture)||mode==='surface')&&(!isVisualOnlyLateralShowcase(fixture)||mode==='floor')&&(!isVisualOnlyNocriaX(fixture)||mode==='wall')&&(!isVisualOnlyWebSpeezaS(fixture)||mode==='floor')&&(!isVisualOnlyMshcRamp(fixture)||mode==='floor')&&(!isVisualOnlyXfxLight(fixture)||mode==='ceiling')&&(!isVisualOnlyQt300(fixture)||mode==='surface')&&(!isVisualOnlyQt30h(fixture)||mode==='surface')&&(!isVisualOnlySsu1(fixture)||mode==='surface')&&(!isRftColdFreezerReference(fixture)||mode==='floor')&&(!isSarOpenGlassReference(fixture)||mode==='floor')&&(!isMgtxNominalReference(fixture)||mode==='floor')&&(!isBillyAnchoringReference(fixture)||mode==='floor')&&(!isMehxClosedReference(fixture)||mode==='floor')&&(!isDaikinClosedReference(fixture)||mode==='wall')){
     if(mode==='floor'&&!fixture.supportFixtureId&&!fixture.hostWallId&&((!isSarOpenGlassReference(fixture)&&!isMgtxNominalReference(fixture)&&!isBillyAnchoringReference(fixture)&&!isMehxClosedReference(fixture))||(fixture.placementMode==='floor'&&fixture.hostWallSide===undefined&&fixture.wallMountBaseElevation===undefined)))bottom=0;
-    else if(mode==='surface'&&!fixture.hostWallId&&(!isVisualOnlyQt300(fixture)||hasGroundedQt300Reference(fixture,fixtures))&&(!isVisualOnlyQt30h(fixture)||hasGroundedQt30hReference(fixture,fixtures))){
+    else if(mode==='surface'&&!fixture.hostWallId&&(!isVisualOnlyQt300(fixture)||hasGroundedQt300Reference(fixture,fixtures))&&(!isVisualOnlyQt30h(fixture)||hasGroundedQt30hReference(fixture,fixtures))&&(!isVisualOnlySsu1(fixture)||hasGroundedSsu1Reference(fixture,fixtures))){
       const measured=measureSurfaceFixtureSupport(fixture,fixtures);
       if(measured?.status==='grounded'&&measured.margins&&measured.margins.minimum>=-1e-9)bottom=measured.bottomElevation;
     }else if(mode==='wall'&&storeyHeight!==undefined&&hasValidWallFixtureHost(fixture,walls,storeyHeight,ceilings,openings))bottom=fixturePlacementBaseElevation(fixture,fixtures,storeyHeight,ceilings);

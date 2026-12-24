@@ -10,6 +10,9 @@ export interface ImportEnvelope {
  * A manufacturer name alone is not an authenticated manifest. Not connected to the importer yet.
  */
 export interface VerifiedImportManifest {
+  /** Optional identity from the authenticated registry, not caller-supplied GLB extras. */
+  presetId?: string;
+  revision?: string;
   dimensionsMm: ImportEnvelope;
   fidelity: { dimensions: string };
   coordinateSystem: { anchor: string };
@@ -20,15 +23,24 @@ export interface VerifiedImportManifest {
  */
 export function verifiedImportedFixtureScale(manifest: VerifiedImportManifest, bounds: Box3, fixtureDimensionsM: ImportEnvelope): 1 | null {
   const d = manifest.dimensionsMm;
+  // This manufacturer-listed fractional envelope is a reviewed exception;
+  // arbitrary fractional metadata must not weaken existing integer admission.
+  const ssu1 = manifest.presetId === 'toshibatec-ssu1-156-20deg';
+  const declaredDimensionsValid = ssu1
+    ? manifest.revision === '0.1.1' && d.width === 237 && d.depth === 200 && d.height === 657.5
+    : [d.width, d.depth, d.height].every(v => Number.isInteger(v) && v > 0);
   if (manifest.fidelity.dimensions !== 'manufacturer-listing-verified'
       || manifest.coordinateSystem.anchor !== 'support-plane-centered'
-      || ![d.width, d.depth, d.height].every(v => Number.isInteger(v) && v > 0)
+      || !declaredDimensionsValid
       || bounds.isEmpty() || ![...bounds.min.toArray(), ...bounds.max.toArray()].every(Number.isFinite)) return null;
   const size = bounds.getSize(new Vector3()), center = bounds.getCenter(new Vector3());
-  const near = (actual: number, expected: number) => Number.isFinite(actual) && Math.abs(actual - expected) <= 1 + 1e-9;
+  const near = (actual: number, expected: number) => Number.isFinite(actual) && Math.abs(actual - expected) <= (ssu1 ? .05 : 1) + 1e-9;
+  const fixtureNear = (actual: number, expected: number) => ssu1
+    ? Number.isFinite(actual) && Math.abs(actual - expected) <= 1e-6
+    : near(actual, expected);
   return near(size.x * 1000, d.width) && near(size.y * 1000, d.height) && near(size.z * 1000, d.depth)
-      && near(fixtureDimensionsM.width * 1000, d.width)
-      && near(fixtureDimensionsM.height * 1000, d.height)
-      && near(fixtureDimensionsM.depth * 1000, d.depth)
+      && fixtureNear(fixtureDimensionsM.width * 1000, d.width)
+      && fixtureNear(fixtureDimensionsM.height * 1000, d.height)
+      && fixtureNear(fixtureDimensionsM.depth * 1000, d.depth)
       && near(center.x * 1000, 0) && near(bounds.min.y * 1000, 0) && near(center.z * 1000, 0) ? 1 : null;
 }

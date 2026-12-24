@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { catalogModelAvailability, Inspector, resolveInspectorSupportFixture, fixturePoseInputValue, fixturePoseInputPatch } from './Inspector';
+import { catalogModelAvailability, Inspector, FixtureModelReferenceCard, resolveInspectorSupportFixture, fixturePoseInputValue, fixturePoseInputPatch } from './Inspector';
 import { createFixtureFromPreset, findAssetPreset } from '../data/fixtureAssets';
 import { renderToStaticMarkup } from 'react-dom/server';
 import type { Fixture } from '../types';
+import { inspectFixtureModelReference } from '../lib/fixtureModelStatus';
 
 describe('catalog model availability', () => {
   it('distinguishes the manufacturer-envelope originals from illustrative proxy presets', () => {
@@ -158,4 +159,39 @@ it('MEHX catalog closed handle scope and old nominal reference remain distinct',
 
 it('DAIKIN catalog states closed body separate from plate and panel opening, legacy remains generic',()=>{
  const old=catalogModelAvailability('daikin-e-series-f40ztep'),fresh=catalogModelAvailability('daikin-f40ztep-w-indoor-closed');expect(old.label).toContain('旧型番参照');expect(fresh.label).toContain('壁参照必須');expect(fresh.detail).toContain('770×233×285mm');expect(fresh.detail).toContain('D235mm');expect(fresh.detail).toContain('D414mm');expect(fresh.detail).toContain('施工未認証');
+});
+
+
+it('MEHX mobile disclosure keeps primary warnings visible in both scopes and retains full reference text',()=>{
+ const base=createFixtureFromPreset(findAssetPreset('maruzen-mehx-t126-closed632')!,3,4);
+ const fixture={...base,width:1.2005};const noop=()=>{};
+ const ui=renderToStaticMarkup(<Inspector readOnly={false} zones={[]} fixtures={[fixture]} obstacles={[]} walls={[]} openings={[]} ceilings={[]} materials={[]} selection={{type:'fixture',id:fixture.id}} onSelectSupportFixture={noop} onChangeFixtureSupport={noop} onRepeatFurniture={noop} onUpdateZone={noop} onUpdateFixture={noop} onUpdateObstacle={noop} onUpdateWall={noop} onUpdateOpening={noop} onUpdateCeiling={noop} onAddFixture={noop} onAddAssetPreset={noop} onAddObstacle={noop} onAddWall={noop} onAddOpening={noop} onAddCeiling={noop} onDuplicate={noop} onDelete={noop}/>);
+ const critical=ui.match(/<div[^>]*aria-label="MEHX-T126閉扉参考外形"[^>]*>[\s\S]*?<\/div>/)?.[0]??'';
+ expect(critical).toContain('開扉・設置占有未確認');
+ expect(critical).toContain('専用閉扉外形条件外');
+ expect(critical).toContain('載置支持対象外／動作・設備接続・荷重・施工未認証');
+ const disclosure=ui.match(/<details[^>]*aria-label="MEHXメーカー参考と未認証範囲"[^>]*>[\s\S]*?<\/details>/)?.[0]??'';
+ expect(disclosure).toContain('開扉411/392mm');expect(disclosure).toContain('庫内745×520×460mm');
+ expect(disclosure).not.toMatch(/^<details[^>]* open[=>]/);
+ expect(ui.indexOf('回転後図面外形とFL')).toBeLessThan(ui.indexOf('MEHXメーカー参考と未認証範囲'));
+ const legacy=createFixtureFromPreset(findAssetPreset('maruzen-mehx-t126')!,3,4);
+ expect(legacy.shapeKey).toBe('cabinet-solid');
+});
+
+it('MEHX reference-card compact duplicate retains full desktop/source detail and mismatch text, other fixtures unchanged',()=>{
+ const fixture={...createFixtureFromPreset(findAssetPreset('maruzen-mehx-t126-closed632')!,3,4),width:1.2005};
+ const status=inspectFixtureModelReference(fixture,{fixtures:[fixture],fixtureTypes:[],assets:[]})!;
+ const text=renderToStaticMarkup(<FixtureModelReferenceCard status={status}/>);
+ expect(text).toContain('開扉・設置占有／動作・荷重・施工未確認。');
+ expect(text).toContain('編集差：幅 +0.5 mm');
+ expect(text.match(/開扉411\/392mm/g)?.length).toBe(2); // desktop original + mobile expanded detail
+ const other=createFixtureFromPreset(findAssetPreset('ikea-billy-80-202')!,3,4);
+ const old=inspectFixtureModelReference(other,{fixtures:[other],fixtureTypes:[],assets:[]})!;
+ const otherHtml=renderToStaticMarkup(<FixtureModelReferenceCard status={old}/>);
+ expect(otherHtml).not.toContain('mehx-mobile-only');
+ expect(otherHtml).toContain('壁への固定必須');
+});
+
+it('SS-U1 catalog separates exact fractional height and footprint from old rounded generic',()=>{
+ const old=catalogModelAvailability('toshibatec-willpos-one-ssu1'),fresh=catalogModelAvailability('toshibatec-ssu1-156-20deg');expect(old.detail).toContain('H658mm');expect(fresh.label).toContain('20°固定');expect(fresh.detail).toContain('237×200×657.5mm');expect(fresh.detail).toContain('150×200mm');expect(fresh.detail).toContain('全投影外形');expect(fresh.detail).toContain('施工未認証');
 });

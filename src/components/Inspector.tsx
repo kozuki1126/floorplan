@@ -20,7 +20,7 @@ import type {
   ZoneKind,
 } from '../types';
 import { formatArea, zoneArea, fixturePolygon } from '../lib/geometry';
-import { FLOOR_WALL_GAPS_MM, CEILING_PANEL_PRESET_ID, XFX_LIGHT_PRESET_ID, isVisualOnlyXfxLight, QT300_PRESET_ID, isVisualOnlyQt300, qt300Nominal, hasGroundedQt300Reference, QT30H_PRESET_ID, isVisualOnlyQt30h, qt30hNominal, hasGroundedQt30hReference, directCeilingReferenceHostElevation, VISUAL_ONLY_RICE_CART_PRESET_ID, isVisualOnlyRiceCart, VISUAL_ONLY_HANDWASH_PRESET_ID, isVisualOnlyHandwashStand, VISUAL_ONLY_WASTEBIN_PRESET_ID, isVisualOnlyWastebin, VISUAL_ONLY_TEA_DISPENSER_PRESET_ID, isVisualOnlyTeaDispenser, isVisualOnlyKnifeCabinet, isVisualOnlyDishDispenser, isVisualOnlyXCart, isVisualOnlyUmbrellaStand, isVisualOnlyGuidePole, isVisualOnlySign, isVisualOnlyBakeryCart, isVisualOnlySupportChair, isVisualOnlyThreeSeatBench, isVisualOnlyShoppingCart, isVisualOnlyFoldedBasket, isVisualOnlyGarmentRack, isVisualOnlyFittingRoom, isVisualOnlyShoeMirrorStool, isVisualOnlyDigitalAFrame, isVisualOnlyDoubleBowlSink, doubleBowlSinkNominal, isVisualOnlyMshcRamp, mshcRampNominal, VISUAL_ONLY_MSHC_RAMP_PRESET_ID, measureDoubleBowlSinkReferencePoints, measureFixtureFrontProjection, measureFixtureLongitudinalEndClearance, parseFloorWallGapMm, measureFixtureAuthoredEnvelope, COLD_WORKTABLE_PRESET_ID, isColdWorktableFixture, RFT_COLD_FREEZER_PRESET_ID, isRftColdFreezerReference, SAR_OPEN_GLASS_PRESET_ID, isSarOpenGlassReference, sarOpenGlassNominal, MGTX_NOMINAL_PRESET_ID, isMgtxNominalReference, mgtxNominal, BILLY_PRESET_ID, isBillyKnownFamily, isBillyAnchoringReference, billyNominal, MEHX_CLOSED_PRESET_ID, isMehxClosedReference, mehxClosedNominal, DAIKIN_CLOSED_PRESET_ID, isDaikinClosedReference, daikinClosedNominal, hasValidDaikinWallReference, fixtureSupportPlane, ceilingPanelHostElevation, isCeilingPanelFixture, measureFloorFixturePair, canMeasureFloorFixtureWall, measureFloorFixtureWall, measureSurfaceFixtureSupport, measureSurfaceSiblingSpacing, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, planPreciseSurfaceFixtureInPlaceRotation, planSurfaceFixtureLocalNudge, SURFACE_ROTATION_ANGLES, SURFACE_ALIGN_GAPS_MM, type SurfaceAlignMode, type SurfaceDuplicateSide, isFloorFixtureAlignmentReference, type FloorFixtureReferenceDatum, canPreciselyNudgeFixture, fixturePlacementBaseElevation, fixturePlacementMode, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable } from '../lib/fixturePlacement';
+import { FLOOR_WALL_GAPS_MM, CEILING_PANEL_PRESET_ID, XFX_LIGHT_PRESET_ID, isVisualOnlyXfxLight, QT300_PRESET_ID, isVisualOnlyQt300, qt300Nominal, hasGroundedQt300Reference, QT30H_PRESET_ID, isVisualOnlyQt30h, qt30hNominal, hasGroundedQt30hReference, SSU1_PRESET_ID, isVisualOnlySsu1, ssu1Nominal, hasGroundedSsu1Reference, directCeilingReferenceHostElevation, VISUAL_ONLY_RICE_CART_PRESET_ID, isVisualOnlyRiceCart, VISUAL_ONLY_HANDWASH_PRESET_ID, isVisualOnlyHandwashStand, VISUAL_ONLY_WASTEBIN_PRESET_ID, isVisualOnlyWastebin, VISUAL_ONLY_TEA_DISPENSER_PRESET_ID, isVisualOnlyTeaDispenser, isVisualOnlyKnifeCabinet, isVisualOnlyDishDispenser, isVisualOnlyXCart, isVisualOnlyUmbrellaStand, isVisualOnlyGuidePole, isVisualOnlySign, isVisualOnlyBakeryCart, isVisualOnlySupportChair, isVisualOnlyThreeSeatBench, isVisualOnlyShoppingCart, isVisualOnlyFoldedBasket, isVisualOnlyGarmentRack, isVisualOnlyFittingRoom, isVisualOnlyShoeMirrorStool, isVisualOnlyDigitalAFrame, isVisualOnlyDoubleBowlSink, doubleBowlSinkNominal, isVisualOnlyMshcRamp, mshcRampNominal, VISUAL_ONLY_MSHC_RAMP_PRESET_ID, measureDoubleBowlSinkReferencePoints, measureFixtureFrontProjection, measureFixtureLongitudinalEndClearance, parseFloorWallGapMm, measureFixtureAuthoredEnvelope, COLD_WORKTABLE_PRESET_ID, isColdWorktableFixture, RFT_COLD_FREEZER_PRESET_ID, isRftColdFreezerReference, SAR_OPEN_GLASS_PRESET_ID, isSarOpenGlassReference, sarOpenGlassNominal, MGTX_NOMINAL_PRESET_ID, isMgtxNominalReference, mgtxNominal, BILLY_PRESET_ID, isBillyKnownFamily, isBillyAnchoringReference, billyNominal, MEHX_CLOSED_PRESET_ID, isMehxClosedReference, mehxClosedNominal, DAIKIN_CLOSED_PRESET_ID, isDaikinClosedReference, daikinClosedNominal, hasValidDaikinWallReference, fixtureSupportPlane, ceilingPanelHostElevation, isCeilingPanelFixture, measureFloorFixturePair, canMeasureFloorFixtureWall, measureFloorFixtureWall, measureSurfaceFixtureSupport, measureSurfaceSiblingSpacing, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, planPreciseSurfaceFixtureInPlaceRotation, planSurfaceFixtureLocalNudge, SURFACE_ROTATION_ANGLES, SURFACE_ALIGN_GAPS_MM, type SurfaceAlignMode, type SurfaceDuplicateSide, isFloorFixtureAlignmentReference, type FloorFixtureReferenceDatum, canPreciselyNudgeFixture, fixturePlacementBaseElevation, fixturePlacementMode, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable } from '../lib/fixturePlacement';
 import { createZoneShapePreset2D, type ZoneShapePreset2D } from '../lib/zoneShapePresets2D';
 import { LengthInput } from './LengthInput';
 import { formatLengthInput, type LengthInputUnit } from '../lib/units';
@@ -62,12 +62,15 @@ function FloorDuplicateThumbnail({source,side,gap,count,result}:{source:Fixture;
   </div>;
 }
 
+const MEHX_FULL_REFERENCE_DETAIL='開扉411/392mmは別の図面参考で、開閉軌跡・設置占有ではありません。空3棚・2窓は独自外観近似、庫内745×520×460mmはメーカー参考値で有効容積・収容・荷重を認証しません。載置支持対象外、操作・加熱・蒸気・電気・排水・清掃・施工未認証。';
+
 /** Selected-fixture metadata display only. Native disclosure state is local and
  * intentionally not a project field or history action. Critical statuses are
  * always visible; detailed registered/edit coordinates are on demand. */
 export function FixtureModelReferenceCard({status,legacyUpgradeBlockReason,lateral}:{status:FixtureModelReferenceStatus;legacyUpgradeBlockReason?:string;lateral?:boolean}) {
   const summary=summarizeFixtureModelReference(status);
   const attention=summary.attention||Boolean(legacyUpgradeBlockReason);
+  const mobileMehxReference=status.dimensionScope==='derived-closed-body-with-handle-open-installation-clearance-unverified';
   const abnormalDimension=status.dimensionStatus==='mismatch'||status.dimensionStatus==='within-tolerance'||status.dimensionStatus==='unknown';
   return <section className="model-reference-card" data-attention={attention} aria-label="実寸モデル参照情報">
     <div className="model-reference-summary" role="status" aria-label="実寸モデル参照と編集寸法">
@@ -77,7 +80,7 @@ export function FixtureModelReferenceCard({status,legacyUpgradeBlockReason,later
       {summary.deltaLine&&<strong className="model-reference-warning">{summary.deltaLine}</strong>}
       {summary.showShape&&status.shape&&<span className="model-reference-warning">{status.shape}</span>}
       {summary.showPlacement&&<span className="model-reference-warning">{status.placement}</span>}
-      {summary.showReferenceNote&&status.referenceNote&&<span>{status.referenceNote}</span>}
+      {summary.showReferenceNote&&status.referenceNote&&(mobileMehxReference?<><span className="mehx-desktop-only">{status.referenceNote}</span><span className="mehx-mobile-only">開扉・設置占有／動作・荷重・施工未確認。</span></>:<span>{status.referenceNote}</span>)}
       {legacyUpgradeBlockReason&&<span className="model-reference-warning">専用モデル切替不可：{legacyUpgradeBlockReason}</span>}
     </div>
     <p className="model-reference-scope">登録情報・図面照合のみ。GLB本体・3D表示・現物・施工は未確認。</p>
@@ -97,6 +100,7 @@ export function FixtureModelReferenceCard({status,legacyUpgradeBlockReason,later
         {status.shape&&<span>{status.shape}</span>}
         <span>{status.placement}</span>
         {status.referenceNote&&!summary.showReferenceNote&&<span>{status.referenceNote}</span>}
+        {mobileMehxReference&&summary.showReferenceNote&&status.referenceNote&&<span className="mehx-mobile-only">{status.referenceNote}</span>}
         {lateral&&<span>閉扉外観の独自近似。載置支持対象外・開閉・耐荷重は未認証。</span>}
       </div>
     </details>
@@ -113,6 +117,7 @@ export function catalogModelAvailability(presetId: string): { label: string; det
     if(presetId==='hoshizaki-rft120mncj')return {label:'汎用3D・旧寸法要確認',detail:'旧登録D450mmを保持。別型番RFT-120MNCJのメーカー本体D600mmとの相違があり、既存配置を自動変更しません。MTCJの専用モデルとは別です。'};
     if(presetId==='daikin-e-series-f40ztep')return {label:'汎用3D・旧型番参照',detail:'旧Eシリーズの閉状態本体770×233×285mmを保持し、新専用モデルとは区別します。既存配置・外観を自動変更しません。'};
     if(presetId==='maruzen-mehx-t126')return {label:'汎用3D・旧公称本体参照',detail:'旧MEHX-T126は本体D600 H800の汎用参照。取手込み閉扉参考D632の新専用モデルとは別、既存配置を自動変更しません。'};
+    if(presetId==='toshibatec-willpos-one-ssu1')return {label:'汎用3D・旧型番参照',detail:'旧H658mmの丸め値を保持。新657.5mm専用モデルと区別し、既存配置を変更しません。'};
     if(presetId==='toshibatec-qt30h-12')return {label:'汎用3D・旧型番参照',detail:'旧QT-30Hの寸法のみ参照。黒12.1型・18°固定の専用内蔵GLBとは区別し、既存配置は変更しません。'};
     if(presetId==='toshibatec-qt300')return {label:'汎用3D・旧型番参照',detail:'旧QT-300の寸法のみ参照。15型白・最大高419mm・一体プリンターの専用内蔵GLBとは区別し、既存配置は変更しません。'};
     if(presetId==='maruzen-mshc-30se')return {label:'汎用3D・本体D1000',detail:'従来の本体のみ寸法参照。図面スロープ設置例D1300とは別で、旧配置を変更しません。'};
@@ -135,6 +140,7 @@ export function catalogModelAvailability(presetId: string): { label: string; det
   if(presetId===VISUAL_ONLY_WASTEBIN_PRESET_ID)return {label:'内蔵実寸3D・支持対象外',detail:'双方向投入口を持つごみ箱の外観近似。上面を載置用の支持面にしません。衛生・使用・施工条件は未認証です。'};
   if(presetId===VISUAL_ONLY_HANDWASH_PRESET_ID)return {label:'内蔵実寸3D・支持対象外',detail:'手洗台外観の独自近似。ボウル上端850mm・背板上端1250mm。載置面、荷重、給排水、施工は未認証です。'};
   if(presetId===VISUAL_ONLY_RICE_CART_PRESET_ID)return {label:'内蔵実寸3D・支持対象外',detail:'台車外観の独自近似。荷台面H100mm・全高150mm。取手を除く有効載置範囲・荷重・移動条件は未認証です。'};
+  if(presetId===SSU1_PRESET_ID)return {label:'内蔵実寸3D・20°固定・要支持面・消灯',detail:'SS-U1 15.6型縦画面20°固定、登録外形237×200×657.5mm／台座150×200mm。全投影外形を覆う支持面必要。載置先対象外。読取・印刷・決済・電気・荷重・施工未認証。'};
   if(presetId===QT30H_PRESET_ID)return {label:'内蔵実寸3D・18°固定・要支持面・消灯',detail:'QT-30H 12.1型黒・18°固定の静止参考。登録外形295×265×142mm。全外形を覆う同階支持面が必要、載置先対象外。画面4:3近似、付属品なし。角度可動・決済・電気・耐荷重・施工は未認証。'};
   if(presetId===QT300_PRESET_ID)return {label:'内蔵実寸3D・要支持面・消灯',detail:'QT-300 15型白・最大高419mm固定の静止形状。登録外形359×280×419mm、ベース265×271mm。全外形を覆う同階の支持面が必要で、載置先対象外。決済・印刷・電気・耐荷重・施工は未認証。'};
   if(presetId===XFX_LIGHT_PRESET_ID)return {label:'内蔵実寸3D・要天井面・消灯',detail:'天井直付型ベースライト1250×230×50mm。全外形を覆う同階の天井面が必要です。静止消灯形状で、発光・照度・配光・電気・取付施工は未認証です。'};
@@ -832,11 +838,12 @@ export function Inspector({
             {!daikinClosedNominal(fixture)&&<strong className="model-reference-warning">専用閉状態本体条件外。上記は登録参考値です。</strong>}
             {(storeyHeight===undefined||!hasValidDaikinWallReference(fixture,walls,storeyHeight,ceilings,openings))&&<strong className="model-reference-warning">壁参照未確認・FL未確認</strong>}
           </div>}
-          {isMehxClosedReference(fixture)&&<div className="property-fields" role="status" aria-label="MEHX-T126閉扉参考外形">
+          {isMehxClosedReference(fixture)&&<div className="property-fields mehx-reference-fields" role="status" aria-label="MEHX-T126閉扉参考外形">
             <strong>閉扉参考外形／開扉・設置占有未確認</strong>
             <span>公称本体1200×600×800mm＋取手32mm＝閉扉参考D632mm</span>
-            <small className="hint">開扉411/392mmは別の図面参考で、開閉軌跡・設置占有ではありません。空3棚・2窓は独自外観近似、庫内745×520×460mmはメーカー参考値で有効容積・収容・荷重を認証しません。載置支持対象外、操作・加熱・蒸気・電気・排水・清掃・施工未認証。</small>
+            <small className="hint mehx-desktop-only">{MEHX_FULL_REFERENCE_DETAIL}</small>
             {!mehxClosedNominal(fixture)&&<strong className="model-reference-warning">専用閉扉外形条件外。上記は登録参考値です。</strong>}
+            <small className="hint mehx-mobile-only">載置支持対象外／動作・設備接続・荷重・施工未認証。</small>
           </div>}
           {isBillyKnownFamily(fixture)&&<div className="property-fields" role="status" aria-label="BILLY壁固定必須">
             <strong className="model-reference-warning">メーカー指定：壁固定必須・固定状態未確認</strong>
@@ -867,6 +874,13 @@ export function Inspector({
             <strong>{fixtureSupportPlane(fixture)?'天板支持面（幾何確認）':'支持面未確認・載置対象外'}</strong>
             <span>全外形 1200×626×800 mm / 天板 1200×600 mm・H800 mm</span>
             <small className="hint">前面取手の出幅26mmを除外した天板だけを支持面とします。外寸が変更された場合は支持面を無効化します。耐荷重・衛生・放熱・施工条件は未認証です。</small>
+          </div>}
+          {isVisualOnlySsu1(fixture)&&<div className="property-fields" role="status" aria-label="SS-U1縦画面20度固定POS参照">
+            <strong>15.6型縦画面・20°固定・消灯</strong>
+            <span>登録外形237×200×657.5mm／ベース150×200mm</span>
+            <small className="hint">ベースだけではなく全投影外形237×200mmを覆う同階既知高支持面が必要。載置先対象外。16:9縦画面は外観近似、別角度や付属品なし、読取・印刷・決済・電気・荷重・施工未認証。</small>
+            {!ssu1Nominal(fixture)&&<strong className="model-reference-warning">専用原寸条件外。上記は登録参考値です。</strong>}
+            {!hasGroundedSsu1Reference(fixture,fixtures)&&<strong className="model-reference-warning">支持面未確認・FL下端未確認</strong>}
           </div>}
           {isVisualOnlyQt30h(fixture)&&<div className="property-fields" role="status" aria-label="QT-30H平置18度固定POS参照">
             <strong>12.1型黒・平置18°固定・消灯</strong>
@@ -963,6 +977,14 @@ export function Inspector({
             {authoredEnvelope.fl?<span>FL {formatLengthInput(authoredEnvelope.fl.bottom,'mm')} ～ {formatLengthInput(authoredEnvelope.fl.top,'mm')} mm（{{floor:'床置き',surface:'支持面',wall:'取付壁',ceiling:'天井パネル'}[authoredEnvelope.fl.reference]}）{authoredEnvelope.fl.withinStorey===false?'・階高超過':''}</span>:<span>FL範囲：取付・支持未確認</span>}
             <small className="hint">平面回転後の矩形外形を図面X/Y軸へ投影。入力幅・奥行や、実表面・動作範囲と異なります。FLは有効な設置参照のみ表示。施工・安全性は未確認です。</small>
           </div>:<small role="status" aria-label="回転後図面外形とFL">外形未確認</small>}
+          {isMehxClosedReference(fixture)&&<details key={`mehx-reference-${fixture.id}`} className="model-reference-details mehx-mobile-only" aria-label="MEHXメーカー参考と未認証範囲" onKeyDown={event=>{
+            // Local native disclosure: do not trigger window-level editor shortcuts.
+            event.stopPropagation();
+            if(event.key==='Escape'&&event.currentTarget.open){event.preventDefault();event.currentTarget.open=false;event.currentTarget.querySelector('summary')?.focus();}
+          }}>
+            <summary data-role="mehx-mobile-details-toggle">メーカー参考・未認証範囲の詳細</summary>
+            <div className="model-reference-detail-body"><span>{MEHX_FULL_REFERENCE_DETAIL}</span></div>
+          </details>}
           {fixture.locked && <p id="selected-element-lock-hint" className="hint element-lock-hint" role="status">この什器はロック中です。編集するにはロックを解除してください。</p>}
           {onCheckFloorFixtureDuplicate&&commitFloorFixtureDuplicate&&fixturePlacementMode(fixture)==='floor'&&(
             <fieldset className="property-fields" disabled={readOnly||selectedCount>1||!canPreciselyNudgeFixture(fixture,fixtures)}>
@@ -1356,7 +1378,7 @@ export function Inspector({
           <div className="meta-row">
             <span>{fixtureKindLabel(fixture.kind)}</span>
             <span>回転 {fixture.rotation}°</span>
-            <span>{mm(fixture.width)}×{mm(fixture.depth)}×{mm(fixture.height)}mm</span>
+            <span>{isVisualOnlySsu1(fixture)?[fixture.width,fixture.depth,fixture.height].map(v=>typeof v==='number'&&Number.isFinite(v)?formatLengthInput(v,'mm'):'—').join('×'):`${mm(fixture.width)}×${mm(fixture.depth)}×${mm(fixture.height)}`}mm</span>
           </div>
           {(fixture.manufacturer || fixture.model || fixture.sourceUrl) && (
             <div className="asset-source">

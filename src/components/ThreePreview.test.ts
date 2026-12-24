@@ -9260,3 +9260,52 @@ describe('DAIKIN F40ZTEP-W exact closed indoor wall native admission',()=>{
   const legacy:Fixture={...fixture,assetPresetId:'daikin-s40ztep-w',shapeKey:'aircon-wall'};expect(fastBuiltinFixtureImportRequests([legacy],[type()],[near()],'active',context)).toHaveLength(0);
  });
 });
+
+describe('SS-U1 exact fixed 20-degree portrait surface native admission',()=>{
+ const preset='toshibatec-ssu1-156-20deg',project=createDefaultProject('retail'),levels:Level[]=[{id:'active',name:'Upper',elevation:4,height:3.2,locked:false}];
+ const desk:Fixture={...createFixture('table2',2,2,'active'),id:'ssu1-desk',x:1,y:1,width:1,depth:.7,height:.8505,rotation:0,placementMode:'floor'};
+ const fixture:Fixture={...createFixture('register',2,2,'active'),id:'ssu1',name:'ssu1',x:1.3,y:1.2,width:.237,depth:.2,height:.6575,rotation:30,placementMode:'surface',supportFixtureId:desk.id,shapeKey:'pos-portrait-156-fixed20',assetPresetId:preset,manufacturer:'東芝テック',model:'WILLPOS-One SS-U1 15.6型 対面POS/セルフレジタイプ',fixtureTypeId:'type-ssu1'};
+ const near=()=>builtinAssetForPreset(preset,'near','0.1.1')!;
+ const type=():FixtureTypeDefinition=>({id:'type-ssu1',name:'SS-U1 15.6 fixed 20° OFF',width:.237,depth:.2,height:.6575,assetModelId:near().id,frontClearance:0,sideClearance:0,utilities:[]});
+ const badFixtures:Partial<Fixture>[]=[{assetPresetId:'other'},{shapeKey:'pos-compact'},{manufacturer:'other'},{model:'other'},{kind:'custom'},{width:.2375},{depth:.2005},{height:.658},{placementMode:undefined},{placementMode:'floor'},{supportFixtureId:undefined},{hostWallId:'fake'},{hostWallSide:1},{phase:'demolish'},{x:5},{levelId:'other'}];
+ const badDesks:Fixture[][]=[[],[{...desk,levelId:'other'}],[{...desk,height:undefined}],[{...desk,phase:'demolish'}],[{...desk,width:.15}],[desk,{...desk}]];
+ it('exact full projected footprint grounded support and measured nonemissive portrait proxy',()=>{
+  expect(fastBuiltinFixtureImportRequests([fixture,desk],[type()],[near()],'active')[0]?.asset?.storageKey).toBe(builtinAssetForPreset(preset,'far','0.1.1')?.storageKey);
+  for(const patch of badFixtures)expect(fastBuiltinFixtureImportRequests([{...fixture,...patch},desk],[type()],[near()],'active')).toEqual([]);
+  for(const supports of badDesks)expect(fastBuiltinFixtureImportRequests([fixture,...supports],[type()],[near()],'active')).toEqual([]);
+  const batch=createFastFixtureBatch([fixture,desk],project),mesh=batch.getObjectByName('Fixture_FastBatch_Bodies_pos-portrait-156-fixed20') as THREE.InstancedMesh;
+  expect(mesh.count).toBe(1);for(let i=0;i<3;i++){expect(mesh.geometry.boundingBox!.min.getComponent(i)).toBeCloseTo(-.5,5);expect(mesh.geometry.boundingBox!.max.getComponent(i)).toBeCloseTo(.5,5);}
+  const local=new THREE.Mesh(mesh.geometry,new THREE.MeshBasicMaterial({side:THREE.DoubleSide}));local.updateMatrixWorld(true);
+  const lower=new THREE.Raycaster(new THREE.Vector3(0,350/657.5-.5,-1),new THREE.Vector3(0,0,1)).intersectObject(local)[0],upper=new THREE.Raycaster(new THREE.Vector3(0,550/657.5-.5,-1),new THREE.Vector3(0,0,1)).intersectObject(local)[0];
+  expect(Math.atan2((upper.point.z-lower.point.z)*200,200)*180/Math.PI).toBeCloseTo(20,1);
+  const invalid=createFastFixtureBatch([{...fixture,x:5},desk],project);expect(invalid.getObjectByName('Fixture_FastBatch_Bodies_pos-portrait-156-fixed20')).toBeUndefined();
+  local.material.dispose();disposeTree(batch);disposeTree(invalid);
+ });
+ it('authenticates original Near/Far exact opaque nonemissive roles, support and 657.5mm envelope, retained updates reject invalid',async()=>{
+  for(const [lod,triangles,bytes,sha] of [['near',252,18060,'8e89993c07402757b6cea2ec8a94320f40fa9e1fda8964ab3e5e2962b4879f78'],['far',216,16108,'1984a7c6783a159bcdeda17d89eb632aed49ce52c45a371ebee4a77f6c4abc15']] as const){
+   const asset=builtinAssetForPreset(preset,lod,'0.1.1')!,buffer=await(await getBuiltinAssetBlob(asset.storageKey))!.arrayBuffer();
+   expect(buffer.byteLength).toBe(bytes);expect((await authenticateVerifiedNativeAsset(buffer))?.sha256).toBe(sha);
+   const source=await parseImportedGltfBuffer(buffer);
+   for(const patch of badFixtures){const changed={...fixture,...patch};expect(()=>createImportedFixtureRoot(source,changed,type(),asset,project,levels,[changed,desk],[])).toThrow('SS-U1');}
+   for(const supports of badDesks)expect(()=>createImportedFixtureRoot(source,fixture,type(),asset,project,levels,[fixture,...supports],[])).toThrow('SS-U1');
+   const imported=createImportedFixtureRoot(source,fixture,type(),asset,project,levels,[fixture,desk],[]);
+   expect(imported.userData).toMatchObject({importedAssetSurfaceSupportVerified:true,importedAssetSurfaceSupportId:desk.id,importedAssetDeviceState:'off',importedAssetPlacementBaseElevationMm:850.5,importedAssetWorldBaseElevationMm:4850.5,importedAssetUniformScaleMicrounits:1000000,importedAssetRenderedTriangleCount:triangles,importedAssetSourceBoundsMm:{minX:-118.5,minY:0,minZ:-100,maxX:118.5,maxY:657.5,maxZ:100},importedAssetSourceSizeMm:{width:237,depth:200,height:657.5},importedAssetFittedSizeMm:{width:237,depth:200,height:657.5},importedAssetTargetEnvelopeMm:{width:237,depth:200,height:657.5},importedAssetReferenceNominalEnvelopeMm:{width:237,depth:200,height:657.5},importedAssetReferenceBaseFootprintMm:{width:150,depth:200},importedAssetSupportFootprintPolicy:'complete-projected-envelope',importedAssetFixedDisplayTiltMilliDegrees:20000,importedAssetSupportLoadStatus:'unverified'});
+   const world=new THREE.Box3().setFromObject(imported);expect(world.min.y).toBeCloseTo(4.8505,6);expect(world.max.y).toBeCloseTo(5.508,6);
+   const meshes:THREE.Mesh[]=[];imported.traverse(o=>{expect(o).not.toBeInstanceOf(THREE.Light);if(o instanceof THREE.Mesh)meshes.push(o);});expect(meshes).toHaveLength(4);const geometry=meshes.map(m=>m.geometry);
+   for(const m of meshes){const mat=m.material as THREE.MeshStandardMaterial;expect(mat.transparent).toBe(false);expect(mat.emissive.getHex()).toBe(0);expect(m.geometry.getAttribute('color')).toBeUndefined();expect(mat).not.toBeInstanceOf(THREE.MeshPhysicalMaterial);}
+   if(lod==='far'){const mat=meshes[0].material as THREE.MeshStandardMaterial;mat.emissive.setRGB(.1,.1,.1);expect(()=>prepareFastBuiltinPreview(imported)).toThrow('SS-U1 exact opaque');mat.emissive.setRGB(0,0,0);prepareFastBuiltinPreview(imported);expect(imported.userData).toMatchObject({fastBuiltinDraws:4,fastBuiltinRenderTriangles:216,fastBuiltinTransparentMeshes:0});for(const [i,m]of meshes.entries()){expect(m.geometry).toBe(geometry[i]);expect(m.material).toBeInstanceOf(THREE.MeshLambertMaterial);expect((m.material as THREE.MeshLambertMaterial).emissive.getHex()).toBe(0);}}
+   else{const modelRoot=new THREE.Group(),level=levelRoot('active',4);for(const f of [fixture,desk]){const proxy=new THREE.Group();proxy.name='Fixture_Proxy_'+f.id;proxy.userData={selectableType:'fixture',selectableId:f.id};proxy.add(new THREE.Mesh(new THREE.BoxGeometry(f.width,f.height??1,f.depth),new THREE.MeshBasicMaterial()));level.add(proxy);}modelRoot.add(level,imported);
+    const raised={...desk,height:.9005},moved={...fixture,x:1.31,rotation:-30};expect(updateRetainedFixtureTransforms(modelRoot,[moved,raised],project,levels,[])).toBe(true);expect(imported.position.y).toBeCloseTo(4.9005,6);expect(imported.userData.importedAssetPlacementBaseElevationMm).toBe(900.5);expect(imported.userData.importedAssetWorldBaseElevationMm).toBe(4900.5);expect(imported.rotation.y).toBeCloseTo(Math.PI/6,6);
+    expect(updateRetainedFixtureTransforms(modelRoot,[{...moved,x:5},raised],project,levels,[])).toBe(false);expect(updateRetainedFixtureTransforms(modelRoot,[moved,{...raised,width:.15}],project,levels,[])).toBe(false);expect(updateRetainedFixtureTransforms(modelRoot,[{...moved,model:'spoof'},raised],project,levels,[])).toBe(false);modelRoot.remove(imported);disposeTree(modelRoot);}
+   disposeTree(imported);disposeTree(source);
+  }
+ });
+ it('invalid dedicated reference exact inert box detailed/export and old generic does not native-link',()=>{
+  const policy=deriveRenderingPolicy({intent:'viewing',viewSettings:{...DEFAULT_VIEW_SETTINGS,template:'work',showShadows:false},fixtureCount:2,requestedLod:'detailed'});
+  for(const value of [{...fixture,rotation:0,supportFixtureId:undefined},{...fixture,rotation:0,x:5},{...fixture,rotation:0,height:.658},{...fixture,rotation:0,manufacturer:'unknown'},{...fixture,rotation:0,assetPresetId:'other'}]){
+   const model=new THREE.Group(),helper=new THREE.Group();buildStackedStoreModel(model,helper,project,levels,'active',[],[value,desk],[],[],[],[],DEFAULT_MATERIALS,policy.effectiveViewSettings,'detailed',1,()=>new THREE.MeshStandardMaterial({color:'#fff'}),policy);
+   const check=(root:THREE.Group)=>{const node=root.getObjectByName('Fixture_ssu1')!;expect(node).toBeTruthy();const meshes:THREE.Mesh[]=[];node.traverse(o=>{expect(o).not.toBeInstanceOf(THREE.Light);if(o instanceof THREE.Mesh)meshes.push(o);});expect(meshes).toHaveLength(1);expect((meshes[0].material as THREE.MeshStandardMaterial).emissive.getHex()).toBe(0);const size=new THREE.Box3().setFromObject(node).getSize(new THREE.Vector3());expect(size.x).toBeCloseTo(value.width,6);expect(size.y).toBeCloseTo(value.height!,6);expect(size.z).toBeCloseTo(value.depth,6);};check(model);const staged=createGlbExportStaging(model,createLevelPresentationState());check(staged.root);staged.dispose();disposeTree(model);disposeTree(helper);
+  }
+  const old:Fixture={...fixture,assetPresetId:'toshibatec-willpos-one-ssu1',shapeKey:'pos-compact',height:.658};expect(fastBuiltinFixtureImportRequests([old,desk],[type()],[near()],'active')).toHaveLength(0);
+ });
+});

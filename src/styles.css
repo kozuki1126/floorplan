@@ -4107,3 +4107,12 @@ button.text-danger:disabled {
 .three-overlap-panel { bottom:65px; width:min(360px,calc(100% - 24px)); max-height:min(44%,340px); z-index:5; }
 .three-overlap-panel button[disabled] { opacity:.65; cursor:default; }
 .three-overlap-panel button[aria-current="true"] { border-color:var(--accent); }
+
+/* MEHX mobile-only compact reference; desktop layout/content remains unchanged. */
+.inspector .mehx-mobile-only { display: none; }
+@media (max-width: 680px) {
+  .inspector .mehx-desktop-only { display: none; }
+  .inspector .mehx-mobile-only { display: block; }
+  .inspector .mehx-reference-fields { gap: 4px; }
+  .inspector details.mehx-mobile-only > summary { min-height: 44px; box-sizing: border-box; }
+}

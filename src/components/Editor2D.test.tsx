@@ -1707,3 +1707,9 @@ it('DAIKIN closed native plan symbol has only independent fascia/grille, old gen
  const markup=renderEditor(false,{fixtures:[f],initialScale:150});expect(markup.match(/data-role="fixture-daikin-closed-fascia-reference"/g)).toHaveLength(1);expect(markup.match(/data-role="fixture-daikin-top-grille-reference"/g)).toHaveLength(1);
  const old={...f,assetPresetId:'daikin-e-series-f40ztep',shapeKey:'aircon-wall' as const};expect(renderEditor(false,{fixtures:[old],initialScale:150})).not.toContain('fixture-daikin-top-grille-reference');
 });
+
+it('SS-U1 new portrait terminal symbol shows base and projected screen distinct, old generic stays generic',()=>{
+ const f:Fixture={...createFixture('register',2,3),id:'ssu1',assetPresetId:'toshibatec-ssu1-156-20deg',shapeKey:'pos-portrait-156-fixed20',width:.237,depth:.2,height:.6575,x:2,y:3,rotation:30,placementMode:'surface'};
+ const markup=renderEditor(false,{fixtures:[f],initialScale:150});expect(markup.match(/data-role="fixture-ssu1-base-reference"/g)).toHaveLength(1);expect(markup.match(/data-role="fixture-ssu1-screen-reference"/g)).toHaveLength(1);expect(markup).toContain('data-reference-tilt-deg="20"');
+ const old={...f,assetPresetId:'toshibatec-willpos-one-ssu1',shapeKey:'pos-compact' as const,height:.658};expect(renderEditor(false,{fixtures:[old],initialScale:150})).not.toContain('fixture-ssu1-screen-reference');
+});

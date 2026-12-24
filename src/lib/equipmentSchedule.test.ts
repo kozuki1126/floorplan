@@ -155,3 +155,11 @@ it('uses exact XFX ceiling lower face minus50mm, fails closed for duplicate/part
  }
  expect(equipmentScheduleEntries(JSON.parse(before))).toEqual(a);expect(JSON.stringify(doc)).toBe(before);
 });
+
+it('SS-U1 exact H657.5 is eligible for native decimal schedule cell',()=>{
+ const d=makeDocument(createDefaultProject('retail'),[],[],[]),level=d.levels[0]!;
+ const f:Fixture={id:'ssu1',name:'SS-U1',kind:'register',manufacturer:'東芝テック',model:'WILLPOS-One SS-U1 15.6型 対面POS/セルフレジタイプ',assetPresetId:'toshibatec-ssu1-156-20deg',shapeKey:'pos-portrait-156-fixed20',levelId:level.id,x:2,y:2,width:.237,depth:.2,height:.6575,rotation:0,color:'#888',locked:false,placementMode:'surface'};
+ d.fixtures=[f];const entry=equipmentScheduleEntries(d)[0]!;const pages=paginateEquipmentTable([entry],s=>s.length,1120,42,32);
+ expect(entry.lines[3]).toBe('登録寸法 W237 × D200 × H657.5 mm');
+ const matches=pages.flat().flatMap(row=>row.cells).map(c=>equipmentNativeCellText(entry,c));expect(matches).toContain(entry.lines[3]);
+});

@@ -249,3 +249,13 @@ it('Daikin static closed body D233 distinct from installed D235 and opened D414 
   const c=parseSvg(buildEquipmentDrawingSvg(doc([control]),f.id));expect(find(c,'equipment-reference-lines')).toHaveLength(0);expect(metadata(c).reference).toBeNull();
  }
 });
+
+it('SS-U1 exact fractional H657.5 fixed20, not rounded legacy658',()=>{
+ const f:Fixture={...bs2,id:'ssu1',name:'SS-U1',kind:'register',manufacturer:'東芝テック',model:'WILLPOS-One SS-U1 15.6型 対面POS/セルフレジタイプ',assetPresetId:'toshibatec-ssu1-156-20deg',shapeKey:'pos-portrait-156-fixed20',placementMode:'surface',width:.237,depth:.2,height:.6575,phase:'new'};
+ const d=doc([f]),before=JSON.stringify(d),root=parseSvg(buildEquipmentDrawingSvg(d,f.id)),m=metadata(root);
+ expect(m.scaleDenominator).toBe(10);expect(m.registeredDimensionsMm).toEqual({width:237,depth:200,height:657.5});expect(m.manufacturerNominalDimensionsMm.height).toBe(657.5);expect(m.manufacturerNominalDetailsMm.baseFootprintMm).toEqual({width:150,depth:200});expect(m.reference.nearSha256).toMatch(/^8e89993c/);
+ expect(find(root,'equipment-reference-ssu1-screen')).toHaveLength(2);expect(find(root,'equipment-reference-ssu1-fixed-screen-side')).toHaveLength(1);expect(JSON.stringify(d)).toBe(before);
+ for(const control of [{...f,assetPresetId:'toshibatec-willpos-one-ssu1',model:'WILLPOS-One SS-U1',shapeKey:'pos-compact' as const,height:.658},{...f,height:.658},{...f,height:.6576},{...f,placementMode:'floor' as const},{...f,fixtureTypeId:'unknown'}]){
+  const c=parseSvg(buildEquipmentDrawingSvg(doc([control]),f.id));expect(metadata(c).reference).toBeNull();expect(find(c,'equipment-reference-lines')).toHaveLength(0);expect(metadata(c).registeredDimensionsMm.height).toBeCloseTo(control.height!*1000,6);
+ }
+});

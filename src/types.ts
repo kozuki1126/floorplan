@@ -374,6 +374,7 @@ export type FixtureShapeKey =
   | 'linear-led-base-light-surface'
   | 'pos-compact-15-integrated-printer'
   | 'pos-flat-12-fixed18'
+  | 'pos-portrait-156-fixed20'
   | 'sink-single'
   | 'sink-multi'
   | 'stove-tabletop'

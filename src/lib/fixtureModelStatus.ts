@@ -2,7 +2,7 @@ import type { AssetModel, Ceiling, Fixture, FixtureTypeDefinition, Opening, Wall
 import { builtinAssetForPreset, builtinManifestForPreset, isReservedBuiltinStorageKey } from './builtinAssets';
 import type { VerifiedNativeAsset } from './verifiedImportRegistry';
 import { findAssetPreset, resolveAssetRenderProfile } from '../data/fixtureAssets';
-import { fixturePlacementMode, hasGroundedGeometricSupport, hasValidDirectCeilingReferenceHost, hasValidWallFixtureHost, isVisualOnlyQt300, hasGroundedQt300Reference, mgtxNominal, isVisualOnlyQt30h, hasGroundedQt30hReference, qt30hNominal, BILLY_PRESET_ID, isBillyKnownFamily, isBillyAnchoringReference, billyNominal, MEHX_CLOSED_PRESET_ID, mehxClosedNominal, DAIKIN_CLOSED_PRESET_ID, daikinClosedNominal } from './fixturePlacement';
+import { fixturePlacementMode, hasGroundedGeometricSupport, hasValidDirectCeilingReferenceHost, hasValidWallFixtureHost, isVisualOnlyQt300, hasGroundedQt300Reference, mgtxNominal, isVisualOnlyQt30h, hasGroundedQt30hReference, qt30hNominal, BILLY_PRESET_ID, isBillyKnownFamily, isBillyAnchoringReference, billyNominal, MEHX_CLOSED_PRESET_ID, mehxClosedNominal, DAIKIN_CLOSED_PRESET_ID, daikinClosedNominal, SSU1_PRESET_ID, isVisualOnlySsu1, ssu1Nominal, hasGroundedSsu1Reference } from './fixturePlacement';
 
 interface ModelState { fixtures:Fixture[];fixtureTypes:FixtureTypeDefinition[];assets:AssetModel[] }
 interface PlacementContext {storeyHeight?:number;walls?:Wall[];ceilings?:Ceiling[];openings?:Opening[]}
@@ -14,6 +14,7 @@ export type FixtureModelReferenceStatus={
   /** Manufacturer requires wall attachment; actual installed fixing is unverified. */
   anchoringRequired?:true;
   wallBodyOnlyReference?:true;
+  projectedSupportOnlyReference?:true;
   placement:string;shape:string|null;reference:string|null;referenceNote:string|null;
   /** Only a nonmutating comparison of registered metadata and authored design geometry. */
   referenceConditionsMatch:boolean;
@@ -88,6 +89,7 @@ export function inspectFixtureModelReference(fixture:Fixture,state:ModelState,co
     else if(fixture.assetPresetId==='maruzen-mgtx126f-backguard1000'){dimensionStatus='mismatch';dimensions='寸法不一致・公称本体寸法条件外（前面突出未確認）';}
     else if(fixture.assetPresetId==='panasonic-sar-es120fu-open-glass'){dimensionStatus='mismatch';dimensions='寸法不一致・上部開放ショーケースの厳密原寸条件外';}
     else if(fixture.assetPresetId==='hoshizaki-rft120mtcj-handle476'){dimensionStatus='mismatch';dimensions='寸法不一致・取手込み固定原寸条件外';}
+    else if(fixture.assetPresetId===SSU1_PRESET_ID){dimensionStatus='mismatch';dimensions='寸法不一致・20°固定15.6型の厳密原寸条件外';}
     else if(fixture.assetPresetId==='toshibatec-qt30h-12-black-18deg'){dimensionStatus='mismatch';dimensions='寸法不一致・18°固定POSの厳密原寸条件外';}
     else if(fixture.assetPresetId==='toshibatec-qt300-15-white-max419'){dimensionStatus='mismatch';dimensions='寸法不一致・最大高固定POSの厳密原寸条件外';}
     else if(fixture.assetPresetId==='panasonic-xfx450denle9'){dimensionStatus='mismatch';dimensions='寸法不一致・天井直付照明の厳密原寸条件外';}
@@ -104,7 +106,7 @@ export function inspectFixtureModelReference(fixture:Fixture,state:ModelState,co
   else if(!finitePose)placement='位置または外形が未確認';
   else if(reference&&mode!==reference.placementMode)placement=`設置方式不一致（登録 ${modeLabel[reference.placementMode]}／編集 ${modeLabel[mode]}）`;
   else if(mode==='surface'){
-    placementMatch=isVisualOnlyQt30h(fixture)?hasGroundedQt30hReference(fixture,state.fixtures):isVisualOnlyQt300(fixture)?hasGroundedQt300Reference(fixture,state.fixtures):hasGroundedGeometricSupport(fixture,state.fixtures);
+    placementMatch=isVisualOnlySsu1(fixture)?hasGroundedSsu1Reference(fixture,state.fixtures):isVisualOnlyQt30h(fixture)?hasGroundedQt30hReference(fixture,state.fixtures):isVisualOnlyQt300(fixture)?hasGroundedQt300Reference(fixture,state.fixtures):hasGroundedGeometricSupport(fixture,state.fixtures);
     placement=placementMatch?'卓上支持面の図面上の幾何条件一致':'卓上支持面が未確認・原寸表示の支持条件外';
   }else if(mode==='wall'){
     placementMatch=context.storeyHeight!==undefined&&hasValidWallFixtureHost(fixture,context.walls??[],context.storeyHeight,context.ceilings,context.openings);
@@ -144,7 +146,8 @@ export function inspectFixtureModelReference(fixture:Fixture,state:ModelState,co
   const billyIdentityMatch=fixture.assetPresetId!==BILLY_PRESET_ID||(fixture.kind==='shelf'&&fixture.manufacturer==='IKEA'&&fixture.model==='BILLY 005.220.47 / white');
   const mehxIdentityMatch=fixture.assetPresetId!==MEHX_CLOSED_PRESET_ID||(fixture.kind==='custom'&&fixture.manufacturer==='マルゼン'&&fixture.model==='MEHX-T126');
   const daikinIdentityMatch=fixture.assetPresetId!==DAIKIN_CLOSED_PRESET_ID||(fixture.kind==='aircon'&&fixture.manufacturer==='ダイキン工業'&&fixture.model==='F40ZTEP-W');
-  const shapeMatch=reference?Boolean(expectedShape&&fixture.shapeKey===expectedShape&&mshcIdentityMatch&&xfxIdentityMatch&&qt300IdentityMatch&&rftIdentityMatch&&sarIdentityMatch&&mgtxIdentityMatch&&qt30hIdentityMatch&&billyIdentityMatch&&mehxIdentityMatch&&daikinIdentityMatch||defaultChairShapeMatch):true;
+  const ssu1IdentityMatch=fixture.assetPresetId!==SSU1_PRESET_ID||(fixture.kind==='register'&&fixture.manufacturer==='東芝テック'&&fixture.model==='WILLPOS-One SS-U1 15.6型 対面POS/セルフレジタイプ');
+  const shapeMatch=reference?Boolean(expectedShape&&fixture.shapeKey===expectedShape&&mshcIdentityMatch&&xfxIdentityMatch&&qt300IdentityMatch&&rftIdentityMatch&&sarIdentityMatch&&mgtxIdentityMatch&&qt30hIdentityMatch&&billyIdentityMatch&&mehxIdentityMatch&&daikinIdentityMatch&&ssu1IdentityMatch||defaultChairShapeMatch):true;
   let shape:string|null=null;
   let shapeStatus:FixtureModelReferenceStatus['shapeStatus']='none';
   if(fixture.assetPresetId===BILLY_PRESET_ID&&(fixture.shapeKey===undefined||fixture.shapeKey==='shelf-open')){
@@ -161,7 +164,7 @@ export function inspectFixtureModelReference(fixture:Fixture,state:ModelState,co
   }else if(reference){
     shape='対応する専用形状参照が未確認';shapeStatus='unknown';
   }
-  const referenceConditionsMatch=registrationStatus==='matched'&&Boolean(linked&&fixture.assetPresetId===linked.presetId)&&(dimensionStatus==='exact'||dimensionStatus==='within-tolerance')&&placementMatch&&shapeMatch&&(fixture.assetPresetId!=='maruzen-mgtx126f-backguard1000'||mgtxNominal(fixture))&&(fixture.assetPresetId!=='toshibatec-qt30h-12-black-18deg'||qt30hNominal(fixture))&&(fixture.assetPresetId!==BILLY_PRESET_ID||billyNominal(fixture))&&(fixture.assetPresetId!==MEHX_CLOSED_PRESET_ID||mehxClosedNominal(fixture))&&(fixture.assetPresetId!==DAIKIN_CLOSED_PRESET_ID||daikinClosedNominal(fixture));
+  const referenceConditionsMatch=registrationStatus==='matched'&&Boolean(linked&&fixture.assetPresetId===linked.presetId)&&(dimensionStatus==='exact'||dimensionStatus==='within-tolerance')&&placementMatch&&shapeMatch&&(fixture.assetPresetId!=='maruzen-mgtx126f-backguard1000'||mgtxNominal(fixture))&&(fixture.assetPresetId!=='toshibatec-qt30h-12-black-18deg'||qt30hNominal(fixture))&&(fixture.assetPresetId!==BILLY_PRESET_ID||billyNominal(fixture))&&(fixture.assetPresetId!==MEHX_CLOSED_PRESET_ID||mehxClosedNominal(fixture))&&(fixture.assetPresetId!==DAIKIN_CLOSED_PRESET_ID||daikinClosedNominal(fixture))&&(fixture.assetPresetId!==SSU1_PRESET_ID||ssu1Nominal(fixture));
   const dimensionScope=fixture.assetPresetId===MEHX_CLOSED_PRESET_ID?'derived-closed-body-with-handle-open-installation-clearance-unverified' as const:fixture.assetPresetId==='maruzen-mgtx126f-backguard1000'?'nominal-body-with-fixed-backguard-front-projection-unverified' as const:undefined;
   const headline=referenceConditionsMatch?(fixture.assetPresetId===DAIKIN_CLOSED_PRESET_ID?'閉状態本体モデルの登録参照条件一致（据付条件未確認）':dimensionScope==='derived-closed-body-with-handle-open-installation-clearance-unverified'?'閉扉参考外形モデルの登録参照条件一致（開扉・設置占有未確認）':dimensionScope==='nominal-body-with-fixed-backguard-front-projection-unverified'?'公称寸法モデルの登録参照条件一致（全占有未確認）':'原寸モデルの登録参照条件一致')
     :registrationStatus==='unassigned'?'内蔵モデル未割当・寸法参照'
@@ -170,9 +173,9 @@ export function inspectFixtureModelReference(fixture:Fixture,state:ModelState,co
     :registrationStatus==='matched'?(dimensionScope==='derived-closed-body-with-handle-open-installation-clearance-unverified'?'閉扉参考外形モデルの参照条件不一致':dimensionScope==='nominal-body-with-fixed-backguard-front-projection-unverified'?'公称寸法モデルの参照条件不一致':'原寸モデルの参照条件不一致')
     :'個別実寸モデルなし';
   const referenceName=reference?findAssetPreset(reference.presetId)?.model??reference.presetId:null;
-  const referenceNote=fixture.assetPresetId===DAIKIN_CLOSED_PRESET_ID?'閉状態本体D233mm、据付板込みD235mm、前面パネル開時D414mmは別の図面値。2mm差や設置位置を自動補正しません。実取付・配管・電気・施工は未確認。':isBillyKnownFamily(fixture)?'メーカー指定：壁への固定必須。固定状態・壁材適合・ねじ/プラグ・耐荷重・施工安全は未確認。床置き外観のみ。':dimensionScope==='derived-closed-body-with-handle-open-installation-clearance-unverified'?'公称本体1200×600×800mm＋閉扉取手32mm＝登録参考D632mm。開扉411/392mmは別の図面参考、施工占有・動作・荷重は未確認。':dimensionScope==='nominal-body-with-fixed-backguard-front-projection-unverified'?'公称本体1200×600×800mm、固定背板込H1000mm。実つまみ突出・全奥行・施工離隔未確認。図面参考のみ。':fixture.assetPresetId==='fujitsu-as-x404r2'?'本体公称奥行396mmと据付図D401mmは別寸法。5mm差や壁取付位置を自動補正しません。'
+  const referenceNote=fixture.assetPresetId===SSU1_PRESET_ID?'登録外形237×200×657.5mm、台座150×200mmは別の外観参考。全投影外形237×200mmを覆う支持面が必要です。20°固定消灯・読取・印刷・決済・荷重・施工は未確認。':fixture.assetPresetId===DAIKIN_CLOSED_PRESET_ID?'閉状態本体D233mm、据付板込みD235mm、前面パネル開時D414mmは別の図面値。2mm差や設置位置を自動補正しません。実取付・配管・電気・施工は未確認。':isBillyKnownFamily(fixture)?'メーカー指定：壁への固定必須。固定状態・壁材適合・ねじ/プラグ・耐荷重・施工安全は未確認。床置き外観のみ。':dimensionScope==='derived-closed-body-with-handle-open-installation-clearance-unverified'?'公称本体1200×600×800mm＋閉扉取手32mm＝登録参考D632mm。開扉411/392mmは別の図面参考、施工占有・動作・荷重は未確認。':dimensionScope==='nominal-body-with-fixed-backguard-front-projection-unverified'?'公称本体1200×600×800mm、固定背板込H1000mm。実つまみ突出・全奥行・施工離隔未確認。図面参考のみ。':fixture.assetPresetId==='fujitsu-as-x404r2'?'本体公称奥行396mmと据付図D401mmは別寸法。5mm差や壁取付位置を自動補正しません。'
     :fixture.assetPresetId==='maruzen-mshc30se-ramp-reference'?'本体D1000と前出300mmの図面スロープ設置例を合算した参考D1300です。標準付属・固定・上り実寸・施工安全は未確認。':null;
-  return {headline,registration,dimensions,rows,...(dimensionScope?{dimensionScope}:{}),...(isBillyKnownFamily(fixture)?{anchoringRequired:true as const}:{}),...(fixture.assetPresetId===DAIKIN_CLOSED_PRESET_ID?{wallBodyOnlyReference:true as const}:{}),placement,shape,referenceNote,reference:reference&&referenceName?`${referenceName} / v${reference.revision} ${reference.lod}`:null,referenceConditionsMatch,dimensionStatus,registrationStatus,placementStatus:placementMatch?'matched':'unconfirmed',shapeStatus};
+  return {headline,registration,dimensions,rows,...(dimensionScope?{dimensionScope}:{}),...(isBillyKnownFamily(fixture)?{anchoringRequired:true as const}:{}),...(fixture.assetPresetId===DAIKIN_CLOSED_PRESET_ID?{wallBodyOnlyReference:true as const}:{}),...(fixture.assetPresetId===SSU1_PRESET_ID?{projectedSupportOnlyReference:true as const}:{}),placement,shape,referenceNote,reference:reference&&referenceName?`${referenceName} / v${reference.revision} ${reference.lod}`:null,referenceConditionsMatch,dimensionStatus,registrationStatus,placementStatus:placementMatch?'matched':'unconfirmed',shapeStatus};
 }
 
 /** Human-readable mm; signed deltas are separate from the editable stored dimensions. */
@@ -197,6 +200,6 @@ export function summarizeFixtureModelReference(status:FixtureModelReferenceStatu
     deltaLine:abnormalDimensions&&changes.length?`編集差：${changes.join(' / ')}`:null,
     showPlacement:placementWarning,showShape:activeShapeWarning,
     showRegistration:registrationWarning||status.registrationStatus==='matched',
-    showReferenceNote:Boolean(status.referenceNote&&(status.anchoringRequired||status.wallBodyOnlyReference||status.dimensionScope||abnormalDimensions||activeShapeWarning||placementWarning)),
+    showReferenceNote:Boolean(status.referenceNote&&(status.anchoringRequired||status.wallBodyOnlyReference||status.projectedSupportOnlyReference||status.dimensionScope||abnormalDimensions||activeShapeWarning||placementWarning)),
   };
 }

@@ -161,3 +161,10 @@ it('Daikin true closed model-mm D233, nominal installed/open figures only metada
  expect(raw).toContain('DAIKIN_INSTALLED_REFERENCE_D_MM=235');expect(raw).toContain('DAIKIN_OPEN_REFERENCE_D_MM=414');expect(raw).toContain('DAIKIN_ACTUAL_FIXING_STATUS=UNVERIFIED');
  expect(entities(buildEquipmentDrawingDxf(d,'legacy')).filter(e=>v(e,8)?.startsWith('EQ_REF_'))).toHaveLength(0);expect(JSON.stringify(d)).toBe(before);
 });
+
+it('SS-U1 static machine DXF true H657.5 not integer-rounded, references gated',()=>{
+ const f:Fixture={...bs2,id:'ssu1',name:'SS-U1',kind:'register',manufacturer:'東芝テック',model:'WILLPOS-One SS-U1 15.6型 対面POS/セルフレジタイプ',assetPresetId:'toshibatec-ssu1-156-20deg',shapeKey:'pos-portrait-156-fixed20',width:.237,depth:.2,height:.6575,placementMode:'surface'};
+ const d=make([f,{...f,id:'legacy',assetPresetId:'toshibatec-willpos-one-ssu1',model:'WILLPOS-One SS-U1',shapeKey:'pos-compact',height:.658}]),before=JSON.stringify(d),raw=buildEquipmentDrawingDxf(d,f.id),all=entities(raw);
+ expect(extent(all.filter(e=>layer(e,'EQ_ENV_FRONT')))).toEqual({x:0,y:0,w:237,h:657.5});expect(extent(all.filter(e=>layer(e,'EQ_ENV_TOP'))).h).toBe(200);expect(shapes(all,'equipment-reference-ssu1-fixed-screen-side','right')).toHaveLength(1);expect(raw).toContain('REGISTERED_H_MM=657.5');
+ expect(entities(buildEquipmentDrawingDxf(d,'legacy')).filter(e=>v(e,8)?.startsWith('EQ_REF_'))).toHaveLength(0);expect(JSON.stringify(d)).toBe(before);
+});

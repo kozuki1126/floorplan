@@ -1,0 +1,533 @@
+{
+  "assetId": "toshibatec-ssu1-156-20deg",
+  "revision": "0.1.1",
+  "manufacturer": "東芝テック",
+  "model": "WILLPOS-One SS-U1 15.6型 対面POS/セルフレジタイプ",
+  "dimensionsMm": {
+    "width": 237,
+    "depth": 200,
+    "height": 657.5
+  },
+  "source": "https://www.toshibatec.co.jp/product/pos-store/pos/ss-u1.html",
+  "sourceCatalogue": "https://www.toshibatec.co.jp/product/pdf/No3397-SS-U1.pdf",
+  "sourceDiagram": "https://www.toshibatec.co.jp/product/assets_c/2026/05/wpone-ssu1-1-thumb-838x273-13117.jpg",
+  "sourceAppearance": "https://www.toshibatec.co.jp/product/assets_c/2026/05/SSU1_7-thumb-920x518-13120.jpg",
+  "officialBaseFootprintMm": [
+    150,
+    200
+  ],
+  "fixedScreenTiltDegrees": 20,
+  "otherPoseHeightMm": 673.9,
+  "screenDiagonalInches": 15.6,
+  "scope": "Static OFF exact nominal outer envelope and base only, 20 degree fixed screen, visual 16:9 portrait aspect assumed; scanner and printer cosmetic, no payment/scanning/printing/electrical/operational/mount/load safety verification, optional devices excluded. Legacy rounded H658 remains distinct.",
+  "placement": {
+    "mode": "surface",
+    "front": "Blender -Y / glTF +Z",
+    "supportSurface": false,
+    "conservativeSupportFootprint": "full projected envelope 237x200"
+  },
+  "qaTargets": {
+    "envelopeToleranceMm": 0.05,
+    "lodTriangles": {
+      "near": 12000,
+      "mid": 3000,
+      "far": 500
+    }
+  },
+  "revisionNote": "Correct static rear support bridge in display-local depth, prevent white line through inactive screen, enlarge QA camera framing. No nominal change.",
+  "sourceFacts": {
+    "sourceReviewed": "2026-12-24 JST",
+    "manufacturer": "東芝テック",
+    "model": "WILLPOS-One SS-U1 15.6型 対面POS/セルフレジタイプ",
+    "officialProduct": "https://www.toshibatec.co.jp/product/pos-store/pos/ss-u1.html",
+    "officialDiagram": "https://www.toshibatec.co.jp/product/assets_c/2026/05/wpone-ssu1-1-thumb-838x273-13117.jpg",
+    "officialAppearance": "https://www.toshibatec.co.jp/product/assets_c/2026/05/SSU1_7-thumb-920x518-13120.jpg",
+    "officialCatalog": "https://www.toshibatec.co.jp/product/pdf/No3397-SS-U1.pdf",
+    "officialFacts": {
+      "fixed20degNominalEnvelopeMm": [
+        237,
+        200,
+        657.5
+      ],
+      "installationFootprintMm": [
+        150,
+        200
+      ],
+      "catalogueFootprintAreaMm2": 30000,
+      "displayDiagonalIn": 15.6,
+      "otherScreenPoseHeightMm": 673.9,
+      "separateCashierTypeHeightMm": 562.5,
+      "dimensionDrawingReferenceZMm": [
+        120.6,
+        201,
+        262.5,
+        296.2
+      ],
+      "modelledState": "15.6 portrait tall display on 150mm white terminal with dark inactive scanner cosmetic recess and closed printer/dark service hatch. Fixed nominal 20 degree screen pose. Nonemissive OFF. No function or moving state."
+    },
+    "boundsCaveat": "Official base footprint 150x200 is narrower than 237mm full envelope. Separate exact modeled base and screen overhang; placement uses conservative full projected envelope unless explicitly verified narrower support geometry. Not an installation/load/fixing certification.",
+    "excluded": [
+      "optional customer display",
+      "mini patrol lamp",
+      "payment device",
+      "cash drawer / change machine",
+      "keyboard",
+      "card reader",
+      "adapter",
+      "cable",
+      "printed receipt",
+      "functional barcode scanning / printer / payment / electronics",
+      "other tilt state",
+      "other model variants"
+    ],
+    "appearanceNotes": "Exact OEM publication hero shows leftmost scanner-equipped portrait variant. Blank screen, white/silver housing, charcoal scanner and printer lower face, subtle muted trim. Do not reproduce photos, diagrams, logos, branded screens, functional features. Component dimensions not all measured; infer approximate geometry only and state limits.",
+    "legacy": "Existing rounded H658 generic ID to remain unchanged. Proposed separate exact ID to avoid silent migration."
+  },
+  "validation": {
+    "assetId": "toshibatec-ssu1-156-20deg",
+    "revision": "0.1.1",
+    "blenderVersion": "4.3.2",
+    "targetMm": [
+      237,
+      200,
+      657.5
+    ],
+    "lods": [
+      {
+        "lod": "near",
+        "source": {
+          "minMm": [
+            -118.5000017285347,
+            -100.00000149011612,
+            0.0
+          ],
+          "maxMm": [
+            118.5000017285347,
+            100.00000149011612,
+            657.5000286102295
+          ],
+          "envelopeMm": [
+            237.0000034570694,
+            200.00000298023224,
+            657.5000286102295
+          ],
+          "triangles": 252,
+          "materials": 4
+        },
+        "glbRoundTrip": {
+          "minMm": [
+            -118.5000017285347,
+            -100.00000149011612,
+            0.0
+          ],
+          "maxMm": [
+            118.5000017285347,
+            100.00000149011612,
+            657.5000286102295
+          ],
+          "envelopeMm": [
+            237.0000034570694,
+            200.00000298023224,
+            657.5000286102295
+          ],
+          "triangles": 252,
+          "materials": 4
+        },
+        "glbBytes": 18060,
+        "glbSha256": "8e89993c07402757b6cea2ec8a94320f40fa9e1fda8964ab3e5e2962b4879f78",
+        "blendSha256": "795cbf286ddd3f4f75d6654e6c2a88c555fb08594ffc0b8776f00266a1689e9d",
+        "drawPrimitives": 4,
+        "checks": {
+          "sourceEnvelope": true,
+          "roundTripEnvelope": true,
+          "roundTripAnchor": true,
+          "identityTransforms": true,
+          "triangleBudget": true,
+          "drawBudget": true,
+          "sizeBudget": true,
+          "materials": true,
+          "noExternalUri": true,
+          "assetExtras": true
+        },
+        "result": "PASS"
+      },
+      {
+        "lod": "mid",
+        "source": {
+          "minMm": [
+            -118.5000017285347,
+            -100.00000149011612,
+            0.0
+          ],
+          "maxMm": [
+            118.5000017285347,
+            100.00000149011612,
+            657.5000286102295
+          ],
+          "envelopeMm": [
+            237.0000034570694,
+            200.00000298023224,
+            657.5000286102295
+          ],
+          "triangles": 228,
+          "materials": 4
+        },
+        "glbRoundTrip": {
+          "minMm": [
+            -118.5000017285347,
+            -100.00000149011612,
+            0.0
+          ],
+          "maxMm": [
+            118.5000017285347,
+            100.00000149011612,
+            657.5000286102295
+          ],
+          "envelopeMm": [
+            237.0000034570694,
+            200.00000298023224,
+            657.5000286102295
+          ],
+          "triangles": 228,
+          "materials": 4
+        },
+        "glbBytes": 16760,
+        "glbSha256": "59e67a8c38f3c94764aae831be639447ec063d8989ee887f3872bd688306e85a",
+        "blendSha256": null,
+        "drawPrimitives": 4,
+        "checks": {
+          "sourceEnvelope": true,
+          "roundTripEnvelope": true,
+          "roundTripAnchor": true,
+          "identityTransforms": true,
+          "triangleBudget": true,
+          "drawBudget": true,
+          "sizeBudget": true,
+          "materials": true,
+          "noExternalUri": true,
+          "assetExtras": true
+        },
+        "result": "PASS"
+      },
+      {
+        "lod": "far",
+        "source": {
+          "minMm": [
+            -118.5000017285347,
+            -100.00000149011612,
+            0.0
+          ],
+          "maxMm": [
+            118.5000017285347,
+            100.00000149011612,
+            657.5000286102295
+          ],
+          "envelopeMm": [
+            237.0000034570694,
+            200.00000298023224,
+            657.5000286102295
+          ],
+          "triangles": 216,
+          "materials": 4
+        },
+        "glbRoundTrip": {
+          "minMm": [
+            -118.5000017285347,
+            -100.00000149011612,
+            0.0
+          ],
+          "maxMm": [
+            118.5000017285347,
+            100.00000149011612,
+            657.5000286102295
+          ],
+          "envelopeMm": [
+            237.0000034570694,
+            200.00000298023224,
+            657.5000286102295
+          ],
+          "triangles": 216,
+          "materials": 4
+        },
+        "glbBytes": 16108,
+        "glbSha256": "1984a7c6783a159bcdeda17d89eb632aed49ce52c45a371ebee4a77f6c4abc15",
+        "blendSha256": null,
+        "drawPrimitives": 4,
+        "checks": {
+          "sourceEnvelope": true,
+          "roundTripEnvelope": true,
+          "roundTripAnchor": true,
+          "identityTransforms": true,
+          "triangleBudget": true,
+          "drawBudget": true,
+          "sizeBudget": true,
+          "materials": true,
+          "noExternalUri": true,
+          "assetExtras": true
+        },
+        "result": "PASS"
+      }
+    ],
+    "result": "PASS",
+    "limits": [
+      "No manufacturer visual endorsement, payment/scanner/printer/electrical operation, mounting/load or safety certification",
+      "No app integration"
+    ]
+  },
+  "strictValidation": [
+    {
+      "lod": "near",
+      "sha256": "8e89993c07402757b6cea2ec8a94320f40fa9e1fda8964ab3e5e2962b4879f78",
+      "topPlaneBoundsMm": [
+        237.0,
+        0.0,
+        0.0
+      ],
+      "rawTriangles": 252,
+      "degenerateTriangles": 0,
+      "draws": 4,
+      "strictMinMm": [
+        -118.5000017285347,
+        0.0,
+        -100.00000149011612
+      ],
+      "strictMaxMm": [
+        118.5000017285347,
+        657.5000286102295,
+        100.00000149011612
+      ],
+      "actualMinMm": [
+        -118.5,
+        0.0,
+        -100.0
+      ],
+      "actualMaxMm": [
+        118.5,
+        657.5,
+        100.0
+      ],
+      "checks": {
+        "identity": true,
+        "strictMatchesActual": true,
+        "actualNominalEnvelope": true,
+        "bottomAnchor": true,
+        "nonDegenerate": true,
+        "drawCap": true,
+        "rawTriangleCap": true,
+        "exactAssetExtras": true,
+        "noExternalUri": true,
+        "noTexture": true
+      },
+      "pass": true
+    },
+    {
+      "lod": "mid",
+      "sha256": "59e67a8c38f3c94764aae831be639447ec063d8989ee887f3872bd688306e85a",
+      "topPlaneBoundsMm": [
+        237.0,
+        0.0,
+        0.0
+      ],
+      "rawTriangles": 228,
+      "degenerateTriangles": 0,
+      "draws": 4,
+      "strictMinMm": [
+        -118.5000017285347,
+        0.0,
+        -100.00000149011612
+      ],
+      "strictMaxMm": [
+        118.5000017285347,
+        657.5000286102295,
+        100.00000149011612
+      ],
+      "actualMinMm": [
+        -118.5,
+        0.0,
+        -100.0
+      ],
+      "actualMaxMm": [
+        118.5,
+        657.5,
+        100.0
+      ],
+      "checks": {
+        "identity": true,
+        "strictMatchesActual": true,
+        "actualNominalEnvelope": true,
+        "bottomAnchor": true,
+        "nonDegenerate": true,
+        "drawCap": true,
+        "rawTriangleCap": true,
+        "exactAssetExtras": true,
+        "noExternalUri": true,
+        "noTexture": true
+      },
+      "pass": true
+    },
+    {
+      "lod": "far",
+      "sha256": "1984a7c6783a159bcdeda17d89eb632aed49ce52c45a371ebee4a77f6c4abc15",
+      "topPlaneBoundsMm": [
+        237.0,
+        0.0,
+        0.0
+      ],
+      "rawTriangles": 216,
+      "degenerateTriangles": 0,
+      "draws": 4,
+      "strictMinMm": [
+        -118.5000017285347,
+        0.0,
+        -100.00000149011612
+      ],
+      "strictMaxMm": [
+        118.5000017285347,
+        657.5000286102295,
+        100.00000149011612
+      ],
+      "actualMinMm": [
+        -118.5,
+        0.0,
+        -100.0
+      ],
+      "actualMaxMm": [
+        118.5,
+        657.5,
+        100.0
+      ],
+      "checks": {
+        "identity": true,
+        "strictMatchesActual": true,
+        "actualNominalEnvelope": true,
+        "bottomAnchor": true,
+        "nonDegenerate": true,
+        "drawCap": true,
+        "rawTriangleCap": true,
+        "exactAssetExtras": true,
+        "noExternalUri": true,
+        "noTexture": true
+      },
+      "pass": true
+    }
+  ],
+  "additionalArchiveProofs": {
+    "geometry-validation.json": "d1aa62e678c29467551b32e69c5d8b34a94606607adbdfc111b28699a0c1e521",
+    "outer-plane-overlap.json": "2083829e86e6fc83bd3393c6a6c14dfc906f46a8e645533da33c6f04ee0f185d",
+    "visual-review.json": "e894b38709b2e6a9e9d43067537e38da4e6974fa1003786ea1e557e7d4ea8359",
+    "review-four.jpg": "4d9c252c8c265001269eabc6ad675d9dbb4eaa0167dd4a4cf00eba7c5875ce77",
+    "review-ab.jpg": "3dccfd528b3b481202b19bce4cef6429295c183e4cc680939bd6720d11d14757",
+    "v010-rejected-review.jpg": "4d0758d819fe95d3b31285fc29579dbef9f36d78b5d6e35bc0cdeab95291419c"
+  },
+  "presetManufacturer": "東芝テック",
+  "catalogContract": {
+    "presetId": "toshibatec-ssu1-156-20deg",
+    "kind": "register",
+    "category": "pos",
+    "shapeKey": "pos-portrait-156-fixed20",
+    "placementMode": "surface",
+    "exactModeledClosedDimensionsMm": [
+      237,
+      200,
+      657.5
+    ],
+    "baseFootprintMm": [
+      150,
+      200
+    ],
+    "conservativeFullFootprintSupportMm": [
+      237,
+      200
+    ],
+    "screenFixedTiltDegrees": 20,
+    "otherPoseExcludedHeightMm": 673.9,
+    "ownSupportRequired": true,
+    "upperSupport": false,
+    "legacyPresetId": "toshibatec-willpos-one-ssu1",
+    "legacyH658Unchanged": true
+  },
+  "sourceArchive": {
+    "path": "assets/pilots/toshibatec-ssu1-156-20deg-v0.1.1-candidate.zip",
+    "sha256": "47f2a58d0ca079107a4caa9e1387744ebfd8f00cf80838cccc7f7a6d12f0e4fd",
+    "revision": "0.1.1"
+  },
+  "runtimeEvidence": {
+    "snapshotIndexSha256": "bb9a780b2ca5b93ddef4ee9c61b8648e8d1f567d21bffa1f5aa421937c8384ad",
+    "sourceManifestBeforeAfterSha256": "ebc692b5a35622b73190ba91115eb43e0951e43946b9ec46d762f704576ce0fc",
+    "renderer": {
+      "environment": "software WebGL only, no physical GPU or optics certification",
+      "isolatedNative": 1,
+      "farTriangles": 216,
+      "farDraws": 4,
+      "farBytes": 16108,
+      "fullNative": 12,
+      "fullTriangles": 4528,
+      "fullDraws": 38,
+      "fullBytes": 313848,
+      "invalidNative": 0,
+      "rawChecks": "32/32 (14 isolated +14 full +4 invalid)",
+      "raw": "Authenticated Near252/4 and Far216/4, exact authored full W237 D200 H657.5, 20° and base150×200, raw H657.500028. ISO valid FL850.5, raw world850.5–1508.000028; full FL800 and top1457.500028. Exact source bounds X±118.5, Y0–657.5, Z±100; source/fitted/target dimensions H657.5, no fitting scale. All OFF, invalid new exact authored boxes/no emission/lights, old generic H658 preserved. Initial metadata HOLD H658 and X±119 despite raw geometry correct; repaired registry-only exact decimal path, retained fractional FL, previous integer behavior remains. JSON exact.",
+      "limitations": "dark front and small scanner trim weak; static approximate geometry, no active display, payment, printing or installation."
+    },
+    "ui": "Final28/28, no errors, m/mm .6575/657.5, no-op and undo/reload, exact footer, H658 edited mismatch +0.5 with valid support FL1458.5, desk800→1457.5 and 800.5→1458, narrow base-only/overhang0.5mm/retired/wrong-floor/missing support/child denied, markers after normal zoom, old H658 preserved, mobile320/390.",
+    "drawings": "Final JIS 1:10 32 native paths exact W237 D200 H657.5, old/edited24; exact A4 selectable H657.5/657.6/658, CSV/SVG/DXF FL800.5→1458 and edited800→1457.6, invalid blank, 6 R12 CAD audit/fix0 and resave, architectural m audit0, initial→final PDF native paths/text/72dpi pixels exact, CSV byte exact, other geometry same excluding revision, JSON unchanged. No JIS conformity.",
+    "mobileMehx": "Shared responsive reference disclosure v3 only; final actual25/25, note32.93/30.79/30.79% reduction and panel→FL gains141.89/105.09/105.09px at320/390/680. Desktop3 crop pixel0. JSON, SVG/DXF/CSV/planPNG byte exact. GLB raw packing different, canonical geometry/image/accessor contents exact. Essential warnings/FL/dimensions always visible.",
+    "proofFiles": [
+      {
+        "path": "evidence/aaa-20261224-1735/ssu1-jis-a3-pdf.zip",
+        "bytes": 293197,
+        "sha256": "ec1e7463c074d247e51edffd338cb34a777047b7621d820544f2f2cd7e206208"
+      },
+      {
+        "path": "evidence/aaa-20261224-1735/ssu1-jis-a4-pdf.zip",
+        "bytes": 445064,
+        "sha256": "f6eb2b185011b73938488f1b9743680f789b10e5395dcbdcdd8b18871c73f2f8"
+      },
+      {
+        "path": "evidence/aaa-20261224-1735/ssu1-jis-crossformat-actual.zip",
+        "bytes": 203334,
+        "sha256": "c0b9bbf9e5cf7dce4c9ec190b5e26c1b896cecdcf4e67730fd7838a39a622d04"
+      },
+      {
+        "path": "evidence/aaa-20261224-1735/ssu1-jis-native-pdf-exact.zip",
+        "bytes": 392358,
+        "sha256": "dc0983dc8535efc2fea264e34bf738bd1b4125c682664ee6e38860216c2c0fb6"
+      },
+      {
+        "path": "evidence/aaa-20261224-1735/ssu1-jis-native-pdf-controls.zip",
+        "bytes": 623992,
+        "sha256": "da16691260466cc61028f7b6dfbd6050fb8718f3fbcacbd6d6927688a90829d6"
+      },
+      {
+        "path": "evidence/aaa-20261224-1735/ssu1-jis-precision-final-crossformat-regression.zip",
+        "bytes": 54818,
+        "sha256": "50004ac2e3bb9c43e57b42685fe0e82f116e5f6508e05ffacd8e53c807ddca96"
+      },
+      {
+        "path": "evidence/aaa-20261224-1735/ssu1-ui-final-precision-actual.zip",
+        "bytes": 2393991,
+        "sha256": "0a8df43ced4368b20d0587eaa90db26d01c6d73c4e3fb5b53db6d5b23973e60e"
+      },
+      {
+        "path": "evidence/aaa-20261224-1735/ssu1-renderer-final-actual-compact.zip",
+        "bytes": 369922,
+        "sha256": "73c21abfe9170902104fb35447d658e9096ea67dd660666693e0a1cec1e8532a"
+      },
+      {
+        "path": "evidence/aaa-20261224-1735/ssu1-initial-metadata-hold.zip",
+        "bytes": 2247518,
+        "sha256": "de38c093fd13a9f66e5997622821aa2c6601469a683255c0d7972b657f360c72"
+      },
+      {
+        "path": "evidence/aaa-20261224-1735/mehx-mobile-final-shared-precision-proof.zip",
+        "bytes": 5676575,
+        "sha256": "e28a071333f3b8a6b9aa00764ff6426634f0431b7587df41219437a22770284f"
+      }
+    ],
+    "suiteLog": {
+      "path": "evidence/aaa-20261224-1735/full-suite-final.log",
+      "sha256": "61c70bc295fa8c8f8ffda7cbb65c967f25e19467b95fdde9824f3e0e7b18c7b0"
+    }
+  },
+  "release": "not released"
+}
