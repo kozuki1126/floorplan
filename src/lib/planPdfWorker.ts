@@ -1,3 +1,4 @@
+import { DRAFT_JP_TITLE_FONT_BASE64 } from './floorplanDraftJpTitleFont';
 import { DRAFT_JP_FONT_BASE64 } from './floorplanDraftJpFont';
 import { jsPDF } from 'jspdf';
 import { PLAN_SVG_PHYSICAL_SIZE } from './planSvg';
@@ -99,6 +100,14 @@ export function canEmbedDraftJpPlanFont():boolean {
   if(draftJpAvailable===undefined)draftJpAvailable=installDraftJp(new jsPDF());
   return draftJpAvailable;
 }
+function installDraftJpTitle(pdf:jsPDF):boolean {
+  try{pdf.addFileToVFS('FloorplanDraftJPTitle.ttf',DRAFT_JP_TITLE_FONT_BASE64);pdf.addFont('FloorplanDraftJPTitle.ttf','FloorplanDraftJPTitle','normal');return Boolean(pdf.getFontList()['FloorplanDraftJPTitle']?.includes('normal'));}catch{return false;}
+}
+let draftJpTitleAvailable:boolean|undefined;
+export function canEmbedDraftJpTitlePlanFont():boolean {
+  if(draftJpTitleAvailable===undefined)draftJpTitleAvailable=installDraftJpTitle(new jsPDF());
+  return draftJpTitleAvailable;
+}
 export function buildA3DrawingPdfBuffer(
   raster: FlateRgbRaster,
   creationDate: string,
@@ -138,12 +147,13 @@ export function buildA3DrawingPdfBuffer(
     pdf.rect(r.xMm,r.yMm,r.widthMm,r.heightMm,r.fillRgb?'FD':'S');
   }
   if(vectorLabels.some(l=>l.font==='draft-jp')&&!installDraftJp(pdf))throw new Error('日本語フォント埋込に失敗しました。通常PDFをご利用ください。');
+  if(vectorLabels.some(l=>l.font==='draft-jp-title')&&!installDraftJpTitle(pdf))throw new Error('表題欄フォント埋込に失敗しました。通常PDFをご利用ください。');
   for(const label of vectorLabels){
-    pdf.setFont(label.font==='draft-jp'?'FloorplanDraftJP':'helvetica','normal');
+    pdf.setFont(label.font==='draft-jp'?'FloorplanDraftJP':label.font==='draft-jp-title'?'FloorplanDraftJPTitle':'helvetica','normal');
     pdf.setFontSize(label.fontSizePt);
     pdf.setTextColor(...label.rgb);
     if(label.angle===90){const advance=pdf.getTextWidth(label.text);pdf.text(label.text,label.xMm,label.yMm+advance/2,{align:'left',angle:90,baseline:'alphabetic'});}
-    else pdf.text(label.text,label.xMm,label.yMm,{align:'center',baseline:'alphabetic'});
+    else pdf.text(label.text,label.xMm,label.yMm,{align:label.align??'center',baseline:'alphabetic'});
   }
   return pdf.output('arraybuffer');
 }

@@ -1,11 +1,11 @@
 import type { SvgNode } from './svgCanvasRenderer';
-import { PLAN_SVG_PHYSICAL_SIZE, PLAN_SVG_SIZE, PLAN_STANDARD_SCALE_DENOMINATORS } from './planSvg';
+import { PLAN_SVG_FONT_FAMILY, PLAN_SVG_PHYSICAL_SIZE, PLAN_SVG_SIZE, PLAN_STANDARD_SCALE_DENOMINATORS } from './planSvg';
 
 export interface PdfDimensionLine {
   x1Mm: number; y1Mm: number; x2Mm: number; y2Mm: number;
   widthMm: number; rgb: [number, number, number];
 }
-export interface PdfScaleLabel { text:string; xMm:number; yMm:number; fontSizePt:number; rgb:[number,number,number]; font?:'draft-jp'; angle?:number; }
+export interface PdfScaleLabel { text:string; xMm:number; yMm:number; fontSizePt:number; rgb:[number,number,number]; font?:'draft-jp'|'draft-jp-title'; angle?:number; align?:'right'; }
 export interface PdfScaleRect { xMm:number; yMm:number; widthMm:number; heightMm:number; strokeWidthMm:number; fillRgb?:[number,number,number]; strokeRgb:[number,number,number]; }
 export interface PdfDimensionSplit { rasterRoot: SvgNode; vectorLines: PdfDimensionLine[]; vectorLabels: PdfScaleLabel[]; vectorRects: PdfScaleRect[]; }
 const expected: Record<string,number> = {
@@ -17,7 +17,7 @@ const allowed=(a:Record<string,string>,keys:string[])=>Object.keys(a).every(k=>k
 const finite=(value:string|undefined)=>value!==undefined&&value.trim()!==''&&Number.isFinite(Number(value));
 /** Split only a verified exact known rectangular straight, opaque A3 dimension
  * group. Never draw paths on top of an already-rasterized dimension group. */
-export function splitOverallDimensionsForPdf(root:SvgNode,enableJapaneseLabels=false):PdfDimensionSplit|null {
+export function splitOverallDimensionsForPdf(root:SvgNode,enableJapaneseLabels=false,enableTitleContract=false):PdfDimensionSplit|null {
   const a=root.attributes;
   if(root.name!=='svg'||a.width!=='420mm'||a.height!=='297mm'||a.viewBox!=='0 0 1400 990'||a.transform!==undefined||a.style!==undefined||a.opacity!==undefined||a['data-scale-mode']!=='jis')return null;
   const groups=root.children.filter(n=>n.name==='g'&&n.attributes['data-role']==='overall-dimensions');
@@ -81,7 +81,13 @@ export function splitOverallDimensionsForPdf(root:SvgNode,enableJapaneseLabels=f
     }
   }
   const frame=splitTitleBlockFrame(result.rasterRoot);
-  if(frame){result.rasterRoot=frame.rasterRoot;result.vectorRects.push(frame.rect);}
+  if(frame){
+    result.rasterRoot=frame.rasterRoot;result.vectorRects.push(frame.rect);
+    if(enableTitleContract){
+      const title=splitTitleBlockContract(result.rasterRoot);
+      if(title){result.rasterRoot=title.rasterRoot;result.vectorLabels.push(title.label);}
+    }
+  }
   return {...result,vectorLines};
 }
 
@@ -122,6 +128,56 @@ function splitTitleBlockFrame(root:SvgNode):{rasterRoot:SvgNode;rect:PdfScaleRec
     if(n.name!=='rect'||n.children.length||!allowed(b,['data-print-zone-kind','data-print-zone-swatch','x','y','width','height','fill','fill-opacity','stroke'])||b['data-print-zone-swatch']!=='footer'||b.width!=='18'||b.height!=='18'||b.fill===undefined||b['fill-opacity']!=='0.7'||b.stroke!=='#4c5a52'||![b.x,b.y].every(finite)||!inside(Number(b.x)-.5,Number(b.y)-.5,Number(b.x)+18.5,Number(b.y)+18.5))return null;
   }
   return {rasterRoot:{...root,children:root.children.map(n=>n===frame?{...n,attributes:{...a,stroke:'none'}}:n)},rect:{xMm:21,yMm:257.4,widthMm:378,heightMm:36.6,strokeWidthMm:.48,strokeRgb:[57,67,74]}};
+}
+
+/** The opaque frame and complete following tail have already passed the
+ * conservative frame gate. Promote only the fixed right-aligned contract
+ * line when its complete semantic content and separate ink lane are known. */
+function splitTitleBlockContract(root:SvgNode):{rasterRoot:SvgNode;label:PdfScaleLabel}|null {
+  if(root.attributes['font-family']!==PLAN_SVG_FONT_FAMILY||
+    Object.keys(root.attributes).some(k=>!k.startsWith('data-')&&!['xmlns','width','height','viewBox','font-family'].includes(k)))return null;
+  const number=root.attributes['data-drawing-number']??'', denom=root.attributes['data-scale-denominator']??'';
+  if(!/^FP-\d{2,}$/.test(number)||!PLAN_STANDARD_SCALE_DENOMINATORS.some(n=>String(n)===denom)||
+    root.attributes['data-scale-label']!==`1:${denom}`||root.attributes['data-dimension-unit']!=='mm')return null;
+  const frame=root.children.find(n=>n.attributes['data-role']==='title-block');
+  if(!frame||frame.attributes.stroke!=='none')return null;
+  const tail=root.children.slice(root.children.indexOf(frame)+1);
+  const matches=root.children.filter(n=>n.attributes['data-role']==='title-block-drawing-contract');
+  const title=matches[0];
+  if(matches.length!==1||!title||tail.length!==7||tail[3]!==title||title.name!=='text')return null;
+  const a=title.attributes;
+  if(!allowed(a,['data-role','x','y','text-anchor','font-size','fill'])||a.x!=='1310'||a.y!=='892'||
+    a['text-anchor']!=='end'||a['font-size']!=='14'||a.fill!=='#4f5d57')return null;
+  const parts=[['drawing-title','図名 平面図'],['',' · '],['drawing-number',`図番 ${number}`],['',' · '],['drawing-scale',`尺度 1:${denom}`],['',' · '],['drawing-unit','単位 mm']];
+  if(title.children.length!==parts.length||!parts.every(([role,text],i)=>{
+    const n=title.children[i]!;
+    return n.name==='tspan'&&Object.keys(n.attributes).length===(role?1:0)&&
+      (!role||n.attributes['data-role']===role)&&n.children.length===1&&n.children[0]!.name==='#text'&&n.children[0]!.text===text;
+  }))return null;
+  const content=parts.map(([,text])=>text).join('');
+  // Bound both fonts at 1.2 em per code point plus side bearing, with ascent/
+  // descent margins. Unknown layouts and touching lanes stay entirely raster.
+  type Ink={l:number;t:number;r:number;b:number};
+  const bounds=(n:SvgNode,size:number,text:string):Ink=>{
+    const x=Number(n.attributes.x),y=Number(n.attributes.y),width=Array.from(text).length*size*1.2+size*.1;
+    return {l:n.attributes['text-anchor']==='end'?x-width:x-2,t:y-size*1.1,r:n.attributes['text-anchor']==='end'?x+2:x+width,b:y+size*.3};
+  };
+  const ink=bounds(title,14,content);
+  const separated=(other:Ink)=>other.r+2<=ink.l||ink.r+2<=other.l||other.b+2<=ink.t||ink.b+2<=other.t;
+  if(ink.l<75||ink.t<863||ink.r>1325||ink.b>975)return null;
+  for(const n of tail.slice(0,6)){
+    if(n===title)continue;
+    const words=n.children.flatMap(c=>c.name==='#text'?[c.text]:c.children.map(k=>k.text)).join('');
+    if(!separated(bounds(n,Number(n.attributes['font-size']),words)))return null;
+  }
+  for(const n of tail[6]!.children){
+    const b=n.attributes;
+    const other=n.name==='text'?bounds(n,Number(n.attributes['font-size']??'14'),n.children.flatMap(c=>c.name==='#text'?[c.text]:c.children.map(k=>k.text)).join('')):
+      {l:Number(b.x)-.5,t:Number(b.y)-.5,r:Number(b.x)+18.5,b:Number(b.y)+18.5};
+    if(!separated(other))return null;
+  }
+  const sx=PLAN_SVG_PHYSICAL_SIZE.widthMm/PLAN_SVG_SIZE.width,sy=PLAN_SVG_PHYSICAL_SIZE.heightMm/PLAN_SVG_SIZE.height;
+  return {rasterRoot:{...root,children:root.children.filter(n=>n!==title)},label:{text:content,xMm:1310*sx,yMm:892*sy,fontSizePt:14*sx*72/25.4,rgb:[79,93,87],font:'draft-jp-title',align:'right'}};
 }
 
 /** The small ASCII scale-bar values can be represented exactly in native PDF text

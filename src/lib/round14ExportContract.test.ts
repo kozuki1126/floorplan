@@ -231,3 +231,47 @@ it('splits actual plan dimension strokes exactly once and emits native PDF paths
   const pt=72/25.4;
   strokes.forEach((m,i)=>{const line=split!.vectorLines[i]!;const expected=[line.x1Mm*pt,(297-line.y1Mm)*pt,line.x2Mm*pt,(297-line.y2Mm)*pt];expected.forEach((n,j)=>expect(Number(m[j+1])).toBeCloseTo(n,2));});
 });
+
+it('promotes only the exact nonoverlapping title contract when its dedicated font is available',()=>{
+  const doc=parseDocument(round14FixtureJson)!;
+  doc.project.name='検証店';
+  const root=parseSvg(buildPlanSvg(doc,{levelId:'level_ground',drawingScaleMode:'jis'}));
+  const snapshot=JSON.stringify(root),base=splitOverallDimensionsForPdf(root,true)!;
+  const result=splitOverallDimensionsForPdf(root,true,true)!;
+  const title=root.children.find(n=>n.attributes['data-role']==='title-block-drawing-contract')!;
+  const originalFrame=root.children.find(n=>n.attributes['data-role']==='title-block')!;
+  expect(result.vectorLabels.slice(0,-1)).toEqual(base.vectorLabels);
+  const label=result.vectorLabels.at(-1)!;
+  expect(label).toMatchObject({text:`図名 平面図 · 図番 FP-01 · 尺度 ${root.attributes['data-scale-label']} · 単位 mm`,rgb:[79,93,87],font:'draft-jp-title',align:'right'});
+  expect(label.xMm).toBeCloseTo(393,8);expect(label.yMm).toBeCloseTo(267.6,8);expect(label.fontSizePt).toBeCloseTo(14*.3*72/25.4,8);
+  expect(result.vectorLines).toEqual(base.vectorLines);
+  expect(result.vectorRects).toEqual(base.vectorRects);
+  expect(base.rasterRoot.children).toContain(title);
+  expect(result.rasterRoot.children).toEqual(base.rasterRoot.children.filter(n=>n!==title));
+  expect(JSON.stringify(root)).toBe(snapshot);
+  const replace=(old:typeof title,node:typeof title)=>({...root,children:root.children.map(n=>n===old?node:n)});
+  const left=root.children[root.children.indexOf(originalFrame)+1]!;
+  const legend=root.children.at(-1)!;
+  const legendText=legend.children.find(n=>n.name==='text')!;
+  expect(legendText).toBeDefined();
+  const largeLegend={...legend,children:legend.children.map(n=>n===legendText?{...n,attributes:{...n.attributes,x:'1000',y:'914','font-size':'24'},children:[{...n.children[0]!,text:'店'}]}:n)};
+  const invalid=[
+    replace(legend,largeLegend),
+    replace(title,{...title,attributes:{...title.attributes,fill:'#000000'}}),
+    replace(title,{...title,attributes:{...title.attributes,x:'1309'}}),
+    replace(title,{...title,children:title.children.map((n,i)=>i===1?{...n,children:[{...n.children[0]!,text:' / '}]}:n)}),
+    replace(title,{...title,children:title.children.map((n,i)=>i===2?{...n,attributes:{...n.attributes,dx:'1'}}:n)}),
+    replace(left,{...left,children:[{...left.children[0]!,text:'店'.repeat(30)}]}),
+    {...root,attributes:{...root.attributes,'data-drawing-number':'FP-99'}},
+    {...root,attributes:{...root.attributes,'font-family':'unknown'}},
+    {...root,children:[...root.children,title]},
+  ];
+  for(const changed of invalid){
+    const fallback=splitOverallDimensionsForPdf(changed,true,true)!;
+    expect(fallback.vectorLabels.some(l=>l.font==='draft-jp-title')).toBe(false);
+    expect(fallback).toEqual(splitOverallDimensionsForPdf(changed,true));
+  }
+  const long={...doc,project:{...doc.project,name:'長い店名'.repeat(30)}};
+  const longRoot=parseSvg(buildPlanSvg(long,{levelId:'level_ground',drawingScaleMode:'jis'}));
+  expect(splitOverallDimensionsForPdf(longRoot,true,true)).toEqual(splitOverallDimensionsForPdf(longRoot,true));
+});
