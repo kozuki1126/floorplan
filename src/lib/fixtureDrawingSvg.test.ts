@@ -289,3 +289,13 @@ it('FOS single-sided official outer and shelf sizes; adjustable levels illustrat
   const c=parseSvg(buildEquipmentDrawingSvg(doc([control]),f.id));expect(metadata(c).reference).toBeNull();expect(find(c,'equipment-reference-lines')).toHaveLength(0);
  }
 });
+
+it('VEDBO white exact table only, rounded outline and splayed legs independently authored; old table generic',()=>{
+ const f:Fixture={...bs2,id:'vedbo',name:'VEDBO',kind:'table4',manufacturer:'IKEA',model:'VEDBO 104.174.56 white',assetPresetId:'ikea-vedbo-10417456-white',shapeKey:'dining-table-rounded-splayed',placementMode:'floor',width:1.6,depth:.95,height:.75,phase:'new'};
+ const d=doc([f]),before=JSON.stringify(d),root=parseSvg(buildEquipmentDrawingSvg(d,f.id)),m=metadata(root);
+ expect(m.scaleDenominator).toBe(20);expect(m.registeredDimensionsMm).toEqual({width:1600,depth:950,height:750});expect(m.manufacturerNominalDetailsMm.explicitSeats).toBe(0);expect(m.manufacturerNominalDetailsMm.chairsIncluded).toBe(false);expect(m.topSupport).toBe(false);expect(m.reference.nearSha256).toMatch(/^6b92a0dd/);expect(m.reference.modelReferenceMm.roundedTopProjectionRadiusApproxMm).toBe(117);
+ expect(find(root,'equipment-reference-vedbo-rounded-top')).toHaveLength(1);expect(find(root,'equipment-reference-vedbo-splayed-leg')).toHaveLength(16);expect(JSON.stringify(d)).toBe(before);
+ for(const control of [{...f,assetPresetId:'ikea-vedbo-table',model:'VEDBO 160×95×75',shapeKey:'table-light' as const},{...f,height:.76},{...f,placementMode:'wall' as const},{...f,fixtureTypeId:'unknown'}]){
+  const c=parseSvg(buildEquipmentDrawingSvg(doc([control]),f.id));expect(metadata(c).reference).toBeNull();expect(find(c,'equipment-reference-lines')).toHaveLength(0);
+ }
+});

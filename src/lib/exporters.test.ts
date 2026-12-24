@@ -1564,3 +1564,14 @@ it('FOS single-sided outer/shelf reference and no support crossformat; old gener
  const svg=await (await svgBlob(d)).text();expect(svg).toContain('data-fos-reference-status="valid"');expect(svg).toContain('data-fos-reference-status="needs-review"');
  const raw=await dxfBlob(d).text();expect(raw).toContain('FOS_BASE_W_MM=880');expect(raw).toContain('FOS_UPPER_D_MM=360');expect(raw).toContain('FOS_SHELF_HEIGHTS=ILLUSTRATIVE');expect(raw).toContain('FOS_TOP_SUPPORT=NONE');expect(JSON.stringify(d)).toBe(before);
 });
+
+it('VEDBO exact table only/0 chairs, rounded visual approximation and no top support crossformat',async()=>{
+ const d=makeDocument(createDefaultProject('retail'),[],[],[]),level=d.levels[0]!;
+ const f:Fixture={id:'vedbo',name:'VEDBO',kind:'table4',manufacturer:'IKEA',model:'VEDBO 104.174.56 white',assetPresetId:'ikea-vedbo-10417456-white',shapeKey:'dining-table-rounded-splayed',levelId:level.id,x:1,y:1,width:1.6,depth:.95,height:.75,rotation:0,color:'#888',locked:false,placementMode:'floor'};
+ d.fixtures=[f,{...f,id:'edited',height:.76,x:3},{...f,id:'legacy',assetPresetId:'ikea-vedbo-table',model:'VEDBO 160×95×75',shapeKey:'table-light',x:5}];const before=JSON.stringify(d);const a=equipmentScheduleEntries(d);
+ expect(a[0]!.lines[5]).toContain('テーブル単体・椅子なし（明示座席0）・天板支持未検証');expect(a[1]!.mountNeedsReview).toBe(true);expect(a[2]!.lines[5]).toBe('床置き');
+ const csv=(await fixturesCsvBlob(d).text()).replace(/^\uFEFF/,'').split('\r\n').map(l=>l.split(','));const i=(name:string)=>csv[0]!.indexOf(name);
+ expect(csv[1]![i('XY位置基準')]).toContain('明示座席0');expect(csv[2]![i('XY位置基準')]).toContain('要確認');expect(csv[3]![i('XY位置基準')]).not.toContain('VEDBO');
+ const svg=await (await svgBlob(d)).text();expect(svg).toContain('data-vedbo-reference-status="valid"');expect(svg).toContain('data-vedbo-reference-status="needs-review"');
+ const raw=await dxfBlob(d).text();expect(raw).toContain('VEDBO_EXPLICIT_SEATS=0');expect(raw).toContain('VEDBO_TOP_SUPPORT=NONE');expect(JSON.stringify(d)).toBe(before);
+});

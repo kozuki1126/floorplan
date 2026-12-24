@@ -1,0 +1,139 @@
+{
+  "assetId": "ikea-vedbo-10417456-white",
+  "revision": "0.1.1",
+  "manufacturer": "IKEA",
+  "model": "VEDBO 104.174.56 white",
+  "shapeProposal": "dining-table-rounded-splayed",
+  "dimensionsMm": {
+    "width": 1600,
+    "depth": 950,
+    "height": 750
+  },
+  "qaTargets": {
+    "lodTriangles": {
+      "near": 12000,
+      "mid": 3000,
+      "far": 500
+    }
+  },
+  "fidelity": {
+    "appearance": "Independent approximate depiction of white matte rounded tabletop and tapered outward solid birch legs and rails; component dimensions not certified"
+  },
+  "placement": {
+    "mode": "floor",
+    "supportSurface": false
+  },
+  "sources": [
+    "https://www.ikea.com/cz/cs/files/pdf/14/a2/14a2b8af/dining_bg_23jul_cz_no-prices.pdf#page=47",
+    "https://www.ikea.com/jp/ja/campaigns/dining-table-sizes-pub57048490/",
+    "https://www.ikea.com/de/de/assembly_instructions/vedbo-esstisch-weiss__AA-2139435-4-2.pdf",
+    "https://www.ikea.com/cn/en/p/vedbo-dining-table-white-90417457/",
+    "https://www.ikea.com/at/de/files/pdf/84/45/844585bf/tische.pdf#page=4"
+  ],
+  "limits": [
+    "Same-family official photo 90417457 used for general silhouette, exact white SKU 10417456 in European official buying guide",
+    "No chairs, assembly hardware, load or safety certification. Tabletop upper support not certified."
+  ],
+  "additionalArchiveProofs": {
+    "source-facts.json": "2f01ba629d085cf5b0d8d26fd9927d5950deff843b450c64fac257a70c043729",
+    "validation.json": "424638ea12db0ae441d7094c6336760e2c9f7955e6882269377210bbb44e4fa8",
+    "strict-validation.json": "bec18571a62961705b9a13a16eedfddafb93f88a28b1aabe1b958763f63208f6",
+    "geometry-validation.json": "83196f23740caea29e3e3e7f57d82ce8862b46951e8aeb7834c7b1896aa61784",
+    "outer-plane-overlap.json": "a39637fb64949715e88861e2113e40a5b9f7d4cd976cc4c6e7653f560dac59c5",
+    "revision-ab-validation.json": "cd388074c89aba516e77742faf5ffc2b5943ec6dc1d53e265e066db81283f9c4",
+    "review-front-ab.jpg": "0032de6d3e2e9af666494529b489c36fad6566aad7f79dce4dca8e10f269a175",
+    "review-four.jpg": "d09846032e07c94acae57cb87ab30c26476bf3dfc86e0993b32828df95bb4cc5",
+    "visual-review.json": "964058116910e37105529c93c7058d08c5a53e8fc2be3c28bfe8a93b448b1131"
+  },
+  "presetManufacturer": "IKEA",
+  "catalogContract": {
+    "presetId": "ikea-vedbo-10417456-white",
+    "kind": "table4",
+    "category": "furniture",
+    "shapeKey": "dining-table-rounded-splayed",
+    "placementMode": "floor",
+    "exactModeledDimensionsMm": [
+      1600,
+      950,
+      750
+    ],
+    "tableOnly": true,
+    "chairsIncluded": false,
+    "explicitSeats": 0,
+    "individualComponentApproximate": true,
+    "ownSupport": false,
+    "upperSupport": false,
+    "legacyPresetId": "ikea-vedbo-table",
+    "legacyGenericEstimatedSeatsUnchanged": true
+  },
+  "sourceArchive": {
+    "path": "assets/pilots/ikea-vedbo-10417456-white-v0.1.1-candidate.zip",
+    "sha256": "4821e9cd667e3f616bd5922a0d4d536b929724261da0b02fb21f3c17b72e5262",
+    "revision": "0.1.1"
+  },
+  "runtimeEvidence": {
+    "snapshotIndexSha256": "f1b459c29de4b2fbf4af4cec03c1f0275e699ecdd1f270d31c2c61ef03f4eb47",
+    "sourceManifestBeforeAfterSha256": "eb502650eb34c0b0844d68a4cdbf0399c643cad9657e4dd712c94028a7d17b41",
+    "renderer": {
+      "environment": "VM software WebGL only, not physical GPU or optical/structural certification",
+      "isolatedNative": 1,
+      "farTriangles": 348,
+      "farDraws": 2,
+      "farBytes": 16100,
+      "fullNative": 12,
+      "fullTriangles": 4530,
+      "fullDraws": 41,
+      "fullBytes": 309208,
+      "invalidNative": 0,
+      "rawChecks": "33/33 (14 isolated +15 full +4 invalid)",
+      "raw": "Authenticated Near924/2 and Far348/2, exact W1600 D950 H750 scale1 and source bounds ±800/0–750/±475; 9 top rays, 4 rounded corners open, 4 feet and 9 under-table clear, no modeled chairs, metadata explicit0, no emission/light. Full12 allNear, SSU fractional exact. Old generic10draw historical actual D1152 vs authored D950 preserved; new invalid D800/H750.5/wrong identity exact one inert authors' envelope, no emission. JSON immutable. Original GLBs ISO a462e514002c94d5bc500a06cfc7e38ad0d028ea24705bba0424f87747784f50, full c747ecd70a34c0f6cf3c5172679993a8c2d0d23b776b8528fd0cfeb413c38eaa, invalid a71544ab2b888d520651c7fb7f9155dc873a5cce3993d9cfd991908d05f8334c.",
+      "limitations": "actual Far legs darker than birch source style, rounded top and thickness simplified, no wood grain; components independently approximated, no actual load or support/assembly certification, AAA not certified."
+    },
+    "ui": "29/29 actual errors0. Table-only actual0 seats (0 explicit/0 estimated), separate chair1→1 and2→2, +0.5 edited native mismatch still seat0; old generic estimated4, old+chair total4=1 explicit+3 estimated. Registered W1600 D950 H750, FL0–750, rounded R117 approximate, no chairs, support deny, invalid FL unknown, 320/390, Undo/reload, old unchanged. JSON invariant.",
+    "drawings": "A3 1:20 exact45 native paths/28 reference marks, W1600D950H750, native CAD four R117 approximate arcs and 16 illustrative splayed leg lines, old/edited24 generic; new exact and edited no bundled seats, explicit0, rectangular solid envelope plus dashed approximate rounded contour, no support. Six independent R12 CAD audit/fix0/resave exact, arch m audit0; A4/CSV/SVG/DXF and JSON exact. No formal JIS conformity.",
+    "evidenceSummary": "Final f1b459c2 actual ISO1/full12/invalid0 raw33/33; UI29/29 exact seat0 and separately placed chairs; A3 native45 and six CAD audit0; quiet124/2072/0 failure docs167/0; no phantom seats, old generic preserved",
+    "visualSummary": "Software WebGL actual and four-view studio, Far348/2; legs darker in runtime, material detail and rounded profile approximate, no physical GPU or AAA certification.",
+    "proofFiles": [
+      {
+        "path": "evidence/aaa-20261224-1835/vedbo-jis-a3-a4-pdf.zip",
+        "bytes": 346971,
+        "sha256": "a85254943534697e3177c730dc4ce5116de0de8c3ae351acc1928df670d2d42c"
+      },
+      {
+        "path": "evidence/aaa-20261224-1835/vedbo-jis-crossformat-actual.zip",
+        "bytes": 154057,
+        "sha256": "8478c5d415b49a931ec211cbcb6a0b9914a15ae27cc2e4fa8f9291c8f8f4fac6"
+      },
+      {
+        "path": "evidence/aaa-20261224-1835/vedbo-jis-native-pdf-exact.zip",
+        "bytes": 387572,
+        "sha256": "37f000659d74e89279ef47429467471795e3f6fcfcf7fcbbd854c2bb881c4d99"
+      },
+      {
+        "path": "evidence/aaa-20261224-1835/vedbo-jis-native-pdf-legacy.zip",
+        "bytes": 297856,
+        "sha256": "51db19b037b58d3c3d1af4874aed346c30440299b0761928a57a6728eac87e06"
+      },
+      {
+        "path": "evidence/aaa-20261224-1835/vedbo-jis-native-pdf-resized.zip",
+        "bytes": 309666,
+        "sha256": "886d0fb01f0fa18e53e3fb1989437a3b976cb04a2327e2c4670718112a6f66e9"
+      },
+      {
+        "path": "evidence/aaa-20261224-1835/vedbo-ui-final-actual.zip",
+        "bytes": 3011880,
+        "sha256": "e0f4ead32e77ba1df1fd2849eac6d63829fc7a7d3332f8858370edea63d94d40"
+      },
+      {
+        "path": "evidence/aaa-20261224-1835/vedbo-renderer-final-actual-compact.zip",
+        "bytes": 343295,
+        "sha256": "6f10323a35ac8148b9474e4949ee450f022f040e167e4a7d9ae8bf341264b2c2"
+      }
+    ],
+    "suiteLog": {
+      "path": "evidence/aaa-20261224-1835/full-suite-final.log",
+      "sha256": "1518deb46ef997e6fb76e8fd92a9a482e14f8396b53908ee3bc4412147da652b"
+    }
+  },
+  "release": "not released"
+}

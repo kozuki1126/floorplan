@@ -2086,3 +2086,10 @@ it('FOS single-sided base and two coincident upper projections, no support and n
  expect(svg).toContain('data-fos-reference-status="valid" data-fos-single-side="yes" data-fos-upper-shelf-count="2" data-fos-base-w-mm="880" data-fos-base-d-mm="410" data-fos-upper-w-mm="875" data-fos-upper-d-mm="360" data-fos-shelf-height-status="illustrative" data-fos-top-support="none"');expect(svg).toContain('fixture-fos-upper-shelves-reference" data-shelf-count="2"');expect(JSON.stringify(d)).toBe(before);
  const old=buildPlanSvg(floorplan({fixtures:[{...f,assetPresetId:'rakutana-fos-900-470-1500',manufacturer:'楽棚 / 店舗用什器',model:'FOS 片面H1500-W900',shapeKey:'shelf-gondola'}],zones:[]}));expect(old).not.toContain('fixture-fos-');expect(old).not.toContain('data-fos-reference-status');
 });
+
+it('VEDBO exact table-only rounded projected outline, zero seat marks and no generic migration',()=>{
+ const f:Fixture={...fixture,id:'vedbo',name:'VEDBO',kind:'table4',manufacturer:'IKEA',model:'VEDBO 104.174.56 white',shapeKey:'dining-table-rounded-splayed',assetPresetId:'ikea-vedbo-10417456-white',placementMode:'floor',width:1.6,depth:.95,height:.75,x:1,y:1,rotation:0,phase:'new'};
+ const d=floorplan({fixtures:[f],zones:[]}),before=JSON.stringify(d),svg=buildPlanSvg(d);
+ expect(svg).toContain('data-vedbo-reference-status="valid" data-vedbo-table-only="yes" data-vedbo-explicit-seats="0" data-vedbo-top-support="none"');expect(svg).toContain('fixture-vedbo-rounded-top-reference');expect(svg).not.toContain('fixture-bundled-seat');expect(JSON.stringify(d)).toBe(before);
+ const old=buildPlanSvg(floorplan({fixtures:[{...f,assetPresetId:'ikea-vedbo-table',model:'VEDBO 160×95×75',shapeKey:'table-light'}],zones:[]}));expect(old).not.toContain('fixture-vedbo-');expect(old).not.toContain('data-vedbo-reference-status');
+});

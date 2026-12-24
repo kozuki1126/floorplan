@@ -399,6 +399,7 @@ export type FixtureShapeKey =
   | 'aircon-wall-closed-rounded'
   | 'aircon-wall-dual-side-pods'
   | 'table-light'
+  | 'dining-table-rounded-splayed'
   | 'washbasin-vessel'
   | 'toilet-tankless-closed'
   | 'chair-counter-high'

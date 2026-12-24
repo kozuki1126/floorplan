@@ -208,3 +208,7 @@ it('FRBC121EB nominal closed separate from older generic and 12-stage source fac
 it('FOS shelf shows exact outer and shelf dimensions but adjustable height reference, old generic distinct',()=>{
  const old=catalogModelAvailability('rakutana-fos-900-470-1500'),fresh=catalogModelAvailability('rakudana-fos-900-470-1500-single-2shelf');expect(old.label).toContain('旧型番参照');expect(fresh.label).toContain('参考棚高');expect(fresh.detail).toContain('900×470×1500mm');expect(fresh.detail).toContain('875×360mm×2');expect(fresh.detail).toContain('独自参考姿勢');expect(fresh.detail).toContain('施工未認証');
 });
+
+it('VEDBO white table-only catalog has no chairs, no support and separate generic estimate',()=>{
+ const old=catalogModelAvailability('ikea-vedbo-table'),fresh=catalogModelAvailability('ikea-vedbo-10417456-white');expect(old.label).toContain('旧型番参照');expect(fresh.label).toContain('椅子なし');expect(fresh.detail).toContain('1600×950×750mm');expect(fresh.detail).toContain('明示席0');expect(fresh.detail).toContain('載置支持');expect(fresh.detail).toContain('施工未認証');
+});

@@ -68,8 +68,11 @@ export const FIXTURE_PALETTE: FixtureKind[] = [
 
 /** This exact retail SKU is the table alone: the nominal 4-person description is not supplied chairs.
  * Legacy generic table kinds and aliases retain their planning capacity. */
-export function isTableOnlyFixture(fixture: Pick<Fixture, 'kind' | 'assetPresetId'>): boolean {
-  return (fixture.kind === 'table2' || fixture.kind === 'table4') && fixture.assetPresetId === 'ikea-sandsberg-09420394-black';
+export function isTableOnlyFixture(fixture: Pick<Fixture, 'kind' | 'assetPresetId' | 'shapeKey'>): boolean {
+  // Dedicated VEDBO body contains no chairs. Even a mismatched role must
+  // not manufacture estimated seats from a static table-only footprint.
+  return fixture.assetPresetId === 'ikea-vedbo-10417456-white' || fixture.shapeKey === 'dining-table-rounded-splayed'
+    ||((fixture.kind === 'table2' || fixture.kind === 'table4') && fixture.assetPresetId === 'ikea-sandsberg-09420394-black');
 }
 
 export function fixtureKindLabel(kind: FixtureKind): string {

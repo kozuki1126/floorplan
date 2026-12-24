@@ -9440,3 +9440,48 @@ describe('FOS exact single-sided two shelf floor native admission',()=>{
   const old:Fixture={...fixture,assetPresetId:'rakutana-fos-900-470-1500',shapeKey:'shelf-gondola',manufacturer:'楽棚 / 店舗用什器',model:'FOS 片面H1500-W900'};expect(fastBuiltinFixtureImportRequests([old],[type()],[near()],'active')).toHaveLength(0);
  });
 });
+
+describe('VEDBO exact table-only rounded splayed floor native admission',()=>{
+ const preset='ikea-vedbo-10417456-white',project=createDefaultProject('retail'),levels:Level[]=[{id:'active',name:'Upper',elevation:4,height:3.2,locked:false}];
+ const fixture:Fixture={...createFixture('table4',1,1,'active'),id:'vedbo',name:'vedbo',x:1,y:1,width:1.6,depth:.95,height:.75,rotation:0,placementMode:'floor',assetPresetId:preset,shapeKey:'dining-table-rounded-splayed',manufacturer:'IKEA',model:'VEDBO 104.174.56 white',fixtureTypeId:'vedbo-type'};
+ const near=()=>builtinAssetForPreset(preset,'near','0.1.1')!;
+ const type=():FixtureTypeDefinition=>({id:'vedbo-type',name:'VEDBO table only',width:1.6,depth:.95,height:.75,assetModelId:near().id,frontClearance:0,sideClearance:0,utilities:[]});
+ const bad:Partial<Fixture>[]=[{assetPresetId:'ikea-vedbo-table'},{shapeKey:'table-light'},{manufacturer:'other'},{model:'spoof'},{kind:'custom'},{height:.7505},{depth:.800},{width:1.601},{placementMode:undefined},{placementMode:'surface'},{supportFixtureId:'fake'},{hostWallId:'fake'},{hostWallSide:1},{phase:'demolish'},{levelId:'other'}];
+ it('table-only exact proxy rounded corner and four open leg spaces',()=>{
+  expect(fastBuiltinFixtureImportRequests([fixture],[type()],[near()],'active')[0]?.asset?.storageKey).toBe(builtinAssetForPreset(preset,'far','0.1.1')?.storageKey);
+  for(const patch of bad)expect(fastBuiltinFixtureImportRequests([{...fixture,...patch}],[type()],[near()],'active')).toEqual([]);
+  const batch=createFastFixtureBatch([fixture],project),mesh=batch.getObjectByName('Fixture_FastBatch_Bodies_dining-table-rounded-splayed') as THREE.InstancedMesh;
+  expect(mesh.count).toBe(1);for(let i=0;i<3;i++){expect(mesh.geometry.boundingBox!.min.getComponent(i)).toBeCloseTo(-.5,5);expect(mesh.geometry.boundingBox!.max.getComponent(i)).toBeCloseTo(.5,5);}
+  const local=new THREE.Mesh(mesh.geometry,new THREE.MeshBasicMaterial({side:THREE.DoubleSide}));local.updateMatrixWorld(true);
+  expect(batch.getObjectByName('Fixture_FastBatch_Bodies_table4')).toBeUndefined();
+  const top=(x:number,z:number)=>new THREE.Raycaster(new THREE.Vector3(x,1,z),new THREE.Vector3(0,-1,0)).intersectObject(local)[0];
+  expect(top(0,0).point.y).toBeCloseTo(.5,5);expect(top(.5,.5)).toBeUndefined();
+  expect(new THREE.Raycaster(new THREE.Vector3(0,0,-1),new THREE.Vector3(0,0,1)).intersectObject(local)).toHaveLength(0);
+  const badBatch=createFastFixtureBatch([{...fixture,height:.7505}],project);expect(badBatch.getObjectByName('Fixture_FastBatch_Bodies_dining-table-rounded-splayed')).toBeUndefined();expect(badBatch.getObjectByName('Fixture_FastBatch_Bodies_table4')).toBeUndefined();disposeTree(badBatch);
+  local.material.dispose();disposeTree(batch);
+ });
+ it('authenticates original Near/Far exact two opaque static roles and dimensions; retained invalid rejects',async()=>{
+  for(const [lod,tri,bytes,sha]of [['near',924,35304,'6b92a0dd95dab497c407939d0e8f1be61073c2ba028edf07f706c11f790f85c3'],['far',348,16100,'f1f8c15dc8e049047420d0e6dc54dbaf397f324c8f86a16a01d3028b46357330']]as const){
+   const asset=builtinAssetForPreset(preset,lod,'0.1.1')!,buf=await(await getBuiltinAssetBlob(asset.storageKey))!.arrayBuffer();expect(buf.byteLength).toBe(bytes);expect((await authenticateVerifiedNativeAsset(buf))?.sha256).toBe(sha);
+   const source=await parseImportedGltfBuffer(buf);
+   for(const patch of bad)expect(()=>createImportedFixtureRoot(source,{...fixture,...patch},type(),asset,project,levels,[{...fixture,...patch}],[])).toThrow('VEDBO');
+   const imported=createImportedFixtureRoot(source,fixture,type(),asset,project,levels,[fixture],[]);
+   expect(imported.userData).toMatchObject({importedAssetDimensionScope:'nominal-table-only-rounded-splayed-reference',importedAssetSeatCountReference:0,importedAssetSupportLoadStatus:'unverified',importedAssetWorldBaseElevationMm:4000,importedAssetUniformScaleMicrounits:1000000,importedAssetRenderedTriangleCount:tri,importedAssetFittedSizeMm:{width:1600,depth:950,height:750}});
+   const world=new THREE.Box3().setFromObject(imported);expect(world.min.y).toBeCloseTo(4,6);expect(world.max.y).toBeCloseTo(4.75,6);
+   const meshes:THREE.Mesh[]=[];imported.traverse(o=>{expect(o).not.toBeInstanceOf(THREE.Light);if(o instanceof THREE.Mesh)meshes.push(o);});expect(meshes).toHaveLength(2);
+   if(lod==='far'){const m=meshes[0].material as THREE.MeshStandardMaterial;m.emissive.setRGB(.1,.1,.1);expect(()=>prepareFastBuiltinPreview(imported)).toThrow('VEDBO exact opaque');m.emissive.setRGB(0,0,0);prepareFastBuiltinPreview(imported);expect(imported.userData).toMatchObject({fastBuiltinDraws:2,fastBuiltinRenderTriangles:348,fastBuiltinTransparentMeshes:0});for(const x of meshes){expect(x.material).toBeInstanceOf(THREE.MeshLambertMaterial);expect((x.material as THREE.MeshLambertMaterial).emissive.getHex()).toBe(0);}}
+   else{const modelRoot=new THREE.Group(),level=levelRoot('active',4),proxy=new THREE.Group();proxy.name='Fixture_Proxy_vedbo';proxy.userData={selectableType:'fixture',selectableId:fixture.id};proxy.add(new THREE.Mesh(new THREE.BoxGeometry(1.6,.75,.95),new THREE.MeshBasicMaterial()));level.add(proxy);modelRoot.add(level,imported);
+    const moved={...fixture,x:1.5,rotation:30};expect(updateRetainedFixtureTransforms(modelRoot,[moved],project,levels,[])).toBe(true);expect(imported.rotation.y).toBeCloseTo(-Math.PI/6,6);
+    for(const patch of [{depth:.8},{model:'spoof'},{placementMode:'surface' as const},{supportFixtureId:'fake'}])expect(updateRetainedFixtureTransforms(modelRoot,[{...moved,...patch}],project,levels,[])).toBe(false);modelRoot.remove(imported);disposeTree(modelRoot);}
+   disposeTree(imported);disposeTree(source);
+  }
+ });
+ it('invalid dedicated VEDBO exact inert box, old generic remains native denied',()=>{
+  const policy=deriveRenderingPolicy({intent:'viewing',viewSettings:{...DEFAULT_VIEW_SETTINGS,template:'work',showShadows:false},fixtureCount:1,requestedLod:'detailed'});
+  for(const value of [{...fixture,height:.7505},{...fixture,depth:.8},{...fixture,model:'spoof'},{...fixture,assetPresetId:'other'},{...fixture,placementMode:'surface' as const}]){
+   const model=new THREE.Group(),helper=new THREE.Group();buildStackedStoreModel(model,helper,project,levels,'active',[],[value],[],[],[],[],DEFAULT_MATERIALS,policy.effectiveViewSettings,'detailed',1,()=>new THREE.MeshStandardMaterial({color:'#fff'}),policy);
+   const check=(root:THREE.Group)=>{const node=root.getObjectByName('Fixture_vedbo')!;const meshes:THREE.Mesh[]=[];node.traverse(o=>{expect(o).not.toBeInstanceOf(THREE.Light);if(o instanceof THREE.Mesh)meshes.push(o);});expect(meshes).toHaveLength(1);expect((meshes[0].material as THREE.MeshStandardMaterial).emissive.getHex()).toBe(0);const size=new THREE.Box3().setFromObject(node).getSize(new THREE.Vector3());expect(size.x).toBeCloseTo(value.width,6);expect(size.y).toBeCloseTo(value.height!,6);expect(size.z).toBeCloseTo(value.depth,6);};check(model);const staged=createGlbExportStaging(model,createLevelPresentationState());check(staged.root);staged.dispose();disposeTree(model);disposeTree(helper);
+  }
+  const old:Fixture={...fixture,assetPresetId:'ikea-vedbo-table',shapeKey:'table-light',manufacturer:'IKEA',model:'VEDBO 160×95×75'};expect(fastBuiltinFixtureImportRequests([old],[type()],[near()],'active')).toHaveLength(0);
+ });
+});

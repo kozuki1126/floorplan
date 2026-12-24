@@ -1731,3 +1731,9 @@ it('FOS two upper shelves share projection one outline with count2, base and upr
  const markup=renderEditor(false,{fixtures:[f],initialScale:150});expect(markup.match(/data-role="fixture-fos-base-reference"/g)).toHaveLength(1);expect(markup.match(/data-role="fixture-fos-upper-shelves-reference"/g)).toHaveLength(1);expect(markup).toContain('data-reference-count="2"');expect(markup.match(/data-role="fixture-fos-upright-reference"/g)).toHaveLength(2);expect(markup.match(/data-role="fixture-fos-back-reference"/g)).toHaveLength(1);
  const old={...f,assetPresetId:'rakutana-fos-900-470-1500',shapeKey:'shelf-gondola' as const};expect(renderEditor(false,{fixtures:[old],initialScale:150})).not.toContain('fixture-fos-base-reference');
 });
+
+it('VEDBO rounded reference shape on table-only symbol, no implicit chairs or old label migration',()=>{
+ const f:Fixture={...createFixture('table4',2,3),id:'vedbo',assetPresetId:'ikea-vedbo-10417456-white',shapeKey:'dining-table-rounded-splayed',width:1.6,depth:.95,height:.75,x:2,y:3,rotation:30,placementMode:'floor'};
+ const markup=renderEditor(false,{fixtures:[f],initialScale:150});expect(markup.match(/data-role="fixture-vedbo-rounded-top-reference"/g)).toHaveLength(1);expect(markup).toContain('independent-static-approximation');
+ const old={...f,assetPresetId:'ikea-vedbo-table',shapeKey:'table-light' as const};expect(renderEditor(false,{fixtures:[old],initialScale:150})).not.toContain('fixture-vedbo-rounded-top-reference');
+});

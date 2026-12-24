@@ -191,3 +191,10 @@ it('FOS native outer dimensions plus single-sided shelf projections, 42 paths; n
  const split=splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,f.id));expect(split.labels.map(v=>v.text)).toEqual(['W 900','H 1500','D 470']);expect(split.shapes.filter(x=>x.kind==='rect'&&x.strokeWidth===.45).map(x=>[x.w,x.h])).toEqual([[45,23.5],[45,75],[23.5,75]]);
  expect(split.shapes).toHaveLength(42);expect(splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,'legacy')).shapes).toHaveLength(24);
 });
+
+it('VEDBO native closed table-only outline, approximate radius as reference, true dimensions',()=>{
+ const f:Fixture={...fixture,id:'vedbo',name:'VEDBO',kind:'table4',manufacturer:'IKEA',model:'VEDBO 104.174.56 white',assetPresetId:'ikea-vedbo-10417456-white',shapeKey:'dining-table-rounded-splayed',width:1.6,depth:.95,height:.75,placementMode:'floor'};
+ const d=makeDocument(createDefaultProject('retail'),[],[f,{...f,id:'legacy',assetPresetId:'ikea-vedbo-table',model:'VEDBO 160×95×75',shapeKey:'table-light'}],[]);
+ const split=splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,f.id));expect(split.labels.map(v=>v.text)).toEqual(['W 1600','H 750','D 950']);expect(split.shapes.filter(x=>x.kind==='rect'&&x.strokeWidth===.45).map(x=>[x.w,x.h])).toEqual([[80,47.5],[80,37.5],[47.5,37.5]]);
+ expect(split.shapes).toHaveLength(45);expect(split.shapes.filter(x=>x.kind==='rect'&&x.rx===5.85)).toHaveLength(1);expect(splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,'legacy')).shapes).toHaveLength(24);
+});

@@ -1292,9 +1292,23 @@ export const FIXTURE_ASSET_PRESETS: FixtureAssetPreset[] = [
     sourceNote: 'IKEAサイズガイド 長さ89cm×幅80cm×高さ74cm',
   },
   {
+    id: 'ikea-vedbo-10417456-white',
+    category: 'furniture',
+    label: 'VEDBO 104.174.56 白（テーブル単体・椅子なし）',
+    manufacturer: 'IKEA',
+    model: 'VEDBO 104.174.56 white',
+    kind: 'table4',
+    widthMm: 1600,
+    depthMm: 950,
+    heightMm: 750,
+    color: '#e4e1d8',
+    sourceUrl: 'https://www.ikea.com/cz/cs/files/pdf/14/a2/14a2b8af/dining_bg_23jul_cz_no-prices.pdf#page=47',
+    sourceNote: 'IKEA公式購入ガイド白SKU104.174.56 公称1600×950×750mm。同型別地域SKU90417457の公式写真は外観参考のみ。白丸角天板・淡樺斜脚の独自近似、椅子なし/明示席0、載置支持対象外。丸角・脚・接合寸法・荷重・組立・施工未認証。',
+  },
+  {
     id: 'ikea-vedbo-table',
     category: 'furniture',
-    label: '4-6人用ダイニングテーブル',
+    label: '4-6人用ダイニングテーブル（旧汎用）',
     manufacturer: 'IKEA',
     model: 'VEDBO 160×95×75',
     kind: 'table4',
@@ -1415,6 +1429,7 @@ const ASSET_RENDER_PROFILES: Record<string, AssetRenderProfile> = {
   'ikea-billy-80-202': { shapeKey: 'bookcase-six-bay-anchoring-reference', placementMode: 'floor' },
   'ikea-norden-70422394-white-one-leaf': { shapeKey: 'table-light', placementMode: 'floor' },
   'ikea-norden-drop-leaf': { shapeKey: 'table-light', placementMode: 'floor' },
+  'ikea-vedbo-10417456-white': { shapeKey: 'dining-table-rounded-splayed', placementMode: 'floor' },
   'ikea-vedbo-table': { shapeKey: 'table-light', placementMode: 'floor' },
 };
 

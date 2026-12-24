@@ -192,3 +192,11 @@ it('FOS native model mm dimensions, base D410 and upper D360 distinct, levels il
  expect(extent(shapes(all,'equipment-reference-fos-base','top')).h).toBe(410);expect(extent(shapes(all,'equipment-reference-fos-upper-shelf','top')).h).toBe(360);expect(raw).toContain('FOS_SHELF_HEIGHTS=ILLUSTRATIVE');expect(raw).toContain('FOS_TOP_SUPPORT=NONE');
  expect(entities(buildEquipmentDrawingDxf(d,'legacy')).filter(e=>v(e,8)?.startsWith('EQ_REF_'))).toHaveLength(0);expect(JSON.stringify(d)).toBe(before);
 });
+
+it('VEDBO native model mm nominal shape, approximate rounded contour arcs and no included chairs',()=>{
+ const f:Fixture={...bs2,id:'vedbo',name:'VEDBO',kind:'table4',manufacturer:'IKEA',model:'VEDBO 104.174.56 white',assetPresetId:'ikea-vedbo-10417456-white',shapeKey:'dining-table-rounded-splayed',width:1.6,depth:.95,height:.75,placementMode:'floor'};
+ const d=make([f,{...f,id:'legacy',assetPresetId:'ikea-vedbo-table',model:'VEDBO 160×95×75',shapeKey:'table-light'}]),before=JSON.stringify(d),raw=buildEquipmentDrawingDxf(d,f.id),all=entities(raw);
+ expect(extent(all.filter(e=>layer(e,'EQ_ENV_FRONT')))).toEqual({x:0,y:0,w:1600,h:750});expect(extent(all.filter(e=>layer(e,'EQ_ENV_TOP'))).h).toBe(950);
+ expect(shapes(all,'equipment-reference-vedbo-rounded-top','top')).toHaveLength(8);expect(shapes(all,'equipment-reference-vedbo-splayed-leg','front')).toHaveLength(8);expect(raw).toContain('VEDBO_EXPLICIT_SEATS=0');expect(raw).toContain('VEDBO_TOP_SUPPORT=NONE');
+ expect(entities(buildEquipmentDrawingDxf(d,'legacy')).filter(e=>v(e,8)?.startsWith('EQ_REF_'))).toHaveLength(0);expect(JSON.stringify(d)).toBe(before);
+});

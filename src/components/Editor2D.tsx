@@ -3,6 +3,7 @@ import { fixturePlacementMode, coldWorktableDeckOverlay, isMgtxNominalReference 
 import { orderedPlanFixtures } from '../lib/fixturePlanPaintOrder';
 import { planFixtureOverlapCandidates, type FixtureOverlapRelation } from '../lib/fixtureOverlapSelection';
 import { lateralShowcasePlanMarks } from '../lib/lateralShowcasePlanSymbol';
+import { vedboPlanMarks } from '../lib/vedboPlanSymbol';
 import { fosSinglePlanMarks } from '../lib/fosSinglePlanSymbol';
 import { frbcClosedPlanMarks } from '../lib/frbcClosedPlanSymbol';
 import { bsm126rPlanMarks } from '../lib/bsm126rPlanSymbol';
@@ -4071,6 +4072,12 @@ function FixturePlanSymbol({ fixture, scale }: { fixture: Fixture; scale: number
     </g>;
   }
 
+  if(symbol==='dining-table-rounded-splayed'&&fixture.assetPresetId==='ikea-vedbo-10417456-white'){
+    const {top}=vedboPlanMarks(cx,cy,width,depth);
+    return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
+      <rect data-role="fixture-vedbo-rounded-top-reference" data-reference-kind="independent-static-approximation" {...top} strokeDasharray={`${3/scale} ${2/scale}`}/>
+    </g>;
+  }
   if (isTableOnlyFixture(fixture)) {
     return <g pointerEvents="none" aria-hidden="true" opacity={0.72} {...shared}>
       <rect x={x + inset} y={y + inset} width={width - inset * 2} height={depth - inset * 2} rx={1 / scale} />
