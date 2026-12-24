@@ -2021,3 +2021,12 @@ it('MGTX nominal plan keeps rear guard, asymmetric rotated-native visual rings a
  expect(svg).toContain('data-reference-depth-mm="20" data-reference-kind="nominal-fixed-backguard"');expect(svg).toContain('data-actual-front-projection-status="unverified"');expect(svg).toContain('data-mgtx-work-height-mm="800"');expect(JSON.stringify(d)).toBe(before);
  const old=buildPlanSvg(floorplan({fixtures:[{...f,assetPresetId:'maruzen-mgtx126e',shapeKey:'stove-range'}],zones:[]}));expect(old).not.toContain('fixture-mgtx-backguard');expect(old).not.toContain('data-actual-front-projection-status');
 });
+
+it('QT30H fixed18 plan shows independent aperture projection only for exact new identity; old generic unchanged',()=>{
+ const f:Fixture={...fixture,id:'qt30h',name:'QT-30H',kind:'register',manufacturer:'東芝テック',model:'WILLPOS-Touch QT-30H 12.1型',shapeKey:'pos-flat-12-fixed18' as Fixture['shapeKey'],assetPresetId:'toshibatec-qt30h-12-black-18deg',placementMode:'surface',width:.295,depth:.265,height:.142,x:1,y:1,rotation:30,phase:'new'};
+ const d=floorplan({fixtures:[f],zones:[]}),before=JSON.stringify(d),svg=buildPlanSvg(d);
+ const get=(role:string)=>svg.match(new RegExp(`<[^>]+data-role="${role}"[^>]*>`))?.[0]??'',n=(t:string,k:string)=>Number(t.match(new RegExp(` ${k}="([^"]+)"`))?.[1]),scale=Number(svg.match(/data-scale-svg-units-per-meter="([^"]+)"/)?.[1]);
+ const screen=get('fixture-qt30h-screen-reference');expect(n(screen,'width')*1000/scale).toBeCloseTo(245.872,4);expect(n(screen,'height')*1000/scale).toBeCloseTo(175.37862583,4);
+ expect(screen).toContain('data-reference-tilt-deg="18"');expect(svg).toContain('data-qt30h-reference-status="valid" data-qt30h-fixed-tilt-deg="18"');expect(JSON.stringify(d)).toBe(before);
+ for(const old of [{...f,assetPresetId:'toshibatec-qt30h-12'},{...f,shapeKey:'pos-flat' as Fixture['shapeKey']}])expect(buildPlanSvg(floorplan({fixtures:[old],zones:[]}))).not.toContain('fixture-qt30h-screen-reference');
+});

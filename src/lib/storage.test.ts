@@ -931,3 +931,16 @@ it('MGTX nominal B/G H1000 reference remains distinct from old E H800 with inval
  expect(restored.fixtures[1]).toMatchObject({assetPresetId:old.assetPresetId,shapeKey:old.shapeKey,height:.8,x:old.x,y:old.y});
  const bad=parseDocument(JSON.stringify({...doc,fixtures:[{...f,placementMode:'surface',supportFixtureId:table.id},old,table]}))!;expect(bad.fixtures[0].supportFixtureId).toBeUndefined();expect(bad.fixtures[0]).toMatchObject({x:f.x,y:f.y,height:1,placementMode:'surface'});
 });
+
+it('QT30H exact static black fixed18 shape keeps authored support pose and legacy generic unchanged across storage',()=>{
+ const support={...createFixture('counter',2,2),id:'support',width:1.5,depth:1.5,height:.85,x:0,y:0};
+ const fixture={...createFixture('register',.6,.6),id:'qt',assetPresetId:'toshibatec-qt30h-12-black-18deg',shapeKey:'pos-flat-12-fixed18' as const,placementMode:'surface' as const,width:.295,depth:.265,height:.142,x:.4,y:.4,rotation:30,supportFixtureId:support.id,manufacturer:'東芝テック',model:'WILLPOS-Touch QT-30H 12.1型'};
+ const old={...fixture,id:'old',assetPresetId:'toshibatec-qt30h-12',shapeKey:'pos-flat' as const,x:.9,y:.9};
+ const doc=makeDocument(createDefaultProject('retail'),[],[support,fixture,old],[]);
+ const restored=parseDocument(JSON.stringify(doc))!;
+ expect(restored.fixtures[1]).toMatchObject({assetPresetId:fixture.assetPresetId,shapeKey:fixture.shapeKey,x:.4,y:.4,width:.295,depth:.265,height:.142,rotation:30,supportFixtureId:support.id});
+ expect(restored.fixtures[2]).toMatchObject({assetPresetId:old.assetPresetId,shapeKey:old.shapeKey,x:old.x,y:old.y,name:old.name});
+ const invalid=parseDocument(JSON.stringify({...doc,fixtures:[support,{...fixture,x:4},old]}))!;
+ expect(invalid.fixtures[1]).toMatchObject({x:4,y:.4,width:.295,depth:.265,height:.142,rotation:30});expect(invalid.fixtures[1].supportFixtureId).toBeUndefined();
+});
+

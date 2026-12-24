@@ -218,3 +218,14 @@ it('MGTX nominal model matching never claims occupied envelope, visible exact ca
  expect(inspectFixtureModelReference({...f,depth:.6005},state)).toMatchObject({referenceConditionsMatch:false,dimensionStatus:'mismatch'});
  expect(inspectFixtureModelReference({...f,model:'MGTX-126E'},state)).toMatchObject({referenceConditionsMatch:false,shapeStatus:'mismatch'});
 });
+
+it('QT30H geometric support remains distinct from exact fixed18 model conditions',()=>{
+ const {f,state}=setup('toshibatec-qt30h-12-black-18deg');
+ const supported={...f,supportFixtureId:support.id},base={...state,fixtures:[support,supported]};
+ expect(inspectFixtureModelReference(supported,base)).toMatchObject({referenceConditionsMatch:true,dimensionStatus:'exact',shapeStatus:'matched',placementStatus:'matched'});
+ const resized={...supported,width:.2955},edited={...base,fixtures:[support,resized]};
+ expect(inspectFixtureModelReference(resized,edited)).toMatchObject({referenceConditionsMatch:false,dimensionStatus:'mismatch',placementStatus:'matched'});
+ expect(inspectFixtureModelReference({...supported,supportFixtureId:undefined},base)).toMatchObject({referenceConditionsMatch:false,placementStatus:'unconfirmed'});
+ for(const change of [{kind:'counter' as const},{manufacturer:'other'},{model:'other'},{shapeKey:'pos-flat' as const}])expect(inspectFixtureModelReference({...supported,...change},base)).toMatchObject({referenceConditionsMatch:false,shapeStatus:'mismatch'});
+});
+

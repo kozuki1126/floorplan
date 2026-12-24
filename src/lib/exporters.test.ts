@@ -1455,3 +1455,16 @@ it('MGTX CSV same schema nominal caveat and A4/SVG/DXF explicitly unknown actual
  const svg=await (await svgBlob(d)).text();expect(svg).toContain('data-actual-front-projection-status="unverified"');expect(svg).toContain('data-mgtx-top-support="none"');
  const raw=await dxfBlob(d).text();expect(raw).toContain('ACTUAL_FRONT_PROJECTION_STATUS=UNVERIFIED');expect(raw).toContain('MGTX_WORK_HEIGHT_MM=800');expect(raw).toContain('MGTX_TOP_SUPPORT=NONE');expect(JSON.stringify(d)).toBe(before);
 });
+
+it('QT30H fixed18 support reference crossformat: strict whole footprint, no false FL when 1mm overhang or absent host',async()=>{
+ const d=makeDocument(createDefaultProject('retail'),[],[],[]),level=d.levels[0]!;
+ const support:Fixture={id:'qt30h-deck',name:'Support',kind:'counter',levelId:level.id,x:2,y:2,width:.6,depth:.4,height:.8,rotation:0,color:'#888',locked:false,placementMode:'floor'};
+ const f:Fixture={...support,id:'qt30h',name:'QT-30H',kind:'register',manufacturer:'東芝テック',model:'WILLPOS-Touch QT-30H 12.1型',assetPresetId:'toshibatec-qt30h-12-black-18deg',shapeKey:'pos-flat-12-fixed18' as Fixture['shapeKey'],x:2.1,y:2.06,width:.295,depth:.265,height:.142,placementMode:'surface',supportFixtureId:support.id};
+ const bad={...f,id:'qt30h-spill',x:2.306},missing={...f,id:'qt30h-missing',supportFixtureId:undefined};d.fixtures=[support,f,bad,missing];const before=JSON.stringify(d);
+ const csv=(await fixturesCsvBlob(d).text()).replace(/^\uFEFF/,'').split('\r\n').map(l=>l.split(','));const i=(name:string)=>csv[0]!.indexOf(name),row=(id:string)=>csv.find(l=>l[i('什器ID')]===id)!;
+ expect(row(f.id)[i('FL下端参考(mm)')]).toBe('800');for(const q of [bad,missing])expect(row(q.id)[i('FL下端参考(mm)')]).toBe('');
+ const a=equipmentScheduleEntries(d);expect(a[1]!.lines[5]).toContain('FL+800mm');expect(a[1]!.lines[5]).toContain('固定18°参考');for(const q of a.slice(2)){expect(q.lines[5]).toContain('要確認');expect(q.lines[5]).not.toContain('FL+');}
+ const svg=await (await svgBlob(d)).text();expect(svg).toContain('data-qt30h-reference-status="valid" data-qt30h-fixed-tilt-deg="18"');
+ const raw=await dxfBlob(d).text();expect(raw).toContain('QT30H_FIXED_TILT_DEG=18');expect(dxfComments(raw)).toContain('FIXTURE_MOUNT ID qt30h LAYER FIXTURE_SURFACE SUPPORT qt30h-deck FL_BASE_MM 800 GEOMETRY_ONLY');expect(dxfComments(raw)).toContain('FIXTURE_MOUNT ID qt30h-spill LAYER FIXTURE_SURFACE_UNVERIFIED SUPPORT qt30h-deck FL_BASE_MM UNKNOWN GEOMETRY_ONLY');
+ expect(JSON.stringify(d)).toBe(before);
+});

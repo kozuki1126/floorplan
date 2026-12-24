@@ -8959,3 +8959,76 @@ describe('MGTX-126F exact nominal body/backguard native reference',()=>{
   expect(fastBuiltinFixtureImportRequests([old],[type()],[near()],'active')).toHaveLength(0);
  });
 });
+
+describe('QT-30H exact fixed 18-degree static surface native admission',()=>{
+ const preset='toshibatec-qt30h-12-black-18deg',project=createDefaultProject('retail'),levels:Level[]=[{id:'active',name:'Upper',elevation:4,height:3.2,locked:false}];
+ const desk:Fixture={...createFixture('table2',2,2,'active'),id:'qt30h-desk',x:1,y:1,width:1,depth:.7,height:.85,rotation:0,placementMode:'floor'};
+ const fixture:Fixture={...createFixture('register',2,2,'active'),id:'qt30h',name:'qt30h',x:1.3,y:1.2,width:.295,depth:.265,height:.142,rotation:30,placementMode:'surface',supportFixtureId:desk.id,shapeKey:'pos-flat-12-fixed18',assetPresetId:preset,manufacturer:'東芝テック',model:'WILLPOS-Touch QT-30H 12.1型',fixtureTypeId:'type-qt30h'};
+ const near=()=>builtinAssetForPreset(preset,'near','0.1.2')!;
+ const type=():FixtureTypeDefinition=>({id:'type-qt30h',name:'QT-30H 12.1型 fixed 18° OFF',width:.295,depth:.265,height:.142,assetModelId:near().id,frontClearance:0,sideClearance:0,utilities:[]});
+ const badFixtures:Partial<Fixture>[]=[{assetPresetId:'toshibatec-qt30h-12'},{shapeKey:'pos-flat'},{manufacturer:'other'},{model:'other'},{kind:'custom'},{width:.2955},{depth:.2655},{height:.143},{placementMode:undefined},{placementMode:'floor'},{supportFixtureId:undefined},{hostWallId:'fake'},{hostWallSide:1},{phase:'demolish'},{x:5},{levelId:'other'}];
+ const badDesks:Fixture[][]=[[],[{...desk,levelId:'other'}],[{...desk,height:undefined}],[{...desk,phase:'demolish'}],[{...desk,width:.2}],[desk,{...desk}]];
+ it('admits exact linked grounded support only; proxy is inert within exact fixed envelope',()=>{
+  expect(fastBuiltinFixtureImportRequests([fixture,desk],[type()],[near()],'active')[0]?.asset?.storageKey).toBe(builtinAssetForPreset(preset,'far','0.1.2')?.storageKey);
+  for(const patch of badFixtures)expect(fastBuiltinFixtureImportRequests([{...fixture,...patch},desk],[type()],[near()],'active')).toEqual([]);
+  for(const supports of badDesks)expect(fastBuiltinFixtureImportRequests([fixture,...supports],[type()],[near()],'active')).toEqual([]);
+  const batch=createFastFixtureBatch([fixture,desk],project),mesh=batch.getObjectByName('Fixture_FastBatch_Bodies_pos-flat-12-fixed18') as THREE.InstancedMesh;
+  expect(mesh.count).toBe(1);for(let i=0;i<3;i++){expect(mesh.geometry.boundingBox!.min.getComponent(i)).toBeCloseTo(-.5,5);expect(mesh.geometry.boundingBox!.max.getComponent(i)).toBeCloseTo(.5,5);}
+  const local=new THREE.Mesh(mesh.geometry,new THREE.MeshBasicMaterial({side:THREE.DoubleSide}));local.updateMatrixWorld(true);
+  const front=new THREE.Raycaster(new THREE.Vector3(0,1,-.4),new THREE.Vector3(0,-1,0)).intersectObject(local)[0],rear=new THREE.Raycaster(new THREE.Vector3(0,1,.4),new THREE.Vector3(0,-1,0)).intersectObject(local)[0];
+  expect(Math.atan2((rear.point.y-front.point.y)*142,.8*265)*180/Math.PI).toBeCloseTo(18,1);
+  const invalid=createFastFixtureBatch([{...fixture,x:5},desk],project);expect(invalid.getObjectByName('Fixture_FastBatch_Bodies_pos-flat-12-fixed18')).toBeUndefined();
+  local.material.dispose();disposeTree(batch);disposeTree(invalid);
+ });
+ it('authenticates Near/Far exact materials, preserves optional ABS spec only in detailed/export; Fast stays diffuse OFF without extra draws',async()=>{
+  for(const [lod,triangles,bytes,sha] of [['near',760,43524,'08d90b02fab010d5ee1cab172d36a8eee190ed9bdafdf61028101a5ff8805438'],['far',216,16428,'86ecf46558245b91dde41f3d4ed221a054a5431c27635dd46b4364a72dde7fe0']] as const){
+   const asset=builtinAssetForPreset(preset,lod,'0.1.2')!,buffer=await(await getBuiltinAssetBlob(asset.storageKey))!.arrayBuffer();
+   expect(buffer.byteLength).toBe(bytes);expect((await authenticateVerifiedNativeAsset(buffer))?.sha256).toBe(sha);
+   const source=await parseImportedGltfBuffer(buffer);
+   for(const patch of badFixtures){const changed={...fixture,...patch};expect(()=>createImportedFixtureRoot(source,changed,type(),asset,project,levels,[changed,desk],[])).toThrow('QT-30H');}
+   for(const supports of badDesks)expect(()=>createImportedFixtureRoot(source,fixture,type(),asset,project,levels,[fixture,...supports],[])).toThrow('QT-30H');
+   const imported=createImportedFixtureRoot(source,fixture,type(),asset,project,levels,[fixture,desk],[]);
+   expect(imported.userData).toMatchObject({importedAssetSurfaceSupportVerified:true,importedAssetSurfaceSupportId:desk.id,importedAssetDeviceState:'off',importedAssetPlacementBaseElevationMm:850,importedAssetWorldBaseElevationMm:4850,importedAssetUniformScaleMicrounits:1000000,importedAssetRenderedTriangleCount:triangles,importedAssetFittedSizeMm:{width:295,depth:265,height:142},importedAssetFixedDisplayTiltMilliDegrees:18000,importedAssetDimensionScope:'nominal-fixed-18-degree-without-reader-peripherals',importedAssetInstallationStatus:'unverified',importedAssetSupportLoadStatus:'unverified'});
+   const world=new THREE.Box3().setFromObject(imported);expect(world.min.y).toBeCloseTo(4.85,6);expect(world.max.y).toBeCloseTo(4.992,6);
+   const meshes:THREE.Mesh[]=[];imported.traverse(o=>{expect(o).not.toBeInstanceOf(THREE.Light);if(o instanceof THREE.Mesh)meshes.push(o);});
+   expect(meshes).toHaveLength(4);const geometry=meshes.map(m=>m.geometry);
+   const abs=meshes.find(m=>(m.material as THREE.Material).name==='Black ABS housing and display bezel')!,physical=abs.material as THREE.MeshPhysicalMaterial;
+   expect(physical).toBeInstanceOf(THREE.MeshPhysicalMaterial);expect(physical.specularIntensity).toBeCloseTo(.26,6);
+   for(const m of meshes){const mat=m.material as THREE.MeshStandardMaterial;expect(mat.transparent).toBe(false);expect(mat.emissive.getHex()).toBe(0);expect(m.geometry.getAttribute('color')).toBeUndefined();if(m!==abs)expect(mat).not.toBeInstanceOf(THREE.MeshPhysicalMaterial);}
+   if(lod==='far'){
+    physical.specularIntensity=.5;expect(()=>prepareFastBuiltinPreview(imported)).toThrow('QT-30H exact optional ABS specular role');physical.specularIntensity=.26;
+    const screen=meshes.find(m=>(m.material as THREE.Material).name==='Static display OFF graphite glass')!.material as THREE.MeshStandardMaterial;
+    screen.emissive.setRGB(.1,.1,.1);expect(()=>prepareFastBuiltinPreview(imported)).toThrow('QT-30H exact nonemissive material');screen.emissive.setRGB(0,0,0);
+    prepareFastBuiltinPreview(imported);expect(imported.userData).toMatchObject({fastBuiltinDraws:4,fastBuiltinRenderTriangles:216,fastBuiltinTransparentMeshes:0});
+    for(const [i,m]of meshes.entries()){expect(m.geometry).toBe(geometry[i]);expect(m.material).toBeInstanceOf(THREE.MeshLambertMaterial);expect((m.material as THREE.MeshLambertMaterial).emissive.getHex()).toBe(0);}
+    expect(physical.specularIntensity).toBeCloseTo(.26,6);
+   }else{
+    const staging=createGlbExportStaging(imported,createLevelPresentationState());let found:THREE.MeshPhysicalMaterial|undefined;
+    staging.root.traverse(o=>{if(o instanceof THREE.Mesh&&o.material instanceof THREE.MeshPhysicalMaterial&&o.material.name==='Black ABS housing and display bezel')found=o.material;});
+    expect(found).toBeInstanceOf(THREE.MeshPhysicalMaterial);expect(found!.specularIntensity).toBeCloseTo(.26,6);expect(found).not.toBe(physical);staging.dispose();
+    const modelRoot=new THREE.Group(),level=levelRoot('active',4);
+    for(const f of [fixture,desk]){const proxy=new THREE.Group();proxy.name='Fixture_Proxy_'+f.id;proxy.userData={selectableType:'fixture',selectableId:f.id};proxy.add(new THREE.Mesh(new THREE.BoxGeometry(f.width,f.height??1,f.depth),new THREE.MeshBasicMaterial()));level.add(proxy);}
+    modelRoot.add(level,imported);
+    const raised={...desk,height:.9},moved={...fixture,x:1.31,rotation:-30};
+    expect(updateRetainedFixtureTransforms(modelRoot,[moved,raised],project,levels,[])).toBe(true);expect(imported.position.y).toBeCloseTo(4.9,6);expect(imported.rotation.y).toBeCloseTo(Math.PI/6,6);
+    expect(updateRetainedFixtureTransforms(modelRoot,[{...moved,x:5},raised],project,levels,[])).toBe(false);
+    expect(updateRetainedFixtureTransforms(modelRoot,[moved,{...raised,width:.15}],project,levels,[])).toBe(false);
+    expect(updateRetainedFixtureTransforms(modelRoot,[{...moved,model:'spoof'},raised],project,levels,[])).toBe(false);
+    modelRoot.remove(imported);disposeTree(modelRoot);
+   }
+   disposeTree(imported);disposeTree(source);
+  }
+ });
+ it('invalid dedicated reference gets inert authored-envelope detailed/export fallback; old generic unchanged',()=>{
+  const cases:Fixture[]=[{...fixture,rotation:0,supportFixtureId:undefined},{...fixture,rotation:0,x:5},{...fixture,rotation:0,width:.2955},{...fixture,rotation:0,manufacturer:'unknown'},{...fixture,rotation:0,assetPresetId:'other'}];
+  for(const value of cases){
+   const model=new THREE.Group(),helper=new THREE.Group();buildStackedStoreModel(model,helper,project,levels,'active',[],[value,desk],[],[],[],[],DEFAULT_MATERIALS,DEFAULT_VIEW_SETTINGS,'detailed',1,()=>new THREE.MeshStandardMaterial({color:'#ffffff'}));
+   const check=(root:THREE.Group)=>{const node=root.getObjectByName('Fixture_qt30h')!;expect(node).toBeTruthy();const meshes:THREE.Mesh[]=[];node.traverse(o=>{expect(o).not.toBeInstanceOf(THREE.Light);if(o instanceof THREE.Mesh)meshes.push(o);});expect(meshes).toHaveLength(1);expect((meshes[0].material as THREE.MeshStandardMaterial).emissive.getHex()).toBe(0);const size=new THREE.Box3().setFromObject(node).getSize(new THREE.Vector3());expect(size.x).toBeCloseTo(value.width,6);expect(size.y).toBeCloseTo(value.height!,6);expect(size.z).toBeCloseTo(value.depth,6);};
+   check(model);const staging=createGlbExportStaging(model,createLevelPresentationState());check(staging.root);staging.dispose();disposeTree(model);disposeTree(helper);
+  }
+  const model=new THREE.Group(),helper=new THREE.Group(),old:Fixture={...fixture,id:'legacy-qt30h',name:'legacy-qt30h',assetPresetId:'toshibatec-qt30h-12',shapeKey:'pos-flat'};
+  buildStackedStoreModel(model,helper,project,levels,'active',[],[fixture,old,desk],[],[],[],[],DEFAULT_MATERIALS,DEFAULT_VIEW_SETTINGS,'detailed',1,()=>new THREE.MeshStandardMaterial({color:'#ffffff'}));
+  const valid=model.getObjectByName('Fixture_qt30h')!,legacy=model.getObjectByName('Fixture_legacy-qt30h')!;expect(valid.children.length).toBeGreaterThan(0);expect(legacy.children.length).toBeGreaterThan(1);let oldEmission=false;legacy.traverse(o=>{if(o instanceof THREE.Mesh&&o.material instanceof THREE.MeshStandardMaterial&&o.material.emissive.getHex()!==0)oldEmission=true;});expect(oldEmission).toBe(true);
+  disposeTree(model);disposeTree(helper);
+ });
+});

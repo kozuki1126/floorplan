@@ -108,3 +108,9 @@ it('MGTX nominal F and prior E generic exact model results remain separate',()=>
  expect(searchCatalog(index,'MGTX-126E','kitchen','generic').results.map(e=>e.preset.id)).toContain('maruzen-mgtx-126e');
  expect(findAssetPreset('maruzen-mgtx-126e')?.heightMm).toBe(800);
 });
+
+ it('QT30H exact black fixed18 native and old identical model label generic remain distinct',()=>{
+ const native=searchCatalog(index,'QT-30H','pos','builtin').results.map(e=>e.preset.id);
+ const legacy=searchCatalog(index,'QT-30H','pos','generic').results.map(e=>e.preset.id);
+ expect(native).toContain('toshibatec-qt30h-12-black-18deg');expect(legacy).toContain('toshibatec-qt30h-12');expect(legacy).not.toContain('toshibatec-qt30h-12-black-18deg');
+ });

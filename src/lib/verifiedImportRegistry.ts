@@ -24,6 +24,7 @@ const showcase = { presetId: 'hoshizaki-ssb48dt', revision: '0.1.0', dimensionsM
 const mgtxNominalAsset={presetId:'maruzen-mgtx126f-backguard1000',revision:'0.1.3',dimensionsMm:Object.freeze({width:1200,depth:600,height:1000}),placementMode:'floor' as const,dimensionScope:'nominal-body-with-fixed-backguard-front-projection-unverified' as const};
 const sarOpenGlass = { presetId: 'panasonic-sar-es120fu-open-glass', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 1170, depth: 870, height: 830 }), placementMode: 'floor' as const };
 const rftColdFreezer = { presetId: 'hoshizaki-rft120mtcj-handle476', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 1200, depth: 476, height: 800 }), placementMode: 'floor' as const };
+const qt30h = { presetId: 'toshibatec-qt30h-12-black-18deg', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 295, depth: 265, height: 142 }), placementMode: 'surface' as const };
 const qt300 = { presetId: 'toshibatec-qt300-15-white-max419', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 359, depth: 280, height: 419 }), placementMode: 'surface' as const };
 const xfxLight = { presetId: 'panasonic-xfx450denle9', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 1250, depth: 230, height: 50 }), placementMode: 'ceiling' as const };
 const mshcRampReference = { presetId: 'maruzen-mshc30se-ramp-reference', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 1350, depth: 1300, height: 2000 }), placementMode: 'floor' as const };
@@ -91,6 +92,9 @@ const VERIFIED_NATIVE_ASSETS: readonly VerifiedNativeAsset[] = Object.freeze([
   Object.freeze({ ...common, ...rftColdFreezer, lod: 'near' as const, byteLength: 129832, sha256: '9cd6fb6c2dc371d2f7962545bca5420422e2d7986acc7c774d9d6dcc94eaf48b' }),
   Object.freeze({ ...common, ...rftColdFreezer, lod: 'mid' as const, byteLength: 79024, sha256: '62eef138bebf9f9f37ce49101f8993c76fac4429794f4cc7ddc8852446c0f6a6' }),
   Object.freeze({ ...common, ...rftColdFreezer, lod: 'far' as const, byteLength: 36008, sha256: 'f69e3c079805034074834134f3b9fda86e3224c82811ba14bc5365337508aab8' }),
+  Object.freeze({ ...common, ...qt30h, lod: 'near' as const, byteLength: 43524, sha256: '08d90b02fab010d5ee1cab172d36a8eee190ed9bdafdf61028101a5ff8805438' }),
+  Object.freeze({ ...common, ...qt30h, lod: 'mid' as const, byteLength: 24076, sha256: '4dd0ad479cd471fc00758adcab0fe7ad2f027ad2ebeaf08ff28e9ddd27fb6170' }),
+  Object.freeze({ ...common, ...qt30h, lod: 'far' as const, byteLength: 16428, sha256: '86ecf46558245b91dde41f3d4ed221a054a5431c27635dd46b4364a72dde7fe0' }),
   Object.freeze({ ...common, ...qt300, lod: 'near' as const, byteLength: 52540, sha256: 'd3bf40ddd50fe883c67517f370b6a185ecd5739d0d9b474795ac09681354d88c' }),
   Object.freeze({ ...common, ...qt300, lod: 'mid' as const, byteLength: 34984, sha256: 'ea7f8aea1d4a28c9098bdd51c3cfc08f4b14588a6a2b82010bdff9aa518a0acb' }),
   Object.freeze({ ...common, ...qt300, lod: 'far' as const, byteLength: 25620, sha256: '8bdbf0857682fd38f38e18c7ad7011a3e42d12cf5d1c21ba2e27f72127fe584e' }),

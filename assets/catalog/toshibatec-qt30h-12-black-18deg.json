@@ -1,0 +1,490 @@
+{
+  "assetId": "toshibatec-qt30h-12-black-18deg",
+  "revision": "0.1.2",
+  "manufacturer": "Toshiba Tec",
+  "model": "WILLPOS-Touch QT-30H 12.1型 ジェットブラック",
+  "dimensionsMm": {
+    "width": 295,
+    "depth": 265,
+    "height": 142
+  },
+  "source": {
+    "product": "https://www.toshibatec.co.jp/product/pos-store/pos/qt30/",
+    "catalogue": "https://www.toshibatec.co.jp/product/pdf/No3061-QT-30.pdf",
+    "photoPage": 3,
+    "dimensionPage": 8
+  },
+  "geometryScope": "Published nominal 18° display position, 12.1in without magnetic card reader. Individual screen aperture aspect/offset and body seams approximate, no peripherals or cable envelope.",
+  "fidelity": {
+    "appearance": "Independent exterior display-off static visual approximation, 18° fixed. No functional or electrical, payment/security, moving hinge, installation or safety certification."
+  },
+  "qaTargets": {
+    "envelopeToleranceMm": 0.05,
+    "lodTriangles": {
+      "near": 12000,
+      "mid": 3000,
+      "far": 500
+    }
+  },
+  "placement": {
+    "mode": "surface",
+    "front": "Blender -Y / glTF +Z",
+    "supportSurface": false,
+    "wholeFootprintSupportRequired": true
+  },
+  "officialReferences": {
+    "tiltDeg": 18,
+    "manufacturerTiltRangeDeg": [
+      18,
+      24
+    ],
+    "displayDiagonalInches": 12.1,
+    "noSwivel": true,
+    "magneticCardReaderExcluded": true
+  },
+  "visualHeuristic": {
+    "screenAspectApproximation": "authored 4:3 visual, nominal diagonal 12.1in; component aspect/position not published",
+    "screenCenterBlenderYmm": 3,
+    "optionalSpecularExtension": {
+      "material": "Black ABS housing and display bezel",
+      "specularFactor": 0.26,
+      "required": false,
+      "runtime": "Independently authenticated exact source optional black ABS only; detailed native/export roles separately proven in actual receipt. Fast Lambert deliberately simplifies specular response, not optical equivalence."
+    }
+  },
+  "sourceFacts": {
+    "model": "WILLPOS-Touch QT-30H 12.1型 ジェットブラック",
+    "proposedExactId": "toshibatec-qt30h-12-black-18deg",
+    "legacyGenericId": "toshibatec-qt30h-12",
+    "officialProduct": "https://www.toshibatec.co.jp/product/pos-store/pos/qt30/",
+    "officialCatalogue": "https://www.toshibatec.co.jp/product/pdf/No3061-QT-30.pdf",
+    "sourcePagePhoto": 3,
+    "sourcePageDimensionDrawing": 8,
+    "publishedWidthDepthHeightMm": [
+      295,
+      265,
+      142
+    ],
+    "fixedReferenceTiltDeg": 18,
+    "officialTiltRangeDeg": [
+      18,
+      24
+    ],
+    "noSwivel": true,
+    "excluded": "magnetic card reader, optional printer, keyboard, customer display and separate AC adaptor/other peripherals",
+    "placement": "surface-only support verification separate; no top support",
+    "fidelity": "independent nominal fixed display-off exterior; screen diagonal 12.1 inch, physical display aspect and individual component dimensions not separately verified",
+    "visual": "thin silver perimeter trim around dark display face; flat black low wedge body, separate display seam; no logo/text copied",
+    "limits": "not moving tilt/hardware, electrical operation, payment, installation or safety certification; no legacy conversion; manufacturer original PDF/photo not distributed."
+  },
+  "validation": {
+    "assetId": "toshibatec-qt30h-12-black-18deg",
+    "revision": "0.1.2",
+    "blenderVersion": "4.3.2",
+    "targetMm": [
+      295,
+      265,
+      142
+    ],
+    "lods": [
+      {
+        "lod": "near",
+        "source": {
+          "minMm": [
+            -147.49999344348907,
+            -132.49999284744263,
+            0.0
+          ],
+          "maxMm": [
+            147.49999344348907,
+            132.49999284744263,
+            142.0000046491623
+          ],
+          "envelopeMm": [
+            294.99998688697815,
+            264.99998569488525,
+            142.0000046491623
+          ],
+          "triangles": 760,
+          "materials": 4
+        },
+        "glbRoundTrip": {
+          "minMm": [
+            -147.49999344348907,
+            -132.49999284744263,
+            0.0
+          ],
+          "maxMm": [
+            147.49999344348907,
+            132.49999284744263,
+            142.0000046491623
+          ],
+          "envelopeMm": [
+            294.99998688697815,
+            264.99998569488525,
+            142.0000046491623
+          ],
+          "triangles": 760,
+          "materials": 4
+        },
+        "glbBytes": 43524,
+        "glbSha256": "08d90b02fab010d5ee1cab172d36a8eee190ed9bdafdf61028101a5ff8805438",
+        "blendSha256": "990acb498c432b4648c69a4a4520dd52ca9ae7a84330e5e7b41382ddcbed4be6",
+        "drawPrimitives": 4,
+        "checks": {
+          "sourceEnvelope": true,
+          "roundTripEnvelope": true,
+          "roundTripAnchor": true,
+          "identityTransforms": true,
+          "triangleBudget": true,
+          "drawBudget": true,
+          "sizeBudget": true,
+          "materials": true,
+          "noExternalUri": true,
+          "assetExtras": true
+        },
+        "result": "PASS"
+      },
+      {
+        "lod": "mid",
+        "source": {
+          "minMm": [
+            -147.49999344348907,
+            -132.49999284744263,
+            0.0
+          ],
+          "maxMm": [
+            147.49999344348907,
+            132.49999284744263,
+            142.0000046491623
+          ],
+          "envelopeMm": [
+            294.99998688697815,
+            264.99998569488525,
+            142.0000046491623
+          ],
+          "triangles": 368,
+          "materials": 4
+        },
+        "glbRoundTrip": {
+          "minMm": [
+            -147.49999344348907,
+            -132.49999284744263,
+            0.0
+          ],
+          "maxMm": [
+            147.49999344348907,
+            132.49999284744263,
+            142.0000046491623
+          ],
+          "envelopeMm": [
+            294.99998688697815,
+            264.99998569488525,
+            142.0000046491623
+          ],
+          "triangles": 368,
+          "materials": 4
+        },
+        "glbBytes": 24076,
+        "glbSha256": "4dd0ad479cd471fc00758adcab0fe7ad2f027ad2ebeaf08ff28e9ddd27fb6170",
+        "blendSha256": null,
+        "drawPrimitives": 4,
+        "checks": {
+          "sourceEnvelope": true,
+          "roundTripEnvelope": true,
+          "roundTripAnchor": true,
+          "identityTransforms": true,
+          "triangleBudget": true,
+          "drawBudget": true,
+          "sizeBudget": true,
+          "materials": true,
+          "noExternalUri": true,
+          "assetExtras": true
+        },
+        "result": "PASS"
+      },
+      {
+        "lod": "far",
+        "source": {
+          "minMm": [
+            -147.49999344348907,
+            -132.49999284744263,
+            0.0
+          ],
+          "maxMm": [
+            147.49999344348907,
+            132.49999284744263,
+            142.0000046491623
+          ],
+          "envelopeMm": [
+            294.99998688697815,
+            264.99998569488525,
+            142.0000046491623
+          ],
+          "triangles": 216,
+          "materials": 4
+        },
+        "glbRoundTrip": {
+          "minMm": [
+            -147.49999344348907,
+            -132.49999284744263,
+            0.0
+          ],
+          "maxMm": [
+            147.49999344348907,
+            132.49999284744263,
+            142.0000046491623
+          ],
+          "envelopeMm": [
+            294.99998688697815,
+            264.99998569488525,
+            142.0000046491623
+          ],
+          "triangles": 216,
+          "materials": 4
+        },
+        "glbBytes": 16428,
+        "glbSha256": "86ecf46558245b91dde41f3d4ed221a054a5431c27635dd46b4364a72dde7fe0",
+        "blendSha256": null,
+        "drawPrimitives": 4,
+        "checks": {
+          "sourceEnvelope": true,
+          "roundTripEnvelope": true,
+          "roundTripAnchor": true,
+          "identityTransforms": true,
+          "triangleBudget": true,
+          "drawBudget": true,
+          "sizeBudget": true,
+          "materials": true,
+          "noExternalUri": true,
+          "assetExtras": true
+        },
+        "result": "PASS"
+      }
+    ],
+    "result": "PASS",
+    "limits": [
+      "No manufacturer visual endorsement, payment operation, electrical, hardware movement, fit, upper loads, installation or safety certification",
+      "No app integration"
+    ]
+  },
+  "strictValidation": [
+    {
+      "lod": "near",
+      "sha256": "08d90b02fab010d5ee1cab172d36a8eee190ed9bdafdf61028101a5ff8805438",
+      "topPlaneBoundsMm": [
+        287.0,
+        0.0,
+        0.0
+      ],
+      "rawTriangles": 760,
+      "degenerateTriangles": 0,
+      "draws": 4,
+      "strictMinMm": [
+        -147.49999344348907,
+        0.0,
+        -132.49999284744263
+      ],
+      "strictMaxMm": [
+        147.49999344348907,
+        142.0000046491623,
+        132.49999284744263
+      ],
+      "actualMinMm": [
+        -147.5,
+        0.0,
+        -132.5
+      ],
+      "actualMaxMm": [
+        147.5,
+        142.0,
+        132.5
+      ],
+      "checks": {
+        "identity": true,
+        "strictMatchesActual": true,
+        "actualNominalEnvelope": true,
+        "bottomAnchor": true,
+        "nonDegenerate": true,
+        "drawCap": true,
+        "rawTriangleCap": true,
+        "exactAssetExtras": true,
+        "noExternalUri": true,
+        "noTexture": true
+      },
+      "pass": true
+    },
+    {
+      "lod": "mid",
+      "sha256": "4dd0ad479cd471fc00758adcab0fe7ad2f027ad2ebeaf08ff28e9ddd27fb6170",
+      "topPlaneBoundsMm": [
+        287.0,
+        0.0,
+        0.0
+      ],
+      "rawTriangles": 368,
+      "degenerateTriangles": 0,
+      "draws": 4,
+      "strictMinMm": [
+        -147.49999344348907,
+        0.0,
+        -132.49999284744263
+      ],
+      "strictMaxMm": [
+        147.49999344348907,
+        142.0000046491623,
+        132.49999284744263
+      ],
+      "actualMinMm": [
+        -147.5,
+        0.0,
+        -132.5
+      ],
+      "actualMaxMm": [
+        147.5,
+        142.0,
+        132.5
+      ],
+      "checks": {
+        "identity": true,
+        "strictMatchesActual": true,
+        "actualNominalEnvelope": true,
+        "bottomAnchor": true,
+        "nonDegenerate": true,
+        "drawCap": true,
+        "rawTriangleCap": true,
+        "exactAssetExtras": true,
+        "noExternalUri": true,
+        "noTexture": true
+      },
+      "pass": true
+    },
+    {
+      "lod": "far",
+      "sha256": "86ecf46558245b91dde41f3d4ed221a054a5431c27635dd46b4364a72dde7fe0",
+      "topPlaneBoundsMm": [
+        287.0,
+        0.0,
+        0.0
+      ],
+      "rawTriangles": 216,
+      "degenerateTriangles": 0,
+      "draws": 4,
+      "strictMinMm": [
+        -147.49999344348907,
+        0.0,
+        -132.49999284744263
+      ],
+      "strictMaxMm": [
+        147.49999344348907,
+        142.0000046491623,
+        132.49999284744263
+      ],
+      "actualMinMm": [
+        -147.5,
+        0.0,
+        -132.5
+      ],
+      "actualMaxMm": [
+        147.5,
+        142.0,
+        132.5
+      ],
+      "checks": {
+        "identity": true,
+        "strictMatchesActual": true,
+        "actualNominalEnvelope": true,
+        "bottomAnchor": true,
+        "nonDegenerate": true,
+        "drawCap": true,
+        "rawTriangleCap": true,
+        "exactAssetExtras": true,
+        "noExternalUri": true,
+        "noTexture": true
+      },
+      "pass": true
+    }
+  ],
+  "additionalArchiveProofs": {
+    "geometry-validation.json": "89c20d2a2d6f7742d973ab095fcc3fe527ab072f8f12f7cd1192f05523207eab",
+    "visible-plane-overlap.json": "cf9329a0adaa84d30db1a38d7530fc51f5895a612828b942903669ae54e70028",
+    "optical-variant-verification.json": "f7493deaeeacd781c529afc3c27d35faa5efad65d38bb531ea7e4ba020404e23",
+    "visual-review.json": "e025bb07d1f120e7fa640f4bd15d6a312953622fc4c76066532faf31795328e6",
+    "fixed-near-ab.jpg": "833fc309a3170f5f90570b0eb8b2d0b7539cc2933e85fa5aaad932f3f80ecb67"
+  },
+  "presetManufacturer": "東芝テック",
+  "catalogContract": {
+    "presetId": "toshibatec-qt30h-12-black-18deg",
+    "kind": "register",
+    "category": "pos",
+    "shapeKey": "pos-flat-12-fixed18",
+    "presetModel": "WILLPOS-Touch QT-30H 12.1型",
+    "placementMode": "surface",
+    "exactDimensionsMm": [
+      295,
+      265,
+      142
+    ],
+    "fixedDisplayTiltDeg": 18,
+    "fullGroundedSameLevelFootprintRequired": true,
+    "upperSupport": false,
+    "legacyPresetId": "toshibatec-qt30h-12",
+    "legacyUnchanged": true
+  },
+  "sourceArchive": {
+    "path": "assets/pilots/toshibatec-qt30h-12-black-18deg-v0.1.2-candidate.zip",
+    "sha256": "f5ed69ae1dc15625ffcf343b399ad88b76a5c494324f2001098785a914128849",
+    "revision": "0.1.2"
+  },
+  "runtimeEvidence": {
+    "snapshotIndexSha256": "0f80746c6b471fc7634ce89ca783ecadcb1c86f4117fab68d0ae554905bb3109",
+    "sourceManifestBeforeAfterSha256": "63c1ee1007349e2965e1d9ceaeda9df0a6bd65a644c47f5ad126e492215b9e3f",
+    "renderer": {
+      "environment": "VM software WebGL; not actual hardware certification",
+      "isolatedNative": 1,
+      "farTriangles": 216,
+      "farDraws": 4,
+      "fullNative": 12,
+      "fullTriangles": 4628,
+      "fullDraws": 38,
+      "invalidNative": 0,
+      "rawValid": "12/12 each isolated/full: source Near760/4, nominal295x265x142, screen plane18 degrees, optional KHR_materials_specular only black ABS .25999999046 and white factor, required extensions absent, no emission/light; iso FL850..992, full RFT FL800..942",
+      "rawInvalid": "4/4; missing or insufficient support and W+0.5 each exact authored inert box/no lights, old generic historical non-native kept",
+      "limitations": "Fast Lambert simplifies optical response; black housing and seam/feet contrast weak; no AAA certification. Actual authored optional spec material and geometry must be verified separately from fast optical appearance."
+    },
+    "ui": "Exact fixed18 black OFF vs prior generic, strict authored support and dimensions, geometric FL when valid, unsupported FL unknown, no upper support; actual UI receipt in proof ZIP",
+    "drawings": "A3 1:5 38 native paths (legacy/resized24), true W295 D265 H142; fixed18 side reference and screen projection W245.872 D175.378626 authored 4:3 approximate, not measured manufacturer aperture. 6 R12 base/native resave audit/fix0; supported/unknown FL and distinction across SVG/A4/CSV/DXF; JSON unchanged; no JIS certification.",
+    "proofFiles": [
+      {
+        "path": "evidence/aaa-20261224-1620/qt30h-jis-crossformat-actual.zip",
+        "bytes": 215034,
+        "sha256": "5c8aaee5c3fc081c0721b285fee3c58b20b6ffeb9f6bae1bdb79529e4cc7d806"
+      },
+      {
+        "path": "evidence/aaa-20261224-1620/qt30h-jis-native-pdf-exact.zip",
+        "bytes": 390426,
+        "sha256": "5f491aefbb548cb98745c0abab8f60b4d6214fcde1ce55bd9e8f28f9023702af"
+      },
+      {
+        "path": "evidence/aaa-20261224-1620/qt30h-jis-a3-a4-pdf.zip",
+        "bytes": 508369,
+        "sha256": "1fbf8f1bd142ac6011a4f3d441dc75df26ae1e5bb41239bf377c2b1ff3fa9e44"
+      },
+      {
+        "path": "evidence/aaa-20261224-1620/qt30h-ui-actual.zip",
+        "bytes": 2559640,
+        "sha256": "3f495af7c51bef4ea40b0fac39a6be5983dada50faee3fa242b605bf7e373b57"
+      },
+      {
+        "path": "evidence/aaa-20261224-1620/qt30h-renderer-final-actual-compact.zip",
+        "bytes": 314431,
+        "sha256": "178c077f2135eddfeda69fdda89b7017c3f3bea221eddefcd3b9c437ef3b7c47"
+      }
+    ],
+    "suiteLog": {
+      "path": "evidence/aaa-20261224-1620/full-suite-final.log",
+      "sha256": "0914fb46aefd476028af3564b9a4605236546764cce311b1ac5a92d3a386509e"
+    }
+  },
+  "release": "not released"
+}

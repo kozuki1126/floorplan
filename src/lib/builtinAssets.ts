@@ -4,6 +4,8 @@ import sarOpenGlassNearUrl from '../assets/builtin/panasonic-sar-es120fu-open-gl
 import sarOpenGlassFarUrl from '../assets/builtin/panasonic-sar-es120fu-open-glass-v0.1.2-far.glb?inline';
 import rftColdFreezerNearUrl from '../assets/builtin/hoshizaki-rft120mtcj-handle476-v0.1.2-near.glb?inline';
 import rftColdFreezerFarUrl from '../assets/builtin/hoshizaki-rft120mtcj-handle476-v0.1.2-far.glb?inline';
+import qt30hNearUrl from '../assets/builtin/toshibatec-qt30h-12-black-18deg-v0.1.2-near.glb?inline';
+import qt30hFarUrl from '../assets/builtin/toshibatec-qt30h-12-black-18deg-v0.1.2-far.glb?inline';
 import qt300NearUrl from '../assets/builtin/toshibatec-qt300-15-white-max419-v0.1.1-near.glb?inline';
 import qt300FarUrl from '../assets/builtin/toshibatec-qt300-15-white-max419-v0.1.1-far.glb?inline';
 import xfxLightNearUrl from '../assets/builtin/panasonic-xfx450denle9-v0.1.1-near.glb?inline';
@@ -149,6 +151,8 @@ const records=Object.freeze([
   record('panasonic-sar-es120fu-open-glass','far','SAR-ES120FU（組込・軽量・上部開放）',sarOpenGlassFarUrl,'0.1.2'),
   record('hoshizaki-rft120mtcj-handle476','near','RFT-120MTCJ（組込・取手込D476・閉扉）',rftColdFreezerNearUrl,'0.1.2'),
   record('hoshizaki-rft120mtcj-handle476','far','RFT-120MTCJ（組込・軽量・取手込D476）',rftColdFreezerFarUrl,'0.1.2'),
+  record('toshibatec-qt30h-12-black-18deg','near','QT-30H 12.1型 黒（組込・18°固定・消灯）',qt30hNearUrl,'0.1.2'),
+  record('toshibatec-qt30h-12-black-18deg','far','QT-30H 12.1型 黒（組込・軽量・消灯）',qt30hFarUrl,'0.1.2'),
   record('toshibatec-qt300-15-white-max419','near','QT-300 15型白（組込・最大高・消灯）',qt300NearUrl,'0.1.1'),
   record('toshibatec-qt300-15-white-max419','far','QT-300 15型白（組込・軽量・消灯）',qt300FarUrl,'0.1.1'),
   record('panasonic-xfx450denle9','near','XFX450DEN LE9（組込・直付・消灯）',xfxLightNearUrl,'0.1.1'),

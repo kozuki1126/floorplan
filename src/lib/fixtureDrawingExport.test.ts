@@ -131,3 +131,11 @@ it('MGTX decorative ring chords carry cumulative dash phase with exact old geome
  expect(()=>splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,fixture.id).replace('data-role="equipment-reference-bowl"','data-role="equipment-reference-bowl" stroke-dashoffset="1"'))).toThrow();
  expect(splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,fixture.id)).shapes.every(s=>s.dashPhase===undefined)).toBe(true);
 });
+
+it('QT30H native PDF uses 295/265/142 local 1:5 and independent screen/wedge reference only',()=>{
+ const f:Fixture={...fixture,id:'qt30h',name:'QT-30H',kind:'register',manufacturer:'東芝テック',model:'WILLPOS-Touch QT-30H 12.1型',assetPresetId:'toshibatec-qt30h-12-black-18deg',shapeKey:'pos-flat-12-fixed18' as Fixture['shapeKey'],width:.295,depth:.265,height:.142,placementMode:'surface'};
+ const d=makeDocument(createDefaultProject('retail'),[],[f,{...f,id:'legacy',assetPresetId:'toshibatec-qt30h-12',shapeKey:'pos-flat'}],[]);
+ const split=splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,f.id));expect(split.labels.map(v=>v.text)).toEqual(['W 295','H 142','D 265']);expect(split.shapes.filter(x=>x.kind==='rect'&&x.strokeWidth===.45).map(x=>[x.w,x.h])).toEqual([[59,53],[59,28.4],[53,28.4]]);
+ expect(split.shapes.length).toBe(38);expect(split.shapes.filter(x=>x.stroke?.join(',')==='54,67,78')).toHaveLength(15);expect(split.shapes.every(x=>x.dashPhase===undefined)).toBe(true);
+ expect(splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,'legacy')).shapes).toHaveLength(24);
+});

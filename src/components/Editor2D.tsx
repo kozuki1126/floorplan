@@ -7,6 +7,7 @@ import { nocriaWallPlanMarks } from '../lib/nocriaWallPlanSymbol';
 import { checkoutLanePlanMarks } from '../lib/checkoutLanePlanSymbol';
 import { mshcRampPlanMarks } from '../lib/mshcRampPlanSymbol';
 import { xfxLinearLightPlanMarks } from '../lib/xfxLinearLightPlanSymbol';
+import { qt30hPlanMarks } from '../lib/qt30hPlanSymbol';
 import { qt300PlanMarks } from '../lib/qt300PlanSymbol';
 import { rftColdTablePlanMarks } from '../lib/rftColdTablePlanSymbol';
 import { mgtxNominalPlanMarks } from '../lib/mgtxNominalPlanSymbol';
@@ -4205,6 +4206,12 @@ function FixturePlanSymbol({ fixture, scale }: { fixture: Fixture; scale: number
     </g>;
   }
 
+  if(symbol==='pos-flat-12-fixed18'&&fixture.assetPresetId==='toshibatec-qt30h-12-black-18deg'){
+    const {screen}=qt30hPlanMarks(cx,cy,width,depth);
+    return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
+      <rect data-role="fixture-qt30h-screen-reference" data-reference-kind="independent-static-approximation" data-reference-tilt-deg="18" {...screen} strokeDasharray={`${3/scale} ${2/scale}`}/>
+    </g>;
+  }
   if(symbol==='pos-compact-15-integrated-printer'&&fixture.assetPresetId==='toshibatec-qt300-15-white-max419'){
     const {base,screen}=qt300PlanMarks(cx,cy,width,depth);
     return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>

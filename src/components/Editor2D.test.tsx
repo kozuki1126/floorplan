@@ -1679,3 +1679,12 @@ it('MGTX nominal F plan backguard and visual ring refs are distinct from legacy 
  const legacy={...base,assetPresetId:'maruzen-mgtx-126e',shapeKey:'stove-range' as const,height:.8};
  expect(renderEditor(false,{fixtures:[legacy]})).not.toContain('fixture-mgtx-backguard');
 });
+
+ it('QT30H exact fixed18 screen approximation uses local mm; old generic has no dedicated mark',()=>{
+ const f:Fixture={...createFixture('register',2,3),id:'qt30h',assetPresetId:'toshibatec-qt30h-12-black-18deg',shapeKey:'pos-flat-12-fixed18',width:.295,depth:.265,height:.142,x:2,y:3,rotation:30,placementMode:'surface'};
+ const tag=renderEditor(false,{fixtures:[f],initialScale:150}).match(/<rect[^>]*data-role="fixture-qt30h-screen-reference"[^>]*>/)?.[0]!;
+ const val=(key:string)=>Number(tag.match(new RegExp(` ${key}="([^"]+)"`))?.[1]);
+ expect(tag).toContain('data-reference-tilt-deg="18"');expect(tag).toContain('independent-static-approximation');
+ expect(val('x')).toBeCloseTo(2.024564,8);expect(val('y')).toBeCloseTo(3.047810687084554,8);expect(val('width')).toBeCloseTo(.245872,8);expect(val('height')).toBeCloseTo(.17537862583089148,8);
+ for(const old of [{...f,assetPresetId:'toshibatec-qt30h-12'},{...f,shapeKey:'pos-flat' as const}])expect(renderEditor(false,{fixtures:[old],initialScale:150})).not.toContain('fixture-qt30h-screen-reference');
+ });

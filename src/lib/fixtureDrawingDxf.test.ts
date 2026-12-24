@@ -127,3 +127,11 @@ it('MGTX model-mm DXF explicitly nominal display and unknown actual front/occupa
  expect(raw).toContain('ACTUAL_FRONT_PROJECTION_STATUS=UNVERIFIED');expect(raw).toContain('ACTUAL_OCCUPIED_ENVELOPE_STATUS=UNVERIFIED');expect(raw).toContain('REGISTERED NOMINAL DISPLAY');expect(raw).not.toContain('FIXED_ENV_D_MM');
  expect(shapes(all,'equipment-reference-mgtx-visual-ring','top')).toHaveLength(64);
 });
+
+it('QT30H CAD native model-mm fixed18° exterior, legacy no reference, exact envelope dimensions',()=>{
+ const f:Fixture={...bs2,id:'qt30h',name:'QT-30H',kind:'register',manufacturer:'東芝テック',model:'WILLPOS-Touch QT-30H 12.1型',assetPresetId:'toshibatec-qt30h-12-black-18deg',shapeKey:'pos-flat-12-fixed18' as Fixture['shapeKey'],width:.295,depth:.265,height:.142,placementMode:'surface'};
+ const d=make([f,{...f,id:'legacy',assetPresetId:'toshibatec-qt30h-12',shapeKey:'pos-flat'}]),before=JSON.stringify(d),all=entities(buildEquipmentDrawingDxf(d,f.id));
+ expect(extent(all.filter(e=>layer(e,'EQ_ENV_FRONT')))).toEqual({x:0,y:0,w:295,h:142});expect(extent(all.filter(e=>layer(e,'EQ_ENV_TOP'))).h).toBeCloseTo(265,5);
+ expect(shapes(all,'equipment-reference-qt30h-inactive-screen','top')).toHaveLength(4);expect(shapes(all,'equipment-reference-qt30h-sloped-display','right')).toHaveLength(2);
+ expect(entities(buildEquipmentDrawingDxf(d,'legacy')).filter(e=>v(e,8)?.startsWith('EQ_REF_'))).toHaveLength(0);expect(JSON.stringify(d)).toBe(before);
+});

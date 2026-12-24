@@ -373,6 +373,7 @@ export type FixtureShapeKey =
   | 'cart-in-disinfection-cabinet-ramp-reference'
   | 'linear-led-base-light-surface'
   | 'pos-compact-15-integrated-printer'
+  | 'pos-flat-12-fixed18'
   | 'sink-single'
   | 'sink-multi'
   | 'stove-tabletop'

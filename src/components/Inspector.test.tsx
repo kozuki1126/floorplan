@@ -142,3 +142,8 @@ it('MGTX nominal body and fixed backguard candidate never claims actual knob pro
  const old=catalogModelAvailability('maruzen-mgtx-126e'),next=catalogModelAvailability('maruzen-mgtx126f-backguard1000');
  expect(old.label).toContain('旧型番参照');expect(next.label).toContain('前面突出未確認');expect(next.detail).toContain('全占有奥行未確認');expect(next.detail).toContain('燃焼・接続・熱・荷重・離隔・安全・施工未認証');
 });
+
+ it('QT30H fixed18 OFF native and old generic have distinct availability/caveats',()=>{
+ const old=catalogModelAvailability('toshibatec-qt30h-12'),exact=catalogModelAvailability('toshibatec-qt30h-12-black-18deg');
+ expect(old.label).toContain('旧型番参照');expect(exact.label).toContain('18°固定・要支持面・消灯');expect(exact.detail).toContain('295×265×142mm');expect(exact.detail).toContain('4:3近似');expect(exact.detail).toContain('施工は未認証');
+ });

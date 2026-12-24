@@ -201,3 +201,16 @@ it('MGTX nominal display H1000 vs bodyH800, front projection/actual occupancy un
   const raw=doc();raw.fixtures=[control];const c=parseSvg(buildEquipmentDrawingSvg(raw,f.id));expect(find(c,'equipment-reference-lines')).toHaveLength(0);expect(metadata(c).reference).toBeNull();if(control.assetPresetId===f.assetPresetId)expect(metadata(c).actualFrontProjectionStatus).toBe('unverified');
  }
 });
+
+it('QT30H fixed 18° static nominal 295×265×142 with 1:5 independent aperture and no accessories',()=>{
+ const f:Fixture={...bs2,id:'qt30h',name:'QT-30H',kind:'register',manufacturer:'東芝テック',model:'WILLPOS-Touch QT-30H 12.1型',assetPresetId:'toshibatec-qt30h-12-black-18deg',shapeKey:'pos-flat-12-fixed18' as Fixture['shapeKey'],placementMode:'surface',width:.295,depth:.265,height:.142,phase:'new'};
+ const d=doc([f]),before=JSON.stringify(d),root=parseSvg(buildEquipmentDrawingSvg(d,f.id)),m=metadata(root);
+ expect(m.scaleDenominator).toBe(5);expect(m.registeredDimensionsMm).toEqual({width:295,depth:265,height:142});expect(m.manufacturerNominalDimensionsMm).toEqual(m.registeredDimensionsMm);
+ expect(m.manufacturerNominalDetailsMm.fixedPublishedTiltDeg).toBe(18);expect(m.manufacturerNominalDetailsMm.manufacturerTiltRangeDeg).toEqual([18,24]);expect(m.manufacturerNominalDetailsMm.magneticReaderExcluded).toBe(true);
+ expect(m.reference.nearSha256).toMatch(/^08d90b02/);expect(m.reference.modelReferenceMm.activeAperturePlanDepthMm).toBeCloseTo(175.37862583,6);expect(m.reference.modelReferenceMm.topSupport).toBe(false);
+ expect(find(root,'equipment-reference-qt30h-inactive-screen')).toHaveLength(2);expect(find(root,'equipment-reference-qt30h-sloped-display')).toHaveLength(2);expect(find(root,'equipment-qt30h-nominal-facts')).toHaveLength(1);
+ expect(JSON.stringify(d)).toBe(before);
+ for(const control of [{...f,assetPresetId:'toshibatec-qt30h-12'},{...f,shapeKey:'pos-flat' as Fixture['shapeKey']},{...f,height:.15},{...f,placementMode:'floor' as const},{...f,fixtureTypeId:'unknown'}]){
+  const raw=doc();raw.fixtures=[control];const c=parseSvg(buildEquipmentDrawingSvg(raw,f.id));expect(find(c,'equipment-reference-lines')).toHaveLength(0);expect(metadata(c).reference).toBeNull();
+ }
+});

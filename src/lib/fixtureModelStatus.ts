@@ -2,7 +2,7 @@ import type { AssetModel, Ceiling, Fixture, FixtureTypeDefinition, Opening, Wall
 import { builtinAssetForPreset, builtinManifestForPreset, isReservedBuiltinStorageKey } from './builtinAssets';
 import type { VerifiedNativeAsset } from './verifiedImportRegistry';
 import { findAssetPreset, resolveAssetRenderProfile } from '../data/fixtureAssets';
-import { fixturePlacementMode, hasGroundedGeometricSupport, hasValidDirectCeilingReferenceHost, hasValidWallFixtureHost, isVisualOnlyQt300, hasGroundedQt300Reference, mgtxNominal } from './fixturePlacement';
+import { fixturePlacementMode, hasGroundedGeometricSupport, hasValidDirectCeilingReferenceHost, hasValidWallFixtureHost, isVisualOnlyQt300, hasGroundedQt300Reference, mgtxNominal, isVisualOnlyQt30h, hasGroundedQt30hReference, qt30hNominal } from './fixturePlacement';
 
 interface ModelState { fixtures:Fixture[];fixtureTypes:FixtureTypeDefinition[];assets:AssetModel[] }
 interface PlacementContext {storeyHeight?:number;walls?:Wall[];ceilings?:Ceiling[];openings?:Opening[]}
@@ -82,6 +82,7 @@ export function inspectFixtureModelReference(fixture:Fixture,state:ModelState,co
     else if(fixture.assetPresetId==='maruzen-mgtx126f-backguard1000'){dimensionStatus='mismatch';dimensions='寸法不一致・公称本体寸法条件外（前面突出未確認）';}
     else if(fixture.assetPresetId==='panasonic-sar-es120fu-open-glass'){dimensionStatus='mismatch';dimensions='寸法不一致・上部開放ショーケースの厳密原寸条件外';}
     else if(fixture.assetPresetId==='hoshizaki-rft120mtcj-handle476'){dimensionStatus='mismatch';dimensions='寸法不一致・取手込み固定原寸条件外';}
+    else if(fixture.assetPresetId==='toshibatec-qt30h-12-black-18deg'){dimensionStatus='mismatch';dimensions='寸法不一致・18°固定POSの厳密原寸条件外';}
     else if(fixture.assetPresetId==='toshibatec-qt300-15-white-max419'){dimensionStatus='mismatch';dimensions='寸法不一致・最大高固定POSの厳密原寸条件外';}
     else if(fixture.assetPresetId==='panasonic-xfx450denle9'){dimensionStatus='mismatch';dimensions='寸法不一致・天井直付照明の厳密原寸条件外';}
     else if(fixture.assetPresetId==='maruzen-mshc30se-ramp-reference'){dimensionStatus='mismatch';dimensions='寸法不一致・図面スロープ参考の厳密原寸条件外';}
@@ -97,7 +98,7 @@ export function inspectFixtureModelReference(fixture:Fixture,state:ModelState,co
   else if(!finitePose)placement='位置または外形が未確認';
   else if(reference&&mode!==reference.placementMode)placement=`設置方式不一致（登録 ${modeLabel[reference.placementMode]}／編集 ${modeLabel[mode]}）`;
   else if(mode==='surface'){
-    placementMatch=isVisualOnlyQt300(fixture)?hasGroundedQt300Reference(fixture,state.fixtures):hasGroundedGeometricSupport(fixture,state.fixtures);
+    placementMatch=isVisualOnlyQt30h(fixture)?hasGroundedQt30hReference(fixture,state.fixtures):isVisualOnlyQt300(fixture)?hasGroundedQt300Reference(fixture,state.fixtures):hasGroundedGeometricSupport(fixture,state.fixtures);
     placement=placementMatch?'卓上支持面の図面上の幾何条件一致':'卓上支持面が未確認・原寸表示の支持条件外';
   }else if(mode==='wall'){
     placementMatch=context.storeyHeight!==undefined&&hasValidWallFixtureHost(fixture,context.walls??[],context.storeyHeight,context.ceilings,context.openings);
@@ -133,7 +134,8 @@ export function inspectFixtureModelReference(fixture:Fixture,state:ModelState,co
     ||(fixture.kind==='fridge'&&fixture.manufacturer==='パナソニック'&&fixture.model==='SAR-ES120FU');
   const mgtxIdentityMatch=fixture.assetPresetId!=='maruzen-mgtx126f-backguard1000'
     ||(fixture.kind==='stove'&&fixture.manufacturer==='マルゼン'&&fixture.model==='MGTX-126F');
-  const shapeMatch=reference?Boolean(expectedShape&&fixture.shapeKey===expectedShape&&mshcIdentityMatch&&xfxIdentityMatch&&qt300IdentityMatch&&rftIdentityMatch&&sarIdentityMatch&&mgtxIdentityMatch||defaultChairShapeMatch):true;
+  const qt30hIdentityMatch=fixture.assetPresetId!=='toshibatec-qt30h-12-black-18deg'||(fixture.kind==='register'&&fixture.manufacturer==='東芝テック'&&fixture.model==='WILLPOS-Touch QT-30H 12.1型');
+  const shapeMatch=reference?Boolean(expectedShape&&fixture.shapeKey===expectedShape&&mshcIdentityMatch&&xfxIdentityMatch&&qt300IdentityMatch&&rftIdentityMatch&&sarIdentityMatch&&mgtxIdentityMatch&&qt30hIdentityMatch||defaultChairShapeMatch):true;
   let shape:string|null=null;
   let shapeStatus:FixtureModelReferenceStatus['shapeStatus']='none';
   if(fixture.assetPresetId==='fujitsu-as-x404r2'&&fixture.shapeKey==='aircon-wall'){
@@ -148,7 +150,7 @@ export function inspectFixtureModelReference(fixture:Fixture,state:ModelState,co
   }else if(reference){
     shape='対応する専用形状参照が未確認';shapeStatus='unknown';
   }
-  const referenceConditionsMatch=registrationStatus==='matched'&&Boolean(linked&&fixture.assetPresetId===linked.presetId)&&(dimensionStatus==='exact'||dimensionStatus==='within-tolerance')&&placementMatch&&shapeMatch&&(fixture.assetPresetId!=='maruzen-mgtx126f-backguard1000'||mgtxNominal(fixture));
+  const referenceConditionsMatch=registrationStatus==='matched'&&Boolean(linked&&fixture.assetPresetId===linked.presetId)&&(dimensionStatus==='exact'||dimensionStatus==='within-tolerance')&&placementMatch&&shapeMatch&&(fixture.assetPresetId!=='maruzen-mgtx126f-backguard1000'||mgtxNominal(fixture))&&(fixture.assetPresetId!=='toshibatec-qt30h-12-black-18deg'||qt30hNominal(fixture));
   const dimensionScope=fixture.assetPresetId==='maruzen-mgtx126f-backguard1000'?'nominal-body-with-fixed-backguard-front-projection-unverified' as const:undefined;
   const headline=referenceConditionsMatch?(dimensionScope?'公称寸法モデルの登録参照条件一致（全占有未確認）':'原寸モデルの登録参照条件一致')
     :registrationStatus==='unassigned'?'内蔵モデル未割当・寸法参照'
