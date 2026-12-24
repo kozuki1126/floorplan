@@ -272,3 +272,12 @@ it('AGV-G390X exact native CAD depth474.5 and D460 nominal layer',()=>{
  expect(shapes(all,'equipment-reference-agv-shelf','front')).toHaveLength(4);expect(raw).toContain('AGV_BODY_D_MM=460');expect(raw).toContain('AGV_CLOSED_D_MM=474.5');expect(raw).toContain('AGV_HANDLE_PROJECTION_MM=14.5');expect(raw).toContain('AGV_INTERIOR_D_MM=418.5');
  expect(entities(buildEquipmentDrawingDxf(d,'legacy')).filter(e=>v(e,8)?.startsWith('EQ_REF_'))).toHaveLength(0);expect(JSON.stringify(d)).toBe(before);
 });
+
+it('SSC-05MSD CAD fixed reference envelope and nominal body separate, ungrounded no detail',()=>{
+ const f:Fixture={...bs2,id:'ssc',name:'SSC-05MSD',kind:'custom',manufacturer:'マルゼン',model:'SSC-05MSD',assetPresetId:'maruzen-ssc05msd-fixed740625715',shapeKey:'combi-oven-static-glass-closed',width:.74,depth:.625,height:.715,x:1,y:1,rotation:0,placementMode:'surface',supportFixtureId:'host'};
+ const h:Fixture={...f,id:'host',name:'Host',kind:'counter',shapeKey:'worktable-open',assetPresetId:undefined,placementMode:'floor',supportFixtureId:undefined,width:1.4,depth:1.2,height:.8005,x:.7,y:.7};
+ const d=make([h,f,{...f,id:'missing',supportFixtureId:'absent'}]),before=JSON.stringify(d),raw=buildEquipmentDrawingDxf(d,f.id),all=entities(raw);
+ expect(extent(all.filter(e=>layer(e,'EQ_ENV_FRONT')))).toEqual({x:0,y:0,w:740,h:715});expect(extent(all.filter(e=>layer(e,'EQ_ENV_TOP'))).h).toBe(625);expect(extent(all.filter(e=>layer(e,'EQ_NOM_TOP'))).h).toBe(560);
+ expect(shapes(all,'equipment-reference-ssc-grid','front')).toHaveLength(2);expect(raw).toContain('SSC_FIXED_W_MM=740');expect(raw).toContain('SSC_BODY_D_MM=560');expect(raw).toContain('SSC_CURRENT_OCCUPIED_EXTENT=UNVERIFIED');expect(raw).toContain('REGISTERED DRAWING FIXED REFERENCE');
+ expect(entities(buildEquipmentDrawingDxf(d,'missing')).filter(e=>v(e,8)?.startsWith('EQ_REF_'))).toHaveLength(0);expect(JSON.stringify(d)).toBe(before);
+});

@@ -224,3 +224,13 @@ it('ZAP A25706 catalog shows standalone actual dimensions, supplied base only, o
 it('AGV-G390X closed depth 474.5 exact and 3-pane appearance separate from old generic',()=>{
  const fresh=catalogModelAvailability('sdrs-agvg390x-handle4745'),old=catalogModelAvailability('sanden-agv90x');expect(fresh.detail).toContain('423×460×1378mm');expect(fresh.detail).toContain('取手14.5mm込みD474.5mm');expect(fresh.detail).toContain('網棚317×367mm×4');expect(fresh.detail).toContain('三面ガラス');expect(fresh.detail).toContain('光学');expect(old.label).not.toContain('内蔵実寸3D');
 });
+
+it('AGV selected meta-row retains exact half-mm depth, rather than rounded legacy 475',()=>{
+ const fixture=createFixtureFromPreset(findAssetPreset('sdrs-agvg390x-handle4745')!,2,2);
+ const noop=()=>{};
+ const ui=renderToStaticMarkup(<Inspector readOnly={false} zones={[]} fixtures={[fixture]} obstacles={[]} walls={[]} openings={[]} ceilings={[]} materials={[]} selection={{type:'fixture',id:fixture.id}} onSelectSupportFixture={noop} onChangeFixtureSupport={noop} onRepeatFurniture={noop} onUpdateZone={noop} onUpdateFixture={noop} onUpdateObstacle={noop} onUpdateWall={noop} onUpdateOpening={noop} onUpdateCeiling={noop} onAddFixture={noop} onAddAssetPreset={noop} onAddObstacle={noop} onAddWall={noop} onAddOpening={noop} onAddCeiling={noop} onDuplicate={noop} onDelete={noop}/>);
+ expect(ui).toMatch(/class="meta-row"[^>]*>.*?423×474\.5×1378mm/);
+});
+it('SSC fixed-components drawing reference clearly separates published body and maintenance',()=>{
+ const status=catalogModelAvailability('maruzen-ssc05msd-fixed740625715');expect(status.detail).toContain('680×560×685mm');expect(status.detail).toContain('740×625×715mm');expect(status.detail).toContain('付属網3');expect(status.detail).toContain('後300/左500mm');expect(status.detail).toContain('現行占有');
+});

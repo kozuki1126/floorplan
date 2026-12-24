@@ -1687,3 +1687,17 @@ it('AGV-G390X project ZIP summary preserves precise D474.5 and edited474.6, lega
  const summary=await archive.file(summaryPath)!.async('string'),csv=await archive.file(csvPath)!.async('string');for(const [name,D] of [['exact','474.5'],['edited','474.6'],['legacy','475']])expect(summary.split('\n').find(l=>l.startsWith('- AGV '+name+':'))).toContain('423×'+D+'×1378mm');
  expect(csv).toContain(',474.5,');expect(csv).toContain(',474.6,');expect(csv).toContain(',475,');expect(JSON.stringify(d)).toBe(before);
 });
+
+it('SSC-05MSD full grounded fixed reference and precise FL, edited supported authored geometry, invalid unconfirmed',async()=>{
+ const d=makeDocument(createDefaultProject('retail'),[],[],[]),level=d.levels[0]!;
+ const f:Fixture={id:'ssc',name:'SSC-05MSD',kind:'custom',manufacturer:'マルゼン',model:'SSC-05MSD',assetPresetId:'maruzen-ssc05msd-fixed740625715',shapeKey:'combi-oven-static-glass-closed',levelId:level.id,x:1,y:1,width:.74,depth:.625,height:.715,rotation:0,color:'#888',locked:false,placementMode:'surface',supportFixtureId:'host'};
+ const h:Fixture={...f,id:'host',name:'Host',kind:'counter',shapeKey:'worktable-open',assetPresetId:undefined,placementMode:'floor',supportFixtureId:undefined,width:1.4,depth:1.2,height:.8005,x:.7,y:.7};
+ d.fixtures=[h,f,{...f,id:'edited',height:.7145},{...f,id:'edge',x:1.37},{...f,id:'missing',supportFixtureId:'absent'},{...f,id:'wrong-mode',placementMode:'floor',supportFixtureId:undefined}];const before=JSON.stringify(d),a=equipmentScheduleEntries(d);
+ expect(a[1]!.lines[5]).toContain('FL+800.5mm（参考下端）');expect(a[1]!.lines[5]).toContain('FL+1515.5mm（参考上端）');expect(a[1]!.lines[5]).toContain('現占有未確認');expect(a[1]!.mountNeedsReview).toBe(false);expect(a[2]!.lines[5]).toContain('FL+1515mm（参考上端）');expect(a[2]!.mountNeedsReview).toBe(true);
+ for(const e of a.slice(3)){expect(e.mountNeedsReview).toBe(true);expect(e.lines[5]).not.toContain('FL+');}
+ const csv=(await fixturesCsvBlob(d).text()).replace(/^\uFEFF/,'').split('\r\n').map(l=>l.split(','));const i=(name:string)=>csv[0]!.indexOf(name);
+ expect(csv[2]![i('FL下端参考(mm)')]).toBe('800.5');expect(csv[3]![i('FL下端参考(mm)')]).toBe('800.5');expect(csv[4]![i('FL下端参考(mm)')]).toBe('');expect(csv[5]![i('FL下端参考(mm)')]).toBe('');expect(csv[6]![i('FL下端参考(mm)')]).toBe('');
+ const svg=await (await svgBlob(d)).text();expect(svg).toContain('data-ssc-reference-status="valid"');expect(svg).toContain('data-ssc-reference-status="needs-review"');
+ const raw=await dxfBlob(d).text();expect(raw).toContain('SSC_FIXED_W_MM=740');expect(raw).toContain('SSC_ACTUAL_OCCUPIED_EXTENT=UNVERIFIED');expect(raw).toContain('SSC_FL_TOP_MM=1515.5');expect(raw).toContain('SSC_FL_TOP_MM=1515');expect(raw).toContain('SSC_FL_TOP_MM=UNKNOWN');
+ expect(summaryMarkdown(d,{issues:[],score:100})).toContain('740×625×715mm（図面固定参考・現占有未確認）');expect(JSON.stringify(d)).toBe(before);
+});

@@ -210,6 +210,14 @@ export const FIXTURE_ASSET_PRESETS: FixtureAssetPreset[] = [
     sourceNote: 'メーカー図面D22287の公称本体1200×600×800mm（脚可変790〜830）、取手参考突出26mmを含む奥行626mm計画値、標準脚100mm。天板D600は全外形と区別。閉扉独自外観、冷却・容量・耐荷重・衛生・施工未認証。',
   },
   {
+    id: 'maruzen-ssc05msd-fixed740625715', category: 'kitchen',
+    label: 'SSC-05MSD スチコン（固定部品込図面参考・閉扉停止）',
+    manufacturer: 'マルゼン', model: 'SSC-05MSD', kind: 'custom',
+    widthMm: 740, depthMm: 625, heightMm: 715, color: '#919ba5',
+    sourceUrl: 'https://www.maruzen-kitchen.co.jp/pdf/syouninzu/SSC-05MSD.pdf',
+    sourceNote: '2020.12公式図面09635 本体680×560×685mm、固定左60・前取手65・上30mm込み740×625×715mm参考外形。庫内375×390×398、棚位置68mm×5、付属網3。柔軟ホース除外、後300/左500mm保守参考別、現行設置占有未確認。閉扉停止、全外形の幾何支持必要。加熱・蒸気・荷重・電気・給排水・施工未認証。',
+  },
+  {
     id: 'hoshizaki-mic3a-min403', category: 'kitchen',
     label: 'MIC-3A スチコン（取手込D553・最低高403・閉扉）',
     manufacturer: 'ホシザキ', model: 'MIC-3A', kind: 'custom',
@@ -1474,6 +1482,7 @@ const ASSET_RENDER_PROFILES: Record<string, AssetRenderProfile> = {
   'yamazaki-yw20lid': { shapeKey: 'dual-inlet-wastebin', placementMode: 'floor' },
   'maruzen-bshd064h': { shapeKey: 'handwash-dispenser-stand', placementMode: 'floor' },
   'hoshizaki-rt120mncgml': { shapeKey: 'cold-worktable-closed', placementMode: 'floor' },
+  'maruzen-ssc05msd-fixed740625715': { shapeKey: 'combi-oven-static-glass-closed', placementMode: 'surface' },
   'hoshizaki-mic3a-min403': { shapeKey: 'combi-oven-closed', placementMode: 'surface' },
   'maruzen-bds156': { shapeKey: 'dish-cupboard-closed', placementMode: 'floor' },
   'maruzen-cr44': { shapeKey: 'rice-cart-low', placementMode: 'floor' },

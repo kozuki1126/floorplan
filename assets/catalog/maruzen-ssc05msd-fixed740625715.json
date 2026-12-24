@@ -1,0 +1,234 @@
+{
+  "assetId": "maruzen-ssc05msd-fixed740625715",
+  "revision": "0.1.2",
+  "shapeKey": "combi-oven-static-glass-closed",
+  "maker": "マルゼン",
+  "model": "SSC-05MSD",
+  "nominalMm": [
+    740,
+    625,
+    715
+  ],
+  "nominalBodyMm": [
+    680,
+    560,
+    685
+  ],
+  "referenceScope": "2020.12 manufacturer drawing fixed component closed reference including parenthetical left60, front65 and top30. Current installed/as-shipped occupied extent unverified.",
+  "placementMode": "surface",
+  "supportSurface": false,
+  "fidelity": {
+    "appearance": "Independent static closed electric combi oven, stainless shell, dark blue door, inert handle and knob/control panel, two glass panes, five rack positions with three supplied wire grids at independent example heights. No flexible hose, cord, accessories, food, functional lighting, steam or operation."
+  },
+  "qaTargets": {
+    "lodTriangles": {
+      "near": 12000,
+      "mid": 3000,
+      "far": 500
+    }
+  },
+  "sourceFacts": {
+    "identity": "Maruzen SSC-05MSD electric Super Steam. Drawing number 09635 dated 2020.12, current official exact model product page separately confirms nominal dimensions and five rack positions.",
+    "sources": [
+      {
+        "url": "https://www.maruzen-kitchen.co.jp/pdf/syouninzu/SSC-05MSD.pdf",
+        "facts": "Drawing reference body W680 D560 H685 incl feet; side left fixed valve parenthetical60, front closed handle parenthetical65, top30 reference. Closed fixed component reference sum W740 D625 H715. Feet W550 D365 center pitch, side rear85/front110, x margin65, bottom body FL90. Interior W375 D390 H398, five levels pitch68. Three wire grids supplied. Two glass layers in door, front control, right hinges, left handle. Flexible hoses, drain/power cords and door-open clearance are excluded, no installation claims."
+      },
+      {
+        "url": "https://www.maruzen-kitchen.co.jp/product/warmer-all/stcon/item-stcon_standard/",
+        "facts": "Current product exact model SSC-05MSD, five 2/3 GN rack positions. Nominal body dimensions and cavity dimensions agree. Official product visual cues steel, dark front door glass panel, handle, inert controls."
+      },
+      {
+        "url": "https://www.maruzen-kitchen.co.jp/maruzen-cms/wp-content/uploads/2025/11/SSC-05MSD.jpg",
+        "facts": "Exact official photo viewed via product page image link immediately above SSC-05MSD label (not retained). Steel outer enclosure and vertical door handle/right edge trims, deep muted navy door panel, rounded-corner clear window, tapered single black lever with circular top pivot, yellow control selector and dark OFF display cues. Flexible hose pictured but omitted in this fixed-only reference; appearance only, not dimensional evidence."
+      },
+      {
+        "url": "https://www.maruzen-kitchen.co.jp/catalog/pdf/41001.pdf?p=#page=32",
+        "facts": "Current manufacturer catalogue family SSC-05M(R)SD distinguishes reverse hinge R and nominal W680 D560 H685. The manufacturer separately specifies maintenance space rear300/left500 mm for this range; these are not included in fixed body geometry or checked by this model. Refer to current documentation for actual placement/clearances."
+      },
+      {
+        "url": "https://www.maruzen-kitchen.co.jp/product/search/syouninzu/SSC-05MSD.pdf#page=1",
+        "facts": "Separate newer searchable manufacturer drawing confirms same nominal and chamber sizes. Current exact fixed projection visual not accessible in this source, so installed/as-shipped extent remains unverified."
+      }
+    ],
+    "referenceModelMm": {
+      "outerClosedFixed": [
+        740,
+        625,
+        715
+      ],
+      "body": [
+        680,
+        560,
+        685
+      ],
+      "leftValveProjection": 60,
+      "handleProjection": 65,
+      "topProjection": 30,
+      "feetPitch": [
+        550,
+        365
+      ],
+      "feetCentersX": [
+        -245,
+        305
+      ],
+      "feetCentersY": [
+        -137.5,
+        227.5
+      ],
+      "bodyX": [
+        -310,
+        370
+      ],
+      "bodyY": [
+        -247.5,
+        312.5
+      ],
+      "bodyBottom": 90,
+      "cavity": [
+        375,
+        390,
+        398
+      ],
+      "rackPitch": 68,
+      "rackPositions": 5,
+      "suppliedGrids": 3
+    },
+    "independentApproximation": "Cavity location and opening/frame dimensions, lengths and positions of rack rails, representative three of five grid positions, fixed valve geometry and top capped protrusion, foot diameter/shape, static OFF panel details, glass pane thickness/spacing, stainless finish and dark blue appearance are approximate. No flexible accessories or functional hardware connected. No fire/gas, steam, food or realistic utility scheme.",
+    "limitations": "Drawing release 2020.12 fixed projections rather than verified 2026 as-shipped or as-installed full occupancy. No flexible hoses/cords/plumbing/space clearance or door opening included. No installation, load, sanitation, optical, heat, electrical or JIS/safety certification. No source photo/drawing/texture or logo reproduced."
+  },
+  "limits": [
+    "Visual static reference from manufacturer drawing 09635 2020.12; no current fixed-component envelope endorsement or functional/install/load/heat/electrical/plumbing/safety/JIS certification. No source media copied. Conservative whole footprint needs verified host surface; not an upper support."
+  ],
+  "additionalArchiveProofs": {
+    "source-facts.json": "8e1774aab442e8b9ca67062006a1d2caa8b0e20c821e349deb287b6fe7e0e22b",
+    "validation.json": "67e50e7ecc576f7fce8ccb9cd9d530cb622c21b056e3a7c96e09d91af753ed64",
+    "strict-validation.json": "3e8456804b01bfed8e05dc97599b71959e403604a464312208dbb1cda0650a32",
+    "geometry-validation.json": "dceafe5d2aef923c5c92bdf472e9b674e0ecc48ca04528955cd43dba0fc3f1d0",
+    "outer-plane-overlap.json": "cc9e2737905cf21e225174c014b57391502228cc69cca4a2fe199bb51c6cdf90",
+    "review-four.jpg": "dbcada98a2ebe490e54eacdefa66c10ee8fc2ffa5b580f99ec8967d3853c268c",
+    "review-ab.jpg": "efef47a0ad5a36668243362ee07c7208ff72222e648b0d83dbce359469b706e7",
+    "visual-review.json": "a07528a322a2d19a7cb8ef0b3ca0f1472c86dc67bf0ce243029778793a1e3277"
+  },
+  "dimensionsMm": {
+    "width": 740,
+    "depth": 625,
+    "height": 715
+  },
+  "manufacturer": "マルゼン",
+  "presetManufacturer": "マルゼン",
+  "catalogContract": {
+    "presetId": "maruzen-ssc05msd-fixed740625715",
+    "kind": "custom",
+    "category": "kitchen",
+    "shapeKey": "combi-oven-static-glass-closed",
+    "placementMode": "surface",
+    "fixedReferenceEnvelopeMm": [
+      740,
+      625,
+      715
+    ],
+    "bodyEnvelopeMm": [
+      680,
+      560,
+      685
+    ],
+    "fixedProjectionsMm": {
+      "left": 60,
+      "frontHandle": 65,
+      "top": 30
+    },
+    "cavityMm": [
+      375,
+      390,
+      398
+    ],
+    "rackPositions": 5,
+    "positionPitchMm": 68,
+    "suppliedWireGrids": 3,
+    "glassPaneCount": 2,
+    "maintenanceReferenceMm": {
+      "rear": 300,
+      "left": 500
+    },
+    "maintenanceSeparateNotModeled": true,
+    "fullConservativeEnvelopeGeometricSupportRequired": true,
+    "actualInstalledOccupiedExtentUnverified": true,
+    "supportSurface": false,
+    "ownSurfaceSupport": false,
+    "upperSupport": false,
+    "legacyPresetId": "hoshizaki-mic3a-min403",
+    "legacy500x553x403Unchanged": true
+  },
+  "sourceArchive": {
+    "path": "assets/pilots/maruzen-ssc05msd-fixed740625715-v0.1.2-candidate.zip",
+    "bytes": 738257,
+    "sha256": "e20666f81f7534e45c58c6bcefb69bfddec91e9170140769c8f4788ad41c8922",
+    "revision": "0.1.2"
+  },
+  "release": "not released",
+  "runtimeEvidence": {
+    "snapshotIndexSha256": "1fd10c4fcd67c4ac0ce3436917f9d4af5368f7c2acc4192258c7f9ebfb7fd636",
+    "sourceManifestBeforeAfterSha256": "b24e32c1f44a54485d68b265f1d0a7888ea83bee8969db50bbc96528b7399c02",
+    "suiteSummary": "146 files / 2282 passed / 0 failed, docs167/0, duration78.64s; final suite SHA3a993496550542b50de60650c912ef75b79bee60da36201956ee12808f668de6. Initial TSC footer closing quote missing preserved HOLD, corrected source; initial quiet2280/2282 two test fixture-only failures (demolished host inherited and duplicate makeDocument prohibited), fixed test setup only, app immutable unchanged.",
+    "renderer": {
+      "environment": "VM software WebGL only, not hardware GPU, operations or physical installation",
+      "isolatedNative": 1,
+      "farTriangles": 498,
+      "farDraws": 4,
+      "farBytes": 34564,
+      "fullNative": 12,
+      "fullTriangles": 4542,
+      "fullDraws": 42,
+      "fullBytes": 308628,
+      "invalidNative": 0,
+      "rawChecks": "33/33 (14 isolated,15 full,4 invalid)",
+      "isolatedGlb": {
+        "bytes": 8100644,
+        "sha256": "a93485f81cf9a6869801d3d15a644d7de23ca11d3cf5b9ba3e483519ecbbd8df"
+      },
+      "fullGlb": {
+        "bytes": 10610900,
+        "sha256": "f20d7356e8f69a1b34c01b4467242c29b05f08034d836d1e1c9763e594420159"
+      },
+      "invalidGlb": {
+        "bytes": 8467872,
+        "sha256": "0c2feac61d6cd954284b83f1e75d18aba14ce4bf7f2d14ce7b207d1c04282f44"
+      },
+      "raw": "Native scale1, source/fitted/target740×625×715 mm drawing fixed-reference, exact authored surface support qa-table3 FL800.5→1515.5, two static glass panes with exact source U16 RGBA/F32 opaque RGB bytes and 9 rays each crossing four glass surfaces 244/238/205/199. Full12 incl correct old MIC native plus prior protected references. Invalid native0: missing host, partial680×560 host normalized detached, edited H685 valid geometry but no native; three exact inert boxes no emission/light, old MIC wrong asset link generic1draw; correct old MIC unchanged in full. JSON byte exact all.",
+      "limits": "Two panes and static wire grids, not real optics, heat, steam, electrical, food safety, load, maintenance or installation. Far angular pane and simplified handle/feet, modeled reference not current as-shipped occupancy. No hardware GPU or AAA claim."
+    },
+    "drawingSummary": "Actual A3 native48 paths 1:10 exact W740 D625 H715, explicit 2020.12 fixed reference vs nominal body680×560×685, actual occupied extent unverified. Old MIC/edited/missing support generic24. Exact geometric support FL800.5→1515.5; edited H714 FL1514.5 with geometric support, invalid no FL. Independent 8 machine R12 re-read plus architecture audit0/0, JSON exact. Standard six formats actual, project ZIP summary covered by unit tests only, not actual ZIP run. No formal JIS conformance.",
+    "evidenceFiles": {
+      "rendererCompact": "evidence/aaa-20261224-2135/ssc-renderer-final-actual-compact.zip",
+      "crossformat": "evidence/aaa-20261224-2135/ssc05msd-jis-crossformat-actual.zip",
+      "nativePdf": "evidence/aaa-20261224-2135/ssc05msd-jis-native-pdf.zip",
+      "planPdf": "evidence/aaa-20261224-2135/ssc05msd-jis-plan-pdf.zip",
+      "schedulePdf": "evidence/aaa-20261224-2135/ssc05msd-jis-schedule-pdf.zip",
+      "legacyPdf": "evidence/aaa-20261224-2135/ssc05msd-jis-legacy-pdf.zip",
+      "editedPdf": "evidence/aaa-20261224-2135/ssc05msd-jis-edited-pdf.zip",
+      "missingPdf": "evidence/aaa-20261224-2135/ssc05msd-jis-missing-pdf.zip",
+      "suite": "evidence/aaa-20261224-2135/full-suite-final.log",
+      "firstBuildHold": "evidence/aaa-20261224-2135/ssc-first-build-syntax-HOLD.log",
+      "firstSuiteHold": "evidence/aaa-20261224-2135/ssc-suite-first-2failed-HOLD.log",
+      "ui": "evidence/aaa-20261224-2135/ssc05msd-ui-final-actual.zip"
+    },
+    "uiSummary": "Actual34/34 combined same immutable, first22/22 before expected duplicate import rejection prevented replace dialog; remaining targeted12/12 (initial combined33/34 due harness warning expected different text; observed generic unsupported-format import rejection, no replacement and canonical JSON byte exact, recorded evidence re-evaluated without new browser run). Raw first/intermediate receipts retained. Exact fixed-reference parent FL800.5→1515.5, edited valid geometry FL and dedicated marks absent, missing/partial0.5mm/wrong mode/retired/otherlevel invalid no native/FL, SSC validation target links and no mutation, no upper support. AGV selected footer423×474.5×1378mm and angle blank no write regression, mobile320/390.",
+    "evidenceSha256": {
+      "rendererCompact": "64d263c8f32d158c32ac4dbce249169bca4d42eee06a4c2173059605f622abc6",
+      "crossformat": "1dd9c64113dda2e054244fada1a67faa94042a12538fee11427542748ee6336e",
+      "nativePdf": "cdd39b8b794cf33aaf25e4ccf743353f0005ca3be8515acb20f4fd9c41e8183e",
+      "planPdf": "04144669ac52d730beba3e9b5f19f06a9b2b1d975235d0898434a88503fd1e77",
+      "schedulePdf": "e43c4bdbc4cc9612a40b351f7de6d27b4be543ce0b9aa2ced2e43d08464b1cc5",
+      "legacyPdf": "c1d5c17e4667d8a62fe434e877d82e0e186708d2ffe6242660f2971e264e4dc3",
+      "editedPdf": "0f7059f5dc51e644035844efd38de2216f91ee836230be5dd183ac7ee7f99f36",
+      "missingPdf": "4ede02ad5bfef5b98ecf1d22f540c790fca87cf66237b9b765ed1873e44aee11",
+      "suite": "3a993496550542b50de60650c912ef75b79bee60da36201956ee12808f668de6",
+      "firstBuildHold": "8d9cd5da6e6b13daf6429d82ae434bed3ba49087560bbc9b5853d2c903735f29",
+      "firstSuiteHold": "6aadab90cbb7e94f02c6ed6e30e24286aae89b3d8ebdbf5c671a53b5a4f89a64",
+      "ui": "650856b7eee78f62261d002ebfa96b61ff5088ae11ede9fe4a4740cecc818d07"
+    },
+    "ledgerSummary": "SSC frozen1fd10c4 actual ISO1/full12/invalid0 raw33/33, UI34/34 combined, JIS native48/8 machine CAD R12 and architecture audit0, 146/2282/0. Initial syntax and 2 test-only failures retained; project ZIP actual not run. evidence/aaa-20261224-2135/ssc-renderer-final-actual-compact.zip; evidence/aaa-20261224-2135/ssc05msd-jis-crossformat-actual.zip; evidence/aaa-20261224-2135/ssc05msd-jis-native-pdf.zip; evidence/aaa-20261224-2135/ssc05msd-jis-plan-pdf.zip; evidence/aaa-20261224-2135/ssc05msd-jis-schedule-pdf.zip; evidence/aaa-20261224-2135/ssc05msd-jis-legacy-pdf.zip; evidence/aaa-20261224-2135/ssc05msd-jis-edited-pdf.zip; evidence/aaa-20261224-2135/ssc05msd-jis-missing-pdf.zip; evidence/aaa-20261224-2135/full-suite-final.log; evidence/aaa-20261224-2135/ssc-first-build-syntax-HOLD.log; evidence/aaa-20261224-2135/ssc-suite-first-2failed-HOLD.log; evidence/aaa-20261224-2135/ssc05msd-ui-final-actual.zip"
+  }
+}

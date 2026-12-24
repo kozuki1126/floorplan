@@ -4,7 +4,7 @@ import { findAssetPreset, mm } from '../data/fixtureAssets';
 import { obstacleKindLabel } from '../data/obstacles';
 import type { Ceiling, Fixture, FixtureKind, FixtureTypeDefinition, Level, MaterialDefinition, Obstacle, Opening, Point, StoreProject, ValidationIssue, ValidationResult, VerticalConnection, Wall, Zone, ZoneKind } from '../types';
 import { convexPolygonsOverlap, fixtureBounds, fixturePolygon, orientedFixtureFront, overlapArea, pointToPolygonBoundaryDistance, polygonBounds, polygonDistance, polygonInsidePolygon, polygonInsideProjectFootprint, polygonIntersectionArea, projectFootprintBoundaryRings, rectContains, rectInsidePolygon, rectInsideProjectFootprint, rectsOverlap, shellArea, zoneArea, zonePolygon } from './geometry';
-import { byfpVisibleNominal, hasValidDirectCeilingReferenceHost, isByfpVisibleReference, ceilingFootprint2D, fixtureHeight, fixturePlacementBaseElevation, fixturePlacementMode, isSupportFixture, isValidFixtureSupport } from './fixturePlacement';
+import { byfpVisibleNominal, hasValidDirectCeilingReferenceHost, isByfpVisibleReference, hasGroundedSsc05msdReference, isSsc05msdReference, ceilingFootprint2D, fixtureHeight, fixturePlacementBaseElevation, fixturePlacementMode, isSupportFixture, isValidFixtureSupport } from './fixturePlacement';
 import { analyzeDesign, scopeAnalysisInput, type AnalysisInput, type AnalysisScopeInfo } from './analysis';
 import { levelHeight } from './levels';
 import { customerSeatCapacity } from './seating';
@@ -470,6 +470,11 @@ export function validate(
         levelId:fixture.levelId,targetId:fixture.id,targetType:'fixture',
         category:'equipment',ruleId:'equipment.byfp.ceiling-host-unconfirmed',
       });
+    }
+    // SSC geometric support is independent of strict registered model size; use the same canonical chain as FL and UI.
+    if(isSsc05msdReference(fixture)&&fixture.phase!=='demolish'&&!hasGroundedSsc05msdReference(fixture,fixtures)){
+      issues.push({severity:'warn',message:`卓上機器「${fixture.name}」の全外形の支持面が未確認です（FL未確認・仮表示）。同一階の既知高支持面、外形包含、支持参照を確認してください`,
+        levelId:fixture.levelId,targetId:fixture.id,targetType:'fixture',category:'equipment',ruleId:'equipment.ssc.surface-host-unconfirmed'});
     }
     const baseElevation = fixturePlacementBaseElevation(fixture, fixtures, fixtureCeilingHeight, authoredCeilings);
     if (baseElevation + height > fixtureCeilingHeight + 0.001) {

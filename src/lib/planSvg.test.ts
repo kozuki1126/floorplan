@@ -2167,3 +2167,14 @@ it('AGV-G390X closed 474.5 visual projection exact, old 475 and edited 474.6 dis
  const edited=buildPlanSvg(floorplan({fixtures:[{...f,depth:.4746}],zones:[]}));expect(edited).toContain('data-registered-depth-mm="474.6"');expect(edited).not.toContain('fixture-agv-body-reference');expect(edited).toContain('data-agv-reference-status="needs-review"');
  const old=buildPlanSvg(floorplan({fixtures:[{...f,assetPresetId:'sanden-agv90x',shapeKey:'showcase-glass',manufacturer:'サンデン',model:'AGV-90X-E',depth:.475}],zones:[]}));expect(old).toContain('data-registered-depth-mm="475"');expect(old).not.toContain('fixture-agv-body-reference');expect(old).not.toContain('data-agv-reference-status');
 });
+
+it('SSC-05MSD fixed reference exact and whole footprint grounded only, edited geometry may retain FL',()=>{
+ const f:Fixture={...fixture,id:'ssc',name:'SSC-05MSD',kind:'custom',manufacturer:'マルゼン',model:'SSC-05MSD',shapeKey:'combi-oven-static-glass-closed',assetPresetId:'maruzen-ssc05msd-fixed740625715',placementMode:'surface',supportFixtureId:'host',width:.74,depth:.625,height:.715,x:1,y:1,rotation:0,phase:'new'};
+ const h:Fixture={...fixture,id:'host',name:'Host',kind:'counter',shapeKey:'worktable-open',assetPresetId:undefined,width:1.4,depth:1.2,height:.8005,x:.7,y:.7,rotation:0,placementMode:'floor',phase:'new'};
+ const d=floorplan({fixtures:[h,f],zones:[]}),before=JSON.stringify(d),svg=buildPlanSvg(d);
+ expect(svg).toContain('data-role="fixture-ssc-body-reference" data-reference-kind="independent-fixed-reference"');expect(svg.match(/data-role="fixture-ssc-top-cap-reference"/g)).toHaveLength(2);expect(svg).toContain('data-ssc-reference-status="valid" data-ssc-fixed-reference-mm="740 625 715" data-ssc-body-mm="680 560 685" data-ssc-actual-occupied-status="unverified" data-ssc-reference-fl-top-mm="1515.5"');expect(svg).toContain('data-reference-fl-base-mm="800.5"');expect(JSON.stringify(d)).toBe(before);
+ const edited=buildPlanSvg(floorplan({fixtures:[h,{...f,width:.739}],zones:[]}));expect(edited).not.toContain('fixture-ssc-body-reference');expect(edited).toContain('data-ssc-reference-status="needs-review"');expect(edited).toContain('data-reference-fl-base-mm="800.5"');
+ for(const bad of [[{...h,x:1,width:.7},f],[h,{...f,supportFixtureId:undefined}],[h,{...f,placementMode:'floor' as const}],[h,{...h},f]]){
+  const t=buildPlanSvg(floorplan({fixtures:bad,zones:[]}));expect(t).not.toContain('fixture-ssc-body-reference');expect(t).toContain('data-ssc-reference-status="needs-review"');expect(t).not.toContain('data-ssc-reference-fl-top-mm');expect(t).not.toContain('data-reference-fl-base-mm');
+ }
+});

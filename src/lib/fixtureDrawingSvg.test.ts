@@ -391,3 +391,14 @@ it('AGV-G390X half-mm closed envelope D474.5, nominal body460, no old detail',()
   const c=parseSvg(buildEquipmentDrawingSvg(doc([control]),f.id));expect(metadata(c).reference).toBeNull();expect(find(c,'equipment-reference-lines')).toHaveLength(0);
  }
 });
+
+it('SSC-05MSD fixed drawing envelope requires complete geometric support, unverified current extent',()=>{
+ const f:Fixture={...bs2,id:'ssc',name:'SSC-05MSD',kind:'custom',manufacturer:'マルゼン',model:'SSC-05MSD',assetPresetId:'maruzen-ssc05msd-fixed740625715',shapeKey:'combi-oven-static-glass-closed',placementMode:'surface',supportFixtureId:'host',width:.74,depth:.625,height:.715,x:1,y:1,rotation:0,phase:'new'};
+ const h:Fixture={...f,id:'host',name:'Host',kind:'counter',shapeKey:'worktable-open',assetPresetId:undefined,placementMode:'floor',supportFixtureId:undefined,width:1.4,depth:1.2,height:.8005,x:.7,y:.7};
+ const d=doc([h,f]),before=JSON.stringify(d),svg=buildEquipmentDrawingSvg(d,f.id),root=parseSvg(svg),m=metadata(root);
+ expect(m.scaleDenominator).toBe(10);expect(m.registeredDimensionsMm).toEqual({width:740,depth:625,height:715});expect(m.manufacturerNominalDimensionsMm).toEqual({width:680,depth:560,height:685});expect(m.fixedReferenceEnvelopeDimensionsMm).toEqual({width:740,depth:625,height:715});expect(m.actualOccupiedEnvelopeStatus).toBe('unverified');expect(m.manufacturerNominalDetailsMm.interiorMm).toEqual([375,390,398]);expect(m.manufacturerNominalDetailsMm.rackPositions).toBe(5);expect(m.manufacturerNominalDetailsMm.suppliedGrids).toBe(3);expect(m.topSupport).toBe(false);expect(m.reference.nearSha256).toMatch(/^1b531650/);
+ expect(find(root,'equipment-ssc-nominal-body')).toHaveLength(3);expect(find(root,'equipment-reference-ssc-grid')).toHaveLength(2);expect(find(root,'equipment-reference-ssc-front-glass')).toHaveLength(1);expect(svg).toContain('現占有未確認');expect(JSON.stringify(d)).toBe(before);
+ for(const g of [[f],[h,{...f,width:.739}],[{...h,x:1,width:.7},f],[h,{...f,fixtureTypeId:'unknown'}],[h,{...h},f]]){
+  const c=parseSvg(buildEquipmentDrawingSvg({...doc([h,f]),fixtures:g},f.id));expect(metadata(c).reference).toBeNull();expect(find(c,'equipment-reference-lines')).toHaveLength(0);
+ }
+});

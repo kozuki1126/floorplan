@@ -1139,3 +1139,23 @@ describe('BYFP56D exact visible thickness validation',()=>{
     expect(invalid({...generic,height:.02,width:.019999},[host])).toBe(true);
   });
 });
+
+
+describe('SSC-05MSD grounded surface validation parity',()=>{
+  const project=createDefaultProject('retail');
+  const desk:Fixture={...createFixture('counter',2,2),id:'ssc-desk',x:0,y:0,width:4,depth:3,height:.8005,rotation:0,placementMode:'floor',phase:'new'};
+  const exact:Fixture={...createFixtureFromPreset(findAssetPreset('maruzen-ssc05msd-fixed740625715')!,1,1),id:'ssc',x:1,y:1,rotation:0,supportFixtureId:desk.id,phase:'new'};
+  const warnings=(fixture:Fixture,parents:Fixture[])=>validate(project,[],[fixture,...parents]).issues.filter(issue=>issue.ruleId==='equipment.ssc.surface-host-unconfirmed');
+  it('uses grounded geometry, not strict registered dimensions, to admit SSC support',()=>{
+    expect(warnings(exact,[desk])).toHaveLength(0);
+    expect(warnings({...exact,depth:.6255},[desk])).toHaveLength(0);
+  });
+  it('locates missing, duplicate, overhang, retired, ungrounded and wrong-mode support without invented FL',()=>{
+    const cases:Array<[Fixture,Fixture[]]>=[[{...exact,supportFixtureId:undefined},[desk]],[exact,[]],[exact,[desk,{...desk,name:'duplicate'}]],[{...exact,x:4-.74+.0005},[desk]],[exact,[{...desk,phase:'demolish'}]],[exact,[{...desk,placementMode:'surface',supportFixtureId:'missing'}]],[{...exact,placementMode:'floor'},[desk]],[{...exact,placementMode:'wall'},[desk]],[{...exact,placementMode:'ceiling'},[desk]],[exact,[{...desk,levelId:'other'}]]];
+    for(const [fixture,parents]of cases){const result=warnings(fixture,parents);expect(result).toHaveLength(1);expect(result[0]).toMatchObject({severity:'warn',targetId:fixture.id,targetType:'fixture',levelId:fixture.levelId,category:'equipment'});expect(result[0].message).toContain('FL未確認・仮表示');}
+  });
+  it('keeps unrelated MIC and retired SSC free from the new family-specific warning',()=>{
+    const mic={...createFixtureFromPreset(findAssetPreset('hoshizaki-mic3a-min403')!,1,1),id:'mic'};
+    expect(warnings(mic,[])).toHaveLength(0);expect(warnings({...exact,phase:'demolish'},[])).toHaveLength(0);
+  });
+});

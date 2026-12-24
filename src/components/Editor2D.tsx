@@ -15,7 +15,8 @@ import { vedboPlanMarks } from '../lib/vedboPlanSymbol';
 import { fosSinglePlanMarks } from '../lib/fosSinglePlanSymbol';
 import { zapA25706PlanMarks } from '../lib/zapA25706PlanSymbol';
 import { agvPlanMarks } from '../lib/agvPlanSymbol';
-import { zapA25706Nominal, agvG390xNominal } from '../lib/fixturePlacement';
+import { ssc05msdPlanMarks } from '../lib/ssc05msdPlanSymbol';
+import { zapA25706Nominal, agvG390xNominal, hasValidSsc05msdSupport } from '../lib/fixturePlacement';
 import { frbcClosedPlanMarks } from '../lib/frbcClosedPlanSymbol';
 import { bsm126rPlanMarks } from '../lib/bsm126rPlanSymbol';
 import { daikinClosedWallPlanMarks } from '../lib/daikinClosedWallPlanSymbol';
@@ -2639,7 +2640,7 @@ export function Editor2D({
                   strokeWidth={1.4 / scale}
                   pointerEvents="none"
                 />
-                <FixturePlanSymbol fixture={fixture} scale={scale} />
+                <FixturePlanSymbol fixture={fixture} fixtures={fixtures} scale={scale} />
               </g>
             );
           })}
@@ -4144,7 +4145,7 @@ export function Editor2D({
   );
 }
 
-function FixturePlanSymbol({ fixture, scale }: { fixture: Fixture; scale: number }) {
+function FixturePlanSymbol({ fixture, fixtures, scale }: { fixture: Fixture; fixtures: Fixture[]; scale: number }) {
   if (Math.min(fixture.width, fixture.depth) * scale < 12) return null;
   const { x, y, width, depth } = fixture;
   const cx = x + width / 2;
@@ -4203,6 +4204,15 @@ function FixturePlanSymbol({ fixture, scale }: { fixture: Fixture; scale: number
     const {back}=billyPlanMarks(cx,cy,width,depth);
     return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
       <line data-role="fixture-billy-back-reference" data-reference-kind="independent-rear-board-not-anchor" {...back} strokeDasharray={`${3/scale} ${2/scale}`}/>
+    </g>;
+  }
+  if(symbol==='combi-oven-static-glass-closed'&&hasValidSsc05msdSupport(fixture,fixtures)){
+    const {body,handle,sideValve,topCaps}=ssc05msdPlanMarks(cx,cy,width,depth);
+    return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
+      <rect data-role="fixture-ssc-body-reference" data-reference-kind="independent-fixed-reference" {...body}/>
+      <rect data-role="fixture-ssc-handle-reference" {...handle}/>
+      <rect data-role="fixture-ssc-valve-reference" data-reference-kind="static-not-utility" {...sideValve}/>
+      {topCaps.map((cap,i)=><ellipse key={i} data-role="fixture-ssc-top-cap-reference" data-reference-kind="static-not-utility" {...cap}/>)}
     </g>;
   }
   if(symbol==='showcase-three-glass-mirror-closed'&&agvG390xNominal(fixture)){

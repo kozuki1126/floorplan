@@ -261,3 +261,11 @@ it('AGV-G390X 48 native paths and decimal D474.5 in selectable dimensions',()=>{
  const split=splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,f.id));expect(split.labels.map(v=>v.text)).toEqual(['W 423','H 1378','D 474.5']);expect(split.shapes.filter(x=>x.kind==='rect'&&x.strokeWidth===.45).map(x=>[x.w,x.h])).toEqual([[21.15,23.725],[21.15,68.9],[23.725,68.9]]);
  expect(split.shapes).toHaveLength(48);expect(splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,'legacy')).shapes).toHaveLength(24);
 });
+
+it('SSC-05MSD grounded fixed-component reference A3 native48, no support means24',()=>{
+ const f:Fixture={...fixture,id:'ssc',name:'SSC-05MSD',kind:'custom',manufacturer:'マルゼン',model:'SSC-05MSD',assetPresetId:'maruzen-ssc05msd-fixed740625715',shapeKey:'combi-oven-static-glass-closed',width:.74,depth:.625,height:.715,x:1,y:1,rotation:0,placementMode:'surface',supportFixtureId:'host'};
+ const h:Fixture={...f,id:'host',name:'Host',kind:'counter',shapeKey:'worktable-open',assetPresetId:undefined,placementMode:'floor',supportFixtureId:undefined,width:1.4,depth:1.2,height:.8005,x:.7,y:.7};
+ const d=makeDocument(createDefaultProject('retail'),[],[h,f,{...f,id:'missing',supportFixtureId:'absent'}],[]);
+ const split=splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,f.id));expect(split.labels.map(v=>v.text)).toEqual(['W 740','H 715','D 625']);expect(split.shapes.filter(x=>x.kind==='rect'&&x.strokeWidth===.45).map(x=>[x.w,x.h])).toEqual([[74,62.5],[74,71.5],[62.5,71.5]]);
+ expect(split.shapes).toHaveLength(48);expect(split.shapes.filter(x=>x.dash.join(',')==='0.5,1')).toHaveLength(3);expect(splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,'missing')).shapes).toHaveLength(24);
+});

@@ -1892,3 +1892,10 @@ it('AGV exact 474.5 closed envelope exposes three schematic glass projections an
  const markup=renderEditor(false,{fixtures:[f],initialScale:150});expect(markup.match(/data-role="fixture-agv-body-reference"/g)).toHaveLength(1);expect(markup.match(/data-role="fixture-agv-handle-exclusion-reference"/g)).toHaveLength(1);expect(markup.match(/data-role="fixture-agv-handle-reference"/g)).toHaveLength(1);expect(markup.match(/data-role="fixture-agv-glass-reference"/g)).toHaveLength(3);expect(markup.match(/data-role="fixture-agv-opaque-rear-reference"/g)).toHaveLength(1);
  for(const g of [{...f,depth:.475},{...f,assetPresetId:'sanden-agv90x',shapeKey:'showcase-glass' as const}])expect(renderEditor(false,{fixtures:[g],initialScale:150})).not.toContain('fixture-agv-body-reference');
 });
+
+it('SSC fixed-reference plan marks require exact full grounded envelope, no marks on edited/unsupported',()=>{
+ const f:Fixture={...createFixture('custom',2,3),id:'ssc',assetPresetId:'maruzen-ssc05msd-fixed740625715',shapeKey:'combi-oven-static-glass-closed',manufacturer:'マルゼン',model:'SSC-05MSD',width:.74,depth:.625,height:.715,x:2,y:3,rotation:30,placementMode:'surface',supportFixtureId:'desk'};
+ const desk:Fixture={...createFixture('counter',1,2),id:'desk',levelId:f.levelId,x:1.5,y:2.5,width:1.8,depth:1.8,height:.8,rotation:0,placementMode:'floor'};
+ const markup=renderEditor(false,{fixtures:[desk,f],initialScale:150});expect(markup.match(/data-role="fixture-ssc-body-reference"/g)).toHaveLength(1);expect(markup.match(/data-role="fixture-ssc-handle-reference"/g)).toHaveLength(1);expect(markup.match(/data-role="fixture-ssc-valve-reference"/g)).toHaveLength(1);expect(markup.match(/data-role="fixture-ssc-top-cap-reference"/g)).toHaveLength(2);
+ for(const g of [{...f,depth:.6255},{...f,supportFixtureId:undefined},{...f,assetPresetId:'hoshizaki-mic3a-min403',shapeKey:'combi-oven-closed' as const}])expect(renderEditor(false,{fixtures:[desk,g],initialScale:150})).not.toContain('fixture-ssc-body-reference');
+});
