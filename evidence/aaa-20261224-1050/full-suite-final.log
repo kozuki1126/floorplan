@@ -1,0 +1,17 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> floorplan@3.0.0 test
+> node scripts/check-doc-links.mjs && vitest run --maxWorkers=2
+
+Documentation links: 165 indexes checked, 0 broken.
+
+ RUN  v4.1.10 /tmp/floorplan-20261223/repo
+
+
+ Test Files  84 passed (84)
+      Tests  1578 passed (1578)
+   Start at  10:53:11
+   Duration  64.04s (transform 20.26s, setup 0ms, import 50.12s, tests 45.09s, environment 20ms)
+
+
+Final source content hash (src/scripts/config, sorted): d89ed42608add227a083b896703c3972fce99a23548e262ab8f79097c4f7df02  -

@@ -1,0 +1,47 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> floorplan@3.0.0 test
+> node scripts/check-doc-links.mjs && vitest run
+
+Documentation links: 165 indexes checked, 0 broken.
+
+ RUN  v4.1.10 /tmp/floorplan-20261223/repo
+
+ ❯ src/components/ThreePreview.test.ts (306 tests | 2 failed) 60401ms
+     × bounds the Golden100 detailed candidate to renderer-equivalent compile representatives 9081ms
+     × keeps semantic IDs, quantities, millimetre metadata and material layers identical in fast/detail/GLB staging 5886ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/ThreePreview.test.ts > ThreePreview interaction rendering policy integration > bounds the Golden100 detailed candidate to renderer-equivalent compile representatives
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/components/ThreePreview.test.ts:5216:3
+    5214|   });
+    5215|
+    5216|   it('bounds the Golden100 detailed candidate to renderer-equivalent c…
+       |   ^
+    5217|     const radialGradient = { addColorStop: vi.fn() };
+    5218|     const context = {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/components/ThreePreview.test.ts > ThreePreview facade assembly integration > keeps semantic IDs, quantities, millimetre metadata and material layers identical in fast/detail/GLB staging
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/components/ThreePreview.test.ts:6994:3
+    6992|   });
+    6993|
+    6994|   it('keeps semantic IDs, quantities, millimetre metadata and material…
+       |   ^
+    6995|     const project: StoreProject = {
+    6996|       ...createDefaultProject('retail'),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 83 passed (84)
+      Tests  2 failed | 1576 passed (1578)
+   Start at  10:51:07
+   Duration  110.59s (transform 179.97s, setup 0ms, import 374.72s, tests 175.71s, environment 77ms)
+
