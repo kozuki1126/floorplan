@@ -259,3 +259,13 @@ it('SS-U1 exact fractional H657.5 fixed20, not rounded legacy658',()=>{
   const c=parseSvg(buildEquipmentDrawingSvg(doc([control]),f.id));expect(metadata(c).reference).toBeNull();expect(find(c,'equipment-reference-lines')).toHaveLength(0);expect(metadata(c).registeredDimensionsMm.height).toBeCloseTo(control.height!*1000,6);
  }
 });
+
+it('BSM1-126R full H950 distinct from worktop H800, bowl-left and board-right physical front; old R/RN remain generic',()=>{
+ const f:Fixture={...bs2,id:'bsm',name:'BSM1-126R',kind:'sink',manufacturer:'マルゼン',model:'BSM1-126R',assetPresetId:'maruzen-bsm1-126r-bg950',shapeKey:'sink-drainboard-right-backguard',placementMode:'floor',width:1.2,depth:.6,height:.95,phase:'new'};
+ const d=doc([f]),before=JSON.stringify(d),root=parseSvg(buildEquipmentDrawingSvg(d,f.id)),m=metadata(root);
+ expect(m.scaleDenominator).toBe(20);expect(m.registeredDimensionsMm).toEqual({width:1200,depth:600,height:950});expect(m.manufacturerNominalDimensionsMm.height).toBe(800);expect(m.fixedReferenceEnvelopeDimensionsMm.height).toBe(950);expect(m.manufacturerNominalDetailsMm.backguardDepthMm).toBe(60);expect(m.topSupport).toBe(false);expect(m.reference.nearSha256).toMatch(/^09dca71c/);
+ expect(find(root,'equipment-reference-bsm126r-bowl')).toHaveLength(1);expect(find(root,'equipment-reference-bsm126r-drainboard')).toHaveLength(1);expect(find(root,'equipment-bsm126r-nominal-body')).toHaveLength(2);expect(find(root,'equipment-reference-bsm126r-drain-center')).toHaveLength(2);expect(JSON.stringify(d)).toBe(before);
+ for(const control of [{...f,assetPresetId:'maruzen-bsm1-126r',shapeKey:'sink-single' as const,height:.8},{...f,assetPresetId:'maruzen-bsm1-126rn',model:'BSM1-126RN',shapeKey:'sink-single' as const,height:.8},{...f,height:.8},{...f,placementMode:'wall' as const},{...f,fixtureTypeId:'unknown'}]){
+  const c=parseSvg(buildEquipmentDrawingSvg(doc([control]),f.id));expect(metadata(c).reference).toBeNull();expect(find(c,'equipment-reference-lines')).toHaveLength(0);
+ }
+});

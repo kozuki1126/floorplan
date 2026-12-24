@@ -376,6 +376,7 @@ export type FixtureShapeKey =
   | 'pos-flat-12-fixed18'
   | 'pos-portrait-156-fixed20'
   | 'sink-single'
+  | 'sink-drainboard-right-backguard'
   | 'sink-multi'
   | 'stove-tabletop'
   | 'stove-range'

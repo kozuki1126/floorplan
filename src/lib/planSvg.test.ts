@@ -2063,3 +2063,12 @@ it('SS-U1 plan retains fractional registered H and no narrower support assumptio
  expect(svg).toContain('data-ssu1-reference-status="valid" data-registered-height-mm="657.5" data-ssu1-fixed-tilt-deg="20" data-ssu1-base-w-mm="150" data-ssu1-base-d-mm="200"');expect(svg).not.toContain('data-reference-fl-top-mm');expect(JSON.stringify(d)).toBe(before);
  const old=buildPlanSvg(floorplan({fixtures:[{...f,assetPresetId:'toshibatec-willpos-one-ssu1',model:'WILLPOS-One SS-U1',shapeKey:'pos-compact',height:.658}],zones:[]}));expect(old).not.toContain('data-ssu1-reference-status');expect(old).not.toContain('data-registered-height-mm');
 });
+
+it('BSM1-126R plan distinct backguard/bowl/board, correct top orientation and old variants unchanged',()=>{
+ const f:Fixture={...fixture,id:'bsm',name:'BSM1-126R',kind:'sink',manufacturer:'マルゼン',model:'BSM1-126R',shapeKey:'sink-drainboard-right-backguard',assetPresetId:'maruzen-bsm1-126r-bg950',placementMode:'floor',width:1.2,depth:.6,height:.95,x:1,y:1,rotation:30,phase:'new'};
+ const d=floorplan({fixtures:[f],zones:[]}),before=JSON.stringify(d),svg=buildPlanSvg(d);
+ expect(svg).toContain('data-bsm126r-reference-status="valid" data-bsm126r-worktop-h-mm="800" data-bsm126r-backguard-h-mm="150" data-bsm126r-backguard-d-mm="60" data-bsm126r-full-reference-h-mm="950" data-bsm126r-top-support="none"');expect(svg).toContain('fixture-bsm126r-bowl-reference');expect(svg).toContain('fixture-bsm126r-drainboard-reference');expect(JSON.stringify(d)).toBe(before);
+ for(const old of [{...f,assetPresetId:'maruzen-bsm1-126r',shapeKey:'sink-single' as const,height:.8},{...f,assetPresetId:'maruzen-bsm1-126rn',model:'BSM1-126RN',shapeKey:'sink-single' as const,height:.8}]){
+  const s=buildPlanSvg(floorplan({fixtures:[old],zones:[]}));expect(s).not.toContain('fixture-bsm126r-');expect(s).not.toContain('data-bsm126r-reference-status');
+ }
+});

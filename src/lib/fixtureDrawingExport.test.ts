@@ -169,3 +169,11 @@ it('SS-U1 sub-mm H657.5 kept as physical paper height65.75 and native label',()=
  const split=splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,f.id));expect(split.labels.map(v=>v.text)).toEqual(['W 237','H 657.5','D 200']);expect(split.shapes.filter(x=>x.kind==='rect'&&x.strokeWidth===.45).map(x=>[x.w,x.h])).toEqual([[23.7,20],[23.7,65.75],[20,65.75]]);
  expect(split.shapes).toHaveLength(32);expect(splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,'legacy')).shapes).toHaveLength(24);
 });
+
+it('BSM1-126R physical full H950 vs worktop800, 43 native reference/envelope paths; old variants unchanged',()=>{
+ const f:Fixture={...fixture,id:'bsm',name:'BSM1-126R',kind:'sink',manufacturer:'マルゼン',model:'BSM1-126R',assetPresetId:'maruzen-bsm1-126r-bg950',shapeKey:'sink-drainboard-right-backguard',width:1.2,depth:.6,height:.95,placementMode:'floor'};
+ const d=makeDocument(createDefaultProject('retail'),[],[f,{...f,id:'legacy',assetPresetId:'maruzen-bsm1-126r',shapeKey:'sink-single',height:.8},{...f,id:'rn',model:'BSM1-126RN',assetPresetId:'maruzen-bsm1-126rn',shapeKey:'sink-single',height:.8}],[]);
+ const split=splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,f.id));expect(split.labels.map(v=>v.text)).toEqual(['W 1200','H 950','D 600']);expect(split.shapes.filter(x=>x.kind==='rect'&&x.strokeWidth===.45).map(x=>[x.w,x.h])).toEqual([[60,30],[60,47.5],[30,47.5]]);
+ expect(split.shapes).toHaveLength(43);expect(split.shapes.filter(x=>x.dash.join(',')==='0.5,1')).toHaveLength(2);
+ for(const id of ['legacy','rn'])expect(splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,id)).shapes).toHaveLength(24);
+});

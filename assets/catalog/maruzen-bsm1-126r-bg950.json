@@ -1,0 +1,565 @@
+{
+  "assetId": "maruzen-bsm1-126r-bg950",
+  "revision": "0.1.1",
+  "manufacturer": "マルゼン",
+  "model": "BSM1-126R",
+  "dimensionsMm": {
+    "width": 1200,
+    "depth": 600,
+    "height": 950
+  },
+  "nominalWorktopMm": [
+    1200,
+    600,
+    800
+  ],
+  "officialBackguardMm": {
+    "height": 150,
+    "depth": 60
+  },
+  "officialBowlMm": {
+    "width": 560,
+    "depth": 460,
+    "verticalDepth": 250,
+    "side": "left"
+  },
+  "officialDrainboardMm": {
+    "width": 560,
+    "depth": 460,
+    "side": "right"
+  },
+  "officialLegMm": {
+    "diameter": 38,
+    "pitchX": 1134,
+    "pitchY": 485
+  },
+  "officialShelfTopMm": 200,
+  "officialDrainCenterMm": {
+    "fromLeft": 320,
+    "fromRear": 245
+  },
+  "source": {
+    "officialProduct": "https://www.maruzen-kitchen.co.jp/product/work-equipment/sink/item-snk_030/",
+    "officialPhoto": "https://www.maruzen-kitchen.co.jp/maruzen-cms/wp-content/uploads/2025/10/BSM1-126R.jpg",
+    "officialApprovalDrawing": "https://www.maruzen-kitchen.co.jp/pdf/syouninzu/BSM1-126R.pdf",
+    "drawingNumber": "07347",
+    "drawingDate": "2018.9"
+  },
+  "scope": "SUS430 BSM1-126R static right drainboard left basin, nominal worktop800 + BG150, full modeled height950. RN no-backguard is different. Existing BSM1-126R generic H800 remains distinct. Independent visual approximation, no faucet, drain hose, plumbing connection, running water, load/hygiene/drainage/installation certification. Bowl opening/depth and other labeled geometry only. No upper support.",
+  "fidelity": {
+    "appearance": "Original independent visual proxy, actual open left bowl, static right drainboard, guard, apron, tubular four legs, lower plate with reference drain aperture; drain appearance only, not functioning plumbing."
+  },
+  "placement": {
+    "mode": "floor",
+    "front": "Blender -Y / glTF +Z",
+    "supportSurface": false
+  },
+  "qaTargets": {
+    "envelopeToleranceMm": 0.05,
+    "lodTriangles": {
+      "near": 12000,
+      "mid": 3000,
+      "far": 500
+    }
+  },
+  "revisionNote": "Visual shelf folded edge and leg attachment cues; darker wider shelf rim and shallow static rear-bowl overflow styling; corrected studio framing, no actual operation; nominal/official geometry remains.",
+  "sourceFacts": {
+    "reviewed": "2026-12-24 JST",
+    "manufacturer": "マルゼン",
+    "sku": "BSM1-126R",
+    "officialProduct": "https://www.maruzen-kitchen.co.jp/product/work-equipment/sink/item-snk_030/",
+    "officialPhoto": "https://www.maruzen-kitchen.co.jp/maruzen-cms/wp-content/uploads/2025/10/BSM1-126R.jpg",
+    "officialApprovalDrawing": "https://www.maruzen-kitchen.co.jp/pdf/syouninzu/BSM1-126R.pdf",
+    "drawingNumber": "07347",
+    "drawingDate": "2018.9",
+    "officialCatalog": "https://www.maruzen-kitchen.co.jp/catalog/pdf/48010.pdf#page=25",
+    "nominalDimensionsMm": [
+      1200,
+      600,
+      800
+    ],
+    "backguardHeightAndDepthMm": [
+      150,
+      60
+    ],
+    "derivedFullStaticEnvelopeMm": [
+      1200,
+      600,
+      950
+    ],
+    "leftBowlPlanAndDepthMm": [
+      560,
+      460,
+      250
+    ],
+    "rightDrainboardPlanMm": [
+      560,
+      460
+    ],
+    "footLegPitchMm": [
+      1134,
+      485
+    ],
+    "legDiameterMm": 38,
+    "shelfTopFLmm": 200,
+    "apronBottomFLmm": 525,
+    "drainCenterFromLeftRearMm": [
+      320,
+      245
+    ],
+    "sourceSpecificAppearance": "Exact official photo depicts stainless left open basin, right drainboard, full-width rear guard, metal apron, four tubular legs, lower plate with round dark rim aperture. Lower plate slot details and drain ring dimensions not fully verified individually, visually approximate. Static dry, source drawing nominal worktop800 + guard150. Manufacturer hose included as separate accessory excluded from model; no faucet, plumbing, sanitation, drainage, load, installation or functional certification."
+  },
+  "validation": {
+    "assetId": "maruzen-bsm1-126r-bg950",
+    "revision": "0.1.1",
+    "blenderVersion": "4.3.2",
+    "targetMm": [
+      1200,
+      600,
+      950
+    ],
+    "lods": [
+      {
+        "lod": "near",
+        "source": {
+          "minMm": [
+            -600.0000238418579,
+            -300.00001192092896,
+            0.0
+          ],
+          "maxMm": [
+            600.0000238418579,
+            300.00001192092896,
+            949.999988079071
+          ],
+          "envelopeMm": [
+            1200.0000476837158,
+            600.0000238418579,
+            949.999988079071
+          ],
+          "triangles": 1648,
+          "materials": 4
+        },
+        "glbRoundTrip": {
+          "minMm": [
+            -600.0000238418579,
+            -300.00001192092896,
+            0.0
+          ],
+          "maxMm": [
+            600.0000238418579,
+            300.00001192092896,
+            949.999988079071
+          ],
+          "envelopeMm": [
+            1200.0000476837158,
+            600.0000238418579,
+            949.999988079071
+          ],
+          "triangles": 1648,
+          "materials": 4
+        },
+        "glbBytes": 59032,
+        "glbSha256": "09dca71c091c269da3217d28fe14afa338110e7a462620805046aa90db3d41d8",
+        "blendSha256": "6dcfcbd04a462cbefa87dc727e48821fac063646ed89901638dfbb4053058fcd",
+        "drawPrimitives": 4,
+        "checks": {
+          "sourceEnvelope": true,
+          "roundTripEnvelope": true,
+          "roundTripAnchor": true,
+          "identityTransforms": true,
+          "triangleBudget": true,
+          "drawBudget": true,
+          "sizeBudget": true,
+          "materials": true,
+          "noExternalUri": true,
+          "assetExtras": true
+        },
+        "result": "PASS"
+      },
+      {
+        "lod": "mid",
+        "source": {
+          "minMm": [
+            -600.0000238418579,
+            -300.00001192092896,
+            0.0
+          ],
+          "maxMm": [
+            600.0000238418579,
+            300.00001192092896,
+            949.999988079071
+          ],
+          "envelopeMm": [
+            1200.0000476837158,
+            600.0000238418579,
+            949.999988079071
+          ],
+          "triangles": 948,
+          "materials": 4
+        },
+        "glbRoundTrip": {
+          "minMm": [
+            -600.0000238418579,
+            -300.00001192092896,
+            0.0
+          ],
+          "maxMm": [
+            600.0000238418579,
+            300.00001192092896,
+            949.999988079071
+          ],
+          "envelopeMm": [
+            1200.0000476837158,
+            600.0000238418579,
+            949.999988079071
+          ],
+          "triangles": 948,
+          "materials": 4
+        },
+        "glbBytes": 38600,
+        "glbSha256": "ffe6f9b0bb565cf1f572cc57ec761e171ebd54526a25ccd7a3b164ea717ca5b0",
+        "blendSha256": null,
+        "drawPrimitives": 4,
+        "checks": {
+          "sourceEnvelope": true,
+          "roundTripEnvelope": true,
+          "roundTripAnchor": true,
+          "identityTransforms": true,
+          "triangleBudget": true,
+          "drawBudget": true,
+          "sizeBudget": true,
+          "materials": true,
+          "noExternalUri": true,
+          "assetExtras": true
+        },
+        "result": "PASS"
+      },
+      {
+        "lod": "far",
+        "source": {
+          "minMm": [
+            -600.0000238418579,
+            -300.00001192092896,
+            0.0
+          ],
+          "maxMm": [
+            600.0000238418579,
+            300.00001192092896,
+            949.999988079071
+          ],
+          "envelopeMm": [
+            1200.0000476837158,
+            600.0000238418579,
+            949.999988079071
+          ],
+          "triangles": 460,
+          "materials": 4
+        },
+        "glbRoundTrip": {
+          "minMm": [
+            -600.0000238418579,
+            -300.00001192092896,
+            0.0
+          ],
+          "maxMm": [
+            600.0000238418579,
+            300.00001192092896,
+            949.999988079071
+          ],
+          "envelopeMm": [
+            1200.0000476837158,
+            600.0000238418579,
+            949.999988079071
+          ],
+          "triangles": 460,
+          "materials": 4
+        },
+        "glbBytes": 27416,
+        "glbSha256": "2fff254aa6dd559b668692c856d1b8959c75fc9bd9cde4bfd32b9bc31a1e225e",
+        "blendSha256": null,
+        "drawPrimitives": 4,
+        "checks": {
+          "sourceEnvelope": true,
+          "roundTripEnvelope": true,
+          "roundTripAnchor": true,
+          "identityTransforms": true,
+          "triangleBudget": true,
+          "drawBudget": true,
+          "sizeBudget": true,
+          "materials": true,
+          "noExternalUri": true,
+          "assetExtras": true
+        },
+        "result": "PASS"
+      }
+    ],
+    "result": "PASS",
+    "limits": [
+      "No manufacturer visual endorsement, water/plumbing, load/hygiene/physical installation or safety certification",
+      "No app integration"
+    ]
+  },
+  "strictValidation": [
+    {
+      "lod": "near",
+      "sha256": "09dca71c091c269da3217d28fe14afa338110e7a462620805046aa90db3d41d8",
+      "topPlaneBoundsMm": [
+        1200.0,
+        0.0,
+        60.0
+      ],
+      "rawTriangles": 1648,
+      "degenerateTriangles": 0,
+      "draws": 4,
+      "strictMinMm": [
+        -600.0000238418579,
+        0.0,
+        -300.00001192092896
+      ],
+      "strictMaxMm": [
+        600.0000238418579,
+        949.999988079071,
+        300.00001192092896
+      ],
+      "actualMinMm": [
+        -600.0,
+        0.0,
+        -300.0
+      ],
+      "actualMaxMm": [
+        600.0,
+        950.0,
+        300.0
+      ],
+      "checks": {
+        "identity": true,
+        "strictMatchesActual": true,
+        "actualNominalEnvelope": true,
+        "bottomAnchor": true,
+        "nonDegenerate": true,
+        "drawCap": true,
+        "rawTriangleCap": true,
+        "exactAssetExtras": true,
+        "noExternalUri": true,
+        "noTexture": true
+      },
+      "pass": true
+    },
+    {
+      "lod": "mid",
+      "sha256": "ffe6f9b0bb565cf1f572cc57ec761e171ebd54526a25ccd7a3b164ea717ca5b0",
+      "topPlaneBoundsMm": [
+        1200.0,
+        0.0,
+        60.0
+      ],
+      "rawTriangles": 948,
+      "degenerateTriangles": 0,
+      "draws": 4,
+      "strictMinMm": [
+        -600.0000238418579,
+        0.0,
+        -300.00001192092896
+      ],
+      "strictMaxMm": [
+        600.0000238418579,
+        949.999988079071,
+        300.00001192092896
+      ],
+      "actualMinMm": [
+        -600.0,
+        0.0,
+        -300.0
+      ],
+      "actualMaxMm": [
+        600.0,
+        950.0,
+        300.0
+      ],
+      "checks": {
+        "identity": true,
+        "strictMatchesActual": true,
+        "actualNominalEnvelope": true,
+        "bottomAnchor": true,
+        "nonDegenerate": true,
+        "drawCap": true,
+        "rawTriangleCap": true,
+        "exactAssetExtras": true,
+        "noExternalUri": true,
+        "noTexture": true
+      },
+      "pass": true
+    },
+    {
+      "lod": "far",
+      "sha256": "2fff254aa6dd559b668692c856d1b8959c75fc9bd9cde4bfd32b9bc31a1e225e",
+      "topPlaneBoundsMm": [
+        1200.0,
+        0.0,
+        60.0
+      ],
+      "rawTriangles": 460,
+      "degenerateTriangles": 0,
+      "draws": 4,
+      "strictMinMm": [
+        -600.0000238418579,
+        0.0,
+        -300.00001192092896
+      ],
+      "strictMaxMm": [
+        600.0000238418579,
+        949.999988079071,
+        300.00001192092896
+      ],
+      "actualMinMm": [
+        -600.0,
+        0.0,
+        -300.0
+      ],
+      "actualMaxMm": [
+        600.0,
+        950.0,
+        300.0
+      ],
+      "checks": {
+        "identity": true,
+        "strictMatchesActual": true,
+        "actualNominalEnvelope": true,
+        "bottomAnchor": true,
+        "nonDegenerate": true,
+        "drawCap": true,
+        "rawTriangleCap": true,
+        "exactAssetExtras": true,
+        "noExternalUri": true,
+        "noTexture": true
+      },
+      "pass": true
+    }
+  ],
+  "additionalArchiveProofs": {
+    "geometry-validation.json": "02cd27db3c3b286dc1d991949f922ce0962007f842114fea7386f792645bfc01",
+    "outer-plane-overlap.json": "79739121436dc55fc1a9a64c10dd6ab6e7f858273b54eb3b6fa45ae655332a59",
+    "visual-review.json": "53f00b5e7368b812c85320b02882d9962e7d5b833e80824d632d31d589d6b001",
+    "review-four.jpg": "eaa55ec389930bc52e81b50b774fabb8f4dd6c6a94e2eba46627718064c25698",
+    "review-ab.jpg": "5bdf80186fa8d6c2afa9c9e0e0439671e37655a58523ef70b49f4fff9a7453cf"
+  },
+  "presetManufacturer": "マルゼン",
+  "catalogContract": {
+    "presetId": "maruzen-bsm1-126r-bg950",
+    "kind": "sink",
+    "category": "kitchen",
+    "shapeKey": "sink-drainboard-right-backguard",
+    "placementMode": "floor",
+    "exactModeledDimensionsMm": [
+      1200,
+      600,
+      950
+    ],
+    "nominalWorktopHeightMm": 800,
+    "backguardHeightMm": 150,
+    "backguardDepthMm": 60,
+    "bowlMm": [
+      560,
+      460,
+      250
+    ],
+    "drainboardMm": [
+      560,
+      460
+    ],
+    "legPitchMm": [
+      1134,
+      485
+    ],
+    "shelfTopMm": 200,
+    "sourcePhysicalFrontBowlLeftDrainboardRight": true,
+    "appPlanBowlPositiveX": true,
+    "ownSupport": false,
+    "upperSupport": false,
+    "legacyPresetId": "maruzen-bsm1-126r",
+    "legacyWorktopH800Unchanged": true,
+    "separateNoBackguardPresetId": "maruzen-bsm1-126rn"
+  },
+  "sourceArchive": {
+    "path": "assets/pilots/maruzen-bsm1-126r-bg950-v0.1.1-candidate.zip",
+    "sha256": "2c4f29d809cb95d78b7c23bed34130e8f267248535fb016b53eeded04518337a",
+    "revision": "0.1.1"
+  },
+  "runtimeEvidence": {
+    "snapshotIndexSha256": "e95b4104c887d814e5648f74f707bf74ce548d5f6f42862f4a6adfd4c71613a4",
+    "sourceManifestBeforeAfterSha256": "5b8e07557873608eb913c1c3fff39d1f1fcb1a9f1c4633fb8c5e5c62aed8914f",
+    "renderer": {
+      "environment": "VM software WebGL only, not physical GPU or optical/material certification",
+      "isolatedNative": 1,
+      "farTriangles": 460,
+      "farDraws": 4,
+      "farBytes": 27416,
+      "fullNative": 12,
+      "fullTriangles": 4562,
+      "fullDraws": 40,
+      "fullBytes": 326912,
+      "invalidNative": 0,
+      "rawChecks": "51/51 (23 isolated +24 full +4 invalid)",
+      "raw": "Authenticated Near1648/4 and Far460/4, exact W1200 D600 H950 and source bounds ±600/0–950/±300 at FL0, worktop800, backguard150×60, left bowl opening560×460 and 9 rays to FL550, right board 9 slopes775–790, rim800, rear BG950, static drain center, shelf through-hole9 and plate9, legsφ38 and pitch1134×485, decorative overflow source cue. Full12 allNear exact RN noBG legacy H800 separately native; invalid new H800/H950.5/spoof single inert authored boxes no emission/lights; old R generic remains approximate16 draws H1052, not verified. Actual JSON unchanged, scale1, raw source original GLBs exact: ISO6f87797f20cb40b13836c949825049bdf87547bdca94581b7b78679451d5110f, full88f8cf402a216365c704fa34870a0e5047233179602a6cd2992d132702147318, invalidbe755457c42b23483c202a1fb2f6e67bc7ca323edf2baf25895e3034fe9dd4ef.",
+      "limitations": "matte charcoal steel, edge contrast/reflection nuance limited; no photorealism/AAA, flow, hygiene or installation certification."
+    },
+    "ui": "18/18 actual errors0, new W1200D600H950 dynamic FL0–950, registered worktop800 and BG150×60 separate; old R H800 generic, RN H800 native separate. Maker-facing left bowl app +X, board−X, edited +0.5 native denied but authored geometric floor FL valid; wrong mode unknown FL, child invalid support ref cleared with pose unchanged, 320/390, Undo and reload. JSON invariant.",
+    "drawings": "A3 1:20 exact43 native paths/50 reference marks, old R/RN and edited H800 each24 generic paths; nominal worktop800 dotted vs full950, physical front-left confirmed and plan corresponding +X. Eight R12 CAD independent audit/fix0 and resave equal; architectural m audit0, EQ_NOM H800 vs ENV950, A4/CSV/DXF/JSON exact. No upper support. Not JIS conformity certification.",
+    "ssuProjectZipRegression": "Adjacent SS-U1 project ZIP summary correction exact only new family H657.5/edited657.6, old658 maintained. Actual ZIP3980809B CRC32 22 members including GLB and 3D PNG, summary.md and fixtures.csv exact, JSON before/after bit-identical. Original ZIP SHA bc32a02efe20f70faec1ac3d15882845a2c27c364da0b027f847a67134ac95a1.",
+    "evidenceSummary": "Final e95b4104 actual ISO1/full12/invalid0 raw51/51 incl RN exact legacy; UI18/18, A3 native43, 8 CAD audit0, suite118/2018/0 failure docs167/0; SSU adjacent ZIP exact decimal output",
+    "visualSummary": "Software WebGL actual ISO/full and studio4 views, Far460/4. Dark matte steel and edge contrast/reflection nuance still below AAA. Bowl, board, backguard and open shelf legible. No physical GPU, optics or actual plumbing certification.",
+    "proofFiles": [
+      {
+        "path": "evidence/aaa-20261224-1750/bsm126r-jis-a3-a4-pdf.zip",
+        "bytes": 343755,
+        "sha256": "1c4c0c34926cc9c8cb22dba030a7b712d170e0acde13b670d81006271fd5aa55"
+      },
+      {
+        "path": "evidence/aaa-20261224-1750/bsm126r-jis-crossformat-actual.zip",
+        "bytes": 167172,
+        "sha256": "9211e2a18c7e268010000497a3e323cec973ae9edac18ea44298f350cf23b766"
+      },
+      {
+        "path": "evidence/aaa-20261224-1750/bsm126r-jis-native-pdf-exact.zip",
+        "bytes": 403742,
+        "sha256": "a5f312c8b6034a00ec538a6017d63ea43fcd7ab09523114f1853d207ecb6a812"
+      },
+      {
+        "path": "evidence/aaa-20261224-1750/bsm126r-jis-native-pdf-legacy.zip",
+        "bytes": 297914,
+        "sha256": "8f82aef3f553afd7f652199d69af84e90889094402bf414696529752466241db"
+      },
+      {
+        "path": "evidence/aaa-20261224-1750/bsm126r-jis-native-pdf-resized.zip",
+        "bytes": 307576,
+        "sha256": "e0ed0f82eb416e4a0a246189626fdd878fba49d2d3bec8b01c034ef5578b2ee4"
+      },
+      {
+        "path": "evidence/aaa-20261224-1750/bsm126r-jis-native-pdf-rn.zip",
+        "bytes": 296303,
+        "sha256": "9f078261393e1679596a73aa168e94a3b9b3868dcefbfafd0a4fa548470a21fc"
+      },
+      {
+        "path": "evidence/aaa-20261224-1750/bsm126r-ui-final-actual.zip",
+        "bytes": 1573515,
+        "sha256": "b9aaa1bb85be8537adca08dd2b0e38a95b9b8746b0f66cc19f821dae1db888fc"
+      },
+      {
+        "path": "evidence/aaa-20261224-1750/bsm-renderer-final-actual-compact.zip",
+        "bytes": 376433,
+        "sha256": "66f75bd4a30db7b56111b17b02d6d00ed8ce7b511f474c663f4d4b3366ae932b"
+      },
+      {
+        "path": "evidence/aaa-20261224-1750/ssu1-project-zip-summary-actual.zip",
+        "bytes": 12837,
+        "sha256": "f3e5cb06662923541d57a2b8e786c83bf13b401326b15e042df4121cfde31c09"
+      }
+    ],
+    "suiteLog": {
+      "path": "evidence/aaa-20261224-1750/full-suite-final.log",
+      "sha256": "2c047e65874d827e15dce93ae0a9de696d03888360e6405b4b4ef49dae33c339"
+    }
+  },
+  "release": "not released"
+}

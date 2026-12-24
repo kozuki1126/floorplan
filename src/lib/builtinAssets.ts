@@ -6,6 +6,8 @@ import rftColdFreezerNearUrl from '../assets/builtin/hoshizaki-rft120mtcj-handle
 import rftColdFreezerFarUrl from '../assets/builtin/hoshizaki-rft120mtcj-handle476-v0.1.2-far.glb?inline';
 import daikinNearUrl from '../assets/builtin/daikin-f40ztep-w-indoor-closed-v0.1.0-near.glb?inline';
 import daikinFarUrl from '../assets/builtin/daikin-f40ztep-w-indoor-closed-v0.1.0-far.glb?inline';
+import bsm126rBgNearUrl from '../assets/builtin/maruzen-bsm1-126r-bg950-v0.1.1-near.glb?inline';
+import bsm126rBgFarUrl from '../assets/builtin/maruzen-bsm1-126r-bg950-v0.1.1-far.glb?inline';
 import mehxNearUrl from '../assets/builtin/maruzen-mehx-t126-closed632-v0.1.2-near.glb?inline';
 import mehxFarUrl from '../assets/builtin/maruzen-mehx-t126-closed632-v0.1.2-far.glb?inline';
 import billyNearUrl from '../assets/builtin/ikea-billy-80-202-v0.1.1-near.glb?inline';
@@ -161,6 +163,8 @@ const records=Object.freeze([
   record('hoshizaki-rft120mtcj-handle476','far','RFT-120MTCJ（組込・軽量・取手込D476）',rftColdFreezerFarUrl,'0.1.2'),
   record('daikin-f40ztep-w-indoor-closed','near','F40ZTEP-W（組込・閉状態本体）',daikinNearUrl,'0.1.0'),
   record('daikin-f40ztep-w-indoor-closed','far','F40ZTEP-W（組込・軽量閉状態本体）',daikinFarUrl,'0.1.0'),
+  record('maruzen-bsm1-126r-bg950','near','BSM1-126R（組込・背板込H950）',bsm126rBgNearUrl,'0.1.1'),
+  record('maruzen-bsm1-126r-bg950','far','BSM1-126R（組込・軽量背板込）',bsm126rBgFarUrl,'0.1.1'),
   record('maruzen-mehx-t126-closed632','near','MEHX-T126（組込・閉扉参考・停止）',mehxNearUrl,'0.1.2'),
   record('maruzen-mehx-t126-closed632','far','MEHX-T126（組込・閉扉軽量参考）',mehxFarUrl,'0.1.2'),
   record('ikea-billy-80-202','near','BILLY 白（組込・壁固定必須・固定未確認）',billyNearUrl,'0.1.1'),

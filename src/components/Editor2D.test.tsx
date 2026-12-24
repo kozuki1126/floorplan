@@ -1713,3 +1713,9 @@ it('SS-U1 new portrait terminal symbol shows base and projected screen distinct,
  const markup=renderEditor(false,{fixtures:[f],initialScale:150});expect(markup.match(/data-role="fixture-ssu1-base-reference"/g)).toHaveLength(1);expect(markup.match(/data-role="fixture-ssu1-screen-reference"/g)).toHaveLength(1);expect(markup).toContain('data-reference-tilt-deg="20"');
  const old={...f,assetPresetId:'toshibatec-willpos-one-ssu1',shapeKey:'pos-compact' as const,height:.658};expect(renderEditor(false,{fixtures:[old],initialScale:150})).not.toContain('fixture-ssu1-screen-reference');
 });
+
+it('BSM backguard plan marks separate bowl/board/drain center, old R and RN generic unchanged',()=>{
+ const f:Fixture={...createFixture('sink',2,3),id:'bsm',assetPresetId:'maruzen-bsm1-126r-bg950',shapeKey:'sink-drainboard-right-backguard',width:1.2,depth:.6,height:.95,x:2,y:3,rotation:30,placementMode:'floor'};
+ const markup=renderEditor(false,{fixtures:[f],initialScale:150});for(const role of ['backguard','bowl','drainboard'])expect(markup.match(new RegExp('data-role="fixture-bsm126r-'+role+'-reference"','g'))).toHaveLength(1);expect(markup.match(/data-role="fixture-bsm126r-drain-center-reference"/g)).toHaveLength(2);
+ for(const id of ['maruzen-bsm1-126r','maruzen-bsm1-126rn']){const old={...f,assetPresetId:id,shapeKey:'sink-single' as const,height:.8};expect(renderEditor(false,{fixtures:[old],initialScale:150})).not.toContain('fixture-bsm126r-bowl-reference');}
+});

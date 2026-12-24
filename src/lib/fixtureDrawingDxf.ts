@@ -16,7 +16,7 @@ type Meta={
  manufacturerNominalDimensionsMm:Dims|null;fixedReferenceEnvelopeDimensionsMm?:Dims|null;
  status:string;scaleDenominator:number;conformityClaim:string;drawingProfile:string;
  reference:{presetId:string;revision:string;nearSha256:string;sourceUrl:string}|null;
- model?:string|null;manufacturer?:string|null;nominalSourceUrl?:string|null;manufacturerNominalDetailsMm?:unknown;dimensionScope?:string;actualFrontProjectionStatus?:string;actualOccupiedEnvelopeStatus?:string;registeredNominalDisplayEnvelopeDimensionsMm?:Dims;wallAnchoringRequired?:boolean;actualAnchoringStatus?:string;anchoringSourceUrl?:string;daikinClosedBodySource?:boolean;closedHandleReference?:boolean;topSupport?:boolean;
+ model?:string|null;manufacturer?:string|null;nominalSourceUrl?:string|null;manufacturerNominalDetailsMm?:unknown;dimensionScope?:string;actualFrontProjectionStatus?:string;actualOccupiedEnvelopeStatus?:string;registeredNominalDisplayEnvelopeDimensionsMm?:Dims;wallAnchoringRequired?:boolean;actualAnchoringStatus?:string;anchoringSourceUrl?:string;daikinClosedBodySource?:boolean;bsm126rBackguardReference?:boolean;closedHandleReference?:boolean;topSupport?:boolean;
 };
 const num=(v:number)=>{if(!Number.isFinite(v))throw new Error('機器DXF座標を確認してください');return Number(v.toFixed(6)).toString();};
 const at=(e:SvgNode,k:string)=>{const a=e.attributes[k],n=Number(a);if(a===undefined||a.trim()===''||!Number.isFinite(n))throw new Error('機器DXF参考座標を確認してください');return n;};
@@ -93,7 +93,7 @@ export function buildEquipmentDrawingDxf(doc:FloorplanDocument,fixtureId:string)
     if(align)push(72,1,11,num(x),21,num(y),31,0,73,0);
     xdata(fields);
   };
-  const dimensions={REGISTERED_W_MM:num(W),REGISTERED_D_MM:num(D),REGISTERED_H_MM:num(H),REFERENCE_STATUS:meta.status,CONFORMITY:'NOT_CERTIFIED',...(meta.daikinClosedBodySource?{DAIKIN_CLOSED_BODY_D_MM:"233",DAIKIN_INSTALLED_REFERENCE_D_MM:"235",DAIKIN_OPEN_REFERENCE_D_MM:"414",DAIKIN_ACTUAL_FIXING_STATUS:"UNVERIFIED"}:{}),...(meta.closedHandleReference?{MEHX_TOP_SUPPORT:'NONE',MEHX_CLOSED_HANDLE_MM:'32'}:{}),...(meta.wallAnchoringRequired?{BILLY_WALL_ANCHORING:'REQUIRED',BILLY_ANCHORING_STATUS:'UNVERIFIED',BILLY_ANCHORING_SOURCE_URL:meta.anchoringSourceUrl??''}:{}),...(meta.dimensionScope?{DIMENSION_SCOPE:meta.dimensionScope,ACTUAL_FRONT_PROJECTION_STATUS:'UNVERIFIED',ACTUAL_OCCUPIED_ENVELOPE_STATUS:'UNVERIFIED'}:{})};
+  const dimensions={REGISTERED_W_MM:num(W),REGISTERED_D_MM:num(D),REGISTERED_H_MM:num(H),REFERENCE_STATUS:meta.status,CONFORMITY:'NOT_CERTIFIED',...(meta.daikinClosedBodySource?{DAIKIN_CLOSED_BODY_D_MM:"233",DAIKIN_INSTALLED_REFERENCE_D_MM:"235",DAIKIN_OPEN_REFERENCE_D_MM:"414",DAIKIN_ACTUAL_FIXING_STATUS:"UNVERIFIED"}:{}),...(meta.bsm126rBackguardReference?{BSM126R_WORKTOP_H_MM:'800',BSM126R_BACKGUARD_H_MM:'150',BSM126R_BACKGUARD_D_MM:'60',BSM126R_TOP_SUPPORT:'NONE'}:{}),...(meta.closedHandleReference?{MEHX_TOP_SUPPORT:'NONE',MEHX_CLOSED_HANDLE_MM:'32'}:{}),...(meta.wallAnchoringRequired?{BILLY_WALL_ANCHORING:'REQUIRED',BILLY_ANCHORING_STATUS:'UNVERIFIED',BILLY_ANCHORING_SOURCE_URL:meta.anchoringSourceUrl??''}:{}),...(meta.dimensionScope?{DIMENSION_SCOPE:meta.dimensionScope,ACTUAL_FRONT_PROJECTION_STATUS:'UNVERIFIED',ACTUAL_OCCUPIED_ENVELOPE_STATUS:'UNVERIFIED'}:{})};
   const nominal=meta.manufacturerNominalDimensionsMm;
   const official:Record<string,string>=nominal?{NOMINAL_W_MM:num(nominal.width),NOMINAL_D_MM:num(nominal.depth),NOMINAL_H_MM:num(nominal.height),...(meta.nominalSourceUrl?{NOMINAL_SOURCE_URL:meta.nominalSourceUrl}:{}),...(meta.manufacturerNominalDetailsMm?{NOMINAL_DETAIL_JSON:JSON.stringify(meta.manufacturerNominalDetailsMm)}:{})}:{};
   const fixed=meta.fixedReferenceEnvelopeDimensionsMm;
@@ -115,7 +115,7 @@ export function buildEquipmentDrawingDxf(doc:FloorplanDocument,fixtureId:string)
       const role=e.attributes['data-role']??'';
       if(e===envelope||e.name==='text')return;
       if(e.name==='g'&&role==='equipment-reference-lines'){e.children.forEach(visit);return;}
-      const nominalBody=role==='equipment-meg-nominal-body'||role==='equipment-rft-nominal-body'||role==='equipment-mehx-nominal-body';
+      const nominalBody=role==='equipment-meg-nominal-body'||role==='equipment-rft-nominal-body'||role==='equipment-mehx-nominal-body'||role==='equipment-bsm126r-nominal-body';
       if((!nominalBody&&!role.startsWith('equipment-reference-'))||!['line','rect'].includes(e.name)||e.attributes.transform||e.children.length)throw new Error('機器DXF参考線形式を確認してください');
       if(!meta.reference)throw new Error('機器DXF未確認参考線を拒否しました');
       const layer=`EQ_${nominalBody?'NOM':'REF'}_${v.toUpperCase()}`,fields={ROLE:role,VIEW:v};
@@ -157,7 +157,7 @@ export function buildEquipmentDrawingDxf(doc:FloorplanDocument,fixtureId:string)
     meta.dimensionScope?'SOLID: NOMINAL DISPLAY; ACTUAL FRONT PROJECTION AND FULL OCCUPANCY UNVERIFIED':meta.reference?'SOLID: REGISTERED ENVELOPE / DASHED: INDEPENDENT MODEL REFERENCE': 'SOLID: REGISTERED ENVELOPE / NO VERIFIED REFERENCE GEOMETRY',
     ...(meta.reference&&fixed?['SHORT DASH: OFFICIAL NOMINAL BODY RANGE']:[]),
     `STATUS: ${ascii(meta.status.toUpperCase(),'SEE XDATA')}`,
-    ...(meta.daikinClosedBodySource?['CLOSED BODY D233; INSTALLED D235 AND OPEN D414 SOURCE ONLY; ACTUAL FIXING UNVERIFIED']:[]),...(meta.closedHandleReference?['CLOSED HANDLE +32MM; TOP SUPPORT NOT VERIFIED']:[]),...(meta.wallAnchoringRequired?['BILLY: WALL ANCHORING REQUIRED BY MAKER; ACTUAL FIXING UNVERIFIED']:[]),
+    ...(meta.daikinClosedBodySource?['CLOSED BODY D233; INSTALLED D235 AND OPEN D414 SOURCE ONLY; ACTUAL FIXING UNVERIFIED']:[]),...(meta.bsm126rBackguardReference?['WORKTOP H800 + BACKGUARD H150 D60; FULL REFERENCE H950; TOP SUPPORT NONE']:[]),...(meta.closedHandleReference?['CLOSED HANDLE +32MM; TOP SUPPORT NOT VERIFIED']:[]),...(meta.wallAnchoringRequired?['BILLY: WALL ANCHORING REQUIRED BY MAKER; ACTUAL FIXING UNVERIFIED']:[]),
     'NOT FOR FABRICATION, INSTALLATION OR APPROVAL - NOT JIS CERTIFIED',
   ];
   labels.forEach((v,i)=>text('EQ_INFO',0,top+(labels.length-1-i)*th*1.7,v,{ROLE:'drawing-info',...(!i?{...identity,...dimensions,...official,...fixedFields,...refFields}:{})}));

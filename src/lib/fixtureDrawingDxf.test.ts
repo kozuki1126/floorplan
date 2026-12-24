@@ -168,3 +168,11 @@ it('SS-U1 static machine DXF true H657.5 not integer-rounded, references gated',
  expect(extent(all.filter(e=>layer(e,'EQ_ENV_FRONT')))).toEqual({x:0,y:0,w:237,h:657.5});expect(extent(all.filter(e=>layer(e,'EQ_ENV_TOP'))).h).toBe(200);expect(shapes(all,'equipment-reference-ssu1-fixed-screen-side','right')).toHaveLength(1);expect(raw).toContain('REGISTERED_H_MM=657.5');
  expect(entities(buildEquipmentDrawingDxf(d,'legacy')).filter(e=>v(e,8)?.startsWith('EQ_REF_'))).toHaveLength(0);expect(JSON.stringify(d)).toBe(before);
 });
+
+it('BSM1-126R native mm full950 vs nominal800, actual left bowl/right board reference and old variants',()=>{
+ const f:Fixture={...bs2,id:'bsm',name:'BSM1-126R',kind:'sink',manufacturer:'マルゼン',model:'BSM1-126R',assetPresetId:'maruzen-bsm1-126r-bg950',shapeKey:'sink-drainboard-right-backguard',width:1.2,depth:.6,height:.95,placementMode:'floor'};
+ const d=make([f,{...f,id:'legacy',assetPresetId:'maruzen-bsm1-126r',shapeKey:'sink-single',height:.8},{...f,id:'rn',model:'BSM1-126RN',assetPresetId:'maruzen-bsm1-126rn',shapeKey:'sink-single',height:.8}]),before=JSON.stringify(d),raw=buildEquipmentDrawingDxf(d,f.id),all=entities(raw);
+ expect(extent(all.filter(e=>layer(e,'EQ_ENV_FRONT')))).toEqual({x:0,y:0,w:1200,h:950});expect(extent(all.filter(e=>layer(e,'EQ_ENV_TOP'))).h).toBe(600);expect(extent(all.filter(e=>layer(e,'EQ_NOM_FRONT'))).h).toBe(800);
+ expect(extent(shapes(all,'equipment-reference-bsm126r-bowl','top')).x).toBe(40);expect(extent(shapes(all,'equipment-reference-bsm126r-drainboard','top')).x).toBe(600);expect(raw).toContain('BSM126R_WORKTOP_H_MM=800');expect(raw).toContain('BSM126R_TOP_SUPPORT=NONE');
+ for(const id of ['legacy','rn'])expect(entities(buildEquipmentDrawingDxf(d,id)).filter(e=>v(e,8)?.startsWith('EQ_REF_'))).toHaveLength(0);expect(JSON.stringify(d)).toBe(before);
+});

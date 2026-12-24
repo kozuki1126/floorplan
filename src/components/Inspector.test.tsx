@@ -14,7 +14,7 @@ describe('catalog model availability', () => {
     expect(surface.label).toBe('内蔵実寸3D・要支持面');
     expect(surface.detail).toContain('有効な支持面');
     expect(catalogModelAvailability('tanico-tre-wt180').label).toBe('汎用3D・寸法参照');
-    expect(catalogModelAvailability('maruzen-bsm1-126r').label).toBe('汎用3D・寸法参照');
+    expect(catalogModelAvailability('maruzen-bsm1-126r').label).toBe('汎用3D・旧天板高参照');
     expect(catalogModelAvailability('tanico-tre-wt180nb').label).toBe('内蔵実寸3D・独自近似');
     expect(catalogModelAvailability('missing-preset').label).toBe('汎用3D・寸法参照');
   });
@@ -194,4 +194,9 @@ it('MEHX reference-card compact duplicate retains full desktop/source detail and
 
 it('SS-U1 catalog separates exact fractional height and footprint from old rounded generic',()=>{
  const old=catalogModelAvailability('toshibatec-willpos-one-ssu1'),fresh=catalogModelAvailability('toshibatec-ssu1-156-20deg');expect(old.detail).toContain('H658mm');expect(fresh.label).toContain('20°固定');expect(fresh.detail).toContain('237×200×657.5mm');expect(fresh.detail).toContain('150×200mm');expect(fresh.detail).toContain('全投影外形');expect(fresh.detail).toContain('施工未認証');
+});
+
+it('BSM1-126R total backguard reference distinct from worktop and no upper support, old and RN distinct',()=>{
+ const old=catalogModelAvailability('maruzen-bsm1-126r'),fresh=catalogModelAvailability('maruzen-bsm1-126r-bg950'),rn=catalogModelAvailability('maruzen-bsm1-126rn');
+ expect(old.label).toContain('旧天板高参照');expect(fresh.label).toContain('BG込H950');expect(fresh.detail).toContain('天板高800mm');expect(fresh.detail).toContain('載置支持対象外');expect(fresh.detail).toContain('施工未認証');expect(rn.label).not.toContain('BG込H950');
 });

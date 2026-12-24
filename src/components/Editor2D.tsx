@@ -3,6 +3,7 @@ import { fixturePlacementMode, coldWorktableDeckOverlay, isMgtxNominalReference 
 import { orderedPlanFixtures } from '../lib/fixturePlanPaintOrder';
 import { planFixtureOverlapCandidates, type FixtureOverlapRelation } from '../lib/fixtureOverlapSelection';
 import { lateralShowcasePlanMarks } from '../lib/lateralShowcasePlanSymbol';
+import { bsm126rPlanMarks } from '../lib/bsm126rPlanSymbol';
 import { daikinClosedWallPlanMarks } from '../lib/daikinClosedWallPlanSymbol';
 import { nocriaWallPlanMarks } from '../lib/nocriaWallPlanSymbol';
 import { checkoutLanePlanMarks } from '../lib/checkoutLanePlanSymbol';
@@ -4113,6 +4114,17 @@ function FixturePlanSymbol({ fixture, scale }: { fixture: Fixture; scale: number
     </g>;
   }
 
+  if(symbol==='sink-drainboard-right-backguard'&&fixture.assetPresetId==='maruzen-bsm1-126r-bg950'){
+    const {backguard,bowl,drainboard,drainCenter}=bsm126rPlanMarks(cx,cy,width,depth);
+    const dx=width*20/1200,dy=depth*20/600;
+    return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
+      <rect data-role="fixture-bsm126r-backguard-reference" data-reference-kind="independent-static-approximation" {...backguard}/>
+      <rect data-role="fixture-bsm126r-bowl-reference" data-reference-kind="independent-static-approximation" {...bowl}/>
+      <rect data-role="fixture-bsm126r-drainboard-reference" data-reference-kind="not-support-plane" {...drainboard}/>
+      <line data-role="fixture-bsm126r-drain-center-reference" data-reference-kind="schematic-center-only" x1={drainCenter.x-dx} y1={drainCenter.y} x2={drainCenter.x+dx} y2={drainCenter.y}/>
+      <line data-role="fixture-bsm126r-drain-center-reference" data-reference-kind="schematic-center-only" x1={drainCenter.x} y1={drainCenter.y-dy} x2={drainCenter.x} y2={drainCenter.y+dy}/>
+    </g>;
+  }
   if (fixture.kind === 'sink' || symbol === 'sink-single' || symbol === 'sink-multi') {
     return <g pointerEvents="none" aria-hidden="true" opacity={0.74} {...shared}>
       <rect x={x + inset} y={y + inset} width={width - inset * 2} height={depth - inset * 2} rx={Math.min(width, depth) * 0.18} />

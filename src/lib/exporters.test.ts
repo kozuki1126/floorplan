@@ -1517,3 +1517,28 @@ it('SS-U1 crossformat exact fractional height and support FL, invalid base-only 
  const svg=await (await svgBlob(d)).text();expect(svg).toContain('data-registered-height-mm="657.5"');expect(svg).toContain('data-reference-fl-top-mm="1458"');
  const raw=await dxfBlob(d).text();expect(raw).toContain('REG_H_MM=657.5');expect(raw).toContain('SSU1_FL_TOP_MM=1458');expect(raw).toContain('SSU1_FL_TOP_MM=UNKNOWN');expect(dxfComments(raw)).toContain('FIXTURE_MOUNT ID ssu1 LAYER FIXTURE_SURFACE SUPPORT deck FL_BASE_MM 800.5 GEOMETRY_ONLY');expect(JSON.stringify(d)).toBe(before);
 });
+
+it('BSM1-126R full H950 and worktop800 crossformat; old R/RN unchanged and no upper support',async()=>{
+ const d=makeDocument(createDefaultProject('retail'),[],[],[]),level=d.levels[0]!;
+ const f:Fixture={id:'bsm',name:'BSM1-126R',kind:'sink',manufacturer:'マルゼン',model:'BSM1-126R',assetPresetId:'maruzen-bsm1-126r-bg950',shapeKey:'sink-drainboard-right-backguard',levelId:level.id,x:1,y:1,width:1.2,depth:.6,height:.95,rotation:0,color:'#888',locked:false,placementMode:'floor'};
+ d.fixtures=[f,{...f,id:'edited',height:.8,x:3},{...f,id:'old-r',assetPresetId:'maruzen-bsm1-126r',shapeKey:'sink-single',height:.8,x:5},{...f,id:'old-rn',assetPresetId:'maruzen-bsm1-126rn',shapeKey:'sink-single',model:'BSM1-126RN',height:.8,x:7}];const before=JSON.stringify(d);const a=equipmentScheduleEntries(d);
+ expect(a[0]!.lines[3]).toContain('H950 mm');expect(a[0]!.lines[5]).toContain('天板H800＋背板150＝参考全高950・上面支持なし');expect(a[1]!.mountNeedsReview).toBe(true);expect(a[2]!.lines[5]).toBe('床置き');expect(a[3]!.lines[5]).toBe('床置き');
+ const csv=(await fixturesCsvBlob(d).text()).replace(/^\uFEFF/,'').split('\r\n').map(l=>l.split(','));const i=(name:string)=>csv[0]!.indexOf(name);
+ expect(csv[1]![i('高さ(mm)')]).toBe('950');expect(csv[1]![i('XY位置基準')]).toContain('天板H800＋背板150');expect(csv[2]![i('XY位置基準')]).toContain('要確認');expect(csv[4]![i('XY位置基準')]).not.toContain('BSM1-126R');
+ const svg=await (await svgBlob(d)).text();expect(svg).toContain('data-bsm126r-reference-status="valid"');expect(svg).toContain('data-bsm126r-reference-status="needs-review"');
+ const raw=await dxfBlob(d).text();expect(raw).toContain('BSM126R_FULL_REFERENCE_H_MM=950');expect(raw).toContain('BSM126R_WORKTOP_H_MM=800');expect(raw).toContain('BSM126R_TOP_SUPPORT=NONE');expect(JSON.stringify(d)).toBe(before);
+});
+
+it('SS-U1 project ZIP summary and CSV preserve exact H657.5/H657.6, legacy H658',async()=>{
+ const d=makeDocument(createDefaultProject('retail'),[],[],[]),level=d.levels[0]!;
+ const f:Fixture={id:'ssu1',name:'SS-U1 exact',kind:'register',manufacturer:'東芝テック',model:'WILLPOS-One SS-U1 15.6型 対面POS/セルフレジタイプ',assetPresetId:'toshibatec-ssu1-156-20deg',shapeKey:'pos-portrait-156-fixed20',levelId:level.id,x:2,y:2,width:.237,depth:.2,height:.6575,rotation:0,color:'#888',locked:false,placementMode:'surface'};
+ d.fixtures=[f,{...f,id:'edited',name:'SS-U1 edited',height:.6576,x:3},{...f,id:'legacy',name:'SS-U1 legacy',model:'WILLPOS-One SS-U1',assetPresetId:'toshibatec-willpos-one-ssu1',shapeKey:'pos-compact',height:.658,x:4}];
+ const before=JSON.stringify(d);const raw=await zipBlob(d,{issues:[],score:100},null,null,{
+  loadAssetBlob:async()=>null,renderPng:async()=>new Blob(['PNG'],{type:'image/png'}),renderDrawingPdf:async()=>new Blob(['A3'],{type:'application/pdf'}),renderPdf:async()=>new Blob(['PDF'],{type:'application/pdf'})
+ });
+ const archive=await JSZip.loadAsync(await raw.arrayBuffer(),{checkCRC32:true});
+ const summaryPath=Object.keys(archive.files).find(k=>k.endsWith('/summary.md'))!,csvPath=Object.keys(archive.files).find(k=>k.endsWith('/fixtures.csv'))!;
+ const summary=await archive.file(summaryPath)!.async('string'),csv=await archive.file(csvPath)!.async('string');
+ for(const [name,h] of [['exact','657.5'],['edited','657.6'],['legacy','658']]){expect(summary.split('\n').find(l=>l.startsWith('- SS-U1 '+name+':'))).toContain('×'+h+'mm');}
+ expect(csv).toContain(',657.5,');expect(csv).toContain(',657.6,');expect(csv).toContain(',658,');expect(JSON.stringify(d)).toBe(before);
+});
