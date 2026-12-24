@@ -1,0 +1,858 @@
+{
+  "catalogCount": 91,
+  "uniqueLedgerCount": 91,
+  "nativeNearCount": 53,
+  "ledgerBefore": 76,
+  "addedRows": 15,
+  "statusUpdates": 5,
+  "catalogMissing": [],
+  "ledgerOutsideCatalog": [],
+  "duplicateIds": [],
+  "nonBundledCandidateIds": [
+    "toshibatec-qt30t-12",
+    "tanico-tre-wt180",
+    "ikea-billy-80-202"
+  ],
+  "existingPresetModelAliasNotesRetained": [
+    "ikea-norden-70422394-white-one-leaf",
+    "teraoka-web3800p-g3-customer104",
+    "storeexpress-61-809-53-2-white",
+    "lixil-ybc-s40s-dv-s826-bw1",
+    "ikea-stig-10498419-black-63",
+    "mitsubishi-pl-zrp80ea-plp-p160ewf-panel",
+    "yamazaki-yw20lid"
+  ],
+  "updatedRows": [
+    {
+      "presetId": "first-comabo-cm691-yellow-open",
+      "sourceArchive": "assets/pilots/first-comabo-cm691-yellow-open-v0.1.2-candidate.zip",
+      "sourceArchiveGitBlob": "336004502f2f3388a26caedd77f73244780b1306",
+      "sourceUrl": "https://www.comabo.jp/pdf/t_sp_202011.pdf",
+      "manufacturerReferencesInManifest": [
+        "https://www.comabo.jp/pdf/t_sp_202011.pdf",
+        "https://www.distem.co.jp/dcms_media/other/P.14-P.15_SP(SET).pdf",
+        "https://www.distem.co.jp/dcms_media/other/sp-690_template.pdf",
+        "https://www.distem.co.jp/product/digital_signage/okunai-deji-1/sp.html",
+        "https://www.signweb.co.jp/product-4802",
+        "https://wp.tomoya.org/product/p-18875.php"
+      ],
+      "dimensionsMm": {
+        "width": 330,
+        "depth": 380,
+        "height": 887
+      },
+      "bundledLods": [
+        {
+          "lod": "near",
+          "revision": "0.1.2",
+          "glbSha256": "0ad68a4830ea162c106ef2cf6d74766cc9fabb1ed81d06911146b69b63ca2524",
+          "archiveMember": "first-comabo-cm691-yellow-open-near.glb",
+          "builtinPath": "src/assets/builtin/first-comabo-cm691-yellow-open-v0.1.2-near.glb"
+        },
+        {
+          "lod": "far",
+          "revision": "0.1.2",
+          "glbSha256": "f7a9f5f7d7fd1b1464d511c09e5d4556e67eb20b3b62131df3273c8d6459a7b4",
+          "archiveMember": "first-comabo-cm691-yellow-open-far.glb",
+          "builtinPath": "src/assets/builtin/first-comabo-cm691-yellow-open-v0.1.2-far.glb"
+        }
+      ],
+      "sourceLodTriangles": {
+        "near": 2116,
+        "mid": 1188,
+        "far": 476
+      },
+      "appEvidence": "evidence/aaa-20261224-0150/checkpoint.md",
+      "appEvidenceGitBlob": "76b130b2ee71db885bb35c74f6acaa5704827e07",
+      "release": "not released"
+    },
+    {
+      "presetId": "maruzen-bs2-126n",
+      "sourceArchive": "assets/pilots/maruzen-bs2-126n-v0.1.1-candidate.zip",
+      "sourceArchiveGitBlob": "ba2b050bf2d6283b7bec5e96573b83e3bef4cdee",
+      "sourceUrl": "https://www.maruzen-kitchen.co.jp/pdf/syouninzu/BS2-126N.pdf",
+      "manufacturerReferencesInManifest": [
+        "https://www.maruzen-kitchen.co.jp/product/work-equipment/sink/item-snk_090/",
+        "https://www.maruzen-kitchen.co.jp/pdf/syouninzu/BS2-126N.pdf",
+        "https://www.maruzen-kitchen.co.jp/sougou/sougou-pdf5/BS2-N%2815.9%29.pdf",
+        "https://www.maruzen-kitchen.co.jp/catalog/pdf/48010.pdf#page=26"
+      ],
+      "dimensionsMm": {
+        "width": 1200,
+        "depth": 600,
+        "height": 800
+      },
+      "bundledLods": [
+        {
+          "lod": "near",
+          "revision": "0.1.1",
+          "glbSha256": "53d8110509d3d920663c99c653059435e277d8bb334e8db836542bd4794a1c4a",
+          "archiveMember": "maruzen-bs2-126n-near.glb",
+          "builtinPath": "src/assets/builtin/maruzen-bs2-126n-v0.1.1-near.glb"
+        },
+        {
+          "lod": "far",
+          "revision": "0.1.1",
+          "glbSha256": "8d417d22f12210b00eff5849e624067d7cd4b2086eb53f04c0799d62398c8f93",
+          "archiveMember": "maruzen-bs2-126n-far.glb",
+          "builtinPath": "src/assets/builtin/maruzen-bs2-126n-v0.1.1-far.glb"
+        }
+      ],
+      "sourceLodTriangles": {
+        "near": 3376,
+        "mid": 1904,
+        "far": 496
+      },
+      "appEvidence": "evidence/aaa-20261224-1040/sink-actual.zip",
+      "appEvidenceGitBlob": "14a37d8e38c4603c7a89ccdeddbc851ed4a286e1",
+      "release": "not released"
+    },
+    {
+      "presetId": "maruzen-mbrc620",
+      "sourceArchive": "assets/pilots/maruzen-mbrc620-v0.1.2-candidate.zip",
+      "sourceArchiveGitBlob": "ed7a1346a98fcc2f90f125d20955eb53fd7393ed",
+      "sourceUrl": "https://www.maruzen-kitchen.co.jp/catalog/pdf/46001.pdf#page=32",
+      "manufacturerReferencesInManifest": [
+        "https://www.maruzen-kitchen.co.jp/catalog/pdf/46001.pdf#page=32",
+        "https://www.maruzen-kitchen.co.jp/product/catalog/catalog_pdf/bakery-patisserie.pdf#page=32",
+        "https://axel.as-1.co.jp/asone/d/69-8510-95/"
+      ],
+      "dimensionsMm": {
+        "width": 495,
+        "depth": 620,
+        "height": 1705
+      },
+      "bundledLods": [
+        {
+          "lod": "near",
+          "revision": "0.1.2",
+          "glbSha256": "172f9c90985a7f1d0a47efb623d0924839c6d490b67a362187a65c7a3fb2210e",
+          "archiveMember": "maruzen-mbrc620-near.glb",
+          "builtinPath": "src/assets/builtin/maruzen-mbrc620-v0.1.2-near.glb"
+        },
+        {
+          "lod": "far",
+          "revision": "0.1.2",
+          "glbSha256": "d3832207770bb0d313fbaee4be17d3dff28fa35ee27cb35f9e98a07be31cc710",
+          "archiveMember": "maruzen-mbrc620-far.glb",
+          "builtinPath": "src/assets/builtin/maruzen-mbrc620-v0.1.2-far.glb"
+        }
+      ],
+      "sourceLodTriangles": {
+        "near": 3392,
+        "mid": 2112,
+        "far": 488
+      },
+      "appEvidence": "evidence/aaa-20261223-2350/checkpoint.md",
+      "appEvidenceGitBlob": "da51e03b188c5d2c92fe812469a19620e86e53bc",
+      "release": "not released"
+    },
+    {
+      "presetId": "maruzen-msdl5151",
+      "sourceArchive": "assets/pilots/maruzen-msdl5151-v0.1.2-candidate.zip",
+      "sourceArchiveGitBlob": "33bd704fd8478ebbd74718fb63add3eb74704e8e",
+      "sourceUrl": "https://www.maruzen-kitchen.co.jp/product/delivery-equipment/dish-dispenser/item-dispenser_040/",
+      "manufacturerReferencesInManifest": [
+        "https://www.maruzen-kitchen.co.jp/product/delivery-equipment/dish-dispenser/item-dispenser_040/",
+        "https://www.maruzen-kitchen.co.jp/maruzen-cms/wp-content/uploads/2025/10/MSD-L5151.jpg",
+        "https://www.maruzen-kitchen.co.jp/catalog/pdf/47531.pdf#page=5",
+        "https://aimg.as-1.co.jp/c/69/8520/81/69852067cat.pdf#page=5"
+      ],
+      "dimensionsMm": {
+        "width": 530,
+        "depth": 640,
+        "height": 900
+      },
+      "bundledLods": [
+        {
+          "lod": "near",
+          "revision": "0.1.2",
+          "glbSha256": "f4693ef2ffbb14d32b0933eabf9795ee8fcfe9295884a8ff0b38ddce02e43d1e",
+          "archiveMember": "maruzen-msdl5151-near.glb",
+          "builtinPath": "src/assets/builtin/maruzen-msdl5151-v0.1.2-near.glb"
+        },
+        {
+          "lod": "far",
+          "revision": "0.1.2",
+          "glbSha256": "2a06623f5fba76a0e2d64c531577d57a664d1e7efce46e8bc090664a0b6b9c5f",
+          "archiveMember": "maruzen-msdl5151-far.glb",
+          "builtinPath": "src/assets/builtin/maruzen-msdl5151-v0.1.2-far.glb"
+        }
+      ],
+      "sourceLodTriangles": {
+        "near": 2088,
+        "mid": 1192,
+        "far": 472
+      },
+      "appEvidence": "evidence/aaa-20261223-2235/checkpoint.md",
+      "appEvidenceGitBlob": "04df0994780edab94ebb8340eaacfdd943ebdecf",
+      "release": "not released"
+    },
+    {
+      "presetId": "storeexpress-61-139-7-1-shoe-mirror-stool",
+      "sourceArchive": "assets/pilots/storeexpress-61-139-7-1-shoe-mirror-stool-v0.1.1-candidate.zip",
+      "sourceArchiveGitBlob": "c9a66c943e9aa1c42fe340722a3f1390e4edbf92",
+      "sourceUrl": "https://www.store-express.com/shop/g/g61-139-7-1/",
+      "manufacturerReferencesInManifest": [
+        "https://www.store-express.com/shop/g/g61-139-7-1/",
+        "https://www.store-express.com/img/goods/L/61-139-7-1_0_web.jpg",
+        "https://www.store-express.com/img/goods/C/61-139-7_main.jpg",
+        "https://www.store-express.com/img/goods/D1/61-139-7_d1.jpg",
+        "https://www.tomoya.org/product/p-27212.php",
+        "https://www.tomoya.org/files/products/product/12-60240-01-M10.jpg"
+      ],
+      "dimensionsMm": {
+        "width": 760,
+        "depth": 355,
+        "height": 400
+      },
+      "bundledLods": [
+        {
+          "lod": "near",
+          "revision": "0.1.1",
+          "glbSha256": "5d3cf7f97c4fee707f6db2981ba562b7fccc98f7b8dd74319b5fdf6e843b90f3",
+          "archiveMember": "storeexpress-61-139-7-1-shoe-mirror-stool-near.glb",
+          "builtinPath": "src/assets/builtin/storeexpress-61-139-7-1-shoe-mirror-stool-v0.1.1-near.glb"
+        },
+        {
+          "lod": "far",
+          "revision": "0.1.1",
+          "glbSha256": "925b0fddaf20cbac93460d4ce31635085e5fc98a52215ece55806171a9e4ec7d",
+          "archiveMember": "storeexpress-61-139-7-1-shoe-mirror-stool-far.glb",
+          "builtinPath": "src/assets/builtin/storeexpress-61-139-7-1-shoe-mirror-stool-v0.1.1-far.glb"
+        }
+      ],
+      "sourceLodTriangles": {
+        "near": 2888,
+        "mid": 1512,
+        "far": 488
+      },
+      "appEvidence": "evidence/aaa-20261224-0135/checkpoint.md",
+      "appEvidenceGitBlob": "91cb3f625713be2c2b6ff9e60e9a2acfa59747d7",
+      "release": "not released"
+    },
+    {
+      "presetId": "storeexpress-61-427-34-1-white-curtainless",
+      "sourceArchive": "assets/pilots/storeexpress-61-427-34-1-white-curtainless-v0.1.3-candidate.zip",
+      "sourceArchiveGitBlob": "7d99dfbb840c1a64a4e2889fa0e649cf60652f53",
+      "sourceUrl": "https://www.store-express.com/shop/g/g61-427-34-1/",
+      "manufacturerReferencesInManifest": [
+        "https://www.store-express.com/shop/g/g61-427-34-1/",
+        "https://www.store-express.com/img/goods/D2/61-427-34_d3.jpg",
+        "https://store.shopping.yahoo.co.jp/store-express/61-427-34-1.html",
+        "https://item-shopping.c.yimg.jp/i/n/store-express_61-427-34-1_2_d_20240617121609"
+      ],
+      "dimensionsMm": {
+        "width": 870,
+        "depth": 900,
+        "height": 2100
+      },
+      "bundledLods": [
+        {
+          "lod": "near",
+          "revision": "0.1.3",
+          "glbSha256": "4febfd48ddf8061d74c3b5ec81b152dfcdee1185ed086b3efb4dcae2387d1b04",
+          "archiveMember": "storeexpress-61-427-34-1-white-curtainless-near.glb",
+          "builtinPath": "src/assets/builtin/storeexpress-61-427-34-1-white-curtainless-v0.1.3-near.glb"
+        },
+        {
+          "lod": "far",
+          "revision": "0.1.3",
+          "glbSha256": "2e5bcb3f5975a2b406ee564a37594d3acbee83304ce3f9916d80a6c364b311dd",
+          "archiveMember": "storeexpress-61-427-34-1-white-curtainless-far.glb",
+          "builtinPath": "src/assets/builtin/storeexpress-61-427-34-1-white-curtainless-v0.1.3-far.glb"
+        }
+      ],
+      "sourceLodTriangles": {
+        "near": 2428,
+        "mid": 1036,
+        "far": 368
+      },
+      "appEvidence": "evidence/aaa-20261224-0120/checkpoint.md",
+      "appEvidenceGitBlob": "ad976b41339ce51ee81fd84c71d20332704ff3fb",
+      "release": "not released"
+    },
+    {
+      "presetId": "storeexpress-61-818-91-2-black-min1160",
+      "sourceArchive": "assets/pilots/storeexpress-61-818-91-2-black-min1160-v0.1.2-candidate.zip",
+      "sourceArchiveGitBlob": "de8fd9376263699acf87af6a301f11c465ae820f",
+      "sourceUrl": "https://www.store-express.com/shop/g/g61-818-91-2/",
+      "manufacturerReferencesInManifest": [
+        "https://www.store-express.com/shop/g/g61-818-91-2/",
+        "https://www.store-express.com/pdf/KS_C09_SE_SiHang_A4_140528.pdf",
+        "https://www.store-express.com/img/goods/9/61-818-91_main.jpg",
+        "https://www.store-express.com/img/goods/D1/61-818-91_d1.jpg",
+        "https://www.beautygarage.jp/p/173206"
+      ],
+      "dimensionsMm": {
+        "width": 1250,
+        "depth": 470,
+        "height": 1160
+      },
+      "bundledLods": [
+        {
+          "lod": "near",
+          "revision": "0.1.2",
+          "glbSha256": "848a3eb24633b44eed3e432ae0b89621d77e141fb57de3e04c6b7d1fcd42fde6",
+          "archiveMember": "storeexpress-61-818-91-2-black-min1160-near.glb",
+          "builtinPath": "src/assets/builtin/storeexpress-61-818-91-2-black-min1160-v0.1.2-near.glb"
+        },
+        {
+          "lod": "far",
+          "revision": "0.1.2",
+          "glbSha256": "9a5c956e5533781944755e02d91ed3d8c3f93c7163f3d6760bef2b048cf35643",
+          "archiveMember": "storeexpress-61-818-91-2-black-min1160-far.glb",
+          "builtinPath": "src/assets/builtin/storeexpress-61-818-91-2-black-min1160-v0.1.2-far.glb"
+        }
+      ],
+      "sourceLodTriangles": {
+        "near": 5088,
+        "mid": 1968,
+        "far": 480
+      },
+      "appEvidence": "evidence/aaa-20261224-0105/checkpoint.md",
+      "appEvidenceGitBlob": "c2f66c0b1bcd12fdc35a817dbec113d96f72be1e",
+      "release": "not released"
+    },
+    {
+      "presetId": "yamato-pvn901ec100",
+      "sourceArchive": "assets/pilots/yamato-pvn901ec100-v0.1.2-candidate.zip",
+      "sourceArchiveGitBlob": "47ec864efb2b5adfc58ac8f15ebc7925e9aaa6b1",
+      "sourceUrl": "https://yamato-web.com/pages/121",
+      "manufacturerReferencesInManifest": [
+        "https://yamato-web.com/pages/121",
+        "https://www.yamato-web.com/wp-content/uploads/2022/11/PVN901E-C100-211x300.png",
+        "https://mono.ipros.com/product/detail/2000508464/",
+        "https://shopping.c.yimg.jp/lib/kinzohonpo/pvn901e-c100-1m.jpg",
+        "https://store.shopping.yahoo.co.jp/diy-tool/d278-0030.html"
+      ],
+      "dimensionsMm": {
+        "width": 521,
+        "depth": 571,
+        "height": 951
+      },
+      "bundledLods": [
+        {
+          "lod": "near",
+          "revision": "0.1.2",
+          "glbSha256": "38cbd1f19218ce412274eb245c7e993ed629ca6a42bcec6b081e87e143178ebe",
+          "archiveMember": "yamato-pvn901ec100-near.glb",
+          "builtinPath": "src/assets/builtin/yamato-pvn901ec100-v0.1.2-near.glb"
+        },
+        {
+          "lod": "far",
+          "revision": "0.1.2",
+          "glbSha256": "0c204ded047ee3580e61c40e3050b83e1888ab148864ce38b65117c54b8fabd8",
+          "archiveMember": "yamato-pvn901ec100-far.glb",
+          "builtinPath": "src/assets/builtin/yamato-pvn901ec100-v0.1.2-far.glb"
+        }
+      ],
+      "sourceLodTriangles": {
+        "near": 3128,
+        "mid": 1816,
+        "far": 496
+      },
+      "appEvidence": "evidence/aaa-20261224-0035/checkpoint.md",
+      "appEvidenceGitBlob": "fa5a517bc42f92a7d02743056155837973a59d6d",
+      "release": "not released"
+    },
+    {
+      "presetId": "yamato-sl20-red-darkgray-folded",
+      "sourceArchive": "assets/pilots/yamato-sl20-red-darkgray-folded-v0.1.3-candidate.zip",
+      "sourceArchiveGitBlob": "4b8cdafe939220ab8f4c3a6cc1fdaeb9a19890be",
+      "sourceUrl": "https://shop.yamato-web.com/items/60180933",
+      "manufacturerReferencesInManifest": [
+        "https://shop.yamato-web.com/items/60180933",
+        "https://shop.yamato-web.com/items/60180464",
+        "https://baseec-img-mng.akamaized.net/images/item/origin/07fb513c0e462ebe1f16b3765eaeacb4.jpg",
+        "https://shop.r10s.jp/ichinennet-plus/cabinet/icn151/icn-yms-001672250.jpg"
+      ],
+      "dimensionsMm": {
+        "width": 510,
+        "depth": 360,
+        "height": 240
+      },
+      "bundledLods": [
+        {
+          "lod": "near",
+          "revision": "0.1.3",
+          "glbSha256": "69d3dd38cb40293e44333840386c8137672213f84bc4f802b020a8a5638d8a51",
+          "archiveMember": "yamato-sl20-red-darkgray-folded-near.glb",
+          "builtinPath": "src/assets/builtin/yamato-sl20-red-darkgray-folded-v0.1.3-near.glb"
+        },
+        {
+          "lod": "mid",
+          "revision": "0.1.3",
+          "glbSha256": "993a7780bd1c9a3a76b3edcf6b8d09ecb63c1ff9701beb9461c92983af329779",
+          "archiveMember": "yamato-sl20-red-darkgray-folded-mid.glb",
+          "builtinPath": "src/assets/builtin/yamato-sl20-red-darkgray-folded-v0.1.3-mid.glb"
+        },
+        {
+          "lod": "far",
+          "revision": "0.1.3",
+          "glbSha256": "b690e866e0b6f4a168d82ac888806381b8e2ed2cfdeabc0a7f6c05dbade11dc2",
+          "archiveMember": "yamato-sl20-red-darkgray-folded-far.glb",
+          "builtinPath": "src/assets/builtin/yamato-sl20-red-darkgray-folded-v0.1.3-far.glb"
+        }
+      ],
+      "sourceLodTriangles": {
+        "near": 8956,
+        "mid": 2382,
+        "far": 458
+      },
+      "appEvidence": "evidence/aaa-20261224-0050/checkpoint.md",
+      "appEvidenceGitBlob": "fbdbc6540f67022950c735a45bc53202dbab4edb",
+      "release": "not released"
+    },
+    {
+      "presetId": "yamazaki-ca387000xmb",
+      "sourceArchive": "assets/pilots/yamazaki-ca387000xmb-v0.1.3-candidate.zip",
+      "sourceArchiveGitBlob": "c1aa49523a1d47d76eaaed5c0fbf5383c9c09b86",
+      "sourceUrl": "https://product.yamazaki-sangyo.co.jp/product/4903180411658",
+      "manufacturerReferencesInManifest": [
+        "https://product.yamazaki-sangyo.co.jp/product/4903180411658",
+        "https://product.yamazaki-sangyo.co.jp/product/4903180411917",
+        "https://www.proshopaiai.jp/shopdetail/000000003305/",
+        "https://www.askul.co.jp/p/J696641/"
+      ],
+      "dimensionsMm": {
+        "width": 710,
+        "depth": 660,
+        "height": 950
+      },
+      "bundledLods": [
+        {
+          "lod": "near",
+          "revision": "0.1.3",
+          "glbSha256": "df986343eb5855207322aa46c5010a4c17907fcea9f3a7109e45cc493b65684a",
+          "archiveMember": "yamazaki-ca387000xmb-near.glb",
+          "builtinPath": "src/assets/builtin/yamazaki-ca387000xmb-v0.1.3-near.glb"
+        },
+        {
+          "lod": "far",
+          "revision": "0.1.3",
+          "glbSha256": "63eb27c4dee152e1e5fa0e836259d36136c4739deacbb17862dc0721ce93f81c",
+          "archiveMember": "yamazaki-ca387000xmb-far.glb",
+          "builtinPath": "src/assets/builtin/yamazaki-ca387000xmb-v0.1.3-far.glb"
+        }
+      ],
+      "sourceLodTriangles": {
+        "near": 2612,
+        "mid": 1236,
+        "far": 468
+      },
+      "appEvidence": "evidence/aaa-20261223-2250/checkpoint.md",
+      "appEvidenceGitBlob": "46bb11e47ea1e7db8a84f01dc831aaeda6489882",
+      "release": "not released"
+    },
+    {
+      "presetId": "yamazaki-ya97lidbl",
+      "sourceArchive": "assets/pilots/yamazaki-ya97lidbl-v0.1.3-candidate.zip",
+      "sourceArchiveGitBlob": "38dc89d0498c94b44c43a09bab5a01a74bc8881d",
+      "sourceUrl": "https://product.yamazaki-sangyo.co.jp/product/4903180180738",
+      "manufacturerReferencesInManifest": [
+        "https://product.yamazaki-sangyo.co.jp/product/4903180180738",
+        "https://product-contents.yamazaki-sangyo.co.jp/img/product%2FYA-97L-ID_ZU_01.jpg",
+        "https://product-contents.yamazaki-sangyo.co.jp/img/product/YA-97L-ID-BL_001.jpg",
+        "https://www.bluebird-clean.jp/frmProductDetail.aspx?SyohinCode=2623"
+      ],
+      "dimensionsMm": {
+        "width": 972,
+        "depth": 208,
+        "height": 540
+      },
+      "bundledLods": [
+        {
+          "lod": "near",
+          "revision": "0.1.3",
+          "glbSha256": "09cdcbba05b5eabc4fde3913f5a368819bb024364c7c9867ae13c3db00b4b94b",
+          "archiveMember": "yamazaki-ya97lidbl-near.glb",
+          "builtinPath": "src/assets/builtin/yamazaki-ya97lidbl-v0.1.3-near.glb"
+        },
+        {
+          "lod": "far",
+          "revision": "0.1.3",
+          "glbSha256": "932618eb3c0d6f3add96bfaf0d3ba62a768577505181816d41bb2a869ca1d2e2",
+          "archiveMember": "yamazaki-ya97lidbl-far.glb",
+          "builtinPath": "src/assets/builtin/yamazaki-ya97lidbl-v0.1.3-far.glb"
+        }
+      ],
+      "sourceLodTriangles": {
+        "near": 2148,
+        "mid": 1316,
+        "far": 492
+      },
+      "appEvidence": "evidence/aaa-20261223-2305/checkpoint.md",
+      "appEvidenceGitBlob": "e44f60f80d2184611d96287fd47ab912bf5fd11e",
+      "release": "not released"
+    },
+    {
+      "presetId": "yamazaki-yb168lwn",
+      "sourceArchive": "assets/pilots/yamazaki-yb168lwn-v0.1.2-candidate.zip",
+      "sourceArchiveGitBlob": "f61034c4bb1ba5afce5c0b59d0a4c1f855b890c7",
+      "sourceUrl": "https://product.yamazaki-sangyo.co.jp/product/209057",
+      "manufacturerReferencesInManifest": [
+        "https://product.yamazaki-sangyo.co.jp/product/209057",
+        "https://product-contents.yamazaki-sangyo.co.jp/img/product%2F30_%28%E4%BB%AE%293%E4%BA%BA%E3%81%8C%E3%81%91%E3%83%99%E3%83%B3%E3%83%81%E3%80%80%E6%88%90%E5%9E%8B%E5%90%88%E6%9D%BF%E3%82%B7%E3%83%BC%E3%83%88.jpg",
+        "https://product-contents.yamazaki-sangyo.co.jp/img/product%2F%E3%83%99%E3%83%B3%E3%83%81YB-168L-WN%28%E6%88%90%E5%BD%A2%E5%90%88%E6%9D%BF%E3%82%B7%E3%83%BC%E3%83%88%29_%E5%9B%B3%E9%9D%A2%E3%80%81%E9%87%8D%E9%87%8F.jpg"
+      ],
+      "dimensionsMm": {
+        "width": 1480,
+        "depth": 395,
+        "height": 430
+      },
+      "bundledLods": [
+        {
+          "lod": "near",
+          "revision": "0.1.2",
+          "glbSha256": "2eafdc5f791ed71ac67e884b9954a4efa012caa645047cfe9ea2b44af509769b",
+          "archiveMember": "yamazaki-yb168lwn-near.glb",
+          "builtinPath": "src/assets/builtin/yamazaki-yb168lwn-v0.1.2-near.glb"
+        },
+        {
+          "lod": "far",
+          "revision": "0.1.1",
+          "glbSha256": "a4f315a26a178b69b2c3da1599ad681c9b772c065991ed6af68eb1e55e5fe87e",
+          "archiveMember": "revisions/v011/yamazaki-yb168lwn-far.glb",
+          "builtinPath": "src/assets/builtin/yamazaki-yb168lwn-v0.1.1-far.glb"
+        }
+      ],
+      "sourceLodTriangles": {
+        "near": 3240,
+        "mid": 1576,
+        "far": 456
+      },
+      "appEvidence": "evidence/aaa-20261224-0020/checkpoint.md",
+      "appEvidenceGitBlob": "ee904abb5a350c2ef034c0c6787adda6036644db",
+      "release": "not released"
+    },
+    {
+      "presetId": "yamazaki-yb173lle-min600",
+      "sourceArchive": "assets/pilots/yamazaki-yb173lle-min600-v0.1.1-candidate.zip",
+      "sourceArchiveGitBlob": "f4ef8e944968728801f103369983a6315a2c5df1",
+      "sourceUrl": "https://product.yamazaki-sangyo.co.jp/product/252749",
+      "manufacturerReferencesInManifest": [
+        "https://product.yamazaki-sangyo.co.jp/product/252749",
+        "https://product-contents.yamazaki-sangyo.co.jp/img/product/YB-173L-LE_01.jpg",
+        "https://product-contents.yamazaki-sangyo.co.jp/img/product/YB-173L-LE_Drawing_01.jpg"
+      ],
+      "dimensionsMm": {
+        "width": 430,
+        "depth": 375,
+        "height": 600
+      },
+      "bundledLods": [
+        {
+          "lod": "near",
+          "revision": "0.1.1",
+          "glbSha256": "95c226190f44fdcd5688bcd9c54895721e541ba502f48e7aeb8bcaef782f12ce",
+          "archiveMember": "yamazaki-yb173lle-min600-near.glb",
+          "builtinPath": "src/assets/builtin/yamazaki-yb173lle-min600-v0.1.1-near.glb"
+        },
+        {
+          "lod": "far",
+          "revision": "0.1.1",
+          "glbSha256": "add80735202f140325e41ebbeacb1de7afed47c505ccaacee09fbd39455faf04",
+          "archiveMember": "yamazaki-yb173lle-min600-far.glb",
+          "builtinPath": "src/assets/builtin/yamazaki-yb173lle-min600-v0.1.1-far.glb"
+        }
+      ],
+      "sourceLodTriangles": {
+        "near": 2616,
+        "mid": 1304,
+        "far": 424
+      },
+      "appEvidence": "evidence/aaa-20261224-0005/checkpoint.md",
+      "appEvidenceGitBlob": "84f5f87f94e77d8b6a2bd62878dac52a58a2ad8d",
+      "release": "not released"
+    },
+    {
+      "presetId": "yamazaki-yg41lpc",
+      "sourceArchive": "assets/pilots/yamazaki-yg41lpc-v0.1.3-candidate.zip",
+      "sourceArchiveGitBlob": "a536f956f734c05028d6c7967314c94485c5b205",
+      "sourceUrl": "https://product.yamazaki-sangyo.co.jp/product/YG-41L-PC",
+      "manufacturerReferencesInManifest": [
+        "https://product.yamazaki-sangyo.co.jp/product/YG-41L-PC",
+        "https://product-contents.yamazaki-sangyo.co.jp/img/product/23_YG-41L-PC_01.jpg",
+        "https://product-contents.yamazaki-sangyo.co.jp/img/product%2FYG-30L-PC_02.jpg",
+        "https://jp.misumi-ec.com/vona2/detail/223304929464/"
+      ],
+      "dimensionsMm": {
+        "width": 406,
+        "depth": 406,
+        "height": 972
+      },
+      "bundledLods": [
+        {
+          "lod": "near",
+          "revision": "0.1.3",
+          "glbSha256": "edccc222d1950119b744c0e75a240b1b8c94e3732c69290bbe259c82089d46a8",
+          "archiveMember": "yamazaki-yg41lpc-near.glb",
+          "builtinPath": "src/assets/builtin/yamazaki-yg41lpc-v0.1.3-near.glb"
+        },
+        {
+          "lod": "far",
+          "revision": "0.1.3",
+          "glbSha256": "b060fa5ca674792ac52c7871cd64c422740a4f1cf3c962aa25c78279fa203f39",
+          "archiveMember": "yamazaki-yg41lpc-far.glb",
+          "builtinPath": "src/assets/builtin/yamazaki-yg41lpc-v0.1.3-far.glb"
+        }
+      ],
+      "sourceLodTriangles": {
+        "near": 2648,
+        "mid": 1528,
+        "far": 476
+      },
+      "appEvidence": "evidence/aaa-20261223-2320/checkpoint.md",
+      "appEvidenceGitBlob": "9ab42f52c0c578b1845004d21dfa020f6d6dc1ba",
+      "release": "not released"
+    },
+    {
+      "presetId": "yamazaki-yo52lpc",
+      "sourceArchive": "assets/pilots/yamazaki-yo52lpc-v0.1.2-candidate.zip",
+      "sourceArchiveGitBlob": "8e8f322d0b667b9fc6007d9286da32093bdef617",
+      "sourceUrl": "https://product.yamazaki-sangyo.co.jp/product/4903180191963",
+      "manufacturerReferencesInManifest": [
+        "https://product.yamazaki-sangyo.co.jp/product/4903180191963",
+        "https://product-contents.yamazaki-sangyo.co.jp/img/product/20_YO-52L-PC_01.jpg",
+        "https://product-contents.yamazaki-sangyo.co.jp/img/product%2FYO-50L-PC_zu.jpg",
+        "https://www.distem.co.jp/dcms_media/other/2019GXcatalog.pdf#page=19",
+        "https://www.twin-stars.co.jp/new-shop/item/sign/gx-brilliant_sign_type_c.html"
+      ],
+      "dimensionsMm": {
+        "width": 460,
+        "depth": 300,
+        "height": 680
+      },
+      "bundledLods": [
+        {
+          "lod": "near",
+          "revision": "0.1.2",
+          "glbSha256": "b7a991afef01e7bcfe03785c17a97d10bc7865d2b43653465a6df7d4c92ab943",
+          "archiveMember": "yamazaki-yo52lpc-near.glb",
+          "builtinPath": "src/assets/builtin/yamazaki-yo52lpc-v0.1.2-near.glb"
+        },
+        {
+          "lod": "far",
+          "revision": "0.1.2",
+          "glbSha256": "8abcd6ff2ec778a9fe4f7b676264c589064eebef6130766d2665dc860e471886",
+          "archiveMember": "yamazaki-yo52lpc-far.glb",
+          "builtinPath": "src/assets/builtin/yamazaki-yo52lpc-v0.1.2-far.glb"
+        }
+      ],
+      "sourceLodTriangles": {
+        "near": 924,
+        "mid": 524,
+        "far": 476
+      },
+      "appEvidence": "evidence/aaa-20261223-2335/checkpoint.md",
+      "appEvidenceGitBlob": "ae6ab34e76135aad8b1cb2d55ca2986c26d47b05",
+      "release": "not released"
+    },
+    {
+      "presetId": "teraoka-webspeeza-sl-s",
+      "sourceArchive": "assets/pilots/teraoka-webspeeza-sl-s-v0.1.2-candidate.zip",
+      "sourceArchiveGitBlob": "e45ab21e65f87d0a9820fd9e971225ae66b1e949",
+      "sourceUrl": "https://www.teraokaseiko.com/jp/products/PRD00328/",
+      "manufacturerReferencesInManifest": [
+        "https://www.teraokaseiko.com/jp/products/PRD00328/"
+      ],
+      "dimensionsMm": {
+        "width": 1700,
+        "depth": 450,
+        "height": 1380
+      },
+      "bundledLods": [
+        {
+          "lod": "near",
+          "revision": "0.1.2",
+          "glbSha256": "67a6dadf195bccf4d913bd6c0902e3636201686e956d7bf446e216572db3bb77",
+          "archiveMember": "teraoka-webspeeza-sl-s-near.glb",
+          "builtinPath": "src/assets/builtin/teraoka-webspeeza-sl-s-v0.1.2-near.glb"
+        },
+        {
+          "lod": "far",
+          "revision": "0.1.2",
+          "glbSha256": "17442c57de4f0b778f32e76d624f5626384803b06eb433a8e8ea14601ec17b9e",
+          "archiveMember": "teraoka-webspeeza-sl-s-far.glb",
+          "builtinPath": "src/assets/builtin/teraoka-webspeeza-sl-s-v0.1.2-far.glb"
+        }
+      ],
+      "sourceLodTriangles": {
+        "near": 4080,
+        "mid": 1560,
+        "far": 384
+      },
+      "appEvidence": "evidence/aaa-20261224-1220/webspeeza-render-compact.zip",
+      "appEvidenceGitBlob": "2aa015bc23d6bb21d0cb96dbe842f15dc8d48f11",
+      "release": "not released"
+    },
+    {
+      "presetId": "fujitsu-as-x404r2",
+      "sourceArchive": "assets/pilots/fujitsu-asx404r2w-v0.1.2-candidate.zip",
+      "sourceArchiveGitBlob": "acf44377264041f84a52eb85caf6116e8dc74eb9",
+      "sourceUrl": "https://www.generalww.com/jp/products/aircon/2024/lineup/nocria-x/asx404r2.html",
+      "manufacturerReferencesInManifest": [
+        "https://www.generalww.com/jp/products/aircon/2024/lineup/nocria-x/asx404r2.html",
+        "https://www.generalww.com/shared/jp/img-fcjp-aircon-2024-nocria-x-dimension-inner-40-56-r-01.jpg",
+        "https://www.generalww.com/shared/jp/img-fcjp-aircon-2024-nocria-x-40-56-01.jpg"
+      ],
+      "dimensionsMm": {
+        "width": 798,
+        "depth": 396,
+        "height": 293
+      },
+      "bundledLods": [
+        {
+          "lod": "near",
+          "revision": "0.1.2",
+          "glbSha256": "95d205080952266cd5aad273ad3782d885832f0160400012aea67fed0e5f3a93",
+          "archiveMember": "fujitsu-asx404r2w-near.glb",
+          "builtinPath": "src/assets/builtin/fujitsu-asx404r2w-v0.1.2-near.glb"
+        },
+        {
+          "lod": "far",
+          "revision": "0.1.2",
+          "glbSha256": "646de38ea3e5d62a7d05b66cd817256342b54194f4b2db47e9dfc30a4cdd0122",
+          "archiveMember": "fujitsu-asx404r2w-far.glb",
+          "builtinPath": "src/assets/builtin/fujitsu-asx404r2w-v0.1.2-far.glb"
+        }
+      ],
+      "sourceLodTriangles": {
+        "near": 1840,
+        "mid": 1196,
+        "far": 468
+      },
+      "appEvidence": "evidence/aaa-20261224-1150/nocria-render-compact.zip",
+      "appEvidenceGitBlob": "d04ca630c46b4267d430d7fe6a2405237675f82f",
+      "release": "not released"
+    },
+    {
+      "presetId": "storeexpress-lateral-showcase-90-180",
+      "sourceArchive": "assets/pilots/storeexpress-61-830-39-2-v0.1.2-candidate.zip",
+      "sourceArchiveGitBlob": "25b7f15b7943b541a0f3cd7f7cbf28d297123ba2",
+      "sourceUrl": "https://www.store-express.com/shop/g/g61-830-39-2/",
+      "manufacturerReferencesInManifest": [
+        "https://www.store-express.com/shop/g/g61-830-39-2/",
+        "https://www.store-express.com/img/goods/L/61-830-39-2_0_web.jpg",
+        "https://www.store-express.com/img/usr/e150/pc/lateral-showcase_kumitate.pdf",
+        "https://www.askul.co.jp/p/AEK6874/"
+      ],
+      "dimensionsMm": {
+        "width": 954,
+        "depth": 419,
+        "height": 1800
+      },
+      "bundledLods": [
+        {
+          "lod": "near",
+          "revision": "0.1.2",
+          "glbSha256": "4b867f20384e4611899b4cbc6d66217d600c5bc9ece6114648d677019e8590c2",
+          "archiveMember": "storeexpress-61-830-39-2-near.glb",
+          "builtinPath": "src/assets/builtin/storeexpress-61-830-39-2-v0.1.2-near.glb"
+        },
+        {
+          "lod": "far",
+          "revision": "0.1.2",
+          "glbSha256": "fd29178ca5d6b6cbb49d4363375e89c862f873f4c17e0d0e56bb27d8ae7aaf89",
+          "archiveMember": "storeexpress-61-830-39-2-far.glb",
+          "builtinPath": "src/assets/builtin/storeexpress-61-830-39-2-v0.1.2-far.glb"
+        }
+      ],
+      "sourceLodTriangles": {
+        "near": 4072,
+        "mid": 1784,
+        "far": 488
+      },
+      "appEvidence": "evidence/aaa-20261224-1125/lateral-render-compact.zip",
+      "appEvidenceGitBlob": "98414602eb8dfb7a8592e7500cfca532cc8612ae",
+      "release": "not released"
+    },
+    {
+      "presetId": "maruzen-mcf085b",
+      "sourceArchive": "assets/pilots/maruzen-mcf085b-v0.1.2-candidate.zip",
+      "sourceArchiveGitBlob": "1bcd095a81bd8dabfb6845551bdcaa761d8a3e68",
+      "sourceUrl": "https://www.maruzen-kitchen.co.jp/pdf/syouninzu/MCF-085B%2815.6%29.pdf?p=#page=1",
+      "manufacturerReferencesInManifest": [
+        "https://www.maruzen-kitchen.co.jp/pdf/syouninzu/MCF-085B%2815.6%29.pdf?p=#page=1",
+        "https://www.maruzen-kitchen.co.jp/catalog/pdf/44521.pdf#page=3",
+        "https://www.maruzen-kitchen.co.jp/product/cleaning-all/disinfection-machine/item-shoudoku_100/",
+        "https://chubou-base.com/p37635/"
+      ],
+      "dimensionsMm": {
+        "width": 850,
+        "depth": 500,
+        "height": 1530
+      },
+      "bundledLods": [
+        {
+          "lod": "near",
+          "revision": "0.1.2",
+          "glbSha256": "33f03465cef485c0a4210be378150dd6ded5018758273cbf64c98ac50681cb10",
+          "archiveMember": "maruzen-mcf085b-near.glb",
+          "builtinPath": "src/assets/builtin/maruzen-mcf085b-v0.1.2-near.glb"
+        },
+        {
+          "lod": "far",
+          "revision": "0.1.2",
+          "glbSha256": "e58d97905f6dbddf7130b6109007be1f807e7cf74291d1d1042b5f7c3d3e69e5",
+          "archiveMember": "maruzen-mcf085b-far.glb",
+          "builtinPath": "src/assets/builtin/maruzen-mcf085b-v0.1.2-far.glb"
+        }
+      ],
+      "sourceLodTriangles": {
+        "near": 3024,
+        "mid": 1424,
+        "far": 492
+      },
+      "appEvidence": "evidence/aaa-20261223-2220/checkpoint.md",
+      "appEvidenceGitBlob": "b2dc3fea8de391bf15ec3eb20ce40fd6f9400405",
+      "release": "not released"
+    },
+    {
+      "presetId": "maruzen-meg066",
+      "sourceArchive": "assets/pilots/maruzen-meg066-v0.1.2-candidate.zip",
+      "sourceArchiveGitBlob": "fa938c3e1b418c7619d2a7b19b939545c52a7b0a",
+      "sourceUrl": "https://www.maruzen-kitchen.co.jp/pdf/syouninzu/MEG-066.pdf",
+      "manufacturerReferencesInManifest": [
+        "https://www.maruzen-kitchen.co.jp/pdf/syouninzu/MEG-066.pdf",
+        "https://www.maruzen-kitchen.co.jp/product/warmer-all/griddle/item-meg_010/",
+        "https://www.maruzen-kitchen.co.jp/maruzen-cms/wp-content/uploads/2025/10/MEG-066.jpg"
+      ],
+      "dimensionsMm": {
+        "width": 600,
+        "depth": 630,
+        "height": 400
+      },
+      "bundledLods": [
+        {
+          "lod": "near",
+          "revision": "0.1.2",
+          "glbSha256": "a1a250981dd59090ececa89ea2aa987f872137fcd63764adb894ff3eacb42043",
+          "archiveMember": "maruzen-meg066-near.glb",
+          "builtinPath": "src/assets/builtin/maruzen-meg066-v0.1.2-near.glb"
+        },
+        {
+          "lod": "far",
+          "revision": "0.1.2",
+          "glbSha256": "837070e2b756eb5f100b6cb0180772341f2310727900cce84eb598f29065dcce",
+          "archiveMember": "maruzen-meg066-far.glb",
+          "builtinPath": "src/assets/builtin/maruzen-meg066-v0.1.2-far.glb"
+        }
+      ],
+      "sourceLodTriangles": {
+        "near": 3358,
+        "mid": 2030,
+        "far": 470
+      },
+      "appEvidence": "evidence/aaa-20261224-1105/meg-render-compact.zip",
+      "appEvidenceGitBlob": "56bbd07c1bd9fe20b6f0cd86df62d4019c8aa119",
+      "release": "not released"
+    }
+  ],
+  "ledgerBeforeSha256": "0e1b2e8aa7dca34bfe2691e3c9f5e15fc7eb1fe2a3cb28e0ae022920d7060d34",
+  "ledgerAfterSha256": "4ea466e11ebf0f663e8022e8522ee4925fc8af2df3f42a22b5b82b564f269ab2",
+  "verifiedRemoteSourceAndEvidencePaths": 40,
+  "verifiedRemoteTree": "89bac59171279634b4cff8b7a80ed2eaf3fb3867",
+  "disclaimer": "No license, physical appearance, operating, safety, installation, hardware GPU or production release certification inferred. Manufacturer references are source links, not license grants."
+}
