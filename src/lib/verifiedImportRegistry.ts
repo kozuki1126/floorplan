@@ -39,6 +39,7 @@ const fosSingle = { presetId: 'rakudana-fos-900-470-1500-single-2shelf', revisio
 const frbc121ebClosed = { presetId: 'fujimak-frbc121eb-closed', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 840, depth: 880, height: 1950 }), placementMode: 'floor' as const };
 const bsm126rBg = { presetId: 'maruzen-bsm1-126r-bg950', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 1200, depth: 600, height: 950 }), placementMode: 'floor' as const };
 const mehx = { presetId: 'maruzen-mehx-t126-closed632', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 1200, depth: 632, height: 800 }), placementMode: 'floor' as const, dimensionScope: 'derived-closed-body-with-handle-open-installation-clearance-unverified' as const };
+const wireWagon = { presetId: 'storeexpress-61-753-26-4-black-wire-maxdepth', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 600, depth: 450, height: 860 }), placementMode: 'floor' as const };
 const kallaxUpright = { presetId: 'ikea-kallax-20351884-white-upright', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 765, depth: 390, height: 1465 }), placementMode: 'floor' as const };
 const billy = { presetId: 'ikea-billy-80-202', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 800, depth: 280, height: 2020 }), placementMode: 'floor' as const };
 const cimbaliM26 = { presetId: 'cimbali-m26dt2cptts-handle600', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 604, depth: 600, height: 558 }), placementMode: 'surface' as const };
@@ -157,6 +158,9 @@ const VERIFIED_NATIVE_ASSETS: readonly VerifiedNativeAsset[] = Object.freeze([
   Object.freeze({ ...common, ...mehx, lod: 'near' as const, byteLength: 307308, sha256: '643e79169062ec28d53c2a5ce1cf5a32a200b4e8ca148e8352edd88c6ca881fd' }),
   Object.freeze({ ...common, ...mehx, lod: 'mid' as const, byteLength: 122096, sha256: '3dce59c519d9c527e12f800117c3e397b37e308e3443ee29509e2b856dbbb9de' }),
   Object.freeze({ ...common, ...mehx, lod: 'far' as const, byteLength: 37884, sha256: '1ed40bb6a1a3f134a3cb1ce1d1c111c2ac0665b567bd3cfabc73346966a25da6' }),
+  Object.freeze({ ...common, ...wireWagon, lod: 'near' as const, byteLength: 293820, sha256: '6423cdeac8f3e9f251833de62343d54bf95705a9e86577e94421b6fdc07634f6' }),
+  Object.freeze({ ...common, ...wireWagon, lod: 'mid' as const, byteLength: 90976, sha256: '06e1d810228e2b450794119d6b1ab5b5b3e6415f844c1af0e80c54dc57a210ea' }),
+  Object.freeze({ ...common, ...wireWagon, lod: 'far' as const, byteLength: 28472, sha256: '7e18ec0b720c70ccd72fba233f8726fa5d0a0ff1f380de4e880ebaea9f829abe' }),
   Object.freeze({ ...common, ...kallaxUpright, lod: 'near' as const, byteLength: 76888, sha256: '60439b0b8e0faa1c2d0f6d8ae9be3368fd21a942ffcbcd12d97dc321e2af574b' }),
   Object.freeze({ ...common, ...kallaxUpright, lod: 'mid' as const, byteLength: 37284, sha256: '096391a2f021f4e9e72464a7de98f7052c1f2c359d73c6bcc0f9e4cf21b4bb6a' }),
   Object.freeze({ ...common, ...kallaxUpright, lod: 'far' as const, byteLength: 14428, sha256: 'e46774f1b5980f2b3fbfda1fcd7ec75b83496e9b7007bef445a8c848f33b5f4a' }),

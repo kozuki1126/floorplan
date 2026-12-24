@@ -10076,3 +10076,52 @@ describe('KALLAX 203.518.84 upright strict eight through-open bay reference',()=
   const old:Fixture={...fixture,assetPresetId:'ikea-billy-80-202',shapeKey:'shelf-open',width:.8,depth:.28,height:2.02};expect(fastBuiltinFixtureImportRequests([old],[type()],[near()],'active')).toHaveLength(0);
  });
 });
+
+describe('Store Express 61-753-26-4 black static wire wagon strict reference',()=>{
+ const preset='storeexpress-61-753-26-4-black-wire-maxdepth',project=createDefaultProject('retail'),levels:Level[]=[{id:'active',name:'Upper',elevation:4,height:3.2,locked:false}];
+ const fixture:Fixture={...createFixture('shelf',1,1,'active'),id:'wire-wagon',name:'wire-wagon',x:1,y:1,width:.6,depth:.45,height:.86,rotation:0,placementMode:'floor',assetPresetId:preset,shapeKey:'wire-wagon-single-lowest-reference',manufacturer:'ストア・エキスプレス',model:'61-753-26-4',fixtureTypeId:'wire-wagon-type'};
+ const near=()=>builtinAssetForPreset(preset,'near','0.1.2')!;
+ const type=():FixtureTypeDefinition=>({id:'wire-wagon-type',name:'61-753-26-4 fixed low shelf',width:.6,depth:.45,height:.86,assetModelId:near().id,frontClearance:0,sideClearance:0,utilities:[]});
+ const bad:Partial<Fixture>[]=[{assetPresetId:'other'},{shapeKey:'shelf-open'},{manufacturer:'other'},{model:'spoof'},{kind:'chair'},{width:.601},{depth:.451},{height:.8605},{placementMode:undefined},{placementMode:'surface'},{hostWallId:'fake'},{supportFixtureId:'fake'},{phase:'demolish'},{levelId:'other'}];
+ it('strict floor native admission and low single shelf measuring wire openings',()=>{
+  expect(fastBuiltinFixtureImportRequests([fixture],[type()],[near()],'active')[0]?.asset?.storageKey).toBe(builtinAssetForPreset(preset,'far','0.1.2')?.storageKey);
+  for(const patch of bad)expect(fastBuiltinFixtureImportRequests([{...fixture,...patch}],[type()],[near()],'active')).toEqual([]);
+  const batch=createFastFixtureBatch([fixture],project),mesh=batch.getObjectByName('Fixture_FastBatch_Bodies_wire-wagon-single-lowest-reference') as THREE.InstancedMesh;
+  expect(mesh.count).toBe(1);for(let i=0;i<3;i++){expect(mesh.geometry.boundingBox!.min.getComponent(i)).toBeCloseTo(-.5,5);expect(mesh.geometry.boundingBox!.max.getComponent(i)).toBeCloseTo(.5,5);}
+  const local=new THREE.Mesh(mesh.geometry,new THREE.MeshBasicMaterial({side:THREE.DoubleSide}));local.updateMatrixWorld(true);
+  expect(new THREE.Raycaster(new THREE.Vector3(0,390/860-.5,-1),new THREE.Vector3(0,0,1)).intersectObject(local)).toHaveLength(0);
+  expect(new THREE.Raycaster(new THREE.Vector3(0,1,0),new THREE.Vector3(0,-1,0)).intersectObject(local)).toHaveLength(0);
+  const hit=new THREE.Raycaster(new THREE.Vector3(24/600,1,0),new THREE.Vector3(0,-1,0)).intersectObject(local)[0];expect((hit.point.y+.5)*860).toBeCloseTo(150,3);
+  local.material.dispose();disposeTree(batch);
+ });
+ it('authenticates Near/Far exact three opaque nonemissive fast roles, static caster and shelf metadata; retained identity guard',async()=>{
+  for(const [lod,tri,bytes,sha]of [['near',6388,293820,'6423cdeac8f3e9f251833de62343d54bf95705a9e86577e94421b6fdc07634f6'],['far',472,28472,'7e18ec0b720c70ccd72fba233f8726fa5d0a0ff1f380de4e880ebaea9f829abe']]as const){
+   const asset=builtinAssetForPreset(preset,lod,'0.1.2')!,buf=await(await getBuiltinAssetBlob(asset.storageKey))!.arrayBuffer();expect(buf.byteLength).toBe(bytes);expect((await authenticateVerifiedNativeAsset(buf))?.sha256).toBe(sha);
+   const source=await parseImportedGltfBuffer(buf);
+   for(const patch of bad){const changed={...fixture,...patch};expect(()=>createImportedFixtureRoot(source,changed,type(),asset,project,levels,[changed],[])).toThrow('61-753-26-4');}
+   const imported=createImportedFixtureRoot(source,fixture,type(),asset,project,levels,[fixture],[]);
+   expect(imported.userData).toMatchObject({importedAssetDeviceState:'static',importedAssetReferenceShelfCount:1,importedAssetReferenceShelfElevationMm:150,importedAssetReferenceMaximumBasketDepthMm:710,importedAssetShelfLevelStatus:'illustrative-lowest-reference',importedAssetReferenceCasterDiameterMm:50,importedAssetCasterMotionStatus:'not-modeled',importedAssetSupportLoadStatus:'unverified',importedAssetSupportSurfaceStatus:'excluded-reference-only',importedAssetWorldBaseElevationMm:4000,importedAssetSourceBoundsMm:{minX:-300,minY:0,minZ:-225,maxX:300,maxY:860,maxZ:225},importedAssetUniformScaleMicrounits:1000000,importedAssetRenderedTriangleCount:tri,importedAssetFittedSizeMm:{width:600,depth:450,height:860}});
+   const world=new THREE.Box3().setFromObject(imported);expect(world.min.y).toBeCloseTo(4,6);expect(world.max.y).toBeCloseTo(4.86,6);
+   const meshes:THREE.Mesh[]=[];imported.traverse(o=>{expect(o).not.toBeInstanceOf(THREE.Light);if(o instanceof THREE.Mesh)meshes.push(o);});expect(meshes).toHaveLength(3);
+   for(const m of meshes){expect((m.material as THREE.MeshStandardMaterial).transparent).toBe(false);expect((m.material as THREE.MeshStandardMaterial).emissive.getHex()).toBe(0);expect(m.geometry.getAttribute('color')).toBeUndefined();}
+   if(lod==='far'){
+    const mat=meshes[0].material as THREE.MeshStandardMaterial;mat.emissive.setRGB(.1,.1,.1);expect(()=>prepareFastBuiltinPreview(imported)).toThrow('Wire wagon exact opaque');mat.emissive.setRGB(0,0,0);
+    prepareFastBuiltinPreview(imported);expect(imported.userData).toMatchObject({fastBuiltinDraws:3,fastBuiltinRenderTriangles:472,fastBuiltinTransparentMeshes:0});
+    for(const m of meshes){expect(m.material).toBeInstanceOf(THREE.MeshLambertMaterial);expect((m.material as THREE.MeshLambertMaterial).emissive.getHex()).toBe(0);}
+   }else{
+    const modelRoot=new THREE.Group(),level=levelRoot('active',4),proxy=new THREE.Group();proxy.name='Fixture_Proxy_wire-wagon';proxy.userData={selectableType:'fixture',selectableId:fixture.id};proxy.add(new THREE.Mesh(new THREE.BoxGeometry(.6,.86,.45),new THREE.MeshBasicMaterial()));level.add(proxy);modelRoot.add(level,imported);
+    const moved={...fixture,x:1.5,rotation:30};expect(updateRetainedFixtureTransforms(modelRoot,[moved],project,levels,[])).toBe(true);expect(imported.userData.importedAssetShelfLevelStatus).toBe('illustrative-lowest-reference');
+    for(const patch of [{depth:.451},{model:'spoof'},{placementMode:'surface' as const},{supportFixtureId:'fake'}])expect(updateRetainedFixtureTransforms(modelRoot,[{...moved,...patch}],project,levels,[])).toBe(false);
+    modelRoot.remove(imported);disposeTree(modelRoot);
+   }
+   disposeTree(imported);disposeTree(source);
+  }
+ });
+ it('invalid dedicated authored envelope is static nonemissive box; generic cart not migrated',()=>{
+  for(const patch of [{depth:.451},{height:.861},{model:'spoof'},{assetPresetId:'other'}]){
+   const value={...fixture,...patch},model=new THREE.Group(),helper=new THREE.Group();buildStackedStoreModel(model,helper,project,levels,'active',[],[value],[],[],[],[],DEFAULT_MATERIALS,{...DEFAULT_VIEW_SETTINGS,showShadows:false},'detailed',1,()=>new THREE.MeshStandardMaterial({color:'#ffffff'}));
+   const check=(root:THREE.Group)=>{const node=root.getObjectByName('Fixture_wire-wagon')!;const meshes:THREE.Mesh[]=[];node.traverse(o=>{expect(o).not.toBeInstanceOf(THREE.Light);if(o instanceof THREE.Mesh)meshes.push(o);});expect(meshes).toHaveLength(1);expect((meshes[0].material as THREE.MeshStandardMaterial).emissive.getHex()).toBe(0);const size=new THREE.Box3().setFromObject(node).getSize(new THREE.Vector3());expect(size.x).toBeCloseTo(value.width,6);expect(size.y).toBeCloseTo(value.height!,6);expect(size.z).toBeCloseTo(value.depth,6);};check(model);const staged=createGlbExportStaging(model,createLevelPresentationState());check(staged.root);staged.dispose();disposeTree(model);disposeTree(helper);
+  }
+  const old:Fixture={...fixture,assetPresetId:'other',shapeKey:'shelf-open'};expect(fastBuiltinFixtureImportRequests([old],[type()],[near()],'active')).toHaveLength(0);
+ });
+});

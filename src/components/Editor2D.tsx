@@ -17,7 +17,8 @@ import { zapA25706PlanMarks } from '../lib/zapA25706PlanSymbol';
 import { agvPlanMarks } from '../lib/agvPlanSymbol';
 import { ssc05msdPlanMarks } from '../lib/ssc05msdPlanSymbol';
 import { cimbaliM26PlanMarks } from '../lib/cimbaliM26PlanSymbol';
-import { zapA25706Nominal, agvG390xNominal, hasValidSsc05msdSupport, hasValidCimbaliM26Support } from '../lib/fixturePlacement';
+import { wireWagonPlanMarks } from '../lib/wireWagonPlanSymbol';
+import { zapA25706Nominal, agvG390xNominal, hasValidSsc05msdSupport, hasValidCimbaliM26Support, wireWagonNominal } from '../lib/fixturePlacement';
 import { frbcClosedPlanMarks } from '../lib/frbcClosedPlanSymbol';
 import { bsm126rPlanMarks } from '../lib/bsm126rPlanSymbol';
 import { daikinClosedWallPlanMarks } from '../lib/daikinClosedWallPlanSymbol';
@@ -4209,6 +4210,15 @@ function FixturePlanSymbol({ fixture, fixtures, scale }: { fixture: Fixture; fix
   }
   // Upright KALLAX has a closed top board: do not draw hidden bay or anchoring geometry.
   if(symbol==='shelf-cube-eight-open-upright')return null;
+  if(symbol==='wire-wagon-single-lowest-reference'){
+    if(!wireWagonNominal(fixture))return null;
+    const {shelf,gridLines}=wireWagonPlanMarks(cx,cy,width,depth);
+    return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
+      <rect data-role="fixture-wirewagon-shelf-reference" data-reference-kind="schematic-lowest-shelf-projection-not-wire-spacing" {...shelf}/>
+      {gridLines.map((line,i)=><line key={i} data-role="fixture-wirewagon-schematic-wire" {...line}/>)}
+    </g>;
+  }
+
   if(symbol==='espresso-two-group-static'&&hasValidCimbaliM26Support(fixture,fixtures)){
     const {body,handles,cupTable,cupRail}=cimbaliM26PlanMarks(cx,cy,width,depth);
     return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>

@@ -424,3 +424,11 @@ it('KALLAX 765×390×1465 upright eight through-open front approximations and pe
   const c=parseSvg(buildEquipmentDrawingSvg(doc([control]),f.id));expect(metadata(c).reference).toBeNull();expect(metadata(c).wallAnchoringRequired).toBe(true);expect(find(c,'equipment-reference-lines')).toHaveLength(0);
  }
 });
+
+it('wire wagon manufacturer dimensions vs schematic and only one static shelf',()=>{
+ const f:Fixture={...bs2,id:'wagon',name:'61-753-26-4',kind:'shelf',manufacturer:'ストア・エキスプレス',model:'61-753-26-4',assetPresetId:'storeexpress-61-753-26-4-black-wire-maxdepth',shapeKey:'wire-wagon-single-lowest-reference',width:.6,depth:.45,height:.86,placementMode:'floor',phase:'new'};
+ const d=doc([f]),before=JSON.stringify(d),root=parseSvg(buildEquipmentDrawingSvg(d,f.id)),m=metadata(root);
+ expect(m.scaleDenominator).toBe(10);expect(m.registeredDimensionsMm).toEqual({width:600,depth:450,height:860});expect(m.manufacturerNominalDimensionsMm).toEqual(m.registeredDimensionsMm);expect(m.manufacturerNominalDetailsMm.sourceBasketMaxDepthMm).toBe(710);expect(m.manufacturerNominalDetailsMm.sourceAdjustablePositions).toBe(5);expect(m.reference.modelReferenceMm.approximateLowestShelfTopFLMm).toBe(150);expect(m.reference.modelReferenceMm.staticShelfCount).toBe(1);expect(m.topSupport).toBe(false);expect(m.reference.nearSha256).toMatch(/^6423cdea/);
+ expect(find(root,'equipment-reference-wirewagon-shelf-projection')).toHaveLength(1);expect(find(root,'equipment-reference-wirewagon-single-shelf')).toHaveLength(2);expect(find(root,'equipment-reference-wirewagon-schematic-wire')).toHaveLength(20);expect(find(root,'equipment-reference-wirewagon-rail-cue')).toHaveLength(8);expect(JSON.stringify(d)).toBe(before);
+ for(const control of [{...f,height:.859},{...f,placementMode:'wall' as const},{...f,fixtureTypeId:'unknown'}]){const c=parseSvg(buildEquipmentDrawingSvg(doc([control]),f.id));expect(metadata(c).reference).toBeNull();expect(find(c,'equipment-reference-lines')).toHaveLength(0);}
+});

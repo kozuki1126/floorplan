@@ -259,3 +259,11 @@ it('Cimbali shown fixed handle envelope separates body depth, tray and real supp
 it('KALLAX upright catalog retains mandatory unconfirmed wall fixing and no support',()=>{
  const status=catalogModelAvailability('ikea-kallax-20351884-white-upright');expect(status.detail).toContain('765×390×1465mm');expect(status.detail).toContain('8区画');expect(status.detail).toContain('壁固定必須');expect(status.detail).toContain('固定状態・耐荷重・安定・施工未確認');
 });
+
+it('labels wire wagon one static lowest shelf and does not promise physical loading or adjustment',()=>{
+ const status=catalogModelAvailability('storeexpress-61-753-26-4-black-wire-maxdepth');
+ expect(status.detail).toContain('600×450×860mm');
+ expect(status.detail).toContain('最大カゴ深710mm');
+ expect(status.detail).toContain('FL150mm固定棚は独自近似');
+ expect(status.detail).toContain('載置支持・荷重');
+});

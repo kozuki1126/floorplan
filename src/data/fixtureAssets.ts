@@ -1392,6 +1392,14 @@ export const FIXTURE_ASSET_PRESETS: FixtureAssetPreset[] = [
     sourceNote: 'W80×H208×D40.5cm',
   },
   {
+    id: 'storeexpress-61-753-26-4-black-wire-maxdepth', category: 'furniture',
+    label: '61-753-26-4 黒ワイヤーワゴン（1棚・最深参考）',
+    manufacturer: 'ストア・エキスプレス', model: '61-753-26-4', kind: 'shelf',
+    widthMm: 600, depthMm: 450, heightMm: 860, color: '#24282a',
+    sourceUrl: 'https://www.store-express.com/shop/g/g61-753-26-4/',
+    sourceNote: '公式外形600×450×860mm、黒粉体塗装スチール、線材φ2.5・枠φ8・キャスターφ50。1棚、5段階調整・最大カゴ深710mmは公式値。FL150mm最深参考棚は独自固定近似（測定基点・レール位置未確認）。車輪・ブレーキ・折畳み・調整・載置支持・耐荷重・商品保持・組立・施工未認証。',
+  },
+  {
     id: 'ikea-kallax-20351884-white-upright',
     category: 'furniture',
     label: 'KALLAX 203.518.84 白（縦置き8区画・壁固定必須）',
@@ -1589,6 +1597,7 @@ const ASSET_RENDER_PROFILES: Record<string, AssetRenderProfile> = {
   'ikea-sandsberg-table': { shapeKey: 'table-light', placementMode: 'floor' },
   'ikea-metod-h80-5-open-drawers': { shapeKey: 'cabinet-open-three-drawers', placementMode: 'floor' },
   'ikea-kitchen-cabinet-h80': { shapeKey: 'shelf-open', placementMode: 'floor' },
+  'storeexpress-61-753-26-4-black-wire-maxdepth': { shapeKey: 'wire-wagon-single-lowest-reference', placementMode: 'floor' },
   'ikea-kallax-20351884-white-upright': { shapeKey: 'shelf-cube-eight-open-upright', placementMode: 'floor' },
   'ikea-billy-80-202': { shapeKey: 'bookcase-six-bay-anchoring-reference', placementMode: 'floor' },
   'ikea-norden-70422394-white-one-leaf': { shapeKey: 'table-light', placementMode: 'floor' },

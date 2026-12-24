@@ -298,3 +298,11 @@ it('KALLAX eight open-bay rectangles produce 32 front LINE entities and no hidde
  const bay=shapes(all,'equipment-reference-kallax-open-bay','front');expect(bay).toHaveLength(32);expect(bay.every(e=>v(e,0)==='LINE')).toBe(true);expect(all.filter(e=>v(e,8)?.startsWith('EQ_REF_'))).toHaveLength(32);expect(raw).toContain('KALLAX_WALL_ANCHORING=REQUIRED');expect(raw).toContain('KALLAX_ANCHORING_STATUS=UNVERIFIED');expect(raw).not.toContain('BILLY_WALL_ANCHORING');
  expect(entities(buildEquipmentDrawingDxf(d,'legacy')).filter(e=>v(e,8)?.startsWith('EQ_REF_'))).toHaveLength(0);expect(JSON.stringify(d)).toBe(before);
 });
+
+it('wire wagon exact CAD W/D/H with one low shelf and schematic rail/wire cues',()=>{
+ const f:Fixture={...bs2,id:'wagon',name:'61-753-26-4',kind:'shelf',manufacturer:'ストア・エキスプレス',model:'61-753-26-4',assetPresetId:'storeexpress-61-753-26-4-black-wire-maxdepth',shapeKey:'wire-wagon-single-lowest-reference',width:.6,depth:.45,height:.86,placementMode:'floor'};
+ const d=make([f,{...f,id:'legacy',assetPresetId:undefined,shapeKey:'shelf-open',model:'generic'}]),before=JSON.stringify(d),raw=buildEquipmentDrawingDxf(d,f.id),all=entities(raw);
+ expect(extent(all.filter(e=>layer(e,'EQ_ENV_FRONT')))).toEqual({x:0,y:0,w:600,h:860});expect(extent(all.filter(e=>layer(e,'EQ_ENV_TOP'))).h).toBe(450);
+ expect(shapes(all,'equipment-reference-wirewagon-single-shelf','front')).toHaveLength(1);expect(shapes(all,'equipment-reference-wirewagon-single-shelf','right')).toHaveLength(1);expect(shapes(all,'equipment-reference-wirewagon-schematic-wire','top')).toHaveLength(10);expect(raw).toContain('WIRE_WAGON_MESH_DRAWING=SCHEMATIC');expect(raw).toContain('WIRE_WAGON_SHELF_FL_STATUS=APPROXIMATE');expect(raw).toContain('WIRE_WAGON_ADJUSTMENT_STATUS=UNVERIFIED');
+ expect(entities(buildEquipmentDrawingDxf(d,'legacy')).filter(e=>v(e,8)?.startsWith('EQ_REF_'))).toHaveLength(0);expect(JSON.stringify(d)).toBe(before);
+});

@@ -2201,3 +2201,11 @@ it('KALLAX upright solid top and mandatory fixing even hidden and edited',()=>{
  const h80={...f,id:'h80',assetPresetId:'ikea-metod-h80-5-open-drawers',shapeKey:'cabinet-open-three-drawers' as const,model:'METOD H80-5 open storage combination',x:4};
  const all=buildPlanSvg(floorplan({fixtures:[f,billy,h80],zones:[]}));expect(all).toContain('data-kallax-wall-anchoring-required="true"');expect(all).toContain('data-h80-wall-anchoring-required="true"');expect(all).toContain('KALLAX: 壁固定必須・未確認');
 });
+
+it('wire wagon static lowest shelf sparse schematic, no edited dedicated marks',()=>{
+ const f:Fixture={...fixture,id:'wagon',name:'61-753-26-4',kind:'shelf',manufacturer:'ストア・エキスプレス',model:'61-753-26-4',assetPresetId:'storeexpress-61-753-26-4-black-wire-maxdepth',shapeKey:'wire-wagon-single-lowest-reference',width:.6,depth:.45,height:.86,placementMode:'floor',x:1,y:1,rotation:0,phase:'new'};
+ const d=floorplan({fixtures:[f],zones:[]}),before=JSON.stringify(d),svg=buildPlanSvg(d);
+ expect(svg).toContain('data-wirewagon-reference-status="valid"');expect(svg).toContain('data-wirewagon-shelf-fl-status="approximate"');expect(svg).toContain('data-reference-kind="schematic-lowest-shelf-projection-not-wire-spacing"');expect(svg.match(/data-role="fixture-wirewagon-schematic-wire"/g)).toHaveLength(10);expect(JSON.stringify(d)).toBe(before);
+ const edited=buildPlanSvg(floorplan({fixtures:[{...f,height:.859}],zones:[]}));expect(edited).toContain('data-wirewagon-reference-status="needs-review"');expect(edited).not.toContain('fixture-wirewagon-shelf-reference');
+ const legacy=buildPlanSvg(floorplan({fixtures:[{...f,assetPresetId:undefined,shapeKey:'shelf-open',model:'generic'}],zones:[]}));expect(legacy).not.toContain('data-wirewagon-reference-status');
+});

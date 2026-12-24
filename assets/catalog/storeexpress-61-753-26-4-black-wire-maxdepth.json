@@ -1,0 +1,142 @@
+{
+  "assetId": "storeexpress-61-753-26-4-black-wire-maxdepth",
+  "revision": "0.1.2",
+  "shapeKey": "wire-wagon-single-lowest-reference",
+  "maker": "ストア・エキスプレス",
+  "model": "61-753-26-4",
+  "nominalMm": [
+    600,
+    450,
+    860
+  ],
+  "placementMode": "floor",
+  "supportSurface": false,
+  "fidelity": {
+    "appearance": "Independent black powder-coated one-tier wire wagon, four actual open side meshes, one real open mesh shelf at approximate lowest-depth reference FL150, four static caster visual cues. Official max basket depth710; exact measurement datum, adjustment rail positions, wheel centers and bends approximate. No product or motion."
+  },
+  "qaTargets": {
+    "lodTriangles": {
+      "near": 12000,
+      "mid": 3000,
+      "far": 500
+    }
+  },
+  "sourceFacts": {
+    "model": "61-753-26-4 black wire wagon",
+    "maker": "ストア・エキスプレス（店研創意）",
+    "sources": [
+      {
+        "url": "https://www.store-express.com/shop/g/g61-753-26-4/",
+        "facts": "Exact order SKU61-753-26-4 chosen W600 D450, common height860mm. Black powder-coated steel, wire diameter2.5mm, surrounding frame diameter8mm, four plastic single-wheel casters diameter50mm (two with and two without brakes). One adjustable wire shelf, five discrete depth positions, max basket depth710mm. Model selected independently fixed lowest-depth reference shelf top FL150 from total860-minus710; exact original wire bend and measurement datum not verified. No optional/alternate poses or operation."
+      },
+      {
+        "url": "https://www.store-express.com/img/goods/L/61-753-26-4_0_web.jpg",
+        "facts": "Exact official SKU photo viewed: rectangular open tall wire basket with four wire side panels, one actual open wire shelf shown at a higher adjustable position, four stationary casters, black powder-coated rods. Photo differs selected maximum-depth static pose; visual cue only, no copyrighted photo retained."
+      },
+      {
+        "url": "https://www.store-express.com/pdf/KS_K03_WireWagon12_A4_200303.pdf",
+        "facts": "Linked official family assembly sheet K03 2020-03-03 reviewed image; one-tier variant has one removable mesh shelf, two caster-bearing frames plus two side frames and corner connections. Five shelf support rails positions in catalogue; exact pitch not specified. This source covers one/two tier and multiple sizes, use only one-tier exact selected SKU form; no source diagram/part drawing copied."
+      }
+    ],
+    "proposal": {
+      "assetId": "storeexpress-61-753-26-4-black-wire-maxdepth",
+      "shapeKey": "wire-wagon-single-lowest-reference",
+      "kind": "shelf",
+      "nominalMm": [
+        600,
+        450,
+        860
+      ],
+      "placementMode": "floor",
+      "supportSurface": false,
+      "basketMaxDepthMm": 710,
+      "approxLowestShelfTopMm": 150,
+      "wireDiameterMm": 2.5,
+      "outerFrameDiameterMm": 8,
+      "casterDiameterMm": 50,
+      "fivePositionsSourceFact": true,
+      "modelOnlyOneShelf": true
+    },
+    "limits": "Exact source exterior nominal dimensions and documented wire/frame/caster diameter facts; physical lowest shelf datum and pitches/slot geometry independent approximate, not exact adjustment envelope. Model static empty with four stationary caster representations and no product, rolling/hinge/brake/shelf motion, physical load, stability, assembly or installation/safety certification. No own upper support. No source photo/diagram/CAD/texture or label copied."
+  },
+  "limits": [
+    "No actual load, wheel/lock, folding, adjustment, product retention, assembly, installation/safety certification. Independent visual static geometry only. No upper support. No original source photo/drawing/CAD copied."
+  ],
+  "additionalArchiveProofs": {
+    "source-facts.json": "dcbdb1624ed606ff25547058c9925f69883af4a455ca8db65d3dd7411aab3fc8",
+    "validation.json": "abbc35d790aad801d67b3434ab2f01825676dbc1da542f2451e18f65e651fded",
+    "strict-validation.json": "4872221bbd92a6dc96241eef305919da9e723ca63493a1e0837b8f11874df443",
+    "geometry-validation.json": "4ba1096048859d206b99b66c0919e0362adf7f580acaf85644d0325661641823",
+    "outer-plane-overlap.json": "0e5816040debf6817b3f05af4b14d1b18f3d7561af1440956689b0832fdd7c59",
+    "inheritance-validation.json": "41b210e4753c3c1c77f6dae76f20ca040fbb65cc398cdae9723e1b10436ebecd",
+    "review-four.jpg": "baf7f68c6463c955f953b05b8fbb2c879c923e05022c3dbd39b8b7fedbb219ba",
+    "visual-review.json": "fab02335aab47f3beccf8fc0b2fc7e5dcfc80b03e1311711c530bafbbcff5eab",
+    "review-far-ab.jpg": "172cf64237662f5f57378772a37718accbded5e2dc8a42080f1a4fa52fa16459"
+  },
+  "dimensionsMm": {
+    "width": 600,
+    "depth": 450,
+    "height": 860
+  },
+  "manufacturer": "ストア・エキスプレス",
+  "presetManufacturer": "ストア・エキスプレス",
+  "catalogContract": {
+    "presetId": "storeexpress-61-753-26-4-black-wire-maxdepth",
+    "kind": "shelf",
+    "category": "furniture",
+    "shapeKey": "wire-wagon-single-lowest-reference",
+    "placementMode": "floor",
+    "nominalEnvelopeMm": [
+      600,
+      450,
+      860
+    ],
+    "singleLowestStaticReference": true,
+    "sourceMaxBasketDepthMm": 710,
+    "approximateShelfTopFlMm": 150,
+    "sourceFivePositions": true,
+    "exactPitchOrDatumConfirmed": false,
+    "wireDiameterMm": 2.5,
+    "frameDiameterMm": 8,
+    "casterDiameterMm": 50,
+    "upperSupport": false,
+    "supportSurface": false,
+    "ownSurfaceSupport": false,
+    "functionCertified": false,
+    "legacyGenericUnchanged": true
+  },
+  "sourceArchive": {
+    "path": "assets/pilots/storeexpress-61-753-26-4-black-wire-maxdepth-v0.1.2-candidate.zip",
+    "bytes": 1524038,
+    "sha256": "d1c69d2c9681fd0dd4b3fa082fa7a8c916ab207388bdf24071e6c6cd8b44ed5e",
+    "revision": "0.1.2"
+  },
+  "release": "not released",
+  "runtimeEvidence": {
+    "sourceManifestBeforeAfterSha256": "e033de7e1f6ea17ff78e27537225e55088f1e391ed462921447cdc86a39eb755",
+    "snapshotIndexSha256": "7637dbfaf08b38142aef523243744a63435714c52962094d337edc7b537804ea",
+    "suiteSummary": "152 files / 2355 tests / 0 failures; doc links167/0; 77.37s; TS/Vite pass. Initial isolated 7 ENOENT due missing archived asset path; exact read-only historical archive linked and renderer403/403 rerun without source/test change.",
+    "renderer": {
+      "isoRaw": "22/22; native1/472 tri/3draw/28472B; GL0 transparency0",
+      "fullRaw": "23/23; native12/4840tri/38draw/318392B; GL0 transparency1; KALLAX/BILLY/Cimbali/SSC/MIC preserved",
+      "invalidRaw": "4/4; native0, W601/D451/model mismatch inert boxes, old generic wrong link7draw unchanged",
+      "isoRawGlbSha256": "696b6c47c763fa78dab628ca17bebb22a4eace76c65f0c6e16ee4a1140cb7eaf",
+      "fullRawGlbSha256": "29239e84acb663392b213f0ed387057bf0bf0278a98945cf4e90df26d927c7d5",
+      "invalidRawGlbSha256": "7aa5a6c35a49b4d675efce315e0369c09f18a971b741cf2b1f3a93b5e91a4449",
+      "compactProof": "evidence/aaa-20261224-2235/wagon-renderer-final-actual-compact.zip",
+      "compactProofSha256": "66e202ba8d165d3adbfe866b3b589e8c5b9f2ccfdf196b9c30410480f2a72738"
+    },
+    "uiSummary": "Combined 22/22 independent actual observations; first 21/22 immediate reload marks false; exact immutable reentry selected and after 250ms settle actual shelf1/wires10 bbox36.2×27.7px. Optional F/focusNoWrite locator timeout after marks proof preserved, not counted. Prior fixtures/price/strict D450.5 status/FL/rotation/Undo/mobile/wrong support checked. Rotation/edit Undo updatedAt only; browse/price rejection bytes exact; reload canonical default phase:new and updatedAt only.",
+    "uiProof": "evidence/aaa-20261224-2235/wirewagon-ui-final-actual.zip",
+    "uiProofSha256": "b99d907bd5ec06fe37c708f97e0a1c022d445d2fff20b14b377ec8eb3953bedd",
+    "drawingSummary": "6 actual output formats; A3 1:10 native59 paths, 600x450x860 true dimensions, 1 physical shelf FL150 approximation (front/right y150 schematic lines), top10 sparse schematic wire lines, CAD50 ref, edited H859/legacy24 paths no detailed refs; 6 R12 rereads and architectural CAD audits0/0, A4 PDF actual, JSON byte exact. Whole project ZIP not actual; formal JIS conformity not claimed.",
+    "drawingProofs": {
+      "crossformat": "evidence/aaa-20261224-2235/wagon-jis-crossformat-actual.zip",
+      "native": "evidence/aaa-20261224-2235/wagon-jis-native-pdf.zip",
+      "a3a4": "evidence/aaa-20261224-2235/wagon-jis-a3-a4-pdf.zip",
+      "legacy": "evidence/aaa-20261224-2235/wagon-jis-legacy-pdf.zip",
+      "edited": "evidence/aaa-20261224-2235/wagon-jis-edited-pdf.zip"
+    },
+    "ledgerSummary": "Actual ISO22/full23/invalid4, UI combined22/22 from settled reload observation, A3 native59 paths 1:10; six output formats / six R12 rereads / architectural audit0/0, export JSON exact; UI reload canonical phase default/updatedAt only. Full suite2355/2355. FL150 static approximate; physical use/installation not certified."
+  }
+}

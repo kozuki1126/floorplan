@@ -1726,3 +1726,14 @@ it('KALLAX mandatory wall fixing crossformat and edited warning, generic untouch
  const svg=await (await svgBlob(d)).text();expect(svg).toContain('data-kallax-reference-status="valid"');expect(svg).toContain('data-kallax-reference-status="needs-review"');expect(svg).toContain('KALLAX: 壁固定必須・未確認');
  const raw=await dxfBlob(d).text();expect(raw).toContain('KALLAX_WALL_ANCHORING=REQUIRED');expect(raw).toContain('KALLAX_ANCHORING_STATUS=UNVERIFIED');expect(raw).toContain('KALLAX: WALL FIXING REQUIRED / ACTUAL FIXING UNVERIFIED');expect(summaryMarkdown(d,{issues:[],score:100})).toContain('765×390×1465mm（壁固定必須・未確認）');expect(JSON.stringify(d)).toBe(before);
 });
+
+it('wire wagon static approximate shelf and adjustment caveats crossformat, generic untouched',async()=>{
+ const d=makeDocument(createDefaultProject('retail'),[],[],[]),level=d.levels[0]!;
+ const f:Fixture={id:'wagon',name:'61-753-26-4',kind:'shelf',manufacturer:'ストア・エキスプレス',model:'61-753-26-4',assetPresetId:'storeexpress-61-753-26-4-black-wire-maxdepth',shapeKey:'wire-wagon-single-lowest-reference',width:.6,depth:.45,height:.86,placementMode:'floor',levelId:level.id,x:1,y:1,rotation:0,color:'#333',locked:false};
+ d.fixtures=[f,{...f,id:'edited',height:.859,x:3},{...f,id:'legacy',assetPresetId:undefined,shapeKey:'shelf-open',model:'generic',x:5}];const before=JSON.stringify(d),a=equipmentScheduleEntries(d);
+ expect(a[0]!.lines[5]).toContain('最深棚FL150独自参考／調整・荷重・走行未確認');expect(a[0]!.mountNeedsReview).toBe(false);expect(a[1]!.mountNeedsReview).toBe(true);expect(a[2]!.lines[5]).toBe('床置き');
+ const csv=(await fixturesCsvBlob(d).text()).replace(/^\uFEFF/,'').split('\r\n').map(l=>l.split(','));const i=(name:string)=>csv[0]!.indexOf(name);
+ expect(csv[1]![i('奥行(mm)')]).toBe('450');expect(csv[1]![i('XY位置基準')]).toContain('FL150独自参考');expect(csv[2]![i('XY位置基準')]).toContain('要確認');expect(csv[3]![i('XY位置基準')]).not.toContain('走行');
+ const svg=await (await svgBlob(d)).text();expect(svg).toContain('data-wirewagon-reference-status="valid"');expect(svg).toContain('data-wirewagon-reference-status="needs-review"');
+ const raw=await dxfBlob(d).text();expect(raw).toContain('WIRE_WAGON_SHELF_FL_STATUS=APPROXIMATE');expect(raw).toContain('WIRE_WAGON_ADJUSTMENT_STATUS=UNVERIFIED');expect(summaryMarkdown(d,{issues:[],score:100})).toContain('600×450×860mm（最深棚参考・調整／荷重／走行未確認）');expect(JSON.stringify(d)).toBe(before);
+});

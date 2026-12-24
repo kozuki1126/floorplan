@@ -1911,3 +1911,12 @@ it('KALLAX upright plan shows only footprint, not hidden eight-bay or anchor det
  const f:Fixture={...createFixture('shelf',2,3),id:'kallax',assetPresetId:'ikea-kallax-20351884-white-upright',shapeKey:'shelf-cube-eight-open-upright',manufacturer:'IKEA',model:'KALLAX 203.518.84',width:.765,depth:.39,height:1.465,x:2,y:3,rotation:30,placementMode:'floor'};
  const markup=renderEditor(false,{fixtures:[f],initialScale:150});expect(markup).not.toContain('fixture-billy-back-reference');expect(markup).not.toContain('fixture-fos-base-reference');expect(markup).not.toContain('fixture-kallax-bay-reference');expect(markup).not.toContain('fixture-kallax-anchor-reference');
 });
+
+it('wire wagon plan shows one schematic lowest shelf, not wire pitch or support; exact family only',()=>{
+ const f:Fixture={...createFixture('shelf',2,3),id:'wagon',assetPresetId:'storeexpress-61-753-26-4-black-wire-maxdepth',shapeKey:'wire-wagon-single-lowest-reference',manufacturer:'ストア・エキスプレス',model:'61-753-26-4',width:.6,depth:.45,height:.86,x:2,y:3,rotation:30,placementMode:'floor'};
+ const markup=renderEditor(false,{fixtures:[f],initialScale:150});
+ expect(markup.match(/data-role="fixture-wirewagon-shelf-reference"/g)).toHaveLength(1);
+ expect(markup.match(/data-role="fixture-wirewagon-schematic-wire"/g)).toHaveLength(10);
+ expect(markup).toContain('schematic-lowest-shelf-projection-not-wire-spacing');
+ for(const g of [{...f,depth:.4505},{...f,placementMode:'surface' as const},{...f,assetPresetId:undefined},{...f,manufacturer:'other'},{...f,shapeKey:'shelf-open' as const}])expect(renderEditor(false,{fixtures:[g],initialScale:150})).not.toContain('fixture-wirewagon-shelf-reference');
+});

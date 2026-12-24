@@ -34,6 +34,8 @@ import bsm126rBgNearUrl from '../assets/builtin/maruzen-bsm1-126r-bg950-v0.1.1-n
 import bsm126rBgFarUrl from '../assets/builtin/maruzen-bsm1-126r-bg950-v0.1.1-far.glb?inline';
 import mehxNearUrl from '../assets/builtin/maruzen-mehx-t126-closed632-v0.1.2-near.glb?inline';
 import mehxFarUrl from '../assets/builtin/maruzen-mehx-t126-closed632-v0.1.2-far.glb?inline';
+import wireWagonNearUrl from '../assets/builtin/storeexpress-61-753-26-4-black-wire-maxdepth-v0.1.2-near.glb?inline';
+import wireWagonFarUrl from '../assets/builtin/storeexpress-61-753-26-4-black-wire-maxdepth-v0.1.2-far.glb?inline';
 import kallaxUprightNearUrl from '../assets/builtin/ikea-kallax-20351884-white-upright-v0.1.0-near.glb?inline';
 import kallaxUprightFarUrl from '../assets/builtin/ikea-kallax-20351884-white-upright-v0.1.0-far.glb?inline';
 import billyNearUrl from '../assets/builtin/ikea-billy-80-202-v0.1.1-near.glb?inline';
@@ -221,6 +223,8 @@ const records=Object.freeze([
   record('maruzen-bsm1-126r-bg950','far','BSM1-126R（組込・軽量背板込）',bsm126rBgFarUrl,'0.1.1'),
   record('maruzen-mehx-t126-closed632','near','MEHX-T126（組込・閉扉参考・停止）',mehxNearUrl,'0.1.2'),
   record('maruzen-mehx-t126-closed632','far','MEHX-T126（組込・閉扉軽量参考）',mehxFarUrl,'0.1.2'),
+  record('storeexpress-61-753-26-4-black-wire-maxdepth','near','黒ワイヤーワゴン1棚（組込・最深参考）',wireWagonNearUrl,'0.1.2'),
+  record('storeexpress-61-753-26-4-black-wire-maxdepth','far','黒ワイヤーワゴン1棚（軽量・最深参考）',wireWagonFarUrl,'0.1.2'),
   record('ikea-kallax-20351884-white-upright','near','KALLAX白縦置き（組込・壁固定必須）',kallaxUprightNearUrl,'0.1.0'),
   record('ikea-kallax-20351884-white-upright','far','KALLAX白縦置き（軽量・壁固定必須）',kallaxUprightFarUrl,'0.1.0'),
   record('ikea-billy-80-202','near','BILLY 白（組込・壁固定必須・固定未確認）',billyNearUrl,'0.1.1'),
