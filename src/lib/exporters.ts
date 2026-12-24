@@ -3,6 +3,7 @@ import {splitWallElevationVectors} from './wallElevationVectors';
 import { buildWallElevationSvg } from './wallElevationSvg';
 import { equipmentNativeCellText,equipmentScheduleEntries,paginateEquipmentTable } from './equipmentSchedule';
 import { fixtureDrawingMount } from './fixtureDrawingMount';
+import { fixtureCeilingDrawingReference } from './fixtureCeilingDrawingReference';
 import { jsPDF } from 'jspdf';
 import JSZip from 'jszip';
 import { storeTypeLabel, zoneKindLabel } from '../data/templates';
@@ -401,6 +402,10 @@ export function fixturesCsvBlob(document: FloorplanDocument, options: LevelExpor
     ...fixtures.map((fixture, index) => {
       const level=document.levels.find(l=>l.id===fixture.levelId);
       const mount=fixtureDrawingMount(fixture,document.fixtures,document.walls,document.ceilings,level?.height??document.project.ceilingHeight,document.openings);
+      const ceiling=fixtureCeilingDrawingReference(fixture,level?.height??NaN,document.ceilings);
+      // Existing CSV schema and legacy ceiling rows are unchanged. New XFX
+      // only gains an independently gated geometric FL; invalid is empty.
+      const referenceBaseMm=ceiling?.light?ceiling.baseMm:mount.referenceBaseMm;
       const projected=fixtureBounds(fixture);
       return [
       String(index + 1),
@@ -421,7 +426,7 @@ export function fixturesCsvBlob(document: FloorplanDocument, options: LevelExpor
       mount.mode,
       mount.mode==='surface'?(fixture.supportFixtureId??''):'',
       mount.hostId,mount.hostName,mount.hostSide===null?'':mount.hostSide===1?'左側(+1)':'右側(-1)',
-      mount.referenceBaseMm===null?'':String(mount.referenceBaseMm),
+      referenceBaseMm===null?'':String(referenceBaseMm),
       mount.mode==='wall'?(mount.validWallHost?'幾何検証済・参考高さ':'要確認'):'',
       mount.mode==='surface'?(mount.surfaceStatus==='grounded'?'幾何検証済・参考高さ':mount.surfaceStatus==='missing'?'支持未設定・要確認':'支持不成立・要確認'):'',
       '回転前基準矩形左上（X右・Y下、登録幅・奥行は局所軸）',
@@ -920,12 +925,17 @@ export function dxfBlob(floorplan: FloorplanDocument, options: Pick<PlanSvgOptio
   // A host or support is a geometry check only, not installation approval.
   fixtures.forEach((fixture) => {
     const mount=fixtureDrawingMount(fixture,fixtures,walls,ceilings,level?.height??project.ceilingHeight,openings);
-    const layer=mount.mode==='wall'?(mount.validWallHost?'FIXTURE_WALL_PROJECTION':'FIXTURE_WALL_UNVERIFIED')
+    const authoredLevel=floorplan.levels.find(l=>l.id===fixture.levelId),ceiling=fixtureCeilingDrawingReference(fixture,authoredLevel?.height??NaN,ceilings);
+    const light=ceiling?.light?ceiling:null;
+    const layer=light?'FIXTURE_CEILING_PROJECTION':mount.mode==='wall'?(mount.validWallHost?'FIXTURE_WALL_PROJECTION':'FIXTURE_WALL_UNVERIFIED')
       :mount.mode==='surface'?(mount.surfaceStatus==='grounded'?'FIXTURE_SURFACE':'FIXTURE_SURFACE_UNVERIFIED')
       :mount.mode==='ceiling'?'FIXTURE_CEILING_PROJECTION':'FIXTURE';
     const projected=fixtureBounds(fixture);
-    polyline(layer,fixturePolygon(fixture),true,{ROLE:'FIXTURE',FIXTURE_ID:fixture.id,NAME:fixture.name,LEVEL_ID:fixture.levelId,PLACEMENT:mount.mode,HOST_ID:fixture.hostWallId??'',SUPPORT_ID:fixture.supportFixtureId??'',XY_ANCHOR:'UNROTATED_TOP_LEFT',PLAN_AXES:'X_RIGHT_Y_DOWN',REG_W_MM:String(Math.round(fixture.width*1000)),REG_D_MM:String(Math.round(fixture.depth*1000)),PLAN_X_MIN_MM:String(Math.round(projected.x*1000)),PLAN_Y_MIN_MM:String(Math.round(projected.y*1000)),PLAN_X_WIDTH_MM:String(Math.round(projected.width*1000)),PLAN_Y_WIDTH_MM:String(Math.round(projected.depth*1000)),...(mount.mode==='surface'?{SUPPORT_STATUS:mount.surfaceStatus??'UNKNOWN',FL_BASE_MM:mount.referenceBaseMm===null?'UNKNOWN':String(mount.referenceBaseMm)}:{})});
-    if(mount.mode==='wall'){
+    polyline(layer,fixturePolygon(fixture),true,{ROLE:'FIXTURE',FIXTURE_ID:fixture.id,NAME:fixture.name,LEVEL_ID:fixture.levelId,PLACEMENT:mount.mode,HOST_ID:fixture.hostWallId??'',SUPPORT_ID:fixture.supportFixtureId??'',XY_ANCHOR:'UNROTATED_TOP_LEFT',PLAN_AXES:'X_RIGHT_Y_DOWN',REG_W_MM:String(Math.round(fixture.width*1000)),REG_D_MM:String(Math.round(fixture.depth*1000)),PLAN_X_MIN_MM:String(Math.round(projected.x*1000)),PLAN_Y_MIN_MM:String(Math.round(projected.y*1000)),PLAN_X_WIDTH_MM:String(Math.round(projected.width*1000)),PLAN_Y_WIDTH_MM:String(Math.round(projected.depth*1000)),...(light?{PROJECTION_PURPOSE:'CEILING_LIGHT',CEILING_HOST_STATUS:light.valid?'VALID':'NEEDS_REVIEW',FL_BASE_MM:light.baseMm===null?'UNKNOWN':String(light.baseMm)}:mount.mode==='surface'?{SUPPORT_STATUS:mount.surfaceStatus??'UNKNOWN',FL_BASE_MM:mount.referenceBaseMm===null?'UNKNOWN':String(mount.referenceBaseMm)}:{})});
+    if(light){
+      const base=light.baseMm===null?'UNKNOWN':String(light.baseMm),status=light.valid?'VALID':'NEEDS_REVIEW';
+      push(999,dxfAsciiText(`FIXTURE_MOUNT ID ${fixture.id} LAYER ${layer} CEILING_HOST ${status} FL_BASE_MM ${base} GEOMETRY_ONLY`,`FIXTURE_MOUNT LAYER ${layer} CEILING_HOST ${status} FL_BASE_MM ${base} GEOMETRY_ONLY`));
+    }else if(mount.mode==='wall'){
       const base=mount.referenceBaseMm===null?'UNKNOWN':String(mount.referenceBaseMm);
       push(999,dxfAsciiText(`FIXTURE_MOUNT ID ${fixture.id} LAYER ${layer} HOST ${mount.hostId||'UNKNOWN'} SIDE ${mount.hostSide??'UNKNOWN'} FL_BASE_MM ${base} GEOMETRY_ONLY`,`FIXTURE_MOUNT LAYER ${layer} FL_BASE_MM ${base} GEOMETRY_ONLY`));
     }else if(mount.mode==='surface'){

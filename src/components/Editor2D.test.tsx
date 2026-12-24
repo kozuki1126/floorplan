@@ -1602,3 +1602,14 @@ it('draws MSHC body and forward ramp reference separately in the exact shared lo
  for(const old of [{...f,assetPresetId:'maruzen-mshc-30se',shapeKey:'cabinet-solid' as const,depth:1},{...f,assetPresetId:'maruzen-mshc-30se'},{...f,shapeKey:'cabinet-solid' as const}])
   expect(renderEditor(false,{fixtures:[old],initialScale:150})).not.toContain('fixture-mshc-ramp-reference');
 });
+
+it('draws XFX exact ID/shape cover approximation in local centered plan coordinates, not generic fixtures',()=>{
+ const f:Fixture={...createFixture('custom',2,3),id:'xfx',assetPresetId:'panasonic-xfx450denle9',shapeKey:'linear-led-base-light-surface',width:1.25,depth:.23,height:.05,x:2,y:3,rotation:30,placementMode:'ceiling'};
+ const markup=renderEditor(false,{fixtures:[f],initialScale:150});
+ const cover=markup.match(/<rect[^>]*data-role="fixture-xfx-cover-reference"[^>]*>/)?.[0]!;
+ const val=(tag:string,key:string)=>Number(tag.match(new RegExp(` ${key}="([^"]+)"`))?.[1]);
+ expect(val(cover,'x')).toBeCloseTo(2.02,10);expect(val(cover,'y')).toBeCloseTo(3.077,10);expect(val(cover,'width')).toBeCloseTo(1.21,10);expect(val(cover,'height')).toBeCloseTo(.076,10);
+ expect(cover).toContain('independent-static-approximation');
+ for(const old of [{...f,assetPresetId:undefined},{...f,shapeKey:'aircon-cassette-panel' as const}])
+  expect(renderEditor(false,{fixtures:[old],initialScale:150})).not.toContain('fixture-xfx-cover-reference');
+});

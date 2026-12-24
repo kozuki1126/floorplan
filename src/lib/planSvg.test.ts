@@ -1959,3 +1959,24 @@ it('uses a separate full MSHC drawing-example ramp reference without upgrading o
  const old=buildPlanSvg(floorplan({fixtures:[{...f,assetPresetId:'maruzen-mshc-30se',shapeKey:'cabinet-solid',depth:1}],zones:[]}));expect(old).not.toContain('fixture-mshc-ramp-reference');expect(old).not.toContain('fixture-mshc-body');
  const spoof=buildPlanSvg(floorplan({fixtures:[{...f,assetPresetId:'maruzen-mshc-30se'}],zones:[]}));expect(spoof).not.toContain('fixture-mshc-ramp-reference');
 });
+
+it('draws XFX direct ceiling review from the same host gate, no false FL for spoof/wrong mode, keeps legacy panel exact',()=>{
+ const light:Fixture={...fixture,id:'xfx-plan',name:'XFX450DEN LE9',kind:'custom',manufacturer:'パナソニック エレクトリックワークス',model:'XFX450DEN LE9',placementMode:'ceiling',assetPresetId:'panasonic-xfx450denle9',shapeKey:'linear-led-base-light-surface' as Fixture['shapeKey'],x:1,y:1,width:1.25,depth:.23,height:.05,rotation:30,phase:'new'};
+ const panel:Fixture={...fixture,id:'panel-control',name:'PLP-P160EWF',kind:'aircon',placementMode:'ceiling',assetPresetId:'mitsubishi-pl-zrp80ea-plp-p160ewf-panel',shapeKey:'aircon-cassette-panel',x:4,y:1,width:.95,depth:.95,height:.04,rotation:30,phase:'new'};
+ const ceiling:Ceiling={id:'light-ceiling',levelId:LEVEL_ID,name:'天井',x:0,y:0,width:3,depth:3,elevation:2.4,thickness:.08,locked:false},panelHost={...ceiling,id:'panel-host',x:3};
+ const d=floorplan({fixtures:[light,panel],ceilings:[ceiling,panelHost]});const before=JSON.stringify(d);
+ const svg=buildPlanSvg(d),invalid=buildPlanSvg({...d,ceilings:[{...ceiling,width:1.5},panelHost]});
+ const tag=(s:string,id:string)=>s.match(new RegExp(`<polygon[^>]+data-fixture-id="${id}"[^>]*>`))?.[0]??'';
+ const cover=svg.match(/<rect[^>]+data-role="fixture-xfx-cover-reference"[^>]*>/)?.[0]??'',n=(s:string,k:string)=>Number(s.match(new RegExp(` ${k}="([^"]+)"`))?.[1]);const scale=Number(svg.match(/data-scale-svg-units-per-meter="([^"]+)"/)?.[1]);
+ expect(n(cover,'width')*1000/scale).toBeCloseTo(1210,4);expect(n(cover,'height')*1000/scale).toBeCloseTo(76,4);expect(cover).toContain('independent-static-approximation');
+ expect(tag(svg,light.id)).toContain('data-projection-purpose="ceiling-light" data-ceiling-host-status="valid" data-reference-fl-base-mm="2350"');
+ expect(tag(invalid,light.id)).toContain('data-ceiling-host-status="needs-review"');expect(tag(invalid,light.id)).not.toContain('data-reference-fl-base-mm');expect(invalid).toContain('data-role="ceiling-light-review-sign"');
+ expect(tag(svg,panel.id)).toContain('data-projection-purpose="ceiling-panel" data-ceiling-host-status="valid" data-reference-fl-base-mm="2360"');expect(tag(svg,panel.id)).toEqual(tag(invalid,panel.id));
+ for(const f of [{...light,assetPresetId:undefined},{...light,placementMode:'floor' as const},{...light,width:1.3},{...light,manufacturer:'unknown'}]){
+  const raw={...d,fixtures:[f,panel]},s=buildPlanSvg(raw);expect(tag(s,f.id)).toContain('data-ceiling-host-status="needs-review"');expect(tag(s,f.id)).not.toContain('data-reference-fl-base-mm');
+ }
+ const dupe=buildPlanSvg({...d,ceilings:[ceiling,panelHost,{...ceiling,id:'repeat'}]});expect(tag(dupe,light.id)).toContain('needs-review');
+ expect(svg).toContain('天井投影:破線・!要確認');expect(invalid).toContain('天井投影:破線・!要確認');expect(grayscalePlanPreview(invalid)).toContain('data-role="ceiling-light-review-sign"');
+ expect(JSON.stringify(d)).toBe(before);expect(buildPlanSvg(d)).toBe(svg);
+ for(const s of [svg,invalid])expect(splitOverallDimensionsForPdf(parseSvg(s),true)?.vectorRects.some(r=>r.widthMm===378&&r.heightMm===36.6)).toBe(true);
+});

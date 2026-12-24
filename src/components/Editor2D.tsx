@@ -5,6 +5,7 @@ import { lateralShowcasePlanMarks } from '../lib/lateralShowcasePlanSymbol';
 import { nocriaWallPlanMarks } from '../lib/nocriaWallPlanSymbol';
 import { checkoutLanePlanMarks } from '../lib/checkoutLanePlanSymbol';
 import { mshcRampPlanMarks } from '../lib/mshcRampPlanSymbol';
+import { xfxLinearLightPlanMarks } from '../lib/xfxLinearLightPlanSymbol';
 import { fixtureBehindExpandedWallHit } from '../lib/wallFixtureHit';
 export { orderedPlanFixtures } from '../lib/fixturePlanPaintOrder';
 import { forwardRef, useCallback, useEffect, useId, useImperativeHandle, useMemo, useRef, useState } from 'react';
@@ -4351,6 +4352,12 @@ function FixturePlanSymbol({ fixture, scale }: { fixture: Fixture; scale: number
       {pods.map((p,i)=><line key={i} data-role="fixture-nocria-pod-seam" {...p}/>)}
       <line data-role="fixture-nocria-front-fascia" {...fascia}/>
       <rect data-role="fixture-nocria-upper-grille" {...grille}/>
+    </g>;
+  }
+  if (symbol==='linear-led-base-light-surface'&&fixture.assetPresetId==='panasonic-xfx450denle9') {
+    const {cover}=xfxLinearLightPlanMarks(cx,cy,width,depth);
+    return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
+      <rect data-role="fixture-xfx-cover-reference" data-reference-kind="independent-static-approximation" {...cover}/>
     </g>;
   }
   if (symbol === 'aircon-cassette-panel') {

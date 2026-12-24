@@ -173,3 +173,14 @@ it('distinguishes MSHC exact registered installed-reference envelope and old bod
  const legacy=inspectFixtureModelReference(old,{...state,fixtureTypes:[],assets:[]})!;
  expect(legacy.registrationStatus).toBe('none');expect(legacy.referenceConditionsMatch).toBe(false);
 });
+
+it('XFX static direct-ceiling reference distinguishes registered exact data from unconfirmed host and edit',()=>{
+ const {f,state}=setup('panasonic-xfx450denle9'),ceiling={id:'c',name:'ceiling',levelId:f.levelId,x:0,y:0,width:4,depth:4,elevation:2.4,thickness:.08,locked:false};
+ const context={storeyHeight:3,ceilings:[ceiling]};
+ expect(inspectFixtureModelReference(f,state,context)).toMatchObject({referenceConditionsMatch:true,dimensionStatus:'exact',shapeStatus:'matched',placementStatus:'matched'});
+ expect(inspectFixtureModelReference(f,state,{storeyHeight:3,ceilings:[]})).toMatchObject({referenceConditionsMatch:false,dimensionStatus:'exact',placementStatus:'unconfirmed'});
+ expect(inspectFixtureModelReference({...f,width:1.2505},state,context)).toMatchObject({dimensionStatus:'mismatch',placementStatus:'unconfirmed',referenceConditionsMatch:false});
+ for(const patch of [{kind:'aircon' as const},{model:'other'},{shapeKey:'aircon-cassette-panel' as const},{manufacturer:'other'}])
+   expect(inspectFixtureModelReference({...f,...patch},state,context)).toMatchObject({shapeStatus:'mismatch',referenceConditionsMatch:false});
+ expect(inspectFixtureModelReference(f,state,{...context,ceilings:[ceiling,{...ceiling,id:'duplicate'}]})).toMatchObject({placementStatus:'unconfirmed',referenceConditionsMatch:false});
+});

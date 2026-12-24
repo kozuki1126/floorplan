@@ -20,7 +20,7 @@ import type {
   ZoneKind,
 } from '../types';
 import { formatArea, zoneArea, fixturePolygon } from '../lib/geometry';
-import { FLOOR_WALL_GAPS_MM, CEILING_PANEL_PRESET_ID, VISUAL_ONLY_RICE_CART_PRESET_ID, isVisualOnlyRiceCart, VISUAL_ONLY_HANDWASH_PRESET_ID, isVisualOnlyHandwashStand, VISUAL_ONLY_WASTEBIN_PRESET_ID, isVisualOnlyWastebin, VISUAL_ONLY_TEA_DISPENSER_PRESET_ID, isVisualOnlyTeaDispenser, isVisualOnlyKnifeCabinet, isVisualOnlyDishDispenser, isVisualOnlyXCart, isVisualOnlyUmbrellaStand, isVisualOnlyGuidePole, isVisualOnlySign, isVisualOnlyBakeryCart, isVisualOnlySupportChair, isVisualOnlyThreeSeatBench, isVisualOnlyShoppingCart, isVisualOnlyFoldedBasket, isVisualOnlyGarmentRack, isVisualOnlyFittingRoom, isVisualOnlyShoeMirrorStool, isVisualOnlyDigitalAFrame, isVisualOnlyDoubleBowlSink, doubleBowlSinkNominal, isVisualOnlyMshcRamp, mshcRampNominal, VISUAL_ONLY_MSHC_RAMP_PRESET_ID, measureDoubleBowlSinkReferencePoints, measureFixtureFrontProjection, measureFixtureLongitudinalEndClearance, parseFloorWallGapMm, measureFixtureAuthoredEnvelope, COLD_WORKTABLE_PRESET_ID, isColdWorktableFixture, fixtureSupportPlane, ceilingPanelHostElevation, isCeilingPanelFixture, measureFloorFixturePair, canMeasureFloorFixtureWall, measureFloorFixtureWall, measureSurfaceFixtureSupport, measureSurfaceSiblingSpacing, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, planPreciseSurfaceFixtureInPlaceRotation, planSurfaceFixtureLocalNudge, SURFACE_ROTATION_ANGLES, SURFACE_ALIGN_GAPS_MM, type SurfaceAlignMode, type SurfaceDuplicateSide, isFloorFixtureAlignmentReference, type FloorFixtureReferenceDatum, canPreciselyNudgeFixture, fixturePlacementBaseElevation, fixturePlacementMode, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable } from '../lib/fixturePlacement';
+import { FLOOR_WALL_GAPS_MM, CEILING_PANEL_PRESET_ID, XFX_LIGHT_PRESET_ID, isVisualOnlyXfxLight, directCeilingReferenceHostElevation, VISUAL_ONLY_RICE_CART_PRESET_ID, isVisualOnlyRiceCart, VISUAL_ONLY_HANDWASH_PRESET_ID, isVisualOnlyHandwashStand, VISUAL_ONLY_WASTEBIN_PRESET_ID, isVisualOnlyWastebin, VISUAL_ONLY_TEA_DISPENSER_PRESET_ID, isVisualOnlyTeaDispenser, isVisualOnlyKnifeCabinet, isVisualOnlyDishDispenser, isVisualOnlyXCart, isVisualOnlyUmbrellaStand, isVisualOnlyGuidePole, isVisualOnlySign, isVisualOnlyBakeryCart, isVisualOnlySupportChair, isVisualOnlyThreeSeatBench, isVisualOnlyShoppingCart, isVisualOnlyFoldedBasket, isVisualOnlyGarmentRack, isVisualOnlyFittingRoom, isVisualOnlyShoeMirrorStool, isVisualOnlyDigitalAFrame, isVisualOnlyDoubleBowlSink, doubleBowlSinkNominal, isVisualOnlyMshcRamp, mshcRampNominal, VISUAL_ONLY_MSHC_RAMP_PRESET_ID, measureDoubleBowlSinkReferencePoints, measureFixtureFrontProjection, measureFixtureLongitudinalEndClearance, parseFloorWallGapMm, measureFixtureAuthoredEnvelope, COLD_WORKTABLE_PRESET_ID, isColdWorktableFixture, fixtureSupportPlane, ceilingPanelHostElevation, isCeilingPanelFixture, measureFloorFixturePair, canMeasureFloorFixtureWall, measureFloorFixtureWall, measureSurfaceFixtureSupport, measureSurfaceSiblingSpacing, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, planPreciseSurfaceFixtureInPlaceRotation, planSurfaceFixtureLocalNudge, SURFACE_ROTATION_ANGLES, SURFACE_ALIGN_GAPS_MM, type SurfaceAlignMode, type SurfaceDuplicateSide, isFloorFixtureAlignmentReference, type FloorFixtureReferenceDatum, canPreciselyNudgeFixture, fixturePlacementBaseElevation, fixturePlacementMode, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable } from '../lib/fixturePlacement';
 import { createZoneShapePreset2D, type ZoneShapePreset2D } from '../lib/zoneShapePresets2D';
 import { LengthInput } from './LengthInput';
 import { formatLengthInput, type LengthInputUnit } from '../lib/units';
@@ -122,6 +122,7 @@ export function catalogModelAvailability(presetId: string): { label: string; det
   if(presetId===VISUAL_ONLY_WASTEBIN_PRESET_ID)return {label:'内蔵実寸3D・支持対象外',detail:'双方向投入口を持つごみ箱の外観近似。上面を載置用の支持面にしません。衛生・使用・施工条件は未認証です。'};
   if(presetId===VISUAL_ONLY_HANDWASH_PRESET_ID)return {label:'内蔵実寸3D・支持対象外',detail:'手洗台外観の独自近似。ボウル上端850mm・背板上端1250mm。載置面、荷重、給排水、施工は未認証です。'};
   if(presetId===VISUAL_ONLY_RICE_CART_PRESET_ID)return {label:'内蔵実寸3D・支持対象外',detail:'台車外観の独自近似。荷台面H100mm・全高150mm。取手を除く有効載置範囲・荷重・移動条件は未認証です。'};
+  if(presetId===XFX_LIGHT_PRESET_ID)return {label:'内蔵実寸3D・要天井面・消灯',detail:'天井直付型ベースライト1250×230×50mm。全外形を覆う同階の天井面が必要です。静止消灯形状で、発光・照度・配光・電気・取付施工は未認証です。'};
   if(presetId===CEILING_PANEL_PRESET_ID)return {label:'内蔵実寸3D・要天井面',detail:'化粧パネルの公称外形のみ。本体・取付施工は未認証。有効な天井面が必要です。'};
   if(native.placementMode==='wall')return {label:'内蔵実寸3D・要壁面',detail:'本体外形の独自近似。図面上の有効な壁支持面が必要です。外観・取付施工条件は未認証です。'};
   return native.placementMode === 'surface'
@@ -1305,6 +1306,14 @@ export function Inspector({
               <small className="hint">{fixture.hostWallId?'背面を壁面に合わせています。':'支持壁を選ぶと背面を壁面に合わせます。'} 幾何の確認であり、施工・耐荷重・配管条件は未認証です。</small>
             </label>
           )}
+          {isVisualOnlyXfxLight(fixture)&&(()=>{
+            const top=storeyHeight===undefined?null:directCeilingReferenceHostElevation(fixture,storeyHeight,ceilings);
+            return <div className="property-fields" role="status" aria-label="XFX天井直付照明設置判定">
+              <strong>{top===null?'天井面未確認・仮表示':'天井面に一致（幾何確認）'}</strong>
+              {top!==null&&<span>FL上端 {formatLengthInput(top,'mm')} / 下端 {formatLengthInput(top-.05,'mm')} mm</span>}
+              <small className="hint">登録外形1250×230×50mm・消灯。全体を覆う同階の天井面1つを確認します。発光・照度・配光・電気・取付施工は未認証です。</small>
+            </div>;
+          })()}
           {isCeilingPanelFixture(fixture)&&storeyHeight!==undefined&&(()=>{
             const top=ceilingPanelHostElevation(fixture,storeyHeight,ceilings);
             return <div className="property-fields" role="status" aria-label="天井パネル設置判定">

@@ -19,6 +19,7 @@ export interface VerifiedNativeAsset extends VerifiedImportManifest {
 const refrigerator = { presetId: 'hoshizaki-hr75bt3', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 750, depth: 650, height: 1910 }), placementMode: 'floor' as const };
 const stove = { presetId: 'maruzen-m822e', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 600, depth: 320, height: 164 }), placementMode: 'surface' as const };
 const showcase = { presetId: 'hoshizaki-ssb48dt', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 485, depth: 450, height: 1410 }), placementMode: 'floor' as const };
+const xfxLight = { presetId: 'panasonic-xfx450denle9', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 1250, depth: 230, height: 50 }), placementMode: 'ceiling' as const };
 const mshcRampReference = { presetId: 'maruzen-mshc30se-ramp-reference', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 1350, depth: 1300, height: 2000 }), placementMode: 'floor' as const };
 const webSpeezaS = { presetId: 'teraoka-webspeeza-sl-s', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 1700, depth: 450, height: 1380 }), placementMode: 'floor' as const };
 const nocriaX = { presetId: 'fujitsu-as-x404r2', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 798, depth: 396, height: 293 }), placementMode: 'wall' as const };
@@ -75,6 +76,9 @@ const common = { fidelity: Object.freeze({ dimensions: 'manufacturer-listing-ver
 const VERIFIED_NATIVE_ASSETS: readonly VerifiedNativeAsset[] = Object.freeze([
   // MSHC-30SE body D1000 + manufacturer's depicted 300mm forward ramp reference.
   // Total occupied envelope is not a claim of standard ramp supply, attachment, rise or installation.
+  Object.freeze({ ...common, ...xfxLight, lod: 'near' as const, byteLength: 71212, sha256: '319c2fe0d1ebf6a4c6948d4c68686574d453a00af76851fa527bd85914b2919e' }),
+  Object.freeze({ ...common, ...xfxLight, lod: 'mid' as const, byteLength: 45544, sha256: 'ff326fb09b56ba5b5cd04abbd0b39f5dce36b740f00f92381640877ce4e00f88' }),
+  Object.freeze({ ...common, ...xfxLight, lod: 'far' as const, byteLength: 32280, sha256: '511f5db82dc68101dfbaa260c5af926756f63278817f0c997686ef683bdbe4c9' }),
   Object.freeze({ ...common, ...mshcRampReference, lod: 'near' as const, byteLength: 171272, sha256: '52bf4954b6e94289b2f4061c9781b0bf5c6761b3fdb5f115a6be55a03a30108e' }),
   Object.freeze({ ...common, ...mshcRampReference, lod: 'mid' as const, byteLength: 95028, sha256: '675d7c7169a51c9dc70284dfb76a663f7880ade694d57a8f2d84ee9401b9131f' }),
   Object.freeze({ ...common, ...mshcRampReference, lod: 'far' as const, byteLength: 34992, sha256: '5ca7e582a10c8381dcfee76ebea960cd3ce3b2ea6c5656cbdf69aaa42f1c08c3' }),

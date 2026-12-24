@@ -138,3 +138,20 @@ it('reviews only the exact Mitsubishi ceiling panel when full-cover host geometr
   expect(equipmentScheduleEntries(JSON.parse(before))).toEqual(valid);
   expect(JSON.stringify(doc)).toBe(before);
 });
+
+it('uses exact XFX ceiling lower face minus50mm, fails closed for duplicate/partial/identity/wrong-mode, old panel minus40mm unchanged',()=>{
+ const doc=makeDocument(createDefaultProject('retail'),[],[],[]),level=doc.levels[0]!;
+ const light:Fixture={id:'light',name:'XFX450DEN LE9',kind:'custom',manufacturer:'パナソニック エレクトリックワークス',model:'XFX450DEN LE9',levelId:level.id,x:1,y:1,width:1.25,depth:.23,height:.05,rotation:30,color:'#fff',locked:false,placementMode:'ceiling',assetPresetId:'panasonic-xfx450denle9',shapeKey:'linear-led-base-light-surface' as Fixture['shapeKey']};
+ const panel:Fixture={...light,id:'panel',name:'PLP-P160EWF',kind:'aircon',x:4,width:.95,depth:.95,height:.04,assetPresetId:'mitsubishi-pl-zrp80ea-plp-p160ewf-panel',shapeKey:'aircon-cassette-panel'};
+ const host={id:'light-host',name:'天井',levelId:level.id,x:0,y:0,width:3,depth:3,elevation:2.4,thickness:.08,locked:false},other={...host,id:'panel-host',x:3};
+ doc.fixtures=[light,panel];doc.ceilings=[host,other];const before=JSON.stringify(doc),a=equipmentScheduleEntries(doc);
+ expect(a[0]!.lines[5]).toBe('天井直付 / FL+2350mm（参考下端）');expect(a[0]!.mountNeedsReview).toBe(false);
+ expect(a[1]!.lines[5]).toBe('天井設置 / FL+2360mm（参考下端）');
+ for(const fixtures of [[{...light,placementMode:'floor' as const},panel],[{...light,assetPresetId:undefined},panel],[{...light,height:.06},panel],[{...light,manufacturer:'unknown'},panel]]){
+  const b=equipmentScheduleEntries({...doc,fixtures});expect(b[0]!.mountNeedsReview).toBe(true);expect(b[0]!.lines[5]).toBe('天井直付: 要確認 / FL下端要確認');expect(b[1]).toEqual(a[1]);
+ }
+ for(const ceilings of [[other],[{...host,width:1.5},other],[host,other,{...host,id:'repeat'}],[host,other,{...host,id:'conflict',elevation:2.5}]]){
+  const b=equipmentScheduleEntries({...doc,ceilings});expect(b[0]!.mountNeedsReview).toBe(true);expect(b[0]!.lines[5]).not.toContain('FL+');expect(b[1]).toEqual(a[1]);
+ }
+ expect(equipmentScheduleEntries(JSON.parse(before))).toEqual(a);expect(JSON.stringify(doc)).toBe(before);
+});

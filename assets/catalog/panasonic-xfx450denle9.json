@@ -1,0 +1,371 @@
+{
+  "assetId": "panasonic-xfx450denle9",
+  "revision": "0.1.1",
+  "manufacturer": "Panasonic Electric Works",
+  "model": "XFX450DEN LE9",
+  "nameJa": "iDシリーズ 40形 Dスタイル W230・天井直付型ベースライト",
+  "dimensionsMm": {
+    "width": 1250,
+    "depth": 230,
+    "height": 50
+  },
+  "sourceProduct": "https://www2.panasonic.biz/jp/catalog/lighting/products/detail/shouhin.php?at=mvdetail&ct=zentai&hinban=XFX450DEN+LE9&id=S00391063",
+  "sourcePhoto": "https://www2.panasonic.biz/jp/catalog/lighting/products/nsl/image/preview/doc/XFX450DENLE9.pdf",
+  "sourceDimension": "https://www2.panasonic.biz/jp/catalog/lighting/products/nsl/shiyouzu/2026/10/07/2026100700201508.PDF",
+  "sourceFacts": {
+    "assembly": "NNLK42523J body + NEL4500EN LE9 light bar",
+    "manufacturerDimensionsMm": {
+      "length": 1250,
+      "width": 230,
+      "height": 50
+    },
+    "bodySteelThicknessMm": 0.4,
+    "twoMountBoltPitchMm": [
+      600,
+      800
+    ],
+    "mountHoleDiameterMm": 20,
+    "centerSupplyHoleDiameterMm": 26,
+    "manufacturerAppearance": "white powder-coated steel and milky opal polycarbonate cover",
+    "estimatedGeometry": {
+      "coverWidthMm": 76,
+      "coverLengthMm": 1210,
+      "coverRiseMm": 20,
+      "note": "independent approximations from official sectional/profile figure; exact cover subdimension not certified"
+    }
+  },
+  "placementMode": "ceiling",
+  "topSupportAllowed": false,
+  "catalogContract": {
+    "newPresetId": "panasonic-xfx450denle9",
+    "proposedShapeKey": "linear-led-base-light-surface",
+    "appIntegration": "runtime integrated; actual VM software WebGL and GLB export verified; not released",
+    "category": "lighting",
+    "kind": "custom",
+    "shapeKey": "linear-led-base-light-surface",
+    "placementMode": "ceiling",
+    "topSupportAllowed": false,
+    "hostPolicy": "Exact ID, shape, model, maker, kind, explicit ceiling mode, exact dimensions (1e-9 m tolerance), no false references and one authored same-level full-cover ceiling. Same-elevation partial overlap permitted only with unique full-cover host; missing, partial-only, split, duplicate complete or conflicting elevation deny native and verified FL. Native top C; lower FL C-0.05 m. No automatic placement or existing Mitsubishi panel conversion."
+  },
+  "fidelity": {
+    "appearance": "independent assembled static unenergized exterior, no photometry, emissive lighting, LEDs/electrical connections, optional suspension/guard, logos or source texture",
+    "dimensions": "manufacturer-listing-verified"
+  },
+  "qaTargets": {
+    "envelopeToleranceMm": 0.1,
+    "lodTriangles": {
+      "near": 12000,
+      "mid": 3000,
+      "far": 500
+    }
+  },
+  "coordinateSystem": {
+    "units": "1 GLB unit=1m",
+    "anchor": "bottom-plan-centered",
+    "glbAxes": {
+      "right": "+X",
+      "up": "+Y",
+      "front": "+Z"
+    },
+    "glbBoundsMm": {
+      "min": [
+        -625,
+        0,
+        -115
+      ],
+      "max": [
+        625,
+        50,
+        115
+      ]
+    },
+    "installationReference": "Top ceiling-contact native Y=50mm; bottom inactive cover Y=0. Correct runtime baseElevation=validated same-level ceiling underside FL - 0.050m (or validated ordinary ceiling reference, explicitly identified); no arbitrary 50mm gap, no vertical inversion. No floor placement or separate fixture support. Do not treat FL=0 model base as its installed height. Top is designed ceiling-contact face not an electrical or fastening certification.",
+    "runtimeAnchor": "support-plane-centered (native bottom-plane centered; top contacts authored ceiling underside)"
+  },
+  "limitations": [
+    "Only direct ceiling-installed assembled geometry, no suspension pipes/chains, guards, exposed bolt projections, cable routing or lighting/emission.",
+    "Official photometry/lumens/color may be recorded separately only with a physically validated lighting implementation, not inferred from appearance/GLB.",
+    "No structural/installation/wiring/load/compliance certification; direct ceiling host required."
+  ],
+  "presetManufacturer": "パナソニック エレクトリックワークス",
+  "sourceArchive": {
+    "path": "assets/pilots/panasonic-xfx450denle9-v0.1.1-candidate.zip",
+    "sha256": "e0b7f79b22c73fb453be9cc42caa3e287714ad431e4b4714e905f287aed893b2",
+    "rejectedRevision": "0.1.0 retained for evidence only; registered 0.1.1"
+  },
+  "validation": {
+    "assetId": "panasonic-xfx450denle9",
+    "revision": "0.1.1",
+    "blenderVersion": "4.3.2",
+    "targetMm": [
+      1250,
+      230,
+      50
+    ],
+    "lods": [
+      {
+        "lod": "near",
+        "source": {
+          "minMm": [
+            -625.0,
+            -115.00000208616257,
+            0.0
+          ],
+          "maxMm": [
+            625.0,
+            115.00000208616257,
+            50.00000074505806
+          ],
+          "envelopeMm": [
+            1250.0,
+            230.00000417232513,
+            50.00000074505806
+          ],
+          "triangles": 1392,
+          "materials": 3
+        },
+        "glbRoundTrip": {
+          "minMm": [
+            -625.0,
+            -115.00000208616257,
+            0.0
+          ],
+          "maxMm": [
+            625.0,
+            115.00000208616257,
+            50.00000074505806
+          ],
+          "envelopeMm": [
+            1250.0,
+            230.00000417232513,
+            50.00000074505806
+          ],
+          "triangles": 1392,
+          "materials": 3
+        },
+        "glbBytes": 71212,
+        "glbSha256": "319c2fe0d1ebf6a4c6948d4c68686574d453a00af76851fa527bd85914b2919e",
+        "blendSha256": "3a5b7114ae71242d2a74cbe8e9a2d7f7f1ccccc973c4f8802fe976483dfc974a",
+        "drawPrimitives": 3,
+        "checks": {
+          "sourceEnvelope": true,
+          "roundTripEnvelope": true,
+          "roundTripAnchor": true,
+          "identityTransforms": true,
+          "triangleBudget": true,
+          "drawBudget": true,
+          "sizeBudget": true,
+          "materials": true,
+          "noExternalUri": true,
+          "assetExtras": true
+        },
+        "result": "PASS"
+      },
+      {
+        "lod": "mid",
+        "source": {
+          "minMm": [
+            -625.0,
+            -115.00000208616257,
+            0.0
+          ],
+          "maxMm": [
+            625.0,
+            115.00000208616257,
+            50.00000074505806
+          ],
+          "envelopeMm": [
+            1250.0,
+            230.00000417232513,
+            50.00000074505806
+          ],
+          "triangles": 816,
+          "materials": 3
+        },
+        "glbRoundTrip": {
+          "minMm": [
+            -625.0,
+            -115.00000208616257,
+            0.0
+          ],
+          "maxMm": [
+            625.0,
+            115.00000208616257,
+            50.00000074505806
+          ],
+          "envelopeMm": [
+            1250.0,
+            230.00000417232513,
+            50.00000074505806
+          ],
+          "triangles": 816,
+          "materials": 3
+        },
+        "glbBytes": 45544,
+        "glbSha256": "ff326fb09b56ba5b5cd04abbd0b39f5dce36b740f00f92381640877ce4e00f88",
+        "blendSha256": null,
+        "drawPrimitives": 3,
+        "checks": {
+          "sourceEnvelope": true,
+          "roundTripEnvelope": true,
+          "roundTripAnchor": true,
+          "identityTransforms": true,
+          "triangleBudget": true,
+          "drawBudget": true,
+          "sizeBudget": true,
+          "materials": true,
+          "noExternalUri": true,
+          "assetExtras": true
+        },
+        "result": "PASS"
+      },
+      {
+        "lod": "far",
+        "source": {
+          "minMm": [
+            -625.0,
+            -115.00000208616257,
+            0.0
+          ],
+          "maxMm": [
+            625.0,
+            115.00000208616257,
+            50.00000074505806
+          ],
+          "envelopeMm": [
+            1250.0,
+            230.00000417232513,
+            50.00000074505806
+          ],
+          "triangles": 500,
+          "materials": 3
+        },
+        "glbRoundTrip": {
+          "minMm": [
+            -625.0,
+            -115.00000208616257,
+            0.0
+          ],
+          "maxMm": [
+            625.0,
+            115.00000208616257,
+            50.00000074505806
+          ],
+          "envelopeMm": [
+            1250.0,
+            230.00000417232513,
+            50.00000074505806
+          ],
+          "triangles": 500,
+          "materials": 3
+        },
+        "glbBytes": 32280,
+        "glbSha256": "511f5db82dc68101dfbaa260c5af926756f63278817f0c997686ef683bdbe4c9",
+        "blendSha256": null,
+        "drawPrimitives": 3,
+        "checks": {
+          "sourceEnvelope": true,
+          "roundTripEnvelope": true,
+          "roundTripAnchor": true,
+          "identityTransforms": true,
+          "triangleBudget": true,
+          "drawBudget": true,
+          "sizeBudget": true,
+          "materials": true,
+          "noExternalUri": true,
+          "assetExtras": true
+        },
+        "result": "PASS"
+      }
+    ],
+    "result": "PASS",
+    "limits": [
+      "No manufacturer visual, illumination/photometric/color/heat/electrical/structural/install or safety certification",
+      "No app integration"
+    ]
+  },
+  "strictValidation": [
+    {
+      "lod": "near",
+      "sha256": "319c2fe0d1ebf6a4c6948d4c68686574d453a00af76851fa527bd85914b2919e",
+      "bytes": 71212,
+      "triangles": 1392,
+      "draws": 3,
+      "modelPass": true,
+      "bundled": true,
+      "registry": true,
+      "sourceArchiveMember": "panasonic-xfx450denle9-near.glb"
+    },
+    {
+      "lod": "mid",
+      "sha256": "ff326fb09b56ba5b5cd04abbd0b39f5dce36b740f00f92381640877ce4e00f88",
+      "bytes": 45544,
+      "triangles": 816,
+      "draws": 3,
+      "modelPass": true,
+      "bundled": false,
+      "registry": true,
+      "sourceArchiveMember": "panasonic-xfx450denle9-mid.glb"
+    },
+    {
+      "lod": "far",
+      "sha256": "511f5db82dc68101dfbaa260c5af926756f63278817f0c997686ef683bdbe4c9",
+      "bytes": 32280,
+      "triangles": 500,
+      "draws": 3,
+      "modelPass": true,
+      "bundled": true,
+      "registry": true,
+      "sourceArchiveMember": "panasonic-xfx450denle9-far.glb"
+    }
+  ],
+  "runtimeEvidence": {
+    "status": "verified in software VM only; hardware, physical lighting/appearance and production release not certified",
+    "snapshotSha256": "a714cfb9d40066611367ece5061b20b1bc5de489840e2fa439b2f303ccd2d16c",
+    "uxPlan": "evidence/aaa-20261224-1405/xfx-ui-actual-compact.zip",
+    "drawingA3": "evidence/aaa-20261224-1405/xfx-ceiling-a3-hybrid-actual.zip",
+    "drawingCrossFormat": "evidence/aaa-20261224-1405/xfx-ceiling-ledger-crossformat-compact.zip",
+    "renderer": "evidence/aaa-20261224-1405/xfx-ceiling-native-actual-compact.zip",
+    "nativeCounts": {
+      "validXfx": 1,
+      "oldMitsubishiControl": 1,
+      "missingHostXfx": 0
+    },
+    "rawChecks": {
+      "validXfx": "12/12",
+      "oldMitsubishiControl": "12/12",
+      "missingHostXfx": "2/2"
+    },
+    "actualChecks": "26/26 (independent renderer), 17/17 (catalog and plan UX; repeated)",
+    "documentEqual": true,
+    "validFLMm": {
+      "lower": 2350,
+      "upper": 2400
+    },
+    "oldMitsubishiControlFLMm": {
+      "lower": 2360,
+      "upper": 2400
+    },
+    "targetFar": {
+      "triangles": 500,
+      "draws": 3,
+      "bytes": 32280
+    },
+    "targetNear": {
+      "triangles": 1392,
+      "draws": 3,
+      "bytes": 71212
+    },
+    "glbExport": {
+      "bytes": 1345836,
+      "sha256": "9ad3e198dc72e215bf075365147eed1de3873ffa1adf7433f04fa58d77fc5ae3",
+      "sourceNearSha256": "319c2fe0d1ebf6a4c6948d4c68686574d453a00af76851fa527bd85914b2919e",
+      "scale": 1,
+      "lightState": "off",
+      "directLightingExtension": false,
+      "areaLights": 0
+    },
+    "visualReview": "Independent software WebGL actual underside geometry legible; inactive cover dark-gray/flat material, physical fidelity not certified. No performance claim."
+  },
+  "release": "not released"
+}

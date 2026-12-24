@@ -2,7 +2,7 @@ import type { Fixture, FixtureKind, FixturePlacementMode, FixtureShapeKey } from
 import { uid } from '../types';
 import { FIXTURE_KINDS } from './fixtures';
 
-export type AssetCategory = 'pos' | 'kitchen' | 'refrigeration' | 'hvac' | 'display' | 'furniture' | 'sanitary';
+export type AssetCategory = 'pos' | 'kitchen' | 'refrigeration' | 'hvac' | 'display' | 'furniture' | 'sanitary' | 'lighting';
 
 export interface FixtureAssetPreset {
   id: string;
@@ -24,14 +24,23 @@ export const ASSET_CATEGORY_LABELS: Record<AssetCategory, string> = {
   kitchen: '厨房機器',
   refrigeration: '冷設・ショーケース',
   hvac: '空調機器',
+  lighting: '照明機器',
   display: '棚・ディスプレイ',
   furniture: '家具',
   sanitary: '衛生器具',
 };
 
-export const ASSET_CATEGORY_ORDER: AssetCategory[] = ['pos', 'kitchen', 'refrigeration', 'hvac', 'display', 'furniture', 'sanitary'];
+export const ASSET_CATEGORY_ORDER: AssetCategory[] = ['pos', 'kitchen', 'refrigeration', 'hvac', 'lighting', 'display', 'furniture', 'sanitary'];
 
 export const FIXTURE_ASSET_PRESETS: FixtureAssetPreset[] = [
+  {
+    id: 'panasonic-xfx450denle9', category: 'lighting',
+    label: 'XFX450DEN LE9 iDシリーズ 40形 Dスタイル 天井直付型ベースライト（消灯）',
+    manufacturer: 'パナソニック エレクトリックワークス', model: 'XFX450DEN LE9', kind: 'custom',
+    widthMm: 1250, depthMm: 230, heightMm: 50, color: '#e8e7e2',
+    sourceUrl: 'https://www2.panasonic.biz/jp/catalog/lighting/products/nsl/shiyouzu/2026/10/07/2026100700201508.PDF',
+    sourceNote: 'NNLK42523J＋NEL4500EN LE9、公称1250×230×50mm（長さ×幅×高さ）。同階の全外形を覆う天井面に直付けする静止消灯形状。乳白カバー等は独自近似。支持先対象外。光源・発光・照度計算・配光・電気・取付施工未認証。',
+  },
   {
     id: 'maruzen-meg066', category: 'kitchen',
     label: 'MEG-066 卓上電気グリドル（前ガード込・背ガード込・非作動）',
@@ -1231,6 +1240,7 @@ const ASSET_RENDER_PROFILES: Record<string, AssetRenderProfile> = {
   'tanico-tre-wt180': { shapeKey: 'worktable-open', placementMode: 'floor' },
   'tanico-tre-wt180nb': { shapeKey: 'worktable-open', placementMode: 'floor' },
   'maruzen-mgtx-126e': { shapeKey: 'stove-range', placementMode: 'floor' },
+  'panasonic-xfx450denle9': { shapeKey: 'linear-led-base-light-surface', placementMode: 'ceiling' },
   'maruzen-mshc30se-ramp-reference': { shapeKey: 'cart-in-disinfection-cabinet-ramp-reference', placementMode: 'floor' },
   'maruzen-mshc-30se': { shapeKey: 'cabinet-solid', placementMode: 'floor' },
   'hoshizaki-hr75bt3': { shapeKey: 'fridge-vertical', placementMode: 'floor' },

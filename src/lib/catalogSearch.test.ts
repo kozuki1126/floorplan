@@ -78,3 +78,9 @@ it('keeps MSHC body-only and installed-reference catalog candidates separate',()
  expect(searchCatalog(index,'MSHC-30SE','kitchen','builtin').results.map(e=>e.preset.id)).toEqual(['maruzen-mshc30se-ramp-reference']);
  expect(searchCatalog(index,'MSHC-30SE','kitchen','generic').results.map(e=>e.preset.id)).toEqual(['maruzen-mshc-30se']);
 });
+
+it('finds XFX by formal kit model and dedicated lighting category, not HVAC',()=>{
+ expect(ids('ＸＦＸ４５０ＤＥＮ ＬＥ９')[0]).toBe('panasonic-xfx450denle9');
+ expect(searchCatalog(index,'XFX450DEN LE9','lighting','builtin').results.map(e=>e.preset.id)).toEqual(['panasonic-xfx450denle9']);
+ expect(searchCatalog(index,'XFX450DEN LE9','hvac','all').results).toHaveLength(0);
+});

@@ -1,3 +1,5 @@
+import xfxLightNearUrl from '../assets/builtin/panasonic-xfx450denle9-v0.1.1-near.glb?inline';
+import xfxLightFarUrl from '../assets/builtin/panasonic-xfx450denle9-v0.1.1-far.glb?inline';
 import mshcRampNearUrl from '../assets/builtin/maruzen-mshc30se-ramp-reference-v0.1.2-near.glb?inline';
 import mshcRampFarUrl from '../assets/builtin/maruzen-mshc30se-ramp-reference-v0.1.2-far.glb?inline';
 import webSpeezaNearUrl from '../assets/builtin/teraoka-webspeeza-sl-s-v0.1.2-near.glb?inline';
@@ -133,6 +135,8 @@ function record(presetId:string,lod:VerifiedNativeAsset['lod'],name:string,url:s
   };
 }
 const records=Object.freeze([
+  record('panasonic-xfx450denle9','near','XFX450DEN LE9（組込・直付・消灯）',xfxLightNearUrl,'0.1.1'),
+  record('panasonic-xfx450denle9','far','XFX450DEN LE9（組込・軽量・消灯）',xfxLightFarUrl,'0.1.1'),
   record('maruzen-mshc30se-ramp-reference','near','MSHC-30SE（組込・閉扉・図面スロープ参考）',mshcRampNearUrl,'0.1.2'),
   record('maruzen-mshc30se-ramp-reference','far','MSHC-30SE（組込・軽量・図面スロープ参考）',mshcRampFarUrl,'0.1.2'),
   record('teraoka-webspeeza-sl-s','near','WebSpeezaSL-S（組込・1人制・画面OFF）',webSpeezaNearUrl,'0.1.2'),

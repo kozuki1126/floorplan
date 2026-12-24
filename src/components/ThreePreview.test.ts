@@ -8556,3 +8556,50 @@ it('authenticates MSHC ramp exact LODs, inert materials and native full envelope
   disposeTree(imported);disposeTree(source);
  }
 });
+
+describe('XFX exact static direct-ceiling native admission',()=>{
+ it('authenticates near/far and one full ceiling, maintains direct-contact FL and never emits',async()=>{
+  const project=createDefaultProject('retail'),preset='panasonic-xfx450denle9',levels:Level[]=[{id:'active',name:'Upper',elevation:4,height:3.2,locked:false}];
+  const host:Ceiling={id:'host',name:'ceiling',levelId:'active',x:0,y:0,width:4,depth:4,elevation:2.7,thickness:.12,locked:false};
+  const fixture:Fixture={...createFixture('custom',2,2,'active'),id:'xfx',x:1.4,y:1.8,width:1.25,depth:.23,height:.05,rotation:45,placementMode:'ceiling',shapeKey:'linear-led-base-light-surface',assetPresetId:preset,manufacturer:'パナソニック エレクトリックワークス',model:'XFX450DEN LE9',fixtureTypeId:'type-xfx'};
+  const near=builtinAssetForPreset(preset,'near','0.1.1')!;
+  const type:FixtureTypeDefinition={id:'type-xfx',name:'XFX light OFF',width:1.25,depth:.23,height:.05,assetModelId:near.id,frontClearance:0,sideClearance:0,utilities:[]};
+  const ctx={walls:[],levels,ceilings:[host],defaultStoreyHeight:3.2};
+  expect(fastBuiltinFixtureImportRequests([fixture],[type],[near],'active')).toEqual([]);
+  expect(fastBuiltinFixtureImportRequests([fixture],[type],[near],'active',ctx)[0]?.asset?.storageKey).toBe(builtinAssetForPreset(preset,'far','0.1.1')?.storageKey);
+  const badHosts:Ceiling[][]=[[],[{...host,width:1}],[{...host,levelId:'other'}],[host,{...host,id:'duplicate'}],[host,{...host,id:'conflict',elevation:2.6}]];
+  const badFixtures:Partial<Fixture>[]=[{assetPresetId:'other'},{shapeKey:'aircon-cassette-panel'},{kind:'aircon'},{manufacturer:'other'},{model:'other'},{width:1.2505},{placementMode:'floor'},{placementMode:'surface'},{placementMode:undefined},{hostWallId:'bad'},{hostWallSide:1},{supportFixtureId:'bad'},{phase:'demolish'}];
+  for(const h of badHosts)expect(fastBuiltinFixtureImportRequests([fixture],[type],[near],'active',{...ctx,ceilings:h})).toEqual([]);
+  for(const patch of badFixtures)expect(fastBuiltinFixtureImportRequests([{...fixture,...patch}],[type],[near],'active',ctx)).toEqual([]);
+  for(const [lod,triangles,bytes,sha] of [['near',1392,71212,'319c2fe0d1ebf6a4c6948d4c68686574d453a00af76851fa527bd85914b2919e'],['far',500,32280,'511f5db82dc68101dfbaa260c5af926756f63278817f0c997686ef683bdbe4c9']] as const){
+   const asset=builtinAssetForPreset(preset,lod,'0.1.1')!,buffer=await(await getBuiltinAssetBlob(asset.storageKey))!.arrayBuffer();
+   expect(buffer.byteLength).toBe(bytes);expect((await authenticateVerifiedNativeAsset(buffer))?.sha256).toBe(sha);
+   const source=await parseImportedGltfBuffer(buffer);
+   for(const h of badHosts)expect(()=>createImportedFixtureRoot(source,fixture,type,asset,project,levels,[fixture],h)).toThrow('天井直付照明');
+   for(const patch of badFixtures)expect(()=>createImportedFixtureRoot(source,{...fixture,...patch},type,asset,project,levels,[fixture],[host])).toThrow('天井直付照明');
+   const imported=createImportedFixtureRoot(source,fixture,type,asset,project,levels,[fixture],[host]);
+   expect(imported.position.y).toBeCloseTo(6.65,6);
+   expect(imported.userData).toMatchObject({importedAssetDirectCeilingHostVerified:true,importedAssetDirectCeilingTopElevationMm:2700,importedAssetLightState:'off',importedAssetPlacementBaseElevationMm:2650,importedAssetWorldBaseElevationMm:6650,importedAssetUniformScaleMicrounits:1000000,importedAssetRenderedTriangleCount:triangles,importedAssetFittedSizeMm:{width:1250,depth:230,height:50},importedAssetInstallationStatus:'unverified'});
+   const world=new THREE.Box3().setFromObject(imported);expect(world.min.y).toBeCloseTo(6.65,6);expect(world.max.y).toBeCloseTo(6.7,6);
+   const meshes:THREE.Mesh[]=[];imported.traverse(o=>{expect(o).not.toBeInstanceOf(THREE.Light);if(o instanceof THREE.Mesh)meshes.push(o);});
+   expect(meshes).toHaveLength(3);for(const mesh of meshes){const mat=mesh.material as THREE.MeshStandardMaterial;expect(mat.transparent).toBe(false);expect(mat.emissive.getHex()).toBe(0);}
+   if(lod==='far'){
+    const mat=meshes[0].material as THREE.MeshStandardMaterial;mat.emissive.setRGB(.1,.1,.1);expect(()=>prepareFastBuiltinPreview(imported)).toThrow('XFX exact nonemissive material');mat.emissive.setRGB(0,0,0);
+    prepareFastBuiltinPreview(imported);expect(imported.userData).toMatchObject({fastBuiltinDraws:3,fastBuiltinRenderTriangles:500,fastBuiltinTransparentMeshes:0});
+    for(const mesh of meshes){expect(mesh.material).toBeInstanceOf(THREE.MeshLambertMaterial);expect((mesh.material as THREE.MeshLambertMaterial).emissive.getHex()).toBe(0);}
+   }
+   if(lod==='near'){
+    const modelRoot=new THREE.Group(),level=levelRoot('active',4),proxy=new THREE.Group();
+    proxy.name='Fixture_Proxy_xfx';proxy.userData={selectableType:'fixture',selectableId:fixture.id};proxy.add(new THREE.Mesh(new THREE.BoxGeometry(1.25,.05,.23),new THREE.MeshBasicMaterial()));level.add(proxy);modelRoot.add(level,imported);
+    const moved={...fixture,x:1.5,y:1.9,rotation:-45},raised={...host,elevation:2.8};
+    expect(updateRetainedFixtureTransforms(modelRoot,[moved],project,levels,[raised])).toBe(true);
+    expect(imported.position.y).toBeCloseTo(6.75,6);expect(imported.userData.importedAssetDirectCeilingTopElevationMm).toBe(2800);expect(imported.rotation.y).toBeCloseTo(Math.PI/4,6);
+    expect(updateRetainedFixtureTransforms(modelRoot,[{...moved,x:20}],project,levels,[raised])).toBe(false);
+    expect(updateRetainedFixtureTransforms(modelRoot,[moved],project,levels,[raised,{...raised,id:'duplicate'}])).toBe(false);
+    expect(updateRetainedFixtureTransforms(modelRoot,[{...moved,model:'spoof'}],project,levels,[raised])).toBe(false);
+    modelRoot.remove(imported);disposeTree(modelRoot);
+   }
+   disposeTree(imported);disposeTree(source);
+  }
+ });
+});

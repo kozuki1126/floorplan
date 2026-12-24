@@ -878,3 +878,13 @@ it('MSHC existing D1000 body remains separate from new installed ramp-reference 
  expect(wrong.fixtures[0].supportFixtureId).toBeUndefined();
  expect(wrong.fixtures[0]).toMatchObject({shapeKey:fixture.shapeKey,placementMode:'surface',x:fixture.x,y:fixture.y,width:fixture.width,depth:fixture.depth,rotation:30});
 });
+
+it('XFX ceiling shape, dimensions and pose roundtrip; invalid support references clear without relocating',()=>{
+ const f={...createFixture('custom',2,2),id:'xfx',assetPresetId:'panasonic-xfx450denle9',shapeKey:'linear-led-base-light-surface' as const,placementMode:'ceiling' as const,width:1.25,depth:.23,height:.05,x:1.523,y:2.791,rotation:30,manufacturer:'パナソニック エレクトリックワークス',model:'XFX450DEN LE9'};
+ const support={...createFixture('counter',2,2),id:'support',width:4,depth:4,height:.8,x:0,y:0};
+ const doc=makeDocument(createDefaultProject('retail'),[],[f,support],[]);
+ expect(parseDocument(JSON.stringify(doc))!.fixtures[0]).toMatchObject({assetPresetId:f.assetPresetId,shapeKey:f.shapeKey,placementMode:'ceiling',width:1.25,depth:.23,height:.05,x:1.523,y:2.791,rotation:30});
+ const wrong=parseDocument(JSON.stringify({...doc,fixtures:[{...f,placementMode:'surface',supportFixtureId:support.id},support]}))!;
+ expect(wrong.fixtures[0].supportFixtureId).toBeUndefined();
+ expect(wrong.fixtures[0]).toMatchObject({shapeKey:f.shapeKey,placementMode:'surface',x:f.x,y:f.y,width:f.width,depth:f.depth,rotation:30});
+});

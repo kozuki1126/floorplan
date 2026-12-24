@@ -1379,3 +1379,24 @@ it('distinguishes registered local dimensions and unrotated XY anchor from rotat
   expect(poly).toContain('data-xy-anchor="unrotated-top-left" data-plan-axes="x-right-y-down" data-registered-width-mm="1500" data-registered-depth-mm="600"');
   ['data-plan-x-min-mm','data-plan-y-min-mm','data-plan-x-width-mm','data-plan-y-width-mm'].forEach((key,i)=>expect(poly).toContain(key+'="'+expected[i]+'"'));
 });
+
+it('uses XFX direct-ceiling validated FL in existing CSV and DXF XDATA only, preserves metre geometry and legacy ceiling rows',async()=>{
+ const doc=makeDocument(createDefaultProject('retail'),[],[],[]),level=doc.levels[0]!;
+ const light:Fixture={id:'XFX-PLAN',name:'XFX450DEN LE9',kind:'custom',manufacturer:'パナソニック エレクトリックワークス',model:'XFX450DEN LE9',levelId:level.id,x:1,y:1,width:1.25,depth:.23,height:.05,rotation:30,color:'#fff',locked:false,placementMode:'ceiling',assetPresetId:'panasonic-xfx450denle9',shapeKey:'linear-led-base-light-surface' as Fixture['shapeKey']};
+ const panel:Fixture={...light,id:'LEGACY-PANEL',name:'PLP-P160EWF',kind:'aircon',x:4,width:.95,depth:.95,height:.04,assetPresetId:'mitsubishi-pl-zrp80ea-plp-p160ewf-panel',shapeKey:'aircon-cassette-panel'};
+ const host:Ceiling={id:'light-host',name:'天井',levelId:level.id,x:0,y:0,width:3,depth:3,elevation:2.4,thickness:.08,locked:false},other={...host,id:'panel-host',x:3};
+ doc.fixtures=[light,panel];doc.ceilings=[host,other];
+ const invalid={...doc,ceilings:[{...host,width:1.5},other]},before=JSON.stringify(doc);
+ const csv=async(d:typeof doc)=>(await fixturesCsvBlob(d).text()).replace(/^\uFEFF/,'').split('\r\n').map(l=>l.split(','));
+ const a=await csv(doc),b=await csv(invalid),index=a[0]!.indexOf('FL下端参考(mm)');
+ expect(index).toBeGreaterThan(0);expect(a[0]).toEqual(b[0]);expect(a[1]![index]).toBe('2350');expect(b[1]![index]).toBe('');expect(a[2]).toEqual(b[2]);expect(a[2]![index]).toBe('');
+ const dx=await dxfBlob(doc).text(),dy=await dxfBlob(invalid).text();
+ const xdata=(s:string,id:string)=>{const tokens=s.split('\r\n');for(let i=0;i<tokens.length-1;i+=2){if(tokens[i]!=='0'||tokens[i+1]!=='LINE')continue;const values:string[]=[];for(let j=i+2;j<tokens.length-1&&tokens[j]!=='0';j+=2)if(tokens[j]==='1000')values.push(tokens[j+1]!);if(values.includes('FIXTURE_ID='+id))return values;}return [];};
+ expect(xdata(dx,light.id)).toEqual(expect.arrayContaining(['PROJECTION_PURPOSE=CEILING_LIGHT','CEILING_HOST_STATUS=VALID','FL_BASE_MM=2350']));expect(xdata(dy,light.id)).toEqual(expect.arrayContaining(['CEILING_HOST_STATUS=NEEDS_REVIEW','FL_BASE_MM=UNKNOWN']));
+ expect(xdata(dx,panel.id)).toEqual(xdata(dy,panel.id));expect(xdata(dx,panel.id).some(t=>t.startsWith('FL_BASE_MM'))).toBe(false);
+ expect(dxfComments(dx)).toContain('FIXTURE_MOUNT ID XFX-PLAN LAYER FIXTURE_CEILING_PROJECTION CEILING_HOST VALID FL_BASE_MM 2350 GEOMETRY_ONLY');
+ expect(dxfComments(dy)).toContain('FIXTURE_MOUNT ID XFX-PLAN LAYER FIXTURE_CEILING_PROJECTION CEILING_HOST NEEDS_REVIEW FL_BASE_MM UNKNOWN GEOMETRY_ONLY');
+ expect(dxfLines(dx).filter(e=>e.layer==='FIXTURE_CEILING_PROJECTION')).toEqual(dxfLines(dy).filter(e=>e.layer==='FIXTURE_CEILING_PROJECTION'));
+ const bad={...doc,fixtures:[{...light,placementMode:'floor' as const},panel]};expect((await csv(bad))[1]![index]).toBe('');expect(xdata(await dxfBlob(bad).text(),light.id)).toEqual(expect.arrayContaining(['CEILING_HOST_STATUS=NEEDS_REVIEW','FL_BASE_MM=UNKNOWN','PLACEMENT UTF8HEX 1/1 666C6F6F72']));
+ expect(JSON.stringify(doc)).toBe(before);
+});

@@ -13,7 +13,7 @@ import { resolveAssetRenderProfile } from '../data/fixtureAssets';
 import { OBSTACLE_KINDS } from '../data/obstacles';
 import { pointInPolygon, shellPolygon, snapValue, zoneArea, zoneCentroid, zonePolygon } from '../lib/geometry';
 import { normalizeProjectFootprintV4, resolveFootprintSetV4 } from '../lib/projectFootprintV4';
-import { fixturePlacementBaseElevation, fixturePlacementMode, mshcRampNominal, hasGroundedGeometricSupport, hasValidWallFixtureHost, hasValidCeilingPanelHost } from '../lib/fixturePlacement';
+import { fixturePlacementBaseElevation, fixturePlacementMode, mshcRampNominal, hasGroundedGeometricSupport, hasValidWallFixtureHost, hasValidCeilingPanelHost, XFX_LIGHT_PRESET_ID, isVisualOnlyXfxLight, xfxLightNominal, hasValidDirectCeilingReferenceHost } from '../lib/fixturePlacement';
 import { createGltfCompatibleMaterial, exportDrawableDataTexture } from '../lib/gltfMaterialCompatibility';
 import { deduplicateEmbeddedGlbImages } from '../lib/glbImageDedup';
 import { snapFixturePosition, snapRectPosition } from '../lib/magnetSnap';
@@ -2740,6 +2740,7 @@ const FAST_BUILTIN_PREVIEW_SPECS = Object.freeze([
   { presetId: 'ikea-sandsberg-09420394-black', lod: 'far' as const, revision: '0.1.0', triangles: 156, draws: 3 },
   { presetId: 'ikea-sandsberg-chair-80605430-black', lod: 'far' as const, revision: '0.1.2', triangles: 440, draws: 3 },
   { presetId: 'teraoka-webspeeza-sl-s', lod: 'far' as const, revision: '0.1.2', triangles: 384, draws: 4 },
+  { presetId: XFX_LIGHT_PRESET_ID, lod: 'far' as const, revision: '0.1.1', triangles: 500, draws: 3 },
   { presetId: 'maruzen-mshc30se-ramp-reference', lod: 'far' as const, revision: '0.1.2', triangles: 444, draws: 4 },
   { presetId: 'teraoka-web3800p-g3-customer104', lod: 'far' as const, revision: '0.1.1', triangles: 88, draws: 4 },
   { presetId: 'teraoka-web3800p-g3-customer104', lod: 'far' as const, revision: '0.1.0', triangles: 88, draws: 4 },
@@ -2849,6 +2850,7 @@ export function planFastBuiltinFixtureImports(fixtures: Fixture[], fixtureTypes:
       if(presetId==='maruzen-bs2-126n'&&knownMeasuredSanitaryProxy(fixture,fixtures)!=='sink-double-no-backguard')return [];
       if(presetId==='first-comabo-cm691-yellow-open'&&knownMeasuredSanitaryProxy(fixture,fixtures)!=='signage-digital-a-frame-open')return [];
       if(presetId==='mitsubishi-pl-zrp80ea-plp-p160ewf-panel'&&(!wallContext||!wallContext.levels.some(level=>level.id===fixture.levelId)||!hasValidCeilingPanelHost(fixture,levelHeight(wallContext.levels,fixture.levelId,wallContext.defaultStoreyHeight),wallContext.ceilings)))return [];
+      if(presetId===XFX_LIGHT_PRESET_ID&&(!wallContext||!xfxLightNominal(fixture)||!wallContext.levels.some(level=>level.id===fixture.levelId)||!hasValidDirectCeilingReferenceHost(fixture,levelHeight(wallContext.levels,fixture.levelId,wallContext.defaultStoreyHeight),wallContext.ceilings)))return [];
       const allowed=pairedPos?options.filter(option=>option.spec.revision===link.revision):options;
       return allowed.length?[{request,options:allowed,cheap:[...allowed].sort((a,b)=>a.spec.triangles-b.spec.triangles||a.spec.draws-b.spec.draws||a.asset.byteLength-b.asset.byteLength)}]:[];
     });
@@ -3285,7 +3287,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
   const allocatedStructuralSignature = allocatedStructuralSignatureRef.current;
   const fixtureGeometrySignature = useMemo(() => JSON.stringify(fixtures.map(fixture => {
     const { id, levelId, kind, width, depth, height, color, assetPresetId, shapeKey, fixtureTypeId, supportFixtureId, placementMode, wallMountBaseElevation }=fixture;
-    return { id, levelId, kind, width, depth, height, color, assetPresetId, shapeKey, fixtureTypeId, supportFixtureId, placementMode, wallMountBaseElevation, sanitaryProxy:knownMeasuredSanitaryProxy(fixture,fixtures) };
+    return { id, levelId, kind, width, depth, height, color, assetPresetId, shapeKey, fixtureTypeId, supportFixtureId, placementMode, wallMountBaseElevation, sanitaryProxy:knownMeasuredSanitaryProxy(fixture,fixtures), xfxNominal:isVisualOnlyXfxLight(fixture)?xfxLightNominal(fixture):undefined };
   })), [fixtures]);
   const keyboardSelections = useMemo(
     () => selectable3DEntities(activeLevelId, zones, fixtures, obstacles, walls, openings, ceilings, effectiveViewSettings.layers),
@@ -5059,6 +5061,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
   const fastBuiltinRefresh = fastBuiltinReady ? `${activeLevelId}:${fastBuiltinGeneration}` : '';
   const fastPlan=useMemo(()=>fastBuiltinReady?planFastBuiltinFixtureImports(fixtures,fixtureTypes,assets,activeLevelId,{walls,levels,ceilings,openings,defaultStoreyHeight:project.ceilingHeight}):null,[fastBuiltinReady,fixtures,fixtureTypes,assets,activeLevelId,walls,levels,ceilings,openings,project.ceilingHeight]);
   const wallImportHostSignature=useMemo(()=>allocatedSceneRenderingPolicy.intent==='viewing'?JSON.stringify(fixtures.filter(f=>fixturePlacementMode(f)==='wall'||f.assetPresetId==='mitsubishi-pl-zrp80ea-plp-p160ewf-panel').map(f=>[f.id,f.levelId,f.x,f.y,f.rotation,f.hostWallId,f.hostWallSide,f.wallMountBaseElevation])):'',[fixtures,allocatedSceneRenderingPolicy.intent]);
+  const xfxImportHostSignature=useMemo(()=>JSON.stringify(fixtures.filter(isVisualOnlyXfxLight).map(f=>[f.id,f.levelId,f.x,f.y,f.rotation,xfxLightNominal(f),f.hostWallId,f.hostWallSide,f.wallMountBaseElevation])),[fixtures]);
   const [fastBuiltinFailureFeedback,setFastBuiltinFailureFeedback]=useState<{plan:typeof fastPlan;generation:string;count:number}|null>(null);
   const fastFailureCount=fastBuiltinFailureFeedback?.plan===fastPlan&&fastBuiltinFailureFeedback?.generation===fastBuiltinRefresh?fastBuiltinFailureFeedback.count:0;
   useEffect(() => {
@@ -5482,7 +5485,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
         if (fastBuiltinReady) updateRetainedFixtureTransforms(root, fixturesRef.current, projectRef.current, levels, ceilingsRef.current);
       }
     };
-  }, [assets, fixtureTypes, fixtureGeometrySignature, allocatedSceneViewSettings.layers.fixtures, levels, ceilings, sceneReadiness, allocatedSceneRenderingPolicy, fastBuiltinReady, fastBuiltinRefresh, fastPlan, walls, openings, wallImportHostSignature]);
+  }, [assets, fixtureTypes, fixtureGeometrySignature, allocatedSceneViewSettings.layers.fixtures, levels, ceilings, sceneReadiness, allocatedSceneRenderingPolicy, fastBuiltinReady, fastBuiltinRefresh, fastPlan, walls, openings, wallImportHostSignature, xfxImportHostSignature]);
 
   useEffect(() => {
     const root = modelRootRef.current;
@@ -13676,6 +13679,11 @@ function buildProfiledFixture(
   floorContacts: boolean,
   contactShadowBudget: ContactShadowBudget,
 ): boolean {
+  if(shapeKey==='linear-led-base-light-surface'){
+    // Unverified fallback: static envelope only, never an emitted light.
+    const housing=boxMesh(w,h,d,new THREE.MeshStandardMaterial({color:'#e8e7e2',roughness:.72,metalness:0,emissive:0x000000}));
+    housing.position.y=h/2;add(housing);return true;
+  }
   if(shapeKey==='cart-in-disinfection-cabinet-ramp-reference'){
     if(knownMeasuredSanitaryProxy(fixture,[fixture])!==shapeKey)return false;
     const cabinet=new THREE.Mesh(createFastDiningTableGeometry(shapeKey),new THREE.MeshStandardMaterial({color:'#ffffff',vertexColors:true,roughness:.72,metalness:0}));
@@ -17393,6 +17401,10 @@ export function updateRetainedFixtureTransforms(root: THREE.Group, fixtures: Fix
     const fixture=byId.get(child.userData.selectableId as string);
     return !fixture||!levels.some(level=>level.id===fixture.levelId)||!hasValidCeilingPanelHost(fixture,levelHeight(levels,fixture.levelId,project.ceilingHeight),ceilings);
   })()))return false;
+  if(root.children.some(child=>child.userData.importedAssetVerifiedPresetId===XFX_LIGHT_PRESET_ID&&(()=>{
+    const fixture=byId.get(child.userData.selectableId as string);
+    return !fixture||!xfxLightNominal(fixture)||!levels.some(level=>level.id===fixture.levelId)||!hasValidDirectCeilingReferenceHost(fixture,levelHeight(levels,fixture.levelId,project.ceilingHeight),ceilings);
+  })()))return false;
   if(batches.some(batch=>batch.userData.fastSanitaryEnvelopeShape&&((batch.userData.fixtureIds as string[])??[]).some(id=>{
     const fixture=byId.get(id);return !fixture||knownMeasuredSanitaryProxy(fixture,fixtures)!==batch.userData.fastSanitaryEnvelopeShape;
   })))return false;
@@ -17417,6 +17429,7 @@ export function updateRetainedFixtureTransforms(root: THREE.Group, fixtures: Fix
         importedAssetPlacementBaseElevationMm: Math.round(placedBaseElevation * 1_000),
         importedAssetWorldBaseElevationMm: Math.round((elevation + placedBaseElevation) * 1_000),
         importedAssetRotationMilliDegrees: Math.round(fixture.rotation * 1_000),
+        ...(object.userData.importedAssetVerifiedPresetId===XFX_LIGHT_PRESET_ID?{importedAssetDirectCeilingTopElevationMm:Math.round((placedBaseElevation+(fixture.height??.05))*1000)}:{}),
       };
     }
   });
@@ -17485,6 +17498,9 @@ export function createImportedFixtureRoot(
   const size = box.getSize(new THREE.Vector3());
   const targetHeight = fixture.height ?? type.height ?? 1;
   const verified = verifiedNativeScenes.get(source);
+  if((isVisualOnlyXfxLight(fixture)||verified?.presetId===XFX_LIGHT_PRESET_ID)&&(verified?.presetId!==XFX_LIGHT_PRESET_ID||!xfxLightNominal(fixture)||!levels.some(level=>level.id===fixture.levelId)||!hasValidDirectCeilingReferenceHost(fixture,fixtureProject.ceilingHeight,ceilings))){
+    throw new Error('天井直付照明の原寸・有効な同階天井面を確認できません。計測用プロキシを維持します。施工・配光条件は未認証です。');
+  }
   if(verified?.presetId==='maruzen-mshc30se-ramp-reference'&&(!mshcRampNominal(fixture)||!levels.some(level=>level.id===fixture.levelId))){
     throw new Error('指定のスロープ設置例実寸モデルには配置寸法の一致した専用の床置什器が必要です。旧公称本体形状は維持します。');
   }
@@ -17510,7 +17526,7 @@ export function createImportedFixtureRoot(
   if(verified?.placementMode==='wall'&&(!levels.some(level=>level.id===fixture.levelId)||!hasValidWallFixtureHost(fixture,walls,fixtureProject.ceilingHeight,ceilings,openings))){
     throw new Error('壁掛け実寸GLBの有効な同階壁・背面接触・取付高さが確認できません。計測用プロキシを維持します。施工条件は未認証です。');
   }
-  if(verified?.placementMode==='ceiling'&&(!levels.some(level=>level.id===fixture.levelId)||!hasValidCeilingPanelHost(fixture,fixtureProject.ceilingHeight,ceilings))){
+  if(verified?.placementMode==='ceiling'&&verified.presetId!==XFX_LIGHT_PRESET_ID&&(!levels.some(level=>level.id===fixture.levelId)||!hasValidCeilingPanelHost(fixture,fixtureProject.ceilingHeight,ceilings))){
     throw new Error('天井パネル実寸GLBの有効な同階・同一面の天井支持範囲が確認できません。計測用プロキシを維持します。施工条件は未認証です。');
   }
   const scale = verified ? 1 : Math.min(
@@ -17589,7 +17605,8 @@ export function createImportedFixtureRoot(
       importedAssetInstallationStatus: 'unverified',
       importedAssetAppearanceStatus: 'illustrative-unverified',
       ...(verified.placementMode==='wall'?{importedAssetWallHostId:fixture.hostWallId,importedAssetWallHostSide:fixture.hostWallSide}:{}),
-      ...(verified.placementMode==='ceiling'?{importedAssetCeilingPanelHostVerified:true,importedAssetCeilingPanelTopElevationMm:Math.round((placedBaseElevation+targetHeight)*1000)}:{}),
+      ...(verified.placementMode==='ceiling'&&verified.presetId!==XFX_LIGHT_PRESET_ID?{importedAssetCeilingPanelHostVerified:true,importedAssetCeilingPanelTopElevationMm:Math.round((placedBaseElevation+targetHeight)*1000)}:{}),
+      ...(verified.presetId===XFX_LIGHT_PRESET_ID?{importedAssetDirectCeilingHostVerified:true,importedAssetDirectCeilingTopElevationMm:Math.round((placedBaseElevation+targetHeight)*1000),importedAssetLightState:'off'}:{}),
     } : {}),
     importedAssetPlacementBaseElevationMm: Math.round(placedBaseElevation * 1_000),
     importedAssetWorldBaseElevationMm: Math.round((fixtureLevelElevation + placedBaseElevation) * 1_000),
@@ -17644,6 +17661,13 @@ export function prepareFastBuiltinPreview(root: THREE.Group, enableDarkFill=true
   const glassMeshes = new Set<THREE.Mesh>();
   const rtsGlass = spec.presetId === 'hoshizaki-rts120std' && spec.lod === 'far';
   const megColor = spec.presetId==='maruzen-meg066'&&spec.lod==='far';
+  const xfx=spec.presetId===XFX_LIGHT_PRESET_ID&&spec.lod==='far';
+  const xfxRoles=new Map<string,{triangles:number;rgb:number[];metal:number;rough:number}>([
+    ['Milky polycarbonate inactive diffuser',{triangles:40,rgb:[.89,.90,.88],metal:0,rough:.45}],
+    ['Neutral gray end seam and mounting detail',{triangles:12,rgb:[.56,.58,.58],metal:.12,rough:.55}],
+    ['White powder-coated steel housing',{triangles:448,rgb:[.79,.80,.79],metal:.10,rough:.48}],
+  ]);
+  if(xfx&&manifest.sha256!=='511f5db82dc68101dfbaa260c5af926756f63278817f0c997686ef683bdbe4c9')throw Error('Fast built-in XFX exact identity');
   const mshc=spec.presetId==='maruzen-mshc30se-ramp-reference'&&spec.lod==='far';
   const mshcRoles=new Map<string,{triangles:number;rgb:number[];metal:number;rough:number}>([
     ['Brushed steel cabinet shell',{triangles:200,rgb:[.29,.31,.32],metal:.52,rough:.43}],
@@ -17721,6 +17745,13 @@ export function prepareFastBuiltinPreview(root: THREE.Group, enableDarkFill=true
         glassMeshes.add(object); draws += 2; renderTriangles += triangles * 2;
       } else {
         if (material.opacity !== 1) throw new Error('Fast built-in requires opaque solid material');
+        if(xfx){
+          const role=xfxRoles.get(material.name);
+          if(!role||role.triangles!==triangles||!role.rgb.every((v,i)=>Math.abs(v-material.color.toArray()[i])<1e-6)
+            ||Math.abs(material.roughness-role.rough)>1e-6||Math.abs(material.metalness-role.metal)>1e-6||material.vertexColors||object.geometry.getAttribute('color')||material.emissive.getHex()!==0
+            ||material.side!==THREE.DoubleSide||!material.depthWrite||!material.depthTest||material.colorWrite!==true||material.alphaTest!==0||material.blending!==THREE.NormalBlending)throw Error('Fast built-in XFX exact nonemissive material');
+          xfxRoles.delete(material.name);
+        }
         if(mshc){
           const role=mshcRoles.get(material.name);
           if(!role||role.triangles!==triangles||!role.rgb.every((v,i)=>Math.abs(v-material.color.toArray()[i])<1e-6)
@@ -17779,6 +17810,7 @@ export function prepareFastBuiltinPreview(root: THREE.Group, enableDarkFill=true
     }
     meshes.push(object);
   });
+  if(xfx&&(xfxRoles.size!==0||draws!==3||renderTriangles!==500||sources.size!==3))throw Error('Fast built-in XFX three opaque batches');
   if(mshc&&(mshcRoles.size!==0||draws!==4||renderTriangles!==444||sources.size!==4))throw Error('Fast built-in MSHC four opaque batches');
   if(webSpeeza&&(webSpeezaRoles.size!==0||draws!==4||renderTriangles!==384||sources.size!==4))throw Error('Fast built-in WebSpeeza four opaque batches');
   if(nocria&&(nocriaRoles.size!==0||draws!==4||renderTriangles!==468||sources.size!==4))throw Error('Fast built-in nocria four opaque batches');
@@ -17828,7 +17860,7 @@ export function prepareFastBuiltinPreview(root: THREE.Group, enableDarkFill=true
       });
       // A constant white emissive would wash out the black vertex-painted trim. The RGB
       // attribute participates in Lambert diffuse lighting, not emission.
-      if ((rtsGlass||megColor||lateralGlass) && source.vertexColors||nocria||webSpeeza||mshc) material.emissive.setRGB(0,0,0);
+      if ((rtsGlass||megColor||lateralGlass) && source.vertexColors||nocria||webSpeeza||mshc||xfx) material.emissive.setRGB(0,0,0);
       lit.set(source, material);
     }
     mesh.material = material; mesh.castShadow = false; mesh.receiveShadow = false;

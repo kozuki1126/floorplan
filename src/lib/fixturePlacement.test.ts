@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Fixture, Level, Opening, Wall } from '../types';
-import { applyFixturePatch, findSupportFixture, fixtureMountingHeight, fixturePlacementBaseElevation, isValidFixtureSupport, normalizeFixtureSupportGraph, hasValidWallFixtureHost, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureWallGap, planFloorFixtureReferenceAlignment, measureFloorFixturePair, hasValidCeilingPanelHost, ceilingPanelHostElevation, measureFloorFixtureWall, measureSurfaceFixtureSupport, planSurfaceFixtureEdgeAlignment, measureSurfaceSiblingSpacing, planSurfaceFixtureSideDuplicate, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, planPreciseSurfaceFixtureInPlaceRotation, isSupportFixture, isVisualOnlyRiceCart, hasGroundedGeometricSupport, planSupportedFixtureRotationGesture, planSurfaceFixtureLocalNudge, fixtureSupportPlane, placeFixtureOnSupport, coldWorktableDeckOverlay, isVisualOnlyHandwashStand, isVisualOnlyWastebin, isVisualOnlyTeaDispenser, isVisualOnlyKnifeCabinet, isVisualOnlyDishDispenser, isVisualOnlyXCart, isVisualOnlyUmbrellaStand, isVisualOnlyGuidePole, isVisualOnlySign, isVisualOnlyBakeryCart, isVisualOnlySupportChair, isVisualOnlyThreeSeatBench, isVisualOnlyShoppingCart, isVisualOnlyFoldedBasket, isVisualOnlyGarmentRack, isVisualOnlyFittingRoom, isVisualOnlyShoeMirrorStool, isVisualOnlyDigitalAFrame, isVisualOnlyDoubleBowlSink, isVisualOnlyElectricGriddle, isVisualOnlyLateralShowcase, isVisualOnlyNocriaX, isVisualOnlyWebSpeezaS, isVisualOnlyMshcRamp, mshcRampNominal, doubleBowlSinkNominal, measureDoubleBowlSinkReferencePoints, measureFixtureFrontProjection, measureFixtureLongitudinalEndClearance, parseFloorWallGapMm, measureFixtureAuthoredEnvelope } from './fixturePlacement';
+import { applyFixturePatch, findSupportFixture, fixtureMountingHeight, fixturePlacementBaseElevation, isValidFixtureSupport, normalizeFixtureSupportGraph, hasValidWallFixtureHost, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureWallGap, planFloorFixtureReferenceAlignment, measureFloorFixturePair, hasValidCeilingPanelHost, ceilingPanelHostElevation, directCeilingReferenceHostElevation, hasValidDirectCeilingReferenceHost, xfxLightNominal, isDirectCeilingReference, measureFloorFixtureWall, measureSurfaceFixtureSupport, planSurfaceFixtureEdgeAlignment, measureSurfaceSiblingSpacing, planSurfaceFixtureSideDuplicate, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, planPreciseSurfaceFixtureInPlaceRotation, isSupportFixture, isVisualOnlyRiceCart, hasGroundedGeometricSupport, planSupportedFixtureRotationGesture, planSurfaceFixtureLocalNudge, fixtureSupportPlane, placeFixtureOnSupport, coldWorktableDeckOverlay, isVisualOnlyHandwashStand, isVisualOnlyWastebin, isVisualOnlyTeaDispenser, isVisualOnlyKnifeCabinet, isVisualOnlyDishDispenser, isVisualOnlyXCart, isVisualOnlyUmbrellaStand, isVisualOnlyGuidePole, isVisualOnlySign, isVisualOnlyBakeryCart, isVisualOnlySupportChair, isVisualOnlyThreeSeatBench, isVisualOnlyShoppingCart, isVisualOnlyFoldedBasket, isVisualOnlyGarmentRack, isVisualOnlyFittingRoom, isVisualOnlyShoeMirrorStool, isVisualOnlyDigitalAFrame, isVisualOnlyDoubleBowlSink, isVisualOnlyElectricGriddle, isVisualOnlyLateralShowcase, isVisualOnlyNocriaX, isVisualOnlyWebSpeezaS, isVisualOnlyMshcRamp, mshcRampNominal, doubleBowlSinkNominal, measureDoubleBowlSinkReferencePoints, measureFixtureFrontProjection, measureFixtureLongitudinalEndClearance, parseFloorWallGapMm, measureFixtureAuthoredEnvelope } from './fixturePlacement';
 
 function makeFixture(patch: Partial<Fixture> & Pick<Fixture, 'id'>): Fixture {
   const { id, ...rest } = patch;
@@ -995,4 +995,30 @@ it('MSHC ramp reference is exact-only for nominal readout, floor-only and never 
  expect(mshcRampNominal({...f,depth:1.325})).toBeNull();expect(mshcRampNominal({...f,model:'wrong'})).toBeNull();
  const legacy={...f,assetPresetId:'maruzen-mshc-30se',shapeKey:'cabinet-solid' as const,depth:1};
  expect(isVisualOnlyMshcRamp(legacy)).toBe(false);expect(mshcRampNominal(legacy)).toBeNull();
+});
+
+describe('XFX exact direct ceiling reference independently of legacy Mitsubishi',()=>{
+ const light=makeFixture({id:'xfx',assetPresetId:'panasonic-xfx450denle9',shapeKey:'linear-led-base-light-surface',manufacturer:'パナソニック エレクトリックワークス',model:'XFX450DEN LE9',kind:'custom',placementMode:'ceiling',x:1,y:1,width:1.25,depth:.23,height:.05,rotation:30});
+ const ceiling={id:'ceiling',name:'天井',levelId:light.levelId,x:0,y:0,width:3,depth:3,elevation:2.4,thickness:.08,locked:false};
+ it('uses exact rotated full-plane contact, not generic clearance',()=>{
+  expect(xfxLightNominal(light)).toBe(true);
+  expect(isDirectCeilingReference(light)).toBe(true);
+  expect(hasValidCeilingPanelHost(light,3,[ceiling])).toBe(false);
+  expect(hasValidDirectCeilingReferenceHost(light,3,[ceiling])).toBe(true);
+  expect(directCeilingReferenceHostElevation(light,3,[ceiling])).toBe(2.4);
+  expect(fixturePlacementBaseElevation(light,[light],3,[ceiling])).toBeCloseTo(2.35,12);
+  expect(measureFixtureAuthoredEnvelope(light,[light],3,[ceiling])?.fl).toMatchObject({bottom:2.35,top:2.4,reference:'ceiling'});
+ });
+ it('requires one actual full host, rejects split, duplicate full, conflicts and malformed geometry',()=>{
+  const partial={...ceiling,id:'left',width:1.6},right={...ceiling,id:'right',x:1.6,width:1.4};
+  for(const hosts of [[],[partial],[partial,right],[ceiling,{...ceiling,id:'duplicate'}],[ceiling,{...partial,elevation:2.5}],[{...ceiling,levelId:'other'}],[{...ceiling,elevation:.049}],[{...ceiling,elevation:3.1}],[{...ceiling,thickness:0}],[{...ceiling,elevation:NaN}]])
+    expect(hasValidDirectCeilingReferenceHost(light,3,hosts)).toBe(false);
+  expect(hasValidDirectCeilingReferenceHost(light,3,[ceiling,partial])).toBe(true);
+ });
+ it.each([{assetPresetId:undefined},{shapeKey:undefined},{kind:'aircon'},{manufacturer:'other'},{model:'other'},{width:1.2505},{placementMode:undefined},{placementMode:'floor'},{placementMode:'wall'},{placementMode:'surface'},{phase:'demolish'},{supportFixtureId:'fake'},{hostWallId:'fake'},{hostWallSide:1},{wallMountBaseElevation:2.35}])('rejects spoof/edited/false support %j',patch=>{
+  const f={...light,...patch} as Fixture;
+  expect(hasValidDirectCeilingReferenceHost(f,3,[ceiling])).toBe(false);
+  expect(measureFixtureAuthoredEnvelope(f,[f],3,[ceiling])?.fl).toBeNull();
+  expect(isSupportFixture(f)).toBe(false);
+ });
 });

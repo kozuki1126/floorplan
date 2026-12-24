@@ -371,6 +371,7 @@ export type FixtureShapeKey =
   | 'worktable-open'
   | 'cabinet-solid'
   | 'cart-in-disinfection-cabinet-ramp-reference'
+  | 'linear-led-base-light-surface'
   | 'sink-single'
   | 'sink-multi'
   | 'stove-tabletop'

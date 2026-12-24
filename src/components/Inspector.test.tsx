@@ -117,3 +117,8 @@ it('distinguishes MSHC nominal legacy body from registered ramp configuration wi
  expect(old.label).toContain('汎用3D・本体D1000');expect(next.label).toContain('参考スロープ');
  expect(next.detail).toContain('本体D1000');expect(next.detail).toContain('参考占有外形D1300');expect(next.detail).toContain('標準付属・固定・施工安全・動作は未確認');
 });
+
+it('describes XFX as static registered geometry requiring ceiling host, not emitted light',()=>{
+ const status=catalogModelAvailability('panasonic-xfx450denle9');
+ expect(status.label).toContain('要天井面・消灯');expect(status.detail).toContain('1250×230×50mm');expect(status.detail).toContain('発光・照度・配光・電気・取付施工は未認証');
+});

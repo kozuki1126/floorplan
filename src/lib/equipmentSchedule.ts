@@ -2,7 +2,7 @@ import { DRAFT_JP_STATIC_LABELS } from './floorplanDraftJpFont';
 import type { FloorplanDocument } from '../types';
 import { fixtureKindLabel } from '../data/fixtures';
 import { fixtureDrawingMount } from './fixtureDrawingMount';
-import { ceilingPanelHostElevation, isCeilingPanelFixture } from './fixturePlacement';
+import { fixtureCeilingDrawingReference } from './fixtureCeilingDrawingReference';
 export interface EquipmentEntry { fixtureId:string; lines:string[]; mountNeedsReview?:boolean; }
 export interface EquipmentLine { fixtureId:string; text:string; bold:boolean; }
 const mm=(value:number|undefined)=>value!==undefined&&Number.isFinite(value)?String(Math.round(value*1000)):'未設定';
@@ -12,14 +12,15 @@ export function equipmentScheduleEntries(doc:FloorplanDocument):EquipmentEntry[]
     const level=doc.levels.find(l=>l.id===f.levelId);
     const mount=fixtureDrawingMount(f,doc.fixtures,doc.walls,doc.ceilings,level?.height??doc.project.ceilingHeight,doc.openings);
     const phase=f.phase==='demolish'?'撤去':f.phase==='existing'?'既存':'新設';
-    // Match the native 3D panel's full-cover host gate, including the authored level.
-    // Generic ceiling fixtures retain their existing reference-only label.
-    const exactPanel=mount.mode==='ceiling'&&isCeilingPanelFixture(f);
-    const ceilingElevation=exactPanel&&level?ceilingPanelHostElevation(f,level.height,doc.ceilings):null;
-    const ceilingReview=exactPanel&&ceilingElevation===null;
-    const ceilingText=ceilingReview?'天井設置: 要確認 / FL下端要確認':exactPanel&&ceilingElevation!==null
-      ?`天井設置 / FL+${Math.round((ceilingElevation-.04)*1000)}mm（参考下端）`:'天井設置';
-    const placement=mount.mode==='wall'?mount.wallText:mount.mode==='surface'?mount.surfaceText:mount.mode==='ceiling'?ceilingText:'床置き';
+    // Match the same direct-ceiling native gate and preserve old panel output.
+    // Suspect XFX identity or wrong authored mode cannot earn a numeric FL.
+    const ceiling=fixtureCeilingDrawingReference(f,level?.height??NaN,doc.ceilings);
+    const light=ceiling?.light??false;
+    const ceilingReview=!!ceiling&&!ceiling.valid;
+    const label=light?'天井直付':'天井設置';
+    const ceilingText=ceilingReview?`${label}: 要確認 / FL下端要確認`:ceiling?.baseMm!==null&&ceiling?.baseMm!==undefined
+      ?`${label} / FL+${ceiling.baseMm}mm（参考下端）`:'天井設置';
+    const placement=light?ceilingText:mount.mode==='wall'?mount.wallText:mount.mode==='surface'?mount.surfaceText:mount.mode==='ceiling'?ceilingText:'床置き';
     // Only unresolved authored host/support/height geometry is a review flag.
     // Never infer status from user-authored names or declare installation safe.
     const mountNeedsReview=(mount.mode==='wall'&&(!mount.validWallHost||mount.referenceBaseMm===null))
@@ -30,7 +31,7 @@ export function equipmentScheduleEntries(doc:FloorplanDocument):EquipmentEntry[]
       `メーカー: ${f.manufacturer??'未設定'} / 型番: ${f.model??'未設定'}`,
       `登録寸法 W${mm(f.width)} × D${mm(f.depth)} × H${mm(f.height)} mm`,
       `座標 X${num(f.x)}m Y${num(f.y)}m / 回転 ${num(f.rotation,3)}°`,
-      placement+(mount.mode==='wall'&&mount.hostSide!==null?` / 側 ${mount.hostSide===1?'+1':'-1'}`:''),
+      placement+(!light&&mount.mode==='wall'&&mount.hostSide!==null?` / 側 ${mount.hostSide===1?'+1':'-1'}`:''),
     ]};
   });
 }
