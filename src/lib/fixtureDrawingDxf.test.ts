@@ -224,3 +224,11 @@ it('FT-90SNJ native CAD full D626 and nominal D600, open1143 not drawn',()=>{
  expect(shapes(all,'equipment-reference-ft90-door','front')).toHaveLength(4);expect(extent(shapes(all,'equipment-reference-ft90-door','front')).w).toBe(570);expect(raw).toContain('FT90_OPEN_D_REFERENCE_MM=1143');expect(raw).toContain('FT90_OPEN_CLEARANCE=UNVERIFIED');expect(raw).toContain('FT90_TOP_SUPPORT=UNVERIFIED');
  expect(entities(buildEquipmentDrawingDxf(d,'legacy')).filter(e=>v(e,8)?.startsWith('EQ_REF_'))).toHaveLength(0);expect(JSON.stringify(d)).toBe(before);
 });
+
+it('METOD H80-5 exact 405 native outline with mandatory wall fixing and no modeled rail',()=>{
+ const f:Fixture={...bs2,id:'h80',name:'METOD H80-5',kind:'shelf',manufacturer:'IKEA',model:'METOD H80-5 open storage combination',assetPresetId:'ikea-metod-h80-5-open-drawers',shapeKey:'cabinet-open-three-drawers',width:.8,depth:.405,height:2.08,placementMode:'floor'};
+ const d=make([f,{...f,id:'legacy',assetPresetId:'ikea-kitchen-cabinet-h80',shapeKey:'shelf-open',model:'H80-5相当'}]),before=JSON.stringify(d),raw=buildEquipmentDrawingDxf(d,f.id),all=entities(raw);
+ expect(extent(all.filter(e=>layer(e,'EQ_ENV_FRONT')))).toEqual({x:0,y:0,w:800,h:2080});expect(extent(all.filter(e=>layer(e,'EQ_ENV_TOP'))).h).toBe(405);
+ expect(shapes(all,'equipment-reference-h80-drawer-front','front')).toHaveLength(12);expect(shapes(all,'equipment-reference-h80-shelf','front')).toHaveLength(12);expect(raw).toContain('H80_WALL_ANCHORING=REQUIRED');expect(raw).toContain('H80_ANCHORING_STATUS=UNVERIFIED');expect(raw).toContain('H80_RAIL_INCLUSIVE_D_REFERENCE_MM=415');expect(raw).not.toContain('BILLY_WALL_ANCHORING');
+ expect(entities(buildEquipmentDrawingDxf(d,'legacy')).filter(e=>v(e,8)?.startsWith('EQ_REF_'))).toHaveLength(0);expect(JSON.stringify(d)).toBe(before);
+});

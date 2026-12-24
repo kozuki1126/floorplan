@@ -1,0 +1,209 @@
+{
+  "assetId": "ikea-metod-h80-5-open-drawers",
+  "revision": "0.1.1",
+  "manufacturer": "IKEA",
+  "model": "METOD H80-5 open storage combination",
+  "shapeProposal": "cabinet-open-three-drawers",
+  "dimensionsMm": {
+    "width": 800,
+    "depth": 405,
+    "height": 2080
+  },
+  "frameMm": {
+    "width": 800,
+    "depthWithoutRail": 405,
+    "height": 2000,
+    "panelThickness": 18
+  },
+  "shelfBoardMm": {
+    "width": 763,
+    "depth": 390,
+    "thickness": 18
+  },
+  "drawerCounts": {
+    "medium": 2,
+    "high": 1
+  },
+  "mediumDrawerMm": [
+    764,
+    337,
+    144
+  ],
+  "highDrawerMm": [
+    764,
+    337,
+    212
+  ],
+  "mediumFrontMm": [
+    755,
+    14,
+    140
+  ],
+  "highFrontMm": [
+    755,
+    14,
+    214
+  ],
+  "footHeightMm": 80,
+  "wallFixingRequired": true,
+  "railOmitted": true,
+  "qaTargets": {
+    "lodTriangles": {
+      "near": 12000,
+      "mid": 3000,
+      "far": 500
+    }
+  },
+  "fidelity": {
+    "appearance": "Independent white H80-5 model with exact official set component dimensions where sourced; drawer/shelf placement and small details approximate. Fixed closed drawer position, open top storage.",
+    "limits": "No contents, no usable-load/assembly/structural/installation/safety qualification."
+  },
+  "placement": {
+    "mode": "floor",
+    "supportSurface": false
+  },
+  "sources": [
+    "https://www.ikea.com/jp/ja/rooms/kitchen/kitchen-storage-80-pub3515a770/",
+    "https://www.ikea.com/jp/ja/favourites/?items=70273290:1,00273284:1,10271114:2,00271100:1,40299871:2,60299865:1,30273032:1&listName=H80-5",
+    "https://www.ikea.com/jp/ja/p/metod-high-cabinet-white-70273290/",
+    "https://www.ikea.com/jp/ja/p/utrusta-shelf-white-00273284/",
+    "https://www.ikea.com/jp/ja/p/maximera-drawer-medium-white-10271114/",
+    "https://www.ikea.com/jp/ja/p/maximera-drawer-high-white-00271100/",
+    "https://www.ikea.com/jp/ja/p/utrusta-drawer-front-medium-white-40299871/",
+    "https://www.ikea.com/jp/ja/p/utrusta-drawer-front-high-white-60299865/",
+    "https://www.ikea.com/jp/ja/p/capita-leg-stainless-steel-30273032/",
+    "https://www.ikea.com/jp/ja/files/pdf/b2/f6/b2f63933/hfb07_metod_installation_guide_202601.pdf#page=3"
+  ],
+  "additionalArchiveProofs": {
+    "source-facts.json": "23eb9723c6d7f6894759ef81a708bbcff3eb87fc4998eb6042c829c26cedfd63",
+    "validation.json": "041ac7c3db0be3a449e706f40294ef3e5a1ba61fff7288978855621efcbb2e17",
+    "strict-validation.json": "b9239ef1312c66bf5cede3771475135fa96e17595bf0ca25f383cf56a4ae2fdc",
+    "geometry-validation.json": "d43ecb34f4ee9af0b90cbd1ee0381cdb3ebb426f11cda25d1ac65ff79629719b",
+    "outer-plane-overlap.json": "efb3740b70a9c014c544bf15904dda64496bf52d5fc5f92cba5f6bfa52f2403e",
+    "review-four.jpg": "bed1662194b6d8659acbfa13bc498902106a758f410d50a5999d790d75435ba7"
+  },
+  "presetManufacturer": "IKEA",
+  "catalogContract": {
+    "presetId": "ikea-metod-h80-5-open-drawers",
+    "kind": "shelf",
+    "category": "furniture",
+    "shapeKey": "cabinet-open-three-drawers",
+    "placementMode": "floor",
+    "exactModelEnvelopeRailExcludedMm": [
+      800,
+      405,
+      2080
+    ],
+    "railIncludedDepthReferenceMm": 415,
+    "mandatoryWallFixing": true,
+    "actualFixingCertified": false,
+    "railModeled": false,
+    "framePanelThicknessMm": 18,
+    "feetNominalMm": 80,
+    "fixedShelfCount": 1,
+    "adjustableShelfCount": 2,
+    "mediumDrawerCount": 2,
+    "highDrawerCount": 1,
+    "staticDrawerClosedPositions": true,
+    "ownSupport": false,
+    "upperSupport": false,
+    "legacyPresetId": "ikea-kitchen-cabinet-h80",
+    "legacyGenericUnchanged": true
+  },
+  "sourceArchive": {
+    "path": "assets/pilots/ikea-metod-h80-5-open-drawers-v0.1.1-candidate.zip",
+    "bytes": 392648,
+    "sha256": "cda61f6389c501fd766080acb765fa5fbfd3dc83d8285f87a9e407c065d1e0ac",
+    "revision": "0.1.1"
+  },
+  "runtimeEvidence": {
+    "snapshotIndexSha256": "db8874c53c3f31d008ec22149f140c41f293ec06e979ffffee40a8274a140db9",
+    "sourceManifestBeforeAfterSha256": "7bd25af62958eac5f8b1a73d2e64194e5ebaa18889206758df4fcb5a29ace7d4",
+    "suiteSummary": "132/2148/0, docs167/0",
+    "renderer": {
+      "environment": "VM SwiftShader software WebGL only, not hardware GPU or AAA",
+      "isolatedNative": 1,
+      "farTriangles": 424,
+      "farDraws": 3,
+      "farBytes": 24344,
+      "fullNative": 12,
+      "fullTriangles": 4332,
+      "fullDraws": 39,
+      "fullBytes": 283328,
+      "invalidNative": 0,
+      "rawChecks": "35/35 (15 isolated,16 full,4 invalid)",
+      "raw": "Near1784/4 and Far424/3 exact W800 D405 H2080, scale1; 27 shelf rays, 27 three empty drawer tray rays, 9 closed fronts, 9 open upper, four floor feet, no actual anchor/rail/model support, no light/texture/emission. Full12 allNear prior FT/BW/TRE/VEDBO/SSU exact protected data. Invalid old generic8draw H2081 approximate vs authored2080 retained; new D415/H2080.5/spoof each exact1 inert no light/emission. JSON unchanged.",
+      "isolatedGlb": {
+        "bytes": 842200,
+        "sha256": "d478e1c2198269a20ee14175b5a1ecb39248e319ee65389a2c16a6f1d4a5233f"
+      },
+      "fullGlb": {
+        "bytes": 8891512,
+        "sha256": "be0ed074d424037d38156ad310acd18a466375ad62f340ed7b549f07cf105e8a"
+      },
+      "invalidGlb": {
+        "bytes": 1324164,
+        "sha256": "cb4976b1c3af5fcde349afba9afa1e7234a46ecb8967cde88515be3252f85ec0"
+      },
+      "recordedIsoRecheck": "Actual rendered native1 GL0 and raw15/15 valid; original post-export harness leftover FT predicate KeyError importedAssetReferenceBodyDepthMm preserved. Corrected evaluator re-evaluated recorded receipt9/9, no rerender claim, no shared code change; original error retained.",
+      "limitations": "Fast white melamine blue-grey and weak interior shadow contrast/board thickness cues. Visual target not certified. Mandatory wall fixing, no installed anchoring, load or operational certification. Solo full candidate first-live1592.3ms observation only."
+    },
+    "uiSummary": "21/21 errors0, rail excluded D405 vs D415 reference, mandatory wall-fixing notice exact and edited, original old H80 generic unaffected, FL0–2080, D415 strict mismatch, no host/fixing inference or child/upper support, rear line not anchor, Undo/reload/320/390 and layer hide/restore",
+    "drawingSummary": "A3/1:20 native39 paths/60 references W800 D405 H2080, edited H2000 generic24/ref0 with mandatory warning retained, old generic24/ref0 no new warning, CAD6 R12 audit0/fix0/re-save dims exact, arch m audit0 CSV/A4/SVG, hidden and combined BILLY covered by SSR/test not claimed as hidden actual export, JSON exact",
+    "overlapSummary": "18/18 actual 1440/390/320, same-name H657.5/658 and W1200.5/1201 distinguished .1mm with accessible text; conditional FRBC model and existing ID/lock/retired, 6 row order/ordinary topmost, scroll/keyboard/pointer/min row70px/no horizontal overflow, drag/Undo and JSON cross exact",
+    "ledgerRenderer": "ISO1/full12/invalid0 raw35/35 with isolated recorded recheck of QA harness; mandatory anchoring unverified/rail omitted, no upper support",
+    "proofFiles": [
+      {
+        "path": "evidence/aaa-20261224-1935/h80-jis-crossformat-actual.zip",
+        "bytes": 162391,
+        "sha256": "c5aee8c254c26faaa984019c2fb4d01e1c24d11d441b7a96f03ca812dd52444e"
+      },
+      {
+        "path": "evidence/aaa-20261224-1935/h80-jis-native-pdf.zip",
+        "bytes": 411973,
+        "sha256": "4e2498d78d68988f13cf87e2b420d8a2dba23008ca02058d1032d6ae135d5e9f"
+      },
+      {
+        "path": "evidence/aaa-20261224-1935/h80-jis-a3-a4-pdf.zip",
+        "bytes": 378586,
+        "sha256": "9f18c0ff94e2b9f0385b8882f1146eb464c63e541db48b961a60a39f63ee4e07"
+      },
+      {
+        "path": "evidence/aaa-20261224-1935/h80-jis-legacy-pdf.zip",
+        "bytes": 290763,
+        "sha256": "305dd84957c2a31eda3a58a70dc515103720115183ae16a525de5eec2e10f20b"
+      },
+      {
+        "path": "evidence/aaa-20261224-1935/h80-jis-edited-pdf.zip",
+        "bytes": 315784,
+        "sha256": "4dfde66a94e323d3601be661e8842f691df1a838a540b79b5a409b46ff38983c"
+      },
+      {
+        "path": "evidence/aaa-20261224-1935/h80-ui-final-actual.zip",
+        "bytes": 1881584,
+        "sha256": "06fd9b8e36219351d1585c8271458e53d3f4ec7d683028fc1cba7d81d6999c32"
+      },
+      {
+        "path": "evidence/aaa-20261224-1935/overlap-dimension-row-merged-actual-compact.zip",
+        "bytes": 959141,
+        "sha256": "6adcd8a0a4a3b64f6dbc4b483388452a521c6b4aa7db44aed6e88d8ef056323e"
+      },
+      {
+        "path": "evidence/aaa-20261224-1935/h80-renderer-final-actual-compact.zip",
+        "bytes": 375353,
+        "sha256": "b5f5fbe779102211c3291434f4a746f6e797b56108b1699c2cb377c13a2c1031"
+      }
+    ],
+    "suiteLog": {
+      "path": "evidence/aaa-20261224-1935/full-suite-final.log",
+      "bytes": 520,
+      "sha256": "1388a9a10d05ca02f478f5a931fc5175d1fbb9d674a0a009b7d781bbbc5f6b70"
+    },
+    "firstSuiteHold": {
+      "path": "evidence/aaa-20261224-1935/full-suite-first-editor-symbol-HOLD.log",
+      "bytes": 1081,
+      "sha256": "66ebb7286d139345c3af4b59d84a05640f81857ed83c64eecb74a44c399900da"
+    }
+  },
+  "release": "not released"
+}

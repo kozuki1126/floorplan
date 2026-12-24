@@ -1,0 +1,27 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> floorplan@3.0.0 test
+> node scripts/check-doc-links.mjs && vitest run --maxWorkers=2
+
+Documentation links: 167 indexes checked, 0 broken.
+
+ RUN  v4.1.10 /tmp/floorplan-20261223/repo
+
+ ❯ src/components/Editor2D.test.tsx (81 tests | 1 failed) 2082ms
+   × H80 plan marks rear panel schematic only, not anchoring or rail, old generic unchanged 91ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/Editor2D.test.tsx > H80 plan marks rear panel schematic only, not anchoring or rail, old generic unchanged
+AssertionError: Target cannot be null or undefined.
+ ❯ src/components/Editor2D.test.tsx:1801:137
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 131 passed (132)
+      Tests  1 failed | 2147 passed (2148)
+   Start at  18:39:23
+   Duration  133.30s (transform 33.37s, setup 0ms, import 107.01s, tests 87.20s, environment 46ms)
+

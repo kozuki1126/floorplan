@@ -1608,3 +1608,14 @@ it('FT-90SNJ closed D626 versus D600 nominal and open reference across formats, 
  const svg=await (await svgBlob(d)).text();expect(svg).toContain('data-ft90-reference-status="valid"');expect(svg).toContain('data-ft90-reference-status="needs-review"');
  const raw=await dxfBlob(d).text();expect(raw).toContain('FT90_CLOSED_D_MM=626');expect(raw).toContain('FT90_OPEN_D_REFERENCE_MM=1143');expect(raw).toContain('FT90_OPEN_CLEARANCE=UNVERIFIED');expect(raw).toContain('FT90_TOP_SUPPORT=UNVERIFIED');expect(JSON.stringify(d)).toBe(before);
 });
+
+it('METOD H80-5 wall fixing required and rail depth reference crossformat, legacy untouched',async()=>{
+ const d=makeDocument(createDefaultProject('retail'),[],[],[]),level=d.levels[0]!;
+ const f:Fixture={id:'h80',name:'METOD H80-5',kind:'shelf',manufacturer:'IKEA',model:'METOD H80-5 open storage combination',assetPresetId:'ikea-metod-h80-5-open-drawers',shapeKey:'cabinet-open-three-drawers',levelId:level.id,x:1,y:1,width:.8,depth:.405,height:2.08,rotation:0,color:'#888',locked:false,placementMode:'floor'};
+ d.fixtures=[f,{...f,id:'edited',height:2,x:3},{...f,id:'legacy',assetPresetId:'ikea-kitchen-cabinet-h80',shapeKey:'shelf-open',model:'H80-5相当',x:5}];const before=JSON.stringify(d);const a=equipmentScheduleEntries(d);
+ expect(a[0]!.lines[5]).toContain('壁固定必須・未確認／本体D405・レール含D415資料のみ');expect(a[0]!.mountNeedsReview).toBe(true);expect(a[1]!.mountNeedsReview).toBe(true);expect(a[2]!.lines[5]).toBe('床置き');
+ const csv=(await fixturesCsvBlob(d).text()).replace(/^\uFEFF/,'').split('\r\n').map(l=>l.split(','));const i=(name:string)=>csv[0]!.indexOf(name);
+ expect(csv[1]![i('奥行(mm)')]).toBe('405');expect(csv[1]![i('XY位置基準')]).toContain('壁固定必須・未確認');expect(csv[2]![i('XY位置基準')]).toContain('壁固定必須・未確認');expect(csv[3]![i('XY位置基準')]).not.toContain('壁固定');
+ const svg=await (await svgBlob(d)).text();expect(svg).toContain('data-h80-reference-status="valid"');expect(svg).toContain('data-h80-reference-status="needs-review"');expect(svg).toContain('METOD H80-5: 壁固定必須・未確認');
+ const raw=await dxfBlob(d).text();expect(raw).toContain('H80_WALL_ANCHORING=REQUIRED');expect(raw).toContain('H80_ANCHORING_STATUS=UNVERIFIED');expect(raw).toContain('H80_RAIL_INCLUSIVE_D_REFERENCE_MM=415');expect(raw).toContain('METOD H80-5: WALL FIXING REQUIRED / ACTUAL FIXING UNVERIFIED');expect(JSON.stringify(d)).toBe(before);
+});

@@ -7,6 +7,7 @@ import { lateralShowcasePlanMarks } from '../lib/lateralShowcasePlanSymbol';
 import { tre3sPlanMarks } from '../lib/tre3sPlanSymbol';
 import { bw126PlanMarks } from '../lib/bw126PlanSymbol';
 import { ft90PlanMarks } from '../lib/ft90PlanSymbol';
+import { metodH80PlanMarks } from '../lib/metodH80PlanSymbol';
 import { vedboPlanMarks } from '../lib/vedboPlanSymbol';
 import { fosSinglePlanMarks } from '../lib/fosSinglePlanSymbol';
 import { frbcClosedPlanMarks } from '../lib/frbcClosedPlanSymbol';
@@ -3940,7 +3941,7 @@ export function Editor2D({
         {overlapCandidates.length === 0 ? <p role="status">図面上で重なる別の什器はありません。</p> :
           <ul>{overlapCandidates.map(({ fixture, relation }) => <li key={fixture.id}>
             <button type="button" data-overlap-candidate-id={fixture.id}
-              aria-label={`重なり候補を選択: ${fixture.name}（${fixture.id}）`}
+              aria-label={overlapFixtureAriaLabel(fixture)}
               onClick={() => {
                 closeOverlapPanel();
                 setRotationFixtureId(null);
@@ -3948,8 +3949,8 @@ export function Editor2D({
                 svgRef.current?.focus({ preventScroll: true });
               }}>
               <strong>{fixture.name}</strong>
-              <small>{overlapRelationLabel[relation]} · {Math.round(fixture.width * 1000)}×{Math.round(fixture.depth * 1000)}mm{fixture.locked ? ' · ロック中' : ''}{fixture.phase === 'demolish' ? ' · 撤去' : ''}</small>
-              <small>登録ID: {fixture.id}</small>
+              <small>{overlapRelationLabel[relation]} · <span data-role="overlap-fixture-dimensions">{formatOverlapFixtureDimensions(fixture)}</span>{fixture.locked ? ' · ロック中' : ''}{fixture.phase === 'demolish' ? ' · 撤去' : ''}</small>
+              <small>{overlapFixtureModelLabel(fixture)?`型番: ${overlapFixtureModelLabel(fixture)} · `:''}登録ID: {fixture.id}</small>
             </button>
           </li>)}</ul>}
       </div>}
@@ -4150,6 +4151,12 @@ function FixturePlanSymbol({ fixture, scale }: { fixture: Fixture; scale: number
       <rect data-role="fixture-fos-upper-shelves-reference" data-reference-kind="overlapping-projection-not-support-plane" data-reference-count="2" {...upper} strokeDasharray={`${3/scale} ${2/scale}`}/>
       {posts.map((post,i)=><rect key={i} data-role="fixture-fos-upright-reference" data-reference-kind="independent-static-approximation" {...post}/>)}
       <line data-role="fixture-fos-back-reference" data-reference-kind="independent-static-approximation" {...back}/>
+    </g>;
+  }
+  if(symbol==='cabinet-open-three-drawers'&&fixture.assetPresetId==='ikea-metod-h80-5-open-drawers'){
+    const {rearPanel}=metodH80PlanMarks(cx,cy,width,depth);
+    return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
+      <line data-role="fixture-h80-rear-panel-reference" data-reference-kind="independent-projection-not-anchor" strokeDasharray={`${width*2/800} ${width/800}`} {...rearPanel}/>
     </g>;
   }
   if (fixture.kind === 'shelf' || fixture.kind === 'rack' || symbol === 'shelf-open' || symbol === 'shelf-gondola' || symbol === 'shelf-glass') {
@@ -4638,6 +4645,20 @@ export function formatFixtureDimensionMm(value:number):string {
 }
 export function formatSelectedFixtureDimensions(fixture:Pick<Fixture,'width'|'depth'|'rotation'>):string {
   return `${formatFixtureDimensionMm(fixture.width)} × ${formatFixtureDimensionMm(fixture.depth)} mm · ${formatFixtureHeading(fixture.rotation)}°`;
+}
+
+/** Overlap rows identify authored dimensions only; unknown height is never inferred. */
+export function formatOverlapFixtureDimensions(fixture:Pick<Fixture,'width'|'depth'|'height'>):string {
+  return `W${formatFixtureDimensionMm(fixture.width)} × D${formatFixtureDimensionMm(fixture.depth)} × H${formatFixtureDimensionMm(fixture.height??NaN)} mm`;
+}
+export function overlapFixtureModelLabel(fixture:Pick<Fixture,'name'|'model'>):string|null {
+  const model=fixture.model?.trim();
+  return model&&!fixture.name.includes(model)?model:null;
+}
+export function overlapFixtureAriaLabel(fixture:Pick<Fixture,'id'|'name'|'width'|'depth'|'height'|'model'>):string {
+  const height=typeof fixture.height==='number'&&Number.isFinite(fixture.height)&&fixture.height>0?`高さ${formatFixtureDimensionMm(fixture.height)}mm`:'高さ未確認';
+  const model=overlapFixtureModelLabel(fixture);
+  return `重なり候補を選択: ${fixture.name}（${fixture.id}）、幅${formatFixtureDimensionMm(fixture.width)}mm、奥行${formatFixtureDimensionMm(fixture.depth)}mm、${height}${model?`、型番${model}`:''}`;
 }
 
 

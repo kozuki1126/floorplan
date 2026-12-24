@@ -391,6 +391,7 @@ export type FixtureShapeKey =
   | 'hot-storage-glass-double-closed'
   | 'showcase-glass'
   | 'shelf-open'
+  | 'cabinet-open-three-drawers'
   | 'bookcase-six-bay-anchoring-reference'
   | 'shelf-gondola'
   | 'gondola-single-two-shelves'

@@ -219,3 +219,10 @@ it('FT-90SNJ full D626 native 42 paths, D600 body and right closed door',()=>{
  const split=splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,f.id));expect(split.labels.map(v=>v.text)).toEqual(['W 900','H 800','D 626']);expect(split.shapes.filter(x=>x.kind==='rect'&&x.strokeWidth===.45).map(x=>[x.w,x.h])).toEqual([[45,31.3],[45,40],[31.3,40]]);
  expect(split.shapes).toHaveLength(42);expect(split.shapes.filter(x=>x.dash.join(',')==='0.5,1')).toHaveLength(2);expect(splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,'legacy')).shapes).toHaveLength(24);
 });
+
+it('METOD H80-5 39 native paths and exact 405 uninstalled depth, legacy no reference',()=>{
+ const f:Fixture={...fixture,id:'h80',name:'METOD H80-5',kind:'shelf',manufacturer:'IKEA',model:'METOD H80-5 open storage combination',assetPresetId:'ikea-metod-h80-5-open-drawers',shapeKey:'cabinet-open-three-drawers',width:.8,depth:.405,height:2.08,placementMode:'floor'};
+ const d=makeDocument(createDefaultProject('retail'),[],[f,{...f,id:'legacy',assetPresetId:'ikea-kitchen-cabinet-h80',shapeKey:'shelf-open',model:'H80-5相当'}],[]);
+ const split=splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,f.id));expect(split.labels.map(v=>v.text)).toEqual(['W 800','H 2080','D 405']);expect(split.shapes.filter(x=>x.kind==='rect'&&x.strokeWidth===.45).map(x=>[x.w,x.h])).toEqual([[40,20.25],[40,104],[20.25,104]]);
+ expect(split.shapes).toHaveLength(39);expect(splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,'legacy')).shapes).toHaveLength(24);
+});

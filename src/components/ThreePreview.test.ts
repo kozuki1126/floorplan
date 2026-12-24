@@ -9616,3 +9616,47 @@ describe('FT-90SNJ exact one-door left-unit handle626 floor native admission',()
   const old:Fixture={...fixture,assetPresetId:'hoshizaki-table-freezer-900',shapeKey:'fridge-counter',manufacturer:'ホシザキ',model:'FT-90SNJ',height:.8};expect(fastBuiltinFixtureImportRequests([old],[type()],[near()],'active')).toHaveLength(0);
  });
 });
+
+describe('H80-5 exact open shelves three empty drawers floor native admission',()=>{
+ const preset='ikea-metod-h80-5-open-drawers',project=createDefaultProject('retail'),levels:Level[]=[{id:'active',name:'Upper',elevation:4,height:3.2,locked:false}];
+ const fixture:Fixture={...createFixture('shelf',1,1,'active'),id:'h80',name:'h80',x:1,y:1,width:.8,depth:.405,height:2.08,rotation:0,placementMode:'floor',assetPresetId:preset,shapeKey:'cabinet-open-three-drawers',manufacturer:'IKEA',model:'METOD H80-5 open storage combination',fixtureTypeId:'h80-type'};
+ const near=()=>builtinAssetForPreset(preset,'near','0.1.1')!;
+ const type=():FixtureTypeDefinition=>({id:'h80-type',name:'METOD H80-5 open storage',width:.8,depth:.405,height:2.08,assetModelId:near().id,frontClearance:0,sideClearance:0,utilities:[]});
+ const bad:Partial<Fixture>[]=[{assetPresetId:'ikea-kitchen-cabinet-h80'},{shapeKey:'shelf-open'},{manufacturer:'other'},{model:'spoof'},{kind:'custom'},{height:2.0805},{depth:.400},{width:.801},{placementMode:undefined},{placementMode:'surface'},{supportFixtureId:'fake'},{hostWallId:'fake'},{hostWallSide:1},{phase:'demolish'},{levelId:'other'}];
+ it('open upper shelves and three accessible empty trays with fixed front',()=>{
+  expect(fastBuiltinFixtureImportRequests([fixture],[type()],[near()],'active')[0]?.asset?.storageKey).toBe(builtinAssetForPreset(preset,'far','0.1.1')?.storageKey);
+  for(const patch of bad)expect(fastBuiltinFixtureImportRequests([{...fixture,...patch}],[type()],[near()],'active')).toEqual([]);
+  const batch=createFastFixtureBatch([fixture],project),mesh=batch.getObjectByName('Fixture_FastBatch_Bodies_cabinet-open-three-drawers') as THREE.InstancedMesh;
+  expect(mesh.count).toBe(1);for(let i=0;i<3;i++){expect(mesh.geometry.boundingBox!.min.getComponent(i)).toBeCloseTo(-.5,5);expect(mesh.geometry.boundingBox!.max.getComponent(i)).toBeCloseTo(.5,5);}
+  const local=new THREE.Mesh(mesh.geometry,new THREE.MeshBasicMaterial({side:THREE.DoubleSide}));local.updateMatrixWorld(true);
+  const down=(x:number,y:number,z:number)=>new THREE.Raycaster(new THREE.Vector3(x/800,y/2080-.5,z/405),new THREE.Vector3(0,-1,0)).intersectObject(local)[0];
+  for(const [y,expected]of [[200,112],[590,483],[890,783],[1250,1120],[1570,1465],[1950,1810]])expect((down(0,y,0).point.y+.5)*2080).toBeCloseTo(expected,3);
+  const front=(y:number)=>new THREE.Raycaster(new THREE.Vector3(0,y/2080-.5,-1),new THREE.Vector3(0,0,1)).intersectObject(local)[0].point.z*405;
+  expect(front(200)).toBeCloseTo(-200.5,3);expect(front(670)).toBeCloseTo(199.5,3);expect(front(1400)).toBeCloseTo(199.5,3);
+  local.material.dispose();disposeTree(batch);
+ });
+ it('authenticates exact Near four and Far three opaque static roles and dimensions; retained invalid rejects',async()=>{
+  for(const [lod,tri,bytes,sha]of [['near',1784,67276,'8535ecbf0b333b1c9fa3008d052609be37cd9b92f911788613e42c489a1286ae'],['far',424,24344,'fddb277631b952bc90b7a71db3cac0d893b79a71776c963fb30c6a4cedbac672']]as const){
+   const asset=builtinAssetForPreset(preset,lod,'0.1.1')!,buf=await(await getBuiltinAssetBlob(asset.storageKey))!.arrayBuffer();expect(buf.byteLength).toBe(bytes);expect((await authenticateVerifiedNativeAsset(buf))?.sha256).toBe(sha);
+   const source=await parseImportedGltfBuffer(buf);
+   for(const patch of bad)expect(()=>createImportedFixtureRoot(source,{...fixture,...patch},type(),asset,project,levels,[{...fixture,...patch}],[])).toThrow('METOD H80-5');
+   const imported=createImportedFixtureRoot(source,fixture,type(),asset,project,levels,[fixture],[]);
+   expect(imported.userData).toMatchObject({importedAssetDimensionScope:'nominal-body-rail-omitted',importedAssetReferenceInstalledDepthMm:415,importedAssetWallFixingRequired:true,importedAssetRailOmitted:true,importedAssetReferenceFootHeightMm:80,importedAssetReferenceUpperShelfCount:3,importedAssetReferenceDrawerCounts:{medium:2,high:1},importedAssetDrawerState:'closed-position-empty-open-bin',importedAssetSupportSurfaceStatus:'excluded-reference-only',importedAssetSupportLoadStatus:'unverified',importedAssetWorldBaseElevationMm:4000,importedAssetUniformScaleMicrounits:1000000,importedAssetRenderedTriangleCount:tri,importedAssetFittedSizeMm:{width:800,depth:405,height:2080}});
+   const world=new THREE.Box3().setFromObject(imported);expect(world.min.y).toBeCloseTo(4,6);expect(world.max.y).toBeCloseTo(6.08,6);
+   const meshes:THREE.Mesh[]=[];imported.traverse(o=>{expect(o).not.toBeInstanceOf(THREE.Light);if(o instanceof THREE.Mesh)meshes.push(o);});expect(meshes).toHaveLength(lod==='near'?4:3);
+   if(lod==='far'){const m=meshes[0].material as THREE.MeshStandardMaterial;m.emissive.setRGB(.1,.1,.1);expect(()=>prepareFastBuiltinPreview(imported)).toThrow('H80 exact opaque');m.emissive.setRGB(0,0,0);prepareFastBuiltinPreview(imported);expect(imported.userData).toMatchObject({fastBuiltinDraws:3,fastBuiltinRenderTriangles:424,fastBuiltinTransparentMeshes:0});for(const x of meshes){expect(x.material).toBeInstanceOf(THREE.MeshLambertMaterial);expect((x.material as THREE.MeshLambertMaterial).emissive.getHex()).toBe(0);}}
+   else{const modelRoot=new THREE.Group(),level=levelRoot('active',4),proxy=new THREE.Group();proxy.name='Fixture_Proxy_h80';proxy.userData={selectableType:'fixture',selectableId:fixture.id};proxy.add(new THREE.Mesh(new THREE.BoxGeometry(.8,2.08,.405),new THREE.MeshBasicMaterial()));level.add(proxy);modelRoot.add(level,imported);
+    const moved={...fixture,x:1.5,rotation:30};expect(updateRetainedFixtureTransforms(modelRoot,[moved],project,levels,[])).toBe(true);expect(imported.rotation.y).toBeCloseTo(-Math.PI/6,6);
+    for(const patch of [{depth:.5},{model:'spoof'},{placementMode:'surface' as const},{supportFixtureId:'fake'}])expect(updateRetainedFixtureTransforms(modelRoot,[{...moved,...patch}],project,levels,[])).toBe(false);modelRoot.remove(imported);disposeTree(modelRoot);}
+   disposeTree(imported);disposeTree(source);
+  }
+ });
+ it('invalid dedicated H80 exact inert box, old generic remains native denied',()=>{
+  const policy=deriveRenderingPolicy({intent:'viewing',viewSettings:{...DEFAULT_VIEW_SETTINGS,template:'work',showShadows:false},fixtureCount:1,requestedLod:'detailed'});
+  for(const value of [{...fixture,height:2.0805},{...fixture,depth:.5},{...fixture,model:'spoof'},{...fixture,assetPresetId:'other'},{...fixture,placementMode:'surface' as const}]){
+   const model=new THREE.Group(),helper=new THREE.Group();buildStackedStoreModel(model,helper,project,levels,'active',[],[value],[],[],[],[],DEFAULT_MATERIALS,policy.effectiveViewSettings,'detailed',1,()=>new THREE.MeshStandardMaterial({color:'#fff'}),policy);
+   const check=(root:THREE.Group)=>{const node=root.getObjectByName('Fixture_h80')!;const meshes:THREE.Mesh[]=[];node.traverse(o=>{expect(o).not.toBeInstanceOf(THREE.Light);if(o instanceof THREE.Mesh)meshes.push(o);});expect(meshes).toHaveLength(1);expect((meshes[0].material as THREE.MeshStandardMaterial).emissive.getHex()).toBe(0);const size=new THREE.Box3().setFromObject(node).getSize(new THREE.Vector3());expect(size.x).toBeCloseTo(value.width,6);expect(size.y).toBeCloseTo(value.height!,6);expect(size.z).toBeCloseTo(value.depth,6);};check(model);const staged=createGlbExportStaging(model,createLevelPresentationState());check(staged.root);staged.dispose();disposeTree(model);disposeTree(helper);
+  }
+  const old:Fixture={...fixture,assetPresetId:'ikea-kitchen-cabinet-h80',shapeKey:'shelf-open',manufacturer:'IKEA',model:'H80-5相当',height:2.08};expect(fastBuiltinFixtureImportRequests([old],[type()],[near()],'active')).toHaveLength(0);
+ });
+});

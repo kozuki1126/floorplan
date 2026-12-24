@@ -329,3 +329,15 @@ it('FT-90SNJ closed static handle626 and open1143 source only, no support certif
   const c=parseSvg(buildEquipmentDrawingSvg(doc([control]),f.id));expect(metadata(c).reference).toBeNull();expect(find(c,'equipment-reference-lines')).toHaveLength(0);
  }
 });
+
+it('METOD H80-5 exact BOM with rail omitted and mandatory wall fixing even edited, no old generic migration',()=>{
+ const f:Fixture={...bs2,id:'h80',name:'METOD H80-5',kind:'shelf',manufacturer:'IKEA',model:'METOD H80-5 open storage combination',assetPresetId:'ikea-metod-h80-5-open-drawers',shapeKey:'cabinet-open-three-drawers',placementMode:'floor',width:.8,depth:.405,height:2.08,phase:'new'};
+ const d=doc([f]),before=JSON.stringify(d),root=parseSvg(buildEquipmentDrawingSvg(d,f.id)),m=metadata(root);
+ expect(m.scaleDenominator).toBe(20);expect(m.registeredDimensionsMm).toEqual({width:800,depth:405,height:2080});expect(m.manufacturerNominalDetailsMm.frameMm).toEqual({width:800,depth:405,height:2000,thickness:18});expect(m.manufacturerNominalDetailsMm.railInclusiveDepthReferenceMm).toBe(415);expect(m.manufacturerNominalDetailsMm.drawerMediumCount).toBe(2);expect(m.manufacturerNominalDetailsMm.drawerHighCount).toBe(1);expect(m.wallAnchoringRequired).toBe(true);expect(m.actualAnchoringStatus).toBe('unverified');expect(m.h80RailIncluded).toBe(false);expect(m.topSupport).toBe(false);expect(m.reference.nearSha256).toMatch(/^8535ecbf/);
+ expect(find(root,'equipment-reference-h80-shelf')).toHaveLength(3);expect(find(root,'equipment-reference-h80-drawer-front')).toHaveLength(3);expect(find(root,'equipment-reference-h80-foot')).toHaveLength(4);expect(JSON.stringify(d)).toBe(before);
+ const legacy={...f,assetPresetId:'ikea-kitchen-cabinet-h80',shapeKey:'shelf-open' as const,model:'H80-5相当'};
+ expect(metadata(parseSvg(buildEquipmentDrawingSvg(doc([legacy]),f.id))).wallAnchoringRequired).toBeUndefined();
+ for(const control of [{...f,height:2},{...f,placementMode:'wall' as const},{...f,fixtureTypeId:'unknown'}]){
+  const c=parseSvg(buildEquipmentDrawingSvg(doc([control]),f.id));expect(metadata(c).reference).toBeNull();expect(metadata(c).wallAnchoringRequired).toBe(true);expect(find(c,'equipment-reference-lines')).toHaveLength(0);
+ }
+});

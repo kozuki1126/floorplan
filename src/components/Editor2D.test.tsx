@@ -28,6 +28,9 @@ import {
   fitRenderedExtents2D,
   formatFixtureDimensionMm,
   formatSelectedFixtureDimensions,
+  formatOverlapFixtureDimensions,
+  overlapFixtureModelLabel,
+  overlapFixtureAriaLabel,
   viewportTransform2D,
   renderedFitCommitGate2D,
   fixtureRotationGuideRadius,
@@ -1791,4 +1794,30 @@ describe('Selected fixture exact dimension labels',()=>{
    expect(markup).toContain('実前面突出未確認');
   }
  });
+});
+
+it('H80 plan marks rear panel schematic only, not anchoring or rail, old generic unchanged',()=>{
+ const f:Fixture={...createFixture('shelf',2,3),id:'h80',assetPresetId:'ikea-metod-h80-5-open-drawers',shapeKey:'cabinet-open-three-drawers',width:.8,depth:.405,height:2.08,x:2,y:3,rotation:30,placementMode:'floor'};
+ const markup=renderEditor(false,{fixtures:[f],initialScale:150});expect(markup.match(/data-role="fixture-h80-rear-panel-reference"/g)).toHaveLength(1);expect(markup).toContain('independent-projection-not-anchor');
+ const old={...f,assetPresetId:'ikea-kitchen-cabinet-h80',shapeKey:'shelf-open' as const};expect(renderEditor(false,{fixtures:[old],initialScale:150})).not.toContain('fixture-h80-rear-panel-reference');
+});
+
+describe('Overlap candidate row identification',()=>{
+  const a={id:'qa-old',name:'同じ表示名',width:.237,depth:.2,height:.658,model:'legacy'};
+  const b={...a,id:'qa-new',height:.6575,model:'SS-U1'};
+  it('keeps sub-millimeter height and width distinct, with explicit unknown height',()=>{
+    expect(formatOverlapFixtureDimensions(a)).toBe('W237 × D200 × H658 mm');
+    expect(formatOverlapFixtureDimensions(b)).toBe('W237 × D200 × H657.5 mm');
+    expect(formatOverlapFixtureDimensions({...b,width:1.2005,height:undefined})).toBe('W1200.5 × D200 × H— mm');
+    expect(formatOverlapFixtureDimensions({...b,height:NaN})).toBe('W237 × D200 × H— mm');
+    expect(overlapFixtureAriaLabel(b)).toBe('重なり候補を選択: 同じ表示名（qa-new）、幅237mm、奥行200mm、高さ657.5mm、型番SS-U1');
+    expect(overlapFixtureAriaLabel({...b,height:undefined})).toContain('高さ未確認');
+  });
+  it('includes a model only if present and not already in the visible name',()=>{
+    expect(overlapFixtureModelLabel(b)).toBe('SS-U1');
+    expect(overlapFixtureModelLabel({...b,model:'  '})).toBeNull();
+    expect(overlapFixtureModelLabel({...b,name:'SS-U1 terminal'})).toBeNull();
+    expect(overlapFixtureModelLabel({...b,model:undefined})).toBeNull();
+    expect(overlapFixtureAriaLabel({...b,name:'SS-U1 terminal'})).not.toContain('型番SS-U1');
+  });
 });
