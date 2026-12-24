@@ -229,3 +229,10 @@ it('QT30H geometric support remains distinct from exact fixed18 model conditions
  for(const change of [{kind:'counter' as const},{manufacturer:'other'},{model:'other'},{shapeKey:'pos-flat' as const}])expect(inspectFixtureModelReference({...supported,...change},base)).toMatchObject({referenceConditionsMatch:false,shapeStatus:'mismatch'});
 });
 
+
+it('BILLY exact dedicated same-ID candidate and historic generic both keep mandatory anchoring caveat',()=>{
+ const {f,state}=setup('ikea-billy-80-202');const exact=inspectFixtureModelReference(f,state)!;
+ expect(exact).toMatchObject({referenceConditionsMatch:true,dimensionStatus:'exact',shapeStatus:'matched',anchoringRequired:true});expect(exact.referenceNote).toContain('壁への固定必須');expect(summarizeFixtureModelReference(exact).showReferenceNote).toBe(true);
+ for(const old of [{...f,shapeKey:'shelf-open' as const,model:'BILLY 80×28×202'},{...f,shapeKey:undefined,model:undefined}]){const status=inspectFixtureModelReference(old,{...state,fixtures:[support,old]})!;expect(status).toMatchObject({referenceConditionsMatch:false,shapeStatus:'legacy',anchoringRequired:true});expect(status.referenceNote).toContain('壁への固定必須');expect(summarizeFixtureModelReference(status).showReferenceNote).toBe(true);}
+ expect(inspectFixtureModelReference({...f,width:.8005},state)).toMatchObject({referenceConditionsMatch:false,dimensionStatus:'mismatch',anchoringRequired:true});
+});

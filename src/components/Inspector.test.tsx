@@ -147,3 +147,7 @@ it('MGTX nominal body and fixed backguard candidate never claims actual knob pro
  const old=catalogModelAvailability('toshibatec-qt30h-12'),exact=catalogModelAvailability('toshibatec-qt30h-12-black-18deg');
  expect(old.label).toContain('旧型番参照');expect(exact.label).toContain('18°固定・要支持面・消灯');expect(exact.detail).toContain('295×265×142mm');expect(exact.detail).toContain('4:3近似');expect(exact.detail).toContain('施工は未認証');
  });
+
+it('BILLY catalog mandatory wall anchoring warning does not certify attachment',()=>{
+ const ref=catalogModelAvailability('ikea-billy-80-202');expect(ref.label).toContain('壁固定必須');expect(ref.detail).toContain('固定状態');expect(ref.detail).toContain('施工安全は未確認');expect(ref.detail).toContain('自動変更しません');
+});

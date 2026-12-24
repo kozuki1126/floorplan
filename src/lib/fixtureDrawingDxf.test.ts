@@ -135,3 +135,12 @@ it('QT30H CAD native model-mm fixed18° exterior, legacy no reference, exact env
  expect(shapes(all,'equipment-reference-qt30h-inactive-screen','top')).toHaveLength(4);expect(shapes(all,'equipment-reference-qt30h-sloped-display','right')).toHaveLength(2);
  expect(entities(buildEquipmentDrawingDxf(d,'legacy')).filter(e=>v(e,8)?.startsWith('EQ_REF_'))).toHaveLength(0);expect(JSON.stringify(d)).toBe(before);
 });
+
+it('BILLY true model-mm 800×280×2020 and mandatory wall anchoring warning for same-ID legacy, no anchor hardware',()=>{
+ const f:Fixture={...bs2,id:'billy',name:'BILLY',kind:'shelf',manufacturer:'IKEA',model:'BILLY 005.220.47 / white',assetPresetId:'ikea-billy-80-202',shapeKey:'bookcase-six-bay-anchoring-reference' as Fixture['shapeKey'],width:.8,depth:.28,height:2.02,placementMode:'floor'};
+ const d=make([f,{...f,id:'legacy',shapeKey:'shelf-open',model:'BILLY 80×28×202'}]),raw=buildEquipmentDrawingDxf(d,f.id),all=entities(raw);
+ expect(extent(all.filter(e=>layer(e,'EQ_ENV_FRONT')))).toEqual({x:0,y:0,w:800,h:2020});expect(extent(all.filter(e=>layer(e,'EQ_ENV_TOP'))).h).toBe(280);
+ expect(shapes(all,'equipment-reference-billy-fixed-shelf','front')).toHaveLength(4);expect(shapes(all,'equipment-reference-billy-adjustable-shelf','front')).toHaveLength(16);
+ for(const src of [raw,buildEquipmentDrawingDxf(d,'legacy')]){expect(src).toContain('BILLY_WALL_ANCHORING=REQUIRED');expect(src).toContain('BILLY_ANCHORING_STATUS=UNVERIFIED');expect(src).toContain('WALL ANCHORING REQUIRED BY MAKER');}
+ expect(entities(buildEquipmentDrawingDxf(d,'legacy')).filter(e=>v(e,8)?.startsWith('EQ_REF_'))).toHaveLength(0);
+});

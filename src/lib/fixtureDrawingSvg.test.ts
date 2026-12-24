@@ -214,3 +214,15 @@ it('QT30H fixed 18° static nominal 295×265×142 with 1:5 independent aperture 
   const raw=doc();raw.fixtures=[control];const c=parseSvg(buildEquipmentDrawingSvg(raw,f.id));expect(find(c,'equipment-reference-lines')).toHaveLength(0);expect(metadata(c).reference).toBeNull();
  }
 });
+
+it('BILLY exact 800×280×2020 at 1:20 six bays, authored shelf position and compatible separate shelf facts; legacy warning only',()=>{
+ const f:Fixture={...bs2,id:'billy',name:'BILLY',kind:'shelf',manufacturer:'IKEA',model:'BILLY 005.220.47 / white',assetPresetId:'ikea-billy-80-202',shapeKey:'bookcase-six-bay-anchoring-reference' as Fixture['shapeKey'],placementMode:'floor',width:.8,depth:.28,height:2.02,phase:'new'};
+ const d=doc([f]),before=JSON.stringify(d),root=parseSvg(buildEquipmentDrawingSvg(d,f.id)),m=metadata(root);
+ expect(m.scaleDenominator).toBe(20);expect(m.registeredDimensionsMm).toEqual({width:800,depth:280,height:2020});expect(m.wallAnchoringRequired).toBe(true);expect(m.actualAnchoringStatus).toBe('unverified');
+ expect(m.manufacturerNominalDetailsMm.compatibleShelfReferenceMm).toEqual({width:760,depth:260,thickness:20});expect(m.manufacturerNominalDetailsMm.compatibleShelfIsNotIncludedPartMeasurement).toBe(true);
+ expect(m.reference.nearSha256).toMatch(/^67f8b228/);expect(m.reference.modelReferenceMm.shelfTopReferenceMm).toEqual([420,740,1060,1380,1700]);expect(m.reference.modelReferenceMm.bayCount).toBe(6);
+ expect(find(root,'equipment-reference-billy-fixed-shelf')).toHaveLength(1);expect(find(root,'equipment-reference-billy-adjustable-shelf')).toHaveLength(4);expect(JSON.stringify(d)).toBe(before);
+ for(const control of [{...f,shapeKey:'shelf-open' as Fixture['shapeKey'],model:'BILLY 80×28×202'},{...f,width:.81},{...f,placementMode:'wall' as const},{...f,fixtureTypeId:'unknown'}]){
+  const raw=doc();raw.fixtures=[control];const c=parseSvg(buildEquipmentDrawingSvg(raw,f.id));expect(find(c,'equipment-reference-lines')).toHaveLength(0);expect(metadata(c).reference).toBeNull();expect(metadata(c).wallAnchoringRequired).toBe(true);expect(find(c,'equipment-billy-anchoring-warning')).toHaveLength(1);
+ }
+});

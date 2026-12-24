@@ -9032,3 +9032,57 @@ describe('QT-30H exact fixed 18-degree static surface native admission',()=>{
   disposeTree(model);disposeTree(helper);
  });
 });
+
+describe('BILLY exact same-ID dedicated six-bay anchoring reference',()=>{
+ const preset='ikea-billy-80-202',project=createDefaultProject('retail'),levels:Level[]=[{id:'active',name:'Ground',elevation:0,height:3.2,locked:false}];
+ const fixture:Fixture={...createFixture('shelf',1,1,'active'),id:'billy',name:'billy',x:1,y:1,width:.8,depth:.28,height:2.02,rotation:0,placementMode:'floor',assetPresetId:preset,shapeKey:'bookcase-six-bay-anchoring-reference',manufacturer:'IKEA',model:'BILLY 005.220.47 / white',fixtureTypeId:'type-billy'};
+ const near=()=>builtinAssetForPreset(preset,'near','0.1.1')!;
+ const type=():FixtureTypeDefinition=>({id:'type-billy',name:'BILLY required anchoring reference',width:.8,depth:.28,height:2.02,assetModelId:near().id,frontClearance:0,sideClearance:0,utilities:[]});
+ const bad:Partial<Fixture>[]=[{assetPresetId:'other'},{shapeKey:'shelf-open'},{shapeKey:undefined},{manufacturer:'other'},{model:'BILLY'},{kind:'custom'},{depth:.2805},{height:2.021},{placementMode:'wall'},{placementMode:undefined},{supportFixtureId:'fake'},{hostWallId:'fake'},{hostWallSide:1},{phase:'demolish'},{levelId:'other'}];
+ it('admits only explicit new dedicated model; six true empty bays and beam/shelf geometry exact',()=>{
+  expect(fastBuiltinFixtureImportRequests([fixture],[type()],[near()],'active')[0]?.asset?.storageKey).toBe(builtinAssetForPreset(preset,'far','0.1.1')?.storageKey);
+  for(const patch of bad)expect(fastBuiltinFixtureImportRequests([{...fixture,...patch}],[type()],[near()],'active')).toEqual([]);
+  for(const patch of [{shapeKey:'shelf-open' as const},{shapeKey:undefined},{model:'BILLY'}])expect(fixtureImportRequestsForLod('detailed',[{...fixture,...patch}],[type()],[near()])).toEqual([]);
+  const batch=createFastFixtureBatch([fixture],project),mesh=batch.getObjectByName('Fixture_FastBatch_Bodies_bookcase-six-bay-anchoring-reference') as THREE.InstancedMesh;
+  expect(mesh.count).toBe(1);for(let i=0;i<3;i++){expect(mesh.geometry.boundingBox!.min.getComponent(i)).toBeCloseTo(-.5,5);expect(mesh.geometry.boundingBox!.max.getComponent(i)).toBeCloseTo(.5,5);}
+  const local=new THREE.Mesh(mesh.geometry,new THREE.MeshBasicMaterial({side:THREE.DoubleSide}));local.updateMatrixWorld(true);
+  for(const y of [250,570,890,1210,1530,1850]){const hit=new THREE.Raycaster(new THREE.Vector3(0,y/2020-.5,-1),new THREE.Vector3(0,0,1)).intersectObject(local)[0];expect(hit.point.z).toBeCloseTo(130/280,5);}
+  const old=createFastFixtureBatch([{...fixture,shapeKey:'shelf-open',model:'BILLY'}],project);expect(old.getObjectByName('Fixture_FastBatch_Bodies_bookcase-six-bay-anchoring-reference')).toBeUndefined();
+  local.material.dispose();disposeTree(batch);disposeTree(old);
+ });
+ it('authenticates Near/Far original exact material roles and rejects legacy/stale retained transforms',async()=>{
+  for(const [lod,tri,bytes,sha]of [['near',2100,99820,'67f8b22806f2d2907e3d4c1c7594a4f14dfc5025f8c5f6adc9d20cb68cf8abf0'],['far',132,12088,'5fe2d149ce854fa0962494366b3725007ff5005a4e4f09e5a0e7fccf2e8ff1c1']]as const){
+   const asset=builtinAssetForPreset(preset,lod,'0.1.1')!,buf=await(await getBuiltinAssetBlob(asset.storageKey))!.arrayBuffer();expect(buf.byteLength).toBe(bytes);expect((await authenticateVerifiedNativeAsset(buf))?.sha256).toBe(sha);
+   const source=await parseImportedGltfBuffer(buf);
+   for(const patch of bad)expect(()=>createImportedFixtureRoot(source,{...fixture,...patch},type(),asset,project,levels,[{...fixture,...patch}],[])).toThrow('BILLY');
+   const imported=createImportedFixtureRoot(source,fixture,type(),asset,project,levels,[fixture],[]);
+   expect(imported.userData).toMatchObject({importedAssetVerifiedPresetId:preset,importedAssetWallAnchoringRequired:true,importedAssetWallAnchoringStatus:'unverified',importedAssetInstallationStatus:'unverified',importedAssetSupportLoadStatus:'unverified',importedAssetDisplayState:'empty-six-bay',importedAssetFittedSizeMm:{width:800,depth:280,height:2020},importedAssetUniformScaleMicrounits:1000000,importedAssetRenderedTriangleCount:tri});
+   const meshes:THREE.Mesh[]=[];imported.traverse(o=>{expect(o).not.toBeInstanceOf(THREE.Light);if(o instanceof THREE.Mesh)meshes.push(o);});expect(meshes).toHaveLength(lod==='near'?3:2);
+   for(const m of meshes){expect(m.material).toBeInstanceOf(THREE.MeshStandardMaterial);expect((m.material as THREE.MeshStandardMaterial).emissive.getHex()).toBe(0);expect(m.geometry.getAttribute('color')).toBeUndefined();}
+   if(lod==='far'){
+    const mat=meshes[0].material as THREE.MeshStandardMaterial;const original=mat.color.clone();mat.color.setRGB(.1,.1,.1);expect(()=>prepareFastBuiltinPreview(imported)).toThrow('BILLY exact opaque nonemissive material');mat.color.copy(original);
+    prepareFastBuiltinPreview(imported);expect(imported.userData).toMatchObject({fastBuiltinDraws:2,fastBuiltinRenderTriangles:132,fastBuiltinTransparentMeshes:0});
+    for(const m of meshes){expect(m.material).toBeInstanceOf(THREE.MeshLambertMaterial);expect((m.material as THREE.MeshLambertMaterial).emissive.getHex()).toBe(0);}
+   }else{
+    const modelRoot=new THREE.Group(),level=levelRoot('active',0),proxy=new THREE.Group();proxy.name='Fixture_Proxy_billy';proxy.userData={selectableType:'fixture',selectableId:'billy'};proxy.add(new THREE.Mesh(new THREE.BoxGeometry(.8,2.02,.28),new THREE.MeshBasicMaterial()));level.add(proxy);modelRoot.add(level,imported);
+    expect(updateRetainedFixtureTransforms(modelRoot,[{...fixture,x:1.2,rotation:30}],project,levels,[])).toBe(true);
+    expect(updateRetainedFixtureTransforms(modelRoot,[{...fixture,shapeKey:'shelf-open'}],project,levels,[])).toBe(false);expect(updateRetainedFixtureTransforms(modelRoot,[{...fixture,model:'BILLY'}],project,levels,[])).toBe(false);
+    modelRoot.remove(imported);disposeTree(modelRoot);
+   }
+   disposeTree(imported);disposeTree(source);
+  }
+ });
+ it('preserves old explicit/missing-shape detailed generic and unverified external GLB, while invalid new shape is an inert envelope',()=>{
+  const old:Fixture={...fixture,id:'old-billy',name:'old-billy',shapeKey:'shelf-open',model:'BILLY'},missing:Fixture={...old,id:'missing-billy',name:'missing-billy',shapeKey:undefined},invalid:Fixture={...fixture,id:'invalid-billy',name:'invalid-billy',depth:.2805};
+  const settings={...DEFAULT_VIEW_SETTINGS,template:'work' as const,showShadows:false};const policy=deriveRenderingPolicy({intent:'viewing',viewSettings:settings,fixtureCount:3,requestedLod:'detailed'});
+  const model=new THREE.Group(),helper=new THREE.Group();buildStackedStoreModel(model,helper,project,levels,'active',[],[old,missing,invalid],[],[],[],[],DEFAULT_MATERIALS,settings,'detailed',1,()=>new THREE.MeshStandardMaterial({color:'#fff'}),policy);
+  const meshes=(r:THREE.Object3D)=>{const a:THREE.Mesh[]=[];r.traverse(o=>{if(o instanceof THREE.Mesh)a.push(o);});return a;};
+  const oldM=meshes(model.getObjectByName('Fixture_old-billy')!),missingM=meshes(model.getObjectByName('Fixture_missing-billy')!),badM=meshes(model.getObjectByName('Fixture_invalid-billy')!);
+  expect(oldM.length).toBeGreaterThan(1);expect(missingM.length).toBe(oldM.length);expect(missingM.map(m=>m.geometry.getAttribute('position').count)).toEqual(oldM.map(m=>m.geometry.getAttribute('position').count));expect(badM).toHaveLength(1);expect((badM[0].material as THREE.MeshStandardMaterial).emissive.getHex()).toBe(0);
+  const sz=new THREE.Box3().setFromObject(model.getObjectByName('Fixture_invalid-billy')!).getSize(new THREE.Vector3());expect(sz.toArray()).toEqual(expect.arrayContaining([expect.closeTo(.8,6),expect.closeTo(2.02,6),expect.closeTo(.2805,6)]));
+  const external:AssetModel={...near(),id:'custom-billy-glb',storageKey:'custom-billy-glb',name:'authored custom'},t={...type(),assetModelId:external.id};
+  expect(fixtureImportRequestsForLod('detailed',[old,missing],[t],[external])).toHaveLength(2);
+  const source=new THREE.Group();source.add(new THREE.Mesh(new THREE.BoxGeometry(.5,1,.2),new THREE.MeshStandardMaterial()));const root=createImportedFixtureRoot(source,old,t,external,project,levels,[old],[]);expect(root.userData.importedAssetVerifiedPresetId).toBeUndefined();expect(root.userData.importedAssetUniformScaleMicrounits).not.toBe(1000000);
+  disposeTree(root);disposeTree(source);disposeTree(model);disposeTree(helper);
+ });
+});

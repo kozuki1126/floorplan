@@ -1688,3 +1688,10 @@ it('MGTX nominal F plan backguard and visual ring refs are distinct from legacy 
  expect(val('x')).toBeCloseTo(2.024564,8);expect(val('y')).toBeCloseTo(3.047810687084554,8);expect(val('width')).toBeCloseTo(.245872,8);expect(val('height')).toBeCloseTo(.17537862583089148,8);
  for(const old of [{...f,assetPresetId:'toshibatec-qt30h-12'},{...f,shapeKey:'pos-flat' as const}])expect(renderEditor(false,{fixtures:[old],initialScale:150})).not.toContain('fixture-qt30h-screen-reference');
  });
+
+it('BILLY new explicit same-ID shelf has one authored rear board reference, not a wall anchor',()=>{
+ const f:Fixture={...createFixture('shelf',2,3),id:'billy',assetPresetId:'ikea-billy-80-202',shapeKey:'bookcase-six-bay-anchoring-reference',width:.8,depth:.28,height:2.02,x:2,y:3,rotation:30,placementMode:'floor'};
+ const markup=renderEditor(false,{fixtures:[f],initialScale:150}),tag=markup.match(/<line[^>]*data-role="fixture-billy-back-reference"[^>]*>/)?.[0]!;
+ const val=(key:string)=>Number(tag.match(new RegExp(` ${key}="([^"]+)"`))?.[1]);expect(val('x1')).toBeCloseTo(2.02,9);expect(val('x2')).toBeCloseTo(2.78,9);expect(val('y1')).toBeCloseTo(3.272,9);expect(val('y2')).toBeCloseTo(3.272,9);expect(tag).toContain('independent-rear-board-not-anchor');
+ for(const old of [{...f,shapeKey:'shelf-open' as const},{...f,shapeKey:undefined}])expect(renderEditor(false,{fixtures:[old],initialScale:150})).not.toContain('fixture-billy-back-reference');
+});

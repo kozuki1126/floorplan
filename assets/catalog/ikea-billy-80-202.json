@@ -1,14 +1,682 @@
 {
- "schemaVersion":1,"assetId":"ikea-billy-80-202","revision":"0.1.0","manufacturer":"IKEA","model":"BILLY 005.220.47 / white","category":"furniture","status":"candidate-unintegrated",
- "dimensionsMm":{"width":800,"depth":280,"height":2020},
- "dimensionDefinition":"Manufacturer-listed standalone bookcase exterior; attachments and optional extensions excluded.",
- "coordinateSystem":{"unit":"meter","blenderUp":"+Z","blenderFront":"-Y","gltfUp":"+Y","gltfFront":"+Z","anchor":"footprint-centered-bottom"},
- "source":{"url":"https://www.ikea.com/jp/ja/p/billy-bookcase-white-00522047/","alternateUrl":"https://www.ikea.com/jp/en/p/billy-bookcase-white-00522047/","checkedDate":"2026-12-23","evidenceType":"manufacturer-product-specification","verifiedFields":["manufacturer","model","dimensionsMm","color","fixedShelfCount","adjustableShelfCount","materialClasses","anchoringRequirement"]},
- "features":{"articleNumber":"005.220.47","finish":"white","fixedShelfCount":1,"adjustableShelfCount":4,"materialClasses":["paper-foil particleboard","plastic edging","fibreboard back"]},
- "placement":{"mode":"floor","anchoringRequired":true,"anchorHardwareGeometry":null,"serviceClearanceMm":null,"installationCertified":false},
- "fidelity":{"dimensions":"manufacturer-listing-verified","appearance":"original-illustrative-unverified","installation":"unverified"},
- "rights":{"geometry":"Independent procedural model; no manufacturer CAD or drawings embedded.","textures":"None; original numeric PBR constants.","thirdPartyImages":false,"manufacturerLogo":false,"manufacturerEndorsement":false,"distributionReview":"candidate source and original geometry only; release review pending"},
- "unverified":["exact board and back thickness","exact adjustable shelf positions","base and plinth dimensions","fastener details","wall anchoring hardware and substrate","installed load capacity"],
- "qaTargets":{"envelopeToleranceMm":1,"maxTriangles":12000,"maxFileBytes":1048576,"maxMaterials":5,"roundTripImport":true,"lodTriangles":{"near":12000,"mid":3000,"far":500}},
- "integration":{"app":false,"renderReview":false,"drawingOutput":false}
+  "schemaVersion": 1,
+  "assetId": "ikea-billy-80-202",
+  "revision": "0.1.1",
+  "manufacturer": "IKEA",
+  "model": "BILLY 005.220.47 / white",
+  "category": "furniture",
+  "status": "integrated-unreleased",
+  "dimensionsMm": {
+    "width": 800,
+    "depth": 280,
+    "height": 2020
+  },
+  "dimensionDefinition": "Manufacturer-listed standalone bookcase exterior; attachments and optional extensions excluded.",
+  "coordinateSystem": {
+    "unit": "meter",
+    "blenderUp": "+Z",
+    "blenderFront": "-Y",
+    "gltfUp": "+Y",
+    "gltfFront": "+Z",
+    "anchor": "footprint-centered-bottom"
+  },
+  "source": {
+    "url": "https://www.ikea.com/jp/ja/p/billy-bookcase-white-00522047/",
+    "alternateUrl": "https://www.ikea.com/jp/en/p/billy-bookcase-white-00522047/",
+    "checkedDate": "2026-12-24",
+    "evidenceType": "manufacturer-product-specification",
+    "verifiedFields": [
+      "manufacturer",
+      "model",
+      "dimensionsMm",
+      "color",
+      "fixedShelfCount",
+      "adjustableShelfCount",
+      "materialClasses",
+      "anchoringRequirement"
+    ],
+    "officialCompatibleShelf": "https://www.ikea.com/jp/ja/p/billy-shelf-white-90525273/",
+    "officialAssembly": "https://www.ikea.com/jp/ja/assembly_instructions/billy-bookcase-white__AA-2294027-2-2.pdf",
+    "officialPhoto": "https://www.ikea.com/jp/ja/images/products/billy-bookcase-white__1590272_pe1038911_s5.jpg"
+  },
+  "features": {
+    "articleNumber": "005.220.47",
+    "finish": "white",
+    "fixedShelfCount": 1,
+    "adjustableShelfCount": 4,
+    "materialClasses": [
+      "paper-foil particleboard",
+      "plastic edging",
+      "fibreboard back"
+    ],
+    "compatibleShelfReference": {
+      "articleNumber": "905.252.73",
+      "widthDepthThicknessMm": [
+        760,
+        260,
+        20
+      ],
+      "appliesTo": "current 80x28cm BILLY, component reference for independent adjustable shelf visualization, not exact individual included part verification"
+    },
+    "staticShelfReferenceTopsMm": [
+      420,
+      740,
+      1060,
+      1380,
+      1700
+    ],
+    "fixedShelfReferenceTopMm": 1060
+  },
+  "placement": {
+    "mode": "floor",
+    "anchoringRequired": true,
+    "anchorHardwareGeometry": null,
+    "serviceClearanceMm": null,
+    "installationCertified": false,
+    "anchoringWarning": "Manufacturer explicitly requires secure wall anchoring to prevent tip-over; not merely an unknown risk. Static floor visual proxy only; attachment, wall hardware, structure, loads, installation and safety unverified.",
+    "supportSurface": false
+  },
+  "fidelity": {
+    "dimensions": "manufacturer-listing-verified",
+    "appearance": "independent static empty bookcase, authored reference shelves and case details; no structural or installation model",
+    "installation": "unverified"
+  },
+  "rights": {
+    "geometry": "Independent procedural model; no manufacturer CAD or drawings embedded.",
+    "textures": "None; original numeric PBR constants.",
+    "thirdPartyImages": false,
+    "manufacturerLogo": false,
+    "manufacturerEndorsement": false,
+    "distributionReview": "candidate source and original geometry only; release review pending"
+  },
+  "unverified": [
+    "component dimensions and positions other than manufacturer compatible shelf reference",
+    "individual included shelf/side/back/fixed board dimensions",
+    "adjustable shelf support and actual drilling pattern; surface cues are visual approximation only",
+    "wall anchoring hardware and substrate",
+    "installed load capacity and safety"
+  ],
+  "qaTargets": {
+    "envelopeToleranceMm": 0.05,
+    "maxTriangles": 12000,
+    "maxFileBytes": 1048576,
+    "maxMaterials": 4,
+    "roundTripImport": true,
+    "lodTriangles": {
+      "near": 12000,
+      "mid": 3000,
+      "far": 500
+    },
+    "maxDraws": 4
+  },
+  "integration": {
+    "app": true,
+    "renderReview": true,
+    "drawingOutput": true,
+    "installationCertified": false
+  },
+  "sourceFacts": {
+    "existingExactId": "ikea-billy-80-202",
+    "articleNumber": "005.220.47",
+    "manufacturer": "IKEA",
+    "officialProduct": "https://www.ikea.com/jp/ja/p/billy-bookcase-white-00522047/",
+    "officialPhoto": "https://www.ikea.com/jp/ja/images/products/billy-bookcase-white__1590272_pe1038911_s5.jpg",
+    "officialAssembly": "https://www.ikea.com/jp/ja/assembly_instructions/billy-bookcase-white__AA-2294027-2-2.pdf",
+    "officialNominalWdhMm": [
+      800,
+      280,
+      2020
+    ],
+    "finish": "white paper foil/plastic edging, fibreboard back",
+    "fixedShelfCount": 1,
+    "adjustableShelfCount": 4,
+    "officialCompatibleShelf": {
+      "articleNumber": "905.252.73",
+      "url": "https://www.ikea.com/jp/ja/p/billy-shelf-white-90525273/",
+      "widthDepthThicknessMm": [
+        760,
+        260,
+        20
+      ],
+      "explicitFrameWidthDepthMm": [
+        800,
+        280
+      ],
+      "compatibleCurrent": "post-2014 BILLY 80x28 cm"
+    },
+    "anchoring": {
+      "manufacturerRequiresWallAnchoring": true,
+      "source": "product warning and assembly AA-2294027-2-2 p2 Japanese warning",
+      "hardwareForWallMaterialNotCertified": true,
+      "wallScrewsAndPlugsNotIncludedAccordingToManual": true,
+      "staticFloorProxyOnly": true
+    },
+    "unverified": "Individual included board dimensions not separately tabulated; compatible shelf W760/D260/T20 used as reference. Fixed/reference shelf heights, panel thickness derived, plinth, side hole appearance and back seams authored approximations, no fastening or load capacity verification. No extra doors/extension, legacy candidate preserved rather than duplicate SKU."
+  },
+  "validation": {
+    "assetId": "ikea-billy-80-202",
+    "revision": "0.1.1",
+    "blenderVersion": "4.3.2",
+    "targetMm": [
+      800,
+      280,
+      2020
+    ],
+    "lods": [
+      {
+        "lod": "near",
+        "source": {
+          "minMm": [
+            -399.9999761581421,
+            -140.00000059604645,
+            0.0
+          ],
+          "maxMm": [
+            399.9999761581421,
+            140.00000059604645,
+            2019.9999809265137
+          ],
+          "envelopeMm": [
+            799.9999523162842,
+            280.0000011920929,
+            2019.9999809265137
+          ],
+          "triangles": 2100,
+          "materials": 3
+        },
+        "glbRoundTrip": {
+          "minMm": [
+            -399.9999761581421,
+            -140.00000059604645,
+            0.0
+          ],
+          "maxMm": [
+            399.9999761581421,
+            140.00000059604645,
+            2019.9999809265137
+          ],
+          "envelopeMm": [
+            799.9999523162842,
+            280.0000011920929,
+            2019.9999809265137
+          ],
+          "triangles": 2100,
+          "materials": 3
+        },
+        "glbBytes": 99820,
+        "glbSha256": "67f8b22806f2d2907e3d4c1c7594a4f14dfc5025f8c5f6adc9d20cb68cf8abf0",
+        "blendSha256": "73e62e33a78e58eac384b0cac048eb2c0b6f7f7963297c77987305a3f551d499",
+        "drawPrimitives": 3,
+        "checks": {
+          "sourceEnvelope": true,
+          "roundTripEnvelope": true,
+          "roundTripAnchor": true,
+          "identityTransforms": true,
+          "triangleBudget": true,
+          "drawBudget": true,
+          "sizeBudget": true,
+          "materials": true,
+          "noExternalUri": true,
+          "assetExtras": true
+        },
+        "result": "PASS"
+      },
+      {
+        "lod": "mid",
+        "source": {
+          "minMm": [
+            -399.9999761581421,
+            -140.00000059604645,
+            0.0
+          ],
+          "maxMm": [
+            399.9999761581421,
+            140.00000059604645,
+            2019.9999809265137
+          ],
+          "envelopeMm": [
+            799.9999523162842,
+            280.0000011920929,
+            2019.9999809265137
+          ],
+          "triangles": 740,
+          "materials": 3
+        },
+        "glbRoundTrip": {
+          "minMm": [
+            -399.9999761581421,
+            -140.00000059604645,
+            0.0
+          ],
+          "maxMm": [
+            399.9999761581421,
+            140.00000059604645,
+            2019.9999809265137
+          ],
+          "envelopeMm": [
+            799.9999523162842,
+            280.0000011920929,
+            2019.9999809265137
+          ],
+          "triangles": 740,
+          "materials": 3
+        },
+        "glbBytes": 46272,
+        "glbSha256": "9fc330790fb1ffc1e8485a2b87e53c5013b8a49fbd25d6729ba7d180044f91c1",
+        "blendSha256": null,
+        "drawPrimitives": 3,
+        "checks": {
+          "sourceEnvelope": true,
+          "roundTripEnvelope": true,
+          "roundTripAnchor": true,
+          "identityTransforms": true,
+          "triangleBudget": true,
+          "drawBudget": true,
+          "sizeBudget": true,
+          "materials": true,
+          "noExternalUri": true,
+          "assetExtras": true
+        },
+        "result": "PASS"
+      },
+      {
+        "lod": "far",
+        "source": {
+          "minMm": [
+            -399.9999761581421,
+            -140.00000059604645,
+            0.0
+          ],
+          "maxMm": [
+            399.9999761581421,
+            140.00000059604645,
+            2019.9999809265137
+          ],
+          "envelopeMm": [
+            799.9999523162842,
+            280.0000011920929,
+            2019.9999809265137
+          ],
+          "triangles": 132,
+          "materials": 2
+        },
+        "glbRoundTrip": {
+          "minMm": [
+            -399.9999761581421,
+            -140.00000059604645,
+            0.0
+          ],
+          "maxMm": [
+            399.9999761581421,
+            140.00000059604645,
+            2019.9999809265137
+          ],
+          "envelopeMm": [
+            799.9999523162842,
+            280.0000011920929,
+            2019.9999809265137
+          ],
+          "triangles": 132,
+          "materials": 2
+        },
+        "glbBytes": 12088,
+        "glbSha256": "5fe2d149ce854fa0962494366b3725007ff5005a4e4f09e5a0e7fccf2e8ff1c1",
+        "blendSha256": null,
+        "drawPrimitives": 2,
+        "checks": {
+          "sourceEnvelope": true,
+          "roundTripEnvelope": true,
+          "roundTripAnchor": true,
+          "identityTransforms": true,
+          "triangleBudget": true,
+          "drawBudget": true,
+          "sizeBudget": true,
+          "materials": true,
+          "noExternalUri": true,
+          "assetExtras": true
+        },
+        "result": "PASS"
+      }
+    ],
+    "result": "PASS",
+    "limits": [
+      "No manufacturer visual endorsement, loads, anchoring attachment, installation or safety certification; mandatory wall anchoring manufacturer warning retained",
+      "No app integration"
+    ]
+  },
+  "strictValidation": [
+    {
+      "lod": "near",
+      "sha256": "67f8b22806f2d2907e3d4c1c7594a4f14dfc5025f8c5f6adc9d20cb68cf8abf0",
+      "topPlaneBoundsMm": [
+        798.9999389648438,
+        0.0,
+        279.0
+      ],
+      "rawTriangles": 2100,
+      "degenerateTriangles": 0,
+      "draws": 3,
+      "strictMinMm": [
+        -399.9999761581421,
+        0.0,
+        -140.00000059604645
+      ],
+      "strictMaxMm": [
+        399.9999761581421,
+        2019.9999809265137,
+        140.00000059604645
+      ],
+      "actualMinMm": [
+        -399.9999694824219,
+        0.0,
+        -140.0
+      ],
+      "actualMaxMm": [
+        399.9999694824219,
+        2020.0,
+        140.0
+      ],
+      "checks": {
+        "identity": true,
+        "strictMatchesActual": true,
+        "actualNominalEnvelope": true,
+        "bottomAnchor": true,
+        "nonDegenerate": true,
+        "drawCap": true,
+        "rawTriangleCap": true,
+        "exactAssetExtras": true,
+        "noExternalUri": true,
+        "noTexture": true
+      },
+      "pass": true
+    },
+    {
+      "lod": "mid",
+      "sha256": "9fc330790fb1ffc1e8485a2b87e53c5013b8a49fbd25d6729ba7d180044f91c1",
+      "topPlaneBoundsMm": [
+        798.9999389648438,
+        0.0,
+        279.0
+      ],
+      "rawTriangles": 740,
+      "degenerateTriangles": 0,
+      "draws": 3,
+      "strictMinMm": [
+        -399.9999761581421,
+        0.0,
+        -140.00000059604645
+      ],
+      "strictMaxMm": [
+        399.9999761581421,
+        2019.9999809265137,
+        140.00000059604645
+      ],
+      "actualMinMm": [
+        -399.9999694824219,
+        0.0,
+        -140.0
+      ],
+      "actualMaxMm": [
+        399.9999694824219,
+        2020.0,
+        140.0
+      ],
+      "checks": {
+        "identity": true,
+        "strictMatchesActual": true,
+        "actualNominalEnvelope": true,
+        "bottomAnchor": true,
+        "nonDegenerate": true,
+        "drawCap": true,
+        "rawTriangleCap": true,
+        "exactAssetExtras": true,
+        "noExternalUri": true,
+        "noTexture": true
+      },
+      "pass": true
+    },
+    {
+      "lod": "far",
+      "sha256": "5fe2d149ce854fa0962494366b3725007ff5005a4e4f09e5a0e7fccf2e8ff1c1",
+      "topPlaneBoundsMm": [
+        799.9999389648438,
+        0.0,
+        280.0
+      ],
+      "rawTriangles": 132,
+      "degenerateTriangles": 0,
+      "draws": 2,
+      "strictMinMm": [
+        -399.9999761581421,
+        0.0,
+        -140.00000059604645
+      ],
+      "strictMaxMm": [
+        399.9999761581421,
+        2019.9999809265137,
+        140.00000059604645
+      ],
+      "actualMinMm": [
+        -399.9999694824219,
+        0.0,
+        -140.0
+      ],
+      "actualMaxMm": [
+        399.9999694824219,
+        2020.0,
+        140.0
+      ],
+      "checks": {
+        "identity": true,
+        "strictMatchesActual": true,
+        "actualNominalEnvelope": true,
+        "bottomAnchor": true,
+        "nonDegenerate": true,
+        "drawCap": true,
+        "rawTriangleCap": true,
+        "exactAssetExtras": true,
+        "noExternalUri": true,
+        "noTexture": true
+      },
+      "pass": true
+    }
+  ],
+  "additionalArchiveProofs": {
+    "geometry-validation.json": "c66a62945394902cc8135100e285cae33f045fc93a0a831e897e553c8dc35827",
+    "outer-plane-overlap.json": "cae2f0d6f65281059490ccb10bfbb3b532b25cb14e6858218c8171e097e31e92",
+    "visual-review.json": "c09e7667b3c3b82093031cf7b7e38e96a2cc13c4b3d75090e2261dc6713c7a9b",
+    "legacy-v010-independent-audit.json": "c0297b032e7640475678b50256ab3774bbbe74a66b6f9310bf565bcf4329948f",
+    "review-sheet.jpg": "f686a55b86cb9109fd192fdbe781686239512e841938d250a827407216b01bae"
+  },
+  "priorCandidate": {
+    "schemaVersion": 1,
+    "assetId": "ikea-billy-80-202",
+    "revision": "0.1.0",
+    "manufacturer": "IKEA",
+    "model": "BILLY 005.220.47 / white",
+    "category": "furniture",
+    "status": "candidate-unintegrated",
+    "dimensionsMm": {
+      "width": 800,
+      "depth": 280,
+      "height": 2020
+    },
+    "dimensionDefinition": "Manufacturer-listed standalone bookcase exterior; attachments and optional extensions excluded.",
+    "coordinateSystem": {
+      "unit": "meter",
+      "blenderUp": "+Z",
+      "blenderFront": "-Y",
+      "gltfUp": "+Y",
+      "gltfFront": "+Z",
+      "anchor": "footprint-centered-bottom"
+    },
+    "source": {
+      "url": "https://www.ikea.com/jp/ja/p/billy-bookcase-white-00522047/",
+      "alternateUrl": "https://www.ikea.com/jp/en/p/billy-bookcase-white-00522047/",
+      "checkedDate": "2026-12-23",
+      "evidenceType": "manufacturer-product-specification",
+      "verifiedFields": [
+        "manufacturer",
+        "model",
+        "dimensionsMm",
+        "color",
+        "fixedShelfCount",
+        "adjustableShelfCount",
+        "materialClasses",
+        "anchoringRequirement"
+      ]
+    },
+    "features": {
+      "articleNumber": "005.220.47",
+      "finish": "white",
+      "fixedShelfCount": 1,
+      "adjustableShelfCount": 4,
+      "materialClasses": [
+        "paper-foil particleboard",
+        "plastic edging",
+        "fibreboard back"
+      ]
+    },
+    "placement": {
+      "mode": "floor",
+      "anchoringRequired": true,
+      "anchorHardwareGeometry": null,
+      "serviceClearanceMm": null,
+      "installationCertified": false
+    },
+    "fidelity": {
+      "dimensions": "manufacturer-listing-verified",
+      "appearance": "original-illustrative-unverified",
+      "installation": "unverified"
+    },
+    "rights": {
+      "geometry": "Independent procedural model; no manufacturer CAD or drawings embedded.",
+      "textures": "None; original numeric PBR constants.",
+      "thirdPartyImages": false,
+      "manufacturerLogo": false,
+      "manufacturerEndorsement": false,
+      "distributionReview": "candidate source and original geometry only; release review pending"
+    },
+    "unverified": [
+      "exact board and back thickness",
+      "exact adjustable shelf positions",
+      "base and plinth dimensions",
+      "fastener details",
+      "wall anchoring hardware and substrate",
+      "installed load capacity"
+    ],
+    "qaTargets": {
+      "envelopeToleranceMm": 1,
+      "maxTriangles": 12000,
+      "maxFileBytes": 1048576,
+      "maxMaterials": 5,
+      "roundTripImport": true,
+      "lodTriangles": {
+        "near": 12000,
+        "mid": 3000,
+        "far": 500
+      }
+    },
+    "integration": {
+      "app": false,
+      "renderReview": false,
+      "drawingOutput": false
+    }
+  },
+  "priorCandidateArchive": "assets/pilots/billy80202-v0.1.0.zip",
+  "sourceArchive": {
+    "path": "assets/pilots/ikea-billy-80-202-v0.1.1-candidate.zip",
+    "sha256": "181952f6a7ecf6c38f2b6dd14b6e14b534eac1d4d7cad19af0fac93e54810923",
+    "revision": "0.1.1"
+  },
+  "catalogContract": {
+    "presetId": "ikea-billy-80-202",
+    "kind": "shelf",
+    "category": "furniture",
+    "shapeKey": "bookcase-six-bay-anchoring-reference",
+    "presetModel": "BILLY 005.220.47 / white",
+    "placementMode": "floor",
+    "dimensionsMm": [
+      800,
+      280,
+      2020
+    ],
+    "officialWallAnchoringRequired": true,
+    "actualAnchoringVerified": false,
+    "ownSupport": false,
+    "upperSupport": false,
+    "legacySameIdModel": "BILLY 80×28×202",
+    "legacySameIdShape": "shelf-open or absent",
+    "legacyUnchanged": true,
+    "newDedicatedShapeOnly": true
+  },
+  "runtimeEvidence": {
+    "snapshotIndexSha256": "c47bf64e1870ab6c5868ae4c629c95a08570d9f67ade689b3e97c8c9f7471c2f",
+    "sourceManifestBeforeAfterSha256": "2eb2127783407289f021bd117dd60e79a2d396320966f6c0048dfd1d86cabdd1",
+    "renderer": {
+      "environment": "VM software WebGL; no physical GPU certification",
+      "isolatedNative": 1,
+      "farTriangles": 132,
+      "farDraws": 2,
+      "fullNative": 12,
+      "fullTriangles": 4320,
+      "fullDraws": 39,
+      "invalidNative": 0,
+      "raw": "13 valid checks each isolated/full plus central front supplemental13 and invalid4, total43/43; six front open bays18 rays, five shelf reference tops and base18 rays, grounded side FL0, exact source near2100/3; legacy same ID explicit/missing generic and old arbitrary GLB unchanged; new invalid static exact envelope",
+      "limitations": "static unanchored exterior visualization; mandatory wall anchoring not actual mounting/hardware, appearance and load/installation unverified"
+    },
+    "ui": "Same-ID new dedicated white exact model, old shelf-open/model/missing shape preserved, wall anchoring required warning both, geometric floor FL0 only, no support, changed dimensions deny native, mobile/Undo/reload evidence",
+    "drawings": "A3 1:20 exact front five reference shelves/six bays, old or resized envelope-only; mandatory wall fixation visible title/A4/CSV/DXF even legacy; rear line orientation not anchor. No certified included board component dims, installation or JIS conformity. JSON unchanged.",
+    "proofFiles": [
+      {
+        "path": "evidence/aaa-20261224-1635/billy-ui-actual.zip",
+        "bytes": 1896906,
+        "sha256": "93fc8840b454c8b7455049eefd3d635d5c778a4a0982b8ba8459319c0d865dfb"
+      },
+      {
+        "path": "evidence/aaa-20261224-1635/billy-jis-crossformat-actual.zip",
+        "bytes": 217022,
+        "sha256": "837a173bfe8799e5c667ae6ed06bd1b384362683db9053bc025b23373ceb0bcb"
+      },
+      {
+        "path": "evidence/aaa-20261224-1635/billy-jis-native-pdf-exact.zip",
+        "bytes": 414273,
+        "sha256": "0dbb8f6f2064caf863a22039dee52b2cea05f3179620319e0bc8cff8569df0da"
+      },
+      {
+        "path": "evidence/aaa-20261224-1635/billy-jis-a3-a4-pdf.zip",
+        "bytes": 354551,
+        "sha256": "7af3b4caf91302068b5bbe8e0b5c11d8d043d0adadc130b4c3dda7236cccb3fe"
+      },
+      {
+        "path": "evidence/aaa-20261224-1635/billy-renderer-final-actual-compact.zip",
+        "bytes": 436401,
+        "sha256": "e0e851832deaa27dbc68f71b259fbab2f89055e386e8b9acd42438d7fa4a6802"
+      }
+    ],
+    "suiteLog": {
+      "path": "evidence/aaa-20261224-1635/full-suite-final.log",
+      "sha256": "2b466c9180d7966eac95255492301b4c5871afbbca5e4c307d9c9c8a300a68bd"
+    }
+  },
+  "release": "not released",
+  "priorLedgerRow": {
+    "preset_id": "ikea-billy-80-202",
+    "category": "furniture",
+    "preset_manufacturer": "IKEA",
+    "preset_model": "BILLY 80×28×202",
+    "preset_width_mm": "800",
+    "preset_depth_mm": "280",
+    "preset_height_mm": "2020",
+    "preset_source_url": "https://www.ikea.com/jp/en/cat/billy-series-28102/",
+    "independent_source_review": "manufacturer exterior verified",
+    "model_revision": "0.1.0",
+    "source_archive": "assets/pilots/billy80202-v0.1.0.zip",
+    "lod_triangles": "near 2068 / mid 484 / far 132",
+    "app_and_export_evidence": "not integrated",
+    "viewport_quality": "not verified",
+    "appearance_certification": "unverified",
+    "installation_certification": "unverified",
+    "release": "not released"
+  }
 }

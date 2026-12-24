@@ -114,3 +114,7 @@ it('MGTX nominal F and prior E generic exact model results remain separate',()=>
  const legacy=searchCatalog(index,'QT-30H','pos','generic').results.map(e=>e.preset.id);
  expect(native).toContain('toshibatec-qt30h-12-black-18deg');expect(legacy).toContain('toshibatec-qt30h-12');expect(legacy).not.toContain('toshibatec-qt30h-12-black-18deg');
  });
+
+it('BILLY same catalog ID has one native candidate with exact article query',()=>{
+ const found=searchCatalog(index,'005.220.47','furniture','builtin').results.map(e=>e.preset.id);expect(found.filter(id=>id==='ikea-billy-80-202')).toHaveLength(1);
+});

@@ -2030,3 +2030,11 @@ it('QT30H fixed18 plan shows independent aperture projection only for exact new 
  expect(screen).toContain('data-reference-tilt-deg="18"');expect(svg).toContain('data-qt30h-reference-status="valid" data-qt30h-fixed-tilt-deg="18"');expect(JSON.stringify(d)).toBe(before);
  for(const old of [{...f,assetPresetId:'toshibatec-qt30h-12'},{...f,shapeKey:'pos-flat' as Fixture['shapeKey']}])expect(buildPlanSvg(floorplan({fixtures:[old],zones:[]}))).not.toContain('fixture-qt30h-screen-reference');
 });
+
+it('BILLY mandatory anchoring warning is visible even for same-ID legacy and exact rear mark only for new shape',()=>{
+ const f:Fixture={...fixture,id:'billy',name:'BILLY',kind:'shelf',manufacturer:'IKEA',model:'BILLY 005.220.47 / white',shapeKey:'bookcase-six-bay-anchoring-reference' as Fixture['shapeKey'],assetPresetId:'ikea-billy-80-202',placementMode:'floor',width:.8,depth:.28,height:2.02,x:1,y:1,rotation:30,phase:'new'};
+ const d=floorplan({fixtures:[f],zones:[]}),before=JSON.stringify(d),svg=buildPlanSvg(d);
+ expect(svg).toContain('data-role="fixture-billy-back-reference" data-reference-kind="independent-rear-board-not-anchor"');expect(svg).toContain('data-billy-wall-anchoring-required="true" data-billy-anchoring-status="unverified"');expect(svg).toContain('data-role="title-billy-anchoring-warning"');expect(svg).toContain('BILLY: 壁固定必須・未確認');expect(JSON.stringify(d)).toBe(before);
+ const old=buildPlanSvg(floorplan({fixtures:[{...f,model:'BILLY 80×28×202',shapeKey:'shelf-open'}],zones:[]}));expect(old).not.toContain('fixture-billy-back-reference');expect(old).toContain('BILLY: 壁固定必須・未確認');
+ const unrelated=buildPlanSvg(floorplan({fixtures:[{...f,assetPresetId:'other',shapeKey:'shelf-open'}],zones:[]}));expect(unrelated).not.toContain('title-billy-anchoring-warning');
+});

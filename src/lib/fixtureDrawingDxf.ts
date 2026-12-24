@@ -16,7 +16,7 @@ type Meta={
  manufacturerNominalDimensionsMm:Dims|null;fixedReferenceEnvelopeDimensionsMm?:Dims|null;
  status:string;scaleDenominator:number;conformityClaim:string;drawingProfile:string;
  reference:{presetId:string;revision:string;nearSha256:string;sourceUrl:string}|null;
- model?:string|null;manufacturer?:string|null;nominalSourceUrl?:string|null;manufacturerNominalDetailsMm?:unknown;dimensionScope?:string;actualFrontProjectionStatus?:string;actualOccupiedEnvelopeStatus?:string;registeredNominalDisplayEnvelopeDimensionsMm?:Dims;
+ model?:string|null;manufacturer?:string|null;nominalSourceUrl?:string|null;manufacturerNominalDetailsMm?:unknown;dimensionScope?:string;actualFrontProjectionStatus?:string;actualOccupiedEnvelopeStatus?:string;registeredNominalDisplayEnvelopeDimensionsMm?:Dims;wallAnchoringRequired?:boolean;actualAnchoringStatus?:string;anchoringSourceUrl?:string;
 };
 const num=(v:number)=>{if(!Number.isFinite(v))throw new Error('機器DXF座標を確認してください');return Number(v.toFixed(6)).toString();};
 const at=(e:SvgNode,k:string)=>{const a=e.attributes[k],n=Number(a);if(a===undefined||a.trim()===''||!Number.isFinite(n))throw new Error('機器DXF参考座標を確認してください');return n;};
@@ -93,7 +93,7 @@ export function buildEquipmentDrawingDxf(doc:FloorplanDocument,fixtureId:string)
     if(align)push(72,1,11,num(x),21,num(y),31,0,73,0);
     xdata(fields);
   };
-  const dimensions={REGISTERED_W_MM:num(W),REGISTERED_D_MM:num(D),REGISTERED_H_MM:num(H),REFERENCE_STATUS:meta.status,CONFORMITY:'NOT_CERTIFIED',...(meta.dimensionScope?{DIMENSION_SCOPE:meta.dimensionScope,ACTUAL_FRONT_PROJECTION_STATUS:'UNVERIFIED',ACTUAL_OCCUPIED_ENVELOPE_STATUS:'UNVERIFIED'}:{})};
+  const dimensions={REGISTERED_W_MM:num(W),REGISTERED_D_MM:num(D),REGISTERED_H_MM:num(H),REFERENCE_STATUS:meta.status,CONFORMITY:'NOT_CERTIFIED',...(meta.wallAnchoringRequired?{BILLY_WALL_ANCHORING:'REQUIRED',BILLY_ANCHORING_STATUS:'UNVERIFIED',BILLY_ANCHORING_SOURCE_URL:meta.anchoringSourceUrl??''}:{}),...(meta.dimensionScope?{DIMENSION_SCOPE:meta.dimensionScope,ACTUAL_FRONT_PROJECTION_STATUS:'UNVERIFIED',ACTUAL_OCCUPIED_ENVELOPE_STATUS:'UNVERIFIED'}:{})};
   const nominal=meta.manufacturerNominalDimensionsMm;
   const official:Record<string,string>=nominal?{NOMINAL_W_MM:num(nominal.width),NOMINAL_D_MM:num(nominal.depth),NOMINAL_H_MM:num(nominal.height),...(meta.nominalSourceUrl?{NOMINAL_SOURCE_URL:meta.nominalSourceUrl}:{}),...(meta.manufacturerNominalDetailsMm?{NOMINAL_DETAIL_JSON:JSON.stringify(meta.manufacturerNominalDetailsMm)}:{})}:{};
   const fixed=meta.fixedReferenceEnvelopeDimensionsMm;
@@ -157,6 +157,7 @@ export function buildEquipmentDrawingDxf(doc:FloorplanDocument,fixtureId:string)
     meta.dimensionScope?'SOLID: NOMINAL DISPLAY; ACTUAL FRONT PROJECTION AND FULL OCCUPANCY UNVERIFIED':meta.reference?'SOLID: REGISTERED ENVELOPE / DASHED: INDEPENDENT MODEL REFERENCE': 'SOLID: REGISTERED ENVELOPE / NO VERIFIED REFERENCE GEOMETRY',
     ...(meta.reference&&fixed?['SHORT DASH: OFFICIAL NOMINAL BODY RANGE']:[]),
     `STATUS: ${ascii(meta.status.toUpperCase(),'SEE XDATA')}`,
+    ...(meta.wallAnchoringRequired?['BILLY: WALL ANCHORING REQUIRED BY MAKER; ACTUAL FIXING UNVERIFIED']:[]),
     'NOT FOR FABRICATION, INSTALLATION OR APPROVAL - NOT JIS CERTIFIED',
   ];
   labels.forEach((v,i)=>text('EQ_INFO',0,top+(labels.length-1-i)*th*1.7,v,{ROLE:'drawing-info',...(!i?{...identity,...dimensions,...official,...fixedFields,...refFields}:{})}));

@@ -139,3 +139,11 @@ it('QT30H native PDF uses 295/265/142 local 1:5 and independent screen/wedge ref
  expect(split.shapes.length).toBe(38);expect(split.shapes.filter(x=>x.stroke?.join(',')==='54,67,78')).toHaveLength(15);expect(split.shapes.every(x=>x.dashPhase===undefined)).toBe(true);
  expect(splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,'legacy')).shapes).toHaveLength(24);
 });
+
+it('BILLY native front shelves and exact dimensions, warning raster even old generic envelope only',()=>{
+ const f:Fixture={...fixture,id:'billy',name:'BILLY',kind:'shelf',manufacturer:'IKEA',model:'BILLY 005.220.47 / white',assetPresetId:'ikea-billy-80-202',shapeKey:'bookcase-six-bay-anchoring-reference' as Fixture['shapeKey'],width:.8,depth:.28,height:2.02,placementMode:'floor'};
+ const d=makeDocument(createDefaultProject('retail'),[],[f,{...f,id:'legacy',shapeKey:'shelf-open',model:'BILLY 80×28×202'}],[]);
+ const split=splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,f.id));expect(split.labels.map(v=>v.text)).toEqual(['W 800','H 2020','D 280']);expect(split.shapes.filter(x=>x.kind==='rect'&&x.strokeWidth===.45).map(x=>[x.w,x.h])).toEqual([[40,14],[40,101],[14,101]]);
+ expect(split.shapes.length).toBe(36);expect(find(split.rasterRoot,'equipment-billy-nominal-facts')).toHaveLength(1);
+ const old=splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,'legacy'));expect(old.shapes).toHaveLength(24);expect(find(old.rasterRoot,'equipment-billy-anchoring-warning')).toHaveLength(1);
+});

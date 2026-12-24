@@ -944,3 +944,11 @@ it('QT30H exact static black fixed18 shape keeps authored support pose and legac
  expect(invalid.fixtures[1]).toMatchObject({x:4,y:.4,width:.295,depth:.265,height:.142,rotation:30});expect(invalid.fixtures[1].supportFixtureId).toBeUndefined();
 });
 
+
+it('BILLY same ID storage preserves old explicit and absent generic shape/model while new exact shape round-trips',()=>{
+ const old={...createFixture('shelf',1,1),id:'old',assetPresetId:'ikea-billy-80-202',shapeKey:'shelf-open' as const,manufacturer:'IKEA',model:'BILLY 80×28×202',width:.8,depth:.28,height:2.02,x:1,y:1,rotation:30};
+ const absent={...old,id:'absent',shapeKey:undefined,model:undefined,x:2};
+ const fresh={...old,id:'fresh',shapeKey:'bookcase-six-bay-anchoring-reference' as const,model:'BILLY 005.220.47 / white',placementMode:'floor' as const,x:3};
+ const doc=makeDocument(createDefaultProject('retail'),[],[old,absent,fresh],[]);const got=parseDocument(JSON.stringify(doc))!;
+ expect(got.fixtures[0]).toMatchObject({shapeKey:'shelf-open',model:'BILLY 80×28×202',x:1,y:1,rotation:30});expect(got.fixtures[1].shapeKey).toBeUndefined();expect(got.fixtures[1].model).toBeUndefined();expect(got.fixtures[2]).toMatchObject({shapeKey:'bookcase-six-bay-anchoring-reference',model:'BILLY 005.220.47 / white',x:3});
+});

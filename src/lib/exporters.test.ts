@@ -1468,3 +1468,14 @@ it('QT30H fixed18 support reference crossformat: strict whole footprint, no fals
  const raw=await dxfBlob(d).text();expect(raw).toContain('QT30H_FIXED_TILT_DEG=18');expect(dxfComments(raw)).toContain('FIXTURE_MOUNT ID qt30h LAYER FIXTURE_SURFACE SUPPORT qt30h-deck FL_BASE_MM 800 GEOMETRY_ONLY');expect(dxfComments(raw)).toContain('FIXTURE_MOUNT ID qt30h-spill LAYER FIXTURE_SURFACE_UNVERIFIED SUPPORT qt30h-deck FL_BASE_MM UNKNOWN GEOMETRY_ONLY');
  expect(JSON.stringify(d)).toBe(before);
 });
+
+it('BILLY mandatory wall anchoring warning even old family across A4 SVG CSV DXF, no wall host inferred',async()=>{
+ const d=makeDocument(createDefaultProject('retail'),[],[],[]),level=d.levels[0]!;
+ const f:Fixture={id:'billy',name:'BILLY',kind:'shelf',manufacturer:'IKEA',model:'BILLY 005.220.47 / white',assetPresetId:'ikea-billy-80-202',shapeKey:'bookcase-six-bay-anchoring-reference' as Fixture['shapeKey'],levelId:level.id,x:1,y:1,width:.8,depth:.28,height:2.02,rotation:0,color:'#fff',locked:false,placementMode:'floor'};
+ d.fixtures=[f,{...f,id:'old-billy',model:'BILLY 80×28×202',shapeKey:'shelf-open',x:3}];const before=JSON.stringify(d);const a=equipmentScheduleEntries(d);
+ for(const e of a){expect(e.mountNeedsReview).toBe(true);expect(e.lines[5]).toContain('壁固定必須');expect(e.lines[5]).toContain('固定未確認');}
+ const csv=(await fixturesCsvBlob(d).text()).replace(/^\uFEFF/,'').split('\r\n').map(l=>l.split(','));const i=(name:string)=>csv[0]!.indexOf(name);
+ for(const row of csv.slice(1,3)){expect(row[i('XY位置基準')]).toContain('BILLY壁固定必須・固定未確認');expect(row[i('壁ID')]).toBe('');expect(row[i('FL下端参考(mm)')]).toBe('');}
+ const svg=await (await svgBlob(d)).text();expect(svg.match(/data-billy-wall-anchoring-required="true"/g)).toHaveLength(2);expect(svg).toContain('data-billy-reference-status="valid"');expect(svg).toContain('data-billy-reference-status="needs-review"');expect(svg).toContain('title-billy-anchoring-warning');
+ const raw=await dxfBlob(d).text();expect(raw).toContain('WALL ANCHORING REQUIRED BY MAKER');expect(raw).toContain('BILLY_WALL_ANCHORING=REQUIRED');expect(raw).toContain('BILLY_ANCHORING_STATUS=UNVERIFIED');expect(JSON.stringify(d)).toBe(before);
+});

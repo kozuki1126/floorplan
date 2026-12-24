@@ -7,6 +7,7 @@ import { nocriaWallPlanMarks } from '../lib/nocriaWallPlanSymbol';
 import { checkoutLanePlanMarks } from '../lib/checkoutLanePlanSymbol';
 import { mshcRampPlanMarks } from '../lib/mshcRampPlanSymbol';
 import { xfxLinearLightPlanMarks } from '../lib/xfxLinearLightPlanSymbol';
+import { billyPlanMarks } from '../lib/billyPlanSymbol';
 import { qt30hPlanMarks } from '../lib/qt30hPlanSymbol';
 import { qt300PlanMarks } from '../lib/qt300PlanSymbol';
 import { rftColdTablePlanMarks } from '../lib/rftColdTablePlanSymbol';
@@ -4094,6 +4095,12 @@ function FixturePlanSymbol({ fixture, scale }: { fixture: Fixture; scale: number
     </g>;
   }
 
+  if(symbol==='bookcase-six-bay-anchoring-reference'&&fixture.assetPresetId==='ikea-billy-80-202'){
+    const {back}=billyPlanMarks(cx,cy,width,depth);
+    return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
+      <line data-role="fixture-billy-back-reference" data-reference-kind="independent-rear-board-not-anchor" {...back} strokeDasharray={`${3/scale} ${2/scale}`}/>
+    </g>;
+  }
   if (fixture.kind === 'shelf' || fixture.kind === 'rack' || symbol === 'shelf-open' || symbol === 'shelf-gondola' || symbol === 'shelf-glass') {
     return <g pointerEvents="none" aria-hidden="true" opacity={0.68} {...shared}>
       <line x1={x + inset} y1={y + depth * 0.34} x2={x + width - inset} y2={y + depth * 0.34} />

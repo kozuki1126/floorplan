@@ -385,6 +385,7 @@ export type FixtureShapeKey =
   | 'showcase-island-open-glass'
   | 'showcase-glass'
   | 'shelf-open'
+  | 'bookcase-six-bay-anchoring-reference'
   | 'shelf-gondola'
   | 'shelf-glass'
   | 'lateral-glass-showcase-closed'
