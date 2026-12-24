@@ -1,4 +1,5 @@
 import { startTransition, useCallback, useEffect, useMemo, useReducer, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
+import type { LengthInputUnit } from './lib/units';
 import { Header } from './components/Header';
 import { Sidebar } from './components/Sidebar';
 import { Editor2D } from './components/Editor2D';
@@ -604,6 +605,8 @@ export default function App() {
   const [interactionMode, setInteractionMode] = useState<InteractionMode>(readInteractionMode);
   const [interactionModeTransitionTiming, setInteractionModeTransitionTiming] = useState<InteractionModeTransitionTiming | null>(null);
   const [rightTab, setRightTab] = useState<RightTab>('edit');
+  // Session UI preference survives Inspector remounts; not part of the project/history.
+  const [fixtureInputUnit,setFixtureInputUnit]=useState<LengthInputUnit>('m');
   const [leftPanelOpen, setLeftPanelOpen] = useState(initialWorkspaceLayout.leftPanelOpen);
   const [rightPanelOpen, setRightPanelOpen] = useState(initialWorkspaceLayout.rightPanelOpen);
   const [compactLayout, setCompactLayout] = useState(initialWorkspaceLayout.compactLayout);
@@ -3187,6 +3190,8 @@ export default function App() {
           <div id="right-tabpanel" className="tab-body" role="tabpanel" aria-labelledby={`right-tab-${rightTab}`}>
             {rightTab === 'edit' && (
               <Inspector
+                fixtureInputUnit={fixtureInputUnit}
+                onChangeFixtureInputUnit={setFixtureInputUnit}
                 readOnly={workspaceReadOnly}
                 readOnlyReason={topologyPending ? 'processing' : interactionMode === 'viewing' ? 'viewing' : 'level-lock'}
                 zones={activeZones}

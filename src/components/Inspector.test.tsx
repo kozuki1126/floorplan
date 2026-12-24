@@ -25,8 +25,8 @@ describe('direct navigation to an overlapped support fixture', () => {
   const stove = {...createFixtureFromPreset(findAssetPreset('maruzen-m822e')!, 3, 4), supportFixtureId:table.id};
   const fixtures = [table, stove];
   const noop=()=>{};
-  function markup(child:Fixture, children:Fixture[], readOnly=false) {
-    return renderToStaticMarkup(<Inspector readOnly={readOnly} zones={[]} fixtures={children} obstacles={[]} walls={[]} openings={[]} ceilings={[]} materials={[]} selection={{type:'fixture',id:child.id}} onSelectSupportFixture={noop} onChangeFixtureSupport={noop} onRepeatFurniture={noop} onUpdateZone={noop} onUpdateFixture={noop} onUpdateObstacle={noop} onUpdateWall={noop} onUpdateOpening={noop} onUpdateCeiling={noop} onAddFixture={noop} onAddAssetPreset={noop} onAddObstacle={noop} onAddWall={noop} onAddOpening={noop} onAddCeiling={noop} onDuplicate={noop} onDelete={noop}/>);
+  function markup(child:Fixture, children:Fixture[], readOnly=false, unit?:'m'|'mm') {
+    return renderToStaticMarkup(<Inspector fixtureInputUnit={unit} readOnly={readOnly} zones={[]} fixtures={children} obstacles={[]} walls={[]} openings={[]} ceilings={[]} materials={[]} selection={{type:'fixture',id:child.id}} onSelectSupportFixture={noop} onChangeFixtureSupport={noop} onRepeatFurniture={noop} onUpdateZone={noop} onUpdateFixture={noop} onUpdateObstacle={noop} onUpdateWall={noop} onUpdateOpening={noop} onUpdateCeiling={noop} onAddFixture={noop} onAddAssetPreset={noop} onAddObstacle={noop} onAddWall={noop} onAddOpening={noop} onAddCeiling={noop} onDuplicate={noop} onDelete={noop}/>);
   }
   it('resolves the authored parent without changing any design fields',()=>{
     const before=JSON.stringify(fixtures);
@@ -42,6 +42,14 @@ describe('direct navigation to an overlapped support fixture', () => {
     expect(ui).toContain('mm（ミリメートル）');
     expect(ui).toContain('X/Yは回転前の左上基準');
     expect(ui).toContain('グリッド間隔に依存しません');
+  });
+  it('uses the mounted parent session unit when supplied, and standalone defaults to metres',()=>{
+    const mm=markup(stove,fixtures,false,'mm');
+    const metres=markup(stove,fixtures,false,'m');
+    expect(mm).toMatch(/<option value="mm" selected="">mm（ミリメートル）<\/option>/);
+    expect(metres).toMatch(/<option value="m" selected="">m（メートル）<\/option>/);
+    expect(markup(stove,fixtures)).toMatch(/<option value="m" selected="">m（メートル）<\/option>/);
+    expect(markup(stove,fixtures,true,'mm')).toContain('selected="">mm（ミリメートル）');
   });
   it('offers exact-ID support change and same-plane reposition for existing tabletop fixtures',()=>{
     const sameName={...table,id:'other-table'};

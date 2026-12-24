@@ -223,6 +223,8 @@ export function fixturePoseInputPatch(fixture:Fixture,key:FixturePoseField,value
 }
 
 interface InspectorProps {
+  fixtureInputUnit?: LengthInputUnit;
+  onChangeFixtureInputUnit?: (unit:LengthInputUnit)=>void;
   readOnly: boolean;
   readOnlyReason?: 'viewing' | 'level-lock' | 'processing';
   zones: Zone[];
@@ -283,6 +285,8 @@ interface InspectorProps {
 }
 
 export function Inspector({
+  fixtureInputUnit:controlledFixtureInputUnit,
+  onChangeFixtureInputUnit,
   readOnly,
   readOnlyReason = 'level-lock',
   zones,
@@ -463,7 +467,12 @@ export function Inspector({
   const floorCenter=fixture?(floorCenterDraft?.id===fixture.id&&floorCenterDraft.anchor===targetAnchor?floorCenterDraft:{id:fixture.id,anchor:targetAnchor,...targetOrigin}):null;
   const floorCenterPreview=floorCenter&&onCheckFloorCenter?onCheckFloorCenter(floorCenter.id,floorCenter.x,floorCenter.y,targetAnchor):null;
   const [preciseNudgeMm,setPreciseNudgeMm]=useState(10);
-  const [fixtureInputUnit, setFixtureInputUnit] = useState<LengthInputUnit>('m');
+  const [localFixtureInputUnit,setLocalFixtureInputUnit]=useState<LengthInputUnit>('m');
+  const fixtureInputUnit=controlledFixtureInputUnit??localFixtureInputUnit;
+  const setFixtureInputUnit=(unit:LengthInputUnit)=>{
+    if(unit!=='m'&&unit!=='mm')return;
+    if(onChangeFixtureInputUnit)onChangeFixtureInputUnit(unit);else setLocalFixtureInputUnit(unit);
+  };
   const [fixtureCoordinateAnchor, setFixtureCoordinateAnchor] = useState<FixtureCoordinateAnchor>('corner');
   const [catalogSupportId, setCatalogSupportId] = useState('');
   const catalogSupports = fixtures.filter(item => isSupportFixture(item) &&
