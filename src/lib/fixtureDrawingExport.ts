@@ -7,7 +7,7 @@ const PROFILE='a3-equipment-orthographic-preview';
 const nativeRoles=new Set(['equipment-paper-border','equipment-scale-segment','equipment-registered-envelope','equipment-reference-bowl','equipment-reference-fascia','equipment-reference-leg','equipment-reference-shelf','equipment-reference-lateral-top-glass','equipment-reference-lateral-door-track','equipment-reference-lateral-back','equipment-reference-lateral-door','equipment-reference-lateral-side-glass','equipment-reference-lateral-shelf','equipment-reference-lateral-deck','equipment-reference-lateral-leg','equipment-reference-lateral-foot','equipment-meg-nominal-body','equipment-reference-meg-plate','equipment-reference-meg-backguard','equipment-reference-meg-sideguard','equipment-reference-meg-grease','equipment-reference-meg-frontguard','equipment-reference-meg-control','equipment-reference-meg-foot-shaft','equipment-reference-meg-foot-pad','equipment-reference-nocria-pod-seam','equipment-reference-nocria-upper-grille','equipment-reference-nocria-fascia','equipment-reference-nocria-front-panel','equipment-reference-nocria-vane','equipment-reference-nocria-side-grille','equipment-reference-nocria-pod-profile','equipment-reference-checkout-worktop','equipment-reference-checkout-tower','equipment-reference-checkout-monitor','equipment-reference-checkout-monitor-side','equipment-reference-checkout-counter-level','equipment-reference-checkout-cabinet','equipment-reference-checkout-foot','equipment-reference-checkout-base','equipment-reference-checkout-stem','equipment-reference-checkout-scanner','equipment-reference-qt-base','equipment-reference-qt-screen-projection','equipment-reference-qt-screen','equipment-reference-qt-inactive-screen','equipment-reference-qt-printer','equipment-reference-qt-foot','equipment-reference-qt-body-profile','equipment-reference-qt-screen-side','equipment-rft-nominal-body','equipment-reference-rft-pull','equipment-reference-rft-deck','equipment-reference-rft-door','equipment-reference-rft-handle','equipment-reference-rft-foot','equipment-reference-sar-tray','equipment-reference-sar-glass','equipment-reference-sar-tub','equipment-reference-sar-base','equipment-reference-sar-caster-center','equipment-reference-sar-caster','equipment-reference-sar-bracket','equipment-reference-mgtx-backguard','equipment-reference-mgtx-visual-ring','equipment-reference-mgtx-body','equipment-reference-mgtx-leg','equipment-reference-mgtx-shelf','equipment-dimension-line','equipment-dimension-witness','equipment-dimension-tick','equipment-envelope-legend','equipment-reference-legend','equipment-title-block']);
 type RGB=[number,number,number];
 interface Paint {fill:RGB|null;stroke:RGB|null;strokeWidth:number;dash:number[];}
-interface NativeShape extends Paint {kind:'line'|'rect';x:number;y:number;w:number;h:number;rx:number;}
+interface NativeShape extends Paint {kind:'line'|'rect';x:number;y:number;w:number;h:number;rx:number;dashPhase?:number;}
 interface NativeLabel {text:string;x:number;y:number;fontSizeMm:number;vertical:boolean;}
 export interface EquipmentDrawingSplit {rasterRoot:SvgNode;shapes:NativeShape[];labels:NativeLabel[];}
 const number=(v:string|undefined,label:string)=>{const n=Number(v);if(v===undefined||v.trim()===''||!Number.isFinite(n))throw new Error(`機器図の${label}を確認してください`);return n;};
@@ -42,7 +42,7 @@ export function splitEquipmentDrawingForPdf(svg:string):EquipmentDrawingSplit{
     if(node.name==='rect'||node.name==='line'){
       // Keep only the full white canvas in the raster layer; every known path is native.
       if(!role&&node.name==='rect'&&Object.keys(a).length===3&&a.width==='420'&&a.height==='297'&&a.fill==='#fff')return node;
-      const keys=node.name==='rect'?['x','y','width','height','rx','fill','stroke','stroke-width','stroke-dasharray']:['x1','y1','x2','y2','fill','stroke','stroke-width','stroke-dasharray'];
+      const keys=node.name==='rect'?['x','y','width','height','rx','fill','stroke','stroke-width','stroke-dasharray']:['x1','y1','x2','y2','fill','stroke','stroke-width','stroke-dasharray',...(role==='equipment-reference-mgtx-visual-ring'?['stroke-dashoffset']:[])];
       if(!role||!nativeRoles.has(role)||node.children.length||!safeAttributes(a,keys))throw new Error('未対応の機器図パスです');
       const p=paintFor(a,parent),kind=node.name;
       if(!p.stroke||p.strokeWidth<=0||(kind==='line'&&p.fill!==null&&role!=='equipment-envelope-legend'&&role!=='equipment-reference-legend'))throw new Error('機器図パスの描画形式を確認してください');
@@ -51,7 +51,14 @@ export function splitEquipmentDrawingForPdf(svg:string):EquipmentDrawingSplit{
       const rx=a.rx===undefined?0:number(a.rx,'角丸');
       const ex=kind==='rect'?x+w:w,ey=kind==='rect'?y+h:h;
       if(x<0||x>420||ex<0||ex>420||y<0||y>297||ey<0||ey>297||(kind==='rect'&&(w<=0||h<=0||rx<0||rx>Math.min(w,h)/2)))throw new Error('機器図パスが用紙外です');
-      shapes.push({...p,kind,x,y,w,h,rx});return null;
+      let dashPhase:number|undefined;
+      if(a['stroke-dashoffset']!==undefined){
+        // Only MGTX decorative ring chords can opt in. No broad phase semantics.
+        const phase=number(a['stroke-dashoffset'],'破線位相');
+        if(kind!=='line'||role!=='equipment-reference-mgtx-visual-ring'||p.dash.length!==2||p.dash[0]!==1.5||p.dash[1]!==1||phase<0||phase>=2.5)throw new Error('機器図の破線位相を確認してください');
+        dashPhase=phase;
+      }
+      shapes.push({...p,kind,x,y,w,h,rx,...(dashPhase!==undefined?{dashPhase}:{})});return null;
     }
     if(node.name==='text'&&role==='equipment-dimension-label'){
       const value=node.children.length===1&&node.children[0]!.name==='#text'?node.children[0]!.text:'';
@@ -96,7 +103,7 @@ export async function equipmentDrawingPdfBlob(doc:FloorplanDocument,fixtureId:st
   // jsPDF A3 paper definition is 420x297mm. Draw at exact sheet coordinates.
   pdf.addImage(canvas.toDataURL('image/jpeg',.98),'JPEG',0,0,420,297);
   for(const s of split.shapes){
-    if(s.stroke)pdf.setDrawColor(...s.stroke);if(s.fill)pdf.setFillColor(...s.fill);pdf.setLineWidth(s.strokeWidth);pdf.setLineDashPattern(s.dash,0);
+    if(s.stroke)pdf.setDrawColor(...s.stroke);if(s.fill)pdf.setFillColor(...s.fill);pdf.setLineWidth(s.strokeWidth);pdf.setLineDashPattern(s.dash,s.dashPhase??0);
     if(s.kind==='line')pdf.line(s.x,s.y,s.w,s.h);
     else if(s.rx>0)pdf.roundedRect(s.x,s.y,s.w,s.h,s.rx,s.rx,s.fill?'FD':'S');
     else pdf.rect(s.x,s.y,s.w,s.h,s.fill?'FD':'S');

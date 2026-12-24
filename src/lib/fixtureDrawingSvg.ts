@@ -347,13 +347,23 @@ function sarReference(v:View,den:number):string{
 function mgtxReference(v:View,den:number):string{
  const X=(x:number)=>v.x+x/den,Y=(y:number)=>v.y+y/den;
  const r=(role:string,x:number,y:number,w:number,h:number)=>rect(role,X(x),Y(y),w/den,h/den);
- const l=(role:string,x:number,y:number,x2:number,y2:number)=>line(role,X(x),Y(y),X(x2),Y(y2));
+ const l=(role:string,x:number,y:number,x2:number,y2:number,extra='')=>line(role,X(x),Y(y),X(x2),Y(y2),extra);
  const a:string[]=[];
  if(v.name==='top'){
    a.push(r('equipment-reference-mgtx-backguard',0,0,1200,20));
    // 16-chord external visual ring silhouettes, no functional components.
    for(const [centers,rad] of [[MGTX_MODEL.largeCentersFromLeftRearMm,82.5],[MGTX_MODEL.smallCentersFromLeftRearMm,40]] as const)
-    for(const c of centers)for(let i=0;i<16;i++){const ang=i*Math.PI/8,b=(i+1)*Math.PI/8;a.push(l('equipment-reference-mgtx-visual-ring',c[0]!+rad*Math.cos(ang),c[1]!+rad*Math.sin(ang),c[0]!+rad*Math.cos(b),c[1]!+rad*Math.sin(b)));}
+    for(const c of centers){
+      // Carry the existing 1.5/1mm dash phase around each exact reference
+      // chord so short strokes do not each restart and appear solid.
+      let phase=0;
+      for(let i=0;i<16;i++){
+        const ang=i*Math.PI/8,b=(i+1)*Math.PI/8,x=c[0]!+rad*Math.cos(ang),y=c[1]!+rad*Math.sin(ang),u=c[0]!+rad*Math.cos(b),z=c[1]!+rad*Math.sin(b);
+        const offset=Number(n(phase%2.5))%2.5;
+        a.push(l('equipment-reference-mgtx-visual-ring',x,y,u,z,` stroke-dashoffset="${n(offset)}"`));
+        phase+=Math.hypot(Number(n(X(u)))-Number(n(X(x))),Number(n(Y(z)))-Number(n(Y(y))));
+      }
+    }
  }else{
    const front=v.name==='front',w=front?1200:600;
    a.push(r('equipment-reference-mgtx-backguard',front?0:580,0,front?1200:20,200),r('equipment-reference-mgtx-body',0,200,w,185));

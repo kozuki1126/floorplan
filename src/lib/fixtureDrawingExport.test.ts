@@ -116,3 +116,18 @@ it('MGTX A3 native dimensions are nominal display, decorative paths only and acc
  expect(split.labels.map(v=>v.text)).toEqual(['W 1200','H 1000','D 600']);expect(split.shapes.filter(v=>v.kind==='rect'&&v.strokeWidth===.45).map(v=>[v.w,v.h])).toEqual([[60,30],[60,50],[30,50]]);
  expect(split.shapes.length).toBe(99);expect(split.shapes.filter(s=>s.stroke?.join(',')==='54,67,78').length).toBe(76);
 });
+
+it('MGTX decorative ring chords carry cumulative dash phase with exact old geometry; phase rejected elsewhere',()=>{
+ const f:Fixture={...fixture,id:'mgtx-phase',name:'MGTX-126F',kind:'stove',manufacturer:'マルゼン',model:'MGTX-126F',assetPresetId:'maruzen-mgtx126f-backguard1000',shapeKey:'gas-table-four-ring-backguard-nominal' as Fixture['shapeKey'],width:1.2,depth:.6,height:1,placementMode:'floor'};
+ const d=makeDocument(createDefaultProject('retail'),[],[f,fixture],[]),before=JSON.stringify(d),svg=buildEquipmentDrawingSvg(d,f.id),oldSvg=svg.replace(/ stroke-dashoffset="[^"]+"/g,'');
+ const split=splitEquipmentDrawingForPdf(svg),old=splitEquipmentDrawingForPdf(oldSvg);
+ const rings=split.shapes.filter(s=>s.dashPhase!==undefined);expect(rings).toHaveLength(64);expect(split.shapes.length).toBe(99);
+ for(let i=0;i<64;i+=16){
+  const group=rings.slice(i,i+16);let phase=0;
+  for(const s of group){expect(s.dashPhase).toBeCloseTo(phase%2.5,5);expect(s.strokeWidth).toBe(.25);expect(s.dash).toEqual([1.5,1]);phase+=Math.hypot(s.w-s.x,s.h-s.y);}
+ }
+ expect(split.shapes.map(({dashPhase,...s})=>s)).toEqual(old.shapes);expect(split.labels).toEqual(old.labels);expect(JSON.stringify(d)).toBe(before);
+ expect(()=>splitEquipmentDrawingForPdf(svg.replace('stroke-dashoffset="0"','stroke-dashoffset="2.5"'))).toThrow();
+ expect(()=>splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,fixture.id).replace('data-role="equipment-reference-bowl"','data-role="equipment-reference-bowl" stroke-dashoffset="1"'))).toThrow();
+ expect(splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,fixture.id)).shapes.every(s=>s.dashPhase===undefined)).toBe(true);
+});
