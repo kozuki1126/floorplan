@@ -1542,3 +1542,14 @@ it('SS-U1 project ZIP summary and CSV preserve exact H657.5/H657.6, legacy H658'
  for(const [name,h] of [['exact','657.5'],['edited','657.6'],['legacy','658']]){expect(summary.split('\n').find(l=>l.startsWith('- SS-U1 '+name+':'))).toContain('×'+h+'mm');}
  expect(csv).toContain(',657.5,');expect(csv).toContain(',657.6,');expect(csv).toContain(',658,');expect(JSON.stringify(d)).toBe(before);
 });
+
+it('FRBC121EB closed source facts and no implementation of trays/opening/support crossformat',async()=>{
+ const d=makeDocument(createDefaultProject('retail'),[],[],[]),level=d.levels[0]!;
+ const f:Fixture={id:'frbc',name:'FRBC121EB',kind:'freezer',manufacturer:'フジマック',model:'FRBC121EB',assetPresetId:'fujimak-frbc121eb-closed',shapeKey:'blast-chiller-handleless-split-closed',levelId:level.id,x:1,y:1,width:.84,depth:.88,height:1.95,rotation:0,color:'#888',locked:false,placementMode:'floor'};
+ d.fixtures=[f,{...f,id:'edited',height:1.96,x:3},{...f,id:'legacy',assetPresetId:'fujimak-frbc121e',model:'FRBC121E',shapeKey:'fridge-vertical',x:5}];const before=JSON.stringify(d);const a=equipmentScheduleEntries(d);
+ expect(a[0]!.lines[5]).toContain('閉扉・停止参考（12段は資料値・内部未実装）・上面支持なし');expect(a[1]!.mountNeedsReview).toBe(true);expect(a[2]!.lines[5]).toBe('床置き');
+ const csv=(await fixturesCsvBlob(d).text()).replace(/^\uFEFF/,'').split('\r\n').map(l=>l.split(','));const i=(name:string)=>csv[0]!.indexOf(name);
+ expect(csv[1]![i('XY位置基準')]).toContain('12段は資料値・内部未実装');expect(csv[2]![i('XY位置基準')]).toContain('要確認');expect(csv[3]![i('XY位置基準')]).not.toContain('FRBC');
+ const svg=await (await svgBlob(d)).text();expect(svg).toContain('data-frbc-reference-status="valid"');expect(svg).toContain('data-frbc-reference-status="needs-review"');
+ const raw=await dxfBlob(d).text();expect(raw).toContain('FRBC_STAGE_COUNT_SOURCE=12');expect(raw).toContain('FRBC_INTERNAL_TRAYS_MODELED=NO');expect(raw).toContain('FRBC_TOP_SUPPORT=NONE');expect(JSON.stringify(d)).toBe(before);
+});

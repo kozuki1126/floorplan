@@ -3,6 +3,7 @@ import { fixturePlacementMode, coldWorktableDeckOverlay, isMgtxNominalReference 
 import { orderedPlanFixtures } from '../lib/fixturePlanPaintOrder';
 import { planFixtureOverlapCandidates, type FixtureOverlapRelation } from '../lib/fixtureOverlapSelection';
 import { lateralShowcasePlanMarks } from '../lib/lateralShowcasePlanSymbol';
+import { frbcClosedPlanMarks } from '../lib/frbcClosedPlanSymbol';
 import { bsm126rPlanMarks } from '../lib/bsm126rPlanSymbol';
 import { daikinClosedWallPlanMarks } from '../lib/daikinClosedWallPlanSymbol';
 import { nocriaWallPlanMarks } from '../lib/nocriaWallPlanSymbol';
@@ -4201,6 +4202,13 @@ function FixturePlanSymbol({ fixture, scale }: { fixture: Fixture; scale: number
       <rect data-role="fixture-sar-inner-tray" data-reference-width-mm="1090" data-reference-depth-mm="697" data-reference-kind="nominal-inner-tray-not-support" {...inner}/>
       {glass.map((line,i)=><line key={i} data-role="fixture-sar-glass-reference" data-reference-kind="independent-glass-centerline" {...line}/>)}
       {casters.map((caster,i)=><ellipse key={i} data-role="fixture-sar-caster-center-reference" data-reference-kind="nominal-center-schematic" {...caster} strokeDasharray={`${3/scale} ${2/scale}`} fill="none"/>)}
+    </g>;
+  }
+  if(symbol==='blast-chiller-handleless-split-closed'&&fixture.assetPresetId==='fujimak-frbc121eb-closed'){
+    const {frontBand,divider}=frbcClosedPlanMarks(cx,cy,width,depth);
+    return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
+      <rect data-role="fixture-frbc-front-cap-reference" data-reference-kind="independent-static-facade-projection" {...frontBand}/>
+      <line data-role="fixture-frbc-facade-divider-projection-reference" data-reference-kind="independent-static-facade-projection" {...divider} strokeDasharray={`${3/scale} ${2/scale}`}/>
     </g>;
   }
   if (fixture.kind === 'fridge' || fixture.kind === 'freezer' || symbol === 'fridge-vertical' || symbol === 'fridge-counter') {

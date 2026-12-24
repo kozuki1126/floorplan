@@ -1,0 +1,476 @@
+{
+  "assetId": "fujimak-frbc121eb-closed",
+  "revision": "0.1.2",
+  "manufacturer": "フジマック",
+  "model": "FRBC121EB",
+  "dimensionsMm": {
+    "width": 840,
+    "depth": 880,
+    "height": 1950
+  },
+  "source": {
+    "officialProduct": "https://www.fujimak.co.jp/products/02/000344.html",
+    "officialExactPhoto": "https://www.fujimak.co.jp/products/upload_files/img/FRBC121EB.jpg",
+    "officialWebCatalogue": "https://fujimak.meclib.jp/library/books/BlastFreezer/book/index.html",
+    "drawingStatus": "Exact component dimension drawing not independently obtained; official nominal dimension text and model-labeled front photo used. All detailed geometry authored visual approximation."
+  },
+  "scope": "Static OFF nominal closed frontal exterior, 12-stage FRBC121EB named variant. Separate maintenance and loading panels, no exposed external handle, left-opening source statement; no moving doors, interior racks, loaded food, airflow, cooling/cleaning/electrical/plumbing, operation/load/install certification. Existing older FRBC121E generic remains unchanged (distinct exact successor). Individual component proportions and rear/side details approximate.",
+  "fidelity": {
+    "appearance": "Independent closed tall cabinet, separate narrow maintenance and wide loading doors, blank dark control panel, 4 lower grille rows as shallow static decorative recesses with vertical bars, 4 static floor contacts. No logos, manufacturer textures, functional internal mechanisms or moving assemblies."
+  },
+  "placement": {
+    "mode": "floor",
+    "supportSurface": false,
+    "front": "Blender -Y / glTF +Z"
+  },
+  "qaTargets": {
+    "envelopeToleranceMm": 0.05,
+    "lodTriangles": {
+      "near": 12000,
+      "mid": 3000,
+      "far": 500
+    }
+  },
+  "revisionNote": "Far-only grille refinement: 14 narrow recess gaps per row, wider fins for visual density. Near/Mid geometry/material unchanged except revision metadata. Nominal unchanged.",
+  "sourceFacts": {
+    "reviewed": "2026-12-24 JST",
+    "manufacturer": "フジマック",
+    "model": "FRBC121EB",
+    "officialProduct": "https://www.fujimak.co.jp/products/02/000344.html",
+    "officialExactPhoto": "https://www.fujimak.co.jp/products/upload_files/img/FRBC121EB.jpg",
+    "officialWebCatalog": "https://fujimak.meclib.jp/library/books/BlastFreezer/book/index.html",
+    "officialNominalEnvelopeMm": [
+      840,
+      880,
+      1950
+    ],
+    "officialModelFacts": "12-stage, handleless, separate maintenance and loading doors, left-opening source statement. FRBC121EB model distinct from FRBC121EBW and legacy FRBC121E. Model-labeled exact front photo shows stainless cabinet, narrow left maintenance section with control panel, wide right loading section, lower four horizontal grilles, visible two front feet. Rear and component details not independently confirmed; geometrical proxy only.",
+    "drawingLimitation": "Official web catalogue link accessible as viewer shell; exact individual dimension drawing not independently read. No guessed dimensions called manufacturer verified. Width/depth/height official product text only; closed nominal envelope and approximation status explicit.",
+    "excluded": "No actual opening/hinge operation, door swing clearance, inner trays, food, blower/refrigerant, cooling/cleaning/electric, sanitation/load/installation/functional claims. No source image/copyrighted photo or CAD copied, no logos/UI. Floor fixture no upper support."
+  },
+  "validation": {
+    "assetId": "fujimak-frbc121eb-closed",
+    "revision": "0.1.2",
+    "blenderVersion": "4.3.2",
+    "targetMm": [
+      840,
+      880,
+      1950
+    ],
+    "lods": [
+      {
+        "lod": "near",
+        "source": {
+          "minMm": [
+            -419.99998688697815,
+            -439.9999976158142,
+            0.0
+          ],
+          "maxMm": [
+            419.99998688697815,
+            439.9999976158142,
+            1950.0000476837158
+          ],
+          "envelopeMm": [
+            839.9999737739563,
+            879.9999952316284,
+            1950.0000476837158
+          ],
+          "triangles": 3364,
+          "materials": 4
+        },
+        "glbRoundTrip": {
+          "minMm": [
+            -419.99998688697815,
+            -439.9999976158142,
+            0.0
+          ],
+          "maxMm": [
+            419.99998688697815,
+            439.9999976158142,
+            1950.0000476837158
+          ],
+          "envelopeMm": [
+            839.9999737739563,
+            879.9999952316284,
+            1950.0000476837158
+          ],
+          "triangles": 3364,
+          "materials": 4
+        },
+        "glbBytes": 174120,
+        "glbSha256": "b723530521a9b74f2c204b285855e0a9c88d17744d0bb0bc2249bddf8ccbf086",
+        "blendSha256": "ebfe6bab8aa70641702715d17abd2c807987ce232060140412a776202c52fee5",
+        "drawPrimitives": 4,
+        "checks": {
+          "sourceEnvelope": true,
+          "roundTripEnvelope": true,
+          "roundTripAnchor": true,
+          "identityTransforms": true,
+          "triangleBudget": true,
+          "drawBudget": true,
+          "sizeBudget": true,
+          "materials": true,
+          "noExternalUri": true,
+          "assetExtras": true
+        },
+        "result": "PASS"
+      },
+      {
+        "lod": "mid",
+        "source": {
+          "minMm": [
+            -419.99998688697815,
+            -439.9999976158142,
+            0.0
+          ],
+          "maxMm": [
+            419.99998688697815,
+            439.9999976158142,
+            1950.0000476837158
+          ],
+          "envelopeMm": [
+            839.9999737739563,
+            879.9999952316284,
+            1950.0000476837158
+          ],
+          "triangles": 1668,
+          "materials": 4
+        },
+        "glbRoundTrip": {
+          "minMm": [
+            -419.99998688697815,
+            -439.9999976158142,
+            0.0
+          ],
+          "maxMm": [
+            419.99998688697815,
+            439.9999976158142,
+            1950.0000476837158
+          ],
+          "envelopeMm": [
+            839.9999737739563,
+            879.9999952316284,
+            1950.0000476837158
+          ],
+          "triangles": 1668,
+          "materials": 4
+        },
+        "glbBytes": 88668,
+        "glbSha256": "86d6a36789c1df59b6d92e9307da6e7f58eccf5c47d9b4cd945ffa153618bfb9",
+        "blendSha256": null,
+        "drawPrimitives": 4,
+        "checks": {
+          "sourceEnvelope": true,
+          "roundTripEnvelope": true,
+          "roundTripAnchor": true,
+          "identityTransforms": true,
+          "triangleBudget": true,
+          "drawBudget": true,
+          "sizeBudget": true,
+          "materials": true,
+          "noExternalUri": true,
+          "assetExtras": true
+        },
+        "result": "PASS"
+      },
+      {
+        "lod": "far",
+        "source": {
+          "minMm": [
+            -419.99998688697815,
+            -439.9999976158142,
+            0.0
+          ],
+          "maxMm": [
+            419.99998688697815,
+            439.9999976158142,
+            1950.0000476837158
+          ],
+          "envelopeMm": [
+            839.9999737739563,
+            879.9999952316284,
+            1950.0000476837158
+          ],
+          "triangles": 500,
+          "materials": 4
+        },
+        "glbRoundTrip": {
+          "minMm": [
+            -419.99998688697815,
+            -439.9999976158142,
+            0.0
+          ],
+          "maxMm": [
+            419.99998688697815,
+            439.9999976158142,
+            1950.0000476837158
+          ],
+          "envelopeMm": [
+            839.9999737739563,
+            879.9999952316284,
+            1950.0000476837158
+          ],
+          "triangles": 500,
+          "materials": 4
+        },
+        "glbBytes": 30968,
+        "glbSha256": "ddcb440e4e20144fa4bc32e9ebcbb6fab0dadf705cfdfb1a1b86947b9e340412",
+        "blendSha256": null,
+        "drawPrimitives": 4,
+        "checks": {
+          "sourceEnvelope": true,
+          "roundTripEnvelope": true,
+          "roundTripAnchor": true,
+          "identityTransforms": true,
+          "triangleBudget": true,
+          "drawBudget": true,
+          "sizeBudget": true,
+          "materials": true,
+          "noExternalUri": true,
+          "assetExtras": true
+        },
+        "result": "PASS"
+      }
+    ],
+    "result": "PASS",
+    "limits": [
+      "No manufacturer visual endorsement, cooling, cleaning, electrical, load, operation, installation or safety certification",
+      "No app integration"
+    ]
+  },
+  "strictValidation": [
+    {
+      "lod": "near",
+      "sha256": "b723530521a9b74f2c204b285855e0a9c88d17744d0bb0bc2249bddf8ccbf086",
+      "topPlaneBoundsMm": [
+        840.0,
+        0.0,
+        880.0
+      ],
+      "rawTriangles": 3364,
+      "degenerateTriangles": 0,
+      "draws": 4,
+      "strictMinMm": [
+        -419.99998688697815,
+        0.0,
+        -439.9999976158142
+      ],
+      "strictMaxMm": [
+        419.99998688697815,
+        1950.0000476837158,
+        439.9999976158142
+      ],
+      "actualMinMm": [
+        -420.0,
+        0.0,
+        -440.0
+      ],
+      "actualMaxMm": [
+        420.0,
+        1950.0,
+        440.0
+      ],
+      "checks": {
+        "identity": true,
+        "strictMatchesActual": true,
+        "actualNominalEnvelope": true,
+        "bottomAnchor": true,
+        "nonDegenerate": true,
+        "drawCap": true,
+        "rawTriangleCap": true,
+        "exactAssetExtras": true,
+        "noExternalUri": true,
+        "noTexture": true
+      },
+      "pass": true
+    },
+    {
+      "lod": "mid",
+      "sha256": "86d6a36789c1df59b6d92e9307da6e7f58eccf5c47d9b4cd945ffa153618bfb9",
+      "topPlaneBoundsMm": [
+        840.0,
+        0.0,
+        880.0
+      ],
+      "rawTriangles": 1668,
+      "degenerateTriangles": 0,
+      "draws": 4,
+      "strictMinMm": [
+        -419.99998688697815,
+        0.0,
+        -439.9999976158142
+      ],
+      "strictMaxMm": [
+        419.99998688697815,
+        1950.0000476837158,
+        439.9999976158142
+      ],
+      "actualMinMm": [
+        -420.0,
+        0.0,
+        -440.0
+      ],
+      "actualMaxMm": [
+        420.0,
+        1950.0,
+        440.0
+      ],
+      "checks": {
+        "identity": true,
+        "strictMatchesActual": true,
+        "actualNominalEnvelope": true,
+        "bottomAnchor": true,
+        "nonDegenerate": true,
+        "drawCap": true,
+        "rawTriangleCap": true,
+        "exactAssetExtras": true,
+        "noExternalUri": true,
+        "noTexture": true
+      },
+      "pass": true
+    },
+    {
+      "lod": "far",
+      "sha256": "ddcb440e4e20144fa4bc32e9ebcbb6fab0dadf705cfdfb1a1b86947b9e340412",
+      "topPlaneBoundsMm": [
+        840.0,
+        0.0,
+        880.0
+      ],
+      "rawTriangles": 500,
+      "degenerateTriangles": 0,
+      "draws": 4,
+      "strictMinMm": [
+        -419.99998688697815,
+        0.0,
+        -439.9999976158142
+      ],
+      "strictMaxMm": [
+        419.99998688697815,
+        1950.0000476837158,
+        439.9999976158142
+      ],
+      "actualMinMm": [
+        -420.0,
+        0.0,
+        -440.0
+      ],
+      "actualMaxMm": [
+        420.0,
+        1950.0,
+        440.0
+      ],
+      "checks": {
+        "identity": true,
+        "strictMatchesActual": true,
+        "actualNominalEnvelope": true,
+        "bottomAnchor": true,
+        "nonDegenerate": true,
+        "drawCap": true,
+        "rawTriangleCap": true,
+        "exactAssetExtras": true,
+        "noExternalUri": true,
+        "noTexture": true
+      },
+      "pass": true
+    }
+  ],
+  "additionalArchiveProofs": {
+    "geometry-validation.json": "f70bb448a5138d13e5437ae3dfe67d7dc03c781dac5a6cbbeeac13011194ae88",
+    "outer-plane-overlap.json": "d1a05cb1a876104dabb4ace409f99346a3329148435c37a305e57f8049659318",
+    "visual-review.json": "e85f8191f784121571925c2d34bd6990fa1755cd81f275b86d7d65a0edc0d892",
+    "review-four.jpg": "551baccab054c801ef904c92251bc6c11e43a981dc3c384d779ddaa5ec8075f3"
+  },
+  "presetManufacturer": "フジマック",
+  "catalogContract": {
+    "presetId": "fujimak-frbc121eb-closed",
+    "kind": "freezer",
+    "category": "refrigeration",
+    "shapeKey": "blast-chiller-handleless-split-closed",
+    "placementMode": "floor",
+    "exactModeledClosedDimensionsMm": [
+      840,
+      880,
+      1950
+    ],
+    "officialTwelveStageDesignationOnly": true,
+    "internalTraysModeled": false,
+    "individualComponentDrawingUnavailable": true,
+    "closedOff": true,
+    "ownSupport": false,
+    "upperSupport": false,
+    "legacyPresetId": "fujimak-frbc121e",
+    "legacyModelUnchanged": true
+  },
+  "sourceArchive": {
+    "path": "assets/pilots/fujimak-frbc121eb-closed-v0.1.2-candidate.zip",
+    "sha256": "4776b7106faca032057243113712cd8335cc2299ff75980940c6d063863e0760",
+    "revision": "0.1.2"
+  },
+  "runtimeEvidence": {
+    "snapshotIndexSha256": "3e31b5344304d48768fd5e1f39a5222031c312d32cb64d26f1317f536ca3142c",
+    "sourceManifestBeforeAfterSha256": "91c7e3cbb8577ca01c916b7cbce22774b16fd1066a4ec09a4869485571ddcf80",
+    "renderer": {
+      "environment": "VM software WebGL only, not physical GPU or optical/material certification",
+      "isolatedNative": 1,
+      "farTriangles": 500,
+      "farDraws": 4,
+      "farBytes": 30968,
+      "fullNative": 12,
+      "fullTriangles": 4614,
+      "fullDraws": 41,
+      "fullBytes": 325996,
+      "invalidNative": 0,
+      "rawChecks": "43/43 (19 isolated +20 full +4 invalid)",
+      "raw": "Authenticated Near3364/4 and Far500/4, exact W840 D880 H1950 and native bounds ±420/0–1950/±440 at FL0, scale1; 9 rays each blank screen and closed narrow maintenance/wide loading faces, divider3, top gasket/rear9, 4 lower shallow decorative grille rows216 fin and216 gap rays, 4 floor contacts. No emission, texture or target light. Full12 allNear, legacy SSU precise H657.5 FL800 unchanged. Invalid new H1950.5/D881/model mismatch one inert authored box no emission/light; old E historic9draw actual H1929.72 D975 vs authored H1950 D880 preserved, not certified. JSON unchanged. Raw original GLB SHA ISO f152b89f518a1a27b515ec56c8fb728ccee6d274eebd897a3919fde4d6d04c01, full2f98d850282ce982702c3e718ec106bd254be5befe9301518b19f91b1376fd90, invalid d0a6104d87771d6dfca8113bfca81145df4db8ee62c7abd885f3aabea1b7f02b.",
+      "limitations": "dark matte stainless appearance and screen, grille reads but weak reflections; component dimensions independent approximations and no internal racks modeled. No AAA, physical airflow/cooling, open movement or installation certification."
+    },
+    "ui": "17/17 actual errors0. Exact W840 D880 H1950 dynamic FL0–1950, old FRBC121E same nominal dimensions but generic separate. 12-stage official designation only/no model racks, component dimension drawing unavailable, closed OFF and no support. Plan cap826×46 and divider x+140 front46mm independent facade projection, not roof or swing; edited +0.5 mismatch but geometric FL, invalid support unknown and ref-only removal, rotation/Undo, mobile320/390, reload JSON unchanged.",
+    "drawings": "A3 1:20 exact37 native paths/46 reference marks actual W840 D880 H1950, old E/edited H1960 24 generic paths no refs; physical front narrow-left/wide-right and application projected divider +X, no internal racks, opening/swing or upper support; six independent R12 CAD audit/fix0 and resave exact dimensions, arch m audit0, A4/CSV/SVG/DXF/JSON byte exact. Title/layout narrowly fits with 4.424mm gap, no overlap. No JIS conformity.",
+    "evidenceSummary": "Final 3e31b534 actual ISO1/full12/invalid0 raw43/43; UI17/17; A3 native37 6 CAD audit0; suite120/2036/0 failure docs167/0; old generic preserved; no equipment function.",
+    "visualSummary": "Software WebGL actual isolated/full and four-view studio. Far500/4 after same-camera fine grille improvement and Near/Mid exact inherited proof. Dark matte cabinet with weak reflections, component/rear/side independent approximation, no physical GPU, optics or AAA certification.",
+    "proofFiles": [
+      {
+        "path": "evidence/aaa-20261224-1805/frbc-jis-crossformat-actual.zip",
+        "bytes": 153134,
+        "sha256": "56a0bd09be8dfdf5cbdedd6c1abb5585817b976abdce03ae3eeca1061b520af8"
+      },
+      {
+        "path": "evidence/aaa-20261224-1805/frbc-jis-native-pdf-exact.zip",
+        "bytes": 373416,
+        "sha256": "c39a571f234b05318555db8a8445dd5d5e5cc1f25060b88df2168137ea2f0dbf"
+      },
+      {
+        "path": "evidence/aaa-20261224-1805/frbc-jis-a3-a4-pdf.zip",
+        "bytes": 322299,
+        "sha256": "1110e74372da41cd24b9365fd930ce7b71b05dd1e3d2952ed65e1436dc8e814e"
+      },
+      {
+        "path": "evidence/aaa-20261224-1805/frbc-jis-native-pdf-legacy.zip",
+        "bytes": 296168,
+        "sha256": "11a279701d49bb66c805e3bd225d22e28ffa32db24f439cb642046051f658e0e"
+      },
+      {
+        "path": "evidence/aaa-20261224-1805/frbc-jis-native-pdf-resized.zip",
+        "bytes": 304727,
+        "sha256": "7f90265174de26c8e7b2fe4b176b5d4fe8a399f32cceefa7257c0bbe368ac7af"
+      },
+      {
+        "path": "evidence/aaa-20261224-1805/frbc-ui-final-actual.zip",
+        "bytes": 1564058,
+        "sha256": "a3e36c2e526e56fbc4aafdb62e59725d350807713bd05a63bee026d0cf779588"
+      },
+      {
+        "path": "evidence/aaa-20261224-1805/frbc-renderer-final-actual-compact.zip",
+        "bytes": 367685,
+        "sha256": "935db46e63097dab7a10f83c950d26d33cec3bf9c138c7ba68f96616f76dd89a"
+      }
+    ],
+    "suiteLog": {
+      "path": "evidence/aaa-20261224-1805/full-suite-final.log",
+      "sha256": "a9e5f654255e99b8be441e2deb57878ff5ace0e904965f0134c0f75ede0601f0"
+    }
+  },
+  "release": "not released"
+}

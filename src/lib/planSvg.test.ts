@@ -2072,3 +2072,10 @@ it('BSM1-126R plan distinct backguard/bowl/board, correct top orientation and ol
   const s=buildPlanSvg(floorplan({fixtures:[old],zones:[]}));expect(s).not.toContain('fixture-bsm126r-');expect(s).not.toContain('data-bsm126r-reference-status');
  }
 });
+
+it('FRBC121EB plan static front cap and schematic facade divider, no upper support/old migration',()=>{
+ const f:Fixture={...fixture,id:'frbc',name:'FRBC121EB',kind:'freezer',manufacturer:'フジマック',model:'FRBC121EB',shapeKey:'blast-chiller-handleless-split-closed',assetPresetId:'fujimak-frbc121eb-closed',placementMode:'floor',width:.84,depth:.88,height:1.95,x:1,y:1,rotation:30,phase:'new'};
+ const d=floorplan({fixtures:[f],zones:[]}),before=JSON.stringify(d),svg=buildPlanSvg(d);
+ expect(svg).toContain('data-frbc-reference-status="valid" data-frbc-top-support="none" data-frbc-stage-count-source="12" data-frbc-internal-trays-modeled="no" data-frbc-opening-modeled="no"');expect(svg).toContain('fixture-frbc-front-cap-reference');expect(svg).toContain('fixture-frbc-facade-divider-projection-reference" data-reference-kind="approximate-front-facade-not-roof-seam-or-swing"');expect(JSON.stringify(d)).toBe(before);
+ const old=buildPlanSvg(floorplan({fixtures:[{...f,assetPresetId:'fujimak-frbc121e',model:'FRBC121E',shapeKey:'fridge-vertical'}],zones:[]}));expect(old).not.toContain('fixture-frbc-');expect(old).not.toContain('data-frbc-reference-status');
+});

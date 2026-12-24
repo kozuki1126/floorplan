@@ -177,3 +177,10 @@ it('BSM1-126R physical full H950 vs worktop800, 43 native reference/envelope pat
  expect(split.shapes).toHaveLength(43);expect(split.shapes.filter(x=>x.dash.join(',')==='0.5,1')).toHaveLength(2);
  for(const id of ['legacy','rn'])expect(splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,id)).shapes).toHaveLength(24);
 });
+
+it('FRBC121EB closed public dimensions and 37 native path exterior only, no hidden trays or opening',()=>{
+ const f:Fixture={...fixture,id:'frbc',name:'FRBC121EB',kind:'freezer',manufacturer:'フジマック',model:'FRBC121EB',assetPresetId:'fujimak-frbc121eb-closed',shapeKey:'blast-chiller-handleless-split-closed',width:.84,depth:.88,height:1.95,placementMode:'floor'};
+ const d=makeDocument(createDefaultProject('retail'),[],[f,{...f,id:'legacy',assetPresetId:'fujimak-frbc121e',model:'FRBC121E',shapeKey:'fridge-vertical'}],[]);
+ const split=splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,f.id));expect(split.labels.map(v=>v.text)).toEqual(['W 840','H 1950','D 880']);expect(split.shapes.filter(x=>x.kind==='rect'&&x.strokeWidth===.45).map(x=>[x.w,x.h])).toEqual([[42,44],[42,97.5],[44,97.5]]);
+ expect(split.shapes).toHaveLength(37);expect(splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,'legacy')).shapes).toHaveLength(24);
+});

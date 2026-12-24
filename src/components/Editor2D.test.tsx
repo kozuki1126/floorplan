@@ -1719,3 +1719,9 @@ it('BSM backguard plan marks separate bowl/board/drain center, old R and RN gene
  const markup=renderEditor(false,{fixtures:[f],initialScale:150});for(const role of ['backguard','bowl','drainboard'])expect(markup.match(new RegExp('data-role="fixture-bsm126r-'+role+'-reference"','g'))).toHaveLength(1);expect(markup.match(/data-role="fixture-bsm126r-drain-center-reference"/g)).toHaveLength(2);
  for(const id of ['maruzen-bsm1-126r','maruzen-bsm1-126rn']){const old={...f,assetPresetId:id,shapeKey:'sink-single' as const,height:.8};expect(renderEditor(false,{fixtures:[old],initialScale:150})).not.toContain('fixture-bsm126r-bowl-reference');}
 });
+
+it('FRBC façade projection marks are new scoped, not roof seam or door swing, old E generic unchanged',()=>{
+ const f:Fixture={...createFixture('freezer',2,3),id:'frbc',assetPresetId:'fujimak-frbc121eb-closed',shapeKey:'blast-chiller-handleless-split-closed',width:.84,depth:.88,height:1.95,x:2,y:3,rotation:30,placementMode:'floor'};
+ const markup=renderEditor(false,{fixtures:[f],initialScale:150});expect(markup.match(/data-role="fixture-frbc-front-cap-reference"/g)).toHaveLength(1);expect(markup.match(/data-role="fixture-frbc-facade-divider-projection-reference"/g)).toHaveLength(1);expect(markup).toContain('independent-static-facade-projection');
+ const old={...f,assetPresetId:'fujimak-frbc121e',shapeKey:'fridge-vertical' as const};expect(renderEditor(false,{fixtures:[old],initialScale:150})).not.toContain('fixture-frbc-front-cap-reference');
+});

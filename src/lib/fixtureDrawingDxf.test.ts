@@ -176,3 +176,11 @@ it('BSM1-126R native mm full950 vs nominal800, actual left bowl/right board refe
  expect(extent(shapes(all,'equipment-reference-bsm126r-bowl','top')).x).toBe(40);expect(extent(shapes(all,'equipment-reference-bsm126r-drainboard','top')).x).toBe(600);expect(raw).toContain('BSM126R_WORKTOP_H_MM=800');expect(raw).toContain('BSM126R_TOP_SUPPORT=NONE');
  for(const id of ['legacy','rn'])expect(entities(buildEquipmentDrawingDxf(d,id)).filter(e=>v(e,8)?.startsWith('EQ_REF_'))).toHaveLength(0);expect(JSON.stringify(d)).toBe(before);
 });
+
+it('FRBC121EB true model mm closed and source12 stage not actual tray geometry',()=>{
+ const f:Fixture={...bs2,id:'frbc',name:'FRBC121EB',kind:'freezer',manufacturer:'フジマック',model:'FRBC121EB',assetPresetId:'fujimak-frbc121eb-closed',shapeKey:'blast-chiller-handleless-split-closed',width:.84,depth:.88,height:1.95,placementMode:'floor'};
+ const d=make([f,{...f,id:'legacy',assetPresetId:'fujimak-frbc121e',model:'FRBC121E',shapeKey:'fridge-vertical'}]),before=JSON.stringify(d),raw=buildEquipmentDrawingDxf(d,f.id),all=entities(raw);
+ expect(extent(all.filter(e=>layer(e,'EQ_ENV_FRONT')))).toEqual({x:0,y:0,w:840,h:1950});expect(extent(all.filter(e=>layer(e,'EQ_ENV_TOP'))).h).toBe(880);
+ expect(extent(shapes(all,'equipment-reference-frbc-maintenance-door','front')).x).toBe(15);expect(extent(shapes(all,'equipment-reference-frbc-loading-door','front')).x).toBe(288);expect(raw).toContain('FRBC_STAGE_COUNT_SOURCE=12');expect(raw).toContain('FRBC_INTERNAL_TRAYS_MODELED=NO');expect(raw).toContain('FRBC_OPENING_MODELED=NO');
+ expect(entities(buildEquipmentDrawingDxf(d,'legacy')).filter(e=>v(e,8)?.startsWith('EQ_REF_'))).toHaveLength(0);expect(JSON.stringify(d)).toBe(before);
+});

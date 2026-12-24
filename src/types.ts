@@ -382,6 +382,7 @@ export type FixtureShapeKey =
   | 'stove-range'
   | 'gas-table-four-ring-backguard-nominal'
   | 'fridge-vertical'
+  | 'blast-chiller-handleless-split-closed'
   | 'fridge-counter'
   | 'showcase-island'
   | 'showcase-island-open-glass'

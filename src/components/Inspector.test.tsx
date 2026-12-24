@@ -200,3 +200,7 @@ it('BSM1-126R total backguard reference distinct from worktop and no upper suppo
  const old=catalogModelAvailability('maruzen-bsm1-126r'),fresh=catalogModelAvailability('maruzen-bsm1-126r-bg950'),rn=catalogModelAvailability('maruzen-bsm1-126rn');
  expect(old.label).toContain('旧天板高参照');expect(fresh.label).toContain('BG込H950');expect(fresh.detail).toContain('天板高800mm');expect(fresh.detail).toContain('載置支持対象外');expect(fresh.detail).toContain('施工未認証');expect(rn.label).not.toContain('BG込H950');
 });
+
+it('FRBC121EB nominal closed separate from older generic and 12-stage source fact, not inner rack',()=>{
+ const old=catalogModelAvailability('fujimak-frbc121e'),fresh=catalogModelAvailability('fujimak-frbc121eb-closed');expect(old.label).toContain('旧型番参照');expect(fresh.label).toContain('閉扉停止');expect(fresh.detail).toContain('840×880×1950mm');expect(fresh.detail).toContain('部品寸法図未取得');expect(fresh.detail).toContain('庫内ラック未モデル');expect(fresh.detail).toContain('施工未認証');
+});

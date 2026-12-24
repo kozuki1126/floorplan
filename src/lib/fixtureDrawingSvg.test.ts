@@ -269,3 +269,13 @@ it('BSM1-126R full H950 distinct from worktop H800, bowl-left and board-right ph
   const c=parseSvg(buildEquipmentDrawingSvg(doc([control]),f.id));expect(metadata(c).reference).toBeNull();expect(find(c,'equipment-reference-lines')).toHaveLength(0);
  }
 });
+
+it('FRBC121EB exact closed W840 D880 H1950, source12-stage not modeled; old E separate',()=>{
+ const f:Fixture={...bs2,id:'frbc',name:'FRBC121EB',kind:'freezer',manufacturer:'フジマック',model:'FRBC121EB',assetPresetId:'fujimak-frbc121eb-closed',shapeKey:'blast-chiller-handleless-split-closed',placementMode:'floor',width:.84,depth:.88,height:1.95,phase:'new'};
+ const d=doc([f]),before=JSON.stringify(d),root=parseSvg(buildEquipmentDrawingSvg(d,f.id)),m=metadata(root);
+ expect(m.scaleDenominator).toBe(20);expect(m.registeredDimensionsMm).toEqual({width:840,depth:880,height:1950});expect(m.manufacturerNominalDimensionsMm).toEqual(m.registeredDimensionsMm);expect(m.manufacturerNominalDetailsMm.manufacturerStageCount).toBe(12);expect(m.manufacturerNominalDetailsMm.stageCountNotModeled).toBe(true);expect(m.topSupport).toBe(false);expect(m.reference.nearSha256).toMatch(/^b7235305/);
+ expect(find(root,'equipment-reference-frbc-maintenance-door')).toHaveLength(1);expect(find(root,'equipment-reference-frbc-loading-door')).toHaveLength(1);expect(find(root,'equipment-reference-frbc-decorative-grille')).toHaveLength(4);expect(JSON.stringify(d)).toBe(before);
+ for(const control of [{...f,assetPresetId:'fujimak-frbc121e',model:'FRBC121E',shapeKey:'fridge-vertical' as const},{...f,height:1.96},{...f,placementMode:'wall' as const},{...f,fixtureTypeId:'unknown'}]){
+  const c=parseSvg(buildEquipmentDrawingSvg(doc([control]),f.id));expect(metadata(c).reference).toBeNull();expect(find(c,'equipment-reference-lines')).toHaveLength(0);
+ }
+});
