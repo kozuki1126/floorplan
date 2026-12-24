@@ -201,11 +201,11 @@ export function Header({
               aria-pressed={displayInteractionMode === 'editing'}
               aria-describedby="interaction-mode-status"
               tabIndex={displayInteractionMode === 'editing' ? 0 : -1}
-              title="編集モード：設計を編集できます。滑らかな軽量描画を使用します"
+              title="編集モード：設計を編集できます。実描画品質は3D画面で確認してください"
               onClick={() => requestInteractionMode('editing')}
             >
               <PencilRuler size={14} aria-hidden="true" />
-              <span>編集</span><small>設計・軽量</small>
+              <span>編集</span><small>設計・編集</small>
             </button>
             <button
               type="button"
@@ -214,11 +214,11 @@ export function Header({
               aria-pressed={displayInteractionMode === 'viewing'}
               aria-describedby="interaction-mode-status"
               tabIndex={displayInteractionMode === 'viewing' ? 0 : -1}
-              title="閲覧モード：設計データを保護し、光・影・質感を高品質表示します"
+              title="閲覧モード：設計データを編集から保護します。実描画品質は3D画面で確認してください"
               onClick={() => requestInteractionMode('viewing')}
             >
               <Eye size={14} aria-hidden="true" />
-              <span>閲覧</span><small>保護・高品質</small>
+              <span>閲覧</span><small>編集保護</small>
             </button>
           </div>
           <div
@@ -231,7 +231,7 @@ export function Header({
             <span className="interaction-mode-dot" aria-hidden="true" />
             <span>
               <strong>{displayInteractionMode === 'editing' ? '編集可能' : '編集保護'}</strong>
-              <small>{displayInteractionMode === 'editing' ? '軽量描画' : '高品質描画'}</small>
+              <small>品質は3Dで確認</small>
             </span>
           </div>
         </div>

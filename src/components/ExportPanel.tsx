@@ -34,6 +34,7 @@ import { prewarmPlanExportWorker } from '../lib/planSvgAsync';
 import { equipmentDrawingSvgBlob,equipmentDrawingPdfBlob } from '../lib/fixtureDrawingExport';
 import { buildEquipmentDrawingSvg } from '../lib/fixtureDrawingSvg';
 import { equipmentDrawingDxfBlob } from '../lib/fixtureDrawingDxf';
+import { equipmentDrawingDimensionDxfBlob } from '../lib/fixtureDrawingDxfDimension';
 
 interface ExportPanelProps {
   readOnly?: boolean;
@@ -46,6 +47,18 @@ interface ExportPanelProps {
 }
 
 export const EXPORT_PERFORMANCE_EVENT = 'floorplan:export-performance';
+
+// A scene PNG captures the current rendered stage, not the requested interaction mode.
+// Without same-frame quality metadata, warn rather than imply detailed or certified imagery.
+export async function downloadCurrentThreeViewPng(
+  requestPng: () => Promise<Blob>,
+  filename: string,
+  save: typeof downloadBlob = downloadBlob,
+): Promise<string> {
+  const blob = await requestPng();
+  save(blob, filename);
+  return '3DビューPNGを書き出しました（警告: 描画品質は未確認。軽量・代理表示の場合があります）';
+}
 
 export interface ExportPerformanceTelemetry {
   label: string;
@@ -160,8 +173,8 @@ export function ExportPanel({ readOnly = false, document: doc, activeLevelId, va
     {
       label: '3DビューPNG',
       icon: <FileImage size={15} />,
-      note: '現在の3D視点画像',
-      handler: run('3DビューPNG', async () => downloadBlob(await requestThreePng(), `${projectStem()}_3d.png`)),
+      note: '現在の3D視点画像・軽量／代理表示の場合あり',
+      handler: run('3DビューPNG', () => downloadCurrentThreeViewPng(requestThreePng, `${projectStem()}_3d.png`)),
     },
     {
       label: 'DXF',
@@ -304,6 +317,7 @@ export function ExportPanel({ readOnly = false, document: doc, activeLevelId, va
           <button type="button" className="export-item" disabled={busy!==null||!equipmentEnabled} aria-busy={busy==='単体機器SVG（試作）'} onClick={run('単体機器SVG（試作）',()=>{if(!equipmentEnabled||!equipment)throw new Error('対象設備を確認してください');downloadBlob(equipmentDrawingSvgBlob(doc,equipment.id),`${equipmentStem(equipment.id)}.svg`);})}><span className="export-icon"><FileType2 size={15}/></span><span className="export-text">{busy==='単体機器SVG（試作）'?'書き出し中…':'単体機器SVG（試作）'}<small>A3・正面/上面/右側面・登録包絡と参考線</small></span></button>
           <button type="button" className="export-item" disabled={busy!==null||!equipmentEnabled} aria-busy={busy==='単体機器PDF（試作）'} onClick={run('単体機器PDF（試作）',async()=>{if(!equipmentEnabled||!equipment)throw new Error('対象設備を確認してください');downloadBlob(await equipmentDrawingPdfBlob(doc,equipment.id),`${equipmentStem(equipment.id)}_A3.pdf`);})}><span className="export-icon"><FileText size={15}/></span><span className="export-text">{busy==='単体機器PDF（試作）'?'書き出し中…':'単体機器PDF（試作）'}<small>A3 100%印刷・線/寸法値ベクター、他文字ラスタ</small></span></button>
           <button type="button" className="export-item" disabled={busy!==null||!equipmentEnabled} aria-busy={busy==='単体機器DXF（試作）'} onClick={run('単体機器DXF（試作）',()=>{if(!equipmentEnabled||!equipment)throw new Error('対象設備を確認してください');downloadBlob(equipmentDrawingDxfBlob(doc,equipment.id),`${equipmentStem(equipment.id)}_1unit-1mm_R12.dxf`);})}><span className="export-icon"><FileType2 size={15}/></span><span className="export-text">{busy==='単体機器DXF（試作）'?'書き出し中…':'単体機器DXF（試作）'}<small>R12・原寸1 unit = 1 mm・CAD取込単位mm（建築DXFはm）</small></span></button>
+          <button type="button" className="export-item" disabled={busy!==null||!equipmentEnabled} aria-busy={busy==='単体寸法オブジェクトDXF（試作）'} onClick={run('単体寸法オブジェクトDXF（試作）',()=>{if(!equipmentEnabled||!equipment)throw new Error('対象設備を確認してください');downloadBlob(equipmentDrawingDimensionDxfBlob(doc,equipment.id),`${equipmentStem(equipment.id)}_native-dimensions_1unit-1mm_R12.dxf`);})}><span className="export-icon"><FileType2 size={15}/></span><span className="export-text">{busy==='単体寸法オブジェクトDXF（試作）'?'書き出し中…':'単体寸法オブジェクトDXF（試作）'}<small>R12・原寸mm・W/D/H選択計測・非連動、再編集/施工未認証</small></span></button>
         </div>
       </section>
       <section className="panel-block grow">

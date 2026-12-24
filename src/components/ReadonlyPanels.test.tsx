@@ -117,12 +117,12 @@ describe('read-only panel controls', () => {
     expect(sidebar).toContain('aria-label="条件パネルを閉じる"');
     expect(header).toContain('<header class="app-header" inert=""');
     expect(header).toContain('role="group" aria-label="操作モード。左右矢印キーで切り替え"');
-    expect(header).toContain('title="編集モード：設計を編集できます。滑らかな軽量描画を使用します"');
-    expect(header).toContain('title="閲覧モード：設計データを保護し、光・影・質感を高品質表示します"');
-    expect(header).toContain('<span>編集</span><small>設計・軽量</small>');
-    expect(header).toContain('<span>閲覧</span><small>保護・高品質</small>');
+    expect(header).toContain('title="編集モード：設計を編集できます。実描画品質は3D画面で確認してください"');
+    expect(header).toContain('title="閲覧モード：設計データを編集から保護します。実描画品質は3D画面で確認してください"');
+    expect(header).toContain('<span>編集</span><small>設計・編集</small>');
+    expect(header).toContain('<span>閲覧</span><small>編集保護</small>');
     expect(header).toContain('class="interaction-mode-status editing" role="status" aria-live="polite"');
-    expect(header).toContain('<strong>編集可能</strong><small>軽量描画</small>');
+    expect(header).toContain('<strong>編集可能</strong><small>品質は3Dで確認</small>');
     expect(header).toMatch(/data-group-value="editing"[^>]*tabindex="0"/);
     expect(header).toMatch(/data-group-value="viewing"[^>]*tabindex="-1"/);
   });

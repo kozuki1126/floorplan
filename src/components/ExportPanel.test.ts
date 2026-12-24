@@ -74,3 +74,15 @@ it('keeps equipment CAD scope distinct from building DXF and refuses stale floor
  const d=makeDocument(createDefaultProject('retail'),[],[f],[]);const selection=resolveEquipmentExportSelection(d,'level_ground',{levelId:'level_ground',fixtureId:f.id});
  expect(selection.enabled).toBe(true);expect(await equipmentDrawingDxfBlob(d,selection.equipment!.id).text()).toContain('1 UNIT = 1 MM');expect(resolveEquipmentExportSelection(d,'level_second',{levelId:'level_ground',fixtureId:f.id}).enabled).toBe(false);
 });
+
+it('keeps non-associative equipment dimensional-object DXF an independent selection-scoped preview',async()=>{
+ const {equipmentDrawingDimensionDxfBlob}=await import('../lib/fixtureDrawingDxfDimension');
+ const {equipmentDrawingDxfBlob}=await import('../lib/fixtureDrawingDxf');
+ const f:Fixture={id:'dim-object',name:'機器',kind:'custom',levelId:'level_ground',x:1,y:2,width:.8,depth:.5,height:.9,rotation:30,color:'#bbb',locked:false};
+ const d=makeDocument(createDefaultProject('retail'),[],[f],[]),before=JSON.stringify(d),selection=resolveEquipmentExportSelection(d,'level_ground',{levelId:'level_ground',fixtureId:f.id});
+ expect(selection.enabled).toBe(true);
+ const base=await equipmentDrawingDxfBlob(d,selection.equipment!.id).text(),dim=await equipmentDrawingDimensionDxfBlob(d,selection.equipment!.id).text();
+ expect(dim).toContain('PROFILE_VARIANT=R12_DIMENSION_OBJECT_PREVIEW');expect(dim).toContain('ASSOCIATIVITY=NON_ASSOCIATIVE');expect(base).not.toContain('PROFILE_VARIANT=R12_DIMENSION_OBJECT_PREVIEW');
+ expect(await equipmentDrawingDxfBlob(d,f.id).text()).toBe(base);expect(JSON.stringify(d)).toBe(before);
+ expect(resolveEquipmentExportSelection(d,'level_second',{levelId:'level_ground',fixtureId:f.id}).enabled).toBe(false);
+});

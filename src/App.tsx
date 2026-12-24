@@ -3311,7 +3311,7 @@ export default function App() {
         <span className={`autosave-status${autosaveStatus === 'quota' || autosaveStatus === 'unavailable' ? ' error' : ' dim'}`}>{autosaveStatus === 'pending' ? '自動保存: 保存中…' : autosaveStatus === 'saved' ? '自動保存: 保存済み' : autosaveStatus === 'quota' ? '自動保存失敗: 容量不足' : autosaveStatus === 'unavailable' ? '自動保存失敗: ストレージ利用不可' : '自動保存: 待機中'}</span>
         {focusMode && <span className="workspace-state">集中表示</span>}
         {topologyPending && <span className="workspace-state"><span className="status-wide">壁・開口を再構築中…</span><span className="status-compact">再構築中…</span></span>}
-        {interactionMode === 'viewing' && <span className="workspace-state viewing"><span className="status-wide">閲覧モード · 高品質描画 · 編集保護</span><span className="status-compact">閲覧 · 保護</span></span>}
+        {interactionMode === 'viewing' && <span className="workspace-state viewing"><span className="status-wide">閲覧モード · 編集保護</span><span className="status-compact">閲覧 · 保護</span></span>}
         {activeLevelLocked && <span className="workspace-state"><span className="status-wide">階ロック中 · 解除まで編集不可</span><span className="status-compact">階ロック</span></span>}
       </footer>
     </div>
