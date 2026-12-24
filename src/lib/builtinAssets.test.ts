@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { Box3, Group, Mesh, Raycaster, Vector3 } from 'three';
+import { Box3, FrontSide, Group, Mesh, MeshStandardMaterial, Raycaster, Vector3 } from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { builtinAssetForPreset, getBuiltinAssetBlob, isBuiltinAssetStorageKey, builtinManifestForPreset } from './builtinAssets';
 import { getAssetBlob, putAssetBlob, deleteAssetBlob } from './assetStore';
 import { authenticateVerifiedNativeAsset } from './verifiedImportRegistry';
 
 describe('immutable offline original model catalogue',()=>{
-  it.each([['maruzen-meg066','near'],['maruzen-meg066','far'],['maruzen-bs2-126n','near'],['maruzen-bs2-126n','far'],['first-comabo-cm691-yellow-open','near'],['first-comabo-cm691-yellow-open','far'],['storeexpress-61-139-7-1-shoe-mirror-stool','near'],['storeexpress-61-139-7-1-shoe-mirror-stool','far'],['storeexpress-61-427-34-1-white-curtainless','near'],['storeexpress-61-427-34-1-white-curtainless','far'],['storeexpress-61-818-91-2-black-min1160','near'],['storeexpress-61-818-91-2-black-min1160','far'],['yamato-sl20-red-darkgray-folded','near'],['yamato-sl20-red-darkgray-folded','mid'],['yamato-sl20-red-darkgray-folded','far'],['yamato-pvn901ec100','near'],['yamato-pvn901ec100','far'],['yamazaki-yb168lwn','near'],['yamazaki-yb168lwn','far'],['yamazaki-yb173lle-min600','near'],['yamazaki-yb173lle-min600','far'],['maruzen-mbrc620','near'],['maruzen-mbrc620','far'],['yamazaki-yo52lpc','near'],['yamazaki-yo52lpc','far'],['yamazaki-yg41lpc','near'],['yamazaki-yg41lpc','far'],['yamazaki-ya97lidbl','near'],['yamazaki-ya97lidbl','far'],['yamazaki-ca387000xmb','near'],['yamazaki-ca387000xmb','far'],['maruzen-msdl5151','near'],['maruzen-msdl5151','far'],['maruzen-mcf085b','near'],['maruzen-mcf085b','far'],['hoshizaki-pte100h3wb-wh-min840','near'],['hoshizaki-pte100h3wb-wh-min840','far'],['yamazaki-yw20lid','near'],['yamazaki-yw20lid','far'],['maruzen-bshd064h','near'],['maruzen-bshd064h','far'],['hoshizaki-rt120mncgml','near'],['hoshizaki-rt120mncgml','far'],['hoshizaki-mic3a-min403','near'],['hoshizaki-mic3a-min403','far'],['maruzen-bds156','near'],['maruzen-bds156','far'],['maruzen-cr44','near'],['maruzen-cr44','far'],['maruzen-mef5tae','near'],['maruzen-mef5tae','far'],['yamato-uds211w10-min168','near'],['yamato-uds211w10-min168','far'],['hoshizaki-diw30ap','near'],['hoshizaki-diw30ap','far'],['tiger-jno-a361xs','near'],['tiger-jno-a361xs','far'],['hoshizaki-jwe400tuc','near'],['hoshizaki-jwe400tuc','far'],['hoshizaki-hmn18d','near'],['hoshizaki-hmn18d','far'],['hoshizaki-im25m2','near'],['hoshizaki-im25m2','far'],['mitsubishi-pl-zrp80ea-plp-p160ewf-panel','near'],['mitsubishi-pl-zrp80ea-plp-p160ewf-panel','far'],['ikea-stig-10498419-black-63','near'],['ikea-stig-10498419-black-63','far'],['lixil-ybc-s40s-dv-s826-bw1','near'],['lixil-ybc-s40s-dv-s826-bw1','far'],['toto-ls705-nw1','near'],['toto-ls705-nw1','far'],['storeexpress-61-809-53-2-white','near'],['storeexpress-61-809-53-2-white','far'],['ikea-norden-70422394-white-one-leaf','near'],['ikea-norden-70422394-white-one-leaf','far'],['tanico-tic-a2cpi','near'],['tanico-tic-a2cpi','far'],['okamura-63y6am-za75','near'],['okamura-63y6am-za75','far'],['hoshizaki-rts120std','near'],['hoshizaki-rts120std','far'],['panasonic-cslx903d2','near'],['panasonic-cslx903d2','far'],['teraoka-web3800p-g3-customer104','near'],['teraoka-web3800p-g3-customer104','far'],['ikea-sandsberg-chair-80605430-black','near'],['ikea-sandsberg-chair-80605430-black','far'],['ikea-sandsberg-09420394-black','near'],['ikea-sandsberg-09420394-black','far'],['hoshizaki-hr75bt3','near'],['hoshizaki-hr75bt3','far'],['maruzen-m822e','near'],['maruzen-m822e','far'],['hoshizaki-ssb48dt','near'],['hoshizaki-ssb48dt','far'],['tanico-tre-pr-150','near'],['tanico-tre-wt180nb','near'],['tanico-tre-pr-150','far'],['tanico-tre-wt180nb','far'],['maruzen-bsm1-126rn','near'],['maruzen-bsm1-126rn','far']] as const)('authenticates actual compiled model %s / %s',async(id,lod)=>{
+  it.each([['storeexpress-lateral-showcase-90-180','near'],['storeexpress-lateral-showcase-90-180','far'],['maruzen-meg066','near'],['maruzen-meg066','far'],['maruzen-bs2-126n','near'],['maruzen-bs2-126n','far'],['first-comabo-cm691-yellow-open','near'],['first-comabo-cm691-yellow-open','far'],['storeexpress-61-139-7-1-shoe-mirror-stool','near'],['storeexpress-61-139-7-1-shoe-mirror-stool','far'],['storeexpress-61-427-34-1-white-curtainless','near'],['storeexpress-61-427-34-1-white-curtainless','far'],['storeexpress-61-818-91-2-black-min1160','near'],['storeexpress-61-818-91-2-black-min1160','far'],['yamato-sl20-red-darkgray-folded','near'],['yamato-sl20-red-darkgray-folded','mid'],['yamato-sl20-red-darkgray-folded','far'],['yamato-pvn901ec100','near'],['yamato-pvn901ec100','far'],['yamazaki-yb168lwn','near'],['yamazaki-yb168lwn','far'],['yamazaki-yb173lle-min600','near'],['yamazaki-yb173lle-min600','far'],['maruzen-mbrc620','near'],['maruzen-mbrc620','far'],['yamazaki-yo52lpc','near'],['yamazaki-yo52lpc','far'],['yamazaki-yg41lpc','near'],['yamazaki-yg41lpc','far'],['yamazaki-ya97lidbl','near'],['yamazaki-ya97lidbl','far'],['yamazaki-ca387000xmb','near'],['yamazaki-ca387000xmb','far'],['maruzen-msdl5151','near'],['maruzen-msdl5151','far'],['maruzen-mcf085b','near'],['maruzen-mcf085b','far'],['hoshizaki-pte100h3wb-wh-min840','near'],['hoshizaki-pte100h3wb-wh-min840','far'],['yamazaki-yw20lid','near'],['yamazaki-yw20lid','far'],['maruzen-bshd064h','near'],['maruzen-bshd064h','far'],['hoshizaki-rt120mncgml','near'],['hoshizaki-rt120mncgml','far'],['hoshizaki-mic3a-min403','near'],['hoshizaki-mic3a-min403','far'],['maruzen-bds156','near'],['maruzen-bds156','far'],['maruzen-cr44','near'],['maruzen-cr44','far'],['maruzen-mef5tae','near'],['maruzen-mef5tae','far'],['yamato-uds211w10-min168','near'],['yamato-uds211w10-min168','far'],['hoshizaki-diw30ap','near'],['hoshizaki-diw30ap','far'],['tiger-jno-a361xs','near'],['tiger-jno-a361xs','far'],['hoshizaki-jwe400tuc','near'],['hoshizaki-jwe400tuc','far'],['hoshizaki-hmn18d','near'],['hoshizaki-hmn18d','far'],['hoshizaki-im25m2','near'],['hoshizaki-im25m2','far'],['mitsubishi-pl-zrp80ea-plp-p160ewf-panel','near'],['mitsubishi-pl-zrp80ea-plp-p160ewf-panel','far'],['ikea-stig-10498419-black-63','near'],['ikea-stig-10498419-black-63','far'],['lixil-ybc-s40s-dv-s826-bw1','near'],['lixil-ybc-s40s-dv-s826-bw1','far'],['toto-ls705-nw1','near'],['toto-ls705-nw1','far'],['storeexpress-61-809-53-2-white','near'],['storeexpress-61-809-53-2-white','far'],['ikea-norden-70422394-white-one-leaf','near'],['ikea-norden-70422394-white-one-leaf','far'],['tanico-tic-a2cpi','near'],['tanico-tic-a2cpi','far'],['okamura-63y6am-za75','near'],['okamura-63y6am-za75','far'],['hoshizaki-rts120std','near'],['hoshizaki-rts120std','far'],['panasonic-cslx903d2','near'],['panasonic-cslx903d2','far'],['teraoka-web3800p-g3-customer104','near'],['teraoka-web3800p-g3-customer104','far'],['ikea-sandsberg-chair-80605430-black','near'],['ikea-sandsberg-chair-80605430-black','far'],['ikea-sandsberg-09420394-black','near'],['ikea-sandsberg-09420394-black','far'],['hoshizaki-hr75bt3','near'],['hoshizaki-hr75bt3','far'],['maruzen-m822e','near'],['maruzen-m822e','far'],['hoshizaki-ssb48dt','near'],['hoshizaki-ssb48dt','far'],['tanico-tre-pr-150','near'],['tanico-tre-wt180nb','near'],['tanico-tre-pr-150','far'],['tanico-tre-wt180nb','far'],['maruzen-bsm1-126rn','near'],['maruzen-bsm1-126rn','far']] as const)('authenticates actual compiled model %s / %s',async(id,lod)=>{
     const asset=builtinAssetForPreset(id,lod)!;
     expect(asset).not.toBeNull();
     expect(builtinAssetForPreset(id,lod)).toEqual(asset);
@@ -18,6 +18,61 @@ describe('immutable offline original model catalogue',()=>{
     await expect(putAssetBlob(asset.storageKey,new Blob(['bad']))).rejects.toThrow('読み取り専用');
     await deleteAssetBlob(asset.storageKey);
     expect((await getBuiltinAssetBlob(asset.storageKey))?.size).toBe(asset.byteLength);
+  });
+  it.each([['near',4072,3964],['far',488,380]] as const)('matches 61-830-39-2 complete envelope, closed physical glazing panes, RGBA and four exact shelf plates %s',async(lod,triangles,opaqueTriangles)=>{
+    const id='storeexpress-lateral-showcase-90-180',asset=builtinAssetForPreset(id,lod)!;
+    const gltf=await new GLTFLoader().parseAsync(await (await getBuiltinAssetBlob(asset.storageKey))!.arrayBuffer(),'');
+    gltf.scene.updateMatrixWorld(true);
+    const box=new Box3().setFromObject(gltf.scene,true),size=box.getSize(new Vector3()).multiplyScalar(1000);
+    expect(size.x).toBeCloseTo(954,2);expect(size.y).toBeCloseTo(1800,2);expect(size.z).toBeCloseTo(419,2);
+    expect(box.min.y).toBeCloseTo(0,6);expect(box.getCenter(new Vector3()).x).toBeCloseTo(0,6);expect(box.getCenter(new Vector3()).z).toBeCloseTo(0,6);
+    const meshes:Mesh[]=[];gltf.scene.traverse(o=>{if(o instanceof Mesh)meshes.push(o);});
+    const tri=(o:Mesh)=>(o.geometry.index?.count??o.geometry.getAttribute('position').count)/3;
+    expect(meshes).toHaveLength(4);expect(meshes.reduce((s,o)=>s+tri(o),0)).toBe(triangles);
+    const glass=meshes.filter(o=>!Array.isArray(o.material)&&o.material.transparent);
+    const solid=meshes.find(o=>!Array.isArray(o.material)&&!o.material.transparent)!;
+    expect(glass).toHaveLength(3);expect(tri(solid)).toBe(opaqueTriangles);
+    expect(solid.geometry.getAttribute('color').itemSize).toBe(3);
+    expect((solid.material as MeshStandardMaterial).vertexColors).toBe(true);
+    for(const o of glass){
+      const mat=o.material as MeshStandardMaterial;
+      expect(mat).toBeInstanceOf(MeshStandardMaterial);expect(mat.name).toBe('Illustrative clear physical-thickness glass');
+      expect(mat.transparent).toBe(true);expect(mat.depthWrite).toBe(false);expect(mat.depthTest).toBe(true);
+      expect(mat.side).toBe(FrontSide);expect(mat.opacity).toBe(1);expect(mat.vertexColors).toBe(true);
+      const attr=o.geometry.getAttribute('color');
+      expect(attr.itemSize).toBe(4);expect(attr.normalized).toBe(true);expect(attr.array).toBeInstanceOf(Uint16Array);
+      expect(attr.count).toBe(o.geometry.getAttribute('position').count);
+      const alphas=new Set<number>();for(let i=0;i<attr.count;i++)alphas.add(Math.round(attr.getW(i)*65535));
+      expect([...alphas].sort((a,b)=>a-b)).toEqual([2294,34734]);
+    }
+    const interior=glass.find(o=>o.name.includes('interiorAndSideGlass'))!;
+    const doorL=glass.find(o=>o.name.includes('leftDoorGlass'))!,doorR=glass.find(o=>o.name.includes('rightDoorGlass'))!;
+    expect(tri(interior)).toBe(84);expect(tri(doorL)).toBe(12);expect(tri(doorR)).toBe(12);
+    for(const door of [doorL,doorR]){
+      const s=new Box3().setFromObject(door,true).getSize(new Vector3()).multiplyScalar(1000);
+      expect(s.x).toBeCloseTo(462,2);expect(s.y).toBeCloseTo(1418,2);expect(s.z).toBeCloseTo(5,2);
+    }
+    const pos=interior.geometry.getAttribute('position');
+    for(const h of [.6374,.9218,1.2062,1.4906]){
+      const plate=new Box3();
+      for(let i=0;i<pos.count;i++){
+        const v=new Vector3().fromBufferAttribute(pos,i).applyMatrix4(interior.matrixWorld);
+        if(Math.abs(v.y-h)<.0025002)plate.expandByPoint(v);
+      }
+      const s=plate.getSize(new Vector3()).multiplyScalar(1000);
+      expect(s.x).toBeCloseTo(898,2);expect(s.y).toBeCloseTo(5,2);expect(s.z).toBeCloseTo(348,2);
+    }
+    for(const x of [-.4645,.4645])for(const z of [-.197,.197]){
+      const foot=new Raycaster(new Vector3(x,-.02,z),new Vector3(0,1,0)).intersectObject(gltf.scene,true)[0];
+      expect(foot?.point.y*1000).toBeCloseTo(0,2);
+    }
+    for(const x of [-.20,.20])for(const y of [.5,.8,1.1,1.4]){
+      const front=new Raycaster(new Vector3(x,y,.3),new Vector3(0,0,-1)).intersectObject(gltf.scene,true)[0];
+      expect(front?.object).toBe(x<0?doorL:doorR);
+      const rear=new Raycaster(new Vector3(x,y,-.3),new Vector3(0,0,1)).intersectObject(gltf.scene,true)[0];
+      expect(rear?.object).toBe(solid);expect(rear?.point.z*1000).toBeCloseTo(-189.5,2);
+    }
+    expect(builtinManifestForPreset(id,lod)?.placementMode).toBe('floor');
   });
   it.each([['near',3358,4],['far',470,4]] as const)('matches MEG-066 fixed projected envelope, plate, recess and four static feet %s',async(lod,triangles,draws)=>{
     const id='maruzen-meg066',asset=builtinAssetForPreset(id,lod)!;
@@ -375,7 +430,16 @@ describe('immutable offline original model catalogue',()=>{
   });
   it.each([['near',2496],['far',368]] as const)('retains exact fixed mobile counter exterior %s',async(lod,triangles)=>{
     const id='storeexpress-61-809-53-2-white',asset=builtinAssetForPreset(id,lod)!;
-    expect(builtinAssetForPreset('storeexpress-lateral-showcase-90-180',lod)).toBeNull();
+    // The former generic lateral listing now has its own authenticated 61-830-39-2 model.
+    // Never alias that exact new native asset to the independent mobile counter.
+    const lateral=builtinAssetForPreset('storeexpress-lateral-showcase-90-180',lod,'0.1.2');
+    expect(lateral).not.toBeNull();
+    expect(lateral?.id).not.toBe(asset.id);
+    expect(lateral?.storageKey).not.toBe(asset.storageKey);
+    expect(builtinManifestForPreset('storeexpress-lateral-showcase-90-180',lod,'0.1.2')).toMatchObject({
+      presetId:'storeexpress-lateral-showcase-90-180',revision:'0.1.2',lod,dimensionsMm:{width:954,depth:419,height:1800},placementMode:'floor',
+    });
+    expect(builtinManifestForPreset(id,lod)).toMatchObject({presetId:id,revision:'0.1.0',lod,dimensionsMm:{width:900,depth:450,height:920},placementMode:'floor'});
     const gltf=await new GLTFLoader().parseAsync(await (await getBuiltinAssetBlob(asset.storageKey))!.arrayBuffer(),'');
     gltf.scene.updateMatrixWorld(true);
     const box=new Box3().setFromObject(gltf.scene,true),size=box.getSize(new Vector3()).multiplyScalar(1000);

@@ -290,3 +290,16 @@ it('distinguishes MEG-066 nominal case and fixed projection envelope; new fixtur
   expect(f).toMatchObject({assetPresetId:p.id,shapeKey:'electric-griddle-countertop',placementMode:'surface',width:.6,depth:.63,height:.4,x:1.2,y:1.685});
   expect(f.supportFixtureId).toBeUndefined();
 });
+
+it('retains existing lateral showcase ID and exact nominal size, now verifies the official four-shelf black closed 61-830-39-2 variant',()=>{
+  const matches=FIXTURE_ASSET_PRESETS.filter(p=>p.id==='storeexpress-lateral-showcase-90-180');
+  expect(matches).toHaveLength(1);
+  const p=matches[0];
+  expect([p.kind,p.model,p.widthMm,p.depthMm,p.heightMm]).toEqual(['shelf','61-830-39-2',954,419,1800]);
+  expect(p.sourceUrl).toBe('https://www.store-express.com/shop/g/g61-830-39-2/');
+  expect(p.sourceNote).toContain('既存ASKUL AEK6874');expect(p.sourceNote).toContain('ガラス棚4枚898×348×5mm');
+  expect(p.sourceNote).toContain('内寸904×369×1422mm');expect(p.sourceNote).toContain('支持先対象外');
+  expect(resolveAssetRenderProfile(p.id)).toEqual({shapeKey:'lateral-glass-showcase-closed',placementMode:'floor'});
+  const f=createFixtureFromPreset(p,2,3);
+  expect(f).toMatchObject({assetPresetId:p.id,shapeKey:'lateral-glass-showcase-closed',kind:'shelf',placementMode:'floor',width:.954,depth:.419,height:1.8,x:1.523,y:2.791});
+});

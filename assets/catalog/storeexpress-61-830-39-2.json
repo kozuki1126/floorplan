@@ -1,0 +1,132 @@
+{
+  "assetId": "storeexpress-61-830-39-2",
+  "catalogPresetId": "storeexpress-lateral-showcase-90-180",
+  "revision": "0.1.2",
+  "manufacturer": "Store Express (Tenken Soui)",
+  "model": "61-830-39-2",
+  "nameJa": "ラテラルショーケース黒 W90H180 黒背面 ガラス棚4枚・閉扉",
+  "dimensionsMm": {
+    "width": 954,
+    "depth": 419,
+    "height": 1800
+  },
+  "manufacturerInteriorMm": {
+    "width": 904,
+    "depth": 369,
+    "height": 1422
+  },
+  "manufacturerShelfMm": {
+    "width": 898,
+    "depth": 348,
+    "height": 5,
+    "count": 4
+  },
+  "manufacturerMaterialsMm": {
+    "sideGlass": 3,
+    "doorAndTopGlass": 5,
+    "backPanel": 5,
+    "bottomPanel": 12
+  },
+  "sourceProduct": "https://www.store-express.com/shop/g/g61-830-39-2/",
+  "sourcePhoto": "https://www.store-express.com/img/goods/L/61-830-39-2_0_web.jpg",
+  "sourceAssembly": "https://www.store-express.com/img/usr/e150/pc/lateral-showcase_kumitate.pdf",
+  "sourceExistingPreset": "https://www.askul.co.jp/p/AEK6874/",
+  "fidelity": {
+    "appearance": "Independent closed static empty four-shelf display from nominal product dimensions and product/assembly references. Frame, adjustable feet, lock and track details approximate; separate glass opacity is visual only. Face and edge RGBA distinguish thin transparent glass and visible edge; illustrative alpha compositing only. Compared under fixed studio camera/light; lower face opacity and darker rear laminate to reduce the remaining veil."
+  },
+  "placementMode": "floor",
+  "topSupportAllowed": false,
+  "qaTargets": {
+    "envelopeToleranceMm": 0.1,
+    "lodTriangles": {
+      "near": 12000,
+      "mid": 3000,
+      "far": 500
+    }
+  },
+  "limitations": [
+    "No actual door movement, lock, glass strength, load, tip-over, wall anchoring, lighting, security, assembly or installation certification.",
+    "No added optional drawer, plinth or illumination. No physical optics claim. Product photo and assembly drawings referenced only, not bundled.",
+    "Protrusion dimensions not separately stated by manufacturer; lock and handle geometry approximated within published fixed envelope.",
+    "Shelf heights selected for even spacing; no claim of actual mounting positions. Model not yet integrated in floorplan."
+  ],
+  "coordinateSystem": {
+    "units": "1 GLB unit = 1 m",
+    "glbAxes": {
+      "right": "+X",
+      "up": "+Y",
+      "front": "+Z",
+      "back": "-Z"
+    },
+    "blenderAxes": {
+      "right": "+X",
+      "up": "+Z",
+      "front": "-Y"
+    },
+    "origin": "fixed envelope plan center at supporting floor",
+    "boundsGlbMm": {
+      "min": [
+        -477,
+        0,
+        -209.5
+      ],
+      "max": [
+        477,
+        1800,
+        209.5
+      ]
+    },
+    "modeledFeetGlbMm": {
+      "x": [
+        -464.5,
+        464.5
+      ],
+      "z": [
+        -197,
+        197
+      ]
+    },
+    "insideDeckHeightMm": 353,
+    "insideClearCeilingMm": 1775,
+    "closedRightInnerGlassZMm": 184.5,
+    "rearPanelInnerZMm": -184.5
+  },
+  "materials": [
+    {
+      "name": "Opaque black powder-coated frame and laminate",
+      "draws": 1,
+      "vertexColor": "RGB, nontransparent"
+    },
+    {
+      "name": "Illustrative clear physical-thickness glass",
+      "draws": 3,
+      "alphaMode": "BLEND",
+      "doubleSided": false,
+      "vertexColor": "normalized uint16 RGBA COLOR_0: faces alpha .035, edges .53; baseColorFactor default 1.0. Near/Mid/Far use same material",
+      "groups": [
+        "interiorAndSideGlass",
+        "leftDoorGlass",
+        "rightDoorGlass"
+      ]
+    }
+  ],
+  "geometryApproximation": {
+    "legCenterPitchMm": [
+      929,
+      394
+    ],
+    "legSectionMm": 25,
+    "glassShelfCentersYMm": [
+      637.4,
+      921.8,
+      1206.2,
+      1490.6
+    ],
+    "closedDoorsMm": [
+      462,
+      5,
+      1418
+    ],
+    "note": "Leg pitch and frame section, door widths/height, selected shelf heights, lock and handle shapes are modeled approximations fitting published complete and interior dimensions; not nominal independently dimensioned values."
+  }
+}

@@ -1563,3 +1563,13 @@ it('presents an authored 37.125 degree heading in accessible and selection text 
   const markup=renderEditor(false,{fixtures:[authored],initialScale:150,selection:{type:'fixture',id:authored.id}});
   expect(markup).toContain('回転37.125度');expect(markup).toContain('37.125°');expect(markup).toContain('rotate(37.125 ');
 });
+
+it('renders lateral showcase reference front/back in the same local geometry as A3 and omits glass thickness at normal scale',()=>{
+ const s:Fixture={...createFixture('shelf',2,3),id:'lateral-ref',name:'61-830-39-2',shapeKey:'lateral-glass-showcase-closed',assetPresetId:'storeexpress-lateral-showcase-90-180',x:2,y:3,width:.954,depth:.419,height:1.8,rotation:30};
+ const before=JSON.stringify(s),markup=renderEditor(false,{fixtures:[s],initialScale:150});
+ const els=(role:string,text=markup)=>[...text.matchAll(new RegExp(`<[^>]+data-role="${role}"[^>]*>`,'g'))].map(m=>m[0]);const at=(tag:string,key:string)=>Number(tag.match(new RegExp(` ${key}="([^"]+)"`))?.[1]);
+ const doors=els('fixture-lateral-front-door'),back=els('fixture-lateral-black-back');expect(doors).toHaveLength(2);expect(back).toHaveLength(1);expect(els('fixture-lateral-side-glass')).toHaveLength(2);
+ expect(at(doors[0]!,'y1')).toBeCloseTo(3.0125,10);expect(at(doors[1]!,'y1')).toBeCloseTo(3.0225,10);expect(at(back[0]!,'y1')).toBeCloseTo(3.3965,10);expect(at(doors[0]!,'x2')-at(doors[0]!,'x1')).toBeCloseTo(.462,10);expect(els('fixture-lateral-shelf-reference')).toHaveLength(0);
+ const detail=renderEditor(false,{fixtures:[s],initialScale:400});expect(els('fixture-lateral-shelf-reference',detail)).toHaveLength(1);const shelf=els('fixture-lateral-shelf-reference',detail)[0]!;expect(at(shelf,'width')).toBeCloseTo(.898,10);expect(at(shelf,'height')).toBeCloseTo(.348,10);
+ expect(renderEditor(false,{fixtures:[{...s,shapeKey:undefined,assetPresetId:undefined}],initialScale:150})).not.toContain('fixture-lateral-front-door');expect(JSON.stringify(s)).toBe(before);
+});

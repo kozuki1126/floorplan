@@ -25,6 +25,7 @@ import { createZoneShapePreset2D, type ZoneShapePreset2D } from '../lib/zoneShap
 import { LengthInput } from './LengthInput';
 import { formatLengthInput, type LengthInputUnit } from '../lib/units';
 import { builtinManifestForPreset } from '../lib/builtinAssets';
+import { LATERAL_SHOWCASE_PRESET, type ShowcaseUpgradeStatus } from '../lib/lateralShowcaseUpgrade';
 import { floorDuplicatePreviewSpan, floorDuplicatePreviewPolygons, parsePreciseFloorHeading, type FloorCoordinateTarget, type FloorPeerGapSide, type ExactFloorCenterResult } from '../lib/fixtureAutoPlacement';
 
 /** Plan-space thumbnail only. Never enters editor selection, history or exports. */
@@ -74,6 +75,7 @@ export function catalogModelAvailability(presetId: string): { label: string; det
     if(presetId===VISUAL_ONLY_RICE_CART_PRESET_ID)return {label:'汎用3D・支持対象外',detail:'台車外形の寸法参照。荷台面H100mmと全高150mmは異なります。載置面として使用できません。'};
     return { label: '汎用3D・寸法参照', detail: '個別の実寸3Dモデルは内蔵されていません。寸法プリセットと汎用形状を使用します。' };
   }
+  if(presetId===LATERAL_SHOWCASE_PRESET)return {label:'内蔵実寸3D・支持対象外',detail:'61-830-39-2の公称外形954×419×1800mm。ガラス棚4枚・閉扉の独自近似。載置支持、開閉、耐荷重・転倒防止・施工は未認証です。'};
   if(presetId===COLD_WORKTABLE_PRESET_ID)return {label:'内蔵実寸3D・天板支持',detail:'外形D626mm（取手込み）、天板D600mm・H800mmのみ載置可能。耐荷重・衛生・放熱・施工は未認証です。'};
   if(presetId===VISUAL_ONLY_TEA_DISPENSER_PRESET_ID)return {label:'内蔵実寸3D・要支持面',detail:'最低高840mmの卓上給茶機。自身に有効な支持面が必要であり、上面は他機器の載置先にしません。給排水・施工条件未認証。'};
   if(presetId===VISUAL_ONLY_WASTEBIN_PRESET_ID)return {label:'内蔵実寸3D・支持対象外',detail:'双方向投入口を持つごみ箱の外観近似。上面を載置用の支持面にしません。衛生・使用・施工条件は未認証です。'};
@@ -136,6 +138,8 @@ interface InspectorProps {
   onSelectSupportFixture?: (childId: string, supportId: string) => void;
   onSurfaceFixtureCenterTransfer?: (childId:string,targetId:string)=>void;
   onApplyPreciseSurfaceHeading?: (fixtureId:string,rotation:number)=>void;
+  showcaseUpgradeStatus?: ShowcaseUpgradeStatus|null;
+  onUpgradeLateralShowcase?: (fixtureId:string)=>void;
   onSurfaceFixtureSideDuplicate?: (childId:string,side:SurfaceDuplicateSide,gapMm:number)=>void;
   onSurfaceFixtureLocalNudge?: (childId:string,axis:'x'|'y',millimeters:number)=>void;
   onSurfaceFixtureEdgeAlign?: (childId:string,mode:SurfaceAlignMode,gapMm:number)=>void;
@@ -194,6 +198,8 @@ export function Inspector({
   onSurfaceFixtureSideDuplicate: commitSurfaceFixtureSideDuplicate,
   onSurfaceFixtureCenterTransfer: commitSurfaceFixtureCenterTransfer,
   onApplyPreciseSurfaceHeading: commitApplyPreciseSurfaceHeading,
+  showcaseUpgradeStatus,
+  onUpgradeLateralShowcase: commitUpgradeLateralShowcase,
   onChangeFixtureWallHost: commitChangeFixtureWallHost,
   onChangeWallMountElevation: commitChangeWallMountElevation,
   onPreciseFixtureNudge: commitPreciseFixtureNudge,
@@ -247,6 +253,7 @@ export function Inspector({
   const onRepeatFurniture = guardMutation(commitRepeatFurniture);
   const onSurfaceFixtureCenterTransfer = guardMutation(commitSurfaceFixtureCenterTransfer);
   const onApplyPreciseSurfaceHeading = guardMutation(commitApplyPreciseSurfaceHeading);
+  const onUpgradeLateralShowcase = guardMutation(commitUpgradeLateralShowcase);
   const onSurfaceFixtureSideDuplicate = guardMutation(commitSurfaceFixtureSideDuplicate);
   const onSurfaceFixtureLocalNudge = guardMutation(commitSurfaceFixtureLocalNudge);
   const onSurfaceFixtureEdgeAlign = guardMutation(commitSurfaceFixtureEdgeAlign);
@@ -761,6 +768,13 @@ export function Inspector({
               </button>
             </div>
           </div>
+          {showcaseUpgradeStatus&&<div className="property-fields" role="status" aria-label="ラテラルショーケース専用モデル">
+            <strong>{showcaseUpgradeStatus.status==='registered'?'専用実寸モデル登録済み':showcaseUpgradeStatus.status==='eligible'?'旧汎用形状から専用モデルへ':'専用モデル切替対象外'}</strong>
+            <span>対応型番 61-830-39-2 ／ 原寸 954×419×1800 mm</span>
+            <small className="hint">{showcaseUpgradeStatus.detail} 独自近似・閉扉外観。載置支持対象外、耐荷重・開閉・施工は未認証。</small>
+            {showcaseUpgradeStatus.status==='eligible'&&commitUpgradeLateralShowcase&&<button type="button" className="secondary" disabled={readOnly||selectedCount!==1||fixture.locked} onClick={()=>onUpgradeLateralShowcase(fixture.id)}>専用実寸モデルへ切替</button>}
+            {showcaseUpgradeStatus.status==='eligible'&&<small className="hint">選択した1件のみ。配置・寸法・角度・名称・価格は保持し、1回で元に戻せます。</small>}
+          </div>}
           {isColdWorktableFixture(fixture)&&<div className="property-fields" role="status" aria-label="冷蔵作業台支持面の確認">
             <strong>{fixtureSupportPlane(fixture)?'天板支持面（幾何確認）':'支持面未確認・載置対象外'}</strong>
             <span>全外形 1200×626×800 mm / 天板 1200×600 mm・H800 mm</span>

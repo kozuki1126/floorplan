@@ -1,5 +1,8 @@
 import { isTableOnlyFixture } from '../data/fixtures';
-import { fixturePlacementMode, hasGroundedGeometricSupport, coldWorktableDeckOverlay } from '../lib/fixturePlacement';
+import { fixturePlacementMode, coldWorktableDeckOverlay } from '../lib/fixturePlacement';
+import { orderedPlanFixtures } from '../lib/fixturePlanPaintOrder';
+import { lateralShowcasePlanMarks } from '../lib/lateralShowcasePlanSymbol';
+export { orderedPlanFixtures } from '../lib/fixturePlanPaintOrder';
 import { forwardRef, useCallback, useEffect, useId, useImperativeHandle, useMemo, useRef, useState } from 'react';
 import type { FormEvent as ReactFormEvent, KeyboardEvent as ReactKeyboardEvent, PointerEvent as ReactPointerEvent, WheelEvent as ReactWheelEvent } from 'react';
 import { Crosshair, Grid3X3, Magnet, ZoomIn, ZoomOut } from 'lucide-react';
@@ -791,29 +794,6 @@ interface FocusRingSharedProps {
 
 function focusRingClass(layer: typeof FOCUS_RING_LAYERS[number], className?: string): string {
   return `editor-focus-ring editor-focus-ring-${layer}${className ? ` ${className}` : ''}`;
-}
-
-/** SVG paints later siblings on top. Draw only valid grounded support chains above
- * floor fixtures, in ascending chain depth, retaining original order within each layer.
- * Do not change authored arrays, keyboard navigation order, selection or coordinates. */
-export function orderedPlanFixtures(fixtures: Fixture[]): Fixture[] {
-  const byId=new Map(fixtures.map(fixture=>[fixture.id,fixture]));
-  const ranked=fixtures.map((fixture,index)=>{
-    let depth=0;
-    let child=fixture;
-    if(fixture.supportFixtureId && hasGroundedGeometricSupport(fixture,fixtures)){
-      const visited=new Set<string>();
-      while(fixturePlacementMode(child)==='surface' && child.supportFixtureId && !visited.has(child.id)){
-        visited.add(child.id);
-        const parent=byId.get(child.supportFixtureId);
-        if(!parent)break;
-        depth++;
-        child=parent;
-      }
-    }
-    return {fixture,index,depth};
-  });
-  return ranked.sort((a,b)=>a.depth-b.depth || a.index-b.index).map(item=>item.fixture);
 }
 
 function editorEntityDomId(type: EntitySelection['type'], id: string): string {
@@ -3965,6 +3945,14 @@ function FixturePlanSymbol({ fixture, scale }: { fixture: Fixture; scale: number
   const shared = { fill: 'none', stroke: '#26312d', strokeWidth } as const;
   const markerRadius = Math.max(1.5 / scale, Math.min(width, depth) * 0.08);
   const symbol = fixture.shapeKey ?? fixture.kind;
+
+  if (symbol === 'lateral-glass-showcase-closed') {
+    const {lines,shelf}=lateralShowcasePlanMarks(cx,cy,width,depth,Math.min(width,depth)*scale>=144);
+    return <g pointerEvents="none" aria-hidden="true" opacity={0.9} {...shared}>
+      {lines.map((line,i)=><line key={i} data-role={line.role} x1={line.x1} y1={line.y1} x2={line.x2} y2={line.y2} stroke={line.stroke}/>)}
+      {shelf&&<rect data-role="fixture-lateral-shelf-reference" {...shelf}/>}
+    </g>;
+  }
 
   if (isTableOnlyFixture(fixture)) {
     return <g pointerEvents="none" aria-hidden="true" opacity={0.72} {...shared}>

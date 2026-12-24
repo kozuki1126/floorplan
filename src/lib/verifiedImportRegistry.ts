@@ -19,6 +19,7 @@ export interface VerifiedNativeAsset extends VerifiedImportManifest {
 const refrigerator = { presetId: 'hoshizaki-hr75bt3', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 750, depth: 650, height: 1910 }), placementMode: 'floor' as const };
 const stove = { presetId: 'maruzen-m822e', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 600, depth: 320, height: 164 }), placementMode: 'surface' as const };
 const showcase = { presetId: 'hoshizaki-ssb48dt', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 485, depth: 450, height: 1410 }), placementMode: 'floor' as const };
+const lateralShowcase = { presetId: 'storeexpress-lateral-showcase-90-180', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 954, depth: 419, height: 1800 }), placementMode: 'floor' as const };
 const griddle = { presetId: 'maruzen-meg066', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 600, depth: 630, height: 400 }), placementMode: 'surface' as const };
 const twinSink = { presetId: 'maruzen-bs2-126n', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 1200, depth: 600, height: 800 }), placementMode: 'floor' as const };
 const digitalSignage = { presetId: 'first-comabo-cm691-yellow-open', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 330, depth: 380, height: 887 }), placementMode: 'floor' as const };
@@ -69,6 +70,10 @@ const teraoka104 = { presetId: 'teraoka-web3800p-g3-customer104', revision: '0.1
 const panasonicLX = { presetId: 'panasonic-cslx903d2', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 799, depth: 385, height: 295 }), placementMode: 'wall' as const };
 const common = { fidelity: Object.freeze({ dimensions: 'manufacturer-listing-verified' }), coordinateSystem: Object.freeze({ anchor: 'support-plane-centered' }) };
 const VERIFIED_NATIVE_ASSETS: readonly VerifiedNativeAsset[] = Object.freeze([
+  // Existing lateral generic listing identified with official order number 61-830-39-2, exact unchanged nominal envelope. Original closed empty display, not optics/load/security verification.
+  Object.freeze({ ...common, ...lateralShowcase, lod: 'near' as const, byteLength: 299048, sha256: '4b867f20384e4611899b4cbc6d66217d600c5bc9ece6114648d677019e8590c2' }),
+  Object.freeze({ ...common, ...lateralShowcase, lod: 'mid' as const, byteLength: 152396, sha256: '8062290c68a985db8a6f281f1bf184853ca592f5c9eac643546edf434e8478c0' }),
+  Object.freeze({ ...common, ...lateralShowcase, lod: 'far' as const, byteLength: 47672, sha256: 'fd29178ca5d6b6cbb49d4363375e89c862f873f4c17e0d0e56bb27d8ae7aaf89' }),
   // MEG-066 drawing 03237: W600 body D600 H300; fixed envelope includes forward 30mm guard and rear 100mm height. Cord excluded.
   Object.freeze({ ...common, ...griddle, lod: 'near' as const, byteLength: 166876, sha256: 'a1a250981dd59090ececa89ea2aa987f872137fcd63764adb894ff3eacb42043' }),
   Object.freeze({ ...common, ...griddle, lod: 'mid' as const, byteLength: 116216, sha256: 'f1775d104a5a1ca67420d2f38801a37aeb634fbf80099e9522654fd25995721f' }),

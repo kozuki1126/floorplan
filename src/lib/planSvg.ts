@@ -1,5 +1,7 @@
 import { storeTypeLabel, zoneKindLabel } from '../data/templates';
 import { fixtureDrawingMount } from './fixtureDrawingMount';
+import { orderedPlanFixtures } from './fixturePlanPaintOrder';
+import { lateralShowcasePlanMarks } from './lateralShowcasePlanSymbol';
 import { ceilingPanelHostElevation, isCeilingPanelFixture } from './fixturePlacement';
 import { isTableOnlyFixture } from '../data/fixtures';
 import { OBSTACLE_KINDS } from '../data/obstacles';
@@ -722,6 +724,11 @@ function fixtureSymbolSvg(fixture: Fixture, sx: (m: number) => number, sy: (m: n
   const open = `<g transform="rotate(${rotation} ${cx} ${cy})" fill="none" stroke="#26312d" stroke-opacity="0.68" stroke-width="0.8">`;
   const close = '</g>';
   const symbol = fixture.shapeKey ?? fixture.kind;
+
+  if (symbol === 'lateral-glass-showcase-closed') {
+    const {lines,shelf}=lateralShowcasePlanMarks(cx,cy,width,depth,Math.min(width,depth)>=144);
+    return [open,...lines.map(l=>`<line data-role="${l.role}" x1="${l.x1}" y1="${l.y1}" x2="${l.x2}" y2="${l.y2}" stroke="${l.stroke}" stroke-opacity="0.9"/>`),...(shelf?[`<rect data-role="fixture-lateral-shelf-reference" x="${shelf.x}" y="${shelf.y}" width="${shelf.width}" height="${shelf.height}" stroke="${shelf.stroke}" stroke-opacity="0.9"/>`]:[]),close];
+  }
 
   if (fixture.kind === 'stove' || symbol === 'stove-tabletop' || symbol === 'stove-range') {
     return [open, ...[0.3, 0.7].flatMap((px) => [0.32, 0.7].map((py) => `<circle cx="${x + width * px}" cy="${y + depth * py}" r="${radius}"/>`)), close];
@@ -1480,7 +1487,7 @@ export function buildPlanSvg(document: FloorplanDocument, options: PlanSvgOption
 
   // 什器
   if (showFixtures) parts.push('<g id="fixtures" stroke="#4a443a" stroke-width="1.2" stroke-linejoin="round">');
-  if (showFixtures) fixtures.forEach((fixture) => {
+  if (showFixtures) orderedPlanFixtures(fixtures).forEach((fixture) => {
     const points = fixturePolygon(fixture).map((point) => `${sx(point.x)},${sy(point.y)}`).join(' ');
     const cx = fixture.x + fixture.width / 2;
     const cy = fixture.y + fixture.depth / 2;

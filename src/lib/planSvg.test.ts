@@ -1901,3 +1901,28 @@ it('draws the MEG reference plate, guards, grease opening and schematic controls
   expect(controls.every(tag=>at(tag,'cy')-at(tag,'ry')>=cy-.315*scale-1e-6)).toBe(true);
   expect(svg).toMatch(/<polygon[^>]+data-fixture-id="meg-plan"[^>]+data-registered-width-mm="600" data-registered-depth-mm="630"/);
 });
+
+it('shares the editor grounded support paint order without changing authored geometry, phase or schedule indices',()=>{
+ const support:Fixture={...fixture,id:'late-table',name:'台',kind:'counter',x:1,y:1,width:1.5,depth:1.2,height:.85,rotation:0,phase:'new'};
+ const child:Fixture={...fixture,id:'early-device',name:'卓上機器',kind:'custom',x:1.3,y:1.3,width:.6,depth:.5,height:.4,rotation:30,phase:'new',placementMode:'surface',supportFixtureId:support.id};
+ const failed:Fixture={...child,id:'invalid-device',x:7,y:4};
+ const old:Fixture={...fixture,id:'retired-floor',phase:'demolish',x:6,y:5};
+ const list=[child,failed,old,support];const d=floorplan({fixtures:list,zones:[]});const before=JSON.stringify(d);
+ const svg=buildPlanSvg(d);const polygon=(id:string)=>svg.match(new RegExp(`<polygon[^>]+data-fixture-id="${id}"[^>]*>`))?.[0]??'';
+ const order=[...svg.matchAll(/<polygon[^>]+data-fixture-id="([^"]+)"[^>]*>/g)].map(m=>m[1]);expect(order).toEqual(['invalid-device','retired-floor','late-table','early-device']);
+ expect(polygon('retired-floor')).toContain('stroke="#bd4f49" stroke-dasharray="7 4"');
+ expect(polygon('early-device')).toContain('data-surface-support-status="grounded"');expect(polygon('invalid-device')).toContain('data-surface-support-status="invalid"');
+ expect(JSON.stringify(d)).toBe(before);
+ const canonical=buildPlanSvg({...d,fixtures:[failed,old,support,child]});
+ for(const f of list)expect(canonical.match(new RegExp(`<polygon[^>]+data-fixture-id="${f.id}"[^>]*>`))?.[0]).toBe(polygon(f.id));
+});
+
+it('draws lateral showcase closed front glass and black back inside the unchanged 954×419 envelope, without changing generic shelves',()=>{
+ const s:Fixture={...fixture,id:'showcase',name:'61-830-39-2',kind:'shelf',assetPresetId:'storeexpress-lateral-showcase-90-180',shapeKey:'lateral-glass-showcase-closed',width:.954,depth:.419,height:1.8,x:2,y:2,rotation:30,phase:'new',color:'#24282b'};
+ const svg=buildPlanSvg(floorplan({fixtures:[s],zones:[]}));const role=(name:string)=>[...svg.matchAll(new RegExp(`<[^>]+data-role="${name}"[^>]*>`,'g'))].map(m=>m[0]);const at=(t:string,k:string)=>Number(t.match(new RegExp(` ${k}="([^"]+)"`))?.[1]);
+ const scale=Number(svg.match(/data-scale-svg-units-per-meter="([^"]+)"/)?.[1]);const doors=role('fixture-lateral-front-door'),back=role('fixture-lateral-black-back'),sides=role('fixture-lateral-side-glass');expect(doors).toHaveLength(2);expect(sides).toHaveLength(2);expect(back).toHaveLength(1);
+ expect((at(back[0]!,'y1')-at(doors[0]!,'y1'))*1000/scale).toBeCloseTo(384,4);expect((at(doors[1]!,'y1')-at(doors[0]!,'y1'))*1000/scale).toBeCloseTo(10,4);
+ expect((at(doors[0]!,'x2')-at(doors[0]!,'x1'))*1000/scale).toBeCloseTo(462,4);expect(role('fixture-lateral-shelf-reference')).toHaveLength(0);
+ expect(svg).toMatch(/data-fixture-id="showcase"[^>]*data-registered-width-mm="954" data-registered-depth-mm="419"/);
+ const generic=buildPlanSvg(floorplan({fixtures:[{...s,shapeKey:undefined,assetPresetId:undefined}],zones:[]}));expect(generic).not.toContain('fixture-lateral-front-door');expect(generic).not.toContain('fixture-lateral-black-back');
+});

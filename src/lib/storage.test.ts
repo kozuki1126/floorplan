@@ -828,3 +828,15 @@ it('retains native MEG-066 envelope, shape, rotation and valid surface relations
   const floor=parseDocument(JSON.stringify({...doc,fixtures:[doc.fixtures[0],{...doc.fixtures[1],placementMode:'floor'}]}))!;
   expect(floor.fixtures[1].supportFixtureId).toBeUndefined();expect(floor.fixtures[1]).toMatchObject({shapeKey:g.shapeKey,placementMode:'floor',x:g.x,y:g.y,width:.6,depth:.63,height:.4,rotation:37.125});
 });
+
+it('retains existing lateral showcase identity and authored legacy shelf-glass while restoring explicit 61-830-39-2 shape; rejects false support without moving it',()=>{
+  const shelf={...createFixture('shelf',2,2),id:'lateral',assetPresetId:'storeexpress-lateral-showcase-90-180',shapeKey:'lateral-glass-showcase-closed' as const,placementMode:'floor' as const,width:.954,depth:.419,height:1.8,x:1.523,y:1.7905,rotation:37.125};
+  const counter={...createFixture('counter',2,2),id:'lateral-counter',width:2,depth:2,height:.85,x:1,y:1};
+  const doc=makeDocument(createDefaultProject('retail'),[],[counter,shelf],[]);
+  const valid=parseDocument(JSON.stringify(doc))!;
+  expect(valid.fixtures[1]).toMatchObject({assetPresetId:shelf.assetPresetId,shapeKey:shelf.shapeKey,placementMode:'floor',width:.954,depth:.419,height:1.8,x:shelf.x,y:shelf.y,rotation:37.125});
+  const old=parseDocument(JSON.stringify({...doc,fixtures:[doc.fixtures[0],{...doc.fixtures[1],shapeKey:'shelf-glass'}]}))!;
+  expect(old.fixtures[1]).toMatchObject({assetPresetId:shelf.assetPresetId,shapeKey:'shelf-glass',placementMode:'floor',width:.954,depth:.419,height:1.8,x:shelf.x,y:shelf.y,rotation:37.125});
+  const wrong=parseDocument(JSON.stringify({...doc,fixtures:[doc.fixtures[0],{...doc.fixtures[1],placementMode:'surface',supportFixtureId:counter.id}]}))!;
+  expect(wrong.fixtures[1].supportFixtureId).toBeUndefined();expect(wrong.fixtures[1]).toMatchObject({assetPresetId:shelf.assetPresetId,shapeKey:shelf.shapeKey,placementMode:'surface',width:.954,depth:.419,height:1.8,x:shelf.x,y:shelf.y,rotation:37.125});
+});

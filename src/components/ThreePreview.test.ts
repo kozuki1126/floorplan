@@ -2718,6 +2718,27 @@ describe('ThreePreview production LOD', () => {
     local.material.dispose();disposeTree(batch);
   });
 
+  it('gates only the canonical closed lateral showcase and keeps the editing proxy open without false opaque glass',()=>{
+    const project=createDefaultProject('retail');
+    const fixture:Fixture={...createFixture('shelf',1,1,'active'),id:'lateral',width:.954,depth:.419,height:1.8,placementMode:'floor',assetPresetId:'storeexpress-lateral-showcase-90-180',shapeKey:'lateral-glass-showcase-closed'};
+    const near=builtinAssetForPreset('storeexpress-lateral-showcase-90-180')!;
+    const type:FixtureTypeDefinition={id:'lateral-type',name:'61-830-39-2',assetModelId:near.id,width:.954,depth:.419,height:1.8,frontClearance:0,sideClearance:0,utilities:[]};
+    const linked={...fixture,fixtureTypeId:type.id};
+    expect(fastBuiltinFixtureImportRequests([linked],[type],[near],'active')).toHaveLength(1);
+    for(const changed of [{...linked,shapeKey:'shelf-glass' as const},{...linked,width:.9},{...linked,depth:.4},{...linked,height:1.7},{...linked,placementMode:'surface' as const},{...linked,supportFixtureId:'stale'},{...linked,hostWallId:'stale'},{...linked,phase:'demolish' as const}])expect(fastBuiltinFixtureImportRequests([changed],[type],[near],'active')).toEqual([]);
+    const batch=createFastFixtureBatch([fixture],project),mesh=batch.getObjectByName('Fixture_FastBatch_Bodies_lateral-glass-showcase-closed') as THREE.InstancedMesh;
+    expect(mesh.count).toBe(1);
+    for(let i=0;i<3;i++){expect(mesh.geometry.boundingBox!.min.getComponent(i)).toBeCloseTo(-.5,6);expect(mesh.geometry.boundingBox!.max.getComponent(i)).toBeCloseTo(.5,6);}
+    const local=new THREE.Mesh(mesh.geometry,new THREE.MeshBasicMaterial({side:THREE.DoubleSide}));local.updateMatrixWorld(true);
+    const frontRay=(mm:number)=>new THREE.Raycaster(new THREE.Vector3(0,mm/1800-.5,-1),new THREE.Vector3(0,0,1)).intersectObject(local);
+    expect(frontRay(100)).toHaveLength(0); // lower open legs
+    for(const mm of [637.4,921.8,1206.2,1490.6])expect(frontRay(mm)[0].point.z).toBeLessThan(-.4); // four distinct shelf edges
+    expect(frontRay(780)[0].point.z).toBeGreaterThan(.4); // no front solid slab, black opaque back only
+    const center=new THREE.Raycaster(new THREE.Vector3(0,1,0),new THREE.Vector3(0,-1,0)).intersectObject(local)[0];
+    expect(center.point.y).toBeCloseTo(353/1800-.5,6); // clear shelf proxy outlines, base deck
+    local.material.dispose();disposeTree(batch);
+  });
+
   it('gates the exact tabletop MEG-066 envelope on a grounded containing support and depicts the actual open cooking layout',()=>{
     const project=createDefaultProject('restaurant');
     const support:Fixture={...createFixture('table4',.5,.5,'active'),id:'worktop',x:.5,y:.5,width:1.2,depth:.8,height:.85,placementMode:'floor',rotation:0};
@@ -8221,6 +8242,43 @@ it('fits the authored fixture front for four rotations without clipping measured
    expect(inspectCameraBoundsFraming(camera,bounds).safeContainsBounds).toBe(true);
   }
  }
+});
+
+it('authenticates lateral showcase exact closed RGBA pane volumes and retains single-pass sort and original opaque RGB',async()=>{
+ const preset='storeexpress-lateral-showcase-90-180',project=createDefaultProject('retail');
+ const asset=builtinAssetForPreset(preset,'far','0.1.2')!,near=builtinAssetForPreset(preset,'near','0.1.2')!;
+ const fixture:Fixture={...createFixture('shelf',2,3,'active'),width:.954,depth:.419,height:1.8,rotation:180,placementMode:'floor',assetPresetId:preset,shapeKey:'lateral-glass-showcase-closed'};
+ const type:FixtureTypeDefinition={id:'lateral-type',name:'61-830-39-2',width:.954,depth:.419,height:1.8,assetModelId:near.id,frontClearance:0,sideClearance:0,utilities:[]};
+ const levels:Level[]=[{id:'active',name:'Active',elevation:0,height:3.2,locked:false}];
+ const buffer=await (await getBuiltinAssetBlob(asset.storageKey))!.arrayBuffer();expect(buffer.byteLength).toBe(47672);
+ expect((await authenticateVerifiedNativeAsset(buffer))?.sha256).toBe('fd29178ca5d6b6cbb49d4363375e89c862f873f4c17e0d0e56bb27d8ae7aaf89');
+ const source=await parseImportedGltfBuffer(buffer);
+ expect(()=>createImportedFixtureRoot(source,{...fixture,shapeKey:'shelf-glass'},type,asset,project,levels,[fixture],[])).toThrow('専用の床置什器');
+ const imported=createImportedFixtureRoot(source,fixture,type,asset,project,levels,[fixture],[]);
+ expect(imported.userData).toMatchObject({importedAssetUniformScaleMicrounits:1000000,importedAssetWorldBaseElevationMm:0,importedAssetFittedSizeMm:{width:954,depth:419,height:1800}});
+ const meshes:THREE.Mesh[]=[];imported.traverse(o=>{if(o instanceof THREE.Mesh)meshes.push(o);});expect(meshes).toHaveLength(4);
+ const panes=meshes.filter(m=>(m.material as THREE.Material).transparent),opaque=meshes.find(m=>!(m.material as THREE.Material).transparent)!;expect(panes).toHaveLength(3);
+ const roleCounts=panes.map(m=>[m.userData.batchRole,m.geometry.index!.count/3,m.geometry.getAttribute('color').count]).sort();
+ expect(roleCounts).toEqual([['interiorAndSideGlass',84,168],['leftDoorGlass',12,24],['rightDoorGlass',12,24]]);
+ const color=panes[0].geometry.getAttribute('color') as THREE.BufferAttribute;expect(color.array).toBeInstanceOf(Uint16Array);expect(color.normalized).toBe(true);expect(color.itemSize).toBe(4);
+ const name=panes[0].name;panes[0].name='unknown';expect(()=>prepareFastBuiltinPreview(imported)).toThrow('showcase exact RGBA');panes[0].name=name;
+ const alpha=color.array[3];color.array[3]=0;expect(()=>prepareFastBuiltinPreview(imported)).toThrow('showcase invalid authored RGBA');color.array[3]=alpha;
+ color.normalized=false;expect(()=>prepareFastBuiltinPreview(imported)).toThrow('showcase exact RGBA');color.normalized=true;
+ const paneMat=panes[0].material as THREE.Material;paneMat.side=THREE.DoubleSide;expect(()=>prepareFastBuiltinPreview(imported)).toThrow('showcase exact RGBA');paneMat.side=THREE.FrontSide;
+ const rgb=opaque.geometry.getAttribute('color') as THREE.BufferAttribute;const old=rgb.array[0];rgb.array[0]=1;expect(()=>prepareFastBuiltinPreview(imported)).toThrow('showcase invalid authored opaque RGB');rgb.array[0]=old;
+ const before=meshes.map(m=>({geometry:m.geometry,normal:m.geometry.getAttribute('normal'),color:m.geometry.getAttribute('color'),material:m.material as THREE.MeshStandardMaterial,order:m.renderOrder}));
+ prepareFastBuiltinPreview(imported);
+ expect(imported.userData).toMatchObject({fastBuiltinBytes:47672,fastBuiltinDraws:4,fastBuiltinRenderTriangles:488,fastBuiltinTransparentMeshes:3});
+ for(const [i,m] of meshes.entries()){
+  const old=before[i],mat=m.material as THREE.MeshStandardMaterial|THREE.MeshLambertMaterial;
+  expect(m.geometry).toBe(old.geometry);expect(m.geometry.getAttribute('normal')).toBe(old.normal);expect(m.geometry.getAttribute('color')).toBe(old.color);
+  expect(mat).not.toBe(old.material);expect(m.renderOrder).toBe(old.order);expect(mat.vertexColors).toBe(true);expect(mat.color.toArray()).toEqual(old.material.transparent?old.material.color.toArray():old.material.color.clone().multiplyScalar(1-.18*old.material.metalness).toArray());
+  if(panes.includes(m)){
+   expect(mat).toBeInstanceOf(THREE.MeshStandardMaterial);expect(mat.transparent).toBe(true);expect(mat.opacity).toBe(1);expect(mat.depthWrite).toBe(false);expect(mat.depthTest).toBe(true);expect(mat.side).toBe(THREE.FrontSide);expect(mat.forceSinglePass).toBe(false);expect(mat.alphaTest).toBe(0);expect(mat.blending).toBe(THREE.NormalBlending);
+   expect((mat as THREE.MeshStandardMaterial).roughness).toBe(old.material.roughness);expect((mat as THREE.MeshStandardMaterial).metalness).toBe(old.material.metalness);
+  }else{expect(mat).toBeInstanceOf(THREE.MeshLambertMaterial);expect(mat.transparent).toBe(false);expect(mat.emissive.getHex()).toBe(0);}
+ }
+ disposeTree(imported);disposeTree(source);
 });
 
 it('authenticates MEG-066 Far and preserves only its original nonemissive control RGB on valid support',async()=>{

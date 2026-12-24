@@ -1,3 +1,5 @@
+import lateralNearUrl from '../assets/builtin/storeexpress-61-830-39-2-v0.1.2-near.glb?inline';
+import lateralFarUrl from '../assets/builtin/storeexpress-61-830-39-2-v0.1.2-far.glb?inline';
 import griddleNearUrl from '../assets/builtin/maruzen-meg066-v0.1.2-near.glb?inline';
 import griddleFarUrl from '../assets/builtin/maruzen-meg066-v0.1.2-far.glb?inline';
 import twinSinkNearUrl from '../assets/builtin/maruzen-bs2-126n-v0.1.1-near.glb?inline';
@@ -125,6 +127,8 @@ function record(presetId:string,lod:VerifiedNativeAsset['lod'],name:string,url:s
   };
 }
 const records=Object.freeze([
+  record('storeexpress-lateral-showcase-90-180','near','61-830-39-2（組込・黒・ガラス棚4枚・閉扉）',lateralNearUrl,'0.1.2'),
+  record('storeexpress-lateral-showcase-90-180','far','61-830-39-2（組込・軽量・ガラス棚4枚）',lateralFarUrl,'0.1.2'),
   record('maruzen-meg066','near','MEG-066（組込・卓上固定・非作動）',griddleNearUrl,'0.1.2'),
   record('maruzen-meg066','far','MEG-066（組込・軽量）',griddleFarUrl,'0.1.2'),
   record('maruzen-bs2-126n','near','BS2-126N（組込・二槽空槽）',twinSinkNearUrl,'0.1.1'),

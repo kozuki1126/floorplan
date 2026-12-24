@@ -35,6 +35,7 @@ import {
 } from './lib/assetLibrary';
 import { validateAndStoreAssetFile } from './lib/assetValidation';
 import { builtinAssetForPreset, builtinManifestForPreset, isBuiltinAssetStorageKey } from './lib/builtinAssets';
+import { inspectLateralShowcaseUpgrade, planLateralShowcaseUpgrade } from './lib/lateralShowcaseUpgrade';
 import { authenticateVerifiedNativeAsset, hasVerifiedNativeAssetByteLength, type VerifiedNativeAsset } from './lib/verifiedImportRegistry';
 import { fixtureHeight, fixturePlacementMode, applyFixturePatch, detachChildren, hasGroundedGeometricSupport, hasValidWallFixtureHost, isSupportFixture, isSurfacePlaceable, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureReferenceAlignment, type FloorFixtureReferenceDatum, planSurfaceFixtureEdgeAlignment, type SurfaceAlignMode, planSurfaceFixtureSideDuplicate, type SurfaceDuplicateSide, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, planPreciseSurfaceFixtureInPlaceRotation, planSupportedFixtureRotationGesture, planSurfaceFixtureLocalNudge, fixtureSupportPlane, placeFixtureOnSupport } from './lib/fixturePlacement';
 import { findFreeFixturePlacement, planExactFloorFixtureCenter, planExactFloorFixtureHeading, planStrictFloorFixtureWallGap, planStrictFloorFixturePeerGap, planStrictFloorFixtureDuplicate, planStrictFloorFixtureRepeatedDuplicate, type FloorPeerGapSide, planExactFloorFixtureProjectedCorner, type FloorCoordinateTarget, planPreciseFloorFixtureHeading, planPreciseSupportAssemblyHeading, planExactSupportAssemblyHeading, planExactSupportAssemblyCenter, type FixturePlacementContext, type FixturePlacementResult } from './lib/fixtureAutoPlacement';
@@ -640,6 +641,7 @@ export default function App() {
     ? activeFixtures.find((fixture) => fixture.id === selection.id)
     : undefined;
   const selectedFixtureIsReadOnly = Boolean(selectedFixture && (workspaceReadOnly || selectedFixture.locked));
+  const showcaseUpgradeStatus=selectedFixture?inspectLateralShowcaseUpgrade(history.present,selectedFixture.id,resolvedActiveLevelId):null;
   const selectedFixtureAssetId = selectedFixture?.fixtureTypeId
     ? fixtureTypes.find((type) => type.id === selectedFixture.fixtureTypeId)?.assetModelId
     : undefined;
@@ -1082,6 +1084,14 @@ export default function App() {
     },
     [activeLevelIsLocked, commit, resolvedActiveLevelId, showAlert],
   );
+
+  const handleUpgradeLateralShowcase=useCallback((id:string)=>{
+    if(activeLevelIsLocked()||selection?.type!=='fixture'||selection.id!==id||selections.length>1)return;
+    const current=presentRef.current;
+    const result=planLateralShowcaseUpgrade(current,id,resolvedActiveLevelId);
+    if(!result)return;
+    void commit({fixtures:result.fixtures,fixtureTypes:result.fixtureTypes,assets:result.assets});
+  },[activeLevelIsLocked,selection,selections.length,resolvedActiveLevelId,commit]);
 
   const handleApplyPreciseSurfaceHeading = useCallback((id:string,rotation:number)=>{
     if(activeLevelIsLocked()||selection?.type!=='fixture'||selection.id!==id||selections.length>1)return;
@@ -3168,6 +3178,8 @@ export default function App() {
                 onSurfaceFixtureSideDuplicate={handleSurfaceFixtureSideDuplicate}
                 onSurfaceFixtureCenterTransfer={handleSurfaceFixtureCenterTransfer}
                 onApplyPreciseSurfaceHeading={handleApplyPreciseSurfaceHeading}
+                showcaseUpgradeStatus={showcaseUpgradeStatus}
+                onUpgradeLateralShowcase={handleUpgradeLateralShowcase}
                 onChangeFixtureWallHost={handleChangeFixtureWallHost}
                 onChangeWallMountElevation={handleChangeWallMountElevation}
                 onPreciseFixtureNudge={handlePreciseFixtureNudge}

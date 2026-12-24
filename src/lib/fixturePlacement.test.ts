@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Fixture, Level, Opening, Wall } from '../types';
-import { applyFixturePatch, findSupportFixture, fixtureMountingHeight, fixturePlacementBaseElevation, isValidFixtureSupport, normalizeFixtureSupportGraph, hasValidWallFixtureHost, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureWallGap, planFloorFixtureReferenceAlignment, measureFloorFixturePair, hasValidCeilingPanelHost, ceilingPanelHostElevation, measureFloorFixtureWall, measureSurfaceFixtureSupport, planSurfaceFixtureEdgeAlignment, measureSurfaceSiblingSpacing, planSurfaceFixtureSideDuplicate, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, planPreciseSurfaceFixtureInPlaceRotation, isSupportFixture, isVisualOnlyRiceCart, hasGroundedGeometricSupport, planSupportedFixtureRotationGesture, planSurfaceFixtureLocalNudge, fixtureSupportPlane, placeFixtureOnSupport, coldWorktableDeckOverlay, isVisualOnlyHandwashStand, isVisualOnlyWastebin, isVisualOnlyTeaDispenser, isVisualOnlyKnifeCabinet, isVisualOnlyDishDispenser, isVisualOnlyXCart, isVisualOnlyUmbrellaStand, isVisualOnlyGuidePole, isVisualOnlySign, isVisualOnlyBakeryCart, isVisualOnlySupportChair, isVisualOnlyThreeSeatBench, isVisualOnlyShoppingCart, isVisualOnlyFoldedBasket, isVisualOnlyGarmentRack, isVisualOnlyFittingRoom, isVisualOnlyShoeMirrorStool, isVisualOnlyDigitalAFrame, isVisualOnlyDoubleBowlSink, isVisualOnlyElectricGriddle, doubleBowlSinkNominal, measureDoubleBowlSinkReferencePoints, measureFixtureFrontProjection, measureFixtureLongitudinalEndClearance, parseFloorWallGapMm, measureFixtureAuthoredEnvelope } from './fixturePlacement';
+import { applyFixturePatch, findSupportFixture, fixtureMountingHeight, fixturePlacementBaseElevation, isValidFixtureSupport, normalizeFixtureSupportGraph, hasValidWallFixtureHost, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureWallGap, planFloorFixtureReferenceAlignment, measureFloorFixturePair, hasValidCeilingPanelHost, ceilingPanelHostElevation, measureFloorFixtureWall, measureSurfaceFixtureSupport, planSurfaceFixtureEdgeAlignment, measureSurfaceSiblingSpacing, planSurfaceFixtureSideDuplicate, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, planPreciseSurfaceFixtureInPlaceRotation, isSupportFixture, isVisualOnlyRiceCart, hasGroundedGeometricSupport, planSupportedFixtureRotationGesture, planSurfaceFixtureLocalNudge, fixtureSupportPlane, placeFixtureOnSupport, coldWorktableDeckOverlay, isVisualOnlyHandwashStand, isVisualOnlyWastebin, isVisualOnlyTeaDispenser, isVisualOnlyKnifeCabinet, isVisualOnlyDishDispenser, isVisualOnlyXCart, isVisualOnlyUmbrellaStand, isVisualOnlyGuidePole, isVisualOnlySign, isVisualOnlyBakeryCart, isVisualOnlySupportChair, isVisualOnlyThreeSeatBench, isVisualOnlyShoppingCart, isVisualOnlyFoldedBasket, isVisualOnlyGarmentRack, isVisualOnlyFittingRoom, isVisualOnlyShoeMirrorStool, isVisualOnlyDigitalAFrame, isVisualOnlyDoubleBowlSink, isVisualOnlyElectricGriddle, isVisualOnlyLateralShowcase, doubleBowlSinkNominal, measureDoubleBowlSinkReferencePoints, measureFixtureFrontProjection, measureFixtureLongitudinalEndClearance, parseFloorWallGapMm, measureFixtureAuthoredEnvelope } from './fixturePlacement';
 
 function makeFixture(patch: Partial<Fixture> & Pick<Fixture, 'id'>): Fixture {
   const { id, ...rest } = patch;
@@ -917,4 +917,24 @@ describe('explicit precise surface heading separate from the legacy 30-degree ge
     const hosted=makeFixture({id:'nested',supportFixtureId:child.id,placementMode:'surface'});
     expect(planPreciseSurfaceFixtureInPlaceRotation(child,[support,child,hosted],37.125)).toBeNull();
   });
+});
+
+it('61-830-39-2 is a floor-only closed glass display, not a supporting top or supported child',()=>{
+  const s=makeFixture({id:'lateral',assetPresetId:'storeexpress-lateral-showcase-90-180',shapeKey:'lateral-glass-showcase-closed',kind:'shelf',placementMode:'floor',width:.954,depth:.419,height:1.8,x:1,y:2,rotation:30});
+  const original=JSON.stringify(s);
+  expect(measureFixtureAuthoredEnvelope(s,[s],3)?.fl).toEqual({bottom:0,top:1.8,reference:'floor',withinStorey:true});
+  const load=makeFixture({id:'load',placementMode:'surface',supportFixtureId:s.id,width:.1,depth:.1,x:1.4,y:2.15,rotation:30});
+  for(const parent of [s,{...s,kind:'counter' as const,shapeKey:'worktable-open' as const},{...s,kind:'counter' as const,assetPresetId:undefined},{...s,kind:'counter' as const,shapeKey:'shelf-glass' as const}]){
+    expect(isVisualOnlyLateralShowcase(parent)).toBe(true);expect(fixtureSupportPlane(parent)).toBeNull();
+    expect(isValidFixtureSupport([parent,load],load,parent)).toBe(false);
+    expect(normalizeFixtureSupportGraph([parent,load])[1].supportFixtureId).toBeUndefined();
+  }
+  const counter=makeFixture({id:'counter',kind:'counter',width:2,depth:2,height:.85,x:.5,y:1.5,rotation:0});
+  const wrong={...s,placementMode:'surface' as const,supportFixtureId:counter.id};
+  expect(isValidFixtureSupport([counter,wrong],wrong,counter)).toBe(false);
+  expect(hasGroundedGeometricSupport(wrong,[counter,wrong])).toBe(false);
+  expect(normalizeFixtureSupportGraph([counter,wrong])[1]).toEqual({...wrong,supportFixtureId:undefined});
+  expect(measureFixtureAuthoredEnvelope(wrong,[counter,wrong],3)?.fl).toBeNull();
+  expect(measureFixtureAuthoredEnvelope({...s,placementMode:'ceiling'},[s],3)?.fl).toBeNull();
+  expect(JSON.stringify(s)).toBe(original);
 });

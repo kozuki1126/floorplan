@@ -380,6 +380,7 @@ export type FixtureShapeKey =
   | 'shelf-open'
   | 'shelf-gondola'
   | 'shelf-glass'
+  | 'lateral-glass-showcase-closed'
   | 'aircon-cassette'
   | 'aircon-wall'
   | 'table-light'
