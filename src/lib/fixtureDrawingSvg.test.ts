@@ -351,3 +351,13 @@ it('6H75LG standalone W1240 and catalogue/linked W1200 separate, no migrated gen
   const c=parseSvg(buildEquipmentDrawingSvg(doc([control]),f.id));expect(metadata(c).reference).toBeNull();expect(find(c,'equipment-reference-lines')).toHaveLength(0);
  }
 });
+
+it('EPD0945C-M source inner H272 only, independent pane/waist and static OFF bar',()=>{
+ const f:Fixture={...bs2,id:'epd',name:'EPD0945C-M',kind:'shelf',manufacturer:'チヨダディステム',model:'EPD0945C-M',assetPresetId:'chiyoda-epd0945c-m-closed',shapeKey:'frameless-glass-counter-closed',placementMode:'floor',width:.9,depth:.45,height:.9,phase:'new'};
+ const d=doc([f]),before=JSON.stringify(d),root=parseSvg(buildEquipmentDrawingSvg(d,f.id)),m=metadata(root);
+ expect(m.scaleDenominator).toBe(10);expect(m.registeredDimensionsMm).toEqual({width:900,depth:450,height:900});expect(m.manufacturerNominalDetailsMm.displayInnerHeightMm).toBe(272);expect(m.manufacturerNominalDetailsMm.storageShelfCount).toBe(1);expect(m.topSupport).toBe(false);expect(m.reference.nearSha256).toMatch(/^509d1e18/);expect(m.reference.modelReferenceMm.approximateRoofInnerFLMm-m.reference.modelReferenceMm.approximateDisplayPlatformFLMm).toBe(272);expect(m.reference.modelReferenceMm.lightState).toBe('off');
+ expect(find(root,'equipment-reference-epd-stage')).toHaveLength(3);expect(find(root,'equipment-reference-epd-rear-pane')).toHaveLength(2);expect(find(root,'equipment-reference-epd-off-light-bar')).toHaveLength(3);expect(find(root,'equipment-reference-epd-caster')).toHaveLength(4);expect(JSON.stringify(d)).toBe(before);
+ for(const control of [{...f,assetPresetId:'chiyoda-esplendor-900-450',shapeKey:'shelf-glass' as const,model:'エスプランドル W900 D450'},{...f,height:.85},{...f,placementMode:'wall' as const},{...f,fixtureTypeId:'unknown'}]){
+  const c=parseSvg(buildEquipmentDrawingSvg(doc([control]),f.id));expect(metadata(c).reference).toBeNull();expect(find(c,'equipment-reference-lines')).toHaveLength(0);
+ }
+});

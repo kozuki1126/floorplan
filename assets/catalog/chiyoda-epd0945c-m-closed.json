@@ -1,0 +1,189 @@
+{
+  "assetId": "chiyoda-epd0945c-m-closed",
+  "revision": "0.1.3",
+  "shapeKey": "frameless-glass-counter-closed",
+  "maker": "チヨダディステム",
+  "model": "EPD0945C-M",
+  "nominalMm": [
+    900,
+    450,
+    900
+  ],
+  "displayInnerHeightMm": 272,
+  "placementMode": "floor",
+  "supportSurface": false,
+  "fidelity": {
+    "appearance": "Independent approximate light wooden waist, beige felt, no goods, frameless six closed static panes, rear doors, static OFF stand and casters. Glass6 mm and details reference only."
+  },
+  "sources": [
+    {
+      "url": "https://showcase.distem.co.jp/product/CHIYODAORIGINAL/ESP-UP/EsplendorCT.html",
+      "facts": "Exact EPD0945C-M W900 D450 H900, inner H272, AICA TJY2052K laminate, felt217 beige, glass sliding push lock, 1 storage shelf, casters and LED stand."
+    },
+    {
+      "url": "https://showcase.distem.co.jp/dcms_media/image/S-EPD0945C-M-2.jpg",
+      "facts": "Primary named image showing wood waist frameless closed glass and light stand; proportions only."
+    },
+    {
+      "url": "https://showcase.distem.co.jp/dcms_media/image/SPCHMS%EF%BC%92.jpg",
+      "facts": "Family rear photo, wider model not exact; sliding doors and waist cabinet details approximate."
+    },
+    {
+      "url": "https://www.distem.co.jp/dcms_media/other/GP.pdf#page=6",
+      "facts": "Official catalogue"
+    }
+  ],
+  "qaTargets": {
+    "lodTriangles": {
+      "near": 12000,
+      "mid": 3000,
+      "far": 500
+    }
+  },
+  "limits": [
+    "No source photo/drawing/texture copied, independent procedural colored laminate appearance only.",
+    "Closed no goods/no lighting/emission, no operation, lock, caster dynamics, load, sanitation, installation or JIS certification.",
+    "Existing generic unchanged; no automatic migration."
+  ],
+  "dimensionsMm": {
+    "width": 900,
+    "depth": 450,
+    "height": 900
+  },
+  "manufacturer": "チヨダディステム",
+  "additionalArchiveProofs": {
+    "validation.json": "53b88b28b487c9c01d59a3d3f488ec54cbdc4e5eb2f012c58316507aa569ed85",
+    "strict-validation.json": "314f638986b91c9ac5c637705299481a390f776e800f43b5226421793c12c5a5",
+    "geometry-validation.json": "312110ddfa947d361ad76192e6a4b4d5ff2b1b333f45a1bfd15eee49507d3810",
+    "outer-plane-overlap.json": "fbf66eaf4c703c741329f717beea11678120d9ee8fe9b85f6a1226aee6a3cab6",
+    "review-four.jpg": "a6023c09ecada70cba5100ae75fddd4de7ed9c4fb9c014f1b18f2e8f2a52fc9b",
+    "review-ab.jpg": "d5bfc79049b78365effbe04777a7d1c9a76f943003df0a61f8fe66e3874a749e",
+    "far-equality.json": "835f221ab0092b5bc96d2c082b0e74c72dc8d3bc5f3ed40357288fa8d7b8bafb"
+  },
+  "presetManufacturer": "チヨダディステム",
+  "catalogContract": {
+    "presetId": "chiyoda-epd0945c-m-closed",
+    "kind": "shelf",
+    "category": "display",
+    "shapeKey": "frameless-glass-counter-closed",
+    "placementMode": "floor",
+    "exactStaticEnvelopeMm": [
+      900,
+      450,
+      900
+    ],
+    "officialInnerDisplayHeightMm": 272,
+    "modelDeckAndRoofUndersideMm": [
+      622,
+      894
+    ],
+    "modelPaneThicknessMmApprox": 6,
+    "glassPaneCount": 6,
+    "glassClosedStatic": true,
+    "lightState": "off",
+    "glassVertexColorRGBA": true,
+    "woodVertexColorRGB": true,
+    "sourceTextureCopied": false,
+    "ownSupport": false,
+    "upperSupport": false,
+    "legacyPresetId": "chiyoda-esplendor-900-450",
+    "legacyGenericUnchanged": true
+  },
+  "sourceArchive": {
+    "path": "assets/pilots/chiyoda-epd0945c-m-closed-v0.1.3-candidate.zip",
+    "bytes": 835594,
+    "sha256": "284b9d2e8a6ad773d18dd919209fad2a56bbb624e014a420fbe5db61daa50fc8",
+    "revision": "0.1.3"
+  },
+  "runtimeEvidence": {
+    "snapshotIndexSha256": "888c801aee94c43bbf23f05fb9c861b6264fbded4c6566bf80437ec997ae473c",
+    "sourceManifestBeforeAfterSha256": "bde306dd8c0f71fc37537b5065f2cc54a04081e62cf35aadeb83cff6cc8d64bc",
+    "suiteSummary": "136/2187/0, docs167/0",
+    "renderer": {
+      "environment": "VM SwiftShader software WebGL only, not hardware GPU/physical optics/AAA",
+      "isolatedNative": 1,
+      "farTriangles": 384,
+      "farDraws": 4,
+      "farBytes": 29188,
+      "fullNative": 12,
+      "fullTriangles": 4328,
+      "fullDraws": 41,
+      "fullBytes": 292620,
+      "invalidNative": 0,
+      "pairedNative": 2,
+      "pairedTransparentMeshes": 2,
+      "rawChecks": "77/77 (18 isolated,19 full,4 invalid,36 paired)",
+      "raw": "Near9720/4, Far384/4 exact W900 D450 H900 scale1. Six pane one translucent batch 72 tris each, GLB U16 normalized RGBA bytes exact and separate opaque wood Float32 VEC3 RGB bytes exact, no texture/lights/emission. 9 deck/9 roof/3 front/4 rear/6 side rays, interior 272 and modeled deck622/roof894; inside and outside 6mm offsets; four floor contacts. Full12 allNear prior protected fixtures exact. Invalid old generic8draw H901 approximate vs authored900 preserved; three new invalid W901/H900.5/spoof exact one inert no emitted light. Paired two separate physical footprints (world X AABB gap147.789mm) overlap only in projection, 2 transparent meshes and independently exact Near arrays; interiors visible in actual views. No optical refraction or sorting certification. JSON exact each.",
+      "isolatedGlb": {
+        "bytes": 1525584,
+        "sha256": "c731e310bdd7a639b7e7b12c780a9c6d94accec47676bcb1c62e1f26c31136a3"
+      },
+      "fullGlb": {
+        "bytes": 9605984,
+        "sha256": "13f6a6780b8af1e4cc89f1c7717c7e8d9d3419140c49f83674a0cdd77a12a4a7"
+      },
+      "invalidGlb": {
+        "bytes": 1504860,
+        "sha256": "b28cc0431a58121863ced5bd2b05902d8a13cb3f87176378107c81c787a09b41"
+      },
+      "pairedGlb": {
+        "bytes": 1529268,
+        "sha256": "781ad8b3910ebe4c6d2617e9567444590dee71e5d59dd8f1485cc2842a2f5c8b"
+      },
+      "firstAuditHold": "Original ISO independent ray auditor started outside but expected inside surfaces; first false front/rear/side checks preserved. Corrected origin per source verifier and separately tested external surfaces, inside/outside differ exactly 6 mm from same raw export; no source/scene modification or rerender.",
+      "limitations": "Fast one mesh per six panes with transparent sorting simplification, opaque side dark and Far solid neutral wood. No physical optics, locks, LED illumination, caster dynamics, load, sanitation or installation verification."
+    },
+    "uiSummary": "21/21 errors0, exact new 900×450×900 vs same-envelope legacy separate, inner H272 vs independent model FL622/894, closed OFF and no support, 5 glass lines/3 roles, W901/+0.5 strict mismatch with geometric FL, invalid refs denied, Undo/mobile/layer restore",
+    "drawingSummary": "A3 1:10 48 native paths/66 references, official W900D450H900 and H272 inner only, model glass/waist approximate, old same-envelope and edited H850 generic24/ref0, six R12 audit0/fix0/true dimensions on re-save, architectural m audit0, CSV/A4/SVG/JSON exact; no formal JIS",
+    "focusSummary": "196/196 errors0 (187 matrix +9 independent mouse), 4 scenes across 320/390/1440 explicit F and tap only, no auto jump, minimum44px touch, clamp2–400, fit-all previous behavior retained, ordinary drag +670/+560mm/Undo exact, manual 1.25×/Alt pan37/24 and JSON exact, explicit drawer reopen for output; initial isolated HOLD and retry preserved separately",
+    "ledgerRenderer": "ISO1/full12/invalid0 plus paired2 transparent, raw77/77, authored glass RGBA and wood RGB exact",
+    "proofFiles": [
+      {
+        "path": "evidence/aaa-20261224-2005/epd-jis-crossformat-actual.zip",
+        "bytes": 160427,
+        "sha256": "70f42b054eb24bbe108d8638a4fc68fa20fde8c2016b5cdfb295f0546a6be271"
+      },
+      {
+        "path": "evidence/aaa-20261224-2005/epd-jis-native-pdf.zip",
+        "bytes": 391487,
+        "sha256": "c7ad690667db136301370898bac411b516fb2b6d0a095a3f308266c461bef6b9"
+      },
+      {
+        "path": "evidence/aaa-20261224-2005/epd-jis-a3-a4-pdf.zip",
+        "bytes": 348255,
+        "sha256": "8f5543d435d3d36b23b5ab6372eaf357101f28079c12314d0f30f02f202d655e"
+      },
+      {
+        "path": "evidence/aaa-20261224-2005/epd-jis-legacy-pdf.zip",
+        "bytes": 298893,
+        "sha256": "616e574c1ad4d6e33e614d69eb55df8db06037fce11623991613f57cebb1ec30"
+      },
+      {
+        "path": "evidence/aaa-20261224-2005/epd-jis-edited-pdf.zip",
+        "bytes": 303074,
+        "sha256": "1b1a1a5dcd3e513e1ca7607c1e7983f72885b4d2ea695e356e24702ea627ac02"
+      },
+      {
+        "path": "evidence/aaa-20261224-2005/epd0945-ui-final-actual.zip",
+        "bytes": 1887209,
+        "sha256": "c95de72fff5f6f096257862f87556498eea71e446641fa66e20c927b9d2a5c4e"
+      },
+      {
+        "path": "evidence/aaa-20261224-2005/selected-fixture-focus-merged-actual-compact.zip",
+        "bytes": 809247,
+        "sha256": "eed7046a970c53745a343b3ca66c0299f281b97f048359cb2d000d96b8cea5e5"
+      },
+      {
+        "path": "evidence/aaa-20261224-2005/epd-renderer-final-actual-compact.zip",
+        "bytes": 481246,
+        "sha256": "98c3ff1acb304100f1b1f120c14a4305854041eeb4ea1422a515594d982bd36e"
+      }
+    ],
+    "suiteLog": {
+      "path": "evidence/aaa-20261224-2005/full-suite-final.log",
+      "bytes": 520,
+      "sha256": "18038060a8a4cc73722790fecede710de7f88b34d3e7cf2263d1386d34f9d463"
+    }
+  },
+  "release": "not released"
+}

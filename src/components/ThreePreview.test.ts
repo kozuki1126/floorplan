@@ -9703,3 +9703,56 @@ describe('6H75LG exact single medium rack five open levels floor native admissio
   const old:Fixture={...fixture,assetPresetId:'okamura-6h-shelf',shapeKey:'shelf-open',manufacturer:'オカムラ',model:'6H75LG ZA75',height:2.1,width:.94};expect(fastBuiltinFixtureImportRequests([old],[type()],[near()],'active')).toHaveLength(0);
  });
 });
+
+describe('EPD0945C-M strict closed six-pane and opaque RGB laminate admission',()=>{
+ const preset='chiyoda-epd0945c-m-closed',project=createDefaultProject('retail'),levels:Level[]=[{id:'active',name:'Upper',elevation:4,height:3.2,locked:false}];
+ const fixture:Fixture={...createFixture('shelf',1,1,'active'),id:'epd',name:'epd',x:1,y:1,width:.9,depth:.45,height:.9,rotation:0,placementMode:'floor',assetPresetId:preset,shapeKey:'frameless-glass-counter-closed',manufacturer:'チヨダディステム',model:'EPD0945C-M',fixtureTypeId:'epd-type'};
+ const near=()=>builtinAssetForPreset(preset,'near','0.1.3')!;
+ const type=():FixtureTypeDefinition=>({id:'epd-type',name:'EPD0945C-M static closed glass',width:.9,depth:.45,height:.9,assetModelId:near().id,frontClearance:0,sideClearance:0,utilities:[]});
+ const bad:Partial<Fixture>[]=[{assetPresetId:'other'},{shapeKey:'shelf-open'},{manufacturer:'other'},{model:'spoof'},{kind:'custom'},{height:.9005},{depth:.400},{width:.901},{placementMode:undefined},{placementMode:'surface'},{supportFixtureId:'fake'},{hostWallId:'fake'},{hostWallSide:1},{phase:'demolish'},{levelId:'other'}];
+ it('admits only explicit exact identity and floor; proxy does not fabricate glazing',()=>{
+  expect(fastBuiltinFixtureImportRequests([fixture],[type()],[near()],'active')[0]?.asset?.storageKey).toBe(builtinAssetForPreset(preset,'far','0.1.3')?.storageKey);
+  for(const patch of bad)expect(fastBuiltinFixtureImportRequests([{...fixture,...patch}],[type()],[near()],'active')).toEqual([]);
+  const batch=createFastFixtureBatch([fixture],project),mesh=batch.getObjectByName('Fixture_FastBatch_Bodies_frameless-glass-counter-closed') as THREE.InstancedMesh;
+  expect(mesh.count).toBe(1);
+  for(let i=0;i<3;i++){expect(mesh.geometry.boundingBox!.min.getComponent(i)).toBeCloseTo(-.5,5);expect(mesh.geometry.boundingBox!.max.getComponent(i)).toBeCloseTo(.5,5);}
+  const local=new THREE.Mesh(mesh.geometry,new THREE.MeshBasicMaterial({side:THREE.DoubleSide}));local.updateMatrixWorld(true);
+  expect(new THREE.Raycaster(new THREE.Vector3(0,.34,-1),new THREE.Vector3(0,0,1)).intersectObject(local)).toHaveLength(0);
+  local.material.dispose();disposeTree(batch);
+ });
+ it('authenticates exact Near/Far, keeps authored RGB and RGBA attributes distinct, and rejects mutated roles/pose',async()=>{
+  for(const [lod,tri,bytes,sha]of [['near',9720,750508,'509d1e182513c7f24b07123ff8f889b22a2404a9b4341431ed0a2b5dee135df3'],['far',384,29188,'87b65c2e7cdeb22ea32c2a454658e9f41e971c5dab4ed9bfd0874025f911b235']]as const){
+   const asset=builtinAssetForPreset(preset,lod,'0.1.3')!,buf=await(await getBuiltinAssetBlob(asset.storageKey))!.arrayBuffer();expect(buf.byteLength).toBe(bytes);expect((await authenticateVerifiedNativeAsset(buf))?.sha256).toBe(sha);
+   const source=await parseImportedGltfBuffer(buf);
+   for(const patch of bad)expect(()=>createImportedFixtureRoot(source,{...fixture,...patch},type(),asset,project,levels,[{...fixture,...patch}],[])).toThrow('EPD0945C-M');
+   const imported=createImportedFixtureRoot(source,fixture,type(),asset,project,levels,[fixture],[]);
+   expect(imported.userData).toMatchObject({importedAssetDeviceState:'off',importedAssetDoorState:'closed',importedAssetReferenceDisplayInnerHeightMm:272,importedAssetOpticalStatus:'illustrative-unverified',importedAssetSupportSurfaceStatus:'excluded-reference-only',importedAssetWorldBaseElevationMm:4000,importedAssetUniformScaleMicrounits:1000000,importedAssetRenderedTriangleCount:tri,importedAssetFittedSizeMm:{width:900,depth:450,height:900}});
+   const world=new THREE.Box3().setFromObject(imported);expect(world.min.y).toBeCloseTo(4,6);expect(world.max.y).toBeCloseTo(4.9,6);
+   const meshes:THREE.Mesh[]=[];imported.traverse(o=>{expect(o).not.toBeInstanceOf(THREE.Light);if(o instanceof THREE.Mesh)meshes.push(o);});expect(meshes).toHaveLength(4);
+   const wood=meshes.find(m=>(m.material as THREE.Material).name==='Independent pale oak colored laminate waist')!;
+   const glass=meshes.find(m=>(m.material as THREE.Material).transparent)!;
+   const woodAttr=wood.geometry.getAttribute('color'),glassAttr=glass.geometry.getAttribute('color');
+   expect(woodAttr.itemSize).toBe(3);expect(woodAttr.array).toBeInstanceOf(Float32Array);expect(woodAttr.normalized).toBe(false);
+   expect(glassAttr.itemSize).toBe(4);expect(glassAttr.array).toBeInstanceOf(Uint16Array);expect(glassAttr.normalized).toBe(true);
+   expect(glass.castShadow).toBe(false);expect(glass.receiveShadow).toBe(false);expect((glass.material as THREE.Material).side).toBe(THREE.FrontSide);expect((glass.material as THREE.Material).depthWrite).toBe(false);
+   if(lod==='far'){
+    const v=woodAttr.array[0];woodAttr.array[0]=.99;expect(()=>prepareFastBuiltinPreview(imported)).toThrow('EPD authored RGB');woodAttr.array[0]=v;
+    const a=glassAttr.array[3];glassAttr.array[3]=0;expect(()=>prepareFastBuiltinPreview(imported)).toThrow('EPD exact RGBA');glassAttr.array[3]=a;
+    prepareFastBuiltinPreview(imported);expect(imported.userData).toMatchObject({fastBuiltinDraws:4,fastBuiltinRenderTriangles:384,fastBuiltinTransparentMeshes:1});
+    expect(wood.material).toBeInstanceOf(THREE.MeshLambertMaterial);expect((wood.material as THREE.MeshLambertMaterial).vertexColors).toBe(true);expect(wood.geometry.getAttribute('color')).toBe(woodAttr);
+    expect(glass.material).toBeInstanceOf(THREE.MeshStandardMaterial);expect(glass.geometry.getAttribute('color')).toBe(glassAttr);
+    for(const x of meshes)expect((x.material as THREE.MeshStandardMaterial).emissive.getHex()).toBe(0);
+   }else{const modelRoot=new THREE.Group(),level=levelRoot('active',4),proxy=new THREE.Group();proxy.name='Fixture_Proxy_epd';proxy.userData={selectableType:'fixture',selectableId:fixture.id};proxy.add(new THREE.Mesh(new THREE.BoxGeometry(.9,.9,.45),new THREE.MeshBasicMaterial()));level.add(proxy);modelRoot.add(level,imported);
+    const moved={...fixture,x:1.5,rotation:30};expect(updateRetainedFixtureTransforms(modelRoot,[moved],project,levels,[])).toBe(true);for(const patch of [{depth:.5},{model:'spoof'},{placementMode:'surface' as const},{supportFixtureId:'fake'}])expect(updateRetainedFixtureTransforms(modelRoot,[{...moved,...patch}],project,levels,[])).toBe(false);modelRoot.remove(imported);disposeTree(modelRoot);}
+   disposeTree(imported);disposeTree(source);
+  }
+ });
+ it('invalid dedicated EPD exact inert box, older generic remains native denied',()=>{
+  const policy=deriveRenderingPolicy({intent:'viewing',viewSettings:{...DEFAULT_VIEW_SETTINGS,template:'work',showShadows:false},fixtureCount:1,requestedLod:'detailed'});
+  for(const value of [{...fixture,height:.9005},{...fixture,depth:.5},{...fixture,model:'spoof'},{...fixture,assetPresetId:'other'},{...fixture,placementMode:'surface' as const}]){
+   const model=new THREE.Group(),helper=new THREE.Group();buildStackedStoreModel(model,helper,project,levels,'active',[],[value],[],[],[],[],DEFAULT_MATERIALS,policy.effectiveViewSettings,'detailed',1,()=>new THREE.MeshStandardMaterial({color:'#fff'}),policy);
+   const check=(root:THREE.Group)=>{const node=root.getObjectByName('Fixture_epd')!;const meshes:THREE.Mesh[]=[];node.traverse(o=>{expect(o).not.toBeInstanceOf(THREE.Light);if(o instanceof THREE.Mesh)meshes.push(o);});expect(meshes).toHaveLength(1);expect((meshes[0].material as THREE.MeshStandardMaterial).emissive.getHex()).toBe(0);const size=new THREE.Box3().setFromObject(node).getSize(new THREE.Vector3());expect(size.x).toBeCloseTo(value.width,6);expect(size.y).toBeCloseTo(value.height!,6);expect(size.z).toBeCloseTo(value.depth,6);};check(model);const staged=createGlbExportStaging(model,createLevelPresentationState());check(staged.root);staged.dispose();disposeTree(model);disposeTree(helper);
+  }
+  const old:Fixture={...fixture,assetPresetId:'generic-epd-legacy',shapeKey:'shelf-open'};expect(fastBuiltinFixtureImportRequests([old],[type()],[near()],'active')).toHaveLength(0);
+ });
+});

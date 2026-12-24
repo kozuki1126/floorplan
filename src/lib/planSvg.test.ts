@@ -2131,3 +2131,10 @@ it('6H75LG standalone 1240 plan with posts/top deck, catalogue 1200 and legacy 9
  expect(svg).toContain('data-6h-reference-status="valid" data-6h-standalone-w-mm="1240" data-6h-catalogue-nominal-w-mm="1200" data-6h-linked-w-reference-mm="1200" data-6h-shelf-count="5" data-6h-shelf-positions="approximate" data-6h-top-support="unverified"');expect(svg).toContain('data-role="fixture-6h-top-deck-reference" data-reference-kind="independent-geometry-not-support"');expect(svg.match(/data-role="fixture-6h-post-reference"/g)).toHaveLength(4);expect(JSON.stringify(d)).toBe(before);
  const old=buildPlanSvg(floorplan({fixtures:[{...f,assetPresetId:'okamura-6h-shelf',shapeKey:'shelf-open',width:.94}],zones:[]}));expect(old).not.toContain('fixture-6h-');expect(old).not.toContain('data-6h-reference-status');
 });
+
+it('EPD0945C-M closed glass projection and static OFF bar are visual references, legacy untouched',()=>{
+ const f:Fixture={...fixture,id:'epd',name:'EPD0945C-M',kind:'shelf',manufacturer:'チヨダディステム',model:'EPD0945C-M',shapeKey:'frameless-glass-counter-closed',assetPresetId:'chiyoda-epd0945c-m-closed',placementMode:'floor',width:.9,depth:.45,height:.9,x:1,y:1,rotation:0,phase:'new'};
+ const d=floorplan({fixtures:[f],zones:[]}),before=JSON.stringify(d),svg=buildPlanSvg(d);
+ expect(svg).toContain('data-epd-reference-status="valid" data-epd-display-inner-h-mm="272" data-epd-display-inner-w-d="unverified" data-epd-closed-reference="static" data-epd-light-state="off-reference" data-epd-top-support="unverified"');expect(svg).toContain('data-role="fixture-epd-stage-reference" data-reference-kind="independent-geometry-not-support"');expect(svg.match(/data-role="fixture-epd-glass-reference"/g)).toHaveLength(5);expect(svg).toContain('data-role="fixture-epd-off-light-bar-reference" data-reference-kind="static-off"');expect(JSON.stringify(d)).toBe(before);
+ const old=buildPlanSvg(floorplan({fixtures:[{...f,assetPresetId:'chiyoda-esplendor-900-450',shapeKey:'shelf-glass',model:'エスプランドル W900 D450'}],zones:[]}));expect(old).not.toContain('fixture-epd-');expect(old).not.toContain('data-epd-reference-status');
+});

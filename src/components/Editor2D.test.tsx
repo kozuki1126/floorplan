@@ -26,6 +26,7 @@ import {
   footprintSetBounds2D,
   footprintSetCompoundPath2D,
   fitRenderedExtents2D,
+  focusFixtureBounds2D,
   formatFixtureDimensionMm,
   formatSelectedFixtureDimensions,
   formatOverlapFixtureDimensions,
@@ -1822,8 +1823,54 @@ describe('Overlap candidate row identification',()=>{
   });
 });
 
+
+describe('explicit selected fixture focus',()=>{
+  it('centers the actual rotated bounds in the safe area and reserves a fixed label line',()=>{
+    const result=focusFixtureBounds2D({x:8,y:9,width:1.4,depth:.8},{left:16,top:100,right:304,bottom:500},184)!;
+    expect(result.fits).toBe(true);
+    expect(result.view.scale).toBeCloseTo(288/1.4*.8);
+    expect(result.view.x+8.7*result.view.scale).toBeCloseTo(160);
+    expect(result.view.y+9.4*result.view.scale).toBeCloseTo(311);
+  });
+  it('respects both zoom clamps without inventing tiny fixture dimensions or claiming huge bounds fit',()=>{
+    const rect={left:16,top:80,right:304,bottom:500};
+    const tiny=focusFixtureBounds2D({x:.02,y:.02,width:.005,depth:.003},rect)!;
+    expect(tiny.view.scale).toBe(400);
+    expect(tiny.fits).toBe(true);
+    expect(tiny.view.scale*.005).toBe(2);
+    const huge=focusFixtureBounds2D({x:-50,y:-50,width:1000,depth:1000},rect)!;
+    expect(huge.view.scale).toBe(2);
+    expect(huge.fits).toBe(false);
+    expect(focusFixtureBounds2D({x:0,y:0,width:1,depth:1},rect,300)?.fits).toBe(false);
+  });
+  it('rejects invalid and narrow inputs rather than writing an invalid camera',()=>{
+    const rect={left:16,top:80,right:304,bottom:500};
+    expect(focusFixtureBounds2D({x:NaN,y:0,width:1,depth:1},rect)).toBeNull();
+    expect(focusFixtureBounds2D({x:0,y:0,width:0,depth:1},rect)).toBeNull();
+    expect(focusFixtureBounds2D({x:0,y:0,width:1,depth:1},{...rect,right:40})).toBeNull();
+    expect(focusFixtureBounds2D({x:0,y:0,width:1,depth:1},{...rect,bottom:120})).toBeNull();
+  });
+  it('exposes only a secondary focus action for a valid single visible selection, including read-only',()=>{
+    const chosen={...fixture,id:'focus-fixture',levelId:'level_ground'};
+    const selected={type:'fixture' as const,id:chosen.id};
+    const opts={fixtures:[chosen],selection:selected,activeLevelId:chosen.levelId};
+    expect(renderEditor(false,opts)).toContain('aria-label="選択什器を拡大"');
+    expect(renderEditor(false,opts)).toContain('aria-keyshortcuts="B O H Enter Escape Backspace + - 0 N P F"');
+    expect(renderEditor(true,opts)).toContain('aria-label="選択什器を拡大"');
+    expect(renderEditor(false,{...opts,selection:null})).not.toContain('aria-label="選択什器を拡大"');
+    expect(renderEditor(false,{...opts,fixtures:[chosen,{...chosen,id:'second'}],selections:[selected,{type:'fixture',id:'second'}]})).not.toContain('aria-label="選択什器を拡大"');
+    expect(renderEditor(false,{...opts,viewSettings:{...DEFAULT_VIEW_SETTINGS,layers:{...DEFAULT_VIEW_SETTINGS.layers,fixtures:false}}})).not.toContain('aria-label="選択什器を拡大"');
+  });
+});
+
 it('6H exact standalone plan top deck and four posts, old W940 generic unchanged',()=>{
  const f:Fixture={...createFixture('shelf',2,3),id:'sixh',assetPresetId:'okamura-6h75lg-za75-single1240',shapeKey:'rack-five-level-open-medium',width:1.24,depth:.45,height:2.1,x:2,y:3,rotation:30,placementMode:'floor'};
  const markup=renderEditor(false,{fixtures:[f],initialScale:150});expect(markup.match(/data-role="fixture-6h-top-deck-reference"/g)).toHaveLength(1);expect(markup.match(/data-role="fixture-6h-post-reference"/g)).toHaveLength(4);expect(markup).toContain('independent-geometry-not-support');
  const old={...f,assetPresetId:'okamura-6h-shelf',shapeKey:'shelf-open' as const,width:.94};expect(renderEditor(false,{fixtures:[old],initialScale:150})).not.toContain('fixture-6h-post-reference');
+});
+
+it('EPD closed glass plan staged geometry and static off light, old generic unchanged',()=>{
+ const f:Fixture={...createFixture('shelf',2,3),id:'epd',assetPresetId:'chiyoda-epd0945c-m-closed',shapeKey:'frameless-glass-counter-closed',width:.9,depth:.45,height:.9,x:2,y:3,rotation:30,placementMode:'floor'};
+ const markup=renderEditor(false,{fixtures:[f],initialScale:150});expect(markup.match(/data-role="fixture-epd-stage-reference"/g)).toHaveLength(1);expect(markup.match(/data-role="fixture-epd-glass-reference"/g)).toHaveLength(5);expect(markup.match(/data-role="fixture-epd-off-light-bar-reference"/g)).toHaveLength(1);expect(markup).toContain('independent-geometry-not-support');expect(markup).toContain('static-off');
+ const old={...f,assetPresetId:'chiyoda-esplendor-900-450',shapeKey:'shelf-glass' as const};expect(renderEditor(false,{fixtures:[old],initialScale:150})).not.toContain('fixture-epd-glass-reference');
 });

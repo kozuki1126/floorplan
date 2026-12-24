@@ -1630,3 +1630,14 @@ it('6H75LG actual 1240, catalogue nominal linked 1200, legacy 940 unchanged cros
  const svg=await (await svgBlob(d)).text();expect(svg).toContain('data-6h-reference-status="valid"');expect(svg).toContain('data-6h-reference-status="needs-review"');
  const raw=await dxfBlob(d).text();expect(raw).toContain('OKAMURA6H_STANDALONE_W_MM=1240');expect(raw).toContain('OKAMURA6H_CATALOGUE_NOMINAL_W_MM=1200');expect(raw).toContain('OKAMURA6H_SHELF_POSITIONS=APPROXIMATE');expect(raw).toContain('OKAMURA6H_TOP_SUPPORT=UNVERIFIED');expect(JSON.stringify(d)).toBe(before);
 });
+
+it('EPD0945C-M exact source interior H272 with closed static OFF reference across formats',async()=>{
+ const d=makeDocument(createDefaultProject('retail'),[],[],[]),level=d.levels[0]!;
+ const f:Fixture={id:'epd',name:'EPD0945C-M',kind:'shelf',manufacturer:'チヨダディステム',model:'EPD0945C-M',assetPresetId:'chiyoda-epd0945c-m-closed',shapeKey:'frameless-glass-counter-closed',levelId:level.id,x:1,y:1,width:.9,depth:.45,height:.9,rotation:0,color:'#888',locked:false,placementMode:'floor'};
+ d.fixtures=[f,{...f,id:'edited',height:.85,x:3},{...f,id:'legacy',assetPresetId:'chiyoda-esplendor-900-450',shapeKey:'shelf-glass',model:'エスプランドル W900 D450',x:5}];const before=JSON.stringify(d);const a=equipmentScheduleEntries(d);
+ expect(a[0]!.lines[5]).toContain('展示内高272資料・閉時展示／照明停止参考・支持未認証');expect(a[1]!.mountNeedsReview).toBe(true);expect(a[2]!.lines[5]).toBe('床置き');
+ const csv=(await fixturesCsvBlob(d).text()).replace(/^\uFEFF/,'').split('\r\n').map(l=>l.split(','));const i=(name:string)=>csv[0]!.indexOf(name);
+ expect(csv[1]![i('高さ(mm)')]).toBe('900');expect(csv[1]![i('XY位置基準')]).toContain('展示内高272資料');expect(csv[2]![i('XY位置基準')]).toContain('要確認');expect(csv[3]![i('XY位置基準')]).not.toContain('展示内高');
+ const svg=await (await svgBlob(d)).text();expect(svg).toContain('data-epd-reference-status="valid"');expect(svg).toContain('data-epd-reference-status="needs-review"');
+ const raw=await dxfBlob(d).text();expect(raw).toContain('EPD_DISPLAY_INNER_H_MM=272');expect(raw).toContain('EPD_DISPLAY_INNER_W_D=UNVERIFIED');expect(raw).toContain('EPD_LIGHT_STATE=OFF_REFERENCE');expect(raw).toContain('EPD_TOP_SUPPORT=UNVERIFIED');expect(JSON.stringify(d)).toBe(before);
+});

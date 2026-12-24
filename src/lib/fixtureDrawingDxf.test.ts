@@ -240,3 +240,11 @@ it('6H75LG standalone CAD 1240 native width, 1200 linked info only',()=>{
  expect(shapes(all,'equipment-reference-6h-post','top')).toHaveLength(16);expect(shapes(all,'equipment-reference-6h-shelf','front')).toHaveLength(20);expect(raw).toContain('OKAMURA6H_STANDALONE_W_MM=1240');expect(raw).toContain('OKAMURA6H_CATALOGUE_NOMINAL_W_MM=1200');expect(raw).toContain('OKAMURA6H_TOP_SUPPORT=UNVERIFIED');
  expect(entities(buildEquipmentDrawingDxf(d,'legacy')).filter(e=>v(e,8)?.startsWith('EQ_REF_'))).toHaveLength(0);expect(JSON.stringify(d)).toBe(before);
 });
+
+it('EPD0945C-M closed DXF exact envelope and source interior H272, no certified W/D',()=>{
+ const f:Fixture={...bs2,id:'epd',name:'EPD0945C-M',kind:'shelf',manufacturer:'チヨダディステム',model:'EPD0945C-M',assetPresetId:'chiyoda-epd0945c-m-closed',shapeKey:'frameless-glass-counter-closed',width:.9,depth:.45,height:.9,placementMode:'floor'};
+ const d=make([f,{...f,id:'legacy',assetPresetId:'chiyoda-esplendor-900-450',shapeKey:'shelf-glass',model:'エスプランドル W900 D450'}]),before=JSON.stringify(d),raw=buildEquipmentDrawingDxf(d,f.id),all=entities(raw);
+ expect(extent(all.filter(e=>layer(e,'EQ_ENV_FRONT')))).toEqual({x:0,y:0,w:900,h:900});expect(extent(all.filter(e=>layer(e,'EQ_ENV_TOP'))).h).toBe(450);
+ expect(shapes(all,'equipment-reference-epd-rear-pane','top')).toHaveLength(2);expect(shapes(all,'equipment-reference-epd-stage','top')).toHaveLength(4);expect(raw).toContain('EPD_DISPLAY_INNER_H_MM=272');expect(raw).toContain('EPD_DISPLAY_INNER_W_D=UNVERIFIED');expect(raw).toContain('EPD_LIGHT_STATE=OFF_REFERENCE');expect(raw).toContain('EPD_TOP_SUPPORT=UNVERIFIED');
+ expect(entities(buildEquipmentDrawingDxf(d,'legacy')).filter(e=>v(e,8)?.startsWith('EQ_REF_'))).toHaveLength(0);expect(JSON.stringify(d)).toBe(before);
+});

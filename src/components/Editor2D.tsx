@@ -9,6 +9,7 @@ import { bw126PlanMarks } from '../lib/bw126PlanSymbol';
 import { ft90PlanMarks } from '../lib/ft90PlanSymbol';
 import { metodH80PlanMarks } from '../lib/metodH80PlanSymbol';
 import { okamura6hPlanMarks } from '../lib/okamura6hPlanSymbol';
+import { epdPlanMarks } from '../lib/epdPlanSymbol';
 import { vedboPlanMarks } from '../lib/vedboPlanSymbol';
 import { fosSinglePlanMarks } from '../lib/fosSinglePlanSymbol';
 import { frbcClosedPlanMarks } from '../lib/frbcClosedPlanSymbol';
@@ -693,6 +694,23 @@ export function fitRenderedExtents2D(
   };
 }
 
+/** One-shot focus of a rotated world bound, excluding the occupied canvas chrome. */
+export function focusFixtureBounds2D(bounds: Readonly<Rect>, usable: Readonly<ScreenRect2D>, labelWidthPx=0): {view:Viewport; fits:boolean} | null {
+  const values=[bounds.x,bounds.y,bounds.width,bounds.depth,usable.left,usable.right,usable.top,usable.bottom,labelWidthPx];
+  if(!values.every(Number.isFinite)||bounds.width<=0||bounds.depth<=0||labelWidthPx<0)return null;
+  const availableWidth=usable.right-usable.left;
+  // The label renders 8px above the fixture at fixed screen size. Reserve its full line.
+  const top=usable.top+22;
+  const availableHeight=usable.bottom-top;
+  if(availableWidth<44||availableHeight<44)return null;
+  const scale=clamp(Math.min(availableWidth/bounds.width,availableHeight/bounds.depth)*0.8,2,400);
+  const cx=(usable.left+usable.right)/2;
+  const cy=(top+usable.bottom)/2;
+  const view={scale,x:cx-(bounds.x+bounds.width/2)*scale,y:cy-(bounds.y+bounds.depth/2)*scale};
+  if(![view.x,view.y,view.scale].every(Number.isFinite))return null;
+  return {view,fits:bounds.width*scale<=availableWidth&&bounds.depth*scale<=availableHeight&&labelWidthPx<=availableWidth};
+}
+
 function unionRenderedExtents(elements: readonly Element[]): ScreenRect2D | null {
   const rects = elements.map((element) => element.getBoundingClientRect()).filter((rect) => (
     Number.isFinite(rect.left) && Number.isFinite(rect.top)
@@ -1035,6 +1053,10 @@ export function Editor2D({
   const overlapSource = selection?.type === 'fixture' && selections.length === 1 && viewSettings.layers.fixtures
     && !shellEditMode && !footprintDraft
     ? fixtures.find(item => item.id === selection.id && item.levelId === activeLevelId) : undefined;
+  const focusSource=overlapSource && !rotationFixtureId && !footprintCommitPending && !validationFocus
+    && fixtures.filter(item=>item.id===overlapSource.id).length===1
+    && [overlapSource.x,overlapSource.y,overlapSource.width,overlapSource.depth,overlapSource.rotation].every(Number.isFinite)
+    && overlapSource.width>0 && overlapSource.depth>0 ? overlapSource : undefined;
   const overlapOpen = !!overlapSource && overlapSource.id === overlapSourceId;
   const overlapCandidates = useMemo(() => overlapOpen && overlapSource
     ? planFixtureOverlapCandidates(fixturePaintOrder, overlapSource.id, activeLevelId) : [],
@@ -1486,6 +1508,34 @@ export function Editor2D({
     });
   }, []);
 
+  const focusSelectedFixture=():boolean=>{
+    if(!focusSource||dragRef.current)return false;
+    const svg=svgRef.current;
+    const container=containerRef.current;
+    if(!svg||!container)return false;
+    const svgRect=svg.getBoundingClientRect();
+    const toolsBounds=container.querySelector('.editor2d-tools')?.getBoundingClientRect();
+    const statusBounds=container.querySelector('.editor2d-status')?.getBoundingClientRect();
+    const toolsRect=toolsBounds&&toolsBounds.width>0&&toolsBounds.height>0?toolsBounds:undefined;
+    const statusRect=statusBounds&&statusBounds.width>0&&statusBounds.height>0?statusBounds:undefined;
+    const label=svg.querySelector('[data-role="selected-fixture-dimension-label"]');
+    if(label?.getAttribute('data-fixture-id')!==focusSource.id)return false;
+    const gutter=16;
+    const result=focusFixtureBounds2D(fixtureBounds(focusSource),{
+      left:gutter,right:svgRect.width-gutter,
+      top:Math.max(gutter,(toolsRect?.bottom??svgRect.top)-svgRect.top+gutter),
+      bottom:Math.min(svgRect.height-gutter,(statusRect?.top??svgRect.bottom)-svgRect.top-gutter),
+    },label.getBoundingClientRect().width+4);
+    if(!result)return false;
+    // Explicit focus never triggers global extents refinement nor document/selection writes.
+    ++fitRevisionRef.current;
+    closeOverlapPanel();
+    viewRef.current=result.view;
+    setView(result.view);
+    svg.focus({preventScroll:true});
+    return true;
+  };
+
   const stageFootprintDraftExit = (feedback: string | null, afterUnmount?: () => void) => {
     if (!footprintDraft || footprintCancelScheduledRef.current) return;
     footprintCancelScheduledRef.current = true;
@@ -1689,6 +1739,9 @@ export function Editor2D({
     } else if (normalizedKey === 'b' && !readOnly && !sharedStructureReadOnly && legacyShellEditingAvailable) {
       event.preventDefault();
       toggleShellEditMode();
+    } else if (normalizedKey === 'f' && !event.shiftKey && focusSelectedFixture()) {
+      event.preventDefault();
+      event.stopPropagation();
     } else if (event.key === '+' || event.key === '=') {
       event.preventDefault();
       zoomBy(1.25);
@@ -2405,7 +2458,7 @@ export function Editor2D({
         aria-label={interactionMode === 'viewing' ? '2D施工図ビューア、閲覧モード' : readOnly ? '2D平面ビューア、階はロック中' : '2D平面エディタ'}
         aria-describedby={`${statusId}${!legacyShellEditingAvailable ? ` ${shellEditDisabledReasonId}` : ''}`}
         aria-activedescendant={activeDescendant}
-        aria-keyshortcuts="B O H Enter Escape Backspace + - 0 N P"
+        aria-keyshortcuts={`B O H Enter Escape Backspace + - 0 N P${focusSource?' F':''}`}
         tabIndex={0}
       >
         <defs>
@@ -3158,7 +3211,7 @@ export function Editor2D({
                     vectorEffect="non-scaling-stroke"
                     strokeLinejoin="round"
                   />
-                  <text data-role="selected-fixture-dimension-label" x={b.x + b.width / 2} y={b.y - 8 / scale} textAnchor="middle" className="dimension-label" fontSize={10 / scale} style={{ strokeWidth: 3 / scale }}>
+                  <text data-role="selected-fixture-dimension-label" data-fixture-id={fixture.id} x={b.x + b.width / 2} y={b.y - 8 / scale} textAnchor="middle" className="dimension-label" fontSize={10 / scale} style={{ strokeWidth: 3 / scale }}>
                     {formatSelectedFixtureDimensions(fixture)}
                     {isMgtxNominalReference(fixture)?' 公称参考・突出未確認':''}
                   </text>
@@ -3920,7 +3973,7 @@ export function Editor2D({
         {overlapSource && <button type="button" ref={overlapButtonRef}
           className={overlapOpen ? 'icon-tool active fixture-overlap-tool' : 'icon-tool fixture-overlap-tool'}
           aria-label="選択什器に重なる什器を選択" aria-expanded={overlapOpen} aria-controls={overlapPanelId}
-          title="選択什器と図面上で重なる別の什器を選択（図面の変更なし）"
+          title="選択什器を拡大（F）・図面上で重なる別の什器を選択（図面の変更なし）"
           onClick={() => overlapOpen ? closeOverlapPanel() : setOverlapSourceId(overlapSource.id)}>
           重なり
         </button>}
@@ -3938,6 +3991,9 @@ export function Editor2D({
           <button type="button" className="icon-tool" aria-label="重なり候補を閉じる" onClick={() => closeOverlapPanel(true)}>×</button>
         </div>
         <p>選択中：{overlapSource.name}</p>
+        {focusSource && <button type="button" className="icon-tool fixture-overlap-tool" style={{width:'100%',minHeight:44}}
+          aria-label="選択什器を拡大" aria-keyshortcuts="F" title="選択什器の外形を画面中央に表示（F、図面の変更なし）"
+          onClick={focusSelectedFixture}>選択什器を拡大 (F)</button>}
         <p>平面外形・登録参照のみ。支持有効性や施工条件の確認ではありません。</p>
         {overlapCandidates.length === 0 ? <p role="status">図面上で重なる別の什器はありません。</p> :
           <ul>{overlapCandidates.map(({ fixture, relation }) => <li key={fixture.id}>
@@ -4152,6 +4208,14 @@ function FixturePlanSymbol({ fixture, scale }: { fixture: Fixture; scale: number
       <rect data-role="fixture-fos-upper-shelves-reference" data-reference-kind="overlapping-projection-not-support-plane" data-reference-count="2" {...upper} strokeDasharray={`${3/scale} ${2/scale}`}/>
       {posts.map((post,i)=><rect key={i} data-role="fixture-fos-upright-reference" data-reference-kind="independent-static-approximation" {...post}/>)}
       <line data-role="fixture-fos-back-reference" data-reference-kind="independent-static-approximation" {...back}/>
+    </g>;
+  }
+  if(symbol==='frameless-glass-counter-closed'&&fixture.assetPresetId==='chiyoda-epd0945c-m-closed'){
+    const {stage,glass,lightBar}=epdPlanMarks(cx,cy,width,depth);
+    return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
+      <rect data-role="fixture-epd-stage-reference" data-reference-kind="independent-geometry-not-support" {...stage}/>
+      {glass.map((line,i)=><line key={i} data-role="fixture-epd-glass-reference" data-reference-kind="independent-static-approximation" {...line}/>)}
+      <line data-role="fixture-epd-off-light-bar-reference" data-reference-kind="static-off" {...lightBar}/>
     </g>;
   }
   if(symbol==='rack-five-level-open-medium'&&fixture.assetPresetId==='okamura-6h75lg-za75-single1240'){
