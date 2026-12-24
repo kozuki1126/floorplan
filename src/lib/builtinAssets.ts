@@ -40,6 +40,8 @@ import wireWagonNearUrl from '../assets/builtin/storeexpress-61-753-26-4-black-w
 import wireWagonFarUrl from '../assets/builtin/storeexpress-61-753-26-4-black-wire-maxdepth-v0.1.2-far.glb?inline';
 import jcmc310NearUrl from '../assets/builtin/jcm-jcmc310-closed-v0.1.2-near.glb?inline';
 import jcmc310FarUrl from '../assets/builtin/jcm-jcmc310-closed-v0.1.2-far.glb?inline';
+import cl513NearUrl from '../assets/builtin/yamazaki-cl513000xmb-closed-v0.1.1-near.glb?inline';
+import cl513FarUrl from '../assets/builtin/yamazaki-cl513000xmb-closed-v0.1.1-far.glb?inline';
 import basketStandNearUrl from '../assets/builtin/storeexpress-61-778-61-2-black-net-basket-three-tier-v0.1.2-near.glb?inline';
 import basketStandFarUrl from '../assets/builtin/storeexpress-61-778-61-2-black-net-basket-three-tier-v0.1.2-far.glb?inline';
 import kallaxUprightNearUrl from '../assets/builtin/ikea-kallax-20351884-white-upright-v0.1.0-near.glb?inline';
@@ -237,6 +239,8 @@ const records=Object.freeze([
   record('storeexpress-61-753-26-4-black-wire-maxdepth','far','黒ワイヤーワゴン1棚（軽量・最深参考）',wireWagonFarUrl,'0.1.2'),
   record('jcm-jcmc310-closed','near','JCMC-310閉蓋（組込・閉状態参考）',jcmc310NearUrl,'0.1.2'),
   record('jcm-jcmc310-closed','far','JCMC-310閉蓋（軽量・閉状態参考）',jcmc310FarUrl,'0.1.2'),
+  record('yamazaki-cl513000xmb-closed','near','CL513-000X-MB（組込・閉扉参考）',cl513NearUrl,'0.1.1'),
+  record('yamazaki-cl513000xmb-closed','far','CL513-000X-MB（軽量・閉扉参考）',cl513FarUrl,'0.1.1'),
   record('storeexpress-61-778-61-2-black-net-basket-three-tier','near','黒ネットバスケット3段（組込・固定参考）',basketStandNearUrl,'0.1.2'),
   record('storeexpress-61-778-61-2-black-net-basket-three-tier','far','黒ネットバスケット3段（軽量・固定参考）',basketStandFarUrl,'0.1.2'),
   record('ikea-kallax-20351884-white-upright','near','KALLAX白縦置き（組込・壁固定必須）',kallaxUprightNearUrl,'0.1.0'),

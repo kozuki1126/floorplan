@@ -467,3 +467,11 @@ it('MOD-2 nominal empty hopper and source receiver, full support required and no
   const c=parseSvg(buildEquipmentDrawingSvg({...doc([h,f]),fixtures:g},f.id));expect(metadata(c).reference).toBeNull();expect(find(c,'equipment-reference-lines')).toHaveLength(0);
  }
 });
+
+it('CL513 source nominal closed exterior and independent decorative louver/hinge cues only',()=>{
+ const f:Fixture={...bs2,id:'cl513',name:'CL513-000X-MB',kind:'custom',manufacturer:'山崎産業',model:'CL513-000X-MB',assetPresetId:'yamazaki-cl513000xmb-closed',shapeKey:'cleaning-locker-single-door-closed',width:.455,depth:.4,height:1.79,placementMode:'floor',phase:'new'};
+ const d=doc([f]),before=JSON.stringify(d),root=parseSvg(buildEquipmentDrawingSvg(d,f.id)),m=metadata(root);
+ expect(m.scaleDenominator).toBe(20);expect(m.registeredDimensionsMm).toEqual({width:455,depth:400,height:1790});expect(m.manufacturerNominalDimensionsMm).toEqual(m.registeredDimensionsMm);expect(m.manufacturerNominalDetailsMm.jan).toBe('4903180604869');expect(m.manufacturerNominalDetailsMm.interiorModeled).toBe(false);expect(m.manufacturerNominalDetailsMm.openDoorModeled).toBe(false);expect(m.reference.modelReferenceMm.approximateStaticHingeCueCount).toBe(3);expect(m.reference.modelReferenceMm.approximateDecorativeLouverCueCount).toBe(12);expect(m.reference.modelReferenceMm.actualAirPassages).toBe(false);expect(m.topSupport).toBe(false);expect(m.reference.nearSha256).toMatch(/^ae9f095d/);
+ expect(find(root,'equipment-reference-cl513-closed-door')).toHaveLength(1);expect(find(root,'equipment-reference-cl513-recessed-pull')).toHaveLength(1);expect(find(root,'equipment-reference-cl513-decorative-louver')).toHaveLength(12);expect(find(root,'equipment-reference-cl513-static-hinge')).toHaveLength(6);expect(JSON.stringify(d)).toBe(before);
+ for(const control of [{...f,height:1.789},{...f,placementMode:'wall' as const},{...f,fixtureTypeId:'unknown'}]){const c=parseSvg(buildEquipmentDrawingSvg(doc([control]),f.id));expect(metadata(c).reference).toBeNull();expect(find(c,'equipment-reference-lines')).toHaveLength(0);}
+});

@@ -1424,6 +1424,14 @@ export const FIXTURE_ASSET_PRESETS: FixtureAssetPreset[] = [
     sourceNote: '公式開状態286×280×676mm、閉状態D98mmとメーカー座面取付FL450mmは資料値のみ。空席・静止開状態の独自参考外観。壁固定・下地補強必須、実固定・取付高さ・安全性・乳幼児適合・荷重・利用動作・車いすアクセス・施工未確認。載置支持・客席数対象外。',
   },
   {
+    id: 'yamazaki-cl513000xmb-closed', category: 'sanitary',
+    label: 'CL513-000X-MB コンドル お掃除ボックス1800（閉扉参考）',
+    manufacturer: '山崎産業', model: 'CL513-000X-MB', kind: 'custom',
+    widthMm: 455, depthMm: 400, heightMm: 1790, color: '#e6dfc9',
+    sourceUrl: 'https://product.yamazaki-sangyo.co.jp/product/4903180604869',
+    sourceNote: '公式CL513-000X-MB（JAN4903180604869）使用時455×400×1790mm、アイボリー粉体塗装鋼板の閉扉静止参考。前面浅い取手凹み、右蝶番3・通風意匠12は独自近似、通風孔機能なし。庫内棚・収納物・掃除道具・開扉・鍵未モデル。上面載置支持対象外、固定・転倒防止・荷重・衛生・通風・施工未認証。',
+  },
+  {
     id: 'storeexpress-61-778-61-2-black-net-basket-three-tier', category: 'furniture',
     label: '61-778-61-2 黒ネットバスケット3段スタンド',
     manufacturer: 'ストア・エキスプレス', model: '61-778-61-2', kind: 'shelf',
@@ -1633,6 +1641,7 @@ const ASSET_RENDER_PROFILES: Record<string, AssetRenderProfile> = {
   'ikea-kitchen-cabinet-h80': { shapeKey: 'shelf-open', placementMode: 'floor' },
   'storeexpress-61-753-26-4-black-wire-maxdepth': { shapeKey: 'wire-wagon-single-lowest-reference', placementMode: 'floor' },
   'jcm-jcmc310-closed': { shapeKey: 'chest-freezer-lid-closed', placementMode: 'floor' },
+  'yamazaki-cl513000xmb-closed': { shapeKey: 'cleaning-locker-single-door-closed', placementMode: 'floor' },
   'storeexpress-61-778-61-2-black-net-basket-three-tier': { shapeKey: 'basket-stand-three-tier-open', placementMode: 'floor' },
   'ikea-kallax-20351884-white-upright': { shapeKey: 'shelf-cube-eight-open-upright', placementMode: 'floor' },
   'ikea-billy-80-202': { shapeKey: 'bookcase-six-bay-anchoring-reference', placementMode: 'floor' },

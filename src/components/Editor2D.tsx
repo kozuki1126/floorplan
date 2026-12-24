@@ -4225,6 +4225,8 @@ function FixturePlanSymbol({ fixture, fixtures, scale, bkwHostValid }: { fixture
       <rect data-role="fixture-bkw62k-front-cover-reference" data-reference-kind="static-visual-not-restraint" {...frontCover}/>
     </g>;
   }
+  // Closed opaque top: do not draw concealed shelves, hinges, pull or swing from overhead.
+  if(symbol==='cleaning-locker-single-door-closed')return null;
   if(symbol==='basket-stand-three-tier-open'){
     if(!basketStandNominal(fixture))return null;
     const {basket,gridLines,feet}=netBasketStandPlanMarks(cx,cy,width,depth);

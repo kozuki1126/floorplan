@@ -315,3 +315,9 @@ it('MOD-2 51 native static reference paths and true W/D/H, no support means24',(
  const d=makeDocument(createDefaultProject('retail'),[],[h,f,{...f,id:'missing',supportFixtureId:'absent'}],[]);
  const split=splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,f.id));expect(split.labels.map(v=>v.text)).toEqual(['W 215','H 625','D 405']);expect(split.shapes.filter(x=>x.kind==='rect'&&x.strokeWidth===.45).map(x=>[x.w,x.h])).toEqual([[21.5,40.5],[21.5,62.5],[40.5,62.5]]);expect(split.shapes).toHaveLength(51);expect(splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,'missing')).shapes).toHaveLength(24);
 });
+
+it('CL513 45 native static exterior reference paths and true W/D/H; generic only outline',()=>{
+ const f:Fixture={...fixture,id:'cl513',name:'CL513-000X-MB',kind:'custom',manufacturer:'山崎産業',model:'CL513-000X-MB',assetPresetId:'yamazaki-cl513000xmb-closed',shapeKey:'cleaning-locker-single-door-closed',width:.455,depth:.4,height:1.79,placementMode:'floor'};
+ const d=makeDocument(createDefaultProject('retail'),[],[f,{...f,id:'legacy',assetPresetId:undefined,shapeKey:undefined,model:'generic'}],[]);
+ const split=splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,f.id));expect(split.labels.map(v=>v.text)).toEqual(['W 455','H 1790','D 400']);expect(split.shapes.filter(x=>x.kind==='rect'&&x.strokeWidth===.45).map(x=>[x.w,x.h])).toEqual([[22.75,20],[22.75,89.5],[20,89.5]]);expect(split.shapes).toHaveLength(45);expect(splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,'legacy')).shapes).toHaveLength(24);
+});

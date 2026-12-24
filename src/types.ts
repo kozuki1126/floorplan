@@ -404,6 +404,7 @@ export type FixtureShapeKey =
   | 'coffee-grinder-empty-hopper-static'
   | 'shelf-cube-eight-open-upright'
   | 'basket-stand-three-tier-open'
+  | 'cleaning-locker-single-door-closed'
   | 'chest-freezer-lid-closed'
   | 'wire-wagon-single-lowest-reference'
   | 'shelf-glass'

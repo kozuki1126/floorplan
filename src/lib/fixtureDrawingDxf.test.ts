@@ -340,3 +340,11 @@ it('MOD-2 precise source outer CAD and inert fork reference; ungrounded no detai
  expect(shapes(all,'equipment-reference-mod2-fork','front')).toHaveLength(8);expect(shapes(all,'equipment-reference-mod2-fork','top')).toHaveLength(0);expect(raw).toContain('MOD2_RECEIVER_FL_REFERENCE_MM=175');expect(raw).toContain('MOD2_HOPPER_DIA_MM=190');expect(raw).toContain('MOD2_OPERATION_STATUS=UNVERIFIED');
  expect(entities(buildEquipmentDrawingDxf(d,'missing')).filter(e=>v(e,8)?.startsWith('EQ_REF_'))).toHaveLength(0);expect(JSON.stringify(d)).toBe(before);
 });
+
+it('CL513 exact closed CAD and decorative opaque louver lines only',()=>{
+ const f:Fixture={...bs2,id:'cl513',name:'CL513-000X-MB',kind:'custom',manufacturer:'山崎産業',model:'CL513-000X-MB',assetPresetId:'yamazaki-cl513000xmb-closed',shapeKey:'cleaning-locker-single-door-closed',width:.455,depth:.4,height:1.79,placementMode:'floor'};
+ const d=make([f,{...f,id:'legacy',assetPresetId:undefined,shapeKey:undefined,model:'generic'}]),before=JSON.stringify(d),raw=buildEquipmentDrawingDxf(d,f.id),all=entities(raw);
+ expect(extent(all.filter(e=>layer(e,'EQ_ENV_FRONT')))).toEqual({x:0,y:0,w:455,h:1790});expect(extent(all.filter(e=>layer(e,'EQ_ENV_TOP'))).h).toBe(400);
+ expect(shapes(all,'equipment-reference-cl513-decorative-louver','front')).toHaveLength(12);expect(shapes(all,'equipment-reference-cl513-static-hinge','front')).toHaveLength(12);expect(shapes(all,'equipment-reference-cl513-static-hinge','right')).toHaveLength(12);expect(all.filter(e=>v(e,8)==='EQ_REF_TOP')).toHaveLength(0);expect(raw).toContain('CL513_LOUVERS_DECORATIVE=YES');expect(raw).toContain('CL513_AIRFLOW_VERIFIED=NO');expect(raw).toContain('CL513_INTERIOR_MODELED=NO');
+ expect(entities(buildEquipmentDrawingDxf(d,'legacy')).filter(e=>v(e,8)?.startsWith('EQ_REF_'))).toHaveLength(0);expect(JSON.stringify(d)).toBe(before);
+});

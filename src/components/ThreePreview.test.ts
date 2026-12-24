@@ -10340,3 +10340,47 @@ describe('detailed generic counter authored top height',()=>{
   const node=model.getObjectByName('Fixture_generic-counter')!;expect(node.children.some(o=>o instanceof THREE.Mesh&&o.position.y===.05)).toBe(true);disposeTree(model);disposeTree(helper);
  });
 });
+
+describe('CL513 static cleaning locker strict closed reference',()=>{
+ const preset='yamazaki-cl513000xmb-closed',project=createDefaultProject('retail'),levels:Level[]=[{id:'active',name:'Upper',elevation:4.0005,height:3.2,locked:false}];
+ const fixture:Fixture={...createFixture('custom',1,1,'active'),id:'cl513',name:'cl513',x:1,y:1,width:.455,depth:.400,height:1.790,rotation:0,placementMode:'floor',assetPresetId:preset,shapeKey:'cleaning-locker-single-door-closed',manufacturer:'山崎産業',model:'CL513-000X-MB',fixtureTypeId:'cl513-type'};
+ const near=()=>builtinAssetForPreset(preset,'near','0.1.1')!;
+ const type=():FixtureTypeDefinition=>({id:'cl513-type',name:'CL513-000X-MB closed reference',width:.455,depth:.400,height:1.790,assetModelId:near().id,frontClearance:0,sideClearance:0,utilities:[]});
+ const bad:Partial<Fixture>[]=[{assetPresetId:'other'},{shapeKey:'shelf-open'},{manufacturer:'other'},{model:'spoof'},{kind:'chair'},{width:.456},{depth:.401},{height:1.7905},{placementMode:undefined},{placementMode:'surface'},{hostWallId:'fake'},{supportFixtureId:'fake'},{phase:'demolish'},{levelId:'other'}];
+ it('strict floor native admission, opaque authored measurement envelope',()=>{
+  expect(fastBuiltinFixtureImportRequests([fixture],[type()],[near()],'active')[0]?.asset?.storageKey).toBe(builtinAssetForPreset(preset,'far','0.1.1')?.storageKey);
+  for(const patch of bad)expect(fastBuiltinFixtureImportRequests([{...fixture,...patch}],[type()],[near()],'active')).toEqual([]);
+  const batch=createFastFixtureBatch([fixture],project),mesh=batch.getObjectByName('Fixture_FastBatch_Bodies') as THREE.InstancedMesh;
+  expect(mesh.count).toBe(1);disposeTree(batch);
+ });
+ it('authenticates Near/Far exact four opaque nonemissive fast roles, exact half-mm metadata and static closed; retained identity guard',async()=>{
+  for(const [lod,tri,bytes,sha]of [['near',892,48036,'ae9f095ddcb5f370b7914b3286aa6a4af7e21f8d3ef969623e1246bc7c4fc42d'],['far',380,23212,'9b864fdb74e23256c849fd096e253bbbeed1f5c601f0b557dd1bc1fb3c48adb0']]as const){
+   const asset=builtinAssetForPreset(preset,lod,'0.1.1')!,buf=await(await getBuiltinAssetBlob(asset.storageKey))!.arrayBuffer();expect(buf.byteLength).toBe(bytes);expect((await authenticateVerifiedNativeAsset(buf))?.sha256).toBe(sha);
+   const source=await parseImportedGltfBuffer(buf);
+   for(const patch of bad){const changed={...fixture,...patch};expect(()=>createImportedFixtureRoot(source,changed,type(),asset,project,levels,[changed],[])).toThrow('CL513-000X-MB');}
+   const imported=createImportedFixtureRoot(source,fixture,type(),asset,project,levels,[fixture],[]);
+   expect(imported.userData).toMatchObject({importedAssetDoorState:'closed-static-reference',importedAssetReferenceDoorCount:1,importedAssetReferenceHingeCount:3,importedAssetReferenceHingeSide:'right-native-front',importedAssetReferenceLouverCueCount:12,importedAssetLouverStatus:'decorative-opaque-backed-reference',importedAssetGripStatus:'illustrative-recess-unverified',importedAssetInteriorStatus:'not-modeled',importedAssetToolStatus:'not-modeled',importedAssetOperationStatus:'not-modeled',importedAssetAntiTipStatus:'unverified',importedAssetSupportLoadStatus:'unverified',importedAssetSupportSurfaceStatus:'excluded-reference-only',importedAssetWorldBaseElevationMm:4000.5,importedAssetSourceBoundsMm:{minX:-227.5,minY:0,minZ:-200,maxX:227.5,maxY:1790,maxZ:200},importedAssetUniformScaleMicrounits:1000000,importedAssetRenderedTriangleCount:tri,importedAssetFittedSizeMm:{width:455,depth:400,height:1790}});
+   const world=new THREE.Box3().setFromObject(imported);expect(world.min.y).toBeCloseTo(4.0005,6);expect(world.max.y).toBeCloseTo(5.7905,6);
+   const meshes:THREE.Mesh[]=[];imported.traverse(o=>{expect(o).not.toBeInstanceOf(THREE.Light);if(o instanceof THREE.Mesh)meshes.push(o);});expect(meshes).toHaveLength(4);
+   for(const m of meshes){expect((m.material as THREE.MeshStandardMaterial).transparent).toBe(false);expect((m.material as THREE.MeshStandardMaterial).emissive.getHex()).toBe(0);expect(m.geometry.getAttribute('color')).toBeUndefined();}
+   if(lod==='far'){
+    const mat=meshes[0].material as THREE.MeshStandardMaterial;mat.emissive.setRGB(.1,.1,.1);expect(()=>prepareFastBuiltinPreview(imported)).toThrow('CL513 exact opaque');mat.emissive.setRGB(0,0,0);
+    prepareFastBuiltinPreview(imported);expect(imported.userData).toMatchObject({fastBuiltinDraws:4,fastBuiltinRenderTriangles:380,fastBuiltinTransparentMeshes:0});
+    for(const m of meshes){expect(m.material).toBeInstanceOf(THREE.MeshLambertMaterial);expect((m.material as THREE.MeshLambertMaterial).emissive.getHex()).toBe(0);}
+   }else{
+    const modelRoot=new THREE.Group(),level=levelRoot('active',4.0005),proxy=new THREE.Group();proxy.name='Fixture_Proxy_cl513';proxy.userData={selectableType:'fixture',selectableId:fixture.id};proxy.add(new THREE.Mesh(new THREE.BoxGeometry(.455,1.790,.400),new THREE.MeshBasicMaterial()));level.add(proxy);modelRoot.add(level,imported);
+    const moved={...fixture,x:1.5,rotation:30};const raised=[{...levels[0],elevation:4.1235}];expect(updateRetainedFixtureTransforms(modelRoot,[moved],project,raised,[])).toBe(true);expect(imported.userData.importedAssetDoorState).toBe('closed-static-reference');expect(imported.userData.importedAssetWorldBaseElevationMm).toBe(4123.5);expect(imported.userData.importedAssetSourceBoundsMm).toMatchObject({minX:-227.5,maxX:227.5});
+    for(const patch of [{depth:.401},{model:'spoof'},{placementMode:'surface' as const},{supportFixtureId:'fake'}])expect(updateRetainedFixtureTransforms(modelRoot,[{...moved,...patch}],project,levels,[])).toBe(false);
+    modelRoot.remove(imported);disposeTree(modelRoot);
+   }
+   disposeTree(imported);disposeTree(source);
+  }
+ });
+ it('invalid dedicated authored envelope is static nonemissive box; generic cabinet not migrated',()=>{
+  for(const patch of [{depth:.401},{height:1.791},{model:'spoof'},{assetPresetId:'other'}]){
+   const value={...fixture,...patch},model=new THREE.Group(),helper=new THREE.Group();buildStackedStoreModel(model,helper,project,levels,'active',[],[value],[],[],[],[],DEFAULT_MATERIALS,{...DEFAULT_VIEW_SETTINGS,showShadows:false},'detailed',1,()=>new THREE.MeshStandardMaterial({color:'#ffffff'}));
+   const check=(root:THREE.Group)=>{const node=root.getObjectByName('Fixture_cl513')!;expect(node).toBeTruthy();expect(node.userData.selectableId).toBe(value.id);const meshes:THREE.Mesh[]=[];node.traverse(o=>{expect(o).not.toBeInstanceOf(THREE.Light);if(o instanceof THREE.Mesh)meshes.push(o);});expect(meshes).toHaveLength(1);expect((meshes[0].material as THREE.MeshStandardMaterial).emissive.getHex()).toBe(0);const size=new THREE.Box3().setFromObject(node).getSize(new THREE.Vector3());expect(size.x).toBeCloseTo(value.width,6);expect(size.y).toBeCloseTo(value.height!,6);expect(size.z).toBeCloseTo(value.depth,6);};check(model);const staged=createGlbExportStaging(model,createLevelPresentationState());check(staged.root);staged.dispose();disposeTree(model);disposeTree(helper);
+  }
+  const old:Fixture={...fixture,assetPresetId:'other',shapeKey:'cabinet-solid'};expect(fastBuiltinFixtureImportRequests([old],[type()],[near()],'active')).toHaveLength(0);
+ });
+});

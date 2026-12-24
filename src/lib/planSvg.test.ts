@@ -2252,3 +2252,11 @@ it('MOD-2 exact complete support and empty hopper projection, edited authored FL
   const t=buildPlanSvg(floorplan({fixtures:bad,zones:[]}));expect(t).toContain('data-mod2-reference-status="needs-review"');expect(t).not.toContain('data-mod2-reference-fl-top-mm');expect(t).not.toContain('data-reference-fl-base-mm');
  }
 });
+
+it('CL513 solid closed top only, no fabricated hidden/interior or swing marks',()=>{
+ const f:Fixture={...fixture,id:'cl513',name:'CL513-000X-MB',kind:'custom',manufacturer:'山崎産業',model:'CL513-000X-MB',assetPresetId:'yamazaki-cl513000xmb-closed',shapeKey:'cleaning-locker-single-door-closed',width:.455,depth:.4,height:1.79,placementMode:'floor',x:1,y:1,rotation:0,phase:'new'};
+ const d=floorplan({fixtures:[f],zones:[]}),before=JSON.stringify(d),svg=buildPlanSvg(d);
+ expect(svg).toContain('data-cl513-reference-status="valid"');expect(svg).toContain('data-cl513-closed-door="yes" data-cl513-interior-modeled="no" data-cl513-louvers-decorative="yes"');expect(svg).not.toContain('fixture-cl513-');expect(JSON.stringify(d)).toBe(before);
+ const edited=buildPlanSvg(floorplan({fixtures:[{...f,height:1.789}],zones:[]}));expect(edited).toContain('data-cl513-reference-status="needs-review"');expect(edited).not.toContain('fixture-cl513-');
+ const old=buildPlanSvg(floorplan({fixtures:[{...f,assetPresetId:undefined,shapeKey:undefined,model:'generic'}],zones:[]}));expect(old).not.toContain('data-cl513-reference-status');
+});

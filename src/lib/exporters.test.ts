@@ -1785,3 +1785,14 @@ it('MOD-2 strict complete grounded support and precise authored FL, invalid no F
  const svg=await (await svgBlob(d)).text();expect(svg).toContain('data-mod2-reference-status="valid"');expect(svg).toContain('data-mod2-reference-status="needs-review"');
  const raw=await dxfBlob(d).text();expect(raw).toContain('MOD2_HOPPER_DIA_MM=190');expect(raw).toContain('MOD2_FL_TOP_MM=1425.5');expect(raw).toContain('MOD2_FL_TOP_MM=1424.5');expect(raw).toContain('MOD2_FL_TOP_MM=UNKNOWN');expect(summaryMarkdown(d,{issues:[],score:100})).toContain('215×405×625mm（空ホッパー・作動／荷重未確認）');expect(JSON.stringify(d)).toBe(before);
 });
+
+it('CL513 closed static source scope crossformat, old generic unaffected',async()=>{
+ const d=makeDocument(createDefaultProject('retail'),[],[],[]),level=d.levels[0]!;
+ const f:Fixture={id:'cl513',name:'CL513-000X-MB',kind:'custom',manufacturer:'山崎産業',model:'CL513-000X-MB',assetPresetId:'yamazaki-cl513000xmb-closed',shapeKey:'cleaning-locker-single-door-closed',width:.455,depth:.4,height:1.79,placementMode:'floor',levelId:level.id,x:1,y:1,rotation:0,color:'#eee',locked:false};
+ d.fixtures=[f,{...f,id:'edited',height:1.789,x:3},{...f,id:'legacy',assetPresetId:undefined,shapeKey:undefined,model:'generic',x:5}];const before=JSON.stringify(d),a=equipmentScheduleEntries(d);
+ expect(a[0]!.lines[5]).toContain('閉時静止外観／内部・開閉・転倒防止・通風未確認');expect(a[0]!.mountNeedsReview).toBe(false);expect(a[1]!.mountNeedsReview).toBe(true);expect(a[2]!.lines[5]).toBe('床置き');
+ const csv=(await fixturesCsvBlob(d).text()).replace(/^\uFEFF/,'').split('\r\n').map(l=>l.split(','));const i=(name:string)=>csv[0]!.indexOf(name);
+ expect(csv[1]![i('奥行(mm)')]).toBe('400');expect(csv[1]![i('XY位置基準')]).toContain('転倒防止・通風未確認');expect(csv[2]![i('XY位置基準')]).toContain('要確認');expect(csv[3]![i('XY位置基準')]).not.toContain('転倒防止');
+ const svg=await (await svgBlob(d)).text();expect(svg).toContain('data-cl513-reference-status="valid"');expect(svg).toContain('data-cl513-reference-status="needs-review"');
+ const raw=await dxfBlob(d).text();expect(raw).toContain('CL513_LOUVERS_DECORATIVE=YES');expect(raw).toContain('CL513_AIRFLOW_VERIFIED=NO');expect(summaryMarkdown(d,{issues:[],score:100})).toContain('455×400×1790mm（閉時・内部／開閉／固定未確認）');expect(JSON.stringify(d)).toBe(before);
+});

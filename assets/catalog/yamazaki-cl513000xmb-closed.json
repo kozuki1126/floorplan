@@ -1,0 +1,127 @@
+{
+  "assetId": "yamazaki-cl513000xmb-closed",
+  "revision": "0.1.1",
+  "shapeKey": "cleaning-locker-single-door-closed",
+  "maker": "山崎産業",
+  "model": "CL513-000X-MB",
+  "nominalMm": [
+    455,
+    400,
+    1790
+  ],
+  "placementMode": "floor",
+  "supportSurface": false,
+  "fidelity": {
+    "appearance": "Static closed ivory powder-coated steel cleaning cabinet, opaque single door with shallow actual recessed pull, subtle door perimeter, three static hinge and twelve decorative louver cues. No hidden interior, contents, opening, ventilation, locks, installation or anti-tip/load certification."
+  },
+  "qaTargets": {
+    "lodTriangles": {
+      "near": 12000,
+      "mid": 3000,
+      "far": 500
+    }
+  },
+  "sourceFacts": {
+    "assetId": "yamazaki-cl513000xmb-closed",
+    "shapeKey": "cleaning-locker-single-door-closed",
+    "maker": "山崎産業",
+    "model": "CL513-000X-MB",
+    "variant": "コンドル お掃除ボックス 1800 / アイボリー",
+    "jan": "4903180604869",
+    "nominalMm": [
+      455,
+      400,
+      1790
+    ],
+    "placementMode": "floor",
+    "supportSurface": false,
+    "sources": [
+      {
+        "url": "https://product.yamazaki-sangyo.co.jp/product/4903180604869",
+        "facts": "Official product exact catalog code CL513-000X-MB, JAN4903180604869, nominal use W455×D400×H1790mm, ivory powder-coated steel. Manufacturer shop/office cleaning storage. Packaging size is not modeled."
+      },
+      {
+        "url": "https://product-contents.yamazaki-sangyo.co.jp/img/product%2FCL513-000X-MB_001.jpg",
+        "facts": "Official exact closed product photograph visually reviewed: tall ivory single-door cabinet, right side three visible hinges, inset left recessed pull, top and bottom each two groups of three horizontal louver cues, flush lower plinth, dark hairline door perimeter. No copy of image/label."
+      },
+      {
+        "url": "https://product-contents.yamazaki-sangyo.co.jp/img/product%2FCL513-000X-MB_002.jpg",
+        "facts": "Official exact open photograph visually reviewed only to confirm pose and door structure. Internal shelf and hanging structure and cleaning tools shown; closed external model intentionally excludes all unseen internals, goods, tools and open door pose."
+      }
+    ],
+    "scope": "Static opaque CLOSED cabinet with nominal W455 D400 H1790. Actual external geometry, door seam and true shallow recessed pull, static three right hinge details and source patterned louver visual cues; independent detail locations/radii/dims from observable photos. Raised closed louvers modeled as decorative not functional air passages; no opening mechanism, hidden interiors, contents, roof support, actual mounting/anti-tip/test/load/installation, key/lock or cleaning/ventilation certification. Floor placement only, no upper support. Source media never copied."
+  },
+  "additionalArchiveProofs": {
+    "source-facts.json": "6bd72f6cfc17afa262d0d5a3cced3332130befa558b87a13c7879b26a781154e",
+    "validation.json": "158b66e9e1251ec8b01ea126cef39e4f23bc48d04b7994bc78cb8eef6446c768",
+    "strict-validation.json": "b3f07e04ce1af94aeb8969563adc5926464900fbfb417859190baa6e8feb041c",
+    "geometry-validation.json": "82427e420c74d3d8b897577ca3855c7f7ab6116902312b7cae860209e1e1028c",
+    "outer-plane-overlap.json": "a6750911ac5ed3e2dbe428b6683b67f924677b6370e818066d5e121f58ba7fce",
+    "review-four.jpg": "7d2461fec90f78974d5224688b59e78ea93d7a52723ad25255cc2a21e1b0d387",
+    "visual-review.json": "a707806fa12aa99b84657dcc4bb15d86ca631bc9684adc108245e2b0351d3ccb"
+  },
+  "dimensionsMm": {
+    "width": 455,
+    "depth": 400,
+    "height": 1790
+  },
+  "manufacturer": "山崎産業",
+  "presetManufacturer": "山崎産業",
+  "catalogContract": {
+    "presetId": "yamazaki-cl513000xmb-closed",
+    "kind": "custom",
+    "category": "sanitary",
+    "shapeKey": "cleaning-locker-single-door-closed",
+    "placementMode": "floor",
+    "nominalEnvelopeMm": [
+      455,
+      400,
+      1790
+    ],
+    "jan": "4903180604869",
+    "closedOpaqueOnly": true,
+    "staticHingeCueCount": 3,
+    "decorativeOpaqueBackedLouverCueCount": 12,
+    "modelGripRecessApproxMm": 5.55,
+    "hiddenInteriorOrContentsModeled": false,
+    "upperSupport": false,
+    "supportSurface": false,
+    "ownSurfaceSupport": false,
+    "functionCertified": false,
+    "legacyGenericUnchanged": true
+  },
+  "sourceArchive": {
+    "path": "assets/pilots/yamazaki-cl513000xmb-closed-v0.1.1-candidate.zip",
+    "bytes": 321429,
+    "sha256": "44d006d760ebbd5183b1e326870ef43d4eae69df14c797f980d1502e1f488adf",
+    "revision": "0.1.1"
+  },
+  "release": "not released",
+  "runtimeEvidence": {
+    "sourceManifestBeforeAfterSha256": "4df14384a67e66083729f72c3166590e10055dd615e2848e355249c97b85ed2b",
+    "snapshotIndexSha256": "bf320b42612aaa6d05dec7c0d7aec566c5ad6e071e0ce32c738f3b189441c024",
+    "suiteSummary": "163 files / 2465 tests / 0 failures; doc links167/0; 86.10s; TS/Vite pass. Isolated 11 files1236/1236 pass.",
+    "renderer": {
+      "isoRaw": "21/21; native1/380tri/4draw/23212B; GL0; exact source centered metadata ±227.5 / ±200 / H1790; 9 grip backing rays, 12 opaque decorative louver cues, 8 closed door gaps, 3 static hinges, 9 sole contacts",
+      "fullRaw": "25/25; native12/4890tri/43draw/307676B; GL0 transparency2; original M26 generic counter top800.50000149 and M26 min800.5, RFT top799.9999523 and MOD2 min800, .22 hopper alpha; prior BKW/POS etc preserved. Initial nonindexed raw parser failure corrected interpretation only, same raw data.",
+      "invalidRaw": "4/4; native0, three exact inert/no emission/light boxes and old generic4draw preserved",
+      "isoRawGlbSha256": "b6dd9db646031b13ec32fda8aeddd026b5e23f7d187c525281d526b6feafcaaf",
+      "fullRawGlbSha256": "22ae0482fd54ad288eabf0cbc76bb0b178bd721dd77b8f6bd12a9faddb398279",
+      "invalidRawGlbSha256": "386dc5813fb36895a4a82ae5c90035de475adf64c27e89c98f0fe95148c73683",
+      "compactProof": "evidence/aaa-20261224-2350/cl513-renderer-final-actual-compact.zip",
+      "compactProofSha256": "068ee6b419d0f21efabfded0db5310657dbd5f2e8be1e090169058f7ba21d381"
+    },
+    "uiSummary": "First-run26/26, errors0; closed455×400×1790 FL0–1790, plan roles empty/no hidden marks, D400.5 strict mismatch geometric FL retained, invalid surface unconfirmed FL and reference cleared pose unchanged, upper support denied, rotate/Undo/mobile320/390 and settled reload; old JCMC/prior canonical, unit/price/measurement/align preview no write.",
+    "uiProof": "evidence/aaa-20261224-2350/cl513-ui-final-actual.zip",
+    "uiProofSha256": "ba6fb35a4dcdf700f85b9bc5f9a91256ac811a2e2f666eb724a1eff606e7ae8c",
+    "drawingSummary": "6 actual formats; A3 native45/1:20 true455×400×1790; decorative front12 louver lines and 3 static hinge cues each front/right (12 LINE per hinge-view group), top no reference detail, no hidden interior/open/airflow; edited H1789 and legacy24 generic; six R12 resave audit0/0 and arch audit0, JSON exact, A4 actual. Formal JIS or physical certification not claimed.",
+    "drawingProofs": {
+      "crossformat": "evidence/aaa-20261224-2350/cl513-jis-crossformat-actual.zip",
+      "native": "evidence/aaa-20261224-2350/cl513-jis-native-pdf.zip",
+      "a3a4": "evidence/aaa-20261224-2350/cl513-jis-a3-a4-pdf.zip",
+      "legacy": "evidence/aaa-20261224-2350/cl513-jis-legacy-pdf.zip",
+      "edited": "evidence/aaa-20261224-2350/cl513-jis-edited-pdf.zip"
+    },
+    "ledgerSummary": "Actual ISO21/full25/invalid4, UI26/26 first run, exact metadata X±227.5/Z±200, A3 native45 paths1:20, six output formats/six R12 rereads/architecture audit0, JSON exact output. Full suite2465/2465. Prior counter M26 and RFT MOD2 contact regression independently verified geometry. Closed visual reference only; no upper support, operation, airflow, anti-tip, load or installation certification."
+  }
+}
