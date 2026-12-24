@@ -549,6 +549,8 @@ function sanitizeFixture(value: unknown, levelIds: Set<string>, fallbackLevelId:
     kind,
     levelId: typeof v.levelId === 'string' && levelIds.has(v.levelId) ? v.levelId : fallbackLevelId,
     assetPresetId: typeof v.assetPresetId === 'string' ? v.assetPresetId : undefined,
+    ...(v.adjustment&&typeof v.adjustment==='object'&&!Array.isArray(v.adjustment)&&['countertop-height','gap-filler','custom-dimension'].includes(String((v.adjustment as Record<string,unknown>).kind))?{adjustment:{kind:(v.adjustment as Record<string,unknown>).kind as NonNullable<Fixture['adjustment']>['kind'],reason:typeof (v.adjustment as Record<string,unknown>).reason==='string'?String((v.adjustment as Record<string,unknown>).reason).slice(0,500):'',...(typeof (v.adjustment as Record<string,unknown>).referencePresetId==='string'?{referencePresetId:String((v.adjustment as Record<string,unknown>).referencePresetId).slice(0,160)}:{})}}:{}),
+
     manufacturer: typeof v.manufacturer === 'string' ? v.manufacturer : undefined,
     model: typeof v.model === 'string' ? v.model : undefined,
     sourceUrl: typeof v.sourceUrl === 'string' ? v.sourceUrl : undefined,

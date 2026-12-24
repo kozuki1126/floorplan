@@ -1,3 +1,4 @@
+import { FixtureSpecificationCard } from './FixtureSpecificationCard';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Copy, Lock, LockOpen, RotateCw, Search, Trash2, X } from 'lucide-react';
 import { ZONE_KINDS, zoneKindLabel } from '../data/templates';
@@ -877,6 +878,7 @@ export function Inspector({
           {modelReferenceStatus&&<FixtureModelReferenceCard key={fixture.id} status={modelReferenceStatus}
             lateral={fixture.assetPresetId===LATERAL_SHOWCASE_PRESET}
             legacyUpgradeBlockReason={fixture.shapeKey==='shelf-glass'&&showcaseUpgradeStatus?.status==='blocked'?showcaseUpgradeStatus.detail:fixture.shapeKey==='aircon-wall'&&nocriaUpgradeStatus?.status==='blocked'?nocriaUpgradeStatus.detail:undefined}/>}
+          <FixtureSpecificationCard fixture={fixture} fixtureTypes={fixtureTypes} disabled={readOnly||fixture.locked} onUpdate={patch=>onUpdateFixture(fixture.id,patch)}/>
           {showcaseUpgradeStatus?.status==='eligible'&&commitUpgradeLateralShowcase&&<div className="property-fields model-upgrade-cta" role="group" aria-label="ラテラルショーケース専用モデル">
             <strong>旧汎用形状から専用モデルへ</strong>
             <span>61-830-39-2 ／ 954×419×1800 mm</span>

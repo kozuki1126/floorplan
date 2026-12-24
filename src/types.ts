@@ -463,6 +463,8 @@ export type FixturePlacementMode = 'floor' | 'surface' | 'ceiling' | 'wall';
 
 export interface Fixture {
   id: string;
+  /** Authored adjustment provenance; never a native model permission. */
+  adjustment?: { kind: 'countertop-height'|'gap-filler'|'custom-dimension'; referencePresetId?: string; reason: string };
   name: string;
   kind: FixtureKind;
   levelId: string;

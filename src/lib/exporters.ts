@@ -11,6 +11,7 @@ import {zapA25706DrawingReference,ZAP_A25706_CLOSED_NOTE,ZAP_A25706_REVIEW_NOTE}
 import {epdDrawingReference,EPD_CLOSED_NOTE,EPD_REVIEW_NOTE} from './epdDrawingReference';
 import {okamura6hDrawingReference,OKAMURA6H_CLOSED_NOTE,OKAMURA6H_REVIEW_NOTE} from './okamura6hDrawingReference';
 import {mih02cDrawingReference,MIH02C_NOTE,MIH02C_REVIEW_NOTE,mih02cTopNote} from './mih02cDrawingReference';
+import { fixtureSpecificationAuditCsvBlob } from './fixtureSpecificationAudit';
 import {yh650DrawingReference,YH650_NOTE,YH650_REVIEW_NOTE} from './yh650DrawingReference';
 import {jtsb116lhDrawingReference,JTSB116LH_NOTE,JTSB116LH_REVIEW_NOTE} from './jtsb116lhDrawingReference';
 import {gk2509s3DrawingReference,GK2509S3_NOTE,GK2509S3_REVIEW_NOTE} from './gk2509s3DrawingReference';
@@ -1870,6 +1871,7 @@ export async function zipBlob(
   projectFolder?.file('floorplan.json', await zipBlobBytes(jsonBlob(document)));
   projectFolder?.file('zones.csv', await zipBlobBytes(zonesCsvBlob(document)));
   projectFolder?.file('fixtures.csv', await zipBlobBytes(fixturesCsvBlob(document)));
+  projectFolder?.file('fixture-specification-audit.csv', await zipBlobBytes(fixtureSpecificationAuditCsvBlob(document)));
   projectFolder?.file('summary.md', summaryMarkdown(document, buildingValidation));
   projectFolder?.file('report.pdf', await zipBlobBytes(await renderPdf(document, buildingValidation, threePng, resolvedOptions)));
 
