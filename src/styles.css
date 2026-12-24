@@ -4101,3 +4101,9 @@ button.text-danger:disabled {
 }
 .fixture-overlap-panel li button:hover { border-color: var(--accent); }
 .fixture-overlap-panel li small { display: block; color: var(--text-dim); font-size: 11px; }
+
+/* Explicit depth-ray fixture chooser; mobile remains within the existing disclosure. */
+.three-overlap-tool { width:auto; min-width:44px; padding-inline:6px; font-size:11px; white-space:nowrap; }
+.three-overlap-panel { bottom:65px; width:min(360px,calc(100% - 24px)); max-height:min(44%,340px); z-index:5; }
+.three-overlap-panel button[disabled] { opacity:.65; cursor:default; }
+.three-overlap-panel button[aria-current="true"] { border-color:var(--accent); }

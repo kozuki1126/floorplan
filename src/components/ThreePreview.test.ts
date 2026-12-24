@@ -117,6 +117,9 @@ import {
   hasRenderableModelContent,
   hideVisualizationStagingForArtifact,
   isObjectRaycastable,
+  pickSelectionFromEvent,
+  raycastInteractiveHits,
+  collectRayFixtureCandidatesFromHits,
   isLevelInteractive,
   isLevelVisible,
   inspectModelRenderState,
@@ -5019,6 +5022,14 @@ describe('ThreePreview interaction rendering policy integration', () => {
     expect(viewingButton).not.toContain('disabled=""');
     expect(editing).toContain('編集モード · 軽量固定');
     expect(viewing).toContain('閲覧モード · 詳細');
+    const overlapButton=viewing.match(/<button[^>]*aria-label="同じ位置の選択候補"[^>]*>/)?.[0]??'';
+    expect(overlapButton).toContain('aria-expanded="false"');
+    const overlapPanelId=overlapButton.match(/aria-controls="([^"]+)"/)?.[1];
+    expect(overlapPanelId).toBeTruthy();
+    expect(viewing).toContain(`id="${overlapPanelId}"`);
+    expect(viewing).toMatch(/class="three-tools-secondary">\s*<button[^>]*aria-label="同じ位置の選択候補"/);
+    expect(viewing).toMatch(/role="region" aria-label="同じ位置の什器候補" tabindex="-1" hidden=""/);
+    expect(viewing).not.toContain('data-three-overlap-candidate-id');
     expect(editing).toContain('data-quality-state="ready"');
     expect(viewing).toContain('data-quality-state="switching"');
     expect(viewing).toContain('data-quality-switch-feedback="pending"');
@@ -9085,4 +9096,66 @@ describe('BILLY exact same-ID dedicated six-bay anchoring reference',()=>{
   const source=new THREE.Group();source.add(new THREE.Mesh(new THREE.BoxGeometry(.5,1,.2),new THREE.MeshStandardMaterial()));const root=createImportedFixtureRoot(source,old,t,external,project,levels,[old],[]);expect(root.userData.importedAssetVerifiedPresetId).toBeUndefined();expect(root.userData.importedAssetUniformScaleMicrounits).not.toBe(1000000);
   disposeTree(root);disposeTree(source);disposeTree(model);disposeTree(helper);
  });
+});
+
+describe('explicit 3D same-ray fixture overlap candidates',()=>{
+  const f=(id:string,levelId='active')=>({...createFixture('custom',1,1,levelId),id});
+  const item=(id:string,z:number,type:'fixture'|'wall'|'opening'='fixture',level='active')=>{
+    const group=new THREE.Group();
+    group.userData={selectableType:type,selectableId:id,levelId:level};
+    const mesh=new THREE.Mesh(new THREE.BoxGeometry(.8,.8,.5),new THREE.MeshBasicMaterial());
+    group.add(mesh);group.position.z=z;return {group,mesh};
+  };
+  const renderer={domElement:{dataset:{},getBoundingClientRect:()=>({left:0,top:0,width:320,height:500})}} as unknown as THREE.WebGLRenderer;
+  const camera=()=>{
+    const c=new THREE.PerspectiveCamera(45,320/500,.01,100);c.position.set(0,0,8);c.lookAt(0,0,0);c.updateMatrixWorld(true);c.updateProjectionMatrix();return c;
+  };
+  const event={clientX:160,clientY:250};
+  const ids=(result:ReturnType<typeof collectRayFixtureCandidatesFromHits>)=>result.candidates.map(c=>c.id);
+  it('ordinary first hit stays identical while the actual sorted ray exposes deeper fixture once',()=>{
+    const front=item('front',2),back=item('back',0),other=item('foreign',3,'fixture','other'),root=new THREE.Group();
+    root.add(back.group,front.group,other.group);root.updateMatrixWorld(true);
+    const c=camera(),fixtures=[f('front'),f('back'),f('foreign','other')];
+    expect(pickSelectionFromEvent(event,c,renderer,root,'active','all')).toEqual({type:'fixture',id:'front'});
+    const hits=raycastInteractiveHits(event,c,renderer,root,'active','all');
+    expect(ids(collectRayFixtureCandidatesFromHits(hits,fixtures,'active','all'))).toEqual(['front','back']);
+    expect(pickSelectionFromEvent(event,c,renderer,root,'active','all')).toEqual({type:'fixture',id:'front'});
+    const wall=item('barrier',1,'wall');root.add(wall.group);root.updateMatrixWorld(true);
+    expect(ids(collectRayFixtureCandidatesFromHits(raycastInteractiveHits(event,c,renderer,root,'active','ghost'),fixtures,'active','ghost'))).toEqual(['front']);
+  });
+  it('deduplicates repeated pane hits, preserves material visibility and semantic opening barriers',()=>{
+    const front=item('front',2),back=item('back',0),open=item('opening',1,'opening');
+    const fixtures=[f('front'),f('back')];
+    const hits=[{object:front.mesh,distance:1},{object:front.mesh,distance:1},{object:back.mesh,distance:1}];
+    expect(ids(collectRayFixtureCandidatesFromHits(hits,fixtures,'active','all'))).toEqual(['front','back']);
+    (open.mesh.material as THREE.Material).visible=false;
+    expect(ids(collectRayFixtureCandidatesFromHits([{object:front.mesh,distance:1},{object:open.mesh,distance:1},{object:back.mesh,distance:1}],fixtures,'active','all'))).toEqual(['front']);
+    (front.mesh.material as THREE.Material).visible=false;
+    expect(ids(collectRayFixtureCandidatesFromHits(hits,fixtures,'active','all'))).toEqual(['back']);
+    (front.mesh.material as THREE.Material).visible=true;
+    (front.mesh.material as THREE.Material).colorWrite=false;
+    expect(ids(collectRayFixtureCandidatesFromHits(hits,fixtures,'active','all'))).toEqual(['back']);
+    expect(resolveSelectionFromIntersection({object:front.mesh})).toEqual({type:'fixture',id:'front'}); // ordinary resolver unchanged
+    (front.mesh.material as THREE.Material).colorWrite=true;
+    (open.mesh.material as THREE.Material).visible=true;
+    (open.mesh.material as THREE.Material).colorWrite=false;
+    expect(ids(collectRayFixtureCandidatesFromHits([{object:front.mesh,distance:1},{object:open.mesh,distance:1},{object:back.mesh,distance:1}],fixtures,'active','all'))).toEqual(['front']); // architectural semantic barrier unchanged
+    front.group.visible=false;
+    expect(ids(collectRayFixtureCandidatesFromHits(hits,fixtures,'active','all'))).toEqual(['back']);
+  });
+  it('rejects hidden/malformed instance IDs and isolates semantic fixture IDs across rendering representations',()=>{
+    const m=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshBasicMaterial(),3);
+    m.userData={fastFixtureBatch:true,fixtureIds:['hidden','A','B'],hiddenFixtureIds:['hidden'],levelId:'active'};
+    const native=item('C',0);const fixtures=['hidden','A','B','C'].map(id=>f(id));
+    const hits=[{object:m,instanceId:0,distance:1},{object:m,distance:1},{object:m,instanceId:8,distance:1},{object:m,instanceId:1,distance:1},{object:m,instanceId:2,distance:1},{object:native.mesh,distance:1}];
+    expect(ids(collectRayFixtureCandidatesFromHits([ {object:m,instanceId:2,distance:NaN},{object:m,instanceId:2,distance:-1},...hits],fixtures,'active','all'))).toEqual(['A','B','C']);
+    expect(ids(collectRayFixtureCandidatesFromHits(hits,fixtures,'active','all','B'))).toEqual(['B']);
+    expect(ids(collectRayFixtureCandidatesFromHits(hits,fixtures,'active','all','C'))).toEqual(['C']);
+    expect(ids(collectRayFixtureCandidatesFromHits(hits,[...fixtures,f('A')],'active','all'))).toEqual(['B','C']);
+    expect(resolveSelectionFromIntersection({object:m,instanceId:0})).toEqual({type:'fixture',id:'hidden'}); // ordinary resolver unchanged
+  });
+  it('rejects wrong level even if malformed visible hit has a canonical other-level fixture',()=>{
+    const foreign=item('foreign',2,'fixture','other'),same=item('same',0);
+    expect(ids(collectRayFixtureCandidatesFromHits([{object:foreign.mesh,distance:1},{object:same.mesh,distance:1}],[f('foreign','other'),f('same')],'active','all'))).toEqual(['same']);
+  });
 });

@@ -1,4 +1,5 @@
 import { forwardRef, useEffect, useImperativeHandle, useId, useMemo, useRef, useState } from 'react';
+import { orderedRayFixtureCandidates, sampleRayPosition, raySampleStillCurrent, rayClientPosition, sameRayCandidates, type LastRaySample, type RaySampleContext, type RayFixtureResult } from '../lib/rayOverlapSelection';
 import { Box, Eye, EyeOff, Footprints, Layers3, Magnet, Move3D, Rotate3D, RotateCw, Scan, View } from 'lucide-react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
@@ -127,6 +128,8 @@ interface ThreePreviewProps {
   interactionMode: InteractionMode;
   interactionModeTransitionTiming?: InteractionModeTransitionTiming | null;
   selection: Selection;
+  /** Workspace selection count, defaulting to the single selection in standalone API use. */
+  selectionCount?: number;
   validationFocus?: ValidationFocus | null;
   readOnly: boolean;
   snapEnabled: boolean;
@@ -3051,6 +3054,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
     interactionMode,
     interactionModeTransitionTiming = null,
     selection,
+    selectionCount = selection ? 1 : 0,
     validationFocus = null,
     readOnly,
     snapEnabled,
@@ -3144,6 +3148,11 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
   const snapRef = useRef({ enabled: snapEnabled, step: snapStep });
   const sectionBoxRef = useRef(viewSettings.sectionBox);
   const clickStartRef = useRef<{ x: number; y: number } | null>(null);
+  const lastRaySampleRef = useRef<LastRaySample|null>(null);
+  const overlap3DButtonRef = useRef<HTMLButtonElement>(null);
+  const overlap3DPanelRef = useRef<HTMLDivElement>(null);
+  const overlap3DPanelId = useId();
+  const [overlap3DPanel,setOverlap3DPanel] = useState<{result:RayFixtureResult|null;message:string}|null>(null);
   const dragRef = useRef<Drag3DState | null>(null);
   const rotationFrameRef = useRef<number | null>(null);
   const pendingRotationRef = useRef<{ id: string; rotation: number } | null>(null);
@@ -6175,7 +6184,91 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
     }
   };
 
+  const dismiss3DOverlap = (clearSample=true,restoreFocus=false) => {
+    if(clearSample)lastRaySampleRef.current=null;
+    if(overlap3DPanel)setOverlap3DPanel(null);
+    if(restoreFocus){
+      const button=overlap3DButtonRef.current;
+      if(button?.getClientRects().length)button.focus({preventScroll:true});
+      else rendererRef.current?.domElement.focus({preventScroll:true});
+    }
+  };
+  const overlapRayContext = (refreshDerivedCamera=false): {context:RaySampleContext;rect:DOMRect}|null => {
+    const renderer=rendererRef.current,camera=cameraRef.current,root=modelRootRef.current;
+    if(!renderer||!camera||!root||renderer.getContext().isContextLost()
+      ||cameraPresetRef.current==='walk'||validationFocus||!viewSettings.layers.fixtures||!allocatedSceneViewSettings.layers.fixtures
+      ||sectionBoxRef.current.enabled||focusNearPending||focusNearStatus!=='far'
+      ||qualitySwitchPhase!=='ready'||sceneReadiness.status.pending>0||pendingQualityFrameRef.current||pendingEnhancementPreparationRef.current
+      ||dragRef.current?.active)return null;
+    // Ordinary tap samples the matrices used by its original raycast. Explicit recast
+    // refreshes only the derived camera world matrix (never camera pose/projection).
+    if(refreshDerivedCamera)camera.updateWorldMatrix(true,false);
+    const canvas=renderer.domElement,rect=canvas.getBoundingClientRect();
+    const isolationId=canvas.dataset.viewingIsolatedFixtureId??'';
+    if(isolationId!==(viewIsolationRef.current?.id??''))return null;
+    // Sample only after successful ordinary tap, recheck on explicit open/choose.
+    // Direct child IDs and readiness state detect asynchronous replacement without a per-frame scan.
+    return {rect,context:{
+      references:[renderer,camera,root,fixtures,fixtureTypes,assets,zones,walls,openings,obstacles,ceilings,levels,materials,activeProject,viewSettings,sceneReadinessStatus],
+      flags:[activeLevelId,levelDisplayMode,interactionMode,readOnly,cameraPresetRef.current,frontWallCutawayRef.current,
+        isolationId,qualityStateKeyRef.current,canvas.dataset.renderedQualityKey,canvas.dataset.qualityStage,fastBuiltinGeneration,
+        canvas.dataset.fastBuiltinReadyCount,structuralSignatureRef.current,fixtureGeometrySignatureRef.current,
+        ...camera.position.toArray(),...camera.quaternion.toArray(),...camera.scale.toArray(),camera.zoom],
+      cameraWorld:camera.matrixWorld.elements,cameraProjection:camera.projectionMatrix.elements,
+      rootChildren:root.children.map(item=>item.id),cssWidth:rect.width,cssHeight:rect.height,bufferWidth:canvas.width,bufferHeight:canvas.height,
+    }};
+  };
+  const current3DOverlapResult = ():RayFixtureResult|null => {
+    const sample=lastRaySampleRef.current,current=overlapRayContext(true);
+    const renderer=rendererRef.current,camera=cameraRef.current,root=modelRootRef.current;
+    if(!sample||!current||!renderer||!camera||!root||!raySampleStillCurrent(sample,current.context,
+      selection?.type==='fixture'?selection.id:null,selectionCount))return null;
+    const hits=raycastInteractiveHits(rayClientPosition(sample,current.rect),camera,renderer,root,activeLevelId,levelDisplayMode);
+    const list=collectRayFixtureCandidatesFromHits(hits,fixturesRef.current,activeLevelId,levelDisplayMode,renderer.domElement.dataset.viewingIsolatedFixtureId??'');
+    return list.candidates[0]?.id===sample.firstFixtureId?list:null;
+  };
+  const retap3DOverlap = () => {
+    lastRaySampleRef.current=null;
+    setOverlap3DPanel({result:null,message:'表示・視点が変わったか、同じ位置の情報を確認できません。画面上の什器をもう一度タップしてください。'});
+  };
+  const open3DOverlap = () => {
+    if(overlap3DPanel){dismiss3DOverlap(false);return;}
+    const list=current3DOverlapResult();
+    if(!list){retap3DOverlap();return;}
+    setOverlap3DPanel({result:list,message:list.total<=1?'同じ位置に他の候補はありません。':''});
+  };
+  const choose3DOverlap = (id:string) => {
+    const current=current3DOverlapResult(),shown=overlap3DPanel?.result;
+    if(!current||!shown||!sameRayCandidates(shown,current)||!current.candidates.some(item=>item.type==='fixture'&&item.id===id)){
+      retap3DOverlap();return;
+    }
+    dismiss3DOverlap(true);
+    // Selection only: no camera fitting, transform mode, authored data or gesture/history change.
+    if(selection?.type!=='fixture'||selection.id!==id)selectRef.current({type:'fixture',id});
+    rendererRef.current?.domElement.focus({preventScroll:true});
+  };
+  useEffect(()=>{
+    const sample=lastRaySampleRef.current;
+    if(sample&&(selection?.type!=='fixture'||selection.id!==sample.firstFixtureId||selectionCount!==1)){
+      lastRaySampleRef.current=null;setOverlap3DPanel(null);
+    }
+  },[selection?.type,selection?.id,selectionCount]);
+  // Reactive scene/view changes invalidate a displayed list without waiting for a row click.
+  // Camera motion without a React change is still revalidated before every explicit open/choose.
+  useEffect(()=>{
+    const sample=lastRaySampleRef.current;if(!sample)return;
+    const state=overlapRayContext();
+    if(!state||!raySampleStillCurrent(sample,state.context,selection?.type==='fixture'?selection.id:null,selectionCount)){
+      lastRaySampleRef.current=null;
+      if(overlap3DPanel?.result)setOverlap3DPanel({result:null,message:'表示が変わりました。画面上の什器をもう一度タップしてください。'});
+    }
+  },[fixtures,fixtureTypes,assets,zones,walls,openings,obstacles,ceilings,levels,materials,activeProject,viewSettings,
+    activeLevelId,levelDisplayMode,interactionMode,readOnly,cameraPreset,frontWallCutaway,viewIsolationId,focusNearStatus,focusNearPending,
+    validationFocus,qualityStateKey,qualitySwitchPhase,sceneReadinessStatus,fastBuiltinGeneration,selection?.type,selection?.id,selectionCount]);
+  useEffect(()=>{if(overlap3DPanel)overlap3DPanelRef.current?.focus({preventScroll:true});},[overlap3DPanel]);
+
   const finishDragSession = (commit = !readOnlyRef.current) => {
+    dismiss3DOverlap();
     const drag = dragRef.current;
     dragRef.current = null;
     clickStartRef.current = null;
@@ -6211,6 +6304,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
   }, [readOnly]);
 
   const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+    dismiss3DOverlap();
     if (event.button !== 0) return;
     rendererRef.current?.domElement.focus({ preventScroll: true });
     if (dragRef.current) finishDragSession();
@@ -6360,6 +6454,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
   };
 
   const handleDoubleClick = (event: React.MouseEvent<HTMLDivElement>) => {
+    dismiss3DOverlap();
     const hit = pickSelectionFromEvent(event, cameraRef.current, rendererRef.current, modelRootRef.current, activeLevelId, levelDisplayMode);
     if (!hit) return;
     event.preventDefault();
@@ -6390,6 +6485,10 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
     if (!start || Math.hypot(event.clientX - start.x, event.clientY - start.y) > 4) return;
 
     const hit = pickSelectionFromEvent(event, cameraRef.current, rendererRef.current, modelRootRef.current, activeLevelId, levelDisplayMode);
+    if(hit?.type==='fixture'&&event.isPrimary&&!event.shiftKey&&!event.altKey&&!event.ctrlKey&&!event.metaKey){
+      const state=overlapRayContext();
+      lastRaySampleRef.current=state?sampleRayPosition(event.clientX,event.clientY,state.rect,hit.id,state.context):null;
+    }
     selectRef.current(hit ?? null, event.shiftKey);
   };
 
@@ -6543,10 +6642,13 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
           aria-label={mobileToolsExpanded ? '視点・編集ツールを閉じる' : '視点・編集ツールを開く'}
           aria-expanded={mobileToolsExpanded}
           aria-controls={`${mobileToolsId}-camera ${mobileToolsId}-focus ${mobileToolsId}-extra`}
-          onClick={() => setMobileToolsExpanded(value => !value)}>
+          onClick={() => {if(mobileToolsExpanded&&overlap3DPanel)dismiss3DOverlap(false);setMobileToolsExpanded(value => !value);}}>
           {mobileToolsExpanded ? '閉じる' : 'ツール'}
         </button>
         <div id={`${mobileToolsId}-extra`} className="three-tools-secondary">
+        <button type="button" ref={overlap3DButtonRef} className={overlap3DPanel?'icon-tool active three-overlap-tool':'icon-tool three-overlap-tool'}
+          aria-label="同じ位置の選択候補" aria-expanded={!!overlap3DPanel} aria-controls={overlap3DPanelId}
+          title="最後にタップした位置の同じ視線上の什器候補を表示（配置変更なし）" onClick={open3DOverlap}>重なり</button>
         <button className={cameraPreset === 'walk' ? 'icon-tool active' : 'icon-tool'} type="button" aria-label="ウォークスルー表示" aria-pressed={cameraPreset === 'walk'} title="ウォークスルー（WASD/矢印、Shiftで速歩）" onClick={() => setPreset('walk')}><Footprints size={15} /></button>
         {levels.length > 1 && (
           <>
@@ -6643,6 +6745,30 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
           <Layers3 size={15} />
         </button>
         </div>
+      </div>
+      <div id={overlap3DPanelId} ref={overlap3DPanelRef} role="region" aria-label="同じ位置の什器候補" tabIndex={-1}
+        hidden={!overlap3DPanel} className="fixture-overlap-panel three-overlap-panel" data-three-overlap-open={!!overlap3DPanel}
+        onKeyDown={event=>{event.stopPropagation();if(event.key==='Escape'){event.preventDefault();dismiss3DOverlap(false,true);}}}>
+        {overlap3DPanel&&<>
+          <div className="fixture-overlap-heading">
+            <strong>同じ位置の什器候補（手前から）{overlap3DPanel.result?` ${overlap3DPanel.result.total}件`:''}</strong>
+            <button type="button" className="icon-tool" aria-label="3D重なり候補を閉じる" onClick={()=>dismiss3DOverlap(false,true)}>×</button>
+          </div>
+          <p>同じ視線上の描画対象です。奥の什器は手前の什器に隠れる場合があります。選択可能な壁・障害物等に当たった先は候補外です。</p>
+          {overlap3DPanel.message&&<p role="status">{overlap3DPanel.message}</p>}
+          {overlap3DPanel.result?.truncated&&<p role="status">先頭40件を表示。視点を変えてもう一度タップしてください。</p>}
+          {!!overlap3DPanel.result?.candidates.length&&<ul>{overlap3DPanel.result.candidates.flatMap(candidate=>{
+            const item=fixtures.find(f=>f.id===candidate.id&&f.levelId===activeLevelId);
+            if(!item)return [];
+            const current=selection?.type==='fixture'&&selection.id===item.id;
+            return [<li key={candidate.id}><button type="button" data-three-overlap-candidate-id={item.id}
+              aria-label={`3D候補を選択: ${item.name}（${item.id}）`} aria-current={current?'true':undefined}
+              disabled={current} onClick={()=>choose3DOverlap(item.id)}>
+              <strong>{item.name}</strong><small>{item.model??'登録什器'} · {item.locked?'ロック中 · ':''}{readOnly?'閲覧専用 · ':''}{current?'現在の選択':''}</small>
+              <small>登録ID: {item.id}</small>
+            </button></li>];
+          })}</ul>}
+        </>}
       </div>
       {viewIsolationEligible&&<button type="button" className={viewIsolationId?'icon-tool active':'icon-tool'} aria-label="選択什器のみ一時表示" aria-pressed={!!viewIsolationId} title="全て実寸ロード済みの単階・床置什器のみ対応。他什器は一時表示せず設計・GLBを変更しません" style={{position:'absolute',right:62,bottom:44,zIndex:3,background:'rgba(22,32,35,.92)',padding:'5px 9px',border:'1px solid var(--border)',borderRadius:8,display:'inline-flex',alignItems:'center'}} onClick={()=>{if(viewIsolationId){setViewIsolationId(null);return;}if(selection&&nativeFixtureIsolationTargets(modelRootRef.current,{id:selection.id,ids:fixtures.map(f=>f.id)}))setViewIsolationId(selection.id);}}><EyeOff size={15}/><span style={{whiteSpace:'nowrap',fontSize:11}}>単</span></button>}
       {interactionMode==='viewing'&&selection?.type==='fixture'&&!validationFocus&&<button type="button" className={viewingSelectionHidden?'icon-tool active':'icon-tool'} aria-label="選択枠を一時非表示" aria-pressed={viewingSelectionHidden} title="閲覧時のみ選択枠を隠す（選択・設計・GLBは変えません）" style={{position:'absolute',right:12,bottom:(focusableFixture?.assetPresetId==='yamato-uds211w10-min168'||focusableFixture?.assetPresetId==='yamato-pvn901ec100'||focusableFixture?.assetPresetId==='yamato-sl20-red-darkgray-folded'||focusedTwinSinkEligible||focusedLateralEligible)?86:44,zIndex:3,background:'rgba(22,32,35,.92)',padding:'5px 9px',border:'1px solid var(--border)',borderRadius:8,display:'inline-flex',gap:5,alignItems:'center'}} onClick={()=>setHideViewingSelection(v=>!v)}><EyeOff size={15}/><span style={{whiteSpace:'nowrap',fontSize:11}}>枠</span></button>}
@@ -18920,7 +19046,7 @@ export function exportGlbFromStaging(staging: GlbExportStaging, exporter = new G
   });
 }
 
-function pickSelectionFromEvent(
+export function pickSelectionFromEvent(
   event: { clientX: number; clientY: number },
   camera: THREE.PerspectiveCamera | THREE.OrthographicCamera | null,
   renderer: THREE.WebGLRenderer | null,
@@ -18929,6 +19055,18 @@ function pickSelectionFromEvent(
   levelDisplayMode: LevelDisplayMode,
 ): Selection {
   if (!camera || !renderer || !modelRoot) return null;
+  return raycastInteractiveHits(event,camera,renderer,modelRoot,activeLevelId,levelDisplayMode)
+    .map(item=>resolveSelectionFromIntersection(item)).find((item):item is Selection=>item!==null)??null;
+}
+
+export function raycastInteractiveHits(
+  event:{clientX:number;clientY:number},
+  camera:THREE.PerspectiveCamera|THREE.OrthographicCamera,
+  renderer:THREE.WebGLRenderer,
+  modelRoot:THREE.Group,
+  activeLevelId:string,
+  levelDisplayMode:LevelDisplayMode,
+):THREE.Intersection[] {
   const isolatedId=renderer.domElement.dataset.viewingIsolatedFixtureId;
   const roots = raycastRootsForLevel(modelRoot, activeLevelId).filter(root=>!isolatedId||!root.name.startsWith('Imported_')||root.userData.selectableId===isolatedId);
 
@@ -18941,9 +19079,40 @@ function pickSelectionFromEvent(
   return raycaster
     .intersectObjects(roots, true)
     .filter((item) => isObjectRaycastable(item.object))
-    .filter((item) => isLevelInteractive(levelDisplayMode, activeLevelId, objectLevelId(item.object)))
-    .map((item) => resolveSelectionFromIntersection(item))
-    .find((item): item is Selection => item !== null) ?? null;
+    .filter((item) => isLevelInteractive(levelDisplayMode, activeLevelId, objectLevelId(item.object)));
+}
+
+/** Candidate-only restrictions. Ordinary pointer selection intentionally keeps its old resolver. */
+export function collectRayFixtureCandidatesFromHits(
+  hits:readonly Pick<THREE.Intersection,'object'|'instanceId'|'face'|'distance'>[],fixtures:readonly Fixture[],activeLevelId:string,
+  levelDisplayMode:LevelDisplayMode,isolatedId='',
+):RayFixtureResult {
+  const fixtureCounts=new Map<string,number>();
+  for(const fixture of fixtures)fixtureCounts.set(fixture.id,(fixtureCounts.get(fixture.id)??0)+1);
+  const activeFixtures=new Set(fixtures.filter(f=>f.levelId===activeLevelId&&fixtureCounts.get(f.id)===1).map(f=>f.id));
+  const resolved=hits.map(hit=>{
+    if(!Number.isFinite(hit.distance)||hit.distance<0||!isObjectRaycastable(hit.object)||!isLevelInteractive(levelDisplayMode,activeLevelId,objectLevelId(hit.object)))
+      return {selection:null,eligible:false};
+    if(hit.object instanceof THREE.InstancedMesh){
+      const id=hit.instanceId;
+      if(id===undefined||!Number.isInteger(id)||id<0||id>=hit.object.count)return {selection:null,eligible:false};
+      if(hit.object.userData.fastFixtureBatch===true){
+        const ids=hit.object.userData.fixtureIds,hidden=hit.object.userData.hiddenFixtureIds;
+        if(!Array.isArray(ids)||ids.length!==hit.object.count||typeof ids[id]!=='string'||!ids[id]
+          ||!Array.isArray(hidden)||hidden.includes(ids[id]))return {selection:null,eligible:false};
+      }
+    }
+    const selection=resolveSelectionFromIntersection(hit);
+    // A semantic architectural pick proxy can be intentionally non-rendering (e.g.
+    // a passage opening); preserve the conservative barrier even in that case.
+    if(selection&&selection.type!=='fixture')return {selection,eligible:true};
+    const mesh=hit.object as THREE.Mesh;
+    const material=Array.isArray(mesh.material)?mesh.material[hit.face?.materialIndex??-1]:mesh.material;
+    if((Array.isArray(mesh.material)&&!material)||(material&&(!material.visible||material.colorWrite===false||!Number.isFinite(material.opacity)||material.opacity<=0)))
+      return {selection:null,eligible:false};
+    return {selection,eligible:!!selection&&activeFixtures.has(selection.id)&&(!isolatedId||selection.id===isolatedId)};
+  });
+  return orderedRayFixtureCandidates(resolved);
 }
 
 /** Bounded view-only isolation, all members authenticated and currently visible. */

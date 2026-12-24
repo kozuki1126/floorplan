@@ -3120,6 +3120,7 @@ export default function App() {
                   assets={assets}
                   viewSettings={viewSettings}
                   selection={selection}
+                  selectionCount={selections.length}
                   validationFocus={validationFocus}
                   snapEnabled={snapEnabled}
                   snapStep={snapStep}
