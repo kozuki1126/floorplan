@@ -19,6 +19,7 @@ export interface VerifiedNativeAsset extends VerifiedImportManifest {
 const refrigerator = { presetId: 'hoshizaki-hr75bt3', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 750, depth: 650, height: 1910 }), placementMode: 'floor' as const };
 const stove = { presetId: 'maruzen-m822e', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 600, depth: 320, height: 164 }), placementMode: 'surface' as const };
 const showcase = { presetId: 'hoshizaki-ssb48dt', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 485, depth: 450, height: 1410 }), placementMode: 'floor' as const };
+const mshcRampReference = { presetId: 'maruzen-mshc30se-ramp-reference', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 1350, depth: 1300, height: 2000 }), placementMode: 'floor' as const };
 const webSpeezaS = { presetId: 'teraoka-webspeeza-sl-s', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 1700, depth: 450, height: 1380 }), placementMode: 'floor' as const };
 const nocriaX = { presetId: 'fujitsu-as-x404r2', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 798, depth: 396, height: 293 }), placementMode: 'wall' as const };
 const lateralShowcase = { presetId: 'storeexpress-lateral-showcase-90-180', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 954, depth: 419, height: 1800 }), placementMode: 'floor' as const };
@@ -72,6 +73,11 @@ const teraoka104 = { presetId: 'teraoka-web3800p-g3-customer104', revision: '0.1
 const panasonicLX = { presetId: 'panasonic-cslx903d2', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 799, depth: 385, height: 295 }), placementMode: 'wall' as const };
 const common = { fidelity: Object.freeze({ dimensions: 'manufacturer-listing-verified' }), coordinateSystem: Object.freeze({ anchor: 'support-plane-centered' }) };
 const VERIFIED_NATIVE_ASSETS: readonly VerifiedNativeAsset[] = Object.freeze([
+  // MSHC-30SE body D1000 + manufacturer's depicted 300mm forward ramp reference.
+  // Total occupied envelope is not a claim of standard ramp supply, attachment, rise or installation.
+  Object.freeze({ ...common, ...mshcRampReference, lod: 'near' as const, byteLength: 171272, sha256: '52bf4954b6e94289b2f4061c9781b0bf5c6761b3fdb5f115a6be55a03a30108e' }),
+  Object.freeze({ ...common, ...mshcRampReference, lod: 'mid' as const, byteLength: 95028, sha256: '675d7c7169a51c9dc70284dfb76a663f7880ade694d57a8f2d84ee9401b9131f' }),
+  Object.freeze({ ...common, ...mshcRampReference, lod: 'far' as const, byteLength: 34992, sha256: '5ca7e582a10c8381dcfee76ebea960cd3ce3b2ea6c5656cbdf69aaa42f1c08c3' }),
   // Exact S single-operator stand, excluding extension/adjacent cashier station. Old ambiguous S/W is not authenticated.
   Object.freeze({ ...common, ...webSpeezaS, lod: 'near' as const, byteLength: 218204, sha256: '67a6dadf195bccf4d913bd6c0902e3636201686e956d7bf446e216572db3bb77' }),
   Object.freeze({ ...common, ...webSpeezaS, lod: 'mid' as const, byteLength: 94420, sha256: 'a135730d18721ebb2378ae4ef70586874012247fe8e1a048643ad61a0dc98f87' }),

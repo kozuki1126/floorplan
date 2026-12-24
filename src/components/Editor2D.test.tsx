@@ -1591,3 +1591,14 @@ it('uses exact standalone POS preset and shared proportional tower plan marks, n
  for(const old of [{...f,assetPresetId:'teraoka-webspeeza-sl',shapeKey:'pos-self-checkout' as Fixture['shapeKey']},{...f,assetPresetId:'teraoka-webspeeza-sl'},{...f,shapeKey:'pos-self-checkout' as Fixture['shapeKey']}])
   expect(renderEditor(false,{fixtures:[old],initialScale:150})).not.toContain('fixture-checkout-tower');
 });
+
+it('draws MSHC body and forward ramp reference separately in the exact shared local plan basis',()=>{
+ const f:Fixture={...createFixture('custom',2,3),id:'mshc-ramp',assetPresetId:'maruzen-mshc30se-ramp-reference',shapeKey:'cart-in-disinfection-cabinet-ramp-reference',width:1.35,depth:1.3,height:2,x:2,y:3,rotation:30,placementMode:'floor'};
+ const markup=renderEditor(false,{fixtures:[f],initialScale:150});
+ const body=markup.match(/<rect[^>]*data-role="fixture-mshc-body"[^>]*>/)?.[0]!,ramp=markup.match(/<rect[^>]*data-role="fixture-mshc-ramp-reference"[^>]*>/)?.[0]!,front=markup.match(/<line[^>]*data-role="fixture-mshc-body-front"[^>]*>/)?.[0]!;
+ const val=(tag:string,key:string)=>Number(tag.match(new RegExp(` ${key}="([^"]+)"`))?.[1]);
+ expect(val(body,'y')).toBeCloseTo(3.3,10);expect(val(body,'height')).toBeCloseTo(1,10);expect(val(ramp,'y')).toBeCloseTo(3,10);expect(val(ramp,'height')).toBeCloseTo(.3,10);expect(val(front,'y1')).toBeCloseTo(3.3,10);
+ expect(ramp).toContain('data-reference-kind="installation-example-not-standard"');expect(ramp).toContain('data-reference-rise-status="estimated"');expect(ramp).toContain('data-reference-local="proportional-static-schematic"');expect(body).toContain('data-reference-depth-mm="1000"');
+ for(const old of [{...f,assetPresetId:'maruzen-mshc-30se',shapeKey:'cabinet-solid' as const,depth:1},{...f,assetPresetId:'maruzen-mshc-30se'},{...f,shapeKey:'cabinet-solid' as const}])
+  expect(renderEditor(false,{fixtures:[old],initialScale:150})).not.toContain('fixture-mshc-ramp-reference');
+});

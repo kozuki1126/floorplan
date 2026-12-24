@@ -111,3 +111,9 @@ describe('catalog exact/native versus generic metadata',()=>{
   expect(catalogModelAvailability('fujitsu-as-x404r2').detail).toContain('取付施工条件は未認証');
  });
 });
+
+it('distinguishes MSHC nominal legacy body from registered ramp configuration without claiming installation',()=>{
+ const old=catalogModelAvailability('maruzen-mshc-30se'),next=catalogModelAvailability('maruzen-mshc30se-ramp-reference');
+ expect(old.label).toContain('汎用3D・本体D1000');expect(next.label).toContain('参考スロープ');
+ expect(next.detail).toContain('本体D1000');expect(next.detail).toContain('参考占有外形D1300');expect(next.detail).toContain('標準付属・固定・施工安全・動作は未確認');
+});

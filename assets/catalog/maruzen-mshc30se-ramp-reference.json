@@ -1,0 +1,334 @@
+{
+  "assetId": "maruzen-mshc30se-ramp-reference",
+  "revision": "0.1.2",
+  "manufacturer": "Maruzen",
+  "model": "MSHC-30SE",
+  "nameJa": "カートイン消毒保管庫 片面閉扉・図面スロープ設置例",
+  "dimensionsMm": {
+    "width": 1350,
+    "depth": 1300,
+    "height": 2000
+  },
+  "manufacturerBodyMm": {
+    "width": 1350,
+    "depth": 1000,
+    "height": 2000
+  },
+  "rampReference": {
+    "forwardProjectionMm": 300,
+    "widthMm": 1350,
+    "estimatedRiserMm": 25,
+    "status": "manufacturer drawing and exact SKU photo depict installed physical ramp, but standard inclusion, fixed/optional/removable condition, attachment and actual riser unknown. Illustrative reference only."
+  },
+  "sourceProduct": "https://www.maruzen-kitchen.co.jp/product/cleaning-all/disinfection-machine/item-shoudoku_060/",
+  "sourceDrawing": "https://www.maruzen-kitchen.co.jp/catalog/pdf/44501.pdf#page=14",
+  "sourceFacts": "Official single-sided two doors, body 1350x1000x2000, drawing front projection 300, optional CT30 1140x840x1580 excluded. Cord excluded. Side vents and two roof exhaust dampers photographed/depicted; exact pitches not dimensioned.",
+  "catalogContract": {
+    "legacyPresetId": "maruzen-mshc-30se",
+    "legacyPolicy": "keep existing nominal D1000 generic model and saved projects, no automatic conversion",
+    "newPresetId": "maruzen-mshc30se-ramp-reference",
+    "appIntegration": "runtime integrated; actual VM software WebGL and GLB export verified; not released",
+    "placementMode": "floor",
+    "topSupportAllowed": false,
+    "proposedShapeKey": "cart-in-disinfection-cabinet-ramp-reference",
+    "shapeKey": "cart-in-disinfection-cabinet-ramp-reference"
+  },
+  "fidelity": {
+    "appearance": "Independent static closed front, no cart, screen OFF, no original logos, photos, textures or diagrams reproduced; illustrative details not manufacturer certified."
+  },
+  "placementMode": "floor",
+  "qaTargets": {
+    "envelopeToleranceMm": 0.1,
+    "lodTriangles": {
+      "near": 12000,
+      "mid": 3000,
+      "far": 500
+    }
+  },
+  "coordinateSystem": {
+    "units": "1 GLB unit = 1 metre",
+    "anchor": "support-plane-centered",
+    "glbAxes": {
+      "right": "+X",
+      "up": "+Y",
+      "front": "+Z"
+    },
+    "blenderAxes": {
+      "right": "+X",
+      "up": "+Z",
+      "front": "-Y"
+    },
+    "fullBoundsGlbMm": {
+      "min": [
+        -675,
+        0,
+        -650
+      ],
+      "max": [
+        675,
+        2000,
+        650
+      ]
+    },
+    "manufacturerBodyBoundsGlbMm": {
+      "min": [
+        -675,
+        0,
+        -650
+      ],
+      "max": [
+        675,
+        2000,
+        350
+      ]
+    },
+    "rampBoundsGlbMm": {
+      "min": [
+        -675,
+        0,
+        350
+      ],
+      "max": [
+        675,
+        25,
+        650
+      ]
+    },
+    "runtimePlanFront": "local -Y after fixed 180deg yaw orientation correction"
+  },
+  "limitations": [
+    "No claim that 300mm illustrated ramp is fixed, standard supplied, optional, removable or mandatory. Model is the depicted ramp-installed reference configuration only.",
+    "Official manufacturer body D1000 distinguished from total depicted projection D1300; legacy nominal body retained separately.",
+    "No heat/disinfection operation, actual cabinet internals, cart, baskets, cable/piping, safety, load capacity, ramp ride-over, traction or construction certification.",
+    "Source photos and drawings consulted privately only; not in bundle."
+  ],
+  "catalogPresetId": "maruzen-mshc30se-ramp-reference",
+  "sourceArchive": "assets/pilots/maruzen-mshc30se-ramp-reference-v0.1.2-candidate.zip",
+  "sourceArchiveSha256": "256bc470afbd1e2c65228a8bc3a9f8cffc690fdd01e9dd9cb53c804a03f4976d",
+  "lods": [
+    {
+      "lod": "near",
+      "source": {
+        "minMm": [
+          -675.000011920929,
+          -649.9999761581421,
+          0.0
+        ],
+        "maxMm": [
+          675.000011920929,
+          649.9999761581421,
+          2000.0
+        ],
+        "envelopeMm": [
+          1350.000023841858,
+          1299.9999523162842,
+          2000.0
+        ],
+        "triangles": 3084,
+        "materials": 4
+      },
+      "glbRoundTrip": {
+        "minMm": [
+          -675.000011920929,
+          -649.9999761581421,
+          0.0
+        ],
+        "maxMm": [
+          675.000011920929,
+          649.9999761581421,
+          2000.0
+        ],
+        "envelopeMm": [
+          1350.000023841858,
+          1299.9999523162842,
+          2000.0
+        ],
+        "triangles": 3084,
+        "materials": 4
+      },
+      "glbBytes": 171272,
+      "glbSha256": "52bf4954b6e94289b2f4061c9781b0bf5c6761b3fdb5f115a6be55a03a30108e",
+      "blendSha256": "30ee62972c3d0aacf2af1f2de605cffe99112161d61832fbae1556b81f028ac1",
+      "drawPrimitives": 4,
+      "checks": {
+        "sourceEnvelope": true,
+        "roundTripEnvelope": true,
+        "roundTripAnchor": true,
+        "identityTransforms": true,
+        "triangleBudget": true,
+        "drawBudget": true,
+        "sizeBudget": true,
+        "materials": true,
+        "noExternalUri": true,
+        "assetExtras": true
+      },
+      "result": "PASS"
+    },
+    {
+      "lod": "mid",
+      "source": {
+        "minMm": [
+          -675.000011920929,
+          -649.9999761581421,
+          0.0
+        ],
+        "maxMm": [
+          675.000011920929,
+          649.9999761581421,
+          2000.0
+        ],
+        "envelopeMm": [
+          1350.000023841858,
+          1299.9999523162842,
+          2000.0
+        ],
+        "triangles": 1424,
+        "materials": 4
+      },
+      "glbRoundTrip": {
+        "minMm": [
+          -675.000011920929,
+          -649.9999761581421,
+          0.0
+        ],
+        "maxMm": [
+          675.000011920929,
+          649.9999761581421,
+          2000.0
+        ],
+        "envelopeMm": [
+          1350.000023841858,
+          1299.9999523162842,
+          2000.0
+        ],
+        "triangles": 1424,
+        "materials": 4
+      },
+      "glbBytes": 95028,
+      "glbSha256": "675d7c7169a51c9dc70284dfb76a663f7880ade694d57a8f2d84ee9401b9131f",
+      "blendSha256": null,
+      "drawPrimitives": 4,
+      "checks": {
+        "sourceEnvelope": true,
+        "roundTripEnvelope": true,
+        "roundTripAnchor": true,
+        "identityTransforms": true,
+        "triangleBudget": true,
+        "drawBudget": true,
+        "sizeBudget": true,
+        "materials": true,
+        "noExternalUri": true,
+        "assetExtras": true
+      },
+      "result": "PASS"
+    },
+    {
+      "lod": "far",
+      "source": {
+        "minMm": [
+          -675.000011920929,
+          -649.9999761581421,
+          0.0
+        ],
+        "maxMm": [
+          675.000011920929,
+          649.9999761581421,
+          2000.0
+        ],
+        "envelopeMm": [
+          1350.000023841858,
+          1299.9999523162842,
+          2000.0
+        ],
+        "triangles": 444,
+        "materials": 4
+      },
+      "glbRoundTrip": {
+        "minMm": [
+          -675.000011920929,
+          -649.9999761581421,
+          0.0
+        ],
+        "maxMm": [
+          675.000011920929,
+          649.9999761581421,
+          2000.0
+        ],
+        "envelopeMm": [
+          1350.000023841858,
+          1299.9999523162842,
+          2000.0
+        ],
+        "triangles": 444,
+        "materials": 4
+      },
+      "glbBytes": 34992,
+      "glbSha256": "5ca7e582a10c8381dcfee76ebea960cd3ce3b2ea6c5656cbdf69aaa42f1c08c3",
+      "blendSha256": null,
+      "drawPrimitives": 4,
+      "checks": {
+        "sourceEnvelope": true,
+        "roundTripEnvelope": true,
+        "roundTripAnchor": true,
+        "identityTransforms": true,
+        "triangleBudget": true,
+        "drawBudget": true,
+        "sizeBudget": true,
+        "materials": true,
+        "noExternalUri": true,
+        "assetExtras": true
+      },
+      "result": "PASS"
+    }
+  ],
+  "strictValidation": [
+    {
+      "lod": "near",
+      "sha256": "52bf4954b6e94289b2f4061c9781b0bf5c6761b3fdb5f115a6be55a03a30108e",
+      "triangles": 3084,
+      "draws": 4,
+      "modelPass": true,
+      "bundled": true
+    },
+    {
+      "lod": "mid",
+      "sha256": "675d7c7169a51c9dc70284dfb76a663f7880ade694d57a8f2d84ee9401b9131f",
+      "triangles": 1424,
+      "draws": 4,
+      "modelPass": true,
+      "bundled": false
+    },
+    {
+      "lod": "far",
+      "sha256": "5ca7e582a10c8381dcfee76ebea960cd3ce3b2ea6c5656cbdf69aaa42f1c08c3",
+      "triangles": 444,
+      "draws": 4,
+      "modelPass": true,
+      "bundled": true
+    }
+  ],
+  "runtimeEvidence": {
+    "status": "verified in actual software VM; hardware and production release unverified",
+    "snapshotSha256": "a201acbeac34da2628be2df4f1099f76adced3e93a37a64b7dd16fe023ee668e",
+    "uxPlan": "evidence/aaa-20261224-1335/mshc-catalog-plan-actual.zip",
+    "renderer": "evidence/aaa-20261224-1320/mshc-native-actual-compact.zip",
+    "nativeCounts": {
+      "isolated": 1,
+      "full": 12,
+      "invalid": 0
+    },
+    "rawAudit": "13/13 twice",
+    "documentEqual": true,
+    "fullFarBudget": {
+      "triangles": 4636,
+      "draws": 39,
+      "bytes": 342024
+    },
+    "targetFar": {
+      "triangles": 444,
+      "draws": 4,
+      "bytes": 34992
+    }
+  },
+  "release": "not released"
+}

@@ -1945,3 +1945,17 @@ it('renders exact checkout lane tower separate from canonical counter and preser
  expect(JSON.stringify(d)).toBe(before);
  const old=buildPlanSvg(floorplan({fixtures:[{...f,assetPresetId:'teraoka-webspeeza-sl',shapeKey:'pos-self-checkout'}],zones:[]}));expect(old).not.toContain('fixture-checkout-tower');expect(old).not.toContain('fixture-checkout-monitor-front');
 });
+
+it('uses a separate full MSHC drawing-example ramp reference without upgrading old D1000 cabinets or changing occupied footprint',()=>{
+ const f:Fixture={...fixture,id:'mshc-ramp',name:'MSHC-30SE',kind:'custom',shapeKey:'cart-in-disinfection-cabinet-ramp-reference' as Fixture['shapeKey'],assetPresetId:'maruzen-mshc30se-ramp-reference',placementMode:'floor',width:1.35,depth:1.3,height:2,x:1,y:1,rotation:30,phase:'new'};
+ const d=floorplan({fixtures:[f],zones:[]}),before=JSON.stringify(d),svg=buildPlanSvg(d);
+ const get=(name:string)=>svg.match(new RegExp(`<[^>]+data-role="${name}"[^>]*>`))?.[0]??'',n=(t:string,k:string)=>Number(t.match(new RegExp(` ${k}="([^"]+)"`))?.[1]),scale=Number(svg.match(/data-scale-svg-units-per-meter="([^"]+)"/)?.[1]);
+ const body=get('fixture-mshc-body'),ramp=get('fixture-mshc-ramp-reference'),front=get('fixture-mshc-body-front');
+ expect(n(body,'width')*1000/scale).toBeCloseTo(1350,4);expect(n(body,'height')*1000/scale).toBeCloseTo(1000,4);expect(n(ramp,'height')*1000/scale).toBeCloseTo(300,4);
+ expect(n(ramp,'y')+n(ramp,'height')).toBeCloseTo(n(body,'y'),8);expect(n(front,'y1')).toBe(n(body,'y'));expect(n(front,'x2')-n(front,'x1')).toBeCloseTo(n(body,'width'),8);
+ expect(ramp).toContain('data-reference-kind="installation-example-not-standard"');expect(ramp).toContain('data-reference-rise-status="estimated"');expect(ramp).toContain('stroke-dasharray="3 2"');
+ expect(svg).toMatch(/data-fixture-id="mshc-ramp"[^>]+data-registered-width-mm="1350" data-registered-depth-mm="1300"/);
+ expect(JSON.stringify(d)).toBe(before);
+ const old=buildPlanSvg(floorplan({fixtures:[{...f,assetPresetId:'maruzen-mshc-30se',shapeKey:'cabinet-solid',depth:1}],zones:[]}));expect(old).not.toContain('fixture-mshc-ramp-reference');expect(old).not.toContain('fixture-mshc-body');
+ const spoof=buildPlanSvg(floorplan({fixtures:[{...f,assetPresetId:'maruzen-mshc-30se'}],zones:[]}));expect(spoof).not.toContain('fixture-mshc-ramp-reference');
+});

@@ -77,6 +77,7 @@ export function inspectFixtureModelReference(fixture:Fixture,state:ModelState,co
   if(reference){
     if(rows.some(r=>r.editedMm===null||r.editedMm<=0)){dimensionStatus='unknown';dimensions='登録外形と編集寸法を照合できません';}
     else if(rows.every(r=>Math.abs(r.deltaMm!)<=1e-6)){dimensionStatus='exact';dimensions='登録外形と編集寸法が一致';}
+    else if(fixture.assetPresetId==='maruzen-mshc30se-ramp-reference'){dimensionStatus='mismatch';dimensions='寸法不一致・図面スロープ参考の厳密原寸条件外';}
     else if(rows.every(r=>Math.abs(r.deltaMm!)<=1+1e-9)){dimensionStatus='within-tolerance';dimensions='差あり・原寸表示の寸法許容範囲内（各軸1mm）';}
     else{dimensionStatus='mismatch';dimensions='寸法不一致・原寸表示の寸法条件外';}
   }
@@ -113,7 +114,9 @@ export function inspectFixtureModelReference(fixture:Fixture,state:ModelState,co
   const defaultChairShapeMatch=Boolean(defaultChairPreset&&defaultChairPreset.kind==='chair'
     &&fixture.kind===defaultChairPreset.kind&&fixture.manufacturer===defaultChairPreset.manufacturer
     &&fixture.model===defaultChairPreset.model&&fixture.shapeKey===undefined);
-  const shapeMatch=reference?Boolean(expectedShape&&fixture.shapeKey===expectedShape||defaultChairShapeMatch):true;
+  const mshcIdentityMatch=fixture.assetPresetId!=='maruzen-mshc30se-ramp-reference'
+    ||(fixture.kind==='custom'&&fixture.manufacturer==='マルゼン'&&fixture.model==='MSHC-30SE');
+  const shapeMatch=reference?Boolean(expectedShape&&fixture.shapeKey===expectedShape&&mshcIdentityMatch||defaultChairShapeMatch):true;
   let shape:string|null=null;
   let shapeStatus:FixtureModelReferenceStatus['shapeStatus']='none';
   if(fixture.assetPresetId==='fujitsu-as-x404r2'&&fixture.shapeKey==='aircon-wall'){
@@ -136,7 +139,8 @@ export function inspectFixtureModelReference(fixture:Fixture,state:ModelState,co
     :registrationStatus==='matched'?'原寸モデルの参照条件不一致'
     :'個別実寸モデルなし';
   const referenceName=reference?findAssetPreset(reference.presetId)?.model??reference.presetId:null;
-  const referenceNote=fixture.assetPresetId==='fujitsu-as-x404r2'?'本体公称奥行396mmと据付図D401mmは別寸法。5mm差や壁取付位置を自動補正しません。':null;
+  const referenceNote=fixture.assetPresetId==='fujitsu-as-x404r2'?'本体公称奥行396mmと据付図D401mmは別寸法。5mm差や壁取付位置を自動補正しません。'
+    :fixture.assetPresetId==='maruzen-mshc30se-ramp-reference'?'本体D1000と前出300mmの図面スロープ設置例を合算した参考D1300です。標準付属・固定・上り実寸・施工安全は未確認。':null;
   return {headline,registration,dimensions,rows,placement,shape,referenceNote,reference:reference&&referenceName?`${referenceName} / v${reference.revision} ${reference.lod}`:null,referenceConditionsMatch,dimensionStatus,registrationStatus,placementStatus:placementMatch?'matched':'unconfirmed',shapeStatus};
 }
 

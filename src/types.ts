@@ -370,6 +370,7 @@ export type FixtureShapeKey =
   | 'pos-checkout-lane-tower'
   | 'worktable-open'
   | 'cabinet-solid'
+  | 'cart-in-disinfection-cabinet-ramp-reference'
   | 'sink-single'
   | 'sink-multi'
   | 'stove-tabletop'

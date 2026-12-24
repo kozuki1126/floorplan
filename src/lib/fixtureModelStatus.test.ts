@@ -157,3 +157,19 @@ describe('profile-less exact SANDSBERG default shape reference only',()=>{
   }
  });
 });
+
+it('distinguishes MSHC exact registered installed-reference envelope and old body-only shape, with fail-closed identity',()=>{
+ const {f,state}=setup('maruzen-mshc30se-ramp-reference'),status=inspectFixtureModelReference(f,state)!;
+ expect(status).toMatchObject({referenceConditionsMatch:true,dimensionStatus:'exact',shapeStatus:'matched',placementStatus:'matched'});
+ expect(status.rows.map(r=>r.registeredMm)).toEqual([1350,1300,2000]);expect(status.referenceNote).toContain('本体D1000');
+ const changed=inspectFixtureModelReference({...f,depth:1.325},state)!;
+ expect(changed.dimensionStatus).toBe('mismatch');expect(changed.rows[1].deltaMm).toBe(25);expect(changed.referenceConditionsMatch).toBe(false);
+ const half=inspectFixtureModelReference({...f,depth:1.3005},state)!;
+ expect(half.dimensionStatus).toBe('mismatch');expect(half.rows[1].deltaMm).toBe(.5);expect(half.referenceConditionsMatch).toBe(false);
+ for(const fake of [{...f,shapeKey:'cabinet-solid' as const},{...f,kind:'register' as const},{...f,model:'other'}]){
+   expect(inspectFixtureModelReference(fake,state)?.shapeStatus).toBe('mismatch');expect(inspectFixtureModelReference(fake,state)?.referenceConditionsMatch).toBe(false);
+ }
+ const old={...f,assetPresetId:'maruzen-mshc-30se',shapeKey:'cabinet-solid' as const,depth:1,fixtureTypeId:undefined};
+ const legacy=inspectFixtureModelReference(old,{...state,fixtureTypes:[],assets:[]})!;
+ expect(legacy.registrationStatus).toBe('none');expect(legacy.referenceConditionsMatch).toBe(false);
+});

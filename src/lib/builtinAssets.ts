@@ -1,3 +1,5 @@
+import mshcRampNearUrl from '../assets/builtin/maruzen-mshc30se-ramp-reference-v0.1.2-near.glb?inline';
+import mshcRampFarUrl from '../assets/builtin/maruzen-mshc30se-ramp-reference-v0.1.2-far.glb?inline';
 import webSpeezaNearUrl from '../assets/builtin/teraoka-webspeeza-sl-s-v0.1.2-near.glb?inline';
 import webSpeezaFarUrl from '../assets/builtin/teraoka-webspeeza-sl-s-v0.1.2-far.glb?inline';
 import nocriaNearUrl from '../assets/builtin/fujitsu-asx404r2w-v0.1.2-near.glb?inline';
@@ -131,6 +133,8 @@ function record(presetId:string,lod:VerifiedNativeAsset['lod'],name:string,url:s
   };
 }
 const records=Object.freeze([
+  record('maruzen-mshc30se-ramp-reference','near','MSHC-30SE（組込・閉扉・図面スロープ参考）',mshcRampNearUrl,'0.1.2'),
+  record('maruzen-mshc30se-ramp-reference','far','MSHC-30SE（組込・軽量・図面スロープ参考）',mshcRampFarUrl,'0.1.2'),
   record('teraoka-webspeeza-sl-s','near','WebSpeezaSL-S（組込・1人制・画面OFF）',webSpeezaNearUrl,'0.1.2'),
   record('teraoka-webspeeza-sl-s','far','WebSpeezaSL-S（組込・軽量・画面OFF）',webSpeezaFarUrl,'0.1.2'),
   record('fujitsu-as-x404r2','near','AS-X404R2W（組込・壁付閉状態）',nocriaNearUrl,'0.1.2'),

@@ -4,6 +4,7 @@ import { orderedPlanFixtures } from './fixturePlanPaintOrder';
 import { lateralShowcasePlanMarks } from './lateralShowcasePlanSymbol';
 import { nocriaWallPlanMarks } from './nocriaWallPlanSymbol';
 import { checkoutLanePlanMarks } from './checkoutLanePlanSymbol';
+import { mshcRampPlanMarks } from './mshcRampPlanSymbol';
 import { ceilingPanelHostElevation, isCeilingPanelFixture } from './fixturePlacement';
 import { isTableOnlyFixture } from '../data/fixtures';
 import { OBSTACLE_KINDS } from '../data/obstacles';
@@ -803,6 +804,10 @@ function fixtureSymbolSvg(fixture: Fixture, sx: (m: number) => number, sy: (m: n
       );
     }
     return [...tableParts, close];
+  }
+  if (String(symbol) === 'cart-in-disinfection-cabinet-ramp-reference' && fixture.assetPresetId === 'maruzen-mshc30se-ramp-reference') {
+    const {body,ramp,bodyFront}=mshcRampPlanMarks(cx,cy,width,depth);
+    return [open,`<rect data-role="fixture-mshc-body" data-reference-depth-mm="1000" data-reference-local="proportional-static-schematic" x="${body.x}" y="${body.y}" width="${body.width}" height="${body.height}"/>`,`<rect data-role="fixture-mshc-ramp-reference" data-reference-depth-mm="300" data-reference-kind="installation-example-not-standard" data-reference-rise-mm="25" data-reference-rise-status="estimated" data-reference-local="proportional-static-schematic" x="${ramp.x}" y="${ramp.y}" width="${ramp.width}" height="${ramp.height}" fill="#e9dfc5" fill-opacity="0.35" stroke-dasharray="3 2"/>`,`<line data-role="fixture-mshc-body-front" x1="${bodyFront.x1}" y1="${bodyFront.y1}" x2="${bodyFront.x2}" y2="${bodyFront.y2}"/>`,close];
   }
   if (fixture.kind === 'counter' || symbol === 'worktable-open' || symbol === 'cabinet-solid') {
     return [open, `<rect x="${x + inset}" y="${y + inset}" width="${Math.max(1, width - inset * 2)}" height="${Math.max(1, depth - inset * 2)}"/>`, `<line x1="${cx}" y1="${y + inset}" x2="${cx}" y2="${y + depth - inset}"/>`, close];

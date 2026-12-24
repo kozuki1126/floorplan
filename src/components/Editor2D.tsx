@@ -4,6 +4,7 @@ import { orderedPlanFixtures } from '../lib/fixturePlanPaintOrder';
 import { lateralShowcasePlanMarks } from '../lib/lateralShowcasePlanSymbol';
 import { nocriaWallPlanMarks } from '../lib/nocriaWallPlanSymbol';
 import { checkoutLanePlanMarks } from '../lib/checkoutLanePlanSymbol';
+import { mshcRampPlanMarks } from '../lib/mshcRampPlanSymbol';
 import { fixtureBehindExpandedWallHit } from '../lib/wallFixtureHit';
 export { orderedPlanFixtures } from '../lib/fixturePlanPaintOrder';
 import { forwardRef, useCallback, useEffect, useId, useImperativeHandle, useMemo, useRef, useState } from 'react';
@@ -4094,6 +4095,15 @@ function FixturePlanSymbol({ fixture, scale }: { fixture: Fixture; scale: number
       <line x1={cx} y1={y + inset} x2={cx} y2={y + depth - inset} />
       <line x1={cx - 2 / scale} y1={cy} x2={cx - 2 / scale} y2={y + depth * 0.75} />
       <line x1={cx + 2 / scale} y1={cy} x2={cx + 2 / scale} y2={y + depth * 0.75} />
+    </g>;
+  }
+
+  if (symbol==='cart-in-disinfection-cabinet-ramp-reference'&&fixture.assetPresetId==='maruzen-mshc30se-ramp-reference') {
+    const {body,ramp,bodyFront}=mshcRampPlanMarks(cx,cy,width,depth);
+    return <g pointerEvents="none" aria-hidden="true" opacity={0.85} {...shared}>
+      <rect data-role="fixture-mshc-body" data-reference-depth-mm="1000" data-reference-local="proportional-static-schematic" {...body}/>
+      <rect data-role="fixture-mshc-ramp-reference" data-reference-depth-mm="300" data-reference-kind="installation-example-not-standard" data-reference-rise-mm="25" data-reference-rise-status="estimated" data-reference-local="proportional-static-schematic" {...ramp} fill="#e9dfc5" fillOpacity={.35} strokeDasharray={`${3/scale} ${2/scale}`}/>
+      <line data-role="fixture-mshc-body-front" {...bodyFront}/>
     </g>;
   }
 

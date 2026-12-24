@@ -20,7 +20,7 @@ import type {
   ZoneKind,
 } from '../types';
 import { formatArea, zoneArea, fixturePolygon } from '../lib/geometry';
-import { FLOOR_WALL_GAPS_MM, CEILING_PANEL_PRESET_ID, VISUAL_ONLY_RICE_CART_PRESET_ID, isVisualOnlyRiceCart, VISUAL_ONLY_HANDWASH_PRESET_ID, isVisualOnlyHandwashStand, VISUAL_ONLY_WASTEBIN_PRESET_ID, isVisualOnlyWastebin, VISUAL_ONLY_TEA_DISPENSER_PRESET_ID, isVisualOnlyTeaDispenser, isVisualOnlyKnifeCabinet, isVisualOnlyDishDispenser, isVisualOnlyXCart, isVisualOnlyUmbrellaStand, isVisualOnlyGuidePole, isVisualOnlySign, isVisualOnlyBakeryCart, isVisualOnlySupportChair, isVisualOnlyThreeSeatBench, isVisualOnlyShoppingCart, isVisualOnlyFoldedBasket, isVisualOnlyGarmentRack, isVisualOnlyFittingRoom, isVisualOnlyShoeMirrorStool, isVisualOnlyDigitalAFrame, isVisualOnlyDoubleBowlSink, doubleBowlSinkNominal, measureDoubleBowlSinkReferencePoints, measureFixtureFrontProjection, measureFixtureLongitudinalEndClearance, parseFloorWallGapMm, measureFixtureAuthoredEnvelope, COLD_WORKTABLE_PRESET_ID, isColdWorktableFixture, fixtureSupportPlane, ceilingPanelHostElevation, isCeilingPanelFixture, measureFloorFixturePair, canMeasureFloorFixtureWall, measureFloorFixtureWall, measureSurfaceFixtureSupport, measureSurfaceSiblingSpacing, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, planPreciseSurfaceFixtureInPlaceRotation, planSurfaceFixtureLocalNudge, SURFACE_ROTATION_ANGLES, SURFACE_ALIGN_GAPS_MM, type SurfaceAlignMode, type SurfaceDuplicateSide, isFloorFixtureAlignmentReference, type FloorFixtureReferenceDatum, canPreciselyNudgeFixture, fixturePlacementBaseElevation, fixturePlacementMode, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable } from '../lib/fixturePlacement';
+import { FLOOR_WALL_GAPS_MM, CEILING_PANEL_PRESET_ID, VISUAL_ONLY_RICE_CART_PRESET_ID, isVisualOnlyRiceCart, VISUAL_ONLY_HANDWASH_PRESET_ID, isVisualOnlyHandwashStand, VISUAL_ONLY_WASTEBIN_PRESET_ID, isVisualOnlyWastebin, VISUAL_ONLY_TEA_DISPENSER_PRESET_ID, isVisualOnlyTeaDispenser, isVisualOnlyKnifeCabinet, isVisualOnlyDishDispenser, isVisualOnlyXCart, isVisualOnlyUmbrellaStand, isVisualOnlyGuidePole, isVisualOnlySign, isVisualOnlyBakeryCart, isVisualOnlySupportChair, isVisualOnlyThreeSeatBench, isVisualOnlyShoppingCart, isVisualOnlyFoldedBasket, isVisualOnlyGarmentRack, isVisualOnlyFittingRoom, isVisualOnlyShoeMirrorStool, isVisualOnlyDigitalAFrame, isVisualOnlyDoubleBowlSink, doubleBowlSinkNominal, isVisualOnlyMshcRamp, mshcRampNominal, VISUAL_ONLY_MSHC_RAMP_PRESET_ID, measureDoubleBowlSinkReferencePoints, measureFixtureFrontProjection, measureFixtureLongitudinalEndClearance, parseFloorWallGapMm, measureFixtureAuthoredEnvelope, COLD_WORKTABLE_PRESET_ID, isColdWorktableFixture, fixtureSupportPlane, ceilingPanelHostElevation, isCeilingPanelFixture, measureFloorFixturePair, canMeasureFloorFixtureWall, measureFloorFixtureWall, measureSurfaceFixtureSupport, measureSurfaceSiblingSpacing, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, planPreciseSurfaceFixtureInPlaceRotation, planSurfaceFixtureLocalNudge, SURFACE_ROTATION_ANGLES, SURFACE_ALIGN_GAPS_MM, type SurfaceAlignMode, type SurfaceDuplicateSide, isFloorFixtureAlignmentReference, type FloorFixtureReferenceDatum, canPreciselyNudgeFixture, fixturePlacementBaseElevation, fixturePlacementMode, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable } from '../lib/fixturePlacement';
 import { createZoneShapePreset2D, type ZoneShapePreset2D } from '../lib/zoneShapePresets2D';
 import { LengthInput } from './LengthInput';
 import { formatLengthInput, type LengthInputUnit } from '../lib/units';
@@ -108,12 +108,14 @@ export function catalogModelAvailability(presetId: string): { label: string; det
   const preset = findAssetPreset(presetId);
   const native = catalogNativeManifest(preset);
   if (!preset || !native) {
+    if(presetId==='maruzen-mshc-30se')return {label:'汎用3D・本体D1000',detail:'従来の本体のみ寸法参照。図面スロープ設置例D1300とは別で、旧配置を変更しません。'};
     if(presetId===VISUAL_ONLY_TEA_DISPENSER_PRESET_ID)return {label:'汎用3D・載置先対象外',detail:'給茶機は卓上に設置する外観寸法参照。機器上面は載置支持面になりません。'};
     if(presetId===VISUAL_ONLY_WASTEBIN_PRESET_ID)return {label:'汎用3D・支持対象外',detail:'ごみ箱外形の寸法参照。双方向投入口を含む全高は載置面ではありません。'};
     if(presetId===VISUAL_ONLY_HANDWASH_PRESET_ID)return {label:'汎用3D・支持対象外',detail:'手洗台の外形寸法参照。ボウル上端850mm・背板上端1250mmで、載置用の天板ではありません。'};
     if(presetId===VISUAL_ONLY_RICE_CART_PRESET_ID)return {label:'汎用3D・支持対象外',detail:'台車外形の寸法参照。荷台面H100mmと全高150mmは異なります。載置面として使用できません。'};
     return { label: '汎用3D・寸法参照', detail: '個別の実寸3Dモデルは内蔵されていません。寸法プリセットと汎用形状を使用します。' };
   }
+  if(presetId===VISUAL_ONLY_MSHC_RAMP_PRESET_ID)return {label:'内蔵実寸3D・参考スロープ',detail:'本体D1000＋図面前出300mmを含む参考占有外形D1300。上り約25mmは独自近似。閉扉・消灯、床置専用・支持対象外。標準付属・固定・施工安全・動作は未確認。'};
   if(presetId===LATERAL_SHOWCASE_PRESET)return {label:'内蔵実寸3D・支持対象外',detail:'61-830-39-2の公称外形954×419×1800mm。ガラス棚4枚・閉扉の独自近似。載置支持、開閉、耐荷重・転倒防止・施工は未認証です。'};
   if(presetId===COLD_WORKTABLE_PRESET_ID)return {label:'内蔵実寸3D・天板支持',detail:'外形D626mm（取手込み）、天板D600mm・H800mmのみ載置可能。耐荷重・衛生・放熱・施工は未認証です。'};
   if(presetId===VISUAL_ONLY_TEA_DISPENSER_PRESET_ID)return {label:'内蔵実寸3D・要支持面',detail:'最低高840mmの卓上給茶機。自身に有効な支持面が必要であり、上面は他機器の載置先にしません。給排水・施工条件未認証。'};
@@ -811,6 +813,14 @@ export function Inspector({
             <strong>{fixtureSupportPlane(fixture)?'天板支持面（幾何確認）':'支持面未確認・載置対象外'}</strong>
             <span>全外形 1200×626×800 mm / 天板 1200×600 mm・H800 mm</span>
             <small className="hint">前面取手の出幅26mmを除外した天板だけを支持面とします。外寸が変更された場合は支持面を無効化します。耐荷重・衛生・放熱・施工条件は未認証です。</small>
+          </div>}
+          {isVisualOnlyMshcRamp(fixture)&&<div className="property-fields" role="status" aria-label="MSHC-30SEスロープ参考外形">
+            <strong>図面スロープ設置例（床置・載置支持対象外）</strong>
+            {fixture.assetPresetId===VISUAL_ONLY_MSHC_RAMP_PRESET_ID?<><span>登録参考占有外形 1350×1300×2000 mm</span>
+              <span>本体D1000＋前側300 mm／上り約25 mm（推定）</span>
+              {!mshcRampNominal(fixture)&&<strong className="model-reference-warning">原寸・設置条件の照合外。上記は登録参考値で、編集後の構成・寸法を保証しません。</strong>}
+            </>:<small className="hint">対応する型番登録を確認できません。参考寸法は表示しません。</small>}
+            <small className="hint">閉扉・消灯、カートなしの独自近似。スロープの標準付属・固定・別売可否、上り実寸、耐荷重・加熱消毒・車輪通過・施工安全は未確認です。</small>
           </div>}
           {isVisualOnlyDoubleBowlSink(fixture)&&<div className="property-fields" role="status" aria-label="二槽シンク支持面の確認">
             <strong>載置支持対象外（外観のみ）</strong>

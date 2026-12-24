@@ -8507,3 +8507,52 @@ it('authenticates WebSpeezaSL-S Far four opaque inert materials and Near source 
   disposeTree(imported);disposeTree(source);
  }
 });
+
+it('gates only exact MSHC ramp-installed reference; retains the distinct low front ramp and closed high-body proxy',()=>{
+ const project=createDefaultProject('retail'),preset='maruzen-mshc30se-ramp-reference';
+ const near=builtinAssetForPreset(preset,'near','0.1.2')!;
+ const fixture:Fixture={...createFixture('custom',1,1,'active'),id:'mshc',width:1.35,depth:1.3,height:2,placementMode:'floor',assetPresetId:preset,manufacturer:'マルゼン',model:'MSHC-30SE',shapeKey:'cart-in-disinfection-cabinet-ramp-reference'};
+ const type:FixtureTypeDefinition={id:'mshc-type',name:'MSHC-30SE ramp reference',assetModelId:near.id,width:1.35,depth:1.3,height:2,frontClearance:0,sideClearance:0,utilities:[]};
+ const linked={...fixture,fixtureTypeId:type.id};
+ expect(fastBuiltinFixtureImportRequests([linked],[type],[near],'active')).toHaveLength(1);
+ for(const changed of [{...linked,assetPresetId:'maruzen-mshc-30se'},{...linked,shapeKey:'cabinet-solid' as const},{...linked,kind:'register' as const},{...linked,manufacturer:'other'},{...linked,model:'other'},{...linked,width:1.3505},{...linked,width:1.3},{...linked,depth:1},{...linked,height:1.9},{...linked,placementMode:'surface' as const},{...linked,supportFixtureId:'stale'},{...linked,hostWallId:'stale'},{...linked,phase:'demolish' as const},{...linked,levelId:'other'}])expect(fastBuiltinFixtureImportRequests([changed],[type],[near],'active')).toEqual([]);
+ const batch=createFastFixtureBatch([fixture],project),mesh=batch.getObjectByName('Fixture_FastBatch_Bodies_cart-in-disinfection-cabinet-ramp-reference') as THREE.InstancedMesh;
+ expect(mesh.count).toBe(1);for(let i=0;i<3;i++){expect(mesh.geometry.boundingBox!.min.getComponent(i)).toBeCloseTo(-.5,6);expect(mesh.geometry.boundingBox!.max.getComponent(i)).toBeCloseTo(.5,6);}
+ const local=new THREE.Mesh(mesh.geometry,new THREE.MeshBasicMaterial({side:THREE.DoubleSide}));local.updateMatrixWorld(true);
+ const top=(x:number,z:number)=>{const hit=new THREE.Raycaster(new THREE.Vector3(x/1350,1,z/1300),new THREE.Vector3(0,-1,0)).intersectObject(local)[0];return (hit.point.y+.5)*2000;};
+ for(const x of [-500,0,500])for(const [z,h] of [[-600,5],[-500,13],[-400,21]])expect(top(x,z)).toBeCloseTo(h,2);
+ for(const x of [-300,0,300])for(const z of [-300,0,500])expect(top(x,z)).toBeCloseTo(1920,2);
+ const front=new THREE.Raycaster(new THREE.Vector3(300/1350,900/2000-.5,-1),new THREE.Vector3(0,0,1)).intersectObject(local)[0];
+ expect(front.point.z*1300).toBeCloseTo(-349,2);
+ local.material.dispose();disposeTree(batch);
+ const nominal=createFastFixtureBatch([{...fixture,id:'legacy',assetPresetId:'maruzen-mshc-30se',shapeKey:'cabinet-solid',depth:1}],project);
+ expect(nominal.getObjectByName('Fixture_FastBatch_Bodies_cart-in-disinfection-cabinet-ramp-reference')).toBeUndefined();disposeTree(nominal);
+});
+
+it('authenticates MSHC ramp exact LODs, inert materials and native full envelope; never upgrades old nominal cabinet',async()=>{
+ const project=createDefaultProject('retail'),preset='maruzen-mshc30se-ramp-reference';
+ const near=builtinAssetForPreset(preset,'near','0.1.2')!;
+ const fixture:Fixture={...createFixture('custom',1,1,'active'),id:'mshc',width:1.35,depth:1.3,height:2,placementMode:'floor',rotation:180,assetPresetId:preset,manufacturer:'マルゼン',model:'MSHC-30SE',shapeKey:'cart-in-disinfection-cabinet-ramp-reference'};
+ const type:FixtureTypeDefinition={id:'mshc-type',name:'MSHC-30SE ramp reference',assetModelId:near.id,width:1.35,depth:1.3,height:2,frontClearance:0,sideClearance:0,utilities:[]};
+ const levels:Level[]=[{id:'active',name:'Active',elevation:0,height:3.2,locked:false}];
+ for(const [lod,triangles,bytes,sha] of [['far',444,34992,'5ca7e582a10c8381dcfee76ebea960cd3ce3b2ea6c5656cbdf69aaa42f1c08c3'],['near',3084,171272,'52bf4954b6e94289b2f4061c9781b0bf5c6761b3fdb5f115a6be55a03a30108e']] as const){
+  const asset=builtinAssetForPreset(preset,lod,'0.1.2')!,buffer=await(await getBuiltinAssetBlob(asset.storageKey))!.arrayBuffer();
+  expect(buffer.byteLength).toBe(bytes);expect((await authenticateVerifiedNativeAsset(buffer))?.sha256).toBe(sha);
+  const source=await parseImportedGltfBuffer(buffer);
+  for(const changed of [{...fixture,assetPresetId:'maruzen-mshc-30se'},{...fixture,shapeKey:'cabinet-solid' as const},{...fixture,kind:'register' as const},{...fixture,manufacturer:'other'},{...fixture,model:'other'},{...fixture,phase:'demolish' as const},{...fixture,supportFixtureId:'stale'},{...fixture,hostWallId:'stale'},{...fixture,levelId:'missing'}])expect(()=>createImportedFixtureRoot(source,changed,type,asset,project,levels,[changed],[])).toThrow('専用の床置什器');
+  expect(()=>createImportedFixtureRoot(source,{...fixture,depth:1},type,asset,project,levels,[fixture],[])).toThrow('配置寸法');
+  const imported=createImportedFixtureRoot(source,fixture,type,asset,project,levels,[fixture],[]);
+  expect(imported.userData).toMatchObject({importedAssetWorldBaseElevationMm:0,importedAssetUniformScaleMicrounits:1000000,importedAssetRenderedTriangleCount:triangles,importedAssetFittedSizeMm:{width:1350,height:2000,depth:1300}});
+  const meshes:THREE.Mesh[]=[];imported.traverse(o=>{if(o instanceof THREE.Mesh)meshes.push(o);});expect(meshes).toHaveLength(4);
+  const before=meshes.map(m=>({geometry:m.geometry,normal:m.geometry.getAttribute('normal'),material:m.material as THREE.MeshStandardMaterial}));
+  for(const {geometry,material}of before){expect(geometry.getAttribute('color')).toBeUndefined();expect(material).toBeInstanceOf(THREE.MeshStandardMaterial);expect(material.transparent).toBe(false);expect(material.emissive.getHex()).toBe(0);}
+  if(lod==='far'){
+   const screen=meshes.find(m=>(m.material as THREE.Material).name.startsWith('Charcoal'))!,mat=screen.material as THREE.MeshStandardMaterial;
+   mat.emissive.setRGB(.1,.1,.1);expect(()=>prepareFastBuiltinPreview(imported)).toThrow('MSHC ramp exact nonemissive material');mat.emissive.setRGB(0,0,0);
+   prepareFastBuiltinPreview(imported);
+   expect(imported.userData).toMatchObject({fastBuiltinBytes:bytes,fastBuiltinDraws:4,fastBuiltinRenderTriangles:444,fastBuiltinTransparentMeshes:0});
+   for(const [i,m]of meshes.entries()){expect(m.geometry).toBe(before[i].geometry);expect(m.geometry.getAttribute('normal')).toBe(before[i].normal);expect(m.material).toBeInstanceOf(THREE.MeshLambertMaterial);expect((m.material as THREE.MeshLambertMaterial).emissive.getHex()).toBe(0);}
+  }
+  disposeTree(imported);disposeTree(source);
+ }
+});

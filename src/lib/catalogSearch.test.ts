@@ -71,3 +71,10 @@ describe('read-only catalog search and availability facets',()=>{
   }
  });
 });
+
+it('keeps MSHC body-only and installed-reference catalog candidates separate',()=>{
+ const all=searchCatalog(index,'MSHC-30SE','kitchen','all');
+ expect(all.results.map(e=>e.preset.id)).toEqual(['maruzen-mshc30se-ramp-reference','maruzen-mshc-30se']);
+ expect(searchCatalog(index,'MSHC-30SE','kitchen','builtin').results.map(e=>e.preset.id)).toEqual(['maruzen-mshc30se-ramp-reference']);
+ expect(searchCatalog(index,'MSHC-30SE','kitchen','generic').results.map(e=>e.preset.id)).toEqual(['maruzen-mshc-30se']);
+});

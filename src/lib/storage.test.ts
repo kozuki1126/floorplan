@@ -865,3 +865,16 @@ it('round-trips explicit WebSpeezaSL-S separately from authored legacy S/W, with
  expect(wrong.fixtures[0].supportFixtureId).toBeUndefined();
  expect(wrong.fixtures[0]).toMatchObject({shapeKey:f.shapeKey,placementMode:'surface',x:f.x,y:f.y,width:f.width,depth:f.depth});
 });
+
+it('MSHC existing D1000 body remains separate from new installed ramp-reference D1300, and false support clears without relocating',()=>{
+ const fixture={...createFixture('custom',2,2),id:'mshc',assetPresetId:'maruzen-mshc30se-ramp-reference',shapeKey:'cart-in-disinfection-cabinet-ramp-reference' as const,placementMode:'floor' as const,width:1.35,depth:1.3,height:2,x:1.523,y:2.791,rotation:30,manufacturer:'マルゼン',model:'MSHC-30SE'};
+ const old={...fixture,id:'legacy-mshc',assetPresetId:'maruzen-mshc-30se',shapeKey:'cabinet-solid' as const,depth:1,x:4,y:3};
+ const support={...createFixture('counter',2,2),id:'support',width:4,depth:4,height:.8,x:0,y:0};
+ const doc=makeDocument(createDefaultProject('retail'),[],[fixture,old,support],[]);
+ const restored=parseDocument(JSON.stringify(doc))!;
+ expect(restored.fixtures[0]).toMatchObject({assetPresetId:fixture.assetPresetId,shapeKey:fixture.shapeKey,width:1.35,depth:1.3,height:2,x:1.523,y:2.791,rotation:30,placementMode:'floor'});
+ expect(restored.fixtures[1]).toMatchObject({assetPresetId:old.assetPresetId,shapeKey:old.shapeKey,depth:1,x:old.x,y:old.y});
+ const wrong=parseDocument(JSON.stringify({...doc,fixtures:[{...fixture,placementMode:'surface',supportFixtureId:support.id},old,support]}))!;
+ expect(wrong.fixtures[0].supportFixtureId).toBeUndefined();
+ expect(wrong.fixtures[0]).toMatchObject({shapeKey:fixture.shapeKey,placementMode:'surface',x:fixture.x,y:fixture.y,width:fixture.width,depth:fixture.depth,rotation:30});
+});
