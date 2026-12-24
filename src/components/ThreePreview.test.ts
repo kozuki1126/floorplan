@@ -2718,6 +2718,38 @@ describe('ThreePreview production LOD', () => {
     local.material.dispose();disposeTree(batch);
   });
 
+  it('gates the exact tabletop MEG-066 envelope on a grounded containing support and depicts the actual open cooking layout',()=>{
+    const project=createDefaultProject('restaurant');
+    const support:Fixture={...createFixture('table4',.5,.5,'active'),id:'worktop',x:.5,y:.5,width:1.2,depth:.8,height:.85,placementMode:'floor',rotation:0};
+    const fixture:Fixture={...createFixture('custom',.8,.585,'active'),id:'griddle',x:.8,y:.585,width:.6,depth:.63,height:.4,placementMode:'surface',rotation:0,supportFixtureId:support.id,assetPresetId:'maruzen-meg066',shapeKey:'electric-griddle-countertop'};
+    const near=builtinAssetForPreset('maruzen-meg066')!;
+    const type:FixtureTypeDefinition={id:'griddle-type',name:'MEG-066',assetModelId:near.id,width:.6,depth:.63,height:.4,frontClearance:0,sideClearance:0,utilities:[]};
+    const linked={...fixture,fixtureTypeId:type.id};
+    const valid=fastBuiltinFixtureImportRequests([support,linked],[type],[near],'active');expect(valid).toHaveLength(1);expect(valid[0].fixture.id).toBe(linked.id);
+    for(const [host,child] of [
+      [support,{...linked,supportFixtureId:undefined}],
+      [support,{...linked,placementMode:'floor' as const}],
+      [{...support,levelId:'other'},linked],
+      [{...support,depth:.6},linked],
+      [support,{...linked,x:1.25}],
+      [support,{...linked,width:.62}],
+      [support,{...linked,shapeKey:'fryer-counter' as const}],
+    ] as const)expect(fastBuiltinFixtureImportRequests([host,child],[type],[near],'active')).toEqual([]);
+    const batch=createFastFixtureBatch([support,fixture],project);
+    const mesh=batch.getObjectByName('Fixture_FastBatch_Bodies_electric-griddle-countertop') as THREE.InstancedMesh;
+    expect(mesh.count).toBe(1);
+    for(let i=0;i<3;i++){expect(mesh.geometry.boundingBox!.min.getComponent(i)).toBeCloseTo(-.5,6);expect(mesh.geometry.boundingBox!.max.getComponent(i)).toBeCloseTo(.5,6);}
+    const local=new THREE.Mesh(mesh.geometry,new THREE.MeshBasicMaterial({side:THREE.DoubleSide}));local.updateMatrixWorld(true);
+    const ray=(x:number,z:number)=>new THREE.Raycaster(new THREE.Vector3(x,1,z),new THREE.Vector3(0,-1,0)).intersectObject(local)[0];
+    expect(ray(0,55/630).point.y).toBeCloseTo(.25,6);
+    expect(ray(0,-225/630).point.y).toBeLessThan(.25);
+    expect(ray(0,290/630).point.y).toBeCloseTo(.5,6);
+    const colors=mesh.geometry.getAttribute('color');expect(Array.from({length:colors.count},(_,i)=>colors.getX(i)-colors.getY(i)).some(x=>x>.2)).toBe(true);
+    local.material.dispose();disposeTree(batch);
+    const invalid=createFastFixtureBatch([support,{...fixture,supportFixtureId:undefined}],project);
+    expect(invalid.getObjectByName('Fixture_FastBatch_Bodies_electric-griddle-countertop')).toBeUndefined();disposeTree(invalid);
+  });
+
   it('admits exact BS2-126N and keeps two recessed open wells without a false countertop',()=>{
     const project=createDefaultProject('restaurant');
     const fixture={...createFixture('custom',1,1,'active'),id:'twin-sink',width:1.2,depth:.6,height:.8,placementMode:'floor' as const,assetPresetId:'maruzen-bs2-126n',shapeKey:'sink-double-no-backguard' as const};
@@ -8189,6 +8221,41 @@ it('fits the authored fixture front for four rotations without clipping measured
    expect(inspectCameraBoundsFraming(camera,bounds).safeContainsBounds).toBe(true);
   }
  }
+});
+
+it('authenticates MEG-066 Far and preserves only its original nonemissive control RGB on valid support',async()=>{
+ const preset='maruzen-meg066',project=createDefaultProject('retail');
+ const asset=builtinAssetForPreset(preset,'far','0.1.2')!;
+ const near=builtinAssetForPreset(preset,'near','0.1.2')!;
+ const fixture:Fixture={...createFixture('custom',2,3,'active'),id:'meg',x:1.3,y:2.685,width:.6,depth:.63,height:.4,rotation:0,placementMode:'surface',supportFixtureId:'table',assetPresetId:preset,shapeKey:'electric-griddle-countertop'};
+ const support:Fixture={...createFixture('table4',1,2.6,'active'),id:'table',x:1,y:2.6,width:1.2,depth:.8,height:.85,rotation:0,placementMode:'floor'};
+ const type:FixtureTypeDefinition={id:'meg-type',name:'MEG-066',width:.6,depth:.63,height:.4,assetModelId:near.id,frontClearance:0,sideClearance:0,utilities:[]};
+ const levels:Level[]=[{id:'active',name:'Active',elevation:0,height:3.2,locked:false}];
+ const buffer=await (await getBuiltinAssetBlob(asset.storageKey))!.arrayBuffer();
+ expect(buffer.byteLength).toBe(33168);
+ const manifest=await authenticateVerifiedNativeAsset(buffer);expect(manifest?.sha256).toBe('837070e2b756eb5f100b6cb0180772341f2310727900cce84eb598f29065dcce');
+ const source=await parseImportedGltfBuffer(buffer);
+ const imported=createImportedFixtureRoot(source,fixture,type,asset,project,levels,[support,fixture],[]);
+ expect(imported.userData).toMatchObject({importedAssetUniformScaleMicrounits:1000000,importedAssetPlacementBaseElevationMm:850,importedAssetWorldBaseElevationMm:850,importedAssetFittedSizeMm:{width:600,height:400,depth:630}});
+ const meshes:THREE.Mesh[]=[];imported.traverse(obj=>{if(obj instanceof THREE.Mesh)meshes.push(obj);});expect(meshes).toHaveLength(4);
+ const colored=meshes.find(m=>m.geometry.getAttribute('color'))!;
+ const color=colored.geometry.getAttribute('color');expect(color.itemSize).toBe(3);expect(color.count).toBe(68);
+ const other=meshes.find(m=>m!==colored)!;
+ const name=colored.name;colored.name='arbitrary';expect(()=>prepareFastBuiltinPreview(imported)).toThrow('MEG control color');colored.name=name;
+ const old=color.getX(0);color.setX(0,1.1);expect(()=>prepareFastBuiltinPreview(imported)).toThrow('MEG invalid control RGB');color.setX(0,old);
+ other.geometry.setAttribute('color',new THREE.Float32BufferAttribute(new Float32Array(other.geometry.getAttribute('position').count*3),3));
+ expect(()=>prepareFastBuiltinPreview(imported)).toThrow('unexpected MEG color');other.geometry.deleteAttribute('color');
+ const before=meshes.map(m=>({geometry:m.geometry,normal:m.geometry.getAttribute('normal'),material:m.material}));
+ prepareFastBuiltinPreview(imported);
+ expect(imported.userData).toMatchObject({fastBuiltinBytes:33168,fastBuiltinDraws:4,fastBuiltinRenderTriangles:470});
+ for(const [i,m]of meshes.entries()){
+  expect(m.geometry).toBe(before[i].geometry);expect(m.geometry.getAttribute('normal')).toBe(before[i].normal);
+  expect(before[i].material).toBeInstanceOf(THREE.MeshStandardMaterial);expect(m.material).toBeInstanceOf(THREE.MeshLambertMaterial);
+  expect((m.material as THREE.MeshLambertMaterial).vertexColors).toBe(m===colored);
+ }
+ expect((colored.material as THREE.MeshLambertMaterial).emissive.getHex()).toBe(0);
+ expect(colored.geometry.getAttribute('color')).toBe(color);
+ disposeTree(imported);disposeTree(source);
 });
 
 it('authenticates BS2-126N focused near separately and preserves native geometry and normal attributes',async()=>{

@@ -766,6 +766,44 @@ body.resizing-workspace[data-workspace-resize-axis="columns"] * {
   min-width: 118px;
 }
 
+/* The generation label must retain a horizontal Japanese reading order.
+   A single column also avoids shrinking decorative icons in the 280px sidebar
+   and 275–300px touch drawers. Leave text wrapping available at extreme zoom. */
+.project-generation-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+}
+
+.project-generation-actions > button.primary,
+.project-generation-actions > button.secondary {
+  justify-content: flex-start;
+  min-width: 0;
+  min-height: 38px;
+  gap: 10px;
+  text-align: left;
+  line-height: 1.45;
+}
+
+.project-generation-actions > button > svg {
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+}
+
+.project-generation-actions > button > span {
+  min-width: 0;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+@media (max-width: 1280px) {
+  .project-generation-actions > button.primary,
+  .project-generation-actions > button.secondary {
+    min-height: 44px;
+  }
+}
+
 button.primary,
 button.secondary,
 .file-button.secondary {

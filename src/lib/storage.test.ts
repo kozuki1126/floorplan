@@ -814,3 +814,17 @@ describe('canonical v4 fixture heading round-trip',()=>{
   expect(invalid.fixtures[1].supportFixtureId).toBeUndefined();expect(invalid.fixtures[1]).toMatchObject({x:3.1,y:child.y,rotation:37.125});
  });
 });
+
+it('retains native MEG-066 envelope, shape, rotation and valid surface relationship through v4 save/import, dropping invalid references only',()=>{
+  const support={...createFixture('counter',2,2),id:'meg-support',width:.8,depth:.8,height:.85,x:1.6,y:1.6,rotation:37.125};
+  const g={...createFixture('custom',2,2),id:'meg-griddle',assetPresetId:'maruzen-meg066',shapeKey:'electric-griddle-countertop' as const,placementMode:'surface' as const,supportFixtureId:support.id,width:.6,depth:.63,height:.4,x:1.7,y:1.685,rotation:37.125};
+  const doc=makeDocument(createDefaultProject('retail'),[],[support,g],[]);
+  const valid=parseDocument(JSON.stringify(doc))!;
+  expect(valid.fixtures[1]).toMatchObject({assetPresetId:g.assetPresetId,shapeKey:g.shapeKey,placementMode:g.placementMode,supportFixtureId:support.id,width:.6,depth:.63,height:.4,x:g.x,y:g.y,rotation:37.125});
+  expect(parseDocument(JSON.stringify(valid))?.fixtures[1]).toEqual(valid.fixtures[1]);
+  const shallow=parseDocument(JSON.stringify({...doc,fixtures:[{...doc.fixtures[0],depth:.6,y:1.7},doc.fixtures[1]]}))!;
+  expect(shallow.fixtures[1].supportFixtureId).toBeUndefined();
+  expect(shallow.fixtures[1]).toMatchObject({assetPresetId:g.assetPresetId,shapeKey:g.shapeKey,placementMode:g.placementMode,width:.6,depth:.63,height:.4,x:g.x,y:g.y,rotation:37.125});
+  const floor=parseDocument(JSON.stringify({...doc,fixtures:[doc.fixtures[0],{...doc.fixtures[1],placementMode:'floor'}]}))!;
+  expect(floor.fixtures[1].supportFixtureId).toBeUndefined();expect(floor.fixtures[1]).toMatchObject({shapeKey:g.shapeKey,placementMode:'floor',x:g.x,y:g.y,width:.6,depth:.63,height:.4,rotation:37.125});
+});

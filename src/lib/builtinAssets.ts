@@ -1,3 +1,5 @@
+import griddleNearUrl from '../assets/builtin/maruzen-meg066-v0.1.2-near.glb?inline';
+import griddleFarUrl from '../assets/builtin/maruzen-meg066-v0.1.2-far.glb?inline';
 import twinSinkNearUrl from '../assets/builtin/maruzen-bs2-126n-v0.1.1-near.glb?inline';
 import twinSinkFarUrl from '../assets/builtin/maruzen-bs2-126n-v0.1.1-far.glb?inline';
 import digitalSignageNearUrl from '../assets/builtin/first-comabo-cm691-yellow-open-v0.1.2-near.glb?inline';
@@ -123,6 +125,8 @@ function record(presetId:string,lod:VerifiedNativeAsset['lod'],name:string,url:s
   };
 }
 const records=Object.freeze([
+  record('maruzen-meg066','near','MEG-066（組込・卓上固定・非作動）',griddleNearUrl,'0.1.2'),
+  record('maruzen-meg066','far','MEG-066（組込・軽量）',griddleFarUrl,'0.1.2'),
   record('maruzen-bs2-126n','near','BS2-126N（組込・二槽空槽）',twinSinkNearUrl,'0.1.1'),
   record('maruzen-bs2-126n','far','BS2-126N（組込・軽量）',twinSinkFarUrl,'0.1.1'),
   record('first-comabo-cm691-yellow-open','near','CM-691（組込・展開消灯）',digitalSignageNearUrl,'0.1.2'),

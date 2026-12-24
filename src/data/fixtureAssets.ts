@@ -33,6 +33,14 @@ export const ASSET_CATEGORY_ORDER: AssetCategory[] = ['pos', 'kitchen', 'refrige
 
 export const FIXTURE_ASSET_PRESETS: FixtureAssetPreset[] = [
   {
+    id: 'maruzen-meg066', category: 'kitchen',
+    label: 'MEG-066 卓上電気グリドル（前ガード込・背ガード込・非作動）',
+    manufacturer: 'マルゼン', model: 'MEG-066', kind: 'custom',
+    widthMm: 600, depthMm: 630, heightMm: 400, color: '#aeb5b7',
+    sourceUrl: 'https://www.maruzen-kitchen.co.jp/pdf/syouninzu/MEG-066.pdf',
+    sourceNote: 'メーカー承認図03237の公称本体600×600×300mm、前面保護棒30mm・背ガード100mmを含む固定外形600×630×400mm、電源コード除外。鉄板有効540×460mm・厚20mm、脚ピッチ496×497mm。適合する固定支持面の上のみ。製品自体は支持先対象外。独自近似。加熱・電源・排油・耐荷重・消防・施工未認証。',
+  },
+  {
     id: 'maruzen-bs2-126n', category: 'kitchen',
     label: 'BS2-126N 二槽シンク（バックガードなし・空槽）',
     manufacturer: 'マルゼン', model: 'BS2-126N', kind: 'custom',
@@ -1144,6 +1152,7 @@ export interface AssetRenderProfile {
 }
 
 const ASSET_RENDER_PROFILES: Record<string, AssetRenderProfile> = {
+  'maruzen-meg066': { shapeKey: 'electric-griddle-countertop', placementMode: 'surface' },
   'maruzen-bs2-126n': { shapeKey: 'sink-double-no-backguard', placementMode: 'floor' },
   'first-comabo-cm691-yellow-open': { shapeKey: 'signage-digital-a-frame-open', placementMode: 'floor' },
   'storeexpress-61-139-7-1-shoe-mirror-stool': { shapeKey: 'shoe-mirror-stool-dual-ended', placementMode: 'floor' },

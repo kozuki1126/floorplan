@@ -878,6 +878,17 @@ function fixtureSymbolSvg(fixture: Fixture, sx: (m: number) => number, sy: (m: n
   if (symbol === 'rice-cart-low') {
     return [open,`<rect data-role="fixture-rice-cart-deck" x="${x+width*.035}" y="${y+depth*.035}" width="${width*.93}" height="${depth*.93}" rx="${radius*.3}"/>`,`<path d="M ${x+width*.17} ${y+depth*.13} V ${y+depth*.055} H ${x+width*.83} V ${y+depth*.13}"/>`,close];
   }
+  if (symbol === 'electric-griddle-countertop') {
+    // Local -Y is the operator front. Fixed MEG envelope 600×630mm;
+    // normalized only as a schematic when registered geometry is edited.
+    const X=(mm:number)=>cx+width*mm/600, Y=(mm:number)=>cy+depth*mm/630;
+    return [open,
+      `<rect data-role="fixture-meg-plate" x="${X(-275)}" y="${Y(-180)}" width="${width*550/600}" height="${depth*470/630}"/>`,
+      `<line data-role="fixture-meg-guard" x1="${X(-275)}" y1="${Y(292.5)}" x2="${X(275)}" y2="${Y(292.5)}"/>`,
+      ...[-272.5,272.5].map(dx=>`<line data-role="fixture-meg-guard" x1="${X(dx)}" y1="${Y(-180)}" x2="${X(dx)}" y2="${Y(290)}"/>`),
+      `<rect data-role="fixture-meg-grease-opening" x="${X(-50)}" y="${Y(-254)}" width="${width*100/600}" height="${depth*68/630}"/>`,
+      ...[-171,171].map(dx=>`<ellipse data-role="fixture-meg-control" cx="${X(dx)}" cy="${Y(-299)}" rx="${width*14/600}" ry="${depth*9/630}"/>`),close];
+  }
   if (symbol === 'fryer-counter') {
     return [open, `<rect data-role="fixture-fryer-dry-well" x="${x+width*.10}" y="${y+depth*.08}" width="${width*.8}" height="${depth*.66}" rx="${radius*.3}"/>`,`<rect x="${x+width*.06}" y="${y+depth*.78}" width="${width*.88}" height="${depth*.17}"/>`,`<circle cx="${x+width*.25}" cy="${y+depth*.865}" r="${radius*.5}"/>`,close];
   }

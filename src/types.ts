@@ -394,6 +394,7 @@ export type FixtureShapeKey =
   | 'water-dispenser-counter'
   | 'digital-scale-counter'
   | 'fryer-counter'
+  | 'electric-griddle-countertop'
   | 'rice-cart-low'
   | 'dish-cupboard-closed'
   | 'combi-oven-closed'

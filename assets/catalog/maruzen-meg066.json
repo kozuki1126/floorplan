@@ -1,0 +1,95 @@
+{
+  "assetId": "maruzen-meg066",
+  "revision": "0.1.2",
+  "manufacturer": "Maruzen",
+  "model": "MEG-066",
+  "nameJa": "電気グリドル 卓上型",
+  "dimensionsMm": {
+    "width": 600,
+    "depth": 630,
+    "height": 400
+  },
+  "manufacturerNominalBodyMm": {
+    "width": 600,
+    "depth": 600,
+    "height": 300
+  },
+  "source": "https://www.maruzen-kitchen.co.jp/pdf/syouninzu/MEG-066.pdf",
+  "sourceProduct": "https://www.maruzen-kitchen.co.jp/product/warmer-all/griddle/item-meg_010/",
+  "sourceDrawing": {
+    "number": "03237",
+    "date": "2012-12",
+    "reference": "600×600×300 body, 100 back guard, 30 control guard protrusion; top plate effective 540×460, drawn 550×470, T20; foot pitch 496×497, underside 60; cord excluded from fixed geometry."
+  },
+  "geometryMm": {
+    "plateDrawnWidth": 550,
+    "plateDrawnDepth": 470,
+    "plateEffectiveWidth": 540,
+    "plateEffectiveDepth": 460,
+    "plateThickness": 20,
+    "backguardRise": 100,
+    "frontGuardProtrusion": 30,
+    "footPitchWidth": 496,
+    "footPitchDepth": 497
+  },
+  "fidelity": {
+    "appearance": "Independent static display proxy from official drawings; approximate knobs, switches, finishes and seams; no manufacturer texture or CAD reproduction. Manufacturer product photo confirms orange dial rings, metallic feet and two side rows of ventilation slots. Holes are visual enclosure recesses only. Collection pocket represented as shallow real visual recess with approximate internal bottom (no drainage certification); unpowered orange and red controls."
+  },
+  "placementMode": "surface",
+  "qaTargets": {
+    "envelopeToleranceMm": 0.1,
+    "lodTriangles": {
+      "near": 12000,
+      "mid": 3000,
+      "far": 500
+    }
+  },
+  "limitations": [
+    "No power cable geometry; actual electrical and installation conditions not guaranteed",
+    "No heating, drainage, power, grease or safety behavior",
+    "No app integration yet; use fixed physical envelope rather than confusing with manufacturer nominal body.",
+    "Both side rows are mirrored from the official right-side reference; exact hole spacing and left side not independently verified."
+  ],
+  "sourcePhoto": "https://www.maruzen-kitchen.co.jp/maruzen-cms/wp-content/uploads/2025/10/MEG-066.jpg",
+  "coordinateSystem": {
+    "units": "metres (1 GLB unit = 1 m)",
+    "glbAxes": {
+      "right": "+X",
+      "up": "+Y",
+      "front": "+Z",
+      "back": "-Z"
+    },
+    "blenderAxes": {
+      "right": "+X",
+      "up": "+Z",
+      "front": "-Y"
+    },
+    "glbOrigin": "full fixed envelope plan center, supporting level Y=0",
+    "fixedEnvelopeGlbMinMm": [
+      -300,
+      0,
+      -315
+    ],
+    "fixedEnvelopeGlbMaxMm": [
+      300,
+      400,
+      315
+    ],
+    "nominalBodyCenterGlbZMm": -15,
+    "footCentersGlbXmm": [
+      -248,
+      248
+    ],
+    "footCentersGlbZmm": [
+      -263.5,
+      233.5
+    ],
+    "supportSurface": "not declared; tabletop placement base only, no stackable top."
+  },
+  "materials": [
+    "Satin SUS430 sheet steel",
+    "Dark seasoned SS griddle plate",
+    "Dark phenolic controls",
+    "Unlit red status and orange dial markings (COLOR_0)"
+  ]
+}

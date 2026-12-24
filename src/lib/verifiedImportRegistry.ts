@@ -19,6 +19,7 @@ export interface VerifiedNativeAsset extends VerifiedImportManifest {
 const refrigerator = { presetId: 'hoshizaki-hr75bt3', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 750, depth: 650, height: 1910 }), placementMode: 'floor' as const };
 const stove = { presetId: 'maruzen-m822e', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 600, depth: 320, height: 164 }), placementMode: 'surface' as const };
 const showcase = { presetId: 'hoshizaki-ssb48dt', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 485, depth: 450, height: 1410 }), placementMode: 'floor' as const };
+const griddle = { presetId: 'maruzen-meg066', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 600, depth: 630, height: 400 }), placementMode: 'surface' as const };
 const twinSink = { presetId: 'maruzen-bs2-126n', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 1200, depth: 600, height: 800 }), placementMode: 'floor' as const };
 const digitalSignage = { presetId: 'first-comabo-cm691-yellow-open', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 330, depth: 380, height: 887 }), placementMode: 'floor' as const };
 const shoeMirrorStool = { presetId: 'storeexpress-61-139-7-1-shoe-mirror-stool', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 760, depth: 355, height: 400 }), placementMode: 'floor' as const };
@@ -68,6 +69,10 @@ const teraoka104 = { presetId: 'teraoka-web3800p-g3-customer104', revision: '0.1
 const panasonicLX = { presetId: 'panasonic-cslx903d2', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 799, depth: 385, height: 295 }), placementMode: 'wall' as const };
 const common = { fidelity: Object.freeze({ dimensions: 'manufacturer-listing-verified' }), coordinateSystem: Object.freeze({ anchor: 'support-plane-centered' }) };
 const VERIFIED_NATIVE_ASSETS: readonly VerifiedNativeAsset[] = Object.freeze([
+  // MEG-066 drawing 03237: W600 body D600 H300; fixed envelope includes forward 30mm guard and rear 100mm height. Cord excluded.
+  Object.freeze({ ...common, ...griddle, lod: 'near' as const, byteLength: 166876, sha256: 'a1a250981dd59090ececa89ea2aa987f872137fcd63764adb894ff3eacb42043' }),
+  Object.freeze({ ...common, ...griddle, lod: 'mid' as const, byteLength: 116216, sha256: 'f1775d104a5a1ca67420d2f38801a37aeb634fbf80099e9522654fd25995721f' }),
+  Object.freeze({ ...common, ...griddle, lod: 'far' as const, byteLength: 33168, sha256: '837070e2b756eb5f100b6cb0180772341f2310727900cce84eb598f29065dcce' }),
   // Independent three-seat bench original procedural wood texture; no load/capacity certification.
   // Authored v0.1.1 untextured far has identical geometric triangle positions; safe fast-view fallback only.
   Object.freeze({ ...common, ...twinSink, lod: 'near' as const, byteLength: 173480, sha256: '53d8110509d3d920663c99c653059435e277d8bb334e8db836542bd4794a1c4a' }),

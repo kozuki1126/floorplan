@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { FIXTURE_ASSET_PRESETS, resolveAssetRenderProfile } from './fixtureAssets';
+import { FIXTURE_ASSET_PRESETS, resolveAssetRenderProfile, createFixtureFromPreset } from './fixtureAssets';
 
 describe('explicit black SANDSBERG table variant',()=>{
   it('retains old generic preset separately and uses exact official table-only dimensions',()=>{
@@ -277,4 +277,16 @@ it('lists BS2-126N as a twin independent empty sink, not a worktable',()=>{
   expect([p.kind,p.widthMm,p.depthMm,p.heightMm]).toEqual(['custom',1200,600,800]);
   expect(p.sourceNote).toContain('各槽545×460×250mm');
   expect(resolveAssetRenderProfile(p.id)).toEqual({shapeKey:'sink-double-no-backguard',placementMode:'floor'});
+});
+
+it('distinguishes MEG-066 nominal case and fixed projection envelope; new fixtures require a surface',()=>{
+  const p=FIXTURE_ASSET_PRESETS.find(p=>p.id==='maruzen-meg066')!;
+  expect([p.kind,p.widthMm,p.depthMm,p.heightMm]).toEqual(['custom',600,630,400]);
+  expect(p.sourceNote).toContain('公称本体600×600×300mm');
+  expect(p.sourceNote).toContain('前面保護棒30mm・背ガード100mm');
+  expect(p.sourceNote).toContain('支持先対象外');
+  expect(resolveAssetRenderProfile(p.id)).toEqual({shapeKey:'electric-griddle-countertop',placementMode:'surface'});
+  const f=createFixtureFromPreset(p,1.5,2);
+  expect(f).toMatchObject({assetPresetId:p.id,shapeKey:'electric-griddle-countertop',placementMode:'surface',width:.6,depth:.63,height:.4,x:1.2,y:1.685});
+  expect(f.supportFixtureId).toBeUndefined();
 });

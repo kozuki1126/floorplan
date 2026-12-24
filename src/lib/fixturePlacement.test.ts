@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Fixture, Level, Opening, Wall } from '../types';
-import { applyFixturePatch, findSupportFixture, fixtureMountingHeight, fixturePlacementBaseElevation, isValidFixtureSupport, normalizeFixtureSupportGraph, hasValidWallFixtureHost, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureWallGap, planFloorFixtureReferenceAlignment, measureFloorFixturePair, hasValidCeilingPanelHost, ceilingPanelHostElevation, measureFloorFixtureWall, measureSurfaceFixtureSupport, planSurfaceFixtureEdgeAlignment, measureSurfaceSiblingSpacing, planSurfaceFixtureSideDuplicate, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, isSupportFixture, isVisualOnlyRiceCart, hasGroundedGeometricSupport, planSupportedFixtureRotationGesture, planSurfaceFixtureLocalNudge, fixtureSupportPlane, placeFixtureOnSupport, coldWorktableDeckOverlay, isVisualOnlyHandwashStand, isVisualOnlyWastebin, isVisualOnlyTeaDispenser, isVisualOnlyKnifeCabinet, isVisualOnlyDishDispenser, isVisualOnlyXCart, isVisualOnlyUmbrellaStand, isVisualOnlyGuidePole, isVisualOnlySign, isVisualOnlyBakeryCart, isVisualOnlySupportChair, isVisualOnlyThreeSeatBench, isVisualOnlyShoppingCart, isVisualOnlyFoldedBasket, isVisualOnlyGarmentRack, isVisualOnlyFittingRoom, isVisualOnlyShoeMirrorStool, isVisualOnlyDigitalAFrame, isVisualOnlyDoubleBowlSink, doubleBowlSinkNominal, measureDoubleBowlSinkReferencePoints, measureFixtureFrontProjection, measureFixtureLongitudinalEndClearance, parseFloorWallGapMm, measureFixtureAuthoredEnvelope } from './fixturePlacement';
+import { applyFixturePatch, findSupportFixture, fixtureMountingHeight, fixturePlacementBaseElevation, isValidFixtureSupport, normalizeFixtureSupportGraph, hasValidWallFixtureHost, normalizeFixtureWallHosts, planWallFixturePlacement, preciseFixtureNudge, planFloorFixtureWallGap, planFloorFixtureReferenceAlignment, measureFloorFixturePair, hasValidCeilingPanelHost, ceilingPanelHostElevation, measureFloorFixtureWall, measureSurfaceFixtureSupport, planSurfaceFixtureEdgeAlignment, measureSurfaceSiblingSpacing, planSurfaceFixtureSideDuplicate, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, isSupportFixture, isVisualOnlyRiceCart, hasGroundedGeometricSupport, planSupportedFixtureRotationGesture, planSurfaceFixtureLocalNudge, fixtureSupportPlane, placeFixtureOnSupport, coldWorktableDeckOverlay, isVisualOnlyHandwashStand, isVisualOnlyWastebin, isVisualOnlyTeaDispenser, isVisualOnlyKnifeCabinet, isVisualOnlyDishDispenser, isVisualOnlyXCart, isVisualOnlyUmbrellaStand, isVisualOnlyGuidePole, isVisualOnlySign, isVisualOnlyBakeryCart, isVisualOnlySupportChair, isVisualOnlyThreeSeatBench, isVisualOnlyShoppingCart, isVisualOnlyFoldedBasket, isVisualOnlyGarmentRack, isVisualOnlyFittingRoom, isVisualOnlyShoeMirrorStool, isVisualOnlyDigitalAFrame, isVisualOnlyDoubleBowlSink, isVisualOnlyElectricGriddle, doubleBowlSinkNominal, measureDoubleBowlSinkReferencePoints, measureFixtureFrontProjection, measureFixtureLongitudinalEndClearance, parseFloorWallGapMm, measureFixtureAuthoredEnvelope } from './fixturePlacement';
 
 function makeFixture(patch: Partial<Fixture> & Pick<Fixture, 'id'>): Fixture {
   const { id, ...rest } = patch;
@@ -857,4 +857,34 @@ it('projects BS2-126N model-reference points using the corrected 180-degree fron
 it('withholds sink reference coordinates for unsupported dimensions, posing or identity including nonfinite values',()=>{
  const sink=makeFixture({id:'sink',assetPresetId:'maruzen-bs2-126n',shapeKey:'sink-double-no-backguard' as Fixture['shapeKey'],width:1.2,depth:.6,height:.8,placementMode:'floor'});
  for(const f of [{...sink,assetPresetId:undefined},{...sink,width:1.201},{...sink,placementMode:'surface' as const},{...sink,hostWallId:'wall'},{...sink,supportFixtureId:'table'},{...sink,phase:'demolish' as const},{...sink,x:NaN},{...sink,y:Infinity},{...sink,rotation:Infinity},{...sink,height:undefined}])expect(measureDoubleBowlSinkReferencePoints(f)).toBeNull();
+});
+
+it('keeps MEG-066 at unchanged fixed envelope on a genuine same-level support only; no 600mm counter overhang fallback',()=>{
+  const support=makeFixture({id:'counter',kind:'counter',width:.8,depth:.8,height:.85,x:2,y:3,rotation:30});
+  const g=makeFixture({id:'griddle',assetPresetId:'maruzen-meg066',shapeKey:'electric-griddle-countertop',placementMode:'surface',width:.6,depth:.63,height:.4,x:2.1,y:3.085,rotation:30,supportFixtureId:support.id});
+  const original=JSON.stringify(g), good=[support,g];
+  expect(hasGroundedGeometricSupport(g,good)).toBe(true);
+  expect(measureSurfaceFixtureSupport(g,good)).toMatchObject({status:'grounded',bottomElevation:.85,containment:'inside'});
+  expect(measureFixtureAuthoredEnvelope(g,good,3)?.fl).toMatchObject({bottom:.85,top:1.25,reference:'surface'});
+  const shallow={...support,depth:.6,y:3.1};
+  const shallowGraph=[shallow,g];
+  expect(isValidFixtureSupport(shallowGraph,g,shallow)).toBe(false);
+  expect(placeFixtureOnSupport(g,shallow)).toEqual({supportFixtureId:undefined});
+  expect(measureSurfaceFixtureSupport(g,shallowGraph)).toMatchObject({status:'invalid',bottomElevation:null,containment:'overhang'});
+  expect(normalizeFixtureSupportGraph(shallowGraph)[1]).toEqual({...g,supportFixtureId:undefined});
+  for(const bad of [{...g,levelId:'other'}, {...g,phase:'demolish' as const}, {...g,placementMode:'floor' as const}]){
+    expect(isValidFixtureSupport([support,bad],bad,support)).toBe(false);
+    expect(hasGroundedGeometricSupport(bad,[support,bad])).toBe(false);
+    expect(measureFixtureAuthoredEnvelope(bad,[support,bad],3)?.fl).toBeNull();
+  }
+  expect(measureSurfaceFixtureSupport({...g,supportFixtureId:undefined},[support])).toMatchObject({status:'missing'});
+  expect(measureFixtureAuthoredEnvelope({...g,placementMode:'floor',supportFixtureId:undefined},[],3)?.fl).toBeNull();
+  // Neither a retained presetId nor shapeKey can be turned into a support by an authored generic counter kind.
+  const fakeLoad=makeFixture({id:'load',placementMode:'surface',supportFixtureId:g.id,width:.1,depth:.1,x:g.x,y:g.y});
+  for(const invalidParent of [{...g,kind:'counter' as const,shapeKey:'worktable-open' as const},{...g,kind:'counter' as const,assetPresetId:undefined}]){
+    expect(isVisualOnlyElectricGriddle(invalidParent)).toBe(true);expect(fixtureSupportPlane(invalidParent)).toBeNull();
+    expect(isValidFixtureSupport([invalidParent,fakeLoad],fakeLoad,invalidParent)).toBe(false);
+    expect(normalizeFixtureSupportGraph([invalidParent,fakeLoad])[1].supportFixtureId).toBeUndefined();
+  }
+  expect(JSON.stringify(g)).toBe(original);
 });

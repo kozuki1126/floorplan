@@ -1882,3 +1882,22 @@ it('projects the exact ceiling panel with the native full-cover gate, no false F
   // Short mark legend must keep the native title-block frame eligible.
   for(const svg of [valid,invalid])expect(splitOverallDimensionsForPdf(parseSvg(svg),true)?.vectorRects.some(r=>r.widthMm===378&&r.heightMm===36.6)).toBe(true);
 });
+
+it('draws the MEG reference plate, guards, grease opening and schematic controls inside the rotated envelope',()=>{
+  const griddle:Fixture={...fixture,id:'meg-plan',name:'MEG-066',kind:'custom',fixtureTypeId:undefined,assetPresetId:'maruzen-meg066',shapeKey:'electric-griddle-countertop',placementMode:'surface',width:.6,depth:.63,height:.4,x:1,y:2,rotation:30,phase:'new'};
+  const svg=buildPlanSvg(floorplan({zones:[],fixtures:[griddle]}));
+  const el=(role:string)=>[...svg.matchAll(new RegExp(`<[^>]+data-role="${role}"[^>]*>`, 'g'))].map(m=>m[0]);
+  const at=(tag:string,name:string)=>Number(tag.match(new RegExp(` ${name}="([^"]+)"`))?.[1]);
+  const scale=Number(svg.match(/data-scale-svg-units-per-meter="([^"]+)"/)?.[1]);
+  const plate=el('fixture-meg-plate')[0]!;expect(plate).toBeTruthy();
+  expect(at(plate,'width')/scale*1000).toBeCloseTo(550,4);expect(at(plate,'height')/scale*1000).toBeCloseTo(470,4);
+  const x=at(plate,'x'),y=at(plate,'y');
+  const cx=x+at(plate,'width')/2,cy=y+180/1000*scale;
+  const guard=el('fixture-meg-guard');expect(guard).toHaveLength(3);
+  expect((at(guard[0]!,'y1')-cy)/scale*1000).toBeCloseTo(292.5,4);
+  const grease=el('fixture-meg-grease-opening')[0]!;expect(at(grease,'width')/scale*1000).toBeCloseTo(100,4);expect(at(grease,'height')/scale*1000).toBeCloseTo(68,4);
+  const controls=el('fixture-meg-control');expect(controls).toHaveLength(2);
+  expect(controls.map(tag=>(at(tag,'cx')-cx)/scale*1000)).toEqual([expect.closeTo(-171,4),expect.closeTo(171,4)]);
+  expect(controls.every(tag=>at(tag,'cy')-at(tag,'ry')>=cy-.315*scale-1e-6)).toBe(true);
+  expect(svg).toMatch(/<polygon[^>]+data-fixture-id="meg-plan"[^>]+data-registered-width-mm="600" data-registered-depth-mm="630"/);
+});

@@ -212,6 +212,11 @@ export function measureFixtureLongitudinalEndClearance(source:Fixture,fixtures:r
 export const VISUAL_ONLY_DIGITAL_A_FRAME_PRESET_ID='first-comabo-cm691-yellow-open';
 export function isVisualOnlyDigitalAFrame(fixture:Fixture):boolean {return fixture.assetPresetId===VISUAL_ONLY_DIGITAL_A_FRAME_PRESET_ID||String(fixture.shapeKey)==='signage-digital-a-frame-open';}
 
+export const VISUAL_ONLY_ELECTRIC_GRIDDLE_PRESET_ID='maruzen-meg066';
+/** The griddle cooking plate / guard is not a load-bearing fixture support. Fail
+ * closed for either retained identity or shape, including misclassified counters. */
+export function isVisualOnlyElectricGriddle(fixture:Fixture):boolean {return fixture.assetPresetId===VISUAL_ONLY_ELECTRIC_GRIDDLE_PRESET_ID||String(fixture.shapeKey)==='electric-griddle-countertop';}
+
 export const VISUAL_ONLY_DOUBLE_BOWL_SINK_PRESET_ID='maruzen-bs2-126n';
 export function isVisualOnlyDoubleBowlSink(fixture:Fixture):boolean {return fixture.assetPresetId===VISUAL_ONLY_DOUBLE_BOWL_SINK_PRESET_ID||String(fixture.shapeKey)==='sink-double-no-backguard';}
 /** Published nominal bowl dimensions are only shown for the matching catalog identity and envelope. */
@@ -250,7 +255,7 @@ export function isColdWorktableFixture(fixture:Fixture):boolean {
  * body/deck D600 excludes 26mm front handle protrusion. Exact ID/dimensions only. */
 export type FixtureSupportPlane={x:number;y:number;width:number;depth:number;rotation:number;height:number;strict:boolean};
 export function fixtureSupportPlane(fixture:Fixture):FixtureSupportPlane|null {
-  if(isVisualOnlyRiceCart(fixture)||isVisualOnlyHandwashStand(fixture)||isVisualOnlyWastebin(fixture)||isVisualOnlyTeaDispenser(fixture)||isVisualOnlyKnifeCabinet(fixture)||isVisualOnlyDishDispenser(fixture)||isVisualOnlyXCart(fixture)||isVisualOnlyUmbrellaStand(fixture)||isVisualOnlyGuidePole(fixture)||isVisualOnlySign(fixture)||isVisualOnlyBakeryCart(fixture)||isVisualOnlySupportChair(fixture)||isVisualOnlyThreeSeatBench(fixture)||isVisualOnlyShoppingCart(fixture)||isVisualOnlyFoldedBasket(fixture)||isVisualOnlyGarmentRack(fixture)||isVisualOnlyFittingRoom(fixture)||isVisualOnlyShoeMirrorStool(fixture)||isVisualOnlyDigitalAFrame(fixture)||isVisualOnlyDoubleBowlSink(fixture)||fixture.phase==='demolish')return null;
+  if(isVisualOnlyRiceCart(fixture)||isVisualOnlyHandwashStand(fixture)||isVisualOnlyWastebin(fixture)||isVisualOnlyTeaDispenser(fixture)||isVisualOnlyKnifeCabinet(fixture)||isVisualOnlyDishDispenser(fixture)||isVisualOnlyXCart(fixture)||isVisualOnlyUmbrellaStand(fixture)||isVisualOnlyGuidePole(fixture)||isVisualOnlySign(fixture)||isVisualOnlyBakeryCart(fixture)||isVisualOnlySupportChair(fixture)||isVisualOnlyThreeSeatBench(fixture)||isVisualOnlyShoppingCart(fixture)||isVisualOnlyFoldedBasket(fixture)||isVisualOnlyGarmentRack(fixture)||isVisualOnlyFittingRoom(fixture)||isVisualOnlyShoeMirrorStool(fixture)||isVisualOnlyDigitalAFrame(fixture)||isVisualOnlyDoubleBowlSink(fixture)||isVisualOnlyElectricGriddle(fixture)||fixture.phase==='demolish')return null;
   const mode=fixturePlacementMode(fixture);
   if(mode==='wall'||mode==='ceiling')return null;
   if(isColdWorktableFixture(fixture)){
@@ -487,7 +492,7 @@ export function findSupportFixture(fixtures: Fixture[], fixture: Fixture): Fixtu
 export function isValidFixtureSupport(fixtures: Fixture[], child: Fixture, support: Fixture): boolean {
   if (child.id === support.id) return false;
   const plane=fixtureSupportPlane(support);
-  if (!isSurfacePlaceable(child) || !plane || child.levelId !== support.levelId) return false;
+  if (!isSurfacePlaceable(child) || !plane || child.levelId !== support.levelId || (isVisualOnlyElectricGriddle(child)&&child.phase==='demolish')) return false;
   if (createsSupportCycle(fixtures, child.id, support.id)) return false;
   if(plane.strict&&(![child.x,child.y,child.width,child.depth,child.rotation].every(Number.isFinite)||child.width<=0||child.depth<=0))return false;
   return polygonInsidePolygon(fixturePolygon(child), fixturePolygon({...support,...plane}), plane.strict?1e-8:0.002);
@@ -847,7 +852,7 @@ export function measureFixtureAuthoredEnvelope(fixture:Fixture,fixtures:Fixture[
   let fl:{bottom:number;top:number;reference:'floor'|'surface'|'wall'|'ceiling';withinStorey:boolean|null}|null=null;
   const mode=fixturePlacementMode(fixture);
   let bottom:number|null=null;
-  if(fixture.phase!=='demolish'){
+  if(fixture.phase!=='demolish'&&(!isVisualOnlyElectricGriddle(fixture)||mode==='surface')){
     if(mode==='floor'&&!fixture.supportFixtureId&&!fixture.hostWallId)bottom=0;
     else if(mode==='surface'&&!fixture.hostWallId){
       const measured=measureSurfaceFixtureSupport(fixture,fixtures);

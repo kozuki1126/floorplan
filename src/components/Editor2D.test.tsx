@@ -1526,3 +1526,33 @@ describe('support-aware fixture paint order',()=>{
     expect(markup.slice(start,markup.indexOf('/>',start))).toContain('aria-pressed="true"');
   });
 });
+
+
+describe('MEG-066 illustrative plan symbol',()=>{
+  const griddle:Fixture={...createFixture('stove',2,3),id:'meg-reference',x:2,y:3,width:.6,depth:.63,height:.4,rotation:30,assetPresetId:'maruzen-meg066',shapeKey:'electric-griddle-countertop' as Fixture['shapeKey'],placementMode:'surface'};
+  function elements(markup:string,role:string){
+    return [...markup.matchAll(new RegExp('<[^>]+data-role="'+role+'"[^>]*>', 'g'))].map(match=>Object.fromEntries([...match[0].matchAll(/([a-zA-Z][a-zA-Z0-9-]*)="([^"]+)"/g)].map(attribute=>[attribute[1],Number(attribute[2])])));
+  }
+  it('draws the exact normalized plate, rear and side guards, opening and front controls without a generic stove burner symbol',()=>{
+    const before=JSON.stringify(griddle),markup=renderEditor(false,{fixtures:[griddle],initialScale:150,selection:{type:'fixture',id:griddle.id}});
+    const plate=elements(markup,'fixture-meg-plate'),guard=elements(markup,'fixture-meg-guard'),opening=elements(markup,'fixture-meg-grease-opening'),control=elements(markup,'fixture-meg-control');
+    expect(plate).toHaveLength(1);expect(guard).toHaveLength(3);expect(opening).toHaveLength(1);expect(control).toHaveLength(2);
+    expect(plate[0].x).toBeCloseTo(2.025,10);expect(plate[0].y).toBeCloseTo(3.135,10);expect(plate[0].width).toBeCloseTo(.55,10);expect(plate[0].height).toBeCloseTo(.47,10);
+    expect(guard[0].y1).toBeCloseTo(3.6075,10);expect(guard[0].y2).toBeCloseTo(3.6075,10);
+    expect(guard.slice(1).map(g=>g.x1)).toEqual([expect.closeTo(2.0275,10),expect.closeTo(2.5725,10)]);
+    expect(guard[1].y1).toBeCloseTo(3.135,10);expect(guard[1].y2).toBeCloseTo(3.605,10);
+    expect(opening[0].x).toBeCloseTo(2.25,10);expect(opening[0].y).toBeCloseTo(3.061,10);expect(opening[0].width).toBeCloseTo(.1,10);expect(opening[0].height).toBeCloseTo(.068,10);
+    expect(control.map(c=>c.cx)).toEqual([expect.closeTo(2.129,10),expect.closeTo(2.471,10)]);expect(control[0].cy).toBeCloseTo(3.016,10);expect(control[0].ry).toBeCloseTo(.009,10);
+    expect(markup).toContain('rotate(30 2.3 3.315)');
+    expect(JSON.stringify(griddle)).toBe(before);
+  });
+  it('scales reference symbols to the edited envelope, while retaining the local front orientation and hiding detail below 12 px',()=>{
+    const resized={...griddle,width:1.2,depth:1.26,rotation:0};
+    const markup=renderEditor(false,{fixtures:[resized],initialScale:150});
+    const plate=elements(markup,'fixture-meg-plate')[0], controls=elements(markup,'fixture-meg-control');
+    expect(plate.width).toBeCloseTo(1.1,10);expect(plate.height).toBeCloseTo(.94,10);
+    expect(controls[0].cy).toBeCloseTo(3.032,10);expect(controls[0].rx).toBeCloseTo(.028,10);
+    const tiny={...griddle,width:.05,depth:.05};
+    expect(renderEditor(false,{fixtures:[tiny],initialScale:150})).not.toContain('data-role="fixture-meg-plate"');
+  });
+});

@@ -4040,6 +4040,18 @@ function FixturePlanSymbol({ fixture, scale }: { fixture: Fixture; scale: number
     </g>;
   }
 
+  if (symbol === 'electric-griddle-countertop') {
+    // MEG-066 authored outline: normalized reference geometry only. Local -Y
+    // is the front after the verified GLB's 180° correction. No service clearance.
+    return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
+      <rect data-role="fixture-meg-plate" x={cx-width*275/600} y={cy-depth*180/630} width={width*550/600} height={depth*470/630}/>
+      <line data-role="fixture-meg-guard" x1={cx-width*275/600} y1={cy+depth*292.5/630} x2={cx+width*275/600} y2={cy+depth*292.5/630}/>
+      {[-1,1].map(d=><line key={d} data-role="fixture-meg-guard" x1={cx+d*width*272.5/600} y1={cy-depth*180/630} x2={cx+d*width*272.5/600} y2={cy+depth*290/630}/>)}
+      <rect data-role="fixture-meg-grease-opening" x={cx-width*50/600} y={cy-depth*254/630} width={width*100/600} height={depth*68/630}/>
+      {[-1,1].map(d=><ellipse key={d} data-role="fixture-meg-control" cx={cx+d*width*171/600} cy={cy-depth*299/630} rx={width*14/600} ry={depth*9/630}/>)}
+    </g>;
+  }
+
   if (fixture.kind === 'stove' || symbol === 'stove-tabletop' || symbol === 'stove-range') {
     const radius = Math.max(1.5 / scale, Math.min(width, depth) * 0.12);
     return <g pointerEvents="none" aria-hidden="true" opacity={0.74} {...shared}>

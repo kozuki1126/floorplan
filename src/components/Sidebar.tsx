@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Lock, Plus, Sparkles, Wand2, X } from 'lucide-react';
+import { BrickWall, Lock, Plus, Sparkles, Wand2, X } from 'lucide-react';
 import { STORE_TEMPLATES, STORE_TYPE_ORDER, ZONE_KINDS, zoneKindLabel } from '../data/templates';
 import type { FloorFinish, Selection, StoreProject, StoreType, Zone } from '../types';
 import { formatArea, zoneArea } from '../lib/geometry';
@@ -322,15 +322,15 @@ export function Sidebar({
             </label>
           </div>
         </details>
-        <div className="button-row">
+        <div className="button-row project-generation-actions" role="group" aria-label="レイアウト生成操作">
           <button type="button" className="primary" onClick={() => { if (!readOnly) onGenerate(); }}>
-            <Sparkles size={15} /> 初期レイアウト生成
+            <Sparkles size={16} aria-hidden="true" /><span>初期レイアウト生成</span>
           </button>
           <button type="button" className="secondary" onClick={() => { if (!readOnly) onAutoFixtures(); }}>
-            <Wand2 size={15} /> 什器自動配置
+            <Wand2 size={16} aria-hidden="true" /><span>什器自動配置</span>
           </button>
           <button type="button" className="secondary" onClick={() => { if (!readOnly) onGenerateArchitecture(); }}>
-            <span aria-hidden="true">▥</span> 間仕切・建具を補完
+            <BrickWall size={16} aria-hidden="true" /><span>間仕切・建具を補完</span>
           </button>
         </div>
       </fieldset>
