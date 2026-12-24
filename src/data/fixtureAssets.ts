@@ -1424,6 +1424,14 @@ export const FIXTURE_ASSET_PRESETS: FixtureAssetPreset[] = [
     sourceNote: '2018/4承認図・公式閉蓋外形1104×743×852mm、本体1100×690×716mm、下FL75/上FL791、後ヒンジ40mm、前余り13mm。庫内960×550×616mmと開蓋85°は資料値のみ未モデル。静止閉蓋、柔軟配線・排水・現設置占有・部品寸法・冷却・電気・開閉・車輪・載置支持・荷重・施工未認証。',
   },
   {
+    id: 'mitsubishi-jtsb116lh-wall-reference', category: 'sanitary',
+    label: 'JT-SB116LH-W ジェットタオル（壁付・停止参考）',
+    manufacturer: '三菱電機', model: 'JT-SB116LH-W', kind: 'custom',
+    widthMm: 300, depthMm: 221, heightMm: 755, color: '#e4e4e1',
+    sourceUrl: 'https://dl.mitsubishielectric.co.jp/dl/ldg/wink/ssl/wink_doc/m_contents/wink/FAN_SN/jt-sb116lh-w_0_sn.pdf',
+    sourceNote: '公式JT-SB116LH-W本体W300×D219×H755mm、背面2mmの固定図面参考D221mm。左右開いたU形静止参考、前縁FL722.5/後峰755、指定断面の77mmは資料値のみ。前面円縁・内側意匠は独自近似、手の通過・固定・気流・水・電気・衛生・作動・施工・安全・荷重未確認。上面支持対象外。',
+  },
+  {
     id: 'mitsubishi-gk2509s3-wall-reference', category: 'hvac',
     label: 'GK-2509S3 エアーカーテン（水平壁付・静止参考）',
     manufacturer: '三菱電機', model: 'GK-2509S3', kind: 'aircon',
@@ -1635,6 +1643,7 @@ const ASSET_RENDER_PROFILES: Record<string, AssetRenderProfile> = {
   'panasonic-cs568cg2e': { shapeKey: 'aircon-cassette', placementMode: 'ceiling' },
   'mitsubishi-pl-zrp80ea': { shapeKey: 'aircon-cassette', placementMode: 'ceiling' },
   'mitsubishi-pl-ea7-63': { shapeKey: 'aircon-cassette', placementMode: 'ceiling' },
+  'mitsubishi-jtsb116lh-wall-reference': { shapeKey: 'hand-dryer-wall-open-static', placementMode: 'wall' },
   'mitsubishi-gk2509s3-wall-reference': { shapeKey: 'air-curtain-wall-horizontal-static', placementMode: 'wall' },
   'combiwith-bkw62k-open-reference': { shapeKey: 'baby-seat-wall-open-reference', placementMode: 'wall' },
   'daikin-f40ztep-w-indoor-closed': { shapeKey: 'aircon-wall-closed-rounded', placementMode: 'wall' },

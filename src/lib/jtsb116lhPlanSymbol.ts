@@ -1,0 +1,1 @@
+export function jtsb116lhPlanMarks(cx:number,cy:number,width:number,depth:number){const X=(v:number)=>cx+width*v/300,Y=(v:number)=>cy+depth*v/221;return {body:{x:X(-150),y:Y(-110.5),width,height:depth*219/221},lipLines:[-60.5,16.5].map(y=>({x1:X(-148),y1:Y(y),x2:X(148),y2:Y(y)}))};}

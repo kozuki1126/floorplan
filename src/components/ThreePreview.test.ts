@@ -10314,6 +10314,53 @@ describe('GK-2509S3 static horizontal exact wall native admission',()=>{
 });
 
 
+describe('JT-SB116LH-W static open exact wall native admission',()=>{
+ const preset='mitsubishi-jtsb116lh-wall-reference',project=createDefaultProject('retail'),levels:Level[]=[{id:'active',name:'Upper',elevation:4,height:3.2,locked:false}];
+ const wall={...createWall(project,{x:0,y:1},{x:6,y:1},'active'),id:'wall-jtsb116lh',thickness:.1,height:3.2,baseOffset:0};
+ const fixture:Fixture={...createFixture('custom',2,2,'active'),id:'jtsb116lh',name:'jtsb116lh',x:2,y:.729,width:.300,depth:.221,height:.755,rotation:0,placementMode:'wall',hostWallId:wall.id,hostWallSide:-1,wallMountBaseElevation:.6005,assetPresetId:preset,shapeKey:'hand-dryer-wall-open-static',manufacturer:'三菱電機',model:'JT-SB116LH-W',fixtureTypeId:'jtsb116lh-type'};
+ const near=()=>builtinAssetForPreset(preset,'near','0.1.2')!;
+ const type=():FixtureTypeDefinition=>({id:'jtsb116lh-type',name:'JT-SB116LH-W static open',width:.300,depth:.221,height:.755,assetModelId:near().id,frontClearance:0,sideClearance:0,utilities:[]});
+ const context={walls:[wall],levels,ceilings:[],defaultStoreyHeight:3.2};
+ const opening={...createOpening(wall,'window'),id:'conflict',offset:2.15,width:.6,height:.5,sillHeight:.55};
+ const bad:Partial<Fixture>[]=[{assetPresetId:'other'},{shapeKey:'cabinet-solid'},{manufacturer:'other'},{model:'spoof'},{kind:'counter'},{depth:.222},{depth:.2205},{height:.754},{placementMode:undefined},{placementMode:'floor'},{supportFixtureId:'fake'},{hostWallId:undefined},{hostWallSide:1},{wallMountBaseElevation:3.1},{wallMountBaseElevation:undefined},{wallMountBaseElevation:-.001},{rotation:180},{y:.734},{phase:'demolish'},{levelId:'other'}];
+ it('strict exact wall host and native plan, authored envelope before proof',()=>{
+  expect(fastBuiltinFixtureImportRequests([fixture],[type()],[near()],'active')).toEqual([]);
+  expect(fastBuiltinFixtureImportRequests([fixture],[type()],[near()],'active',context)[0]?.asset?.storageKey).toBe(builtinAssetForPreset(preset,'far','0.1.2')?.storageKey);
+  for(const patch of bad)expect(fastBuiltinFixtureImportRequests([{...fixture,...patch}],[type()],[near()],'active',context)).toEqual([]);
+  for(const ctx of [{...context,walls:[]},{...context,walls:[{...wall,levelId:'other'}]},{...context,walls:[wall,{...wall}]},{...context,openings:[opening]}])expect(fastBuiltinFixtureImportRequests([fixture],[type()],[near()],'active',ctx)).toEqual([]);
+  const root=createFastFixtureBatch([fixture],project),body=root.getObjectByName('Fixture_FastBatch_Bodies') as THREE.InstancedMesh;expect(body.count).toBe(1);disposeTree(root);
+ });
+ it('authenticates exact original near/far four static opaque roles, restores host and FL correctly',async()=>{
+  for(const [lod,tri,bytes,sha]of [['near',428,28296,'56b42093ba0d6b11e7034541ea5d844cc773ee3b6e1af76f70ec86bb34402d69'],['far',284,19936,'aae543a487fe5526a5407df991de8cefe2fbea3417969480bb70ff3c342cf03a']]as const){
+   const asset=builtinAssetForPreset(preset,lod,'0.1.2')!,buf=await(await getBuiltinAssetBlob(asset.storageKey))!.arrayBuffer();expect(buf.byteLength).toBe(bytes);expect((await authenticateVerifiedNativeAsset(buf))?.sha256).toBe(sha);
+   const source=await parseImportedGltfBuffer(buf);
+   for(const patch of bad)expect(()=>createImportedFixtureRoot(source,{...fixture,...patch},type(),asset,project,levels,[{...fixture,...patch}],[],1,[wall])).toThrow('JT-SB116LH-W');
+   for(const ww of [[],[{...wall,levelId:'other'}],[wall,{...wall}]])expect(()=>createImportedFixtureRoot(source,fixture,type(),asset,project,levels,[fixture],[],1,ww)).toThrow('JT-SB116LH-W');
+   expect(()=>createImportedFixtureRoot(source,fixture,type(),asset,project,levels,[fixture],[],1,[wall],[opening])).toThrow('JT-SB116LH-W');
+   const imported=createImportedFixtureRoot(source,fixture,type(),asset,project,levels,[fixture],[],1,[wall]);expect(imported.userData).toMatchObject({importedAssetUniformScaleMicrounits:1000000,importedAssetFittedSizeMm:{width:300,height:755,depth:221},importedAssetWallHostId:wall.id,importedAssetWallHostSide:-1,importedAssetWorldBaseElevationMm:4600.5,importedAssetPlacementBaseElevationMm:600.5,importedAssetRenderedTriangleCount:tri,importedAssetDeviceState:'off',importedAssetReferenceBodyDepthMm:219,importedAssetReferenceRearPlateDepthMm:2,importedAssetOperationStatus:'not-modeled',importedAssetAirflowStatus:'unverified',importedAssetSupportSurfaceStatus:'excluded-reference-only',importedAssetSupportLoadStatus:'unverified'});
+   const world=new THREE.Box3().setFromObject(imported);expect(world.min.y).toBeCloseTo(4.6005,6);expect(world.max.y).toBeCloseTo(5.3555,6);
+   const meshes:THREE.Mesh[]=[];imported.traverse(o=>{expect(o).not.toBeInstanceOf(THREE.Light);if(o instanceof THREE.Mesh)meshes.push(o);});expect(meshes).toHaveLength(4);
+   if(lod==='far'){const mat=meshes[0].material as THREE.MeshStandardMaterial;mat.emissive.setRGB(.1,.1,.1);expect(()=>prepareFastBuiltinPreview(imported)).toThrow('JT-SB116LH-W exact opaque');mat.emissive.setRGB(0,0,0);prepareFastBuiltinPreview(imported);expect(imported.userData).toMatchObject({fastBuiltinDraws:4,fastBuiltinRenderTriangles:284,fastBuiltinBytes:19936});for(const m of meshes){expect(m.material).toBeInstanceOf(THREE.MeshLambertMaterial);expect((m.material as THREE.MeshLambertMaterial).emissive.getHex()).toBe(0);}}
+   else{const modelRoot=new THREE.Group(),level=levelRoot('active',4),proxy=new THREE.Group();proxy.name='Fixture_Proxy_jtsb116lh';proxy.userData={selectableType:'fixture',selectableId:fixture.id};proxy.add(new THREE.Mesh(new THREE.BoxGeometry(.3,.755,.221),new THREE.MeshBasicMaterial()));level.add(proxy);modelRoot.add(level,imported);
+    const moved={...fixture,x:2.5,wallMountBaseElevation:.6215};expect(updateRetainedFixtureTransforms(modelRoot,[moved],project,levels,[],[wall])).toBe(true);expect(imported.userData.importedAssetWorldBaseElevationMm).toBe(4621.5);expect(imported.userData.importedAssetPlacementBaseElevationMm).toBe(621.5);
+    for(const patch of [{depth:.222},{y:.734},{model:'spoof'},{hostWallId:undefined}])expect(updateRetainedFixtureTransforms(modelRoot,[{...moved,...patch}],project,levels,[],[wall])).toBe(false);
+    expect(updateRetainedFixtureTransforms(modelRoot,[moved],project,levels,[],[],[])).toBe(false);expect(updateRetainedFixtureTransforms(modelRoot,[moved],project,levels,[],[wall],[{...opening,offset:2.65}])).toBe(false);
+    modelRoot.remove(imported);disposeTree(modelRoot);
+   }
+   disposeTree(imported);disposeTree(source);
+  }
+ });
+ it('dedicated invalid and unconfirmed references use one nonemissive authored envelope, old generic does not native-link',()=>{
+  const policy=deriveRenderingPolicy({intent:'viewing',viewSettings:{...DEFAULT_VIEW_SETTINGS,template:'work',showShadows:false},fixtureCount:1,requestedLod:'detailed'});
+  for(const value of [{...fixture,hostWallId:undefined},{...fixture,depth:.222},{...fixture,model:'spoof'},{...fixture,assetPresetId:'other'},{...fixture,placementMode:'floor' as const}]){
+   const model=new THREE.Group(),helper=new THREE.Group();buildStackedStoreModel(model,helper,project,levels,'active',[],[value],[],[wall],[],[],DEFAULT_MATERIALS,policy.effectiveViewSettings,'detailed',1,()=>new THREE.MeshStandardMaterial({color:'#fff'}),policy);
+   const check=(root:THREE.Group)=>{const node=root.getObjectByName('Fixture_jtsb116lh')!;expect(node).toBeTruthy();const meshes:THREE.Mesh[]=[];node.traverse(o=>{expect(o).not.toBeInstanceOf(THREE.Light);if(o instanceof THREE.Mesh)meshes.push(o);});expect(meshes).toHaveLength(1);expect((meshes[0].material as THREE.MeshStandardMaterial).emissive.getHex()).toBe(0);const size=new THREE.Box3().setFromObject(node).getSize(new THREE.Vector3());expect(size.x).toBeCloseTo(value.width,6);expect(size.y).toBeCloseTo(value.height!,6);expect(size.z).toBeCloseTo(value.depth,6);};check(model);const staged=createGlbExportStaging(model,createLevelPresentationState());check(staged.root);staged.dispose();disposeTree(model);disposeTree(helper);
+  }
+  const legacy:Fixture={...fixture,assetPresetId:'daikin-e-series-f40ztep',shapeKey:'aircon-wall'};expect(fastBuiltinFixtureImportRequests([legacy],[type()],[near()],'active',context)).toHaveLength(0);
+ });
+});
+
+
 describe('MOD-2 empty hopper strict grounded static reference',()=>{
  const preset='cimbali-mod2-empty-hopper',project=createDefaultProject('retail'),levels:Level[]=[{id:'active',name:'Upper',elevation:4.0005,height:3.2,locked:false}];
  const desk:Fixture={...createFixture('table2',2,2,'active'),id:'mod2-desk',x:1,y:1,width:1.2,depth:1.,height:.8005,rotation:0,placementMode:'floor'};

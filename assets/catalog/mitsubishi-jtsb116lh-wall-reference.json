@@ -1,0 +1,182 @@
+{
+  "assetId": "mitsubishi-jtsb116lh-wall-reference",
+  "revision": "0.1.2",
+  "shapeKey": "hand-dryer-wall-open-static",
+  "maker": "三菱電機",
+  "model": "JT-SB116LH-W",
+  "nominalMm": [
+    300,
+    221,
+    755
+  ],
+  "manufacturerBodyMm": [
+    300,
+    219,
+    755
+  ],
+  "placementMode": "wall",
+  "supportSurface": false,
+  "fidelity": {
+    "appearance": "Independent upright white wall hand dryer OFF, exact source body W300 D219 H755 plus rear2 fixed drawing projection, 1.2mm plate reference. Side-open U recess, source depth-direction throat77 at specified height; contour approximate, no hand clearance/airflow/water/electrical/operation/actual mounting or load certification. v0.1.1: neutral gray approximate front rim contrast, no geometry or functional change. v0.1.2: Far-only maintenance circle 24 angular intervals, other LODs unchanged."
+  },
+  "qaTargets": {
+    "lodTriangles": {
+      "near": 12000,
+      "mid": 3000,
+      "far": 500
+    }
+  },
+  "sourceFacts": {
+    "assetId": "mitsubishi-jtsb116lh-wall-reference",
+    "maker": "三菱電機",
+    "model": "JT-SB116LH-W",
+    "jan": "4902901920745",
+    "sources": [
+      {
+        "url": "https://www.mitsubishielectric.co.jp/ldg/wink/ssl/displayProduct.do?pid=311958",
+        "facts": "Official exact current product JT-SB116LH-W; released2021-06-22, nominal body W300 D219 H755."
+      },
+      {
+        "url": "https://dl.mitsubishielectric.co.jp/dl/ldg/wink/ssl/wink_doc/m_contents/wink/FAN_SN/jt-sb116lh-w_0_sn.pdf",
+        "facts": "Official drawing NL121002 2021-03-25, source body D219 plus separate rear projection2 fixed D221, front lip FL722.5/rear FL755, depth-direction throat77 at indicated source datum, remaining rear92/front50, plate W230 H63 T1.2 SUS, upper W296 secondary datum. Remaining shape approximated; hand clearance not certified."
+      },
+      {
+        "url": "https://dl.mitsubishielectric.co.jp/dl/ldg/wink/ssl/wink_doc/m_contents/wink/N_PHOTO/jt-sb116lh-w_pho.jpg",
+        "facts": "Official product photo reviewed: upright white shell, side-open U hand recess, curved lip and small dark nozzle cues, flush circular maintenance-panel seam. No source media copied."
+      },
+      {
+        "url": "https://dl.mitsubishielectric.co.jp/dl/ldg/wink/ssl/wink_doc/m_contents/wink/FAN_IM/2105875h16801_im.pdf",
+        "facts": "Reference mounting plate source suggested heights 875/855 and lateral150/below130; not app mounting base, not automatically applied or functional/install clearance. Actual fixing unverified."
+      }
+    ],
+    "scope": "Static OFF wall-only complete projected reference. Actual hand clearance, airflow, water, electricity, function, support loads, installation, hygiene and safety unverified; no logo or copied CAD/photo."
+  },
+  "additionalArchiveProofs": {
+    "source-facts.json": "03f23fd935f7d93969a57cc04e2f16f02513d5caf59fa8329fe7a53155dfe660",
+    "validation.json": "365853df5a4dd83a7e55e54eb9168784318ec92d5a095c5bb1e24f1d144ebbc3",
+    "raw-jtsb116lh-verification.json": "2667409979dab2f9e42174bcee637836d9f48a714c875093684f5acba1a49aa5",
+    "far-only-comparison.json": "f3f601052f5a4c8d7735b8715265f58e32379841b0bf5c77e18ead2308c8ce07",
+    "visual-review.json": "a1e3c1753a6d19a8feabc3193bcf10f379277c2bf4fcb60162bfcbddd32303fd",
+    "review-five.jpg": "b2abffabe02730dd7979f04caf57e01f20dcf12c2bc15be89eb88c4eded918a5",
+    "actual-ab.jpg": "efb53d90225ff3d94b7a98ff4e15d3eb0b7c4097b5d52f9dd599529cd88c5d50"
+  },
+  "dimensionsMm": {
+    "width": 300,
+    "depth": 221,
+    "height": 755
+  },
+  "manufacturer": "三菱電機",
+  "presetManufacturer": "三菱電機",
+  "catalogContract": {
+    "presetId": "mitsubishi-jtsb116lh-wall-reference",
+    "kind": "custom",
+    "category": "sanitary",
+    "shapeKey": "hand-dryer-wall-open-static",
+    "placementMode": "wall",
+    "nominalEnvelopeMm": [
+      300,
+      221,
+      755
+    ],
+    "manufacturerBodyReferenceMm": [
+      300,
+      219,
+      755
+    ],
+    "rearProjectionSourceMm": 2,
+    "rearPlateSourceMm": [
+      230,
+      63,
+      1.2
+    ],
+    "sourceDatumThroatMm": 77,
+    "sourceThroatIsClearance": false,
+    "explicitWallMountBaseRequired": true,
+    "wallGeometricHostRequired": true,
+    "actualPhysicalMountVerified": false,
+    "staticOff": true,
+    "operationModeled": false,
+    "upperSupport": false,
+    "supportSurface": false,
+    "legacyGenericUnchanged": true
+  },
+  "sourceArchive": {
+    "path": "assets/pilots/mitsubishi-jtsb116lh-wall-reference-v0.1.2-candidate.zip",
+    "bytes": 371808,
+    "sha256": "e0c9e1a6278cc8dcfb27a6abdf79023451a05a4147c53c3e26ec862ff70b5016",
+    "revision": "0.1.2"
+  },
+  "release": "not released",
+  "runtimeEvidence": {
+    "snapshotIndexSha256": "4bdab5a50e74a602f63c5fa250261777bd519f0e7686d07a2102b7e7e33ec06f",
+    "suiteSummary": "170 files / 2507 tests / 0 failures; docs153/0; 189.26s; tsc/Vite PASS.",
+    "environment": "Chromium 158.0.8127.0 ANGLE SwiftShader Subzero software WebGL only. Native GPU, Windows and production unverified.",
+    "renderer": {
+      "isoRaw": "17/17; Near428tri/4 opaque, Far284/4 native1 GL0, FL600.5–1355.5, wall plate contact and U side opening cross rays. Selected bounds and Home whole frame verified. JSON exact.",
+      "fullRaw": "17/17 JT, 12 actual native Near; existing11 protected extras byte-value exact; previous wire basket replaced by JT. First live4529.2ms, program36→41 and retained editing frame; mixed regular viewing HOLD. JSON exact.",
+      "invalidRaw": "6/6 fixture controls; rendered native0, exact five dedicated inert authored boxes, legacy generic original proxy; no automatic base or native GL claim. JSON exact.",
+      "compactProof": "evidence/aaa-20261225-0135/jt-runtime-actual-constrained-HOLD-compact.zip",
+      "compactProofSha256": "c42248444ce4698eb82ba1dcdb2a59402c22eddd65417383f5ecef0acfb8cd25",
+      "rawGLBs": [
+        {
+          "mode": "isolated",
+          "build": "4bdab5a50e74a602f63c5fa250261777bd519f0e7686d07a2102b7e7e33ec06f",
+          "rawSHA256": "6bccf66e4b3b77a9eb9a4cb34a6b82f3e7ab38de16f2f6290a5b34bfc21ec676",
+          "rawBytes": 7344752,
+          "libraryId": "libfile_fde3_f-d8e7b2193b8c8191994f7568c67a87bd_82339af13d2c81919adf618810d35f9d",
+          "nativeViewing": "1",
+          "viewingPass": true,
+          "nativeNearExport": 1,
+          "nearPass": true,
+          "documentEqual": true,
+          "firstLive": "2810.3",
+          "programDelta": "0"
+        },
+        {
+          "mode": "full",
+          "build": "4bdab5a50e74a602f63c5fa250261777bd519f0e7686d07a2102b7e7e33ec06f",
+          "rawSHA256": "7b39df8d25c7dd0ab7ab6250d9f6ab837d3d012688443fbf17ed186dc3f880fb",
+          "rawBytes": 10914348,
+          "libraryId": "libfile_fde3_f-f58468201c388191bd7d7421c30b6dde_82339af13d2c81919adf618810d35f9d",
+          "nativeViewing": "0",
+          "viewingPass": false,
+          "nativeNearExport": 12,
+          "nearPass": true,
+          "documentEqual": true,
+          "firstLive": "4529.2",
+          "programDelta": "5"
+        },
+        {
+          "mode": "invalid",
+          "build": "4bdab5a50e74a602f63c5fa250261777bd519f0e7686d07a2102b7e7e33ec06f",
+          "rawSHA256": "466ce04135ac2f64f4f550eb5b0c4b9377b045a8d60fffe743c68ccb4c7cd041",
+          "rawBytes": 7633244,
+          "libraryId": "libfile_fde3_f-03fa440790f88191b227fc92916640f5_82339af13d2c81919adf618810d35f9d",
+          "nativeViewing": "0",
+          "viewingPass": true,
+          "nativeNearExport": 0,
+          "nearPass": true,
+          "documentEqual": true,
+          "firstLive": "2304.9",
+          "programDelta": "0"
+        }
+      ],
+      "protectedNative": {
+        "common": 11,
+        "exact": 11,
+        "removed": [
+          "storeexpress-61-753-26-4-black-wire-maxdepth"
+        ],
+        "added": [
+          "mitsubishi-jtsb116lh-wall-reference"
+        ],
+        "diff": {}
+      }
+    },
+    "drawingSummary": "Actual118/118; exact/missing/no-base/offset local A3 1:10 native53; edited D220.5/legacy/wrongmode24; 14 R12 audit/resaves pass; exact valid FL600.5 and edited geometric FL, invalid omitted, A4 decimal D220.5 selectable; JSON byte exact. No formal JIS or physical certification.",
+    "drawingProof": "evidence/aaa-20261225-0135/jt-jis-crossformat-compact.zip",
+    "drawingProofSha256": "681dfda7bf7b3b3b5943279fd9fd0d00d21724fc2eb0de7621bea97adf2beb62",
+    "uiSummary": "Actual trusted authoring UI22/22 including catalog insertion, explicit FL600.5 with same-level wall contact, no automatic base, invalid disconnect/Undo, exact 0.5mm edit, 390/320 width and canonical JSON reload. Proof evidence/aaa-20261225-0140/jt-ui-final-actual-compact.zip SHA 9ecb0158a564ea1c84b4772dddce8faff496bb9f9ab17849d27e14af21990b70.",
+    "ledgerSummary": "Development source and actual static geometry/drawing checkpoint only; mixed regular viewing HOLD, no release or functional/physical certification."
+  }
+}
