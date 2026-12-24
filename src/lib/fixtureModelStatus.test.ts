@@ -236,3 +236,10 @@ it('BILLY exact dedicated same-ID candidate and historic generic both keep manda
  for(const old of [{...f,shapeKey:'shelf-open' as const,model:'BILLY 80×28×202'},{...f,shapeKey:undefined,model:undefined}]){const status=inspectFixtureModelReference(old,{...state,fixtures:[support,old]})!;expect(status).toMatchObject({referenceConditionsMatch:false,shapeStatus:'legacy',anchoringRequired:true});expect(status.referenceNote).toContain('壁への固定必須');expect(summarizeFixtureModelReference(status).showReferenceNote).toBe(true);}
  expect(inspectFixtureModelReference({...f,width:.8005},state)).toMatchObject({referenceConditionsMatch:false,dimensionStatus:'mismatch',anchoringRequired:true});
 });
+
+it('MEHX closed-derived scope differs from actual installation envelope, all existing MGTX labels unaffected',()=>{
+ const {f,state}=setup('maruzen-mehx-t126-closed632');const status=inspectFixtureModelReference(f,state)!;
+ expect(status).toMatchObject({referenceConditionsMatch:true,dimensionStatus:'exact',dimensionScope:'derived-closed-body-with-handle-open-installation-clearance-unverified'});expect(status.headline).toContain('開扉・設置占有未確認');expect(status.referenceNote).toContain('1200×600×800mm');expect(summarizeFixtureModelReference(status).showReferenceNote).toBe(true);expect(summarizeFixtureModelReference(status).dimensionLine).toContain('登録閉扉参考一致');
+ expect(inspectFixtureModelReference({...f,depth:.6325},state)).toMatchObject({referenceConditionsMatch:false,dimensionStatus:'mismatch'});
+ const m=setup('maruzen-mgtx126f-backguard1000'),ms=inspectFixtureModelReference(m.f,m.state)!;expect(ms.dimensionScope).toBe('nominal-body-with-fixed-backguard-front-projection-unverified');expect(ms.headline).toContain('公称寸法モデル');
+});

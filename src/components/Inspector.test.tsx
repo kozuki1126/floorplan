@@ -151,3 +151,7 @@ it('MGTX nominal body and fixed backguard candidate never claims actual knob pro
 it('BILLY catalog mandatory wall anchoring warning does not certify attachment',()=>{
  const ref=catalogModelAvailability('ikea-billy-80-202');expect(ref.label).toContain('壁固定必須');expect(ref.detail).toContain('固定状態');expect(ref.detail).toContain('施工安全は未確認');expect(ref.detail).toContain('自動変更しません');
 });
+
+it('MEHX catalog closed handle scope and old nominal reference remain distinct',()=>{
+ const old=catalogModelAvailability('maruzen-mehx-t126'),fresh=catalogModelAvailability('maruzen-mehx-t126-closed632');expect(old.label).toContain('旧公称本体参照');expect(fresh.label).toContain('閉扉参考D632');expect(fresh.detail).toContain('設置占有');expect(fresh.detail).toContain('支持対象外');
+});

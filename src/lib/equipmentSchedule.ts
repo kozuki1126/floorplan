@@ -2,6 +2,7 @@ import { DRAFT_JP_STATIC_LABELS } from './floorplanDraftJpFont';
 import type { FloorplanDocument } from '../types';
 import { fixtureKindLabel } from '../data/fixtures';
 import { fixtureDrawingMount } from './fixtureDrawingMount';
+import {mehxDrawingReference,MEHX_CLOSED_WARNING,MEHX_REVIEW_WARNING} from './mehxDrawingReference';
 import { billyDrawingReference } from './billyDrawingReference';
 import { qt30hDrawingReference } from './qt30hDrawingReference';
 import { mgtxDrawingReference } from './mgtxDrawingReference';
@@ -30,11 +31,12 @@ export function equipmentScheduleEntries(doc:FloorplanDocument):EquipmentEntry[]
     const mgtx=mgtxDrawingReference(f);
     const qt30h=qt30hDrawingReference(f);
     const billy=billyDrawingReference(f);
-    const placement=billy?`${mount.mode==='floor'?'床置き':'設置方式要確認'} / 壁固定必須（メーカー指定）・固定未確認`:qt30h?(mount.mode==='surface'?(mount.surfaceText+(qt30h.valid?' / 固定18°参考':' / 固定18°外観未照合')):'QT-30H: 設置要確認 / 固定18°外観未照合'):mgtx?(mgtx.valid?'床置き / 公称本体H800・背板200 / 前面突出・全占有未確認':'公称参考: 寸法・設置要確認 / 前面突出・全占有未確認'):sar?(sar.valid?'床置き / 上面開放・載置支持面なし（静止参考）':'開放ショーケース: 設置要確認'):deck?(deck.valid?'床置き / 天板 W1200×D450・FL+800mm（参考） / 後+13・取手26mm除外':'冷凍冷蔵台: 支持天板要確認'):light?ceilingText:mount.mode==='wall'?mount.wallText:mount.mode==='surface'?mount.surfaceText:mount.mode==='ceiling'?ceilingText:'床置き';
+    const mehx=mehxDrawingReference(f);
+    const placement=mehx?(mehx.valid?'床置き / '+MEHX_CLOSED_WARNING:MEHX_REVIEW_WARNING):billy?`${mount.mode==='floor'?'床置き':'設置方式要確認'} / 壁固定必須（メーカー指定）・固定未確認`:qt30h?(mount.mode==='surface'?(mount.surfaceText+(qt30h.valid?' / 固定18°参考':' / 固定18°外観未照合')):'QT-30H: 設置要確認 / 固定18°外観未照合'):mgtx?(mgtx.valid?'床置き / 公称本体H800・背板200 / 前面突出・全占有未確認':'公称参考: 寸法・設置要確認 / 前面突出・全占有未確認'):sar?(sar.valid?'床置き / 上面開放・載置支持面なし（静止参考）':'開放ショーケース: 設置要確認'):deck?(deck.valid?'床置き / 天板 W1200×D450・FL+800mm（参考） / 後+13・取手26mm除外':'冷凍冷蔵台: 支持天板要確認'):light?ceilingText:mount.mode==='wall'?mount.wallText:mount.mode==='surface'?mount.surfaceText:mount.mode==='ceiling'?ceilingText:'床置き';
     // Only unresolved authored host/support/height geometry is a review flag.
     // Never infer status from user-authored names or declare installation safe.
     const mountNeedsReview=(mount.mode==='wall'&&(!mount.validWallHost||mount.referenceBaseMm===null))
-      ||(mount.mode==='surface'&&(mount.surfaceStatus!=='grounded'||mount.referenceBaseMm===null))||ceilingReview||!!deck&&!deck.valid||!!sar&&!sar.valid||!!mgtx||!!qt30h&&!qt30h.valid||!!billy;
+      ||(mount.mode==='surface'&&(mount.surfaceStatus!=='grounded'||mount.referenceBaseMm===null))||ceilingReview||!!deck&&!deck.valid||!!sar&&!sar.valid||!!mgtx||!!qt30h&&!qt30h.valid||!!billy||!!mehx&&!mehx.valid;
     return {fixtureId:f.id,mountNeedsReview,lines:[
       `${index+1}. ${f.name} | ${fixtureKindLabel(f.kind)} | ${level?.name??f.levelId} | ${phase}`,
       `什器ID: ${f.id} / 階ID: ${f.levelId}`,

@@ -147,3 +147,11 @@ it('BILLY native front shelves and exact dimensions, warning raster even old gen
  expect(split.shapes.length).toBe(36);expect(find(split.rasterRoot,'equipment-billy-nominal-facts')).toHaveLength(1);
  const old=splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,'legacy'));expect(old.shapes).toHaveLength(24);expect(find(old.rasterRoot,'equipment-billy-anchoring-warning')).toHaveLength(1);
 });
+
+it('MEHX native closed D632 and nominal D600 short dash; visible window/shelf references only',()=>{
+ const f:Fixture={...fixture,id:'mehx',name:'MEHX-T126',kind:'custom',manufacturer:'マルゼン',model:'MEHX-T126',assetPresetId:'maruzen-mehx-t126-closed632',shapeKey:'hot-storage-glass-double-closed',width:1.2,depth:.632,height:.8,placementMode:'floor'};
+ const d=makeDocument(createDefaultProject('retail'),[],[f,{...f,id:'legacy',assetPresetId:'maruzen-mehx-t126',shapeKey:'cabinet-solid',depth:.6}],[]);
+ const split=splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,f.id));expect(split.labels.map(v=>v.text)).toEqual(['W 1200','H 800','D 632']);expect(split.shapes.filter(x=>x.kind==='rect'&&x.strokeWidth===.45).map(x=>[x.w,x.h])).toEqual([[60,31.6],[60,40],[31.6,40]]);
+ expect(split.shapes).toHaveLength(48);expect(split.shapes.filter(x=>x.dash.join(',')==='0.5,1')).toHaveLength(2);
+ expect(splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,'legacy')).shapes).toHaveLength(24);
+});

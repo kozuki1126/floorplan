@@ -2038,3 +2038,12 @@ it('BILLY mandatory anchoring warning is visible even for same-ID legacy and exa
  const old=buildPlanSvg(floorplan({fixtures:[{...f,model:'BILLY 80×28×202',shapeKey:'shelf-open'}],zones:[]}));expect(old).not.toContain('fixture-billy-back-reference');expect(old).toContain('BILLY: 壁固定必須・未確認');
  const unrelated=buildPlanSvg(floorplan({fixtures:[{...f,assetPresetId:'other',shapeKey:'shelf-open'}],zones:[]}));expect(unrelated).not.toContain('title-billy-anchoring-warning');
 });
+
+it('MEHX plan marks separate closed handle band from body; never support',()=>{
+ const f:Fixture={...fixture,id:'mehx',name:'MEHX-T126',kind:'custom',manufacturer:'マルゼン',model:'MEHX-T126',shapeKey:'hot-storage-glass-double-closed',assetPresetId:'maruzen-mehx-t126-closed632',placementMode:'floor',width:1.2,depth:.632,height:.8,x:1,y:1,rotation:30,phase:'new'};
+ const d=floorplan({fixtures:[f],zones:[]}),before=JSON.stringify(d),svg=buildPlanSvg(d);
+ expect(svg).toContain('data-role="fixture-mehx-nominal-body-reference"');expect(svg).toContain('data-role="fixture-mehx-closed-handle-band-reference" data-reference-kind="not-support-plane"');expect(svg).toContain('data-mehx-reference-status="valid" data-mehx-nominal-body-d-mm="600" data-mehx-closed-reference-d-mm="632" data-mehx-closed-handle-mm="32" data-mehx-top-support="none"');
+ expect(JSON.stringify(d)).toBe(before);
+ const old=buildPlanSvg(floorplan({fixtures:[{...f,assetPresetId:'maruzen-mehx-t126',shapeKey:'cabinet-solid',depth:.6}],zones:[]}));expect(old).not.toContain('fixture-mehx-');expect(old).not.toContain('data-mehx-reference-status');
+ const edited=buildPlanSvg(floorplan({fixtures:[{...f,depth:.6}],zones:[]}));expect(edited).toContain('data-mehx-reference-status="needs-review"');expect(edited).not.toContain('data-mehx-closed-reference-d-mm="632"');
+});

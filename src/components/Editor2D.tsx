@@ -7,6 +7,7 @@ import { nocriaWallPlanMarks } from '../lib/nocriaWallPlanSymbol';
 import { checkoutLanePlanMarks } from '../lib/checkoutLanePlanSymbol';
 import { mshcRampPlanMarks } from '../lib/mshcRampPlanSymbol';
 import { xfxLinearLightPlanMarks } from '../lib/xfxLinearLightPlanSymbol';
+import { mehxClosedPlanMarks } from '../lib/mehxClosedPlanSymbol';
 import { billyPlanMarks } from '../lib/billyPlanSymbol';
 import { qt30hPlanMarks } from '../lib/qt30hPlanSymbol';
 import { qt300PlanMarks } from '../lib/qt300PlanSymbol';
@@ -4486,6 +4487,14 @@ function FixturePlanSymbol({ fixture, scale }: { fixture: Fixture; scale: number
     </g>;
   }
 
+  if(symbol==='hot-storage-glass-double-closed'&&fixture.assetPresetId==='maruzen-mehx-t126-closed632'){
+    const {body,handleStrip,handles}=mehxClosedPlanMarks(cx,cy,width,depth);
+    return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
+      <rect data-role="fixture-mehx-nominal-body-reference" data-reference-kind="closed-body-reference" {...body}/>
+      <rect data-role="fixture-mehx-closed-handle-band-reference" data-reference-kind="not-support-plane" {...handleStrip} strokeDasharray={`${3/scale} ${2/scale}`}/>
+      {handles.map((line,i)=><line key={i} data-role="fixture-mehx-closed-handle-reference" data-reference-kind="closed-only" {...line}/>) }
+    </g>;
+  }
   if (fixture.kind === 'counter' || symbol === 'worktable-open' || symbol === 'cabinet-solid') {
     return <g pointerEvents="none" aria-hidden="true" opacity={0.66} {...shared}>
       <rect x={x + inset} y={y + inset} width={width - inset * 2} height={depth - inset * 2} />

@@ -226,3 +226,15 @@ it('BILLY exact 800×280×2020 at 1:20 six bays, authored shelf position and com
   const raw=doc();raw.fixtures=[control];const c=parseSvg(buildEquipmentDrawingSvg(raw,f.id));expect(find(c,'equipment-reference-lines')).toHaveLength(0);expect(metadata(c).reference).toBeNull();expect(metadata(c).wallAnchoringRequired).toBe(true);expect(find(c,'equipment-billy-anchoring-warning')).toHaveLength(1);
  }
 });
+
+it('MEHX separate current nominal body D600 and derived closed D632; exact shape gated',()=>{
+ const f:Fixture={...bs2,id:'mehx',name:'MEHX-T126',kind:'custom',manufacturer:'マルゼン',model:'MEHX-T126',assetPresetId:'maruzen-mehx-t126-closed632',shapeKey:'hot-storage-glass-double-closed',placementMode:'floor',width:1.2,depth:.632,height:.8,phase:'new'};
+ const d=doc([f]),before=JSON.stringify(d),root=parseSvg(buildEquipmentDrawingSvg(d,f.id)),m=metadata(root);
+ expect(m.scaleDenominator).toBe(20);expect(m.registeredDimensionsMm).toEqual({width:1200,depth:632,height:800});expect(m.manufacturerNominalDimensionsMm).toEqual({width:1200,depth:600,height:800});expect(m.fixedReferenceEnvelopeDimensionsMm.depth).toBe(632);
+ expect(m.manufacturerNominalDetailsMm.doorOpenProjectionReferencesMm).toEqual([411,392]);expect(m.topSupport).toBe(false);expect(m.reference.nearSha256).toMatch(/^643e7916/);
+ expect(find(root,'equipment-mehx-nominal-body')).toHaveLength(2);expect(find(root,'equipment-reference-mehx-glass')).toHaveLength(2);expect(find(root,'equipment-reference-mehx-shelf')).toHaveLength(6);expect(JSON.stringify(d)).toBe(before);
+ for(const control of [{...f,assetPresetId:'maruzen-mehx-t126',shapeKey:'cabinet-solid' as const,depth:.6},{...f,depth:.6},{...f,placementMode:'wall' as const},{...f,fixtureTypeId:'unknown'}]){
+  const raw=doc([control]);const c=parseSvg(buildEquipmentDrawingSvg(raw,f.id));expect(find(c,'equipment-reference-lines')).toHaveLength(0);expect(metadata(c).reference).toBeNull();
+  if(control.assetPresetId===f.assetPresetId)expect(metadata(c).fixedReferenceEnvelopeDimensionsMm.depth).toBe(632);
+ }
+});

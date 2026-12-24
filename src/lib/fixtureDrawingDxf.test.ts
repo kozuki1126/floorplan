@@ -144,3 +144,12 @@ it('BILLY true model-mm 800×280×2020 and mandatory wall anchoring warning for 
  for(const src of [raw,buildEquipmentDrawingDxf(d,'legacy')]){expect(src).toContain('BILLY_WALL_ANCHORING=REQUIRED');expect(src).toContain('BILLY_ANCHORING_STATUS=UNVERIFIED');expect(src).toContain('WALL ANCHORING REQUIRED BY MAKER');}
  expect(entities(buildEquipmentDrawingDxf(d,'legacy')).filter(e=>v(e,8)?.startsWith('EQ_REF_'))).toHaveLength(0);
 });
+
+it('MEHX true model-mm closed D632, EQ_NOM body600, no open clearance or upper support',()=>{
+ const f:Fixture={...bs2,id:'mehx',name:'MEHX-T126',kind:'custom',manufacturer:'マルゼン',model:'MEHX-T126',assetPresetId:'maruzen-mehx-t126-closed632',shapeKey:'hot-storage-glass-double-closed',width:1.2,depth:.632,height:.8,placementMode:'floor'};
+ const d=make([f,{...f,id:'legacy',assetPresetId:'maruzen-mehx-t126',shapeKey:'cabinet-solid',depth:.6}]),before=JSON.stringify(d),raw=buildEquipmentDrawingDxf(d,f.id),all=entities(raw);
+ expect(extent(all.filter(e=>layer(e,'EQ_ENV_FRONT')))).toEqual({x:0,y:0,w:1200,h:800});expect(extent(all.filter(e=>layer(e,'EQ_ENV_TOP'))).h).toBe(632);
+ expect(extent(all.filter(e=>layer(e,'EQ_NOM_TOP'))).h).toBe(600);expect(extent(all.filter(e=>layer(e,'EQ_NOM_RIGHT'))).w).toBe(600);
+ expect(shapes(all,'equipment-reference-mehx-glass','front')).toHaveLength(8);expect(shapes(all,'equipment-reference-mehx-shelf','front')).toHaveLength(6);expect(raw).toContain('MEHX_TOP_SUPPORT=NONE');expect(raw).toContain('MEHX_CLOSED_HANDLE_MM=32');
+ expect(entities(buildEquipmentDrawingDxf(d,'legacy')).filter(e=>v(e,8)?.startsWith('EQ_REF_'))).toHaveLength(0);expect(JSON.stringify(d)).toBe(before);
+});

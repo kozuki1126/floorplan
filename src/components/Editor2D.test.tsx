@@ -1695,3 +1695,9 @@ it('BILLY new explicit same-ID shelf has one authored rear board reference, not 
  const val=(key:string)=>Number(tag.match(new RegExp(` ${key}="([^"]+)"`))?.[1]);expect(val('x1')).toBeCloseTo(2.02,9);expect(val('x2')).toBeCloseTo(2.78,9);expect(val('y1')).toBeCloseTo(3.272,9);expect(val('y2')).toBeCloseTo(3.272,9);expect(tag).toContain('independent-rear-board-not-anchor');
  for(const old of [{...f,shapeKey:'shelf-open' as const},{...f,shapeKey:undefined}])expect(renderEditor(false,{fixtures:[old],initialScale:150})).not.toContain('fixture-billy-back-reference');
 });
+
+it('MEHX new closed reference plan body plus handle strip only, legacy remains generic',()=>{
+ const f:Fixture={...createFixture('custom',2,3),id:'mehx',assetPresetId:'maruzen-mehx-t126-closed632',shapeKey:'hot-storage-glass-double-closed',width:1.2,depth:.632,height:.8,x:2,y:3,rotation:30,placementMode:'floor'};
+ const markup=renderEditor(false,{fixtures:[f],initialScale:150});expect(markup.match(/data-role="fixture-mehx-nominal-body-reference"/g)).toHaveLength(1);expect(markup.match(/data-role="fixture-mehx-closed-handle-band-reference"/g)).toHaveLength(1);expect(markup.match(/data-role="fixture-mehx-closed-handle-reference"/g)).toHaveLength(2);expect(markup).toContain('not-support-plane');
+ const old={...f,assetPresetId:'maruzen-mehx-t126',shapeKey:'cabinet-solid' as const,depth:.6};expect(renderEditor(false,{fixtures:[old],initialScale:150})).not.toContain('fixture-mehx-nominal-body-reference');
+});

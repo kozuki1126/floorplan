@@ -9159,3 +9159,58 @@ describe('explicit 3D same-ray fixture overlap candidates',()=>{
     expect(ids(collectRayFixtureCandidatesFromHits([{object:foreign.mesh,distance:1},{object:same.mesh,distance:1}],[f('foreign','other'),f('same')],'active','all'))).toEqual(['same']);
   });
 });
+
+describe('MEHX-T126 exact closed handle-envelope two-pane native admission',()=>{
+ const preset='maruzen-mehx-t126-closed632',project=createDefaultProject('restaurant'),levels:Level[]=[{id:'active',name:'Upper',elevation:4,height:3.2,locked:false}];
+ const fixture:Fixture={...createFixture('custom',1,1,'active'),id:'mehx',name:'mehx',x:1,y:1,width:1.2,depth:.632,height:.8,rotation:0,placementMode:'floor',assetPresetId:preset,shapeKey:'hot-storage-glass-double-closed',manufacturer:'マルゼン',model:'MEHX-T126',fixtureTypeId:'mehx-type'};
+ const near=()=>builtinAssetForPreset(preset,'near','0.1.2')!;
+ const type=():FixtureTypeDefinition=>({id:'mehx-type',name:'MEHX-T126 closed OFF',width:1.2,depth:.632,height:.8,assetModelId:near().id,frontClearance:0,sideClearance:0,utilities:[]});
+ const bad:Partial<Fixture>[]=[{assetPresetId:'maruzen-mehx-t126'},{shapeKey:'cabinet-solid'},{manufacturer:'other'},{model:'spoof'},{kind:'counter'},{depth:.6},{depth:.6325},{height:.79},{placementMode:undefined},{placementMode:'surface'},{supportFixtureId:'fake'},{hostWallId:'fake'},{hostWallSide:1},{phase:'demolish'},{levelId:'other'}];
+ it('admits only exact closed floor reference; opaque fallback has two physical apertures and separate nominal worktop/handle',()=>{
+  expect(fastBuiltinFixtureImportRequests([fixture],[type()],[near()],'active')[0]?.asset?.storageKey).toBe(builtinAssetForPreset(preset,'far','0.1.2')?.storageKey);
+  for(const patch of bad)expect(fastBuiltinFixtureImportRequests([{...fixture,...patch}],[type()],[near()],'active')).toEqual([]);
+  const batch=createFastFixtureBatch([fixture],project),mesh=batch.getObjectByName('Fixture_FastBatch_Bodies_hot-storage-glass-double-closed') as THREE.InstancedMesh;
+  expect(mesh.count).toBe(1);for(let i=0;i<3;i++){expect(mesh.geometry.boundingBox!.min.getComponent(i)).toBeCloseTo(-.5,5);expect(mesh.geometry.boundingBox!.max.getComponent(i)).toBeCloseTo(.5,5);}
+  const local=new THREE.Mesh(mesh.geometry,new THREE.MeshBasicMaterial({side:THREE.DoubleSide}));local.updateMatrixWorld(true);
+  for(const x of [357.5,-55])for(const y of [360,500,640]){const hit=new THREE.Raycaster(new THREE.Vector3(x/1200,y/800-.5,-1),new THREE.Vector3(0,0,1)).intersectObject(local)[0];expect(hit.point.z*632).toBeCloseTo(288,4);}
+  for(const x of [-500,0,500]){const hit=new THREE.Raycaster(new THREE.Vector3(x/1200,1,310/632),new THREE.Vector3(0,-1,0)).intersectObject(local)[0];expect((hit.point.y+.5)*800).toBeCloseTo(800,4);}
+  for(const x of [535,-225])for(const z of [-161,259]){const hit=new THREE.Raycaster(new THREE.Vector3(x/1200,-1,z/632),new THREE.Vector3(0,1,0)).intersectObject(local)[0];expect(hit.point.y).toBeCloseTo(-.5,5);}
+  local.material.dispose();disposeTree(batch);
+ });
+ it('authenticates original Near/Far exact single two-pane normalized RGBA role and opaque PBR; no opaque glass shadow',async()=>{
+  for(const [lod,tri,bytes,sha,vertices,face,edge]of [['near',4880,307308,'643e79169062ec28d53c2a5ce1cf5a32a200b4e8ca148e8352edd88c6ca881fd',240,80,160],['far',490,37884,'1ed40bb6a1a3f134a3cb1ce1d1c111c2ac0665b567bd3cfabc73346966a25da6',48,16,32]]as const){
+   const asset=builtinAssetForPreset(preset,lod,'0.1.2')!,buf=await(await getBuiltinAssetBlob(asset.storageKey))!.arrayBuffer();expect(buf.byteLength).toBe(bytes);expect((await authenticateVerifiedNativeAsset(buf))?.sha256).toBe(sha);
+   const source=await parseImportedGltfBuffer(buf);
+   for(const patch of bad)expect(()=>createImportedFixtureRoot(source,{...fixture,...patch},type(),asset,project,levels,[{...fixture,...patch}],[])).toThrow('MEHX-T126');
+   const imported=createImportedFixtureRoot(source,fixture,type(),asset,project,levels,[fixture],[]);
+   expect(imported.userData).toMatchObject({importedAssetDeviceState:'off',importedAssetDoorState:'closed',importedAssetDisplayState:'empty-three-static-shelf-stages',importedAssetOpticalStatus:'illustrative-unverified',importedAssetSupportLoadStatus:'unverified',importedAssetDoorOpeningClearanceStatus:'unverified',importedAssetReferenceBodyDepthMm:600,importedAssetClosedHandleProjectionMm:32,importedAssetWorldBaseElevationMm:4000,importedAssetUniformScaleMicrounits:1000000,importedAssetRenderedTriangleCount:tri,importedAssetFittedSizeMm:{width:1200,depth:632,height:800}});
+   const world=new THREE.Box3().setFromObject(imported);expect(world.min.y).toBeCloseTo(4,6);expect(world.max.y).toBeCloseTo(4.8,6);
+   const meshes:THREE.Mesh[]=[];imported.traverse(o=>{expect(o).not.toBeInstanceOf(THREE.Light);if(o instanceof THREE.Mesh)meshes.push(o);});expect(meshes).toHaveLength(4);
+   const glass=meshes.find(m=>(m.material as THREE.Material).transparent)!,mat=glass.material as THREE.MeshStandardMaterial,color=glass.geometry.getAttribute('color') as THREE.BufferAttribute;
+   expect(glass.castShadow).toBe(false);expect(glass.receiveShadow).toBe(false);expect(mat.side).toBe(THREE.FrontSide);expect(mat.depthWrite).toBe(false);expect(mat.depthTest).toBe(true);expect(mat.opacity).toBe(1);expect(mat.emissive.getHex()).toBe(0);expect(color.normalized).toBe(true);expect(color.array).toBeInstanceOf(Uint16Array);expect(color.itemSize).toBe(4);expect(color.count).toBe(vertices);
+   const tuples=Array.from({length:vertices},(_,i)=>Array.from(color.array.slice(i*4,i*4+4)).join(','));expect(tuples.filter(t=>t==='32768,43253,45875,2294')).toHaveLength(face);expect(tuples.filter(t=>t==='24903,43908,45875,34734')).toHaveLength(edge);
+   for(const m of meshes.filter(m=>m!==glass)){expect(m.castShadow).toBe(true);expect((m.material as THREE.MeshStandardMaterial).emissive.getHex()).toBe(0);}
+   if(lod==='far'){
+    const old=color.array[3];color.array[3]=65535;expect(()=>prepareFastBuiltinPreview(imported)).toThrow('MEHX exact RGBA');color.array[3]=old;
+    mat.depthWrite=true;expect(()=>prepareFastBuiltinPreview(imported)).toThrow('MEHX exact RGBA');mat.depthWrite=false;
+    const opaque=meshes.find(m=>(m.material as THREE.Material).name==='Dark gaskets and blank inactive control recesses')!.material as THREE.MeshStandardMaterial;opaque.emissive.setRGB(.1,.1,.1);expect(()=>prepareFastBuiltinPreview(imported)).toThrow('MEHX exact opaque nonemissive material');opaque.emissive.setRGB(0,0,0);
+    const geom=glass.geometry,order=glass.renderOrder;prepareFastBuiltinPreview(imported);expect(imported.userData).toMatchObject({fastBuiltinDraws:4,fastBuiltinRenderTriangles:490,fastBuiltinTransparentMeshes:1});expect(glass.geometry).toBe(geom);expect(glass.geometry.getAttribute('color')).toBe(color);expect(glass.renderOrder).toBe(order);expect(glass.material).not.toBe(mat);expect((glass.material as THREE.MeshStandardMaterial).side).toBe(THREE.FrontSide);expect((glass.material as THREE.MeshStandardMaterial).depthWrite).toBe(false);
+    for(const m of meshes.filter(m=>m!==glass)){expect(m.material).toBeInstanceOf(THREE.MeshLambertMaterial);expect((m.material as THREE.MeshLambertMaterial).emissive.getHex()).toBe(0);}
+   }else{
+    const modelRoot=new THREE.Group(),level=levelRoot('active',4),proxy=new THREE.Group();proxy.name='Fixture_Proxy_mehx';proxy.userData={selectableType:'fixture',selectableId:fixture.id};proxy.add(new THREE.Mesh(new THREE.BoxGeometry(1.2,.8,.632),new THREE.MeshBasicMaterial()));level.add(proxy);modelRoot.add(level,imported);
+    const moved={...fixture,x:1.5,rotation:30};expect(updateRetainedFixtureTransforms(modelRoot,[moved],project,levels,[])).toBe(true);expect(imported.rotation.y).toBeCloseTo(-Math.PI/6,6);
+    for(const patch of [{depth:.6325},{model:'spoof'},{placementMode:'surface' as const},{supportFixtureId:'fake'}])expect(updateRetainedFixtureTransforms(modelRoot,[{...moved,...patch}],project,levels,[])).toBe(false);
+    modelRoot.remove(imported);disposeTree(modelRoot);
+   }
+   disposeTree(imported);disposeTree(source);
+  }
+ });
+ it('invalid dedicated MEHX exact inert authored box detailed/export; old generic unchanged',()=>{
+  const policy=deriveRenderingPolicy({intent:'viewing',viewSettings:{...DEFAULT_VIEW_SETTINGS,template:'work',showShadows:false},fixtureCount:1,requestedLod:'detailed'});
+  for(const value of [{...fixture,depth:.6325},{...fixture,model:'spoof'},{...fixture,assetPresetId:'other'},{...fixture,placementMode:'surface' as const}]){
+   const model=new THREE.Group(),helper=new THREE.Group();buildStackedStoreModel(model,helper,project,levels,'active',[],[value],[],[],[],[],DEFAULT_MATERIALS,policy.effectiveViewSettings,'detailed',1,()=>new THREE.MeshStandardMaterial({color:'#fff'}),policy);
+   const check=(root:THREE.Group)=>{const node=root.getObjectByName('Fixture_mehx')!;expect(node).toBeTruthy();const meshes:THREE.Mesh[]=[];node.traverse(o=>{expect(o).not.toBeInstanceOf(THREE.Light);if(o instanceof THREE.Mesh)meshes.push(o);});expect(meshes).toHaveLength(1);expect((meshes[0].material as THREE.MeshStandardMaterial).emissive.getHex()).toBe(0);const size=new THREE.Box3().setFromObject(node).getSize(new THREE.Vector3());expect(size.x).toBeCloseTo(value.width,6);expect(size.y).toBeCloseTo(value.height!,6);expect(size.z).toBeCloseTo(value.depth,6);};check(model);const staged=createGlbExportStaging(model,createLevelPresentationState());check(staged.root);staged.dispose();disposeTree(model);disposeTree(helper);
+  }
+  const old:Fixture={...fixture,assetPresetId:'maruzen-mehx-t126',shapeKey:'cabinet-solid',kind:'counter',depth:.6};expect(fastBuiltinFixtureImportRequests([old],[type()],[near()],'active')).toHaveLength(0);
+ });
+});

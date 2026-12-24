@@ -1479,3 +1479,14 @@ it('BILLY mandatory wall anchoring warning even old family across A4 SVG CSV DXF
  const svg=await (await svgBlob(d)).text();expect(svg.match(/data-billy-wall-anchoring-required="true"/g)).toHaveLength(2);expect(svg).toContain('data-billy-reference-status="valid"');expect(svg).toContain('data-billy-reference-status="needs-review"');expect(svg).toContain('title-billy-anchoring-warning');
  const raw=await dxfBlob(d).text();expect(raw).toContain('WALL ANCHORING REQUIRED BY MAKER');expect(raw).toContain('BILLY_WALL_ANCHORING=REQUIRED');expect(raw).toContain('BILLY_ANCHORING_STATUS=UNVERIFIED');expect(JSON.stringify(d)).toBe(before);
 });
+
+it('MEHX closed reference body and handle distinction cross-format, no inferred upper support',async()=>{
+ const d=makeDocument(createDefaultProject('retail'),[],[],[]),level=d.levels[0]!;
+ const f:Fixture={id:'mehx',name:'MEHX-T126',kind:'custom',manufacturer:'マルゼン',model:'MEHX-T126',assetPresetId:'maruzen-mehx-t126-closed632',shapeKey:'hot-storage-glass-double-closed',levelId:level.id,x:1,y:1,width:1.2,depth:.632,height:.8,rotation:0,color:'#fff',locked:false,placementMode:'floor'};
+ d.fixtures=[f,{...f,id:'edited',depth:.6,x:3},{...f,id:'old-mehx',assetPresetId:'maruzen-mehx-t126',shapeKey:'cabinet-solid',depth:.6,x:5}];const before=JSON.stringify(d);const a=equipmentScheduleEntries(d);
+ expect(a[0]!.lines[5]).toContain('閉時参考D632（本体D600＋取手32）・上面支持なし');expect(a[1]!.mountNeedsReview).toBe(true);expect(a[2]!.lines[5]).toBe('床置き');
+ const csv=(await fixturesCsvBlob(d).text()).replace(/^\uFEFF/,'').split('\r\n').map(l=>l.split(','));const i=(name:string)=>csv[0]!.indexOf(name);
+ expect(csv[1]![i('XY位置基準')]).toContain('閉時参考D632');expect(csv[2]![i('XY位置基準')]).toContain('要確認');expect(csv[3]![i('XY位置基準')]).not.toContain('MEHX');
+ const svg=await (await svgBlob(d)).text();expect(svg).toContain('data-mehx-reference-status="valid"');expect(svg).toContain('data-mehx-reference-status="needs-review"');
+ const raw=await dxfBlob(d).text();expect(raw).toContain('MEHX_CLOSED_REFERENCE_D_MM=632');expect(raw).toContain('MEHX_NOMINAL_BODY_D_MM=600');expect(raw).toContain('MEHX_TOP_SUPPORT=NONE');expect(JSON.stringify(d)).toBe(before);
+});

@@ -1,0 +1,555 @@
+{
+  "assetId": "maruzen-mehx-t126-closed632",
+  "revision": "0.1.2",
+  "manufacturer": "Maruzen",
+  "model": "MEHX-T126",
+  "dimensionsMm": {
+    "width": 1200,
+    "depth": 632,
+    "height": 800
+  },
+  "geometryScope": "Published nominal body 1200x600x800, approval drawing closed handle projection (32) yields derived closed reference D632 only. Door-open projection 411/392 and adjustment, installation, utility/cable/plumbing clearances excluded. Closed OFF; no functional machinery.",
+  "source": {
+    "product": "https://maruzen-kitchen.co.jp/product/warmer-all/hot-storage/item-szk_030/",
+    "drawing": "https://www.maruzen-kitchen.co.jp/pdf/syouninzu/MEHX-T126.pdf",
+    "drawingNumber": "05713 / 2025.5",
+    "relatedFamilyPhoto": "https://maruzen-kitchen.co.jp/maruzen-cms/wp-content/uploads/2025/10/MEHX-T156-3.jpg",
+    "secondaryExactModelListing": "https://www.tenpos.com/c/outlet-heat-machine/outlet-machine2/2500006920350",
+    "secondaryExactModelPlate": "https://tools.itembox.cloud/product/773/000000877373/000000877373-08.jpg"
+  },
+  "fidelity": {
+    "appearance": "Independent closed exterior with two transparent reference door windows, blank inactive controls and empty three reference shelf stages. No heating, steam, water, cable, electronics, airflow, operating doors, internal functional mechanism or installation/safety certification."
+  },
+  "placement": {
+    "mode": "floor",
+    "front": "Blender -Y / glTF +Z",
+    "referenceEnvelopeIncludesClosedHandles": true,
+    "nominalTopDepthMm": 600,
+    "supportSurface": false
+  },
+  "qaTargets": {
+    "envelopeToleranceMm": 0.05,
+    "lodTriangles": {
+      "near": 12000,
+      "mid": 3000,
+      "far": 500
+    }
+  },
+  "officialReferences": {
+    "nominalBodyWdhMm": [
+      1200,
+      600,
+      800
+    ],
+    "closedHandleProjectionMm": 32,
+    "doorOpenReferencesMm": [
+      411,
+      392
+    ],
+    "interiorWdhMm": [
+      745,
+      520,
+      460
+    ],
+    "staticShelfStages": 3,
+    "footPitchMm": [
+      760,
+      420
+    ],
+    "footLeftInsetMm": 65,
+    "rearFootNominalInsetMm": 57,
+    "adjusterRangeMm": [
+      0,
+      30
+    ]
+  },
+  "interiorScope": "Manufacturer effective interior W745 D520 H460 and three shelf stages are source facts only. Visible empty chamber, shelf planes and glazing are illustrative; effective usable volume, spacing, and individual interior geometry not certified.",
+  "appearanceLimitations": {
+    "rearDecorativeCue": "Older exact same item photo corroboration only; static visual dark marks, not true apertures or verified current component",
+    "shelfPerforations": "Authored static aperture pattern, no manufacturer perforation size/pitch or useful volume certified",
+    "controls": "Blank inactive visual cosmetics, not OEM display UI or control function",
+    "installation": "Approval drawing includes separate manufacturer installation/combustible separation requirements and official catalogue specifies separately supplied softener; not included in geometry or compliance assessment."
+  },
+  "sourceFacts": {
+    "assetIdProposed": "maruzen-mehx-t126-closed632",
+    "legacyGenericId": "maruzen-mehx-t126",
+    "officialProduct": "https://maruzen-kitchen.co.jp/product/warmer-all/hot-storage/item-szk_030/",
+    "officialDrawing": "https://www.maruzen-kitchen.co.jp/pdf/syouninzu/MEHX-T126.pdf",
+    "drawingNumber": "05713 / 2025.5",
+    "exactModel": "MEHX-T126",
+    "officialNominalBodyWdhMm": [
+      1200,
+      600,
+      800
+    ],
+    "drawingClosedHandleProjectionMm": 32,
+    "derivedClosedReferenceWdhMm": [
+      1200,
+      632,
+      800
+    ],
+    "drawingDoorOpenProjectionReferencesMm": [
+      411,
+      392
+    ],
+    "officialInteriorWdhMm": [
+      745,
+      520,
+      460
+    ],
+    "officialShelfStages": 3,
+    "officialDoor": "front pair of glass doors closed, right control and lower service panel",
+    "officialTopUse": "manufacturer describes tabletop work surface; geometry only, no fixture/load/installation certification",
+    "footPitchDrawingMm": [
+      760,
+      420
+    ],
+    "footCenterDrawingReference": {
+      "frontViewLeftInsetMm": 65,
+      "rearNominalInsetMm": 57,
+      "adjusterRangeMm": [
+        0,
+        30
+      ],
+      "note": "Side front 106 annotation begins at body face rather than nominal table edge, whose position is not separately annotated. Derive depth center positions from rear nominal inset57 and pitch420 only; do not claim additional front offset. Static minimum pose."
+    },
+    "officialFamilyPhoto": {
+      "url": "https://maruzen-kitchen.co.jp/maruzen-cms/wp-content/uploads/2025/10/MEHX-T156-3.jpg",
+      "model": "MEHX-T156 related width variant; styling reference only, not T126"
+    },
+    "secondaryExactUsedPhoto": {
+      "listing": "https://www.tenpos.com/c/outlet-heat-machine/outlet-machine2/2500006920350",
+      "front": "https://tools.itembox.cloud/product/773/000000877373/000000877373-01.jpg",
+      "sameItemModelPlate": "https://tools.itembox.cloud/product/773/000000877373/000000877373-08.jpg",
+      "limits": "Used listing 2018 unit measured H850 differs from current official H800; visual corroboration only, not dimensions, condition or exact current revision",
+      "rear": "https://tools.itembox.cloud/product/773/000000877373/000000877373-04.jpg",
+      "rearInterpretation": "Older exact-SKU same-unit photo shows rear service horizontal slotted surface; static cues only, not verified current rear design or air path. No internal mechanism/cable represented."
+    },
+    "placement": "Floor static, modeled closed handle envelope; official door open projections, service/installation requirements and separate cable/water/softener excluded; no support eligibility without separate proof",
+    "rights": "Independent visual model; no source photos, logos, CAD or manufacturer drawing included"
+  },
+  "validation": {
+    "assetId": "maruzen-mehx-t126-closed632",
+    "revision": "0.1.2",
+    "blenderVersion": "4.3.2",
+    "targetMm": [
+      1200,
+      632,
+      800
+    ],
+    "lods": [
+      {
+        "lod": "near",
+        "source": {
+          "minMm": [
+            -600.0000238418579,
+            -316.0000145435333,
+            0.0
+          ],
+          "maxMm": [
+            600.0000238418579,
+            316.0000145435333,
+            799.9999523162842
+          ],
+          "envelopeMm": [
+            1200.0000476837158,
+            632.0000290870667,
+            799.9999523162842
+          ],
+          "triangles": 4880,
+          "materials": 4
+        },
+        "glbRoundTrip": {
+          "minMm": [
+            -600.0000238418579,
+            -316.0000145435333,
+            0.0
+          ],
+          "maxMm": [
+            600.0000238418579,
+            316.0000145435333,
+            799.9999523162842
+          ],
+          "envelopeMm": [
+            1200.0000476837158,
+            632.0000290870667,
+            799.9999523162842
+          ],
+          "triangles": 4880,
+          "materials": 4
+        },
+        "glbBytes": 307308,
+        "glbSha256": "643e79169062ec28d53c2a5ce1cf5a32a200b4e8ca148e8352edd88c6ca881fd",
+        "blendSha256": "ee8f95d280946159eb02e612484f57ac49997be17ecfcba71c365788a5ff1ea6",
+        "drawPrimitives": 4,
+        "checks": {
+          "sourceEnvelope": true,
+          "roundTripEnvelope": true,
+          "roundTripAnchor": true,
+          "identityTransforms": true,
+          "triangleBudget": true,
+          "drawBudget": true,
+          "sizeBudget": true,
+          "materials": true,
+          "noExternalUri": true,
+          "assetExtras": true
+        },
+        "result": "PASS"
+      },
+      {
+        "lod": "mid",
+        "source": {
+          "minMm": [
+            -600.0000238418579,
+            -316.0000145435333,
+            0.0
+          ],
+          "maxMm": [
+            600.0000238418579,
+            316.0000145435333,
+            799.9999523162842
+          ],
+          "envelopeMm": [
+            1200.0000476837158,
+            632.0000290870667,
+            799.9999523162842
+          ],
+          "triangles": 1828,
+          "materials": 4
+        },
+        "glbRoundTrip": {
+          "minMm": [
+            -600.0000238418579,
+            -316.0000145435333,
+            0.0
+          ],
+          "maxMm": [
+            600.0000238418579,
+            316.0000145435333,
+            799.9999523162842
+          ],
+          "envelopeMm": [
+            1200.0000476837158,
+            632.0000290870667,
+            799.9999523162842
+          ],
+          "triangles": 1828,
+          "materials": 4
+        },
+        "glbBytes": 122096,
+        "glbSha256": "3dce59c519d9c527e12f800117c3e397b37e308e3443ee29509e2b856dbbb9de",
+        "blendSha256": null,
+        "drawPrimitives": 4,
+        "checks": {
+          "sourceEnvelope": true,
+          "roundTripEnvelope": true,
+          "roundTripAnchor": true,
+          "identityTransforms": true,
+          "triangleBudget": true,
+          "drawBudget": true,
+          "sizeBudget": true,
+          "materials": true,
+          "noExternalUri": true,
+          "assetExtras": true
+        },
+        "result": "PASS"
+      },
+      {
+        "lod": "far",
+        "source": {
+          "minMm": [
+            -600.0000238418579,
+            -316.0000145435333,
+            0.0
+          ],
+          "maxMm": [
+            600.0000238418579,
+            316.0000145435333,
+            799.9999523162842
+          ],
+          "envelopeMm": [
+            1200.0000476837158,
+            632.0000290870667,
+            799.9999523162842
+          ],
+          "triangles": 490,
+          "materials": 4
+        },
+        "glbRoundTrip": {
+          "minMm": [
+            -600.0000238418579,
+            -316.0000145435333,
+            0.0
+          ],
+          "maxMm": [
+            600.0000238418579,
+            316.0000145435333,
+            799.9999523162842
+          ],
+          "envelopeMm": [
+            1200.0000476837158,
+            632.0000290870667,
+            799.9999523162842
+          ],
+          "triangles": 490,
+          "materials": 4
+        },
+        "glbBytes": 37884,
+        "glbSha256": "1ed40bb6a1a3f134a3cb1ce1d1c111c2ac0665b567bd3cfabc73346966a25da6",
+        "blendSha256": null,
+        "drawPrimitives": 4,
+        "checks": {
+          "sourceEnvelope": true,
+          "roundTripEnvelope": true,
+          "roundTripAnchor": true,
+          "identityTransforms": true,
+          "triangleBudget": true,
+          "drawBudget": true,
+          "sizeBudget": true,
+          "materials": true,
+          "noExternalUri": true,
+          "assetExtras": true
+        },
+        "result": "PASS"
+      }
+    ],
+    "result": "PASS",
+    "limits": [
+      "No manufacturer visual endorsement, glass strength, heat, steam, plumbing, operation, load, installation or safety certification",
+      "No app integration"
+    ]
+  },
+  "strictValidation": [
+    {
+      "lod": "near",
+      "sha256": "643e79169062ec28d53c2a5ce1cf5a32a200b4e8ca148e8352edd88c6ca881fd",
+      "topPlaneBoundsMm": [
+        1198.0001220703125,
+        0.0,
+        598.0000610351562
+      ],
+      "rawTriangles": 4880,
+      "degenerateTriangles": 0,
+      "draws": 4,
+      "strictMinMm": [
+        -600.0000238418579,
+        0.0,
+        -316.0000145435333
+      ],
+      "strictMaxMm": [
+        600.0000238418579,
+        799.9999523162842,
+        316.0000145435333
+      ],
+      "actualMinMm": [
+        -600.0,
+        0.0,
+        -316.0
+      ],
+      "actualMaxMm": [
+        600.0,
+        799.9999389648438,
+        316.0
+      ],
+      "checks": {
+        "identity": true,
+        "strictMatchesActual": true,
+        "actualNominalEnvelope": true,
+        "bottomAnchor": true,
+        "nonDegenerate": true,
+        "drawCap": true,
+        "rawTriangleCap": true,
+        "exactAssetExtras": true,
+        "noExternalUri": true,
+        "noTexture": true
+      },
+      "pass": true
+    },
+    {
+      "lod": "mid",
+      "sha256": "3dce59c519d9c527e12f800117c3e397b37e308e3443ee29509e2b856dbbb9de",
+      "topPlaneBoundsMm": [
+        1198.0001220703125,
+        0.0,
+        598.0000610351562
+      ],
+      "rawTriangles": 1828,
+      "degenerateTriangles": 0,
+      "draws": 4,
+      "strictMinMm": [
+        -600.0000238418579,
+        0.0,
+        -316.0000145435333
+      ],
+      "strictMaxMm": [
+        600.0000238418579,
+        799.9999523162842,
+        316.0000145435333
+      ],
+      "actualMinMm": [
+        -600.0,
+        0.0,
+        -316.0
+      ],
+      "actualMaxMm": [
+        600.0,
+        799.9999389648438,
+        316.0
+      ],
+      "checks": {
+        "identity": true,
+        "strictMatchesActual": true,
+        "actualNominalEnvelope": true,
+        "bottomAnchor": true,
+        "nonDegenerate": true,
+        "drawCap": true,
+        "rawTriangleCap": true,
+        "exactAssetExtras": true,
+        "noExternalUri": true,
+        "noTexture": true
+      },
+      "pass": true
+    },
+    {
+      "lod": "far",
+      "sha256": "1ed40bb6a1a3f134a3cb1ce1d1c111c2ac0665b567bd3cfabc73346966a25da6",
+      "topPlaneBoundsMm": [
+        1200.0,
+        0.0,
+        600.0
+      ],
+      "rawTriangles": 490,
+      "degenerateTriangles": 0,
+      "draws": 4,
+      "strictMinMm": [
+        -600.0000238418579,
+        0.0,
+        -316.0000145435333
+      ],
+      "strictMaxMm": [
+        600.0000238418579,
+        799.9999523162842,
+        316.0000145435333
+      ],
+      "actualMinMm": [
+        -600.0,
+        0.0,
+        -316.0
+      ],
+      "actualMaxMm": [
+        600.0,
+        799.9999389648438,
+        316.0
+      ],
+      "checks": {
+        "identity": true,
+        "strictMatchesActual": true,
+        "actualNominalEnvelope": true,
+        "bottomAnchor": true,
+        "nonDegenerate": true,
+        "drawCap": true,
+        "rawTriangleCap": true,
+        "exactAssetExtras": true,
+        "noExternalUri": true,
+        "noTexture": true
+      },
+      "pass": true
+    }
+  ],
+  "additionalArchiveProofs": {
+    "geometry-validation.json": "ccb748284f4791206fdb0b7c549ef74c0db9c8019e47dd92e982b8ac513e5048",
+    "outer-plane-overlap.json": "a97b88a9ddef096f8bc0f650b6f3e38642161c2a48869a2c4fdc903e2a5d2a3e",
+    "visual-review.json": "65586b6cb7e9ba5fa750e267992d2808567a76cd76e830618d7763b4c8468200",
+    "fixed-near-ab.jpg": "24ed36fd425880a2ec7a05588bcc663ca48ca8856914ef51b9cf333037937912",
+    "revisions/v010/outer-plane-overlap.json": "2b5c8f0c54428df3593560adf1b8cda5c6c789ba59a43e0b4249c93e66a3b6dc"
+  },
+  "presetManufacturer": "マルゼン",
+  "catalogContract": {
+    "presetId": "maruzen-mehx-t126-closed632",
+    "kind": "custom",
+    "category": "kitchen",
+    "shapeKey": "hot-storage-glass-double-closed",
+    "placementMode": "floor",
+    "exactModeledClosedDimensionsMm": [
+      1200,
+      632,
+      800
+    ],
+    "publishedBodyDimensionsMm": [
+      1200,
+      600,
+      800
+    ],
+    "closedHandleProjectionMm": 32,
+    "dimensionScope": "derived-closed-body-with-handle-open-installation-clearance-unverified",
+    "wholeInstalledOccupancyUnverified": true,
+    "ownSupport": false,
+    "upperSupport": false,
+    "legacyPresetId": "maruzen-mehx-t126",
+    "legacyUnchanged": true
+  },
+  "sourceArchive": {
+    "path": "assets/pilots/maruzen-mehx-t126-closed632-v0.1.2-candidate.zip",
+    "sha256": "ba946350a6f5fe4f3c29cf54b1f9f3a26569b6612413a4f1d18c3015f3682265",
+    "revision": "0.1.2"
+  },
+  "runtimeEvidence": {
+    "snapshotIndexSha256": "c95328d9a49b505aa73b051f298481eac0f66a8bfc2542882120ac282e21cc05",
+    "sourceManifestBeforeAfterSha256": "763cc4e9f48969529bc4703b571a3c9e1fddfb56a937b2d217080dcf282606c3",
+    "renderer": {
+      "environment": "VM software WebGL only, not physical GPU or optics certification",
+      "isolatedNative": 1,
+      "farTriangles": 490,
+      "farDraws": 4,
+      "fullNative": 12,
+      "fullTriangles": 4502,
+      "fullDraws": 37,
+      "invalidNative": 0,
+      "pairedNative": 2,
+      "pairedTriangles": 980,
+      "pairedDraws": 8,
+      "rawChecks": "76/76 total (18 isolated+18 full+4 invalid+36 paired)",
+      "raw": "Authenticated Near4880/4, Far490/4. Isolated and full 18/18 independent raw checks each; two physical-thickness illustrative panes, exact normalized Uint16 RGBA window markers, 18 window plus18 rear rays, independent shelf/feet/closed handle reference. Invalid4/4: new mismatches exact authored inert box, historical old D600 generic proxy extents unchanged. No emission/light for new, glass no opaque shadow only authenticated role. Paired two separate units 18/18 raw checks each, same JSON and valid native transparency, sampled views only; no general optical or material certification.",
+      "limitations": "single mesh two panes, object-level sorting not general optics; gray steel and faint glass edge/contact shadow, no practical operation or certification."
+    },
+    "ui": "17/17 exact new closed modeled reference W1200 D632 H800 vs old generic D600 counter; body600 and handle32 not support, no upper support, invalid refs cleared without movement, +0.5 strict mismatch yet FL0 valid authored floor, rotation Undo/mobile/reload. Actual open and installed occupancy unknown.",
+    "drawings": "A3 exact48 native paths 1:20, old/edited24; body600 vs closed632 separate, two pane/three stage references, 6 DXF R12 audit/fix0; no upper support, A4/CSV/SVG/DXF close and open/install caveats; JSON unchanged. No JIS certification.",
+    "proofFiles": [
+      {
+        "path": "evidence/aaa-20261224-1705/mehx-jis-crossformat-actual.zip",
+        "bytes": 155119,
+        "sha256": "7bef451a0e1458a39254db9b8b5aa331f4306ef50366eb9d02e52cbd59e11163"
+      },
+      {
+        "path": "evidence/aaa-20261224-1705/mehx-jis-native-pdf-exact.zip",
+        "bytes": 409498,
+        "sha256": "9520b3c31fd386b9155498560c84df68cbda3f65fbfda6d30e4b5aae494978fc"
+      },
+      {
+        "path": "evidence/aaa-20261224-1705/mehx-jis-a3-a4-pdf.zip",
+        "bytes": 356817,
+        "sha256": "e41fdf349acd1021874e6f5d122067e4c3c99e16663821afedbc6f1114d3299c"
+      },
+      {
+        "path": "evidence/aaa-20261224-1705/mehx-jis-native-pdf-controls.zip",
+        "bytes": 610229,
+        "sha256": "27568d72871eb8df455e517dcfdfc58c8623d843694ba9099400b0c882a6829d"
+      },
+      {
+        "path": "evidence/aaa-20261224-1705/mehx-ui-actual.zip",
+        "bytes": 1537726,
+        "sha256": "70e271ca88dd26ae00c2303d9b88813aad05c9bae188a80580033876e25cc3a2"
+      },
+      {
+        "path": "evidence/aaa-20261224-1705/mehx-renderer-final-actual-compact.zip",
+        "bytes": 433800,
+        "sha256": "5c04211c391fd32e53a42f1495cce68fce824dcf5390f12541e5c0b97aa9132b"
+      }
+    ],
+    "suiteLog": {
+      "path": "evidence/aaa-20261224-1705/full-suite-final.log",
+      "sha256": "229f26db01ae3c508e5f80b9cc1047a6af5598b3d171f67c00fb170070c2ae80"
+    }
+  },
+  "release": "not released"
+}

@@ -118,3 +118,8 @@ it('MGTX nominal F and prior E generic exact model results remain separate',()=>
 it('BILLY same catalog ID has one native candidate with exact article query',()=>{
  const found=searchCatalog(index,'005.220.47','furniture','builtin').results.map(e=>e.preset.id);expect(found.filter(id=>id==='ikea-billy-80-202')).toHaveLength(1);
 });
+
+it('MEHX new closed632 native and old body600 generic remain distinct',()=>{
+ const native=searchCatalog(index,'MEHX-T126','kitchen','builtin').results.map(e=>e.preset.id),old=searchCatalog(index,'MEHX-T126','kitchen','generic').results.map(e=>e.preset.id);
+ expect(native).toContain('maruzen-mehx-t126-closed632');expect(old).toContain('maruzen-mehx-t126');expect(old).not.toContain('maruzen-mehx-t126-closed632');
+});

@@ -952,3 +952,10 @@ it('BILLY same ID storage preserves old explicit and absent generic shape/model 
  const doc=makeDocument(createDefaultProject('retail'),[],[old,absent,fresh],[]);const got=parseDocument(JSON.stringify(doc))!;
  expect(got.fixtures[0]).toMatchObject({shapeKey:'shelf-open',model:'BILLY 80×28×202',x:1,y:1,rotation:30});expect(got.fixtures[1].shapeKey).toBeUndefined();expect(got.fixtures[1].model).toBeUndefined();expect(got.fixtures[2]).toMatchObject({shapeKey:'bookcase-six-bay-anchoring-reference',model:'BILLY 005.220.47 / white',x:3});
 });
+
+it('MEHX new closed632 reference roundtrips distinct from legacy nominalD600; invalid support ref clears only',()=>{
+ const old={...createFixture('counter',1,1),id:'old',assetPresetId:'maruzen-mehx-t126',shapeKey:'cabinet-solid' as const,width:1.2,depth:.6,height:.8,manufacturer:'マルゼン',model:'MEHX-T126',x:1,y:1};
+ const fresh={...createFixture('custom',3,2),id:'new',assetPresetId:'maruzen-mehx-t126-closed632',shapeKey:'hot-storage-glass-double-closed' as const,placementMode:'floor' as const,width:1.2,depth:.632,height:.8,manufacturer:'マルゼン',model:'MEHX-T126',x:3,y:2,rotation:30};
+ const doc=makeDocument(createDefaultProject('retail'),[],[old,fresh],[]),got=parseDocument(JSON.stringify(doc))!;expect(got.fixtures[0]).toMatchObject({assetPresetId:old.assetPresetId,shapeKey:'cabinet-solid',depth:.6,x:1,y:1});expect(got.fixtures[1]).toMatchObject({assetPresetId:fresh.assetPresetId,shapeKey:'hot-storage-glass-double-closed',depth:.632,x:3,y:2,rotation:30});
+ const invalid=parseDocument(JSON.stringify({...doc,fixtures:[old,{...fresh,placementMode:'surface',supportFixtureId:'old'}]}))!;expect(invalid.fixtures[1].supportFixtureId).toBeUndefined();expect(invalid.fixtures[1]).toMatchObject({x:3,y:2,rotation:30,depth:.632});
+});
