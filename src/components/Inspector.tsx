@@ -25,6 +25,7 @@ import { FLOOR_WALL_GAPS_MM, CEILING_PANEL_PRESET_ID, XFX_LIGHT_PRESET_ID, isVis
 import { createZoneShapePreset2D, type ZoneShapePreset2D } from '../lib/zoneShapePresets2D';
 import { LengthInput } from './LengthInput';
 import { FixtureUnitCostInput, fixtureUnitCostReference } from './FixtureUnitCostInput';
+import { FixturePairMeasurementThumbnail } from './FixturePairMeasurementThumbnail';
 import { BasicFixtureAngleInput } from './BasicFixtureAngleInput';
 import { formatLengthInput, type LengthInputUnit } from '../lib/units';
 import { buildCatalogSearchIndex, catalogNativeManifest, searchCatalog, type CatalogModelFilter } from '../lib/catalogSearch';
@@ -1341,6 +1342,7 @@ export function Inspector({
                 <span>中心間距離</span><strong>{formatLengthInput(measurement.centerDistance,'mm')} mm</strong>
                 <span>中心差（対象−選択）</span><strong>X {formatLengthInput(measurement.centerDx,'mm')} / Y {formatLengthInput(measurement.centerDy,'mm')} mm</strong>
               </div>}
+              {measurement&&measurementReference&&<FixturePairMeasurementThumbnail source={fixture} target={measurementReference}/>}
               {(isMgtxNominalReference(fixture)||Boolean(measurementReference&&isMgtxNominalReference(measurementReference)))&&<small className="hint model-reference-warning" data-role="mgtx-nominal-precision-scope">公称図面外形のみ確認。実前面突出・全占有・安全離隔は未確認です。</small>}
               <small className="hint">回転後の矩形外形を図面上で測定（同階床置きのみ）。設計値のみで、他の障害物・通行・施工安全性は確認しません。設計データは変更されません。</small>
             </div>
