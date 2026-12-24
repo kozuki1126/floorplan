@@ -247,3 +247,10 @@ it('BYFP56D visible-only 1:5 native37 paths and 8mm physical side thickness',()=
  const split=splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,f.id));expect(split.labels.map(v=>v.text)).toEqual(['W 620','H 8','D 620']);expect(split.shapes.filter(x=>x.kind==='rect'&&x.strokeWidth===.45).map(x=>[x.w,x.h])).toEqual([[124,124],[124,1.6],[124,1.6]]);
  expect(split.shapes).toHaveLength(37);expect(splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,'legacy')).shapes).toHaveLength(24);
 });
+
+it('ZAP A25706 52 native paths with base and schematic grid, legacy envelope only',()=>{
+ const f:Fixture={...fixture,id:'zap',name:'A25706',kind:'shelf',manufacturer:'ZAP',model:'A25706 片面メッシュ スタート',assetPresetId:'zap-a25706-single-mesh-925515',shapeKey:'gondola-single-mesh-base',width:.925,depth:.515,height:1.2,placementMode:'floor'};
+ const d=makeDocument(createDefaultProject('retail'),[],[f,{...f,id:'legacy',assetPresetId:'zap-gondola-900-450-1200',shapeKey:'shelf-gondola',manufacturer:'ZAP / 店舗什器カタログ',model:'W900 D450 H1200',width:.9,depth:.45}],[]);
+ const split=splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,f.id));expect(split.labels.map(v=>v.text)).toEqual(['W 925','H 1200','D 515']);expect(split.shapes.filter(x=>x.kind==='rect'&&x.strokeWidth===.45).map(x=>[x.w,x.h])).toEqual([[46.25,25.75],[46.25,60],[25.75,60]]);
+ expect(split.shapes).toHaveLength(52);expect(splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,'legacy')).shapes).toHaveLength(24);
+});

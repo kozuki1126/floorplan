@@ -1,0 +1,151 @@
+{
+  "assetId": "zap-a25706-single-mesh-925515",
+  "revision": "0.1.1",
+  "shapeKey": "gondola-single-mesh-base",
+  "maker": "ZAP",
+  "model": "A25706 片面メッシュ スタート",
+  "nominalMm": [
+    925,
+    515,
+    1200
+  ],
+  "nominalCatalogueMm": [
+    900,
+    450,
+    1200
+  ],
+  "baseStageHeightMm": 110,
+  "placementMode": "floor",
+  "supportSurface": false,
+  "fidelity": {
+    "appearance": "Independent white steel single starter mesh frame, included base only, blank pale blue-grey rail. Mesh pitch/diameters and component dimensions approximate. No optional shelves or hooks."
+  },
+  "sources": [
+    {
+      "url": "https://zap-ss.com/uploads/Products/tenpoJuki/gondorajuki/steelGondoraJuki-oneMesh_price.pdf#page=1",
+      "facts": "Official p1/printed8: W900 nominal=925 standalone(S), D450=(515) envelope, H1200, exact A25706 S. Base stage FL110 included; upper four pictured shelves separately sold, two connected units family image."
+    },
+    {
+      "url": "https://zap-ss.com/uploads/TOPpage/SideBanner/ZAPJukicatalog.pdf#page=9",
+      "facts": "Official catalogue family mesh, dimensional semantics and S/C, no accessory shelves in candidate."
+    }
+  ],
+  "qaTargets": {
+    "lodTriangles": {
+      "near": 12000,
+      "mid": 3000,
+      "far": 500
+    }
+  },
+  "limits": [
+    "Old generic 900×450 remains unchanged; no auto migration. Static floor empty, no upper support, no functional hooks, load, assembly, fixing, stability, safety or JIS certification. Mesh and base details independently approximate. No copied source photo/texture/logo/CAD."
+  ],
+  "additionalArchiveProofs": {
+    "validation.json": "c23ff897805e899f46a9e299383a98e262ee794bce9d22ad550693158dc5b3c6",
+    "strict-validation.json": "fd41d52caadd19d79ae5a4732f4fc2efcc280de78832bf188eedec4941e6835d",
+    "geometry-validation.json": "24a01d74447449c21c089ae9a899e01c59e924a1af1bb5b4533faf986ea1c2c7",
+    "outer-plane-overlap.json": "3fd0b22ca10ed80a9d6750cc169f7f1930e28161e2267613275a492359bd18aa",
+    "mesh-role-equality.json": "19a89422ff87f38c9f850ba5e83a46552ea254745e661eba9014435dacfe16c3",
+    "review-four.jpg": "5091a0f78c6cc91b3a990b9bf8450254065e5468af21690626832b0348dc6cab",
+    "review-ab.jpg": "eba3801083b16c5becd9fd55c7199698c0d81dc3263a26afeb09f06884bfcbb3"
+  },
+  "dimensionsMm": {
+    "width": 925,
+    "depth": 515,
+    "height": 1200
+  },
+  "manufacturer": "ZAP",
+  "presetManufacturer": "ZAP",
+  "catalogContract": {
+    "presetId": "zap-a25706-single-mesh-925515",
+    "kind": "shelf",
+    "category": "display",
+    "shapeKey": "gondola-single-mesh-base",
+    "placementMode": "floor",
+    "exactStandaloneEnvelopeMm": [
+      925,
+      515,
+      1200
+    ],
+    "catalogueNominalMm": [
+      900,
+      450,
+      1200
+    ],
+    "officialBaseStageFlMm": 110,
+    "independentMeshOpenings": [
+      35,
+      42
+    ],
+    "meshOpeningSizesNotManufacturerCertified": true,
+    "optionalShelvesHooksModeled": false,
+    "geometricOnly": true,
+    "supportSurface": false,
+    "ownSurfaceSupport": false,
+    "upperSupport": false,
+    "legacyPresetId": "zap-gondola-900-450-1200",
+    "legacy900x450x1200Unchanged": true
+  },
+  "sourceArchive": {
+    "path": "assets/pilots/zap-a25706-single-mesh-925515-v0.1.1-candidate.zip",
+    "bytes": 814710,
+    "sha256": "e96f778f6fee9c6b12d39c54625e256e0f3f5c1d292f766e734557f800becfaa",
+    "revision": "0.1.1"
+  },
+  "release": "not released",
+  "runtimeEvidence": {
+    "snapshotIndexSha256": "a4bf74fc3c595321d304914c316a90e68be79690ebc34e3fd9ea6acd9ba12522",
+    "sourceManifestBeforeAfterSha256": "b50035e7aa3bc11cfdf9c9ecb6452f3915fa70a48af59c0689edaaae34fe5998",
+    "suiteSummary": "140 files / 2227 passed / 0 failed, docs167/0, duration80.82s; final suite SHA80b181f810e1ba0faecb4ac234dd277c09139712da13f9397af192e572a1fc87",
+    "renderer": {
+      "environment": "VM software WebGL only; no physical GPU or AAA certification",
+      "isolatedNative": 1,
+      "farTriangles": 358,
+      "farDraws": 4,
+      "farBytes": 24012,
+      "fullNative": 12,
+      "fullTriangles": 4504,
+      "fullDraws": 41,
+      "fullBytes": 302548,
+      "invalidNative": 0,
+      "rawChecks": "41/41 (18 isolated,19 full,4 invalid)",
+      "raw": "Near1908/4 exact 925×515×1200, true 1470 clear-cell rays, 15+15 wire hits, 9 base FL110, 9 no upper shelves, four feet, rail900×25×20, opaque non-emissive. Full12 native and protected BYFP fractional FL, EPD,6H,SSU,TRE,BW,FT. Invalid old catalog shelf-gondola7draw; new W900/D450/model mismatch each exact inert box1 draw, no emission or support. All JSON exact.",
+      "isolatedGlb": {
+        "bytes": 875152,
+        "sha256": "e8120ef0e7a2f1f6e571876a86c17998bcd643a7c2cdb2d4d4187ff6ea014230"
+      },
+      "fullGlb": {
+        "bytes": 10041244,
+        "sha256": "56780a68db3426090e1a1e34a7a6302eb1160f0d8a54d53f640cb1dab3ca139c"
+      },
+      "invalidGlb": {
+        "bytes": 1447472,
+        "sha256": "5a9e212e7f52747cfb01457c6a6d621689a119a95c33aefbef73727731418692"
+      },
+      "limitations": "Fine mesh can show moire at distance, darker side posts and simplified slot cues; no load, fixing, assembly, safety or actual equipment certification. 1470 model clear cells not OEM pitch."
+    },
+    "uiSummary": "21/21 actual; single starter925×515×1200 and old nominal900×450×1200 separate, supplied base FL110, optional upper shelves not included, 5 plan marks, +0.5 mismatch dedicated marks hidden with valid geometric FL, W900 wrong dimensions rejected, no support/Undo/320/390/reimport, error0.",
+    "drawingSummary": "A3 native52 paths 1:20 true W925 D515 H1200, nominal W900 D450 separate, base FL110 only, optional upper shelves excluded; 7×7 schematic not modeled 35×42 and not OEM. Old and edited 900×450 generic24/no dedicated marks, exact-only plan. Six R12 CAD audit0/fix0/true dimensions after re-save, arch m audit0, CSV/A4/SVG/DXF/JSON exact. No formal JIS conformance.",
+    "evidenceFiles": {
+      "rendererCompact": "evidence/aaa-20261224-2035/zap-renderer-final-actual-compact.zip",
+      "crossformat": "evidence/aaa-20261224-2035/zap-jis-crossformat-actual.zip",
+      "nativePdf": "evidence/aaa-20261224-2035/zap-jis-native-pdf.zip",
+      "planSchedule": "evidence/aaa-20261224-2035/zap-jis-a3-a4-pdf.zip",
+      "legacyPdf": "evidence/aaa-20261224-2035/zap-jis-legacy-pdf.zip",
+      "editedPdf": "evidence/aaa-20261224-2035/zap-jis-edited-pdf.zip",
+      "suite": "evidence/aaa-20261224-2035/full-suite-final.log",
+      "ui": "evidence/aaa-20261224-2035/zap-a25706-ui-final-actual.zip"
+    },
+    "ledgerSummary": "ZAP frozen a4bf74fc actual ISO1/full12/invalid0 raw41/41; UI21/21; JIS native52/R12 six audit0; full suite140/2227/0. evidence/aaa-20261224-2035/zap-renderer-final-actual-compact.zip; zap-jis-crossformat-actual.zip; zap-jis-native-pdf.zip; zap-jis-a3-a4-pdf.zip; zap-jis-legacy-pdf.zip; zap-jis-edited-pdf.zip; full-suite-final.log. zap-a25706-ui-final-actual.zip.",
+    "evidenceSha256": {
+      "rendererCompact": "59e52a2cfae39a316f25a4ce6f0df9c0da0c86b855bd61d291a2d2f36001a54d",
+      "crossformat": "0568258660983a358f118f781203fa3a4a889158753c69286391556bfe3ab9cd",
+      "nativePdf": "468118d6fb90fa146d2f722f3f8622f462fedac9e94e4247741580d5a46c8995",
+      "planSchedule": "e15d34ca36a7374625986bd1659802dc34b32dbf62fae48dd578ecb83cd7a9f0",
+      "legacyPdf": "f6a8481ee04c7c44c29b10eb62d593d48d5cbbc940e9f5158622f1c29df0c798",
+      "editedPdf": "9c7ed18031a28026b9d188a188f568b36a066d37082e442c7613ff1f9bf09d75",
+      "suite": "80b181f810e1ba0faecb4ac234dd277c09139712da13f9397af192e572a1fc87",
+      "ui": "49cceb02b72527e49af4a84e1619cc29ad18de1a33c16fb3bc87fc0a299092b6"
+    }
+  }
+}

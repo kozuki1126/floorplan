@@ -216,3 +216,7 @@ it('VEDBO white table-only catalog has no chairs, no support and separate generi
 it('TRE standard worktop differs from full backguard H1000 with source depth but approximate inner dimensions',()=>{
  const old=catalogModelAvailability('tanico-tre-3s-120'),fresh=catalogModelAvailability('tanico-tre3s120-bg1000');expect(old.label).toContain('旧天板高参照');expect(fresh.label).toContain('BG込H1000');expect(fresh.detail).toContain('天板850mm');expect(fresh.detail).toContain('三槽深280mm');expect(fresh.detail).toContain('槽W/D/位置近似');expect(fresh.detail).toContain('施工未認証');
 });
+
+it('ZAP A25706 catalog shows standalone actual dimensions, supplied base only, old catalog generic',()=>{
+ const fresh=catalogModelAvailability('zap-a25706-single-mesh-925515'),old=catalogModelAvailability('zap-gondola-900-450-1200');expect(fresh.detail).toContain('925×515×1200mm');expect(fresh.detail).toContain('呼称900×450mm');expect(fresh.detail).toContain('基台FL110mm');expect(fresh.detail).toContain('上段棚・フック別売');expect(fresh.detail).toContain('独自参考形状');expect(old.label).not.toContain('内蔵実寸3D');
+});

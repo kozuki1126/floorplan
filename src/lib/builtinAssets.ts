@@ -22,6 +22,8 @@ import tre3s120NearUrl from '../assets/builtin/tanico-tre3s120-bg1000-v0.1.2-nea
 import tre3s120FarUrl from '../assets/builtin/tanico-tre3s120-bg1000-v0.1.2-far.glb?inline';
 import vedboNearUrl from '../assets/builtin/ikea-vedbo-10417456-white-v0.1.1-near.glb?inline';
 import vedboFarUrl from '../assets/builtin/ikea-vedbo-10417456-white-v0.1.1-far.glb?inline';
+import zapA25706NearUrl from '../assets/builtin/zap-a25706-single-mesh-925515-v0.1.1-near.glb?inline';
+import zapA25706FarUrl from '../assets/builtin/zap-a25706-single-mesh-925515-v0.1.1-far.glb?inline';
 import fosSingleNearUrl from '../assets/builtin/rakudana-fos-900-470-1500-single-2shelf-v0.1.2-near.glb?inline';
 import fosSingleFarUrl from '../assets/builtin/rakudana-fos-900-470-1500-single-2shelf-v0.1.2-far.glb?inline';
 import frbc121ebNearUrl from '../assets/builtin/fujimak-frbc121eb-closed-v0.1.2-near.glb?inline';
@@ -199,6 +201,8 @@ const records=Object.freeze([
   record('tanico-tre3s120-bg1000','far','TRE-3S-120（組込・軽量背板込）',tre3s120FarUrl,'0.1.2'),
   record('ikea-vedbo-10417456-white','near','VEDBO白（組込・テーブル単体）',vedboNearUrl,'0.1.1'),
   record('ikea-vedbo-10417456-white','far','VEDBO白（組込・軽量テーブル単体）',vedboFarUrl,'0.1.1'),
+  record('zap-a25706-single-mesh-925515','near','A25706単体基台のみ（組込・参考）',zapA25706NearUrl,'0.1.1'),
+  record('zap-a25706-single-mesh-925515','far','A25706単体基台のみ（組込・軽量参考）',zapA25706FarUrl,'0.1.1'),
   record('rakudana-fos-900-470-1500-single-2shelf','near','FOS片面2段棚（組込・参考姿勢）',fosSingleNearUrl,'0.1.2'),
   record('rakudana-fos-900-470-1500-single-2shelf','far','FOS片面2段棚（組込・軽量参考）',fosSingleFarUrl,'0.1.2'),
   record('fujimak-frbc121eb-closed','near','FRBC121EB（組込・閉扉・停止）',frbc121ebNearUrl,'0.1.2'),

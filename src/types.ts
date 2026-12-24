@@ -397,6 +397,7 @@ export type FixtureShapeKey =
   | 'bookcase-six-bay-anchoring-reference'
   | 'shelf-gondola'
   | 'gondola-single-two-shelves'
+  | 'gondola-single-mesh-base'
   | 'shelf-glass'
   | 'lateral-glass-showcase-closed'
   | 'aircon-cassette'

@@ -256,3 +256,11 @@ it('BYFP56D room-facing underside layer and visible envelope only, hidden dimens
  expect(shapes(all,'equipment-reference-byfp-outlet','top')).toHaveLength(16);expect(shapes(all,'equipment-reference-byfp-grille','top')).toHaveLength(8);expect(raw).toContain('BYFP_VISIBLE_LIP_MM=8');expect(raw).toContain('BYFP_ASSEMBLY_REF_MM=46');expect(raw).toContain('BYFP_CONCEALED_MODELED=NO');expect(raw).toContain('BYFP_TOP_SLOT=ROOM_FACING_UNDERSIDE');expect(raw).toContain('UNDERSIDE / ROOM FACING');
  expect(entities(buildEquipmentDrawingDxf(d,'legacy')).filter(e=>v(e,8)?.startsWith('EQ_REF_'))).toHaveLength(0);expect(JSON.stringify(d)).toBe(before);
 });
+
+it('ZAP A25706 true standalone CAD 925x515, nominal 900x450 and base110 source only',()=>{
+ const f:Fixture={...bs2,id:'zap',name:'A25706',kind:'shelf',manufacturer:'ZAP',model:'A25706 片面メッシュ スタート',assetPresetId:'zap-a25706-single-mesh-925515',shapeKey:'gondola-single-mesh-base',width:.925,depth:.515,height:1.2,placementMode:'floor'};
+ const d=make([f,{...f,id:'legacy',assetPresetId:'zap-gondola-900-450-1200',shapeKey:'shelf-gondola',manufacturer:'ZAP / 店舗什器カタログ',model:'W900 D450 H1200',width:.9,depth:.45}]),before=JSON.stringify(d),raw=buildEquipmentDrawingDxf(d,f.id),all=entities(raw);
+ expect(extent(all.filter(e=>layer(e,'EQ_ENV_FRONT')))).toEqual({x:0,y:0,w:925,h:1200});expect(extent(all.filter(e=>layer(e,'EQ_ENV_TOP'))).h).toBe(515);
+ expect(shapes(all,'equipment-reference-zap-grid','front')).toHaveLength(12);expect(shapes(all,'equipment-reference-zap-base','front')).toHaveLength(4);expect(raw).toContain('ZAP_A25706_STANDALONE_W_MM=925');expect(raw).toContain('ZAP_A25706_CATALOGUE_D_MM=450');expect(raw).toContain('ZAP_A25706_BASE_FL_MM=110');expect(raw).toContain('ZAP_A25706_UPPER_SHELVES=EXCLUDED');
+ expect(entities(buildEquipmentDrawingDxf(d,'legacy')).filter(e=>v(e,8)?.startsWith('EQ_REF_'))).toHaveLength(0);expect(JSON.stringify(d)).toBe(before);
+});

@@ -13,6 +13,8 @@ import { epdPlanMarks } from '../lib/epdPlanSymbol';
 import { byfpPlanMarks } from '../lib/byfpPlanSymbol';
 import { vedboPlanMarks } from '../lib/vedboPlanSymbol';
 import { fosSinglePlanMarks } from '../lib/fosSinglePlanSymbol';
+import { zapA25706PlanMarks } from '../lib/zapA25706PlanSymbol';
+import { zapA25706Nominal } from '../lib/fixturePlacement';
 import { frbcClosedPlanMarks } from '../lib/frbcClosedPlanSymbol';
 import { bsm126rPlanMarks } from '../lib/bsm126rPlanSymbol';
 import { daikinClosedWallPlanMarks } from '../lib/daikinClosedWallPlanSymbol';
@@ -4200,6 +4202,15 @@ function FixturePlanSymbol({ fixture, scale }: { fixture: Fixture; scale: number
     const {back}=billyPlanMarks(cx,cy,width,depth);
     return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
       <line data-role="fixture-billy-back-reference" data-reference-kind="independent-rear-board-not-anchor" {...back} strokeDasharray={`${3/scale} ${2/scale}`}/>
+    </g>;
+  }
+  if(symbol==='gondola-single-mesh-base'&&zapA25706Nominal(fixture)){
+    const {stage,priceRail,posts,mesh}=zapA25706PlanMarks(cx,cy,width,depth);
+    return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
+      <rect data-role="fixture-zap-stage-reference" data-reference-kind="independent-geometry-not-support" {...stage}/>
+      <rect data-role="fixture-zap-price-rail-reference" data-reference-kind="independent-projection" {...priceRail}/>
+      {posts.map((post,i)=><rect key={i} data-role="fixture-zap-post-reference" data-reference-kind="independent-projection" {...post}/>)}
+      <line data-role="fixture-zap-mesh-reference" data-reference-kind="independent-projection" {...mesh}/>
     </g>;
   }
   if(symbol==='gondola-single-two-shelves'&&fixture.assetPresetId==='rakudana-fos-900-470-1500-single-2shelf'){

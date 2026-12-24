@@ -371,3 +371,13 @@ it('BYFP56D true room-facing underside, visible-only eight-mm envelope, hidden s
   const c=parseSvg(buildEquipmentDrawingSvg(doc([control]),f.id));expect(metadata(c).reference).toBeNull();expect(find(c,'equipment-reference-lines')).toHaveLength(0);
  }
 });
+
+it('ZAP A25706 true standalone envelope and catalogue nominal distinct; base110 and independent 35x42 model not source',()=>{
+ const f:Fixture={...bs2,id:'zap',name:'A25706',kind:'shelf',manufacturer:'ZAP',model:'A25706 片面メッシュ スタート',assetPresetId:'zap-a25706-single-mesh-925515',shapeKey:'gondola-single-mesh-base',placementMode:'floor',width:.925,depth:.515,height:1.2,phase:'new'};
+ const d=doc([f]),before=JSON.stringify(d),root=parseSvg(buildEquipmentDrawingSvg(d,f.id)),m=metadata(root);
+ expect(m.scaleDenominator).toBe(20);expect(m.registeredDimensionsMm).toEqual({width:925,depth:515,height:1200});expect(m.manufacturerNominalDetailsMm.catalogueNominalWidthMm).toBe(900);expect(m.manufacturerNominalDetailsMm.catalogueNominalDepthMm).toBe(450);expect(m.manufacturerNominalDetailsMm.baseStageHeightMm).toBe(110);expect(m.manufacturerNominalDetailsMm.upperShelvesExcluded).toBe(true);expect(m.topSupport).toBe(false);expect(m.reference.nearSha256).toMatch(/^e23fa36f/);expect(m.reference.modelReferenceMm.independentOpenMeshBayCount).toEqual([35,42]);expect(m.reference.modelReferenceMm.schematicDrawingMeshCells).toEqual([7,7]);
+ expect(find(root,'equipment-reference-zap-base')).toHaveLength(3);expect(find(root,'equipment-reference-zap-post')).toHaveLength(5);expect(find(root,'equipment-reference-zap-grid')).toHaveLength(12);expect(JSON.stringify(d)).toBe(before);
+ for(const control of [{...f,assetPresetId:'zap-gondola-900-450-1200',shapeKey:'shelf-gondola' as const,manufacturer:'ZAP / 店舗什器カタログ',model:'W900 D450 H1200',width:.9,depth:.45},{...f,width:.9,depth:.45},{...f,placementMode:'wall' as const},{...f,fixtureTypeId:'unknown'}]){
+  const c=parseSvg(buildEquipmentDrawingSvg(doc([control]),f.id));expect(metadata(c).reference).toBeNull();expect(find(c,'equipment-reference-lines')).toHaveLength(0);
+ }
+});

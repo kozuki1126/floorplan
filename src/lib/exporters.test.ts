@@ -1653,3 +1653,14 @@ it('BYFP56D exact C−8..C direct ceiling FL with fractional host, invalid unkno
  const svg=await (await svgBlob(d)).text();expect(svg).toContain('data-byfp-reference-fl-top-mm="2400.5"');expect(svg).toContain('data-ceiling-host-status="valid" data-reference-fl-base-mm="2392.5"');
  const raw=await dxfBlob(d).text();expect(raw).toContain('FL_BASE_MM=2392.5');expect(raw).toContain('BYFP_FL_TOP_MM=2400.5');expect(raw).toContain('FL_BASE_MM=UNKNOWN');expect(raw).toContain('BYFP_FL_TOP_MM=UNKNOWN');expect(raw).toContain('BYFP_CONCEALED_MODELED=NO');expect(JSON.stringify(d)).toBe(before);
 });
+
+it('ZAP A25706 standalone versus nominal and supplied base level across formats, legacy untouched',async()=>{
+ const d=makeDocument(createDefaultProject('retail'),[],[],[]),level=d.levels[0]!;
+ const f:Fixture={id:'zap',name:'A25706',kind:'shelf',manufacturer:'ZAP',model:'A25706 片面メッシュ スタート',assetPresetId:'zap-a25706-single-mesh-925515',shapeKey:'gondola-single-mesh-base',levelId:level.id,x:1,y:1,width:.925,depth:.515,height:1.2,rotation:0,color:'#888',locked:false,placementMode:'floor'};
+ d.fixtures=[f,{...f,id:'edited',width:.9,depth:.45,x:3},{...f,id:'legacy',assetPresetId:'zap-gondola-900-450-1200',shapeKey:'shelf-gondola',manufacturer:'ZAP / 店舗什器カタログ',model:'W900 D450 H1200',width:.9,depth:.45,x:5}];const before=JSON.stringify(d);const a=equipmentScheduleEntries(d);
+ expect(a[0]!.lines[5]).toContain('単体925×515・呼称900×450・基台FL110・上棚なし・支持未認証');expect(a[1]!.mountNeedsReview).toBe(true);expect(a[2]!.lines[5]).toBe('床置き');
+ const csv=(await fixturesCsvBlob(d).text()).replace(/^\uFEFF/,'').split('\r\n').map(l=>l.split(','));const i=(name:string)=>csv[0]!.indexOf(name);
+ expect(csv[1]![i('幅(mm)')]).toBe('925');expect(csv[1]![i('奥行(mm)')]).toBe('515');expect(csv[1]![i('XY位置基準')]).toContain('呼称900×450');expect(csv[2]![i('XY位置基準')]).toContain('要確認');expect(csv[3]![i('XY位置基準')]).not.toContain('単体925×515');
+ const svg=await (await svgBlob(d)).text();expect(svg).toContain('data-zap-a25706-reference-status="valid"');expect(svg).toContain('data-zap-a25706-reference-status="needs-review"');
+ const raw=await dxfBlob(d).text();expect(raw).toContain('ZAP_A25706_STANDALONE_W_MM=925');expect(raw).toContain('ZAP_A25706_CATALOGUE_D_MM=450');expect(raw).toContain('ZAP_A25706_BASE_FL_MM=110');expect(raw).toContain('ZAP_A25706_UPPER_SHELVES=EXCLUDED');expect(JSON.stringify(d)).toBe(before);
+});

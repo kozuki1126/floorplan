@@ -1880,3 +1880,9 @@ it('BYFP room-visible projection intake and four outlets, not hidden AC or legac
  const markup=renderEditor(false,{fixtures:[f],initialScale:150});expect(markup.match(/data-role="fixture-byfp-intake-reference"/g)).toHaveLength(1);expect(markup.match(/data-role="fixture-byfp-outlet-reference"/g)).toHaveLength(4);expect(markup).toContain('independent-visible-projection');
  const old={...f,assetPresetId:'daikin-cassette-multiflow',shapeKey:'aircon-cassette' as const,width:.71,depth:.78,height:.256};expect(renderEditor(false,{fixtures:[old],initialScale:150})).not.toContain('fixture-byfp-outlet-reference');
 });
+
+it('ZAP standalone base-only projection omits upper shelves and old/edited generic',()=>{
+ const f:Fixture={...createFixture('shelf',2,3),id:'zap',assetPresetId:'zap-a25706-single-mesh-925515',shapeKey:'gondola-single-mesh-base',manufacturer:'ZAP',model:'A25706 片面メッシュ スタート',width:.925,depth:.515,height:1.2,x:2,y:3,rotation:30,placementMode:'floor'};
+ const markup=renderEditor(false,{fixtures:[f],initialScale:150});expect(markup.match(/data-role="fixture-zap-stage-reference"/g)).toHaveLength(1);expect(markup.match(/data-role="fixture-zap-price-rail-reference"/g)).toHaveLength(1);expect(markup.match(/data-role="fixture-zap-post-reference"/g)).toHaveLength(2);expect(markup.match(/data-role="fixture-zap-mesh-reference"/g)).toHaveLength(1);expect(markup).not.toContain('fixture-zap-upper');
+ for(const g of [{...f,width:.9},{...f,assetPresetId:'zap-gondola-900-450-1200',shapeKey:'shelf-gondola' as const}])expect(renderEditor(false,{fixtures:[g],initialScale:150})).not.toContain('fixture-zap-stage-reference');
+});

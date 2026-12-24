@@ -2149,3 +2149,13 @@ it('BYFP56D visible-only room-facing ceiling panel uses precise eight-mm FL and 
  }
  const old=buildPlanSvg(floorplan({fixtures:[{...f,assetPresetId:'daikin-cassette-multiflow',shapeKey:'aircon-cassette',manufacturer:'ダイキン',model:'大規模店舗用マルチフロー P40-P71相当',width:.71,depth:.78,height:.256}],ceilings:[c],zones:[]}));expect(old).not.toContain('fixture-byfp-');expect(old).not.toContain('data-byfp-visible-only');
 });
+
+it('ZAP A25706 standalone base-only plan, no optional shelf positions and no old migration',()=>{
+ const f:Fixture={...fixture,id:'zap',name:'A25706',kind:'shelf',manufacturer:'ZAP',model:'A25706 片面メッシュ スタート',shapeKey:'gondola-single-mesh-base',assetPresetId:'zap-a25706-single-mesh-925515',placementMode:'floor',width:.925,depth:.515,height:1.2,x:1,y:1,rotation:0,phase:'new'};
+ const d=floorplan({fixtures:[f],zones:[]}),before=JSON.stringify(d),svg=buildPlanSvg(d);
+ expect(svg).toContain('data-zap-a25706-reference-status="valid" data-zap-a25706-standalone-w-mm="925" data-zap-a25706-standalone-d-mm="515" data-zap-a25706-catalogue-w-mm="900" data-zap-a25706-catalogue-d-mm="450" data-zap-a25706-base-fl-mm="110" data-zap-a25706-upper-shelves="excluded" data-zap-a25706-top-support="unverified"');expect(svg).toContain('data-role="fixture-zap-stage-reference" data-reference-kind="independent-geometry-not-support"');expect(svg.match(/data-role="fixture-zap-post-reference"/g)).toHaveLength(2);expect(svg).toContain('data-role="fixture-zap-mesh-reference" data-reference-kind="independent-projection"');expect(JSON.stringify(d)).toBe(before);
+ for(const control of [{...f,width:.9,depth:.45},{...f,manufacturer:'other'},{...f,model:'other'},{...f,phase:'demolish' as const},{...f,placementMode:'wall' as const},{...f,placementMode:'surface' as const,supportFixtureId:'missing'},{...f,hostWallId:'missing'}]){
+  const bad=buildPlanSvg(floorplan({fixtures:[control],zones:[]}));expect(bad).not.toContain('fixture-zap-stage-reference');expect(bad).not.toContain('fixture-zap-post-reference');expect(bad).not.toContain('fixture-zap-mesh-reference');expect(bad).toContain('data-zap-a25706-reference-status="needs-review"');
+ }
+ const old=buildPlanSvg(floorplan({fixtures:[{...f,assetPresetId:'zap-gondola-900-450-1200',shapeKey:'shelf-gondola',manufacturer:'ZAP / 店舗什器カタログ',model:'W900 D450 H1200',width:.9,depth:.45}],zones:[]}));expect(old).not.toContain('fixture-zap-stage-reference');expect(old).not.toContain('data-zap-a25706-reference-status');
+});
