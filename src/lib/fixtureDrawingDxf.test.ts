@@ -290,3 +290,11 @@ it('M26-DT/2CPT(TS) CAD fixed reference envelope and nominal body separate, ungr
  const groupLines=shapes(all,'equipment-reference-cimbali-group','front');expect(groupLines).toHaveLength(8);expect(groupLines.every(e=>v(e,0)==='LINE')).toBe(true);expect(raw).toContain('CIMBALI_FIXED_W_MM=604');expect(raw).toContain('CIMBALI_NOMINAL_D_MM=547');expect(raw).toContain('CIMBALI_CURRENT_OCCUPIED_EXTENT=UNVERIFIED');expect(raw).toContain('REGISTERED DRAWING FIXED REFERENCE');
  expect(entities(buildEquipmentDrawingDxf(d,'missing')).filter(e=>v(e,8)?.startsWith('EQ_REF_'))).toHaveLength(0);expect(JSON.stringify(d)).toBe(before);
 });
+
+it('KALLAX eight open-bay rectangles produce 32 front LINE entities and no hidden/backing features',()=>{
+ const f:Fixture={...bs2,id:'kallax',name:'KALLAX',kind:'shelf',manufacturer:'IKEA',model:'KALLAX 203.518.84',assetPresetId:'ikea-kallax-20351884-white-upright',shapeKey:'shelf-cube-eight-open-upright',width:.765,depth:.39,height:1.465,placementMode:'floor'};
+ const d=make([f,{...f,id:'legacy',assetPresetId:undefined,shapeKey:'shelf-open',model:'generic'}]),before=JSON.stringify(d),raw=buildEquipmentDrawingDxf(d,f.id),all=entities(raw);
+ expect(extent(all.filter(e=>layer(e,'EQ_ENV_FRONT')))).toEqual({x:0,y:0,w:765,h:1465});expect(extent(all.filter(e=>layer(e,'EQ_ENV_TOP'))).h).toBe(390);
+ const bay=shapes(all,'equipment-reference-kallax-open-bay','front');expect(bay).toHaveLength(32);expect(bay.every(e=>v(e,0)==='LINE')).toBe(true);expect(all.filter(e=>v(e,8)?.startsWith('EQ_REF_'))).toHaveLength(32);expect(raw).toContain('KALLAX_WALL_ANCHORING=REQUIRED');expect(raw).toContain('KALLAX_ANCHORING_STATUS=UNVERIFIED');expect(raw).not.toContain('BILLY_WALL_ANCHORING');
+ expect(entities(buildEquipmentDrawingDxf(d,'legacy')).filter(e=>v(e,8)?.startsWith('EQ_REF_'))).toHaveLength(0);expect(JSON.stringify(d)).toBe(before);
+});

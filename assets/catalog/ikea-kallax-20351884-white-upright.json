@@ -1,0 +1,130 @@
+{
+  "assetId": "ikea-kallax-20351884-white-upright",
+  "revision": "0.1.0",
+  "shapeKey": "shelf-cube-eight-open-upright",
+  "maker": "IKEA",
+  "model": "KALLAX 203.518.84",
+  "nominalMm": [
+    765,
+    390,
+    1465
+  ],
+  "placementMode": "floor",
+  "supportSurface": false,
+  "wallFixingRequired": true,
+  "fidelity": {
+    "appearance": "Independent white cube rack upright 8 genuine through-open bays, 4 tiny approximate floor pads. Thicker 40mm outer frame and 15mm dividers, approximate internal dimensions, no inserts/optional frame or anchoring equipment."
+  },
+  "qaTargets": {
+    "lodTriangles": {
+      "near": 12000,
+      "mid": 3000,
+      "far": 500
+    }
+  },
+  "sourceFacts": {
+    "model": "KALLAX 203.518.84 white",
+    "maker": "IKEA",
+    "sources": [
+      {
+        "url": "https://www.ikea.com/jp/ja/p/kallax-shelving-unit-white-20351884/",
+        "facts": "Exact Japanese article 203.518.84, title rounded 77×147cm but Size explicitly width76.5cm depth39cm height146.5cm. White particleboard/fibreboard/paper foil/honeycomb and plastic edges. Optional lower frame not included. Can be upright or horizontal; only upright fixed pose modeled. Manufacturer mandatory wall attachment warning. No optional inserts, doors or accessories. Product page image link direct inaccessible to tool; no claim photo pixel measured."
+      },
+      {
+        "url": "https://www.ikea.com/jp/ja/assembly_instructions/kallax-shelving-unit-white__AA-2703471-1-2.pdf",
+        "facts": "Official exact linked 2026-03-09 assembly AA-2703471-1; visually reviewed cover and step15 showing upright two columns/four rows, open backing, four small adhesive floor pads, separate horizontal pose not modeled. Mandatory wall fixing device(s) required, installation hardware not modeled/certified. Source diagrams not copied."
+      }
+    ],
+    "nominalMm": [
+      765,
+      390,
+      1465
+    ],
+    "appearance": "White upright 2×4 real open bays, thicker outer frame and thinner dividing shelves, no backing panels/inserts/optional underframe. Independent approximate outer panel T40mm, dividing boards T15mm, 1mm small pads and derived clear opening W335 H334.75 (not official component dimension or fit assurance). No printed logo or product source asset.",
+    "limits": "Wall attachment mandatory per manufacturer; geometry itself does not represent physical stability/assembly/mounting devices, load or install/safety certification. Floor geometric layout only; no upper support admitted; no optional parts and no horizontal variant."
+  },
+  "limits": [
+    "Mandatory manufacturer wall fixation, no mounting hardware/structural stability or installation/load certification. Floor geometric layout only. No upper support. No OEM images/CAD/assembly reproduction."
+  ],
+  "additionalArchiveProofs": {
+    "source-facts.json": "3d13d469a005c3b2c24a5de6d07eb5e1c7d29cc18d07e6f5d78388d7bd153931",
+    "validation.json": "867e64687abb7a3fd3f9bb812c2a9902facb3aaf5eb4587dcec2e82cf5950820",
+    "strict-validation.json": "f5c0097224b0fbe7fb757c58413565f967c0b7279752c2d7a1f20ef7d5cb2532",
+    "geometry-validation.json": "1a33a869d361d7a874f344029722547493d6e181d7abe5e1ae113e889595dc99",
+    "outer-plane-overlap.json": "e87b7ebd93f370e411c899b84f3b33aff6d5e8564096810ab79921014d285c2c",
+    "review-four.jpg": "5212f7a595b227efecbd5df8e4e2734f599dc53eecbf71956d32915d537c65cf",
+    "visual-review.json": "8305b4ee1ddb40771db34a64b80f7981337ae41243baf3240c0158c431629955"
+  },
+  "dimensionsMm": {
+    "width": 765,
+    "depth": 390,
+    "height": 1465
+  },
+  "manufacturer": "IKEA",
+  "presetManufacturer": "IKEA",
+  "catalogContract": {
+    "presetId": "ikea-kallax-20351884-white-upright",
+    "kind": "shelf",
+    "category": "furniture",
+    "shapeKey": "shelf-cube-eight-open-upright",
+    "placementMode": "floor",
+    "nominalEnvelopeMm": [
+      765,
+      390,
+      1465
+    ],
+    "uprightOnly": true,
+    "openBayLayout": [
+      2,
+      4
+    ],
+    "openBayCount": 8,
+    "independentBayApproxMm": [
+      335,
+      334.75
+    ],
+    "nominalProductRoundedTitleSeparate": true,
+    "manufacturerWallFixingRequired": true,
+    "actualWallFixingConfirmed": false,
+    "supportSurface": false,
+    "ownSurfaceSupport": false,
+    "upperSupport": false,
+    "legacyBILLYAndMETODUnchanged": true
+  },
+  "sourceArchive": {
+    "path": "assets/pilots/ikea-kallax-20351884-white-upright-v0.1.0-candidate.zip",
+    "bytes": 330127,
+    "sha256": "4d4fd50a61f38ff7469276c7de1ff1312efed1ee36160ddd9cdb91daedd093b6",
+    "revision": "0.1.0"
+  },
+  "release": "not released",
+  "runtimeEvidence": {
+    "sourceManifestBeforeAfterSha256": "c57358ee737c85c668d736bb12ef2967f7a9aeebf2048c24f8d66acc7c0859da",
+    "snapshotIndexSha256": "a1463712955fe0a308e79902f7650a2b28760fe055172893b06b72de569fc0ed",
+    "suiteSummary": "149 files / 2329 tests / 0 failed; 167 documentation links / 0 broken; 91.09 s, actual software VM.",
+    "renderer": {
+      "isoRaw": "17/17; 1 fixture, 316 triangles, 2 draws, 14428 fixture bytes; GL error 0, transparency 0",
+      "fullRaw": "18/18; 12 fixtures, 4616 triangles, 37 draws, 301692 fixture bytes; GL error 0, transparency 1",
+      "invalidRaw": "4/4; wrong geometry, edited D391, model mismatch, wrong link; no native false admission",
+      "metadata": "same binary and geometry; measured centered X exact -382.5/+382.5 mm in own KALLAX node extras only",
+      "isoRawGlbSha256": "e68d7e9f6cbca41df4c856a83e9ec180dafd7ca88f05e5e072b5647b88004b62",
+      "fullRawGlbSha256": "2f60dae2dd14422c79a30bb1be6b5d9859aeba8a3d1466d9577fcf191b7ad5ff",
+      "invalidRawGlbSha256": "d97f536a376e272a51aa8f5b964a8ca2012f1aacecb45b3646d76b6fe50afe06",
+      "compactProof": "evidence/aaa-20261224-2220/kallax-renderer-final-actual-compact.zip",
+      "compactProofSha256": "15fe8038377af93d02d7910be89a9764379dba59e91bbb6e9716e88647f94b55",
+      "initialHoldProof": "evidence/aaa-20261224-2220/kallax-initial-centered-metadata-HOLD.zip"
+    },
+    "uiSummary": "24/24 actual immutable first run; mandatory wall fixing warning even near wall; locate no-write; D390.5 strict mismatch, FL0-1465; 2 legacy BILLY retained; support denied; no hidden top/anchor; 320/390/Undo/reload; exact JSON for read-only.",
+    "uiProof": "evidence/aaa-20261224-2220/kallax-upright-ui-final-actual.zip",
+    "uiProofSha256": "535d1526136c0450599ccf45d00746bd6a46ac81f8f2f370329e60c5243ac269",
+    "drawingSummary": "6 actual output formats, A3 1:20 32 native paths, 8 front openings 32 EQ_REF_FRONT LINE, true 765x390x1465; edited H1460 and legacy 24 paths; mandatory warning retained only where applicable; 6 R12 rereads and architectural CAD audits 0/0; JSON unchanged. Combined ZIP not actual, unit only. No formal JIS certification.",
+    "drawingProofs": {
+      "crossformat": "evidence/aaa-20261224-2220/kallax-jis-crossformat-actual.zip",
+      "native": "evidence/aaa-20261224-2220/kallax-jis-native-pdf.zip",
+      "a3a4": "evidence/aaa-20261224-2220/kallax-jis-a3-a4-pdf.zip",
+      "legacy": "evidence/aaa-20261224-2220/kallax-jis-legacy-pdf.zip",
+      "edited": "evidence/aaa-20261224-2220/kallax-jis-edited-pdf.zip"
+    },
+    "ledgerSummary": "Actual software WebGL ISO17/full18/invalid4, UI24/24, A3 native32 paths, 8 openings 32 LINE; six output formats, six R12 rereads CAD errors0, JSON unchanged; wall fixation warning mandatory, physical unconfirmed; full suite2329/2329. Exact centered source metadata precision corrected; legacy untouched."
+  }
+}

@@ -4207,6 +4207,8 @@ function FixturePlanSymbol({ fixture, fixtures, scale }: { fixture: Fixture; fix
       <line data-role="fixture-billy-back-reference" data-reference-kind="independent-rear-board-not-anchor" {...back} strokeDasharray={`${3/scale} ${2/scale}`}/>
     </g>;
   }
+  // Upright KALLAX has a closed top board: do not draw hidden bay or anchoring geometry.
+  if(symbol==='shelf-cube-eight-open-upright')return null;
   if(symbol==='espresso-two-group-static'&&hasValidCimbaliM26Support(fixture,fixtures)){
     const {body,handles,cupTable,cupRail}=cimbaliM26PlanMarks(cx,cy,width,depth);
     return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>

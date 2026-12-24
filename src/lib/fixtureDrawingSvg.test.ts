@@ -413,3 +413,14 @@ it('M26-DT/2CPT(TS) fixed drawing envelope requires complete geometric support, 
   const c=parseSvg(buildEquipmentDrawingSvg({...doc([h,f]),fixtures:g},f.id));expect(metadata(c).reference).toBeNull();expect(find(c,'equipment-reference-lines')).toHaveLength(0);
  }
 });
+
+it('KALLAX 765×390×1465 upright eight through-open front approximations and persistent warning',()=>{
+ const f:Fixture={...bs2,id:'kallax',name:'KALLAX',kind:'shelf',manufacturer:'IKEA',model:'KALLAX 203.518.84',assetPresetId:'ikea-kallax-20351884-white-upright',shapeKey:'shelf-cube-eight-open-upright',placementMode:'floor',width:.765,depth:.39,height:1.465,phase:'new'};
+ const d=doc([f]),before=JSON.stringify(d),root=parseSvg(buildEquipmentDrawingSvg(d,f.id)),m=metadata(root);
+ expect(m.scaleDenominator).toBe(20);expect(m.registeredDimensionsMm).toEqual({width:765,depth:390,height:1465});expect(m.manufacturerNominalDimensionsMm).toEqual(m.registeredDimensionsMm);expect(m.wallAnchoringRequired).toBe(true);expect(m.actualAnchoringStatus).toBe('unverified');expect(m.topSupport).toBe(false);expect(m.reference.nearSha256).toMatch(/^60439b0b/);expect(find(root,'equipment-reference-kallax-open-bay')).toHaveLength(8);expect(JSON.stringify(d)).toBe(before);
+ const legacy={...f,assetPresetId:undefined,shapeKey:'shelf-open' as const,model:'generic'};
+ expect(metadata(parseSvg(buildEquipmentDrawingSvg(doc([legacy]),f.id))).wallAnchoringRequired).toBeUndefined();
+ for(const control of [{...f,height:1.46},{...f,placementMode:'wall' as const},{...f,fixtureTypeId:'unknown'}]){
+  const c=parseSvg(buildEquipmentDrawingSvg(doc([control]),f.id));expect(metadata(c).reference).toBeNull();expect(metadata(c).wallAnchoringRequired).toBe(true);expect(find(c,'equipment-reference-lines')).toHaveLength(0);
+ }
+});

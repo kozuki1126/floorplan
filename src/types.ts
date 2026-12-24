@@ -401,6 +401,7 @@ export type FixtureShapeKey =
   | 'showcase-three-glass-mirror-closed'
   | 'combi-oven-static-glass-closed'
   | 'espresso-two-group-static'
+  | 'shelf-cube-eight-open-upright'
   | 'shelf-glass'
   | 'lateral-glass-showcase-closed'
   | 'aircon-cassette'

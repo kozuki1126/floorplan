@@ -255,3 +255,7 @@ it('SSC fixed-components drawing reference clearly separates published body and 
 it('Cimbali shown fixed handle envelope separates body depth, tray and real support scope',()=>{
  const status=catalogModelAvailability('cimbali-m26dt2cptts-handle600');expect(status.detail).toContain('604×547×558mm');expect(status.detail).toContain('604×600×558mm');expect(status.detail).toContain('トレーFL190mm');expect(status.detail).toContain('上121mm');expect(status.detail).toContain('全外形支持必要');expect(status.detail).toContain('施工未確認');
 });
+
+it('KALLAX upright catalog retains mandatory unconfirmed wall fixing and no support',()=>{
+ const status=catalogModelAvailability('ikea-kallax-20351884-white-upright');expect(status.detail).toContain('765×390×1465mm');expect(status.detail).toContain('8区画');expect(status.detail).toContain('壁固定必須');expect(status.detail).toContain('固定状態・耐荷重・安定・施工未確認');
+});

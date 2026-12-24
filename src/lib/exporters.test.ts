@@ -1715,3 +1715,14 @@ it('M26-DT/2CPT(TS) full grounded fixed reference and precise FL, edited support
  const raw=await dxfBlob(d).text();expect(raw).toContain('CIMBALI_FIXED_W_MM=604');expect(raw).toContain('CIMBALI_ACTUAL_OCCUPIED_EXTENT=UNVERIFIED');expect(raw).toContain('CIMBALI_FL_TOP_MM=1358.5');expect(raw).toContain('CIMBALI_FL_TOP_MM=1358');expect(raw).toContain('CIMBALI_FL_TOP_MM=UNKNOWN');
  expect(summaryMarkdown(d,{issues:[],score:100})).toContain('604×600×558mm（図面固定参考・現占有未確認）');expect(JSON.stringify(d)).toBe(before);
 });
+
+it('KALLAX mandatory wall fixing crossformat and edited warning, generic untouched',async()=>{
+ const d=makeDocument(createDefaultProject('retail'),[],[],[]),level=d.levels[0]!;
+ const f:Fixture={id:'kallax',name:'KALLAX',kind:'shelf',manufacturer:'IKEA',model:'KALLAX 203.518.84',assetPresetId:'ikea-kallax-20351884-white-upright',shapeKey:'shelf-cube-eight-open-upright',levelId:level.id,x:1,y:1,width:.765,depth:.39,height:1.465,rotation:0,color:'#eee',locked:false,placementMode:'floor'};
+ d.fixtures=[f,{...f,id:'edited',height:1.46,x:3},{...f,id:'legacy',assetPresetId:undefined,shapeKey:'shelf-open',model:'generic',x:5}];const before=JSON.stringify(d),a=equipmentScheduleEntries(d);
+ expect(a[0]!.lines[5]).toContain('壁固定必須・未確認／縦置き8開口参考');expect(a[0]!.mountNeedsReview).toBe(true);expect(a[1]!.mountNeedsReview).toBe(true);expect(a[2]!.lines[5]).toBe('床置き');
+ const csv=(await fixturesCsvBlob(d).text()).replace(/^\uFEFF/,'').split('\r\n').map(l=>l.split(','));const i=(name:string)=>csv[0]!.indexOf(name);
+ expect(csv[1]![i('奥行(mm)')]).toBe('390');expect(csv[1]![i('XY位置基準')]).toContain('壁固定必須・未確認');expect(csv[2]![i('XY位置基準')]).toContain('壁固定必須・未確認');expect(csv[3]![i('XY位置基準')]).not.toContain('壁固定');
+ const svg=await (await svgBlob(d)).text();expect(svg).toContain('data-kallax-reference-status="valid"');expect(svg).toContain('data-kallax-reference-status="needs-review"');expect(svg).toContain('KALLAX: 壁固定必須・未確認');
+ const raw=await dxfBlob(d).text();expect(raw).toContain('KALLAX_WALL_ANCHORING=REQUIRED');expect(raw).toContain('KALLAX_ANCHORING_STATUS=UNVERIFIED');expect(raw).toContain('KALLAX: WALL FIXING REQUIRED / ACTUAL FIXING UNVERIFIED');expect(summaryMarkdown(d,{issues:[],score:100})).toContain('765×390×1465mm（壁固定必須・未確認）');expect(JSON.stringify(d)).toBe(before);
+});

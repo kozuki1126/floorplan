@@ -1906,3 +1906,8 @@ it('Cimbali fixed shown handle plan marks require exact whole grounded envelope'
  const markup=renderEditor(false,{fixtures:[desk,f],initialScale:150});expect(markup.match(/data-role="fixture-cimbali-body-reference"/g)).toHaveLength(1);expect(markup.match(/data-role="fixture-cimbali-handle-reference"/g)).toHaveLength(2);expect(markup.match(/data-role="fixture-cimbali-cup-table-reference"/g)).toHaveLength(1);expect(markup.match(/data-role="fixture-cimbali-cup-rail-reference"/g)).toHaveLength(2);
  for(const g of [{...f,depth:.6005},{...f,supportFixtureId:undefined},{...f,assetPresetId:'hoshizaki-mic3a-min403',shapeKey:'combi-oven-closed' as const}])expect(renderEditor(false,{fixtures:[desk,g],initialScale:150})).not.toContain('fixture-cimbali-body-reference');
 });
+
+it('KALLAX upright plan shows only footprint, not hidden eight-bay or anchor detail',()=>{
+ const f:Fixture={...createFixture('shelf',2,3),id:'kallax',assetPresetId:'ikea-kallax-20351884-white-upright',shapeKey:'shelf-cube-eight-open-upright',manufacturer:'IKEA',model:'KALLAX 203.518.84',width:.765,depth:.39,height:1.465,x:2,y:3,rotation:30,placementMode:'floor'};
+ const markup=renderEditor(false,{fixtures:[f],initialScale:150});expect(markup).not.toContain('fixture-billy-back-reference');expect(markup).not.toContain('fixture-fos-base-reference');expect(markup).not.toContain('fixture-kallax-bay-reference');expect(markup).not.toContain('fixture-kallax-anchor-reference');
+});

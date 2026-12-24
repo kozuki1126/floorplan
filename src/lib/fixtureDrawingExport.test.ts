@@ -277,3 +277,10 @@ it('M26-DT/2CPT(TS) grounded fixed-component reference A3 native51, no support m
  const split=splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,f.id));expect(split.labels.map(v=>v.text)).toEqual(['W 604','H 558','D 600']);expect(split.shapes.filter(x=>x.kind==='rect'&&x.strokeWidth===.45).map(x=>[x.w,x.h])).toEqual([[60.4,60],[60.4,55.8],[60,55.8]]);
  expect(split.shapes).toHaveLength(51);expect(split.shapes.filter(x=>x.dash.join(',')==='0.5,1')).toHaveLength(2);expect(splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,'missing')).shapes).toHaveLength(24);
 });
+
+it('KALLAX 32 native paths with true 765/390/1465 registered dimensions, generic no detail',()=>{
+ const f:Fixture={...fixture,id:'kallax',name:'KALLAX',kind:'shelf',manufacturer:'IKEA',model:'KALLAX 203.518.84',assetPresetId:'ikea-kallax-20351884-white-upright',shapeKey:'shelf-cube-eight-open-upright',width:.765,depth:.39,height:1.465,placementMode:'floor'};
+ const d=makeDocument(createDefaultProject('retail'),[],[f,{...f,id:'legacy',assetPresetId:undefined,shapeKey:'shelf-open',model:'generic'}],[]);
+ const split=splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,f.id));expect(split.labels.map(v=>v.text)).toEqual(['W 765','H 1465','D 390']);expect(split.shapes.filter(x=>x.kind==='rect'&&x.strokeWidth===.45).map(x=>[x.w,x.h])).toEqual([[38.25,19.5],[38.25,73.25],[19.5,73.25]]);
+ expect(split.shapes).toHaveLength(32);expect(splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,'legacy')).shapes).toHaveLength(24);
+});

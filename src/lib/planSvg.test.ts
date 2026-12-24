@@ -2189,3 +2189,15 @@ it('M26-DT/2CPT(TS) fixed reference exact and whole footprint grounded only, edi
   const t=buildPlanSvg(floorplan({fixtures:bad,zones:[]}));expect(t).not.toContain('fixture-cimbali-body-reference');expect(t).toContain('data-cimbali-reference-status="needs-review"');expect(t).not.toContain('data-cimbali-reference-fl-top-mm');expect(t).not.toContain('data-reference-fl-base-mm');
  }
 });
+
+it('KALLAX upright solid top and mandatory fixing even hidden and edited',()=>{
+ const f:Fixture={...fixture,id:'kallax',name:'KALLAX',kind:'shelf',manufacturer:'IKEA',model:'KALLAX 203.518.84',shapeKey:'shelf-cube-eight-open-upright',assetPresetId:'ikea-kallax-20351884-white-upright',placementMode:'floor',width:.765,depth:.390,height:1.465,x:1,y:1,rotation:0,phase:'new'};
+ const d=floorplan({fixtures:[f],zones:[]}),before=JSON.stringify(d),svg=buildPlanSvg(d);
+ expect(svg).toContain('data-kallax-wall-anchoring-required="true" data-kallax-anchoring-status="unverified" data-kallax-reference-status="valid"');expect(svg).not.toContain('fixture-kallax-');expect(svg).toContain('data-role="title-kallax-anchoring-warning"');expect(svg).toContain('KALLAX: 壁固定必須・未確認');expect(JSON.stringify(d)).toBe(before);
+ const hidden=buildPlanSvg({...d,viewSettings:{...d.viewSettings,layers:{...d.viewSettings.layers,fixtures:false}}},{respectLayerVisibility:true});expect(hidden).not.toContain('data-fixture-id="kallax"');expect(hidden).toContain('KALLAX: 壁固定必須・未確認');
+ const edited=buildPlanSvg(floorplan({fixtures:[{...f,height:1.46}],zones:[]}));expect(edited).toContain('data-kallax-reference-status="needs-review"');expect(edited).toContain('KALLAX: 壁固定必須・未確認');
+ const old=buildPlanSvg(floorplan({fixtures:[{...f,assetPresetId:undefined,shapeKey:'shelf-open',model:'generic'}],zones:[]}));expect(old).not.toContain('data-kallax-wall-anchoring-required');
+ const billy={...f,id:'billy',assetPresetId:'ikea-billy-80-202',shapeKey:'shelf-open' as const,model:'BILLY 80×28×202',x:3};
+ const h80={...f,id:'h80',assetPresetId:'ikea-metod-h80-5-open-drawers',shapeKey:'cabinet-open-three-drawers' as const,model:'METOD H80-5 open storage combination',x:4};
+ const all=buildPlanSvg(floorplan({fixtures:[f,billy,h80],zones:[]}));expect(all).toContain('data-kallax-wall-anchoring-required="true"');expect(all).toContain('data-h80-wall-anchoring-required="true"');expect(all).toContain('KALLAX: 壁固定必須・未確認');
+});

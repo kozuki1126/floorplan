@@ -1182,3 +1182,30 @@ describe('Cimbali M26 grounded surface validation parity',()=>{
     expect(warnings({...exact,phase:'demolish'},[])).toHaveLength(0);
   });
 });
+
+describe('KALLAX mandatory wall fixation warning',()=>{
+  const project=createDefaultProject('retail');
+  const exact:Fixture={...createFixtureFromPreset(findAssetPreset('ikea-kallax-20351884-white-upright')!,2,2),id:'kallax',x:2,y:2,rotation:0,phase:'new'};
+  const wall={...createWall(project,{x:1,y:2.39},{x:5,y:2.39},exact.levelId),id:'near-wall'};
+  const warnings=(fixture:Fixture,walls=[wall])=>validate(project,[],[fixture],[],{walls}).issues.filter(issue=>issue.ruleId==='equipment.kallax.wall-fixing-required');
+  it('requires verification even for an exact floor reference at a nearby wall or an authored wall reference',()=>{
+    for(const fixture of [exact,{...exact,hostWallId:wall.id},{...exact,depth:.3905}]){
+      const result=warnings(fixture);
+      expect(result).toHaveLength(1);
+      expect(result[0]).toMatchObject({severity:'warn',targetId:exact.id,targetType:'fixture',levelId:exact.levelId,category:'equipment'});
+      expect(result[0].message).toContain('壁固定必須');
+      expect(result[0].message).toContain('固定状態未確認');
+    }
+    expect(warnings(exact,[])).toHaveLength(1);
+  });
+  it('preserves caution when one family identity field or mounting mode is changed',()=>{
+    for(const fixture of [{...exact,assetPresetId:undefined},{...exact,shapeKey:'shelf-open' as const},{...exact,placementMode:'wall' as const},{...exact,placementMode:'surface' as const}])
+      expect(warnings(fixture)).toHaveLength(1);
+  });
+  it('does not warn retired KALLAX or unrelated BILLY, METOD or generic shelf',()=>{
+    const billy=createFixtureFromPreset(findAssetPreset('ikea-billy-80-202')!,1,1);
+    const metod=createFixtureFromPreset(findAssetPreset('ikea-kitchen-cabinet-h80')!,1,1);
+    expect(warnings({...exact,phase:'demolish'})).toHaveLength(0);
+    for(const fixture of [billy,metod,createFixture('shelf',1,1)])expect(warnings(fixture)).toHaveLength(0);
+  });
+});
