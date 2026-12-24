@@ -9485,3 +9485,46 @@ describe('VEDBO exact table-only rounded splayed floor native admission',()=>{
   const old:Fixture={...fixture,assetPresetId:'ikea-vedbo-table',shapeKey:'table-light',manufacturer:'IKEA',model:'VEDBO 160×95×75'};expect(fastBuiltinFixtureImportRequests([old],[type()],[near()],'active')).toHaveLength(0);
  });
 });
+
+describe('TRE-3S-120 exact triple open bowl fixed backguard floor native admission',()=>{
+ const preset='tanico-tre3s120-bg1000',project=createDefaultProject('retail'),levels:Level[]=[{id:'active',name:'Upper',elevation:4,height:3.2,locked:false}];
+ const fixture:Fixture={...createFixture('sink',1,1,'active'),id:'tre',name:'tre',x:1,y:1,width:1.2,depth:.6,height:1,rotation:0,placementMode:'floor',assetPresetId:preset,shapeKey:'sink-triple-backguard-open',manufacturer:'タニコー',model:'TRE-3S-120',fixtureTypeId:'tre-type'};
+ const near=()=>builtinAssetForPreset(preset,'near','0.1.2')!;
+ const type=():FixtureTypeDefinition=>({id:'tre-type',name:'TRE triple open bowl',width:1.2,depth:.6,height:1,assetModelId:near().id,frontClearance:0,sideClearance:0,utilities:[]});
+ const bad:Partial<Fixture>[]=[{assetPresetId:'tanico-tre-3s-120'},{shapeKey:'sink-multi'},{manufacturer:'other'},{model:'spoof'},{kind:'custom'},{height:1.0005},{depth:.500},{width:1.201},{placementMode:undefined},{placementMode:'surface'},{supportFixtureId:'fake'},{hostWallId:'fake'},{hostWallSide:1},{phase:'demolish'},{levelId:'other'}];
+ it('exact three dry open wells with depth280 and rear fixed BG',()=>{
+  expect(fastBuiltinFixtureImportRequests([fixture],[type()],[near()],'active')[0]?.asset?.storageKey).toBe(builtinAssetForPreset(preset,'far','0.1.2')?.storageKey);
+  for(const patch of bad)expect(fastBuiltinFixtureImportRequests([{...fixture,...patch}],[type()],[near()],'active')).toEqual([]);
+  const batch=createFastFixtureBatch([fixture],project),mesh=batch.getObjectByName('Fixture_FastBatch_Bodies_sink-triple-backguard-open') as THREE.InstancedMesh;
+  expect(mesh.count).toBe(1);for(let i=0;i<3;i++){expect(mesh.geometry.boundingBox!.min.getComponent(i)).toBeCloseTo(-.5,5);expect(mesh.geometry.boundingBox!.max.getComponent(i)).toBeCloseTo(.5,5);}
+  const local=new THREE.Mesh(mesh.geometry,new THREE.MeshBasicMaterial({side:THREE.DoubleSide}));local.updateMatrixWorld(true);
+  const top=(x:number,z:number)=>{const hit=new THREE.Raycaster(new THREE.Vector3(x/1200,1,z/600),new THREE.Vector3(0,-1,0)).intersectObject(local)[0];return (hit.point.y+.5)*1000;};
+  for(const x of [-380,0,380])for(const z of [-100,100])expect(top(x,z)).toBeCloseTo(570,3);
+  expect(top(-190,0)).toBeCloseTo(850,3);expect(top(190,0)).toBeCloseTo(850,3);expect(top(0,270)).toBeCloseTo(1000,3);
+  local.material.dispose();disposeTree(batch);
+ });
+ it('authenticates exact Near/Far four opaque static roles and dimensions; retained invalid rejects',async()=>{
+  for(const [lod,tri,bytes,sha]of [['near',2106,70872,'993c71d8c6bed64ce7e8deffafdf09d7a09c505095d48e6716cc93177596c905'],['far',460,25836,'7aef1b06890cb0fbe86f5a06a8ee58fd9fdbda36bb4305ed6bba87239b78b8bb']]as const){
+   const asset=builtinAssetForPreset(preset,lod,'0.1.2')!,buf=await(await getBuiltinAssetBlob(asset.storageKey))!.arrayBuffer();expect(buf.byteLength).toBe(bytes);expect((await authenticateVerifiedNativeAsset(buf))?.sha256).toBe(sha);
+   const source=await parseImportedGltfBuffer(buf);
+   for(const patch of bad)expect(()=>createImportedFixtureRoot(source,{...fixture,...patch},type(),asset,project,levels,[{...fixture,...patch}],[])).toThrow('TRE-3S-120');
+   const imported=createImportedFixtureRoot(source,fixture,type(),asset,project,levels,[fixture],[]);
+   expect(imported.userData).toMatchObject({importedAssetDimensionScope:'nominal-fixed-backguard-included',importedAssetReferenceWorktopHeightMm:850,importedAssetReferenceBackguardMm:{height:150,depth:60},importedAssetReferenceBowlDepthMm:280,importedAssetBowlCount:3,importedAssetBowlState:'empty-dry-open',importedAssetBowlPlanStatus:'illustrative-unverified',importedAssetSupportLoadStatus:'unverified',importedAssetWorldBaseElevationMm:4000,importedAssetUniformScaleMicrounits:1000000,importedAssetRenderedTriangleCount:tri,importedAssetFittedSizeMm:{width:1200,depth:600,height:1000}});
+   const world=new THREE.Box3().setFromObject(imported);expect(world.min.y).toBeCloseTo(4,6);expect(world.max.y).toBeCloseTo(5,6);
+   const meshes:THREE.Mesh[]=[];imported.traverse(o=>{expect(o).not.toBeInstanceOf(THREE.Light);if(o instanceof THREE.Mesh)meshes.push(o);});expect(meshes).toHaveLength(4);
+   if(lod==='far'){const m=meshes[0].material as THREE.MeshStandardMaterial;m.emissive.setRGB(.1,.1,.1);expect(()=>prepareFastBuiltinPreview(imported)).toThrow('TRE exact opaque');m.emissive.setRGB(0,0,0);prepareFastBuiltinPreview(imported);expect(imported.userData).toMatchObject({fastBuiltinDraws:4,fastBuiltinRenderTriangles:460,fastBuiltinTransparentMeshes:0});for(const x of meshes){expect(x.material).toBeInstanceOf(THREE.MeshLambertMaterial);expect((x.material as THREE.MeshLambertMaterial).emissive.getHex()).toBe(0);}}
+   else{const modelRoot=new THREE.Group(),level=levelRoot('active',4),proxy=new THREE.Group();proxy.name='Fixture_Proxy_tre';proxy.userData={selectableType:'fixture',selectableId:fixture.id};proxy.add(new THREE.Mesh(new THREE.BoxGeometry(1.2,1,.6),new THREE.MeshBasicMaterial()));level.add(proxy);modelRoot.add(level,imported);
+    const moved={...fixture,x:1.5,rotation:30};expect(updateRetainedFixtureTransforms(modelRoot,[moved],project,levels,[])).toBe(true);expect(imported.rotation.y).toBeCloseTo(-Math.PI/6,6);
+    for(const patch of [{depth:.5},{model:'spoof'},{placementMode:'surface' as const},{supportFixtureId:'fake'}])expect(updateRetainedFixtureTransforms(modelRoot,[{...moved,...patch}],project,levels,[])).toBe(false);modelRoot.remove(imported);disposeTree(modelRoot);}
+   disposeTree(imported);disposeTree(source);
+  }
+ });
+ it('invalid dedicated TRE exact inert box, old generic remains native denied',()=>{
+  const policy=deriveRenderingPolicy({intent:'viewing',viewSettings:{...DEFAULT_VIEW_SETTINGS,template:'work',showShadows:false},fixtureCount:1,requestedLod:'detailed'});
+  for(const value of [{...fixture,height:1.0005},{...fixture,depth:.5},{...fixture,model:'spoof'},{...fixture,assetPresetId:'other'},{...fixture,placementMode:'surface' as const}]){
+   const model=new THREE.Group(),helper=new THREE.Group();buildStackedStoreModel(model,helper,project,levels,'active',[],[value],[],[],[],[],DEFAULT_MATERIALS,policy.effectiveViewSettings,'detailed',1,()=>new THREE.MeshStandardMaterial({color:'#fff'}),policy);
+   const check=(root:THREE.Group)=>{const node=root.getObjectByName('Fixture_tre')!;const meshes:THREE.Mesh[]=[];node.traverse(o=>{expect(o).not.toBeInstanceOf(THREE.Light);if(o instanceof THREE.Mesh)meshes.push(o);});expect(meshes).toHaveLength(1);expect((meshes[0].material as THREE.MeshStandardMaterial).emissive.getHex()).toBe(0);const size=new THREE.Box3().setFromObject(node).getSize(new THREE.Vector3());expect(size.x).toBeCloseTo(value.width,6);expect(size.y).toBeCloseTo(value.height!,6);expect(size.z).toBeCloseTo(value.depth,6);};check(model);const staged=createGlbExportStaging(model,createLevelPresentationState());check(staged.root);staged.dispose();disposeTree(model);disposeTree(helper);
+  }
+  const old:Fixture={...fixture,assetPresetId:'tanico-tre-3s-120',shapeKey:'sink-multi',manufacturer:'タニコー',model:'TRE-3S-120',height:.85};expect(fastBuiltinFixtureImportRequests([old],[type()],[near()],'active')).toHaveLength(0);
+ });
+});

@@ -378,6 +378,7 @@ export type FixtureShapeKey =
   | 'sink-single'
   | 'sink-drainboard-right-backguard'
   | 'sink-multi'
+  | 'sink-triple-backguard-open'
   | 'stove-tabletop'
   | 'stove-range'
   | 'gas-table-four-ring-backguard-nominal'

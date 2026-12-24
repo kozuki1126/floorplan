@@ -6,6 +6,8 @@ import rftColdFreezerNearUrl from '../assets/builtin/hoshizaki-rft120mtcj-handle
 import rftColdFreezerFarUrl from '../assets/builtin/hoshizaki-rft120mtcj-handle476-v0.1.2-far.glb?inline';
 import daikinNearUrl from '../assets/builtin/daikin-f40ztep-w-indoor-closed-v0.1.0-near.glb?inline';
 import daikinFarUrl from '../assets/builtin/daikin-f40ztep-w-indoor-closed-v0.1.0-far.glb?inline';
+import tre3s120NearUrl from '../assets/builtin/tanico-tre3s120-bg1000-v0.1.2-near.glb?inline';
+import tre3s120FarUrl from '../assets/builtin/tanico-tre3s120-bg1000-v0.1.2-far.glb?inline';
 import vedboNearUrl from '../assets/builtin/ikea-vedbo-10417456-white-v0.1.1-near.glb?inline';
 import vedboFarUrl from '../assets/builtin/ikea-vedbo-10417456-white-v0.1.1-far.glb?inline';
 import fosSingleNearUrl from '../assets/builtin/rakudana-fos-900-470-1500-single-2shelf-v0.1.2-near.glb?inline';
@@ -169,6 +171,8 @@ const records=Object.freeze([
   record('hoshizaki-rft120mtcj-handle476','far','RFT-120MTCJ（組込・軽量・取手込D476）',rftColdFreezerFarUrl,'0.1.2'),
   record('daikin-f40ztep-w-indoor-closed','near','F40ZTEP-W（組込・閉状態本体）',daikinNearUrl,'0.1.0'),
   record('daikin-f40ztep-w-indoor-closed','far','F40ZTEP-W（組込・軽量閉状態本体）',daikinFarUrl,'0.1.0'),
+  record('tanico-tre3s120-bg1000','near','TRE-3S-120（組込・背板込H1000）',tre3s120NearUrl,'0.1.2'),
+  record('tanico-tre3s120-bg1000','far','TRE-3S-120（組込・軽量背板込）',tre3s120FarUrl,'0.1.2'),
   record('ikea-vedbo-10417456-white','near','VEDBO白（組込・テーブル単体）',vedboNearUrl,'0.1.1'),
   record('ikea-vedbo-10417456-white','far','VEDBO白（組込・軽量テーブル単体）',vedboFarUrl,'0.1.1'),
   record('rakudana-fos-900-470-1500-single-2shelf','near','FOS片面2段棚（組込・参考姿勢）',fosSingleNearUrl,'0.1.2'),

@@ -26,6 +26,8 @@ import {
   footprintSetBounds2D,
   footprintSetCompoundPath2D,
   fitRenderedExtents2D,
+  viewportTransform2D,
+  renderedFitCommitGate2D,
   fixtureRotationGuideRadius,
   formatFootprintDraftCoordinate2D,
   formatFootprintDraftLength2D,
@@ -730,6 +732,17 @@ function normalizedFootprint(
 }
 
 describe('Editor2D rendered-extent fit', () => {
+  it('waits for the precise SVG commit before interpreting its extent and aborts bounded retries',()=>{
+    const initial={scale:56.666666666666664,x:84,y:70};
+    const expected={...initial,y:80.3046875};
+    expect(viewportTransform2D(expected)).toBe('translate(84 80.3046875) scale(56.666666666666664)');
+    expect(renderedFitCommitGate2D(viewportTransform2D(initial),expected,8)).toBe('retry');
+    expect(renderedFitCommitGate2D(viewportTransform2D(initial),expected,0)).toBe('abort');
+    expect(renderedFitCommitGate2D(null,expected,0)).toBe('abort');
+    expect(renderedFitCommitGate2D(viewportTransform2D(expected),expected,0)).toBe('ready');
+    expect(renderedFitCommitGate2D(viewportTransform2D({...expected,x:83.99998474121094}),expected,1)).toBe('retry');
+  });
+
   it('reduces and recentres the view so fixed-pixel drafting annotations clear the usable footer gutter', () => {
     const current = { scale: 40, x: 70, y: 70 };
     const rendered = { left: 70, top: 50, right: 430, bottom: 750 };
@@ -1736,4 +1749,10 @@ it('VEDBO rounded reference shape on table-only symbol, no implicit chairs or ol
  const f:Fixture={...createFixture('table4',2,3),id:'vedbo',assetPresetId:'ikea-vedbo-10417456-white',shapeKey:'dining-table-rounded-splayed',width:1.6,depth:.95,height:.75,x:2,y:3,rotation:30,placementMode:'floor'};
  const markup=renderEditor(false,{fixtures:[f],initialScale:150});expect(markup.match(/data-role="fixture-vedbo-rounded-top-reference"/g)).toHaveLength(1);expect(markup).toContain('independent-static-approximation');
  const old={...f,assetPresetId:'ikea-vedbo-table',shapeKey:'table-light' as const};expect(renderEditor(false,{fixtures:[old],initialScale:150})).not.toContain('fixture-vedbo-rounded-top-reference');
+});
+
+it('TRE new plan symbol shows approximate three bowls, backguard and schematic drain crosses, old generic untouched',()=>{
+ const f:Fixture={...createFixture('sink',2,3),id:'tre',assetPresetId:'tanico-tre3s120-bg1000',shapeKey:'sink-triple-backguard-open',width:1.2,depth:.6,height:1,x:2,y:3,rotation:30,placementMode:'floor'};
+ const markup=renderEditor(false,{fixtures:[f],initialScale:150});expect(markup.match(/data-role="fixture-tre3s-backguard-reference"/g)).toHaveLength(1);expect(markup.match(/data-role="fixture-tre3s-bowl-reference"/g)).toHaveLength(3);expect(markup.match(/data-role="fixture-tre3s-drain-center-reference"/g)).toHaveLength(6);expect(markup).toContain('schematic-center-only');
+ const old={...f,assetPresetId:'tanico-tre-3s-120',shapeKey:'sink-multi' as const,height:.85};expect(renderEditor(false,{fixtures:[old],initialScale:150})).not.toContain('fixture-tre3s-bowl-reference');
 });

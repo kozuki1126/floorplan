@@ -1575,3 +1575,14 @@ it('VEDBO exact table only/0 chairs, rounded visual approximation and no top sup
  const svg=await (await svgBlob(d)).text();expect(svg).toContain('data-vedbo-reference-status="valid"');expect(svg).toContain('data-vedbo-reference-status="needs-review"');
  const raw=await dxfBlob(d).text();expect(raw).toContain('VEDBO_EXPLICIT_SEATS=0');expect(raw).toContain('VEDBO_TOP_SUPPORT=NONE');expect(JSON.stringify(d)).toBe(before);
 });
+
+it('TRE triple sink nominal850/full1000 crossformat, depth source and no support; legacy unchanged',async()=>{
+ const d=makeDocument(createDefaultProject('retail'),[],[],[]),level=d.levels[0]!;
+ const f:Fixture={id:'tre',name:'TRE-3S-120',kind:'sink',manufacturer:'タニコー',model:'TRE-3S-120',assetPresetId:'tanico-tre3s120-bg1000',shapeKey:'sink-triple-backguard-open',levelId:level.id,x:1,y:1,width:1.2,depth:.6,height:1,rotation:0,color:'#888',locked:false,placementMode:'floor'};
+ d.fixtures=[f,{...f,id:'edited',height:.85,x:3},{...f,id:'legacy',assetPresetId:'tanico-tre-3s-120',shapeKey:'sink-multi',height:.85,x:5}];const before=JSON.stringify(d);const a=equipmentScheduleEntries(d);
+ expect(a[0]!.lines[5]).toContain('天板H850＋背板150＝参考全高1000・3槽・上面支持なし');expect(a[1]!.mountNeedsReview).toBe(true);expect(a[2]!.lines[5]).toBe('床置き');
+ const csv=(await fixturesCsvBlob(d).text()).replace(/^\uFEFF/,'').split('\r\n').map(l=>l.split(','));const i=(name:string)=>csv[0]!.indexOf(name);
+ expect(csv[1]![i('高さ(mm)')]).toBe('1000');expect(csv[1]![i('XY位置基準')]).toContain('天板H850＋背板150');expect(csv[2]![i('XY位置基準')]).toContain('要確認');expect(csv[3]![i('XY位置基準')]).not.toContain('TRE-3S');
+ const svg=await (await svgBlob(d)).text();expect(svg).toContain('data-tre3s-reference-status="valid"');expect(svg).toContain('data-tre3s-reference-status="needs-review"');
+ const raw=await dxfBlob(d).text();expect(raw).toContain('TRE3S_FULL_REFERENCE_H_MM=1000');expect(raw).toContain('TRE3S_BOWL_DEPTH_MM=280');expect(raw).toContain('TRE3S_BOWL_PLAN=APPROXIMATE');expect(raw).toContain('TRE3S_TOP_SUPPORT=NONE');expect(JSON.stringify(d)).toBe(before);
+});

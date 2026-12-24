@@ -299,3 +299,13 @@ it('VEDBO white exact table only, rounded outline and splayed legs independently
   const c=parseSvg(buildEquipmentDrawingSvg(doc([control]),f.id));expect(metadata(c).reference).toBeNull();expect(find(c,'equipment-reference-lines')).toHaveLength(0);
  }
 });
+
+it('TRE-3S-120 full H1000 vs standard worktop850, 3 independent approximate open bowls and source depth280',()=>{
+ const f:Fixture={...bs2,id:'tre',name:'TRE-3S-120',kind:'sink',manufacturer:'タニコー',model:'TRE-3S-120',assetPresetId:'tanico-tre3s120-bg1000',shapeKey:'sink-triple-backguard-open',placementMode:'floor',width:1.2,depth:.6,height:1,phase:'new'};
+ const d=doc([f]),before=JSON.stringify(d),root=parseSvg(buildEquipmentDrawingSvg(d,f.id)),m=metadata(root);
+ expect(m.scaleDenominator).toBe(20);expect(m.registeredDimensionsMm).toEqual({width:1200,depth:600,height:1000});expect(m.manufacturerNominalDimensionsMm.height).toBe(850);expect(m.fixedReferenceEnvelopeDimensionsMm.height).toBe(1000);expect(m.manufacturerNominalDetailsMm.bowlDepthMm).toBe(280);expect(m.manufacturerNominalDetailsMm.exactBowlPlanDimensionsUnverified).toBe(true);expect(m.topSupport).toBe(false);expect(m.reference.nearSha256).toMatch(/^993c71d8/);
+ expect(find(root,'equipment-reference-tre3s-bowl')).toHaveLength(3);expect(find(root,'equipment-reference-tre3s-drain-center')).toHaveLength(6);expect(find(root,'equipment-tre3s-nominal-body')).toHaveLength(2);expect(find(root,'equipment-reference-tre3s-slat')).toHaveLength(3);expect(JSON.stringify(d)).toBe(before);
+ for(const control of [{...f,assetPresetId:'tanico-tre-3s-120',shapeKey:'sink-multi' as const,height:.85},{...f,height:.85},{...f,placementMode:'wall' as const},{...f,fixtureTypeId:'unknown'}]){
+  const c=parseSvg(buildEquipmentDrawingSvg(doc([control]),f.id));expect(metadata(c).reference).toBeNull();expect(find(c,'equipment-reference-lines')).toHaveLength(0);
+ }
+});

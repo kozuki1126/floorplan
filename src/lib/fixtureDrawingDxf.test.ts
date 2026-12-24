@@ -200,3 +200,11 @@ it('VEDBO native model mm nominal shape, approximate rounded contour arcs and no
  expect(shapes(all,'equipment-reference-vedbo-rounded-top','top')).toHaveLength(8);expect(shapes(all,'equipment-reference-vedbo-splayed-leg','front')).toHaveLength(8);expect(raw).toContain('VEDBO_EXPLICIT_SEATS=0');expect(raw).toContain('VEDBO_TOP_SUPPORT=NONE');
  expect(entities(buildEquipmentDrawingDxf(d,'legacy')).filter(e=>v(e,8)?.startsWith('EQ_REF_'))).toHaveLength(0);expect(JSON.stringify(d)).toBe(before);
 });
+
+it('TRE triple sink model mm H1000 vs nominal850, depth280 official only, W/D approximate',()=>{
+ const f:Fixture={...bs2,id:'tre',name:'TRE-3S-120',kind:'sink',manufacturer:'タニコー',model:'TRE-3S-120',assetPresetId:'tanico-tre3s120-bg1000',shapeKey:'sink-triple-backguard-open',width:1.2,depth:.6,height:1,placementMode:'floor'};
+ const d=make([f,{...f,id:'legacy',assetPresetId:'tanico-tre-3s-120',shapeKey:'sink-multi',height:.85}]),before=JSON.stringify(d),raw=buildEquipmentDrawingDxf(d,f.id),all=entities(raw);
+ expect(extent(all.filter(e=>layer(e,'EQ_ENV_FRONT')))).toEqual({x:0,y:0,w:1200,h:1000});expect(extent(all.filter(e=>layer(e,'EQ_ENV_TOP'))).h).toBe(600);expect(extent(all.filter(e=>layer(e,'EQ_NOM_FRONT'))).h).toBe(850);
+ expect(shapes(all,'equipment-reference-tre3s-bowl','top')).toHaveLength(12);expect(shapes(all,'equipment-reference-tre3s-drain-center','top')).toHaveLength(6);expect(raw).toContain('TRE3S_BOWL_DEPTH_MM=280');expect(raw).toContain('TRE3S_BOWL_PLAN=APPROXIMATE');expect(raw).toContain('TRE3S_TOP_SUPPORT=NONE');
+ expect(entities(buildEquipmentDrawingDxf(d,'legacy')).filter(e=>v(e,8)?.startsWith('EQ_REF_'))).toHaveLength(0);expect(JSON.stringify(d)).toBe(before);
+});

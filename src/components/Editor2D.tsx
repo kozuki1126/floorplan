@@ -3,6 +3,7 @@ import { fixturePlacementMode, coldWorktableDeckOverlay, isMgtxNominalReference 
 import { orderedPlanFixtures } from '../lib/fixturePlanPaintOrder';
 import { planFixtureOverlapCandidates, type FixtureOverlapRelation } from '../lib/fixtureOverlapSelection';
 import { lateralShowcasePlanMarks } from '../lib/lateralShowcasePlanSymbol';
+import { tre3sPlanMarks } from '../lib/tre3sPlanSymbol';
 import { vedboPlanMarks } from '../lib/vedboPlanSymbol';
 import { fosSinglePlanMarks } from '../lib/fosSinglePlanSymbol';
 import { frbcClosedPlanMarks } from '../lib/frbcClosedPlanSymbol';
@@ -653,6 +654,17 @@ function VerticalConnectionPlanTag({
  * cannot be represented by the footprint's world bounds alone, so the final
  * fit is deliberately solved from what the user can actually see.
  */
+/** Match the actual SVG transform to the specific pending fit pose. An old
+ * DOM extent must never be interpreted using a newer React view reference. */
+export function viewportTransform2D(view:Readonly<Viewport>): string {
+  return `translate(${view.x} ${view.y}) scale(${view.scale})`;
+}
+
+export function renderedFitCommitGate2D(renderedTransform:string|null,expected:Readonly<Viewport>,retriesRemaining:number):'ready'|'retry'|'abort' {
+  if(renderedTransform===viewportTransform2D(expected))return 'ready';
+  return retriesRemaining>0?'retry':'abort';
+}
+
 export function fitRenderedExtents2D(
   current: Readonly<Viewport>,
   usableViewport: Readonly<ScreenRect2D>,
@@ -960,6 +972,7 @@ export function Editor2D({
   };
   const containerRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
+  const viewportGroupRef=useRef<SVGGElement>(null);
   const [view, setView] = useState<Viewport>(() => ({
     scale: clamp(Number.isFinite(initialScale) ? initialScale : 40, 2, 400),
     x: 60,
@@ -1151,6 +1164,7 @@ export function Editor2D({
     if (validationJumpFocusRef.current === validationFocus) return;
     const container = containerRef.current;
     if (!container || container.clientWidth <= 0 || container.clientHeight <= 0) return;
+    ++fitRevisionRef.current;
     const frame = requestAnimationFrame(() => {
       validationJumpFocusRef.current = validationFocus;
       setView((current) => ({
@@ -1251,12 +1265,22 @@ export function Editor2D({
   const refineRenderedFit = useCallback((passes = 4) => {
     if (typeof window === 'undefined' || typeof window.requestAnimationFrame !== 'function') return;
     const revision = ++fitRevisionRef.current;
-    const runFitPass = (remaining: number) => {
+    let expected:Viewport=viewRef.current;
+    // React commits can lag even two animation frames under load. A bounded
+    // wait must verify the real SVG pose, not consume a refinement pass using
+    // stale screen-space extents interpreted with a future view.
+    const runFitPass = (remaining: number, retriesRemaining=8) => {
       window.requestAnimationFrame(() => window.requestAnimationFrame(() => {
         if (fitRevisionRef.current !== revision) return;
         const svg = svgRef.current;
         const currentContainer = containerRef.current;
-        if (!svg || !currentContainer) return;
+        const group=viewportGroupRef.current;
+        if (!svg || !currentContainer || !group) return;
+        const gate=renderedFitCommitGate2D(group.getAttribute('transform'),expected,retriesRemaining);
+        if(gate!=='ready'){
+          if(gate==='retry')runFitPass(remaining,retriesRemaining-1);
+          return;
+        }
         const renderedExtent = unionRenderedExtents(Array.from(svg.querySelectorAll('[data-fit-extent="true"]')));
         if (!renderedExtent) return;
 
@@ -1269,7 +1293,7 @@ export function Editor2D({
         const top = Math.max(svgRect.top + gutter, (toolsRect?.bottom ?? svgRect.top) + gutter);
         const preferredBottom = Math.min(svgRect.bottom - gutter, (statusRect?.top ?? svgRect.bottom) - gutter);
         const bottom = preferredBottom - top >= 96 ? preferredBottom : svgRect.bottom - gutter;
-        const next = fitRenderedExtents2D(viewRef.current, {
+        const next = fitRenderedExtents2D(expected, {
           left: gutter,
           top: top - svgRect.top,
           right: svgRect.width - gutter,
@@ -1280,10 +1304,11 @@ export function Editor2D({
           right: renderedExtent.right - svgRect.left,
           bottom: renderedExtent.bottom - svgRect.top,
         });
-        const changed = Math.abs(next.scale - viewRef.current.scale) > 0.01
-          || Math.abs(next.x - viewRef.current.x) > 0.25
-          || Math.abs(next.y - viewRef.current.y) > 0.25;
+        const changed = Math.abs(next.scale - expected.scale) > 0.01
+          || Math.abs(next.x - expected.x) > 0.25
+          || Math.abs(next.y - expected.y) > 0.25;
         if (!changed) return;
+        expected=next;
         viewRef.current = next;
         setView(next);
         if (remaining > 1) runFitPass(remaining - 1);
@@ -1431,6 +1456,7 @@ export function Editor2D({
     const modeFactor = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? rect.height : 1;
     const normalizedDelta = clamp(event.deltaY * modeFactor, -240, 240);
     const factor = Math.exp(-normalizedDelta * 0.0018);
+    ++fitRevisionRef.current;
     setView((prev) => {
       const scale = clamp(prev.scale * factor, 2, 400);
       const px = event.clientX - rect.left;
@@ -1446,6 +1472,7 @@ export function Editor2D({
     if (!container) return;
     const px = container.clientWidth / 2;
     const py = container.clientHeight / 2;
+    ++fitRevisionRef.current;
     setView((previous) => {
       const scale = clamp(previous.scale * factor, 2, 400);
       const mx = (px - previous.x) / previous.scale;
@@ -1939,6 +1966,7 @@ export function Editor2D({
       return;
     }
     if (drag.mode === 'pan') {
+      ++fitRevisionRef.current;
       setView({
         ...drag.startView,
         x: drag.startView.x + (event.clientX - drag.startClientX),
@@ -2384,7 +2412,7 @@ export function Editor2D({
             <line x1="0" y1="0" x2="0" y2="0.28" stroke="#2c3033" strokeWidth="0.08" />
           </pattern>
         </defs>
-        <g transform={`translate(${view.x} ${view.y}) scale(${scale})`}>
+        <g ref={viewportGroupRef} transform={viewportTransform2D({x:view.x,y:view.y,scale})}>
           {/* 区画の床 */}
           {footprintGeometry.valid && <path
             d={footprintPath}
@@ -4141,6 +4169,15 @@ function FixturePlanSymbol({ fixture, scale }: { fixture: Fixture; scale: number
       <rect data-role="fixture-bsm126r-drainboard-reference" data-reference-kind="not-support-plane" {...drainboard}/>
       <line data-role="fixture-bsm126r-drain-center-reference" data-reference-kind="schematic-center-only" x1={drainCenter.x-dx} y1={drainCenter.y} x2={drainCenter.x+dx} y2={drainCenter.y}/>
       <line data-role="fixture-bsm126r-drain-center-reference" data-reference-kind="schematic-center-only" x1={drainCenter.x} y1={drainCenter.y-dy} x2={drainCenter.x} y2={drainCenter.y+dy}/>
+    </g>;
+  }
+  if(symbol==='sink-triple-backguard-open'&&fixture.assetPresetId==='tanico-tre3s120-bg1000'){
+    const {backguard,bowls,drains}=tre3sPlanMarks(cx,cy,width,depth);
+    const dx=width*20/1200,dy=depth*20/600;
+    return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
+      <rect data-role="fixture-tre3s-backguard-reference" data-reference-kind="independent-static-approximation" {...backguard}/>
+      {bowls.map((bowl,i)=><rect key={i} data-role="fixture-tre3s-bowl-reference" data-reference-kind="independent-static-approximation" {...bowl}/>)}
+      {drains.map((drain,i)=><g key={i}><line data-role="fixture-tre3s-drain-center-reference" data-reference-kind="schematic-center-only" x1={drain.x-dx} y1={drain.y} x2={drain.x+dx} y2={drain.y}/><line data-role="fixture-tre3s-drain-center-reference" data-reference-kind="schematic-center-only" x1={drain.x} y1={drain.y-dy} x2={drain.x} y2={drain.y+dy}/></g>)}
     </g>;
   }
   if (fixture.kind === 'sink' || symbol === 'sink-single' || symbol === 'sink-multi') {

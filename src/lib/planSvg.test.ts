@@ -2093,3 +2093,10 @@ it('VEDBO exact table-only rounded projected outline, zero seat marks and no gen
  expect(svg).toContain('data-vedbo-reference-status="valid" data-vedbo-table-only="yes" data-vedbo-explicit-seats="0" data-vedbo-top-support="none"');expect(svg).toContain('fixture-vedbo-rounded-top-reference');expect(svg).not.toContain('fixture-bundled-seat');expect(JSON.stringify(d)).toBe(before);
  const old=buildPlanSvg(floorplan({fixtures:[{...f,assetPresetId:'ikea-vedbo-table',model:'VEDBO 160×95×75',shapeKey:'table-light'}],zones:[]}));expect(old).not.toContain('fixture-vedbo-');expect(old).not.toContain('data-vedbo-reference-status');
 });
+
+it('TRE triple sink app plan three approximate bowls and backguard, no support, old unchanged',()=>{
+ const f:Fixture={...fixture,id:'tre',name:'TRE-3S-120',kind:'sink',manufacturer:'タニコー',model:'TRE-3S-120',shapeKey:'sink-triple-backguard-open',assetPresetId:'tanico-tre3s120-bg1000',placementMode:'floor',width:1.2,depth:.6,height:1,x:1,y:1,rotation:0,phase:'new'};
+ const d=floorplan({fixtures:[f],zones:[]}),before=JSON.stringify(d),svg=buildPlanSvg(d);
+ expect(svg).toContain('data-tre3s-reference-status="valid" data-tre3s-worktop-h-mm="850" data-tre3s-backguard-h-mm="150" data-tre3s-backguard-d-mm="60" data-tre3s-full-reference-h-mm="1000" data-tre3s-bowl-depth-mm="280" data-tre3s-bowl-plan="approximate" data-tre3s-top-support="none"');expect(svg.match(/data-role="fixture-tre3s-bowl-reference"/g)).toHaveLength(3);expect(JSON.stringify(d)).toBe(before);
+ const old=buildPlanSvg(floorplan({fixtures:[{...f,assetPresetId:'tanico-tre-3s-120',shapeKey:'sink-multi',height:.85}],zones:[]}));expect(old).not.toContain('fixture-tre3s-');expect(old).not.toContain('data-tre3s-reference-status');
+});

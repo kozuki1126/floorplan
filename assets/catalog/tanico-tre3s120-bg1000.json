@@ -1,0 +1,154 @@
+{
+  "assetId": "tanico-tre3s120-bg1000",
+  "revision": "0.1.2",
+  "manufacturer": "タニコー",
+  "model": "TRE-3S-120",
+  "shapeProposal": "sink-triple-backguard-open",
+  "dimensionsMm": {
+    "width": 1200,
+    "depth": 600,
+    "height": 1000
+  },
+  "nominalWorktopHeightMm": 850,
+  "backguardMm": {
+    "height": 150,
+    "depth": 60
+  },
+  "bowlDepthMm": 280,
+  "removableLowerSlatWidthMm": 250,
+  "removableLowerSlatCount": 2,
+  "qaTargets": {
+    "lodTriangles": {
+      "near": 12000,
+      "mid": 3000,
+      "far": 500
+    }
+  },
+  "fidelity": {
+    "appearance": "Independent dry static exterior approximation, three real modeled bowls. Official same-series width-1500 photo only, bowl W/D/position and details approximate."
+  },
+  "placement": {
+    "mode": "floor",
+    "supportSurface": false
+  },
+  "sources": [
+    "https://www.tanico.co.jp/catalog/PDF/sougou/91-92.pdf?20251001=#page=2",
+    "https://www.epoch88.com/20237155123/",
+    "https://www.chubo-z.com/products/detail.php?product_id=7227"
+  ],
+  "limits": [
+    "H850 standard worktop; H800 made-to-order separate; BG full H1000 derived from official dimensions",
+    "No hoses or functional plumbing, load, sanitation, capacity, installation, or safety certification."
+  ],
+  "additionalArchiveProofs": {
+    "source-facts.json": "2b064f0f1f0138b17edabd3d3a45789d2a17c2d6fb1c0d82da8445dcb79f6fa9",
+    "validation.json": "ec55e44c53e9bacb8124165a43e68d71cf0509ebf3c554aa4bf1120ba0590e19",
+    "strict-validation.json": "fcc524050b6fcdba09a7bec35a9ec8676b78078a259da93d847133ac42ae527c",
+    "geometry-validation.json": "64a37fee8036b91232bc8e48ac65c0b23f511e1d4101e90f1db05932d605911c",
+    "outer-plane-overlap.json": "3e22af7b0e8fc67c4204ad48c5cc2e7a2e5db662b127edd5fed6263c71f51636",
+    "review-front-ab.jpg": "6c4b63ddf6cdfd2d3907459e087dad503dc0bb8df45779a6cc8ff08b2d4d04f4",
+    "review-four.jpg": "1ce5dbc8467cab8fca1bb75a75911e3428d04d247b54ece9a5ecfec356f1f811",
+    "visual-review.json": "d35be1f32937a136f2fc96a6816103281a90b62576ad52948018d323ee7b24d5"
+  },
+  "presetManufacturer": "タニコー",
+  "catalogContract": {
+    "presetId": "tanico-tre3s120-bg1000",
+    "kind": "sink",
+    "category": "kitchen",
+    "shapeKey": "sink-triple-backguard-open",
+    "placementMode": "floor",
+    "exactModeledDimensionsMm": [
+      1200,
+      600,
+      1000
+    ],
+    "nominalWorktopHeightMm": 850,
+    "backguardMm": [
+      150,
+      60
+    ],
+    "officialTroughDepthMm": 280,
+    "bowlCount": 3,
+    "bowlWidthDepthAndCentersApproximate": true,
+    "removableLowerSlatWidthMm": 250,
+    "removableLowerSlatCount": 2,
+    "ownSupport": false,
+    "upperSupport": false,
+    "legacyPresetId": "tanico-tre-3s-120",
+    "legacyH850Unchanged": true
+  },
+  "sourceArchive": {
+    "path": "assets/pilots/tanico-tre3s120-bg1000-v0.1.2-candidate.zip",
+    "sha256": "92171e94389b57b215180a318520cf812ca090a8335dca226c8742982d83f96d",
+    "revision": "0.1.2"
+  },
+  "runtimeEvidence": {
+    "snapshotIndexSha256": "d534c01c3095fef8ef7f6ac16c984918695d1ca59ee61f85e410eed0d615753a",
+    "sourceManifestBeforeAfterSha256": "ea53751eae4fb38afc291292a51ba82da2d75dd009ca4c146915338e6f5db91d",
+    "renderer": {
+      "environment": "VM software WebGL only; not native GPU/optics or actual plumbing certification",
+      "isolatedNative": 1,
+      "farTriangles": 460,
+      "farDraws": 4,
+      "farBytes": 25836,
+      "fullNative": 12,
+      "fullTriangles": 4530,
+      "fullDraws": 41,
+      "fullBytes": 307628,
+      "invalidNative": 0,
+      "rawChecks": "36/36 (15 isolated +17 full +4 invalid)",
+      "raw": "Near2106/4 and Far460/4 exact W1200 D600 H1000 scale1; 3 modeled open wells/27 rays, depth280 each/source, FL850 worktop, BG1000 and150×60, 4 feet, lower slats2 with approximate D/positions. Four opaque material roles no emit/light/texture. Full12 allNear, VEDBO table-only0 and SSU fractional exact previous. Invalid D500/H1000.5/spoof one authored inert box no emit/light, old generic22draw historical proxy actual H1102/D605.5 vs authored H850 preserved not certified. JSON exact. Raw GLB SHA ISO3481d55df7655da8a44d31a3e96c2d7c2baa9fde7fca86464a11232f816307f5, full e53998ab8ba412d8c5eadeccdad0f453da9fd3e036060f9142609a3cbc08ed77, invalid09e0c9b7a89c059a4feee7a19aef23a70aadb4fab037aca65f3d8799d71156e8.",
+      "limitations": "Fast illumination dark grey blue body; steel reflection, fine rolled edge and below drain cues lack fidelity at distance. Individual bowl plan positions, dimensions and details approximate. No water/functional piping or load certification."
+    },
+    "ui": "17/17 actual no errors, W1200D600H1000 FL0–1000, old H850 generic unchanged, standard top850/BG150×60/source depth280 & lower slats W250×2; image family TRE-3S-150 only, H800 custom excluded, trough W/D/centers approximate. Three bowl/BG1/drain cross6 schematic, +0.5 native mismatch retains geometric FL, invalid support reference removed with no position change and FL unknown. Undo/reload/320/390, JSON exact.",
+    "drawings": "A3 1:20 exact47 vector paths/66 reference marks W1200D600H1000, old/edited850 generic24 and no refs. EQ_NOM H850 vs solid H1000, 3 bowl marks and 6 schematic drain center crosses; source depth280 and slats W250×2, W/D approximate. Six CAD R12 audit/fix0/resave exact, CSV/A4/SVG/DXF/JSON unchanged. No JIS conformity.",
+    "mergedViewport": "Editor2D scoped guard awaits actual rendered transform before refining fit, cancels pending fit on manual zoom/pan/validation, bounded retry/no quantization; isolated and merged actual24/24, BSM/MEHX/FOS/VEDBO all exact zoom×1.25, pan37,24px, stable early/late, repeat Fit/resize/selection/JSON exact. Previous baseline BSM/VEDBO immediate zoom reduced to1.03619x due pending fit. Same immutable source as TRE UI and quiet full suite. Mobile dashboard jump separate HOLD.",
+    "proofFiles": [
+      {
+        "path": "evidence/aaa-20261224-1850/tre3s-jis-crossformat-actual.zip",
+        "bytes": 155877,
+        "sha256": "bc9f316290d473312205a43acfa2f950038482c1dab11bb08228baa859845623"
+      },
+      {
+        "path": "evidence/aaa-20261224-1850/tre3s-jis-native-pdf-exact.zip",
+        "bytes": 403249,
+        "sha256": "c65a672b54a57f19b1a8fe35cbd06d7d9d088e083ec9cfc206befa10f0b51c63"
+      },
+      {
+        "path": "evidence/aaa-20261224-1850/tre3s-jis-a3-a4-pdf.zip",
+        "bytes": 316343,
+        "sha256": "9e91aeee57b024cd9f567912e8667111a8e5b2b3580c4ee8e29b93d0b1f79222"
+      },
+      {
+        "path": "evidence/aaa-20261224-1850/tre3s-jis-native-pdf-legacy.zip",
+        "bytes": 295435,
+        "sha256": "4be3f5789dfbfb1b86173b43b88d61fd50ab8de918c9d5c74eb8c8536cc511c8"
+      },
+      {
+        "path": "evidence/aaa-20261224-1850/tre3s-jis-native-pdf-resized.zip",
+        "bytes": 306726,
+        "sha256": "68ca53f934ce0dc26bf598fbe67b4ad3a23ad9fa678276fa70e3281d75d4c25f"
+      },
+      {
+        "path": "evidence/aaa-20261224-1850/tre3s-ui-final-actual.zip",
+        "bytes": 1580891,
+        "sha256": "afd386b06b7f5a03059ae50860be8b7588aaa1e26887834eebe521138226ba0a"
+      },
+      {
+        "path": "evidence/aaa-20261224-1850/tre-renderer-final-actual-compact.zip",
+        "bytes": 356687,
+        "sha256": "5a900ecf5c84890036f4f1fd9e46ef497ea5d805e820305effc80f51c8a9ddcd"
+      },
+      {
+        "path": "evidence/aaa-20261224-1850/viewport-fit-guard-merged-actual-compact.zip",
+        "bytes": 819274,
+        "sha256": "ce6e01624dce53b564193a092a94527587f291a5cb4b8659b42d0f564a8ab6c0"
+      }
+    ],
+    "suiteLog": {
+      "path": "evidence/aaa-20261224-1850/full-suite-final.log",
+      "sha256": "b0310e72f5cb284f90a1a13bed325e6d39311d82cfc231f54651be9354f3ceaf"
+    }
+  },
+  "release": "not released"
+}

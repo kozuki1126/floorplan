@@ -212,3 +212,7 @@ it('FOS shelf shows exact outer and shelf dimensions but adjustable height refer
 it('VEDBO white table-only catalog has no chairs, no support and separate generic estimate',()=>{
  const old=catalogModelAvailability('ikea-vedbo-table'),fresh=catalogModelAvailability('ikea-vedbo-10417456-white');expect(old.label).toContain('旧型番参照');expect(fresh.label).toContain('椅子なし');expect(fresh.detail).toContain('1600×950×750mm');expect(fresh.detail).toContain('明示席0');expect(fresh.detail).toContain('載置支持');expect(fresh.detail).toContain('施工未認証');
 });
+
+it('TRE standard worktop differs from full backguard H1000 with source depth but approximate inner dimensions',()=>{
+ const old=catalogModelAvailability('tanico-tre-3s-120'),fresh=catalogModelAvailability('tanico-tre3s120-bg1000');expect(old.label).toContain('旧天板高参照');expect(fresh.label).toContain('BG込H1000');expect(fresh.detail).toContain('天板850mm');expect(fresh.detail).toContain('三槽深280mm');expect(fresh.detail).toContain('槽W/D/位置近似');expect(fresh.detail).toContain('施工未認証');
+});
