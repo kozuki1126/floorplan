@@ -184,3 +184,10 @@ it('FRBC121EB closed public dimensions and 37 native path exterior only, no hidd
  const split=splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,f.id));expect(split.labels.map(v=>v.text)).toEqual(['W 840','H 1950','D 880']);expect(split.shapes.filter(x=>x.kind==='rect'&&x.strokeWidth===.45).map(x=>[x.w,x.h])).toEqual([[42,44],[42,97.5],[44,97.5]]);
  expect(split.shapes).toHaveLength(37);expect(splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,'legacy')).shapes).toHaveLength(24);
 });
+
+it('FOS native outer dimensions plus single-sided shelf projections, 42 paths; no old migration',()=>{
+ const f:Fixture={...fixture,id:'fos',name:'FOS',kind:'shelf',manufacturer:'楽棚',model:'FOS片面・基本タイプ H1500×W900×D470 棚板2枚構成',assetPresetId:'rakudana-fos-900-470-1500-single-2shelf',shapeKey:'gondola-single-two-shelves',width:.9,depth:.47,height:1.5,placementMode:'floor'};
+ const d=makeDocument(createDefaultProject('retail'),[],[f,{...f,id:'legacy',assetPresetId:'rakutana-fos-900-470-1500',manufacturer:'楽棚 / 店舗用什器',model:'FOS 片面H1500-W900',shapeKey:'shelf-gondola'}],[]);
+ const split=splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,f.id));expect(split.labels.map(v=>v.text)).toEqual(['W 900','H 1500','D 470']);expect(split.shapes.filter(x=>x.kind==='rect'&&x.strokeWidth===.45).map(x=>[x.w,x.h])).toEqual([[45,23.5],[45,75],[23.5,75]]);
+ expect(split.shapes).toHaveLength(42);expect(splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,'legacy')).shapes).toHaveLength(24);
+});

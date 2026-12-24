@@ -2079,3 +2079,10 @@ it('FRBC121EB plan static front cap and schematic facade divider, no upper suppo
  expect(svg).toContain('data-frbc-reference-status="valid" data-frbc-top-support="none" data-frbc-stage-count-source="12" data-frbc-internal-trays-modeled="no" data-frbc-opening-modeled="no"');expect(svg).toContain('fixture-frbc-front-cap-reference');expect(svg).toContain('fixture-frbc-facade-divider-projection-reference" data-reference-kind="approximate-front-facade-not-roof-seam-or-swing"');expect(JSON.stringify(d)).toBe(before);
  const old=buildPlanSvg(floorplan({fixtures:[{...f,assetPresetId:'fujimak-frbc121e',model:'FRBC121E',shapeKey:'fridge-vertical'}],zones:[]}));expect(old).not.toContain('fixture-frbc-');expect(old).not.toContain('data-frbc-reference-status');
 });
+
+it('FOS single-sided base and two coincident upper projections, no support and no migration',()=>{
+ const f:Fixture={...fixture,id:'fos',name:'FOS',kind:'shelf',manufacturer:'楽棚',model:'FOS片面・基本タイプ H1500×W900×D470 棚板2枚構成',shapeKey:'gondola-single-two-shelves',assetPresetId:'rakudana-fos-900-470-1500-single-2shelf',placementMode:'floor',width:.9,depth:.47,height:1.5,x:1,y:1,rotation:0,phase:'new'};
+ const d=floorplan({fixtures:[f],zones:[]}),before=JSON.stringify(d),svg=buildPlanSvg(d);
+ expect(svg).toContain('data-fos-reference-status="valid" data-fos-single-side="yes" data-fos-upper-shelf-count="2" data-fos-base-w-mm="880" data-fos-base-d-mm="410" data-fos-upper-w-mm="875" data-fos-upper-d-mm="360" data-fos-shelf-height-status="illustrative" data-fos-top-support="none"');expect(svg).toContain('fixture-fos-upper-shelves-reference" data-shelf-count="2"');expect(JSON.stringify(d)).toBe(before);
+ const old=buildPlanSvg(floorplan({fixtures:[{...f,assetPresetId:'rakutana-fos-900-470-1500',manufacturer:'楽棚 / 店舗用什器',model:'FOS 片面H1500-W900',shapeKey:'shelf-gondola'}],zones:[]}));expect(old).not.toContain('fixture-fos-');expect(old).not.toContain('data-fos-reference-status');
+});

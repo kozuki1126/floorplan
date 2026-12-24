@@ -1725,3 +1725,9 @@ it('FRBC façade projection marks are new scoped, not roof seam or door swing, o
  const markup=renderEditor(false,{fixtures:[f],initialScale:150});expect(markup.match(/data-role="fixture-frbc-front-cap-reference"/g)).toHaveLength(1);expect(markup.match(/data-role="fixture-frbc-facade-divider-projection-reference"/g)).toHaveLength(1);expect(markup).toContain('independent-static-facade-projection');
  const old={...f,assetPresetId:'fujimak-frbc121e',shapeKey:'fridge-vertical' as const};expect(renderEditor(false,{fixtures:[old],initialScale:150})).not.toContain('fixture-frbc-front-cap-reference');
 });
+
+it('FOS two upper shelves share projection one outline with count2, base and uprights separate, old generic untouched',()=>{
+ const f:Fixture={...createFixture('shelf',2,3),id:'fos',assetPresetId:'rakudana-fos-900-470-1500-single-2shelf',shapeKey:'gondola-single-two-shelves',width:.9,depth:.47,height:1.5,x:2,y:3,rotation:30,placementMode:'floor'};
+ const markup=renderEditor(false,{fixtures:[f],initialScale:150});expect(markup.match(/data-role="fixture-fos-base-reference"/g)).toHaveLength(1);expect(markup.match(/data-role="fixture-fos-upper-shelves-reference"/g)).toHaveLength(1);expect(markup).toContain('data-reference-count="2"');expect(markup.match(/data-role="fixture-fos-upright-reference"/g)).toHaveLength(2);expect(markup.match(/data-role="fixture-fos-back-reference"/g)).toHaveLength(1);
+ const old={...f,assetPresetId:'rakutana-fos-900-470-1500',shapeKey:'shelf-gondola' as const};expect(renderEditor(false,{fixtures:[old],initialScale:150})).not.toContain('fixture-fos-base-reference');
+});

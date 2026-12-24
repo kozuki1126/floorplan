@@ -1553,3 +1553,14 @@ it('FRBC121EB closed source facts and no implementation of trays/opening/support
  const svg=await (await svgBlob(d)).text();expect(svg).toContain('data-frbc-reference-status="valid"');expect(svg).toContain('data-frbc-reference-status="needs-review"');
  const raw=await dxfBlob(d).text();expect(raw).toContain('FRBC_STAGE_COUNT_SOURCE=12');expect(raw).toContain('FRBC_INTERNAL_TRAYS_MODELED=NO');expect(raw).toContain('FRBC_TOP_SUPPORT=NONE');expect(JSON.stringify(d)).toBe(before);
 });
+
+it('FOS single-sided outer/shelf reference and no support crossformat; old generic unchanged',async()=>{
+ const d=makeDocument(createDefaultProject('retail'),[],[],[]),level=d.levels[0]!;
+ const f:Fixture={id:'fos',name:'FOS',kind:'shelf',manufacturer:'楽棚',model:'FOS片面・基本タイプ H1500×W900×D470 棚板2枚構成',assetPresetId:'rakudana-fos-900-470-1500-single-2shelf',shapeKey:'gondola-single-two-shelves',levelId:level.id,x:1,y:1,width:.9,depth:.47,height:1.5,rotation:0,color:'#888',locked:false,placementMode:'floor'};
+ d.fixtures=[f,{...f,id:'edited',height:1.55,x:3},{...f,id:'legacy',assetPresetId:'rakutana-fos-900-470-1500',manufacturer:'楽棚 / 店舗用什器',model:'FOS 片面H1500-W900',shapeKey:'shelf-gondola',x:5}];const before=JSON.stringify(d);const a=equipmentScheduleEntries(d);
+ expect(a[0]!.lines[5]).toContain('片面・上棚2枚＋台板／棚高は参考姿勢・支持未検証');expect(a[1]!.mountNeedsReview).toBe(true);expect(a[2]!.lines[5]).toBe('床置き');
+ const csv=(await fixturesCsvBlob(d).text()).replace(/^\uFEFF/,'').split('\r\n').map(l=>l.split(','));const i=(name:string)=>csv[0]!.indexOf(name);
+ expect(csv[1]![i('XY位置基準')]).toContain('棚高は参考姿勢');expect(csv[2]![i('XY位置基準')]).toContain('要確認');expect(csv[3]![i('XY位置基準')]).not.toContain('FOS');
+ const svg=await (await svgBlob(d)).text();expect(svg).toContain('data-fos-reference-status="valid"');expect(svg).toContain('data-fos-reference-status="needs-review"');
+ const raw=await dxfBlob(d).text();expect(raw).toContain('FOS_BASE_W_MM=880');expect(raw).toContain('FOS_UPPER_D_MM=360');expect(raw).toContain('FOS_SHELF_HEIGHTS=ILLUSTRATIVE');expect(raw).toContain('FOS_TOP_SUPPORT=NONE');expect(JSON.stringify(d)).toBe(before);
+});

@@ -3,6 +3,7 @@ import { fixturePlacementMode, coldWorktableDeckOverlay, isMgtxNominalReference 
 import { orderedPlanFixtures } from '../lib/fixturePlanPaintOrder';
 import { planFixtureOverlapCandidates, type FixtureOverlapRelation } from '../lib/fixtureOverlapSelection';
 import { lateralShowcasePlanMarks } from '../lib/lateralShowcasePlanSymbol';
+import { fosSinglePlanMarks } from '../lib/fosSinglePlanSymbol';
 import { frbcClosedPlanMarks } from '../lib/frbcClosedPlanSymbol';
 import { bsm126rPlanMarks } from '../lib/bsm126rPlanSymbol';
 import { daikinClosedWallPlanMarks } from '../lib/daikinClosedWallPlanSymbol';
@@ -4104,6 +4105,15 @@ function FixturePlanSymbol({ fixture, scale }: { fixture: Fixture; scale: number
     const {back}=billyPlanMarks(cx,cy,width,depth);
     return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
       <line data-role="fixture-billy-back-reference" data-reference-kind="independent-rear-board-not-anchor" {...back} strokeDasharray={`${3/scale} ${2/scale}`}/>
+    </g>;
+  }
+  if(symbol==='gondola-single-two-shelves'&&fixture.assetPresetId==='rakudana-fos-900-470-1500-single-2shelf'){
+    const {base,upper,posts,back}=fosSinglePlanMarks(cx,cy,width,depth);
+    return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
+      <rect data-role="fixture-fos-base-reference" data-reference-kind="not-support-plane" {...base}/>
+      <rect data-role="fixture-fos-upper-shelves-reference" data-reference-kind="overlapping-projection-not-support-plane" data-reference-count="2" {...upper} strokeDasharray={`${3/scale} ${2/scale}`}/>
+      {posts.map((post,i)=><rect key={i} data-role="fixture-fos-upright-reference" data-reference-kind="independent-static-approximation" {...post}/>)}
+      <line data-role="fixture-fos-back-reference" data-reference-kind="independent-static-approximation" {...back}/>
     </g>;
   }
   if (fixture.kind === 'shelf' || fixture.kind === 'rack' || symbol === 'shelf-open' || symbol === 'shelf-gondola' || symbol === 'shelf-glass') {

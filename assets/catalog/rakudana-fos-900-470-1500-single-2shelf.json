@@ -1,0 +1,530 @@
+{
+  "assetId": "rakudana-fos-900-470-1500-single-2shelf",
+  "revision": "0.1.2",
+  "manufacturer": "楽棚",
+  "model": "FOS片面・基本タイプ H1500×W900×D470 棚板2枚構成",
+  "dimensionsMm": {
+    "width": 900,
+    "depth": 470,
+    "height": 1500
+  },
+  "officialUpperShelfMm": [
+    875,
+    360
+  ],
+  "officialStageMm": [
+    880,
+    410
+  ],
+  "officialShelfCount": 2,
+  "officialBackPanelsMm": [
+    300,
+    300,
+    300,
+    300,
+    200
+  ],
+  "fixedVisualReferenceShelfLevelsMm": [
+    100,
+    650,
+    1200
+  ],
+  "source": {
+    "brandOfficialProduct": "https://rakudana.com/products/h1500-w900-d330mm",
+    "brandOfficialListing": "https://item.rakuten.co.jp/eyelove/9999-8181kk159/",
+    "brandListingDimensionImage": "https://shop.r10s.jp/eyelove/cabinet/zb/8181_lp_n02.jpg",
+    "brandListingFrontImage": "https://shop.r10s.jp/eyelove/cabinet/zb/imgrc0330712897.jpg",
+    "brandListingPartSet": "https://tshop.r10s.jp/eyelove/cabinet/zb/imgrc0330712899.jpg?fitin=720%3A720"
+  },
+  "scope": "Single-sided basic FOS white steel empty 2 upper shelf + base stage exactly labelled nominal dimensions. Official upper shelves 875×360, base stage880×410, all five back panels, 2 uprights, 4 static brackets, 3 price rails. Shelf heights adjustable physically; authored static pose approximate 100/650/1200mm not official fixed position. Decorative support slot cues, not certified holes/spacing or load/assembly/anchoring. Existing generic rakutana-fos-900-470-1500 unchanged. No extra accessories, goods, labels, dynamic shelf movement or physical installation. Floor-only/no top support; individual shelf load/support contract unverified.",
+  "fidelity": {
+    "appearance": "Original independent static white steel single sided gondola, lower base, two open shelf plates, solid segmented plain back, slotted upright cues, underside static brackets and white price rail fronts. No logos, source image/texture, or real functional assembly geometry."
+  },
+  "placement": {
+    "mode": "floor",
+    "supportSurface": false,
+    "front": "Blender -Y / glTF +Z"
+  },
+  "qaTargets": {
+    "envelopeToleranceMm": 0.05,
+    "lodTriangles": {
+      "near": 12000,
+      "mid": 3000,
+      "far": 500
+    }
+  },
+  "revisionNote": "Rear visual HOLD v011 entire dark backing; white rear backing consistent with source white steel, dark seam strips limited to actual seam gaps. Nominal and shelf plan unchanged. Rear hardware remains unverified.",
+  "sourceFacts": {
+    "reviewed": "2026-12-24 JST",
+    "brand": "楽棚",
+    "config": "FOS 片面・基本タイプ H1500×W900×D470 棚板2枚付き",
+    "brandOfficialProduct": "https://rakudana.com/products/h1500-w900-d330mm",
+    "exactBrandListing": "https://item.rakuten.co.jp/eyelove/9999-8181kk159/",
+    "exactDimensionImage": "https://shop.r10s.jp/eyelove/cabinet/zb/8181_lp_n02.jpg",
+    "exactFrontImage": "https://shop.r10s.jp/eyelove/cabinet/zb/imgrc0330712897.jpg",
+    "exactPartSet": "https://tshop.r10s.jp/eyelove/cabinet/zb/imgrc0330712899.jpg?fitin=720%3A720",
+    "nominalOuterMm": [
+      900,
+      470,
+      1500
+    ],
+    "dimensionDiagramUpperShelfMm": [
+      875,
+      360
+    ],
+    "dimensionDiagramBaseStageMm": [
+      880,
+      410
+    ],
+    "officialSetFacts": "Two uprights, base stage, two upper shelves, five back panels (four 300mm + one 200mm), four shelf brackets and three price rails. Brand official page text has repeated support-pole entry; brand official listing part image and product photos independently confirm two shelves. Product URL d330 historical slug is not current dimension; official product title and exact dimension graphic specify D470.",
+    "modelStaticLevelsMm": [
+      100,
+      650,
+      1200
+    ],
+    "levelCaveat": "Authored fixed illustrated reference based on photo; actual shelf height adjustable, not normative fixed setting. Slot cues are decorative nonfunctional, not certified pitch/hole geometry. Exact shelf thickness, support margins, post and bracket details approximated.",
+    "excluded": "No anchoring, resistance, load, assembly, adjustment mechanism, physical safety or installed placement certification. No products/labels/optional accessories. Whole fixture floor-only; individual shelf supports not validated. No source photos/diagrams copied to model archive.",
+    "manufacturerAdvertisedLoadKgPerStage": 60,
+    "loadCaveat": "Brand official page advertises 60kg/段. This is source statement, not independently tested, not imported into app support capacity, and no validated individual shelf support contract. Do not claim structural or installation suitability."
+  },
+  "validation": {
+    "assetId": "rakudana-fos-900-470-1500-single-2shelf",
+    "revision": "0.1.2",
+    "blenderVersion": "4.3.2",
+    "targetMm": [
+      900,
+      470,
+      1500
+    ],
+    "lods": [
+      {
+        "lod": "near",
+        "source": {
+          "minMm": [
+            -449.99998807907104,
+            -234.99999940395355,
+            0.0
+          ],
+          "maxMm": [
+            449.99998807907104,
+            234.99999940395355,
+            1500.0
+          ],
+          "envelopeMm": [
+            899.9999761581421,
+            469.9999988079071,
+            1500.0
+          ],
+          "triangles": 572,
+          "materials": 4
+        },
+        "glbRoundTrip": {
+          "minMm": [
+            -449.99998807907104,
+            -234.99999940395355,
+            0.0
+          ],
+          "maxMm": [
+            449.99998807907104,
+            234.99999940395355,
+            1500.0
+          ],
+          "envelopeMm": [
+            899.9999761581421,
+            469.9999988079071,
+            1500.0
+          ],
+          "triangles": 572,
+          "materials": 4
+        },
+        "glbBytes": 35560,
+        "glbSha256": "4172d5fa776c45c8a5ffb2a078ed4a98f75737f3e3e2b56d7e84494be8957efb",
+        "blendSha256": "3d09f13f2f75b6aeea374e24a1aa9c9ea20b3e7800862017a4c538df4dfc4ed0",
+        "drawPrimitives": 4,
+        "checks": {
+          "sourceEnvelope": true,
+          "roundTripEnvelope": true,
+          "roundTripAnchor": true,
+          "identityTransforms": true,
+          "triangleBudget": true,
+          "drawBudget": true,
+          "sizeBudget": true,
+          "materials": true,
+          "noExternalUri": true,
+          "assetExtras": true
+        },
+        "result": "PASS"
+      },
+      {
+        "lod": "mid",
+        "source": {
+          "minMm": [
+            -449.99998807907104,
+            -234.99999940395355,
+            0.0
+          ],
+          "maxMm": [
+            449.99998807907104,
+            234.99999940395355,
+            1500.0
+          ],
+          "envelopeMm": [
+            899.9999761581421,
+            469.9999988079071,
+            1500.0
+          ],
+          "triangles": 460,
+          "materials": 4
+        },
+        "glbRoundTrip": {
+          "minMm": [
+            -449.99998807907104,
+            -234.99999940395355,
+            0.0
+          ],
+          "maxMm": [
+            449.99998807907104,
+            234.99999940395355,
+            1500.0
+          ],
+          "envelopeMm": [
+            899.9999761581421,
+            469.9999988079071,
+            1500.0
+          ],
+          "triangles": 460,
+          "materials": 4
+        },
+        "glbBytes": 29508,
+        "glbSha256": "0ecfc6b028bc37fd0b4221efe765a70e6ccbfa44365f24273594f03d06b8d3d8",
+        "blendSha256": null,
+        "drawPrimitives": 4,
+        "checks": {
+          "sourceEnvelope": true,
+          "roundTripEnvelope": true,
+          "roundTripAnchor": true,
+          "identityTransforms": true,
+          "triangleBudget": true,
+          "drawBudget": true,
+          "sizeBudget": true,
+          "materials": true,
+          "noExternalUri": true,
+          "assetExtras": true
+        },
+        "result": "PASS"
+      },
+      {
+        "lod": "far",
+        "source": {
+          "minMm": [
+            -449.99998807907104,
+            -234.99999940395355,
+            0.0
+          ],
+          "maxMm": [
+            449.99998807907104,
+            234.99999940395355,
+            1500.0
+          ],
+          "envelopeMm": [
+            899.9999761581421,
+            469.9999988079071,
+            1500.0
+          ],
+          "triangles": 404,
+          "materials": 4
+        },
+        "glbRoundTrip": {
+          "minMm": [
+            -449.99998807907104,
+            -234.99999940395355,
+            0.0
+          ],
+          "maxMm": [
+            449.99998807907104,
+            234.99999940395355,
+            1500.0
+          ],
+          "envelopeMm": [
+            899.9999761581421,
+            469.9999988079071,
+            1500.0
+          ],
+          "triangles": 404,
+          "materials": 4
+        },
+        "glbBytes": 26480,
+        "glbSha256": "7b8ca487969944c97f24faa1b8cb98ec99e1d36e034cd7462b8b03611621cdb8",
+        "blendSha256": null,
+        "drawPrimitives": 4,
+        "checks": {
+          "sourceEnvelope": true,
+          "roundTripEnvelope": true,
+          "roundTripAnchor": true,
+          "identityTransforms": true,
+          "triangleBudget": true,
+          "drawBudget": true,
+          "sizeBudget": true,
+          "materials": true,
+          "noExternalUri": true,
+          "assetExtras": true
+        },
+        "result": "PASS"
+      }
+    ],
+    "result": "PASS",
+    "limits": [
+      "No manufacturer visual endorsement, real assembly/anchoring/load or safety certification",
+      "No app integration"
+    ]
+  },
+  "strictValidation": [
+    {
+      "lod": "near",
+      "sha256": "4172d5fa776c45c8a5ffb2a078ed4a98f75737f3e3e2b56d7e84494be8957efb",
+      "topPlaneBoundsMm": [
+        900.0,
+        0.0,
+        60.399993896484375
+      ],
+      "rawTriangles": 572,
+      "degenerateTriangles": 0,
+      "draws": 4,
+      "strictMinMm": [
+        -449.99998807907104,
+        0.0,
+        -234.99999940395355
+      ],
+      "strictMaxMm": [
+        449.99998807907104,
+        1500.0,
+        234.99999940395355
+      ],
+      "actualMinMm": [
+        -450.0,
+        0.0,
+        -235.0
+      ],
+      "actualMaxMm": [
+        450.0,
+        1500.0,
+        235.0
+      ],
+      "checks": {
+        "identity": true,
+        "strictMatchesActual": true,
+        "actualNominalEnvelope": true,
+        "bottomAnchor": true,
+        "nonDegenerate": true,
+        "drawCap": true,
+        "rawTriangleCap": true,
+        "exactAssetExtras": true,
+        "noExternalUri": true,
+        "noTexture": true
+      },
+      "pass": true
+    },
+    {
+      "lod": "mid",
+      "sha256": "0ecfc6b028bc37fd0b4221efe765a70e6ccbfa44365f24273594f03d06b8d3d8",
+      "topPlaneBoundsMm": [
+        900.0,
+        0.0,
+        60.399993896484375
+      ],
+      "rawTriangles": 460,
+      "degenerateTriangles": 0,
+      "draws": 4,
+      "strictMinMm": [
+        -449.99998807907104,
+        0.0,
+        -234.99999940395355
+      ],
+      "strictMaxMm": [
+        449.99998807907104,
+        1500.0,
+        234.99999940395355
+      ],
+      "actualMinMm": [
+        -450.0,
+        0.0,
+        -235.0
+      ],
+      "actualMaxMm": [
+        450.0,
+        1500.0,
+        235.0
+      ],
+      "checks": {
+        "identity": true,
+        "strictMatchesActual": true,
+        "actualNominalEnvelope": true,
+        "bottomAnchor": true,
+        "nonDegenerate": true,
+        "drawCap": true,
+        "rawTriangleCap": true,
+        "exactAssetExtras": true,
+        "noExternalUri": true,
+        "noTexture": true
+      },
+      "pass": true
+    },
+    {
+      "lod": "far",
+      "sha256": "7b8ca487969944c97f24faa1b8cb98ec99e1d36e034cd7462b8b03611621cdb8",
+      "topPlaneBoundsMm": [
+        900.0,
+        0.0,
+        60.399993896484375
+      ],
+      "rawTriangles": 404,
+      "degenerateTriangles": 0,
+      "draws": 4,
+      "strictMinMm": [
+        -449.99998807907104,
+        0.0,
+        -234.99999940395355
+      ],
+      "strictMaxMm": [
+        449.99998807907104,
+        1500.0,
+        234.99999940395355
+      ],
+      "actualMinMm": [
+        -450.0,
+        0.0,
+        -235.0
+      ],
+      "actualMaxMm": [
+        450.0,
+        1500.0,
+        235.0
+      ],
+      "checks": {
+        "identity": true,
+        "strictMatchesActual": true,
+        "actualNominalEnvelope": true,
+        "bottomAnchor": true,
+        "nonDegenerate": true,
+        "drawCap": true,
+        "rawTriangleCap": true,
+        "exactAssetExtras": true,
+        "noExternalUri": true,
+        "noTexture": true
+      },
+      "pass": true
+    }
+  ],
+  "additionalArchiveProofs": {
+    "geometry-validation.json": "a09291923e365739342a1a99686303411619edc96323cf3e7c1dde1867331cd6",
+    "outer-plane-overlap.json": "9234cb5369477f63e5b73583cb049723a42c16215bb601fabdc4905e4978befc",
+    "visual-review.json": "86451376ad3d319a67890472e50e61f7f6a005e7a995939f6aa25027df8cd0d9",
+    "review-four.jpg": "8232ed58deea915d1ba5e66d5d44130c275896afab7c1a2529c7d22505840c27"
+  },
+  "presetManufacturer": "楽棚",
+  "catalogContract": {
+    "presetId": "rakudana-fos-900-470-1500-single-2shelf",
+    "kind": "shelf",
+    "category": "display",
+    "shapeKey": "gondola-single-two-shelves",
+    "placementMode": "floor",
+    "exactModeledDimensionsMm": [
+      900,
+      470,
+      1500
+    ],
+    "officialStageMm": [
+      880,
+      410
+    ],
+    "officialUpperShelfMm": [
+      875,
+      360
+    ],
+    "upperShelfCount": 2,
+    "shelfLevelsAdjustable": true,
+    "authoredIllustrativeShelfLevelsMm": [
+      100,
+      650,
+      1200
+    ],
+    "upperSupport": false,
+    "ownSupport": false,
+    "legacyPresetId": "rakutana-fos-900-470-1500",
+    "legacyUnchanged": true
+  },
+  "sourceArchive": {
+    "path": "assets/pilots/rakudana-fos-900-470-1500-single-2shelf-v0.1.2-candidate.zip",
+    "sha256": "7d45f73444f3a95c1de47c5100244c5824546b3eada61f60ea53766b40a549e9",
+    "revision": "0.1.2"
+  },
+  "runtimeEvidence": {
+    "snapshotIndexSha256": "f356125186c3aa707b7cb6c410302ec2bbaad3390c15914a66da9105d58558ca",
+    "sourceManifestBeforeAfterSha256": "fca2707d074d418a742a1c70ae37a6bdc67f3e397de2e722863f1b6d5efb2bf0",
+    "renderer": {
+      "environment": "VM software WebGL only, not hardware GPU/optics or structural certification",
+      "isolatedNative": 1,
+      "farTriangles": 404,
+      "farDraws": 4,
+      "farBytes": 26480,
+      "fullNative": 12,
+      "fullTriangles": 4586,
+      "fullDraws": 43,
+      "fullBytes": 319588,
+      "invalidNative": 0,
+      "rawChecks": "47/47 (21 isolated +22 full +4 invalid)",
+      "raw": "Exact authenticated Near572/4 Far404/4. Nominal W900 D470 H1500, upper shelf875×360×2 and lower stage880×410; 27 deck rays (three authored levels100/650/1200), five back panels/four seams/rear9, four floor contacts, opaque roles zero emission/light/texture. Full12 allNear and SSU exact H657.5 unchanged. Invalid D330/H1500.5/spoof one exact authored box each non-emissive, older typo-ID generic remains8draw. JSON exact. Raw GLB ISO879ec262d8b08dba0bec7cd844e8cb35bdf1f92ba808a20cf424a057929ddf1a, full650015d87ffa5e4bf38c1bd1d4e1932340d490c4acdc708c4faa5dccf80cc1f2, invalid ccae14ccac93086911d206b028e6ecda5be2ff5db27c885f4d1c0ae6bd8b73be.",
+      "limitations": "white empty shelf structure legible, subtle slot and surface material fidelity below AAA; actual shelf adjustment, support/load/fixing unverified."
+    },
+    "ui": "17/17 actual no errors; W900 D470 H1500 dynamic FL0–1500, known stage/shelf dimensions distinct from adjustable illustrative shelf heights100/650/1200, upper marker count2 one overlapping projection, 2 posts and back, old generic separately, +0.5 native mismatch still authored FL, invalid reference removes only ref and no false FL, mobile320/390 Undo/reload, JSON unchanged.",
+    "drawings": "A3 exact42 native paths/57 reference marks 1:20 vs old and resized24/ref0, W900D470H1500, base depth410 upper360 difference50, one merged projection count2, illustrative adjustment levels only, 6 independent R12 CAD audit/fix0/resave, architecture m audit0; CSV/A4/SVG/DXF/JSON byte exact. No JIS conformity.",
+    "testHistory": "First concurrent full suite2053/2054 existing facade semantic test timed out5000ms (5915ms duration), source hash unchanged. Unmodified frozen source quiet rerun122/2054/0 success102.98s, docs167/0; no timeouts altered. Initial HOLD log retained.",
+    "proofFiles": [
+      {
+        "path": "evidence/aaa-20261224-1820/fos-jis-crossformat-actual.zip",
+        "bytes": 160286,
+        "sha256": "f3931f869ab3c0e1e518a9636d02ed746d2100ffd878c987b2f79a32b2338004"
+      },
+      {
+        "path": "evidence/aaa-20261224-1820/fos-jis-native-pdf-exact.zip",
+        "bytes": 408930,
+        "sha256": "a1b29763a1ad02fd2f40bfe98233ef550889d1fdab9434ba196d792e06ba235b"
+      },
+      {
+        "path": "evidence/aaa-20261224-1820/fos-jis-a3-a4-pdf.zip",
+        "bytes": 385983,
+        "sha256": "03189fe2c6494098ed79d1a1db30d2bdb329e4a61f5f49b64cf2213e43e4fb58"
+      },
+      {
+        "path": "evidence/aaa-20261224-1820/fos-jis-native-pdf-legacy.zip",
+        "bytes": 308361,
+        "sha256": "f420462913e69221813e74f7a0bf79a745321764b5456a34415551a03f3ff719"
+      },
+      {
+        "path": "evidence/aaa-20261224-1820/fos-jis-native-pdf-resized.zip",
+        "bytes": 327407,
+        "sha256": "2a0044a5438ba5a924bad6dbd4668cc3f7f1e88f4bd15f36dcf13c9c2d4d0bf1"
+      },
+      {
+        "path": "evidence/aaa-20261224-1820/fos-ui-final-actual.zip",
+        "bytes": 1587657,
+        "sha256": "45a1e7f8b31d36c0d71bbdbf6ac2071caf959ec66604ce70384db3cd84a3f45c"
+      },
+      {
+        "path": "evidence/aaa-20261224-1820/fos-renderer-final-actual-compact.zip",
+        "bytes": 345124,
+        "sha256": "ba1876679850bf6160640de3d9cc7a36afb61c58198c4b71732a12f86c5f33a0"
+      },
+      {
+        "path": "evidence/aaa-20261224-1820/full-suite-first-timeout-hold.log",
+        "bytes": 1500,
+        "sha256": "a2427b3243f08dc30695e7c41f8e7735fc1b7aef595c4248c99410be4948fb61"
+      }
+    ],
+    "suiteLog": {
+      "path": "evidence/aaa-20261224-1820/full-suite-final.log",
+      "sha256": "1b4aa142abd1425919ceba793029e2f8881bcfdb53d7963db4d9d6f39aa62953"
+    }
+  },
+  "release": "not released"
+}

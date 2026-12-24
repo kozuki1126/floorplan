@@ -279,3 +279,13 @@ it('FRBC121EB exact closed W840 D880 H1950, source12-stage not modeled; old E se
   const c=parseSvg(buildEquipmentDrawingSvg(doc([control]),f.id));expect(metadata(c).reference).toBeNull();expect(find(c,'equipment-reference-lines')).toHaveLength(0);
  }
 });
+
+it('FOS single-sided official outer and shelf sizes; adjustable levels illustrated, old generic unchanged',()=>{
+ const f:Fixture={...bs2,id:'fos',name:'FOS',kind:'shelf',manufacturer:'楽棚',model:'FOS片面・基本タイプ H1500×W900×D470 棚板2枚構成',assetPresetId:'rakudana-fos-900-470-1500-single-2shelf',shapeKey:'gondola-single-two-shelves',placementMode:'floor',width:.9,depth:.47,height:1.5,phase:'new'};
+ const d=doc([f]),before=JSON.stringify(d),root=parseSvg(buildEquipmentDrawingSvg(d,f.id)),m=metadata(root);
+ expect(m.scaleDenominator).toBe(20);expect(m.registeredDimensionsMm).toEqual({width:900,depth:470,height:1500});expect(m.manufacturerNominalDetailsMm.baseStageMm).toEqual({width:880,depth:410});expect(m.manufacturerNominalDetailsMm.upperShelfMm).toEqual({width:875,depth:360});expect(m.manufacturerNominalDetailsMm.upperShelfCount).toBe(2);expect(m.topSupport).toBe(false);expect(m.reference.nearSha256).toMatch(/^4172d5fa/);expect(m.reference.modelReferenceMm.illustrativeStageTopMm).toEqual([100,650,1200]);
+ expect(find(root,'equipment-reference-fos-upper-shelf')).toHaveLength(5);expect(find(root,'equipment-reference-fos-base')).toHaveLength(3);expect(JSON.stringify(d)).toBe(before);
+ for(const control of [{...f,assetPresetId:'rakutana-fos-900-470-1500',manufacturer:'楽棚 / 店舗用什器',model:'FOS 片面H1500-W900',shapeKey:'shelf-gondola' as const},{...f,height:1.55},{...f,placementMode:'wall' as const},{...f,fixtureTypeId:'unknown'}]){
+  const c=parseSvg(buildEquipmentDrawingSvg(doc([control]),f.id));expect(metadata(c).reference).toBeNull();expect(find(c,'equipment-reference-lines')).toHaveLength(0);
+ }
+});

@@ -204,3 +204,7 @@ it('BSM1-126R total backguard reference distinct from worktop and no upper suppo
 it('FRBC121EB nominal closed separate from older generic and 12-stage source fact, not inner rack',()=>{
  const old=catalogModelAvailability('fujimak-frbc121e'),fresh=catalogModelAvailability('fujimak-frbc121eb-closed');expect(old.label).toContain('旧型番参照');expect(fresh.label).toContain('閉扉停止');expect(fresh.detail).toContain('840×880×1950mm');expect(fresh.detail).toContain('部品寸法図未取得');expect(fresh.detail).toContain('庫内ラック未モデル');expect(fresh.detail).toContain('施工未認証');
 });
+
+it('FOS shelf shows exact outer and shelf dimensions but adjustable height reference, old generic distinct',()=>{
+ const old=catalogModelAvailability('rakutana-fos-900-470-1500'),fresh=catalogModelAvailability('rakudana-fos-900-470-1500-single-2shelf');expect(old.label).toContain('旧型番参照');expect(fresh.label).toContain('参考棚高');expect(fresh.detail).toContain('900×470×1500mm');expect(fresh.detail).toContain('875×360mm×2');expect(fresh.detail).toContain('独自参考姿勢');expect(fresh.detail).toContain('施工未認証');
+});

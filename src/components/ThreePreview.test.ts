@@ -9397,3 +9397,46 @@ describe('FRBC121EB exact closed handleless split blast-chiller floor native adm
   const old:Fixture={...fixture,assetPresetId:'fujimak-frbc121e',shapeKey:'fridge-vertical',model:'FRBC121E'};expect(fastBuiltinFixtureImportRequests([old],[type()],[near()],'active')).toHaveLength(0);
  });
 });
+
+describe('FOS exact single-sided two shelf floor native admission',()=>{
+ const preset='rakudana-fos-900-470-1500-single-2shelf',project=createDefaultProject('retail'),levels:Level[]=[{id:'active',name:'Upper',elevation:4,height:3.2,locked:false}];
+ const fixture:Fixture={...createFixture('shelf',1,1,'active'),id:'fos',name:'fos',x:1,y:1,width:.9,depth:.47,height:1.5,rotation:0,placementMode:'floor',assetPresetId:preset,shapeKey:'gondola-single-two-shelves',manufacturer:'楽棚',model:'FOS片面・基本タイプ H1500×W900×D470 棚板2枚構成',fixtureTypeId:'fos-type'};
+ const near=()=>builtinAssetForPreset(preset,'near','0.1.2')!;
+ const type=():FixtureTypeDefinition=>({id:'fos-type',name:'FOS single two shelf',width:.9,depth:.47,height:1.5,assetModelId:near().id,frontClearance:0,sideClearance:0,utilities:[]});
+ const bad:Partial<Fixture>[]=[{assetPresetId:'rakutana-fos-900-470-1500'},{shapeKey:'shelf-gondola'},{manufacturer:'other'},{model:'spoof'},{kind:'custom'},{height:1.5005},{depth:.330},{width:.901},{placementMode:undefined},{placementMode:'surface'},{supportFixtureId:'fake'},{hostWallId:'fake'},{hostWallSide:1},{phase:'demolish'},{levelId:'other'}];
+ it('exact single-sided empty shelf proxy at base100 and illustrative upper650/1200, no rear shelves',()=>{
+  expect(fastBuiltinFixtureImportRequests([fixture],[type()],[near()],'active')[0]?.asset?.storageKey).toBe(builtinAssetForPreset(preset,'far','0.1.2')?.storageKey);
+  for(const patch of bad)expect(fastBuiltinFixtureImportRequests([{...fixture,...patch}],[type()],[near()],'active')).toEqual([]);
+  const batch=createFastFixtureBatch([fixture],project),mesh=batch.getObjectByName('Fixture_FastBatch_Bodies_gondola-single-two-shelves') as THREE.InstancedMesh;
+  expect(mesh.count).toBe(1);for(let i=0;i<3;i++){expect(mesh.geometry.boundingBox!.min.getComponent(i)).toBeCloseTo(-.5,5);expect(mesh.geometry.boundingBox!.max.getComponent(i)).toBeCloseTo(.5,5);}
+  const local=new THREE.Mesh(mesh.geometry,new THREE.MeshBasicMaterial({side:THREE.DoubleSide}));local.updateMatrixWorld(true);
+  const top=(y:number,z:number)=>{const hit=new THREE.Raycaster(new THREE.Vector3(0,y/1500-.5,z/470),new THREE.Vector3(0,-1,0)).intersectObject(local)[0];return hit?(hit.point.y+.5)*1500:null;};
+  expect(top(1400,0)).toBeCloseTo(1200,3);expect(top(1000,0)).toBeCloseTo(650,3);expect(top(350,0)).toBeCloseTo(100,3);expect(top(1400,210)).toBeNull();
+  const front=new THREE.Raycaster(new THREE.Vector3(0,900/1500-.5,-1),new THREE.Vector3(0,0,1)).intersectObject(local)[0];expect(front.point.z*470).toBeCloseTo(174.8,3);
+  local.material.dispose();disposeTree(batch);
+ });
+ it('authenticates original Near/Far exact four opaque static roles and dimensions; retained invalid rejects',async()=>{
+  for(const [lod,tri,bytes,sha]of [['near',572,35560,'4172d5fa776c45c8a5ffb2a078ed4a98f75737f3e3e2b56d7e84494be8957efb'],['far',404,26480,'7b8ca487969944c97f24faa1b8cb98ec99e1d36e034cd7462b8b03611621cdb8']]as const){
+   const asset=builtinAssetForPreset(preset,lod,'0.1.2')!,buf=await(await getBuiltinAssetBlob(asset.storageKey))!.arrayBuffer();expect(buf.byteLength).toBe(bytes);expect((await authenticateVerifiedNativeAsset(buf))?.sha256).toBe(sha);
+   const source=await parseImportedGltfBuffer(buf);
+   for(const patch of bad)expect(()=>createImportedFixtureRoot(source,{...fixture,...patch},type(),asset,project,levels,[{...fixture,...patch}],[])).toThrow('FOS片面2段');
+   const imported=createImportedFixtureRoot(source,fixture,type(),asset,project,levels,[fixture],[]);
+   expect(imported.userData).toMatchObject({importedAssetDimensionScope:'nominal-single-sided-two-shelf-reference',importedAssetDisplayState:'empty-single-sided-two-shelves-and-base',importedAssetReferenceStageMm:{width:880,depth:410,height:100},importedAssetReferenceShelvesMm:{width:875,depth:360,levels:[650,1200]},importedAssetShelfLevelStatus:'illustrative-adjustable-reference',importedAssetSupportLoadStatus:'unverified',importedAssetWorldBaseElevationMm:4000,importedAssetUniformScaleMicrounits:1000000,importedAssetRenderedTriangleCount:tri,importedAssetFittedSizeMm:{width:900,depth:470,height:1500}});
+   const world=new THREE.Box3().setFromObject(imported);expect(world.min.y).toBeCloseTo(4,6);expect(world.max.y).toBeCloseTo(5.5,6);
+   const meshes:THREE.Mesh[]=[];imported.traverse(o=>{expect(o).not.toBeInstanceOf(THREE.Light);if(o instanceof THREE.Mesh)meshes.push(o);});expect(meshes).toHaveLength(4);
+   if(lod==='far'){const m=meshes[0].material as THREE.MeshStandardMaterial;m.emissive.setRGB(.1,.1,.1);expect(()=>prepareFastBuiltinPreview(imported)).toThrow('FOS exact opaque');m.emissive.setRGB(0,0,0);prepareFastBuiltinPreview(imported);expect(imported.userData).toMatchObject({fastBuiltinDraws:4,fastBuiltinRenderTriangles:404,fastBuiltinTransparentMeshes:0});for(const x of meshes){expect(x.material).toBeInstanceOf(THREE.MeshLambertMaterial);expect((x.material as THREE.MeshLambertMaterial).emissive.getHex()).toBe(0);}}
+   else{const modelRoot=new THREE.Group(),level=levelRoot('active',4),proxy=new THREE.Group();proxy.name='Fixture_Proxy_fos';proxy.userData={selectableType:'fixture',selectableId:fixture.id};proxy.add(new THREE.Mesh(new THREE.BoxGeometry(.9,1.5,.47),new THREE.MeshBasicMaterial()));level.add(proxy);modelRoot.add(level,imported);
+    const moved={...fixture,x:1.5,rotation:30};expect(updateRetainedFixtureTransforms(modelRoot,[moved],project,levels,[])).toBe(true);expect(imported.rotation.y).toBeCloseTo(-Math.PI/6,6);
+    for(const patch of [{depth:.33},{model:'spoof'},{placementMode:'surface' as const},{supportFixtureId:'fake'}])expect(updateRetainedFixtureTransforms(modelRoot,[{...moved,...patch}],project,levels,[])).toBe(false);modelRoot.remove(imported);disposeTree(modelRoot);}
+   disposeTree(imported);disposeTree(source);
+  }
+ });
+ it('invalid dedicated FOS exact inert box, old typo-ID generic remains native denied',()=>{
+  const policy=deriveRenderingPolicy({intent:'viewing',viewSettings:{...DEFAULT_VIEW_SETTINGS,template:'work',showShadows:false},fixtureCount:1,requestedLod:'detailed'});
+  for(const value of [{...fixture,height:1.5005},{...fixture,depth:.33},{...fixture,model:'spoof'},{...fixture,assetPresetId:'other'},{...fixture,placementMode:'surface' as const}]){
+   const model=new THREE.Group(),helper=new THREE.Group();buildStackedStoreModel(model,helper,project,levels,'active',[],[value],[],[],[],[],DEFAULT_MATERIALS,policy.effectiveViewSettings,'detailed',1,()=>new THREE.MeshStandardMaterial({color:'#fff'}),policy);
+   const check=(root:THREE.Group)=>{const node=root.getObjectByName('Fixture_fos')!;const meshes:THREE.Mesh[]=[];node.traverse(o=>{expect(o).not.toBeInstanceOf(THREE.Light);if(o instanceof THREE.Mesh)meshes.push(o);});expect(meshes).toHaveLength(1);expect((meshes[0].material as THREE.MeshStandardMaterial).emissive.getHex()).toBe(0);const size=new THREE.Box3().setFromObject(node).getSize(new THREE.Vector3());expect(size.x).toBeCloseTo(value.width,6);expect(size.y).toBeCloseTo(value.height!,6);expect(size.z).toBeCloseTo(value.depth,6);};check(model);const staged=createGlbExportStaging(model,createLevelPresentationState());check(staged.root);staged.dispose();disposeTree(model);disposeTree(helper);
+  }
+  const old:Fixture={...fixture,assetPresetId:'rakutana-fos-900-470-1500',shapeKey:'shelf-gondola',manufacturer:'楽棚 / 店舗用什器',model:'FOS 片面H1500-W900'};expect(fastBuiltinFixtureImportRequests([old],[type()],[near()],'active')).toHaveLength(0);
+ });
+});
