@@ -20,6 +20,8 @@ import { snapFixturePosition, snapRectPosition } from '../lib/magnetSnap';
 import { getAssetBlob } from '../lib/assetStore';
 import { builtinAssetForPreset, builtinManifestForPreset } from '../lib/builtinAssets';
 import { authenticateVerifiedNativeAsset, type VerifiedNativeAsset } from '../lib/verifiedImportRegistry';
+import { auditThreeShaderLease } from '../lib/threeShaderLeaseAdapter';
+import { releaseShaderMaterialLease, SOFTWARE_SHADER_LEASE_CAP } from '../lib/shaderMaterialLease';
 import { stageAtomicNativePreview, validateNativeBatchPlan, verifyNativeBatchEvidence } from '../lib/atomicNativePreview';
 import { verifiedImportedFixtureScale } from '../lib/verifiedImportScale';
 import { decideCameraViewRequest, isSafeSelectedNdc, validateCameraViewToken, type CameraViewFrame, type CameraViewToken } from '../lib/cameraViewContract';
@@ -2472,6 +2474,7 @@ type PendingQualityFrameSwap = {
   key: string;
   stage: RenderedQualityStage;
   transitionGeneration?: number;
+  shaderLeaseScopeToken?:string;
   previousModelRoot: THREE.Group;
   previousHelperRoot: THREE.Group;
   candidateModelRoot: THREE.Group;
@@ -3088,6 +3091,12 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
   const invalidateRef = useRef<() => void>(() => undefined);
   const pendingQualityFrameRef = useRef<PendingQualityFrameSwap | null>(null);
   const pendingEnhancementPreparationRef = useRef<PendingEnhancementPreparation | null>(null);
+  const materialShaderLeaseRef=useRef<null|{
+    renderer:THREE.WebGLRenderer;token:string;expiresAt:number;materials:ReadonlySet<THREE.Material>;
+    programIds:readonly number[];textureBytes:number;dispose:()=>void;timer:number;pendingReason:string|null;
+  }>(null);
+  const shaderLeaseScopeTokenRef=useRef('');
+  const committedShaderLeaseScopeTokenRef=useRef('');
   const candidatePreparationTelemetryRef = useRef<null | {
     key: string;
     phase: 'building' | 'uploading' | 'compiling' | 'probing';
@@ -3282,6 +3291,34 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
     () => `${sceneGeometrySignature(project, levels, zones, obstacles, walls, openings, ceilings, materials, sceneViewSettings, verticalConnections)}:${sceneRenderingPolicy.signature}`,
     [project, levels, zones, obstacles, walls, openings, ceilings, materials, sceneViewSettings, verticalConnections, sceneRenderingPolicy.signature],
   );
+  // Separate saved scene identity; the ordinary structural key includes the rendering
+  // policy and necessarily differs between editing and viewing.
+  const shaderLeaseScopeToken=useMemo(()=>{
+    if(webglRendererClass!=='software'||(deviceMemoryGb??0)<8||levels.length!==1||validationFocus
+      ||viewSettings.sectionBox.enabled||!viewSettings.showShadows||viewSettings.template!=='work')return '';
+    return JSON.stringify([project.id,sceneGeometrySignature(project,levels,zones,obstacles,walls,openings,ceilings,materials,viewSettings,verticalConnections),
+      fixtures,fixtureTypes,assets.map(a=>[a.id,a.storageKey,a.byteLength,a.updatedAt]),viewSettings,activeLevelId,levelDisplayMode]);
+  },[webglRendererClass,deviceMemoryGb,levels,validationFocus,viewSettings,project,zones,obstacles,walls,openings,ceilings,materials,verticalConnections,fixtures,fixtureTypes,assets,activeLevelId,levelDisplayMode]);
+  shaderLeaseScopeTokenRef.current=shaderLeaseScopeToken;
+  const releaseMaterialShaderLease=(reason:string,settled=false)=>{
+    const lease=materialShaderLeaseRef.current;
+    if(!lease)return;
+    if(!settled&&(pendingQualityFrameRef.current||pendingEnhancementPreparationRef.current||candidatePreparationTelemetryRef.current)){
+      lease.pendingReason=reason;lease.renderer.domElement.dataset.shaderLeasePendingRelease=reason;return;
+    }
+    materialShaderLeaseRef.current=null;window.clearTimeout(lease.timer);
+    const d=lease.renderer.domElement.dataset;
+    try{lease.dispose();d.shaderLeaseState='released';}
+    catch(error){d.shaderLeaseState='cleanup-error';console.error('Shader material lease cleanup failed',error);}
+    d.shaderLeaseReleaseReason=reason;d.shaderLeaseActiveMaterials='0';d.shaderLeaseActivePrograms='0';d.shaderLeaseActiveTextureBytes='0';
+    delete d.shaderLeasePendingRelease;
+    const afterIds=(lease.renderer.info.programs??[]).map(p=>p.id);
+    d.shaderLeaseAfterRelease=JSON.stringify({retainedIds:lease.programIds,stillLinked:lease.programIds.filter(id=>afterIds.includes(id)),programIds:afterIds,geometries:lease.renderer.info.memory.geometries,textures:lease.renderer.info.memory.textures});
+  };
+  useEffect(()=>{
+    const lease=materialShaderLeaseRef.current;
+    if(lease&&lease.token!==shaderLeaseScopeToken)releaseMaterialShaderLease('identity-change');
+  },[shaderLeaseScopeToken]);
   const allocatedStructuralSignatureRef = useRef(structuralSignature);
   if (releasedQualityStateKey === qualityStateKey) allocatedStructuralSignatureRef.current = structuralSignature;
   const allocatedStructuralSignature = allocatedStructuralSignatureRef.current;
@@ -3474,6 +3511,10 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
     renderer.domElement.tabIndex = 0;
     renderer.domElement.style.touchAction = 'none';
     container.appendChild(renderer.domElement);
+    const onShaderLeaseContextLost=()=>{releaseMaterialShaderLease('context-lost',true);committedShaderLeaseScopeTokenRef.current='';};
+    const onShaderLeaseContextRestored=()=>{releaseMaterialShaderLease('context-restored',true);committedShaderLeaseScopeTokenRef.current='';};
+    renderer.domElement.addEventListener('webglcontextlost',onShaderLeaseContextLost);
+    renderer.domElement.addEventListener('webglcontextrestored',onShaderLeaseContextRestored);
     const activeTransitionTiming = qualityTransitionTimingRef.current;
     if (activeTransitionTiming) resetQualityTransitionCanvas(renderer.domElement, activeTransitionTiming);
 
@@ -3592,6 +3633,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
       if (pending.candidateOwnsEnvironmentResources) pending.candidateEnvironmentResources?.dispose();
       pendingQualityFrameRef.current = null;
       candidatePreparationTelemetryRef.current = null;
+      releaseMaterialShaderLease('rollback-'+buildStage);
       renderer.domElement.dataset.qualityBuildStage = buildStage;
       const rollbackFrameStartedAt = performance.now();
       try {
@@ -3835,10 +3877,56 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
           pending.candidateLevelPresentationState,
           pending.previousLevelPresentationState,
         );
+        // Lease eligibility only after the exact existing edit/view proof passes.
+        // Retain actual prior material owners, never roots/geometries or private program counts.
+        const leasePriorKey=renderer.domElement.dataset.renderedQualityKey;
+        const leaseToken=pending.shaderLeaseScopeToken??'';
+        const retiring=materialShaderLeaseRef.current;
+        if(retiring){
+          const ids=new Set((renderer.info.programs??[]).map(p=>p.id));
+          renderer.domElement.dataset.shaderLeaseBeforeRelease=JSON.stringify({retainedIds:retiring.programIds,stillLinked:retiring.programIds.filter(id=>ids.has(id)),reason:retiring.pendingReason??'next-commit'});
+          releaseMaterialShaderLease(retiring.pendingReason??'next-commit',true);
+        }
+        let retainedMaterials:ReadonlySet<THREE.Material>|undefined;
+        const leaseEligible=!!leaseToken&&leaseToken===shaderLeaseScopeTokenRef.current&&leaseToken===committedShaderLeaseScopeTokenRef.current
+          &&renderer.domElement.dataset.webglRendererClass==='software'&&!renderer.extensions.has('KHR_parallel_shader_compile')
+          &&leasePriorKey?.startsWith('viewing:fast:')&&pending.key.startsWith('editing:fast:')
+          &&!viewIsolationRef.current&&!sectionBoxRef.current.enabled&&!renderer.getContext().isContextLost();
+        if(leaseEligible){
+          try{
+            const {plan,observation}=auditThreeShaderLease(renderer,[pending.previousModelRoot,pending.previousHelperRoot],[pending.candidateModelRoot,pending.candidateHelperRoot]);
+            renderer.domElement.dataset.shaderLeaseObservation=JSON.stringify(observation);
+            if(plan){
+              const expiresAt=performance.now()+SOFTWARE_SHADER_LEASE_CAP.ttlMs;
+              const retained=new Set(plan.materials);
+              const dispose=releaseShaderMaterialLease(plan.materials,m=>m.dispose());
+              const lease={renderer,token:leaseToken,expiresAt,materials:retained,programIds:plan.programIds,textureBytes:plan.estimatedTextureBytes,dispose,timer:0,pendingReason:null};
+              lease.timer=window.setTimeout(()=>{
+                if(materialShaderLeaseRef.current===lease)releaseMaterialShaderLease('ttl-expired');
+              },SOFTWARE_SHADER_LEASE_CAP.ttlMs);
+              materialShaderLeaseRef.current=lease;retainedMaterials=retained;
+              const d=renderer.domElement.dataset;delete d.shaderLeaseReleaseReason;delete d.shaderLeaseAfterRelease;delete d.shaderLeaseBeforeRelease;d.shaderLeaseState='active';d.shaderLeaseActiveMaterials=String(retained.size);d.shaderLeaseActivePrograms=String(plan.programIds.length);d.shaderLeaseActiveTextureBytes=String(plan.estimatedTextureBytes);
+              d.shaderLeaseExpiryMs=String(expiresAt);d.shaderLeaseRetainedIds=JSON.stringify(plan.programIds);
+            }else renderer.domElement.dataset.shaderLeaseState='skipped-'+observation.reason;
+          }catch(error){
+            const arming=materialShaderLeaseRef.current;
+            if(arming){window.clearTimeout(arming.timer);materialShaderLeaseRef.current=null;}
+            retainedMaterials=undefined;
+            renderer.domElement.dataset.shaderLeaseState='skipped-arming-error';
+            console.error('Shader lease could not be armed; normal disposal continues',error);
+          }
+        }
         scene.remove(pending.previousModelRoot, pending.previousHelperRoot);
-        disposeObject(pending.previousModelRoot);
-        disposeObject(pending.previousHelperRoot);
+        disposeObject(pending.previousModelRoot,false,retainedMaterials);
+        disposeObject(pending.previousHelperRoot,false,retainedMaterials);
         commitPendingQualityResources(pending);
+        const activeLease=materialShaderLeaseRef.current;
+        if(activeLease){
+          const ids=(renderer.info.programs??[]).map(p=>p.id);
+          renderer.domElement.dataset.shaderLeaseAfterNormalDispose=JSON.stringify({retainedIds:activeLease.programIds,stillLinked:activeLease.programIds.filter(id=>ids.includes(id)),programIds:ids,geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures});
+          if(activeLease.programIds.some(id=>!ids.includes(id)))releaseMaterialShaderLease('ownership-proof-failed',true);
+        }
+        committedShaderLeaseScopeTokenRef.current=leaseToken;
         structuralSignatureRef.current = pending.structuralSignature;
         fixtureGeometrySignatureRef.current = pending.fixtureGeometrySignature;
         presentationSceneSettingsRef.current = pending.presentationSettings;
@@ -3972,6 +4060,10 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
       disposeArchitecturalTexturePool(viewportTexturePoolRef.current);
       atmosphereRef.current = null;
       releaseViewportPresentationCpuCaches();
+      releaseMaterialShaderLease('unmount',true);
+      committedShaderLeaseScopeTokenRef.current='';
+      renderer.domElement.removeEventListener('webglcontextlost',onShaderLeaseContextLost);
+      renderer.domElement.removeEventListener('webglcontextrestored',onShaderLeaseContextRestored);
       renderer.dispose();
       renderer.forceContextLoss();
       renderer.domElement.remove();
@@ -4098,6 +4190,10 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
 
   useEffect(() => {
     if (releasedQualityStateKey !== qualityStateKey) return;
+    const activeShaderLease=materialShaderLeaseRef.current;
+    if(activeShaderLease&&(activeShaderLease.token!==shaderLeaseScopeTokenRef.current||performance.now()>=activeShaderLease.expiresAt)){
+      releaseMaterialShaderLease(activeShaderLease.token!==shaderLeaseScopeTokenRef.current?'identity-change':'ttl-expired');
+    }
     const modelRoot = modelRootRef.current;
     const helperRoot = helperRootRef.current;
     const controls = controlsRef.current;
@@ -4180,6 +4276,8 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
         collectRenderableBounds(modelRoot, activeProject),
       );
       const committedAt = performance.now();
+      if(sceneRenderingPolicy.intent==='viewing')releaseMaterialShaderLease('retained-view-commit',true);
+      committedShaderLeaseScopeTokenRef.current=shaderLeaseScopeTokenRef.current;
       commitRetainedQualityScene(renderer.domElement, qualityStateKey, stage, {
         setCoreSceneReadyKey,
         setEnhancedQualityStateKey,
@@ -4280,6 +4378,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
       if (candidatePreparationTelemetryRef.current === preparationTelemetry) {
         candidatePreparationTelemetryRef.current = null;
       }
+      if(materialShaderLeaseRef.current)releaseMaterialShaderLease('candidate-disposed');
     };
     const failCandidateBuild = (
       error: unknown,
@@ -4482,6 +4581,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
       );
     }
     const pendingSwap: PendingQualityFrameSwap = {
+      shaderLeaseScopeToken:shaderLeaseScopeTokenRef.current,
       key: qualityStateKey,
       stage,
       transitionGeneration: qualityTransitionTimingRef.current?.qualityKey === qualityStateKey
@@ -18053,7 +18153,7 @@ function gltfAssetSignature(asset: AssetModel): string {
   return `${asset.id}:${asset.storageKey}:${asset.byteLength}:${asset.updatedAt}`;
 }
 
-function disposeObject(object: THREE.Object3D, disposeSharedResources = false): void {
+function disposeObject(object: THREE.Object3D, disposeSharedResources = false, retainedMaterialOwners?:ReadonlySet<THREE.Material>): void {
   const geometries = new Set<THREE.BufferGeometry>();
   const materials = new Set<THREE.Material>();
   const textures = new Set<THREE.Texture>();
@@ -18072,7 +18172,7 @@ function disposeObject(object: THREE.Object3D, disposeSharedResources = false): 
     });
   });
   textures.forEach((texture) => texture.dispose());
-  materials.forEach((material) => material.dispose());
+  materials.forEach((material) => {if(!retainedMaterialOwners?.has(material))material.dispose();});
   geometries.forEach((geometry) => geometry.dispose());
 }
 
