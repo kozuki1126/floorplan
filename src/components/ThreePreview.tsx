@@ -14063,7 +14063,7 @@ function buildFixtureMesh(
       const apronMat = applyArchitecturalMicrostructurePhysical(new THREE.MeshPhysicalMaterial({ color: '#66584a', roughness: 0.46, metalness: 0.02, anisotropy: 0.42, envMapIntensity: 0.82 }), 'timber', w, Math.max(0.18, h * 0.28));
       const legMat = applyArchitecturalMicrostructure(new THREE.MeshStandardMaterial({ color: '#65706d', roughness: 0.3, metalness: 0.64, envMapIntensity: 0.96 }), 'brushed-metal', 2, 8);
       const top = roundedBoxMesh(w, 0.075, d, 0.018, stainless);
-      top.position.y = h;
+      top.position.y = h >= 0.075 ? h - 0.0375 : h;
       add(top);
       const apron = roundedBoxMesh(w * 0.94, Math.max(0.18, h * 0.28), d * 0.9, 0.025, apronMat);
       apron.position.y = Math.max(0.18, h * 0.28) / 2 + h * 0.48;

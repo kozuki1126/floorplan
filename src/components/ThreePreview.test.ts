@@ -10320,3 +10320,23 @@ describe('MOD-2 empty hopper strict grounded static reference',()=>{
   }
  });
 });
+
+describe('detailed generic counter authored top height',()=>{
+ const project=createDefaultProject('retail'),levels:Level[]=[{id:'active',name:'Level',height:3,elevation:0,locked:false}];
+ const host:Fixture={...createFixture('counter',2,2,'active'),id:'generic-counter',name:'generic-counter',kind:'counter',x:1,y:1,width:1.4,depth:1.2,height:.8005,rotation:0,placementMode:'floor',assetPresetId:undefined,shapeKey:undefined};
+ it.each([.8005,.85,1.05])('upper counter mesh and whole vertical envelope equal authored H %s',height=>{
+  const fixture={...host,height},before=JSON.stringify(fixture),model=new THREE.Group(),helper=new THREE.Group();
+  buildStackedStoreModel(model,helper,project,levels,'active',[],[fixture],[],[],[],[],DEFAULT_MATERIALS,{...DEFAULT_VIEW_SETTINGS,showShadows:false},'detailed',1,()=>new THREE.MeshStandardMaterial({color:'#ffffff'}));
+  const verify=(root:THREE.Group)=>{
+   const node=root.getObjectByName('Fixture_generic-counter')!;expect(node).toBeDefined();expect(node.userData.selectableId).toBe(fixture.id);
+   const bounds=new THREE.Box3().setFromObject(node);expect(bounds.max.y).toBeCloseTo(height,6);
+   const top=node.children.find(o=>o instanceof THREE.Mesh&&Math.abs(o.position.y-(height-.0375))<1e-9) as THREE.Mesh;expect(top).toBeDefined();
+   const tb=new THREE.Box3().setFromObject(top);expect(tb.max.y).toBeCloseTo(height,6);expect(tb.max.y-tb.min.y).toBeCloseTo(.075,6);expect(tb.max.x-tb.min.x).toBeCloseTo(fixture.width,6);expect(tb.max.z-tb.min.z).toBeCloseTo(fixture.depth,6);
+  };verify(model);const staged=createGlbExportStaging(model,createLevelPresentationState());verify(staged.root);expect(JSON.stringify(fixture)).toBe(before);staged.dispose();disposeTree(model);disposeTree(helper);
+ });
+ it('leaves tiny legacy invalid dimensions outside the ordinary slab correction',()=>{
+  const fixture={...host,height:.05},model=new THREE.Group(),helper=new THREE.Group();
+  buildStackedStoreModel(model,helper,project,levels,'active',[],[fixture],[],[],[],[],DEFAULT_MATERIALS,{...DEFAULT_VIEW_SETTINGS,showShadows:false},'detailed',1,()=>new THREE.MeshStandardMaterial({color:'#ffffff'}));
+  const node=model.getObjectByName('Fixture_generic-counter')!;expect(node.children.some(o=>o instanceof THREE.Mesh&&o.position.y===.05)).toBe(true);disposeTree(model);disposeTree(helper);
+ });
+});
