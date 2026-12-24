@@ -212,3 +212,10 @@ it('BW-126 full H950 native 42 paths, H800 body and D530 modeled deck',()=>{
  const split=splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,f.id));expect(split.labels.map(v=>v.text)).toEqual(['W 1200','H 950','D 600']);expect(split.shapes.filter(x=>x.kind==='rect'&&x.strokeWidth===.45).map(x=>[x.w,x.h])).toEqual([[60,30],[60,47.5],[30,47.5]]);
  expect(split.shapes).toHaveLength(42);expect(split.shapes.filter(x=>x.dash.join(',')==='0.5,1')).toHaveLength(2);expect(splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,'legacy')).shapes).toHaveLength(24);
 });
+
+it('FT-90SNJ full D626 native 42 paths, D600 body and right closed door',()=>{
+ const f:Fixture={...fixture,id:'ft',name:'FT-90SNJ',kind:'freezer',manufacturer:'ホシザキ',model:'FT-90SNJ',assetPresetId:'hoshizaki-ft90snj-handle626',shapeKey:'coldtable-single-left-unit-closed',width:.9,depth:.626,height:.8,placementMode:'floor'};
+ const d=makeDocument(createDefaultProject('retail'),[],[f,{...f,id:'legacy',assetPresetId:'hoshizaki-table-freezer-900',shapeKey:'fridge-counter',model:'Jタイプ 900×600',depth:.6}],[]);
+ const split=splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,f.id));expect(split.labels.map(v=>v.text)).toEqual(['W 900','H 800','D 626']);expect(split.shapes.filter(x=>x.kind==='rect'&&x.strokeWidth===.45).map(x=>[x.w,x.h])).toEqual([[45,31.3],[45,40],[31.3,40]]);
+ expect(split.shapes).toHaveLength(42);expect(split.shapes.filter(x=>x.dash.join(',')==='0.5,1')).toHaveLength(2);expect(splitEquipmentDrawingForPdf(buildEquipmentDrawingSvg(d,'legacy')).shapes).toHaveLength(24);
+});

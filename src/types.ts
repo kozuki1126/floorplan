@@ -419,6 +419,7 @@ export type FixtureShapeKey =
   | 'combi-oven-closed'
   | 'cold-worktable-closed'
   | 'cold-freezer-worktable-closed'
+  | 'coldtable-single-left-unit-closed'
   | 'handwash-dispenser-stand'
   | 'dual-inlet-wastebin'
   | 'sink-double-no-backguard'

@@ -2107,3 +2107,10 @@ it('BW-126 plan distinguishes backguard and independent flat deck without suppor
  expect(svg).toContain('data-bw126-reference-status="valid" data-bw126-worktop-h-mm="800" data-bw126-backguard-h-mm="150" data-bw126-backguard-d-mm="60" data-bw126-full-reference-h-mm="950" data-bw126-nominal-deck-d-mm="540" data-bw126-model-flat-d-mm="530" data-bw126-top-support="unverified"');expect(svg).toContain('data-role="fixture-bw126-flat-deck-reference" data-reference-kind="independent-geometry-not-support"');expect(svg).toContain('data-role="fixture-bw126-backguard-reference"');expect(JSON.stringify(d)).toBe(before);
  const old=buildPlanSvg(floorplan({fixtures:[{...f,assetPresetId:'maruzen-bw126',shapeKey:'worktable-open',height:.8}],zones:[]}));expect(old).not.toContain('fixture-bw126-');expect(old).not.toContain('data-bw126-reference-status');
 });
+
+it('FT-90SNJ plan closed handle strip and projected right door pull, no upper support',()=>{
+ const f:Fixture={...fixture,id:'ft',name:'FT-90SNJ',kind:'freezer',manufacturer:'ホシザキ',model:'FT-90SNJ',shapeKey:'coldtable-single-left-unit-closed',assetPresetId:'hoshizaki-ft90snj-handle626',placementMode:'floor',width:.9,depth:.626,height:.8,x:1,y:1,rotation:0,phase:'new'};
+ const d=floorplan({fixtures:[f],zones:[]}),before=JSON.stringify(d),svg=buildPlanSvg(d);
+ expect(svg).toContain('data-ft90-reference-status="valid" data-ft90-body-d-mm="600" data-ft90-handle-projection-mm="26" data-ft90-closed-d-mm="626" data-ft90-open-d-reference-mm="1143" data-ft90-open-clearance="unverified" data-ft90-top-support="unverified"');expect(svg).toContain('data-role="fixture-ft90-handle-exclusion-reference" data-reference-kind="not-support-plane"');expect(svg).toContain('data-role="fixture-ft90-handle-reference"');expect(JSON.stringify(d)).toBe(before);
+ const old=buildPlanSvg(floorplan({fixtures:[{...f,assetPresetId:'hoshizaki-table-freezer-900',shapeKey:'fridge-counter',model:'Jタイプ 900×600',depth:.6}],zones:[]}));expect(old).not.toContain('fixture-ft90-');expect(old).not.toContain('data-ft90-reference-status');
+});

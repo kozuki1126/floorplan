@@ -1,10 +1,12 @@
 import { isTableOnlyFixture } from '../data/fixtures';
+import { formatLengthInput } from '../lib/units';
 import { fixturePlacementMode, coldWorktableDeckOverlay, isMgtxNominalReference } from '../lib/fixturePlacement';
 import { orderedPlanFixtures } from '../lib/fixturePlanPaintOrder';
 import { planFixtureOverlapCandidates, type FixtureOverlapRelation } from '../lib/fixtureOverlapSelection';
 import { lateralShowcasePlanMarks } from '../lib/lateralShowcasePlanSymbol';
 import { tre3sPlanMarks } from '../lib/tre3sPlanSymbol';
 import { bw126PlanMarks } from '../lib/bw126PlanSymbol';
+import { ft90PlanMarks } from '../lib/ft90PlanSymbol';
 import { vedboPlanMarks } from '../lib/vedboPlanSymbol';
 import { fosSinglePlanMarks } from '../lib/fosSinglePlanSymbol';
 import { frbcClosedPlanMarks } from '../lib/frbcClosedPlanSymbol';
@@ -2546,7 +2548,7 @@ export function Editor2D({
                   style={readOnly ? { cursor: 'pointer' } : fixture.locked ? { cursor: 'not-allowed' } : undefined}
                   role="button"
                   tabIndex={-1}
-                  aria-label={`什器 ${fixture.name}、幅${formatMeters(fixture.width)}、奥行${formatMeters(fixture.depth)}、回転${formatFixtureHeading(fixture.rotation)}度${isMgtxNominalReference(fixture)?'、公称参考外形・実前面突出未確認':''}${fixture.locked || readOnly ? '、閲覧専用' : ''}`}
+                  aria-label={`什器 ${fixture.name}、幅${formatFixtureDimensionMm(fixture.width)}mm、奥行${formatFixtureDimensionMm(fixture.depth)}mm、回転${formatFixtureHeading(fixture.rotation)}度${isMgtxNominalReference(fixture)?'、公称参考外形・実前面突出未確認':''}${fixture.locked || readOnly ? '、閲覧専用' : ''}`}
                   aria-pressed={isSelected}
                   onKeyDown={(event) => handleEntityKeyDown(event, { type: 'fixture', id: fixture.id })}
                   onPointerDown={(event) => handleFixturePointerDown(event, fixture)}
@@ -3154,10 +3156,8 @@ export function Editor2D({
                     vectorEffect="non-scaling-stroke"
                     strokeLinejoin="round"
                   />
-                  <text x={b.x + b.width / 2} y={b.y - 8 / scale} textAnchor="middle" className="dimension-label" fontSize={10 / scale} style={{ strokeWidth: 3 / scale }}>
-                    {interactionMode === 'viewing'
-                      ? `${Math.round(fixture.width * 1_000)} × ${Math.round(fixture.depth * 1_000)} · ${formatFixtureHeading(fixture.rotation)}°`
-                      : `${fixture.width.toFixed(3)} × ${fixture.depth.toFixed(3)}m · ${formatFixtureHeading(fixture.rotation)}°`}
+                  <text data-role="selected-fixture-dimension-label" x={b.x + b.width / 2} y={b.y - 8 / scale} textAnchor="middle" className="dimension-label" fontSize={10 / scale} style={{ strokeWidth: 3 / scale }}>
+                    {formatSelectedFixtureDimensions(fixture)}
                     {isMgtxNominalReference(fixture)?' 公称参考・突出未確認':''}
                   </text>
                   {!readOnly && (rotating ? (
@@ -4172,6 +4172,14 @@ function FixturePlanSymbol({ fixture, scale }: { fixture: Fixture; scale: number
       <line data-role="fixture-bsm126r-drain-center-reference" data-reference-kind="schematic-center-only" x1={drainCenter.x} y1={drainCenter.y-dy} x2={drainCenter.x} y2={drainCenter.y+dy}/>
     </g>;
   }
+  if(symbol==='coldtable-single-left-unit-closed'&&fixture.assetPresetId==='hoshizaki-ft90snj-handle626'){
+    const {body,handleStrip,handle}=ft90PlanMarks(cx,cy,width,depth);
+    return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
+      <rect data-role="fixture-ft90-body-reference" data-reference-kind="independent-static-approximation" {...body}/>
+      <rect data-role="fixture-ft90-handle-exclusion-reference" data-reference-kind="not-support-plane" strokeDasharray={`${width*2/900} ${width/900}`} {...handleStrip}/>
+      <line data-role="fixture-ft90-handle-reference" data-reference-kind="independent-static-approximation" {...handle}/>
+    </g>;
+  }
   if(symbol==='worktable-backguard-shelf-open'&&fixture.assetPresetId==='maruzen-bw126-bg950'){
     const {backguard,flatDeck}=bw126PlanMarks(cx,cy,width,depth);
     return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
@@ -4622,6 +4630,14 @@ function formatFixtureHeading(value:number):number {
   if(!Number.isFinite(value))return 0;
   const normalized=value>=0&&value<360?value:((value%360)+360)%360;
   return Number(normalized.toFixed(3))%360;
+}
+
+/** Selected fixture dimensions use the same 0.1 mm precision as the editor input. */
+export function formatFixtureDimensionMm(value:number):string {
+  return Number.isFinite(value)&&value>0?formatLengthInput(value,'mm'):'—';
+}
+export function formatSelectedFixtureDimensions(fixture:Pick<Fixture,'width'|'depth'|'rotation'>):string {
+  return `${formatFixtureDimensionMm(fixture.width)} × ${formatFixtureDimensionMm(fixture.depth)} mm · ${formatFixtureHeading(fixture.rotation)}°`;
 }
 
 

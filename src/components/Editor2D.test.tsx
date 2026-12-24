@@ -26,6 +26,8 @@ import {
   footprintSetBounds2D,
   footprintSetCompoundPath2D,
   fitRenderedExtents2D,
+  formatFixtureDimensionMm,
+  formatSelectedFixtureDimensions,
   viewportTransform2D,
   renderedFitCommitGate2D,
   fixtureRotationGuideRadius,
@@ -1761,4 +1763,32 @@ it('BW new plan symbol separates BG and flat reference, old generic unchanged',(
  const f:Fixture={...createFixture('counter',2,3),id:'bw',assetPresetId:'maruzen-bw126-bg950',shapeKey:'worktable-backguard-shelf-open',width:1.2,depth:.6,height:.95,x:2,y:3,rotation:30,placementMode:'floor'};
  const markup=renderEditor(false,{fixtures:[f],initialScale:150});expect(markup.match(/data-role="fixture-bw126-backguard-reference"/g)).toHaveLength(1);expect(markup.match(/data-role="fixture-bw126-flat-deck-reference"/g)).toHaveLength(1);expect(markup).toContain('independent-geometry-not-support');
  const old={...f,assetPresetId:'maruzen-bw126',shapeKey:'worktable-open' as const,height:.8};expect(renderEditor(false,{fixtures:[old],initialScale:150})).not.toContain('fixture-bw126-flat-deck-reference');
+});
+
+it('FT90 closed plan distinguishes body and handle strip from support, old generic unchanged',()=>{
+ const f:Fixture={...createFixture('freezer',2,3),id:'ft',assetPresetId:'hoshizaki-ft90snj-handle626',shapeKey:'coldtable-single-left-unit-closed',width:.9,depth:.626,height:.8,x:2,y:3,rotation:30,placementMode:'floor'};
+ const markup=renderEditor(false,{fixtures:[f],initialScale:150});expect(markup.match(/data-role="fixture-ft90-body-reference"/g)).toHaveLength(1);expect(markup.match(/data-role="fixture-ft90-handle-exclusion-reference"/g)).toHaveLength(1);expect(markup.match(/data-role="fixture-ft90-handle-reference"/g)).toHaveLength(1);expect(markup).toContain('not-support-plane');
+ const old={...f,assetPresetId:'hoshizaki-table-freezer-900',shapeKey:'fridge-counter' as const,depth:.6};expect(renderEditor(false,{fixtures:[old],initialScale:150})).not.toContain('fixture-ft90-handle-reference');
+});
+
+describe('Selected fixture exact dimension labels',()=>{
+ it('uses explicit mm and the existing 0.1mm precision without changing heading rounding',()=>{
+  expect(formatSelectedFixtureDimensions({width:1.2005,depth:.6,rotation:37.125})).toBe('1200.5 × 600 mm · 37.125°');
+  expect(formatSelectedFixtureDimensions({width:1.2,depth:.6,rotation:0})).toBe('1200 × 600 mm · 0°');
+  expect(formatFixtureDimensionMm(NaN)).toBe('—');
+  expect(formatFixtureDimensionMm(0)).toBe('—');
+  expect(formatFixtureDimensionMm(-1)).toBe('—');
+ });
+ it('shows the same precise accessible dimensions in edit and viewing modes, preserving MGTX scope',()=>{
+  const f:Fixture={...createFixture('stove',3,3),id:'qa-mgtx-label',assetPresetId:'maruzen-mgtx126f-backguard1000',shapeKey:'gas-table-four-ring-backguard-nominal',width:1.2005,depth:.6,height:1,rotation:37.125};
+  const selection={type:'fixture' as const,id:f.id};
+  for(const mode of [false,true]){
+   const markup=renderEditor(mode,{fixtures:[f],selection});
+   expect(markup).toContain('data-role="selected-fixture-dimension-label"');
+   expect(markup).toContain('1200.5 × 600 mm · 37.125°');
+   expect(markup).toContain('公称参考・突出未確認');
+   expect(markup).toContain('幅1200.5mm、奥行600mm、回転37.125度');
+   expect(markup).toContain('実前面突出未確認');
+  }
+ });
 });

@@ -1,0 +1,171 @@
+{
+  "assetId": "hoshizaki-ft90snj-handle626",
+  "revision": "0.1.4",
+  "manufacturer": "ホシザキ",
+  "model": "FT-90SNJ",
+  "shapeProposal": "coldtable-single-left-unit-closed",
+  "dimensionsMm": {
+    "width": 900,
+    "depth": 626,
+    "height": 800
+  },
+  "nominalBodyDepthMm": 600,
+  "handleProjectionMm": 26,
+  "nominalBodyWidthExcludingTopMm": 898,
+  "topThicknessMm": 40,
+  "staticFootHeightMm": 100,
+  "footCount": 5,
+  "openReferenceDepthMm": 1143,
+  "qaTargets": {
+    "lodTriangles": {
+      "near": 12000,
+      "mid": 3000,
+      "far": 500
+    }
+  },
+  "fidelity": {
+    "appearance": "Independent static closed reference, exact official drawing D38297 hosted on dealer site, approximate details and no functional internals."
+  },
+  "placement": {
+    "mode": "floor",
+    "supportSurface": false
+  },
+  "sources": [
+    "https://www.hoshizaki.co.jp/p/f-refrigerator/table/ft-90sn/",
+    "https://www.epoch88.com/wp-content/item_spec/FT-90SNJ.pdf",
+    "https://www.epoch88.com/202398511123/"
+  ],
+  "limits": [
+    "Standard left machinery unit, optional right unit excluded, 800 nominal fixed within 790–830 adjustment range",
+    "Door closed, inactive display, no pipes/cords, no refrigeration, installation, load or safety certification."
+  ],
+  "additionalArchiveProofs": {
+    "source-facts.json": "12457c34fc8587f7654b006cd83b02d422a4c6cfc25e66ca486a69980959bda7",
+    "validation.json": "b9eeab551c32af7bd8471aefc2fd104428207ad6c4c77809fb2b8e2e9f2fd812",
+    "strict-validation.json": "4b4febe8890558c48d6253eb94df0562b0e589ef312bbcb456330d75d25ae048",
+    "geometry-validation.json": "2dfdd10852149093c22bfacc016e20b626be7c43ccd1aa52f689dde23fc1b57c",
+    "outer-plane-overlap.json": "51cdb6164f50fb4afe63a9b5ba93790cb0684a82d213edd1dddf30f2d07029d0",
+    "review-four.jpg": "ad9f262368a5093e9ea9425f4a337dd6f326202407b6dbf1c61a4347da37a980",
+    "inheritance-validation.json": "f868fd100ebed251389b2519d1fc0bfc1b622f0b144b207bfca03ccf22de12e8"
+  },
+  "presetManufacturer": "ホシザキ",
+  "catalogContract": {
+    "presetId": "hoshizaki-ft90snj-handle626",
+    "kind": "freezer",
+    "category": "refrigeration",
+    "shapeKey": "coldtable-single-left-unit-closed",
+    "placementMode": "floor",
+    "exactClosedModeledDimensionsMm": [
+      900,
+      626,
+      800
+    ],
+    "nominalBodyDepthMm": 600,
+    "handleProjectionMm": 26,
+    "openReferenceDepthMm": 1143,
+    "adjustmentHeightRangeMm": [
+      790,
+      830
+    ],
+    "leftMachineRightClosedDoor": true,
+    "footCount": 5,
+    "ownSupport": false,
+    "upperSupport": false,
+    "legacyPresetId": "hoshizaki-table-freezer-900",
+    "legacyD600Unchanged": true
+  },
+  "sourceArchive": {
+    "path": "assets/pilots/hoshizaki-ft90snj-handle626-v0.1.4-candidate.zip",
+    "bytes": 745521,
+    "sha256": "83349c4a041e3e331ecf10bf2a24490a4b6eeb3d6bcc885710ae02e57bfeba74",
+    "revision": "0.1.4"
+  },
+  "runtimeEvidence": {
+    "snapshotIndexSha256": "b5618c2dd011f5e0eea6b0829fb1adc8d968291028008d9d00d229a841299577",
+    "sourceManifestBeforeAfterSha256": "b2b3743df3798c50caddaf790c564ff84bdabb305e4c528c7738085fcd6af0d8",
+    "renderer": {
+      "environment": "VM SwiftShader software WebGL only, not hardware GPU or AAA",
+      "isolatedNative": 1,
+      "farTriangles": 496,
+      "farDraws": 4,
+      "farBytes": 30328,
+      "fullNative": 12,
+      "fullTriangles": 4276,
+      "fullDraws": 39,
+      "fullBytes": 285908,
+      "invalidNative": 0,
+      "rawChecks": "35/35 (15 isolated, 16 full, 4 invalid)",
+      "raw": "Near1048/4 and Far496/4 exact W900 D626 H800 scale1; handle+26, 5 static feet, 9 deck/9 door rays, left fascia/right closed door, OFF and no upper/own support, four opaque roles no emission/light/texture. Full12 allNear protects BW no support, TRE 3 wells, VEDBO table zero explicit seats, SSU fractional H657.5. Invalid old generic 5 draws H844.5/D677.5 approximate vs authored H800/D600 preserved, 3 new invalid exact authored inert box D600/H800.5/spoof, no emission/light. JSON exact.",
+      "isolatedGlb": {
+        "bytes": 825908,
+        "sha256": "99c31abc7de67cab6dae8307f97fbe3d3a3749f176e069b2b4f3fcdfadb468b7"
+      },
+      "fullGlb": {
+        "bytes": 8971484,
+        "sha256": "837e92d2e3a8f2f5c692a86717229f67964cbe9c36bf7b542bc1065e05e9c07a"
+      },
+      "invalidGlb": {
+        "bytes": 1158408,
+        "sha256": "08fe988e25383a77fe9ae46a2039e2f555e9001cb184bedec8e432081a6dd3ae"
+      },
+      "limitations": "Fast illumination left machine dark black, steel blue-grey, specular and louver/handle fine details weak. No functional cooling, actual installation, load, hardware GPU or optics certification. Solo full candidate first-live2136.5ms observation only, no SLA."
+    },
+    "ui": "Actual17/17 error0, W900 D626 H800 FL0–800, old D600 generic unchanged; bodyD600 plus handle26, 5feet, openD1143 and adjustment790–830 separate. Three plan roles, D626.5 native mismatch with valid geometry FL, invalid own/child support refs removed no movement, Undo/reload/mobile.",
+    "drawings": "A3 1:20 native42 paths/55 reference marks W900 D626 H800, nominal body D600, open D1143 source only. Old and edited D600 generic24/no refs. Six CAD R12 audit0/fix0/resave true dims, architecture m audit0, CSV/A4/SVG/DXF/JSON exact. No formal JIS certification.",
+    "precisionSummary": "89/89, four scenes ×3 widths ×2 modes, label and ARIA .1mm, TRE1200.5 and 37.125° exact, small SSU/tiny and MGTX warning, min gutter19.938px≥12, polygon/JSON cross unchanged, drag/Undo, 10px unchanged, fit scale unchanged and expected translation delta ≤6.94px from label extents",
+    "otherProofPaths": [
+      "evidence/aaa-20261224-1920/ft90-ui-final-actual.zip",
+      "evidence/aaa-20261224-1920/fixture-dimension-label-merged-actual-compact.zip",
+      "evidence/aaa-20261224-1920/ft-renderer-final-actual-compact.zip"
+    ],
+    "ledgerRenderer": "ISO1/full12/invalid0 raw35/35, exact closed reference and allNear GLB, no upper support",
+    "proofFiles": [
+      {
+        "path": "evidence/aaa-20261224-1920/ft90-jis-crossformat-actual.zip",
+        "bytes": 153551,
+        "sha256": "d9583383cc95e43ea5f698de8272e2e371de8e0d4e8a262c7514c7a1104e5e64"
+      },
+      {
+        "path": "evidence/aaa-20261224-1920/ft90-jis-native-pdf.zip",
+        "bytes": 392521,
+        "sha256": "b35c0bcaacb146fed190249697ac15525e69b8c93e35bb9dd6e4dea67171b8a9"
+      },
+      {
+        "path": "evidence/aaa-20261224-1920/ft90-jis-a3-a4-pdf.zip",
+        "bytes": 332008,
+        "sha256": "0a71d790577d6da2e69796f4908de30b983679d934423513f5f53710a2a8abb7"
+      },
+      {
+        "path": "evidence/aaa-20261224-1920/ft90-jis-legacy-pdf.zip",
+        "bytes": 293259,
+        "sha256": "6b854cf974e1285506d996f147f3f3999f10a1cfcef107e1d54c444014fd35fd"
+      },
+      {
+        "path": "evidence/aaa-20261224-1920/ft90-jis-edited-pdf.zip",
+        "bytes": 299023,
+        "sha256": "5e57b259b7b18ffb4d747ccf24488f4cae248bb2ad5f162d485bc43a561de66a"
+      },
+      {
+        "path": "evidence/aaa-20261224-1920/ft90-ui-final-actual.zip",
+        "bytes": 1760336,
+        "sha256": "440d64a19ba99cac869457fa18926679aca8771689e8f37c9bba193e7b1f1514"
+      },
+      {
+        "path": "evidence/aaa-20261224-1920/fixture-dimension-label-merged-actual-compact.zip",
+        "bytes": 280544,
+        "sha256": "8bbb9c9926aedfb919b00a4370f16f95e10de91229387a3b7c2ac8b5f32cdd35"
+      },
+      {
+        "path": "evidence/aaa-20261224-1920/ft-renderer-final-actual-compact.zip",
+        "bytes": 365474,
+        "sha256": "96a96c6db4069c0627ee20911c03b661867cf4a5b23f130b75330d75347e0dab"
+      }
+    ],
+    "suiteLog": {
+      "path": "evidence/aaa-20261224-1920/full-suite-final.log",
+      "bytes": 522,
+      "sha256": "432ac19b3fc5f0880a618d375fdb984b797bf921abec311a82520f2f4ae0d28c"
+    }
+  },
+  "release": "not released"
+}

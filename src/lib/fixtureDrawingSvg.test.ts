@@ -319,3 +319,13 @@ it('BW-126 nominal deck and modeled flat plane explicit, no support certificate'
   const c=parseSvg(buildEquipmentDrawingSvg(doc([control]),f.id));expect(metadata(c).reference).toBeNull();expect(find(c,'equipment-reference-lines')).toHaveLength(0);
  }
 });
+
+it('FT-90SNJ closed static handle626 and open1143 source only, no support certificate',()=>{
+ const f:Fixture={...bs2,id:'ft',name:'FT-90SNJ',kind:'freezer',manufacturer:'ホシザキ',model:'FT-90SNJ',assetPresetId:'hoshizaki-ft90snj-handle626',shapeKey:'coldtable-single-left-unit-closed',placementMode:'floor',width:.9,depth:.626,height:.8,phase:'new'};
+ const d=doc([f]),before=JSON.stringify(d),root=parseSvg(buildEquipmentDrawingSvg(d,f.id)),m=metadata(root);
+ expect(m.scaleDenominator).toBe(20);expect(m.registeredDimensionsMm).toEqual({width:900,depth:626,height:800});expect(m.manufacturerNominalDimensionsMm.depth).toBe(600);expect(m.fixedReferenceEnvelopeDimensionsMm.depth).toBe(626);expect(m.manufacturerNominalDetailsMm.openReferenceDepthMm).toBe(1143);expect(m.manufacturerNominalDetailsMm.footCount).toBe(5);expect(m.topSupport).toBe(false);expect(m.reference.nearSha256).toMatch(/^107821b8/);
+ expect(find(root,'equipment-reference-ft90-door')).toHaveLength(1);expect(find(root,'equipment-reference-ft90-left-machinery')).toHaveLength(1);expect(find(root,'equipment-ft90-nominal-body')).toHaveLength(2);expect(find(root,'equipment-reference-ft90-foot')).toHaveLength(7);expect(JSON.stringify(d)).toBe(before);
+ for(const control of [{...f,assetPresetId:'hoshizaki-table-freezer-900',shapeKey:'fridge-counter' as const,model:'Jタイプ 900×600',depth:.6},{...f,depth:.6},{...f,placementMode:'wall' as const},{...f,fixtureTypeId:'unknown'}]){
+  const c=parseSvg(buildEquipmentDrawingSvg(doc([control]),f.id));expect(metadata(c).reference).toBeNull();expect(find(c,'equipment-reference-lines')).toHaveLength(0);
+ }
+});

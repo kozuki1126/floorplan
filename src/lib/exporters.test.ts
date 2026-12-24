@@ -1597,3 +1597,14 @@ it('BW-126 registered fullness versus worktop and model flat deck across formats
  const svg=await (await svgBlob(d)).text();expect(svg).toContain('data-bw126-reference-status="valid"');expect(svg).toContain('data-bw126-reference-status="needs-review"');
  const raw=await dxfBlob(d).text();expect(raw).toContain('BW126_FULL_REFERENCE_H_MM=950');expect(raw).toContain('BW126_NOMINAL_DECK_D_MM=540');expect(raw).toContain('BW126_MODEL_FLAT_D_MM=530');expect(raw).toContain('BW126_TOP_SUPPORT=UNVERIFIED');expect(JSON.stringify(d)).toBe(before);
 });
+
+it('FT-90SNJ closed D626 versus D600 nominal and open reference across formats, legacy unchanged',async()=>{
+ const d=makeDocument(createDefaultProject('retail'),[],[],[]),level=d.levels[0]!;
+ const f:Fixture={id:'ft',name:'FT-90SNJ',kind:'freezer',manufacturer:'ホシザキ',model:'FT-90SNJ',assetPresetId:'hoshizaki-ft90snj-handle626',shapeKey:'coldtable-single-left-unit-closed',levelId:level.id,x:1,y:1,width:.9,depth:.626,height:.8,rotation:0,color:'#888',locked:false,placementMode:'floor'};
+ d.fixtures=[f,{...f,id:'edited',depth:.6,x:3},{...f,id:'legacy',assetPresetId:'hoshizaki-table-freezer-900',shapeKey:'fridge-counter',model:'Jタイプ 900×600',depth:.6,x:5}];const before=JSON.stringify(d);const a=equipmentScheduleEntries(d);
+ expect(a[0]!.lines[5]).toContain('本体D600＋取手26＝閉時参考D626・上面支持未認証');expect(a[1]!.mountNeedsReview).toBe(true);expect(a[2]!.lines[5]).toBe('床置き');
+ const csv=(await fixturesCsvBlob(d).text()).replace(/^\uFEFF/,'').split('\r\n').map(l=>l.split(','));const i=(name:string)=>csv[0]!.indexOf(name);
+ expect(csv[1]![i('奥行(mm)')]).toBe('626');expect(csv[1]![i('XY位置基準')]).toContain('本体D600＋取手26');expect(csv[2]![i('XY位置基準')]).toContain('要確認');expect(csv[3]![i('XY位置基準')]).not.toContain('FT-90SNJ');
+ const svg=await (await svgBlob(d)).text();expect(svg).toContain('data-ft90-reference-status="valid"');expect(svg).toContain('data-ft90-reference-status="needs-review"');
+ const raw=await dxfBlob(d).text();expect(raw).toContain('FT90_CLOSED_D_MM=626');expect(raw).toContain('FT90_OPEN_D_REFERENCE_MM=1143');expect(raw).toContain('FT90_OPEN_CLEARANCE=UNVERIFIED');expect(raw).toContain('FT90_TOP_SUPPORT=UNVERIFIED');expect(JSON.stringify(d)).toBe(before);
+});

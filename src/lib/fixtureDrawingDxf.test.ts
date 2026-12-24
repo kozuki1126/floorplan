@@ -216,3 +216,11 @@ it('BW-126 native CAD actual full dimensions and nominal worktop, independently 
  expect(shapes(all,'equipment-reference-bw126-flat-deck','top')).toHaveLength(4);expect(extent(shapes(all,'equipment-reference-bw126-flat-deck','top')).h).toBe(530);expect(raw).toContain('BW126_NOMINAL_DECK_D_MM=540');expect(raw).toContain('BW126_MODEL_FLAT_D_MM=530');expect(raw).toContain('BW126_TOP_SUPPORT=UNVERIFIED');
  expect(entities(buildEquipmentDrawingDxf(d,'legacy')).filter(e=>v(e,8)?.startsWith('EQ_REF_'))).toHaveLength(0);expect(JSON.stringify(d)).toBe(before);
 });
+
+it('FT-90SNJ native CAD full D626 and nominal D600, open1143 not drawn',()=>{
+ const f:Fixture={...bs2,id:'ft',name:'FT-90SNJ',kind:'freezer',manufacturer:'ホシザキ',model:'FT-90SNJ',assetPresetId:'hoshizaki-ft90snj-handle626',shapeKey:'coldtable-single-left-unit-closed',width:.9,depth:.626,height:.8,placementMode:'floor'};
+ const d=make([f,{...f,id:'legacy',assetPresetId:'hoshizaki-table-freezer-900',shapeKey:'fridge-counter',model:'Jタイプ 900×600',depth:.6}]),before=JSON.stringify(d),raw=buildEquipmentDrawingDxf(d,f.id),all=entities(raw);
+ expect(extent(all.filter(e=>layer(e,'EQ_ENV_FRONT')))).toEqual({x:0,y:0,w:900,h:800});expect(extent(all.filter(e=>layer(e,'EQ_ENV_TOP'))).h).toBe(626);expect(extent(all.filter(e=>layer(e,'EQ_NOM_TOP'))).h).toBe(600);
+ expect(shapes(all,'equipment-reference-ft90-door','front')).toHaveLength(4);expect(extent(shapes(all,'equipment-reference-ft90-door','front')).w).toBe(570);expect(raw).toContain('FT90_OPEN_D_REFERENCE_MM=1143');expect(raw).toContain('FT90_OPEN_CLEARANCE=UNVERIFIED');expect(raw).toContain('FT90_TOP_SUPPORT=UNVERIFIED');
+ expect(entities(buildEquipmentDrawingDxf(d,'legacy')).filter(e=>v(e,8)?.startsWith('EQ_REF_'))).toHaveLength(0);expect(JSON.stringify(d)).toBe(before);
+});
