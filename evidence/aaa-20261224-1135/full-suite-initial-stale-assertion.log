@@ -1,0 +1,76 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> floorplan@3.0.0 test
+> node scripts/check-doc-links.mjs && vitest run --maxWorkers=2
+
+Documentation links: 165 indexes checked, 0 broken.
+
+ RUN  v4.1.10 /tmp/floorplan-20261223/repo
+
+ ❯ src/lib/builtinAssets.test.ts (192 tests | 2 failed) 2139ms
+     × retains exact fixed mobile counter exterior near 15ms
+     × retains exact fixed mobile counter exterior far 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/builtinAssets.test.ts > immutable offline original model catalogue > retains exact fixed mobile counter exterior near
+AssertionError: expected { …(6) } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "byteLength": 299048,
+  "id": "builtin-storeexpress-lateral-showcase-90-180-0.1.2-near-4b867f20384e",
+  "mimeType": "model/gltf-binary",
+  "name": "61-830-39-2（組込・黒・ガラス棚4枚・閉扉）",
+  "storageKey": "builtin:storeexpress-lateral-showcase-90-180-0.1.2-near-4b867f20384e",
+  "updatedAt": "2026-12-23T00:00:00.000Z",
+}
+
+ ❯ src/lib/builtinAssets.test.ts:433:79
+    431|   it.each([['near',2496],['far',368]] as const)('retains exact fixed m…
+    432|     const id='storeexpress-61-809-53-2-white',asset=builtinAssetForPre…
+    433|     // The former generic lateral listing now has its own authenticate…
+       |                                                                               ^
+    434|     // Never alias that exact new native asset to the independent mobi…
+    435|     const lateral=builtinAssetForPreset('storeexpress-lateral-showcase…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/lib/builtinAssets.test.ts > immutable offline original model catalogue > retains exact fixed mobile counter exterior far
+AssertionError: expected { …(6) } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "byteLength": 47672,
+  "id": "builtin-storeexpress-lateral-showcase-90-180-0.1.2-far-fd29178ca5d6",
+  "mimeType": "model/gltf-binary",
+  "name": "61-830-39-2（組込・軽量・ガラス棚4枚）",
+  "storageKey": "builtin:storeexpress-lateral-showcase-90-180-0.1.2-far-fd29178ca5d6",
+  "updatedAt": "2026-12-23T00:00:00.000Z",
+}
+
+ ❯ src/lib/builtinAssets.test.ts:433:79
+    431|   it.each([['near',2496],['far',368]] as const)('retains exact fixed m…
+    432|     const id='storeexpress-61-809-53-2-white',asset=builtinAssetForPre…
+    433|     // The former generic lateral listing now has its own authenticate…
+       |                                                                               ^
+    434|     // Never alias that exact new native asset to the independent mobi…
+    435|     const lateral=builtinAssetForPreset('storeexpress-lateral-showcase…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 87 passed (88)
+      Tests  2 failed | 1615 passed (1617)
+   Start at  11:26:59
+   Duration  70.02s (transform 15.36s, setup 0ms, import 50.62s, tests 54.26s, environment 22ms)
+
+
+Source before initial run:
+a014e4c3d29ce7c0441ed41b2fa6025f453459e391cb4358aa22f9171d7cdba7  -
