@@ -1,0 +1,186 @@
+{
+  "date": "2026-12-25 JST",
+  "scope": "BL-026/BL-036 source research only; no model produced, no installation/airflow/heat/fire/lease approval",
+  "priority": [
+    {
+      "rank": 1,
+      "ledger": "BL-026 retain requirement row; candidate subasset",
+      "manufacturer": "サンタ株式会社",
+      "model": "SPF-120",
+      "id": "santa-spf120-d700-h850-unmachined-reference",
+      "pose": "D700 orientation; isolated unmachined canopy shell only",
+      "nominalMm": [
+        1200,
+        700,
+        850
+      ],
+      "confirmed": [
+        "D700/H850 pairing separate from D850/H700",
+        "SUS430 t1.0; body 2B / main front panel #400",
+        "front fascia height300; rear bottom depth300 depicted in dimensions",
+        "top/back/left/right/front main fascia/drain bars; bottom and sloped front underside open"
+      ],
+      "estimated": [
+        "Side profile derived from p2/p4 cross section: rear x0 at z0 to z850, front D700 z850 to550, slope to rear+300 at z0. Exact fold lip, stiffener and drain bar cross sections unmeasured; mark approximations.",
+        "Reference body local origin z0 at bottom rear; host elevations not inferred"
+      ],
+      "excluded": [
+        "Top field cutout (not pre-machined); standard duct openings 300×250/300×300 or 500×250/500×400 context dependent, exact SPF120 option not automatically selected; no opening made",
+        "Optional upper fascia (SPF-120M; height X site-dependent), FO-150/FO-250 supply grilles, filter, damper, duct, fan, support bracket, construction and operation",
+        "Product photos show optional fitted equipment, not single shell; do not fabricate internal fan/filter or cert labels"
+      ],
+      "price": {
+        "JPY": 138000,
+        "tax": "excluded",
+        "source": "2025.07 三喜工業標準価格、受注品; manufacturer quote not obtained, actual project cost excluded",
+        "url": "https://www.sankikogyo.co.jp/images/pdf/2025_sankisougoukatarogu.pdf#page=84"
+      },
+      "sources": [
+        "https://no1-santa.com/products/chubo.html",
+        "https://no1-santa.com/pdf/santa-hood.pdf#page=2",
+        "https://no1-santa.com/pdf/santa-hood.pdf#page=3",
+        "https://no1-santa.com/pdf/santa-hood.pdf#page=4",
+        "https://www.sankikogyo.co.jp/images/pdf/2025_sankisougoukatarogu.pdf#page=84"
+      ],
+      "qa": [
+        "Outer 1200×700×850 local bbox, 1mm plate thickness, top closed/no punched outlet, full back and sides, open underside/slope, no hidden filler, true front/corner/inside render, three LOD independent topology, no automatic floor or hanging support placement"
+      ]
+    },
+    {
+      "rank": 2,
+      "ledger": "BL-036 first heating candidate (same requirement row retained; no automatic reservation fulfilled)",
+      "manufacturer": "マルゼン",
+      "model": "MIHL-10",
+      "id": "maruzen-mihl10-back1325-reference",
+      "nominalMm": [
+        600,
+        750,
+        450
+      ],
+      "knownFixedMm": [
+        600,
+        750,
+        1325
+      ],
+      "confirmed": [
+        "Official spec top body600×750×450 BG750; original drawing visually shows total FL1325 = deck450+BG750+top cap125 (not 1200).",
+        "Plate500×500 centered x; rear top guard depth60, rear gap55, plate D500, front135; leg pitch486×593, x inset57 both, D front98/rear59, feet up to body lower edge FL150.",
+        "Photo stainless body tall brushed back, top angled cap, one black ceramic plate with two red circles, left upper OFF indicator, front off control panel/knob and switch, lower filter panel, four legs.",
+        "No water faucet (S model separately), K plate variant separately."
+      ],
+      "estimated": [
+        "Top cap width estimated via image (roughly 435mm) and slope, panel controls round knob protrusion un-dimensioned (drawing appears ~10–15mm outside body D750); exact projection HOLD; conservative fixed visual proxy may use D765 while clearly labeled estimate and never represent official overall depth.",
+        "Inner filter/fasteners/controls exact dims not dimensioned; closed OFF visual approximation; cable excluded, no temperature sensor option."
+      ],
+      "excluded": [
+        "No pot, power cable, temperature sensor, water, supports, heating, electric supply fit, operation, thermal clearance or construction certification"
+      ],
+      "price": {
+        "JPY": 929000,
+        "tax": "excluded",
+        "url": "https://www.maruzen-kitchen.co.jp/product/warmer-all/ih-stove/item-ih_rtcs_070/"
+      },
+      "sources": [
+        "https://www.maruzen-kitchen.co.jp/pdf/syouninzu/MIHL-10.pdf",
+        "https://www.maruzen-kitchen.co.jp/product/warmer-all/ih-stove/item-ih_rtcs_070/",
+        "https://www.maruzen-kitchen.co.jp/catalog/pdf/41531.pdf#page=24",
+        "https://www.maruzen-kitchen.co.jp/maruzen-cms/wp-content/uploads/2025/10/MIHL-10-1.jpg"
+      ],
+      "caution": "Manufacturer PDF title table shows blank text in renderer, URL/official product/catalog corroborate geometry; photo file appears family representative (model decal may show K), do not treat K plate as exact. H1325 dimension explicit; nominal plan dimensions verified, protruding controls remain unmeasured. Candidate may use conservative modeled reference D765 under explicit separate dimensions; strict catalog maximum envelope not proven."
+    },
+    {
+      "rank": 3,
+      "ledger": "BL-026 new commercial air terminal requirement child, not canopy",
+      "manufacturer": "空研工業（製造 空調技研工業）",
+      "model": "VHS 300×300",
+      "role": "commercial general supply grille, not grease hood exhaust",
+      "id": "kuken-vhs300x300-reference",
+      "known": "Manufacturer family W/H duct300×300 (exact retailer SKU), flange W+17/H+17=317×317; effective W−15/H−15=285×285, side depth107 (family dimension drawing text, exact front-rear extent vs internal dimension needs visual CAD check). White outer frame, two crossed vane layers and shutter; fixed angle reference only. No duct or plenum, no fan/filter or fire damper.",
+      "source": [
+        "https://www.kuken.com/product/gas/",
+        "https://www.kuken.com/wp-content/uploads/2020/08/FukidashiSuikomi_20200728P.pdf#page=51",
+        "https://www.monotaro.com/p/7650/2354/"
+      ],
+      "price": {
+        "JPY": 20500,
+        "tax": "excluded",
+        "type": "retailer reference base price only; not verified manufacturer standard",
+        "source": "Monotaro exact size; manufacturer quote unavailable"
+      },
+      "hold": "Catalog screenshot tool unavailable; exact depth datum and vane pitch/count must be visually verified before strict GLB. Family docs support product type, stock size/order actual separately."
+    },
+    {
+      "rank": 4,
+      "ledger": "BL-026 new commercial general return grille child",
+      "manufacturer": "空研工業",
+      "model": "SL-VS 300×300",
+      "known": "Duct size300×300, flange dimension H+17 (and verify W+17), family depth107 / shutter space114.5; vertical slit, separate from VHS supply. Explicit role return/suction only, not cooking grease exhaust and not automatic airflow connection.",
+      "sources": [
+        "https://www.kuken.com/wp-content/uploads/2020/08/FukidashiSuikomi_20200728P.pdf#page=52",
+        "https://www.monotaro.com/p/7650/2433/"
+      ],
+      "price": {
+        "JPY": 17500,
+        "tax": "excluded",
+        "type": "retailer reference base price only"
+      },
+      "hold": "Need exact width formula and max rear shutter depth/angle, official size-specific drawing; not approved as fire separation."
+    }
+  ],
+  "other": [
+    {
+      "ledger": "BL-026 optional part; not standalone supply system",
+      "model": "サンタ FO-150 / FO-250",
+      "known": "L500×D150/250×t8 cover; cutout440×110/210 source, filter disposable, magnetic mounting; exact separate upper fascia/site geometry unknown; historical catalog ¥13,000/¥15,000 tax basis source, current official price unconfirmed",
+      "source": "https://no1-santa.com/pdf/santa-hood.pdf#page=4"
+    },
+    {
+      "ledger": "BL-026 rejected residential product",
+      "model": "三菱 P-13GL6",
+      "known": "NB315034 2016.04.01 exact face□170, total flange175 one axis, thickness65 (face15), pipe φ97 / suitable φ100. ¥4,300税抜 at 2026-12-25; price change planned 2027-01-01.",
+      "rejection": "納入仕様書 says residential living room ceiling/wall/floor use only; no direct flame/oil smoke or high temperature. Do not adopt commercial tenant or kitchen exhaust. No model priority.",
+      "source": [
+        "https://www.mitsubishielectric.co.jp/ldg/wink/ssl/displayProduct.do?ccd=2020168411&pid=268339",
+        "https://dl.mitsubishielectric.co.jp/dl/ldg/wink/ssl/wink_doc/m_contents/wink/FAN_SN/p-13gl6_0_sn.pdf",
+        "https://dl.mitsubishielectric.co.jp/dl/ldg/wink/ssl/wink_doc/m_contents/wink/FAN_IM/2012876hd8403_ibim.pdf#page=2"
+      ]
+    },
+    {
+      "ledger": "BL-036 later gas heating",
+      "model": "マルゼン MLSG-066",
+      "known": "04349/2022.8 nominal600×600×450 deck, burner φ250, central pot grate six arms, foot φ38 pitch526×503 (front60 rear37), body undersurface FL150; external pipe center +70 forward, connection x35 from right/FL275. ¥88,000税抜.",
+      "hold": "External pipe maximum and grate height not dimensioned. Drawing-scale estimate D~700 H~490 not official. No strict maximum; omit pot, hose, operational connection. Distinct MLS-066CB (internal front knobs, different burner and pitch520×520), MLO-067C (BG+cap height and front knob).",
+      "sources": [
+        "https://www.maruzen-kitchen.co.jp/pdf/syouninzu/MLSG-066.pdf",
+        "https://www.maruzen-kitchen.co.jp/product/warmer-all/gas-range/item-grg_190/",
+        "https://www.maruzen-kitchen.co.jp/catalog/pdf/41201.pdf#page=35"
+      ]
+    },
+    {
+      "ledger": "BL-036 later warming floor cart",
+      "model": "マルゼン MEWS-CA600",
+      "known": "600×600×735 nominal body, pot φ390/45L top+100 reference H835, cord holder right+30 reference W630, casters pitch528×528, two stopper/two free (similar CB600 confirmed), drain 25A below center front depth460 from rear; caster swing and protruding stoppers not dimensioned. 100V, ¥390,000税抜.",
+      "hold": "Rear caster projection beyond D600 in top view not dimensioned, strict full bbox not confirmed. Closed pot empty, fixed caster pose, hose/cable omitted; movement/heat/installation unverified.",
+      "sources": [
+        "https://www.maruzen-kitchen.co.jp/pdf/syouninzu/MEWS-CA600.pdf",
+        "https://www.maruzen-kitchen.co.jp/product/warmer-all/warmer-warmer/item-warmer_120/",
+        "https://www.maruzen-kitchen.co.jp/catalog/pdf/41801.pdf#page=4"
+      ]
+    },
+    {
+      "ledger": "BL-036 later warming countertop",
+      "model": "マルゼン MEWS-350",
+      "known": "350×350×340 body, 21L φ300 pot with split lid; +80 reference to lid rim H420, lid handle additional and pot grips/drain projections not dimensioned; foot17 pitch310×254; front lower control, left water gauge. ¥192,000税抜",
+      "hold": "Max H with handle, W handles, D drain not confirmed; not floor appliance; no certified countertop support, independent tabletop view only.",
+      "sources": [
+        "https://www.maruzen-kitchen.co.jp/pdf/syouninzu/MEWS-350.pdf",
+        "https://www.maruzen-kitchen.co.jp/product/warmer-all/warmer-warmer/item-warmer_110-htm/",
+        "https://www.maruzen-kitchen.co.jp/catalog/pdf/41801.pdf#page=4"
+      ]
+    }
+  ],
+  "ledgerPolicy": {
+    "BL026": "Retain original requirement until tenant facility handoff (xyz/owner/utility/size/capacity/evidence), canopy SKU, general air terminals, duct path and connectors are separate. Do not resolve unplaced hood reservation by shell alone; no airflow calculation, fire/smoke rating, equipment compatibility, clearance, ceiling support/anchoring, lease approval or certification. M1 utilityHandoffs metadata not fixture.",
+    "BL036": "Retain requirement, choose first heating candidate MIHL-10; separate warming SKU and separate pot as future rows, no automatic fulfillment/substitution. Source nominal, fixed H, estimated projections separated. Explicit placement and electric capacity not installation approval."
+  }
+}
