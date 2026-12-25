@@ -1,0 +1,661 @@
+{
+  "files": {
+    "after.json": {
+      "sha256": "87f9accc7254828699f53f12ea80b68793f24a6c0eb69a5df79f7944aca8172a",
+      "bytes": 38262
+    },
+    "apparel-before.json": {
+      "sha256": "31a2d5bd2ba6bb197466f9ef6b824fd8397d6df5576ad83a45582214f5be76f9",
+      "bytes": 33085
+    },
+    "apparel-cutaway-checkout-before.json": {
+      "sha256": "87f9accc7254828699f53f12ea80b68793f24a6c0eb69a5df79f7944aca8172a",
+      "bytes": 38262
+    },
+    "browser-receipt.json": {
+      "sha256": "435341a0d6d0b88dc3ff842c82e8e30263e5182de92da5e0b9f33ccbc22ae5ca",
+      "bytes": 37485
+    },
+    "cutaway-architectural.dxf": {
+      "sha256": "35e2bb176db8f4881a3bc3b07fb088d63748f962a5da50469cf616bef67cf9f9",
+      "bytes": 41696
+    },
+    "cutaway-architectural.pdf": {
+      "sha256": "6491f69f8758ee353243f5b068ad247aef20914c8de7055556434b3946baf752",
+      "bytes": 396620
+    },
+    "cutaway-architectural.svg": {
+      "sha256": "fe27ae109f47cd84231dfc5a78d0e25a255e2325b3c28f9c5e61d5b4aed96b76",
+      "bytes": 65058
+    },
+    "cutaway-equipment-native.dxf": {
+      "sha256": "4ca3c7f7699d492743ce105d360345cfc9c0b3fd627b3f75038d5e60a343ee30",
+      "bytes": 72962
+    },
+    "cutaway-equipment-schedule.pdf": {
+      "sha256": "67659ed7a80f40b70c658510beb82564b1eece75e7a1fbf752048d9da6fb5f94",
+      "bytes": 730403
+    },
+    "cutaway-equipment.dxf": {
+      "sha256": "e69abee34578ea0f4cf58bef6e99bd1365135fd1c2249d0231e1ef4b4c2c531c",
+      "bytes": 70477
+    },
+    "cutaway-equipment.pdf": {
+      "sha256": "ed559f310ec3fcbc72c57b6348e70587963adb63c24c96e7157ddf2ba16ce164",
+      "bytes": 518721
+    },
+    "cutaway-equipment.svg": {
+      "sha256": "de0d75966aa9d3f3b320f98ac9a7756e4148b9210c69374a81c633776a00014a",
+      "bytes": 12208
+    },
+    "cutaway-fixtures.csv": {
+      "sha256": "52660f21650d8fc74a33a77f32ab6d9a3cc9716b6342afdfd27bed03c80727f4",
+      "bytes": 7251
+    },
+    "cutaway-zones.csv": {
+      "sha256": "2b5d4ba52561f2116625746132e0f7a0903e1a8fda7c860c769f16c46e48c5df",
+      "bytes": 949
+    },
+    "loaded.json": {
+      "sha256": "87f9accc7254828699f53f12ea80b68793f24a6c0eb69a5df79f7944aca8172a",
+      "bytes": 38262
+    },
+    "old-after.json": {
+      "sha256": "31a2d5bd2ba6bb197466f9ef6b824fd8397d6df5576ad83a45582214f5be76f9",
+      "bytes": 33085
+    },
+    "old-fixtures.csv": {
+      "sha256": "6832ff580caf5f586414c928cbe9acb41fc1eeb36101eb310952b40b76f0ee76",
+      "bytes": 6282
+    }
+  },
+  "cad": {
+    "cutaway-architectural.dxf": {
+      "version": "AC1009",
+      "auditErrors": 0,
+      "resaveAuditErrors": 0,
+      "entities": {
+        "LINE": 120,
+        "TEXT": 23
+      },
+      "modelSpaceEntityAttributesAndXdataExactAfterResave": true,
+      "blockExactAfterResave": true,
+      "fixtureLineCount": 4,
+      "fixtureBboxM": [
+        4.2,
+        10.9,
+        5.4,
+        11.5
+      ],
+      "fixtureId": "fixture-apparel-cutaway-checkout-cutaway-checkout",
+      "fields": {
+        "XY_ANCHOR": "UNROTATED_TOP_LEFT",
+        "REG_W_MM": "1200",
+        "REG_D_MM": "600",
+        "PLAN_X_MIN_MM": "4200",
+        "PLAN_Y_MIN_MM": "500",
+        "PLAN_X_WIDTH_MM": "1200",
+        "PLAN_Y_WIDTH_MM": "600",
+        "CHECKOUT_CUTAWAY_REFERENCE_STATUS": "VALID",
+        "CHECKOUT_CUTAWAY_SUPPORT": "UNVERIFIED",
+        "CHECKOUT_CUTAWAY_POS_PLACEMENT": "NOT_ADMITTED",
+        "CHECKOUT_CUTAWAY_LOAD": "UNVERIFIED",
+        "CHECKOUT_CUTAWAY_OPERATION": "NOT_MODELED",
+        "CHECKOUT_CUTAWAY_INSTALLATION": "UNVERIFIED",
+        "CHECKOUT_CUTAWAY_NOMINAL_W_MM": "1200",
+        "CHECKOUT_CUTAWAY_NOMINAL_D_MM": "600",
+        "CHECKOUT_CUTAWAY_NOMINAL_H_MM": "900",
+        "CHECKOUT_CUTAWAY_HIGH_FL_MM": "900",
+        "CHECKOUT_CUTAWAY_LOW_FL_MM": "750",
+        "CHECKOUT_CUTAWAY_STEP_MM": "150",
+        "CHECKOUT_CUTAWAY_UPPER_UNDERSIDE_MM": "870",
+        "CHECKOUT_CUTAWAY_TOP_T_MM": "30",
+        "CHECKOUT_CUTAWAY_STORAGE_W_MM": "568",
+        "CHECKOUT_CUTAWAY_STORAGE_D_MM": "579",
+        "CHECKOUT_CUTAWAY_STORAGE_HIGH_H_MM": "648",
+        "CHECKOUT_CUTAWAY_STORAGE_LOW_H_MM": "498",
+        "CHECKOUT_CUTAWAY_DRAWER_COUNT": "2_CLOSED_STATIC",
+        "CHECKOUT_CUTAWAY_RIGHT_LOCK": "STATIC",
+        "CHECKOUT_CUTAWAY_SHELF_T_MM": "20",
+        "CHECKOUT_CUTAWAY_SHELF_PITCH_MM": "60",
+        "CHECKOUT_CUTAWAY_PRIVACY_CAP_D_ESTIMATE_MM": "80",
+        "CHECKOUT_CUTAWAY_STAFF_FRONT": "LOCAL_MINUS_Y",
+        "CHECKOUT_CUTAWAY_DRAWER_INNER_MM": "518,388,77",
+        "CHECKOUT_CUTAWAY_SHELF_FL_ESTIMATE_MM": "310,550,310",
+        "CHECKOUT_CUTAWAY_PLINTH_MM": "1194,558,70"
+      },
+      "unitMetadataExamples": [
+        {
+          "SCHEMA": "1",
+          "MODEL_UNIT": "M",
+          "METRES_PER_UNIT": "1",
+          "PRECISION_MM": "1",
+          "ROLE": "SHELL",
+          "PROFILE": "dxf-r12-model-1-to-1",
+          "REGION_ID": "fpr_towvru2vossu",
+          "LEVEL_ID": "level_ground"
+        }
+      ]
+    },
+    "cutaway-equipment.dxf": {
+      "version": "AC1009",
+      "auditErrors": 0,
+      "resaveAuditErrors": 0,
+      "entities": {
+        "LINE": 91,
+        "TEXT": 19
+      },
+      "modelSpaceEntityAttributesAndXdataExactAfterResave": true,
+      "blockExactAfterResave": true,
+      "viewBoxesMm": {
+        "front": [
+          0,
+          0,
+          1200,
+          900
+        ],
+        "top": [
+          0,
+          1260,
+          1200,
+          1860
+        ],
+        "right": [
+          1560,
+          0,
+          2160,
+          900
+        ]
+      },
+      "fields": {
+        "MODEL_UNIT": "MM",
+        "MM_PER_UNIT": "1",
+        "METRES_PER_UNIT": "0.001",
+        "MODEL_SCALE": "1:1",
+        "FIXTURE_ID": "fixture-apparel-cutaway-checkout-cutaway-checkout",
+        "REGISTERED_W_MM": "1200",
+        "REGISTERED_D_MM": "600",
+        "REGISTERED_H_MM": "900",
+        "CONFORMITY": "NOT_CERTIFIED",
+        "CHECKOUT_CUTAWAY_REFERENCE_STATUS": "VALID",
+        "CHECKOUT_CUTAWAY_SUPPORT": "UNVERIFIED",
+        "CHECKOUT_CUTAWAY_POS_PLACEMENT": "NOT_ADMITTED",
+        "CHECKOUT_CUTAWAY_LOAD": "UNVERIFIED",
+        "CHECKOUT_CUTAWAY_OPERATION": "NOT_MODELED",
+        "CHECKOUT_CUTAWAY_INSTALLATION": "UNVERIFIED",
+        "CHECKOUT_CUTAWAY_NOMINAL_W_MM": "1200",
+        "CHECKOUT_CUTAWAY_NOMINAL_D_MM": "600",
+        "CHECKOUT_CUTAWAY_NOMINAL_H_MM": "900",
+        "CHECKOUT_CUTAWAY_HIGH_FL_MM": "900",
+        "CHECKOUT_CUTAWAY_LOW_FL_MM": "750",
+        "CHECKOUT_CUTAWAY_STEP_MM": "150",
+        "CHECKOUT_CUTAWAY_UPPER_UNDERSIDE_MM": "870",
+        "CHECKOUT_CUTAWAY_TOP_T_MM": "30",
+        "CHECKOUT_CUTAWAY_STORAGE_W_MM": "568",
+        "CHECKOUT_CUTAWAY_STORAGE_D_MM": "579",
+        "CHECKOUT_CUTAWAY_STORAGE_HIGH_H_MM": "648",
+        "CHECKOUT_CUTAWAY_STORAGE_LOW_H_MM": "498",
+        "CHECKOUT_CUTAWAY_DRAWER_COUNT": "2_CLOSED_STATIC",
+        "CHECKOUT_CUTAWAY_RIGHT_LOCK": "STATIC",
+        "CHECKOUT_CUTAWAY_SHELF_T_MM": "20",
+        "CHECKOUT_CUTAWAY_SHELF_PITCH_MM": "60",
+        "CHECKOUT_CUTAWAY_PRIVACY_CAP_D_ESTIMATE_MM": "80",
+        "CHECKOUT_CUTAWAY_STAFF_FRONT": "LOCAL_MINUS_Y",
+        "REFERENCE_SHA256": "5b91d0c30f763b310abb7e4ac5f8f79f28bf9b40ee2dd98e62f7c26e2e6eb15a",
+        "STABLE_ID": "floorplan:business-sample-apparel-cutaway-checkout:level:level_ground:fixture:fixture-apparel-cutaway-checkout-cutaway-checkout:profile:equipment-orthographic-r12-mm",
+        "CHECKOUT_CUTAWAY_DRAWER_INNER_MM": "518,388,77",
+        "CHECKOUT_CUTAWAY_SHELF_FL_ESTIMATE_MM": "310,550,310",
+        "CHECKOUT_CUTAWAY_PLINTH_MM": "1194,558,70"
+      },
+      "frontHighBboxMm": [
+        0,
+        870,
+        610,
+        900
+      ],
+      "frontLowBboxMm": [
+        610.1,
+        720,
+        1177.9,
+        750
+      ],
+      "frontStepMm": 150,
+      "nativeDimensions": {}
+    },
+    "cutaway-equipment-native.dxf": {
+      "version": "AC1009",
+      "auditErrors": 0,
+      "resaveAuditErrors": 0,
+      "entities": {
+        "LINE": 76,
+        "TEXT": 16,
+        "DIMENSION": 3
+      },
+      "modelSpaceEntityAttributesAndXdataExactAfterResave": true,
+      "blockExactAfterResave": true,
+      "viewBoxesMm": {
+        "front": [
+          0,
+          0,
+          1200,
+          900
+        ],
+        "top": [
+          0,
+          1260,
+          1200,
+          1860
+        ],
+        "right": [
+          1560,
+          0,
+          2160,
+          900
+        ]
+      },
+      "fields": {
+        "MODEL_UNIT": "MM",
+        "MM_PER_UNIT": "1",
+        "METRES_PER_UNIT": "0.001",
+        "MODEL_SCALE": "1:1",
+        "FIXTURE_ID": "fixture-apparel-cutaway-checkout-cutaway-checkout",
+        "REGISTERED_W_MM": "1200",
+        "REGISTERED_D_MM": "600",
+        "REGISTERED_H_MM": "900",
+        "CONFORMITY": "NOT_CERTIFIED",
+        "CHECKOUT_CUTAWAY_REFERENCE_STATUS": "VALID",
+        "CHECKOUT_CUTAWAY_SUPPORT": "UNVERIFIED",
+        "CHECKOUT_CUTAWAY_POS_PLACEMENT": "NOT_ADMITTED",
+        "CHECKOUT_CUTAWAY_LOAD": "UNVERIFIED",
+        "CHECKOUT_CUTAWAY_OPERATION": "NOT_MODELED",
+        "CHECKOUT_CUTAWAY_INSTALLATION": "UNVERIFIED",
+        "CHECKOUT_CUTAWAY_NOMINAL_W_MM": "1200",
+        "CHECKOUT_CUTAWAY_NOMINAL_D_MM": "600",
+        "CHECKOUT_CUTAWAY_NOMINAL_H_MM": "900",
+        "CHECKOUT_CUTAWAY_HIGH_FL_MM": "900",
+        "CHECKOUT_CUTAWAY_LOW_FL_MM": "750",
+        "CHECKOUT_CUTAWAY_STEP_MM": "150",
+        "CHECKOUT_CUTAWAY_UPPER_UNDERSIDE_MM": "870",
+        "CHECKOUT_CUTAWAY_TOP_T_MM": "30",
+        "CHECKOUT_CUTAWAY_STORAGE_W_MM": "568",
+        "CHECKOUT_CUTAWAY_STORAGE_D_MM": "579",
+        "CHECKOUT_CUTAWAY_STORAGE_HIGH_H_MM": "648",
+        "CHECKOUT_CUTAWAY_STORAGE_LOW_H_MM": "498",
+        "CHECKOUT_CUTAWAY_DRAWER_COUNT": "2_CLOSED_STATIC",
+        "CHECKOUT_CUTAWAY_RIGHT_LOCK": "STATIC",
+        "CHECKOUT_CUTAWAY_SHELF_T_MM": "20",
+        "CHECKOUT_CUTAWAY_SHELF_PITCH_MM": "60",
+        "CHECKOUT_CUTAWAY_PRIVACY_CAP_D_ESTIMATE_MM": "80",
+        "CHECKOUT_CUTAWAY_STAFF_FRONT": "LOCAL_MINUS_Y",
+        "REFERENCE_SHA256": "5b91d0c30f763b310abb7e4ac5f8f79f28bf9b40ee2dd98e62f7c26e2e6eb15a",
+        "STABLE_ID": "floorplan:business-sample-apparel-cutaway-checkout:level:level_ground:fixture:fixture-apparel-cutaway-checkout-cutaway-checkout:profile:equipment-orthographic-r12-mm",
+        "CHECKOUT_CUTAWAY_DRAWER_INNER_MM": "518,388,77",
+        "CHECKOUT_CUTAWAY_SHELF_FL_ESTIMATE_MM": "310,550,310",
+        "CHECKOUT_CUTAWAY_PLINTH_MM": "1194,558,70"
+      },
+      "frontHighBboxMm": [
+        0,
+        870,
+        610,
+        900
+      ],
+      "frontLowBboxMm": [
+        610.1,
+        720,
+        1177.9,
+        750
+      ],
+      "frontStepMm": 150,
+      "nativeDimensions": {
+        "W": {
+          "valueMm": 1200,
+          "tagMm": "1200",
+          "associativity": "NON_ASSOCIATIVE"
+        },
+        "D": {
+          "valueMm": 600,
+          "tagMm": "600",
+          "associativity": "NON_ASSOCIATIVE"
+        },
+        "H": {
+          "valueMm": 900,
+          "tagMm": "900",
+          "associativity": "NON_ASSOCIATIVE"
+        }
+      }
+    }
+  },
+  "checks": {
+    "cutaway-architectural.svg": {
+      "width": "420mm",
+      "height": "297mm",
+      "scaleDenominator": "100",
+      "conformity": "not-certified",
+      "stableIdentity": "floorplan:business-sample-apparel-cutaway-checkout:level:level_ground:profile:a3-jis-plan",
+      "fixtureMetadata": {
+        "points": "460.33333333333337,220.66666666666666 500.3333333333333,220.66666666666666 500.3333333333333,240.66666666666669 460.33333333333337,240.66666666666669",
+        "fill": "#e1e0da",
+        "fill-opacity": "0.88",
+        "stroke": "#4a443a",
+        "data-fixture-id": "fixture-apparel-cutaway-checkout-cutaway-checkout",
+        "data-fixture-kind": "counter",
+        "data-fixture-placement": "floor",
+        "data-xy-anchor": "unrotated-top-left",
+        "data-plan-axes": "x-right-y-down",
+        "data-registered-width-mm": "1200",
+        "data-registered-depth-mm": "600",
+        "data-plan-x-min-mm": "4200",
+        "data-plan-y-min-mm": "500",
+        "data-plan-x-width-mm": "1200",
+        "data-plan-y-width-mm": "600",
+        "data-checkout-cutaway-reference-status": "VALID",
+        "data-checkout-cutaway-support": "UNVERIFIED",
+        "data-checkout-cutaway-pos-placement": "NOT_ADMITTED",
+        "data-checkout-cutaway-load": "UNVERIFIED",
+        "data-checkout-cutaway-operation": "NOT_MODELED",
+        "data-checkout-cutaway-installation": "UNVERIFIED",
+        "data-checkout-cutaway-nominal-w-mm": "1200",
+        "data-checkout-cutaway-nominal-d-mm": "600",
+        "data-checkout-cutaway-nominal-h-mm": "900",
+        "data-checkout-cutaway-high-fl-mm": "900",
+        "data-checkout-cutaway-low-fl-mm": "750",
+        "data-checkout-cutaway-step-mm": "150",
+        "data-checkout-cutaway-upper-underside-mm": "870",
+        "data-checkout-cutaway-top-t-mm": "30",
+        "data-checkout-cutaway-storage-w-mm": "568",
+        "data-checkout-cutaway-storage-d-mm": "579",
+        "data-checkout-cutaway-storage-high-h-mm": "648",
+        "data-checkout-cutaway-storage-low-h-mm": "498",
+        "data-checkout-cutaway-drawer-inner-mm": "518,388,77",
+        "data-checkout-cutaway-drawer-count": "2_CLOSED_STATIC",
+        "data-checkout-cutaway-right-lock": "STATIC",
+        "data-checkout-cutaway-shelf-t-mm": "20",
+        "data-checkout-cutaway-shelf-pitch-mm": "60",
+        "data-checkout-cutaway-shelf-fl-estimate-mm": "310,550,310",
+        "data-checkout-cutaway-privacy-cap-d-estimate-mm": "80",
+        "data-checkout-cutaway-plinth-mm": "1194,558,70",
+        "data-checkout-cutaway-staff-front": "LOCAL_MINUS_Y"
+      },
+      "planGlyphs": [
+        {
+          "data-role": "fixture-cutaway-step-split",
+          "data-reference-kind": "estimated-cutaway-model-projection",
+          "x1": "480.6666666666667",
+          "y1": "220.66666666666666",
+          "x2": "480.6666666666667",
+          "y2": "240.66666666666666",
+          "stroke-dasharray": "2 1"
+        },
+        {
+          "data-role": "fixture-cutaway-rear-cap",
+          "data-reference-kind": "estimated-cutaway-model-projection",
+          "x1": "480.6666666666667",
+          "y1": "238",
+          "x2": "500.33333333333337",
+          "y2": "238",
+          "stroke-dasharray": "2 1"
+        }
+      ]
+    },
+    "cutaway-equipment.svg": {
+      "width": "420mm",
+      "height": "297mm",
+      "scaleDenominator": "20",
+      "conformity": "not-certified",
+      "stableIdentity": "floorplan:business-sample-apparel-cutaway-checkout:level:level_ground:fixture:fixture-apparel-cutaway-checkout-cutaway-checkout:profile:a3-equipment-orthographic-preview",
+      "source": "https://www.store-express.com/shop/g/g61-830-2-1/",
+      "dims": {
+        "width": 1200,
+        "depth": 600,
+        "height": 900
+      },
+      "reference": {
+        "valid": true,
+        "support": "unverified",
+        "operation": "not-modeled",
+        "load": "unverified",
+        "installation": "unverified",
+        "nominalMm": [
+          1200,
+          600,
+          900
+        ],
+        "highTopFlMm": 900,
+        "lowTopFlMm": 750,
+        "stepMm": 150,
+        "topThicknessMm": 30,
+        "storageEachWidthMm": 568,
+        "storageDepthMm": 579,
+        "storageHeightsMm": [
+          648,
+          498
+        ],
+        "drawerCount": 2,
+        "shelfPositionsEstimateMm": [
+          310,
+          550,
+          310
+        ],
+        "privacyCapDepthEstimateMm": 80
+      },
+      "dimensionLabels": [
+        "W 1200",
+        "H 900",
+        "D 600"
+      ]
+    },
+    "json_csv": {
+      "oldUnchanged": true,
+      "newUnchanged": true,
+      "old16FixtureRowsAnd6ZonesExactAfterInstanceNamespaceNormalization": true,
+      "wallsAndOpeningsExact": true,
+      "csvOld16ExactAfterNamespaceNormalization": true,
+      "new17Record": [
+        "17",
+        "fixture-apparel-cutaway-checkout-cutaway-checkout",
+        "level_ground",
+        "1階",
+        "61-830-2-1 木製レジカウンター 白（切欠き・高低面・閉引出し）",
+        "カウンター",
+        "ストア・エキスプレス",
+        "61-830-2-1",
+        "4.200",
+        "0.500",
+        "1200",
+        "600",
+        "900",
+        "0",
+        "https://www.store-express.com/shop/g/g61-830-2-1/",
+        "floor",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "回転前基準矩形左上（X右・Y下、登録幅・奥行は局所軸） / 61-830-2-1 公称・登録1200×600×900。スタッフ左高FL900・右低FL750、段差150、天板t30。収納各W568/D579、H648/498、閉引出2右錠、棚3枚t20/60ピッチ、棚例FL310/550・310と小天板奥行80は推定。支持・荷重・操作・錠・安定・施工未認証",
+        "4200",
+        "500",
+        "1200",
+        "600"
+      ],
+      "planningReference": {
+        "baselineLayoutKey": "{\"ceilings\":[],\"fixtures\":[[\"fixture-apparel-cutaway-checkout-cutaway-checkout\",\"level_ground\",4.2,0.5,1.2,0.6,0.9,0,\"new\",\"floor\",null,null,null,null],[\"fixture-apparel-cutaway-checkout-fit1\",\"level_ground\",7.5,0.25,0.87,0.9,2.1,0,\"new\",\"floor\",null,null,null,null],[\"fixture-apparel-cutaway-checkout-fit2\",\"level_ground\",8.5,0.25,0.87,0.9,2.1,0,\"new\",\"floor\",null,null,null,null],[\"fixture-apparel-cutaway-checkout-kallax\",\"level_ground\",1.6,0.25,0.765,0.39,1.465,0,\"new\",\"floor\",null,null,null,null],[\"fixture-apparel-cutaway-checkout-mirror\",\"level_ground\",8.5,2.5,0.76,0.355,0.4,0,\"new\",\"floor\",null,null,null,null],[\"fixture-apparel-cutaway-checkout-rack0-0\",\"level_ground\",1.8,3.3,1.25,0.47,1.16,0,\"new\",\"floor\",null,null,null,null],[\"fixture-apparel-cutaway-checkout-rack0-1\",\"level_ground\",1.8,5.95,1.25,0.47,1.16,0,\"new\",\"floor\",null,null,null,null],[\"fixture-apparel-cutaway-checkout-rack0-2\",\"level_ground\",1.8,8.65,1.25,0.47,1.16,0,\"new\",\"floor\",null,null,null,null],[\"fixture-apparel-cutaway-checkout-rack1-0\",\"level_ground\",4.65,3.3,1.25,0.47,1.16,0,\"new\",\"floor\",null,null,null,null],[\"fixture-apparel-cutaway-checkout-rack1-1\",\"level_ground\",4.65,5.95,1.25,0.47,1.16,0,\"new\",\"floor\",null,null,null,null],[\"fixture-apparel-cutaway-checkout-rack1-2\",\"level_ground\",4.65,8.65,1.25,0.47,1.16,0,\"new\",\"floor\",null,null,null,null],[\"fixture-apparel-cutaway-checkout-rack2-0\",\"level_ground\",7.5,3.3,1.25,0.47,1.16,0,\"new\",\"floor\",null,null,null,null],[\"fixture-apparel-cutaway-checkout-rack2-1\",\"level_ground\",7.5,5.95,1.25,0.47,1.16,0,\"new\",\"floor\",null,null,null,null],[\"fixture-apparel-cutaway-checkout-rack2-2\",\"level_ground\",7.5,8.65,1.25,0.47,1.16,0,\"new\",\"floor\",null,null,null,null],[\"fixture-apparel-cutaway-checkout-showcase\",\"level_ground\",0.4,10.1,0.954,0.419,1.8,0,\"new\",\"floor\",null,null,null,null],[\"fixture-apparel-cutaway-checkout-sign\",\"level_ground\",9.2,10.5,0.33,0.38,0.887,0,\"new\",\"floor\",null,null,null,null],[\"fixture-apparel-cutaway-checkout-stock\",\"level_ground\",0.25,0.25,1.2,0.45,2.1,0,\"new\",\"floor\",null,null,null,null]],\"levels\":[[\"level_ground\",0,2.8]],\"obstacles\":[],\"openings\":[],\"project\":[10,12,null,{\"base\":{\"id\":\"fps_sdhmp21mhasnj\",\"regions\":[{\"holes\":[],\"id\":\"fpr_towvru2vossu\",\"outer\":{\"id\":\"fpring_outer_1s6cx901na066j\",\"points\":[{\"x\":0,\"y\":0},{\"x\":10,\"y\":0},{\"x\":10,\"y\":12},{\"x\":0,\"y\":12}]}}]},\"coordinateUnit\":\"m\",\"levelOverrides\":[],\"schemaVersion\":4},0,2.8],\"verticalConnections\":[],\"walls\":[],\"zones\":[[\"zone-apparel-cutaway-checkout-z1\",\"level_ground\",0,0,3.2,2.5,null],[\"zone-apparel-cutaway-checkout-z2\",\"level_ground\",7.3,0,2.7,2.4,null],[\"zone-apparel-cutaway-checkout-z3\",\"level_ground\",4,0,2.2,2,null],[\"zone-apparel-cutaway-checkout-z4\",\"level_ground\",0,2.8,10,6.8,null],[\"zone-apparel-cutaway-checkout-z5\",\"level_ground\",0,9.85,2.6,1.75,null],[\"zone-apparel-cutaway-checkout-z6\",\"level_ground\",3.6,11,2.8,1,null]]}",
+        "gaps": [
+          {
+            "backlogIds": [
+              "BL-005",
+              "BL-007"
+            ],
+            "key": "cash",
+            "label": "会計カウンター残余／BL005未配置・BL007機能条件未確認",
+            "priority": "P0",
+            "reason": "BL007原寸参考配置のみ。BL005は未配置、BL007機能・施工・支持・開閉条件は未確認。残余不足に対し別候補を検討、元需要の充足判定ではない。",
+            "rectMm": [
+              5400,
+              500,
+              600,
+              600
+            ],
+            "sizeBasis": "元仮予約1800×600の原寸配置後残余600×600（製品寸法ではない）",
+            "state": "unplaced-reference"
+          },
+          {
+            "backlogIds": [
+              "BL-041"
+            ],
+            "key": "security",
+            "label": "防犯ゲート",
+            "priority": "P1",
+            "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+            "rectMm": [
+              650,
+              11200,
+              400,
+              600
+            ],
+            "sizeBasis": "設計仮予約寸法（製品寸法ではない）",
+            "state": "unplaced-reference"
+          },
+          {
+            "backlogIds": [
+              "BL-042"
+            ],
+            "key": "curtain",
+            "label": "試着カーテン",
+            "priority": "P1",
+            "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+            "sizeBasis": "設計仮予約寸法（製品寸法ではない）",
+            "state": "unplaced-reference"
+          },
+          {
+            "backlogIds": [
+              "BL-043"
+            ],
+            "key": "garment",
+            "label": "衣類占有量・ラック幅展開",
+            "priority": "P1",
+            "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+            "sizeBasis": "設計仮予約寸法（製品寸法ではない）",
+            "state": "unplaced-reference"
+          }
+        ],
+        "origin": {
+          "originalFootprintMm": [
+            10000,
+            12000
+          ],
+          "sampleId": "apparel-cutaway-checkout",
+          "sourceKind": "builtin-business-sample",
+          "sourceLevelId": "level_ground",
+          "sourceVersion": "manifest-v1-fnv32-b35c193b-6388"
+        },
+        "planningMemos": [
+          {
+            "backlogIds": [
+              "BL-005",
+              "BL-007"
+            ],
+            "detail": "元apparel会計仮予約X4200/Y500 W1800×D600を閉時公称・登録参考1200×600×900のBL007で試験。X4200/Y500、回転0、残余X5400/Y500 W600×D600。BL005と同じ比較座標だが別SKU・独立案。BL005未配置・BL007機能条件未確認を維持、残600幅に1200幅のBL005/007を縮小配置しない。矩形上、既存什器最短1835、対象動線1900、スタッフ側500・客側900はzone基準のみ。開閉・利用・POS/荷重・固定・施工未認証。",
+            "key": "bl007-apparel-cutaway-trial",
+            "label": "BL007 切欠き原寸別試験／元会計要件未充足",
+            "state": "layout-trial-not-fulfillment"
+          }
+        ],
+        "schemaVersion": 1
+      }
+    },
+    "cutaway-architectural.pdf": [
+      {
+        "physicalMm": [
+          419.9996005588107,
+          297.0000885009765
+        ],
+        "selectableText": null,
+        "renderSize": [
+          1012,
+          716
+        ],
+        "rasterPixelSha256": "f80e32c1bf7c2a516c498717ad5e7714f01d48e6e1fed2dbc3974b4596ec8ed4",
+        "vectorDrawings": 0,
+        "selectableChars": 0
+      }
+    ],
+    "cutaway-equipment.pdf": [
+      {
+        "physicalMm": [
+          419.9996005588107,
+          297.0000885009765
+        ],
+        "selectableText": "W 1200\nH 900\nD 600\n",
+        "renderSize": [
+          1012,
+          716
+        ],
+        "rasterPixelSha256": "b6f4305a048856a052e9d8b0c2fec7796c9d9943db770d482e85d336148790ea",
+        "vectorDrawings": 40,
+        "selectableChars": 19
+      }
+    ],
+    "cutaway-equipment-schedule.pdf": [
+      {
+        "physicalMm": [
+          210.00156589084202,
+          297.0000885009765
+        ],
+        "selectableText": null,
+        "renderSize": [
+          506,
+          716
+        ],
+        "rasterPixelSha256": "cf9df696d5645bcbcc5e862fef1697f438f12bb5ba064670dc52cc2fd82d3acd",
+        "vectorDrawings": 0,
+        "selectableChars": 1123
+      },
+      {
+        "physicalMm": [
+          210.00156589084202,
+          297.0000885009765
+        ],
+        "selectableText": null,
+        "renderSize": [
+          506,
+          716
+        ],
+        "rasterPixelSha256": "61f879d4d506c7a94198651959903b93c1ab9f5a6b6ce6d062ca9cf535eb5e46",
+        "vectorDrawings": 0,
+        "selectableChars": 968
+      }
+    ]
+  },
+  "recordedJst": "2026-12-25 22:17 JST",
+  "method": "independent read-only ezdxf 1.4.5 parse/audit/resave via StringIO; normalized only TEXT explicit rotation0/valign0 omission, ignored handle/owner; all other entity attrs/XDATA order and native block exact. Source files untouched. PDF render in memory MuPDF .85×72dpi, visual inspection at ~61–65dpi, no image file or browser. Separate original source PDF hash retained.",
+  "resaveDefaultOnlyDifferences": {
+    "architectural": {
+      "TEXT_rotation_zero_omitted": 12,
+      "TEXT_valign_zero_omitted": 13
+    },
+    "equipment": {
+      "TEXT_rotation_zero_omitted": 18,
+      "TEXT_valign_zero_omitted": 3
+    },
+    "native": {
+      "TEXT_rotation_zero_omitted": 18,
+      "TEXT_valign_zero_omitted": 3
+    }
+  },
+  "pdfVectorCompare": {
+    "matchedSvgRectangles": 23,
+    "cutawayReferenceRectangles": 16,
+    "maxCoordinateErrorPt": 0.0000418114849480844,
+    "onlyUnmatchedSvgRectangle": "white page background, PDF default white",
+    "extraPdfRectangles": 0
+  },
+  "visualReview": {
+    "equipment": "A3 1:20, staff high-left low-right and top front-down, facts/legend Japanese readable at render; thin orange dotted interior geometry low contrast at reduced display, future improvement, no overflow/double text observed; dimension selectable W1200 H900 D600.",
+    "architecture": "A3 1:100, diagram and Japanese zone labels, scale bar/footer visible, no apparent overlap observed.",
+    "schedule": "A4 2 pages, page 2 row17 BL007 name and W1200×D600×H900, no visible overlap. Only page2 visually inspected, page1 physical/raster receipt only.",
+    "limitations": "Old apparel JSON/CSV before/after exact; no independently obtained old baseline SVG/PDF/DXF in runner directory, cross-build old output comparison not independently verified. Rotation variant unit/actual depends on separate agent proof; this actual is rot0. No operation/support/load/safety/installation/JIS qualification. No extra render or app mutation."
+  }
+}
