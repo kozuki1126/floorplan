@@ -30,6 +30,12 @@ export function fixtureSpecificationAudit(f:Fixture, fixtureTypes:readonly Fixtu
     return {axis,authoredMm,registeredMm,deltaMm:normalizedDelta(authoredMm,registeredMm)};
   });
   const dimensionStatus=!basis?basisId?'unknown':'unregistered':dimensions.some(x=>x.authoredMm===null)?'unknown':dimensions.every(x=>Math.abs(x.deltaMm??Infinity)<=1e-6)?'match':'changed';
+  // Catalog body comparisons are distinct from the registered modeled envelope.
+  const sourceDimensionReference=basis?.dimensionReference?{
+    ...basis.dimensionReference,
+    editedVsManufacturerBodyMm:dimensions.map((row,i)=>normalizedDelta(row.authoredMm,basis.dimensionReference!.manufacturerBodyMm[i])),
+    editedVsManufacturerTotalHeightMm:normalizedDelta(dimensions[2].authoredMm,basis.dimensionReference.manufacturerTotalHeightMm)
+  }:null;
   const types=f.fixtureTypeId?fixtureTypes.filter(t=>t.id===f.fixtureTypeId):[];
   const categoryEstimate=FIXTURE_KINDS[f.kind]?.unitPriceYen;
   let priceBasis:PriceBasis='unpriced',enteredUnitPriceYen:number|null=null,estimateUnitPriceYen:number|null=null;
@@ -37,7 +43,7 @@ export function fixtureSpecificationAudit(f:Fixture, fixtureTypes:readonly Fixtu
   else if(types.length>1)priceBasis='ambiguous-type';
   else if(types.length===1&&types[0].unitCostYen!==undefined){const v=types[0].unitCostYen;if(validPrice(v)){priceBasis='registered-type';enteredUnitPriceYen=v;}else priceBasis='invalid';}
   else if(validPrice(categoryEstimate)){priceBasis='category-estimate';estimateUnitPriceYen=categoryEstimate;}
-  return {fixtureId:f.id,levelId:f.levelId,name:f.name,phase:f.phase??'new',claimedPresetId:f.assetPresetId??null,referenceRole,referencePresetId:basisId??null,referenceManufacturer:basis?.manufacturer??null,referenceModel:basis?.model??null,referenceSourceUrl:basis?.sourceUrl??null,referenceSourceNote:basis?.sourceNote??null,identityStatus,dimensions,dimensionStatus,modelRecordStatus,adjustment,adjustmentStatus,priceBasis,enteredUnitPriceYen,estimateUnitPriceYen,quoteStatus:'unverified' as const,manufacturerReferencePrice:manufacturerReferencePriceAudit(f,manufacturerContext)};
+  return {fixtureId:f.id,levelId:f.levelId,name:f.name,phase:f.phase??'new',claimedPresetId:f.assetPresetId??null,referenceRole,referencePresetId:basisId??null,referenceManufacturer:basis?.manufacturer??null,referenceModel:basis?.model??null,referenceSourceUrl:basis?.sourceUrl??null,referenceSourceNote:basis?.sourceNote??null,identityStatus,dimensions,dimensionStatus,...(sourceDimensionReference?{sourceDimensionReference}:{}),modelRecordStatus,adjustment,adjustmentStatus,priceBasis,enteredUnitPriceYen,estimateUnitPriceYen,quoteStatus:'unverified' as const,manufacturerReferencePrice:manufacturerReferencePriceAudit(f,manufacturerContext)};
 }
 export type FixtureSpecificationAudit=ReturnType<typeof fixtureSpecificationAudit>;
 export function summarizeFixtureSpecificationBudget(rows:readonly FixtureSpecificationAudit[]){

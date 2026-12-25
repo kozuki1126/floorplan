@@ -16,6 +16,8 @@ export interface FixtureAssetPreset {
   heightMm: number;
   color: string;
   sourceUrl: string;
+  /** Manufacturer dimensions are separate from the modeled planning reference. */
+  dimensionReference?: {manufacturerBodyMm: [number,number,number]; manufacturerTotalHeightMm:number; modeledEnvelopeMm:[number,number,number]; depthProjectionEstimateMm:number; scope:'estimated-front-projection-reference'};
   sourceNote: string;
 }
 
@@ -967,6 +969,15 @@ export const FIXTURE_ASSET_PRESETS: FixtureAssetPreset[] = [
     sourceNote: 'メーカー原図02710 (2007.2) 770×645×850mm、脚125・胴685・天板40、右開口253・左7段ピッチ88。2026年7月カタログp26同SKUにMBCO-4E(L)等適用記載。ただし単体架台のみ、組合せ名目H1410と個別和1460との差50mm未解決、上面支持・荷重・固定・接合・施工安全未認証。左開口奥行/板枠/脚形・背面は独自近似、トレイなし。',
   },
   {
+    id: 'maruzen-mihl10-back1325-reference', category: 'kitchen',
+    label: 'MIHL-10 低床IH（静止OFF・モデル参考D765推定）',
+    manufacturer: 'マルゼン', model: 'MIHL-10', kind: 'custom',
+    widthMm: 600, depthMm: 765, heightMm: 1325, color: '#a6aeb1',
+    sourceUrl: 'https://www.maruzen-kitchen.co.jp/pdf/syouninzu/MIHL-10.pdf',
+    dimensionReference: { manufacturerBodyMm: [600,750,450], manufacturerTotalHeightMm: 1325, modeledEnvelopeMm: [600,765,1325], depthProjectionEstimateMm: 15, scope: 'estimated-front-projection-reference' },
+    sourceNote: '公式公称本体600×750×450mm、BG750・上部125の公式総高H1325。前操作ノブの未寸法突出15mmは独立推定、モデル参照D765は公称/設置寸法保証ではない。黒プレート500角・脚芯486×593を資料値とし、赤2輪・操作/脚外形は独立近似。空・静止OFF、鍋/コード/別売センサー/S水栓/K別型なし。加熱・保温・電気・支持・荷重・安全・施工未認証。',
+  },
+  {
     id: 'maruzen-mrycl06-fixed-lift1190', category: 'kitchen',
     label: 'MRY-CL06 涼厨自動ゆで麺機（空・籠なし・固定リフト参考H1190）',
     manufacturer: 'マルゼン', model: 'MRY-CL06', kind: 'custom',
@@ -1819,6 +1830,7 @@ const ASSET_RENDER_PROFILES: Record<string, AssetRenderProfile> = {
   'panasonic-xfx450denle9': { shapeKey: 'linear-led-base-light-surface', placementMode: 'ceiling' },
   'maruzen-mshc30se-ramp-reference': { shapeKey: 'cart-in-disinfection-cabinet-ramp-reference', placementMode: 'floor' },
   'maruzen-mbk4-stand770645850': { shapeKey: 'stand-seven-rail-open-bay-reference', placementMode: 'floor' },
+  'maruzen-mihl10-back1325-reference': { shapeKey: 'induction-floor-single-plate-tall-backguard-static-reference', placementMode: 'floor' },
   'maruzen-mrycl06-fixed-lift1190': { shapeKey: 'noodle-boiler-auto-lift-closed-shutter-reference', placementMode: 'floor' },
   'maruzen-mgf18k-bg-chimney1015': { shapeKey: 'gas-fryer-open-empty-closed-controls-reference', placementMode: 'floor' },
   'aicohsha-as25c-closed': { shapeKey: 'spiral-mixer-closed-empty-reference', placementMode: 'floor' },

@@ -378,6 +378,7 @@ export type FixtureShapeKey =
   | 'spiral-mixer-closed-empty-reference'
   | 'gas-fryer-open-empty-closed-controls-reference'
   | 'stand-seven-rail-open-bay-reference'
+  | 'induction-floor-single-plate-tall-backguard-static-reference'
   | 'noodle-boiler-auto-lift-closed-shutter-reference'
   | 'proofer-ten-rail-closed-reference'
   | 'cart-in-disinfection-cabinet-ramp-reference'
