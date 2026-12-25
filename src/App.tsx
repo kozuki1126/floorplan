@@ -3341,7 +3341,7 @@ export default function App() {
                   interactionModeTransitionTiming={interactionModeTransitionTiming}
                   project={project}
                   tenantConceptMaster={tenantConceptMaster}
-                  tenantDepthSource={tenantConceptMaster?{project,levels,walls,openings,materials,fixtures,obstacles}:undefined}
+                  tenantDepthSource={tenantConceptMaster?{project,levels,walls,openings,materials,fixtures,obstacles,ceilings}:undefined}
                   tenantConceptAllowed={!topologyPending&&pendingThreeExports===0&&activeDrawer===null}
                   onTenantConceptActiveChange={setTenantConceptSessionActive}
                   levels={levels}

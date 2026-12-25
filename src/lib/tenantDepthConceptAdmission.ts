@@ -1,10 +1,10 @@
-import type {Fixture,Obstacle,Level,MaterialDefinition,Opening,StoreProject,Wall} from '../types';
+import type {Ceiling,Fixture,Obstacle,Level,MaterialDefinition,Opening,StoreProject,Wall} from '../types';
 import type {TenantFrontageGeometryMaster} from './tenantFrontageGeometry';
 import {deriveTenantFrontageGeometry} from './tenantFrontageGeometry';
 import {deriveTenantCorridorViewpoint} from './tenantConceptCorridorViewpointV2';
 import {deriveTenantConceptInteriorPassage} from './tenantConceptInteriorPassage';
 import {deriveTenantInteriorFloorReference} from './tenantConceptInteriorFloorReference';
-export type TenantDepthConceptSource={project:Pick<StoreProject,'id'|'tenantContext'|'tenantFrontageLayouts'>;levels:readonly Pick<Level,'id'|'height'|'elevation'>[];walls:readonly Wall[];openings:readonly Opening[];materials:readonly MaterialDefinition[];fixtures?:readonly Fixture[];obstacles?:readonly Obstacle[]};
+export type TenantDepthConceptSource={project:Pick<StoreProject,'id'|'tenantContext'|'tenantFrontageLayouts'>;levels:readonly Pick<Level,'id'|'height'|'elevation'>[];walls:readonly Wall[];openings:readonly Opening[];materials:readonly MaterialDefinition[];fixtures?:readonly Fixture[];obstacles?:readonly Obstacle[];ceilings?:readonly Ceiling[]};
 export type TenantDepthConceptSelection={commonAreaId:string;frontEntranceId:string;wallId:string;passageId:string;stationMm:number;normalOffsetMm:number;verticalFovDeg:35|45|60};
 export type TenantDepthConceptDraft=Record<keyof TenantDepthConceptSelection,string>;
 export const EMPTY_TENANT_DEPTH_DRAFT:TenantDepthConceptDraft=Object.freeze({commonAreaId:'',frontEntranceId:'',wallId:'',passageId:'',stationMm:'',normalOffsetMm:'',verticalFovDeg:''});
