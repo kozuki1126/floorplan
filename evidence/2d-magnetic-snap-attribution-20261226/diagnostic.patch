@@ -1,0 +1,81 @@
+--- a/src/components/Editor2D.tsx
++++ b/src/components/Editor2D.tsx
+@@ -1155,6 +1155,8 @@
+   viewRef.current = view;
+   const fitRevisionRef = useRef(0);
+   const dragRef = useRef<DragState>(null);
++  // Disposable read-only measurement. No geometry, guides or React state writes.
++  const snapTimingRef=useRef<{pointerId:number;id:string;rows:Array<{ordinal:number;eventTimeMs:number;snapMs:number}>;invalid:boolean}|null>(null);
+   const spaceRef = useRef(false);
+   const mountedRef = useRef(true);
+   const footprintCancelScheduledRef = useRef(false);
+@@ -1907,6 +1909,20 @@
+   const startDrag = (event: ReactPointerEvent, state: NonNullable<DragState>) => {
+     if (readOnly && state.mode !== 'pan' && state.mode !== 'marquee') return;
+     dragRef.current = state;
++    if(import.meta.env.VITE_2D_MAGNETIC_SNAP_TIMING_DIAGNOSTIC==='1'){
++      try{
++        snapTimingRef.current=null;
++        if(svgRef.current)delete svgRef.current.dataset.magneticSnapTimingDiagnostic;
++        const q=new URLSearchParams(window.location.search).getAll('magneticSnapTiming');
++        const expected=project.id==='business-sample-mini-super-mpr3-receiving-trial'&&fixtures.length===61
++          ? 'fixture-mini-super-mpr3-receiving-trial-stock0'
++          : project.id==='business-sample-bakery-nkb120-display-trial'&&fixtures.length===11
++          ? 'fixture-bakery-nkb120-display-trial-rack' : null;
++        if(q.length===1&&q[0]==='1'&&expected&&state.mode==='move-fixture'&&state.id===expected
++          &&snapEnabled&&snapStep===.25&&!readOnly&&event.nativeEvent.isTrusted)
++          snapTimingRef.current={pointerId:event.pointerId,id:state.id,rows:[],invalid:false};
++      }catch{/* read-only observer remains off */}
++    }
+     setSnapGuides([]);
+     try {
+       svgRef.current?.setPointerCapture(event.pointerId);
+@@ -2260,7 +2276,20 @@
+       const rawX = drag.origin.x + dx;
+       const rawY = drag.origin.y + dy;
+       if (snapEnabled) {
++        const observer=snapTimingRef.current;
++        let snapStartedAt=0;
++        if(observer){
++          try{snapStartedAt=performance.now();}catch{observer.invalid=true;}
++        }
+         const result = snapFixturePositionWithGuides(fixture, rawX, rawY, project, zones, fixtures, obstacles, snapStep, magnetRangeForScale(view.scale), architecturalSnapTargets);
++        if(observer){
++          try{
++            const snapEndedAt=performance.now(),eventTimeMs=event.nativeEvent.timeStamp;
++            if(observer.id!==drag.id||observer.pointerId!==event.pointerId||!event.nativeEvent.isTrusted||observer.rows.length>=32
++              ||!Number.isFinite(eventTimeMs)||!Number.isFinite(snapEndedAt)||snapEndedAt<snapStartedAt||observer.invalid)observer.invalid=true;
++            else observer.rows.push({ordinal:observer.rows.length,eventTimeMs,snapMs:snapEndedAt-snapStartedAt});
++          }catch{observer.invalid=true;}
++        }
+         setSnapGuides(result.guides);
+         onUpdateFixture(drag.id, { x: result.x, y: result.y });
+       } else {
+@@ -2311,6 +2340,16 @@
+ 
+   const handlePointerUp = (event: ReactPointerEvent) => {
+     const drag = dragRef.current;
++    const observer=snapTimingRef.current;snapTimingRef.current=null;
++    if(observer&&svgRef.current){
++      try{
++        const complete=!observer.invalid&&drag?.mode==='move-fixture'&&drag.id===observer.id
++          &&event.pointerId===observer.pointerId&&event.nativeEvent.isTrusted&&observer.rows.length>0;
++        svgRef.current.dataset.magneticSnapTimingDiagnostic=JSON.stringify(complete
++          ? {version:1,scope:'fixture-magnetic-snap-pure',state:'completed-gesture',rows:observer.rows}
++          : {version:1,scope:'fixture-magnetic-snap-pure',state:'incomplete'});
++      }catch{/* observation cannot prevent existing gesture completion */}
++    }
+     dragRef.current = null;
+     setSnapGuides([]);
+     try {
+@@ -2355,6 +2394,10 @@
+ 
+   const handlePointerCancel = (event: ReactPointerEvent) => {
+     const drag = dragRef.current;
++    const observer=snapTimingRef.current;snapTimingRef.current=null;
++    if(observer&&svgRef.current){
++      try{svgRef.current.dataset.magneticSnapTimingDiagnostic=JSON.stringify({version:1,scope:'fixture-magnetic-snap-pure',state:'incomplete'});}catch{/* observer only */}
++    }
+     dragRef.current = null;
+     setMarquee(null);
+     setSnapGuides([]);

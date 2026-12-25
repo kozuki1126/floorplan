@@ -1,0 +1,41 @@
+{
+  "outcome": "STATIC_ONLY_NOT_BUILT",
+  "base": "/workspace/scratch/ccdb7c42ce26/dimension-reference-app-access-disposable-m8-v2",
+  "candidate": "/workspace/scratch/ccdb7c42ce26/reference-adopted-magnetic-snap-timing-current",
+  "baselineAdoptedCommit": "270c13ad (parent-provided)",
+  "changed": [
+    {
+      "path": "src/components/Editor2D.tsx",
+      "before": "40f6b0dbc2574f95a3bd36555ca6e73f59d2a4d028e9d141e2a3bdf09866bf40",
+      "after": "30904e39eab534dfb37780a5ba76ad77a84bd82d004ed3bb56bb400113772143"
+    }
+  ],
+  "unchangedSourceAndAssetFiles": 955,
+  "configHashes": {
+    "index.html": "b014a7e5d65a005d7a0fab88d0600ef87c3268df0a465be176a81f8596eb58fd",
+    "package.json": "d5bcd138e676fc773b489004108e1c128b1be740829b75c7d11a7dc6b2936085",
+    "tsconfig.app.json": "13be63b3bfc9c0ee08500ff4e46c105b2dcc59a89807d871b63afd5cddd42387",
+    "tsconfig.json": "770b4140bbb581e2dfd9ea9946ffc9c75a1d86ba7d2db5f77c83e37cbdf9d808",
+    "tsconfig.node.json": "7bcafaef7cb494b44fc1123b4de6bf3d99d03885d9a16c6eca31bac60bc4a586",
+    "vite.config.ts": "d2d1dd00bb77530bd35d9ed685e8b1c46a10ba1f7ebe575f79dc64124eac4e98"
+  },
+  "symlinkTargets": {
+    "assets": "/workspace/scratch/ccdb7c42ce26/atomic-adopted-metrics-estimate-current/assets",
+    "node_modules": "/tmp/floorplan-20261223/repo/node_modules",
+    "scripts": "/tmp/floorplan-20261223/repo/scripts",
+    "public": "/workspace/scratch/ccdb7c42ce26/vtb20-p3g-m4-integration-current/public",
+    "docs": "/tmp/floorplan-20261223/repo/docs",
+    "evidence": "/workspace/scratch/ccdb7c42ce26/tenant-print-scale-metrics-current/evidence"
+  },
+  "evidenceSymlinkPreserved": true,
+  "distCopied": false,
+  "flag": "VITE_2D_MAGNETIC_SNAP_TIMING_DIAGNOSTIC=1",
+  "query": "magneticSnapTiming=1",
+  "baseSourceUntouched": true,
+  "tests": "not run",
+  "proofHashes": {
+    "magnetic-snap-timing.patch": "6e0247c14fa5ecfe254981a61013fe72a49327e2ad797082e462c0aa5ace2d34",
+    "run-magnetic-snap-timing.py": "f4e1fe94195574f45f16764fac19c7b47553284fb9084dd3b3e5eb18932e641c",
+    "compare-magnetic-snap-timing.py": "f70685d5d4a7dd4b4b68415869e8d9ad2906bc7192483164e8f1a4a0c7fb6c19"
+  }
+}
