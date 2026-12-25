@@ -20968,6 +20968,42 @@ export async function parseImportedGltfBuffer(buffer: ArrayBuffer): Promise<THRE
   return gltf.scene;
 }
 
+/** CPU-only pilot audit of fresh exact Near bytes. Never uses the viewport scene,
+ * renderer, GL context, cache or imported model admission. No root escapes this function. */
+export async function auditPilotRegisteredNearGeometry(buffer:ArrayBuffer,fixture:Readonly<Fixture>,expectedSha256:string,ensureCurrent:()=>void):Promise<Readonly<{
+  presetId:string;sha256:string;revision:string;lod:'near';byteLength:number;
+  widthMm:number;depthMm:number;heightMm:number;minYMm:number;meshCount:number;triangleCount:number;
+}>>{
+  const presetId=fixture.assetPresetId;
+  const family=as25cNominal(fixture)?'as25':bwWidthVariantNominal(fixture)?'bw':rt150MncjNominal(fixture)?'rt150':null;
+  if(!presetId||!family||buffer.byteLength<=0||buffer.byteLength>384*1024)throw Error('専用原寸GLB確認の対象外です');
+  const expected=builtinManifestForPreset(presetId,'near');
+  if(!expected||expected.lod!=='near'||expected.placementMode!=='floor'||expected.sha256!==expectedSha256||expected.byteLength!==buffer.byteLength)throw Error('専用Near GLB登録が一致しません');
+  ensureCurrent();
+  const preflight=await authenticateVerifiedNativeAsset(buffer);
+  ensureCurrent();
+  if(!preflight||preflight.sha256!==expected.sha256||preflight.presetId!==presetId||preflight.revision!==expected.revision||preflight.lod!=='near')throw Error('GLBのSHA256照合に失敗しました');
+  let source:THREE.Group|undefined;
+  try{
+    source=await parseImportedGltfBuffer(buffer);ensureCurrent();
+    const verified=verifiedNativeScenes.get(source);
+    if(!verified||verified.sha256!==expected.sha256||verified.presetId!==presetId||verified.revision!==expected.revision||verified.lod!=='near')throw Error('実GLB認証結果が一致しません');
+    if(family==='as25')assertAs25cRoles(source,'near');
+    else if(family==='bw')assertBwVerifiedMaterialRoles(source,'near');
+    else assertRt150VerifiedMaterialRoles(source,'near');
+    const audit=inspectImportedAssetRenderability(source);
+    const expectedCounts=family==='as25'?[5,4924]:family==='bw'?[2,1408]:[5,1492];
+    if(!audit.valid||audit.renderableMeshCount!==expectedCounts[0]||audit.renderedTriangleCount!==expectedCounts[1]
+      ||verifiedImportedFixtureScale(verified,audit.bounds,{width:fixture.width,depth:fixture.depth,height:fixture.height??0})!==1)throw Error('実GLB形状・寸法が一致しません');
+    const size=audit.bounds.getSize(new THREE.Vector3());
+    ensureCurrent();
+    return Object.freeze({presetId,sha256:verified.sha256,revision:verified.revision,lod:'near' as const,byteLength:buffer.byteLength,
+      widthMm:size.x*1000,depthMm:size.z*1000,heightMm:size.y*1000,minYMm:audit.bounds.min.y*1000,meshCount:audit.renderableMeshCount,triangleCount:audit.renderedTriangleCount});
+  }finally{
+    if(source)disposeObject(source,true);
+  }
+}
+
 function getCachedGltfScene(cache: Map<string, GltfCacheEntry>, asset: AssetModel): Promise<THREE.Group> {
   const signature = gltfAssetSignature(asset);
   const existing = cache.get(asset.id);

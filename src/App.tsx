@@ -5,6 +5,7 @@ import { Header } from './components/Header';
 import { Sidebar } from './components/Sidebar';
 import { Editor2D } from './components/Editor2D';
 import { ThreePreview } from './components/ThreePreview';
+import { admitGeometryReference, geometryReferenceContextBlock, GEOMETRY_REFERENCE_PILOT_IDS } from './lib/fixtureGeometryInspection';
 import { Inspector, resolveInspectorSupportFixture } from './components/Inspector';
 import { ValidationPanel } from './components/ValidationPanel';
 import { ExportPanel } from './components/ExportPanel';
@@ -650,6 +651,8 @@ export default function App() {
   const showcaseUpgradeStatus=selectedFixture?inspectLateralShowcaseUpgrade(history.present,selectedFixture.id,resolvedActiveLevelId):null;
   const nocriaUpgradeStatus=selectedFixture?inspectNocriaUpgrade(history.present,selectedFixture.id,resolvedActiveLevelId):null;
   const selectedModelReference=selectedFixture?inspectFixtureModelReference(selectedFixture,history.present,{storeyHeight:activeLevel?.height,walls:activeWalls,ceilings:activeCeilings,openings:activeOpenings}):null;
+  const geometryReferenceAdmission=selectedFixture&&GEOMETRY_REFERENCE_PILOT_IDS.some(id=>id===selectedFixture.assetPresetId)?admitGeometryReference(history.present,selectedFixture.id,resolvedActiveLevelId):undefined;
+  const geometryReferenceBlock=geometryReferenceContextBlock({viewMode,selectedCount:selections.length,topologyPending,pendingThreeExports,deviceMemoryGb:typeof navigator==='undefined'?undefined:(navigator as Navigator&{deviceMemory?:number}).deviceMemory});
   const selectedFixtureAssetId = selectedFixture?.fixtureTypeId
     ? fixtureTypes.find((type) => type.id === selectedFixture.fixtureTypeId)?.assetModelId
     : undefined;
@@ -3234,6 +3237,9 @@ export default function App() {
                 onApplyPreciseSurfaceHeading={handleApplyPreciseSurfaceHeading}
                 showcaseUpgradeStatus={showcaseUpgradeStatus}
                 modelReferenceStatus={selectedModelReference}
+                geometryReferenceAdmission={geometryReferenceAdmission}
+                geometryReferenceContextBlock={geometryReferenceBlock}
+                geometryReferenceModeToken={viewMode+':'+interactionMode}
                 onUpgradeLateralShowcase={handleUpgradeLateralShowcase}
                 nocriaUpgradeStatus={nocriaUpgradeStatus}
                 onUpgradeNocria={handleUpgradeNocria}
