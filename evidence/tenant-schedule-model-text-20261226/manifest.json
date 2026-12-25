@@ -1,0 +1,19 @@
+{
+  "scope": "exact NKB-120 wrapped model token searchable in A4 schedule; no other rendered row/asset/data/price/schema changes",
+  "paths": {
+    "src/lib/equipmentSchedule.ts": {
+      "pre": "e1ef3a83850af357248f25b9664c33cab3b0ef122c3fb54fe9f9a404e3070719",
+      "post": "ca86fbe4635be1dffefad167a3cff0b422fd6db0d0ffcc811fd1927a3c11dbde"
+    },
+    "src/lib/equipmentSchedule.test.ts": {
+      "pre": "8c8c437e2767a5613218307895b0f031ae20e4e5331ebff3f9bd6f0bfe8bb593",
+      "post": "d87e60c42ec888dee88b707ae2f441bfed0c4c9637d6bb6057ff55ce60c85782"
+    }
+  },
+  "unchangedDependencies": {
+    "src/lib/exporters.ts": "978c877e9091dafc04a691d700b2c08560d843d931fc8cb676a21aba7a15d40f",
+    "src/lib/floorplanDraftJpFont.ts": "400cfa56ca8f1dbb7ca3bd50bb2514e5707d48badaee99e7321fad2b92687518",
+    "src/lib/nkb120DrawingReference.ts": "c52c8cc7c7ea050065ee01964747ccb55a5a14e8894d0d61bc531c1b39f977b0"
+  },
+  "patchSha256": "3470a3d1f8065f92f7986e30e3e43632116ccb63d25b233586194dd4f0be74a1"
+}

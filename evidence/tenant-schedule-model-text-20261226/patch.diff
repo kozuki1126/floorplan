@@ -1,0 +1,106 @@
+--- a/src/lib/equipmentSchedule.ts
++++ b/src/lib/equipmentSchedule.ts
+@@ -40,7 +40,7 @@
+ import { sarOpenGlassDrawingReference } from './sarOpenGlassDrawingReference';
+ import { rftDeckDrawingReference } from './rftDeckDrawingReference';
+ import { fixtureCeilingDrawingReference } from './fixtureCeilingDrawingReference';
+-export interface EquipmentEntry { fixtureId:string; lines:string[]; mountNeedsReview?:boolean; }
++export interface EquipmentEntry { fixtureId:string; lines:string[]; mountNeedsReview?:boolean; nkb120SearchableModel?:true; }
+ export interface EquipmentLine { fixtureId:string; text:string; bold:boolean; }
+ const mm=(value:number|undefined)=>value!==undefined&&Number.isFinite(value)?String(fixtureAuthoredMm(value)):'未設定';
+ const num=(value:number,precision=3)=>Number.isFinite(value)?String(Number(value.toFixed(precision))):'未設定';
+@@ -99,7 +99,17 @@
+     // Never infer status from user-authored names or declare installation safe.
+     const mountNeedsReview=!!vt&&!vt.valid||!!yh&&(!yh.valid||!mount.validWallHost||mount.referenceBaseMm===null)||!!jt&&(!jt.valid||!mount.validWallHost||mount.referenceBaseMm===null)||!!mih&&!mih.valid||!!gk&&(!gk.valid||!mount.validWallHost||mount.referenceBaseMm===null)||(mount.mode==='wall'&&(!mount.validWallHost||mount.referenceBaseMm===null))
+       ||(mount.mode==='surface'&&(mount.surfaceStatus!=='grounded'||mount.referenceBaseMm===null))||ceilingReview||!!deck&&!deck.valid||!!sar&&!sar.valid||!!mgtx||!!qt30h&&!qt30h.valid||!!billy||!!mehx&&!mehx.valid||!!daikin&&(!daikin.valid||!mount.validWallHost||mount.referenceBaseMm===null)||!!ssu1&&(!ssu1.valid||mount.mode!=='surface'||mount.surfaceStatus!=='grounded'||mount.referenceBaseMm===null)||!!bsm126r&&!bsm126r.valid||!!frbc&&!frbc.valid||!!fos&&!fos.valid||!!vedbo&&!vedbo.valid||!!tre3s&&!tre3s.valid||!!bw126&&!bw126.valid||!!ft90&&!ft90.valid||!!cl513&&!cl513.valid||!!mod2&&!mod2.valid||!!bkw||!!basketStand&&!basketStand.valid||!!jcmc&&!jcmc.valid||!!wagon&&!wagon.valid||!!kallax||!!h80||!!okamura6h&&!okamura6h.valid||!!epd&&!epd.valid||!!zapA25706&&!zapA25706.valid||!!agv&&!agv.valid||!!ssc&&!ssc.valid||!!cimbali&&!cimbali.valid;
+-    return {fixtureId:f.id,mountNeedsReview,lines:[
++    // Narrow searchable wrapped model token for the exact registered NKB-120
++    // drawing reference, not a new native/operation/installation admission.
++    // The drawing reference permits some missing type metadata; this PDF
++    // opt-in deliberately requires the actual unique assigned model record.
++    const searchTypeMatches=nkb?.valid&&f.fixtureTypeId?doc.fixtureTypes.filter(t=>t.id===f.fixtureTypeId):[];
++    const searchType=searchTypeMatches.length===1?searchTypeMatches[0]:undefined;
++    const nkb120SearchableModel=!!nkb?.valid&&f.phase==='new'&&!!searchType?.assetModelId
++      &&searchType.manufacturer===f.manufacturer&&searchType.model===f.model
++      &&searchType.width===f.width&&searchType.depth===f.depth&&searchType.height===f.height
++      &&doc.fixtures.filter(x=>x.id===f.id).length===1&&!doc.fixtures.some(x=>x.supportFixtureId===f.id);
++    return {fixtureId:f.id,mountNeedsReview,...(nkb120SearchableModel?{nkb120SearchableModel:true as const}:{}),lines:[
+       `${index+1}. ${f.name} | ${fixtureKindLabel(f.kind)} | ${level?.name??f.levelId} | ${phase}`,
+       `什器ID: ${f.id} / 階ID: ${f.levelId}`,
+       `メーカー: ${f.manufacturer??'未設定'} / 型番: ${f.model??'未設定'}`,
+@@ -185,9 +195,20 @@
+   '寺岡精工','山崎産業','東芝テック',
+ ]);
+ /** Only complete authored metrology, bounded ASCII IDs and known manufacturer/ASCII model facts qualify.
+- * Dynamic names, Unicode IDs, wrapped fragments and unknown glyphs stay raster. */
++ * The one reviewed exact registered NKB-120 model token may remain selectable
++ * on its own already-wrapped row. All other wrapped fragments, dynamic names,
++ * Unicode IDs and unknown glyphs stay raster. */
+ export function equipmentNativeCellText(entry:EquipmentEntry|undefined,cell:EquipmentTableCell):string|null{
+-  if(!entry||cell.bold||entry.lines[cell.sourceIndex]!==cell.text)return null;
++  if(!entry||cell.bold)return null;
++  if(entry.lines[cell.sourceIndex]!==cell.text){
++    // Never promote an arbitrary substring or reflow the raster maker cell.
++    // The entire ASCII model token must be the original wrapped suffix.
++    const source=entry.lines[2];
++    return entry.nkb120SearchableModel===true&&cell.sourceIndex===2&&cell.column==='right'
++      &&source==='メーカー: 愛知ディスプレイ製作所 / 型番: NKB-120'
++      &&(cell.text==='NKB-120'||cell.text===' NKB-120')&&source.endsWith(cell.text)
++      &&Array.from(cell.text).every(c=>DRAFT_JP_STATIC_LABELS.includes(c))?cell.text:null;
++  }
+   if(cell.sourceIndex===1&&cell.column==='full'){
+     const idPattern=/^什器ID: ([A-Za-z0-9][A-Za-z0-9_.:-]{0,127}) \/ 階ID: ([A-Za-z0-9][A-Za-z0-9_.:-]{0,127})$/;
+     const match=cell.text.match(idPattern);
+--- a/src/lib/equipmentSchedule.test.ts
++++ b/src/lib/equipmentSchedule.test.ts
+@@ -2,6 +2,10 @@
+ import {createDefaultProject} from '../data/templates';
+ import type {Fixture} from '../types';
+ import {makeDocument} from './storage';
++import {createFixtureFromPreset,findAssetPreset} from '../data/fixtureAssets';
++import {fixtureTypeFromFixture} from '../data/architecture';
++import {builtinAssetForPreset} from './builtinAssets';
++import {NKB120_DRAWING} from './nkb120DrawingReference';
+ import {equipmentNativeCellText,equipmentScheduleEntries,paginateEquipmentSchedule,paginateEquipmentTable} from './equipmentSchedule';
+ import {pdfArtifactLineage} from './exporters';
+ 
+@@ -171,3 +175,39 @@
+  const cell=paginateEquipmentTable([entry],s=>Array.from(s).length,1120,40,32).flat().flatMap(r=>r.cells).find(c=>c.sourceIndex===3)!;
+  expect(equipmentNativeCellText(entry,cell)).toBe(entry.lines[3]);
+ });
++
++it('promotes only the whole already-wrapped NKB-120 model token for exact unique authored registered reference',()=>{
++ const preset=findAssetPreset(NKB120_DRAWING.id)!;
++ const f={...createFixtureFromPreset(preset,1,1),id:'nkb-qa',fixtureTypeId:'nkb-type',phase:'new' as const};
++ const asset=builtinAssetForPreset(NKB120_DRAWING.id)!;
++ const type={...fixtureTypeFromFixture(f),id:'nkb-type',assetModelId:asset.id};
++ const doc=makeDocument(createDefaultProject('retail'),[],[f],[],{fixtureTypes:[type],assets:[asset]});
++ const before=JSON.stringify(doc),entry=equipmentScheduleEntries(doc)[0]!;
++ expect(entry.nkb120SearchableModel).toBe(true);
++ const source='メーカー: 愛知ディスプレイ製作所 / 型番: NKB-120';
++ expect(entry.lines[2]).toBe(source);
++ const measure=(s:string)=>Array.from(s).length;
++ const half=source.indexOf('NKB-120'),pages=paginateEquipmentTable([entry],measure,half*2+32,42,32);
++ const cells=pages.flat().flatMap(r=>r.cells).filter(c=>c.sourceIndex===2);
++ expect(cells.map(c=>c.text).join('')).toBe(source);
++ const token=cells.find(c=>c.text==='NKB-120')!;
++ expect(token).toBeDefined();expect(equipmentNativeCellText(entry,token)).toBe('NKB-120');
++ expect(equipmentNativeCellText(entry,{...token,text:' NKB-120'})).toBe(' NKB-120');
++ const {nkb120SearchableModel:_,...without}=entry;
++ expect(equipmentNativeCellText(without,token)).toBeNull();
++ for(const value of ['NKB-12','NKB-120A','NK','NKB-120 備考','  NKB-120','メーカー: 愛知ディスプレイ製作所 / 型番:','ＮＫＢ-120'])expect(equipmentNativeCellText(entry,{...token,text:value})).toBeNull();
++ expect(equipmentNativeCellText(entry,{...token,column:'left'})).toBeNull();
++ expect(equipmentNativeCellText(entry,{...token,sourceIndex:3})).toBeNull();
++ expect(equipmentNativeCellText(entry,{...token,bold:true})).toBeNull();
++ expect(equipmentNativeCellText({...entry,lines:[...entry.lines.slice(0,2),'メーカー: 他社 / 型番: NKB-120',...entry.lines.slice(3)]},token)).toBeNull();
++ expect(paginateEquipmentTable([without],measure,half*2+32,42,32)).toEqual(pages);
++ expect(JSON.stringify(doc)).toBe(before);
++ for(const change of [{width:1.2005},{model:'NKB-150'},{sourceUrl:'https://example.com'},{fixtureTypeId:undefined},{phase:'existing' as const},{adjustment:{kind:'custom-dimension' as const,reason:'比較'}}]){
++  const bad=equipmentScheduleEntries({...doc,fixtures:[{...f,...change}]})[0]!;
++  expect(bad.nkb120SearchableModel).toBeUndefined();expect(equipmentNativeCellText(bad,token)).toBeNull();
++ }
++ for(const changed of [{...doc,fixtureTypes:[{...type,assetModelId:undefined}]},{...doc,fixtureTypes:[{...type,width:1.201}]},{...doc,fixtureTypes:[{...type,manufacturer:'other'}]},{...doc,assets:[{...asset,byteLength:asset.byteLength+1}]},{...doc,fixtures:[f,{...f}]},{...doc,fixtures:[f,{...f,id:'child',supportFixtureId:f.id}]}]){
++  const bad=equipmentScheduleEntries(changed)[0]!;
++  expect(bad.nkb120SearchableModel).toBeUndefined();expect(equipmentNativeCellText(bad,token)).toBeNull();
++ }
++});
