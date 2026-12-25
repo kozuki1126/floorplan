@@ -1,11 +1,54 @@
 import { describe, expect, it } from 'vitest';
-import { catalogModelAvailability, Inspector, FixtureModelReferenceCard, resolveInspectorSupportFixture, fixturePoseInputValue, fixturePoseInputPatch } from './Inspector';
+import { catalogModelAvailability, Inspector, FixtureModelReferenceCard, FixtureAuthoredEnvelopeReadout, resolveInspectorSupportFixture, fixturePoseInputValue, fixturePoseInputPatch } from './Inspector';
 import { createFixtureFromPreset, findAssetPreset } from '../data/fixtureAssets';
 import { renderToStaticMarkup } from 'react-dom/server';
 import type { Fixture } from '../types';
 import { inspectFixtureModelReference } from '../lib/fixtureModelStatus';
 import { builtinAssetForPreset } from '../lib/builtinAssets';
 import { fixtureTypeFromFixture } from '../data/architecture';
+
+describe('authored projected envelope compact readout',()=>{
+  const base={xMin:5.2501,xMax:6.4502,yMin:7.4001,yMax:8.0002,centerX:5.8502,centerY:7.7001,spanX:1.2001,spanY:.6001,height:1.5,fl:{bottom:0,top:1.5,reference:'floor' as const,withinStorey:true}};
+  const read=(envelope:Parameters<typeof FixtureAuthoredEnvelopeReadout>[0]['envelope'],nominalReference=false)=>renderToStaticMarkup(<FixtureAuthoredEnvelopeReadout envelope={envelope} nominalReference={nominalReference}/>);
+  const part=(markup:string,which:'summary'|'full'|'accessible')=>which==='summary'?markup.slice(markup.indexOf('<summary'),markup.indexOf('</summary>')+10):which==='full'?markup.slice(markup.indexOf('data-role="fixture-envelope-full-readout"'),markup.indexOf('</details>')):markup.slice(markup.indexOf('data-role="fixture-envelope-accessible-readout"'));
+  it('keeps accurate mm projection, FL and uncertainty in the closed native summary, and exact original detail/accessibility text',()=>{
+    const before=JSON.stringify(base),markup=read(base);const summary=part(markup,'summary');
+    expect(markup).toMatch(/<details class="model-reference-details fixture-envelope-disclosure">/);
+    expect(markup.match(/role="status" aria-label="回転後図面外形とFL"/g)).toHaveLength(1);
+    expect(summary).toContain('回転後の図面外形（mm）');
+    expect(summary).toContain('投影 X 1200.1 × Y 600.1 mm');
+    expect(summary).toContain('FL 0 ～ 1500 mm（床置き）');
+    expect(summary).toContain('図面投影（実表面・動作範囲とは別）／施工安全未確認・詳細');
+    expect(summary).not.toContain('5250.1');expect(summary).not.toContain('中心 X');
+    for(const body of [part(markup,'full'),part(markup,'accessible')]){
+      expect(body).toContain('X 5250.1 ～ 6450.2 / 幅 1200.1');
+      expect(body).toContain('Y 7400.1 ～ 8000.2 / 奥行 600.1');
+      expect(body).toContain('中心 X 5850.2 / Y 7700.1');expect(body).toContain('FL 0 ～ 1500 mm（床置き）');
+      expect(body).toContain('平面回転後の矩形外形を図面X/Y軸へ投影。入力幅・奥行や、実表面・動作範囲と異なります。FLは有効な設置参照のみ表示。施工・安全性は未確認です。');
+    }
+    expect(markup).toContain('class="sr-only fixture-envelope-closed-accessible"');expect(JSON.stringify(base)).toBe(before);
+  });
+  it.each([['floor','床置き'],['surface','支持面'],['wall','取付壁'],['ceiling','天井パネル']] as const)('keeps exact FL reference %s and storey violation visible without opening', (reference,label)=>{
+    const markup=read({...base,fl:{bottom:.7501,top:3.0001,reference,withinStorey:false}});const summary=part(markup,'summary');
+    expect(summary).toContain(`FL 750.1 ～ 3000.1 mm（${label}）・階高超過`);
+    expect(summary).toContain('fixture-envelope-warning');
+  });
+  it('preserves negative projected coordinates and an unknown storey check without rounding to whole mm',()=>{
+    const markup=read({...base,xMin:-.1001,xMax:1.1001,spanX:1.2002,centerX:.5,fl:{bottom:0,top:1.5001,reference:'floor',withinStorey:null}});
+    expect(part(markup,'summary')).toContain('投影 X 1200.2 × Y 600.1 mm');
+    expect(part(markup,'summary')).toContain('FL 0 ～ 1500.1 mm（床置き）');
+    expect(part(markup,'summary')).not.toContain('階高超過');
+    expect(part(markup,'full')).toContain('X -100.1 ～ 1100.1 / 幅 1200.2');
+  });
+  it('does not replace an unresolved FL with a provisional height and preserves nominal-reference distinction',()=>{
+    const markup=read({...base,fl:null},true);const summary=part(markup,'summary');
+    expect(summary).toContain('回転後の公称参考外形（mm）');
+    expect(summary).toContain('FL範囲：取付・支持未確認');
+    expect(summary).toContain('fixture-envelope-warning');expect(summary).not.toContain('FL 0 ～ 1500');
+    expect(part(markup,'full')).toContain('FL範囲：取付・支持未確認');
+    expect(read(null)).toBe('<small role="status" aria-label="回転後図面外形とFL">外形未確認</small>');
+  });
+});
 
 describe('catalog model availability', () => {
   it('distinguishes the manufacturer-envelope originals from illustrative proxy presets', () => {

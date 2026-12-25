@@ -38,6 +38,43 @@ import { FixtureGeometryInspectionCard } from './FixtureGeometryInspectionCard';
 import type { GeometryReferenceAdmission } from '../lib/fixtureGeometryInspection';
 import { floorDuplicatePreviewSpan, floorDuplicatePreviewPolygons, parsePreciseFloorHeading, type FloorCoordinateTarget, type FloorPeerGapSide, type ExactFloorCenterResult } from '../lib/fixtureAutoPlacement';
 
+/** Read-only envelope presentation. All coordinates come from the existing
+ * measureFixtureAuthoredEnvelope result; never infer FL from a fallback height. */
+export function FixtureAuthoredEnvelopeReadout({envelope,nominalReference=false}:{envelope:ReturnType<typeof measureFixtureAuthoredEnvelope>;nominalReference?:boolean}) {
+  if(!envelope)return <small role="status" aria-label="回転後図面外形とFL">外形未確認</small>;
+  const mmText=(value:number)=>formatLengthInput(value,'mm');
+  const heading=nominalReference?'回転後の公称参考外形（mm）':'回転後の図面外形（mm）';
+  const x=`X ${mmText(envelope.xMin)} ～ ${mmText(envelope.xMax)} / 幅 ${mmText(envelope.spanX)}`;
+  const y=`Y ${mmText(envelope.yMin)} ～ ${mmText(envelope.yMax)} / 奥行 ${mmText(envelope.spanY)}`;
+  const center=`中心 X ${mmText(envelope.centerX)} / Y ${mmText(envelope.centerY)}`;
+  const fl=envelope.fl?`FL ${mmText(envelope.fl.bottom)} ～ ${mmText(envelope.fl.top)} mm（${{floor:'床置き',surface:'支持面',wall:'取付壁',ceiling:'天井パネル'}[envelope.fl.reference]}）${envelope.fl.withinStorey===false?'・階高超過':''}`:'FL範囲：取付・支持未確認';
+  const flWarning=!envelope.fl||envelope.fl.withinStorey===false;
+  const scope='平面回転後の矩形外形を図面X/Y軸へ投影。入力幅・奥行や、実表面・動作範囲と異なります。FLは有効な設置参照のみ表示。施工・安全性は未確認です。';
+  return <div className="fixture-envelope-readout" data-role="fixture-envelope-readout" role="status" aria-label="回転後図面外形とFL">
+    <details className="model-reference-details fixture-envelope-disclosure" onKeyDown={event=>{
+      // Keep native Enter/Space disclosure and drawer/modal Tab/Escape ownership.
+      // Escape belongs here only while this disclosure is open.
+      if(event.key==='Enter'||event.key===' '||event.code==='Space')event.stopPropagation();
+      if(event.key==='Escape'&&event.currentTarget.open){event.preventDefault();event.stopPropagation();event.currentTarget.open=false;event.currentTarget.querySelector('summary')?.focus({preventScroll:true});}
+    }}>
+      <summary data-role="fixture-envelope-details-toggle" title="X/Y端・中心座標・FLと留意事項の詳細を開閉"><span className="fixture-envelope-summary-lines">
+        <strong>{heading}</strong>
+        <span data-role="fixture-envelope-projected">投影 X {mmText(envelope.spanX)} × Y {mmText(envelope.spanY)} mm</span>
+        <span data-role="fixture-envelope-fl" className={flWarning?'fixture-envelope-warning':undefined}>{fl}</span>
+        <small className="fixture-envelope-disclosure-note">図面投影（実表面・動作範囲とは別）／施工安全未確認・詳細</small>
+      </span></summary>
+      <div className="model-reference-detail-body" data-role="fixture-envelope-full-readout">
+        <span>{x}</span><span>{y}</span><span>{center}</span><span>{fl}</span><small className="hint">{scope}</small>
+      </div>
+    </details>
+    {/* Until expanded, the exact original data and scope remain in the live
+        accessible text. When expanded the identical visible body takes over. */}
+    <div className="sr-only fixture-envelope-closed-accessible" data-role="fixture-envelope-accessible-readout">
+      <span>{x}</span><span>{y}</span><span>{center}</span><span>{fl}</span><span>{scope}</span>
+    </div>
+  </div>;
+}
+
 /** Plan-space thumbnail only. Never enters editor selection, history or exports. */
 function FloorDuplicateThumbnail({source,side,gap,count,result}:{source:Fixture;side:FloorPeerGapSide;gap:number;count:number;result:ExactFloorCenterResult}){
   const row=floorDuplicatePreviewPolygons(source,side,gap,count,result);
@@ -1248,14 +1285,7 @@ export function Inspector({
             <span>メーカー公称：荷台面 H100 mm / 取手込み全高 H150 mm</span>
             <small className="hint">取手を除く有効載置範囲を未定義のため、全高150mmを支持高さとして使いません。荷重・移動・施工条件も未認証です。</small>
           </div>}
-          {authoredEnvelope?<div className="property-fields" role="status" aria-label="回転後図面外形とFL">
-            <strong>{isMgtxNominalReference(fixture)?'回転後の公称参考外形（mm）':'回転後の図面外形（mm）'}</strong>
-            <span>X {formatLengthInput(authoredEnvelope.xMin,'mm')} ～ {formatLengthInput(authoredEnvelope.xMax,'mm')} / 幅 {formatLengthInput(authoredEnvelope.spanX,'mm')}</span>
-            <span>Y {formatLengthInput(authoredEnvelope.yMin,'mm')} ～ {formatLengthInput(authoredEnvelope.yMax,'mm')} / 奥行 {formatLengthInput(authoredEnvelope.spanY,'mm')}</span>
-            <span>中心 X {formatLengthInput(authoredEnvelope.centerX,'mm')} / Y {formatLengthInput(authoredEnvelope.centerY,'mm')}</span>
-            {authoredEnvelope.fl?<span>FL {formatLengthInput(authoredEnvelope.fl.bottom,'mm')} ～ {formatLengthInput(authoredEnvelope.fl.top,'mm')} mm（{{floor:'床置き',surface:'支持面',wall:'取付壁',ceiling:'天井パネル'}[authoredEnvelope.fl.reference]}）{authoredEnvelope.fl.withinStorey===false?'・階高超過':''}</span>:<span>FL範囲：取付・支持未確認</span>}
-            <small className="hint">平面回転後の矩形外形を図面X/Y軸へ投影。入力幅・奥行や、実表面・動作範囲と異なります。FLは有効な設置参照のみ表示。施工・安全性は未確認です。</small>
-          </div>:<small role="status" aria-label="回転後図面外形とFL">外形未確認</small>}
+          <FixtureAuthoredEnvelopeReadout key={`authored-envelope-${fixture.id}`} envelope={authoredEnvelope} nominalReference={isMgtxNominalReference(fixture)}/>
           {isMehxClosedReference(fixture)&&<details key={`mehx-reference-${fixture.id}`} className="model-reference-details mehx-mobile-only" aria-label="MEHXメーカー参考と未認証範囲" onKeyDown={event=>{
             // Local native disclosure: do not trigger window-level editor shortcuts.
             event.stopPropagation();

@@ -1,5 +1,5 @@
 import type { AssetModel, Level, Zone } from './types';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { createFixtureFromPreset, findAssetPreset } from './data/fixtureAssets';
 import type { VerifiedNativeAsset } from './lib/verifiedImportRegistry';
 import { createFixture } from './data/fixtures';
@@ -20,6 +20,7 @@ import {
   verifiedNativePlacementMismatch,
   decideBuiltinPresetAttachment,
   deriveInitialWorkspaceLayout,
+  inspectorEnvelopeOwnsDrawerEscape,
   deriveWorkspaceSplitOrientation,
   deriveThreePreviewMountPolicy,
   nextLevelSelectionOwnership,
@@ -42,6 +43,40 @@ describe('ThreePreview mount policy', () => {
   it('treats malformed export counts as no active export', () => {
     expect(deriveThreePreviewMountPolicy('plan', -1).mount).toBe(false);
     expect(deriveThreePreviewMountPolicy('plan', Number.NaN).mount).toBe(false);
+  });
+});
+
+describe('Inspector envelope Escape ownership inside the responsive drawer', () => {
+  const selector='details.fixture-envelope-disclosure[open]';
+  function nodes(openExact=true,targetInside=true,disclosureInside=true) {
+    const disclosure={} as Element;
+    const closest=vi.fn((value:string)=>openExact&&value===selector?disclosure:null);
+    const target={closest} as unknown as Element;
+    const contains=vi.fn((node:Node|null)=>(node===target&&targetInside)||(node===disclosure&&disclosureInside));
+    return {target,disclosure,closest,contains,panel:{contains}};
+  }
+  it('delegates Escape only to the exact open envelope containing the real focused target inside the right drawer',()=>{
+    const n=nodes();
+    expect(inspectorEnvelopeOwnsDrawerEscape('right','Escape',n.panel,n.target)).toBe(true);
+    expect(n.closest).toHaveBeenCalledTimes(1);
+    expect(n.closest).toHaveBeenCalledWith(selector);
+    expect(n.contains.mock.calls.map(row=>row[0])).toEqual([n.target,n.disclosure]);
+  });
+  it('does not delegate Tab or left drawer Escape, even for an open envelope',()=>{
+    const n=nodes();
+    expect(inspectorEnvelopeOwnsDrawerEscape('right','Tab',n.panel,n.target)).toBe(false);
+    expect(inspectorEnvelopeOwnsDrawerEscape('left','Escape',n.panel,n.target)).toBe(false);
+    expect(n.closest).not.toHaveBeenCalled();
+    expect(n.contains).not.toHaveBeenCalled();
+  });
+  it.each([[false,true,true],[true,false,true],[true,true,false]] as const)('retains normal drawer Escape when exact open=%s, target inside=%s, disclosure inside=%s',(openExact,targetInside,disclosureInside)=>{
+    const n=nodes(openExact,targetInside,disclosureInside);
+    expect(inspectorEnvelopeOwnsDrawerEscape('right','Escape',n.panel,n.target)).toBe(false);
+  });
+  it('retains normal drawer Escape without an Element event target',()=>{
+    const n=nodes();
+    expect(inspectorEnvelopeOwnsDrawerEscape('right','Escape',n.panel,null)).toBe(false);
+    expect(n.contains).not.toHaveBeenCalled();
   });
 });
 

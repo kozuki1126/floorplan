@@ -366,6 +366,20 @@ export function deriveThreePreviewMountPolicy(viewMode: ViewMode, pendingExports
   });
 }
 
+/** An open Inspector envelope disclosure owns Escape only for the real
+ * event target within the active right drawer. Never delegate other details,
+ * closed disclosures, the left drawer or the existing Tab focus trap. */
+export function inspectorEnvelopeOwnsDrawerEscape(
+  drawer: 'left' | 'right',
+  key: string,
+  panel: Pick<Element, 'contains'>,
+  target: Element | null,
+): boolean {
+  if (drawer !== 'right' || key !== 'Escape' || !target || !panel.contains(target)) return false;
+  const disclosure = target.closest('details.fixture-envelope-disclosure[open]');
+  return disclosure !== null && panel.contains(disclosure);
+}
+
 export type InitialWorkspaceLayout = Readonly<{
   viewMode: ViewMode;
   leftPanelOpen: boolean;
@@ -958,6 +972,9 @@ export default function App() {
         const target=event.target;
         if(target instanceof HTMLInputElement&&target.matches('[data-catalog-search]')&&panel.contains(target)
           &&(target.value!==''||event.isComposing||event.keyCode===229))return;
+        // The exact opened Inspector disclosure handles its own Escape on the
+        // local React handler; do not let this window capture close its drawer.
+        if(inspectorEnvelopeOwnsDrawerEscape(activeDrawer,event.key,panel,target instanceof Element ? target : null))return;
         event.preventDefault();
         event.stopImmediatePropagation();
         closeDrawer(activeDrawer);

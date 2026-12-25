@@ -135,3 +135,40 @@
   font-size: 11px;
   line-height: 1.4;
 }
+
+/* Read-only authored-envelope disclosure. Do not change adjacent precision
+   duplication fields, registration warnings or shared disclosure styles. */
+.inspector .fixture-envelope-readout .fixture-envelope-disclosure > summary {
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 5px 8px;
+  align-items: center;
+}
+.inspector .fixture-envelope-summary-lines {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.inspector .fixture-envelope-summary-lines > strong {
+  color: var(--accent-strong);
+  font-weight: 650;
+}
+.inspector .fixture-envelope-summary-lines .fixture-envelope-warning {
+  color: var(--warn);
+  font-weight: 650;
+}
+.inspector .fixture-envelope-disclosure-note {
+  color: var(--text-dim);
+  font-size: 11px;
+  line-height: 1.35;
+}
+/* The full original text is exposed once, even before visual expansion. */
+.inspector .fixture-envelope-disclosure[open] + .fixture-envelope-closed-accessible {
+  display: none !important;
+}

@@ -3592,6 +3592,25 @@ button.text-danger:disabled {
     width: min(88vw, 320px);
     box-shadow: -16px 0 44px rgba(0, 0, 0, 0.45);
   }
+
+  /* The modal right drawer is not a scroll owner. The tab body alone
+     scrolls so a selected fixture cannot shift the navigation under
+     the sticky close control (320px actual regression). */
+  .right-panel[role="dialog"] {
+    overflow: clip;
+  }
+
+  .right-panel[role="dialog"] > .tab-body {
+    flex: 1 1 0%;
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  /* Keep the closed disclosure's screen-reader-only absolute content
+     within its local geometry rather than the positioned outer drawer. */
+  .right-panel[role="dialog"] .fixture-envelope-readout {
+    position: relative;
+  }
 }
 
 @media (max-width: 680px) {
