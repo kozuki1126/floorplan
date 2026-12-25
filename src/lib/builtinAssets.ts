@@ -36,6 +36,8 @@ import rt150NearUrl from '../assets/builtin/hoshizaki-rt150mncj-handle626-v0.1.1
 import rt150FarUrl from '../assets/builtin/hoshizaki-rt150mncj-handle626-v0.1.1-far.glb?inline';
 import checkoutFlatNearUrl from '../assets/builtin/storeexpress-61-838-6-1-black-flat-open-h910-reference-v0.1.2-near.glb?inline';
 import checkoutFlatFarUrl from '../assets/builtin/storeexpress-61-838-6-1-black-flat-open-h910-reference-v0.1.2-far.glb?inline';
+import checkoutSmalltopNearUrl from '../assets/builtin/storeexpress-61-830-18-1-white-smalltop-open-h1100-v0.1.0-near.glb?inline';
+import checkoutSmalltopFarUrl from '../assets/builtin/storeexpress-61-830-18-1-white-smalltop-open-h1100-v0.1.0-far.glb?inline';
 import mgf18kNearUrl from '../assets/builtin/maruzen-mgf18k-bg-chimney1015-v0.1.2-near.glb?inline';
 import mgf18kFarUrl from '../assets/builtin/maruzen-mgf18k-bg-chimney1015-v0.1.2-far.glb?inline';
 import as25cNearUrl from '../assets/builtin/aicohsha-as25c-closed-v0.1.2-near.glb?inline';
@@ -265,6 +267,8 @@ const records=Object.freeze([
   record('hoshizaki-rt150mncj-handle626','far','RT-150MNCJ（組込・閉状態D626参考）',rt150FarUrl,'0.1.1'),
   record('storeexpress-61-838-6-1-black-flat-open-h910-reference','near','61-838-6-1（組込・H910図示参考／公称H900）',checkoutFlatNearUrl,'0.1.2'),
   record('storeexpress-61-838-6-1-black-flat-open-h910-reference','far','61-838-6-1（組込・H910図示参考／公称H900）',checkoutFlatFarUrl,'0.1.2'),
+  record('storeexpress-61-830-18-1-white-smalltop-open-h1100','near','61-830-18-1（組込・白小天板付H1100静止参考）',checkoutSmalltopNearUrl,'0.1.0'),
+  record('storeexpress-61-830-18-1-white-smalltop-open-h1100','far','61-830-18-1（組込・白開口・小天板軽量参考）',checkoutSmalltopFarUrl,'0.1.0'),
   record('maruzen-mgf18k-bg-chimney1015','near','MGF-18K（組込・BG煙突込H1015空槽参考）',mgf18kNearUrl,'0.1.2'),
   record('maruzen-mgf18k-bg-chimney1015','far','MGF-18K（組込・閉操作カバー空槽軽量参考）',mgf18kFarUrl,'0.1.2'),
   record('aicohsha-as25c-closed','near','AS25C（組込・閉ガード空ボウル参考）',as25cNearUrl,'0.1.2'),

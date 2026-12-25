@@ -1380,6 +1380,14 @@ export const FIXTURE_ASSET_PRESETS: FixtureAssetPreset[] = [
     sourceNote: 'メーカー掲載サイズ W900〜W1800×H900×D450/D600 のW900 D450プロキシ',
   },
   {
+    id: 'storeexpress-61-830-18-1-white-smalltop-open-h1100', category: 'display',
+    label: '61-830-18-1 木製レジカウンター 白（小天板・開口収納・閉引出し）',
+    manufacturer: 'ストア・エキスプレス', model: '61-830-18-1', kind: 'counter',
+    widthMm: 1200, depthMm: 600, heightMm: 1100, color: '#e6e4df',
+    sourceUrl: 'https://www.store-express.com/shop/g/g61-830-18-1/',
+    sourceNote: '公式SKU寸法・写真・組立説明書参照。外形1200×600×1100mm、スタッフ主天板FL900、小天板FL1100・D200・T30、下空間H170、収納開口1156×579×648。2閉引出し・右鍵、追加棚/仕切なし、部品形状は独自静止近似。主天板/小天板とも載置支持対象外。荷重・鍵・配線・組立・施工未認証。',
+  },
+  {
     id: 'storeexpress-61-838-6-1-black-flat-open-h910-reference', category: 'display',
     label: '61-838-6-1 木製レジカウンター 黒（開口収納・閉引出し・参考H910）',
     manufacturer: 'ストア・エキスプレス', model: '61-838-6-1', kind: 'counter',
@@ -1772,6 +1780,7 @@ const ASSET_RENDER_PROFILES: Record<string, AssetRenderProfile> = {
   'chiyoda-epd0945c-m-closed': { shapeKey: 'frameless-glass-counter-closed', placementMode: 'floor' },
   'chiyoda-esplendor-900-450': { shapeKey: 'shelf-glass', placementMode: 'floor' },
   'storeexpress-61-809-53-2-white': { shapeKey: 'cabinet-solid', placementMode: 'floor' },
+  'storeexpress-61-830-18-1-white-smalltop-open-h1100': { shapeKey: 'checkout-smalltop-open-reference', placementMode: 'floor' },
   'storeexpress-61-838-6-1-black-flat-open-h910-reference': { shapeKey: 'checkout-flat-open-storage-reference', placementMode: 'floor' },
   'storeexpress-lateral-showcase-90-180': { shapeKey: 'lateral-glass-showcase-closed', placementMode: 'floor' },
   'ikea-sandsberg-09420394-black': { shapeKey: 'table-light', placementMode: 'floor' },

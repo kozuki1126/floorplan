@@ -1,0 +1,412 @@
+{
+  "schemaVersion": 1,
+  "backlogId": "BL-005",
+  "candidateId": "storeexpress-61-830-18-1-white-smalltop-open-h1100",
+  "status": "integrated-development-scoped",
+  "manufacturer": "ストア・エキスプレス（店研創意）",
+  "model": "61-830-18-1",
+  "exactVariant": "W120cm ホワイト 小天板 オープンタイプ(1)",
+  "checkedDate": "2026-12-25",
+  "dimensionsMm": {
+    "width": 1200,
+    "depth": 600,
+    "height": 1100
+  },
+  "source": {
+    "officialProductUrl": "https://www.store-express.com/shop/g/g61-830-18-1/",
+    "exactStaffPhoto": "https://www.store-express.com/img/goods/L/61-830-18-1_0.jpg",
+    "familyCustomerPhoto": "https://www.store-express.com/img/goods/D1/61-830-18_d1_web.jpg",
+    "exactOpenFrontReferenceDrawing": "https://www.store-express.com/img/goods/D3/61-830-18_d3.jpg",
+    "familyDetailsPhoto": "https://www.store-express.com/img/goods/D2/61-830-18_d2.jpg",
+    "familyTypeComparison": "https://www.store-express.com/img/goods/D8/checkout-counter-img-1-2025vol41.jpg",
+    "whiteFinishReference": "https://www.store-express.com/img/goods/D9/color_WH.jpg",
+    "manufacturerAssemblyManualDistributorMirror": "https://aimg.as-1.co.jp/c/54/0127/91/54012787manual.pdf",
+    "manualTitle": "レジカウンター 小天板タイプ W120cm 組立説明書",
+    "manualRevision": "250604-KS-E42 Sheet A/B/C",
+    "manualPagesInspected": [
+      1,
+      2,
+      3
+    ],
+    "distributorExactSKU": "https://axel.as-1.co.jp/asone/d/54-0127-91/",
+    "catalogReference": "総合カタログVol.42 (2026.7–2027.6), p226, exact SKU official product page states listing",
+    "catalogUrl": "https://www.store-express.com/dpm/VOL42/book/index.html",
+    "catalogPageStatus": "listing verified from official exact SKU; JS viewer page not directly read; do not represent catalogue page as independently inspected",
+    "sourceScope": "Exact SKU staff photograph and (1) open reference front drawing, same white family customer photograph, manufacturer assembly manual all three pages. Differently colored/split family detail used only for feature understanding, never as open SKU shelf geometry. No photos/diagrams copied into model."
+  },
+  "publishedFacts": {
+    "nominalEnvelopeMm": [
+      1200,
+      600,
+      1100
+    ],
+    "staffMainTopHeightMm": 900,
+    "clearHeightBetweenMainTopAndSmallTopUndersideMm": 170,
+    "smallTopDepthMm": 200,
+    "topThicknessMm": 30,
+    "optionalAdjustableShelfThicknessMm": 20,
+    "openStorageInteriorMm": [
+      1156,
+      579,
+      648
+    ],
+    "eachDrawerInteriorMm": [
+      518,
+      388,
+      77
+    ],
+    "plinthMm": [
+      1194,
+      559,
+      70
+    ],
+    "massKg": 46,
+    "manufacturerLoadReferenceKg": {
+      "mainTop": 60,
+      "smallTop": 10
+    },
+    "adjustableShelfRows": 9,
+    "adjustableShelfPitchMm": 60,
+    "drawers": {
+      "count": 2,
+      "keyedRight": 1,
+      "unkeyedLeft": 1,
+      "closedStaticPose": true
+    },
+    "adjustableShelvesIncludedOpen": 0,
+    "lowerDividersIncludedOpen": 0,
+    "bottomGrommet": true,
+    "adjusters": true,
+    "separateCustomerBagShelf": "optional separate SKU; not mounted",
+    "topMaterial": "melamine laminate",
+    "panelMaterial": "wood with coated paper",
+    "whiteColorApproximationSource": {
+      "impregnatedPaper": "AICA H-5414",
+      "melamine": "IBIKEN B-1981S/B-1981U",
+      "note": "approximate colors from manufacturer photo; not measured PBR"
+    },
+    "manufacturerPriceReferenceJPYExTax": 93000,
+    "manufacturerPriceStatus": "observed 2026-12-25 on exact SKU; tax/shipping/date variation, not entered unit cost or quote"
+  },
+  "dimensionalDerivations": [
+    {
+      "fact": "Upper small top underside FL1070",
+      "basis": "staff worktop FL900 + documented clear H170"
+    },
+    {
+      "fact": "Upper small top thickness30",
+      "basis": "nominal overall H1100 − derived underside FL1070; consistent with text top T30, not independently dimensioned upper board"
+    },
+    {
+      "fact": "Side nominal inferred22 mm each",
+      "basis": "outer W1200−interior W1156=44; symmetry from staff photo; exact side board thickness not explicitly annotated"
+    },
+    {
+      "fact": "Rear depth consumption inferred21",
+      "basis": "outer D600−storage D579=21 if staff opening and body edges align; local setback and actual panel thickness not independently measured"
+    },
+    {
+      "fact": "Nominal projection small top and staff working main top height distinct",
+      "basis": "D200 small top, H900/H1100, no general support-plane inference; exposed staff depth roughly400 if rear top flush, not a source-confirmed loading footprint"
+    }
+  ],
+  "proposedIndependentGeometry": {
+    "coordinates": {
+      "unit": "meter",
+      "blenderUp": "+Z",
+      "blenderFront": "-Y (staff open/closed-drawer face)",
+      "gltfUp": "+Y",
+      "gltfFront": "+Z",
+      "anchor": "centered floor plan rectangle",
+      "customerSide": "rear +Y in Blender; solid rear panel and elevated small top",
+      "staffSide": "front -Y in Blender; lowered main top, drawers and open storage"
+    },
+    "exactEnvelopeMm": {
+      "x": [
+        -600,
+        600
+      ],
+      "y": [
+        -300,
+        300
+      ],
+      "z": [
+        0,
+        1100
+      ]
+    },
+    "sourceBackedHeightsMm": {
+      "mainTop": 900,
+      "smallTop": 1100,
+      "smallTopUndersideDerived": 1070,
+      "mainTopT": 30
+    },
+    "proposedIntervalsMm": {
+      "smallTopY": [
+        100,
+        300
+      ],
+      "smallTopZ": [
+        1070,
+        1100
+      ],
+      "staffTopZ": [
+        870,
+        900
+      ],
+      "sideInnerX": [
+        -578,
+        578
+      ],
+      "openStorageY": [
+        -300,
+        279
+      ],
+      "lowerClearOpeningZ": [
+        90,
+        738
+      ],
+      "plinthZ": [
+        0,
+        70
+      ]
+    },
+    "estimatedOnly": [
+      "Small top full width and rear-flush depth placement, main top D579/W1156, side panel exact thickness/upper corner radius, customer rear panel profile and board thickness inferred from opening.",
+      "Plinth center/inset and base plate thickness/height. Lower clear opening FL90..738 independent reading of front reference proportions and H648 constraint, not exact manufacturer FL dimensions.",
+      "Shelf-mouth piece thickness and drawer fronts ~112mm high, gap/lock details, drawer interiors omitted because closed pose.",
+      "Adjuster count/positions/projection and recess approximate. Source overall H1100 used, no undocumented feet projection added or adjustment range claimed.",
+      "Two illustrated bottom grommet locations approximate static dark caps, source confirms grommet accessory; no true cable passage without exact dimensions.",
+      "Rear cable slit and shelf holes exact z-offset/diameter not measured: if depicted, dark surface marks only; no through holes or cable function. Pitch60/9 rows sourced."
+    ],
+    "exclusions": [
+      "No movable shelves or lower divider in open SKU; no split-type shelf arrangement, no POS, card reader, display prop, cable, hand-bag shelf, optional front shelf or keys in model.",
+      "No drawer opening/moving hardware, locking, shelf load simulation, assembly verification, floor anchoring or actual support certification."
+    ]
+  },
+  "placementAndSupport": {
+    "placementMode": "floor-explicit only",
+    "topSupport": "not admitted for either surface; published load specs not software support authorization",
+    "mainAndSmallTopSeparation": "H900 staff, H1100 customer; never infer uniform top support from outer bbox H1100",
+    "sourceSpecificIdentity": [
+      "manufacturer exact",
+      "model 61-830-18-1",
+      "white open shape",
+      "W1200/D600/H1100 exact",
+      "explicit floor, no host/support/adjustment, non-demolish, finite values"
+    ],
+    "changedGeometry": "generic authored envelope fallback; no scaling of verified native",
+    "doNotMigrateLegacy": true
+  },
+  "comparisonBL006": {
+    "existingId": "storeexpress-61-838-6-1-black-flat-open-h910-reference",
+    "manufacturerNominalMm": [
+      1200,
+      600,
+      900
+    ],
+    "registeredMm": [
+      1200,
+      600,
+      910
+    ],
+    "scope": "black flat top, 910 reference conflicts with 900 nominal; do not reuse or scale",
+    "BL005Difference": "white, elevated customer small top, staff worktop H900 and total nominal H1100; open storage W1156,D579,H648 instead of BL006 W1155,D577,H647; drawer interiors 518/388/77 vs 505/375/77; plinth D559 vs556; manufacturer part-specific source dimensions",
+    "policy": "preserve BL006 existing and avoid cross-SKU asset/support metadata"
+  },
+  "acceptance": {
+    "sourceAdmission": "sufficient official exact front/photo/manual geometry for independent static planning proxy, not exact manufacturer CAD",
+    "lodBudgets": {
+      "nearTriangles": 12000,
+      "midTriangles": 3000,
+      "farTriangles": 500,
+      "maxMaterials": 5,
+      "maxDraws": 5,
+      "maxBytes": 1048576,
+      "envelopeToleranceMm": 0.05
+    },
+    "checks": [
+      "independent raw GLB bounds 1200×600×1100 exact each LOD; FL0 contact; finite nondegenerate triangles; no axis coplanar overlapping surfaces",
+      "two distinct real upward top surfaces in Near/Mid: z900 and z1100 with source-based D200 upper; lower staff access separated from rear elevated face",
+      "open lower cavity true, W1156/D579/H648, test free rays near middle left-right and no lower partition/shelves",
+      "two closed drawers only; right lock only; validate front/staff vs customer solid face; no optional accessories, color reference white",
+      "Far preserves visible step, open lower aperture and two levels without false supports; no over-budget",
+      "actual studio review staff/customer/top/side; native app strict SHA registration, wrong SKU, adjustment, H900/H910/1100 variants independent; A3/CSV/DXF source dimensions and estimates separated, actual screenshots+export receipts"
+    ]
+  },
+  "actualGeometryVerification": {
+    "status": "PASS",
+    "results": [
+      {
+        "lod": "near",
+        "bytes": 85952,
+        "sha256": "aa53d4ee19006db63b0d1ab9a1fcb8885e37ad247847f936833ec7d4a878e7f2",
+        "triangles": 1832,
+        "draws": 5,
+        "boundsMm": [
+          [
+            -600.0000238418579,
+            -300.00001192092896,
+            0.0
+          ],
+          [
+            600.0000238418579,
+            300.00001192092896,
+            1100.000023841858
+          ]
+        ],
+        "normalMinCosine": 0.999999999701986,
+        "maxAxisCoplanarOverlapMm2": 0,
+        "mainTopRaysMm": [
+          899.9999761581421,
+          899.9999761581421,
+          899.9999761581421
+        ],
+        "smallTopRaysMm": [
+          1100.000023841858,
+          1100.000023841858,
+          1100.000023841858
+        ],
+        "smallTopUndersideMm": 1070.0000524520874,
+        "smallTopDepthMm": 200.00001043081284,
+        "staffTopThicknessMm": 29.999995231628418,
+        "openStorageMm": [
+          1156.000018119812,
+          579,
+          647.9999721050262
+        ],
+        "openDepthRayCount": 9,
+        "customerSolidRayCount": 6,
+        "closedDrawerRayCount": 2,
+        "rightLockOnly": true,
+        "footContactCount": 4,
+        "staticGrommets": 2,
+        "shelfPitchMarkers": 36
+      },
+      {
+        "lod": "mid",
+        "bytes": 55372,
+        "sha256": "2020f9ccf944ff28d2f92765d637d41b725e2c37b6639ac918c1c99194ade122",
+        "triangles": 1104,
+        "draws": 5,
+        "boundsMm": [
+          [
+            -600.0000238418579,
+            -300.00001192092896,
+            0.0
+          ],
+          [
+            600.0000238418579,
+            300.00001192092896,
+            1100.000023841858
+          ]
+        ],
+        "normalMinCosine": 0.999999995064659,
+        "maxAxisCoplanarOverlapMm2": 0,
+        "mainTopRaysMm": [
+          899.9999761581421,
+          899.9999761581421,
+          899.9999761581421
+        ],
+        "smallTopRaysMm": [
+          1100.000023841858,
+          1100.000023841858,
+          1100.000023841858
+        ],
+        "smallTopUndersideMm": 1070.0000524520874,
+        "smallTopDepthMm": 200.00001043081284,
+        "staffTopThicknessMm": 29.999995231628418,
+        "openStorageMm": [
+          1156.000018119812,
+          579,
+          647.9999721050262
+        ],
+        "openDepthRayCount": 9,
+        "customerSolidRayCount": 6,
+        "closedDrawerRayCount": 2,
+        "rightLockOnly": true,
+        "footContactCount": 4,
+        "staticGrommets": 2,
+        "shelfPitchMarkers": 36
+      },
+      {
+        "lod": "far",
+        "bytes": 24744,
+        "sha256": "0d85e0dea86b59bfcfd596928b7331b99d6ac20b9f6b44c5d2177d99f1f83b7a",
+        "triangles": 416,
+        "draws": 5,
+        "boundsMm": [
+          [
+            -600.0000238418579,
+            -300.00001192092896,
+            0.0
+          ],
+          [
+            600.0000238418579,
+            300.00001192092896,
+            1100.000023841858
+          ]
+        ],
+        "normalMinCosine": 0.9999999998301221,
+        "maxAxisCoplanarOverlapMm2": 0,
+        "mainTopRaysMm": [
+          899.9999761581421,
+          899.9999761581421,
+          899.9999761581421
+        ],
+        "smallTopRaysMm": [
+          1100.000023841858,
+          1100.000023841858,
+          1100.000023841858
+        ],
+        "smallTopUndersideMm": 1070.0000524520874,
+        "smallTopDepthMm": 200.00001043081284,
+        "staffTopThicknessMm": 29.999995231628418,
+        "openStorageMm": [
+          1156.000018119812,
+          579,
+          647.9999721050262
+        ],
+        "openDepthRayCount": 9,
+        "customerSolidRayCount": 6,
+        "closedDrawerRayCount": 2,
+        "rightLockOnly": true,
+        "footContactCount": 4,
+        "staticGrommets": 2,
+        "shelfPitchMarkers": 0
+      }
+    ],
+    "limitations": "Static geometry only. Main/upper top geometry, opening FL, seam, lock, marks, grommets, adjusters independent estimates unless separately documented. No support, loading, safety, assembly, wiring, adjustment range, clearance or installation certification."
+  },
+  "visualReview": "Actual white laminate staff/customer/top 4 views, simple finish, drawer seams subtle. Support and installed conditions unverified. Two planes visibly distinct. No vendor photo/CAD copied.",
+  "assetId": "storeexpress-61-830-18-1-white-smalltop-open-h1100",
+  "catalogContract": {
+    "presetId": "storeexpress-61-830-18-1-white-smalltop-open-h1100",
+    "kind": "counter",
+    "category": "display",
+    "shapeKey": "checkout-smalltop-open-reference",
+    "placementMode": "floor",
+    "supportSurface": false,
+    "exactModeledDimensionsMm": [
+      1200,
+      600,
+      1100
+    ]
+  },
+  "sourceArchive": "assets/pilots/BL005-61-830-18-1-v0.1.0-candidate.zip",
+  "revision": "0.1.0",
+  "appEvidence": {
+    "actual": "evidence/aaa-20261225-1305/bl005-integration-actual.zip",
+    "scope": "17 fixture apparel real sample, native11/11 and Target Far (6 rack budget proxies), near native GLB exact1832tri/5draw with two surfaces and true storage opening; front guard blocked retains prior view. A3 DXF CSV and JSON exact. No support for either top."
+  },
+  "lodTriangles": {
+    "near": 1832,
+    "mid": 1104,
+    "far": 416
+  },
+  "lodSha256": {
+    "near": "aa53d4ee19006db63b0d1ab9a1fcb8885e37ad247847f936833ec7d4a878e7f2",
+    "mid": "2020f9ccf944ff28d2f92765d637d41b725e2c37b6639ac918c1c99194ade122",
+    "far": "0d85e0dea86b59bfcfd596928b7331b99d6ac20b9f6b44c5d2177d99f1f83b7a"
+  }
+}

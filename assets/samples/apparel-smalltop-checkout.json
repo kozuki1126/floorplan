@@ -1,0 +1,511 @@
+{
+  "id": "apparel-smalltop-checkout",
+  "title": "アパレル・小天板レジ原寸配置検証案",
+  "storeType": "apparel",
+  "footprintMm": [
+    10000,
+    12000
+  ],
+  "ceilingHeightMm": 2800,
+  "entryMm": [
+    3700,
+    12000,
+    2600
+  ],
+  "notes": [
+    "合成検証用。実店舗・実地計測ではない。",
+    "予約寸法は設計上の仮定。製品公称寸法と別。",
+    "通路目標は図上の参考値。施工、水道、電気、換気、避難、衛生、アクセシビリティ未認証。",
+    "既存アパレル16設備・6ゾーン・2図上動線を維持。会計カウンター予約1800×600のうちBL005の原寸W1200×D600×H1100をX4200/Y500/回転0で1台だけ配置。残余600×600はBL007独立未解決。BL006別型番・POS自動載置なし。",
+    "スタッフ側正面は計画上−Y、客側＋Y。図上スタッフ側500mm・客側900mmのゾーン境界までの寸法、既存対象動線Y3000まで1900mmであり、作業・アクセシビリティ・機器占有・施工仕様の保証ではない。元予約深600に対し奥行余り0。",
+    "スタッフ天板H900、客小天板H1100/D200/T30、下空170、下部開口1156×579×648、閉引出2右鍵、可動棚0。開閉・支持・POS互換・荷重・施工未認証。"
+  ],
+  "fixtures": [
+    {
+      "key": "stock",
+      "presetId": "okamura-63y6am-za75",
+      "nominalMm": [
+        1200.0,
+        450.0,
+        2100.0
+      ],
+      "rectMm": [
+        250,
+        250,
+        1200.0,
+        450.0
+      ],
+      "xMm": 250.0,
+      "yMm": 250.0,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "kallax",
+      "presetId": "ikea-kallax-20351884-white-upright",
+      "nominalMm": [
+        765.0,
+        390.0,
+        1465.0
+      ],
+      "rectMm": [
+        1600,
+        250,
+        765.0,
+        390.0
+      ],
+      "xMm": 1600.0,
+      "yMm": 250.0,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "fit1",
+      "presetId": "storeexpress-61-427-34-1-white-curtainless",
+      "nominalMm": [
+        870.0,
+        900.0,
+        2100.0
+      ],
+      "rectMm": [
+        7500,
+        250,
+        870.0,
+        900.0
+      ],
+      "xMm": 7500.0,
+      "yMm": 250.0,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "fit2",
+      "presetId": "storeexpress-61-427-34-1-white-curtainless",
+      "nominalMm": [
+        870.0,
+        900.0,
+        2100.0
+      ],
+      "rectMm": [
+        8500,
+        250,
+        870.0,
+        900.0
+      ],
+      "xMm": 8500.0,
+      "yMm": 250.0,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "mirror",
+      "presetId": "storeexpress-61-139-7-1-shoe-mirror-stool",
+      "nominalMm": [
+        760.0,
+        355.0,
+        400.0
+      ],
+      "rectMm": [
+        8500,
+        2500,
+        760.0,
+        355.0
+      ],
+      "xMm": 8500.0,
+      "yMm": 2500.0,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "showcase",
+      "presetId": "storeexpress-lateral-showcase-90-180",
+      "nominalMm": [
+        954.0,
+        419.0,
+        1800.0
+      ],
+      "rectMm": [
+        400,
+        10100,
+        954.0,
+        419.0
+      ],
+      "xMm": 400.0,
+      "yMm": 10100.0,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "sign",
+      "presetId": "first-comabo-cm691-yellow-open",
+      "nominalMm": [
+        330.0,
+        380.0,
+        887.0
+      ],
+      "rectMm": [
+        9200,
+        10500,
+        330.0,
+        380.0
+      ],
+      "xMm": 9200.0,
+      "yMm": 10500.0,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "rack0-0",
+      "presetId": "storeexpress-61-818-91-2-black-min1160",
+      "nominalMm": [
+        1250.0,
+        470.0,
+        1160.0
+      ],
+      "rectMm": [
+        1800,
+        3300,
+        1250.0,
+        470.0
+      ],
+      "xMm": 1800.0,
+      "yMm": 3300.0,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "rack0-1",
+      "presetId": "storeexpress-61-818-91-2-black-min1160",
+      "nominalMm": [
+        1250.0,
+        470.0,
+        1160.0
+      ],
+      "rectMm": [
+        1800,
+        5950,
+        1250.0,
+        470.0
+      ],
+      "xMm": 1800.0,
+      "yMm": 5950.0,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "rack0-2",
+      "presetId": "storeexpress-61-818-91-2-black-min1160",
+      "nominalMm": [
+        1250.0,
+        470.0,
+        1160.0
+      ],
+      "rectMm": [
+        1800,
+        8650,
+        1250.0,
+        470.0
+      ],
+      "xMm": 1800.0,
+      "yMm": 8650.0,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "rack1-0",
+      "presetId": "storeexpress-61-818-91-2-black-min1160",
+      "nominalMm": [
+        1250.0,
+        470.0,
+        1160.0
+      ],
+      "rectMm": [
+        4650,
+        3300,
+        1250.0,
+        470.0
+      ],
+      "xMm": 4650.0,
+      "yMm": 3300.0,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "rack1-1",
+      "presetId": "storeexpress-61-818-91-2-black-min1160",
+      "nominalMm": [
+        1250.0,
+        470.0,
+        1160.0
+      ],
+      "rectMm": [
+        4650,
+        5950,
+        1250.0,
+        470.0
+      ],
+      "xMm": 4650.0,
+      "yMm": 5950.0,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "rack1-2",
+      "presetId": "storeexpress-61-818-91-2-black-min1160",
+      "nominalMm": [
+        1250.0,
+        470.0,
+        1160.0
+      ],
+      "rectMm": [
+        4650,
+        8650,
+        1250.0,
+        470.0
+      ],
+      "xMm": 4650.0,
+      "yMm": 8650.0,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "rack2-0",
+      "presetId": "storeexpress-61-818-91-2-black-min1160",
+      "nominalMm": [
+        1250.0,
+        470.0,
+        1160.0
+      ],
+      "rectMm": [
+        7500,
+        3300,
+        1250.0,
+        470.0
+      ],
+      "xMm": 7500.0,
+      "yMm": 3300.0,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "rack2-1",
+      "presetId": "storeexpress-61-818-91-2-black-min1160",
+      "nominalMm": [
+        1250.0,
+        470.0,
+        1160.0
+      ],
+      "rectMm": [
+        7500,
+        5950,
+        1250.0,
+        470.0
+      ],
+      "xMm": 7500.0,
+      "yMm": 5950.0,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "rack2-2",
+      "presetId": "storeexpress-61-818-91-2-black-min1160",
+      "nominalMm": [
+        1250.0,
+        470.0,
+        1160.0
+      ],
+      "rectMm": [
+        7500,
+        8650,
+        1250.0,
+        470.0
+      ],
+      "xMm": 7500.0,
+      "yMm": 8650.0,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "smalltop-checkout",
+      "presetId": "storeexpress-61-830-18-1-white-smalltop-open-h1100",
+      "nominalMm": [
+        1200,
+        600,
+        1100
+      ],
+      "rectMm": [
+        4200,
+        500,
+        1200,
+        600
+      ],
+      "xMm": 4200,
+      "yMm": 500,
+      "rotationDeg": 0,
+      "modelState": "P0-fixed-open-storage-closed-drawers-reference",
+      "placement": "floor"
+    }
+  ],
+  "gaps": [
+    {
+      "key": "cash",
+      "label": "会計カウンター残余／BL007別要件",
+      "priority": "P0",
+      "reason": "BL005参考配置済。BL007独立の製品適合・占有、施工・荷重条件は未確認。残余不足なら別候補必要。",
+      "sizeBasis": "元仮予約1800×600の原寸配置後残余600×600（製品寸法ではない）",
+      "placementState": "unplaced",
+      "backlogIds": [
+        "BL-007"
+      ],
+      "requiredRectMm": [
+        5400,
+        500,
+        600,
+        600
+      ]
+    },
+    {
+      "key": "security",
+      "label": "防犯ゲート",
+      "priority": "P1",
+      "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+      "sizeBasis": "設計仮予約寸法（製品寸法ではない）",
+      "placementState": "unplaced",
+      "backlogIds": [
+        "BL-041"
+      ],
+      "requiredRectMm": [
+        650,
+        11200,
+        400,
+        600
+      ]
+    },
+    {
+      "key": "curtain",
+      "label": "試着カーテン",
+      "priority": "P1",
+      "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+      "sizeBasis": "設計仮予約寸法（製品寸法ではない）",
+      "placementState": "unplaced",
+      "backlogIds": [
+        "BL-042"
+      ]
+    },
+    {
+      "key": "garment",
+      "label": "衣類占有量・ラック幅展開",
+      "priority": "P1",
+      "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+      "sizeBasis": "設計仮予約寸法（製品寸法ではない）",
+      "placementState": "unplaced",
+      "backlogIds": [
+        "BL-043"
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "key": "route1",
+      "label": "設計動線1",
+      "rectMm": [
+        3200,
+        3000,
+        1350,
+        6600
+      ],
+      "designMinMm": 1350,
+      "source": "設計仮定、対象区間のみ"
+    },
+    {
+      "key": "route2",
+      "label": "設計動線2",
+      "rectMm": [
+        6050,
+        3000,
+        1350,
+        6600
+      ],
+      "designMinMm": 1350,
+      "source": "設計仮定、対象区間のみ"
+    }
+  ],
+  "zones": [
+    {
+      "key": "z1",
+      "kind": "storage",
+      "rectMm": [
+        0,
+        0,
+        3200,
+        2500
+      ]
+    },
+    {
+      "key": "z2",
+      "kind": "fitting",
+      "rectMm": [
+        7300,
+        0,
+        2700,
+        2400
+      ]
+    },
+    {
+      "key": "z3",
+      "kind": "checkout",
+      "rectMm": [
+        4000,
+        0,
+        2200,
+        2000
+      ]
+    },
+    {
+      "key": "z4",
+      "kind": "sales",
+      "rectMm": [
+        0,
+        2800,
+        10000,
+        6800
+      ]
+    },
+    {
+      "key": "z5",
+      "kind": "display",
+      "rectMm": [
+        0,
+        9850,
+        2600,
+        1750
+      ]
+    },
+    {
+      "key": "z6",
+      "kind": "entrance",
+      "rectMm": [
+        3600,
+        11000,
+        2800,
+        1000
+      ]
+    }
+  ]
+}
