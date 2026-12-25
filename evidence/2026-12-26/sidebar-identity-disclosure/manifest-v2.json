@@ -1,0 +1,71 @@
+{
+  "base": "basic-placement-segmented-controls-v2-current",
+  "paths": [
+    {
+      "path": "src/components/Sidebar.tsx",
+      "pre": "cc2422887f037984b0d580b6805276ce0434e5c2",
+      "post": "fe051f3e69ae8a9eaf2ccdb58f23e4d844949502",
+      "newline": "LF",
+      "replacements": [
+        {
+          "old": "import { useEffect, useRef, useState } from 'react';\n",
+          "new": "import { useEffect, useRef, useState } from 'react';\nimport { ProjectIdentityDisclosure } from './ProjectIdentityDisclosure';\n"
+        },
+        {
+          "old": "  zones: Zone[];\n  selection: Selection;",
+          "new": "  zones: Zone[];\n  identityEditorOpen?: boolean;\n  onToggleIdentityEditor?: (open:boolean)=>void;\n  selection: Selection;"
+        },
+        {
+          "old": "  zones,\n  selection,",
+          "new": "  zones,\n  identityEditorOpen = false,\n  onToggleIdentityEditor,\n  selection,"
+        },
+        {
+          "old": "        <label className=\"field\">\n          <span>プラン名</span>\n          <input data-project-field=\"name\" type=\"text\" value={project.name} onChange={(event) => updateProject({ name: event.target.value })} />\n        </label>\n        <label className=\"field\">\n          <span>業態</span>\n          <select\n            value={project.storeType}\n            onChange={(event) => updateProject({ storeType: event.target.value as StoreType })}\n          >\n            {STORE_TYPE_ORDER.map((type) => (\n              <option key={type} value={type}>\n                {STORE_TEMPLATES[type].label}\n              </option>\n            ))}\n          </select>\n        </label>\n",
+          "new": "        <ProjectIdentityDisclosure key={project.id} open={identityEditorOpen} onToggle={onToggleIdentityEditor} name={project.name} storeTypeLabel={STORE_TEMPLATES[project.storeType].label}>\n          <label className=\"field\">\n            <span>プラン名</span>\n            <input data-project-field=\"name\" type=\"text\" value={project.name} onChange={(event) => updateProject({ name: event.target.value })} />\n          </label>\n          <label className=\"field\">\n            <span>業態</span>\n            <select\n              value={project.storeType}\n              onChange={(event) => updateProject({ storeType: event.target.value as StoreType })}\n            >\n              {STORE_TYPE_ORDER.map((type) => (\n                <option key={type} value={type}>\n                  {STORE_TEMPLATES[type].label}\n                </option>\n              ))}\n            </select>\n          </label>\n        </ProjectIdentityDisclosure>\n"
+        }
+      ]
+    },
+    {
+      "path": "src/App.tsx",
+      "pre": "e70c89bf553bb5c13a5db875926eca9252ea02bb",
+      "post": "196530cecb7f2c556730f8f3402f2ac88031f18e",
+      "newline": "CRLF",
+      "replacements": [
+        {
+          "old": "import { inspectInitialLayoutRepairEligibility } from './lib/initialLayout';\n",
+          "new": "import { inspectInitialLayoutRepairEligibility } from './lib/initialLayout';\nimport { isDefaultEmptyProjectIdentityDraft } from './lib/projectIdentityDraft';\n"
+        },
+        {
+          "old": "  const [selection, setSelection] = useState<Selection>(null);",
+          "new": "  // UI-only disclosure state survives drawer unmount, never enters document/history.\n  const [identityDisclosure,setIdentityDisclosure]=useState(()=>({projectId:project.id,open:isDefaultEmptyProjectIdentityDraft(history.present)}));\n  const identityEditorOpen=identityDisclosure.projectId===project.id?identityDisclosure.open:isDefaultEmptyProjectIdentityDraft(history.present);\n  useEffect(()=>{\n    if(identityDisclosure.projectId!==project.id)setIdentityDisclosure({projectId:project.id,open:identityEditorOpen});\n  },[project.id,identityDisclosure.projectId,identityEditorOpen]);\n  const [selection, setSelection] = useState<Selection>(null);"
+        },
+        {
+          "old": "            project={project}\n            zones={activeZones}\n            selection={selection}\n            onUpdateProject={updateProject}",
+          "new": "            project={project}\n            zones={activeZones}\n            identityEditorOpen={identityEditorOpen}\n            onToggleIdentityEditor={open=>setIdentityDisclosure(current=>current.projectId===project.id&&current.open===open?current:{projectId:project.id,open})}\n            selection={selection}\n            onUpdateProject={updateProject}"
+        }
+      ]
+    }
+  ],
+  "newFiles": [
+    {
+      "path": "src/components/ProjectIdentityDisclosure.css",
+      "sha": "2318efbb7f4d7a4cc0e157cfe9301061803ea74c"
+    },
+    {
+      "path": "src/components/ProjectIdentityDisclosure.tsx",
+      "sha": "552f1602ec4ac7578438168bce5f439d59deb5e5"
+    },
+    {
+      "path": "src/components/ProjectIdentityDisclosure.test.tsx",
+      "sha": "fdbf2e3f5f5dd4f5d7c216cbc2768b9cf4f5f7d4"
+    },
+    {
+      "path": "src/lib/projectIdentityDraft.ts",
+      "sha": "653a81f69507237802e06de276326633be42c86c"
+    },
+    {
+      "path": "src/lib/projectIdentityDraft.test.ts",
+      "sha": "2e0ad42a84b18086cb9587abd50a42909a87011d"
+    }
+  ]
+}
