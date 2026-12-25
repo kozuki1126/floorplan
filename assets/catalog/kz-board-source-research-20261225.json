@@ -1,0 +1,171 @@
+{
+  "schema": "floorplan-blender-source-research-v1",
+  "checkedJst": "2026-12-25",
+  "manufacturer": "ストア・エキスプレス（株式会社店研創意）",
+  "series": "KZ タテヤマゴンドラ",
+  "assembly": "https://www.store-express.com/pdf/KZKS_assembly-instructions.pdf",
+  "assemblyReferencePages": {
+    "safety": "PDF page 3 (printed 2): pins, fixing and anti-tip instructions, no certification",
+    "panelParts": "PDF page 4 (printed 3): separate KZ legs, lower/upper connecting rail, panel retainers and plastic panel",
+    "stage": "PDF page 5 (printed 4): base floor panel, kickplate, column caps; network clip only for net type"
+  },
+  "models": [
+    {
+      "backlog": "BL-003",
+      "id": "storeexpress-61-535-29-1-black-board-double",
+      "sku": "61-535-29-1",
+      "scope": "standalone double-sided board H1200 black",
+      "officialProduct": "https://www.store-express.com/shop/g/g61-535-29-1/",
+      "widthNominalMm": 1200,
+      "envelopeMm": [
+        1226,
+        876,
+        1200
+      ],
+      "insideWidthMm": 1174,
+      "insideDepthMmPerSide": 423,
+      "slitCentersMm": 1188,
+      "stageDepthMm": 400,
+      "stageCount": 2,
+      "stageHeightModelReferenceMm": 110,
+      "stageHeightSourceStatus": "BL004 official family value; BL003 individual product page does not explicitly list stage H. Confirm if needed before asserting exact stage.",
+      "priceExTaxYen": 23880,
+      "priceIncTaxYen": 26268,
+      "color": "black powder coated steel frame and opaque plastic panel; photo-derived tone, no exact finish claim",
+      "photos": {
+        "blackFamilyLinked": "https://www.store-express.com/img/goods/9/61-535-29_d3.jpg",
+        "whiteFamilyLinkedSizeNote": "https://www.store-express.com/img/goods/D1/61-535-29_main.jpg",
+        "postCrossSection": "https://www.store-express.com/img/goods/D2/61-535-29_d1.jpg",
+        "sizeTable": "https://www.store-express.com/img/goods/D3/61-535-29_d2.jpg"
+      },
+      "coordinatePlanMm": {
+        "xBounds": [
+          -613,
+          613
+        ],
+        "yBounds": [
+          -438,
+          438
+        ],
+        "zBounds": [
+          0,
+          1200
+        ],
+        "postCentersXDerived": [
+          -600,
+          600
+        ],
+        "postYApprox": 0,
+        "postDepth": 80,
+        "postWidth": 26,
+        "innerSlitCenterXDerived": [
+          -594,
+          594
+        ],
+        "stageYIllustrativeFront": [
+          -438,
+          -38
+        ],
+        "stageYIllustrativeRear": [
+          38,
+          438
+        ]
+      },
+      "differences": "vs BL001/2 net width926: width+300, solid board replaces mesh with explicit panel retainers, same post cross-section and slit pattern; no scale of posts/slits or original GLB. Photos show two linked bays; model only two posts and one board bay."
+    },
+    {
+      "backlog": "BL-004",
+      "id": "storeexpress-61-26-5-1-white-board-single",
+      "sku": "61-26-5-1",
+      "scope": "standalone single-sided board H1200 white",
+      "officialProduct": "https://www.store-express.com/shop/g/g61-26-5-1/",
+      "widthNominalMm": 900,
+      "envelopeMm": [
+        926,
+        478,
+        1200
+      ],
+      "insideWidthMm": 874,
+      "insideDepthMmPerSide": 423,
+      "slitCentersMm": 888,
+      "stageDepthMm": 400,
+      "stageCount": 1,
+      "stageHeightMm": 110,
+      "priceExTaxYen": 16190,
+      "priceIncTaxYen": 17809,
+      "color": "white powder-coated steel frame and opaque plastic panel; photo-derived tone, no exact finish claim",
+      "photos": {
+        "familyLinked": "https://www.store-express.com/img/goods/9/61-26-5_main_web.jpg",
+        "familyLinkedSecond": "https://www.store-express.com/img/goods/D3/61-26-5_d3.jpg",
+        "postCrossSection": "https://www.store-express.com/img/goods/D1/61-26-5_d1.jpg",
+        "sizeTable": "https://www.store-express.com/img/goods/D2/61-26-5_d2.jpg"
+      },
+      "coordinatePlanMm": {
+        "xBounds": [
+          -463,
+          463
+        ],
+        "yBounds": [
+          -239,
+          239
+        ],
+        "zBounds": [
+          0,
+          1200
+        ],
+        "postCentersXDerived": [
+          -450,
+          450
+        ],
+        "postYApprox": 199,
+        "postDepth": 80,
+        "postWidth": 26,
+        "innerSlitCenterXDerived": [
+          -444,
+          444
+        ],
+        "stageYIllustrativeFront": [
+          -239,
+          161
+        ],
+        "stageYIllustrativeRear": null
+      },
+      "differences": "vs BL003 D−398 and W−300; real L-shaped single-side feet/post setback, one stage and one kickplate; rear must not include second base; white finish. Photo H180 two connected bays not exact SKU. Manufacturer states casters not recommended. Wall placement/attachment not automatically admitted."
+    }
+  ],
+  "commonFacts": {
+    "postWidthDepthMm": [
+      26,
+      80
+    ],
+    "slotHeightMm": 16,
+    "slotGapMm": 9,
+    "slotPitchMm": 25,
+    "slotTwoRows": true,
+    "adjusterBolt": "3/8w",
+    "materialFrame": "steel powder coat",
+    "materialBoard": "resin",
+    "manufacturerLoadKg": 250,
+    "loadStatus": "source only, no independent load or structural check",
+    "standardStageOnly": true,
+    "upperShelves": "sold separately, even if promotional family images show loaded shelves",
+    "connection": "single standalone base SKU; connection/linked bay not modeled or certified",
+    "priceScope": "manufacturer listing tax-exclusive base only; delivery/assembly/quote not included"
+  },
+  "modelRequirements": [
+    "Separate SKU generator parameters only, no whole GLB scaling; x post centers derived from nominal width and cross-section, slots inner row pitch independently compared",
+    "Opaque uninterrupted panel with panel retainers; no net cells; board thickness/offset/edge finish not measured; infer and label. No optional shelf.",
+    "Upper/lower connecting rails and column caps; lower kickplate/deck front, leg foot shell, adjusters. Exact foot geometry, toe/radii and fixing pin seats not measured.",
+    "BL003 symmetric front/rear stage and feet; BL004 front-only stage and feet, no rear stage or rear footprint extension.",
+    "Visible 2-column post slot rhythm on sale-facing faces; exact hole width and first/last Z not confirmed; far decorative slots or selective omitted detail, do not claim bracket mounting fit.",
+    "Independent dry geometry across 3LOD and material batches (near≤12k/mid≤3k/far≤500, draws≤5, GLB≤1MiB). Deck D400/inside D423 source separately, outer envelope exact. Model stage y coordinates are derived illustrative, not manufacturer position drawing.",
+    "Verify actual AABB, floor contact, solid opaque panel blocker rays, two vs one stage ray/area, post spacing/width and 25 pitch if represented, no duplicate components, coplanar/normals, front/rear/top/side image review. No support plane or shelf load certification."
+  ],
+  "unknown": [
+    "individual SKU measured dimensioned manufacturing drawing, precise board thickness, edge panel mounting and backing geometry",
+    "actual slot hole width, section wall gauge, exact first and final slot positions, foot cross section and adjuster diameter/locations, exact stage height BL003",
+    "anchorage/anti-tip/assembly fastener fit, connecting configuration, optional shelf compatibility, installed clearance, seismic/child safety and load certification",
+    "exact RAL/finish, delivery photo linked unit widths and heights"
+  ],
+  "release": "source research only, not modeled, no integration. Manufacturer manual instructions are source evidence not design safety certification."
+}
