@@ -42,6 +42,7 @@ import type {
   ZoneKind,
 } from '../types';
 import { uid } from '../types';
+import { sanitizePlanningReference } from './planningReservationReference';
 
 const AUTOSAVE_KEY = 'floorplan.autosave.v4';
 const SNAPSHOT_KEY = 'floorplan.snapshots.v4';
@@ -94,7 +95,9 @@ export function makeDocument(
     ...normalizeLevelPatch({ elevation: level.elevation, height: level.height }),
   })));
   const levelIds = new Set(levels.map((level) => level.id));
-  const projectWithFacade = { ...project, facade: normalizeFacadeSpecification(project.facade) };
+  const { planningReference: rawPlanningReference, ...baseProject } = project;
+  const planningReference = sanitizePlanningReference(rawPlanningReference);
+  const projectWithFacade = { ...baseProject, ...(planningReference ? { planningReference } : {}), facade: normalizeFacadeSpecification(project.facade) };
   const footprint = normalizeProjectFootprintV4(projectWithFacade, { knownLevelIds: [...levelIds] });
   if (!footprint.ok) throw new Error(`Invalid project footprint: ${footprint.issues.map((issue) => issue.code).join(', ')}`);
   const normalizedProject = normalizeProjectPolygon({ ...projectWithFacade, footprint: footprint.model });
@@ -239,7 +242,7 @@ export function parseDocument(raw: string): FloorplanDocument | null {
     if (!rawProject || rawProject.footprint === undefined
       || validateFootprintModelV4(rawProject.footprint).length > 0) return null;
   }
-  const sanitizedProject = sanitizeProject(body.project);
+  const sanitizedProject = sanitizeProject(body.project, marker.version === 4);
   if (!sanitizedProject) return null;
   if (marker.version === 4 && sanitizedProject.footprint === undefined) return null;
   if (isStrictDocument && hasInvalidExplicitV3Polygons(marker, sanitizedProject)) return null;
@@ -453,7 +456,7 @@ function str(value: unknown, fallback: string): string {
 const STORE_TYPES: StoreType[] = ['restaurant', 'cafe', 'apparel', 'retail', 'convenience', 'supermarket'];
 const FLOOR_FINISHES: FloorFinish[] = ['concrete', 'oak', 'terrazzo', 'dark-tile'];
 
-function sanitizeProject(value: unknown): StoreProject | null {
+function sanitizeProject(value: unknown, allowPlanningReference = false): StoreProject | null {
   if (!value || typeof value !== 'object') return null;
   const v = value as Record<string, unknown>;
   const storeType = STORE_TYPES.includes(v.storeType as StoreType) ? (v.storeType as StoreType) : 'restaurant';
@@ -469,6 +472,7 @@ function sanitizeProject(value: unknown): StoreProject | null {
         })
         .filter((point): point is { x: number; y: number } => point !== null)
     : undefined;
+  const planningReference = allowPlanningReference ? sanitizePlanningReference(v.planningReference) : undefined;
   const footprint = v.footprint === undefined ? undefined : normalizeFootprintModelV4(v.footprint);
   if (footprint && !footprint.ok) return null;
   return {
@@ -492,6 +496,7 @@ function sanitizeProject(value: unknown): StoreProject | null {
     budgetYen: num(v.budgetYen, defaults.budgetYen, 0, 10_000_000_000),
     aisleWidth: num(v.aisleWidth, defaults.aisleWidth, 0.6, 6),
     notes: str(v.notes, ''),
+    ...(planningReference ? { planningReference } : {}),
   };
 }
 

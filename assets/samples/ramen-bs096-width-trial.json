@@ -485,6 +485,14 @@
       "placement": "floor"
     }
   ],
+  "planningMemos": [
+    {
+      "key": "bs-width-trial",
+      "label": "一槽・二槽別SKUの幅試験",
+      "detail": "元二槽1200×600→BS2-096 900×600、元幅残300・奥行残0。別一槽1000×650仮枠内にBS1-096 900×600、幅残100・奥行残50。両方とも計画参考であり、製品欠品・互換・用途充足・施工適合の判定ではない。",
+      "state": "layout-trial-not-fulfillment"
+    }
+  ],
   "gaps": [
     {
       "key": "noodle",
@@ -496,6 +504,7 @@
       "backlogIds": [
         "BL-022"
       ],
+      "candidateReference": {"label": "MREY参考・未登録", "state": "unregistered-reference"},
       "requiredRectMm": [
         1550,
         250,

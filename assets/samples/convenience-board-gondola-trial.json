@@ -684,6 +684,29 @@
       "placement": "floor"
     }
   ],
+  "planningMemos": [
+    {
+      "key": "sar-open-case-trial",
+      "label": "冷蔵多段元仮枠の独立配置試験",
+      "detail": "元仮枠 X3300/Y250 W8400×D850。9台の公称W890×D600を独立配置（W8010＋仮間隔20×8＝8170、残幅230・両端115、残奥行250mm）。20mm間隔・図上余寸は設計仮定のみ。接合・保守・施工・BL008元需要の充足未判定。モデル欠品の予約ではない。",
+      "state": "layout-trial-not-fulfillment",
+      "backlogIds": [
+        "BL-008"
+      ]
+    },
+    {
+      "key": "g0-board-trial",
+      "label": "g0ゴンドラ元要求の別試験枠",
+      "detail": "仮区画 X2800/Y2500 W1030×D3700。BL003両面とBL004片面を独立配置（長1226＋926＋100仮間隔＝2252、残長1448、各残幅154／552mm）。棚・連結・保守・施工・販売容量は未確認。BL001/002/003/027の元要求は未配置のまま、需要充足の認定なし。",
+      "state": "layout-trial-not-fulfillment",
+      "backlogIds": [
+        "BL-001",
+        "BL-002",
+        "BL-003",
+        "BL-027"
+      ]
+    }
+  ],
   "gaps": [
     {
       "key": "cash",

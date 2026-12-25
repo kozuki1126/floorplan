@@ -5,14 +5,16 @@ import { fixtureTypeFromFixture } from '../data/architecture';
 import { builtinAssetForPreset } from './builtinAssets';
 import { fixturePlacementMode, hasValidCimbaliM26Support, hasValidMod2Support } from './fixturePlacement';
 import { fixtureBounds, fixturePolygon, polygonIntersectionArea } from './geometry';
-import { makeDocument } from './storage';
+import { makeDocument, parseDocument } from './storage';
+import { createSamplePlanningReference } from './planningReservationReference';
 
 export type SampleRectMm=readonly [number,number,number,number];
 export interface BusinessSampleManifest {
  id:string; title:string;storeType:StoreType;footprintMm:readonly [number,number];ceilingHeightMm:number;
  notes?:string|readonly string[];
  fixtures:readonly {key:string;presetId:string;nominalMm:readonly [number,number,number];xMm:number;yMm:number;rotationDeg:number;rectMm:SampleRectMm;placement:'floor'|'surface';supportKey?:string;modelState?:string}[];
- gaps:readonly {key:string;label:string;priority:string;reason:string;requiredRectMm?:SampleRectMm;sizeBasis?:string;placementState:string;backlogIds?:readonly string[]}[];
+ gaps:readonly {key:string;label:string;priority:string;reason:string;requiredRectMm?:SampleRectMm;sizeBasis?:string;placementState:string;backlogIds?:readonly string[];candidateReference?:{label:string;state:'unregistered-reference'}}[];
+ planningMemos?:readonly {key:string;label:string;detail:string;backlogIds?:readonly string[];state:'layout-trial-not-fulfillment'}[];
  routes:readonly {key:string;label:string;rectMm:SampleRectMm;designMinMm:number;source?:string}[];
  zones:readonly {key:string;kind:ZoneKind;rectMm:SampleRectMm}[];
 }
@@ -61,6 +63,10 @@ export function buildBusinessSampleDocument(sample:BusinessSampleManifest):{docu
   const normalized=document.fixtures.find(n=>n.id===f.id);
   if(!normalized||normalized.supportFixtureId!==f.supportFixtureId||!exactGroundedSampleSurface(normalized,document.fixtures))issues.push('normalized support mismatch:'+f.id);
  }
+ // Derive the baseline from the same native v4 normalization as actual import.
+ const normalizedImport=parseDocument(JSON.stringify(document));
+ const planningReference=normalizedImport?createSamplePlanningReference(sample,normalizedImport):undefined;
+ if(planningReference)document.project={...document.project,planningReference};
  return {document,diagnostics:{placed:fs.length,registeredAssets:assets.size,unplaced:sample.gaps,issues,routes}};
 }
 

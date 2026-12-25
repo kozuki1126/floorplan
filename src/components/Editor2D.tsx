@@ -1,3 +1,4 @@
+import { PlanningReservationOverlay, type PlanningReservationDisplay } from './PlanningReservationReference';
 import { isTableOnlyFixture } from '../data/fixtures';
 import { formatLengthInput, formatZoneDimensions } from '../lib/units';
 import { zoneKindLabel } from '../data/templates';
@@ -91,6 +92,7 @@ interface Editor2DProps {
   levels?: Level[];
   verticalConnections?: VerticalConnection[];
   project: StoreProject;
+  planningReservationDisplay?: PlanningReservationDisplay;
   zones: Zone[];
   fixtures: Fixture[];
   fixtureTypes?: FixtureTypeDefinition[];
@@ -1081,6 +1083,7 @@ export function Editor2D({
   levels = [],
   verticalConnections = [],
   project,
+  planningReservationDisplay,
   zones,
   fixtures,
   fixtureTypes = [],
@@ -2758,6 +2761,7 @@ export function Editor2D({
             );
           })}
 
+          {planningReservationDisplay && <PlanningReservationOverlay display={planningReservationDisplay} project={project} activeLevelId={activeLevelId} scale={scale}/>}
           {/* 什器 */}
           {viewSettings.layers.fixtures && fixturePaintOrder.map((fixture) => {
             const isSelected = hasSelection('fixture', fixture.id);

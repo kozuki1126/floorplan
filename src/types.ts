@@ -576,6 +576,41 @@ export interface ProjectFootprintV4 {
   levelOverrides: LevelFootprintOverrideV4[];
 }
 
+/** Immutable sample-origin planning reference, not a placed entity or a verified SKU. */
+export interface SamplePlanningGap {
+  readonly key: string;
+  readonly label: string;
+  readonly priority: 'P0' | 'P1' | 'P2';
+  readonly backlogIds: readonly string[];
+  readonly reason: string;
+  readonly sizeBasis?: string;
+  readonly state: 'unplaced-reference';
+  readonly rectMm?: readonly [number, number, number, number];
+  readonly candidateReference?: { readonly label: string; readonly state: 'unregistered-reference' };
+}
+/** A dimensional layout trial memo. Not a gap, quantity, product admission or demand fulfillment. */
+export interface SamplePlanningMemo {
+  readonly key: string;
+  readonly label: string;
+  readonly detail: string;
+  readonly backlogIds?: readonly string[];
+  readonly state: 'layout-trial-not-fulfillment';
+}
+export interface SamplePlanningReferenceV1 {
+  readonly schemaVersion: 1;
+  readonly origin: {
+    readonly sampleId: string;
+    readonly sourceVersion: string;
+    readonly sourceLevelId: string;
+    readonly originalFootprintMm: readonly [number, number];
+    readonly sourceKind: 'builtin-business-sample';
+  };
+  /** Exact canonical geometry at import; comparison aid, not a signature of trust. */
+  readonly baselineLayoutKey: string;
+  readonly gaps: readonly SamplePlanningGap[];
+  readonly planningMemos?: readonly SamplePlanningMemo[];
+}
+
 export interface StoreProject {
   id: string;
   name: string;
@@ -602,6 +637,8 @@ export interface StoreProject {
   /** 主通路の設計目標 m */
   aisleWidth: number;
   notes: string;
+  /** Original planning-only reservations. No fixture/count/cost/placement semantics. */
+  planningReference?: SamplePlanningReferenceV1;
 }
 
 /** 保存・交換用のドキュメント（v4スキーマ） */

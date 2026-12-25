@@ -4186,3 +4186,73 @@ button.text-danger:disabled {
 .inspector .business-spec-dimension { border-bottom:1px solid var(--border); padding-bottom:4px; }
 .inspector .business-spec-dimension small { display:block; color:var(--text-dim); }
 .inspector .business-specification-card input, .inspector .business-specification-card select { box-sizing:border-box; min-width:0; max-width:100%; }
+
+
+/* Planning reference controls: scoped dark palette; no viewport/entity styles. */
+.planning-reservation-panel {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  padding: 12px;
+  margin: 0 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-panel);
+  color: var(--text);
+}
+
+.planning-reservation-panel .planning-reservation-toggle,
+.planning-reservation-panel .planning-reservation-row {
+  appearance: none;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  padding: 6px 8px;
+  border: 1px solid #62767a;
+  border-radius: 6px;
+  background: var(--bg-input);
+  color: var(--text);
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.planning-reservation-panel .planning-reservation-toggle {
+  font-weight: 700;
+  text-align: center;
+}
+
+.planning-reservation-panel .planning-reservation-row {
+  text-align: left;
+}
+
+.planning-reservation-panel .planning-reservation-row small {
+  color: var(--text-dim);
+}
+
+.planning-reservation-panel .planning-reservation-toggle:hover,
+.planning-reservation-panel .planning-reservation-row:hover {
+  background: var(--bg-panel-2);
+}
+
+.planning-reservation-panel .planning-reservation-toggle[aria-pressed="true"],
+.planning-reservation-panel .planning-reservation-row[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: #203b3a;
+}
+
+.planning-reservation-panel .planning-reservation-toggle[aria-pressed="true"] {
+  color: var(--accent-strong);
+}
+
+.planning-reservation-panel .planning-reservation-toggle[aria-pressed="true"]:hover,
+.planning-reservation-panel .planning-reservation-row[aria-pressed="true"]:hover {
+  background: #223d3c;
+}
+
+.planning-reservation-panel .planning-reservation-toggle:focus-visible,
+.planning-reservation-panel .planning-reservation-row:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 2px;
+}

@@ -1,3 +1,5 @@
+import { PlanningReservationPanel, type PlanningReservationDisplay } from './components/PlanningReservationReference';
+import { planningReferenceStatus } from './lib/planningReservationReference';
 import { startTransition, useCallback, useEffect, useMemo, useReducer, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
 import type { LengthInputUnit } from './lib/units';
 import { previewFloorReferenceAlignment, referenceAlignmentWarningMessage, referenceAlignmentStillCurrent, referenceAlignmentSameWarning, type ReferenceAlignmentOwnership, type ReferenceAlignmentPreview } from './lib/referenceAlignmentPreview';
@@ -604,6 +606,14 @@ export default function App() {
   const [selections, setSelections] = useState<EntitySelection[]>([]);
   const [activeLevelId, setActiveLevelId] = useState(() => history.present.levels[0]?.id ?? 'level_ground');
   const [viewMode, setViewMode] = useState<ViewMode>(initialWorkspaceLayout.viewMode);
+  const reference=project.planningReference;
+  const referenceStatus=useMemo(()=>planningReferenceStatus({project,levels,verticalConnections,zones,fixtures,obstacles,walls,openings,ceilings}),[project,levels,verticalConnections,zones,fixtures,obstacles,walls,openings,ceilings]);
+  const [planningUI,setPlanningUI]=useState<{reference:StoreProject['planningReference'];visible:boolean;selectedKey:string|null}>({reference:undefined,visible:false,selectedKey:null});
+  // UI-only state, not History/JSON. New document or view-mode switch starts off.
+  useEffect(()=>{setPlanningUI({reference,visible:false,selectedKey:null});},[reference,viewMode]);
+  const planningVisible=viewMode==='plan'&&!!reference&&planningUI.reference===reference&&planningUI.visible;
+  const planningDisplay:PlanningReservationDisplay|undefined=planningVisible&&reference&&referenceStatus?{reference,status:referenceStatus,selectedKey:planningUI.selectedKey}:undefined;
+
   const [interactionMode, setInteractionMode] = useState<InteractionMode>(readInteractionMode);
   const [interactionModeTransitionTiming, setInteractionModeTransitionTiming] = useState<InteractionModeTransitionTiming | null>(null);
   const [rightTab, setRightTab] = useState<RightTab>('edit');
@@ -3069,6 +3079,7 @@ export default function App() {
               levels={levels}
               verticalConnections={verticalConnections}
               project={project}
+              planningReservationDisplay={planningDisplay}
               zones={activeZones}
               fixtures={activeFixtures}
               fixtureTypes={fixtureTypes}
@@ -3289,6 +3300,12 @@ export default function App() {
                 onScopeChange={setAnalysisScopeMode}
               />
             )}
+            {rightTab === 'view' && viewMode==='plan' && reference && referenceStatus && <PlanningReservationPanel
+              reference={reference} status={referenceStatus} project={project} activeLevelId={resolvedActiveLevelId} visible={planningVisible}
+              selectedKey={planningVisible?planningUI.selectedKey:null}
+              onToggle={()=>setPlanningUI({reference,visible:!planningVisible,selectedKey:null})}
+              onSelect={key=>setPlanningUI({reference,visible:true,selectedKey:key})}
+            />}
             {rightTab === 'view' && (
               <ViewPanel
                 readOnly={interactionMode === 'viewing'}
