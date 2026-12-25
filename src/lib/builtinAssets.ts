@@ -52,6 +52,8 @@ import treWtNbNarrowNearUrl from '../assets/builtin/tanico-tre-wt90nb-v0.1.0-nea
 import treWtNbNarrowFarUrl from '../assets/builtin/tanico-tre-wt90nb-v0.1.0-far.glb?inline';
 import hr120btNearUrl from '../assets/builtin/hoshizaki-hr120bt-handle683-v0.1.0-near.glb?inline';
 import hr120btFarUrl from '../assets/builtin/hoshizaki-hr120bt-handle683-v0.1.0-far.glb?inline';
+import mrycl06NearUrl from '../assets/builtin/maruzen-mrycl06-fixed-lift1190-v0.1.0-near.glb?inline';
+import mrycl06FarUrl from '../assets/builtin/maruzen-mrycl06-fixed-lift1190-v0.1.0-far.glb?inline';
 import checkoutSmalltopNearUrl from '../assets/builtin/storeexpress-61-830-18-1-white-smalltop-open-h1100-v0.1.0-near.glb?inline';
 import checkoutSmalltopFarUrl from '../assets/builtin/storeexpress-61-830-18-1-white-smalltop-open-h1100-v0.1.0-far.glb?inline';
 import mgf18kNearUrl from '../assets/builtin/maruzen-mgf18k-bg-chimney1015-v0.1.2-near.glb?inline';
@@ -299,6 +301,8 @@ const records=Object.freeze([
   record('tanico-tre-wt90nb','far','TRE-WT-90NB（組込・背板なし着脱板参考2枚）',treWtNbNarrowFarUrl,'0.1.0'),
   record('hoshizaki-hr120bt-handle683','near','HR-120BT（組込・4扉閉・取手込D683参考）',hr120btNearUrl,'0.1.0'),
   record('hoshizaki-hr120bt-handle683','far','HR-120BT（組込・4扉閉・取手込D683参考）',hr120btFarUrl,'0.1.0'),
+  record('maruzen-mrycl06-fixed-lift1190','near','MRY-CL06（組込・空・6閉シャッター・固定リフトH1190参考）',mrycl06NearUrl,'0.1.0'),
+  record('maruzen-mrycl06-fixed-lift1190','far','MRY-CL06（組込・空・6閉シャッター・固定リフトH1190参考）',mrycl06FarUrl,'0.1.0'),
   record('storeexpress-61-830-18-1-white-smalltop-open-h1100','near','61-830-18-1（組込・白小天板付H1100静止参考）',checkoutSmalltopNearUrl,'0.1.0'),
   record('storeexpress-61-830-18-1-white-smalltop-open-h1100','far','61-830-18-1（組込・白開口・小天板軽量参考）',checkoutSmalltopFarUrl,'0.1.0'),
   record('maruzen-mgf18k-bg-chimney1015','near','MGF-18K（組込・BG煙突込H1015空槽参考）',mgf18kNearUrl,'0.1.2'),

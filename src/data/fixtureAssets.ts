@@ -959,6 +959,14 @@ export const FIXTURE_ASSET_PRESETS: FixtureAssetPreset[] = [
     sourceNote: '外形寸法 幅840×奥行880×高さ1950mm',
   },
   {
+    id: 'maruzen-mrycl06-fixed-lift1190', category: 'kitchen',
+    label: 'MRY-CL06 涼厨自動ゆで麺機（空・籠なし・固定リフト参考H1190）',
+    manufacturer: 'マルゼン', model: 'MRY-CL06', kind: 'custom',
+    widthMm: 600, depthMm: 700, heightMm: 1190, color: '#a6aeb1',
+    sourceUrl: 'https://www.maruzen-kitchen.co.jp/product/search/syouninzu/MRY-CL06.pdf',
+    sourceNote: 'メーカー原図06797 (2024.10) 公称600×700×800mm、BG950・排気筒1145・リフト最大高さ1190mmを保守的な固定参考外形H1190として登録。リフト1高5低は独自推定姿勢、6閉シャッター・空乾燥・籠なし・停止。手動MREY-06・MRY-CL06Dとは別型番。上面支持・作動・加熱・配管・接続・施工安全未認証。',
+  },
+  {
     id: 'maruzen-mgf18k-bg-chimney1015', category: 'kitchen',
     label: 'MGF-18K ガスフライヤー（空槽・操作カバー閉・煙突込H1015）',
     manufacturer: 'マルゼン', model: 'MGF-18K', kind: 'custom',
@@ -1802,6 +1810,7 @@ const ASSET_RENDER_PROFILES: Record<string, AssetRenderProfile> = {
   'maruzen-mgtx-126e': { shapeKey: 'stove-range', placementMode: 'floor' },
   'panasonic-xfx450denle9': { shapeKey: 'linear-led-base-light-surface', placementMode: 'ceiling' },
   'maruzen-mshc30se-ramp-reference': { shapeKey: 'cart-in-disinfection-cabinet-ramp-reference', placementMode: 'floor' },
+  'maruzen-mrycl06-fixed-lift1190': { shapeKey: 'noodle-boiler-auto-lift-closed-shutter-reference', placementMode: 'floor' },
   'maruzen-mgf18k-bg-chimney1015': { shapeKey: 'gas-fryer-open-empty-closed-controls-reference', placementMode: 'floor' },
   'aicohsha-as25c-closed': { shapeKey: 'spiral-mixer-closed-empty-reference', placementMode: 'floor' },
   'maruzen-mbkh4e-handle680-closed': { shapeKey: 'proofer-ten-rail-closed-reference', placementMode: 'floor' },

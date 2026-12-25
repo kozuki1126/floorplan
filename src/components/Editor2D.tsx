@@ -8,6 +8,7 @@ import { fixturePlacementMode, coldWorktableDeckOverlay, isMgtxNominalReference 
 import { orderedPlanFixtures } from '../lib/fixturePlanPaintOrder';
 import { planFixtureOverlapCandidates, type FixtureOverlapRelation } from '../lib/fixtureOverlapSelection';
 import { lateralShowcasePlanMarks } from '../lib/lateralShowcasePlanSymbol';
+import {mrycl06DrawingReference,mrycl06PlanMarks} from '../lib/mrycl06DrawingReference';
 import {hr120btDrawingReference,hr120btPlanMarks} from '../lib/hr120btDrawingReference';
 import {treWtNbDrawingReference,treWtNbPlanMarks} from '../lib/treWtNbDrawingReference';
 import {kzBoardDrawingReference,kzBoardPlanMarks,KZ_BOARD_BLACK_GLYPH_STROKE} from '../lib/kzBoardDrawingReference';
@@ -2822,7 +2823,7 @@ export function Editor2D({
                   strokeWidth={1.4 / scale}
                   pointerEvents="none"
                 />
-                <FixturePlanSymbol fixture={fixture} fixtures={fixtures} refrigeration={strictRefrigerationDrawingReference(fixture,fixtureTypes,levelIds,assets)} bwWidth={bwWidthDrawingReference(fixture,fixtureTypes,levelIds,assets)} checkoutProofer={checkoutProoferDrawingReference(fixture,fixtureTypes,levelIds,assets)} bs096={bs096DrawingReference(fixture,fixtureTypes,levelIds,assets)} sar350={sar350tvcDrawingReference(fixture,fixtureTypes,levelIds,assets)} kzBoard={kzBoardDrawingReference(fixture,fixtureTypes,levelIds,assets)} treNb={treWtNbDrawingReference(fixture,fixtureTypes,levelIds,assets)} hr120bt={hr120btDrawingReference(fixture,fixtureTypes,levelIds,assets)} scale={scale} bkwHostValid={levels.some(level=>level.id===fixture.levelId&&hasValidBkw62kWallReference(fixture,walls,level.height,ceilings,openings))} />
+                <FixturePlanSymbol fixture={fixture} fixtures={fixtures} refrigeration={strictRefrigerationDrawingReference(fixture,fixtureTypes,levelIds,assets)} bwWidth={bwWidthDrawingReference(fixture,fixtureTypes,levelIds,assets)} checkoutProofer={checkoutProoferDrawingReference(fixture,fixtureTypes,levelIds,assets)} bs096={bs096DrawingReference(fixture,fixtureTypes,levelIds,assets)} sar350={sar350tvcDrawingReference(fixture,fixtureTypes,levelIds,assets)} kzBoard={kzBoardDrawingReference(fixture,fixtureTypes,levelIds,assets)} treNb={treWtNbDrawingReference(fixture,fixtureTypes,levelIds,assets)} hr120bt={hr120btDrawingReference(fixture,fixtureTypes,levelIds,assets)} mrycl06={mrycl06DrawingReference(fixture,fixtureTypes,levelIds,assets)} scale={scale} bkwHostValid={levels.some(level=>level.id===fixture.levelId&&hasValidBkw62kWallReference(fixture,walls,level.height,ceilings,openings))} />
               </g>
             );
           })}
@@ -4335,7 +4336,7 @@ export function Editor2D({
   );
 }
 
-function FixturePlanSymbol({ fixture, fixtures, scale, bkwHostValid,refrigeration,bwWidth,checkoutProofer,bs096,sar350,kzBoard,treNb,hr120bt }: { fixture: Fixture; fixtures: Fixture[]; scale: number; bkwHostValid:boolean; refrigeration:ReturnType<typeof strictRefrigerationDrawingReference>; bwWidth:ReturnType<typeof bwWidthDrawingReference>; checkoutProofer:ReturnType<typeof checkoutProoferDrawingReference>; bs096:ReturnType<typeof bs096DrawingReference>; sar350:ReturnType<typeof sar350tvcDrawingReference>; kzBoard:ReturnType<typeof kzBoardDrawingReference>; treNb:ReturnType<typeof treWtNbDrawingReference>; hr120bt:ReturnType<typeof hr120btDrawingReference> }) {
+function FixturePlanSymbol({ fixture, fixtures, scale, bkwHostValid,refrigeration,bwWidth,checkoutProofer,bs096,sar350,kzBoard,treNb,hr120bt,mrycl06 }: { fixture: Fixture; fixtures: Fixture[]; scale: number; bkwHostValid:boolean; refrigeration:ReturnType<typeof strictRefrigerationDrawingReference>; bwWidth:ReturnType<typeof bwWidthDrawingReference>; checkoutProofer:ReturnType<typeof checkoutProoferDrawingReference>; bs096:ReturnType<typeof bs096DrawingReference>; sar350:ReturnType<typeof sar350tvcDrawingReference>; kzBoard:ReturnType<typeof kzBoardDrawingReference>; treNb:ReturnType<typeof treWtNbDrawingReference>; hr120bt:ReturnType<typeof hr120btDrawingReference>; mrycl06:ReturnType<typeof mrycl06DrawingReference> }) {
   if (Math.min(fixture.width, fixture.depth) * scale < 12) return null;
   const { x, y, width, depth } = fixture;
   const cx = x + width / 2;
@@ -4345,6 +4346,12 @@ function FixturePlanSymbol({ fixture, fixtures, scale, bkwHostValid,refrigeratio
   const shared = { fill: 'none', stroke: '#26312d', strokeWidth } as const;
   const markerRadius = Math.max(1.5 / scale, Math.min(width, depth) * 0.08);
   const symbol = fixture.shapeKey ?? fixture.kind;
+  if(mrycl06){
+    if(!mrycl06.valid||hr120bt||treNb||kzBoard||sar350||bs096||checkoutProofer||bwWidth||refrigeration)return null;
+    return <g pointerEvents="none" aria-hidden="true" opacity={0.85} {...shared}>
+      {mrycl06PlanMarks(cx,cy,width,depth).map((p,i)=><ellipse key={i} data-role="fixture-mrycl06-closed-shutter-reference" data-reference-kind="closed-cover-estimated" strokeDasharray={`${2/scale} ${1/scale}`} {...p}/>)}
+    </g>;
+  }
   if(hr120bt){
     if(!hr120bt.valid||treNb||kzBoard||sar350||bs096||checkoutProofer||bwWidth||refrigeration)return null;
     const p=hr120btPlanMarks(cx,cy,width,depth);

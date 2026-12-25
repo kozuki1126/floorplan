@@ -2127,3 +2127,12 @@ it('HR120BT exact plan shows nominal body and fixed 33 mm grip strip, no open do
   expect(renderEditor(false,{fixtures:[{...f,model:'HRF-120BT3'}],initialScale:150})).not.toContain('fixture-hr120bt-nominal-body-reference');
  }
 });
+
+it('MRYCL06 six approximate CLOSED cover marks only for exact static reference',()=>{
+ const f:Fixture={...createFixture('custom',2,3),id:'mrycl06',assetPresetId:'maruzen-mrycl06-fixed-lift1190',shapeKey:'noodle-boiler-auto-lift-closed-shutter-reference',manufacturer:'マルゼン',model:'MRY-CL06',width:.6,depth:.7,height:1.19,rotation:0,phase:'new',placementMode:'floor'};
+ for(const rotation of [0,180,37.125]){
+  const s=renderEditor(false,{fixtures:[{...f,rotation}],initialScale:150});expect(s.match(/data-role="fixture-mrycl06-closed-shutter-reference"/g)).toHaveLength(6);
+  expect(renderEditor(false,{fixtures:[{...f,height:.8}],initialScale:150})).not.toContain('fixture-mrycl06-closed-shutter-reference');
+  expect(s).not.toContain('fixture-mrycl06-open-shutter');
+ }
+});

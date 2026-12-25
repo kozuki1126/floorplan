@@ -2337,3 +2337,12 @@ it('HR120BT architectural plan closed body and grip strip only, no opening refer
   expect(buildPlanSvg(floorplan({fixtures:[{...f,model:'HRF-120BT3'}],zones:[]}))).not.toContain('fixture-hr120bt-nominal-body-reference');
  }
 });
+
+it('MRYCL06 six approximate CLOSED cover marks only for exact static reference',()=>{
+ const f:Fixture={...fixture,kind:'custom',id:'mrycl06',assetPresetId:'maruzen-mrycl06-fixed-lift1190',shapeKey:'noodle-boiler-auto-lift-closed-shutter-reference',manufacturer:'マルゼン',model:'MRY-CL06',width:.6,depth:.7,height:1.19,rotation:0,phase:'new',placementMode:'floor'};
+ for(const rotation of [0,180,37.125]){
+  const d=floorplan({fixtures:[{...f,rotation}],zones:[]}),before=JSON.stringify(d),s=buildPlanSvg(d);expect(s.match(/data-role="fixture-mrycl06-closed-shutter-reference"/g)).toHaveLength(6);expect(JSON.stringify(d)).toBe(before);
+  expect(buildPlanSvg(floorplan({fixtures:[{...f,height:.8}],zones:[]}))).not.toContain('fixture-mrycl06-closed-shutter-reference');
+  expect(s).not.toContain('fixture-mrycl06-open-shutter');
+ }
+});
