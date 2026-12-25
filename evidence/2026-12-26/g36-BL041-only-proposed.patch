@@ -1,0 +1,5 @@
+--- a/assets/catalog/business-asset-backlog.csv
++++ b/assets/catalog/business-asset-backlog.csv
+@@ -42,1 +42,1 @@
+-BL-041,P1,防犯ゲート・入口什器,apparel,1以上 / 要設計,,,,,,,機種・資料未確定（仮予約値は製品寸法にしない）,pending_source,,型番・台座・施工参考図、実機能は未検証,,,未確認,,,not_integrated
++BL-041,P1,防犯ゲート・入口什器,apparel,1以上 / 要設計,チェックポイントジャパン,G36（白・OFF・静止参考 A1）,270,173,1517,https://checkpointjapan.co.jp/product/g36/,公式日本製品ページで公称W270×D173×H1517確認。別技術資料D173.17は精密参考（実測ではない）。A1モデル占有270×173.17×1517/透明板厚22mm推定、背面・台座内形状推定、白実機色/透明光学値未測定。仮予約400×600は製品寸法・施工余裕ではない。,blender_candidate_visual_hold,,A1 v0.1.1 exact Near740/Mid484/Far412 tri・4 raw material groups、原本BIN/形状同一、面材alpha .035の斜め局所改善のみ。B1基部色単独試験は局所数値PASSも視覚全体HOLD、A1採用候補は隔離Three r185 Near/BLEND/明暗背景細部/輪郭、次に概念試置2D/CAD/3D。既存BL041仮予約・必要数・価格・台帳登録は未解決、検知・施工・安全・法規・実設置未認証。一次資料blob f14ffb8d615c661cdce1b71d3179e91a515c3d2a、A1局所実画77ae2db87a1601c2ac207c4d3a3ac4dcdb9f4fbf、A1/B1実画原本31d406d49bc91615b10a273f92384720e77a38d1、隔離試験計画813625921f2063cdffefabf3339804dfe6213c0c。,,,未確認,git-blob:a638a648cb8ba3a250bbe01b57f9db71381b39ea,7b0ab9392f4982d7be6f3687c8f76fe4c3bf5ffced919526b32162771f2230e6,raw_candidate_visual_hold_not_integrated
