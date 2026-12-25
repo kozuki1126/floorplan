@@ -1,0 +1,37 @@
+"""Read-only dry-run exact anchor transform. No source or shared path changes unless --apply to an explicitly isolated clone."""
+from pathlib import Path
+import argparse,hashlib,json
+a=argparse.ArgumentParser();a.add_argument('root',type=Path);a.add_argument('--apply',action='store_true');args=a.parse_args();root=args.root.resolve()
+assert not args.apply or root.name=='apparel-room-east-warning-current','apply only separate named clone'
+pre={}
+def change(path,replacements):
+ p=root/path;assert p.resolve().is_relative_to(root);before=p.read_bytes();s=before.decode();nl='\r\n'if b'\r\n'in before else '\n'
+ for old,new in replacements:
+  old=old.replace('\n',nl);new=new.replace('\n',nl);assert s.count(old)==1,(path,old[:100],s.count(old));s=s.replace(old,new,1)
+ new=s.encode();pre[path]=(p,before,new)
+E='src/components/Editor2D.tsx';P='src/lib/planSvg.ts';T='src/lib/apparelRoomAccessTrial.test.ts'
+change(E,[
+("return label.replace('道路・入口側', '道路側');","return label === '▼ 概念入口・外部接続未確認' ? '▼ 概念入口・接続未確認' : label.replace('道路・入口側', '道路側');"),
+("  const exteriorAnnotationLayout = useMemo(() => layoutExteriorPlanAnnotations2D(","  const roomEastEntranceUnverified = project.planningReference?.origin.sampleId === 'apparel-cutaway-room-east-trial';\n  const exteriorAnnotationLayout = useMemo(() => layoutExteriorPlanAnnotations2D("),
+("? ['▼ 道路・入口側', `間口 ${project.frontage.toFixed(1)}m × 奥行 ${project.depth.toFixed(1)}m`]","? [roomEastEntranceUnverified ? '▼ 概念入口・外部接続未確認' : '▼ 道路・入口側', `間口 ${project.frontage.toFixed(1)}m × 奥行 ${project.depth.toFixed(1)}m`]"),
+("[facadePlan, footprintGeometry.regionCount, legacyShellEditingAvailable, planBounds, primaryFacadeCanopyProjection, project.depth, project.frontage, scale]);","[facadePlan, footprintGeometry.regionCount, legacyShellEditingAvailable, planBounds, primaryFacadeCanopyProjection, project.depth, project.frontage, scale, roomEastEntranceUnverified]);"),
+("            pointerEvents=\"none\"\n            aria-hidden=\"true\"\n          >\n            {exteriorAnnotationLayout.street.lines.map", "            pointerEvents=\"none\"\n            aria-hidden={roomEastEntranceUnverified ? undefined : true}\n            role={roomEastEntranceUnverified ? 'img' : undefined}\n            aria-label={roomEastEntranceUnverified ? '元の計画参考：概念入口・外部接続未確認' : undefined}\n          >\n            {exteriorAnnotationLayout.street.lines.map"),
+])
+change(P,[
+("  } = document;\n  const activeLevelId = options.levelId ?? levels[0]?.id;","  } = document;\n  const roomEastEntranceUnverified=project.planningReference?.origin.sampleId==='apparel-cutaway-room-east-trial';\n  const streetLabel=roomEastEntranceUnverified?'▼ 概念入口・外部接続未確認':'▼ 道路・入口側';\n  const activeLevelId = options.levelId ?? levels[0]?.id;"),
+("reservePrintedRow('▼ 道路・入口側', {","reservePrintedRow(streetLabel, {"),
+("fill=\"#66747a\">▼ 道路・入口側</text>`,","fill=\"#66747a\">${esc(streetLabel)}</text>`,"),
+("`<title>${mark} · ${esc(openingScheduleName(opening, mark))} · ${opening.width.toFixed(2)}m</title>`,","`<title>${mark} · ${esc(roomEastEntranceUnverified&&exteriorPlan?.source==='derived'&&exteriorPlan.role==='entrance'?'概念入口・外部接続未確認':openingScheduleName(opening, mark))} · ${opening.width.toFixed(2)}m</title>`,"),
+("        return { mark, text: `${mark} ${openingScheduleName(opening, mark)} ${Math.round(opening.width * 1000)}×${Math.round(opening.height * 1000)} @${Math.round(opening.offset * 1000)}${sill} ${operation}` };","        if(roomEastEntranceUnverified&&exteriorPlan?.source==='derived'&&exteriorPlan.role==='entrance')return {mark,text:`${mark} 概念入口（外部接続未確認） ${Math.round(opening.width*1000)}×${Math.round(opening.height*1000)} @${Math.round(opening.offset*1000)}`};\n        return { mark, text: `${mark} ${openingScheduleName(opening, mark)} ${Math.round(opening.width * 1000)}×${Math.round(opening.height * 1000)} @${Math.round(opening.offset * 1000)}${sill} ${operation}` };"),
+("壁: ${walls.length}　開口: ${planOpenings.length}　天井:","壁: ${walls.length}　開口: ${roomEastEntranceUnverified?`登録${openings.length}+参考${Math.max(0,planOpenings.length-openings.length)}`:planOpenings.length}　天井:"),
+])
+change(T,[
+("import {analyzeRoomConnectivity} from './roomConnectivity';","import {analyzeRoomConnectivity} from './roomConnectivity';\nimport {buildPlanSvg} from './planSvg';\nimport {layoutExteriorPlanAnnotations2D} from '../components/Editor2D';"),
+(" it('fails on missing/foreign architecture"," it('labels only the exact trial provenance and separates conceptual E01 from authored D01/D02, after edits too',()=>{\n  const d=buildBusinessSampleDocument(source()).document, original=canonical(d);\n  const svg=buildPlanSvg(d);\n  expect(svg).toContain('▼ 概念入口・外部接続未確認');expect(svg).toContain('概念入口（外部接続未確認）');expect(svg).toContain('開口: 登録2+参考1');\n  expect(svg).toContain('data-opening-mark=\"D01\"');expect(svg).toContain('data-opening-mark=\"D02\"');expect(svg).toContain('初期検討用図面（施工・申請用途不可）');\n  expect(canonical(d)).toBe(original);\n  const edited={...d,project:{...d.project,name:'編集後参考案'}};expect(buildPlanSvg(edited)).toContain('概念入口（外部接続未確認）');\n  const oldDoc=buildBusinessSampleDocument(old()).document;const oldSvg=buildPlanSvg(oldDoc);expect(oldSvg).toContain('▼ 道路・入口側');expect(oldSvg).not.toContain('概念入口（外部接続未確認）');\n  const compact=layoutExteriorPlanAnnotations2D({x:0,y:0,width:10,depth:12},{streetLines:['▼ 概念入口・外部接続未確認','間口 10.0m × 奥行 12.0m']},20);\n  expect(compact.street.lines[0]).toBe('▼ 概念入口・接続未確認');expect(compact.street.sourceLines[0]).toBe('▼ 概念入口・外部接続未確認');\n });\n it('fails on missing/foreign architecture"),
+])
+sha=lambda b:hashlib.sha256(b).hexdigest()
+r={k:{'beforeSha256':sha(b),'afterSha256':sha(c),'deltaBytes':len(c)-len(b)}for k,(_,b,c)in pre.items()}
+if args.apply:
+ for p,b,c in pre.values():assert p.read_bytes()==b
+ for p,b,c in pre.values():p.write_bytes(c)
+print(json.dumps({'status':'applied' if args.apply else 'dry-run-static-only','paths':r,'scope':'Exact source provenance, actual authored dimensions unchanged, derived E01 reference and warning only; no new schema, no JSON/DXF/authored geometry edits. Old sample conditional outputs unchanged; actual A3 label/fit and 3width review mandatory.'},ensure_ascii=False,indent=2))
