@@ -3,7 +3,7 @@ import {describe,it,expect} from 'vitest';
 import type {Level,Opening,TenantContextV1,TenantEvidenceV1,Wall} from '../types';
 import {inspectTenantServiceReferenceLinkV1,prepareTenantServiceReferenceLinkV1,type TenantServiceReferenceSceneV1,type TenantAirReturnHandoffReferenceV1} from '../lib/tenantServiceReferenceCoordinationV1';
 import {beginTenantServiceReferenceAuthoringV1,prepareTenantServiceReferenceAuthoringSaveV1} from '../lib/tenantServiceReferenceAuthoringV1';
-import {TenantServiceReferencePanel,TenantServiceReferenceReadoutCard,TenantServiceReferenceAirSourceCard,tenantServiceReferencePage,blankServiceDraft,makeServiceDraftLink,type ServiceDraftInput} from './TenantServiceReferencePanel';
+import {TenantServiceReferencePanel,TenantServiceReferenceReadoutCard,TenantServiceReferenceAirSourceCard,tenantServiceReferencePage,verifyTenantServiceDraftV1,tenantServiceSaveRequestV1,blankServiceDraft,makeServiceDraftLink,type ServiceDraftInput} from './TenantServiceReferencePanel';
 
 const source:TenantEvidenceV1={state:'reference',label:'合成資料・未承認'};
 const level:Level={id:'l2',name:'2階',height:3.2,elevation:4.25,locked:false};
@@ -84,6 +84,26 @@ describe('P3c read-only reference list + unsaved draft UI, no App or persistence
   const review=tenantServiceReferencePage(rows,'review',99);expect(review.total).toBe(8);expect(review.page).toBe(1);expect(review.entries.map(v=>v.index)).toEqual([10,11]);
   expect(tenantServiceReferencePage(rows.slice(0,3),'review',0)).toMatchObject({effective:'all',total:3});
   expect(JSON.stringify(r.readout)).toBe(before);
+ });
+ it('save request exists only for exact current verified raw+captured preview and explicit save callback availability',()=>{
+  const s=scene(),st=state(s),a=session(s),d=input(),check=verifyTenantServiceDraftV1(st,a,d);
+  const before=JSON.stringify([st,d,check]);expect(check.kind).toBe('ok');
+  expect(tenantServiceSaveRequestV1(st,a,d,check,false,false)).toBeNull();
+  expect(tenantServiceSaveRequestV1(st,a,d,check,true,true)).toBeNull();
+  expect(tenantServiceSaveRequestV1(st,a,d,null,true,false)).toBeNull();
+  expect(tenantServiceSaveRequestV1({...st,readOnly:true},a,d,check,true,false)).toBeNull();
+  expect(tenantServiceSaveRequestV1({...st,scene:{...s,walls:[{...wall,end:{x:8.0001,y:0}}]}},a,d,check,true,false)).toBeNull();
+  expect(tenantServiceSaveRequestV1(st,a,{...d,linkEvidence:{...d.linkEvidence,label:'変更'}},check,true,false)).toBeNull();
+  const req=tenantServiceSaveRequestV1(st,a,d,check,true,false);expect(req).toMatchObject({session:a,rawDraft:{fingerprint:null,id:a.linkId},checkedLink:{id:a.linkId}});
+  expect(req?.checkedLink.fingerprint).not.toBeNull();expect(JSON.stringify([st,d,check])).toBe(before);
+ });
+ it('unverified wrong-host and unknown draft never yield save request; initial markup does not show a save action',()=>{
+  const s=scene(),st=state(s),a=session(s),d={...input(),hostWallId:'not-found'},check=verifyTenantServiceDraftV1(st,a,d);
+  expect(check.kind).toBe('fail');expect(tenantServiceSaveRequestV1(st,a,d,check,true,false)).toBeNull();
+  const d2={...input(),sourceOwner:'unknown' as const},check2=verifyTenantServiceDraftV1(st,a,d2);expect(check2.kind).toBe('fail');
+  expect(tenantServiceSaveRequestV1(st,a,d2,check2,true,false)).toBeNull();
+  const html=renderToStaticMarkup(<TenantServiceReferencePanel state={st} onSave={async()=>({ok:true,linkId:'link-a'})}/>);
+  expect(html).not.toContain('参考記録として保存（接続未設計）');
  });
  it('known exact reference and unknown are distinct and text escaped; no capacity values or approve button',()=>{
   const r=captured();const exact=renderToStaticMarkup(<TenantServiceReferenceReadoutCard link={r.link} row={r.readout}/>);

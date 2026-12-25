@@ -11,6 +11,7 @@ import {
  type TenantServiceReferenceAuthoringStateV1,type TenantServiceReferenceAuthoringSessionV1,type TenantServiceReferenceAuthoringIssue,
 } from '../lib/tenantServiceReferenceAuthoringV1';
 import {parseTenantServiceReferenceMetadataV1,sanitizeTenantAirReturnHandoffReferenceV1} from '../lib/tenantServiceReferenceMetadataV1';
+import type {TenantServiceReferenceSaveCallbackV1} from '../lib/tenantServiceReferenceCommitV1';
 import './TenantServiceReferencePanel.css';
 
 const owners={landlord:'貸主',tenant:'テナント',shared:'共用',unknown:'所有未確認'} as const;
@@ -122,10 +123,25 @@ export function tenantServiceReferencePage(rows:readonly TenantServiceReferenceR
 type InputsKey=readonly unknown[];
 const snapshot=(s:TenantServiceReferenceAuthoringStateV1):InputsKey=>[s.readOnly,s.links,s.scene.projectId,s.scene.activeLevelId,s.scene.context,s.scene.levels,s.scene.walls,s.scene.openings,s.scene.ceilings,s.scene.ventilationMountReferences,s.scene.airReturnHandoffs];
 const sameInputs=(a:InputsKey,b:InputsKey)=>a.length===b.length&&a.every((x,i)=>Object.is(x,b[i]));
-type DraftCheck={kind:'ok';link:TenantServiceReferenceLinkV1;row:TenantServiceReferenceReadout;inputs:InputsKey}|{kind:'fail';text:string;row?:TenantServiceReferenceReadout;inputs:InputsKey};
-export function TenantServiceReferencePanel({state}:{state:TenantServiceReferenceAuthoringStateV1}){
+type DraftCheck={kind:'ok';rawDraft:TenantServiceReferenceLinkV1;link:TenantServiceReferenceLinkV1;row:TenantServiceReferenceReadout;inputs:InputsKey}|{kind:'fail';text:string;row?:TenantServiceReferenceReadout;inputs:InputsKey};
+/** Verification remains a detached candidate; only App's fresh commit gate may save. */
+export function verifyTenantServiceDraftV1(state:TenantServiceReferenceAuthoringStateV1,session:TenantServiceReferenceAuthoringSessionV1,input:ServiceDraftInput):DraftCheck{
+ const inputs=snapshot(state),d=makeServiceDraftLink(session,input,state.scene);
+ if(!d)return {kind:'fail',text:'引渡し・対象・所有・資料を明示してください。',inputs};
+ const r=prepareTenantServiceReferenceAuthoringSaveV1(state,session,d);
+ return r.ok?{kind:'ok',rawDraft:d,link:r.link,row:r.readout,inputs}:{kind:'fail',text:authorIssues[r.issue]+(r.referenceIssue?' ／ '+issues[r.referenceIssue]:''),row:r.readout,inputs};
+}
+export function tenantServiceSaveRequestV1(state:TenantServiceReferenceAuthoringStateV1,session:TenantServiceReferenceAuthoringSessionV1|null,input:ServiceDraftInput,check:DraftCheck|null,available:boolean,pending:boolean){
+ const scene=state.scene,level=scene.levels.filter(l=>l.id===scene.activeLevelId);
+ if(!available||pending||state.readOnly||!scene.context||level.length!==1||level[0].locked||scene.context.levelId!==scene.activeLevelId||!session||check?.kind!=='ok'||!sameInputs(check.inputs,snapshot(state)))return null;
+ const fresh=makeServiceDraftLink(session,input,scene);
+ if(!fresh||JSON.stringify(fresh)!==JSON.stringify(check.rawDraft)||check.link.id!==session.linkId||check.link.fingerprint===null)return null;
+ return {session,rawDraft:check.rawDraft,checkedLink:check.link};
+}
+export function TenantServiceReferencePanel({state,onSave}:{state:TenantServiceReferenceAuthoringStateV1;onSave?:TenantServiceReferenceSaveCallbackV1}){
  const x=state.scene,c=x.context,[visible,setVisible]=useState(false),[page,setPage]=useState(0),[filter,setFilter]=useState<ServiceFilter>('all');
- const startRef=useRef<HTMLButtonElement>(null),draftHeading=useRef<HTMLHeadingElement>(null);
+ const startRef=useRef<HTMLButtonElement>(null),draftHeading=useRef<HTMLHeadingElement>(null),inFlight=useRef(false);
+ const [saving,setSaving]=useState(false);
  const [session,setSession]=useState<TenantServiceReferenceAuthoringSessionV1|null>(null),[input,setInput]=useState<ServiceDraftInput>(blankServiceDraft),[check,setCheck]=useState<DraftCheck|null>(null),[notice,setNotice]=useState('');
  const currentInputs=snapshot(state);
  const audit=useMemo(()=>visible?inspectTenantServiceReferenceLinksV1(state.links,x):null,[visible,state.links,x.context,x.projectId,x.activeLevelId,x.levels,x.walls,x.openings,x.ceilings,x.airReturnHandoffs,x.ventilationMountReferences]);
@@ -146,17 +162,31 @@ export function TenantServiceReferencePanel({state}:{state:TenantServiceReferenc
   if(!r.ok){setNotice(authorIssues[r.issue]);return;}
   setSession(r.session);setInput(blankServiceDraft());setCheck(null);setNotice('');requestAnimationFrame(()=>draftHeading.current?.focus());
  }
- function closeDraft(){setSession(null);setInput(blankServiceDraft());setCheck(null);setNotice('');requestAnimationFrame(()=>startRef.current?.focus());}
- function verify(){
-  if(!session)return;const d=makeServiceDraftLink(session,input,x);
-  if(!d){setCheck({kind:'fail',text:'引渡し・対象・所有・資料を明示してください。',inputs:currentInputs});return;}
-  const r=prepareTenantServiceReferenceAuthoringSaveV1(state,session,d);
-  setCheck(r.ok?{kind:'ok',link:r.link,row:r.readout,inputs:currentInputs}:{kind:'fail',text:authorIssues[r.issue]+(r.referenceIssue?' ／ '+issues[r.referenceIssue]:''),row:r.readout,inputs:currentInputs});
+ function closeDraft(){if(inFlight.current)return;setSession(null);setInput(blankServiceDraft());setCheck(null);setNotice('');requestAnimationFrame(()=>startRef.current?.focus());}
+ function verify(){if(session&&!inFlight.current)setCheck(verifyTenantServiceDraftV1(state,session,input));}
+ const saveRequest=tenantServiceSaveRequestV1(state,session,input,check,!!onSave,saving);
+ async function save(){
+  if(!onSave)return;
+  const request=tenantServiceSaveRequestV1(state,session,input,check,true,inFlight.current);
+  if(!request)return;
+  inFlight.current=true;setSaving(true);
+  try{
+   const receipt=await onSave(request.session,request.rawDraft,request.checkedLink);
+   if(receipt.ok&&receipt.linkId===request.checkedLink.id){
+    inFlight.current=false;closeDraft();setNotice('参考記録を保存しました（接続未設計）。元に戻すで取り消せます。');
+   }else{
+    // Never close or claim success on a wrong/stale/missing receipt. A fresh
+    // explicit verification is required to retry; preserve the user's draft.
+    const text=receipt.ok?'保存結果の参照IDが一致しません。現在の記録を確認してください。':(receipt.issue==='preview-changed'?'確認済み案と現状が一致しません。再確認してください。':authorIssues[receipt.issue])+(receipt.referenceIssue?' ／ '+issues[receipt.referenceIssue]:'');
+    setCheck({kind:'fail',text,row:receipt.ok?undefined:receipt.readout,inputs:currentInputs});
+   }
+  }catch{setCheck({kind:'fail',text:'保存結果を確認できません。現在の記録を確認してください。',inputs:currentInputs});}
+  finally{inFlight.current=false;setSaving(false);}
  }
  const sourceReady=input.sourceKind==='utility-handoff'?!!selectedUtility:!!selectedAir;
  const resultStale=check&&!sameInputs(check.inputs,currentInputs);
  return <section className="tsr-panel" data-role="tenant-service-reference-panel" aria-label="施設設備の取り合い参考" onKeyDown={e=>e.stopPropagation()}>
-  <button type="button" aria-expanded={visible} onClick={()=>{setVisible(v=>!v);setPage(0);setFilter('all');setSession(null);setCheck(null);setNotice('');}}>施設設備取り合い参考 ／ {visible?'表示中':'開く'}</button>
+  <button type="button" disabled={saving} aria-expanded={visible} onClick={()=>{setVisible(v=>!v);setPage(0);setFilter('all');setSession(null);setCheck(null);setNotice('');}}>施設設備取り合い参考 ／ {visible?'表示中':'開く'}</button>
   {visible&&<>
    <p className="tsr-notice">資料・IDの対応確認のみ。接続、空調容量、配管、設備穴、施工、法令、貸主承認は未判定です。一般還気は厨房排気の代替ではありません。</p>
    <p>{!c?'施設区画情報なし（元記録を保持し、新規案作成不可）':c.levelId===x.activeLevelId?'現在階の施設参照':'別階の施設参照（新規案作成不可）'}</p>
@@ -171,12 +201,12 @@ export function TenantServiceReferencePanel({state}:{state:TenantServiceReferenc
     {rows.length>0&&view.total===0&&<p>該当する記録なし。</p>}
     {view.pages>1&&<nav className="tsr-pages" aria-label="取り合い参照ページ"><button type="button" disabled={view.page===0} onClick={()=>setPage(view.page-1)}>前へ</button><span>{view.page+1} / {view.pages}</span><button type="button" disabled={view.page===view.pages-1} onClick={()=>setPage(view.page+1)}>次へ</button></nav>}
    </>}
-   {!session&&<button ref={startRef} type="button" disabled={disabled||audit?.ok===false} onClick={start}>新規参照の下書き（保存なし）</button>}
+   {!session&&<button ref={startRef} type="button" disabled={disabled||audit?.ok===false} onClick={start}>{onSave?'新規参照の下書き':'新規参照の下書き（保存なし）'}</button>}
    {notice&&<p role="status">{notice}</p>}
-   {session&&<section className="tsr-draft" data-role="tenant-service-reference-draft" aria-label="未保存の取り合い参考案">
-    <header className="tsr-draft-sticky"><h3 ref={draftHeading} tabIndex={-1}>新規取り合い参考案（未保存）</h3><button type="button" onClick={closeDraft}>下書きを閉じる（保存なし）</button></header><p>出典・所有は入力した参照資料の区分です。外部承認ではありません。</p>
+   {session&&<section className="tsr-draft" data-role="tenant-service-reference-draft" aria-label="未保存の取り合い参考案" aria-busy={saving}>
+    <header className="tsr-draft-sticky"><h3 ref={draftHeading} tabIndex={-1}>新規取り合い参考案（未保存）</h3><button type="button" disabled={saving} onClick={closeDraft}>下書きを閉じる（保存なし）</button></header><p>出典・所有は入力した参照資料の区分です。外部承認ではありません。</p>
     {disabled&&<p role="alert">階・閲覧状態が変わりました。確認できません。</p>}
-    <fieldset disabled={disabled} className="tsr-fields">
+    <fieldset disabled={disabled||saving} className="tsr-fields">
      <label>引渡し種別<select aria-label="引渡し種別" value={input.sourceKind} onChange={e=>change({...blankServiceDraft(),sourceKind:e.target.value as ServiceDraftInput['sourceKind']})}><option value="">明示選択</option><option value="utility-handoff">設備引渡し（電気・給排水等）</option><option value="air-return-handoff">一般還気引渡し（独立資料）</option></select></label>
      {input.sourceKind&&<label>引渡しID<select aria-label="引渡しID" value={input.sourceId} onChange={e=>change({...input,sourceId:e.target.value,sourceOwner:'',targetKind:'',targetId:'',hostWallId:'',targetOwner:'',targetEvidence:blankEvidence(),linkEvidence:blankEvidence()})}><option value="">明示選択</option>{input.sourceKind==='utility-handoff'?utilitySources.map((h,i)=><option key={i} value={h.id}>{h.name} ／ {utility[h.kind]} ／ {h.id}</option>):returnSources.map((h,i)=><option key={i} value={h.id}>一般還気 ／ {h.id}</option>)}</select></label>}
      {input.sourceKind==='utility-handoff'&&selectedUtility&&<><p>{evidenceLabel(selectedUtility.evidence)} ／ {selectedUtility.location?'位置資料あり':'位置未確認'}</p><OwnerSelect label="引渡し所有（資料参照）" value={input.sourceOwner} onChange={v=>change({...input,sourceOwner:v})}/></>}
@@ -189,6 +219,7 @@ export function TenantServiceReferencePanel({state}:{state:TenantServiceReferenc
     </fieldset>
     {check&&resultStale&&<p className="tsr-error" role="alert">参照条件が変わりました。旧確認結果は無効です。案を閉じて再入力してください。</p>}
     {check&&!resultStale&&(check.kind==='ok'?<section data-role="tenant-service-reference-preview"><p role="status">資料参照案の確認結果（未保存・接続未設計）</p><TenantServiceReferenceReadoutCard row={check.row} link={check.link} expandedByDefault/></section>:<section className="tsr-error" role="alert"><strong>確認保留（未保存）</strong><p>{check.text}</p>{check.row?.issues.map((issue,i)=><p key={i}>{issues[issue]}</p>)}</section>)}
+    {onSave&&check?.kind==='ok'&&<button type="button" className="tsr-save" disabled={!saveRequest||saving} onClick={()=>void save()}>{saving?'参考記録を保存中…':'参考記録として保存（接続未設計）'}</button>}
    </section>}
   </>}
  </section>;

@@ -9,6 +9,9 @@ import {prepareTenantFrontageAuthoringSave,type FrontageAuthoringSession,type Fr
 import {TenantContextAuthoring} from './components/TenantContextAuthoring';
 import {TenantConstraintAuditPanel} from './components/TenantConstraintAuditPanel';
 import {TenantServiceReferencePanel} from './components/TenantServiceReferencePanel';
+import {prepareTenantServiceReferenceCommitV1,type TenantServiceReferenceSaveCallbackV1,type TenantServiceReferenceSaveResultV1} from './lib/tenantServiceReferenceCommitV1';
+import type {TenantServiceReferenceAuthoringStateV1,TenantServiceReferenceAuthoringSessionV1} from './lib/tenantServiceReferenceAuthoringV1';
+import type {TenantServiceReferenceLinkV1} from './lib/tenantServiceReferenceCoordinationV1';
 import {prepareTenantContextAuthoringSave,type TenantContextAuthoringSession,type TenantContextAuthoringState,type TenantContextAuthoringIssue,type TenantContextAuthoringImpact} from './lib/tenantContextAuthoringV1';
 import { TenantContextPanel, type TenantContextDisplay } from './components/TenantContextReference';
 import { PlanningReservationPanel, type PlanningReservationDisplay } from './components/PlanningReservationReference';
@@ -157,10 +160,14 @@ interface AppHistory {
   future: HistoryState[];
   lastKey: string | null;
   lastTime: number;
+  // Ephemeral UI transaction receipt. Not part of present/past/future or document serialization.
+  tenantServiceReferenceReceipt?: {requestId:number;result:TenantServiceReferenceSaveResultV1};
 }
 
 type HistoryAction =
   | { type: 'commit'; next: HistoryState; key?: string }
+  | { type:'commitTenantServiceReference';requestId:number;expected:HistoryState;activeLevelId:string;readOnly:boolean;
+      session:TenantServiceReferenceAuthoringSessionV1;rawDraft:TenantServiceReferenceLinkV1;checkedLink:TenantServiceReferenceLinkV1 }
   | { type: 'transient'; next: HistoryState }
   | { type: 'commitFrom'; base: HistoryState; next: HistoryState }
   | { type: 'undo' }
@@ -179,7 +186,39 @@ function normalizeHistoryWallHosts(state: HistoryState): HistoryState {
   return fixtures===state.fixtures?state:{...state,fixtures};
 }
 
+function serviceReferenceState(current:HistoryState,activeLevelId:string,readOnly:boolean):TenantServiceReferenceAuthoringStateV1{
+  return {scene:{projectId:current.project.id,context:current.project.tenantContext,activeLevelId,levels:current.levels,
+    walls:current.walls,openings:current.openings,ceilings:current.ceilings,
+    ventilationMountReferences:current.project.ventilationMountReferencesV1,airReturnHandoffs:current.project.tenantAirReturnHandoffReferencesV1},
+    links:current.project.tenantServiceReferenceLinksV1,readOnly};
+}
+
 export function historyReducer(state: AppHistory, action: HistoryAction): AppHistory {
+  if(action.type==='commitTenantServiceReference'){
+    const receipt=(result:TenantServiceReferenceSaveResultV1)=>({requestId:action.requestId,result});
+    // CAS against the last committed document object: another queued history
+    // action must not be overwritten by a stale full-state spread.
+    if(state.present!==action.expected)return {...state,tenantServiceReferenceReceipt:receipt({ok:false,issue:'stale-session'})};
+    const current=state.present;
+    const checked=prepareTenantServiceReferenceCommitV1(current.project,serviceReferenceState(current,action.activeLevelId,action.readOnly),
+      action.session,action.rawDraft,action.checkedLink);
+    if(!checked.ok)return {...state,tenantServiceReferenceReceipt:receipt(checked)};
+    const project={...current.project,...checked.projectPatch};
+    if(projectArchitectureGeometrySignature(current.project)!==projectArchitectureGeometrySignature(project))
+      return {...state,tenantServiceReferenceReceipt:receipt({ok:false,issue:'stale-session'})};
+    // Metadata-only: never invoke fixture host normalization or topology regeneration.
+    // One keyless immutable history step, same history limit/redo reset as ordinary commit.
+    return {past:[...state.past,current].slice(-HISTORY_LIMIT),present:{...current,project},future:[],lastKey:null,lastTime:0,
+      tenantServiceReferenceReceipt:receipt({ok:true,linkId:checked.link.id})};
+  }
+  const next=historyReducerCore(state,action);
+  // Keep a pending receipt across batched unrelated actions until the mounted
+  // effect can settle it. It stays outside every serialized HistoryState.
+  return state.tenantServiceReferenceReceipt&&next!==state&&next.tenantServiceReferenceReceipt!==state.tenantServiceReferenceReceipt
+    ?{...next,tenantServiceReferenceReceipt:state.tenantServiceReferenceReceipt}:next;
+}
+
+function historyReducerCore(state:AppHistory,action:Exclude<HistoryAction,{type:'commitTenantServiceReference'}>):AppHistory{
   switch (action.type) {
     case 'commit': {
       const next = normalizeHistoryWallHosts(protectLockedLevelEdits(state.present, action.next));
@@ -731,6 +770,8 @@ export default function App() {
   const activeLevelIdRef = useRef(activeLevelId);
   const levelSelectionGenerationRef = useRef(0);
   const presentRef = useRef(history.present);
+  const serviceReferenceSaveSequenceRef=useRef(0);
+  const serviceReferencePendingRef=useRef<{requestId:number;projectId:string;linkId:string;checkedLinkJson:string;resolve:(r:TenantServiceReferenceSaveResultV1)=>void}|null>(null);
   presentRef.current = history.present;
   interactionModeRef.current = interactionMode;
   const frontageAuthoringLiveRef=useRef({tenantUI,tenantVisible,viewMode,rightTab,topologyPending});
@@ -873,10 +914,24 @@ export default function App() {
     threeRef.current = null;
   }, [threeMountPolicy.mount]);
 
+  useEffect(()=>{
+    const pending=serviceReferencePendingRef.current,receipt=history.tenantServiceReferenceReceipt;
+    if(!pending||!receipt||pending.requestId!==receipt.requestId)return;
+    serviceReferencePendingRef.current=null;
+    // A later batched Undo/import can remove the just-saved record before paint.
+    // Do not show a success acknowledgement for a record no longer present.
+    const stillPresent=receipt.result.ok&&receipt.result.linkId===pending.linkId&&history.present.project.id===pending.projectId&&
+      history.present.project.tenantServiceReferenceLinksV1?.some(row=>JSON.stringify(row)===pending.checkedLinkJson);
+    pending.resolve(receipt.result.ok&&!stillPresent?{ok:false,issue:'stale-session'}:receipt.result);
+  },[history.tenantServiceReferenceReceipt,history.present]);
+
   useEffect(() => {
     appMountedRef.current = true;
     return () => {
       appMountedRef.current = false;
+      const pending=serviceReferencePendingRef.current;
+      serviceReferencePendingRef.current=null;
+      pending?.resolve({ok:false,issue:'stale-session'});
       assetImportAbortRef.current?.abort();
       threeHandleWaitersRef.current.forEach((waiter) => {
         clearTimeout(waiter.timeout);
@@ -1124,6 +1179,23 @@ export default function App() {
     // One key-less history commit of reference metadata only. No opening/fixture/placement or generated architecture edit.
     return await commit({project:{...current.project,ventilationMountReferencesV1:result.references}})?{ok:true}:{ok:false,issue:'stale'};
   },[commit]);
+
+  const saveTenantServiceReferenceDraft=useCallback<TenantServiceReferenceSaveCallbackV1>((session,rawDraft,checkedLink)=>{
+    if(!appMountedRef.current||serviceReferencePendingRef.current)return Promise.resolve({ok:false,issue:'stale-session'});
+    const current=presentRef.current,live=frontageAuthoringLiveRef.current,activeLevelId=activeLevelIdRef.current;
+    const readOnly=interactionModeRef.current!=='editing'||live.topologyPending||live.viewMode!=='plan'||live.rightTab!=='view';
+    const fresh=serviceReferenceState(current,activeLevelId,readOnly);
+    const prepared=prepareTenantServiceReferenceCommitV1(current.project,fresh,session,rawDraft,checkedLink);
+    if(!prepared.ok)return Promise.resolve(prepared);
+    const requestId=++serviceReferenceSaveSequenceRef.current;
+    // The lease is installed synchronously before dispatch and released only by
+    // its matching reducer receipt (not a Promise completion before React paint).
+    return new Promise<TenantServiceReferenceSaveResultV1>(resolve=>{
+      serviceReferencePendingRef.current={requestId,projectId:current.project.id,linkId:prepared.link.id,checkedLinkJson:JSON.stringify(prepared.link),resolve};
+      dispatch({type:'commitTenantServiceReference',requestId,expected:current,activeLevelId,readOnly,
+        session:{...session},rawDraft:JSON.parse(JSON.stringify(rawDraft)),checkedLink:JSON.parse(JSON.stringify(checkedLink))});
+    });
+  },[]);
 
   const saveTenantContextDraft=useCallback(async(session:TenantContextAuthoringSession,draft:NonNullable<StoreProject['tenantContext']>,acknowledgedImpact?:TenantContextAuthoringImpact):Promise<{ok:true}|{ok:false;issue:TenantContextAuthoringIssue;impact?:TenantContextAuthoringImpact}>=>{
     const current=presentRef.current,live=frontageAuthoringLiveRef.current;
@@ -3427,6 +3499,7 @@ export default function App() {
             {rightTab === 'view' && viewMode==='plan' && (tenantContext!==undefined || project.tenantServiceReferenceLinksV1!==undefined || project.tenantAirReturnHandoffReferencesV1!==undefined) && <TenantServiceReferencePanel
               key={project.id+':'+(tenantContext?.id??'no-context')+':'+resolvedActiveLevelId}
               state={{scene:{projectId:project.id,context:tenantContext,activeLevelId:resolvedActiveLevelId,levels,walls,openings,ceilings,ventilationMountReferences:project.ventilationMountReferencesV1,airReturnHandoffs:project.tenantAirReturnHandoffReferencesV1},links:project.tenantServiceReferenceLinksV1,readOnly:interactionMode==='viewing'||topologyPending}}
+              onSave={saveTenantServiceReferenceDraft}
             />}
             {rightTab === 'view' && (
               <ViewPanel

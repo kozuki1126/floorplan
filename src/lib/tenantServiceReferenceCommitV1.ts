@@ -22,6 +22,9 @@ export type TenantServiceReferenceCommitFailureV1={
 export type TenantServiceReferenceCommitResultV1=
  |{ok:true;projectPatch:{tenantServiceReferenceLinksV1:TenantServiceReferenceLinkV1[]};link:TenantServiceReferenceLinkV1}
  |TenantServiceReferenceCommitFailureV1;
+/** Shared Panel/App callback contract; only a matching committed link ID is success. */
+export type TenantServiceReferenceSaveResultV1={ok:true;linkId:string}|TenantServiceReferenceCommitFailureV1;
+export type TenantServiceReferenceSaveCallbackV1=(session:TenantServiceReferenceAuthoringSessionV1,rawDraft:TenantServiceReferenceLinkV1,checkedLink:TenantServiceReferenceLinkV1)=>Promise<TenantServiceReferenceSaveResultV1>;
 const fail=(issue:TenantServiceReferenceCommitFailureV1['issue']):TenantServiceReferenceCommitFailureV1=>({ok:false,issue});
 const metadataFailure=(issue:TenantServiceReferenceStorageIssue):TenantServiceReferenceCommitFailureV1=>({
  ok:false,issue:issue==='complexity-limit'?'complexity-limit':issue==='duplicate-pair'?'duplicate-link':'invalid-collection',storageIssue:issue,
