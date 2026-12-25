@@ -1,0 +1,25 @@
+--- a/src/components/ThreePreview.tsx
++++ b/src/components/ThreePreview.tsx
+@@ -32,6 +32,7 @@
+ import { auditThreeShaderLease } from '../lib/threeShaderLeaseAdapter';
+ import { releaseShaderMaterialLease, SOFTWARE_SHADER_LEASE_CAP } from '../lib/shaderMaterialLease';
+ import { stageAtomicNativePreview, validateNativeBatchPlan, verifyNativeBatchEvidence } from '../lib/atomicNativePreview';
++import { isExactNkb11AtomicPilot } from '../lib/nkb11AtomicPilot';
+ import { verifiedImportedFixtureScale } from '../lib/verifiedImportScale';
+ import { decideCameraViewRequest, isSafeSelectedNdc, validateCameraViewToken, type CameraViewFrame, type CameraViewToken } from '../lib/cameraViewContract';
+ import { levelElevation, levelHeight, levelWorldY } from '../lib/levels';
+@@ -5887,10 +5888,11 @@
+     };
+     const focusController={request:requestFocus,clear:clearFocus};
+     focusNearRef.current=focusController;
+-    // Strict initial pilot: software, overview, one active level, no clipping/isolation, full 12-model budget only.
+-    // Existing hardware, Near, user-adjusted views, sections and small populations retain their exact path.
++    // Existing full-12 admission unchanged. Independent exact NKB11 experiment only;
++    // every other smaller population retains the direct path.
+     const batchRenderer=rendererRef.current,batchCamera=cameraRef.current,batchScene=sceneRef.current;
+-    const batchEligible=fastBuiltinReady&&webglRendererClass==='software'&&importRequests.length===FAST_BUILTIN_PREVIEW_BUDGET.models
++    const batchEligible=fastBuiltinReady&&webglRendererClass==='software'&&(importRequests.length===FAST_BUILTIN_PREVIEW_BUDGET.models
++      ||(importRequests.length===11&&!selection&&isExactNkb11AtomicPilot({project,levels,verticalConnections,zones,fixtures,obstacles,walls,openings,ceilings},importRequests,fastPlan,qualityStateKey)))
+       &&levels.length===1&&!validationFocus&&!sectionBoxRef.current.enabled&&!viewIsolationRef.current
+       &&cameraPresetRef.current==='iso'&&!cameraUserAdjustedRef.current&&canvas?.dataset.cameraFrameSafe==='true'
+       &&!!batchRenderer&&!!batchCamera&&!!batchScene&&importRequests.every(({fixture})=>fixture.levelId===activeLevelIdRef.current);
