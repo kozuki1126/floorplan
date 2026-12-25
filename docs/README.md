@@ -37,5 +37,6 @@
 - [Round 13 安定チェックポイント](AAA_ROUND13_CHECKPOINT.md)
 - [Round 14 実装・受入チェックポイント](AAA_ROUND14_CHECKPOINT.md)
 - [Round 15 実ブラウザ受入チェックポイント](AAA_ROUND15_CHECKPOINT.md)
+- [業態別アセットモデリング・優先順位ロードマップ（2026-12-25）](AAA_ASSET_MODELING_ROADMAP_20261225.md)
 
 索引の相対リンクはリリースゲートで実在確認する。実装と設計書が競合する場合は、`src/types.ts`、`src/lib/storage.ts`、回帰テストを現行仕様の正本とし、同じ変更内で文書を追従させる。
