@@ -2355,3 +2355,39 @@ it('MBK4 exact plan shows concealed divider only; no visible rail or support',()
   expect(s).toContain('data-reference-kind="occluded-under-top"');expect(s).not.toContain('fixture-mbk4-visible-rail');
  }
 });
+
+it('MRS-060 plan source glyph aligns to native front=-Y, not standalone front-down, under exact arbitrary rotations',()=>{
+ const f:Fixture={...fixture,id:'mrs060-axis',kind:'fridge',assetPresetId:'galilei-mrs060fwsr2-15-closed-rear7435-reference',shapeKey:'freezer-single-glass-door-six-shelf-closed-reference',manufacturer:'フクシマガリレイ株式会社',model:'MRS-060FWSR2-15',sourceUrl:'https://www.galilei.co.jp/Files/siyozu/MRS-060FWSR2-15.pdf',width:.602,depth:.7435,height:1.5,rotation:0,phase:'new',placementMode:'floor'};
+ type N=ReturnType<typeof parseSvg>;
+ const walk=(n:N,pred:(a:N)=>boolean):N[]=>[...(pred(n)?[n]:[]),...n.children.flatMap(c=>walk(c,pred))];
+ for(const rotation of [0,90,180,37.125]){
+  const doc=floorplan({fixtures:[{...f,rotation}],zones:[]}),before=JSON.stringify(doc),root=parseSvg(buildPlanSvg(doc));
+  const group=walk(root,n=>n.name==='g'&&n.children.some(c=>c.attributes['data-role']==='fixture-mrs060-front-strip-reference'))[0]!;
+  const b=group.children.find(c=>c.attributes['data-role']==='fixture-mrs060-nominal-body-reference')!,front=group.children.find(c=>c.attributes['data-role']==='fixture-mrs060-front-strip-reference')!,rear=group.children.find(c=>c.attributes['data-role']==='fixture-mrs060-rear-strip-reference')!,door=group.children.find(c=>c.attributes['data-role']==='fixture-mrs060-door-reference')!;
+  const y=(n:N)=>Number(n.attributes.y),h=(n:N)=>Number(n.attributes.height),scale=Number(root.attributes['data-scale-svg-units-per-meter']);
+  expect(h(front)/scale).toBeCloseTo(.0935,8);expect(h(b)/scale).toBeCloseTo(.6,8);expect(h(rear)/scale).toBeCloseTo(.05,8);
+  expect(y(front)+h(front)).toBeCloseTo(y(b),8);expect(y(b)+h(b)).toBeCloseTo(y(rear),8);
+  expect((Number(door.attributes.y1)-y(front))/scale).toBeCloseTo(.046,8);
+  const transform=group.attributes.transform!,p=transform.match(/^rotate\(([^ ]+) ([^ ]+) ([^)]+)\)$/)!;expect(Number(p[1])).toBe(rotation);
+  const cx=Number(p[2]),cy=Number(p[3]),rad=rotation*Math.PI/180,frontNormal={x:Math.sin(rad),y:-Math.cos(rad)};
+  const v=(r:N)=>{const dx=Number(r.attributes.x)+Number(r.attributes.width)/2-cx,dy=y(r)+h(r)/2-cy;return {x:dx*Math.cos(rad)-dy*Math.sin(rad),y:dx*Math.sin(rad)+dy*Math.cos(rad)};};
+  expect(v(front).x*frontNormal.x+v(front).y*frontNormal.y).toBeGreaterThan(0);expect(v(rear).x*frontNormal.x+v(rear).y*frontNormal.y).toBeLessThan(0);
+  const poly=walk(root,n=>n.attributes['data-fixture-id']===f.id&&n.name==='polygon')[0]!;expect(poly.attributes.points).toBeTruthy();expect(JSON.stringify(doc)).toBe(before);
+ }
+});
+
+describe('schedule footer print safe lane',()=>{
+ it('wraps overflow without changing plan scale, font or reference content; long level name remains recorded',()=>{
+  const d=floorplan({project:{...project,frontage:7,depth:11},zones:[{...zone,width:7,depth:3}],fixtures:[]});
+  const svg=buildPlanSvg(d);const root=parseSvg(svg);
+  const walk=(n:ReturnType<typeof parseSvg>,role:string):ReturnType<typeof parseSvg>[]=>[...(n.attributes['data-role']===role?[n]:[]),...n.children.flatMap(c=>walk(c,role))];
+  const footer=walk(root,'zone-schedule-scale-footer')[0]!;
+  expect(footer).toBeDefined();expect(footer.attributes['data-line-count']).toBe('2');expect(footer.attributes['font-size']).toBe('14');
+  expect(footer.attributes['data-source-text']).toContain('入口側を下');expect(footer.attributes['data-source-text']).toContain('全ゾーン');
+  const spans=footer.children.filter(c=>c.name==='tspan');expect(spans).toHaveLength(2);expect(Number(spans[1]!.attributes.y)-Number(spans[0]!.attributes.y)).toBe(16);
+  expect(root.attributes['data-scale-denominator']).toBe('100');
+  expect(spans.every(t=>auditScheduleTextWidth(t.children[0]?.text??'',14)<=Number(footer.attributes['data-safe-right'])-Number(t.attributes.x))).toBe(true);
+  const long={...d,levels:d.levels.map(l=>({...l,name:'とても長い検証専用階名称'.repeat(12)}))};
+  const longFooter=walk(parseSvg(buildPlanSvg(long)),'zone-schedule-scale-footer')[0]!;expect(longFooter.attributes['data-source-text']).toContain(long.levels[0]!.name);expect(longFooter.children[1]?.children[0]?.text).toContain('…');
+ });
+});

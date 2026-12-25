@@ -10,6 +10,7 @@ import convenienceKzBoardText from '../../assets/samples/convenience-board-gondo
 import bakeryTreNbText from '../../assets/samples/bakery-tre-nb-width-trial.json?raw';
 import ramenHr120btText from '../../assets/samples/ramen-hr120bt-cold-access-trial.json?raw';
 import ramenMrycl06Text from '../../assets/samples/ramen-mrycl06-fixed-trial.json?raw';
+import convenienceMrs060Text from '../../assets/samples/convenience-mrs060-closed-freezer-trial.json?raw';
 import ramenMihl10Text from '../../assets/samples/ramen-mihl10-reference-trial.json?raw';
 import bakeryMbk4Text from '../../assets/samples/bakery-mbk4-stand-trial.json?raw';
 import bakeryEquipmentText from '../../assets/samples/bakery-equipment-line.json?raw';
@@ -29,6 +30,7 @@ manifest.scenes.push(JSON.parse(ramenHr120btText) as BusinessSampleManifest);
 manifest.scenes.push(JSON.parse(ramenMrycl06Text) as BusinessSampleManifest);
 manifest.scenes.push(JSON.parse(bakeryMbk4Text) as BusinessSampleManifest);
 manifest.scenes.push(JSON.parse(ramenMihl10Text) as BusinessSampleManifest);
+manifest.scenes.push(JSON.parse(convenienceMrs060Text) as BusinessSampleManifest);
 export const BUSINESS_SAMPLE_CHOICES=manifest.scenes.map(s=>({id:s.id,title:s.title,footprintMm:s.footprintMm,fixtureCount:s.fixtures.length,gapCount:s.gaps.length}));
 export function resolveBusinessSampleSelection(id:string){return BUSINESS_SAMPLE_CHOICES.find(s=>s.id===id)??null;}
 /** Uses the ordinary import confirmation; does not modify a current document. */

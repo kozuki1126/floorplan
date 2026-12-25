@@ -58,6 +58,8 @@ import mbk4NearUrl from '../assets/builtin/maruzen-mbk4-stand770645850-v0.1.0-ne
 import mbk4FarUrl from '../assets/builtin/maruzen-mbk4-stand770645850-v0.1.0-far.glb?inline';
 import mihl10NearUrl from '../assets/builtin/maruzen-mihl10-back1325-reference-v0.1.0-near.glb?inline';
 import mihl10FarUrl from '../assets/builtin/maruzen-mihl10-back1325-reference-v0.1.0-far.glb?inline';
+import mrs060NearUrl from '../assets/builtin/galilei-mrs060fwsr2-15-closed-rear7435-reference-v0.1.0-near.glb?inline';
+import mrs060FarUrl from '../assets/builtin/galilei-mrs060fwsr2-15-closed-rear7435-reference-v0.1.0-far.glb?inline';
 import checkoutSmalltopNearUrl from '../assets/builtin/storeexpress-61-830-18-1-white-smalltop-open-h1100-v0.1.0-near.glb?inline';
 import checkoutSmalltopFarUrl from '../assets/builtin/storeexpress-61-830-18-1-white-smalltop-open-h1100-v0.1.0-far.glb?inline';
 import mgf18kNearUrl from '../assets/builtin/maruzen-mgf18k-bg-chimney1015-v0.1.2-near.glb?inline';
@@ -311,6 +313,8 @@ const records=Object.freeze([
   record('maruzen-mbk4-stand770645850','far','MBK-4（組込・単体・左7段レール・右開口参考）',mbk4FarUrl,'0.1.0'),
   record('maruzen-mihl10-back1325-reference','near','MIHL-10（組込・低床・静止OFF・D765推定参考）',mihl10NearUrl,'0.1.0'),
   record('maruzen-mihl10-back1325-reference','far','MIHL-10（組込・低床・静止OFF・D765推定参考）',mihl10FarUrl,'0.1.0'),
+  record('galilei-mrs060fwsr2-15-closed-rear7435-reference','near','MRS-060FWSR2-15（組込・閉扉・6棚・背50/前93.5込参考）',mrs060NearUrl,'0.1.0'),
+  record('galilei-mrs060fwsr2-15-closed-rear7435-reference','far','MRS-060FWSR2-15（組込・閉扉・6棚・背50/前93.5込参考）',mrs060FarUrl,'0.1.0'),
   record('storeexpress-61-830-18-1-white-smalltop-open-h1100','near','61-830-18-1（組込・白小天板付H1100静止参考）',checkoutSmalltopNearUrl,'0.1.0'),
   record('storeexpress-61-830-18-1-white-smalltop-open-h1100','far','61-830-18-1（組込・白開口・小天板軽量参考）',checkoutSmalltopFarUrl,'0.1.0'),
   record('maruzen-mgf18k-bg-chimney1015','near','MGF-18K（組込・BG煙突込H1015空槽参考）',mgf18kNearUrl,'0.1.2'),

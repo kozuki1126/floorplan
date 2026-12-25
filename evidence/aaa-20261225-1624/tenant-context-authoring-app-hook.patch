@@ -1,0 +1,39 @@
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -3,6 +3,8 @@
+ import {VentilationMountReferencePanel} from './components/VentilationMountReferencePanel';
+ import {TenantFrontageAuthoring} from './components/TenantFrontageAuthoring';
+ import {prepareTenantFrontageAuthoringSave,type FrontageAuthoringSession,type FrontageAuthoringState,type AuthoringIssue} from './lib/tenantFrontageAuthoring';
++import {TenantContextAuthoring} from './components/TenantContextAuthoring';
++import {prepareTenantContextAuthoringSave,type TenantContextAuthoringSession,type TenantContextAuthoringState,type TenantContextAuthoringIssue,type TenantContextAuthoringImpact} from './lib/tenantContextAuthoringV1';
+ import { TenantContextPanel, type TenantContextDisplay } from './components/TenantContextReference';
+ import { PlanningReservationPanel, type PlanningReservationDisplay } from './components/PlanningReservationReference';
+ import { planningReferenceStatus } from './lib/planningReservationReference';
+@@ -1103,6 +1105,16 @@
+     if(!result.ok)return result;
+     // Deliberately no commit key/coalescing, projection edits, level or export changes.
+     return await commit({project:{...current.project,tenantFrontageLayouts:result.layouts}})?{ok:true}:{ok:false,issue:'stale'};
++  },[commit]);
++
++  const saveTenantContextDraft=useCallback(async(session:TenantContextAuthoringSession,draft:NonNullable<StoreProject['tenantContext']>,acknowledgedImpact?:TenantContextAuthoringImpact):Promise<{ok:true}|{ok:false;issue:TenantContextAuthoringIssue;impact?:TenantContextAuthoringImpact}>=>{
++    const current=presentRef.current,live=frontageAuthoringLiveRef.current;
++    const freshState:TenantContextAuthoringState={projectId:current.project.id,context:current.project.tenantContext,levels:current.levels,activeLevelId:activeLevelIdRef.current,
++      layouts:current.project.tenantFrontageLayouts,readOnly:interactionModeRef.current==='viewing'||live.topologyPending||live.viewMode!=='plan'||live.rightTab!=='view'};
++    const result=prepareTenantContextAuthoringSave(freshState,session,draft,acknowledgedImpact);
++    if(!result.ok)return result;
++    // Single uncoalesced context-only history commit; layouts and real plan stay unchanged.
++    return await commit({project:{...current.project,tenantContext:result.context}})?{ok:true}:{ok:false,issue:'stale'};
+   },[commit]);
+ 
+   const updateProject = useCallback(
+@@ -3358,6 +3370,10 @@
+                 onScopeChange={setAnalysisScopeMode}
+               />
+             )}
++            {rightTab === 'view' && viewMode==='plan' && <TenantContextAuthoring
++              state={{projectId:project.id,context:tenantContext,levels,activeLevelId:resolvedActiveLevelId,layouts:project.tenantFrontageLayouts,readOnly:interactionMode==='viewing'||topologyPending}}
++              onSave={saveTenantContextDraft}
++            />}
+             {rightTab === 'view' && viewMode==='plan' && tenantContext && <TenantContextPanel
+               context={tenantContext} levels={levels} activeLevelId={resolvedActiveLevelId} visible={tenantVisible}
+               selectedEdgeId={tenantVisible?tenantUI.selectedEdgeId:null}

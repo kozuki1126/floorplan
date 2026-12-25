@@ -2145,3 +2145,16 @@ it('MBK4 exact plan shows concealed divider only; no visible rail or support',()
   expect(s).toContain('data-reference-kind="occluded-under-top"');expect(s).not.toContain('fixture-mbk4-visible-rail');
  }
 });
+
+it('MRS-060 Editor2D front strip and closed door follow upper local notch, rear projection opposite, all rotations',()=>{
+ const f:Fixture={...createFixture('fridge',2,3),id:'mrs060-axis',assetPresetId:'galilei-mrs060fwsr2-15-closed-rear7435-reference',shapeKey:'freezer-single-glass-door-six-shelf-closed-reference',manufacturer:'フクシマガリレイ株式会社',model:'MRS-060FWSR2-15',sourceUrl:'https://www.galilei.co.jp/Files/siyozu/MRS-060FWSR2-15.pdf',width:.602,depth:.7435,height:1.5,rotation:0,phase:'new',placementMode:'floor'};
+ for(const rotation of [0,90,180,37.125]){
+  const q={...f,rotation},markup=renderEditor(false,{fixtures:[q],initialScale:150});
+  const attr=(role:string,key:string)=>{const node=markup.match(new RegExp('<(?:rect|line)[^>]*data-role="'+role+'"[^>]*>'))?.[0];expect(node).toBeTruthy();return Number(node!.match(new RegExp('(?:^| )'+key+'="([^"]+)"'))?.[1]);};
+  const front='fixture-mrs060-front-strip-reference',body='fixture-mrs060-nominal-body-reference',rear='fixture-mrs060-rear-strip-reference',door='fixture-mrs060-door-reference';
+  expect(attr(front,'y')).toBeCloseTo(q.y,8);expect(attr(front,'height')).toBeCloseTo(.0935,8);expect(attr(body,'y')).toBeCloseTo(q.y+.0935,8);expect(attr(body,'height')).toBeCloseTo(.6,8);expect(attr(rear,'y')).toBeCloseTo(q.y+.6935,8);expect(attr(rear,'height')).toBeCloseTo(.05,8);expect(attr(door,'y1')).toBeCloseTo(q.y+.046,8);
+  const cx=q.x+q.width/2,cy=q.y+q.depth/2;expect(markup).toContain('transform="rotate('+rotation+' '+cx+' '+cy+')"');
+  const notch=markup.match(/<line[^>]*stroke="#ffffff"[^>]*stroke-opacity="0.75"[^>]*>/g)?.find(x=>x.includes('y1="'+(q.y+.06)+'"'));expect(notch).toBeTruthy();
+  const rect=markup.match(/<rect[^>]*data-editor-entity="fixture"[^>]*>/)?.[0];expect(rect).toContain('width="0.602"');expect(rect).toContain('height="0.7435"');expect(markup).not.toContain('fixture-mrs060-shelf-reference');
+ }
+});

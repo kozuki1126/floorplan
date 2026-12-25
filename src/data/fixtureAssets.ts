@@ -978,6 +978,14 @@ export const FIXTURE_ASSET_PRESETS: FixtureAssetPreset[] = [
     sourceNote: '公式公称本体600×750×450mm、BG750・上部125の公式総高H1325。前操作ノブの未寸法突出15mmは独立推定、モデル参照D765は公称/設置寸法保証ではない。黒プレート500角・脚芯486×593を資料値とし、赤2輪・操作/脚外形は独立近似。空・静止OFF、鍋/コード/別売センサー/S水栓/K別型なし。加熱・保温・電気・支持・荷重・安全・施工未認証。',
   },
   {
+    id: 'galilei-mrs060fwsr2-15-closed-rear7435-reference', category: 'refrigeration',
+    label: 'MRS-060FWSR2-15 冷凍リーチイン（閉扉・6棚・背50/前93.5含参考D743.5）',
+    manufacturer: 'フクシマガリレイ株式会社', model: 'MRS-060FWSR2-15', kind: 'fridge',
+    widthMm: 602, depthMm: 743.5, heightMm: 1500, color: '#e4e6e5',
+    sourceUrl: 'https://www.galilei.co.jp/Files/siyozu/MRS-060FWSR2-15.pdf',
+    sourceNote: '公式2025.03.28 公称600(正面602)×650×1500mm、閉参考602×743.5×1500（胴D600・後2タブ50・前取手93.5）。開110°D1262・横227、調整H1510は別資料値のみ。庫内500×525×1029、6棚490×400・ピッチ155/155/130/130/130、棚高FL450/605/760/890/1020/1150は推定固定参考。三重玻璃は資料値、実モデル単一透過面。光学・冷却・照明・扉/調整動作・電気・排水・荷重・支持・固定・施工未認証。コード/ホースなし。旧family写真は参考のみ。',
+  },
+  {
     id: 'maruzen-mrycl06-fixed-lift1190', category: 'kitchen',
     label: 'MRY-CL06 涼厨自動ゆで麺機（空・籠なし・固定リフト参考H1190）',
     manufacturer: 'マルゼン', model: 'MRY-CL06', kind: 'custom',
@@ -1831,6 +1839,7 @@ const ASSET_RENDER_PROFILES: Record<string, AssetRenderProfile> = {
   'maruzen-mshc30se-ramp-reference': { shapeKey: 'cart-in-disinfection-cabinet-ramp-reference', placementMode: 'floor' },
   'maruzen-mbk4-stand770645850': { shapeKey: 'stand-seven-rail-open-bay-reference', placementMode: 'floor' },
   'maruzen-mihl10-back1325-reference': { shapeKey: 'induction-floor-single-plate-tall-backguard-static-reference', placementMode: 'floor' },
+  'galilei-mrs060fwsr2-15-closed-rear7435-reference': { shapeKey: 'freezer-single-glass-door-six-shelf-closed-reference', placementMode: 'floor' },
   'maruzen-mrycl06-fixed-lift1190': { shapeKey: 'noodle-boiler-auto-lift-closed-shutter-reference', placementMode: 'floor' },
   'maruzen-mgf18k-bg-chimney1015': { shapeKey: 'gas-fryer-open-empty-closed-controls-reference', placementMode: 'floor' },
   'aicohsha-as25c-closed': { shapeKey: 'spiral-mixer-closed-empty-reference', placementMode: 'floor' },

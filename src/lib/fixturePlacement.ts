@@ -10,7 +10,7 @@ export function fixturePlacementMode(fixture: Fixture): FixturePlacementMode {
 
 /** Explicit drawing-axis translation only; no implicit changes to attached equipment. */
 export function canPreciselyNudgeFixture(fixture:Fixture,fixtures:readonly Fixture[]):boolean {
-  return (!isMbk4Reference(fixture)||mbk4ExplicitFloor(fixture))&&(!isMihl10Reference(fixture)||mihl10ExplicitFloor(fixture))&&(!isMrycl06Reference(fixture)||mrycl06ExplicitFloor(fixture))&&(!isHr120btReference(fixture)||hr120btExplicitFloor(fixture))&&(!isTreWtNbReference(fixture)||treWtNbExplicitFloor(fixture))&&(!isKzBoardReference(fixture)||kzBoardExplicitFloor(fixture))&&(!isSar350tvcReference(fixture)||sar350tvcExplicitFloor(fixture))&&(!isBs096BgReference(fixture)||bs096BgExplicitFloor(fixture))&&(!isCheckoutSmalltopReference(fixture)||checkoutSmalltopExplicitFloor(fixture))&&(!isMgf18kReference(fixture)||mgf18kExplicitFloor(fixture))&&(!isAs25cReference(fixture)||as25cExplicitFloor(fixture))&&fixturePlacementMode(fixture)==='floor' && !fixture.locked && fixture.phase!=='demolish'
+  return (!isMbk4Reference(fixture)||mbk4ExplicitFloor(fixture))&&(!isMihl10Reference(fixture)||mihl10ExplicitFloor(fixture))&&(!isMrs060Reference(fixture)||mrs060ExplicitFloor(fixture))&&(!isMrycl06Reference(fixture)||mrycl06ExplicitFloor(fixture))&&(!isHr120btReference(fixture)||hr120btExplicitFloor(fixture))&&(!isTreWtNbReference(fixture)||treWtNbExplicitFloor(fixture))&&(!isKzBoardReference(fixture)||kzBoardExplicitFloor(fixture))&&(!isSar350tvcReference(fixture)||sar350tvcExplicitFloor(fixture))&&(!isBs096BgReference(fixture)||bs096BgExplicitFloor(fixture))&&(!isCheckoutSmalltopReference(fixture)||checkoutSmalltopExplicitFloor(fixture))&&(!isMgf18kReference(fixture)||mgf18kExplicitFloor(fixture))&&(!isAs25cReference(fixture)||as25cExplicitFloor(fixture))&&fixturePlacementMode(fixture)==='floor' && !fixture.locked && fixture.phase!=='demolish'
     && !fixture.supportFixtureId && !fixture.hostWallId
     && Number.isFinite(fixture.x) && Number.isFinite(fixture.y)
     && !fixtures.some(child=>child.supportFixtureId===fixture.id);
@@ -26,7 +26,7 @@ export function preciseFixtureNudge(fixtures:Fixture[],id:string,levelId:string,
 export const FLOOR_FIXTURE_REFERENCE_DATUMS=['x-center','y-center','x-min','x-max','y-min','y-max'] as const;
 export type FloorFixtureReferenceDatum=typeof FLOOR_FIXTURE_REFERENCE_DATUMS[number];
 export function isFloorFixtureAlignmentReference(fixture:Fixture,reference:Fixture):boolean {
-  return (!isMbk4Reference(reference)||mbk4ExplicitFloor(reference))&&(!isMihl10Reference(reference)||mihl10ExplicitFloor(reference))&&(!isMrycl06Reference(reference)||mrycl06ExplicitFloor(reference))&&(!isHr120btReference(reference)||hr120btExplicitFloor(reference))&&(!isTreWtNbReference(reference)||treWtNbExplicitFloor(reference))&&(!isKzBoardReference(reference)||kzBoardExplicitFloor(reference))&&(!isSar350tvcReference(reference)||sar350tvcExplicitFloor(reference))&&(!isBs096BgReference(reference)||bs096BgExplicitFloor(reference))&&(!isCheckoutSmalltopReference(reference)||checkoutSmalltopExplicitFloor(reference))&&(!isMgf18kReference(reference)||mgf18kExplicitFloor(reference))&&fixture.id!==reference.id&&fixture.levelId===reference.levelId&&fixturePlacementMode(reference)==='floor'
+  return (!isMbk4Reference(reference)||mbk4ExplicitFloor(reference))&&(!isMihl10Reference(reference)||mihl10ExplicitFloor(reference))&&(!isMrs060Reference(reference)||mrs060ExplicitFloor(reference))&&(!isMrycl06Reference(reference)||mrycl06ExplicitFloor(reference))&&(!isHr120btReference(reference)||hr120btExplicitFloor(reference))&&(!isTreWtNbReference(reference)||treWtNbExplicitFloor(reference))&&(!isKzBoardReference(reference)||kzBoardExplicitFloor(reference))&&(!isSar350tvcReference(reference)||sar350tvcExplicitFloor(reference))&&(!isBs096BgReference(reference)||bs096BgExplicitFloor(reference))&&(!isCheckoutSmalltopReference(reference)||checkoutSmalltopExplicitFloor(reference))&&(!isMgf18kReference(reference)||mgf18kExplicitFloor(reference))&&fixture.id!==reference.id&&fixture.levelId===reference.levelId&&fixturePlacementMode(reference)==='floor'
     &&reference.phase!=='demolish'&&!reference.hostWallId&&!reference.supportFixtureId
     &&[reference.x,reference.y,reference.rotation,reference.width,reference.depth].every(Number.isFinite)
     &&reference.width>0&&reference.depth>0;
@@ -111,7 +111,7 @@ export function planFloorFixtureWallGap(fixture:Fixture, fixtures:readonly Fixtu
 }
 
 export function isSurfacePlaceable(fixture: Fixture): boolean {
-  return !isMbk4Reference(fixture)&&!isMihl10Reference(fixture)&&!isMrycl06Reference(fixture)&&!isHr120btReference(fixture)&&!isTreWtNbReference(fixture)&&!isKzBoardReference(fixture)&&!isSar350tvcReference(fixture)&&!isBs096BgReference(fixture)&&!isCheckoutSmalltopReference(fixture)&&!isMgf18kReference(fixture)&&fixturePlacementMode(fixture) === 'surface';
+  return !isMbk4Reference(fixture)&&!isMihl10Reference(fixture)&&!isMrs060Reference(fixture)&&!isMrycl06Reference(fixture)&&!isHr120btReference(fixture)&&!isTreWtNbReference(fixture)&&!isKzBoardReference(fixture)&&!isSar350tvcReference(fixture)&&!isBs096BgReference(fixture)&&!isCheckoutSmalltopReference(fixture)&&!isMgf18kReference(fixture)&&fixturePlacementMode(fixture) === 'surface';
 }
 
 export const VISUAL_ONLY_RICE_CART_PRESET_ID='maruzen-cr44';
@@ -554,6 +554,29 @@ export function mihl10Nominal(f:Fixture):boolean {
   &&typeof f.levelId==='string'&&f.levelId.length>0
   &&[f.x,f.y,f.rotation,f.width,f.depth,f.height].every(Number.isFinite)
   &&Math.abs(f.width-.600)<=1e-9&&Math.abs(f.depth-.765)<=1e-9&&Math.abs((f.height??0)-1.325)<=1e-9;
+}
+export const MRS060_PRESET_ID='galilei-mrs060fwsr2-15-closed-rear7435-reference';
+export const MRS060_SHAPE='freezer-single-glass-door-six-shelf-closed-reference';
+/** Either dedicated token excludes top support and surface/wall/ceiling placement after edits. */
+export function isMrs060Reference(f:Fixture):boolean {
+ return f.assetPresetId===MRS060_PRESET_ID||f.shapeKey===MRS060_SHAPE;
+}
+export function mrs060ExplicitFloor(f:Fixture):boolean {
+ return f.placementMode==='floor'&&f.phase!=='demolish'
+  &&f.supportFixtureId===undefined&&f.hostWallId===undefined
+  &&f.hostWallSide===undefined&&f.wallMountBaseElevation===undefined;
+}
+export function mrs060Identity(f:Fixture):boolean {
+ return f.assetPresetId===MRS060_PRESET_ID&&f.shapeKey===MRS060_SHAPE
+  &&f.kind==='fridge'&&f.manufacturer==='フクシマガリレイ株式会社'&&f.model==='MRS-060FWSR2-15'
+  &&f.sourceUrl==='https://www.galilei.co.jp/Files/siyozu/MRS-060FWSR2-15.pdf';
+}
+/** Exact independent planning reference closed front and rear drawn reference; not nominal or installed dimensions. */
+export function mrs060Nominal(f:Fixture):boolean {
+ return mrs060Identity(f)&&mrs060ExplicitFloor(f)&&f.adjustment===undefined
+  &&typeof f.levelId==='string'&&f.levelId.length>0
+  &&[f.x,f.y,f.rotation,f.width,f.depth,f.height].every(Number.isFinite)
+  &&Math.abs(f.width-.602)<=1e-9&&Math.abs(f.depth-.7435)<=1e-9&&Math.abs((f.height??0)-1.500)<=1e-9;
 }
 export const MRYCL06_PRESET_ID='maruzen-mrycl06-fixed-lift1190';
 export const MRYCL06_SHAPE='noodle-boiler-auto-lift-closed-shutter-reference';
@@ -1122,6 +1145,7 @@ export type FixtureSupportPlane={x:number;y:number;width:number;depth:number;rot
 export function fixtureSupportPlane(fixture:Fixture):FixtureSupportPlane|null {
   if(isMbk4Reference(fixture))return null;
   if(isMihl10Reference(fixture))return null;
+  if(isMrs060Reference(fixture))return null;
   if(isMrycl06Reference(fixture))return null;
   if(isHr120btReference(fixture))return null;
   if(isTreWtNbReference(fixture))return null;
@@ -1239,6 +1263,7 @@ function authoredCeilingContactElevation(fixture:Fixture,storeyHeight:number,cei
 export function ceilingPanelHostElevation(fixture:Fixture,storeyHeight:number,ceilings:Ceiling[]=[]):number|null {
   if(isMbk4Reference(fixture))return null;
   if(isMihl10Reference(fixture))return null;
+  if(isMrs060Reference(fixture))return null;
   if(isMrycl06Reference(fixture))return null;
   if(isHr120btReference(fixture))return null;
   if(isTreWtNbReference(fixture))return null;
@@ -1264,6 +1289,7 @@ export function isDirectCeilingReference(fixture:Fixture):boolean {return isCeil
 export function directCeilingReferenceHostElevation(fixture:Fixture,storeyHeight:number,ceilings:Ceiling[]=[]):number|null {
   if(isMbk4Reference(fixture))return null;
   if(isMihl10Reference(fixture))return null;
+  if(isMrs060Reference(fixture))return null;
   if(isMrycl06Reference(fixture))return null;
   if(isHr120btReference(fixture))return null;
   if(isTreWtNbReference(fixture))return null;
@@ -1307,6 +1333,7 @@ export function unconfirmedDirectCeilingReferenceIds(
 export function fixturePlacementBaseElevation(fixture: Fixture, fixtures: Fixture[], storeyHeight: number, ceilings: Ceiling[] = []): number {
   if(isMbk4Reference(fixture))return 0; // Floor proxy origin, never assembled/confirmed support.
   if(isMihl10Reference(fixture))return 0; // Floor proxy origin, never heat/support/installation certification.
+  if(isMrs060Reference(fixture))return 0; // Floor proxy origin, never cooling/support/installation certification.
   if(isMrycl06Reference(fixture))return 0; // Floor proxy origin, never a confirmed installation.
   if(isHr120btReference(fixture))return 0; // Floor proxy origin, never a confirmed installation.
   if(isTreWtNbReference(fixture))return 0; // Floor proxy origin, never a confirmed installation.
@@ -1340,6 +1367,7 @@ export function fixturePlacementBaseElevation(fixture: Fixture, fixtures: Fixtur
 function wallFixtureBasis(fixture:Fixture, wall:Wall) {
   if(isMbk4Reference(fixture))return null;
   if(isMihl10Reference(fixture))return null;
+  if(isMrs060Reference(fixture))return null;
   if(isMrycl06Reference(fixture))return null;
   if(isHr120btReference(fixture))return null;
   if(isTreWtNbReference(fixture))return null;
@@ -1511,6 +1539,7 @@ export function findSupportFixture(fixtures: Fixture[], fixture: Fixture): Fixtu
 export function isValidFixtureSupport(fixtures: Fixture[], child: Fixture, support: Fixture): boolean {
   if(isMbk4Reference(child)||isMbk4Reference(support))return false;
   if(isMihl10Reference(child)||isMihl10Reference(support))return false;
+  if(isMrs060Reference(child)||isMrs060Reference(support))return false;
   if(isMrycl06Reference(child)||isMrycl06Reference(support))return false;
   if(isHr120btReference(child)||isHr120btReference(support))return false;
   if(isTreWtNbReference(child)||isTreWtNbReference(support))return false;
@@ -1897,7 +1926,9 @@ export function measureFixtureAuthoredEnvelope(fixture:Fixture,fixtures:Fixture[
   let fl:{bottom:number;top:number;reference:'floor'|'surface'|'wall'|'ceiling';withinStorey:boolean|null}|null=null;
   const mode=fixturePlacementMode(fixture);
   let bottom:number|null=null;
-  if(isMihl10Reference(fixture)){
+  if(isMrs060Reference(fixture)){
+    if(mrs060ExplicitFloor(fixture))bottom=0;
+  }else if(isMihl10Reference(fixture)){
     if(mihl10ExplicitFloor(fixture))bottom=0;
   }else if(isMbk4Reference(fixture)){
     if(mbk4ExplicitFloor(fixture))bottom=0;

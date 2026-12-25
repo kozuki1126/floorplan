@@ -1,0 +1,37 @@
+{
+  "scope": "P1a tenant context explicit authoring UI candidate only, P1b display separate. Base floorplan-tenant-context-authoring-audit-p1b-candidate. No app/shared changes made; no Vite/build/test.",
+  "files": [
+    {
+      "path": "src/components/TenantContextAuthoring.tsx",
+      "blob": "d742b0b374a22ed2e90ec4f12017335e847aabb7",
+      "bytes": 21603,
+      "sha256": "045452a2b1540dae7129f65f08dad97e11f83a5877f76c26a5509fb18ac0bd93"
+    },
+    {
+      "path": "src/components/TenantContextAuthoring.css",
+      "blob": "2081c8c6998f2fc1b03322c2090e90afa286f1c2",
+      "bytes": 4049,
+      "sha256": "c1a89c417d91771a3afe4a5949486652e9f6931eab98c9f2a866d97597593f02"
+    },
+    {
+      "path": "src/components/TenantContextAuthoring.test.tsx",
+      "blob": "4f660d16dff8fba8e4c3e03428f3ec2a6f339dd3",
+      "bytes": 7654,
+      "sha256": "bbba32b9b54107415ce2b316ce5b867b304ccc1c2c454213078def3ada0ccf7c"
+    }
+  ],
+  "patch": {
+    "path": "src/App.tsx",
+    "blob": "6eb590ee6094bfa619f0e55128e6aa703e653f88",
+    "bytes": 3182,
+    "sha256": "32f0061eaab36db1225a42401eca12dab07b4ba86865c062b331d1dd3c29321d",
+    "preimage": "7977a4cdfb145fde27b3221130cef03bf5daf657fb6c872f4bb354caef1ac8e0",
+    "result": "5f4a8d89901c60b8bb423d75a2cb9a36a5a80f7262e73ddfc67cedbd0532de66",
+    "applyCheck": "PASS CRLF retained; exact clone; rebase needed if other App candidates already changed"
+  },
+  "dependencies": {
+    "src/lib/tenantContextAuthoringV1.ts": "b005aca1974749f8c7bf51fc5cafd1ca48c6b0b3bd407af2352e68aa3daad7c9",
+    "src/lib/tenantConstraintAuditV1.ts": "d85b3947a2d3f954a367cbfcf8099ae385575ad66df2dfba443ef1e5c0ccf2a8"
+  },
+  "tests": "6 targeted pure/SSR source cases unrun, tsc + actual browser create/edit/cancel/impact/undo/redo and 320/390/1440 focus, lock/viewing, geometryKey exact, existing GVFR/CJK/M25/normal proof intact. Admitted app callback fresh refs and single uncoalesced commit context only. Source evidence explicit, no silent owner/primary assignment, blank create, stable pair history, topology/role/ownership edits reset retained reference evidence to explicit selection. Discard in fixed footer, impact list scroll/focus, no automatic edit baseline. No lawful/landlord/construction approval."
+}

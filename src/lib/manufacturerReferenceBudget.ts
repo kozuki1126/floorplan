@@ -14,7 +14,8 @@ import {
  HR120BT_PRESET_ID,hr120btNominal,
  MRYCL06_PRESET_ID,mrycl06Nominal,
  MBK4_PRESET_ID,mbk4Nominal,
- MIHL10_PRESET_ID,mihl10Nominal
+ MIHL10_PRESET_ID,mihl10Nominal,
+ MRS060_PRESET_ID,mrs060Nominal
 } from './fixturePlacement';
 
 /** Source-backed comparison only. Never a purchase price, user-entered estimate,
@@ -65,6 +66,7 @@ export const MANUFACTURER_REFERENCE_PRICES:readonly ManufacturerReferencePriceRe
  record({presetId:MRYCL06_PRESET_ID,manufacturer:'マルゼン',model:'MRY-CL06',kind:'custom',registeredDimensionsMm:[600,700,1190],unitPriceExTaxYen:1148000,priceSourceKind:'official-product-standard',sourceUrl:'https://www.maruzen-kitchen.co.jp/product/warmer-all/boiled-noodle-machine/item-noodle_rmn_030/',sourceObservation:'公式製品の税抜標準価格と公式カタログ印刷p4（PDF第5ページ）を確認。現行見積・在庫保証ではない。',productScope:'涼厨自動ゆで麺機標準SKU単体（カゴ6・ゴミ受け・ドレンホース付属）。公称H800／BG参考H950／排気筒参考H1145／上昇リフト参考H1190（登録）。空の閉シャッター静止モデル、カゴ未装着。ガス種・追加部品・実稼働範囲・施工は別確認。'}),
  record({presetId:MBK4_PRESET_ID,manufacturer:'マルゼン',model:'MBK-4',kind:'custom',registeredDimensionsMm:[770,645,850],unitPriceExTaxYen:83000,priceSourceKind:'official-catalog-standard',sourceUrl:'https://www.maruzen-kitchen.co.jp/catalog/pdf/46001.pdf#page=27',sourceObservation:'公式2026年7月版カタログ印刷p26（PDF第27ページ）の税抜標準価格を確認。現行見積・在庫保証ではない。',productScope:'ベーカーシェフ専用架台単体。公称・登録W770×D645×H850、空開口・上段機器なし。MBCO-4Eとの組合せ税抜957,000円は別資料の参考小計のみ（本件に合算しない）。支持・荷重・接合・固定・施工は未確認。'}),
  record({presetId:MIHL10_PRESET_ID,manufacturer:'マルゼン',model:'MIHL-10',kind:'custom',registeredDimensionsMm:[600,765,1325],unitPriceExTaxYen:929000,priceSourceKind:'official-lineup-standard',sourceUrl:'https://www.maruzen-kitchen.co.jp/product/warmer-all/ih-stove/item-ih_rtcs_070/',sourceObservation:'2026-12-25 公式商品ページの標準プレート仕様・価格表、MIHL-10の税抜標準価格を確認。現行見積・在庫保証ではない。',productScope:'IHクリーンスープレンジMIHL-10標準プレート単体。公称本体600×750×450mm、総高H1325。前操作ノブ突出15mmは独立推定、登録参考D765（公称D750／設置寸法保証ではない）。標準プレート500角1口、水栓S・耐衝撃K別型、別売センサー・鍋・支持架台を含まない。加熱・電気・安全・支持・施工は未確認。'}),
+ record({presetId:MRS060_PRESET_ID,manufacturer:'フクシマガリレイ株式会社',model:'MRS-060FWSR2-15',kind:'fridge',registeredDimensionsMm:[602,743.5,1500],unitPriceExTaxYen:992000,priceSourceKind:'official-lineup-standard',sourceUrl:'https://www.galilei.co.jp/products/search/?daibunrui_id=2&syobunrui_id=50&tyubunrui_id=5',sourceObservation:'2026-12-25 公式製品一覧の正確なR2-15型番・税抜標準価格を確認。個別製品ページに当該価格の掲載は確認できず。現行見積・在庫保証ではない。',productScope:'冷凍リーチインMRS-060FWSR2-15単体。公称600×650×1500mm（正面W602）、固定閉参考602×743.5×1500mm（胴D600＋後50＋前93.5）。開110°D1262・横227、調整H1510は資料値のみ。6棚・三重玻璃資料値、単一透過面参考。冷却・光学・開閉・電気・荷重・支持・施工未確認。'}),
 ]);
 const priceById=new Map(MANUFACTURER_REFERENCE_PRICES.map(r=>[r.presetId,r]));
 const strictNominalById:Readonly<Record<string,(f:Fixture)=>boolean>>=Object.freeze({
@@ -78,6 +80,7 @@ const strictNominalById:Readonly<Record<string,(f:Fixture)=>boolean>>=Object.fre
  [MRYCL06_PRESET_ID]:mrycl06Nominal,
  [MBK4_PRESET_ID]:mbk4Nominal,
  [MIHL10_PRESET_ID]:mihl10Nominal,
+ [MRS060_PRESET_ID]:mrs060Nominal,
 });
 export type ManufacturerReferencePriceStatus='reference-listed'|'price-unconfirmed'|'identity-dimensions-unconfirmed'|'unplaced-invalid'|'duplicate-instance-excluded'|'phase-excluded';
 export const MANUFACTURER_REFERENCE_STATUS_LABEL:Readonly<Record<ManufacturerReferencePriceStatus,string>>={
