@@ -1,0 +1,35 @@
+{
+  "status": "STATIC only",
+  "base": "/workspace/scratch/ccdb7c42ce26/inspector-adopted-proxy-budget-badge-current",
+  "adopted": "6f0d46d",
+  "patch": {
+    "path": "src/components/Inspector.tsx",
+    "pre": "b697d83e23cfdd51a821c4bace3b4b58e37bc67e",
+    "replacements": [
+      {
+        "old": "import { InspectorOperationGuide } from './InspectorOperationGuide';",
+        "new": "import { InspectorOperationGuide } from './InspectorOperationGuide';\nimport { CatalogPresetIdentity } from './CatalogPresetIdentity';"
+      },
+      {
+        "old": "                          <span className=\"asset-preset-model\" title={`${preset.manufacturer} / ${preset.model}`}>{preset.manufacturer} / {preset.model}</span>",
+        "new": "                          <CatalogPresetIdentity label={preset.label} manufacturer={preset.manufacturer} model={preset.model}/>"
+      }
+    ],
+    "post": "b02ff9c5deb0b54d5cd2ad78641e1dc330a0be84"
+  },
+  "newPaths": [
+    {
+      "path": "src/components/CatalogPresetIdentity.tsx",
+      "pre": "ABSENT",
+      "post": "676c70765a64f8a61d5e0b8620f9a22d80bcfd9f"
+    },
+    {
+      "path": "src/components/CatalogPresetIdentity.test.tsx",
+      "pre": "ABSENT",
+      "post": "6931981ee4c298d4105a20456c0065e9b7d4089f"
+    }
+  ],
+  "css": "unchanged 958e1fd2099828f4fa0e359fcdf2a66b23015ae5; inline flex metadata only for exact matching model already fully visible",
+  "target": "vitest run src/components/CatalogPresetIdentity.test.tsx src/components/Inspector.test.tsx src/lib/catalogSearch.test.ts --maxWorkers=1; app tsc",
+  "guard": "No model identity, filtering, search, order, feature, fixture dimensions, ARIA label, title or event/placement change. Existing nonmatching metadata exact old markup. Assert unique exact pre/post hunks; no source writes."
+}
