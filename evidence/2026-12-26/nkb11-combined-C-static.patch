@@ -1,0 +1,42 @@
+--- a/src/components/ThreePreview.tsx
++++ b/src/components/ThreePreview.tsx
+@@ -3,6 +3,7 @@
+ import { Box, Eye, EyeOff, Footprints, Layers3, Magnet, Move3D, Rotate3D, RotateCw, Scan, View } from 'lucide-react';
+ import * as THREE from 'three';
+ import { guardedShaderCompile } from '../lib/guardedShaderCompile';
++import { syncColdShadowLightState } from '../lib/coldShadowLightStateSync';
+ import type {TenantFrontageGeometryMaster} from '../lib/tenantFrontageGeometry';
+ import type {TenantFrontageProjectionView} from '../lib/tenantFrontageProjection';
+ import {buildTenantConceptThreeScene} from '../lib/tenantConceptThreeScene';
+@@ -4092,6 +4093,31 @@
+       const frameRenderStartedAt = performance.now();
+       let frameRenderFinishedAt = frameRenderStartedAt;
+       try {
++        // r185's shadow pass uses the live Scene's prior light counts before
++        // setupLights. Only the measured blank-to-fast software work path:
++        // synchronize actual live lights through public compile(empty, camera,
++        // liveScene). No render/material preparation is allowed here.
++        if (THREE.REVISION === '185' && pending?.liveProofPending && pending.stage === 'fast'
++          && pending.key === 'viewing:fast:work' && webglRendererInspectionRef.current.classification === 'software'
++          && renderer.shadowMap.enabled && !hasRenderableModelContent(pending.previousModelRoot)) {
++          const receipt = syncColdShadowLightState(renderer,activeCamera,scene,{
++            revision:THREE.REVISION,rendererClass:webglRendererInspectionRef.current.classification,
++            stage:pending.stage,key:pending.key,firstLiveProof:pending.liveProofPending === true,
++            previousModelEmpty:true,hasProofStart:typeof pending.liveProofStartedAt === 'number' && Number.isFinite(pending.liveProofStartedAt),
++            ownsActivatedScene:pendingQualityFrameRef.current === pending && pending.key === qualityStateKeyRef.current
++              && rendererRef.current === renderer && sceneRef.current === scene && cameraRef.current === activeCamera
++              && modelRootRef.current === pending.candidateModelRoot && pending.candidateModelRoot.parent === scene
++              && helperRootRef.current === pending.candidateHelperRoot && pending.candidateHelperRoot.parent === scene
++              && lightingRootRef.current === pending.candidateLightingRoot && pending.candidateLightingRoot.parent === scene
++              && pending.previousModelRoot.visible === false && pending.previousHelperRoot.visible === false
++              && pending.candidateModelRoot !== pending.previousModelRoot && pending.candidateLightingRoot !== pending.previousLightingRoot
++              && pending.previousLightingRoot.parent !== scene,
++            shadowsEnabled:renderer.shadowMap.enabled,screenTarget:renderer.getRenderTarget() === null,xrPresenting:renderer.xr.isPresenting,
++          });
++          renderer.domElement.dataset.coldShadowLightStateSync = JSON.stringify({key:pending.key,
++            generation:pending.transitionGeneration??null,stage:pending.stage,...receipt});
++          if(receipt.state === 'failed')throw Error('3D cold shadow light-state synchronization failed: '+receipt.reason);
++        }
+         const isolation=!pending&&viewIsolationRef.current?nativeFixtureIsolationTargets(modelRootRef.current??modelRoot,viewIsolationRef.current):null;
+         renderer.domElement.dataset.viewingIsolatedFixtureId=isolation?viewIsolationRef.current!.id:'';
+         renderer.domElement.dataset.viewingIsolatedHiddenCount=String(isolation?.length??0);
