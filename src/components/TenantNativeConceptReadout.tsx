@@ -1,5 +1,7 @@
 import type {TenantFrontageLayoutV1,TenantEvidenceV1} from '../types';
 import type {TenantFrontageGeometryMaster,TenantFrontageConceptComponent} from '../lib/tenantFrontageGeometry';
+import type {TenantCommonFloorManifest} from '../lib/tenantConceptCommonFloor';
+import {TENANT_COMMON_FLOOR_COLOR} from '../lib/tenantConceptThreeScene';
 import './TenantNativeConceptReadout.css';
 
 const roleStyles:Record<TenantFrontageConceptComponent['role'],{label:string;short:string;color:string;outline?:boolean}>={
@@ -31,7 +33,7 @@ function exactLayout(edge:TenantFrontageGeometryMaster['edges'][number],layouts:
 }
 /** Display-only canonical values. No derived fake physical width or renderer
  * objects. Source label read only from an exact saved layout identity. */
-export function TenantNativeConceptReadout({master,layouts,view}:{master:TenantFrontageGeometryMaster;layouts:readonly TenantFrontageLayoutV1[]|undefined;view:'front'|'oblique-left'|'oblique-right'}){
+export function TenantNativeConceptReadout({master,layouts,view,commonFloor}:{master:TenantFrontageGeometryMaster;layouts:readonly TenantFrontageLayoutV1[]|undefined;view:'front'|'oblique-left'|'oblique-right';commonFloor?:TenantCommonFloorManifest}){
  const count=master.edges.reduce((n,e)=>n+e.components.length,0),omitted=master.omittedUnknownCount;
  return <div className="tenant-native-readout" data-role="tenant-native-concept-readout">
   {master.edges.map(e=>{
@@ -49,6 +51,11 @@ export function TenantNativeConceptReadout({master,layouts,view}:{master:TenantF
     {master.edges.map(e=>{const l=exactLayout(e,layouts);return <div key={e.edgeId}><p>辺 {e.edgeId} ／ {e.owner==='shared'?'共用':'テナント'}所有参考 ／ 全幅 {mm(e.frame.lengthMmExact)} mm</p><p>FL0 = 建物基準 {mm(e.frame.levelElevationM*1000)} mm ／ 基準高さ {l?.heightMm!=null?mm(l.heightMm)+' mm':'未確認'}</p><p>station {e.frame.viewReversed?'減少':'増加'}方向（共用側正面） ／ {view==='front'?'正面':view==='oblique-left'?'左斜視25°':'右斜視25°'}</p><p>{evidence(l?.evidence)}{e.status==='needs-review'?' ／ 要確認':''}</p></div>;})}
     <p>既知構成 {count} 件{omitted?' ／ 未確認'+omitted+'件は図示なし':''}</p>
    </div>
+   {commonFloor&&<div className="tenant-native-common-floor-detail" data-role="tenant-common-floor-reference-detail" data-common-area-id={commonFloor.commonAreaId} data-fl0-mm={commonFloor.floorHeightM*1000}>
+    <p>共用床参考：{commonFloor.commonAreaName} ／ ID {commonFloor.commonAreaId} ／ FL0 = 建物基準 {mm(commonFloor.floorHeightM*1000)} mm</p>
+    <p>出典：{commonFloor.source.label} ／ 正面接続長 {mm(commonFloor.sharedFrontLengthMm)} mm（通行幅ではない）</p>
+    <p>ゼロ厚の資料面、床仕上げ・実測高さ・カメラの歩行位置は未確認。通常面積・積算・出力対象外。</p>
+   </div>}
    <div className="tenant-native-detail-scroll" tabIndex={0} aria-label="元寸法表（横スクロール可）">
     <table><thead><tr><th scope="col">構成</th><th scope="col">station</th><th scope="col">FL</th><th scope="col">W × H</th><th scope="col">出典</th></tr></thead>
      <tbody>{master.edges.flatMap(e=>e.components.map(c=><tr key={e.edgeId+':'+c.id} data-role="tenant-native-concept-component-detail" data-element-id={c.id} data-edge-id={e.edgeId} data-start-station-mm={c.rect.startStationMm} data-end-station-mm={c.rect.endStationMm} data-bottom-fl-mm={c.rect.bottomFlMm} data-top-fl-mm={c.rect.topFlMm}>
@@ -58,10 +65,10 @@ export function TenantNativeConceptReadout({master,layouts,view}:{master:TenantF
   </details>
  </div>;
 }
-export function TenantNativeConceptLegend({master}:{master:TenantFrontageGeometryMaster}){
+export function TenantNativeConceptLegend({master,commonFloor}:{master:TenantFrontageGeometryMaster;commonFloor?:TenantCommonFloorManifest}){
  const present=new Set(master.edges.flatMap(e=>e.components.map(c=>c.role)));
  return <div className="tenant-native-legend" data-role="tenant-native-concept-legend" aria-label="概念面の凡例">
-  <ul>{roles.filter(r=>present.has(r)).map(r=>{const s=roleStyles[r];return <li key={r} data-role="tenant-native-concept-legend-item" data-kind={r}><i style={{background:s.outline?'transparent':s.color,borderColor:s.outline?s.color:'#adc0d2',borderStyle:s.outline?'dashed':'solid'}}/>{s.short}</li>;})}</ul>
-  <p>ゼロ厚の色面のみ。透明性・開閉・施工・通常出力は未確認／対象外。</p>
+  <ul>{roles.filter(r=>present.has(r)).map(r=>{const s=roleStyles[r];return <li key={r} data-role="tenant-native-concept-legend-item" data-kind={r}><i style={{background:s.outline?'transparent':s.color,borderColor:s.outline?s.color:'#adc0d2',borderStyle:s.outline?'dashed':'solid'}}/>{s.short}</li>;})}{commonFloor&&<li data-role="tenant-native-concept-legend-item" data-kind="common-floor-reference" data-common-area-id={commonFloor.commonAreaId}><i style={{background:'#'+TENANT_COMMON_FLOOR_COLOR.toString(16).padStart(6,'0'),borderColor:'#adc0d2',borderStyle:'solid'}}/>共用床FL0参考</li>}</ul>
+  <p>ゼロ厚の色面のみ。透明性・開閉・施工・通常出力は未確認／対象外。{commonFloor&&' 床実測・仕上げ・歩行位置未確認。'}</p>
  </div>;
 }

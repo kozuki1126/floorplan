@@ -1,10 +1,14 @@
 import * as THREE from 'three';
+import type {Level} from '../types';
+import {deriveTenantConceptCommonFloor,type TenantCommonFloorManifest} from './tenantConceptCommonFloor';
+export const TENANT_COMMON_FLOOR_COLOR=0x44515a;
+export type TenantConceptCommonFloorInput={context:unknown;levels:readonly Pick<Level,'id'|'height'|'elevation'>[];commonAreaId:string};
 import type {TenantFrontageGeometryMaster,TenantFrontageSurface} from './tenantFrontageGeometry';
 import {TENANT_FRONTAGE_GEOMETRY_LIMITS,TENANT_FRONTAGE_GEOMETRY_PROFILE} from './tenantFrontageGeometry';
 import {projectTenantFrontageConcept,type TenantFrontageProjectionView} from './tenantFrontageProjection';
 /** CPU allocation only. No renderer, no normal scene or app/store/export reference. */
 export type TenantConceptMeshLineage={edgeId:string;layoutId:string;elementId:string;role:TenantFrontageSurface;vertexStart:number;vertexCount:4;indexStart:number;indexCount:6};
-export type TenantConceptSceneCandidate={scene:THREE.Scene;camera:THREE.PerspectiveCamera;root:THREE.Group;expectedDraws:number;expectedTriangles:number;materialCount:number;textureCount:0;lineage:readonly TenantConceptMeshLineage[];maxVertexErrorMm:number;view:TenantFrontageProjectionView;aspect:number;dispose:()=>void};
+export type TenantConceptSceneCandidate={scene:THREE.Scene;camera:THREE.PerspectiveCamera;root:THREE.Group;expectedDraws:number;expectedTriangles:number;materialCount:number;textureCount:0;lineage:readonly TenantConceptMeshLineage[];commonFloor?:TenantCommonFloorManifest;maxVertexErrorMm:number;view:TenantFrontageProjectionView;aspect:number;dispose:()=>void};
 export type TenantConceptSceneResult={ok:true;candidate:TenantConceptSceneCandidate}|{ok:false;reason:string};
 const LIMITS=TENANT_FRONTAGE_GEOMETRY_LIMITS;
 const roleColor:Record<TenantFrontageSurface,number>={'panel-opaque':0x596879,'panel-glass-schematic':0x285f75,'sign-overlay':0xa46d31,'shutter-closed-overlay':0x82738e};
@@ -12,9 +16,15 @@ const roleOrder:readonly TenantFrontageSurface[]=['panel-opaque','panel-glass-sc
 const fail=(reason:string):TenantConceptSceneResult=>({ok:false,reason});
 /** Exact Float32 geometry; schematic opaque color surfaces only. Entry has no
  * triangles. Overlay depth order is a raster policy, NOT a metric displacement. */
-export function buildTenantConceptThreeScene(master:TenantFrontageGeometryMaster,view:TenantFrontageProjectionView,aspect:number):TenantConceptSceneResult{
+export function buildTenantConceptThreeScene(master:TenantFrontageGeometryMaster,view:TenantFrontageProjectionView,aspect:number,commonFloorInput?:TenantConceptCommonFloorInput):TenantConceptSceneResult{
  if(master.profile!==TENANT_FRONTAGE_GEOMETRY_PROFILE||master.scope!=='isolated-concept-geometry-only'||master.thicknessMm!==0||master.authoredComponentCount>LIMITS.components||master.edges.length>LIMITS.edges||master.triangles>LIMITS.triangles||master.meshGroups.length>LIMITS.groups)return fail('concept-budget-or-profile');
  if(!Number.isFinite(aspect)||aspect<.2||aspect>4)return fail('viewport-aspect-hold');
+ const floorResult=commonFloorInput?deriveTenantConceptCommonFloor(commonFloorInput.context,commonFloorInput.levels,master,commonFloorInput.commonAreaId):undefined;
+ if(floorResult&&!floorResult.ok)return fail('common-floor-'+floorResult.reason);
+ const floor=floorResult?.manifest;
+ // Existing pure source gate derives exact bounded world vertices; never
+ // accept a caller-authored mesh or transform as a substitute.
+ if(floor&&(floor.expectedDraws!==1||floor.expectedTextures!==0||floor.expectedTriangles<=0||floor.expectedTriangles>62||floor.worldVerticesM.length>64))return fail('common-floor-budget-hold');
  const projection=projectTenantFrontageConcept(master,view);
  if(!projection.ok)return fail(projection.reason);
  const components=master.edges.flatMap(e=>e.components);
@@ -78,7 +88,18 @@ export function buildTenantConceptThreeScene(master:TenantFrontageGeometryMaster
    if(common&&points.every(p=>{const n=p.clone().project(camera);return Number.isFinite(n.x)&&Number.isFinite(n.y)&&Number.isFinite(n.z)&&Math.abs(n.x)<=.92&&Math.abs(n.y)<=.92&&n.z>=-1&&n.z<=1;})){accepted=true;break;}
   }
   if(!accepted)return failOwned('camera-fit-hold');
+  if(floor){
+   // Do not change the original facade camera, fit, projection or clipping.
+   // An edge-on/out-of-view floor cannot claim visibility; GPU count/visual
+   // proof must still independently pass, with normal frustum culling.
+   if(camera.position.y<=floor.floorHeightM)return failOwned('common-floor-camera-below-reference');
+   const g=new THREE.BufferGeometry();g.name='TenantConcept_CommonFloorReference';g.setAttribute('position',new THREE.Float32BufferAttribute(floor.float32VerticesM.flat(),3));g.setIndex(floor.triangles.flat());g.computeBoundingBox();g.computeBoundingSphere();
+   const m=new THREE.MeshBasicMaterial({color:TENANT_COMMON_FLOOR_COLOR,side:THREE.FrontSide,transparent:false,opacity:1,depthTest:true,depthWrite:true,toneMapped:false});m.name='TenantConcept_CommonFloorReference';
+   const mesh=new THREE.Mesh(g,m);owned.push(mesh);mesh.name='TenantConcept_CommonFloorReference';mesh.renderOrder=0;mesh.castShadow=false;mesh.receiveShadow=false;
+   mesh.userData={exportExcluded:true,tenantConceptOnly:true,role:'common-floor-reference',scope:floor.scope,commonAreaId:floor.commonAreaId,edgeId:floor.edgeId,layoutId:floor.layoutId,levelId:floor.levelId,floorHeightM:floor.floorHeightM,source:floor.source};
+   root.add(mesh);triangleCount+=floor.expectedTriangles;maxVertexErrorMm=Math.max(maxVertexErrorMm,floor.maxFloat32ErrorMm);
+  }
   scene.updateMatrixWorld(true);
-  return {ok:true,candidate:{scene,camera,root,expectedDraws:owned.length,expectedTriangles:triangleCount,materialCount:owned.length,textureCount:0,lineage,maxVertexErrorMm,view,aspect,dispose}};
+  return {ok:true,candidate:{scene,camera,root,expectedDraws:owned.length,expectedTriangles:triangleCount,materialCount:owned.length,textureCount:0,lineage,...(floor?{commonFloor:floor}:{}),maxVertexErrorMm,view,aspect,dispose}};
  }catch{return failOwned('concept-allocation-failed');}
 }

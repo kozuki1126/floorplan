@@ -2,6 +2,7 @@ import {describe,it,expect} from 'vitest';
 import {renderToStaticMarkup} from 'react-dom/server';
 import type {TenantContextV1,TenantFrontageLayoutV1} from '../types';
 import {deriveTenantFrontageGeometry} from '../lib/tenantFrontageGeometry';
+import {deriveTenantConceptCommonFloor} from '../lib/tenantConceptCommonFloor';
 import {TenantNativeConceptReadout,TenantNativeConceptLegend} from './TenantNativeConceptReadout';
 const evidence={state:'reference',label:'合成QA資料（承認なし）'}as const;
 const level={id:'l',elevation:1.2345,height:3};
@@ -33,4 +34,14 @@ describe('native UI-only canonical readout',()=>{
    expect(html).toContain('出典未確認');expect(html).not.toContain('参考：合成QA資料（承認なし）');expect(html).toContain('全幅 8000 mm');
   }expect(JSON.stringify(m)).toBe(before);
  });
+ it('optional floor legend and exact source disclosure only when explicitly supplied',()=>{
+  const m=master(),ctx={...context,commonAreas:[{id:'common-a',name:'合成通路',polygon:[{x:0,y:12},{x:8,y:12},{x:8,y:16},{x:0,y:16}],evidence:{state:'reference',label:'共用床の合成資料'}as const}]};
+  const floor=deriveTenantConceptCommonFloor(ctx,[level],m,'common-a');if(!floor.ok)throw Error(floor.reason);
+  const before=JSON.stringify([m,ctx,layout,floor.manifest]);
+  const a=renderToStaticMarkup(<><TenantNativeConceptReadout master={m} layouts={[layout]} view="front"/><TenantNativeConceptLegend master={m}/></>);
+  const b=renderToStaticMarkup(<><TenantNativeConceptReadout master={m} layouts={[layout]} view="front" commonFloor={floor.manifest}/><TenantNativeConceptLegend master={m} commonFloor={floor.manifest}/></>);
+  expect(a).not.toContain('common-floor-reference');expect(b).toContain('data-common-area-id="common-a"');expect(b).toContain('data-fl0-mm="1234.5"');expect(b).toContain('共用床の合成資料');expect(b).toContain('正面接続長 8000 mm（通行幅ではない）');expect(b).toContain('通常面積・積算・出力対象外');expect(b).toContain('共用床FL0参考');expect(b).toContain('床実測・仕上げ・歩行位置未確認');expect(b.match(/data-role="tenant-native-concept-legend-item"/g)).toHaveLength(6);
+  expect(JSON.stringify([m,ctx,layout,floor.manifest])).toBe(before);
+ });
+
 });

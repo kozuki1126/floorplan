@@ -6,6 +6,7 @@ import { guardedShaderCompile } from '../lib/guardedShaderCompile';
 import type {TenantFrontageGeometryMaster} from '../lib/tenantFrontageGeometry';
 import type {TenantFrontageProjectionView} from '../lib/tenantFrontageProjection';
 import {buildTenantConceptThreeScene} from '../lib/tenantConceptThreeScene';
+import {deriveTenantConceptCommonFloor} from '../lib/tenantConceptCommonFloor';
 import {prepareTenantConceptThreeProof,type TenantConceptProofSession} from '../lib/tenantConceptThreeProof';
 import {tenantConceptNormalEligibility} from '../lib/tenantConceptNormalEligibility';
 import {TenantNativeConceptReadout,TenantNativeConceptLegend} from './TenantNativeConceptReadout';
@@ -3252,6 +3253,14 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
   const tenantConceptWasBusyRef=useRef(false);
   const tenantConceptCallbackRef=useRef(onTenantConceptActiveChange);tenantConceptCallbackRef.current=onTenantConceptActiveChange;
   const [tenantConceptView,setTenantConceptView]=useState<TenantFrontageProjectionView>('front');
+  // A reference floor choice belongs to this exact selected-edge/context
+  // instance only. This is view-local state, not a project edit or default.
+  const [tenantCommonFloorChoice,setTenantCommonFloorChoice]=useState<null|{master:TenantFrontageGeometryMaster;context:unknown;id:string}>(null);
+  const tenantCommonFloorContext=project.tenantContext;
+  const tenantCommonAreaId=tenantCommonFloorChoice&&tenantCommonFloorChoice.master===tenantConceptMaster&&tenantCommonFloorChoice.context===tenantCommonFloorContext?tenantCommonFloorChoice.id:'';
+  const tenantCommonFloorResult=useMemo(()=>tenantConceptMaster&&tenantCommonAreaId?deriveTenantConceptCommonFloor(tenantCommonFloorContext,levels,tenantConceptMaster,tenantCommonAreaId):null,[tenantConceptMaster,tenantCommonFloorContext,levels,tenantCommonAreaId]);
+  const tenantCommonFloor=tenantCommonFloorResult?.ok?tenantCommonFloorResult.manifest:undefined;
+  useEffect(()=>{if(tenantCommonFloorChoice&&!tenantCommonAreaId)setTenantCommonFloorChoice(null);},[tenantCommonFloorChoice,tenantCommonAreaId]);
   const [tenantConceptStatus,setTenantConceptStatus]=useState<{stage:'idle'|'preparing'|'proving'|'pass'|'hold';reason?:string}>({stage:'idle'});
   const tenantConceptBusy=tenantConceptStatus.stage==='preparing'||tenantConceptStatus.stage==='proving'||tenantConceptStatus.stage==='pass';
   const cameraRef = useRef<THREE.PerspectiveCamera | THREE.OrthographicCamera | null>(null);
@@ -3566,7 +3575,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
 
   // Concept scene is a separate, read-only render lease. The ordinary model,
   // roots, camera and quality generation remain owned by their existing lifecycle.
-  tenantConceptInputRef.current=[tenantConceptMaster,tenantConceptAllowed,project,levels,fixtures,fixtureTypes,assets,zones,obstacles,walls,openings,ceilings,materials,verticalConnections,viewSettings,activeLevelId,interactionMode,readOnly,selection,validationFocus,qualityStateKey,qualitySwitchPhase,fastBuiltinGeneration,focusNearStatus,sceneReadinessStatus.pending,sceneReadinessStatus.failures,sectionBoxRef.current.enabled,levelDisplayMode,frontWallCutaway,overviewLock,cameraPreset];
+  tenantConceptInputRef.current=[tenantConceptMaster,tenantConceptAllowed,tenantCommonFloorChoice,project,levels,fixtures,fixtureTypes,assets,zones,obstacles,walls,openings,ceilings,materials,verticalConnections,viewSettings,activeLevelId,interactionMode,readOnly,selection,validationFocus,qualityStateKey,qualitySwitchPhase,fastBuiltinGeneration,focusNearStatus,sceneReadinessStatus.pending,sceneReadinessStatus.failures,sectionBoxRef.current.enabled,levelDisplayMode,frontWallCutaway,overviewLock,cameraPreset];
   const stopTenantConcept=(reason?:string,unmount=false)=>{
     const run=tenantConceptRunRef.current;if(!run)return;
     tenantConceptRunRef.current=null; // Invalidates a pending compile consumer synchronously.
@@ -3579,7 +3588,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
     canvas.tabIndex=run.canvasTabIndex;
     if(run.canvasDescription===null)canvas.removeAttribute('aria-describedby');else canvas.setAttribute('aria-describedby',run.canvasDescription);
     if(run.canvasShortcuts===null)canvas.removeAttribute('aria-keyshortcuts');else canvas.setAttribute('aria-keyshortcuts',run.canvasShortcuts);
-    for(const k of ['tenantConceptState','tenantConceptMetrics','tenantConceptEdgeId','tenantConceptView','tenantConceptNormalEligibility'])delete canvas.dataset[k];
+    for(const k of ['tenantConceptState','tenantConceptMetrics','tenantConceptEdgeId','tenantConceptView','tenantConceptNormalEligibility','tenantConceptCommonFloor'])delete canvas.dataset[k];
     canvas.dataset.tenantConceptLastRollback=rollback??'not-drawn';
     canvas.dataset.tenantConceptLastStopReason=reason??'explicit-close';
     if(closed?.audit)canvas.dataset.tenantConceptLastRollbackAudit=JSON.stringify(closed.audit);else delete canvas.dataset.tenantConceptLastRollbackAudit;
@@ -3621,7 +3630,8 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
     const d=renderer.domElement.dataset;
     const eligibility=tenantConceptNormalEligibility(d,qualityKey);
     if(!eligibility.ok)return reject('通常3Dの厳密描画条件が未成立：'+eligibility.reason);
-    const built=buildTenantConceptThreeScene(tenantConceptMaster,tenantConceptView,renderer.domElement.width/renderer.domElement.height);
+    if(tenantCommonAreaId&&!tenantCommonFloorResult?.ok)return reject('共用床参照未成立：'+(tenantCommonFloorResult?.reason??'selection-hold'));
+    const built=buildTenantConceptThreeScene(tenantConceptMaster,tenantConceptView,renderer.domElement.width/renderer.domElement.height,tenantCommonAreaId?{context:tenantCommonFloorContext,levels,commonAreaId:tenantCommonAreaId}:undefined);
     if(!built.ok)return reject('概念形状・カメラ条件未成立：'+built.reason);
     const run:{session?:TenantConceptProofSession;normalCurrent:()=>boolean;conceptCurrent:()=>boolean;controls:OrbitControls;controlsEnabled:boolean;renderer:THREE.WebGLRenderer;canvasLabel:string|null;canvasRole:string|null;canvasTabIndex:number;canvasDescription:string|null;canvasShortcuts:string|null;invalidateNormalLease:()=>void}={
       normalCurrent,conceptCurrent:()=>tenantConceptRunRef.current===run,controls,controlsEnabled:controls.enabled,renderer,
@@ -3632,6 +3642,10 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
     renderer.domElement.setAttribute('aria-label','テナント概念3D検証（通常店舗3Dではない）');renderer.domElement.setAttribute('role','img');renderer.domElement.removeAttribute('aria-describedby');renderer.domElement.removeAttribute('aria-keyshortcuts');
     delete d.tenantConceptLastRollback;delete d.tenantConceptLastStopReason;delete d.tenantConceptLastRollbackAudit;
     d.tenantConceptNormalEligibility=eligibility.scope;d.tenantConceptState='preparing';d.tenantConceptEdgeId=tenantConceptMaster.edges.map(e=>e.edgeId).join(',');d.tenantConceptView=tenantConceptView;
+    if(built.candidate.commonFloor){
+      const f=built.candidate.commonFloor;
+      d.tenantConceptCommonFloor=JSON.stringify({profile:f.profile,scope:f.scope,commonAreaId:f.commonAreaId,edgeId:f.edgeId,layoutId:f.layoutId,levelId:f.levelId,floorHeightM:f.floorHeightM,source:f.source,expectedDraws:f.expectedDraws,expectedTriangles:f.expectedTriangles,thicknessMm:f.thicknessMm,cameraMatrixWorld:built.candidate.camera.matrixWorld.toArray(),cameraProjectionMatrix:built.candidate.camera.projectionMatrix.toArray()});
+    }else delete d.tenantConceptCommonFloor;
     tenantConceptCallbackRef.current?.(true);setTenantConceptStatus({stage:'preparing'});
     void prepareTenantConceptThreeProof(renderer,built.candidate,{scene,camera,qualityKey,normalCurrent,conceptCurrent:run.conceptCurrent},{
       candidateProgramPreparationAudit,candidateProgramStabilizationDecision,CANDIDATE_PROGRAM_STABILIZATION_MAX_FRAMES,CANDIDATE_PROGRAM_STABILIZATION_BUDGET_MS,compileExactCandidateScene,renderCandidateRollbackFrame,
@@ -6901,14 +6915,16 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
        </header>
        <p className="tenant-native-control-note">選択辺 {tenantConceptMaster?.edges.map(e=>e.edgeId).join('、')??'要確認'} ／ 通常外装・通常出力とは別。光学・施工未認証。</p>
        {tenantConceptBusy?<><p role="status" className="tenant-native-control-status"><span className="tenant-native-desktop-label">{tenantConceptStatus.stage==='pass'?'実WebGL概念描画の条件確認（'+(webglRendererClass==='software'?'SOFTWARE_ONLY':'WEBGL_ONLY')+'、GPU性能・施工未認証）':'実WebGL描画検証中・未確認'}</span><span className="tenant-native-mobile-label">{tenantConceptStatus.stage==='pass'?'実WebGL確認済':'実描画検証中・未確認'} ／ ゼロ厚・光学/施工/GPU性能未認証・通常出力外</span></p>
-        {tenantConceptMaster&&<TenantNativeConceptReadout master={tenantConceptMaster} layouts={project.tenantFrontageLayouts} view={tenantConceptView}/>}
+        {tenantConceptMaster&&<TenantNativeConceptReadout master={tenantConceptMaster} layouts={project.tenantFrontageLayouts} view={tenantConceptView} commonFloor={tenantCommonFloor}/>}
        </>:<>
         <p role="status" className="tenant-native-control-status">{tenantConceptStatus.stage==='hold'?'HOLD：'+tenantConceptStatus.reason:'通常閲覧モード・厳密描画完了後に実行できます。'}</p>
         <div className="tenant-native-control-actions"><label>共用側法線基準<select value={tenantConceptView} onChange={e=>setTenantConceptView(e.target.value as TenantFrontageProjectionView)}><option value="front">正面</option><option value="oblique-left">左斜視25°</option><option value="oblique-right">右斜視25°</option></select></label>
-        <button ref={tenantConceptStartButtonRef} type="button" disabled={!tenantConceptMaster||!tenantConceptAllowed} onClick={startTenantConcept}>実WebGL概念検証を開始</button></div>
+        {tenantConceptMaster?.edges.length===1&&!!tenantCommonFloorContext?.commonAreas.length&&<label className="tenant-native-common-floor-select">共用床参照（任意）<select aria-label="共用床参照（任意）" value={tenantCommonAreaId} onChange={e=>setTenantCommonFloorChoice(e.target.value?{master:tenantConceptMaster,context:tenantCommonFloorContext,id:e.target.value}:null)}><option value="">表示なし（既定）</option>{tenantCommonFloorContext.commonAreas.map(a=><option key={a.id} value={a.id}>{a.name} ／ {a.id}</option>)}</select></label>}
+        {tenantCommonAreaId&&<p className="tenant-native-common-floor-check" role="status">{tenantCommonFloor?'FL0の資料参考面のみ。床仕上げ・実測高さ・歩行位置は未確認。':'HOLD：共用床参照条件未成立（'+(tenantCommonFloorResult?.ok===false?tenantCommonFloorResult.reason:'selection-hold')+'）'}</p>}
+        <button ref={tenantConceptStartButtonRef} type="button" disabled={!tenantConceptMaster||!tenantConceptAllowed||!!tenantCommonAreaId&&!tenantCommonFloor} onClick={startTenantConcept}>実WebGL概念検証を開始</button></div>
        </>}
       </section>}
-      {tenantConceptStatus.stage==='pass'&&tenantConceptMaster&&<TenantNativeConceptLegend master={tenantConceptMaster}/>}
+      {tenantConceptStatus.stage==='pass'&&tenantConceptMaster&&<TenantNativeConceptLegend master={tenantConceptMaster} commonFloor={tenantCommonFloor}/>}
       <div className="three-tools" role="toolbar" aria-label="3D表示と編集ツール" inert={tenantConceptBusy||undefined} data-mobile-tools-expanded={mobileToolsExpanded}>
         {unconfirmedDirectCeilingCount>0 && (
           <span className="model-asset-badge" role="status" aria-live="polite" aria-atomic="true"

@@ -50,4 +50,32 @@ describe('tenant independent Three scene CPU allocation (not GPU proof)',()=>{
   const bad={...altered,edges:[{...altered.edges[0]!,components:[{...c,float32CornersM:[[100,100,100],...c.float32CornersM.slice(1)] as unknown as typeof c.float32CornersM}]}]};
   expect(buildTenantConceptThreeScene(bad,'front',1.6).ok).toBe(false);expect(buildTenantConceptThreeScene(altered,'front',0)).toEqual({ok:false,reason:'viewport-aspect-hold'});
  });
+ it('explicit common FL0 source adds exactly one batch, preserves facade camera/geometry and independent lineage',()=>{
+  const ctx=context();ctx.commonAreas=[{id:'common',name:'資料通路',polygon:[{x:0,y:12},{x:8,y:12},{x:8,y:16},{x:0,y:16}],evidence}];
+  const m=master(ctx,[l([panel('glass',rect(0,2000.1,0,2600),'glass'),panel('opaque',rect(4000.2,8000,0,2600)),{id:'opening',kind:'entrance',rect:rect(2000.1,4000.2,0,2600),evidence}])],['e2']);
+  const raw=JSON.stringify([ctx,m,level]);const src={context:ctx,levels:[level],commonAreaId:'common'};
+  for(const aspect of [.47,1.6,2.2])for(const view of ['front','oblique-left','oblique-right']as const){
+   const a=buildTenantConceptThreeScene(m,view,aspect),b=buildTenantConceptThreeScene(m,view,aspect,src);
+   if(!a.ok||!b.ok)throw Error(JSON.stringify([aspect,view,a.ok?'A-pass':a,b.ok?'B-pass':b]));
+   const A=a.candidate,B=b.candidate;
+   expect(A.commonFloor).toBeUndefined();expect(B.commonFloor).toMatchObject({commonAreaId:'common',scope:'separate-common-fl0-reference-plane-only',floorHeightM:1.2345,thicknessMm:0,areaM2:32,sharedFrontLengthMm:8000,expectedTriangles:2});
+   expect(B.expectedDraws).toBe(A.expectedDraws+1);expect(B.expectedTriangles).toBe(A.expectedTriangles+2);expect(B.materialCount).toBe(A.materialCount+1);expect(B.textureCount).toBe(A.textureCount);expect(B.lineage).toEqual(A.lineage);
+   expect(B.camera.matrixWorld.elements).toEqual(A.camera.matrixWorld.elements);expect(B.camera.projectionMatrix.elements).toEqual(A.camera.projectionMatrix.elements);
+   const f=B.root.getObjectByName('TenantConcept_CommonFloorReference') as THREE.Mesh<THREE.BufferGeometry,THREE.MeshBasicMaterial>;
+   expect(f.userData).toMatchObject({commonAreaId:'common',edgeId:'e2',levelId:'l',exportExcluded:true,tenantConceptOnly:true,floorHeightM:1.2345});
+   expect(f.material.side).toBe(THREE.FrontSide);expect(f.material.map).toBeNull();expect(f.material.transparent).toBe(false);expect(f.frustumCulled).toBe(true);expect(f.castShadow).toBe(false);expect(f.receiveShadow).toBe(false);
+   expect(Array.from(f.geometry.getAttribute('position').array)).toEqual(B.commonFloor!.float32VerticesM.flat());expect(Array.from(f.geometry.index!.array)).toEqual(B.commonFloor!.triangles.flat());
+   for(const role of A.root.children){const am=role as THREE.Mesh<THREE.BufferGeometry,THREE.MeshBasicMaterial>,bm=B.root.getObjectByName(role.name) as typeof am;expect(Array.from(bm.geometry.getAttribute('position').array)).toEqual(Array.from(am.geometry.getAttribute('position').array));expect(Array.from(bm.geometry.index!.array)).toEqual(Array.from(am.geometry.index!.array));expect(bm.material.color.getHex()).toBe(am.material.color.getHex());}
+   const dg=vi.fn(),dm=vi.fn();f.geometry.addEventListener('dispose',dg);f.material.addEventListener('dispose',dm);A.dispose();B.dispose();B.dispose();expect(dg).toHaveBeenCalledTimes(1);expect(dm).toHaveBeenCalledTimes(1);expect(B.scene.children).toHaveLength(0);
+  }
+  expect(JSON.stringify([ctx,m,level])).toBe(raw);
+ });
+ it('selected invalid floor HOLDs rather than substituting a guessed plane or silent default',()=>{
+  const ctx=context();ctx.commonAreas=[{id:'common',name:'資料通路',polygon:[{x:0,y:12},{x:8,y:12},{x:8,y:16},{x:0,y:16}],evidence:{state:'unknown'}}];
+  const m=master(ctx,[l([panel('a',rect(0,8000,0,2600))])],['e2']);
+  const a=buildTenantConceptThreeScene(m,'front',1.6);if(!a.ok)throw Error(a.reason);expect(a.candidate.commonFloor).toBeUndefined();expect(a.candidate.expectedDraws).toBe(1);a.candidate.dispose();
+  expect(buildTenantConceptThreeScene(m,'front',1.6,{context:ctx,levels:[level],commonAreaId:'common'})).toEqual({ok:false,reason:'common-floor-unknown-source'});
+  expect(buildTenantConceptThreeScene(m,'front',1.6,{context:ctx,levels:[level],commonAreaId:'stale'})).toEqual({ok:false,reason:'common-floor-common-area-missing'});
+ });
+
 });

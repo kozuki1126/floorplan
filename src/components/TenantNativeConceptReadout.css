@@ -72,3 +72,11 @@
  .tenant-native-mobile-detail-info p{margin:2px 0;overflow-wrap:anywhere}
  .tenant-native-concept-control[data-active="true"] .tenant-native-detail-scroll{max-height:min(27vh,160px)}
 }
+
+/* M4.1 optional floor selector: inactive controls only; active top header
+   retains the established compact height and all source details are disclosed. */
+.tenant-native-common-floor-select{min-width:0;max-width:100%}
+.tenant-native-common-floor-select select{max-width:100%;min-width:0}
+.tenant-native-common-floor-check{flex-basis:100%;margin:0;overflow-wrap:anywhere;font-size:11px;color:#cbdce5}
+.tenant-native-common-floor-detail{font-size:11px;line-height:1.35;color:#d6e5ef;margin:4px 0;overflow-wrap:anywhere}
+.tenant-native-common-floor-detail p{margin:3px 0}
