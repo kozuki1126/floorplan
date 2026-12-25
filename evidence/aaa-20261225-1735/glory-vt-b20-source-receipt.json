@@ -1,0 +1,162 @@
+{
+  "status": "Source-led modeling requirement selected; no Blender/GLB/app admission yet. OHO BL-031 photo exact current SKU not independently resolved; pivot BL-035 by payoff and primary evidence.",
+  "observedJst": "2026-12-25",
+  "backlogId": "BL-035",
+  "maker": "グローリー株式会社",
+  "model": "VT-B20",
+  "proposedId": "glory-vtb20-closed-ticket-reference-d360-estimated",
+  "scope": "Documented fixed 64-button layout, closed, empty, OFF, no optional cashless terminal or optional anti-tip/stability feet; source-derived approximation, not actual operating or installed machine.",
+  "sources": [
+    {
+      "url": "https://www.glory.co.jp/files/topics/59_ext_24_0.pdf",
+      "revision": "Ver.2 2025年3月 DG1657 FMK0325 SA",
+      "sha256": "012a532ed9135555c3945a6e499786a084fcb39aacd7e8b756b549b154a61020",
+      "bytes": 2283373,
+      "observed": "P1 front/side dimensions and installation diagram; actual angled catalog photo in standard 64 layout, optional cashless photo separately; P2 detailed alternative button config and front pockets, OFF VFD reference distinct."
+    },
+    {
+      "url": "https://www.glory.co.jp/kenshokunin/products/b20.html",
+      "observed": "Current manufacturer dedicated model page exact VT-B20, nominal and optional scope."
+    },
+    {
+      "url": "https://www.glory.co.jp/kenshokunin/img/products/b20/img_sunpouzu.gif",
+      "sha256": "2a90438fc8d0c29747b3262ebf1ab24bee906f1f4e076d4b83f25b502a2d012e",
+      "bytes": 17430,
+      "observed": "513x318 manufacturer orthographic and placement plan; visually checked directly; no source image redistribution."
+    },
+    {
+      "url": "https://www.glory.co.jp/kenshokunin/img/products/b20/img_main.jpg",
+      "sha256": "a2a2cea2a384420ce6293c6fa51fc16d4c0d0d9920ae77ea209dd8e64cbbfdd0",
+      "bytes": 233875,
+      "observed": "Manufacturer angled real product image, 64 standard button example; source artwork/labels not reproduced."
+    },
+    {
+      "url": "https://www.glory.co.jp/product/detail/id%3D59",
+      "observed": "Dedicated current corporate specification; image alt VT-B10 inconsistency so NOT visual authority."
+    }
+  ],
+  "officialNominalMm": {
+    "width": 600,
+    "depth": 300,
+    "height": 1600,
+    "note": "突起部を除く"
+  },
+  "drawingReference": {
+    "bodyHeight": 1570,
+    "floorFeetReference": 30,
+    "frontReturnTrayProtrusionBracket": 50,
+    "bodyPlusFrontOnlyDepthReference": 350,
+    "openDoorAngleDeg": 110,
+    "frontOpenExtensionReferenceMax": 569,
+    "rightOpenReferenceMax": 250,
+    "sideRearReferenceGapMin": 20,
+    "optionalStabilityFeetOverall": {
+      "width": 600,
+      "depth": 630,
+      "frontExtension": 320
+    },
+    "note": "(30)/(50) parenthesized source dimensions; full occupied maximum not certified, opening values are source reference only; optional stabilizer excluded."
+  },
+  "estimatedModelEnvelopeMm": {
+    "width": 600,
+    "depth": 360,
+    "height": 1600,
+    "basis": "body D300 + front bracket50 + estimated rear10 from small rear projection drawn in side elevation (approx5-10mm; unmeasured); not manufacturer max. Static fixed reference, model envelope deliberately conservative estimate."
+  },
+  "fixedLayout": {
+    "standardButtons": 64,
+    "upperLeft": {
+      "columns": 4,
+      "rows": 2
+    },
+    "lower": {
+      "columns": 8,
+      "rows": 7
+    },
+    "frontDetails": "pale cabinet, upper-left sign area plain muted panel, upper-right black OFF display/coin entry/note mouth/return lever; separate closed fixed output housing two true empty recesses; lower plain panel. No exact labels/brand artwork or payment UI."
+  },
+  "proposedCoordinatesMm": {
+    "axes": "X centered, Y FRONT negative, Z floor",
+    "bounds": [
+      [
+        -300,
+        -180,
+        0
+      ],
+      [
+        300,
+        180,
+        1600
+      ]
+    ],
+    "bodyY": [
+      -130,
+      170
+    ],
+    "bodyZ": [
+      30,
+      1600
+    ],
+    "feet": "4 static supports inferred from each elevation two visible, geometry/diameter/pitch not dimensioned",
+    "rearBumpY": [
+      170,
+      180
+    ],
+    "rearBumpZEst": [
+      1170,
+      1210
+    ],
+    "panelButtonXApprox": [
+      -253,
+      224
+    ],
+    "upperButtonZApprox": [
+      1300,
+      1395
+    ],
+    "lowerButtonZApprox": [
+      908,
+      1290
+    ],
+    "outletHousingXApprox": [
+      -268,
+      62
+    ],
+    "outletHousingZApprox": [
+      590,
+      785
+    ],
+    "outletProtrusionReferenceY": -180,
+    "note": "All internal part positions/dimensions other than overall and bracket source are undimensioned, explicitly photo/diagram estimates."
+  },
+  "sampleGap": {
+    "scenarios": 6,
+    "originalReservationXYWH": [
+      350,
+      9300,
+      650,
+      650
+    ],
+    "staticResidualMm": [
+      50,
+      290
+    ],
+    "serviceDepthReferenceMm": 889,
+    "serviceDepthDeficitMm": 239,
+    "note": "Rear20 + body300 + open front569 source diagram reference; right-side sweep up to250 beyond device separately. Static size fit does NOT establish accessible/safe operation, install or need fulfillment; retain original gap."
+  },
+  "modelGate": {
+    "nearMaxTriangles": 12000,
+    "midMaxTriangles": 3000,
+    "farMaxTriangles": 500,
+    "sharedMaterialMax": 5,
+    "eachGlbMaxBytes": 1048576,
+    "proof": "Near/Mid exact 64 independent button impressions, Far simplified 64 visual squares/row facies, no fake functionality. Ray tests two true static empty outlet recesses; front projection; overall local occupancy and floor; OFF panel; no transparent material necessary. Rear estimated only. Raw actual LOD hashes/roles/world axes and gallery later."
+  },
+  "limits": [
+    "source exact configuration is standard-button illustrated arrangement, not all variants; sign and 64 buttons are selected options; no stability feet/anti-tip attachment, cashless terminal, kitchen printer etc.",
+    "installation JIS and safety, load, stability, door movement/sweep, payment, operating performance, power and rear projection exactness not certified.",
+    "official manufacturer price not found, no resale price substitute.",
+    "No original photo/PDF reproduction, no copying menu labels or manufacturer logo. Independent model only."
+  ]
+}
