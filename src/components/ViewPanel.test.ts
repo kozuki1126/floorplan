@@ -79,6 +79,33 @@ describe('ViewPanel asset import feedback', () => {
     expect(styles).toMatch(/@media \(pointer: coarse\)[\s\S]*?\.file-button,[\s\S]*?\.tab,[\s\S]*?min-height:\s*44px;[\s\S]*?\.workspace-divider::before\s*\{[\s\S]*?height:\s*44px;/);
   });
 
+  it('contains long level tab labels without shortening the accessible identity or FL', () => {
+    const doc = createInitialDocument();
+    const name = '長い階名・' + 'LongLevelNameWithoutSpaces'.repeat(4);
+    const levels = [doc.levels[0], { ...doc.levels[0], id: 'qa_upper', name, elevation: 3.2345, height: 3.5001 }];
+    const markup = renderToStaticMarkup(createElement(ViewPanel, {
+      project: doc.project, levels, verticalConnections: doc.verticalConnections,
+      activeLevelId: 'qa_upper', onActiveLevel: vi.fn(), assets: [], underlays: [],
+      settings: doc.viewSettings, onUpdate: vi.fn(), onTemplate: vi.fn(), onImportAsset: vi.fn(),
+      modelImportDisabled: true, assetUsage: {}, onAssignModelAsset: vi.fn(), onDeleteModelAsset: vi.fn(),
+      onUpdateUnderlay: vi.fn(), onDeleteUnderlay: vi.fn(), onAddLevel: vi.fn(), onUpdateLevel: vi.fn(),
+      onAddVerticalConnection: vi.fn(), onUpdateVerticalConnection: vi.fn(), onDeleteVerticalConnection: vi.fn(),
+    }));
+    const tabs = markup.match(/<button[^>]*role="tab"[^>]*>[\s\S]*?<\/button>/g) ?? [];
+    expect(tabs).toHaveLength(2);
+    expect(tabs[0]).toContain('aria-selected="false"');
+    expect(tabs[0]).toContain('tabindex="-1"');
+    expect(tabs[1]).toContain('aria-label="' + name + ' · FL 3.23m"');
+    expect(tabs[1]).toContain('title="' + name + ' · FL 3.23m"');
+    expect(tabs[1]).toContain('aria-selected="true"');
+    expect(tabs[1]).toContain('tabindex="0"');
+    expect(tabs[1]).toContain('aria-controls="active-level-panel"');
+    expect(tabs[1]).toContain('<span class="level-edit-tab-name">' + name + '</span>');
+    expect(tabs[1]).toContain('<span class="level-edit-tab-fl">FL 3.23m</span>');
+    expect(styles).toMatch(/\.view-panel \.level-edit-tablist > button\[role="tab"\]\s*\{[\s\S]*?min-height:\s*44px;[\s\S]*?overflow:\s*hidden;/);
+    expect(styles).toMatch(/\.view-panel \.level-edit-tab-name\s*\{[\s\S]*?text-overflow:\s*ellipsis;/);
+  });
+
   it('summarizes resolved facade materials, glass and signage fit', () => {
     const doc = createInitialDocument();
     doc.project.facade = {

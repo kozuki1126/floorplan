@@ -211,7 +211,7 @@ export function ViewPanel({
       <section className="panel-block">
         <div className="block-header"><h2>階・基準高さ</h2><button type="button" className="icon-tool" title={readOnly ? '編集モードで階を追加できます' : '階を追加'} aria-label="階を追加" disabled={readOnly} onClick={onAddLevel}><Plus size={14} /></button></div>
         <div
-          className="shape-actions"
+          className="shape-actions level-edit-tablist"
           role="tablist"
           aria-label="編集する階"
           onKeyDown={(event) => {
@@ -232,13 +232,16 @@ export function ViewPanel({
               role="tab"
               id={`level-tab-${index}`}
               aria-controls="active-level-panel"
+              aria-label={`${level.name} · FL ${level.elevation.toFixed(2)}m`}
+              title={`${level.name} · FL ${level.elevation.toFixed(2)}m`}
               aria-selected={level.id === activeLevelId}
               tabIndex={level.id === activeLevelId ? 0 : -1}
               className={level.id === activeLevelId ? 'secondary active' : 'secondary'}
               key={level.id}
               onClick={() => onActiveLevel(level.id)}
             >
-              {level.name} · FL {level.elevation.toFixed(2)}m
+              <span className="level-edit-tab-name">{level.name}</span>
+              <span className="level-edit-tab-fl">FL {level.elevation.toFixed(2)}m</span>
             </button>
           ))}
         </div>
