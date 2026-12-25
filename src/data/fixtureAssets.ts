@@ -987,6 +987,14 @@ export const FIXTURE_ASSET_PRESETS: FixtureAssetPreset[] = [
     sourceNote: '公式2025.03.28 公称600(正面602)×650×1500mm、閉参考602×743.5×1500（胴D600・後2タブ50・前取手93.5）。開110°D1262・横227、調整H1510は別資料値のみ。庫内500×525×1029、6棚490×400・ピッチ155/155/130/130/130、棚高FL450/605/760/890/1020/1150は推定固定参考。三重玻璃は資料値、実モデル単一透過面。光学・冷却・照明・扉/調整動作・電気・排水・荷重・支持・固定・施工未認証。コード/ホースなし。旧family写真は参考のみ。',
   },
   {
+    id: 'aichi-display-nkb120-back-open-box-shelf-reference', category: 'display',
+    label: 'NKB-120 木製BOX陳列棚（背面開・2箱棚・閉引違扉）',
+    manufacturer: '愛知ディスプレイ製作所', model: 'NKB-120', kind: 'shelf',
+    widthMm: 1200, depthMm: 600, heightMm: 1500, color: '#a66a48',
+    sourceUrl: 'https://www.aichi-display.co.jp/item/nkb-mokuseiboxhitosyunou',
+    sourceNote: '公式NKB-120 W1200×D600×H1500、カウンターFL600、2箱棚D320/深30、25mm間隔調節・引違扉2・キャスター。棚FL1000/1400、下収納構造・車輪個数/寸法と赤褐色は推定固定参考。現行アイアンレッド塗装、正確色未確認。メーカー棚1段30kg資料のみ、支持許可・動作・荷重・安定・衛生・施工未認証、価格見積必要。NKB-90/150・BAK-125K別。',
+  },
+  {
     id: 'glory-vtb20-closed-ticket-reference-d360-estimated', category: 'ticketing',
     label: 'VT-B20 券売機（閉・空・OFF・固定64口座・D360推定参考）',
     manufacturer: 'グローリー株式会社', model: 'VT-B20', kind: 'custom',
@@ -1859,6 +1867,7 @@ const ASSET_RENDER_PROFILES: Record<string, AssetRenderProfile> = {
   'maruzen-mbk4-stand770645850': { shapeKey: 'stand-seven-rail-open-bay-reference', placementMode: 'floor' },
   'maruzen-mihl10-back1325-reference': { shapeKey: 'induction-floor-single-plate-tall-backguard-static-reference', placementMode: 'floor' },
   'galilei-mrs060fwsr2-15-closed-rear7435-reference': { shapeKey: 'freezer-single-glass-door-six-shelf-closed-reference', placementMode: 'floor' },
+  'aichi-display-nkb120-back-open-box-shelf-reference': { shapeKey: 'shelf-back-open-two-box-sliding-storage-reference', placementMode: 'floor' },
   'glory-vtb20-closed-ticket-reference-d360-estimated': { shapeKey: 'ticket-vender-64keys-closed-static-reference', placementMode: 'floor' },
   'makitech-mpr3-c-cage-8576561700-reference': { shapeKey: 'rollbox-cage-deployed-closed-bar-reference', placementMode: 'floor' },
   'maruzen-mrycl06-fixed-lift1190': { shapeKey: 'noodle-boiler-auto-lift-closed-shutter-reference', placementMode: 'floor' },

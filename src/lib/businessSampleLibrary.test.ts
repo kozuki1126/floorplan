@@ -2,8 +2,8 @@ import {describe,it,expect,vi} from 'vitest';
 import {BUSINESS_SAMPLE_CHOICES,resolveBusinessSampleSelection,loadBusinessSample} from './businessSampleLibrary';
 import {parseDocument} from './storage';
 describe('built-in sample import via existing confirmation',()=>{
- it('original twenty-two preserved; VT-B20 trial is independent 25-row with original five requirements',()=>{
-  expect(BUSINESS_SAMPLE_CHOICES).toHaveLength(23);
+ it('original twenty-three preserved; NKB-120 new reference 11-row, eight unplaced needs',()=>{
+  expect(BUSINESS_SAMPLE_CHOICES).toHaveLength(24);
   expect(BUSINESS_SAMPLE_CHOICES.slice(0,10).map(s=>[s.id,s.fixtureCount,s.gapCount])).toEqual([['cafe-compact',26,6],['ramen-quick',21,5],['bakery',8,8],['convenience',30,5],['apparel',16,4],['mini-super',60,9],['cafe-espresso',28,4],['bakery-workline-width-variants',10,8],['bakery-equipment-line',13,8],['bakery-mixer-line',14,7]]);
   expect(BUSINESS_SAMPLE_CHOICES[10]).toMatchObject({id:'ramen-fryer-extension',fixtureCount:22,gapCount:5});
   expect(BUSINESS_SAMPLE_CHOICES[11]).toMatchObject({id:'apparel-smalltop-checkout',fixtureCount:17,gapCount:4});
@@ -22,12 +22,15 @@ describe('built-in sample import via existing confirmation',()=>{
   expect(BUSINESS_SAMPLE_CHOICES[21]).toMatchObject({id:"mini-super-mpr3-receiving-trial",fixtureCount:61,gapCount:9});
   expect(BUSINESS_SAMPLE_CHOICES.slice(0,22).reduce((n,s)=>n+s.fixtureCount,0)).toBe(548);
   expect(BUSINESS_SAMPLE_CHOICES[22]).toMatchObject({id:'ramen-vtb20-estimated-ticket-trial',fixtureCount:25,gapCount:5});
-  expect(BUSINESS_SAMPLE_CHOICES.reduce((n,s)=>n+s.fixtureCount,0)).toBe(573);
+  expect(BUSINESS_SAMPLE_CHOICES.slice(0,23).reduce((n,s)=>n+s.fixtureCount,0)).toBe(573);
+  expect(BUSINESS_SAMPLE_CHOICES[23]).toMatchObject({id:'bakery-nkb120-display-trial',fixtureCount:11,gapCount:8});
+  expect(BUSINESS_SAMPLE_CHOICES.reduce((n,s)=>n+s.fixtureCount,0)).toBe(584);
   expect(BUSINESS_SAMPLE_CHOICES.slice(0,19).reduce((n,s)=>n+s.gapCount,0)).toBe(111);
   expect(BUSINESS_SAMPLE_CHOICES.slice(0,20).reduce((n,s)=>n+s.gapCount,0)).toBe(116);
   expect(BUSINESS_SAMPLE_CHOICES.slice(0,21).reduce((n,s)=>n+s.gapCount,0)).toBe(120);
   expect(BUSINESS_SAMPLE_CHOICES.slice(0,22).reduce((n,s)=>n+s.gapCount,0)).toBe(129);
-  expect(BUSINESS_SAMPLE_CHOICES.reduce((n,s)=>n+s.gapCount,0)).toBe(134);
+  expect(BUSINESS_SAMPLE_CHOICES.slice(0,23).reduce((n,s)=>n+s.gapCount,0)).toBe(134);
+  expect(BUSINESS_SAMPLE_CHOICES.reduce((n,s)=>n+s.gapCount,0)).toBe(142);
   expect(resolveBusinessSampleSelection('unknown')).toBeNull();
  });
  it('bakery workline retains requirements and registers three independent occupied-envelope SKU models',async()=>{
