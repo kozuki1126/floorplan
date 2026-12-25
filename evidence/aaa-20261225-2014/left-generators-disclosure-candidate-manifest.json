@@ -1,0 +1,33 @@
+{
+  "base": "/workspace/scratch/ccdb7c42ce26/nkb120-drawing-p3i-current",
+  "paths": [
+    {
+      "path": "src/components/Sidebar.tsx",
+      "beforeGit": "3ae4c0bcff3034795a062204d997b9d9315eaffd",
+      "afterGit": "3d821992193038b0bf620835835e5802f618489c",
+      "beforeBytes": 26952,
+      "afterBytes": 27849
+    },
+    {
+      "path": "src/components/ReadonlyPanels.test.tsx",
+      "beforeGit": "c2a3c0f3d129691df7661a94bc931f3d0820f910",
+      "afterGit": "45811bda43c29f09a58f424dc86b072f33fd11f5",
+      "beforeBytes": 18350,
+      "afterBytes": 19992
+    }
+  ],
+  "scope": "Generation disclosure only; native details, 44px summary, optional action visibility. Existing action handlers, project data, confirmation, lock/Undo/exports, zones, and CSS rules unchanged. UI-only initial open when empty; effect opens empty only, never auto-closes.",
+  "static": "No tests/browser/build run by child. Root exact apply after validating preimages; no source branch writes.",
+  "verification": {
+    "target": "npx vitest run src/components/ReadonlyPanels.test.tsx --maxWorkers=1; npx tsc -p tsconfig.app.json --noEmit; build as appropriate when quiet. Do not modify prior gates to obtain pass; older actual QA selectors must explicitly open native disclosure if intentionally interacting with a generation action.",
+    "beforeScreenshot": "/tmp/nkb120-drawing-candidate/actual-2d-p3i-v3/nkb120-plan-11.png",
+    "actual": [
+      "1440x900/390x844/320x720, identical latest baseline vs candidate build and exact NKB plan input, no WebGL. Use public plan open and no fixture change; capture left panel default, expanded, closed; capture viewport, left panel, project card and zone-list bounds incl each li visibility. 1440 goal >=70px project card reduction and all 4 zone rows visible without list scroll; if fail HOLD/report actual px. Mobile summary and interactive targets min44x44; no horizontal overflow, adequate label wrap, drawer focus visibility.",
+      "Populated plan default collapsed, accessible summary name レイアウト生成・自動配置, visible 配置・生成; summary Tab + Enter opens, Shift+Tab/Tab order sensible, Escape follows existing drawer rules; hidden generation actions excluded from keyboard/AX and accessible when expanded; close restores same zone list and scroll naturally.",
+      "Empty plan fresh default opens; actions accessible without extra operation. Populated→empty via existing workflow auto opens; invoking first generation must not auto-close disclosure or trap/lost focus. Use normal confirmation dialog, cancel leaves exact plan/Undo unchanged. In sacrificial copy generate and Undo once, verify prior plan payload exactly normalized; Redo same generated payload; use matching baseline actions/dialog text.",
+      "Each generation action unchanged accessible name/callback: initial layout, auto fixtures, architecture completion. In populated draft opened from baseline input, cancel existing confirmations and assert no mutation/Undo. In viewing and locked levels, summary inspect available; generation actions remain disabled, logical callbacks unchanged; active zone selection possible, existing warning remains visible.",
+      "Expand/collapse, keyboard traversal, zone selection only: normalized native JSON exact and ordinary SVG/DXF/CSV bytes/canonical output equal (only existing declared revision/timestamp normalization), fixture/geometry/dimension/price values unchanged, no new undo/history or persisted disclosure metadata. Reload fresh populated defaults closed, empty defaults open; no automatic write on toggle.",
+      "Sharp visual review: if icon/label cramped, top primary action hidden until explicit open is intended. No new persistent guidance text; existing template description/hints and warning remain unchanged. Next independent lane can replace template prose with explicit detailed inspection and improve long facade summary while retaining exact info."
+    ]
+  }
+}
