@@ -866,7 +866,7 @@ export default function App() {
     requestAnimationFrame(() => focusables()[0]?.focus({ preventScroll: true }));
     const containFocus = (event: KeyboardEvent) => {
       // The nested native modal owns Escape and Tab focus; leave the parent drawer open.
-      if ((event.key === 'Escape' || event.key === 'Tab') && document.querySelector('dialog.tenant-frontage-dialog[open],dialog.tenant-frontage-workbench[open]')) return;
+      if ((event.key === 'Escape' || event.key === 'Tab') && document.querySelector('dialog.tenant-frontage-dialog[open],dialog.tenant-frontage-workbench[open],dialog.tenant-concept-dialog[open]')) return;
       if (event.key === 'Escape') {
         // A nonempty catalog query clears first; an empty query still closes
         // the drawer. Do not steal an IME's native cancel/composition event.

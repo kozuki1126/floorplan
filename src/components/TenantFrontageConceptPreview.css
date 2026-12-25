@@ -1,0 +1,25 @@
+.tenant-concept-dialog{box-sizing:border-box;width:min(1120px,94vw);height:min(900px,92dvh);max-width:94vw;max-height:92dvh;margin:auto;padding:0;border:1px solid #405469;border-radius:12px;background:#14202c;color:#ecf3fa;overflow:hidden}
+.tenant-concept-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.tenant-concept-dialog::backdrop{background:rgba(5,10,15,.72)}
+.tenant-concept-dialog *{box-sizing:border-box;min-width:0}
+.tenant-concept-header,.tenant-concept-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;background:#1b2936}
+.tenant-concept-header{border-bottom:1px solid #405469}.tenant-concept-footer{border-top:1px solid #405469}
+.tenant-concept-header h2,.tenant-concept-header p,.tenant-concept-header small{margin:0}.tenant-concept-header h2{font-size:20px;margin:4px 0}.tenant-concept-header p,.tenant-concept-header small,.tenant-concept-footer span{font-size:12px;color:#c2d1df}
+.tenant-concept-dialog button,.tenant-concept-dialog select{min-height:44px;background:#24384b;color:#eef6ff;border:1px solid #5c7891;border-radius:7px;padding:7px 12px;font:inherit;font-size:13px}
+.tenant-concept-dialog button[aria-pressed=true]{background:#24576b;border:2px solid #8ce4e9;font-weight:700}
+.tenant-concept-dialog button:focus-visible,.tenant-concept-dialog select:focus-visible,.tenant-concept-table-wrap:focus-visible{outline:2px solid #9aeaf3;outline-offset:2px}
+.tenant-concept-body{overflow:auto;overscroll-behavior:contain;padding:12px 18px;display:flex;flex-direction:column;gap:12px}
+.tenant-concept-runtime{margin:0;padding:10px 12px;border-left:3px solid #efc17f;background:#342f2b;color:#ffe2aa;font-size:13px}
+.tenant-concept-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px}
+.tenant-concept-controls label{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.tenant-concept-controls [role=group]{display:flex;gap:5px;flex-wrap:wrap}
+.tenant-concept-svg{width:100%;height:auto;display:block;flex-shrink:0;border:1px solid #405469;border-radius:8px;background:#111b25}
+.tenant-concept-projection-hold{padding:28px 12px;background:#291f22;border:1px solid #c78a84;border-radius:8px;color:#ffd4cf;line-height:1.45;font-size:14px}
+.tenant-concept-hold{color:#ffda9b;overflow-wrap:anywhere}
+.tenant-concept-legend{display:flex;justify-content:flex-start;flex-wrap:wrap;gap:8px 14px;list-style:none;padding:0;margin:0;font-size:12px;color:#d6e4ef}
+.tenant-concept-legend li{display:flex;align-items:center;gap:6px}.tenant-concept-legend i{display:block;width:14px;height:14px;border-width:1px;border-radius:2px}
+.tenant-concept-dimensions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:12px}
+.tenant-concept-dimensions section{padding:10px;background:#1b2936;border:1px solid #405469;border-radius:8px;overflow:hidden}.tenant-concept-dimensions h3,.tenant-concept-dimensions p{margin:0 0 8px;font-size:13px;overflow-wrap:anywhere}
+.tenant-concept-subtle{font-size:12px;color:#b8c9d8;margin:0;line-height:1.5}
+.tenant-concept-table-wrap{overflow:auto}.tenant-concept-table-wrap table{border-collapse:collapse;width:100%;min-width:380px;font-size:12px}.tenant-concept-table-wrap caption{text-align:left;color:#bccddd;padding:5px}.tenant-concept-table-wrap th,.tenant-concept-table-wrap td{border-bottom:1px solid #43576b;padding:6px;text-align:left;vertical-align:top}.tenant-concept-table-wrap th small{display:block;font-weight:400;overflow-wrap:anywhere;font-size:11px;color:#bccddd}
+@media(max-width:600px){.tenant-concept-dialog{width:100vw;height:100dvh;max-width:100vw;max-height:100dvh;border-radius:0;border:0}.tenant-concept-header,.tenant-concept-footer{padding:10px}.tenant-concept-body{padding:10px;gap:9px}.tenant-concept-header h2{font-size:17px}.tenant-concept-header p,.tenant-concept-footer span{font-size:11px}.tenant-concept-controls{gap:7px}.tenant-concept-controls [role=group]{width:100%}.tenant-concept-controls [role=group] button{flex:1;padding:6px;font-size:11px}.tenant-concept-svg{min-height:170px}.tenant-concept-runtime{font-size:12px}}
