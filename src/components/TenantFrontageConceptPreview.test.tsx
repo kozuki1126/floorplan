@@ -20,6 +20,10 @@ describe('tenant concept preview SSR, view-only and no GL',()=>{
   const html=(edge:string|null,c=context)=>renderToStaticMarkup(<TenantFrontageReference context={c} levels={[level]} activeLevelId={level.id} selectedEdgeId={edge} layouts={[layout]}/>);
   const before=JSON.stringify([context,layout]);
   expect(html('e2')).toContain('正面概念3D投影を開く（CPU参考）');expect(html('e2')).not.toContain('tenant-frontage-concept-projection');
+  const explicit=(edge:string|null)=>renderToStaticMarkup(<TenantFrontageReference context={context} levels={[level]} activeLevelId={level.id} selectedEdgeId={edge} layouts={[layout]} onOpenThreeConcept={()=>{}}/>);
+  expect(explicit('e2')).toContain('既存3Dで選択辺を概念検証（試験）');expect(explicit(null)).not.toContain('既存3Dで選択辺を概念検証');
+  expect(html('e2')).not.toContain('既存3Dで選択辺を概念検証'); // Existing standalone reference caller remains unchanged.
+
   expect(html(null)).not.toContain('正面概念3D投影を開く');expect(html('e1')).not.toContain('正面概念3D投影を開く');
   expect(html('e2',{...context,edges:context.edges.map(e=>e.id==='e2'?{...e,owner:'landlord'}:e)})).not.toContain('正面概念3D投影を開く');
   expect(JSON.stringify([context,layout])).toBe(before);

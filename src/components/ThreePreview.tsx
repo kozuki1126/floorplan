@@ -1,8 +1,13 @@
-import { forwardRef, useEffect, useImperativeHandle, useId, useMemo, useRef, useState } from 'react';
+import { forwardRef, useEffect, useImperativeHandle, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { orderedRayFixtureCandidates, sampleRayPosition, raySampleStillCurrent, rayClientPosition, sameRayCandidates, type LastRaySample, type RaySampleContext, type RayFixtureResult } from '../lib/rayOverlapSelection';
 import { Box, Eye, EyeOff, Footprints, Layers3, Magnet, Move3D, Rotate3D, RotateCw, Scan, View } from 'lucide-react';
 import * as THREE from 'three';
 import { guardedShaderCompile } from '../lib/guardedShaderCompile';
+import type {TenantFrontageGeometryMaster} from '../lib/tenantFrontageGeometry';
+import type {TenantFrontageProjectionView} from '../lib/tenantFrontageProjection';
+import {buildTenantConceptThreeScene} from '../lib/tenantConceptThreeScene';
+import {prepareTenantConceptThreeProof,type TenantConceptProofSession} from '../lib/tenantConceptThreeProof';
+import {tenantConceptNormalEligibility} from '../lib/tenantConceptNormalEligibility';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { GLTFExporter } from 'three/examples/jsm/exporters/GLTFExporter.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
@@ -113,6 +118,9 @@ import { resolveWallJoints, trimSolidInterval } from '../lib/wallJoints2D';
 
 interface ThreePreviewProps {
   project: StoreProject;
+  tenantConceptMaster?:TenantFrontageGeometryMaster|null;
+  tenantConceptAllowed?:boolean;
+  onTenantConceptActiveChange?:(active:boolean)=>void;
   levels: Level[];
   verticalConnections?: VerticalConnection[];
   activeLevelId: string;
@@ -3182,6 +3190,7 @@ export function cameraForSceneCapture(
 export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(function ThreePreview(
   {
     project,
+    tenantConceptMaster=null,tenantConceptAllowed=false,onTenantConceptActiveChange,
     levels,
     verticalConnections = [],
     activeLevelId,
@@ -3225,6 +3234,16 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
   const containerRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef<THREE.Scene | null>(null);
   const rendererRef = useRef<THREE.WebGLRenderer | null>(null);
+  const tenantConceptRunRef=useRef<null|{session?:TenantConceptProofSession;normalCurrent:()=>boolean;conceptCurrent:()=>boolean;controls:OrbitControls;controlsEnabled:boolean;renderer:THREE.WebGLRenderer;canvasLabel:string|null;canvasRole:string|null;canvasTabIndex:number;canvasDescription:string|null;canvasShortcuts:string|null;invalidateNormalLease:()=>void}>(null);
+  const tenantConceptStopRef=useRef<(reason?:string,unmount?:boolean)=>void>(()=>undefined);
+  const tenantConceptInputRef=useRef<readonly unknown[]>([]);
+  const tenantConceptStartButtonRef=useRef<HTMLButtonElement>(null);
+  const tenantConceptCloseButtonRef=useRef<HTMLButtonElement>(null);
+  const tenantConceptWasBusyRef=useRef(false);
+  const tenantConceptCallbackRef=useRef(onTenantConceptActiveChange);tenantConceptCallbackRef.current=onTenantConceptActiveChange;
+  const [tenantConceptView,setTenantConceptView]=useState<TenantFrontageProjectionView>('front');
+  const [tenantConceptStatus,setTenantConceptStatus]=useState<{stage:'idle'|'preparing'|'proving'|'pass'|'hold';reason?:string}>({stage:'idle'});
+  const tenantConceptBusy=tenantConceptStatus.stage==='preparing'||tenantConceptStatus.stage==='proving'||tenantConceptStatus.stage==='pass';
   const cameraRef = useRef<THREE.PerspectiveCamera | THREE.OrthographicCamera | null>(null);
   const controlsRef = useRef<OrbitControls | null>(null);
   const modelRootRef = useRef<THREE.Group | null>(null);
@@ -3535,6 +3554,84 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
   readOnlyRef.current = readOnly;
   interactionModeRef.current = interactionMode;
 
+  // Concept scene is a separate, read-only render lease. The ordinary model,
+  // roots, camera and quality generation remain owned by their existing lifecycle.
+  tenantConceptInputRef.current=[tenantConceptMaster,tenantConceptAllowed,project,levels,fixtures,fixtureTypes,assets,zones,obstacles,walls,openings,ceilings,materials,verticalConnections,viewSettings,activeLevelId,interactionMode,readOnly,selection,validationFocus,qualityStateKey,qualitySwitchPhase,fastBuiltinGeneration,focusNearStatus,sceneReadinessStatus.pending,sceneReadinessStatus.failures,sectionBoxRef.current.enabled,levelDisplayMode,frontWallCutaway,overviewLock,cameraPreset];
+  const stopTenantConcept=(reason?:string,unmount=false)=>{
+    const run=tenantConceptRunRef.current;if(!run)return;
+    tenantConceptRunRef.current=null; // Invalidates a pending compile consumer synchronously.
+    if(unmount)run.invalidateNormalLease();
+    const closed=run.session?.close(),rollback=closed?.rollback;
+    if(controlsRef.current===run.controls)run.controls.enabled=run.controlsEnabled;
+    const canvas=run.renderer.domElement;
+    if(run.canvasLabel===null)canvas.removeAttribute('aria-label');else canvas.setAttribute('aria-label',run.canvasLabel);
+    if(run.canvasRole===null)canvas.removeAttribute('role');else canvas.setAttribute('role',run.canvasRole);
+    canvas.tabIndex=run.canvasTabIndex;
+    if(run.canvasDescription===null)canvas.removeAttribute('aria-describedby');else canvas.setAttribute('aria-describedby',run.canvasDescription);
+    if(run.canvasShortcuts===null)canvas.removeAttribute('aria-keyshortcuts');else canvas.setAttribute('aria-keyshortcuts',run.canvasShortcuts);
+    for(const k of ['tenantConceptState','tenantConceptMetrics','tenantConceptEdgeId','tenantConceptView','tenantConceptNormalEligibility'])delete canvas.dataset[k];
+    canvas.dataset.tenantConceptLastRollback=rollback??'not-drawn';
+    canvas.dataset.tenantConceptLastStopReason=reason??'explicit-close';
+    if(closed?.audit)canvas.dataset.tenantConceptLastRollbackAudit=JSON.stringify(closed.audit);else delete canvas.dataset.tenantConceptLastRollbackAudit;
+    tenantConceptCallbackRef.current?.(false);
+    if(!unmount){
+      setTenantConceptStatus(reason||rollback==='failed'?{stage:'hold',reason:reason??'通常描画復帰を再確認'}:{stage:'idle'});
+      invalidateRef.current(); // Existing scheduler, never a separate renderer/RAF.
+    }
+  };
+  tenantConceptStopRef.current=stopTenantConcept;
+  useLayoutEffect(()=>{
+    if(tenantConceptBusy&&!tenantConceptWasBusyRef.current)tenantConceptCloseButtonRef.current?.focus();
+    if(!tenantConceptBusy&&tenantConceptWasBusyRef.current)tenantConceptStartButtonRef.current?.focus();
+    tenantConceptWasBusyRef.current=tenantConceptBusy;
+  },[tenantConceptBusy]);
+  useLayoutEffect(()=>{
+    const run=tenantConceptRunRef.current;
+    if(run&&(!run.normalCurrent()||!run.conceptCurrent()))tenantConceptStopRef.current('通常描画または選択辺が変更されました');
+  });
+  const startTenantConcept=()=>{
+    const renderer=rendererRef.current,scene=sceneRef.current,camera=cameraRef.current,controls=controlsRef.current,model=modelRootRef.current,helpers=helperRootRef.current,lighting=lightingRootRef.current;
+    const reject=(reason:string)=>setTenantConceptStatus({stage:'hold',reason});
+    if(tenantConceptRunRef.current)return;
+    if(!tenantConceptMaster||!tenantConceptAllowed||!renderer||!scene||!camera||!controls||!model||!helpers||!lighting)return reject('選択辺または既存3D描画が未確認');
+    // First slice: explicit saved selected edge, normal read-only viewport.
+    // Do not force a normal quality downgrade or allow degraded-baseline admission.
+    if(interactionMode!=='viewing'||!readOnly||selection||validationFocus||qualitySwitchPhase!=='ready'||focusNearStatus!=='far'||cameraPresetRef.current==='walk'||sectionBoxRef.current.enabled||viewIsolationRef.current||frontWallCutawayRef.current)return reject('通常閲覧モード・選択なし・正規描画を確認してください');
+    const rootSnapshot=tenantConceptInputRef.current.slice(),qualityKey=qualityStateKeyRef.current;
+    const pose=[...camera.position.toArray(),...camera.quaternion.toArray(),camera.zoom,...controls.target.toArray(),...camera.projectionMatrix.elements];
+    let normalLeaseAlive=true;
+    const normalCurrent=()=>{
+      const inputs=tenantConceptInputRef.current,currentPose=[...camera.position.toArray(),...camera.quaternion.toArray(),camera.zoom,...controls.target.toArray(),...camera.projectionMatrix.elements];
+      return normalLeaseAlive&&rendererRef.current===renderer&&sceneRef.current===scene&&cameraRef.current===camera&&controlsRef.current===controls&&modelRootRef.current===model&&helperRootRef.current===helpers&&lightingRootRef.current===lighting&&qualityStateKeyRef.current===qualityKey
+        &&inputs.length===rootSnapshot.length&&inputs.every((x,i)=>x===rootSnapshot[i])&&currentPose.every((x,i)=>x===pose[i])
+        &&!pendingQualityFrameRef.current&&!pendingEnhancementPreparationRef.current&&!candidatePreparationTelemetryRef.current&&!deferredDetailedUpgradeFrameRef.current&&!deferredDetailedAfterBaselineRef.current&&!materialShaderLeaseRef.current
+        &&sceneReadiness.status.pending===0&&sceneReadiness.status.failures===0&&!focusNearBusy.current&&!focusViewProbeRef.current&&!focusViewGestureRef.current&&!dragRef.current&&!activePointerRef.current&&!pendingRotationRef.current;
+    };
+    if(!normalCurrent())return reject('通常3Dの準備・操作が未完了');
+    const d=renderer.domElement.dataset;
+    const eligibility=tenantConceptNormalEligibility(d,qualityKey);
+    if(!eligibility.ok)return reject('通常3Dの厳密描画条件が未成立：'+eligibility.reason);
+    const built=buildTenantConceptThreeScene(tenantConceptMaster,tenantConceptView,renderer.domElement.width/renderer.domElement.height);
+    if(!built.ok)return reject('概念形状・カメラ条件未成立：'+built.reason);
+    const run:{session?:TenantConceptProofSession;normalCurrent:()=>boolean;conceptCurrent:()=>boolean;controls:OrbitControls;controlsEnabled:boolean;renderer:THREE.WebGLRenderer;canvasLabel:string|null;canvasRole:string|null;canvasTabIndex:number;canvasDescription:string|null;canvasShortcuts:string|null;invalidateNormalLease:()=>void}={
+      normalCurrent,conceptCurrent:()=>tenantConceptRunRef.current===run,controls,controlsEnabled:controls.enabled,renderer,
+      canvasLabel:renderer.domElement.getAttribute('aria-label'),canvasRole:renderer.domElement.getAttribute('role'),canvasTabIndex:renderer.domElement.tabIndex,
+      canvasDescription:renderer.domElement.getAttribute('aria-describedby'),canvasShortcuts:renderer.domElement.getAttribute('aria-keyshortcuts'),invalidateNormalLease:()=>{normalLeaseAlive=false;},
+    };
+    tenantConceptRunRef.current=run;controls.enabled=false;renderer.domElement.tabIndex=-1;
+    renderer.domElement.setAttribute('aria-label','テナント概念3D検証（通常店舗3Dではない）');renderer.domElement.setAttribute('role','img');renderer.domElement.removeAttribute('aria-describedby');renderer.domElement.removeAttribute('aria-keyshortcuts');
+    delete d.tenantConceptLastRollback;delete d.tenantConceptLastStopReason;delete d.tenantConceptLastRollbackAudit;
+    d.tenantConceptNormalEligibility=eligibility.scope;d.tenantConceptState='preparing';d.tenantConceptEdgeId=tenantConceptMaster.edges.map(e=>e.edgeId).join(',');d.tenantConceptView=tenantConceptView;
+    tenantConceptCallbackRef.current?.(true);setTenantConceptStatus({stage:'preparing'});
+    void prepareTenantConceptThreeProof(renderer,built.candidate,{scene,camera,qualityKey,normalCurrent,conceptCurrent:run.conceptCurrent},{
+      candidateProgramPreparationAudit,candidateProgramStabilizationDecision,CANDIDATE_PROGRAM_STABILIZATION_MAX_FRAMES,CANDIDATE_PROGRAM_STABILIZATION_BUDGET_MS,compileExactCandidateScene,renderCandidateRollbackFrame,
+    }).then(result=>{
+      if(tenantConceptRunRef.current!==run){if(result.ok)result.session.close();return;}
+      if(!result.ok){tenantConceptStopRef.current('実描画準備HOLD：'+result.reason);return;}
+      run.session=result.session;d.tenantConceptState='proving';setTenantConceptStatus({stage:'proving'});invalidateRef.current();
+    },()=>{if(tenantConceptRunRef.current===run)tenantConceptStopRef.current('描画準備を確定できません');});
+  };
+
   useEffect(() => sceneReadiness.subscribe(setSceneReadinessStatus), [sceneReadiness]);
   // Also update a retained fast root when a detailed requested view falls back to the same scene.
   useEffect(()=>{const root=modelRootRef.current;if(root&&setFastFixtureFrontIndicatorsVisible(root,interactionMode==='editing'))invalidateRef.current();},[interactionMode]);
@@ -3689,7 +3786,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
     renderer.domElement.tabIndex = 0;
     renderer.domElement.style.touchAction = 'none';
     container.appendChild(renderer.domElement);
-    const onShaderLeaseContextLost=()=>{releaseMaterialShaderLease('context-lost',true);committedShaderLeaseScopeTokenRef.current='';};
+    const onShaderLeaseContextLost=()=>{tenantConceptStopRef.current('WebGLコンテキスト消失');releaseMaterialShaderLease('context-lost',true);committedShaderLeaseScopeTokenRef.current='';};
     const onShaderLeaseContextRestored=()=>{releaseMaterialShaderLease('context-restored',true);committedShaderLeaseScopeTokenRef.current='';};
     renderer.domElement.addEventListener('webglcontextlost',onShaderLeaseContextLost);
     renderer.domElement.addEventListener('webglcontextrestored',onShaderLeaseContextRestored);
@@ -3728,6 +3825,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
     scene.add(selectionRoot);
 
     const resize = () => {
+      if(tenantConceptRunRef.current)tenantConceptStopRef.current('表示領域変更のため通常3Dに戻りました');
       const width = Math.max(1, container.clientWidth);
       const height = Math.max(1, container.clientHeight);
       renderer.setSize(width, height, false);
@@ -3866,6 +3964,17 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
     };
     const renderFrame = () => {
       animationRef.current = null;
+      const concept=tenantConceptRunRef.current;
+      if(concept?.session){
+        const proof=concept.session.step();
+        if(proof.state==='hold'){tenantConceptStopRef.current('実描画HOLD：'+proof.reason+' / 復帰 '+proof.rollback);return;}
+        const canvas=renderer.domElement;
+        canvas.dataset.tenantConceptState=proof.state;
+        canvas.dataset.tenantConceptMetrics=JSON.stringify(proof);
+        if(proof.state==='pass')setTenantConceptStatus(prev=>prev.stage==='pass'?prev:{stage:'pass'});
+        else invalidateRef.current(); // Same bounded live-frame scheduler.
+        return; // Normal camera/cutaway/selection/pending-quality proof untouched.
+      }
       controls.update();
       const activeCamera = cameraRef.current ?? camera;
       focusViewMonitorRef.current?.();
@@ -4197,6 +4306,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
     invalidateRef.current();
 
     return () => {
+      tenantConceptStopRef.current(undefined,true);
       onSceneDisposedRef.current?.();
       sceneReadiness.cancelAll();
       pendingEnhancementPreparationRef.current?.cancel();
@@ -4367,6 +4477,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
   }, [sceneReadiness, sceneReadinessStatus]);
 
   useEffect(() => {
+    if(tenantConceptRunRef.current)tenantConceptStopRef.current('通常描画更新のため概念表示を終了');
     if (releasedQualityStateKey !== qualityStateKey) return;
     const activeShaderLease=materialShaderLeaseRef.current;
     if(activeShaderLease&&(activeShaderLease.token!==shaderLeaseScopeTokenRef.current||performance.now()>=activeShaderLease.expiresAt)){
@@ -5363,6 +5474,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
   const [fastBuiltinFailureFeedback,setFastBuiltinFailureFeedback]=useState<{plan:typeof fastPlan;generation:string;count:number}|null>(null);
   const fastFailureCount=fastBuiltinFailureFeedback?.plan===fastPlan&&fastBuiltinFailureFeedback?.generation===fastBuiltinRefresh?fastBuiltinFailureFeedback.count:0;
   useEffect(() => {
+    if(tenantConceptRunRef.current)tenantConceptStopRef.current('通常ネイティブモデル更新のため概念表示を終了');
     let cancelled = false;
     const loadedImportedRoots: THREE.Group[] = [];
     const root = modelRootRef.current;
@@ -5482,6 +5594,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
             disposeObject(importedRoot); return;
           }
           if(stageOnly)return importedRoot;
+          if(tenantConceptRunRef.current)tenantConceptStopRef.current('通常ネイティブ描画再開');
           attachImportedFixtureRootDeterministically(root, importedRoot);
           applySectionBox(importedRoot, sectionBoxRef.current, currentProject);
           if (!setProceduralFixtureProxyVisibility(root, fixture.id, false)) throw new Error('Measured proxy unavailable');
@@ -5659,6 +5772,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
           const renderer=rendererRef.current,camera=cameraRef.current,scene=sceneRef.current;if(!renderer||!camera||!scene)return;
           await guardedShaderCompile(renderer,near,camera,scene,()=>current()&&rendererRef.current===renderer&&sceneRef.current===scene);if(!current())return;
           if(lateral)audit('pre-swap',snapshot());
+          if(tenantConceptRunRef.current)tenantConceptStopRef.current('通常近景描画再開');
           promoted={far,near,source};near=undefined;source=undefined;
           unregisterLevelPresentationRoot(levelPresentationRef.current,far);root.remove(far);
           attachImportedFixtureRootDeterministically(root,promoted.near);applySectionBox(promoted.near,sectionBoxRef.current,projectRef.current);
@@ -5703,6 +5817,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
         canvas.dataset.fastBuiltinBatchProof=JSON.stringify({roots:staged.length,expectedNativeDraws:expectedDraws,preGlError:pre,preMs});
         if(pre!==context.NO_ERROR)throw Error('Native batch pre-existing WebGL error');
         if(!valid())throw Error('Native batch stale prior attachment');
+        if(tenantConceptRunRef.current)tenantConceptStopRef.current('通常ネイティブ一括描画再開');
         const expected=new Map<string,number>(),observed=new Map<string,number>(),observedDraws=new Map<string,number>();
         const hooks:Array<{mesh:THREE.Mesh;before:THREE.Mesh['onBeforeRender'];after:THREE.Mesh['onAfterRender']}>=[];let post=-1,lost=false,renderMs=0,postMs=0;
         try {
@@ -5744,6 +5859,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
         canvas.dataset.fastBuiltinProofRenderMs=(renderMs+postMs).toFixed(1);
         canvas.dataset.fastBuiltinBatchState='committed';publishFastNativeRoots(batchRenderer);
       },staged=>{
+        if(tenantConceptRunRef.current)tenantConceptStopRef.current('通常ネイティブ復帰処理');
         for(const item of staged){
           unregisterLevelPresentationRoot(levelPresentationRef.current,item);
           if(item.parent===root)root.remove(item);
@@ -6013,6 +6129,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
 
   useImperativeHandle(ref, () => ({
     exportGlb: () => sceneReadiness.runWhenReady(async () => {
+      if(tenantConceptRunRef.current)throw new Error('概念3D検証中は通常GLB出力停止');
       const viewportRoot = modelRootRef.current;
       if (!viewportRoot) throw new Error('3D model is not ready.');
       let cancelExportAssetWait: () => void = () => undefined;
@@ -6061,6 +6178,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
       }
     }),
     capturePng: () => sceneReadiness.runWhenReady(async () => {
+      if(tenantConceptRunRef.current)throw new Error('概念3D検証中は通常PNG出力停止');
       const renderer = rendererRef.current;
       const scene = sceneRef.current;
       const camera = cameraRef.current;
@@ -6516,6 +6634,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
   }, [readOnly]);
 
   const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+    if(tenantConceptRunRef.current)return;
     dismiss3DOverlap();
     if (event.button !== 0) return;
     rendererRef.current?.domElement.focus({ preventScroll: true });
@@ -6595,6 +6714,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
   };
 
   const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    if(tenantConceptRunRef.current)return;
     const drag = dragRef.current;
     if (!drag) return;
     if (readOnlyRef.current) {
@@ -6666,6 +6786,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
   };
 
   const handleDoubleClick = (event: React.MouseEvent<HTMLDivElement>) => {
+    if(tenantConceptRunRef.current)return;
     dismiss3DOverlap();
     const hit = pickSelectionFromEvent(event, cameraRef.current, rendererRef.current, modelRootRef.current, activeLevelId, levelDisplayMode);
     if (!hit) return;
@@ -6684,6 +6805,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
   };
 
   const handlePointerUp = (event: React.PointerEvent<HTMLDivElement>) => {
+    if(tenantConceptRunRef.current)return;
     if (event.button !== 0) return;
     const drag = dragRef.current;
     if (drag?.active) {
@@ -6727,7 +6849,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
         ref={containerRef}
         className={`three-canvas mode-${transformMode}${dragging ? ' dragging' : ''}${readOnly ? ' read-only' : ''}`}
         aria-readonly={readOnly}
-        style={readOnly ? { cursor: 'default' } : undefined}
+        style={tenantConceptBusy?{cursor:'default',pointerEvents:'none'}:readOnly ? { cursor: 'default' } : undefined}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
@@ -6735,7 +6857,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
         onLostPointerCapture={handleLostPointerCapture}
         onDoubleClick={handleDoubleClick}
       />
-      {visualizationStagingActive && (
+      {!tenantConceptBusy&&visualizationStagingActive && (
         <div
           role="note"
           aria-label="演出レイヤー有効。非実体で、図面、集計、検証、出力には含まれません"
@@ -6761,7 +6883,16 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
           演出レイヤー ON · 非実体（図面・集計・検証・出力対象外）
         </div>
       )}
-      <div className="three-tools" role="toolbar" aria-label="3D表示と編集ツール" data-mobile-tools-expanded={mobileToolsExpanded}>
+      {(tenantConceptMaster||tenantConceptBusy||tenantConceptStatus.stage==='hold')&&<section data-role="tenant-native-concept-control" aria-label="選択辺の概念3D検証" aria-busy={tenantConceptStatus.stage==='preparing'||tenantConceptStatus.stage==='proving'} onKeyDown={e=>{if(e.key==='Escape'&&tenantConceptBusy){e.preventDefault();e.stopPropagation();tenantConceptStopRef.current();}}} style={{position:'absolute',zIndex:6,top:10,left:10,maxWidth:'min(350px,calc(100% - 20px))',padding:10,border:'1px solid #dfbd7c',borderRadius:8,color:'#fff0c9',background:'rgba(26,32,39,.96)',fontSize:12,lineHeight:1.4}}>
+        <strong>テナント正面・概念3D検証（試験）</strong>
+        <p style={{margin:'4px 0'}}>選択辺 {tenantConceptMaster?.edges.map(e=>e.edgeId).join('、')??'要確認'} ／ ゼロ厚・光学／施工／通常3D統合未認証。通常出力対象外。</p>
+        {tenantConceptBusy?<><p role="status">{tenantConceptStatus.stage==='pass'?'実WebGL概念描画の条件確認（'+(webglRendererClass==='software'?'SOFTWARE_ONLY':'WEBGL_ONLY')+'、GPU性能・施工未認証）':'実WebGL描画検証中・未確認'}</p><button ref={tenantConceptCloseButtonRef} type="button" style={{minHeight:44}} onClick={()=>tenantConceptStopRef.current()}>通常3Dに戻る</button></>:<>
+          <p role="status">{tenantConceptStatus.stage==='hold'?'HOLD：'+tenantConceptStatus.reason:'通常閲覧モード・厳密描画完了後に実行できます。'}</p>
+          <label>共用側法線基準<select value={tenantConceptView} onChange={e=>setTenantConceptView(e.target.value as TenantFrontageProjectionView)}><option value="front">正面</option><option value="oblique-left">左斜視25°</option><option value="oblique-right">右斜視25°</option></select></label>
+          <button ref={tenantConceptStartButtonRef} type="button" style={{minHeight:44}} disabled={!tenantConceptMaster||!tenantConceptAllowed} onClick={startTenantConcept}>実WebGL概念検証を開始</button>
+        </>}
+      </section>}
+      <div className="three-tools" role="toolbar" aria-label="3D表示と編集ツール" inert={tenantConceptBusy||undefined} data-mobile-tools-expanded={mobileToolsExpanded}>
         {unconfirmedDirectCeilingCount>0 && (
           <span className="model-asset-badge" role="status" aria-live="polite" aria-atomic="true"
             data-direct-ceiling-unconfirmed-count={unconfirmedDirectCeilingCount}

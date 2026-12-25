@@ -1,4 +1,5 @@
 import { TenantFrontageReference } from './components/TenantFrontageReference';
+import {deriveTenantFrontageGeometry} from './lib/tenantFrontageGeometry';
 import {TenantFrontageAuthoring} from './components/TenantFrontageAuthoring';
 import {prepareTenantFrontageAuthoringSave,type FrontageAuthoringSession,type FrontageAuthoringState,type AuthoringIssue} from './lib/tenantFrontageAuthoring';
 import { TenantContextPanel, type TenantContextDisplay } from './components/TenantContextReference';
@@ -618,6 +619,12 @@ export default function App() {
   const planningVisible=viewMode==='plan'&&!!reference&&planningUI.reference===reference&&planningUI.visible;
   const planningDisplay:PlanningReservationDisplay|undefined=planningVisible&&reference&&referenceStatus?{reference,status:referenceStatus,selectedKey:planningUI.selectedKey}:undefined;
   const tenantContext=project.tenantContext;
+  // View-only request carried explicitly from the saved reference card to the
+  // existing Three workspace. Neither document nor history/equipment is changed.
+  const [tenantConceptIntent,setTenantConceptIntent]=useState<{context:StoreProject['tenantContext'];layouts:StoreProject['tenantFrontageLayouts'];levelId:string;edgeId:string}|null>(null);
+  const [tenantConceptActive,setTenantConceptActive]=useState(false);
+  const tenantConceptActiveRef=useRef(false);
+  const setTenantConceptSessionActive=useCallback((active:boolean)=>{tenantConceptActiveRef.current=active;setTenantConceptActive(active);},[]);
   const [tenantUI,setTenantUI]=useState<{context:StoreProject['tenantContext'];visible:boolean;selectedEdgeId:string|null}>({context:undefined,visible:false,selectedEdgeId:null});
   // Separate optional display; not History, project data, fixture selection or view settings.
   useEffect(()=>{setTenantUI({context:tenantContext,visible:false,selectedEdgeId:null});},[tenantContext,viewMode]);
@@ -653,6 +660,11 @@ export default function App() {
 
   const activeLevel = levels.find((level) => level.id === activeLevelId) ?? levels[0];
   const resolvedActiveLevelId = activeLevel?.id ?? 'level_ground';
+  const tenantConceptMaster=useMemo(()=>{
+    if(viewMode!=='three'||!tenantConceptIntent||tenantConceptIntent.context!==tenantContext||tenantConceptIntent.layouts!==project.tenantFrontageLayouts||tenantConceptIntent.levelId!==resolvedActiveLevelId)return null;
+    const r=deriveTenantFrontageGeometry(tenantContext,levels,project.tenantFrontageLayouts,[tenantConceptIntent.edgeId]);return r.ok?r.master:null;
+  },[viewMode,tenantConceptIntent,tenantContext,project.tenantFrontageLayouts,resolvedActiveLevelId,levels]);
+  useEffect(()=>{if(tenantConceptIntent&&!tenantConceptMaster)setTenantConceptIntent(null);},[tenantConceptIntent,tenantConceptMaster]);
   const activeLevelLocked = activeLevel?.locked ?? false;
   const workspaceReadOnly = interactionMode === 'viewing' || activeLevelLocked || topologyPending;
   const lockedLevelNames = useMemo(() => levels.filter((level) => level.locked).map((level) => level.name), [levels]);
@@ -744,6 +756,16 @@ export default function App() {
       ? 'right'
       : null;
   const threeMountPolicy = deriveThreePreviewMountPolicy(viewMode, pendingThreeExports);
+  const openTenantConceptWorkspace=()=>{
+    if(viewMode!=='plan'||!tenantVisible||!tenantContext||!tenantUI.selectedEdgeId||pendingThreeExports>0||topologyPending)return;
+    const check=deriveTenantFrontageGeometry(tenantContext,levels,project.tenantFrontageLayouts,[tenantUI.selectedEdgeId]);
+    if(!check.ok)return;
+    setTenantConceptIntent({context:tenantContext,layouts:project.tenantFrontageLayouts,levelId:resolvedActiveLevelId,edgeId:tenantUI.selectedEdgeId});
+    // A narrow drawer would make the existing workspace inert. Close only
+    // existing view drawers as part of this explicit workspace transition.
+    if(mobileLayout||compactLayout){setLeftPanelOpen(false);setRightPanelOpen(false);}
+    setViewMode('three');
+  };
   const handleInteractionMode = useCallback((nextMode: InteractionMode, startedAt: number) => {
     const previousMode = interactionModeRef.current;
     if (nextMode === previousMode) return;
@@ -2705,6 +2727,7 @@ export default function App() {
   // キーボードショートカット
   useEffect(() => {
     const handler = (event: KeyboardEvent) => {
+      if(tenantConceptActiveRef.current)return; // Read-only conceptual renderer lease.
       const target = event.target as HTMLElement | null;
       if (target && (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName))) return;
       const insideCanvas = Boolean(target?.closest('.editor2d-svg, .three-canvas'));
@@ -2843,6 +2866,7 @@ export default function App() {
   }, []);
 
   const requestThreeExport = useCallback(async (kind: 'glb' | 'png'): Promise<Blob> => {
+    if(tenantConceptActiveRef.current)throw new Error('概念3D検証を閉じて通常3D出力を実行してください。');
     setPendingThreeExports((current) => current + 1);
     try {
       const handle = await acquireThreeExportHandle();
@@ -3041,7 +3065,7 @@ export default function App() {
     <>
     <div className={`app interaction-${interactionMode}`} inert={appDialog.open || undefined}>
       <Header
-        inert={activeDrawer !== null}
+        inert={activeDrawer !== null||tenantConceptActive}
         projectName={project.name}
         canUndo={interactionMode === 'editing' && history.past.length > 0}
         canRedo={interactionMode === 'editing' && history.future.length > 0}
@@ -3072,6 +3096,7 @@ export default function App() {
         )}
         {leftPanelOpen && !focusMode && (
           <Sidebar
+            inert={tenantConceptActive||undefined}
             modal={activeDrawer === 'left'}
             onClose={() => closeDrawer('left')}
             readOnly={workspaceReadOnly}
@@ -3183,6 +3208,9 @@ export default function App() {
                   interactionMode={interactionMode}
                   interactionModeTransitionTiming={interactionModeTransitionTiming}
                   project={project}
+                  tenantConceptMaster={tenantConceptMaster}
+                  tenantConceptAllowed={!topologyPending&&pendingThreeExports===0&&activeDrawer===null}
+                  onTenantConceptActiveChange={setTenantConceptSessionActive}
                   levels={levels}
                   verticalConnections={verticalConnections}
                   activeLevelId={resolvedActiveLevelId}
@@ -3213,7 +3241,7 @@ export default function App() {
             </div>
           )}
         </section>
-        {rightPanelOpen && !focusMode && <aside className="right-panel" aria-label="編集と検証" role={activeDrawer === 'right' ? 'dialog' : undefined} aria-modal={activeDrawer === 'right' || undefined} tabIndex={activeDrawer === 'right' ? -1 : undefined} inert={activeDrawer === 'left'}>
+        {rightPanelOpen && !focusMode && <aside className="right-panel" aria-label="編集と検証" role={activeDrawer === 'right' ? 'dialog' : undefined} aria-modal={activeDrawer === 'right' || undefined} tabIndex={activeDrawer === 'right' ? -1 : undefined} inert={activeDrawer === 'left'||tenantConceptActive}>
           {activeDrawer === 'right' && (
             <div className="drawer-dialog-header">
               <strong>{interactionMode === 'viewing' ? '情報と検証' : '編集と検証'}</strong>
@@ -3338,6 +3366,7 @@ export default function App() {
             {rightTab === 'view' && tenantVisible && tenantContext && <TenantFrontageReference
               context={tenantContext} levels={levels} activeLevelId={resolvedActiveLevelId} selectedEdgeId={tenantUI.selectedEdgeId}
               layouts={project.tenantFrontageLayouts}
+              onOpenThreeConcept={openTenantConceptWorkspace}
             />}
             {rightTab === 'view' && tenantVisible && tenantContext && <TenantFrontageAuthoring
               state={{projectId:project.id,context:tenantContext,levels,activeLevelId:resolvedActiveLevelId,selectedEdgeId:tenantUI.selectedEdgeId,

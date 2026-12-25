@@ -68,7 +68,7 @@ function FrontageDialog({master,onClose}:{master:TenantFrontageLayoutMaster;onCl
 }
 
 /** Explicit selected edge required; no fallback to primary, outer facade or other level. */
-export function TenantFrontageReference({context,levels,activeLevelId,selectedEdgeId,layouts}:{context:TenantContextV1;levels:readonly Level[];activeLevelId:string;selectedEdgeId:string|null;layouts:unknown}){
+export function TenantFrontageReference({context,levels,activeLevelId,selectedEdgeId,layouts,onOpenThreeConcept}:{context:TenantContextV1;levels:readonly Level[];activeLevelId:string;selectedEdgeId:string|null;layouts:unknown;onOpenThreeConcept?:()=>void}){
  const [open,setOpen]=useState(false);
  const level=levels.find(l=>l.id===activeLevelId);
  const frame=level?deriveTenantFrontageFrame(context,level,selectedEdgeId):null;
@@ -79,6 +79,6 @@ export function TenantFrontageReference({context,levels,activeLevelId,selectedEd
  useEffect(()=>{setOpen(false);},[context,activeLevelId,selectedEdgeId,layouts]);
  return <section className="tenant-frontage-reference" data-role="tenant-frontage-reference" aria-label="テナント正面展開（参考）">
   <h3>テナント正面展開（参考）</h3>
-  {master?<><p>辺 {master.frame.edgeId} ／ 全幅 {mm(master.frame.lengthMmExact)} mm ／ {master.status==='needs-review'?'要確認':'参考案'}</p><button type="button" onClick={()=>setOpen(true)}>正面展開の参考図を開く</button><TenantFrontageConceptPreview context={context} levels={levels} activeLevelId={activeLevelId} selectedEdgeId={master.frame.edgeId} layouts={layouts}/>{open&&<FrontageDialog master={master} onClose={()=>setOpen(false)}/>}</>:<p role="status">{reason}（図示なし）</p>}
+  {master?<><p>辺 {master.frame.edgeId} ／ 全幅 {mm(master.frame.lengthMmExact)} mm ／ {master.status==='needs-review'?'要確認':'参考案'}</p><button type="button" onClick={()=>setOpen(true)}>正面展開の参考図を開く</button><TenantFrontageConceptPreview context={context} levels={levels} activeLevelId={activeLevelId} selectedEdgeId={master.frame.edgeId} layouts={layouts}/>{onOpenThreeConcept&&<button type="button" onClick={onOpenThreeConcept}>既存3Dで選択辺を概念検証（試験）</button>}{open&&<FrontageDialog master={master} onClose={()=>setOpen(false)}/>}</>:<p role="status">{reason}（図示なし）</p>}
  </section>;
 }

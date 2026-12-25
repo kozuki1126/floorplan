@@ -23,6 +23,7 @@ import type {
 } from '../types';
 
 interface SidebarProps {
+  inert?: boolean;
   modal?: boolean;
   onClose?: () => void;
   readOnly: boolean;
@@ -41,6 +42,7 @@ interface SidebarProps {
 }
 
 export function Sidebar({
+  inert,
   modal = false,
   onClose,
   readOnly,
@@ -162,7 +164,7 @@ export function Sidebar({
   );
 
   return (
-    <aside className="sidebar" aria-label="プロジェクト条件とゾーン" role={modal ? 'dialog' : undefined} aria-modal={modal || undefined} tabIndex={modal ? -1 : undefined}>
+    <aside className="sidebar" aria-label="プロジェクト条件とゾーン" role={modal ? 'dialog' : undefined} aria-modal={modal || undefined} tabIndex={modal ? -1 : undefined} inert={inert}>
       {modal && (
         <div className="drawer-dialog-header">
           <strong>条件パネル</strong>
