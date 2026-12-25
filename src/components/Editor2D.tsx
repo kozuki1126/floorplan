@@ -1,3 +1,4 @@
+import { TenantContextOverlay, type TenantContextDisplay } from './TenantContextReference';
 import { PlanningReservationOverlay, type PlanningReservationDisplay } from './PlanningReservationReference';
 import { isTableOnlyFixture } from '../data/fixtures';
 import { formatLengthInput, formatZoneDimensions } from '../lib/units';
@@ -94,6 +95,7 @@ interface Editor2DProps {
   verticalConnections?: VerticalConnection[];
   project: StoreProject;
   planningReservationDisplay?: PlanningReservationDisplay;
+  tenantContextDisplay?: TenantContextDisplay;
   zones: Zone[];
   fixtures: Fixture[];
   fixtureTypes?: FixtureTypeDefinition[];
@@ -1085,6 +1087,7 @@ export function Editor2D({
   verticalConnections = [],
   project,
   planningReservationDisplay,
+  tenantContextDisplay,
   zones,
   fixtures,
   fixtureTypes = [],
@@ -3990,6 +3993,7 @@ export function Editor2D({
                 pointerEvents="none"
                 aria-hidden="true"
               /> : null}
+          {tenantContextDisplay && <TenantContextOverlay display={tenantContextDisplay} activeLevelId={activeLevelId} scale={scale}/>}
           {/* 選択寸法の前景表示：外周線に文字を遮らせず、選択枠・操作ハンドルは元の描画順を維持。
               分割した枠と文字の fit extent の和集合、基準位置、文字寸法は従来と同じ。 */}
           {viewSettings.layers.fixtures && selection?.type === 'fixture' && (() => {

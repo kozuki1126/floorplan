@@ -1,3 +1,4 @@
+import { TenantContextPanel, type TenantContextDisplay } from './components/TenantContextReference';
 import { PlanningReservationPanel, type PlanningReservationDisplay } from './components/PlanningReservationReference';
 import { planningReferenceStatus } from './lib/planningReservationReference';
 import { startTransition, useCallback, useEffect, useMemo, useReducer, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
@@ -613,6 +614,13 @@ export default function App() {
   useEffect(()=>{setPlanningUI({reference,visible:false,selectedKey:null});},[reference,viewMode]);
   const planningVisible=viewMode==='plan'&&!!reference&&planningUI.reference===reference&&planningUI.visible;
   const planningDisplay:PlanningReservationDisplay|undefined=planningVisible&&reference&&referenceStatus?{reference,status:referenceStatus,selectedKey:planningUI.selectedKey}:undefined;
+  const tenantContext=project.tenantContext;
+  const [tenantUI,setTenantUI]=useState<{context:StoreProject['tenantContext'];visible:boolean;selectedEdgeId:string|null}>({context:undefined,visible:false,selectedEdgeId:null});
+  // Separate optional display; not History, project data, fixture selection or view settings.
+  useEffect(()=>{setTenantUI({context:tenantContext,visible:false,selectedEdgeId:null});},[tenantContext,viewMode]);
+  const tenantVisible=viewMode==='plan'&&!!tenantContext&&tenantUI.context===tenantContext&&tenantUI.visible;
+  const tenantDisplay:TenantContextDisplay|undefined=tenantVisible&&tenantContext?{context:tenantContext,selectedEdgeId:tenantUI.selectedEdgeId}:undefined;
+
 
   const [interactionMode, setInteractionMode] = useState<InteractionMode>(readInteractionMode);
   const [interactionModeTransitionTiming, setInteractionModeTransitionTiming] = useState<InteractionModeTransitionTiming | null>(null);
@@ -3080,6 +3088,7 @@ export default function App() {
               verticalConnections={verticalConnections}
               project={project}
               planningReservationDisplay={planningDisplay}
+              tenantContextDisplay={tenantDisplay}
               zones={activeZones}
               fixtures={activeFixtures}
               fixtureTypes={fixtureTypes}
@@ -3300,6 +3309,12 @@ export default function App() {
                 onScopeChange={setAnalysisScopeMode}
               />
             )}
+            {rightTab === 'view' && viewMode==='plan' && tenantContext && <TenantContextPanel
+              context={tenantContext} levels={levels} activeLevelId={resolvedActiveLevelId} visible={tenantVisible}
+              selectedEdgeId={tenantVisible?tenantUI.selectedEdgeId:null}
+              onToggle={()=>setTenantUI({context:tenantContext,visible:!tenantVisible,selectedEdgeId:null})}
+              onSelectEdge={id=>setTenantUI({context:tenantContext,visible:true,selectedEdgeId:id})}
+            />}
             {rightTab === 'view' && viewMode==='plan' && reference && referenceStatus && <PlanningReservationPanel
               reference={reference} status={referenceStatus} project={project} activeLevelId={resolvedActiveLevelId} visible={planningVisible}
               selectedKey={planningVisible?planningUI.selectedKey:null}

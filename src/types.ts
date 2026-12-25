@@ -612,6 +612,78 @@ export interface SamplePlanningReferenceV1 {
   readonly planningMemos?: readonly SamplePlanningMemo[];
 }
 
+/** Optional v1 commercial-tenant reference, independent of the building footprint. */
+export type TenantEvidenceV1 =
+  | { state: 'unknown' }
+  | { state: 'reference'; label: string; documentRef?: string; recordedOn?: string };
+export type TenantBoundaryRoleV1 = 'mall-front' | 'service' | 'party-wall' | 'exterior' | 'unknown';
+export type TenantReferenceOwnerV1 = 'landlord' | 'tenant' | 'shared' | 'unknown';
+export interface TenantVertexV1 extends Point { id: string; }
+export interface TenantBoundaryEdgeV1 {
+  id: string;
+  startVertexId: string;
+  endVertexId: string;
+  role: TenantBoundaryRoleV1;
+  owner: TenantReferenceOwnerV1;
+  evidence: TenantEvidenceV1;
+}
+export interface TenantCommonAreaV1 {
+  id: string;
+  name: string;
+  polygon: Point[];
+  evidence: TenantEvidenceV1;
+}
+export interface TenantFixedReferenceV1 {
+  id: string;
+  name: string;
+  kind: 'column' | 'shaft' | 'beam' | 'ceiling' | 'partition' | 'other';
+  /** Always landlord-owned reference; separate from authored walls/obstacles. */
+  owner: 'landlord';
+  polygon: Point[];
+  /** Both null when vertical extent is unknown; relative to the selected level FL in m. */
+  bottomFlM: number | null;
+  topFlM: number | null;
+  evidence: TenantEvidenceV1;
+}
+export interface TenantHeightLimitV1 {
+  id: string;
+  name: string;
+  polygon: Point[];
+  /** Null explicitly means no verified limit; not unlimited. */
+  maxFlM: number | null;
+  evidence: TenantEvidenceV1;
+}
+export interface TenantUtilityHandoffV1 {
+  id: string;
+  name: string;
+  kind: UtilityKind;
+  /** Relative to selected level FL. Null means location unknown. */
+  location: (Point & { flM: number }) | null;
+  /** Null means capacity unknown, not zero or unlimited. */
+  capacity: { value: number; unit: string } | null;
+  evidence: TenantEvidenceV1;
+}
+export interface TenantContextV1 {
+  schemaVersion: 1;
+  coordinateUnit: 'm';
+  mode: 'commercial-tenant';
+  id: string;
+  levelId: string;
+  facilityName: string;
+  unitName: string;
+  evidence: TenantEvidenceV1;
+  /** Ordered ring without repeated closing vertex; IDs persist through edits. */
+  vertices: TenantVertexV1[];
+  /** Exactly one directed edge per adjacent vertex pair, same order as ring. */
+  edges: TenantBoundaryEdgeV1[];
+  /** Must reference a mall-front edge, or null if not yet identified. */
+  primaryFrontEdgeId: string | null;
+  commonAreas: TenantCommonAreaV1[];
+  fixedReferences: TenantFixedReferenceV1[];
+  heightLimits: TenantHeightLimitV1[];
+  utilityHandoffs: TenantUtilityHandoffV1[];
+}
+
 export interface StoreProject {
   id: string;
   name: string;
@@ -631,6 +703,8 @@ export interface StoreProject {
   floorFinish: FloorFinish;
   /** 外観・ファサードの割付と意匠条件。旧データは既定値で補完する。 */
   facade?: FacadeSpecification;
+  /** Optional commercial lease context; absent means legacy standalone. */
+  tenantContext?: TenantContextV1;
   /** 想定来店客数 /日 */
   expectedCustomers: number;
   staffCount: number;

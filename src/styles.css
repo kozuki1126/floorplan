@@ -4256,3 +4256,59 @@ button.text-danger:disabled {
   outline: 2px solid var(--accent-strong);
   outline-offset: 2px;
 }
+
+
+/* M1 tenant reference only. No shared plan/edit/scene styles. */
+.tenant-context-panel {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  padding: 12px;
+  margin: 0 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-panel);
+  color: var(--text);
+  font-size: 12px;
+}
+.tenant-context-panel .tenant-context-toggle,
+.tenant-context-panel .tenant-context-edge-button {
+  appearance: none;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  padding: 6px 8px;
+  border: 1px solid #62767a;
+  border-radius: 6px;
+  background: var(--bg-input);
+  color: var(--text);
+  font-family: inherit;
+  cursor: pointer;
+}
+.tenant-context-panel .tenant-context-toggle { font-weight: 700; text-align: center; }
+.tenant-context-panel .tenant-context-edge-button { text-align: left; }
+.tenant-context-panel .tenant-context-edge-button small { color: var(--text-dim); }
+.tenant-context-panel .tenant-context-toggle:hover,
+.tenant-context-panel .tenant-context-edge-button:hover { background: var(--bg-panel-2); }
+.tenant-context-panel .tenant-context-toggle[aria-pressed="true"],
+.tenant-context-panel .tenant-context-edge-button[aria-pressed="true"] {
+  background: #203b3a;
+  border-color: var(--accent);
+}
+.tenant-context-panel .tenant-context-toggle[aria-pressed="true"] { color: var(--accent-strong); }
+.tenant-context-panel .tenant-context-toggle[aria-pressed="true"]:hover,
+.tenant-context-panel .tenant-context-edge-button[aria-pressed="true"]:hover { background: #223d3c; }
+.tenant-context-panel button:focus-visible,
+.tenant-context-panel summary:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
+.tenant-context-panel .tenant-context-status { color: var(--warn); font-weight: 700; }
+.tenant-context-panel .tenant-context-summary { margin: 8px 0; }
+.tenant-context-panel .tenant-context-summary dt { color: var(--text-dim); font-size: 11px; }
+.tenant-context-panel .tenant-context-summary dd { margin: 2px 0 8px; min-width: 0; }
+.tenant-context-panel .tenant-context-edge-list { list-style: none; padding: 0; display: grid; gap: 5px; margin: 8px 0; }
+.tenant-context-panel .tenant-context-detail { padding: 6px 0; border-top: 1px solid var(--border); }
+.tenant-context-panel summary { cursor: pointer; min-height: 24px; font-weight: 700; }
+.tenant-context-panel .tenant-context-card { border: 1px solid var(--border); border-radius: 6px; padding: 8px; margin: 6px 0; overflow-wrap: anywhere; }
+.tenant-context-panel p { margin: 6px 0; }
+.tenant-context-panel ol { padding-inline-start: 22px; margin: 6px 0; }

@@ -9,6 +9,7 @@ import {
 import { MAX_LEVEL_ELEVATION, MAX_LEVEL_HEIGHT, MIN_LEVEL_ELEVATION, MIN_LEVEL_HEIGHT, normalizeLevelPatch } from './levels';
 import { normalizeFixtureSupportGraph, normalizeFixtureWallHosts } from './fixturePlacement';
 import { normalizeFacadeSpecification } from './facadeSettings';
+import { sanitizeTenantContextV1 } from './tenantContextV1';
 import { normalizeFootprintModelV4, normalizeProjectFootprintV4, validateFootprintModelV4 } from './projectFootprintV4';
 import {
   hasMeaningfulVerticalRise,
@@ -95,9 +96,11 @@ export function makeDocument(
     ...normalizeLevelPatch({ elevation: level.elevation, height: level.height }),
   })));
   const levelIds = new Set(levels.map((level) => level.id));
-  const { planningReference: rawPlanningReference, ...baseProject } = project;
+  const { tenantContext: rawTenantContext, planningReference: rawPlanningReference, ...baseProject } = project;
+  const tenantContext = rawTenantContext === undefined ? undefined : sanitizeTenantContextV1(rawTenantContext, levelIds);
+  if (rawTenantContext !== undefined && !tenantContext) throw new Error('Invalid tenant context');
   const planningReference = sanitizePlanningReference(rawPlanningReference);
-  const projectWithFacade = { ...baseProject, ...(planningReference ? { planningReference } : {}), facade: normalizeFacadeSpecification(project.facade) };
+  const projectWithFacade = { ...baseProject, ...(tenantContext ? { tenantContext } : {}), ...(planningReference ? { planningReference } : {}), facade: normalizeFacadeSpecification(project.facade) };
   const footprint = normalizeProjectFootprintV4(projectWithFacade, { knownLevelIds: [...levelIds] });
   if (!footprint.ok) throw new Error(`Invalid project footprint: ${footprint.issues.map((issue) => issue.code).join(', ')}`);
   const normalizedProject = normalizeProjectPolygon({ ...projectWithFacade, footprint: footprint.model });
@@ -250,6 +253,7 @@ export function parseDocument(raw: string): FloorplanDocument | null {
   if (hasAmbiguousLevelIds(parsedLevels)) return null;
   const levels = normalizeLevelIds(parsedLevels.length > 0 ? parsedLevels : [createDefaultLevel(sanitizedProject)]);
   const levelIds = new Set(levels.map((level) => level.id));
+  if (sanitizedProject.tenantContext !== undefined && !sanitizeTenantContextV1(sanitizedProject.tenantContext, levelIds)) return null;
   const normalizedFootprint = normalizeProjectFootprintV4(sanitizedProject, { knownLevelIds: [...levelIds] });
   if (!normalizedFootprint.ok) return null;
   const project: StoreProject = { ...sanitizedProject, footprint: normalizedFootprint.model };
@@ -472,6 +476,10 @@ function sanitizeProject(value: unknown, allowPlanningReference = false): StoreP
         })
         .filter((point): point is { x: number; y: number } => point !== null)
     : undefined;
+  // Tenant context is a native-v4 extension: legacy documents cannot silently discard it.
+  if (v.tenantContext !== undefined && !allowPlanningReference) return null;
+  const tenantContext = v.tenantContext === undefined ? undefined : sanitizeTenantContextV1(v.tenantContext);
+  if (v.tenantContext !== undefined && !tenantContext) return null;
   const planningReference = allowPlanningReference ? sanitizePlanningReference(v.planningReference) : undefined;
   const footprint = v.footprint === undefined ? undefined : normalizeFootprintModelV4(v.footprint);
   if (footprint && !footprint.ok) return null;
@@ -497,6 +505,7 @@ function sanitizeProject(value: unknown, allowPlanningReference = false): StoreP
     aisleWidth: num(v.aisleWidth, defaults.aisleWidth, 0.6, 6),
     notes: str(v.notes, ''),
     ...(planningReference ? { planningReference } : {}),
+    ...(tenantContext ? { tenantContext } : {}),
   };
 }
 
