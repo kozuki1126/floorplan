@@ -1,0 +1,61 @@
+import {describe,it,expect,vi} from 'vitest';
+import {Scene,PerspectiveCamera,Group,type WebGLRenderer} from 'three';
+import {shouldSyncColdShadowLightState,syncColdShadowLightState,type ColdShadowLightSyncScope} from './coldShadowLightStateSync';
+
+const scope:ColdShadowLightSyncScope={
+ revision:'185',rendererClass:'software',stage:'fast',key:'viewing:fast:work',firstLiveProof:true,
+ previousModelEmpty:true,ownsActivatedScene:true,hasProofStart:true,shadowsEnabled:true,screenTarget:true,xrPresenting:false
+};
+function make(){
+ const scene=new Scene(),camera=new PerspectiveCamera(),model=new Group();scene.add(model);
+ const info={programs:[{id:1},{id:2}],render:{frame:4,calls:9,triangles:80,lines:5,points:0},memory:{geometries:2,textures:3}};
+ const compile=vi.fn((root:Group,actualCamera:PerspectiveCamera,target:Scene)=>{
+  expect(root).toBeInstanceOf(Group);expect(root.children).toEqual([]);expect(root.parent).toBeNull();
+  expect(actualCamera).toBe(camera);expect(target).toBe(scene);return new Set();
+ });
+ const raw={compile,info,getRenderTarget:vi.fn(()=>null),xr:{isPresenting:false},shadowMap:{enabled:true}};
+ return {scene,camera,model,info,compile,raw,renderer:raw as unknown as WebGLRenderer};
+}
+describe('r185 cold software shadow light-state sync (no GPU)',()=>{
+ it('exact positive scope and all negative guards',()=>{
+  expect(shouldSyncColdShadowLightState(scope)).toBe(true);
+  const negatives:Partial<ColdShadowLightSyncScope>[]=[{revision:'186'},{rendererClass:'hardware'},{rendererClass:'unknown'},
+   {stage:'detailed-core'},{key:'editing:fast:work'},{key:'viewing:fast:presentation'},{firstLiveProof:false},{previousModelEmpty:false},
+   {ownsActivatedScene:false},{hasProofStart:false},{shadowsEnabled:false},{screenTarget:false},{xrPresenting:true}];
+  for(const n of negatives){expect(shouldSyncColdShadowLightState({...scope,...n})).toBe(false);
+   const {renderer,scene,camera,compile}=make();expect(syncColdShadowLightState(renderer,camera,scene,{...scope,...n}).state).toBe('skipped');
+   expect(compile).not.toHaveBeenCalled();}
+ });
+ it('calls public compile once with detached empty root and exact live target, keeps real observed counters equal',()=>{
+  const {renderer,scene,camera,compile,model}=make();
+  const r=syncColdShadowLightState(renderer,camera,scene,scope);
+  expect(compile).toHaveBeenCalledTimes(1);expect(scene.children).toEqual([model]);
+  expect(r.state).toBe('synchronized-no-draw');expect(r.materialsPrepared).toBe(0);
+  expect(r.before).toEqual(r.after);expect(r.before?.programIds).toEqual([1,2]);expect(r.before?.frame).toBe(4);
+  expect(r.elapsedMs).toBeGreaterThanOrEqual(0);
+ });
+ it('fails closed when compiler prepares materials, renders, creates program/resource, throws or changes empty root',()=>{
+  for(const mutate of ['materials','render','program','resource','root','throw'] as const){
+   const {renderer,scene,camera,compile,info}=make();
+   compile.mockImplementationOnce(root=>{
+    if(mutate==='materials')return new Set([{}]);
+    if(mutate==='render')info.render.frame++;
+    if(mutate==='program')info.programs.push({id:3});
+    if(mutate==='resource')info.memory.textures++;
+    if(mutate==='root')root.add(new Group());
+    if(mutate==='throw')throw Error('driver exception');
+    return new Set();
+   });
+   const r=syncColdShadowLightState(renderer,camera,scene,scope);
+   expect(r.state,mutate).toBe('failed');expect(compile).toHaveBeenCalledTimes(1);
+  }
+ });
+ it('does not invoke compile where actual renderer state or counters are unavailable',()=>{
+  const a=make();a.raw.xr.isPresenting=true;
+  expect(syncColdShadowLightState(a.renderer,a.camera,a.scene,scope).state).toBe('skipped');expect(a.compile).not.toHaveBeenCalled();
+  const b=make();b.raw.shadowMap.enabled=false;
+  expect(syncColdShadowLightState(b.renderer,b.camera,b.scene,scope).state).toBe('skipped');expect(b.compile).not.toHaveBeenCalled();
+  const c=make();c.info.programs.push({id:1});
+  expect(syncColdShadowLightState(c.renderer,c.camera,c.scene,scope).state).toBe('skipped');expect(c.compile).not.toHaveBeenCalled();
+ });
+});

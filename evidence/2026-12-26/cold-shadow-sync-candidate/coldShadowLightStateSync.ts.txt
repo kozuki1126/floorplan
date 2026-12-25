@@ -1,0 +1,68 @@
+import { Group, REVISION, type Camera, type Scene, type WebGLRenderer } from 'three';
+
+/** The narrow, measured scope of the duplicated MeshDepthMaterial program
+ * family. Other renderer/mode/stages retain the existing path unchanged. */
+export type ColdShadowLightSyncScope=Readonly<{
+ revision:string;rendererClass:string;stage:string;key:string;firstLiveProof:boolean;
+ previousModelEmpty:boolean;ownsActivatedScene:boolean;hasProofStart:boolean;
+ shadowsEnabled:boolean;screenTarget:boolean;xrPresenting:boolean;
+}>;
+export function shouldSyncColdShadowLightState(s:ColdShadowLightSyncScope):boolean{
+ return s.revision==='185'&&s.rendererClass==='software'&&s.stage==='fast'&&s.key==='viewing:fast:work'
+  &&s.firstLiveProof&&s.previousModelEmpty&&s.ownsActivatedScene&&s.hasProofStart
+  &&s.shadowsEnabled&&s.screenTarget&&!s.xrPresenting;
+}
+/** The snapshot contains only observed renderer counters and local program IDs
+ * (not a shader-cache credential). Unavailable data blocks the optimization. */
+type Snapshot=Readonly<{
+ programIds:readonly number[];frame:number;calls:number;triangles:number;lines:number;points:number;geometries:number;textures:number;
+}>;
+function snapshot(r:WebGLRenderer):Snapshot|null{
+ const programs=r.info.programs;
+ if(!Array.isArray(programs))return null;
+ const programIds=programs.map(p=>p.id);
+ const {frame,calls,triangles,lines,points}=r.info.render;
+ const {geometries,textures}=r.info.memory;
+ if(![...programIds,frame,calls,triangles,lines,points,geometries,textures].every(n=>Number.isSafeInteger(n)&&n>=0)
+  ||new Set(programIds).size!==programIds.length)return null;
+ return {programIds,frame,calls,triangles,lines,points,geometries,textures};
+}
+function equal(a:Snapshot,b:Snapshot):boolean{
+ return a.frame===b.frame&&a.calls===b.calls&&a.triangles===b.triangles&&a.lines===b.lines&&a.points===b.points
+  &&a.geometries===b.geometries&&a.textures===b.textures
+  &&a.programIds.length===b.programIds.length&&a.programIds.every((id,i)=>id===b.programIds[i]);
+}
+export type ColdShadowLightSyncReceipt=Readonly<{
+ state:'skipped'|'synchronized-no-draw'|'failed';reason:string;revision:string;
+ elapsedMs:number;materialsPrepared:number|null;before:Snapshot|null;after:Snapshot|null;
+}>;
+
+/** r185 public compile(root,camera,targetScene) collects targetScene lights
+ * and calls setupLights, but prepares materials only in root. A detached empty
+ * Group updates the live light state without a render/material program.
+ * The caller MUST use an activated live scene, first cold proof only and count
+ * this time inside the existing proof budget. Unexpected work/failure must be
+ * handled by the existing transactional rollback; this is never a ready signal. */
+export function syncColdShadowLightState(r:WebGLRenderer,camera:Camera,liveScene:Scene,scope:ColdShadowLightSyncScope):ColdShadowLightSyncReceipt{
+ const skipped=(reason:string):ColdShadowLightSyncReceipt=>({state:'skipped',reason,revision:REVISION,elapsedMs:0,materialsPrepared:null,before:null,after:null});
+ if(REVISION!=='185'||!shouldSyncColdShadowLightState(scope))return skipped('outside-measured-scope');
+ // Defense in depth: inspect the actual render target/shadow state again.
+ try{if(r.getRenderTarget()!==null||r.xr.isPresenting||!r.shadowMap.enabled)return skipped('actual-renderer-state-mismatch');}
+ catch{return skipped('actual-renderer-state-unavailable');}
+ let before:Snapshot|null=null;try{before=snapshot(r);}catch{return skipped('counters-unavailable');}
+ if(!before)return skipped('counters-unavailable');
+ const root=new Group(); // detached: never add it to any scene
+ const startedAt=performance.now();let materialsPrepared:number|null=null,after:Snapshot|null=null;
+ let reason='';
+ try{
+  const result=r.compile(root,camera,liveScene);
+  if(!(result instanceof Set))reason='invalid-empty-compile-result';
+  else {materialsPrepared=result.size;if(materialsPrepared!==0)reason='unexpected-material-work';}
+ }catch(error){reason='light-sync-threw:'+String(error).slice(0,160);}
+ try{after=snapshot(r);}catch{after=null;}
+ if(!after||!equal(before,after))reason=reason||'unexpected-render-program-or-resource-work';
+ if(root.parent!==null||root.children.length!==0)reason=reason||'empty-root-changed';
+ const elapsedMs=performance.now()-startedAt;
+ return {state:reason?'failed':'synchronized-no-draw',reason:reason||'empty-root-live-light-state',revision:REVISION,
+  elapsedMs,materialsPrepared,before,after};
+}
