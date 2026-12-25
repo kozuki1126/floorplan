@@ -1,0 +1,178 @@
+{
+  "assetId": "hoshizaki-rt150mncj-handle626",
+  "revision": "0.1.1",
+  "manufacturer": "ホシザキ",
+  "model": "RT-150MNCJ",
+  "shapeProposal": "coldtable-double-right-doors-left-unit-closed",
+  "dimensionsMm": {
+    "width": 1500,
+    "depth": 626,
+    "height": 800
+  },
+  "manufacturerNominalDimensionsMm": {
+    "width": 1500,
+    "depth": 600,
+    "height": 800
+  },
+  "placement": {
+    "mode": "floor",
+    "supportSurface": false
+  },
+  "sourceManifest": {
+    "schemaVersion": 1,
+    "assetId": "hoshizaki-rt150mncj-handle626",
+    "backlogId": "BL-014",
+    "manufacturer": "ホシザキ",
+    "model": "RT-150MNCJ",
+    "revision": "0.1.1",
+    "status": "closed-static-candidate-unintegrated",
+    "dimensionsMm": {
+      "width": 1500,
+      "depth": 626,
+      "height": 800
+    },
+    "manufacturerNominalDimensionsMm": {
+      "width": 1500,
+      "depth": 600,
+      "height": 800
+    },
+    "dimensionScope": "D626 = nominal D600 + front handle reference (26) on source elevation; fixed nominal H800, adjustable H790–830 metadata only.",
+    "coordinateSystem": {
+      "unit": "meter",
+      "blenderUp": "+Z",
+      "blenderFront": "-Y",
+      "gltfUp": "+Y",
+      "gltfFront": "+Z",
+      "anchor": "closed occupied envelope centered on floor"
+    },
+    "source": {
+      "manufacturerUrl": "https://www.hoshizaki.co.jp/p/f-refrigerator/table/rt-150mnc/",
+      "manufacturerLineupUrl": "https://www.hoshizaki.co.jp/p/f-refrigerator/table/steel-fre-lineup/",
+      "manufacturerUrlObservation": "2026-12-25 official page redirected to scheduled maintenance",
+      "drawingUrl": "https://www.epoch88.com/wp-content/item_spec/RT-150MNCJ.pdf",
+      "drawingUrlObservation": "Direct mirrored PDF was not retrievable by search tool during this check; alternate manufacturer-drawing reproduction images inspected at exact SKU retailers, title/ID/date corroborated by government procurement attachment. Government search transcription is not used for internal dimensions because its values conflict with exact SKU drawing and specifications.",
+      "drawingId": "D38330",
+      "drawingDate": "2024-09-18",
+      "drawingImageUrls": [
+        "https://item-shopping.c.yimg.jp/i/n/nagomishop_shlh140_2_d_20250124175731",
+        "https://image.rakuten.co.jp/cleaveland/cabinet/mtcj/rt_150mncj_d.jpg"
+      ],
+      "drawingCorroborationUrl": "https://www.pref.fukuoka.lg.jp/uploaded/attachment/304093.pdf#page=13",
+      "photoUrls": [
+        "https://store.shopping.yahoo.co.jp/nagomishop/shlh140.html",
+        "https://item.rakuten.co.jp/cleaveland/rt-150mncj/",
+        "https://store.shopping.yahoo.co.jp/kitchenking/rt-150pne1.html"
+      ],
+      "photoScope": "Exact-SKU retailer montage shows condensed left machine front/control/lower grid, two closed swing doors, upper horizontal handles, flat counter. Additional retailer photo whose URL stem differs is only a low-weight general frame-shape reference; its tall upper grille is not copied. No manufacturer photo or logo as model texture.",
+      "checkedDate": "2026-12-25"
+    },
+    "geometryDocumentedMm": {
+      "nominalFootprint": [
+        1500,
+        600
+      ],
+      "closedMaxFootprint": [
+        1500,
+        626
+      ],
+      "frontProtrusionReference": 26,
+      "countertopThickness": 40,
+      "countertopFl": 800,
+      "doorWidth": 570,
+      "doorHeight": 623,
+      "doorMiddleGap": 28,
+      "doorRightMargin": 20,
+      "doorBottomFl": 129,
+      "doorTopFl": 752,
+      "leftMachineAreaWidthDerived": 312,
+      "legNominalHeight": 100,
+      "legPitchX": 1120,
+      "legPitchY": 423,
+      "legLeftOffset": 319,
+      "legRightOffset": 61,
+      "legFrontOffset": 116,
+      "legRearOffset": 61,
+      "legFrontOffsetDerivation": "3mm front reference + 113mm in elevation = 116mm from nominal front; 116+423+61=600",
+      "openingReferenceDepth": 1143,
+      "openingReferenceLateralRight": 205,
+      "interiorReference": [
+        1140,
+        441,
+        604
+      ]
+    },
+    "estimatedAppearance": [
+      "door edge bevel and rounded corners",
+      "two upper horizontal pull-handle dimensions and rounded face",
+      "control screen blank face, left front filter frame and slat count/pitch, two shallow recessed vertical cross-bands (v011), recessed dark backing",
+      "left side ventilation as illustrated in drawing, approximate slot dimensions/count and nonfunctional backing; generic rear, no confirmed rear grille",
+      "countertop rolled front lip inferred from photograph; v011 darker approximate zinc/machine finish",
+      "resin foot taper/diameter"
+    ],
+    "scopeLimits": [
+      "No operational doors/interior or refrigerating equipment; no electrical, cooling, hygiene, plumbing, construction, load or installation certification; no verified support surface despite flat countertop; hose/power cord excluded. Wide-through '-ML' SKU is not this model. No existing model stretched. Open dimensions and adjustable heights are source metadata only; static exterior proxy."
+    ],
+    "lodBudgets": {
+      "nearTriangles": 12000,
+      "midTriangles": 3000,
+      "farTriangles": 500,
+      "maxMaterials": 5,
+      "maxDraws": 5,
+      "maxBytes": 1048576,
+      "envelopeToleranceMm": 0.05
+    }
+  },
+  "catalogContract": {
+    "presetId": "hoshizaki-rt150mncj-handle626",
+    "kind": "fridge",
+    "shapeKey": "coldtable-double-right-doors-left-unit-closed",
+    "placementMode": "floor",
+    "closedOccupiedDimensionsMm": [
+      1500,
+      626,
+      800
+    ],
+    "manufacturerNominalDimensionsMm": [
+      1500,
+      600,
+      800
+    ],
+    "ownSupport": false,
+    "upperSupport": false,
+    "installationCertification": "unverified",
+    "appearanceCertification": "illustrative-unverified",
+    "nominalBodyDepthMm": 600,
+    "frontProjectionReferenceMm": 26,
+    "openReferenceDepthMm": 1143,
+    "footPitchMm": [
+      1120,
+      423
+    ],
+    "staticDoorCount": 2
+  },
+  "sourceArchive": "assets/pilots/BL014-rt150mncj-v0.1.1-candidate.zip",
+  "sourceArchiveSha256": "b0d2af6e1fbdd7b1ceed889e458409265f43d2faea1df43574dbac664d8dc4c8",
+  "lods": {
+    "near": {
+      "triangles": 1492,
+      "byteLength": 88040,
+      "sha256": "a657ed7806b8de809f74443f56837dec173e33dc0af7ade5701e2bc41c898cd4",
+      "applicationBuiltin": true,
+      "rawDraws": 5
+    },
+    "mid": {
+      "triangles": 864,
+      "byteLength": 52728,
+      "sha256": "98ea9aeaee3796b605ec9953b07a0523526eda87267835cd5354de8df2190b42",
+      "applicationBuiltin": false,
+      "rawDraws": 5
+    },
+    "far": {
+      "triangles": 496,
+      "byteLength": 31696,
+      "sha256": "a34ea2475b231ce8cd5188a71f32f81c2f5e64bc695576f5077f19c4254bcb0a",
+      "applicationBuiltin": true,
+      "rawDraws": 5
+    }
+  }
+}

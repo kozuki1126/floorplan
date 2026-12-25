@@ -1,0 +1,145 @@
+{
+  "assetId": "maruzen-bw096-bg950",
+  "revision": "0.1.0",
+  "manufacturer": "マルゼン",
+  "model": "BW-096",
+  "shapeProposal": "worktable-backguard-shelf-open-width-variant",
+  "dimensionsMm": {
+    "width": 900,
+    "depth": 600,
+    "height": 950
+  },
+  "manufacturerNominalDimensionsMm": {
+    "width": 900,
+    "depth": 600,
+    "height": 800
+  },
+  "placement": {
+    "mode": "floor",
+    "supportSurface": false
+  },
+  "sourceManifest": {
+    "assetId": "maruzen-bw096-bg950",
+    "revision": "0.1.0",
+    "manufacturer": "マルゼン",
+    "model": "BW-096",
+    "shapeProposal": "worktable-backguard-shelf-open",
+    "dimensionsMm": {
+      "width": 900,
+      "depth": 600,
+      "height": 950
+    },
+    "nominalWorktopHeightMm": 800,
+    "backguardMm": {
+      "height": 150,
+      "depth": 60
+    },
+    "foldedTopHeightMm": 40,
+    "drawingRadiusMm": 5,
+    "lowerShelfHeightMm": 200,
+    "legDiameterMm": 38,
+    "legPitchMm": {
+      "width": 834,
+      "depth": 495,
+      "frontInset": 30,
+      "rearInset": 75,
+      "sideInset": 33
+    },
+    "qaTargets": {
+      "lodTriangles": {
+        "near": 12000,
+        "mid": 3000,
+        "far": 500
+      }
+    },
+    "fidelity": {
+      "appearance": "Independent static SUS430 worktable, primary exact SKU approval drawing dimensions; BW-106 family photo only. Unspecified detail approximate."
+    },
+    "placement": {
+      "mode": "floor",
+      "supportSurface": false
+    },
+    "sources": [
+      "https://www.maruzen-kitchen.co.jp/pdf/syouninzu/BW-096.pdf",
+      "https://www.maruzen-kitchen.co.jp/product/work-equipment/cooking-table/item-ct_030/",
+      "https://www.maruzen-kitchen.co.jp/catalog/pdf/48010.pdf#page=31",
+      "https://www.maruzen-kitchen.co.jp/maruzen-cms/wp-content/uploads/2025/10/BW-106yoko.jpg"
+    ],
+    "limits": [
+      "H800 worktop plus BG150 derives H950 static envelope; N/H/T/C excluded; no app integration",
+      "Nominal deck D540 / modeled flat D530; storage shelf width W-28 and D533 approximate, legs/feet collars approximate except exact phi38 and pitch; no geometric or load support admission",
+      "No manufacturer endorsement, actual installation/assembly/load/oil/hygiene/safety certification"
+    ],
+    "nominalCatalogMm": [
+      900,
+      600,
+      800
+    ],
+    "nominalDeckDepthMm": 540,
+    "modeledFlatDeckDepthMm": 530,
+    "referencePriceExTaxJPY": 53000,
+    "referencePriceObservedJST": "2026-12-25",
+    "referenceWeightKg": 17.4,
+    "referencePriceScope": "Official listed tax excluded, delivery/install excluded",
+    "sourceDrawing": "08242 2019.2",
+    "derivedFromIndependentFamilyGenerator": {
+      "assetId": "maruzen-bw126-bg950",
+      "revision": "0.1.1",
+      "archiveSha256": "08a7d2d568965c3b1a1e1890fa7a2a194a9d6c29f08294b80f9a19377f47aa58",
+      "modification": "parameterized width only; exact x-coordinate leg inset 33mm, shelf overhang 14mm from edge; profile/depth/height/R5/legs/foot geometry fixed; no object scale"
+    }
+  },
+  "catalogContract": {
+    "presetId": "maruzen-bw096-bg950",
+    "kind": "counter",
+    "shapeKey": "worktable-backguard-shelf-open-width-variant",
+    "placementMode": "floor",
+    "closedOccupiedDimensionsMm": [
+      900,
+      600,
+      950
+    ],
+    "manufacturerNominalDimensionsMm": [
+      900,
+      600,
+      800
+    ],
+    "ownSupport": false,
+    "upperSupport": false,
+    "installationCertification": "unverified",
+    "appearanceCertification": "illustrative-unverified",
+    "nominalDeckDepthMm": 540,
+    "modeledFlatDeckDepthMm": 530,
+    "nominalWorktopHeightMm": 800,
+    "backguardHeightMm": 150,
+    "legPitchMm": [
+      834,
+      495
+    ]
+  },
+  "sourceArchive": "assets/pilots/maruzen-bw096-bg950-v0.1.0-candidate.zip",
+  "sourceArchiveSha256": "143fe5927e9613c9d964a93fe077a9fcd9263b0e6f9ab1969d711da43913a62b",
+  "lods": {
+    "near": {
+      "triangles": 1408,
+      "byteLength": 48208,
+      "sha256": "67bef48c8036bb421bc093b7f245e8417640bc51554dca88f826afe958cd568d",
+      "applicationBuiltin": true,
+      "rawDraws": 2
+    },
+    "mid": {
+      "triangles": 784,
+      "byteLength": 28904,
+      "sha256": "8f765b5b4e0ef3144d87268539d3f1a9955be0d975e23f146e2e1748caef4ae0",
+      "applicationBuiltin": false,
+      "rawDraws": 2
+    },
+    "far": {
+      "triangles": 248,
+      "byteLength": 11760,
+      "sha256": "a481fa739d930a4e8ef654c7112b34ca2df777de105bea9b778647388a334bc3",
+      "applicationBuiltin": true,
+      "rawDraws": 2
+    }
+  }
+}

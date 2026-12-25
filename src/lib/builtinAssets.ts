@@ -28,6 +28,12 @@ import hrf120NearUrl from '../assets/builtin/hoshizaki-hrf120bt3-handle683-v0.1.
 import hrf120FarUrl from '../assets/builtin/hoshizaki-hrf120bt3-handle683-v0.1.1-far.glb?inline';
 import ft90NearUrl from '../assets/builtin/hoshizaki-ft90snj-handle626-v0.1.4-near.glb?inline';
 import ft90FarUrl from '../assets/builtin/hoshizaki-ft90snj-handle626-v0.1.4-far.glb?inline';
+import bw096NearUrl from '../assets/builtin/maruzen-bw096-bg950-v0.1.0-near.glb?inline';
+import bw096FarUrl from '../assets/builtin/maruzen-bw096-bg950-v0.1.0-far.glb?inline';
+import bw156NearUrl from '../assets/builtin/maruzen-bw156-bg950-v0.1.0-near.glb?inline';
+import bw156FarUrl from '../assets/builtin/maruzen-bw156-bg950-v0.1.0-far.glb?inline';
+import rt150NearUrl from '../assets/builtin/hoshizaki-rt150mncj-handle626-v0.1.1-near.glb?inline';
+import rt150FarUrl from '../assets/builtin/hoshizaki-rt150mncj-handle626-v0.1.1-far.glb?inline';
 import bw126NearUrl from '../assets/builtin/maruzen-bw126-bg950-v0.1.1-near.glb?inline';
 import bw126FarUrl from '../assets/builtin/maruzen-bw126-bg950-v0.1.1-far.glb?inline';
 import tre3s120NearUrl from '../assets/builtin/tanico-tre3s120-bg1000-v0.1.2-near.glb?inline';
@@ -243,6 +249,12 @@ const records=Object.freeze([
   record('hoshizaki-hrf120bt3-handle683','far','HRF-120BT3（組込・静的四扉・公称奥行別記）',hrf120FarUrl,'0.1.1'),
   record('hoshizaki-ft90snj-handle626','near','FT-90SNJ（組込・取手込左ユニット）',ft90NearUrl,'0.1.4'),
   record('hoshizaki-ft90snj-handle626','far','FT-90SNJ（組込・軽量取手込）',ft90FarUrl,'0.1.4'),
+  record('maruzen-bw096-bg950','near','BW-096（組込・背板込H950参考）',bw096NearUrl,'0.1.0'),
+  record('maruzen-bw096-bg950','far','BW-096（組込・背板込H950参考）',bw096FarUrl,'0.1.0'),
+  record('maruzen-bw156-bg950','near','BW-156（組込・背板込H950参考）',bw156NearUrl,'0.1.0'),
+  record('maruzen-bw156-bg950','far','BW-156（組込・背板込H950参考）',bw156FarUrl,'0.1.0'),
+  record('hoshizaki-rt150mncj-handle626','near','RT-150MNCJ（組込・閉状態D626参考）',rt150NearUrl,'0.1.1'),
+  record('hoshizaki-rt150mncj-handle626','far','RT-150MNCJ（組込・閉状態D626参考）',rt150FarUrl,'0.1.1'),
   record('maruzen-bw126-bg950','near','BW-126（組込・背板込H950）',bw126NearUrl,'0.1.1'),
   record('maruzen-bw126-bg950','far','BW-126（組込・軽量背板込）',bw126FarUrl,'0.1.1'),
   record('tanico-tre3s120-bg1000','near','TRE-3S-120（組込・背板込H1000）',tre3s120NearUrl,'0.1.2'),

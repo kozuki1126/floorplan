@@ -521,6 +521,29 @@ export function bw126BgNominal(fixture:Fixture):boolean {
   &&[fixture.x,fixture.y,fixture.rotation,fixture.width,fixture.depth,fixture.height].every(Number.isFinite)
   &&Math.abs(fixture.width-1.2)<=1e-9&&Math.abs(fixture.depth-.6)<=1e-9&&Math.abs((fixture.height??0)-.95)<=1e-9;
 }
+export const BW096_BG_PRESET_ID='maruzen-bw096-bg950';
+export const BW156_BG_PRESET_ID='maruzen-bw156-bg950';
+export const BW_WIDTH_VARIANT_SHAPE='worktable-backguard-shelf-open-width-variant';
+/** Separate fixed-width family, not a scaled BW-126 and not an approved support
+ * surface. ID OR shape recognizes the restricted family even after invalid edits;
+ * native admission below always checks ID, shape, model and width together. */
+export function isBwWidthVariantReference(f:Fixture):boolean {
+ return f.assetPresetId===BW096_BG_PRESET_ID||f.assetPresetId===BW156_BG_PRESET_ID||f.shapeKey===BW_WIDTH_VARIANT_SHAPE;
+}
+function explicitBwWidthVariantFloor(f:Fixture):boolean {
+ return f.placementMode==='floor'&&f.phase!=='demolish'
+  &&f.supportFixtureId===undefined&&f.hostWallId===undefined
+  &&f.hostWallSide===undefined&&f.wallMountBaseElevation===undefined;
+}
+export function bwWidthVariantNominal(f:Fixture):boolean {
+ const identity=f.assetPresetId===BW096_BG_PRESET_ID?{model:'BW-096',width:.9}
+  :f.assetPresetId===BW156_BG_PRESET_ID?{model:'BW-156',width:1.5}:null;
+ return !!identity&&f.shapeKey===BW_WIDTH_VARIANT_SHAPE
+  &&f.kind==='counter'&&f.manufacturer==='マルゼン'&&f.model===identity.model
+  &&explicitBwWidthVariantFloor(f)&&f.adjustment===undefined&&typeof f.levelId==='string'&&f.levelId.length>0
+  &&[f.x,f.y,f.rotation,f.width,f.depth,f.height].every(Number.isFinite)
+  &&Math.abs(f.width-identity.width)<=1e-9&&Math.abs(f.depth-.6)<=1e-9&&Math.abs((f.height??0)-.95)<=1e-9;
+}
 export const FT90_CLOSED_PRESET_ID='hoshizaki-ft90snj-handle626';
 /** Closed body D600 plus pull26; no upper support or installation certification. */
 export function isFt90ClosedReference(fixture:Fixture):boolean {return fixture.assetPresetId===FT90_CLOSED_PRESET_ID||fixture.shapeKey==='coldtable-single-left-unit-closed';}
@@ -544,8 +567,14 @@ export function isRts90Reference(f:Fixture):boolean {
 export function isHrf120Reference(f:Fixture):boolean {
  return f.assetPresetId===HRF120_PRESET_ID||f.shapeKey==='fridge-four-door-split-freezer-closed';
 }
+export const RT150_MNCJ_PRESET_ID='hoshizaki-rt150mncj-handle626';
+/** Different fixed-width closed table refrigerator from the existing RT120
+ * MNCG-ML support model. ID OR shape detects altered identity for fail-closed use. */
+export function isRt150MncjReference(f:Fixture):boolean {
+ return f.assetPresetId===RT150_MNCJ_PRESET_ID||f.shapeKey==='coldtable-double-right-doors-left-unit-closed';
+}
 export function isStrictRefrigerationReference(f:Fixture):boolean {
- return isRts90Reference(f)||isHrf120Reference(f);
+ return isRts90Reference(f)||isHrf120Reference(f)||isRt150MncjReference(f);
 }
 function explicitRefrigerationFloor(f:Fixture):boolean {
  return f.placementMode==='floor'&&f.phase!=='demolish'
@@ -567,8 +596,13 @@ export function hrf120Nominal(f:Fixture):boolean {
   &&f.kind==='freezer'&&f.manufacturer==='ホシザキ'&&f.model==='HRF-120BT3'
   &&strictRefrigerationGeometry(f,1.2,.683,1.91);
 }
+export function rt150MncjNominal(f:Fixture):boolean {
+ return f.assetPresetId===RT150_MNCJ_PRESET_ID&&f.shapeKey==='coldtable-double-right-doors-left-unit-closed'
+  &&f.kind==='fridge'&&f.manufacturer==='ホシザキ'&&f.model==='RT-150MNCJ'
+  &&strictRefrigerationGeometry(f,1.5,.626,.8);
+}
 export function strictRefrigerationNominal(f:Fixture):boolean {
- return rts90Nominal(f)||hrf120Nominal(f);
+ return rts90Nominal(f)||hrf120Nominal(f)||rt150MncjNominal(f);
 }
 export const H80_OPEN_DRAWER_PRESET_ID='ikea-metod-h80-5-open-drawers';
 /** Body without rail, static three drawers, mandatory wall fixing not certified. */
@@ -779,6 +813,7 @@ export function isColdWorktableFixture(fixture:Fixture):boolean {
  * body/deck D600 excludes 26mm front handle protrusion. Exact ID/dimensions only. */
 export type FixtureSupportPlane={x:number;y:number;width:number;depth:number;rotation:number;height:number;strict:boolean};
 export function fixtureSupportPlane(fixture:Fixture):FixtureSupportPlane|null {
+  if(isBwWidthVariantReference(fixture))return null;
   if(isStrictRefrigerationReference(fixture))return null;
   if(isVisualOnlyRiceCart(fixture)||isVisualOnlyHandwashStand(fixture)||isVisualOnlyWastebin(fixture)||isVisualOnlyTeaDispenser(fixture)||isVisualOnlyKnifeCabinet(fixture)||isVisualOnlyDishDispenser(fixture)||isVisualOnlyXCart(fixture)||isVisualOnlyUmbrellaStand(fixture)||isVisualOnlyGuidePole(fixture)||isVisualOnlySign(fixture)||isVisualOnlyBakeryCart(fixture)||isVisualOnlySupportChair(fixture)||isVisualOnlyThreeSeatBench(fixture)||isVisualOnlyShoppingCart(fixture)||isVisualOnlyFoldedBasket(fixture)||isVisualOnlyGarmentRack(fixture)||isVisualOnlyFittingRoom(fixture)||isVisualOnlyShoeMirrorStool(fixture)||isVisualOnlyDigitalAFrame(fixture)||isVisualOnlyDoubleBowlSink(fixture)||isVisualOnlyElectricGriddle(fixture)||isVisualOnlyLateralShowcase(fixture)||isVisualOnlyNocriaX(fixture)||isVisualOnlyWebSpeezaS(fixture)||isVisualOnlyMshcRamp(fixture)||isVisualOnlyXfxLight(fixture)||isByfpVisibleReference(fixture)||isVisualOnlyQt300(fixture)||isVisualOnlyQt30h(fixture)||isVisualOnlySsu1(fixture)||isSsc05msdReference(fixture)||isCimbaliM26Reference(fixture)||isMod2Reference(fixture)||isMih02cReference(fixture)||isSarOpenGlassReference(fixture)||isMgtxNominalReference(fixture)||isBillyAnchoringReference(fixture)||isMehxClosedReference(fixture)||isBsm126rBgReference(fixture)||isFrbc121ebClosedReference(fixture)||isFosSingleReference(fixture)||isZapA25706Reference(fixture)||isKzDoubleReference(fixture)||isAgvG390xReference(fixture)||isKallaxUprightReference(fixture)||isBasketStandReference(fixture)||isCl513ClosedReference(fixture)||isBkw62kOpenReference(fixture)||isGk2509s3Reference(fixture)||isJtsb116lhReference(fixture)||isYh650Reference(fixture)||isJcmc310ClosedReference(fixture)||isWireWagonReference(fixture)||isVedboWhiteReference(fixture)||isTre3s120BgReference(fixture)||isBw126BgReference(fixture)||isFt90ClosedReference(fixture)||isH80OpenDrawerReference(fixture)||isOkamura6hSingleReference(fixture)||isEpdClosedReference(fixture)||isDaikinClosedReference(fixture)||fixture.phase==='demolish')return null;
   const mode=fixturePlacementMode(fixture);
@@ -883,6 +918,7 @@ function authoredCeilingContactElevation(fixture:Fixture,storeyHeight:number,cei
 }
 /** Existing Mitsubishi panel contract intentionally retained. */
 export function ceilingPanelHostElevation(fixture:Fixture,storeyHeight:number,ceilings:Ceiling[]=[]):number|null {
+  if(isBwWidthVariantReference(fixture))return null;
   if(isStrictRefrigerationReference(fixture))return null;
   if(!isCeilingPanelFixture(fixture)||fixturePlacementMode(fixture)!=='ceiling'||fixture.phase==='demolish'
     ||fixture.supportFixtureId||fixture.hostWallId
@@ -895,6 +931,7 @@ export function hasValidCeilingPanelHost(fixture:Fixture,storeyHeight:number,cei
 }
 export function isDirectCeilingReference(fixture:Fixture):boolean {return isCeilingPanelFixture(fixture)||isVisualOnlyXfxLight(fixture)||isByfpVisibleReference(fixture);}
 export function directCeilingReferenceHostElevation(fixture:Fixture,storeyHeight:number,ceilings:Ceiling[]=[]):number|null {
+  if(isBwWidthVariantReference(fixture))return null;
   if(isStrictRefrigerationReference(fixture))return null;
   if(isVisualOnlyXfxLight(fixture))return xfxLightNominal(fixture)?authoredCeilingContactElevation(fixture,storeyHeight,ceilings,.05,true):null;
   if(isByfpVisibleReference(fixture))return byfpVisibleNominal(fixture)?authoredCeilingContactElevation(fixture,storeyHeight,ceilings,.008,true):null;
@@ -925,6 +962,7 @@ export function unconfirmedDirectCeilingReferenceIds(
  * floorはFL、surfaceは有効な支持連鎖の上端、ceiling/wallは階高内の既定クリアランスに配置する。
  */
 export function fixturePlacementBaseElevation(fixture: Fixture, fixtures: Fixture[], storeyHeight: number, ceilings: Ceiling[] = []): number {
+  if(isBwWidthVariantReference(fixture))return 0; // Floor proxy origin only; FL confirmation is separate.
   if(isStrictRefrigerationReference(fixture))return 0; // Floor proxy origin only; FL confirmation is separate.
   const placementMode = fixturePlacementMode(fixture);
   if (placementMode === 'surface') return fixtureBaseElevation(fixture, fixtures);
@@ -945,6 +983,7 @@ export function fixturePlacementBaseElevation(fixture: Fixture, fixtures: Fixtur
 
 /** Wall alignment is a geometric relationship only, not a manufacturer mounting certificate. */
 function wallFixtureBasis(fixture:Fixture, wall:Wall) {
+  if(isBwWidthVariantReference(fixture))return null;
   if(isStrictRefrigerationReference(fixture))return null;
   if((isBkw62kOpenReference(fixture)||isGk2509s3Reference(fixture)||isJtsb116lhReference(fixture)||isYh650Reference(fixture))&&(fixture.placementMode!=='wall'||fixture.supportFixtureId||!Number.isFinite(fixture.height)||(fixture.height??0)<=0||![fixture.x,fixture.y,fixture.rotation,fixture.width,fixture.depth].every(Number.isFinite)))return null;
   if(isDaikinClosedReference(fixture)&&(fixture.placementMode!=='wall'||fixture.supportFixtureId||!Number.isFinite(fixture.height)||(fixture.height??0)<=0||![fixture.x,fixture.y,fixture.rotation,fixture.width,fixture.depth].every(Number.isFinite)))return null;
@@ -1103,6 +1142,7 @@ export function findSupportFixture(fixtures: Fixture[], fixture: Fixture): Fixtu
 
 /** surface子・支持可能親・同階・実フットプリント包含・DAGを一括検証する。 */
 export function isValidFixtureSupport(fixtures: Fixture[], child: Fixture, support: Fixture): boolean {
+  if(isBwWidthVariantReference(child)||isBwWidthVariantReference(support))return false;
   if(isStrictRefrigerationReference(child)||isStrictRefrigerationReference(support))return false;
   if (child.id === support.id) return false;
   const plane=fixtureSupportPlane(support);
@@ -1478,7 +1518,9 @@ export function measureFixtureAuthoredEnvelope(fixture:Fixture,fixtures:Fixture[
   let fl:{bottom:number;top:number;reference:'floor'|'surface'|'wall'|'ceiling';withinStorey:boolean|null}|null=null;
   const mode=fixturePlacementMode(fixture);
   let bottom:number|null=null;
-  if(isStrictRefrigerationReference(fixture)){
+  if(isBwWidthVariantReference(fixture)){
+    if(explicitBwWidthVariantFloor(fixture))bottom=0;
+  }else if(isStrictRefrigerationReference(fixture)){
     if(explicitRefrigerationFloor(fixture))bottom=0;
   }else if(fixture.phase!=='demolish'&&(!isVisualOnlyElectricGriddle(fixture)||mode==='surface')&&(!isVisualOnlyLateralShowcase(fixture)||mode==='floor')&&(!isVisualOnlyNocriaX(fixture)||mode==='wall')&&(!isVisualOnlyWebSpeezaS(fixture)||mode==='floor')&&(!isVisualOnlyMshcRamp(fixture)||mode==='floor')&&(!isVisualOnlyXfxLight(fixture)||mode==='ceiling')&&(!isByfpVisibleReference(fixture)||mode==='ceiling')&&(!isVisualOnlyQt300(fixture)||mode==='surface')&&(!isVisualOnlyQt30h(fixture)||mode==='surface')&&(!isVisualOnlySsu1(fixture)||mode==='surface')&&(!isSsc05msdReference(fixture)||mode==='surface')&&(!isCimbaliM26Reference(fixture)||mode==='surface')&&(!isMod2Reference(fixture)||mode==='surface')&&(!isMih02cReference(fixture)||mode==='surface')&&(!isRftColdFreezerReference(fixture)||mode==='floor')&&(!isSarOpenGlassReference(fixture)||mode==='floor')&&(!isMgtxNominalReference(fixture)||mode==='floor')&&(!isBillyAnchoringReference(fixture)||mode==='floor')&&(!isMehxClosedReference(fixture)||mode==='floor')&&(!isBsm126rBgReference(fixture)||mode==='floor')&&(!isFrbc121ebClosedReference(fixture)||mode==='floor')&&(!isFosSingleReference(fixture)||mode==='floor')&&(!isZapA25706Reference(fixture)||mode==='floor')&&(!isKzDoubleReference(fixture)||mode==='floor')&&(!isAgvG390xReference(fixture)||mode==='floor')&&(!isKallaxUprightReference(fixture)||mode==='floor')&&(!isBasketStandReference(fixture)||mode==='floor')&&(!isCl513ClosedReference(fixture)||mode==='floor')&&(!isJcmc310ClosedReference(fixture)||mode==='floor')&&(!isWireWagonReference(fixture)||mode==='floor')&&(!isVedboWhiteReference(fixture)||mode==='floor')&&(!isTre3s120BgReference(fixture)||mode==='floor')&&(!isBw126BgReference(fixture)||mode==='floor')&&(!isFt90ClosedReference(fixture)||mode==='floor')&&(!isH80OpenDrawerReference(fixture)||mode==='floor')&&(!isOkamura6hSingleReference(fixture)||mode==='floor')&&(!isEpdClosedReference(fixture)||mode==='floor')&&(!isDaikinClosedReference(fixture)||mode==='wall')&&(!isBkw62kOpenReference(fixture)||mode==='wall')&&(!isGk2509s3Reference(fixture)||mode==='wall')&&(!isJtsb116lhReference(fixture)||mode==='wall')&&(!isYh650Reference(fixture)||mode==='wall')){
     if(mode==='floor'&&!fixture.supportFixtureId&&!fixture.hostWallId&&((!isSarOpenGlassReference(fixture)&&!isMgtxNominalReference(fixture)&&!isBillyAnchoringReference(fixture)&&!isMehxClosedReference(fixture)&&!isBsm126rBgReference(fixture)&&!isFrbc121ebClosedReference(fixture)&&!isFosSingleReference(fixture)&&!isZapA25706Reference(fixture)&&!isKzDoubleReference(fixture)&&!isAgvG390xReference(fixture)&&!isKallaxUprightReference(fixture)&&!isBasketStandReference(fixture)&&!isCl513ClosedReference(fixture)&&!isJcmc310ClosedReference(fixture)&&!isWireWagonReference(fixture)&&!isVedboWhiteReference(fixture)&&!isTre3s120BgReference(fixture)&&!isBw126BgReference(fixture)&&!isFt90ClosedReference(fixture)&&!isH80OpenDrawerReference(fixture)&&!isOkamura6hSingleReference(fixture)&&!isEpdClosedReference(fixture))||(fixture.placementMode==='floor'&&fixture.hostWallSide===undefined&&fixture.wallMountBaseElevation===undefined)))bottom=0;

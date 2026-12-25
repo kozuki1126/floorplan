@@ -931,3 +931,27 @@ describe('P0 strict refrigeration offline catalogue',()=>{
  expect(meshes).toHaveLength(draws);expect(meshes.reduce((sum,m)=>sum+(m.geometry.index?.count??m.geometry.getAttribute('position').count)/3,0)).toBe(triangles);
  });
 });
+
+describe('P0 BW width variant immutable catalogue',()=>{
+ it.each([['maruzen-bw096-bg950','near',900,600,950,1408,2],['maruzen-bw096-bg950','far',900,600,950,248,2],['maruzen-bw156-bg950','near',1500,600,950,1408,2],['maruzen-bw156-bg950','far',1500,600,950,248,2]] as const)('%s %s exact native envelope and batches',async(id,lod,w,d,h,triangles,draws)=>{
+  const asset=builtinAssetForPreset(id,lod)!;const buf=await(await getBuiltinAssetBlob(asset.storageKey))!.arrayBuffer();
+  expect(await authenticateVerifiedNativeAsset(buf)).toEqual(builtinManifestForPreset(id,lod));
+  const model=await new GLTFLoader().parseAsync(buf,'');model.scene.updateMatrixWorld(true);
+  const b=new Box3().setFromObject(model.scene,true),size=b.getSize(new Vector3()).multiplyScalar(1000);
+  expect(size.x).toBeCloseTo(w,2);expect(size.y).toBeCloseTo(h,2);expect(size.z).toBeCloseTo(d,2);expect(b.min.y).toBeCloseTo(0,6);
+  const meshes:Mesh[]=[];model.scene.traverse(o=>{if(o instanceof Mesh)meshes.push(o);});
+  expect(meshes).toHaveLength(draws);expect(meshes.reduce((sum,m)=>sum+(m.geometry.index?.count??m.geometry.getAttribute('position').count)/3,0)).toBe(triangles);
+ });
+});
+
+describe('P0 RT150 MNCJ immutable catalogue',()=>{
+ it.each([['hoshizaki-rt150mncj-handle626','near',1500,626,800,1492,5],['hoshizaki-rt150mncj-handle626','far',1500,626,800,496,5]] as const)('%s %s exact native envelope and batches',async(id,lod,w,d,h,triangles,draws)=>{
+  const asset=builtinAssetForPreset(id,lod)!;const buf=await(await getBuiltinAssetBlob(asset.storageKey))!.arrayBuffer();
+  expect(await authenticateVerifiedNativeAsset(buf)).toEqual(builtinManifestForPreset(id,lod));
+  const model=await new GLTFLoader().parseAsync(buf,'');model.scene.updateMatrixWorld(true);
+  const b=new Box3().setFromObject(model.scene,true),size=b.getSize(new Vector3()).multiplyScalar(1000);
+  expect(size.x).toBeCloseTo(w,2);expect(size.y).toBeCloseTo(h,2);expect(size.z).toBeCloseTo(d,2);expect(b.min.y).toBeCloseTo(0,6);
+  const meshes:Mesh[]=[];model.scene.traverse(o=>{if(o instanceof Mesh)meshes.push(o);});
+  expect(meshes).toHaveLength(draws);expect(meshes.reduce((sum,m)=>sum+(m.geometry.index?.count??m.geometry.getAttribute('position').count)/3,0)).toBe(triangles);
+ });
+});

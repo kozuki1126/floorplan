@@ -1,0 +1,430 @@
+{
+  "id": "bakery-workline-width-variants",
+  "title": "ベーカリー・作業台幅展開案",
+  "storeType": "restaurant",
+  "footprintMm": [
+    8000,
+    12000
+  ],
+  "ceilingHeightMm": 2800,
+  "entryMm": [
+    3500,
+    12000,
+    2000
+  ],
+  "notes": [
+    "合成検証用。実店舗・実地計測ではない。",
+    "予約寸法は設計上の仮定。製品公称寸法と別。",
+    "通路目標は図上の参考値。施工、水道、電気、換気、避難、衛生、アクセシビリティ未認証。",
+    "合成設計第2案。BW-096/BW-156は公称H800天板、BG150込み登録H950、RT-150MNCJ公称D600＋参考26＝登録D626。登録占有寸法を配置に使用。",
+    "RT-150MNCJ閉状態；開扉資料D1143参考、作業動線・施工・衛生・電源・保守は未認証。既存焼成・ホイロ等の予約領域を維持。"
+  ],
+  "fixtures": [
+    {
+      "key": "frbc",
+      "presetId": "fujimak-frbc121eb-closed",
+      "nominalMm": [
+        840.0,
+        880.0,
+        1950.0
+      ],
+      "rectMm": [
+        250,
+        250,
+        840.0,
+        880.0
+      ],
+      "xMm": 250.0,
+      "yMm": 250.0,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "prep",
+      "presetId": "maruzen-bw156-bg950",
+      "nominalMm": [
+        1500,
+        600,
+        950
+      ],
+      "rectMm": [
+        1200,
+        250,
+        1500,
+        600
+      ],
+      "xMm": 1200,
+      "yMm": 250,
+      "rotationDeg": 180,
+      "modelState": "P0-candidate-integration-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "sink",
+      "presetId": "maruzen-bs2-126n",
+      "nominalMm": [
+        1200.0,
+        600.0,
+        800.0
+      ],
+      "rectMm": [
+        6500,
+        250,
+        1200.0,
+        600.0
+      ],
+      "xMm": 6500.0,
+      "yMm": 250.0,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "cart1",
+      "presetId": "maruzen-mbrc620",
+      "nominalMm": [
+        495.0,
+        620.0,
+        1705.0
+      ],
+      "rectMm": [
+        250,
+        2850,
+        495.0,
+        620.0
+      ],
+      "xMm": 250.0,
+      "yMm": 2850.0,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "cart2",
+      "presetId": "maruzen-mbrc620",
+      "nominalMm": [
+        495.0,
+        620.0,
+        1705.0
+      ],
+      "rectMm": [
+        950,
+        2850,
+        495.0,
+        620.0
+      ],
+      "xMm": 950.0,
+      "yMm": 2850.0,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "rack",
+      "presetId": "tanico-tre-pr-150",
+      "nominalMm": [
+        1500.0,
+        600.0,
+        1850.0
+      ],
+      "rectMm": [
+        6400,
+        3000,
+        1500.0,
+        600.0
+      ],
+      "xMm": 6400.0,
+      "yMm": 3000.0,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "prep2",
+      "presetId": "tanico-tre-wt180nb",
+      "nominalMm": [
+        1800.0,
+        600.0,
+        850.0
+      ],
+      "rectMm": [
+        5900,
+        6500,
+        1800.0,
+        600.0
+      ],
+      "xMm": 5900.0,
+      "yMm": 6500.0,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "cold",
+      "presetId": "hoshizaki-ssb48dt",
+      "nominalMm": [
+        485.0,
+        450.0,
+        1410.0
+      ],
+      "rectMm": [
+        6900,
+        8800,
+        485.0,
+        450.0
+      ],
+      "xMm": 6900.0,
+      "yMm": 8800.0,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "prep-compact",
+      "presetId": "maruzen-bw096-bg950",
+      "nominalMm": [
+        900,
+        600,
+        950
+      ],
+      "rectMm": [
+        1600,
+        2800,
+        900,
+        600
+      ],
+      "xMm": 1600,
+      "yMm": 2800,
+      "rotationDeg": 180,
+      "modelState": "P0-candidate-integration-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "coldtable",
+      "presetId": "hoshizaki-rt150mncj-handle626",
+      "nominalMm": [
+        1500,
+        626,
+        800
+      ],
+      "rectMm": [
+        2650,
+        2800,
+        1500,
+        626
+      ],
+      "xMm": 2650,
+      "yMm": 2800,
+      "rotationDeg": 180,
+      "modelState": "P0-candidate-integration-reference",
+      "placement": "floor"
+    }
+  ],
+  "gaps": [
+    {
+      "key": "oven",
+      "label": "焼成オーブン",
+      "priority": "P0",
+      "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+      "sizeBasis": "設計仮予約寸法（製品寸法ではない）",
+      "placementState": "unplaced",
+      "backlogIds": [
+        "BL-024"
+      ],
+      "requiredRectMm": [
+        3150,
+        250,
+        1200,
+        1200
+      ]
+    },
+    {
+      "key": "proofer",
+      "label": "ホイロ",
+      "priority": "P0",
+      "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+      "sizeBasis": "設計仮予約寸法（製品寸法ではない）",
+      "placementState": "unplaced",
+      "backlogIds": [
+        "BL-025"
+      ],
+      "requiredRectMm": [
+        4500,
+        250,
+        1000,
+        850
+      ]
+    },
+    {
+      "key": "mixer",
+      "label": "ミキサー",
+      "priority": "P1",
+      "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+      "sizeBasis": "設計仮予約寸法（製品寸法ではない）",
+      "placementState": "unplaced",
+      "backlogIds": [
+        "BL-037"
+      ],
+      "requiredRectMm": [
+        5650,
+        250,
+        600,
+        800
+      ]
+    },
+    {
+      "key": "counter",
+      "label": "販売カウンター",
+      "priority": "P0",
+      "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+      "sizeBasis": "設計仮予約寸法（製品寸法ではない）",
+      "placementState": "unplaced",
+      "backlogIds": [
+        "BL-005"
+      ],
+      "requiredRectMm": [
+        350,
+        5200,
+        3500,
+        650
+      ]
+    },
+    {
+      "key": "bread1",
+      "label": "パン陳列台1",
+      "priority": "P0",
+      "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+      "sizeBasis": "設計仮予約寸法（製品寸法ではない）",
+      "placementState": "unplaced",
+      "backlogIds": [
+        "BL-028"
+      ],
+      "requiredRectMm": [
+        350,
+        6500,
+        1400,
+        650
+      ]
+    },
+    {
+      "key": "bread2",
+      "label": "パン陳列台2",
+      "priority": "P0",
+      "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+      "sizeBasis": "設計仮予約寸法（製品寸法ではない）",
+      "placementState": "unplaced",
+      "backlogIds": [
+        "BL-028"
+      ],
+      "requiredRectMm": [
+        350,
+        8700,
+        1400,
+        650
+      ]
+    },
+    {
+      "key": "flour",
+      "label": "原料保管・トレー返却",
+      "priority": "P1",
+      "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+      "sizeBasis": "設計仮予約寸法（製品寸法ではない）",
+      "placementState": "unplaced",
+      "backlogIds": [
+        "BL-038"
+      ]
+    },
+    {
+      "key": "scale",
+      "label": "秤（載置条件未確認）",
+      "priority": "P1",
+      "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+      "sizeBasis": "設計仮予約寸法（製品寸法ではない）",
+      "placementState": "unplaced",
+      "backlogIds": [
+        "BL-039"
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "key": "route1",
+      "label": "設計動線1",
+      "rectMm": [
+        0,
+        1550,
+        8000,
+        1200
+      ],
+      "designMinMm": 1200,
+      "source": "設計仮定、対象区間のみ"
+    },
+    {
+      "key": "route2",
+      "label": "設計動線2",
+      "rectMm": [
+        2500,
+        6200,
+        2500,
+        4300
+      ],
+      "designMinMm": 2500,
+      "source": "設計仮定、対象区間のみ"
+    },
+    {
+      "key": "route3",
+      "label": "冷蔵・調理台作業動線（設計仮定）",
+      "rectMm": [
+        1600,
+        4000,
+        4600,
+        1100
+      ],
+      "designMinMm": 1100,
+      "source": "設計仮定、開扉資料は参考に別記"
+    }
+  ],
+  "zones": [
+    {
+      "key": "z1",
+      "kind": "kitchen",
+      "rectMm": [
+        0,
+        0,
+        8000,
+        5100
+      ]
+    },
+    {
+      "key": "z2",
+      "kind": "checkout",
+      "rectMm": [
+        0,
+        5100,
+        3900,
+        1000
+      ]
+    },
+    {
+      "key": "z3",
+      "kind": "sales",
+      "rectMm": [
+        0,
+        6200,
+        8000,
+        4400
+      ]
+    },
+    {
+      "key": "z4",
+      "kind": "entrance",
+      "rectMm": [
+        3400,
+        11000,
+        2200,
+        1000
+      ]
+    }
+  ]
+}

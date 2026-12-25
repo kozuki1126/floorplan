@@ -10673,3 +10673,69 @@ describe('bounded interior focus visual ray choice',()=>{
   expect(root.children.every(o=>o.visible)).toBe(true);disposeTree(root);
  });
 });
+
+describe('P0 BW width variant exact native offline',()=>{
+ const specs=[{id:'maruzen-bw096-bg950',name:'BW-096',width:.9,pitch:834},{id:'maruzen-bw156-bg950',name:'BW-156',width:1.5,pitch:1434}] as const;
+ const project=createDefaultProject('retail'),levels:Level[]=[{id:'active',name:'Upper',elevation:4,height:3.2,locked:false}],context={walls:[],levels,ceilings:[],defaultStoreyHeight:3.2};
+ for(const spec of specs)it(spec.name+' exact Near/Far and rejects wrong SKU, dimension, supported/hosted/phase placements',async()=>{
+  const {id,name,width}=spec,depth=0.6,height=0.95,revision='0.1.0';
+  const near=builtinAssetForPreset(id,'near',revision)!;
+  const f:Fixture={...createFixture('counter',2,2,'active'),id:'p0',name,x:2,y:2,width,depth,height,rotation:37.125,placementMode:'floor',assetPresetId:id,shapeKey:'worktable-backguard-shelf-open-width-variant',manufacturer:'マルゼン',model:name,fixtureTypeId:'p0-type'};
+  const type:FixtureTypeDefinition={id:f.fixtureTypeId!,name,width,depth,height,assetModelId:near.id,frontClearance:0,sideClearance:0,utilities:[]};
+  expect(fastBuiltinFixtureImportRequests([f],[type],[near],'active',context)[0]?.asset?.storageKey).toBe(builtinAssetForPreset(id,'far',revision)!.storageKey);
+  for(const otherId of ['maruzen-bw126-bg950',...specs.filter(s=>s.id!==id).map(s=>s.id)]){
+    const other=builtinAssetForPreset(otherId,'near')!;
+    expect(fastBuiltinFixtureImportRequests([f],[{...type,assetModelId:other.id}],[other],'active',context)).toHaveLength(0);
+  }
+  const bad:Partial<Fixture>[]=[{width:width+.0001},{height:height+.0001},{depth:depth+.0001},{height:.8},{assetPresetId:'maruzen-bw126-bg950'},{shapeKey:'worktable-backguard-shelf-open'},{kind:'chair'},{manufacturer:'wrong'},{model:'wrong'},{supportFixtureId:'other'},{hostWallId:'x'},{wallMountBaseElevation:0},{phase:'demolish'},{placementMode:'wall'},{levelId:'unknown'}];
+  for(const patch of bad)expect(fastBuiltinFixtureImportRequests([{...f,...patch}],[type],[near],'active',context)).toHaveLength(0);
+  for(const lod of ['near','far'] as const){
+   const asset=builtinAssetForPreset(id,lod,revision)!,buf=await(await getBuiltinAssetBlob(asset.storageKey))!.arrayBuffer(),source=await parseImportedGltfBuffer(buf);
+   expect((await authenticateVerifiedNativeAsset(buf))?.presetId).toBe(id);
+   for(const patch of bad)expect(()=>createImportedFixtureRoot(source,{...f,...patch},type,asset,project,levels,[{...f,...patch}],[])).toThrow('BW width variant');
+   const model=createImportedFixtureRoot(source,f,type,asset,project,levels,[f],[]);
+   expect(model.userData).toMatchObject({importedAssetUniformScaleMicrounits:1000000,importedAssetFittedSizeMm:{width:width*1000,depth:depth*1000,height:height*1000},importedAssetReferenceWorktopHeightMm:800,importedAssetReferenceNominalDeckDepthMm:540,importedAssetReferenceModeledFlatDeckDepthMm:530,importedAssetReferenceLegPitchMm:{width:spec.pitch,depth:495},importedAssetSupportSurfaceStatus:'excluded-reference-only',importedAssetSupportLoadStatus:'unverified'});
+   const meshes:THREE.Mesh[]=[];model.traverse(o=>{if(o instanceof THREE.Mesh)meshes.push(o);});expect(meshes).toHaveLength(2);
+   expect(meshes.every(m=>!(m.material as THREE.MeshStandardMaterial).transparent)).toBe(true);
+   if(lod==='far'){
+    const m=meshes[0].material as THREE.MeshStandardMaterial;m.emissive.setRGB(.1,.1,.1);expect(()=>prepareFastBuiltinPreview(model)).toThrow();m.emissive.setRGB(0,0,0);
+    prepareFastBuiltinPreview(model);expect(model.userData).toMatchObject({fastBuiltinDraws:2,fastBuiltinRenderTriangles:248,fastBuiltinTransparentMeshes:0});
+    expect(meshes.every(m=>m.material instanceof THREE.MeshLambertMaterial&&(m.material as THREE.MeshLambertMaterial).emissive.getHex()===0)).toBe(true);
+   }
+   disposeTree(model);disposeTree(source);
+  }
+ });
+});
+
+describe('P0 RT150 MNCJ exact native offline',()=>{
+ const specs=[{id:'hoshizaki-rt150mncj-handle626',name:'RT-150MNCJ',width:1.5,pitch:1120}] as const;
+ const project=createDefaultProject('retail'),levels:Level[]=[{id:'active',name:'Upper',elevation:4,height:3.2,locked:false}],context={walls:[],levels,ceilings:[],defaultStoreyHeight:3.2};
+ for(const spec of specs)it(spec.name+' exact Near/Far and rejects wrong SKU, dimension, supported/hosted/phase placements',async()=>{
+  const {id,name,width}=spec,depth=0.626,height=0.8,revision='0.1.1';
+  const near=builtinAssetForPreset(id,'near',revision)!;
+  const f:Fixture={...createFixture('fridge',2,2,'active'),id:'p0',name,x:2,y:2,width,depth,height,rotation:37.125,placementMode:'floor',assetPresetId:id,shapeKey:'coldtable-double-right-doors-left-unit-closed',manufacturer:'ホシザキ',model:name,fixtureTypeId:'p0-type'};
+  const type:FixtureTypeDefinition={id:f.fixtureTypeId!,name,width,depth,height,assetModelId:near.id,frontClearance:0,sideClearance:0,utilities:[]};
+  expect(fastBuiltinFixtureImportRequests([f],[type],[near],'active',context)[0]?.asset?.storageKey).toBe(builtinAssetForPreset(id,'far',revision)!.storageKey);
+  for(const otherId of ['hoshizaki-rt120mncgml',...specs.filter(s=>s.id!==id).map(s=>s.id)]){
+    const other=builtinAssetForPreset(otherId,'near')!;
+    expect(fastBuiltinFixtureImportRequests([f],[{...type,assetModelId:other.id}],[other],'active',context)).toHaveLength(0);
+  }
+  const bad:Partial<Fixture>[]=[{width:width+.0001},{height:height+.0001},{depth:depth+.0001},{depth:.6},{assetPresetId:'hoshizaki-rt120mncgml'},{shapeKey:'cold-worktable-closed' as Fixture['shapeKey']},{kind:'chair'},{manufacturer:'wrong'},{model:'wrong'},{supportFixtureId:'other'},{hostWallId:'x'},{wallMountBaseElevation:0},{phase:'demolish'},{placementMode:'wall'},{levelId:'unknown'}];
+  for(const patch of bad)expect(fastBuiltinFixtureImportRequests([{...f,...patch}],[type],[near],'active',context)).toHaveLength(0);
+  for(const lod of ['near','far'] as const){
+   const asset=builtinAssetForPreset(id,lod,revision)!,buf=await(await getBuiltinAssetBlob(asset.storageKey))!.arrayBuffer(),source=await parseImportedGltfBuffer(buf);
+   expect((await authenticateVerifiedNativeAsset(buf))?.presetId).toBe(id);
+   for(const patch of bad)expect(()=>createImportedFixtureRoot(source,{...f,...patch},type,asset,project,levels,[{...f,...patch}],[])).toThrow('RT150 MNCJ');
+   const model=createImportedFixtureRoot(source,f,type,asset,project,levels,[f],[]);
+   expect(model.userData).toMatchObject({importedAssetUniformScaleMicrounits:1000000,importedAssetFittedSizeMm:{width:width*1000,depth:depth*1000,height:height*1000},importedAssetReferenceWorktopHeightMm:800,importedAssetReferenceBodyDepthMm:600,importedAssetReferenceHandleProjectionMm:26,importedAssetReferenceDoorCount:2,importedAssetReferenceCenterMullionPresent:true,importedAssetReferenceLegPitchMm:{width:spec.pitch,depth:423},importedAssetSupportSurfaceStatus:'excluded-reference-only',importedAssetSupportLoadStatus:'unverified'});
+   const meshes:THREE.Mesh[]=[];model.traverse(o=>{if(o instanceof THREE.Mesh)meshes.push(o);});expect(meshes).toHaveLength(5);
+   expect(meshes.every(m=>!(m.material as THREE.MeshStandardMaterial).transparent)).toBe(true);
+   if(lod==='far'){
+    const m=meshes[0].material as THREE.MeshStandardMaterial;m.emissive.setRGB(.1,.1,.1);expect(()=>prepareFastBuiltinPreview(model)).toThrow();m.emissive.setRGB(0,0,0);
+    prepareFastBuiltinPreview(model);expect(model.userData).toMatchObject({fastBuiltinDraws:5,fastBuiltinRenderTriangles:496,fastBuiltinTransparentMeshes:0});
+    expect(meshes.every(m=>m.material instanceof THREE.MeshLambertMaterial&&(m.material as THREE.MeshLambertMaterial).emissive.getHex()===0)).toBe(true);
+   }
+   disposeTree(model);disposeTree(source);
+  }
+ });
+});

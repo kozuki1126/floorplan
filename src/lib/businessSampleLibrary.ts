@@ -1,8 +1,10 @@
 import sampleText from '../../assets/samples/business-samples-linked.json?raw';
 import cafeEspressoText from '../../assets/samples/cafe-espresso-extension.json?raw';
+import bakeryWorklineText from '../../assets/samples/bakery-workline-width-variants.json?raw';
 import {buildBusinessSampleDocument, type BusinessSampleManifest} from './businessSampleDocument';
 const manifest=JSON.parse(sampleText) as {scenes:BusinessSampleManifest[]};
 manifest.scenes.push(JSON.parse(cafeEspressoText) as BusinessSampleManifest);
+manifest.scenes.push(JSON.parse(bakeryWorklineText) as BusinessSampleManifest);
 export const BUSINESS_SAMPLE_CHOICES=manifest.scenes.map(s=>({id:s.id,title:s.title,footprintMm:s.footprintMm,fixtureCount:s.fixtures.length,gapCount:s.gaps.length}));
 export function resolveBusinessSampleSelection(id:string){return BUSINESS_SAMPLE_CHOICES.find(s=>s.id===id)??null;}
 /** Uses the ordinary import confirmation; does not modify a current document. */

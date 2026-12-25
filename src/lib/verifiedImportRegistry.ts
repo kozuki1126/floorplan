@@ -36,6 +36,9 @@ const h80OpenDrawer = { presetId: 'ikea-metod-h80-5-open-drawers', revision: '0.
 const rts90 = { presetId: 'hoshizaki-rts90std-front459', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 900, depth: 459, height: 800 }), placementMode: 'floor' as const };
 const hrf120 = { presetId: 'hoshizaki-hrf120bt3-handle683', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 1200, depth: 683, height: 1910 }), placementMode: 'floor' as const };
 const ft90Closed = { presetId: 'hoshizaki-ft90snj-handle626', revision: '0.1.4', dimensionsMm: Object.freeze({ width: 900, depth: 626, height: 800 }), placementMode: 'floor' as const };
+const bw096 = { presetId: 'maruzen-bw096-bg950', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 900, depth: 600, height: 950 }), placementMode: 'floor' as const };
+const bw156 = { presetId: 'maruzen-bw156-bg950', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 1500, depth: 600, height: 950 }), placementMode: 'floor' as const };
+const rt150 = { presetId: 'hoshizaki-rt150mncj-handle626', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 1500, depth: 626, height: 800 }), placementMode: 'floor' as const };
 const bw126Bg = { presetId: 'maruzen-bw126-bg950', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 1200, depth: 600, height: 950 }), placementMode: 'floor' as const };
 const tre3s120Bg = { presetId: 'tanico-tre3s120-bg1000', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 1200, depth: 600, height: 1000 }), placementMode: 'floor' as const };
 const vedbo = { presetId: 'ikea-vedbo-10417456-white', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 1600, depth: 950, height: 750 }), placementMode: 'floor' as const };
@@ -162,6 +165,15 @@ const VERIFIED_NATIVE_ASSETS: readonly VerifiedNativeAsset[] = Object.freeze([
   Object.freeze({ ...common, ...ft90Closed, lod: 'near' as const, byteLength: 51120, sha256: '107821b886109f496619fd40720851f5d4dec44b72da9f0c525abe0bebd314ff' }),
   Object.freeze({ ...common, ...ft90Closed, lod: 'mid' as const, byteLength: 38036, sha256: '30c93b4233e3cd734cc5ea6503bab77b3c8a0dcf573d5e1c77c5231178e126be' }),
   Object.freeze({ ...common, ...ft90Closed, lod: 'far' as const, byteLength: 30328, sha256: '5e4b0ca6c1753516dddc5de564137e2ab98fd1aa5ff3e5e5455cb049fdef4fd3' }),
+  Object.freeze({ ...common, ...bw096, lod: 'near' as const, byteLength: 48208, sha256: '67bef48c8036bb421bc093b7f245e8417640bc51554dca88f826afe958cd568d' }),
+  Object.freeze({ ...common, ...bw096, lod: 'mid' as const, byteLength: 28904, sha256: '8f765b5b4e0ef3144d87268539d3f1a9955be0d975e23f146e2e1748caef4ae0' }),
+  Object.freeze({ ...common, ...bw096, lod: 'far' as const, byteLength: 11760, sha256: 'a481fa739d930a4e8ef654c7112b34ca2df777de105bea9b778647388a334bc3' }),
+  Object.freeze({ ...common, ...bw156, lod: 'near' as const, byteLength: 48176, sha256: 'e23f6a82caf4c6be57964f58cdf9ed22933fda055dfc450a7f6fe18cd44cf418' }),
+  Object.freeze({ ...common, ...bw156, lod: 'mid' as const, byteLength: 28876, sha256: '509ac67e82d1385a03efe89a37aaeb461ea50663e037ad3a837aa8d370a40adc' }),
+  Object.freeze({ ...common, ...bw156, lod: 'far' as const, byteLength: 11728, sha256: 'ad2c56cf9a9f4af78be97f3eeb7b75d8830e59970249e5a40b398e52c24e1bff' }),
+  Object.freeze({ ...common, ...rt150, lod: 'near' as const, byteLength: 88040, sha256: 'a657ed7806b8de809f74443f56837dec173e33dc0af7ade5701e2bc41c898cd4' }),
+  Object.freeze({ ...common, ...rt150, lod: 'mid' as const, byteLength: 52728, sha256: '98ea9aeaee3796b605ec9953b07a0523526eda87267835cd5354de8df2190b42' }),
+  Object.freeze({ ...common, ...rt150, lod: 'far' as const, byteLength: 31696, sha256: 'a34ea2475b231ce8cd5188a71f32f81c2f5e64bc695576f5077f19c4254bcb0a' }),
   Object.freeze({ ...common, ...bw126Bg, lod: 'near' as const, byteLength: 48220, sha256: 'f53bbf1502359743e23225a12742cb16f9be19f9ac6f54bf6fdf6fe5fe397f8c' }),
   Object.freeze({ ...common, ...bw126Bg, lod: 'mid' as const, byteLength: 28920, sha256: '876834e34366ef6677a0a316764b411cdf251e32f9b386bdd587811226e57a42' }),
   Object.freeze({ ...common, ...bw126Bg, lod: 'far' as const, byteLength: 11772, sha256: '5051766832863d92379496353ffb26fd189ac3ca0cadd034f988d21a5ceba8b2' }),
