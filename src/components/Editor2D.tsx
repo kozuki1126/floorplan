@@ -6,6 +6,7 @@ import { fixturePlacementMode, coldWorktableDeckOverlay, isMgtxNominalReference 
 import { orderedPlanFixtures } from '../lib/fixturePlanPaintOrder';
 import { planFixtureOverlapCandidates, type FixtureOverlapRelation } from '../lib/fixtureOverlapSelection';
 import { lateralShowcasePlanMarks } from '../lib/lateralShowcasePlanSymbol';
+import {kzBoardDrawingReference,kzBoardPlanMarks,KZ_BOARD_BLACK_GLYPH_STROKE} from '../lib/kzBoardDrawingReference';
 import {sar350tvcDrawingReference,sar350tvcPlanMarks} from '../lib/sar350tvcDrawingReference';
 import { bs096DrawingReference, bs096PlanMarks } from '../lib/bs096DrawingReference';
 import { tre3sPlanMarks } from '../lib/tre3sPlanSymbol';
@@ -2812,7 +2813,7 @@ export function Editor2D({
                   strokeWidth={1.4 / scale}
                   pointerEvents="none"
                 />
-                <FixturePlanSymbol fixture={fixture} fixtures={fixtures} refrigeration={strictRefrigerationDrawingReference(fixture,fixtureTypes,levelIds,assets)} bwWidth={bwWidthDrawingReference(fixture,fixtureTypes,levelIds,assets)} checkoutProofer={checkoutProoferDrawingReference(fixture,fixtureTypes,levelIds,assets)} bs096={bs096DrawingReference(fixture,fixtureTypes,levelIds,assets)} sar350={sar350tvcDrawingReference(fixture,fixtureTypes,levelIds,assets)} scale={scale} bkwHostValid={levels.some(level=>level.id===fixture.levelId&&hasValidBkw62kWallReference(fixture,walls,level.height,ceilings,openings))} />
+                <FixturePlanSymbol fixture={fixture} fixtures={fixtures} refrigeration={strictRefrigerationDrawingReference(fixture,fixtureTypes,levelIds,assets)} bwWidth={bwWidthDrawingReference(fixture,fixtureTypes,levelIds,assets)} checkoutProofer={checkoutProoferDrawingReference(fixture,fixtureTypes,levelIds,assets)} bs096={bs096DrawingReference(fixture,fixtureTypes,levelIds,assets)} sar350={sar350tvcDrawingReference(fixture,fixtureTypes,levelIds,assets)} kzBoard={kzBoardDrawingReference(fixture,fixtureTypes,levelIds,assets)} scale={scale} bkwHostValid={levels.some(level=>level.id===fixture.levelId&&hasValidBkw62kWallReference(fixture,walls,level.height,ceilings,openings))} />
               </g>
             );
           })}
@@ -4324,7 +4325,7 @@ export function Editor2D({
   );
 }
 
-function FixturePlanSymbol({ fixture, fixtures, scale, bkwHostValid,refrigeration,bwWidth,checkoutProofer,bs096,sar350 }: { fixture: Fixture; fixtures: Fixture[]; scale: number; bkwHostValid:boolean; refrigeration:ReturnType<typeof strictRefrigerationDrawingReference>; bwWidth:ReturnType<typeof bwWidthDrawingReference>; checkoutProofer:ReturnType<typeof checkoutProoferDrawingReference>; bs096:ReturnType<typeof bs096DrawingReference>; sar350:ReturnType<typeof sar350tvcDrawingReference> }) {
+function FixturePlanSymbol({ fixture, fixtures, scale, bkwHostValid,refrigeration,bwWidth,checkoutProofer,bs096,sar350,kzBoard }: { fixture: Fixture; fixtures: Fixture[]; scale: number; bkwHostValid:boolean; refrigeration:ReturnType<typeof strictRefrigerationDrawingReference>; bwWidth:ReturnType<typeof bwWidthDrawingReference>; checkoutProofer:ReturnType<typeof checkoutProoferDrawingReference>; bs096:ReturnType<typeof bs096DrawingReference>; sar350:ReturnType<typeof sar350tvcDrawingReference>; kzBoard:ReturnType<typeof kzBoardDrawingReference> }) {
   if (Math.min(fixture.width, fixture.depth) * scale < 12) return null;
   const { x, y, width, depth } = fixture;
   const cx = x + width / 2;
@@ -4334,6 +4335,16 @@ function FixturePlanSymbol({ fixture, fixtures, scale, bkwHostValid,refrigeratio
   const shared = { fill: 'none', stroke: '#26312d', strokeWidth } as const;
   const markerRadius = Math.max(1.5 / scale, Math.min(width, depth) * 0.08);
   const symbol = fixture.shapeKey ?? fixture.kind;
+  if(kzBoard){
+    if(!kzBoard.valid||!kzBoard.details||sar350||bs096||checkoutProofer||bwWidth||refrigeration)return null;
+    const p=kzBoardPlanMarks(cx,cy,width,depth,kzBoard.details);
+    const black=kzBoard.details.id==='storeexpress-61-535-29-1-black-board-double';
+    return <g pointerEvents="none" aria-hidden="true" opacity={0.85} {...shared} stroke={black?KZ_BOARD_BLACK_GLYPH_STROKE:shared.stroke}>
+      {p.stages.map((b,i)=><rect key={i} data-role="fixture-kz-board-stage-reference" data-reference-kind="independent-static-approximation" {...b}/>)}
+      {p.posts.map((b,i)=><rect key={i} data-role="fixture-kz-board-post-reference" data-reference-kind="independent-static-approximation" {...b}/>)}
+      <rect data-role="fixture-kz-board-solid-panel-reference" data-reference-kind="independent-static-approximation" {...p.board}/>
+    </g>;
+  }
   if(sar350){
     if(!sar350.valid||bs096||checkoutProofer||bwWidth||refrigeration)return null;
     const p=sar350tvcPlanMarks(cx,cy,width,depth);

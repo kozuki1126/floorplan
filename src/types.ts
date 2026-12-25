@@ -407,6 +407,8 @@ export type FixtureShapeKey =
   | 'shelf-gondola'
   | 'gondola-single-two-shelves'
   | 'gondola-double-net-empty-static'
+  | 'gondola-double-board-empty-static'
+  | 'gondola-single-board-empty-static'
   | 'gondola-single-mesh-base'
   | 'showcase-three-glass-mirror-closed'
   | 'combi-oven-static-glass-closed'

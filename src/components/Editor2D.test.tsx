@@ -2092,3 +2092,21 @@ it('SAR350 exact 2D marks show two side panes, one rear, one shared projection; 
  }
  const bad=renderEditor(false,{fixtures:[{...f,model:'SAR-ES120FU'}],initialScale:150});expect(bad).not.toContain('fixture-sar350-side-glass-reference');
 });
+
+it('KZ board exact 2D stage marks two/one, distinct solid panel only; invalid excludes dedicated marks',()=>{
+ const a:Fixture={...createFixture('shelf',2,3),id:'board-double',assetPresetId:'storeexpress-61-535-29-1-black-board-double',shapeKey:'gondola-double-board-empty-static',manufacturer:'ストア・エキスプレス',model:'61-535-29-1',width:1.226,depth:.876,height:1.2,rotation:90,phase:'new',placementMode:'floor'};
+ const b:Fixture={...a,id:'board-single',assetPresetId:'storeexpress-61-26-5-1-white-board-single',shapeKey:'gondola-single-board-empty-static',model:'61-26-5-1',width:.926,depth:.478};
+ for(const [f,n]of [[a,2],[b,1]]as const)for(const rotation of [0,90,37.125]){
+  const m=renderEditor(false,{fixtures:[{...f,rotation}],initialScale:150});expect(m.match(/data-role="fixture-kz-board-stage-reference"/g)).toHaveLength(n);expect(m.match(/data-role="fixture-kz-board-solid-panel-reference"/g)).toHaveLength(1);expect(m.match(/data-role="fixture-kz-board-post-reference"/g)).toHaveLength(2);
+  expect(renderEditor(false,{fixtures:[{...f,model:'WRONG'}],initialScale:150})).not.toContain('fixture-kz-board-stage-reference');
+ }
+});
+
+
+it('KZ board only exact black glyph receives light contrast, white and invalid do not',()=>{
+ const a:Fixture={...createFixture('shelf',2,3),id:'board-black-contrast',assetPresetId:'storeexpress-61-535-29-1-black-board-double',shapeKey:'gondola-double-board-empty-static',manufacturer:'ストア・エキスプレス',model:'61-535-29-1',width:1.226,depth:.876,height:1.2,rotation:90,phase:'new',placementMode:'floor'};
+ const b:Fixture={...a,id:'board-white-control',assetPresetId:'storeexpress-61-26-5-1-white-board-single',shapeKey:'gondola-single-board-empty-static',model:'61-26-5-1',width:.926,depth:.478};
+ const m=renderEditor(false,{fixtures:[a],initialScale:150});expect(m).toContain('stroke="#e4e9df"');expect(m.match(/data-role="fixture-kz-board-stage-reference"/g)).toHaveLength(2);
+ expect(renderEditor(false,{fixtures:[b],initialScale:150})).not.toContain('stroke="#e4e9df"');
+ expect(renderEditor(false,{fixtures:[{...a,model:'WRONG'}],initialScale:150})).not.toContain('stroke="#e4e9df"');
+});

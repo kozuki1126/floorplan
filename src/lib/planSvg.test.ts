@@ -2299,3 +2299,22 @@ it('SAR350 architectural plan matches two side panes and one shared shelf projec
  }
  expect(buildPlanSvg(floorplan({fixtures:[{...f,model:'SAR-ES120FU'}],zones:[]}))).not.toContain('fixture-sar350-side-glass-reference');
 });
+
+it('KZ board architectural marks two/one standalone D400 stages and one solid panel, not a mesh or shelves',()=>{
+ const a:Fixture={...fixture,id:'board-double',kind:'shelf',assetPresetId:'storeexpress-61-535-29-1-black-board-double',shapeKey:'gondola-double-board-empty-static',manufacturer:'ストア・エキスプレス',model:'61-535-29-1',width:1.226,depth:.876,height:1.2,rotation:90,phase:'new',placementMode:'floor'};
+ const b:Fixture={...a,id:'board-single',assetPresetId:'storeexpress-61-26-5-1-white-board-single',shapeKey:'gondola-single-board-empty-static',model:'61-26-5-1',width:.926,depth:.478};
+ for(const [f,n]of [[a,2],[b,1]]as const)for(const rotation of [0,90,37.125]){
+  const doc=floorplan({fixtures:[{...f,rotation}],zones:[]}),before=JSON.stringify(doc),svg=buildPlanSvg(doc);
+  expect(svg.match(/data-role="fixture-kz-board-stage-reference"/g)).toHaveLength(n);expect(svg.match(/data-role="fixture-kz-board-solid-panel-reference"/g)).toHaveLength(1);expect(svg.match(/data-role="fixture-kz-board-post-reference"/g)).toHaveLength(2);expect(JSON.stringify(doc)).toBe(before);
+  expect(buildPlanSvg(floorplan({fixtures:[{...f,model:'WRONG'}],zones:[]}))).not.toContain('fixture-kz-board-stage-reference');
+ }
+});
+
+
+it('KZ board exact black glyph contrast only, old white/invalid unchanged',()=>{
+ const a:Fixture={...fixture,id:'board-black-contrast',kind:'shelf',assetPresetId:'storeexpress-61-535-29-1-black-board-double',shapeKey:'gondola-double-board-empty-static',manufacturer:'ストア・エキスプレス',model:'61-535-29-1',width:1.226,depth:.876,height:1.2,rotation:90,phase:'new',placementMode:'floor'};
+ const b:Fixture={...a,id:'board-white-control',assetPresetId:'storeexpress-61-26-5-1-white-board-single',shapeKey:'gondola-single-board-empty-static',model:'61-26-5-1',width:.926,depth:.478};
+ const doc=floorplan({fixtures:[a],zones:[]}),before=JSON.stringify(doc),svg=buildPlanSvg(doc);expect(svg).toContain('stroke="#e4e9df"');expect(svg.match(/data-role="fixture-kz-board-stage-reference"/g)).toHaveLength(2);expect(JSON.stringify(doc)).toBe(before);
+ expect(buildPlanSvg(floorplan({fixtures:[b],zones:[]}))).not.toContain('stroke="#e4e9df"');
+ expect(buildPlanSvg(floorplan({fixtures:[{...a,model:'WRONG'}],zones:[]}))).not.toContain('stroke="#e4e9df"');
+});

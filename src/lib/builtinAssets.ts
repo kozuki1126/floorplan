@@ -42,6 +42,10 @@ import bs2096NearUrl from '../assets/builtin/maruzen-bs2096-bg950-v0.1.0-near.gl
 import bs2096FarUrl from '../assets/builtin/maruzen-bs2096-bg950-v0.1.0-far.glb?inline';
 import sar350tvcNearUrl from '../assets/builtin/panasonic-sar350tvc-open-three-shelf-glass-sides-v0.1.0-near.glb?inline';
 import sar350tvcFarUrl from '../assets/builtin/panasonic-sar350tvc-open-three-shelf-glass-sides-v0.1.0-far.glb?inline';
+import kzBoardDoubleNearUrl from '../assets/builtin/storeexpress-61-535-29-1-black-board-double-v0.1.0-near.glb?inline';
+import kzBoardDoubleFarUrl from '../assets/builtin/storeexpress-61-535-29-1-black-board-double-v0.1.0-far.glb?inline';
+import kzBoardSingleNearUrl from '../assets/builtin/storeexpress-61-26-5-1-white-board-single-v0.1.0-near.glb?inline';
+import kzBoardSingleFarUrl from '../assets/builtin/storeexpress-61-26-5-1-white-board-single-v0.1.0-far.glb?inline';
 import checkoutSmalltopNearUrl from '../assets/builtin/storeexpress-61-830-18-1-white-smalltop-open-h1100-v0.1.0-near.glb?inline';
 import checkoutSmalltopFarUrl from '../assets/builtin/storeexpress-61-830-18-1-white-smalltop-open-h1100-v0.1.0-far.glb?inline';
 import mgf18kNearUrl from '../assets/builtin/maruzen-mgf18k-bg-chimney1015-v0.1.2-near.glb?inline';
@@ -279,6 +283,10 @@ const records=Object.freeze([
   record('maruzen-bs2096-bg950','far','BS2-096（組込・BG込H950・二槽空参考）',bs2096FarUrl,'0.1.0'),
   record('panasonic-sar350tvc-open-three-shelf-glass-sides','near','SAR-350TVC（組込・前面開放3棚・側面透過参考）',sar350tvcNearUrl,'0.1.0'),
   record('panasonic-sar350tvc-open-three-shelf-glass-sides','far','SAR-350TVC（組込・前面開放3棚・側面透過参考）',sar350tvcFarUrl,'0.1.0'),
+  record('storeexpress-61-535-29-1-black-board-double','near','61-535-29-1（組込・黒両面ボード標準床板参考）',kzBoardDoubleNearUrl,'0.1.0'),
+  record('storeexpress-61-535-29-1-black-board-double','far','61-535-29-1（組込・黒両面ボード標準床板参考）',kzBoardDoubleFarUrl,'0.1.0'),
+  record('storeexpress-61-26-5-1-white-board-single','near','61-26-5-1（組込・白片面ボード標準床板参考）',kzBoardSingleNearUrl,'0.1.0'),
+  record('storeexpress-61-26-5-1-white-board-single','far','61-26-5-1（組込・白片面ボード標準床板参考）',kzBoardSingleFarUrl,'0.1.0'),
   record('storeexpress-61-830-18-1-white-smalltop-open-h1100','near','61-830-18-1（組込・白小天板付H1100静止参考）',checkoutSmalltopNearUrl,'0.1.0'),
   record('storeexpress-61-830-18-1-white-smalltop-open-h1100','far','61-830-18-1（組込・白開口・小天板軽量参考）',checkoutSmalltopFarUrl,'0.1.0'),
   record('maruzen-mgf18k-bg-chimney1015','near','MGF-18K（組込・BG煙突込H1015空槽参考）',mgf18kNearUrl,'0.1.2'),

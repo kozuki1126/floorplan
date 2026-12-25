@@ -1,0 +1,851 @@
+{
+  "id": "convenience-board-gondola-trial",
+  "title": "コンビニ・無孔板ゴンドラ単体2種原寸検証案",
+  "storeType": "convenience",
+  "footprintMm": [
+    12000,
+    10000
+  ],
+  "ceilingHeightMm": 2600,
+  "entryMm": [
+    5000,
+    10000,
+    2200
+  ],
+  "notes": [
+    "合成検証用。実店舗・実地計測ではない。",
+    "予約寸法は設計上の仮定。製品公称寸法と別。",
+    "通路目標は図上の参考値。施工、水道、電気、換気、避難、衛生、アクセシビリティ未認証。",
+    "コンビニ旧30台・5ゾーン・4動線をそのまま、元冷蔵多段仮枠 X3300/Y250/W8400×D850 の中にSAR-350TVC単体 W890×D600×H1500を9台独立配置。20mm間隔は設計仮定のみ、W8010＋160=8170、余幅230（両端115）・奥行残250。接合・側板撤去・施工・荷重・冷却・温度・作業保守離隔は未認証。元予約は実体から除いてこの試験に限る。BL008設備充足の判定ではない。",
+    "各機器 X3415+i×910（i=0..8）、Y250、回転180で正面＋Yを向く計画参考。前端Y850と対象動線Y1150の図上離隔300、動線図上1250mm。前面開放・左右透明面・空棚3、シェード巻上・LED OFF。連結やサイズ変更・温度適合・施工安全を意味しない。",
+    "旧コンビニ冷蔵多段39台版は別サンプルとして完全保持。このvariantだけ最初のゴンドラ列4組8件の旧片面ネット代替を除外し、独立ボード2台に変更。他31台（SAR9台含む）・4未配置要件・4動線・5ゾーンは維持。上段棚無しの空基台なので販売容量や元需要の充足・連結・棚互換の証明ではない。BL001/002/003/027の元要求は残す。BL004片面比較は追加試験のみ。",
+    "元ゴンドラ列の試験区画 X2800/Y2500/W1030×D3700（製品寸法ではない）。BL003黒両面1226×876×1200、90°、AABB X2877/Y3224/W876×D1226。BL004白片面926×478×1200、90°、AABB X3076/Y4550/W478×D926。2台長1226+926+100仮間隔=2252、区画残長1448・幅残154／552。100mm間隔・対象図上動線幅1800は施工・安全・保守離隔の保証ではない。",
+    "標準床板D400×2/1、FL110は黒両面独自推定／白片面資料値、無孔板、上段棚・接続部材なし。支持・荷重・連結・施工未認証。実物は独立SKU、旧ネットGLBのスケール変更・型番移行ではない。"
+  ],
+  "fixtures": [
+    {
+      "key": "stock",
+      "presetId": "okamura-63y6am-za75",
+      "nominalMm": [
+        1200.0,
+        450.0,
+        2100.0
+      ],
+      "rectMm": [
+        250,
+        250,
+        1200.0,
+        450.0
+      ],
+      "xMm": 250.0,
+      "yMm": 250.0,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "rack",
+      "presetId": "tanico-tre-pr-150",
+      "nominalMm": [
+        1500.0,
+        600.0,
+        1850.0
+      ],
+      "rectMm": [
+        1700,
+        250,
+        1500.0,
+        600.0
+      ],
+      "xMm": 1700.0,
+      "yMm": 250.0,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "g1-0a",
+      "presetId": "zap-a25706-single-mesh-925515",
+      "nominalMm": [
+        925.0,
+        515.0,
+        1200.0
+      ],
+      "rectMm": [
+        5700,
+        2500,
+        515.0,
+        925.0
+      ],
+      "xMm": 5495.0,
+      "yMm": 2705.0,
+      "rotationDeg": 90,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "g1-0b",
+      "presetId": "zap-a25706-single-mesh-925515",
+      "nominalMm": [
+        925.0,
+        515.0,
+        1200.0
+      ],
+      "rectMm": [
+        6215,
+        2500,
+        515.0,
+        925.0
+      ],
+      "xMm": 6010.0,
+      "yMm": 2705.0,
+      "rotationDeg": 270,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "g1-1a",
+      "presetId": "zap-a25706-single-mesh-925515",
+      "nominalMm": [
+        925.0,
+        515.0,
+        1200.0
+      ],
+      "rectMm": [
+        5700,
+        3425,
+        515.0,
+        925.0
+      ],
+      "xMm": 5495.0,
+      "yMm": 3630.0,
+      "rotationDeg": 90,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "g1-1b",
+      "presetId": "zap-a25706-single-mesh-925515",
+      "nominalMm": [
+        925.0,
+        515.0,
+        1200.0
+      ],
+      "rectMm": [
+        6215,
+        3425,
+        515.0,
+        925.0
+      ],
+      "xMm": 6010.0,
+      "yMm": 3630.0,
+      "rotationDeg": 270,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "g1-2a",
+      "presetId": "zap-a25706-single-mesh-925515",
+      "nominalMm": [
+        925.0,
+        515.0,
+        1200.0
+      ],
+      "rectMm": [
+        5700,
+        4350,
+        515.0,
+        925.0
+      ],
+      "xMm": 5495.0,
+      "yMm": 4555.0,
+      "rotationDeg": 90,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "g1-2b",
+      "presetId": "zap-a25706-single-mesh-925515",
+      "nominalMm": [
+        925.0,
+        515.0,
+        1200.0
+      ],
+      "rectMm": [
+        6215,
+        4350,
+        515.0,
+        925.0
+      ],
+      "xMm": 6010.0,
+      "yMm": 4555.0,
+      "rotationDeg": 270,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "g1-3a",
+      "presetId": "zap-a25706-single-mesh-925515",
+      "nominalMm": [
+        925.0,
+        515.0,
+        1200.0
+      ],
+      "rectMm": [
+        5700,
+        5275,
+        515.0,
+        925.0
+      ],
+      "xMm": 5495.0,
+      "yMm": 5480.0,
+      "rotationDeg": 90,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "g1-3b",
+      "presetId": "zap-a25706-single-mesh-925515",
+      "nominalMm": [
+        925.0,
+        515.0,
+        1200.0
+      ],
+      "rectMm": [
+        6215,
+        5275,
+        515.0,
+        925.0
+      ],
+      "xMm": 6010.0,
+      "yMm": 5480.0,
+      "rotationDeg": 270,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "g2-0a",
+      "presetId": "zap-a25706-single-mesh-925515",
+      "nominalMm": [
+        925.0,
+        515.0,
+        1200.0
+      ],
+      "rectMm": [
+        8600,
+        2500,
+        515.0,
+        925.0
+      ],
+      "xMm": 8395.0,
+      "yMm": 2705.0,
+      "rotationDeg": 90,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "g2-0b",
+      "presetId": "zap-a25706-single-mesh-925515",
+      "nominalMm": [
+        925.0,
+        515.0,
+        1200.0
+      ],
+      "rectMm": [
+        9115,
+        2500,
+        515.0,
+        925.0
+      ],
+      "xMm": 8910.0,
+      "yMm": 2705.0,
+      "rotationDeg": 270,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "g2-1a",
+      "presetId": "zap-a25706-single-mesh-925515",
+      "nominalMm": [
+        925.0,
+        515.0,
+        1200.0
+      ],
+      "rectMm": [
+        8600,
+        3425,
+        515.0,
+        925.0
+      ],
+      "xMm": 8395.0,
+      "yMm": 3630.0,
+      "rotationDeg": 90,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "g2-1b",
+      "presetId": "zap-a25706-single-mesh-925515",
+      "nominalMm": [
+        925.0,
+        515.0,
+        1200.0
+      ],
+      "rectMm": [
+        9115,
+        3425,
+        515.0,
+        925.0
+      ],
+      "xMm": 8910.0,
+      "yMm": 3630.0,
+      "rotationDeg": 270,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "g2-2a",
+      "presetId": "zap-a25706-single-mesh-925515",
+      "nominalMm": [
+        925.0,
+        515.0,
+        1200.0
+      ],
+      "rectMm": [
+        8600,
+        4350,
+        515.0,
+        925.0
+      ],
+      "xMm": 8395.0,
+      "yMm": 4555.0,
+      "rotationDeg": 90,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "g2-2b",
+      "presetId": "zap-a25706-single-mesh-925515",
+      "nominalMm": [
+        925.0,
+        515.0,
+        1200.0
+      ],
+      "rectMm": [
+        9115,
+        4350,
+        515.0,
+        925.0
+      ],
+      "xMm": 8910.0,
+      "yMm": 4555.0,
+      "rotationDeg": 270,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "g2-3a",
+      "presetId": "zap-a25706-single-mesh-925515",
+      "nominalMm": [
+        925.0,
+        515.0,
+        1200.0
+      ],
+      "rectMm": [
+        8600,
+        5275,
+        515.0,
+        925.0
+      ],
+      "xMm": 8395.0,
+      "yMm": 5480.0,
+      "rotationDeg": 90,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "g2-3b",
+      "presetId": "zap-a25706-single-mesh-925515",
+      "nominalMm": [
+        925.0,
+        515.0,
+        1200.0
+      ],
+      "rectMm": [
+        9115,
+        5275,
+        515.0,
+        925.0
+      ],
+      "xMm": 8910.0,
+      "yMm": 5480.0,
+      "rotationDeg": 270,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "island",
+      "presetId": "panasonic-sar-es120fu-open-glass",
+      "nominalMm": [
+        1170.0,
+        870.0,
+        830.0
+      ],
+      "rectMm": [
+        9700,
+        6650,
+        1170.0,
+        870.0
+      ],
+      "xMm": 9700.0,
+      "yMm": 6650.0,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "pos",
+      "presetId": "teraoka-webspeeza-sl-s",
+      "nominalMm": [
+        1700.0,
+        450.0,
+        1380.0
+      ],
+      "rectMm": [
+        300,
+        6800,
+        1700.0,
+        450.0
+      ],
+      "xMm": 300.0,
+      "yMm": 6800.0,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "basket",
+      "presetId": "storeexpress-61-778-61-2-black-net-basket-three-tier",
+      "nominalMm": [
+        320.0,
+        345.0,
+        900.0
+      ],
+      "rectMm": [
+        2400,
+        8050,
+        320.0,
+        345.0
+      ],
+      "xMm": 2400.0,
+      "yMm": 8050.0,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "cart",
+      "presetId": "yamato-pvn901ec100",
+      "nominalMm": [
+        521.0,
+        571.0,
+        951.0
+      ],
+      "rectMm": [
+        10000,
+        8600,
+        521.0,
+        571.0
+      ],
+      "xMm": 10000.0,
+      "yMm": 8600.0,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "sar350-1",
+      "presetId": "panasonic-sar350tvc-open-three-shelf-glass-sides",
+      "nominalMm": [
+        890,
+        600,
+        1500
+      ],
+      "rectMm": [
+        3415,
+        250,
+        890,
+        600
+      ],
+      "xMm": 3415,
+      "yMm": 250,
+      "rotationDeg": 180,
+      "modelState": "P0-static-open-three-shelf-independent-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "sar350-2",
+      "presetId": "panasonic-sar350tvc-open-three-shelf-glass-sides",
+      "nominalMm": [
+        890,
+        600,
+        1500
+      ],
+      "rectMm": [
+        4325,
+        250,
+        890,
+        600
+      ],
+      "xMm": 4325,
+      "yMm": 250,
+      "rotationDeg": 180,
+      "modelState": "P0-static-open-three-shelf-independent-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "sar350-3",
+      "presetId": "panasonic-sar350tvc-open-three-shelf-glass-sides",
+      "nominalMm": [
+        890,
+        600,
+        1500
+      ],
+      "rectMm": [
+        5235,
+        250,
+        890,
+        600
+      ],
+      "xMm": 5235,
+      "yMm": 250,
+      "rotationDeg": 180,
+      "modelState": "P0-static-open-three-shelf-independent-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "sar350-4",
+      "presetId": "panasonic-sar350tvc-open-three-shelf-glass-sides",
+      "nominalMm": [
+        890,
+        600,
+        1500
+      ],
+      "rectMm": [
+        6145,
+        250,
+        890,
+        600
+      ],
+      "xMm": 6145,
+      "yMm": 250,
+      "rotationDeg": 180,
+      "modelState": "P0-static-open-three-shelf-independent-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "sar350-5",
+      "presetId": "panasonic-sar350tvc-open-three-shelf-glass-sides",
+      "nominalMm": [
+        890,
+        600,
+        1500
+      ],
+      "rectMm": [
+        7055,
+        250,
+        890,
+        600
+      ],
+      "xMm": 7055,
+      "yMm": 250,
+      "rotationDeg": 180,
+      "modelState": "P0-static-open-three-shelf-independent-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "sar350-6",
+      "presetId": "panasonic-sar350tvc-open-three-shelf-glass-sides",
+      "nominalMm": [
+        890,
+        600,
+        1500
+      ],
+      "rectMm": [
+        7965,
+        250,
+        890,
+        600
+      ],
+      "xMm": 7965,
+      "yMm": 250,
+      "rotationDeg": 180,
+      "modelState": "P0-static-open-three-shelf-independent-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "sar350-7",
+      "presetId": "panasonic-sar350tvc-open-three-shelf-glass-sides",
+      "nominalMm": [
+        890,
+        600,
+        1500
+      ],
+      "rectMm": [
+        8875,
+        250,
+        890,
+        600
+      ],
+      "xMm": 8875,
+      "yMm": 250,
+      "rotationDeg": 180,
+      "modelState": "P0-static-open-three-shelf-independent-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "sar350-8",
+      "presetId": "panasonic-sar350tvc-open-three-shelf-glass-sides",
+      "nominalMm": [
+        890,
+        600,
+        1500
+      ],
+      "rectMm": [
+        9785,
+        250,
+        890,
+        600
+      ],
+      "xMm": 9785,
+      "yMm": 250,
+      "rotationDeg": 180,
+      "modelState": "P0-static-open-three-shelf-independent-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "sar350-9",
+      "presetId": "panasonic-sar350tvc-open-three-shelf-glass-sides",
+      "nominalMm": [
+        890,
+        600,
+        1500
+      ],
+      "rectMm": [
+        10695,
+        250,
+        890,
+        600
+      ],
+      "xMm": 10695,
+      "yMm": 250,
+      "rotationDeg": 180,
+      "modelState": "P0-static-open-three-shelf-independent-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "board-double",
+      "presetId": "storeexpress-61-535-29-1-black-board-double",
+      "nominalMm": [
+        1226,
+        876,
+        1200
+      ],
+      "rectMm": [
+        2877,
+        3224,
+        876,
+        1226
+      ],
+      "xMm": 2702,
+      "yMm": 3399,
+      "rotationDeg": 90,
+      "modelState": "P0-standalone-solid-board-double-empty",
+      "placement": "floor"
+    },
+    {
+      "key": "board-single",
+      "presetId": "storeexpress-61-26-5-1-white-board-single",
+      "nominalMm": [
+        926,
+        478,
+        1200
+      ],
+      "rectMm": [
+        3076,
+        4550,
+        478,
+        926
+      ],
+      "xMm": 2852,
+      "yMm": 4774,
+      "rotationDeg": 90,
+      "modelState": "P0-standalone-solid-board-single-empty",
+      "placement": "floor"
+    }
+  ],
+  "gaps": [
+    {
+      "key": "cash",
+      "label": "レジカウンター",
+      "priority": "P0",
+      "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+      "sizeBasis": "設計仮予約寸法（製品寸法ではない）",
+      "placementState": "unplaced",
+      "backlogIds": [
+        "BL-005",
+        "BL-006"
+      ],
+      "requiredRectMm": [
+        300,
+        7750,
+        1700,
+        650
+      ]
+    },
+    {
+      "key": "freezer",
+      "label": "リーチイン冷凍",
+      "priority": "P1",
+      "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+      "sizeBasis": "設計仮予約寸法（製品寸法ではない）",
+      "placementState": "unplaced",
+      "backlogIds": [
+        "BL-040"
+      ],
+      "requiredRectMm": [
+        10900,
+        2550,
+        850,
+        3400
+      ]
+    },
+    {
+      "key": "gondola",
+      "label": "両面ゴンドラ・連結部材（既存片面組合せは代替参考）",
+      "priority": "P0",
+      "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+      "sizeBasis": "設計仮予約寸法（製品寸法ではない）",
+      "placementState": "unplaced",
+      "backlogIds": [
+        "BL-001",
+        "BL-002",
+        "BL-003",
+        "BL-027"
+      ]
+    },
+    {
+      "key": "warmer",
+      "label": "カウンターフーズ",
+      "priority": "P0",
+      "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+      "sizeBasis": "設計仮予約寸法（製品寸法ではない）",
+      "placementState": "unplaced",
+      "backlogIds": [
+        "BL-023"
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "key": "route1",
+      "label": "設計動線1",
+      "rectMm": [
+        3300,
+        1150,
+        8500,
+        1250
+      ],
+      "designMinMm": 1250,
+      "source": "設計仮定、対象区間のみ"
+    },
+    {
+      "key": "route2",
+      "label": "設計動線2",
+      "rectMm": [
+        3850,
+        2450,
+        1800,
+        3750
+      ],
+      "designMinMm": 1800,
+      "source": "設計仮定、対象区間のみ"
+    },
+    {
+      "key": "route3",
+      "label": "設計動線3",
+      "rectMm": [
+        6750,
+        2450,
+        1800,
+        3750
+      ],
+      "designMinMm": 1800,
+      "source": "設計仮定、対象区間のみ"
+    },
+    {
+      "key": "route4",
+      "label": "設計動線4",
+      "rectMm": [
+        2200,
+        6250,
+        7200,
+        1200
+      ],
+      "designMinMm": 1200,
+      "source": "設計仮定、対象区間のみ"
+    }
+  ],
+  "zones": [
+    {
+      "key": "z1",
+      "kind": "storage",
+      "rectMm": [
+        0,
+        0,
+        3000,
+        2100
+      ]
+    },
+    {
+      "key": "z2",
+      "kind": "dairy",
+      "rectMm": [
+        3300,
+        0,
+        8700,
+        1500
+      ]
+    },
+    {
+      "key": "z3",
+      "kind": "sales",
+      "rectMm": [
+        1800,
+        2100,
+        10000,
+        4300
+      ]
+    },
+    {
+      "key": "z4",
+      "kind": "checkout",
+      "rectMm": [
+        0,
+        6500,
+        2200,
+        2000
+      ]
+    },
+    {
+      "key": "z5",
+      "kind": "entrance",
+      "rectMm": [
+        4800,
+        8800,
+        2600,
+        1200
+      ]
+    }
+  ]
+}
