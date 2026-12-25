@@ -1,0 +1,57 @@
+{
+  "base": "atomic-adopted-metrics-estimate-current",
+  "paths": [
+    {
+      "path": "src/components/Editor2D.tsx",
+      "pre": "7f6c3b1115e51931020867f2dba5496b93f66533",
+      "post": "6ebc27a67712917fe755846ddef01df5c2065d18",
+      "newline": "CRLF",
+      "replacements": [
+        {
+          "old": "import { Crosshair, Grid3X3, Magnet, ZoomIn, ZoomOut } from 'lucide-react';",
+          "new": "import { Crosshair, Grid3X3, Magnet, Scan, ZoomIn, ZoomOut } from 'lucide-react';"
+        },
+        {
+          "old": "        {overlapSource && <button type=\"button\" ref={overlapButtonRef}",
+          "new": "        {focusSource && <button type=\"button\" className=\"icon-tool fixture-focus-tool\" data-role=\"fixture-focus-tool\"\n          aria-label=\"選択什器を拡大\" aria-keyshortcuts=\"F\" title=\"選択什器の外形を画面中央に表示（F、図面の変更なし）\"\n          onClick={focusSelectedFixture}><Scan size={15} aria-hidden=\"true\" /></button>}\n        {overlapSource && <button type=\"button\" ref={overlapButtonRef}"
+        },
+        {
+          "old": "title=\"選択什器を拡大（F）・図面上で重なる別の什器を選択（図面の変更なし）\"",
+          "new": "title=\"図面上で重なる別の什器を選択（図面の変更なし）\""
+        },
+        {
+          "old": "        {focusSource && <button type=\"button\" className=\"icon-tool fixture-overlap-tool\" style={{width:'100%',minHeight:44}}\n          aria-label=\"選択什器を拡大\" aria-keyshortcuts=\"F\" title=\"選択什器の外形を画面中央に表示（F、図面の変更なし）\"\n          onClick={focusSelectedFixture}>選択什器を拡大 (F)</button>}\n",
+          "new": ""
+        }
+      ]
+    },
+    {
+      "path": "src/styles.css",
+      "pre": "3f74ae0986aebc11a8752a30efb51b214838044a",
+      "post": "e4b4b9928dcf1253f874637101c200143c01bac9",
+      "newline": "CRLF",
+      "replacements": [
+        {
+          "old": "  .mobile-footprint-tools-group[data-expanded=\"false\"] { display: none; }\n}",
+          "new": "  .mobile-footprint-tools-group[data-expanded=\"false\"] { display: none; }\n  /* A direct selected-fixture focus target stays 44px on phones. Pack only\n   * the horizontal selected row; preserve vertical spacing/viewport safe area\n   * and the exact unselected or active authoring toolbar. */\n  .editor2d-tools:has(> .fixture-focus-tool) {\n    column-gap: 2px;\n    padding-inline: 1px;\n  }\n  .editor2d-tools:has(> .fixture-focus-tool) > .fixture-overlap-tool {\n    width: 44px;\n    padding-inline: 0;\n  }\n}"
+        }
+      ]
+    },
+    {
+      "path": "src/components/Editor2D.test.tsx",
+      "pre": "5c3d3ee70f18d29da7db11fae20028a423a5f10e",
+      "post": "70016aa124224d043213cdda781ccaafa5e38f2c",
+      "newline": "LF",
+      "replacements": [
+        {
+          "old": "  it('exposes only a secondary focus action for a valid single visible selection, including read-only',()=>{",
+          "new": "  it('exposes exactly one direct toolbar focus action for a valid single visible selection, including read-only',()=>{"
+        },
+        {
+          "old": "    expect(renderEditor(false,opts)).toContain('aria-label=\"選択什器を拡大\"');\n    expect(renderEditor(false,opts)).toContain('aria-keyshortcuts=\"B O H Enter Escape Backspace + - 0 N P F\"');\n    expect(renderEditor(true,opts)).toContain('aria-label=\"選択什器を拡大\"');",
+          "new": "    for(const readOnly of [false,true]){\n      const html=renderEditor(readOnly,opts);\n      expect(html.match(/aria-label=\"選択什器を拡大\"/g)).toHaveLength(1);\n      expect(html.match(/data-role=\"fixture-focus-tool\"/g)).toHaveLength(1);\n      const toolbar=html.indexOf('class=\"editor2d-tools\"');\n      const direct=html.indexOf('data-role=\"fixture-focus-tool\"');\n      const overlapPanel=html.indexOf('class=\"fixture-overlap-panel\"');\n      expect(toolbar).toBeGreaterThan(-1);expect(direct).toBeGreaterThan(toolbar);expect(overlapPanel).toBeGreaterThan(direct);\n      expect(html.slice(direct,overlapPanel)).toContain('aria-keyshortcuts=\"F\"');\n      expect(html).toContain('aria-keyshortcuts=\"B O H Enter Escape Backspace + - 0 N P F\"');\n      expect(html.slice(overlapPanel)).not.toContain('aria-label=\"選択什器を拡大\"');\n    }"
+        }
+      ]
+    }
+  ]
+}
