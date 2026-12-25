@@ -1,25 +1,8 @@
-import type { Level, TenantEvidenceV1 } from '../types';
+import type { Level, TenantEvidenceV1, TenantFrontageRectMm, TenantFrontageElementV1, TenantFrontageLayoutV1 } from '../types';
 import type { TenantFrontageFrame, TenantFrontageFrameIssue } from './tenantFrontageFrame';
 import { deriveTenantFrontageFrame, isWithinTenantFrontageStation, tenantFrontageViewStation, unprojectTenantFrontagePlan } from './tenantFrontageFrame';
 
-export interface TenantFrontageRectMm {
- startStationMm:number;endStationMm:number;bottomFlMm:number;topFlMm:number;
-}
-type ElementBase={id:string;evidence:TenantEvidenceV1};
-export type TenantFrontageElementV1 =
- | (ElementBase & {kind:'panel';panelKind:'glass'|'opaque';rect:TenantFrontageRectMm})
- | (ElementBase & {kind:'entrance';rect:TenantFrontageRectMm})
- | (ElementBase & {kind:'sign';rect:TenantFrontageRectMm})
- | (ElementBase & {kind:'security-shutter';pose:'closed-reference';entranceId:string;rect:TenantFrontageRectMm})
- | (ElementBase & {kind:'unknown';rect:TenantFrontageRectMm|null});
-/** Transient conceptual master. Not yet a persisted StoreProject field or approved facade. */
-export interface TenantFrontageLayoutV1 {
- schemaVersion:1;coordinateUnit:'mm';id:string;tenantId:string;levelId:string;edgeId:string;
- /** Authored concept height; null means missing, never unlimited. */
- heightMm:number|null;
- evidence:TenantEvidenceV1;
- elements:TenantFrontageElementV1[];
-}
+export type { TenantFrontageRectMm, TenantFrontageElementV1, TenantFrontageLayoutV1 } from '../types';
 export type TenantFrontageLayoutIssue =
  | 'invalid-layout'|'identity-mismatch'|'frontage-frame-hold'|'invalid-height'|'invalid-element'
  | 'duplicate-id'|'outside-station'|'outside-height'|'partition-overlap'|'sign-overlap'

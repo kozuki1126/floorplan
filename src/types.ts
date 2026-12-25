@@ -684,6 +684,25 @@ export interface TenantContextV1 {
   utilityHandoffs: TenantUtilityHandoffV1[];
 }
 
+export interface TenantFrontageRectMm {
+ startStationMm:number;endStationMm:number;bottomFlMm:number;topFlMm:number;
+}
+type TenantFrontageElementBaseV1={id:string;evidence:TenantEvidenceV1};
+export type TenantFrontageElementV1 =
+ | (TenantFrontageElementBaseV1 & {kind:'panel';panelKind:'glass'|'opaque';rect:TenantFrontageRectMm})
+ | (TenantFrontageElementBaseV1 & {kind:'entrance';rect:TenantFrontageRectMm})
+ | (TenantFrontageElementBaseV1 & {kind:'sign';rect:TenantFrontageRectMm})
+ | (TenantFrontageElementBaseV1 & {kind:'security-shutter';pose:'closed-reference';entranceId:string;rect:TenantFrontageRectMm})
+ | (TenantFrontageElementBaseV1 & {kind:'unknown';rect:TenantFrontageRectMm|null});
+/** Authored conceptual master. Not an approved facade, lease or construction design. */
+export interface TenantFrontageLayoutV1 {
+ schemaVersion:1;coordinateUnit:'mm';id:string;tenantId:string;levelId:string;edgeId:string;
+ /** Authored concept height; null means missing, never unlimited. */
+ heightMm:number|null;
+ evidence:TenantEvidenceV1;
+ elements:TenantFrontageElementV1[];
+}
+
 export interface StoreProject {
   id: string;
   name: string;
@@ -705,6 +724,8 @@ export interface StoreProject {
   facade?: FacadeSpecification;
   /** Optional commercial lease context; absent means legacy standalone. */
   tenantContext?: TenantContextV1;
+  /** Authored conceptual frontage rows; inspect against current context before any use. */
+  tenantFrontageLayouts?: TenantFrontageLayoutV1[];
   /** 想定来店客数 /日 */
   expectedCustomers: number;
   staffCount: number;
