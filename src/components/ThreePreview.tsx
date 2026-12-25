@@ -13,7 +13,7 @@ import { ZONE_KINDS } from '../data/templates';
 import { FIXTURE_KINDS, isTableOnlyFixture } from '../data/fixtures';
 import { resolveAssetRenderProfile } from '../data/fixtureAssets';
 import { OBSTACLE_KINDS } from '../data/obstacles';
-import { pointInPolygon, shellPolygon, snapValue, zoneArea, zoneCentroid, zonePolygon } from '../lib/geometry';
+import { pointInPolygon, projectFootprintRegions, shellPolygon, snapValue, zoneArea, zoneCentroid, zonePolygon } from '../lib/geometry';
 import { normalizeProjectFootprintV4, resolveFootprintSetV4 } from '../lib/projectFootprintV4';
 import { RTS90_PRESET_ID, HRF120_PRESET_ID, isStrictRefrigerationReference, strictRefrigerationNominal, fixturePlacementBaseElevation, fixturePlacementMode, mshcRampNominal, isVedboWhiteReference, vedboWhiteNominal, isFosSingleReference, fosSingleNominal, isFrbc121ebClosedReference, frbc121ebClosedNominal, isTre3s120BgReference, tre3s120BgNominal, isBw126BgReference, bw126BgNominal, isFt90ClosedReference, ft90ClosedNominal, isH80OpenDrawerReference, h80OpenDrawerNominal, isEpdClosedReference, epdClosedNominal, isAgvG390xReference, agvG390xNominal, SSC05MSD_PRESET_ID, isSsc05msdReference, ssc05msdNominal, hasValidSsc05msdSupport, CIMBALI_M26_PRESET_ID, isCimbaliM26Reference, cimbaliM26Nominal, hasValidCimbaliM26Support, MOD2_PRESET_ID, isMod2Reference, mod2Nominal, hasGroundedMod2Reference, MIH02C_PRESET_ID, isMih02cReference, mih02cNominal, hasGroundedMih02cReference, CL513_PRESET_ID, isCl513ClosedReference, cl513ClosedNominal, isZapA25706Reference, zapA25706Nominal, isKzDoubleReference, isKzPresetId, kzDoubleNominal, KZ1200_PRESET_ID, KZ1650_PRESET_ID, isOkamura6hSingleReference, okamura6hSingleNominal, isBsm126rBgReference, bsm126rBgNominal, isMgtxNominalReference, mgtxNominal, isDaikinClosedReference, daikinClosedNominal, hasValidDaikinWallReference, BKW62K_PRESET_ID, isBkw62kOpenReference, bkw62kOpenNominal, hasValidBkw62kWallReference, GK2509S3_PRESET_ID, isGk2509s3Reference, gk2509s3Nominal, hasValidGk2509s3WallReference, JTSB116LH_PRESET_ID, isJtsb116lhReference, jtsb116lhNominal, hasValidJtsb116lhWallReference, YH650_PRESET_ID, isYh650Reference, yh650Nominal, hasValidYh650WallReference, isMehxClosedReference, mehxClosedNominal, isSarOpenGlassReference, sarOpenGlassNominal, isRftColdFreezerReference, rftColdFreezerNominal, isVisualOnlyQt300, qt300Nominal, hasValidQt300Support, isVisualOnlySsu1, ssu1Nominal, hasValidSsu1Support, isVisualOnlyQt30h, qt30hNominal, hasValidQt30hSupport, BILLY_PRESET_ID, isBillyAnchoringReference, isBillyKnownFamily, billyNominal, KALLAX_UPRIGHT_PRESET_ID, isKallaxUprightReference, kallaxUprightNominal, WIRE_WAGON_PRESET_ID, isWireWagonReference, wireWagonNominal, JCMC310_PRESET_ID, isJcmc310ClosedReference, jcmc310ClosedNominal, BASKET_STAND_PRESET_ID, isBasketStandReference, basketStandNominal, hasGroundedGeometricSupport, hasValidWallFixtureHost, hasValidCeilingPanelHost, BYFP_VISIBLE_PRESET_ID, isByfpVisibleReference, byfpVisibleNominal, XFX_LIGHT_PRESET_ID, isVisualOnlyXfxLight, xfxLightNominal, hasValidDirectCeilingReferenceHost, unconfirmedDirectCeilingReferenceIds } from '../lib/fixturePlacement';
 import { createGltfCompatibleMaterial, exportDrawableDataTexture } from '../lib/gltfMaterialCompatibility';
@@ -3191,6 +3191,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
   const focusViewSelectionRef=useRef(selection);
   focusViewSelectionRef.current=selection;
   const [focusViewReason,setFocusViewReason]=useState('');
+  const [interiorFocusHeld,setInteriorFocusHeld]=useState(false);
   const [focusNearPending,setFocusNearPending]=useState(false);
   const [focusNearStatus,setFocusNearStatus]=useState<'far'|'loading'|'near'|'fallback'>('far');
   const helperRootRef = useRef<THREE.Group | null>(null);
@@ -6174,9 +6175,9 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
   useEffect(()=>{
     const canvas=rendererRef.current?.domElement;
     if(canvas&&canvas.dataset.selectionFitFixtureId&&canvas.dataset.selectionFitFixtureId!==focusableFixture?.id){
-      delete canvas.dataset.selectionFitFixtureId;delete canvas.dataset.selectionFitContainsBounds;delete canvas.dataset.selectionFitDirection;
+      delete canvas.dataset.selectionFitFixtureId;delete canvas.dataset.selectionFitContainsBounds;delete canvas.dataset.selectionFitDirection;delete canvas.dataset.selectionFocusVisibility;delete canvas.dataset.selectionFocusTested;delete canvas.dataset.selectionFocusClearRays;delete canvas.dataset.selectionFocusBaselineClearRays;delete canvas.dataset.selectionFocusBaselineInterior;delete canvas.dataset.selectionFocusMs;delete canvas.dataset.selectionFocusEye;
     }
-    focusNearRef.current?.clear();setFocusViewReason('');
+    focusNearRef.current?.clear();setFocusViewReason('');setInteriorFocusHeld(false);
   },[focusableFixture?.id]);
   const focusSelectedFixture=(front=false)=>{
     focusNearRef.current?.clear();
@@ -6184,11 +6185,38 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
     if(!camera||!controls||!focusableFixture)return;
     const bounds=measuredFixtureFocusBounds(focusableFixture,project,levels,fixtures,ceilings);
     if(!bounds)return;
-    const fit=fitCameraForBounds(camera,activeProject,front?'front':cameraPreset,bounds,undefined,front?fixtureFrontFocusDirection(focusableFixture.rotation):undefined);
-    controls.target.copy(fit.target);controls.maxDistance=fit.maxDistance;controls.update();
-    cameraUserAdjustedRef.current=true;
     const canvas=rendererRef.current?.domElement;
-    if(canvas){canvas.dataset.selectionFitFixtureId=focusableFixture.id;canvas.dataset.selectionFitDirection=front?'authored-front':'global-preset';canvas.dataset.selectionFitContainsBounds=String(inspectCameraBoundsFraming(camera,bounds).safeContainsBounds);}
+    let fit:CameraBoundsFit;
+    let direction=front?'authored-front':'global-preset';
+    let interiorCamera:THREE.PerspectiveCamera|null=null;
+    // Explicit front, top, orthographic and manually selected facade cutaways retain
+    // their existing semantics. Only ordinary perspective focus may choose another eye point.
+    if(!front&&camera instanceof THREE.PerspectiveCamera&&cameraPreset!=='top'&&!frontWallCutaway&&modelRootRef.current){
+      const started=performance.now();
+      const choice=chooseInteriorFixtureFocus(camera,activeProject,cameraPreset,bounds,focusableFixture,levels,fixtures,ceilings,walls,obstacles,modelRootRef.current);
+      if(canvas){
+        canvas.dataset.selectionFocusMs=(performance.now()-started).toFixed(1);
+        canvas.dataset.selectionFocusVisibility=choice.status;
+        canvas.dataset.selectionFocusTested=String(choice.tested);
+        canvas.dataset.selectionFocusClearRays=String(choice.clearRays);
+        canvas.dataset.selectionFocusBaselineClearRays=String(choice.baselineClearRays);
+        canvas.dataset.selectionFocusBaselineInterior=String(choice.baselineInterior);
+      }
+      if(!choice.camera||!choice.fit){if(canvas){delete canvas.dataset.selectionFitFixtureId;delete canvas.dataset.selectionFitContainsBounds;delete canvas.dataset.selectionFitDirection;delete canvas.dataset.selectionFocusEye;}setInteriorFocusHeld(true);return;}
+      interiorCamera=choice.camera;fit=choice.fit;direction=choice.status==='interior-alternate'?'interior-alternate':'global-preset';
+    }else{
+      if(canvas){delete canvas.dataset.selectionFocusVisibility;delete canvas.dataset.selectionFocusTested;delete canvas.dataset.selectionFocusClearRays;delete canvas.dataset.selectionFocusBaselineClearRays;delete canvas.dataset.selectionFocusBaselineInterior;delete canvas.dataset.selectionFocusMs;}
+      fit=fitCameraForBounds(camera,activeProject,front?'front':cameraPreset,bounds,undefined,front?fixtureFrontFocusDirection(focusableFixture.rotation):undefined);
+    }
+    setInteriorFocusHeld(false);
+    if(interiorCamera&&camera instanceof THREE.PerspectiveCamera){
+      // Flush residual orbit inertia before committing the tested candidate pose.
+      const damping=controls.enableDamping;controls.enableDamping=false;
+      try{controls.update();camera.copy(interiorCamera);controls.target.copy(fit.target);controls.maxDistance=fit.maxDistance;controls.update();}
+      finally{controls.enableDamping=damping;}
+    }else{controls.target.copy(fit.target);controls.maxDistance=fit.maxDistance;controls.update();}
+    cameraUserAdjustedRef.current=true;
+    if(canvas){canvas.dataset.selectionFitFixtureId=focusableFixture.id;canvas.dataset.selectionFitDirection=direction;canvas.dataset.selectionFitContainsBounds=String(inspectCameraBoundsFraming(camera,bounds).safeContainsBounds);canvas.dataset.selectionFocusEye=camera.position.toArray().map(v=>v.toFixed(4)).join(',');}
     recordLiveCameraFraming(camera,collectRenderableBounds(modelRootRef.current,activeProject),'selected-fixture-fit',true);
     if(canvas)publishLiveCameraFraming(canvas,camera);
     invalidateRef.current();
@@ -6749,7 +6777,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
         <button className={cameraPreset === 'front' ? 'icon-tool active' : 'icon-tool'} type="button" aria-label="正面表示" aria-pressed={cameraPreset === 'front'} title="正面（自動カットアウェイ）" onClick={() => setPreset('front')}><View size={15} /></button>
         {interactionMode==='viewing'&&cameraPreset!=='walk'&&<>{(['front','right','left','front-right'] as const).map(side=>{const label=side==='front'?'正面':side==='right'?'右側':side==='left'?'左側':'正面・右側';const active=frontWallCutaway===side;return <button key={side} type="button" className={active?'icon-tool active':'icon-tool'} aria-label={`${label}壁のみ一時非表示`} aria-pressed={active} title={`${label}外壁のみ一時非表示（閲覧専用・図面やGLBは変更しません）`} data-front-wall-cutaway={side==='front'?(active?'active':'inactive'):undefined} data-side-wall-cutaway={side!=='front'?`${side}:${active?'active':'inactive'}`:undefined} onClick={()=>setFrontWallCutaway(value=>value===side?null:side)}><EyeOff size={15}/>{side!=='front'&&<span aria-hidden="true">{side==='right'?'右':side==='left'?'左':'角'}</span>}</button>;})}</>}
         </div>
-        {interactionMode==='viewing'&&cameraPreset!=='walk'&&<button type="button" className="icon-tool" aria-label="選択什器にフォーカス" title="選択した什器の実寸範囲にカメラを合わせる（全景保持を解除して使用）" disabled={!focusableFixture} onClick={()=>focusSelectedFixture()}><View size={15}/><span aria-hidden="true">選</span></button>}
+        {interactionMode==='viewing'&&cameraPreset!=='walk'&&<button type="button" className="icon-tool" aria-label="選択什器にフォーカス" title={interiorFocusHeld?'遮蔽のない室内視点が見つかりません。必要に応じて壁の一時非表示・手動回転を使用してください。':'選択した什器の実寸範囲にカメラを合わせる（全景保持を解除して使用）'} disabled={!focusableFixture} onClick={()=>focusSelectedFixture()}><View size={15}/><span aria-hidden="true">{interiorFocusHeld?'遮':'選'}</span></button>}
 
         <div id={`${mobileToolsId}-focus`} className="three-tools-secondary">
         {interactionMode==='viewing'&&cameraPreset!=='walk'&&<button type="button" className="icon-tool" aria-label="選択什器の正面にフォーカス" title="選択什器の配置向きの正面を拡大（閲覧専用。遮蔽物は非表示にしません）" disabled={!focusableFixture} onClick={()=>focusSelectedFixture(true)}><View size={15}/><span aria-hidden="true">前</span></button>}
@@ -17394,7 +17422,7 @@ function publishLiveCameraFraming(canvas: HTMLCanvasElement, camera: THREE.Persp
   canvas.dataset.cameraFrameHorizontalMarginNdc = record.audit.horizontalMarginNdc.toFixed(4);
   canvas.dataset.cameraFrameVerticalMarginNdc = record.audit.verticalMarginNdc.toFixed(4);
   canvas.dataset.cameraFrameReason = record.reason;
-  if(record.reason!=='selected-fixture-fit'){delete canvas.dataset.selectionFitFixtureId;delete canvas.dataset.selectionFitContainsBounds;delete canvas.dataset.selectionFitDirection;}
+  if(record.reason!=='selected-fixture-fit'){delete canvas.dataset.selectionFitFixtureId;delete canvas.dataset.selectionFitContainsBounds;delete canvas.dataset.selectionFitDirection;delete canvas.dataset.selectionFocusVisibility;delete canvas.dataset.selectionFocusTested;delete canvas.dataset.selectionFocusClearRays;delete canvas.dataset.selectionFocusBaselineClearRays;delete canvas.dataset.selectionFocusBaselineInterior;delete canvas.dataset.selectionFocusMs;delete canvas.dataset.selectionFocusEye;}
   canvas.dataset.cameraUserAdjusted = String(record.userAdjusted);
 }
 
@@ -17472,6 +17500,117 @@ export function fitCameraForBounds(
   camera.updateProjectionMatrix();
   camera.updateMatrixWorld(true);
   return { target, maxDistance: limits.maxDistance };
+}
+
+/** Selection-only perspective camera decision. No scene visibility/material/geometry mutation,
+ * no projection widening, no fit relaxation. Visibility is a nine-ray conservative visual
+ * sample against the authored envelope, never a clearance, accessibility or safety certificate. */
+export type InteriorFixtureFocusChoice=Readonly<{
+  camera:THREE.PerspectiveCamera|null;fit:CameraBoundsFit|null;
+  status:'baseline-interior'|'interior-alternate'|'held-occluded';
+  tested:number;clearRays:number;baselineClearRays:number;baselineInterior:boolean;
+}>;
+export function chooseInteriorFixtureFocus(
+  camera:THREE.PerspectiveCamera,project:StoreProject,preset:CameraPreset,bounds:THREE.Box3,fixture:Fixture,
+  levels:Level[],fixtures:Fixture[],ceilings:Ceiling[],walls:Wall[],obstacles:Obstacle[],root:THREE.Object3D,
+):InteriorFixtureFocusChoice{
+  const floor=levelWorldY(levels,fixture.levelId),height=levelHeight(levels,fixture.levelId,project.ceilingHeight);
+  const regions=projectFootprintRegions(project,fixture.levelId);
+  const clearance=.12;
+  const contains=(p:THREE.Vector3)=>regions.some(r=>{
+    const xy={x:p.x+project.frontage/2,y:p.z+project.depth/2};
+    return pointInPolygon(xy,r.outer,0)&&r.holes.every(h=>!pointInPolygon(xy,h,0));
+  });
+  const toLocal=(f:Fixture)=>{
+    const h=f.height??FIXTURE_KINDS[f.kind].height;
+    const y=levelWorldY(levels,f.levelId,fixturePlacementBaseElevation(f,fixtures,height,ceilings));
+    const m=new THREE.Matrix4().compose(new THREE.Vector3(toSceneX(f.x+f.width/2,project),y,toSceneZ(f.y+f.depth/2,project)),new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),-f.rotation*Math.PI/180),new THREE.Vector3(1,1,1));
+    return {matrix:m,inverse:m.clone().invert(),box:new THREE.Box3(new THREE.Vector3(-f.width/2,0,-f.depth/2),new THREE.Vector3(f.width/2,h,f.depth/2)),h};
+  };
+  const target=toLocal(fixture);
+  const fixtureVolumes=fixtures.filter(f=>f.levelId===fixture.levelId&&f.phase!=='demolish'&&[f.x,f.y,f.width,f.depth,f.rotation,f.height??FIXTURE_KINDS[f.kind].height].every(Number.isFinite)).map(toLocal);
+  const nearWalls=walls.filter(w=>w.levelId===fixture.levelId&&w.phase!=='demolish');
+  const nearObstacles=obstacles.filter(o=>o.levelId===fixture.levelId&&o.kind!=='blocked');
+  const inside=(p:THREE.Vector3)=>{
+    if(![p.x,p.y,p.z,height,floor].every(Number.isFinite)||p.y<floor+clearance||p.y>floor+height-clearance)return false;
+    if(![[0,0],[-clearance,0],[clearance,0],[0,-clearance],[0,clearance]].every(([x,z])=>contains(p.clone().add(new THREE.Vector3(x,0,z)))))return false;
+    if(fixtureVolumes.some(f=>f.box.clone().expandByScalar(.08).containsPoint(p.clone().applyMatrix4(f.inverse))))return false;
+    const px=p.x+project.frontage/2,pz=p.z+project.depth/2;
+    if(nearWalls.some(w=>{
+      if(p.y<floor+w.baseOffset-.08||p.y>floor+w.baseOffset+w.height+.08)return false;
+      const dx=w.end.x-w.start.x,dz=w.end.y-w.start.y,den=dx*dx+dz*dz;
+      const t=den?THREE.MathUtils.clamp(((px-w.start.x)*dx+(pz-w.start.y)*dz)/den,0,1):0;
+      return Math.hypot(px-w.start.x-t*dx,pz-w.start.y-t*dz)<w.thickness/2+.08;
+    }))return false;
+    if(nearObstacles.some(o=>px>=o.x-.08&&px<=o.x+o.width+.08&&pz>=o.y-.08&&pz<=o.y+o.depth+.08))return false;
+    return true;
+  };
+  // Include physical shell meshes even if the existing directional cutaway has faded them.
+  // Never toggle wall visibility or material opacity to make an alternate pass.
+  const meshes:THREE.Mesh[]=[];
+  root.updateWorldMatrix(true,true);
+  root.traverse(o=>{
+    if(!(o instanceof THREE.Mesh)||o.userData.fastFixtureOutline||o.userData.fastFixtureFrontIndicator||o.userData.shadowOnly||o.userData.exportExcluded||o.name.startsWith('Fixture_ContactShadow'))return;
+    let physicalShell=false,skip=false;
+    for(let p:THREE.Object3D|null=o;p;p=p.parent){
+      if(p.userData.exportExcluded||p.userData.shadowOnly||p.userData.selectableId===fixture.id&&p.userData.selectableType==='fixture'){skip=true;break;}
+      if(p.userData.shellCutaway||p.userData.frontFacadeCutaway||p.userData.sideFacadeCutaway||p.userData.ceilingCutaway)physicalShell=true;
+      if(p===root)break;
+    }
+    if(skip||(!physicalShell&&!objectAndAncestorsVisible(o,root)))return;
+    const materials=Array.isArray(o.material)?o.material:[o.material];
+    if(!materials.some(m=>m.visible&&m.colorWrite&&Number(m.userData.cutawayBaseOpacity??m.opacity)>=.75))return;
+    meshes.push(o);
+  });
+  // Bound the exceptional operator operation, not a per-frame scan. A huge scene with
+  // no confidence in the bounded sample holds the prior view instead of claiming visibility.
+  const countCap=1800;
+  const sample=(candidate:THREE.PerspectiveCamera)=>{
+    const eyeInside=inside(candidate.position);
+    if(!eyeInside||meshes.length>countCap||!inspectCameraBoundsFraming(candidate,bounds).safeContainsBounds)
+      return {interior:eyeInside,clear:0};
+    const c=candidate.position,localEye=c.clone().applyMatrix4(target.inverse);
+    let clear=0;
+    for(const fx of [-.3,0,.3])for(const fy of [.2,.5,.8]){
+      const local=new THREE.Vector3(fixture.width*fx,target.h*fy,0);
+      const direction=local.clone().sub(localEye).normalize();
+      const first=new THREE.Ray(localEye,direction).intersectBox(target.box,new THREE.Vector3());
+      if(!first)continue;
+      const far=first.distanceTo(localEye)-.012;
+      if(far<=candidate.near)continue;
+      const firstWorld=first.clone().applyMatrix4(target.matrix);
+      // Sampling the line in footprint also guards holes/disconnected wings.
+      if(![.15,.3,.45,.6,.75,.9].every(t=>contains(c.clone().lerp(firstWorld,t))))continue;
+      const ray=new THREE.Raycaster(c,firstWorld.clone().sub(c).normalize(),candidate.near,far);
+      const blocked=ray.intersectObjects(meshes,false).some(hit=>{
+        const o=hit.object;
+        if(o instanceof THREE.InstancedMesh&&o.userData.fastFixtureBatch){
+          const id=o.userData.fixtureIds?.[hit.instanceId??-1];
+          if(id===fixture.id||o.userData.hiddenFixtureIds?.includes(id))return false;
+        }
+        const mat=(o as THREE.Mesh).material;
+        const m=Array.isArray(mat)?mat[hit.face?.materialIndex??0]:mat;
+        return m?.visible&&m.colorWrite&&Number(m.userData.cutawayBaseOpacity??m.opacity)>=.75;
+      });
+      if(!blocked)clear++;
+    }
+    return {interior:true,clear};
+  };
+  const baseline=camera.clone(),baseFit=fitCameraForBounds(baseline,project,preset,bounds);
+  const baseAudit=sample(baseline);
+  let tested=1,best=baseAudit.clear;
+  if(baseAudit.interior&&baseAudit.clear===9)return {camera:baseline,fit:baseFit,status:'baseline-interior',tested,clearRays:9,baselineClearRays:9,baselineInterior:true};
+  const front=fixtureFrontFocusDirection(fixture.rotation);front.y=0;front.normalize();
+  // Favor the selected authored front, then small azimuth changes. A shallow eye
+  // prevents the ordinary high isometric eye from leaving a low-ceiling room.
+  for(const pitch of [.16,.28])for(const degrees of [0,-25,25,-50,50]){
+    const direction=front.clone().applyAxisAngle(new THREE.Vector3(0,1,0),THREE.MathUtils.degToRad(degrees));direction.y=pitch;direction.normalize();
+    const candidate=camera.clone(),fit=fitCameraForBounds(candidate,project,preset,bounds,undefined,direction);
+    tested++;
+    const audit=sample(candidate);best=Math.max(best,audit.clear);
+    if(audit.interior&&audit.clear===9)return {camera:candidate,fit,status:'interior-alternate',tested,clearRays:9,baselineClearRays:baseAudit.clear,baselineInterior:baseAudit.interior};
+  }
+  return {camera:null,fit:null,status:'held-occluded',tested,clearRays:best,baselineClearRays:baseAudit.clear,baselineInterior:baseAudit.interior};
 }
 
 export function createProjectionCameraForBounds(

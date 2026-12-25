@@ -127,6 +127,7 @@ import {
   inspectCameraBoundsFraming,
   captureOverviewCameraPose,
   measuredFixtureFocusBounds,
+  chooseInteriorFixtureFocus,
   enforceOverviewCameraPose,
   inspectImportedAssetRenderability,
   lineRaycastThreshold,
@@ -10633,5 +10634,42 @@ describe('strict P0 RTS90/HRF120 refrigeration exact native',()=>{
    }
    disposeTree(model);disposeTree(source);
   }
+ });
+});
+
+describe('bounded interior focus visual ray choice',()=>{
+ const project={...createDefaultProject('cafe'),frontage:8,depth:11,ceilingHeight:2.6,footprint:undefined};
+ const levels:Level[]=[{id:'active',name:'Ground',elevation:0,height:2.6,locked:false}];
+ const cold={...createFixture('fridge',6.45,.25,'active'),id:'rts',name:'RTS',x:6.45,y:.25,width:.9,depth:.459,height:.8,rotation:180,placementMode:'floor' as const};
+ const selected={...createFixture('freezer',.25,.25,'active'),id:'hrf',name:'HRF',x:.25,y:.25,width:1.2,depth:.683,height:1.91,rotation:180,placementMode:'floor' as const};
+ function block(w:number,h:number,d:number,x:number,y:number,z:number,root:THREE.Group){
+  const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshStandardMaterial({side:THREE.DoubleSide}));m.position.set(x,y,z);root.add(m);return m;
+ }
+ it('uses an interior alternate for cold near side wall and tall refrigerator, retains geometry and shell visibility',()=>{
+  const root=new THREE.Group(),right=block(.12,2.6,11,3.94,1.3,0,root),north=block(8,2.6,.12,0,1.3,-5.44,root);
+  right.userData.shellCutaway=true;north.userData.shellCutaway=true;right.visible=false; // current cutaway must remain unchanged
+  const before=JSON.stringify([cold,selected]);const pose=new THREE.PerspectiveCamera(42,1.05,.08,520);
+  for(const f of [cold,selected]){
+   const bounds=measuredFixtureFocusBounds(f,project,levels,[cold,selected],[])!;
+   const choice=chooseInteriorFixtureFocus(pose,project,'iso',bounds,f,levels,[cold,selected],[],[],[],root);
+   expect(choice.status).toBe('interior-alternate');expect(choice.clearRays).toBe(9);expect(choice.baselineInterior).toBe(false);
+   expect(choice.camera!.position.x).toBeLessThan(3.88);expect(choice.camera!.position.y).toBeLessThan(2.48);
+   expect(inspectCameraBoundsFraming(choice.camera!,bounds).safeContainsBounds).toBe(true);
+  }
+  expect(pose.position.toArray()).toEqual([0,0,0]);expect(JSON.stringify([cold,selected])).toBe(before);expect(right.visible).toBe(false);expect(north.visible).toBe(true);
+  disposeTree(root);
+ });
+ it('retains existing interior unoccluded fit exactly and holds original view if every candidate blocked',()=>{
+  const f={...cold,x:3.5,y:4.9},bounds=measuredFixtureFocusBounds(f,project,levels,[f],[])!;
+  const camera=new THREE.PerspectiveCamera(42,1.5,.08,520),root=new THREE.Group();
+  const baseline=camera.clone(),expected=fitCameraForBounds(baseline,project,'iso',bounds);
+  const choice=chooseInteriorFixtureFocus(camera,project,'iso',bounds,f,levels,[f],[],[],[],root);
+  expect(choice.status).toBe('baseline-interior');expect(choice.camera!.position.toArray()).toEqual(baseline.position.toArray());expect(choice.fit!.target.toArray()).toEqual(expected.target.toArray());
+  // A complete opaque enclosure outside the selected hull, but not a hidden/cutaway change.
+  block(2.4,2.4,.08,0,1.2,.8,root);block(2.4,2.4,.08,0,1.2,-.8,root);
+  block(.08,2.4,1.6,1.2,1.2,0,root);block(.08,2.4,1.6,-1.2,1.2,0,root);
+  const held=chooseInteriorFixtureFocus(camera,project,'iso',bounds,f,levels,[f],[],[],[],root);
+  expect(held.status).toBe('held-occluded');expect(held.camera).toBeNull();expect(held.fit).toBeNull();expect(camera.position.toArray()).toEqual([0,0,0]);
+  expect(root.children.every(o=>o.visible)).toBe(true);disposeTree(root);
  });
 });
