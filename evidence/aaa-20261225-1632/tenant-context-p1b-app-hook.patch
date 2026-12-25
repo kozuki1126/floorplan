@@ -1,0 +1,24 @@
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -4,6 +4,7 @@
+ import {TenantFrontageAuthoring} from './components/TenantFrontageAuthoring';
+ import {prepareTenantFrontageAuthoringSave,type FrontageAuthoringSession,type FrontageAuthoringState,type AuthoringIssue} from './lib/tenantFrontageAuthoring';
+ import {TenantContextAuthoring} from './components/TenantContextAuthoring';
++import {TenantConstraintAuditPanel} from './components/TenantConstraintAuditPanel';
+ import {prepareTenantContextAuthoringSave,type TenantContextAuthoringSession,type TenantContextAuthoringState,type TenantContextAuthoringIssue,type TenantContextAuthoringImpact} from './lib/tenantContextAuthoringV1';
+ import { TenantContextPanel, type TenantContextDisplay } from './components/TenantContextReference';
+ import { PlanningReservationPanel, type PlanningReservationDisplay } from './components/PlanningReservationReference';
+@@ -3432,6 +3433,13 @@
+                 onDeleteVerticalConnection={deleteVerticalConnection}
+               />
+             )}
++            {rightTab === 'check' && viewMode==='plan' && tenantContext!==undefined && <TenantConstraintAuditPanel
++              key={tenantContext.id+':'+resolvedActiveLevelId}
++              scene={{context:tenantContext,activeLevelId:resolvedActiveLevelId,levels,fixtures,walls,ceilings,openings}}
++              selectedFixtureId={selection?.type==='fixture'?selection.id:null}
++              selectionDisabled={topologyPending}
++              onSelectFixture={id=>handleOwnedSceneSelect({type:'fixture',id})}
++            />}
+             {rightTab === 'check' && (
+               <ValidationPanel
+                 result={validation}
