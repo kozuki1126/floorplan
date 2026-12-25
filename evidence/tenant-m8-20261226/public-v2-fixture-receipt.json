@@ -1,0 +1,43 @@
+{
+  "scope": "M8 QA fixture link-only correction; v1 strict baseline HOLD preserved; app source/dist unchanged; no new runtime execution",
+  "priorFixture": {
+    "sha256": "f3fd72f94c5fd18677a9f8c2a83130bb21c29b9a0d4f802cff1badaa79d0df95",
+    "git": "c2df342fd2fffe9b7d7984bc6ab93b3950dd3c85",
+    "bytes": 11516
+  },
+  "priorActualNormalSample": {
+    "path": "/workspace/scratch/ccdb7c42ce26/bl007-final-price-proof/mixed-final/loaded.json",
+    "hash": {
+      "sha256": "8ea95a39e3d7defb413a86d9009a89d6582251e8b474a4479f4c10e1c7c50793",
+      "git": "5f93e06e6abf4dc1d50276a2df10b2e407ef950b",
+      "bytes": 38262
+    }
+  },
+  "exactLink": {
+    "fixtureTypeId": "type-fixture-apparel-cutaway-checkout-cutaway-checkout",
+    "assetModelId": "builtin-storeexpress-61-830-2-1-white-cutaway-h900-reference-0.1.0-near-5b91d0c30f76",
+    "storageKey": "builtin:storeexpress-61-830-2-1-white-cutaway-h900-reference-0.1.0-near-5b91d0c30f76",
+    "byteLength": 184804
+  },
+  "diff": "only fixtures[0].fixtureTypeId, fixtureTypes one exact record, assets one exact record",
+  "sourceStageGit": "2e26c49b954e33ed6bddacea95c6dd85826d0a21",
+  "expectedIndexBuildPrefix": "c3833137",
+  "runnerPriorGit": "a180cba29085c34d1a738d43617297d51eaf71e7",
+  "paths": {
+    "fixture-manifest.json": {
+      "sha256": "fc3ded3e72eff432a351c99edff08567c65ac5411799177d83a582d5a8743664",
+      "git": "2cb97e7a1c4e8bec363338d41fb491a70ca1254a",
+      "bytes": 258
+    },
+    "run_m8_public_actual.py": {
+      "sha256": "686125c4d87ea426c5c6a9baa93e82c5b642a0afeea34fb04e9188ec294bb7d5",
+      "git": "0a3abc53a6077f6535833b6b6e56936a4036e814",
+      "bytes": 33453
+    },
+    "m8-openfront-linked-bl007.json": {
+      "sha256": "8bbe5bb163dfa018a6b4e5b4fc1cad6e2df187cce2c80a2e15a9e301d569c963",
+      "git": "36c700cda07dbb14d3c6b17914e519da70ff50b5",
+      "bytes": 12534
+    }
+  }
+}
