@@ -1,0 +1,57 @@
+{
+  "scope": "Unexecuted independent fixed 56px status dock prototype against adopted M9 only; CTM gate and label HOLDs not included; warning priority sticky summary and complete scrollable source text, existing operation guide unchanged; viewport contract changes structurally. No adoption claim.",
+  "paths": [
+    {
+      "path": "src/components/Editor2D.tsx",
+      "pre": "7f6c3b1115e51931020867f2dba5496b93f66533",
+      "post": "ed0989d2598e35407b34e30209368684f0e76de9",
+      "newline": "CRLF",
+      "replacements": [
+        {
+          "old": "    <div className={`editor2d mode-${!readOnly && rotationFixtureId ? 'rotate' : 'move'}${readOnly ? ' read-only' : ''}`} ref={containerRef}>\n      <svg",
+          "new": "    <div className={`editor2d mode-${!readOnly && rotationFixtureId ? 'rotate' : 'move'}${readOnly ? ' read-only' : ''}`}>\n      <div className=\"editor2d-canvas\" ref={containerRef}>\n      <svg"
+        },
+        {
+          "old": "      <div className={`editor2d-status${footprintDraft ? ' is-footprint-drafting' : ''}`} id={statusId} role=\"status\">\n        {footprintDraft ? <>\n          <span className=\"editor2d-footprint-draft-hint\">\n            {footprintDraft.mode === 'outer' ? '外周' : '穴'} · {footprintDraft.points.length}点\n          </span>\n          <span className=\"dim\">｜Shift直交｜Enter確定｜BS戻す｜Esc取消</span>\n        </> : <>\n          <CursorReadout2D\n            ref={cursorReadoutRef}\n            formatter={cursorStatusText}\n            marqueeText={marquee\n              ? `${marquee.crossing ? '交差選択（触れた要素）' : '囲い選択（完全に含む要素）'} / ${marquee.width.toFixed(2)} × ${marquee.depth.toFixed(2)}m`\n              : undefined}\n          />\n          <span className=\"dim editor2d-status-desktop\">｜ズーム {Math.round(scale)}px/m｜{readOnly ? 'ドラッグ:範囲選択 / Alt・Space:パン' : 'ドラッグ:選択 / 右→左:交差選択 / Alt・Space:パン'}</span>\n          <span className=\"dim editor2d-status-mobile\">｜{Math.round(scale)}px/m｜0:全体｜Alt:パン</span>\n          {resizeStatusHint && <span className=\"editor2d-resize-hint\">｜{resizeStatusHint}</span>}\n          {shellStatusHint && <span className=\"editor2d-shell-hint\">｜{shellStatusHint}</span>}\n          {shellEditFeedback && <span className=\"editor2d-shell-error\">｜{shellEditFeedback}</span>}\n        </>}\n        {footprintDraftFeedback && <span\n          className=\"editor2d-footprint-draft-feedback\"\n          title={footprintDraftFeedback}\n        >｜{compactFootprintDraftFeedback2D(footprintDraftFeedback)}</span>}\n        {!legacyShellEditingAvailable && <span\n          id={shellEditDisabledReasonId}\n          className={`editor2d-shell-lock-hint${footprintDraft ? ' sr-only' : ''}`}\n        >\n          {footprintGeometry.valid\n            ? '｜複雑v4外形: 単一外周編集(B)は無効。外周追加(O)・穴追加(H)は現在階へ安全に作図可能'\n            : `｜外形v4をfail-closedで拒否: ${footprintGeometry.issueCodes.join(' / ')}`}\n        </span>}\n      </div>\n",
+          "new": "      </div>\n      <div className=\"editor2d-status-dock\" data-role=\"editor2d-status-dock\" role=\"region\" aria-label=\"図面の状態と操作説明（スクロール）\" tabIndex={0}\n        onKeyDown={(event)=>{if([' ','ArrowUp','ArrowDown','PageUp','PageDown','Home','End'].includes(event.key))event.stopPropagation();}}>\n        <div className=\"editor2d-status-dock-summary\" aria-hidden=\"true\">\n          <span>{readOnly ? (interactionMode==='viewing'?'閲覧':'階ロック') : footprintDraft ? (footprintDraft.mode==='outer'?'外周作図':'穴作図') : shellEditMode?'外形編集':rotationFixtureId?'回転':'移動・選択'} · {Math.round(scale)}px/m</span>\n          {shellEditFeedback && <strong className=\"editor2d-shell-error\">外形保留</strong>}\n          {!legacyShellEditingAvailable && <strong className=\"editor2d-shell-lock-hint\">{footprintGeometry.valid?'外形制限':'外形エラー'}</strong>}\n          {footprintDraftFeedback && <strong className=\"editor2d-footprint-draft-feedback\">{compactFootprintDraftFeedback2D(footprintDraftFeedback).length<=14?compactFootprintDraftFeedback2D(footprintDraftFeedback):'通知あり'}</strong>}\n        </div>\n      <div className={`editor2d-status${footprintDraft ? ' is-footprint-drafting' : ''}`} id={statusId} role=\"status\">\n        {shellEditFeedback && <span className=\"editor2d-shell-error\">｜{shellEditFeedback}</span>}\n        {footprintDraftFeedback && <span\n          className=\"editor2d-footprint-draft-feedback\"\n          title={footprintDraftFeedback}\n        >｜{footprintDraftFeedback}</span>}\n        {!legacyShellEditingAvailable && <span\n          id={shellEditDisabledReasonId}\n          className=\"editor2d-shell-lock-hint\"\n        >\n          {footprintGeometry.valid\n            ? '｜複雑v4外形: 単一外周編集(B)は無効。外周追加(O)・穴追加(H)は現在階へ安全に作図可能'\n            : `｜外形v4をfail-closedで拒否: ${footprintGeometry.issueCodes.join(' / ')}`}\n        </span>}\n        {footprintDraft ? <>\n          <span className=\"editor2d-footprint-draft-hint\">\n            {footprintDraft.mode === 'outer' ? '外周' : '穴'} · {footprintDraft.points.length}点\n          </span>\n          <span className=\"dim\">｜Shift直交｜Enter確定｜BS戻す｜Esc取消</span>\n        </> : <>\n          <CursorReadout2D\n            ref={cursorReadoutRef}\n            formatter={cursorStatusText}\n            marqueeText={marquee\n              ? `${marquee.crossing ? '交差選択（触れた要素）' : '囲い選択（完全に含む要素）'} / ${marquee.width.toFixed(2)} × ${marquee.depth.toFixed(2)}m`\n              : undefined}\n          />\n          <span className=\"dim editor2d-status-desktop\">｜ズーム {Math.round(scale)}px/m｜{readOnly ? 'ドラッグ:範囲選択 / Alt・Space:パン' : 'ドラッグ:選択 / 右→左:交差選択 / Alt・Space:パン'}</span>\n          <span className=\"dim editor2d-status-mobile\">｜{Math.round(scale)}px/m｜0:全体｜Alt:パン</span>\n          {resizeStatusHint && <span className=\"editor2d-resize-hint\">｜{resizeStatusHint}</span>}\n          {shellStatusHint && <span className=\"editor2d-shell-hint\">｜{shellStatusHint}</span>}\n        </>}\n      </div>\n      </div>\n"
+        }
+      ]
+    },
+    {
+      "path": "src/styles.css",
+      "pre": "3f74ae0986aebc11a8752a30efb51b214838044a",
+      "post": "7ccd60bb28cf72b7af96a8343fbf55d6619c683d",
+      "newline": "CRLF",
+      "replacements": [
+        {
+          "old": "  position: relative;\n  min-height: 0;\n  background:\n    radial-gradient(circle at 30% 20%, rgba(79, 182, 162, 0.05), transparent 60%),\n    #171c20;\n  overflow: hidden;\n}\n\n.editor2d-svg {",
+          "new": "  position: relative;\n  min-height: 0;\n  display: grid;\n  grid-template-rows: minmax(0, 1fr) 56px;\n  background:\n    radial-gradient(circle at 30% 20%, rgba(79, 182, 162, 0.05), transparent 60%),\n    #171c20;\n  overflow: hidden;\n}\n\n.editor2d-canvas {\n  position: relative;\n  min-width: 0;\n  min-height: 0;\n  overflow: hidden;\n}\n\n.editor2d-svg {"
+        },
+        {
+          "old": ".editor2d-status {\n  position: absolute;\n  left: 10px;\n  bottom: 8px;\n  font-size: 11px;\n  color: #c4cdc9;\n  background: rgba(20, 24, 27, 0.75);\n  padding: 4px 9px;\n  border-radius: 7px;\n  pointer-events: none;\n  max-width: calc(100% - 20px);\n  box-sizing: border-box;\n  line-height: 1.4;\n}\n\n.editor2d-status.is-footprint-drafting {\n  display: flex;\n  align-items: center;\n  gap: 2px;\n  max-width: min(620px, calc(100% - 20px));\n  overflow: hidden;\n  white-space: nowrap;\n  font-size: 11.5px;\n  background: rgba(15, 22, 24, 0.88);\n  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.24);\n}\n\n.editor2d-status.is-footprint-drafting .dim {\n  color: #d6e0dc;\n}\n\n.editor2d-status-mobile {\n  display: none;\n}\n\n.editor2d-status.is-footprint-drafting > span {\n  min-width: 0;\n}\n\n.editor2d-status.is-footprint-drafting .editor2d-footprint-draft-feedback {\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n\n",
+          "new": ".editor2d-status-dock {\n  min-width: 0;\n  min-height: 0;\n  box-sizing: border-box;\n  overflow: auto;\n  overscroll-behavior: contain;\n  scroll-padding-top: 20px;\n  border-top: 1px solid var(--border);\n  background: #171c20;\n  color: #c4cdc9;\n  font-size: 11px;\n  line-height: 1.4;\n  overflow-wrap: anywhere;\n}\n.editor2d-status-dock:focus-visible {\n  outline: 2px solid #8ff4dc;\n  outline-offset: -2px;\n}\n.editor2d-status-dock-summary {\n  position: sticky;\n  top: 0;\n  z-index: 1;\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  min-height: 20px;\n  box-sizing: border-box;\n  padding: 2px 9px;\n  background: #222a2e;\n  color: #d6e0dc;\n  font-weight: 650;\n}\n.editor2d-status-dock-summary > * {\n  min-width: 0;\n}\n.editor2d-status {\n  padding: 3px 9px;\n  white-space: normal;\n}\n.editor2d-status-mobile {\n  display: none;\n}\n\n"
+        },
+        {
+          "old": "  .editor2d-status,\n  .editor2d-status.is-footprint-drafting {\n    right: 10px;\n    max-width: none;\n  }\n\n  .editor2d-status:not(.is-footprint-drafting) {\n    overflow: hidden;\n    text-overflow: ellipsis;\n    white-space: nowrap;\n  }\n\n",
+          "new": ""
+        },
+        {
+          "old": "  .editor2d-status.is-footprint-drafting .dim {\n    overflow: hidden;\n    text-overflow: ellipsis;\n  }\n\n",
+          "new": ""
+        }
+      ]
+    }
+  ],
+  "qa": {
+    "widths": [
+      1281,
+      1440,
+      390,
+      320
+    ],
+    "canvas": "outer editor total unchanged; SVG rect exact canvas inner dimensions; dock exactly 56px, no intersection; canvas width same and height old-56; all ordinary/O/H/B/feedback transitions fixed rect; split adverse and lowest supported viewport; visible area loss explicit",
+    "camera": "initial fit exact formula using new actual canvas dimensions; safe 16 unchanged; settled mode toggle and manual zoom/camera exact within candidate; existing CTM prior proof remains separate HOLD; geometry/selection/export raw exact",
+    "accessibility": "status dock focus44x44+, Tab/ShiftTab/scroll keys do not pan/nudge; visible current mode/scale/explicit restriction/error/feedback badges, full actual warning/readout available via wheel/touch/keyboard; entire warning exact, no ellipsis or hidden overflow; sticky summary does not obscure scrolled detail at end; existing guide available; stress 320 long feedback",
+    "regression": "ordinary JSON/SVG/DXF/CSV raw unchanged; B mode vertex/insert/delete behavior, O/H drafting/confirm/cancel/Undo/Redo, readonly/locked, numeric form/overlap selector, source generated design samples and current controls; no fit/shape/material changes beyond fixed viewport"
+  }
+}

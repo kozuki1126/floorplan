@@ -1,0 +1,6 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> floorplan@3.0.0 build
+> tsc --noEmit -p tsconfig.app.json && vite build
+
+src/lib/rcs612nAppTrial.test.ts(38,51): error TS6133: 'f' is declared but its value is never read.
