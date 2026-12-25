@@ -1,0 +1,38 @@
+{
+  "scope": "M9 independent pure source rebase on adopted Spec CSV; syntax-only one closing parenthesis, no execution/ref",
+  "base": "68ae8142",
+  "basePath": "/workspace/scratch/ccdb7c42ce26/specification-csv-reference-current",
+  "candidate": "/workspace/scratch/ccdb7c42ce26/specification-csv-adopted-m9-roster-current",
+  "before": 877,
+  "after": 879,
+  "unchanged": 877,
+  "new": {
+    "src/lib/tenantDepthFixtureRosterAdmission.test.ts": {
+      "sha256": "2272eb7f3f1b5e415e48e4a5fd5c2dd6372f6a826f70f67aa3edd030997ea130",
+      "git": "ed432bbe3f840984bed39e4bd22b5b1ab54d4ad2",
+      "bytes": 11587
+    },
+    "src/lib/tenantDepthFixtureRosterAdmission.ts": {
+      "sha256": "7a843c40a5e3e77aead6c7dbe42672ccdefa43295676b4befd2128277115150a",
+      "git": "803945290813350ad2be32d07ab279d948237edb",
+      "bytes": 9508
+    }
+  },
+  "specCsvAdoptedPaths": {
+    "src/components/ExportPanel.tsx": {
+      "sha256": "2aed2f4022bd2521765b6fe404f9392ed81a38ddc1b8b70d4de7d0fd3ff6f69b",
+      "git": "b6e2faf4ea8b25c5188e21d27d76b5ac111c3c25",
+      "bytes": 24334
+    },
+    "src/components/ExportPanel.test.ts": {
+      "sha256": "43b8dee0db8c1a4c98b71a9cbb9e32777e43154774322ce09ed9708a67f7400f",
+      "git": "dfe1c52ffeee6092e25a07a7afda211aba7a1904",
+      "bytes": 14302
+    }
+  },
+  "previousTestGit": "34cae563f2ac313a3f192d9988d4aceb467831a2",
+  "previousReceiptGit": "8a667873fce9f4171ba526e5330d74a99f0a7a77",
+  "previousHOLD": "TS1005 line69,139 one missing close parenthesis; no oracle change",
+  "specCsvEvidenceGit": "b796077",
+  "planGit": "f12860b016fe85a734bffecc522fa3c58b3ebcc2"
+}
