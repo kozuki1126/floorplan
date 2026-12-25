@@ -1,3 +1,4 @@
+import {TenantFrontageNativePdfDownload} from './TenantFrontageNativePdfDownload';
 import {useId,useMemo,useRef,useState} from 'react';
 import {downloadBlob} from '../lib/exporters';
 import {downloadTenantElevationSvg,prepareTenantElevationDownload,TENANT_CONCEPT_SVG_LABEL,type TenantElevationDownloadInput,type TenantElevationDownloadResult} from '../lib/tenantFrontageElevationDownload';
@@ -33,5 +34,6 @@ export function TenantFrontageElevationDownload(props:TenantElevationDownloadInp
   {prepared.ok?<p>辺 {prepared.edgeId} ／ 1:{prepared.scale} ／ 実際のサイズで印刷{prepared.omittedUnknownCount>0?' ／ 未確認'+prepared.omittedUnknownCount+'件は図示なし・一覧に記載':''}</p>:<p role="status">{holdMessage(prepared)}（出力なし）</p>}
   <button type="button" aria-describedby={id} disabled={!prepared.ok} onClick={save}>A3概念SVGを保存</button>
   {feedback?.prepared===prepared&&<p role="status">{feedback.text}</p>}
+  <TenantFrontageNativePdfDownload {...props} sourcePrepared={prepared}/>
  </section>;
 }
