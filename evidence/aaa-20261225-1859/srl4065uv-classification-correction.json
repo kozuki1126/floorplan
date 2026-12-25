@@ -1,0 +1,22 @@
+{
+ "assetId":"panasonic-srl4065uv-closed-handle-spacer739-reference",
+ "status":"classification source correction; existing geometry and evidence unchanged; visual HOLD; no app integration",
+ "officialSource":"https://panasonic.co.jp/hvac-cc/biz/products/cold-chain/item/details.php?no=SRL-4065UV",
+ "officialCategory":"リーチインショーケース スイング扉タイプ SRL-4065UV",
+ "functionalClass":"冷凍リーチインショーケース (freezer, -20 Celsius); not a refrigerated/chilled display case",
+ "parentNeedDisposition":"BL040 cold refrigerated display need remains OPEN; freezer candidate is separate and must not close chilled-display gap",
+ "manufacturerFacts":{
+ "storageTemperatureC":-20,"effectiveVolumeL":466,"iceCapacity950ml":168,"iceCapacity1000ml":138,
+ "powerSupply":"三相200V 50/60Hz",
+ "operatingW":[1240,1240],"operatingA":[5.7,5.7],"defrostW":[1740,1740],"defrostA":[6.3,6.3],
+ "internalLighting":"DC24V LED 16W x2 (internal system, not external supply)",
+ "closedManufacturerNominalMm":[1216,650,1900],"requiredInstallationDepthAdditionalMm":50,
+ "doorCount":2,"adjustableShelfCount":12,"displayTierCount":7,"rearSpacerCount":2,"adjustableBoltCount":4,
+ "weightKg":245,"annualKWh":7175
+ },
+ "modeledFixedReferenceEnvelopeMm":[1216,739,1900],
+ "modelScope":"Empty, closed, OFF static planning geometry. 12 shelves are 6 per bay; 7 display levels includes floor as inferred. Fixed rear spacers included, cord/door swing/adjustable height excluded. No refrigeration/freezing or lighting simulation.",
+ "unknowns":["actual external plug shape","branch circuit/installation requirements","real clearances/commissioning","cold-chain compliance","runtime transparent material/draw sorting"],
+ "materialABScopeCorrection":"A v010 vs D v011 changed both alpha and shelf PBR simultaneously. Better visibility observed, independent causal effects not established. Future factorial B=glass only and C=shelf only, same camera, exact geometry, resolution, samples, seed; M4 GPU exclusive now, no render.",
+ "priorEvidence":["source c49cdfc485caa71bb3c7962218c901bd7a823e40","raw 3c04428a72b00f29e4c0c3212370abd7cde836a0","material 42d2291d2e774ad3219c534d5bd074e884437e47","high-view 5cd7583367282586bf202b690e084bfb2d810586"]
+}

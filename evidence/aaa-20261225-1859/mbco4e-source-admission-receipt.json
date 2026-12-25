@@ -1,0 +1,581 @@
+{
+  "status": "source verification and pure static UI planning reference candidate; no tests/Blender/re-render/app/placement yet",
+  "base": "919dcb5 VT adopted; original repo read-only",
+  "priority": "P0 BL024 across 6 bakery sample scenarios, 6 original oven gaps + 3 combination gaps, none fulfilled. Do not add new sample/reservation or model count. Backlog parent audit blob 5dc8e12770f478aa7719dd6e30b96653b6bd1ed0.",
+  "source": [
+    {
+      "url": "https://www.maruzen-kitchen.co.jp/product/bakery-machine/bakery-oven/item-bakery_050/",
+      "HTTP": 200,
+      "bytes": 118111,
+      "sha256": "04407e9f367e2a7b6c54c291d75cdbbaddc9a34f27a1dcfd2694df8bf16538fc",
+      "evidence": "current exact table MBCO-4E(L), standard model drawing distinct reversed L, W770 D645 H610, 370×517×380 internal, manufacturer standard price874000 tax-excluded"
+    },
+    {
+      "url": "https://www.epoch88.com/wp-content/item_spec/MBCO-4E%28L%29.pdf#page=1",
+      "HTTP": 200,
+      "bytes": 330082,
+      "sha256": "b6f509a8e920d4cdb47fb87c0ad8f3db69aac1a47b4e1d60f8ca150ffa481529",
+      "evidence": "MARUZEN drawing 06916 2017.2 page1 standard SKU, reverse hinge L page2 excluded. Visual checked. Dimensions body770×645×610, feet50 pitch606×475, front handle bracket65, upper/right35 and lower25, rear upper30, rear lower35 source connector position and additional unmeasured pipe/cord references. Four shelves pitch88, cavity370×517×380, weight88kg (not bearing capacity), source maintenance left200/right300/rear150, separate front door505 drawing."
+    },
+    {
+      "url": "https://www.maruzen-kitchen.co.jp/maruzen-cms/wp-content/uploads/2025/10/MBCO-4E.jpg",
+      "HTTP": 200,
+      "bytes": 149222,
+      "sha256": "1b6a51dc8b13c91f74be02bbfe3f8585f661f69e0ac1f957e039508fa079dda6",
+      "evidence": "official product-page assigned image; ruby front, charcoal door/window, controls and handle, chrome feet, visible hose, actual nameplate appears other M-series markings. Use shape reference only, not exact physical photo SKU identity; drawing is controlling authority. No image copied, no brand or hose reconstructed."
+    },
+    {
+      "url": "https://www.maruzen-kitchen.co.jp/catalog/pdf/46001.pdf#page=26",
+      "evidence": "2026 July p25 print: MBCO-4E+MBKH-4E W770×D645×H1560 and standard tax-excluded 1422000, exact combination photo. MBCO-4E+MBK-4 W770×D645×H1410, standard tax-excluded957000, page photo shows 5E+MBK5 not exact 4E pair. Source visually checked; full PDF not copied or hashed in this pass."
+    }
+  ],
+  "candidateArchive": {
+    "gitBlob": "3e6fb9d031f8f76dd92620697b0d6b5d1f763042",
+    "sha256": "61e5bee10f765d44839bb168e5c23d96013f5e74bbc7ced5aad4d44b72fc23ab",
+    "bytes": 406576,
+    "zipEntries": 36,
+    "crcVerified": true,
+    "matchesBacklogSha": true,
+    "rawCandidateFilesIdenticalToArchive": true,
+    "roles": [
+      {
+        "lod": "near",
+        "sha256": "f6c2554f0e4b13884839260d5812bee614f2b2343a3df119ca2eba4dbac441d5",
+        "bytes": 82836,
+        "triangleCount": 1642,
+        "sourceDraws": 4,
+        "materialRoles": [
+          {
+            "name": "Charcoal glass mask and controls",
+            "triangles": 176,
+            "material": {
+              "doubleSided": true,
+              "name": "Charcoal glass mask and controls",
+              "pbrMetallicRoughness": {
+                "baseColorFactor": [
+                  0.03200000151991844,
+                  0.03700000047683716,
+                  0.0430000014603138,
+                  1
+                ],
+                "metallicFactor": 0.05000000074505806,
+                "roughnessFactor": 0.47999998927116394
+              }
+            }
+          },
+          {
+            "name": "Illustrative translucent window",
+            "triangles": 2,
+            "material": {
+              "alphaMode": "BLEND",
+              "doubleSided": true,
+              "name": "Illustrative translucent window",
+              "pbrMetallicRoughness": {
+                "baseColorFactor": [
+                  0.6100000143051147,
+                  0.699999988079071,
+                  0.7300000190734863,
+                  0.10000000149011612
+                ],
+                "metallicFactor": 0,
+                "roughnessFactor": 0.18000000715255737
+              }
+            }
+          },
+          {
+            "name": "Ruby baked finish",
+            "triangles": 36,
+            "material": {
+              "doubleSided": true,
+              "name": "Ruby baked finish",
+              "pbrMetallicRoughness": {
+                "baseColorFactor": [
+                  0.30000001192092896,
+                  0.017999999225139618,
+                  0.019999999552965164,
+                  1
+                ],
+                "metallicFactor": 0.11999999731779099,
+                "roughnessFactor": 0.4300000071525574
+              }
+            }
+          },
+          {
+            "name": "Satin steel exterior and cavity",
+            "triangles": 1428,
+            "material": {
+              "doubleSided": true,
+              "name": "Satin steel exterior and cavity",
+              "pbrMetallicRoughness": {
+                "baseColorFactor": [
+                  0.46000000834465027,
+                  0.49000000953674316,
+                  0.5199999809265137,
+                  1
+                ],
+                "metallicFactor": 0.7200000286102295,
+                "roughnessFactor": 0.3799999952316284
+              }
+            }
+          }
+        ],
+        "meta": {
+          "assetId": "maruzen-mbco4e-fixed805740",
+          "revision": "0.1.1",
+          "lod": "near",
+          "supportSurface": false,
+          "ownSupportVerified": false,
+          "completeInstalledEnvelope": false,
+          "closedStatic": true,
+          "standardLeftHinge": true,
+          "manufacturerEndorsement": false,
+          "nominalWidthMm": 770,
+          "nominalDepthMm": 645,
+          "nominalHeightMm": 610,
+          "appearance": "illustrative-unverified",
+          "installation": "unverified"
+        }
+      },
+      {
+        "lod": "mid",
+        "sha256": "f457aea7c0ffb3abca0275bafa28e7ac57b00d283a30f839e994b27f1aeefbb7",
+        "bytes": 60608,
+        "triangleCount": 1138,
+        "sourceDraws": 4,
+        "materialRoles": [
+          {
+            "name": "Charcoal glass mask and controls",
+            "triangles": 144,
+            "material": {
+              "doubleSided": true,
+              "name": "Charcoal glass mask and controls",
+              "pbrMetallicRoughness": {
+                "baseColorFactor": [
+                  0.03200000151991844,
+                  0.03700000047683716,
+                  0.0430000014603138,
+                  1
+                ],
+                "metallicFactor": 0.05000000074505806,
+                "roughnessFactor": 0.47999998927116394
+              }
+            }
+          },
+          {
+            "name": "Illustrative translucent window",
+            "triangles": 2,
+            "material": {
+              "alphaMode": "BLEND",
+              "doubleSided": true,
+              "name": "Illustrative translucent window",
+              "pbrMetallicRoughness": {
+                "baseColorFactor": [
+                  0.6100000143051147,
+                  0.699999988079071,
+                  0.7300000190734863,
+                  0.10000000149011612
+                ],
+                "metallicFactor": 0,
+                "roughnessFactor": 0.18000000715255737
+              }
+            }
+          },
+          {
+            "name": "Ruby baked finish",
+            "triangles": 36,
+            "material": {
+              "doubleSided": true,
+              "name": "Ruby baked finish",
+              "pbrMetallicRoughness": {
+                "baseColorFactor": [
+                  0.30000001192092896,
+                  0.017999999225139618,
+                  0.019999999552965164,
+                  1
+                ],
+                "metallicFactor": 0.11999999731779099,
+                "roughnessFactor": 0.4300000071525574
+              }
+            }
+          },
+          {
+            "name": "Satin steel exterior and cavity",
+            "triangles": 956,
+            "material": {
+              "doubleSided": true,
+              "name": "Satin steel exterior and cavity",
+              "pbrMetallicRoughness": {
+                "baseColorFactor": [
+                  0.46000000834465027,
+                  0.49000000953674316,
+                  0.5199999809265137,
+                  1
+                ],
+                "metallicFactor": 0.7200000286102295,
+                "roughnessFactor": 0.3799999952316284
+              }
+            }
+          }
+        ],
+        "meta": {
+          "assetId": "maruzen-mbco4e-fixed805740",
+          "revision": "0.1.1",
+          "lod": "mid",
+          "supportSurface": false,
+          "ownSupportVerified": false,
+          "completeInstalledEnvelope": false,
+          "closedStatic": true,
+          "standardLeftHinge": true,
+          "manufacturerEndorsement": false,
+          "nominalWidthMm": 770,
+          "nominalDepthMm": 645,
+          "nominalHeightMm": 610,
+          "appearance": "illustrative-unverified",
+          "installation": "unverified"
+        }
+      },
+      {
+        "lod": "far",
+        "sha256": "71d6c5ffbdbfad12992cfea6e8f85b03ef2bd41e9dd265a31d464b58e68eec84",
+        "bytes": 26260,
+        "triangleCount": 422,
+        "sourceDraws": 4,
+        "materialRoles": [
+          {
+            "name": "Charcoal glass mask and controls",
+            "triangles": 108,
+            "material": {
+              "doubleSided": true,
+              "name": "Charcoal glass mask and controls",
+              "pbrMetallicRoughness": {
+                "baseColorFactor": [
+                  0.03200000151991844,
+                  0.03700000047683716,
+                  0.0430000014603138,
+                  1
+                ],
+                "metallicFactor": 0.05000000074505806,
+                "roughnessFactor": 0.47999998927116394
+              }
+            }
+          },
+          {
+            "name": "Illustrative translucent window",
+            "triangles": 2,
+            "material": {
+              "alphaMode": "BLEND",
+              "doubleSided": true,
+              "name": "Illustrative translucent window",
+              "pbrMetallicRoughness": {
+                "baseColorFactor": [
+                  0.6100000143051147,
+                  0.699999988079071,
+                  0.7300000190734863,
+                  0.10000000149011612
+                ],
+                "metallicFactor": 0,
+                "roughnessFactor": 0.18000000715255737
+              }
+            }
+          },
+          {
+            "name": "Ruby baked finish",
+            "triangles": 36,
+            "material": {
+              "doubleSided": true,
+              "name": "Ruby baked finish",
+              "pbrMetallicRoughness": {
+                "baseColorFactor": [
+                  0.30000001192092896,
+                  0.017999999225139618,
+                  0.019999999552965164,
+                  1
+                ],
+                "metallicFactor": 0.11999999731779099,
+                "roughnessFactor": 0.4300000071525574
+              }
+            }
+          },
+          {
+            "name": "Satin steel exterior and cavity",
+            "triangles": 276,
+            "material": {
+              "doubleSided": true,
+              "name": "Satin steel exterior and cavity",
+              "pbrMetallicRoughness": {
+                "baseColorFactor": [
+                  0.46000000834465027,
+                  0.49000000953674316,
+                  0.5199999809265137,
+                  1
+                ],
+                "metallicFactor": 0.7200000286102295,
+                "roughnessFactor": 0.3799999952316284
+              }
+            }
+          }
+        ],
+        "meta": {
+          "assetId": "maruzen-mbco4e-fixed805740",
+          "revision": "0.1.1",
+          "lod": "far",
+          "supportSurface": false,
+          "ownSupportVerified": false,
+          "completeInstalledEnvelope": false,
+          "closedStatic": true,
+          "standardLeftHinge": true,
+          "manufacturerEndorsement": false,
+          "nominalWidthMm": 770,
+          "nominalDepthMm": 645,
+          "nominalHeightMm": 610,
+          "appearance": "illustrative-unverified",
+          "installation": "unverified"
+        }
+      }
+    ],
+    "rawProofScope": "archived 3LOD raw13 checks+geometry rays/cavity517, axis-coplanar overlap0, v010/v011 position/normal/index exact; all triangles/foot rays and outward normals source recorded. 4 raw primitive draws; future double-sided transparent pane could add separate draw, no actual runtime admission."
+  },
+  "archivedVisualAudit": {
+    "status": "static illustrative reference, archived studio photos only; no contemporaneous render input/output SHA receipt, no claim current exact runtime visual",
+    "v010Hold": "front cropped and pale red",
+    "v011Review": "full frame and feet, red darker but still pale/flat relative to official ruby, glass grainy/milky and internal rails poorly visible, sides/rear very simple, connector/hose omitted; controls/handle coarse. Near source visual truth not certified. Re-render later with simultaneous input/scene/script/time/output SHA, compare source and one material/light change only if needed. No unnecessary new geometry production."
+  },
+  "assemblyHypothesis": {
+    "gitBlob": "20c715e5ee607c654eac61ec47b1b4f3f0b00c33",
+    "sha256": "e7318a44e0d426df898545eda3328f901261eea6b8b31f91ee48d405d2a5c384",
+    "scope": "MBCO+MBKH H1560 derived visual hypothesis, upper standalone feet and boundary faces omitted inside independent derivative. This is not approved attachment or recommendation to remove legs. No normal-placement or registration allowed. Far794 exceeds current Far500; 9 draw separate roles. MBK4 combo only catalog nominal1410; no exact assembled GLB or official pair photo."
+  },
+  "reservation": {
+    "original": [
+      3150,
+      250,
+      1200,
+      1200
+    ],
+    "nominalCase": [
+      770,
+      645,
+      610
+    ],
+    "independentClosedFixedReference": [
+      805,
+      740,
+      610
+    ],
+    "closedReferenceResidual": [
+      395,
+      460
+    ],
+    "sourceMaintenanceLeftRightRear": [
+      200,
+      300,
+      150
+    ],
+    "separateDoorFrontDrawing": 505,
+    "arithmeticNominalPlusSeparateSources": [
+      1270,
+      1300
+    ],
+    "arithmeticShortfallVsOriginal": [
+      70,
+      100
+    ],
+    "scope": "not minimum certified installation footprint or door sweep/working aisle; compares source dimensional arithmetic only; source diagrams separate; actual connector/heat/installation/load unknown."
+  },
+  "sampleInventory": [
+    {
+      "sourcePath": "assets/samples/business-samples-linked.json",
+      "sourceSha256": "1bbfed79d704534928871041b6c4bd7fdefb9d248774d41bfab4ffece24e5bc6",
+      "sampleId": "bakery",
+      "placedCount": 8,
+      "existingGapCount": 8,
+      "BL024Gaps": [
+        {
+          "key": "oven",
+          "label": "焼成オーブン",
+          "priority": "P0",
+          "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+          "sizeBasis": "設計仮予約寸法（製品寸法ではない）",
+          "placementState": "unplaced",
+          "backlogIds": [
+            "BL-024"
+          ],
+          "requiredRectMm": [
+            3150,
+            250,
+            1200,
+            1200
+          ]
+        }
+      ]
+    },
+    {
+      "sourcePath": "assets/samples/bakery-workline-width-variants.json",
+      "sourceSha256": "8339055906a3c5d183a9b6918c76276e314613d0b9685c64c87cdf13b46c16c2",
+      "sampleId": "bakery-workline-width-variants",
+      "placedCount": 10,
+      "existingGapCount": 8,
+      "BL024Gaps": [
+        {
+          "key": "oven",
+          "label": "焼成オーブン",
+          "priority": "P0",
+          "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+          "sizeBasis": "設計仮予約寸法（製品寸法ではない）",
+          "placementState": "unplaced",
+          "backlogIds": [
+            "BL-024"
+          ],
+          "requiredRectMm": [
+            3150,
+            250,
+            1200,
+            1200
+          ]
+        }
+      ]
+    },
+    {
+      "sourcePath": "assets/samples/bakery-tre-nb-width-trial.json",
+      "sourceSha256": "5946b4bf0d32a7b909760b4e9057f0a3a1619ab920f70aa17bf28fd0b9b7816c",
+      "sampleId": "bakery-tre-nb-width-trial",
+      "placedCount": 9,
+      "existingGapCount": 8,
+      "BL024Gaps": [
+        {
+          "key": "oven",
+          "label": "焼成オーブン",
+          "priority": "P0",
+          "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+          "sizeBasis": "設計仮予約寸法（製品寸法ではない）",
+          "placementState": "unplaced",
+          "backlogIds": [
+            "BL-024"
+          ],
+          "requiredRectMm": [
+            3150,
+            250,
+            1200,
+            1200
+          ]
+        }
+      ]
+    },
+    {
+      "sourcePath": "assets/samples/bakery-equipment-line.json",
+      "sourceSha256": "975d1f3fc5a4d40fdf2a069175104327ec464bc45a27fb249c7503a102716ad4",
+      "sampleId": "bakery-equipment-line",
+      "placedCount": 13,
+      "existingGapCount": 8,
+      "BL024Gaps": [
+        {
+          "key": "oven",
+          "label": "焼成オーブン",
+          "priority": "P0",
+          "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+          "sizeBasis": "設計仮予約寸法（製品寸法ではない）",
+          "placementState": "unplaced",
+          "backlogIds": [
+            "BL-024"
+          ],
+          "requiredRectMm": [
+            3150,
+            250,
+            1200,
+            1200
+          ]
+        },
+        {
+          "key": "oven-proofer-assembly",
+          "label": "オーブン・ホイロH1560組合せ（未認証）",
+          "priority": "P0",
+          "reason": "メーカー組合せ公称1560と単体和1610差50。上段脚処理/取付/支持/給排水未確認。",
+          "placementState": "unplaced",
+          "backlogIds": [
+            "BL-024",
+            "BL-025"
+          ]
+        }
+      ]
+    },
+    {
+      "sourcePath": "assets/samples/bakery-mixer-line.json",
+      "sourceSha256": "14ba2b9a652e126b7b54cb3486fbebb57ee830a2ada9fdde63b7e2000e327871",
+      "sampleId": "bakery-mixer-line",
+      "placedCount": 14,
+      "existingGapCount": 7,
+      "BL024Gaps": [
+        {
+          "key": "oven",
+          "label": "焼成オーブン",
+          "priority": "P0",
+          "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+          "sizeBasis": "設計仮予約寸法（製品寸法ではない）",
+          "placementState": "unplaced",
+          "backlogIds": [
+            "BL-024"
+          ],
+          "requiredRectMm": [
+            3150,
+            250,
+            1200,
+            1200
+          ]
+        },
+        {
+          "key": "oven-proofer-assembly",
+          "label": "オーブン・ホイロH1560組合せ（未認証）",
+          "priority": "P0",
+          "reason": "メーカー組合せ公称1560と単体和1610差50。上段脚処理/取付/支持/給排水未確認。",
+          "placementState": "unplaced",
+          "backlogIds": [
+            "BL-024",
+            "BL-025"
+          ]
+        }
+      ]
+    },
+    {
+      "sourcePath": "assets/samples/bakery-mbk4-stand-trial.json",
+      "sourceSha256": "d03c24aa4817901d81628bf4292aa880eff11207a9f4a77ebd03290aaccce26f",
+      "sampleId": "bakery-mbk4-stand-trial",
+      "placedCount": 15,
+      "existingGapCount": 7,
+      "BL024Gaps": [
+        {
+          "key": "oven",
+          "label": "焼成オーブン",
+          "priority": "P0",
+          "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+          "sizeBasis": "設計仮予約寸法（製品寸法ではない）",
+          "placementState": "unplaced",
+          "backlogIds": [
+            "BL-024"
+          ],
+          "requiredRectMm": [
+            3150,
+            250,
+            1200,
+            1200
+          ]
+        },
+        {
+          "key": "oven-proofer-assembly",
+          "label": "オーブン・ホイロH1560組合せ（未認証）",
+          "priority": "P0",
+          "reason": "メーカー組合せ公称1560と単体和1610差50。上段脚処理/取付/支持/給排水未確認。",
+          "placementState": "unplaced",
+          "backlogIds": [
+            "BL-024",
+            "BL-025"
+          ]
+        }
+      ]
+    }
+  ],
+  "integrationGate": {
+    "admission": "reference-only, no normal AssetPreset or builtin registry/Fixture. Owner-specific support and effective bearing/attachment geometry unresolved. MBK4 and MBKH4E remain support planes null. 88kg and catalog combination do not certify attachment/load. Never infer floor mounting, supporting surface, scaling, removing feet, automatic placement, assembly or utility simulation.",
+    "implementedCandidate": "existing planning-reservation detail source-only read-only scoped dossier for exact six sample IDs and existing BL024 oven/assembly key+rect/id match; show nominal vs fixed reference, residual vs arithmetic shortage, source price and exclusive alternative catalog prices. No new geometry, user data, gap count, model count, SKU, quantities, BOM or cost totals. Not formal JIS conformity.",
+    "futureHostGate": "exact current manufacturer installed assembly drawing/support area, interface/feet, projected connector/flexible exclusions, support height/provenance, load/heat/fire/plumbing separate; explicit unique support selection with no floor fallback/auto reassignment. Then independent GLB registry exact SHA/material bounds/LOD incl transparent pass, drawings auditable source dimensions, new true placement sample only after geometric and installation scope differentiated. If missing source, keep reference-only."
+  }
+}
