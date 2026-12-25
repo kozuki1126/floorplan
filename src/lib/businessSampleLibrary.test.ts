@@ -2,10 +2,10 @@ import {describe,it,expect,vi} from 'vitest';
 import {BUSINESS_SAMPLE_CHOICES,resolveBusinessSampleSelection,loadBusinessSample} from './businessSampleLibrary';
 import {parseDocument} from './storage';
 describe('built-in sample import via existing confirmation',()=>{
- it('six distinct samples, exactly 161 actual fixture rows and 37 unplaced requirements',()=>{
-  expect(BUSINESS_SAMPLE_CHOICES).toHaveLength(6);
-  expect(BUSINESS_SAMPLE_CHOICES.reduce((n,s)=>n+s.fixtureCount,0)).toBe(161);
-  expect(BUSINESS_SAMPLE_CHOICES.reduce((n,s)=>n+s.gapCount,0)).toBe(37);
+ it('seven distinct samples, 189 fixture rows and 41 unplaced requirements',()=>{
+  expect(BUSINESS_SAMPLE_CHOICES).toHaveLength(7);
+  expect(BUSINESS_SAMPLE_CHOICES.reduce((n,s)=>n+s.fixtureCount,0)).toBe(189);
+  expect(BUSINESS_SAMPLE_CHOICES.reduce((n,s)=>n+s.gapCount,0)).toBe(41);
   expect(resolveBusinessSampleSelection('unknown')).toBeNull();
  });
  it('respects read-only and cancel, passes only ordinary valid v4 documents',async()=>{

@@ -10576,3 +10576,28 @@ describe('CL513 static cleaning locker strict closed reference',()=>{
   const old:Fixture={...fixture,assetPresetId:'other',shapeKey:'cabinet-solid'};expect(fastBuiltinFixtureImportRequests([old],[type()],[near()],'active')).toHaveLength(0);
  });
 });
+
+describe('KZ dual net exact height-SKU authenticity',()=>{
+ const pk=['storeexpress-61-651-3-1-black-net-double','storeexpress-61-651-3-4-black-net-double'] as const;
+ const project=createDefaultProject('retail'),levels:Level[]=[{id:'active',name:'Upper',elevation:4,height:3.2,locked:false}],context={walls:[],levels,ceilings:[],defaultStoreyHeight:3.2};
+ it('authenticates each SKU Near/Far and rejects height, linked SKU, support and host mismatch',async()=>{
+  for(const [i,id] of pk.entries()){
+   const h=i===0?1.2:1.65,near=builtinAssetForPreset(id,'near','0.1.0')!,other=builtinAssetForPreset(pk[1-i],'near','0.1.0')!;
+   const f:Fixture={...createFixture('shelf',2,2,'active'),id:'kz'+i,name:id,x:2,y:2,width:.926,depth:.876,height:h,rotation:37.125,placementMode:'floor',assetPresetId:id,shapeKey:'gondola-double-net-empty-static',manufacturer:'ストア・エキスプレス',model:i===0?'61-651-3-1':'61-651-3-4',fixtureTypeId:'kz-type'+i};
+   const type:FixtureTypeDefinition={id:f.fixtureTypeId!,name:id,width:.926,depth:.876,height:h,assetModelId:near.id,frontClearance:0,sideClearance:0,utilities:[]};
+   expect(fastBuiltinFixtureImportRequests([f],[type],[near],'active',context)[0]?.asset?.storageKey).toBe(builtinAssetForPreset(id,'far','0.1.0')!.storageKey);
+   expect(fastBuiltinFixtureImportRequests([f],[{...type,assetModelId:other.id}],[other],'active',context)).toHaveLength(0);
+   const bad:Partial<Fixture>[]=[{height:i===0?1.65:1.2},{assetPresetId:pk[1-i]},{width:.9265},{depth:.8755},{model:'wrong'},{hostWallId:'x'},{supportFixtureId:'x'},{wallMountBaseElevation:0},{phase:'demolish'},{placementMode:'wall'},{levelId:'unknown'}];
+   for(const patch of bad)expect(fastBuiltinFixtureImportRequests([{...f,...patch}],[type],[near],'active',context)).toHaveLength(0);
+   for(const lod of ['near','far'] as const){const asset=builtinAssetForPreset(id,lod,'0.1.0')!,buf=await(await getBuiltinAssetBlob(asset.storageKey))!.arrayBuffer(),source=await parseImportedGltfBuffer(buf);
+    expect((await authenticateVerifiedNativeAsset(buf))?.presetId).toBe(id);
+    for(const patch of bad)expect(()=>createImportedFixtureRoot(source,{...f,...patch},type,asset,project,levels,[{...f,...patch}],[])).toThrow('KZ');
+    const model=createImportedFixtureRoot(source,f,type,asset,project,levels,[f],[]);
+    expect(model.userData).toMatchObject({importedAssetUniformScaleMicrounits:1000000,importedAssetFittedSizeMm:{width:926,depth:876,height:h*1000},importedAssetReferenceStageDepthMm:400,importedAssetStageCount:2,importedAssetSupportSurfaceStatus:'excluded-reference-only'});
+    const all:THREE.Mesh[]=[];model.traverse(o=>{if(o instanceof THREE.Mesh)all.push(o);});expect(all).toHaveLength(3);
+    if(lod==='far'){prepareFastBuiltinPreview(model);expect(model.userData).toMatchObject({fastBuiltinDraws:3,fastBuiltinRenderTriangles:i===0?344:380});}
+    disposeTree(model);disposeTree(source);
+   }
+  }
+ });
+});

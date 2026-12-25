@@ -38,6 +38,8 @@ const bw126Bg = { presetId: 'maruzen-bw126-bg950', revision: '0.1.1', dimensions
 const tre3s120Bg = { presetId: 'tanico-tre3s120-bg1000', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 1200, depth: 600, height: 1000 }), placementMode: 'floor' as const };
 const vedbo = { presetId: 'ikea-vedbo-10417456-white', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 1600, depth: 950, height: 750 }), placementMode: 'floor' as const };
 const agvG390x = { presetId: 'sdrs-agvg390x-handle4745', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 423, depth: 474.5, height: 1378 }), placementMode: 'floor' as const };
+const kz1200 = { presetId:'storeexpress-61-651-3-1-black-net-double', revision:'0.1.0', dimensionsMm:Object.freeze({width:926,depth:876,height:1200}), placementMode:'floor' as const };
+const kz1650 = { presetId:'storeexpress-61-651-3-4-black-net-double', revision:'0.1.0', dimensionsMm:Object.freeze({width:926,depth:876,height:1650}), placementMode:'floor' as const };
 const zapA25706 = { presetId: 'zap-a25706-single-mesh-925515', revision: '0.1.1', dimensionsMm: Object.freeze({ width: 925, depth: 515, height: 1200 }), placementMode: 'floor' as const };
 const fosSingle = { presetId: 'rakudana-fos-900-470-1500-single-2shelf', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 900, depth: 470, height: 1500 }), placementMode: 'floor' as const };
 const frbc121ebClosed = { presetId: 'fujimak-frbc121eb-closed', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 840, depth: 880, height: 1950 }), placementMode: 'floor' as const };
@@ -164,6 +166,12 @@ const VERIFIED_NATIVE_ASSETS: readonly VerifiedNativeAsset[] = Object.freeze([
   Object.freeze({ ...common, ...agvG390x, lod: 'near' as const, byteLength: 122228, sha256: '908dcfc0187ffbc695918d0c13ef68b3f09372751763903cc83d7e47c9e152f0' }),
   Object.freeze({ ...common, ...agvG390x, lod: 'mid' as const, byteLength: 95344, sha256: '125f85344984cd1866f08699804da8f5cf0a2f5838be5f37f895d352055562ae' }),
   Object.freeze({ ...common, ...agvG390x, lod: 'far' as const, byteLength: 32380, sha256: '2d1551d732a7d7f9745045d09bc2664dfa74e222727cb34b2834502aa9f0a5ba' }),
+  Object.freeze({ ...common, ...kz1200, lod:'near' as const, byteLength:69560, sha256:'a836f6044fae49dd78e11647ebb0720b130848b0c57fb1616632eb7c499029dc' }),
+  Object.freeze({ ...common, ...kz1200, lod:'mid' as const, byteLength:39360, sha256:'3454788aff4002f1f75606b552e74517e731636ab5ef865de9100009c801af84' }),
+  Object.freeze({ ...common, ...kz1200, lod:'far' as const, byteLength:22076, sha256:'1be6c1381e76e40cc5a6d8fd0a0d8aa7ecccd7d0821ac71e8b685ff975e83542' }),
+  Object.freeze({ ...common, ...kz1650, lod:'near' as const, byteLength:81440, sha256:'efc53dee714ce7a12302cbd5830a7c40e5d10a410aa95c0154063afd1e8421e0' }),
+  Object.freeze({ ...common, ...kz1650, lod:'mid' as const, byteLength:45196, sha256:'ad88fe267b6e31d391bafc7fa2eee1edcd82d1c452b0ae5dfe30914ea2db3d4b' }),
+  Object.freeze({ ...common, ...kz1650, lod:'far' as const, byteLength:24020, sha256:'706b777825f0fa965554e448f8ad68ec2b7dd7e604c0ad165241d995abef5cba' }),
   Object.freeze({ ...common, ...zapA25706, lod: 'near' as const, byteLength: 100144, sha256: 'e23fa36f72e24900f01be4223f6b75a8216c646823bd915cdcb3d04e6ee6a5f5' }),
   Object.freeze({ ...common, ...zapA25706, lod: 'mid' as const, byteLength: 69272, sha256: '5d5babdbde5fee8dc7649a07e09ce5f7c6f7110b9653a31ebb644429bbea4cc0' }),
   Object.freeze({ ...common, ...zapA25706, lod: 'far' as const, byteLength: 24012, sha256: '764d7f40a07e8b63698279f9b0e1b71aa7573a8393ab6425051032443093d84d' }),

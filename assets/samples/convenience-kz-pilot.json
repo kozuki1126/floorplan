@@ -1,0 +1,562 @@
+{
+  "id": "convenience-kz-pilot",
+  "title": "コンビニ・両面ゴンドラ実寸案",
+  "storeType": "convenience",
+  "footprintMm": [
+    12000,
+    10000
+  ],
+  "ceilingHeightMm": 2600,
+  "entryMm": [
+    5000,
+    10000,
+    2200
+  ],
+  "notes": [
+    "合成検証用。実店舗・実地計測ではない。",
+    "予約寸法は設計上の仮定。製品公称寸法と別。",
+    "通路目標は図上の参考値。施工、水道、電気、換気、避難、衛生、アクセシビリティ未認証。",
+    "両面ネット本体の高さ別SKU H1200/H1650を独立に配置。上棚・連結・固定/荷重は未確認。"
+  ],
+  "fixtures": [
+    {
+      "key": "stock",
+      "presetId": "okamura-63y6am-za75",
+      "nominalMm": [
+        1200.0,
+        450.0,
+        2100.0
+      ],
+      "rectMm": [
+        250,
+        250,
+        1200.0,
+        450.0
+      ],
+      "xMm": 250.0,
+      "yMm": 250.0,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "rack",
+      "presetId": "tanico-tre-pr-150",
+      "nominalMm": [
+        1500.0,
+        600.0,
+        1850.0
+      ],
+      "rectMm": [
+        1700,
+        250,
+        1500.0,
+        600.0
+      ],
+      "xMm": 1700.0,
+      "yMm": 250.0,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "g0-0kz",
+      "presetId": "storeexpress-61-651-3-1-black-net-double",
+      "nominalMm": [
+        926,
+        876,
+        1200
+      ],
+      "rectMm": [
+        2877,
+        2500,
+        876,
+        926
+      ],
+      "xMm": 2852.0,
+      "yMm": 2525.0,
+      "rotationDeg": 90,
+      "modelState": "kz-native-candidate-integration-test",
+      "placement": "floor"
+    },
+    {
+      "key": "g0-1kz",
+      "presetId": "storeexpress-61-651-3-1-black-net-double",
+      "nominalMm": [
+        926,
+        876,
+        1200
+      ],
+      "rectMm": [
+        2877,
+        3426,
+        876,
+        926
+      ],
+      "xMm": 2852.0,
+      "yMm": 3451.0,
+      "rotationDeg": 90,
+      "modelState": "kz-native-candidate-integration-test",
+      "placement": "floor"
+    },
+    {
+      "key": "g0-2kz",
+      "presetId": "storeexpress-61-651-3-1-black-net-double",
+      "nominalMm": [
+        926,
+        876,
+        1200
+      ],
+      "rectMm": [
+        2877,
+        4352,
+        876,
+        926
+      ],
+      "xMm": 2852.0,
+      "yMm": 4377.0,
+      "rotationDeg": 90,
+      "modelState": "kz-native-candidate-integration-test",
+      "placement": "floor"
+    },
+    {
+      "key": "g0-3kz",
+      "presetId": "storeexpress-61-651-3-1-black-net-double",
+      "nominalMm": [
+        926,
+        876,
+        1200
+      ],
+      "rectMm": [
+        2877,
+        5278,
+        876,
+        926
+      ],
+      "xMm": 2852.0,
+      "yMm": 5303.0,
+      "rotationDeg": 90,
+      "modelState": "kz-native-candidate-integration-test",
+      "placement": "floor"
+    },
+    {
+      "key": "g1-0kz",
+      "presetId": "storeexpress-61-651-3-4-black-net-double",
+      "nominalMm": [
+        926,
+        876,
+        1650
+      ],
+      "rectMm": [
+        5777,
+        2500,
+        876,
+        926
+      ],
+      "xMm": 5752.0,
+      "yMm": 2525.0,
+      "rotationDeg": 90,
+      "modelState": "kz-native-candidate-integration-test",
+      "placement": "floor"
+    },
+    {
+      "key": "g1-1kz",
+      "presetId": "storeexpress-61-651-3-4-black-net-double",
+      "nominalMm": [
+        926,
+        876,
+        1650
+      ],
+      "rectMm": [
+        5777,
+        3426,
+        876,
+        926
+      ],
+      "xMm": 5752.0,
+      "yMm": 3451.0,
+      "rotationDeg": 90,
+      "modelState": "kz-native-candidate-integration-test",
+      "placement": "floor"
+    },
+    {
+      "key": "g1-2kz",
+      "presetId": "storeexpress-61-651-3-4-black-net-double",
+      "nominalMm": [
+        926,
+        876,
+        1650
+      ],
+      "rectMm": [
+        5777,
+        4352,
+        876,
+        926
+      ],
+      "xMm": 5752.0,
+      "yMm": 4377.0,
+      "rotationDeg": 90,
+      "modelState": "kz-native-candidate-integration-test",
+      "placement": "floor"
+    },
+    {
+      "key": "g1-3kz",
+      "presetId": "storeexpress-61-651-3-4-black-net-double",
+      "nominalMm": [
+        926,
+        876,
+        1650
+      ],
+      "rectMm": [
+        5777,
+        5278,
+        876,
+        926
+      ],
+      "xMm": 5752.0,
+      "yMm": 5303.0,
+      "rotationDeg": 90,
+      "modelState": "kz-native-candidate-integration-test",
+      "placement": "floor"
+    },
+    {
+      "key": "g2-0kz",
+      "presetId": "storeexpress-61-651-3-4-black-net-double",
+      "nominalMm": [
+        926,
+        876,
+        1650
+      ],
+      "rectMm": [
+        8677,
+        2500,
+        876,
+        926
+      ],
+      "xMm": 8652.0,
+      "yMm": 2525.0,
+      "rotationDeg": 90,
+      "modelState": "kz-native-candidate-integration-test",
+      "placement": "floor"
+    },
+    {
+      "key": "g2-1kz",
+      "presetId": "storeexpress-61-651-3-4-black-net-double",
+      "nominalMm": [
+        926,
+        876,
+        1650
+      ],
+      "rectMm": [
+        8677,
+        3426,
+        876,
+        926
+      ],
+      "xMm": 8652.0,
+      "yMm": 3451.0,
+      "rotationDeg": 90,
+      "modelState": "kz-native-candidate-integration-test",
+      "placement": "floor"
+    },
+    {
+      "key": "g2-2kz",
+      "presetId": "storeexpress-61-651-3-4-black-net-double",
+      "nominalMm": [
+        926,
+        876,
+        1650
+      ],
+      "rectMm": [
+        8677,
+        4352,
+        876,
+        926
+      ],
+      "xMm": 8652.0,
+      "yMm": 4377.0,
+      "rotationDeg": 90,
+      "modelState": "kz-native-candidate-integration-test",
+      "placement": "floor"
+    },
+    {
+      "key": "g2-3kz",
+      "presetId": "storeexpress-61-651-3-4-black-net-double",
+      "nominalMm": [
+        926,
+        876,
+        1650
+      ],
+      "rectMm": [
+        8677,
+        5278,
+        876,
+        926
+      ],
+      "xMm": 8652.0,
+      "yMm": 5303.0,
+      "rotationDeg": 90,
+      "modelState": "kz-native-candidate-integration-test",
+      "placement": "floor"
+    },
+    {
+      "key": "island",
+      "presetId": "panasonic-sar-es120fu-open-glass",
+      "nominalMm": [
+        1170.0,
+        870.0,
+        830.0
+      ],
+      "rectMm": [
+        9700,
+        6650,
+        1170.0,
+        870.0
+      ],
+      "xMm": 9700.0,
+      "yMm": 6650.0,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "pos",
+      "presetId": "teraoka-webspeeza-sl-s",
+      "nominalMm": [
+        1700.0,
+        450.0,
+        1380.0
+      ],
+      "rectMm": [
+        300,
+        6800,
+        1700.0,
+        450.0
+      ],
+      "xMm": 300.0,
+      "yMm": 6800.0,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "basket",
+      "presetId": "storeexpress-61-778-61-2-black-net-basket-three-tier",
+      "nominalMm": [
+        320.0,
+        345.0,
+        900.0
+      ],
+      "rectMm": [
+        2400,
+        8050,
+        320.0,
+        345.0
+      ],
+      "xMm": 2400.0,
+      "yMm": 8050.0,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "cart",
+      "presetId": "yamato-pvn901ec100",
+      "nominalMm": [
+        521.0,
+        571.0,
+        951.0
+      ],
+      "rectMm": [
+        10000,
+        8600,
+        521.0,
+        571.0
+      ],
+      "xMm": 10000.0,
+      "yMm": 8600.0,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    }
+  ],
+  "gaps": [
+    {
+      "key": "chilled",
+      "label": "壁面冷蔵多段",
+      "priority": "P0",
+      "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+      "sizeBasis": "設計仮予約寸法（製品寸法ではない）",
+      "placementState": "unplaced",
+      "backlogIds": [
+        "BL-008"
+      ],
+      "requiredRectMm": [
+        3300,
+        250,
+        8400,
+        850
+      ]
+    },
+    {
+      "key": "cash",
+      "label": "レジカウンター",
+      "priority": "P0",
+      "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+      "sizeBasis": "設計仮予約寸法（製品寸法ではない）",
+      "placementState": "unplaced",
+      "backlogIds": [
+        "BL-005",
+        "BL-006"
+      ],
+      "requiredRectMm": [
+        300,
+        7750,
+        1700,
+        650
+      ]
+    },
+    {
+      "key": "freezer",
+      "label": "リーチイン冷凍",
+      "priority": "P1",
+      "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+      "sizeBasis": "設計仮予約寸法（製品寸法ではない）",
+      "placementState": "unplaced",
+      "backlogIds": [
+        "BL-040"
+      ],
+      "requiredRectMm": [
+        10900,
+        2550,
+        850,
+        3400
+      ]
+    },
+    {
+      "key": "gondola",
+      "label": "追加棚・連結・エンド部材（独立本体2高さは配置済み、統合検証中）",
+      "priority": "P0",
+      "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+      "sizeBasis": "設計仮予約寸法（製品寸法ではない）",
+      "placementState": "unplaced",
+      "backlogIds": [
+        "BL-003",
+        "BL-027"
+      ]
+    },
+    {
+      "key": "warmer",
+      "label": "カウンターフーズ",
+      "priority": "P0",
+      "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+      "sizeBasis": "設計仮予約寸法（製品寸法ではない）",
+      "placementState": "unplaced",
+      "backlogIds": [
+        "BL-023"
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "key": "route1",
+      "label": "設計動線1",
+      "rectMm": [
+        3300,
+        1150,
+        8500,
+        1250
+      ],
+      "designMinMm": 1250,
+      "source": "設計仮定、対象区間のみ"
+    },
+    {
+      "key": "route2",
+      "label": "設計動線2",
+      "rectMm": [
+        3850,
+        2450,
+        1800,
+        3750
+      ],
+      "designMinMm": 1800,
+      "source": "設計仮定、対象区間のみ"
+    },
+    {
+      "key": "route3",
+      "label": "設計動線3",
+      "rectMm": [
+        6750,
+        2450,
+        1800,
+        3750
+      ],
+      "designMinMm": 1800,
+      "source": "設計仮定、対象区間のみ"
+    },
+    {
+      "key": "route4",
+      "label": "設計動線4",
+      "rectMm": [
+        2200,
+        6250,
+        7200,
+        1200
+      ],
+      "designMinMm": 1200,
+      "source": "設計仮定、対象区間のみ"
+    }
+  ],
+  "zones": [
+    {
+      "key": "z1",
+      "kind": "storage",
+      "rectMm": [
+        0,
+        0,
+        3000,
+        2100
+      ]
+    },
+    {
+      "key": "z2",
+      "kind": "dairy",
+      "rectMm": [
+        3300,
+        0,
+        8700,
+        1500
+      ]
+    },
+    {
+      "key": "z3",
+      "kind": "sales",
+      "rectMm": [
+        1800,
+        2100,
+        10000,
+        4300
+      ]
+    },
+    {
+      "key": "z4",
+      "kind": "checkout",
+      "rectMm": [
+        0,
+        6500,
+        2200,
+        2000
+      ]
+    },
+    {
+      "key": "z5",
+      "kind": "entrance",
+      "rectMm": [
+        4800,
+        8800,
+        2600,
+        1200
+      ]
+    }
+  ]
+}

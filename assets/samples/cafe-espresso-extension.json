@@ -1,0 +1,714 @@
+{
+  "id": "cafe-espresso",
+  "title": "カフェ・エスプレッソ",
+  "storeType": "cafe",
+  "footprintMm": [
+    8000,
+    11000
+  ],
+  "ceilingHeightMm": 2600,
+  "entryMm": [
+    3600,
+    11000,
+    2000
+  ],
+  "notes": [
+    "合成検証用。実店舗・実地計測ではない。",
+    "予約寸法は設計上の仮定。製品公称寸法と別。",
+    "通路目標は図上の参考値。施工、水道、電気、換気、避難、衛生、アクセシビリティ未認証。",
+    "既存BL-033（M26）・BL-034（MOD-2）は明示した載置支持で図上の幾何条件のみ確認。荷重・給排水・電源・衛生・施工・保守空間未確認。"
+  ],
+  "fixtures": [
+    {
+      "key": "fridge",
+      "presetId": "hoshizaki-hr75bt3",
+      "nominalMm": [
+        750,
+        650,
+        1910
+      ],
+      "rectMm": [
+        250,
+        250,
+        750,
+        650
+      ],
+      "xMm": 250,
+      "yMm": 250,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "sink",
+      "presetId": "maruzen-bs2-126n",
+      "nominalMm": [
+        1200,
+        600,
+        800
+      ],
+      "rectMm": [
+        1150,
+        250,
+        1200,
+        600
+      ],
+      "xMm": 1150,
+      "yMm": 250,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "dish",
+      "presetId": "hoshizaki-jwe400tuc",
+      "nominalMm": [
+        600,
+        600,
+        800
+      ],
+      "rectMm": [
+        2450,
+        250,
+        600,
+        600
+      ],
+      "xMm": 2450,
+      "yMm": 250,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "prep",
+      "presetId": "tanico-tre-wt180nb",
+      "nominalMm": [
+        1800,
+        600,
+        850
+      ],
+      "rectMm": [
+        3200,
+        250,
+        1800,
+        600
+      ],
+      "xMm": 3200,
+      "yMm": 250,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "wash",
+      "presetId": "maruzen-bshd064h",
+      "nominalMm": [
+        600,
+        450,
+        1250
+      ],
+      "rectMm": [
+        5200,
+        250,
+        600,
+        450
+      ],
+      "xMm": 5200,
+      "yMm": 250,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "display",
+      "presetId": "hoshizaki-ssb48dt",
+      "nominalMm": [
+        485,
+        450,
+        1410
+      ],
+      "rectMm": [
+        6500,
+        250,
+        485,
+        450
+      ],
+      "xMm": 6500,
+      "yMm": 250,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "seat0-t",
+      "presetId": "ikea-sandsberg-09420394-black",
+      "nominalMm": [
+        1100,
+        670,
+        750
+      ],
+      "rectMm": [
+        3450,
+        5100,
+        1100,
+        670
+      ],
+      "xMm": 3450,
+      "yMm": 5100,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "seat0-c0n",
+      "presetId": "ikea-sandsberg-chair-80605430-black",
+      "nominalMm": [
+        390,
+        470,
+        770
+      ],
+      "rectMm": [
+        3550,
+        4580,
+        390,
+        470
+      ],
+      "xMm": 3550,
+      "yMm": 4580,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "seat0-c0s",
+      "presetId": "ikea-sandsberg-chair-80605430-black",
+      "nominalMm": [
+        390,
+        470,
+        770
+      ],
+      "rectMm": [
+        3550,
+        5820,
+        390,
+        470
+      ],
+      "xMm": 3550,
+      "yMm": 5820,
+      "rotationDeg": 180,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "seat0-c1n",
+      "presetId": "ikea-sandsberg-chair-80605430-black",
+      "nominalMm": [
+        390,
+        470,
+        770
+      ],
+      "rectMm": [
+        4060,
+        4580,
+        390,
+        470
+      ],
+      "xMm": 4060,
+      "yMm": 4580,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "seat0-c1s",
+      "presetId": "ikea-sandsberg-chair-80605430-black",
+      "nominalMm": [
+        390,
+        470,
+        770
+      ],
+      "rectMm": [
+        4060,
+        5820,
+        390,
+        470
+      ],
+      "xMm": 4060,
+      "yMm": 5820,
+      "rotationDeg": 180,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "seat1-t",
+      "presetId": "ikea-sandsberg-09420394-black",
+      "nominalMm": [
+        1100,
+        670,
+        750
+      ],
+      "rectMm": [
+        6000,
+        5100,
+        1100,
+        670
+      ],
+      "xMm": 6000,
+      "yMm": 5100,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "seat1-c0n",
+      "presetId": "ikea-sandsberg-chair-80605430-black",
+      "nominalMm": [
+        390,
+        470,
+        770
+      ],
+      "rectMm": [
+        6100,
+        4580,
+        390,
+        470
+      ],
+      "xMm": 6100,
+      "yMm": 4580,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "seat1-c0s",
+      "presetId": "ikea-sandsberg-chair-80605430-black",
+      "nominalMm": [
+        390,
+        470,
+        770
+      ],
+      "rectMm": [
+        6100,
+        5820,
+        390,
+        470
+      ],
+      "xMm": 6100,
+      "yMm": 5820,
+      "rotationDeg": 180,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "seat1-c1n",
+      "presetId": "ikea-sandsberg-chair-80605430-black",
+      "nominalMm": [
+        390,
+        470,
+        770
+      ],
+      "rectMm": [
+        6610,
+        4580,
+        390,
+        470
+      ],
+      "xMm": 6610,
+      "yMm": 4580,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "seat1-c1s",
+      "presetId": "ikea-sandsberg-chair-80605430-black",
+      "nominalMm": [
+        390,
+        470,
+        770
+      ],
+      "rectMm": [
+        6610,
+        5820,
+        390,
+        470
+      ],
+      "xMm": 6610,
+      "yMm": 5820,
+      "rotationDeg": 180,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "seat2-t",
+      "presetId": "ikea-sandsberg-09420394-black",
+      "nominalMm": [
+        1100,
+        670,
+        750
+      ],
+      "rectMm": [
+        3450,
+        8100,
+        1100,
+        670
+      ],
+      "xMm": 3450,
+      "yMm": 8100,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "seat2-c0n",
+      "presetId": "ikea-sandsberg-chair-80605430-black",
+      "nominalMm": [
+        390,
+        470,
+        770
+      ],
+      "rectMm": [
+        3550,
+        7580,
+        390,
+        470
+      ],
+      "xMm": 3550,
+      "yMm": 7580,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "seat2-c0s",
+      "presetId": "ikea-sandsberg-chair-80605430-black",
+      "nominalMm": [
+        390,
+        470,
+        770
+      ],
+      "rectMm": [
+        3550,
+        8820,
+        390,
+        470
+      ],
+      "xMm": 3550,
+      "yMm": 8820,
+      "rotationDeg": 180,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "seat2-c1n",
+      "presetId": "ikea-sandsberg-chair-80605430-black",
+      "nominalMm": [
+        390,
+        470,
+        770
+      ],
+      "rectMm": [
+        4060,
+        7580,
+        390,
+        470
+      ],
+      "xMm": 4060,
+      "yMm": 7580,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "seat2-c1s",
+      "presetId": "ikea-sandsberg-chair-80605430-black",
+      "nominalMm": [
+        390,
+        470,
+        770
+      ],
+      "rectMm": [
+        4060,
+        8820,
+        390,
+        470
+      ],
+      "xMm": 4060,
+      "yMm": 8820,
+      "rotationDeg": 180,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "seat3-t",
+      "presetId": "ikea-sandsberg-09420394-black",
+      "nominalMm": [
+        1100,
+        670,
+        750
+      ],
+      "rectMm": [
+        6000,
+        8100,
+        1100,
+        670
+      ],
+      "xMm": 6000,
+      "yMm": 8100,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "seat3-c0n",
+      "presetId": "ikea-sandsberg-chair-80605430-black",
+      "nominalMm": [
+        390,
+        470,
+        770
+      ],
+      "rectMm": [
+        6100,
+        7580,
+        390,
+        470
+      ],
+      "xMm": 6100,
+      "yMm": 7580,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "seat3-c0s",
+      "presetId": "ikea-sandsberg-chair-80605430-black",
+      "nominalMm": [
+        390,
+        470,
+        770
+      ],
+      "rectMm": [
+        6100,
+        8820,
+        390,
+        470
+      ],
+      "xMm": 6100,
+      "yMm": 8820,
+      "rotationDeg": 180,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "seat3-c1n",
+      "presetId": "ikea-sandsberg-chair-80605430-black",
+      "nominalMm": [
+        390,
+        470,
+        770
+      ],
+      "rectMm": [
+        6610,
+        7580,
+        390,
+        470
+      ],
+      "xMm": 6610,
+      "yMm": 7580,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "seat3-c1s",
+      "presetId": "ikea-sandsberg-chair-80605430-black",
+      "nominalMm": [
+        390,
+        470,
+        770
+      ],
+      "rectMm": [
+        6610,
+        8820,
+        390,
+        470
+      ],
+      "xMm": 6610,
+      "yMm": 8820,
+      "rotationDeg": 180,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "m26",
+      "presetId": "cimbali-m26dt2cptts-handle600",
+      "nominalMm": [
+        604,
+        600,
+        558
+      ],
+      "rectMm": [
+        3300,
+        250,
+        604,
+        600
+      ],
+      "xMm": 3300,
+      "yMm": 250,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "surface",
+      "supportKey": "prep"
+    },
+    {
+      "key": "mod2",
+      "presetId": "cimbali-mod2-empty-hopper",
+      "nominalMm": [
+        215,
+        405,
+        625
+      ],
+      "rectMm": [
+        4150,
+        350,
+        215,
+        405
+      ],
+      "xMm": 4150,
+      "yMm": 350,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "surface",
+      "supportKey": "prep"
+    }
+  ],
+  "gaps": [
+    {
+      "key": "counter",
+      "label": "提供・会計カウンター",
+      "priority": "P0",
+      "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+      "sizeBasis": "設計仮予約寸法（製品寸法ではない）",
+      "placementState": "unplaced",
+      "backlogIds": [
+        "BL-005",
+        "BL-006"
+      ],
+      "requiredRectMm": [
+        300,
+        2600,
+        3600,
+        650
+      ]
+    },
+    {
+      "key": "pastry",
+      "label": "菓子ショーケース",
+      "priority": "P1",
+      "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+      "sizeBasis": "設計仮予約寸法（製品寸法ではない）",
+      "placementState": "unplaced",
+      "backlogIds": [
+        "BL-031"
+      ],
+      "requiredRectMm": [
+        300,
+        3850,
+        1000,
+        650
+      ]
+    },
+    {
+      "key": "milk",
+      "label": "乳製品保冷",
+      "priority": "P0",
+      "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+      "sizeBasis": "設計仮予約寸法（製品寸法ではない）",
+      "placementState": "unplaced",
+      "backlogIds": [
+        "BL-010",
+        "BL-014"
+      ]
+    },
+    {
+      "key": "filtration",
+      "label": "浄水・給排水",
+      "priority": "P1",
+      "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+      "sizeBasis": "設計仮予約寸法（製品寸法ではない）",
+      "placementState": "unplaced",
+      "backlogIds": [
+        "BL-032"
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "key": "route1",
+      "label": "設計動線1",
+      "rectMm": [
+        0,
+        1000,
+        6000,
+        1450
+      ],
+      "designMinMm": 1450,
+      "source": "設計仮定、対象区間のみ"
+    },
+    {
+      "key": "route2",
+      "label": "設計動線2",
+      "rectMm": [
+        4700,
+        4100,
+        1100,
+        5200
+      ],
+      "designMinMm": 1100,
+      "source": "設計仮定、対象区間のみ"
+    }
+  ],
+  "zones": [
+    {
+      "key": "z1",
+      "kind": "kitchen",
+      "rectMm": [
+        0,
+        0,
+        6000,
+        2400
+      ]
+    },
+    {
+      "key": "z2",
+      "kind": "checkout",
+      "rectMm": [
+        0,
+        2400,
+        4100,
+        1100
+      ]
+    },
+    {
+      "key": "z3",
+      "kind": "dining",
+      "rectMm": [
+        3200,
+        3600,
+        4600,
+        6200
+      ]
+    },
+    {
+      "key": "z4",
+      "kind": "entrance",
+      "rectMm": [
+        3500,
+        10000,
+        2200,
+        1000
+      ]
+    }
+  ]
+}
+

@@ -32,6 +32,10 @@ import vedboNearUrl from '../assets/builtin/ikea-vedbo-10417456-white-v0.1.1-nea
 import vedboFarUrl from '../assets/builtin/ikea-vedbo-10417456-white-v0.1.1-far.glb?inline';
 import agvG390xNearUrl from '../assets/builtin/sdrs-agvg390x-handle4745-v0.1.2-near.glb?inline';
 import agvG390xFarUrl from '../assets/builtin/sdrs-agvg390x-handle4745-v0.1.2-far.glb?inline';
+import kz1200NearUrl from '../assets/builtin/storeexpress-61-651-3-1-black-net-double-v0.1.0-near.glb?inline';
+import kz1200FarUrl from '../assets/builtin/storeexpress-61-651-3-1-black-net-double-v0.1.0-far.glb?inline';
+import kz1650NearUrl from '../assets/builtin/storeexpress-61-651-3-4-black-net-double-v0.1.0-near.glb?inline';
+import kz1650FarUrl from '../assets/builtin/storeexpress-61-651-3-4-black-net-double-v0.1.0-far.glb?inline';
 import zapA25706NearUrl from '../assets/builtin/zap-a25706-single-mesh-925515-v0.1.1-near.glb?inline';
 import zapA25706FarUrl from '../assets/builtin/zap-a25706-single-mesh-925515-v0.1.1-far.glb?inline';
 import fosSingleNearUrl from '../assets/builtin/rakudana-fos-900-470-1500-single-2shelf-v0.1.2-near.glb?inline';
@@ -239,6 +243,10 @@ const records=Object.freeze([
   record('ikea-vedbo-10417456-white','far','VEDBO白（組込・軽量テーブル単体）',vedboFarUrl,'0.1.1'),
   record('sdrs-agvg390x-handle4745','near','AGV-G390X 3面ガラス（組込・閉扉停止）',agvG390xNearUrl,'0.1.2'),
   record('sdrs-agvg390x-handle4745','far','AGV-G390X 3面ガラス（組込・軽量閉扉）',agvG390xFarUrl,'0.1.2'),
+  record('storeexpress-61-651-3-1-black-net-double','near','KZ両面ネットH1200原寸参考',kz1200NearUrl,'0.1.0'),
+  record('storeexpress-61-651-3-1-black-net-double','far','KZ両面ネットH1200原寸参考',kz1200FarUrl,'0.1.0'),
+  record('storeexpress-61-651-3-4-black-net-double','near','KZ両面ネットH1650原寸参考',kz1650NearUrl,'0.1.0'),
+  record('storeexpress-61-651-3-4-black-net-double','far','KZ両面ネットH1650原寸参考',kz1650FarUrl,'0.1.0'),
   record('zap-a25706-single-mesh-925515','near','A25706単体基台のみ（組込・参考）',zapA25706NearUrl,'0.1.1'),
   record('zap-a25706-single-mesh-925515','far','A25706単体基台のみ（組込・軽量参考）',zapA25706FarUrl,'0.1.1'),
   record('rakudana-fos-900-470-1500-single-2shelf','near','FOS片面2段棚（組込・参考姿勢）',fosSingleNearUrl,'0.1.2'),
