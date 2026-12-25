@@ -1,0 +1,76 @@
+{
+  "status": "planning candidate only; no source file edits or app validation",
+  "baseManifestPath": "assets/samples/business-samples-linked.json",
+  "baseManifestSHA256": "1bbfed79d704534928871041b6c4bd7fdefb9d248774d41bfab4ffece24e5bc6",
+  "baseSceneId": "mini-super",
+  "newSceneId": "mini-super-mpr3-receiving-trial",
+  "baseCounts": {
+    "fixtures": 60,
+    "gaps": 9,
+    "routes": 5,
+    "zones": 8
+  },
+  "candidateCounts": {
+    "fixtures": 61,
+    "gaps": 9,
+    "routes": 5,
+    "zones": 8,
+    "planningMemos": 1
+  },
+  "fixture": {
+    "key": "mpr3-c-receiving-trial",
+    "presetId": "makitech-mpr3-c-cage-8576561700-reference",
+    "nominalMm": [
+      857,
+      656,
+      1700
+    ],
+    "rectMm": [
+      1971.5,
+      772,
+      857,
+      656
+    ],
+    "xMm": 1971.5,
+    "yMm": 772,
+    "rotationDeg": 0,
+    "modelState": "P1-static-deployed-empty-cage-closed-retaining-bar-reference",
+    "placement": "floor"
+  },
+  "planningMemo": {
+    "key": "mpr3-c-receiving-trial",
+    "label": "BL044搬入カゴ台車・独立配置試験（元需要未充足）",
+    "detail": "元仮予約X400/Y500 W1200×D2000は未配置のまま。受入区画内の別試験枠X1800/Y500 W1200×D1200に、公式図最外W857×D656×H1700のMPR-3 C型1台をX1971.5/Y772 回転0°・床に静置。残幅343mm/奥行544mm（図上参考）、元予約まで371.5mm、既存設備まで2471.5mm、登録動線矩形まで3672mm。車輪旋回占有・荷重・移動/搬入経路・必要通路・安全・施工・需要充足は未確認。",
+    "state": "layout-trial-not-fulfillment",
+    "backlogIds": [
+      "BL-044"
+    ]
+  },
+  "trialRectMm": [
+    1800,
+    500,
+    1200,
+    1200
+  ],
+  "gapsIncludingBL044KeepExact": true,
+  "routesAndZonesKeepExact": true,
+  "existing60FixturesKeepExact": true,
+  "nearestRectangleChecks": {
+    "fixtures": {
+      "countRectangles": 60,
+      "nearestDistanceMm": 2471.5,
+      "nearestKey": "stock0"
+    },
+    "gaps": {
+      "countRectangles": 7,
+      "nearestDistanceMm": 371.5,
+      "nearestKey": "receiving"
+    },
+    "routes": {
+      "countRectangles": 5,
+      "nearestDistanceMm": 3672.0,
+      "nearestKey": "route1"
+    }
+  },
+  "designLimit": "Static rectangular AABB geometry only; no vehicle maneuver/physical path/clearance/operational or load certification."
+}

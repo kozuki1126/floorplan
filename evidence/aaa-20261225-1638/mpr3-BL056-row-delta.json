@@ -1,0 +1,27 @@
+{
+  "operation": "append only if absent; if earlier BL056 raw proposal exists replace only BL056 with this row; preserve all other rows byte exact including BL044 and FS BL055",
+  "parent": "BL-044",
+  "row": {
+    "backlog_id": "BL-056",
+    "priority": "P1",
+    "family": "樹脂底板ロールボックスパレット（BL-044子候補）",
+    "need_scenarios": "convenience / mini-super / apparel 搬入・品出し",
+    "sample_quantity_range": "1-2（要設計）",
+    "maker": "株式会社マキテック",
+    "candidate_model": "MPR-3 Cタイプ",
+    "nominal_width_mm": "850",
+    "nominal_depth_mm": "650",
+    "nominal_height_mm": "1700",
+    "source_url": "https://www.makitech.co.jp/carry/MPR-3.html",
+    "source_scope_status": "公式MPR-3図/写真照合。呼称850×650×1700、公式図最外857×656×1700、販売店記載859×654.5は相違として分離。Cタイプφ150四輪自在/2ストッパ、内790×595×1449、底板FL212、前閉黄色バーFL1255.8、側3/背5棒φ7/150pitch。",
+    "model_status": "blender_candidate",
+    "related_existing_preset": "BL-044 搬入台車要件未充足",
+    "next_gate": "独立v011 raw3LOD Near3976/Mid1722/Far464・4draw/4mat、公式図最外857×656×1700・φ150四輪接地・格子開口140/70/20・閉バーFL1255.8・前/側背開口・法線/面重複PASS。Near/Mid銀hub/先細フォーク・2前ブレーキ・曲線黄bar詳細の同カメラA/B改善、Far byte同一。静的CPU参考候補採用、アプリ未統合。BL044元予約未充足・別61台mini-super配置計画。支持・荷重・安定性・実移動/折畳/ブレーキ作動・運搬動線/保守・施工未認証。看板/中棚/ベルト別売除外。",
+    "catalog_reference_price_ex_tax_yen": "",
+    "catalog_price_observed_jst": "",
+    "catalog_price_scope": "公式メーカー価格未確認、販売店¥22,880税込は参考のみ。",
+    "candidate_archive": "assets/pilots/MPR3C-static-v011-reference-candidate.zip",
+    "candidate_sha256": "ba547c8740113f5f6e78373228970606d20758c5982f299924fd6d1701f5dd5c",
+    "integration_status": "raw_candidate_studio_reference_only_not_integrated"
+  }
+}

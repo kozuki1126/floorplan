@@ -1,0 +1,130 @@
+{
+  "status": "static reference candidate visual review accepted, app admission pending (no integrated claim)",
+  "presetId": "makitech-mpr3-c-cage-8576561700-reference",
+  "shapeKey": "rollbox-cage-deployed-closed-bar-reference",
+  "category": "furniture",
+  "kind": "custom",
+  "maker": "株式会社マキテック",
+  "model": "MPR-3",
+  "wheelConfiguration": "C (retailer MPR-3C designation alternate only)",
+  "sourceUrl": "https://www.makitech.co.jp/support/download?id=9999",
+  "officialProduct": "https://www.makitech.co.jp/carry/MPR-3.html",
+  "officialDrawingSHA256": "34118a3fe3660ce5b6933a6e087984203b6ab87442ea4d596431dffc8cff5e69",
+  "manufacturerNominalMm": [
+    850,
+    650,
+    1700
+  ],
+  "registeredFixedReferenceMm": [
+    857,
+    656,
+    1700
+  ],
+  "retailerDifferentOuterMm": [
+    859,
+    654.5,
+    1700
+  ],
+  "sourceDifferenceMm": [
+    7,
+    6,
+    0
+  ],
+  "placementMode": "floor",
+  "rootFloorZ": 0,
+  "supportAllowed": false,
+  "canBeSupported": false,
+  "adjustmentAllowed": false,
+  "sourcePriceJPY": null,
+  "retailerRef": "¥22,880税込 observed retailer only, not standard manufacturer price; exclude from manufacturer reference totals",
+  "scope": "static deployed empty rack and closed bar, no caster/folding/brake operation, load/stability, installation, actual transport/clearance. Official source max excludes unknown wheel swept envelope; retail difference not auto corrected.",
+  "sourceNote": "公式MPR-3 Cタイプ図の呼称850×650×1700、固定参考最外857×656×1700。販売店記載859×654.5×1700とは相違。内790×595×1449、底格子FL212・前閉黄色バーFL1255.8、φ150自在4輪・2ストッパ。独立近似φ7棒・格子・車輪/バー部品、看板/中棚/ベルト別売除外。実移動/折畳/ブレーキ作動・荷重/載置支持・安定性・施工未認証。",
+  "GLBs": [
+    {
+      "lod": "near",
+      "sha256": "f58200791ab4174a932c29404dd34a29b8ba921c6df6b8c5bccf649d87c973bc",
+      "bytes": 216688,
+      "triangles": 3976,
+      "draws": 4,
+      "materials": 4,
+      "revision": "0.1.1",
+      "candidateBuiltinFilename": "makitech-mpr3-c-cage-8576561700-reference-v0.1.1-near.glb",
+      "opaqueOnly": true,
+      "effectiveTriangles": 3976,
+      "effectiveDraws": 4
+    },
+    {
+      "lod": "mid",
+      "sha256": "582488d8d0190dcbc7b8fff46ea023ba5e145d378b4737a53e9bb5a6a3c679f0",
+      "bytes": 96352,
+      "triangles": 1722,
+      "draws": 4,
+      "materials": 4,
+      "revision": "0.1.1",
+      "candidateBuiltinFilename": "makitech-mpr3-c-cage-8576561700-reference-v0.1.1-mid.glb",
+      "opaqueOnly": true,
+      "effectiveTriangles": 1722,
+      "effectiveDraws": 4
+    },
+    {
+      "lod": "far",
+      "sha256": "d12a36b395dc418b1b22bf6a35d9c2a78db3f6db9942fb0b611fd52e184d5885",
+      "bytes": 31300,
+      "triangles": 464,
+      "draws": 4,
+      "materials": 4,
+      "revision": "0.1.0",
+      "candidateBuiltinFilename": "makitech-mpr3-c-cage-8576561700-reference-v0.1.0-far.glb",
+      "opaqueOnly": true,
+      "effectiveTriangles": 464,
+      "effectiveDraws": 4
+    }
+  ],
+  "proposedChanges": [
+    {
+      "path": "src/types.ts",
+      "scope": "add exact shape key; no aliases to old wire wagon/retail shelf"
+    },
+    {
+      "path": "src/data/fixtureAssets.ts",
+      "scope": "exact model/preset, dimensions fixed reference857/656/1700, category furniture custom, floor defaults, sourceNote dimension separation. No static type-derived support."
+    },
+    {
+      "path": "src/lib/storage.ts",
+      "scope": "strict known shape persistence; validate exact identity, reject forged host/support/adjustment/revision dimension metadata, preserve generic fallback same ordinary storage behavior, no auto placement."
+    },
+    {
+      "path": "src/lib/fixturePlacement.ts + fixtureAutoPlacement.ts",
+      "scope": "MPR3_PRESET_ID/MPR3_SHAPE; isMpr3Reference by either token; mpr3Identity exact preset+shape+maker+model+kind+canonical source URL; mpr3ExplicitFloor strict phase not demolish, no host/support fields; mpr3Nominal exact .857/.656/1.7, finite axis, valid level, no adjustment. Block use as support AND support-on/wall/ceiling, no reassignment; floor z0."
+    },
+    {
+      "path": "src/lib/fixtureModelStatus.ts",
+      "scope": "exact shape/model/placement/dims and immutable source recognition; edits mismatch/general fallback, informative label incl nominal and max."
+    },
+    {
+      "path": "src/lib/verifiedImportRegistry.ts + builtinAssets.ts + src/assets/builtin",
+      "scope": "register near+mid 0.1.1 and far0.1.0 exact SHA bytes; builtin near/far per existing runtime, add mid builtin only if actually consumed; no re-export/rebatch or fake same revision."
+    },
+    {
+      "path": "src/components/ThreePreview.tsx",
+      "scope": "strict native registration/actual-level check in plan, signature, import and refresh; no generic alias; dedicated far4draw/464tri/4mat budget, opaque; native exact bounds/no scaling and invalid identity generic fallback. Actual mixed61 HOLD separate if normal viewing unavailable, do not relax gates."
+    },
+    {
+      "path": "src/lib/planSvg.ts + fixtureDrawingSvg.ts + fixtureDrawingDxf.ts + Editor2D.tsx",
+      "scope": "accurate 857×656 outer rectangle with symbolic 3-sided cage and front retaining bar; distinguish symbolic projection/deck vs physical sweep, no movement, valid JIS-aware annotation without certification; rotation exact."
+    },
+    {
+      "path": "fixtureSpecificationAudit / export-cost records",
+      "scope": "nominal850×650×1700 vs fixed reference857×656×1700 delta+7/+6/0; alternate retail 859×654.5 not authoritative. Manufacturer price unknown, retail tax included only optional note, no estimate overwrite or reference contribution."
+    },
+    {
+      "path": "new assets/samples/mini-super-mpr3-receiving-trial.json + businessSampleLibrary.ts",
+      "scope": "duplicate mini-super60, preserve old 9 gaps including BL044 and all routes/zones, add 1 fixture and 1 trial memo. No fulfillment claim, exact planning sample as separate choice."
+    }
+  ],
+  "regressions": [
+    "exact IDs/SKU/shape and dimensions only; mutate nominal850/650 instead of857/656, retail alternate, wrong maker/model/source, generic shape, missing/nonfinite level/x/y/rotation and support/host/wall/ceil/demolish/adjustment -> native fail closed generic fallback; JSON legacy/roundtrip stable; no host support even open grate; old StoreExpress wire wagon, shopping cart and shelf unchanged.",
+    "GLB source bytes per LOD auth and raw mesh audit, actual native/far and export independent, no unknown price inclusion, 2D/A3/DXF/CSV and sample preservation. Mixed61 budget measured as separate diagnostic, no native-ready claim without observed pass.",
+    "CAD only integer-mm labels exact and no false dimension rounding; rotated 90/180 source axes actual bounds; gap/route/zone independent AABB and JSON invariance. No operation or support certification."
+  ]
+}
