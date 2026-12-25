@@ -1,0 +1,120 @@
+{
+  "date": "2026-12-25 JST",
+  "scope": "MIHL-10 source and candidate identity, GV-FR next P0 source; documentation only. No construction, fit, operation, load, air movement or regulation approval.",
+  "MIHL10": {
+    "ledger": "BL-036 (existing heating/holding requirement, candidate does not resolve full soup service)",
+    "id": "maruzen-mihl10-back1325-reference",
+    "manufacturer": "マルゼン",
+    "model": "MIHL-10",
+    "pose": "floor-standing, static OFF, bare plate, no cookware/cable/faucet/external sensor",
+    "sourceDrawing": "https://www.maruzen-kitchen.co.jp/pdf/syouninzu/MIHL-10.pdf",
+    "sourceDrawingNote": "Official one-page three-view PDF visually checked. Title/spec table textual glyphs blank in render, official filename/catalog/product page corroborate. Do not invent drawing number/date.",
+    "nominalBodyMm": {
+      "width": 600,
+      "depth": 750,
+      "deckHeight": 450
+    },
+    "documentedFixedVerticalMm": {
+      "bodyDeck": 450,
+      "backAboveDeck": 750,
+      "capAboveBack": 125,
+      "overallHeight": 1325,
+      "backguardDepth": 60
+    },
+    "plate": {
+      "width": 500,
+      "depth": 500,
+      "sideMargins": 50,
+      "frontMargin": 135,
+      "rearGapToBackguard": 55,
+      "closedBare": true
+    },
+    "legs": {
+      "pitchWidth": 486,
+      "pitchDepth": 593,
+      "sideInset": 57,
+      "frontInset": 98,
+      "rearInset": 59,
+      "underBodyFL": 150
+    },
+    "registeredVisualReferenceMm": {
+      "width": 600,
+      "depth": 765,
+      "height": 1325,
+      "depthStatus": "D750 nominal plus conservative independent estimated +15mm front knob; source does not dimension maximum knob. D765 is modeled reference occupancy, not manufacturer dimension or full operating/installation envelope.",
+      "knownVsEstimated": "W600, D750 body, H1325 actual documented vertical; cap width~435/slope, exact knob projection, legs diameter, panel details, ring markings, filter appearance and material colors independently estimated."
+    },
+    "sourceProduct": "https://www.maruzen-kitchen.co.jp/product/warmer-all/ih-stove/item-ih_rtcs_070/",
+    "sourceCatalog": "https://www.maruzen-kitchen.co.jp/catalog/pdf/41531.pdf#page=24",
+    "sourceImage": "https://www.maruzen-kitchen.co.jp/maruzen-cms/wp-content/uploads/2025/10/MIHL-10-1.jpg",
+    "imageCaution": "Manufacturer family photo linked as MIHL-10 shows tall back, cap, control screen/knob, dark plate+two red rings and lower filter; decal may be K family, exact plate/model identity from SKU drawing not text on photo. K and faucet S distinct.",
+    "price": {
+      "JPY": 929000,
+      "tax": "excluded",
+      "checked": "2026-12-25",
+      "type": "official standard reference, not quote",
+      "exclude": "K variant944000, S faucet979000, optional sensor MIHX-C separate, delivery/installation not included"
+    },
+    "candidateEvidence": {
+      "sourceManifest": "/tmp/mihl10-next/output/actual-source-manifest.json (root local reference)",
+      "raw": "prior agent raw PASS, external geometry only: near1202/mid722/far358 tris, 5 draws each. Model candidate already stored; no re-test executed in this research.",
+      "nearSHA256": "ea3ba41e4594519045024f9bc2562c12c850d6e283f0822f696a5c872c248247",
+      "midSHA256": "66de2e5564e3dd7a3d604ead72423c295ad3c22d591b2be6146ebfd14e75a4a0",
+      "farSHA256": "a207d9303d50942e2ba718a459831eda32de746fae92cff7b0cf9318e574349d"
+    },
+    "admission": "Reference floor-only/no support or hosts, exact authored SKU pose and 600×765×1325 modeled reference identity only. Never claim D765 catalog nominal. Exclude automatic pot/load/sensor/electrical/thermal/heating/hygiene/operation/installation and physical clearance certification. MRY, MBK, tenant context unchanged."
+  },
+  "GVFR200": {
+    "ledger": "BL-026 general return terminal child candidate, separate from actual cooking grease hood and building handoff/duct. P0 next because precise standard envelope, useful across retail/restaurant/tenant.",
+    "idProposal": "kyoritsu-gvfr200x200-face216-depth74-reference",
+    "manufacturer": "協立エアテック",
+    "model": "GV-FR 200×200",
+    "variant": "vertical fixed vanes, small 18mm face frame, mounting frame included, no shutter/filter/fire option",
+    "sourceDrawing": {
+      "url": "https://kak-biru.jp/drawing/pdf/air/SG-6239.pdf",
+      "drawingNo": "SG-6239",
+      "date": "2015.08.31",
+      "visual": "three-view screenshot verified; exact size computed from small-frame formulas"
+    },
+    "sourceCatalog": {
+      "url": "https://kak-biru.jp/catalog/pdf/air-diffuser.pdf#page=118",
+      "printedPage": 117,
+      "photo": "manufacturer family photograph, white border and dark fixed vertical slits, not exact 200mm variant photograph; source text verified",
+      "applications": "department store, supermarket, underground station etc. general return; not hot cooking grease smoke extraction"
+    },
+    "sourceDrawingIndex": "https://kak-biru.jp/drawing/index.html",
+    "seller": {
+      "url": "https://www.monotaro.com/p/5749/6216/",
+      "orderCode": "57496216",
+      "verifiedVariant": "GV-FR 200×200, vertical fixed vane",
+      "priceBaseExTaxJPY": 9900,
+      "saleExTaxJPY": 7998,
+      "priceDate": "2026-12-25",
+      "status": "retailer reference and sale price only, not manufacturer official budget; no exact image (not available), manufacturer price unconfirmed"
+    },
+    "exactDerivedFromDrawingMm": {
+      "ductNominalW": 200,
+      "ductNominalH": 200,
+      "visibleOuterW": 216,
+      "visibleOuterH": 216,
+      "visibleFrameWidth": 18,
+      "clearFaceW": 180,
+      "clearFaceH": 180,
+      "backFrameOuterW": 195,
+      "backFrameOuterH": 195,
+      "visibleProjection": 5,
+      "concealedDepth": 69,
+      "totalThickness": 74,
+      "slotPitch": 23,
+      "frameSteelThick": 1,
+      "wallCeilingOpeningReference": 205,
+      "standardDuctCornerHolesMaxW": 200,
+      "standardDuctCornerHolesMaxH": 200,
+      "extraCentralReinforcement": "none for H200 (drawing H>520)"
+    },
+    "orientation": "Reference model local wall-facing width216, verticalH216, front-to-back depth74 (face5+concealed69). Alternative ceiling reference plane width/depth216×216, vertical thickness74, exposed projection5 beneath mounting plane, 69 concealed. Do not interpret as floor or directly assign existing ceiling panel support semantics.",
+    "appearance": "Black 1mm steel back rectangular hollow frame; aluminum extruded A6063S fixed vertical louvers; front small border 18mm, white/neutral finish independent choice from family photo; open air gaps, no transparent flat texture. Four corner face fixing screws shown; top/side standard corner holes source for size200, fastening hardware geometry exact thread/installation excluded. No center reinforcement. Pitch23 confirmed, specific vane count/end spacing/profile thickness not individually dimensioned; use reasonable centered 8-vane static example and state approximation. Exact wall/ceiling opening205 is reference only, never cut existing wall automatically.",
+    "qa": "Raw outer 216×216×74, front5/back69 plane distinction, visible face180 clear, back frame195, real through-slots; LOD budget <=500 far, materials count <=5; orthographic front/side/rear. Do not advertise airflow, filter, heater, damper, fire separation, mounting, support or lease approval.",
+    "backlog": "Add separate P0 child row, allocate fresh BL ID after current ledger check; do not replace BL-026 umbrella/gap. General return terminal is not makeup supply or hood exhaust. Retain KUKEN VHS general supply and FO-150 cover as independent later candidates requiring source/pose verification."
+  }
+}

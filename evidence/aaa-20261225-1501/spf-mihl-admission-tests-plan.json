@@ -1,0 +1,27 @@
+{
+ "status":"design-only, not run",
+ "SPF120":[
+  ["new preset","wall mode; no FL, host, ceiling/roof or floor inferred; 2D reference only"],
+  ["missing FL, finite FL before host","no native render, no export object, FL null; explicit field can persist; after invalid wall still no native"],
+  ["explicit valid FL + unique same-level wall contact","geometric wall reference eligible; raw bottom author FL, top FL+850; no installation flag"],
+  ["wallSide -1 and +1; oblique wall","native rear Y+ mapped to wall contact; front opening faces room; zero wall intersection"],
+  ["non-finite/negative FL; stale/duplicate/missing/wrong-level/demolished wall","fail closed; no fallback zero or auto-height"],
+  ["fixture on floor/surface/ceiling/roof support; host or child support attack","reject native; no support grant"],
+  ["width 1200.1 or D850/H700 variant; model maker shape URL mismatch; adjustment","reject exact native, no scale or alias"],
+  ["door/window opening intersect; malformed opening; high/low wall, stepped ceiling, partial coverage","invalid or HOLD; geometric range does not certify installation"],
+  ["wall moved or removed, opening or ceiling edit","retain user coordinates and authored bottom; unconfirm/detach only; no automatic reposition"],
+  ["clear FL, lock, multi selection, Undo/Redo, JSON restore","clear host/FL status; untouched state where blocked; no inferred value"],
+  ["A3/DXF/CSV","unplaced reference explicitly marked; no confirmed FL when invalid; distinct 1200x700x850 and source side estimate; original design unchanged"],
+  ["raw 3LOD","roof unmachined closed; 1mm shell, H300 apron, 9 open rays; no filter/duct/fan/mount"]
+ ],
+ "MIHL10":[
+  ["labeled exact preset","floor, 600x765x1325 reference, nominal 600x750x450 and total H1325 separately; +15 estimated"],
+  ["edit D750/770","native reject/no scaling; registered delta -15/+5; manufacturer's D difference 0/+20 respectively"],
+  ["legacy MIH02C, S/K, generic ID; maker/model/shape/source mismatch","reject exact native, no alias"],
+  ["wrong mode, host/support/adjustment, malformed dims, demolished/wrong level","reject native and no support grants"],
+  ["actual 3LOD GLB","bounds/ref floor0, near 1202/mid722/far358, 5draw; black 500x500 plate, 2 ring markings, 4 legs pitch486×593; no cookware/cord"],
+  ["A3/DXF/CSV + price audit","nominal vs estimate ref vs authored separately; ¥929000 reference not estimate; no heater operation or BL036 fulfilled"],
+  ["old projects and samples","byte exact JSON when read-only; old fixtures unaffected; legacy price and export contracts kept"],
+  ["native mixed/cold/solo and edited mismatch","strict gates unchanged; cold rollback remains HOLD; GLB export/raw actual separately"]
+ ]
+}
