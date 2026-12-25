@@ -1,0 +1,71 @@
+--- a/src/lib/tenantFrontageElevationSvg.ts
++++ b/src/lib/tenantFrontageElevationSvg.ts
+@@ -264,6 +264,16 @@
+  for(const k of order){const r=ROLES[k]!;
+   a.push(`<rect x="${lx}" y="279" width="4" height="3.5" fill="${r.fill}" stroke="${r.stroke}" stroke-width=".25"${r.dash?` stroke-dasharray="${r.dash}"`:''}/>`,text(lx+5.5,282,r.label,2.6));lx+=75;}
+  a.push(text(10,288,'無着色域は未割当・入口等であり構造壁ではない。斜辺の表示寸法は0.1mm丸め、図形は正本値。印刷時は実際のサイズ。',2.8),
+-  text(10,292,'本図は保存済み概念資料の独立参照。通常の平面図・什器図・数量・費用・施工図・承認出力とは別。',2.8),'</svg>');
++  text(10,292,'本図は保存済み概念資料の独立参照。通常の平面図・什器図・数量・費用・施工図・承認出力とは別。',2.8),
++  // Independent paper-length witness in the unused right footer. The tick
++  // centre distance is exactly 50 paper mm at either already chosen scale.
++  // No geometry resize or scale selection change. Actual printer calibration
++  // remains the reader's measurement, not an output certification.
++  `<g data-role="print-scale-check" data-paper-length-mm="50" data-model-length-mm="${50*scale}" data-scale-denominator="${scale}" stroke="#34464c" stroke-width=".20">`,
++  text(370,286,'印刷確認（図上50 mm）',2.6,' stroke="none" text-anchor="middle"'),
++  line(345,289,395,289,'data-role="print-scale-span"'),
++  ...[345,370,395].map((x,i)=>line(x,287.8,x,290.2,`data-role="print-scale-tick" data-paper-station-mm="${i*25}"`)),
++  text(370,293,`実寸 ${50*scale} mm`,2.6,' stroke="none" text-anchor="middle"'),
++  '</g>','</svg>');
+  return {ok:true,svg:a.join('\n'),profile:TENANT_ELEVATION_PROFILE,scale,edgeId,layoutId:layout.id,omittedUnknownCount:entries.filter(r=>r.key==='unknown-omitted').length,reviewIssues:[...m.reviewIssues]};
+ }
+--- a/src/lib/tenantFrontageElevationSvg.test.ts
++++ b/src/lib/tenantFrontageElevationSvg.test.ts
+@@ -179,3 +179,22 @@
+   expect(JSON.stringify([c,layout])).toBe(before);
+  });
+ });
++
++describe('A3 physical print calibration witness',()=>{
++ it.each([[4,20,1000],[8,50,2500]] as const)('keeps scale and existing geometry, %sm at 1:%s maps 50 paper mm to %s model mm',(width,scale,model)=>{
++  const c=context([{x:0,y:0},{x:width,y:0},{x:width,y:12},{x:0,y:12}]);
++  const ls=[l([panel('calibration-control',rect(0,width*1000,0,2600))])],before=JSON.stringify([c,ls]);
++  const r=ok(c,ls,'edge2'),s=r.svg;
++  expect(r.scale).toBe(scale);expect(n(tag(s,'elevation-profile'),'data-frame-paper-width')*scale).toBe(width*1000);
++  const g=s.match(/<g data-role="print-scale-check"[^>]*>[\s\S]*?<\/g>/g);
++  expect(g).toHaveLength(1);const span=tag(g![0]!,'print-scale-span'),group=tag(g![0]!,'print-scale-check');
++  expect(n(group,'data-paper-length-mm')).toBe(50);expect(n(group,'data-model-length-mm')).toBe(model);expect(n(group,'data-scale-denominator')).toBe(scale);
++  expect(n(span,'x2')-n(span,'x1')).toBe(50);expect(n(span,'y1')).toBe(n(span,'y2'));
++  const ticks=[...g![0]!.matchAll(/<line[^>]*data-role="print-scale-tick"[^>]*>/g)].map(x=>x[0]!);
++  expect(ticks.map(t=>n(t,'data-paper-station-mm'))).toEqual([0,25,50]);expect(ticks.map(t=>n(t,'x1'))).toEqual([345,370,395]);
++  expect(ticks.every(t=>n(t,'x1')===n(t,'x2')&&n(t,'y1')<289&&n(t,'y2')>289)).toBe(true);
++  expect(g![0]).toContain('印刷確認（図上50 mm）');expect(g![0]).toContain('実寸 '+model+' mm');
++  expect(s).toContain('印刷時は実際のサイズ');expect(s).toContain('概念・施工/承認未確認');
++  expect(JSON.stringify([c,ls])).toBe(before);
++ });
++});
+--- a/src/lib/tenantFrontageElevationPdf.test.ts
++++ b/src/lib/tenantFrontageElevationPdf.test.ts
+@@ -4,6 +4,7 @@
+ import {TENANT_PDF_FONT_PACK_PATH} from './tenantFrontagePdfFontCoverage';
+ import type {Level,TenantContextV1,TenantFrontageLayoutV1} from '../types';
+ import {buildTenantFrontageNativePdf} from './tenantFrontageElevationPdf';
++import {buildTenantFrontageElevationSvg} from './tenantFrontageElevationSvg';
+ import type {TenantElevationDownloadInput} from './tenantFrontageElevationDownload';
+ const level:Level={id:'ground',name:'1階',height:3.5,elevation:1.2345,locked:false};
+ const source={state:'reference',label:'合成参考資料（承認なし）',documentRef:'図面 A & B',recordedOn:'2026-12-25'} as const;
+@@ -52,3 +53,15 @@
+   const r=buildTenantFrontageNativePdf({...input,context:c},fonts);expect(r).toMatchObject({ok:false,issue:'font-glyph-hold'});expect('buffer'in r).toBe(false);
+  });
+ });
++
++it('print witness uses existing supported native font and line dialect at both physical scales',()=>{
++ for(const [w,scale] of [[4,20],[8,50]] as const){
++  const c=context(w),one={...layout,elements:[{id:'panel',kind:'panel' as const,panelKind:'opaque' as const,evidence:source,rect:{startStationMm:0,endStationMm:w*1000,bottomFlMm:0,topFlMm:2600}}]};
++  const sourceSvg=buildTenantFrontageElevationSvg(c,[level],[one],'edge-2');if(!sourceSvg.ok)throw Error(sourceSvg.issue);
++  const expectTexts=[...sourceSvg.svg.matchAll(/<text\b/g)].length;
++  const r=buildTenantFrontageNativePdf({...input,context:c,layouts:[one]},fonts);if(!r.ok)throw Error(JSON.stringify(r));
++  expect(r.scale).toBe(scale);expect(r.textOps).toBe(expectTexts);expect(r.imageOps).toBe(0);
++  expect(sourceSvg.svg).toContain('data-model-length-mm="'+(scale*50)+'"');
++  expect(new TextDecoder().decode(r.buffer)).toContain('/ToUnicode');
++ }
++});

@@ -1,4 +1,5 @@
 import { Armchair, Banknote, LayoutGrid, ScanLine } from 'lucide-react';
+import './MetricsFixtureEstimateDisclosure.css';
 import type { Fixture, StoreProject, Zone } from '../types';
 import { computeMetrics } from '../lib/metrics';
 import { formatArea, formatYen } from '../lib/geometry';
@@ -29,6 +30,8 @@ export function MetricsPanel({ project, zones, fixtures, analysis, scope, onScop
   const registeredCost = Math.round(analysis.totalCostYen);
   const budgetUsedRatio = scope.kind === 'building' && project.budgetYen > 0 ? registeredCost / project.budgetYen : null;
   const fixtureCostLines = analysis.costLines.filter((line) => line.category === 'fixture');
+  const fixtureCostQuantity=fixtureCostLines.reduce((sum,line)=>sum+line.quantity,0);
+  const fixtureCostTotalLabel=formatYen(Math.round(fixtureCostLines.reduce((sum,line)=>sum+line.subtotalYen,0)));
   const manufacturerBudget=analysis.manufacturerReferenceBudget;
 
   const stats: { icon: React.ReactNode; label: string; value: string; sub?: string }[] = [
@@ -118,6 +121,12 @@ export function MetricsPanel({ project, zones, fixtures, analysis, scope, onScop
         {fixtureCostLines.length === 0 ? (
           <p className="hint">新設什器の概算対象がありません。「什器自動配置」または右上の什器パレットから追加してください。</p>
         ) : (
+          <details key={scope.kind+':'+(scope.levelId??'all')} className="panel-disclosure fixture-estimate-disclosure" data-role="fixture-estimate-disclosure">
+            <summary aria-label={`新設什器の登録概算内訳：合計数量 ${fixtureCostQuantity}、概算合計 ${fixtureCostTotalLabel}`}
+              onKeyDown={event=>{if(event.code==='Space'||event.key===' ')event.stopPropagation();}}>
+              <span>新設什器の概算内訳</span>
+              <span className="fixture-estimate-summary-value"><span>数 {fixtureCostQuantity}</span><strong>{fixtureCostTotalLabel}</strong></span>
+            </summary>
           <table className="cost-table fixture-estimate-cost-table" data-role="fixture-estimate-cost-table" role="table" aria-label="新設什器の登録概算内訳">
             <thead className="sr-only" role="rowgroup">
               <tr role="row">
@@ -140,12 +149,13 @@ export function MetricsPanel({ project, zones, fixtures, analysis, scope, onScop
             <tfoot role="rowgroup">
               <tr role="row">
                 <td role="cell">合計</td>
-                <td role="cell" className="num" data-cost-label="数" aria-label={`合計数量 ${fixtureCostLines.reduce((sum, line) => sum + line.quantity, 0)}`}><span className="fixture-cost-value">{fixtureCostLines.reduce((sum, line) => sum + line.quantity, 0)}</span></td>
+                <td role="cell" className="num" data-cost-label="数" aria-label={`合計数量 ${fixtureCostQuantity}`}><span className="fixture-cost-value">{fixtureCostQuantity}</span></td>
                 <td role="cell" className="fixture-cost-empty" />
-                <td role="cell" className="num" data-cost-label="金額" aria-label={`概算合計 ${formatYen(Math.round(fixtureCostLines.reduce((sum, line) => sum + line.subtotalYen, 0)))}`}><span className="fixture-cost-value">{formatYen(Math.round(fixtureCostLines.reduce((sum, line) => sum + line.subtotalYen, 0)))}</span></td>
+                <td role="cell" className="num" data-cost-label="金額" aria-label={`概算合計 ${fixtureCostTotalLabel}`}><span className="fixture-cost-value">{fixtureCostTotalLabel}</span></td>
               </tr>
             </tfoot>
           </table>
+          </details>
         )}
         {analysis.costLines.some((line) => line.category !== 'fixture') && (
           <table className="cost-table">

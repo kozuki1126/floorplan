@@ -1,0 +1,33 @@
+/* Overview-first fixture estimate: native details with unchanged item-table width. */
+.metrics .fixture-estimate-disclosure {
+  border: 0;
+  background: transparent;
+  min-width: 0;
+}
+.metrics .fixture-estimate-disclosure > summary {
+  min-height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--bg-input) 72%, transparent);
+  gap: 4px;
+}
+.metrics .fixture-estimate-disclosure[open] > summary {
+  margin-bottom: 4px;
+}
+.metrics .fixture-estimate-summary-value {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  min-width: 0;
+  color: var(--text-dim);
+  font-size: 11.5px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.metrics .fixture-estimate-summary-value > strong {
+  color: var(--text);
+}

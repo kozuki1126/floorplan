@@ -1,0 +1,43 @@
+{
+  "status": "STAGED_STATIC_ONLY",
+  "base": "/workspace/scratch/ccdb7c42ce26/atomic-adopted-metrics-estimate-current",
+  "candidate": "/workspace/scratch/ccdb7c42ce26/metrics-adopted-mpr61-native-source-timing-current",
+  "changedPaths": [
+    {
+      "path": "src/components/ThreePreview.tsx",
+      "beforeSha256": "1727f9646d3b5510bcc7a25cb07a293b8edce23e85471ee87b38d6b93ac9c5e3",
+      "afterSha256": "2a1555dc18214f6a077f80e318897541ac8cce15ef07e0afb927b1ae0af8fea5"
+    }
+  ],
+  "unchangedSourceAndAssetFiles": 936,
+  "configHashes": {
+    "index.html": "b014a7e5d65a005d7a0fab88d0600ef87c3268df0a465be176a81f8596eb58fd",
+    "package.json": "d5bcd138e676fc773b489004108e1c128b1be740829b75c7d11a7dc6b2936085",
+    "tsconfig.app.json": "13be63b3bfc9c0ee08500ff4e46c105b2dcc59a89807d871b63afd5cddd42387",
+    "tsconfig.json": "770b4140bbb581e2dfd9ea9946ffc9c75a1d86ba7d2db5f77c83e37cbdf9d808",
+    "tsconfig.node.json": "7bcafaef7cb494b44fc1123b4de6bf3d99d03885d9a16c6eca31bac60bc4a586",
+    "vite.config.ts": "d2d1dd00bb77530bd35d9ed685e8b1c46a10ba1f7ebe575f79dc64124eac4e98"
+  },
+  "basePackageLockAbsent": true,
+  "symlinkTargets": {
+    "node_modules": "/tmp/floorplan-20261223/repo/node_modules",
+    "scripts": "/tmp/floorplan-20261223/repo/scripts",
+    "public": "/workspace/scratch/ccdb7c42ce26/vtb20-p3g-m4-integration-current/public",
+    "docs": "/tmp/floorplan-20261223/repo/docs",
+    "benchmarks": "/tmp/floorplan-20261223/repo/benchmarks",
+    "artifacts": "/tmp/floorplan-20261223/repo/artifacts"
+  },
+  "distCopied": false,
+  "diagnosticBuildFlag": "VITE_MPR61_NATIVE_SOURCE_TIMING_DIAGNOSTIC=1",
+  "productionAtomicPilotFlag": "OFF (do not set opt-in flag)",
+  "runnerSourcePin": "2a1555dc18214f6a077f80e318897541ac8cce15ef07e0afb927b1ae0af8fea5",
+  "runnerAndProofHashes": {
+    "native-source-timing.patch": "a76fba024b51d3388b1a327a69d0c52cfa55329ecb0d9db485b0ffde9d646ad9",
+    "run-mpr61-native-source-timing.py": "99b4eadd8189164b3ebd175532ce0c4abb1c200527fd4f57845ff01444a65db8",
+    "compare-mpr61-native-source-timing.py": "8975cd6d31232578410c3224e87059feeb8510b2c0f1c7eece9884a6f3ca615e",
+    "RUNBOOK.md": "84320e57314900ae27ddfe9a75e9e37b044faecc5750be419c4a8032a7d80bae"
+  },
+  "baselineManifestSha256": "bcef20ef18c0bc385049d137e475de727c5dc70aad1c73312556c1e6563b144d",
+  "buildAndTests": "NOT RUN",
+  "baseSourceUntouched": true
+}
