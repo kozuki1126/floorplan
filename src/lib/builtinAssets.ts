@@ -66,6 +66,8 @@ import vtb20NearUrl from '../assets/builtin/glory-vtb20-closed-ticket-reference-
 import vtb20FarUrl from '../assets/builtin/glory-vtb20-closed-ticket-reference-d360-estimated-v0.1.1-far.glb?inline';
 import mpr3NearUrl from '../assets/builtin/makitech-mpr3-c-cage-8576561700-reference-v0.1.1-near.glb?inline';
 import mpr3FarUrl from '../assets/builtin/makitech-mpr3-c-cage-8576561700-reference-v0.1.0-far.glb?inline';
+import checkoutCutawayNearUrl from '../assets/builtin/storeexpress-61-830-2-1-white-cutaway-h900-reference-v0.1.0-near.glb?inline';
+import checkoutCutawayFarUrl from '../assets/builtin/storeexpress-61-830-2-1-white-cutaway-h900-reference-v0.1.0-far.glb?inline';
 import checkoutSmalltopNearUrl from '../assets/builtin/storeexpress-61-830-18-1-white-smalltop-open-h1100-v0.1.0-near.glb?inline';
 import checkoutSmalltopFarUrl from '../assets/builtin/storeexpress-61-830-18-1-white-smalltop-open-h1100-v0.1.0-far.glb?inline';
 import mgf18kNearUrl from '../assets/builtin/maruzen-mgf18k-bg-chimney1015-v0.1.2-near.glb?inline';
@@ -327,6 +329,8 @@ const records=Object.freeze([
   record('glory-vtb20-closed-ticket-reference-d360-estimated','far','VT-B20（閉・空・OFF・64口座・D360推定）',vtb20FarUrl,'0.1.1'),
   record('makitech-mpr3-c-cage-8576561700-reference','near','MPR-3（組込・展開空・閉黄バー・C型）',mpr3NearUrl,'0.1.1'),
   record('makitech-mpr3-c-cage-8576561700-reference','far','MPR-3（組込・展開空・閉黄バー・C型）',mpr3FarUrl,'0.1.0'),
+  record('storeexpress-61-830-2-1-white-cutaway-h900-reference','near','61-830-2-1（切欠き高低面・閉引出し静止参考）',checkoutCutawayNearUrl,'0.1.0'),
+  record('storeexpress-61-830-2-1-white-cutaway-h900-reference','far','61-830-2-1（切欠き高低面・閉引出し静止参考）',checkoutCutawayFarUrl,'0.1.0'),
   record('storeexpress-61-830-18-1-white-smalltop-open-h1100','near','61-830-18-1（組込・白小天板付H1100静止参考）',checkoutSmalltopNearUrl,'0.1.0'),
   record('storeexpress-61-830-18-1-white-smalltop-open-h1100','far','61-830-18-1（組込・白開口・小天板軽量参考）',checkoutSmalltopFarUrl,'0.1.0'),
   record('maruzen-mgf18k-bg-chimney1015','near','MGF-18K（組込・BG煙突込H1015空槽参考）',mgf18kNearUrl,'0.1.2'),

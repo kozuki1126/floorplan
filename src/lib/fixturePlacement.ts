@@ -10,7 +10,7 @@ export function fixturePlacementMode(fixture: Fixture): FixturePlacementMode {
 
 /** Explicit drawing-axis translation only; no implicit changes to attached equipment. */
 export function canPreciselyNudgeFixture(fixture:Fixture,fixtures:readonly Fixture[]):boolean {
-  return (!isMbk4Reference(fixture)||mbk4ExplicitFloor(fixture))&&(!isMihl10Reference(fixture)||mihl10ExplicitFloor(fixture))&&(!isMrs060Reference(fixture)||mrs060ExplicitFloor(fixture))&&(!isVtb20Reference(fixture)||vtb20ExplicitFloor(fixture))&&(!isNkb120Reference(fixture)||nkb120ExplicitFloor(fixture))&&(!isMpr3Reference(fixture)||mpr3ExplicitFloor(fixture))&&(!isMrycl06Reference(fixture)||mrycl06ExplicitFloor(fixture))&&(!isHr120btReference(fixture)||hr120btExplicitFloor(fixture))&&(!isTreWtNbReference(fixture)||treWtNbExplicitFloor(fixture))&&(!isKzBoardReference(fixture)||kzBoardExplicitFloor(fixture))&&(!isSar350tvcReference(fixture)||sar350tvcExplicitFloor(fixture))&&(!isBs096BgReference(fixture)||bs096BgExplicitFloor(fixture))&&(!isCheckoutSmalltopReference(fixture)||checkoutSmalltopExplicitFloor(fixture))&&(!isMgf18kReference(fixture)||mgf18kExplicitFloor(fixture))&&(!isAs25cReference(fixture)||as25cExplicitFloor(fixture))&&fixturePlacementMode(fixture)==='floor' && !fixture.locked && fixture.phase!=='demolish'
+  return (!isMbk4Reference(fixture)||mbk4ExplicitFloor(fixture))&&(!isMihl10Reference(fixture)||mihl10ExplicitFloor(fixture))&&(!isMrs060Reference(fixture)||mrs060ExplicitFloor(fixture))&&(!isVtb20Reference(fixture)||vtb20ExplicitFloor(fixture))&&(!isNkb120Reference(fixture)||nkb120ExplicitFloor(fixture))&&(!isMpr3Reference(fixture)||mpr3ExplicitFloor(fixture))&&(!isMrycl06Reference(fixture)||mrycl06ExplicitFloor(fixture))&&(!isHr120btReference(fixture)||hr120btExplicitFloor(fixture))&&(!isTreWtNbReference(fixture)||treWtNbExplicitFloor(fixture))&&(!isKzBoardReference(fixture)||kzBoardExplicitFloor(fixture))&&(!isSar350tvcReference(fixture)||sar350tvcExplicitFloor(fixture))&&(!isBs096BgReference(fixture)||bs096BgExplicitFloor(fixture))&&(!isCheckoutSmalltopReference(fixture)||checkoutSmalltopExplicitFloor(fixture))&&(!isCheckoutCutawayReference(fixture)||checkoutCutawayExplicitFloor(fixture))&&(!isMgf18kReference(fixture)||mgf18kExplicitFloor(fixture))&&(!isAs25cReference(fixture)||as25cExplicitFloor(fixture))&&fixturePlacementMode(fixture)==='floor' && !fixture.locked && fixture.phase!=='demolish'
     && !fixture.supportFixtureId && !fixture.hostWallId
     && Number.isFinite(fixture.x) && Number.isFinite(fixture.y)
     && !fixtures.some(child=>child.supportFixtureId===fixture.id);
@@ -26,7 +26,7 @@ export function preciseFixtureNudge(fixtures:Fixture[],id:string,levelId:string,
 export const FLOOR_FIXTURE_REFERENCE_DATUMS=['x-center','y-center','x-min','x-max','y-min','y-max'] as const;
 export type FloorFixtureReferenceDatum=typeof FLOOR_FIXTURE_REFERENCE_DATUMS[number];
 export function isFloorFixtureAlignmentReference(fixture:Fixture,reference:Fixture):boolean {
-  return (!isMbk4Reference(reference)||mbk4ExplicitFloor(reference))&&(!isMihl10Reference(reference)||mihl10ExplicitFloor(reference))&&(!isMrs060Reference(reference)||mrs060ExplicitFloor(reference))&&(!isVtb20Reference(reference)||vtb20ExplicitFloor(reference))&&(!isNkb120Reference(reference)||nkb120ExplicitFloor(reference))&&(!isMpr3Reference(reference)||mpr3ExplicitFloor(reference))&&(!isMrycl06Reference(reference)||mrycl06ExplicitFloor(reference))&&(!isHr120btReference(reference)||hr120btExplicitFloor(reference))&&(!isTreWtNbReference(reference)||treWtNbExplicitFloor(reference))&&(!isKzBoardReference(reference)||kzBoardExplicitFloor(reference))&&(!isSar350tvcReference(reference)||sar350tvcExplicitFloor(reference))&&(!isBs096BgReference(reference)||bs096BgExplicitFloor(reference))&&(!isCheckoutSmalltopReference(reference)||checkoutSmalltopExplicitFloor(reference))&&(!isMgf18kReference(reference)||mgf18kExplicitFloor(reference))&&fixture.id!==reference.id&&fixture.levelId===reference.levelId&&fixturePlacementMode(reference)==='floor'
+  return (!isMbk4Reference(reference)||mbk4ExplicitFloor(reference))&&(!isMihl10Reference(reference)||mihl10ExplicitFloor(reference))&&(!isMrs060Reference(reference)||mrs060ExplicitFloor(reference))&&(!isVtb20Reference(reference)||vtb20ExplicitFloor(reference))&&(!isNkb120Reference(reference)||nkb120ExplicitFloor(reference))&&(!isMpr3Reference(reference)||mpr3ExplicitFloor(reference))&&(!isMrycl06Reference(reference)||mrycl06ExplicitFloor(reference))&&(!isHr120btReference(reference)||hr120btExplicitFloor(reference))&&(!isTreWtNbReference(reference)||treWtNbExplicitFloor(reference))&&(!isKzBoardReference(reference)||kzBoardExplicitFloor(reference))&&(!isSar350tvcReference(reference)||sar350tvcExplicitFloor(reference))&&(!isBs096BgReference(reference)||bs096BgExplicitFloor(reference))&&(!isCheckoutSmalltopReference(reference)||checkoutSmalltopExplicitFloor(reference))&&(!isCheckoutCutawayReference(reference)||checkoutCutawayExplicitFloor(reference))&&(!isMgf18kReference(reference)||mgf18kExplicitFloor(reference))&&fixture.id!==reference.id&&fixture.levelId===reference.levelId&&fixturePlacementMode(reference)==='floor'
     &&reference.phase!=='demolish'&&!reference.hostWallId&&!reference.supportFixtureId
     &&[reference.x,reference.y,reference.rotation,reference.width,reference.depth].every(Number.isFinite)
     &&reference.width>0&&reference.depth>0;
@@ -111,7 +111,7 @@ export function planFloorFixtureWallGap(fixture:Fixture, fixtures:readonly Fixtu
 }
 
 export function isSurfacePlaceable(fixture: Fixture): boolean {
-  return !isMbk4Reference(fixture)&&!isMihl10Reference(fixture)&&!isMrs060Reference(fixture)&&!isNkb120Reference(fixture)&&!isVtb20Reference(fixture)&&!isMpr3Reference(fixture)&&!isMrycl06Reference(fixture)&&!isHr120btReference(fixture)&&!isTreWtNbReference(fixture)&&!isKzBoardReference(fixture)&&!isSar350tvcReference(fixture)&&!isBs096BgReference(fixture)&&!isCheckoutSmalltopReference(fixture)&&!isMgf18kReference(fixture)&&fixturePlacementMode(fixture) === 'surface';
+  return !isMbk4Reference(fixture)&&!isMihl10Reference(fixture)&&!isMrs060Reference(fixture)&&!isNkb120Reference(fixture)&&!isVtb20Reference(fixture)&&!isMpr3Reference(fixture)&&!isMrycl06Reference(fixture)&&!isHr120btReference(fixture)&&!isTreWtNbReference(fixture)&&!isKzBoardReference(fixture)&&!isSar350tvcReference(fixture)&&!isBs096BgReference(fixture)&&!isCheckoutCutawayReference(fixture)&&!isCheckoutSmalltopReference(fixture)&&!isMgf18kReference(fixture)&&fixturePlacementMode(fixture) === 'surface';
 }
 
 export const VISUAL_ONLY_RICE_CART_PRESET_ID='maruzen-cr44';
@@ -777,6 +777,14 @@ export function bs096BgNominal(f:Fixture):boolean {
   &&[f.x,f.y,f.rotation,f.width,f.depth,f.height].every(Number.isFinite)
   &&Math.abs(f.width-.900)<=1e-9&&Math.abs(f.depth-.600)<=1e-9&&Math.abs((f.height??0)-.950)<=1e-9;
 }
+export const CHECKOUT_CUTAWAY_PRESET_ID='storeexpress-61-830-2-1-white-cutaway-h900-reference';
+export const CHECKOUT_CUTAWAY_SHAPE='checkout-cutaway-open-reference';
+/** Either dedicated token prohibits alternate mounting/support even after edits. */
+export function isCheckoutCutawayReference(f:Fixture):boolean {return f.assetPresetId===CHECKOUT_CUTAWAY_PRESET_ID||f.shapeKey===CHECKOUT_CUTAWAY_SHAPE;}
+export function checkoutCutawayExplicitFloor(f:Fixture):boolean {return f.placementMode==='floor'&&f.phase!=='demolish'&&f.supportFixtureId===undefined&&f.hostWallId===undefined&&f.hostWallSide===undefined&&f.wallMountBaseElevation===undefined;}
+export function checkoutCutawayIdentity(f:Fixture):boolean {return f.assetPresetId===CHECKOUT_CUTAWAY_PRESET_ID&&f.shapeKey===CHECKOUT_CUTAWAY_SHAPE&&f.kind==='counter'&&f.manufacturer==='ストア・エキスプレス'&&f.model==='61-830-2-1'&&f.sourceUrl==='https://www.store-express.com/shop/g/g61-830-2-1/';}
+/** Dedicated fixed reference only, no support plane or edited-dimension native scale. */
+export function checkoutCutawayNominal(f:Fixture):boolean {return checkoutCutawayIdentity(f)&&checkoutCutawayExplicitFloor(f)&&f.adjustment===undefined&&typeof f.levelId==='string'&&f.levelId.length>0&&[f.x,f.y,f.rotation,f.width,f.depth,f.height].every(Number.isFinite)&&Math.abs(f.width-1.2)<=1e-9&&Math.abs(f.depth-.6)<=1e-9&&Math.abs((f.height??0)-.9)<=1e-9;}
 export const CHECKOUT_SMALLTOP_PRESET_ID='storeexpress-61-830-18-1-white-smalltop-open-h1100';
 export const CHECKOUT_SMALLTOP_SHAPE='checkout-smalltop-open-reference';
 /** Either dedicated token retains the no-support floor-only contract after edits. */
@@ -1200,6 +1208,7 @@ export function fixtureSupportPlane(fixture:Fixture):FixtureSupportPlane|null {
   if(isKzBoardReference(fixture))return null;
   if(isSar350tvcReference(fixture))return null;
   if(isBs096BgReference(fixture))return null;
+  if(isCheckoutCutawayReference(fixture))return null;
   if(isCheckoutSmalltopReference(fixture))return null;
   if(isMgf18kReference(fixture))return null;
   if(isAs25cReference(fixture))return null;
@@ -1321,6 +1330,7 @@ export function ceilingPanelHostElevation(fixture:Fixture,storeyHeight:number,ce
   if(isKzBoardReference(fixture))return null;
   if(isSar350tvcReference(fixture))return null;
   if(isBs096BgReference(fixture))return null;
+  if(isCheckoutCutawayReference(fixture))return null;
   if(isCheckoutSmalltopReference(fixture))return null;
   if(isMgf18kReference(fixture))return null;
   if(isAs25cReference(fixture))return null;
@@ -1350,6 +1360,7 @@ export function directCeilingReferenceHostElevation(fixture:Fixture,storeyHeight
   if(isKzBoardReference(fixture))return null;
   if(isSar350tvcReference(fixture))return null;
   if(isBs096BgReference(fixture))return null;
+  if(isCheckoutCutawayReference(fixture))return null;
   if(isCheckoutSmalltopReference(fixture))return null;
   if(isMgf18kReference(fixture))return null;
   if(isAs25cReference(fixture))return null;
@@ -1397,6 +1408,7 @@ export function fixturePlacementBaseElevation(fixture: Fixture, fixtures: Fixtur
   if(isKzBoardReference(fixture))return 0; // Floor proxy origin, never a confirmed installation.
   if(isSar350tvcReference(fixture))return 0; // Floor proxy origin, never a confirmed installation.
   if(isBs096BgReference(fixture))return 0; // Floor proxy origin, never a confirmed installation.
+  if(isCheckoutCutawayReference(fixture))return 0; // Static floor proxy, not certified support.
   if(isCheckoutSmalltopReference(fixture))return 0; // Floor proxy origin, never a confirmed installation.
   if(isMgf18kReference(fixture))return 0; // Floor proxy origin, never a confirmed installation.
   if(isAs25cReference(fixture))return 0; // Authored proxy origin, never physical installation approval.
@@ -1434,6 +1446,7 @@ function wallFixtureBasis(fixture:Fixture, wall:Wall) {
   if(isKzBoardReference(fixture))return null;
   if(isSar350tvcReference(fixture))return null;
   if(isBs096BgReference(fixture))return null;
+  if(isCheckoutCutawayReference(fixture))return null;
   if(isCheckoutSmalltopReference(fixture))return null;
   if(isMgf18kReference(fixture))return null;
   if(isAs25cReference(fixture))return null;
@@ -1609,6 +1622,7 @@ export function isValidFixtureSupport(fixtures: Fixture[], child: Fixture, suppo
   if(isKzBoardReference(child)||isKzBoardReference(support))return false;
   if(isSar350tvcReference(child)||isSar350tvcReference(support))return false;
   if(isBs096BgReference(child)||isBs096BgReference(support))return false;
+  if(isCheckoutCutawayReference(child)||isCheckoutCutawayReference(support))return false;
   if(isCheckoutSmalltopReference(child)||isCheckoutSmalltopReference(support))return false;
   if(isMgf18kReference(child)||isMgf18kReference(support))return false;
   if(isAs25cReference(child)||isAs25cReference(support))return false;
@@ -2013,6 +2027,8 @@ export function measureFixtureAuthoredEnvelope(fixture:Fixture,fixtures:Fixture[
     if(sar350tvcExplicitFloor(fixture))bottom=0;
   }else if(isBs096BgReference(fixture)){
     if(bs096BgExplicitFloor(fixture))bottom=0;
+  }else if(isCheckoutCutawayReference(fixture)){
+    if(checkoutCutawayExplicitFloor(fixture))bottom=0;
   }else if(isCheckoutSmalltopReference(fixture)){
     if(checkoutSmalltopExplicitFloor(fixture))bottom=0;
   }else if(isMgf18kReference(fixture)){

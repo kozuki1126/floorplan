@@ -1,3 +1,4 @@
+import {checkoutCutawayDrawingReference,checkoutCutawayPlanMarks} from '../lib/checkoutCutawayDrawingReference';
 import {nkb120DrawingReference,nkb120PlanMarks} from '../lib/nkb120DrawingReference';
 import {vtb20DrawingReference,vtb20PlanMarks} from '../lib/vtb20DrawingReference';
 import {mpr3DrawingReference,mpr3PlanMarks} from '../lib/mpr3DrawingReference';
@@ -2829,7 +2830,7 @@ export function Editor2D({
                   strokeWidth={1.4 / scale}
                   pointerEvents="none"
                 />
-                <FixturePlanSymbol fixture={fixture} fixtures={fixtures} refrigeration={strictRefrigerationDrawingReference(fixture,fixtureTypes,levelIds,assets)} bwWidth={bwWidthDrawingReference(fixture,fixtureTypes,levelIds,assets)} checkoutProofer={checkoutProoferDrawingReference(fixture,fixtureTypes,levelIds,assets)} bs096={bs096DrawingReference(fixture,fixtureTypes,levelIds,assets)} sar350={sar350tvcDrawingReference(fixture,fixtureTypes,levelIds,assets)} kzBoard={kzBoardDrawingReference(fixture,fixtureTypes,levelIds,assets)} treNb={treWtNbDrawingReference(fixture,fixtureTypes,levelIds,assets)} hr120bt={hr120btDrawingReference(fixture,fixtureTypes,levelIds,assets)} mrycl06={mrycl06DrawingReference(fixture,fixtureTypes,levelIds,assets)} mbk4={mbk4DrawingReference(fixture,fixtureTypes,levelIds,assets)} mihl10={mihl10DrawingReference(fixture,fixtureTypes,levelIds,assets)} mrs060={mrs060DrawingReference(fixture,fixtureTypes,levelIds,assets)} mpr3={mpr3DrawingReference(fixture,fixtureTypes,levelIds,assets)} vtb20={vtb20DrawingReference(fixture,fixtureTypes,levelIds,assets)} nkb120={nkb120DrawingReference(fixture,fixtureTypes,levelIds,assets)} scale={scale} bkwHostValid={levels.some(level=>level.id===fixture.levelId&&hasValidBkw62kWallReference(fixture,walls,level.height,ceilings,openings))} />
+                <FixturePlanSymbol fixture={fixture} fixtures={fixtures} refrigeration={strictRefrigerationDrawingReference(fixture,fixtureTypes,levelIds,assets)} bwWidth={bwWidthDrawingReference(fixture,fixtureTypes,levelIds,assets)} checkoutProofer={checkoutProoferDrawingReference(fixture,fixtureTypes,levelIds,assets)} bs096={bs096DrawingReference(fixture,fixtureTypes,levelIds,assets)} sar350={sar350tvcDrawingReference(fixture,fixtureTypes,levelIds,assets)} kzBoard={kzBoardDrawingReference(fixture,fixtureTypes,levelIds,assets)} treNb={treWtNbDrawingReference(fixture,fixtureTypes,levelIds,assets)} hr120bt={hr120btDrawingReference(fixture,fixtureTypes,levelIds,assets)} mrycl06={mrycl06DrawingReference(fixture,fixtureTypes,levelIds,assets)} mbk4={mbk4DrawingReference(fixture,fixtureTypes,levelIds,assets)} mihl10={mihl10DrawingReference(fixture,fixtureTypes,levelIds,assets)} mrs060={mrs060DrawingReference(fixture,fixtureTypes,levelIds,assets)} mpr3={mpr3DrawingReference(fixture,fixtureTypes,levelIds,assets)} vtb20={vtb20DrawingReference(fixture,fixtureTypes,levelIds,assets)} nkb120={nkb120DrawingReference(fixture,fixtureTypes,levelIds,assets)} cutaway={checkoutCutawayDrawingReference(fixture,fixtureTypes,levelIds,assets)} scale={scale} bkwHostValid={levels.some(level=>level.id===fixture.levelId&&hasValidBkw62kWallReference(fixture,walls,level.height,ceilings,openings))} />
               </g>
             );
           })}
@@ -4342,7 +4343,7 @@ export function Editor2D({
   );
 }
 
-function FixturePlanSymbol({ fixture, fixtures, scale, bkwHostValid,refrigeration,bwWidth,checkoutProofer,bs096,sar350,kzBoard,treNb,hr120bt,mrycl06,mbk4,mihl10,mrs060,mpr3,vtb20,nkb120 }: { fixture: Fixture; fixtures: Fixture[]; scale: number; bkwHostValid:boolean; refrigeration:ReturnType<typeof strictRefrigerationDrawingReference>; bwWidth:ReturnType<typeof bwWidthDrawingReference>; checkoutProofer:ReturnType<typeof checkoutProoferDrawingReference>; bs096:ReturnType<typeof bs096DrawingReference>; sar350:ReturnType<typeof sar350tvcDrawingReference>; kzBoard:ReturnType<typeof kzBoardDrawingReference>; treNb:ReturnType<typeof treWtNbDrawingReference>; hr120bt:ReturnType<typeof hr120btDrawingReference>; mrycl06:ReturnType<typeof mrycl06DrawingReference>; mbk4:ReturnType<typeof mbk4DrawingReference>; mihl10:ReturnType<typeof mihl10DrawingReference>; mrs060:ReturnType<typeof mrs060DrawingReference>; mpr3:ReturnType<typeof mpr3DrawingReference>; vtb20:ReturnType<typeof vtb20DrawingReference>; nkb120:ReturnType<typeof nkb120DrawingReference> }) {
+function FixturePlanSymbol({ fixture, fixtures, scale, bkwHostValid,refrigeration,bwWidth,checkoutProofer,bs096,sar350,kzBoard,treNb,hr120bt,mrycl06,mbk4,mihl10,mrs060,mpr3,vtb20,nkb120,cutaway }: { fixture: Fixture; fixtures: Fixture[]; scale: number; bkwHostValid:boolean; refrigeration:ReturnType<typeof strictRefrigerationDrawingReference>; bwWidth:ReturnType<typeof bwWidthDrawingReference>; checkoutProofer:ReturnType<typeof checkoutProoferDrawingReference>; bs096:ReturnType<typeof bs096DrawingReference>; sar350:ReturnType<typeof sar350tvcDrawingReference>; kzBoard:ReturnType<typeof kzBoardDrawingReference>; treNb:ReturnType<typeof treWtNbDrawingReference>; hr120bt:ReturnType<typeof hr120btDrawingReference>; mrycl06:ReturnType<typeof mrycl06DrawingReference>; mbk4:ReturnType<typeof mbk4DrawingReference>; mihl10:ReturnType<typeof mihl10DrawingReference>; mrs060:ReturnType<typeof mrs060DrawingReference>; mpr3:ReturnType<typeof mpr3DrawingReference>; vtb20:ReturnType<typeof vtb20DrawingReference>; nkb120:ReturnType<typeof nkb120DrawingReference>; cutaway:ReturnType<typeof checkoutCutawayDrawingReference> }) {
   if (Math.min(fixture.width, fixture.depth) * scale < 12) return null;
   const { x, y, width, depth } = fixture;
   const cx = x + width / 2;
@@ -4352,6 +4353,14 @@ function FixturePlanSymbol({ fixture, fixtures, scale, bkwHostValid,refrigeratio
   const shared = { fill: 'none', stroke: '#26312d', strokeWidth } as const;
   const markerRadius = Math.max(1.5 / scale, Math.min(width, depth) * 0.08);
   const symbol = fixture.shapeKey ?? fixture.kind;
+  if(cutaway){
+    if(!cutaway.valid||nkb120||vtb20||mpr3||mrs060||mihl10||mbk4||mrycl06||hr120bt||treNb||kzBoard||sar350||bs096||checkoutProofer||bwWidth||refrigeration)return null;
+    const p=checkoutCutawayPlanMarks(cx,cy,width,depth);
+    return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
+      <line data-role="fixture-cutaway-step-split" data-reference-kind="estimated-cutaway-model-projection" strokeDasharray={`${2/scale} ${1/scale}`} {...p.split}/>
+      <line data-role="fixture-cutaway-rear-cap" data-reference-kind="estimated-cutaway-model-projection" strokeDasharray={`${2/scale} ${1/scale}`} {...p.cap}/>
+    </g>;
+  }
   if(nkb120){
     if(!nkb120.valid||vtb20||mpr3||mrs060||mihl10||mbk4||mrycl06||hr120bt||treNb||kzBoard||sar350||bs096||checkoutProofer||bwWidth||refrigeration)return null;
     const p=nkb120PlanMarks(cx,cy,width,depth);

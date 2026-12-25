@@ -118,31 +118,31 @@ export function MetricsPanel({ project, zones, fixtures, analysis, scope, onScop
         {fixtureCostLines.length === 0 ? (
           <p className="hint">新設什器の概算対象がありません。「什器自動配置」または右上の什器パレットから追加してください。</p>
         ) : (
-          <table className="cost-table">
-            <thead>
-              <tr>
-                <th>什器</th>
-                <th>数</th>
-                <th>単価</th>
-                <th>小計</th>
+          <table className="cost-table fixture-estimate-cost-table" data-role="fixture-estimate-cost-table" role="table" aria-label="新設什器の登録概算内訳">
+            <thead className="sr-only" role="rowgroup">
+              <tr role="row">
+                <th scope="col" role="columnheader">什器</th>
+                <th scope="col" role="columnheader">数</th>
+                <th scope="col" role="columnheader">単価</th>
+                <th scope="col" role="columnheader">小計</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody role="rowgroup">
               {fixtureCostLines.map((line, index) => (
-                <tr key={`${line.label}-${index}`}>
-                  <td>{line.label}</td>
-                  <td className="num">{line.quantity.toFixed(line.quantity % 1 === 0 ? 0 : 1)}</td>
-                  <td className="num fixture-cost-exact" data-role="fixture-cost-unit-exact" aria-label={`概算単価 ${formatFixtureCostYenExact(line.unitPriceYen)}`}>{formatFixtureCostYenExact(line.unitPriceYen)}</td>
-                  <td className="num fixture-cost-exact" data-role="fixture-cost-subtotal-exact" aria-label={`概算小計 ${formatFixtureCostYenExact(line.subtotalYen)}`}>{formatFixtureCostYenExact(line.subtotalYen)}</td>
+                <tr key={`${line.label}-${index}`} role="row">
+                  <td role="cell">{line.label}</td>
+                  <td role="cell" className="num" data-cost-label="数" aria-label={`数量 ${line.quantity.toFixed(line.quantity % 1 === 0 ? 0 : 1)}`}><span className="fixture-cost-value">{line.quantity.toFixed(line.quantity % 1 === 0 ? 0 : 1)}</span></td>
+                  <td role="cell" className="num fixture-cost-exact" data-cost-label="単価" data-role="fixture-cost-unit-exact" aria-label={`概算単価 ${formatFixtureCostYenExact(line.unitPriceYen)}`}><span className="fixture-cost-value">{formatFixtureCostYenExact(line.unitPriceYen)}</span></td>
+                  <td role="cell" className="num fixture-cost-exact" data-cost-label="小計" data-role="fixture-cost-subtotal-exact" aria-label={`概算小計 ${formatFixtureCostYenExact(line.subtotalYen)}`}><span className="fixture-cost-value">{formatFixtureCostYenExact(line.subtotalYen)}</span></td>
                 </tr>
               ))}
             </tbody>
-            <tfoot>
-              <tr>
-                <td>合計</td>
-                <td className="num">{fixtureCostLines.reduce((sum, line) => sum + line.quantity, 0)}</td>
-                <td />
-                <td className="num">{formatYen(Math.round(fixtureCostLines.reduce((sum, line) => sum + line.subtotalYen, 0)))}</td>
+            <tfoot role="rowgroup">
+              <tr role="row">
+                <td role="cell">合計</td>
+                <td role="cell" className="num" data-cost-label="数" aria-label={`合計数量 ${fixtureCostLines.reduce((sum, line) => sum + line.quantity, 0)}`}><span className="fixture-cost-value">{fixtureCostLines.reduce((sum, line) => sum + line.quantity, 0)}</span></td>
+                <td role="cell" className="fixture-cost-empty" />
+                <td role="cell" className="num" data-cost-label="金額" aria-label={`概算合計 ${formatYen(Math.round(fixtureCostLines.reduce((sum, line) => sum + line.subtotalYen, 0)))}`}><span className="fixture-cost-value">{formatYen(Math.round(fixtureCostLines.reduce((sum, line) => sum + line.subtotalYen, 0)))}</span></td>
               </tr>
             </tfoot>
           </table>

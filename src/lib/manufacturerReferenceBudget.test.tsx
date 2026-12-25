@@ -12,6 +12,7 @@ import ramen22Text from '../../assets/samples/ramen-fryer-extension.json?raw';
 import baselineScenesText from '../../assets/samples/business-samples-linked.json?raw';
 import espressoText from '../../assets/samples/cafe-espresso-extension.json?raw';
 import bakery10Text from '../../assets/samples/bakery-workline-width-variants.json?raw';
+import apparelCutawayText from '../../assets/samples/apparel-cutaway-checkout.json?raw';
 import apparel17Text from '../../assets/samples/apparel-smalltop-checkout.json?raw';
 import ramen23Text from '../../assets/samples/ramen-bs096-width-trial.json?raw';
 import convenience39Text from '../../assets/samples/convenience-open-chilled-trial.json?raw';
@@ -36,7 +37,7 @@ const LEVELS:Level[]=[{id:'level_ground',name:'1階',elevation:0,height:3.2,lock
 const unit=(id:string,i:number,overrides:Partial<Fixture>={}):Fixture=>({...createFixtureFromPreset(findAssetPreset(id)!,2+i*.25,2),id:'instance-'+i,phase:'new',...overrides});
 const unknown=(id='unpriced',overrides:Partial<Fixture>={}):Fixture=>({...createFixture('custom',2,2),id,phase:'new',...overrides});
 const registeredType=(id:string,unitCostYen:number):FixtureTypeDefinition=>({id,name:'入力単価の型',width:1,depth:1,height:1,unitCostYen,frontClearance:0,sideClearance:0,utilities:[]});
-const sourceTotal=11071000;
+const sourceTotal=11163000;
 function csvRows(s:string):string[][]{
  const rows:string[][]=[];let row:string[]=[],cell='',q=false;
  for(let i=0;i<s.length;i++){
@@ -51,10 +52,10 @@ function csvRows(s:string):string[][]{
 }
 
 describe('Manufacturer official tax-exclusive comparison budget, independent from authored estimate',()=>{
- it('all twenty-three exact records with verified identity, reference dimensions, source and price',()=>{
-  expect(catalog).toHaveLength(23);
-  expect(catalog.map(x=>x.unitPriceExTaxYen)).toEqual([25970,27960,53000,75000,880000,307000,1612000,548000,1020000,219000,93000,86000,106000,1373000,23880,16190,54000,76000,1323000,1148000,83000,929000,992000]);
-  expect(new Set(catalog.map(x=>x.presetId)).size).toBe(23);
+ it('all twenty-four exact records with verified identity, reference dimensions, source and price',()=>{
+  expect(catalog).toHaveLength(24);
+  expect(catalog.map(x=>x.unitPriceExTaxYen)).toEqual([25970,27960,53000,75000,880000,307000,1612000,548000,1020000,219000,93000,86000,106000,1373000,23880,16190,54000,76000,1323000,1148000,83000,929000,992000,92000]);
+  expect(new Set(catalog.map(x=>x.presetId)).size).toBe(24);
   expect(catalog.every(x=>x.taxScope==='ex-tax'&&x.checkedDateJst===MANUFACTURER_REFERENCE_DATE&&x.sourceUrl.startsWith('https://'))).toBe(true);
   const fixtures=catalog.map((r,i)=>unit(r.presetId,i));
   const before=JSON.stringify(fixtures);
@@ -66,8 +67,8 @@ describe('Manufacturer official tax-exclusive comparison budget, independent fro
    expect(r.productScope).toContain(r.presetId.includes('storeexpress')?'本体1台':r.presetId.includes('maruzen-bw')?'1台':'単体');
   }
   const summary=summarizeManufacturerReferenceBudget(fixtures,LEVELS.map(l=>l.id));
-  expect(summary).toMatchObject({newFixtureRecordCount:23,pricedFixtureCount:23,unconfirmedPriceCount:0,conditionExcludedCount:0,duplicateExcludedCount:0,phaseExcludedCount:0,subtotalExTaxYen:sourceTotal});
-  expect(summary.lines).toHaveLength(23);
+  expect(summary).toMatchObject({newFixtureRecordCount:24,pricedFixtureCount:24,unconfirmedPriceCount:0,conditionExcludedCount:0,duplicateExcludedCount:0,phaseExcludedCount:0,subtotalExTaxYen:sourceTotal});
+  expect(summary.lines).toHaveLength(24);
   expect(JSON.stringify(fixtures)).toBe(before);
   const hoshi=catalog.filter(x=>x.manufacturer==='ホシザキ'&&x.model!=='HR-120BT');
   expect(hoshi.every(x=>x.sourceObservation.includes('検索索引')&&x.sourceObservation.includes('メンテナンス'))).toBe(true);
@@ -241,6 +242,24 @@ describe('Manufacturer official tax-exclusive comparison budget, independent fro
   expect(rows[1].slice(31)).toEqual(['price-unconfirmed','','','','','','']);
   expect(rows[2].slice(27,31)).toEqual(['individual','0','','unverified']);
   expect(JSON.stringify(docs)).toBe(prior);
+ });
+ it('BL007 candidate adds separate 92000 ex-tax reference only; prior apparel and BL005 unchanged',async()=>{
+  const base=JSON.parse(baselineScenesText) as {scenes:BusinessSampleManifest[]};
+  const docs=[base.scenes.find(s=>s.id==='apparel')!,JSON.parse(apparel17Text) as BusinessSampleManifest,JSON.parse(apparelCutawayText) as BusinessSampleManifest].map(s=>buildBusinessSampleDocument(s));
+  expect(docs.every(x=>x.diagnostics.issues.length===0)).toBe(true);
+  const results=docs.map(({document:d})=>analyzeDesign({project:d.project,zones:d.zones,fixtures:d.fixtures,fixtureTypes:d.fixtureTypes,levels:d.levels,walls:d.walls,openings:d.openings,ceilings:d.ceilings,materials:d.materials}));
+  expect(results.map(a=>[a.totalCostYen,a.manufacturerReferenceBudget.subtotalExTaxYen,a.manufacturerReferenceBudget.pricedFixtureCount])).toEqual([[830000,null,0],[950000,93000,1],[950000,92000,1]]);
+  const d=docs[2].document, before=JSON.stringify(d), f=d.fixtures.find(f=>f.assetPresetId==='storeexpress-61-830-2-1-white-cutaway-h900-reference')!;
+  expect(f.unitCostYen).toBeUndefined();
+  expect(manufacturerReferencePriceAudit(f)).toMatchObject({status:'reference-listed',reference:{model:'61-830-2-1',unitPriceExTaxYen:92000,taxScope:'ex-tax',registeredDimensionsMm:[1200,600,900]}});
+  expect(manufacturerReferencePriceAudit({...f,model:'61-830-26-2'}).status).toBe('identity-dimensions-unconfirmed');
+  expect(manufacturerReferencePriceAudit({...f,assetPresetId:'storeexpress-61-830-18-1-white-smalltop-open-h1100'}).status).toBe('identity-dimensions-unconfirmed');
+  expect(summarizeManufacturerReferenceBudget([...d.fixtures,f]).subtotalExTaxYen).toBeNull();
+  const [header,...rows]=csvRows(await fixtureSpecificationAuditCsvBlob(d).text());
+  expect(header).toHaveLength(38);expect(rows).toHaveLength(17);
+  const listed=rows.filter(r=>r[31]==='reference-listed');
+  expect(listed).toHaveLength(1);expect(listed[0].slice(31,34)).toEqual(['reference-listed','92000','https://www.store-express.com/shop/g/g61-830-2-1/']);
+  expect(JSON.stringify(d)).toBe(before);
  });
  it('all sixteen prior built-in samples retain exact old estimates and prior reference subtotals; unplaced reservations never count',()=>{
   const base=JSON.parse(baselineScenesText) as {scenes:BusinessSampleManifest[]};

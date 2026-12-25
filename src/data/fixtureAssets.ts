@@ -1507,6 +1507,14 @@ export const FIXTURE_ASSET_PRESETS: FixtureAssetPreset[] = [
     sourceNote: 'メーカー掲載サイズ W900〜W1800×H900×D450/D600 のW900 D450プロキシ',
   },
   {
+    id: 'storeexpress-61-830-2-1-white-cutaway-h900-reference', category: 'display',
+    label: '61-830-2-1 木製レジカウンター 白（切欠き・高低面・閉引出し）',
+    manufacturer: 'ストア・エキスプレス', model: '61-830-2-1', kind: 'counter',
+    widthMm: 1200, depthMm: 600, heightMm: 900, color: '#e1e0da',
+    sourceUrl: 'https://www.store-express.com/shop/g/g61-830-2-1/',
+    sourceNote: '公式61-830-2-1 W1200×D600×H900、スタッフ左高FL900/右低FL750、段差150、上部水平材下面870、天板t30、収納各W568/D579/H648・498、棚3枚t20（左2右1例）、閉引出2・右錠のみ、台輪1194×558×70。棚例FL310/550・310、板厚/配線口径と位置・小天板奥行・調整脚は独立推定。メーカー天板60kg/棚20kg資料値のみ、両天板/棚の支持・荷重・収納/鍵動作・安定・施工未認証。600×600残仮枠非充足、61-830-26-2別SKU。',
+  },
+  {
     id: 'storeexpress-61-830-18-1-white-smalltop-open-h1100', category: 'display',
     label: '61-830-18-1 木製レジカウンター 白（小天板・開口収納・閉引出し）',
     manufacturer: 'ストア・エキスプレス', model: '61-830-18-1', kind: 'counter',
@@ -1922,6 +1930,7 @@ const ASSET_RENDER_PROFILES: Record<string, AssetRenderProfile> = {
   'chiyoda-epd0945c-m-closed': { shapeKey: 'frameless-glass-counter-closed', placementMode: 'floor' },
   'chiyoda-esplendor-900-450': { shapeKey: 'shelf-glass', placementMode: 'floor' },
   'storeexpress-61-809-53-2-white': { shapeKey: 'cabinet-solid', placementMode: 'floor' },
+  'storeexpress-61-830-2-1-white-cutaway-h900-reference': { shapeKey: 'checkout-cutaway-open-reference', placementMode: 'floor' },
   'storeexpress-61-830-18-1-white-smalltop-open-h1100': { shapeKey: 'checkout-smalltop-open-reference', placementMode: 'floor' },
   'storeexpress-61-838-6-1-black-flat-open-h910-reference': { shapeKey: 'checkout-flat-open-storage-reference', placementMode: 'floor' },
   'storeexpress-lateral-showcase-90-180': { shapeKey: 'lateral-glass-showcase-closed', placementMode: 'floor' },

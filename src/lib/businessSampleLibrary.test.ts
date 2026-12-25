@@ -1,9 +1,11 @@
 import {describe,it,expect,vi} from 'vitest';
 import {BUSINESS_SAMPLE_CHOICES,resolveBusinessSampleSelection,loadBusinessSample} from './businessSampleLibrary';
+import baseLinkedText from '../../assets/samples/business-samples-linked.json?raw';
+import cutawayText from '../../assets/samples/apparel-cutaway-checkout.json?raw';
 import {parseDocument} from './storage';
 describe('built-in sample import via existing confirmation',()=>{
- it('original twenty-three preserved; NKB-120 new reference 11-row, eight unplaced needs',()=>{
-  expect(BUSINESS_SAMPLE_CHOICES).toHaveLength(24);
+ it('original twenty-four preserved; BL007 independent reference and nonfulfilled residual',()=>{
+  expect(BUSINESS_SAMPLE_CHOICES).toHaveLength(25);
   expect(BUSINESS_SAMPLE_CHOICES.slice(0,10).map(s=>[s.id,s.fixtureCount,s.gapCount])).toEqual([['cafe-compact',26,6],['ramen-quick',21,5],['bakery',8,8],['convenience',30,5],['apparel',16,4],['mini-super',60,9],['cafe-espresso',28,4],['bakery-workline-width-variants',10,8],['bakery-equipment-line',13,8],['bakery-mixer-line',14,7]]);
   expect(BUSINESS_SAMPLE_CHOICES[10]).toMatchObject({id:'ramen-fryer-extension',fixtureCount:22,gapCount:5});
   expect(BUSINESS_SAMPLE_CHOICES[11]).toMatchObject({id:'apparel-smalltop-checkout',fixtureCount:17,gapCount:4});
@@ -24,13 +26,16 @@ describe('built-in sample import via existing confirmation',()=>{
   expect(BUSINESS_SAMPLE_CHOICES[22]).toMatchObject({id:'ramen-vtb20-estimated-ticket-trial',fixtureCount:25,gapCount:5});
   expect(BUSINESS_SAMPLE_CHOICES.slice(0,23).reduce((n,s)=>n+s.fixtureCount,0)).toBe(573);
   expect(BUSINESS_SAMPLE_CHOICES[23]).toMatchObject({id:'bakery-nkb120-display-trial',fixtureCount:11,gapCount:8});
-  expect(BUSINESS_SAMPLE_CHOICES.reduce((n,s)=>n+s.fixtureCount,0)).toBe(584);
+  expect(BUSINESS_SAMPLE_CHOICES.slice(0,24).reduce((n,s)=>n+s.fixtureCount,0)).toBe(584);
+  expect(BUSINESS_SAMPLE_CHOICES[24]).toMatchObject({id:'apparel-cutaway-checkout',fixtureCount:17,gapCount:4});
+  expect(BUSINESS_SAMPLE_CHOICES.reduce((n,s)=>n+s.fixtureCount,0)).toBe(601);
   expect(BUSINESS_SAMPLE_CHOICES.slice(0,19).reduce((n,s)=>n+s.gapCount,0)).toBe(111);
   expect(BUSINESS_SAMPLE_CHOICES.slice(0,20).reduce((n,s)=>n+s.gapCount,0)).toBe(116);
   expect(BUSINESS_SAMPLE_CHOICES.slice(0,21).reduce((n,s)=>n+s.gapCount,0)).toBe(120);
   expect(BUSINESS_SAMPLE_CHOICES.slice(0,22).reduce((n,s)=>n+s.gapCount,0)).toBe(129);
   expect(BUSINESS_SAMPLE_CHOICES.slice(0,23).reduce((n,s)=>n+s.gapCount,0)).toBe(134);
-  expect(BUSINESS_SAMPLE_CHOICES.reduce((n,s)=>n+s.gapCount,0)).toBe(142);
+  expect(BUSINESS_SAMPLE_CHOICES.slice(0,24).reduce((n,s)=>n+s.gapCount,0)).toBe(142);
+  expect(BUSINESS_SAMPLE_CHOICES.reduce((n,s)=>n+s.gapCount,0)).toBe(146);
   expect(resolveBusinessSampleSelection('unknown')).toBeNull();
  });
  it('bakery workline retains requirements and registers three independent occupied-envelope SKU models',async()=>{
@@ -44,6 +49,34 @@ describe('built-in sample import via existing confirmation',()=>{
    for(const f of counters){expect([f.width,f.depth,f.height,f.rotation]).toEqual([1.2,.6,.91,0]);expect(d.fixtureTypes.find(t=>t.id===f.fixtureTypeId)?.assetModelId).toMatch(/^builtin-storeexpress-61-838-6-1/);}
    const p=d.fixtures.find(f=>f.assetPresetId==='maruzen-mbkh4e-handle680-closed')!;expect([p.width,p.depth,p.height,p.rotation]).toEqual([.77,.68,1,180]);expect(p.supportFixtureId).toBeUndefined();expect(d.fixtureTypes.find(t=>t.id===p.fixtureTypeId)?.assetModelId).toMatch(/^builtin-maruzen-mbkh4e/);
    expect(d.fixtures.some(f=>f.assetPresetId?.includes('mbco4e'))).toBe(false);expect(d.project.notes).toContain('残余幅1000mm');expect(d.project.notes).toContain('組合せ');return true;});expect(await loadBusinessSample('bakery-equipment-line',false,cb)).toBe(true);
+ });
+ it('BL007 trial keeps source apparel rows, BL005 independently, and nonfulfilled residual',async()=>{
+  const original=JSON.parse(baseLinkedText).scenes.find((v:{id:string})=>v.id==='apparel');
+  const trial=JSON.parse(cutawayText);
+  expect(trial.fixtures.slice(0,16)).toEqual(original.fixtures);
+  expect(trial.zones).toEqual(original.zones);expect(trial.routes).toEqual(original.routes);
+  expect(trial.entryMm).toEqual(original.entryMm);expect(trial.footprintMm).toEqual(original.footprintMm);
+  expect(trial.ceilingHeightMm).toBe(original.ceilingHeightMm);
+  expect(trial.gaps.slice(1)).toEqual(original.gaps.slice(1));
+  expect(trial.gaps[0]).toMatchObject({backlogIds:['BL-005','BL-007'],requiredRectMm:[5400,500,600,600],placementState:'unplaced'});
+  expect(original.gaps[0].requiredRectMm).toEqual([4200,500,1800,600]);
+  expect(trial.planningMemos[0]).toMatchObject({state:'layout-trial-not-fulfillment',backlogIds:['BL-005','BL-007']});
+  expect(trial.planningMemos[0].detail).toContain('1800×D600');
+  const docs:Record<string,NonNullable<ReturnType<typeof parseDocument>>>={};
+  for(const id of ['apparel','apparel-smalltop-checkout','apparel-cutaway-checkout']){
+   expect(await loadBusinessSample(id,false,(raw:string)=>{docs[id]=parseDocument(raw)!;return true;})).toBe(true);
+  }
+  const old='storeexpress-61-830-18-1-white-smalltop-open-h1100',cut='storeexpress-61-830-2-1-white-cutaway-h900-reference';
+  expect(docs.apparel.fixtures).toHaveLength(16);
+  expect(docs['apparel-smalltop-checkout'].fixtures.filter(f=>f.assetPresetId===old)).toHaveLength(1);
+  expect(docs['apparel-smalltop-checkout'].fixtures.some(f=>f.assetPresetId===cut)).toBe(false);
+  const added=docs['apparel-cutaway-checkout'];expect(added.fixtures).toHaveLength(17);
+  expect(added.fixtures.filter(f=>f.assetPresetId===cut)).toHaveLength(1);
+  expect(added.fixtures.some(f=>f.assetPresetId===old||f.assetPresetId==='storeexpress-61-838-6-1-black-flat-open-h910-reference')).toBe(false);
+  const f=added.fixtures.find(f=>f.assetPresetId===cut)!;
+  expect([f.width,f.depth,f.height,f.x,f.y,f.rotation]).toEqual([1.2,.6,.9,4.2,.5,0]);
+  expect(f.placementMode).toBe('floor');expect(f.supportFixtureId).toBeUndefined();
+  expect(added.fixtureTypes.find(t=>t.id===f.fixtureTypeId)?.assetModelId).toMatch(/^builtin-storeexpress-61-830-2-1-white-cutaway-h900-reference/);
  });
  it('respects read-only and cancel, passes only ordinary valid v4 documents',async()=>{
   const cb=vi.fn(async()=>false);expect(await loadBusinessSample('cafe-compact',true,cb)).toBe(false);expect(cb).not.toHaveBeenCalled();

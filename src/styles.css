@@ -2475,6 +2475,63 @@ button.wide {
 
 .cost-table td.fixture-cost-exact { overflow-wrap:anywhere; }
 
+/* Only the registered fixture estimate uses two-tier rows. Keep complete numeric
+   strings intact; if a group cannot fit, move the whole labelled cell to the next line. */
+.fixture-estimate-cost-table,
+.fixture-estimate-cost-table > tbody,
+.fixture-estimate-cost-table > tfoot {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+.fixture-estimate-cost-table tr {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 3px 4px;
+  min-width: 0;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+.fixture-estimate-cost-table td {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+}
+.fixture-estimate-cost-table tr > td:first-child {
+  flex: 0 0 100%;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+.fixture-estimate-cost-table td[data-cost-label] {
+  display: flex;
+  flex: 1 1 0;
+  min-width: max-content;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 3px;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+.fixture-estimate-cost-table td[data-cost-label]::before {
+  content: attr(data-cost-label);
+  color: var(--text-dim);
+  font-size: 11px;
+  font-weight: 500;
+}
+.fixture-estimate-cost-table .fixture-cost-value {
+  white-space: nowrap;
+  overflow-wrap: normal;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.fixture-estimate-cost-table .fixture-cost-empty { flex: 0 0 0; min-width: 0; }
+.fixture-estimate-cost-table tfoot tr {
+  border-top: 1px solid var(--border-strong);
+  border-bottom: 0;
+}
+.fixture-estimate-cost-table tfoot td { border: 0; }
+
 /* Reference prices are intentionally separate from the legacy cost table.
    The narrow sidebar needs a full-width evidence row and unbroken prices. */
 [data-role="manufacturer-reference-budget"] .cost-table,

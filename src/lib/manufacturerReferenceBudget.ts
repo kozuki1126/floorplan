@@ -7,6 +7,7 @@ import {
  HRF120_PRESET_ID,hrf120Nominal,MBKH4E_PRESET_ID,mbkh4eNominal,
  AS25C_PRESET_ID,as25cNominal,MGF18K_PRESET_ID,mgf18kNominal,
  CHECKOUT_SMALLTOP_PRESET_ID,checkoutSmalltopNominal,
+ CHECKOUT_CUTAWAY_PRESET_ID,checkoutCutawayNominal,
  BS1096_BG_PRESET_ID,BS2096_BG_PRESET_ID,bs096BgNominal,
  SAR350TVC_PRESET_ID,sar350tvcNominal,
  KZ_BOARD_DOUBLE_PRESET_ID,KZ_BOARD_SINGLE_PRESET_ID,kzBoardNominal,
@@ -67,13 +68,14 @@ export const MANUFACTURER_REFERENCE_PRICES:readonly ManufacturerReferencePriceRe
  record({presetId:MBK4_PRESET_ID,manufacturer:'マルゼン',model:'MBK-4',kind:'custom',registeredDimensionsMm:[770,645,850],unitPriceExTaxYen:83000,priceSourceKind:'official-catalog-standard',sourceUrl:'https://www.maruzen-kitchen.co.jp/catalog/pdf/46001.pdf#page=27',sourceObservation:'公式2026年7月版カタログ印刷p26（PDF第27ページ）の税抜標準価格を確認。現行見積・在庫保証ではない。',productScope:'ベーカーシェフ専用架台単体。公称・登録W770×D645×H850、空開口・上段機器なし。MBCO-4Eとの組合せ税抜957,000円は別資料の参考小計のみ（本件に合算しない）。支持・荷重・接合・固定・施工は未確認。'}),
  record({presetId:MIHL10_PRESET_ID,manufacturer:'マルゼン',model:'MIHL-10',kind:'custom',registeredDimensionsMm:[600,765,1325],unitPriceExTaxYen:929000,priceSourceKind:'official-lineup-standard',sourceUrl:'https://www.maruzen-kitchen.co.jp/product/warmer-all/ih-stove/item-ih_rtcs_070/',sourceObservation:'2026-12-25 公式商品ページの標準プレート仕様・価格表、MIHL-10の税抜標準価格を確認。現行見積・在庫保証ではない。',productScope:'IHクリーンスープレンジMIHL-10標準プレート単体。公称本体600×750×450mm、総高H1325。前操作ノブ突出15mmは独立推定、登録参考D765（公称D750／設置寸法保証ではない）。標準プレート500角1口、水栓S・耐衝撃K別型、別売センサー・鍋・支持架台を含まない。加熱・電気・安全・支持・施工は未確認。'}),
  record({presetId:MRS060_PRESET_ID,manufacturer:'フクシマガリレイ株式会社',model:'MRS-060FWSR2-15',kind:'fridge',registeredDimensionsMm:[602,743.5,1500],unitPriceExTaxYen:992000,priceSourceKind:'official-lineup-standard',sourceUrl:'https://www.galilei.co.jp/products/search/?daibunrui_id=2&syobunrui_id=50&tyubunrui_id=5',sourceObservation:'2026-12-25 公式製品一覧の正確なR2-15型番・税抜標準価格を確認。個別製品ページに当該価格の掲載は確認できず。現行見積・在庫保証ではない。',productScope:'冷凍リーチインMRS-060FWSR2-15単体。公称600×650×1500mm（正面W602）、固定閉参考602×743.5×1500mm（胴D600＋後50＋前93.5）。開110°D1262・横227、調整H1510は資料値のみ。6棚・三重玻璃資料値、単一透過面参考。冷却・光学・開閉・電気・荷重・支持・施工未確認。'}),
+ record({presetId:CHECKOUT_CUTAWAY_PRESET_ID,manufacturer:'ストア・エキスプレス',model:'61-830-2-1',kind:'counter',registeredDimensionsMm:[1200,600,900],unitPriceExTaxYen:92000,priceSourceKind:'official-sku-listing',sourceUrl:'https://www.store-express.com/shop/g/g61-830-2-1/',sourceObservation:'2026-12-25 公式SKUの検索取得本文に税抜92,000円（税込101,200円）を確認。価格保証・現行見積ではない。',productScope:'本体1台・白切欠き。公称・登録1200×600×900、スタッフ側左高天板H900／右低天板H750、段差150、可動棚3枚。閉引出・保管形状の静止参考のみ。POS、追加棚、前面台、送料、組立、支持、施工は別確認。'}),
 ]);
 const priceById=new Map(MANUFACTURER_REFERENCE_PRICES.map(r=>[r.presetId,r]));
 const strictNominalById:Readonly<Record<string,(f:Fixture)=>boolean>>=Object.freeze({
  [KZ1200_PRESET_ID]:kzDoubleNominal,[KZ1650_PRESET_ID]:kzDoubleNominal,
  [BW096_BG_PRESET_ID]:bwWidthVariantNominal,[BW156_BG_PRESET_ID]:bwWidthVariantNominal,
  [RT150_MNCJ_PRESET_ID]:rt150MncjNominal,[RTS90_PRESET_ID]:rts90Nominal,[HRF120_PRESET_ID]:hrf120Nominal,
- [MBKH4E_PRESET_ID]:mbkh4eNominal,[AS25C_PRESET_ID]:as25cNominal,[MGF18K_PRESET_ID]:mgf18kNominal,[CHECKOUT_SMALLTOP_PRESET_ID]:checkoutSmalltopNominal,
+ [MBKH4E_PRESET_ID]:mbkh4eNominal,[AS25C_PRESET_ID]:as25cNominal,[MGF18K_PRESET_ID]:mgf18kNominal,[CHECKOUT_SMALLTOP_PRESET_ID]:checkoutSmalltopNominal,[CHECKOUT_CUTAWAY_PRESET_ID]:checkoutCutawayNominal,
  [BS1096_BG_PRESET_ID]:bs096BgNominal,[BS2096_BG_PRESET_ID]:bs096BgNominal,[SAR350TVC_PRESET_ID]:sar350tvcNominal,
  [KZ_BOARD_DOUBLE_PRESET_ID]:kzBoardNominal,[KZ_BOARD_SINGLE_PRESET_ID]:kzBoardNominal,
  [TRE_WT90NB_PRESET_ID]:treWtNbNominal,[TRE_WT150NB_PRESET_ID]:treWtNbNominal,[HR120BT_PRESET_ID]:hr120btNominal,
