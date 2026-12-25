@@ -1,0 +1,59 @@
+{
+  "scope": "actual hosted Chromium UI only, not JIS/lease/regulatory approval; normal JSON/SVG/DXF/fixtures.csv/zones.csv raw exact, native SVG matches generated canonical source; no WebGL",
+  "actual": [
+    {
+      "lane": "desktop-A0",
+      "checks": 46,
+      "receiptSha256": "a570c82334724f6dcf1711e1d1698ab2d9dd9d7917deda1e06c0b68cb1fe9606",
+      "cases": [
+        "inline/1440",
+        "corner/1440"
+      ],
+      "build": "f026069c07429fa624976cf03e213120cac8cc7689ce09e16c73767998011c61"
+    },
+    {
+      "lane": "desktop-B",
+      "checks": 94,
+      "receiptSha256": "3e5b406b580b3711866c8867cdf50f0fe35ad7ed18ffd2fe3cc6799c530f9ac7",
+      "cases": [
+        "inline/1440",
+        "corner/1440",
+        "standalone/1440",
+        "scale-hold/1440"
+      ],
+      "build": "d29f5c4f76fe844679409d7417d21be1396ee898f84664c861a36c280a12e23a"
+    },
+    {
+      "lane": "mobile-v3-A0",
+      "checks": 104,
+      "receiptSha256": "a26bee6662a32f2fcc234acf8a35ddc0610bbe0659918d73237a486c9edfd575",
+      "cases": [
+        "inline/390",
+        "inline/320",
+        "corner/390",
+        "corner/320"
+      ],
+      "build": "f026069c07429fa624976cf03e213120cac8cc7689ce09e16c73767998011c61"
+    },
+    {
+      "lane": "mobile-v3-B",
+      "checks": 172,
+      "receiptSha256": "4170ed49a63b1039f6565639da11d9c51964120a4fa016a8a1ca226478c4518e",
+      "cases": [
+        "inline/390",
+        "inline/320",
+        "corner/390",
+        "corner/320"
+      ],
+      "build": "d29f5c4f76fe844679409d7417d21be1396ee898f84664c861a36c280a12e23a"
+    }
+  ],
+  "priorMobileA0HarnessHOLD": "b460f3fb03253d69f40748908a3701bd388a9f86",
+  "sourceBuild": "d29f5c4f76fe844679409d7417d21be1396ee898f84664c861a36c280a12e23a",
+  "ordinaryBaseline": "f026069c07429fa624976cf03e213120cac8cc7689ce09e16c73767998011c61",
+  "negativeControls": [
+    "standalone absent",
+    "overscale disabled/no download"
+  ],
+  "totalActualChecks": 416
+}
