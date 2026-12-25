@@ -1,4 +1,5 @@
 import { isBuiltinAssetStorageKey } from '../lib/builtinAssets';
+import './ViewPanelLevelAttributes.css';
 import { useEffect, useRef, useState } from 'react';
 import { Box, FileImage, Layers3, Link2, Plus, Trash2, Upload } from 'lucide-react';
 import { MAX_LEVEL_ELEVATION, MAX_LEVEL_HEIGHT, MIN_LEVEL_ELEVATION, MIN_LEVEL_HEIGHT } from '../lib/levels';
@@ -246,12 +247,21 @@ export function ViewPanel({
           ))}
         </div>
         {activeLevel && <div id="active-level-panel" className="underlay-card" role="tabpanel" aria-labelledby={`level-tab-${activeLevelIndex}`} key={activeLevel.id}>
-          <div className="block-header"><strong>現在階: {activeLevel.name}</strong><span className="unit">FL {activeLevel.elevation.toFixed(2)}m</span></div>
+          <details className="panel-disclosure level-attributes-disclosure" data-role="level-attributes-disclosure">
+            <summary aria-label={`階属性：現在階 ${activeLevel.name}、FL ${activeLevel.elevation}m、階高 ${activeLevel.height}m`}
+              title={`現在階: ${activeLevel.name} / FL ${activeLevel.elevation}m / 階高 ${activeLevel.height}m`}
+              onKeyDown={event=>{if(event.code==='Space'||event.key===' ')event.stopPropagation();}}>
+              <span className="level-attributes-disclosure-title">現在階: {activeLevel.name}</span>
+              <span className="level-attributes-disclosure-value">FL {activeLevel.elevation}m · 階高 {activeLevel.height}m</span>
+            </summary>
+            <div className="level-attributes-disclosure-fields">
           <label className="field"><span>名称</span><input disabled={readOnly || activeLevel.locked} value={activeLevel.name} onChange={(event) => onUpdateLevel(activeLevel.id, { name: event.target.value })} /></label>
           <div className="field-grid">
             <label className="field"><span>FL</span><div className="field-input"><input disabled={readOnly || activeLevel.locked} type="number" min={MIN_LEVEL_ELEVATION} max={MAX_LEVEL_ELEVATION} step={0.01} value={activeLevel.elevation} onChange={(event) => onUpdateLevel(activeLevel.id, { elevation: Number(event.target.value) })} /><span className="unit">m</span></div></label>
             <label className="field"><span>階高</span><div className="field-input"><input disabled={readOnly || activeLevel.locked} type="number" min={MIN_LEVEL_HEIGHT} max={MAX_LEVEL_HEIGHT} step={0.01} value={activeLevel.height} onChange={(event) => onUpdateLevel(activeLevel.id, { height: Number(event.target.value) })} /><span className="unit">m</span></div></label>
           </div>
+            </div>
+          </details>
           <label className="check"><input type="checkbox" disabled={readOnly} checked={activeLevel.locked} onChange={(event) => onUpdateLevel(activeLevel.id, { locked: event.target.checked })} />ロック</label>
           {activeLevel.locked && <p className="hint" role="status">この階はロック中です。ロック解除以外の階属性・配置要素の変更は履歴境界で拒否されます。</p>}
         </div>}

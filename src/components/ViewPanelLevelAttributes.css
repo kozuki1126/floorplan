@@ -1,0 +1,29 @@
+/* Local floor identity/settings disclosure. Level tabs and lock remain direct. */
+.view-panel .level-attributes-disclosure {
+  border: 0;
+  background: transparent;
+  min-width: 0;
+}
+.view-panel .level-attributes-disclosure > summary {
+  min-height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  gap: 4px;
+  background: color-mix(in srgb,var(--bg-input) 72%,transparent);
+}
+.view-panel .level-attributes-disclosure-title,
+.view-panel .level-attributes-disclosure-value {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.view-panel .level-attributes-disclosure-value {
+  grid-column: 1 / -1;
+  color: var(--text-dim);
+  font-size: 11px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.view-panel .level-attributes-disclosure-fields {
+  padding-block-start: 5px;
+}
