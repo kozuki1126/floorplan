@@ -1,0 +1,22 @@
+import {it,expect} from 'vitest';
+import {renderToStaticMarkup} from 'react-dom/server';
+import {createRef} from 'react';
+import type {TenantDepthConceptSource} from '../lib/tenantDepthConceptAdmission';
+import type {TenantFrontageGeometryMaster} from '../lib/tenantFrontageGeometry';
+import type {Fixture} from '../types';
+import {TenantDepthConceptControls} from './TenantDepthConceptControls';
+import {tenantRosterPrepKey} from '../lib/useTenantFixtureRosterPreparation';
+const f={id:'one',name:'登録レジ',levelId:'l',model:'61-830-2-1'} as Fixture;
+const g={...f,id:'two',name:'登録什器',model:'61-26-5-1'};
+const source:TenantDepthConceptSource={project:{id:'synthetic'},levels:[],walls:[],openings:[],materials:[],fixtures:[f,g],obstacles:[]};
+const master={edges:[{edgeId:'e',levelId:'l',components:[]}]} as unknown as TenantFrontageGeometryMaster;
+const never=()=>{throw Error('must never prepare automatically')};
+const rosterControls={status:{stage:'idle' as const},restoreRef:createRef<HTMLButtonElement>(),onPrepare:never,onStart:never,onCancel:never};
+const render=(s:TenantDepthConceptSource,enabled=true)=>renderToStaticMarkup(<TenantDepthConceptControls source={s} master={master} disabled={false} startRef={createRef<HTMLButtonElement>()} onStart={never} rosterControls={enabled?rosterControls:undefined}/>);
+it('pair is explicit and blank, closed, no prepared allocation or source mutation',()=>{
+ const before=JSON.stringify(source),html=render(source);
+ expect(html).toContain('2点実什器参考（Far・試験）');expect(html).toContain('2点実什器参考 対象登録什器 1');expect(html).toContain('2点実什器参考 対象登録什器 2');
+ expect(html).toMatch(/<button[^>]*disabled=""[^>]*>2点実什器参考を準備/);expect(html).toMatch(/<button[^>]*disabled=""[^>]*>2点実什器実WebGL検証を開始/);expect(html).not.toMatch(/<details[^>]*\sopen/);expect(JSON.stringify(source)).toBe(before);
+});
+it('no pair controls in old singleton or default mode',()=>{expect(render({...source,fixtures:[f]})).not.toContain('2点実什器参考を準備');expect(render(source,false)).not.toContain('2点実什器参考を準備');});
+it('pair prepared state is scoped to exact selection and ordered IDs',()=>{const s={commonAreaId:'A',frontEntranceId:'E',wallId:'W',passageId:'P',stationMm:2800,normalOffsetMm:3900,verticalFovDeg:60 as const};expect(tenantRosterPrepKey(s,['one','two'])).not.toBe(tenantRosterPrepKey(s,['two','one']));expect(tenantRosterPrepKey(s,['one','two'])).not.toBe(tenantRosterPrepKey({...s,stationMm:2801},['one','two']));});
