@@ -5,7 +5,7 @@ import {
  BW096_BG_PRESET_ID,BW156_BG_PRESET_ID,bwWidthVariantNominal,
  RT150_MNCJ_PRESET_ID,rt150MncjNominal,RTS90_PRESET_ID,rts90Nominal,
  HRF120_PRESET_ID,hrf120Nominal,MBKH4E_PRESET_ID,mbkh4eNominal,
- AS25C_PRESET_ID,as25cNominal
+ AS25C_PRESET_ID,as25cNominal,MGF18K_PRESET_ID,mgf18kNominal
 } from './fixturePlacement';
 
 /** Source-backed comparison only. Never a purchase price, user-entered estimate,
@@ -43,13 +43,14 @@ export const MANUFACTURER_REFERENCE_PRICES:readonly ManufacturerReferencePriceRe
  record({presetId:HRF120_PRESET_ID,manufacturer:'ホシザキ',model:'HRF-120BT3',kind:'freezer',registeredDimensionsMm:[1200,683,1910],unitPriceExTaxYen:1612000,priceSourceKind:'official-product-standard',sourceUrl:'https://www.hoshizaki.co.jp/p/f-refrigerator/vertical/hrf-120t3/',sourceObservation:hoshiIndexed,productScope:'標準SKU単体（BT3）。公称D650、閉時突出参考D683。'}),
  record({presetId:MBKH4E_PRESET_ID,manufacturer:'マルゼン',model:'MBKH-4E',kind:'custom',registeredDimensionsMm:[770,680,1000],unitPriceExTaxYen:548000,priceSourceKind:'official-catalog-standard',sourceUrl:'https://www.maruzen-kitchen.co.jp/catalog/pdf/46001.pdf#page=24',sourceObservation:'公式カタログ税抜標準価格資料を確認',productScope:'架台ホイロ標準SKU単体。公称D645、閉時把手参考D680。MBCO・組合せ・追加天板は別。'}),
  record({presetId:AS25C_PRESET_ID,manufacturer:'愛工舎',model:'AS25C',kind:'custom',registeredDimensionsMm:[566,847,1055],unitPriceExTaxYen:1020000,priceSourceKind:'official-catalog-standard',sourceUrl:'https://www.maruzen-kitchen.co.jp/catalog/pdf/46001.pdf#page=35',sourceObservation:'マルゼン公式関連機器カタログ2026年7月版・印刷p34（PDF第35ページ）の税抜標準価格を確認。愛工舎の現行見積ではない。',productScope:'愛工舎製AS25C標準機単体。閉ガード参考W566 D847 H1055。追加付属品・組合せは別。'}),
+ record({presetId:MGF18K_PRESET_ID,manufacturer:'マルゼン',model:'MGF-18K',kind:'custom',registeredDimensionsMm:[430,600,1015],unitPriceExTaxYen:219000,priceSourceKind:'official-product-standard',sourceUrl:'https://www.maruzen-kitchen.co.jp/product/warmer-all/flyer/item-fryer_230/',sourceObservation:'公式製品の税抜標準価格・付属油切板1枚を確認。現行見積ではない。',productScope:'標準製品単体（付属品込）。公称H800＋BG150＋固定煙突参考65＝登録H1015。右油切板は標準付属だがモデル未装着。装着時外形・施工別確認。'}),
 ]);
 const priceById=new Map(MANUFACTURER_REFERENCE_PRICES.map(r=>[r.presetId,r]));
 const strictNominalById:Readonly<Record<string,(f:Fixture)=>boolean>>=Object.freeze({
  [KZ1200_PRESET_ID]:kzDoubleNominal,[KZ1650_PRESET_ID]:kzDoubleNominal,
  [BW096_BG_PRESET_ID]:bwWidthVariantNominal,[BW156_BG_PRESET_ID]:bwWidthVariantNominal,
  [RT150_MNCJ_PRESET_ID]:rt150MncjNominal,[RTS90_PRESET_ID]:rts90Nominal,[HRF120_PRESET_ID]:hrf120Nominal,
- [MBKH4E_PRESET_ID]:mbkh4eNominal,[AS25C_PRESET_ID]:as25cNominal,
+ [MBKH4E_PRESET_ID]:mbkh4eNominal,[AS25C_PRESET_ID]:as25cNominal,[MGF18K_PRESET_ID]:mgf18kNominal,
 });
 export type ManufacturerReferencePriceStatus='reference-listed'|'price-unconfirmed'|'identity-dimensions-unconfirmed'|'unplaced-invalid'|'duplicate-instance-excluded'|'phase-excluded';
 export const MANUFACTURER_REFERENCE_STATUS_LABEL:Readonly<Record<ManufacturerReferencePriceStatus,string>>={

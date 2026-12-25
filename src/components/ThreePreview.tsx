@@ -3209,6 +3209,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
   focusViewSelectionRef.current=selection;
   const [focusViewReason,setFocusViewReason]=useState('');
   const [interiorFocusHeld,setInteriorFocusHeld]=useState(false);
+  const [frontFocusNotice,setFrontFocusNotice]=useState<'occluded'|'unchecked'|null>(null);
   const [focusNearPending,setFocusNearPending]=useState(false);
   const [focusNearStatus,setFocusNearStatus]=useState<'far'|'loading'|'near'|'fallback'>('far');
   const helperRootRef = useRef<THREE.Group | null>(null);
@@ -6194,21 +6195,40 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
     if(canvas&&canvas.dataset.selectionFitFixtureId&&canvas.dataset.selectionFitFixtureId!==focusableFixture?.id){
       delete canvas.dataset.selectionFitFixtureId;delete canvas.dataset.selectionFitContainsBounds;delete canvas.dataset.selectionFitDirection;delete canvas.dataset.selectionFocusVisibility;delete canvas.dataset.selectionFocusTested;delete canvas.dataset.selectionFocusClearRays;delete canvas.dataset.selectionFocusBaselineClearRays;delete canvas.dataset.selectionFocusBaselineInterior;delete canvas.dataset.selectionFocusMs;delete canvas.dataset.selectionFocusEye;
     }
-    focusNearRef.current?.clear();setFocusViewReason('');setInteriorFocusHeld(false);
+    if(canvas){delete canvas.dataset.selectionFrontFocusStatus;delete canvas.dataset.selectionFrontFocusFixtureId;delete canvas.dataset.selectionFrontFocusTested;delete canvas.dataset.selectionFrontFocusClearRays;delete canvas.dataset.selectionFrontFocusReason;delete canvas.dataset.selectionFrontFocusInterior;}
+    focusNearRef.current?.clear();setFocusViewReason('');setInteriorFocusHeld(false);setFrontFocusNotice(null);
   },[focusableFixture?.id]);
   const focusSelectedFixture=(front=false)=>{
-    focusNearRef.current?.clear();
-    const camera=cameraRef.current,controls=controlsRef.current;
-    if(!camera||!controls||!focusableFixture)return;
+    const camera=cameraRef.current,controls=controlsRef.current,canvas=rendererRef.current?.domElement;
+    const clearFrontAttempt=()=>{if(canvas){delete canvas.dataset.selectionFrontFocusStatus;delete canvas.dataset.selectionFrontFocusFixtureId;delete canvas.dataset.selectionFrontFocusTested;delete canvas.dataset.selectionFrontFocusClearRays;delete canvas.dataset.selectionFrontFocusReason;delete canvas.dataset.selectionFrontFocusInterior;}};
+    const publishFrontAttempt=(status:'visible'|'occluded'|'unchecked',tested=0,clear=0,reason='unconfirmed',interior?:boolean)=>{
+      clearFrontAttempt();if(canvas){canvas.dataset.selectionFrontFocusStatus=status;canvas.dataset.selectionFrontFocusFixtureId=focusableFixture?.id??'';canvas.dataset.selectionFrontFocusTested=String(tested);canvas.dataset.selectionFrontFocusClearRays=String(clear);canvas.dataset.selectionFrontFocusReason=reason;if(interior!==undefined)canvas.dataset.selectionFrontFocusInterior=String(interior);}
+      setFrontFocusNotice(status==='visible'?null:status);
+    };
+    if(!front){focusNearRef.current?.clear();clearFrontAttempt();setFrontFocusNotice(null);}
+    if(!camera||!controls||!focusableFixture){if(front)publishFrontAttempt('unchecked',0,0,'no-camera-controls-or-selection');return;}
     const bounds=measuredFixtureFocusBounds(focusableFixture,project,levels,fixtures,ceilings);
-    if(!bounds)return;
-    const canvas=rendererRef.current?.domElement;
+    if(!bounds){if(front)publishFrontAttempt('unchecked',0,0,'invalid-authored-bounds');return;}
     let fit:CameraBoundsFit;
     let direction=front?'authored-front':'global-preset';
     let interiorCamera:THREE.PerspectiveCamera|null=null;
-    // Explicit front, top, orthographic and manually selected facade cutaways retain
-    // their existing semantics. Only ordinary perspective focus may choose another eye point.
-    if(!front&&camera instanceof THREE.PerspectiveCamera&&cameraPreset!=='top'&&!frontWallCutaway&&modelRootRef.current){
+    // Explicit authored front is audited at the exact existing fitted pose, without automatic
+    // azimuth changes. An unprepared/unsupported operation or blocked view holds the current pose.
+    // Ordinary perspective focus retains its existing alternate-eye behavior.
+    if(front){
+      const root=modelRootRef.current;
+      if(!(camera instanceof THREE.PerspectiveCamera)){publishFrontAttempt('unchecked',0,0,'unsupported-projection');return;}
+      if(!root||!hasRenderableModelContent(root)){publishFrontAttempt('unchecked',0,0,'scene-root-not-ready');return;}
+      if(qualitySwitchPending||sceneReadiness.status.pending>0||pendingQualityFrameRef.current||pendingEnhancementPreparationRef.current){publishFrontAttempt('unchecked',0,0,'scene-preparing');return;}
+      // A failed candidate can retain an older proxy frame. Do not call that a prepared front view.
+      if(canvas?.dataset.qualityBuildStage!=='rendered'){publishFrontAttempt('unchecked',0,0,'scene-frame-not-rendered');return;}
+      const choice=chooseInteriorFixtureFocus(camera,activeProject,'front',bounds,focusableFixture,levels,fixtures,ceilings,walls,obstacles,root,true);
+      if(!choice.camera||!choice.fit){publishFrontAttempt(choice.status==='front-unchecked'?'unchecked':'occluded',choice.tested,choice.clearRays,choice.frontUncheckedReason??(choice.baselineInterior?'front-rays-not-clear':'eye-not-interior'),choice.tested>0?choice.baselineInterior:undefined);return;}
+      publishFrontAttempt('visible',choice.tested,choice.clearRays,'nine-front-rays-clear',choice.baselineInterior);
+      // A rejected or unchecked command never clears the existing selected Near model.
+      focusNearRef.current?.clear();interiorCamera=choice.camera;fit=choice.fit;
+      if(canvas){delete canvas.dataset.selectionFocusVisibility;delete canvas.dataset.selectionFocusTested;delete canvas.dataset.selectionFocusClearRays;delete canvas.dataset.selectionFocusBaselineClearRays;delete canvas.dataset.selectionFocusBaselineInterior;delete canvas.dataset.selectionFocusMs;}
+    }else if(camera instanceof THREE.PerspectiveCamera&&cameraPreset!=='top'&&!frontWallCutaway&&modelRootRef.current){
       const started=performance.now();
       const choice=chooseInteriorFixtureFocus(camera,activeProject,cameraPreset,bounds,focusableFixture,levels,fixtures,ceilings,walls,obstacles,modelRootRef.current);
       if(canvas){
@@ -6223,7 +6243,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
       interiorCamera=choice.camera;fit=choice.fit;direction=choice.status==='interior-alternate'?'interior-alternate':'global-preset';
     }else{
       if(canvas){delete canvas.dataset.selectionFocusVisibility;delete canvas.dataset.selectionFocusTested;delete canvas.dataset.selectionFocusClearRays;delete canvas.dataset.selectionFocusBaselineClearRays;delete canvas.dataset.selectionFocusBaselineInterior;delete canvas.dataset.selectionFocusMs;}
-      fit=fitCameraForBounds(camera,activeProject,front?'front':cameraPreset,bounds,undefined,front?fixtureFrontFocusDirection(focusableFixture.rotation):undefined);
+      fit=fitCameraForBounds(camera,activeProject,cameraPreset,bounds);
     }
     setInteriorFocusHeld(false);
     if(interiorCamera&&camera instanceof THREE.PerspectiveCamera){
@@ -6797,7 +6817,8 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
         {interactionMode==='viewing'&&cameraPreset!=='walk'&&<button type="button" className="icon-tool" aria-label="選択什器にフォーカス" title={interiorFocusHeld?'遮蔽のない室内視点が見つかりません。必要に応じて壁の一時非表示・手動回転を使用してください。':'選択した什器の実寸範囲にカメラを合わせる（全景保持を解除して使用）'} disabled={!focusableFixture} onClick={()=>focusSelectedFixture()}><View size={15}/><span aria-hidden="true">{interiorFocusHeld?'遮':'選'}</span></button>}
 
         <div id={`${mobileToolsId}-focus`} className="three-tools-secondary">
-        {interactionMode==='viewing'&&cameraPreset!=='walk'&&<button type="button" className="icon-tool" aria-label="選択什器の正面にフォーカス" title="選択什器の配置向きの正面を拡大（閲覧専用。遮蔽物は非表示にしません）" disabled={!focusableFixture} onClick={()=>focusSelectedFixture(true)}><View size={15}/><span aria-hidden="true">前</span></button>}
+        {interactionMode==='viewing'&&cameraPreset!=='walk'&&<button type="button" className="icon-tool" aria-label="選択什器の正面にフォーカス" title={focusableFixture?'選択什器の配置向きの正面を拡大（閲覧専用。遮蔽物は非表示にしません）':'正面視点の確認には什器の選択が必要です'} disabled={!focusableFixture} onClick={()=>focusSelectedFixture(true)}><View size={15}/><span aria-hidden="true">前</span></button>}
+        {frontFocusNotice&&<span className="model-asset-badge" role="status" aria-live="polite" aria-atomic="true" data-front-focus-notice={frontFocusNotice}>{frontFocusNotice==='occluded'?'正面遮蔽確認不可：視点を維持':'正面遮蔽未確認：視点を維持'}</span>}
         </div>
         {interactionMode==='viewing'&&cameraPreset!=='walk'&&<button type="button" className={overviewLock?'icon-tool active':'icon-tool'} aria-label="全景保持" title="全景を画面内に保持（解除すると部分拡大できます）" aria-pressed={overviewLock} onClick={()=>setOverviewLock(v=>!v)}><Scan size={15}/><span aria-hidden="true">全</span></button>}
         <button type="button" className="icon-tool three-tools-phone-only three-tools-disclosure"
@@ -17534,12 +17555,13 @@ export function fitCameraForBounds(
  * sample against the authored envelope, never a clearance, accessibility or safety certificate. */
 export type InteriorFixtureFocusChoice=Readonly<{
   camera:THREE.PerspectiveCamera|null;fit:CameraBoundsFit|null;
-  status:'baseline-interior'|'interior-alternate'|'held-occluded';
+  status:'baseline-interior'|'interior-alternate'|'held-occluded'|'front-visible'|'front-occluded'|'front-unchecked';
   tested:number;clearRays:number;baselineClearRays:number;baselineInterior:boolean;
+  frontUncheckedReason?:'selected-mesh-not-ready'|'bounded-mesh-cap';
 }>;
 export function chooseInteriorFixtureFocus(
   camera:THREE.PerspectiveCamera,project:StoreProject,preset:CameraPreset,bounds:THREE.Box3,fixture:Fixture,
-  levels:Level[],fixtures:Fixture[],ceilings:Ceiling[],walls:Wall[],obstacles:Obstacle[],root:THREE.Object3D,
+  levels:Level[],fixtures:Fixture[],ceilings:Ceiling[],walls:Wall[],obstacles:Obstacle[],root:THREE.Object3D,authoredFrontOnly=false,
 ):InteriorFixtureFocusChoice{
   const floor=levelWorldY(levels,fixture.levelId),height=levelHeight(levels,fixture.levelId,project.ceilingHeight);
   const regions=projectFootprintRegions(project,fixture.levelId);
@@ -17574,11 +17596,23 @@ export function chooseInteriorFixtureFocus(
   };
   // Include physical shell meshes even if the existing directional cutaway has faded them.
   // Never toggle wall visibility or material opacity to make an alternate pass.
-  const meshes:THREE.Mesh[]=[];
+  const meshes:THREE.Mesh[]=[];let targetRenderable=false;
   root.updateWorldMatrix(true,true);
   root.traverse(o=>{
     if(!(o instanceof THREE.Mesh)||o.userData.fastFixtureOutline||o.userData.fastFixtureFrontIndicator||o.userData.shadowOnly||o.userData.exportExcluded||o.name.startsWith('Fixture_ContactShadow'))return;
     let physicalShell=false,skip=false;
+    if(authoredFrontOnly&&(o.geometry.getAttribute('position')?.count??0)>0&&objectAndAncestorsVisible(o,root)){
+      const materials=Array.isArray(o.material)?o.material:[o.material];
+      if(materials.some(m=>m.visible&&m.colorWrite&&m.opacity>.015)){
+        let selected=o instanceof THREE.InstancedMesh&&o.userData.fastFixtureBatch&&o.userData.fixtureIds?.includes(fixture.id)&&!o.userData.hiddenFixtureIds?.includes(fixture.id);
+        for(let p:THREE.Object3D|null=o;p;p=p.parent){
+          if(p.userData.exportExcluded||p.userData.shadowOnly){selected=false;break;}
+          if(p.userData.selectableType==='fixture'&&p.userData.selectableId===fixture.id)selected=true;
+          if(p===root)break;
+        }
+        if(selected)targetRenderable=true;
+      }
+    }
     for(let p:THREE.Object3D|null=o;p;p=p.parent){
       if(p.userData.exportExcluded||p.userData.shadowOnly||p.userData.selectableId===fixture.id&&p.userData.selectableType==='fixture'){skip=true;break;}
       if(p.userData.shellCutaway||p.userData.frontFacadeCutaway||p.userData.sideFacadeCutaway||p.userData.ceilingCutaway)physicalShell=true;
@@ -17599,10 +17633,12 @@ export function chooseInteriorFixtureFocus(
     const c=candidate.position,localEye=c.clone().applyMatrix4(target.inverse);
     let clear=0;
     for(const fx of [-.3,0,.3])for(const fy of [.2,.5,.8]){
-      const local=new THREE.Vector3(fixture.width*fx,target.h*fy,0);
+      const local=new THREE.Vector3(fixture.width*fx,target.h*fy,authoredFrontOnly?-fixture.depth/2:0);
       const direction=local.clone().sub(localEye).normalize();
       const first=new THREE.Ray(localEye,direction).intersectBox(target.box,new THREE.Vector3());
       if(!first)continue;
+      // Explicit front samples the authored front plane, not a nearer side face.
+      if(authoredFrontOnly&&(localEye.z>=-fixture.depth/2||first.distanceTo(local)>1e-5))continue;
       const far=first.distanceTo(localEye)-.012;
       if(far<=candidate.near)continue;
       const firstWorld=first.clone().applyMatrix4(target.matrix);
@@ -17623,8 +17659,10 @@ export function chooseInteriorFixtureFocus(
     }
     return {interior:true,clear};
   };
-  const baseline=camera.clone(),baseFit=fitCameraForBounds(baseline,project,preset,bounds);
+  const baseline=camera.clone(),baseFit=authoredFrontOnly?fitCameraForBounds(baseline,project,'front',bounds,undefined,fixtureFrontFocusDirection(fixture.rotation)):fitCameraForBounds(baseline,project,preset,bounds);
+  if(authoredFrontOnly&&(!targetRenderable||meshes.length>countCap))return {camera:null,fit:null,status:'front-unchecked',tested:0,clearRays:0,baselineClearRays:0,baselineInterior:false,frontUncheckedReason:!targetRenderable?'selected-mesh-not-ready':'bounded-mesh-cap'};
   const baseAudit=sample(baseline);
+  if(authoredFrontOnly)return {camera:baseAudit.interior&&baseAudit.clear===9?baseline:null,fit:baseAudit.interior&&baseAudit.clear===9?baseFit:null,status:baseAudit.interior&&baseAudit.clear===9?'front-visible':'front-occluded',tested:1,clearRays:baseAudit.clear,baselineClearRays:baseAudit.clear,baselineInterior:baseAudit.interior};
   let tested=1,best=baseAudit.clear;
   if(baseAudit.interior&&baseAudit.clear===9)return {camera:baseline,fit:baseFit,status:'baseline-interior',tested,clearRays:9,baselineClearRays:9,baselineInterior:true};
   const front=fixtureFrontFocusDirection(fixture.rotation);front.y=0;front.normalize();

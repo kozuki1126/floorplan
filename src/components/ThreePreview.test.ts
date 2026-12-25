@@ -10674,6 +10674,30 @@ describe('bounded interior focus visual ray choice',()=>{
  });
 });
 
+describe('explicit authored-front focus visibility (bounded, no alternate)',()=>{
+ const project={...createDefaultProject('cafe'),frontage:8,depth:12,ceilingHeight:2.8,footprint:undefined};
+ const levels:Level[]=[{id:'active',name:'Ground',elevation:0,height:2.8,locked:false}];
+ const f={...createFixture('counter',.35,5.2,'active'),id:'checkout1',name:'Checkout',x:.35,y:5.2,width:1.2,depth:.6,height:.91,rotation:0,placementMode:'floor' as const};
+ const target=(root:THREE.Group,fixture=f)=>{const mesh=new THREE.Mesh(new THREE.BoxGeometry(fixture.width,fixture.height,fixture.depth),new THREE.MeshStandardMaterial({side:THREE.DoubleSide}));mesh.position.set(fixture.x+fixture.width/2-project.frontage/2,fixture.height/2,fixture.y+fixture.depth/2-project.depth/2);mesh.rotation.y=-fixture.rotation*Math.PI/180;mesh.userData={selectableId:fixture.id,selectableType:'fixture'};root.add(mesh);return mesh;};
+ const cam=()=>new THREE.PerspectiveCamera(42,1.05,.08,520);
+ const audit=(camera:THREE.PerspectiveCamera,root:THREE.Group,fixture=f,fixtures:Fixture[]=[fixture])=>chooseInteriorFixtureFocus(camera,project,'front',measuredFixtureFocusBounds(fixture,project,levels,fixtures,[])!,fixture,levels,fixtures,[],[],[],root,true);
+ it('fits precisely the previous authored-front pose only when all nine front-plane probes clear',()=>{
+  const root=new THREE.Group(),fixture={...f,x:3.4,y:6,rotation:37.125},t=target(root,fixture),camera=cam();const expected=camera.clone();const bounds=measuredFixtureFocusBounds(fixture,project,levels,[fixture],[])!;const expectedFit=fitCameraForBounds(expected,project,'front',bounds,undefined,fixtureFrontFocusDirection(fixture.rotation));
+  const choice=audit(camera,root,fixture);expect(choice.status).toBe('front-visible');expect(choice.tested).toBe(1);expect(choice.clearRays).toBe(9);expect(choice.camera!.position.toArray()).toEqual(expected.position.toArray());expect(choice.fit!.target.toArray()).toEqual(expectedFit.target.toArray());expect(camera.position.toArray()).toEqual([0,0,0]);expect(t.visible).toBe(true);disposeTree(root);
+ });
+ it('does not move or try an oblique alternative when a bakery-style cart obstructs the authored front',()=>{
+  const root=new THREE.Group(),t=target(root),cart={...createFixture('custom',.95,2.85,'active'),id:'cart2',x:.95,y:2.85,width:.495,depth:.62,height:1.705,rotation:0,placementMode:'floor' as const},b=target(root,cart),camera=cam();const before=JSON.stringify([f,cart]);
+  const choice=audit(camera,root,f,[f,cart]);expect(choice.status).toBe('front-occluded');expect(choice.tested).toBe(1);expect(choice.clearRays).toBeLessThan(9);expect(choice.camera).toBeNull();expect(choice.fit).toBeNull();expect(camera.position.toArray()).toEqual([0,0,0]);expect([t.visible,b.visible]).toEqual([true,true]);expect((b.material as THREE.Material).opacity).toBe(1);expect(JSON.stringify([f,cart])).toBe(before);disposeTree(root);
+ });
+ it('is explicitly unchecked when the actual selected mesh is not present or the bounded mesh cap is exceeded',()=>{
+  const root=new THREE.Group(),camera=cam();expect(audit(camera,root).status).toBe('front-unchecked');expect(audit(camera,root).frontUncheckedReason).toBe('selected-mesh-not-ready');const t=target(root);t.visible=false;expect(audit(camera,root).status).toBe('front-unchecked');t.visible=true;
+  const g=new THREE.BoxGeometry(.01,.01,.01),mat=new THREE.MeshStandardMaterial();for(let i=0;i<1801;i++)root.add(new THREE.Mesh(g,mat));const ch=audit(camera,root);expect(ch.status).toBe('front-unchecked');expect(ch.frontUncheckedReason).toBe('bounded-mesh-cap');expect(ch.tested).toBe(0);expect(ch.camera).toBeNull();disposeTree(root);
+ });
+ it('conservatively checks a faded physical shell without changing its cutaway state',()=>{
+  const root=new THREE.Group(),fixture={...f,x:3.4,y:6},t=target(root,fixture),camera=cam();const wall=new THREE.Mesh(new THREE.BoxGeometry(3,2,.1),new THREE.MeshStandardMaterial({colorWrite:true,opacity:0,transparent:true,side:THREE.DoubleSide}));wall.position.set(0,1,-1);wall.userData.shellCutaway=true;wall.material.userData.cutawayBaseOpacity=1;wall.visible=false;root.add(wall);const before=wall.material.opacity;const ch=audit(camera,root,fixture);expect(ch.status).toBe('front-occluded');expect(ch.camera).toBeNull();expect(wall.visible).toBe(false);expect(wall.material.opacity).toBe(before);expect(t.visible).toBe(true);disposeTree(root);
+ });
+});
+
 describe('P0 BW width variant exact native offline',()=>{
  const specs=[{id:'maruzen-bw096-bg950',name:'BW-096',width:.9,pitch:834},{id:'maruzen-bw156-bg950',name:'BW-156',width:1.5,pitch:1434}] as const;
  const project=createDefaultProject('retail'),levels:Level[]=[{id:'active',name:'Upper',elevation:4,height:3.2,locked:false}],context={walls:[],levels,ceilings:[],defaultStoreyHeight:3.2};

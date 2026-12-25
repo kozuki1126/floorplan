@@ -8,6 +8,8 @@ import {makeDocument} from './storage';
 import {buildBusinessSampleDocument,type BusinessSampleManifest} from './businessSampleDocument';
 import bakery13Text from '../../assets/samples/bakery-equipment-line.json?raw';
 import bakery14Text from '../../assets/samples/bakery-mixer-line.json?raw';
+import ramen22Text from '../../assets/samples/ramen-fryer-extension.json?raw';
+import baselineScenesText from '../../assets/samples/business-samples-linked.json?raw';
 import {analyzeDesign,analyzeDesignScope} from './analysis';
 import {fixtureSpecificationAudit,fixtureSpecificationAuditCsvBlob,summarizeFixtureSpecificationBudget} from './fixtureSpecificationAudit';
 import {MetricsPanel} from '../components/MetricsPanel';
@@ -22,7 +24,7 @@ const LEVELS:Level[]=[{id:'level_ground',name:'1階',elevation:0,height:3.2,lock
 const unit=(id:string,i:number,overrides:Partial<Fixture>={}):Fixture=>({...createFixtureFromPreset(findAssetPreset(id)!,2+i*.25,2),id:'instance-'+i,phase:'new',...overrides});
 const unknown=(id='unpriced',overrides:Partial<Fixture>={}):Fixture=>({...createFixture('custom',2,2),id,phase:'new',...overrides});
 const registeredType=(id:string,unitCostYen:number):FixtureTypeDefinition=>({id,name:'入力単価の型',width:1,depth:1,height:1,unitCostYen,frontClearance:0,sideClearance:0,utilities:[]});
-const sourceTotal=4548930;
+const sourceTotal=4767930;
 function csvRows(s:string):string[][]{
  const rows:string[][]=[];let row:string[]=[],cell='',q=false;
  for(let i=0;i<s.length;i++){
@@ -37,10 +39,10 @@ function csvRows(s:string):string[][]{
 }
 
 describe('Manufacturer official tax-exclusive comparison budget, independent from authored estimate',()=>{
- it('all nine exact records with verified identity, reference dimensions, source and price',()=>{
-  expect(catalog).toHaveLength(9);
-  expect(catalog.map(x=>x.unitPriceExTaxYen)).toEqual([25970,27960,53000,75000,880000,307000,1612000,548000,1020000]);
-  expect(new Set(catalog.map(x=>x.presetId)).size).toBe(9);
+ it('all ten exact records with verified identity, reference dimensions, source and price',()=>{
+  expect(catalog).toHaveLength(10);
+  expect(catalog.map(x=>x.unitPriceExTaxYen)).toEqual([25970,27960,53000,75000,880000,307000,1612000,548000,1020000,219000]);
+  expect(new Set(catalog.map(x=>x.presetId)).size).toBe(10);
   expect(catalog.every(x=>x.taxScope==='ex-tax'&&x.checkedDateJst===MANUFACTURER_REFERENCE_DATE&&x.sourceUrl.startsWith('https://'))).toBe(true);
   const fixtures=catalog.map((r,i)=>unit(r.presetId,i));
   const before=JSON.stringify(fixtures);
@@ -52,8 +54,8 @@ describe('Manufacturer official tax-exclusive comparison budget, independent fro
    expect(r.productScope).toContain(r.presetId.includes('storeexpress')?'本体1台':r.presetId.includes('maruzen-bw')?'1台':'単体');
   }
   const summary=summarizeManufacturerReferenceBudget(fixtures,LEVELS.map(l=>l.id));
-  expect(summary).toMatchObject({newFixtureRecordCount:9,pricedFixtureCount:9,unconfirmedPriceCount:0,conditionExcludedCount:0,duplicateExcludedCount:0,phaseExcludedCount:0,subtotalExTaxYen:sourceTotal});
-  expect(summary.lines).toHaveLength(9);
+  expect(summary).toMatchObject({newFixtureRecordCount:10,pricedFixtureCount:10,unconfirmedPriceCount:0,conditionExcludedCount:0,duplicateExcludedCount:0,phaseExcludedCount:0,subtotalExTaxYen:sourceTotal});
+  expect(summary.lines).toHaveLength(10);
   expect(JSON.stringify(fixtures)).toBe(before);
   const hoshi=catalog.filter(x=>x.manufacturer==='ホシザキ');
   expect(hoshi.every(x=>x.sourceObservation.includes('検索索引')&&x.sourceObservation.includes('メンテナンス'))).toBe(true);
@@ -168,6 +170,37 @@ describe('Manufacturer official tax-exclusive comparison budget, independent fro
   expect(mixerRow[36]).toContain('愛工舎の現行見積ではない');
   expect(mixerRow[37]).toContain('税抜');
   expect(JSON.stringify([a.document,b.document])).toBe(before);
+ });
+ it('MGF catalog standard accessories disclosed; ramen only one exact physical fryer; original 21 cost rows unchanged',async()=>{
+  const baseScenes=JSON.parse(baselineScenesText) as {scenes:BusinessSampleManifest[]};
+  const old=buildBusinessSampleDocument(baseScenes.scenes.find(s=>s.id==='ramen-quick')!);
+  const sample=buildBusinessSampleDocument(JSON.parse(ramen22Text) as BusinessSampleManifest);
+  expect(old.diagnostics.issues).toEqual([]);expect(sample.diagnostics.issues).toEqual([]);
+  const before=JSON.stringify([old.document,sample.document]);
+  const analyze=(doc:typeof old.document)=>analyzeDesign({project:doc.project,zones:doc.zones,fixtures:doc.fixtures,levels:doc.levels,walls:doc.walls,openings:doc.openings,ceilings:doc.ceilings,materials:doc.materials,fixtureTypes:doc.fixtureTypes});
+  const a=analyze(old.document),b=analyze(sample.document);
+  expect(a.manufacturerReferenceBudget).toMatchObject({newFixtureRecordCount:21,pricedFixtureCount:0,unconfirmedPriceCount:21,subtotalExTaxYen:null});
+  expect(b.manufacturerReferenceBudget).toMatchObject({newFixtureRecordCount:22,pricedFixtureCount:1,unconfirmedPriceCount:21,subtotalExTaxYen:219000});
+  expect(b.totalCostYen-a.totalCostYen).toBe(50000);
+  expect(b.costLines.filter(x=>x.category==='fixture').slice(0,21).map(x=>[x.label,x.quantity,x.unitPriceYen,x.subtotalYen])).toEqual(a.costLines.filter(x=>x.category==='fixture').map(x=>[x.label,x.quantity,x.unitPriceYen,x.subtotalYen]));
+  const fryer=sample.document.fixtures.find(f=>f.assetPresetId==='maruzen-mgf18k-bg-chimney1015')!;
+  const ref=manufacturerReferencePriceAudit(fryer);
+  expect(ref).toMatchObject({status:'reference-listed',reference:{manufacturer:'マルゼン',model:'MGF-18K',registeredDimensionsMm:[430,600,1015],unitPriceExTaxYen:219000,taxScope:'ex-tax',sourceUrl:'https://www.maruzen-kitchen.co.jp/product/warmer-all/flyer/item-fryer_230/'}});
+  expect(ref.reference?.productScope).toContain('右油切板は標準付属だがモデル未装着');
+  for(const height of [.8,.95,1.0151])expect(manufacturerReferencePriceAudit({...fryer,height}).status).toBe('identity-dimensions-unconfirmed');
+  expect(manufacturerReferencePriceAudit({...fryer,model:'MGF-18K-LO'}).status).toBe('identity-dimensions-unconfirmed');
+  expect(manufacturerReferencePriceAudit(unit('maruzen-mef5tae',42)).status).toBe('price-unconfirmed');
+  expect(summarizeManufacturerReferenceBudget([fryer,{...fryer}])).toMatchObject({duplicateExcludedCount:2,pricedFixtureCount:0,subtotalExTaxYen:null});
+  const [header,...rows]=csvRows(await fixtureSpecificationAuditCsvBlob(sample.document).text());
+  const row=rows.find(r=>r[0]===fryer.id)!;
+  expect(header).toHaveLength(38);expect(rows).toHaveLength(22);
+  expect(row.slice(27,31)).toEqual(['category-estimate','','50000','unverified']);
+  expect(row.slice(31,34)).toEqual(['reference-listed','219000','https://www.maruzen-kitchen.co.jp/product/warmer-all/flyer/item-fryer_230/']);
+  expect(row[37]).toContain('標準付属だがモデル未装着');
+  expect(row[37]).toContain('合算不可');
+  expect(rows.filter(r=>r[31]==='reference-listed')).toHaveLength(1);
+  expect(rows.filter(r=>r[31]==='price-unconfirmed')).toHaveLength(21);
+  expect(JSON.stringify([old.document,sample.document])).toBe(before);
  });
  it('visible separate reference subtotal, price source and unknown state in Metrics/Inspector',()=>{
   const a=unit(catalog[0].presetId,1,{unitCostYen:0}),b=unit(catalog[7].presetId,2),u=unit('storeexpress-61-838-6-1-black-flat-open-h910-reference',3);
