@@ -1,0 +1,136 @@
+{
+  "schema": "floorplan-source-research-candidate-v1",
+  "checkedJst": "2026-12-25",
+  "backlogId": "BL-011",
+  "candidateId": "hoshizaki-hr120bt-handle683",
+  "manufacturer": "ホシザキ",
+  "model": "HR-120BT",
+  "status": "manufacturer nominal + dated exact-SKU manufacturer drawing (retailer-hosted) + manufacturer press photo confirmed; current domestic page under maintenance",
+  "officialProduct": "https://www.hoshizaki.co.jp/p/f-refrigerator/vertical/hr-120t/",
+  "officialLineup": "https://www.hoshizaki.co.jp/p/f-refrigerator/vertical/re-lineup/",
+  "manufacturerDrawing": "https://www.epoch88.com/wp-content/item_spec/HR-120BT.pdf",
+  "drawingNo": "D39032",
+  "drawingDate": "2024-09-30",
+  "manufacturerPress": "https://www.hoshizaki.com/news/20241204",
+  "officialPhoto": "https://www.hoshizaki.com/sites/default/files/inline-images/vBvRdcgawJFy6L9jEaJNjAgicYgHEl56RrLhlx6u.jpg",
+  "handleDetailFamily": "https://www.hoshizaki.com/sites/default/files/inline-images/ixMvSlUBjplQQeKTtX9CuFCpSEhbosL2CL2BzPIZ.png",
+  "panelDetailFamily": "https://www.hoshizaki.com/sites/default/files/inline-images/1jtS7E0pBfA5bbOJ67b0u7wXKZTWPcgB89hzkVxb.png",
+  "nominalMm": [
+    1200,
+    650,
+    1910
+  ],
+  "fixedFrontHandleReferenceMm": 33,
+  "closedReferenceEnvelopeMm": [
+    1200,
+    683,
+    1910
+  ],
+  "heightAdjustableSourceMm": [
+    1910,
+    1940
+  ],
+  "doorOpenReferenceMm": {
+    "depth": 1191,
+    "leftProjection": 58,
+    "rightProjection": 58,
+    "depthExtraFromNominal": 541
+  },
+  "drawingInteriorMm": [
+    1096,
+    498,
+    1398
+  ],
+  "capacitySourceL": 819,
+  "doorCount": 4,
+  "doorDimsMm": [
+    563,
+    706
+  ],
+  "doorGapCenterMm": 24,
+  "doorGapVerticalMm": 20,
+  "doorSideMarginMm": 25,
+  "doorLowerBoundsFlMm": [
+    138,
+    844
+  ],
+  "doorUpperBoundsFlMm": [
+    864,
+    1570
+  ],
+  "headPanelFlMm": [
+    1587,
+    1910
+  ],
+  "headPanelRouting": "single filter extraction tab approx center-left and one right temperature/status panel (OFF in static model); distinct HRF upper split",
+  "feet": {
+    "count": 4,
+    "baseHeightMm": 90,
+    "adjustmentSourceMm": [
+      90,
+      120
+    ],
+    "pitchMm": [
+      1080,
+      480
+    ],
+    "fromNominalFrontRearMm": [
+      110,
+      60
+    ],
+    "fromWidthSidesMm": [
+      60,
+      60
+    ]
+  },
+  "coordinatesMm": {
+    "closedModelX": [
+      -600,
+      600
+    ],
+    "closedModelY": [
+      -341.5,
+      341.5
+    ],
+    "nominalBodyY": [
+      -308.5,
+      341.5
+    ],
+    "feetX": [
+      -540,
+      540
+    ],
+    "feetY": [
+      -198.5,
+      281.5
+    ],
+    "doorXLeft": [
+      -575,
+      -12
+    ],
+    "doorXRight": [
+      12,
+      575
+    ]
+  },
+  "skuDistinction": [
+    "HRF-120BT3 same shell dimensions but right upper freezer, dual display/filter; not interchangeable with all-refrigerator HR-120BT",
+    "HR-75BT3 narrower W750/2 doors; no geometric scale transformation",
+    "HR-120BT-ML wide-through different interior and D1203 open; HR-120B thicker D800; old HR-120XT/AT/ZT are distinct"
+  ],
+  "officialPriceExTaxJpy": 1323000,
+  "priceStatus": "manufacturer product/lineup indexed source, domestic product redirects maintenance on check; same reference price in https://www.monotaro.com/p/1899/6401/ and https://www.orange-book.com/ja/c/products/index.html?itemCd=HR120BT+++++++++++++++++++++++6094 ; not actual quote/shipping",
+  "revisionMismatch": "D39032 specifies cold consumption 212W and mass113kg; prior current domestic listing 142W/111kg. Treat electrical/mass and non-geometric data as dated reference only, don't imply current revision verified.",
+  "scope": "closed static dry exterior, 4 doors/handles with straight grip and upper one status display dark, one air filter pull tab, no inside shelves, wiring, drain hose or pipes; no cooling, load, hygiene, opening, power, assembly, installed connection or safety certification",
+  "inferred": [
+    "steel roughness/clear coat, handle sweep/radius and depth shape within 33mm reference, panel seams/grilles, foot diameter, rear/side visible vent and cover specifics; no copied brand marks",
+    "10mm install note from drawing is not a verified minimum clearance; exhaust/pipe space separately required"
+  ],
+  "qa": [
+    "3LOD AABB exact 1200×683×1910 and source nominal650 separate",
+    "4 closed door silhouettes, 4 distinct handles, one filter tab and one dark status panel (HRF two incompatible)",
+    "4 legs/foot pitches and FL0, no support planes or auto-host, no open-door visual",
+    "open reference D1191 with lateral +58 only metadata, not plan footprint or automatic clearance",
+    "normal, axis coplanar and raw triangle/draw budgets; front/rear/top/side actual images; independent ID and model only"
+  ]
+}

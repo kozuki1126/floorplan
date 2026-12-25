@@ -396,6 +396,7 @@ export type FixtureShapeKey =
   | 'fridge-counter'
   | 'showcase-island'
   | 'showcase-island-open-glass'
+  | 'refrigerated-open-three-shelf-glass-sides-reference'
   | 'hot-storage-glass-double-closed'
   | 'showcase-glass'
   | 'shelf-open'

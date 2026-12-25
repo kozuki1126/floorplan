@@ -13,6 +13,8 @@ import baselineScenesText from '../../assets/samples/business-samples-linked.jso
 import espressoText from '../../assets/samples/cafe-espresso-extension.json?raw';
 import bakery10Text from '../../assets/samples/bakery-workline-width-variants.json?raw';
 import apparel17Text from '../../assets/samples/apparel-smalltop-checkout.json?raw';
+import ramen23Text from '../../assets/samples/ramen-bs096-width-trial.json?raw';
+import convenience39Text from '../../assets/samples/convenience-open-chilled-trial.json?raw';
 import {analyzeDesign,analyzeDesignScope} from './analysis';
 import {fixtureSpecificationAudit,fixtureSpecificationAuditCsvBlob,summarizeFixtureSpecificationBudget} from './fixtureSpecificationAudit';
 import {MetricsPanel} from '../components/MetricsPanel';
@@ -27,7 +29,7 @@ const LEVELS:Level[]=[{id:'level_ground',name:'1階',elevation:0,height:3.2,lock
 const unit=(id:string,i:number,overrides:Partial<Fixture>={}):Fixture=>({...createFixtureFromPreset(findAssetPreset(id)!,2+i*.25,2),id:'instance-'+i,phase:'new',...overrides});
 const unknown=(id='unpriced',overrides:Partial<Fixture>={}):Fixture=>({...createFixture('custom',2,2),id,phase:'new',...overrides});
 const registeredType=(id:string,unitCostYen:number):FixtureTypeDefinition=>({id,name:'入力単価の型',width:1,depth:1,height:1,unitCostYen,frontClearance:0,sideClearance:0,utilities:[]});
-const sourceTotal=5052930;
+const sourceTotal=6425930;
 function csvRows(s:string):string[][]{
  const rows:string[][]=[];let row:string[]=[],cell='',q=false;
  for(let i=0;i<s.length;i++){
@@ -42,10 +44,10 @@ function csvRows(s:string):string[][]{
 }
 
 describe('Manufacturer official tax-exclusive comparison budget, independent from authored estimate',()=>{
- it('all thirteen exact records with verified identity, reference dimensions, source and price',()=>{
-  expect(catalog).toHaveLength(13);
-  expect(catalog.map(x=>x.unitPriceExTaxYen)).toEqual([25970,27960,53000,75000,880000,307000,1612000,548000,1020000,219000,93000,86000,106000]);
-  expect(new Set(catalog.map(x=>x.presetId)).size).toBe(13);
+ it('all fourteen exact records with verified identity, reference dimensions, source and price',()=>{
+  expect(catalog).toHaveLength(14);
+  expect(catalog.map(x=>x.unitPriceExTaxYen)).toEqual([25970,27960,53000,75000,880000,307000,1612000,548000,1020000,219000,93000,86000,106000,1373000]);
+  expect(new Set(catalog.map(x=>x.presetId)).size).toBe(14);
   expect(catalog.every(x=>x.taxScope==='ex-tax'&&x.checkedDateJst===MANUFACTURER_REFERENCE_DATE&&x.sourceUrl.startsWith('https://'))).toBe(true);
   const fixtures=catalog.map((r,i)=>unit(r.presetId,i));
   const before=JSON.stringify(fixtures);
@@ -57,8 +59,8 @@ describe('Manufacturer official tax-exclusive comparison budget, independent fro
    expect(r.productScope).toContain(r.presetId.includes('storeexpress')?'本体1台':r.presetId.includes('maruzen-bw')?'1台':'単体');
   }
   const summary=summarizeManufacturerReferenceBudget(fixtures,LEVELS.map(l=>l.id));
-  expect(summary).toMatchObject({newFixtureRecordCount:13,pricedFixtureCount:13,unconfirmedPriceCount:0,conditionExcludedCount:0,duplicateExcludedCount:0,phaseExcludedCount:0,subtotalExTaxYen:sourceTotal});
-  expect(summary.lines).toHaveLength(13);
+  expect(summary).toMatchObject({newFixtureRecordCount:14,pricedFixtureCount:14,unconfirmedPriceCount:0,conditionExcludedCount:0,duplicateExcludedCount:0,phaseExcludedCount:0,subtotalExTaxYen:sourceTotal});
+  expect(summary.lines).toHaveLength(14);
   expect(JSON.stringify(fixtures)).toBe(before);
   const hoshi=catalog.filter(x=>x.manufacturer==='ホシザキ');
   expect(hoshi.every(x=>x.sourceObservation.includes('検索索引')&&x.sourceObservation.includes('メンテナンス'))).toBe(true);
@@ -232,10 +234,10 @@ describe('Manufacturer official tax-exclusive comparison budget, independent fro
   expect(rows[2].slice(27,31)).toEqual(['individual','0','','unverified']);
   expect(JSON.stringify(docs)).toBe(prior);
  });
- it('all twelve prior built-in samples retain exact old estimates and prior reference subtotals; unplaced reservations never count',()=>{
+ it('all thirteen prior built-in samples retain exact old estimates and prior reference subtotals; unplaced reservations never count',()=>{
   const base=JSON.parse(baselineScenesText) as {scenes:BusinessSampleManifest[]};
-  const scenes=[...base.scenes,...[espressoText,bakery10Text,bakery13Text,bakery14Text,ramen22Text,apparel17Text].map(t=>JSON.parse(t) as BusinessSampleManifest)];
-  // Independent pre-BS096 totals derived from the existing manifests + preset kind/category rates.
+  const scenes=[...base.scenes,...[espressoText,bakery10Text,bakery13Text,bakery14Text,ramen22Text,apparel17Text,ramen23Text].map(t=>JSON.parse(t) as BusinessSampleManifest)];
+  // Independent pre-SAR350TVC totals derived from the existing manifests + preset kind/category rates.
   const want:Record<string,readonly [number,number,number,number|null]>={
    'cafe-compact':[26,1342000,0,null],'ramen-quick':[21,1116000,0,null],
    bakery:[8,1200000,0,null],convenience:[30,2420000,0,null],apparel:[16,830000,0,null],
@@ -243,9 +245,10 @@ describe('Manufacturer official tax-exclusive comparison budget, independent fro
    'bakery-workline-width-variants':[10,1670000,3,1008000],
    'bakery-equipment-line':[13,1960000,4,1556000],'bakery-mixer-line':[14,2010000,5,2576000],
    'ramen-fryer-extension':[22,1166000,1,219000],
-   'apparel-smalltop-checkout':[17,950000,1,93000]
+   'apparel-smalltop-checkout':[17,950000,1,93000],
+   'ramen-bs096-width-trial':[23,1276000,3,411000]
   };
-  expect(scenes).toHaveLength(12);
+  expect(scenes).toHaveLength(13);
   for(const sample of scenes){
    const {document:doc,diagnostics}=buildBusinessSampleDocument(sample);
    expect(diagnostics.issues,sample.id).toEqual([]);
@@ -255,7 +258,8 @@ describe('Manufacturer official tax-exclusive comparison budget, independent fro
    expect(analysis.totalCostYen,sample.id).toBe(old);
    expect(analysis.manufacturerReferenceBudget,sample.id).toMatchObject({newFixtureRecordCount:n,pricedFixtureCount:priced,unconfirmedPriceCount:n-priced,subtotalExTaxYen:subtotal});
    expect(analysis.manufacturerReferenceBudget.lines.some(l=>l.reference.model==='61-830-18-1'),sample.id).toBe(sample.id==='apparel-smalltop-checkout');
-   expect(analysis.manufacturerReferenceBudget.lines.some(l=>['BS1-096','BS2-096'].includes(l.reference.model)),sample.id).toBe(false);
+   expect(analysis.manufacturerReferenceBudget.lines.some(l=>['BS1-096','BS2-096'].includes(l.reference.model)),sample.id).toBe(sample.id==='ramen-bs096-width-trial');
+   expect(analysis.manufacturerReferenceBudget.lines.some(l=>l.reference.model==='SAR-350TVC'),sample.id).toBe(false);
    expect(JSON.stringify(doc),sample.id).toBe(before);
   }
  });
@@ -285,6 +289,38 @@ describe('Manufacturer official tax-exclusive comparison budget, independent fro
   expect(rows[1].slice(31,34)).toEqual(['reference-listed','106000','https://www.maruzen-kitchen.co.jp/product/work-equipment/sink/item-snk_090/']);
   expect(rows.slice(2).map(r=>r.slice(31))).toEqual(Array.from({length:2},()=>['price-unconfirmed','','','','','','']));
   expect(JSON.stringify(docs)).toBe(prior);
+ });
+ it('SAR350TVC manufacturer suggested retail price for nine independent units, no linked case or old island price inference',async()=>{
+  const baseScenes=JSON.parse(baselineScenesText) as {scenes:BusinessSampleManifest[]};
+  const old=buildBusinessSampleDocument(baseScenes.scenes.find(s=>s.id==='convenience')!);
+  const sample=buildBusinessSampleDocument(JSON.parse(convenience39Text) as BusinessSampleManifest);
+  expect(old.diagnostics.issues).toEqual([]);expect(sample.diagnostics.issues).toEqual([]);
+  const before=JSON.stringify([old.document,sample.document]);
+  const analyze=(doc:typeof old.document)=>analyzeDesign({project:doc.project,zones:doc.zones,fixtures:doc.fixtures,fixtureTypes:doc.fixtureTypes,levels:doc.levels,walls:doc.walls,openings:doc.openings,ceilings:doc.ceilings,materials:doc.materials});
+  const a=analyze(old.document),b=analyze(sample.document);
+  expect(a.totalCostYen).toBe(2420000);expect(b.totalCostYen).toBe(5570000);
+  expect(a.manufacturerReferenceBudget).toMatchObject({newFixtureRecordCount:30,pricedFixtureCount:0,unconfirmedPriceCount:30,subtotalExTaxYen:null});
+  expect(b.manufacturerReferenceBudget).toMatchObject({newFixtureRecordCount:39,pricedFixtureCount:9,unconfirmedPriceCount:30,subtotalExTaxYen:12357000});
+  expect(b.manufacturerReferenceBudget.lines).toHaveLength(1);
+  expect(b.manufacturerReferenceBudget.lines[0]).toMatchObject({quantity:9,subtotalExTaxYen:12357000,reference:{model:'SAR-350TVC',manufacturer:'パナソニック',registeredDimensionsMm:[890,600,1500],taxScope:'ex-tax',unitPriceExTaxYen:1373000,sourceUrl:'https://panasonic.co.jp/hvac-cc/biz/products/cold-chain/item/details.php?no=SAR-350TVC'}});
+  expect(b.manufacturerReferenceBudget.lines[0].reference.sourceObservation).toContain('希望小売価格');
+  expect(b.manufacturerReferenceBudget.lines[0].reference.sourceObservation).toContain('搬入据付費・その他工事費用等は含まない');
+  expect(b.manufacturerReferenceBudget.lines[0].reference.productScope).toContain('側板撤去・連結・施工は別確認');
+  const fs=sample.document.fixtures.filter(f=>f.assetPresetId==='panasonic-sar350tvc-open-three-shelf-glass-sides');
+  expect(fs).toHaveLength(9);expect(new Set(fs.map(f=>f.id)).size).toBe(9);
+  expect(fs.every(f=>manufacturerReferencePriceAudit(f).status==='reference-listed')).toBe(true);
+  expect(b.costLines.filter(x=>x.category==='fixture').slice(0,30).map(x=>[x.label,x.quantity,x.unitPriceYen,x.subtotalYen])).toEqual(a.costLines.filter(x=>x.category==='fixture').map(x=>[x.label,x.quantity,x.unitPriceYen,x.subtotalYen]));
+  const island=unit('panasonic-sar-es120fu-open-glass',50);
+  expect(manufacturerReferencePriceAudit(island).status).toBe('price-unconfirmed');
+  expect(manufacturerReferencePriceAudit({...fs[0],model:'SAR-ES120FU'}).status).toBe('identity-dimensions-unconfirmed');
+  expect(manufacturerReferencePriceAudit({...fs[0],width:8.01}).status).toBe('identity-dimensions-unconfirmed');
+  expect(summarizeManufacturerReferenceBudget([...fs,fs[0]])).toMatchObject({pricedFixtureCount:8,duplicateExcludedCount:2,subtotalExTaxYen:10984000});
+  const [header,...rows]=csvRows(await fixtureSpecificationAuditCsvBlob(sample.document).text());
+  expect(header).toHaveLength(38);expect(rows).toHaveLength(39);
+  const sarRows=rows.filter(r=>r[31]==='reference-listed');
+  expect(sarRows).toHaveLength(9);expect(rows.filter(r=>r[31]==='price-unconfirmed')).toHaveLength(30);
+  expect(sarRows.every(r=>r[29]==='350000'&&r[32]==='1373000'&&r[33]==='https://panasonic.co.jp/hvac-cc/biz/products/cold-chain/item/details.php?no=SAR-350TVC'&&r[36].includes('搬入据付費')&&r[37].includes('合算不可'))).toBe(true);
+  expect(JSON.stringify([old.document,sample.document])).toBe(before);
  });
  it('visible separate reference subtotal, price source and unknown state in Metrics/Inspector',()=>{
   const a=unit(catalog[0].presetId,1,{unitCostYen:0}),b=unit(catalog[7].presetId,2),u=unit('storeexpress-61-838-6-1-black-flat-open-h910-reference',3);

@@ -1,0 +1,137 @@
+{
+  "schema": "floorplan-source-research-candidate-v1",
+  "checkedJst": "2026-12-25",
+  "status": "official-envelope-and-technical-family-verified; individual approval drawings not found",
+  "manufacturer": "タニコー",
+  "series": "TRE430",
+  "catalog": "https://www.tanico.co.jp/catalog/PDF/sougou/88.pdf?20251001=",
+  "familyDetails": "https://www.tanico.co.jp/catalog/PDF/sougou/83-84.pdf?20251001=#page=1",
+  "catalogPage88Photo": "TRE-WT-120NB is representative NB model with four round pipes; not either exact SKU",
+  "models": [
+    {
+      "backlogId": "BL-018",
+      "candidateId": "tanico-tre-wt90nb-850-removable-shelf-reference",
+      "model": "TRE-WT-90NB",
+      "nominalMm": [
+        900,
+        600,
+        850
+      ],
+      "topHeightMm": 850,
+      "shelfUnitWidthsMm": [
+        350,
+        350
+      ],
+      "totalShelfUnitNominalWidthMm": 700,
+      "catalogPriceExTaxJpy": 54000,
+      "representativeDealer": "https://www.epoch88.com/20237302123/",
+      "secondaryWeightKg": 22.5,
+      "secondaryWeightSource": "https://store.shopping.yahoo.co.jp/chuuboucenter/tre-wt-90nb.html",
+      "illustrativeCoordinatesMm": {
+        "xOuter": [
+          -450,
+          450
+        ],
+        "yOuter": [
+          -300,
+          300
+        ],
+        "zOuter": [
+          0,
+          850
+        ],
+        "shelfUnitSpanX": [
+          -350,
+          350
+        ],
+        "legCentersXApprox": [
+          -417,
+          417
+        ]
+      }
+    },
+    {
+      "backlogId": "BL-019",
+      "candidateId": "tanico-tre-wt150nb-850-removable-shelf-reference",
+      "model": "TRE-WT-150NB",
+      "nominalMm": [
+        1500,
+        600,
+        850
+      ],
+      "topHeightMm": 850,
+      "shelfUnitWidthsMm": [
+        250,
+        350,
+        350,
+        350
+      ],
+      "totalShelfUnitNominalWidthMm": 1300,
+      "catalogPriceExTaxJpy": 76000,
+      "representativeDealer": "https://www.epoch88.com/20237289123/",
+      "illustrativeCoordinatesMm": {
+        "xOuter": [
+          -750,
+          750
+        ],
+        "yOuter": [
+          -300,
+          300
+        ],
+        "zOuter": [
+          0,
+          850
+        ],
+        "shelfUnitSpanX": [
+          -650,
+          650
+        ],
+        "legCentersXApprox": [
+          -717,
+          717
+        ]
+      }
+    }
+  ],
+  "officialCommon": {
+    "counterHeightMm": 850,
+    "backguard": false,
+    "topSheetThicknessMm": 1.2,
+    "seriesMaterial": "SUS430",
+    "removableShelfUnits": true,
+    "cleaningUnderspaceMm": 150,
+    "cleaningUnderspaceDatum": "family photo arrow floor to underside lower cross rail, not confirmed exact upper shelf level",
+    "noDrawer": true,
+    "customH800NotIncluded": true
+  },
+  "notOfficial": [
+    "exact SKU approval drawing, foot center/diameter, support rail positions/dia, 1500 leg count and reinforcement, lower shelf top height and thickness, individual shelf depth/ordering, angle and radius/frontal return",
+    "R20 mark appears in legend but not this page product SKU; no confirmed radius"
+  ],
+  "illustrativeGeometryPlan": {
+    "shared": "actual envelope exact; no backsplash, no drawer. 4 round pipe legs (1500 count uncertain), front R-style lip, underframe with front/back rail below separate removable flat plate units. Four floor contacts.",
+    "approxDimensionsMm": {
+      "legDia": 38,
+      "legInsetX": 33,
+      "legInsetFrontRear": 52.5,
+      "legPitchD": 495,
+      "apronDepth": 40,
+      "shelfRailBottomFL": 150,
+      "shelfTopFL": 175,
+      "shelfDepth": 470,
+      "adjusterH": 25,
+      "shelfSideGapReference": 100
+    },
+    "notes": "These are independent modeling estimates, not measured Tanico drawing. W nominal shelf unit widths source; narrow visual seams between plates, preserve individual allocation; source short 250 plate order unconfirmed (left in model). No blanket scaling of 180NB or Maruzen BW. Alternative if dimensional source needed HOLD exact construction support."
+  },
+  "qa": [
+    "three LOD exact AABB and 4 FL contacts",
+    "no rear guard and no drawers; true open space under top",
+    "two vs four separately represented removable panel units, nominal widths metadata and actual measured display geometry; source plate seam order unverified",
+    "floor clearance underside FL150 reference, shelf top explicitly modeled estimate",
+    "front/rear/side/top renders; material draw budgets and normal/axis overlap checks",
+    "no auto load or support approval; any future geometrical support admission separately prove actual top surface and distinguish unverified hardware"
+  ],
+  "priceNote": "manufacturer current P88 images agree 54,000/76,000, older catalogs 53,000/74,800; no installation or delivery included",
+  "scope": "static empty visual only, no manufacturer approved construction drawing, load, hygiene, adjustable foot/shelf removal or installation certification"
+}

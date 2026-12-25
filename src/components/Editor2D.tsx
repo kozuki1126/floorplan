@@ -6,6 +6,7 @@ import { fixturePlacementMode, coldWorktableDeckOverlay, isMgtxNominalReference 
 import { orderedPlanFixtures } from '../lib/fixturePlanPaintOrder';
 import { planFixtureOverlapCandidates, type FixtureOverlapRelation } from '../lib/fixtureOverlapSelection';
 import { lateralShowcasePlanMarks } from '../lib/lateralShowcasePlanSymbol';
+import {sar350tvcDrawingReference,sar350tvcPlanMarks} from '../lib/sar350tvcDrawingReference';
 import { bs096DrawingReference, bs096PlanMarks } from '../lib/bs096DrawingReference';
 import { tre3sPlanMarks } from '../lib/tre3sPlanSymbol';
 import { bw126PlanMarks } from '../lib/bw126PlanSymbol';
@@ -2811,7 +2812,7 @@ export function Editor2D({
                   strokeWidth={1.4 / scale}
                   pointerEvents="none"
                 />
-                <FixturePlanSymbol fixture={fixture} fixtures={fixtures} refrigeration={strictRefrigerationDrawingReference(fixture,fixtureTypes,levelIds,assets)} bwWidth={bwWidthDrawingReference(fixture,fixtureTypes,levelIds,assets)} checkoutProofer={checkoutProoferDrawingReference(fixture,fixtureTypes,levelIds,assets)} bs096={bs096DrawingReference(fixture,fixtureTypes,levelIds,assets)} scale={scale} bkwHostValid={levels.some(level=>level.id===fixture.levelId&&hasValidBkw62kWallReference(fixture,walls,level.height,ceilings,openings))} />
+                <FixturePlanSymbol fixture={fixture} fixtures={fixtures} refrigeration={strictRefrigerationDrawingReference(fixture,fixtureTypes,levelIds,assets)} bwWidth={bwWidthDrawingReference(fixture,fixtureTypes,levelIds,assets)} checkoutProofer={checkoutProoferDrawingReference(fixture,fixtureTypes,levelIds,assets)} bs096={bs096DrawingReference(fixture,fixtureTypes,levelIds,assets)} sar350={sar350tvcDrawingReference(fixture,fixtureTypes,levelIds,assets)} scale={scale} bkwHostValid={levels.some(level=>level.id===fixture.levelId&&hasValidBkw62kWallReference(fixture,walls,level.height,ceilings,openings))} />
               </g>
             );
           })}
@@ -4323,7 +4324,7 @@ export function Editor2D({
   );
 }
 
-function FixturePlanSymbol({ fixture, fixtures, scale, bkwHostValid,refrigeration,bwWidth,checkoutProofer,bs096 }: { fixture: Fixture; fixtures: Fixture[]; scale: number; bkwHostValid:boolean; refrigeration:ReturnType<typeof strictRefrigerationDrawingReference>; bwWidth:ReturnType<typeof bwWidthDrawingReference>; checkoutProofer:ReturnType<typeof checkoutProoferDrawingReference>; bs096:ReturnType<typeof bs096DrawingReference> }) {
+function FixturePlanSymbol({ fixture, fixtures, scale, bkwHostValid,refrigeration,bwWidth,checkoutProofer,bs096,sar350 }: { fixture: Fixture; fixtures: Fixture[]; scale: number; bkwHostValid:boolean; refrigeration:ReturnType<typeof strictRefrigerationDrawingReference>; bwWidth:ReturnType<typeof bwWidthDrawingReference>; checkoutProofer:ReturnType<typeof checkoutProoferDrawingReference>; bs096:ReturnType<typeof bs096DrawingReference>; sar350:ReturnType<typeof sar350tvcDrawingReference> }) {
   if (Math.min(fixture.width, fixture.depth) * scale < 12) return null;
   const { x, y, width, depth } = fixture;
   const cx = x + width / 2;
@@ -4333,6 +4334,15 @@ function FixturePlanSymbol({ fixture, fixtures, scale, bkwHostValid,refrigeratio
   const shared = { fill: 'none', stroke: '#26312d', strokeWidth } as const;
   const markerRadius = Math.max(1.5 / scale, Math.min(width, depth) * 0.08);
   const symbol = fixture.shapeKey ?? fixture.kind;
+  if(sar350){
+    if(!sar350.valid||bs096||checkoutProofer||bwWidth||refrigeration)return null;
+    const p=sar350tvcPlanMarks(cx,cy,width,depth);
+    return <g pointerEvents="none" aria-hidden="true" opacity={0.85} {...shared}>
+      {p.sideGlass.map((g,i)=><line key={i} data-role="fixture-sar350-side-glass-reference" data-reference-kind="independent-static-approximation" {...g}/>)}
+      <line data-role="fixture-sar350-rear-band-reference" data-reference-kind="independent-static-approximation" {...p.rearBand}/>
+      <line data-role="fixture-sar350-shelf-projection-reference" data-reference-kind="independent-static-approximation" data-reference-shelf-count="3" strokeDasharray={`${2/scale} ${1/scale}`} {...p.shelfProjection}/>
+    </g>;
+  }
   if(bs096){
     if(!bs096.valid||!bs096.details||checkoutProofer||bwWidth||refrigeration)return null;
     const {backguard,bowls,drains}=bs096PlanMarks(cx,cy,width,depth,bs096.details);

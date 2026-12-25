@@ -1,3 +1,4 @@
+import {SAR350TVC_SHAPE} from './fixturePlacement';
 import { describe, expect, it } from 'vitest';
 import { generateZones } from '../data/templates';
 import type { Ceiling, Fixture, FloorplanDocument, Level, Opening, StoreProject, VerticalConnection, Wall, Zone } from '../types';
@@ -2288,4 +2289,13 @@ it('BS096 architectural plan renders matching exact one/two bowls and drain cros
   expect(JSON.stringify(doc)).toBe(before);
   expect(buildPlanSvg(floorplan({fixtures:[{...f,model:'WRONG'}],zones:[]}))).not.toContain('fixture-bs096-bowl-reference');
  }
+});
+
+it('SAR350 architectural plan matches two side panes and one shared shelf projection only for exact source',()=>{
+ const f:Fixture={...fixture,id:'sar350',kind:'fridge',assetPresetId:'panasonic-sar350tvc-open-three-shelf-glass-sides',shapeKey:SAR350TVC_SHAPE,manufacturer:'パナソニック',model:'SAR-350TVC',width:.89,depth:.6,height:1.5,rotation:0,phase:'new',placementMode:'floor'};
+ for(const rotation of [0,180,37.125]){
+  const doc=floorplan({fixtures:[{...f,rotation}],zones:[]}),before=JSON.stringify(doc),svg=buildPlanSvg(doc);
+  expect(svg.match(/data-role="fixture-sar350-side-glass-reference"/g)).toHaveLength(2);expect(svg.match(/data-role="fixture-sar350-rear-band-reference"/g)).toHaveLength(1);expect(svg.match(/data-role="fixture-sar350-shelf-projection-reference"/g)).toHaveLength(1);expect(svg).toContain('data-reference-shelf-count="3"');expect(JSON.stringify(doc)).toBe(before);
+ }
+ expect(buildPlanSvg(floorplan({fixtures:[{...f,model:'SAR-ES120FU'}],zones:[]}))).not.toContain('fixture-sar350-side-glass-reference');
 });

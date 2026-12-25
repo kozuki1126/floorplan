@@ -1038,6 +1038,14 @@ export const FIXTURE_ASSET_PRESETS: FixtureAssetPreset[] = [
     sourceNote: '公式ラインアップ 外形寸法 幅485×奥行450×高さ1410mm',
   },
   {
+    id: 'panasonic-sar350tvc-open-three-shelf-glass-sides', category: 'refrigeration',
+    label: 'SAR-350TVC 多段ロー冷蔵ショーケース（前開放・側面ガラス・三棚空・停止）',
+    manufacturer: 'パナソニック', model: 'SAR-350TVC', kind: 'fridge',
+    widthMm: 890, depthMm: 600, heightMm: 1500, color: '#e5e7e6',
+    sourceUrl: 'https://panasonic.co.jp/hvac-cc/biz/products/cold-chain/item/details.php?no=SAR-350TVC',
+    sourceNote: 'メーカー公称890×600×1500mm、原図SAR-350TVC-00(2019.03.06、販売店掲載) 内寸845×300×898mm・棚3段（棚位置FL710/920/1130の固定図面参考、可動15mm刻みは資料値のみ）、底棚FL485、4キャスター・2アジャスター。空・前開放・両側ガラス付き単体・遮光幕収納・停止。棚幅840mm・ガラス厚/縁・部品形状は独立近似。側板脱着・連結・可動棚・上面支持未認証/対象外。冷却・温度・容量・荷重・電気・衛生・据付占有・施工未認証。',
+  },
+  {
     id: 'panasonic-sar-es120fu-open-glass', category: 'refrigeration',
     label: 'SAR-ES120FU 四面ガラス催事形冷蔵ショーケース（上部開放・空槽・停止）',
     manufacturer: 'パナソニック', model: 'SAR-ES120FU', kind: 'fridge',
@@ -1767,6 +1775,7 @@ const ASSET_RENDER_PROFILES: Record<string, AssetRenderProfile> = {
   'hoshizaki-rft120mtcj-handle476': { shapeKey: 'cold-freezer-worktable-closed', placementMode: 'floor' },
   'hoshizaki-rft120mncj': { shapeKey: 'fridge-counter', placementMode: 'floor' },
   'hoshizaki-ssb48dt': { shapeKey: 'showcase-glass', placementMode: 'floor' },
+  'panasonic-sar350tvc-open-three-shelf-glass-sides': { shapeKey: 'refrigerated-open-three-shelf-glass-sides-reference', placementMode: 'floor' },
   'panasonic-sar-es120fu-open-glass': { shapeKey: 'showcase-island-open-glass', placementMode: 'floor' },
   'panasonic-sar-es120fu': { shapeKey: 'showcase-island', placementMode: 'floor' },
   'sdrs-agvg390x-handle4745': { shapeKey: 'showcase-three-glass-mirror-closed', placementMode: 'floor' },

@@ -1,3 +1,4 @@
+import {SAR350TVC_SHAPE} from '../lib/fixturePlacement';
 import { readFileSync } from 'node:fs';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
@@ -2081,4 +2082,13 @@ it('BS096 exact plan marks one vs two distinct bowls and drain crosses; mismatch
   expect(markup.match(/data-role="fixture-bs096-drain-center-reference"/g)).toHaveLength(n*2);
   expect(renderEditor(false,{fixtures:[{...f,model:'WRONG'}],initialScale:150})).not.toContain('fixture-bs096-bowl-reference');
  }
+});
+
+it('SAR350 exact 2D marks show two side panes, one rear, one shared projection; invalid does not display generic refrigerator',()=>{
+ const f:Fixture={...createFixture('fridge',2,3),id:'sar350',assetPresetId:'panasonic-sar350tvc-open-three-shelf-glass-sides',shapeKey:SAR350TVC_SHAPE,manufacturer:'パナソニック',model:'SAR-350TVC',width:.89,depth:.6,height:1.5,rotation:0,phase:'new',placementMode:'floor'};
+ for(const rotation of [0,180,37.125]){
+  const m=renderEditor(false,{fixtures:[{...f,rotation}],initialScale:150});
+  expect(m.match(/data-role="fixture-sar350-side-glass-reference"/g)).toHaveLength(2);expect(m.match(/data-role="fixture-sar350-rear-band-reference"/g)).toHaveLength(1);expect(m.match(/data-role="fixture-sar350-shelf-projection-reference"/g)).toHaveLength(1);expect(m).toContain('data-reference-shelf-count="3"');
+ }
+ const bad=renderEditor(false,{fixtures:[{...f,model:'SAR-ES120FU'}],initialScale:150});expect(bad).not.toContain('fixture-sar350-side-glass-reference');
 });
