@@ -1,0 +1,79 @@
+{
+  "outcome": "STATIC_ONLY_NOT_BUILT",
+  "base": "/workspace/scratch/ccdb7c42ce26/planning-selection-first-disposable-mobile-v3",
+  "candidate": "/workspace/scratch/ccdb7c42ce26/selection-v3-view-layer-grid-current",
+  "baseStatus": "selection v3 candidate, not yet adopted, parent approval required before run",
+  "baselineBuildSha": "d1f522c72bb04a43b81a15df57c1dec2f167f5ca8e1a2c8aab77636748947e94",
+  "changed": [
+    {
+      "path": "src/components/ViewPanel.test.ts",
+      "before": "8be5a7ff8cab427d3c280cdbde44d19740f8599b44f9279c1b684a7885f177e4",
+      "after": "c8004d3ba0c9812876335e85e57fe462bea3415c45cd28e75f23e02b23bfb996"
+    },
+    {
+      "path": "src/components/ViewPanel.tsx",
+      "before": "945e232e00c29dccd3b749dac88c6d427cfe963794d77a82d50b8fbc580777e3",
+      "after": "59ba1e6f24d0bc30cb486879bb113e7f7e0283d38c180807d1260eb1abe7470f"
+    },
+    {
+      "path": "src/components/ViewPanelLayerMatrix.css",
+      "before": null,
+      "after": "eff3c07a85ec8f051b6445c6d8668e0b5362c9d83a4660e8423f591dd06b5787"
+    }
+  ],
+  "unchangedSourceAndAssetFiles": 984,
+  "selectionV3DeltaFromPriorLocatorPreserved": [
+    {
+      "path": "src/App.tsx",
+      "sha256": "8ebc8431167217923136bf6b08c45d7682adf5e6728d09460b101d41760833d5"
+    },
+    {
+      "path": "src/components/CheckoutReservationComparison.tsx",
+      "sha256": "d77b6833b22e86ac507afffa6ce1b5e1cba91cf220de934608ee18e0704f4893"
+    },
+    {
+      "path": "src/components/PlanningReservationReference.test.tsx",
+      "sha256": "37e52ee0ecd338b00c42a0d99332b25b4117a6472b463f41c8219380e7f67f6e"
+    },
+    {
+      "path": "src/components/PlanningReservationReference.tsx",
+      "sha256": "fc757c3248dddf3e9149d1608998138a313e885627089a83480d4db4d51f3429"
+    },
+    {
+      "path": "src/styles.css",
+      "sha256": "f331bd6428a00f7feab0cfa7fc15b802bdffbbd516060b18785f25b98ee8fac2"
+    }
+  ],
+  "globalStylesUnchanged": true,
+  "configHashes": {
+    "index.html": "b014a7e5d65a005d7a0fab88d0600ef87c3268df0a465be176a81f8596eb58fd",
+    "package.json": "d5bcd138e676fc773b489004108e1c128b1be740829b75c7d11a7dc6b2936085",
+    "tsconfig.app.json": "13be63b3bfc9c0ee08500ff4e46c105b2dcc59a89807d871b63afd5cddd42387",
+    "tsconfig.json": "770b4140bbb581e2dfd9ea9946ffc9c75a1d86ba7d2db5f77c83e37cbdf9d808",
+    "tsconfig.node.json": "7bcafaef7cb494b44fc1123b4de6bf3d99d03885d9a16c6eca31bac60bc4a586",
+    "vite.config.ts": "d2d1dd00bb77530bd35d9ed685e8b1c46a10ba1f7ebe575f79dc64124eac4e98"
+  },
+  "symlinkTargets": {
+    "assets": "/workspace/scratch/ccdb7c42ce26/rcs612n-disposable-app-m9-v1/assets",
+    "node_modules": "/tmp/floorplan-20261223/repo/node_modules",
+    "scripts": "/tmp/floorplan-20261223/repo/scripts",
+    "public": "/workspace/scratch/ccdb7c42ce26/vtb20-p3g-m4-integration-current/public",
+    "docs": "/tmp/floorplan-20261223/repo/docs",
+    "evidence": "/workspace/scratch/ccdb7c42ce26/tenant-print-scale-metrics-current/evidence"
+  },
+  "distCopied": false,
+  "sourceCopy": "hardlink readonly unchanged, changed sources detached/new file",
+  "tests": "not run",
+  "scope": "layer list only; native checkbox/labels/handlers unchanged; trusted wheel alignment, no direct scroll assignment; both sample pins",
+  "proofHashes": {
+    "view-layer-grid.patch": "08ba21d83a2bddc3cda55b4c405a1c9c1c92c61d6e028acbd029541be14c400b",
+    "run-view-layer-grid.py": "4da3b687ce491cd61435f5df316f2f83621fea56062a8561dd7fea30ca706269",
+    "compare-view-layer-grid.py": "94ce4b3e81dd578e3715362c39503f3ce27f6acc06427012805ddef2d1b4970b",
+    "RUNBOOK.md": "744e3d8fe93e607bb7bec8dd960f527c9875256bd3cebf6902401a7b5cb8131d"
+  },
+  "inputPins": {
+    "cafeV3": "289e1cd911e34fa0ff3ce58de68bc370f91f83e5f14b976e502bcac2bfa7aaa2",
+    "nkb": "e5e58e0f5fb2c102c5056fc69f12846f1d1f44035853aa361e84e67166042ca7"
+  },
+  "runnerSyntaxAST": "parse-only pass (no runtime)"
+}
