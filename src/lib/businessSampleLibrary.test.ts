@@ -2,10 +2,11 @@ import {describe,it,expect,vi} from 'vitest';
 import {BUSINESS_SAMPLE_CHOICES,resolveBusinessSampleSelection,loadBusinessSample} from './businessSampleLibrary';
 import {parseDocument} from './storage';
 describe('built-in sample import via existing confirmation',()=>{
- it('nine distinct samples, 212 fixture rows and 57 unplaced requirements',()=>{
-  expect(BUSINESS_SAMPLE_CHOICES).toHaveLength(9);
-  expect(BUSINESS_SAMPLE_CHOICES.reduce((n,s)=>n+s.fixtureCount,0)).toBe(212);
-  expect(BUSINESS_SAMPLE_CHOICES.reduce((n,s)=>n+s.gapCount,0)).toBe(57);
+ it('original nine preserved, tenth bakery mixer adds 14 rows and seven gaps',()=>{
+  expect(BUSINESS_SAMPLE_CHOICES).toHaveLength(10);
+  expect(BUSINESS_SAMPLE_CHOICES.slice(0,9).map(s=>[s.id,s.fixtureCount,s.gapCount])).toEqual([['cafe-compact',26,6],['ramen-quick',21,5],['bakery',8,8],['convenience',30,5],['apparel',16,4],['mini-super',60,9],['cafe-espresso',28,4],['bakery-workline-width-variants',10,8],['bakery-equipment-line',13,8]]);
+  expect(BUSINESS_SAMPLE_CHOICES.reduce((n,s)=>n+s.fixtureCount,0)).toBe(226);
+  expect(BUSINESS_SAMPLE_CHOICES.reduce((n,s)=>n+s.gapCount,0)).toBe(64);
   expect(resolveBusinessSampleSelection('unknown')).toBeNull();
  });
  it('bakery workline retains requirements and registers three independent occupied-envelope SKU models',async()=>{

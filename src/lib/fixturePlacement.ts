@@ -10,7 +10,7 @@ export function fixturePlacementMode(fixture: Fixture): FixturePlacementMode {
 
 /** Explicit drawing-axis translation only; no implicit changes to attached equipment. */
 export function canPreciselyNudgeFixture(fixture:Fixture,fixtures:readonly Fixture[]):boolean {
-  return fixturePlacementMode(fixture)==='floor' && !fixture.locked && fixture.phase!=='demolish'
+  return (!isAs25cReference(fixture)||as25cExplicitFloor(fixture))&&fixturePlacementMode(fixture)==='floor' && !fixture.locked && fixture.phase!=='demolish'
     && !fixture.supportFixtureId && !fixture.hostWallId
     && Number.isFinite(fixture.x) && Number.isFinite(fixture.y)
     && !fixtures.some(child=>child.supportFixtureId===fixture.id);
@@ -510,6 +510,31 @@ export function tre3s120BgNominal(fixture:Fixture):boolean {
   &&[fixture.x,fixture.y,fixture.rotation,fixture.width,fixture.depth,fixture.height].every(Number.isFinite)
   &&Math.abs(fixture.width-1.2)<=1e-9&&Math.abs(fixture.depth-.6)<=1e-9&&Math.abs((fixture.height??0)-1)<=1e-9;
 }
+export const AS25C_PRESET_ID='aicohsha-as25c-closed';
+export const AS25C_SHAPE='spiral-mixer-closed-empty-reference';
+/** Even after identity/geometry edits, neither a support plane nor a different
+ * host/legacy proxy may be inferred from the dedicated SKU or its shape. */
+export function isAs25cReference(f:Fixture):boolean {
+ return f.assetPresetId===AS25C_PRESET_ID||f.shapeKey===AS25C_SHAPE;
+}
+/** Allows an authored floor envelope after dimension edits; it is NOT a product
+ * match, structural fixing, installation, guard safety or clearance approval. */
+export function as25cExplicitFloor(f:Fixture):boolean {
+ return f.placementMode==='floor'&&f.phase!=='demolish'
+  &&f.supportFixtureId===undefined&&f.hostWallId===undefined
+  &&f.hostWallSide===undefined&&f.wallMountBaseElevation===undefined;
+}
+export function as25cIdentity(f:Fixture):boolean {
+ return f.assetPresetId===AS25C_PRESET_ID&&f.shapeKey===AS25C_SHAPE
+  &&f.kind==='custom'&&f.manufacturer==='愛工舎'&&f.model==='AS25C';
+}
+/** Fixed closed empty bowl. Guard-open height1315 is source-only. */
+export function as25cNominal(f:Fixture):boolean {
+ return as25cIdentity(f)&&as25cExplicitFloor(f)&&f.adjustment===undefined
+  &&typeof f.levelId==='string'&&f.levelId.length>0
+  &&[f.x,f.y,f.rotation,f.width,f.depth,f.height].every(Number.isFinite)
+  &&Math.abs(f.width-.566)<=1e-9&&Math.abs(f.depth-.847)<=1e-9&&Math.abs((f.height??0)-1.055)<=1e-9;
+}
 export const CHECKOUT_FLAT_PRESET_ID='storeexpress-61-838-6-1-black-flat-open-h910-reference';
 export const MBKH4E_PRESET_ID='maruzen-mbkh4e-handle680-closed';
 /** Fixed floor-only authored reference; H910 vs manufacturer's H900 product
@@ -850,6 +875,7 @@ export function isColdWorktableFixture(fixture:Fixture):boolean {
  * body/deck D600 excludes 26mm front handle protrusion. Exact ID/dimensions only. */
 export type FixtureSupportPlane={x:number;y:number;width:number;depth:number;rotation:number;height:number;strict:boolean};
 export function fixtureSupportPlane(fixture:Fixture):FixtureSupportPlane|null {
+  if(isAs25cReference(fixture))return null;
   if(isStrictCheckoutProoferReference(fixture))return null;
   if(isBwWidthVariantReference(fixture))return null;
   if(isStrictRefrigerationReference(fixture))return null;
@@ -956,6 +982,7 @@ function authoredCeilingContactElevation(fixture:Fixture,storeyHeight:number,cei
 }
 /** Existing Mitsubishi panel contract intentionally retained. */
 export function ceilingPanelHostElevation(fixture:Fixture,storeyHeight:number,ceilings:Ceiling[]=[]):number|null {
+  if(isAs25cReference(fixture))return null;
   if(isStrictCheckoutProoferReference(fixture))return null;
   if(isBwWidthVariantReference(fixture))return null;
   if(isStrictRefrigerationReference(fixture))return null;
@@ -970,6 +997,7 @@ export function hasValidCeilingPanelHost(fixture:Fixture,storeyHeight:number,cei
 }
 export function isDirectCeilingReference(fixture:Fixture):boolean {return isCeilingPanelFixture(fixture)||isVisualOnlyXfxLight(fixture)||isByfpVisibleReference(fixture);}
 export function directCeilingReferenceHostElevation(fixture:Fixture,storeyHeight:number,ceilings:Ceiling[]=[]):number|null {
+  if(isAs25cReference(fixture))return null;
   if(isStrictCheckoutProoferReference(fixture))return null;
   if(isBwWidthVariantReference(fixture))return null;
   if(isStrictRefrigerationReference(fixture))return null;
@@ -1002,6 +1030,7 @@ export function unconfirmedDirectCeilingReferenceIds(
  * floorはFL、surfaceは有効な支持連鎖の上端、ceiling/wallは階高内の既定クリアランスに配置する。
  */
 export function fixturePlacementBaseElevation(fixture: Fixture, fixtures: Fixture[], storeyHeight: number, ceilings: Ceiling[] = []): number {
+  if(isAs25cReference(fixture))return 0; // Authored proxy origin, never physical installation approval.
   if(isStrictCheckoutProoferReference(fixture))return 0; // Floor proxy origin only; FL confirmation is separate.
   if(isBwWidthVariantReference(fixture))return 0; // Floor proxy origin only; FL confirmation is separate.
   if(isStrictRefrigerationReference(fixture))return 0; // Floor proxy origin only; FL confirmation is separate.
@@ -1024,6 +1053,7 @@ export function fixturePlacementBaseElevation(fixture: Fixture, fixtures: Fixtur
 
 /** Wall alignment is a geometric relationship only, not a manufacturer mounting certificate. */
 function wallFixtureBasis(fixture:Fixture, wall:Wall) {
+  if(isAs25cReference(fixture))return null;
   if(isStrictCheckoutProoferReference(fixture))return null;
   if(isBwWidthVariantReference(fixture))return null;
   if(isStrictRefrigerationReference(fixture))return null;
@@ -1184,6 +1214,7 @@ export function findSupportFixture(fixtures: Fixture[], fixture: Fixture): Fixtu
 
 /** surface子・支持可能親・同階・実フットプリント包含・DAGを一括検証する。 */
 export function isValidFixtureSupport(fixtures: Fixture[], child: Fixture, support: Fixture): boolean {
+  if(isAs25cReference(child)||isAs25cReference(support))return false;
   if(isStrictCheckoutProoferReference(child)||isStrictCheckoutProoferReference(support))return false;
   if(isBwWidthVariantReference(child)||isBwWidthVariantReference(support))return false;
   if(isStrictRefrigerationReference(child)||isStrictRefrigerationReference(support))return false;
@@ -1561,7 +1592,9 @@ export function measureFixtureAuthoredEnvelope(fixture:Fixture,fixtures:Fixture[
   let fl:{bottom:number;top:number;reference:'floor'|'surface'|'wall'|'ceiling';withinStorey:boolean|null}|null=null;
   const mode=fixturePlacementMode(fixture);
   let bottom:number|null=null;
-  if(isStrictCheckoutProoferReference(fixture)){
+  if(isAs25cReference(fixture)){
+    if(as25cExplicitFloor(fixture))bottom=0;
+  }else if(isStrictCheckoutProoferReference(fixture)){
     if(explicitCheckoutProoferFloor(fixture))bottom=0;
   }else if(isBwWidthVariantReference(fixture)){
     if(explicitBwWidthVariantFloor(fixture))bottom=0;

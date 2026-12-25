@@ -36,6 +36,8 @@ import rt150NearUrl from '../assets/builtin/hoshizaki-rt150mncj-handle626-v0.1.1
 import rt150FarUrl from '../assets/builtin/hoshizaki-rt150mncj-handle626-v0.1.1-far.glb?inline';
 import checkoutFlatNearUrl from '../assets/builtin/storeexpress-61-838-6-1-black-flat-open-h910-reference-v0.1.2-near.glb?inline';
 import checkoutFlatFarUrl from '../assets/builtin/storeexpress-61-838-6-1-black-flat-open-h910-reference-v0.1.2-far.glb?inline';
+import as25cNearUrl from '../assets/builtin/aicohsha-as25c-closed-v0.1.2-near.glb?inline';
+import as25cFarUrl from '../assets/builtin/aicohsha-as25c-closed-v0.1.2-far.glb?inline';
 import mbkh4eNearUrl from '../assets/builtin/maruzen-mbkh4e-handle680-closed-v0.1.2-near.glb?inline';
 import mbkh4eFarUrl from '../assets/builtin/maruzen-mbkh4e-handle680-closed-v0.1.2-far.glb?inline';
 import bw126NearUrl from '../assets/builtin/maruzen-bw126-bg950-v0.1.1-near.glb?inline';
@@ -261,6 +263,8 @@ const records=Object.freeze([
   record('hoshizaki-rt150mncj-handle626','far','RT-150MNCJ（組込・閉状態D626参考）',rt150FarUrl,'0.1.1'),
   record('storeexpress-61-838-6-1-black-flat-open-h910-reference','near','61-838-6-1（組込・H910図示参考／公称H900）',checkoutFlatNearUrl,'0.1.2'),
   record('storeexpress-61-838-6-1-black-flat-open-h910-reference','far','61-838-6-1（組込・H910図示参考／公称H900）',checkoutFlatFarUrl,'0.1.2'),
+  record('aicohsha-as25c-closed','near','AS25C（組込・閉ガード空ボウル参考）',as25cNearUrl,'0.1.2'),
+  record('aicohsha-as25c-closed','far','AS25C（組込・閉ガード空ボウル軽量参考）',as25cFarUrl,'0.1.2'),
   record('maruzen-mbkh4e-handle680-closed','near','MBKH-4E（組込・取手込D680閉状態参考）',mbkh4eNearUrl,'0.1.2'),
   record('maruzen-mbkh4e-handle680-closed','far','MBKH-4E（組込・取手込D680閉状態参考）',mbkh4eFarUrl,'0.1.2'),
   record('maruzen-bw126-bg950','near','BW-126（組込・背板込H950）',bw126NearUrl,'0.1.1'),

@@ -373,6 +373,7 @@ export type FixtureShapeKey =
   | 'worktable-backguard-shelf-open-width-variant'
   | 'cabinet-solid'
   | 'checkout-flat-open-storage-reference'
+  | 'spiral-mixer-closed-empty-reference'
   | 'proofer-ten-rail-closed-reference'
   | 'cart-in-disinfection-cabinet-ramp-reference'
   | 'linear-led-base-light-surface'

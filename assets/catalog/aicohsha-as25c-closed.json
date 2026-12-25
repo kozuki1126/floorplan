@@ -1,0 +1,113 @@
+{
+  "assetId": "aicohsha-as25c-closed",
+  "candidate": "v0.1.2",
+  "ledger": "BL037",
+  "displayName": "愛工舎 AS25C スパイラルミキサー（閉・空ボウル）",
+  "source": [
+    {
+      "url": "https://aicohsha.co.jp/wp-content/uploads/2020/03/AS25C.pdf",
+      "kind": "manufacturer outline",
+      "drawingNumber": "P-88093F",
+      "date": "2026-08-27",
+      "scale": "N.T.S.",
+      "facts": [
+        "overall566×847×1055mm",
+        "guard-open566×847×1315mm (reference only)",
+        "bowlOD480mm, bodyOD446mm, H300mm",
+        "45L",
+        "3-phase200V",
+        "approx130kg",
+        "caster and body-fixing fittings indicated"
+      ]
+    },
+    {
+      "url": "https://aicohsha.co.jp/mixer/spiral-mixer/as/",
+      "kind": "manufacturer product page"
+    },
+    {
+      "url": "https://aicohsha.co.jp/wp-content/uploads/2020/09/AS_catalog.pdf#page=2",
+      "kind": "manufacturer catalog"
+    },
+    {
+      "url": "https://aicohsha.co.jp/wp-content/uploads/2020/02/b940b0d5c5b741c9c0e6b9fa0e1117c5.jpg",
+      "kind": "official exterior photo checked"
+    },
+    {
+      "url": "https://aicohsha.co.jp/wp-content/uploads/2020/02/2dd0305a052e3e1f1b0f52dfbf8f5dfa.jpg",
+      "kind": "official bowl photo checked"
+    }
+  ],
+  "nominalDimensionsMM": {
+    "width": 566,
+    "depth": 847,
+    "height": 1055
+  },
+  "guardOpenHeightMM": 1315,
+  "bowl": {
+    "outsideDiameterMM": 480,
+    "bodyDiameterMM": 446,
+    "heightMM": 300,
+    "capacityL": 45
+  },
+  "independentEstimates": [
+    "base slope/width and caster/fixing positions",
+    "rounded head profile, controls and switch details",
+    "bowl center (Y=-183.5mm) and estimated FL420–720mm",
+    "wall thickness and internal bowl profile",
+    "spiral hook radius/pitch and mesh wire diameter/layout",
+    "material color and surface finish",
+    "all individual part geometry other than explicitly dimensioned bowl/envelope"
+  ],
+  "state": "closed guard, empty fixed bowl, static hook, OFF screen, no cord/plug, no proprietary decals",
+  "semantics": {
+    "mount": "floor",
+    "surfaceSupport": false,
+    "operationalSimulation": false,
+    "guardOpenPoseModeled": false,
+    "certifiedManufacturerCAD": false
+  },
+  "lodCaps": {
+    "near": 12000,
+    "mid": 3000,
+    "far": 500,
+    "draws": 5,
+    "maxBytes": 1048576
+  },
+  "constraints": "No operational, mechanical, guard/safety, load/capacity, hygiene, drainage, electrical or installation certification. Visual approximate proxy, not official CAD. Do not infer actual floor anchoring/foot dimensions or moving clearances. Source 1315mm guard-open height is reference only. Separate collision/installation/maintenance space must be established from source and site conditions.",
+  "evidenceStatus": "integrated development; 14-fixture plan/native export/drawings and isolated selected native fast verified; mixed cold viewport HOLD",
+  "sourceAccessed": "2026-12-25",
+  "revisionNote": "Remove hidden coincident cap faces at FL19,44,151,391; preserve visible 5mm rear underside segment. Contact approximation only, not actual construction.; split smooth normals on first 3 sharp hook segments only, preserve geometry",
+  "catalogContract": {
+    "presetId": "aicohsha-as25c-closed",
+    "kind": "custom",
+    "category": "kitchen",
+    "shapeKey": "spiral-mixer-closed-empty-reference",
+    "placementMode": "floor",
+    "supportSurface": false,
+    "exactModeledDimensionsMm": [
+      566,
+      847,
+      1055
+    ],
+    "referenceOpenGuardHeightMm": 1315,
+    "referenceOpenGuardOnly": true
+  },
+  "revision": "0.1.2",
+  "sourceArchive": "assets/pilots/BL037-AS25C-v0.1.2-candidate.zip",
+  "lodTriangles": {
+    "near": 4924,
+    "mid": 2746,
+    "far": 476
+  },
+  "lodSha256": {
+    "near": "e14909a9c08715586521bb76abd0eee17965d25b31bebb8dfb293248f9a30b29",
+    "mid": "44b088e69824e1945437c2199f36baf507f07459a82ea2a63e6e155c84ff6c92",
+    "far": "a61a5fb5b89148c184603f04bccfba9feec95efe93bd2bb2a87e82653cdfddb8"
+  },
+  "appEvidence": {
+    "actual": "evidence/aaa-20261225-1219/as25c-integration-actual.zip",
+    "scope": "14 fixtures actual sample + exact near exported 4924tri and 5draw; independent A3/SVG/DXF/CSV/JSON; single cold rendered native fast ready1, mixed cold failed before live settle due +5/3.317sec; no native GPU certification",
+    "appearanceCertification": "illustrative-unverified",
+    "installationCertification": "unverified"
+  }
+}

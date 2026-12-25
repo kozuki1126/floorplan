@@ -918,6 +918,14 @@ export const FIXTURE_ASSET_PRESETS: FixtureAssetPreset[] = [
     sourceNote: '外形寸法 幅840×奥行880×高さ1950mm',
   },
   {
+    id: 'aicohsha-as25c-closed', category: 'kitchen',
+    label: 'AS25C スパイラルミキサー（閉ガード・空ボウル）',
+    manufacturer: '愛工舎', model: 'AS25C', kind: 'custom',
+    widthMm: 566, depthMm: 847, heightMm: 1055, color: '#c9c8b2',
+    sourceUrl: 'https://aicohsha.co.jp/wp-content/uploads/2020/03/AS25C.pdf',
+    sourceNote: '公式外形図P-88093F(2026.08.27) 公称閉時566×847×1055mm。ガード開時566×847×1315mmは資料値のみ。ボウル外周φ480・本体φ446・H300mm、満容量45L、約130kg。空ボウル・閉ガード・停止の独立静止近似モデル。ボウルFL・固定具/キャスター・ガード線材・フック・操作パネルの形状位置は推定。床置専用・支持先対象外。回転・開閉・ガード安全・混練・荷重・衛生・電気・施工未認証。',
+  },
+  {
     id: 'maruzen-mbkh4e-handle680-closed', category: 'kitchen',
     label: 'MBKH-4E 架台ホイロ（左ヒンジ・閉扉取手込D680）',
     manufacturer: 'マルゼン', model: 'MBKH-4E', kind: 'custom',
@@ -1709,6 +1717,7 @@ const ASSET_RENDER_PROFILES: Record<string, AssetRenderProfile> = {
   'maruzen-mgtx-126e': { shapeKey: 'stove-range', placementMode: 'floor' },
   'panasonic-xfx450denle9': { shapeKey: 'linear-led-base-light-surface', placementMode: 'ceiling' },
   'maruzen-mshc30se-ramp-reference': { shapeKey: 'cart-in-disinfection-cabinet-ramp-reference', placementMode: 'floor' },
+  'aicohsha-as25c-closed': { shapeKey: 'spiral-mixer-closed-empty-reference', placementMode: 'floor' },
   'maruzen-mbkh4e-handle680-closed': { shapeKey: 'proofer-ten-rail-closed-reference', placementMode: 'floor' },
   'maruzen-mshc-30se': { shapeKey: 'cabinet-solid', placementMode: 'floor' },
   'hoshizaki-hr75bt3': { shapeKey: 'fridge-vertical', placementMode: 'floor' },
