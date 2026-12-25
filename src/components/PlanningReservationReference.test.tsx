@@ -2,10 +2,13 @@ import {renderToStaticMarkup} from 'react-dom/server';
 import {describe,it,expect} from 'vitest';
 import apparelText from '../../assets/samples/apparel-smalltop-checkout.json?raw';
 import ramenText from '../../assets/samples/ramen-fryer-extension.json?raw';
+import linkedText from '../../assets/samples/business-samples-linked.json?raw';
+import rcsText from '../../assets/samples/mini-super-rcs612n-bagging-trial.json?raw';
+import nkbText from '../../assets/samples/bakery-nkb120-display-trial.json?raw';
 import type {BusinessSampleManifest} from '../lib/businessSampleDocument';
 import {buildBusinessSampleDocument} from '../lib/businessSampleDocument';
 import {parseDocument} from '../lib/storage';
-import {PlanningReservationOverlay,PlanningReservationPanel} from './PlanningReservationReference';
+import {PlanningReservationOverlay,PlanningReservationPanel,planningGapLabel} from './PlanningReservationReference';
 
 function sample(raw:string){return parseDocument(JSON.stringify(buildBusinessSampleDocument(JSON.parse(raw) as BusinessSampleManifest).document))!;}
 const apparel=sample(apparelText),ramen=sample(ramenText);
@@ -54,5 +57,28 @@ describe('display-only planning reference prototype',()=>{
   expect(soup).toContain('位置・寸法未確定（図示なし）');
   const overlay=renderToStaticMarkup(<svg><PlanningReservationOverlay display={{reference,status:'edited-layout',selectedKey:'soup'}} project={ramen.project} activeLevelId="level_ground" scale={45}/></svg>);
   expect(overlay).not.toContain('data-gap-key="soup"');expect(overlay).not.toContain('data-gap-key="hood"');expect(overlay.match(/data-role="planning-reservation-outline"/g)).toHaveLength(3);
+ });
+});
+
+describe('selection-first reservation panel, no auto focus or placement',()=>{
+ const cvs=sample(JSON.stringify((JSON.parse(linkedText).scenes as BusinessSampleManifest[]).find(x=>x.id==='convenience')));
+ const rcs=sample(rcsText),nkb=sample(nkbText);
+ const html=(d:typeof cvs,key:string|null,visible=true,status:'original-layout'|'edited-layout'='original-layout')=>renderToStaticMarkup(<PlanningReservationPanel reference={d.project.planningReference!} status={status} project={d.project} activeLevelId="level_ground" selectedKey={key} visible={visible} onToggle={noop} onSelect={noop}/>);
+ it('compact primary selection before selected result; accessible full list and source collapsed after it',()=>{
+  const s=html(cvs,'cash'),a=s.indexOf('data-role="planning-reservation-select"'),b=s.indexOf('data-role="planning-reservation-detail"'),c=s.indexOf('data-role="checkout-reservation-comparison"'),d=s.indexOf('data-role="planning-reservation-list"'),e=s.indexOf('data-role="planning-reservation-origin"');
+  expect(a).toBeGreaterThan(0);expect(a<b&&b<c&&c<d&&d<e).toBe(true);expect(s).toContain('aria-label="未配置予約の選択（5）"');expect(s.match(/<option/g)).toHaveLength(6);
+  expect(s).toContain('value="cash" selected=""');expect(s).toContain('余幅500／残奥行50 mm');
+  for(const g of cvs.project.planningReference!.gaps)expect(s).toContain(`aria-label="${planningGapLabel(g)}"`);
+  expect(s).toContain('data-role="planning-reservation-selected-source"');expect(s).not.toMatch(/<details[^>]*\sopen[= >]/);
+  expect(s).not.toContain('autofocus');
+ });
+ it('no implicit initial selection; OFF has no controls or result; edited warning and HOLD remain visible',()=>{
+  const none=html(cvs,null);expect(none).toMatch(/<option(?=[^>]*value="")(?=[^>]*disabled="")(?=[^>]*selected="")[^>]*>/);expect(none).not.toContain('data-role="planning-reservation-detail"');
+  const off=html(cvs,'cash',false);expect(off).not.toContain('data-role="planning-reservation-select"');expect(off).not.toContain('data-role="planning-reservation-detail"');
+  const stale=html(cvs,'cash',true,'edited-layout');expect(stale).toContain('レイアウト編集済・元予約参考（要確認）');expect(stale).toContain('現図面との原本照合HOLD');expect(stale).not.toContain('余幅500');expect(stale).not.toContain('¥93,000');
+ });
+ it('BL024 existing detail before full list; RCS old memo content/count accessible without altering data',()=>{
+  const before=JSON.stringify(rcs),p=html(nkb,'oven');expect(p.indexOf('data-role="mbco4e-source-dossier"')).toBeLessThan(p.indexOf('data-role="planning-reservation-list"'));expect(p).toContain('逆転 70 mm');
+  const m=html(rcs,'bagging');expect(m).toContain('予約一覧（9）・詳細');expect(m).toContain('data-role="planning-reservation-memo-list"');expect(m).toContain('data-memo-key="rcs612n-pair"');expect(m).not.toContain('data-role="checkout-reservation-comparison"');expect(JSON.stringify(rcs)).toBe(before);
  });
 });

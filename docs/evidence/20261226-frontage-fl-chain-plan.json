@@ -1,0 +1,37 @@
+{
+  "scope": "Tenant frontage concept elevation FL witness chain; existing station chain and paper print check already adopted. Static only.",
+  "actualGap": {
+    "pngSha256": "3f59a4c534dc39c37521902a20c57bdda665b6199b24f308913637484febc0fc",
+    "svgSha256": "2a9dbbe7cb2912a21e6606117cc6c8fbfec045e260fead259a36734bfbb39100",
+    "pdfSha256": "fb3f78b078052f1a7c475dd5670c46d064f7d12869007d2b0482bc31d4260c27",
+    "scale": "1:50 A3",
+    "existing": "overall H2600; entrance/shutter FL2100; sign FL2200..2490 only in table; horizontal station dimension chain already present",
+    "proposal": "Right external authored local-FL chain, true tick positions; all distinct known endpoints kept, no unknown inferred geometry; ordered 3mm labels and leaders; if too tight/wide retain original component schedule and explicit FL fallback, no partial chain."
+  },
+  "patchGit": "048b451cf9fc307cb14ac2796dae88069fc6bbff",
+  "patchSha256": "5e3ba7a41ff6e80e7e428a154a760500ceaa5cf1faabfe1425ba953dd1f12bec",
+  "paths": {
+    "src/lib/tenantFrontageElevationSvg.ts": [
+      "987c2ba124501e275da7cb34c2823c27e69bf7e256d69958ca15124795f2f818",
+      "39aca42147682bfc971897549b49d3842bfd92f85171c913a63a3593e08d6be1"
+    ],
+    "src/lib/tenantFrontageElevationSvg.test.ts": [
+      "8a490a47b643dfe060539332e6fe685115b0ca5f1af1acbd721e8d673d8c7a6a",
+      "639174e5d6022675435698cdb8046a2c91e3a84d5ad07daa989ac5aeb813ea5e"
+    ],
+    "src/lib/tenantFrontageElevationPdf.test.ts": [
+      "f5d0859f2326d81eaafdd94f60175b001d4f8fba1759b765efe70dbf0d72357b",
+      "fc3b7e2c9be1aec4eb886518fb97acc288790bf00a94cc1a42d507d65cee5784"
+    ]
+  },
+  "stageGit": "997608d6cc708b681b509d8a1b911d519ff7dd49",
+  "runnerGit": "46506734382eda732b6624d9a74b3d5a29c76992",
+  "runnerSha256": "aa5ecdc429c1830921ec357108653ab3aef4250d3fbdba375a39476d23591221",
+  "readOnlyApplyCheck": "3 paths exit0 on selection-v3-view-layer-grid-current",
+  "scopeLimit": "No formal JIS conformity, actual printer calibration, actual mounting/clear opening or approval. PDF renderer/font/DXF normal outputs unchanged. Existing sources retained.",
+  "stage": "NOT EXECUTED",
+  "test": "NOT EXECUTED",
+  "build": "NOT EXECUTED",
+  "actual": "NOT EXECUTED",
+  "ref": "UNCHANGED"
+}

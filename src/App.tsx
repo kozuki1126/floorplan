@@ -3490,6 +3490,12 @@ export default function App() {
                 onScopeChange={setAnalysisScopeMode}
               />
             )}
+            {mobileLayout && rightTab === 'view' && viewMode==='plan' && reference && referenceStatus && <PlanningReservationPanel
+              reference={reference} status={referenceStatus} project={project} activeLevelId={resolvedActiveLevelId} visible={planningVisible}
+              selectedKey={planningVisible?planningUI.selectedKey:null}
+              onToggle={()=>setPlanningUI({reference,visible:!planningVisible,selectedKey:null})}
+              onSelect={key=>setPlanningUI({reference,visible:true,selectedKey:key})}
+            />}
             {rightTab === 'view' && viewMode==='plan' && <TenantContextAuthoring
               state={{projectId:project.id,context:tenantContext,levels,activeLevelId:resolvedActiveLevelId,layouts:project.tenantFrontageLayouts,readOnly:interactionMode==='viewing'||topologyPending}}
               onSave={saveTenantContextDraft}
@@ -3521,7 +3527,7 @@ export default function App() {
               references={project.ventilationMountReferencesV1}
               scene={{projectId:project.id,activeLevelId:resolvedActiveLevelId,readOnly:true,levels,walls,ceilings,openings}}
             />}
-            {rightTab === 'view' && viewMode==='plan' && reference && referenceStatus && <PlanningReservationPanel
+            {!mobileLayout && rightTab === 'view' && viewMode==='plan' && reference && referenceStatus && <PlanningReservationPanel
               reference={reference} status={referenceStatus} project={project} activeLevelId={resolvedActiveLevelId} visible={planningVisible}
               selectedKey={planningVisible?planningUI.selectedKey:null}
               onToggle={()=>setPlanningUI({reference,visible:!planningVisible,selectedKey:null})}

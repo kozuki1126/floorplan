@@ -8,15 +8,15 @@ export function CheckoutReservationComparison({readout:r}:{readout:CheckoutReser
   {r.state==='hold'?<p role="status">現図面との原本照合HOLD。残寸・組合せ・価格参考を表示しません。</p>:<>
    <div data-role="checkout-reference-summary" style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(100%,130px),1fr))',gap:6,margin:'8px 0'}}>
     <div style={{border:'1px solid var(--border)',borderRadius:5,padding:6}}>
-     <small>BL005 小天板・白</small><br/><strong>W1200 D600 H1100</strong><br/><small>作業面 900 mm</small><br/>{yen(r.oneSmalltopPriceExTaxYen)}
+     <small>BL005 小天板・白</small><br/><strong>W1200 D600 H1100</strong><br/><small>作業面 900 mm</small><br/><span data-role="checkout-reference-price">{yen(r.oneSmalltopPriceExTaxYen)}</span>
     </div>
     <div style={{border:'1px solid var(--border)',borderRadius:5,padding:6}}>
-     <small>BL006 平台・黒</small><br/><strong>W1200 D600 H900</strong><br/><small>モデル H910 mm（+10）</small><br/>{yen(r.oneFlatPriceExTaxYen)}
+     <small>BL006 平台・黒</small><br/><strong>W1200 D600 H900</strong><br/><small>モデル H910 mm（+10）</small><br/><span data-role="checkout-reference-price">{yen(r.oneFlatPriceExTaxYen)}</span>
     </div>
    </div>
    {r.scope==='cvs'?<p data-role="checkout-residual">1台の外形差：<strong>余幅500／残奥行50 mm</strong>。小天板と平台の単体価格差 {yen(r.onePriceDeltaYen)}。</p>:
     <p data-role="checkout-residual">3台の閉外形差：<strong>余幅0／残奥行50 mm</strong>。10 mm×2の仮間隔を置くと <strong>20 mm不足</strong>。混在参考 {yen(r.cafeMixedPriceExTaxYen!)}。</p>}
-   <p style={{fontSize:11}}><strong>未配置・未充足。</strong>外形算術のみ。実据付・支持・通路・レジ機能未確認。参考価格は税抜・予算加算なし。</p>
+   <p data-role="checkout-reference-warning" style={{fontSize:11}}><strong>未配置・未充足。</strong>外形算術のみ。実据付・支持・通路・レジ機能未確認。参考価格は税抜・予算加算なし。</p>
    <details data-role="checkout-comparison-details">
     <summary style={{boxSizing:'border-box',minHeight:44,padding:'11px 0',lineHeight:1.45,cursor:'pointer'}}>寸法・価格の根拠／調整前の確認事項</summary>
     <p>BL005：<a href={S.smalltop.url} target="_blank" rel="noreferrer">{S.smalltop.sku}</a>、小天板D200・H1100／スタッフ面H900。収納公称 W1156×D579×H648、天板厚30。小天板を平台と混同しません。</p>

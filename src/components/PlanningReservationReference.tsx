@@ -47,35 +47,56 @@ export function PlanningReservationPanel({reference,status,project,activeLevelId
    未配置予約（{reference.gaps.length}）{visible?' ／ 表示中':' ／ OFF'}
   </button>
   {visible&&<>
-   <p role="status" style={{fontSize:12,margin:'8px 0',color:status==='original-layout'?'var(--text)':'var(--warn)'}}>{statusText}{!sameLevel?'・元の階以外は図示しません':''}</p>
-   <p style={{fontSize:11,margin:'6px 0'}}>破線＝未配置の保存参照。製品寸法・確定位置・数量・価格・施工条件ではありません。</p>
-   <p style={{fontSize:11,margin:'6px 0'}}>出典：{reference.origin.sampleId} ／ {reference.origin.sourceVersion}（出典未再検証）</p>
-   <ul aria-label="未配置予約一覧" style={{padding:0,listStyle:'none',display:'grid',gap:5,margin:'8px 0'}}>
-    {reference.gaps.map(g=><li key={g.key}>
-     <button type="button" aria-pressed={g.key===selectedKey} aria-label={planningGapLabel(g)} onClick={()=>onSelect(g.key)} className="planning-reservation-row">
-      <strong>{g.priority}　{g.label}</strong><br/><small>未配置・{g.backlogIds.join(' / ')||'台帳ID未設定'}<br/>{g.rectMm?`W${g.rectMm[2]} × D${g.rectMm[3]} mm（参考）`:'位置・寸法未確定'}</small>
-     </button>
-    </li>)}
-   </ul>
-   {!!reference.planningMemos?.length&&<section aria-label="予約数に含めない計画参考メモ" data-role="planning-reference-memos" style={{borderTop:'1px dashed var(--border)',marginTop:10,paddingTop:8}}>
-    <strong>計画参考メモ（未配置予約数・設備充足判定と別）</strong>
-    {reference.planningMemos.map(m=><article key={m.key} data-memo-key={m.key} data-state={m.state} style={{fontSize:12,margin:'8px 0',padding:6,border:'1px solid var(--border)',borderRadius:5}}>
-     <strong>{m.label}</strong><p>{m.detail}</p>
-     {!!m.backlogIds?.length&&<small>参照ID：{m.backlogIds.join(' / ')}（需要充足の認定なし）</small>}
-    </article>)}
-   </section>}
-   {selected&&<div data-role="planning-reservation-detail" aria-label="選択した未配置予約の詳細" style={{border:'1px solid var(--border)',borderRadius:6,padding:8,fontSize:12}}>
-    <strong>{selected.label}・未配置</strong>
-    <p>台帳参照ID：{selected.backlogIds.join(' / ')||'なし'}（連携リンク未設定）</p>
-    {selected.rectMm?<><p>元予約：X {selected.rectMm[0]} / Y {selected.rectMm[1]} mm<br/>W {selected.rectMm[2]} × D {selected.rectMm[3]} mm</p>
-     {!drawablePlanningGap(selected,reference,project,activeLevelId,status)&&<p>元の位置は現階に図示できません・要確認。</p>}</>:<p>位置・寸法未確定（図示なし）</p>}
-    {selected.sizeBasis&&<p>{selected.sizeBasis}</p>}
+   <p data-role="planning-reservation-status" role="status" style={{fontSize:12,margin:'8px 0',color:status==='original-layout'?'var(--text)':'var(--warn)'}}>{statusText}{!sameLevel?'・元の階以外は図示しません':''}</p>
+   <label data-role="planning-reservation-selector-label" style={{display:'block',fontSize:12,margin:'6px 0 8px'}}>
+    <span data-role="planning-reservation-selector-caption" style={{display:'block',marginBottom:3}}>予約を選択（{reference.gaps.length}）</span>
+    <select data-role="planning-reservation-select" aria-label={`未配置予約の選択（${reference.gaps.length}）`}
+      value={selected?.key??''} onChange={event=>{const key=event.currentTarget.value;if(key&&reference.gaps.some(g=>g.key===key)&&key!==selected?.key)onSelect(key);}}
+      style={{boxSizing:'border-box',width:'100%',maxWidth:'100%',minHeight:44,fontSize:12}}>
+     <option value="" disabled>未配置予約を選択</option>
+     {reference.gaps.map(g=><option key={g.key} value={g.key}>{g.priority}　{g.label}{g.rectMm?`（W${g.rectMm[2]}×D${g.rectMm[3]}）`:'（位置未確定）'}</option>)}
+    </select>
+   </label>
+   {selected&&<div data-role="planning-reservation-detail" aria-label="選択した未配置予約の詳細" style={{border:'1px solid var(--border)',borderRadius:6,padding:8,fontSize:12,overflowWrap:'anywhere'}}>
+    <strong>{selected.priority}　{selected.label}・未配置</strong>
+    {selected.rectMm?<p data-role="planning-reservation-frame" style={{margin:'5px 0'}}>元仮枠 W {selected.rectMm[2]} × D {selected.rectMm[3]} mm（参考）</p>:<p style={{margin:'5px 0'}}>位置・寸法未確定（図示なし）</p>}
+    {!!selected.rectMm&&!drawablePlanningGap(selected,reference,project,activeLevelId,status)&&<p>元の位置は現階に図示できません・要確認。</p>}
     {selected.candidateReference&&<p>参考候補：{selected.candidateReference.label}（登録・配置なし）</p>}
-    <p>必要製品寸法・不足寸法：未確定</p>
     {mbcoReference&&<Mbco4ePlanningDossier reference={mbcoReference} assemblyReadout={assemblyReadout}/>}
     {checkoutComparison&&<CheckoutReservationComparison readout={checkoutComparison}/>}
-    <p>{selected.reason}</p>
+    <details data-role="planning-reservation-selected-source">
+     <summary style={{boxSizing:'border-box',minHeight:44,padding:'11px 0',lineHeight:1.45,cursor:'pointer'}}>元予約の座標・資料</summary>
+     <p>台帳参照ID：{selected.backlogIds.join(' / ')||'なし'}（連携リンク未設定）</p>
+     {selected.rectMm&&<p>元予約：X {selected.rectMm[0]} / Y {selected.rectMm[1]} mm<br/>W {selected.rectMm[2]} × D {selected.rectMm[3]} mm</p>}
+     {selected.sizeBasis&&<p>{selected.sizeBasis}</p>}
+     <p>必要製品寸法・不足寸法：未確定</p><p>{selected.reason}</p>
+    </details>
    </div>}
+   <details data-role="planning-reservation-list" style={{marginTop:8}}>
+    <summary style={{boxSizing:'border-box',minHeight:44,padding:'11px 0',lineHeight:1.45,cursor:'pointer'}}>予約一覧（{reference.gaps.length}）・詳細</summary>
+    <ul aria-label="未配置予約一覧" style={{padding:0,listStyle:'none',display:'grid',gap:5,margin:'6px 0'}}>
+     {reference.gaps.map(g=><li key={g.key}>
+      <button type="button" aria-pressed={g.key===selectedKey} aria-label={planningGapLabel(g)} onClick={()=>onSelect(g.key)} className="planning-reservation-row">
+       <strong>{g.priority}　{g.label}</strong><br/><small>未配置・{g.backlogIds.join(' / ')||'台帳ID未設定'}<br/>{g.rectMm?`W${g.rectMm[2]} × D${g.rectMm[3]} mm（参考）`:'位置・寸法未確定'}</small>
+      </button>
+     </li>)}
+    </ul>
+   </details>
+   {!!reference.planningMemos?.length&&<details data-role="planning-reservation-memo-list">
+    <summary style={{boxSizing:'border-box',minHeight:44,padding:'11px 0',lineHeight:1.45,cursor:'pointer'}}>計画参考メモ（{reference.planningMemos.length}）</summary>
+    <section aria-label="予約数に含めない計画参考メモ" data-role="planning-reference-memos">
+     <strong>計画参考メモ（未配置予約数・設備充足判定と別）</strong>
+     {reference.planningMemos.map(m=><article key={m.key} data-memo-key={m.key} data-state={m.state} style={{fontSize:12,margin:'8px 0',padding:6,border:'1px solid var(--border)',borderRadius:5}}>
+      <strong>{m.label}</strong><p>{m.detail}</p>
+      {!!m.backlogIds?.length&&<small>参照ID：{m.backlogIds.join(' / ')}（需要充足の認定なし）</small>}
+     </article>)}
+    </section>
+   </details>}
+   <details data-role="planning-reservation-origin">
+    <summary style={{boxSizing:'border-box',minHeight:44,padding:'11px 0',lineHeight:1.45,cursor:'pointer'}}>破線・出典について</summary>
+    <p style={{fontSize:11,margin:'6px 0'}}>破線＝未配置の保存参照。製品寸法・確定位置・数量・価格・施工条件ではありません。</p>
+    <p style={{fontSize:11,margin:'6px 0',overflowWrap:'anywhere'}}>出典：{reference.origin.sampleId} ／ {reference.origin.sourceVersion}（出典未再検証）</p>
+   </details>
   </>}
  </section>;
 }

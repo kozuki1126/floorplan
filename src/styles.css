@@ -3638,6 +3638,31 @@ button.text-danger:disabled {
   .right-panel[role="dialog"] .fixture-envelope-readout {
     position: relative;
   }
+
+  /* Reference-only mobile drawer: actual DOM order is mobile-first; no visual order reversal.
+     Keep the real 44px controls and all warning/source facts, compress only presentation. */
+  .right-panel[role="dialog"] .planning-reservation-panel { padding: 6px; }
+  .right-panel[role="dialog"] [data-role="planning-reservation-status"] { margin: 3px 0 !important; }
+  .right-panel[role="dialog"] [data-role="planning-reservation-selector-label"] { margin: 3px 0 4px !important; }
+  .right-panel[role="dialog"] [data-role="planning-reservation-selector-caption"] {
+    position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px !important;
+    overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+  }
+  .right-panel[role="dialog"] [data-role="planning-reservation-detail"] { padding: 5px !important; }
+  .right-panel[role="dialog"] [data-role="planning-reservation-frame"] { margin: 2px 0 !important; }
+  .right-panel[role="dialog"] [data-role="checkout-reservation-comparison"] { margin-top: 3px !important; padding-top: 3px !important; }
+  .right-panel[role="dialog"] [data-role="checkout-reference-summary"] { grid-template-columns: minmax(0,1fr) !important; gap: 3px !important; margin: 3px 0 !important; }
+  .right-panel[role="dialog"] [data-role="checkout-reference-summary"] > div {
+    display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: baseline; column-gap: 4px;
+    padding: 3px !important; line-height: 1.32;
+  }
+  .right-panel[role="dialog"] [data-role="checkout-reference-summary"] > div > br { display: none; }
+  .right-panel[role="dialog"] [data-role="checkout-reference-summary"] > div > small:first-child { grid-row: 1; grid-column: 1; }
+  .right-panel[role="dialog"] [data-role="checkout-reference-price"] { grid-row: 1; grid-column: 2; white-space: nowrap; }
+  .right-panel[role="dialog"] [data-role="checkout-reference-summary"] > div > strong { grid-row: 2; grid-column: 1 / -1; }
+  .right-panel[role="dialog"] [data-role="checkout-reference-summary"] > div > small:not(:first-child) { grid-row: 3; grid-column: 1 / -1; }
+  .right-panel[role="dialog"] [data-role="checkout-residual"],
+  .right-panel[role="dialog"] [data-role="checkout-reference-warning"] { margin: 3px 0; line-height: 1.4; }
 }
 
 @media (max-width: 680px) {
@@ -4523,3 +4548,5 @@ button.text-danger:disabled {
   }
   .mobile-footprint-tools-group[data-expanded="false"] { display: none; }
 }
+
+
