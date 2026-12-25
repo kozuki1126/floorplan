@@ -1,0 +1,9 @@
+# 次モデル優先 BL-032 現役SKU MP02-2
+2026-12-26 source research; current ledger exact b050dc8f... and current sample source. BL031 material tuningは中断。P0 BL027は既存候補との公式取付高さ/部材未解決、BL029会計周辺は複数機能で別SKU/設置条件が未確定、BL030清掃流しは壁支持条件・明示sample gap未確認。BL046青果計量はメーカーTAC外形表と図面矛盾、BL044搬入はMPR3別SKU済み/要求未充足、MRC-S5図面未確認。したがって「P1明示実需要×一次図面確実×現役の独立閉物体」を重視しBL032を次の候補に選ぶ。
+
+- 需要：`assets/samples/business-samples-linked.json` cafe-compact と `cafe-espresso-extension.json` cafe-espresso 両方に filtration（浄水・給排水）, BL-032, P1, unplaced, requiredRectMm無し。0.16mの幅でも自動充足や配管、給水、メンテ空間の解決にならない。
+- 三菱ケミカル・クリンスイ **MP02-2** 現役業務用本体＋UMC2100カートリッジ。公式 https://cleansui.com/products/mp02-2 、公式外形寸法図 https://cleansui.com/cms_cleansui/wp-content/uploads/2023/05/a1ea411d6ed7f3134069aaaff0b15ea8.pdf 、公式製品写真 https://cleansui.com/cms_cleansui/wp-content/uploads/2023/05/MP02-2.jpg （画像と図面を実視認; 原本転載しない）。
+- 外形図MP02-1/2/3/4共通：本体胴φ102、上部φ105、最大正面幅160（円筒芯から左右85/75）、H300（容器275＋上部25）、G1/2 2口の芯間35（左口芯=円筒芯, 右35）、右架台落下60、架台平面幅60。上面図クランプ前出し/奥行寸法は記載なし。写真はSUS縦円筒、丸角底、上蓋・締付クランプリング・左右突起・上部金具と黄銅色二口。公式φ102/105と全幅160以外のクランプ径/詳細、底R、各部厚み、前後占有Dは推定。D105に固定しない; exact W/Hと source D未確定を分離した参考形態のみ。ロゴ原本転載なし。
+- 2026公式総合カタログPDF4頁 https://cleansui.com/cms_cleansui/wp-content/uploads/2026/10/catalog_2026_pro.pdf#page=4 MP02-2 本体セット税込66,550円（税抜換算60,500円、税抜公式直接表示ではない）、カートリッジ税込30,690（換算27,900円）別。活性炭タイプ、対応用途の分類のみ、実機性能/カフェ設備互換/据付保証はしない。MP02-1/3/4同外形でもろ材/型番差あり; 分離し、単純スケール・SKU混同禁止。MP02-5/6別軟水器、H495/380で別仕様。
+- 取説 https://cleansui.com/cms_cleansui/wp-content/uploads/2023/05/mp02_manual.pdf 。取扱/据付条件・交換用作業クリアランス、給水接続、支持・実際のD/設置条件未確認。閉容器だけ単体局所原点参照とし床置き/壁/ホスト自動認証なし、配管はモデル化しない。必要なら正面図＋平面図の未記載Dを画像比から推定するが台帳の公称D欄は空に保持。
+- 次の実行前gate：原寸W160/H300とφ102/105・二口芯35・架台60、クランプ+締付金具、中心/開口、独立D推定、opaque 3LOD≤12k/3k/500 tri≤5draw、原寸raw/manifold/実画像の意味を別評価。実例2件の不足解消に繋げるには、設置位置/作業空間/適合/価格を別計画作成。原寸モデルだけで要求充足しない。
