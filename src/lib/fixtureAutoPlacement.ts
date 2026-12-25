@@ -1,5 +1,5 @@
 import type { Fixture, Level, Obstacle, Point, StoreProject, VerticalConnection, Wall, Zone } from '../types';
-import { fixturePlacementMode, canPreciselyNudgeFixture, planFloorFixtureWallGap, validFloorWallGapMm, isFloorFixtureAlignmentReference, fixtureHeight, fixtureSupportPlane, measureSurfaceFixtureSupport } from './fixturePlacement';
+import { fixturePlacementMode, canPreciselyNudgeFixture, planFloorFixtureWallGap, validFloorWallGapMm, isFloorFixtureAlignmentReference, fixtureHeight, fixtureSupportPlane, measureSurfaceFixtureSupport, isStrictRefrigerationReference } from './fixturePlacement';
 import { fixturePolygon, orientedSegmentRect, polygonInsidePolygon, polygonInsideProjectFootprint, polygonIntersectionArea, polygonDistance, polygonArea, zonePolygon } from './geometry';
 import { verticalConnectionOccupancyPolygons } from './verticalConnectionPlacement';
 
@@ -118,11 +118,14 @@ export function findFreeFixturePlacement(
   ];
   const zoneOutline = context.hostZone ? zonePolygon(context.hostZone) : undefined;
 
+  // These static closed references are authored at the occupied (projection-inclusive)
+  // dimensions. Match exact floor placement tolerance instead of the legacy 5mm allowance.
+  const containmentTolerance = isStrictRefrigerationReference(fixture) ? 1e-6 : 0.005;
   const fits = (centerX: number, centerY: number, rotation: number, requireZone: boolean, clearance: number): boolean => {
     const grown = { ...fixture, rotation, width: fixture.width + clearance * 2, depth: fixture.depth + clearance * 2, x: centerX - fixture.width / 2 - clearance, y: centerY - fixture.depth / 2 - clearance };
     const body = fixturePolygon({ ...fixture, rotation, x: centerX - fixture.width / 2, y: centerY - fixture.depth / 2 });
-    if (!polygonInsideProjectFootprint(body, project, levelId, 0.005)) return false;
-    if (requireZone && zoneOutline && !polygonInsidePolygon(body, zoneOutline, 0.005)) return false;
+    if (!polygonInsideProjectFootprint(body, project, levelId, containmentTolerance)) return false;
+    if (requireZone && zoneOutline && !polygonInsidePolygon(body, zoneOutline, containmentTolerance)) return false;
     const polygon = fixturePolygon(grown);
     const xs = polygon.map((point) => point.x);
     const ys = polygon.map((point) => point.y);

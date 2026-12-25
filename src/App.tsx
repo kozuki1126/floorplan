@@ -163,7 +163,7 @@ function normalizeHistoryWallHosts(state: HistoryState): HistoryState {
   return fixtures===state.fixtures?state:{...state,fixtures};
 }
 
-function historyReducer(state: AppHistory, action: HistoryAction): AppHistory {
+export function historyReducer(state: AppHistory, action: HistoryAction): AppHistory {
   switch (action.type) {
     case 'commit': {
       const next = normalizeHistoryWallHosts(protectLockedLevelEdits(state.present, action.next));
@@ -3397,7 +3397,7 @@ function clampVerticalPoint(point: VerticalConnection['from'], project: StorePro
   };
 }
 
-function historyStateFromDocument(doc: FloorplanDocument): HistoryState {
+export function historyStateFromDocument(doc: FloorplanDocument): HistoryState {
   return {
     project: doc.project,
     levels: doc.levels,
