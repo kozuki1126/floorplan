@@ -45,7 +45,7 @@ import { mgtxNominalPlanMarks } from '../lib/mgtxNominalPlanSymbol';
 import { sarOpenGlassPlanMarks } from '../lib/sarOpenGlassPlanSymbol';
 import { fixtureBehindExpandedWallHit } from '../lib/wallFixtureHit';
 export { orderedPlanFixtures } from '../lib/fixturePlanPaintOrder';
-import { forwardRef, useCallback, useEffect, useId, useImperativeHandle, useMemo, useRef, useState } from 'react';
+import { forwardRef, useCallback, useEffect, useId, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { FormEvent as ReactFormEvent, KeyboardEvent as ReactKeyboardEvent, PointerEvent as ReactPointerEvent, WheelEvent as ReactWheelEvent } from 'react';
 import { Crosshair, Grid3X3, Magnet, ZoomIn, ZoomOut } from 'lucide-react';
 import type { AssetModel, Ceiling, EntitySelection, Fixture, FixtureTypeDefinition, GestureFinalUpdate, Level, Obstacle, Opening, Point, ProjectFootprintV4, Selection, StoreProject, Underlay, ValidationFocus, VerticalConnection, ViewSettings, Wall, Zone } from '../types';
@@ -726,6 +726,116 @@ export function focusFixtureBounds2D(bounds: Readonly<Rect>, usable: Readonly<Sc
   const view={scale,x:cx-(bounds.x+bounds.width/2)*scale,y:cy-(bounds.y+bounds.depth/2)*scale};
   if(![view.x,view.y,view.scale].every(Number.isFinite))return null;
   return {view,fits:bounds.width*scale<=availableWidth&&bounds.depth*scale<=availableHeight&&labelWidthPx<=availableWidth};
+}
+
+export type SelectedFixtureLabelAnchor2D = {mode:'preferred'|'top'|'bottom'|'left'|'right'|'hidden';dx:number;dy:number};
+/** Local, viewport-only annotation. A legal legacy anchor is never moved.
+ * New positions reserve 16px (12px public gutter + stroke/rounding allowance).
+ * If no local external anchor fits, hide the visible text, not its logical
+ * fit extent or the exact accessible entity dimensions. */
+export function resolveSelectedFixtureLabelAnchor2D(preferred:Readonly<ScreenRect2D>,fixture:Readonly<ScreenRect2D>,usable:Readonly<ScreenRect2D>,blockers:readonly ScreenRect2D[]=[]):SelectedFixtureLabelAnchor2D {
+  const hidden:SelectedFixtureLabelAnchor2D={mode:'hidden',dx:0,dy:0};
+  const values=[preferred.left,preferred.top,preferred.right,preferred.bottom,fixture.left,fixture.top,fixture.right,fixture.bottom,usable.left,usable.top,usable.right,usable.bottom];
+  const w=preferred.right-preferred.left,h=preferred.bottom-preferred.top;
+  if(!values.every(Number.isFinite)||w<=0||h<=0||usable.right<=usable.left||usable.bottom<=usable.top||fixture.right<=fixture.left||fixture.bottom<=fixture.top)return hidden;
+  const inside=(x:number,y:number,gutter:number)=>x>=usable.left+gutter&&x+w<=usable.right-gutter&&y>=usable.top+gutter&&y+h<=usable.bottom-gutter;
+  if(inside(preferred.left,preferred.top,12))return {mode:'preferred',dx:0,dy:0};
+  // Don't make a disconnected annotation for a fixture outside the usable canvas.
+  if(fixture.right<=usable.left||fixture.left>=usable.right||fixture.bottom<=usable.top||fixture.top>=usable.bottom)return hidden;
+  const inset=16,gap=8;
+  const minX=usable.left+inset,maxX=usable.right-inset-w,minY=usable.top+inset,maxY=usable.bottom-inset-h;
+  if(minX>maxX||minY>maxY)return hidden;
+  const cx=clamp((fixture.left+fixture.right-w)/2,minX,maxX);
+  const cy=clamp((fixture.top+fixture.bottom-h)/2,minY,maxY);
+  const candidates:Array<{mode:'top'|'bottom'|'left'|'right';x:number;y:number}>=[
+    {mode:'top',x:cx,y:preferred.top},
+    {mode:'top',x:cx,y:fixture.top-gap-h},
+    {mode:'bottom',x:cx,y:Math.max(fixture.bottom+gap,minY)},
+    {mode:'left',x:fixture.left-gap-w,y:cy},
+    {mode:'right',x:fixture.right+gap,y:cy},
+  ];
+  // Existing safe labels are not touched. A moved measurement must also
+  // avoid existing zone cards and other fixture outlines, using existing plan rects.
+  // Only nearby blockers can affect a candidate, and edge search is bounded.
+  const validBlockers=blockers.filter(r=>[r.left,r.top,r.right,r.bottom].every(Number.isFinite)&&r.right>r.left&&r.bottom>r.top);
+  const blockerPad=8;
+  const hits=(x:number,y:number,r:ScreenRect2D)=>x<r.right+blockerPad&&x+w>r.left-blockerPad&&y<r.bottom+blockerPad&&y+h>r.top-blockerPad;
+  const clear=(x:number,y:number)=>inside(x,y,inset)
+    &&!(x<fixture.right&&x+w>fixture.left&&y<fixture.bottom&&y+h>fixture.top)
+    &&validBlockers.every(r=>!hits(x,y,r));
+  for(const {mode,x,y} of candidates){
+    if(clear(x,y))return {mode,dx:x-preferred.left,dy:y-preferred.top};
+    const horizontal=mode==='top'||mode==='bottom';
+    const center=horizontal?(fixture.left+fixture.right)/2:(fixture.top+fixture.bottom)/2;
+    const base=horizontal?x:y,span=horizontal?w:h;
+    const nearby=validBlockers.filter(r=>horizontal?y<r.bottom+blockerPad&&y+h>r.top-blockerPad:x<r.right+blockerPad&&x+w>r.left-blockerPad);
+    const alternatives=Array.from(new Set(nearby.flatMap(r=>horizontal?[r.left-blockerPad-w-1,r.right+blockerPad+1]:[r.top-blockerPad-h-1,r.bottom+blockerPad+1])))
+      .filter(v=>v<=center&&v+span>=center)
+      .sort((a,b)=>Math.abs(a-base)-Math.abs(b-base)||a-b).slice(0,16);
+    for(const v of alternatives){
+      const cx=horizontal?v:x,cy=horizontal?y:v;
+      if(clear(cx,cy))return {mode,dx:cx-preferred.left,dy:cy-preferred.top};
+    }
+  }
+  return hidden;
+}
+
+/** The original text remains the logical fit measurement, even when its
+ * visible copy is locally relocated. A single DOM text and toolbar/status
+ * rect are measured per view commit; resize observers are scoped to these
+ * elements, never an all-label scan or an extra camera/render scheduler. */
+function SelectedFixtureDimensionLabel2D({fixture,view,zoneLabels,fixtures}:{fixture:Fixture;view:Readonly<Viewport>;zoneLabels:ReadonlyMap<string,ZonePlanLabelLayout>;fixtures:readonly Fixture[]}) {
+  const originalRef=useRef<SVGTextElement>(null);
+  const [anchor,setAnchor]=useState<SelectedFixtureLabelAnchor2D>({mode:'preferred',dx:0,dy:0});
+  const b=fixtureBounds(fixture),scale=view.scale;
+  const x=b.x+b.width/2,y=b.y-8/scale;
+  const contents=formatSelectedFixtureDimensions(fixture);
+  const warning=isMgtxNominalReference(fixture)?' 公称参考・突出未確認':'';
+  const nearbyWorldBlockers=useMemo(() => [
+    ...[...zoneLabels.values()].map(({bounds})=>bounds),
+    ...fixtures.filter(f=>f.id!==fixture.id).map(fixtureBounds),
+  ],[zoneLabels,fixtures,fixture.id]);
+  const measure=useCallback(()=>{
+    const original=originalRef.current;
+    const svg=original?.ownerSVGElement,container=svg?.parentElement;
+    if(!original||!svg||!container)return;
+    const svgRect=svg.getBoundingClientRect();
+    const tools=container.querySelector('.editor2d-tools')?.getBoundingClientRect();
+    const status=container.querySelector('.editor2d-status')?.getBoundingClientRect();
+    const text=original.getBoundingClientRect();
+    const fixtureScreen={left:svgRect.left+view.x+b.x*scale,right:svgRect.left+view.x+(b.x+b.width)*scale,top:svgRect.top+view.y+b.y*scale,bottom:svgRect.top+view.y+(b.y+b.depth)*scale};
+    const usable={left:svgRect.left,right:svgRect.right,top:Math.max(svgRect.top,tools?.bottom??svgRect.top),bottom:Math.min(svgRect.bottom,status?.top??svgRect.bottom)};
+    const base=resolveSelectedFixtureLabelAnchor2D(text,fixtureScreen,usable);
+    // No blocker traversal on the overwhelmingly common legal anchor, and
+    // no candidate can be rescued by adding blockers to a hidden base.
+    const next=base.mode==='preferred'||base.mode==='hidden'?base:resolveSelectedFixtureLabelAnchor2D(text,fixtureScreen,usable,nearbyWorldBlockers.map(r=>({left:svgRect.left+view.x+r.x*scale,right:svgRect.left+view.x+(r.x+r.width)*scale,top:svgRect.top+view.y+r.y*scale,bottom:svgRect.top+view.y+(r.y+r.depth)*scale})));
+    setAnchor(prev=>prev.mode===next.mode&&Math.abs(prev.dx-next.dx)<.05&&Math.abs(prev.dy-next.dy)<.05?prev:next);
+  },[view.x,view.y,scale,b.x,b.y,b.width,b.depth,contents,warning,nearbyWorldBlockers]);
+  const measureRef=useRef(measure);
+  measureRef.current=measure;
+  useLayoutEffect(()=>{measure();},[measure]);
+  useLayoutEffect(()=>{
+    const original=originalRef.current,svg=original?.ownerSVGElement,container=svg?.parentElement;
+    if(!svg||!container||typeof ResizeObserver==='undefined')return;
+    const observer=new ResizeObserver(()=>measureRef.current());
+    observer.observe(svg);
+    const tools=container.querySelector('.editor2d-tools'),status=container.querySelector('.editor2d-status');
+    if(tools)observer.observe(tools);
+    if(status)observer.observe(status);
+    return()=>observer.disconnect();
+  },[]);
+  const relocated=anchor.mode!=='preferred'&&anchor.mode!=='hidden';
+  const hidden=anchor.mode==='hidden';
+  // The logical original always has its exact established fit extent.
+  // Its separate role while relocated avoids duplicate visible labels.
+  return <>
+    <text ref={originalRef} data-role={relocated?'selected-fixture-dimension-fit-proxy':'selected-fixture-dimension-label'} data-fixture-id={fixture.id} data-fit-extent="true" pointerEvents="none" x={x} y={y} textAnchor="middle" className="dimension-label" fontSize={10/scale} style={{strokeWidth:3/scale}} visibility={relocated||hidden?'hidden':undefined} aria-hidden={relocated||hidden?true:undefined} data-label-anchor={hidden?'hidden':undefined}>
+      {contents}{warning}
+    </text>
+    {relocated&&<text data-role="selected-fixture-dimension-label" data-fixture-id={fixture.id} data-label-anchor={anchor.mode} pointerEvents="none" x={x+anchor.dx/scale} y={y+anchor.dy/scale} textAnchor="middle" className="dimension-label" fontSize={10/scale} style={{strokeWidth:3/scale}}>
+      {contents}{warning}
+    </text>}
+  </>;
 }
 
 function unionRenderedExtents(elements: readonly Element[]): ScreenRect2D | null {
@@ -3263,7 +3373,6 @@ export function Editor2D({
             (() => {
               const fixture = fixtures.find((f) => f.id === selection.id);
               if (!fixture) return null;
-              const b = fixtureBounds(fixture);
               const footprint = fixturePolygon(fixture).map((point) => `${point.x},${point.y}`).join(' ');
               const rotating = !readOnly && rotationFixtureId === fixture.id;
               const cx = fixture.x + fixture.width / 2;
@@ -3281,10 +3390,6 @@ export function Editor2D({
                     vectorEffect="non-scaling-stroke"
                     strokeLinejoin="round"
                   />
-                  <text data-role="selected-fixture-dimension-label" data-fixture-id={fixture.id} x={b.x + b.width / 2} y={b.y - 8 / scale} textAnchor="middle" className="dimension-label" fontSize={10 / scale} style={{ strokeWidth: 3 / scale }}>
-                    {formatSelectedFixtureDimensions(fixture)}
-                    {isMgtxNominalReference(fixture)?' 公称参考・突出未確認':''}
-                  </text>
                   {!readOnly && (rotating ? (
                     <g fill="none" stroke="#43d8b4">
                       <circle data-rotation-guide="ring" cx={cx} cy={cy} r={radius} strokeDasharray={`${8 / scale} ${4 / scale}`} strokeWidth={1.4} vectorEffect="non-scaling-stroke" />
@@ -3876,6 +3981,13 @@ export function Editor2D({
                 pointerEvents="none"
                 aria-hidden="true"
               /> : null}
+          {/* 選択寸法の前景表示：外周線に文字を遮らせず、選択枠・操作ハンドルは元の描画順を維持。
+              分割した枠と文字の fit extent の和集合、基準位置、文字寸法は従来と同じ。 */}
+          {viewSettings.layers.fixtures && selection?.type === 'fixture' && (() => {
+            const fixture = fixtures.find((f) => f.id === selection.id);
+            if (!fixture) return null;
+            return <SelectedFixtureDimensionLabel2D key={fixture.id} fixture={fixture} view={view} zoneLabels={zoneLabelLayouts} fixtures={fixtures}/>;
+          })()}
           {shellEditMode && legacyShellEditingAvailable && !readOnly && !sharedStructureReadOnly && <g data-shell-edit-controls="true">
             <polygon
               points={shellPoints}

@@ -5,7 +5,7 @@ import { DEFAULT_VIEW_SETTINGS } from '../data/architecture';
 import { createFixture } from '../data/fixtures';
 import { createObstacle } from '../data/obstacles';
 import { createDefaultProject, generateZones } from '../data/templates';
-import { fixturePolygon, zonePolygon } from '../lib/geometry';
+import { fixtureBounds, fixturePolygon, zonePolygon } from '../lib/geometry';
 import { normalizeFootprintModelV4 } from '../lib/projectFootprintV4';
 import { deriveVerticalConnectionDesign } from '../lib/verticalCirculationDesign';
 import { resolveVerticalPlanGeometryMm } from '../lib/verticalPlanGeometry2D';
@@ -27,6 +27,7 @@ import {
   footprintSetCompoundPath2D,
   fitRenderedExtents2D,
   focusFixtureBounds2D,
+  resolveSelectedFixtureLabelAnchor2D,
   formatFixtureDimensionMm,
   formatSelectedFixtureDimensions,
   formatOverlapFixtureDimensions,
@@ -1775,6 +1776,54 @@ it('FT90 closed plan distinguishes body and handle strip from support, old gener
  const old={...f,assetPresetId:'hoshizaki-table-freezer-900',shapeKey:'fridge-counter' as const,depth:.6};expect(renderEditor(false,{fixtures:[old],initialScale:150})).not.toContain('fixture-ft90-handle-reference');
 });
 
+describe('Selected dimension local viewport safety',()=>{
+ const viewport={left:0,top:102,right:848,bottom:820};
+ const fixture={left:505,top:126,right:534,bottom:174};
+ const r=(left:number,top:number,width:number,height=14)=>({left,top,right:left+width,bottom:top+height});
+ const moved=(original:ReturnType<typeof r>,result:ReturnType<typeof resolveSelectedFixtureLabelAnchor2D>)=>r(original.left+result.dx,original.top+result.dy,original.right-original.left,original.bottom-original.top);
+ it('keeps every legal preferred anchor exactly, including the public 12px boundary',()=>{
+  for(const label of [r(471,114,96),r(12,300,200),r(640,790,196)]){
+   expect(resolveSelectedFixtureLabelAnchor2D(label,fixture,viewport)).toEqual({mode:'preferred',dx:0,dy:0});
+  }
+ });
+ it('recovers the actual 9.56px AS25 top gutter and the 1440 zoom cut-off by moving locally below the fixture',()=>{
+  for(const [label,f] of [[r(471,111.56,96),fixture],[r(471,40.11,96),{left:505,top:60,right:540,bottom:113}]]as const){
+   const result=resolveSelectedFixtureLabelAnchor2D(label,f,viewport);const position=moved(label,result);
+   expect(result.mode).toBe('bottom');expect(position.top).toBeGreaterThanOrEqual(Math.max(viewport.top+16,f.bottom+8));
+   expect(position.left).toBeGreaterThanOrEqual(16);expect(position.right).toBeLessThanOrEqual(viewport.right-16);
+  }
+ });
+ it('keeps the whole long MGTX label within a mobile viewport, using a horizontal shift only when needed',()=>{
+  const use={left:0,top:220,right:320,bottom:650},f={left:255,top:265,right:300,bottom:312},label=r(160,243,235);
+  const result=resolveSelectedFixtureLabelAnchor2D(label,f,use);expect(result.mode).toBe('top');
+  expect(moved(label,result)).toEqual(r(69,243,235));
+ });
+ it('keeps a relocated AS25 measurement 8px away from existing zone cards, while preserving a safe original anchor',()=>{
+  const card=r(353,175,142,63),f={left:505,top:126,right:534,bottom:174},label=r(471,111.56,96);
+  const result=resolveSelectedFixtureLabelAnchor2D(label,f,viewport,[card]);
+  expect(result.mode).toBe('bottom');
+  const position=moved(label,result);expect(position.left).toBe(504);expect(position.left-card.right).toBe(9);
+  const safe=r(471,114,96);
+  expect(resolveSelectedFixtureLabelAnchor2D(safe,f,viewport,[card])).toEqual({mode:'preferred',dx:0,dy:0});
+ });
+ it('does not move the long MGTX warning across adjacent fixtures if its zone card blocks the bottom',()=>{
+  const f={left:375,top:126,right:445,bottom:186},label=r(297,106,226);
+  const blockers=[r(353,185,142,63),r(280,128,80,52),r(455,128,60,52)];
+  expect(resolveSelectedFixtureLabelAnchor2D(label,f,viewport,blockers)).toEqual({mode:'hidden',dx:0,dy:0});
+ });
+ it('uses a side anchor only if top and bottom cannot fit',()=>{
+  const use={left:0,top:100,right:320,bottom:260},f={left:155,top:112,right:180,bottom:244},label=r(118,90,96);
+  const result=resolveSelectedFixtureLabelAnchor2D(label,f,use);expect(result.mode).toBe('left');
+  expect(moved(label,result).right).toBe(147);
+ });
+ it('hides instead of displaying clipped or disconnected text when no local safe anchor exists',()=>{
+  const use={left:0,top:220,right:320,bottom:260};
+  for(const [label,f] of [[r(12,209,300),{left:25,top:220,right:300,bottom:260}],[r(100,12,96),{left:125,top:30,right:180,bottom:100}],[r(NaN,200,96),fixture]]as const){
+   expect(resolveSelectedFixtureLabelAnchor2D(label,f,use)).toEqual({mode:'hidden',dx:0,dy:0});
+  }
+ });
+});
+
 describe('Selected fixture exact dimension labels',()=>{
  it('uses explicit mm and the existing 0.1mm precision without changing heading rounding',()=>{
   expect(formatSelectedFixtureDimensions({width:1.2005,depth:.6,rotation:37.125})).toBe('1200.5 × 600 mm · 37.125°');
@@ -1782,6 +1831,34 @@ describe('Selected fixture exact dimension labels',()=>{
   expect(formatFixtureDimensionMm(NaN)).toBe('—');
   expect(formatFixtureDimensionMm(0)).toBe('—');
   expect(formatFixtureDimensionMm(-1)).toBe('—');
+ });
+ it('paints only selected dimension text above storefront, single-ring and complex outlines, preserving exact anchor and fit extent',()=>{
+  const f:Fixture={...createFixture('stove',3,.16),id:'qa-near-shell-label',width:1.2005,depth:.6,rotation:37.125};
+  const selection={type:'fixture' as const,id:f.id};
+  const scale=100;
+  const b=fixtureBounds(f);
+  const entrance:Zone={...zones[0],id:'qa-foreground-entrance',kind:'entrance',x:2,y:project.depth-1.2,width:2,depth:1.2};
+  const footprint=normalizedFootprint([{outer:rectanglePoints(0,0,project.frontage,project.depth),holes:[rectanglePoints(2,2,1,1)]}]);
+  const cases=[{project,zones:[entrance],expected:'data-role="storefront-shell-outline"'},
+    {project:{...project,footprint:normalizedFootprint([{outer:rectanglePoints(0,0,project.frontage,project.depth)}])},zones:[],expected:'class="shell-outline"'},
+    {project:{...project,footprint},zones:[],expected:'data-role="v4-footprint-outline"'}];
+  for(const mode of [false,true])for(const c of cases){
+   const markup=renderEditor(mode,{project:c.project,zones:c.zones,fixtures:[f],selection,initialScale:scale});
+   const label=markup.match(/<text data-role="selected-fixture-dimension-label"[^>]*>[^<]*<\/text>/g)??[];
+   expect(label).toHaveLength(1);
+   expect(markup.indexOf(c.expected)).toBeGreaterThanOrEqual(0);
+   expect(markup.indexOf(label[0]!)).toBeGreaterThan(markup.indexOf(c.expected));
+   expect(markup.indexOf('stroke="#ffd34e"')).toBeGreaterThanOrEqual(0);
+   expect(markup.indexOf('stroke="#ffd34e"')).toBeLessThan(markup.indexOf(c.expected));
+   expect(label[0]).toContain('data-fit-extent="true" pointer-events="none"');
+   expect(label[0]).toContain(`x="${b.x+b.width/2}" y="${b.y-8/scale}"`);
+   expect(label[0]).toContain('font-size="0.1"');
+   expect(label[0]).toContain('stroke-width:0.03');
+   expect(label[0]).toContain('1200.5 × 600 mm · 37.125°');
+  }
+  for(const opts of [{selection:null},{selection:{type:'fixture' as const,id:'missing'}},{selection,viewSettings:{...DEFAULT_VIEW_SETTINGS,layers:{...DEFAULT_VIEW_SETTINGS.layers,fixtures:false}}}]){
+   expect(renderEditor(false,{fixtures:[f],...opts})).not.toContain('data-role="selected-fixture-dimension-label"');
+  }
  });
  it('shows the same precise accessible dimensions in edit and viewing modes, preserving MGTX scope',()=>{
   const f:Fixture={...createFixture('stove',3,3),id:'qa-mgtx-label',assetPresetId:'maruzen-mgtx126f-backguard1000',shapeKey:'gas-table-four-ring-backguard-nominal',width:1.2005,depth:.6,height:1,rotation:37.125};
