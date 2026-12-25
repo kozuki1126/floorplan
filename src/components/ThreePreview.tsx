@@ -3235,6 +3235,40 @@ export function ThreeQualityFallbackStatus({notice,software}:{notice:string;soft
   </div>;
 }
 
+/** Presentation-only copy for the existing 3D controls. Keep the old full text exactly
+ * available to aria-describedby and explicit guide; no change to keyboard or renderer. */
+export type ThreeOperationGuideInput=Readonly<{cameraPreset:CameraPreset;interactionMode:InteractionMode;effectiveLod:RenderLod;fixtureCount:number;levelCount:number;levelDisplayMode:LevelDisplayMode;readOnly:boolean;transformMode:'move'|'rotate'}>;
+export function threeOperationGuideCopy(input:ThreeOperationGuideInput):{full:string;primary:string;secondary:string}{
+  const {cameraPreset,interactionMode,effectiveLod,fixtureCount,levelCount,levelDisplayMode,readOnly,transformMode}=input;
+  const editing=interactionMode==='editing',autoLight=!editing&&effectiveLod!=='detailed'&&fixtureCount>RENDERING_FIXTURE_THRESHOLDS.detailedLodMaximum;
+  const level=levelDisplayMode==='ghost'?'ゴースト':levelDisplayMode==='active-only'?'選択階のみ':'全表示';
+  const oldMode=editing?'編集モード · 軽量固定':`閲覧モード · ${effectiveLod==='detailed'?'詳細':autoLight?`軽量（${fixtureCount}件・自動）`:'軽量'}`;
+  const full=cameraPreset==='walk'
+    ? `${editing?'編集モード · 軽量固定':`閲覧モード · ${effectiveLod==='detailed'?'詳細':'軽量'}`} / キャンバスにフォーカスしてWASD/矢印:歩行（Shiftで速歩） / N・P:要素選択`
+    : `${oldMode}${levelCount>1?` / 階:${level}`:''} / 矢印:パン / Q・E:回転 / +・−:ズーム / Home:リセット / N・P:要素選択 / ${readOnly?'読取専用':transformMode==='move'?'ドラッグ:移動':'ドラッグ:30°回転'}`;
+  const primary=`${editing?(readOnly?'階ロック・読取専用':'編集'):'閲覧・編集保護'}｜${editing?'軽量固定':effectiveLod==='detailed'?'詳細':'軽量'}`;
+  const secondary=[cameraPreset==='walk'?'歩行':editing&&!readOnly?transformMode==='move'?'移動':'回転30°':'',levelCount>1?`階:${level}`:'',autoLight?`自動${fixtureCount}件`:''].filter(Boolean).join('｜');
+  return {full,primary,secondary};
+}
+export function ThreeOperationGuide({legacy=false,...input}:ThreeOperationGuideInput&{legacy?:boolean}){
+  const copy=threeOperationGuideCopy(input);
+  // Independent tenant concept control already owns canvas operations and overlay.
+  // Preserve the original non-interactive note on that path; do not add an active helper.
+  if(legacy)return <div id="three-keyboard-help" className="three-overlay-note"><Rotate3D size={13} aria-hidden="true"/><span>{copy.full}</span></div>;
+  return <div data-three-operation-guide="compact" style={{position:'absolute',left:10,bottom:0,zIndex:2,display:'flex',alignItems:'center',gap:6,maxWidth:'calc(100% - 20px)',pointerEvents:'none'}}>
+    <span id="three-keyboard-help" className="sr-only">{copy.full}</span>
+    <details data-three-operation-guide-details="true" style={{position:'relative',flex:'none',pointerEvents:'auto'}} onKeyDown={event=>{if(event.key==='Escape'&&event.currentTarget.open){event.preventDefault();event.stopPropagation();event.currentTarget.open=false;event.currentTarget.querySelector('summary')?.focus();}}}>
+      <summary aria-label="3D操作ガイド" title="3D操作とキーボードショートカット" onKeyDown={event=>{if(event.key==='Enter'||event.key===' '||event.code==='Space')event.stopPropagation();}} style={{display:'inline-flex',alignItems:'center',justifyContent:'center',gap:4,minWidth:64,minHeight:44,padding:'0 7px',boxSizing:'border-box',cursor:'pointer',listStyle:'none',fontSize:11,color:'var(--text)',border:'1px solid var(--border)',borderRadius:6,background:'rgba(22,32,35,.92)'}}><Rotate3D size={13} aria-hidden="true"/>操作ガイド</summary>
+      <div role="region" aria-label="3D操作ガイドの詳細" style={{position:'absolute',bottom:'calc(100% + 6px)',left:0,width:'min(310px, calc(100vw - 20px))',boxSizing:'border-box',maxHeight:'min(280px, 50vh)',overflowY:'auto',overscrollBehavior:'contain',padding:10,border:'1px solid var(--border)',borderRadius:8,background:'#18262d',color:'#e3ebe8',fontSize:12,lineHeight:1.5,whiteSpace:'normal',overflowWrap:'anywhere'}}>
+        <ul style={{margin:0,paddingLeft:18}}>{copy.full.split(' / ').map((line,i)=><li key={i}>{line}</li>)}</ul>
+      </div>
+    </details>
+    <div data-three-operation-state="true" style={{minWidth:0,display:'flex',flexDirection:'column',gap:1,padding:'3px 6px',borderRadius:6,background:'rgba(20,24,27,.85)',color:'#dfe7e3',fontSize:11,lineHeight:1.25,overflowWrap:'anywhere',pointerEvents:'none'}}>
+      <span>{copy.primary}</span>{copy.secondary&&<span>{copy.secondary}</span>}
+    </div>
+  </div>;
+}
+
 export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(function ThreePreview(
   {
     project,
@@ -7182,12 +7216,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
           <span role="status" aria-live="polite" data-focus-near-status={focusNearPending&&focusNearStatus!=='loading'?'waiting':focusNearStatus} style={{fontSize:11,color:'var(--text)',whiteSpace:'nowrap'}}>{focusNearPending&&focusNearStatus!=='loading'?'取消処理中…遠景保持':focusNearStatus==='near'?(focusableFixture?.assetPresetId==='yamato-sl20-red-darkgray-folded'?'中景詳細表示':'近景詳細表示'):focusNearStatus==='loading'?'近景確認中…':focusNearStatus==='fallback'?(focusedLateralEligible&&focusViewReason==='unsafe-current-view'?'遠景保持・収める操作へ':'遠景保持・再試行可'):'軽量遠景表示'}</span>
         </div>
       )}
-      <div id="three-keyboard-help" className="three-overlay-note">
-        <Rotate3D size={13} aria-hidden="true" />
-        <span>{cameraPreset === 'walk'
-          ? `${interactionMode === 'editing' ? '編集モード · 軽量固定' : `閲覧モード · ${effectiveLod === 'detailed' ? '詳細' : '軽量'}`} / キャンバスにフォーカスしてWASD/矢印:歩行（Shiftで速歩） / N・P:要素選択`
-          : `${interactionMode === 'editing' ? '編集モード · 軽量固定' : `閲覧モード · ${effectiveLod === 'detailed' ? '詳細' : fixtures.length > RENDERING_FIXTURE_THRESHOLDS.detailedLodMaximum ? `軽量（${fixtures.length}件・自動）` : '軽量'}`}${levels.length > 1 ? ` / 階:${levelDisplayMode === 'ghost' ? 'ゴースト' : levelDisplayMode === 'active-only' ? '選択階のみ' : '全表示'}` : ''} / 矢印:パン / Q・E:回転 / +・−:ズーム / Home:リセット / N・P:要素選択 / ${readOnly ? '読取専用' : transformMode === 'move' ? 'ドラッグ:移動' : 'ドラッグ:30°回転'}`}</span>
-      </div>
+      <ThreeOperationGuide cameraPreset={cameraPreset} interactionMode={interactionMode} effectiveLod={effectiveLod} fixtureCount={fixtures.length} levelCount={levels.length} levelDisplayMode={levelDisplayMode} readOnly={readOnly} transformMode={transformMode} legacy={Boolean(tenantConceptMaster||tenantConceptBusy||tenantConceptStatus.stage==='hold')}/>
       <div className="sr-only" role="status" aria-live="polite" aria-atomic="true">
         {selectedEntityAnnouncement}
       </div>
