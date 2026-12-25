@@ -1,0 +1,35 @@
+{
+  "scope": "only visible desktop guidance during editable B mode; non-B and mobile statuses unchanged; underlying controls, status/notice and warnings untouched",
+  "base": "CTM candidate; not adopted",
+  "paths": [
+    {
+      "path": "src/components/Editor2D.tsx",
+      "pre": "827f1b7da45297a9e894d2555b55b2779d4c7bcc",
+      "post": "2fa96116495523825faa208053fab5fe0f84cbd3",
+      "newline": "CRLF",
+      "replacements": [
+        {
+          "old": "          <span className=\"dim editor2d-status-desktop\">｜ズーム {Math.round(scale)}px/m｜{readOnly ? 'ドラッグ:範囲選択 / Alt・Space:パン' : 'ドラッグ:選択 / 右→左:交差選択 / Alt・Space:パン'}</span>",
+          "new": "          <span className=\"dim editor2d-status-desktop\">{shellEditMode && !readOnly ? `｜${Math.round(scale)}px/m｜Alt・Space:パン｜B:終了` : <>｜ズーム {Math.round(scale)}px/m｜{readOnly ? 'ドラッグ:範囲選択 / Alt・Space:パン' : 'ドラッグ:選択 / 右→左:交差選択 / Alt・Space:パン'}</>}</span>"
+        }
+      ]
+    }
+  ],
+  "qa": {
+    "widths": [
+      1281,
+      1440,
+      390,
+      320
+    ],
+    "baseline": "fcf4a621529c831284bda4eae477bde0df2994a3fa98ac3931261cd995e4b575",
+    "scope": [
+      "B status 1-line within canvas and safe16 after settled fit",
+      "all unchanged complete fit oracle including coherent observed refinements; all failures retained",
+      "B toggle off restores ordinary status; pointer with and without coordinates; actual controls vertex add/delete/drag constraints and warning unchanged",
+      "mobile old display unchanged, compare existing B controls/hints and no hidden active state",
+      "normal source unchanged, manual camera matrix exact before/after B, ordinary fit matrix exact old corrected CTM where stable, raw JSON SVG DXF CSV parity",
+      "1281 separate new coverage; old B proof lacked width, no fabricated pass"
+    ]
+  }
+}

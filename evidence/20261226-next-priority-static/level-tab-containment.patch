@@ -1,0 +1,101 @@
+--- a/src/components/ViewPanel.tsx
++++ b/src/components/ViewPanel.tsx
+@@ -211,7 +211,7 @@
+       <section className="panel-block">
+         <div className="block-header"><h2>階・基準高さ</h2><button type="button" className="icon-tool" title={readOnly ? '編集モードで階を追加できます' : '階を追加'} aria-label="階を追加" disabled={readOnly} onClick={onAddLevel}><Plus size={14} /></button></div>
+         <div
+-          className="shape-actions"
++          className="shape-actions level-edit-tablist"
+           role="tablist"
+           aria-label="編集する階"
+           onKeyDown={(event) => {
+@@ -232,13 +232,16 @@
+               role="tab"
+               id={`level-tab-${index}`}
+               aria-controls="active-level-panel"
++              aria-label={`${level.name} · FL ${level.elevation.toFixed(2)}m`}
++              title={`${level.name} · FL ${level.elevation.toFixed(2)}m`}
+               aria-selected={level.id === activeLevelId}
+               tabIndex={level.id === activeLevelId ? 0 : -1}
+               className={level.id === activeLevelId ? 'secondary active' : 'secondary'}
+               key={level.id}
+               onClick={() => onActiveLevel(level.id)}
+             >
+-              {level.name} · FL {level.elevation.toFixed(2)}m
++              <span className="level-edit-tab-name">{level.name}</span>
++              <span className="level-edit-tab-fl">FL {level.elevation.toFixed(2)}m</span>
+             </button>
+           ))}
+         </div>
+--- a/src/styles.css
++++ b/src/styles.css
+@@ -886,6 +886,33 @@
+   min-width: 0;
+   padding: 7px 8px;
+   font-size: 11.5px;
++}
++
++/* Contain level labels inside their own hit region; full label remains in
++   aria-label/title, FL remains visible. Other shape-actions are unchanged. */
++.view-panel .level-edit-tablist {
++  grid-template-columns: repeat(2, minmax(0, 1fr));
++  min-width: 0;
++}
++.view-panel .level-edit-tablist > button[role="tab"] {
++  min-width: 0;
++  min-height: 44px;
++  overflow: hidden;
++  flex-direction: column;
++  gap: 2px;
++  line-height: 1.2;
++}
++.view-panel .level-edit-tab-name {
++  display: block;
++  width: 100%;
++  min-width: 0;
++  overflow: hidden;
++  white-space: nowrap;
++  text-overflow: ellipsis;
++}
++.view-panel .level-edit-tab-fl {
++  max-width: 100%;
++  white-space: nowrap;
+ }
+ 
+ .shell-vertex-editor {
+--- a/src/components/ViewPanel.test.ts
++++ b/src/components/ViewPanel.test.ts
+@@ -77,6 +77,33 @@
+     expect(styles).toMatch(/button\.primary,\s*button\.secondary,\s*\.file-button\.secondary\s*\{[\s\S]*?padding:\s*8px 10px;[\s\S]*?min-height:\s*34px;/);
+     expect(styles).toMatch(/button\.secondary,\s*\.file-button\.secondary\s*\{[\s\S]*?border:\s*1px solid var\(--border-strong\);/);
+     expect(styles).toMatch(/@media \(pointer: coarse\)[\s\S]*?\.file-button,[\s\S]*?\.tab,[\s\S]*?min-height:\s*44px;[\s\S]*?\.workspace-divider::before\s*\{[\s\S]*?height:\s*44px;/);
++  });
++
++  it('contains long level tab labels without shortening the accessible identity or FL', () => {
++    const doc = createInitialDocument();
++    const name = '長い階名・' + 'LongLevelNameWithoutSpaces'.repeat(4);
++    const levels = [...doc.levels, { ...doc.levels[0], id: 'qa_upper', name, elevation: 3.2345, height: 3.5001 }];
++    const markup = renderToStaticMarkup(createElement(ViewPanel, {
++      project: doc.project, levels, verticalConnections: doc.verticalConnections,
++      activeLevelId: 'qa_upper', onActiveLevel: vi.fn(), assets: [], underlays: [],
++      settings: doc.viewSettings, onUpdate: vi.fn(), onTemplate: vi.fn(), onImportAsset: vi.fn(),
++      modelImportDisabled: true, assetUsage: {}, onAssignModelAsset: vi.fn(), onDeleteModelAsset: vi.fn(),
++      onUpdateUnderlay: vi.fn(), onDeleteUnderlay: vi.fn(), onAddLevel: vi.fn(), onUpdateLevel: vi.fn(),
++      onAddVerticalConnection: vi.fn(), onUpdateVerticalConnection: vi.fn(), onDeleteVerticalConnection: vi.fn(),
++    }));
++    const tabs = markup.match(/<button[^>]*role="tab"[^>]*>[\s\S]*?<\/button>/g) ?? [];
++    expect(tabs).toHaveLength(2);
++    expect(tabs[0]).toContain('aria-selected="false"');
++    expect(tabs[0]).toContain('tabindex="-1"');
++    expect(tabs[1]).toContain('aria-label="' + name + ' · FL 3.23m"');
++    expect(tabs[1]).toContain('title="' + name + ' · FL 3.23m"');
++    expect(tabs[1]).toContain('aria-selected="true"');
++    expect(tabs[1]).toContain('tabindex="0"');
++    expect(tabs[1]).toContain('aria-controls="active-level-panel"');
++    expect(tabs[1]).toContain('<span class="level-edit-tab-name">' + name + '</span>');
++    expect(tabs[1]).toContain('<span class="level-edit-tab-fl">FL 3.23m</span>');
++    expect(styles).toMatch(/\.view-panel \.level-edit-tablist > button\[role="tab"\]\s*\{[\s\S]*?min-height:\s*44px;[\s\S]*?overflow:\s*hidden;/);
++    expect(styles).toMatch(/\.view-panel \.level-edit-tab-name\s*\{[\s\S]*?text-overflow:\s*ellipsis;/);
+   });
+ 
+   it('summarizes resolved facade materials, glass and signage fit', () => {

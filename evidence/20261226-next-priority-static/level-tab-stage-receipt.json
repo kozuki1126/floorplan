@@ -1,0 +1,51 @@
+{
+  "outcome": "STATIC_ONLY_NOT_BUILT",
+  "base": "/workspace/scratch/ccdb7c42ce26/mbco-dossier-adopted-m9-pair-app-current",
+  "candidate": "/workspace/scratch/ccdb7c42ce26/m9-adopted-level-tab-containment-current",
+  "baseDistIndexSha": "77924218667049b45a4b6d9b681620e32939817046c1a18557f8c624c964a8ff",
+  "changed": [
+    {
+      "path": "src/styles.css",
+      "before": "580664ab7d355e9be98c3af2b674288709f7f490e55018e8edf2e5a7a4a46a7c",
+      "after": "347652927226b94887039af6341d9e712dad402e88e96fa73fd7b121c17f8ea2"
+    },
+    {
+      "path": "src/components/ViewPanel.test.ts",
+      "before": "b2407b623442be08e20ece66010521188c1541c8adf9dab55ffdff43d430eb56",
+      "after": "a8218e35a170ed747412e54de573511f5f1cd670e63effddb4710e945572848f"
+    },
+    {
+      "path": "src/components/ViewPanel.tsx",
+      "before": "4c7e22818c9c4e29c10af33e7a3a37001fed6ea5907d4686d8322f0e4fe73171",
+      "after": "8046ad181cee7b502dc5c41d79850e09ba6ffa349fa46d73ea3659a6f74ae585"
+    }
+  ],
+  "unchangedSourceAndAssetFiles": 961,
+  "configHashes": {
+    "index.html": "b014a7e5d65a005d7a0fab88d0600ef87c3268df0a465be176a81f8596eb58fd",
+    "package.json": "d5bcd138e676fc773b489004108e1c128b1be740829b75c7d11a7dc6b2936085",
+    "tsconfig.app.json": "13be63b3bfc9c0ee08500ff4e46c105b2dcc59a89807d871b63afd5cddd42387",
+    "tsconfig.json": "770b4140bbb581e2dfd9ea9946ffc9c75a1d86ba7d2db5f77c83e37cbdf9d808",
+    "tsconfig.node.json": "7bcafaef7cb494b44fc1123b4de6bf3d99d03885d9a16c6eca31bac60bc4a586",
+    "vite.config.ts": "d2d1dd00bb77530bd35d9ed685e8b1c46a10ba1f7ebe575f79dc64124eac4e98"
+  },
+  "symlinkTargets": {
+    "assets": "/workspace/scratch/ccdb7c42ce26/atomic-adopted-metrics-estimate-current/assets",
+    "node_modules": "/tmp/floorplan-20261223/repo/node_modules",
+    "scripts": "/tmp/floorplan-20261223/repo/scripts",
+    "public": "/workspace/scratch/ccdb7c42ce26/vtb20-p3g-m4-integration-current/public",
+    "docs": "/tmp/floorplan-20261223/repo/docs",
+    "evidence": "/workspace/scratch/ccdb7c42ce26/tenant-print-scale-metrics-current/evidence",
+    "m9-source-fixtures": "/workspace/scratch/ccdb7c42ce26/mbco-dossier-adopted-m9-pair-app-current/m9-source-fixtures"
+  },
+  "evidenceSymlinkPreserved": true,
+  "distCopied": false,
+  "inputSha": "6a5a7ce881c4d5676a66b906470b9cfc1d820bb74470cea7c592f286975cfb9e",
+  "tests": "not run",
+  "scope": "only tab name containment, status/active-card/disclosure unrelated",
+  "proofHashes": {
+    "level-tab-containment.patch": "5f0cb1dc20280e3a92be8af71fbf4b52613777012115151eeb755bb1c5ee82fa",
+    "run-level-tab-containment.py": "54b909486b1a10906ca4ebee58824dc678e7c25066cf485a2503877d905483f5",
+    "compare-level-tab-containment.py": "f74797956f888848cf7a2dd8abd985352e8831118fe2d1de84c33d63708f3a65"
+  }
+}
