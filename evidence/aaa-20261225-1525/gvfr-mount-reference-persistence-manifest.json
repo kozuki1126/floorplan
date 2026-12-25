@@ -1,0 +1,72 @@
+{
+  "scope": "Native-v4 optional project metadata only; actual app UI/history/3D/install/airflow not integrated or certified. Existing normal output logic unchanged.",
+  "base": "MIHL10 integration current",
+  "changes": {
+    "src/types.ts": {
+      "bytes": 26904,
+      "sha256": "2d885e8366ef8731a44c9c8a0e81207e010abc13fc8bb46f46ac5c45deda30bd",
+      "gitBlobSha": "62347ae712b695a5e16c7ee3363721b41633baf0"
+    },
+    "src/lib/storage.ts": {
+      "bytes": 52437,
+      "sha256": "744145ac04ab0061b71358629b2a5c8b1132d9b0be028d4e19054ab6c57c7cd3",
+      "gitBlobSha": "c2ce1ccf6c8021b8b85faf66e6d88d87a554d7ea"
+    },
+    "src/lib/gvfrMountReferenceV1.ts": {
+      "bytes": 15262,
+      "sha256": "dcc26017e131c78e0de5b24974291a99b9b538f7460fa50b98d9dfeec06b09a8",
+      "gitBlobSha": "8c05bc1ce68c8575ca60c45eb77a52ace48993b8"
+    },
+    "src/lib/gvfrMountReferenceV1.test.ts": {
+      "bytes": 12480,
+      "sha256": "c5a67fa645db237cfdd645f7c25696751e3b54fac1c2bbdd0f6fbed8b6b3baef",
+      "gitBlobSha": "8b473a865b94fc554f47c62b6dbab4ba5c524ed2"
+    },
+    "src/lib/ventilationMountReferencesV1.ts": {
+      "bytes": 2348,
+      "sha256": "a67e1805cfcfb1ea791e581403756974a8ae47f637601eb7bb7f28465f930f95",
+      "gitBlobSha": "10ce6c5b54a6ff5443a6a5f31db44b87f2a0ecf5"
+    },
+    "src/lib/ventilationMountReferencesV1.test.ts": {
+      "bytes": 13092,
+      "sha256": "b30d660ebb09741f9780a8bf7bb6264e07d905914bcd82e2bb1d959486483156",
+      "gitBlobSha": "81616be438166b38aa3d3c91657495cd042471f5"
+    }
+  },
+  "fullPatch": {
+    "bytes": 49512,
+    "sha256": "13d595df13de130be78997a2dc448d4a421a1747443af37f96047341e384544b",
+    "gitBlobSha": "ac0499a9525afb5639556d21eb4bd2d6599ab174"
+  },
+  "persistenceAfterMaPatch": {
+    "bytes": 21908,
+    "sha256": "a0c99078f465e006c863f36b436240859cd4b16423fb0d909bb7295cf2de1fa3",
+    "gitBlobSha": "2d52e25f15e601c91d0c80885e4d51de433bc2ed"
+  },
+  "target": {
+    "files": 4,
+    "testsPassed": 73,
+    "testsFailed": 0,
+    "workers": 1,
+    "nice": 12,
+    "log": {
+      "bytes": 262,
+      "sha256": "a034340b053c78fbc64ff0081fbc962cd7fceaa45b7810779153b12a9c719dad",
+      "gitBlobSha": "7b4990e48e5827f8a69d8b017980631c9826ebb5"
+    }
+  },
+  "normalOutputCheck": "Exact same-revision direct SVG, DXF, fixture CSV, zone CSV and specification audit CSV bytes; analysis and equipment schedule equal. No browser, native GLB/PDF/production build executed.",
+  "preserved": "Old HR/MIHL fixtures, tenant context/utility, tenant frontage layouts, planning origin and geometry; absent vs explicit empty distinction; semantic stale/foreign/unknown preserved HOLD.",
+  "manufacturerPrice": "unconfirmed",
+  "nativeAdmission": false,
+  "tsc": {
+    "exit": 0,
+    "scope": "app --noEmit",
+    "nice": 12,
+    "log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    }
+  }
+}
