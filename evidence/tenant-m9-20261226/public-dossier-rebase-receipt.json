@@ -1,0 +1,80 @@
+{
+  "scope": "isolated exact static rebase only, no tests/build/browser/ref",
+  "base": "/workspace/scratch/ccdb7c42ce26/mbco4e-assembly-planning-disposable-hr-v1",
+  "previousM9": "/workspace/scratch/ccdb7c42ce26/hr-reference-adopted-m9-pair-app-static-current",
+  "candidate": "/workspace/scratch/ccdb7c42ce26/mbco-dossier-adopted-m9-pair-app-current",
+  "baseSrcCount": 879,
+  "postSrcCount": 885,
+  "unchangedBaseSrc": 877,
+  "modifiedSourcePaths": 2,
+  "newSourcePaths": 6,
+  "m9Changes": {
+    "src/components/TenantDepthConceptControls.tsx": {
+      "beforeSha256": "8517325a319d75be17aedc129760cbd49ab5aafda9291e46970298a6c74dc5d1",
+      "afterSha256": "709787bbb58aa7898a1e39f769cbb74c074e7f9f4f452414e243e71364f5f88e",
+      "gitBlob": "5cd89aeb8924cba38188e0eefdc12d71455b69a7",
+      "bytes": 14444
+    },
+    "src/components/TenantDepthFixtureRosterControls.test.tsx": {
+      "beforeSha256": null,
+      "afterSha256": "c7fa0fa28fbced74eba992a18a1f699fc96079a96b4cadb8b314d196b8cea4ce",
+      "gitBlob": "56192d0701d51038e0527375103ded0c6112f284",
+      "bytes": 2594
+    },
+    "src/components/ThreePreview.tsx": {
+      "beforeSha256": "750b9caa6d84b7fb43c064ca45682345aae7ce11fb6ee622e93b99e6b11decac",
+      "afterSha256": "0e652c60306d7ac97485529cb88e0fe0838cff5c152101aae80604a2d27a6e9e",
+      "gitBlob": "9bf30439dac45a4d9fe0fe977940f22dd2807f06",
+      "bytes": 1404287
+    },
+    "src/lib/tenantDepthFixtureRosterAdmission.test.ts": {
+      "beforeSha256": null,
+      "afterSha256": "2272eb7f3f1b5e415e48e4a5fd5c2dd6372f6a826f70f67aa3edd030997ea130",
+      "gitBlob": "ed432bbe3f840984bed39e4bd22b5b1ab54d4ad2",
+      "bytes": 11587
+    },
+    "src/lib/tenantDepthFixtureRosterAdmission.ts": {
+      "beforeSha256": null,
+      "afterSha256": "7a843c40a5e3e77aead6c7dbe42672ccdefa43295676b4befd2128277115150a",
+      "gitBlob": "803945290813350ad2be32d07ab279d948237edb",
+      "bytes": 9508
+    },
+    "src/lib/tenantDepthFixtureRosterScene.test.ts": {
+      "beforeSha256": null,
+      "afterSha256": "b492d2b38c6482941ffffd29c23300126cafb60cd9acd6ae7eed236841e4a481",
+      "gitBlob": "94779572f5d5674771c7f0eb17a5ccc0750044a8",
+      "bytes": 13001
+    },
+    "src/lib/tenantDepthFixtureRosterScene.ts": {
+      "beforeSha256": null,
+      "afterSha256": "7e889b64c7f4f74375709f6a5aebb639910a7fc91697bcfee00abac22f0c1e9e",
+      "gitBlob": "bb54d55e19f55bb5a01d0263ea307b227646651d",
+      "bytes": 14191
+    },
+    "src/lib/useTenantFixtureRosterPreparation.ts": {
+      "beforeSha256": null,
+      "afterSha256": "90b5484ce433e88033e3f5954fcc16cc422b55948856638e3a7666733ea1434b",
+      "gitBlob": "77bb7b0e1dfc55d7ac5659252fbddd2d64039216",
+      "bytes": 4171
+    }
+  },
+  "dossierPathsExact": {
+    "src/components/Mbco4eAssemblyPlanningReadout.test.tsx": "5cecdc2be21835426990bdeea9933b339466c87ee918695b86ad12719551fdf0",
+    "src/components/Mbco4ePlanningDossier.tsx": "bb930e09bf774030ac2e4289badbcd20eed99522d7b5680daf8ca7e9006a3593",
+    "src/components/PlanningReservationReference.tsx": "70a28ec6912be47f3eeab3a70a52743dbd81f29186a1a26d732d5a483d7c9a23",
+    "src/lib/mbco4eAssemblyPlanningReadout.ts": "f6cb6c4acd36137beb0bf6eb0c68ed7e83dab84e09805d37a62251c39adbb7fd",
+    "src/lib/mbco4ePlanningReference.ts": "b72dc4b7ced2236adf350b014ff70ea9565b665dcfb1f7a13989e09b28f2d255"
+  },
+  "round14LinkExact": "/workspace/scratch/ccdb7c42ce26/tenant-print-scale-metrics-current/evidence/round14",
+  "runner": {
+    "path": "run_m9_public_actual.py",
+    "sha256": "ed6619d3de669ac1998e9980e74d583465dea9fa44ccbbd8efe72c0527e9cbae",
+    "gitBlob": "5077f40c812ece546440329a2b73c840ab2b7eaf"
+  },
+  "sourceFixturePins": {
+    "m9-A.json": "a36450b7c03e32c498bd964fbfb992acb7a532252f333e4963a041af01ed7c5c",
+    "m9-B.json": "d5671e18f6cbd2db9532a174624f0278ca2f6593311028821ceca16cf50c8152",
+    "m9-C.json": "0c48b61e9750d7282fdf8adda5dd4ca00bd9319834ce7b09774153a2a7b6ed4a",
+    "m9-D.json": "c0b8e17a1df7510ba89938c838860487d941ae9b9bd7aaa2d05a98f7b8125434"
+  }
+}
