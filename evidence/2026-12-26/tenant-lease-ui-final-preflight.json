@@ -1,0 +1,80 @@
+{
+  "scope": "UI6 candidate against exact adopted Corner executable source. No runtime unrelated changes. Root has newer independent documentation-only backlog (not yet synchronized); compare/sync before final full per root. Mobile runner initial oracle HOLD preserved; actual v3 pending. Final full not started.",
+  "baseCount": 895,
+  "candidateCount": 899,
+  "unchanged": 893,
+  "modified": 2,
+  "added": 4,
+  "deleted": 0,
+  "diff": {
+    "src/App.tsx": {
+      "baseSHA": "f5d3f9f97d1bec760eb90200a4ef62525c51810177e86571f9df89336420d051",
+      "candidateSHA": "c502ff22a5c8abf69c27de90141d13c0b6d188743cdcd52fbc289cae113fd429",
+      "candidateGit": "e70c89bf553bb5c13a5db875926eca9252ea02bb"
+    },
+    "src/components/TenantContextReference.tsx": {
+      "baseSHA": "3373ce7fbe8402491cead89b1a85fded8237c49306bff87ec6bef88fe42478be",
+      "candidateSHA": "8035174ef87b40d5dfcd4b9a35073253c071e99b3e265bc74c0876a4bebb6327",
+      "candidateGit": "0d7b6155c988ec6ea01d824896afa5575297243d"
+    },
+    "src/components/TenantLeaseReferenceDownload.test.tsx": {
+      "baseSHA": null,
+      "candidateSHA": "01b6b2cd991cab0a2579f02dae3b76af14a18591d06395dc372139a369530854",
+      "candidateGit": "7f22883d3477dd544687d421359a10a418f7023f"
+    },
+    "src/components/TenantLeaseReferenceDownload.tsx": {
+      "baseSHA": null,
+      "candidateSHA": "61d40ef4067c335692308e420604daa72e83db693f247edd17253e4be8b359b6",
+      "candidateGit": "2005699baf7f62ff2c27e3e4ad6654e01d4687a4"
+    },
+    "src/lib/tenantLeaseReferenceSvg.test.ts": {
+      "baseSHA": null,
+      "candidateSHA": "8cc19f436b79ca8fb57a9222c2620bd737f8bbe6a11f856c840d637b6ca4a9c9",
+      "candidateGit": "7c32d5a52c33266685b5b48c0a2773d2b87e4538"
+    },
+    "src/lib/tenantLeaseReferenceSvg.ts": {
+      "baseSHA": null,
+      "candidateSHA": "6dc5af936f99defab9e14abee28770d4ef2d41301ad3f7b01a710df166a3d31f",
+      "candidateGit": "4a79535259a428501978acfa840f1fe7e7c23720"
+    }
+  },
+  "distSHA": "d29f5c4f76fe844679409d7417d21be1396ee898f84664c861a36c280a12e23a",
+  "rootBacklog": {
+    "oldCandidateGit": "364b2b96727fac0edd57d3e2f2b751dcc4e1969e",
+    "oldCandidateSHA": "7c07609c526ecdef4199eb78d967d1efb56a949e3a836b208ddb26f6b03a730c",
+    "newRootGit": "a0d43952932f2282bdd708d40908f1fdbaa23193",
+    "newRootSHA": "11da50367367036ee5e1bd57ed8c59b78a0b3b7c6bfe8946b60d713f747f47a9",
+    "assetLedgerGitSame": true,
+    "independentPhysicalFiles": true
+  },
+  "target": {
+    "files": 6,
+    "tests": 75,
+    "tscExit": 0,
+    "logSha": "48542ae26c6caeb5268657965036c6dd73b8af3260f4701555d1b0242cbbd28c",
+    "buildLogSha": "d1e9207d9ecefaf0c6d62367d6c6b267aaf476e04e1965d3a47c0c5e692bb59b"
+  },
+  "actual": {
+    "actual-desktop-A0": {
+      "sha": "a570c82334724f6dcf1711e1d1698ab2d9dd9d7917deda1e06c0b68cb1fe9606",
+      "git": "bf88ead95ffa6a2d6178409aa02beef9f22c1c53",
+      "pass": true,
+      "checks": 46,
+      "build": "f026069c07429fa624976cf03e213120cac8cc7689ce09e16c73767998011c61"
+    },
+    "actual-desktop-B": {
+      "sha": "3e5b406b580b3711866c8867cdf50f0fe35ad7ed18ffd2fe3cc6799c530f9ac7",
+      "git": "aa988d256411fdf63657b172375ad03cd7a12bae",
+      "pass": true,
+      "checks": 94,
+      "build": "d29f5c4f76fe844679409d7417d21be1396ee898f84664c861a36c280a12e23a"
+    },
+    "actual-mobile-A0": {
+      "sha": "6473fd729e3c95b517f03429f24961dbbab65d6071be934aefc524e05878604a",
+      "git": "3296f8178261dc82c4681e94e4b5df0304400363",
+      "pass": false,
+      "checks": 0,
+      "build": "f026069c07429fa624976cf03e213120cac8cc7689ce09e16c73767998011c61"
+    }
+  }
+}
