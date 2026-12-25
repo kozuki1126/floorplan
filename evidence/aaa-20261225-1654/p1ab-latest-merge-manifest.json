@@ -1,0 +1,316 @@
+{
+  "base": "/workspace/scratch/ccdb7c42ce26/floorplan-m25-mihl-cjk-gvfr-compact-current",
+  "new": "/workspace/scratch/ccdb7c42ce26/floorplan-tenant-context-authoring-and-audit-ui-escape-v2-candidate",
+  "target": "/workspace/scratch/ccdb7c42ce26/floorplan-m25-mihl-cjk-gvfr-compact-mrs-footer-authoring-v2-p2b-current",
+  "rows": [
+    {
+      "path": "src/App.tsx",
+      "base": "7977a4cdfb145fde27b3221130cef03bf5daf657fb6c872f4bb354caef1ac8e0",
+      "new": "4861161fd07fed6895ce9a426003bcc59067daee93c0f1efd2d26ab305a1bfbe",
+      "target": "a05cb4d64853abe76298a56742e042277c82659715cfbf3adf9b2691dbc39bad",
+      "result": "b26665c6efeff48cb0d496547df6d6b37d44cc4e57a81ce330393cc1fc7d86e1",
+      "action": "merge"
+    },
+    {
+      "path": "src/components/TenantConstraintAuditPanel.css",
+      "base": null,
+      "new": "c513651a67db29a5f88d72b38fba653d548d555d741dc8e0a30169f357ddcf74",
+      "target": null,
+      "result": "c513651a67db29a5f88d72b38fba653d548d555d741dc8e0a30169f357ddcf74",
+      "action": "copy"
+    },
+    {
+      "path": "src/components/TenantConstraintAuditPanel.test.tsx",
+      "base": null,
+      "new": "4d32dfe9b4fe118a23c102db2c80d1dd6dc099c1e383521b74f8cbb2a8bf973d",
+      "target": null,
+      "result": "4d32dfe9b4fe118a23c102db2c80d1dd6dc099c1e383521b74f8cbb2a8bf973d",
+      "action": "copy"
+    },
+    {
+      "path": "src/components/TenantConstraintAuditPanel.tsx",
+      "base": null,
+      "new": "207001a6b1f462707cb912b709234a89da6124e90166c109a24586785fcf3c6c",
+      "target": null,
+      "result": "207001a6b1f462707cb912b709234a89da6124e90166c109a24586785fcf3c6c",
+      "action": "copy"
+    },
+    {
+      "path": "src/components/TenantContextAuthoring.css",
+      "base": null,
+      "new": "c1a89c417d91771a3afe4a5949486652e9f6931eab98c9f2a866d97597593f02",
+      "target": null,
+      "result": "c1a89c417d91771a3afe4a5949486652e9f6931eab98c9f2a866d97597593f02",
+      "action": "copy"
+    },
+    {
+      "path": "src/components/TenantContextAuthoring.test.tsx",
+      "base": null,
+      "new": "bbba32b9b54107415ce2b316ce5b867b304ccc1c2c454213078def3ada0ccf7c",
+      "target": null,
+      "result": "bbba32b9b54107415ce2b316ce5b867b304ccc1c2c454213078def3ada0ccf7c",
+      "action": "copy"
+    },
+    {
+      "path": "src/components/TenantContextAuthoring.tsx",
+      "base": null,
+      "new": "045452a2b1540dae7129f65f08dad97e11f83a5877f76c26a5509fb18ac0bd93",
+      "target": null,
+      "result": "045452a2b1540dae7129f65f08dad97e11f83a5877f76c26a5509fb18ac0bd93",
+      "action": "copy"
+    },
+    {
+      "path": "src/lib/tenantConstraintAuditV1.test.ts",
+      "base": null,
+      "new": "b9759f1661685c3594a6a79d02d52b81e43ba639b24d1f9d03345da124dbe918",
+      "target": null,
+      "result": "b9759f1661685c3594a6a79d02d52b81e43ba639b24d1f9d03345da124dbe918",
+      "action": "copy"
+    },
+    {
+      "path": "src/lib/tenantConstraintAuditV1.ts",
+      "base": null,
+      "new": "d85b3947a2d3f954a367cbfcf8099ae385575ad66df2dfba443ef1e5c0ccf2a8",
+      "target": null,
+      "result": "d85b3947a2d3f954a367cbfcf8099ae385575ad66df2dfba443ef1e5c0ccf2a8",
+      "action": "copy"
+    },
+    {
+      "path": "src/lib/tenantContextAuthoringV1.test.ts",
+      "base": null,
+      "new": "5d5bb08b662f37afdfa9bf82dff3a85b13d7eba0912592389282ec0fd9f60d32",
+      "target": null,
+      "result": "5d5bb08b662f37afdfa9bf82dff3a85b13d7eba0912592389282ec0fd9f60d32",
+      "action": "copy"
+    },
+    {
+      "path": "src/lib/tenantContextAuthoringV1.ts",
+      "base": null,
+      "new": "b005aca1974749f8c7bf51fc5cafd1ca48c6b0b3bd407af2352e68aa3daad7c9",
+      "target": null,
+      "result": "b005aca1974749f8c7bf51fc5cafd1ca48c6b0b3bd407af2352e68aa3daad7c9",
+      "action": "copy"
+    }
+  ],
+  "preserve": [
+    {
+      "path": "assets/samples/convenience-mrs060-closed-freezer-trial.json",
+      "base": null,
+      "target": "be1d94e3789073aa79e39459c2af8a7a4143e8653d75b4ffa9cea961297eca44"
+    },
+    {
+      "path": "src/assets/builtin/galilei-mrs060fwsr2-15-closed-rear7435-reference-v0.1.0-far.glb",
+      "base": null,
+      "target": "e4ca8ec2a9006fc8625aad0b9e3cfc9cab1f0554c76ffb1045f42b057083b49d"
+    },
+    {
+      "path": "src/assets/builtin/galilei-mrs060fwsr2-15-closed-rear7435-reference-v0.1.0-near.glb",
+      "base": null,
+      "target": "c2494bf24e7d745aeb8c8f8ee2dc00d6f93c964263335c87efbb760f443703ff"
+    },
+    {
+      "path": "src/components/Editor2D.test.tsx",
+      "base": "0cc969b9ec92e6eba85b0fb8278270b79cfec54884206ebe3e79913032f09fa9",
+      "target": "acb560a74315d8c20824dc018364700a260ea8541e1c6357329ceb7203ff1ad5"
+    },
+    {
+      "path": "src/components/Editor2D.tsx",
+      "base": "7f3b1845866d3f202ca24aa0fe4049271e6d782d9b824306da691b86ecdab8c1",
+      "target": "d055509f88131b437ec99efbbe144249b60db2d5f1b54cbbf8489fab803356c5"
+    },
+    {
+      "path": "src/components/TenantFrontageElevationDownload.css",
+      "base": null,
+      "target": "c24cca497717c9681bc819679bc6d52e7dbac9723a27b15c59ad92a9625a1ac5"
+    },
+    {
+      "path": "src/components/TenantFrontageElevationDownload.test.tsx",
+      "base": null,
+      "target": "e2142ec6f9e8af9b0d8592b1d7ae225cb193b2e508289b73f93689f31dc1edd1"
+    },
+    {
+      "path": "src/components/TenantFrontageElevationDownload.tsx",
+      "base": null,
+      "target": "9a0fd89c0ba655517d0fbc8bdb8032c751735bf529c014a425bd4fe90900b548"
+    },
+    {
+      "path": "src/components/TenantFrontageReference.tsx",
+      "base": "aa56615736be34ac83b05cf922695d607449e2d74a50455421dd698fe132a810",
+      "target": "07b4a4c4393657f6ab23088c6751c364b4aa7771837eab32ef387d7695e8f241"
+    },
+    {
+      "path": "src/components/ThreePreview.tsx",
+      "base": "98f3b8b174da1251e18eb1464aca659c45000a34ba5e79ca403206a1f484ad53",
+      "target": "1609d0d14d8641e4dcb32f18103f44915596fddaf568d1278a4aba3dcbf86a34"
+    },
+    {
+      "path": "src/components/VentilationMountAuthoring.css",
+      "base": null,
+      "target": "31a1d56a13f6da7ad08fd5df1d38fb86b331192cc1dde652e8e4f5ac3d1320e2"
+    },
+    {
+      "path": "src/components/VentilationMountAuthoring.test.tsx",
+      "base": null,
+      "target": "cf3f378ea69a4166bbe5073a9cb34eda1879448313674fac769696a579ac663a"
+    },
+    {
+      "path": "src/components/VentilationMountAuthoring.tsx",
+      "base": null,
+      "target": "fee01fa0ef0f7cd5fc2175e403056b0c50cdc08ac205d06d6b6c03b2f85c7f19"
+    },
+    {
+      "path": "src/components/mrs060NativeReference.test.ts",
+      "base": null,
+      "target": "efa8ae4c452f494c4d3fa3add1519641f5c564d8174bc2323334d4335d50b877"
+    },
+    {
+      "path": "src/data/fixtureAssets.ts",
+      "base": "111fd4c986a4880ab4eaf77561be5686ae375637a1d05c42db4e8b8a3a15c7e6",
+      "target": "57149ebdd58898f69e4e88d82e293984db11b99d723c368e882781b9830535b8"
+    },
+    {
+      "path": "src/lib/builtinAssets.ts",
+      "base": "059a7def33371f3e594801563f1213fdf13755f54366d53df7d15072d8984a4d",
+      "target": "7140da3158a97f1ae40b143c7811ac62ccbca7085b4e8cec91d7e5b4f5e9077f"
+    },
+    {
+      "path": "src/lib/businessSampleLibrary.test.ts",
+      "base": "798e354d8bdbca2054b5d084c29db98093dd1660a1e120261dba41bd4573f413",
+      "target": "fa15da9a50d00ddd48a76a56467026d1b68d9b68d9252c3b73dbd4c3573f2213"
+    },
+    {
+      "path": "src/lib/businessSampleLibrary.ts",
+      "base": "1764fd03d835663b0a35313dcef85fc2b4dcc2005c2ec04915ad0256fcb885de",
+      "target": "c5196d9db525b9d561f83658efc1b026b864270b3859e50c01d4de31b70c0260"
+    },
+    {
+      "path": "src/lib/exporters.ts",
+      "base": "1ec7369bf15e820a9c27bd209f5507ff7190536f618892dab0745a28ad85fba6",
+      "target": "3f07df820f36a0e591d4e6e199f10860be854bc28ff22ae1d0c7d389784638e7"
+    },
+    {
+      "path": "src/lib/fixtureAutoPlacement.ts",
+      "base": "f83f22d49cd051c82b2e2c3d5910927276c1d4b51040587abafe117d0df7b2e8",
+      "target": "301a11c42017b1f4ae9a797b65ae3b29daba273988f1740add98c04fdd875b6a"
+    },
+    {
+      "path": "src/lib/fixtureDrawingDxf.ts",
+      "base": "c63db9eec7d900fb3a9dca2286c0f9571bec5d228f5b2753e860393bb620e7ad",
+      "target": "fd1690f28306c760e4d5088b7f4f45a922c8c98c909390a24446d9ddd23dd643"
+    },
+    {
+      "path": "src/lib/fixtureDrawingExport.ts",
+      "base": "f18f5371fc4c2525459157c92c66c7c821fa75877b0f7726d2b571b6a91e5158",
+      "target": "d3f5cad2836eac94a43beb2459378195b94155974754b79e8a72e2637f2a620c"
+    },
+    {
+      "path": "src/lib/fixtureDrawingSvg.ts",
+      "base": "2b5405e94c188440f0759c0a9085d9532e02c515734f0adf9362237e60c43af0",
+      "target": "65a140fe5e557159ed10b02178f3e56214135b11c1f4b099a15e21890983395b"
+    },
+    {
+      "path": "src/lib/fixtureModelStatus.ts",
+      "base": "1c2c7a21351940b1a4571fbf0bec016a54e3b0b5f123f2f59067b08b1bfbd1a5",
+      "target": "63bf2c7bcdd9abd52d7365a38ff609559243293a25c93d3b42d45bb8ee59cada"
+    },
+    {
+      "path": "src/lib/fixturePlacement.ts",
+      "base": "9936f5f4d48de1bdbcae971db128f7daee464bdbab1d9b21b8cd8e8b746cd4b5",
+      "target": "8b8da276720157de7b64fbaaa0d2d354e4f824b78088aaef6708030da6a22003"
+    },
+    {
+      "path": "src/lib/manufacturerReferenceBudget.test.tsx",
+      "base": "8716e34fa43442e14008a828270374ed6f68de38bd78378928779ec59f14b1c7",
+      "target": "bf0e077ba824c7675b0241d2fc641ca633de9f36a2667f1a551e84dd76a01761"
+    },
+    {
+      "path": "src/lib/manufacturerReferenceBudget.ts",
+      "base": "75c3fe54832c937ffb68c513abd2e1f7dfd37cc1d72b23a29b1ba28e550b1f2b",
+      "target": "c5271ec8e8cea20954af5f98bd0805fe370dbb20c7c8faf212514b3e15098f2b"
+    },
+    {
+      "path": "src/lib/mrs060Core.test.ts",
+      "base": null,
+      "target": "c0542edfaed76cc777d9120029b2697e2af51082fc38bc2dcbe870cae48f2410"
+    },
+    {
+      "path": "src/lib/mrs060DrawingReference.test.ts",
+      "base": null,
+      "target": "df7504a3bdfcbb478fd51b8c20d9c2b64179c67461d1051d618802ae4c3a1003"
+    },
+    {
+      "path": "src/lib/mrs060DrawingReference.ts",
+      "base": null,
+      "target": "e7da6a59826c33f953072d2bc03d9f93bea490ccf797ee9072c0da063d642936"
+    },
+    {
+      "path": "src/lib/planSvg.test.ts",
+      "base": "5511e629ecd5b44c91eb176e88f84d5066b3311bba2e91f5c2dc028a69a615f4",
+      "target": "d494b5a49c7a4ebf7b15d165471e59a9ccbc6b8bf046817b09ed291138468595"
+    },
+    {
+      "path": "src/lib/planSvg.ts",
+      "base": "a04c214d1e88558d8682eee25b9a5014489565d47f3eee5e9c743bacdc8fc0dd",
+      "target": "698917663de1e0e270522dc707b1c22cc149667bdbada65fcdbd9fefd6cb2232"
+    },
+    {
+      "path": "src/lib/storage.ts",
+      "base": "744145ac04ab0061b71358629b2a5c8b1132d9b0be028d4e19054ab6c57c7cd3",
+      "target": "327bd277527cfaa558b9b98108949e4c7853f5ae668d9edfcccd4d82b3779f11"
+    },
+    {
+      "path": "src/lib/tenantFrontageElevationDownload.ts",
+      "base": null,
+      "target": "7ac30163ebfd2cf6a600c662ff6878896278f5067acd24a5cc9ff30465dfa6f6"
+    },
+    {
+      "path": "src/lib/tenantFrontageElevationSvg.test.ts",
+      "base": null,
+      "target": "314921054f1103c70a4d6f88cfa4489f3137f30d48555e3915ce9b75a24cdc55"
+    },
+    {
+      "path": "src/lib/tenantFrontageElevationSvg.ts",
+      "base": null,
+      "target": "67657a1d1745bbb4a22900833221c0fc0dbd4f24bc0c3710b9046a08b94a524c"
+    },
+    {
+      "path": "src/lib/ventilationMountAuthoringHistory.test.ts",
+      "base": null,
+      "target": "19dce6122daa94bed3da78a0bd72b7f6b14ad21a79bfc3566db4b4a1ab0e1013"
+    },
+    {
+      "path": "src/lib/ventilationMountAuthoringV1.test.ts",
+      "base": null,
+      "target": "20fb45b976fce91e88d368f1c03a27c4d61a1b0d5839f26a557d3e66d2026e1f"
+    },
+    {
+      "path": "src/lib/ventilationMountAuthoringV1.ts",
+      "base": null,
+      "target": "b44007ab698e214aee7ecc22aff9fbd690ea6ab8f8ee4fbb239456dc39ea7b21"
+    },
+    {
+      "path": "src/lib/verifiedImportRegistry.ts",
+      "base": "99d049ee6c297458df5b0c69eef1012cfcebc5bd7fc8275cd57062faa35f1916",
+      "target": "30810b4fa9ed7b0891b69ef34ba62072a06c47788cba3471d85bbbc18772f21f"
+    },
+    {
+      "path": "src/lib/verifiedImportScale.ts",
+      "base": "f46ddf9e51488329fe7491accbc38d0e26e429e8fab22c298146134b5058ae67",
+      "target": "f6cef2ca26aa7450d7ef770cdd1f868a03e25d63414a6a3f97309ce6e7573ee8"
+    },
+    {
+      "path": "src/types.ts",
+      "base": "2d885e8366ef8731a44c9c8a0e81207e010abc13fc8bb46f46ac5c45deda30bd",
+      "target": "700f034248d67d76a5048e10fdb3f35f26a704ba3ea80569528631b1d187baab"
+    }
+  ],
+  "merge": {
+    "conflicts_resolved": 3,
+    "sha256": "b26665c6efeff48cb0d496547df6d6b37d44cc4e57a81ce330393cc1fc7d86e1",
+    "bytes": 212287,
+    "apply_check": 0,
+    "stderr": "",
+    "patch_sha256": "9f6fb720302fedf1c20d322f26bd9a98cdd53ba811ff281892da3bd45f9a5f8e"
+  },
+  "scope": "P1ab escape-v2 source-only after actual mobile P1a/P1b PASS. 11 paths: App plus 10 new pure/UI/test files. 42 target-only changed paths unchanged incl MRS assets, P2b, GVFR, footer. Three conflicts resolved by exact unions of two dialog selectors and two save callbacks. No shared writes, no build."
+}
