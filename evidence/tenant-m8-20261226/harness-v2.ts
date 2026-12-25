@@ -1,0 +1,64 @@
+/** Disposable independent M8 authored fixture proof; not the app nor normal readiness. */
+import * as THREE from 'three';
+import {deriveTenantFrontageGeometry} from './src/lib/tenantFrontageGeometry';
+import {buildTenantDepthConceptScene} from './src/lib/tenantDepthConceptScene';
+import {prepareTenantDepthFixtureScene} from './src/lib/tenantDepthFixtureScene';
+import type {TenantDepthFixtureSource} from './src/lib/tenantDepthFixtureAdmission';
+import type {TenantDepthConceptSelection} from './src/lib/tenantDepthConceptAdmission';
+import type {TenantConceptSceneCandidate} from './src/lib/tenantConceptThreeScene';
+import {candidateProgramPreparationAudit,candidateProgramStabilizationDecision,CANDIDATE_PROGRAM_STABILIZATION_MAX_FRAMES as MAX_FRAMES,CANDIDATE_PROGRAM_STABILIZATION_BUDGET_MS as BUDGET,compileExactCandidateScene,renderCandidateRollbackFrame} from './src/components/ThreePreview';
+const width=960,height=540,canvas=document.querySelector<HTMLCanvasElement>('#proof-canvas')!,notice=document.querySelector<HTMLElement>('#notice')!,button=document.querySelector<HTMLButtonElement>('#rollback')!;
+const output=window as typeof window&{__m8Proof?:unknown;__m8Pixels?:Record<string,string>};
+const receipt:Record<string,unknown>={scope:'isolated single authored Far reference, not app readiness/actual optical/installation/hardware certification',pass:false,frames:[],policy:{maxFrames:MAX_FRAMES,budgetMs:BUDGET},threeRevision:THREE.REVISION};output.__m8Proof=receipt;output.__m8Pixels={};
+const state=(s:string)=>{canvas.dataset.proofState=s;notice.textContent=s==='PASS'?'登録什器1点・実Far参考描画。材質・施工未認証。':s==='ROLLED-BACK'?'什器なし内装奥行き参考へ復帰（通常アプリではない）':s==='HOLD'?'独立参考3D HOLD：'+String(receipt.failure):'独立M8実描画準備中';};
+function assert(v:unknown,label:string):asserts v{if(!v)throw Error(label);}
+const same=(a:readonly unknown[],b:readonly unknown[])=>a.length===b.length&&a.every((v,i)=>v===b[i]);
+const ids=(r:THREE.WebGLRenderer)=>r.info.programs?.map(p=>p.id).sort((a,b)=>a-b)??[];
+const raf=()=>new Promise<void>(r=>requestAnimationFrame(()=>r()));
+let renderer:THREE.WebGLRenderer|undefined,base:TenantConceptSceneCandidate|undefined,cand:TenantConceptSceneCandidate|undefined,closed=false;
+const generation=new AbortController();
+function payload(c:TenantConceptSceneCandidate){return c.root.children.map(m=>{assert(m instanceof THREE.Mesh&&!Array.isArray(m.material),'direct role proof');const g=m.geometry,mat=m.material;assert(mat instanceof THREE.MeshBasicMaterial||mat instanceof THREE.MeshStandardMaterial,'material-type-hold');return {role:String(m.userData.role),positions:Array.from(g.getAttribute('position').array),indices:Array.from(g.index!.array),matrixWorld:m.matrixWorld.toArray(),baseColor:mat.color.toArray()};});}
+async function main(){
+ const response=await fetch('/m8-proof-input.json');assert(response.ok,'input-fetch-hold');const bytes=await response.arrayBuffer();
+ const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))).map(n=>n.toString(16).padStart(2,'0')).join('');receipt.inputSha256=digest;assert(digest==='3246968ab5317d6ea188c9235cec3335a7b53dbb94659109d0660f310f981afc','input-pin-hold');
+ const doc=JSON.parse(new TextDecoder().decode(bytes))as {source:TenantDepthFixtureSource;selection:TenantDepthConceptSelection;fixtureId:string;edgeId:string},snapshot=JSON.stringify(doc);
+ const m=deriveTenantFrontageGeometry(doc.source.project.tenantContext,doc.source.levels,doc.source.project.tenantFrontageLayouts,[doc.edgeId]);assert(m.ok,'master-hold');
+ const aspect=width/height,A=buildTenantDepthConceptScene(doc.source,m.master,doc.selection,aspect);assert(A.ok,'M7-source-hold');base=A.candidate;
+ const current=()=>!closed&&snapshot===JSON.stringify(doc);
+ const p=await prepareTenantDepthFixtureScene({source:doc.source,master:m.master,selection:doc.selection,aspect,fixtureId:doc.fixtureId},current,generation.signal);assert(p.ok,p.ok?'':'M8-prepare-HOLD:'+p.reason);
+ const B=p.owned.take();assert(B,'M8-owned-transfer-hold');cand=B.candidate;receipt.fixture=B.fixture;receipt.lightingScope=B.lightingScope;
+ const a=base,b=cand;assert(a.expectedDraws===8&&a.expectedTriangles===48&&b.expectedDraws===12&&b.expectedTriangles===544&&b.textureCount===0,'exact-scene-budget-hold');
+ a.scene.updateMatrixWorld(true);b.scene.updateMatrixWorld(true);
+ const ap=payload(a),bp=payload(b);assert(JSON.stringify(ap)===JSON.stringify(bp.slice(0,8))&&same(Array.from(a.camera.matrixWorld.toArray()),Array.from(b.camera.matrixWorld.toArray()))&&same(Array.from(a.camera.projectionMatrix.toArray()),Array.from(b.camera.projectionMatrix.toArray())),'M7-source-or-camera-mutated');
+ receipt.baseSourceExact=true;receipt.camera={eye:a.camera.position.toArray(),projection:a.camera.projectionMatrix.toArray(),matrixWorld:a.camera.matrixWorld.toArray(),fov:a.camera.fov,aspect};receipt.sourceExact=snapshot===JSON.stringify(doc);receipt.allocated={A:{draws:8,triangles:48,roles:a.expectedRoleIds},B:{draws:12,triangles:544,roles:b.expectedRoleIds}};
+ renderer=new THREE.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true});const rr=renderer,gl=rr.getContext();rr.setPixelRatio(1);rr.setSize(width,height,false);rr.info.autoReset=true;rr.outputColorSpace=THREE.SRGBColorSpace;
+ assert(!gl.isContextLost()&&gl.getError()===gl.NO_ERROR&&rr.getRenderTarget()===null,'initial-gl');receipt.renderer={renderer:gl.getParameter(gl.RENDERER),version:gl.getParameter(gl.VERSION),width:canvas.width,height:canvas.height};
+ const stable=()=>current()&&!gl.isContextLost()&&canvas.width===width&&canvas.height===height&&rr.getRenderTarget()===null&&rr.info.autoReset;
+ const measure=()=>({draws:rr.info.render.calls,triangles:rr.info.render.triangles,lines:rr.info.render.lines,points:rr.info.render.points,programs:ids(rr),textures:rr.info.memory.textures,geometries:rr.info.memory.geometries,glError:gl.getError(),contextLost:gl.isContextLost()});
+ async function proof(name:string,x:TenantConceptSceneCandidate,baselineGeo:number,baselineTextures:number,baselinePrograms:number[]){
+  const hooks:string[]=[],restore:{mesh:THREE.Mesh;old:THREE.Object3D['onBeforeRender']}[]=[];let hookError=false;
+  const expectedRoles=x.expectedRoleIds;assert(expectedRoles&&expectedRoles.length===x.expectedDraws,'expected-role-inventory');
+  for(const mesh of x.root.children){assert(mesh instanceof THREE.Mesh,'direct-mesh');restore.push({mesh,old:mesh.onBeforeRender});mesh.onBeforeRender=(r,s,c,g,m)=>{if(r!==rr||s!==x.scene||c!==x.camera||g!==mesh.geometry||m!==mesh.material||hooks.length>=x.expectedDraws)hookError=true;else hooks.push(String(mesh.userData.role));};}
+  try{const begin=performance.now(),valid=()=>stable()&&performance.now()-begin<=BUDGET;await compileExactCandidateScene(rr,x.scene,x.camera,valid);assert(valid()&&gl.getError()===gl.NO_ERROR&&rr.info.memory.textures===baselineTextures,name+'-compile-hold');
+   let previous:number[]|undefined,stableFrames=0,start=performance.now();
+   for(let frame=1;frame<=MAX_FRAMES;frame++){await raf();assert(stable()&&performance.now()-start<=BUDGET&&gl.getError()===gl.NO_ERROR,name+'-pre-frame-hold');hooks.length=0;hookError=false;rr.render(x.scene,x.camera);
+    const got=measure(),elapsed=performance.now()-start,hookOk=!hookError&&same([...hooks].sort(),[...expectedRoles].sort())&&new Set(hooks).size===hooks.length;
+    const countOk=got.draws===x.expectedDraws&&got.triangles===x.expectedTriangles&&got.lines===0&&got.points===0&&got.textures===baselineTextures&&got.geometries===baselineGeo+x.expectedDraws;
+    (receipt.frames as unknown[]).push({name,frame,elapsed,hookRoles:[...hooks],hookOk,countOk,...got});
+    assert(countOk&&hookOk&&got.glError===gl.NO_ERROR&&!got.contextLost&&got.programs.length>0&&got.programs.length>=baselinePrograms.length&&got.programs.length-baselinePrograms.length<=x.materialCount&&elapsed<=BUDGET,name+'-actual-role/resource-hold');
+    if(!previous){previous=got.programs;continue;}const audit=candidateProgramPreparationAudit(previous.length,got.programs.length);assert(audit.delta!==0||same(previous,got.programs),name+'-identity-hold');
+    const decision=candidateProgramStabilizationDecision(audit,stableFrames,frame,elapsed);stableFrames=decision.nextStableFrames;assert(decision.action!=='fail',name+'-program-hold');if(audit.delta!==null&&audit.delta>0)previous=got.programs;if(decision.action==='pass')return got;
+   }throw Error(name+'-six-frame-hold');
+  }finally{for(const h of restore)h.mesh.onBeforeRender=h.old;}
+ }
+ const A0=await proof('A0-M7',a,0,0,[]);receipt.A0=A0;output.__m8Pixels!.A0=canvas.toDataURL('image/png');
+ const rollback=()=>{b.dispose();const draw=renderCandidateRollbackFrame(rr,a.scene,a.camera),A1=measure();output.__m8Pixels!.A1=canvas.toDataURL('image/png');receipt.A1={...A1,rollbackCounts:draw,pixelsExact:output.__m8Pixels!.A1===output.__m8Pixels!.A0};
+  const ok=A1.draws===A0.draws&&A1.triangles===A0.triangles&&A1.lines===A0.lines&&A1.points===A0.points&&A1.textures===A0.textures&&A1.geometries===A0.geometries&&same(A1.programs,A0.programs)&&A1.glError===gl.NO_ERROR&&!A1.contextLost&&output.__m8Pixels!.A1===output.__m8Pixels!.A0;receipt.rollbackExact=ok;return ok;
+ };
+ try{
+  const B0=await proof('B-M8',b,A0.geometries,A0.textures,A0.programs);receipt.B=B0;output.__m8Pixels!.B=canvas.toDataURL('image/png');assert(current()&&output.__m8Pixels!.B!==output.__m8Pixels!.A0,'source-or-visible-change-hold');receipt.result='PROVISIONAL_SUBMISSION_ONLY';state('PASS');button.disabled=false;
+  button.onclick=()=>{button.disabled=true;try{assert(rollback(),'rollback-hold');receipt.pass=true;receipt.result='PASS_SUBMISSION_ROLLBACK_ONLY';state('ROLLED-BACK');}catch(err){receipt.failure=String(err);state('HOLD');}};
+ }catch(err){receipt.failure=String(err);try{rollback();}catch(e){receipt.rollbackFailure=String(e);}state('HOLD');}
+ addEventListener('pagehide',()=>{closed=true;generation.abort();b.dispose();a.dispose();rr.dispose();},{once:true});
+}
+state('PREPARING');main().catch(err=>{receipt.failure=String(err);cand?.dispose();base?.dispose();renderer?.dispose();generation.abort();state('HOLD');});
