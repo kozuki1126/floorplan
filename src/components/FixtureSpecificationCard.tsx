@@ -1,17 +1,29 @@
 import type {Fixture, FixtureTypeDefinition} from '../types';
 import { fixtureSpecificationAudit } from '../lib/fixtureSpecificationAudit';
+import {mpr3Identity,mpr3Nominal} from '../lib/fixturePlacement';
 import { MANUFACTURER_REFERENCE_SCOPE_NOTE, MANUFACTURER_REFERENCE_STATUS_LABEL } from '../lib/manufacturerReferenceBudget';
 const axes={width:'幅',depth:'奥行',height:'高さ'};
 const prices={individual:'個別入力・見積未確認','registered-type':'型の参考単価・見積未確認','category-estimate':'種別概算・見積未確認',unpriced:'未見積',invalid:'価格要確認','ambiguous-type':'型価格要確認'};
 export function FixtureSpecificationCard({fixture,fixtureTypes,disabled,onUpdate}:{fixture:Fixture;fixtureTypes:readonly FixtureTypeDefinition[];disabled:boolean;onUpdate:(patch:Partial<Fixture>)=>void}){
  const a=fixtureSpecificationAudit(fixture,fixtureTypes);
  const manufacturerPrice=a.manufacturerReferencePrice,manufacturerReference=manufacturerPrice.reference;
+ const mpr3=mpr3Identity(fixture)&&a.sourceDimensionReference?.scope==='manufacturer-drawn-static-outer-reference'?a.sourceDimensionReference:null;
+ const signed=(v:number|null)=>v===null?'—':v>0?'+'+v:String(v);
+ const sourceDims=(v:readonly number[])=>v.join(' × ')+' mm';
  const status=a.dimensionStatus==='match'?'登録寸法一致（実機・施工未確認）':a.dimensionStatus==='changed'?'登録寸法との差あり・既製品原寸保証なし':a.dimensionStatus==='unknown'?'寸法資料要確認':'未登録・別設計参考';
  return <details className="business-specification-card model-reference-card" aria-label="製品寸法・調整・価格根拠">
   <summary>製品寸法・調整・価格根拠</summary>
   <strong>{status}</strong>
   <small>{a.referenceManufacturer&&a.referenceModel?`${a.referenceManufacturer} ${a.referenceModel}`:'比較元の登録資料なし'} / {a.referenceRole==='adjustment-reference'?'調整用比較資料':a.referenceRole==='registered-product'?'登録製品資料':'未登録'}</small>
   {a.dimensions.map(d=><div key={d.axis} className="business-spec-dimension"><span>{axes[d.axis]}：資料 {d.registeredMm??'—'} / 入力 {d.authoredMm??'—'} mm</span><small>差 {d.deltaMm===null?'—':d.deltaMm>0?'+'+d.deltaMm:d.deltaMm} mm</small></div>)}
+  {mpr3&&<div data-role="fixture-mpr3-source-dimension-comparison" className="business-spec-dimension" aria-label="MPR-3 呼称と公式図最外の比較">
+    <strong>呼称・公式図最外は別寸法</strong>
+    <div>メーカー呼称：{sourceDims(mpr3.manufacturerBodyMm)}</div>
+    <div>公式図最外 / 登録参考：{sourceDims(mpr3.modeledEnvelopeMm)}</div>
+    <small>登録−呼称：W {signed(mpr3.modeledEnvelopeMm[0]-mpr3.manufacturerBodyMm[0])} / D {signed(mpr3.modeledEnvelopeMm[1]-mpr3.manufacturerBodyMm[1])} / H {signed(mpr3.modeledEnvelopeMm[2]-mpr3.manufacturerBodyMm[2])} mm</small>
+    <small>入力−呼称：W {signed(mpr3.editedVsManufacturerBodyMm[0]??null)} / D {signed(mpr3.editedVsManufacturerBodyMm[1]??null)} / H {signed(mpr3.editedVsManufacturerBodyMm[2]??null)} mm</small>
+    <small>販売店別記 {sourceDims(mpr3.retailerAlternateMm)} は未確認・採用せず。{mpr3Nominal(fixture)?'固定参考条件一致。':'固定参考条件外。'}旋回占有・移動・荷重・支持・施工未認証。</small>
+  </div>}
   <small>{prices[a.priceBasis]} {a.enteredUnitPriceYen!==null?`¥${a.enteredUnitPriceYen.toLocaleString()}`:a.estimateUnitPriceYen!==null?`参考 ¥${a.estimateUnitPriceYen.toLocaleString()}`:'—'}</small>
   <div data-role="manufacturer-reference-price" aria-label="メーカー公表参考単価（入力価格と別枠）">
     <strong>{MANUFACTURER_REFERENCE_STATUS_LABEL[manufacturerPrice.status]}{manufacturerReference?` ¥${manufacturerReference.unitPriceExTaxYen.toLocaleString('ja-JP')}`:''}</strong>

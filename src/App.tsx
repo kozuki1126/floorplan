@@ -6,6 +6,9 @@ import {prepareVentilationAuthoringSave,type VentilationAuthoringState,type Vent
 import type {GvfrMountTarget,GvfrReferenceIssue} from './lib/gvfrMountReferenceV1';
 import {TenantFrontageAuthoring} from './components/TenantFrontageAuthoring';
 import {prepareTenantFrontageAuthoringSave,type FrontageAuthoringSession,type FrontageAuthoringState,type AuthoringIssue} from './lib/tenantFrontageAuthoring';
+import {TenantContextAuthoring} from './components/TenantContextAuthoring';
+import {TenantConstraintAuditPanel} from './components/TenantConstraintAuditPanel';
+import {prepareTenantContextAuthoringSave,type TenantContextAuthoringSession,type TenantContextAuthoringState,type TenantContextAuthoringIssue,type TenantContextAuthoringImpact} from './lib/tenantContextAuthoringV1';
 import { TenantContextPanel, type TenantContextDisplay } from './components/TenantContextReference';
 import { PlanningReservationPanel, type PlanningReservationDisplay } from './components/PlanningReservationReference';
 import { planningReferenceStatus } from './lib/planningReservationReference';
@@ -892,7 +895,7 @@ export default function App() {
     requestAnimationFrame(() => focusables()[0]?.focus({ preventScroll: true }));
     const containFocus = (event: KeyboardEvent) => {
       // The nested native modal owns Escape and Tab focus; leave the parent drawer open.
-      if ((event.key === 'Escape' || event.key === 'Tab') && document.querySelector('dialog.tenant-frontage-dialog[open],dialog.tenant-frontage-workbench[open],dialog.tenant-concept-dialog[open],dialog.ventilation-authoring-dialog[open]')) return;
+      if ((event.key === 'Escape' || event.key === 'Tab') && document.querySelector('dialog.tenant-frontage-dialog[open],dialog.tenant-frontage-workbench[open],dialog.tenant-concept-dialog[open],dialog.ventilation-authoring-dialog[open],dialog.tc-author-dialog[open]')) return;
       if (event.key === 'Escape') {
         // A nonempty catalog query clears first; an empty query still closes
         // the drawer. Do not steal an IME's native cancel/composition event.
@@ -1119,6 +1122,16 @@ export default function App() {
     if(!result.ok)return result;
     // One key-less history commit of reference metadata only. No opening/fixture/placement or generated architecture edit.
     return await commit({project:{...current.project,ventilationMountReferencesV1:result.references}})?{ok:true}:{ok:false,issue:'stale'};
+  },[commit]);
+
+  const saveTenantContextDraft=useCallback(async(session:TenantContextAuthoringSession,draft:NonNullable<StoreProject['tenantContext']>,acknowledgedImpact?:TenantContextAuthoringImpact):Promise<{ok:true}|{ok:false;issue:TenantContextAuthoringIssue;impact?:TenantContextAuthoringImpact}>=>{
+    const current=presentRef.current,live=frontageAuthoringLiveRef.current;
+    const freshState:TenantContextAuthoringState={projectId:current.project.id,context:current.project.tenantContext,levels:current.levels,activeLevelId:activeLevelIdRef.current,
+      layouts:current.project.tenantFrontageLayouts,readOnly:interactionModeRef.current==='viewing'||live.topologyPending||live.viewMode!=='plan'||live.rightTab!=='view'};
+    const result=prepareTenantContextAuthoringSave(freshState,session,draft,acknowledgedImpact);
+    if(!result.ok)return result;
+    // Single uncoalesced context-only history commit; layouts and real plan stay unchanged.
+    return await commit({project:{...current.project,tenantContext:result.context}})?{ok:true}:{ok:false,issue:'stale'};
   },[commit]);
 
   const updateProject = useCallback(
@@ -2745,7 +2758,7 @@ export default function App() {
   useEffect(() => {
     const handler = (event: KeyboardEvent) => {
       if(tenantConceptActiveRef.current)return; // Read-only conceptual renderer lease.
-      if(document.querySelector('dialog.ventilation-authoring-dialog[open]'))return; // Local draft owns keyboard; no parent fixture/history shortcuts.
+      if(document.querySelector('dialog.ventilation-authoring-dialog[open],dialog.tc-author-dialog[open]'))return; // Local draft owns keyboard; no parent fixture/history shortcuts.
       const target = event.target as HTMLElement | null;
       if (target && (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName))) return;
       const insideCanvas = Boolean(target?.closest('.editor2d-svg, .three-canvas'));
@@ -3375,6 +3388,10 @@ export default function App() {
                 onScopeChange={setAnalysisScopeMode}
               />
             )}
+            {rightTab === 'view' && viewMode==='plan' && <TenantContextAuthoring
+              state={{projectId:project.id,context:tenantContext,levels,activeLevelId:resolvedActiveLevelId,layouts:project.tenantFrontageLayouts,readOnly:interactionMode==='viewing'||topologyPending}}
+              onSave={saveTenantContextDraft}
+            />}
             {rightTab === 'view' && viewMode==='plan' && tenantContext && <TenantContextPanel
               context={tenantContext} levels={levels} activeLevelId={resolvedActiveLevelId} visible={tenantVisible}
               selectedEdgeId={tenantVisible?tenantUI.selectedEdgeId:null}
@@ -3438,6 +3455,13 @@ export default function App() {
                 onDeleteVerticalConnection={deleteVerticalConnection}
               />
             )}
+            {rightTab === 'check' && viewMode==='plan' && tenantContext!==undefined && <TenantConstraintAuditPanel
+              key={tenantContext.id+':'+resolvedActiveLevelId}
+              scene={{context:tenantContext,activeLevelId:resolvedActiveLevelId,levels,fixtures,walls,ceilings,openings}}
+              selectedFixtureId={selection?.type==='fixture'?selection.id:null}
+              selectionDisabled={topologyPending}
+              onSelectFixture={id=>handleOwnedSceneSelect({type:'fixture',id})}
+            />}
             {rightTab === 'check' && (
               <ValidationPanel
                 result={validation}

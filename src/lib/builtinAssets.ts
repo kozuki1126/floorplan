@@ -60,6 +60,8 @@ import mihl10NearUrl from '../assets/builtin/maruzen-mihl10-back1325-reference-v
 import mihl10FarUrl from '../assets/builtin/maruzen-mihl10-back1325-reference-v0.1.0-far.glb?inline';
 import mrs060NearUrl from '../assets/builtin/galilei-mrs060fwsr2-15-closed-rear7435-reference-v0.1.0-near.glb?inline';
 import mrs060FarUrl from '../assets/builtin/galilei-mrs060fwsr2-15-closed-rear7435-reference-v0.1.0-far.glb?inline';
+import mpr3NearUrl from '../assets/builtin/makitech-mpr3-c-cage-8576561700-reference-v0.1.1-near.glb?inline';
+import mpr3FarUrl from '../assets/builtin/makitech-mpr3-c-cage-8576561700-reference-v0.1.0-far.glb?inline';
 import checkoutSmalltopNearUrl from '../assets/builtin/storeexpress-61-830-18-1-white-smalltop-open-h1100-v0.1.0-near.glb?inline';
 import checkoutSmalltopFarUrl from '../assets/builtin/storeexpress-61-830-18-1-white-smalltop-open-h1100-v0.1.0-far.glb?inline';
 import mgf18kNearUrl from '../assets/builtin/maruzen-mgf18k-bg-chimney1015-v0.1.2-near.glb?inline';
@@ -315,6 +317,8 @@ const records=Object.freeze([
   record('maruzen-mihl10-back1325-reference','far','MIHL-10（組込・低床・静止OFF・D765推定参考）',mihl10FarUrl,'0.1.0'),
   record('galilei-mrs060fwsr2-15-closed-rear7435-reference','near','MRS-060FWSR2-15（組込・閉扉・6棚・背50/前93.5込参考）',mrs060NearUrl,'0.1.0'),
   record('galilei-mrs060fwsr2-15-closed-rear7435-reference','far','MRS-060FWSR2-15（組込・閉扉・6棚・背50/前93.5込参考）',mrs060FarUrl,'0.1.0'),
+  record('makitech-mpr3-c-cage-8576561700-reference','near','MPR-3（組込・展開空・閉黄バー・C型）',mpr3NearUrl,'0.1.1'),
+  record('makitech-mpr3-c-cage-8576561700-reference','far','MPR-3（組込・展開空・閉黄バー・C型）',mpr3FarUrl,'0.1.0'),
   record('storeexpress-61-830-18-1-white-smalltop-open-h1100','near','61-830-18-1（組込・白小天板付H1100静止参考）',checkoutSmalltopNearUrl,'0.1.0'),
   record('storeexpress-61-830-18-1-white-smalltop-open-h1100','far','61-830-18-1（組込・白開口・小天板軽量参考）',checkoutSmalltopFarUrl,'0.1.0'),
   record('maruzen-mgf18k-bg-chimney1015','near','MGF-18K（組込・BG煙突込H1015空槽参考）',mgf18kNearUrl,'0.1.2'),

@@ -1,3 +1,4 @@
+import {mpr3DrawingReference,mpr3PlanMarks} from '../lib/mpr3DrawingReference';
 import { TenantContextOverlay, type TenantContextDisplay } from './TenantContextReference';
 import { PlanningReservationOverlay, type PlanningReservationDisplay } from './PlanningReservationReference';
 import { isTableOnlyFixture } from '../data/fixtures';
@@ -2826,7 +2827,7 @@ export function Editor2D({
                   strokeWidth={1.4 / scale}
                   pointerEvents="none"
                 />
-                <FixturePlanSymbol fixture={fixture} fixtures={fixtures} refrigeration={strictRefrigerationDrawingReference(fixture,fixtureTypes,levelIds,assets)} bwWidth={bwWidthDrawingReference(fixture,fixtureTypes,levelIds,assets)} checkoutProofer={checkoutProoferDrawingReference(fixture,fixtureTypes,levelIds,assets)} bs096={bs096DrawingReference(fixture,fixtureTypes,levelIds,assets)} sar350={sar350tvcDrawingReference(fixture,fixtureTypes,levelIds,assets)} kzBoard={kzBoardDrawingReference(fixture,fixtureTypes,levelIds,assets)} treNb={treWtNbDrawingReference(fixture,fixtureTypes,levelIds,assets)} hr120bt={hr120btDrawingReference(fixture,fixtureTypes,levelIds,assets)} mrycl06={mrycl06DrawingReference(fixture,fixtureTypes,levelIds,assets)} mbk4={mbk4DrawingReference(fixture,fixtureTypes,levelIds,assets)} mihl10={mihl10DrawingReference(fixture,fixtureTypes,levelIds,assets)} mrs060={mrs060DrawingReference(fixture,fixtureTypes,levelIds,assets)} scale={scale} bkwHostValid={levels.some(level=>level.id===fixture.levelId&&hasValidBkw62kWallReference(fixture,walls,level.height,ceilings,openings))} />
+                <FixturePlanSymbol fixture={fixture} fixtures={fixtures} refrigeration={strictRefrigerationDrawingReference(fixture,fixtureTypes,levelIds,assets)} bwWidth={bwWidthDrawingReference(fixture,fixtureTypes,levelIds,assets)} checkoutProofer={checkoutProoferDrawingReference(fixture,fixtureTypes,levelIds,assets)} bs096={bs096DrawingReference(fixture,fixtureTypes,levelIds,assets)} sar350={sar350tvcDrawingReference(fixture,fixtureTypes,levelIds,assets)} kzBoard={kzBoardDrawingReference(fixture,fixtureTypes,levelIds,assets)} treNb={treWtNbDrawingReference(fixture,fixtureTypes,levelIds,assets)} hr120bt={hr120btDrawingReference(fixture,fixtureTypes,levelIds,assets)} mrycl06={mrycl06DrawingReference(fixture,fixtureTypes,levelIds,assets)} mbk4={mbk4DrawingReference(fixture,fixtureTypes,levelIds,assets)} mihl10={mihl10DrawingReference(fixture,fixtureTypes,levelIds,assets)} mrs060={mrs060DrawingReference(fixture,fixtureTypes,levelIds,assets)} mpr3={mpr3DrawingReference(fixture,fixtureTypes,levelIds,assets)} scale={scale} bkwHostValid={levels.some(level=>level.id===fixture.levelId&&hasValidBkw62kWallReference(fixture,walls,level.height,ceilings,openings))} />
               </g>
             );
           })}
@@ -4339,7 +4340,7 @@ export function Editor2D({
   );
 }
 
-function FixturePlanSymbol({ fixture, fixtures, scale, bkwHostValid,refrigeration,bwWidth,checkoutProofer,bs096,sar350,kzBoard,treNb,hr120bt,mrycl06,mbk4,mihl10,mrs060 }: { fixture: Fixture; fixtures: Fixture[]; scale: number; bkwHostValid:boolean; refrigeration:ReturnType<typeof strictRefrigerationDrawingReference>; bwWidth:ReturnType<typeof bwWidthDrawingReference>; checkoutProofer:ReturnType<typeof checkoutProoferDrawingReference>; bs096:ReturnType<typeof bs096DrawingReference>; sar350:ReturnType<typeof sar350tvcDrawingReference>; kzBoard:ReturnType<typeof kzBoardDrawingReference>; treNb:ReturnType<typeof treWtNbDrawingReference>; hr120bt:ReturnType<typeof hr120btDrawingReference>; mrycl06:ReturnType<typeof mrycl06DrawingReference>; mbk4:ReturnType<typeof mbk4DrawingReference>; mihl10:ReturnType<typeof mihl10DrawingReference>; mrs060:ReturnType<typeof mrs060DrawingReference> }) {
+function FixturePlanSymbol({ fixture, fixtures, scale, bkwHostValid,refrigeration,bwWidth,checkoutProofer,bs096,sar350,kzBoard,treNb,hr120bt,mrycl06,mbk4,mihl10,mrs060,mpr3 }: { fixture: Fixture; fixtures: Fixture[]; scale: number; bkwHostValid:boolean; refrigeration:ReturnType<typeof strictRefrigerationDrawingReference>; bwWidth:ReturnType<typeof bwWidthDrawingReference>; checkoutProofer:ReturnType<typeof checkoutProoferDrawingReference>; bs096:ReturnType<typeof bs096DrawingReference>; sar350:ReturnType<typeof sar350tvcDrawingReference>; kzBoard:ReturnType<typeof kzBoardDrawingReference>; treNb:ReturnType<typeof treWtNbDrawingReference>; hr120bt:ReturnType<typeof hr120btDrawingReference>; mrycl06:ReturnType<typeof mrycl06DrawingReference>; mbk4:ReturnType<typeof mbk4DrawingReference>; mihl10:ReturnType<typeof mihl10DrawingReference>; mrs060:ReturnType<typeof mrs060DrawingReference>; mpr3:ReturnType<typeof mpr3DrawingReference> }) {
   if (Math.min(fixture.width, fixture.depth) * scale < 12) return null;
   const { x, y, width, depth } = fixture;
   const cx = x + width / 2;
@@ -4349,6 +4350,16 @@ function FixturePlanSymbol({ fixture, fixtures, scale, bkwHostValid,refrigeratio
   const shared = { fill: 'none', stroke: '#26312d', strokeWidth } as const;
   const markerRadius = Math.max(1.5 / scale, Math.min(width, depth) * 0.08);
   const symbol = fixture.shapeKey ?? fixture.kind;
+  if(mpr3){
+    if(!mpr3.valid||mrs060||mihl10||mbk4||mrycl06||hr120bt||treNb||kzBoard||sar350||bs096||checkoutProofer||bwWidth||refrigeration)return null;
+    const p=mpr3PlanMarks(cx,cy,width,depth);
+    return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
+      <rect data-role="fixture-mpr3-deck-reference" data-reference-kind="schematic-open-grate-not-support" {...p.deck}/>
+      {p.cage.map((l,i)=><line key={i} data-role="fixture-mpr3-three-side-cage" data-reference-kind="schematic-static-not-sweep" {...l}/>)}
+      <line data-role="fixture-mpr3-closed-bar" data-reference-kind="overhead-static-reference" strokeDasharray={`${2/scale} ${1/scale}`} {...p.bar}/>
+      {p.grate.map((l,i)=><line key={i} data-role="fixture-mpr3-grate-schematic" {...l}/>)}
+    </g>;
+  }
   if(mrs060){
     if(!mrs060.valid||mihl10||mbk4||mrycl06||hr120bt||treNb||kzBoard||sar350||bs096||checkoutProofer||bwWidth||refrigeration)return null;
     const p=mrs060PlanMarks(cx,cy,width,depth);

@@ -17,7 +17,7 @@ export interface FixtureAssetPreset {
   color: string;
   sourceUrl: string;
   /** Manufacturer dimensions are separate from the modeled planning reference. */
-  dimensionReference?: {manufacturerBodyMm: [number,number,number]; manufacturerTotalHeightMm:number; modeledEnvelopeMm:[number,number,number]; depthProjectionEstimateMm:number; scope:'estimated-front-projection-reference'};
+  dimensionReference?: {manufacturerBodyMm: [number,number,number]; manufacturerTotalHeightMm:number; modeledEnvelopeMm:[number,number,number]; depthProjectionEstimateMm:number; scope:'estimated-front-projection-reference'} | {manufacturerBodyMm:[number,number,number];manufacturerTotalHeightMm:number;modeledEnvelopeMm:[number,number,number];retailerAlternateMm:[number,number,number];scope:'manufacturer-drawn-static-outer-reference'};
   sourceNote: string;
 }
 
@@ -986,6 +986,15 @@ export const FIXTURE_ASSET_PRESETS: FixtureAssetPreset[] = [
     sourceNote: '公式2025.03.28 公称600(正面602)×650×1500mm、閉参考602×743.5×1500（胴D600・後2タブ50・前取手93.5）。開110°D1262・横227、調整H1510は別資料値のみ。庫内500×525×1029、6棚490×400・ピッチ155/155/130/130/130、棚高FL450/605/760/890/1020/1150は推定固定参考。三重玻璃は資料値、実モデル単一透過面。光学・冷却・照明・扉/調整動作・電気・排水・荷重・支持・固定・施工未認証。コード/ホースなし。旧family写真は参考のみ。',
   },
   {
+    id: 'makitech-mpr3-c-cage-8576561700-reference', category: 'furniture',
+    label: 'MPR-3 C型 搬入カゴ台車（展開空・閉黄バー・図面外形）',
+    manufacturer: '株式会社マキテック', model: 'MPR-3', kind: 'custom',
+    widthMm: 857, depthMm: 656, heightMm: 1700, color: '#cabc9e',
+    sourceUrl: 'https://www.makitech.co.jp/support/download?id=9999',
+    dimensionReference: {manufacturerBodyMm:[850,650,1700],manufacturerTotalHeightMm:1700,modeledEnvelopeMm:[857,656,1700],retailerAlternateMm:[859,654.5,1700],scope:'manufacturer-drawn-static-outer-reference'},
+    sourceNote: '公式MPR-3 C型呼称850×650×1700、図面最大857×656×1700（差+7/+6/0mm、販売店別記859×654.5は未確認）。内790×595×1449、空格子FL212、閉黄バーFL1255.8、φ150四輪自在・二輪ストッパ。独立近似。荷重・移動・折畳・車輪/ブレーキ作動・支持・安定・搬入動線・施工未認証。メーカー価格未確認。',
+  },
+  {
     id: 'maruzen-mrycl06-fixed-lift1190', category: 'kitchen',
     label: 'MRY-CL06 涼厨自動ゆで麺機（空・籠なし・固定リフト参考H1190）',
     manufacturer: 'マルゼン', model: 'MRY-CL06', kind: 'custom',
@@ -1840,6 +1849,7 @@ const ASSET_RENDER_PROFILES: Record<string, AssetRenderProfile> = {
   'maruzen-mbk4-stand770645850': { shapeKey: 'stand-seven-rail-open-bay-reference', placementMode: 'floor' },
   'maruzen-mihl10-back1325-reference': { shapeKey: 'induction-floor-single-plate-tall-backguard-static-reference', placementMode: 'floor' },
   'galilei-mrs060fwsr2-15-closed-rear7435-reference': { shapeKey: 'freezer-single-glass-door-six-shelf-closed-reference', placementMode: 'floor' },
+  'makitech-mpr3-c-cage-8576561700-reference': { shapeKey: 'rollbox-cage-deployed-closed-bar-reference', placementMode: 'floor' },
   'maruzen-mrycl06-fixed-lift1190': { shapeKey: 'noodle-boiler-auto-lift-closed-shutter-reference', placementMode: 'floor' },
   'maruzen-mgf18k-bg-chimney1015': { shapeKey: 'gas-fryer-open-empty-closed-controls-reference', placementMode: 'floor' },
   'aicohsha-as25c-closed': { shapeKey: 'spiral-mixer-closed-empty-reference', placementMode: 'floor' },
