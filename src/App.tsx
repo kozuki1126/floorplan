@@ -3064,7 +3064,7 @@ export default function App() {
 
   return (
     <>
-    <div className={`app interaction-${interactionMode}`} inert={appDialog.open || undefined}>
+    <div className={`app interaction-${interactionMode}`} data-tenant-concept-active={tenantConceptActive?'true':undefined} inert={appDialog.open || undefined}>
       <Header
         inert={activeDrawer !== null||tenantConceptActive}
         projectName={project.name}

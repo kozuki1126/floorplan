@@ -8,6 +8,7 @@ import type {TenantFrontageProjectionView} from '../lib/tenantFrontageProjection
 import {buildTenantConceptThreeScene} from '../lib/tenantConceptThreeScene';
 import {prepareTenantConceptThreeProof,type TenantConceptProofSession} from '../lib/tenantConceptThreeProof';
 import {tenantConceptNormalEligibility} from '../lib/tenantConceptNormalEligibility';
+import {TenantNativeConceptReadout,TenantNativeConceptLegend} from './TenantNativeConceptReadout';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { GLTFExporter } from 'three/examples/jsm/exporters/GLTFExporter.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
@@ -6844,6 +6845,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
       aria-label="3D店舗プレビュー"
       aria-busy={qualitySwitchPending || sceneReadinessStatus.pending > 0}
       data-quality-state={qualitySwitchPhase}
+      data-tenant-concept-active={tenantConceptBusy?'true':undefined}
     >
       <div
         ref={containerRef}
@@ -6883,15 +6885,21 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
           演出レイヤー ON · 非実体（図面・集計・検証・出力対象外）
         </div>
       )}
-      {(tenantConceptMaster||tenantConceptBusy||tenantConceptStatus.stage==='hold')&&<section data-role="tenant-native-concept-control" aria-label="選択辺の概念3D検証" aria-busy={tenantConceptStatus.stage==='preparing'||tenantConceptStatus.stage==='proving'} onKeyDown={e=>{if(e.key==='Escape'&&tenantConceptBusy){e.preventDefault();e.stopPropagation();tenantConceptStopRef.current();}}} style={{position:'absolute',zIndex:6,top:10,left:10,maxWidth:'min(350px,calc(100% - 20px))',padding:10,border:'1px solid #dfbd7c',borderRadius:8,color:'#fff0c9',background:'rgba(26,32,39,.96)',fontSize:12,lineHeight:1.4}}>
-        <strong>テナント正面・概念3D検証（試験）</strong>
-        <p style={{margin:'4px 0'}}>選択辺 {tenantConceptMaster?.edges.map(e=>e.edgeId).join('、')??'要確認'} ／ ゼロ厚・光学／施工／通常3D統合未認証。通常出力対象外。</p>
-        {tenantConceptBusy?<><p role="status">{tenantConceptStatus.stage==='pass'?'実WebGL概念描画の条件確認（'+(webglRendererClass==='software'?'SOFTWARE_ONLY':'WEBGL_ONLY')+'、GPU性能・施工未認証）':'実WebGL描画検証中・未確認'}</p><button ref={tenantConceptCloseButtonRef} type="button" style={{minHeight:44}} onClick={()=>tenantConceptStopRef.current()}>通常3Dに戻る</button></>:<>
-          <p role="status">{tenantConceptStatus.stage==='hold'?'HOLD：'+tenantConceptStatus.reason:'通常閲覧モード・厳密描画完了後に実行できます。'}</p>
-          <label>共用側法線基準<select value={tenantConceptView} onChange={e=>setTenantConceptView(e.target.value as TenantFrontageProjectionView)}><option value="front">正面</option><option value="oblique-left">左斜視25°</option><option value="oblique-right">右斜視25°</option></select></label>
-          <button ref={tenantConceptStartButtonRef} type="button" style={{minHeight:44}} disabled={!tenantConceptMaster||!tenantConceptAllowed} onClick={startTenantConcept}>実WebGL概念検証を開始</button>
-        </>}
+      {(tenantConceptMaster||tenantConceptBusy||tenantConceptStatus.stage==='hold')&&<section className="tenant-native-concept-control" data-role="tenant-native-concept-control" data-active={tenantConceptBusy?'true':'false'} data-stage={tenantConceptStatus.stage} aria-label="選択辺の概念3D検証" aria-busy={tenantConceptStatus.stage==='preparing'||tenantConceptStatus.stage==='proving'} onKeyDown={e=>{if(e.key==='Escape'&&tenantConceptBusy){e.preventDefault();e.stopPropagation();tenantConceptStopRef.current();}}}>
+       <header className="tenant-native-control-heading">
+        <div><strong><span className="tenant-native-desktop-label">テナント正面・独立概念3D</span><span className="tenant-native-mobile-label">独立概念3D</span></strong><span className="tenant-native-badge">{tenantConceptStatus.stage==='pass'?(webglRendererClass==='software'?'SOFTWARE_ONLY':'WEBGL_ONLY'):tenantConceptBusy?'実描画確認中':'試験・未認証'}</span></div>
+        {tenantConceptBusy&&<button ref={tenantConceptCloseButtonRef} type="button" onClick={()=>tenantConceptStopRef.current()}>通常3Dに戻る</button>}
+       </header>
+       <p className="tenant-native-control-note">選択辺 {tenantConceptMaster?.edges.map(e=>e.edgeId).join('、')??'要確認'} ／ 通常外装・通常出力とは別。光学・施工未認証。</p>
+       {tenantConceptBusy?<><p role="status" className="tenant-native-control-status"><span className="tenant-native-desktop-label">{tenantConceptStatus.stage==='pass'?'実WebGL概念描画の条件確認（'+(webglRendererClass==='software'?'SOFTWARE_ONLY':'WEBGL_ONLY')+'、GPU性能・施工未認証）':'実WebGL描画検証中・未確認'}</span><span className="tenant-native-mobile-label">{tenantConceptStatus.stage==='pass'?'実WebGL確認済':'実描画検証中・未確認'} ／ ゼロ厚・光学/施工/GPU性能未認証・通常出力外</span></p>
+        {tenantConceptMaster&&<TenantNativeConceptReadout master={tenantConceptMaster} layouts={project.tenantFrontageLayouts} view={tenantConceptView}/>}
+       </>:<>
+        <p role="status" className="tenant-native-control-status">{tenantConceptStatus.stage==='hold'?'HOLD：'+tenantConceptStatus.reason:'通常閲覧モード・厳密描画完了後に実行できます。'}</p>
+        <div className="tenant-native-control-actions"><label>共用側法線基準<select value={tenantConceptView} onChange={e=>setTenantConceptView(e.target.value as TenantFrontageProjectionView)}><option value="front">正面</option><option value="oblique-left">左斜視25°</option><option value="oblique-right">右斜視25°</option></select></label>
+        <button ref={tenantConceptStartButtonRef} type="button" disabled={!tenantConceptMaster||!tenantConceptAllowed} onClick={startTenantConcept}>実WebGL概念検証を開始</button></div>
+       </>}
       </section>}
+      {tenantConceptStatus.stage==='pass'&&tenantConceptMaster&&<TenantNativeConceptLegend master={tenantConceptMaster}/>}
       <div className="three-tools" role="toolbar" aria-label="3D表示と編集ツール" inert={tenantConceptBusy||undefined} data-mobile-tools-expanded={mobileToolsExpanded}>
         {unconfirmedDirectCeilingCount>0 && (
           <span className="model-asset-badge" role="status" aria-live="polite" aria-atomic="true"
