@@ -1,10 +1,12 @@
 import {describe,it,expect} from 'vitest';
 import {renderToStaticMarkup} from 'react-dom/server';
 import {buildBusinessSampleDocument} from '../lib/businessSampleDocument';
+import {parseDocument} from '../lib/storage';
 import {blankReferenceDraft,entryFromDraft,pilotDraft,referenceVersionForEntries} from '../lib/dimensionReferenceWorkspaceState';
 import {DimensionReferenceWorkspaceView,DimensionReferenceMeasurementCard,DimensionReferenceWorkspace} from './DimensionReferenceWorkspace';
 import bakeryText from '../../assets/samples/business-samples-linked.json?raw';
 import treText from '../../assets/samples/bakery-tre-nb-width-trial.json?raw';
+import hrText from '../../assets/samples/ramen-hr120bt-cold-access-trial.json?raw';
 const bakery=()=>buildBusinessSampleDocument(JSON.parse(bakeryText).scenes.find((s:{id:string})=>s.id==='bakery')).document;
 const tre=()=>buildBusinessSampleDocument(JSON.parse(treText)).document;
 const value=<T,>(r:{ok:true;value:T}|{ok:false;reason:string})=>{if(!r.ok)throw Error(r.reason);return r.value;};
@@ -33,6 +35,12 @@ describe('dimension reference workspace SSR candidate only; actual interactions 
   const text=renderToStaticMarkup(<DimensionReferenceWorkspaceView doc={doc} draft={draft} selectedId={entry.id} version={version} loading={false} stale={false} error="" canUndo={true} confirmClose={false} {...callbacks}/>);
   for(const t of ['既存未配置要件 8件','状態を変更しない','+108 / +80','190,000円','未採用・視覚HOLD','data-reference-id="ref:r1"','参考の元に戻す'])expect(text).toContain(t);
   expect(text).toContain('比較元なし');expect(text).toContain('data-reference-summary="frame-residual"');expect(text).toContain('data-reference-details="ref:r1"');expect(doc.fixtures).toHaveLength(9);expect(JSON.stringify(doc)).toBe(raw);
+ });
+ it('HR sidecar card separates nominal800 and closed833, deficit and other SKU; no normal adoption',async()=>{
+  const doc=parseDocument(JSON.stringify(buildBusinessSampleDocument(JSON.parse(hrText)).document))!,raw=JSON.stringify(doc),draft=pilotDraft(doc,'hr120b3')!,entry=value(entryFromDraft(draft,'ref:r1')),version=value(await referenceVersionForEntries(raw,doc,[entry]));
+  const text=renderToStaticMarkup(<DimensionReferenceWorkspaceView doc={doc} draft={draft} selectedId={entry.id} version={version} loading={false} stale={false} error="" canUndo={true} confirmClose={false} {...callbacks}/>);
+  for(const t of ['既存未配置要件 5件','HR-120B3','HR-120BT','1,200×833×1,910','公称 1,200×800×1,910','固定閉取手＋33mm','±0 / +150 / ±0','+200 / -83','+50 / +150 / +50 / -133','1,463,000円','未採用・視覚HOLD','仮枠外','元の設備要求は未充足','閉参考','HR-120B3 深型比較を入力'])expect(text).toContain(t);
+  expect(text).not.toContain('実寸確認済み');expect(JSON.stringify(doc)).toBe(raw);expect(doc.fixtures).toHaveLength(22);
  });
  it('stale/close-confirmation state visible with disabled reference form',()=>{
   const doc=bakery(),draft=blankReferenceDraft('level_ground');const s=renderToStaticMarkup(<DimensionReferenceWorkspaceView doc={doc} draft={draft} loading={false} stale={true} error="" canUndo={false} confirmClose={true} {...callbacks}/>);

@@ -1,5 +1,6 @@
 /** Pure controller state for opt-in reference workspace. No normal document mutation. */
 import type {FloorplanDocument,Fixture} from '../types';
+import {planningReferenceStatus} from './planningReservationReference';
 import {dimensionReferenceCandidates,createDimensionReferenceSidecar,parseDimensionReferenceSidecar,measureDimensionReferenceSidecar,type ReferenceEntry,type DimensionReferenceSidecar,type ReferenceMeasurement,type ReferenceCandidateKey,type ReferenceResult} from './dimensionReferenceSidecar';
 export interface WorkspaceVersion {readonly sidecar:DimensionReferenceSidecar;readonly measured:readonly ReferenceMeasurement[];}
 export type WorkspaceHistory=readonly WorkspaceVersion[];
@@ -40,6 +41,18 @@ export function pilotDraft(doc:Readonly<FloorplanDocument>,candidateKey:Referenc
  }
  if(candidateKey==='to500-sa1208'&&doc.project.id==='business-sample-bakery-tre-nb-width-trial'){
   return {...blankReferenceDraft(levelId),candidateKey,xMm:'2800',yMm:'3000',frameEnabled:true,frameX:'2750',frameY:'2975',frameW:'520',frameD:'650'};
+ }
+ if(candidateKey==='hr120b3'&&doc.project.id==='business-sample-ramen-hr120bt-cold-access-trial'){
+  // Exact saved/current 17th business-sample lineage, not arbitrary matching model names.
+  // Old raw actual price proof and current source differ only in additional hood reference note.
+  const pr=doc.project.planningReference;
+  if(!pr||pr.origin.sampleId!=='ramen-hr120bt-cold-access-trial'||pr.origin.sourceLevelId!==levelId||
+    !['manifest-v1-fnv32-f3273e46-7758','manifest-v1-fnv32-c1fb556d-7864'].includes(pr.origin.sourceVersion)||
+    pr.gaps.length!==5||doc.fixtures.length!==22||doc.zones.length!==5||planningReferenceStatus(doc)!=='original-layout'||
+    !pr.planningMemos?.some(m=>m.key==='hr120bt-cold-access-trial'&&m.state==='layout-trial-not-fulfillment'&&m.detail.includes('拡張仮枠X200/Y2050 W1400×D750内')))return null;
+  const f=eligibleComparisonFixtures(doc,levelId).find(x=>x.id==='fixture-ramen-hr120bt-cold-access-trial-fridge'&&x.manufacturer==='ホシザキ'&&x.model==='HR-120BT'&&x.assetPresetId==='hoshizaki-hr120bt-handle683'&&x.width===1.2&&x.depth===.683&&x.height===1.91&&x.x===.25&&x.y===2.1&&x.rotation===0);
+  if(!f)return null;
+  return draftAtComparison({...blankReferenceDraft(levelId),candidateKey,comparisonId:f.id,frameEnabled:true,frameX:'200',frameY:'2050',frameW:'1400',frameD:'750'},doc);
  }
  return null;
 }

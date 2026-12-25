@@ -12,7 +12,7 @@ export const DIMENSION_REFERENCE_SCOPE='dimension-reference-only' as const;
 type Mm3=readonly [number,number,number];
 type RectMm=readonly [number,number,number,number];
 type BoundsMm=readonly [number,number,number,number,number,number];
-export type ReferenceCandidateKey='bw186n'|'to500-sa1208';
+export type ReferenceCandidateKey='bw186n'|'to500-sa1208'|'hr120b3';
 interface ReferenceCandidate {
  readonly candidateKey:ReferenceCandidateKey; readonly maker:string; readonly model:string; readonly sku:string;
  readonly sourceUrl:string; readonly nominalMm:Mm3; readonly modelClosedBoundsMm:BoundsMm;
@@ -25,7 +25,8 @@ function freezeCandidate<T extends ReferenceCandidate>(v:T):T {
 }
 const CATALOG:Readonly<Record<ReferenceCandidateKey,ReferenceCandidate>>=Object.freeze({
  'bw186n':freezeCandidate({candidateKey:'bw186n',maker:'マルゼン',model:'BW-186N',sku:'BW-186N',sourceUrl:'https://www.maruzen-kitchen.co.jp/pdf/syouninzu/BW-186N.pdf',nominalMm:[1800,600,800],modelClosedBoundsMm:[-900,-300,0,900,300,800],realOccupiedMm:null,operatingClearanceMm:null,nearSha256:'f8c2fb9ffb8c729d5935eb13d9dbdb7e9db9c5556b368d2abc17b47bcff6a054',nearByteLength:165220,rawArchiveBlob:'574859b2f861ca6508dc02902054716c8d6272e3',visual:'HOLD',adoption:'not-registered',referencePriceExTaxYen:88000,priceObservedJst:'2026-12-26',priceSourceUrl:'https://www.maruzen-kitchen.co.jp/product/work-equipment/cooking-table/item-ct_030/',uncertainty:'閉静止原寸参考、仕上・実荷重・支持・衛生・施工未確認。'}),
- 'to500-sa1208':freezeCandidate({candidateKey:'to500-sa1208',maker:'スギコ産業株式会社',model:'TO-500',sku:'SA1208 / 000000001458',sourceUrl:'https://shop.sugico.co.jp/view/item/000000001458?category_page_id=all_items',nominalMm:[412,570,700],modelClosedBoundsMm:[-206,-285,0,206,285,700],realOccupiedMm:null,operatingClearanceMm:null,nearSha256:'bde6578e3ade014f085294b8fc447cd4b3b6fde2e1caba183f38cd56897f8781',nearByteLength:91656,rawArchiveBlob:'96ba970f53a6d48135dbe534d90d76adc72764ef',visual:'HOLD',adoption:'not-registered',referencePriceExTaxYen:190000,priceObservedJst:'2026-12-26',priceSourceUrl:'https://sugico.co.jp/wp/wp-content/uploads/2025/02/HCJ2025-3.pdf#page=7',uncertainty:'閉空モデル参考。実最大・蓋開閉・旋回・容量・支持・荷重・衛生・施工未確認。'})
+ 'to500-sa1208':freezeCandidate({candidateKey:'to500-sa1208',maker:'スギコ産業株式会社',model:'TO-500',sku:'SA1208 / 000000001458',sourceUrl:'https://shop.sugico.co.jp/view/item/000000001458?category_page_id=all_items',nominalMm:[412,570,700],modelClosedBoundsMm:[-206,-285,0,206,285,700],realOccupiedMm:null,operatingClearanceMm:null,nearSha256:'bde6578e3ade014f085294b8fc447cd4b3b6fde2e1caba183f38cd56897f8781',nearByteLength:91656,rawArchiveBlob:'96ba970f53a6d48135dbe534d90d76adc72764ef',visual:'HOLD',adoption:'not-registered',referencePriceExTaxYen:190000,priceObservedJst:'2026-12-26',priceSourceUrl:'https://sugico.co.jp/wp/wp-content/uploads/2025/02/HCJ2025-3.pdf#page=7',uncertainty:'閉空モデル参考。実最大・蓋開閉・旋回・容量・支持・荷重・衛生・施工未確認。'}),
+ 'hr120b3':freezeCandidate({candidateKey:'hr120b3',maker:'ホシザキ',model:'HR-120B3',sku:'HR-120B3',sourceUrl:'https://www.epoch88.com/wp-content/item_spec/HR-120B3.pdf',nominalMm:[1200,800,1910],modelClosedBoundsMm:[-600,-433,0,600,400,1910],realOccupiedMm:null,operatingClearanceMm:null,nearSha256:'b2f688dcf495dad59ec294c2b1170a976dc2bd3670deb1980c1e6ba090c6719c',nearByteLength:121992,rawArchiveBlob:'e68e83693de44b8d5ee356b0fef6b45f5f64f4f2',visual:'HOLD',adoption:'not-registered',referencePriceExTaxYen:1463000,priceObservedJst:'2026-12-26',priceSourceUrl:'https://www.hoshizaki.co.jp/p/f-refrigerator/vertical/hr-1203/',uncertainty:'メーカー図 D38981（2024.09.30、販売店掲載）公称奥行800＋固定閉取手33mm。薄型HR-120BTとは別SKU（三相／単相も別）。開扉図のW1316・D1341は資料値のみで動作未実装。実最大占有・冷却・電源適合・作業保守・荷重・衛生・施工未確認。'})
 });
 export function dimensionReferenceCandidates():readonly ReferenceCandidate[] {return Object.freeze(Object.values(CATALOG));}
 export interface ReferenceEntry {
@@ -139,7 +140,7 @@ interface ReferenceOverlap {
 const areaToleranceMm2=.001; // numerical classification only, not clearance.
 const boundMm=(p:Point[]):ReferenceAabbMm=>({minX:Math.min(...p.map(q=>q.x))*1000,minY:Math.min(...p.map(q=>q.y))*1000,maxX:Math.max(...p.map(q=>q.x))*1000,maxY:Math.max(...p.map(q=>q.y))*1000});
 const rect=(x:number,y:number,w:number,d:number):Point[]=>[{x,y},{x:x+w,y},{x:x+w,y:y+d},{x,y:y+d}];
-const modelSize=(c:ReferenceCandidate):Mm3=>[c.modelClosedBoundsMm[3]-c.modelClosedBoundsMm[0],c.modelClosedBoundsMm[4]-c.modelClosedBoundsMm[1],c.modelClosedBoundsMm[5]-c.modelClosedBoundsMm[2]];
+export const modelSize=(c:ReferenceCandidate):Mm3=>[c.modelClosedBoundsMm[3]-c.modelClosedBoundsMm[0],c.modelClosedBoundsMm[4]-c.modelClosedBoundsMm[1],c.modelClosedBoundsMm[5]-c.modelClosedBoundsMm[2]];
 function projected(e:ReferenceEntry):Point[]{
  const [w,d]=modelSize(CATALOG[e.candidateKey]);const cx=(e.xMm+w/2)/1000,cy=(e.yMm+d/2)/1000,a=e.rotationDeg*Math.PI/180,cs=Math.cos(a),sn=Math.sin(a);
  return rect(-w/2000,-d/2000,w/1000,d/1000).map(p=>({x:cx+p.x*cs-p.y*sn,y:cy+p.x*sn+p.y*cs}));

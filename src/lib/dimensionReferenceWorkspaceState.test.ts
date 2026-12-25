@@ -1,9 +1,11 @@
 import {describe,it,expect} from 'vitest';
 import {buildBusinessSampleDocument} from './businessSampleDocument';
+import {parseDocument} from './storage';
 import {exportDimensionReferenceSidecar} from './dimensionReferenceSidecar';
 import {blankReferenceDraft,entryFromDraft,pilotDraft,draftAtComparison,draftFromEntry,eligibleComparisonFixtures,nextReferenceId,referenceVersionForEntries,referenceVersionFromFile,pushReferenceVersion,undoReferenceVersion,referenceDocumentMatches} from './dimensionReferenceWorkspaceState';
 import bakeryText from '../../assets/samples/business-samples-linked.json?raw';
 import treText from '../../assets/samples/bakery-tre-nb-width-trial.json?raw';
+import hrText from '../../assets/samples/ramen-hr120bt-cold-access-trial.json?raw';
 const bakery=()=>buildBusinessSampleDocument(JSON.parse(bakeryText).scenes.find((s:{id:string})=>s.id==='bakery')).document;
 const tre=()=>buildBusinessSampleDocument(JSON.parse(treText)).document;
 const value=<T>(r:{ok:true;value:T}|{ok:false;reason:string})=>{if(!r.ok)throw Error(r.reason);return r.value;};
@@ -17,6 +19,17 @@ describe('isolated dimension reference UI controller',()=>{
   const doc=tre(),before=JSON.stringify(doc),p=pilotDraft(doc,'to500-sa1208')!,entry=value(entryFromDraft(p,'ref:r1'));
   expect(entry).toMatchObject({candidateKey:'to500-sa1208',xMm:2800,yMm:3000,rotationDeg:0,frameMm:[2750,2975,520,650]});expect(JSON.stringify(doc)).toBe(before);
   expect(draftFromEntry(entry)).toEqual(p);
+ });
+ it('HR pilot is explicit input only, guarded by real source lineage and exact old fixture placement',()=>{
+  const doc=parseDocument(JSON.stringify(buildBusinessSampleDocument(JSON.parse(hrText)).document))!;
+  const before=JSON.stringify(doc),p=pilotDraft(doc,'hr120b3')!;
+  expect(doc.project.planningReference?.origin.sourceVersion).toBe('manifest-v1-fnv32-c1fb556d-7864');
+  expect(p).toMatchObject({candidateKey:'hr120b3',comparisonId:'fixture-ramen-hr120bt-cold-access-trial-fridge',xMm:'250',yMm:'2100',rotationDeg:'0',frameEnabled:true,frameX:'200',frameY:'2050',frameW:'1400',frameD:'750'});
+  expect(value(entryFromDraft(p,'ref:r1'))).toMatchObject({candidateKey:'hr120b3',nearSha256:'b2f688dcf495dad59ec294c2b1170a976dc2bd3670deb1980c1e6ba090c6719c',comparisonFixtureId:p.comparisonId,frameMm:[200,2050,1400,750]});
+  expect(JSON.stringify(doc)).toBe(before);expect(pilotDraft(bakery(),'hr120b3')).toBeNull();expect(pilotDraft(tre(),'hr120b3')).toBeNull();
+  const doc2=structuredClone(doc);doc2.fixtures.find(f=>f.id===p.comparisonId)!.x+=.001;expect(pilotDraft(doc2,'hr120b3')).toBeNull();
+  const doc3=structuredClone(doc);doc3.project.planningReference=undefined;expect(pilotDraft(doc3,'hr120b3')).toBeNull();
+  const doc4=parseDocument(JSON.stringify(buildBusinessSampleDocument(JSON.parse(hrText)).document))!;doc4.fixtures.find(f=>f.id===p.comparisonId)!.model='HR-120B3';expect(pilotDraft(doc4,'hr120b3')).toBeNull();
  });
  it('rejects blank, exponent and non-finite drafts, uses source ID not free dimensions',()=>{
   const d={...blankReferenceDraft('level_ground'),candidateKey:'bw186n' as const};

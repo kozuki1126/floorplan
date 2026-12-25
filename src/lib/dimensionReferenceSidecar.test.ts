@@ -5,6 +5,7 @@ import {buildBusinessSampleDocument} from './businessSampleDocument';
 import {parseDocument} from './storage';
 import bakeryText from '../../assets/samples/business-samples-linked.json?raw';
 import treText from '../../assets/samples/bakery-tre-nb-width-trial.json?raw';
+import hrText from '../../assets/samples/ramen-hr120bt-cold-access-trial.json?raw';
 import {
  dimensionReferenceCandidates,createDimensionReferenceSidecar,parseDimensionReferenceSidecar,
  exportDimensionReferenceSidecar,measureDimensionReferenceSidecar,type ReferenceEntry,
@@ -15,6 +16,7 @@ const catalog=dimensionReferenceCandidates();
 const bw=catalog.find(c=>c.candidateKey==='bw186n')!,to=catalog.find(c=>c.candidateKey==='to500-sa1208')!;
 const base=():FloorplanDocument=>buildBusinessSampleDocument(JSON.parse(bakeryText).scenes.find((s:{id:string})=>s.id==='bakery')).document;
 const tre=():FloorplanDocument=>buildBusinessSampleDocument(JSON.parse(treText)).document;
+const hr=():FloorplanDocument=>parseDocument(JSON.stringify(buildBusinessSampleDocument(JSON.parse(hrText)).document))!;
 const raw=(d:FloorplanDocument)=>JSON.stringify(d);
 const oldPrep='fixture-bakery-prep';
 const bwEntry:ReferenceEntry={id:'ref:bw-compare',candidateKey:'bw186n',nearSha256:bw.nearSha256,levelId:'level_ground',xMm:1200,yMm:250,rotationDeg:0,comparisonFixtureId:oldPrep};
@@ -23,11 +25,12 @@ async function create(d:FloorplanDocument,entries:unknown){return value(await cr
 async function measure(d:FloorplanDocument,s:DimensionReferenceSidecar){return value(await measureDimensionReferenceSidecar(s,raw(d),d));}
 
 describe('dimension-reference sidecar V1, never normal fixtures',()=>{
- it('uses only two exact source-bound readonly candidates, no registration/physical status',()=>{
-  expect(catalog.map(x=>x.candidateKey)).toEqual(['bw186n','to500-sa1208']);
+ it('uses only three exact source-bound readonly candidates, no registration/physical status',()=>{
+  expect(catalog.map(x=>x.candidateKey)).toEqual(['bw186n','to500-sa1208','hr120b3']);
   expect(catalog.map(x=>[x.nominalMm,x.modelClosedBoundsMm,x.referencePriceExTaxYen,x.visual,x.adoption,x.realOccupiedMm])).toEqual([
    [[1800,600,800],[-900,-300,0,900,300,800],88000,'HOLD','not-registered',null],
    [[412,570,700],[-206,-285,0,206,285,700],190000,'HOLD','not-registered',null],
+   [[1200,800,1910],[-600,-433,0,600,400,1910],1463000,'HOLD','not-registered',null],
   ]);
   expect(Object.isFrozen(catalog)&&catalog.every(x=>Object.isFrozen(x)&&Object.isFrozen(x.nominalMm)&&Object.isFrozen(x.modelClosedBoundsMm))).toBe(true);
  });
@@ -48,6 +51,20 @@ describe('dimension-reference sidecar V1, never normal fixtures',()=>{
   expect(r.frame).toMatchObject({containsAabb:true,scope:'conceptual-frame-not-clearance'});expect(r.sourceRoutes).toBe('not-materialized-in-project');
   expect(r.candidateReferencePrice.yen).toBe(190000);expect(r.overlaps.filter(o=>o.kind==='fixture'&&o.polygonPositiveAreaMm2>0)).toEqual([]);
   expect(r.fulfillment).toBe(false);expect(raw(doc)).toBe(before);
+ });
+ it('HR-120B3 shows actual closed-depth deficit without treating nominal, route or requirements as fulfilled',async()=>{
+  const doc=hr(),before=raw(doc),c=catalog.find(x=>x.candidateKey==='hr120b3')!;
+  const entry:ReferenceEntry={id:'ref:hr-deep',candidateKey:'hr120b3',nearSha256:c.nearSha256,levelId:'level_ground',xMm:250,yMm:2100,rotationDeg:0,comparisonFixtureId:'fixture-ramen-hr120bt-cold-access-trial-fridge',frameMm:[200,2050,1400,750]};
+  expect(c).toMatchObject({nearSha256:'b2f688dcf495dad59ec294c2b1170a976dc2bd3670deb1980c1e6ba090c6719c',nearByteLength:121992,rawArchiveBlob:'e68e83693de44b8d5ee356b0fef6b45f5f64f4f2',sourceUrl:'https://www.epoch88.com/wp-content/item_spec/HR-120B3.pdf',priceSourceUrl:'https://www.hoshizaki.co.jp/p/f-refrigerator/vertical/hr-1203/',priceObservedJst:'2026-12-26',realOccupiedMm:null,operatingClearanceMm:null});
+  const s=await create(doc,[entry]),[r]=await measure(doc,s);expect(r.modelClosedMm).toEqual([1200,833,1910]);
+  for(const [k,v]of Object.entries({minX:250,minY:2100,maxX:1450,maxY:2933}))expect(r.aabbMm[k as keyof typeof r.aabbMm]).toBeCloseTo(v,6);
+  r.comparison!.deltaMm.forEach((v,i)=>expect(v).toBeCloseTo([0,150,0][i],6));expect(r.comparison).toMatchObject({originalModel:'HR-120BT',originalMm:[1200,683,1910],scope:'comparison-only-not-substitution',existingManufacturerReferencePrice:null});
+  r.frame!.sizeResidualMm.forEach((v,i)=>expect(v).toBeCloseTo([200,-83][i],6));r.frame!.sideResidualMm.forEach((v,i)=>expect(v).toBeCloseTo([50,150,50,-133][i],6));
+  expect(r.frame).toMatchObject({containsAabb:false,scope:'conceptual-frame-not-clearance'});expect(r.sourceRoutes).toBe('not-materialized-in-project');
+  expect(r.overlaps.filter(o=>o.relation==='other-geometry'&&o.polygonPositiveAreaMm2>0)).toEqual([]);expect(r.overlaps.find(o=>o.relation==='comparison-original')?.polygonPositiveAreaMm2).toBeCloseTo(819600,3);
+  expect(doc.fixtures).toHaveLength(22);expect(doc.project.planningReference!.gaps).toHaveLength(5);expect([r.fulfillment,r.physicalCertification,r.defaultExport]).toEqual([false,false,false]);
+  const file=value(await exportDimensionReferenceSidecar(s,before,doc));expect(parseDocument(file)).toBeNull();expect(value(await parseDimensionReferenceSidecar(file,before,doc))).toEqual(s);
+  expect(await createDimensionReferenceSidecar(before,doc,[{...entry,nearSha256:bw.nearSha256}])).toEqual({ok:false,reason:'source-mismatch'});expect(raw(doc)).toBe(before);
  });
  it('reference rotation uses exact rectangle, not frozen AABB or support',async()=>{
   const doc=base(),s=await create(doc,[{...bwEntry,xMm:3000,yMm:2000,rotationDeg:90,comparisonFixtureId:undefined}].map(x=>Object.fromEntries(Object.entries(x).filter(([,v])=>v!==undefined))));
