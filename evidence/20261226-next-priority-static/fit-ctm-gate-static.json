@@ -1,0 +1,37 @@
+{
+  "base": "mbco-dossier-adopted-m9-pair-app-current",
+  "paths": [
+    {
+      "path": "src/components/Editor2D.tsx",
+      "pre": "7f6c3b1115e51931020867f2dba5496b93f66533",
+      "post": "827f1b7da45297a9e894d2555b55b2779d4c7bcc",
+      "newline": "CRLF",
+      "replacements": [
+        {
+          "old": "export function renderedFitCommitGate2D(renderedTransform:string|null,expected:Readonly<Viewport>,retriesRemaining:number):'ready'|'retry'|'abort' {\n  if(renderedTransform===viewportTransform2D(expected))return 'ready';\n  return retriesRemaining>0?'retry':'abort';\n}",
+          "new": "/** Compare the browser's rendered CTM as well as its exact DOM attribute.\n * Chromium exposes float32-backed SVG matrices. The small numeric envelope\n * below covers representation only (maximum .05px translation); it does not\n * change the fit extents, camera target, retry budget, or public safety gutter. */\nexport function renderedFitCommitGate2D(renderedTransform:string|null,expected:Readonly<Viewport>,retriesRemaining:number,\n  renderedMatrix:Readonly<{a:number;b:number;c:number;d:number;e:number;f:number}>|null,\n  svgOrigin:Readonly<{left:number;top:number}>):'ready'|'retry'|'abort' {\n  const same=(actual:number,target:number)=>Number.isFinite(actual)&&Number.isFinite(target)\n    &&Math.abs(actual-target)<=Math.min(.05,Math.max(1e-5,Math.abs(target)*2**-22));\n  if(renderedTransform===viewportTransform2D(expected)&&renderedMatrix\n    &&same(renderedMatrix.a,expected.scale)&&same(renderedMatrix.d,expected.scale)\n    &&same(renderedMatrix.b,0)&&same(renderedMatrix.c,0)\n    &&same(renderedMatrix.e,svgOrigin.left+expected.x)&&same(renderedMatrix.f,svgOrigin.top+expected.y))return 'ready';\n  return retriesRemaining>0?'retry':'abort';\n}"
+        },
+        {
+          "old": "        const gate=renderedFitCommitGate2D(group.getAttribute('transform'),expected,retriesRemaining);",
+          "new": "        const svgRect = svg.getBoundingClientRect();\n        const gate=renderedFitCommitGate2D(group.getAttribute('transform'),expected,retriesRemaining,group.getScreenCTM(),svgRect);"
+        },
+        {
+          "old": "        const svgRect = svg.getBoundingClientRect();\n        const toolsRect = currentContainer.querySelector('.editor2d-tools')?.getBoundingClientRect();",
+          "new": "        const toolsRect = currentContainer.querySelector('.editor2d-tools')?.getBoundingClientRect();"
+        }
+      ]
+    },
+    {
+      "path": "src/components/Editor2D.test.tsx",
+      "pre": "5c3d3ee70f18d29da7db11fae20028a423a5f10e",
+      "post": "add02cb318be5a9ed108cf242a46af50d28d3e74",
+      "newline": "LF",
+      "replacements": [
+        {
+          "old": "    expect(renderedFitCommitGate2D(viewportTransform2D(initial),expected,8)).toBe('retry');\n    expect(renderedFitCommitGate2D(viewportTransform2D(initial),expected,0)).toBe('abort');\n    expect(renderedFitCommitGate2D(null,expected,0)).toBe('abort');\n    expect(renderedFitCommitGate2D(viewportTransform2D(expected),expected,0)).toBe('ready');\n    expect(renderedFitCommitGate2D(viewportTransform2D({...expected,x:83.99998474121094}),expected,1)).toBe('retry');",
+          "new": "    const origin={left:280,top:50};\n    const ctm={a:Math.fround(expected.scale),b:0,c:0,d:Math.fround(expected.scale),e:Math.fround(origin.left+expected.x),f:Math.fround(origin.top+expected.y)};\n    expect(renderedFitCommitGate2D(viewportTransform2D(initial),expected,8,ctm,origin)).toBe('retry');\n    expect(renderedFitCommitGate2D(viewportTransform2D(initial),expected,0,ctm,origin)).toBe('abort');\n    expect(renderedFitCommitGate2D(null,expected,0,ctm,origin)).toBe('abort');\n    expect(renderedFitCommitGate2D(viewportTransform2D(expected),expected,0,ctm,origin)).toBe('ready');\n    expect(renderedFitCommitGate2D(viewportTransform2D({...expected,x:83.99998474121094}),expected,1,ctm,origin)).toBe('retry');\n    expect(renderedFitCommitGate2D(viewportTransform2D(expected),expected,1,null,origin)).toBe('retry');\n    expect(renderedFitCommitGate2D(viewportTransform2D(expected),expected,0,null,origin)).toBe('abort');\n  });\n\n  it('does not consume a fit pass with the observed prior-pose CTM even if the new transform attribute is exact',()=>{\n    // A0 same-source 320px actual diagnostic: attr 22.5, CTM 192; the\n    // stale extent predicted the observed bad next scale 3.4618869292846526.\n    const view={x:70,y:156.5,scale:22.5},origin={left:0,top:105};\n    const stale={a:192,d:192,b:0,c:0,e:-963.2000122070312,f:-1453.495361328125};\n    const attr=viewportTransform2D(view);\n    expect(renderedFitCommitGate2D(attr,view,8,stale,origin)).toBe('retry');\n    expect(renderedFitCommitGate2D(attr,view,0,stale,origin)).toBe('abort');\n    expect(renderedFitCommitGate2D(attr,view,7,{a:22.5,d:22.5,b:0,c:0,e:70,f:261.5},origin)).toBe('ready');\n    // The old CTM can also have the same scale but a stale translation.\n    expect(renderedFitCommitGate2D(attr,view,1,{a:22.5,d:22.5,b:0,c:0,e:70,f:239.439697265625},origin)).toBe('retry');\n    expect(renderedFitCommitGate2D(attr,view,1,{a:22.5,d:22.5,b:0,c:0,e:NaN,f:261.5},origin)).toBe('retry');\n    expect(renderedFitCommitGate2D(attr,view,1,{a:22.5,d:22.5,b:.01,c:0,e:70,f:261.5},origin)).toBe('retry');"
+        }
+      ]
+    }
+  ]
+}
