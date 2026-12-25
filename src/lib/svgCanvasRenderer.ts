@@ -405,6 +405,9 @@ export interface SvgRasterOptions {
   width: number;
   height: number;
   background?: string;
+  /** Opt-in high-resolution text shaping only. Logical SVG geometry and
+   * physical text size stay unchanged; default keeps the original renderer. */
+  textRasterWorkingScale?: number;
   /** Pre-decoded raster images keyed by `href` (data URLs). Missing images are skipped. */
   images?: ReadonlyMap<string, CanvasImageSource>;
   createPath?: PathFactory;
@@ -638,7 +641,14 @@ function drawText(state: RenderState, node: SvgNode, style: PaintStyle, matrix: 
   runs[0]!.text = runs[0]!.text.replace(/^\s+/, '');
   runs[runs.length - 1]!.text = runs[runs.length - 1]!.text.replace(/\s+$/, '');
   const { ctx } = state;
-  setTransform(ctx, matrix);
+  const requestedTextScale=state.options.textRasterWorkingScale;
+  const textScale=typeof requestedTextScale==='number'&&Number.isFinite(requestedTextScale)&&requestedTextScale>=1&&requestedTextScale<=64?requestedTextScale:1;
+  // Shape at the actual raster pixel font size, not at 3–6px logical
+  // millimetres. Inverse linear transform keeps the same physical baseline,
+  // size and rotation; translation is already in device pixels.
+  const textMatrix:Matrix=textScale===1?matrix:[matrix[0]/textScale,matrix[1]/textScale,matrix[2]/textScale,matrix[3]/textScale,matrix[4],matrix[5]];
+  const scaledFont=(s:PaintStyle)=>fontString(textScale===1?s:{...s,fontSize:s.fontSize*textScale});
+  setTransform(ctx, textMatrix);
   let penX = length(node.attributes.x) + length(node.attributes.dx);
   let penY = length(node.attributes.y) + length(node.attributes.dy);
   const chunks: { runs: { run: TextRun; x: number; y: number; width: number }[]; anchor: string }[] = [];
@@ -649,8 +659,8 @@ function drawText(state: RenderState, node: SvgNode, style: PaintStyle, matrix: 
     if (run.y !== null) penY = run.y;
     penX += run.dx;
     penY += run.dy;
-    ctx.font = fontString(run.style);
-    const width = ctx.measureText(run.text).width;
+    ctx.font = scaledFont(run.style);
+    const width = ctx.measureText(run.text).width / textScale;
     if (startsChunk || chunks.length === 0) chunks.push({ runs: [], anchor: run.style.textAnchor });
     chunks[chunks.length - 1]!.runs.push({ run, x: penX, y: penY, width });
     penX += width;
@@ -660,7 +670,7 @@ function drawText(state: RenderState, node: SvgNode, style: PaintStyle, matrix: 
     const shift = chunk.anchor === 'middle' ? -total / 2 : chunk.anchor === 'end' ? -total : 0;
     for (const { run, x, y } of chunk.runs) {
       const runStyle = run.style;
-      ctx.font = fontString(runStyle);
+      ctx.font = scaledFont(runStyle);
       ctx.textAlign = 'left';
       ctx.textBaseline = textBaseline(runStyle.dominantBaseline);
       const fill = resolvePaint(state, runStyle.fill, matrix);
@@ -669,14 +679,14 @@ function drawText(state: RenderState, node: SvgNode, style: PaintStyle, matrix: 
         if (!fill || runStyle.fillOpacity <= 0) return;
         ctx.globalAlpha = opacity * runStyle.fillOpacity;
         ctx.fillStyle = fill;
-        ctx.fillText(run.text, x + shift, y);
+        ctx.fillText(run.text, (x + shift)*textScale, y*textScale);
       };
       const paintStroke = () => {
         if (!stroke || runStyle.strokeOpacity <= 0 || runStyle.strokeWidth <= 0) return;
         ctx.globalAlpha = opacity * runStyle.strokeOpacity;
         ctx.strokeStyle = stroke;
-        applyStroke(ctx, runStyle);
-        ctx.strokeText(run.text, x + shift, y);
+        applyStroke(ctx,textScale===1?runStyle:{...runStyle,strokeWidth:runStyle.strokeWidth*textScale,strokeDasharray:runStyle.strokeDasharray.map(v=>v*textScale),strokeDashoffset:runStyle.strokeDashoffset*textScale});
+        ctx.strokeText(run.text, (x + shift)*textScale, y*textScale);
       };
       if (paintOrderStrokeFirst(runStyle)) {
         paintStroke();

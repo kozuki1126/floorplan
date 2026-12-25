@@ -157,3 +157,21 @@ describe('svgCanvasRenderer drawing', () => {
     expect(calls.every((call) => call.transform.every(Number.isFinite))).toBe(true);
   });
 });
+
+describe('equipment opt-in text working resolution',()=>{
+ it('scales font shaping, coordinates and stroke without moving device baseline or non-text geometry',()=>{
+  const svg='<svg viewBox="0 0 420 297"><rect x="10" y="10" width="20" height="30"/><text x="210" y="61" font-size="3.5" text-anchor="middle">公称本体</text><text x="20" y="254" font-size="3.2" transform="rotate(90 20 254)" stroke="#123" stroke-width=".2" stroke-dasharray=".5 1">参考</text></svg>';
+  function run(scale?:number){
+   const {ctx,calls}=recordingContext();
+   ctx.measureText=(value:string)=>({width:value.length*Number(ctx.font.match(/([0-9.]+)px/)?.[1]??0)});
+   renderSvgToContext(ctx as never,parseSvg(svg),{width:4200,height:2970,createPath:(d?:string)=>new RecordingPath(d) as never,textRasterWorkingScale:scale});
+   return calls;
+  }
+  const a=run(),b=run(10),fills=(calls:Call[])=>calls.filter(x=>x.op==='fillText'||x.op==='strokeText');
+  const device=(c:Call)=>{const [,x,y]=c.args as [string,number,number],m=c.transform;return [m[0]!*x+m[2]!*y+m[4]!,m[1]!*x+m[3]!*y+m[5]!].map(v=>Math.round(v*1e6)/1e6);};
+  expect(fills(a).map(device)).toEqual(fills(b).map(device));
+  expect(fills(a)[0]?.font).toContain('3.5px');expect(fills(b)[0]?.font).toContain('35px');expect(fills(b)[2]?.dash).toEqual([5,10]);
+  expect(a.filter(x=>x.op==='fill')).toEqual(b.filter(x=>x.op==='fill'));
+  expect(run(100)).toEqual(a);
+ });
+});

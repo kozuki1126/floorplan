@@ -95,7 +95,9 @@ export async function equipmentDrawingPdfBlob(doc:FloorplanDocument,fixtureId:st
   if(typeof document==='undefined')throw new Error('単体機器PDFにはブラウザが必要です');
   const canvas=document.createElement('canvas');canvas.width=4200;canvas.height=2970;
   const ctx=canvas.getContext('2d',{alpha:false});if(!ctx)throw new Error('PDF描画領域を確保できません');
-  renderSvgToContext(ctx,split.rasterRoot,{width:canvas.width,height:canvas.height,background:'#fff'});
+  // Equip paper coordinates are mm; shape Japanese text at raster pixel size.
+  // Only this hybrid raster text layer opts in. Native W/D/H remain untouched.
+  renderSvgToContext(ctx,split.rasterRoot,{width:canvas.width,height:canvas.height,background:'#fff',textRasterWorkingScale:canvas.width/420});
   const pdf=new jsPDF({unit:'mm',format:'a3',orientation:'landscape',compress:true,precision:10});
   pdf.setFileId(meta.fileId);
   const created=new Date(meta.revision);pdf.setCreationDate(Number.isFinite(created.getTime())?created:new Date('2000-01-01T00:00:00.000Z'));
