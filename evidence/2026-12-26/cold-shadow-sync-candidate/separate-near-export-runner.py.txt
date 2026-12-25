@@ -1,0 +1,60 @@
+"""Separate output-only user flow. No cold performance/strict rendering claim.
+python export.py DIST --sample app26|nkb --expected-build SHA --reference JSON --reference-sha SHA --source-root SRC --output NEWDIR
+Run after coordinator release only; independent raw audit scripts consume the saved GLB and loaded.json.
+"""
+import argparse,json,hashlib,threading,http.server,socketserver,functools,traceback,struct
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+p=argparse.ArgumentParser();p.add_argument('dist',type=Path);p.add_argument('--sample',required=True,choices=['app26','nkb']);p.add_argument('--expected-build',required=True);p.add_argument('--reference',type=Path,required=True);p.add_argument('--reference-sha',required=True);p.add_argument('--source-root',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args()
+sha=lambda f:hashlib.sha256(f.read_bytes()).hexdigest()
+C={
+'app26':{'scene':'apparel-cutaway-room-east-trial','refs':['26c8cf0f98be552be1ad68da3f1ebcb7792851c446741b9321dd1cc12d9af051','9659e19dc6fcb03f8ffcdb52b30ee5de0a5480d7c27e17ba0abb261c9efb31fb'],'manifest':'a2f538cadb03babc71009332d5a9d94d3a96d9db2620200ba25b1f4269c346e8','pid':'storeexpress-61-830-2-1-white-cutaway-h900-reference','revision':'0.1.0','near':'5b91d0c30f763b310abb7e4ac5f8f79f28bf9b40ee2dd98e62f7c26e2e6eb15a','bytes':184804,'count':1,'tri':3624,'mesh':4,'dims':[1200,600,900],'fixtureCount':17,'gaps':4},
+'nkb':{'scene':'bakery-nkb120-display-trial','refs':['d12ee6e4c609ca14d21f00448295171877d7a39b6739bf57da599e5128d0036a','e5e58e0f5fb2c102c5056fc69f12846f1d1f44035853aa361e84e67166042ca7'],'manifest':'a563d11608beab1014868fd20e0e4426bb3851146f29c9ce3f4569289d44ec2b','pid':'aichi-display-nkb120-back-open-box-shelf-reference','revision':'0.1.1','near':'a5844ca1e882d5d2708710f1dfa8aeb12e9d6836f7288e1a03933b9cd8ef622a','bytes':63396,'count':2,'tri':1132,'mesh':5,'dims':[1200,600,1500],'fixtureCount':11,'gaps':8}}
+q=C[a.sample];dist=a.dist.resolve();source=a.source_root.resolve();out=a.output.resolve();reference=a.reference.resolve()
+assert sha(dist/'index.html')==a.expected_build and sha(reference)==a.reference_sha and a.reference_sha in q['refs']
+manifest=source/'assets/samples'/(q['scene']+'.json');asset=source/'src/assets/builtin'/(q['pid']+'-v'+q['revision']+'-near.glb')
+assert sha(manifest)==q['manifest'] and sha(asset)==q['near'] and asset.stat().st_size==q['bytes']
+expected=json.loads(reference.read_text());assert expected['project']['id']=='business-sample-'+q['scene'] and len(expected['fixtures'])==q['fixtureCount'] and len(expected['project']['planningReference']['gaps'])==q['gaps']
+targets={f['id']:f for f in expected['fixtures'] if f.get('assetPresetId')==q['pid']};assert len(targets)==q['count']
+out.mkdir(parents=True,exist_ok=False)
+r={'scope':'ordinary GLB Near export only; not cold viewport/strict performance proof. independent raw accessor audit pending. support/load/install/operation/hardware certification unverified','sample':a.sample,'build':a.expected_build,'referenceSha':a.reference_sha,'manifestSha':q['manifest'],'sourceNearSha':q['near'],'errors':[],'targets':list(targets)}
+def canonical(d):return {k:v for k,v in d.items() if k!='updatedAt'}
+class Quiet(http.server.SimpleHTTPRequestHandler):
+ def log_message(self,*args):pass
+srv=socketserver.TCPServer(('127.0.0.1',0),functools.partial(Quiet,directory=str(dist)));threading.Thread(target=srv.serve_forever,daemon=True).start()
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path='/tmp/gk-chromium/chromium',args=['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage'],headless=True);c=b.new_context(viewport={'width':1440,'height':900},accept_downloads=True);page=c.new_page();page.set_default_timeout(25000);page.on('pageerror',lambda e:r['errors'].append(str(e)))
+ def doc(name):
+  page.get_by_role('tab',name='出力').click()
+  with page.expect_download(timeout=30000) as d:page.get_by_role('button',name='JSON プロジェクト保存',exact=False).click()
+  f=out/name;d.value.save_as(str(f));return f,json.loads(f.read_text())
+ try:
+  page.goto('http://127.0.0.1:'+str(srv.server_address[1])+'/');assert '?' not in page.url
+  page.get_by_role('tab',name='出力').click();menu=page.get_by_role('combobox',name='業態別設計サンプル')
+  assert menu.locator('option').count()==26 and menu.locator('option[value="'+q['scene']+'"]').count()==1
+  menu.select_option(q['scene']);page.get_by_role('button',name='選択中の業態サンプルを読み込む').click();page.get_by_role('button',name='読み込んで置き換える',exact=True).click()
+  page.get_by_role('tab',name='編集').click();page.locator('button[data-group-value="plan"]').click();page.get_by_role('button',name='図面全体を表示').click()
+  before,loaded=doc('loaded.json');r['loadedExactExceptTime']=canonical(loaded)==canonical(expected);assert r['loadedExactExceptTime']
+  r['loadedSha']=sha(before);assert page.locator('canvas[aria-label="店舗3Dプレビュー"]').count()==0
+  # User-visible export from plan. App may internally mount an export scene;
+  # this is not normal cold viewport proof. No hidden render is requested here.
+  with page.expect_download(timeout=90000) as dl:page.get_by_role('button',name='GLB 3Dモデル',exact=False).click(timeout=35000)
+  glb=out/'actual-near.glb';dl.value.save_as(str(glb));raw=glb.read_bytes();magic,ver,total=struct.unpack_from('<4sII',raw);assert (magic,ver,total)==(b'glTF',2,len(raw))
+  n,tag=struct.unpack_from('<I4s',raw,12);assert tag==b'JSON';g=json.loads(raw[20:20+n]);extras=[node.get('extras',{}) for node in g['nodes'] if node.get('extras',{}).get('importedAssetVerifiedPresetId')==q['pid']]
+  r['targetNearMetadata']=extras;r['exportSha256']=sha(glb);r['exportBytes']=len(raw)
+  expect_dims=dict(zip(('width','depth','height'),q['dims']))
+  assert len(extras)==len(targets) and {e.get('selectableId') for e in extras}==set(targets)
+  for e in extras:
+   f=targets[e['selectableId']]
+   assert e['importedAssetVerifiedSha256']==q['near'] and e['importedAssetVerifiedLod']=='near' and e['importedAssetUniformScaleMicrounits']==1000000
+   assert e['importedAssetId']=='builtin-'+q['pid']+'-'+q['revision']+'-near-'+q['near'][:12]
+   assert e['importedAssetRenderedTriangleCount']==q['tri'] and e['importedAssetRenderableMeshCount']==q['mesh']
+   assert e['importedAssetSourceSizeMm']==expect_dims and e['importedAssetFittedSizeMm']==expect_dims and e['importedAssetTargetEnvelopeMm']==expect_dims
+   assert e['importedAssetRotationMilliDegrees']==round(f['rotation']*1000) and e['importedAssetPlacementBaseElevationMm']==0
+   assert e['importedAssetSupportSurfaceStatus']=='excluded-reference-only' and e['importedAssetInstallationStatus']=='unverified'
+  r['metadataExact']=True
+  after,_=doc('after.json');r['documentByteInvariant']=before.read_bytes()==after.read_bytes();r['sourceByteInvariant']=sha(reference)==a.reference_sha and sha(manifest)==q['manifest'] and sha(asset)==q['near'];assert r['documentByteInvariant'] and r['sourceByteInvariant']
+ except Exception as e:r['errors'].append(str(e));r['exception']=traceback.format_exc()
+ finally:b.close();srv.shutdown();srv.server_close()
+r['outcome']='NEAR_EXPORT_METADATA_PASS_RAW_ACCESSOR_PENDING' if not r['errors'] and r.get('metadataExact') and r.get('documentByteInvariant') else 'NEAR_EXPORT_HOLD'
+(out/'receipt.json').write_text(json.dumps(r,ensure_ascii=False,indent=2));print(json.dumps({k:v for k,v in r.items()if k!='targetNearMetadata'},ensure_ascii=False));raise SystemExit(0 if r['outcome'].startswith('NEAR_EXPORT_METADATA_PASS') else 1)

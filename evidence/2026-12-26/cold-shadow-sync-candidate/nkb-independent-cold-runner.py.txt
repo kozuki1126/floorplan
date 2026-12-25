@@ -1,0 +1,151 @@
+"""Single ordinary cold NKB11 lane, no diagnosis query, no extra camera or GLB export.
+Explicit root CPU/GPU slot only. A0 captures the control; B1 and B2 are predeclared independent candidate cold lanes.
+Example: python run.py DIST --lane B1 --expected-build SHA --source-root SRC --reference FILE --reference-sha SHA --output NEWDIR
+"""
+import argparse,hashlib,json,threading,http.server,socketserver,functools,time,base64,math,traceback
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+p=argparse.ArgumentParser();p.add_argument('dist',type=Path);p.add_argument('--lane',required=True,choices=['A0','B1','B2']);p.add_argument('--expected-build',required=True);p.add_argument('--source-root',type=Path,required=True);p.add_argument('--reference',type=Path,required=True);p.add_argument('--reference-sha',required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args()
+sha=lambda f:hashlib.sha256(f.read_bytes()).hexdigest()
+dist=a.dist.resolve();out=a.output.resolve();source=a.source_root.resolve();reference=a.reference.resolve()
+assert sha(dist/'index.html')==a.expected_build
+assert sha(reference)==a.reference_sha and a.reference_sha in ('d12ee6e4c609ca14d21f00448295171877d7a39b6739bf57da599e5128d0036a','e5e58e0f5fb2c102c5056fc69f12846f1d1f44035853aa361e84e67166042ca7')
+manifest=source/'assets/samples/bakery-nkb120-display-trial.json'
+assert sha(manifest)=='a563d11608beab1014868fd20e0e4426bb3851146f29c9ce3f4569289d44ec2b'
+PID='aichi-display-nkb120-back-open-box-shelf-reference'
+GLBS={'near':('a5844ca1e882d5d2708710f1dfa8aeb12e9d6836f7288e1a03933b9cd8ef622a',63396),'mid':('b478a697971297e93ea00298f3ba18ba08cb1a8f26bb36405c1d18361d3eca20',50460),'far':('b231a0ab9b07b414a3a443c0cf5d0ba1c91dbf8f18cc8de9cff8ee6003646895',32452)}
+for lod,(h,n) in GLBS.items():
+ f=source/'src/assets/builtin'/f'{PID}-v0.1.1-{lod}.glb';assert sha(f)==h and f.stat().st_size==n
+expected=json.loads(reference.read_text())
+assert expected['project']['id']=='business-sample-bakery-nkb120-display-trial' and len(expected['fixtures'])==11 and len(expected['walls'])==0 and len(expected['openings'])==0 and len(expected['zones'])==4 and len(expected['project']['planningReference']['gaps'])==8
+targets=sorted([f for f in expected['fixtures'] if f.get('assetPresetId')==PID],key=lambda f:f['id']);assert len(targets)==2;target=targets[0]
+assert [[f[k] for k in ('x','y','width','depth','height','rotation')] for f in targets]==[[5.25,7.4,1.2,.6,1.5,180],[5.25,9.6,1.2,.6,1.5,180]] and all(f.get('placementMode')=='floor' and 'supportFixtureId' not in f for f in targets)
+skip_ids=[]
+expected_counts={'fastBuiltinRequestedCount':'11','fastBuiltinReadyCount':'11','fastBuiltinFailedCount':'0','fastBuiltinTriangles':'4748','fastBuiltinSourceTriangles':'4744','fastBuiltinTransparentMeshes':'2','fastBuiltinDraws':'64','fastBuiltinBytes':'336412','fastBuiltinProofWebglError':'0','fastBuiltinProofContextLost':'false','fastBuiltinBudgetSkippedCount':'0'}
+out.mkdir(parents=True,exist_ok=False)
+r={'lane':a.lane,'mode':'ordinary cold software gate, one viewing:fast:work, no diagnostic query or extra export/camera','build':a.expected_build,'referenceSha':a.reference_sha,'manifestSha':sha(manifest),'sourceGlbHashesAndBytes':GLBS,'errors':[],'consoleErrors':[],'cdpExceptions':[],'dataset':None,'strictAppGatePass':False,'strictIndependentBoundedPass':False,'scope':'runtime SWIFTSHADER only; separate Near GLB audit not executed; no installation, support or hardware certification'}
+def canonical(d):
+ # Only the established top-level save timestamp can differ from independent
+ # input exported earlier. All model/project/asset/planning/view fields must match.
+ return {k:v for k,v in d.items() if k!='updatedAt'}
+def numeric(v):
+ try:return float(v) if math.isfinite(float(v)) else None
+ except (ValueError,TypeError):return None
+def native_exact(ds):
+ try:
+  if ds.get('webglRendererClass')!='software' or ds.get('fastBuiltinVariant')!='authenticated-native-lambert' or ds.get('importedModelRequestCount')!='11' or ds.get('importedModelAcceptedCount')!='11':return False
+  if not all(ds.get(k)==v for k,v in expected_counts.items()):return False
+  if sorted(json.loads(ds.get('fastBuiltinBudgetSkippedFixtureIds','[]')))!=skip_ids or target['id'] in skip_ids or json.loads(ds.get('fastBuiltinDuplicateFixtureIds','[]')):return False
+  # Existing mixed native admission may be direct (no batch state) or actual
+  # committed batch. Neither branch bypasses positive real proof timing/GL.
+  v=numeric(ds.get('fastBuiltinProofRenderMs'))
+  if v is None or v<=0:return False
+  state=ds.get('fastBuiltinBatchState')
+  proof=json.loads(ds.get('fastBuiltinBatchProof','{}'))
+  if state is None:return not proof
+  return state=='committed' and proof.get('roots')==11 and proof.get('expectedMeshes')==proof.get('observedMeshes') and proof.get('expectedNativeDraws')==proof.get('observedNativeDraws')==64 and proof.get('preGlError')==proof.get('postGlError')==0 and proof.get('contextLost') is False
+ except (ValueError,TypeError,KeyError):return False
+def strict_app(ds):
+ return native_exact(ds) and ds.get('qualityBuildStage')=='rendered' and ds.get('candidateProgramValidation')=='pass' and ds.get('requestedQualityKey')==ds.get('renderedQualityKey')=='viewing:fast:work' and ds.get('qualityFallback')!='baseline-program-stabilization'
+def history(ds):
+ return [h for h in json.loads(ds.get('candidateProgramAuditHistory','[]')) if h.get('key')=='viewing:fast:work' and h.get('stage')=='fast']
+def sync_exact(ds):
+ try:
+  v=json.loads(ds.get('coldShadowLightStateSync','{}'))
+  if v.get('state')!='synchronized-no-draw' or v.get('reason')!='empty-root-live-light-state' or v.get('key')!='viewing:fast:work' or v.get('stage')!='fast' or v.get('revision')!='185' or v.get('materialsPrepared')!=0:return False
+  before=v.get('before');after=v.get('after')
+  if before!=after or not isinstance(before,dict):return False
+  if set(before)!=set(['programIds','frame','calls','triangles','lines','points','geometries','textures']):return False
+  ids=before.get('programIds')
+  if not isinstance(ids,list) or not all(type(n)is int and n>=0 for n in ids) or len(set(ids))!=len(ids):return False
+  if not all(type(before[k])is int and before[k]>=0 for k in ('frame','calls','triangles','lines','points','geometries','textures')):return False
+  elapsed=numeric(v.get('elapsedMs'));first=numeric(ds.get('candidateFirstLiveRenderMs'))
+  if elapsed is None or first is None or elapsed<0 or elapsed>first:return False
+  g=v.get('generation');dg=ds.get('qualityTransitionGeneration')
+  if g is not None:return dg is not None and str(g)==dg
+  # The existing optimistic editing→viewing requested detailed, then software
+  # fallback selects fast; pending.transitionGeneration is deliberately absent
+  # when its key differs from that optimistic key. Fresh one-swap receipt only.
+  return isinstance(ds.get('qualityTransitionKey'),str) and ds['qualityTransitionKey'].endswith('viewing:detailed:work') and ds.get('qualityFallback')=='software-webgl-fast'
+ except (ValueError,TypeError,KeyError):return False
+class Quiet(http.server.SimpleHTTPRequestHandler):
+ def log_message(self,*args):pass
+srv=socketserver.TCPServer(('127.0.0.1',0),functools.partial(Quiet,directory=str(dist)));threading.Thread(target=srv.serve_forever,daemon=True).start()
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path='/tmp/gk-chromium/chromium',args=['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage'],headless=True)
+ c=b.new_context(viewport={'width':1440,'height':900},accept_downloads=True);page=c.new_page();page.set_default_timeout(25000)
+ page.on('pageerror',lambda e:r['errors'].append(str(e)))
+ page.on('console',lambda m:r['consoleErrors'].append(m.text) if m.type=='error' else None)
+ cdp=c.new_cdp_session(page);cdp.on('Runtime.exceptionThrown',lambda e:r['cdpExceptions'].append(e));cdp.send('Runtime.enable')
+ def cap(name):
+  f=out/(name+'.png');f.write_bytes(base64.b64decode(cdp.send('Page.captureScreenshot',{'format':'png','fromSurface':True})['data']))
+  return {'name':f.name,'sha256':sha(f)}
+ def doc(name):
+  page.get_by_role('tab',name='出力').click()
+  with page.expect_download(timeout=30000) as d:page.get_by_role('button',name='JSON プロジェクト保存',exact=False).click()
+  f=out/name;d.value.save_as(str(f));return f,json.loads(f.read_text())
+ try:
+  print('ordinary lane',a.lane,flush=True)
+  page.goto('http://127.0.0.1:'+str(srv.server_address[1])+'/');assert not page.url.split('/')[-1].startswith('?') and '?' not in page.url
+  page.get_by_role('tab',name='出力').click();menu=page.get_by_role('combobox',name='業態別設計サンプル')
+  assert menu.locator('option').count()==26
+  assert menu.locator('option[value="bakery-nkb120-display-trial"]').count()==1
+  menu.select_option('bakery-nkb120-display-trial');page.get_by_role('button',name='選択中の業態サンプルを読み込む').click();page.get_by_role('button',name='読み込んで置き換える',exact=True).click()
+  page.get_by_role('tab',name='編集').click();page.locator('button[data-group-value="plan"]').click();page.get_by_role('button',name='図面全体を表示').click()
+  before,loaded=doc('loaded.json');r['loadedSha']=sha(before);r['loadedExactExceptTime']=canonical(loaded)==canonical(expected);assert r['loadedExactExceptTime']
+  page.get_by_role('tab',name='編集').click();page.locator('button[data-group-value="plan"]').click()
+  targetEl=page.locator('#floorplan-editor-fixture-'+target['id']);targetEl.focus();targetEl.press('Enter')
+  canvas=page.locator('canvas[aria-label="店舗3Dプレビュー"]');assert canvas.count()==0
+  view=page.locator('button[data-group-value="viewing"]');view.click();page.wait_for_function("document.querySelector('button[data-group-value=viewing]')?.getAttribute('aria-pressed')==='true'");assert canvas.count()==0
+  r['viewFirstNoContext']=True
+  page.locator('button[data-group-value="three"]').click();canvas.wait_for();assert view.get_attribute('aria-pressed')=='true'
+  start=time.monotonic();prev=None;stable=0
+  while time.monotonic()-start<40:
+   page.wait_for_timeout(350);ds=canvas.evaluate('(e)=>({...e.dataset})');r['dataset']=ds
+   if ds.get('candidateProgramAttribution') or ds.get('candidateProgramAttributionStatus'):raise AssertionError('diagnostic trace unexpectedly active')
+   if ds.get('qualityBuildStage')=='failed' or ds.get('fastBuiltinBatchState')=='rolled-back':break
+   k=(ds.get('qualityBuildStage'),ds.get('candidateProgramValidation'),ds.get('renderedQualityKey'),ds.get('fastBuiltinReadyCount'),ds.get('fastBuiltinRequestedCount'),ds.get('fastBuiltinProofWebglError'))
+   stable=stable+1 if k==prev else 0;prev=k
+   if stable>=2 and native_exact(ds) and ds.get('qualityBuildStage')=='rendered' and ds.get('candidateProgramValidation') in ('pass','degraded-baseline'):break
+  r['harnessWaitSeconds']=round(time.monotonic()-start,3);assert r['dataset'] is not None
+  ds=r['dataset'];r['nativeExact']=native_exact(ds);r['strictAppGatePass']=strict_app(ds)
+  frames=numeric(ds.get('candidateProgramStabilizationFrameCount'));ms=numeric(ds.get('candidateProgramStabilizationMs'));stableframes=numeric(ds.get('candidateProgramStableFrameCount'))
+  r['strictIndependentBoundedPass']=bool(r['strictAppGatePass'] and frames is not None and 1<=frames<=6 and ms is not None and ms<=3000 and stableframes is not None and stableframes>=2)
+  h=history(ds);r['candidateProgramHistory']=h;r['firstSecondProgramAuditPresent']=len(h)>=2 and h[0].get('outcome')=='checkpoint' and sum(x.get('outcome')=='checkpoint' for x in h)==1
+  r['secondFrameDelta']=h[1].get('delta') if r['firstSecondProgramAuditPresent'] else None
+  r['secondFrameUnexpected']=h[1].get('unexpected') if r['firstSecondProgramAuditPresent'] else None
+  r['secondFrameNoGrowth']=r['firstSecondProgramAuditPresent'] and r['secondFrameDelta']==0 and r['secondFrameUnexpected']==[]
+  r['syncReceipt']=json.loads(ds.get('coldShadowLightStateSync','{}'));r['syncNoDrawExact']=sync_exact(ds)
+  r['viewportBounds']=canvas.bounding_box()
+  r['canvasPixelSize']=canvas.evaluate('(e)=>({width:e.width,height:e.height,dpr:window.devicePixelRatio})')
+  r['canvasOverlayBounds']=canvas.evaluate("""(e)=>{
+    const panel=e.closest('.three-panel'); if(!panel) return null;
+    return [...panel.children].filter(x=>!x.classList.contains('three-canvas')).flatMap(x=>{
+      const b=x.getBoundingClientRect(),s=getComputedStyle(x);
+      return b.width>0&&b.height>0&&s.display!=='none'&&s.visibility!=='hidden'?[{tag:x.tagName,role:x.getAttribute('role'),className:String(x.className),x:b.x,y:b.y,width:b.width,height:b.height}]:[];
+    });
+  }""")
+  r['cameraEvidence']={k:v for k,v in ds.items() if k.startswith('camera') or k.startswith('selectionFocus') or k in ('drawCalls','renderedTriangles','renderedLines','shaderProgramCount','pixelRatio','requestedQualityKey','renderedQualityKey')}
+  r['overview']=cap('ordinary-overview')
+  after,_=doc('after.json');r['documentByteInvariant']=before.read_bytes()==after.read_bytes();r['sourceByteInvariant']=sha(reference)==a.reference_sha and sha(manifest)==r['manifestSha']
+  assert r['documentByteInvariant'] and r['sourceByteInvariant']
+  r['captureCompleted']=True
+ except Exception as e:
+  r['errors'].append(str(e));r['exception']=traceback.format_exc()
+  try:r['failureScreenshot']=cap('failure-observed')
+  except Exception:pass
+ finally:
+  cdp.detach();b.close();srv.shutdown();srv.server_close()
+# Preserve actual baseline HOLD, never use it to pass B. Existing software
+# fallback console message on a control is recorded, not suppressed.
+r['unexpectedConsoleErrors']=[e for e in r['consoleErrors'] if not (a.lane=='A0' and '3D fast baseline exceeded the bounded program stabilization gate' in e)]
+common=bool(r.get('captureCompleted') and not r['errors'] and not r['cdpExceptions'] and not r['unexpectedConsoleErrors'] and r.get('nativeExact') and isinstance(r.get('canvasOverlayBounds'),list) and r.get('viewportBounds') and r.get('canvasPixelSize'))
+if a.lane in ('B1','B2'):
+ qualified=bool(common and r['strictAppGatePass'] and r['strictIndependentBoundedPass'] and r['syncNoDrawExact'] and r['secondFrameNoGrowth'])
+ r['outcome']='B_STRICT_AND_MITIGATION_PASS_PENDING_NKB_ABB_VISUAL' if qualified else 'B_HOLD'
+else:
+ qualified=bool(common and r.get('firstSecondProgramAuditPresent') and not r.get('syncReceipt'))
+ r['outcome']=('CONTROL_CAPTURED_STRICT_PASS' if r['strictIndependentBoundedPass'] else 'CONTROL_CAPTURED_STRICT_HOLD') if qualified else 'CONTROL_CAPTURE_HOLD'
+r['visualABBPending']=True;r['nearExportIndependentPending']=True
+(out/'receipt.json').write_text(json.dumps(r,ensure_ascii=False,indent=2));print(json.dumps({k:v for k,v in r.items() if k not in ('dataset','consoleErrors','candidateProgramHistory','exception')},ensure_ascii=False),flush=True)
+raise SystemExit(0 if qualified else 1)

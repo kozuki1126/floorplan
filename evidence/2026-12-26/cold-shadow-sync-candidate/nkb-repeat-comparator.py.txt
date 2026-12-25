@@ -1,0 +1,62 @@
+"""Offline NKB A0/B1/B2 visual comparison; independent B repeat is NOT baseline adoption.
+No browser, rendering, or retries. python compare.py A0_DIR B1_DIR B2_DIR --output NEW_JSON.
+"""
+import argparse,hashlib,json,math
+from pathlib import Path
+import numpy as np
+from PIL import Image
+p=argparse.ArgumentParser();p.add_argument('a0',type=Path);p.add_argument('b1',type=Path);p.add_argument('b2',type=Path);p.add_argument('--output',type=Path,required=True);a=p.parse_args()
+paths=[a.a0,a.b1,a.b2];lanes=['A0','B1','B2'];sha=lambda f:hashlib.sha256(f.read_bytes()).hexdigest()
+rs=[json.loads((path/'receipt.json').read_text()) for path in paths]
+r={'mode':'NKB11: fixed A0/B1/B2 ordinary independent cold lanes; no retry or selective timing','lanes':[], 'errors':[]}
+def canonical(d):return {k:v for k,v in d.items() if k!='updatedAt'}
+def candidate_ok(d):
+ return d.get('outcome')=='B_STRICT_AND_MITIGATION_PASS_PENDING_NKB_ABB_VISUAL' and all(d.get(k) for k in ('strictAppGatePass','strictIndependentBoundedPass','syncNoDrawExact','secondFrameNoGrowth','nativeExact','loadedExactExceptTime','documentByteInvariant','sourceByteInvariant'))
+def verify_capture(path,d):
+ assert d.get('loadedExactExceptTime') and d.get('documentByteInvariant') and d.get('sourceByteInvariant') and d.get('nativeExact')
+ assert d['overview']['sha256']==sha(path/d['overview']['name'])
+def compare(indices):
+ q=[rs[i] for i in indices];pp=[paths[i] for i in indices]
+ for path,d in zip(pp,q):verify_capture(path,d)
+ raw=[canonical(json.loads((path/'loaded.json').read_text())) for path in pp];assert all(d==raw[0] for d in raw)
+ cams=[{k:v for k,v in d['cameraEvidence'].items() if k.startswith('camera') or k in ('pixelRatio','requestedQualityKey','renderedQualityKey','drawCalls','renderedTriangles','renderedLines')} for d in q]
+ assert all(c==cams[0] for c in cams),cams
+ bounds=[d['viewportBounds'] for d in q];assert all(all(abs(b[k]-bounds[0][k])<=.01 for k in ('x','y','width','height')) for b in bounds)
+ assert all(d['canvasPixelSize']==q[0]['canvasPixelSize'] for d in q) and q[0]['canvasPixelSize']['dpr']==1
+ ims=[np.array(Image.open(path/d['overview']['name']).convert('RGB')) for path,d in zip(pp,q)];assert all(z.shape==(900,1440,3) for z in ims)
+ b=bounds[0];x1=math.ceil(b['x']);y1=math.ceil(b['y']);x2=math.floor(b['x']+b['width']);y2=math.floor(b['y']+b['height']);assert 0<=x1<x2<=1440 and 0<=y1<y2<=900
+ mask=np.ones((y2-y1,x2-x1),dtype=bool)
+ for d in q:
+  for z in d['canvasOverlayBounds']:
+   L=max(x1,math.floor(z['x'])-2);R=min(x2,math.ceil(z['x']+z['width'])+2);T=max(y1,math.floor(z['y'])-2);B=min(y2,math.ceil(z['y']+z['height'])+2)
+   if R>L and B>T:mask[T-y1:B-y1,L-x1:R-x1]=False
+ n=int(mask.sum());assert n/mask.size>=.7
+ out={'sameLoadedCanonical':True,'sameCameraAndDrawTelemetry':True,'canvasBounds':[x1,y1,x2,y2],'evaluatedPixels':n,'evaluatedFraction':n/mask.size,'pairs':{}}
+ crops=[z[y1:y2,x1:x2,:] for z in ims]
+ for i in range(len(indices)):
+  for j in range(i+1,len(indices)):
+   d=np.abs(crops[i].astype(np.int16)-crops[j].astype(np.int16));changed=np.any(d!=0,axis=2)
+   out['pairs'][lanes[indices[i]]+'_'+lanes[indices[j]]]={'unmaskedChangedPixels':int(np.count_nonzero(changed&mask)),'unmaskedMaxChannelDelta':int(d[mask].max()),'allCanvasChangedPixels':int(np.count_nonzero(changed))}
+ out['exactNonOverlayVisual']=all(x['unmaskedChangedPixels']==0 for x in out['pairs'].values())
+ return out
+try:
+ for path,lane,d in zip(paths,lanes,rs):
+  assert d['lane']==lane
+  data=d.get('dataset')or{}
+  r['lanes'].append({'lane':lane,'receiptSha256':sha(path/'receipt.json'),'build':d['build'],'outcome':d['outcome'],'strictAppGatePass':d['strictAppGatePass'],'strictIndependentBoundedPass':d['strictIndependentBoundedPass'],'secondFrameDelta':d.get('secondFrameDelta'),'firstLiveMs':data.get('candidateFirstLiveRenderMs'),'stabilizationMs':data.get('candidateProgramStabilizationMs')})
+ assert rs[1]['build']==rs[2]['build'] and rs[0]['build']!=rs[1]['build']
+ assert len({d['referenceSha'] for d in rs})==1 and len({d['manifestSha'] for d in rs})==1
+ r['candidateRepeatCount']=sum(candidate_ok(d) for d in rs[1:])
+ if r['candidateRepeatCount']!=2:raise AssertionError('candidate repeat incomplete/HOLD; all attempts retained')
+ r['candidatePair']=compare([1,2]);assert r['candidatePair']['exactNonOverlayVisual'],'candidate visual repeat HOLD'
+ # A0 baseline proof cannot be replaced by B/B. A0 complete native rendering
+ # may have failed strict timing; record it honestly, but incomplete A0
+ # forces baseline visual comparison/adoption HOLD.
+ if rs[0]['outcome'].startswith('CONTROL_CAPTURED'):
+  r['baselineComparison']=compare([0,1,2]);assert r['baselineComparison']['exactNonOverlayVisual'],'baseline visual comparison HOLD'
+  r['outcome']='NKB_VISUAL_AND_B_REPEATS_PASS_PENDING_NEAR_OUTPUT'
+ else:r['outcome']='B_REPEAT_VISUAL_EXACT_BASELINE_INCOMPLETE_HOLD'
+except Exception as e:r['errors'].append(str(e));r['outcome']='COMPARISON_HOLD'
+assert not a.output.exists()
+a.output.write_text(json.dumps(r,ensure_ascii=False,indent=2));print(json.dumps(r,ensure_ascii=False))
+raise SystemExit(0 if r['outcome']=='NKB_VISUAL_AND_B_REPEATS_PASS_PENDING_NEAR_OUTPUT' else 1)
