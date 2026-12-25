@@ -49,4 +49,18 @@ describe('concept reference elevation only',()=>{
   expect(html).toContain('data-kind="security-shutter"');expect(html).not.toContain('data-element-id="unknown"');
   expect(html).toContain('station 減少方向');expect(html).toContain('全幅 8000 mm');expect(JSON.stringify(r.master)).toBe(before);
  });
+ it('workbench selection adds only transient dimensions, not canonical geometry or default reference view',()=>{
+  const r=deriveTenantFrontageLayout(context,level,layout);if(!r.ok)throw Error(r.issue);
+  const before=JSON.stringify(r.master);
+  const plain=renderToStaticMarkup(<TenantFrontageElevation master={r.master}/>);
+  const selected=renderToStaticMarkup(<TenantFrontageElevation master={r.master} selectedId="opening" onSelect={()=>{}}/>);
+  expect(plain).not.toContain('tenant-workbench-selection-dimensions');
+  expect(selected).toContain('data-role="tenant-workbench-selection-dimensions" data-element-id="opening"');
+  expect(selected).toContain('W 1600 mm');expect(selected).toContain('H 2100 mm');
+  expect(selected).toContain('data-start-station-mm="2000.1"');expect(selected).toContain('data-end-station-mm="3600.1"');
+  expect(JSON.stringify(r.master)).toBe(before);
+  const unknown=renderToStaticMarkup(<TenantFrontageElevation master={r.master} selectedId="unknown"/>);
+  expect(unknown).not.toContain('tenant-workbench-selection-dimensions');
+ });
+
 });

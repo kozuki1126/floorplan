@@ -13,21 +13,30 @@ function review(issue:string){const i=issue.indexOf(':');return i<0?issueLabel[i
 
 /** View-only orthographic front elevation. Physical model coordinates stay in mm;
  * SVG scales both axes equally. No export/placement/quantity/approval. */
-export function TenantFrontageElevation({master}:{master:TenantFrontageLayoutMaster}){
+export function TenantFrontageElevation({master,selectedId,onSelect}:{master:TenantFrontageLayoutMaster;selectedId?:string|null;onSelect?:(id:string)=>void}){
  const {layout,frame}=master,L=frame.lengthMmExact,H=layout.heightMm??Math.max(1,...master.elements.map(e=>e.rect?.topFlMm??0));
  const scale=Math.min(684/L,224/H),W=L*scale,h=H*scale,x0=88+(684-W)/2,y0=284;
  const x=(s:number)=>x0+s*scale,y=(fl:number)=>y0-fl*scale;
+ const selected=master.elements.find(e=>e.id===selectedId&&e.viewRect!==null);
  const ordered=master.elements.slice().sort((a,b)=>({partition:0,'reference-only':1,overlay:2}[a.layer]-({partition:0,'reference-only':1,overlay:2}[b.layer])));
  return <svg data-role="tenant-frontage-elevation" data-edge-id={frame.edgeId} data-length-mm={L} data-height-mm={layout.heightMm??undefined} data-view-reversed={frame.viewReversed} role="img" aria-label={`正面展開参考図 辺${frame.edgeId} 幅${mm(L)}mm 高さ${layout.heightMm===null?'未確認':mm(H)+'mm'} 共用側から見る`} viewBox="0 0 860 350" xmlns="http://www.w3.org/2000/svg">
   <title>テナント正面展開（共用側から見る参考図・未認証）</title>
   <g fill="#cbd8e6" fontFamily="sans-serif" fontSize="13">
    <rect x={x0} y={y(H)} width={W} height={h} fill="#17232d" stroke="#c6d1dd" strokeDasharray="5 4" data-role="tenant-frontage-outline" data-height-status={layout.heightMm===null?'unknown':'reference'}/>
-   {ordered.map(g=>{const e=layout.elements.find(a=>a.id===g.id)!;const r=g.viewRect;if(!r)return null;const xx=x(r.leftMm),yy=y(r.topFlMm),w=(r.rightMm-r.leftMm)*scale,hh=(r.topFlMm-r.bottomFlMm)*scale;const [fill,stroke]=colors(e);const shutter=e.kind==='security-shutter';const occluded=g.layer==='partition'&&master.elements.some(o=>o.layer==='overlay'&&o.viewRect&&Math.min(r.rightMm,o.viewRect.rightMm)>Math.max(r.leftMm,o.viewRect.leftMm)&&Math.min(r.topFlMm,o.viewRect.topFlMm)>Math.max(r.bottomFlMm,o.viewRect.bottomFlMm));const lines=shutter?Math.min(20,Math.floor(hh/6)):0;return <g key={g.id} data-role="tenant-frontage-element" data-element-id={g.id} data-kind={e.kind} data-layer={g.layer} data-start-station-mm={g.rect?.startStationMm} data-end-station-mm={g.rect?.endStationMm} data-bottom-fl-mm={g.rect?.bottomFlMm} data-top-fl-mm={g.rect?.topFlMm}>
+   {ordered.map(g=>{const e=layout.elements.find(a=>a.id===g.id)!;const r=g.viewRect;if(!r)return null;const xx=x(r.leftMm),yy=y(r.topFlMm),w=(r.rightMm-r.leftMm)*scale,hh=(r.topFlMm-r.bottomFlMm)*scale;const [fill,stroke]=colors(e);const shutter=e.kind==='security-shutter';const occluded=g.layer==='partition'&&master.elements.some(o=>o.layer==='overlay'&&o.viewRect&&Math.min(r.rightMm,o.viewRect.rightMm)>Math.max(r.leftMm,o.viewRect.leftMm)&&Math.min(r.topFlMm,o.viewRect.topFlMm)>Math.max(r.bottomFlMm,o.viewRect.bottomFlMm));const lines=shutter?Math.min(20,Math.floor(hh/6)):0;return <g key={g.id} data-role="tenant-frontage-element" data-element-id={g.id} data-kind={e.kind} data-layer={g.layer} data-selected={selectedId===g.id?'true':undefined} onClick={onSelect?()=>onSelect(g.id):undefined} style={onSelect?{cursor:'pointer'}:undefined} data-start-station-mm={g.rect?.startStationMm} data-end-station-mm={g.rect?.endStationMm} data-bottom-fl-mm={g.rect?.bottomFlMm} data-top-fl-mm={g.rect?.topFlMm}>
     <title>{label(e)} ／ {e.id} ／ W {mm(g.widthMm!)} × H {mm(g.heightMm!)} mm</title>
     <rect x={xx} y={yy} width={w} height={hh} fill={fill} fillOpacity={shutter ? .84 : e.kind==='unknown' ? .30 : 1} stroke={stroke} strokeWidth="1.4" strokeDasharray={e.kind==='entrance'||e.kind==='unknown'?'5 3':undefined}/>
     {Array.from({length:lines},(_,i)=><line key={i} x1={xx} x2={xx+w} y1={yy+hh*(i+1)/(lines+1)} y2={yy+hh*(i+1)/(lines+1)} stroke={stroke} strokeOpacity=".48"/>)}
     {!occluded&&w>=80&&hh>=(e.kind==='sign'?18:29)&&<text x={xx+w/2} y={yy+hh/2+4} textAnchor="middle" fill="#f5f8fc" fontSize="12" fontWeight="700">{e.kind==='security-shutter'?'閉シャッター':label(e)}</text>}
    </g>;})}
+   {selected?.viewRect&&(()=>{const r=selected.viewRect,a=x(r.leftMm),b=x(r.rightMm),t=y(r.topFlMm),bottom=y(r.bottomFlMm),dimY=y(H)-13,rail=792;
+    return <g data-role="tenant-workbench-selection-dimensions" data-element-id={selected.id} pointerEvents="none" fill="none" stroke="#ffd387" strokeWidth="1.2">
+     <rect x={a} y={t} width={b-a} height={bottom-t} strokeWidth="2.5" strokeDasharray="4 2"/>
+     <path d={`M${a} ${t}V${dimY-4} M${b} ${t}V${dimY-4} M${a} ${dimY}H${b} M${a-3} ${dimY+3}L${a+3} ${dimY-3} M${b-3} ${dimY+3}L${b+3} ${dimY-3}`}/>
+     <text x={(a+b)/2} y={dimY-5} textAnchor="middle" fill="#ffd387" stroke="none" fontSize="12">W {mm(selected.widthMm!)} mm</text>
+     <path d={`M${b} ${t}H${rail+4} M${b} ${bottom}H${rail+4} M${rail} ${t}V${bottom} M${rail-3} ${t-3}L${rail+3} ${t+3} M${rail-3} ${bottom-3}L${rail+3} ${bottom+3}`}/>
+     <text x={rail+13} y={(t+bottom)/2} transform={`rotate(-90 ${rail+13} ${(t+bottom)/2})`} textAnchor="middle" fill="#ffd387" stroke="none" fontSize="12">H {mm(selected.heightMm!)} mm</text>
+    </g>;})()}
    <path d={`M${x0-8} ${y0}H${x0+W+8} M${x0} ${y0+12}V${y0+30} M${x0+W} ${y0+12}V${y0+30} M${x0} ${y0+23}H${x0+W}`} stroke="#b9c9d7" fill="none"/>
    <text x={x0+W/2} y={y0+39} textAnchor="middle" fill="#e7f0f9">全幅 {mm(L)} mm</text>
    <text x={x0} y={y0+11} textAnchor="start" fontSize="12">{frame.viewReversed?mm(L):'0'}</text>

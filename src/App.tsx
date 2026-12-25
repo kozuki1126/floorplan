@@ -1,4 +1,6 @@
 import { TenantFrontageReference } from './components/TenantFrontageReference';
+import {TenantFrontageAuthoring} from './components/TenantFrontageAuthoring';
+import {prepareTenantFrontageAuthoringSave,type FrontageAuthoringSession,type FrontageAuthoringState,type AuthoringIssue} from './lib/tenantFrontageAuthoring';
 import { TenantContextPanel, type TenantContextDisplay } from './components/TenantContextReference';
 import { PlanningReservationPanel, type PlanningReservationDisplay } from './components/PlanningReservationReference';
 import { planningReferenceStatus } from './lib/planningReservationReference';
@@ -711,6 +713,8 @@ export default function App() {
   const presentRef = useRef(history.present);
   presentRef.current = history.present;
   interactionModeRef.current = interactionMode;
+  const frontageAuthoringLiveRef=useRef({tenantUI,tenantVisible,viewMode,rightTab,topologyPending});
+  frontageAuthoringLiveRef.current={tenantUI,tenantVisible,viewMode,rightTab,topologyPending};
   const floorAlignmentViewRef=useRef({selection,selections,resolvedActiveLevelId,interactionMode,topologyPending,rightTab});
   floorAlignmentViewRef.current={selection,selections,resolvedActiveLevelId,interactionMode,topologyPending,rightTab};
   const captureFloorAlignmentOwnership=():ReferenceAlignmentOwnership=>{
@@ -861,9 +865,9 @@ export default function App() {
     const focusables = () => Array.from(panel.querySelectorAll<HTMLElement>(focusableSelector)).filter((item) => item.offsetParent !== null);
     requestAnimationFrame(() => focusables()[0]?.focus({ preventScroll: true }));
     const containFocus = (event: KeyboardEvent) => {
+      // The nested native modal owns Escape and Tab focus; leave the parent drawer open.
+      if ((event.key === 'Escape' || event.key === 'Tab') && document.querySelector('dialog.tenant-frontage-dialog[open],dialog.tenant-frontage-workbench[open]')) return;
       if (event.key === 'Escape') {
-        // The nested native modal owns Escape/cancel. Leave its parent drawer open.
-        if (document.querySelector('dialog.tenant-frontage-dialog[open]')) return;
         // A nonempty catalog query clears first; an empty query still closes
         // the drawer. Do not steal an IME's native cancel/composition event.
         const target=event.target;
@@ -1064,6 +1068,19 @@ export default function App() {
     dispatch({ type: 'commit', next: merged, key });
     return true;
   }, [showAlert, showConfirm]);
+
+  const saveTenantFrontageDraft=useCallback(async(session:FrontageAuthoringSession,draft:FrontageAuthoringSession['layout']):Promise<{ok:true}|{ok:false;issue:AuthoringIssue}>=>{
+    const current=presentRef.current,live=frontageAuthoringLiveRef.current;
+    const freshState:FrontageAuthoringState={
+      projectId:current.project.id,context:current.project.tenantContext,levels:current.levels,activeLevelId:activeLevelIdRef.current,
+      selectedEdgeId:live.tenantVisible&&live.tenantUI.context===current.project.tenantContext?live.tenantUI.selectedEdgeId:null,
+      layouts:current.project.tenantFrontageLayouts,readOnly:interactionModeRef.current==='viewing'||live.topologyPending||live.viewMode!=='plan'||live.rightTab!=='view',
+    };
+    const result=prepareTenantFrontageAuthoringSave(freshState,session,draft);
+    if(!result.ok)return result;
+    // Deliberately no commit key/coalescing, projection edits, level or export changes.
+    return await commit({project:{...current.project,tenantFrontageLayouts:result.layouts}})?{ok:true}:{ok:false,issue:'stale'};
+  },[commit]);
 
   const updateProject = useCallback(
     async (patch: Partial<StoreProject>) => {
@@ -3321,6 +3338,11 @@ export default function App() {
             {rightTab === 'view' && tenantVisible && tenantContext && <TenantFrontageReference
               context={tenantContext} levels={levels} activeLevelId={resolvedActiveLevelId} selectedEdgeId={tenantUI.selectedEdgeId}
               layouts={project.tenantFrontageLayouts}
+            />}
+            {rightTab === 'view' && tenantVisible && tenantContext && <TenantFrontageAuthoring
+              state={{projectId:project.id,context:tenantContext,levels,activeLevelId:resolvedActiveLevelId,selectedEdgeId:tenantUI.selectedEdgeId,
+                layouts:project.tenantFrontageLayouts,readOnly:interactionMode==='viewing'||topologyPending}}
+              onSave={saveTenantFrontageDraft}
             />}
             {rightTab === 'view' && viewMode==='plan' && reference && referenceStatus && <PlanningReservationPanel
               reference={reference} status={referenceStatus} project={project} activeLevelId={resolvedActiveLevelId} visible={planningVisible}
