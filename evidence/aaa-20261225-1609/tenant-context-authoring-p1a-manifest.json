@@ -1,0 +1,24 @@
+{
+  "scope": "P1a pure tenant context authoring source candidate, unrun; no UI/App/build/source mutation. Base /workspace/scratch/ccdb7c42ce26/floorplan-m25-mihl-cjk-gvfr-compact-current.",
+  "files": [
+    {
+      "path": "src/lib/tenantContextAuthoringV1.ts",
+      "blob": "94dbdf27bc6e8657c08c1f71292cdc92a9b480d3",
+      "bytes": 9078,
+      "sha256": "b005aca1974749f8c7bf51fc5cafd1ca48c6b0b3bd407af2352e68aa3daad7c9"
+    },
+    {
+      "path": "src/lib/tenantContextAuthoringV1.test.ts",
+      "blob": "c86f7214f86563106134a8b7441f336451ee1655",
+      "bytes": 10721,
+      "sha256": "5d5bb08b662f37afdfa9bf82dff3a85b13d7eba0912592389282ec0fd9f60d32"
+    }
+  ],
+  "dependencies": {
+    "src/lib/tenantContextV1.ts": "cd43ac1ae727a9eaab76003d813ec5a235d5516c47fde2611adb37fc74550814",
+    "src/lib/tenantFrontageLayoutsV1.ts": "07d88e4d9a756a01a00b37d97cdedf274963dd0fdc8b11fdcb7bb4b6ebd9964d",
+    "src/lib/tenantFrontageFrame.ts": "e7f05629f8ff848c77f159cc438df7d856dfb1072d70dee7e87c7e134d8da2c9",
+    "src/types.ts": "2d885e8366ef8731a44c9c8a0e81207e010abc13fc8bb46f46ac5c45deda30bd"
+  },
+  "contract": "Explicit create/edit + project/level/context session fingerprint, detached old context. No auto rectangle/owner/source. Existing fixed/height/handoff exact preservation. Stable IDs, no recycled old references, retire/HOLD explicit impact, no automatic projection of existing valid layouts onto changed frame or stale revival. Raw old layout unchanged. Return context only. 10 targeted tests source only; root applies and executes after quiet. No legal/lease/landlord/installation approval."
+}
