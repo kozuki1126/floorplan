@@ -3,7 +3,7 @@ import {describe,it,expect} from 'vitest';
 import type {Level,Opening,TenantContextV1,TenantEvidenceV1,Wall} from '../types';
 import {inspectTenantServiceReferenceLinkV1,prepareTenantServiceReferenceLinkV1,type TenantServiceReferenceSceneV1,type TenantAirReturnHandoffReferenceV1} from '../lib/tenantServiceReferenceCoordinationV1';
 import {beginTenantServiceReferenceAuthoringV1,prepareTenantServiceReferenceAuthoringSaveV1} from '../lib/tenantServiceReferenceAuthoringV1';
-import {TenantServiceReferencePanel,TenantServiceReferenceReadoutCard,TenantServiceReferenceAirSourceCard,blankServiceDraft,makeServiceDraftLink,type ServiceDraftInput} from './TenantServiceReferencePanel';
+import {TenantServiceReferencePanel,TenantServiceReferenceReadoutCard,TenantServiceReferenceAirSourceCard,tenantServiceReferencePage,blankServiceDraft,makeServiceDraftLink,type ServiceDraftInput} from './TenantServiceReferencePanel';
 
 const source:TenantEvidenceV1={state:'reference',label:'合成資料・未承認'};
 const level:Level={id:'l2',name:'2階',height:3.2,elevation:4.25,locked:false};
@@ -40,7 +40,7 @@ describe('P3c read-only reference list + unsaved draft UI, no App or persistence
   const only=renderToStaticMarkup(<TenantServiceReferencePanel state={state({...s,airReturnHandoffs:[sourceRef]})}/>);
   expect(only).toContain('施設設備取り合い参考');
   const card=renderToStaticMarkup(<TenantServiceReferenceAirSourceCard source={sourceRef} contextId={null} activeLevelId={level.id}/>);
-  expect(card).toContain('data-state="out-of-scope"');expect(card).toContain('元記録保持');expect(card).toContain('X -0.1 mm ／ Y 8000.1 mm ／ FL 2500.1 mm');expect(card).toContain('容量未評価');
+  expect(card).toContain('data-state="out-of-scope"');expect(card).toContain('元記録保持');for(const t of ['X -0.1 mm','Y 8000.1 mm','FL 2500.1 mm'])expect(card).toContain(t);expect(card).toContain('容量未評価');
  });
  it('empty draft never assigns source/target/owner/host/evidence; explicit incomplete selections fail own builder',()=>{
   const s=scene(),a=session(s),d=input(),before=JSON.stringify([s,d]);
@@ -68,6 +68,22 @@ describe('P3c read-only reference list + unsaved draft UI, no App or persistence
   const r=captured(),s=scene({openings:[]}),row=inspectTenantServiceReferenceLinkV1(r.link,s);
   const html=renderToStaticMarkup(<TenantServiceReferenceReadoutCard link={r.link} row={row}/>);
   for(const t of ['data-state="stale"','旧参照・再確認','water','o1','w1','元の参照を保持','再関連付けは行いません','取付・接続未設計','容量未評価','法令・貸主承認未判定','設備穴ではない'])expect(html).toContain(t);
+ });
+ it('stored row is compact by default and explicit draft result may start expanded without deleting details',()=>{
+  const r=captured();
+  const closed=renderToStaticMarkup(<TenantServiceReferenceReadoutCard link={r.link} row={r.readout}/>);
+  expect(closed).toContain('data-role="tenant-service-reference-detail"');expect(closed).not.toContain(' open=""');
+  expect(closed).toContain('参照詳細（所有・根拠・確認事項）');expect(closed).toContain('記録の根拠');expect(closed).toContain('容量未評価');
+  const expanded=renderToStaticMarkup(<TenantServiceReferenceReadoutCard link={r.link} row={r.readout} expandedByDefault/>);
+  expect(expanded).toContain(' open=""');expect(expanded).toContain('対象の根拠');
+ });
+ it('six-row page stable indices and explicit review filter only on >6 rows, no hidden omitted data',()=>{
+  const r=captured(),before=JSON.stringify(r.readout);
+  const rows=Array.from({length:13},(_,i)=>({...r.readout,linkId:'link-'+i,state:i%3===0?'reference-only' as const:'stale' as const}));
+  const first=tenantServiceReferencePage(rows,'all',0);expect(first.entries.map(v=>v.index)).toEqual([0,1,2,3,4,5]);expect(first.pages).toBe(3);expect(first.total).toBe(13);
+  const review=tenantServiceReferencePage(rows,'review',99);expect(review.total).toBe(8);expect(review.page).toBe(1);expect(review.entries.map(v=>v.index)).toEqual([10,11]);
+  expect(tenantServiceReferencePage(rows.slice(0,3),'review',0)).toMatchObject({effective:'all',total:3});
+  expect(JSON.stringify(r.readout)).toBe(before);
  });
  it('known exact reference and unknown are distinct and text escaped; no capacity values or approve button',()=>{
   const r=captured();const exact=renderToStaticMarkup(<TenantServiceReferenceReadoutCard link={r.link} row={r.readout}/>);
