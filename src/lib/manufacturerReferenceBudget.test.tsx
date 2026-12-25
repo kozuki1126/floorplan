@@ -19,6 +19,7 @@ import board33Text from '../../assets/samples/convenience-board-gondola-trial.js
 import tre9Text from '../../assets/samples/bakery-tre-nb-width-trial.json?raw';
 import hr22Text from '../../assets/samples/ramen-hr120bt-cold-access-trial.json?raw';
 import mry23Text from '../../assets/samples/ramen-mrycl06-fixed-trial.json?raw';
+import mbk15Text from '../../assets/samples/bakery-mbk4-stand-trial.json?raw';
 import {analyzeDesign,analyzeDesignScope} from './analysis';
 import {fixtureSpecificationAudit,fixtureSpecificationAuditCsvBlob,summarizeFixtureSpecificationBudget} from './fixtureSpecificationAudit';
 import {MetricsPanel} from '../components/MetricsPanel';
@@ -33,7 +34,7 @@ const LEVELS:Level[]=[{id:'level_ground',name:'1階',elevation:0,height:3.2,lock
 const unit=(id:string,i:number,overrides:Partial<Fixture>={}):Fixture=>({...createFixtureFromPreset(findAssetPreset(id)!,2+i*.25,2),id:'instance-'+i,phase:'new',...overrides});
 const unknown=(id='unpriced',overrides:Partial<Fixture>={}):Fixture=>({...createFixture('custom',2,2),id,phase:'new',...overrides});
 const registeredType=(id:string,unitCostYen:number):FixtureTypeDefinition=>({id,name:'入力単価の型',width:1,depth:1,height:1,unitCostYen,frontClearance:0,sideClearance:0,utilities:[]});
-const sourceTotal=9067000;
+const sourceTotal=9150000;
 function csvRows(s:string):string[][]{
  const rows:string[][]=[];let row:string[]=[],cell='',q=false;
  for(let i=0;i<s.length;i++){
@@ -48,10 +49,10 @@ function csvRows(s:string):string[][]{
 }
 
 describe('Manufacturer official tax-exclusive comparison budget, independent from authored estimate',()=>{
- it('all twenty exact records with verified identity, reference dimensions, source and price',()=>{
-  expect(catalog).toHaveLength(20);
-  expect(catalog.map(x=>x.unitPriceExTaxYen)).toEqual([25970,27960,53000,75000,880000,307000,1612000,548000,1020000,219000,93000,86000,106000,1373000,23880,16190,54000,76000,1323000,1148000]);
-  expect(new Set(catalog.map(x=>x.presetId)).size).toBe(20);
+ it('all twenty-one exact records with verified identity, reference dimensions, source and price',()=>{
+  expect(catalog).toHaveLength(21);
+  expect(catalog.map(x=>x.unitPriceExTaxYen)).toEqual([25970,27960,53000,75000,880000,307000,1612000,548000,1020000,219000,93000,86000,106000,1373000,23880,16190,54000,76000,1323000,1148000,83000]);
+  expect(new Set(catalog.map(x=>x.presetId)).size).toBe(21);
   expect(catalog.every(x=>x.taxScope==='ex-tax'&&x.checkedDateJst===MANUFACTURER_REFERENCE_DATE&&x.sourceUrl.startsWith('https://'))).toBe(true);
   const fixtures=catalog.map((r,i)=>unit(r.presetId,i));
   const before=JSON.stringify(fixtures);
@@ -63,8 +64,8 @@ describe('Manufacturer official tax-exclusive comparison budget, independent fro
    expect(r.productScope).toContain(r.presetId.includes('storeexpress')?'本体1台':r.presetId.includes('maruzen-bw')?'1台':'単体');
   }
   const summary=summarizeManufacturerReferenceBudget(fixtures,LEVELS.map(l=>l.id));
-  expect(summary).toMatchObject({newFixtureRecordCount:20,pricedFixtureCount:20,unconfirmedPriceCount:0,conditionExcludedCount:0,duplicateExcludedCount:0,phaseExcludedCount:0,subtotalExTaxYen:sourceTotal});
-  expect(summary.lines).toHaveLength(20);
+  expect(summary).toMatchObject({newFixtureRecordCount:21,pricedFixtureCount:21,unconfirmedPriceCount:0,conditionExcludedCount:0,duplicateExcludedCount:0,phaseExcludedCount:0,subtotalExTaxYen:sourceTotal});
+  expect(summary.lines).toHaveLength(21);
   expect(JSON.stringify(fixtures)).toBe(before);
   const hoshi=catalog.filter(x=>x.manufacturer==='ホシザキ'&&x.model!=='HR-120BT');
   expect(hoshi.every(x=>x.sourceObservation.includes('検索索引')&&x.sourceObservation.includes('メンテナンス'))).toBe(true);
@@ -558,6 +559,50 @@ describe('Manufacturer official tax-exclusive comparison budget, independent fro
   expect(rows.filter(r=>r[31]==='price-unconfirmed')).toHaveLength(20);
   expect(rows.at(-1)!.slice(27,31)).toEqual(['category-estimate','','50000','unverified']);
   expect(rows.at(-1)!.slice(31,34)).toEqual(['reference-listed','1148000','https://www.maruzen-kitchen.co.jp/product/warmer-all/boiled-noodle-machine/item-noodle_rmn_030/']);
+  expect(JSON.stringify([old.document,next.document])).toBe(before);
+ });
+ it('MBK-4 stand only, no price inheritance or combination / unsupported oven double count',()=>{
+  const stand=unit('maruzen-mbk4-stand770645850',1),proof=unit('maruzen-mbkh4e-handle680-closed',2);
+  const ref=manufacturerReferencePriceAudit(stand);
+  expect(ref).toMatchObject({status:'reference-listed',reference:{manufacturer:'マルゼン',model:'MBK-4',kind:'custom',registeredDimensionsMm:[770,645,850],unitPriceExTaxYen:83000,taxScope:'ex-tax',sourceUrl:'https://www.maruzen-kitchen.co.jp/catalog/pdf/46001.pdf#page=27'}});
+  expect(ref.reference?.productScope).toContain('組合せ税抜957,000円は別資料の参考小計のみ（本件に合算しない）');
+  for(const model of ['MBCO-4E','MBCO-4E＋MBK-4','MBK-S4','MBK-5','MBKH-4E'])expect(manufacturerReferencePriceAudit({...stand,model}).status).toBe('identity-dimensions-unconfirmed');
+  expect(manufacturerReferencePriceAudit({...stand,height:1.410}).status).toBe('identity-dimensions-unconfirmed');
+  expect(manufacturerReferencePriceAudit({...stand,shapeKey:proof.shapeKey}).status).toBe('identity-dimensions-unconfirmed');
+  expect(manufacturerReferencePriceAudit({...stand,supportFixtureId:proof.id}).status).toBe('identity-dimensions-unconfirmed');
+  const oven=unknown('oven-hold',{manufacturer:'マルゼン',model:'MBCO-4E',placementMode:'surface',supportFixtureId:stand.id});
+  expect(manufacturerReferencePriceAudit(oven).reference).toBeNull();
+  expect(manufacturerReferencePriceAudit(unknown('group-reference',{manufacturer:'マルゼン',model:'MBCO-4E＋MBK-4',height:1.410})).reference).toBeNull();
+  expect(summarizeManufacturerReferenceBudget([stand,proof,oven])).toMatchObject({pricedFixtureCount:2,subtotalExTaxYen:631000});
+ });
+ it('19th MBK stand adds 83000 reference only and 50000 estimate; previous 14 fixtures and reservations stay intact',async()=>{
+  const oldManifest=JSON.parse(bakery14Text) as BusinessSampleManifest,nextManifest=JSON.parse(mbk15Text) as BusinessSampleManifest;
+  expect(nextManifest.fixtures.slice(0,-1)).toEqual(oldManifest.fixtures);
+  expect(nextManifest.gaps).toEqual(oldManifest.gaps);expect(nextManifest.routes).toEqual(oldManifest.routes);expect(nextManifest.zones).toEqual(oldManifest.zones);
+  const old=buildBusinessSampleDocument(oldManifest),next=buildBusinessSampleDocument(nextManifest);
+  expect(old.diagnostics.issues).toEqual([]);expect(next.diagnostics.issues).toEqual([]);
+  expect(old.diagnostics.unplaced).toHaveLength(7);expect(next.diagnostics.unplaced).toHaveLength(7);
+  const before=JSON.stringify([old.document,next.document]);
+  const analyze=(doc:typeof old.document)=>analyzeDesign({project:doc.project,zones:doc.zones,fixtures:doc.fixtures,fixtureTypes:doc.fixtureTypes,levels:doc.levels,walls:doc.walls,openings:doc.openings,ceilings:doc.ceilings,materials:doc.materials});
+  const a=analyze(old.document),b=analyze(next.document);
+  expect(a.totalCostYen).toBe(2010000);expect(b.totalCostYen).toBe(2060000);
+  expect(a.manufacturerReferenceBudget).toMatchObject({newFixtureRecordCount:14,pricedFixtureCount:5,unconfirmedPriceCount:9,subtotalExTaxYen:2576000});
+  expect(b.manufacturerReferenceBudget).toMatchObject({newFixtureRecordCount:15,pricedFixtureCount:6,unconfirmedPriceCount:9,subtotalExTaxYen:2659000});
+  const known=Object.fromEntries(b.manufacturerReferenceBudget.lines.map(l=>[l.reference.model,[l.quantity,l.reference.unitPriceExTaxYen,l.subtotalExTaxYen]]));
+  expect(known).toEqual({'BW-096':[1,53000,53000],'BW-156':[1,75000,75000],'RT-150MNCJ':[1,880000,880000],'MBKH-4E':[1,548000,548000],'AS25C':[1,1020000,1020000],'MBK-4':[1,83000,83000]});
+  const stand=next.document.fixtures.find(f=>f.assetPresetId==='maruzen-mbk4-stand770645850')!;
+  expect(stand).toMatchObject({manufacturer:'マルゼン',model:'MBK-4',kind:'custom',shapeKey:'stand-seven-rail-open-bay-reference',width:.770,depth:.645,height:.850,rotation:180,placementMode:'floor'});
+  expect(stand.x).toBeCloseTo(4.565,9);expect(stand.y).toBeCloseTo(3,9);
+  expect(next.document.fixtures.some(f=>f.model==='MBCO-4E'||f.supportFixtureId===stand.id)).toBe(false);
+  const previous=a.costLines.filter(x=>x.category==='fixture'),current=b.costLines.filter(x=>x.category==='fixture');
+  const cost=(x:typeof previous[number])=>[x.label,x.quantity,x.unitPriceYen,x.subtotalYen];
+  expect(current.slice(0,-1).map(cost)).toEqual(previous.map(cost));expect(current.at(-1)).toMatchObject({unitPriceYen:50000,subtotalYen:50000,quantity:1});
+  const [header,...rows]=csvRows(await fixtureSpecificationAuditCsvBlob(next.document).text());
+  expect(header).toHaveLength(38);expect(rows).toHaveLength(15);
+  expect(rows.filter(r=>r[31]==='reference-listed').map(r=>r[32])).toEqual(['75000','53000','880000','548000','1020000','83000']);
+  expect(rows.filter(r=>r[31]==='price-unconfirmed')).toHaveLength(9);
+  expect(rows.at(-1)!.slice(27,31)).toEqual(['category-estimate','','50000','unverified']);
+  expect(rows.at(-1)!.slice(31,34)).toEqual(['reference-listed','83000','https://www.maruzen-kitchen.co.jp/catalog/pdf/46001.pdf#page=27']);
   expect(JSON.stringify([old.document,next.document])).toBe(before);
  });
  it('visible separate reference subtotal, price source and unknown state in Metrics/Inspector',()=>{

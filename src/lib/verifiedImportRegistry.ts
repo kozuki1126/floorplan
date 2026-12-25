@@ -49,6 +49,7 @@ const treWtNbWide = { presetId: 'tanico-tre-wt150nb', revision: '0.1.0', dimensi
 const treWtNbNarrow = { presetId: 'tanico-tre-wt90nb', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 900, depth: 600, height: 850 }), placementMode: 'floor' as const };
 const hr120bt = { presetId: 'hoshizaki-hr120bt-handle683', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 1200, depth: 683, height: 1910 }), placementMode: 'floor' as const };
 const mrycl06 = { presetId: 'maruzen-mrycl06-fixed-lift1190', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 600, depth: 700, height: 1190 }), placementMode: 'floor' as const };
+const mbk4 = { presetId: 'maruzen-mbk4-stand770645850', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 770, depth: 645, height: 850 }), placementMode: 'floor' as const };
 const checkoutSmalltop = { presetId: 'storeexpress-61-830-18-1-white-smalltop-open-h1100', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 1200, depth: 600, height: 1100 }), placementMode: 'floor' as const };
 const mgf18k = { presetId: 'maruzen-mgf18k-bg-chimney1015', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 430, depth: 600, height: 1015 }), placementMode: 'floor' as const };
 const as25c = { presetId: 'aicohsha-as25c-closed', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 566, depth: 847, height: 1055 }), placementMode: 'floor' as const };
@@ -218,6 +219,9 @@ const VERIFIED_NATIVE_ASSETS: readonly VerifiedNativeAsset[] = Object.freeze([
   Object.freeze({ ...common, ...mrycl06, lod: 'near' as const, byteLength: 171776, sha256: 'd42920180d00eede02e3d10d8a01b01576eeecf8b23bb65e68f9ecf588a6529d' }),
   Object.freeze({ ...common, ...mrycl06, lod: 'mid' as const, byteLength: 93108, sha256: 'cb92fecd086610c6a99d1202e7ccaf49f59acbb9c4ac549beb9f6a94aba43358' }),
   Object.freeze({ ...common, ...mrycl06, lod: 'far' as const, byteLength: 30524, sha256: '6f62e2bce365a394143571cda701d05bd31eade5a4dd3fa30441b4ebf9e90eb7' }),
+  Object.freeze({ ...common, ...mbk4, lod: 'near' as const, byteLength: 59316, sha256: '6384ef3c6ae9731a8b2a95b457910b23f6056cc58b4fe3b417cdb98ac0d8a9b0' }),
+  Object.freeze({ ...common, ...mbk4, lod: 'mid' as const, byteLength: 43568, sha256: '7f90fb998188c0406ac8017096dc0ed2000311e444599cd8566812046dd448dd' }),
+  Object.freeze({ ...common, ...mbk4, lod: 'far' as const, byteLength: 29692, sha256: 'e5aee0e19fdae047921fd7ca4c7f592581553a8e6d726e3f6c1c1cd776defc4e' }),
   Object.freeze({ ...common, ...checkoutSmalltop, lod: 'near' as const, byteLength: 85952, sha256: 'aa53d4ee19006db63b0d1ab9a1fcb8885e37ad247847f936833ec7d4a878e7f2' }),
   Object.freeze({ ...common, ...checkoutSmalltop, lod: 'mid' as const, byteLength: 55372, sha256: '2020f9ccf944ff28d2f92765d637d41b725e2c37b6639ac918c1c99194ade122' }),
   Object.freeze({ ...common, ...checkoutSmalltop, lod: 'far' as const, byteLength: 24744, sha256: '0d85e0dea86b59bfcfd596928b7331b99d6ac20b9f6b44c5d2177d99f1f83b7a' }),

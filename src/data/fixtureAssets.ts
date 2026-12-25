@@ -959,6 +959,14 @@ export const FIXTURE_ASSET_PRESETS: FixtureAssetPreset[] = [
     sourceNote: '外形寸法 幅840×奥行880×高さ1950mm',
   },
   {
+    id: 'maruzen-mbk4-stand770645850', category: 'kitchen',
+    label: 'MBK-4 ベーカーシェフ専用架台（単体・空開口・左7段／右開口）',
+    manufacturer: 'マルゼン', model: 'MBK-4', kind: 'custom',
+    widthMm: 770, depthMm: 645, heightMm: 850, color: '#a6aeb1',
+    sourceUrl: 'https://www.epoch88.com/wp-content/item_spec/MBK-4.pdf',
+    sourceNote: 'メーカー原図02710 (2007.2) 770×645×850mm、脚125・胴685・天板40、右開口253・左7段ピッチ88。2026年7月カタログp26同SKUにMBCO-4E(L)等適用記載。ただし単体架台のみ、組合せ名目H1410と個別和1460との差50mm未解決、上面支持・荷重・固定・接合・施工安全未認証。左開口奥行/板枠/脚形・背面は独自近似、トレイなし。',
+  },
+  {
     id: 'maruzen-mrycl06-fixed-lift1190', category: 'kitchen',
     label: 'MRY-CL06 涼厨自動ゆで麺機（空・籠なし・固定リフト参考H1190）',
     manufacturer: 'マルゼン', model: 'MRY-CL06', kind: 'custom',
@@ -1810,6 +1818,7 @@ const ASSET_RENDER_PROFILES: Record<string, AssetRenderProfile> = {
   'maruzen-mgtx-126e': { shapeKey: 'stove-range', placementMode: 'floor' },
   'panasonic-xfx450denle9': { shapeKey: 'linear-led-base-light-surface', placementMode: 'ceiling' },
   'maruzen-mshc30se-ramp-reference': { shapeKey: 'cart-in-disinfection-cabinet-ramp-reference', placementMode: 'floor' },
+  'maruzen-mbk4-stand770645850': { shapeKey: 'stand-seven-rail-open-bay-reference', placementMode: 'floor' },
   'maruzen-mrycl06-fixed-lift1190': { shapeKey: 'noodle-boiler-auto-lift-closed-shutter-reference', placementMode: 'floor' },
   'maruzen-mgf18k-bg-chimney1015': { shapeKey: 'gas-fryer-open-empty-closed-controls-reference', placementMode: 'floor' },
   'aicohsha-as25c-closed': { shapeKey: 'spiral-mixer-closed-empty-reference', placementMode: 'floor' },

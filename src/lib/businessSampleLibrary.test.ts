@@ -2,8 +2,8 @@ import {describe,it,expect,vi} from 'vitest';
 import {BUSINESS_SAMPLE_CHOICES,resolveBusinessSampleSelection,loadBusinessSample} from './businessSampleLibrary';
 import {parseDocument} from './storage';
 describe('built-in sample import via existing confirmation',()=>{
- it('original seventeen preserved, eighteenth ramen MRYCL06 trial adds 23 rows and five gaps',()=>{
-  expect(BUSINESS_SAMPLE_CHOICES).toHaveLength(18);
+ it('original eighteen preserved, nineteenth bakery MBK4 trial adds 15 rows and seven gaps',()=>{
+  expect(BUSINESS_SAMPLE_CHOICES).toHaveLength(19);
   expect(BUSINESS_SAMPLE_CHOICES.slice(0,10).map(s=>[s.id,s.fixtureCount,s.gapCount])).toEqual([['cafe-compact',26,6],['ramen-quick',21,5],['bakery',8,8],['convenience',30,5],['apparel',16,4],['mini-super',60,9],['cafe-espresso',28,4],['bakery-workline-width-variants',10,8],['bakery-equipment-line',13,8],['bakery-mixer-line',14,7]]);
   expect(BUSINESS_SAMPLE_CHOICES[10]).toMatchObject({id:'ramen-fryer-extension',fixtureCount:22,gapCount:5});
   expect(BUSINESS_SAMPLE_CHOICES[11]).toMatchObject({id:'apparel-smalltop-checkout',fixtureCount:17,gapCount:4});
@@ -13,8 +13,9 @@ describe('built-in sample import via existing confirmation',()=>{
   expect(BUSINESS_SAMPLE_CHOICES[15]).toMatchObject({id:'bakery-tre-nb-width-trial',fixtureCount:9,gapCount:8});
   expect(BUSINESS_SAMPLE_CHOICES[16]).toMatchObject({id:'ramen-hr120bt-cold-access-trial',fixtureCount:22,gapCount:5});
   expect(BUSINESS_SAMPLE_CHOICES[17]).toMatchObject({id:'ramen-mrycl06-fixed-trial',fixtureCount:23,gapCount:5});
-  expect(BUSINESS_SAMPLE_CHOICES.reduce((n,s)=>n+s.fixtureCount,0)).toBe(414);
-  expect(BUSINESS_SAMPLE_CHOICES.reduce((n,s)=>n+s.gapCount,0)).toBe(104);
+  expect(BUSINESS_SAMPLE_CHOICES[18]).toMatchObject({id:'bakery-mbk4-stand-trial',fixtureCount:15,gapCount:7});
+  expect(BUSINESS_SAMPLE_CHOICES.reduce((n,s)=>n+s.fixtureCount,0)).toBe(429);
+  expect(BUSINESS_SAMPLE_CHOICES.reduce((n,s)=>n+s.gapCount,0)).toBe(111);
   expect(resolveBusinessSampleSelection('unknown')).toBeNull();
  });
  it('bakery workline retains requirements and registers three independent occupied-envelope SKU models',async()=>{

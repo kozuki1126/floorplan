@@ -12,7 +12,8 @@ import {
  KZ_BOARD_DOUBLE_PRESET_ID,KZ_BOARD_SINGLE_PRESET_ID,kzBoardNominal,
  TRE_WT90NB_PRESET_ID,TRE_WT150NB_PRESET_ID,treWtNbNominal,
  HR120BT_PRESET_ID,hr120btNominal,
- MRYCL06_PRESET_ID,mrycl06Nominal
+ MRYCL06_PRESET_ID,mrycl06Nominal,
+ MBK4_PRESET_ID,mbk4Nominal
 } from './fixturePlacement';
 
 /** Source-backed comparison only. Never a purchase price, user-entered estimate,
@@ -61,6 +62,7 @@ export const MANUFACTURER_REFERENCE_PRICES:readonly ManufacturerReferencePriceRe
  record({presetId:TRE_WT150NB_PRESET_ID,manufacturer:'タニコー',model:'TRE-WT-150NB',kind:'counter',registeredDimensionsMm:[1500,600,850],unitPriceExTaxYen:76000,priceSourceKind:'official-catalog-standard',sourceUrl:'https://www.tanico.co.jp/catalog/PDF/sougou/88.pdf?20251001=#page=1',sourceObservation:'公式作業機器カタログP88の税抜本体価格を確認。荷作り・運賃は別。現行見積ではない。',productScope:'標準SKU単体・バックガードなしH850。取外し式スノコW250×1枚＋W350×3枚。H800受注仕様・追加部品・施工は別確認。'}),
  record({presetId:HR120BT_PRESET_ID,manufacturer:'ホシザキ',model:'HR-120BT',kind:'fridge',registeredDimensionsMm:[1200,683,1910],unitPriceExTaxYen:1323000,priceSourceKind:'official-product-standard',sourceUrl:'https://www.hoshizaki.co.jp/p/f-refrigerator/vertical/hr-120t/',sourceObservation:'公式製品詳細の当日取得本文で税抜標準価格を確認（以前はメンテナンスで検索索引のみ）。現行見積ではない。',productScope:'標準機単体・全冷蔵四扉。公称D650＋閉時取手参考33＝登録D683。開扉D1191・調節高さは資料値のみ。別機種HRF、ML・工事・追加付属品は別確認。'}),
  record({presetId:MRYCL06_PRESET_ID,manufacturer:'マルゼン',model:'MRY-CL06',kind:'custom',registeredDimensionsMm:[600,700,1190],unitPriceExTaxYen:1148000,priceSourceKind:'official-product-standard',sourceUrl:'https://www.maruzen-kitchen.co.jp/product/warmer-all/boiled-noodle-machine/item-noodle_rmn_030/',sourceObservation:'公式製品の税抜標準価格と公式カタログ印刷p4（PDF第5ページ）を確認。現行見積・在庫保証ではない。',productScope:'涼厨自動ゆで麺機標準SKU単体（カゴ6・ゴミ受け・ドレンホース付属）。公称H800／BG参考H950／排気筒参考H1145／上昇リフト参考H1190（登録）。空の閉シャッター静止モデル、カゴ未装着。ガス種・追加部品・実稼働範囲・施工は別確認。'}),
+ record({presetId:MBK4_PRESET_ID,manufacturer:'マルゼン',model:'MBK-4',kind:'custom',registeredDimensionsMm:[770,645,850],unitPriceExTaxYen:83000,priceSourceKind:'official-catalog-standard',sourceUrl:'https://www.maruzen-kitchen.co.jp/catalog/pdf/46001.pdf#page=27',sourceObservation:'公式2026年7月版カタログ印刷p26（PDF第27ページ）の税抜標準価格を確認。現行見積・在庫保証ではない。',productScope:'ベーカーシェフ専用架台単体。公称・登録W770×D645×H850、空開口・上段機器なし。MBCO-4Eとの組合せ税抜957,000円は別資料の参考小計のみ（本件に合算しない）。支持・荷重・接合・固定・施工は未確認。'}),
 ]);
 const priceById=new Map(MANUFACTURER_REFERENCE_PRICES.map(r=>[r.presetId,r]));
 const strictNominalById:Readonly<Record<string,(f:Fixture)=>boolean>>=Object.freeze({
@@ -72,6 +74,7 @@ const strictNominalById:Readonly<Record<string,(f:Fixture)=>boolean>>=Object.fre
  [KZ_BOARD_DOUBLE_PRESET_ID]:kzBoardNominal,[KZ_BOARD_SINGLE_PRESET_ID]:kzBoardNominal,
  [TRE_WT90NB_PRESET_ID]:treWtNbNominal,[TRE_WT150NB_PRESET_ID]:treWtNbNominal,[HR120BT_PRESET_ID]:hr120btNominal,
  [MRYCL06_PRESET_ID]:mrycl06Nominal,
+ [MBK4_PRESET_ID]:mbk4Nominal,
 });
 export type ManufacturerReferencePriceStatus='reference-listed'|'price-unconfirmed'|'identity-dimensions-unconfirmed'|'unplaced-invalid'|'duplicate-instance-excluded'|'phase-excluded';
 export const MANUFACTURER_REFERENCE_STATUS_LABEL:Readonly<Record<ManufacturerReferencePriceStatus,string>>={

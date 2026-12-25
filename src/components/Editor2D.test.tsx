@@ -2136,3 +2136,12 @@ it('MRYCL06 six approximate CLOSED cover marks only for exact static reference',
   expect(s).not.toContain('fixture-mrycl06-open-shutter');
  }
 });
+
+it('MBK4 exact plan shows concealed divider only; no visible rail or support',()=>{
+ const f:Fixture={...createFixture('custom',2,3),id:'mbk4',assetPresetId:'maruzen-mbk4-stand770645850',shapeKey:'stand-seven-rail-open-bay-reference',manufacturer:'マルゼン',model:'MBK-4',width:.77,depth:.645,height:.85,rotation:0,phase:'new',placementMode:'floor'};
+ for(const rotation of [0,180,37.125]){
+  const s=renderEditor(false,{fixtures:[{...f,rotation}],initialScale:150});expect(s.match(/data-role="fixture-mbk4-hidden-divider-reference"/g)).toHaveLength(1);
+  expect(renderEditor(false,{fixtures:[{...f,height:1.41}],initialScale:150})).not.toContain('fixture-mbk4-hidden-divider-reference');
+  expect(s).toContain('data-reference-kind="occluded-under-top"');expect(s).not.toContain('fixture-mbk4-visible-rail');
+ }
+});
