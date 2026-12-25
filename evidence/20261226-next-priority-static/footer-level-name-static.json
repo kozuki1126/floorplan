@@ -1,0 +1,47 @@
+{
+  "scope": "Unexecuted narrow global footer level-name containment. No level-tab or disclosure/fitting changes. Existing warning and score criteria, titles, autosave visibility policy unchanged. Numeric and state values untruncated; overflow fallback is diagnostic HOLD if visible essentials do not fit.",
+  "base": "rcs612n-disposable-app-m9-v1",
+  "baseBuild": "1059e3c6fd96538416b9ae045802fd086e82087f2cf87a30ee45ea62f6035b32",
+  "paths": [
+    {
+      "path": "src/App.tsx",
+      "pre": "fd0fd16eab28c626de9c4d1e869f721a58e8ae2c",
+      "post": "153b309dbc1fb3400ed25d1d4db6ef18c37d05c6",
+      "preSha256": "50a8988193a56486370c52a93af30ba3b03ddcd8e60d9135c6212286619dc11f",
+      "postSha256": "0012de8e3c1f890f9c1f51907f35a99bd172cad63ac57e81a2ce392b889a59c4",
+      "newline": "CRLF",
+      "replacements": [
+        {
+          "old": "          <span className=\"status-wide\">{activeLevel?.name ?? '階'} · 区画 {totalArea.toFixed(1)}㎡ ／ ゾーン計 {zonedArea.toFixed(1)}㎡（{Math.round(zonedRatio * 100)}%）</span>\n          <span className=\"status-compact\">{activeLevel?.name ?? '階'} · {totalArea.toFixed(0)}㎡ · {Math.round(zonedRatio * 100)}%</span>",
+          "new": "          <span className=\"status-wide\"><span className=\"status-level-name\" title={activeLevel?.name ?? '階'}>{activeLevel?.name ?? '階'}</span><span className=\"status-area-values\"> · 区画 {totalArea.toFixed(1)}㎡ ／ ゾーン計 {zonedArea.toFixed(1)}㎡（{Math.round(zonedRatio * 100)}%）</span></span>\n          <span className=\"status-compact\"><span className=\"status-level-name\" title={activeLevel?.name ?? '階'}>{activeLevel?.name ?? '階'}</span><span className=\"status-area-values\"> · {totalArea.toFixed(0)}㎡ · {Math.round(zonedRatio * 100)}%</span></span>"
+        },
+        {
+          "old": "          {validationPending ? '検証更新中…' : `計画検証スコア ${validation.score}`} · {scopedAnalysisInput.scope.kind === 'active-level' ? (activeLevel?.name ?? '現在階') : '全館'}",
+          "new": "          {validationPending ? '検証更新中…' : `計画検証スコア ${validation.score}`} · {scopedAnalysisInput.scope.kind === 'active-level' ? <><span aria-hidden=\"true\">現在階</span><span className=\"sr-only\">現在階: {activeLevel?.name ?? '現在階'}</span></> : '全館'}"
+        }
+      ]
+    },
+    {
+      "path": "src/styles.css",
+      "pre": "3f74ae0986aebc11a8752a30efb51b214838044a",
+      "post": "66143894c0cee3cce8e7771789e54cff9b31b2eb",
+      "preSha256": "580664ab7d355e9be98c3af2b674288709f7f490e55018e8edf2e5a7a4a46a7c",
+      "postSha256": "a7e98a89ef81f8be358c324ad3a396222554fdb4e6f3f55c4d5165137eb5b50d",
+      "newline": "CRLF",
+      "replacements": [
+        {
+          "old": "  color: var(--text-dim);\n  flex-shrink: 0;\n}\n\n.status-compact {",
+          "new": "  color: var(--text-dim);\n  flex-shrink: 0;\n  min-width: 0;\n  white-space: nowrap;\n  overflow-x: auto;\n}\n\n.status-bar .status-area {\n  min-width: 0;\n  flex: 0 1 auto;\n}\n.status-bar .status-area .status-wide {\n  display: flex;\n  align-items: baseline;\n  min-width: 0;\n}\n.status-bar .status-level-name {\n  flex: 0 1 auto;\n  min-width: 1em;\n  max-width: clamp(24px, 14vw, 180px);\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n.status-bar .status-area-values {\n  flex: 0 0 auto;\n  white-space: pre;\n}\n.status-bar > .score,\n.status-bar > .workspace-state,\n.status-bar > .status-counts,\n.status-bar > .autosave-status {\n  flex: 0 0 auto;\n  white-space: nowrap;\n}\n\n.status-compact {"
+        },
+        {
+          "old": "  .status-bar .status-area,\n  .status-bar .score,\n  .status-bar .workspace-state {\n    min-width: 0;\n    flex: 0 1 auto;\n    overflow: hidden;\n    text-overflow: ellipsis;\n  }\n\n  .status-bar .workspace-state {",
+          "new": "  .status-bar .status-area .status-compact {\n    display: flex;\n    align-items: baseline;\n    min-width: 0;\n  }\n  .status-bar .status-area .status-wide {\n    display: none;\n  }\n\n  .status-bar .workspace-state {"
+        },
+        {
+          "old": "    padding-inline: 8px;\n    overflow: hidden;\n    white-space: nowrap;\n    font-size: 10.5px;",
+          "new": "    padding-inline: 8px;\n    overflow-x: auto;\n    white-space: nowrap;\n    font-size: 10.5px;"
+        }
+      ]
+    }
+  ]
+}
