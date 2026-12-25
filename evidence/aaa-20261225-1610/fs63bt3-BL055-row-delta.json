@@ -1,0 +1,27 @@
+{
+  "operation": "append only if absent; preserve all existing 54 rows including BL040 BL045 BL054 byte exact",
+  "parent": "BL-040",
+  "row": {
+    "backlog_id": "BL-055",
+    "priority": "P0",
+    "family": "上ユニットリーチイン冷凍ショーケース（BL-040子候補）",
+    "need_scenarios": "CVS／小型スーパー・食品小売",
+    "sample_quantity_range": "1-2（要設計）",
+    "maker": "ホシザキ株式会社",
+    "candidate_model": "FS-63BT3",
+    "nominal_width_mm": "625",
+    "nominal_depth_mm": "650",
+    "nominal_height_mm": "1910",
+    "source_url": "https://www.hoshizaki.co.jp/p/rs/fs-63t3/",
+    "source_scope_status": "公式現SKU写真＋承認図D40385 2025.01.17。公称625×650×1910、取手35含む閉参考625×685×1910、開D1196/調整H1940別。棚網3＋底網1 W500×435、庫内521×498×1398、脚芯505×480。ヒーター入り複層ガラスは一面透過代理。",
+    "model_status": "blender_candidate_visual_hold",
+    "related_existing_preset": "BL-040 冷凍ケース要求は未充足、BL-054 MRS低背別SKU",
+    "next_gate": "静的閉空v010 raw3LOD Near2208/Mid656/Far426・5draw・実開口網間隙132/68/28箇所・面重複0・原寸PASS。4view CPU静止参考は粒状/棚視認性/ガラス濁りの視覚HOLD。実アプリ未登録。冷却・温度・電気・排水・ガラス光学・扉可動・施工・荷重・支持未認証。アイスクリーム除外。",
+    "catalog_reference_price_ex_tax_yen": "1512000",
+    "catalog_price_observed_jst": "2026-12-25",
+    "catalog_price_scope": "公式現SKU税抜標準価格。受注生産、送料/施工/最終見積別。",
+    "candidate_archive": "assets/pilots/hoshizaki-fs63bt3-handle685-reference-v0.1.0-visual-HOLD.zip",
+    "candidate_sha256": "148fa1606102b6725201f729ba5aeeb94e6e8e04d4c487fe735cf6fcd519f861",
+    "integration_status": "raw_candidate_visual_hold_not_integrated"
+  }
+}
