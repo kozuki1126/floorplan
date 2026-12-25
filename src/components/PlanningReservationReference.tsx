@@ -2,6 +2,7 @@ import type { SamplePlanningGap, SamplePlanningReferenceV1, StoreProject } from 
 import { drawablePlanningGap, planningGapRect, type PlanningReferenceStatus } from '../lib/planningReservationReference';
 import {mbco4ePlanningReference} from '../lib/mbco4ePlanningReference';
 import {Mbco4ePlanningDossier} from './Mbco4ePlanningDossier';
+import {mbco4eAssemblyPlanningReadout} from '../lib/mbco4eAssemblyPlanningReadout';
 
 export interface PlanningReservationDisplay {
  reference: SamplePlanningReferenceV1;
@@ -34,6 +35,7 @@ export function PlanningReservationOverlay({display,project,activeLevelId,scale}
 export function PlanningReservationPanel({reference,status,project,activeLevelId,visible,selectedKey,onToggle,onSelect}:{reference:SamplePlanningReferenceV1;status:PlanningReferenceStatus;project:StoreProject;activeLevelId:string;visible:boolean;selectedKey:string|null;onToggle:()=>void;onSelect:(key:string)=>void}){
  const selected=reference.gaps.find(g=>g.key===selectedKey);
  const mbcoReference=selected?mbco4ePlanningReference(reference,selected):null;
+ const assemblyReadout=selected&&mbcoReference?mbco4eAssemblyPlanningReadout(reference,selected,project,status,activeLevelId):null;
  const sameLevel=reference.origin.sourceLevelId===activeLevelId;
  const statusText=status==='source-level-missing'?'元の階が現図にありません・元予約参考（要確認）':status==='edited-layout'?'レイアウト編集済・元予約参考（要確認）':'元サンプル予約・参考';
  return <section aria-label="未配置予約の参照" data-role="planning-reservation-panel" className="planning-reservation-panel"
@@ -67,7 +69,7 @@ export function PlanningReservationPanel({reference,status,project,activeLevelId
     {selected.sizeBasis&&<p>{selected.sizeBasis}</p>}
     {selected.candidateReference&&<p>参考候補：{selected.candidateReference.label}（登録・配置なし）</p>}
     <p>必要製品寸法・不足寸法：未確定</p>
-    {mbcoReference&&<Mbco4ePlanningDossier reference={mbcoReference}/>}
+    {mbcoReference&&<Mbco4ePlanningDossier reference={mbcoReference} assemblyReadout={assemblyReadout}/>}
     <p>{selected.reason}</p>
    </div>}
   </>}

@@ -3,7 +3,7 @@ import type { SamplePlanningGap, SamplePlanningReferenceV1 } from '../types';
 /** Source dossier only: no AssetPreset, Fixture, native registry, support plane,
  * installed-envelope or budget admission. The existing source reservation remains
  * an unplaced planning requirement, independent of any display of this dossier. */
-const bakerySamples=new Set(['bakery','bakery-workline-width-variants','bakery-tre-nb-width-trial','bakery-equipment-line','bakery-mixer-line','bakery-mbk4-stand-trial']);
+const bakerySamples=new Set(['bakery','bakery-workline-width-variants','bakery-tre-nb-width-trial','bakery-equipment-line','bakery-mixer-line','bakery-mbk4-stand-trial','bakery-nkb120-display-trial']);
 const assemblySamples=new Set(['bakery-equipment-line','bakery-mixer-line','bakery-mbk4-stand-trial']);
 export const MBCO4E_REFERENCE_SOURCE=Object.freeze({
  maker:'マルゼン',
@@ -44,11 +44,13 @@ export interface Mbco4ePlanningReference {
  readonly admitsFixture:false;
  readonly contributesToBudget:false;
 }
-/** Limit the dossier to the exact original six built-in bakery scenarios and
+/** Limit the dossier to the exact original seven built-in bakery scenarios and
  * their existing BL024 keys. This check is a display-scope gate, not a trust
  * signature, and never authorizes support/installation or asset registration. */
 export function mbco4ePlanningReference(reference:SamplePlanningReferenceV1,gap:SamplePlanningGap):Mbco4ePlanningReference|null {
  if(reference.origin.sourceKind!=='builtin-business-sample'||!bakerySamples.has(reference.origin.sampleId)||gap.state!=='unplaced-reference'||gap.priority!=='P0'||!reference.gaps.includes(gap))return null;
+ // NKB seventh source only after real current-origin 11-fixture/8-gap actual evidence.
+ if(reference.origin.sampleId==='bakery-nkb120-display-trial'&&(reference.origin.sourceVersion!=='manifest-v1-fnv32-08f85599-6026'||reference.origin.sourceLevelId!=='level_ground'||reference.gaps.length!==8))return null;
  const oven=gap.key==='oven'&&equal(gap.backlogIds,['BL-024'])&&equal(gap.rectMm,exactRect);
  const assembly=gap.key==='oven-proofer-assembly'&&assemblySamples.has(reference.origin.sampleId)&&equal(gap.backlogIds,['BL-024','BL-025'])&&gap.rectMm===undefined;
  if(!oven&&!assembly)return null;

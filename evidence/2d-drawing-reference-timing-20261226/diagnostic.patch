@@ -1,0 +1,139 @@
+--- a/src/components/Editor2D.tsx
++++ b/src/components/Editor2D.tsx
+@@ -1155,6 +1155,32 @@
+   viewRef.current = view;
+   const fitRevisionRef = useRef(0);
+   const dragRef = useRef<DragState>(null);
++  // Disposable observer records only the first matching committed render per
++  // trusted drag move. Render-local counters never mutate shared refs or DOM.
++  type ReferenceTimingEvent={ordinal:number;eventTimeMs:number;x:number;y:number};
++  type ReferenceTimingRow={ordinal:number;eventTimeMs:number;fixtureCount:number;referenceCalls:number;pureMs:number;renderEntryToLayoutEffectMs:number};
++  type ReferenceTimingGesture={pointerId:number;id:string;nextOrdinal:number;pending:ReferenceTimingEvent|null;rows:ReferenceTimingRow[];invalid:boolean};
++  const referenceTimingGestureRef=useRef<ReferenceTimingGesture|null>(null);
++  const referenceTimingNow=()=>{try{return performance.now();}catch{return NaN;}};
++  const referenceGesture=referenceTimingGestureRef.current;
++  const referenceEvent=referenceGesture?.pending;
++  const referenceRenderObservation=referenceGesture&&referenceEvent&&!referenceGesture.invalid&&!referenceGesture.rows.some(row=>row.ordinal===referenceEvent.ordinal)
++    ? {gesture:referenceGesture,event:referenceEvent,renderEnteredMs:referenceTimingNow(),pureMs:0,fixtureCount:0,referenceCalls:0,invalid:false}
++    : null;
++  useLayoutEffect(()=>{
++    const observed=referenceRenderObservation;
++    if(!observed||referenceTimingGestureRef.current!==observed.gesture||observed.gesture.pending!==observed.event||observed.gesture.invalid)return;
++    try{
++      const target=fixtures.find(f=>f.id===observed.gesture.id);
++      if(!target||target.x!==observed.event.x||target.y!==observed.event.y)return; // another commit may contain the actual moved pose
++      if(observed.gesture.rows.some(row=>row.ordinal===observed.event.ordinal))return;
++      const now=performance.now();
++      if(observed.invalid||observed.fixtureCount!==fixtures.length||observed.referenceCalls!==fixtures.length*17||!Number.isFinite(now-observed.renderEnteredMs)||now<observed.renderEnteredMs||observed.gesture.rows.length>=32){
++        observed.gesture.invalid=true;return;
++      }
++      observed.gesture.rows.push({ordinal:observed.event.ordinal,eventTimeMs:observed.event.eventTimeMs,fixtureCount:observed.fixtureCount,referenceCalls:observed.referenceCalls,pureMs:observed.pureMs,renderEntryToLayoutEffectMs:now-observed.renderEnteredMs});
++    }catch{observed.gesture.invalid=true;}
++  });
+   const spaceRef = useRef(false);
+   const mountedRef = useRef(true);
+   const footprintCancelScheduledRef = useRef(false);
+@@ -1907,6 +1933,20 @@
+   const startDrag = (event: ReactPointerEvent, state: NonNullable<DragState>) => {
+     if (readOnly && state.mode !== 'pan' && state.mode !== 'marquee') return;
+     dragRef.current = state;
++    if(import.meta.env.VITE_2D_DRAWING_REFERENCE_TIMING_DIAGNOSTIC==='1'){
++      try{
++        referenceTimingGestureRef.current=null;
++        if(svgRef.current)delete svgRef.current.dataset.drawingReferenceTimingDiagnostic;
++        const q=new URLSearchParams(window.location.search).getAll('drawingReferenceTiming');
++        const expected=project.id==='business-sample-mini-super-mpr3-receiving-trial'&&fixtures.length===61
++          ? 'fixture-mini-super-mpr3-receiving-trial-stock0'
++          : project.id==='business-sample-bakery-nkb120-display-trial'&&fixtures.length===11
++          ? 'fixture-bakery-nkb120-display-trial-rack' : null;
++        if(q.length===1&&q[0]==='1'&&expected&&state.mode==='move-fixture'&&state.id===expected
++          &&snapEnabled&&snapStep===.25&&!readOnly&&event.nativeEvent.isTrusted)
++          referenceTimingGestureRef.current={pointerId:event.pointerId,id:state.id,nextOrdinal:0,pending:null,rows:[],invalid:false};
++      }catch{/* diagnostic remains OFF */}
++    }
+     setSnapGuides([]);
+     try {
+       svgRef.current?.setPointerCapture(event.pointerId);
+@@ -2261,6 +2301,14 @@
+       const rawY = drag.origin.y + dy;
+       if (snapEnabled) {
+         const result = snapFixturePositionWithGuides(fixture, rawX, rawY, project, zones, fixtures, obstacles, snapStep, magnetRangeForScale(view.scale), architecturalSnapTargets);
++        const observer=referenceTimingGestureRef.current;
++        if(observer){
++          try{
++            const eventTimeMs=event.nativeEvent.timeStamp;
++            if(observer.id!==drag.id||observer.pointerId!==event.pointerId||!event.nativeEvent.isTrusted||observer.nextOrdinal>=32||!Number.isFinite(eventTimeMs)||observer.invalid)observer.invalid=true;
++            else observer.pending={ordinal:observer.nextOrdinal++,eventTimeMs,x:result.x,y:result.y};
++          }catch{observer.invalid=true;}
++        }
+         setSnapGuides(result.guides);
+         onUpdateFixture(drag.id, { x: result.x, y: result.y });
+       } else {
+@@ -2311,6 +2359,17 @@
+ 
+   const handlePointerUp = (event: ReactPointerEvent) => {
+     const drag = dragRef.current;
++    const observer=referenceTimingGestureRef.current;referenceTimingGestureRef.current=null;
++    if(observer&&svgRef.current){
++      try{
++        const complete=!observer.invalid&&drag?.mode==='move-fixture'&&drag.id===observer.id
++          &&event.pointerId===observer.pointerId&&event.nativeEvent.isTrusted&&observer.rows.length===observer.nextOrdinal&&observer.rows.length>0
++          &&observer.rows.every((row,i)=>row.ordinal===i);
++        svgRef.current.dataset.drawingReferenceTimingDiagnostic=JSON.stringify(complete
++          ? {version:1,scope:'fixture-drawing-reference-pure-committed',state:'completed-gesture',rows:observer.rows}
++          : {version:1,scope:'fixture-drawing-reference-pure-committed',state:'incomplete'});
++      }catch{/* observer cannot prevent ordinary gesture completion */}
++    }
+     dragRef.current = null;
+     setSnapGuides([]);
+     try {
+@@ -2355,6 +2414,10 @@
+ 
+   const handlePointerCancel = (event: ReactPointerEvent) => {
+     const drag = dragRef.current;
++    const observer=referenceTimingGestureRef.current;referenceTimingGestureRef.current=null;
++    if(observer&&svgRef.current){
++      try{svgRef.current.dataset.drawingReferenceTimingDiagnostic=JSON.stringify({version:1,scope:'fixture-drawing-reference-pure-committed',state:'incomplete'});}catch{/* observer only */}
++    }
+     dragRef.current = null;
+     setMarquee(null);
+     setSnapGuides([]);
+@@ -2831,7 +2894,37 @@
+                   strokeWidth={1.4 / scale}
+                   pointerEvents="none"
+                 />
+-                <FixturePlanSymbol fixture={fixture} fixtures={fixtures} refrigeration={strictRefrigerationDrawingReference(fixture,fixtureTypes,levelIds,assets)} bwWidth={bwWidthDrawingReference(fixture,fixtureTypes,levelIds,assets)} checkoutProofer={checkoutProoferDrawingReference(fixture,fixtureTypes,levelIds,assets)} bs096={bs096DrawingReference(fixture,fixtureTypes,levelIds,assets)} sar350={sar350tvcDrawingReference(fixture,fixtureTypes,levelIds,assets)} kzBoard={kzBoardDrawingReference(fixture,fixtureTypes,levelIds,assets)} treNb={treWtNbDrawingReference(fixture,fixtureTypes,levelIds,assets)} hr120bt={hr120btDrawingReference(fixture,fixtureTypes,levelIds,assets)} mrycl06={mrycl06DrawingReference(fixture,fixtureTypes,levelIds,assets)} mbk4={mbk4DrawingReference(fixture,fixtureTypes,levelIds,assets)} mihl10={mihl10DrawingReference(fixture,fixtureTypes,levelIds,assets)} mrs060={mrs060DrawingReference(fixture,fixtureTypes,levelIds,assets)} mpr3={mpr3DrawingReference(fixture,fixtureTypes,levelIds,assets)} vtb20={vtb20DrawingReference(fixture,fixtureTypes,levelIds,assets)} nkb120={nkb120DrawingReference(fixture,fixtureTypes,levelIds,assets)} cutaway={checkoutCutawayDrawingReference(fixture,fixtureTypes,levelIds,assets)} scale={scale} bkwHostValid={levels.some(level=>level.id===fixture.levelId&&hasValidBkw62kWallReference(fixture,walls,level.height,ceilings,openings))} />
++                {referenceRenderObservation?(()=>{
++                  const started=referenceTimingNow();
++                  const refs={
++                    refrigeration:strictRefrigerationDrawingReference(fixture,fixtureTypes,levelIds,assets),
++                    bwWidth:bwWidthDrawingReference(fixture,fixtureTypes,levelIds,assets),
++                    checkoutProofer:checkoutProoferDrawingReference(fixture,fixtureTypes,levelIds,assets),
++                    bs096:bs096DrawingReference(fixture,fixtureTypes,levelIds,assets),
++                    sar350:sar350tvcDrawingReference(fixture,fixtureTypes,levelIds,assets),
++                    kzBoard:kzBoardDrawingReference(fixture,fixtureTypes,levelIds,assets),
++                    treNb:treWtNbDrawingReference(fixture,fixtureTypes,levelIds,assets),
++                    hr120bt:hr120btDrawingReference(fixture,fixtureTypes,levelIds,assets),
++                    mrycl06:mrycl06DrawingReference(fixture,fixtureTypes,levelIds,assets),
++                    mbk4:mbk4DrawingReference(fixture,fixtureTypes,levelIds,assets),
++                    mihl10:mihl10DrawingReference(fixture,fixtureTypes,levelIds,assets),
++                    mrs060:mrs060DrawingReference(fixture,fixtureTypes,levelIds,assets),
++                    mpr3:mpr3DrawingReference(fixture,fixtureTypes,levelIds,assets),
++                    vtb20:vtb20DrawingReference(fixture,fixtureTypes,levelIds,assets),
++                    nkb120:nkb120DrawingReference(fixture,fixtureTypes,levelIds,assets),
++                    cutaway:checkoutCutawayDrawingReference(fixture,fixtureTypes,levelIds,assets),
++                    bkwHostValid:levels.some(level=>level.id===fixture.levelId&&hasValidBkw62kWallReference(fixture,walls,level.height,ceilings,openings))
++                  };
++                  const elapsed=referenceTimingNow()-started;
++                  if(!Number.isFinite(elapsed)||elapsed<0)referenceRenderObservation.invalid=true;
++                  else{
++                    referenceRenderObservation.pureMs+=elapsed;
++                    referenceRenderObservation.fixtureCount+=1;
++                    referenceRenderObservation.referenceCalls+=17;
++                  }
++                  return <FixturePlanSymbol fixture={fixture} fixtures={fixtures} {...refs} scale={scale}/>;
++                })():
++<FixturePlanSymbol fixture={fixture} fixtures={fixtures} refrigeration={strictRefrigerationDrawingReference(fixture,fixtureTypes,levelIds,assets)} bwWidth={bwWidthDrawingReference(fixture,fixtureTypes,levelIds,assets)} checkoutProofer={checkoutProoferDrawingReference(fixture,fixtureTypes,levelIds,assets)} bs096={bs096DrawingReference(fixture,fixtureTypes,levelIds,assets)} sar350={sar350tvcDrawingReference(fixture,fixtureTypes,levelIds,assets)} kzBoard={kzBoardDrawingReference(fixture,fixtureTypes,levelIds,assets)} treNb={treWtNbDrawingReference(fixture,fixtureTypes,levelIds,assets)} hr120bt={hr120btDrawingReference(fixture,fixtureTypes,levelIds,assets)} mrycl06={mrycl06DrawingReference(fixture,fixtureTypes,levelIds,assets)} mbk4={mbk4DrawingReference(fixture,fixtureTypes,levelIds,assets)} mihl10={mihl10DrawingReference(fixture,fixtureTypes,levelIds,assets)} mrs060={mrs060DrawingReference(fixture,fixtureTypes,levelIds,assets)} mpr3={mpr3DrawingReference(fixture,fixtureTypes,levelIds,assets)} vtb20={vtb20DrawingReference(fixture,fixtureTypes,levelIds,assets)} nkb120={nkb120DrawingReference(fixture,fixtureTypes,levelIds,assets)} cutaway={checkoutCutawayDrawingReference(fixture,fixtureTypes,levelIds,assets)} scale={scale} bkwHostValid={levels.some(level=>level.id===fixture.levelId&&hasValidBkw62kWallReference(fixture,walls,level.height,ceilings,openings))} />}
+               </g>
+             );
+           })}

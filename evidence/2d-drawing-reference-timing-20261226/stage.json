@@ -1,0 +1,41 @@
+{
+  "outcome": "STATIC_ONLY_NOT_BUILT",
+  "base": "/workspace/scratch/ccdb7c42ce26/dimension-reference-app-access-disposable-hr120b3-v2-spec",
+  "candidate": "/workspace/scratch/ccdb7c42ce26/hr-adopted-drawing-reference-timing-current",
+  "baselineAdoptedCommit": "f470f6c (parent-provided)",
+  "changed": [
+    {
+      "path": "src/components/Editor2D.tsx",
+      "before": "40f6b0dbc2574f95a3bd36555ca6e73f59d2a4d028e9d141e2a3bdf09866bf40",
+      "after": "9ca9f1717ff68f0f89067ba49014d6cad1f8c3591654398a8c71cad2e1efb72c"
+    }
+  ],
+  "unchangedSourceAndAssetFiles": 955,
+  "configHashes": {
+    "index.html": "b014a7e5d65a005d7a0fab88d0600ef87c3268df0a465be176a81f8596eb58fd",
+    "package.json": "d5bcd138e676fc773b489004108e1c128b1be740829b75c7d11a7dc6b2936085",
+    "tsconfig.app.json": "13be63b3bfc9c0ee08500ff4e46c105b2dcc59a89807d871b63afd5cddd42387",
+    "tsconfig.json": "770b4140bbb581e2dfd9ea9946ffc9c75a1d86ba7d2db5f77c83e37cbdf9d808",
+    "tsconfig.node.json": "7bcafaef7cb494b44fc1123b4de6bf3d99d03885d9a16c6eca31bac60bc4a586",
+    "vite.config.ts": "d2d1dd00bb77530bd35d9ed685e8b1c46a10ba1f7ebe575f79dc64124eac4e98"
+  },
+  "symlinkTargets": {
+    "assets": "/workspace/scratch/ccdb7c42ce26/atomic-adopted-metrics-estimate-current/assets",
+    "node_modules": "/tmp/floorplan-20261223/repo/node_modules",
+    "scripts": "/tmp/floorplan-20261223/repo/scripts",
+    "public": "/workspace/scratch/ccdb7c42ce26/vtb20-p3g-m4-integration-current/public",
+    "docs": "/tmp/floorplan-20261223/repo/docs",
+    "evidence": "/workspace/scratch/ccdb7c42ce26/tenant-print-scale-metrics-current/evidence"
+  },
+  "evidenceSymlinkPreserved": true,
+  "distCopied": false,
+  "flag": "VITE_2D_DRAWING_REFERENCE_TIMING_DIAGNOSTIC=1",
+  "query": "drawingReferenceTiming=1",
+  "baseSourceUntouched": true,
+  "tests": "not run",
+  "proofHashes": {
+    "drawing-reference-timing.patch": "ddbf0f9c3f5bbee3378908518b0517964662d1d0b8839ed9638096f31dc3a271",
+    "run-drawing-reference-timing.py": "e121a5175d9cc8ac0f84b770e795bcee25ed1a5dc8690f4a4cecb98ff4e01a9b",
+    "compare-drawing-reference-timing.py": "79c123a60f7287457c701ba937797a138c2af7671c26e66c77afddad74cdf902"
+  }
+}
