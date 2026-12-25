@@ -1,0 +1,37 @@
+{
+  "status": "STATIC / unexecuted pure candidate; no source writes, no build/test/browser",
+  "adoptedSource": "f23941e874bda0c27cb97daf2beb6672a985d66f",
+  "base": "/workspace/scratch/ccdb7c42ce26/ui-export-prototype-next-current",
+  "priorManifest": "f1ec2b84705317af35576761fe1f8a19fca65bbf",
+  "sourceInventory": {
+    "before811": 811,
+    "afterStageExpected": 813,
+    "oldToNewChangedOnly": [
+      "src/components/ExportPanel.tsx",
+      "src/components/ExportPanel.test.ts"
+    ]
+  },
+  "addPaths": [
+    {
+      "path": "src/lib/tenantFrontageOpeningComparisonV1.ts",
+      "before": "ABSENT",
+      "after": "60f9f846f3564ecff805ec92922985ea86359b93",
+      "bytes": 13978
+    },
+    {
+      "path": "src/lib/tenantFrontageOpeningComparisonV1.test.ts",
+      "before": "ABSENT",
+      "after": "ba901643a6c2a9763d64c7195a959cd472fb1ac1",
+      "bytes": 13270
+    }
+  ],
+  "readDependencyGitShas": {
+    "src/types.ts": "720d6faa861d91b522545051669c28969969b58e",
+    "src/lib/tenantFrontageFrame.ts": "8551b4d115a6e14d8632caf6f1f0373ed3f3bc61",
+    "src/lib/tenantFrontageLayoutsV1.ts": "af690ba25a3460fc0ce36cd13ffb1d35cbc0385e",
+    "src/lib/openingGeometry2D.ts": "85748a8fccc493fa3d0201dc66cc0db712715daf",
+    "src/lib/tenantContextV1.ts": "9d5471acf8713a42b715fca44392a781e6625e9a"
+  },
+  "requirements": "Both blobs fetch successfully. Stage in isolated clone after slot grant; compare src inventory exactly with base except 2 new paths; first target tests then app tsc. No runtime consumer, geometry, JSON or output changes. No legal, passage, opening width, installation, fire/egress or owner approval certification.",
+  "command": "nice -n15 node_modules/.bin/vitest run src/lib/tenantFrontageOpeningComparisonV1.test.ts src/lib/tenantFrontageFrame.test.ts src/lib/tenantFrontageLayout.test.ts src/lib/tenantFrontageLayoutsV1.test.ts src/lib/wallElevationSvg.test.ts --maxWorkers=1"
+}
