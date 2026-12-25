@@ -1,3 +1,4 @@
+import { TenantFrontageReference } from './components/TenantFrontageReference';
 import { TenantContextPanel, type TenantContextDisplay } from './components/TenantContextReference';
 import { PlanningReservationPanel, type PlanningReservationDisplay } from './components/PlanningReservationReference';
 import { planningReferenceStatus } from './lib/planningReservationReference';
@@ -861,6 +862,8 @@ export default function App() {
     requestAnimationFrame(() => focusables()[0]?.focus({ preventScroll: true }));
     const containFocus = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
+        // The nested native modal owns Escape/cancel. Leave its parent drawer open.
+        if (document.querySelector('dialog.tenant-frontage-dialog[open]')) return;
         // A nonempty catalog query clears first; an empty query still closes
         // the drawer. Do not steal an IME's native cancel/composition event.
         const target=event.target;
@@ -3314,6 +3317,10 @@ export default function App() {
               selectedEdgeId={tenantVisible?tenantUI.selectedEdgeId:null}
               onToggle={()=>setTenantUI({context:tenantContext,visible:!tenantVisible,selectedEdgeId:null})}
               onSelectEdge={id=>setTenantUI({context:tenantContext,visible:true,selectedEdgeId:id})}
+            />}
+            {rightTab === 'view' && tenantVisible && tenantContext && <TenantFrontageReference
+              context={tenantContext} levels={levels} activeLevelId={resolvedActiveLevelId} selectedEdgeId={tenantUI.selectedEdgeId}
+              layouts={project.tenantFrontageLayouts}
             />}
             {rightTab === 'view' && viewMode==='plan' && reference && referenceStatus && <PlanningReservationPanel
               reference={reference} status={referenceStatus} project={project} activeLevelId={resolvedActiveLevelId} visible={planningVisible}
