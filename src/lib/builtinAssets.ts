@@ -22,6 +22,10 @@ import sixhNearUrl from '../assets/builtin/okamura-6h75lg-za75-single1240-v0.1.1
 import sixhFarUrl from '../assets/builtin/okamura-6h75lg-za75-single1240-v0.1.1-far.glb?inline';
 import h80NearUrl from '../assets/builtin/ikea-metod-h80-5-open-drawers-v0.1.1-near.glb?inline';
 import h80FarUrl from '../assets/builtin/ikea-metod-h80-5-open-drawers-v0.1.1-far.glb?inline';
+import rts90NearUrl from '../assets/builtin/hoshizaki-rts90std-front459-v0.1.2-near.glb?inline';
+import rts90FarUrl from '../assets/builtin/hoshizaki-rts90std-front459-v0.1.2-far.glb?inline';
+import hrf120NearUrl from '../assets/builtin/hoshizaki-hrf120bt3-handle683-v0.1.1-near.glb?inline';
+import hrf120FarUrl from '../assets/builtin/hoshizaki-hrf120bt3-handle683-v0.1.1-far.glb?inline';
 import ft90NearUrl from '../assets/builtin/hoshizaki-ft90snj-handle626-v0.1.4-near.glb?inline';
 import ft90FarUrl from '../assets/builtin/hoshizaki-ft90snj-handle626-v0.1.4-far.glb?inline';
 import bw126NearUrl from '../assets/builtin/maruzen-bw126-bg950-v0.1.1-near.glb?inline';
@@ -233,6 +237,10 @@ const records=Object.freeze([
   record('okamura-6h75lg-za75-single1240','far','6H75LG ZA75（組込・軽量単体五段）',sixhFarUrl,'0.1.1'),
   record('ikea-metod-h80-5-open-drawers','near','METOD H80-5（組込・壁固定必須）',h80NearUrl,'0.1.1'),
   record('ikea-metod-h80-5-open-drawers','far','METOD H80-5（組込・軽量壁固定必須）',h80FarUrl,'0.1.1'),
+  record('hoshizaki-rts90std-front459','near','RTS-90STD（組込・静的閉状態・公称奥行別記）',rts90NearUrl,'0.1.2'),
+  record('hoshizaki-rts90std-front459','far','RTS-90STD（組込・静的閉状態・公称奥行別記）',rts90FarUrl,'0.1.2'),
+  record('hoshizaki-hrf120bt3-handle683','near','HRF-120BT3（組込・静的四扉・公称奥行別記）',hrf120NearUrl,'0.1.1'),
+  record('hoshizaki-hrf120bt3-handle683','far','HRF-120BT3（組込・静的四扉・公称奥行別記）',hrf120FarUrl,'0.1.1'),
   record('hoshizaki-ft90snj-handle626','near','FT-90SNJ（組込・取手込左ユニット）',ft90NearUrl,'0.1.4'),
   record('hoshizaki-ft90snj-handle626','far','FT-90SNJ（組込・軽量取手込）',ft90FarUrl,'0.1.4'),
   record('maruzen-bw126-bg950','near','BW-126（組込・背板込H950）',bw126NearUrl,'0.1.1'),

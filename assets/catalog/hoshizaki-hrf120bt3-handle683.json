@@ -1,0 +1,176 @@
+{
+  "assetId": "hoshizaki-hrf120bt3-handle683",
+  "revision": "0.1.1",
+  "manufacturer": "ホシザキ",
+  "model": "HRF-120BT3",
+  "shapeProposal": "fridge-four-door-split-freezer-closed",
+  "dimensionsMm": {
+    "width": 1200,
+    "depth": 683,
+    "height": 1910
+  },
+  "manufacturerNominalDimensionsMm": {
+    "width": 1200,
+    "depth": 650,
+    "height": 1910
+  },
+  "frontProjectionReferenceMm": 33,
+  "placement": {
+    "mode": "floor",
+    "supportSurface": false
+  },
+  "sourceManifest": {
+    "schemaVersion": 1,
+    "assetId": "hoshizaki-hrf120bt3-handle683",
+    "backlogId": "BL-013",
+    "manufacturer": "ホシザキ",
+    "model": "HRF-120BT3",
+    "revision": "0.1.1",
+    "status": "closed-static-candidate-unintegrated",
+    "dimensionsMm": {
+      "width": 1200,
+      "depth": 683,
+      "height": 1910
+    },
+    "manufacturerNominalDimensionsMm": {
+      "width": 1200,
+      "depth": 650,
+      "height": 1910
+    },
+    "dimensionScope": "D683 = nominal D650 + front protrusion (33) reference on manufacturer drawing; closed representation at minimum leg adjustment H1910",
+    "coordinateSystem": {
+      "unit": "meter",
+      "blenderUp": "+Z",
+      "blenderFront": "-Y",
+      "gltfUp": "+Y",
+      "gltfFront": "+Z",
+      "anchor": "closed maximum envelope centered on floor"
+    },
+    "source": {
+      "manufacturerUrl": "https://www.hoshizaki.co.jp/p/f-refrigerator/vertical/hrf-120t3/",
+      "manufacturerUrlObservation": "2026-12-25: manufacturer page redirects to scheduled maintenance; no fresh page specs claimed",
+      "drawingUrl": "https://www.epoch88.com/wp-content/item_spec/HRF-120BT3.pdf",
+      "drawingId": "D39099",
+      "drawingDate": "2024-09-30",
+      "drawingScope": "Manufacturer-authored drawing viewed from distributor mirror. Drawing annotation says reproduced scale inaccurate; use written dimensions, not pixel measurement.",
+      "photoUrls": [
+        "https://store.shopping.yahoo.co.jp/nagomishop/shlh117.html",
+        "https://item.rakuten.co.jp/promarket8/hrf-120bt3/"
+      ],
+      "photoScope": "Distributor product photos inspected visually for closed front and side; graphics and freezer-room overlay are not copied. No rear photo verification.",
+      "checkedDate": "2026-12-25",
+      "verifiedFields": [
+        "nominal W1200 D650 H1910–1940",
+        "front protrusion reference (33)",
+        "four door panels W563 H706",
+        "side margins25; center24; lower FL138–844; upper FL864–1570",
+        "panel H323 FL1587",
+        "legs 90–120 adjustment range; centers X±540; front110/rear60, D480 pitch",
+        "right upper freezer",
+        "two air-filter tabs; combined two-window front panel",
+        "external stainless and zinc rear/bottom"
+      ]
+    },
+    "geometryDocumentedMm": {
+      "closedMaxFootprint": [
+        1200,
+        683
+      ],
+      "nominalFootprint": [
+        1200,
+        650
+      ],
+      "doorWidth": 563,
+      "doorHeight": 706,
+      "doorOuterSideMargin": 25,
+      "doorMiddleGap": 24,
+      "doorFlIntervals": [
+        [
+          138,
+          844
+        ],
+        [
+          864,
+          1570
+        ]
+      ],
+      "upperPanelFlInterval": [
+        1587,
+        1910
+      ],
+      "legFl": 90,
+      "legPitchX": 1080,
+      "legPitchY": 480,
+      "legFrontOffsetNominal": 110,
+      "legRearOffsetNominal": 60,
+      "openingReferenceDepth": 1191,
+      "openingReferenceForward": 541,
+      "openingReferenceLateralEachSide": 58
+    },
+    "estimatedAppearance": [
+      "closed door profile and radius; handle x/z/profile (v0.1.1 rounded center swells, 48mm approximate width); nominal rear and bottom sheet seams; black gasket channel; fascia roll geometry; two pull-tab lengths and dark visual recess accents and combined display border/blank windows; taper and radius of four resin leg feet"
+    ],
+    "scopeLimits": [
+      "No interior or moving doors; no control or freezer operation; no cooling, insulation, electrical, plumbing or sanitation certification; no installation, clearances, support-surface, load, or stack validation. Open projection and adjustable height are source metadata only. Cord/hoses excluded. No manufacturer CAD/photo/logo texture reproduced. Geometry independently authored."
+    ],
+    "lodBudgets": {
+      "nearTriangles": 12000,
+      "midTriangles": 3000,
+      "farTriangles": 500,
+      "maxMaterials": 5,
+      "maxDraws": 5,
+      "maxBytes": 1048576,
+      "envelopeToleranceMm": 0.05
+    }
+  },
+  "catalogContract": {
+    "presetId": "hoshizaki-hrf120bt3-handle683",
+    "kind": "freezer",
+    "category": "refrigeration",
+    "shapeKey": "fridge-four-door-split-freezer-closed",
+    "placementMode": "floor",
+    "closedOccupiedDimensionsMm": [
+      1200,
+      683,
+      1910
+    ],
+    "manufacturerNominalDimensionsMm": [
+      1200,
+      650,
+      1910
+    ],
+    "frontProjectionReferenceMm": 33,
+    "ownSupport": false,
+    "upperSupport": false,
+    "installationCertification": "unverified",
+    "appearanceCertification": "illustrative-unverified"
+  },
+  "sourceArchive": "assets/pilots/BL013-hrf120bt3-v0.1.1-candidate.zip",
+  "sourceArchiveSha256": "dee43a15ce72ff14f1f174fe5e5f3ff31572db48e1cdd3946d2045991a416d28",
+  "lods": {
+    "near": {
+      "triangles": 1864,
+      "byteLength": 119968,
+      "sha256": "eb7cb2f93b3378700347b9f0ed2eb4cc2008f400c1039caaa2a175e432f03e89",
+      "applicationBuiltin": true,
+      "rawDraws": 5,
+      "renderDraws": 5
+    },
+    "mid": {
+      "triangles": 760,
+      "byteLength": 47244,
+      "sha256": "9f64fae614ba2c96d39760bed5b61ed8abe81fc0fa5243acb7840d2c6caf52d8",
+      "applicationBuiltin": false,
+      "rawDraws": 5,
+      "renderDraws": 5
+    },
+    "far": {
+      "triangles": 416,
+      "byteLength": 27124,
+      "sha256": "2ab6f82c0bce9b2354040422ab5f9f7444fd0b34b759739d0de7d54b4d425604",
+      "applicationBuiltin": true,
+      "rawDraws": 5,
+      "renderDraws": 5
+    }
+  }
+}

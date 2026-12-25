@@ -5652,13 +5652,13 @@ describe('ThreePreview interaction rendering policy integration', () => {
   it('compiles the exact candidate hierarchy against its own target scene', async () => {
     const candidateScene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera();
-    const compileAsync = vi.fn().mockResolvedValue(undefined);
-    const renderer = { compileAsync } as unknown as THREE.WebGLRenderer;
+    const compile = vi.fn().mockReturnValue(new Set());
+    const renderer = { compile, extensions: { get: () => ({}) }, getContext: () => ({ isContextLost: () => false }) } as unknown as THREE.WebGLRenderer;
 
     await compileExactCandidateScene(renderer, candidateScene, camera);
 
-    expect(compileAsync).toHaveBeenCalledOnce();
-    expect(compileAsync).toHaveBeenCalledWith(candidateScene, camera, candidateScene);
+    expect(compile).toHaveBeenCalledOnce();
+    expect(compile).toHaveBeenCalledWith(candidateScene, camera, candidateScene);
   });
 
   it('keeps candidate lighting, environment and fog isolated from the rendered scene until commit', () => {
@@ -10598,6 +10598,40 @@ describe('KZ dual net exact height-SKU authenticity',()=>{
     if(lod==='far'){prepareFastBuiltinPreview(model);expect(model.userData).toMatchObject({fastBuiltinDraws:3,fastBuiltinRenderTriangles:i===0?344:380});}
     disposeTree(model);disposeTree(source);
    }
+  }
+ });
+});
+
+describe('strict P0 RTS90/HRF120 refrigeration exact native',()=>{
+ const specs=[{ id:'hoshizaki-rts90std-front459',revision:'0.1.2',name:'RTS-90STD',kind:'fridge',shape:'showcase-sliding-glass-left-unit-closed',width:.9,depth:.459,height:.8,nominal:450,triangles:418,draws:6,glass:2 },
+ { id:'hoshizaki-hrf120bt3-handle683',revision:'0.1.1',name:'HRF-120BT3',kind:'freezer',shape:'fridge-four-door-split-freezer-closed',width:1.2,depth:.683,height:1.91,nominal:650,triangles:416,draws:5,glass:0 }] as const;
+ const project=createDefaultProject('retail'),levels:Level[]=[{id:'active',name:'Upper',elevation:4,height:3.2,locked:false}],context={walls:[],levels,ceilings:[],defaultStoreyHeight:3.2};
+ for(const spec of specs)it(spec.name+' exact native and rejects altered or cross-SKU assignments',async()=>{
+  const {id,name,kind,shape,width,depth,height,revision}=spec;
+  const near=builtinAssetForPreset(id,'near',revision)!;
+  const f:Fixture={...createFixture(kind,2,2,'active'),id:'refrig',name,x:2,y:2,width,depth,height,rotation:37.125,placementMode:'floor',assetPresetId:id,shapeKey:shape,manufacturer:'ホシザキ',model:name,fixtureTypeId:'refrig-type'};
+  const type:FixtureTypeDefinition={id:f.fixtureTypeId!,name,width,depth,height,assetModelId:near.id,frontClearance:0,sideClearance:0,utilities:[]};
+  expect(fastBuiltinFixtureImportRequests([f],[type],[near],'active',context)[0]?.asset?.storageKey).toBe(builtinAssetForPreset(id,'far',revision)!.storageKey);
+  const other=builtinAssetForPreset(specs.find(s=>s.id!==id)!.id,'near')!;
+  expect(fastBuiltinFixtureImportRequests([f],[{...type,assetModelId:other.id}],[other],'active',context)).toHaveLength(0);
+  const bad:Partial<Fixture>[]=[{width:width+.0001},{depth:spec.nominal/1000},{height:height-.0001},{kind:'custom'},{model:'wrong'},{manufacturer:'wrong'},{assetPresetId:other.id},{shapeKey:'rectangular' as Fixture['shapeKey']},{hostWallId:'x'},{supportFixtureId:'x'},{wallMountBaseElevation:0},{phase:'demolish'},{placementMode:'wall'},{levelId:'unknown'}];
+  for(const patch of bad)expect(fastBuiltinFixtureImportRequests([{...f,...patch}],[type],[near],'active',context)).toHaveLength(0);
+  for(const lod of ['near','far'] as const){
+   const asset=builtinAssetForPreset(id,lod,revision)!,buf=await(await getBuiltinAssetBlob(asset.storageKey))!.arrayBuffer(),source=await parseImportedGltfBuffer(buf);
+   expect((await authenticateVerifiedNativeAsset(buf))?.presetId).toBe(id);
+   for(const patch of bad)expect(()=>createImportedFixtureRoot(source,{...f,...patch},type,asset,project,levels,[{...f,...patch}],[])).toThrow('RTS90/HRF120');
+   const model=createImportedFixtureRoot(source,f,type,asset,project,levels,[f],[]);
+   expect(model.userData).toMatchObject({importedAssetUniformScaleMicrounits:1000000,importedAssetFittedSizeMm:{width:width*1000,depth:depth*1000,height:height*1000},importedAssetReferenceBodyDepthMm:spec.nominal,importedAssetSupportSurfaceStatus:'excluded-reference-only'});
+   const meshes:THREE.Mesh[]=[];model.traverse(o=>{if(o instanceof THREE.Mesh)meshes.push(o);});expect(meshes).toHaveLength(spec.glass?4:5);
+   const panes=meshes.filter(m=>(m.material as THREE.MeshStandardMaterial).transparent);expect(panes).toHaveLength(spec.glass);
+   for(const m of panes)expect((m.material as THREE.MeshStandardMaterial).opacity).toBeCloseTo(.1,6);
+   if(lod==='far'){
+    const m=meshes[0].material as THREE.MeshStandardMaterial;m.emissive.setRGB(.1,.1,.1);expect(()=>prepareFastBuiltinPreview(model)).toThrow('RTS90/HRF120 exact material');m.emissive.setRGB(0,0,0);
+    prepareFastBuiltinPreview(model);
+    expect(model.userData).toMatchObject({fastBuiltinDraws:spec.draws,fastBuiltinRenderTriangles:spec.triangles,fastBuiltinTransparentMeshes:spec.glass});
+    if(spec.glass){expect(new Set(panes.map(p=>p.geometry)).size).toBe(2);for(const pane of panes){expect((pane.material as THREE.MeshStandardMaterial).opacity).toBeCloseTo(.1,6);expect((pane.material as THREE.MeshStandardMaterial).depthWrite).toBe(false);}const body=meshes.find(m=>m.userData.assetRole==='body')!;expect((body.material as THREE.MeshLambertMaterial).vertexColors).toBe(true);}
+   }
+   disposeTree(model);disposeTree(source);
   }
  });
 });

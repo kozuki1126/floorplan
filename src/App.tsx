@@ -3068,6 +3068,7 @@ export default function App() {
               project={project}
               zones={activeZones}
               fixtures={activeFixtures}
+              fixtureTypes={fixtureTypes}
               obstacles={activeObstacles}
               walls={activeWalls}
               openings={activeOpenings}

@@ -2,6 +2,7 @@ import { forwardRef, useEffect, useImperativeHandle, useId, useMemo, useRef, use
 import { orderedRayFixtureCandidates, sampleRayPosition, raySampleStillCurrent, rayClientPosition, sameRayCandidates, type LastRaySample, type RaySampleContext, type RayFixtureResult } from '../lib/rayOverlapSelection';
 import { Box, Eye, EyeOff, Footprints, Layers3, Magnet, Move3D, Rotate3D, RotateCw, Scan, View } from 'lucide-react';
 import * as THREE from 'three';
+import { guardedShaderCompile } from '../lib/guardedShaderCompile';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { GLTFExporter } from 'three/examples/jsm/exporters/GLTFExporter.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
@@ -14,7 +15,7 @@ import { resolveAssetRenderProfile } from '../data/fixtureAssets';
 import { OBSTACLE_KINDS } from '../data/obstacles';
 import { pointInPolygon, shellPolygon, snapValue, zoneArea, zoneCentroid, zonePolygon } from '../lib/geometry';
 import { normalizeProjectFootprintV4, resolveFootprintSetV4 } from '../lib/projectFootprintV4';
-import { fixturePlacementBaseElevation, fixturePlacementMode, mshcRampNominal, isVedboWhiteReference, vedboWhiteNominal, isFosSingleReference, fosSingleNominal, isFrbc121ebClosedReference, frbc121ebClosedNominal, isTre3s120BgReference, tre3s120BgNominal, isBw126BgReference, bw126BgNominal, isFt90ClosedReference, ft90ClosedNominal, isH80OpenDrawerReference, h80OpenDrawerNominal, isEpdClosedReference, epdClosedNominal, isAgvG390xReference, agvG390xNominal, SSC05MSD_PRESET_ID, isSsc05msdReference, ssc05msdNominal, hasValidSsc05msdSupport, CIMBALI_M26_PRESET_ID, isCimbaliM26Reference, cimbaliM26Nominal, hasValidCimbaliM26Support, MOD2_PRESET_ID, isMod2Reference, mod2Nominal, hasGroundedMod2Reference, MIH02C_PRESET_ID, isMih02cReference, mih02cNominal, hasGroundedMih02cReference, CL513_PRESET_ID, isCl513ClosedReference, cl513ClosedNominal, isZapA25706Reference, zapA25706Nominal, isOkamura6hSingleReference, okamura6hSingleNominal, isBsm126rBgReference, bsm126rBgNominal, isMgtxNominalReference, mgtxNominal, isDaikinClosedReference, daikinClosedNominal, hasValidDaikinWallReference, BKW62K_PRESET_ID, isBkw62kOpenReference, bkw62kOpenNominal, hasValidBkw62kWallReference, GK2509S3_PRESET_ID, isGk2509s3Reference, gk2509s3Nominal, hasValidGk2509s3WallReference, JTSB116LH_PRESET_ID, isJtsb116lhReference, jtsb116lhNominal, hasValidJtsb116lhWallReference, YH650_PRESET_ID, isYh650Reference, yh650Nominal, hasValidYh650WallReference, isMehxClosedReference, mehxClosedNominal, isSarOpenGlassReference, sarOpenGlassNominal, isRftColdFreezerReference, rftColdFreezerNominal, isVisualOnlyQt300, qt300Nominal, hasValidQt300Support, isVisualOnlySsu1, ssu1Nominal, hasValidSsu1Support, isVisualOnlyQt30h, qt30hNominal, hasValidQt30hSupport, BILLY_PRESET_ID, isBillyAnchoringReference, isBillyKnownFamily, billyNominal, KALLAX_UPRIGHT_PRESET_ID, isKallaxUprightReference, kallaxUprightNominal, WIRE_WAGON_PRESET_ID, isWireWagonReference, wireWagonNominal, JCMC310_PRESET_ID, isJcmc310ClosedReference, jcmc310ClosedNominal, BASKET_STAND_PRESET_ID, isBasketStandReference, basketStandNominal, hasGroundedGeometricSupport, hasValidWallFixtureHost, hasValidCeilingPanelHost, BYFP_VISIBLE_PRESET_ID, isByfpVisibleReference, byfpVisibleNominal, XFX_LIGHT_PRESET_ID, isVisualOnlyXfxLight, xfxLightNominal, hasValidDirectCeilingReferenceHost, unconfirmedDirectCeilingReferenceIds } from '../lib/fixturePlacement';
+import { RTS90_PRESET_ID, HRF120_PRESET_ID, isStrictRefrigerationReference, strictRefrigerationNominal, fixturePlacementBaseElevation, fixturePlacementMode, mshcRampNominal, isVedboWhiteReference, vedboWhiteNominal, isFosSingleReference, fosSingleNominal, isFrbc121ebClosedReference, frbc121ebClosedNominal, isTre3s120BgReference, tre3s120BgNominal, isBw126BgReference, bw126BgNominal, isFt90ClosedReference, ft90ClosedNominal, isH80OpenDrawerReference, h80OpenDrawerNominal, isEpdClosedReference, epdClosedNominal, isAgvG390xReference, agvG390xNominal, SSC05MSD_PRESET_ID, isSsc05msdReference, ssc05msdNominal, hasValidSsc05msdSupport, CIMBALI_M26_PRESET_ID, isCimbaliM26Reference, cimbaliM26Nominal, hasValidCimbaliM26Support, MOD2_PRESET_ID, isMod2Reference, mod2Nominal, hasGroundedMod2Reference, MIH02C_PRESET_ID, isMih02cReference, mih02cNominal, hasGroundedMih02cReference, CL513_PRESET_ID, isCl513ClosedReference, cl513ClosedNominal, isZapA25706Reference, zapA25706Nominal, isKzDoubleReference, isKzPresetId, kzDoubleNominal, KZ1200_PRESET_ID, KZ1650_PRESET_ID, isOkamura6hSingleReference, okamura6hSingleNominal, isBsm126rBgReference, bsm126rBgNominal, isMgtxNominalReference, mgtxNominal, isDaikinClosedReference, daikinClosedNominal, hasValidDaikinWallReference, BKW62K_PRESET_ID, isBkw62kOpenReference, bkw62kOpenNominal, hasValidBkw62kWallReference, GK2509S3_PRESET_ID, isGk2509s3Reference, gk2509s3Nominal, hasValidGk2509s3WallReference, JTSB116LH_PRESET_ID, isJtsb116lhReference, jtsb116lhNominal, hasValidJtsb116lhWallReference, YH650_PRESET_ID, isYh650Reference, yh650Nominal, hasValidYh650WallReference, isMehxClosedReference, mehxClosedNominal, isSarOpenGlassReference, sarOpenGlassNominal, isRftColdFreezerReference, rftColdFreezerNominal, isVisualOnlyQt300, qt300Nominal, hasValidQt300Support, isVisualOnlySsu1, ssu1Nominal, hasValidSsu1Support, isVisualOnlyQt30h, qt30hNominal, hasValidQt30hSupport, BILLY_PRESET_ID, isBillyAnchoringReference, isBillyKnownFamily, billyNominal, KALLAX_UPRIGHT_PRESET_ID, isKallaxUprightReference, kallaxUprightNominal, WIRE_WAGON_PRESET_ID, isWireWagonReference, wireWagonNominal, JCMC310_PRESET_ID, isJcmc310ClosedReference, jcmc310ClosedNominal, BASKET_STAND_PRESET_ID, isBasketStandReference, basketStandNominal, hasGroundedGeometricSupport, hasValidWallFixtureHost, hasValidCeilingPanelHost, BYFP_VISIBLE_PRESET_ID, isByfpVisibleReference, byfpVisibleNominal, XFX_LIGHT_PRESET_ID, isVisualOnlyXfxLight, xfxLightNominal, hasValidDirectCeilingReferenceHost, unconfirmedDirectCeilingReferenceIds } from '../lib/fixturePlacement';
 import { createGltfCompatibleMaterial, exportDrawableDataTexture } from '../lib/gltfMaterialCompatibility';
 import { deduplicateEmbeddedGlbImages } from '../lib/glbImageDedup';
 import { snapFixturePosition, snapRectPosition } from '../lib/magnetSnap';
@@ -2134,8 +2135,9 @@ export function compileExactCandidateScene(
   renderer: THREE.WebGLRenderer,
   candidateScene: THREE.Scene,
   camera: THREE.Camera,
+  isCurrent?: () => boolean,
 ): Promise<unknown> {
-  return renderer.compileAsync(candidateScene, camera, candidateScene);
+  return guardedShaderCompile(renderer, candidateScene, camera, candidateScene, isCurrent);
 }
 
 export function renderCandidateRollbackFrame(
@@ -2748,6 +2750,8 @@ const FAST_BUILTIN_PREVIEW_SPECS = Object.freeze([
   { presetId: 'maruzen-bsm1-126r-bg950', lod: 'far' as const, revision: '0.1.1', triangles: 460, draws: 4 },
   { presetId: 'tanico-tre3s120-bg1000', lod: 'far' as const, revision: '0.1.2', triangles: 460, draws: 4 },
   { presetId: 'maruzen-bw126-bg950', lod: 'far' as const, revision: '0.1.1', triangles: 248, draws: 2 },
+  { presetId: RTS90_PRESET_ID, lod: 'far' as const, revision: '0.1.2', triangles: 418, draws: 6 },
+  { presetId: HRF120_PRESET_ID, lod: 'far' as const, revision: '0.1.1', triangles: 416, draws: 5 },
   { presetId: 'hoshizaki-ft90snj-handle626', lod: 'far' as const, revision: '0.1.4', triangles: 496, draws: 4 },
   { presetId: 'ikea-metod-h80-5-open-drawers', lod: 'far' as const, revision: '0.1.1', triangles: 424, draws: 3 },
   { presetId: 'chiyoda-epd0945c-m-closed', lod: 'far' as const, revision: '0.1.3', triangles: 384, draws: 4 },
@@ -2761,6 +2765,8 @@ const FAST_BUILTIN_PREVIEW_SPECS = Object.freeze([
   { presetId: CIMBALI_M26_PRESET_ID, lod: 'far' as const, revision: '0.1.2', triangles: 500, draws: 3 },
   { presetId: SSC05MSD_PRESET_ID, lod: 'far' as const, revision: '0.1.2', triangles: 498, draws: 4 },
   { presetId: 'sdrs-agvg390x-handle4745', lod: 'far' as const, revision: '0.1.2', triangles: 500, draws: 4 },
+  { presetId:KZ1200_PRESET_ID, lod:'far' as const, revision:'0.1.0', triangles:344, draws:3 },
+  { presetId:KZ1650_PRESET_ID, lod:'far' as const, revision:'0.1.0', triangles:380, draws:3 },
   { presetId: 'zap-a25706-single-mesh-925515', lod: 'far' as const, revision: '0.1.1', triangles: 358, draws: 4 },
   { presetId: 'okamura-6h75lg-za75-single1240', lod: 'far' as const, revision: '0.1.1', triangles: 460, draws: 3 },
   { presetId: 'maruzen-bsm1-126rn', lod: 'far' as const, revision: '0.1.0', triangles: 448, draws: 3 },
@@ -2880,6 +2886,7 @@ export function planFastBuiltinFixtureImports(fixtures: Fixture[], fixtureTypes:
       if(isFrbc121ebClosedReference(fixture)&&presetId!=='fujimak-frbc121eb-closed')return [];
       if(isTre3s120BgReference(fixture)&&presetId!=='tanico-tre3s120-bg1000')return [];
       if(isBw126BgReference(fixture)&&presetId!=='maruzen-bw126-bg950')return [];
+      if(isStrictRefrigerationReference(fixture)&&presetId!==fixture.assetPresetId)return [];
       if(isFt90ClosedReference(fixture)&&presetId!=='hoshizaki-ft90snj-handle626')return [];
       if(isH80OpenDrawerReference(fixture)&&presetId!=='ikea-metod-h80-5-open-drawers')return [];
       if(isEpdClosedReference(fixture)&&presetId!=='chiyoda-epd0945c-m-closed')return [];
@@ -2889,6 +2896,7 @@ export function planFastBuiltinFixtureImports(fixtures: Fixture[], fixtureTypes:
       if(isSsc05msdReference(fixture)&&presetId!==SSC05MSD_PRESET_ID)return [];
       if(isAgvG390xReference(fixture)&&presetId!=='sdrs-agvg390x-handle4745')return [];
       if(isZapA25706Reference(fixture)&&presetId!=='zap-a25706-single-mesh-925515')return [];
+      if(isKzDoubleReference(fixture)&&(!isKzPresetId(presetId)||presetId!==fixture.assetPresetId))return [];
       if(isOkamura6hSingleReference(fixture)&&presetId!=='okamura-6h75lg-za75-single1240')return [];
       if(isBsm126rBgReference(fixture)&&presetId!=='maruzen-bsm1-126r-bg950')return [];
       if(isMgtxNominalReference(fixture)&&presetId!=='maruzen-mgtx126f-backguard1000')return [];
@@ -2924,6 +2932,7 @@ export function planFastBuiltinFixtureImports(fixtures: Fixture[], fixtureTypes:
       if(presetId==='fujimak-frbc121eb-closed'&&(!frbc121ebClosedNominal(fixture)||(wallContext&&!wallContext.levels.some(level=>level.id===fixture.levelId))))return [];
       if(presetId==='tanico-tre3s120-bg1000'&&(!tre3s120BgNominal(fixture)||(wallContext&&!wallContext.levels.some(level=>level.id===fixture.levelId))))return [];
       if(presetId==='maruzen-bw126-bg950'&&(!bw126BgNominal(fixture)||(wallContext&&!wallContext.levels.some(level=>level.id===fixture.levelId))))return [];
+      if((presetId===RTS90_PRESET_ID||presetId===HRF120_PRESET_ID)&&(!strictRefrigerationNominal(fixture)||presetId!==fixture.assetPresetId||!wallContext||!wallContext.levels.some(level=>level.id===fixture.levelId)))return [];
       if(presetId==='hoshizaki-ft90snj-handle626'&&(!ft90ClosedNominal(fixture)||(wallContext&&!wallContext.levels.some(level=>level.id===fixture.levelId))))return [];
       if(presetId==='ikea-metod-h80-5-open-drawers'&&(!h80OpenDrawerNominal(fixture)||(wallContext&&!wallContext.levels.some(level=>level.id===fixture.levelId))))return [];
       if(presetId==='chiyoda-epd0945c-m-closed'&&(!epdClosedNominal(fixture)||(wallContext&&!wallContext.levels.some(level=>level.id===fixture.levelId))))return [];
@@ -2933,6 +2942,7 @@ export function planFastBuiltinFixtureImports(fixtures: Fixture[], fixtureTypes:
       if(presetId===SSC05MSD_PRESET_ID&&(!hasValidSsc05msdSupport(fixture,fixtures)||(wallContext&&!wallContext.levels.some(level=>level.id===fixture.levelId))))return [];
       if(presetId==='sdrs-agvg390x-handle4745'&&(!agvG390xNominal(fixture)||(wallContext&&!wallContext.levels.some(level=>level.id===fixture.levelId))))return [];
       if(presetId==='zap-a25706-single-mesh-925515'&&(!zapA25706Nominal(fixture)||(wallContext&&!wallContext.levels.some(level=>level.id===fixture.levelId))))return [];
+      if(isKzPresetId(presetId)&&(!kzDoubleNominal(fixture)||!wallContext||!wallContext.levels.some(level=>level.id===fixture.levelId)))return [];
       if(presetId==='okamura-6h75lg-za75-single1240'&&(!okamura6hSingleNominal(fixture)||(wallContext&&!wallContext.levels.some(level=>level.id===fixture.levelId))))return [];
       if(presetId==='maruzen-bsm1-126r-bg950'&&(!bsm126rBgNominal(fixture)||(wallContext&&!wallContext.levels.some(level=>level.id===fixture.levelId))))return [];
       if(presetId==='maruzen-mgtx126f-backguard1000'&&(!mgtxNominal(fixture)||(wallContext&&!wallContext.levels.some(level=>level.id===fixture.levelId))))return [];
@@ -3443,7 +3453,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
   const allocatedStructuralSignature = allocatedStructuralSignatureRef.current;
   const fixtureGeometrySignature = useMemo(() => JSON.stringify(fixtures.map(fixture => {
     const { id, levelId, kind, width, depth, height, color, assetPresetId, shapeKey, fixtureTypeId, supportFixtureId, placementMode, wallMountBaseElevation }=fixture;
-    return { id, levelId, kind, width, depth, height, color, assetPresetId, shapeKey, fixtureTypeId, supportFixtureId, placementMode, wallMountBaseElevation, sanitaryProxy:knownMeasuredSanitaryProxy(fixture,fixtures), byfpNominal:isByfpVisibleReference(fixture)?byfpVisibleNominal(fixture):undefined, xfxNominal:isVisualOnlyXfxLight(fixture)?xfxLightNominal(fixture):undefined, qt300Nominal:isVisualOnlyQt300(fixture)?qt300Nominal(fixture):undefined, ssu1Nominal:isVisualOnlySsu1(fixture)?ssu1Nominal(fixture):undefined, qt30hNominal:isVisualOnlyQt30h(fixture)?qt30hNominal(fixture):undefined, cl513Nominal:isCl513ClosedReference(fixture)?cl513ClosedNominal(fixture):undefined, basketStandNominal:isBasketStandReference(fixture)?basketStandNominal(fixture):undefined, jcmcNominal:isJcmc310ClosedReference(fixture)?jcmc310ClosedNominal(fixture):undefined, wireWagonNominal:isWireWagonReference(fixture)?wireWagonNominal(fixture):undefined, kallaxNominal:isKallaxUprightReference(fixture)?kallaxUprightNominal(fixture):undefined, billyNominal:isBillyKnownFamily(fixture)?billyNominal(fixture):undefined, rftNominal:isRftColdFreezerReference(fixture)?rftColdFreezerNominal(fixture):undefined, sarNominal:isSarOpenGlassReference(fixture)?sarOpenGlassNominal(fixture):undefined, bkw62kNominal:isBkw62kOpenReference(fixture)?bkw62kOpenNominal(fixture):undefined,gk2509s3Nominal:isGk2509s3Reference(fixture)?gk2509s3Nominal(fixture):undefined,jtsb116lhNominal:isJtsb116lhReference(fixture)?jtsb116lhNominal(fixture):undefined,yh650Nominal:isYh650Reference(fixture)?yh650Nominal(fixture):undefined, daikinNominal:isDaikinClosedReference(fixture)?daikinClosedNominal(fixture):undefined, mehxNominal:isMehxClosedReference(fixture)?mehxClosedNominal(fixture):undefined, vedboNominal:isVedboWhiteReference(fixture)?vedboWhiteNominal(fixture):undefined, fosNominal:isFosSingleReference(fixture)?fosSingleNominal(fixture):undefined, frbcNominal:isFrbc121ebClosedReference(fixture)?frbc121ebClosedNominal(fixture):undefined, treNominal:isTre3s120BgReference(fixture)?tre3s120BgNominal(fixture):undefined, bwNominal:isBw126BgReference(fixture)?bw126BgNominal(fixture):undefined, ftNominal:isFt90ClosedReference(fixture)?ft90ClosedNominal(fixture):undefined, h80Nominal:isH80OpenDrawerReference(fixture)?h80OpenDrawerNominal(fixture):undefined, epdNominal:isEpdClosedReference(fixture)?epdClosedNominal(fixture):undefined, mod2Nominal:isMod2Reference(fixture)?mod2Nominal(fixture):undefined,mih02cNominal:isMih02cReference(fixture)?mih02cNominal(fixture):undefined, cimbaliNominal:isCimbaliM26Reference(fixture)?cimbaliM26Nominal(fixture):undefined, sscNominal:isSsc05msdReference(fixture)?ssc05msdNominal(fixture):undefined, agvNominal:isAgvG390xReference(fixture)?agvG390xNominal(fixture):undefined, zapNominal:isZapA25706Reference(fixture)?zapA25706Nominal(fixture):undefined, sixhNominal:isOkamura6hSingleReference(fixture)?okamura6hSingleNominal(fixture):undefined, bsmNominal:isBsm126rBgReference(fixture)?bsm126rBgNominal(fixture):undefined, mgtxNominal:isMgtxNominalReference(fixture)?mgtxNominal(fixture):undefined };
+    return { id, levelId, kind, width, depth, height, color, assetPresetId, shapeKey, fixtureTypeId, supportFixtureId, placementMode, wallMountBaseElevation, sanitaryProxy:knownMeasuredSanitaryProxy(fixture,fixtures), byfpNominal:isByfpVisibleReference(fixture)?byfpVisibleNominal(fixture):undefined, xfxNominal:isVisualOnlyXfxLight(fixture)?xfxLightNominal(fixture):undefined, qt300Nominal:isVisualOnlyQt300(fixture)?qt300Nominal(fixture):undefined, ssu1Nominal:isVisualOnlySsu1(fixture)?ssu1Nominal(fixture):undefined, qt30hNominal:isVisualOnlyQt30h(fixture)?qt30hNominal(fixture):undefined, cl513Nominal:isCl513ClosedReference(fixture)?cl513ClosedNominal(fixture):undefined, basketStandNominal:isBasketStandReference(fixture)?basketStandNominal(fixture):undefined, jcmcNominal:isJcmc310ClosedReference(fixture)?jcmc310ClosedNominal(fixture):undefined, wireWagonNominal:isWireWagonReference(fixture)?wireWagonNominal(fixture):undefined, kallaxNominal:isKallaxUprightReference(fixture)?kallaxUprightNominal(fixture):undefined, billyNominal:isBillyKnownFamily(fixture)?billyNominal(fixture):undefined, rftNominal:isRftColdFreezerReference(fixture)?rftColdFreezerNominal(fixture):undefined, sarNominal:isSarOpenGlassReference(fixture)?sarOpenGlassNominal(fixture):undefined, bkw62kNominal:isBkw62kOpenReference(fixture)?bkw62kOpenNominal(fixture):undefined,gk2509s3Nominal:isGk2509s3Reference(fixture)?gk2509s3Nominal(fixture):undefined,jtsb116lhNominal:isJtsb116lhReference(fixture)?jtsb116lhNominal(fixture):undefined,yh650Nominal:isYh650Reference(fixture)?yh650Nominal(fixture):undefined, daikinNominal:isDaikinClosedReference(fixture)?daikinClosedNominal(fixture):undefined, mehxNominal:isMehxClosedReference(fixture)?mehxClosedNominal(fixture):undefined, vedboNominal:isVedboWhiteReference(fixture)?vedboWhiteNominal(fixture):undefined, fosNominal:isFosSingleReference(fixture)?fosSingleNominal(fixture):undefined, frbcNominal:isFrbc121ebClosedReference(fixture)?frbc121ebClosedNominal(fixture):undefined, treNominal:isTre3s120BgReference(fixture)?tre3s120BgNominal(fixture):undefined, bwNominal:isBw126BgReference(fixture)?bw126BgNominal(fixture):undefined, strictRefrigerationNominal:isStrictRefrigerationReference(fixture)?strictRefrigerationNominal(fixture):undefined,ftNominal:isFt90ClosedReference(fixture)?ft90ClosedNominal(fixture):undefined, h80Nominal:isH80OpenDrawerReference(fixture)?h80OpenDrawerNominal(fixture):undefined, epdNominal:isEpdClosedReference(fixture)?epdClosedNominal(fixture):undefined, mod2Nominal:isMod2Reference(fixture)?mod2Nominal(fixture):undefined,mih02cNominal:isMih02cReference(fixture)?mih02cNominal(fixture):undefined, cimbaliNominal:isCimbaliM26Reference(fixture)?cimbaliM26Nominal(fixture):undefined, sscNominal:isSsc05msdReference(fixture)?ssc05msdNominal(fixture):undefined, agvNominal:isAgvG390xReference(fixture)?agvG390xNominal(fixture):undefined, zapNominal:isZapA25706Reference(fixture)?zapA25706Nominal(fixture):undefined,kzNominal:isKzDoubleReference(fixture)?kzDoubleNominal(fixture):undefined, sixhNominal:isOkamura6hSingleReference(fixture)?okamura6hSingleNominal(fixture):undefined, bsmNominal:isBsm126rBgReference(fixture)?bsm126rBgNominal(fixture):undefined, mgtxNominal:isMgtxNominalReference(fixture)?mgtxNominal(fixture):undefined };
   })), [fixtures]);
   const keyboardSelections = useMemo(
     () => selectable3DEntities(activeLevelId, zones, fixtures, obstacles, walls, openings, ceilings, effectiveViewSettings.layers),
@@ -4808,6 +4818,9 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
       candidateModelRoot,
       cancel: () => undefined,
     };
+    const compileConsumerCurrent = () => !cancelled && !disposed && !completed
+      && rendererRef.current === activeRenderer && pendingEnhancementPreparationRef.current === preparation
+      && qualityStateKeyRef.current === qualityStateKey;
     const disposeUncommittedCandidate = () => {
       if (disposed || completed) return;
       disposed = true;
@@ -4891,7 +4904,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
         const previousShadowMapEnabled = activeRenderer.shadowMap.enabled;
         activeRenderer.shadowMap.enabled = sceneRenderingPolicy.features.shellShadows;
         try {
-          return activeRenderer.compileAsync(compileRoot, activeCamera, preparedCompilationScene)
+          return guardedShaderCompile(activeRenderer, compileRoot, activeCamera, preparedCompilationScene, compileConsumerCurrent)
             .finally(() => {
               compileRoot.children.length = 0;
               compileBatchWallProfile.push(Object.freeze({
@@ -4909,6 +4922,11 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
         }
       },
       (result) => {
+        if (result.cancelled || !compileConsumerCurrent()) {
+          compilePending = false;
+          disposeUncommittedCandidate();
+          return;
+        }
         activeRenderer.domElement.dataset.enhancementCompileDispatchCpuMs = result.stats.dispatchCpuMs.toFixed(1);
         activeRenderer.domElement.dataset.enhancementCompileMaximumDispatchMs = result.stats.maximumDispatchMs.toFixed(1);
         activeRenderer.domElement.dataset.enhancementCompileBatchCount = String(result.stats.totalBatches);
@@ -4956,7 +4974,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
           let exactCompile: Promise<unknown>;
           try {
             activeRenderer.shadowMap.enabled = sceneRenderingPolicy.features.shellShadows;
-            exactCompile = compileExactCandidateScene(activeRenderer, preparedCompilationScene, activeCamera);
+            exactCompile = compileExactCandidateScene(activeRenderer, preparedCompilationScene, activeCamera, compileConsumerCurrent);
           } catch (error) {
             compilePending = false;
             cancelled = true;
@@ -5040,6 +5058,11 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
               activatePreparedCandidate();
             });
           }, (error) => {
+            if (!compileConsumerCurrent()) {
+              compilePending = false;
+              disposeUncommittedCandidate();
+              return;
+            }
             activeRenderer.domElement.dataset.candidateExactCompileWallMs = (
               performance.now() - exactCompileWallStartedAt
             ).toFixed(1);
@@ -5403,7 +5426,9 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
           prepareFastBuiltinPreview(importedRoot);
           // Compile the isolated lightweight lit preview against the already committed scene before changing
           // any visible proxy. The high-quality pipeline and its milestones are not modified.
-          await renderer.compileAsync(importedRoot, camera, scene);
+          await guardedShaderCompile(renderer, importedRoot, camera, scene, () => !cancelled
+            && rendererRef.current === renderer && sceneRef.current === scene && modelRootRef.current === root
+            && !pendingQualityFrameRef.current && qualityStateKeyRef.current === qualityStateKey);
           if (cancelled || modelRootRef.current !== root || pendingQualityFrameRef.current || qualityStateKeyRef.current !== qualityStateKey) {
             disposeObject(importedRoot); return;
           }
@@ -5583,7 +5608,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
           near=createImportedFixtureRoot(source,fixture,req.type,asset,projectRef.current,levels,fixturesRef.current,ceilingsRef.current,rendererRef.current?.capabilities.getMaxAnisotropy()??1,walls,openings);
           prepareFastBuiltinPreview(near,true,true);
           const renderer=rendererRef.current,camera=cameraRef.current,scene=sceneRef.current;if(!renderer||!camera||!scene)return;
-          await renderer.compileAsync(near,camera,scene);if(!current())return;
+          await guardedShaderCompile(renderer,near,camera,scene,()=>current()&&rendererRef.current===renderer&&sceneRef.current===scene);if(!current())return;
           if(lateral)audit('pre-swap',snapshot());
           promoted={far,near,source};near=undefined;source=undefined;
           unregisterLevelPresentationRoot(levelPresentationRef.current,far);root.remove(far);
@@ -13187,6 +13212,7 @@ function knownMeasuredSanitaryProxy(fixture:Fixture,fixtures:Fixture[]):Sanitary
   if(isFrbc121ebClosedReference(fixture)&&!frbc121ebClosedNominal(fixture))return null;
   if(isTre3s120BgReference(fixture)&&!tre3s120BgNominal(fixture))return null;
   if(isBw126BgReference(fixture)&&!bw126BgNominal(fixture))return null;
+  if(isStrictRefrigerationReference(fixture))return null; // Static measured envelope until exact native GLB is authenticated.
   if(isFt90ClosedReference(fixture)&&!ft90ClosedNominal(fixture))return null;
   if(isH80OpenDrawerReference(fixture)&&!h80OpenDrawerNominal(fixture))return null;
   if(isEpdClosedReference(fixture)&&!epdClosedNominal(fixture))return null;
@@ -13196,6 +13222,7 @@ function knownMeasuredSanitaryProxy(fixture:Fixture,fixtures:Fixture[]):Sanitary
   if(isSsc05msdReference(fixture)&&!hasValidSsc05msdSupport(fixture,fixtures))return null;
   if(isAgvG390xReference(fixture)&&!agvG390xNominal(fixture))return null;
   if(isZapA25706Reference(fixture)&&!zapA25706Nominal(fixture))return null;
+  if(isKzDoubleReference(fixture))return null;
   if(isOkamura6hSingleReference(fixture)&&!okamura6hSingleNominal(fixture))return null;
   if(isBsm126rBgReference(fixture)&&!bsm126rBgNominal(fixture))return null;
   if(isMgtxNominalReference(fixture)&&!mgtxNominal(fixture))return null;
@@ -13281,10 +13308,10 @@ export function createFastFixtureBatch(
   root.userData = { fastFixtureBatchRoot: true };
   if (fixtures.length === 0) return root;
 
-  const measuredChairIds=new Set(fixtures.filter(f=>!isByfpVisibleReference(f)&&!isVisualOnlyQt300(f)&&!isVisualOnlySsu1(f)&&!isVisualOnlyQt30h(f)&&!isBillyAnchoringReference(f)&&!isKallaxUprightReference(f)&&!isWireWagonReference(f)&&!isJcmc310ClosedReference(f)&&!isBasketStandReference(f)&&!isRftColdFreezerReference(f)&&!isSarOpenGlassReference(f)&&!isDaikinClosedReference(f)&&!isBkw62kOpenReference(f)&&!isGk2509s3Reference(f)&&!isJtsb116lhReference(f)&&!isYh650Reference(f)&&!isMehxClosedReference(f)&&!isVedboWhiteReference(f)&&!isFosSingleReference(f)&&!isFrbc121ebClosedReference(f)&&!isTre3s120BgReference(f)&&!isBw126BgReference(f)&&!isFt90ClosedReference(f)&&!isH80OpenDrawerReference(f)&&!isEpdClosedReference(f)&&!isAgvG390xReference(f)&&!isSsc05msdReference(f)&&!isCimbaliM26Reference(f)&&!isMod2Reference(f)&&!isMih02cReference(f)&&!isCl513ClosedReference(f)&&!isZapA25706Reference(f)&&!isOkamura6hSingleReference(f)&&!isBsm126rBgReference(f)&&!isMgtxNominalReference(f)&&isKnownMeasuredChairProxy(f)).map(f=>f.id));
-  const measuredHighChairIds=new Set(fixtures.filter(f=>!isByfpVisibleReference(f)&&!isVisualOnlyQt300(f)&&!isVisualOnlySsu1(f)&&!isVisualOnlyQt30h(f)&&!isBillyAnchoringReference(f)&&!isKallaxUprightReference(f)&&!isWireWagonReference(f)&&!isJcmc310ClosedReference(f)&&!isBasketStandReference(f)&&!isRftColdFreezerReference(f)&&!isSarOpenGlassReference(f)&&!isDaikinClosedReference(f)&&!isBkw62kOpenReference(f)&&!isGk2509s3Reference(f)&&!isJtsb116lhReference(f)&&!isYh650Reference(f)&&!isMehxClosedReference(f)&&!isVedboWhiteReference(f)&&!isFosSingleReference(f)&&!isFrbc121ebClosedReference(f)&&!isTre3s120BgReference(f)&&!isBw126BgReference(f)&&!isFt90ClosedReference(f)&&!isH80OpenDrawerReference(f)&&!isEpdClosedReference(f)&&!isAgvG390xReference(f)&&!isSsc05msdReference(f)&&!isCimbaliM26Reference(f)&&!isMod2Reference(f)&&!isMih02cReference(f)&&!isCl513ClosedReference(f)&&!isZapA25706Reference(f)&&!isOkamura6hSingleReference(f)&&!isBsm126rBgReference(f)&&!isMgtxNominalReference(f)&&isKnownMeasuredHighChairProxy(f)).map(f=>f.id));
-  const measuredIceMakerIds=new Set(fixtures.filter(f=>!isByfpVisibleReference(f)&&!isVisualOnlyQt300(f)&&!isVisualOnlySsu1(f)&&!isVisualOnlyQt30h(f)&&!isBillyAnchoringReference(f)&&!isKallaxUprightReference(f)&&!isWireWagonReference(f)&&!isJcmc310ClosedReference(f)&&!isBasketStandReference(f)&&!isRftColdFreezerReference(f)&&!isSarOpenGlassReference(f)&&!isDaikinClosedReference(f)&&!isBkw62kOpenReference(f)&&!isGk2509s3Reference(f)&&!isJtsb116lhReference(f)&&!isYh650Reference(f)&&!isMehxClosedReference(f)&&!isVedboWhiteReference(f)&&!isFosSingleReference(f)&&!isFrbc121ebClosedReference(f)&&!isTre3s120BgReference(f)&&!isBw126BgReference(f)&&!isFt90ClosedReference(f)&&!isH80OpenDrawerReference(f)&&!isEpdClosedReference(f)&&!isAgvG390xReference(f)&&!isSsc05msdReference(f)&&!isCimbaliM26Reference(f)&&!isMod2Reference(f)&&!isMih02cReference(f)&&!isCl513ClosedReference(f)&&!isZapA25706Reference(f)&&!isOkamura6hSingleReference(f)&&!isBsm126rBgReference(f)&&!isMgtxNominalReference(f)&&isKnownMeasuredIceMakerProxy(f)).map(f=>f.id));
-  const measuredDishwasherIds=new Set(fixtures.filter(f=>!isByfpVisibleReference(f)&&!isVisualOnlyQt300(f)&&!isVisualOnlySsu1(f)&&!isVisualOnlyQt30h(f)&&!isBillyAnchoringReference(f)&&!isKallaxUprightReference(f)&&!isWireWagonReference(f)&&!isJcmc310ClosedReference(f)&&!isBasketStandReference(f)&&!isRftColdFreezerReference(f)&&!isSarOpenGlassReference(f)&&!isDaikinClosedReference(f)&&!isBkw62kOpenReference(f)&&!isGk2509s3Reference(f)&&!isJtsb116lhReference(f)&&!isYh650Reference(f)&&!isMehxClosedReference(f)&&!isVedboWhiteReference(f)&&!isFosSingleReference(f)&&!isFrbc121ebClosedReference(f)&&!isTre3s120BgReference(f)&&!isBw126BgReference(f)&&!isFt90ClosedReference(f)&&!isH80OpenDrawerReference(f)&&!isEpdClosedReference(f)&&!isAgvG390xReference(f)&&!isSsc05msdReference(f)&&!isCimbaliM26Reference(f)&&!isMod2Reference(f)&&!isMih02cReference(f)&&!isCl513ClosedReference(f)&&!isZapA25706Reference(f)&&!isOkamura6hSingleReference(f)&&!isBsm126rBgReference(f)&&!isMgtxNominalReference(f)&&isKnownMeasuredDishwasherProxy(f)).map(f=>f.id));
+  const measuredChairIds=new Set(fixtures.filter(f=>!isByfpVisibleReference(f)&&!isVisualOnlyQt300(f)&&!isVisualOnlySsu1(f)&&!isVisualOnlyQt30h(f)&&!isBillyAnchoringReference(f)&&!isKallaxUprightReference(f)&&!isWireWagonReference(f)&&!isJcmc310ClosedReference(f)&&!isBasketStandReference(f)&&!isRftColdFreezerReference(f)&&!isSarOpenGlassReference(f)&&!isDaikinClosedReference(f)&&!isBkw62kOpenReference(f)&&!isGk2509s3Reference(f)&&!isJtsb116lhReference(f)&&!isYh650Reference(f)&&!isMehxClosedReference(f)&&!isVedboWhiteReference(f)&&!isFosSingleReference(f)&&!isFrbc121ebClosedReference(f)&&!isTre3s120BgReference(f)&&!isBw126BgReference(f)&&!isStrictRefrigerationReference(f)&&!isFt90ClosedReference(f)&&!isH80OpenDrawerReference(f)&&!isEpdClosedReference(f)&&!isAgvG390xReference(f)&&!isSsc05msdReference(f)&&!isCimbaliM26Reference(f)&&!isMod2Reference(f)&&!isMih02cReference(f)&&!isCl513ClosedReference(f)&&!isZapA25706Reference(f)&&!isKzDoubleReference(f)&&!isOkamura6hSingleReference(f)&&!isBsm126rBgReference(f)&&!isMgtxNominalReference(f)&&isKnownMeasuredChairProxy(f)).map(f=>f.id));
+  const measuredHighChairIds=new Set(fixtures.filter(f=>!isByfpVisibleReference(f)&&!isVisualOnlyQt300(f)&&!isVisualOnlySsu1(f)&&!isVisualOnlyQt30h(f)&&!isBillyAnchoringReference(f)&&!isKallaxUprightReference(f)&&!isWireWagonReference(f)&&!isJcmc310ClosedReference(f)&&!isBasketStandReference(f)&&!isRftColdFreezerReference(f)&&!isSarOpenGlassReference(f)&&!isDaikinClosedReference(f)&&!isBkw62kOpenReference(f)&&!isGk2509s3Reference(f)&&!isJtsb116lhReference(f)&&!isYh650Reference(f)&&!isMehxClosedReference(f)&&!isVedboWhiteReference(f)&&!isFosSingleReference(f)&&!isFrbc121ebClosedReference(f)&&!isTre3s120BgReference(f)&&!isBw126BgReference(f)&&!isStrictRefrigerationReference(f)&&!isFt90ClosedReference(f)&&!isH80OpenDrawerReference(f)&&!isEpdClosedReference(f)&&!isAgvG390xReference(f)&&!isSsc05msdReference(f)&&!isCimbaliM26Reference(f)&&!isMod2Reference(f)&&!isMih02cReference(f)&&!isCl513ClosedReference(f)&&!isZapA25706Reference(f)&&!isKzDoubleReference(f)&&!isOkamura6hSingleReference(f)&&!isBsm126rBgReference(f)&&!isMgtxNominalReference(f)&&isKnownMeasuredHighChairProxy(f)).map(f=>f.id));
+  const measuredIceMakerIds=new Set(fixtures.filter(f=>!isByfpVisibleReference(f)&&!isVisualOnlyQt300(f)&&!isVisualOnlySsu1(f)&&!isVisualOnlyQt30h(f)&&!isBillyAnchoringReference(f)&&!isKallaxUprightReference(f)&&!isWireWagonReference(f)&&!isJcmc310ClosedReference(f)&&!isBasketStandReference(f)&&!isRftColdFreezerReference(f)&&!isSarOpenGlassReference(f)&&!isDaikinClosedReference(f)&&!isBkw62kOpenReference(f)&&!isGk2509s3Reference(f)&&!isJtsb116lhReference(f)&&!isYh650Reference(f)&&!isMehxClosedReference(f)&&!isVedboWhiteReference(f)&&!isFosSingleReference(f)&&!isFrbc121ebClosedReference(f)&&!isTre3s120BgReference(f)&&!isBw126BgReference(f)&&!isStrictRefrigerationReference(f)&&!isFt90ClosedReference(f)&&!isH80OpenDrawerReference(f)&&!isEpdClosedReference(f)&&!isAgvG390xReference(f)&&!isSsc05msdReference(f)&&!isCimbaliM26Reference(f)&&!isMod2Reference(f)&&!isMih02cReference(f)&&!isCl513ClosedReference(f)&&!isZapA25706Reference(f)&&!isKzDoubleReference(f)&&!isOkamura6hSingleReference(f)&&!isBsm126rBgReference(f)&&!isMgtxNominalReference(f)&&isKnownMeasuredIceMakerProxy(f)).map(f=>f.id));
+  const measuredDishwasherIds=new Set(fixtures.filter(f=>!isByfpVisibleReference(f)&&!isVisualOnlyQt300(f)&&!isVisualOnlySsu1(f)&&!isVisualOnlyQt30h(f)&&!isBillyAnchoringReference(f)&&!isKallaxUprightReference(f)&&!isWireWagonReference(f)&&!isJcmc310ClosedReference(f)&&!isBasketStandReference(f)&&!isRftColdFreezerReference(f)&&!isSarOpenGlassReference(f)&&!isDaikinClosedReference(f)&&!isBkw62kOpenReference(f)&&!isGk2509s3Reference(f)&&!isJtsb116lhReference(f)&&!isYh650Reference(f)&&!isMehxClosedReference(f)&&!isVedboWhiteReference(f)&&!isFosSingleReference(f)&&!isFrbc121ebClosedReference(f)&&!isTre3s120BgReference(f)&&!isBw126BgReference(f)&&!isStrictRefrigerationReference(f)&&!isFt90ClosedReference(f)&&!isH80OpenDrawerReference(f)&&!isEpdClosedReference(f)&&!isAgvG390xReference(f)&&!isSsc05msdReference(f)&&!isCimbaliM26Reference(f)&&!isMod2Reference(f)&&!isMih02cReference(f)&&!isCl513ClosedReference(f)&&!isZapA25706Reference(f)&&!isKzDoubleReference(f)&&!isOkamura6hSingleReference(f)&&!isBsm126rBgReference(f)&&!isMgtxNominalReference(f)&&isKnownMeasuredDishwasherProxy(f)).map(f=>f.id));
   const sanitary=new Map(fixtures.flatMap(f=>{const shape=knownMeasuredSanitaryProxy(f,fixtures);return shape?[[f.id,shape] as const]:[];}));
   const measured=(id:string)=>measuredChairIds.has(id)||measuredHighChairIds.has(id)||measuredIceMakerIds.has(id)||measuredDishwasherIds.has(id)||sanitary.has(id);
   const enriched = new Set(fixtures.filter(f => measured(f.id)||((f.kind==='table2'||f.kind==='table4'||f.kind==='counter'||f.kind==='chair') && !f.assetPresetId && !f.shapeKey))
@@ -13799,6 +13826,7 @@ function buildFixtureMesh(
   if(isBw126BgReference(fixture)&&!bw126BgNominal(fixture)){
     const body=boxMesh(w,h,d,material);body.position.y=h/2;add(body);return finish();
   }
+  if(isStrictRefrigerationReference(fixture)){const body=boxMesh(w,h,d,material);body.position.y=h/2;add(body);return finish();}
   if(isFt90ClosedReference(fixture)&&!ft90ClosedNominal(fixture)){
     const body=boxMesh(w,h,d,material);body.position.y=h/2;add(body);return finish();
   }
@@ -13811,6 +13839,7 @@ function buildFixtureMesh(
   if(isAgvG390xReference(fixture)&&!agvG390xNominal(fixture)){
     const body=boxMesh(w,h,d,material);body.position.y=h/2;add(body);return finish();
   }
+  if(isKzDoubleReference(fixture)){const body=boxMesh(w,h,d,material);body.position.y=h/2;add(body);return finish();}
   if(isZapA25706Reference(fixture)&&!zapA25706Nominal(fixture)){
     const body=boxMesh(w,h,d,material);body.position.y=h/2;add(body);return finish();
   }
@@ -18567,6 +18596,10 @@ export function updateRetainedFixtureTransforms(root: THREE.Group, fixtures: Fix
     const fixture=byId.get(child.userData.selectableId as string);
     return !fixture||!levels.some(level=>level.id===fixture.levelId)||!bw126BgNominal(fixture);
   })()))return false;
+  if(root.children.some(child=>(child.userData.importedAssetVerifiedPresetId===RTS90_PRESET_ID||child.userData.importedAssetVerifiedPresetId===HRF120_PRESET_ID)&&(()=>{
+    const fixture=byId.get(child.userData.selectableId as string);
+    return !fixture||child.userData.importedAssetVerifiedPresetId!==fixture.assetPresetId||!levels.some(level=>level.id===fixture.levelId)||!strictRefrigerationNominal(fixture);
+  })()))return false;
   if(root.children.some(child=>child.userData.importedAssetVerifiedPresetId==='hoshizaki-ft90snj-handle626'&&(()=>{
     const fixture=byId.get(child.userData.selectableId as string);
     return !fixture||!levels.some(level=>level.id===fixture.levelId)||!ft90ClosedNominal(fixture);
@@ -18599,6 +18632,7 @@ export function updateRetainedFixtureTransforms(root: THREE.Group, fixtures: Fix
     const fixture=byId.get(child.userData.selectableId as string);
     return !fixture||!levels.some(level=>level.id===fixture.levelId)||!agvG390xNominal(fixture);
   })()))return false;
+  if(root.children.some(child=>isKzPresetId(child.userData.importedAssetVerifiedPresetId)&&(()=>{const f=byId.get(child.userData.selectableId as string);return !f||child.userData.importedAssetVerifiedPresetId!==f.assetPresetId||!levels.some(level=>level.id===f.levelId)||!kzDoubleNominal(f);})()))return false;
   if(root.children.some(child=>child.userData.importedAssetVerifiedPresetId==='zap-a25706-single-mesh-925515'&&(()=>{
     const fixture=byId.get(child.userData.selectableId as string);
     return !fixture||!levels.some(level=>level.id===fixture.levelId)||!zapA25706Nominal(fixture);
@@ -18993,6 +19027,10 @@ export function createImportedFixtureRoot(
     throw new Error('BW-126の専用固定BG原寸構成と床置条件を確認できません。計測用プロキシを維持します。荷重・衛生・施工は未認証です。');
   }
   if(verified?.presetId==='maruzen-bw126-bg950')assertBwVerifiedMaterialRoles(object,verified.lod);
+  if((isStrictRefrigerationReference(fixture)||verified?.presetId===RTS90_PRESET_ID||verified?.presetId===HRF120_PRESET_ID)&&(!verified||verified.presetId!==fixture.assetPresetId||!levels.some(level=>level.id===fixture.levelId)||!strictRefrigerationNominal(fixture))){
+    throw new Error('RTS90/HRF120の専用原寸構成と床置条件を確認できません。計測用プロキシを維持します。冷却・荷重・施工は未認証です。');
+  }
+  if(verified?.presetId===RTS90_PRESET_ID||verified?.presetId===HRF120_PRESET_ID)assertStrictRefrigerationRoles(object,verified.presetId,verified.lod);
   if((isFt90ClosedReference(fixture)||verified?.presetId==='hoshizaki-ft90snj-handle626')&&(verified?.presetId!=='hoshizaki-ft90snj-handle626'||!levels.some(level=>level.id===fixture.levelId)||!ft90ClosedNominal(fixture))){
     throw new Error('FT-90SNJの専用固定BG原寸構成と床置条件を確認できません。計測用プロキシを維持します。冷凍機能・荷重・施工は未認証です。');
   }
@@ -19025,6 +19063,8 @@ export function createImportedFixtureRoot(
     throw new Error('AGV-G390Xの専用閉扉原寸D474.5構成と床置条件を確認できません。計測用プロキシを維持します。冷却・光学・施工は未認証です。');
   }
   if(verified?.presetId==='sdrs-agvg390x-handle4745')assertAgvVerifiedRoles(object,verified.lod);
+  if((isKzDoubleReference(fixture)||isKzPresetId(verified?.presetId))&&(!verified||!isKzPresetId(verified.presetId)||verified.presetId!==fixture.assetPresetId||!levels.some(level=>level.id===fixture.levelId)||!kzDoubleNominal(fixture)))throw Error('KZ両面ネット原寸SKU不一致・計測用プロキシ維持。荷重・固定・施工未認証。');
+  if(verified&&isKzPresetId(verified.presetId))assertKzVerifiedRoles(object,verified.presetId,verified.lod);
   if((isZapA25706Reference(fixture)||verified?.presetId==='zap-a25706-single-mesh-925515')&&(verified?.presetId!=='zap-a25706-single-mesh-925515'||!levels.some(level=>level.id===fixture.levelId)||!zapA25706Nominal(fixture))){
     throw new Error('A25706の専用単体基台構成と床置条件を確認できません。計測用プロキシを維持します。荷重・組立・固定・施工は未認証です。');
   }
@@ -19259,6 +19299,8 @@ export function createImportedFixtureRoot(
       ...(verified.presetId==='fujimak-frbc121eb-closed'?{importedAssetDeviceState:'off',importedAssetDoorState:'closed',importedAssetDimensionScope:'nominal-handleless-split-closed',importedAssetMaintenancePanelSide:'left-native-front',importedAssetLoadingPanelSide:'right-native-front',importedAssetDecorativeGrilleRows:4,importedAssetThermalStatus:'unverified',importedAssetSupportLoadStatus:'unverified'}:{}),
       ...(verified.presetId==='tanico-tre3s120-bg1000'?{importedAssetDimensionScope:'nominal-fixed-backguard-included',importedAssetReferenceWorktopHeightMm:850,importedAssetReferenceBackguardMm:{height:150,depth:60},importedAssetReferenceBowlDepthMm:280,importedAssetBowlCount:3,importedAssetBowlState:'empty-dry-open',importedAssetBowlPlanStatus:'illustrative-unverified',importedAssetPlumbingStatus:'unverified',importedAssetSupportLoadStatus:'unverified'}:{}),
       ...(verified.presetId==='maruzen-bw126-bg950'?{importedAssetDimensionScope:'nominal-fixed-backguard-included',importedAssetReferenceWorktopHeightMm:800,importedAssetReferenceBackguardMm:{height:150,depth:60},importedAssetReferenceLowerShelfHeightMm:200,importedAssetSupportSurfaceStatus:'excluded-reference-only',importedAssetSupportLoadStatus:'unverified'}:{}),
+      ...(verified.presetId===RTS90_PRESET_ID?{importedAssetDimensionScope:'static-closed-sliding-glass-plus-reference-front-projection',importedAssetReferenceBodyDepthMm:450,importedAssetReferenceFrontProjectionMm:9,importedAssetFrontProjectionPartStatus:'unverified',importedAssetReferenceFootCount:4,importedAssetReferenceShelfCount:4,importedAssetMachineUnitSide:'left-native-front',importedAssetDoorState:'closed',importedAssetDeviceState:'off',importedAssetOperationStatus:'not-modeled',importedAssetCoolingStatus:'unverified',importedAssetSupportSurfaceStatus:'excluded-reference-only',importedAssetSupportLoadStatus:'unverified',importedAssetInstallationStatus:'unverified'}:{}),
+      ...(verified.presetId===HRF120_PRESET_ID?{importedAssetDimensionScope:'static-closed-four-door-plus-reference-handle-projection',importedAssetReferenceBodyDepthMm:650,importedAssetReferenceHandleProjectionMm:33,importedAssetReferenceFootCount:4,importedAssetReferenceDoorCount:4,importedAssetReferenceFreezerCompartment:'upper-right-native-front',importedAssetDoorState:'closed',importedAssetDeviceState:'off',importedAssetOperationStatus:'not-modeled',importedAssetCoolingStatus:'unverified',importedAssetSupportSurfaceStatus:'excluded-reference-only',importedAssetSupportLoadStatus:'unverified',importedAssetInstallationStatus:'unverified'}:{}),
       ...(verified.presetId==='hoshizaki-ft90snj-handle626'?{importedAssetDimensionScope:'nominal-closed-body-handle-inclusive',importedAssetReferenceBodyDepthMm:600,importedAssetReferenceHandleProjectionMm:26,importedAssetMachineUnitSide:'left-native-front',importedAssetDoorState:'closed',importedAssetDeviceState:'off',importedAssetReferenceFootCount:5,importedAssetSupportSurfaceStatus:'excluded-reference-only',importedAssetSupportLoadStatus:'unverified'}:{}),
       ...(verified.presetId==='ikea-metod-h80-5-open-drawers'?{importedAssetDimensionScope:'nominal-body-rail-omitted',importedAssetReferenceInstalledDepthMm:415,importedAssetWallFixingRequired:true,importedAssetRailOmitted:true,importedAssetReferenceFootHeightMm:80,importedAssetReferenceUpperShelfCount:3,importedAssetReferenceDrawerCounts:{medium:2,high:1},importedAssetDrawerState:'closed-position-empty-open-bin',importedAssetSupportSurfaceStatus:'excluded-reference-only',importedAssetSupportLoadStatus:'unverified'}:{}),
       ...(verified.presetId==='chiyoda-epd0945c-m-closed'?{importedAssetDeviceState:'off',importedAssetDoorState:'closed',importedAssetDisplayState:'empty-closed-six-static-panes',importedAssetDimensionScope:'nominal-closed-display-counter',importedAssetReferenceDisplayInnerHeightMm:272,importedAssetOpticalStatus:'illustrative-unverified',importedAssetSupportSurfaceStatus:'excluded-reference-only',importedAssetSupportLoadStatus:'unverified'}:{}),
@@ -19267,6 +19309,7 @@ export function createImportedFixtureRoot(
       ...(verified.presetId===CIMBALI_M26_PRESET_ID?{importedAssetSurfaceSupportVerified:true,importedAssetSurfaceSupportId:fixture.supportFixtureId,importedAssetDeviceState:'off',importedAssetDimensionScope:'nominal-body-with-fixed-portafilter-handle-reference',importedAssetReferenceNominalBodyEnvelopeMm:{width:604,depth:547,height:558},importedAssetReferenceGroupCount:2,importedAssetReferenceServingTrayElevationMm:190,importedAssetReferenceGroupOutletElevationMm:311,importedAssetSupportFootprintPolicy:'complete-projected-envelope',importedAssetSupportSurfaceStatus:'excluded-reference-only',importedAssetSupportLoadStatus:'unverified'}:{}),
       ...(verified.presetId===SSC05MSD_PRESET_ID?{importedAssetSurfaceSupportVerified:true,importedAssetSurfaceSupportId:fixture.supportFixtureId,importedAssetDeviceState:'off',importedAssetDoorState:'closed',importedAssetDimensionScope:'fixed-component-closed-drawing-reference',importedAssetReferenceBodyEnvelopeMm:{width:680,depth:560,height:685},importedAssetReferenceFixedProjectionsMm:{left:60,front:65,top:30},importedAssetSupportFootprintPolicy:'complete-projected-envelope',importedAssetSupportSurfaceStatus:'excluded-reference-only',importedAssetSupportLoadStatus:'unverified',importedAssetOpticalStatus:'illustrative-unverified'}:{}),
       ...(verified.presetId==='sdrs-agvg390x-handle4745'?{importedAssetDeviceState:'off',importedAssetDoorState:'closed',importedAssetDimensionScope:'nominal-body-d460-plus-14.5-closed-handle',importedAssetReferenceBodyDepthMm:460,importedAssetClosedHandleProjectionMm:14.5,importedAssetReferenceInteriorEnvelopeMm:{width:380,depth:418.5,height:825},importedAssetReferenceWireShelfLevelsMm:[680,840,1000,1160],importedAssetShelfLevelStatus:'illustrative-adjustable-reference',importedAssetDisplayState:'empty-closed-three-static-panes',importedAssetMirrorStatus:'opaque-satin-visual-reference-unverified',importedAssetOpticalStatus:'illustrative-unverified',importedAssetSupportSurfaceStatus:'excluded-reference-only',importedAssetSupportLoadStatus:'unverified'}:{}),
+      ...(isKzPresetId(verified.presetId)?{importedAssetDimensionScope:'nominal-double-net-empty-standalone-body',importedAssetReferenceStageDepthMm:400,importedAssetReferenceGridPitchMm:50,importedAssetReferenceUprightSectionMm:[26,80],importedAssetReferenceInnerWidthMm:874,importedAssetReferenceSlitPitchMm:25,importedAssetStageCount:2,importedAssetExtraShelfStatus:'not-modeled',importedAssetLinkingStatus:'not-modeled',importedAssetSupportSurfaceStatus:'excluded-reference-only',importedAssetSupportLoadStatus:'unverified',importedAssetComponentGeometryApproximate:true,importedAssetInstallationStatus:'unverified'}:{}),
       ...(verified.presetId==='zap-a25706-single-mesh-925515'?{importedAssetDimensionScope:'nominal-single-starter-base-only-mesh',importedAssetReferenceCatalogueWidthMm:900,importedAssetReferenceCatalogueDepthMm:450,importedAssetReferenceStandaloneEnvelopeMm:{width:925,depth:515,height:1200},importedAssetReferenceBaseStageHeightMm:110,importedAssetReferenceUpperShelfCount:0,importedAssetMeshCells:{columns:35,rows:42},importedAssetMeshAppearanceStatus:'illustrative-unverified',importedAssetSupportSurfaceStatus:'excluded-reference-only',importedAssetSupportLoadStatus:'unverified'}:{}),
       ...(verified.presetId==='okamura-6h75lg-za75-single1240'?{importedAssetDimensionScope:'nominal-single-unit-open-five-level-reference',importedAssetReferenceNominalWidthMm:1200,importedAssetReferenceSingleUnitWidthMm:1240,importedAssetReferencePostSizeMm:40,importedAssetReferencePitchMm:25,importedAssetReferenceShelfLevelsMm:[105,605,1105,1605,2074],importedAssetShelfLevelStatus:'illustrative-adjustable-reference',importedAssetSupportSurfaceStatus:'excluded-reference-only',importedAssetSupportLoadStatus:'unverified'}:{}),
       ...(verified.presetId==='maruzen-bsm1-126r-bg950'?{importedAssetDimensionScope:'nominal-fixed-backguard-included',importedAssetReferenceWorktopHeightMm:800,importedAssetReferenceBackguardMm:{height:150,depth:60},importedAssetReferenceBowlDepthMm:250,importedAssetDrainboardSide:'right-native-front',importedAssetBowlSide:'left-native-front',importedAssetBowlState:'empty-dry-open',importedAssetPlumbingStatus:'unverified',importedAssetSupportLoadStatus:'unverified'}:{}),
@@ -19686,6 +19729,44 @@ function assertBwVerifiedMaterialRoles(root:THREE.Group,lod:string):void{
   if(roles.size!==0)throw Error('BW exact complete material roles');
 }
 
+function assertStrictRefrigerationRoles(root:THREE.Group,presetId:string,lod:string):void{
+  const near=lod==='near',mid=lod==='mid';
+  if(!near&&!mid&&lod!=='far')throw Error('RTS90/HRF120 exact LOD');
+  if(presetId!==RTS90_PRESET_ID&&presetId!==HRF120_PRESET_ID)throw Error('RTS90/HRF120 exact SKU');
+  const roles=new Map<string,{triangles:number;rgb:number[];rough:number;metal:number;node:string;vertexColors?:boolean;glass?:boolean;verts?:number}>(presetId===RTS90_PRESET_ID?[
+    ['body',{triangles:near?1344:mid?834:394,rgb:[1,1,1],rough:.55,metal:.05,node:'Batch_body',vertexColors:true,verts:near?2624:mid?1636:772}],
+    ['glass-left',{triangles:2,rgb:[.72,.81,.84],rough:.16,metal:0,node:'Batch_glass-left',glass:true,verts:4}],
+    ['glass-right',{triangles:2,rgb:[.72,.81,.84],rough:.16,metal:0,node:'Batch_glass-right',glass:true,verts:4}],
+    ['steel',{triangles:near?36:mid?24:16,rgb:[.55,.58,.60],rough:.34,metal:.76,node:'Batch_steel'}],
+  ]:[
+    ['Clear coated stainless doors',{triangles:near||mid?112:48,rgb:[.66,.69,.71],rough:.27,metal:.65,node:'Material_batch_Clear_coated_stainless_doors'}],
+    ['Inactive display glass',{triangles:12,rgb:[.021,.027,.034],rough:.32,metal:.15,node:'Material_batch_Inactive_display_glass'}],
+    ['Satin body stainless',{triangles:near?128:112,rgb:[.53,.57,.61],rough:.36,metal:.66,node:'Material_batch_Satin_body_stainless'}],
+    ['Satin polymer feet trim handles',{triangles:near?1588:mid?500:220,rgb:[.10,.12,.14],rough:.44,metal:.10,node:'Material_batch_Satin_polymer_feet_trim_handles'}],
+    ['Zinc coated back and bottom',{triangles:24,rgb:[.41,.45,.47],rough:.52,metal:.45,node:'Material_batch_Zinc_coated_back_and_bottom'}],
+  ]);
+  root.traverse(object=>{
+    if(object instanceof THREE.Light)throw Error('RTS90/HRF120 exact nonemissive roles');
+    if(!(object instanceof THREE.Mesh))return;
+    const material=object.material;
+    if(Array.isArray(material)||!(material instanceof THREE.MeshStandardMaterial)||material instanceof THREE.MeshPhysicalMaterial||object instanceof THREE.SkinnedMesh||object instanceof THREE.InstancedMesh)throw Error('RTS90/HRF120 exact static role');
+    const key=presetId===RTS90_PRESET_ID?object.userData.assetRole:material.name,role=roles.get(key);
+    const pos=object.geometry.getAttribute('position'),color=object.geometry.getAttribute('color');
+    const triangles=(object.geometry.index?.count??pos.count)/3;
+    if(!role||object.name!==role.node||triangles!==role.triangles||(role.verts!==undefined&&pos.count!==role.verts)
+      ||!role.rgb.every((v,i)=>Math.abs(v-material.color.toArray()[i])<1e-6)||Math.abs(material.roughness-role.rough)>1e-6||Math.abs(material.metalness-role.metal)>1e-6
+      ||material.vertexColors!==!!role.vertexColors||material.emissive.getHex()!==0||material.transparent!==!!role.glass
+      ||Math.abs(material.opacity-(role.glass ? .10 : 1))>1e-6||material.side!==THREE.DoubleSide||material.depthWrite===!!role.glass||!material.depthTest||!material.colorWrite||material.alphaTest!==0||material.alphaHash||material.forceSinglePass||material.blending!==THREE.NormalBlending||Object.values(material).some(v=>v instanceof THREE.Texture))throw Error('RTS90/HRF120 exact material role');
+    if(presetId===RTS90_PRESET_ID&&material.name!==(role.glass?'Illustrative glass':key==='body'?'Opaque vertex color':'Satin steel top'))throw Error('RTS90/HRF120 exact material name');
+    if(role.vertexColors){
+      if(!(color instanceof THREE.BufferAttribute)||!(color.array instanceof Float32Array)||color.normalized||color.itemSize!==3||color.count!==pos.count)throw Error('RTS90 exact RGB attribute');
+      for(const value of color.array)if(!Number.isFinite(value)||value<0||value>1)throw Error('RTS90 exact RGB value');
+    }else if(color)throw Error('RTS90/HRF120 unexpected color attribute');
+    roles.delete(key);
+  });
+  if(roles.size!==0)throw Error('RTS90/HRF120 exact complete material roles');
+}
+
 function assertFt90VerifiedMaterialRoles(root:THREE.Group,lod:string):void{
   const near=lod==='near',mid=lod==='mid';
   if(!near&&!mid&&lod!=='far')throw Error('FT90 exact LOD');
@@ -19731,6 +19812,28 @@ function assertH80VerifiedMaterialRoles(root:THREE.Group,lod:string):void{
     roles.delete(material.name);
   });
   if(roles.size!==0)throw Error('H80 exact complete material roles');
+}
+
+function assertKzVerifiedRoles(root:THREE.Group,presetId:string,lod:string):void{
+  const near=lod==='near',mid=lod==='mid',high=presetId===KZ1650_PRESET_ID;if(!isKzPresetId(presetId))throw Error('KZ exact SKU');
+  if(!near&&!mid&&lod!=='far')throw Error('KZ exact LOD');
+  const roles=new Map<string,{triangles:number;rgb:number[];rough:number;metal:number;node:string}>([
+    ['Black open net actual gaps',{triangles:high?(near?1372:mid?588:196):(near?1120:mid?480:160),rgb:[.045,.049,.053],rough:.65,metal:.10,node:'Material_batch_Black_open_net_actual_gaps'}],
+    ['Black powder-coated frame and stages',{triangles:120,rgb:[.055,.060,.065],rough:.56,metal:.05,node:'Material_batch_Black_powder-coated_frame_and_stages'}],
+    ['Dark adjustable foot reference',{triangles:near?136:64,rgb:[.023,.025,.029],rough:.62,metal:0,node:'Material_batch_Dark_adjustable_foot_reference'}],
+  ]);
+  root.traverse(object=>{
+    if(object instanceof THREE.Light)throw Error('KZ exact nonemissive roles');
+    if(!(object instanceof THREE.Mesh))return;
+    const material=object.material;
+    if(Array.isArray(material)||!(material instanceof THREE.MeshStandardMaterial)||material instanceof THREE.MeshPhysicalMaterial||object instanceof THREE.SkinnedMesh||object instanceof THREE.InstancedMesh)throw Error('KZ exact static role');
+    const role=roles.get(material.name),tri=(object.geometry.index?.count??object.geometry.getAttribute('position').count)/3;
+    if(!role||object.name!==role.node||tri!==role.triangles||!role.rgb.every((v,i)=>Math.abs(v-material.color.toArray()[i])<1e-6)
+      ||Math.abs(material.roughness-role.rough)>1e-6||Math.abs(material.metalness-role.metal)>1e-6||material.vertexColors||object.geometry.getAttribute('color')||material.emissive.getHex()!==0
+      ||material.transparent||material.opacity!==1||material.side!==THREE.DoubleSide||!material.depthWrite||!material.depthTest||!material.colorWrite||material.alphaTest!==0||material.blending!==THREE.NormalBlending||Object.values(material).some(v=>v instanceof THREE.Texture))throw Error('KZ exact opaque nonemissive material');
+    roles.delete(material.name);
+  });
+  if(roles.size!==0)throw Error('KZ exact complete material roles');
 }
 
 function assertZapVerifiedRoles(root:THREE.Group,lod:string):void{
@@ -19861,6 +19964,12 @@ export function prepareFastBuiltinPreview(root: THREE.Group, enableDarkFill=true
   if (!spec || !asset || !manifest || manifest.revision !== spec.revision || root.userData.importedAssetVerifiedSha256 !== manifest.sha256 || root.userData.importedAssetScalePolicy !== 'manufacturer-envelope-native' || root.userData.importedAssetRenderedTriangleCount > spec.triangles) throw new Error('Fast built-in triangle or identity budget');
   const meshes: THREE.Mesh[] = [];
   const glassMeshes = new Set<THREE.Mesh>();
+  const rts90=spec.presetId===RTS90_PRESET_ID&&spec.lod==='far';
+  const hrf120=spec.presetId===HRF120_PRESET_ID&&spec.lod==='far';
+  if(rts90||hrf120){
+    if(manifest.sha256!==(rts90?'8d554e3f260f863faf0816d8067e0d94ec83ae4d6616c187981466cef805c8bf':'2ab6f82c0bce9b2354040422ab5f9f7444fd0b34b759739d0de7d54b4d425604'))throw Error('Fast built-in RTS90/HRF120 exact identity');
+    assertStrictRefrigerationRoles(root,spec.presetId,spec.lod);
+  }
   const rtsGlass = spec.presetId === 'hoshizaki-rts120std' && spec.lod === 'far';
   const megColor = spec.presetId==='maruzen-meg066'&&spec.lod==='far';
   const byfp=spec.presetId===BYFP_VISIBLE_PRESET_ID&&spec.lod==='far';
@@ -19948,6 +20057,8 @@ export function prepareFastBuiltinPreview(root: THREE.Group, enableDarkFill=true
     if(manifest.sha256!=='2d1551d732a7d7f9745045d09bc2664dfa74e222727cb34b2834502aa9f0a5ba')throw Error('Fast built-in AGV exact identity');
     assertAgvVerifiedRoles(root,'far');
   }
+  const kz=isKzPresetId(spec.presetId)&&spec.lod==='far';
+  if(kz){if(manifest.sha256!==(spec.presetId===KZ1200_PRESET_ID?'1be6c1381e76e40cc5a6d8fd0a0d8aa7ecccd7d0821ac71e8b685ff975e83542':'706b777825f0fa965554e448f8ad68ec2b7dd7e604c0ad165241d995abef5cba'))throw Error('Fast built-in KZ exact identity');assertKzVerifiedRoles(root,spec.presetId,'far');}
   const zap=spec.presetId==='zap-a25706-single-mesh-925515'&&spec.lod==='far';
   if(zap){
     if(manifest.sha256!=='764d7f40a07e8b63698279f9b0e1b71aa7573a8393ab6425051032443093d84d')throw Error('Fast built-in ZAP exact identity');
@@ -20102,6 +20213,7 @@ export function prepareFastBuiltinPreview(root: THREE.Group, enableDarkFill=true
       const triangles = (object.geometry.index?.count ?? object.geometry.getAttribute('position').count) / 3;
       if (!Number.isInteger(triangles) || triangles <= 0) throw new Error('Fast built-in requires complete triangles');
       if (material.transparent) {
+        if(rts90){glassMeshes.add(object);draws+=2;renderTriangles+=triangles*2;sources.add(material);continue;} // Exact two panes validated above.
         if(mod2){
           assertMod2VerifiedHopper(object,material,'far');glassMeshes.add(object);draws+=2;renderTriangles+=triangles*2;sources.add(material);continue;
         }
@@ -20254,6 +20366,8 @@ export function prepareFastBuiltinPreview(root: THREE.Group, enableDarkFill=true
   if(frbc&&(draws!==4||renderTriangles!==500||sources.size!==4))throw Error('Fast built-in FRBC four opaque batches');
   if(tre&&(draws!==4||renderTriangles!==460||sources.size!==4))throw Error('Fast built-in TRE four opaque batches');
   if(bw&&(draws!==2||renderTriangles!==248||sources.size!==2))throw Error('Fast built-in BW two opaque batches');
+  if(rts90&&(draws!==6||renderTriangles!==418||sources.size!==3||glassMeshes.size!==2))throw Error('Fast built-in RTS90 exact two independent double-sided panes');
+  if(hrf120&&(draws!==5||renderTriangles!==416||sources.size!==5||glassMeshes.size!==0))throw Error('Fast built-in HRF120 exact five opaque batches');
   if(ft&&(draws!==4||renderTriangles!==496||sources.size!==4))throw Error('Fast built-in FT90 four opaque batches');
   if(h80&&(draws!==3||renderTriangles!==424||sources.size!==3))throw Error('Fast built-in H80 three opaque batches');
   if(epd&&(glassMeshes.size!==1||draws!==4||renderTriangles!==384||sources.size!==4))throw Error('Fast built-in EPD exact four-batch contract');
@@ -20263,6 +20377,7 @@ export function prepareFastBuiltinPreview(root: THREE.Group, enableDarkFill=true
   if(ssc&&(glassMeshes.size!==1||draws!==4||renderTriangles!==498||sources.size!==4))throw Error('Fast built-in SSC exact four-batch contract');
   if(agv&&(glassMeshes.size!==1||draws!==4||renderTriangles!==500||sources.size!==4))throw Error('Fast built-in AGV exact four-batch contract');
   if(zap&&(draws!==4||renderTriangles!==358||sources.size!==4))throw Error('Fast built-in ZAP exact four opaque batches');
+  if(kz&&(draws!==3||renderTriangles!==(spec.presetId===KZ1200_PRESET_ID?344:380)||sources.size!==3||glassMeshes.size!==0))throw Error('Fast built-in KZ exact three opaque batches');
   if(sixh&&(draws!==3||renderTriangles!==460||sources.size!==3))throw Error('Fast built-in 6H three opaque batches');
   if(bsm&&(draws!==4||renderTriangles!==460||sources.size!==4))throw Error('Fast built-in BSM four opaque batches');
   if(mgtx&&(mgtxRoles.size!==0||draws!==4||renderTriangles!==498||sources.size!==4))throw Error('Fast built-in MGTX four opaque batches');
@@ -20289,7 +20404,7 @@ export function prepareFastBuiltinPreview(root: THREE.Group, enableDarkFill=true
   if (allowGlass && (glassNames.size !== 0 || glassMeshes.size !== 2)) throw new Error('Fast built-in requires both original glass panes');
   if (rtsGlass && rtsVertexColorMeshes !== 1) throw new Error('Fast built-in RTS requires original vertex colors');
   if (megColor && megVertexColorMeshes !== 1) throw new Error('Fast built-in MEG requires original control vertex colors');
-  if (draws === 0 || draws > spec.draws || renderTriangles > spec.triangles || sources.size > (allowGlass || mih02c ? 5 : 4)) throw new Error('Fast built-in draw, triangle or material budget');
+  if (draws === 0 || draws > spec.draws || renderTriangles > spec.triangles || sources.size > (allowGlass || mih02c || hrf120 ? 5 : 4)) throw new Error('Fast built-in draw, triangle or material budget');
   const lit = new Map<THREE.Material, THREE.MeshLambertMaterial>();
   let darkFillMaterials=0;
   const glass = new Map<THREE.Material, THREE.MeshStandardMaterial>();
@@ -20326,12 +20441,12 @@ export function prepareFastBuiltinPreview(root: THREE.Group, enableDarkFill=true
       material = new THREE.MeshLambertMaterial({
         color: source.color.clone().multiplyScalar(1 - 0.18 * metallic),
         emissive,
-        vertexColors: (rtsGlass||megColor||lateralGlass||epd||ssc||cimbali) && source.vertexColors,
+        vertexColors: (rtsGlass||rts90||megColor||lateralGlass||epd||ssc||cimbali) && source.vertexColors,
         side: source.side, toneMapped: true,
       });
       // A constant white emissive would wash out the black vertex-painted trim. The RGB
       // attribute participates in Lambert diffuse lighting, not emission.
-      if ((rtsGlass||megColor||lateralGlass) && source.vertexColors||daikin||nocria||webSpeeza||mshc||xfx||qt300||ssu1||qt30h||billy||rft||sar||mehx||vedbo||fos||frbc||tre||bw||ft||h80||sixh||bsm||mgtx||epd||byfp||zap||agv||ssc||cimbali||kallax||wagon||jcmc||basketStand||bkw62k||gk2509s3||jtsb116lh||yh650||mod2||mih02c||cl513) material.emissive.setRGB(0,0,0);
+      if (rts90||hrf120||(rtsGlass||megColor||lateralGlass) && source.vertexColors||daikin||nocria||webSpeeza||mshc||xfx||qt300||ssu1||qt30h||billy||rft||sar||mehx||vedbo||fos||frbc||tre||bw||ft||h80||sixh||bsm||mgtx||epd||byfp||zap||kz||agv||ssc||cimbali||kallax||wagon||jcmc||basketStand||bkw62k||gk2509s3||jtsb116lh||yh650||mod2||mih02c||cl513) material.emissive.setRGB(0,0,0);
       lit.set(source, material);
     }
     mesh.material = material; mesh.castShadow = false; mesh.receiveShadow = false;

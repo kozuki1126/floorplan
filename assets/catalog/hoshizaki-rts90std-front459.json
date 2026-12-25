@@ -1,0 +1,154 @@
+{
+  "assetId": "hoshizaki-rts90std-front459",
+  "revision": "0.1.2",
+  "manufacturer": "ホシザキ",
+  "model": "RTS-90STD",
+  "shapeProposal": "showcase-sliding-glass-left-unit-closed",
+  "dimensionsMm": {
+    "width": 900,
+    "depth": 459,
+    "height": 800
+  },
+  "manufacturerNominalDimensionsMm": {
+    "width": 900,
+    "depth": 450,
+    "height": 800
+  },
+  "frontProjectionReferenceMm": 9,
+  "placement": {
+    "mode": "floor",
+    "supportSurface": false
+  },
+  "sourceManifest": {
+    "assetId": "hoshizaki-rts90std-front459",
+    "revision": "0.1.2",
+    "maker": "Hoshizaki",
+    "model": "RTS-90STD",
+    "nominalMm": [
+      900,
+      450,
+      800
+    ],
+    "modelEnvelopeMm": [
+      900,
+      459,
+      800
+    ],
+    "frontProjectionReferenceMm": 9,
+    "adjustableHeightReferenceMm": [
+      790,
+      830
+    ],
+    "sourceUrls": [
+      "https://www.hoshizaki.co.jp/p/ssb/rts-90std.html",
+      "https://www.hoshizaki.co.jp/dimensions/RTS-90STD_D27314.PDF",
+      "https://www.hoshizaki.co.jp/p/ssb/images/rts-90std.jpg",
+      "https://www.hoshizaki.co.jp/p/ssb/detail.html?id=02",
+      "https://www.hoshizaki.co.jp/p/ssb/lineup.html"
+    ],
+    "drawing": "D27314 2019-10-04",
+    "catalogReferencePriceExTaxJPY": 307000,
+    "checkedJST": "2026-12-25",
+    "sourceFacts": {
+      "bodyMm": [
+        900,
+        450,
+        800
+      ],
+      "frontProjectionReferenceMm": 9,
+      "leftBayFrameRightMm": [
+        220,
+        629,
+        51
+      ],
+      "feetNominalHeightMm": 100,
+      "feetPitchMm": [
+        629,
+        345
+      ],
+      "innerMm": [
+        650,
+        362,
+        619
+      ],
+      "twoDoorSlidingEffectiveOpeningMm": 250,
+      "shelfWireCount": 4,
+      "shelfEnvelopeMm": [
+        305,
+        350
+      ]
+    },
+    "approximation": [
+      "9mm front reference represented by sash lip, exact projecting part unclear",
+      "satin finish, pane frame section/overlap, shelf elevations/pitch, vent geometry including approximate side vent positions and slot sections, feet section, pan shape, top easing",
+      "closed and static; all shelves fixed reference; no drainage/electrical/refrigeration/installation/load or support certification",
+      "nominal body excludes front reference; no dynamic door or adjuster simulation",
+      "no manufacturer artwork/logos; actual appearance unverified"
+    ],
+    "supportSurface": false,
+    "placementMode": "floor",
+    "manufacturerEndorsement": false,
+    "qaTargets": {
+      "triangles": {
+        "near": 12000,
+        "mid": 3000,
+        "far": 500
+      },
+      "draws": 4,
+      "bytes": 1048576
+    }
+  },
+  "catalogContract": {
+    "presetId": "hoshizaki-rts90std-front459",
+    "kind": "fridge",
+    "category": "refrigeration",
+    "shapeKey": "showcase-sliding-glass-left-unit-closed",
+    "placementMode": "floor",
+    "closedOccupiedDimensionsMm": [
+      900,
+      459,
+      800
+    ],
+    "manufacturerNominalDimensionsMm": [
+      900,
+      450,
+      800
+    ],
+    "frontProjectionReferenceMm": 9,
+    "ownSupport": false,
+    "upperSupport": false,
+    "installationCertification": "unverified",
+    "appearanceCertification": "illustrative-unverified"
+  },
+  "sourceArchive": "assets/pilots/BL010-rts90std-v0.1.2-candidate.zip",
+  "sourceArchiveSha256": "58f1e6603ff0625d09b79ac7b14e46e8fa44629ee24b52ceef2def20dc47141f",
+  "lods": {
+    "near": {
+      "triangles": 1384,
+      "byteLength": 108428,
+      "sha256": "e1e1e298b2189ca1edc0df56f2ef1a33ba174ea2bd3c51304c6aabeb847bcbfb",
+      "applicationBuiltin": true,
+      "rawDraws": 4,
+      "renderDrawsDoubleSide": 6,
+      "renderTrianglesDoubleSide": 1388
+    },
+    "mid": {
+      "triangles": 862,
+      "byteLength": 69284,
+      "sha256": "094a55a309c98edfe786d0cf01c7c6b8b308718fd1b6fff808488516be00dc5b",
+      "applicationBuiltin": false,
+      "rawDraws": 4,
+      "renderDrawsDoubleSide": 6,
+      "renderTrianglesDoubleSide": 866
+    },
+    "far": {
+      "triangles": 414,
+      "byteLength": 35196,
+      "sha256": "8d554e3f260f863faf0816d8067e0d94ec83ae4d6616c187981466cef805c8bf",
+      "applicationBuiltin": true,
+      "rawDraws": 4,
+      "renderDrawsDoubleSide": 6,
+      "renderTrianglesDoubleSide": 418
+    }
+  }
+}

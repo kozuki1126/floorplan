@@ -918,3 +918,16 @@ it.each([['near',3084],['far',444]] as const)('authenticates actual MSHC separat
  expect(((screen?.object as Mesh)?.material as MeshStandardMaterial).name).toContain('Charcoal');
  expect(builtinManifestForPreset(id,lod)?.dimensionsMm).toEqual({width:1350,depth:1300,height:2000});
 });
+
+describe('P0 strict refrigeration offline catalogue',()=>{
+ it.each([['hoshizaki-rts90std-front459','near',900,459,800,1384,4],['hoshizaki-rts90std-front459','far',900,459,800,414,4],['hoshizaki-hrf120bt3-handle683','near',1200,683,1910,1864,5],['hoshizaki-hrf120bt3-handle683','far',1200,683,1910,416,5]] as const)('%s %s exact immutable bytes and envelope',async(id,lod,w,d,h,triangles,draws)=>{
+ const asset=builtinAssetForPreset(id,lod)!;
+ const buf=await(await getBuiltinAssetBlob(asset.storageKey))!.arrayBuffer();
+ expect(await authenticateVerifiedNativeAsset(buf)).toEqual(builtinManifestForPreset(id,lod));
+ const model=await new GLTFLoader().parseAsync(buf,'');model.scene.updateMatrixWorld(true);
+ const b=new Box3().setFromObject(model.scene,true),size=b.getSize(new Vector3()).multiplyScalar(1000);
+ expect(size.x).toBeCloseTo(w,2);expect(size.y).toBeCloseTo(h,2);expect(size.z).toBeCloseTo(d,2);expect(b.min.y).toBeCloseTo(0,6);
+ const meshes:Mesh[]=[];model.scene.traverse(o=>{if(o instanceof Mesh)meshes.push(o);});
+ expect(meshes).toHaveLength(draws);expect(meshes.reduce((sum,m)=>sum+(m.geometry.index?.count??m.geometry.getAttribute('position').count)/3,0)).toBe(triangles);
+ });
+});

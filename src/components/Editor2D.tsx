@@ -6,6 +6,7 @@ import { planFixtureOverlapCandidates, type FixtureOverlapRelation } from '../li
 import { lateralShowcasePlanMarks } from '../lib/lateralShowcasePlanSymbol';
 import { tre3sPlanMarks } from '../lib/tre3sPlanSymbol';
 import { bw126PlanMarks } from '../lib/bw126PlanSymbol';
+import { strictRefrigerationDrawingReference,refrigerationPlanMarks } from '../lib/strictRefrigerationDrawingReference';
 import { ft90PlanMarks } from '../lib/ft90PlanSymbol';
 import { metodH80PlanMarks } from '../lib/metodH80PlanSymbol';
 import { okamura6hPlanMarks } from '../lib/okamura6hPlanSymbol';
@@ -43,7 +44,7 @@ export { orderedPlanFixtures } from '../lib/fixturePlanPaintOrder';
 import { forwardRef, useCallback, useEffect, useId, useImperativeHandle, useMemo, useRef, useState } from 'react';
 import type { FormEvent as ReactFormEvent, KeyboardEvent as ReactKeyboardEvent, PointerEvent as ReactPointerEvent, WheelEvent as ReactWheelEvent } from 'react';
 import { Crosshair, Grid3X3, Magnet, ZoomIn, ZoomOut } from 'lucide-react';
-import type { AssetModel, Ceiling, EntitySelection, Fixture, GestureFinalUpdate, Level, Obstacle, Opening, Point, ProjectFootprintV4, Selection, StoreProject, Underlay, ValidationFocus, VerticalConnection, ViewSettings, Wall, Zone } from '../types';
+import type { AssetModel, Ceiling, EntitySelection, Fixture, FixtureTypeDefinition, GestureFinalUpdate, Level, Obstacle, Opening, Point, ProjectFootprintV4, Selection, StoreProject, Underlay, ValidationFocus, VerticalConnection, ViewSettings, Wall, Zone } from '../types';
 import { OBSTACLE_KINDS } from '../data/obstacles';
 import { clamp, findZoneLabelCenter, fixtureBounds, fixturePolygon, formatArea, formatMeters, orientedSegmentRect, polygonInsideProjectFootprint, polygonIntersectsRect, resolveProjectFootprintRegions2D, selectAdaptiveGridSteps, shellPolygon, snapValue, zoneArea, zoneCentroid, zonePolygon, type Rect } from '../lib/geometry';
 import { magnetRangeForScale, snapFixturePositionWithGuides, snapRectPositionWithGuides, snapRectResizeWithGuides, type SnapGuide } from '../lib/magnetSnap';
@@ -84,6 +85,7 @@ interface Editor2DProps {
   project: StoreProject;
   zones: Zone[];
   fixtures: Fixture[];
+  fixtureTypes?: FixtureTypeDefinition[];
   obstacles: Obstacle[];
   walls: Wall[];
   openings: Opening[];
@@ -961,6 +963,7 @@ export function Editor2D({
   project,
   zones,
   fixtures,
+  fixtureTypes = [],
   obstacles,
   walls,
   openings,
@@ -2646,7 +2649,7 @@ export function Editor2D({
                   strokeWidth={1.4 / scale}
                   pointerEvents="none"
                 />
-                <FixturePlanSymbol fixture={fixture} fixtures={fixtures} scale={scale} bkwHostValid={levels.some(level=>level.id===fixture.levelId&&hasValidBkw62kWallReference(fixture,walls,level.height,ceilings,openings))} />
+                <FixturePlanSymbol fixture={fixture} fixtures={fixtures} refrigeration={strictRefrigerationDrawingReference(fixture,fixtureTypes,levelIds,assets)} scale={scale} bkwHostValid={levels.some(level=>level.id===fixture.levelId&&hasValidBkw62kWallReference(fixture,walls,level.height,ceilings,openings))} />
               </g>
             );
           })}
@@ -4151,7 +4154,7 @@ export function Editor2D({
   );
 }
 
-function FixturePlanSymbol({ fixture, fixtures, scale, bkwHostValid }: { fixture: Fixture; fixtures: Fixture[]; scale: number; bkwHostValid:boolean }) {
+function FixturePlanSymbol({ fixture, fixtures, scale, bkwHostValid,refrigeration }: { fixture: Fixture; fixtures: Fixture[]; scale: number; bkwHostValid:boolean; refrigeration:ReturnType<typeof strictRefrigerationDrawingReference> }) {
   if (Math.min(fixture.width, fixture.depth) * scale < 12) return null;
   const { x, y, width, depth } = fixture;
   const cx = x + width / 2;
@@ -4161,6 +4164,14 @@ function FixturePlanSymbol({ fixture, fixtures, scale, bkwHostValid }: { fixture
   const shared = { fill: 'none', stroke: '#26312d', strokeWidth } as const;
   const markerRadius = Math.max(1.5 / scale, Math.min(width, depth) * 0.08);
   const symbol = fixture.shapeKey ?? fixture.kind;
+  if(refrigeration){
+    if(!refrigeration.valid)return null;
+    const {body,frontStrip}=refrigerationPlanMarks(cx,cy,width,depth,refrigeration.details);
+    return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
+      <rect data-role="fixture-refrigeration-body-reference" data-reference-kind="nominal-body" {...body}/>
+      <rect data-role="fixture-refrigeration-front-projection-reference" data-reference-kind="not-support-plane" strokeDasharray={`${2/scale} ${1/scale}`} {...frontStrip}/>
+    </g>;
+  }
 
   if (symbol === 'lateral-glass-showcase-closed') {
     const {lines,shelf}=lateralShowcasePlanMarks(cx,cy,width,depth,Math.min(width,depth)*scale>=144);
