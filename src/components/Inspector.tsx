@@ -1,4 +1,5 @@
 import './InspectorReferenceCompact.css';
+import { InspectorOperationGuide } from './InspectorOperationGuide';
 import { FixtureSpecificationCard } from './FixtureSpecificationCard';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Copy, Lock, LockOpen, RotateCw, Search, Trash2, X } from 'lucide-react';
@@ -1863,28 +1864,7 @@ export function Inspector({
       )}
 
       {!zone && !fixture && !obstacle && !wall && !opening && !ceiling && (
-        <section className="panel-block">
-          <h2>{readOnly ? '閲覧ガイド' : '操作ガイド'}</h2>
-          {readOnly ? (
-            <ul className="help-list">
-              <li>クリックで要素を選択し、プロパティを確認</li>
-              <li>プリセットは検索・カテゴリで絞り込み可能</li>
-              <li>ホイール: ズーム / Alt+ドラッグ: パン</li>
-            </ul>
-          ) : (
-            <ul className="help-list">
-              <li>クリックで選択、ドラッグで移動</li>
-              <li>ゾーン角のハンドルで寸法変更</li>
-              <li>外/O・穴/H: 現在階へ外周/中庭を作図（Enter確定 / Backspace / Esc）</li>
-              <li>◇またはB: 建物外形編集（Shift直交 / Ctrl・Cmd平行 / 両方で15°）</li>
-              <li>矢印キー: 微移動（Shiftで5倍）</li>
-              <li>R: 什器を30°回転</li>
-              <li>Ctrl+D: 複製 / Delete: 削除</li>
-              <li>Ctrl+Z / Ctrl+Y: 元に戻す / やり直す</li>
-              <li>ホイール: ズーム / Alt+ドラッグ: パン</li>
-            </ul>
-          )}
-        </section>
+        <InspectorOperationGuide key={readOnly?'view':'edit'} readOnly={readOnly}/>
       )}
 
       <section className="panel-block asset-library-block" aria-labelledby="add-library-heading">

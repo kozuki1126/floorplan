@@ -365,7 +365,10 @@ describe('read-only panel controls', () => {
     expect(markup).toContain('aria-controls="asset-preset-results"');
     expect(markup.match(/<button[^>]*class="palette-item(?: obstacle)?"[^>]*disabled=""/g)).toHaveLength(5 + FIXTURE_PALETTE.length + OBSTACLE_PALETTE.length);
     expect(markup.match(/<button[^>]*class="asset-preset"[^>]*disabled=""/g)).toHaveLength(FIXTURE_ASSET_PRESETS.length);
-    expect(markup).toContain('<h2>閲覧ガイド</h2>');
+    expect(markup).toMatch(/<details[^>]*data-role="inspector-operation-guide"[^>]*><summary[^>]*><span>閲覧ガイド<\/span><\/summary>/);
+    const guide=markup.match(/<details[^>]*data-role="inspector-operation-guide"[^>]*>/)?.[0]??'';
+    expect(guide).not.toMatch(/\bopen(?:=|\s|>)/);
+    expect(markup).toContain('クリックで要素を選択し、プロパティを確認');
     expect(markup).not.toContain('Ctrl+D: 複製 / Delete: 削除');
   });
 

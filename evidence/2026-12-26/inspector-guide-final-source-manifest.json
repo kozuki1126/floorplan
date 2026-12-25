@@ -1,0 +1,172 @@
+{
+  "scope": "Inspector Guide compact UI only; exact adopted compact runtime baseline + current documentation-only root backlog. Original mobile harness HOLD retained, desktop scoped PASS and corrected mobile A0/B/A1 PASS. No design/exports/asset changes, no native GPU/physical device claim. Full quiet PASS.",
+  "base": "8b1f41de",
+  "baseCount": 899,
+  "candidateCount": 901,
+  "unchangedAgainstRoot": 897,
+  "modified": 2,
+  "added": 2,
+  "removed": 0,
+  "diff": {
+    "src/components/InspectorOperationGuide.test.tsx": {
+      "baseSHA": null,
+      "candidateSHA": "b98a8c95dde198ed2ed431d68977b770287ca7f4d0aa426b6ae1740213b1d164",
+      "candidateGit": "94f49d08624dd53370a05373a4d4a83114b2f55a"
+    },
+    "src/components/Inspector.tsx": {
+      "baseSHA": "2c5ce61e3b4f6a449d94e54c9aa91daea6dd67c57cb7d58eba6e2b42f43b03be",
+      "candidateSHA": "774d1ad21030d4a62f705d28ed111a69808ed43f5714916193d6bd02dc910328",
+      "candidateGit": "b697d83e23cfdd51a821c4bace3b4b58e37bc67e"
+    },
+    "src/components/ReadonlyPanels.test.tsx": {
+      "baseSHA": "b1581ebedb5f36031fd5f2c5586eaef49c5918b2a69f53599343dfcafe89920f",
+      "candidateSHA": "60f1e1f77f3583fa67cd61e1aa9c03c6224fd79548931abf8b29ef5d66bd3e66",
+      "candidateGit": "e7a29a99798a5cb151dafa69df626bdb77ba2a9e"
+    },
+    "src/components/InspectorOperationGuide.tsx": {
+      "baseSHA": null,
+      "candidateSHA": "3e3e27cc2432266edef5e7ff8b0605b50d12be65c5edc137d86a576ffa738040",
+      "candidateGit": "cce4132e5327d29784f61505954a54eef3a407b4"
+    }
+  },
+  "backlogCurrentSameGit": "038a5a43d1e2ea93a88fd0c33ba8a062b97a6fdf",
+  "oldAdoptedBacklogGit": "a0d43952932f2282bdd708d40908f1fdbaa23193",
+  "candidateSHA": "620bda3205ce80149b6e6f18259cba29a3a7a998db9343ddea19e4fa6f0bff95",
+  "target": {
+    "files": 4,
+    "tests": 128,
+    "tscExit": 0,
+    "logSha": "4a84dd69ad99f0fe56b646248f345824a2596a9b3589ece98e95967e99d9c9c3"
+  },
+  "actual": {
+    "actual-A0": {
+      "originalOverallPass": false,
+      "scopedWidths": [
+        "1440"
+      ],
+      "scopedPass": true,
+      "checks": 33,
+      "sha": "761c6d3b9942bdb9432404d6467c5fd9975b3a5b162d1625e11b0e1e1ac9f416",
+      "git": "ecf9fc81775b97906f446e60aaf3ff2c0c1f22c7",
+      "build": "38a166ee0d0de6e2582cdfc5d99fb3d38d0251af9269a80b387796a1d56fd272"
+    },
+    "actual-v2-desktop-A1": {
+      "originalOverallPass": true,
+      "scopedWidths": [
+        "1440"
+      ],
+      "scopedPass": true,
+      "checks": 50,
+      "sha": "30b0ec7366167e125a24f07190937e58adb24f337eabe90652e7311ed3e7dbe4",
+      "git": "bd665838b0fc75121cfcbe300aa13314f857fd24",
+      "build": "38a166ee0d0de6e2582cdfc5d99fb3d38d0251af9269a80b387796a1d56fd272"
+    },
+    "actual-v2-desktop-B": {
+      "originalOverallPass": true,
+      "scopedWidths": [
+        "1440"
+      ],
+      "scopedPass": true,
+      "checks": 69,
+      "sha": "6bd9b3d55c8f9144daf9c06a97f81c9e7e50833f29aa587c53c9e6b590ff52be",
+      "git": "03707213b07e446259d04db2c570f3b2aeb2a708",
+      "build": "620bda3205ce80149b6e6f18259cba29a3a7a998db9343ddea19e4fa6f0bff95"
+    },
+    "actual-v2-mobile-A0": {
+      "originalOverallPass": true,
+      "scopedWidths": [
+        "390",
+        "320"
+      ],
+      "scopedPass": true,
+      "checks": 66,
+      "sha": "eba4ec5fbd07ef39dc27559c1c21ae3efb0acd98a1d8b0fdc82c417db54d98b1",
+      "git": "0dbc9e5724decc5ec41deccbd65dc639d4247dfc",
+      "build": "38a166ee0d0de6e2582cdfc5d99fb3d38d0251af9269a80b387796a1d56fd272"
+    },
+    "actual-v2-mobile-A1": {
+      "originalOverallPass": true,
+      "scopedWidths": [
+        "390",
+        "320"
+      ],
+      "scopedPass": true,
+      "checks": 100,
+      "sha": "98b0e9284ae03c033ac2705b40f7e6345d727a3afa3f845ad83ed13ee0a6f9d8",
+      "git": "1040c02f319b3291d876161e1f1527d3827da245",
+      "build": "38a166ee0d0de6e2582cdfc5d99fb3d38d0251af9269a80b387796a1d56fd272"
+    },
+    "actual-v2-mobile-B": {
+      "originalOverallPass": true,
+      "scopedWidths": [
+        "390",
+        "320"
+      ],
+      "scopedPass": true,
+      "checks": 136,
+      "sha": "f83f4a3b5e5134ba917de23589871f4de18d3d4ccf789db670223b2673c7cbdc",
+      "git": "2e17eaaf8151ec50830da020c6f82fcd5c837b76",
+      "build": "620bda3205ce80149b6e6f18259cba29a3a7a998db9343ddea19e4fa6f0bff95"
+    }
+  },
+  "final": {
+    "filesPassed": 294,
+    "testsPassed": 3296,
+    "durationSeconds": 240.69,
+    "docsIndexes": 159,
+    "docsBroken": 0,
+    "exitCode": 0,
+    "distSHA": "620bda3205ce80149b6e6f18259cba29a3a7a998db9343ddea19e4fa6f0bff95",
+    "postRunSourceExact": true,
+    "files": {
+      "final-build.log": {
+        "sha256": "33f301b4ba828e703aef15c82f5eb5b91bf826d81dc77ebb75e674a107591aeb",
+        "gitBlob": "f5064e8869b95e2d097851e3c346d22f8df9c224"
+      },
+      "final-build-sha.txt": {
+        "sha256": "16dfa33fb3193b18b243b5d7a710e135a773a1437503792b07a60b224c7c5d79",
+        "gitBlob": "e84aa4cdfe7bb6d2e53cd99b93f28f9d1cf1536c"
+      },
+      "final-full.log": {
+        "sha256": "eee685abf6fccdb59de8b85098623970b79a1735070036fc5a217cbb24dc06a3",
+        "gitBlob": "10eb92a48d5e214d33b1388ac17bcc22176714e4"
+      },
+      "final-exit.txt": {
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "gitBlob": "573541ac9702dd3969c9bc859d2b91ec1f7e6e56"
+      }
+    }
+  },
+  "actualArchives": {
+    "inspector-guide-actual-A0-full-proof.zip": {
+      "git": "d7a997f08cdcc05a549a439ae27cf8967117d355",
+      "sha256": "ab8590f467a286e0989dfb840d051f4b681ffd5169764576b679cb115f8c2d18",
+      "bytes": 1444288
+    },
+    "inspector-guide-actual-v2-desktop-A1-full-proof.zip": {
+      "git": "cb38c18fbb955fc691fd14798a81edab686229e5",
+      "sha256": "c560906dd4e5de950cedaf9997e4a65b74bd6d5fe44b38431daad5c9cbe7ed10",
+      "bytes": 1293396
+    },
+    "inspector-guide-actual-v2-desktop-B-full-proof.zip": {
+      "git": "9765b7e4927e8e45132940bbc35fd79d3ea5ead6",
+      "sha256": "17151a6012e8146e016bc2319027d9ca7d9b5909ebd14bd440151762db482b5f",
+      "bytes": 1810077
+    },
+    "inspector-guide-actual-v2-mobile-A0-full-proof.zip": {
+      "git": "63b9163d961db712fc4b03ba88251e6cf077acb7",
+      "sha256": "f83670be7bfc11805603f75c4415cc99672c7b20d86ee9dca2c99accaa9561d3",
+      "bytes": 822925
+    },
+    "inspector-guide-actual-v2-mobile-A1-full-proof.zip": {
+      "git": "047aeb75dec0b5afbec7be054fcace432a989a9e",
+      "sha256": "426dd0820066f1c9b91e1de7a65f39955261a13e1d5928db918c55d79fb1ab27",
+      "bytes": 803777
+    },
+    "inspector-guide-actual-v2-mobile-B-full-proof.zip": {
+      "git": "43a63898e5b09ecf670b361c4ec503557b867afe",
+      "sha256": "aca4c7937a51c51b17c186dc2ce4c3d713986b65fd7889990fffc0e72e9893bd",
+      "bytes": 1023274
+    }
+  }
+}
