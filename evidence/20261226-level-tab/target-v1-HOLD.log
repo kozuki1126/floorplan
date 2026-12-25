@@ -1,0 +1,32 @@
+
+ RUN  v4.1.10 /workspace/scratch/ccdb7c42ce26/rcs-adopted-level-tab-containment-current
+
+····x······
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/ViewPanel.test.ts > ViewPanel asset import feedback > contains long level tab labels without shortening the accessible identity or FL
+AssertionError: expected [ …(3) ] to have a length of 2 but got 3
+
+- Expected
++ Received
+
+- 2
++ 3
+
+ ❯ src/components/ViewPanel.test.ts:95:18
+     93|     }));
+     94|     const tabs = markup.match(/<button[^>]*role="tab"[^>]*>[\s\S]*?<\/…
+     95|     expect(tabs).toHaveLength(2);
+       |                  ^
+     96|     expect(tabs[0]).toContain('aria-selected="false"');
+     97|     expect(tabs[0]).toContain('tabindex="-1"');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 passed (11)
+   Start at  07:17:44
+   Duration  8.00s (transform 5.07s, setup 0ms, import 7.22s, tests 491ms, environment 0ms)
+

@@ -1,0 +1,11 @@
+--- a/src/components/ViewPanel.test.ts
++++ b/src/components/ViewPanel.test.ts
+@@ -82,7 +82,7 @@
+   it('contains long level tab labels without shortening the accessible identity or FL', () => {
+     const doc = createInitialDocument();
+     const name = '長い階名・' + 'LongLevelNameWithoutSpaces'.repeat(4);
+-    const levels = [...doc.levels, { ...doc.levels[0], id: 'qa_upper', name, elevation: 3.2345, height: 3.5001 }];
++    const levels = [doc.levels[0], { ...doc.levels[0], id: 'qa_upper', name, elevation: 3.2345, height: 3.5001 }];
+     const markup = renderToStaticMarkup(createElement(ViewPanel, {
+       project: doc.project, levels, verticalConnections: doc.verticalConnections,
+       activeLevelId: 'qa_upper', onActiveLevel: vi.fn(), assets: [], underlays: [],

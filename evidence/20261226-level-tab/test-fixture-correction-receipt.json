@@ -1,0 +1,14 @@
+{
+  "status": "TEST_FIXTURE_CORRECTED_STATIC_ONLY",
+  "scope": "test-only 2 levels fixture correction; no runtime or oracle change",
+  "path": "/workspace/scratch/ccdb7c42ce26/rcs-adopted-level-tab-containment-current/src/components/ViewPanel.test.ts",
+  "priorSha": "a8218e35a170ed747412e54de573511f5f1cd670e63effddb4710e945572848f",
+  "correctedSha": "8be5a7ff8cab427d3c280cdbde44d19740f8599b44f9279c1b684a7885f177e4",
+  "baselineTestSha": "b2407b623442be08e20ece66010521188c1541c8adf9dab55ffdff43d430eb56",
+  "runtimeViewPanelSha": "8046ad181cee7b502dc5c41d79850e09ba6ffa349fa46d73ea3659a6f74ae585",
+  "runtimeStylesSha": "347652927226b94887039af6341d9e712dad402e88e96fa73fd7b121c17f8ea2",
+  "failedLogSha": "b63d8de329fda9e1ced993ab9c86991ef95a920b3885270438c44c1d7b69e7cc",
+  "patchSha": "e8e49104ffa37c97773d70ac08d1adea90af958d6ccd1d719ca7b73dd0564bf7",
+  "sourceCause": "createInitialDocument calls golden initial source, which has 2 existing levels; appended one => 3. Correct fixture selects ground + synthetic qa_upper, preserves strict expected count2 and all later assertions.",
+  "tests": "not rerun"
+}
