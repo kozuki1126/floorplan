@@ -10,6 +10,7 @@ import {deriveTenantConceptCommonFloor} from '../lib/tenantConceptCommonFloor';
 import {prepareTenantConceptThreeProof,type TenantConceptProofSession} from '../lib/tenantConceptThreeProof';
 import {tenantConceptNormalEligibility} from '../lib/tenantConceptNormalEligibility';
 import {TenantNativeConceptReadout,TenantNativeConceptLegend} from './TenantNativeConceptReadout';
+import { ThreeFastBuiltinBudgetStatus } from './ThreeFastBuiltinBudgetStatus';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { GLTFExporter } from 'three/examples/jsm/exporters/GLTFExporter.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
@@ -7037,9 +7038,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
           </span>
         )}
         {fastBuiltinReady && !!fastPlan?.budgetSkippedFixtureIds.length && (
-          <span className="model-asset-badge" role="status" aria-live="polite" aria-atomic="true" data-fast-builtin-budget-notice="true" title="軽量表示の合計資源予算を超えたため、モデルの代わりに登録寸法のプロキシを表示しています">
-            軽量表示予算により{fastPlan.budgetSkippedFixtureIds.length}件を実寸プロキシ表示
-          </span>
+          <ThreeFastBuiltinBudgetStatus skipped={fastPlan.budgetSkippedFixtureIds.length}/>
         )}
         {fastBuiltinReady && fastFailureCount>0 && (
           <span className="model-asset-badge" role="status" aria-live="polite" aria-atomic="true" data-fast-builtin-failure-notice="true">
