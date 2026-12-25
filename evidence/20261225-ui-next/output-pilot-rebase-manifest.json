@@ -1,0 +1,37 @@
+{
+  "status": "Read-only static preimage/rebase verified on final BL007 drawing+price source; no clone/build/browser executed by child. Root waits current full.",
+  "base": "/workspace/scratch/ccdb7c42ce26/bl007-cutaway-drawing-price-current",
+  "baselineIndexSha256": "7fa0259afcf6a274599e29173d973a1e5d04e739d380b50234d2567d527e32a4",
+  "candidate": "/workspace/scratch/ccdb7c42ce26/ui-export-prototype-next-current",
+  "tools": "/workspace/scratch/ccdb7c42ce26/export-prototype-pilot-tools",
+  "bundle": "85ffe7c57eab76c1ff69b2912fd5ec29b07b8bc1",
+  "cloneStageScript": "35936c6c976b4dc8bc64982bdfd15e0231dd8668",
+  "runnerV2": "bd938bdaceb779c779e41466076d997b0b73b122",
+  "paths": [
+    {
+      "path": "src/components/ExportPanel.tsx",
+      "pre": "9855bf88bdf4b05bf8bb4a69e2ec6a1d558b30d5",
+      "post": "26482e19ad3bfd7c62158b082eea45321b17839f",
+      "bytes": 23492,
+      "sha256": "c6a4104699aed4f3beb72e9d81168ce995784be979e031e784d26950172781b8"
+    },
+    {
+      "path": "src/components/ExportPanel.test.ts",
+      "pre": "c6b6536a190f9c49c2f7fb59592d9ad389757284",
+      "post": "683f7c74fb51c46190f9e7e1588caf7bf67925af",
+      "bytes": 11001,
+      "sha256": "35edcca89f12a32ebac7b9b3c78051e42e838e1d528d362671ab0cdabcf09c65"
+    }
+  ],
+  "pricePreserve": {
+    "src/components/MetricsPanel.tsx": "182416b27b56f50871c71c226878806e615034cc",
+    "src/components/MetricsPanel.test.tsx": "1527fb310f4b46dc401d9474345ad66dc8fda6e6",
+    "src/styles.css": "f295573b1d2f286ed8e3d4d096476756bd39ae50"
+  },
+  "commands": [
+    "Fetch exact bundle and runner-v2 immutable blobs into root workspace. python clone-stage.py --bundle <bundle.zip> --runner-v2 <runner-v2.py>. Copytree independent, inventory src/assets/root files exact except 2, separate inode and baseline invariant, copied dist explicitly not candidate build.",
+    "After root resource release: cd candidate && nice -n15 node_modules/.bin/vitest run src/components/ExportPanel.test.ts src/components/PresentationQualityCopy.test.tsx src/lib/wallElevationSvg.test.ts --maxWorkers=1; then nice -n10 npm run build (includes tsc noEmit). Candidate index SHA verify and record. Keep BL007 price target and source current.",
+    "Actual case bl007: `python <tools>/actual-ab-v2.py <base>/dist --expected-build-sha 7fa0259afcf6a274599e29173d973a1e5d04e739d380b50234d2567d527e32a4 --mode baseline --case bl007 --widths 1440 390 320 --output-widths 1440 --out <tools>/bl007-baseline`; candidate same flags with fresh build SHA and `--baseline-receipt <tools>/bl007-baseline/receipt.json --out <tools>/bl007-candidate`. Same native input BL007 fixture17/zone6, explicit equipment model 61-830-2-1, price actual preserved.",
+    "Separate NKB standard case same builds `--case nkb --out <tools>/nkb-baseline` etc, NKB fixture11/zone4/model NKB-120. Each case independent receipt; output-widths 1440 default actual 2D full outputs, widths390/320 layout+error+JSON only (explicit 1440 390 320 for all output widths). Actual wall case separate QA1 wall per source id. GPU 4 standard actions visible but separately verified after render slot; never combine case receipts or claim all formats if pending."
+  ]
+}
