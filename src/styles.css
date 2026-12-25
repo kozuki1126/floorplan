@@ -1025,6 +1025,7 @@ button.wide {
   flex-direction: column;
   font-size: 12.5px;
   min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .zone-item-name small {
@@ -3457,6 +3458,32 @@ button.text-danger:disabled {
     display: flex;
     width: min(86vw, 300px);
     box-shadow: 16px 0 44px rgba(0, 0, 0, 0.45);
+  }
+
+  /* Left modal only: one natural scrolling surface. A 41px nested zone list
+     could clip even one 48px row. The desktop list retains its bounded scroll. */
+  .sidebar[role="dialog"] {
+    scroll-padding-block-start: 72px;
+    scroll-padding-block-end: 12px;
+  }
+
+  .sidebar[role="dialog"] > .panel-block.grow {
+    flex: 0 0 auto;
+    min-height: 0;
+  }
+
+  .sidebar[role="dialog"] > .panel-block.grow > .zone-list {
+    flex: 0 0 auto;
+    min-height: 0;
+    overflow: visible;
+  }
+
+  .sidebar[role="dialog"] .zone-item {
+    scroll-margin-block: 4px;
+  }
+
+  .sidebar[role="dialog"] .zone-item-name {
+    overflow-wrap: anywhere;
   }
 
   /* Fixed so it also dims the header and footer, which are inert while a

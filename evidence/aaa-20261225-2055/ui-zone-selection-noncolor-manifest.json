@@ -1,0 +1,34 @@
+{
+  "scope": "Zone current selection non-colour marker; only presentation/ARIA and read-only stable DOM identity. Separate after left-next adoption; never deploy or modify shared source during quiet.",
+  "base": "/workspace/scratch/ccdb7c42ce26/ui-left-density-scroll-next-current",
+  "paths": [
+    {
+      "path": "src/components/Sidebar.tsx",
+      "before": "398b2899267fa05c060a0d7b7aa5f63525e3e2c2",
+      "afterGitBlob": "cc2422887f037984b0d580b6805276ce0434e5c2",
+      "bytes": 29342
+    },
+    {
+      "path": "src/components/ReadonlyPanels.test.tsx",
+      "before": "35a2218d0e97df90ac709e94a3d2b2bc107f7395",
+      "afterGitBlob": "ab6fc2d5444b5e262a840a44e76a56cc5e942da2",
+      "bytes": 23780
+    },
+    {
+      "path": "src/styles.css",
+      "before": "25d1586abc81fd4fa23e88c6d4ddc6d96aa60733",
+      "after": "75fe0191ce7022f37073bb526066a32105bf9d64",
+      "bytes": 92893,
+      "sha256": "a612b3d5960fa4f9593acc430982d3b38ccbb9a5d5df6793db96faac83a30e60",
+      "stageScriptGitBlob": "6b7138f7fbd6abd3c836fe378fcf78bb13a78a98"
+    }
+  ],
+  "design": "Stable data-zone-id for existing public row (no persistence), only true selected zone gets aria-current=true. No aria-current=false on inactive; active logic/onSelect exactly unchanged. Pseudo-element only active, position:absolute in left padding width3 height20, 2px inset, currentColor, no pointer events. Existing colour selection and focus outline preserved; notch geometric contrast, no claim of full WCAG conformance. No row layout/label/index/area/badges changes. Existing long-name wrap and mobile single scroll retained.",
+  "qa": [
+    "Source preimages exact. Static ReadonlyPanels tests for one current readonly and duplicate name distinct ids, fixture/no/stale selection no marker. Quiet target and tsc/build; no test run child.",
+    "Same NKB sample and synthetic stress with duplicate/suffixed names and long labels from previous proof. 1440/390/320 Chrome emulated viewports only: actual native mobile device/IME soft keyboard not tested/certified. Before selection no marker/aria-current and full ordinary screenshots/workspace/row rectangles and scroll unchanged relative baseline. After select rows 1/4 etc, exactly one current and active class; computed ::before content present width3 height20 currentColor on this row, all others content none, actual screenshot shows notch within left padding and no overlap swatch/text/lock badge. Row width/height unchanged relative baseline same selected row; mobile all >=44.",
+    "Deep selection in mobile stress list, actual wheel scroll (outer only), click a row then Tab/ShiftTab adjacent. Focus rectangle visible below sticky header but selected marker remains on previous row; focused other row no aria-current/marker. Enter and Space native button activation moves only one current marker + one current class, rowID exact. No explicit changing selection on focus. Compare A/B same frozen view and grayscale crop (human review identify bar independent of colour), selected crop delta restricted to notch; preserve colour/focus styling. If contrast or exact geometry fail, HOLD.",
+    "Stable IDs: take row data-zone-id from input export, verify exactly matching SVG #floorplan-editor-zone-${id} data-editor-entity=zone aria-pressed=true and all others false. Inspector existing selected-zone find by selection.id contract; observe selected name, kind, X/Y/W/D from readout on same selected zone; duplicate names use differing known dimensions/coordinates to disambiguate rather than claim name alone proves identity. On mobile close left drawer to inspect plan/right drawer, reopen and ensure current restored independently of focus. Selection and scroll are UI-only.",
+    "Read-only level lock and viewing still allow selection/current, editing disabled; fixture selection clears zone current, no auto association. Native JSON, ordinary SVG/DXF/2CSV exact before/after selection/focus/inspect; Undo remains disabled from clean import; no new persisted metadata/history/exports. Prior density/scroll full actual gates remain. Record actual screenshots, receipt, code hash and raw first HOLD/retest as applicable."
+  ]
+}

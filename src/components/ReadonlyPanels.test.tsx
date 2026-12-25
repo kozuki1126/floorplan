@@ -4,7 +4,7 @@ import { createCeiling, createOpening, createWall, DEFAULT_MATERIALS } from '../
 import { ASSET_CATEGORY_ORDER, FIXTURE_ASSET_PRESETS } from '../data/fixtureAssets';
 import { createFixture, FIXTURE_PALETTE } from '../data/fixtures';
 import { createObstacle, OBSTACLE_PALETTE } from '../data/obstacles';
-import { createDefaultProject, generateZones } from '../data/templates';
+import { createDefaultProject, generateZones, STORE_TEMPLATES, zoneKindLabel } from '../data/templates';
 import type { Selection } from '../types';
 import { Inspector } from './Inspector';
 import { Header } from './Header';
@@ -239,6 +239,42 @@ describe('read-only panel controls', () => {
     }
     expect(locked).toMatch(/<fieldset[^>]*class="panel-block"[^>]*disabled=""/);
     expect(locked).toContain('この階はロック中です。閲覧と選択のみ行えます。');
+  });
+
+  it('shows compact facade metrics, contextual template help, and only removes exact duplicate zone labels', () => {
+    const kindLabel = zoneKindLabel(zones[0].kind);
+    const duplicate = { ...zones[0], id: 'zone-compact-exact', name: kindLabel, locked: true, required: true };
+    const named = { ...zones[0], id: 'zone-compact-name', name: kindLabel + ' z1' };
+    const distinct = { ...zones[0], id: 'zone-compact-distinct', name: '独自名称' };
+    const markup = renderToStaticMarkup(
+      <Sidebar
+        readOnly={false}
+        project={{ ...project, facade: { ...project.facade!, style: 'industrial', materialPreset: 'brushed-metal', targetGlazingRatio: 0.92 } }}
+        zones={[duplicate, named, distinct]}
+        selection={{ type: 'zone', id: duplicate.id }}
+        onUpdateProject={vi.fn()}
+        onGenerate={vi.fn()}
+        onGenerateArchitecture={vi.fn()}
+        onAutoFixtures={vi.fn()}
+        onAddZone={vi.fn()}
+        onSelect={vi.fn()}
+      />,
+    );
+    const generationStart = markup.indexOf('data-role="project-generation-disclosure"');
+    const descriptionStart = markup.indexOf('data-role="store-template-description"');
+    expect(descriptionStart).toBeGreaterThan(generationStart);
+    expect(markup.indexOf(STORE_TEMPLATES[project.storeType].description)).toBeGreaterThan(descriptionStart);
+    expect(markup).toContain('aria-label="外観・ファサード：インダストリアル · ヘアライン金属 · ガラス 92%"');
+    expect(markup).toContain('title="インダストリアル · ヘアライン金属 · ガラス 92%"');
+    expect(markup).toMatch(/data-role="facade-compact-summary"[^>]*>ガラス92% · 工業調 · ヘアライン金属<\/span>/);
+    const rows = Array.from(markup.matchAll(/<button[^>]*class="zone-item(?: active)?"[^>]*>[\s\S]*?<\/button>/g), match => match[0]);
+    expect(rows).toHaveLength(3);
+    expect(rows[0]).toContain('class="zone-item active"');
+    expect(rows[0]).toContain('badge-required');
+    expect(rows[0]).not.toContain('<small>' + kindLabel + ' ・ ');
+    expect(rows[1]).toContain('<small>' + kindLabel + ' ・ ');
+    expect(rows[2]).toContain('<small>' + kindLabel + ' ・ ');
+    for (const row of rows) expect(row).toContain('㎡');
   });
 
   it('exposes the complete facade material, glass and signage authoring contract', () => {

@@ -22,6 +22,14 @@ import type {
   FacadeStyle,
 } from '../types';
 
+// Compact display labels only; the full manufacturer/style options and project values stay unchanged.
+const FACADE_STYLE_SHORT: Record<FacadeStyle, string> = {
+  contemporary: '現代', minimal: 'ミニマル', heritage: 'クラシック', industrial: '工業調',
+};
+const FACADE_MATERIAL_SHORT: Record<FacadeMaterialPreset, string> = {
+  'warm-stone': '暖色石調', porcelain: '磁器質', 'brushed-metal': 'ヘアライン金属', timber: '木ルーバー',
+};
+
 interface SidebarProps {
   inert?: boolean;
   modal?: boolean;
@@ -82,6 +90,8 @@ export function Sidebar({
   };
   const activeShellShape = matchShellShapePreset2D(project.frontage, project.depth, project.shellPolygon);
   const facade = normalizeFacadeSpecification(project.facade);
+  const facadeGlazingPercent = Math.round(facade.targetGlazingRatio * 100);
+  const fullFacadeSummary = `${facadeStyleLabel(facade.style)} · ${facadeMaterialPresetLabel(facade.materialPreset)} · ガラス ${facadeGlazingPercent}%`;
   const updateFacade = (patch: Partial<FacadeSpecification>) => {
     updateProject({ facade: normalizeFacadeSpecification({ ...facade, ...patch }) });
   };
@@ -217,7 +227,6 @@ export function Sidebar({
             ))}
           </select>
         </label>
-        <p className="hint">{STORE_TEMPLATES[project.storeType].description}</p>
         <details className="panel-disclosure">
           <summary>
             <span>建物・図面設定</span>
@@ -271,9 +280,9 @@ export function Sidebar({
           </div>
         </details>
         <details className="panel-disclosure" data-role="facade-design-panel">
-          <summary>
+          <summary aria-label={`外観・ファサード：${fullFacadeSummary}`} onKeyDown={(event) => { if (event.code === 'Space') event.stopPropagation(); }}>
             <span>外観・ファサード</span>
-            <span className="disclosure-summary-value">{facadeStyleLabel(facade.style)} · {facadeMaterialPresetLabel(facade.materialPreset)} · ガラス {Math.round(facade.targetGlazingRatio * 100)}%</span>
+            <span className="disclosure-summary-value" data-role="facade-compact-summary" title={fullFacadeSummary} style={{ whiteSpace: 'normal', overflow: 'visible', textOverflow: 'clip' }}>ガラス{facadeGlazingPercent}% · {FACADE_STYLE_SHORT[facade.style]} · {FACADE_MATERIAL_SHORT[facade.materialPreset]}</span>
           </summary>
           <div className="panel-disclosure-content">
             <p className="hint">外周・壁・開口を正本として、立面のベイ割り、方立、腰壁、サイン帯、庇をmm精度で自動構成します。</p>
@@ -342,6 +351,7 @@ export function Sidebar({
         <details ref={generationDisclosure} className="panel-disclosure project-generation-disclosure" data-role="project-generation-disclosure" open={initialGenerationOpen.current}>
           <summary aria-label="レイアウト生成・自動配置" style={{ minHeight: 44 }} onKeyDown={(event) => { if (event.code === 'Space') event.stopPropagation(); }}><span>配置・生成</span></summary>
           <div className="panel-disclosure-content">
+            <p className="hint" data-role="store-template-description">{STORE_TEMPLATES[project.storeType].description}</p>
             <div className="button-row project-generation-actions" role="group" aria-label="レイアウト生成操作">
               <button type="button" className="primary" onClick={() => { if (!readOnly) onGenerate(); }}>
                 <Sparkles size={16} aria-hidden="true" /><span>初期レイアウト生成</span>
@@ -377,7 +387,7 @@ export function Sidebar({
                   <span className="swatch" style={{ background: zone.color }} />
                   <span className="zone-item-name">
                     {index + 1}. {zone.name}
-                    <small>{zoneKindLabel(zone.kind)} ・ {formatArea(zoneArea(zone))}</small>
+                    <small>{zone.name === zoneKindLabel(zone.kind) ? '' : `${zoneKindLabel(zone.kind)} ・ `}{formatArea(zoneArea(zone))}</small>
                   </span>
                   {zone.locked && <Lock size={12} className="dim" />}
                   {zone.required && <span className="badge-required">必須</span>}
