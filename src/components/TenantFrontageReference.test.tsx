@@ -2,7 +2,7 @@ import {describe,it,expect} from 'vitest';
 import {renderToStaticMarkup} from 'react-dom/server';
 import type {Level,TenantContextV1} from '../types';
 import {deriveTenantFrontageLayout,type TenantFrontageLayoutV1} from '../lib/tenantFrontageLayout';
-import {TenantFrontageElevation,TenantFrontageReference} from './TenantFrontageReference';
+import {TenantFrontageElevation,TenantFrontageReference,tenantComparisonFocusScrollDelta} from './TenantFrontageReference';
 const level:Level={id:'ground',name:'1階',height:2.8,elevation:0,locked:false};
 const evidence={state:'reference',label:'合成参考'} as const;
 const vertices=[{id:'a',x:0,y:0},{id:'b',x:8,y:0},{id:'c',x:8,y:12},{id:'d',x:0,y:12}];
@@ -63,4 +63,22 @@ describe('concept reference elevation only',()=>{
   expect(unknown).not.toContain('tenant-workbench-selection-dimensions');
  });
 
+});
+
+describe('comparison-only focus visibility correction',()=>{
+ it('requires no scroll for already visible controls',()=>{
+  expect(tenantComparisonFocusScrollDelta(145,189,130,880)).toBe(0);
+  expect(tenantComparisonFocusScrollDelta(130,174,130,880)).toBe(0);
+ });
+ it('returns exact negative scroll for sticky header occlusion and positive for lower clipping',()=>{
+  expect(tenantComparisonFocusScrollDelta(13,57,129.687,880)).toBeCloseTo(-116.687,8);
+  expect(tenantComparisonFocusScrollDelta(850,894,130,880)).toBe(14);
+  expect(tenantComparisonFocusScrollDelta(40,84,240,700)).toBe(-200);
+ });
+ it('does not oscillate on control taller than available viewport or invalid geometry',()=>{
+  expect(tenantComparisonFocusScrollDelta(0,500,130,440)).toBe(0);
+  expect(tenantComparisonFocusScrollDelta(-200,200,130,440)).toBe(-130);
+  expect(tenantComparisonFocusScrollDelta(0,10,100,90)).toBe(0);
+  expect(tenantComparisonFocusScrollDelta(NaN,44,0,100)).toBe(0);
+ });
 });

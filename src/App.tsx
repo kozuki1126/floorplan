@@ -3474,6 +3474,7 @@ export default function App() {
             {rightTab === 'view' && tenantVisible && tenantContext && <TenantFrontageReference
               context={tenantContext} levels={levels} activeLevelId={resolvedActiveLevelId} selectedEdgeId={tenantUI.selectedEdgeId}
               layouts={project.tenantFrontageLayouts}
+              comparisonScene={{projectId:project.id,activeLevelId:resolvedActiveLevelId,context:tenantContext,layouts:project.tenantFrontageLayouts,levels,walls,openings}}
               onOpenThreeConcept={openTenantConceptWorkspace}
             />}
             {rightTab === 'view' && tenantVisible && tenantContext && <TenantFrontageAuthoring

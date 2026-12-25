@@ -1,3 +1,5 @@
+import {TenantFrontageOpeningComparison} from './TenantFrontageOpeningComparison';
+import type {TenantOpeningComparisonSceneV1} from '../lib/tenantFrontageOpeningComparisonV1';
 import {TenantFrontageElevationDownload} from './TenantFrontageElevationDownload';
 import {TenantFrontageConceptPreview} from './TenantFrontageConceptPreview';
 import {useEffect,useMemo,useRef,useState} from 'react';
@@ -52,10 +54,32 @@ export function TenantFrontageElevation({master,selectedId,onSelect}:{master:Ten
  </svg>;
 }
 
-function FrontageDialog({master,onClose}:{master:TenantFrontageLayoutMaster;onClose:()=>void}){
+/** Scroll only when comparison focus would be hidden by the current sticky header.
+ * Positive delta moves lower content upward; negative brings upper content below the header.
+ * Uses actual dynamic header and viewport bounds, not a guessed breakpoint/height. */
+export function tenantComparisonFocusScrollDelta(top:number,bottom:number,safeTop:number,safeBottom:number):number{
+ if(![top,bottom,safeTop,safeBottom].every(Number.isFinite)||bottom<top||safeBottom<=safeTop)return 0;
+ if(bottom-top>safeBottom-safeTop){
+  const center=(top+bottom)/2;
+  return center<safeTop?center-safeTop:center>safeBottom?center-safeBottom:0;
+ }
+ return top<safeTop?top-safeTop:bottom>safeBottom?bottom-safeBottom:0;
+}
+function FrontageDialog({master,onClose,comparisonScene}:{master:TenantFrontageLayoutMaster;onClose:()=>void;comparisonScene?:TenantOpeningComparisonSceneV1}){
  const dialog=useRef<HTMLDialogElement>(null);
  useEffect(()=>{const node=dialog.current;if(node&&!node.open)node.showModal();return()=>{if(node?.open)node.close();};},[]);
- return <dialog ref={dialog} className="tenant-frontage-dialog" aria-label="テナント正面展開（参考）" onCancel={e=>{e.preventDefault();onClose();}} onKeyDown={e=>e.stopPropagation()}>
+ return <dialog ref={dialog} className="tenant-frontage-dialog" aria-label="テナント正面展開（参考）" onCancel={e=>{e.preventDefault();onClose();}} onKeyDown={e=>e.stopPropagation()} onFocusCapture={e=>{
+   const target=e.target,node=dialog.current;
+   if(!node||!(target instanceof HTMLElement)||!target.closest('[data-role="tenant-opening-comparison"]'))return;
+   // Wait until the native focus-scroll has finished; never move focus or intercept Tab.
+   requestAnimationFrame(()=>{
+    if(!node.open||!node.isConnected||document.activeElement!==target||!node.contains(target))return;
+    const header=node.querySelector(':scope > header');if(!header)return;
+    const t=target.getBoundingClientRect(),h=header.getBoundingClientRect(),b=node.getBoundingClientRect();
+    const delta=tenantComparisonFocusScrollDelta(t.top,t.bottom,Math.max(b.top,h.bottom)+8,b.bottom-8);
+    if(Math.abs(delta)>.5)node.scrollTop+=delta;
+   });
+  }}>
   <header><div><small>施設内テナント ／ 参考・未認証</small><h2>テナント正面展開（参考）</h2><p>辺 {master.frame.edgeId} ／ {master.frame.owner==='shared'?'共用':'テナント'}所有参考 ／ {master.layout.id}</p></div><button type="button" onClick={onClose} aria-label="テナント正面展開を閉じる">閉じる</button></header>
   <div className="tenant-frontage-dialog-body">
    <p role="status">{master.status==='needs-review'?'要確認の参考案':'概念参考案'} ／ 実施設規約・施工・避難・防火・開閉・所有者承認は未認証。通常図面・数量・BOMへは反映しません。</p>
@@ -63,13 +87,14 @@ function FrontageDialog({master,onClose}:{master:TenantFrontageLayoutMaster;onCl
    <p className="tenant-frontage-legend" aria-label="正面参考図の凡例">{master.layout.elements.filter((e,i,a)=>a.findIndex(v=>label(v)===label(e))===i).map(e=><span key={e.id}><i style={{background:colors(e)[0],borderColor:colors(e)[1]}}/>{label(e)}</span>)}</p>
    <p>出典：{source(master.layout.evidence)} ／ FLは当該階の基準高（建物基準 {mm(master.frame.levelElevationM*1000)} mm）。外周ファサードとは別です。</p>
    <ul className="tenant-frontage-review" aria-label="正面展開の確認事項">{master.reviewIssues.map(i=><li key={i}>{review(i)}</li>)}</ul>
+   {comparisonScene&&<TenantFrontageOpeningComparison key={comparisonScene.projectId+":"+master.layout.id+":"+master.frame.edgeId} scene={comparisonScene} master={master}/>}
    <section aria-label="正面構成の元寸法"><h3>構成・元寸法（mm）</h3><div className="tenant-frontage-elements">{master.elements.map(g=>{const e=master.layout.elements.find(a=>a.id===g.id)!;return <article key={g.id} data-role="tenant-frontage-element-detail" data-element-id={g.id}><strong>{label(e)} ／ {g.id}</strong>{g.rect?<p>station {mm(g.rect.startStationMm)}–{mm(g.rect.endStationMm)} ／ FL {mm(g.rect.bottomFlMm)}–{mm(g.rect.topFlMm)}<br/>W {mm(g.widthMm!)} × H {mm(g.heightMm!)} mm</p>:<p>寸法・形状未確認（図示なし）</p>}{e.kind==='security-shutter'&&<p>関連開口：{e.entranceId} ／ 閉状態の参照のみ</p>}<small>{source(e.evidence)}</small></article>;})}</div></section>
   </div>
  </dialog>;
 }
 
 /** Explicit selected edge required; no fallback to primary, outer facade or other level. */
-export function TenantFrontageReference({context,levels,activeLevelId,selectedEdgeId,layouts,onOpenThreeConcept}:{context:TenantContextV1;levels:readonly Level[];activeLevelId:string;selectedEdgeId:string|null;layouts:unknown;onOpenThreeConcept?:()=>void}){
+export function TenantFrontageReference({context,levels,activeLevelId,selectedEdgeId,layouts,onOpenThreeConcept,comparisonScene}:{context:TenantContextV1;levels:readonly Level[];activeLevelId:string;selectedEdgeId:string|null;layouts:unknown;onOpenThreeConcept?:()=>void;comparisonScene?:TenantOpeningComparisonSceneV1}){
  const [open,setOpen]=useState(false);
  const level=levels.find(l=>l.id===activeLevelId);
  const frame=level?deriveTenantFrontageFrame(context,level,selectedEdgeId):null;
@@ -80,7 +105,7 @@ export function TenantFrontageReference({context,levels,activeLevelId,selectedEd
  useEffect(()=>{setOpen(false);},[context,activeLevelId,selectedEdgeId,layouts]);
  return <section className="tenant-frontage-reference" data-role="tenant-frontage-reference" aria-label="テナント正面展開（参考）">
   <h3>テナント正面展開（参考）</h3>
-  {master?<><p>辺 {master.frame.edgeId} ／ 全幅 {mm(master.frame.lengthMmExact)} mm ／ {master.status==='needs-review'?'要確認':'参考案'}</p><button type="button" onClick={()=>setOpen(true)}>正面展開の参考図を開く</button><TenantFrontageConceptPreview context={context} levels={levels} activeLevelId={activeLevelId} selectedEdgeId={master.frame.edgeId} layouts={layouts}/>{onOpenThreeConcept&&<button type="button" onClick={onOpenThreeConcept}>既存3Dで選択辺を概念検証（試験）</button>}{open&&<FrontageDialog master={master} onClose={()=>setOpen(false)}/>}</>:<p role="status">{reason}（図示なし）</p>}
+  {master?<><p>辺 {master.frame.edgeId} ／ 全幅 {mm(master.frame.lengthMmExact)} mm ／ {master.status==='needs-review'?'要確認':'参考案'}</p><button type="button" onClick={()=>setOpen(true)}>正面展開の参考図を開く</button><TenantFrontageConceptPreview context={context} levels={levels} activeLevelId={activeLevelId} selectedEdgeId={master.frame.edgeId} layouts={layouts}/>{onOpenThreeConcept&&<button type="button" onClick={onOpenThreeConcept}>既存3Dで選択辺を概念検証（試験）</button>}{open&&<FrontageDialog master={master} onClose={()=>setOpen(false)} comparisonScene={comparisonScene}/>}</>:<p role="status">{reason}（図示なし）</p>}
   <TenantFrontageElevationDownload context={context} levels={levels} activeLevelId={activeLevelId} selectedEdgeId={selectedEdgeId} layouts={layouts}/>
  </section>;
 }
