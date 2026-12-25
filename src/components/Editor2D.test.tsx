@@ -1957,3 +1957,39 @@ it('uses the same precise zone label, annotation metadata and accessible dimensi
   const exact=renderEditor(false,{zones:[precise],fixtures:[],obstacles:[],initialScale:58});
   expect(exact).toContain('data-source-detail="20.9㎡ 7.6001×2.7501m"');
 });
+
+it('recovers actual bakery checkout card to compact kind without moving a previously legal kitchen label',()=>{
+ const reg:Zone={...zones[0]!,id:'z2',name:'レジ z2',kind:'checkout',x:0,y:5.1,width:3.9,depth:1,polygon:undefined};
+ const kitchen:Zone={...zones[0]!,id:'z1',name:'厨房 z1',kind:'kitchen',x:0,y:0,width:8,depth:5.1,polygon:undefined};
+ const shop={...project,frontage:8,depth:12};
+ const a={...createFixture('counter',1,5),id:'counter-1',x:.35,y:5.2,width:1.2,depth:.6,rotation:0};
+ const b={...a,id:'counter-2',x:1.65};
+ const opts={project:shop,fixtures:[a,b],obstacles:[],initialScale:50,selection:null};
+ const before=JSON.stringify([reg,kitchen,a,b]);
+ const baseline=renderEditor(false,{...opts,zones:[kitchen]});
+ const rendered=renderEditor(false,{...opts,zones:[kitchen,reg]});
+ const tag=(m:string,id:string)=>m.match(new RegExp('<g[^>]*data-zone-label="'+id+'"[^>]*>'))?.[0]??'';
+ expect(tag(rendered,'z1')).toBe(tag(baseline,'z1'));
+ const t=tag(rendered,'z2');
+ expect(t).toContain('data-label-mode="compact-kind"');expect(t).toContain('data-collision-search="edge"');
+ expect(t).toContain('data-source-detail="3.9㎡ 3.9×1m"');expect(t).toContain('data-source-label="レジ z2"');
+ const x=Number(t.match(/data-label-x="([^"]+)"/)?.[1]),w=Number(t.match(/data-label-width="([^"]+)"/)?.[1]);
+ expect(x).toBeGreaterThanOrEqual(3.01);expect(x+w).toBeLessThanOrEqual(3.9);
+ expect(rendered).toMatch(/aria-label="ゾーン レジ z2、3\.9㎡、3\.9×1m"/);
+ expect(JSON.stringify([reg,kitchen,a,b])).toBe(before);
+});
+it('suppresses an impossible overlapping label without deleting exact metadata or accessible zone name',()=>{
+ const z:Zone={...zones[0]!,id:'blocked-zone',name:'厨房',kind:'kitchen',x:1,y:1,width:2,depth:1,polygon:undefined};
+ const covered={...createFixture('counter',2,2),id:'cover',x:1,y:1,width:2,depth:1,rotation:0};
+ const m=renderEditor(false,{zones:[z],fixtures:[covered],obstacles:[],initialScale:58});
+ expect(m).not.toContain('data-zone-label="blocked-zone"');expect(m).toContain('data-collision-suppressed-zone-label-count="1"');
+ expect(m).toContain('collision-no-clear-marker');expect(m).toMatch(/aria-label="ゾーン 厨房、2\.0㎡、2×1m"/);
+});
+
+it('keeps a shallow unobstructed overview entrance marker despite legacy zone-edge protrusion',()=>{
+ const entrance:Zone={...zones[0]!,id:'shallow-entry',name:'出入口 z4',kind:'entrance',x:3.4,y:11,width:2.2,depth:1,polygon:undefined};
+ const m=renderEditor(false,{project:{...project,frontage:8,depth:12},zones:[entrance],fixtures:[],obstacles:[],initialScale:22,selection:null});
+ const tag=m.match(/<g[^>]*data-zone-label="shallow-entry"[^>]*>/)?.[0]??'';
+ expect(tag).toContain('data-source-label="出入口 z4"');expect(tag).not.toContain('data-label-mode=');
+ expect(m).toContain('>入口</text>');
+});

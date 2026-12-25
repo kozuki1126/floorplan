@@ -1,5 +1,7 @@
 import { isTableOnlyFixture } from '../data/fixtures';
 import { formatLengthInput, formatZoneDimensions } from '../lib/units';
+import { zoneKindLabel } from '../data/templates';
+import { zoneLabelOverlapsBlockers2D,findClearZoneLabelPlacement2D } from '../lib/zoneLabelPlacement2D';
 import { fixturePlacementMode, coldWorktableDeckOverlay, isMgtxNominalReference } from '../lib/fixturePlacement';
 import { orderedPlanFixtures } from '../lib/fixturePlanPaintOrder';
 import { planFixtureOverlapCandidates, type FixtureOverlapRelation } from '../lib/fixtureOverlapSelection';
@@ -751,6 +753,8 @@ interface ZonePlanLabelLayout {
   labelDepth: number;
   screenAreaPx: number;
   displayLabel: string;
+  collisionMode?:'full'|'name-only'|'compact-kind';
+  collisionSearch?:'preferred'|'grid'|'edge';
 }
 
 type DragState =
@@ -2248,9 +2252,10 @@ export function Editor2D({
     [planBounds, scale, showGrid],
   );
   const selectedZone = selection?.type === 'zone' ? zones.find((z) => z.id === selection.id) : undefined;
-  const zoneLabelLayouts = useMemo(() => {
+  const {layouts:zoneLabelLayouts,suppressedByCollision} = useMemo(() => {
     const result = new Map<string, ZonePlanLabelLayout>();
-    if (!viewSettings.layers.spaces || !viewSettings.layers.annotations) return result;
+    const suppressed=new Set<string>();
+    if (!viewSettings.layers.spaces || !viewSettings.layers.annotations) return {layouts:result,suppressedByCollision:suppressed};
     const blockers: Rect[] = [
       ...(viewSettings.layers.fixtures ? fixtures.map((fixture) => rectWithScreenClearance2D(
         fixtureBounds(fixture), VERTICAL_PLAN_MIN_CLEARANCE_PX, scale,
@@ -2261,6 +2266,8 @@ export function Editor2D({
       ...verticalPlanGeometryLabelBlockers2D(activeVerticalConnections.map(({ geometry }) => geometry))
         .map((bounds) => rectWithScreenClearance2D(bounds, VERTICAL_PLAN_MIN_CLEARANCE_PX, scale)),
     ];
+    const permanentBlockers=blockers.slice();
+    const collisionZones:Zone[]=[];
     const labelBudgetPx = planBounds.width * planBounds.depth * scale * scale * planAnnotationLod.zoneLabelAreaRatio;
     let occupiedLabelAreaPx = 0;
     const orderedZones = planAnnotationLod.name === 'overview'
@@ -2298,11 +2305,53 @@ export function Editor2D({
         width: labelWidth,
         depth: labelDepth,
       };
+      // Preserve unobstructed legacy markers, including shallow forced入口 cards
+      // that intentionally protrude from a small zone. Only an actual blocker
+      // collision starts recovery; new recovery placements must fit inside.
+      if(zoneLabelOverlapsBlockers2D(bounds,blockers))collisionZones.push(zone);
       blockers.push(rectWithScreenClearance2D(bounds, VERTICAL_PLAN_MIN_CLEARANCE_PX, scale));
       occupiedLabelAreaPx += screenAreaPx;
       result.set(zone.id, { center, bounds, fontSize, sublabel, showSublabel, labelWidth, labelDepth, screenAreaPx, displayLabel });
     });
-    return result;
+    // Keep all originally legal cards byte-for-byte at their legacy positions.
+    // Only rejected cards are re-placed. Reserve legal cards before recovery so
+    // earlier compacting cannot shift any later originally legal label.
+    if(collisionZones.length){
+      const rejected=new Set(collisionZones.map(zone=>zone.id));
+      const recoveryBlockers=[...permanentBlockers,...[...result].flatMap(([id,layout])=>rejected.has(id)?[]:[rectWithScreenClearance2D(layout.bounds,VERTICAL_PLAN_MIN_CLEARANCE_PX,scale)])];
+      for(const zone of collisionZones){
+        const old=result.get(zone.id)!;
+        const fontPx=old.fontSize*scale;
+        const modes:Array<{displayLabel:string;showSublabel:boolean;mode:NonNullable<ZonePlanLabelLayout['collisionMode']>}>=[
+          {displayLabel:old.displayLabel,showSublabel:old.showSublabel,mode:'full'},
+          ...(old.showSublabel?[{displayLabel:old.displayLabel,showSublabel:false,mode:'name-only' as const}]:[]),
+          ...(zoneKindLabel(zone.kind)!==old.displayLabel?[{displayLabel:zoneKindLabel(zone.kind),showSublabel:false,mode:'compact-kind' as const}]:[]),
+        ];
+        let accepted:ZonePlanLabelLayout|undefined;
+        for(const {displayLabel,showSublabel,mode} of modes){
+          const legacyNeededPx=Math.max(displayLabel.length*fontPx*.68,showSublabel?old.sublabel.length*fontPx*.48:0)+14;
+          const fullWidthTextPx=[...displayLabel].reduce((sum,c)=>sum+(/[\u3000-\u9fff\uff01-\uff60]/u.test(c)?fontPx:fontPx*.68),0);
+          const neededPx=Math.max(legacyNeededPx,fullWidthTextPx+4);
+          const labelWidth=mode==='full'?old.labelWidth:neededPx/scale;
+          const labelDepth=mode==='full'?old.labelDepth:(fontPx*(showSublabel?2.45:1.35)+8)/scale;
+          const screenAreaPx=mode==='full'?old.screenAreaPx:labelWidth*labelDepth*scale*scale;
+          // Never use a tiny capped knockout for a longer compact text and
+          // never increase area beyond the legacy budgeted card.
+          if(mode!=='full'&&(labelWidth>zone.width*.92||screenAreaPx>old.screenAreaPx+1e-6))continue;
+          const placement=findClearZoneLabelPlacement2D(zone,recoveryBlockers,labelWidth,labelDepth,scale,old.center);
+          if(!placement)continue;
+          accepted={...old,center:placement.center,bounds:placement.bounds,displayLabel,showSublabel,labelWidth,labelDepth,screenAreaPx,collisionMode:mode,collisionSearch:placement.search};
+          break;
+        }
+        if(accepted){
+          result.set(zone.id,accepted);
+          recoveryBlockers.push(rectWithScreenClearance2D(accepted.bounds,VERTICAL_PLAN_MIN_CLEARANCE_PX,scale));
+        }else{
+          result.delete(zone.id);suppressed.add(zone.id);
+        }
+      }
+    }
+    return {layouts:result,suppressedByCollision:suppressed};
   }, [activeVerticalConnections, fixtures, obstacles, planAnnotationLod, planBounds.depth, planBounds.width, scale, selectedZone?.id, viewSettings.layers.annotations, viewSettings.layers.fixtures, viewSettings.layers.obstacles, viewSettings.layers.spaces, zones]);
   const zoneLabelScreenAreaPx = useMemo(
     () => [...zoneLabelLayouts.values()].reduce((sum, layout) => sum + layout.screenAreaPx, 0),
@@ -2987,6 +3036,7 @@ export function Editor2D({
             data-zone-count={zones.length}
             data-visible-zone-label-count={zoneLabelLayouts.size}
             data-suppressed-zone-label-count={zones.length - zoneLabelLayouts.size}
+            data-collision-suppressed-zone-label-count={suppressedByCollision.size}
             data-zone-label-area-ratio={(zoneLabelScreenAreaPx / Math.max(1, planBounds.width * planBounds.depth * scale * scale)).toFixed(4)}
             data-zone-label-area-budget={planAnnotationLod.zoneLabelAreaRatio}
           >
@@ -2995,6 +3045,8 @@ export function Editor2D({
               name: zone.name,
               detail: `${formatArea(zoneArea(zone))} ${formatZoneDimensions(zone.width,zone.depth)}`,
               visible: zoneLabelLayouts.has(zone.id),
+              ...(zoneLabelLayouts.get(zone.id)?.collisionMode?{collisionMode:zoneLabelLayouts.get(zone.id)?.collisionMode,collisionSearch:zoneLabelLayouts.get(zone.id)?.collisionSearch}:{}),
+              ...(suppressedByCollision.has(zone.id)?{suppressedReason:'collision-no-clear-marker'}:{}),
             })))}</metadata>
             {zones.map((zone) => {
               const layout = zoneLabelLayouts.get(zone.id);
@@ -3012,6 +3064,8 @@ export function Editor2D({
                   data-label-depth={layout.bounds.depth}
                   data-source-label={zone.name}
                   data-source-detail={sublabel}
+                  data-label-mode={layout.collisionMode}
+                  data-collision-search={layout.collisionSearch}
                   data-screen-font-px={fontSize * scale}
                 >
                   <rect
