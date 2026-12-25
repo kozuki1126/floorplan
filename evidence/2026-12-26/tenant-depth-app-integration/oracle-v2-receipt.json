@@ -1,0 +1,12 @@
+{
+  "scope": "oracle-only selector correction, no product source/gate changes, no execution",
+  "initialDriverSHA256": "469d29e85290cb76dd3b516ab6360b54777de6a77ef71005a7fcbc6d0a969759",
+  "correctedDriverSHA256": "66624cced9de3c0026fd8c470930639661dc695d46a4c40345764b72e5c3859b",
+  "initialReceiptSHA256": "43875df8f43d6d5baf267a1e6a21d3e51e8c55193f9bf0041697fe9ce57927d2",
+  "initialScreenshotSHA256": "a3b9a772bb71cae4d48c376611ffe3dcd3fe628baae0fa9fb85f902229486397",
+  "selectorOld": "canvas.three-canvas",
+  "selectorNew": ".three-canvas > canvas[aria-label]",
+  "replacementCount": 5,
+  "sourceProof": "ThreePreview.tsx creates DIV.three-canvas container and appends its sole renderer.domElement canvas aria-label=店舗3Dプレビュー; lease changes the same aria-label to テナント概念3D検証（通常店舗3Dではない）. Direct labelled child selector matches both without class or attribute value changes; existing dataset/identity checks remain.",
+  "allOtherDriverBytesPreserved": true
+}
