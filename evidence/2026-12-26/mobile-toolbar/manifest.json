@@ -1,0 +1,47 @@
+{
+  "base": "/workspace/scratch/ccdb7c42ce26/badge-adopted-catalog-identity-current",
+  "status": "STATIC, not run or written",
+  "patches": [
+    {
+      "path": "src/components/Editor2D.tsx",
+      "pre": "d771fccdc66a4c979f21de482afd5e4ec47f629b",
+      "newline": "CRLF",
+      "replacements": [
+        {
+          "old": "import { TenantContextOverlay, type TenantContextDisplay } from './TenantContextReference';",
+          "new": "import { TenantContextOverlay, type TenantContextDisplay } from './TenantContextReference';\nimport { MobileFootprintTools2D } from './MobileFootprintTools2D';"
+        },
+        {
+          "old": "      <div className=\"editor2d-tools\" role=\"toolbar\" aria-label=\"2D表示・スナップ設定\">\n        <button",
+          "new": "      <div className=\"editor2d-tools\" role=\"toolbar\" aria-label=\"2D表示・スナップ設定\">\n        <MobileFootprintTools2D active={!!footprintDraft||shellEditMode||footprintCommitPending}>\n        <button"
+        },
+        {
+          "old": "          <span aria-hidden=\"true\">◇</span>\n        </button>\n        <button type=\"button\" className={snapEnabled ?",
+          "new": "          <span aria-hidden=\"true\">◇</span>\n        </button>\n        </MobileFootprintTools2D>\n        <button type=\"button\" className={snapEnabled ?"
+        }
+      ],
+      "post": "7f6c3b1115e51931020867f2dba5496b93f66533"
+    },
+    {
+      "path": "src/styles.css",
+      "pre": "958e1fd2099828f4fa0e359fcdf2a66b23015ae5",
+      "newline": "CRLF",
+      "append": "\n/* Phone-only grouping of the three original outer/hole/shell authoring controls.\n * Desktop flex items/order stay identical; active authoring always exposes all three. */\n.mobile-footprint-tools-trigger { display: none; }\n.mobile-footprint-tools-group { display: contents; }\n@media (max-width: 480px) {\n  .editor2d-tools {\n    left: 10px;\n    right: 10px;\n    max-width: none;\n    gap: 3px;\n    padding: 4px;\n  }\n  .editor2d-tools > .mobile-footprint-tools-trigger {\n    display: inline-flex;\n    flex: 0 0 44px;\n    width: 44px;\n    min-width: 44px;\n    height: 44px;\n    min-height: 44px;\n    font-size: 11px;\n    white-space: nowrap;\n  }\n  .mobile-footprint-tools-group[data-expanded=\"false\"] { display: none; }\n}\n",
+      "post": "3f74ae0986aebc11a8752a30efb51b214838044a"
+    }
+  ],
+  "newPaths": [
+    {
+      "path": "src/components/MobileFootprintTools2D.tsx",
+      "pre": "ABSENT",
+      "post": "97a8dcba7421203080c69085180148086db5f08e"
+    },
+    {
+      "path": "src/components/MobileFootprintTools2D.test.tsx",
+      "pre": "ABSENT",
+      "post": "a72b9dd39a88968bba1874dd071da49292b31913"
+    }
+  ],
+  "targets": "vitest run src/components/MobileFootprintTools2D.test.tsx src/components/Editor2D.test.tsx --maxWorkers=1; app tsc",
+  "guard": "Exact preimage and unique old hunks; preserve CRLF. Existing button child markup/callback/disabled/aria/title and normal controls unchanged. No root change."
+}
