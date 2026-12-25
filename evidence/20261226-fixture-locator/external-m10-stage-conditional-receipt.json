@@ -1,0 +1,40 @@
+{
+  "scope": "Conditional external locator exact3path rebase on M10 candidate after adoption",
+  "base": "/workspace/scratch/ccdb7c42ce26/disclosure-adopted-m10-ceiling-app-static-current",
+  "baselineBuildSha256": "c0748ece32368f9f29bad2bc52a6c35e6e7d1371187d408d7a9fba342210d4ff",
+  "preimageVerified": true,
+  "new2PathsAbsent": true,
+  "runner11CommonPinsExact": true,
+  "applyCheckExit": 0,
+  "applyCheckOutput": [
+    "Checking patch src/components/ExportPanel.tsx...",
+    "Checking patch src/lib/fixtureLocatorReference.ts...",
+    "Checking patch src/lib/fixtureLocatorReference.test.ts..."
+  ],
+  "patchGit": "f43e8e039eed1c3cb85b43bf3c5a3a6d36d8d6d8",
+  "patchSha256": "31101b1d56fef6b71c4d9c4f3e736025afd3350cef15eb47d32720ea04e3bbf3",
+  "paths": {
+    "src/components/ExportPanel.tsx": [
+      "2aed2f4022bd2521765b6fe404f9392ed81a38ddc1b8b70d4de7d0fd3ff6f69b",
+      "4829a9dc7841bf959315e91938090eafbbc4729b60b2ee27343d48a60ea034d7"
+    ],
+    "src/lib/fixtureLocatorReference.ts": [
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "9bfc01baa1d71aa060122c716d4adecfca82357d0f72a4b7b246fcaf47531a9f"
+    ],
+    "src/lib/fixtureLocatorReference.test.ts": [
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "0121575bf47fe9c107e4a46983e1093fba7f701740ddcf10b43d7843b7a57f4c"
+    ]
+  },
+  "stageRecipeGit": "98a9118b7ab7ba85ac932a9c394e35fe47b28a40",
+  "stageRecipeSha256": "76b387d27e5cb3e9981199c585372958fcc1e994ac945707cfa9edca836c44ce",
+  "actualRunnerGit": "e1e06f2d4ed7a7e0954f3d2db1e6346110bed768",
+  "actualRunnerSha256": "3775c6084412619c6f9242516b1aa81a0448cb1720d0a5ce0d0e83a96741544b",
+  "stage": "NOT EXECUTED",
+  "M10AdoptionGate": "parent confirmation pending",
+  "build": "NOT EXECUTED",
+  "actual": "NOT EXECUTED",
+  "ref": "UNCHANGED",
+  "previousInternalHold": "603d5462dccf55fb6bbc8bafdf14f0eab6e2fdce"
+}
