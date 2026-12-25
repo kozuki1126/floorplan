@@ -1,0 +1,10 @@
+# P3h latest VT source-only rebase receipt
+Latest base: /workspace/scratch/ccdb7c42ce26/vtb20-p3g-m4-integration-current (VT adopted source 919dcb5 / prior full 3183/3183 per root). Observed inventory src787+assets/samples20+public1=808 files. Only CSS change, expected 807 preserved.
+- src/components/TenantServiceReferencePanel.css exact pre 3ff23d83b5bcc21d211672f9e778934c7fe099fef985df1525a5b5d272d2e33b
+- exact post 77b9093e9b00ecfd2979510d76366d0a96175ae0dd742a9351a766d7dc3b55a6
+- patch blob 71b0718ab0f9bfef2d1f0724c06659fb21bdb142, SHA256 da34bdc323e93ebb1d55eab4dccf079ed7d2e59b211b37a75cb2a24cc34e9fa0, git apply --check 0 on latest base.
+- TSX 9f897b0347b0096aec88736ddeee49f66f4fb099bdfac6d0c10d563711fb6ee0, App 9fb96def119b5f74307a7a3be1dc498a333930cbcc5ac15f6db0540c570ccbb4 unchanged.
+- Stage script 1cd46b70182579d654586c29dd66b6b85aa69ba3 and new independent candidate p3h-focus-vt-current. Child read-only; root performs writes and tests.
+- Test: target7 files (52 expected), maxWorkers1 nice15 only if MemAvailable >3.5GiB and M4 priority; tsc/build/2D actual after quiet. No test run by child in this rebase.
+- Actual runner 6f8ddda7091fb11c6449b2bbafe532091ffe5336. Run old latest VT dist in baseline mode, new candidate in strict mode; baseline focus HOLD may be recorded without failing save/Undo/outputs, candidate all focus centers exact visible with scoped CSS scroll-padding96px. Same source metadata/plan input, exact P3g prior normal outputs, candidate latest baseline comparison via P3H_BASELINE_1440 and P3H_BASELINE_MOBILE. Preserve screenshots of first occluded Tab and Shift+Tab centers if any. 
+- No saved data/geometry/native/MEP/approval behavior or App/TSX changes. P3i Undo hint independent deferred.
