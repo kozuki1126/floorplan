@@ -1,0 +1,53 @@
+"""Offline comparison only AFTER three actual cold lane receipts exist.
+No rendering or browser. Never converts A0/A1 HOLD into a B gate PASS.
+python compare.py A0_DIR B_DIR A1_DIR --output NEW_JSON
+"""
+import argparse,hashlib,json,math
+from pathlib import Path
+import numpy as np
+from PIL import Image
+p=argparse.ArgumentParser();p.add_argument('a0',type=Path);p.add_argument('b',type=Path);p.add_argument('a1',type=Path);p.add_argument('--output',type=Path,required=True);a=p.parse_args()
+paths=[a.a0,a.b,a.a1];lanes=['A0','B','A1'];sha=lambda f:hashlib.sha256(f.read_bytes()).hexdigest()
+rs=[json.loads((path/'receipt.json').read_text()) for path in paths]
+def canonical(d):return {k:v for k,v in d.items() if k!='updatedAt'}
+r={'mode':'offline ordinary cold visual comparison, overlay-mask only from actual DOM bounds','lanes':[], 'errors':[]}
+try:
+ for path,lane,d in zip(paths,lanes,rs):
+  assert d['lane']==lane and d['overview']['sha256']==sha(path/d['overview']['name'])
+  assert d['loadedExactExceptTime'] and d['documentByteInvariant'] and d['sourceByteInvariant'] and d['nativeExact']
+  r['lanes'].append({'lane':lane,'receiptSha256':sha(path/'receipt.json'),'build':d['build'],'outcome':d['outcome'],'strictAppGatePass':d['strictAppGatePass'],'strictIndependentBoundedPass':d['strictIndependentBoundedPass'],'secondFrameDelta':d['secondFrameDelta'],'firstLiveMs':d['dataset'].get('candidateFirstLiveRenderMs'),'stabilizationMs':d['dataset'].get('candidateProgramStabilizationMs')})
+ assert rs[0]['build']==rs[2]['build'] and rs[0]['build']!=rs[1]['build']
+ assert len({d['referenceSha'] for d in rs})==1 and len({d['manifestSha'] for d in rs})==1
+ assert rs[0]['outcome'].startswith('CONTROL_CAPTURED') and rs[2]['outcome'].startswith('CONTROL_CAPTURED')
+ assert rs[1]['outcome']=='B_STRICT_AND_MITIGATION_PASS_PENDING_VISUAL_ABA'
+ assert rs[1]['strictAppGatePass'] and rs[1]['strictIndependentBoundedPass'] and rs[1]['syncNoDrawExact'] and rs[1]['secondFrameNoGrowth']
+ raw=[canonical(json.loads((path/'loaded.json').read_text())) for path in paths];assert raw[0]==raw[1]==raw[2]
+ cam=[{k:v for k,v in d['cameraEvidence'].items() if k.startswith('camera') or k in ('pixelRatio','requestedQualityKey','renderedQualityKey','drawCalls','renderedTriangles','renderedLines')} for d in rs]
+ assert cam[0]==cam[1]==cam[2],cam
+ bounds=[d['viewportBounds'] for d in rs];eps=.01
+ assert all(all(abs(b[k]-bounds[0][k])<=eps for k in ('x','y','width','height')) for b in bounds)
+ assert all(d['canvasPixelSize']==rs[0]['canvasPixelSize'] for d in rs) and rs[0]['canvasPixelSize']['dpr']==1
+ im=[np.array(Image.open(path/d['overview']['name']).convert('RGB')) for path,d in zip(paths,rs)]
+ assert im[0].shape==im[1].shape==im[2].shape==(900,1440,3)
+ b=bounds[0];x1=math.ceil(b['x']);y1=math.ceil(b['y']);x2=math.floor(b['x']+b['width']);y2=math.floor(b['y']+b['height'])
+ assert 0<=x1<x2<=1440 and 0<=y1<y2<=900
+ mask=np.ones((y2-y1,x2-x1),dtype=bool)
+ # Never remove canvas content by color or observed difference. Exclude only
+ # actual DOM overlay rects from any lane, with fixed two-pixel edge pad.
+ for lane,d in zip(lanes,rs):
+  for z in d['canvasOverlayBounds']:
+   left=max(x1,math.floor(z['x'])-2);right=min(x2,math.ceil(z['x']+z['width'])+2)
+   top=max(y1,math.floor(z['y'])-2);bottom=min(y2,math.ceil(z['y']+z['height'])+2)
+   if right>left and bottom>top:mask[top-y1:bottom-y1,left-x1:right-x1]=False
+ n=int(mask.sum());frac=n/mask.size
+ assert frac>=.7,'DOM mask leaves insufficient scene to compare'
+ crops=[q[y1:y2,x1:x2,:] for q in im]
+ def diff(x,y):
+  d=np.abs(x.astype(np.int16)-y.astype(np.int16));changed=np.any(d!=0,axis=2)
+  return {'unmaskedChangedPixels':int(np.count_nonzero(changed&mask)),'unmaskedMaxChannelDelta':int(d[mask].max()),'unmaskedMeanAbsChannelDelta':float(d[mask].mean()),'allCanvasChangedPixels':int(np.count_nonzero(changed))}
+ r.update({'sameLoadedCanonical':True,'sameCameraAndDrawTelemetry':True,'canvasBounds':[x1,y1,x2,y2],'evaluatedPixels':n,'evaluatedFraction':frac,'A0_A1':diff(crops[0],crops[2]),'A0_B':diff(crops[0],crops[1]),'A1_B':diff(crops[2],crops[1])})
+ r['exactNonOverlayVisual']=all(r[k]['unmaskedChangedPixels']==0 for k in ('A0_A1','A0_B','A1_B'))
+ r['outcome']='EXACT_NON_OVERLAY_VISUAL_AND_B_STRICT_PASS' if r['exactNonOverlayVisual'] else 'VISUAL_HOLD'
+except Exception as e:r['errors'].append(str(e));r['outcome']='COMPARISON_HOLD'
+assert not a.output.exists(),'do not overwrite receipts'
+a.output.write_text(json.dumps(r,ensure_ascii=False,indent=2));print(json.dumps(r,ensure_ascii=False));raise SystemExit(0 if r['outcome']=='EXACT_NON_OVERLAY_VISUAL_AND_B_STRICT_PASS' else 1)
