@@ -1,0 +1,85 @@
+diff --git a/src/lib/fixtureLocatorReference.ts b/src/lib/fixtureLocatorReference.ts
+--- a/src/lib/fixtureLocatorReference.ts
++++ b/src/lib/fixtureLocatorReference.ts
+@@ -6,7 +6,8 @@
+ const finite=(b:Box)=>[b.x,b.y,b.width,b.height].every(Number.isFinite)&&b.width>=0&&b.height>=0;
+ const overlap=(a:Box,b:Box,pad=0)=>a.x<b.x+b.width+pad&&a.x+a.width+pad>b.x&&a.y<b.y+b.height+pad&&a.y+a.height+pad>b.y;
+ const inside=(a:Box,b:Box,pad=0)=>a.x>=b.x+pad&&a.y>=b.y+pad&&a.x+a.width<=b.x+b.width-pad&&a.y+a.height<=b.y+b.height-pad;
+-function hold():never{throw new Error('什器照合図: 安全な表示位置・選択設備を確認できません（通常図面は変更しません）');}
++function diagnosticEnabled():boolean{return typeof location!=='undefined'&&new URLSearchParams(location.search).getAll('diagnoseFixtureLocator').length===1&&new URLSearchParams(location.search).get('diagnoseFixtureLocator')==='1';}
++function hold(reason:string,detail?:unknown):never{const base='什器照合図: 安全な表示位置・選択設備を確認できません（通常図面は変更しません）';throw new Error(diagnosticEnabled()?base+' [locator-diagnostic:'+reason+'] '+JSON.stringify(detail??null):base);}
+ const esc=(s:string)=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&apos;');
+ 
+ /** Same-document ordinal only, not a stable key. Whole-building schedule uses doc.fixtures order. */
+@@ -55,11 +56,11 @@
+  * Measure generated artwork in an inert offscreen shadow tree; no viewport fit or geometry changes.
+  * A missing/ambiguous visible footprint, unsafe content, font measurement failure or collision is HOLD. */
+ export async function buildFixtureLocatorSvg(source:string,doc:FloorplanDocument,levelId:string,fixtureId:string):Promise<string>{
+-  const selection=fixtureLocatorSelection(doc,levelId,fixtureId);if(!selection)return hold();
++  const selection=fixtureLocatorSelection(doc,levelId,fixtureId);if(!selection)return hold('selection');
+   const {fixture:f,ordinal}=selection;
+   const parsed=new DOMParser().parseFromString(source,'image/svg+xml');
+   const src=parsed.documentElement;
+-  if(parsed.querySelector('parsererror')||src.namespaceURI!==NS||src.localName!=='svg'||src.getAttribute('viewBox')!=='0 0 1400 990'||src.getAttribute('width')!=='420mm'||src.getAttribute('height')!=='297mm'||src.getAttribute('data-project-id')!==doc.project.id||src.getAttribute('data-level-id')!==levelId||src.getAttribute('data-document-revision')!==doc.updatedAt||src.getAttribute('data-scale-mode')!=='jis'||!isSafeGeneratedSvg(src)||!source.endsWith('</svg>'))return hold();
++  if(parsed.querySelector('parsererror')||src.namespaceURI!==NS||src.localName!=='svg'||src.getAttribute('viewBox')!=='0 0 1400 990'||src.getAttribute('width')!=='420mm'||src.getAttribute('height')!=='297mm'||src.getAttribute('data-project-id')!==doc.project.id||src.getAttribute('data-level-id')!==levelId||src.getAttribute('data-document-revision')!==doc.updatedAt||src.getAttribute('data-scale-mode')!=='jis'||!isSafeGeneratedSvg(src)||!source.endsWith('</svg>'))return hold('source-contract');
+   const host=document.createElement('div');host.style.cssText='position:fixed;left:-20000px;top:0;width:1400px;height:990px;opacity:0;pointer-events:none;overflow:hidden';host.setAttribute('aria-hidden','true');host.inert=true;
+   const shadow=host.attachShadow({mode:'closed'});
+   const root=document.importNode(src,true) as unknown as SVGSVGElement;
+@@ -68,25 +69,33 @@
+   try{
+     await document.fonts.ready;
+     const frame=root.getBoundingClientRect();
+-    if(frame.width!==1400||frame.height!==990)return hold();
++    if(frame.width!==1400||frame.height!==990)return hold('frame',{width:frame.width,height:frame.height});
+     const leaves=Array.from(root.querySelectorAll<SVGGraphicsElement>(graphicSelector)).filter(e=>!e.closest('defs,clipPath,marker,pattern,mask'));
+     const targetMatches=leaves.filter(e=>e.localName==='polygon'&&e.getAttribute('data-fixture-id')===fixtureId);
+-    if(targetMatches.length!==1)return hold();
++    if(targetMatches.length!==1)return hold('target-count',{count:targetMatches.length});
+     const target=targetMatches[0]!;
+-    if(target.parentElement?.getAttribute('id')!=='fixtures'||target.getAttribute('data-fixture-placement')!=='floor'||!axisRect(target.getAttribute('points'))||target.hasAttribute('transform')||target.getAttribute('data-registered-width-mm')!==String(fixtureAuthoredMm(f.width))||target.getAttribute('data-registered-depth-mm')!==String(fixtureAuthoredMm(f.depth)))return hold();
+-    if(getComputedStyle(target).visibility!=='visible'||getComputedStyle(target).display==='none')return hold();
+-    const box=(el:SVGGraphicsElement):Box=>{const b=el.getBoundingClientRect();const r={x:b.x-frame.x,y:b.y-frame.y,width:b.width,height:b.height};if(!finite(r))return hold();return r;};
++    if(target.parentElement?.getAttribute('id')!=='fixtures'||target.getAttribute('data-fixture-placement')!=='floor'||!axisRect(target.getAttribute('points'))||target.hasAttribute('transform')||target.getAttribute('data-registered-width-mm')!==String(fixtureAuthoredMm(f.width))||target.getAttribute('data-registered-depth-mm')!==String(fixtureAuthoredMm(f.depth)))return hold('target-contract',{parent:target.parentElement?.getAttribute('id'),placement:target.getAttribute('data-fixture-placement'),points:target.getAttribute('points'),registeredWidth:target.getAttribute('data-registered-width-mm'),registeredDepth:target.getAttribute('data-registered-depth-mm')});
++    if(getComputedStyle(target).visibility!=='visible'||getComputedStyle(target).display==='none')return hold('target-visibility');
++    const box=(el:SVGGraphicsElement):Box=>{const b=el.getBoundingClientRect();const r={x:b.x-frame.x,y:b.y-frame.y,width:b.width,height:b.height};if(!finite(r))return hold('nonfinite-graphic-bounds',{tag:el.localName,role:el.getAttribute('data-role'),bounds:r});return r;};
+     const targetBox=box(target);
+     const scale=Number(src.getAttribute('data-scale-svg-units-per-meter'));
+-    if(!Number.isFinite(scale)||scale<=0||Math.abs(targetBox.width-f.width*scale)>.03||Math.abs(targetBox.height-f.depth*scale)>.03)return hold();
++    if(!Number.isFinite(scale)||scale<=0||Math.abs(targetBox.width-f.width*scale)>.03||Math.abs(targetBox.height-f.depth*scale)>.03)return hold('target-scale',{target:targetBox,scale,expectedWidth:f.width*scale,expectedHeight:f.depth*scale});
+     const targetIndex=leaves.indexOf(target);
+     const others=leaves.filter(e=>e!==target&&e.localName==='polygon'&&e.hasAttribute('data-fixture-id')).map(box);
+     const later=leaves.slice(targetIndex+1).map(box);
+     const background=leaves.find(e=>e.localName==='rect'&&e.parentNode===root&&e.getAttribute('width')==='1400'&&e.getAttribute('height')==='990');
+-    if(!background)return hold();
++    if(!background)return hold('missing-page-background');
+     const blockers=leaves.filter(e=>e!==background).map(box);
+     const layout=fixtureLocatorLayout(targetBox,others,later,blockers);
+-    if(!layout)return hold();
++    if(!layout){
++      if(!diagnosticEnabled())return hold('layout');
++      const tag={x:targetBox.x+targetBox.width/2-14,y:targetBox.y+targetBox.height/2-7.5,width:28,height:15};
++      const noteCandidates=[{x:70,y:5,width:530,height:52},{x:70,y:59,width:530,height:52}];
++      const describe=(el:SVGGraphicsElement,b:Box)=>({tag:el.localName,role:el.getAttribute('data-role'),fixtureId:el.getAttribute('data-fixture-id'),box:b,strokeWidth:el.getAttribute('stroke-width')});
++      const laterHits=leaves.slice(targetIndex+1).map((el,i)=>describe(el,later[i]!)).filter(v=>overlap(tag,v.box,3));
++      const noteEls=leaves.filter(e=>e!==background);
++      return hold('layout',{target:targetBox,tag,insideTargetMargin1_5:inside(tag,targetBox,1.5),otherFixtureHits:others.filter(b=>overlap(tag,b,3)).slice(0,8),laterHitCount:laterHits.length,laterHits:laterHits.slice(0,8),notes:noteCandidates.map(note=>({box:note,blockerCount:blockers.filter(b=>overlap(note,b,3)).length,blockers:noteEls.map((el,i)=>describe(el,blockers[i]!)).filter(v=>overlap(note,v.box,3)).slice(0,8)})),glyph:'not-reached-before-layout-pass'});
++    }
+     const {tag,note}=layout;
+     const phase=f.phase==='existing'?'既存':f.phase==='demolish'?'撤去':'新設';
+     const mm=(value:number|undefined)=>value===undefined?'未設定':String(fixtureAuthoredMm(value));
+@@ -95,13 +104,13 @@
+       'ID: '+f.id,
+       '登録型番: '+(f.model||'未設定')+' / X'+mm(f.x)+' Y'+mm(f.y)+' / W'+mm(f.width)+' D'+mm(f.depth)+' H'+mm(f.height)+' mm',
+     ];
+-    if(lines.some(s=>s.length>160)||ordinal>9999)return hold();
++    if(lines.some(s=>s.length>160)||ordinal>9999)return hold('text-length',{lengths:lines.map(s=>s.length),ordinal});
+     const group=document.createElementNS(NS,'g');group.setAttribute('data-role','fixture-locator-reference');group.setAttribute('data-fixture-id',fixtureId);group.setAttribute('data-schedule-ordinal',String(ordinal));group.setAttribute('data-source-revision',doc.updatedAt);group.setAttribute('data-source-level-id',levelId);
+     group.innerHTML='<rect data-role="fixture-locator-tag" x="'+tag.x+'" y="'+tag.y+'" width="'+tag.width+'" height="'+tag.height+'" rx="2" fill="#fff" stroke="#1d433d" stroke-width="1"/><text data-role="fixture-locator-number" x="'+(tag.x+tag.width/2)+'" y="'+(tag.y+11)+'" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d433d">'+ordinal+'</text><rect data-role="fixture-locator-note" x="'+note.x+'" y="'+note.y+'" width="'+note.width+'" height="'+note.height+'" rx="3" fill="#fffef9" stroke="#1d433d" stroke-width="1"/>'+lines.map((s,i)=>'<text x="'+(note.x+6)+'" y="'+(note.y+14+i*15)+'" font-size="11" fill="#1d433d"'+(i===0?' font-weight="bold"':'')+'>'+esc(s)+'</text>').join('');
+     root.append(group);
+     // Exact rendered glyph bounds after actual font/layout resolution. A too-long name/ID is rejected, not truncated.
+     for(const el of Array.from(group.querySelectorAll<SVGGraphicsElement>('text'))){
+-      const b=box(el);if(!inside(b,el.getAttribute('data-role')==='fixture-locator-number'?tag:note,1))return hold();
++      const b=box(el);if(!inside(b,el.getAttribute('data-role')==='fixture-locator-number'?tag:note,1))return hold('glyph-bounds',{role:el.getAttribute('data-role'),box:b,container:el.getAttribute('data-role')==='fixture-locator-number'?tag:note});
+     }
+     const overlay=new XMLSerializer().serializeToString(group);
+     // The old SVG bytes, including original drawing profile and revision, remain the embedded base.
