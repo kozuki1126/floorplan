@@ -380,6 +380,7 @@ export type FixtureShapeKey =
   | 'stand-seven-rail-open-bay-reference'
   | 'induction-floor-single-plate-tall-backguard-static-reference'
   | 'freezer-single-glass-door-six-shelf-closed-reference'
+  | 'ticket-vender-64keys-closed-static-reference'
   | 'rollbox-cage-deployed-closed-bar-reference'
   | 'noodle-boiler-auto-lift-closed-shutter-reference'
   | 'proofer-ten-rail-closed-reference'

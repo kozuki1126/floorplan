@@ -2,7 +2,7 @@ import type { Fixture, FixtureKind, FixturePlacementMode, FixtureShapeKey } from
 import { uid } from '../types';
 import { FIXTURE_KINDS } from './fixtures';
 
-export type AssetCategory = 'pos' | 'kitchen' | 'refrigeration' | 'hvac' | 'display' | 'furniture' | 'sanitary' | 'lighting';
+export type AssetCategory = 'pos' | 'ticketing' | 'kitchen' | 'refrigeration' | 'hvac' | 'display' | 'furniture' | 'sanitary' | 'lighting';
 
 export interface FixtureAssetPreset {
   id: string;
@@ -17,11 +17,12 @@ export interface FixtureAssetPreset {
   color: string;
   sourceUrl: string;
   /** Manufacturer dimensions are separate from the modeled planning reference. */
-  dimensionReference?: {manufacturerBodyMm: [number,number,number]; manufacturerTotalHeightMm:number; modeledEnvelopeMm:[number,number,number]; depthProjectionEstimateMm:number; scope:'estimated-front-projection-reference'} | {manufacturerBodyMm:[number,number,number];manufacturerTotalHeightMm:number;modeledEnvelopeMm:[number,number,number];retailerAlternateMm:[number,number,number];scope:'manufacturer-drawn-static-outer-reference'};
+  dimensionReference?: {manufacturerBodyMm: [number,number,number]; manufacturerTotalHeightMm:number; modeledEnvelopeMm:[number,number,number]; depthProjectionEstimateMm:number; scope:'estimated-front-projection-reference'} | {manufacturerBodyMm:[number,number,number];manufacturerTotalHeightMm:number;modeledEnvelopeMm:[number,number,number];retailerAlternateMm:[number,number,number];scope:'manufacturer-drawn-static-outer-reference'} | {manufacturerBodyMm:[number,number,number];manufacturerTotalHeightMm:number;modeledEnvelopeMm:[number,number,number];frontOnlyReferenceEnvelopeMm:[number,number,number];frontProjectionReferenceMm:number;rearProjectionEstimateMm:number;scope:'estimated-front-rear-projection-reference'};
   sourceNote: string;
 }
 
 export const ASSET_CATEGORY_LABELS: Record<AssetCategory, string> = {
+  ticketing: '券売機・発券機',
   pos: 'レジ・POS',
   kitchen: '厨房機器',
   refrigeration: '冷設・ショーケース',
@@ -32,7 +33,7 @@ export const ASSET_CATEGORY_LABELS: Record<AssetCategory, string> = {
   sanitary: '衛生器具',
 };
 
-export const ASSET_CATEGORY_ORDER: AssetCategory[] = ['pos', 'kitchen', 'refrigeration', 'hvac', 'lighting', 'display', 'furniture', 'sanitary'];
+export const ASSET_CATEGORY_ORDER: AssetCategory[] = ['pos', 'ticketing', 'kitchen', 'refrigeration', 'hvac', 'lighting', 'display', 'furniture', 'sanitary'];
 
 export const FIXTURE_ASSET_PRESETS: FixtureAssetPreset[] = [
   {
@@ -986,6 +987,15 @@ export const FIXTURE_ASSET_PRESETS: FixtureAssetPreset[] = [
     sourceNote: '公式2025.03.28 公称600(正面602)×650×1500mm、閉参考602×743.5×1500（胴D600・後2タブ50・前取手93.5）。開110°D1262・横227、調整H1510は別資料値のみ。庫内500×525×1029、6棚490×400・ピッチ155/155/130/130/130、棚高FL450/605/760/890/1020/1150は推定固定参考。三重玻璃は資料値、実モデル単一透過面。光学・冷却・照明・扉/調整動作・電気・排水・荷重・支持・固定・施工未認証。コード/ホースなし。旧family写真は参考のみ。',
   },
   {
+    id: 'glory-vtb20-closed-ticket-reference-d360-estimated', category: 'ticketing',
+    label: 'VT-B20 券売機（閉・空・OFF・固定64口座・D360推定参考）',
+    manufacturer: 'グローリー株式会社', model: 'VT-B20', kind: 'custom',
+    widthMm: 600, depthMm: 360, heightMm: 1600, color: '#cfd1d2',
+    sourceUrl: 'https://www.glory.co.jp/files/topics/59_ext_24_0.pdf',
+    dimensionReference:{manufacturerBodyMm:[600,300,1600],manufacturerTotalHeightMm:1600,modeledEnvelopeMm:[600,360,1600],frontOnlyReferenceEnvelopeMm:[600,350,1600],frontProjectionReferenceMm:50,rearProjectionEstimateMm:10,scope:'estimated-front-rear-projection-reference'},
+    sourceNote: '公式VT-B20 Ver.2（2025.03）公称600×300×1600（突起除）、前(50)を含むD350資料参考、後小突起10推定で閉静止登録外形600×360×1600（メーカー最大値ではない）。固定64口座、消灯・閉空、別売安定脚/決済端末なし。図示開扉110°・前最大569・側最大250は別資料のみ。支持先対象外、移動/扉作動/決済/電気/安定/施工/運用未認証。メーカー価格未確認。種別概算は製品価格でない。',
+  },
+  {
     id: 'makitech-mpr3-c-cage-8576561700-reference', category: 'furniture',
     label: 'MPR-3 C型 搬入カゴ台車（展開空・閉黄バー・図面外形）',
     manufacturer: '株式会社マキテック', model: 'MPR-3', kind: 'custom',
@@ -1849,6 +1859,7 @@ const ASSET_RENDER_PROFILES: Record<string, AssetRenderProfile> = {
   'maruzen-mbk4-stand770645850': { shapeKey: 'stand-seven-rail-open-bay-reference', placementMode: 'floor' },
   'maruzen-mihl10-back1325-reference': { shapeKey: 'induction-floor-single-plate-tall-backguard-static-reference', placementMode: 'floor' },
   'galilei-mrs060fwsr2-15-closed-rear7435-reference': { shapeKey: 'freezer-single-glass-door-six-shelf-closed-reference', placementMode: 'floor' },
+  'glory-vtb20-closed-ticket-reference-d360-estimated': { shapeKey: 'ticket-vender-64keys-closed-static-reference', placementMode: 'floor' },
   'makitech-mpr3-c-cage-8576561700-reference': { shapeKey: 'rollbox-cage-deployed-closed-bar-reference', placementMode: 'floor' },
   'maruzen-mrycl06-fixed-lift1190': { shapeKey: 'noodle-boiler-auto-lift-closed-shutter-reference', placementMode: 'floor' },
   'maruzen-mgf18k-bg-chimney1015': { shapeKey: 'gas-fryer-open-empty-closed-controls-reference', placementMode: 'floor' },
