@@ -1,0 +1,34 @@
+{
+  "status": "STATIC / no test or browser yet",
+  "base": "/workspace/scratch/ccdb7c42ce26/v3-tenant-frontage-uuid-a3-current",
+  "adopted": "1dedce6",
+  "patch": {
+    "path": "src/components/ThreePreview.tsx",
+    "pre": "dc615382c2f034d113377c11e83e4c2b0e353337",
+    "replacements": [
+      {
+        "old": "import {TenantNativeConceptReadout,TenantNativeConceptLegend} from './TenantNativeConceptReadout';",
+        "new": "import {TenantNativeConceptReadout,TenantNativeConceptLegend} from './TenantNativeConceptReadout';\nimport { ThreeFastBuiltinBudgetStatus } from './ThreeFastBuiltinBudgetStatus';"
+      },
+      {
+        "old": "        {fastBuiltinReady && !!fastPlan?.budgetSkippedFixtureIds.length && (\n          <span className=\"model-asset-badge\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" data-fast-builtin-budget-notice=\"true\" title=\"軽量表示の合計資源予算を超えたため、モデルの代わりに登録寸法のプロキシを表示しています\">\n            軽量表示予算により{fastPlan.budgetSkippedFixtureIds.length}件を実寸プロキシ表示\n          </span>\n        )}",
+        "new": "        {fastBuiltinReady && !!fastPlan?.budgetSkippedFixtureIds.length && (\n          <ThreeFastBuiltinBudgetStatus skipped={fastPlan.budgetSkippedFixtureIds.length}/>\n        )}"
+      }
+    ],
+    "post": "a5b54216a08264f42e20f7e6431cffa70283f6d1"
+  },
+  "newPaths": [
+    {
+      "path": "src/components/ThreeFastBuiltinBudgetStatus.tsx",
+      "pre": "ABSENT",
+      "post": "05d344b9e6dc0b7b4457e689bceea8d7c1bafc0a"
+    },
+    {
+      "path": "src/components/ThreeFastBuiltinBudgetStatus.test.tsx",
+      "pre": "ABSENT",
+      "post": "c81f3ae790fa716d6d8c1b1d0f5fe490fa6b2e43"
+    }
+  ],
+  "target": "vitest run src/components/ThreeFastBuiltinBudgetStatus.test.tsx src/components/ThreePreview.test.ts --maxWorkers=1; app tsc",
+  "guard": "Do not merge cold-shadow/native direct trace or other candidate source. Source inventory original except 1 existing/2 new. Recompute post only after exact unique old hunk if later adopted source changes, preserve all non-target hunks. Existing role/title/status data attr and caller condition/count exact. No renderer/control/state/event updates."
+}
