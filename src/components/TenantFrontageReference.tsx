@@ -1,3 +1,4 @@
+import {TenantFrontageElevationDownload} from './TenantFrontageElevationDownload';
 import {TenantFrontageConceptPreview} from './TenantFrontageConceptPreview';
 import {useEffect,useMemo,useRef,useState} from 'react';
 import type {Level,TenantContextV1,TenantEvidenceV1} from '../types';
@@ -80,5 +81,6 @@ export function TenantFrontageReference({context,levels,activeLevelId,selectedEd
  return <section className="tenant-frontage-reference" data-role="tenant-frontage-reference" aria-label="テナント正面展開（参考）">
   <h3>テナント正面展開（参考）</h3>
   {master?<><p>辺 {master.frame.edgeId} ／ 全幅 {mm(master.frame.lengthMmExact)} mm ／ {master.status==='needs-review'?'要確認':'参考案'}</p><button type="button" onClick={()=>setOpen(true)}>正面展開の参考図を開く</button><TenantFrontageConceptPreview context={context} levels={levels} activeLevelId={activeLevelId} selectedEdgeId={master.frame.edgeId} layouts={layouts}/>{onOpenThreeConcept&&<button type="button" onClick={onOpenThreeConcept}>既存3Dで選択辺を概念検証（試験）</button>}{open&&<FrontageDialog master={master} onClose={()=>setOpen(false)}/>}</>:<p role="status">{reason}（図示なし）</p>}
+  <TenantFrontageElevationDownload context={context} levels={levels} activeLevelId={activeLevelId} selectedEdgeId={selectedEdgeId} layouts={layouts}/>
  </section>;
 }

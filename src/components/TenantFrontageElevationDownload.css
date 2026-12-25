@@ -1,0 +1,13 @@
+.tenant-frontage-svg-download {
+ min-width:0; padding:10px; margin-top:10px; border:1px solid var(--border);
+ border-radius:6px; background:var(--bg-panel-2); color:var(--text);
+}
+.tenant-frontage-svg-download h4 { margin:0 0 6px; font-size:13px; }
+.tenant-frontage-svg-download .tenant-frontage-svg-warning {
+ color:var(--warn); overflow-wrap:anywhere; font-weight:600; line-height:1.4;
+}
+.tenant-frontage-svg-download button { width:100%; min-height:44px; overflow-wrap:anywhere; }
+.tenant-frontage-svg-download button:disabled {
+ opacity:.65; cursor:not-allowed; background:var(--bg-panel); border-color:var(--border);
+}
+.tenant-frontage-svg-download [role=status] { color:var(--text-dim); }
