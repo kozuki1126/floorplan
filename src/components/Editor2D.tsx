@@ -6,6 +6,7 @@ import { planFixtureOverlapCandidates, type FixtureOverlapRelation } from '../li
 import { lateralShowcasePlanMarks } from '../lib/lateralShowcasePlanSymbol';
 import { tre3sPlanMarks } from '../lib/tre3sPlanSymbol';
 import { bw126PlanMarks } from '../lib/bw126PlanSymbol';
+import { checkoutProoferDrawingReference,checkoutProoferPlanMarks } from '../lib/checkoutProoferDrawingReference';
 import { bwWidthDrawingReference,bwWidthPlanMarks } from '../lib/bwWidthVariantDrawingReference';
 import { strictRefrigerationDrawingReference,refrigerationPlanMarks } from '../lib/strictRefrigerationDrawingReference';
 import { ft90PlanMarks } from '../lib/ft90PlanSymbol';
@@ -2650,7 +2651,7 @@ export function Editor2D({
                   strokeWidth={1.4 / scale}
                   pointerEvents="none"
                 />
-                <FixturePlanSymbol fixture={fixture} fixtures={fixtures} refrigeration={strictRefrigerationDrawingReference(fixture,fixtureTypes,levelIds,assets)} bwWidth={bwWidthDrawingReference(fixture,fixtureTypes,levelIds,assets)} scale={scale} bkwHostValid={levels.some(level=>level.id===fixture.levelId&&hasValidBkw62kWallReference(fixture,walls,level.height,ceilings,openings))} />
+                <FixturePlanSymbol fixture={fixture} fixtures={fixtures} refrigeration={strictRefrigerationDrawingReference(fixture,fixtureTypes,levelIds,assets)} bwWidth={bwWidthDrawingReference(fixture,fixtureTypes,levelIds,assets)} checkoutProofer={checkoutProoferDrawingReference(fixture,fixtureTypes,levelIds,assets)} scale={scale} bkwHostValid={levels.some(level=>level.id===fixture.levelId&&hasValidBkw62kWallReference(fixture,walls,level.height,ceilings,openings))} />
               </g>
             );
           })}
@@ -4155,7 +4156,7 @@ export function Editor2D({
   );
 }
 
-function FixturePlanSymbol({ fixture, fixtures, scale, bkwHostValid,refrigeration,bwWidth }: { fixture: Fixture; fixtures: Fixture[]; scale: number; bkwHostValid:boolean; refrigeration:ReturnType<typeof strictRefrigerationDrawingReference>; bwWidth:ReturnType<typeof bwWidthDrawingReference> }) {
+function FixturePlanSymbol({ fixture, fixtures, scale, bkwHostValid,refrigeration,bwWidth,checkoutProofer }: { fixture: Fixture; fixtures: Fixture[]; scale: number; bkwHostValid:boolean; refrigeration:ReturnType<typeof strictRefrigerationDrawingReference>; bwWidth:ReturnType<typeof bwWidthDrawingReference>; checkoutProofer:ReturnType<typeof checkoutProoferDrawingReference> }) {
   if (Math.min(fixture.width, fixture.depth) * scale < 12) return null;
   const { x, y, width, depth } = fixture;
   const cx = x + width / 2;
@@ -4165,6 +4166,16 @@ function FixturePlanSymbol({ fixture, fixtures, scale, bkwHostValid,refrigeratio
   const shared = { fill: 'none', stroke: '#26312d', strokeWidth } as const;
   const markerRadius = Math.max(1.5 / scale, Math.min(width, depth) * 0.08);
   const symbol = fixture.shapeKey ?? fixture.kind;
+  if(checkoutProofer){
+    if(!checkoutProofer.valid||bwWidth||refrigeration)return null;
+    const p=checkoutProoferPlanMarks(cx,cy,width,depth,checkoutProofer.details);
+    return <g pointerEvents="none" aria-hidden="true" opacity={0.78} {...shared}>
+      {p.staffEdge?<line data-role="fixture-checkout-flat-staff-edge-reference" data-reference-kind="open-storage-facing-reference" strokeDasharray={`${2/scale} ${1/scale}`} {...p.staffEdge}/>:<>
+       <rect data-role="fixture-mbkh-body-reference" data-reference-kind="nominal-body" {...p.body!}/>
+       <rect data-role="fixture-mbkh-front-strip-reference" data-reference-kind="not-support-plane" strokeDasharray={`${2/scale} ${1/scale}`} {...p.frontStrip!}/>
+      </>}
+    </g>;
+  }
   if(bwWidth){
     if(!bwWidth.valid||refrigeration)return null;
     const {backguard,flatDeck}=bwWidthPlanMarks(cx,cy,width,depth);

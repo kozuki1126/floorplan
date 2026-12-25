@@ -10739,3 +10739,46 @@ describe('P0 RT150 MNCJ exact native offline',()=>{
   }
  });
 });
+
+describe('P0 checkout flat and MBKH4E strict native offline',()=>{
+ const specs=[{id:'storeexpress-61-838-6-1-black-flat-open-h910-reference',name:'61-838-6-1',maker:'ストア・エキスプレス',kind:'counter',shape:'checkout-flat-open-storage-reference',width:1.2,depth:.6,height:.91,triangles:392,draws:5,glass:0,old:'storeexpress-61-809-53-2-white'},
+ {id:'maruzen-mbkh4e-handle680-closed',name:'MBKH-4E',maker:'マルゼン',kind:'custom',shape:'proofer-ten-rail-closed-reference',width:.77,depth:.68,height:1,triangles:476,draws:6,glass:1,old:'maruzen-bds156'}] as const;
+ const project=createDefaultProject('retail'),levels:Level[]=[{id:'active',name:'Upper',elevation:4,height:3.2,locked:false}],context={walls:[],levels,ceilings:[],defaultStoreyHeight:3.2};
+ for(const spec of specs)it(spec.name+' exact model, rejects wrong nominal/host/cross SKU, keeps exact transparent draw count',async()=>{
+  const {id,name,maker,kind,shape,width,depth,height}=spec,revision='0.1.2';
+  const near=builtinAssetForPreset(id,'near',revision)!;
+  const f:Fixture={...createFixture(kind,2,2,'active'),id:'p0',name,x:2,y:2,width,depth,height,rotation:37.125,placementMode:'floor',assetPresetId:id,shapeKey:shape,manufacturer:maker,model:name,fixtureTypeId:'p0-type'};
+  const type:FixtureTypeDefinition={id:f.fixtureTypeId!,name,width,depth,height,assetModelId:near.id,frontClearance:0,sideClearance:0,utilities:[]};
+  expect(fastBuiltinFixtureImportRequests([f],[type],[near],'active',context)[0]?.asset?.storageKey).toBe(builtinAssetForPreset(id,'far',revision)!.storageKey);
+  for(const otherId of [spec.old,...specs.filter(s=>s.id!==id).map(s=>s.id)]){
+    const other=builtinAssetForPreset(otherId,'near')!;
+    expect(fastBuiltinFixtureImportRequests([f],[{...type,assetModelId:other.id}],[other],'active',context)).toHaveLength(0);
+  }
+  // Shape-only spoof retaining a valid old SKU/old asset link must be refused before staging.
+  const legacy=builtinAssetForPreset(spec.old,'near')!;
+  const spoof:Fixture={...f,assetPresetId:spec.old,model:spec.glass?'BDS-156':'61-809-53-2',width:spec.glass?1.5:.9,depth:spec.glass ? .6 : .45,height:spec.glass?1.8:.92};
+  expect(fastBuiltinFixtureImportRequests([spoof],[{...type,assetModelId:legacy.id,width:spoof.width,depth:spoof.depth,height:spoof.height!}],[legacy],'active',context)).toHaveLength(0);
+  const bad:Partial<Fixture>[]=[{width:width+.0001},{height:height+.0001},{depth:depth+.0001},spec.glass?{depth:.645}:{height:.9},{assetPresetId:spec.old},{shapeKey:'rectangular' as Fixture['shapeKey']},{kind:'chair'},{manufacturer:'wrong'},{model:'wrong'},{supportFixtureId:'other'},{hostWallId:'x'},{wallMountBaseElevation:0},{phase:'demolish'},{placementMode:'wall'},{levelId:'unknown'}];
+  for(const patch of bad)expect(fastBuiltinFixtureImportRequests([{...f,...patch}],[type],[near],'active',context)).toHaveLength(0);
+  for(const lod of ['near','far'] as const){
+   const asset=builtinAssetForPreset(id,lod,revision)!,buf=await(await getBuiltinAssetBlob(asset.storageKey))!.arrayBuffer(),source=await parseImportedGltfBuffer(buf);
+   expect((await authenticateVerifiedNativeAsset(buf))?.presetId).toBe(id);
+   for(const patch of bad)expect(()=>createImportedFixtureRoot(source,{...f,...patch},type,asset,project,levels,[{...f,...patch}],[])).toThrow('CheckoutFlat/MBKH4E');
+   const model=createImportedFixtureRoot(source,f,type,asset,project,levels,[f],[]);
+   expect(model.userData).toMatchObject({importedAssetUniformScaleMicrounits:1000000,importedAssetFittedSizeMm:{width:width*1000,depth:depth*1000,height:height*1000},importedAssetSupportSurfaceStatus:'excluded-reference-only',importedAssetSupportLoadStatus:'unverified'});
+   if(spec.glass)expect(model.userData).toMatchObject({importedAssetReferenceBodyDepthMm:645,importedAssetReferenceHandleProjectionMm:35,importedAssetReferenceRailPairCount:10,importedAssetReferenceCombinationStatus:'source-reference-only-no-support-or-installation-admission'});
+   else expect(model.userData).toMatchObject({importedAssetReferenceNominalBodyEnvelopeMm:{width:1200,depth:600,height:900},importedAssetReferenceDrawingEnvelopeMm:{width:1200,depth:600,height:910},importedAssetReferenceHeightDifferenceMm:10,importedAssetReferenceHeightDifferenceCauseStatus:'unverified'});
+   const meshes:THREE.Mesh[]=[];model.traverse(o=>{if(o instanceof THREE.Mesh)meshes.push(o);});expect(meshes).toHaveLength(5);
+   const panes=meshes.filter(m=>(m.material as THREE.MeshStandardMaterial).transparent);expect(panes).toHaveLength(spec.glass);
+   for(const pane of panes){const mat=pane.material as THREE.MeshStandardMaterial;expect(mat.opacity).toBeCloseTo(.14,6);expect(mat.side).toBe(THREE.DoubleSide);expect(mat.depthWrite).toBe(false);expect(mat.forceSinglePass).toBe(false);}
+   if(lod==='far'){
+    const m=meshes[0].material as THREE.MeshStandardMaterial;m.emissive.setRGB(.1,.1,.1);expect(()=>prepareFastBuiltinPreview(model)).toThrow('CheckoutFlat/MBKH4E exact material');m.emissive.setRGB(0,0,0);
+    if(spec.glass){const mat=panes[0].material as THREE.MeshStandardMaterial;mat.opacity=.20;expect(()=>prepareFastBuiltinPreview(model)).toThrow('CheckoutFlat/MBKH4E exact material');mat.opacity=.14;}
+    prepareFastBuiltinPreview(model);expect(model.userData).toMatchObject({fastBuiltinDraws:spec.draws,fastBuiltinRenderTriangles:spec.triangles,fastBuiltinTransparentMeshes:spec.glass});
+    expect(meshes.filter(m=>!panes.includes(m)).every(m=>m.material instanceof THREE.MeshLambertMaterial&&(m.material as THREE.MeshLambertMaterial).emissive.getHex()===0)).toBe(true);
+    for(const pane of panes){const mat=pane.material as THREE.MeshStandardMaterial;expect(mat.opacity).toBeCloseTo(.14,6);expect(mat.depthWrite).toBe(false);expect(mat.forceSinglePass).toBe(false);}
+   }
+   disposeTree(model);disposeTree(source);
+  }
+ });
+});

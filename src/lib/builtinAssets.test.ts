@@ -955,3 +955,17 @@ describe('P0 RT150 MNCJ immutable catalogue',()=>{
   expect(meshes).toHaveLength(draws);expect(meshes.reduce((sum,m)=>sum+(m.geometry.index?.count??m.geometry.getAttribute('position').count)/3,0)).toBe(triangles);
  });
 });
+
+describe('P0 checkout flat and MBKH4E immutable catalogue',()=>{
+ it.each([['storeexpress-61-838-6-1-black-flat-open-h910-reference','near',1200,600,910,956],['storeexpress-61-838-6-1-black-flat-open-h910-reference','far',1200,600,910,392],['maruzen-mbkh4e-handle680-closed','near',770,680,1000,1550],['maruzen-mbkh4e-handle680-closed','far',770,680,1000,462]] as const)('%s %s exact envelope, raw 5 batches',async(id,lod,w,d,h,triangles)=>{
+  const asset=builtinAssetForPreset(id,lod)!;const buf=await(await getBuiltinAssetBlob(asset.storageKey))!.arrayBuffer();
+  const manifest=builtinManifestForPreset(id,lod)!;
+  expect(await authenticateVerifiedNativeAsset(buf)).toEqual(manifest);
+  expect(manifest.dimensionScope).toBe(id.startsWith('storeexpress')?'manufacturer-reference-h910-catalog-h900-setting-unverified':'derived-closed-body-with-handle-open-installation-clearance-unverified');
+  const model=await new GLTFLoader().parseAsync(buf,'');model.scene.updateMatrixWorld(true);
+  const b=new Box3().setFromObject(model.scene,true),size=b.getSize(new Vector3()).multiplyScalar(1000);
+  expect(size.x).toBeCloseTo(w,2);expect(size.y).toBeCloseTo(h,2);expect(size.z).toBeCloseTo(d,2);expect(b.min.y).toBeCloseTo(0,6);
+  const meshes:Mesh[]=[];model.scene.traverse(o=>{if(o instanceof Mesh)meshes.push(o);});
+  expect(meshes).toHaveLength(5);expect(meshes.reduce((sum,m)=>sum+(m.geometry.index?.count??m.geometry.getAttribute('position').count)/3,0)).toBe(triangles);
+ });
+});

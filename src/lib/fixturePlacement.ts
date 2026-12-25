@@ -510,6 +510,43 @@ export function tre3s120BgNominal(fixture:Fixture):boolean {
   &&[fixture.x,fixture.y,fixture.rotation,fixture.width,fixture.depth,fixture.height].every(Number.isFinite)
   &&Math.abs(fixture.width-1.2)<=1e-9&&Math.abs(fixture.depth-.6)<=1e-9&&Math.abs((fixture.height??0)-1)<=1e-9;
 }
+export const CHECKOUT_FLAT_PRESET_ID='storeexpress-61-838-6-1-black-flat-open-h910-reference';
+export const MBKH4E_PRESET_ID='maruzen-mbkh4e-handle680-closed';
+/** Fixed floor-only authored reference; H910 vs manufacturer's H900 product
+ * listing is an unresolved reference difference, not a certified adjustment. */
+export function isCheckoutFlatReference(f:Fixture):boolean {
+ return f.assetPresetId===CHECKOUT_FLAT_PRESET_ID||f.shapeKey==='checkout-flat-open-storage-reference';
+}
+/** MBKH4E closed case includes 35mm handle. MBCO stacking/support is not admitted. */
+export function isMbkh4eReference(f:Fixture):boolean {
+ return f.assetPresetId===MBKH4E_PRESET_ID||f.shapeKey==='proofer-ten-rail-closed-reference';
+}
+export function isStrictCheckoutProoferReference(f:Fixture):boolean {
+ return isCheckoutFlatReference(f)||isMbkh4eReference(f);
+}
+function explicitCheckoutProoferFloor(f:Fixture):boolean {
+ return f.placementMode==='floor'&&f.phase!=='demolish'
+  &&f.supportFixtureId===undefined&&f.hostWallId===undefined
+  &&f.hostWallSide===undefined&&f.wallMountBaseElevation===undefined;
+}
+function strictCheckoutProoferGeometry(f:Fixture,width:number,depth:number,height:number):boolean {
+ return explicitCheckoutProoferFloor(f)&&f.adjustment===undefined&&typeof f.levelId==='string'&&f.levelId.length>0
+  &&[f.x,f.y,f.rotation,f.width,f.depth,f.height].every(Number.isFinite)
+  &&Math.abs(f.width-width)<=1e-9&&Math.abs(f.depth-depth)<=1e-9&&Math.abs((f.height??0)-height)<=1e-9;
+}
+export function checkoutFlatNominal(f:Fixture):boolean {
+ return f.assetPresetId===CHECKOUT_FLAT_PRESET_ID&&f.shapeKey==='checkout-flat-open-storage-reference'
+  &&f.kind==='counter'&&f.manufacturer==='ストア・エキスプレス'&&f.model==='61-838-6-1'
+  &&strictCheckoutProoferGeometry(f,1.2,.6,.91);
+}
+export function mbkh4eNominal(f:Fixture):boolean {
+ return f.assetPresetId===MBKH4E_PRESET_ID&&f.shapeKey==='proofer-ten-rail-closed-reference'
+  &&f.kind==='custom'&&f.manufacturer==='マルゼン'&&f.model==='MBKH-4E'
+  &&strictCheckoutProoferGeometry(f,.77,.68,1);
+}
+export function strictCheckoutProoferNominal(f:Fixture):boolean {
+ return checkoutFlatNominal(f)||mbkh4eNominal(f);
+}
 export const BW126_BG_PRESET_ID='maruzen-bw126-bg950';
 /** Standard worktop800 plus fixed BG150, model deck not an app support plane. */
 export function isBw126BgReference(fixture:Fixture):boolean {return fixture.assetPresetId===BW126_BG_PRESET_ID||fixture.shapeKey==='worktable-backguard-shelf-open';}
@@ -813,6 +850,7 @@ export function isColdWorktableFixture(fixture:Fixture):boolean {
  * body/deck D600 excludes 26mm front handle protrusion. Exact ID/dimensions only. */
 export type FixtureSupportPlane={x:number;y:number;width:number;depth:number;rotation:number;height:number;strict:boolean};
 export function fixtureSupportPlane(fixture:Fixture):FixtureSupportPlane|null {
+  if(isStrictCheckoutProoferReference(fixture))return null;
   if(isBwWidthVariantReference(fixture))return null;
   if(isStrictRefrigerationReference(fixture))return null;
   if(isVisualOnlyRiceCart(fixture)||isVisualOnlyHandwashStand(fixture)||isVisualOnlyWastebin(fixture)||isVisualOnlyTeaDispenser(fixture)||isVisualOnlyKnifeCabinet(fixture)||isVisualOnlyDishDispenser(fixture)||isVisualOnlyXCart(fixture)||isVisualOnlyUmbrellaStand(fixture)||isVisualOnlyGuidePole(fixture)||isVisualOnlySign(fixture)||isVisualOnlyBakeryCart(fixture)||isVisualOnlySupportChair(fixture)||isVisualOnlyThreeSeatBench(fixture)||isVisualOnlyShoppingCart(fixture)||isVisualOnlyFoldedBasket(fixture)||isVisualOnlyGarmentRack(fixture)||isVisualOnlyFittingRoom(fixture)||isVisualOnlyShoeMirrorStool(fixture)||isVisualOnlyDigitalAFrame(fixture)||isVisualOnlyDoubleBowlSink(fixture)||isVisualOnlyElectricGriddle(fixture)||isVisualOnlyLateralShowcase(fixture)||isVisualOnlyNocriaX(fixture)||isVisualOnlyWebSpeezaS(fixture)||isVisualOnlyMshcRamp(fixture)||isVisualOnlyXfxLight(fixture)||isByfpVisibleReference(fixture)||isVisualOnlyQt300(fixture)||isVisualOnlyQt30h(fixture)||isVisualOnlySsu1(fixture)||isSsc05msdReference(fixture)||isCimbaliM26Reference(fixture)||isMod2Reference(fixture)||isMih02cReference(fixture)||isSarOpenGlassReference(fixture)||isMgtxNominalReference(fixture)||isBillyAnchoringReference(fixture)||isMehxClosedReference(fixture)||isBsm126rBgReference(fixture)||isFrbc121ebClosedReference(fixture)||isFosSingleReference(fixture)||isZapA25706Reference(fixture)||isKzDoubleReference(fixture)||isAgvG390xReference(fixture)||isKallaxUprightReference(fixture)||isBasketStandReference(fixture)||isCl513ClosedReference(fixture)||isBkw62kOpenReference(fixture)||isGk2509s3Reference(fixture)||isJtsb116lhReference(fixture)||isYh650Reference(fixture)||isJcmc310ClosedReference(fixture)||isWireWagonReference(fixture)||isVedboWhiteReference(fixture)||isTre3s120BgReference(fixture)||isBw126BgReference(fixture)||isFt90ClosedReference(fixture)||isH80OpenDrawerReference(fixture)||isOkamura6hSingleReference(fixture)||isEpdClosedReference(fixture)||isDaikinClosedReference(fixture)||fixture.phase==='demolish')return null;
@@ -918,6 +956,7 @@ function authoredCeilingContactElevation(fixture:Fixture,storeyHeight:number,cei
 }
 /** Existing Mitsubishi panel contract intentionally retained. */
 export function ceilingPanelHostElevation(fixture:Fixture,storeyHeight:number,ceilings:Ceiling[]=[]):number|null {
+  if(isStrictCheckoutProoferReference(fixture))return null;
   if(isBwWidthVariantReference(fixture))return null;
   if(isStrictRefrigerationReference(fixture))return null;
   if(!isCeilingPanelFixture(fixture)||fixturePlacementMode(fixture)!=='ceiling'||fixture.phase==='demolish'
@@ -931,6 +970,7 @@ export function hasValidCeilingPanelHost(fixture:Fixture,storeyHeight:number,cei
 }
 export function isDirectCeilingReference(fixture:Fixture):boolean {return isCeilingPanelFixture(fixture)||isVisualOnlyXfxLight(fixture)||isByfpVisibleReference(fixture);}
 export function directCeilingReferenceHostElevation(fixture:Fixture,storeyHeight:number,ceilings:Ceiling[]=[]):number|null {
+  if(isStrictCheckoutProoferReference(fixture))return null;
   if(isBwWidthVariantReference(fixture))return null;
   if(isStrictRefrigerationReference(fixture))return null;
   if(isVisualOnlyXfxLight(fixture))return xfxLightNominal(fixture)?authoredCeilingContactElevation(fixture,storeyHeight,ceilings,.05,true):null;
@@ -962,6 +1002,7 @@ export function unconfirmedDirectCeilingReferenceIds(
  * floorはFL、surfaceは有効な支持連鎖の上端、ceiling/wallは階高内の既定クリアランスに配置する。
  */
 export function fixturePlacementBaseElevation(fixture: Fixture, fixtures: Fixture[], storeyHeight: number, ceilings: Ceiling[] = []): number {
+  if(isStrictCheckoutProoferReference(fixture))return 0; // Floor proxy origin only; FL confirmation is separate.
   if(isBwWidthVariantReference(fixture))return 0; // Floor proxy origin only; FL confirmation is separate.
   if(isStrictRefrigerationReference(fixture))return 0; // Floor proxy origin only; FL confirmation is separate.
   const placementMode = fixturePlacementMode(fixture);
@@ -983,6 +1024,7 @@ export function fixturePlacementBaseElevation(fixture: Fixture, fixtures: Fixtur
 
 /** Wall alignment is a geometric relationship only, not a manufacturer mounting certificate. */
 function wallFixtureBasis(fixture:Fixture, wall:Wall) {
+  if(isStrictCheckoutProoferReference(fixture))return null;
   if(isBwWidthVariantReference(fixture))return null;
   if(isStrictRefrigerationReference(fixture))return null;
   if((isBkw62kOpenReference(fixture)||isGk2509s3Reference(fixture)||isJtsb116lhReference(fixture)||isYh650Reference(fixture))&&(fixture.placementMode!=='wall'||fixture.supportFixtureId||!Number.isFinite(fixture.height)||(fixture.height??0)<=0||![fixture.x,fixture.y,fixture.rotation,fixture.width,fixture.depth].every(Number.isFinite)))return null;
@@ -1142,6 +1184,7 @@ export function findSupportFixture(fixtures: Fixture[], fixture: Fixture): Fixtu
 
 /** surface子・支持可能親・同階・実フットプリント包含・DAGを一括検証する。 */
 export function isValidFixtureSupport(fixtures: Fixture[], child: Fixture, support: Fixture): boolean {
+  if(isStrictCheckoutProoferReference(child)||isStrictCheckoutProoferReference(support))return false;
   if(isBwWidthVariantReference(child)||isBwWidthVariantReference(support))return false;
   if(isStrictRefrigerationReference(child)||isStrictRefrigerationReference(support))return false;
   if (child.id === support.id) return false;
@@ -1518,7 +1561,9 @@ export function measureFixtureAuthoredEnvelope(fixture:Fixture,fixtures:Fixture[
   let fl:{bottom:number;top:number;reference:'floor'|'surface'|'wall'|'ceiling';withinStorey:boolean|null}|null=null;
   const mode=fixturePlacementMode(fixture);
   let bottom:number|null=null;
-  if(isBwWidthVariantReference(fixture)){
+  if(isStrictCheckoutProoferReference(fixture)){
+    if(explicitCheckoutProoferFloor(fixture))bottom=0;
+  }else if(isBwWidthVariantReference(fixture)){
     if(explicitBwWidthVariantFloor(fixture))bottom=0;
   }else if(isStrictRefrigerationReference(fixture)){
     if(explicitRefrigerationFloor(fixture))bottom=0;

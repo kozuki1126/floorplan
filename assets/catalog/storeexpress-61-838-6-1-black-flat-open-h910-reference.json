@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "assetId": "storeexpress-61-838-6-1-black-flat-open-h910-reference",
+  "backlogId": "BL-006",
+  "manufacturer": "ストア・エキスプレス（店研創意）",
+  "model": "61-838-6-1",
+  "revision": "0.1.2",
+  "status": "integrated-development-scoped",
+  "dimensionsMm": {
+    "width": 1200,
+    "depth": 600,
+    "height": 910
+  },
+  "manufacturerNominalDimensionsMm": {
+    "width": 1200,
+    "depth": 600,
+    "height": 900
+  },
+  "dimensionScope": "Official product specification H900 versus exact-SKU manufacturer reference front and side images H910 (10 mm difference plausibly adjuster projection; cause/range unverified). Model fixed to H910 reference, nominal H900 retained separately; 10 mm visible adjuster is a design assumption and not a certified setting.",
+  "coordinateSystem": {
+    "unit": "meter",
+    "blenderUp": "+Z",
+    "blenderFront": "-Y",
+    "gltfUp": "+Y",
+    "gltfFront": "+Z",
+    "anchor": "centered floor footprint",
+    "frontRole": "staff-side open storage and closed drawers",
+    "backRole": "customer-side solid panel"
+  },
+  "source": {
+    "officialProductUrl": "https://www.store-express.com/shop/g/g61-838-6-1/",
+    "photoUrls": [
+      "https://www.store-express.com/img/goods/L/61-838-6-1_0_web.jpg",
+      "https://www.store-express.com/img/goods/C/61-838-6_main_web.jpg",
+      "https://www.store-express.com/img/goods/D1/61-838-6_d1.jpg",
+      "https://www.store-express.com/img/goods/D8/checkout-counter-img-1-2025vol41.jpg",
+      "https://www.store-express.com/img/goods/D9/color_BK.jpg"
+    ],
+    "photoScope": "Exact SKU first photo and variants montage visually checked; shared white detail and generic layout comparison only clarify parts, not exact black SKU material, dimensions or extra shelves.",
+    "referenceDrawings": [
+      "https://www.store-express.com/img/goods/D5/61-838-6-1_web_cad1.jpg",
+      "https://www.store-express.com/img/goods/D6/61-838-6-1_web_cad2.jpg",
+      "https://www.store-express.com/img/goods/D7/61-838-6-1_web_cad3.jpg"
+    ],
+    "catalogRef": "総合カタログ42号 223P",
+    "sourceObservation": "Official SKU text and all three exact-SKU drawings inspected 2026-12-25. Official nominal H900, reference views H910. Drawings specify outer values only, not scale-derived part dimensions.",
+    "checkedDate": "2026-12-25"
+  },
+  "geometryDocumentedMm": {
+    "storageWidth": 1155,
+    "storageDepth": 577,
+    "storageHeight": 647,
+    "topThickness": 30,
+    "optionalShelfThickness": 20,
+    "plinth": [
+      1194,
+      556,
+      70
+    ],
+    "drawerInteriorReference": [
+      505,
+      375,
+      77
+    ],
+    "drawerCount": 2,
+    "adjustableShelfMountPitch": 60,
+    "adjustableShelfMountRows": 9
+  },
+  "referenceModelGeometryMm": {
+    "overallHeight": 910,
+    "countertopFl": 910,
+    "countertopBodyUnderFl": 880,
+    "plinthFlInterval": [
+      10,
+      80
+    ],
+    "clearStorageFlInterval": [
+      100,
+      747
+    ],
+    "clearStorageXInterval": [
+      -577.5,
+      577.5
+    ],
+    "clearStorageDepthFromStaffFace": 577,
+    "drawerFrontApproxHeight": 131,
+    "adjusterProjectionApprox": 10
+  },
+  "estimatedAppearance": [
+    "side board thickness derived from written opening width (22.5 each), back thickness23 derived from written opening depth, exact FL opening100..747 assumed from H910 reference/plinth/base/detail; protective joint gaps0.2mm illustrative; visible bottom board height approximate",
+    "closed drawer exterior width/height, handleless inset fronts and right lock shape approximate; v011 2.5mm approximate front inset, 2mm top gap, 3mm central seam; no interior operation",
+    "two top cable cap positions/diameter/notch, bottom cable grommet position/count inferred from photo; static approximate opening geometry",
+    "shelf mounting holes as shallow dark surface marks; pitch60 and 9 rows documented, exact offset not measured",
+    "black finish approximate (v011 darkened and top roughness increased); color near H7101 stated by manufacturer, not exact PBR measurement",
+    "four leveling adjuster shapes/positions and 10 mm projection estimated"
+  ],
+  "scopeLimits": [
+    "No added shelves or dividers in open SKU. No actual drawer operation, locking, cable routing, adjuster function, assembly, support/load or safety certification. Manufacturer published load values not used as clearance/support approval. No manufacturer photo/CAD/logo copied. Customer side plain inferred, customer-side exact details not certified. Existing mobile 61-809-53-2-white (900×450×920, 4 castors, T20) is different SKU; no scale reuse."
+  ],
+  "lodBudgets": {
+    "nearTriangles": 12000,
+    "midTriangles": 3000,
+    "farTriangles": 500,
+    "maxMaterials": 5,
+    "maxDraws": 5,
+    "maxBytes": 1048576,
+    "envelopeToleranceMm": 0.05
+  },
+  "catalogContract": {
+    "presetId": "storeexpress-61-838-6-1-black-flat-open-h910-reference",
+    "kind": "counter",
+    "category": "display",
+    "shapeKey": "checkout-flat-open-storage-reference",
+    "placementMode": "floor",
+    "supportSurface": false,
+    "exactModeledDimensionsMm": [
+      1200,
+      600,
+      910
+    ],
+    "manufacturerNominalDimensionsMm": [
+      1200,
+      600,
+      900
+    ]
+  },
+  "sourceArchive": "assets/pilots/BL006-storeexpress-61-838-6-1-v0.1.2-candidate.zip",
+  "lodTriangles": {
+    "near": 956,
+    "mid": 536,
+    "far": 392
+  },
+  "lodSha256": {
+    "near": "dde04b95c22b8b80aa04fbe91b2b695e822c54d0068848af74586fb108c073e6",
+    "mid": "0a2f91b7e5593f44e2a2d26d2f526dd064b0efa671f6bd921ff60d5b0d8f1f2e",
+    "far": "ff79930a0c46d35468d6bed234eb0cedb035a50eef6b1d022d98b4daceba7c02"
+  },
+  "appEvidence": {
+    "actual": "evidence/aaa-20261225-1144/checkout-proofer-integration-actual.zip",
+    "scope": "13 fixture bakery sample, 13 native export roots, exact selected two checkouts and one proofer, A3 1:20 + DXF + CSV audit, document invariant",
+    "visual": "Customer-side focus rendered; explicit staff focus occluded by neighboring fixtures, visual HOLD",
+    "qualityCertification": "unverified, software WebGL only",
+    "installationCertification": "unverified"
+  }
+}

@@ -2,16 +2,23 @@ import {describe,it,expect,vi} from 'vitest';
 import {BUSINESS_SAMPLE_CHOICES,resolveBusinessSampleSelection,loadBusinessSample} from './businessSampleLibrary';
 import {parseDocument} from './storage';
 describe('built-in sample import via existing confirmation',()=>{
- it('eight distinct samples, 199 fixture rows and 49 unplaced requirements',()=>{
-  expect(BUSINESS_SAMPLE_CHOICES).toHaveLength(8);
-  expect(BUSINESS_SAMPLE_CHOICES.reduce((n,s)=>n+s.fixtureCount,0)).toBe(199);
-  expect(BUSINESS_SAMPLE_CHOICES.reduce((n,s)=>n+s.gapCount,0)).toBe(49);
+ it('nine distinct samples, 212 fixture rows and 57 unplaced requirements',()=>{
+  expect(BUSINESS_SAMPLE_CHOICES).toHaveLength(9);
+  expect(BUSINESS_SAMPLE_CHOICES.reduce((n,s)=>n+s.fixtureCount,0)).toBe(212);
+  expect(BUSINESS_SAMPLE_CHOICES.reduce((n,s)=>n+s.gapCount,0)).toBe(57);
   expect(resolveBusinessSampleSelection('unknown')).toBeNull();
  });
  it('bakery workline retains requirements and registers three independent occupied-envelope SKU models',async()=>{
   const cb=vi.fn((raw:string)=>{const d=parseDocument(raw)!;expect(d.fixtures).toHaveLength(10);const expected=[['maruzen-bw096-bg950',.9,.6,.95],['maruzen-bw156-bg950',1.5,.6,.95],['hoshizaki-rt150mncj-handle626',1.5,.626,.8]];
   for(const [id,w,dep,h] of expected){const f=d.fixtures.find(f=>f.assetPresetId===id)!;expect([f.width,f.depth,f.height,f.rotation]).toEqual([w,dep,h,180]);const type=d.fixtureTypes.find(t=>t.id===f.fixtureTypeId)!;expect(type.assetModelId).toMatch(new RegExp('^builtin-'+id));expect(f.supportFixtureId).toBeUndefined();}
   expect(d.project.notes).toContain('未生成要件');return true;});expect(await loadBusinessSample('bakery-workline-width-variants',false,cb)).toBe(true);
+ });
+ it('equipment line uses two native checkout counters and one standalone proofer, never an automatic oven stack',async()=>{
+  const cb=vi.fn((raw:string)=>{const d=parseDocument(raw)!;expect(d.fixtures).toHaveLength(13);
+   const counters=d.fixtures.filter(f=>f.assetPresetId==='storeexpress-61-838-6-1-black-flat-open-h910-reference');expect(counters).toHaveLength(2);
+   for(const f of counters){expect([f.width,f.depth,f.height,f.rotation]).toEqual([1.2,.6,.91,0]);expect(d.fixtureTypes.find(t=>t.id===f.fixtureTypeId)?.assetModelId).toMatch(/^builtin-storeexpress-61-838-6-1/);}
+   const p=d.fixtures.find(f=>f.assetPresetId==='maruzen-mbkh4e-handle680-closed')!;expect([p.width,p.depth,p.height,p.rotation]).toEqual([.77,.68,1,180]);expect(p.supportFixtureId).toBeUndefined();expect(d.fixtureTypes.find(t=>t.id===p.fixtureTypeId)?.assetModelId).toMatch(/^builtin-maruzen-mbkh4e/);
+   expect(d.fixtures.some(f=>f.assetPresetId?.includes('mbco4e'))).toBe(false);expect(d.project.notes).toContain('残余幅1000mm');expect(d.project.notes).toContain('組合せ');return true;});expect(await loadBusinessSample('bakery-equipment-line',false,cb)).toBe(true);
  });
  it('respects read-only and cancel, passes only ordinary valid v4 documents',async()=>{
   const cb=vi.fn(async()=>false);expect(await loadBusinessSample('cafe-compact',true,cb)).toBe(false);expect(cb).not.toHaveBeenCalled();

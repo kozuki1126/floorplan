@@ -1,0 +1,71 @@
+import {describe,it,expect} from 'vitest';
+import type {Fixture} from '../types';
+import {createFixtureFromPreset,findAssetPreset} from '../data/fixtureAssets';
+import {fixtureTypeFromFixture} from '../data/architecture';
+import {createDefaultProject} from '../data/templates';
+import {makeDocument} from './storage';
+import {CHECKOUT_FLAT_DRAWING,MBKH4E_DRAWING,checkoutProoferDrawingReference,checkoutProoferPlanMarks} from './checkoutProoferDrawingReference';
+import {builtinAssetForPreset} from './builtinAssets';
+import {buildPlanSvg} from './planSvg';
+import {fixturesCsvBlob,dxfBlob} from './exporters';
+import {buildEquipmentDrawingSvg} from './fixtureDrawingSvg';
+import {buildEquipmentDrawingDxf} from './fixtureDrawingDxf';
+import {splitEquipmentDrawingForPdf} from './fixtureDrawingExport';
+import {parseSvg,type SvgNode} from './svgCanvasRenderer';
+import {inspectFixtureModelReference} from './fixtureModelStatus';
+const find=(n:SvgNode,role:string):SvgNode[]=>[...(n.attributes['data-role']===role?[n]:[]),...n.children.flatMap(c=>find(c,role))];
+const meta=(root:SvgNode)=>JSON.parse(root.children.find(n=>n.name==='metadata')!.children[0]!.text);
+const attr=(n:SvgNode,k:string)=>Number(n.attributes[k]);
+const doc=(f:Fixture)=>makeDocument(createDefaultProject('retail'),[],[f],[]);
+const fixture=(id:string):Fixture=>({...createFixtureFromPreset(findAssetPreset(id)!,3,2),id,rotation:37.125});
+const close=(a:number,b:number)=>expect(a).toBeCloseTo(b,5);
+const front=(root:SvgNode)=>find(root,'equipment-view').find(v=>v.attributes['data-view']==='front')!;
+describe('strict checkout and proofer native drawing references',()=>{
+ it('checkout H910 reference not misrepresented as catalog H900 or located 10mm adjustment',async()=>{
+  const d=CHECKOUT_FLAT_DRAWING,f=fixture(d.id),x=doc(f),before=JSON.stringify(x);
+  expect(checkoutProoferDrawingReference(f,x.fixtureTypes,x.levels.map(l=>l.id),x.assets)?.valid).toBe(true);
+  const plan=buildPlanSvg(x);expect(plan).toContain('fixture-checkout-flat-staff-edge-reference');expect(plan).toContain('data-checkout-flat-nominal-h-mm="900"');
+  expect(await fixturesCsvBlob(x).text()).toContain('公称H900／参考H910');
+  expect(await dxfBlob(x).text()).toContain('CHECKOUT_FLAT_HEIGHT_DIFFERENCE_LOCATION=UNVERIFIED');
+  const svg=buildEquipmentDrawingSvg(x,f.id),root=parseSvg(svg),m=meta(root),den=attr(root,'data-scale-denominator');
+  expect(m.registeredDimensionsMm).toEqual({width:1200,depth:600,height:910});expect(m.manufacturerNominalDimensionsMm).toEqual({width:1200,depth:600,height:900});
+  expect(m.reference.nearSha256).toBe(d.sha);expect(m.checkoutProoferReference.heightDifferenceLocation).toBe('unverified');
+  expect(find(root,'equipment-checkout-proofer-nominal-body')).toHaveLength(0);
+  const bay=find(front(root),'equipment-reference-checkout-flat-open-approx-placement')[0]!;close(attr(bay,'width')*den,1155);close(attr(bay,'height')*den,647);
+  expect(bay.attributes['stroke-dasharray']).toBe('.5 1');expect(find(root,'equipment-reference-checkout-flat-approx-drawer-front')).toHaveLength(2);
+  const dxf=buildEquipmentDrawingDxf(x,f.id);expect(dxf).toContain('CATALOG H900 / DRAWING H910');expect(dxf).toContain('CHECKOUT_FLAT_OPEN_D_MM=577');
+  expect(()=>splitEquipmentDrawingForPdf(svg)).not.toThrow();expect(JSON.stringify(x)).toBe(before);
+ });
+ it('MBKH closed D680 vs nominal645, source leg pitch priority/difference, rail and combination only reference',async()=>{
+  const d=MBKH4E_DRAWING,f=fixture(d.id),x=doc(f);
+  expect(checkoutProoferDrawingReference(f,x.fixtureTypes,x.levels.map(l=>l.id),x.assets)?.valid).toBe(true);
+  const marks=checkoutProoferPlanMarks(0,0,770,680,d);close(marks.body!.height,645);close(marks.frontStrip!.height,35);
+  const plan=buildPlanSvg(x);expect(plan).toContain('fixture-mbkh-front-strip-reference');expect(plan).toContain('data-mbkh-leg-dimension-conflict-mm="3"');
+  expect(await fixturesCsvBlob(x).text()).toContain('公称D645＋取手35＝閉時登録参考D680');
+  expect(await dxfBlob(x).text()).toContain('MBKH_LEG_MODELED_SIDE_OFFSET_MM=53.5');
+  const svg=buildEquipmentDrawingSvg(x,f.id),root=parseSvg(svg),m=meta(root),den=attr(root,'data-scale-denominator');
+  expect(m.registeredDimensionsMm).toEqual({width:770,depth:680,height:1000});expect(m.manufacturerNominalDimensionsMm).toEqual({width:770,depth:645,height:1000});
+  expect(m.reference.nearSha256).toBe(d.sha);expect(m.checkoutProoferReference).toMatchObject({combinationHeightReferenceMm:1560,combinationInstallation:'unverified',railCount:10,railPitchMm:65});
+  expect(find(root,'equipment-checkout-proofer-nominal-body')).toHaveLength(2);
+  const legs=find(front(root),'equipment-reference-mbkh-source-foot-center');close((attr(legs[1]!,'x1')-attr(legs[0]!,'x1'))*den,663);
+  const right=find(root,'equipment-view').find(v=>v.attributes['data-view']==='right')!,side=find(right,'equipment-reference-mbkh-source-foot-center');close((attr(side[1]!,'x1')-attr(side[0]!,'x1'))*den,496);
+  expect(svg).toContain('10段65ピッチ（閉扉内は描かない）');
+  const dxf=buildEquipmentDrawingDxf(x,f.id);expect(dxf).toContain('55+663+55=773, W770 DIFF3');expect(dxf).toContain('MBKH_COMBINATION_INSTALLATION=UNVERIFIED');
+  expect(()=>splitEquipmentDrawingForPdf(svg)).not.toThrow();
+ });
+ for(const d of [CHECKOUT_FLAT_DRAWING,MBKH4E_DRAWING])it(d.model+' strict mismatch and external assignment remove reference details; exact builtin accepted',async()=>{
+  const f=fixture(d.id);
+  for(const edit of [{width:f.width+.0001},{depth:f.depth+.0001},{height:f.height!+.0001},{manufacturer:'other'},{shapeKey:'fridge-counter'},{fixtureTypeId:'unknown'},{placementMode:'surface'}]){
+   const g={...f,...edit} as Fixture,x=doc(g);x.fixtures=[g];expect(checkoutProoferDrawingReference(g,x.fixtureTypes,x.levels.map(l=>l.id),x.assets)?.valid).toBe(false);
+   const plan=buildPlanSvg(x);expect(plan).not.toContain('fixture-checkout-flat-staff-edge-reference');expect(plan).not.toContain('fixture-mbkh-front-strip-reference');
+   expect(await dxfBlob(x).text()).not.toContain('CHECKOUT_FLAT_NOMINAL_H_MM=');
+   expect(await dxfBlob(x).text()).not.toContain('MBKH_NOMINAL_D_MM=');
+   const svg=buildEquipmentDrawingSvg(x,g.id),root=parseSvg(svg);expect(find(root,'equipment-registered-envelope')).toHaveLength(3);expect(find(root,'equipment-reference-lines')).toHaveLength(0);
+  }
+  const a=builtinAssetForPreset(d.id,'near',d.revision)!;expect(a).not.toBeNull();
+  const g={...f,fixtureTypeId:'type'},t={...fixtureTypeFromFixture(g),id:'type',assetModelId:a.id};
+  expect(checkoutProoferDrawingReference(g,[t],[g.levelId],[a])?.valid).toBe(true);
+  expect(checkoutProoferDrawingReference(g,[t],[g.levelId],[{...a,byteLength:a.byteLength+1}])?.valid).toBe(false);
+  expect(inspectFixtureModelReference(g,{fixtures:[g],fixtureTypes:[t],assets:[a]})).toMatchObject({referenceConditionsMatch:true,checkoutProoferReference:true});
+ });
+});

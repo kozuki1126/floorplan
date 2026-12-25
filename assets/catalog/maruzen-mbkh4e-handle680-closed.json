@@ -1,0 +1,100 @@
+{
+  "assetId": "maruzen-mbkh4e-handle680-closed",
+  "revision": "0.1.2",
+  "ledgerId": "BL025",
+  "manufacturer": "マルゼン",
+  "model": "MBKH-4E",
+  "nominalCaseMm": [
+    770,
+    645,
+    1000
+  ],
+  "closedHandleEnvelopeMm": [
+    770,
+    680,
+    1000
+  ],
+  "handleProjectionMm": 35,
+  "internalEffectiveMm": [
+    440,
+    560,
+    700
+  ],
+  "railLevels": 10,
+  "railPitchMm": 65,
+  "legPitchMm": [
+    663,
+    496
+  ],
+  "legSideOffsetDrawingMm": 55,
+  "legSideOffsetModeledMm": 53.5,
+  "legFrontRearOffsetMm": [
+    94,
+    55
+  ],
+  "legHeightMm": 125,
+  "lowerBandMm": 40,
+  "doorZoneMm": 790,
+  "topMm": 45,
+  "doorOpenProjectionReferenceMm": 520,
+  "nominalCombinationHeightMm": 1560,
+  "modelOnly": true,
+  "placementMode": "floor",
+  "supportSurface": false,
+  "manufacturerEndorsement": false,
+  "doorMotionVerified": false,
+  "installationVerified": false,
+  "sources": [
+    "https://www.epoch88.com/wp-content/item_spec/MBKH-4E%28L%29.pdf#page=1",
+    "https://www.maruzen-kitchen.co.jp/product/bakery-machine/bakery-oven/item-bakery_070/",
+    "https://www.maruzen-kitchen.co.jp/maruzen-cms/wp-content/uploads/2025/10/MBKH-4E.jpg",
+    "https://www.maruzen-kitchen.co.jp/maruzen-cms/wp-content/uploads/2025/10/bakery_070-01.jpg"
+  ],
+  "assumptions": [
+    "Left hinges, right handle, ruby red right panel, closed OFF display; not L version",
+    "Door width/window, bracket section, rail vertical origin, leg section, button and trim geometry visual estimates",
+    "Cavity empty, ten rail pairs not trays; interior effective volume represented conservatively; no humidifier/plumbing/cord/oven",
+    "Closed nominal case centred shifted +17.5mm relative to handle-inclusive x/y envelope",
+    "W663 pitch prioritized; 55+663+55=773 differs from W770 by3mm; symmetric 53.5mm each",
+    "Combination 1560 is 50mm lower than simple add; no host or support eligibility",
+    "v0.1.0 rejected axis coplanar FL125 leg top caps with case underside; v0.1.1 omits hidden leg top caps only, retains leg exterior and all contacts; not watertight manufacturing geometry",
+    "v0.1.1 rejected incorrect top underside and leg side winding detected by explicit raw normal checks. v0.1.2 preserves explicit source winding rather than automatic recalculation"
+  ],
+  "status": "integrated-development-scoped",
+  "catalogContract": {
+    "presetId": "maruzen-mbkh4e-handle680-closed",
+    "kind": "custom",
+    "category": "kitchen",
+    "shapeKey": "proofer-ten-rail-closed-reference",
+    "placementMode": "floor",
+    "supportSurface": false,
+    "exactModeledDimensionsMm": [
+      770,
+      680,
+      1000
+    ],
+    "manufacturerNominalDimensionsMm": [
+      770,
+      645,
+      1000
+    ]
+  },
+  "sourceArchive": "assets/pilots/BL025-MBKH4E-v0.1.2-compact-candidate.zip",
+  "lodTriangles": {
+    "near": 1550,
+    "mid": 1014,
+    "far": 462
+  },
+  "lodSha256": {
+    "near": "887f7805105d3e8a70a784af1545a9404da938b2991d9e6e481c30b8ef0184a4",
+    "mid": "87868d9fe7d6b296929a3b1749e64e3d646b6a138e6a13075d07893973c933bb",
+    "far": "ea9c79fb4ad5cc8548cfa696861373b6ad98d6b6a68f75b9a00075f9e7e00e1b"
+  },
+  "appEvidence": {
+    "actual": "evidence/aaa-20261225-1144/checkout-proofer-integration-actual.zip",
+    "scope": "13 fixture bakery sample, 13 native export roots, exact selected two checkouts and one proofer, A3 1:20 + DXF + CSV audit, document invariant",
+    "visual": "Mixed selected focus rendered; SwiftShader fast native batch, overall high-quality HOLD",
+    "qualityCertification": "unverified, software WebGL only",
+    "installationCertification": "unverified"
+  }
+}
