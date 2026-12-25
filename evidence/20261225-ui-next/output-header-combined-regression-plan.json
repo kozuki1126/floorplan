@@ -1,0 +1,172 @@
+{
+  "scope": "Independent combined output+header4paths from adopted a0d32cd; source-only manifest, Header actual pending and full not run. No branch changes.",
+  "base": "/workspace/scratch/ccdb7c42ce26/bl007-cutaway-drawing-price-current",
+  "candidate": "/workspace/scratch/ccdb7c42ce26/ui-export-header-combined-current",
+  "baseCommit": "a0d32cd346ae291f88807a5f5635ae9a739f959e",
+  "baseIndexSha256": "7fa0259afcf6a274599e29173d973a1e5d04e739d380b50234d2567d527e32a4",
+  "outputIndexSha256": "a30728026fcc19c1d21cc01826d6bd7e02f3187936176b55c7801ce0bb764f1e",
+  "combinedIndexSha256": "622e8ef0667983c40c6118a9edc14abd8898cce2dfdff9f2d94e860ad60f2bc2",
+  "outputDelta": [
+    "src/components/ExportPanel.test.ts",
+    "src/components/ExportPanel.tsx"
+  ],
+  "headerDelta": [
+    "src/components/Header.responsive.test.tsx",
+    "src/styles.css"
+  ],
+  "changes": [
+    {
+      "path": "src/components/ExportPanel.test.ts",
+      "beforeSha256": "b465bd2d98bac1b8525524660d19b61086e0972c90cc531e989e97e196ee5da9",
+      "afterSha256": "35edcca89f12a32ebac7b9b3c78051e42e838e1d528d362671ab0cdabcf09c65",
+      "beforeGit": "c6b6536a190f9c49c2f7fb59592d9ad389757284",
+      "afterGit": "683f7c74fb51c46190f9e7e1588caf7bf67925af",
+      "bytes": 11001
+    },
+    {
+      "path": "src/components/ExportPanel.tsx",
+      "beforeSha256": "144b6cea7be17499c296d8b26042e01ebc2add97878f1f122d3bc6604a32acb6",
+      "afterSha256": "c6a4104699aed4f3beb72e9d81168ce995784be979e031e784d26950172781b8",
+      "beforeGit": "9855bf88bdf4b05bf8bb4a69e2ec6a1d558b30d5",
+      "afterGit": "26482e19ad3bfd7c62158b082eea45321b17839f",
+      "bytes": 23492
+    },
+    {
+      "path": "src/components/Header.responsive.test.tsx",
+      "beforeSha256": "0d09589482d8386d3652ab7529d0c68e0896df2e533cb8d9ad92e0103eef7d75",
+      "afterSha256": "c8a4fae8ad82fd36fbf7f0a4e2d65c9691636712842d2135f20ca6301eb9cd76",
+      "beforeGit": "0056287865e8482b2ad6816bed9ac7ab7ae38b54",
+      "afterGit": "9574c69e2021265cd7ad35302035588df32dbcdb",
+      "bytes": 6527
+    },
+    {
+      "path": "src/styles.css",
+      "beforeSha256": "698d3bc4329e8d2d18b19f32a374a34ae8f940317569140a0404e4d6340e16c4",
+      "afterSha256": "9276c27319a08f1c5d08c5eb6a97bb37011a629ba13cb922f77e2393a94c10d0",
+      "beforeGit": "f295573b1d2f286ed8e3d4d096476756bd39ae50",
+      "afterGit": "534a544ecca4de0a69d21af148113c16030d3377",
+      "bytes": 95620
+    }
+  ],
+  "unchangedSourceAssetFiles": 887,
+  "outputProofs": {
+    "base": "/workspace/scratch/ccdb7c42ce26/bl007-cutaway-drawing-price-current",
+    "candidate": "/workspace/scratch/ccdb7c42ce26/ui-export-prototype-next-current",
+    "adoptedBase": "a0d32cd346ae291f88807a5f5635ae9a739f959e",
+    "changes": [
+      {
+        "path": "src/components/ExportPanel.test.ts",
+        "beforeSha256": "b465bd2d98bac1b8525524660d19b61086e0972c90cc531e989e97e196ee5da9",
+        "afterSha256": "35edcca89f12a32ebac7b9b3c78051e42e838e1d528d362671ab0cdabcf09c65",
+        "beforeGit": "c6b6536a190f9c49c2f7fb59592d9ad389757284",
+        "afterGit": "683f7c74fb51c46190f9e7e1588caf7bf67925af"
+      },
+      {
+        "path": "src/components/ExportPanel.tsx",
+        "beforeSha256": "144b6cea7be17499c296d8b26042e01ebc2add97878f1f122d3bc6604a32acb6",
+        "afterSha256": "c6a4104699aed4f3beb72e9d81168ce995784be979e031e784d26950172781b8",
+        "beforeGit": "9855bf88bdf4b05bf8bb4a69e2ec6a1d558b30d5",
+        "afterGit": "26482e19ad3bfd7c62158b082eea45321b17839f"
+      }
+    ],
+    "unchanged": 889,
+    "baseIndexSha256": "7fa0259afcf6a274599e29173d973a1e5d04e739d380b50234d2567d527e32a4",
+    "sourceBlobStage": "3722936647cd82d306f7c8e64942f1dee08c6b66",
+    "runnerBlob": "bd938bdaceb779c779e41466076d997b0b73b122",
+    "ledgerPromotedPreserved": true,
+    "pricePreserve": {
+      "src/components/MetricsPanel.tsx": "182416b27b56f50871c71c226878806e615034cc",
+      "src/components/MetricsPanel.test.tsx": "1527fb310f4b46dc401d9474345ad66dc8fda6e6",
+      "src/styles.css": "f295573b1d2f286ed8e3d4d096476756bd39ae50"
+    },
+    "candidateBuildSha256": "a30728026fcc19c1d21cc01826d6bd7e02f3187936176b55c7801ce0bb764f1e",
+    "status": "2 exact output UI paths; targeted18/18+tsc/build; two fixedDate independent 2D A75/B139 each all25 raw exact; fixedDate 3D old-baseline HOLD both NKB/BL007; separate real-time BL007 A/B strict11+6 and all4 output PASS, independent121/121 time-only comparison; source/adopted branch pending full",
+    "proofs": {
+      "bl007_2d": "0e8a4b1ac49a61c6fc97032141df919cb4fcfb20",
+      "bl007_originals": "988fb20bda76ac45d10e99840688f4c12e2ad9dd",
+      "nkb_2d": "cbcfa9c8b99f42831a2d27311072f90abff1c25e",
+      "nkb_originals": "f1197e1fb42e9f23359b68ad60a3f138d29147ce",
+      "nkb_3d_hold": "54eadde124dc83e59afa385b42c1a7420414d000",
+      "clock_runner": "1b9cb226c086d1251915abc82690150d48f47504",
+      "bl007_3d_hold": "80a45ac83593f49ef24dfad2ac21d54a11cc1213",
+      "realtime_3d_ab": "01d630887a62e97597efc6018ca8fcd93a9929a7",
+      "realtime_zip_a": "895564375636ed954e0ed33f7eaa74ffdb32aed3",
+      "realtime_zip_b": "8b93bd0a40b1dc5d8ae77342cb7931456cab0df6"
+    },
+    "realtimeNext": {
+      "runnerPath": "actual-bl007-3d-outputs-realtime.py",
+      "gitHash": "2b7d4991ab361a8bcc9c7ec22d6ee3d7d5089ec3",
+      "status": "static only; no execution, initial fixedDate baseline holds preserved. Strict and 4-output checks unchanged."
+    },
+    "realtimeResult": {
+      "independentReceiptSha256": "4401685c0e29692149cc830836333a7b002bb747588fa4a4a39d5b8947963e2b",
+      "outputPNGAndGLBRawExact": true,
+      "all5ActualScreensRawExact": true,
+      "zipEntries": 14,
+      "zipRawExact": 5,
+      "zipTimestampOnly": 9,
+      "pdfNonTimestampPixelsIdentical": true,
+      "priorGLBOriginalProofGit": "da36b733ab6b39f0b06d2367c623bdd54dbc22c2",
+      "rawZIPOriginalFiles": [
+        "bl007-3d-realtime-baseline/complete.zip",
+        "bl007-3d-realtime-candidate/complete.zip"
+      ]
+    }
+  },
+  "headerManifest": {
+    "adoptedUnderlyingCommitRootVerified": "a0d32cd346ae291f88807a5f5635ae9a739f959e",
+    "originalAdoptedBuildSha256": "7fa0259afcf6a274599e29173d973a1e5d04e739d380b50234d2567d527e32a4",
+    "outputBase": "ui-export-prototype-next-current",
+    "outputBaseBuildSha256": "a30728026fcc19c1d21cc01826d6bd7e02f3187936176b55c7801ce0bb764f1e",
+    "outputStatus": "candidate; adoption gate pending root decision; 2D actual75/139 each root confirmed; 3D baseline passed, candidate running",
+    "combined": "ui-export-header-combined-current",
+    "combinedBuild": "not built",
+    "baseFiles": 890,
+    "combinedFiles": 890,
+    "outputPathsVsAdopted": {
+      "src/components/ExportPanel.test.ts": {
+        "adopted": "b465bd2d98bac1b8525524660d19b61086e0972c90cc531e989e97e196ee5da9",
+        "output": "35edcca89f12a32ebac7b9b3c78051e42e838e1d528d362671ab0cdabcf09c65"
+      },
+      "src/components/ExportPanel.tsx": {
+        "adopted": "144b6cea7be17499c296d8b26042e01ebc2add97878f1f122d3bc6604a32acb6",
+        "output": "c6a4104699aed4f3beb72e9d81168ce995784be979e031e784d26950172781b8"
+      }
+    },
+    "headerPathsVsOutput": {
+      "src/components/Header.responsive.test.tsx": {
+        "base": "0d09589482d8386d3652ab7529d0c68e0896df2e533cb8d9ad92e0103eef7d75",
+        "combined": "c8a4fae8ad82fd36fbf7f0a4e2d65c9691636712842d2135f20ca6301eb9cd76"
+      },
+      "src/styles.css": {
+        "base": "698d3bc4329e8d2d18b19f32a374a34ae8f940317569140a0404e4d6340e16c4",
+        "combined": "9276c27319a08f1c5d08c5eb6a97bb37011a629ba13cb922f77e2393a94c10d0"
+      }
+    },
+    "headerTsxUnchanged": "2bdb97f73022c0a7103f2af3fbc1197e0c9f0e102c626ce33fff4ff65c5f0df9",
+    "sourceHashManifestAdopted": "f06b6843ebdb19995a9acbe38c6b22712dff408fbc8cb8270b5ef73ac93e6d2e",
+    "sourceHashManifestOutput": "8f05a7d37eaeda0f4f1c4a78ab9875bb4c017da632bad61f36e93b0409a10632",
+    "sourceHashManifestCombined": "0c8155f5cf9d1f3fb43c4d88b61479a05231b14307c5d531e3f4cc7404726bb0",
+    "ledgerRows": 155,
+    "ledgerSha256": "e895422011d47f5ecad15c51f4b229a8608ca7ec3468443954288c9b9f70dcd4",
+    "unchangedPriceOrCostPaths": {
+      "src/components/FixtureUnitCostInput.test.tsx": "9908f6b8c9405c9fc25e9b721ef38661b96db630c0eeef43cd5f9def6201e3b4",
+      "src/components/FixtureUnitCostInput.tsx": "cdea0e92a3917ad9336d46a14602444b77742e2e8d306bc0c95eea4117fc9aef"
+    },
+    "allOtherSrcAssetsUnchanged": true,
+    "fallbackIndependentHeader": "ui-header-bl007-price-separated-current (7fa0259… baseline) untouched",
+    "oldHOLDProof": "d4cff592c29d8117e70cdfe46cf74a1110e66414",
+    "sourceWorkState": "static only; no npm/tsc/build/browser; run only if output candidate accepted",
+    "pricePilotThreePaths": {
+      "priceSourceStageBlob": "ba36dcd34d8ca328f57c53a6ad30f6e199c544b1",
+      "metricsPanelPathsByteExact": {
+        "src/components/MetricsPanel.test.tsx": "993924dbb95214673fa334b63b0a6a4787f20cf5c195e20f3597c8a8bb44083e",
+        "src/components/MetricsPanel.tsx": "72be3a39cd99ce39e26a7dd2b2bc062a35a3fe0a95e4b115ce50029bf473af65"
+      },
+      "priceCSSOriginalByteExactAfterRemovingSingleHeaderInsertion": "698d3bc4329e8d2d18b19f32a374a34ae8f940317569140a0404e4d6340e16c4",
+      "headerOnlyInsertionByteLength": 1168,
+      "headerInsertionSha256": "c69c73b07e8cf9028b46ed99ecfaf186f56ed6748f7ce5f9aefe10b530551e66"
+    }
+  },
+  "fullPlan": "When parent authorizes after Header actual, clean npm run build expected final candidate hash, docs + npm test --maxWorkers=2 quiet; if changed source rebase manifest; failure retained, no adoption. Existing exact output source and new CSS may affect output density, recommend final combined narrow 3width actual layout only and explicit price preserved, no re-run all outputs absent change."
+}
