@@ -1,0 +1,29 @@
+.ventilation-mount-reference{margin:.5rem;padding:.65rem;border:1px solid #53636c;border-radius:.45rem;min-width:0;font-size:.81rem;line-height:1.42;overflow-wrap:anywhere;}
+.ventilation-mount-reference h3{margin:.1rem 0 .35rem;font-size:1rem;}
+.ventilation-mount-reference p{margin:.25rem 0;}
+.ventilation-reference-warning,.ventilation-reference-status{color:#f4d69c;}
+.ventilation-mount-reference label{display:flex;flex-direction:column;gap:.25rem;}
+/* Match the dark editor surface; retain the exact host option text/ID in the
+   native selector and saved card. Long selected text may ellipsize on 320px. */
+.ventilation-mount-reference select{
+  width:100%;min-width:0;min-height:44px;box-sizing:border-box;
+  color-scheme:dark;color:#e6f1f3;background-color:#121b22;
+  border:1px solid #657985;border-radius:.35rem;
+  font-family:inherit;font-size:.78rem;line-height:1.25;
+  padding:0 26px 0 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  appearance:none;
+  background-image:linear-gradient(45deg,transparent 50%,#bdcfd7 50%),linear-gradient(135deg,#bdcfd7 50%,transparent 50%);
+  background-position:calc(100% - 13px) 50%,calc(100% - 8px) 50%;
+  background-size:5px 5px;background-repeat:no-repeat;
+}
+.ventilation-mount-reference select option{background-color:#121b22;color:#e6f1f3;}
+.ventilation-mount-reference select:focus{border-color:#81ddce;outline:2px solid #81ddce;outline-offset:2px;}
+.ventilation-reference-list{max-height:50vh;overflow-y:auto;overscroll-behavior:contain;min-width:0;}
+.ventilation-reference-card{border:1px solid #53636c;border-radius:.35rem;padding:.37rem;margin:.3rem 0;min-width:0;}
+.ventilation-reference-card summary{min-height:44px;display:list-item;cursor:pointer;padding:.35rem .1rem;box-sizing:border-box;}
+.ventilation-reference-card dl{display:grid;grid-template-columns:minmax(0,36fr) minmax(0,64fr);gap:.17rem .35rem;font-size:.76rem;line-height:1.38;margin:.27rem 0;}
+.ventilation-reference-card dt{color:#bfcbd4;min-width:0;}
+.ventilation-reference-card dd{margin:0;min-width:0;overflow-wrap:anywhere;}
+.ventilation-reference-card a{color:#9ed9d3;text-decoration:underline;text-underline-offset:2px;}
+.ventilation-reference-pose{border-top:1px solid #657982;padding-top:.35rem;}
+.ventilation-reference-depth{display:block;width:100%;max-width:300px;background:#18242d;border-radius:.3rem;}

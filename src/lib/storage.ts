@@ -11,6 +11,7 @@ import { normalizeFixtureSupportGraph, normalizeFixtureWallHosts } from './fixtu
 import { normalizeFacadeSpecification } from './facadeSettings';
 import { sanitizeTenantContextV1 } from './tenantContextV1';
 import { inspectTenantFrontageLayoutsV1 } from './tenantFrontageLayoutsV1';
+import { sanitizeVentilationMountReferencesV1 } from './ventilationMountReferencesV1';
 import { normalizeFootprintModelV4, normalizeProjectFootprintV4, validateFootprintModelV4 } from './projectFootprintV4';
 import {
   hasMeaningfulVerticalRise,
@@ -97,13 +98,15 @@ export function makeDocument(
     ...normalizeLevelPatch({ elevation: level.elevation, height: level.height }),
   })));
   const levelIds = new Set(levels.map((level) => level.id));
-  const { tenantContext: rawTenantContext, tenantFrontageLayouts: rawTenantFrontageLayouts, planningReference: rawPlanningReference, ...baseProject } = project;
+  const { tenantContext: rawTenantContext, tenantFrontageLayouts: rawTenantFrontageLayouts, ventilationMountReferencesV1: rawVentilationMountReferences, planningReference: rawPlanningReference, ...baseProject } = project;
   const tenantContext = rawTenantContext === undefined ? undefined : sanitizeTenantContextV1(rawTenantContext, levelIds);
   if (rawTenantContext !== undefined && !tenantContext) throw new Error('Invalid tenant context');
   const frontages = inspectTenantFrontageLayoutsV1(rawTenantFrontageLayouts, tenantContext ?? undefined, levels);
   if (!frontages.ok) throw new Error('Invalid tenant frontage layouts: ' + frontages.issue);
+  const ventilation = sanitizeVentilationMountReferencesV1(rawVentilationMountReferences);
+  if (!ventilation.ok) throw new Error('Invalid ventilation mount references: ' + ventilation.issue);
   const planningReference = sanitizePlanningReference(rawPlanningReference);
-  const projectWithFacade = { ...baseProject, ...(tenantContext ? { tenantContext } : {}), ...(frontages.layouts === undefined ? {} : { tenantFrontageLayouts: frontages.layouts }), ...(planningReference ? { planningReference } : {}), facade: normalizeFacadeSpecification(project.facade) };
+  const projectWithFacade = { ...baseProject, ...(tenantContext ? { tenantContext } : {}), ...(frontages.layouts === undefined ? {} : { tenantFrontageLayouts: frontages.layouts }), ...(ventilation.references === undefined ? {} : { ventilationMountReferencesV1: ventilation.references }), ...(planningReference ? { planningReference } : {}), facade: normalizeFacadeSpecification(project.facade) };
   const footprint = normalizeProjectFootprintV4(projectWithFacade, { knownLevelIds: [...levelIds] });
   if (!footprint.ok) throw new Error(`Invalid project footprint: ${footprint.issues.map((issue) => issue.code).join(', ')}`);
   const normalizedProject = normalizeProjectPolygon({ ...projectWithFacade, footprint: footprint.model });
@@ -260,9 +263,12 @@ export function parseDocument(raw: string): FloorplanDocument | null {
   const rawTenantFrontageLayouts = (body.project as Record<string,unknown> | undefined)?.tenantFrontageLayouts;
   const frontages = inspectTenantFrontageLayoutsV1(rawTenantFrontageLayouts, sanitizedProject.tenantContext, levels);
   if (!frontages.ok) return null;
+  const rawVentilationMountReferences = (body.project as Record<string,unknown> | undefined)?.ventilationMountReferencesV1;
+  const ventilation = sanitizeVentilationMountReferencesV1(rawVentilationMountReferences);
+  if (!ventilation.ok) return null;
   const normalizedFootprint = normalizeProjectFootprintV4(sanitizedProject, { knownLevelIds: [...levelIds] });
   if (!normalizedFootprint.ok) return null;
-  const project: StoreProject = { ...sanitizedProject, ...(frontages.layouts === undefined ? {} : { tenantFrontageLayouts: frontages.layouts }), footprint: normalizedFootprint.model };
+  const project: StoreProject = { ...sanitizedProject, ...(frontages.layouts === undefined ? {} : { tenantFrontageLayouts: frontages.layouts }), ...(ventilation.references === undefined ? {} : { ventilationMountReferencesV1: ventilation.references }), footprint: normalizedFootprint.model };
   const fallbackLevelId = levels[0].id;
   if (hasInvalidLevelReferences(marker, levelIds, isStrictDocument)) return null;
   const rawVerticalConnections = marker.verticalConnections;
@@ -483,7 +489,7 @@ function sanitizeProject(value: unknown, allowPlanningReference = false): StoreP
         .filter((point): point is { x: number; y: number } => point !== null)
     : undefined;
   // Tenant context is a native-v4 extension: legacy documents cannot silently discard it.
-  if ((v.tenantContext !== undefined || v.tenantFrontageLayouts !== undefined) && !allowPlanningReference) return null;
+  if ((v.tenantContext !== undefined || v.tenantFrontageLayouts !== undefined || v.ventilationMountReferencesV1 !== undefined) && !allowPlanningReference) return null;
   const tenantContext = v.tenantContext === undefined ? undefined : sanitizeTenantContextV1(v.tenantContext);
   if (v.tenantContext !== undefined && !tenantContext) return null;
   const planningReference = allowPlanningReference ? sanitizePlanningReference(v.planningReference) : undefined;

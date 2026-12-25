@@ -729,6 +729,8 @@ export interface StoreProject {
   tenantContext?: TenantContextV1;
   /** Authored conceptual frontage rows; inspect against current context before any use. */
   tenantFrontageLayouts?: TenantFrontageLayoutV1[];
+  /** Optional general-air-return mounting plan references; never fixtures or tenant utility handoffs. */
+  ventilationMountReferencesV1?: import('./lib/gvfrMountReferenceV1').GvfrMountReferenceV1[];
   /** 想定来店客数 /日 */
   expectedCustomers: number;
   staffCount: number;

@@ -1,0 +1,101 @@
+{
+  "scope": "Read-only GVFR reference CSS v2 exact A/B proof; no geometry/fixture/storage/price/BOM/native placement/MEP approval change.",
+  "v1": {
+    "buildSha256": "74f5dfab21ed72be7147b30732c5c094cd9c7d6a3c181e0e8e94944bcea059e7",
+    "checks": 84,
+    "completeV1ProofGitBlob": "4a2cecc50f534865b558483af44a3e3d10267aa7",
+    "receipt": {
+      "bytes": 24808,
+      "sha256": "d50156623231fda21d4a1898e157e7d6e018ed37fda416c96a636cbf9bdf9a4b",
+      "gitBlobSha": "86cb4b3c10367765df6860fbe8ef3f6ac7c77a6e"
+    }
+  },
+  "v2": {
+    "buildSha256": "8025886dbaec9e65f5506cd8405dbc019fdd870d2ba713e5499174f7bfcbfed7",
+    "checks": 105,
+    "receipt": {
+      "bytes": 43277,
+      "sha256": "6171309c3d01c421e5517442aecf8289e06637f3f4916bd0e3b7f59d40e6f815",
+      "gitBlobSha": "eb34e2a11188d36ee8f73c5524bed913c37074d5"
+    }
+  },
+  "sameBuildAccessibility": {
+    "checks": 60,
+    "receipt": {
+      "bytes": 27721,
+      "sha256": "6362c376f66099727da8668a49ab962a79f963d5ab6ae2daa5211e807e4729db",
+      "gitBlobSha": "28cf43a8387676b953b83dea24e43516152577d7"
+    },
+    "finding": "The selected-pose capture clipped the child list at scrollTop59/75/275px. Actual select bottom equals list top; normal-flow, no overlay. Real wheel returns to scrollTop0, all status/host rows hit-tested and all four native Tab summaries focused/hit per width. No true inaccessible overlap."
+  },
+  "cases": [
+    {
+      "width": 1440,
+      "actualChecks": 35,
+      "scrollAccessChecks": 20,
+      "selectHeight": 44,
+      "textContrast": 15.130275058336414,
+      "borderContrast": 3.8379337639921616,
+      "focusContrast": 10.921819344148613,
+      "scrollTopCropped": 59,
+      "selectBottomMinusListTop": 0.0,
+      "scrollTopRestored": 0,
+      "allFourSummariesReachedByNativeTab": true,
+      "allFourStatusAndHostRowsReachable": true,
+      "jsonInvariant": true
+    },
+    {
+      "width": 390,
+      "actualChecks": 35,
+      "scrollAccessChecks": 20,
+      "selectHeight": 44,
+      "textContrast": 15.130275058336414,
+      "borderContrast": 3.8379337639921616,
+      "focusContrast": 10.921819344148613,
+      "scrollTopCropped": 75,
+      "selectBottomMinusListTop": 0.0,
+      "scrollTopRestored": 0,
+      "allFourSummariesReachedByNativeTab": true,
+      "allFourStatusAndHostRowsReachable": true,
+      "jsonInvariant": true
+    },
+    {
+      "width": 320,
+      "actualChecks": 35,
+      "scrollAccessChecks": 20,
+      "selectHeight": 44,
+      "textContrast": 15.130275058336414,
+      "borderContrast": 3.8379337639921616,
+      "focusContrast": 10.921819344148613,
+      "scrollTopCropped": 275,
+      "selectBottomMinusListTop": 0.0,
+      "scrollTopRestored": 0,
+      "allFourSummariesReachedByNativeTab": true,
+      "allFourStatusAndHostRowsReachable": true,
+      "jsonInvariant": true
+    }
+  ],
+  "source": {
+    "css": {
+      "bytes": 2360,
+      "sha256": "555c7914a794b7a4d8a3daf5a068b30878f48886e0fb0377929981c2ee033146",
+      "gitBlobSha": "d95d510b4a8b3af9b3ee03e89b8835268fe70762"
+    },
+    "patch": {
+      "bytes": 3429,
+      "sha256": "fc83d2706fb36ddd2365cd7888c8ab35412654ef07531bebaa2d6aa0961c96de",
+      "gitBlobSha": "73e37eef4a31dd48a8b43d30850e7066a6e2d137"
+    },
+    "runner": {
+      "bytes": 11654,
+      "sha256": "c3e1a10e2ae5336dac63adb44745c99a0a165603212da3bcae0da206bc85e5ec",
+      "gitBlobSha": "a2903f314025a713f6a803f58341419e22becf00"
+    },
+    "scrollRunner": {
+      "bytes": 8012,
+      "sha256": "6c81a0a08cd34b5099a16e6f4ff11af1bfb7f52f4bab0063fbd525758978a289",
+      "gitBlobSha": "169147c6a1c77f36fec2cc449b8590868a34015a"
+    }
+  },
+  "recommendation": "Adopt only scoped CSS v2, do not alter mount/placement/native gates."
+}

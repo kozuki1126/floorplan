@@ -1,5 +1,6 @@
 import { TenantFrontageReference } from './components/TenantFrontageReference';
 import {deriveTenantFrontageGeometry} from './lib/tenantFrontageGeometry';
+import {VentilationMountReferencePanel} from './components/VentilationMountReferencePanel';
 import {TenantFrontageAuthoring} from './components/TenantFrontageAuthoring';
 import {prepareTenantFrontageAuthoringSave,type FrontageAuthoringSession,type FrontageAuthoringState,type AuthoringIssue} from './lib/tenantFrontageAuthoring';
 import { TenantContextPanel, type TenantContextDisplay } from './components/TenantContextReference';
@@ -3372,6 +3373,10 @@ export default function App() {
               state={{projectId:project.id,context:tenantContext,levels,activeLevelId:resolvedActiveLevelId,selectedEdgeId:tenantUI.selectedEdgeId,
                 layouts:project.tenantFrontageLayouts,readOnly:interactionMode==='viewing'||topologyPending}}
               onSave={saveTenantFrontageDraft}
+            />}
+            {rightTab === 'view' && viewMode==='plan' && project.ventilationMountReferencesV1!==undefined && <VentilationMountReferencePanel
+              references={project.ventilationMountReferencesV1}
+              scene={{projectId:project.id,activeLevelId:resolvedActiveLevelId,readOnly:true,levels,walls,ceilings,openings}}
             />}
             {rightTab === 'view' && viewMode==='plan' && reference && referenceStatus && <PlanningReservationPanel
               reference={reference} status={referenceStatus} project={project} activeLevelId={resolvedActiveLevelId} visible={planningVisible}
