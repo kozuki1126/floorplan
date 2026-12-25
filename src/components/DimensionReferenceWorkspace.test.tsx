@@ -1,0 +1,41 @@
+import {describe,it,expect} from 'vitest';
+import {renderToStaticMarkup} from 'react-dom/server';
+import {buildBusinessSampleDocument} from '../lib/businessSampleDocument';
+import {blankReferenceDraft,entryFromDraft,pilotDraft,referenceVersionForEntries} from '../lib/dimensionReferenceWorkspaceState';
+import {DimensionReferenceWorkspaceView,DimensionReferenceMeasurementCard,DimensionReferenceWorkspace} from './DimensionReferenceWorkspace';
+import bakeryText from '../../assets/samples/business-samples-linked.json?raw';
+import treText from '../../assets/samples/bakery-tre-nb-width-trial.json?raw';
+const bakery=()=>buildBusinessSampleDocument(JSON.parse(bakeryText).scenes.find((s:{id:string})=>s.id==='bakery')).document;
+const tre=()=>buildBusinessSampleDocument(JSON.parse(treText)).document;
+const value=<T,>(r:{ok:true;value:T}|{ok:false;reason:string})=>{if(!r.ok)throw Error(r.reason);return r.value;};
+const noop=()=>{};
+const callbacks={onDraft:noop,onSubmit:noop,onSelect:noop,onNew:noop,onUndo:noop,onDelete:noop,onClose:noop,onDiscardClose:noop,onStay:noop,onExport:noop,onImport:noop};
+describe('dimension reference workspace SSR candidate only; actual interactions separate',()=>{
+ it('entry is opt-in empty; no seeded normal fixture and no normal export control',async()=>{
+  const doc=bakery(),raw=JSON.stringify(doc),version=value(await referenceVersionForEntries(raw,doc,[]));
+  const text=renderToStaticMarkup(<DimensionReferenceWorkspaceView doc={doc} draft={blankReferenceDraft('level_ground')} version={version} loading={false} stale={false} error="" canUndo={false} confirmClose={false} {...callbacks}/>);
+  expect(text).toContain('まだ候補はありません');expect(text).toContain('元図面・通常什器・BOM・通常書類を変更しません');expect(text).toContain('参照試験JSONを保存');expect(text).not.toContain('data-reference-result');expect(text).not.toContain('GLB 3Dモデル');expect(JSON.stringify(doc)).toBe(raw);
+  const initial=renderToStaticMarkup(<DimensionReferenceWorkspace document={doc} rawDocument={raw} onClose={noop}/>);expect(initial).toContain('参照条件を確認中');
+ });
+ it('BW selected reference presents actual dimension delta, source and non-registration',async()=>{
+  const doc=bakery(),draft=pilotDraft(doc,'bw186n')!,entry=value(entryFromDraft(draft,'ref:r1')),version=value(await referenceVersionForEntries(JSON.stringify(doc),doc,[entry]));
+  const text=renderToStaticMarkup(<DimensionReferenceMeasurementCard measurement={version.measured[0]}/>);
+  for(const t of ['未採用・視覚HOLD','閉静止モデル W×D×H','元SKUとの別製品比較','±0 / ±0 / -50','88,000円','元メーカー参考価格','未照合','元の配置を置換・変更しません','数量、概算、書類の合計へ追加しません'])expect(text).toContain(t);
+  expect(text).not.toContain('実寸確認済み');
+  expect((text.match(/data-reference-summary=/g)||[]).length).toBe(4);
+  for(const key of ['closed-dimensions','comparison-delta','frame-residual','reference-price'])expect(text).toContain('data-reference-summary="'+key+'"');
+  expect(text).toContain('仮枠未指定');expect(text).toContain('実最大占有・可動・施工・支持・荷重未確認。元の設備要求は未充足。');
+  expect(text).toMatch(/<details class="drw-result-details" data-reference-details="ref:r1">/);expect(text).not.toMatch(/<details[^>]*open=""[^>]*data-reference-details/);
+  expect(text.indexOf('data-reference-summary="reference-price"')).toBeLessThan(text.indexOf('data-reference-details'));
+ });
+ it('TO reference shows residual 108/80 and price separate from unresolved 8 gaps',async()=>{
+  const doc=tre(),raw=JSON.stringify(doc),draft=pilotDraft(doc,'to500-sa1208')!,entry=value(entryFromDraft(draft,'ref:r1')),version=value(await referenceVersionForEntries(raw,doc,[entry]));
+  const text=renderToStaticMarkup(<DimensionReferenceWorkspaceView doc={doc} draft={draft} selectedId={entry.id} version={version} loading={false} stale={false} error="" canUndo={true} confirmClose={false} {...callbacks}/>);
+  for(const t of ['既存未配置要件 8件','状態を変更しない','+108 / +80','190,000円','未採用・視覚HOLD','data-reference-id="ref:r1"','参考の元に戻す'])expect(text).toContain(t);
+  expect(text).toContain('比較元なし');expect(text).toContain('data-reference-summary="frame-residual"');expect(text).toContain('data-reference-details="ref:r1"');expect(doc.fixtures).toHaveLength(9);expect(JSON.stringify(doc)).toBe(raw);
+ });
+ it('stale/close-confirmation state visible with disabled reference form',()=>{
+  const doc=bakery(),draft=blankReferenceDraft('level_ground');const s=renderToStaticMarkup(<DimensionReferenceWorkspaceView doc={doc} draft={draft} loading={false} stale={true} error="" canUndo={false} confirmClose={true} {...callbacks}/>);
+  expect(s).toContain('基準図面が更新されました');expect(s).toContain('保存・変更を停止');expect(s).toContain('参照だけ破棄して閉じる');expect(s).toContain('<fieldset disabled=""');
+ });
+});

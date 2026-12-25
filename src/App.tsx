@@ -1,3 +1,4 @@
+import { DimensionReferenceAppDialog, type DimensionReferenceAppSession } from './components/DimensionReferenceAppDialog';
 import { TenantFrontageReference } from './components/TenantFrontageReference';
 import {deriveTenantFrontageGeometry} from './lib/tenantFrontageGeometry';
 import {VentilationMountReferencePanel} from './components/VentilationMountReferencePanel';
@@ -724,6 +725,7 @@ export default function App() {
   const [activeValidationIssueId, setActiveValidationIssueId] = useState<string | null>(null);
   const [pendingThreeExports, setPendingThreeExports] = useState(0);
   const [topologyPending, setTopologyPending] = useState(false);
+  const [dimensionReferenceSession,setDimensionReferenceSession]=useState<DimensionReferenceAppSession|null>(null);
   const snapStep = 0.25;
 
   const activeLevel = levels.find((level) => level.id === activeLevelId) ?? levels[0];
@@ -972,7 +974,7 @@ export default function App() {
     requestAnimationFrame(() => focusables()[0]?.focus({ preventScroll: true }));
     const containFocus = (event: KeyboardEvent) => {
       // The nested native modal owns Escape and Tab focus; leave the parent drawer open.
-      if ((event.key === 'Escape' || event.key === 'Tab') && document.querySelector('dialog.tenant-frontage-dialog[open],dialog.tenant-frontage-workbench[open],dialog.tenant-concept-dialog[open],dialog.ventilation-authoring-dialog[open],dialog.tc-author-dialog[open]')) return;
+      if ((event.key === 'Escape' || event.key === 'Tab') && document.querySelector('dialog.tenant-frontage-dialog[open],dialog.tenant-frontage-workbench[open],dialog.tenant-concept-dialog[open],dialog.ventilation-authoring-dialog[open],dialog.tc-author-dialog[open],dialog.dimension-reference-app-dialog[open]')) return;
       if (event.key === 'Escape') {
         // A nonempty catalog query clears first; an empty query still closes
         // the drawer. Do not steal an IME's native cancel/composition event.
@@ -2855,7 +2857,7 @@ export default function App() {
   useEffect(() => {
     const handler = (event: KeyboardEvent) => {
       if(tenantConceptActiveRef.current)return; // Read-only conceptual renderer lease.
-      if(document.querySelector('dialog.ventilation-authoring-dialog[open],dialog.tc-author-dialog[open]'))return; // Local draft owns keyboard; no parent fixture/history shortcuts.
+      if(document.querySelector('dialog.ventilation-authoring-dialog[open],dialog.tc-author-dialog[open],dialog.dimension-reference-app-dialog[open]'))return; // Local draft owns keyboard; no parent fixture/history shortcuts.
       const target = event.target as HTMLElement | null;
       if (target && (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName))) return;
       const insideCanvas = Boolean(target?.closest('.editor2d-svg, .three-canvas'));
@@ -3587,7 +3589,12 @@ export default function App() {
               />
             )}
             {rightTab === 'export' && (
-              <ExportPanel readOnly={interactionMode === 'viewing'} document={documentValue} activeLevelId={resolvedActiveLevelId} validation={activeExportValidation} requestGlb={requestGlb} requestThreePng={requestThreePng} onImport={handleImport} />
+              <>
+                <div className="dimension-reference-entry">
+                  <button type="button" className="secondary wide" aria-haspopup="dialog" disabled={topologyPending||pendingThreeExports>0||appDialog.open||tenantConceptActive||!!dimensionReferenceSession} onClick={event=>setDimensionReferenceSession({document:documentValue,levelId:resolvedActiveLevelId,opener:event.currentTarget})}>寸法参考候補（別作業）</button>
+                </div>
+                <ExportPanel readOnly={interactionMode === 'viewing'} document={documentValue} activeLevelId={resolvedActiveLevelId} validation={activeExportValidation} requestGlb={requestGlb} requestThreePng={requestThreePng} onImport={handleImport} />
+              </>
             )}
           </div>
         </aside>}
@@ -3608,6 +3615,7 @@ export default function App() {
         {activeLevelLocked && <span className="workspace-state"><span className="status-wide">階ロック中 · 解除まで編集不可</span><span className="status-compact">階ロック</span></span>}
       </footer>
     </div>
+    {dimensionReferenceSession&&<DimensionReferenceAppDialog session={dimensionReferenceSession} currentDocument={documentValue} currentLevelId={resolvedActiveLevelId} onClose={()=>setDimensionReferenceSession(null)}/>}
     {appDialog.portal}
     </>
   );

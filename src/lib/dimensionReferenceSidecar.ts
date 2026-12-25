@@ -1,0 +1,192 @@
+/** Pure opt-in dimension-reference sidecar V1. Not a FloorplanDocument, fixture,
+ * normal catalog entry, model admission, price record, or export extension.
+ * No mutation, browser/storage access, normal registry, or renderer import.
+ * All measurements are modeled closed reference only; real occupancy and
+ * installation/safety/loads/clearance remain unverified.
+ */
+import type { FloorplanDocument, Point } from '../types';
+import { fixturePolygon, zonePolygon, polygonInsideProjectFootprint, polygonIntersectionArea, resolveProjectFootprintRegions2D } from './geometry';
+import { normalizeProjectFootprintV4 } from './projectFootprintV4';
+
+export const DIMENSION_REFERENCE_SCOPE='dimension-reference-only' as const;
+type Mm3=readonly [number,number,number];
+type RectMm=readonly [number,number,number,number];
+type BoundsMm=readonly [number,number,number,number,number,number];
+export type ReferenceCandidateKey='bw186n'|'to500-sa1208';
+interface ReferenceCandidate {
+ readonly candidateKey:ReferenceCandidateKey; readonly maker:string; readonly model:string; readonly sku:string;
+ readonly sourceUrl:string; readonly nominalMm:Mm3; readonly modelClosedBoundsMm:BoundsMm;
+ readonly realOccupiedMm:null; readonly operatingClearanceMm:null; readonly nearSha256:string; readonly nearByteLength:number;
+ readonly rawArchiveBlob:string; readonly visual:'HOLD'; readonly adoption:'not-registered'; readonly referencePriceExTaxYen:number;
+ readonly priceObservedJst:string; readonly priceSourceUrl:string; readonly uncertainty:string;
+}
+function freezeCandidate<T extends ReferenceCandidate>(v:T):T {
+ return Object.freeze({...v,nominalMm:Object.freeze([...v.nominalMm]) as Mm3,modelClosedBoundsMm:Object.freeze([...v.modelClosedBoundsMm]) as BoundsMm}) as T;
+}
+const CATALOG:Readonly<Record<ReferenceCandidateKey,ReferenceCandidate>>=Object.freeze({
+ 'bw186n':freezeCandidate({candidateKey:'bw186n',maker:'マルゼン',model:'BW-186N',sku:'BW-186N',sourceUrl:'https://www.maruzen-kitchen.co.jp/pdf/syouninzu/BW-186N.pdf',nominalMm:[1800,600,800],modelClosedBoundsMm:[-900,-300,0,900,300,800],realOccupiedMm:null,operatingClearanceMm:null,nearSha256:'f8c2fb9ffb8c729d5935eb13d9dbdb7e9db9c5556b368d2abc17b47bcff6a054',nearByteLength:165220,rawArchiveBlob:'574859b2f861ca6508dc02902054716c8d6272e3',visual:'HOLD',adoption:'not-registered',referencePriceExTaxYen:88000,priceObservedJst:'2026-12-26',priceSourceUrl:'https://www.maruzen-kitchen.co.jp/product/work-equipment/cooking-table/item-ct_030/',uncertainty:'閉静止原寸参考、仕上・実荷重・支持・衛生・施工未確認。'}),
+ 'to500-sa1208':freezeCandidate({candidateKey:'to500-sa1208',maker:'スギコ産業株式会社',model:'TO-500',sku:'SA1208 / 000000001458',sourceUrl:'https://shop.sugico.co.jp/view/item/000000001458?category_page_id=all_items',nominalMm:[412,570,700],modelClosedBoundsMm:[-206,-285,0,206,285,700],realOccupiedMm:null,operatingClearanceMm:null,nearSha256:'bde6578e3ade014f085294b8fc447cd4b3b6fde2e1caba183f38cd56897f8781',nearByteLength:91656,rawArchiveBlob:'96ba970f53a6d48135dbe534d90d76adc72764ef',visual:'HOLD',adoption:'not-registered',referencePriceExTaxYen:190000,priceObservedJst:'2026-12-26',priceSourceUrl:'https://sugico.co.jp/wp/wp-content/uploads/2025/02/HCJ2025-3.pdf#page=7',uncertainty:'閉空モデル参考。実最大・蓋開閉・旋回・容量・支持・荷重・衛生・施工未確認。'})
+});
+export function dimensionReferenceCandidates():readonly ReferenceCandidate[] {return Object.freeze(Object.values(CATALOG));}
+export interface ReferenceEntry {
+ readonly id:string; readonly candidateKey:ReferenceCandidateKey; readonly nearSha256:string; readonly levelId:string;
+ readonly xMm:number; readonly yMm:number; readonly rotationDeg:number;
+ /** A comparison ID only. Never removes/hides/replaces the normal fixture. */
+ readonly comparisonFixtureId?:string;
+ /** Conceptual separate frame, not a normal gap or actual clearance. */
+ readonly frameMm?:RectMm;
+}
+export interface DimensionReferenceSidecar {
+ readonly app:'floorplan-dimension-reference';
+ readonly schemaVersion:1;
+ readonly scope:typeof DIMENSION_REFERENCE_SCOPE;
+ readonly base:{readonly projectId:string;readonly documentVersion:4;readonly rawSha256:string};
+ readonly entries:readonly ReferenceEntry[];
+}
+type FailReason='invalid-base'|'invalid-sidecar'|'base-mismatch'|'unknown-candidate'|'source-mismatch'|'invalid-identity'|'invalid-level'|'invalid-pose'|'invalid-comparison'|'invalid-frame'|'invalid-footprint';
+export interface ReferenceFailure {readonly ok:false;readonly reason:FailReason;}
+export type ReferenceResult<T>={readonly ok:true;readonly value:T}|ReferenceFailure;
+const fail=(reason:FailReason):ReferenceFailure=>({ok:false,reason});
+const ok=<T>(value:T):ReferenceResult<T>=>({ok:true,value});
+const record=(value:unknown):value is Record<string,unknown>=>!!value&&typeof value==='object'&&!Array.isArray(value);
+const keys=(v:Record<string,unknown>,allowed:readonly string[],required:readonly string[])=>Object.keys(v).every(k=>allowed.includes(k))&&required.every(k=>Object.prototype.hasOwnProperty.call(v,k));
+const unique=(items:readonly string[])=>items.every(x=>typeof x==='string'&&x.trim().length>0)&&new Set(items).size===items.length;
+const bounded=(v:unknown):v is number=>typeof v==='number'&&Number.isFinite(v)&&Math.abs(v)<=10_000_000;
+const positive=(v:unknown):v is number=>bounded(v)&&v>0;
+const hashPattern=/^[0-9a-f]{64}$/;
+const referenceIdPattern=/^ref:[a-z0-9][a-z0-9_-]{0,63}$/;
+const knownKey=(v:unknown):v is ReferenceCandidateKey=>typeof v==='string'&&Object.prototype.hasOwnProperty.call(CATALOG,v);
+function validBaseGeometry(doc:Readonly<FloorplanDocument>):boolean {
+ if(doc.app!=='floorplan'||doc.version!==4||typeof doc.project?.id!=='string'||!doc.project.id.trim()||!Array.isArray(doc.levels)||!Array.isArray(doc.fixtures)||!Array.isArray(doc.obstacles)||!Array.isArray(doc.zones))return false;
+ if(!positive(doc.project.frontage)||!positive(doc.project.depth)||!normalizeProjectFootprintV4(doc.project).ok)return false;
+ if(!unique(doc.levels.map(l=>l.id))||!unique(doc.fixtures.map(f=>f.id))||!unique(doc.obstacles.map(f=>f.id))||!unique(doc.zones.map(f=>f.id)))return false;
+ const levelIds=new Set(doc.levels.map(l=>l.id));
+ const validRect=(r:{x:number;y:number;width:number;depth:number;levelId:string})=>levelIds.has(r.levelId)&&[r.x,r.y].every(v=>bounded(v)&&bounded(v*1000))&&positive(r.width)&&positive(r.width*1000)&&positive(r.depth)&&positive(r.depth*1000);
+ if(!doc.levels.every(l=>bounded(l.elevation)&&bounded(l.elevation*1000)&&positive(l.height)&&positive(l.height*1000)))return false;
+ if(!doc.fixtures.every(f=>validRect(f)&&bounded(f.rotation)&&(f.height===undefined||positive(f.height)&&positive(f.height*1000))))return false;
+ if(!doc.obstacles.every(validRect)||!doc.zones.every(z=>validRect(z)&&(!z.polygon||(z.polygon.length>=3&&z.polygon.every(p=>bounded(p.x)&&bounded(p.y)&&bounded(p.x*1000)&&bounded(p.y*1000))))))return false;
+ const pr=doc.project.planningReference;
+ if(pr&&(!levelIds.has(pr.origin.sourceLevelId)||!unique(pr.gaps.map(g=>g.key))||!pr.gaps.every(g=>!g.rectMm||g.rectMm.length===4&&bounded(g.rectMm[0])&&bounded(g.rectMm[1])&&positive(g.rectMm[2])&&positive(g.rectMm[3]))))return false;
+ return true;
+}
+async function bindBase(raw:string,doc:Readonly<FloorplanDocument>):Promise<ReferenceResult<DimensionReferenceSidecar['base']>>{
+ try{
+  // Exact raw bytes bound to the caller's current normalized document, not a supplied SHA.
+  // If parser/serializer representations differ, caller must produce fresh exact
+  // current-document JSON; never silently rebase or normalize a stale sidecar.
+  if(typeof raw!=='string'||raw.length>16_000_000||!validBaseGeometry(doc))return fail('invalid-base');
+  const canonical=JSON.stringify(JSON.parse(raw));if(canonical!==JSON.stringify(doc))return fail('invalid-base');
+  if(!globalThis.crypto?.subtle)return fail('invalid-base');
+  const digest=await globalThis.crypto.subtle.digest('SHA-256',new TextEncoder().encode(raw));
+  if(canonical!==JSON.stringify(doc))return fail('invalid-base');
+  return ok(Object.freeze({projectId:doc.project.id,documentVersion:4 as const,rawSha256:Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join('')}));
+ }catch{return fail('invalid-base');}
+}
+function validateEntries(entries:unknown,doc:Readonly<FloorplanDocument>):ReferenceResult<readonly ReferenceEntry[]> {
+ if(!Array.isArray(entries)||entries.length>20)return fail('invalid-sidecar');
+ const seen=new Set<string>(),comparisons=new Set<string>(),out:ReferenceEntry[]=[];
+ for(const v of entries){
+  if(!record(v)||!keys(v,['id','candidateKey','nearSha256','levelId','xMm','yMm','rotationDeg','comparisonFixtureId','frameMm'],['id','candidateKey','nearSha256','levelId','xMm','yMm','rotationDeg']))return fail('invalid-sidecar');
+  if(typeof v.id!=='string'||!referenceIdPattern.test(v.id)||seen.has(v.id)||doc.fixtures.some(f=>f.id===v.id))return fail('invalid-identity');
+  seen.add(v.id);
+  if(!knownKey(v.candidateKey))return fail('unknown-candidate');
+  const c=CATALOG[v.candidateKey];
+  if(v.nearSha256!==c.nearSha256)return fail('source-mismatch');
+  if(typeof v.levelId!=='string'||doc.levels.filter(l=>l.id===v.levelId).length!==1)return fail('invalid-level');
+  if(!bounded(v.xMm)||!bounded(v.yMm)||!bounded(v.rotationDeg)||v.rotationDeg<0||v.rotationDeg>=360)return fail('invalid-pose');
+  if(!resolveProjectFootprintRegions2D(doc.project,v.levelId).ok)return fail('invalid-footprint');
+  let comparisonFixtureId:string|undefined;
+  if(Object.prototype.hasOwnProperty.call(v,'comparisonFixtureId')){
+   if(typeof v.comparisonFixtureId!=='string'||!v.comparisonFixtureId.trim()||comparisons.has(v.comparisonFixtureId))return fail('invalid-comparison');
+   const t=doc.fixtures.filter(f=>f.id===v.comparisonFixtureId);
+   if(t.length!==1||t[0].levelId!==v.levelId||t[0].phase==='demolish'||t[0].placementMode!=='floor'||t[0].supportFixtureId!==undefined||t[0].hostWallId!==undefined||t[0].hostWallSide!==undefined||t[0].wallMountBaseElevation!==undefined||t[0].height===undefined||doc.fixtures.some(f=>f.supportFixtureId===v.comparisonFixtureId))return fail('invalid-comparison');
+   comparisonFixtureId=v.comparisonFixtureId;comparisons.add(comparisonFixtureId);
+  }
+  let frameMm:RectMm|undefined;
+  if(Object.prototype.hasOwnProperty.call(v,'frameMm')){
+   if(!Array.isArray(v.frameMm)||v.frameMm.length!==4||!bounded(v.frameMm[0])||!bounded(v.frameMm[1])||!positive(v.frameMm[2])||!positive(v.frameMm[3]))return fail('invalid-frame');
+   frameMm=Object.freeze([v.frameMm[0],v.frameMm[1],v.frameMm[2],v.frameMm[3]]);
+  }
+  out.push(Object.freeze({id:v.id,candidateKey:v.candidateKey,nearSha256:c.nearSha256,levelId:v.levelId,xMm:v.xMm,yMm:v.yMm,rotationDeg:v.rotationDeg,...(comparisonFixtureId!==undefined?{comparisonFixtureId}:{}),...(frameMm?{frameMm}:{})}));
+ }
+ return ok(Object.freeze(out));
+}
+export async function createDimensionReferenceSidecar(rawBase:string,doc:Readonly<FloorplanDocument>,entries:unknown):Promise<ReferenceResult<DimensionReferenceSidecar>>{
+ const base=await bindBase(rawBase,doc);if(!base.ok)return base;
+ try{const valid=validateEntries(entries,doc);if(!valid.ok)return valid;
+ return ok(Object.freeze({app:'floorplan-dimension-reference' as const,schemaVersion:1 as const,scope:DIMENSION_REFERENCE_SCOPE,base:base.value,entries:valid.value}));}catch{return fail('invalid-sidecar');}
+}
+export async function parseDimensionReferenceSidecar(rawSidecar:string,rawBase:string,doc:Readonly<FloorplanDocument>):Promise<ReferenceResult<DimensionReferenceSidecar>>{
+ try{
+  if(typeof rawSidecar!=='string'||rawSidecar.length>256_000)return fail('invalid-sidecar');
+  const v:unknown=JSON.parse(rawSidecar);
+  if(!record(v)||!keys(v,['app','schemaVersion','scope','base','entries'],['app','schemaVersion','scope','base','entries'])||v.app!=='floorplan-dimension-reference'||v.schemaVersion!==1||v.scope!==DIMENSION_REFERENCE_SCOPE||!record(v.base)||!keys(v.base,['projectId','documentVersion','rawSha256'],['projectId','documentVersion','rawSha256'])||typeof v.base.projectId!=='string'||v.base.documentVersion!==4||typeof v.base.rawSha256!=='string'||!hashPattern.test(v.base.rawSha256))return fail('invalid-sidecar');
+  const base=await bindBase(rawBase,doc);if(!base.ok)return base;
+  if(base.value.projectId!==v.base.projectId||base.value.rawSha256!==v.base.rawSha256)return fail('base-mismatch');
+  const valid=validateEntries(v.entries,doc);if(!valid.ok)return valid;
+  return ok(Object.freeze({app:'floorplan-dimension-reference' as const,schemaVersion:1 as const,scope:DIMENSION_REFERENCE_SCOPE,base:base.value,entries:valid.value}));
+ }catch{return fail('invalid-sidecar');}
+}
+export async function exportDimensionReferenceSidecar(sidecar:unknown,rawBase:string,doc:Readonly<FloorplanDocument>):Promise<ReferenceResult<string>>{
+ // Separate sidecar JSON only. Never call normal project/export routines.
+ try{const checked=await parseDimensionReferenceSidecar(JSON.stringify(sidecar),rawBase,doc);return checked.ok?ok(JSON.stringify(checked.value,null,2)):checked;}catch{return fail('invalid-sidecar');}
+}
+interface ReferenceAabbMm {readonly minX:number;readonly minY:number;readonly maxX:number;readonly maxY:number;}
+interface ReferenceOverlap {
+ readonly kind:'fixture'|'obstacle'|'zone'|'gap-reference'|'reference';readonly id:string;readonly aabbPositiveAreaMm2:number;
+ readonly polygonPositiveAreaMm2:number;readonly relation:'comparison-original'|'other-geometry'|'descriptive-zone'|'unplaced-gap-reference'|'other-reference';
+}
+const areaToleranceMm2=.001; // numerical classification only, not clearance.
+const boundMm=(p:Point[]):ReferenceAabbMm=>({minX:Math.min(...p.map(q=>q.x))*1000,minY:Math.min(...p.map(q=>q.y))*1000,maxX:Math.max(...p.map(q=>q.x))*1000,maxY:Math.max(...p.map(q=>q.y))*1000});
+const rect=(x:number,y:number,w:number,d:number):Point[]=>[{x,y},{x:x+w,y},{x:x+w,y:y+d},{x,y:y+d}];
+const modelSize=(c:ReferenceCandidate):Mm3=>[c.modelClosedBoundsMm[3]-c.modelClosedBoundsMm[0],c.modelClosedBoundsMm[4]-c.modelClosedBoundsMm[1],c.modelClosedBoundsMm[5]-c.modelClosedBoundsMm[2]];
+function projected(e:ReferenceEntry):Point[]{
+ const [w,d]=modelSize(CATALOG[e.candidateKey]);const cx=(e.xMm+w/2)/1000,cy=(e.yMm+d/2)/1000,a=e.rotationDeg*Math.PI/180,cs=Math.cos(a),sn=Math.sin(a);
+ return rect(-w/2000,-d/2000,w/1000,d/1000).map(p=>({x:cx+p.x*cs-p.y*sn,y:cy+p.x*sn+p.y*cs}));
+}
+function overlap(p:Point[],q:Point[],kind:ReferenceOverlap['kind'],id:string,relation:ReferenceOverlap['relation']):ReferenceOverlap|undefined{
+ const a=boundMm(p),b=boundMm(q);const broad=Math.max(0,Math.min(a.maxX,b.maxX)-Math.max(a.minX,b.minX))*Math.max(0,Math.min(a.maxY,b.maxY)-Math.max(a.minY,b.minY));
+ if(broad<=areaToleranceMm2)return undefined;
+ const area=polygonIntersectionArea(p,q)*1_000_000;
+ if(!Number.isFinite(area))throw Error('invalid polygon area');
+ return {kind,id,aabbPositiveAreaMm2:broad,polygonPositiveAreaMm2:area>areaToleranceMm2?area:0,relation};
+}
+export interface ReferenceMeasurement {
+ readonly id:string;readonly candidate:ReferenceCandidate;readonly levelId:string;readonly flBottomMm:0;readonly flTopMm:number;
+ readonly modelClosedMm:Mm3;readonly aabbMm:ReferenceAabbMm;readonly polygonMm:readonly {x:number;y:number}[];
+ readonly footprint:'inside-reference'|'outside-reference';readonly overlaps:readonly ReferenceOverlap[];
+ readonly frame?:{readonly sizeResidualMm:readonly [number,number];readonly sideResidualMm:readonly [number,number,number,number];readonly containsAabb:boolean;readonly scope:'conceptual-frame-not-clearance'};
+ readonly comparison?:{readonly originalFixtureId:string;readonly originalMaker:string|null;readonly originalModel:string|null;readonly originalMm:Mm3;readonly deltaMm:Mm3;readonly originalUserUnitCostYen:number|null;readonly existingManufacturerReferencePrice:null;readonly scope:'comparison-only-not-substitution'};
+ readonly sourceRoutes:'not-materialized-in-project'|'unverified-extra-route-data';readonly checksExcluded:readonly string[];
+ readonly candidateReferencePrice:{readonly yen:number;readonly dateJst:string;readonly sourceUrl:string;readonly scope:'manufacturer-ex-tax-reference-not-budget'};
+ readonly fulfillment:false;readonly physicalCertification:false;readonly defaultExport:false;
+}
+export async function measureDimensionReferenceSidecar(sidecar:unknown,rawBase:string,doc:Readonly<FloorplanDocument>):Promise<ReferenceResult<readonly ReferenceMeasurement[]>>{
+ try {
+  const checked=await parseDimensionReferenceSidecar(JSON.stringify(sidecar),rawBase,doc);if(!checked.ok)return checked;
+  if(JSON.stringify(JSON.parse(rawBase))!==JSON.stringify(doc))return fail('invalid-base');
+  const entries=checked.value.entries;
+  return ok(entries.map(e=>{
+   const c=CATALOG[e.candidateKey],m=modelSize(c),p=projected(e),aabb=boundMm(p),hits:ReferenceOverlap[]=[];
+   const add=(q:Point[],kind:ReferenceOverlap['kind'],id:string,relation:ReferenceOverlap['relation'])=>{const h=overlap(p,q,kind,id,relation);if(h)hits.push(h);};
+   doc.fixtures.filter(f=>f.levelId===e.levelId&&f.phase!=='demolish').forEach(f=>add(fixturePolygon(f),'fixture',f.id,f.id===e.comparisonFixtureId?'comparison-original':'other-geometry'));
+   doc.obstacles.filter(o=>o.levelId===e.levelId).forEach(o=>add(rect(o.x,o.y,o.width,o.depth),'obstacle',o.id,'other-geometry'));
+   doc.zones.filter(z=>z.levelId===e.levelId).forEach(z=>add(zonePolygon(z),'zone',z.id,'descriptive-zone'));
+   const pr=doc.project.planningReference;
+   if(pr?.origin.sourceLevelId===e.levelId)pr.gaps.forEach(g=>{if(g.rectMm)add(rect(g.rectMm[0]/1000,g.rectMm[1]/1000,g.rectMm[2]/1000,g.rectMm[3]/1000),'gap-reference',g.key,'unplaced-gap-reference');});
+   entries.filter(o=>o!==e&&o.levelId===e.levelId).forEach(o=>add(projected(o),'reference',o.id,'other-reference'));
+   const target=e.comparisonFixtureId?doc.fixtures.find(f=>f.id===e.comparisonFixtureId):undefined;
+   const comparison=target&&target.height!==undefined?{
+    originalFixtureId:target.id,originalMaker:target.manufacturer??null,originalModel:target.model??null,
+    originalMm:[target.width*1000,target.depth*1000,target.height*1000] as Mm3,
+    deltaMm:[m[0]-target.width*1000,m[1]-target.depth*1000,m[2]-target.height*1000] as Mm3,
+    originalUserUnitCostYen:typeof target.unitCostYen==='number'&&Number.isFinite(target.unitCostYen)&&target.unitCostYen>=0?target.unitCostYen:null,
+    existingManufacturerReferencePrice:null,scope:'comparison-only-not-substitution' as const,
+   }:undefined;
+   const frame=e.frameMm?{sizeResidualMm:[e.frameMm[2]-(aabb.maxX-aabb.minX),e.frameMm[3]-(aabb.maxY-aabb.minY)] as const,sideResidualMm:[aabb.minX-e.frameMm[0],e.frameMm[0]+e.frameMm[2]-aabb.maxX,aabb.minY-e.frameMm[1],e.frameMm[1]+e.frameMm[3]-aabb.maxY] as const,containsAabb:aabb.minX>=e.frameMm[0]-.001&&aabb.maxX<=e.frameMm[0]+e.frameMm[2]+.001&&aabb.minY>=e.frameMm[1]-.001&&aabb.maxY<=e.frameMm[1]+e.frameMm[3]+.001,scope:'conceptual-frame-not-clearance' as const}:undefined;
+   // Uses validated v4 authoritative per-level footprint or explicit legacy shell;
+   // invalid v4 is rejected above. Tiny numerical tolerance only.
+   return {id:e.id,candidate:c,levelId:e.levelId,flBottomMm:0 as const,flTopMm:m[2],modelClosedMm:m,aabbMm:aabb,polygonMm:p.map(q=>({x:q.x*1000,y:q.y*1000})),footprint:polygonInsideProjectFootprint(p,doc.project,e.levelId,.000001)?'inside-reference':'outside-reference',overlaps:hits,...(frame?{frame}:{}),...(comparison?{comparison}:{}),sourceRoutes:pr&&Object.prototype.hasOwnProperty.call(pr,'routes')?'unverified-extra-route-data':'not-materialized-in-project',checksExcluded:['walls/openings','vertical clearance/storey','fixture/service/access working envelopes','actual route/egress','support/load/operation/installation'],candidateReferencePrice:{yen:c.referencePriceExTaxYen,dateJst:c.priceObservedJst,sourceUrl:c.priceSourceUrl,scope:'manufacturer-ex-tax-reference-not-budget'},fulfillment:false,physicalCertification:false,defaultExport:false} satisfies ReferenceMeasurement;
+  }));
+ }catch{return fail('invalid-base');}
+}
