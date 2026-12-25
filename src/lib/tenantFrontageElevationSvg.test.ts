@@ -179,3 +179,22 @@ describe('app-authored full UUID schedule lines',()=>{
   expect(JSON.stringify([c,layout])).toBe(before);
  });
 });
+
+describe('A3 physical print calibration witness',()=>{
+ it.each([[4,20,1000],[8,50,2500]] as const)('keeps scale and existing geometry, %sm at 1:%s maps 50 paper mm to %s model mm',(width,scale,model)=>{
+  const c=context([{x:0,y:0},{x:width,y:0},{x:width,y:12},{x:0,y:12}]);
+  const ls=[l([panel('calibration-control',rect(0,width*1000,0,2600))])],before=JSON.stringify([c,ls]);
+  const r=ok(c,ls,'edge2'),s=r.svg;
+  expect(r.scale).toBe(scale);expect(n(tag(s,'elevation-profile'),'data-frame-paper-width')*scale).toBe(width*1000);
+  const g=s.match(/<g data-role="print-scale-check"[^>]*>[\s\S]*?<\/g>/g);
+  expect(g).toHaveLength(1);const span=tag(g![0]!,'print-scale-span'),group=tag(g![0]!,'print-scale-check');
+  expect(n(group,'data-paper-length-mm')).toBe(50);expect(n(group,'data-model-length-mm')).toBe(model);expect(n(group,'data-scale-denominator')).toBe(scale);
+  expect(n(span,'x2')-n(span,'x1')).toBe(50);expect(n(span,'y1')).toBe(n(span,'y2'));
+  const ticks=[...g![0]!.matchAll(/<line[^>]*data-role="print-scale-tick"[^>]*>/g)].map(x=>x[0]!);
+  expect(ticks.map(t=>n(t,'data-paper-station-mm'))).toEqual([0,25,50]);expect(ticks.map(t=>n(t,'x1'))).toEqual([345,370,395]);
+  expect(ticks.every(t=>n(t,'x1')===n(t,'x2')&&n(t,'y1')<289&&n(t,'y2')>289)).toBe(true);
+  expect(g![0]).toContain('印刷確認（図上50 mm）');expect(g![0]).toContain('実寸 '+model+' mm');
+  expect(s).toContain('印刷時は実際のサイズ');expect(s).toContain('概念・施工/承認未確認');
+  expect(JSON.stringify([c,ls])).toBe(before);
+ });
+});

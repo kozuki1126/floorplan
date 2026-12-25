@@ -264,6 +264,16 @@ function buildTenantFrontageElevationSvgAtScale(
  for(const k of order){const r=ROLES[k]!;
   a.push(`<rect x="${lx}" y="279" width="4" height="3.5" fill="${r.fill}" stroke="${r.stroke}" stroke-width=".25"${r.dash?` stroke-dasharray="${r.dash}"`:''}/>`,text(lx+5.5,282,r.label,2.6));lx+=75;}
  a.push(text(10,288,'無着色域は未割当・入口等であり構造壁ではない。斜辺の表示寸法は0.1mm丸め、図形は正本値。印刷時は実際のサイズ。',2.8),
-  text(10,292,'本図は保存済み概念資料の独立参照。通常の平面図・什器図・数量・費用・施工図・承認出力とは別。',2.8),'</svg>');
+  text(10,292,'本図は保存済み概念資料の独立参照。通常の平面図・什器図・数量・費用・施工図・承認出力とは別。',2.8),
+  // Independent paper-length witness in the unused right footer. The tick
+  // centre distance is exactly 50 paper mm at either already chosen scale.
+  // No geometry resize or scale selection change. Actual printer calibration
+  // remains the reader's measurement, not an output certification.
+  `<g data-role="print-scale-check" data-paper-length-mm="50" data-model-length-mm="${50*scale}" data-scale-denominator="${scale}" stroke="#34464c" stroke-width=".20">`,
+  text(370,286,'印刷確認（図上50 mm）',2.6,' stroke="none" text-anchor="middle"'),
+  line(345,289,395,289,'data-role="print-scale-span"'),
+  ...[345,370,395].map((x,i)=>line(x,287.8,x,290.2,`data-role="print-scale-tick" data-paper-station-mm="${i*25}"`)),
+  text(370,293,`実寸 ${50*scale} mm`,2.6,' stroke="none" text-anchor="middle"'),
+  '</g>','</svg>');
  return {ok:true,svg:a.join('\n'),profile:TENANT_ELEVATION_PROFILE,scale,edgeId,layoutId:layout.id,omittedUnknownCount:entries.filter(r=>r.key==='unknown-omitted').length,reviewIssues:[...m.reviewIssues]};
 }

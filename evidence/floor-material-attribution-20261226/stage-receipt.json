@@ -1,0 +1,29 @@
+{
+  "status": "STATIC_ONLY_NOT_BUILT",
+  "base": "/workspace/scratch/ccdb7c42ce26/atomic-adopted-metrics-estimate-current",
+  "candidate": "/workspace/scratch/ccdb7c42ce26/metrics-adopted-mpr61-floor-material-timing-current",
+  "changed": [
+    {
+      "path": "src/lib/threeMaterials.ts",
+      "before": "6660f1d71038fb67189fd12ccdcb01620e92cf29e240d77213d8e245bafc4bfb",
+      "after": "f11437036bb27499009f4574dba94325c4161b7893457f09a8b142f2d0917024"
+    },
+    {
+      "path": "src/components/ThreePreview.tsx",
+      "before": "1727f9646d3b5510bcc7a25cb07a293b8edce23e85471ee87b38d6b93ac9c5e3",
+      "after": "1864dc039578d6d3c0175443eed7605747132aeda0273d865a4a0fb1857a2ade"
+    }
+  ],
+  "unchangedSourceAndAssetFiles": 935,
+  "distCopied": false,
+  "flag": "VITE_MPR61_FLOOR_MATERIAL_TIMING_DIAGNOSTIC=1",
+  "query": "floorMaterialTiming=1",
+  "manifestSha": "bcef20ef18c0bc385049d137e475de727c5dc70aad1c73312556c1e6563b144d",
+  "baseSourceUntouched": true,
+  "tests": "not run",
+  "proofHashes": {
+    "floor-material-timing.patch": "038f06b8391ba025d3cf0deb684eb1190cfcd983263e0667b8c2060c10ffc0c4",
+    "run-mpr61-floor-material-timing.py": "41264a37d13d0733cfa5fefcd85c251dd7ddcabf772f5eb5919045b1a37587af",
+    "compare-mpr61-floor-material-timing.py": "bd0bc569890386f3f62866b14efa64fc2314db70574bf9a0a819da9e781d3a94"
+  }
+}

@@ -4,6 +4,7 @@ import {verifyTenantPdfFontPack,type VerifiedTenantPdfFontPack} from './tenantFr
 import {TENANT_PDF_FONT_PACK_PATH} from './tenantFrontagePdfFontCoverage';
 import type {Level,TenantContextV1,TenantFrontageLayoutV1} from '../types';
 import {buildTenantFrontageNativePdf} from './tenantFrontageElevationPdf';
+import {buildTenantFrontageElevationSvg} from './tenantFrontageElevationSvg';
 import type {TenantElevationDownloadInput} from './tenantFrontageElevationDownload';
 const level:Level={id:'ground',name:'1階',height:3.5,elevation:1.2345,locked:false};
 const source={state:'reference',label:'合成参考資料（承認なし）',documentRef:'図面 A & B',recordedOn:'2026-12-25'} as const;
@@ -51,4 +52,16 @@ describe('separate native tenant PDF with bounded CJK proof',()=>{
   const c=context();c.unitName='未対応😀髙';
   const r=buildTenantFrontageNativePdf({...input,context:c},fonts);expect(r).toMatchObject({ok:false,issue:'font-glyph-hold'});expect('buffer'in r).toBe(false);
  });
+});
+
+it('print witness uses existing supported native font and line dialect at both physical scales',()=>{
+ for(const [w,scale] of [[4,20],[8,50]] as const){
+  const c=context(w),one={...layout,elements:[{id:'panel',kind:'panel' as const,panelKind:'opaque' as const,evidence:source,rect:{startStationMm:0,endStationMm:w*1000,bottomFlMm:0,topFlMm:2600}}]};
+  const sourceSvg=buildTenantFrontageElevationSvg(c,[level],[one],'edge-2');if(!sourceSvg.ok)throw Error(sourceSvg.issue);
+  const expectTexts=[...sourceSvg.svg.matchAll(/<text\b/g)].length;
+  const r=buildTenantFrontageNativePdf({...input,context:c,layouts:[one]},fonts);if(!r.ok)throw Error(JSON.stringify(r));
+  expect(r.scale).toBe(scale);expect(r.textOps).toBe(expectTexts);expect(r.imageOps).toBe(0);
+  expect(sourceSvg.svg).toContain('data-model-length-mm="'+(scale*50)+'"');
+  expect(new TextDecoder().decode(r.buffer)).toContain('/ToUnicode');
+ }
 });
