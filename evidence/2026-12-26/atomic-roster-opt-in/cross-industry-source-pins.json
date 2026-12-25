@@ -1,0 +1,560 @@
+{
+  "scope": "QA-only complete subset of live full source; not production sample, source asset static integrity only, not actual authentication/render",
+  "sourceFiles": {
+    "src/components/ThreePreview.tsx": "8798c285997083b123904a990ef920ee9b01c262701b2425731b8131eb152f35",
+    "src/lib/verifiedImportRegistry.ts": "e5e67dd41664c98efc2b107f1b306d312c04994c148ae6ab48cc6b889e1b624d",
+    "src/lib/businessSampleLibrary.ts": "50c047f5bf8cd64dba28aecb3dfb121015fefc7ff9cc3388a4b285f77061cb75",
+    "src/data/fixtureAssets.ts": "29854cde909c2013539a12fe92be7cc85d06ec8857d9e36890a6d31871feca66",
+    "src/lib/atomicNativePreview.ts": "6a0b0cab3d38e44707d35fc9200d0b4bc71a20021c0b2e63b1bbf733c31073d6",
+    "assets/samples/business-samples-linked.json": "f02cc25d04545c9cd7658cc85e218a54cafd0b057c008221e79a7c17e6c3ce15",
+    "assets/samples/convenience-open-chilled-trial.json": "e8f5be90476483cce44b9d3be847641edbed3abda8cd0fa307fa11f478308b3a"
+  },
+  "cases": {
+    "cafe-opaque5": {
+      "sourceManifest": "assets/samples/business-samples-linked.json",
+      "sourceSampleId": "cafe-compact",
+      "sourceSampleCount": 26,
+      "footprintMm": [
+        8000,
+        11000
+      ],
+      "ceilingHeightMm": 2600,
+      "originalGapCount": 6,
+      "originalZoneCount": 4,
+      "originalRouteCount": 2,
+      "selectedFixtureRows": [
+        {
+          "key": "fridge",
+          "presetId": "hoshizaki-hr75bt3",
+          "nominalMm": [
+            750,
+            650,
+            1910
+          ],
+          "rectMm": [
+            250,
+            250,
+            750,
+            650
+          ],
+          "xMm": 250,
+          "yMm": 250,
+          "rotationDeg": 0,
+          "modelState": "existing-ledger-reference",
+          "placement": "floor"
+        },
+        {
+          "key": "sink",
+          "presetId": "maruzen-bs2-126n",
+          "nominalMm": [
+            1200,
+            600,
+            800
+          ],
+          "rectMm": [
+            1150,
+            250,
+            1200,
+            600
+          ],
+          "xMm": 1150,
+          "yMm": 250,
+          "rotationDeg": 0,
+          "modelState": "existing-ledger-reference",
+          "placement": "floor"
+        },
+        {
+          "key": "dish",
+          "presetId": "hoshizaki-jwe400tuc",
+          "nominalMm": [
+            600,
+            600,
+            800
+          ],
+          "rectMm": [
+            2450,
+            250,
+            600,
+            600
+          ],
+          "xMm": 2450,
+          "yMm": 250,
+          "rotationDeg": 0,
+          "modelState": "existing-ledger-reference",
+          "placement": "floor"
+        },
+        {
+          "key": "prep",
+          "presetId": "tanico-tre-wt180nb",
+          "nominalMm": [
+            1800,
+            600,
+            850
+          ],
+          "rectMm": [
+            3200,
+            250,
+            1800,
+            600
+          ],
+          "xMm": 3200,
+          "yMm": 250,
+          "rotationDeg": 0,
+          "modelState": "existing-ledger-reference",
+          "placement": "floor"
+        },
+        {
+          "key": "wash",
+          "presetId": "maruzen-bshd064h",
+          "nominalMm": [
+            600,
+            450,
+            1250
+          ],
+          "rectMm": [
+            5200,
+            250,
+            600,
+            450
+          ],
+          "xMm": 5200,
+          "yMm": 250,
+          "rotationDeg": 0,
+          "modelState": "existing-ledger-reference",
+          "placement": "floor"
+        }
+      ],
+      "assets": {
+        "hoshizaki-hr75bt3": {
+          "fields": {
+            "manufacturer": "ホシザキ",
+            "model": "HR-75BT3",
+            "kind": "fridge",
+            "sourceUrl": "https://www.hoshizaki.co.jp/p/f-refrigerator/vertical/re-lineup/",
+            "color": "#8fb7c9",
+            "label": "縦型業務用冷蔵庫",
+            "shapeKey": "fridge-vertical"
+          },
+          "near": {
+            "file": "hoshizaki-hr75bt3-v0.1.0-near.glb",
+            "bytes": 268784,
+            "sha256": "705859afede9bd4b42c32b9048cc81c8ebddc19dcbd5c41d8772f8fe9fc181ff",
+            "revision": "0.1.0",
+            "id": "builtin-hoshizaki-hr75bt3-0.1.0-near-705859afede9",
+            "storageKey": "builtin:hoshizaki-hr75bt3-0.1.0-near-705859afede9",
+            "sourceTriangles": 4700,
+            "renderTriangles": 4700,
+            "draws": 25,
+            "meshes": 25,
+            "transparentMeshes": 0
+          },
+          "far": {
+            "file": "hoshizaki-hr75bt3-v0.1.1-far.glb",
+            "bytes": 25976,
+            "sha256": "2c5518f1fd7fdb579bd5c69c69df6852b41cfbc248d5706be8d8937146665f97",
+            "revision": "0.1.1",
+            "id": "builtin-hoshizaki-hr75bt3-0.1.1-far-2c5518f1fd7f",
+            "storageKey": "builtin:hoshizaki-hr75bt3-0.1.1-far-2c5518f1fd7f",
+            "sourceTriangles": 300,
+            "renderTriangles": 300,
+            "draws": 4,
+            "meshes": 4,
+            "transparentMeshes": 0
+          }
+        },
+        "maruzen-bs2-126n": {
+          "fields": {
+            "manufacturer": "マルゼン",
+            "model": "BS2-126N",
+            "kind": "custom",
+            "sourceUrl": "https://www.maruzen-kitchen.co.jp/pdf/syouninzu/BS2-126N.pdf",
+            "color": "#aeb5b7",
+            "label": "BS2-126N 二槽シンク（バックガードなし・空槽）",
+            "shapeKey": "sink-double-no-backguard"
+          },
+          "near": {
+            "file": "maruzen-bs2-126n-v0.1.1-near.glb",
+            "bytes": 173480,
+            "sha256": "53d8110509d3d920663c99c653059435e277d8bb334e8db836542bd4794a1c4a",
+            "revision": "0.1.1",
+            "id": "builtin-maruzen-bs2-126n-0.1.1-near-53d8110509d3",
+            "storageKey": "builtin:maruzen-bs2-126n-0.1.1-near-53d8110509d3",
+            "sourceTriangles": 3376,
+            "renderTriangles": 3376,
+            "draws": 4,
+            "meshes": 4,
+            "transparentMeshes": 0
+          },
+          "far": {
+            "file": "maruzen-bs2-126n-v0.1.1-far.glb",
+            "bytes": 28912,
+            "sha256": "8d417d22f12210b00eff5849e624067d7cd4b2086eb53f04c0799d62398c8f93",
+            "revision": "0.1.1",
+            "id": "builtin-maruzen-bs2-126n-0.1.1-far-8d417d22f122",
+            "storageKey": "builtin:maruzen-bs2-126n-0.1.1-far-8d417d22f122",
+            "sourceTriangles": 496,
+            "renderTriangles": 496,
+            "draws": 4,
+            "meshes": 4,
+            "transparentMeshes": 0
+          }
+        },
+        "hoshizaki-jwe400tuc": {
+          "fields": {
+            "manufacturer": "ホシザキ",
+            "model": "JWE-400TUC",
+            "kind": "custom",
+            "sourceUrl": "https://www.hoshizaki.co.jp/dimensions/JWE-400TUC_D33654.PDF",
+            "color": "#b6bfc0",
+            "label": "JWE-400TUC 食器洗浄機（閉扉固定）",
+            "shapeKey": "dishwasher-undercounter"
+          },
+          "near": {
+            "file": "hoshizaki-jwe400tuc-v0.1.2-near.glb",
+            "bytes": 106360,
+            "sha256": "0a858b39a2e29f69df2eb4868697a1fd8f1f13d2fd0075dcf180779221399cb6",
+            "revision": "0.1.2",
+            "id": "builtin-hoshizaki-jwe400tuc-0.1.2-near-0a858b39a2e2",
+            "storageKey": "builtin:hoshizaki-jwe400tuc-0.1.2-near-0a858b39a2e2",
+            "sourceTriangles": 1816,
+            "renderTriangles": 1816,
+            "draws": 4,
+            "meshes": 4,
+            "transparentMeshes": 0
+          },
+          "far": {
+            "file": "hoshizaki-jwe400tuc-v0.1.2-far.glb",
+            "bytes": 28088,
+            "sha256": "3232695e4e73d05e955e5802e88d73612b9329461af3d5971ca4bd961ffca48a",
+            "revision": "0.1.2",
+            "id": "builtin-hoshizaki-jwe400tuc-0.1.2-far-3232695e4e73",
+            "storageKey": "builtin:hoshizaki-jwe400tuc-0.1.2-far-3232695e4e73",
+            "sourceTriangles": 332,
+            "renderTriangles": 332,
+            "draws": 4,
+            "meshes": 4,
+            "transparentMeshes": 0
+          }
+        },
+        "tanico-tre-wt180nb": {
+          "fields": {
+            "manufacturer": "タニコー",
+            "model": "TRE-WT-180NB",
+            "kind": "counter",
+            "sourceUrl": "https://www.tanico.co.jp/catalog/PDF/sougou/88.pdf",
+            "color": "#a0a8a7",
+            "label": "ステンレス作業台 1800（バックガードなし）",
+            "shapeKey": "worktable-open"
+          },
+          "near": {
+            "file": "tanico-tre-wt180nb-v0.1.0-near.glb",
+            "bytes": 189684,
+            "sha256": "6da7a17a2970de848137fb943520c35833c4efc4cc9151174485ab0caecb11c7",
+            "revision": "0.1.0",
+            "id": "builtin-tanico-tre-wt180nb-0.1.0-near-6da7a17a2970",
+            "storageKey": "builtin:tanico-tre-wt180nb-0.1.0-near-6da7a17a2970",
+            "sourceTriangles": 3420,
+            "renderTriangles": 3420,
+            "draws": 41,
+            "meshes": 41,
+            "transparentMeshes": 0
+          },
+          "far": {
+            "file": "tanico-tre-wt180nb-v0.1.1-far.glb",
+            "bytes": 28080,
+            "sha256": "0c42153aaea2406ccbcc3144e6cde6d64d46462e8af94c386d74c8ba6265adbb",
+            "revision": "0.1.1",
+            "id": "builtin-tanico-tre-wt180nb-0.1.1-far-0c42153aaea2",
+            "storageKey": "builtin:tanico-tre-wt180nb-0.1.1-far-0c42153aaea2",
+            "sourceTriangles": 392,
+            "renderTriangles": 392,
+            "draws": 2,
+            "meshes": 2,
+            "transparentMeshes": 0
+          }
+        },
+        "maruzen-bshd064h": {
+          "fields": {
+            "manufacturer": "マルゼン",
+            "model": "BSHD-064H",
+            "kind": "custom",
+            "sourceUrl": "https://www.maruzen-kitchen.co.jp/catalog/pdf/44516.pdf#page=2",
+            "color": "#adb7ba",
+            "label": "BSHD-064H 手洗い・消毒器（天板850・全高1250・空槽）",
+            "shapeKey": "handwash-dispenser-stand"
+          },
+          "near": {
+            "file": "maruzen-bshd064h-v0.1.2-near.glb",
+            "bytes": 69696,
+            "sha256": "f597377f21384464bc717acb8b06ffa4144dc506487a451fd807534ac3983e06",
+            "revision": "0.1.2",
+            "id": "builtin-maruzen-bshd064h-0.1.2-near-f597377f2138",
+            "storageKey": "builtin:maruzen-bshd064h-0.1.2-near-f597377f2138",
+            "sourceTriangles": 1408,
+            "renderTriangles": 1408,
+            "draws": 4,
+            "meshes": 4,
+            "transparentMeshes": 0
+          },
+          "far": {
+            "file": "maruzen-bshd064h-v0.1.2-far.glb",
+            "bytes": 32608,
+            "sha256": "b62dc2a4c36a45b0432631577230298b55f200bd89c7434b8750e8a99f9a3b52",
+            "revision": "0.1.2",
+            "id": "builtin-maruzen-bshd064h-0.1.2-far-b62dc2a4c36a",
+            "storageKey": "builtin:maruzen-bshd064h-0.1.2-far-b62dc2a4c36a",
+            "sourceTriangles": 488,
+            "renderTriangles": 488,
+            "draws": 4,
+            "meshes": 4,
+            "transparentMeshes": 0
+          }
+        }
+      },
+      "expectedFar": {
+        "bytes": 143664,
+        "sourceTriangles": 2008,
+        "renderTriangles": 2008,
+        "draws": 18,
+        "meshes": 18,
+        "transparentMeshes": 0
+      }
+    },
+    "convenience-open-chilled5": {
+      "sourceManifest": "assets/samples/convenience-open-chilled-trial.json",
+      "sourceSampleId": "convenience-open-chilled-trial",
+      "sourceSampleCount": 39,
+      "footprintMm": [
+        12000,
+        10000
+      ],
+      "ceilingHeightMm": 2600,
+      "originalGapCount": 4,
+      "originalZoneCount": 5,
+      "originalRouteCount": 4,
+      "selectedFixtureRows": [
+        {
+          "key": "rack",
+          "presetId": "tanico-tre-pr-150",
+          "nominalMm": [
+            1500,
+            600,
+            1850
+          ],
+          "rectMm": [
+            1700,
+            250,
+            1500,
+            600
+          ],
+          "xMm": 1700,
+          "yMm": 250,
+          "rotationDeg": 0,
+          "modelState": "existing-ledger-reference",
+          "placement": "floor"
+        },
+        {
+          "key": "g0-0a",
+          "presetId": "zap-a25706-single-mesh-925515",
+          "nominalMm": [
+            925,
+            515,
+            1200
+          ],
+          "rectMm": [
+            2800,
+            2500,
+            515,
+            925
+          ],
+          "xMm": 2595,
+          "yMm": 2705,
+          "rotationDeg": 90,
+          "modelState": "existing-ledger-reference",
+          "placement": "floor"
+        },
+        {
+          "key": "sar350-1",
+          "presetId": "panasonic-sar350tvc-open-three-shelf-glass-sides",
+          "nominalMm": [
+            890,
+            600,
+            1500
+          ],
+          "rectMm": [
+            3415,
+            250,
+            890,
+            600
+          ],
+          "xMm": 3415,
+          "yMm": 250,
+          "rotationDeg": 180,
+          "modelState": "P0-static-open-three-shelf-independent-reference",
+          "placement": "floor"
+        },
+        {
+          "key": "sar350-2",
+          "presetId": "panasonic-sar350tvc-open-three-shelf-glass-sides",
+          "nominalMm": [
+            890,
+            600,
+            1500
+          ],
+          "rectMm": [
+            4325,
+            250,
+            890,
+            600
+          ],
+          "xMm": 4325,
+          "yMm": 250,
+          "rotationDeg": 180,
+          "modelState": "P0-static-open-three-shelf-independent-reference",
+          "placement": "floor"
+        },
+        {
+          "key": "sar350-3",
+          "presetId": "panasonic-sar350tvc-open-three-shelf-glass-sides",
+          "nominalMm": [
+            890,
+            600,
+            1500
+          ],
+          "rectMm": [
+            5235,
+            250,
+            890,
+            600
+          ],
+          "xMm": 5235,
+          "yMm": 250,
+          "rotationDeg": 180,
+          "modelState": "P0-static-open-three-shelf-independent-reference",
+          "placement": "floor"
+        }
+      ],
+      "assets": {
+        "tanico-tre-pr-150": {
+          "fields": {
+            "manufacturer": "タニコー",
+            "model": "TRE-PR-150",
+            "kind": "shelf",
+            "sourceUrl": "https://tanico.co.jp/product/category/detail/33",
+            "color": "#9ca4a6",
+            "label": "パンラック",
+            "shapeKey": "shelf-open"
+          },
+          "near": {
+            "file": "tanico-tre-pr-150-v0.1.0-near.glb",
+            "bytes": 338364,
+            "sha256": "cd173f5ecf9caad79791ed41acd4003247dc1605e4e1ae4f8fedc3b65194df35",
+            "revision": "0.1.0",
+            "id": "builtin-tanico-tre-pr-150-0.1.0-near-cd173f5ecf9c",
+            "storageKey": "builtin:tanico-tre-pr-150-0.1.0-near-cd173f5ecf9c",
+            "sourceTriangles": 5232,
+            "renderTriangles": 5232,
+            "draws": 84,
+            "meshes": 84,
+            "transparentMeshes": 0
+          },
+          "far": {
+            "file": "tanico-tre-pr-150-v0.1.1-far.glb",
+            "bytes": 32888,
+            "sha256": "20e9106abd8c2c670362f46563b473375ce8c8aff1bb89d91cc4488edc921a50",
+            "revision": "0.1.1",
+            "id": "builtin-tanico-tre-pr-150-0.1.1-far-20e9106abd8c",
+            "storageKey": "builtin:tanico-tre-pr-150-0.1.1-far-20e9106abd8c",
+            "sourceTriangles": 432,
+            "renderTriangles": 432,
+            "draws": 2,
+            "meshes": 2,
+            "transparentMeshes": 0
+          }
+        },
+        "zap-a25706-single-mesh-925515": {
+          "fields": {
+            "manufacturer": "ZAP",
+            "model": "A25706 片面メッシュ スタート",
+            "kind": "shelf",
+            "sourceUrl": "https://zap-ss.com/uploads/Products/tenpoJuki/gondorajuki/steelGondoraJuki-oneMesh_price.pdf#page=1",
+            "color": "#e9ebec",
+            "label": "ZAP A25706 片面メッシュ スタート（基台のみ）",
+            "shapeKey": "gondola-single-mesh-base"
+          },
+          "near": {
+            "file": "zap-a25706-single-mesh-925515-v0.1.1-near.glb",
+            "bytes": 100144,
+            "sha256": "e23fa36f72e24900f01be4223f6b75a8216c646823bd915cdcb3d04e6ee6a5f5",
+            "revision": "0.1.1",
+            "id": "builtin-zap-a25706-single-mesh-925515-0.1.1-near-e23fa36f72e2",
+            "storageKey": "builtin:zap-a25706-single-mesh-925515-0.1.1-near-e23fa36f72e2",
+            "sourceTriangles": 1908,
+            "renderTriangles": 1908,
+            "draws": 4,
+            "meshes": 4,
+            "transparentMeshes": 0
+          },
+          "far": {
+            "file": "zap-a25706-single-mesh-925515-v0.1.1-far.glb",
+            "bytes": 24012,
+            "sha256": "764d7f40a07e8b63698279f9b0e1b71aa7573a8393ab6425051032443093d84d",
+            "revision": "0.1.1",
+            "id": "builtin-zap-a25706-single-mesh-925515-0.1.1-far-764d7f40a07e",
+            "storageKey": "builtin:zap-a25706-single-mesh-925515-0.1.1-far-764d7f40a07e",
+            "sourceTriangles": 358,
+            "renderTriangles": 358,
+            "draws": 4,
+            "meshes": 4,
+            "transparentMeshes": 0
+          }
+        },
+        "panasonic-sar350tvc-open-three-shelf-glass-sides": {
+          "fields": {
+            "manufacturer": "パナソニック",
+            "model": "SAR-350TVC",
+            "kind": "fridge",
+            "sourceUrl": "https://panasonic.co.jp/hvac-cc/biz/products/cold-chain/item/details.php?no=SAR-350TVC",
+            "color": "#e5e7e6",
+            "label": "SAR-350TVC 多段ロー冷蔵ショーケース（前開放・側面ガラス・三棚空・停止）",
+            "shapeKey": "refrigerated-open-three-shelf-glass-sides-reference"
+          },
+          "near": {
+            "file": "panasonic-sar350tvc-open-three-shelf-glass-sides-v0.1.0-near.glb",
+            "bytes": 66852,
+            "sha256": "69496f02330cc5f27808a25f33c0f9e914b7744b786f85cf754bbdee39b3696f",
+            "revision": "0.1.0",
+            "id": "builtin-panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c",
+            "storageKey": "builtin:panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c",
+            "sourceTriangles": 1242,
+            "renderTriangles": 1246,
+            "draws": 7,
+            "meshes": 5,
+            "transparentMeshes": 2
+          },
+          "far": {
+            "file": "panasonic-sar350tvc-open-three-shelf-glass-sides-v0.1.0-far.glb",
+            "bytes": 31132,
+            "sha256": "07f7ffa89cecd5cca0cac37cf83a75b8a52585b3ef79fe452722c54d5ecf3eca",
+            "revision": "0.1.0",
+            "id": "builtin-panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-far-07f7ffa89cec",
+            "storageKey": "builtin:panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-far-07f7ffa89cec",
+            "sourceTriangles": 494,
+            "renderTriangles": 498,
+            "draws": 7,
+            "meshes": 5,
+            "transparentMeshes": 2
+          }
+        }
+      },
+      "expectedFar": {
+        "bytes": 150296,
+        "sourceTriangles": 2272,
+        "renderTriangles": 2284,
+        "draws": 27,
+        "meshes": 21,
+        "transparentMeshes": 6
+      }
+    }
+  }
+}
