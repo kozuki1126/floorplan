@@ -1,0 +1,64 @@
+{
+  "scope": "isolated CPU-only exact source/Three matrix/framing reference; not actual WebGL, app, real storefront or physical visibility.",
+  "checks": 214,
+  "generatorTests": 1,
+  "readyCases": 8,
+  "expectedSourceHolds": 4,
+  "files": {
+    "stage-receipt.json": {
+      "sha256": "059de3009f7f27330768c0dfee36614835cea9a1a372a4aa814f9e2937c40113",
+      "bytes": 704
+    },
+    "inline-original-source.json": {
+      "sha256": "591583e9cfd72f0914ad439edfb1758b4a007baf62f8a44deecf650133f19133",
+      "bytes": 8167
+    },
+    "corner-original-source.json": {
+      "sha256": "456fc6850b0b7f0deb582f0f30aefb7d04b6fa2c3402184650b3e646cde82786",
+      "bytes": 28886
+    },
+    "actual-viewpoint-transform.json": {
+      "sha256": "86460d645fa42b6ac51fa5276b917ae70ead4fdc9068781daeab1bab61d17d73",
+      "bytes": 468102
+    },
+    "independent-viewpoint-receipt.json": {
+      "sha256": "ed38ffb46827569ec21d647bffe58ed6aaeea05628c6a9c465b67b5fa7b0f971",
+      "bytes": 26416
+    },
+    "diagram-receipt.json": {
+      "sha256": "6fafaa4be8b3f09540cb6fcffa1c865c986bc5a0170db8696c2e2fb53522e142",
+      "bytes": 425
+    },
+    "corridor-explicit-viewpoint-comparison.svg": {
+      "sha256": "3984503780aeaa4c8f5363c621d760079b51428353eb71aef8103cde2324ca23",
+      "bytes": 15077
+    },
+    "corridor-explicit-viewpoint-comparison.png": {
+      "sha256": "76f1a3991214706d3517a0b47fb0edbf78f9481edc217d2e47506b4dfc8e9105",
+      "bytes": 260234
+    },
+    "generator.log": {
+      "sha256": "ee4196b1fd54fa8172385c2b994e52d0ff2b1aef8e668baa89c4c4019a3d5bc9",
+      "bytes": 591
+    },
+    "audit.log": {
+      "sha256": "56d39df80383d63c7307fcb65203a43ee6407b25302a12ae5684946e6de3b873",
+      "bytes": 715
+    }
+  },
+  "runners": {
+    "corridorViewpointActual.test.ts": "64512df6e3d5b2b8b8ec50e9802bd22baac3b976192f3b88efac83a7dac0d0de",
+    "audit_viewpoint.py": "c6cc3deafc29db10b65f62cfd8995b7d5dd0ba0a2a45bdb49eb2fe9a4861eae5"
+  },
+  "source": {
+    "source": "/workspace/scratch/ccdb7c42ce26/badge-adopted-corridor-viewpoint-v2-current",
+    "scope": "isolated CPU Three only; no browser/GL",
+    "sourcePaths": {
+      "tenantConceptCorridorCameraV1.ts": "6f68484705d26105407a02bd3277d0137a542b40962fd0b094b6cbf276fd7c8d",
+      "tenantConceptCorridorCameraV1.test.ts": "2e0ad9c1731494907a0660f9ed2b831306740a0f4003728e176b07be7a24cb5d",
+      "tenantConceptCorridorViewpointV2.ts": "99b0658623c5e329d2a4ab6f32d1ae387ffe03f405ae46d8cdfa07d3c26b1733",
+      "tenantConceptCorridorViewpointV2.test.ts": "22313b2e6876df3a68672fa5f9db4a7c6860c5c9d6294640bcaf3c25494fa8ea"
+    },
+    "runnerSha256": "64512df6e3d5b2b8b8ec50e9802bd22baac3b976192f3b88efac83a7dac0d0de"
+  }
+}
