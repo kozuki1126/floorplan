@@ -1,0 +1,34 @@
+{
+  "status": "STATIC only, no source mutation/build/tests",
+  "base": "tenant-lease-reference-ui-input-actual-current",
+  "patch": {
+    "path": "src/components/Inspector.tsx",
+    "pre": "6b53c25ef157712e16dff0e765d445afef3d7442",
+    "post": "b697d83e23cfdd51a821c4bace3b4b58e37bc67e",
+    "replacements": [
+      {
+        "old": "import './InspectorReferenceCompact.css';",
+        "new": "import './InspectorReferenceCompact.css';\nimport { InspectorOperationGuide } from './InspectorOperationGuide';"
+      },
+      {
+        "old": "      {!zone && !fixture && !obstacle && !wall && !opening && !ceiling && (\n        <section className=\"panel-block\">\n          <h2>{readOnly ? '閲覧ガイド' : '操作ガイド'}</h2>\n          {readOnly ? (\n            <ul className=\"help-list\">\n              <li>クリックで要素を選択し、プロパティを確認</li>\n              <li>プリセットは検索・カテゴリで絞り込み可能</li>\n              <li>ホイール: ズーム / Alt+ドラッグ: パン</li>\n            </ul>\n          ) : (\n            <ul className=\"help-list\">\n              <li>クリックで選択、ドラッグで移動</li>\n              <li>ゾーン角のハンドルで寸法変更</li>\n              <li>外/O・穴/H: 現在階へ外周/中庭を作図（Enter確定 / Backspace / Esc）</li>\n              <li>◇またはB: 建物外形編集（Shift直交 / Ctrl・Cmd平行 / 両方で15°）</li>\n              <li>矢印キー: 微移動（Shiftで5倍）</li>\n              <li>R: 什器を30°回転</li>\n              <li>Ctrl+D: 複製 / Delete: 削除</li>\n              <li>Ctrl+Z / Ctrl+Y: 元に戻す / やり直す</li>\n              <li>ホイール: ズーム / Alt+ドラッグ: パン</li>\n            </ul>\n          )}\n        </section>\n      )}",
+        "new": "      {!zone && !fixture && !obstacle && !wall && !opening && !ceiling && (\n        <InspectorOperationGuide key={readOnly?'view':'edit'} readOnly={readOnly}/>\n      )}"
+      }
+    ]
+  },
+  "newPaths": [
+    {
+      "path": "src/components/InspectorOperationGuide.tsx",
+      "pre": "ABSENT",
+      "post": "cce4132e5327d29784f61505954a54eef3a407b4"
+    },
+    {
+      "path": "src/components/InspectorOperationGuide.test.tsx",
+      "pre": "ABSENT",
+      "post": "94f49d08624dd53370a05373a4d4a83114b2f55a"
+    }
+  ],
+  "css": "unchanged 958e1fd2099828f4fa0e359fcdf2a66b23015ae5; uses existing panel-disclosure treatment plus scoped inline min-height44; no global CSS",
+  "target": "vitest run src/components/InspectorOperationGuide.test.tsx src/components/Inspector.test.tsx --maxWorkers=1; app tsc",
+  "guard": "assert unique exact hunk and original preimage; if latest Inspector differs only rebase two unique old hunks and recompute post. No other source/branch."
+}

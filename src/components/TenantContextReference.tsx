@@ -1,4 +1,6 @@
 import type {Level, Point, TenantBoundaryRoleV1, TenantContextV1, TenantEvidenceV1, TenantReferenceOwnerV1, UtilityKind} from '../types';
+import type {TenantConstraintAuditScene} from '../lib/tenantConstraintAuditV1';
+import {TenantLeaseReferenceDownload} from './TenantLeaseReferenceDownload';
 
 export interface TenantContextDisplay {
  context:TenantContextV1;
@@ -48,7 +50,7 @@ export function TenantContextOverlay({display,activeLevelId,scale}:{display:Tena
  </g>;
 }
 
-export function TenantContextPanel({context,levels,activeLevelId,visible,selectedEdgeId,onToggle,onSelectEdge}:{context:TenantContextV1;levels:readonly Level[];activeLevelId:string;visible:boolean;selectedEdgeId:string|null;onToggle:()=>void;onSelectEdge:(id:string)=>void}){
+export function TenantContextPanel({context,levels,activeLevelId,visible,selectedEdgeId,onToggle,onSelectEdge,referenceScene}:{context:TenantContextV1;levels:readonly Level[];activeLevelId:string;visible:boolean;selectedEdgeId:string|null;onToggle:()=>void;onSelectEdge:(id:string)=>void;referenceScene?:Pick<TenantConstraintAuditScene,'fixtures'|'walls'|'ceilings'|'openings'>}){
  const active=context.levelId===activeLevelId,level=levels.find(l=>l.id===context.levelId);
  const selected=context.edges.find(e=>e.id===selectedEdgeId);
  const endpoints=selected?edgeEndpoints(context,selected.startVertexId,selected.endVertexId):null;
@@ -65,6 +67,7 @@ export function TenantContextPanel({context,levels,activeLevelId,visible,selecte
     <dt>出典</dt><dd>{evidenceLabel(context.evidence)}</dd>
    </dl>
    <p>破線＝契約・施設参照、実設計の壁・柱・什器ではありません。図面全体表示のfit対象外です。配置・施工・施設規約・法令の適合判定ではありません。</p>
+   {referenceScene&&<TenantLeaseReferenceDownload scene={{...referenceScene,context,levels,activeLevelId}}/>}
    <details className="tenant-context-detail"><summary>賃貸境界の元座標（{context.vertices.length}点）</summary>
     <ol>{context.vertices.map(v=><li key={v.id}>{v.id}：{xy(v)}</li>)}</ol>
    </details>

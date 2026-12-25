@@ -3484,6 +3484,7 @@ export default function App() {
             />}
             {rightTab === 'view' && viewMode==='plan' && tenantContext && <TenantContextPanel
               context={tenantContext} levels={levels} activeLevelId={resolvedActiveLevelId} visible={tenantVisible}
+              referenceScene={{fixtures,walls,ceilings,openings}}
               selectedEdgeId={tenantVisible?tenantUI.selectedEdgeId:null}
               onToggle={()=>setTenantUI({context:tenantContext,visible:!tenantVisible,selectedEdgeId:null})}
               onSelectEdge={id=>setTenantUI({context:tenantContext,visible:true,selectedEdgeId:id})}
