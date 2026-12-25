@@ -1,0 +1,31 @@
+{
+  "base": "mobile-adopted-basic-placement-current",
+  "path": "src/components/Inspector.tsx",
+  "pre": "b3d8f4de4e107abde4ec2ecb241815e011d17c71",
+  "post": "897d6fc02ec69c6a6187478d762d9a2a4da99394",
+  "newline": "LF",
+  "replacements": [
+    {
+      "old": "import { CatalogPresetIdentity } from './CatalogPresetIdentity';\n",
+      "new": "import { CatalogPresetIdentity } from './CatalogPresetIdentity';\nimport { FixturePlacementModeControls } from './FixturePlacementModeControls';\n"
+    },
+    {
+      "old": "          <label className=\"field\">\n            <span>寸法入力単位</span>\n            <select aria-label=\"什器寸法の入力単位\" value={fixtureInputUnit} onChange={event=>setFixtureInputUnit(event.target.value as LengthInputUnit)}>\n              <option value=\"m\">m（メートル）</option>\n              <option value=\"mm\">mm（ミリメートル）</option>\n            </select>\n          </label>\n          <p className=\"hint\">数値のみは選択単位。m・cm・mmと四則演算も可。座標入力はグリッド間隔に依存しません。</p>\n          <label className=\"field\">\n            <span>座標基準</span>\n            <select aria-label=\"什器座標基準\" value={fixtureCoordinateAnchor} onChange={event=>setFixtureCoordinateAnchor(event.target.value as FixtureCoordinateAnchor)}>\n              <option value=\"corner\">回転前左上（既定）</option>\n              <option value=\"center\">中心（幅・奥行変更時も固定）</option>\n            </select>\n          </label>\n",
+      "new": "          <FixturePlacementModeControls unit={fixtureInputUnit} anchor={fixtureCoordinateAnchor} onChangeUnit={setFixtureInputUnit} onChangeAnchor={setFixtureCoordinateAnchor}/>\n"
+    }
+  ],
+  "newFiles": [
+    {
+      "path": "src/components/FixturePlacementModeControls.tsx",
+      "sha": "32f34a554234931db3a4892d38a488d9cf57e97e"
+    },
+    {
+      "path": "src/components/FixturePlacementModeControls.css",
+      "sha": "98cfdd5d25cf4a3b3226142d3adbb58b1ff4fd66"
+    },
+    {
+      "path": "src/components/FixturePlacementModeControls.test.tsx",
+      "sha": "2d9696e39e6a9d755acb5b5967c0ebf698dff6e9"
+    }
+  ]
+}
