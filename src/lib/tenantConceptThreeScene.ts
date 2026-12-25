@@ -6,9 +6,12 @@ export type TenantConceptCommonFloorInput={context:unknown;levels:readonly Pick<
 import type {TenantFrontageGeometryMaster,TenantFrontageSurface} from './tenantFrontageGeometry';
 import {TENANT_FRONTAGE_GEOMETRY_LIMITS,TENANT_FRONTAGE_GEOMETRY_PROFILE} from './tenantFrontageGeometry';
 import {projectTenantFrontageConcept,type TenantFrontageProjectionView} from './tenantFrontageProjection';
+import {deriveTenantCorridorCameraReference,type TenantCorridorCameraInput,type TenantCorridorCameraReference} from './tenantConceptCorridorCameraV1';
+/** Optional intent is used solely by the isolated corridor candidate. */
+export type TenantCorridorSceneIntent=Pick<TenantCorridorCameraInput,'edgeId'|'commonAreaId'|'stationMm'|'normalOffsetMm'>;
 /** CPU allocation only. No renderer, no normal scene or app/store/export reference. */
 export type TenantConceptMeshLineage={edgeId:string;layoutId:string;elementId:string;role:TenantFrontageSurface;vertexStart:number;vertexCount:4;indexStart:number;indexCount:6};
-export type TenantConceptSceneCandidate={scene:THREE.Scene;camera:THREE.PerspectiveCamera;root:THREE.Group;expectedDraws:number;expectedTriangles:number;materialCount:number;textureCount:0;lineage:readonly TenantConceptMeshLineage[];commonFloor?:TenantCommonFloorManifest;maxVertexErrorMm:number;view:TenantFrontageProjectionView;aspect:number;dispose:()=>void};
+export type TenantConceptSceneCandidate={scene:THREE.Scene;camera:THREE.PerspectiveCamera;root:THREE.Group;expectedDraws:number;expectedTriangles:number;materialCount:number;textureCount:0;expectedRoleIds?:readonly string[];lineage:readonly TenantConceptMeshLineage[];commonFloor?:TenantCommonFloorManifest;corridorReference?:TenantCorridorCameraReference;maxVertexErrorMm:number;view:TenantFrontageProjectionView;aspect:number;dispose:()=>void};
 export type TenantConceptSceneResult={ok:true;candidate:TenantConceptSceneCandidate}|{ok:false;reason:string};
 const LIMITS=TENANT_FRONTAGE_GEOMETRY_LIMITS;
 const roleColor:Record<TenantFrontageSurface,number>={'panel-opaque':0x596879,'panel-glass-schematic':0x285f75,'sign-overlay':0xa46d31,'shutter-closed-overlay':0x82738e};
@@ -16,7 +19,7 @@ const roleOrder:readonly TenantFrontageSurface[]=['panel-opaque','panel-glass-sc
 const fail=(reason:string):TenantConceptSceneResult=>({ok:false,reason});
 /** Exact Float32 geometry; schematic opaque color surfaces only. Entry has no
  * triangles. Overlay depth order is a raster policy, NOT a metric displacement. */
-export function buildTenantConceptThreeScene(master:TenantFrontageGeometryMaster,view:TenantFrontageProjectionView,aspect:number,commonFloorInput?:TenantConceptCommonFloorInput):TenantConceptSceneResult{
+export function buildTenantConceptThreeScene(master:TenantFrontageGeometryMaster,view:TenantFrontageProjectionView,aspect:number,commonFloorInput?:TenantConceptCommonFloorInput,corridorIntent?:TenantCorridorSceneIntent):TenantConceptSceneResult{
  if(master.profile!==TENANT_FRONTAGE_GEOMETRY_PROFILE||master.scope!=='isolated-concept-geometry-only'||master.thicknessMm!==0||master.authoredComponentCount>LIMITS.components||master.edges.length>LIMITS.edges||master.triangles>LIMITS.triangles||master.meshGroups.length>LIMITS.groups)return fail('concept-budget-or-profile');
  if(!Number.isFinite(aspect)||aspect<.2||aspect>4)return fail('viewport-aspect-hold');
  const floorResult=commonFloorInput?deriveTenantConceptCommonFloor(commonFloorInput.context,commonFloorInput.levels,master,commonFloorInput.commonAreaId):undefined;
@@ -25,8 +28,13 @@ export function buildTenantConceptThreeScene(master:TenantFrontageGeometryMaster
  // Existing pure source gate derives exact bounded world vertices; never
  // accept a caller-authored mesh or transform as a substitute.
  if(floor&&(floor.expectedDraws!==1||floor.expectedTextures!==0||floor.expectedTriangles<=0||floor.expectedTriangles>62||floor.worldVerticesM.length>64))return fail('common-floor-budget-hold');
- const projection=projectTenantFrontageConcept(master,view);
- if(!projection.ok)return fail(projection.reason);
+ const corridor= corridorIntent ? (commonFloorInput&&view==='front'&&commonFloorInput.commonAreaId===corridorIntent.commonAreaId
+  ?deriveTenantCorridorCameraReference({...corridorIntent,context:commonFloorInput.context,levels:commonFloorInput.levels,master,aspect}):null):undefined;
+ if(corridorIntent&&(!corridor||!corridor.ok))return fail('corridor-'+(corridor&&!corridor.ok?corridor.reason:'explicit-source-hold'));
+ const corridorReference=corridor?.ok?corridor.reference:undefined;
+ // Isolated corridor reference never invokes existing fit/projection solver.
+ const projection=corridorReference?undefined:projectTenantFrontageConcept(master,view);
+ if(projection&&!projection.ok)return fail(projection.reason);
  const components=master.edges.flatMap(e=>e.components);
  if(master.omittedUnknownCount+components.length!==master.authoredComponentCount||components.filter(c=>c.role==='entrance-negative').length!==master.negativeCount||components.filter(c=>c.role!=='entrance-negative').length!==master.surfaceCount||master.surfaceCount*2!==master.triangles)return fail('master-count-mismatch');
  if(components.some(c=>c.thicknessMm!==0||(c.role==='entrance-negative'?(c.mesh!==null||c.depthClass!=='negative-area'):(c.mesh===null||c.depthClass!==((c.role==='panel-opaque'||c.role==='panel-glass-schematic')?'base-panel':'overlay-same-plane')))))return fail('master-surface-mismatch');
@@ -71,6 +79,15 @@ export function buildTenantConceptThreeScene(master:TenantFrontageGeometryMaster
    const mesh=new THREE.Mesh(g,m);owned.push(mesh);mesh.name='TenantConcept_'+role;mesh.renderOrder=overlay?2:1;mesh.castShadow=false;mesh.receiveShadow=false;mesh.userData={exportExcluded:true,tenantConceptOnly:true,role};root.add(mesh);
   }
   if(owned.length!==master.meshGroups.length||owned.length>LIMITS.groups||triangleCount!==master.triangles||lineage.length!==master.surfaceCount)return failOwned('batch-budget-or-count');
+  let camera:THREE.PerspectiveCamera;
+  if(corridorReference){
+   const r=corridorReference;camera=new THREE.PerspectiveCamera(r.verticalFovDeg,r.aspect,r.nearM,r.farM);camera.position.set(...r.eyeM);camera.up.set(...r.up);camera.lookAt(new THREE.Vector3(...r.targetM));camera.updateProjectionMatrix();camera.updateMatrixWorld(true);
+   const ndc=components.flatMap(c=>c.worldCornersM.map(p=>new THREE.Vector3(...p).project(camera)));
+   if(!ndc.length||ndc.some(p=>![p.x,p.y,p.z].every(Number.isFinite)))return failOwned('corridor-projection-hold');
+   const bounds=[Math.min(...ndc.map(p=>p.x)),Math.min(...ndc.map(p=>p.y)),Math.max(...ndc.map(p=>p.x)),Math.max(...ndc.map(p=>p.y))];
+   if(bounds.some((n,k)=>Math.abs(n-r.framing.ndcBounds[k]!)>1e-8))return failOwned('corridor-projection-mismatch');
+  }else{
+   if(!projection?.ok)return failOwned('projection-missing');
   // Asset-less exact camera independent of normal OrbitControls and project shell.
   const target=new THREE.Vector3(...projection.targetM),initialEye=new THREE.Vector3(...projection.eyeM),dir=initialEye.clone().sub(target).normalize();
   const points:THREE.Vector3[]=[];
@@ -80,7 +97,7 @@ export function buildTenantConceptThreeScene(master:TenantFrontageGeometryMaster
    for(const c of edge.components)for(const p of c.float32CornersM)points.push(new THREE.Vector3(...p));
   }
   const radius=Math.max(...points.map(p=>p.distanceTo(target)),.05);
-  const camera=new THREE.PerspectiveCamera(45,aspect,.01,Math.max(20,radius*10));
+  camera=new THREE.PerspectiveCamera(45,aspect,.01,Math.max(20,radius*10));
   let distance=initialEye.distanceTo(target),accepted=false;
   for(let i=0;i<40;i++,distance*=1.22){
    camera.position.copy(target).addScaledVector(dir,distance);camera.far=Math.max(20,distance+radius*3);camera.updateProjectionMatrix();camera.lookAt(target);camera.updateMatrixWorld(true);
@@ -88,6 +105,7 @@ export function buildTenantConceptThreeScene(master:TenantFrontageGeometryMaster
    if(common&&points.every(p=>{const n=p.clone().project(camera);return Number.isFinite(n.x)&&Number.isFinite(n.y)&&Number.isFinite(n.z)&&Math.abs(n.x)<=.92&&Math.abs(n.y)<=.92&&n.z>=-1&&n.z<=1;})){accepted=true;break;}
   }
   if(!accepted)return failOwned('camera-fit-hold');
+  }
   if(floor){
    // Do not change the original facade camera, fit, projection or clipping.
    // An edge-on/out-of-view floor cannot claim visibility; GPU count/visual
@@ -100,6 +118,6 @@ export function buildTenantConceptThreeScene(master:TenantFrontageGeometryMaster
    root.add(mesh);triangleCount+=floor.expectedTriangles;maxVertexErrorMm=Math.max(maxVertexErrorMm,floor.maxFloat32ErrorMm);
   }
   scene.updateMatrixWorld(true);
-  return {ok:true,candidate:{scene,camera,root,expectedDraws:owned.length,expectedTriangles:triangleCount,materialCount:owned.length,textureCount:0,lineage,...(floor?{commonFloor:floor}:{}),maxVertexErrorMm,view,aspect,dispose}};
+  return {ok:true,candidate:{scene,camera,root,expectedDraws:owned.length,expectedTriangles:triangleCount,materialCount:owned.length,textureCount:0,lineage,...(floor?{commonFloor:floor}:{}),...(corridorReference?{corridorReference}:{}),maxVertexErrorMm,view,aspect,dispose}};
  }catch{return failOwned('concept-allocation-failed');}
 }

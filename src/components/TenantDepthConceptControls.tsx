@@ -1,0 +1,47 @@
+import {useState,type RefObject}from 'react';
+import type {TenantFrontageGeometryMaster}from '../lib/tenantFrontageGeometry';
+import {sanitizeTenantContextV1}from '../lib/tenantContextV1';
+import {EMPTY_TENANT_DEPTH_DRAFT,parseTenantDepthDraft,type TenantDepthConceptDraft,type TenantDepthConceptSelection,type TenantDepthConceptSource,type TenantDepthConceptAdmission}from '../lib/tenantDepthConceptAdmission';
+import './TenantDepthConceptControls.css';
+type Scoped={source:TenantDepthConceptSource;master:TenantFrontageGeometryMaster;draft:TenantDepthConceptDraft;};
+const sameScope=(a:Scoped|null,b:TenantDepthConceptSource,m:TenantFrontageGeometryMaster)=>!!a&&a.master===m&&a.source.project===b.project&&a.source.levels===b.levels&&a.source.walls===b.walls&&a.source.openings===b.openings&&a.source.materials===b.materials;
+export function tenantDepthPassageChoices(source:TenantDepthConceptSource,levelId:string){
+ const walls=source.walls.filter(w=>w.levelId===levelId);if(walls.length!==1||walls[0]!.phase==='demolish')return [];
+ const wall=walls[0]!,o=source.openings.filter(o=>o.hostWallId===wall.id);
+ if(o.length!==1||o[0]!.kind!=='passage'||o[0]!.operation!=='none')return [];
+ return [{wall,passage:o[0]!}];
+}
+/** Existing lease opener only. No document/design write or new renderer.
+ * All controls blank initially; source/object identity invalidates prior draft. */
+export function TenantDepthConceptControls({source,master,disabled,startRef,onStart}:{source:TenantDepthConceptSource;master:TenantFrontageGeometryMaster;disabled:boolean;startRef:RefObject<HTMLButtonElement|null>;onStart:(s:TenantDepthConceptSelection)=>void}){
+ const [state,setState]=useState<Scoped|null>(null);
+ const d=sameScope(state,source,master)?state!.draft:EMPTY_TENANT_DEPTH_DRAFT;
+ const put=(patch:Partial<TenantDepthConceptDraft>)=>setState({source,master,draft:{...d,...patch}});
+ const e=master.edges.length===1?master.edges[0]:undefined,c=sanitizeTenantContextV1(source.project.tenantContext);
+ const entries=e?.components.filter(x=>x.role==='entrance-negative'&&x.evidenceState==='reference'&&x.rect.bottomFlMm===0&&!e.components.some(s=>s.role==='shutter-closed-overlay'&&s.linkedEntranceId===x.id))??[];
+ const pairs=e?tenantDepthPassageChoices(source,e.levelId):[];
+ const areaChoices=c?.commonAreas.filter(x=>x.evidence.state==='reference')??[];
+ const parsed=parseTenantDepthDraft(d),validChoice=!!parsed&&areaChoices.some(x=>x.id===parsed.commonAreaId)&&entries.some(x=>x.id===parsed.frontEntranceId)&&pairs.some(x=>x.wall.id===parsed.wallId&&x.passage.id===parsed.passageId);
+ return <details className="tenant-depth-controls" data-role="tenant-depth-concept-controls"><summary>内装奥行き参考3D（試験）</summary>
+  <p>登録済みの正面負開口・内装壁1枚・通路開口・共用資料から開始。床はFL0参考面のみ。実測床・材質・歩行・施工・通常出力対象外。</p>
+  {(!e||!pairs.length||!entries.length||!areaChoices.length)&&<p role="status">HOLD：対応する同階1枚の内装壁・通路負開口・正面入口・共用資料が必要です。通常概念3Dは引き続き利用できます。</p>}
+  <div className="tenant-depth-grid">
+   <label>共用資料<select aria-label="内装参考 共用資料" value={d.commonAreaId} onChange={ev=>put({commonAreaId:ev.target.value})}><option value="">選択</option>{areaChoices.map(x=><option key={x.id} value={x.id}>{x.name} ／ {x.id}</option>)}</select></label>
+   <label>正面負開口<select aria-label="内装参考 正面負開口" value={d.frontEntranceId} onChange={ev=>put({frontEntranceId:ev.target.value})}><option value="">選択</option>{entries.map(x=><option key={x.id} value={x.id}>{x.id} ／ W{x.widthMm} H{x.heightMm}mm</option>)}</select></label>
+   <label>登録内装壁・通路<select aria-label="内装参考 登録内装壁・通路" value={d.passageId} onChange={ev=>{const x=pairs.find(v=>v.passage.id===ev.target.value);put({wallId:x?.wall.id??'',passageId:x?.passage.id??''});}}><option value="">選択</option>{pairs.map(x=><option key={x.passage.id} value={x.passage.id}>{x.wall.name} ／ {x.passage.name} ({x.wall.id}・{x.passage.id})</option>)}</select></label>
+   <label>station mm<input aria-label="内装参考 station mm" inputMode="decimal" value={d.stationMm} onChange={ev=>put({stationMm:ev.target.value})} placeholder="明示入力"/></label>
+   <label>共用側距離 mm<input aria-label="内装参考 共用側距離 mm" inputMode="decimal" value={d.normalOffsetMm} onChange={ev=>put({normalOffsetMm:ev.target.value})} placeholder="明示入力"/></label>
+   <label>垂直視野<select aria-label="内装参考 垂直視野" value={d.verticalFovDeg} onChange={ev=>put({verticalFovDeg:ev.target.value})}><option value="">選択</option>{[35,45,60].map(v=><option key={v} value={v}>{v}°</option>)}</select></label>
+  </div>
+  <p>FL1600参考眼位置・自動移動なし。狭い画面では画角外・描画HOLDの場合があります。</p>
+  <button type="button" ref={startRef} disabled={disabled||!validChoice} onClick={()=>{if(parsed&&validChoice&&!disabled)onStart(parsed);}}>内装奥行き実WebGL検証を開始</button>
+ </details>;
+}
+export function TenantDepthConceptReadout({depth}:{depth:TenantDepthConceptAdmission}){
+ const x=depth.viewpoint.camera,m=depth.interior,f=depth.floor;
+ return <div className="tenant-depth-readout" data-role="tenant-depth-concept-readout"><strong className="tenant-depth-full-label">指定視点・内装奥行き参考</strong>
+  <div className="tenant-depth-desktop-lines"><p>station {x.stationMm}mm ／ 距離 {x.normalOffsetMm}mm ／ 垂直{x.verticalFovDeg}° ／ FL1600参考</p><p>正面station画角内 {(depth.viewpoint.framing.stationCoverageRatio*100).toFixed(1)}%（算出参考、実視認ではない）／ {depth.viewpoint.framing.allKnownAuthoredReferencesFullyFramed?'既知面の画角内収容':'画角で切り取りあり'}</p></div>
+  <div className="tenant-depth-mobile-lines"><p>station {x.stationMm}・距離 {x.normalOffsetMm}mm・{x.verticalFovDeg}°</p><p>画角内 {(depth.viewpoint.framing.stationCoverageRatio*100).toFixed(1)}%（算出）{depth.viewpoint.framing.allKnownAuthoredReferencesFullyFramed?'':'・切取'} ／ FL1600参考</p></div>
+  <details><summary><span className="tenant-depth-full-label">内壁・内床元寸法と凡例</span><span className="tenant-depth-mobile-label">元寸法</span></summary><p>壁 {m.wallId} W{m.wallLengthMm} × t{m.wallThicknessMm} × H{m.wallHeightMm}mm ／ 通路 {m.passageId} W{m.aperture.widthMm} × H{m.aperture.heightMm}mm（負形、建具・開閉なし）</p><p>内床 {f.sourceGrossBoundaryAreaM2}m² 境界gross・厚0／有効・売場・賃貸面積ではない。</p><p>内壁：設計色参考 {m.materialSource.name}。内床：意味色 #67756d（仕上げでない）。未知柱・設備・光学・施工・実視認・実歩行は未確認。</p></details>
+ </div>;
+}

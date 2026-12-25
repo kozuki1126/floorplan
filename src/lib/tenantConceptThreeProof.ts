@@ -23,7 +23,7 @@ export type TenantConceptNormalLease={
  normalCurrent:()=>boolean;
  conceptCurrent:()=>boolean;
 };
-type Metrics={draws:number;triangles:number;lines:number;points:number;programIds:number[];textures:number;geometries:number;glError:number;contextLost:boolean;rendererClass:string;normalEligibility:TenantConceptNormalEligibility};
+type Metrics={draws:number;triangles:number;lines:number;points:number;programIds:number[];textures:number;geometries:number;glError:number;contextLost:boolean;rendererClass:string;normalEligibility:TenantConceptNormalEligibility;actualRoleIds?:readonly string[]};
 export type TenantConceptProofState={state:'checkpoint'|'settle'|'pass';frames:number;stableFrames:number;elapsedMs:number;metrics:Metrics;hardwareCertification:false}|{state:'hold';reason:string;rollback:'pass'|'failed'|'normal-lifecycle-required';hardwareCertification:false};
 type RollbackFrameMetrics={draws:number;triangles:number;lines:number;textures:number;geometries:number;programIds:number[]};
 export type TenantConceptRollbackAudit={before:RollbackFrameMetrics;after:RollbackFrameMetrics;glError:number;contextLost:boolean};
@@ -56,6 +56,9 @@ export async function prepareTenantConceptThreeProof(
  const {candidateProgramPreparationAudit,candidateProgramStabilizationDecision,CANDIDATE_PROGRAM_STABILIZATION_MAX_FRAMES,CANDIDATE_PROGRAM_STABILIZATION_BUDGET_MS,compileExactCandidateScene,renderCandidateRollbackFrame}=policy;
  const reject=(reason:string):Prepared=>{candidate.dispose();return {ok:false,reason,hardwareCertification};};
  if(!(renderer instanceof THREE.WebGLRenderer)||normal.scene===candidate.scene||normal.camera===candidate.camera||candidate.expectedDraws<=0||candidate.expectedTriangles<=0)return reject('not-independent-real-renderer');
+ // Optional explicit depth mode requires the complete declared role inventory.
+ const roleIds=candidate.expectedRoleIds;
+ if(roleIds&&(roleIds.length!==candidate.expectedDraws||new Set(roleIds).size!==roleIds.length||candidate.root.children.length!==roleIds.length||candidate.root.children.some(x=>!(x instanceof THREE.Mesh)||!roleIds.includes(String(x.userData.role)))))return reject('depth-role-inventory-hold');
  const admission=tenantConceptNormalEligibility(renderer.domElement.dataset,normal.qualityKey);
  if(!admission.ok||!strictBaseline(renderer,normal))return reject('normal-scene-not-strict-ready');
  const gl=renderer.getContext(),beforeError=gl.getError();
@@ -97,10 +100,18 @@ export async function prepareTenantConceptThreeProof(
   if(frames===0)started=now;
   if(phase!=='pass'&&(frames>=CANDIDATE_PROGRAM_STABILIZATION_MAX_FRAMES||now-started>CANDIDATE_PROGRAM_STABILIZATION_BUDGET_MS))return hold('live-proof-budget');
   if(gl.getError()!==gl.NO_ERROR)return hold('pre-render-gl-error');
-  try{renderer.render(candidate.scene,candidate.camera);hasDrawn=true;}catch{return hold('real-render-failed');}
+  const observedRoles:string[]=[];let roleMismatch=false;
+  const roleHooks:{mesh:THREE.Mesh;prior:THREE.Object3D['onBeforeRender']}[]=[];
+  if(roleIds)for(const item of candidate.root.children){
+   if(!(item instanceof THREE.Mesh)){roleMismatch=true;break;}
+   const prior=item.onBeforeRender;roleHooks.push({mesh:item,prior});
+   item.onBeforeRender=(r,s,c,g,m)=>{if(r!==renderer||s!==candidate.scene||c!==candidate.camera||g!==item.geometry||m!==item.material||observedRoles.length>=roleIds.length)roleMismatch=true;else observedRoles.push(String(item.userData.role));};
+  }
+  try{renderer.render(candidate.scene,candidate.camera);hasDrawn=true;}catch{return hold('real-render-failed');}finally{for(const h of roleHooks)h.mesh.onBeforeRender=h.prior;}
+  if(roleIds&&(roleMismatch||observedRoles.length!==roleIds.length||new Set(observedRoles).size!==roleIds.length||observedRoles.some(x=>!roleIds.includes(x))))return hold('depth-actual-role-submission-hold');
   const currentIds=ids(renderer),error=gl.getError(),lost=gl.isContextLost();
   if(!hasDrawn||!currentIds||currentIds.length===0||lost||error!==gl.NO_ERROR)return hold('actual-gl-program-proof-hold');
-  const m:Metrics={draws:renderer.info.render.calls,triangles:renderer.info.render.triangles,lines:renderer.info.render.lines,points:renderer.info.render.points,programIds:currentIds,textures:renderer.info.memory.textures,geometries:renderer.info.memory.geometries,glError:error,contextLost:lost,rendererClass:renderer.domElement.dataset.webglRendererClass??'unknown',normalEligibility:admission.scope};
+  const m:Metrics={draws:renderer.info.render.calls,triangles:renderer.info.render.triangles,lines:renderer.info.render.lines,points:renderer.info.render.points,programIds:currentIds,textures:renderer.info.memory.textures,geometries:renderer.info.memory.geometries,glError:error,contextLost:lost,rendererClass:renderer.domElement.dataset.webglRendererClass??'unknown',normalEligibility:admission.scope,...(roleIds?{actualRoleIds:[...observedRoles]}:{})};
   if(m.programIds.length<baselinePrograms.length||m.programIds.length-baselinePrograms.length>candidate.materialCount)return hold('actual-program-resource-budget-hold');
   if(m.draws!==candidate.expectedDraws||m.triangles!==candidate.expectedTriangles||m.lines!==0||m.points!==0||m.textures!==baselineTextures||m.geometries!==baselineGeometries+candidate.expectedDraws)return hold('real-draw-triangle-resource-budget-hold');
   if(!normal.normalCurrent()||!normal.conceptCurrent())return hold('generation-changed-during-render');

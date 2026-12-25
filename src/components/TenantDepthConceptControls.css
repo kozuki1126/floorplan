@@ -1,0 +1,35 @@
+.tenant-depth-controls{border-top:1px solid #526c7b;margin-top:6px;padding-top:4px;color:#d8e7ee;min-width:0}
+.tenant-depth-controls summary,.tenant-depth-readout summary{display:flex;align-items:center;min-height:44px;cursor:pointer;color:#b9e5e8;font-weight:700}
+.tenant-depth-controls[open]{max-height:min(48vh,330px);overflow:auto;overscroll-behavior:contain}
+.tenant-depth-controls p,.tenant-depth-readout p{margin:4px 0;overflow-wrap:anywhere;font-size:11px;line-height:1.4}
+.tenant-depth-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.tenant-depth-grid label{display:grid;gap:3px;min-width:0;font-size:11px}
+.tenant-depth-grid input,.tenant-depth-grid select{box-sizing:border-box;min-width:0;width:100%;min-height:44px;padding:6px;border:1px solid #8299a7;border-radius:6px;color:#f2f7fa;background:#213442;font:inherit}
+.tenant-depth-controls button{box-sizing:border-box;min-height:44px;width:100%;padding:6px;border:1px solid #70a8ae;border-radius:6px;background:#28545a;color:#f2ffff;font:inherit;font-weight:700}
+.tenant-depth-controls button:disabled{opacity:.55;cursor:not-allowed}.tenant-depth-controls :focus-visible,.tenant-depth-readout :focus-visible{outline:2px solid #9ae6e6;outline-offset:2px}
+.tenant-depth-readout{border-top:1px solid #456372;margin-top:4px;padding-top:3px;font-size:11px}
+
+/* Depth-only narrow layout. Idle disclosure is a single contained scroll owner;
+   active compact control never shades the reference geometry with a cast shadow.
+   Existing fitted/native control and desktop presentation are not changed. */
+.tenant-depth-desktop-lines{display:contents}
+.tenant-depth-mobile-lines,.tenant-depth-mobile-label,.tenant-depth-mobile-status{display:none}
+@media(max-width:360px){
+ .tenant-native-concept-control[data-active="false"]:has(.tenant-depth-controls[open]){
+   max-height:calc(100% - 42px);overflow:auto;overscroll-behavior:contain
+ }
+ .tenant-native-concept-control[data-active="false"] .tenant-depth-controls[open]{max-height:none;overflow:visible}
+ .tenant-native-concept-control[data-depth-active="true"]{box-shadow:none}
+ .tenant-native-concept-control[data-depth-active="true"] .tenant-depth-desktop-status,
+ .tenant-native-concept-control[data-depth-active="true"] .tenant-depth-full-label,
+ .tenant-native-concept-control[data-depth-active="true"] .tenant-depth-desktop-lines{display:none}
+ .tenant-native-concept-control[data-depth-active="true"] .tenant-depth-mobile-status,
+ .tenant-native-concept-control[data-depth-active="true"] .tenant-depth-mobile-label{display:inline}
+ .tenant-native-concept-control[data-depth-active="true"] .tenant-depth-mobile-lines{display:block;grid-column:1;min-width:0}
+ .tenant-native-concept-control[data-depth-active="true"] .tenant-depth-readout{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 6px;align-items:center;margin-top:2px;padding-top:3px}
+ .tenant-native-concept-control[data-depth-active="true"] .tenant-depth-mobile-lines p{font-size:10.5px;line-height:1.25;margin:2px 0}
+ .tenant-native-concept-control[data-depth-active="true"] .tenant-depth-readout details{grid-column:2;min-width:0;margin:0}
+ .tenant-native-concept-control[data-depth-active="true"] .tenant-depth-readout summary{box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-width:48px;min-height:44px;padding:4px 6px;border:1px solid #5d7e91;border-radius:6px;background:#223a49;color:#d9f2f7;font-size:11px;list-style:none}
+ .tenant-native-concept-control[data-depth-active="true"] .tenant-depth-readout details[open]{grid-column:1/-1}
+ .tenant-native-concept-control[data-depth-active="true"] .tenant-depth-readout details[open] summary{justify-self:end}
+}

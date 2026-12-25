@@ -10,6 +10,9 @@ import {deriveTenantConceptCommonFloor} from '../lib/tenantConceptCommonFloor';
 import {prepareTenantConceptThreeProof,type TenantConceptProofSession} from '../lib/tenantConceptThreeProof';
 import {tenantConceptNormalEligibility} from '../lib/tenantConceptNormalEligibility';
 import {TenantNativeConceptReadout,TenantNativeConceptLegend} from './TenantNativeConceptReadout';
+import {TenantDepthConceptControls,TenantDepthConceptReadout} from './TenantDepthConceptControls';
+import {buildTenantDepthConceptScene} from '../lib/tenantDepthConceptScene';
+import type {TenantDepthConceptAdmission,TenantDepthConceptSelection,TenantDepthConceptSource} from '../lib/tenantDepthConceptAdmission';
 import { ThreeFastBuiltinBudgetStatus } from './ThreeFastBuiltinBudgetStatus';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { GLTFExporter } from 'three/examples/jsm/exporters/GLTFExporter.js';
@@ -122,6 +125,7 @@ import { resolveWallJoints, trimSolidInterval } from '../lib/wallJoints2D';
 interface ThreePreviewProps {
   project: StoreProject;
   tenantConceptMaster?:TenantFrontageGeometryMaster|null;
+  tenantDepthSource?:TenantDepthConceptSource;
   tenantConceptAllowed?:boolean;
   onTenantConceptActiveChange?:(active:boolean)=>void;
   levels: Level[];
@@ -3276,7 +3280,7 @@ export function ThreeOperationGuide({legacy=false,...input}:ThreeOperationGuideI
 export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(function ThreePreview(
   {
     project,
-    tenantConceptMaster=null,tenantConceptAllowed=false,onTenantConceptActiveChange,
+    tenantConceptMaster=null,tenantConceptAllowed=false,onTenantConceptActiveChange,tenantDepthSource,
     levels,
     verticalConnections = [],
     activeLevelId,
@@ -3324,6 +3328,9 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
   const tenantConceptStopRef=useRef<(reason?:string,unmount?:boolean)=>void>(()=>undefined);
   const tenantConceptInputRef=useRef<readonly unknown[]>([]);
   const tenantConceptStartButtonRef=useRef<HTMLButtonElement>(null);
+  const tenantDepthStartButtonRef=useRef<HTMLButtonElement>(null);
+  const tenantDepthOpenerRef=useRef(false);
+  const [tenantDepthSession,setTenantDepthSession]=useState<TenantDepthConceptAdmission|null>(null);
   const tenantConceptCloseButtonRef=useRef<HTMLButtonElement>(null);
   const tenantConceptWasBusyRef=useRef(false);
   const tenantConceptCallbackRef=useRef(onTenantConceptActiveChange);tenantConceptCallbackRef.current=onTenantConceptActiveChange;
@@ -3650,7 +3657,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
 
   // Concept scene is a separate, read-only render lease. The ordinary model,
   // roots, camera and quality generation remain owned by their existing lifecycle.
-  tenantConceptInputRef.current=[tenantConceptMaster,tenantConceptAllowed,tenantCommonFloorChoice,project,levels,fixtures,fixtureTypes,assets,zones,obstacles,walls,openings,ceilings,materials,verticalConnections,viewSettings,activeLevelId,interactionMode,readOnly,selection,validationFocus,qualityStateKey,qualitySwitchPhase,fastBuiltinGeneration,focusNearStatus,sceneReadinessStatus.pending,sceneReadinessStatus.failures,sectionBoxRef.current.enabled,levelDisplayMode,frontWallCutaway,overviewLock,cameraPreset];
+  tenantConceptInputRef.current=[tenantConceptMaster,tenantConceptAllowed,tenantCommonFloorChoice,tenantDepthSource?.walls,tenantDepthSource?.openings,tenantDepthSource?.materials,tenantDepthSource?.project,tenantDepthSource?.levels,project,levels,fixtures,fixtureTypes,assets,zones,obstacles,walls,openings,ceilings,materials,verticalConnections,viewSettings,activeLevelId,interactionMode,readOnly,selection,validationFocus,qualityStateKey,qualitySwitchPhase,fastBuiltinGeneration,focusNearStatus,sceneReadinessStatus.pending,sceneReadinessStatus.failures,sectionBoxRef.current.enabled,levelDisplayMode,frontWallCutaway,overviewLock,cameraPreset];
   const stopTenantConcept=(reason?:string,unmount=false)=>{
     const run=tenantConceptRunRef.current;if(!run)return;
     tenantConceptRunRef.current=null; // Invalidates a pending compile consumer synchronously.
@@ -3663,12 +3670,13 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
     canvas.tabIndex=run.canvasTabIndex;
     if(run.canvasDescription===null)canvas.removeAttribute('aria-describedby');else canvas.setAttribute('aria-describedby',run.canvasDescription);
     if(run.canvasShortcuts===null)canvas.removeAttribute('aria-keyshortcuts');else canvas.setAttribute('aria-keyshortcuts',run.canvasShortcuts);
-    for(const k of ['tenantConceptState','tenantConceptMetrics','tenantConceptEdgeId','tenantConceptView','tenantConceptNormalEligibility','tenantConceptCommonFloor'])delete canvas.dataset[k];
+    for(const k of ['tenantConceptState','tenantConceptMetrics','tenantConceptEdgeId','tenantConceptView','tenantConceptNormalEligibility','tenantConceptCommonFloor','tenantDepthConcept'])delete canvas.dataset[k];
     canvas.dataset.tenantConceptLastRollback=rollback??'not-drawn';
     canvas.dataset.tenantConceptLastStopReason=reason??'explicit-close';
     if(closed?.audit)canvas.dataset.tenantConceptLastRollbackAudit=JSON.stringify(closed.audit);else delete canvas.dataset.tenantConceptLastRollbackAudit;
     tenantConceptCallbackRef.current?.(false);
     if(!unmount){
+      setTenantDepthSession(null);
       setTenantConceptStatus(reason||rollback==='failed'?{stage:'hold',reason:reason??'通常描画復帰を再確認'}:{stage:'idle'});
       invalidateRef.current(); // Existing scheduler, never a separate renderer/RAF.
     }
@@ -3676,14 +3684,14 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
   tenantConceptStopRef.current=stopTenantConcept;
   useLayoutEffect(()=>{
     if(tenantConceptBusy&&!tenantConceptWasBusyRef.current)tenantConceptCloseButtonRef.current?.focus();
-    if(!tenantConceptBusy&&tenantConceptWasBusyRef.current)tenantConceptStartButtonRef.current?.focus();
+    if(!tenantConceptBusy&&tenantConceptWasBusyRef.current){const opener=tenantDepthOpenerRef.current?tenantDepthStartButtonRef.current:null;(opener??tenantConceptStartButtonRef.current)?.focus();tenantDepthOpenerRef.current=false;}
     tenantConceptWasBusyRef.current=tenantConceptBusy;
   },[tenantConceptBusy]);
   useLayoutEffect(()=>{
     const run=tenantConceptRunRef.current;
     if(run&&(!run.normalCurrent()||!run.conceptCurrent()))tenantConceptStopRef.current('通常描画または選択辺が変更されました');
   });
-  const startTenantConcept=()=>{
+  const startTenantConcept=(depthSelection?:TenantDepthConceptSelection)=>{
     const renderer=rendererRef.current,scene=sceneRef.current,camera=cameraRef.current,controls=controlsRef.current,model=modelRootRef.current,helpers=helperRootRef.current,lighting=lightingRootRef.current;
     const reject=(reason:string)=>setTenantConceptStatus({stage:'hold',reason});
     if(tenantConceptRunRef.current)return;
@@ -3705,9 +3713,17 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
     const d=renderer.domElement.dataset;
     const eligibility=tenantConceptNormalEligibility(d,qualityKey);
     if(!eligibility.ok)return reject('通常3Dの厳密描画条件が未成立：'+eligibility.reason);
-    if(tenantCommonAreaId&&!tenantCommonFloorResult?.ok)return reject('共用床参照未成立：'+(tenantCommonFloorResult?.reason??'selection-hold'));
-    const built=buildTenantConceptThreeScene(tenantConceptMaster,tenantConceptView,renderer.domElement.width/renderer.domElement.height,tenantCommonAreaId?{context:tenantCommonFloorContext,levels,commonAreaId:tenantCommonAreaId}:undefined);
+    if(!depthSelection&&tenantCommonAreaId&&!tenantCommonFloorResult?.ok)return reject('共用床参照未成立：'+(tenantCommonFloorResult?.reason??'selection-hold'));
+    const aspect=renderer.domElement.width/renderer.domElement.height;
+    // The normal renderer may receive settled wall/opening arrays. Depth
+    // selects from canonical App authoring, and admits only when settled
+    // values are byte-equivalent; stale normal inputs cannot be substituted.
+    if(depthSelection&&(!tenantDepthSource||tenantDepthSource.project!==project||tenantDepthSource.levels!==levels||tenantDepthSource.materials!==materials||JSON.stringify(tenantDepthSource.walls)!==JSON.stringify(walls)||JSON.stringify(tenantDepthSource.openings)!==JSON.stringify(openings)))return reject('最新登録内装壁と通常描画条件の一致を確認してください');
+    const depthBuilt=depthSelection&&tenantDepthSource?buildTenantDepthConceptScene(tenantDepthSource,tenantConceptMaster,depthSelection,aspect):null;
+    const built=depthBuilt??buildTenantConceptThreeScene(tenantConceptMaster,tenantConceptView,aspect,tenantCommonAreaId?{context:tenantCommonFloorContext,levels,commonAreaId:tenantCommonAreaId}:undefined);
     if(!built.ok)return reject('概念形状・カメラ条件未成立：'+built.reason);
+    const depth=depthBuilt?.ok?depthBuilt.depth:null;
+    tenantDepthOpenerRef.current=!!depth;setTenantDepthSession(depth);
     const run:{session?:TenantConceptProofSession;normalCurrent:()=>boolean;conceptCurrent:()=>boolean;controls:OrbitControls;controlsEnabled:boolean;renderer:THREE.WebGLRenderer;canvasLabel:string|null;canvasRole:string|null;canvasTabIndex:number;canvasDescription:string|null;canvasShortcuts:string|null;invalidateNormalLease:()=>void}={
       normalCurrent,conceptCurrent:()=>tenantConceptRunRef.current===run,controls,controlsEnabled:controls.enabled,renderer,
       canvasLabel:renderer.domElement.getAttribute('aria-label'),canvasRole:renderer.domElement.getAttribute('role'),canvasTabIndex:renderer.domElement.tabIndex,
@@ -3716,7 +3732,8 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
     tenantConceptRunRef.current=run;controls.enabled=false;renderer.domElement.tabIndex=-1;
     renderer.domElement.setAttribute('aria-label','テナント概念3D検証（通常店舗3Dではない）');renderer.domElement.setAttribute('role','img');renderer.domElement.removeAttribute('aria-describedby');renderer.domElement.removeAttribute('aria-keyshortcuts');
     delete d.tenantConceptLastRollback;delete d.tenantConceptLastStopReason;delete d.tenantConceptLastRollbackAudit;
-    d.tenantConceptNormalEligibility=eligibility.scope;d.tenantConceptState='preparing';d.tenantConceptEdgeId=tenantConceptMaster.edges.map(e=>e.edgeId).join(',');d.tenantConceptView=tenantConceptView;
+    d.tenantConceptNormalEligibility=eligibility.scope;d.tenantConceptState='preparing';d.tenantConceptEdgeId=tenantConceptMaster.edges.map(e=>e.edgeId).join(',');d.tenantConceptView=depth?'depth-explicit':tenantConceptView;
+    if(depth)d.tenantDepthConcept=JSON.stringify({profile:'explicit-tenant-depth-reference-v1',selection:depthSelection,viewpoint:depth.viewpoint,wallId:depth.interior.wallId,passageId:depth.interior.passageId,wallThicknessMm:depth.interior.wallThicknessMm,sourceGrossBoundaryAreaM2:depth.floor.sourceGrossBoundaryAreaM2,expectedRoleIds:built.candidate.expectedRoleIds,expectedDraws:built.candidate.expectedDraws,expectedTriangles:built.candidate.expectedTriangles,referenceOnly:true});else delete d.tenantDepthConcept;
     if(built.candidate.commonFloor){
       const f=built.candidate.commonFloor;
       d.tenantConceptCommonFloor=JSON.stringify({profile:f.profile,scope:f.scope,commonAreaId:f.commonAreaId,edgeId:f.edgeId,layoutId:f.layoutId,levelId:f.levelId,floorHeightM:f.floorHeightM,source:f.source,expectedDraws:f.expectedDraws,expectedTriangles:f.expectedTriangles,thicknessMm:f.thicknessMm,cameraMatrixWorld:built.candidate.camera.matrixWorld.toArray(),cameraProjectionMatrix:built.candidate.camera.projectionMatrix.toArray()});
@@ -6983,23 +7000,24 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
           演出レイヤー ON · 非実体（図面・集計・検証・出力対象外）
         </div>
       )}
-      {(tenantConceptMaster||tenantConceptBusy||tenantConceptStatus.stage==='hold')&&<section className="tenant-native-concept-control" data-role="tenant-native-concept-control" data-active={tenantConceptBusy?'true':'false'} data-stage={tenantConceptStatus.stage} aria-label="選択辺の概念3D検証" aria-busy={tenantConceptStatus.stage==='preparing'||tenantConceptStatus.stage==='proving'} onKeyDown={e=>{if(e.key==='Escape'&&tenantConceptBusy){e.preventDefault();e.stopPropagation();tenantConceptStopRef.current();}}}>
+      {(tenantConceptMaster||tenantConceptBusy||tenantConceptStatus.stage==='hold')&&<section className="tenant-native-concept-control" data-role="tenant-native-concept-control" data-active={tenantConceptBusy?'true':'false'} data-stage={tenantConceptStatus.stage} data-depth-active={tenantDepthSession?'true':undefined} aria-label="選択辺の概念3D検証" aria-busy={tenantConceptStatus.stage==='preparing'||tenantConceptStatus.stage==='proving'} onKeyDown={e=>{if(e.key==='Escape'&&tenantConceptBusy){e.preventDefault();e.stopPropagation();tenantConceptStopRef.current();}}}>
        <header className="tenant-native-control-heading">
         <div><strong><span className="tenant-native-desktop-label">テナント正面・独立概念3D</span><span className="tenant-native-mobile-label">独立概念3D</span></strong><span className="tenant-native-badge">{tenantConceptStatus.stage==='pass'?(webglRendererClass==='software'?'SOFTWARE_ONLY':'WEBGL_ONLY'):tenantConceptBusy?'実描画確認中':'試験・未認証'}</span></div>
         {tenantConceptBusy&&<button ref={tenantConceptCloseButtonRef} type="button" onClick={()=>tenantConceptStopRef.current()}>通常3Dに戻る</button>}
        </header>
        <p className="tenant-native-control-note">選択辺 {tenantConceptMaster?.edges.map(e=>e.edgeId).join('、')??'要確認'} ／ 通常外装・通常出力とは別。光学・施工未認証。</p>
-       {tenantConceptBusy?<><p role="status" className="tenant-native-control-status"><span className="tenant-native-desktop-label">{tenantConceptStatus.stage==='pass'?'実WebGL概念描画の条件確認（'+(webglRendererClass==='software'?'SOFTWARE_ONLY':'WEBGL_ONLY')+'、GPU性能・施工未認証）':'実WebGL描画検証中・未確認'}</span><span className="tenant-native-mobile-label">{tenantConceptStatus.stage==='pass'?'実WebGL確認済':'実描画検証中・未確認'} ／ ゼロ厚・光学/施工/GPU性能未認証・通常出力外</span></p>
+       {tenantConceptBusy?tenantDepthSession?<><p role="status" className="tenant-native-control-status"><span className="tenant-depth-desktop-status">{tenantConceptStatus.stage==='pass'?'内装奥行き実WebGL参考確認':'実描画確認中'} ／ 実材・歩行・施工・通常出力未認証</span><span className="tenant-depth-mobile-status">{tenantConceptStatus.stage==='pass'?'内装奥行き実WebGL参考':'内装奥行き確認中'} ／ 実材・歩行・施工未認証・出力外</span></p><TenantDepthConceptReadout depth={tenantDepthSession}/></>:<><p role="status" className="tenant-native-control-status"><span className="tenant-native-desktop-label">{tenantConceptStatus.stage==='pass'?'実WebGL概念描画の条件確認（'+(webglRendererClass==='software'?'SOFTWARE_ONLY':'WEBGL_ONLY')+'、GPU性能・施工未認証）':'実WebGL描画検証中・未確認'}</span><span className="tenant-native-mobile-label">{tenantConceptStatus.stage==='pass'?'実WebGL確認済':'実描画検証中・未確認'} ／ ゼロ厚・光学/施工/GPU性能未認証・通常出力外</span></p>
         {tenantConceptMaster&&<TenantNativeConceptReadout master={tenantConceptMaster} layouts={project.tenantFrontageLayouts} view={tenantConceptView} commonFloor={tenantCommonFloor}/>}
        </>:<>
         <p role="status" className="tenant-native-control-status">{tenantConceptStatus.stage==='hold'?'HOLD：'+tenantConceptStatus.reason:'通常閲覧モード・厳密描画完了後に実行できます。'}</p>
         <div className="tenant-native-control-actions"><label>共用側法線基準<select value={tenantConceptView} onChange={e=>setTenantConceptView(e.target.value as TenantFrontageProjectionView)}><option value="front">正面</option><option value="oblique-left">左斜視25°</option><option value="oblique-right">右斜視25°</option></select></label>
         {tenantConceptMaster?.edges.length===1&&!!tenantCommonFloorContext?.commonAreas.length&&<label className="tenant-native-common-floor-select">共用床参照（任意）<select aria-label="共用床参照（任意）" value={tenantCommonAreaId} onChange={e=>setTenantCommonFloorChoice(e.target.value?{master:tenantConceptMaster,context:tenantCommonFloorContext,id:e.target.value}:null)}><option value="">表示なし（既定）</option>{tenantCommonFloorContext.commonAreas.map(a=><option key={a.id} value={a.id}>{a.name} ／ {a.id}</option>)}</select></label>}
         {tenantCommonAreaId&&<p className="tenant-native-common-floor-check" role="status">{tenantCommonFloor?'FL0の資料参考面のみ。床仕上げ・実測高さ・歩行位置は未確認。':'HOLD：共用床参照条件未成立（'+(tenantCommonFloorResult?.ok===false?tenantCommonFloorResult.reason:'selection-hold')+'）'}</p>}
-        <button ref={tenantConceptStartButtonRef} type="button" disabled={!tenantConceptMaster||!tenantConceptAllowed||!!tenantCommonAreaId&&!tenantCommonFloor} onClick={startTenantConcept}>実WebGL概念検証を開始</button></div>
+        <button ref={tenantConceptStartButtonRef} type="button" disabled={!tenantConceptMaster||!tenantConceptAllowed||!!tenantCommonAreaId&&!tenantCommonFloor} onClick={()=>startTenantConcept()}>実WebGL概念検証を開始</button></div>
        </>}
+       {tenantConceptMaster&&tenantDepthSource&&<div hidden={tenantConceptBusy}><TenantDepthConceptControls source={tenantDepthSource} master={tenantConceptMaster} disabled={!tenantConceptAllowed||tenantConceptBusy} startRef={tenantDepthStartButtonRef} onStart={selection=>startTenantConcept(selection)}/></div>}
       </section>}
-      {tenantConceptStatus.stage==='pass'&&tenantConceptMaster&&<TenantNativeConceptLegend master={tenantConceptMaster} commonFloor={tenantCommonFloor}/>}
+      {tenantConceptStatus.stage==='pass'&&tenantConceptMaster&&!tenantDepthSession&&<TenantNativeConceptLegend master={tenantConceptMaster} commonFloor={tenantCommonFloor}/>}
       <div className="three-tools" role="toolbar" aria-label="3D表示と編集ツール" inert={tenantConceptBusy||undefined} data-mobile-tools-expanded={mobileToolsExpanded}>
         {unconfirmedDirectCeilingCount>0 && (
           <span className="model-asset-badge" role="status" aria-live="polite" aria-atomic="true"
