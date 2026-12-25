@@ -1,0 +1,67 @@
+/** Isolated native-import attribution. No renderer/material/GL dependency.
+ * Diagnostic telemetry is not a native-ready or performance credential. */
+export const NATIVE_IMPORT_TRACE_QUERY='diagnoseNativeImports';
+export const NATIVE_IMPORT_TRACE_MAX_REQUESTS=12;
+export const NATIVE_IMPORT_TRACE_MAX_EVENTS=24;
+export function nativeImportTraceEnabled(search:string):boolean{
+ try{const q=new URLSearchParams(search);return q.getAll(NATIVE_IMPORT_TRACE_QUERY).length===1&&q.get(NATIVE_IMPORT_TRACE_QUERY)==='1';}catch{return false;}
+}
+export type NativeDirectPhase='request-start'|'decode-start'|'decoded'|'construct-start'|'constructed'|'prepare-start'|'prepared'
+ |'compile-start'|'compiled'|'attach-start'|'attached'|'context-checked'|'render-start'|'render-returned'
+ |'gl-check-start'|'gl-check-returned'|'publish-start'|'published'|'stale'|'cleanup';
+type PhaseData=Readonly<{glError?:number;contextLost?:boolean;drawCalls?:number;triangles?:number;readyCount?:number}>;
+type Event=Readonly<{phase:NativeDirectPhase;atMs:number;data?:PhaseData}>;
+type Row={fixtureId:string;presetId:string;assetId:string;assetBytes:number|null;events:Event[];published:boolean;outcome:'active'|'fulfilled'|'rejected';error?:string;overflow:boolean};
+export type NativeTraceDecision=Readonly<{
+ path:'direct'|'batch-not-traced';key:string;rendererClass:string;requested:number;accepted:number;budgetModels:number;budgetSkipped:number;
+ fullBudgetModelCount:boolean;oneLevel:boolean;noValidationFocus:boolean;sectionDisabled:boolean;isolationDisabled:boolean;
+ iso:boolean;cameraUnadjusted:boolean;cameraFrameSafe:boolean;rendererReady:boolean;allActiveLevel:boolean;
+}>;
+type RequestInfo=Readonly<{fixtureId:string;presetId?:string;assetId?:string;assetBytes?:number}>;
+const clip=(s:unknown)=>typeof s==='string'?s.slice(0,160):'';
+export function createNativeDirectImportTrace(canvas:Pick<HTMLCanvasElement,'dataset'>,decision:NativeTraceDecision,now:()=>number=()=>performance.now()){
+ // Fresh single trace per renderer canvas; no replay on effect replacement.
+ if(canvas.dataset.nativeDirectImportTrace!==undefined)return null;
+ const start=now(),rows:Row[]=[];let active:Row|null=null,finished=false,truncated=false,diagnosticErrors=0;
+ const at=()=>Math.max(0,now()-start);
+ const write=(field:'nativeDirectImportTrace'|'nativeDirectImportActive',value:unknown)=>{
+  try{canvas.dataset[field]=JSON.stringify(value);}catch{diagnosticErrors++;}
+ };
+ const snapshot=()=>write('nativeDirectImportTrace',{version:1,diagnosticOnly:true,decision,rows,finished,truncated,diagnosticErrors,elapsedMs:at()});
+ const writeActive=()=>write('nativeDirectImportActive',active?{diagnosticOnly:true,fixtureId:active.fixtureId,presetId:active.presetId,assetBytes:active.assetBytes,events:active.events,published:active.published,outcome:active.outcome,overflow:active.overflow}:null);
+ const mark=(fixtureId:string,phase:NativeDirectPhase,data?:PhaseData)=>{
+  if(finished||!active||active.fixtureId!==fixtureId||active.outcome!=='active')return;
+  if(active.events.length>=NATIVE_IMPORT_TRACE_MAX_EVENTS){active.overflow=true;truncated=true;writeActive();return;}
+  // Copy only bounded, finite primitive telemetry already observed by caller.
+  const fields:{glError?:number;drawCalls?:number;triangles?:number;readyCount?:number;contextLost?:boolean}={};
+  for(const k of ['glError','drawCalls','triangles','readyCount'] as const){const v=data?.[k];if(typeof v==='number'&&Number.isFinite(v)&&v>=0)fields[k]=v;}
+  if(typeof data?.contextLost==='boolean')fields.contextLost=data.contextLost;
+  active.events.push({phase,atMs:at(),...(Object.keys(fields).length?{data:fields}:{})});
+  if(phase==='published')active.published=true;
+  writeActive();
+ };
+ snapshot();writeActive();
+ return {
+  begin(info:RequestInfo){
+   if(finished||decision.path!=='direct')return;
+   if(active||rows.length>=NATIVE_IMPORT_TRACE_MAX_REQUESTS||rows.some(r=>r.fixtureId===info.fixtureId)){truncated=true;snapshot();return;}
+   active={fixtureId:clip(info.fixtureId),presetId:clip(info.presetId),assetId:clip(info.assetId),
+    assetBytes:typeof info.assetBytes==='number'&&Number.isSafeInteger(info.assetBytes)&&info.assetBytes>=0?info.assetBytes:null,
+    events:[],published:false,outcome:'active',overflow:false};
+   if(active.fixtureId!==info.fixtureId||!active.fixtureId){active=null;diagnosticErrors++;snapshot();return;}
+   mark(info.fixtureId,'request-start');
+  },
+  mark,
+  finish(fixtureId:string,outcome:'fulfilled'|'rejected',error?:string){
+   if(finished||!active||active.fixtureId!==fixtureId)return;
+   active.outcome=outcome;
+   if(outcome==='rejected'&&error)active.error=clip(error);
+   rows.push(active);writeActive();active=null;snapshot();writeActive();
+  },
+  close(){
+   if(finished)return;
+   if(active){mark(active.fixtureId,'stale');rows.push(active);active=null;}
+   finished=true;snapshot();writeActive();
+  },
+ };
+}

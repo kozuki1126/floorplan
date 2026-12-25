@@ -1,0 +1,45 @@
+# USF B1 rack roughness only — static candidate, not executed
+Glass-hide diagnostic: right upper shelves both low contrast even without glass, other controls all pass. Glass alone is insufficient. Manufacturer photo https://www.hoshizaki.co.jp/storage/images/reach-in-showcase/usf-120t3.jpg suggests pale silver-gray rods with relatively bright rail edges; actual gloss/roughness unmeasured. Therefore test one numeric hypothesis only: wireNeutralGray PBR roughness .43→.28, RGB (.55,.59,.59), metallic .16, all non-wire material, glass .035, mesh/vertices/indices/normal/positions/layout unchanged. No paint, finish certification, thermal test, adoption, regression-gate relaxation or other SKU copied. Source specification prior 10f6c2d2877dd2d110f79dc45d80e22445a436c6.
+Reproducer checks original SHA all3, source spec only one numeric factor, byte-exact GLB header/BIN/length and entire JSON reversible, exactly the wire field. Original audit unchanged with updated source spec input; no Blender regeneration necessary. Candidate physical fidelity remains estimated. 
+One separately authorized B1 through-glass render of exact Near candidate: same original camera, floor, lights, seed, CPU2/640px/32samples, no OIDN, no other action. Verify glass node alpha/roughness unchanged and wire Blender Base Color, metallic and roughness readback. Compare fixed original ten shelf contrast ROI (same projection); right upper both must reach >=2 and each improve >=1 encoded Yprime, at least 7 of remaining 8 must not regress >10%; five non-target original guards abs mean <=.5, MAE<=2. These are candidate local visual thresholds, diagnostic retained separately; control grain and clipping, visible readability mandatory. If not, preserve HOLD and pivot, no second roughness adjustment. Exact transparency or native app performance not established.
+
+--- prepare.py ---
+"""Static exact-material B1 reproducer. Execute only when separately authorized. Never mutates A0."""
+import hashlib, json, struct, pathlib, sys, shutil
+W=pathlib.Path(__file__).resolve().parent.parent
+O=pathlib.Path(sys.argv[1]).resolve()
+assert not O.exists()
+sha=lambda b:hashlib.sha256(b).hexdigest()
+H={'near':'19de81c854d25ee4f95e26ec0ae2dd494fae48507170d57a759c7947d645b9b7','mid':'55ab7165ff26b8a6be280a60682ba72b37932d7e84d202bfd6a5ddbf4d0d1eb5','far':'2c31eaad49013e1240209b619bbff2cadc4a1a9cf3be873de078a0073e23eb56'}
+S=json.loads((W/'shape-spec.json').read_text());ID=S['proposedId']
+OLD=b'0.4300000071525574';NEW=b'0.2800000011920929' # IEEE float32
+plan=[]
+for lod,h in H.items():
+ p=W/'raw'/(ID+'-'+lod+'.glb');b=p.read_bytes()
+ assert sha(b)==h
+ assert struct.unpack_from('<4sII',b)==(b'glTF',2,len(b))
+ n,k=struct.unpack_from('<I4s',b,12);assert k==b'JSON'
+ j=b[20:20+n];d=json.loads(j);assert j.count(OLD)==1
+ mats=[m for m in d['materials'] if m['name']=='wireNeutralGray'];assert len(mats)==1
+ m=mats[0]['pbrMetallicRoughness'];assert abs(m['roughnessFactor']-.43)<1e-7 and abs(m['metallicFactor']-.16)<1e-7
+ assert all(abs(a-z)<1e-7 for a,z in zip(m['baseColorFactor'],[.55,.59,.59,1]))
+ j2=j.replace(OLD,NEW,1);assert len(j2)==len(j)
+ b2=b[:20]+j2+b[20+n:]
+ d2=json.loads(j2);m2=[m for m in d2['materials'] if m['name']=='wireNeutralGray'][0]['pbrMetallicRoughness']
+ assert abs(m2['roughnessFactor']-.28)<1e-7
+ m2['roughnessFactor']=m['roughnessFactor']
+ assert d2==d and b2[20+n:]==b[20+n:] and b2[:20]==b[:20]
+ assert b2.replace(NEW,OLD,1)==b
+ plan.append((lod,p,b2,{'lod':lod,'originalSHA':h,'candidateSHA':sha(b2),'BIN_and_header_byte_exact':True,'other_JSON_deep_equal':True,'onlyWireRoughness':[.43,.28],'bytes':len(b2)}))
+O.mkdir(parents=True);(O/'candidate').mkdir()
+for lod,p,b2,proof in plan:
+ (O/'candidate'/p.name).write_bytes(b2)
+ shutil.copyfile(p.with_suffix('.json'),(O/'candidate'/p.name).with_suffix('.json'))
+# Reproduce original Blender source parameter via exact shape spec, not regenerate now.
+spec=(W/'shape-spec.json').read_text();old='"rough": 0.43';assert spec.count(old)==1
+spec2=spec.replace(old,'"rough": 0.28',1);assert spec2.replace('"rough": 0.28',old,1)==spec
+(O/'shape-spec.json').write_text(spec2)
+shutil.copyfile(W/'generate.py',O/'generate.py')
+shutil.copyfile(W/'verify_oracle_v2.py',O/'verify_oracle_v2.py')
+(O/'scope-receipt.json').write_text(json.dumps([p[-1] for p in plan],indent=2))
+print('Exact material-only candidate written; run unchanged strict verify_oracle_v2.py candidate before any visual.')

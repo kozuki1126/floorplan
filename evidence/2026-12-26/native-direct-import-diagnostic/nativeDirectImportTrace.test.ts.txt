@@ -1,0 +1,39 @@
+import {describe,it,expect} from 'vitest';
+import {createNativeDirectImportTrace,nativeImportTraceEnabled,NATIVE_IMPORT_TRACE_MAX_EVENTS,NATIVE_IMPORT_TRACE_MAX_REQUESTS,type NativeTraceDecision} from './nativeDirectImportTrace';
+const decision:NativeTraceDecision={path:'direct',key:'viewing:fast:work',rendererClass:'software',requested:11,accepted:11,budgetModels:12,budgetSkipped:0,
+ fullBudgetModelCount:false,oneLevel:true,noValidationFocus:true,sectionDisabled:true,isolationDisabled:true,iso:true,cameraUnadjusted:true,cameraFrameSafe:true,rendererReady:true,allActiveLevel:true};
+const canvas=()=>({dataset:{} as DOMStringMap});
+describe('query-only bounded native import diagnostics (no render)',()=>{
+ it('exact explicit query, default off',()=>{
+  for(const q of ['', '?diagnoseNativeImports=0','?diagnoseNativeImports=true','?diagnoseNativeImports=1&diagnoseNativeImports=1','?other=1'])expect(nativeImportTraceEnabled(q)).toBe(false);
+  expect(nativeImportTraceEnabled('?diagnoseNativeImports=1')).toBe(true);
+ });
+ it('reports active phase before blocked draw, separate returned GL timing, published only when observed',()=>{
+  const c=canvas();let clock=20;const t=createNativeDirectImportTrace(c,decision,()=>clock)!;
+  t.begin({fixtureId:'f1',presetId:'sku',assetId:'near',assetBytes:100});clock=30;t.mark('f1','render-start');
+  let active=JSON.parse(c.dataset.nativeDirectImportActive!);expect(active.events.at(-1)).toEqual({phase:'render-start',atMs:10});expect(active.published).toBe(false);
+  clock=100;t.mark('f1','render-returned',{drawCalls:140,triangles:10000});clock=102;t.mark('f1','gl-check-start');clock=200;t.mark('f1','gl-check-returned',{glError:0,contextLost:false});
+  clock=201;t.mark('f1','published',{readyCount:1});t.finish('f1','fulfilled');t.close();
+  const r=JSON.parse(c.dataset.nativeDirectImportTrace!);expect(r.decision).toEqual(decision);expect(r.finished).toBe(true);expect(r.rows).toHaveLength(1);
+  expect(r.rows[0].published).toBe(true);expect(r.rows[0].events.at(-1)).toEqual({phase:'published',atMs:181,data:{readyCount:1}});
+  expect(JSON.parse(c.dataset.nativeDirectImportActive!)).toBeNull();
+ });
+ it('preserves partial active/stale and rejected evidence without readiness claims or replay',()=>{
+  const c=canvas(),t=createNativeDirectImportTrace(c,decision,()=>0)!;
+  t.begin({fixtureId:'f1'});t.mark('f1','compile-start');t.finish('f1','rejected','original failure');
+  t.begin({fixtureId:'f2'});t.mark('f2','decode-start');t.close();
+  const r=JSON.parse(c.dataset.nativeDirectImportTrace!);expect(r.rows[0]).toMatchObject({fixtureId:'f1',outcome:'rejected',published:false,error:'original failure'});
+  expect(r.rows[1]).toMatchObject({fixtureId:'f2',outcome:'active',published:false});expect(r.rows[1].events.at(-1).phase).toBe('stale');
+  expect(createNativeDirectImportTrace(c,decision)).toBeNull();
+ });
+ it('caps stage/request counts and refuses to instrument the existing batch path',()=>{
+  const c=canvas(),t=createNativeDirectImportTrace(c,decision,()=>0)!;
+  for(let n=0;n<NATIVE_IMPORT_TRACE_MAX_REQUESTS+1;n++){
+   const id='f'+n;t.begin({fixtureId:id});for(let i=0;i<NATIVE_IMPORT_TRACE_MAX_EVENTS+1;i++)t.mark(id,'prepare-start');t.finish(id,'fulfilled');
+  }
+  t.close();const r=JSON.parse(c.dataset.nativeDirectImportTrace!);expect(r.rows).toHaveLength(NATIVE_IMPORT_TRACE_MAX_REQUESTS);
+  expect(r.rows[0].events).toHaveLength(NATIVE_IMPORT_TRACE_MAX_EVENTS);expect(r.truncated).toBe(true);
+  const b=canvas(),u=createNativeDirectImportTrace(b,{...decision,path:'batch-not-traced',fullBudgetModelCount:true})!;
+  u.begin({fixtureId:'f1'});u.mark('f1','render-start');u.finish('f1','fulfilled');u.close();expect(JSON.parse(b.dataset.nativeDirectImportTrace!).rows).toEqual([]);
+ });
+});
