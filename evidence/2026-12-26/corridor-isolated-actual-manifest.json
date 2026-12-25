@@ -1,0 +1,225 @@
+{
+  "scope": "Independent isolated actual software WebGL only. Technical allocated/submitted/rollback pass, not app integration or physical GPU/walking/LOS/installation certification. Visual harsh review: desktop color-plane partial sign/shutter cropped, no full facade/material realism; mobile solid opaque plane entire image, practical facade appearance HOLD. No automatic fit or changed eye.",
+  "target": {
+    "files": 3,
+    "tests": 12,
+    "tscExit": 0,
+    "initialTscHold": "TS6133 unused parameter, retained",
+    "narrowCorrection": "unused `_candidate` rename only"
+  },
+  "sourceFiles": {
+    "src/lib/tenantConceptThreeScene.ts": {
+      "sha": "fde6e335d5e79ddc7a8484406a06c54193d201cecb3c11a40265b65724c3210b",
+      "git": "234e629740307b1499bad235ade30052211faa57"
+    },
+    "src/lib/tenantConceptCorridorVisibilityProof.ts": {
+      "sha": "64599fe2a9834555302d509a934e2aa36d7dbb29e4ad00284c917fa89db1df7c",
+      "git": "7d7406d8ea7151ecf7f49cc2b3b2540acbc06fa2"
+    },
+    "src/lib/tenantConceptCorridorVisibilityProof.test.ts": {
+      "sha": "b832b2e5b8f3ca199c9c430cd0bdbbcd11699a408e629d699e98d65cf48fa712",
+      "git": "4dae34a726e8fbd51c212ad1ac37fc393ea793c3"
+    },
+    "src/lib/tenantConceptCorridorCameraV1.ts": {
+      "sha": "6f68484705d26105407a02bd3277d0137a542b40962fd0b094b6cbf276fd7c8d",
+      "git": "7a4d4e17d39b6a36695dd10401ed5db621fcd926"
+    },
+    "src/lib/tenantConceptCorridorCameraV1.test.ts": {
+      "sha": "2e0ad9c1731494907a0660f9ed2b831306740a0f4003728e176b07be7a24cb5d",
+      "git": "d93e8514f200e1b24045703aa8b80d7b2a86f13e"
+    },
+    "corridor-proof.ts": {
+      "sha": "d8cbb0a32da92582278d871ebdf3ddd08bb3e16b93cf363d8fd796e9129f5357",
+      "git": "ee3fb1ddf362ce1664e9867f7c053ef6b6d416b1"
+    },
+    "corridor-proof.html": {
+      "sha": "1b6ae36092b8756557f6d7e5872c5df93b57d90f7036aca2fd6d664ac8d55e77",
+      "git": "405b260c0abd6e8d54a6bc89c03f5b4a2dc204b5"
+    },
+    "tsconfig.corridor-proof.json": {
+      "sha": "524581934795a4224d6da8966c0a4c7cde17889e565f4f982159550366b45b58",
+      "git": "fca180baa6046dfa65ab1db8a2e7f8556aa44ff6"
+    },
+    "corridor-proof-input.json": {
+      "sha": "9ae44a5fbf2580493b128131f4a6381263c589c0d6144fcff2740029b9e30b84",
+      "git": "7959fb2023885b4400638dd4574b099886e2a6a4"
+    }
+  },
+  "driver": {
+    "sha": "f29e79997744847564fba423380e6267de2d3ec59122bafc9246773d62315065",
+    "git": "c9fd18ccd392209360f3afd0e5ef51552ab1a591"
+  },
+  "actualReceipt": {
+    "sha": "6eff25cd8ba459244fca30c34ca56ef24fe696f21f8a8f03e0fd704eb4dfd483",
+    "git": "4b97020bd3d91938a7eb6ee02cfcb02bdeac3f06",
+    "pass": true
+  },
+  "initialInfrastructureHold": "Connection refused before browser/GL; separate exec namespace. Same-shell correction only.",
+  "cases": {
+    "inline-desktop": {
+      "pass": true,
+      "terminal": "ROLLED-BACK",
+      "result": "PASS_ISOLATED_CORRIDOR_SUBMISSION_AND_ROLLBACK_ONLY",
+      "sourceHold": null,
+      "actualReceiptGit": "4a32de135785c385e279fd3035392fbdc505ef90",
+      "canvas": {
+        "A0": {
+          "sha256": "7945ea75236467a78fb55266f4a9fcad6b920045ee347fc37b216ebf958566d6",
+          "bytes": 12914
+        },
+        "B": {
+          "sha256": "2ffcf8a46c11e9d1d7c98644b49473431af38bc101447b3398672ad34cf9c8d5",
+          "bytes": 12407
+        },
+        "A1": {
+          "sha256": "7945ea75236467a78fb55266f4a9fcad6b920045ee347fc37b216ebf958566d6",
+          "bytes": 12914
+        }
+      },
+      "allocated": [
+        5,
+        12
+      ],
+      "submitted": [
+        5,
+        12
+      ],
+      "culledRoles": [],
+      "eyeM": [
+        4,
+        2.8345000000000002,
+        14
+      ],
+      "stationOverlapRatio": 0.36818983322052895,
+      "visualPixelAudit": {
+        "policy": ">=1% exact role color plus solid16x16 square for one submitted facade role",
+        "roles": {
+          "panel-opaque": {
+            "exactRoleColorPixels": 340600,
+            "canvasRatio": 0.6570216049382716,
+            "solid16x16": true
+          },
+          "panel-glass-schematic": {
+            "exactRoleColorPixels": 0,
+            "canvasRatio": 0.0,
+            "solid16x16": false
+          },
+          "sign-overlay": {
+            "exactRoleColorPixels": 25826,
+            "canvasRatio": 0.049818672839506174,
+            "solid16x16": true
+          },
+          "shutter-closed-overlay": {
+            "exactRoleColorPixels": 151117,
+            "canvasRatio": 0.29150655864197533,
+            "solid16x16": true
+          }
+        },
+        "pass": true
+      },
+      "A1Exact": true
+    },
+    "inline-mobile": {
+      "pass": true,
+      "terminal": "ROLLED-BACK",
+      "result": "PASS_ISOLATED_CORRIDOR_SUBMISSION_AND_ROLLBACK_ONLY",
+      "sourceHold": null,
+      "actualReceiptGit": "5665dd454bbf3bae8ae152d1305d4f93eaad107b",
+      "canvas": {
+        "A0": {
+          "sha256": "7753907476faae6ca5afef58786eb1f5a0c52732f847fe606f9c1799082d9e73",
+          "bytes": 7788
+        },
+        "B": {
+          "sha256": "65b8c910233797f96a4a63686778015b4e2419762643867e5f27ef15b73edfd6",
+          "bytes": 7428
+        },
+        "A1": {
+          "sha256": "7753907476faae6ca5afef58786eb1f5a0c52732f847fe606f9c1799082d9e73",
+          "bytes": 7788
+        }
+      },
+      "allocated": [
+        5,
+        12
+      ],
+      "submitted": [
+        3,
+        8
+      ],
+      "culledRoles": [
+        "panel-glass-schematic",
+        "sign-overlay"
+      ],
+      "eyeM": [
+        4,
+        2.8345000000000002,
+        14
+      ],
+      "stationOverlapRatio": 0.09204745830513224,
+      "visualPixelAudit": {
+        "policy": ">=1% exact role color plus solid16x16 square for one submitted facade role",
+        "roles": {
+          "panel-opaque": {
+            "exactRoleColorPixels": 230400,
+            "canvasRatio": 1.0,
+            "solid16x16": true
+          },
+          "panel-glass-schematic": {
+            "exactRoleColorPixels": 0,
+            "canvasRatio": 0.0,
+            "solid16x16": false
+          },
+          "sign-overlay": {
+            "exactRoleColorPixels": 0,
+            "canvasRatio": 0.0,
+            "solid16x16": false
+          },
+          "shutter-closed-overlay": {
+            "exactRoleColorPixels": 0,
+            "canvasRatio": 0.0,
+            "solid16x16": false
+          }
+        },
+        "pass": true
+      },
+      "A1Exact": true
+    },
+    "partial-outside-station": {
+      "pass": true,
+      "terminal": "EXPECTED-SOURCE-HOLD",
+      "result": "EXPECTED_SOURCE_HOLD_NO_WEBGL",
+      "sourceHold": {
+        "ok": false,
+        "reason": "corridor-station-not-shared"
+      },
+      "actualReceiptGit": "2c3865ccf0930850afad5fc871ae3428320aa6d8",
+      "canvas": {},
+      "allocated": null,
+      "submitted": null,
+      "culledRoles": null,
+      "eyeM": null,
+      "stationOverlapRatio": null,
+      "visualPixelAudit": null,
+      "A1Exact": null
+    },
+    "corner-notch-unknown-column": {
+      "pass": true,
+      "terminal": "EXPECTED-SOURCE-HOLD",
+      "result": "EXPECTED_SOURCE_HOLD_NO_WEBGL",
+      "sourceHold": {
+        "ok": false,
+        "reason": "corridor-fixed-reference-in-fan"
+      },
+      "actualReceiptGit": "02dd09d7bed7086e0d9b6fad920f39abe8901348",
+      "canvas": {},
+      "allocated": null,
+      "submitted": null,
+      "culledRoles": null,
+      "eyeM": null,
+      "stationOverlapRatio": null,
+      "visualPixelAudit": null,
+      "A1Exact": null
+    }
+  }
+}
