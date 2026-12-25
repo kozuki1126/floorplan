@@ -1,0 +1,63 @@
+{
+  "scope": "disposable software WebGL source-only stage; existing app/ref untouched",
+  "base": "/workspace/scratch/ccdb7c42ce26/catalog-adopted-mobile-toolbar-current",
+  "prerequisites": {
+    "src/lib/tenantFrontageGeometry.ts": "0762037428f146323529a573e5675cc0c237efdaa6b6bce3107986afc38b9e0b",
+    "src/lib/tenantConceptCommonFloor.ts": "a2e52f0ed50572b6a5d39b65d4f3443f78c828cbbb0a6257dbd7919a17d12d72",
+    "src/lib/tenantFrontageFrame.ts": "e7f05629f8ff848c77f159cc438df7d856dfb1072d70dee7e87c7e134d8da2c9",
+    "src/lib/tenantContextV1.ts": "cd43ac1ae727a9eaab76003d813ec5a235d5516c47fde2611adb37fc74550814",
+    "src/lib/tenantFrontageLayoutsV1.ts": "07d88e4d9a756a01a00b37d97cdedf274963dd0fdc8b11fdcb7bb4b6ebd9964d",
+    "src/lib/tenantFrontageLayout.ts": "06b21bd7d7396f19235fed72f49ac6d379198cc3d644a0682771615e3cd7b4ea",
+    "src/types.ts": "6a21ebd356d4346989662cc7a90dc249f729919f94e9f2c0f0a7744f3bbc1f36"
+  },
+  "normalThreePreview": "8798c285997083b123904a990ef920ee9b01c262701b2425731b8131eb152f35",
+  "rootBaseSrcExact": true,
+  "exactChanges": {
+    "src/lib/tenantConceptInteriorPassage.ts": {
+      "pre": null,
+      "post": "9462278564e4a5c18cdb9c98bfe6adc431befed9a9bf2e16f77bd6d5097dfd22"
+    },
+    "src/lib/tenantConceptInteriorPassage.test.ts": {
+      "pre": null,
+      "post": "ba93484390269a7e31cc8cd7ac148b4d99504a75dd5938ba2c39c706a13e0fa0"
+    },
+    "src/lib/tenantConceptThreeScene.ts": {
+      "pre": "1bd65fa40728e05bc5ee9967e1b20b6ecec369998639b80aef17160394703f77",
+      "post": "fde6e335d5e79ddc7a8484406a06c54193d201cecb3c11a40265b65724c3210b"
+    },
+    "src/lib/tenantConceptCorridorCameraV1.ts": {
+      "pre": null,
+      "post": "6f68484705d26105407a02bd3277d0137a542b40962fd0b094b6cbf276fd7c8d"
+    },
+    "src/lib/tenantConceptCorridorViewpointV2.ts": {
+      "pre": null,
+      "post": "99b0658623c5e329d2a4ab6f32d1ae387ffe03f405ae46d8cdfa07d3c26b1733"
+    },
+    "src/lib/tenantConceptCorridorVisibilityProofV2Isolated.ts": {
+      "pre": null,
+      "post": "dc1708e28a57bf34412970ec60f79d75e255c1d22c81065d79100f80465cc951"
+    },
+    "m5-proof.ts": {
+      "pre": null,
+      "post": "f7296c262b5a869b87439e7129aba348ab4537ea7caef9be145b9e7fa9b9a308"
+    },
+    "m5-proof.html": {
+      "pre": null,
+      "post": "65af225e6a86a1a5ce3c96f446e3ae6a0df0be09cc472e885389efd46c394c33"
+    },
+    "tsconfig.m5-proof.json": {
+      "pre": null,
+      "post": "8523003a5766bae5d767f42e19cca4f6c1c4c0f253af6078bea6f393e349888d"
+    },
+    "run_m5_isolated.py": {
+      "pre": null,
+      "post": "99d8cc31cc76295e48cde6de20bf31ac063d29e4dd60dc245439ee340ceae983"
+    },
+    "m5-proof-input.json": {
+      "pre": null,
+      "post": "659f1f3a018ff0e6e9c01dbb0e90c5e46b3e49433c992a3927f6739f46f886d4"
+    }
+  },
+  "sourceCpuProof": "069e846d8cd12f06af7ae0e3286270ff82b34c1b",
+  "oldCorridorProof": "9ed4d14620a1f3db0bebce6c4de2fad95aad635e"
+}
