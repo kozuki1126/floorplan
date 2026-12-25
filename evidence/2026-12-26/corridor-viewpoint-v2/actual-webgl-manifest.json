@@ -1,0 +1,64 @@
+{
+  "scope": "Standalone software WebGL actual triad A0 2m35, B 3.9m60, A1 exact. Synthetic plane-only visual geometry. Not app-integrated, hardware GPU or realistic optics/visibility proof.",
+  "sourceSha256": {
+    "src/lib/tenantConceptThreeScene.ts": "fde6e335d5e79ddc7a8484406a06c54193d201cecb3c11a40265b65724c3210b",
+    "src/lib/tenantConceptCorridorVisibilityProof.ts": "64599fe2a9834555302d509a934e2aa36d7dbb29e4ad00284c917fa89db1df7c",
+    "src/lib/tenantConceptCorridorVisibilityProofV2Isolated.ts": "dc1708e28a57bf34412970ec60f79d75e255c1d22c81065d79100f80465cc951",
+    "src/lib/tenantConceptCorridorCameraV1.ts": "6f68484705d26105407a02bd3277d0137a542b40962fd0b094b6cbf276fd7c8d",
+    "src/lib/tenantConceptCorridorViewpointV2.ts": "99b0658623c5e329d2a4ab6f32d1ae387ffe03f405ae46d8cdfa07d3c26b1733",
+    "corridor-proof.ts": "e949684b2ff942f0709c618ebe5bd026cfe925ebb6ee8a6f152edbe4074057ff",
+    "corridor-proof.html": "487692d5a5ae0fc24eff4fb96379f78b38273e5cc4191c8ca4f3c92a87b0a6a7",
+    "run_viewpoint_isolated.py": "7ed1946a4702218a7bf89400f22633bd0b4a54a1f89bf1431bb61600fea334ac",
+    "tsconfig.corridor-proof.json": "524581934795a4224d6da8966c0a4c7cde17889e565f4f982159550366b45b58",
+    "corridor-proof-input.json": "86460d645fa42b6ac51fa5276b917ae70ead4fdc9068781daeab1bab61d17d73"
+  },
+  "proofFiles": {
+    "tsc.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "actual-source-sha256.txt": {
+      "sha256": "d19be9fa1c4608cace70a0341046ff37c362165bb4ee6834efcb0b7619c02f63",
+      "bytes": 478
+    },
+    "actual.log": {
+      "sha256": "ffc775a07c518e8c08d92edab1f120bae499d656d1eb5933da4f22ad275a14cc",
+      "bytes": 96
+    },
+    "vite.log": {
+      "sha256": "04a55a3b88743d3ff0c355dfce1ec327774d89b590cc2de8153950105090f56b",
+      "bytes": 274
+    },
+    "actual-triad/isolated-actual-receipt.json": {
+      "sha256": "c301fce0cd06aea76c1037b228a0b2f6abc50a4b675900177eb7c90f890a64b3",
+      "bytes": 48024
+    },
+    "actual-triad/v2-desktop-triad/actual-after-rollback.png": {
+      "sha256": "e226ce002e913a6becee11b3ad81ef4e48cc5691042e4761d49efc57b76761a8",
+      "bytes": 15933
+    },
+    "actual-triad/v2-desktop-triad/A1-canvas.png": {
+      "sha256": "c350484a802a9f3e04f80fa26fc84378b95d6211380b46539c1cfb8626802e41",
+      "bytes": 12406
+    },
+    "actual-triad/v2-desktop-triad/B-canvas.png": {
+      "sha256": "9c6d9de195da6ed900f86de420c8ff6dea2455d8e8121c85750205ec68ec5013",
+      "bytes": 12504
+    },
+    "actual-triad/v2-desktop-triad/receipt.json": {
+      "sha256": "a4a84249a576150a8bd04c2ce63dc84ae0f17cc67cb1872de9d09fce65a2d9d3",
+      "bytes": 41182
+    },
+    "actual-triad/v2-desktop-triad/actual-before-rollback.png": {
+      "sha256": "1e3b4b1f3c78420c83c8a2ef329e91f4d66f3768bbaa203bc400020c3c797645",
+      "bytes": 21420
+    },
+    "actual-triad/v2-desktop-triad/A0-canvas.png": {
+      "sha256": "c350484a802a9f3e04f80fa26fc84378b95d6211380b46539c1cfb8626802e41",
+      "bytes": 12406
+    }
+  },
+  "priorCpuProofBlob": "1a23df5212cd4b5e537eac54db4865ffdb31a744",
+  "priorV1ProofBlob": "fc281ed161401edaa921dd9c1002e0627a6a8fda",
+  "visualReview": "B shows all authored flat colored components incl sign, shutter and glass symbol and source floor, but frontage nearly touches horizontal edges, no thickness/material detail, entrance closed shutter obscures negative geometry, mobile actual untested and computed25% only. Actual technical static overview improves; realistic design/physical LOS remains HOLD."
+}
