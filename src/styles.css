@@ -996,6 +996,7 @@ button.wide {
 }
 
 .zone-item {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -1017,6 +1018,21 @@ button.wide {
 .zone-item.active {
   border-color: var(--accent);
   background: rgba(79, 182, 162, 0.1);
+}
+
+/* A geometric notch identifies the selected zone independently of the tint.
+   Keep it inside the existing left padding; the separate focus ring is unchanged. */
+.zone-item.active::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 2px;
+  top: 50%;
+  width: 3px;
+  height: 20px;
+  transform: translateY(-50%);
+  border-radius: 1px;
+  background: currentColor;
+  pointer-events: none;
 }
 
 .zone-item-name {

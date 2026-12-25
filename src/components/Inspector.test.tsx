@@ -334,3 +334,40 @@ describe('NKB-120 exact reference inspector hierarchy (presentation pilot only)'
     expect(blocked).not.toContain('compact-nkb120');expect(blocked).toContain('専用モデル切替不可：要確認');expect(blocked).toContain(status.referenceNote!);
   });
 });
+
+describe('exact KZ board compact reference family, two standalone variants only',()=>{
+  const variants=[
+    {id:'storeexpress-61-535-29-1-black-board-double',profile:'kz-board-double' as const,model:'61-535-29-1',dims:'1226×876×1200',facts:['呼称W1200／単体+26mm']},
+    {id:'storeexpress-61-26-5-1-white-board-single',profile:'kz-board-single' as const,model:'61-26-5-1',dims:'926×478×1200',facts:['呼称W900／単体+26mm']},
+  ];
+  function actualStatus(id:string,edit:Partial<Fixture>={},external=false) {
+    const builtin=builtinAssetForPreset(id)!,asset=external?{...builtin,id:'external-kz',storageKey:'indexeddb:external-kz'}:builtin;
+    const f={...createFixtureFromPreset(findAssetPreset(id)!,3,4),fixtureTypeId:'kz-inspector-qa',...edit};
+    return inspectFixtureModelReference(f,{fixtures:[f],fixtureTypes:[{...fixtureTypeFromFixture(f),id:'kz-inspector-qa',assetModelId:asset.id}],assets:[asset]})!;
+  }
+  it.each(variants)('shows catalog call-width vs exact standalone $model, estimated facts and caution without losing original note',v=>{
+    const status=actualStatus(v.id);expect(status.referenceConditionsMatch).toBe(true);expect(status.dimensionStatus).toBe('exact');
+    const before=JSON.stringify(status);
+    const html=renderToStaticMarkup(<FixtureModelReferenceCard status={status} compactProfile={v.profile}/>);
+    expect(html).toContain('data-presentation="compact-kz-board"');const [closed,detail]=html.split('<details');
+    expect(closed).toContain(v.model);expect(closed).toContain('登録・図面一致');expect(closed).toContain(v.dims);
+    for(const fact of v.facts)expect(closed).toContain(fact);
+    expect(closed).toContain('支持・荷重・固定・安定・施工');expect(closed).toContain('未認証');
+    expect(closed).not.toContain(status.referenceNote!);expect(closed).not.toContain('床板D400');expect(closed).not.toContain('FL110');expect(detail).toContain(status.referenceNote!);expect(detail).toContain('上段棚・連結・キャスターなし');expect(detail).toContain('FL110');expect(detail).toContain('床板D400');
+    expect(detail).toContain('aria-label="登録・編集寸法の詳細"');expect(detail).toContain('aria-description="メーカー資料・留意事項"');
+    expect(detail).not.toMatch(/^[^>]* open[=>]/);expect((html.match(/data-model-dimension=/g)??[]).length).toBe(3);
+    expect(JSON.stringify(status)).toBe(before);
+  });
+  it('never condenses mismatched, unsupported, wrong-profile or old net references',()=>{
+    for(const v of variants){
+      const f=createFixtureFromPreset(findAssetPreset(v.id)!,3,4);
+      const cases=[actualStatus(v.id,{width:f.width+.0001}),actualStatus(v.id,{model:'legacy-net'}),actualStatus(v.id,{placementMode:'surface'}),actualStatus(v.id,{phase:'demolish'}),actualStatus(v.id,{},true)];
+      for(const s of cases){expect(s.referenceConditionsMatch).toBe(false);expect(renderToStaticMarkup(<FixtureModelReferenceCard status={s} compactProfile={v.profile}/>)).toBe(renderToStaticMarkup(<FixtureModelReferenceCard status={s}/>));}
+      const matched=actualStatus(v.id);const other=v.profile==='kz-board-double'?'kz-board-single':'kz-board-double';
+      expect(renderToStaticMarkup(<FixtureModelReferenceCard status={matched} compactProfile={other}/>)).toBe(renderToStaticMarkup(<FixtureModelReferenceCard status={matched}/>));
+      const noNote={...matched,referenceNote:null};expect(renderToStaticMarkup(<FixtureModelReferenceCard status={noNote} compactProfile={v.profile}/>)).toBe(renderToStaticMarkup(<FixtureModelReferenceCard status={noNote}/>));
+    }
+    const net=actualStatus('storeexpress-61-651-3-1-black-net-double');
+    expect(renderToStaticMarkup(<FixtureModelReferenceCard status={net} compactProfile="kz-board-double"/>)).toBe(renderToStaticMarkup(<FixtureModelReferenceCard status={net}/>));
+  });
+});

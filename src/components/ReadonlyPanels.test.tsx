@@ -149,6 +149,29 @@ describe('read-only panel controls', () => {
     const selectedZoneButton = markup.match(/<button[^>]*class="zone-item active"[^>]*>/)?.[0];
     expect(selectedZoneButton).toBeDefined();
     expect(selectedZoneButton).not.toContain('disabled');
+    expect(selectedZoneButton).toContain('aria-current="true"');
+    expect(selectedZoneButton).toContain(`data-zone-id="${zones[0].id}"`);
+    expect(markup.match(/aria-current="true"/g)).toHaveLength(1);
+  });
+
+  it('identifies exactly the current zone by stable ID without marking a focused or non-zone item', () => {
+    const sameName = [zones[0], { ...zones[1], name: zones[0].name }];
+    const markupFor = (selection: Selection) => renderToStaticMarkup(
+      <Sidebar readOnly={false} project={project} zones={sameName} selection={selection}
+        onUpdateProject={vi.fn()} onGenerate={vi.fn()} onGenerateArchitecture={vi.fn()}
+        onAutoFixtures={vi.fn()} onAddZone={vi.fn()} onSelect={vi.fn()} />,
+    );
+    const rows = (markup: string) => Array.from(markup.matchAll(/<button[^>]*class="zone-item(?: active)?"[^>]*>/g), match => match[0]);
+    const chosen = rows(markupFor({ type: 'zone', id: sameName[1].id }));
+    expect(chosen).toHaveLength(2);
+    expect(chosen[0]).toContain(`data-zone-id="${sameName[0].id}"`);
+    expect(chosen[0]).not.toContain('aria-current');
+    expect(chosen[1]).toContain(`data-zone-id="${sameName[1].id}"`);
+    expect(chosen[1]).toContain('aria-current="true"');
+    expect(chosen[1]).toContain('zone-item active');
+    for (const selection of [null, { type: 'fixture', id: fixture.id }, { type: 'zone', id: 'stale-zone-id' }] as Selection[]) {
+      expect(rows(markupFor(selection)).every(row => !row.includes('aria-current'))).toBe(true);
+    }
   });
 
   it('locks only all-building structure fields when another level is locked', () => {

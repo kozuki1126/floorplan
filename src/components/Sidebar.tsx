@@ -382,6 +382,8 @@ export function Sidebar({
                 <button
                   type="button"
                   className={active ? 'zone-item active' : 'zone-item'}
+                  data-zone-id={zone.id}
+                  aria-current={active ? 'true' : undefined}
                   onClick={() => onSelect({ type: 'zone', id: zone.id })}
                 >
                   <span className="swatch" style={{ background: zone.color }} />

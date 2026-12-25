@@ -1,15 +1,15 @@
-/* NKB-120 exact registered-reference pilot. Scoped so other product warnings,
+/* NKB-120 and KZ-board exact registered-reference profiles. Scoped so other product warnings,
    generic inspector, destructive controls and established layout stay intact. */
-.inspector .model-reference-card[data-presentation="compact-nkb120"] {
+.inspector .model-reference-card:is([data-presentation="compact-nkb120"],[data-presentation="compact-kz-board"]) {
   gap: 8px;
   padding: 10px;
 }
-.inspector .model-reference-card[data-presentation="compact-nkb120"] .reference-compact-stack {
+.inspector .model-reference-card:is([data-presentation="compact-nkb120"],[data-presentation="compact-kz-board"]) .reference-compact-stack {
   display: grid;
   gap: 8px;
   min-width: 0;
 }
-.inspector .model-reference-card[data-presentation="compact-nkb120"] .reference-compact-title {
+.inspector .model-reference-card:is([data-presentation="compact-nkb120"],[data-presentation="compact-kz-board"]) .reference-compact-title {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -17,11 +17,11 @@
   gap: 4px 8px;
   min-width: 0;
 }
-.inspector .model-reference-card[data-presentation="compact-nkb120"] .reference-compact-title .model-reference-headline {
+.inspector .model-reference-card:is([data-presentation="compact-nkb120"],[data-presentation="compact-kz-board"]) .reference-compact-title .model-reference-headline {
   font-size: 15px;
   letter-spacing: .01em;
 }
-.inspector .model-reference-card[data-presentation="compact-nkb120"] .reference-compact-badge {
+.inspector .model-reference-card:is([data-presentation="compact-nkb120"],[data-presentation="compact-kz-board"]) .reference-compact-badge {
   padding: 2px 6px;
   border: 1px solid color-mix(in srgb, var(--accent-strong) 55%, var(--border));
   border-radius: 4px;
@@ -31,13 +31,13 @@
   font-weight: 600;
   line-height: 1.45;
 }
-.inspector .model-reference-card[data-presentation="compact-nkb120"] .reference-compact-measurements {
+.inspector .model-reference-card:is([data-presentation="compact-nkb120"],[data-presentation="compact-kz-board"]) .reference-compact-measurements {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 4px;
   min-width: 0;
 }
-.inspector .model-reference-card[data-presentation="compact-nkb120"] .reference-compact-measurement {
+.inspector .model-reference-card:is([data-presentation="compact-nkb120"],[data-presentation="compact-kz-board"]) .reference-compact-measurement {
   display: grid;
   gap: 1px;
   min-width: 0;
@@ -47,18 +47,18 @@
   background: color-mix(in srgb, var(--bg-input) 72%, transparent);
   text-align: center;
 }
-.inspector .model-reference-card[data-presentation="compact-nkb120"] .reference-compact-measurement > span {
+.inspector .model-reference-card:is([data-presentation="compact-nkb120"],[data-presentation="compact-kz-board"]) .reference-compact-measurement > span {
   color: var(--text-dim);
   font-size: 10.5px;
 }
-.inspector .model-reference-card[data-presentation="compact-nkb120"] .reference-compact-measurement > strong {
+.inspector .model-reference-card:is([data-presentation="compact-nkb120"],[data-presentation="compact-kz-board"]) .reference-compact-measurement > strong {
   color: var(--text);
   font-size: 16px;
   line-height: 1.25;
   font-variant-numeric: tabular-nums;
   font-weight: 650;
 }
-.inspector .model-reference-card[data-presentation="compact-nkb120"] .reference-compact-facts {
+.inspector .model-reference-card:is([data-presentation="compact-nkb120"],[data-presentation="compact-kz-board"]) .reference-compact-facts {
   display: grid;
   gap: 2px;
   min-width: 0;
@@ -66,7 +66,7 @@
   line-height: 1.45;
   color: var(--text);
 }
-.inspector .model-reference-card[data-presentation="compact-nkb120"] .reference-compact-caution {
+.inspector .model-reference-card:is([data-presentation="compact-nkb120"],[data-presentation="compact-kz-board"]) .reference-compact-caution {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -79,17 +79,59 @@
   line-height: 1.4;
   color: var(--text);
 }
-.inspector .model-reference-card[data-presentation="compact-nkb120"] .reference-compact-caution > strong {
+.inspector .model-reference-card:is([data-presentation="compact-nkb120"],[data-presentation="compact-kz-board"]) .reference-compact-caution > strong {
   color: var(--warn);
   font-size: 11.5px;
 }
-.inspector .model-reference-card[data-presentation="compact-nkb120"] .model-reference-details > summary {
+.inspector .model-reference-card:is([data-presentation="compact-nkb120"],[data-presentation="compact-kz-board"]) .model-reference-details > summary {
   box-sizing: border-box;
   min-height: 44px;
 }
-.inspector .model-reference-card[data-presentation="compact-nkb120"] .reference-compact-disclosure-note {
+.inspector .model-reference-card:is([data-presentation="compact-nkb120"],[data-presentation="compact-kz-board"]) .reference-compact-disclosure-note {
   display: block;
   color: var(--text-dim);
   font-size: 10.5px;
   font-weight: 400;
+}
+
+/* KZ baseline had the full source note already in details. Keep its closed
+   card at or below the old ~194px desktop reference, not an expanded NKB card. */
+.inspector .model-reference-card[data-presentation="compact-kz-board"] {
+  gap: 4px;
+  padding: 7px;
+}
+.inspector .model-reference-card[data-presentation="compact-kz-board"] .reference-compact-stack {
+  gap: 3px;
+}
+.inspector .model-reference-card[data-presentation="compact-kz-board"] .reference-compact-title .model-reference-headline {
+  font-size: 14px;
+}
+.inspector .model-reference-card[data-presentation="compact-kz-board"] .reference-compact-measurement {
+  gap: 0;
+  padding: 2px 3px;
+}
+.inspector .model-reference-card[data-presentation="compact-kz-board"] .reference-compact-measurement > span {
+  font-size: 10px;
+  line-height: 1.3;
+}
+.inspector .model-reference-card[data-presentation="compact-kz-board"] .reference-compact-measurement > strong {
+  font-size: 15px;
+  line-height: 1.2;
+}
+.inspector .model-reference-card[data-presentation="compact-kz-board"] .reference-compact-facts {
+  font-size: 11px;
+  line-height: 1.35;
+}
+.inspector .model-reference-card[data-presentation="compact-kz-board"] .reference-compact-caution {
+  gap: 1px 5px;
+  padding: 3px 5px;
+  font-size: 11px;
+  line-height: 1.3;
+}
+.inspector .model-reference-card[data-presentation="compact-kz-board"] .reference-compact-caution > strong {
+  font-size: 11px;
+}
+.inspector .model-reference-card[data-presentation="compact-kz-board"] .model-reference-scope {
+  font-size: 11px;
+  line-height: 1.4;
 }
