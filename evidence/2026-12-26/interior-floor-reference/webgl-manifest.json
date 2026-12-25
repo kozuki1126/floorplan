@@ -1,0 +1,91 @@
+{
+  "scope": "standalone software WebGL authored synthetic interior FL0 reference plane; not actual app, GPU hardware, installed floor, actual materials, physical LOS, walking or approval",
+  "stageBlob": "6d06ba25f74c4b4678e1bd5d191dd38a71ecc6ff",
+  "M5ActualProofBlob": "6ba5cef4b8a931f3d6391dda6968f9b713d49d56",
+  "M6CPUProofBlob": "e55f5782ea81962b895aa00c2908422eebb7d246",
+  "sourceSHA256": {
+    "m6-proof.ts": "fc72c2f037ca951a0bfbf256d13893b378bfaaa0b993d0abc8ea04466889a714",
+    "m6-proof.html": "097becaf4a0d2b2a669fec70aaea7bd9ae8fecca20348f19acc60c5e8b040516",
+    "tsconfig.m6-proof.json": "9a71475bc995389c75776d23ec85a7cebaec2351e3eaa938c04a503f7bfac100",
+    "run_m6_isolated.py": "0ff871573623ad72cba6ffee512272ae059d6c7c9a04509c73438fb28ae26830",
+    "m5-proof-input.json": "659f1f3a018ff0e6e9c01dbb0e90c5e46b3e49433c992a3927f6739f46f886d4",
+    "m6-proof-input.json": "1755a6614c3ddad953ab1a0e9f87c795f9b998409a1311280b07c9da14f9b38f",
+    "src/lib/tenantConceptInteriorPassage.ts": "9462278564e4a5c18cdb9c98bfe6adc431befed9a9bf2e16f77bd6d5097dfd22",
+    "src/lib/tenantConceptInteriorFloorReference.ts": "4429bd3a55ddecd9eabc2e83ed2fd253ad8c6a28648f9473936103dc438eac3c",
+    "src/lib/tenantConceptInteriorFloorReference.test.ts": "87b0ba050fcb151bdd94e9d26a478fff96f114cf299b5eebd56b19090c8fdf43",
+    "src/lib/tenantConceptThreeScene.ts": "fde6e335d5e79ddc7a8484406a06c54193d201cecb3c11a40265b65724c3210b",
+    "src/lib/tenantConceptCorridorCameraV1.ts": "6f68484705d26105407a02bd3277d0137a542b40962fd0b094b6cbf276fd7c8d",
+    "src/lib/tenantConceptCorridorViewpointV2.ts": "99b0658623c5e329d2a4ab6f32d1ae387ffe03f405ae46d8cdfa07d3c26b1733",
+    "src/lib/tenantConceptCorridorVisibilityProofV2Isolated.ts": "dc1708e28a57bf34412970ec60f79d75e255c1d22c81065d79100f80465cc951"
+  },
+  "proofFiles": {
+    "harness-tsc.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "stage-receipt.json": {
+      "sha256": "885e27dbab08ed939aaa30fd8c088ba63811739b846befca9eb12c4f318f90a3",
+      "bytes": 3303
+    },
+    "actual-source-sha256.txt": {
+      "sha256": "d9ee6a583fb93dbbc32f9d28fa6c747ec51f8681c643e0f0e01456bd1771cfb7",
+      "bytes": 1046
+    },
+    "actual.log": {
+      "sha256": "74cf2210955407c417ed6bd7959e63ea4fdbc1c4cb48305ed04611ab92bc6fe0",
+      "bytes": 97
+    },
+    "vite.log": {
+      "sha256": "17602d6a28c949af1f4fc7322a5f6d7782ee024ef9595cc4b26563acd8e18602",
+      "bytes": 338
+    },
+    "actual-triad/isolated-actual-receipt.json": {
+      "sha256": "c9d2fbd4475b75ca5e84cb71576f8c5454a39281291034c9dd7bb7ef23cd2ea0",
+      "bytes": 65191
+    },
+    "actual-triad/m6-interior-floor/actual-after-rollback.png": {
+      "sha256": "8de72ecc88dec2d419c3e69d68b43d1c057ab1eb9569e019fc27c5fbe3db1c28",
+      "bytes": 16144
+    },
+    "actual-triad/m6-interior-floor/A1-canvas.png": {
+      "sha256": "9d05f5316603e6b6d5d0c7379de685dc99c774e98f23d6148939c0c32f0f85ab",
+      "bytes": 13114
+    },
+    "actual-triad/m6-interior-floor/B-canvas.png": {
+      "sha256": "08d0828e550ca7dfea2231d0d60b95589e681993a8187cfa2deea9b1e9f0b9fb",
+      "bytes": 13141
+    },
+    "actual-triad/m6-interior-floor/receipt.json": {
+      "sha256": "32d1638128e5c739548c25b07c84acf06c22caaa7bb3b75caee3e4dbaea40b74",
+      "bytes": 55147
+    },
+    "actual-triad/m6-interior-floor/actual-before-rollback.png": {
+      "sha256": "8a9c3bf5c8e570a1f21936e86a8cbbf94cd74c2514126ee9c7272aa96f497c6d",
+      "bytes": 17227
+    },
+    "actual-triad/m6-interior-floor/A0-canvas.png": {
+      "sha256": "9d05f5316603e6b6d5d0c7379de685dc99c774e98f23d6148939c0c32f0f85ab",
+      "bytes": 13114
+    }
+  },
+  "actual": {
+    "tscExit": 0,
+    "A0DrawTri": [
+      7,
+      46
+    ],
+    "BDrawTri": [
+      8,
+      48
+    ],
+    "A1DrawTri": [
+      7,
+      46
+    ],
+    "all11RasterChecksPass": true,
+    "A0HistoricalM5BExact": true,
+    "A0A1PngExact": true,
+    "stableNewFloorPixels": 20096
+  },
+  "visualReview": "A0 floating inner wall grounded by tenant semantic reference floor extending before and through inner negative aperture in B. Flat color only, dark unmodeled background, no lighting, actual material/finish, door thickness, fixtures or physical view. No normal app adoption."
+}

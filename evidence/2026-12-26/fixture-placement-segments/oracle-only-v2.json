@@ -1,0 +1,12 @@
+{
+  "path": "src/components/Inspector.test.tsx",
+  "pre": "d34c1efa48db4b6f527dc701ebda31286bfc5179",
+  "post": "7c4e6af68f9278194a1f7505f8ade42e65f3250c",
+  "newline": "LF",
+  "replacements": [
+    {
+      "old": "    expect(mm).toMatch(/<option value=\"mm\" selected=\"\">mm（ミリメートル）<\\/option>/);\n    expect(metres).toMatch(/<option value=\"m\" selected=\"\">m（メートル）<\\/option>/);\n    expect(markup(stove,fixtures)).toMatch(/<option value=\"m\" selected=\"\">m（メートル）<\\/option>/);\n    expect(markup(stove,fixtures,true,'mm')).toContain('selected=\"\">mm（ミリメートル）');",
+      "new": "    const expectUnit=(html:string,unit:'m'|'mm')=>{\n      const group=html.match(/<div\\b(?=[^>]*role=\"radiogroup\")(?=[^>]*aria-label=\"什器寸法の入力単位\")[^>]*>[\\s\\S]*?<\\/div>/)?.[0]??'';\n      expect(group).not.toBe('');\n      const radios=group.match(/<input\\b(?=[^>]*type=\"radio\")[^>]*>/g)??[];\n      expect(radios).toHaveLength(2);\n      for(const [value,name] of [['m','m（メートル）'],['mm','mm（ミリメートル）']] as const){\n        const choices=radios.filter(radio=>radio.includes(` value=\"${value}\"`)&&radio.includes(` aria-label=\"${name}\"`));\n        expect(choices).toHaveLength(1);\n        expect(choices[0].includes(' checked=\"\"')).toBe(value===unit);\n      }\n      expect(radios.filter(radio=>radio.includes(' checked=\"\"'))).toHaveLength(1);\n    };\n    expectUnit(mm,'mm');\n    expectUnit(metres,'m');\n    expectUnit(markup(stove,fixtures),'m');\n    const readOnlyMm=markup(stove,fixtures,true,'mm');\n    expectUnit(readOnlyMm,'mm');\n    expect(readOnlyMm).toMatch(/<fieldset\\b(?=[^>]*aria-label=\"基本配置\")(?=[^>]*disabled=\"\")[^>]*>/);"
+    }
+  ]
+}
