@@ -1,0 +1,44 @@
+{
+  "scope": "M9 independent pure roster admission only, no app source modification/test/render/ref",
+  "base": "270c13ad",
+  "basePath": "/workspace/scratch/ccdb7c42ce26/dimension-reference-app-access-disposable-m8-v2",
+  "candidatePath": "/workspace/scratch/ccdb7c42ce26/reference-adopted-m9-roster-current",
+  "before": 877,
+  "after": 879,
+  "unchanged": 877,
+  "new": {
+    "src/lib/tenantDepthFixtureRosterAdmission.ts": {
+      "sha256": "7a843c40a5e3e77aead6c7dbe42672ccdefa43295676b4befd2128277115150a",
+      "git": "803945290813350ad2be32d07ab279d948237edb",
+      "bytes": 9508
+    },
+    "src/lib/tenantDepthFixtureRosterAdmission.test.ts": {
+      "sha256": "2f6acc1d4e52e7f754028da69f07c2be3b84aa982b628a2e1feb7a26fb4fd2e9",
+      "git": "34cae563f2ac313a3f192d9988d4aceb467831a2",
+      "bytes": 11586
+    }
+  },
+  "authoringFixtures": {
+    "m9-A.json": {
+      "sha256": "a36450b7c03e32c498bd964fbfb992acb7a532252f333e4963a041af01ed7c5c",
+      "git": "88ccb6e7da1c3e9d4d394b9ab318699d4f7242c3",
+      "bytes": 14185
+    },
+    "m9-B.json": {
+      "sha256": "d5671e18f6cbd2db9532a174624f0278ca2f6593311028821ceca16cf50c8152",
+      "git": "77401801ee3d441f1508bfa9e60250fab959520e",
+      "bytes": 14186
+    },
+    "m9-C.json": {
+      "sha256": "0c48b61e9750d7282fdf8adda5dd4ca00bd9319834ce7b09774153a2a7b6ed4a",
+      "git": "b2f78f8a375cda95c01366845f4081b9475685ba",
+      "bytes": 14184
+    },
+    "m9-D.json": {
+      "sha256": "c0b8e17a1df7510ba89938c838860487d941ae9b9bd7aaa2d05a98f7b8125434",
+      "git": "d6a12aca4221179ffcbddd5198987633bcb71032",
+      "bytes": 14943
+    }
+  },
+  "planGit": "f12860b016fe85a734bffecc522fa3c58b3ebcc2"
+}
