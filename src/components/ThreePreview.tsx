@@ -12,7 +12,10 @@ import {tenantConceptNormalEligibility} from '../lib/tenantConceptNormalEligibil
 import {TenantNativeConceptReadout,TenantNativeConceptLegend} from './TenantNativeConceptReadout';
 import {TenantDepthConceptControls,TenantDepthConceptReadout} from './TenantDepthConceptControls';
 import {buildTenantDepthConceptScene} from '../lib/tenantDepthConceptScene';
-import type {TenantDepthConceptAdmission,TenantDepthConceptSelection,TenantDepthConceptSource} from '../lib/tenantDepthConceptAdmission';
+import {deriveTenantDepthConceptAdmission,type TenantDepthConceptAdmission,type TenantDepthConceptSelection,type TenantDepthConceptSource} from '../lib/tenantDepthConceptAdmission';
+import type {TenantDepthFixtureAdmission,TenantDepthFixtureSource} from '../lib/tenantDepthFixtureAdmission';
+import type {TenantExistingDfgLease} from '../lib/tenantExistingDfgLease';
+import {useTenantFixturePreparation} from '../lib/useTenantFixturePreparation';
 import { ThreeFastBuiltinBudgetStatus } from './ThreeFastBuiltinBudgetStatus';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { GLTFExporter } from 'three/examples/jsm/exporters/GLTFExporter.js';
@@ -3332,6 +3335,10 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
   const tenantConceptStartButtonRef=useRef<HTMLButtonElement>(null);
   const tenantDepthStartButtonRef=useRef<HTMLButtonElement>(null);
   const tenantDepthOpenerRef=useRef(false);
+  const tenantFixtureOpenerRef=useRef(false);
+  const tenantFixturePrepareButtonRef=useRef<HTMLButtonElement>(null);
+  const tenantFixturePrep=useTenantFixturePreparation();
+  const [tenantFixtureSession,setTenantFixtureSession]=useState<TenantDepthFixtureAdmission['manifest']|null>(null);
   const [tenantDepthSession,setTenantDepthSession]=useState<TenantDepthConceptAdmission|null>(null);
   const tenantConceptCloseButtonRef=useRef<HTMLButtonElement>(null);
   const tenantConceptWasBusyRef=useRef(false);
@@ -3659,7 +3666,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
 
   // Concept scene is a separate, read-only render lease. The ordinary model,
   // roots, camera and quality generation remain owned by their existing lifecycle.
-  tenantConceptInputRef.current=[tenantConceptMaster,tenantConceptAllowed,tenantCommonFloorChoice,tenantDepthSource?.walls,tenantDepthSource?.openings,tenantDepthSource?.materials,tenantDepthSource?.project,tenantDepthSource?.levels,project,levels,fixtures,fixtureTypes,assets,zones,obstacles,walls,openings,ceilings,materials,verticalConnections,viewSettings,activeLevelId,interactionMode,readOnly,selection,validationFocus,qualityStateKey,qualitySwitchPhase,fastBuiltinGeneration,focusNearStatus,sceneReadinessStatus.pending,sceneReadinessStatus.failures,sectionBoxRef.current.enabled,levelDisplayMode,frontWallCutaway,overviewLock,cameraPreset];
+  tenantConceptInputRef.current=[tenantConceptMaster,tenantConceptAllowed,tenantCommonFloorChoice,tenantDepthSource?.walls,tenantDepthSource?.openings,tenantDepthSource?.materials,tenantDepthSource?.project,tenantDepthSource?.levels,tenantDepthSource?.fixtures,tenantDepthSource?.obstacles,project,levels,fixtures,fixtureTypes,assets,zones,obstacles,walls,openings,ceilings,materials,verticalConnections,viewSettings,activeLevelId,interactionMode,readOnly,selection,validationFocus,qualityStateKey,qualitySwitchPhase,fastBuiltinGeneration,focusNearStatus,sceneReadinessStatus.pending,sceneReadinessStatus.failures,sectionBoxRef.current.enabled,levelDisplayMode,frontWallCutaway,overviewLock,cameraPreset];
   const stopTenantConcept=(reason?:string,unmount=false)=>{
     const run=tenantConceptRunRef.current;if(!run)return;
     tenantConceptRunRef.current=null; // Invalidates a pending compile consumer synchronously.
@@ -3678,7 +3685,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
     if(closed?.audit)canvas.dataset.tenantConceptLastRollbackAudit=JSON.stringify(closed.audit);else delete canvas.dataset.tenantConceptLastRollbackAudit;
     tenantConceptCallbackRef.current?.(false);
     if(!unmount){
-      setTenantDepthSession(null);
+      setTenantDepthSession(null);setTenantFixtureSession(null);
       setTenantConceptStatus(reason||rollback==='failed'?{stage:'hold',reason:reason??'通常描画復帰を再確認'}:{stage:'idle'});
       invalidateRef.current(); // Existing scheduler, never a separate renderer/RAF.
     }
@@ -3686,24 +3693,45 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
   tenantConceptStopRef.current=stopTenantConcept;
   useLayoutEffect(()=>{
     if(tenantConceptBusy&&!tenantConceptWasBusyRef.current)tenantConceptCloseButtonRef.current?.focus();
-    if(!tenantConceptBusy&&tenantConceptWasBusyRef.current){const opener=tenantDepthOpenerRef.current?tenantDepthStartButtonRef.current:null;(opener??tenantConceptStartButtonRef.current)?.focus();tenantDepthOpenerRef.current=false;}
+    if(!tenantConceptBusy&&tenantConceptWasBusyRef.current){const opener=tenantFixtureOpenerRef.current?tenantFixturePrepareButtonRef.current:tenantDepthOpenerRef.current?tenantDepthStartButtonRef.current:null;(opener??tenantConceptStartButtonRef.current)?.focus();tenantDepthOpenerRef.current=false;tenantFixtureOpenerRef.current=false;}
     tenantConceptWasBusyRef.current=tenantConceptBusy;
   },[tenantConceptBusy]);
   useLayoutEffect(()=>{
     const run=tenantConceptRunRef.current;
     if(run&&(!run.normalCurrent()||!run.conceptCurrent()))tenantConceptStopRef.current('通常描画または選択辺が変更されました');
   });
-  const startTenantConcept=(depthSelection?:TenantDepthConceptSelection)=>{
+  const prepareTenantFixtureReference=(depthSelection:TenantDepthConceptSelection,fixtureId:string)=>{
+    const fail=(reason:string)=>tenantFixturePrep.cancel(reason);
     const renderer=rendererRef.current,scene=sceneRef.current,camera=cameraRef.current,controls=controlsRef.current,model=modelRootRef.current,helpers=helperRootRef.current,lighting=lightingRootRef.current;
-    const reject=(reason:string)=>setTenantConceptStatus({stage:'hold',reason});
+    if(tenantConceptRunRef.current||!tenantConceptMaster||!tenantConceptAllowed||!renderer||!scene||!camera||!controls||!model||!helpers||!lighting||!tenantDepthSource?.fixtures||!tenantDepthSource.obstacles)return fail('単体参考の登録条件または通常描画が未確認');
+    if(interactionMode!=='viewing'||!readOnly||selection||validationFocus||qualitySwitchPhase!=='ready'||focusNearStatus!=='far'||cameraPresetRef.current==='walk'||sectionBoxRef.current.enabled||viewIsolationRef.current||frontWallCutawayRef.current)return fail('通常閲覧モード・選択なし・正規描画を確認してください');
+    if(tenantDepthSource.project!==project||tenantDepthSource.levels!==levels||tenantDepthSource.materials!==materials||JSON.stringify(tenantDepthSource.walls)!==JSON.stringify(walls)||JSON.stringify(tenantDepthSource.openings)!==JSON.stringify(openings)||JSON.stringify(tenantDepthSource.fixtures)!==JSON.stringify(fixtures)||JSON.stringify(tenantDepthSource.obstacles)!==JSON.stringify(obstacles))return fail('登録什器と通常描画条件が一致しません');
+    const rootSnapshot=tenantConceptInputRef.current.slice(),qualityKey=qualityStateKeyRef.current,aspect=renderer.domElement.width/renderer.domElement.height,canvasWidth=renderer.domElement.width,canvasHeight=renderer.domElement.height;
+    const pose=[...camera.position.toArray(),...camera.quaternion.toArray(),camera.zoom,...controls.target.toArray(),...camera.projectionMatrix.elements];
+    const sourceCurrent=()=>{
+      const inputs=tenantConceptInputRef.current,currentPose=[...camera.position.toArray(),...camera.quaternion.toArray(),camera.zoom,...controls.target.toArray(),...camera.projectionMatrix.elements];
+      return rendererRef.current===renderer&&sceneRef.current===scene&&cameraRef.current===camera&&controlsRef.current===controls&&modelRootRef.current===model&&helperRootRef.current===helpers&&lightingRootRef.current===lighting&&qualityStateKeyRef.current===qualityKey
+        &&renderer.domElement.width===canvasWidth&&renderer.domElement.height===canvasHeight&&inputs.length===rootSnapshot.length&&inputs.every((x,i)=>x===rootSnapshot[i])&&currentPose.every((x,i)=>x===pose[i])
+        &&!pendingQualityFrameRef.current&&!pendingEnhancementPreparationRef.current&&!candidatePreparationTelemetryRef.current&&!deferredDetailedUpgradeFrameRef.current&&!deferredDetailedAfterBaselineRef.current&&!materialShaderLeaseRef.current
+        &&sceneReadiness.status.pending===0&&sceneReadiness.status.failures===0&&!focusNearBusy.current&&!focusViewProbeRef.current&&!focusViewGestureRef.current&&!dragRef.current&&!activePointerRef.current&&!pendingRotationRef.current;
+    };
+    if(!sourceCurrent()||!tenantConceptNormalEligibility(renderer.domElement.dataset,qualityKey).ok)return fail('通常3Dの厳密描画条件が未成立です');
+    const source:TenantDepthFixtureSource={...tenantDepthSource,fixtures:tenantDepthSource.fixtures,obstacles:tenantDepthSource.obstacles};
+    void tenantFixturePrep.prepare({source,master:tenantConceptMaster,selection:depthSelection,aspect,fixtureId},renderer,model,sourceCurrent);
+  };
+  const startTenantConcept=(depthSelection?:TenantDepthConceptSelection,fixtureId?:string)=>{
+    const renderer=rendererRef.current,scene=sceneRef.current,camera=cameraRef.current,controls=controlsRef.current,model=modelRootRef.current,helpers=helperRootRef.current,lighting=lightingRootRef.current;
+    const reject=(reason:string)=>{if(fixtureId)tenantFixturePrep.cancel(reason);setTenantConceptStatus({stage:'hold',reason});};
     if(tenantConceptRunRef.current)return;
+    if(!fixtureId&&tenantFixturePrep.status.stage!=='idle')tenantFixturePrep.cancel();
+    if(fixtureId&&!depthSelection)return reject('単体参考の指定視点がありません');
     if(!tenantConceptMaster||!tenantConceptAllowed||!renderer||!scene||!camera||!controls||!model||!helpers||!lighting)return reject('選択辺または既存3D描画が未確認');
     // First slice: explicit saved selected edge, normal read-only viewport.
     // Do not force a normal quality downgrade or allow degraded-baseline admission.
     if(interactionMode!=='viewing'||!readOnly||selection||validationFocus||qualitySwitchPhase!=='ready'||focusNearStatus!=='far'||cameraPresetRef.current==='walk'||sectionBoxRef.current.enabled||viewIsolationRef.current||frontWallCutawayRef.current)return reject('通常閲覧モード・選択なし・正規描画を確認してください');
     const rootSnapshot=tenantConceptInputRef.current.slice(),qualityKey=qualityStateKeyRef.current;
     const pose=[...camera.position.toArray(),...camera.quaternion.toArray(),camera.zoom,...controls.target.toArray(),...camera.projectionMatrix.elements];
-    let normalLeaseAlive=true;
+    let normalLeaseAlive=true;let fixtureLut:TenantExistingDfgLease|undefined;
     const normalCurrent=()=>{
       const inputs=tenantConceptInputRef.current,currentPose=[...camera.position.toArray(),...camera.quaternion.toArray(),camera.zoom,...controls.target.toArray(),...camera.projectionMatrix.elements];
       return normalLeaseAlive&&rendererRef.current===renderer&&sceneRef.current===scene&&cameraRef.current===camera&&controlsRef.current===controls&&modelRootRef.current===model&&helperRootRef.current===helpers&&lightingRootRef.current===lighting&&qualityStateKeyRef.current===qualityKey
@@ -3721,11 +3749,20 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
     // selects from canonical App authoring, and admits only when settled
     // values are byte-equivalent; stale normal inputs cannot be substituted.
     if(depthSelection&&(!tenantDepthSource||tenantDepthSource.project!==project||tenantDepthSource.levels!==levels||tenantDepthSource.materials!==materials||JSON.stringify(tenantDepthSource.walls)!==JSON.stringify(walls)||JSON.stringify(tenantDepthSource.openings)!==JSON.stringify(openings)))return reject('最新登録内装壁と通常描画条件の一致を確認してください');
-    const depthBuilt=depthSelection&&tenantDepthSource?buildTenantDepthConceptScene(tenantDepthSource,tenantConceptMaster,depthSelection,aspect):null;
+    let depthBuilt:ReturnType<typeof buildTenantDepthConceptScene>|null=null;
+    let fixtureSession:TenantDepthFixtureAdmission['manifest']|null=null;
+    if(fixtureId){
+      if(!depthSelection||!tenantDepthSource?.fixtures||!tenantDepthSource.obstacles||JSON.stringify(tenantDepthSource.fixtures)!==JSON.stringify(fixtures)||JSON.stringify(tenantDepthSource.obstacles)!==JSON.stringify(obstacles))return reject('登録什器と通常描画条件が一致しません');
+      const fresh=deriveTenantDepthConceptAdmission(tenantDepthSource,tenantConceptMaster,depthSelection,aspect);if(!fresh.ok)return reject('単体参考条件が変更されました：'+fresh.reason);
+      const taken=tenantFixturePrep.take(depthSelection,fixtureId);if(!taken)return reject('単体実什器参考を現在の条件で準備してください');
+      fixtureLut=taken.lut;fixtureSession=taken.prepared.fixture;
+      if(!normalCurrent()||!fixtureLut.current()){taken.prepared.candidate.dispose();return reject('通常3Dの既存PBR資源が変更されました');}
+      depthBuilt={ok:true,candidate:taken.prepared.candidate,depth:fresh,expectedRoles:taken.prepared.expectedRoles};
+    }else if(depthSelection&&tenantDepthSource)depthBuilt=buildTenantDepthConceptScene(tenantDepthSource,tenantConceptMaster,depthSelection,aspect);
     const built=depthBuilt??buildTenantConceptThreeScene(tenantConceptMaster,tenantConceptView,aspect,tenantCommonAreaId?{context:tenantCommonFloorContext,levels,commonAreaId:tenantCommonAreaId}:undefined);
     if(!built.ok)return reject('概念形状・カメラ条件未成立：'+built.reason);
     const depth=depthBuilt?.ok?depthBuilt.depth:null;
-    tenantDepthOpenerRef.current=!!depth;setTenantDepthSession(depth);
+    tenantDepthOpenerRef.current=!!depth;tenantFixtureOpenerRef.current=!!fixtureSession;setTenantDepthSession(depth);setTenantFixtureSession(fixtureSession);
     const run:{session?:TenantConceptProofSession;normalCurrent:()=>boolean;conceptCurrent:()=>boolean;controls:OrbitControls;controlsEnabled:boolean;renderer:THREE.WebGLRenderer;canvasLabel:string|null;canvasRole:string|null;canvasTabIndex:number;canvasDescription:string|null;canvasShortcuts:string|null;invalidateNormalLease:()=>void}={
       normalCurrent,conceptCurrent:()=>tenantConceptRunRef.current===run,controls,controlsEnabled:controls.enabled,renderer,
       canvasLabel:renderer.domElement.getAttribute('aria-label'),canvasRole:renderer.domElement.getAttribute('role'),canvasTabIndex:renderer.domElement.tabIndex,
@@ -3734,14 +3771,14 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
     tenantConceptRunRef.current=run;controls.enabled=false;renderer.domElement.tabIndex=-1;
     renderer.domElement.setAttribute('aria-label','テナント概念3D検証（通常店舗3Dではない）');renderer.domElement.setAttribute('role','img');renderer.domElement.removeAttribute('aria-describedby');renderer.domElement.removeAttribute('aria-keyshortcuts');
     delete d.tenantConceptLastRollback;delete d.tenantConceptLastStopReason;delete d.tenantConceptLastRollbackAudit;
-    d.tenantConceptNormalEligibility=eligibility.scope;d.tenantConceptState='preparing';d.tenantConceptEdgeId=tenantConceptMaster.edges.map(e=>e.edgeId).join(',');d.tenantConceptView=depth?'depth-explicit':tenantConceptView;
-    if(depth)d.tenantDepthConcept=JSON.stringify({profile:'explicit-tenant-depth-reference-v1',selection:depthSelection,viewpoint:depth.viewpoint,wallId:depth.interior.wallId,passageId:depth.interior.passageId,wallThicknessMm:depth.interior.wallThicknessMm,sourceGrossBoundaryAreaM2:depth.floor.sourceGrossBoundaryAreaM2,expectedRoleIds:built.candidate.expectedRoleIds,expectedDraws:built.candidate.expectedDraws,expectedTriangles:built.candidate.expectedTriangles,referenceOnly:true});else delete d.tenantDepthConcept;
+    d.tenantConceptNormalEligibility=eligibility.scope;d.tenantConceptState='preparing';d.tenantConceptEdgeId=tenantConceptMaster.edges.map(e=>e.edgeId).join(',');d.tenantConceptView=fixtureSession?'depth-fixture-explicit':depth?'depth-explicit':tenantConceptView;
+    if(depth)d.tenantDepthConcept=JSON.stringify({profile:'explicit-tenant-depth-reference-v1',selection:depthSelection,viewpoint:depth.viewpoint,wallId:depth.interior.wallId,passageId:depth.interior.passageId,wallThicknessMm:depth.interior.wallThicknessMm,sourceGrossBoundaryAreaM2:depth.floor.sourceGrossBoundaryAreaM2,expectedRoleIds:built.candidate.expectedRoleIds,expectedDraws:built.candidate.expectedDraws,expectedTriangles:built.candidate.expectedTriangles,referenceOnly:true,...(fixtureSession&&fixtureLut?{fixtureReference:fixtureSession,lightingScope:'illustrative-fixed-unshadowed-no-optical-approval',dfg:{scope:fixtureLut.scope,sha256:fixtureLut.sha256,byteLength:fixtureLut.byteLength,textureCount:fixtureLut.textureCount}}:{})});else delete d.tenantDepthConcept;
     if(built.candidate.commonFloor){
       const f=built.candidate.commonFloor;
       d.tenantConceptCommonFloor=JSON.stringify({profile:f.profile,scope:f.scope,commonAreaId:f.commonAreaId,edgeId:f.edgeId,layoutId:f.layoutId,levelId:f.levelId,floorHeightM:f.floorHeightM,source:f.source,expectedDraws:f.expectedDraws,expectedTriangles:f.expectedTriangles,thicknessMm:f.thicknessMm,cameraMatrixWorld:built.candidate.camera.matrixWorld.toArray(),cameraProjectionMatrix:built.candidate.camera.projectionMatrix.toArray()});
     }else delete d.tenantConceptCommonFloor;
     tenantConceptCallbackRef.current?.(true);setTenantConceptStatus({stage:'preparing'});
-    void prepareTenantConceptThreeProof(renderer,built.candidate,{scene,camera,qualityKey,normalCurrent,conceptCurrent:run.conceptCurrent},{
+    void prepareTenantConceptThreeProof(renderer,built.candidate,{scene,camera,qualityKey,normalCurrent,conceptCurrent:run.conceptCurrent,...(fixtureLut&&fixtureSession?{verifyBeforeResources:()=>fixtureLut!.current(),verifyDrawResources:()=>fixtureLut!.candidateDrawCurrent(built.candidate,fixtureSession!.fixtureId),verifyRollbackResources:()=>fixtureLut!.current()}: {})},{
       candidateProgramPreparationAudit,candidateProgramStabilizationDecision,CANDIDATE_PROGRAM_STABILIZATION_MAX_FRAMES,CANDIDATE_PROGRAM_STABILIZATION_BUDGET_MS,compileExactCandidateScene,renderCandidateRollbackFrame,
     }).then(result=>{
       if(tenantConceptRunRef.current!==run){if(result.ok)result.session.close();return;}
@@ -7066,7 +7103,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
         {tenantConceptBusy&&<button ref={tenantConceptCloseButtonRef} type="button" onClick={()=>tenantConceptStopRef.current()}>通常3Dに戻る</button>}
        </header>
        <p className="tenant-native-control-note">選択辺 {tenantConceptMaster?.edges.map(e=>e.edgeId).join('、')??'要確認'} ／ 通常外装・通常出力とは別。光学・施工未認証。</p>
-       {tenantConceptBusy?tenantDepthSession?<><p role="status" className="tenant-native-control-status"><span className="tenant-depth-desktop-status">{tenantConceptStatus.stage==='pass'?'内装奥行き実WebGL参考確認':'実描画確認中'} ／ 実材・歩行・施工・通常出力未認証</span><span className="tenant-depth-mobile-status">{tenantConceptStatus.stage==='pass'?'内装奥行き実WebGL参考':'内装奥行き確認中'} ／ 実材・歩行・施工未認証・出力外</span></p><TenantDepthConceptReadout depth={tenantDepthSession}/></>:<><p role="status" className="tenant-native-control-status"><span className="tenant-native-desktop-label">{tenantConceptStatus.stage==='pass'?'実WebGL概念描画の条件確認（'+(webglRendererClass==='software'?'SOFTWARE_ONLY':'WEBGL_ONLY')+'、GPU性能・施工未認証）':'実WebGL描画検証中・未確認'}</span><span className="tenant-native-mobile-label">{tenantConceptStatus.stage==='pass'?'実WebGL確認済':'実描画検証中・未確認'} ／ ゼロ厚・光学/施工/GPU性能未認証・通常出力外</span></p>
+       {tenantConceptBusy?tenantDepthSession?<><p role="status" className="tenant-native-control-status"><span className="tenant-depth-desktop-status">{tenantConceptStatus.stage==='pass'?(tenantFixtureSession?'登録什器1点 Far 実WebGL参考確認':'内装奥行き実WebGL参考確認'):'実描画確認中'} ／ 実材・歩行・施工・通常出力未認証</span><span className="tenant-depth-mobile-status">{tenantConceptStatus.stage==='pass'?(tenantFixtureSession?'登録什器1点 Far 参考':'内装奥行き実WebGL参考'):'内装奥行き確認中'} ／ 実材・歩行・施工未認証・出力外</span></p><TenantDepthConceptReadout depth={tenantDepthSession} fixture={tenantFixtureSession}/></>:<><p role="status" className="tenant-native-control-status"><span className="tenant-native-desktop-label">{tenantConceptStatus.stage==='pass'?'実WebGL概念描画の条件確認（'+(webglRendererClass==='software'?'SOFTWARE_ONLY':'WEBGL_ONLY')+'、GPU性能・施工未認証）':'実WebGL描画検証中・未確認'}</span><span className="tenant-native-mobile-label">{tenantConceptStatus.stage==='pass'?'実WebGL確認済':'実描画検証中・未確認'} ／ ゼロ厚・光学/施工/GPU性能未認証・通常出力外</span></p>
         {tenantConceptMaster&&<TenantNativeConceptReadout master={tenantConceptMaster} layouts={project.tenantFrontageLayouts} view={tenantConceptView} commonFloor={tenantCommonFloor}/>}
        </>:<>
         <p role="status" className="tenant-native-control-status">{tenantConceptStatus.stage==='hold'?'HOLD：'+tenantConceptStatus.reason:'通常閲覧モード・厳密描画完了後に実行できます。'}</p>
@@ -7075,7 +7112,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
         {tenantCommonAreaId&&<p className="tenant-native-common-floor-check" role="status">{tenantCommonFloor?'FL0の資料参考面のみ。床仕上げ・実測高さ・歩行位置は未確認。':'HOLD：共用床参照条件未成立（'+(tenantCommonFloorResult?.ok===false?tenantCommonFloorResult.reason:'selection-hold')+'）'}</p>}
         <button ref={tenantConceptStartButtonRef} type="button" disabled={!tenantConceptMaster||!tenantConceptAllowed||!!tenantCommonAreaId&&!tenantCommonFloor} onClick={()=>startTenantConcept()}>実WebGL概念検証を開始</button></div>
        </>}
-       {tenantConceptMaster&&tenantDepthSource&&<div hidden={tenantConceptBusy}><TenantDepthConceptControls source={tenantDepthSource} master={tenantConceptMaster} disabled={!tenantConceptAllowed||tenantConceptBusy} startRef={tenantDepthStartButtonRef} onStart={selection=>startTenantConcept(selection)}/></div>}
+       {tenantConceptMaster&&tenantDepthSource&&<div hidden={tenantConceptBusy}><TenantDepthConceptControls source={tenantDepthSource} master={tenantConceptMaster} disabled={!tenantConceptAllowed||tenantConceptBusy} startRef={tenantDepthStartButtonRef} onStart={selection=>startTenantConcept(selection)} fixtureControls={{status:tenantFixturePrep.status,restoreRef:tenantFixturePrepareButtonRef,onPrepare:prepareTenantFixtureReference,onStart:(selection,id)=>startTenantConcept(selection,id),onCancel:()=>tenantFixturePrep.cancel()}}/></div>}
       </section>}
       {tenantConceptStatus.stage==='pass'&&tenantConceptMaster&&!tenantDepthSession&&<TenantNativeConceptLegend master={tenantConceptMaster} commonFloor={tenantCommonFloor}/>}
       <div className="three-tools" role="toolbar" aria-label="3D表示と編集ツール" inert={tenantConceptBusy||undefined} data-mobile-tools-expanded={mobileToolsExpanded}>

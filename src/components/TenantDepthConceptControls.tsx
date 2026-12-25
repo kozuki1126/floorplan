@@ -2,7 +2,11 @@ import {useState,type RefObject}from 'react';
 import type {TenantFrontageGeometryMaster}from '../lib/tenantFrontageGeometry';
 import {sanitizeTenantContextV1}from '../lib/tenantContextV1';
 import {EMPTY_TENANT_DEPTH_DRAFT,parseTenantDepthDraft,type TenantDepthConceptDraft,type TenantDepthConceptSelection,type TenantDepthConceptSource,type TenantDepthConceptAdmission}from '../lib/tenantDepthConceptAdmission';
+import type {TenantDepthFixtureAdmission} from '../lib/tenantDepthFixtureAdmission';
+import {checkoutCutawayNominal} from '../lib/fixturePlacement';
+import {tenantFixturePrepKey,type TenantFixturePrepStatus} from '../lib/useTenantFixturePreparation';
 import './TenantDepthConceptControls.css';
+type FixtureControls={status:TenantFixturePrepStatus;restoreRef:RefObject<HTMLButtonElement|null>;onPrepare:(s:TenantDepthConceptSelection,id:string)=>void;onStart:(s:TenantDepthConceptSelection,id:string)=>void;onCancel:()=>void};
 type Scoped={source:TenantDepthConceptSource;master:TenantFrontageGeometryMaster;draft:TenantDepthConceptDraft;};
 const sameScope=(a:Scoped|null,b:TenantDepthConceptSource,m:TenantFrontageGeometryMaster)=>!!a&&a.master===m&&a.source.project===b.project&&a.source.levels===b.levels&&a.source.walls===b.walls&&a.source.openings===b.openings&&a.source.materials===b.materials;
 export function tenantDepthPassageChoices(source:TenantDepthConceptSource,levelId:string){
@@ -13,15 +17,20 @@ export function tenantDepthPassageChoices(source:TenantDepthConceptSource,levelI
 }
 /** Existing lease opener only. No document/design write or new renderer.
  * All controls blank initially; source/object identity invalidates prior draft. */
-export function TenantDepthConceptControls({source,master,disabled,startRef,onStart}:{source:TenantDepthConceptSource;master:TenantFrontageGeometryMaster;disabled:boolean;startRef:RefObject<HTMLButtonElement|null>;onStart:(s:TenantDepthConceptSelection)=>void}){
+export function TenantDepthConceptControls({source,master,disabled,startRef,onStart,fixtureControls}:{source:TenantDepthConceptSource;master:TenantFrontageGeometryMaster;disabled:boolean;startRef:RefObject<HTMLButtonElement|null>;onStart:(s:TenantDepthConceptSelection)=>void;fixtureControls?:FixtureControls}){
  const [state,setState]=useState<Scoped|null>(null);
+ const [fixtureChoice,setFixtureChoice]=useState<null|{master:TenantFrontageGeometryMaster;fixtures:TenantDepthConceptSource['fixtures'];id:string}>(null);
+ const fixtureId=fixtureChoice?.master===master&&fixtureChoice.fixtures===source.fixtures?fixtureChoice.id:'';
  const d=sameScope(state,source,master)?state!.draft:EMPTY_TENANT_DEPTH_DRAFT;
- const put=(patch:Partial<TenantDepthConceptDraft>)=>setState({source,master,draft:{...d,...patch}});
+ const put=(patch:Partial<TenantDepthConceptDraft>)=>{if(fixtureControls?.status.stage!=='idle')fixtureControls?.onCancel();setState({source,master,draft:{...d,...patch}});};
  const e=master.edges.length===1?master.edges[0]:undefined,c=sanitizeTenantContextV1(source.project.tenantContext);
  const entries=e?.components.filter(x=>x.role==='entrance-negative'&&x.evidenceState==='reference'&&x.rect.bottomFlMm===0&&!e.components.some(s=>s.role==='shutter-closed-overlay'&&s.linkedEntranceId===x.id))??[];
  const pairs=e?tenantDepthPassageChoices(source,e.levelId):[];
  const areaChoices=c?.commonAreas.filter(x=>x.evidence.state==='reference')??[];
  const parsed=parseTenantDepthDraft(d),validChoice=!!parsed&&areaChoices.some(x=>x.id===parsed.commonAreaId)&&entries.some(x=>x.id===parsed.frontEntranceId)&&pairs.some(x=>x.wall.id===parsed.wallId&&x.passage.id===parsed.passageId);
+ const fixtureChoices=source.fixtures?.filter(f=>f.levelId===e?.levelId)??[];
+ const chosen=fixtureChoices.find(f=>f.id===fixtureId),fixtureValid=!!chosen&&fixtureChoices.length===1&&checkoutCutawayNominal(chosen)&&chosen.phase!=='demolish'&&validChoice;
+ const fixtureKey=parsed&&fixtureId?tenantFixturePrepKey(parsed,fixtureId):'',prepared=fixtureControls?.status.stage==='ready'&&fixtureControls.status.key===fixtureKey;
  return <details className="tenant-depth-controls" data-role="tenant-depth-concept-controls"><summary>内装奥行き参考3D（試験）</summary>
   <p>登録済みの正面負開口・内装壁1枚・通路開口・共用資料から開始。床はFL0参考面のみ。実測床・材質・歩行・施工・通常出力対象外。</p>
   {(!e||!pairs.length||!entries.length||!areaChoices.length)&&<p role="status">HOLD：対応する同階1枚の内装壁・通路負開口・正面入口・共用資料が必要です。通常概念3Dは引き続き利用できます。</p>}
@@ -35,13 +44,23 @@ export function TenantDepthConceptControls({source,master,disabled,startRef,onSt
   </div>
   <p>FL1600参考眼位置・自動移動なし。狭い画面では画角外・描画HOLDの場合があります。</p>
   <button type="button" ref={startRef} disabled={disabled||!validChoice} onClick={()=>{if(parsed&&validChoice&&!disabled)onStart(parsed);}}>内装奥行き実WebGL検証を開始</button>
+  {fixtureControls&&fixtureChoices.length>0&&<details className="tenant-fixture-reference-controls"><summary>1点実什器参考（Far・試験）</summary>
+   <p>登録済みの同階床置BL007 1点のみ。原本Far・参考照明、実材・支持・施工・操作・歩行・通常出力未認証。</p>
+   <div className="tenant-depth-grid"><label>対象登録什器<select aria-label="単体実什器参考 対象登録什器" value={fixtureId} onChange={ev=>{fixtureControls.onCancel();setFixtureChoice({master,fixtures:source.fixtures,id:ev.target.value});}}><option value="">表示なし（既定）</option>{fixtureChoices.map(f=><option key={f.id} value={f.id}>{f.name} ／ {f.model??'型番未確認'} ({f.id})</option>)}</select></label></div>
+   {fixtureId&&!fixtureValid&&<p role="status">HOLD：同階1点の原寸BL007と内装参考条件が必要です。通常内装参考は別に利用できます。</p>}
+   {fixtureId&&fixtureValid&&<p>61-830-2-1 ／ W1200×D600×H900mm ／ FL0参考・Far。</p>}
+   {fixtureControls.status.stage!=='idle'&&<p role="status">{fixtureControls.status.stage==='preparing'?'原本と既存通常3D資源を確認中（通常3D維持）':prepared?'準備済み・未描画':fixtureControls.status.reason??'登録条件を再確認してください'}</p>}
+   <button type="button" ref={fixtureControls.restoreRef} disabled={disabled||!fixtureValid||fixtureControls.status.stage==='preparing'} onClick={()=>{if(parsed&&fixtureValid&&!disabled)fixtureControls.onPrepare(parsed,fixtureId);}}>単体実什器参考を準備</button>
+   {(fixtureControls.status.stage==='preparing'||fixtureControls.status.stage==='ready')&&<button type="button" onClick={fixtureControls.onCancel}>単体参考準備を取消</button>}
+   <button type="button" disabled={disabled||!fixtureValid||!prepared} onClick={()=>{if(parsed&&fixtureValid&&prepared&&!disabled)fixtureControls.onStart(parsed,fixtureId);}}>単体実什器実WebGL検証を開始</button>
+  </details>}
  </details>;
 }
-export function TenantDepthConceptReadout({depth}:{depth:TenantDepthConceptAdmission}){
+export function TenantDepthConceptReadout({depth,fixture}:{depth:TenantDepthConceptAdmission;fixture?:TenantDepthFixtureAdmission['manifest']|null}){
  const x=depth.viewpoint.camera,m=depth.interior,f=depth.floor;
  return <div className="tenant-depth-readout" data-role="tenant-depth-concept-readout"><strong className="tenant-depth-full-label">指定視点・内装奥行き参考</strong>
   <div className="tenant-depth-desktop-lines"><p>station {x.stationMm}mm ／ 距離 {x.normalOffsetMm}mm ／ 垂直{x.verticalFovDeg}° ／ FL1600参考</p><p>正面station画角内 {(depth.viewpoint.framing.stationCoverageRatio*100).toFixed(1)}%（算出参考、実視認ではない）／ {depth.viewpoint.framing.allKnownAuthoredReferencesFullyFramed?'既知面の画角内収容':'画角で切り取りあり'}</p></div>
   <div className="tenant-depth-mobile-lines"><p>station {x.stationMm}・距離 {x.normalOffsetMm}mm・{x.verticalFovDeg}°</p><p>画角内 {(depth.viewpoint.framing.stationCoverageRatio*100).toFixed(1)}%（算出）{depth.viewpoint.framing.allKnownAuthoredReferencesFullyFramed?'':'・切取'} ／ FL1600参考</p></div>
-  <details><summary><span className="tenant-depth-full-label">内壁・内床元寸法と凡例</span><span className="tenant-depth-mobile-label">元寸法</span></summary><p>壁 {m.wallId} W{m.wallLengthMm} × t{m.wallThicknessMm} × H{m.wallHeightMm}mm ／ 通路 {m.passageId} W{m.aperture.widthMm} × H{m.aperture.heightMm}mm（負形、建具・開閉なし）</p><p>内床 {f.sourceGrossBoundaryAreaM2}m² 境界gross・厚0／有効・売場・賃貸面積ではない。</p><p>内壁：設計色参考 {m.materialSource.name}。内床：意味色 #67756d（仕上げでない）。未知柱・設備・光学・施工・実視認・実歩行は未確認。</p></details>
+  <details><summary><span className="tenant-depth-full-label">内壁・内床元寸法と凡例</span><span className="tenant-depth-mobile-label">元寸法</span></summary><p>壁 {m.wallId} W{m.wallLengthMm} × t{m.wallThicknessMm} × H{m.wallHeightMm}mm ／ 通路 {m.passageId} W{m.aperture.widthMm} × H{m.aperture.heightMm}mm（負形、建具・開閉なし）</p><p>内床 {f.sourceGrossBoundaryAreaM2}m² 境界gross・厚0／有効・売場・賃貸面積ではない。</p><p>内壁：設計色参考 {m.materialSource.name}。内床：意味色 #67756d（仕上げでない）。未知柱・設備・光学・施工・実視認・実歩行は未確認。</p>{fixture&&<p>登録什器1点：{fixture.model} ({fixture.fixtureId}) ／ W{fixture.widthMm}×D{fixture.depthMm}×H{fixture.heightMm}mm／FL0／Far原本・参考PBR照明。実材・支持・施工・操作未認証、通常出力対象外。</p>}</details>
  </div>;
 }

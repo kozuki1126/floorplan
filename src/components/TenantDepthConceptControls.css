@@ -33,3 +33,6 @@
  .tenant-native-concept-control[data-depth-active="true"] .tenant-depth-readout details[open]{grid-column:1/-1}
  .tenant-native-concept-control[data-depth-active="true"] .tenant-depth-readout details[open] summary{justify-self:end}
 }
+
+/* Single authored fixture only; no extra scroll owner in M7 narrow HUD. */
+.tenant-fixture-reference-controls>.tenant-depth-grid{grid-template-columns:minmax(0,1fr)}

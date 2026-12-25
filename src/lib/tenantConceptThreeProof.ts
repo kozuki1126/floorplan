@@ -20,8 +20,9 @@ export type TenantConceptNormalLease={
  scene:THREE.Scene;camera:THREE.Camera;qualityKey:string;
  /** Caller must guard normal scene generation/resources, pending frame/build,
   * native import/focus/drag/export/isolation/section-box, route mode and ownership. */
- normalCurrent:()=>boolean;
- conceptCurrent:()=>boolean;
+ normalCurrent:()=>boolean;conceptCurrent:()=>boolean;
+ /** Explicit single-fixture mode only: additional identity proof, not a budget exception. */
+ verifyBeforeResources?:()=>boolean;verifyDrawResources?:()=>boolean;verifyRollbackResources?:()=>boolean;
 };
 type Metrics={draws:number;triangles:number;lines:number;points:number;programIds:number[];textures:number;geometries:number;glError:number;contextLost:boolean;rendererClass:string;normalEligibility:TenantConceptNormalEligibility;actualRoleIds?:readonly string[]};
 export type TenantConceptProofState={state:'checkpoint'|'settle'|'pass';frames:number;stableFrames:number;elapsedMs:number;metrics:Metrics;hardwareCertification:false}|{state:'hold';reason:string;rollback:'pass'|'failed'|'normal-lifecycle-required';hardwareCertification:false};
@@ -36,7 +37,7 @@ type Prepared={ok:true;session:TenantConceptProofSession}|{ok:false;reason:strin
 
 const strictBaseline=(renderer:THREE.WebGLRenderer,n:TenantConceptNormalLease)=>{
  const d=renderer.domElement.dataset,gl=renderer.getContext();
- return n.normalCurrent()&&n.conceptCurrent()&&tenantConceptNormalEligibility(d,n.qualityKey).ok
+ return n.normalCurrent()&&n.conceptCurrent()&&(n.verifyBeforeResources?.()??true)&&tenantConceptNormalEligibility(d,n.qualityKey).ok
  &&renderer.domElement.getAttribute('aria-busy')!=='true'
  &&!gl.isContextLost()&&renderer.getRenderTarget()===null&&renderer.info.autoReset===true
  &&!renderer.xr.isPresenting&&renderer.domElement.width>0&&renderer.domElement.height>0;
@@ -87,7 +88,7 @@ export async function prepareTenantConceptThreeProof(
    const result=renderCandidateRollbackFrame(renderer,normal.scene,normal.camera);
    rollbackAudit={before:{...baselineCounts,textures:baselineTextures,geometries:baselineGeometries,programIds:baselinePrograms},after:{draws:result.drawCalls,triangles:result.triangles,lines:result.lines,textures:renderer.info.memory.textures,geometries:renderer.info.memory.geometries,programIds:ids(renderer)??[]},glError:gl.getError(),contextLost:gl.isContextLost()};
    const {before,after}=rollbackAudit;
-   lastRollback=rollbackAudit.glError===gl.NO_ERROR&&!rollbackAudit.contextLost&&after.draws===before.draws&&after.triangles===before.triangles&&after.lines===before.lines&&after.textures===before.textures&&after.geometries===before.geometries&&sameIds(after.programIds,before.programIds)?'pass':'failed';
+   lastRollback=rollbackAudit.glError===gl.NO_ERROR&&!rollbackAudit.contextLost&&after.draws===before.draws&&after.triangles===before.triangles&&after.lines===before.lines&&after.textures===before.textures&&after.geometries===before.geometries&&sameIds(after.programIds,before.programIds)&&(normal.verifyRollbackResources?.()??true)?'pass':'failed';
   }catch{lastRollback='failed';}
   return lastRollback;
  };
@@ -109,6 +110,7 @@ export async function prepareTenantConceptThreeProof(
   }
   try{renderer.render(candidate.scene,candidate.camera);hasDrawn=true;}catch{return hold('real-render-failed');}finally{for(const h of roleHooks)h.mesh.onBeforeRender=h.prior;}
   if(roleIds&&(roleMismatch||observedRoles.length!==roleIds.length||new Set(observedRoles).size!==roleIds.length||observedRoles.some(x=>!roleIds.includes(x))))return hold('depth-actual-role-submission-hold');
+  if(normal.verifyDrawResources&&!normal.verifyDrawResources())return hold('fixture-existing-dfg-identity-hold');
   const currentIds=ids(renderer),error=gl.getError(),lost=gl.isContextLost();
   if(!hasDrawn||!currentIds||currentIds.length===0||lost||error!==gl.NO_ERROR)return hold('actual-gl-program-proof-hold');
   const m:Metrics={draws:renderer.info.render.calls,triangles:renderer.info.render.triangles,lines:renderer.info.render.lines,points:renderer.info.render.points,programIds:currentIds,textures:renderer.info.memory.textures,geometries:renderer.info.memory.geometries,glError:error,contextLost:lost,rendererClass:renderer.domElement.dataset.webglRendererClass??'unknown',normalEligibility:admission.scope,...(roleIds?{actualRoleIds:[...observedRoles]}:{})};
