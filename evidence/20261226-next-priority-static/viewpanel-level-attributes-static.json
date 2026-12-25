@@ -1,0 +1,27 @@
+{
+  "base": "mbco-dossier-adopted-m9-pair-app-current",
+  "path": "src/components/ViewPanel.tsx",
+  "pre": "5ad3b2c536b298cadd7220f6f5fcc11c55dbb811",
+  "post": "e8bee48b8a859bf0ebed58ebc2d7665a7d1acfb0",
+  "newline": "LF",
+  "replacements": [
+    {
+      "old": "import { isBuiltinAssetStorageKey } from '../lib/builtinAssets';\n",
+      "new": "import { isBuiltinAssetStorageKey } from '../lib/builtinAssets';\nimport './ViewPanelLevelAttributes.css';\n"
+    },
+    {
+      "old": "          <div className=\"block-header\"><strong>現在階: {activeLevel.name}</strong><span className=\"unit\">FL {activeLevel.elevation.toFixed(2)}m</span></div>\n          <label className=\"field\"><span>名称</span><input disabled={readOnly || activeLevel.locked} value={activeLevel.name} onChange={(event) => onUpdateLevel(activeLevel.id, { name: event.target.value })} /></label>\n          <div className=\"field-grid\">\n            <label className=\"field\"><span>FL</span><div className=\"field-input\"><input disabled={readOnly || activeLevel.locked} type=\"number\" min={MIN_LEVEL_ELEVATION} max={MAX_LEVEL_ELEVATION} step={0.01} value={activeLevel.elevation} onChange={(event) => onUpdateLevel(activeLevel.id, { elevation: Number(event.target.value) })} /><span className=\"unit\">m</span></div></label>\n            <label className=\"field\"><span>階高</span><div className=\"field-input\"><input disabled={readOnly || activeLevel.locked} type=\"number\" min={MIN_LEVEL_HEIGHT} max={MAX_LEVEL_HEIGHT} step={0.01} value={activeLevel.height} onChange={(event) => onUpdateLevel(activeLevel.id, { height: Number(event.target.value) })} /><span className=\"unit\">m</span></div></label>\n          </div>\n",
+      "new": "          <details className=\"panel-disclosure level-attributes-disclosure\" data-role=\"level-attributes-disclosure\">\n            <summary aria-label={`階属性：現在階 ${activeLevel.name}、FL ${activeLevel.elevation}m、階高 ${activeLevel.height}m`}\n              title={`現在階: ${activeLevel.name} / FL ${activeLevel.elevation}m / 階高 ${activeLevel.height}m`}\n              onKeyDown={event=>{if(event.code==='Space'||event.key===' ')event.stopPropagation();}}>\n              <span className=\"level-attributes-disclosure-title\">現在階: {activeLevel.name}</span>\n              <span className=\"level-attributes-disclosure-value\">FL {activeLevel.elevation}m · 階高 {activeLevel.height}m</span>\n            </summary>\n            <div className=\"level-attributes-disclosure-fields\">\n          <label className=\"field\"><span>名称</span><input disabled={readOnly || activeLevel.locked} value={activeLevel.name} onChange={(event) => onUpdateLevel(activeLevel.id, { name: event.target.value })} /></label>\n          <div className=\"field-grid\">\n            <label className=\"field\"><span>FL</span><div className=\"field-input\"><input disabled={readOnly || activeLevel.locked} type=\"number\" min={MIN_LEVEL_ELEVATION} max={MAX_LEVEL_ELEVATION} step={0.01} value={activeLevel.elevation} onChange={(event) => onUpdateLevel(activeLevel.id, { elevation: Number(event.target.value) })} /><span className=\"unit\">m</span></div></label>\n            <label className=\"field\"><span>階高</span><div className=\"field-input\"><input disabled={readOnly || activeLevel.locked} type=\"number\" min={MIN_LEVEL_HEIGHT} max={MAX_LEVEL_HEIGHT} step={0.01} value={activeLevel.height} onChange={(event) => onUpdateLevel(activeLevel.id, { height: Number(event.target.value) })} /><span className=\"unit\">m</span></div></label>\n          </div>\n            </div>\n          </details>\n"
+    }
+  ],
+  "newFiles": [
+    {
+      "path": "src/components/ViewPanelLevelAttributes.css",
+      "sha": "6cbf13b3d5530059cfe228728ee88130a483db1f"
+    },
+    {
+      "path": "src/components/ViewPanelLevelAttributes.test.tsx",
+      "sha": "eb9125f568acebad029ab9fa9ce377523402ed03"
+    }
+  ]
+}

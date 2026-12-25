@@ -1,0 +1,98 @@
+{
+  "outcome": "STATIC_ONLY_NOT_BUILT",
+  "base": "/workspace/scratch/ccdb7c42ce26/mbco-dossier-adopted-m9-pair-app-current",
+  "candidate": "/workspace/scratch/ccdb7c42ce26/m9-adopted-drawing-reference-timing-current",
+  "baseDistIndexSha": "77924218667049b45a4b6d9b681620e32939817046c1a18557f8c624c964a8ff",
+  "changed": [
+    {
+      "path": "src/components/Editor2D.tsx",
+      "before": "40f6b0dbc2574f95a3bd36555ca6e73f59d2a4d028e9d141e2a3bdf09866bf40",
+      "after": "9ca9f1717ff68f0f89067ba49014d6cad1f8c3591654398a8c71cad2e1efb72c"
+    }
+  ],
+  "unchangedSourceAndAssetFiles": 963,
+  "newerM9BL024PathsPreserved": [
+    {
+      "path": "src/components/Mbco4eAssemblyPlanningReadout.test.tsx",
+      "sha256": "5cecdc2be21835426990bdeea9933b339466c87ee918695b86ad12719551fdf0"
+    },
+    {
+      "path": "src/components/Mbco4ePlanningDossier.tsx",
+      "sha256": "bb930e09bf774030ac2e4289badbcd20eed99522d7b5680daf8ca7e9006a3593"
+    },
+    {
+      "path": "src/components/PlanningReservationReference.tsx",
+      "sha256": "70a28ec6912be47f3eeab3a70a52743dbd81f29186a1a26d732d5a483d7c9a23"
+    },
+    {
+      "path": "src/components/TenantDepthConceptControls.tsx",
+      "sha256": "709787bbb58aa7898a1e39f769cbb74c074e7f9f4f452414e243e71364f5f88e"
+    },
+    {
+      "path": "src/components/TenantDepthFixtureRosterControls.test.tsx",
+      "sha256": "c7fa0fa28fbced74eba992a18a1f699fc96079a96b4cadb8b314d196b8cea4ce"
+    },
+    {
+      "path": "src/components/ThreePreview.tsx",
+      "sha256": "0e652c60306d7ac97485529cb88e0fe0838cff5c152101aae80604a2d27a6e9e"
+    },
+    {
+      "path": "src/lib/mbco4eAssemblyPlanningReadout.ts",
+      "sha256": "f6cb6c4acd36137beb0bf6eb0c68ed7e83dab84e09805d37a62251c39adbb7fd"
+    },
+    {
+      "path": "src/lib/mbco4ePlanningReference.ts",
+      "sha256": "b72dc4b7ced2236adf350b014ff70ea9565b665dcfb1f7a13989e09b28f2d255"
+    },
+    {
+      "path": "src/lib/tenantDepthFixtureRosterAdmission.test.ts",
+      "sha256": "2272eb7f3f1b5e415e48e4a5fd5c2dd6372f6a826f70f67aa3edd030997ea130"
+    },
+    {
+      "path": "src/lib/tenantDepthFixtureRosterAdmission.ts",
+      "sha256": "7a843c40a5e3e77aead6c7dbe42672ccdefa43295676b4befd2128277115150a"
+    },
+    {
+      "path": "src/lib/tenantDepthFixtureRosterScene.test.ts",
+      "sha256": "b492d2b38c6482941ffffd29c23300126cafb60cd9acd6ae7eed236841e4a481"
+    },
+    {
+      "path": "src/lib/tenantDepthFixtureRosterScene.ts",
+      "sha256": "7e889b64c7f4f74375709f6a5aebb639910a7fc91697bcfee00abac22f0c1e9e"
+    },
+    {
+      "path": "src/lib/useTenantFixtureRosterPreparation.ts",
+      "sha256": "90b5484ce433e88033e3f5954fcc16cc422b55948856638e3a7666733ea1434b"
+    }
+  ],
+  "configHashes": {
+    "index.html": "b014a7e5d65a005d7a0fab88d0600ef87c3268df0a465be176a81f8596eb58fd",
+    "package.json": "d5bcd138e676fc773b489004108e1c128b1be740829b75c7d11a7dc6b2936085",
+    "tsconfig.app.json": "13be63b3bfc9c0ee08500ff4e46c105b2dcc59a89807d871b63afd5cddd42387",
+    "tsconfig.json": "770b4140bbb581e2dfd9ea9946ffc9c75a1d86ba7d2db5f77c83e37cbdf9d808",
+    "tsconfig.node.json": "7bcafaef7cb494b44fc1123b4de6bf3d99d03885d9a16c6eca31bac60bc4a586",
+    "vite.config.ts": "d2d1dd00bb77530bd35d9ed685e8b1c46a10ba1f7ebe575f79dc64124eac4e98"
+  },
+  "symlinkTargets": {
+    "assets": "/workspace/scratch/ccdb7c42ce26/atomic-adopted-metrics-estimate-current/assets",
+    "node_modules": "/tmp/floorplan-20261223/repo/node_modules",
+    "scripts": "/tmp/floorplan-20261223/repo/scripts",
+    "public": "/workspace/scratch/ccdb7c42ce26/vtb20-p3g-m4-integration-current/public",
+    "docs": "/tmp/floorplan-20261223/repo/docs",
+    "evidence": "/workspace/scratch/ccdb7c42ce26/tenant-print-scale-metrics-current/evidence",
+    "m9-source-fixtures": "/workspace/scratch/ccdb7c42ce26/mbco-dossier-adopted-m9-pair-app-current/m9-source-fixtures"
+  },
+  "evidenceSymlinkPreserved": true,
+  "distCopied": false,
+  "sourceCopy": "reflink-auto independent source copies; assets/dependencies/docs/evidence links, no canonical dist copy",
+  "flag": "VITE_2D_DRAWING_REFERENCE_TIMING_DIAGNOSTIC=1",
+  "query": "drawingReferenceTiming=1",
+  "baseSourceUntouched": true,
+  "tests": "not run",
+  "proofHashes": {
+    "drawing-reference-timing.patch": "ddbf0f9c3f5bbee3378908518b0517964662d1d0b8839ed9638096f31dc3a271",
+    "run-drawing-reference-timing.py": "e121a5175d9cc8ac0f84b770e795bcee25ed1a5dc8690f4a4cecb98ff4e01a9b",
+    "compare-drawing-reference-timing.py": "79c123a60f7287457c701ba937797a138c2af7671c26e66c77afddad74cdf902",
+    "RUNBOOK.md": "71ba3bbf48f92b5fae0d6645962d8a99b69fb34a1638ca06e3e568d50ab9b7e3"
+  }
+}
