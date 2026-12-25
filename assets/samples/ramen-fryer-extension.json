@@ -1,0 +1,607 @@
+{
+  "id": "ramen-fryer-extension",
+  "title": "麺系・サイドメニュー加熱設備追加検証案",
+  "storeType": "restaurant",
+  "footprintMm": [
+    7000,
+    11000
+  ],
+  "ceilingHeightMm": 2700,
+  "entryMm": [
+    3300,
+    11000,
+    1600
+  ],
+  "notes": [
+    "合成検証用。実店舗・実地計測ではない。",
+    "予約寸法は設計上の仮定。製品公称寸法と別。",
+    "通路目標は図上の参考値。施工、水道、電気、換気、避難、衛生、アクセシビリティ未認証。",
+    "麺系の既存21設備・5未配置要件・ゾーン・図上動線を維持し、別用途のフライヤーを1台追加。麺ゆで機（BL-022／MREY参考・未登録）をフライヤーで代替できない。惣菜ケース（小売）も調理機器とは別。",
+    "MGF-18K公称W430×D600×H800、BG上端950＋煙突65＝登録固定閉カバーH1015。空油槽、油切板未装着・寸法未確定。油／ガス／熱／排気／換気／配管／支持／施工等未認証。",
+    "厨房ゾーン内の独立参考位置X4100/Y2200、回転0。専用仮枠W430×D600のみ。既存図上動線Y1000～2000との離隔200mm、厨房境界Y3000まで200mm。これは図上重複検証のみ（必要作業・保守・火気／壁・可燃物離隔や安全動線ではない）。開操作カバー前出125は資料値のみ、図示・開状態占有は未実装。"
+  ],
+  "fixtures": [
+    {
+      "key": "range",
+      "presetId": "maruzen-mgtx126f-backguard1000",
+      "nominalMm": [
+        1200.0,
+        600.0,
+        1000.0
+      ],
+      "rectMm": [
+        250,
+        250,
+        1200.0,
+        600.0
+      ],
+      "xMm": 250.0,
+      "yMm": 250.0,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "prep",
+      "presetId": "tanico-tre-wt180nb",
+      "nominalMm": [
+        1800.0,
+        600.0,
+        850.0
+      ],
+      "rectMm": [
+        2550,
+        250,
+        1800.0,
+        600.0
+      ],
+      "xMm": 2550.0,
+      "yMm": 250.0,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "sink",
+      "presetId": "maruzen-bs2-126n",
+      "nominalMm": [
+        1200.0,
+        600.0,
+        800.0
+      ],
+      "rectMm": [
+        4450,
+        250,
+        1200.0,
+        600.0
+      ],
+      "xMm": 4450.0,
+      "yMm": 250.0,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "wash",
+      "presetId": "maruzen-bshd064h",
+      "nominalMm": [
+        600.0,
+        450.0,
+        1250.0
+      ],
+      "rectMm": [
+        5750,
+        250,
+        600.0,
+        450.0
+      ],
+      "xMm": 5750.0,
+      "yMm": 250.0,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "ice",
+      "presetId": "hoshizaki-im25m2",
+      "nominalMm": [
+        395.0,
+        450.0,
+        770.0
+      ],
+      "rectMm": [
+        6450,
+        250,
+        395.0,
+        450.0
+      ],
+      "xMm": 6450.0,
+      "yMm": 250.0,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "fridge",
+      "presetId": "hoshizaki-hr75bt3",
+      "nominalMm": [
+        750.0,
+        650.0,
+        1910.0
+      ],
+      "rectMm": [
+        250,
+        2100,
+        750.0,
+        650.0
+      ],
+      "xMm": 250.0,
+      "yMm": 2100.0,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "stool0",
+      "presetId": "ikea-stig-10498419-black-63",
+      "nominalMm": [
+        400.0,
+        420.0,
+        900.0
+      ],
+      "rectMm": [
+        450,
+        3650,
+        400.0,
+        420.0
+      ],
+      "xMm": 450.0,
+      "yMm": 3650.0,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "stool1",
+      "presetId": "ikea-stig-10498419-black-63",
+      "nominalMm": [
+        400.0,
+        420.0,
+        900.0
+      ],
+      "rectMm": [
+        1040,
+        3650,
+        400.0,
+        420.0
+      ],
+      "xMm": 1040.0,
+      "yMm": 3650.0,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "stool2",
+      "presetId": "ikea-stig-10498419-black-63",
+      "nominalMm": [
+        400.0,
+        420.0,
+        900.0
+      ],
+      "rectMm": [
+        1630,
+        3650,
+        400.0,
+        420.0
+      ],
+      "xMm": 1630.0,
+      "yMm": 3650.0,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "stool3",
+      "presetId": "ikea-stig-10498419-black-63",
+      "nominalMm": [
+        400.0,
+        420.0,
+        900.0
+      ],
+      "rectMm": [
+        2220,
+        3650,
+        400.0,
+        420.0
+      ],
+      "xMm": 2220.0,
+      "yMm": 3650.0,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "stool4",
+      "presetId": "ikea-stig-10498419-black-63",
+      "nominalMm": [
+        400.0,
+        420.0,
+        900.0
+      ],
+      "rectMm": [
+        2810,
+        3650,
+        400.0,
+        420.0
+      ],
+      "xMm": 2810.0,
+      "yMm": 3650.0,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "seat0-t",
+      "presetId": "ikea-sandsberg-09420394-black",
+      "nominalMm": [
+        1100.0,
+        670.0,
+        750.0
+      ],
+      "rectMm": [
+        4400,
+        5100,
+        1100.0,
+        670.0
+      ],
+      "xMm": 4400.0,
+      "yMm": 5100.0,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "seat0-c0n",
+      "presetId": "ikea-sandsberg-chair-80605430-black",
+      "nominalMm": [
+        390.0,
+        470.0,
+        770.0
+      ],
+      "rectMm": [
+        4500,
+        4580,
+        390.0,
+        470.0
+      ],
+      "xMm": 4500.0,
+      "yMm": 4580.0,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "seat0-c0s",
+      "presetId": "ikea-sandsberg-chair-80605430-black",
+      "nominalMm": [
+        390.0,
+        470.0,
+        770.0
+      ],
+      "rectMm": [
+        4500,
+        5820,
+        390.0,
+        470.0
+      ],
+      "xMm": 4500.0,
+      "yMm": 5820.0,
+      "rotationDeg": 180,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "seat0-c1n",
+      "presetId": "ikea-sandsberg-chair-80605430-black",
+      "nominalMm": [
+        390.0,
+        470.0,
+        770.0
+      ],
+      "rectMm": [
+        5010,
+        4580,
+        390.0,
+        470.0
+      ],
+      "xMm": 5010.0,
+      "yMm": 4580.0,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "seat0-c1s",
+      "presetId": "ikea-sandsberg-chair-80605430-black",
+      "nominalMm": [
+        390.0,
+        470.0,
+        770.0
+      ],
+      "rectMm": [
+        5010,
+        5820,
+        390.0,
+        470.0
+      ],
+      "xMm": 5010.0,
+      "yMm": 5820.0,
+      "rotationDeg": 180,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "seat1-t",
+      "presetId": "ikea-sandsberg-09420394-black",
+      "nominalMm": [
+        1100.0,
+        670.0,
+        750.0
+      ],
+      "rectMm": [
+        4400,
+        7900,
+        1100.0,
+        670.0
+      ],
+      "xMm": 4400.0,
+      "yMm": 7900.0,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "seat1-c0n",
+      "presetId": "ikea-sandsberg-chair-80605430-black",
+      "nominalMm": [
+        390.0,
+        470.0,
+        770.0
+      ],
+      "rectMm": [
+        4500,
+        7380,
+        390.0,
+        470.0
+      ],
+      "xMm": 4500.0,
+      "yMm": 7380.0,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "seat1-c0s",
+      "presetId": "ikea-sandsberg-chair-80605430-black",
+      "nominalMm": [
+        390.0,
+        470.0,
+        770.0
+      ],
+      "rectMm": [
+        4500,
+        8620,
+        390.0,
+        470.0
+      ],
+      "xMm": 4500.0,
+      "yMm": 8620.0,
+      "rotationDeg": 180,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "seat1-c1n",
+      "presetId": "ikea-sandsberg-chair-80605430-black",
+      "nominalMm": [
+        390.0,
+        470.0,
+        770.0
+      ],
+      "rectMm": [
+        5010,
+        7380,
+        390.0,
+        470.0
+      ],
+      "xMm": 5010.0,
+      "yMm": 7380.0,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "seat1-c1s",
+      "presetId": "ikea-sandsberg-chair-80605430-black",
+      "nominalMm": [
+        390.0,
+        470.0,
+        770.0
+      ],
+      "rectMm": [
+        5010,
+        8620,
+        390.0,
+        470.0
+      ],
+      "xMm": 5010.0,
+      "yMm": 8620.0,
+      "rotationDeg": 180,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "fryer",
+      "presetId": "maruzen-mgf18k-bg-chimney1015",
+      "nominalMm": [
+        430,
+        600,
+        1015
+      ],
+      "rectMm": [
+        4100,
+        2200,
+        430,
+        600
+      ],
+      "xMm": 4100,
+      "yMm": 2200,
+      "rotationDeg": 0,
+      "modelState": "P0-fixed-empty-closed-control-reference",
+      "placement": "floor"
+    }
+  ],
+  "gaps": [
+    {
+      "key": "noodle",
+      "label": "麺ゆで機",
+      "priority": "P0",
+      "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+      "sizeBasis": "設計仮予約寸法（製品寸法ではない）",
+      "placementState": "unplaced",
+      "backlogIds": [
+        "BL-022"
+      ],
+      "requiredRectMm": [
+        1550,
+        250,
+        900,
+        650
+      ]
+    },
+    {
+      "key": "counter",
+      "label": "提供カウンター",
+      "priority": "P0",
+      "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+      "sizeBasis": "設計仮予約寸法（製品寸法ではない）",
+      "placementState": "unplaced",
+      "backlogIds": [
+        "BL-005",
+        "BL-006"
+      ],
+      "requiredRectMm": [
+        300,
+        3000,
+        3300,
+        600
+      ]
+    },
+    {
+      "key": "ticket",
+      "label": "券売/会計機",
+      "priority": "P1",
+      "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+      "sizeBasis": "設計仮予約寸法（製品寸法ではない）",
+      "placementState": "unplaced",
+      "backlogIds": [
+        "BL-035"
+      ],
+      "requiredRectMm": [
+        350,
+        9300,
+        650,
+        650
+      ]
+    },
+    {
+      "key": "soup",
+      "label": "スープ用機器",
+      "priority": "P1",
+      "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+      "sizeBasis": "設計仮予約寸法（製品寸法ではない）",
+      "placementState": "unplaced",
+      "backlogIds": [
+        "BL-036"
+      ]
+    },
+    {
+      "key": "hood",
+      "label": "排気・給気",
+      "priority": "P0",
+      "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+      "sizeBasis": "設計仮予約寸法（製品寸法ではない）",
+      "placementState": "unplaced",
+      "backlogIds": [
+        "BL-026"
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "key": "route1",
+      "label": "設計動線1",
+      "rectMm": [
+        0,
+        1000,
+        7000,
+        1000
+      ],
+      "designMinMm": 1000,
+      "source": "設計仮定、対象区間のみ"
+    }
+  ],
+  "zones": [
+    {
+      "key": "z1",
+      "kind": "kitchen",
+      "rectMm": [
+        0,
+        0,
+        7000,
+        3000
+      ]
+    },
+    {
+      "key": "z2",
+      "kind": "service",
+      "rectMm": [
+        0,
+        3000,
+        3700,
+        1200
+      ]
+    },
+    {
+      "key": "z3",
+      "kind": "dining",
+      "rectMm": [
+        4000,
+        4100,
+        2700,
+        5500
+      ]
+    },
+    {
+      "key": "z4",
+      "kind": "queue",
+      "rectMm": [
+        300,
+        8300,
+        2100,
+        2200
+      ]
+    },
+    {
+      "key": "z5",
+      "kind": "entrance",
+      "rectMm": [
+        3200,
+        10100,
+        1900,
+        900
+      ]
+    }
+  ]
+}

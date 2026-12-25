@@ -918,6 +918,14 @@ export const FIXTURE_ASSET_PRESETS: FixtureAssetPreset[] = [
     sourceNote: '外形寸法 幅840×奥行880×高さ1950mm',
   },
   {
+    id: 'maruzen-mgf18k-bg-chimney1015', category: 'kitchen',
+    label: 'MGF-18K ガスフライヤー（空槽・操作カバー閉・煙突込H1015）',
+    manufacturer: 'マルゼン', model: 'MGF-18K', kind: 'custom',
+    widthMm: 430, depthMm: 600, heightMm: 1015, color: '#aeb5b7',
+    sourceUrl: 'https://www.maruzen-kitchen.co.jp/pdf/syouninzu/MGF-18K.pdf',
+    sourceNote: 'メーカー寸法図06803(2016.1) 公称430×600×800mm、背板150mm・固定煙突65mmを含む参考外形430×600×1015mm。空槽・操作カバー閉・停止、右油切板・仕切網・蓋・スクイ網・接続配管除外。油槽深120mm、脚芯404×547mm。操作カバー開時前方125mmは別資料値。円筒状加熱部の孔意匠、油缶・各部は独立近似で機能なし。装着時外形・載置支持・熱・ガス・油・排油・荷重・施工未認証。',
+  },
+  {
     id: 'aicohsha-as25c-closed', category: 'kitchen',
     label: 'AS25C スパイラルミキサー（閉ガード・空ボウル）',
     manufacturer: '愛工舎', model: 'AS25C', kind: 'custom',
@@ -1717,6 +1725,7 @@ const ASSET_RENDER_PROFILES: Record<string, AssetRenderProfile> = {
   'maruzen-mgtx-126e': { shapeKey: 'stove-range', placementMode: 'floor' },
   'panasonic-xfx450denle9': { shapeKey: 'linear-led-base-light-surface', placementMode: 'ceiling' },
   'maruzen-mshc30se-ramp-reference': { shapeKey: 'cart-in-disinfection-cabinet-ramp-reference', placementMode: 'floor' },
+  'maruzen-mgf18k-bg-chimney1015': { shapeKey: 'gas-fryer-open-empty-closed-controls-reference', placementMode: 'floor' },
   'aicohsha-as25c-closed': { shapeKey: 'spiral-mixer-closed-empty-reference', placementMode: 'floor' },
   'maruzen-mbkh4e-handle680-closed': { shapeKey: 'proofer-ten-rail-closed-reference', placementMode: 'floor' },
   'maruzen-mshc-30se': { shapeKey: 'cabinet-solid', placementMode: 'floor' },

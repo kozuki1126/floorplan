@@ -10,7 +10,7 @@ export function fixturePlacementMode(fixture: Fixture): FixturePlacementMode {
 
 /** Explicit drawing-axis translation only; no implicit changes to attached equipment. */
 export function canPreciselyNudgeFixture(fixture:Fixture,fixtures:readonly Fixture[]):boolean {
-  return (!isAs25cReference(fixture)||as25cExplicitFloor(fixture))&&fixturePlacementMode(fixture)==='floor' && !fixture.locked && fixture.phase!=='demolish'
+  return (!isMgf18kReference(fixture)||mgf18kExplicitFloor(fixture))&&(!isAs25cReference(fixture)||as25cExplicitFloor(fixture))&&fixturePlacementMode(fixture)==='floor' && !fixture.locked && fixture.phase!=='demolish'
     && !fixture.supportFixtureId && !fixture.hostWallId
     && Number.isFinite(fixture.x) && Number.isFinite(fixture.y)
     && !fixtures.some(child=>child.supportFixtureId===fixture.id);
@@ -26,7 +26,7 @@ export function preciseFixtureNudge(fixtures:Fixture[],id:string,levelId:string,
 export const FLOOR_FIXTURE_REFERENCE_DATUMS=['x-center','y-center','x-min','x-max','y-min','y-max'] as const;
 export type FloorFixtureReferenceDatum=typeof FLOOR_FIXTURE_REFERENCE_DATUMS[number];
 export function isFloorFixtureAlignmentReference(fixture:Fixture,reference:Fixture):boolean {
-  return fixture.id!==reference.id&&fixture.levelId===reference.levelId&&fixturePlacementMode(reference)==='floor'
+  return (!isMgf18kReference(reference)||mgf18kExplicitFloor(reference))&&fixture.id!==reference.id&&fixture.levelId===reference.levelId&&fixturePlacementMode(reference)==='floor'
     &&reference.phase!=='demolish'&&!reference.hostWallId&&!reference.supportFixtureId
     &&[reference.x,reference.y,reference.rotation,reference.width,reference.depth].every(Number.isFinite)
     &&reference.width>0&&reference.depth>0;
@@ -111,7 +111,7 @@ export function planFloorFixtureWallGap(fixture:Fixture, fixtures:readonly Fixtu
 }
 
 export function isSurfacePlaceable(fixture: Fixture): boolean {
-  return fixturePlacementMode(fixture) === 'surface';
+  return !isMgf18kReference(fixture)&&fixturePlacementMode(fixture) === 'surface';
 }
 
 export const VISUAL_ONLY_RICE_CART_PRESET_ID='maruzen-cr44';
@@ -510,6 +510,29 @@ export function tre3s120BgNominal(fixture:Fixture):boolean {
   &&[fixture.x,fixture.y,fixture.rotation,fixture.width,fixture.depth,fixture.height].every(Number.isFinite)
   &&Math.abs(fixture.width-1.2)<=1e-9&&Math.abs(fixture.depth-.6)<=1e-9&&Math.abs((fixture.height??0)-1)<=1e-9;
 }
+export const MGF18K_PRESET_ID='maruzen-mgf18k-bg-chimney1015';
+export const MGF18K_SHAPE='gas-fryer-open-empty-closed-controls-reference';
+/** Either dedicated token retains floor-only/no-support protection after edits. */
+export function isMgf18kReference(f:Fixture):boolean {
+ return f.assetPresetId===MGF18K_PRESET_ID||f.shapeKey===MGF18K_SHAPE;
+}
+/** Authored floor envelope only, never operating or installed safety. */
+export function mgf18kExplicitFloor(f:Fixture):boolean {
+ return f.placementMode==='floor'&&f.phase!=='demolish'
+  &&f.supportFixtureId===undefined&&f.hostWallId===undefined
+  &&f.hostWallSide===undefined&&f.wallMountBaseElevation===undefined;
+}
+export function mgf18kIdentity(f:Fixture):boolean {
+ return f.assetPresetId===MGF18K_PRESET_ID&&f.shapeKey===MGF18K_SHAPE
+  &&f.kind==='custom'&&f.manufacturer==='マルゼン'&&f.model==='MGF-18K';
+}
+/** Static empty model with fixed chimney; removable oil-board/supply excluded. */
+export function mgf18kNominal(f:Fixture):boolean {
+ return mgf18kIdentity(f)&&mgf18kExplicitFloor(f)&&f.adjustment===undefined
+  &&typeof f.levelId==='string'&&f.levelId.length>0
+  &&[f.x,f.y,f.rotation,f.width,f.depth,f.height].every(Number.isFinite)
+  &&Math.abs(f.width-.430)<=1e-9&&Math.abs(f.depth-.600)<=1e-9&&Math.abs((f.height??0)-1.015)<=1e-9;
+}
 export const AS25C_PRESET_ID='aicohsha-as25c-closed';
 export const AS25C_SHAPE='spiral-mixer-closed-empty-reference';
 /** Even after identity/geometry edits, neither a support plane nor a different
@@ -875,6 +898,7 @@ export function isColdWorktableFixture(fixture:Fixture):boolean {
  * body/deck D600 excludes 26mm front handle protrusion. Exact ID/dimensions only. */
 export type FixtureSupportPlane={x:number;y:number;width:number;depth:number;rotation:number;height:number;strict:boolean};
 export function fixtureSupportPlane(fixture:Fixture):FixtureSupportPlane|null {
+  if(isMgf18kReference(fixture))return null;
   if(isAs25cReference(fixture))return null;
   if(isStrictCheckoutProoferReference(fixture))return null;
   if(isBwWidthVariantReference(fixture))return null;
@@ -982,6 +1006,7 @@ function authoredCeilingContactElevation(fixture:Fixture,storeyHeight:number,cei
 }
 /** Existing Mitsubishi panel contract intentionally retained. */
 export function ceilingPanelHostElevation(fixture:Fixture,storeyHeight:number,ceilings:Ceiling[]=[]):number|null {
+  if(isMgf18kReference(fixture))return null;
   if(isAs25cReference(fixture))return null;
   if(isStrictCheckoutProoferReference(fixture))return null;
   if(isBwWidthVariantReference(fixture))return null;
@@ -997,6 +1022,7 @@ export function hasValidCeilingPanelHost(fixture:Fixture,storeyHeight:number,cei
 }
 export function isDirectCeilingReference(fixture:Fixture):boolean {return isCeilingPanelFixture(fixture)||isVisualOnlyXfxLight(fixture)||isByfpVisibleReference(fixture);}
 export function directCeilingReferenceHostElevation(fixture:Fixture,storeyHeight:number,ceilings:Ceiling[]=[]):number|null {
+  if(isMgf18kReference(fixture))return null;
   if(isAs25cReference(fixture))return null;
   if(isStrictCheckoutProoferReference(fixture))return null;
   if(isBwWidthVariantReference(fixture))return null;
@@ -1030,6 +1056,7 @@ export function unconfirmedDirectCeilingReferenceIds(
  * floorはFL、surfaceは有効な支持連鎖の上端、ceiling/wallは階高内の既定クリアランスに配置する。
  */
 export function fixturePlacementBaseElevation(fixture: Fixture, fixtures: Fixture[], storeyHeight: number, ceilings: Ceiling[] = []): number {
+  if(isMgf18kReference(fixture))return 0; // Floor proxy origin, never a confirmed installation.
   if(isAs25cReference(fixture))return 0; // Authored proxy origin, never physical installation approval.
   if(isStrictCheckoutProoferReference(fixture))return 0; // Floor proxy origin only; FL confirmation is separate.
   if(isBwWidthVariantReference(fixture))return 0; // Floor proxy origin only; FL confirmation is separate.
@@ -1053,6 +1080,7 @@ export function fixturePlacementBaseElevation(fixture: Fixture, fixtures: Fixtur
 
 /** Wall alignment is a geometric relationship only, not a manufacturer mounting certificate. */
 function wallFixtureBasis(fixture:Fixture, wall:Wall) {
+  if(isMgf18kReference(fixture))return null;
   if(isAs25cReference(fixture))return null;
   if(isStrictCheckoutProoferReference(fixture))return null;
   if(isBwWidthVariantReference(fixture))return null;
@@ -1214,6 +1242,7 @@ export function findSupportFixture(fixtures: Fixture[], fixture: Fixture): Fixtu
 
 /** surface子・支持可能親・同階・実フットプリント包含・DAGを一括検証する。 */
 export function isValidFixtureSupport(fixtures: Fixture[], child: Fixture, support: Fixture): boolean {
+  if(isMgf18kReference(child)||isMgf18kReference(support))return false;
   if(isAs25cReference(child)||isAs25cReference(support))return false;
   if(isStrictCheckoutProoferReference(child)||isStrictCheckoutProoferReference(support))return false;
   if(isBwWidthVariantReference(child)||isBwWidthVariantReference(support))return false;
@@ -1592,7 +1621,9 @@ export function measureFixtureAuthoredEnvelope(fixture:Fixture,fixtures:Fixture[
   let fl:{bottom:number;top:number;reference:'floor'|'surface'|'wall'|'ceiling';withinStorey:boolean|null}|null=null;
   const mode=fixturePlacementMode(fixture);
   let bottom:number|null=null;
-  if(isAs25cReference(fixture)){
+  if(isMgf18kReference(fixture)){
+    if(mgf18kExplicitFloor(fixture))bottom=0;
+  }else if(isAs25cReference(fixture)){
     if(as25cExplicitFloor(fixture))bottom=0;
   }else if(isStrictCheckoutProoferReference(fixture)){
     if(explicitCheckoutProoferFloor(fixture))bottom=0;

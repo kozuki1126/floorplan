@@ -374,6 +374,7 @@ export type FixtureShapeKey =
   | 'cabinet-solid'
   | 'checkout-flat-open-storage-reference'
   | 'spiral-mixer-closed-empty-reference'
+  | 'gas-fryer-open-empty-closed-controls-reference'
   | 'proofer-ten-rail-closed-reference'
   | 'cart-in-disinfection-cabinet-ramp-reference'
   | 'linear-led-base-light-surface'

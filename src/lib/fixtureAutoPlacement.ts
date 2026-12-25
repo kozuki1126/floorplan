@@ -1,5 +1,5 @@
 import type { Fixture, Level, Obstacle, Point, StoreProject, VerticalConnection, Wall, Zone } from '../types';
-import { fixturePlacementMode, canPreciselyNudgeFixture, planFloorFixtureWallGap, validFloorWallGapMm, isFloorFixtureAlignmentReference, fixtureHeight, fixtureSupportPlane, measureSurfaceFixtureSupport, isStrictRefrigerationReference, isStrictCheckoutProoferReference, isAs25cReference, as25cExplicitFloor } from './fixturePlacement';
+import { fixturePlacementMode, canPreciselyNudgeFixture, planFloorFixtureWallGap, validFloorWallGapMm, isFloorFixtureAlignmentReference, fixtureHeight, fixtureSupportPlane, measureSurfaceFixtureSupport, isStrictRefrigerationReference, isStrictCheckoutProoferReference, isAs25cReference, as25cExplicitFloor, isMgf18kReference, mgf18kExplicitFloor } from './fixturePlacement';
 import { fixturePolygon, orientedSegmentRect, polygonInsidePolygon, polygonInsideProjectFootprint, polygonIntersectionArea, polygonDistance, polygonArea, zonePolygon } from './geometry';
 import { verticalConnectionOccupancyPolygons } from './verticalConnectionPlacement';
 
@@ -84,7 +84,7 @@ export function findFreeFixturePlacement(
     scope: 'fallback',
     clearance: { requestedPerFixtureM: preferredClearance, usedPerFixtureM: null, nearestSameLayerFixtureM: null, nearestArchitecturalBlockerM: null },
   };
-  if (mode === 'surface'||isAs25cReference(fixture)&&(!as25cExplicitFloor(fixture)||fixture.levelId!==context.levelId)) return fallback;
+  if (mode === 'surface'||isMgf18kReference(fixture)&&(!mgf18kExplicitFloor(fixture)||fixture.levelId!==context.levelId)||isAs25cReference(fixture)&&(!as25cExplicitFloor(fixture)||fixture.levelId!==context.levelId)) return fallback;
   const { project, levelId } = context;
   const step = context.gridStep ?? 0.25;
   const clearances = preferredClearance > 0.05 ? [preferredClearance, 0.05] : [preferredClearance];
@@ -120,7 +120,7 @@ export function findFreeFixturePlacement(
 
   // These static references are authored at their occupied dimensions (including
   // cited forward projection). Match exact floor placement tolerance; leave legacy 5mm unchanged.
-  const containmentTolerance = isStrictRefrigerationReference(fixture) || isStrictCheckoutProoferReference(fixture)||isAs25cReference(fixture) ? 1e-6 : 0.005;
+  const containmentTolerance = isStrictRefrigerationReference(fixture) || isStrictCheckoutProoferReference(fixture)||isAs25cReference(fixture)||isMgf18kReference(fixture) ? 1e-6 : 0.005;
   const fits = (centerX: number, centerY: number, rotation: number, requireZone: boolean, clearance: number): boolean => {
     const grown = { ...fixture, rotation, width: fixture.width + clearance * 2, depth: fixture.depth + clearance * 2, x: centerX - fixture.width / 2 - clearance, y: centerY - fixture.depth / 2 - clearance };
     const body = fixturePolygon({ ...fixture, rotation, x: centerX - fixture.width / 2, y: centerY - fixture.depth / 2 });
