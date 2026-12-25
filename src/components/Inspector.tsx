@@ -1,5 +1,6 @@
 import './InspectorReferenceCompact.css';
 import { InspectorOperationGuide } from './InspectorOperationGuide';
+import { CatalogPresetIdentity } from './CatalogPresetIdentity';
 import { FixtureSpecificationCard } from './FixtureSpecificationCard';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Copy, Lock, LockOpen, RotateCw, Search, Trash2, X } from 'lucide-react';
@@ -2025,7 +2026,7 @@ export function Inspector({
                       <span className="asset-preset-main">
                         <span className="asset-preset-name">{preset.label}</span>
                         <small className="asset-preset-details">
-                          <span className="asset-preset-model" title={`${preset.manufacturer} / ${preset.model}`}>{preset.manufacturer} / {preset.model}</span>
+                          <CatalogPresetIdentity label={preset.label} manufacturer={preset.manufacturer} model={preset.model}/>
                           <span className="asset-preset-size">{preset.widthMm}×{preset.depthMm}×{preset.heightMm} mm</span>
                           <span className="asset-availability" data-native={native} title={availability.detail}>{availability.label}</span>
                         </small>
