@@ -1,6 +1,7 @@
 import './InspectorReferenceCompact.css';
 import { InspectorOperationGuide } from './InspectorOperationGuide';
 import { CatalogPresetIdentity } from './CatalogPresetIdentity';
+import { FixturePlacementModeControls } from './FixturePlacementModeControls';
 import { FixtureSpecificationCard } from './FixtureSpecificationCard';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Copy, Lock, LockOpen, RotateCw, Search, Trash2, X } from 'lucide-react';
@@ -1306,21 +1307,7 @@ export function Inspector({
               onChange={(event) => onUpdateFixture(fixture.id, { name: event.target.value })}
             />
           </label>
-          <label className="field">
-            <span>寸法入力単位</span>
-            <select aria-label="什器寸法の入力単位" value={fixtureInputUnit} onChange={event=>setFixtureInputUnit(event.target.value as LengthInputUnit)}>
-              <option value="m">m（メートル）</option>
-              <option value="mm">mm（ミリメートル）</option>
-            </select>
-          </label>
-          <p className="hint">数値のみは選択単位。m・cm・mmと四則演算も可。座標入力はグリッド間隔に依存しません。</p>
-          <label className="field">
-            <span>座標基準</span>
-            <select aria-label="什器座標基準" value={fixtureCoordinateAnchor} onChange={event=>setFixtureCoordinateAnchor(event.target.value as FixtureCoordinateAnchor)}>
-              <option value="corner">回転前左上（既定）</option>
-              <option value="center">中心（幅・奥行変更時も固定）</option>
-            </select>
-          </label>
+          <FixturePlacementModeControls unit={fixtureInputUnit} anchor={fixtureCoordinateAnchor} onChangeUnit={setFixtureInputUnit} onChangeAnchor={setFixtureCoordinateAnchor}/>
           <div className="field-grid">
             {(
               [

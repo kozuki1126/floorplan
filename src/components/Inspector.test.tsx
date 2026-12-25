@@ -91,10 +91,24 @@ describe('direct navigation to an overlapped support fixture', () => {
   it('uses the mounted parent session unit when supplied, and standalone defaults to metres',()=>{
     const mm=markup(stove,fixtures,false,'mm');
     const metres=markup(stove,fixtures,false,'m');
-    expect(mm).toMatch(/<option value="mm" selected="">mm（ミリメートル）<\/option>/);
-    expect(metres).toMatch(/<option value="m" selected="">m（メートル）<\/option>/);
-    expect(markup(stove,fixtures)).toMatch(/<option value="m" selected="">m（メートル）<\/option>/);
-    expect(markup(stove,fixtures,true,'mm')).toContain('selected="">mm（ミリメートル）');
+    const expectUnit=(html:string,unit:'m'|'mm')=>{
+      const group=html.match(/<div\b(?=[^>]*role="radiogroup")(?=[^>]*aria-label="什器寸法の入力単位")[^>]*>[\s\S]*?<\/div>/)?.[0]??'';
+      expect(group).not.toBe('');
+      const radios=group.match(/<input\b(?=[^>]*type="radio")[^>]*>/g)??[];
+      expect(radios).toHaveLength(2);
+      for(const [value,name] of [['m','m（メートル）'],['mm','mm（ミリメートル）']] as const){
+        const choices=radios.filter(radio=>radio.includes(` value="${value}"`)&&radio.includes(` aria-label="${name}"`));
+        expect(choices).toHaveLength(1);
+        expect(choices[0].includes(' checked=""')).toBe(value===unit);
+      }
+      expect(radios.filter(radio=>radio.includes(' checked=""'))).toHaveLength(1);
+    };
+    expectUnit(mm,'mm');
+    expectUnit(metres,'m');
+    expectUnit(markup(stove,fixtures),'m');
+    const readOnlyMm=markup(stove,fixtures,true,'mm');
+    expectUnit(readOnlyMm,'mm');
+    expect(readOnlyMm).toMatch(/<fieldset\b(?=[^>]*aria-label="基本配置")(?=[^>]*disabled="")[^>]*>/);
   });
   it('offers exact-ID support change and same-plane reposition for existing tabletop fixtures',()=>{
     const sameName={...table,id:'other-table'};
