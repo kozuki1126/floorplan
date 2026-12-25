@@ -1,0 +1,59 @@
+import {describe,it,expect} from 'vitest';
+import * as THREE from 'three';
+import {liveProgramTraceEnabled,startLiveProgramFrameTrace,snapshotLiveCutawayState,LIVE_PROGRAM_TRACE_MAX_EVENTS} from './liveProgramFrameTrace';
+
+const program=(id:number)=>({id,name:'',cacheKey:'material-shader-key-'+id});
+function make(){
+ const scene=new THREE.Scene(),mesh=new THREE.Mesh(new THREE.BoxGeometry(),new THREE.MeshLambertMaterial());
+ const camera=new THREE.PerspectiveCamera(),programs=[program(1)];scene.add(mesh);
+ // Only query-facing data are provided. An unexpected GL or render call fails.
+ const renderer={info:{programs},shadowMap:{enabled:true},getRenderTarget:()=>null} as unknown as THREE.WebGLRenderer;
+ const main=[renderer,scene,camera,mesh.geometry,mesh.material,{}] as unknown as Parameters<THREE.Object3D['onBeforeRender']>;
+ const shadow=[renderer,scene,camera,camera,mesh.geometry,mesh.material,{}] as unknown as Parameters<THREE.Object3D['onBeforeShadow']>;
+ return {scene,mesh,programs,renderer,main,shadow};
+}
+describe('isolated first-two-frame program attribution (no renderer)',()=>{
+ it('default off and exactly one explicit query opt-in',()=>{
+  for(const x of ['', '?diagnoseLivePrograms=0','?diagnoseLivePrograms=true','?other=1','?diagnoseLivePrograms=1&diagnoseLivePrograms=1'])expect(liveProgramTraceEnabled(x)).toBe(false);
+  expect(liveProgramTraceEnabled('?diagnoseLivePrograms=1')).toBe(true);
+ });
+ it('records only real list growth within observed main/shadow spans, unknown outside, and restores original callback descriptors',()=>{
+  const {scene,mesh,programs,renderer,main,shadow}=make(),calls:string[]=[];
+  mesh.onBeforeRender=function(){expect(this).toBe(mesh);calls.push('before');};
+  mesh.onAfterRender=function(){expect(this).toBe(mesh);calls.push('after');};
+  const callback=mesh.onBeforeRender,originalAfter=mesh.onAfterRender;
+  const shaderCallback=mesh.material.onBeforeCompile,shaderKey=mesh.material.customProgramCacheKey();
+  expect(Object.hasOwn(mesh,'onBeforeShadow')).toBe(false);
+  const pre=snapshotLiveCutawayState([{object:mesh}]);mesh.material.alphaHash=true;
+  const post=snapshotLiveCutawayState([{object:mesh}]);
+  const trace=startLiveProgramFrameTrace(renderer,scene,'viewing:fast:work',1,pre,post);
+  mesh.onBeforeRender(...main);programs.push(program(2));mesh.onAfterRender(...main);
+  mesh.onBeforeShadow(...shadow);programs.push(program(3));mesh.onAfterShadow(...shadow);
+  programs.push(program(4));
+  const report=trace.stop(true);
+  expect(calls).toEqual(['before','after']);
+  expect(report.before).toEqual([1]);expect(report.after).toEqual([1,2,3,4]);
+  expect(report.events.map(e=>[e.pass,e.added.map(p=>p.id)])).toEqual([['main-or-offscreen',[2]],['shadow',[3]]]);
+  expect(report.unattributedAddedIds).toEqual([4]);expect(report.measurementOnly).toBe(true);
+  expect(report.cutawayBefore).not.toEqual(report.cutawayAfter);
+  expect(mesh.onBeforeRender).toBe(callback);expect(mesh.onAfterRender).toBe(originalAfter);
+  expect(Object.hasOwn(mesh,'onBeforeShadow')).toBe(false);
+  expect(mesh.material.onBeforeCompile).toBe(shaderCallback);expect(mesh.material.customProgramCacheKey()).toBe(shaderKey);
+  expect(trace.stop(false)).toBe(report);
+ });
+ it('propagates original errors and caller can restore in finally without swallowing the render failure',()=>{
+  const {scene,mesh,renderer,main}=make(),err=Error('original render hook');
+  const cb=()=>{throw err;};mesh.onBeforeRender=cb;
+  const trace=startLiveProgramFrameTrace(renderer,scene,'viewing:fast:work',2,null,null);
+  expect(()=>{try{mesh.onBeforeRender(...main);}finally{trace.stop(false);}}).toThrow(err);
+  expect(mesh.onBeforeRender).toBe(cb);expect(trace.stop(true).renderSucceeded).toBe(false);
+ });
+ it('caps per-draw events, reports unmatched frame growth rather than forging attribution',()=>{
+  const {scene,mesh,renderer,programs,main}=make();
+  const trace=startLiveProgramFrameTrace(renderer,scene,'viewing:fast:work',1,null,null);
+  for(let i=0;i<LIVE_PROGRAM_TRACE_MAX_EVENTS+1;i++){mesh.onBeforeRender(...main);programs.push(program(i+2));mesh.onAfterRender(...main);}
+  const report=trace.stop(true);
+  expect(report.events).toHaveLength(LIVE_PROGRAM_TRACE_MAX_EVENTS);
+  expect(report.eventCapHit).toBe(true);expect(report.unattributedAddedIds).toEqual([LIVE_PROGRAM_TRACE_MAX_EVENTS+2]);
+ });
+});

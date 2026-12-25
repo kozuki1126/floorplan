@@ -1,0 +1,140 @@
+import type * as THREE from 'three';
+
+/** Diagnostic-only opt-in. Do not use this telemetry to certify the runtime gate. */
+export const LIVE_PROGRAM_TRACE_QUERY='diagnoseLivePrograms';
+export const LIVE_PROGRAM_TRACE_MAX_OBJECTS=2048;
+export const LIVE_PROGRAM_TRACE_MAX_DRAWS=4096;
+export const LIVE_PROGRAM_TRACE_MAX_EVENTS=64;
+const MAX_PROGRAMS=256,MAX_CUTAWAYS=128;
+export function liveProgramTraceEnabled(search:string):boolean{
+ try{return new URLSearchParams(search).getAll(LIVE_PROGRAM_TRACE_QUERY).length===1
+  &&new URLSearchParams(search).get(LIVE_PROGRAM_TRACE_QUERY)==='1';}catch{return false;}
+}
+const short=(v:unknown,max=96)=>typeof v==='string'?v.slice(0,max):'';
+const readPrograms=(renderer:THREE.WebGLRenderer):readonly number[]|null=>{
+ const p=renderer.info.programs;
+ return p&&p.length<=MAX_PROGRAMS?p.map(v=>v.id):null;
+};
+function fingerprint(key:unknown):string|null{
+ if(typeof key!=='string'||key.length>8192)return null;
+ let h=2166136261;for(let i=0;i<key.length;i++)h=Math.imul(h^key.charCodeAt(i),16777619);
+ return (h>>>0).toString(16).padStart(8,'0')+':'+key.length;
+}
+function describeProgram(renderer:THREE.WebGLRenderer,id:number){
+ const p=renderer.info.programs?.find(row=>row.id===id);
+ return {id,name:short(p?.name),cacheKeyFingerprint:fingerprint(p?.cacheKey)};
+}
+type Renderable=THREE.Object3D&{geometry?:THREE.BufferGeometry;material?:THREE.Material|THREE.Material[]};
+function role(object:THREE.Object3D){
+ const path:string[]=[];let fixture='',kind='',owner:THREE.Object3D|null=object;
+ for(let i=0;owner&&i<6;i++,owner=owner.parent){
+  if(owner.name)path.push(short(owner.name));
+  if(!fixture)fixture=short(owner.userData.selectableId||owner.userData.fixtureId);
+  if(!kind)kind=short(owner.userData.selectableType||owner.userData.role||owner.userData.renderRole);
+ }
+ return {objectId:object.id,path,fixtureId:fixture||null,role:kind||null};
+}
+function materialState(material:THREE.Material){
+ const p=material as THREE.Material&{transmission?:number;vertexColors?:boolean;map?:THREE.Texture|null;normalMap?:THREE.Texture|null;envMap?:THREE.Texture|null};
+ return {id:p.id,type:p.type,name:short(p.name),alphaHash:p.alphaHash,transparent:p.transparent,alphaTest:p.alphaTest,
+  side:p.side,depthWrite:p.depthWrite,toneMapped:p.toneMapped,vertexColors:!!p.vertexColors,transmission:(p.transmission??0)>0,
+  map:!!p.map,normalMap:!!p.normalMap,environmentMap:!!p.envMap};
+}
+export type LiveCutawaySnapshot=Readonly<{total:number;clipped:boolean;rows:readonly unknown[]}>;
+/** No changes to materials. Record pre/post camera-cutaway branch only when explicitly enabled. */
+export function snapshotLiveCutawayState(targets:readonly {object:THREE.Object3D;sectionTrace?:THREE.Object3D}[]):LiveCutawaySnapshot{
+ const rows=targets.slice(0,MAX_CUTAWAYS).map(({object,sectionTrace})=>{
+  const m=(object as Renderable).material;
+  return {objectId:object.id,name:short(object.name),visible:object.visible,castShadow:object.castShadow,sectionTraceVisible:sectionTrace?.visible??null,
+   materials:(Array.isArray(m)?m:m?[m]:[]).slice(0,8).map(a=>({id:a.id,version:a.version,alphaHash:a.alphaHash,transparent:a.transparent,opacity:a.opacity,depthWrite:a.depthWrite}))};
+ });
+ return {total:targets.length,clipped:targets.length>MAX_CUTAWAYS,rows};
+}
+type FramePass='main-or-offscreen'|'shadow';
+type Span={before:readonly number[];startMs:number;target:'screen'|'offscreen'};
+type DrawEvent=Readonly<{pass:FramePass;object:ReturnType<typeof role>;material:ReturnType<typeof materialState>;
+ geometryAttributes:string[];castShadow:boolean;receiveShadow:boolean;renderTarget:'screen'|'offscreen';elapsedMs:number;
+ added:ReturnType<typeof describeProgram>[];removed:readonly number[]}>;
+export type LiveProgramFrameTrace=Readonly<{
+ key:string;frame:1|2;measurementOnly:true;renderSucceeded:boolean;shadowEnabled:boolean;
+ before:readonly number[]|null;after:readonly number[]|null;events:readonly DrawEvent[];
+ unattributedAddedIds:readonly number[];unattributedRemovedIds:readonly number[];
+ wrappedObjects:number;drawsSeen:number;objectCapHit:boolean;drawCapHit:boolean;eventCapHit:boolean;diagnosticErrors:number;
+ cutawayBefore:LiveCutawaySnapshot|null;cutawayAfter:LiveCutawaySnapshot|null;
+}>;
+/** Wrap existing callbacks only for one explicitly selected frame and restore
+ * their original *own property descriptors* (or inherited methods) in finally.
+ * No material callback or cache key changes, no GL queries, no added rendering.
+ * Attribution describes the draw span in which the program list changed, not
+ * a guarantee that one material uniquely owns the program. */
+export function startLiveProgramFrameTrace(renderer:THREE.WebGLRenderer,scene:THREE.Scene,key:string,frame:1|2,
+ cutawayBefore:LiveCutawaySnapshot|null,cutawayAfter:LiveCutawaySnapshot|null):{stop:(renderSucceeded:boolean)=>LiveProgramFrameTrace}{
+ let errors=0,drawsSeen=0,wrappedObjects=0,objectCapHit=false,drawCapHit=false,eventCapHit=false;
+ const events:DrawEvent[]=[],restore:Array<()=>void>=[];
+ let before:readonly number[]|null=null;
+ try{before=readPrograms(renderer);}catch{errors++;}
+ const shadowEnabled=renderer.shadowMap.enabled;
+ const capture=():Span|null=>{
+  drawsSeen++;
+  if(drawsSeen>LIVE_PROGRAM_TRACE_MAX_DRAWS){drawCapHit=true;return null;}
+  if(events.length>=LIVE_PROGRAM_TRACE_MAX_EVENTS){eventCapHit=true;return null;}
+  try{const ids=readPrograms(renderer);return ids?{before:ids,startMs:performance.now(),target:renderer.getRenderTarget()?'offscreen':'screen'}:null;}catch{errors++;return null;}
+ };
+ const finish=(pass:FramePass,object:THREE.Object3D,geometry:THREE.BufferGeometry,material:THREE.Material,span:Span|null|undefined)=>{
+  if(!span)return;
+  try{
+   const ids=readPrograms(renderer);if(!ids)return;
+   const added=ids.filter(id=>!span.before.includes(id)),removed=span.before.filter(id=>!ids.includes(id));
+   if(!added.length&&!removed.length)return;
+   if(events.length>=LIVE_PROGRAM_TRACE_MAX_EVENTS){eventCapHit=true;return;}
+   events.push({pass,object:role(object),material:materialState(material),geometryAttributes:Object.keys(geometry.attributes).sort().slice(0,24),
+    castShadow:object.castShadow,receiveShadow:object.receiveShadow,renderTarget:span.target,elapsedMs:Math.max(0,performance.now()-span.startMs),
+    added:added.map(id=>describeProgram(renderer,id)),removed});
+  }catch{errors++;}
+ };
+ type Hook='onBeforeRender'|'onAfterRender'|'onBeforeShadow'|'onAfterShadow';
+ function hook<K extends Hook>(object:THREE.Object3D,name:K,value:THREE.Object3D[K]){
+  const descriptor=Object.getOwnPropertyDescriptor(object,name);
+  object[name]=value;
+  restore.push(()=>{if(descriptor)Object.defineProperty(object,name,descriptor);else delete (object as unknown as Record<string,unknown>)[name];});
+ }
+ try{
+  scene.traverse(o=>{
+   const obj=o as Renderable;
+   if(!obj.geometry||!obj.material)return;
+   if(wrappedObjects>=LIVE_PROGRAM_TRACE_MAX_OBJECTS){objectCapHit=true;return;}
+   const beforeMain=obj.onBeforeRender,afterMain=obj.onAfterRender,beforeShadow=obj.onBeforeShadow,afterShadow=obj.onAfterShadow;
+   // The regular renderer is synchronous. Ignore nested/mismatched renderers;
+   // bounded spans are cleared on frame stop, including original callback throws.
+   let mainSpan:Span|null=null,shadowSpan:Span|null=null;
+   hook(obj,'onBeforeRender',function(this:THREE.Object3D,...args:Parameters<THREE.Object3D['onBeforeRender']>){
+    beforeMain.apply(this,args);if(args[0]===renderer)mainSpan=capture();
+   });
+   hook(obj,'onAfterRender',function(this:THREE.Object3D,...args:Parameters<THREE.Object3D['onAfterRender']>){
+    if(args[0]===renderer){finish('main-or-offscreen',obj,args[3],args[4],mainSpan);mainSpan=null;}
+    afterMain.apply(this,args);
+   });
+   hook(obj,'onBeforeShadow',function(this:THREE.Object3D,...args:Parameters<THREE.Object3D['onBeforeShadow']>){
+    beforeShadow.apply(this,args);if(args[0]===renderer)shadowSpan=capture();
+   });
+   hook(obj,'onAfterShadow',function(this:THREE.Object3D,...args:Parameters<THREE.Object3D['onAfterShadow']>){
+    if(args[0]===renderer){finish('shadow',obj,args[4],args[5],shadowSpan);shadowSpan=null;}
+    afterShadow.apply(this,args);
+   });
+   wrappedObjects++;
+  });
+ }catch{errors++;}
+ let stopped:LiveProgramFrameTrace|null=null;
+ return {stop(renderSucceeded){
+  if(stopped)return stopped;
+  // Restore first, whether runtime succeeded, threw, or instrumentation was partially installed.
+  while(restore.length){try{restore.pop()!();}catch{errors++;}}
+  let after:readonly number[]|null=null;try{after=readPrograms(renderer);}catch{errors++;}
+  const attributedAdded=new Set(events.flatMap(e=>e.added.map(p=>p.id))),attributedRemoved=new Set(events.flatMap(e=>e.removed));
+  stopped={key,frame,measurementOnly:true,renderSucceeded,shadowEnabled,before,after,events:[...events],
+   unattributedAddedIds:before&&after?after.filter(id=>!before!.includes(id)&&!attributedAdded.has(id)):[],
+   unattributedRemovedIds:before&&after?before.filter(id=>!after!.includes(id)&&!attributedRemoved.has(id)):[],
+   wrappedObjects,drawsSeen,objectCapHit,drawCapHit,eventCapHit,diagnosticErrors:errors,cutawayBefore,cutawayAfter};
+  return stopped;
+ }};
+}
