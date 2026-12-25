@@ -1,0 +1,39 @@
+{
+  "scope": "Conditional exact3path locator rebase on checkout comparison candidate; only after full/adopted",
+  "base": "/workspace/scratch/ccdb7c42ce26/checkout-comparison-disposable-tab-v1",
+  "baselineBuildSha256": "36fea96439bf72703acf4846e75098b27301ec4868782a0c14d5fffff87848fa",
+  "preimageVerified": true,
+  "new2PathsAbsent": true,
+  "runner11CommonSourcePinsExact": true,
+  "applyCheckExit": 0,
+  "applyCheckOutput": [
+    "Checking patch src/components/ExportPanel.tsx...",
+    "Checking patch src/lib/fixtureLocatorReference.ts...",
+    "Checking patch src/lib/fixtureLocatorReference.test.ts..."
+  ],
+  "patchGit": "9d7f7f84cb744e177426cea4f8c027e18dcfb27f",
+  "patchSha256": "04896f72513764287e0fd7344d377a5ace59e49a76dc4039fc60a13c54e4820b",
+  "paths": {
+    "src/components/ExportPanel.tsx": [
+      "2aed2f4022bd2521765b6fe404f9392ed81a38ddc1b8b70d4de7d0fd3ff6f69b",
+      "fc769b5993831b1355e191bdc4e9f683a529bc50ef9eff020a3208c8385d4e70"
+    ],
+    "src/lib/fixtureLocatorReference.ts": [
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "610008ee8efb8e83d13645af25486ea5fe0849d10df8445ba587b12469ba0050"
+    ],
+    "src/lib/fixtureLocatorReference.test.ts": [
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "8a1c77b5d62a735ea699824039e7db3295ed788f87a9b8fbf887dc54057c331a"
+    ]
+  },
+  "stageRecipeGit": "fb734d538f9e0c61779745704f11cae40121deda",
+  "stageRecipeSha256": "5c6790a042059a602d9aa277cf78abe93c2062387779e54bd8eb81c67d63d21e",
+  "actualRunnerGit": "edfb31b5e2b490cd4f1196e5779fe7400feb9109",
+  "actualRunnerSha256": "8764a8d9b30d721746c157b1af8debbf92f43f7a281bea313857b9502ac69433",
+  "stage": "NOT EXECUTED",
+  "checkoutFullGate": "parent confirmation pending",
+  "build": "NOT EXECUTED",
+  "actual": "NOT EXECUTED",
+  "ref": "UNCHANGED"
+}
