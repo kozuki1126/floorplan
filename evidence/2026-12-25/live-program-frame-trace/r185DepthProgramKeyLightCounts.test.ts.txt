@@ -1,0 +1,37 @@
+import {describe,it,expect} from 'vitest';
+import {r185DepthCacheKeyLightDetails} from './r185DepthProgramKeyLightCounts';
+
+function key(lights:readonly number[],map='false',custom='onBeforeCompile(/*shader,renderer*/){}'){
+ const p=Array<string>(48).fill('0');
+ p[0]='highp';p[1]='srgb-linear';p[4]=map;p[28]='false';p[29]='false';
+ lights.forEach((v,i)=>{p[32+i]=String(v);});
+ p[43]='1';p[44]='0';p[45]='0';p[46]='0';p[47]='3201';
+ return ['depth',...p,'8388608','8388608','srgb',custom].join(',');
+}
+describe('r185 depth program key numeric diagnostics only',()=>{
+ const old=[0,0,0,0,0,0,0,0,0,0,0],live=[2,0,0,0,1,0,1,0,0,0,0];
+ it('reads exact local 48-field sequence and compares all non-light key tokens, including arbitrary tail',()=>{
+  const a=key(old),b=key(live),sameLightsOtherId=key(live),differentTexture=key(old,'uv'),differentCustom=key(old,'false','custom,other');
+  const programs=[{id:1,cacheKey:a},{id:2,cacheKey:b},{id:3,cacheKey:sameLightsOtherId},{id:4,cacheKey:differentTexture},{id:5,cacheKey:differentCustom}];
+  const p=r185DepthCacheKeyLightDetails(b,2,programs,'185')!;
+  expect(p.lightCounts).toEqual({numDirLights:2,numPointLights:0,numSpotLights:0,numSpotLightMaps:0,numHemiLights:1,numRectAreaLights:0,numDirLightShadows:1,
+   numPointLightShadows:0,numSpotLightShadows:0,numSpotLightShadowsWithMaps:0,numLightProbes:0});
+  expect(p.exactNonLightKeyDifferentLightCountMatches).toEqual([1]);
+  expect(p.nonLightFingerprint).toBe(r185DepthCacheKeyLightDetails(a,1,programs,'185')!.nonLightFingerprint);
+  expect([p.shadowMapType,p.toneMapping,p.clippingPlanes,p.clipIntersection,p.depthPacking]).toEqual([1,0,0,0,3201]);
+  const raw=JSON.stringify(p);expect(raw).not.toContain('onBeforeCompile');expect(raw).not.toContain('shader,renderer');expect(raw).not.toContain('withoutLights');
+ });
+ it('rejects unknown revision, custom/defined layouts and corrupted numeric/tail fields instead of guessing indices',()=>{
+  const a=key(old);
+  expect(r185DepthCacheKeyLightDetails(a,1,[],'186')).toBeNull();
+  for(const b of [a.replace(/^depth/,'physical'),a.replace(/^depth,/,'depth,DEFINE,1,'),a.replace(/^depth,highp/,'depth,unknown'),
+   a.replace(',3201,',',0,'),key([-1,...old.slice(1)]),key([1025,...old.slice(1)]),key(old,'false',''),a.slice(0,20),a+'x'.repeat(9000)]){
+   expect(r185DepthCacheKeyLightDetails(b,1,[],'185')).toBeNull();
+  }
+ });
+ it('no false exact pair for same lighting, different masks, different depth packing, or omitted program metadata',()=>{
+  const a=key(old);
+  const p=r185DepthCacheKeyLightDetails(a,1,[{id:2,cacheKey:a},{id:3,cacheKey:key(live).replace(',8388608,8388608,',',8388609,8388608,')},{id:4,cacheKey:key(live).replace(',3201,',',3202,')},{id:5}], '185')!;
+  expect(p.exactNonLightKeyDifferentLightCountMatches).toEqual([]);
+ });
+});

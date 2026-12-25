@@ -1,0 +1,55 @@
+// Pinned to local Three r185 WebGLPrograms.js getProgramCacheKey* layout.
+// No raw key leaves this module. Unknown revisions/layouts fail closed.
+// shaderID 'depth' + no defines, 48 parameters, two masks, renderer output
+// colour space, finally arbitrary custom key. The arbitrary tail is *never*
+// logged or parsed as parameters. Same remaining key equality is exact.
+import { REVISION } from 'three';
+const START=1,LIGHT_OFFSET=32,LIGHT_COUNT=11;
+const FIELDS=['numDirLights','numPointLights','numSpotLights','numSpotLightMaps','numHemiLights','numRectAreaLights',
+ 'numDirLightShadows','numPointLightShadows','numSpotLightShadows','numSpotLightShadowsWithMaps','numLightProbes'] as const;
+type LightCounts=Readonly<Record<(typeof FIELDS)[number],number>>;
+const COLOR_SPACES=new Set(['','srgb','srgb-linear']);
+const PRECISIONS=new Set(['highp','mediump','lowp']);
+const nonnegative=(v:string|undefined,max=Number.MAX_SAFE_INTEGER):number|null=>{
+ if(typeof v!=='string'||! /^(0|[1-9][0-9]*)$/.test(v))return null;
+ const n=Number(v);return Number.isSafeInteger(n)&&n<=max?n:null;
+};
+type Parsed={lightCounts:LightCounts;withoutLights:string;tokenCount:number;precision:string;depthPacking:number;shadowMapType:number;toneMapping:number;clippingPlanes:number;clipIntersection:number;maskBefore:number;maskAfter:number};
+function parse(raw:unknown,revision:string):Parsed|null{
+ if(revision!=='185'||typeof raw!=='string'||!raw||raw.length>8192)return null;
+ const t=raw.split(',');
+ // Intentionally reject depth programs with defines ahead of the precision;
+ // their variable-length layout is not this verified narrow diagnostic.
+ if(t.length<53||t[0]!=='depth'||!PRECISIONS.has(t[START])||!COLOR_SPACES.has(t[START+1])||!COLOR_SPACES.has(t[START+50]))return null;
+ if(!t.slice(START+51).some(v=>v.trim().length>0))return null;
+ const v=FIELDS.map((_,i)=>nonnegative(t[START+LIGHT_OFFSET+i],1024));if(v.some(x=>x===null))return null;
+ const shadowMapType=nonnegative(t[START+43],32),toneMapping=nonnegative(t[START+44],32),clippingPlanes=nonnegative(t[START+45],1024),clipIntersection=nonnegative(t[START+46],1024),depthPacking=nonnegative(t[START+47],9999);
+ const maskBefore=nonnegative(t[START+48],0xFFFFFF),maskAfter=nonnegative(t[START+49],0xFFFFFF);
+ if(shadowMapType===null||toneMapping===null||clippingPlanes===null||clipIntersection===null||depthPacking===null||![3200,3201,3202,3203].includes(depthPacking)||maskBefore===null||maskAfter===null)return null;
+ const lightCounts=Object.fromEntries(FIELDS.map((key,i)=>[key,v[i]!])) as LightCounts;
+ const copy=[...t];for(let i=0;i<LIGHT_COUNT;i++)copy[START+LIGHT_OFFSET+i]='<LIGHT_COUNT>';
+ return {lightCounts,withoutLights:copy.join(','),tokenCount:t.length,precision:t[START],depthPacking,shadowMapType,toneMapping,clippingPlanes,clipIntersection,maskBefore,maskAfter};
+}
+function fingerprint(s:string):string{
+ let h=2166136261;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);
+ return (h>>>0).toString(16).padStart(8,'0')+':'+s.length;
+}
+type ProgramLike={id:number;cacheKey?:unknown};
+/** All output is sanitized numbers/booleans/enum and a non-security fingerprint.
+ * Exact equality of keys with eleven light-count tokens replaced is computed
+ * locally against currently retained programs (not inferred from hash collisions).
+ * IDs are renderer-local, never cross-process identity. */
+export function r185DepthCacheKeyLightDetails(raw:unknown,programId:number,programs:readonly ProgramLike[],revision=REVISION){
+ const p=parse(raw,revision);if(!p)return null;
+ const {withoutLights, ...safe}=p;
+ const exactNonLightKeyDifferentLightCountMatches:number[]=[];
+ for(const other of programs.slice(0,256)){
+  if(other.id===programId||!Number.isSafeInteger(other.id))continue;
+  const b=parse(other.cacheKey,revision);
+  if(b&&b.withoutLights===withoutLights&&FIELDS.some(f=>b.lightCounts[f]!==p.lightCounts[f])){
+   exactNonLightKeyDifferentLightCountMatches.push(other.id);
+   if(exactNonLightKeyDifferentLightCountMatches.length>=16)break;
+  }
+ }
+ return {revision:'185',shaderID:'depth',...safe,nonLightFingerprint:fingerprint(withoutLights),exactNonLightKeyDifferentLightCountMatches};
+}

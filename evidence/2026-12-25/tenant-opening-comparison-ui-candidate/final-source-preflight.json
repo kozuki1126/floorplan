@@ -1,0 +1,118 @@
+{
+  "scope": "Read-only tenant opening comparison candidate. No geometry/ledger/sample changed. Actual synthetic plans, no formal approval or native GPU certification. Old upstream output HOLD preserved; independent P2c-ready outputs exact. Final build/full pending.",
+  "base": "f23941e",
+  "baseCount": 890,
+  "candidateCount": 894,
+  "unchanged": 887,
+  "added": 4,
+  "removed": [],
+  "diff": {
+    "src/App.tsx": {
+      "baseSha": "9fb96def119b5f74307a7a3be1dc498a333930cbcc5ac15f6db0540c570ccbb4",
+      "candidateSha": "fc3311c55c833e969ef0de5fd39e47b5c040d3cc33cd48e0f118c0655b134a10",
+      "candidateGit": "4a9a9186f8fdbb3ada5f1e1c21bb45b2c746b251"
+    },
+    "src/components/TenantFrontageOpeningComparison.test.tsx": {
+      "baseSha": null,
+      "candidateSha": "a69204234f7b72aba92536be10d8639f647844e3a7e9e0a107dda6f147b31799",
+      "candidateGit": "c46f41eddd56bcc7e73d0de780a185a8207d1080"
+    },
+    "src/components/TenantFrontageOpeningComparison.tsx": {
+      "baseSha": null,
+      "candidateSha": "f72f30f3565bb62f4e880cf59b875edfdfbf39d91397e5ee04bea1735f7d1562",
+      "candidateGit": "283966261da14b3d5aa1f3f21fe3f8d8188ccce2"
+    },
+    "src/components/TenantFrontageReference.test.tsx": {
+      "baseSha": "f987eae3e62d3f5318026996d0c182d45239867014437c458363df757c3c6e47",
+      "candidateSha": "e3ec9255284d54c0e7b46286d126ce25d8fdefdf4483306ca19b3c5ea8ef9daf",
+      "candidateGit": "26b44aa7feed2013587cda2c835d5ca6b934d535"
+    },
+    "src/components/TenantFrontageReference.tsx": {
+      "baseSha": "07b4a4c4393657f6ab23088c6751c364b4aa7771837eab32ef387d7695e8f241",
+      "candidateSha": "d7b4554e4cf0621aaf988a4ffb0c99ae3eab3227f4bf4f2df5d1981050b48e41",
+      "candidateGit": "d25471d242e16f20074d03439dab34b834bb4568"
+    },
+    "src/lib/tenantFrontageOpeningComparisonV1.test.ts": {
+      "baseSha": null,
+      "candidateSha": "3872e1aa21832be35e6203cb57a55fbdc62bc92ad7530016acaa75cb2f631a68",
+      "candidateGit": "ba901643a6c2a9763d64c7195a959cd472fb1ac1"
+    },
+    "src/lib/tenantFrontageOpeningComparisonV1.ts": {
+      "baseSha": null,
+      "candidateSha": "8d349946a470927c87764021e306b2d848acf1c1eb11ac58e9d6cb37466b5ba0",
+      "candidateGit": "60f9f846f3564ecff805ec92922985ea86359b93"
+    }
+  },
+  "distSHA": "6db5338faf9b570acb2388a1f7f955f988f6105a909885ae71fd45ac276fe6f9",
+  "testTarget": {
+    "files": 8,
+    "pass": 48,
+    "logSha": "155fc79381f2813ddf605c89c723064050d5177e527f12ebdddcec2a702ebf57",
+    "tscSha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "buildLogSha": "ad8cd48bfe8d64cd3ea366cb5df8e69fdb1bfc675b8617169476c2710f3b7ce9"
+  },
+  "actual": {
+    "actual-v2-1440-A0": {
+      "sha": "ec03e77c460bbeda9bb5e2f7aea687696f780c014961cfd5852103d015c286a1",
+      "git": "002bdb01509204c6aac506fe1b74f74c92e7d2c8",
+      "mode": "baseline",
+      "widths": [
+        1440
+      ],
+      "checks": 46,
+      "build": "a30728026fcc19c1d21cc01826d6bd7e02f3187936176b55c7801ce0bb764f1e",
+      "fixedDateUTC": "2026-12-25T13:35:00.000Z",
+      "cases": [
+        "inline",
+        "corner"
+      ]
+    },
+    "actual-v4-focus-1440-B": {
+      "sha": "b3a0e9b15cf949034d56dac5a6e52f1746051b63a051e7d2b4463f705e8c3023",
+      "git": "2e3a0a9e6e4e75f891e307e571521ede0e2a2dab",
+      "mode": "candidate",
+      "widths": [
+        1440
+      ],
+      "checks": 129,
+      "build": "6db5338faf9b570acb2388a1f7f955f988f6105a909885ae71fd45ac276fe6f9",
+      "fixedDateUTC": "2026-12-25T13:35:00.000Z",
+      "cases": [
+        "inline",
+        "corner"
+      ]
+    },
+    "actual-v4-focus-mobile-A0": {
+      "sha": "0a83b74e079804a36228c882690c7ddb3ed15b97e0e16f68f42c0f2136013093",
+      "git": "fe04ba4e9c10b8478e0037d5a8bb148111440567",
+      "mode": "baseline",
+      "widths": [
+        390,
+        320
+      ],
+      "checks": 96,
+      "build": "a30728026fcc19c1d21cc01826d6bd7e02f3187936176b55c7801ce0bb764f1e",
+      "fixedDateUTC": "2026-12-25T13:35:00.000Z",
+      "cases": [
+        "inline",
+        "corner"
+      ]
+    },
+    "actual-v4-focus-mobile-B": {
+      "sha": "97cf500624690cefe9a6363350f2083e8c14759dd8fb5ec0f4234a34ca55461d",
+      "git": "3d76cfefae5df16b192a6b790d5b4238807aa21f",
+      "mode": "candidate",
+      "widths": [
+        390,
+        320
+      ],
+      "checks": 262,
+      "build": "6db5338faf9b570acb2388a1f7f955f988f6105a909885ae71fd45ac276fe6f9",
+      "fixedDateUTC": "2026-12-25T13:35:00.000Z",
+      "cases": [
+        "inline",
+        "corner"
+      ]
+    }
+  }
+}
