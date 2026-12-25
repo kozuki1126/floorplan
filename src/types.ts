@@ -383,6 +383,8 @@ export type FixtureShapeKey =
   | 'pos-flat-12-fixed18'
   | 'pos-portrait-156-fixed20'
   | 'sink-single'
+  | 'sink-single-bg950-reference'
+  | 'sink-double-bg950-reference'
   | 'sink-drainboard-right-backguard'
   | 'sink-multi'
   | 'sink-triple-backguard-open'

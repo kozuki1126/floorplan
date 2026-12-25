@@ -2070,3 +2070,15 @@ it('keeps a shallow unobstructed overview entrance marker despite legacy zone-ed
  expect(tag).toContain('data-source-label="出入口 z4"');expect(tag).not.toContain('data-label-mode=');
  expect(m).toContain('>入口</text>');
 });
+
+it('BS096 exact plan marks one vs two distinct bowls and drain crosses; mismatch never generic bowl',()=>{
+ const a:Fixture={...createFixture('sink',2,3),id:'bs1',assetPresetId:'maruzen-bs1096-bg950',shapeKey:'sink-single-bg950-reference',manufacturer:'マルゼン',model:'BS1-096',width:.9,depth:.6,height:.95,rotation:0,phase:'new',placementMode:'floor'};
+ const b:Fixture={...a,id:'bs2',assetPresetId:'maruzen-bs2096-bg950',shapeKey:'sink-double-bg950-reference',model:'BS2-096',rotation:180};
+ for(const [f,n] of [[a,1],[b,2]] as const){
+  const markup=renderEditor(false,{fixtures:[f],initialScale:150});
+  expect(markup.match(/data-role="fixture-bs096-backguard-reference"/g)).toHaveLength(1);
+  expect(markup.match(/data-role="fixture-bs096-bowl-reference"/g)).toHaveLength(n);
+  expect(markup.match(/data-role="fixture-bs096-drain-center-reference"/g)).toHaveLength(n*2);
+  expect(renderEditor(false,{fixtures:[{...f,model:'WRONG'}],initialScale:150})).not.toContain('fixture-bs096-bowl-reference');
+ }
+});

@@ -2276,3 +2276,16 @@ it('keeps 0.1 mm authored zone precision in plan label and schedule without rewr
   expect(svg.match(/data-scale-denominator="[^"]+"/)?.[0]).toBe(baseline.match(/data-scale-denominator="[^"]+"/)?.[0]);
   expect(svg.match(/<line data-role="frontage-dimension-line"[^>]+>/)?.[0]).toBe(baseline.match(/<line data-role="frontage-dimension-line"[^>]+>/)?.[0]);
 });
+
+it('BS096 architectural plan renders matching exact one/two bowls and drain crosses; mismatch excludes dedicated marks',()=>{
+ const a:Fixture={...fixture,id:'bs1',kind:'sink',assetPresetId:'maruzen-bs1096-bg950',shapeKey:'sink-single-bg950-reference',manufacturer:'マルゼン',model:'BS1-096',width:.9,depth:.6,height:.95,rotation:0,phase:'new',placementMode:'floor'};
+ const b:Fixture={...a,id:'bs2',assetPresetId:'maruzen-bs2096-bg950',shapeKey:'sink-double-bg950-reference',model:'BS2-096',rotation:180};
+ for(const [f,n] of [[a,1],[b,2]] as const){
+  const doc=floorplan({fixtures:[f],zones:[]}),before=JSON.stringify(doc),svg=buildPlanSvg(doc);
+  expect(svg.match(/data-role="fixture-bs096-backguard-reference"/g)).toHaveLength(1);
+  expect(svg.match(/data-role="fixture-bs096-bowl-reference"/g)).toHaveLength(n);
+  expect(svg.match(/data-role="fixture-bs096-drain-center-reference"/g)).toHaveLength(n*2);
+  expect(JSON.stringify(doc)).toBe(before);
+  expect(buildPlanSvg(floorplan({fixtures:[{...f,model:'WRONG'}],zones:[]}))).not.toContain('fixture-bs096-bowl-reference');
+ }
+});

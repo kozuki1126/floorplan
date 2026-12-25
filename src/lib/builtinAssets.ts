@@ -36,6 +36,10 @@ import rt150NearUrl from '../assets/builtin/hoshizaki-rt150mncj-handle626-v0.1.1
 import rt150FarUrl from '../assets/builtin/hoshizaki-rt150mncj-handle626-v0.1.1-far.glb?inline';
 import checkoutFlatNearUrl from '../assets/builtin/storeexpress-61-838-6-1-black-flat-open-h910-reference-v0.1.2-near.glb?inline';
 import checkoutFlatFarUrl from '../assets/builtin/storeexpress-61-838-6-1-black-flat-open-h910-reference-v0.1.2-far.glb?inline';
+import bs1096NearUrl from '../assets/builtin/maruzen-bs1096-bg950-v0.1.0-near.glb?inline';
+import bs1096FarUrl from '../assets/builtin/maruzen-bs1096-bg950-v0.1.0-far.glb?inline';
+import bs2096NearUrl from '../assets/builtin/maruzen-bs2096-bg950-v0.1.0-near.glb?inline';
+import bs2096FarUrl from '../assets/builtin/maruzen-bs2096-bg950-v0.1.0-far.glb?inline';
 import checkoutSmalltopNearUrl from '../assets/builtin/storeexpress-61-830-18-1-white-smalltop-open-h1100-v0.1.0-near.glb?inline';
 import checkoutSmalltopFarUrl from '../assets/builtin/storeexpress-61-830-18-1-white-smalltop-open-h1100-v0.1.0-far.glb?inline';
 import mgf18kNearUrl from '../assets/builtin/maruzen-mgf18k-bg-chimney1015-v0.1.2-near.glb?inline';
@@ -267,6 +271,10 @@ const records=Object.freeze([
   record('hoshizaki-rt150mncj-handle626','far','RT-150MNCJ（組込・閉状態D626参考）',rt150FarUrl,'0.1.1'),
   record('storeexpress-61-838-6-1-black-flat-open-h910-reference','near','61-838-6-1（組込・H910図示参考／公称H900）',checkoutFlatNearUrl,'0.1.2'),
   record('storeexpress-61-838-6-1-black-flat-open-h910-reference','far','61-838-6-1（組込・H910図示参考／公称H900）',checkoutFlatFarUrl,'0.1.2'),
+  record('maruzen-bs1096-bg950','near','BS1-096（組込・BG込H950・一槽空参考）',bs1096NearUrl,'0.1.0'),
+  record('maruzen-bs1096-bg950','far','BS1-096（組込・BG込H950・一槽空参考）',bs1096FarUrl,'0.1.0'),
+  record('maruzen-bs2096-bg950','near','BS2-096（組込・BG込H950・二槽空参考）',bs2096NearUrl,'0.1.0'),
+  record('maruzen-bs2096-bg950','far','BS2-096（組込・BG込H950・二槽空参考）',bs2096FarUrl,'0.1.0'),
   record('storeexpress-61-830-18-1-white-smalltop-open-h1100','near','61-830-18-1（組込・白小天板付H1100静止参考）',checkoutSmalltopNearUrl,'0.1.0'),
   record('storeexpress-61-830-18-1-white-smalltop-open-h1100','far','61-830-18-1（組込・白開口・小天板軽量参考）',checkoutSmalltopFarUrl,'0.1.0'),
   record('maruzen-mgf18k-bg-chimney1015','near','MGF-18K（組込・BG煙突込H1015空槽参考）',mgf18kNearUrl,'0.1.2'),

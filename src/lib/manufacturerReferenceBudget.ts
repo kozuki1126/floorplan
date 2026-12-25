@@ -6,7 +6,8 @@ import {
  RT150_MNCJ_PRESET_ID,rt150MncjNominal,RTS90_PRESET_ID,rts90Nominal,
  HRF120_PRESET_ID,hrf120Nominal,MBKH4E_PRESET_ID,mbkh4eNominal,
  AS25C_PRESET_ID,as25cNominal,MGF18K_PRESET_ID,mgf18kNominal,
- CHECKOUT_SMALLTOP_PRESET_ID,checkoutSmalltopNominal
+ CHECKOUT_SMALLTOP_PRESET_ID,checkoutSmalltopNominal,
+ BS1096_BG_PRESET_ID,BS2096_BG_PRESET_ID,bs096BgNominal
 } from './fixturePlacement';
 
 /** Source-backed comparison only. Never a purchase price, user-entered estimate,
@@ -46,6 +47,8 @@ export const MANUFACTURER_REFERENCE_PRICES:readonly ManufacturerReferencePriceRe
  record({presetId:AS25C_PRESET_ID,manufacturer:'愛工舎',model:'AS25C',kind:'custom',registeredDimensionsMm:[566,847,1055],unitPriceExTaxYen:1020000,priceSourceKind:'official-catalog-standard',sourceUrl:'https://www.maruzen-kitchen.co.jp/catalog/pdf/46001.pdf#page=35',sourceObservation:'マルゼン公式関連機器カタログ2026年7月版・印刷p34（PDF第35ページ）の税抜標準価格を確認。愛工舎の現行見積ではない。',productScope:'愛工舎製AS25C標準機単体。閉ガード参考W566 D847 H1055。追加付属品・組合せは別。'}),
  record({presetId:MGF18K_PRESET_ID,manufacturer:'マルゼン',model:'MGF-18K',kind:'custom',registeredDimensionsMm:[430,600,1015],unitPriceExTaxYen:219000,priceSourceKind:'official-product-standard',sourceUrl:'https://www.maruzen-kitchen.co.jp/product/warmer-all/flyer/item-fryer_230/',sourceObservation:'公式製品の税抜標準価格・付属油切板1枚を確認。現行見積ではない。',productScope:'標準製品単体（付属品込）。公称H800＋BG150＋固定煙突参考65＝登録H1015。右油切板は標準付属だがモデル未装着。装着時外形・施工別確認。'}),
  record({presetId:CHECKOUT_SMALLTOP_PRESET_ID,manufacturer:'ストア・エキスプレス',model:'61-830-18-1',kind:'counter',registeredDimensionsMm:[1200,600,1100],unitPriceExTaxYen:93000,priceSourceKind:'official-sku-listing',sourceUrl:'https://www.store-express.com/shop/g/g61-830-18-1/',sourceObservation:'公式SKU (1) オープンタイプの税抜掲載価格を確認。税込102,300円とは別。現行見積ではない。',productScope:'本体1台・ホワイト小天板オープン。作業面H900／全高H1100、可動棚0枚。追加棚・前面台・大型送料・組立は別。'}),
+ record({presetId:BS1096_BG_PRESET_ID,manufacturer:'マルゼン',model:'BS1-096',kind:'sink',registeredDimensionsMm:[900,600,950],unitPriceExTaxYen:86000,priceSourceKind:'official-product-standard',sourceUrl:'https://www.maruzen-kitchen.co.jp/product/work-equipment/sink/item-snk_010/',sourceObservation:'公式製品の税抜標準価格を確認。バックガードなしNは同額でも別SKU。現行見積ではない。',productScope:'一槽・バックガード付標準SKU単体。公称天板H800＋BG150＝登録H950。給排水・固定・施工は別確認。'}),
+ record({presetId:BS2096_BG_PRESET_ID,manufacturer:'マルゼン',model:'BS2-096',kind:'sink',registeredDimensionsMm:[900,600,950],unitPriceExTaxYen:106000,priceSourceKind:'official-product-standard',sourceUrl:'https://www.maruzen-kitchen.co.jp/product/work-equipment/sink/item-snk_090/',sourceObservation:'公式製品の税抜標準価格を確認。バックガードなしNは同額でも別SKU。現行見積ではない。',productScope:'二槽・バックガード付標準SKU単体。公称天板H800＋BG150＝登録H950。給排水・固定・施工は別確認。'}),
 ]);
 const priceById=new Map(MANUFACTURER_REFERENCE_PRICES.map(r=>[r.presetId,r]));
 const strictNominalById:Readonly<Record<string,(f:Fixture)=>boolean>>=Object.freeze({
@@ -53,6 +56,7 @@ const strictNominalById:Readonly<Record<string,(f:Fixture)=>boolean>>=Object.fre
  [BW096_BG_PRESET_ID]:bwWidthVariantNominal,[BW156_BG_PRESET_ID]:bwWidthVariantNominal,
  [RT150_MNCJ_PRESET_ID]:rt150MncjNominal,[RTS90_PRESET_ID]:rts90Nominal,[HRF120_PRESET_ID]:hrf120Nominal,
  [MBKH4E_PRESET_ID]:mbkh4eNominal,[AS25C_PRESET_ID]:as25cNominal,[MGF18K_PRESET_ID]:mgf18kNominal,[CHECKOUT_SMALLTOP_PRESET_ID]:checkoutSmalltopNominal,
+ [BS1096_BG_PRESET_ID]:bs096BgNominal,[BS2096_BG_PRESET_ID]:bs096BgNominal,
 });
 export type ManufacturerReferencePriceStatus='reference-listed'|'price-unconfirmed'|'identity-dimensions-unconfirmed'|'unplaced-invalid'|'duplicate-instance-excluded'|'phase-excluded';
 export const MANUFACTURER_REFERENCE_STATUS_LABEL:Readonly<Record<ManufacturerReferencePriceStatus,string>>={

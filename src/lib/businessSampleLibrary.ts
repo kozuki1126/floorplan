@@ -4,6 +4,7 @@ import bakeryWorklineText from '../../assets/samples/bakery-workline-width-varia
 import bakeryMixerText from '../../assets/samples/bakery-mixer-line.json?raw';
 import ramenFryerText from '../../assets/samples/ramen-fryer-extension.json?raw';
 import apparelSmalltopText from '../../assets/samples/apparel-smalltop-checkout.json?raw';
+import ramenBs096Text from '../../assets/samples/ramen-bs096-width-trial.json?raw';
 import bakeryEquipmentText from '../../assets/samples/bakery-equipment-line.json?raw';
 import {buildBusinessSampleDocument, type BusinessSampleManifest} from './businessSampleDocument';
 const manifest=JSON.parse(sampleText) as {scenes:BusinessSampleManifest[]};
@@ -13,6 +14,7 @@ manifest.scenes.push(JSON.parse(bakeryEquipmentText) as BusinessSampleManifest);
 manifest.scenes.push(JSON.parse(bakeryMixerText) as BusinessSampleManifest);
 manifest.scenes.push(JSON.parse(ramenFryerText) as BusinessSampleManifest);
 manifest.scenes.push(JSON.parse(apparelSmalltopText) as BusinessSampleManifest);
+manifest.scenes.push(JSON.parse(ramenBs096Text) as BusinessSampleManifest);
 export const BUSINESS_SAMPLE_CHOICES=manifest.scenes.map(s=>({id:s.id,title:s.title,footprintMm:s.footprintMm,fixtureCount:s.fixtures.length,gapCount:s.gaps.length}));
 export function resolveBusinessSampleSelection(id:string){return BUSINESS_SAMPLE_CHOICES.find(s=>s.id===id)??null;}
 /** Uses the ordinary import confirmation; does not modify a current document. */

@@ -50,6 +50,22 @@ export const FIXTURE_ASSET_PRESETS: FixtureAssetPreset[] = [
     sourceNote: 'メーカー承認図03237の公称本体600×600×300mm、前面保護棒30mm・背ガード100mmを含む固定外形600×630×400mm、電源コード除外。鉄板有効540×460mm・厚20mm、脚ピッチ496×497mm。適合する固定支持面の上のみ。製品自体は支持先対象外。独自近似。加熱・電源・排油・耐荷重・消防・施工未認証。',
   },
   {
+    id: 'maruzen-bs1096-bg950', category: 'kitchen',
+    label: 'BS1-096 一槽シンク（空槽・バックガード込H950）',
+    manufacturer: 'マルゼン', model: 'BS1-096', kind: 'sink',
+    widthMm: 900, depthMm: 600, heightMm: 950, color: '#aeb5b7',
+    sourceUrl: 'https://www.maruzen-kitchen.co.jp/pdf/syouninzu/BS1-096.pdf',
+    sourceNote: 'メーカー承認図07186(2018.8) 公称900×600×800mm、固定BG150×60mm含む登録外形900×600×950mm。槽820×460×250mm、排水中心左450・後245mm、PP50A φ186×1、脚φ38・ピッチ834×485mm、下棚FL200。空槽、蛇口/接続ホースなし。排水内径・棚穴・脚部・槽下部曲面は独立近似。載置支持対象外。排水・衛生・耐荷重・施工未認証。',
+  },
+  {
+    id: 'maruzen-bs2096-bg950', category: 'kitchen',
+    label: 'BS2-096 二槽シンク（空槽・バックガード込H950）',
+    manufacturer: 'マルゼン', model: 'BS2-096', kind: 'sink',
+    widthMm: 900, depthMm: 600, heightMm: 950, color: '#aeb5b7',
+    sourceUrl: 'https://www.maruzen-kitchen.co.jp/pdf/syouninzu/BS2-096.pdf',
+    sourceNote: 'メーカー承認図07263(2018.8) 公称900×600×800mm、固定BG150×60mm含む登録外形900×600×950mm。槽395×460×250mm×2、中央30mm、排水中心左235/665・後245mm、PP50A φ186×2、脚φ38・ピッチ834×485mm、下棚FL200。空槽、蛇口/接続ホースなし。排水内径・棚穴・脚部・槽下部曲面は独立近似。載置支持対象外。排水・衛生・耐荷重・施工未認証。',
+  },
+  {
     id: 'maruzen-bs2-126n', category: 'kitchen',
     label: 'BS2-126N 二槽シンク（バックガードなし・空槽）',
     manufacturer: 'マルゼン', model: 'BS2-126N', kind: 'custom',
@@ -1660,6 +1676,8 @@ export interface AssetRenderProfile {
 
 const ASSET_RENDER_PROFILES: Record<string, AssetRenderProfile> = {
   'maruzen-meg066': { shapeKey: 'electric-griddle-countertop', placementMode: 'surface' },
+  'maruzen-bs1096-bg950': { shapeKey: 'sink-single-bg950-reference', placementMode: 'floor' },
+  'maruzen-bs2096-bg950': { shapeKey: 'sink-double-bg950-reference', placementMode: 'floor' },
   'maruzen-bs2-126n': { shapeKey: 'sink-double-no-backguard', placementMode: 'floor' },
   'first-comabo-cm691-yellow-open': { shapeKey: 'signage-digital-a-frame-open', placementMode: 'floor' },
   'storeexpress-61-139-7-1-shoe-mirror-stool': { shapeKey: 'shoe-mirror-stool-dual-ended', placementMode: 'floor' },

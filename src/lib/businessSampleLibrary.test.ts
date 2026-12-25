@@ -2,13 +2,14 @@ import {describe,it,expect,vi} from 'vitest';
 import {BUSINESS_SAMPLE_CHOICES,resolveBusinessSampleSelection,loadBusinessSample} from './businessSampleLibrary';
 import {parseDocument} from './storage';
 describe('built-in sample import via existing confirmation',()=>{
- it('original eleven preserved, twelfth apparel adds 17 rows and four gaps',()=>{
-  expect(BUSINESS_SAMPLE_CHOICES).toHaveLength(12);
+ it('original twelve preserved, thirteenth ramen BS096 adds 23 rows and five gaps',()=>{
+  expect(BUSINESS_SAMPLE_CHOICES).toHaveLength(13);
   expect(BUSINESS_SAMPLE_CHOICES.slice(0,10).map(s=>[s.id,s.fixtureCount,s.gapCount])).toEqual([['cafe-compact',26,6],['ramen-quick',21,5],['bakery',8,8],['convenience',30,5],['apparel',16,4],['mini-super',60,9],['cafe-espresso',28,4],['bakery-workline-width-variants',10,8],['bakery-equipment-line',13,8],['bakery-mixer-line',14,7]]);
   expect(BUSINESS_SAMPLE_CHOICES[10]).toMatchObject({id:'ramen-fryer-extension',fixtureCount:22,gapCount:5});
   expect(BUSINESS_SAMPLE_CHOICES[11]).toMatchObject({id:'apparel-smalltop-checkout',fixtureCount:17,gapCount:4});
-  expect(BUSINESS_SAMPLE_CHOICES.reduce((n,s)=>n+s.fixtureCount,0)).toBe(265);
-  expect(BUSINESS_SAMPLE_CHOICES.reduce((n,s)=>n+s.gapCount,0)).toBe(73);
+  expect(BUSINESS_SAMPLE_CHOICES[12]).toMatchObject({id:'ramen-bs096-width-trial',fixtureCount:23,gapCount:5});
+  expect(BUSINESS_SAMPLE_CHOICES.reduce((n,s)=>n+s.fixtureCount,0)).toBe(288);
+  expect(BUSINESS_SAMPLE_CHOICES.reduce((n,s)=>n+s.gapCount,0)).toBe(78);
   expect(resolveBusinessSampleSelection('unknown')).toBeNull();
  });
  it('bakery workline retains requirements and registers three independent occupied-envelope SKU models',async()=>{

@@ -6,6 +6,7 @@ import { fixturePlacementMode, coldWorktableDeckOverlay, isMgtxNominalReference 
 import { orderedPlanFixtures } from '../lib/fixturePlanPaintOrder';
 import { planFixtureOverlapCandidates, type FixtureOverlapRelation } from '../lib/fixtureOverlapSelection';
 import { lateralShowcasePlanMarks } from '../lib/lateralShowcasePlanSymbol';
+import { bs096DrawingReference, bs096PlanMarks } from '../lib/bs096DrawingReference';
 import { tre3sPlanMarks } from '../lib/tre3sPlanSymbol';
 import { bw126PlanMarks } from '../lib/bw126PlanSymbol';
 import { checkoutProoferDrawingReference,checkoutProoferPlanMarks } from '../lib/checkoutProoferDrawingReference';
@@ -2810,7 +2811,7 @@ export function Editor2D({
                   strokeWidth={1.4 / scale}
                   pointerEvents="none"
                 />
-                <FixturePlanSymbol fixture={fixture} fixtures={fixtures} refrigeration={strictRefrigerationDrawingReference(fixture,fixtureTypes,levelIds,assets)} bwWidth={bwWidthDrawingReference(fixture,fixtureTypes,levelIds,assets)} checkoutProofer={checkoutProoferDrawingReference(fixture,fixtureTypes,levelIds,assets)} scale={scale} bkwHostValid={levels.some(level=>level.id===fixture.levelId&&hasValidBkw62kWallReference(fixture,walls,level.height,ceilings,openings))} />
+                <FixturePlanSymbol fixture={fixture} fixtures={fixtures} refrigeration={strictRefrigerationDrawingReference(fixture,fixtureTypes,levelIds,assets)} bwWidth={bwWidthDrawingReference(fixture,fixtureTypes,levelIds,assets)} checkoutProofer={checkoutProoferDrawingReference(fixture,fixtureTypes,levelIds,assets)} bs096={bs096DrawingReference(fixture,fixtureTypes,levelIds,assets)} scale={scale} bkwHostValid={levels.some(level=>level.id===fixture.levelId&&hasValidBkw62kWallReference(fixture,walls,level.height,ceilings,openings))} />
               </g>
             );
           })}
@@ -4322,7 +4323,7 @@ export function Editor2D({
   );
 }
 
-function FixturePlanSymbol({ fixture, fixtures, scale, bkwHostValid,refrigeration,bwWidth,checkoutProofer }: { fixture: Fixture; fixtures: Fixture[]; scale: number; bkwHostValid:boolean; refrigeration:ReturnType<typeof strictRefrigerationDrawingReference>; bwWidth:ReturnType<typeof bwWidthDrawingReference>; checkoutProofer:ReturnType<typeof checkoutProoferDrawingReference> }) {
+function FixturePlanSymbol({ fixture, fixtures, scale, bkwHostValid,refrigeration,bwWidth,checkoutProofer,bs096 }: { fixture: Fixture; fixtures: Fixture[]; scale: number; bkwHostValid:boolean; refrigeration:ReturnType<typeof strictRefrigerationDrawingReference>; bwWidth:ReturnType<typeof bwWidthDrawingReference>; checkoutProofer:ReturnType<typeof checkoutProoferDrawingReference>; bs096:ReturnType<typeof bs096DrawingReference> }) {
   if (Math.min(fixture.width, fixture.depth) * scale < 12) return null;
   const { x, y, width, depth } = fixture;
   const cx = x + width / 2;
@@ -4332,6 +4333,16 @@ function FixturePlanSymbol({ fixture, fixtures, scale, bkwHostValid,refrigeratio
   const shared = { fill: 'none', stroke: '#26312d', strokeWidth } as const;
   const markerRadius = Math.max(1.5 / scale, Math.min(width, depth) * 0.08);
   const symbol = fixture.shapeKey ?? fixture.kind;
+  if(bs096){
+    if(!bs096.valid||!bs096.details||checkoutProofer||bwWidth||refrigeration)return null;
+    const {backguard,bowls,drains}=bs096PlanMarks(cx,cy,width,depth,bs096.details);
+    const dx=width*20/900,dy=depth*20/600;
+    return <g pointerEvents="none" aria-hidden="true" opacity={0.85} {...shared}>
+      <rect data-role="fixture-bs096-backguard-reference" data-reference-kind="independent-static-approximation" {...backguard}/>
+      {bowls.map((b,i)=><rect key={i} data-role="fixture-bs096-bowl-reference" data-reference-kind="independent-static-approximation" {...b}/>)}
+      {drains.map((d,i)=><g key={i}><line data-role="fixture-bs096-drain-center-reference" data-reference-kind="schematic-center-only" x1={d.x-dx} y1={d.y} x2={d.x+dx} y2={d.y}/><line data-role="fixture-bs096-drain-center-reference" data-reference-kind="schematic-center-only" x1={d.x} y1={d.y-dy} x2={d.x} y2={d.y+dy}/></g>)}
+    </g>;
+  }
   if(checkoutProofer){
     if(!checkoutProofer.valid||bwWidth||refrigeration)return null;
     const p=checkoutProoferPlanMarks(cx,cy,width,depth,checkoutProofer.details);

@@ -12,6 +12,7 @@ import ramen22Text from '../../assets/samples/ramen-fryer-extension.json?raw';
 import baselineScenesText from '../../assets/samples/business-samples-linked.json?raw';
 import espressoText from '../../assets/samples/cafe-espresso-extension.json?raw';
 import bakery10Text from '../../assets/samples/bakery-workline-width-variants.json?raw';
+import apparel17Text from '../../assets/samples/apparel-smalltop-checkout.json?raw';
 import {analyzeDesign,analyzeDesignScope} from './analysis';
 import {fixtureSpecificationAudit,fixtureSpecificationAuditCsvBlob,summarizeFixtureSpecificationBudget} from './fixtureSpecificationAudit';
 import {MetricsPanel} from '../components/MetricsPanel';
@@ -26,7 +27,7 @@ const LEVELS:Level[]=[{id:'level_ground',name:'1階',elevation:0,height:3.2,lock
 const unit=(id:string,i:number,overrides:Partial<Fixture>={}):Fixture=>({...createFixtureFromPreset(findAssetPreset(id)!,2+i*.25,2),id:'instance-'+i,phase:'new',...overrides});
 const unknown=(id='unpriced',overrides:Partial<Fixture>={}):Fixture=>({...createFixture('custom',2,2),id,phase:'new',...overrides});
 const registeredType=(id:string,unitCostYen:number):FixtureTypeDefinition=>({id,name:'入力単価の型',width:1,depth:1,height:1,unitCostYen,frontClearance:0,sideClearance:0,utilities:[]});
-const sourceTotal=4860930;
+const sourceTotal=5052930;
 function csvRows(s:string):string[][]{
  const rows:string[][]=[];let row:string[]=[],cell='',q=false;
  for(let i=0;i<s.length;i++){
@@ -41,10 +42,10 @@ function csvRows(s:string):string[][]{
 }
 
 describe('Manufacturer official tax-exclusive comparison budget, independent from authored estimate',()=>{
- it('all eleven exact records with verified identity, reference dimensions, source and price',()=>{
-  expect(catalog).toHaveLength(11);
-  expect(catalog.map(x=>x.unitPriceExTaxYen)).toEqual([25970,27960,53000,75000,880000,307000,1612000,548000,1020000,219000,93000]);
-  expect(new Set(catalog.map(x=>x.presetId)).size).toBe(11);
+ it('all thirteen exact records with verified identity, reference dimensions, source and price',()=>{
+  expect(catalog).toHaveLength(13);
+  expect(catalog.map(x=>x.unitPriceExTaxYen)).toEqual([25970,27960,53000,75000,880000,307000,1612000,548000,1020000,219000,93000,86000,106000]);
+  expect(new Set(catalog.map(x=>x.presetId)).size).toBe(13);
   expect(catalog.every(x=>x.taxScope==='ex-tax'&&x.checkedDateJst===MANUFACTURER_REFERENCE_DATE&&x.sourceUrl.startsWith('https://'))).toBe(true);
   const fixtures=catalog.map((r,i)=>unit(r.presetId,i));
   const before=JSON.stringify(fixtures);
@@ -56,8 +57,8 @@ describe('Manufacturer official tax-exclusive comparison budget, independent fro
    expect(r.productScope).toContain(r.presetId.includes('storeexpress')?'本体1台':r.presetId.includes('maruzen-bw')?'1台':'単体');
   }
   const summary=summarizeManufacturerReferenceBudget(fixtures,LEVELS.map(l=>l.id));
-  expect(summary).toMatchObject({newFixtureRecordCount:11,pricedFixtureCount:11,unconfirmedPriceCount:0,conditionExcludedCount:0,duplicateExcludedCount:0,phaseExcludedCount:0,subtotalExTaxYen:sourceTotal});
-  expect(summary.lines).toHaveLength(11);
+  expect(summary).toMatchObject({newFixtureRecordCount:13,pricedFixtureCount:13,unconfirmedPriceCount:0,conditionExcludedCount:0,duplicateExcludedCount:0,phaseExcludedCount:0,subtotalExTaxYen:sourceTotal});
+  expect(summary.lines).toHaveLength(13);
   expect(JSON.stringify(fixtures)).toBe(before);
   const hoshi=catalog.filter(x=>x.manufacturer==='ホシザキ');
   expect(hoshi.every(x=>x.sourceObservation.includes('検索索引')&&x.sourceObservation.includes('メンテナンス'))).toBe(true);
@@ -231,19 +232,20 @@ describe('Manufacturer official tax-exclusive comparison budget, independent fro
   expect(rows[2].slice(27,31)).toEqual(['individual','0','','unverified']);
   expect(JSON.stringify(docs)).toBe(prior);
  });
- it('all eleven prior built-in samples retain exact old estimates and prior reference subtotals; BL005 reservations never count',()=>{
+ it('all twelve prior built-in samples retain exact old estimates and prior reference subtotals; unplaced reservations never count',()=>{
   const base=JSON.parse(baselineScenesText) as {scenes:BusinessSampleManifest[]};
-  const scenes=[...base.scenes,...[espressoText,bakery10Text,bakery13Text,bakery14Text,ramen22Text].map(t=>JSON.parse(t) as BusinessSampleManifest)];
-  // Independent pre-BL005 totals derived from the existing manifests + preset kind/category rates.
+  const scenes=[...base.scenes,...[espressoText,bakery10Text,bakery13Text,bakery14Text,ramen22Text,apparel17Text].map(t=>JSON.parse(t) as BusinessSampleManifest)];
+  // Independent pre-BS096 totals derived from the existing manifests + preset kind/category rates.
   const want:Record<string,readonly [number,number,number,number|null]>={
    'cafe-compact':[26,1342000,0,null],'ramen-quick':[21,1116000,0,null],
    bakery:[8,1200000,0,null],convenience:[30,2420000,0,null],apparel:[16,830000,0,null],
    'mini-super':[60,5510000,0,null],'cafe-espresso':[28,1442000,0,null],
    'bakery-workline-width-variants':[10,1670000,3,1008000],
    'bakery-equipment-line':[13,1960000,4,1556000],'bakery-mixer-line':[14,2010000,5,2576000],
-   'ramen-fryer-extension':[22,1166000,1,219000]
+   'ramen-fryer-extension':[22,1166000,1,219000],
+   'apparel-smalltop-checkout':[17,950000,1,93000]
   };
-  expect(scenes).toHaveLength(11);
+  expect(scenes).toHaveLength(12);
   for(const sample of scenes){
    const {document:doc,diagnostics}=buildBusinessSampleDocument(sample);
    expect(diagnostics.issues,sample.id).toEqual([]);
@@ -252,9 +254,37 @@ describe('Manufacturer official tax-exclusive comparison budget, independent fro
    expect(doc.fixtures,sample.id).toHaveLength(n);
    expect(analysis.totalCostYen,sample.id).toBe(old);
    expect(analysis.manufacturerReferenceBudget,sample.id).toMatchObject({newFixtureRecordCount:n,pricedFixtureCount:priced,unconfirmedPriceCount:n-priced,subtotalExTaxYen:subtotal});
-   expect(analysis.manufacturerReferenceBudget.lines.some(l=>l.reference.model==='61-830-18-1'),sample.id).toBe(false);
+   expect(analysis.manufacturerReferenceBudget.lines.some(l=>l.reference.model==='61-830-18-1'),sample.id).toBe(sample.id==='apparel-smalltop-checkout');
+   expect(analysis.manufacturerReferenceBudget.lines.some(l=>['BS1-096','BS2-096'].includes(l.reference.model)),sample.id).toBe(false);
    expect(JSON.stringify(doc),sample.id).toBe(before);
   }
+ });
+ it('BS096 same W/D/H but single vs double exact model/shape, N and legacy different; old sink estimates unchanged',async()=>{
+  const a=unit('maruzen-bs1096-bg950',1),b=unit('maruzen-bs2096-bg950',2);
+  const old=unit('maruzen-bs2-126n',3),oldOne=unit('maruzen-bsm1-126r-bg950',4);
+  const ar=manufacturerReferencePriceAudit(a),br=manufacturerReferencePriceAudit(b);
+  expect(ar).toMatchObject({status:'reference-listed',reference:{manufacturer:'マルゼン',model:'BS1-096',kind:'sink',registeredDimensionsMm:[900,600,950],unitPriceExTaxYen:86000,taxScope:'ex-tax',sourceUrl:'https://www.maruzen-kitchen.co.jp/product/work-equipment/sink/item-snk_010/'}});
+  expect(br).toMatchObject({status:'reference-listed',reference:{manufacturer:'マルゼン',model:'BS2-096',kind:'sink',registeredDimensionsMm:[900,600,950],unitPriceExTaxYen:106000,taxScope:'ex-tax',sourceUrl:'https://www.maruzen-kitchen.co.jp/product/work-equipment/sink/item-snk_090/'}});
+  expect(a.shapeKey).not.toBe(b.shapeKey);
+  expect(ar.reference?.productScope).toContain('一槽・バックガード付');
+  expect(br.reference?.productScope).toContain('二槽・バックガード付');
+  for(const [f,other] of [[a,b],[b,a]] as const){
+   for(const patch of [{assetPresetId:other.assetPresetId},{shapeKey:other.shapeKey},{model:other.model},{model:f.model+'N'},{height:.8},{width:1.2},{adjustment:{kind:'custom-dimension' as const,referencePresetId:f.assetPresetId,reason:'別寸法'}},{supportFixtureId:'unapproved'}])
+    expect(manufacturerReferencePriceAudit({...f,...patch}).status).toBe('identity-dimensions-unconfirmed');
+  }
+  for(const f of [old,oldOne])expect(manufacturerReferencePriceAudit(f).status).toBe('price-unconfirmed');
+  const docs=makeDocument(createDefaultProject('restaurant'),[],[a,b,old,oldOne],[]);
+  const prior=JSON.stringify(docs);
+  const result=analyzeDesign({project:docs.project,zones:docs.zones,fixtures:docs.fixtures,fixtureTypes:docs.fixtureTypes,levels:docs.levels});
+  expect(result.totalCostYen).toBe(290000); // Legacy BS2-126N is custom, not sink: 50,000 yen estimate.
+  expect(result.manufacturerReferenceBudget).toMatchObject({newFixtureRecordCount:4,pricedFixtureCount:2,unconfirmedPriceCount:2,subtotalExTaxYen:192000});
+  const [header,...rows]=csvRows(await fixtureSpecificationAuditCsvBlob(docs).text());
+  expect(header).toHaveLength(38);expect(rows).toHaveLength(4);
+  expect(rows.map(r=>r.slice(27,31))).toEqual(['80000','80000','50000','80000'].map(v=>['category-estimate','',v,'unverified']));
+  expect(rows[0].slice(31,34)).toEqual(['reference-listed','86000','https://www.maruzen-kitchen.co.jp/product/work-equipment/sink/item-snk_010/']);
+  expect(rows[1].slice(31,34)).toEqual(['reference-listed','106000','https://www.maruzen-kitchen.co.jp/product/work-equipment/sink/item-snk_090/']);
+  expect(rows.slice(2).map(r=>r.slice(31))).toEqual(Array.from({length:2},()=>['price-unconfirmed','','','','','','']));
+  expect(JSON.stringify(docs)).toBe(prior);
  });
  it('visible separate reference subtotal, price source and unknown state in Metrics/Inspector',()=>{
   const a=unit(catalog[0].presetId,1,{unitCostYen:0}),b=unit(catalog[7].presetId,2),u=unit('storeexpress-61-838-6-1-black-flat-open-h910-reference',3);
