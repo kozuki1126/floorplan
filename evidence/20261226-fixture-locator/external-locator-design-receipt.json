@@ -1,0 +1,56 @@
+{
+  "scope": "Fixture locator internal HOLD preserved; external same-document reference leader is independent candidate and not adopted.",
+  "actualInternalHold": {
+    "receiptSha256": "1107d722324fae4406c539ebf466d0881fe5a8f7393d475ea1a1e95245f477cd",
+    "widths": [
+      1440,
+      320
+    ],
+    "both": "download timeout because app returned explicit safety HOLD; screenshot confirms desktop",
+    "sourceObstruction": {
+      "target62": [
+        290.33333333333337,
+        673.1666666666666,
+        60.83333333333333,
+        20
+      ],
+      "selectedWhiteLine62": [
+        307.3666666666667,
+        675.1666666666667,
+        334.1333333333333,
+        675.1666666666667
+      ],
+      "selectedWhiteLine63": [
+        379.8666666666667,
+        675.1666666666667,
+        406.6333333333333,
+        675.1666666666667
+      ],
+      "oldTag": [
+        306.75,
+        675.6666666666666,
+        28,
+        15
+      ],
+      "gapUnits": 3,
+      "exactCollision": "old inner tag overlaps 3-unit expanded white directional stroke; impossible to shift old 28×15 tag within bounds with original margins",
+      "decision": "freeze original HOLD; don't remove existing mark or reduce clearance"
+    }
+  },
+  "diagnostic": {
+    "patchGit": "2b61c10c7b2e49d7624e3a571aefdc018e1d51d7",
+    "runnerGit": "2981377ee0caf63de81817916f1060e3c3dfd8a3",
+    "status": "static unexecuted, optional; no adoption"
+  },
+  "external": {
+    "patchGit": "f43e8e039eed1c3cb85b43bf3c5a3a6d36d8d6d8",
+    "patchSha256": "31101b1d56fef6b71c4d9c4f3e736025afd3350cef15eb47d32720ea04e3bbf3",
+    "stageGit": "20d7bb43a7587a303cb2e483bcc55753beb40ad1",
+    "runnerGit": "e1e06f2d4ed7a7e0954f3d2db1e6346110bed768",
+    "applyCheck": "3 paths exit0 read-only checkout baseline",
+    "contract": "external-leader-v1; original geometry/semantic lines/labels remain unchanged; empty background and exact nonstructural grid only excluded from obstacles; zone boundaries are explicit obstacles; all others padded bounds; no safe candidate HOLD",
+    "actual": "not executed",
+    "negative": "QA-only 63 existing fixtures preserved + 3 additional occupied blockers, original second RCS blocks right; all four paths reject and no download or write"
+  },
+  "futureOnly": "If outside leader has no safe solution, separate '什器照合・拡大（参考）' output from same exact source around selected object including neighbor context; explicit reference scale, floor, fixed ID, whole-building ordinal, text >=3mm, preserve normal A3/A4 bytes; no silent fallback, not part of current candidate."
+}

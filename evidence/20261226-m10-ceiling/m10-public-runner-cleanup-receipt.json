@@ -1,0 +1,27 @@
+{
+  "scope": "runner-only cleanup variable collision fix and explicit actual close verification; no source/actual gate/comparison or previous receipt changes",
+  "originalAEmptyReceipt": {
+    "sha256": "e463291e10c5e24a6b783a6d5423335f2705012d026f77697189b3b9dd4f33e3",
+    "status": "PASS_M10_ACTUAL_APP_CEILING_AND_ROLLBACK",
+    "checks": 59,
+    "pageErrors": 0,
+    "actualChecksPass": true,
+    "oldCleanupExit": "HOLD runner AttributeError, no cleanup receipt"
+  },
+  "originalLogSha256": "d40c1817467159ec9bbd5d100cfa98630d75893c6d49ae755238f858d0d05866",
+  "oldRunner": {
+    "sha256": "80a8200f0f818cf7cf9e99aa5e351555ff751cd1f05fd8c2b64ad049b1dc35b2",
+    "gitBlob": "4d9573a8bb50607d3edf83222b6ab3e7deb037d3"
+  },
+  "newRunner": {
+    "sha256": "d2b7ff2c6b649e93107b389e1308b0671305326f7e0cf6b22444dd0625c4a9f6",
+    "gitBlob": "ba354b83b990e900547e02001967059b389b6f2e",
+    "path": "run_m10_public_actual_v2_cleanup.py"
+  },
+  "cleanupNew": [
+    "contextPagesClosed",
+    "browserDisconnected",
+    "serverStopped"
+  ],
+  "staticCheck": "Python AST PASS only"
+}
