@@ -30,3 +30,22 @@ describe('separate tenant lease cooperation reference SVG action',()=>{
   const f=createFixtureFromPreset(findAssetPreset('hoshizaki-hr120bt-handle683')!,0,0,level.id);const s={...scene,fixtures:Array.from({length:4097},()=>f)};const save=vi.fn<(blob:Blob,name:string)=>void>(),r=downloadTenantLeaseReferenceSvg(s,save);expect(r).toMatchObject({ok:true,auditState:'hold'});const html=ui(s);expect(html).toContain('data-audit-state="hold"');expect(html).toContain('什器参考レビュー計算保留（未検査）');expect(html).toContain('図上干渉なしとはみなしません');expect(await save.mock.calls[0]![0].text()).toContain('什器参考レビュー計算保留');
  });
 });
+
+describe('action-first reference SVG card hierarchy',()=>{
+ it('keeps scope and omitted utility warnings before the save action, with diagram area and reference-only explanation retained below',()=>{
+  const html=ui(scene),cta=html.indexOf('協議図 A3参考SVGを保存');
+  expect(cta).toBeGreaterThan(0);
+  for(const word of ['参考・施工申請不可','貸主承認・法令・契約面積・有効通路幅は未確認','通常平面図・正面展開・数量/費用書類とは別','実際のサイズで印刷','設備引込位置未確認 1件：図示せず一覧に記載。']){expect(html.indexOf(word)).toBeGreaterThan(0);expect(html.indexOf(word)).toBeLessThan(cta);}
+  for(const word of ['図上の区画 96','共用 32','契約・内法・売場面積とは別です。','什器は図示せず参考レビュー件数のみ記載します。'])expect(html.indexOf(word)).toBeGreaterThan(cta);
+ });
+ it('keeps audit HOLD and output HOLD reason before the actions, without changing admission',()=>{
+  const f=createFixtureFromPreset(findAssetPreset('hoshizaki-hr120bt-handle683')!,0,0,level.id);
+  const audit=ui({...scene,fixtures:Array.from({length:4097},()=>f)});
+  expect(audit.indexOf('什器参考レビュー計算保留（未検査）')).toBeGreaterThan(0);
+  expect(audit.indexOf('図上干渉なしとはみなしません')).toBeLessThan(audit.indexOf('協議図 A3参考SVGを保存'));
+  expect(audit).toContain('data-output-state="ready"');
+  const hold=ui({...scene,activeLevelId:'other'});
+  expect(hold).toContain('data-output-state="hold"');expect(hold).toContain('disabled=""');
+  expect(hold.indexOf('出力なし')).toBeGreaterThan(0);expect(hold.indexOf('出力なし')).toBeLessThan(hold.indexOf('協議図 A3参考SVGを保存'));
+ });
+});

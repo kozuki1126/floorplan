@@ -1,0 +1,279 @@
+{
+  "scope": "Compact dedicated reference UI; actual A0/B/A1 three width control. No geometry/schema/normal export/asset/ledger changes. Not JIS, physical device, lease/installation approval. Full quiet PASS.",
+  "base": "df6eea9d",
+  "baseCount": 899,
+  "candidateCount": 899,
+  "unchanged": 895,
+  "modified": 4,
+  "added": 0,
+  "removed": 0,
+  "diff": {
+    "src/components/TenantContextReference.test.tsx": {
+      "baseSHA": "1e62883be5a88252881f84eb494e4bc0755a207223b74ebeeb1849da9dadfcd8",
+      "candidateSHA": "d7f1b4c6c60fcfcffdf203a8900bbae6d9c9bf9e91bb4b33c662f6a4da753fca",
+      "candidateGit": "8ccbd1bd51d029cef54b54563defaf2b397f254b"
+    },
+    "src/components/TenantLeaseReferenceDownload.test.tsx": {
+      "baseSHA": "01b6b2cd991cab0a2579f02dae3b76af14a18591d06395dc372139a369530854",
+      "candidateSHA": "5229249b5fcf4878c7cf092b98972831ed318864082b7b19177acd7f1c90f2dd",
+      "candidateGit": "409a34ccaf9b3ab17fc781f7414e15357454c6db"
+    },
+    "src/components/TenantLeaseReferenceDownload.tsx": {
+      "baseSHA": "61d40ef4067c335692308e420604daa72e83db693f247edd17253e4be8b359b6",
+      "candidateSHA": "5ebc3664099af1f81c85ae632c109320fd2b586e321fbc3b11c18b52daab9892",
+      "candidateGit": "5784ed10662de8f50385df98526af0340b055584"
+    },
+    "src/components/TenantContextReference.tsx": {
+      "baseSHA": "8035174ef87b40d5dfcd4b9a35073253c071e99b3e265bc74c0876a4bebb6327",
+      "candidateSHA": "97a4af18724d354a5af8111b210612bac05ed0fb4dd7c76abef5abf4dbc1f6c3",
+      "candidateGit": "967e71fb44f0c22f91ade9f4c4659b6dc7a5bd9d"
+    }
+  },
+  "backlogSameGit": "a0d43952932f2282bdd708d40908f1fdbaa23193",
+  "candidateSHA": "38a166ee0d0de6e2582cdfc5d99fb3d38d0251af9269a80b387796a1d56fd272",
+  "target": {
+    "files": 5,
+    "tests": 73,
+    "tscExit": 0,
+    "logSha": "9e101a3cb685082054b766462dc4382da9b3016954188c7577c5fe04c78b61b9"
+  },
+  "actual": {
+    "actual-A0": {
+      "pass": true,
+      "checks": 206,
+      "sha": "bce67c9786a747c0706f99e1a062b0dc3de8b54cda1d217d2eb876454d4a964c",
+      "git": "23b2e9fd1f7e76a11d401d4380001badef60a3d2",
+      "build": "d29f5c4f76fe844679409d7417d21be1396ee898f84664c861a36c280a12e23a"
+    },
+    "actual-A1": {
+      "pass": true,
+      "checks": 266,
+      "sha": "637980979e3eb66de786e422918cea4009a125d8a8fd1cbdc2a95fb836258f25",
+      "git": "bd12699b50a282968c3dc8e57c947bd02169f2b6",
+      "build": "d29f5c4f76fe844679409d7417d21be1396ee898f84664c861a36c280a12e23a"
+    },
+    "actual-B": {
+      "pass": true,
+      "checks": 329,
+      "sha": "9000991f12eb66024b4dddee61c7c09beefcbca261c56ca5719d93387978f9fd",
+      "git": "fbe16293653dc9a5e865f7feeda555ce6c0ac89e",
+      "build": "38a166ee0d0de6e2582cdfc5d99fb3d38d0251af9269a80b387796a1d56fd272"
+    }
+  },
+  "actualComparator": {
+    "git": "45c20fad95d96d8c211a1490b3cc18635a97320e",
+    "sha256": "597863b71a989daf798d8fe43b6a729f102cc721f575a707aa4702dce0b31a67",
+    "receipt": {
+      "scope": "one prospective compact layout triad; measured natural DOM and raw outputs, screenshots retained, no image-mask oracle",
+      "outcome": "PASS_COMPACT_TRIAD_ONLY",
+      "errors": [],
+      "runs": {
+        "inline/1440": {
+          "beforeAfterVisibleChars": [
+            530,
+            371
+          ],
+          "reduction": 0.30000000000000004,
+          "beforeAfterCTArelY": [
+            704.390625,
+            291.390625
+          ],
+          "beforeAfterCTAy": [
+            902.390625,
+            489.390625
+          ],
+          "CTAAdvance": 413.0,
+          "boundaryAdvance": 182.0,
+          "beforeAfterScrollTop": [
+            0,
+            0
+          ],
+          "candidateCTAvisible": true,
+          "exactRawOutputs": true
+        },
+        "inline/390": {
+          "beforeAfterVisibleChars": [
+            530,
+            371
+          ],
+          "reduction": 0.30000000000000004,
+          "beforeAfterCTArelY": [
+            704.390625,
+            291.390625
+          ],
+          "beforeAfterCTAy": [
+            1017.390625,
+            604.390625
+          ],
+          "CTAAdvance": 413.0,
+          "boundaryAdvance": 182.0,
+          "beforeAfterScrollTop": [
+            0,
+            0
+          ],
+          "candidateCTAvisible": true,
+          "exactRawOutputs": true
+        },
+        "inline/320": {
+          "beforeAfterVisibleChars": [
+            530,
+            371
+          ],
+          "reduction": 0.30000000000000004,
+          "beforeAfterCTArelY": [
+            757.1875,
+            308.1875
+          ],
+          "beforeAfterCTAy": [
+            1070.1875,
+            621.1875
+          ],
+          "CTAAdvance": 449.0,
+          "boundaryAdvance": 200.0,
+          "beforeAfterScrollTop": [
+            0,
+            0
+          ],
+          "candidateCTAvisible": true,
+          "exactRawOutputs": true
+        },
+        "corner/1440": {
+          "beforeAfterVisibleChars": [
+            530,
+            371
+          ],
+          "reduction": 0.30000000000000004,
+          "beforeAfterCTArelY": [
+            704.390625,
+            291.390625
+          ],
+          "beforeAfterCTAy": [
+            902.390625,
+            489.390625
+          ],
+          "CTAAdvance": 413.0,
+          "boundaryAdvance": 182.0,
+          "beforeAfterScrollTop": [
+            0,
+            0
+          ],
+          "candidateCTAvisible": true,
+          "exactRawOutputs": true
+        },
+        "corner/390": {
+          "beforeAfterVisibleChars": [
+            530,
+            371
+          ],
+          "reduction": 0.30000000000000004,
+          "beforeAfterCTArelY": [
+            704.390625,
+            291.390625
+          ],
+          "beforeAfterCTAy": [
+            1017.390625,
+            604.390625
+          ],
+          "CTAAdvance": 413.0,
+          "boundaryAdvance": 182.0,
+          "beforeAfterScrollTop": [
+            0,
+            0
+          ],
+          "candidateCTAvisible": true,
+          "exactRawOutputs": true
+        },
+        "corner/320": {
+          "beforeAfterVisibleChars": [
+            530,
+            371
+          ],
+          "reduction": 0.30000000000000004,
+          "beforeAfterCTArelY": [
+            757.1875,
+            308.1875
+          ],
+          "beforeAfterCTAy": [
+            1070.1875,
+            621.1875
+          ],
+          "CTAAdvance": 449.0,
+          "boundaryAdvance": 200.0,
+          "beforeAfterScrollTop": [
+            0,
+            0
+          ],
+          "candidateCTAvisible": true,
+          "exactRawOutputs": true
+        },
+        "standalone/1440": {
+          "negativeExactOutputs": true
+        },
+        "scale-hold/1440": {
+          "negativeExactOutputs": true
+        }
+      },
+      "auditHoldActual": "not attempted: canonical inputs inline/corner reference-only; explicit audit-HOLD remains independently targeted; no fake audit-HOLD claim"
+    }
+  },
+  "final": {
+    "filesPassed": 293,
+    "testsPassed": 3294,
+    "durationSeconds": 266.61,
+    "docsIndexes": 159,
+    "docsBroken": 0,
+    "exitCode": 0,
+    "distSHA": "38a166ee0d0de6e2582cdfc5d99fb3d38d0251af9269a80b387796a1d56fd272",
+    "postRunSourceExactAgainstRoot": true,
+    "files": {
+      "final-build.log": {
+        "sha256": "c5f2bb71f6ba93e57212bed1c2d99c2cbaf72d25f87f2360fa7fe35819b54995",
+        "gitBlob": "77ca5d4c88fb9dfe350b22039ec657ce5bb77cdf"
+      },
+      "final-build-sha.txt": {
+        "sha256": "ddb3683ee44e03fe4fcf42538d0cb401c0f3311adef5d4f6f5345034a103688e",
+        "gitBlob": "1c113cf8d72b3617a829f02d97e870f03d7f4ff2"
+      },
+      "final-full.log": {
+        "sha256": "275ef28f7b850c5344076af99db1df5cd82ba24039cb1a34ea1c57d17e7ad5cb",
+        "gitBlob": "eeb08c703521e9282c144ea372fc997b19151267"
+      },
+      "final-exit.txt": {
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "gitBlob": "573541ac9702dd3969c9bc859d2b91ec1f7e6e56"
+      }
+    }
+  },
+  "actualArchives": {
+    "lease-ui-compact-A0-actual.zip": {
+      "git": "b0be4b418ac58e31af5d165daedf87f9621cecd8",
+      "sha256": "c192439ec6b4d6ccc6c61d9befe0222b3ae44a101d22fad160147cd0de0cfad2",
+      "bytes": 5144610
+    },
+    "lease-ui-compact-A1-actual.zip": {
+      "git": "5d27c9f495d7b63a6997b9827b47781eaa364c0f",
+      "sha256": "b7220f7574ffe2a63590698d556abd58952e9b061e61d9fde2a3627812c66fc2",
+      "bytes": 5144688
+    },
+    "lease-ui-compact-B-actual.zip": {
+      "git": "47e1c6bfc9a3d1567c41b1ca24838bc1d1485c7f",
+      "sha256": "8af758455b83f763b1ccb9254e98d071d98a3a649a73a4f73db39bee664ae9f6",
+      "bytes": 6980160
+    },
+    "lease-ui-compact-B-desktop-actual.zip": {
+      "git": "340e1917fefb29faed768dd74fe3fa8f8d6190f1",
+      "sha256": "d564ad4df1cf0fa57866e41ea8669fbedc3a06386a5907437914fd2a343b499e",
+      "bytes": 4542689
+    },
+    "lease-ui-compact-B-mobile-actual.zip": {
+      "git": "69f19c82f8cd33935f07c514648ff8d6d0d12a3f",
+      "sha256": "52ac6ff5cc4bbbbe9f910ce1647a192afbf44d730f31c369606fbac8513adbf8",
+      "bytes": 2446513
+    },
+    "lease-ui-compact-triad-comparator.zip": {
+      "git": "dd97fba7eaea6ca5281db6e513db3c5fa1eb89f4",
+      "sha256": "8f49ac336c4713ffd97048954bf667bfc7ae73f0a4a814b5567b1db6d9a15e0b",
+      "bytes": 9812
+    }
+  }
+}

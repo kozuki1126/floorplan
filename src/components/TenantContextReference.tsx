@@ -1,3 +1,4 @@
+import {useRef} from 'react';
 import type {Level, Point, TenantBoundaryRoleV1, TenantContextV1, TenantEvidenceV1, TenantReferenceOwnerV1, UtilityKind} from '../types';
 import type {TenantConstraintAuditScene} from '../lib/tenantConstraintAuditV1';
 import {TenantLeaseReferenceDownload} from './TenantLeaseReferenceDownload';
@@ -51,23 +52,29 @@ export function TenantContextOverlay({display,activeLevelId,scale}:{display:Tena
 }
 
 export function TenantContextPanel({context,levels,activeLevelId,visible,selectedEdgeId,onToggle,onSelectEdge,referenceScene}:{context:TenantContextV1;levels:readonly Level[];activeLevelId:string;visible:boolean;selectedEdgeId:string|null;onToggle:()=>void;onSelectEdge:(id:string)=>void;referenceScene?:Pick<TenantConstraintAuditScene,'fixtures'|'walls'|'ceilings'|'openings'>}){
+ const toggleRef=useRef<HTMLButtonElement>(null);
  const active=context.levelId===activeLevelId,level=levels.find(l=>l.id===context.levelId);
  const selected=context.edges.find(e=>e.id===selectedEdgeId);
  const endpoints=selected?edgeEndpoints(context,selected.startVertexId,selected.endVertexId):null;
  return <section className="tenant-context-panel" data-role="tenant-context-panel" data-tenant-mode={context.mode} aria-label="施設内テナント参照"
-   onKeyDown={event=>{if(event.key==='Escape'&&visible){event.preventDefault();onToggle();}event.stopPropagation();}}>
-  <button type="button" aria-label="施設内テナント参照を表示" aria-pressed={visible} className="tenant-context-toggle" onClick={onToggle}>施設内テナント参照 ／ {visible?'表示中':'OFF'}</button>
+   onKeyDown={event=>{if(event.key==='Escape'&&visible){event.preventDefault();toggleRef.current?.focus({preventScroll:true});onToggle();}event.stopPropagation();}}>
+  <button ref={toggleRef} type="button" aria-label="施設内テナント参照を表示" aria-pressed={visible} className="tenant-context-toggle" onClick={onToggle}>施設内テナント参照 ／ {visible?'表示中':'OFF'}</button>
   {visible&&<>
    <p role="status" className="tenant-context-status">施設内テナントモード（参考・未認証）{!active?' ／ 別階のため図示なし':''}</p>
-   <dl className="tenant-context-summary">
-    <dt>施設 / 区画</dt><dd>{context.facilityName} ／ {context.unitName}</dd>
-    <dt>参照ID</dt><dd>{context.id}</dd>
-    <dt>元の階 / FL</dt><dd>{level?level.name+' ／ '+level.id:context.levelId+'（階未確認）'}<br/>{level?`階基準高 ${mm(level.elevation)} mm、各FL値はこの階基準`:'基準高未確認'}</dd>
-    <dt>座標 / 正面指定</dt><dd>図面XY（mをmm表示）、原点は図面(0,0)・実測原点未確認。元座標を変更しません。<br/>{context.primaryFrontEdgeId?'指定正面辺ID：'+context.primaryFrontEdgeId:'正面辺未特定'}</dd>
-    <dt>出典</dt><dd>{evidenceLabel(context.evidence)}</dd>
-   </dl>
-   <p>破線＝契約・施設参照、実設計の壁・柱・什器ではありません。図面全体表示のfit対象外です。配置・施工・施設規約・法令の適合判定ではありません。</p>
+   <p data-role="tenant-context-identity"><strong>{context.facilityName} ／ {context.unitName}</strong><br/>
+    {level?level.name:'階未確認'} ／ {context.evidence.state==='unknown'?'出典・確認状況未確認':'参考資料（出典再検証なし）'}{!level?' ／ 基準高未確認':''}{!context.primaryFrontEdgeId?' ／ 正面辺未特定':''}
+   </p>
    {referenceScene&&<TenantLeaseReferenceDownload scene={{...referenceScene,context,levels,activeLevelId}}/>}
+   <p>破線＝契約・施設参照、実設計の壁・柱・什器ではありません。図面全体表示のfit対象外です。配置・施工・施設規約・法令の適合判定ではありません。実測原点未確認。</p>
+   <details key={context.id+'-reference-metadata'} className="tenant-context-detail" data-role="tenant-context-metadata-disclosure">
+    <summary style={{minHeight:44}}>参照ID・座標・FL・資料の詳細</summary>
+    <dl className="tenant-context-summary">
+     <dt>参照ID</dt><dd>{context.id}</dd>
+     <dt>元の階 / FL</dt><dd>{level?level.name+' ／ '+level.id:context.levelId+'（階未確認）'}<br/>{level?`階基準高 ${mm(level.elevation)} mm、各FL値はこの階基準`:'基準高未確認'}</dd>
+     <dt>座標 / 正面指定</dt><dd>図面XY（mをmm表示）、原点は図面(0,0)・実測原点未確認。元座標を変更しません。<br/>{context.primaryFrontEdgeId?'指定正面辺ID：'+context.primaryFrontEdgeId:'正面辺未特定'}</dd>
+     <dt>出典</dt><dd>{evidenceLabel(context.evidence)}</dd>
+    </dl>
+   </details>
    <details className="tenant-context-detail"><summary>賃貸境界の元座標（{context.vertices.length}点）</summary>
     <ol>{context.vertices.map(v=><li key={v.id}>{v.id}：{xy(v)}</li>)}</ol>
    </details>

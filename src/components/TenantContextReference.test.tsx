@@ -76,3 +76,25 @@ describe('M1 read-only facility context UI (synthetic source only)',()=>{
   expect(await fixturesCsvBlob(d).text()).toBe(await fixturesCsvBlob(base).text());
  });
 });
+
+describe('action-first facility reference layout',()=>{
+ it('puts the independent A3 action before closed technical metadata while retaining exact source, geometry caution and boundary controls',()=>{
+  const context=synthetic(true);
+  const html=renderToStaticMarkup(<TenantContextPanel context={context} levels={[level]} activeLevelId={level.id} visible selectedEdgeId="e-2" onToggle={noop} onSelectEdge={noop} referenceScene={{fixtures:[]}}/>);
+  const identity=html.indexOf('data-role="tenant-context-identity"'),card=html.indexOf('data-role="tenant-lease-reference-download"'),meta=html.indexOf('data-role="tenant-context-metadata-disclosure"'),boundary=html.indexOf('賃貸境界の元座標');
+  expect(identity).toBeGreaterThan(0);expect(card).toBeGreaterThan(identity);expect(meta).toBeGreaterThan(card);expect(boundary).toBeGreaterThan(meta);
+  expect(html).toMatch(/<details[^>]*data-role="tenant-context-metadata-disclosure"[^>]*><summary style="min-height:44px">参照ID・座標・FL・資料の詳細<\/summary>/);
+  expect(html).not.toMatch(/<details(?=[^>]*data-role="tenant-context-metadata-disclosure")(?=[^>]*\sopen(?:=""|=|\s|>))[^>]*>/);
+  const above=html.slice(identity,meta);
+  for(const word of ['合成施設・実在なし ／ Corner参考','施設内参考階','参考資料（出典再検証なし）','参考・施工申請不可','実測原点未確認','fit対象外','法令の適合判定ではありません。'])expect(above).toContain(word);
+  expect(above).not.toContain('TEST&lt;A&gt;&amp;B');expect(above).not.toContain('階基準高 1234.5 mm');
+  const detail=html.slice(meta,boundary);for(const word of ['synthetic-corner-m1','階基準高 1234.5 mm','図面XY（mをmm表示）','指定正面辺ID：e-2','TEST&lt;A&gt;&amp;B','2026-12-25','出典再検証なし'])expect(detail).toContain(word);
+  expect(html).toContain('aria-label="テナント境界辺一覧"');expect(html).toContain('境界辺 e-2');expect(html).toContain('aria-pressed="true"');
+ });
+ it('keeps unknown source, unverified level/FL, front edge and different-level warnings visible outside the closed details',()=>{
+  const context={...synthetic(),evidence:unknown,primaryFrontEdgeId:null};
+  const html=renderToStaticMarkup(<TenantContextPanel context={context} levels={[]} activeLevelId="other" visible selectedEdgeId={null} onToggle={noop} onSelectEdge={noop} referenceScene={{fixtures:[]}}/>);
+  const above=html.slice(0,html.indexOf('data-role="tenant-context-metadata-disclosure"'));
+  for(const word of ['別階のため図示なし','階未確認','基準高未確認','出典・確認状況未確認','正面辺未特定','出力なし','disabled=""'])expect(above).toContain(word);
+ });
+});

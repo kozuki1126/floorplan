@@ -36,10 +36,12 @@ export function TenantLeaseReferenceDownload({scene}:{scene:TenantConstraintAudi
  return <section className="tenant-frontage-svg-download" data-role="tenant-lease-reference-download" data-output-state={prepared.ok?'ready':'hold'} data-audit-state={prepared.ok?prepared.auditState:undefined} aria-label="独立A3貸区画・共用部協議図">
   <h4>貸区画・共用部協議図（A3）</h4>
   <p id={id} className="tenant-frontage-svg-warning">{LABEL}。貸主承認・法令・契約面積・有効通路幅は未確認です。通常平面図・正面展開・数量/費用書類とは別です。</p>
-  {prepared.ok?<><p>1:{prepared.scale} ／ 実際のサイズで印刷</p><p>図上の区画 {prepared.leaseReferenceAreaM2} m² ／ 共用 {prepared.commonReferenceAreaM2} m²<br/>契約・内法・売場面積とは別です。</p>
+  {prepared.ok?<><p>1:{prepared.scale} ／ 実際のサイズで印刷</p>
    {prepared.omittedUtilityLocationCount>0&&<p>設備引込位置未確認 {prepared.omittedUtilityLocationCount}件：図示せず一覧に記載。</p>}
-   {prepared.auditState==='hold'?<p role="status" className="tenant-context-status">什器参考レビュー計算保留（未検査）。図上干渉なしとはみなしません。協議図は施設参照形状のみです。</p>:<p>什器は図示せず参考レビュー件数のみ記載します。</p>}</>:<p role="status">{holdMessage(prepared)}（出力なし）</p>}
+   {prepared.auditState==='hold'&&<p role="status" className="tenant-context-status">什器参考レビュー計算保留（未検査）。図上干渉なしとはみなしません。協議図は施設参照形状のみです。</p>}</>:<p role="status">{holdMessage(prepared)}（出力なし）</p>}
   <button type="button" className="tenant-context-toggle" aria-describedby={id} disabled={!prepared.ok} onClick={save}>協議図 A3参考SVGを保存</button>
   {feedback?.prepared===prepared&&<p role="status">{feedback.text}</p>}
+  {prepared.ok&&<><p>図上の区画 {prepared.leaseReferenceAreaM2} m² ／ 共用 {prepared.commonReferenceAreaM2} m²<br/>契約・内法・売場面積とは別です。</p>
+   {prepared.auditState!=='hold'&&<p>什器は図示せず参考レビュー件数のみ記載します。</p>}</>}
  </section>;
 }
