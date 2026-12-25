@@ -1,0 +1,140 @@
+"""A3 UUID schedule actual browser output proof. Baseline old UUID SVG/PDF HOLD retained;
+candidate inline ready, corner remains HOLD. Known ready short-ID sample byte-exact.
+Real native PDF spans, physical dimensions, full source ID, font and row/geometry proof.
+No WebGL, no authoring mutations, no legal/construction certification."""
+import argparse,json,hashlib,re,xml.etree.ElementTree as ET,traceback,threading,http.server,socketserver,functools
+from pathlib import Path
+import fitz
+from playwright.sync_api import sync_playwright
+a=argparse.ArgumentParser();a.add_argument('dist',type=Path);a.add_argument('--expected-build-sha',required=True);a.add_argument('--mode',choices=['baseline','candidate'],required=True);a.add_argument('--baseline-receipt',type=Path);a.add_argument('--out',type=Path,required=True);a.add_argument('--widths',nargs='+',type=int,choices=[1440,390,320],default=[1440,390,320]);args=a.parse_args()
+out=args.out.resolve();out.mkdir(parents=True,exist_ok=False)
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+hsh=lambda b:hashlib.sha256(b).hexdigest()
+assert sha(args.dist/'index.html')==args.expected_build_sha
+basepath=Path('/workspace/scratch/ccdb7c42ce26/tenant-workbench-actual/actual-workbench-v3')
+sources={'inline':basepath/'inline/390/after.json','corner':basepath/'corner/390/after.json','short':Path('/workspace/scratch/ccdb7c42ce26/mpr3-coordinate-anchor-v2-p2c-accessible-alternate-p4-dxf-current/p2c-a11y-proof/actual-project.json')}
+inputs={k:json.loads(v.read_text())for k,v in sources.items()}
+for k,v in inputs.items():
+ assert not v['walls'] and not v['openings'] and len(v['project']['tenantFrontageLayouts'])==1
+ for e in v['project']['tenantFrontageLayouts'][0]['elements']:
+  if k!='short':assert re.fullmatch(r'frontage-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}',e['id'])
+ (out/(k+'-input.json')).write_bytes(sources[k].read_bytes())
+report={'mode':args.mode,'buildSha256':args.expected_build_sha,'widths':args.widths,'inputs':{k:sha(p)for k,p in sources.items()},'clock':'2026-12-25T13:35:00.000Z','scope':'Actual hosted Chromium 2D and independent A3 concept outputs. Not JIS, construction, egress, load, legal approval, physical printer, native GPU or device certification. Corner 1:20 headroom gate is separate and not changed.','runs':{},'pass':False}
+base=json.loads(args.baseline_receipt.read_text())if args.baseline_receipt else None
+if args.mode=='candidate':assert base and base['pass'] and all(base[k]==report[k] for k in ('inputs','widths','clock'))
+def canonical(p):d=json.loads(p.read_text());d.pop('updatedAt',None);return d
+def elements(root,role):return [e for e in root.iter()if e.get('data-role')==role]
+def floatattr(e,k):return float(e.attrib[k])
+def svgproof(p,tag,sub):
+ root=ET.parse(p).getroot();assert root.attrib['width']=='420mm' and root.attrib['height']=='297mm' and root.attrib['viewBox']=='0 0 420 297'
+ layout=inputs[tag]['project']['tenantFrontageLayouts'][0];expected={x['id']:x for x in layout['elements']}
+ profile,=elements(root,'elevation-profile');scale=int(root.attrib['data-scale-denominator']);assert scale==50
+ assert abs(floatattr(profile,'data-frame-paper-width')*scale-8000)<1e-7 and abs(floatattr(profile,'data-frame-paper-height')*scale-2600)<1e-7
+ groups=elements(root,'component');assert set(e.attrib['data-component-id']for e in groups)=={id for id,e in expected.items()if e['kind']!='unknown'}
+ for g in groups:
+  e=expected[g.attrib['data-component-id']];r=e['rect'];box=next(iter(g))
+  for n,k in [('data-station-start-mm','startStationMm'),('data-station-end-mm','endStationMm'),('data-fl-bottom-mm','bottomFlMm'),('data-fl-top-mm','topFlMm')]:assert floatattr(g,n)==r[k]
+  assert abs(floatattr(box,'width')*scale-(r['endStationMm']-r['startStationMm']))<1e-7 and abs(floatattr(box,'height')*scale-(r['topFlMm']-r['bottomFlMm']))<1e-7
+  if e['kind']=='security-shutter':assert g.attrib['data-entrance-id']==e['entranceId']
+ rows=elements(root,'component-schedule-row');assert [e.attrib['data-component-id'] for e in rows]==list(expected)
+ receipts=[];last_bottom=-1
+ for row in rows:
+  id=row.attrib['data-component-id'];lines=elements(row,'component-id-line')
+  if tag=='inline':
+   assert len(lines)==2 and [x.text for x in lines]==[id[:28],id[28:]] and ''.join(x.text for x in lines)==id
+   assert [x.get('data-line-index')for x in lines]==['0','1']
+   assert all(floatattr(x,'font-size')==2.6 and floatattr(x,'x')==25 and len(x.text)*2.6<=77 for x in lines)
+   ys=[floatattr(x,'y')for x in lines];assert abs(ys[1]-ys[0]-4.6)<1e-7
+   rules=[x for x in row if x.tag.endswith('line')];assert len(rules)==1
+   y=floatattr(rules[0],'y1');assert abs(y-ys[1]-1.2)<1e-7 and ys[0]>last_bottom;last_bottom=y
+   receipts.append({'id':id,'parts':[x.text for x in lines],'baselineMm':ys,'separatorMm':y})
+  else:assert not lines and any(x.text==id for x in row)
+ texts=[x.text for x in root.iter()if x.tag.endswith('text')and x.text]
+ if tag=='inline':
+  headings=[x for x in root.iter()if x.tag.endswith('text')and x.text=='根拠参照（出典記載は承認・現地測定の保証ではない）'];assert len(headings)==1 and floatattr(headings[0],'y')>last_bottom+2
+  # Every source row after the heading and above the footer separator remains bounded.
+  source_text=[x for x in root.iter()if x.tag.endswith('text')and floatattr(x,'y')>floatattr(headings[0],'y') and floatattr(x,'y')<275]
+  assert source_text and max(floatattr(x,'y')for x in source_text)<=271
+ return {'scale':scale,'pageMm':[420,297],'geometryCount':len(groups),'ids':list(expected),'wrapped':receipts,'svgTextCount':len(texts)},texts
+def pdfproof(p,svg_info,expected_texts,sub):
+ with fitz.open(p) as d:
+  assert len(d)==1;p0=d[0];assert not p0.get_images();assert abs(p0.rect.width*25.4/72-420)<.0002 and abs(p0.rect.height*25.4/72-297)<.0002
+  spans=[s for b in p0.get_text('dict')['blocks']if 'lines'in b for l in b['lines'] for s in l['spans']]
+  assert [s['text']for s in spans]==expected_texts
+  fonts=p0.get_fonts();assert len(fonts)==2 and len({f[3]for f in fonts})==2 and all(f[2]=='Type0' and 'FloorplanTenantDraftJP' in f[3]for f in fonts)
+  rr=next(q['rect']for q in p0.get_drawings()if abs(q['rect'].width*25.4/72-160)<.01 and abs(q['rect'].height*25.4/72-52)<.01)
+  model=[rr.width*25.4/72*50,rr.height*25.4/72*50];assert max(abs(model[0]-8000),abs(model[1]-2600))<.01
+  points_per_mm=72/25.4
+  for row in svg_info['wrapped']:
+   for part,y in zip(row['parts'],row['baselineMm']):
+    found=[x for x in spans if x['text']==part and abs(x['origin'][1]/points_per_mm-y)<.15 and abs(x['origin'][0]/points_per_mm-25)<.15]
+    assert len(found)==1,(part,y,found)
+    bb=found[0]['bbox'];assert bb[0]/points_per_mm>=24.8 and bb[2]/points_per_mm<=102.1
+  pix=p0.get_pixmap(matrix=fitz.Matrix(300/72,300/72),alpha=False);pix.save(sub/'concept-a3-300dpi.png')
+  crop=fitz.Rect(9*points_per_mm,191*points_per_mm,411*points_per_mm,274*points_per_mm);p0.get_pixmap(matrix=fitz.Matrix(300/72,300/72),clip=crop,alpha=False).save(sub/'schedule-300dpi.png')
+  return {'spansExact':True,'spans':len(spans),'images':0,'fonts':[list(f)for f in fonts],'modelMm':model,'pixelSha256':hsh(pix.samples),'metadata':d.metadata,'pageRect':list(p0.rect)}
+class Quiet(http.server.SimpleHTTPRequestHandler):
+ def log_message(self,*a):pass
+srv=socketserver.TCPServer(('127.0.0.1',0),functools.partial(Quiet,directory=str(args.dist.resolve())));threading.Thread(target=srv.serve_forever,daemon=True).start()
+with sync_playwright()as pw:
+ browser=pw.chromium.launch(executable_path='/tmp/gk-chromium/chromium',headless=True,args=['--no-sandbox','--disable-gpu','--disable-webgl','--disable-dev-shm-usage'])
+ try:
+  for tag in ('inline','corner','short'):
+   for w in args.widths:
+    key=f'{tag}/{w}';sub=out/tag/str(w);sub.mkdir(parents=True);r={'checks':{},'exports':{},'errors':[],'fontRequests':[]};report['runs'][key]=r
+    ctx=browser.new_context(viewport={'width':w,'height':{1440:900,390:844,320:720}[w]},accept_downloads=True);page=ctx.new_page();page.clock.set_fixed_time(report['clock']);page.set_default_timeout(30000)
+    page.on('pageerror',lambda e:r['errors'].append(str(e)));page.on('request',lambda q:r['fontRequests'].append(q.url)if 'fontpack' in q.url else None)
+    def ck(k,v):r['checks'][k]=bool(v);assert v,k
+    def btn(s):return page.get_by_role('button',name=s,exact=True)
+    def tab(t):
+     q=page.get_by_role('dialog',name='プロジェクト条件とゾーン',exact=True)
+     if q.count()and q.is_visible():q.get_by_role('button',name='条件パネルを閉じる',exact=True).click()
+     q=btn('編集パネルを開く')
+     if q.count()and q.is_visible():q.click()
+     page.get_by_role('tab',name=t,exact=True).click()
+    def save(label,name,mode='出力'):
+     tab(mode);q=page.get_by_role('button',name=re.compile('^'+re.escape(label)))
+     with page.expect_download(timeout=60000)as e:q.click()
+     p=sub/name;e.value.save_as(str(p));r['exports'][name]={'sha256':sha(p),'bytes':p.stat().st_size,'name':e.value.suggested_filename};return p
+    def snap(n,locator=None):
+     if locator:locator.scroll_into_view_if_needed()
+     page.wait_for_timeout(130);page.screenshot(path=str(sub/(n+'.png')))
+    def normal(prefix):
+     return {ext:save(label,prefix+'.'+ext)for label,ext in [('JSON プロジェクト保存','json'),('SVG図面','svg'),('DXF','dxf'),('什器表CSV','csv')]}
+    try:
+     page.goto('http://127.0.0.1:'+str(srv.server_address[1]));tab('出力');page.locator('input[type=file][accept*="json"]').set_input_files(str(out/(tag+'-input.json')));btn('読み込んで置き換える').click();tab('編集')
+     q=page.get_by_role('dialog',name='編集と検証',exact=True)
+     if q.count()and q.is_visible():q.get_by_role('button',name='編集パネルを閉じる',exact=True).click()
+     page.locator('button[data-group-value="plan"]').click()
+     bef=normal('before');ck('original-ids-unchanged',canonical(bef['json'])['project']['tenantFrontageLayouts']==inputs[tag]['project']['tenantFrontageLayouts'])
+     tab('表示');panel=page.locator('[data-role=tenant-context-panel]');toggle=panel.get_by_role('button',name='施設内テナント参照を表示',exact=True)
+     if toggle.get_attribute('aria-pressed')=='false':toggle.click()
+     edge=inputs[tag]['project']['tenantFrontageLayouts'][0]['edgeId'];panel.get_by_role('button',name=re.compile('^境界辺 '+edge+'、')).click()
+     svgcard=page.locator('[data-role=tenant-frontage-svg-download]').first;pdfcard=page.locator('[data-role=tenant-native-pdf-download]')
+     svgbtn=btn('A3概念SVGを保存');pdfbtn=btn('A3概念PDFを保存（試作）')
+     ready=tag=='short'or(tag=='inline'and args.mode=='candidate')
+     ck('expected-svg-state',svgcard.get_attribute('data-output-state')==('ready'if ready else 'hold') and svgbtn.is_enabled()==ready)
+     ck('expected-pdf-state',pdfcard.get_attribute('data-state')==('coverage-ready'if ready else 'hold') and pdfbtn.is_enabled()==ready)
+     ck('no-implicit-font-load',not r['fontRequests'])
+     if not ready:
+      ck('existing-sheet-hold-message','A3 1枚に寸法・構成・出典の識別を保てないため保留です。' in svgcard.inner_text())
+      ck('pdf-upstream-hold-message','選択辺のA3概念案を確認してください' in pdfcard.inner_text())
+      snap('01-print-HOLD',svgcard)
+     else:
+      snap('01-print-ready',svgcard);svg=save('A3概念SVGを保存','concept.svg','表示');r['svgProof'],texts=svgproof(svg,tag,sub)
+      pdf=save('A3概念PDFを保存（試作）','concept.pdf','表示');r['pdfProof']=pdfproof(pdf,r['svgProof'],texts,sub)
+      ck('native-pdf-exact-text',r['pdfProof']['spansExact']);ck('font-load-on-explicit-action',len(r['fontRequests'])>=1)
+      snap('02-native-pdf-download',pdfcard)
+     ck('independent-dxf-ready',page.locator('[data-role=tenant-frontage-dxf-download]').get_attribute('data-output-state')=='ready' and btn('概念立面DXFを保存').is_enabled())
+     save('概念立面DXFを保存','concept.dxf','表示')
+     aft=normal('after');ck('json-reference-unchanged',canonical(bef['json'])==canonical(aft['json']))
+     for ext in ('json','svg','dxf','csv'):ck('normal-byte:'+ext,bef[ext].read_bytes()==aft[ext].read_bytes())
+     if base:
+      for name,v in base['runs'][key]['exports'].items():ck('baseline-byte:'+name,r['exports'][name]==v)
+      if tag=='short':ck('short-svg-proof-exact',r['svgProof']==base['runs'][key]['svgProof']);ck('short-pdf-proof-exact',r['pdfProof']==base['runs'][key]['pdfProof'])
+     ck('no-page-errors',not r['errors'])
+    except Exception as e:r['errors'].append(str(e));r['traceback']=traceback.format_exc();snap('HOLD')
+    finally:ctx.close();(out/'receipt.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
+ finally:browser.close();srv.shutdown();srv.server_close()
+report['pass']=len(report['runs'])==3*len(args.widths)and all(not r['errors']and all(r['checks'].values())for r in report['runs'].values())
+(out/'receipt.json').write_text(json.dumps(report,ensure_ascii=False,indent=2));print(json.dumps({'pass':report['pass'],'checks':sum(len(r['checks'])for r in report['runs'].values()),'errors':{k:r['errors']for k,r in report['runs'].items()if r['errors']}},ensure_ascii=False));raise SystemExit(0 if report['pass']else 1)
