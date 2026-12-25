@@ -1,0 +1,70 @@
+{
+  "scope": "conditional M10 disclosure overlay, NOT ADOPTED until parent full verification; no build/test/browser/ref",
+  "conditionalDisclosureBase": "/workspace/scratch/ccdb7c42ce26/rcs-tab-level-attributes-combined-current",
+  "priorAdoptedBase": "/workspace/scratch/ccdb7c42ce26/rcs-adopted-level-tab-containment-current",
+  "candidate": "/workspace/scratch/ccdb7c42ce26/rcs-adopted-m10-ceiling-actual-current",
+  "rootUnchanged": true,
+  "priorBaseUnchanged": true,
+  "conditionalBaseUnchanged": true,
+  "baseSrcCount": 896,
+  "candidateSrcCount": 899,
+  "baseSrcExact": 896,
+  "disclosure3Paths": {
+    "src/components/ViewPanel.tsx": {
+      "beforeSha256": "8046ad181cee7b502dc5c41d79850e09ba6ffa349fa46d73ea3659a6f74ae585",
+      "afterSha256": "945e232e00c29dccd3b749dac88c6d427cfe963794d77a82d50b8fbc580777e3",
+      "gitBlob": "ae57822ab903902c202aaa68c4e9b53e15b25188",
+      "privateInode": true
+    },
+    "src/components/ViewPanelLevelAttributes.css": {
+      "beforeSha256": null,
+      "afterSha256": "81b1c5557145b74578fd5621c9e02ba828da1cd056c733ddda497bf1d0616083",
+      "gitBlob": "6cbf13b3d5530059cfe228728ee88130a483db1f",
+      "privateInode": true
+    },
+    "src/components/ViewPanelLevelAttributes.test.tsx": {
+      "beforeSha256": null,
+      "afterSha256": "92e5da88cf1be89a82e80d31bd14017712d646ea1f23930de575e3d3c24d793b",
+      "gitBlob": "eb9125f568acebad029ab9fa9ce377523402ed03",
+      "privateInode": true
+    }
+  },
+  "m10SourceExact": {
+    "lib/tenantDepthAuthoredCeilingAdmission.ts": "670efefd3391f9e5ebbf5125e45c6bf4a92f709f3cfc6622d97fe8d580248f15",
+    "lib/tenantDepthAuthoredCeilingScene.test.ts": "a41b573ca097f80f1b888f56028e157fcef397cae83c8a550cd5649f01677af7",
+    "lib/tenantDepthAuthoredCeilingScene.ts": "3adcab74ffbc2724e6eab364c14b0fda33b424412bb372cb9634c40ada5724d9"
+  },
+  "assetsExact": 80,
+  "harness": {
+    "m10-ceiling-proof.ts": {
+      "sha256": "5d90a786891f0a4d5a3cb60a110d45bcc4b46f3bc27d490066eac9668998f147",
+      "gitBlob": "bd2ae778a5eccebefff28cde89894c88badbb72a",
+      "bytes": 16056
+    },
+    "m10-ceiling-proof.html": {
+      "sha256": "be9ddd94adaab07aa36a174750ab30c1fc7296cedc12718520a4586e6248de89",
+      "gitBlob": "1730c862e773021302fd2c91b52f7b476a47fdaa",
+      "bytes": 736
+    },
+    "run_m10_ceiling_isolated.py": {
+      "sha256": "19b30629b9fa42bb3719a1e316e742330230ea52c436bb930646dfef8c2d39f0",
+      "gitBlob": "e10f1434af5fd2787ee8d9ba85a34f3dae07b38e",
+      "bytes": 10544
+    },
+    "tsconfig.m10-ceiling-proof.json": {
+      "sha256": "1eccdb37d6054fb6d4af696c57f31b239170055042f280bf69369d767a042286",
+      "gitBlob": "70d2917606dd9079f3d3405baaeed56c36027503",
+      "bytes": 75
+    }
+  },
+  "fixturePins": {
+    "m10-A-empty.json": "7ce3f95945496d4294ade2fcbd5c9c305adf921f5395318e22f78b2266188638",
+    "m10-A-pair.json": "37403ad3b724d9d1215e4c2f455176d6d8be8d70c04b0bbd3b5b36706b89f2ac",
+    "m10-B-empty.json": "5226ed17ebb574612fb2bf24b2b21313571f5c251b8b64b958fb2edf1c2e4255",
+    "m10-B-pair.json": "15359b4a1ef83edd951e516daceb4496f341cfbf95b6e5edbb1938ba1053ded3",
+    "m10-C-wall-pair.json": "f82f6ee0a471dc083f91ffab85d17bf24533c3b2f2a2388494d537668a19b527",
+    "m10-D-fixture-pair.json": "51843e11192abefcb62315973819afa3d1d747147afd840c507753955c16791a"
+  },
+  "round14Link": "/workspace/scratch/ccdb7c42ce26/tenant-print-scale-metrics-current/evidence/round14",
+  "priorReceipt": "6393f6e25848bf843ae80304e8ea3f1e4e62129c"
+}
