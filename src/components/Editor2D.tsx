@@ -3,6 +3,7 @@ import {nkb120DrawingReference,nkb120PlanMarks} from '../lib/nkb120DrawingRefere
 import {vtb20DrawingReference,vtb20PlanMarks} from '../lib/vtb20DrawingReference';
 import {mpr3DrawingReference,mpr3PlanMarks} from '../lib/mpr3DrawingReference';
 import { TenantContextOverlay, type TenantContextDisplay } from './TenantContextReference';
+import { MobileFootprintTools2D } from './MobileFootprintTools2D';
 import { PlanningReservationOverlay, type PlanningReservationDisplay } from './PlanningReservationReference';
 import { isTableOnlyFixture } from '../data/fixtures';
 import { formatLengthInput, formatZoneDimensions } from '../lib/units';
@@ -4114,6 +4115,7 @@ export function Editor2D({
       </svg>
 
       <div className="editor2d-tools" role="toolbar" aria-label="2D表示・スナップ設定">
+        <MobileFootprintTools2D active={!!footprintDraft||shellEditMode||footprintCommitPending}>
         <button
           type="button"
           data-footprint-outer-toggle="true"
@@ -4158,6 +4160,7 @@ export function Editor2D({
         >
           <span aria-hidden="true">◇</span>
         </button>
+        </MobileFootprintTools2D>
         <button type="button" className={snapEnabled ? 'icon-tool active' : 'icon-tool'} title={readOnly ? '閲覧専用ではスナップを使用しません' : `マグネット: 端・中心 / グリッド ${snapStep}m`} aria-label={`マグネットスナップ、グリッド間隔${snapStep}メートル`} aria-pressed={snapEnabled} disabled={readOnly} onClick={onToggleSnap}>
           <Magnet size={15} aria-hidden="true" />
         </button>

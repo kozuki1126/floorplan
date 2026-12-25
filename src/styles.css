@@ -4471,3 +4471,28 @@ button.text-danger:disabled {
 .tenant-frontage-legend span { display:inline-flex; align-items:center; gap:6px; }
 .tenant-frontage-legend i { display:inline-block; width:14px; height:14px; border:1px solid; border-radius:2px; }
 .tenant-frontage-scroll:focus-visible { outline:2px solid var(--accent-strong); outline-offset:2px; }
+
+/* Phone-only grouping of the three original outer/hole/shell authoring controls.
+ * Desktop flex items/order stay identical; active authoring always exposes all three. */
+.mobile-footprint-tools-trigger { display: none; }
+.mobile-footprint-tools-group { display: contents; }
+@media (max-width: 480px) {
+  .editor2d-tools {
+    left: 10px;
+    right: 10px;
+    max-width: none;
+    gap: 3px;
+    padding: 4px;
+  }
+  .editor2d-tools > .mobile-footprint-tools-trigger {
+    display: inline-flex;
+    flex: 0 0 44px;
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    min-height: 44px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+  .mobile-footprint-tools-group[data-expanded="false"] { display: none; }
+}
