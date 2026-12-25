@@ -43,6 +43,7 @@ import { createObstacle } from './data/obstacles';
 import { applyViewTemplate, createCeiling, createOpening, createWall, fixtureTypeFromFixture } from './data/architecture';
 import { loadSnapshots, makeDocument, parseDocument, saveAutosave, saveSnapshots, createInitialDocument, createInitialDocumentRepairProposal } from './lib/storage';
 import { inspectInitialLayoutRepairEligibility } from './lib/initialLayout';
+import { isDefaultEmptyProjectIdentityDraft } from './lib/projectIdentityDraft';
 import { useValidation } from './lib/useValidation';
 import { analyzeDesign, scopeAnalysisInput } from './lib/analysis';
 import { clamp, fixturePolygon, pointInPolygon, polygonIntersectionArea, projectFootprintRegions, shellArea, shellPolygon, zoneArea, zonePolygon } from './lib/geometry';
@@ -668,6 +669,12 @@ export default function App() {
     typeof window === 'undefined' ? 960 : window.innerHeight,
   ));
   const initialWorkspaceLayout = initialWorkspaceLayoutRef.current;
+  // UI-only disclosure state survives drawer unmount, never enters document/history.
+  const [identityDisclosure,setIdentityDisclosure]=useState(()=>({projectId:project.id,open:isDefaultEmptyProjectIdentityDraft(history.present)}));
+  const identityEditorOpen=identityDisclosure.projectId===project.id?identityDisclosure.open:isDefaultEmptyProjectIdentityDraft(history.present);
+  useEffect(()=>{
+    if(identityDisclosure.projectId!==project.id)setIdentityDisclosure({projectId:project.id,open:identityEditorOpen});
+  },[project.id,identityDisclosure.projectId,identityEditorOpen]);
   const [selection, setSelection] = useState<Selection>(null);
   const [selections, setSelections] = useState<EntitySelection[]>([]);
   const [activeLevelId, setActiveLevelId] = useState(() => history.present.levels[0]?.id ?? 'level_ground');
@@ -3226,6 +3233,8 @@ export default function App() {
             lockedLevelNames={lockedLevelNames}
             project={project}
             zones={activeZones}
+            identityEditorOpen={identityEditorOpen}
+            onToggleIdentityEditor={open=>setIdentityDisclosure(current=>current.projectId===project.id&&current.open===open?current:{projectId:project.id,open})}
             selection={selection}
             onUpdateProject={updateProject}
             onGenerate={handleGenerate}

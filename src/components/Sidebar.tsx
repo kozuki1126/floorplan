@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { ProjectIdentityDisclosure } from './ProjectIdentityDisclosure';
 import { BrickWall, Lock, Plus, Sparkles, Wand2, X } from 'lucide-react';
 import { STORE_TEMPLATES, STORE_TYPE_ORDER, ZONE_KINDS, zoneKindLabel } from '../data/templates';
 import type { FloorFinish, Selection, StoreProject, StoreType, Zone } from '../types';
@@ -40,6 +41,8 @@ interface SidebarProps {
   lockedLevelNames?: string[];
   project: StoreProject;
   zones: Zone[];
+  identityEditorOpen?: boolean;
+  onToggleIdentityEditor?: (open:boolean)=>void;
   selection: Selection;
   onUpdateProject: (patch: Partial<StoreProject>) => void;
   onGenerate: () => void;
@@ -59,6 +62,8 @@ export function Sidebar({
   lockedLevelNames = [],
   project,
   zones,
+  identityEditorOpen = false,
+  onToggleIdentityEditor,
   selection,
   onUpdateProject,
   onGenerate,
@@ -210,23 +215,25 @@ export function Sidebar({
             全館共通、ロック階あり: 外形・天井高・床仕上げは、ロック中の階（{lockedLevelNames.join('、') || '名称未設定'}）があるため変更できません。
           </p>
         )}
-        <label className="field">
-          <span>プラン名</span>
-          <input data-project-field="name" type="text" value={project.name} onChange={(event) => updateProject({ name: event.target.value })} />
-        </label>
-        <label className="field">
-          <span>業態</span>
-          <select
-            value={project.storeType}
-            onChange={(event) => updateProject({ storeType: event.target.value as StoreType })}
-          >
-            {STORE_TYPE_ORDER.map((type) => (
-              <option key={type} value={type}>
-                {STORE_TEMPLATES[type].label}
-              </option>
-            ))}
-          </select>
-        </label>
+        <ProjectIdentityDisclosure key={project.id} open={identityEditorOpen} onToggle={onToggleIdentityEditor} name={project.name} storeTypeLabel={STORE_TEMPLATES[project.storeType].label}>
+          <label className="field">
+            <span>プラン名</span>
+            <input data-project-field="name" type="text" value={project.name} onChange={(event) => updateProject({ name: event.target.value })} />
+          </label>
+          <label className="field">
+            <span>業態</span>
+            <select
+              value={project.storeType}
+              onChange={(event) => updateProject({ storeType: event.target.value as StoreType })}
+            >
+              {STORE_TYPE_ORDER.map((type) => (
+                <option key={type} value={type}>
+                  {STORE_TEMPLATES[type].label}
+                </option>
+              ))}
+            </select>
+          </label>
+        </ProjectIdentityDisclosure>
         <details className="panel-disclosure">
           <summary>
             <span>建物・図面設定</span>
