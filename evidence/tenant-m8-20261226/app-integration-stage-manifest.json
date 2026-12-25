@@ -1,0 +1,155 @@
+{
+  "scope": "M8 explicit app static candidate, 6 modified +9 added; no tests/render/adoption/publication",
+  "base": "/workspace/scratch/ccdb7c42ce26/atomic-adopted-metrics-estimate-current",
+  "candidate": "/workspace/scratch/ccdb7c42ce26/atomic-metrics-m8-app-static-v2-current",
+  "before": 858,
+  "after": 867,
+  "unchanged": 852,
+  "changes": {
+    "src/App.tsx": {
+      "pre": {
+        "sha256": "d8e7880ea87b50c28c607587b1b4b31c2b86a372792fcc487b2ec10d65d7a58e",
+        "git": "cb96dfd31c7a601822c01cf405ebaa75b5a2416c",
+        "bytes": 221396
+      },
+      "post": {
+        "sha256": "ef85d19a978d5df51b6fc41c0e5ff7c0108eaaf4097629a7ad0721da2ef8e7af",
+        "git": "87e7707e58677d84fb95635558bfd17e590a2527",
+        "bytes": 221415
+      }
+    },
+    "src/components/TenantDepthConceptControls.tsx": {
+      "pre": {
+        "sha256": "8500735a747f6c25c7fd54359f96c8e292379b5caaeab6a5f5be2ed4196a886d",
+        "git": "2e826bd717143d941d75d50e8629ba3f51940552",
+        "bytes": 6975
+      },
+      "post": {
+        "sha256": "8517325a319d75be17aedc129760cbd49ab5aafda9291e46970298a6c74dc5d1",
+        "git": "aadef44aae7618d73f306aad0359922880f490db",
+        "bytes": 10587
+      }
+    },
+    "src/components/ThreePreview.tsx": {
+      "pre": {
+        "sha256": "1727f9646d3b5510bcc7a25cb07a293b8edce23e85471ee87b38d6b93ac9c5e3",
+        "git": "4ac3e996e744c0b3f4403c6fba8045bdc736c302",
+        "bytes": 1390706
+      },
+      "post": {
+        "sha256": "750b9caa6d84b7fb43c064ca45682345aae7ce11fb6ee622e93b99e6b11decac",
+        "git": "feed7e5ac36cb648dbda2cd53b06bf9d251776d1",
+        "bytes": 1397501
+      }
+    },
+    "src/lib/tenantConceptThreeProof.ts": {
+      "pre": {
+        "sha256": "76a2a045f3a04a024fd83f0ccd958bf02c14e81e66623d729ab16cdaa6d09009",
+        "git": "3f7de7e131974301f8f6280921f08dad36eb0074",
+        "bytes": 12363
+      },
+      "post": {
+        "sha256": "84ca58694f74e142b348db0d41e634e76c68a3e061ba6d5d16ea0b49901f6e55",
+        "git": "6a9bcbabac0a9ca08fe71f692afdb7fee8584f3a",
+        "bytes": 12757
+      }
+    },
+    "src/lib/tenantDepthConceptAdmission.ts": {
+      "pre": {
+        "sha256": "00bddedd6606833a54dbfe7891144f65e1f74efa329f44b4445f8d11305f7f16",
+        "git": "76350fcba1061efc339a2f4495dd58abd38c539e",
+        "bytes": 3282
+      },
+      "post": {
+        "sha256": "a6ea57d82d264f47b0993d8f7a057a5143b550bf9f281e722744fdc3342527c4",
+        "git": "aad4b053929892222b0da25dc33192c1260f4558",
+        "bytes": 3359
+      }
+    },
+    "src/lib/tenantDepthFixtureAdmission.test.ts": {
+      "pre": null,
+      "post": {
+        "sha256": "91a0cd118cf4ac40ea303f7e1f1a76fe729857ff954681f043f21832e7700087",
+        "git": "b888a38522f4efafbc31961c1b3b9e79290f6ac7",
+        "bytes": 8985
+      }
+    },
+    "src/lib/tenantDepthFixtureAdmission.ts": {
+      "pre": null,
+      "post": {
+        "sha256": "1c35e1ace489ad2f89dcb4e051d5bed2d47f74acc08fb59aecd4f54a156289c5",
+        "git": "75accbc0234bfad41406069f737d7f21a4cd2dd2",
+        "bytes": 7042
+      }
+    },
+    "src/lib/tenantDepthFixturePreflight.ts": {
+      "pre": null,
+      "post": {
+        "sha256": "a7260130b6b72551cb5159df50a8834b2a230fbed104b470bebeeefcc1323c0e",
+        "git": "86fc94ac9113e59f6854a8f4f22303c73b0301d2",
+        "bytes": 3424
+      }
+    },
+    "src/lib/tenantDepthFixtureScene.test.ts": {
+      "pre": null,
+      "post": {
+        "sha256": "6155dd714b882556b6069291385b5435df64b6f86fa89077b65a12f471bece44",
+        "git": "008d9571cecd95c4424ae0d8f085ff9af4fd2505",
+        "bytes": 8827
+      }
+    },
+    "src/lib/tenantDepthFixtureScene.ts": {
+      "pre": null,
+      "post": {
+        "sha256": "389d67e262e849be9bcfaee1a76726a0438e555c1f32ee81811de4fcb3a2c368",
+        "git": "f1871fafb2c381b22a0568e1728564d5b0febeac",
+        "bytes": 12158
+      }
+    },
+    "src/lib/tenantExistingDfgLease.test.ts": {
+      "pre": null,
+      "post": {
+        "sha256": "fd5a9918d8020ec77f2529194c05c44a8a596b771fae63e31bef88bdaa101b70",
+        "git": "20608847c74d6af2c38d94c1e051fd5f94572c7d",
+        "bytes": 1352
+      }
+    },
+    "src/lib/tenantExistingDfgLease.ts": {
+      "pre": null,
+      "post": {
+        "sha256": "1efb31b8c68046464a49fb8f8920795ba0a6a9b4669c1b2631675e01cf1a3ff3",
+        "git": "b56587fe00d0db0d8c46b137d5e7d928bd76b94d",
+        "bytes": 4914
+      }
+    },
+    "src/lib/useTenantFixturePreparation.ts": {
+      "pre": null,
+      "post": {
+        "sha256": "fff62275adef6db6958128e2adb913ee23186e69652acc806db267e5eb09f6c0",
+        "git": "f8bd8c00f7774f6a6e6d48239ae6a67b3144cef9",
+        "bytes": 3870
+      }
+    },
+    "src/components/TenantDepthFixtureControls.test.tsx": {
+      "pre": null,
+      "post": {
+        "sha256": "e52f4cfd25bc8c70d15541b139ec0dcbac1de3ff17e4d63bc69b3c337d1d7aa2",
+        "git": "ff9bc360ec4b26a7240327c8d69b4630602a8e6a",
+        "bytes": 3652
+      }
+    },
+    "src/components/TenantDepthConceptControls.css": {
+      "pre": {
+        "sha256": "644eafa9a4b9eb157d3167bb2dad6d83cc71c4328c0df3cf706d114dca939b39",
+        "git": "d1524f8c1831c907ec853496ec84a2d832f96064",
+        "bytes": 3704
+      },
+      "post": {
+        "sha256": "7bd4f6e399f8a50b541d9b3f0819bb0d825e59b1dd5f1a3a0b4e2468f5ab1f8e",
+        "git": "efaddf12371b70ae7372527eda98fc959e529f18",
+        "bytes": 3872
+      }
+    }
+  },
+  "staticReviewCorrection": "Keep DFG resource gate separate from root ownership normalCurrent; DFG mismatch still restores current normal scene, then exact resource/handle rollback HOLD. No gate relaxation."
+}
