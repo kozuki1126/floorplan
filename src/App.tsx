@@ -3607,12 +3607,12 @@ export default function App() {
       </main>
       <footer className="status-bar" aria-live="polite" inert={activeDrawer !== null}>
         <span className="status-area">
-          <span className="status-wide">{activeLevel?.name ?? '階'} · 区画 {totalArea.toFixed(1)}㎡ ／ ゾーン計 {zonedArea.toFixed(1)}㎡（{Math.round(zonedRatio * 100)}%）</span>
-          <span className="status-compact">{activeLevel?.name ?? '階'} · {totalArea.toFixed(0)}㎡ · {Math.round(zonedRatio * 100)}%</span>
+          <span className="status-wide"><span className="status-level-name" title={activeLevel?.name ?? '階'}>{activeLevel?.name ?? '階'}</span><span className="status-area-values"> · 区画 {totalArea.toFixed(1)}㎡ ／ ゾーン計 {zonedArea.toFixed(1)}㎡（{Math.round(zonedRatio * 100)}%）</span></span>
+          <span className="status-compact"><span className="status-level-name" title={activeLevel?.name ?? '階'}>{activeLevel?.name ?? '階'}</span><span className="status-area-values"> · {totalArea.toFixed(0)}㎡ · {Math.round(zonedRatio * 100)}%</span></span>
         </span>
         <span className="status-counts">ゾーン {activeZones.length} ・ 什器 {activeFixtures.length}{activeObstacles.length > 0 ? ` ・ 障害物 ${activeObstacles.length}` : ''}</span>
         <span className={validationPending ? 'score fair' : validation.score >= 80 ? 'score good' : validation.score >= 55 ? 'score fair' : 'score poor'} title="計画の検証スコアです。施工・個別機器の取付適合を保証するものではありません。">
-          {validationPending ? '検証更新中…' : `計画検証スコア ${validation.score}`} · {scopedAnalysisInput.scope.kind === 'active-level' ? (activeLevel?.name ?? '現在階') : '全館'}
+          {validationPending ? '検証更新中…' : `計画検証スコア ${validation.score}`} · {scopedAnalysisInput.scope.kind === 'active-level' ? <><span aria-hidden="true">現在階</span><span className="sr-only">現在階: {activeLevel?.name ?? '現在階'}</span></> : '全館'}
         </span>
         <span className={`autosave-status${autosaveStatus === 'quota' || autosaveStatus === 'unavailable' ? ' error' : ' dim'}`}>{autosaveStatus === 'pending' ? '自動保存: 保存中…' : autosaveStatus === 'saved' ? '自動保存: 保存済み' : autosaveStatus === 'quota' ? '自動保存失敗: 容量不足' : autosaveStatus === 'unavailable' ? '自動保存失敗: ストレージ利用不可' : '自動保存: 待機中'}</span>
         {focusMode && <span className="workspace-state">集中表示</span>}
