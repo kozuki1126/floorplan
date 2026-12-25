@@ -1,0 +1,77 @@
+{
+  "base": "/workspace/scratch/ccdb7c42ce26/bl007-cutaway-drawing-price-current",
+  "candidate": "/workspace/scratch/ccdb7c42ce26/ui-export-prototype-next-current",
+  "adoptedBase": "a0d32cd346ae291f88807a5f5635ae9a739f959e",
+  "changes": [
+    {
+      "path": "src/components/ExportPanel.test.ts",
+      "beforeSha256": "b465bd2d98bac1b8525524660d19b61086e0972c90cc531e989e97e196ee5da9",
+      "afterSha256": "35edcca89f12a32ebac7b9b3c78051e42e838e1d528d362671ab0cdabcf09c65",
+      "beforeGit": "c6b6536a190f9c49c2f7fb59592d9ad389757284",
+      "afterGit": "683f7c74fb51c46190f9e7e1588caf7bf67925af"
+    },
+    {
+      "path": "src/components/ExportPanel.tsx",
+      "beforeSha256": "144b6cea7be17499c296d8b26042e01ebc2add97878f1f122d3bc6604a32acb6",
+      "afterSha256": "c6a4104699aed4f3beb72e9d81168ce995784be979e031e784d26950172781b8",
+      "beforeGit": "9855bf88bdf4b05bf8bb4a69e2ec6a1d558b30d5",
+      "afterGit": "26482e19ad3bfd7c62158b082eea45321b17839f"
+    }
+  ],
+  "unchanged": 889,
+  "baseIndexSha256": "7fa0259afcf6a274599e29173d973a1e5d04e739d380b50234d2567d527e32a4",
+  "sourceBlobStage": "3722936647cd82d306f7c8e64942f1dee08c6b66",
+  "runnerBlob": "bd938bdaceb779c779e41466076d997b0b73b122",
+  "ledgerPromotedPreserved": true,
+  "pricePreserve": {
+    "src/components/MetricsPanel.tsx": "182416b27b56f50871c71c226878806e615034cc",
+    "src/components/MetricsPanel.test.tsx": "1527fb310f4b46dc401d9474345ad66dc8fda6e6",
+    "src/styles.css": "f295573b1d2f286ed8e3d4d096476756bd39ae50"
+  },
+  "candidateBuildSha256": "a30728026fcc19c1d21cc01826d6bd7e02f3187936176b55c7801ce0bb764f1e",
+  "status": "Final output-only 2path development adoption candidate; clean build exact, full 288/3243 PASS; 2D all 3width two cases, all 25+25 raw artifacts; real-time 3D four-output A/B strict software 121/121 independent parity except exact time; fixedDate HOLD preserved; Header excluded, no ref/root edits",
+  "proofs": {
+    "bl007_2d": "0e8a4b1ac49a61c6fc97032141df919cb4fcfb20",
+    "bl007_originals": "988fb20bda76ac45d10e99840688f4c12e2ad9dd",
+    "nkb_2d": "cbcfa9c8b99f42831a2d27311072f90abff1c25e",
+    "nkb_originals": "f1197e1fb42e9f23359b68ad60a3f138d29147ce",
+    "nkb_3d_hold": "54eadde124dc83e59afa385b42c1a7420414d000",
+    "clock_runner": "1b9cb226c086d1251915abc82690150d48f47504",
+    "bl007_3d_hold": "80a45ac83593f49ef24dfad2ac21d54a11cc1213",
+    "realtime_3d_ab": "01d630887a62e97597efc6018ca8fcd93a9929a7",
+    "realtime_zip_a": "895564375636ed954e0ed33f7eaa74ffdb32aed3",
+    "realtime_zip_b": "8b93bd0a40b1dc5d8ae77342cb7931456cab0df6"
+  },
+  "realtimeNext": {
+    "runnerPath": "actual-bl007-3d-outputs-realtime.py",
+    "gitHash": "2b7d4991ab361a8bcc9c7ec22d6ee3d7d5089ec3",
+    "status": "static only; no execution, initial fixedDate baseline holds preserved. Strict and 4-output checks unchanged."
+  },
+  "realtimeResult": {
+    "independentReceiptSha256": "4401685c0e29692149cc830836333a7b002bb747588fa4a4a39d5b8947963e2b",
+    "outputPNGAndGLBRawExact": true,
+    "all5ActualScreensRawExact": true,
+    "zipEntries": 14,
+    "zipRawExact": 5,
+    "zipTimestampOnly": 9,
+    "pdfNonTimestampPixelsIdentical": true,
+    "priorGLBOriginalProofGit": "da36b733ab6b39f0b06d2367c623bdd54dbc22c2",
+    "rawZIPOriginalFiles": [
+      "bl007-3d-realtime-baseline/complete.zip",
+      "bl007-3d-realtime-candidate/complete.zip"
+    ]
+  },
+  "fullPass": {
+    "files": 288,
+    "tests": 3243,
+    "durationSeconds": 373.43,
+    "exitCode": 0,
+    "documentationIndexes": 159,
+    "documentationBroken": 0,
+    "fullLogSha256": "d9f8e63aa4d1ce76b4a7ca07271dc7d152605ec837eea013c222f7c1a2a44234",
+    "buildLogSha256": "9bfc668c71346287c4e45c1df27c32738302cf230c387bd691be64ac79c5a5bf",
+    "distSha256": "a30728026fcc19c1d21cc01826d6bd7e02f3187936176b55c7801ce0bb764f1e"
+  },
+  "baseSourceManifestGit": "4b2016ecc723a4f6fdf42d22b811c52d65a03ca0",
+  "headerExcluded": true
+}

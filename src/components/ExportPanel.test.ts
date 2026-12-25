@@ -1,8 +1,41 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { yieldToExportPaint,resolveEquipmentExportSelection } from './ExportPanel';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { ExportPanel, yieldToExportPaint,resolveEquipmentExportSelection,partitionPlanExportItems } from './ExportPanel';
 import { makeDocument } from '../lib/storage';
 import { createDefaultProject } from '../data/templates';
 import type { Fixture } from '../types';
+
+describe('Plan export prototype presentation', () => {
+  const standardLabels = ['JSON','SVG図面','PNG画像','3DビューPNG','DXF','A3設計図PDF','PDFレポート','面積表CSV','什器表CSV','全館什器台帳PDF','GLB 3Dモデル','ZIP一括'];
+  const trialLabels = ['灰色図面SVG（試作）','灰色A3 PDF（試作）','A3寸法線ベクターPDF（試作）','壁展開図ZIP（試作）','壁展開図A3 PDF（試作）','壁展開図 Hybrid PDF（試作）'];
+  it('partitions only six exact reviewed trials, preserving item identity and original subgroup order',()=>{
+    const rows=[...standardLabels.slice(0,2),trialLabels[0],...standardLabels.slice(2,6),...trialLabels.slice(1,3),...standardLabels.slice(6,9),...trialLabels.slice(3),...standardLabels.slice(9),'将来出力（試作）'].map(label=>({label,handler:vi.fn()}));
+    const {standard,prototype}=partitionPlanExportItems(rows);
+    expect(standard.map(x=>x.label)).toEqual([...standardLabels,'将来出力（試作）']);
+    expect(prototype.map(x=>x.label)).toEqual(trialLabels);
+    expect([...standard,...prototype].every(x=>rows.includes(x))).toBe(true);
+    expect(rows.every(x=>x.handler.mock.calls.length===0)).toBe(true);
+  });
+  it.each([false,true])('keeps standard and equipment actions outside closed prototype disclosure with all cautions (readOnly=%s)',readOnly=>{
+    const d=makeDocument(createDefaultProject('retail'),[],[],[]);const before=JSON.stringify(d),noop=vi.fn();
+    const markup=renderToStaticMarkup(createElement(ExportPanel,{readOnly,document:d,activeLevelId:d.levels[0]!.id,validation:{score:100,issues:[]},requestGlb:noop,requestThreePng:noop,onImport:noop}));
+    const start=markup.indexOf('data-role="standard-plan-exports"'),trial=markup.indexOf('data-role="prototype-plan-exports"'),end=markup.indexOf('</details>',trial);
+    expect(start).toBeGreaterThan(0);expect(trial).toBeGreaterThan(start);expect(end).toBeGreaterThan(trial);
+    const standard=markup.slice(start,trial),prototype=markup.slice(trial,end);
+    expect(markup.match(/<details[^>]*data-role="prototype-plan-exports"[^>]*>/)?.[0]).not.toContain('open=""');
+    expect(prototype).toContain('非正本・規格／施工未認証');
+    expect(prototype).toContain('試作出力（6件）');
+    for(const label of standardLabels){expect(standard).toContain(label);expect(prototype).not.toContain(label+'<small>');}
+    for(const label of trialLabels){expect(standard).not.toContain(label);expect(prototype).toContain(label);}
+    expect(standard).toContain('R12・1単位=1m／取込時にm指定・自動倍率非保証');
+    expect(standard).toContain('標準尺度・100%印刷用（規格適合未認証）');
+    const equipment=markup.slice(0,start);expect(equipment).toContain('単体機器DXF（試作）');expect(equipment).toContain('R12・原寸1 unit = 1 mm');
+    expect(equipment).toContain('規格適合・施工図としての認証は未取得です');
+    expect(markup.slice(end)).toContain('全出力は初期検討用です。施工・申請用の最終成果物ではありません。');
+    expect(JSON.stringify(d)).toBe(before);expect(noop).not.toHaveBeenCalled();
+  });
+});
 
 describe('ExportPanel paint barrier', () => {
   afterEach(() => vi.unstubAllGlobals());

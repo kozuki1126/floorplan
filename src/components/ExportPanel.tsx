@@ -49,6 +49,16 @@ interface ExportPanelProps {
 
 export const EXPORT_PERFORMANCE_EVENT = 'floorplan:export-performance';
 
+// Only the six reviewed plan/wall presentation trials move into the disclosure.
+// Unknown future outputs remain visible rather than being hidden by a name heuristic.
+const PROTOTYPE_PLAN_EXPORT_LABELS: ReadonlySet<string> = new Set([
+  '灰色図面SVG（試作）', '灰色A3 PDF（試作）', 'A3寸法線ベクターPDF（試作）',
+  '壁展開図ZIP（試作）', '壁展開図A3 PDF（試作）', '壁展開図 Hybrid PDF（試作）',
+]);
+export function partitionPlanExportItems<T extends { label: string }>(items: readonly T[]) {
+  return { standard: items.filter(item => !PROTOTYPE_PLAN_EXPORT_LABELS.has(item.label)), prototype: items.filter(item => PROTOTYPE_PLAN_EXPORT_LABELS.has(item.label)) };
+}
+
 // A scene PNG captures the current rendered stage, not the requested interaction mode.
 // Without same-frame quality metadata, warn rather than imply detailed or certified imagery.
 export async function downloadCurrentThreeViewPng(
@@ -271,6 +281,17 @@ export function ExportPanel({ readOnly = false, document: doc, activeLevelId, va
     },
   ];
 
+  const { standard, prototype } = partitionPlanExportItems(items);
+  const prototypeBusy = busy !== null && PROTOTYPE_PLAN_EXPORT_LABELS.has(busy);
+  const renderExportItems = (group: typeof items) => group.map((item) => (
+    <button key={item.label} type="button" className="export-item" disabled={busy !== null} aria-busy={busy === item.label} onClick={item.handler}>
+      <span className="export-icon">{item.icon}</span>
+      <span className="export-text">
+        {busy === item.label ? '書き出し中…' : item.label}
+        <small>{item.note}</small>
+      </span>
+    </button>
+  ));
   return (
     <div className="export-panel">
       {message && (
@@ -346,17 +367,21 @@ export function ExportPanel({ readOnly = false, document: doc, activeLevelId, va
         <h2>書き出し</h2>
         <p className="hint">単体図面の対象階: <strong>{levelName}</strong>（SVG / PNG / DXF / PDF / CSV）</p>
         <p className="hint">A3設計図はJIS A 0150等を参照する初期検討プロファイルです。規格適合・施工図としての認証は未取得です。</p>
-        <div className="export-grid" aria-busy={busy !== null}>
-          {items.map((item) => (
-            <button key={item.label} type="button" className="export-item" disabled={busy !== null} aria-busy={busy === item.label} onClick={item.handler}>
-              <span className="export-icon">{item.icon}</span>
-              <span className="export-text">
-                {busy === item.label ? '書き出し中…' : item.label}
-                <small>{item.note}</small>
-              </span>
-            </button>
-          ))}
+        <div className="export-grid" data-role="standard-plan-exports" aria-busy={busy !== null}>
+          {renderExportItems(standard)}
         </div>
+        <details className="panel-disclosure" data-role="prototype-plan-exports" aria-busy={prototypeBusy}>
+          <summary style={{ minHeight: 44 }} aria-label={`試作出力（${prototype.length}件）・非正本・規格／施工未認証${prototypeBusy ? '・書き出し中' : ''}`}
+            onKeyDown={event => { if (event.code === 'Space') event.stopPropagation(); }}>
+            <span>試作出力（{prototype.length}件）{prototypeBusy && ' · 書き出し中…'}</span>
+            <span className="disclosure-summary-value" style={{ whiteSpace: 'normal', overflow: 'visible', textOverflow: 'clip' }}>非正本・規格／施工未認証</span>
+          </summary>
+          <div className="panel-disclosure-content">
+            <div className="export-grid" aria-busy={busy !== null}>
+              {renderExportItems(prototype)}
+            </div>
+          </div>
+        </details>
         <p className="hint">全出力は初期検討用です。施工・申請用の最終成果物ではありません。</p>
       </section>
     </div>
