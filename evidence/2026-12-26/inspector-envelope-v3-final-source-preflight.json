@@ -1,0 +1,316 @@
+{
+  "scope": "Inspector V3 static preflight against adopted tenant a859a3d. UI-only envelope/reference compact, scoped mobile scroll owner/focus changes. No assets/samples/catalog changes. Existing 2D A/B diagnostic/strict receipts and source target all pass; full quiet pending. No 3D/native GPU or installation certification.",
+  "base": "a859a3d",
+  "baseCount": 894,
+  "candidateCount": 895,
+  "unchanged": 888,
+  "added": 1,
+  "removed": [],
+  "diff": {
+    "src/App.test.ts": {
+      "baseSha": "47143a90db48694734dc60ad9d1560f6f0bad5ae2331b639fd484b11ad4010dc",
+      "candidateSha": "02badead6bf9d4688a82a39b026bf44a6eb7ba4d851231cb622ad488124fef0e",
+      "candidateGit": "e726c55665aca05be56a8adfd9dfdce3bce30646"
+    },
+    "src/App.tsx": {
+      "baseSha": "fc3311c55c833e969ef0de5fd39e47b5c040d3cc33cd48e0f118c0655b134a10",
+      "candidateSha": "f5d3f9f97d1bec760eb90200a4ef62525c51810177e86571f9df89336420d051",
+      "candidateGit": "950664993cb0f0cbf5729c17f49b7add2037632e"
+    },
+    "src/components/Inspector.test.tsx": {
+      "baseSha": "6e55b3e569a5c759be13288fad5160f7d7230e8b3ca307b6fa9f499cf29809bc",
+      "candidateSha": "13cf2b8987dbc2c5902432fe95e0a1795b02092d12256547f18a4f118b4930e7",
+      "candidateGit": "d34c1efa48db4b6f527dc701ebda31286bfc5179"
+    },
+    "src/components/Inspector.tsx": {
+      "baseSha": "d3c1ded60fef047c198539b0051fdf1be7e112373744593819593b4127e03c40",
+      "candidateSha": "2c5ce61e3b4f6a449d94e54c9aa91daea6dd67c57cb7d58eba6e2b42f43b03be",
+      "candidateGit": "6b53c25ef157712e16dff0e765d445afef3d7442"
+    },
+    "src/components/InspectorReferenceCompact.css": {
+      "baseSha": "2b75c6084b5e2d2c9935ffa30188a1e4f7e6b37b3b4f6714f5768ec871a48b35",
+      "candidateSha": "54c917af2b58aa65b6917d53bf9dd7323a07d34da562bb9720a26004f24de30f",
+      "candidateGit": "983b4787cf6f36f4b8b1522c0886e8b58512e193"
+    },
+    "src/components/RightDrawerScrollOwner.test.ts": {
+      "baseSha": null,
+      "candidateSha": "71fbdf2a0e55586be32606ab2f9af3a2abc85f9ae359ec10e94f31295bbb51e5",
+      "candidateGit": "cb8c60c865d99636aaf0d4bc2436b3981c8f618c"
+    },
+    "src/styles.css": {
+      "baseSha": "698d3bc4329e8d2d18b19f32a374a34ae8f940317569140a0404e4d6340e16c4",
+      "candidateSha": "90599a3fd06596770fe16a385076485a9abfe1f1206ee4cad4f3fa767f030f67",
+      "candidateGit": "958e1fd2099828f4fa0e359fcdf2a66b23015ae5"
+    }
+  },
+  "distSHA": "ba7934e0499819049a82c8bc96441430db56843bf47879ca9b1031621569c25a",
+  "testTarget": {
+    "files": 9,
+    "pass": 311,
+    "logSha": "7bdfa4b08672381696c66f943858bc1ff6da68d4183d788a286e33129ba65bc0",
+    "tscSha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "buildLogSha": "23d0a32b7504b16bf532085e6eb123844cfeda0e449b991c7ef7975ab9869df8"
+  },
+  "actual": {
+    "1281-strict-A0": {
+      "sha": "ea9f13802a30161e25c33d059cd25c04eec2e04cebd03229479cf4e80754ae48",
+      "git": "29dc294ea0e39961f90e965af3ba4bd77b2429a0",
+      "viewport": [
+        1281,
+        900
+      ],
+      "checks": 16,
+      "outcome": "PASS_2D_ENVELOPE_PHASE",
+      "build": "6db5338faf9b570acb2388a1f7f955f988f6105a909885ae71fd45ac276fe6f9"
+    },
+    "1281-strict-B": {
+      "sha": "e590816e912ef0e1c9cca7fd6bcb8f962f64346115af5c26277646cbe1decabb",
+      "git": "75dd6f7b9f43696db4a0423132c5cfcf160a736f",
+      "viewport": [
+        1281,
+        900
+      ],
+      "checks": 31,
+      "outcome": "PASS_2D_ENVELOPE_PHASE",
+      "build": "ba7934e0499819049a82c8bc96441430db56843bf47879ca9b1031621569c25a"
+    },
+    "1440-strict-A0": {
+      "sha": "39078fbb48d5f49749b080a3d587f2ef5a2e1bbed9c7cbeb437b9ec61575c003",
+      "git": "a6d816b5165e758968257a803f2799edc131847d",
+      "viewport": [
+        1440,
+        900
+      ],
+      "checks": 16,
+      "outcome": "PASS_2D_ENVELOPE_PHASE",
+      "build": "6db5338faf9b570acb2388a1f7f955f988f6105a909885ae71fd45ac276fe6f9"
+    },
+    "1440-strict-B": {
+      "sha": "26ed3ea56ca363f62ba2b453305e01a6009ecf0e3ef1b5c23cf8b671d6c09260",
+      "git": "5f823374fa02de8e6ab80e562048bbd45e3fc6d2",
+      "viewport": [
+        1440,
+        900
+      ],
+      "checks": 31,
+      "outcome": "PASS_2D_ENVELOPE_PHASE",
+      "build": "ba7934e0499819049a82c8bc96441430db56843bf47879ca9b1031621569c25a"
+    },
+    "320-diagnostic-A0": {
+      "sha": "9bcdaf463c50fdbf5e9c1be8d47795ff178b6ccd560f98f970d0a005ddc07e1c",
+      "git": "0527d01612688c8f6b059a2f917083805d648551",
+      "viewport": [
+        320,
+        680
+      ],
+      "checks": 11,
+      "outcome": "DIAGNOSTIC_CAPTURED_NOT_ACCEPTANCE",
+      "build": "6db5338faf9b570acb2388a1f7f955f988f6105a909885ae71fd45ac276fe6f9"
+    },
+    "320-diagnostic-B": {
+      "sha": "df2499889f580aa5f61535ed2aaeb8aad06facd001e327df3f685137c2a39b3c",
+      "git": "77551524981b7bf9eec0267fae86db47ba05233a",
+      "viewport": [
+        320,
+        680
+      ],
+      "checks": 15,
+      "outcome": "DIAGNOSTIC_CAPTURED_NOT_ACCEPTANCE",
+      "build": "ba7934e0499819049a82c8bc96441430db56843bf47879ca9b1031621569c25a"
+    },
+    "320-strict-A0": {
+      "sha": "216b00be91d6303b69e6eab6e6022de6344044956eb3594bc066a9ba3e06fff2",
+      "git": "9eb670ae4a6ff816e121d84086cb8606481c9683",
+      "viewport": [
+        320,
+        680
+      ],
+      "checks": 24,
+      "outcome": "PASS_2D_ENVELOPE_PHASE",
+      "build": "6db5338faf9b570acb2388a1f7f955f988f6105a909885ae71fd45ac276fe6f9"
+    },
+    "320-strict-B": {
+      "sha": "b9a8e0fac5595f33014f5f8e7de46c2f6f63092ff28f6e775caa2bc2e5a789b1",
+      "git": "d2d329110ff59f33805e6b80a552ad21c99ed7d5",
+      "viewport": [
+        320,
+        680
+      ],
+      "checks": 50,
+      "outcome": "PASS_2D_ENVELOPE_PHASE",
+      "build": "ba7934e0499819049a82c8bc96441430db56843bf47879ca9b1031621569c25a"
+    },
+    "390-diagnostic-A0": {
+      "sha": "eacd4501914240798ef4ff220731e2316681c4e61b49f13071ca7acb58af2334",
+      "git": "7c3ede30601094738a876899eb77dcdefd73d07c",
+      "viewport": [
+        390,
+        844
+      ],
+      "checks": 11,
+      "outcome": "DIAGNOSTIC_CAPTURED_NOT_ACCEPTANCE",
+      "build": "6db5338faf9b570acb2388a1f7f955f988f6105a909885ae71fd45ac276fe6f9"
+    },
+    "390-diagnostic-B": {
+      "sha": "b760b84adbd0b201d8bc3c5e1ace1a2b5e7e5fb586c08d7e2a980f3b9ac6c393",
+      "git": "9855fd1014630c0524aaebf11e198ad4bf22cb67",
+      "viewport": [
+        390,
+        844
+      ],
+      "checks": 15,
+      "outcome": "DIAGNOSTIC_CAPTURED_NOT_ACCEPTANCE",
+      "build": "ba7934e0499819049a82c8bc96441430db56843bf47879ca9b1031621569c25a"
+    },
+    "390-strict-A0": {
+      "sha": "3302db1ab5106fc73a707d5bc9322950ce8cd0f33cefeeff65e976cad19170ce",
+      "git": "0209600b7cff241962c5ba1b2571716d846edd25",
+      "viewport": [
+        390,
+        844
+      ],
+      "checks": 24,
+      "outcome": "PASS_2D_ENVELOPE_PHASE",
+      "build": "6db5338faf9b570acb2388a1f7f955f988f6105a909885ae71fd45ac276fe6f9"
+    },
+    "390-strict-B": {
+      "sha": "66e08a37334add144f202d423f8a8aca13488b7425491c1afefa21fd994de7a2",
+      "git": "1950c9e9cc8ec7ace88e8428e17992716f12839e",
+      "viewport": [
+        390,
+        844
+      ],
+      "checks": 50,
+      "outcome": "PASS_2D_ENVELOPE_PHASE",
+      "build": "ba7934e0499819049a82c8bc96441430db56843bf47879ca9b1031621569c25a"
+    }
+  },
+  "comparisons": {
+    "320": {
+      "sha": "6cdc7e0c5cff1afe87f79cb878cc000b68d4e8e7c6665f2c756c6cc300a4f65a",
+      "git": "c8da163e9380d5b7554cf4926a562190c729f1ff",
+      "result": {
+        "outcome": "PASS_INSPECTOR_ENVELOPE_AB_ONLY",
+        "errors": [],
+        "scope": "one viewport actual 2D A/B; no other width or native rendering claim",
+        "beforeAfterHeightPx": [
+          211,
+          96.25
+        ],
+        "heightReduction": 0.5438388625592416,
+        "duplicateDirectionEarlierPx": 114.75,
+        "duplicateCtaEarlierPx": 114.75,
+        "ctaVisibleRateBeforeAfter": [
+          0,
+          0
+        ],
+        "crossCsvExact": true,
+        "crossSvgRevisionOnlyExact": true,
+        "viewport": [
+          320,
+          680
+        ]
+      }
+    },
+    "390": {
+      "sha": "c2a70f4758ecbb5b591d64916527c6ef130df1e5a835ff8bdaeb4a53751bc116",
+      "git": "86509ef3d0e06b5803947e0ddef64ef54a55f0f6",
+      "result": {
+        "outcome": "PASS_INSPECTOR_ENVELOPE_AB_ONLY",
+        "errors": [],
+        "scope": "one viewport actual 2D A/B; no other width or native rendering claim",
+        "beforeAfterHeightPx": [
+          194.5,
+          96.25
+        ],
+        "heightReduction": 0.5051413881748072,
+        "duplicateDirectionEarlierPx": 98.25,
+        "duplicateCtaEarlierPx": 98.25,
+        "ctaVisibleRateBeforeAfter": [
+          0,
+          0
+        ],
+        "crossCsvExact": true,
+        "crossSvgRevisionOnlyExact": true,
+        "viewport": [
+          390,
+          844
+        ]
+      }
+    },
+    "1281": {
+      "sha": "7a041b9f73a7adf70a996dae5dfab7868c29b94525068b169c5a0c6222cde87b",
+      "git": "6dcf3ec8ca3ed873941673fcbcf2b418626d7963",
+      "result": {
+        "outcome": "PASS_INSPECTOR_ENVELOPE_AB_ONLY",
+        "errors": [],
+        "scope": "one viewport actual 2D A/B; no other width or native rendering claim",
+        "beforeAfterHeightPx": [
+          194.5,
+          96.25
+        ],
+        "heightReduction": 0.5051413881748072,
+        "duplicateDirectionEarlierPx": 98.25,
+        "duplicateCtaEarlierPx": 98.25,
+        "ctaVisibleRateBeforeAfter": [
+          0,
+          0
+        ],
+        "crossCsvExact": true,
+        "crossSvgRevisionOnlyExact": true,
+        "viewport": [
+          1281,
+          900
+        ]
+      }
+    },
+    "1440": {
+      "sha": "e7c14e8b47a743da26393c5e160a913b9ba2e6e7a7f0cc65b96ec9a231d2f6cf",
+      "git": "409e2c8fe0554b93815eec200ab4e838bf893a9a",
+      "result": {
+        "outcome": "PASS_INSPECTOR_ENVELOPE_AB_ONLY",
+        "errors": [],
+        "scope": "one viewport actual 2D A/B; no other width or native rendering claim",
+        "beforeAfterHeightPx": [
+          194.5,
+          96.25
+        ],
+        "heightReduction": 0.5051413881748072,
+        "duplicateDirectionEarlierPx": 98.25,
+        "duplicateCtaEarlierPx": 98.25,
+        "ctaVisibleRateBeforeAfter": [
+          0,
+          0
+        ],
+        "crossCsvExact": true,
+        "crossSvgRevisionOnlyExact": true,
+        "viewport": [
+          1440,
+          900
+        ]
+      }
+    }
+  },
+  "proofArchives": {
+    "320": {
+      "git": "f7cf7435a0101a2f4ec324a31b2545f3c724cefe",
+      "sha": "fae67b40adc359a33e67fcff73f7c455acabdd0b6f1c578f6602c0367d3cfc79",
+      "bytes": 1829188
+    },
+    "390": {
+      "git": "961f9177abd1e1f8f98094490f2a9e3d994920eb",
+      "sha": "e2c2faf90179bc7ba8d185fc86dcc5695195ec7f130e52c58cae7a2c2dafd1ae",
+      "bytes": 2325093
+    },
+    "1281": {
+      "git": "66072882a7060fa27d7cc6a3055eafd1e829e895",
+      "sha": "58d8bd40aacfaa0039cec64ce570f37d3b0299b80440d6da4a16894d272c7d51",
+      "bytes": 2786165
+    },
+    "1440": {
+      "git": "bbd6228aa9591e45746467cfb89eb103dbe14868",
+      "sha": "3a923ce5bd35a834c07ebab92d4e9ca822f373d9e112ac83d54cc9a495103054",
+      "bytes": 2972348
+    }
+  }
+}
