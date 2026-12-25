@@ -1,0 +1,19 @@
+{
+  "scope": "harness-only TS2740 correction; exact Array.from values passed to unchanged same() equality; no production source/runtime/gate/math changes",
+  "oldHarness": {
+    "sha256": "5d90a786891f0a4d5a3cb60a110d45bcc4b46f3bc27d490066eac9668998f147",
+    "gitBlob": "bd2ae778a5eccebefff28cde89894c88badbb72a"
+  },
+  "newHarness": {
+    "sha256": "efffd63545be6aeff238035429538d20ef63fc6bbfe7d78cec41e36e170431a2",
+    "gitBlob": "9a44591e087edef5edc205e173b38e71852f2458"
+  },
+  "originalTscHold": {
+    "path": "/workspace/scratch/ccdb7c42ce26/m10-ceiling-actual-combined-proof/tsc-harness-v1-HOLD.log",
+    "sha256": "18d77493be00c1209b9007bdd872b84a50735fa526c8013eedd4a16c6f7e9e93",
+    "gitBlob": "22e4a388764c782dd08ceeaac7f04872a223ee3d"
+  },
+  "onlyOld": "same(a.camera.matrixWorld.toArray(),b.camera.matrixWorld.toArray())&&same(a.camera.projectionMatrix.toArray(),b.camera.projectionMatrix.toArray())",
+  "onlyNew": "same(Array.from(a.camera.matrixWorld.toArray()),Array.from(b.camera.matrixWorld.toArray()))&&same(Array.from(a.camera.projectionMatrix.toArray()),Array.from(b.camera.projectionMatrix.toArray()))",
+  "target44Prior": "PASS"
+}
