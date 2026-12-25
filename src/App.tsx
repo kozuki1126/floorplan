@@ -8,6 +8,7 @@ import {TenantFrontageAuthoring} from './components/TenantFrontageAuthoring';
 import {prepareTenantFrontageAuthoringSave,type FrontageAuthoringSession,type FrontageAuthoringState,type AuthoringIssue} from './lib/tenantFrontageAuthoring';
 import {TenantContextAuthoring} from './components/TenantContextAuthoring';
 import {TenantConstraintAuditPanel} from './components/TenantConstraintAuditPanel';
+import {TenantServiceReferencePanel} from './components/TenantServiceReferencePanel';
 import {prepareTenantContextAuthoringSave,type TenantContextAuthoringSession,type TenantContextAuthoringState,type TenantContextAuthoringIssue,type TenantContextAuthoringImpact} from './lib/tenantContextAuthoringV1';
 import { TenantContextPanel, type TenantContextDisplay } from './components/TenantContextReference';
 import { PlanningReservationPanel, type PlanningReservationDisplay } from './components/PlanningReservationReference';
@@ -3422,6 +3423,10 @@ export default function App() {
               selectedKey={planningVisible?planningUI.selectedKey:null}
               onToggle={()=>setPlanningUI({reference,visible:!planningVisible,selectedKey:null})}
               onSelect={key=>setPlanningUI({reference,visible:true,selectedKey:key})}
+            />}
+            {rightTab === 'view' && viewMode==='plan' && (tenantContext!==undefined || project.tenantServiceReferenceLinksV1!==undefined || project.tenantAirReturnHandoffReferencesV1!==undefined) && <TenantServiceReferencePanel
+              key={project.id+':'+(tenantContext?.id??'no-context')+':'+resolvedActiveLevelId}
+              state={{scene:{projectId:project.id,context:tenantContext,activeLevelId:resolvedActiveLevelId,levels,walls,openings,ceilings,ventilationMountReferences:project.ventilationMountReferencesV1,airReturnHandoffs:project.tenantAirReturnHandoffReferencesV1},links:project.tenantServiceReferenceLinksV1,readOnly:interactionMode==='viewing'||topologyPending}}
             />}
             {rightTab === 'view' && (
               <ViewPanel

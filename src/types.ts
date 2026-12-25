@@ -733,6 +733,10 @@ export interface StoreProject {
   tenantFrontageLayouts?: TenantFrontageLayoutV1[];
   /** Optional general-air-return mounting plan references; never fixtures or tenant utility handoffs. */
   ventilationMountReferencesV1?: import('./lib/gvfrMountReferenceV1').GvfrMountReferenceV1[];
+  /** Optional facility coordination reference metadata only; never physical connection/approval. */
+  tenantServiceReferenceLinksV1?: import('./lib/tenantServiceReferenceCoordinationV1').TenantServiceReferenceLinkV1[];
+  /** Independent general-air-return handoff reference records (not kitchen exhaust). */
+  tenantAirReturnHandoffReferencesV1?: import('./lib/tenantServiceReferenceCoordinationV1').TenantAirReturnHandoffReferenceV1[];
   /** 想定来店客数 /日 */
   expectedCustomers: number;
   staffCount: number;

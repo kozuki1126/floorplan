@@ -1,0 +1,25 @@
+.tsr-panel{display:grid;gap:8px;min-width:0;margin:12px 0;padding:10px;border:1px solid #526777;border-radius:8px;font-size:12px;line-height:1.5;color:inherit;overflow-wrap:anywhere}
+.tsr-panel *{box-sizing:border-box;min-width:0}
+.tsr-panel p,.tsr-panel h3{margin:0}
+.tsr-panel button,.tsr-panel select,.tsr-panel input{min-height:44px;width:100%;max-width:100%;padding:7px;border:1px solid #597183;border-radius:5px;background:#172733;color:#edf5f7;font:inherit;overflow-wrap:anywhere;white-space:normal}
+.tsr-panel button{background:#253a4a;cursor:pointer;font-weight:600}
+.tsr-panel button:disabled,.tsr-panel fieldset:disabled{opacity:.65}
+.tsr-panel :is(button,select,input):focus-visible{outline:2px solid #8de2fc;outline-offset:2px}
+.tsr-panel label{display:grid;gap:4px}
+.tsr-notice{padding:7px;border-inline-start:3px solid #e0bc72;background:#473922;color:#ffe5b3}
+.tsr-row{display:grid;gap:6px;padding:8px;border:1px solid #526777;border-radius:6px;min-width:0}
+.tsr-row dl{margin:0}
+.tsr-row dt{font-weight:700}
+.tsr-row dd{margin:0 0 6px}
+.tsr-row ul{margin:0;padding-left:18px}
+.tsr-status{justify-self:start;border:1px solid currentColor;border-radius:4px;padding:3px 6px;background:#dce8f2;color:#344f67;font-weight:700}
+.tsr-status[data-state="unknown"],.tsr-status[data-state="needs-confirmation"]{background:#fff2d7;color:#725014}
+.tsr-status[data-state="stale"],.tsr-status[data-state="hold"]{background:#ffe8e4;color:#842d27}
+.tsr-pages{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center}
+.tsr-draft{display:grid;gap:8px;padding:8px;border:1px solid #597183;border-radius:6px}
+.tsr-fields,.tsr-evidence{display:grid;gap:8px;min-inline-size:0;margin:0;padding:8px;border:1px solid #526777;border-radius:5px}
+.tsr-fields{padding:0;border:0}
+.tsr-evidence legend{max-width:100%;font-weight:700;color:#e0d09d}
+@media(max-width:480px){.tsr-panel,.tsr-draft,.tsr-evidence{padding:6px}}
+
+.tsr-source-list summary{min-height:44px;padding:11px 0;cursor:pointer;font-weight:600}.tsr-source-list .tsr-row{margin:6px 0}
