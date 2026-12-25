@@ -1,0 +1,209 @@
+{
+  "scope": "M8 static rebase to adopted A3 exact3; one helper BufferSource-only correction, no test/render/build/ref",
+  "adopted": "9287ceb",
+  "base": "/workspace/scratch/ccdb7c42ce26/tenant-print-scale-metrics-current",
+  "previous": "/workspace/scratch/ccdb7c42ce26/atomic-metrics-m8-app-static-v2-current",
+  "candidate": "/workspace/scratch/ccdb7c42ce26/a3-adopted-m8-app-static-current",
+  "before": 858,
+  "after": 867,
+  "unchanged": 852,
+  "changes": {
+    "src/App.tsx": {
+      "pre": {
+        "sha256": "d8e7880ea87b50c28c607587b1b4b31c2b86a372792fcc487b2ec10d65d7a58e",
+        "git": "cb96dfd31c7a601822c01cf405ebaa75b5a2416c",
+        "bytes": 221396
+      },
+      "post": {
+        "sha256": "ef85d19a978d5df51b6fc41c0e5ff7c0108eaaf4097629a7ad0721da2ef8e7af",
+        "git": "87e7707e58677d84fb95635558bfd17e590a2527",
+        "bytes": 221415
+      }
+    },
+    "src/components/TenantDepthConceptControls.css": {
+      "pre": {
+        "sha256": "644eafa9a4b9eb157d3167bb2dad6d83cc71c4328c0df3cf706d114dca939b39",
+        "git": "d1524f8c1831c907ec853496ec84a2d832f96064",
+        "bytes": 3704
+      },
+      "post": {
+        "sha256": "7bd4f6e399f8a50b541d9b3f0819bb0d825e59b1dd5f1a3a0b4e2468f5ab1f8e",
+        "git": "efaddf12371b70ae7372527eda98fc959e529f18",
+        "bytes": 3872
+      }
+    },
+    "src/components/TenantDepthConceptControls.tsx": {
+      "pre": {
+        "sha256": "8500735a747f6c25c7fd54359f96c8e292379b5caaeab6a5f5be2ed4196a886d",
+        "git": "2e826bd717143d941d75d50e8629ba3f51940552",
+        "bytes": 6975
+      },
+      "post": {
+        "sha256": "8517325a319d75be17aedc129760cbd49ab5aafda9291e46970298a6c74dc5d1",
+        "git": "aadef44aae7618d73f306aad0359922880f490db",
+        "bytes": 10587
+      }
+    },
+    "src/components/TenantDepthFixtureControls.test.tsx": {
+      "pre": null,
+      "post": {
+        "sha256": "e52f4cfd25bc8c70d15541b139ec0dcbac1de3ff17e4d63bc69b3c337d1d7aa2",
+        "git": "ff9bc360ec4b26a7240327c8d69b4630602a8e6a",
+        "bytes": 3652
+      }
+    },
+    "src/components/ThreePreview.tsx": {
+      "pre": {
+        "sha256": "1727f9646d3b5510bcc7a25cb07a293b8edce23e85471ee87b38d6b93ac9c5e3",
+        "git": "4ac3e996e744c0b3f4403c6fba8045bdc736c302",
+        "bytes": 1390706
+      },
+      "post": {
+        "sha256": "750b9caa6d84b7fb43c064ca45682345aae7ce11fb6ee622e93b99e6b11decac",
+        "git": "feed7e5ac36cb648dbda2cd53b06bf9d251776d1",
+        "bytes": 1397501
+      }
+    },
+    "src/lib/tenantConceptThreeProof.ts": {
+      "pre": {
+        "sha256": "76a2a045f3a04a024fd83f0ccd958bf02c14e81e66623d729ab16cdaa6d09009",
+        "git": "3f7de7e131974301f8f6280921f08dad36eb0074",
+        "bytes": 12363
+      },
+      "post": {
+        "sha256": "84ca58694f74e142b348db0d41e634e76c68a3e061ba6d5d16ea0b49901f6e55",
+        "git": "6a9bcbabac0a9ca08fe71f692afdb7fee8584f3a",
+        "bytes": 12757
+      }
+    },
+    "src/lib/tenantDepthConceptAdmission.ts": {
+      "pre": {
+        "sha256": "00bddedd6606833a54dbfe7891144f65e1f74efa329f44b4445f8d11305f7f16",
+        "git": "76350fcba1061efc339a2f4495dd58abd38c539e",
+        "bytes": 3282
+      },
+      "post": {
+        "sha256": "a6ea57d82d264f47b0993d8f7a057a5143b550bf9f281e722744fdc3342527c4",
+        "git": "aad4b053929892222b0da25dc33192c1260f4558",
+        "bytes": 3359
+      }
+    },
+    "src/lib/tenantDepthFixtureAdmission.test.ts": {
+      "pre": null,
+      "post": {
+        "sha256": "91a0cd118cf4ac40ea303f7e1f1a76fe729857ff954681f043f21832e7700087",
+        "git": "b888a38522f4efafbc31961c1b3b9e79290f6ac7",
+        "bytes": 8985
+      }
+    },
+    "src/lib/tenantDepthFixtureAdmission.ts": {
+      "pre": null,
+      "post": {
+        "sha256": "1c35e1ace489ad2f89dcb4e051d5bed2d47f74acc08fb59aecd4f54a156289c5",
+        "git": "75accbc0234bfad41406069f737d7f21a4cd2dd2",
+        "bytes": 7042
+      }
+    },
+    "src/lib/tenantDepthFixturePreflight.ts": {
+      "pre": null,
+      "post": {
+        "sha256": "a7260130b6b72551cb5159df50a8834b2a230fbed104b470bebeeefcc1323c0e",
+        "git": "86fc94ac9113e59f6854a8f4f22303c73b0301d2",
+        "bytes": 3424
+      }
+    },
+    "src/lib/tenantDepthFixtureScene.test.ts": {
+      "pre": null,
+      "post": {
+        "sha256": "6155dd714b882556b6069291385b5435df64b6f86fa89077b65a12f471bece44",
+        "git": "008d9571cecd95c4424ae0d8f085ff9af4fd2505",
+        "bytes": 8827
+      }
+    },
+    "src/lib/tenantDepthFixtureScene.ts": {
+      "pre": null,
+      "post": {
+        "sha256": "389d67e262e849be9bcfaee1a76726a0438e555c1f32ee81811de4fcb3a2c368",
+        "git": "f1871fafb2c381b22a0568e1728564d5b0febeac",
+        "bytes": 12158
+      }
+    },
+    "src/lib/tenantExistingDfgLease.test.ts": {
+      "pre": null,
+      "post": {
+        "sha256": "fd5a9918d8020ec77f2529194c05c44a8a596b771fae63e31bef88bdaa101b70",
+        "git": "20608847c74d6af2c38d94c1e051fd5f94572c7d",
+        "bytes": 1352
+      }
+    },
+    "src/lib/tenantExistingDfgLease.ts": {
+      "pre": null,
+      "post": {
+        "sha256": "1f62be5a2a6f87feb1863baa1ec8672506f50bd7ab5425dc2cc10405b040cdbf",
+        "git": "3ea84fcf31768f0efaa45c3db4983ee16b2250d3",
+        "bytes": 4937
+      }
+    },
+    "src/lib/useTenantFixturePreparation.ts": {
+      "pre": null,
+      "post": {
+        "sha256": "fff62275adef6db6958128e2adb913ee23186e69652acc806db267e5eb09f6c0",
+        "git": "f8bd8c00f7774f6a6e6d48239ae6a67b3144cef9",
+        "bytes": 3870
+      }
+    }
+  },
+  "onlyChangesFromPrevious": {
+    "src/lib/tenantExistingDfgLease.ts": {
+      "pre": {
+        "sha256": "1efb31b8c68046464a49fb8f8920795ba0a6a9b4669c1b2631675e01cf1a3ff3",
+        "git": "b56587fe00d0db0d8c46b137d5e7d928bd76b94d",
+        "bytes": 4914
+      },
+      "post": {
+        "sha256": "1f62be5a2a6f87feb1863baa1ec8672506f50bd7ab5425dc2cc10405b040cdbf",
+        "git": "3ea84fcf31768f0efaa45c3db4983ee16b2250d3",
+        "bytes": 4937
+      }
+    },
+    "src/lib/tenantFrontageElevationPdf.test.ts": {
+      "pre": {
+        "sha256": "28b6e6f82c238b04c8159f05b8bf694e5c1d75ed5f11ce0de3e05b7f3403c8d9",
+        "git": "534035f223dcf1053ef1ed6c532430f51cd8beea",
+        "bytes": 4989
+      },
+      "post": {
+        "sha256": "f5d0859f2326d81eaafdd94f60175b001d4f8fba1759b765efe70dbf0d72357b",
+        "git": "e8c241bd360d238a2c347a98509e7216678c6fce",
+        "bytes": 5979
+      }
+    },
+    "src/lib/tenantFrontageElevationSvg.test.ts": {
+      "pre": {
+        "sha256": "dceab13d0bfe0b2173516bafad6ae7ffa8da33799f185325a13cd553cd238092",
+        "git": "defa0d839e67205c3d3a53b8fdb3d6fdc7121734",
+        "bytes": 16541
+      },
+      "post": {
+        "sha256": "8a490a47b643dfe060539332e6fe685115b0ca5f1af1acbd721e8d673d8c7a6a",
+        "git": "fb422aca85bdf8abc6d9cb0168f377888d3455b1",
+        "bytes": 18095
+      }
+    },
+    "src/lib/tenantFrontageElevationSvg.ts": {
+      "pre": {
+        "sha256": "c3f39147f413f24ef92859d2a0359c89df2604b3047039edeebaa80ccbff7548",
+        "git": "42d13d337e6819c798ee0b3ccf5712de4964d61c",
+        "bytes": 21510
+      },
+      "post": {
+        "sha256": "987c2ba124501e275da7cb34c2823c27e69bf7e256d69958ca15124795f2f818",
+        "git": "58d39cd525249112894f731c2c39112d7f40d89b",
+        "bytes": 22334
+      }
+    }
+  },
+  "oldM8ManifestGit": "7a64dd0c98a5258412b04e768a5de7d6067fe880",
+  "priorTarget": "38/38 PASS per root; TS2769 preserved in previous tsc.log",
+  "publicRunnerGit": "a180cba29085c34d1a738d43617297d51eaf71e7"
+}
