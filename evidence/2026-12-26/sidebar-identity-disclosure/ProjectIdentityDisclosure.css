@@ -1,0 +1,38 @@
+/* Local project identity disclosure, with full visible name in the collapsed state. */
+.sidebar .project-identity-disclosure > summary {
+  min-height: 44px;
+  gap: 4px;
+  min-width: 0;
+}
+.sidebar .project-identity-summary-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.sidebar .project-identity-summary-heading > svg {
+  flex: 0 0 auto;
+}
+.sidebar .project-identity-store-type {
+  color: var(--text-dim);
+  font-weight: 500;
+  min-width: 0;
+  margin-inline-start: auto;
+  overflow-wrap: anywhere;
+}
+.sidebar .project-identity-summary-name {
+  grid-column: 1 / -1;
+  color: var(--text-dim);
+  font-size: 11px;
+  font-weight: 500;
+  white-space: pre-wrap;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+/* Avoid showing the same name twice while the actual editor is exposed.
+ * The summary's complete accessible name/title remain available. */
+.sidebar .project-identity-disclosure[open] > summary > .project-identity-summary-name {
+  display: none;
+}

@@ -1,0 +1,73 @@
+{
+  "scope": "static 320 depth-only responsive patch; existing app source, desktop/390 prior proof, normal fit, renderer gates unchanged; no execution",
+  "base": "/workspace/scratch/ccdb7c42ce26/radio-adopted-tenant-depth-app-current",
+  "changes": {
+    "src/components/TenantDepthConceptControls.css": {
+      "pre": "8bbf23c9dbd00391e6cf6df90d8750733577bb74f7dcbf301b939039756d5054",
+      "post": "644eafa9a4b9eb157d3167bb2dad6d83cc71c4328c0df3cf706d114dca939b39"
+    },
+    "src/components/TenantDepthConceptControls.tsx": {
+      "pre": "7bfbe28f5d9d9a735c9336fe15e2967b0c3156d78f1980d0f9661d6b6a5b96d7",
+      "post": "8500735a747f6c25c7fd54359f96c8e292379b5caaeab6a5f5be2ed4196a886d"
+    },
+    "src/components/ThreePreview.tsx": {
+      "pre": "6dc87dd47672f946b3a199352c2ccff9d057111d8c0013c27524f35faf65a79d",
+      "post": "88a362e662289527a80935c7906f414196bbe87fbb748233b6fce637d625efed"
+    },
+    "src/components/TenantDepthConceptControls.test.tsx": {
+      "pre": "8454238367f19e915cbf7b9022e8e45016cefdaeb868edfc36d9220907d53d83",
+      "post": "612b691dc9fc608420482678579903c2158fae99c851e8713e42b207e00bf795"
+    }
+  },
+  "runnerSHA256": "38f11765788e3552b2aa267b219a9c1ec46b0502378a3137bc292140ca788e39",
+  "oldRunnerSHA256": "a53cb3638683875bd91767a9d5db7a4e3d20f48ce051b43c80e1d516b93184f8",
+  "old320HOLDReceiptSHA256": "0bc4b0362772894db6ca568b3366f84fb493a0ad78cacfe8936e6c52e2228664",
+  "actual320BeforeLayout": {
+    "canvas": {
+      "x": 0,
+      "y": 106,
+      "width": 320,
+      "height": 542,
+      "top": 106,
+      "right": 320,
+      "bottom": 648,
+      "left": 0
+    },
+    "overlays": [
+      {
+        "x": 6,
+        "y": 31.296875,
+        "width": 308,
+        "height": 580.703125,
+        "top": 31.296875,
+        "right": 314,
+        "bottom": 612,
+        "left": 6
+      },
+      {
+        "x": 10,
+        "y": 116,
+        "width": 300,
+        "height": 76.390625,
+        "top": 116,
+        "right": 310,
+        "bottom": 192.390625,
+        "left": 10
+      },
+      {
+        "x": 10,
+        "y": 602.3125,
+        "width": 300,
+        "height": 37.6875,
+        "top": 602.3125,
+        "right": 310,
+        "bottom": 640,
+        "left": 10
+      }
+    ],
+    "docWidth": 320,
+    "viewport": 320
+  },
+  "scopeBreakpoint": "max-width:360px only; 390/desktop DOM layout preserved with display:contents and hidden short labels",
+  "rayGateUnchanged": true
+}
