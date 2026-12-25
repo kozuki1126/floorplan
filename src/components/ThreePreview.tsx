@@ -1,4 +1,4 @@
-import { forwardRef, useEffect, useImperativeHandle, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { forwardRef, useEffect, useImperativeHandle, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { orderedRayFixtureCandidates, sampleRayPosition, raySampleStillCurrent, rayClientPosition, sameRayCandidates, type LastRaySample, type RaySampleContext, type RayFixtureResult } from '../lib/rayOverlapSelection';
 import { Box, Eye, EyeOff, Footprints, Layers3, Magnet, Move3D, Rotate3D, RotateCw, Scan, View } from 'lucide-react';
 import * as THREE from 'three';
@@ -3199,6 +3199,40 @@ export function cameraForSceneCapture(
   const captureCamera = cameraForCapture(camera, aspect);
   if (preset !== 'walk') fitCameraForBounds(captureCamera, project, preset, visibleBounds, aspect);
   return captureCamera;
+}
+
+/** Presentation only: preserve exact fallback reasons and native accessibility semantics.
+ * Unknown future notices remain fully visible rather than being shortened speculatively. */
+export function compactThreeQualityFallbackLabel(notice:string,software:boolean):string|null {
+  switch(notice){
+    case 'この描画環境では高品質を安全に準備できないため、軽量表示を継続しています。':
+      return software?'軽量表示・GPU未認証':'軽量表示・環境未確認';
+    case '描画プログラムの安定確認が完了しなかったため、安全な軽量表示を継続しています。':
+      return software?'軽量表示・安定未確認・GPU未認証':'軽量表示・安定未確認';
+    case '高品質候補を安全に確定できなかったため、軽量表示を継続しています。':
+      return software?'軽量表示・品質未確定・GPU未認証':'軽量表示・品質未確定';
+    default:return null;
+  }
+}
+
+export function ThreeQualityFallbackStatus({notice,software}:{notice:string;software:boolean}){
+  const compact=compactThreeQualityFallbackLabel(notice,software),reason=software?'software-webgl':'candidate-validation';
+  const statusStyle:CSSProperties={maxWidth:'min(390px, 70vw)',whiteSpace:'normal',lineHeight:1.4};
+  if(compact===null)return <span className="model-asset-badge" role="status" aria-live="polite" aria-atomic="true" data-quality-fallback-notice={reason} style={statusStyle}>{notice}</span>;
+  return <div data-quality-fallback-compact="true" style={{display:'inline-flex',alignItems:'center',flexWrap:'wrap',gap:4,maxWidth:'100%',minWidth:0}}>
+    <span className="three-quality-fallback-status-slot" style={{display:'contents'}}>
+    <span className="model-asset-badge" role="status" aria-live="polite" aria-atomic="true" data-quality-fallback-notice={reason} title={notice} style={{...statusStyle,fontSize:11}}>
+      <span aria-hidden="true">{compact}</span><span className="sr-only">{notice}{software?' GPU性能・高品質描画は未認証です。':''}</span>
+    </span>
+    </span>
+    <details data-quality-fallback-details="true" style={{maxWidth:'100%',minWidth:0,flex:'0 1 auto'}} onKeyDown={event=>{if(event.key==='Escape'&&event.currentTarget.open){event.preventDefault();event.stopPropagation();event.currentTarget.open=false;event.currentTarget.querySelector('summary')?.focus();}}}>
+      <summary aria-label="描画状態の詳細" title="軽量表示の理由と未確認事項を表示" style={{display:'inline-flex',alignItems:'center',justifyContent:'center',minWidth:44,minHeight:44,padding:'0 6px',boxSizing:'border-box',cursor:'pointer',listStyle:'none',fontSize:11,color:'var(--text)',border:'1px solid var(--border)',borderRadius:6,background:'rgba(22,32,35,.92)'}}>詳細</summary>
+      <div role="region" aria-label="描画状態の詳細" style={{width:'min(310px, calc(100vw - 44px))',maxWidth:'100%',marginTop:4,boxSizing:'border-box',padding:10,border:'1px solid var(--border)',borderRadius:8,background:'#18262d',color:'#e3ebe8',fontSize:12,lineHeight:1.5,whiteSpace:'normal',overflowWrap:'anywhere'}}>
+        <p style={{margin:0}}>{notice}</p>
+        {software&&<p style={{margin:'6px 0 0'}}>GPU性能・高品質描画は未認証です。</p>}
+      </div>
+    </details>
+  </div>;
 }
 
 export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(function ThreePreview(
@@ -6937,18 +6971,7 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
             選択階の天井直付未確認 {unconfirmedDirectCeilingCount}件（FL未確認・仮表示対象）
           </span>
         )}
-        {qualityFallbackNotice && (
-          <span
-            className="model-asset-badge"
-            role="status"
-            aria-live="polite"
-            aria-atomic="true"
-            data-quality-fallback-notice={webglRendererClass === 'software' ? 'software-webgl' : 'candidate-validation'}
-            style={{ maxWidth: 'min(390px, 70vw)', whiteSpace: 'normal', lineHeight: 1.4 }}
-          >
-            {qualityFallbackNotice}
-          </span>
-        )}
+        {qualityFallbackNotice && <ThreeQualityFallbackStatus notice={qualityFallbackNotice} software={webglRendererClass==='software'}/>}
         {qualitySwitchPending && (
           <span className="model-asset-badge" role="status" aria-live="polite" aria-atomic="true" data-quality-switch-feedback="pending">
             3D品質を切替中…

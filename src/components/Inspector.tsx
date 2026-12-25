@@ -1,3 +1,4 @@
+import './InspectorReferenceCompact.css';
 import { FixtureSpecificationCard } from './FixtureSpecificationCard';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Copy, Lock, LockOpen, RotateCw, Search, Trash2, X } from 'lucide-react';
@@ -22,7 +23,7 @@ import type {
   ZoneKind,
 } from '../types';
 import { formatArea, zoneArea, fixturePolygon } from '../lib/geometry';
-import { FLOOR_WALL_GAPS_MM, CEILING_PANEL_PRESET_ID, XFX_LIGHT_PRESET_ID, isVisualOnlyXfxLight, QT300_PRESET_ID, isVisualOnlyQt300, qt300Nominal, hasGroundedQt300Reference, QT30H_PRESET_ID, isVisualOnlyQt30h, qt30hNominal, hasGroundedQt30hReference, MIH02C_PRESET_ID, isMih02cReference, mih02cNominal, hasGroundedMih02cReference, MOD2_PRESET_ID, isMod2Reference, mod2Nominal, hasGroundedMod2Reference, CIMBALI_M26_PRESET_ID, isCimbaliM26Reference, cimbaliM26Nominal, hasGroundedCimbaliM26Reference, SSC05MSD_PRESET_ID, isSsc05msdReference, ssc05msdNominal, hasGroundedSsc05msdReference, SSU1_PRESET_ID, isVisualOnlySsu1, ssu1Nominal, hasGroundedSsu1Reference, directCeilingReferenceHostElevation, VISUAL_ONLY_RICE_CART_PRESET_ID, isVisualOnlyRiceCart, VISUAL_ONLY_HANDWASH_PRESET_ID, isVisualOnlyHandwashStand, VISUAL_ONLY_WASTEBIN_PRESET_ID, isVisualOnlyWastebin, VISUAL_ONLY_TEA_DISPENSER_PRESET_ID, isVisualOnlyTeaDispenser, isVisualOnlyKnifeCabinet, isVisualOnlyDishDispenser, isVisualOnlyXCart, isVisualOnlyUmbrellaStand, isVisualOnlyGuidePole, isVisualOnlySign, isVisualOnlyBakeryCart, isVisualOnlySupportChair, isVisualOnlyThreeSeatBench, isVisualOnlyShoppingCart, isVisualOnlyFoldedBasket, isVisualOnlyGarmentRack, isVisualOnlyFittingRoom, isVisualOnlyShoeMirrorStool, isVisualOnlyDigitalAFrame, isVisualOnlyDoubleBowlSink, doubleBowlSinkNominal, isVisualOnlyMshcRamp, mshcRampNominal, VISUAL_ONLY_MSHC_RAMP_PRESET_ID, measureDoubleBowlSinkReferencePoints, measureFixtureFrontProjection, measureFixtureLongitudinalEndClearance, parseFloorWallGapMm, measureFixtureAuthoredEnvelope, COLD_WORKTABLE_PRESET_ID, isColdWorktableFixture, RFT_COLD_FREEZER_PRESET_ID, isRftColdFreezerReference, SAR_OPEN_GLASS_PRESET_ID, isSarOpenGlassReference, sarOpenGlassNominal, MGTX_NOMINAL_PRESET_ID, isMgtxNominalReference, mgtxNominal, WIRE_WAGON_PRESET_ID, isWireWagonReference, wireWagonNominal, JCMC310_PRESET_ID, isJcmc310ClosedReference, jcmc310ClosedNominal, CL513_PRESET_ID, isCl513ClosedReference, cl513ClosedNominal, BASKET_STAND_PRESET_ID, isBasketStandReference, basketStandNominal, KALLAX_UPRIGHT_PRESET_ID, isKallaxUprightReference, kallaxUprightNominal, BILLY_PRESET_ID, isBillyKnownFamily, isBillyAnchoringReference, billyNominal, MEHX_CLOSED_PRESET_ID, isMehxClosedReference, mehxClosedNominal, YH650_PRESET_ID, isYh650Reference, yh650Nominal, hasValidYh650WallReference, JTSB116LH_PRESET_ID, isJtsb116lhReference, jtsb116lhNominal, hasValidJtsb116lhWallReference, GK2509S3_PRESET_ID, isGk2509s3Reference, gk2509s3Nominal, hasValidGk2509s3WallReference, BKW62K_PRESET_ID, isBkw62kOpenReference, bkw62kOpenNominal, hasValidBkw62kWallReference, DAIKIN_CLOSED_PRESET_ID, isDaikinClosedReference, daikinClosedNominal, hasValidDaikinWallReference, BSM126R_BG_PRESET_ID, isBsm126rBgReference, bsm126rBgNominal, FRBC121EB_CLOSED_PRESET_ID, isFrbc121ebClosedReference, frbc121ebClosedNominal, AGV_G390X_PRESET_ID, isAgvG390xReference, agvG390xNominal, ZAP_A25706_PRESET_ID, isZapA25706Reference, zapA25706Nominal, isKzDoubleReference, isKzPresetId, kzDoubleNominal, KZ1200_PRESET_ID, FOS_SINGLE_PRESET_ID, isFosSingleReference, fosSingleNominal, VEDBO_PRESET_ID, isVedboWhiteReference, vedboWhiteNominal, TRE3S120_BG_PRESET_ID, isTre3s120BgReference, tre3s120BgNominal, BW126_BG_PRESET_ID, isBw126BgReference, bw126BgNominal, FT90_CLOSED_PRESET_ID, isFt90ClosedReference, ft90ClosedNominal, H80_OPEN_DRAWER_PRESET_ID, isH80OpenDrawerReference, h80OpenDrawerNominal, OKAMURA_6H_SINGLE_PRESET_ID, isOkamura6hSingleReference, okamura6hSingleNominal, EPD_CLOSED_PRESET_ID, isEpdClosedReference, epdClosedNominal, BYFP_VISIBLE_PRESET_ID, isByfpVisibleReference, byfpVisibleNominal, fixtureSupportPlane, ceilingPanelHostElevation, isCeilingPanelFixture, measureFloorFixturePair, canMeasureFloorFixtureWall, measureFloorFixtureWall, measureSurfaceFixtureSupport, measureSurfaceSiblingSpacing, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, planPreciseSurfaceFixtureInPlaceRotation, planSurfaceFixtureLocalNudge, SURFACE_ROTATION_ANGLES, SURFACE_ALIGN_GAPS_MM, type SurfaceAlignMode, type SurfaceDuplicateSide, isFloorFixtureAlignmentReference, type FloorFixtureReferenceDatum, canPreciselyNudgeFixture, fixturePlacementBaseElevation, fixturePlacementMode, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable } from '../lib/fixturePlacement';
+import { FLOOR_WALL_GAPS_MM, NKB120_PRESET_ID, CEILING_PANEL_PRESET_ID, XFX_LIGHT_PRESET_ID, isVisualOnlyXfxLight, QT300_PRESET_ID, isVisualOnlyQt300, qt300Nominal, hasGroundedQt300Reference, QT30H_PRESET_ID, isVisualOnlyQt30h, qt30hNominal, hasGroundedQt30hReference, MIH02C_PRESET_ID, isMih02cReference, mih02cNominal, hasGroundedMih02cReference, MOD2_PRESET_ID, isMod2Reference, mod2Nominal, hasGroundedMod2Reference, CIMBALI_M26_PRESET_ID, isCimbaliM26Reference, cimbaliM26Nominal, hasGroundedCimbaliM26Reference, SSC05MSD_PRESET_ID, isSsc05msdReference, ssc05msdNominal, hasGroundedSsc05msdReference, SSU1_PRESET_ID, isVisualOnlySsu1, ssu1Nominal, hasGroundedSsu1Reference, directCeilingReferenceHostElevation, VISUAL_ONLY_RICE_CART_PRESET_ID, isVisualOnlyRiceCart, VISUAL_ONLY_HANDWASH_PRESET_ID, isVisualOnlyHandwashStand, VISUAL_ONLY_WASTEBIN_PRESET_ID, isVisualOnlyWastebin, VISUAL_ONLY_TEA_DISPENSER_PRESET_ID, isVisualOnlyTeaDispenser, isVisualOnlyKnifeCabinet, isVisualOnlyDishDispenser, isVisualOnlyXCart, isVisualOnlyUmbrellaStand, isVisualOnlyGuidePole, isVisualOnlySign, isVisualOnlyBakeryCart, isVisualOnlySupportChair, isVisualOnlyThreeSeatBench, isVisualOnlyShoppingCart, isVisualOnlyFoldedBasket, isVisualOnlyGarmentRack, isVisualOnlyFittingRoom, isVisualOnlyShoeMirrorStool, isVisualOnlyDigitalAFrame, isVisualOnlyDoubleBowlSink, doubleBowlSinkNominal, isVisualOnlyMshcRamp, mshcRampNominal, VISUAL_ONLY_MSHC_RAMP_PRESET_ID, measureDoubleBowlSinkReferencePoints, measureFixtureFrontProjection, measureFixtureLongitudinalEndClearance, parseFloorWallGapMm, measureFixtureAuthoredEnvelope, COLD_WORKTABLE_PRESET_ID, isColdWorktableFixture, RFT_COLD_FREEZER_PRESET_ID, isRftColdFreezerReference, SAR_OPEN_GLASS_PRESET_ID, isSarOpenGlassReference, sarOpenGlassNominal, MGTX_NOMINAL_PRESET_ID, isMgtxNominalReference, mgtxNominal, WIRE_WAGON_PRESET_ID, isWireWagonReference, wireWagonNominal, JCMC310_PRESET_ID, isJcmc310ClosedReference, jcmc310ClosedNominal, CL513_PRESET_ID, isCl513ClosedReference, cl513ClosedNominal, BASKET_STAND_PRESET_ID, isBasketStandReference, basketStandNominal, KALLAX_UPRIGHT_PRESET_ID, isKallaxUprightReference, kallaxUprightNominal, BILLY_PRESET_ID, isBillyKnownFamily, isBillyAnchoringReference, billyNominal, MEHX_CLOSED_PRESET_ID, isMehxClosedReference, mehxClosedNominal, YH650_PRESET_ID, isYh650Reference, yh650Nominal, hasValidYh650WallReference, JTSB116LH_PRESET_ID, isJtsb116lhReference, jtsb116lhNominal, hasValidJtsb116lhWallReference, GK2509S3_PRESET_ID, isGk2509s3Reference, gk2509s3Nominal, hasValidGk2509s3WallReference, BKW62K_PRESET_ID, isBkw62kOpenReference, bkw62kOpenNominal, hasValidBkw62kWallReference, DAIKIN_CLOSED_PRESET_ID, isDaikinClosedReference, daikinClosedNominal, hasValidDaikinWallReference, BSM126R_BG_PRESET_ID, isBsm126rBgReference, bsm126rBgNominal, FRBC121EB_CLOSED_PRESET_ID, isFrbc121ebClosedReference, frbc121ebClosedNominal, AGV_G390X_PRESET_ID, isAgvG390xReference, agvG390xNominal, ZAP_A25706_PRESET_ID, isZapA25706Reference, zapA25706Nominal, isKzDoubleReference, isKzPresetId, kzDoubleNominal, KZ1200_PRESET_ID, FOS_SINGLE_PRESET_ID, isFosSingleReference, fosSingleNominal, VEDBO_PRESET_ID, isVedboWhiteReference, vedboWhiteNominal, TRE3S120_BG_PRESET_ID, isTre3s120BgReference, tre3s120BgNominal, BW126_BG_PRESET_ID, isBw126BgReference, bw126BgNominal, FT90_CLOSED_PRESET_ID, isFt90ClosedReference, ft90ClosedNominal, H80_OPEN_DRAWER_PRESET_ID, isH80OpenDrawerReference, h80OpenDrawerNominal, OKAMURA_6H_SINGLE_PRESET_ID, isOkamura6hSingleReference, okamura6hSingleNominal, EPD_CLOSED_PRESET_ID, isEpdClosedReference, epdClosedNominal, BYFP_VISIBLE_PRESET_ID, isByfpVisibleReference, byfpVisibleNominal, fixtureSupportPlane, ceilingPanelHostElevation, isCeilingPanelFixture, measureFloorFixturePair, canMeasureFloorFixtureWall, measureFloorFixtureWall, measureSurfaceFixtureSupport, measureSurfaceSiblingSpacing, planSurfaceFixtureCenterTransfer, planSurfaceFixtureInPlaceRotation, planPreciseSurfaceFixtureInPlaceRotation, planSurfaceFixtureLocalNudge, SURFACE_ROTATION_ANGLES, SURFACE_ALIGN_GAPS_MM, type SurfaceAlignMode, type SurfaceDuplicateSide, isFloorFixtureAlignmentReference, type FloorFixtureReferenceDatum, canPreciselyNudgeFixture, fixturePlacementBaseElevation, fixturePlacementMode, hasGroundedGeometricSupport, isSupportFixture, isSurfacePlaceable } from '../lib/fixturePlacement';
 import { createZoneShapePreset2D, type ZoneShapePreset2D } from '../lib/zoneShapePresets2D';
 import { LengthInput } from './LengthInput';
 import { FixtureUnitCostInput, fixtureUnitCostReference } from './FixtureUnitCostInput';
@@ -75,14 +76,33 @@ const MEHX_FULL_REFERENCE_DETAIL='開扉411/392mmは別の図面参考で、開�
 /** Selected-fixture metadata display only. Native disclosure state is local and
  * intentionally not a project field or history action. Critical statuses are
  * always visible; detailed registered/edit coordinates are on demand. */
-export function FixtureModelReferenceCard({status,legacyUpgradeBlockReason,lateral,geometryReferenceAdmission,geometryReferenceContextBlock,geometryReferenceModeToken}:{status:FixtureModelReferenceStatus;legacyUpgradeBlockReason?:string;lateral?:boolean;geometryReferenceAdmission?:GeometryReferenceAdmission;geometryReferenceContextBlock?:string|null;geometryReferenceModeToken?:string}) {
+export function FixtureModelReferenceCard({status,legacyUpgradeBlockReason,lateral,geometryReferenceAdmission,geometryReferenceContextBlock,geometryReferenceModeToken,compactProfile}:{status:FixtureModelReferenceStatus;legacyUpgradeBlockReason?:string;lateral?:boolean;geometryReferenceAdmission?:GeometryReferenceAdmission;geometryReferenceContextBlock?:string|null;geometryReferenceModeToken?:string;compactProfile?:'nkb120'}) {
   const [geometryOpen,setGeometryOpen]=useState(false);
   const summary=summarizeFixtureModelReference(status);
   const attention=summary.attention||Boolean(legacyUpgradeBlockReason);
   const mobileMehxReference=status.dimensionScope==='derived-closed-body-with-handle-open-installation-clearance-unverified'&&!status.closedFreezerHandleReference;
   const abnormalDimension=status.dimensionStatus==='mismatch'||status.dimensionStatus==='within-tolerance'||status.dimensionStatus==='unknown';
-  return <section className="model-reference-card" data-attention={attention} aria-label="実寸モデル参照情報">
+  // One source-backed pilot only. Any edited, legacy, unassigned or unsupported
+  // state falls through to the unchanged full warning presentation.
+  const compactNkb120=compactProfile==='nkb120'&&status.reference?.startsWith('NKB-120 / ')===true
+    &&status.referenceConditionsMatch&&status.registrationStatus==='matched'&&status.dimensionStatus==='exact'
+    &&status.placementStatus==='matched'&&status.shapeStatus==='matched'&&status.rows.length===3
+    &&!attention&&!!status.referenceNote;
+  const scopeText=geometryReferenceAdmission&&geometryReferenceAdmission.status!=='unsupported'?'上記は登録情報・図面照合のみ。実GLB形状と描画状態は別判定です。':'登録情報・図面照合のみ。GLB本体・3D表示・現物・施工は未確認。';
+  return <section className="model-reference-card" data-attention={attention} {...(compactNkb120?{'data-presentation':'compact-nkb120'}:{})} aria-label="実寸モデル参照情報">
     <div className="model-reference-summary" role="status" aria-label="実寸モデル参照と編集寸法">
+      {compactNkb120?<div className="reference-compact-stack">
+        <div className="reference-compact-title"><strong className="model-reference-headline">NKB-120</strong><span className="reference-compact-badge">登録・図面一致</span></div>
+        <div className="reference-compact-measurements" role="group" aria-label={summary.dimensionLine??'登録外形寸法'}>
+          {status.rows.map(row=><div className="reference-compact-measurement" key={row.axis}><span>{row.axis}（mm）</span><strong>{modelStatusMm(row.registeredMm)}</strong></div>)}
+        </div>
+        <div className="reference-compact-facts">
+          <span>棚位置・枠・車輪・色は推定</span>
+          <span>メーカー棚30kg/段・資料値のみ</span>
+          <span>メーカー価格未確認</span>
+        </div>
+        <div className="reference-compact-caution"><strong>未認証</strong><span>支持・荷重・移動・施工ほか</span></div>
+      </div>:<>
       <strong className="model-reference-headline">{status.headline}</strong>
       {summary.showRegistration&&<span>{status.registration}</span>}
       {summary.dimensionLine&&<span className={abnormalDimension?'model-reference-warning':undefined}>{summary.dimensionLine}</span>}
@@ -91,18 +111,20 @@ export function FixtureModelReferenceCard({status,legacyUpgradeBlockReason,later
       {summary.showPlacement&&<span className="model-reference-warning">{status.placement}</span>}
       {summary.showReferenceNote&&status.referenceNote&&(mobileMehxReference?<><span className="mehx-desktop-only">{status.referenceNote}</span><span className="mehx-mobile-only">開扉・設置占有／動作・荷重・施工未確認。</span></>:<span>{status.referenceNote}</span>)}
       {legacyUpgradeBlockReason&&<span className="model-reference-warning">専用モデル切替不可：{legacyUpgradeBlockReason}</span>}
+      </>}
     </div>
-    <p className="model-reference-scope">{geometryReferenceAdmission&&geometryReferenceAdmission.status!=='unsupported'?'上記は登録情報・図面照合のみ。実GLB形状と描画状態は別判定です。':'登録情報・図面照合のみ。GLB本体・3D表示・現物・施工は未確認。'}</p>
+    <p className="model-reference-scope">{compactNkb120?'登録・図面照合のみ。3D・現物は別確認。':scopeText}</p>
     {geometryReferenceAdmission&&geometryReferenceAdmission.status!=='unsupported'&&<details className="model-reference-details" open={geometryOpen} onToggle={event=>setGeometryOpen(event.currentTarget.open)}>
       <summary onKeyDown={event=>{if(event.key===' '||event.code==='Space')event.stopPropagation();}}>実GLB形状の独立確認（Near）</summary>
       {geometryOpen&&<FixtureGeometryInspectionCard key={geometryReferenceModeToken} admission={geometryReferenceAdmission} contextBlock={geometryReferenceContextBlock??null}/>}
     </details>}
     <details className="model-reference-details">
-      <summary onKeyDown={event=>{
+      <summary {...(compactNkb120?{'aria-label':'登録・編集寸法の詳細','aria-description':'メーカー資料・留意事項'}:{})} onKeyDown={event=>{
         // Space is native disclosure activation here, not the editor's window-level pan shortcut.
         if(event.key===' '||event.code==='Space')event.stopPropagation();
-      }}><span>登録・編集寸法の詳細</span></summary>
+      }}><span>登録・編集寸法の詳細{compactNkb120&&<small className="reference-compact-disclosure-note">メーカー資料・留意事項</small>}</span></summary>
       <div className="model-reference-detail-body">
+        {compactNkb120&&<><strong>{status.headline}</strong><span>{status.registration}</span><span>{summary.dimensionLine}</span><span>{scopeText}</span></>}
         {status.reference&&<span>寸法台帳：{status.reference}</span>}
         {status.rows.length>0&&<>
           <small>登録 → 編集（差）／mm</small>
@@ -112,7 +134,7 @@ export function FixtureModelReferenceCard({status,legacyUpgradeBlockReason,later
         </>}
         {status.shape&&<span>{status.shape}</span>}
         <span>{status.placement}</span>
-        {status.referenceNote&&!summary.showReferenceNote&&<span>{status.referenceNote}</span>}
+        {status.referenceNote&&(!summary.showReferenceNote||compactNkb120)&&<span>{status.referenceNote}</span>}
         {mobileMehxReference&&summary.showReferenceNote&&status.referenceNote&&<span className="mehx-mobile-only">{status.referenceNote}</span>}
         {lateral&&<span>閉扉外観の独自近似。載置支持対象外・開閉・耐荷重は未認証。</span>}
       </div>
@@ -890,6 +912,7 @@ export function Inspector({
             </div>
           </div>
           {modelReferenceStatus&&<FixtureModelReferenceCard key={fixture.id} status={modelReferenceStatus} geometryReferenceAdmission={geometryReferenceAdmission} geometryReferenceContextBlock={geometryReferenceContextBlock} geometryReferenceModeToken={geometryReferenceModeToken}
+            compactProfile={fixture.assetPresetId===NKB120_PRESET_ID?'nkb120':undefined}
             lateral={fixture.assetPresetId===LATERAL_SHOWCASE_PRESET}
             legacyUpgradeBlockReason={fixture.shapeKey==='shelf-glass'&&showcaseUpgradeStatus?.status==='blocked'?showcaseUpgradeStatus.detail:fixture.shapeKey==='aircon-wall'&&nocriaUpgradeStatus?.status==='blocked'?nocriaUpgradeStatus.detail:undefined}/>}
           <FixtureSpecificationCard fixture={fixture} fixtureTypes={fixtureTypes} disabled={readOnly||fixture.locked} onUpdate={patch=>onUpdateFixture(fixture.id,patch)}/>

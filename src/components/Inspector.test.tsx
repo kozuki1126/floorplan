@@ -4,6 +4,8 @@ import { createFixtureFromPreset, findAssetPreset } from '../data/fixtureAssets'
 import { renderToStaticMarkup } from 'react-dom/server';
 import type { Fixture } from '../types';
 import { inspectFixtureModelReference } from '../lib/fixtureModelStatus';
+import { builtinAssetForPreset } from '../lib/builtinAssets';
+import { fixtureTypeFromFixture } from '../data/architecture';
 
 describe('catalog model availability', () => {
   it('distinguishes the manufacturer-envelope originals from illustrative proxy presets', () => {
@@ -290,4 +292,45 @@ it('labels the stationary three-basket stand and its independent reference baske
  expect(status.detail).toContain('290×330×200mm×3');
  expect(status.detail).toContain('FL90/350/610mm独自参考');
  expect(status.detail).toContain('載置支持・荷重');
+});
+
+describe('NKB-120 exact reference inspector hierarchy (presentation pilot only)',()=>{
+  const id='aichi-display-nkb120-back-open-box-shelf-reference';
+  const original=()=>createFixtureFromPreset(findAssetPreset(id)!,3,4);
+  function actualStatus(fixture:Fixture) {
+    // Use the exact existing source-backed built-in registration, not a fabricated matched status.
+    const asset=builtinAssetForPreset(id)!;
+    const f={...fixture,fixtureTypeId:'nkb120-inspector-qa'};
+    return inspectFixtureModelReference(f,{fixtures:[f],fixtureTypes:[{...fixtureTypeFromFixture(f),id:'nkb120-inspector-qa',assetModelId:asset.id}],assets:[asset]})!;
+  }
+  it('makes numeric outer dimensions and all material safety limits visible, retains original source words in the closed native detail',()=>{
+    const status=actualStatus(original());expect(status.referenceConditionsMatch).toBe(true);expect(status.dimensionStatus).toBe('exact');
+    const before=JSON.stringify(status);
+    const html=renderToStaticMarkup(<FixtureModelReferenceCard status={status} compactProfile="nkb120"/>);
+    expect(html).toContain('data-presentation="compact-nkb120"');
+    const [closed,detail]=html.split('<details');
+    expect(closed).toContain('登録・図面一致');expect(closed).toContain('登録外形一致：1200×600×1500 mm');
+    for(const value of ['幅（mm）','奥行（mm）','高さ（mm）','1200','600','1500','棚位置・枠・車輪・色は推定','メーカー棚30kg/段・資料値のみ','メーカー価格未確認','支持・荷重・移動・施工ほか','未認証','3D・現物は別確認'])expect(closed).toContain(value);
+    expect(closed).not.toContain(status.referenceNote!);expect(detail).toContain(status.referenceNote!);expect(detail).toContain('支持・荷重・移動・扉可動・安定・衛生・施工未認証');expect(detail).toContain(status.headline);expect(detail).toContain(status.registration);
+    expect(detail).toContain('登録・編集寸法の詳細');expect(detail).toContain('メーカー資料・留意事項');expect(detail).not.toMatch(/^[^>]* open[=>]/);
+    expect((html.match(/data-model-dimension=/g)??[]).length).toBe(3);expect(JSON.stringify(status)).toBe(before);
+  });
+  it('preserves complete existing output byte-for-byte for mismatch and unrelated models, even if compact profile requested',()=>{
+    const fixture=original();
+    for(const edited of [{...fixture,width:fixture.width+.0001},{...fixture,model:'NKB-150'},{...fixture,placementMode:'surface' as const},{...fixture,phase:'demolish' as const}]){
+      const status=actualStatus(edited);expect(status.referenceConditionsMatch).toBe(false);
+      expect(renderToStaticMarkup(<FixtureModelReferenceCard status={status} compactProfile="nkb120"/>)).toBe(renderToStaticMarkup(<FixtureModelReferenceCard status={status}/>));
+    }
+    for(const id of ['ikea-billy-80-202','maruzen-mehx-t126-closed632','storeexpress-lateral-showcase-90-180']){
+      const f=createFixtureFromPreset(findAssetPreset(id)!,3,4);
+      const status=inspectFixtureModelReference(f,{fixtures:[f],fixtureTypes:[],assets:[]})!;
+      expect(renderToStaticMarkup(<FixtureModelReferenceCard status={status} compactProfile="nkb120"/>)).toBe(renderToStaticMarkup(<FixtureModelReferenceCard status={status}/>));
+    }
+  });
+  it('fails closed on missing warning source or legacy-block reason, without suppressing the old notice',()=>{
+    const status=actualStatus(original());const noNote={...status,referenceNote:null};
+    expect(renderToStaticMarkup(<FixtureModelReferenceCard status={noNote} compactProfile="nkb120"/>)).toBe(renderToStaticMarkup(<FixtureModelReferenceCard status={noNote}/>));
+    const blocked=renderToStaticMarkup(<FixtureModelReferenceCard status={status} compactProfile="nkb120" legacyUpgradeBlockReason="要確認"/>);
+    expect(blocked).not.toContain('compact-nkb120');expect(blocked).toContain('専用モデル切替不可：要確認');expect(blocked).toContain(status.referenceNote!);
+  });
 });

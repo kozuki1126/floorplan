@@ -4072,6 +4072,16 @@ button.text-danger:disabled {
     gap: 3px;
     padding: 4px;
   }
+  /* Preserve status on row one; details shares row two with existing mobile controls.
+     DOM order remains status, detail, camera/actions, and desktop geometry is untouched. */
+  .three-tools > [data-quality-fallback-compact="true"] { display: contents !important; }
+  .three-tools .three-quality-fallback-status-slot {
+    display: flex !important;
+    flex: 0 0 100%;
+    min-width: 0;
+    align-items: center;
+  }
+  .three-tools [data-quality-fallback-details="true"] { order: 1; }
   .three-tools .model-asset-badge {
     max-width: 100% !important;
     white-space: normal;

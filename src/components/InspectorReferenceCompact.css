@@ -1,0 +1,95 @@
+/* NKB-120 exact registered-reference pilot. Scoped so other product warnings,
+   generic inspector, destructive controls and established layout stay intact. */
+.inspector .model-reference-card[data-presentation="compact-nkb120"] {
+  gap: 8px;
+  padding: 10px;
+}
+.inspector .model-reference-card[data-presentation="compact-nkb120"] .reference-compact-stack {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.inspector .model-reference-card[data-presentation="compact-nkb120"] .reference-compact-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 8px;
+  min-width: 0;
+}
+.inspector .model-reference-card[data-presentation="compact-nkb120"] .reference-compact-title .model-reference-headline {
+  font-size: 15px;
+  letter-spacing: .01em;
+}
+.inspector .model-reference-card[data-presentation="compact-nkb120"] .reference-compact-badge {
+  padding: 2px 6px;
+  border: 1px solid color-mix(in srgb, var(--accent-strong) 55%, var(--border));
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--accent-strong) 9%, transparent);
+  color: var(--accent-strong);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.inspector .model-reference-card[data-presentation="compact-nkb120"] .reference-compact-measurements {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  min-width: 0;
+}
+.inspector .model-reference-card[data-presentation="compact-nkb120"] .reference-compact-measurement {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+  padding: 5px 4px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--bg-input) 72%, transparent);
+  text-align: center;
+}
+.inspector .model-reference-card[data-presentation="compact-nkb120"] .reference-compact-measurement > span {
+  color: var(--text-dim);
+  font-size: 10.5px;
+}
+.inspector .model-reference-card[data-presentation="compact-nkb120"] .reference-compact-measurement > strong {
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+}
+.inspector .model-reference-card[data-presentation="compact-nkb120"] .reference-compact-facts {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--text);
+}
+.inspector .model-reference-card[data-presentation="compact-nkb120"] .reference-compact-caution {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 6px;
+  padding: 6px 8px;
+  border-left: 3px solid var(--warn);
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--warn) 7%, transparent);
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--text);
+}
+.inspector .model-reference-card[data-presentation="compact-nkb120"] .reference-compact-caution > strong {
+  color: var(--warn);
+  font-size: 11.5px;
+}
+.inspector .model-reference-card[data-presentation="compact-nkb120"] .model-reference-details > summary {
+  box-sizing: border-box;
+  min-height: 44px;
+}
+.inspector .model-reference-card[data-presentation="compact-nkb120"] .reference-compact-disclosure-note {
+  display: block;
+  color: var(--text-dim);
+  font-size: 10.5px;
+  font-weight: 400;
+}

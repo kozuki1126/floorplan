@@ -1,0 +1,60 @@
+{
+  "title": "左条件・第二段階の要点化（候補、第一pilot採用後に別試験）",
+  "base": "/workspace/scratch/ccdb7c42ce26/ui-left-inspector-nkb-current",
+  "paths": [
+    {
+      "path": "src/components/Sidebar.tsx",
+      "pre": "ea468ff70e4b4b2fac31b9b1fe6dc24255dfdf3b",
+      "post": "398b2899267fa05c060a0d7b7aa5f63525e3e2c2",
+      "bytes": 29240
+    },
+    {
+      "path": "src/components/ReadonlyPanels.test.tsx",
+      "pre": "45811bda43c29f09a58f424dc86b072f33fd11f5",
+      "post": "35a2218d0e97df90ac709e94a3d2b2bc107f7395",
+      "bytes": 22279
+    }
+  ],
+  "scope": [
+    "業態説明全文を配置・生成の既存内容へ移し、常時掲示を削除。空プランでは既存展開状態で読める。警告・ロック案内は移動しない。",
+    "ファサードの目標比率（従来丸め）を先頭表示し、意匠/外装短ラベルを明示。末尾切り捨てを禁止し、狭幅で折返し可。full aria-label/titleと既存詳細selectに正確な意匠名/外装名を保持。Spaceのみ局所stopPropagationでnative details activationを維持、Enter/global panは従来動作。",
+    "zone.nameが用途ラベルと文字列完全一致の場合のみ2行目から同じラベルを省略、面積・番号・名称・必須・ロック・色・選択操作は保持。z1 suffixや異なる名前、近似/曖昧な名称は省略しない。",
+    "2ファイルのみ。生成処理・UI保存・history・project/level/zone data・geometry・2D/3D・図面・価格・export未変更。共有ソース変更なし、npm/browser未実行。"
+  ],
+  "baselineActual": {
+    "desktop": {
+      "cardPx": 442.5,
+      "visibleZoneRows": 4,
+      "pass": "34/34"
+    },
+    "mobile390": {
+      "cardPx": 442.5,
+      "zoneListPx": 41,
+      "zoneRowPx": 48,
+      "visibleZoneRows": 0,
+      "sidebarScrollHeight": 739,
+      "sidebarClientHeight": 707
+    },
+    "mobile320": {
+      "cardPx": 442.5,
+      "zoneListPx": 41,
+      "zoneRowPx": 48,
+      "visibleZoneRows": 0,
+      "sidebarScrollHeight": 739,
+      "sidebarClientHeight": 583
+    },
+    "receipts": [
+      "/tmp/ui-left-ab-cand-v3-desktop/receipt.json",
+      "/workspace/scratch/ccdb7c42ce26/ui-pro-mobile-actual/left-candidate/receipt.json"
+    ],
+    "note": "mobile list 41px exposes zero entire rows independent of sentence compression; separate CSS pilot should allow full rows in outer scroll and not modify this phase."
+  },
+  "qa": [
+    "Preimages exact then isolated clone and source-only apply, target ReadonlyPanels, tsc and normal build when quiet. Source target must pass; if prior exact role selector relies on full label, adjust public test to match new explicit accessible name only, preserve original field and tests.",
+    "Same NKB JSON 11 fixtures/4 zones, 1440/390/320, first pilot as baseline. Capture default/expanded generation/facade and all zone list. Same left drawer initial state, desktop card reduction >=15px versus442.5; mobile reduction >=15px absent text wrap, full facade numeric + label visible (no ellipsis), no horizontal overflow, existing generated/empty state; document actual px. Desktop full rows remains4. Mobile nested 41px cannot be solved solely by content removal, report separately, never claim all4.",
+    "Both façade and generation summaries Enter/Space native, Tab/ShiftTab order, all controls reachable and mobile >=44. On open store template description exactly matches selected store type and is not warning; on close no visible prose. Façade all four style/material values include full label in summary accessible name/title, original options and percentage unchanged, extreme longest case Industrial+brushed metal/92% at 320; full no truncation. No state/selection/document edits from toggle.",
+    "Disposable sample with exact duplicate name (厨房), suffixed same role (厨房 z1), distinct user name (独自名称), different zoneKind, locked required. Verify exact duplicate appears once, suffix/different still shows kind, area correct for all, selection/lock status kept; original NKB 4 names and 4 kind labels remain.",
+    "Existing first pilot full actual workflow gate: explicit generation controls, cancel confirms, empty generation preflight, one Undo/Redo, new project ID reset, viewing/level-lock, normal JSON/SVG/DXF/CSV exact during read-only toggles, no new persistence. Record actual screenshots and receipt, no WebGL, errors0.",
+    "Next after this pilot: isolated mobile-only list CSS (.sidebar modal .panel-block.grow flex:0 0 auto, list max-height:none / overflow visible) single outer scroll; preserve desktop independent list and >6 zone behavior, sticky header scroll-padding/focus visibility, verify 4/24+ zone rows all reachable, 44px, no horizontal overflow. Actual CSS needs exact current media/DOM proof; this candidate does not implement."
+  ]
+}

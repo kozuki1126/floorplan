@@ -59,6 +59,21 @@ export function Sidebar({
   onAddZone,
   onSelect,
 }: SidebarProps) {
+  // Keep this disclosure local to the UI: no saved preference or plan/history write.
+  // Opening an empty plan exposes its starting actions; never auto-close after generation.
+  const generationDisclosure = useRef<HTMLDetailsElement>(null);
+  const initialGenerationOpen = useRef(zones.length === 0);
+  const generationProjectId = useRef(project.id);
+  useEffect(() => {
+    const disclosure = generationDisclosure.current;
+    if (!disclosure) return;
+    if (generationProjectId.current !== project.id) {
+      generationProjectId.current = project.id;
+      disclosure.open = zones.length === 0;
+    } else if (zones.length === 0) {
+      disclosure.open = true;
+    }
+  }, [project.id, zones.length]);
   const sharedStructureKeys = new Set<keyof StoreProject>(['frontage', 'depth', 'shellPolygon', 'ceilingHeight', 'floorFinish', 'facade']);
   const updateProject = (patch: Partial<StoreProject>) => {
     if (readOnly) return;
@@ -324,17 +339,22 @@ export function Sidebar({
             </label>
           </div>
         </details>
-        <div className="button-row project-generation-actions" role="group" aria-label="レイアウト生成操作">
-          <button type="button" className="primary" onClick={() => { if (!readOnly) onGenerate(); }}>
-            <Sparkles size={16} aria-hidden="true" /><span>初期レイアウト生成</span>
-          </button>
-          <button type="button" className="secondary" onClick={() => { if (!readOnly) onAutoFixtures(); }}>
-            <Wand2 size={16} aria-hidden="true" /><span>什器自動配置</span>
-          </button>
-          <button type="button" className="secondary" onClick={() => { if (!readOnly) onGenerateArchitecture(); }}>
-            <BrickWall size={16} aria-hidden="true" /><span>間仕切・建具を補完</span>
-          </button>
-        </div>
+        <details ref={generationDisclosure} className="panel-disclosure project-generation-disclosure" data-role="project-generation-disclosure" open={initialGenerationOpen.current}>
+          <summary aria-label="レイアウト生成・自動配置" style={{ minHeight: 44 }} onKeyDown={(event) => { if (event.code === 'Space') event.stopPropagation(); }}><span>配置・生成</span></summary>
+          <div className="panel-disclosure-content">
+            <div className="button-row project-generation-actions" role="group" aria-label="レイアウト生成操作">
+              <button type="button" className="primary" onClick={() => { if (!readOnly) onGenerate(); }}>
+                <Sparkles size={16} aria-hidden="true" /><span>初期レイアウト生成</span>
+              </button>
+              <button type="button" className="secondary" onClick={() => { if (!readOnly) onAutoFixtures(); }}>
+                <Wand2 size={16} aria-hidden="true" /><span>什器自動配置</span>
+              </button>
+              <button type="button" className="secondary" onClick={() => { if (!readOnly) onGenerateArchitecture(); }}>
+                <BrickWall size={16} aria-hidden="true" /><span>間仕切・建具を補完</span>
+              </button>
+            </div>
+          </div>
+        </details>
       </fieldset>
 
       <section className="panel-block grow">

@@ -206,6 +206,41 @@ describe('read-only panel controls', () => {
     expect(markup).toContain('<span>運用・予算・メモ</span>');
   });
 
+  it('compacts generation actions only on initially populated plans, without changing their labels', () => {
+    const markupFor = (inputZones: typeof zones, readOnly = false) => renderToStaticMarkup(
+      <Sidebar
+        readOnly={readOnly}
+        project={project}
+        zones={inputZones}
+        selection={null}
+        onUpdateProject={vi.fn()}
+        onGenerate={vi.fn()}
+        onGenerateArchitecture={vi.fn()}
+        onAutoFixtures={vi.fn()}
+        onAddZone={vi.fn()}
+        onSelect={vi.fn()}
+      />,
+    );
+    const populated = markupFor(zones);
+    const empty = markupFor([]);
+    const locked = markupFor(zones, true);
+    const disclosure = (markup: string) => markup.match(/<details[^>]*data-role="project-generation-disclosure"[^>]*>/)?.[0];
+    expect(zones.length).toBeGreaterThan(0);
+    expect(disclosure(populated)).toBeDefined();
+    expect(disclosure(populated)).not.toContain('open=""');
+    expect(disclosure(empty)).toContain('open=""');
+    for (const markup of [populated, empty, locked]) {
+      expect(markup).toContain('aria-label="レイアウト生成・自動配置"');
+      expect(markup).toContain('<span>配置・生成</span>');
+      expect(markup).toContain('aria-label="レイアウト生成操作"');
+      for (const label of ['初期レイアウト生成', '什器自動配置', '間仕切・建具を補完']) {
+        expect(markup).toContain('<span>' + label + '</span>');
+      }
+    }
+    expect(locked).toMatch(/<fieldset[^>]*class="panel-block"[^>]*disabled=""/);
+    expect(locked).toContain('この階はロック中です。閲覧と選択のみ行えます。');
+  });
+
   it('exposes the complete facade material, glass and signage authoring contract', () => {
     const markup = renderToStaticMarkup(
       <Sidebar
