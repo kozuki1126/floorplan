@@ -1,6 +1,9 @@
 import { TenantFrontageReference } from './components/TenantFrontageReference';
 import {deriveTenantFrontageGeometry} from './lib/tenantFrontageGeometry';
 import {VentilationMountReferencePanel} from './components/VentilationMountReferencePanel';
+import {VentilationMountAuthoring} from './components/VentilationMountAuthoring';
+import {prepareVentilationAuthoringSave,type VentilationAuthoringState,type VentilationAuthoringSession,type VentilationAuthoringHost,type VentilationAuthoringIssue} from './lib/ventilationMountAuthoringV1';
+import type {GvfrMountTarget,GvfrReferenceIssue} from './lib/gvfrMountReferenceV1';
 import {TenantFrontageAuthoring} from './components/TenantFrontageAuthoring';
 import {prepareTenantFrontageAuthoringSave,type FrontageAuthoringSession,type FrontageAuthoringState,type AuthoringIssue} from './lib/tenantFrontageAuthoring';
 import { TenantContextPanel, type TenantContextDisplay } from './components/TenantContextReference';
@@ -889,7 +892,7 @@ export default function App() {
     requestAnimationFrame(() => focusables()[0]?.focus({ preventScroll: true }));
     const containFocus = (event: KeyboardEvent) => {
       // The nested native modal owns Escape and Tab focus; leave the parent drawer open.
-      if ((event.key === 'Escape' || event.key === 'Tab') && document.querySelector('dialog.tenant-frontage-dialog[open],dialog.tenant-frontage-workbench[open],dialog.tenant-concept-dialog[open]')) return;
+      if ((event.key === 'Escape' || event.key === 'Tab') && document.querySelector('dialog.tenant-frontage-dialog[open],dialog.tenant-frontage-workbench[open],dialog.tenant-concept-dialog[open],dialog.ventilation-authoring-dialog[open]')) return;
       if (event.key === 'Escape') {
         // A nonempty catalog query clears first; an empty query still closes
         // the drawer. Do not steal an IME's native cancel/composition event.
@@ -1103,6 +1106,19 @@ export default function App() {
     if(!result.ok)return result;
     // Deliberately no commit key/coalescing, projection edits, level or export changes.
     return await commit({project:{...current.project,tenantFrontageLayouts:result.layouts}})?{ok:true}:{ok:false,issue:'stale'};
+  },[commit]);
+
+  const saveVentilationMountDraft=useCallback(async(session:VentilationAuthoringSession,target:GvfrMountTarget,selectedHost:VentilationAuthoringHost):Promise<{ok:true}|{ok:false;issue:VentilationAuthoringIssue;referenceIssue?:GvfrReferenceIssue}>=>{
+    const current=presentRef.current,live=frontageAuthoringLiveRef.current;
+    const fresh:VentilationAuthoringState={
+      scene:{projectId:current.project.id,activeLevelId:activeLevelIdRef.current,readOnly:interactionModeRef.current==='viewing'||live.topologyPending,
+        levels:current.levels,walls:current.walls,ceilings:current.ceilings,openings:current.openings},
+      references:current.project.ventilationMountReferencesV1,selectedHost,planViewActive:live.viewMode==='plan'&&live.rightTab==='view',
+    };
+    const result=prepareVentilationAuthoringSave(fresh,session,target);
+    if(!result.ok)return result;
+    // One key-less history commit of reference metadata only. No opening/fixture/placement or generated architecture edit.
+    return await commit({project:{...current.project,ventilationMountReferencesV1:result.references}})?{ok:true}:{ok:false,issue:'stale'};
   },[commit]);
 
   const updateProject = useCallback(
@@ -2729,6 +2745,7 @@ export default function App() {
   useEffect(() => {
     const handler = (event: KeyboardEvent) => {
       if(tenantConceptActiveRef.current)return; // Read-only conceptual renderer lease.
+      if(document.querySelector('dialog.ventilation-authoring-dialog[open]'))return; // Local draft owns keyboard; no parent fixture/history shortcuts.
       const target = event.target as HTMLElement | null;
       if (target && (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName))) return;
       const insideCanvas = Boolean(target?.closest('.editor2d-svg, .three-canvas'));
@@ -3373,6 +3390,11 @@ export default function App() {
               state={{projectId:project.id,context:tenantContext,levels,activeLevelId:resolvedActiveLevelId,selectedEdgeId:tenantUI.selectedEdgeId,
                 layouts:project.tenantFrontageLayouts,readOnly:interactionMode==='viewing'||topologyPending}}
               onSave={saveTenantFrontageDraft}
+            />}
+            {rightTab === 'view' && viewMode==='plan' && <VentilationMountAuthoring
+              references={project.ventilationMountReferencesV1} planViewActive={true}
+              scene={{projectId:project.id,activeLevelId:resolvedActiveLevelId,readOnly:interactionMode==='viewing'||topologyPending,levels,walls,ceilings,openings}}
+              onSave={saveVentilationMountDraft}
             />}
             {rightTab === 'view' && viewMode==='plan' && project.ventilationMountReferencesV1!==undefined && <VentilationMountReferencePanel
               references={project.ventilationMountReferencesV1}

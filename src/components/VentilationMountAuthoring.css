@@ -1,0 +1,34 @@
+.ventilation-mount-authoring{padding:.5rem .65rem;margin:.5rem;border:1px solid #53636c;border-radius:.4rem;min-width:0;font-size:.81rem;}
+.ventilation-mount-authoring button,.ventilation-authoring-dialog button{appearance:none;min-height:44px;white-space:normal;overflow-wrap:anywhere;box-sizing:border-box;padding:.4rem .7rem;border:1px solid #72858f;border-radius:.35rem;background:#263841;color:#e6f1f3;font:inherit;font-weight:600;cursor:pointer;}
+.ventilation-mount-authoring button:not(:disabled):hover,.ventilation-authoring-dialog button:not(:disabled):hover{border-color:#9fc8c9;background:#314952;}
+.ventilation-authoring-dialog button.ventilation-authoring-primary:not(:disabled){border-color:#78d8c8;background:#78d8c8;color:#102c2e;font-weight:700;}
+.ventilation-authoring-dialog button.ventilation-authoring-primary:not(:disabled):hover{border-color:#9ee9dc;background:#9ee9dc;}
+.ventilation-mount-authoring button:disabled,.ventilation-authoring-dialog button:disabled{opacity:1;background:#263039;color:#95a4ae;border-color:#667681;cursor:not-allowed;}
+.ventilation-mount-authoring button{width:100%;box-sizing:border-box;}
+.ventilation-authoring-dialog{color:#e6f1f3;background:#1c272e;border:1px solid #657985;border-radius:.55rem;padding:0;width:min(540px,calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);box-sizing:border-box;overflow:hidden;line-height:1.5;color-scheme:dark;}
+.ventilation-authoring-dialog[open]{display:flex;flex-direction:column;}
+.ventilation-authoring-dialog::backdrop{background:rgba(5,10,13,.72);}
+.ventilation-authoring-dialog header,.ventilation-authoring-dialog footer{padding:.65rem .8rem;background:#1c272e;display:flex;gap:.45rem;align-items:center;justify-content:space-between;flex-wrap:wrap;}
+.ventilation-authoring-dialog header{border-bottom:1px solid #53636c;flex-wrap:nowrap;}
+.ventilation-authoring-dialog header h2{flex:1 1 auto;min-width:0;overflow-wrap:anywhere;}
+.ventilation-authoring-dialog header button{flex:0 0 auto;width:auto;min-width:64px;}
+.ventilation-authoring-dialog footer{border-top:1px solid #53636c;justify-content:flex-end;}
+.ventilation-authoring-dialog footer button{width:auto;flex:0 1 auto;min-width:0;}
+.ventilation-authoring-dialog h2{margin:0;font-size:1.05rem;}
+.ventilation-authoring-body{overflow:auto;min-height:0;min-width:0;padding:.7rem .8rem;font-size:.87rem;}
+.ventilation-authoring-body p{margin:.35rem 0;overflow-wrap:anywhere;}
+.ventilation-authoring-dialog .ventilation-authoring-warn{color:#f4d69c;}
+.ventilation-authoring-dialog a{color:#9ed9d3;text-decoration:underline;text-underline-offset:2px;}
+.ventilation-authoring-dialog label{display:flex;flex-direction:column;gap:.25rem;min-width:0;}
+.ventilation-authoring-dialog select,.ventilation-authoring-dialog input{min-height:44px;width:100%;min-width:0;box-sizing:border-box;padding:0 .5rem;color:#e6f1f3;background:#121b22;border:1px solid #657985;border-radius:.35rem;font-family:inherit;font-size:.85rem;color-scheme:dark;}
+.ventilation-authoring-dialog select{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.ventilation-authoring-dialog select option{background:#121b22;color:#e6f1f3;}
+.ventilation-mount-authoring button:focus-visible,.ventilation-authoring-dialog button:focus-visible,.ventilation-authoring-dialog select:focus,.ventilation-authoring-dialog input:focus{outline:2px solid #81ddce;outline-offset:2px;}
+.ventilation-authoring-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin:.7rem 0;}
+.ventilation-authoring-existing{list-style:none;padding:0;margin:.5rem 0;}
+.ventilation-authoring-existing li{border-top:1px solid #53636c;padding:.5rem 0;overflow-wrap:anywhere;}
+.ventilation-authoring-existing button{width:100%;}
+.ventilation-authoring-preview{border:1px solid #657985;border-radius:.35rem;padding:.5rem;background:#18242d;margin:.6rem 0;}
+.ventilation-authoring-preview dl{display:grid;grid-template-columns:minmax(0,36fr) minmax(0,64fr);gap:.2rem .4rem;margin:.25rem 0;}
+.ventilation-authoring-preview dd{margin:0;overflow-wrap:anywhere;}
+@media(max-width:450px){.ventilation-authoring-fields{grid-template-columns:minmax(0,1fr);gap:.45rem;}.ventilation-authoring-dialog footer button{flex:1 1 calc(50% - .3rem);}.ventilation-authoring-dialog footer button.ventilation-authoring-primary{flex:1 1 100%;}.ventilation-authoring-dialog header{padding:.45rem .65rem;}}

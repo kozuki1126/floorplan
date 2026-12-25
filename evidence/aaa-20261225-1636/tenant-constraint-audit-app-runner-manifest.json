@@ -1,0 +1,8 @@
+# P1b App hook and actual QA runner candidate
+Base floorplan-tenant-context-authoring-and-audit-ui-candidate (P1a UI and P1b component/SSR pure tests already applied, parent target4/32 PASS).
+- App.tsx patch Git blob 812e8f814cfc4f4ae74afe61210b42c724898893, bytes 1684, sha256 0f45b694b65f0fcab66332e6ce163e2c7147fec7976f4d855e1a9c74202d400f
+- App exact pre 5f4a8d89901c60b8bb423d75a2cb9a36a5a80f7262e73ddfc67cedbd0532de66, result 3a294ff5ccf850e23ebf3278c40be2ff3e8c31a4288b185e89273cbf5eda98ac, git apply --check stdout/stderr empty, exit 0; CRLF preserved.
+- Runner Git blob 61d7d9df826000e242ae0a9c82f753cb91b318f6. python p1b-actual.py DIST OUTPUT; FLOORPLAN_QA_WIDTHS optional. Actual not started by child.
+- Component manifest 2dddb34bf397747562c9ff59e4f7c2075fa05c48.
+Scope: only plan/Check tab context present, React key context+level, no compute until user opens. Existing handleOwnedSceneSelect explicit manual button, topologyPending disables, no commit/auto select or geometry mutation, ValidationPanel and export untouched.
+Runner uses existing synthetic M1 standalone and M24 inline, creates a separate importable synthetic reference file (no fixtures or physical layout modified), changes reference polygon to y=10 and common y=10..14 to cross one existing case; fixed FL2099.9..2500 and limit2099.9 overlaps existing stock H2100. Expects 2 conflict rows among 9, 7 review rows, no conflict row can still have unknown evidence. Test filtering and 8/page, detail switching, exact manual selection and same ID after return, regular JSON/SVG revision-only/CSV exact, 44px and horizontal bounds at 1440/390/320. Native GL disabled, no private app APIs. Source only; no branch/shared changes.
