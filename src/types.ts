@@ -455,6 +455,7 @@ export type FixtureShapeKey =
   | 'coldtable-single-left-unit-closed'
   | 'showcase-sliding-glass-left-unit-closed'
   | 'fridge-four-door-split-freezer-closed'
+  | 'fridge-four-door-single-refrigerator-closed'
   | 'handwash-dispenser-stand'
   | 'dual-inlet-wastebin'
   | 'sink-double-no-backguard'

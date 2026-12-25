@@ -859,6 +859,14 @@ export const FIXTURE_ASSET_PRESETS: FixtureAssetPreset[] = [
     sourceNote: '公式カタログ NB型（バックガードなし）外形1800×600×850mm、天板高850mm。',
   },
   {
+    id: 'hoshizaki-hr120bt-handle683', category: 'refrigeration',
+    label: 'HR-120BT 縦型業務用冷蔵庫（4閉扉・取手込参考D683）',
+    manufacturer: 'ホシザキ', model: 'HR-120BT', kind: 'fridge',
+    widthMm: 1200, depthMm: 683, heightMm: 1910, color: '#a6aeb1',
+    sourceUrl: 'https://www.epoch88.com/wp-content/item_spec/HR-120BT.pdf',
+    sourceNote: 'メーカー原図D39032 (2024-09-30、販売店掲載) 公称1200×650×1910mm＋前方取手参考突出33mm＝閉扉参考D683。冷蔵4扉、フィルタ1/右操作表示OFF・静止独自近似。脚ピッチ1080×480、脚最低FL90、調節高1910–1940、開扉参考D1191は資料値のみ。上面支持・冷却・扉動作・接続・施工安全未認証。',
+  },
+  {
     id: 'hoshizaki-hrf120bt3-handle683', category: 'refrigeration',
     label: 'HRF-120BT3 縦型冷凍冷蔵庫（閉扉参考D683）',
     manufacturer: 'ホシザキ', model: 'HRF-120BT3', kind: 'freezer',
@@ -1799,6 +1807,7 @@ const ASSET_RENDER_PROFILES: Record<string, AssetRenderProfile> = {
   'maruzen-mbkh4e-handle680-closed': { shapeKey: 'proofer-ten-rail-closed-reference', placementMode: 'floor' },
   'maruzen-mshc-30se': { shapeKey: 'cabinet-solid', placementMode: 'floor' },
   'hoshizaki-hr75bt3': { shapeKey: 'fridge-vertical', placementMode: 'floor' },
+  'hoshizaki-hr120bt-handle683': { shapeKey: 'fridge-four-door-single-refrigerator-closed', placementMode: 'floor' },
   'hoshizaki-hrf120bt3-handle683': { shapeKey: 'fridge-four-door-split-freezer-closed', placementMode: 'floor' },
   'hoshizaki-ft90snj-handle626': { shapeKey: 'coldtable-single-left-unit-closed', placementMode: 'floor' },
   'hoshizaki-table-freezer-900': { shapeKey: 'fridge-counter', placementMode: 'floor' },

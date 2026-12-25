@@ -2328,3 +2328,12 @@ it('TRE WT90/150NB exact plan shows top only; no hidden lower shelf in default l
   expect(buildPlanSvg(floorplan({fixtures:[{...f,model:'TRE-WT-180NB'}],zones:[]}))).not.toContain('fixture-tre-nb-top-reference');
  }
 });
+
+it('HR120BT architectural plan closed body and grip strip only, no opening reference shape',()=>{
+ const f:Fixture={...fixture,id:'hr120bt',kind:'fridge',assetPresetId:'hoshizaki-hr120bt-handle683',shapeKey:'fridge-four-door-single-refrigerator-closed',manufacturer:'ホシザキ',model:'HR-120BT',width:1.2,depth:.683,height:1.91,rotation:0,phase:'new',placementMode:'floor'};
+ for(const rotation of [0,180,37.125]){
+  const doc=floorplan({fixtures:[{...f,rotation}],zones:[]}),before=JSON.stringify(doc),svg=buildPlanSvg(doc);
+  expect(svg.match(/data-role="fixture-hr120bt-nominal-body-reference"/g)).toHaveLength(1);expect(svg.match(/data-role="fixture-hr120bt-handle-strip-reference"/g)).toHaveLength(1);expect(svg).not.toContain('fixture-hr120bt-open-door');expect(JSON.stringify(doc)).toBe(before);
+  expect(buildPlanSvg(floorplan({fixtures:[{...f,model:'HRF-120BT3'}],zones:[]}))).not.toContain('fixture-hr120bt-nominal-body-reference');
+ }
+});

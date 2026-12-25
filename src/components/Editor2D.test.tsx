@@ -2119,3 +2119,11 @@ it('TRE WT90/150NB exact markers show top only, not occluded lower panels',()=>{
   expect(renderEditor(false,{fixtures:[{...f,model:'TRE-WT-180NB'}],initialScale:150})).not.toContain('fixture-tre-nb-top-reference');
  }
 });
+
+it('HR120BT exact plan shows nominal body and fixed 33 mm grip strip, no open door',()=>{
+ const f:Fixture={...createFixture('fridge',2,3),id:'hr120bt',assetPresetId:'hoshizaki-hr120bt-handle683',shapeKey:'fridge-four-door-single-refrigerator-closed',manufacturer:'ホシザキ',model:'HR-120BT',width:1.2,depth:.683,height:1.91,rotation:0,phase:'new',placementMode:'floor'};
+ for(const rotation of [0,180,37.125]){
+  const m=renderEditor(false,{fixtures:[{...f,rotation}],initialScale:150});expect(m.match(/data-role="fixture-hr120bt-nominal-body-reference"/g)).toHaveLength(1);expect(m.match(/data-role="fixture-hr120bt-handle-strip-reference"/g)).toHaveLength(1);expect(m).not.toContain('fixture-hr120bt-open-door');
+  expect(renderEditor(false,{fixtures:[{...f,model:'HRF-120BT3'}],initialScale:150})).not.toContain('fixture-hr120bt-nominal-body-reference');
+ }
+});
