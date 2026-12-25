@@ -1,0 +1,110 @@
+{
+  "scope": "offline rerun independent raster only, original actual screenshot unchanged, no browser/runtime/rollback/new viewport claim",
+  "originalReceiptSha256": "7322038c4ba95b13a91acc9eb97ef364b23facc0693b52b21459c074b20ddad6",
+  "actualScreenshotSha256": "b04ee1eeadad4e59ec1b56ea21b1ec590e54714576e7e509566f35f81dd445e7",
+  "originalFixtureSha256": "beb714961632db71e4df04f8519f0727226c91bf67e6e6ba36b1b2ea9e030174",
+  "actualLayout": {
+    "canvas": {
+      "x": 280,
+      "y": 51,
+      "width": 1568,
+      "height": 1419,
+      "top": 51,
+      "right": 1848,
+      "bottom": 1470,
+      "left": 280
+    },
+    "overlays": [
+      {
+        "x": 290,
+        "y": 61,
+        "width": 900,
+        "height": 225.5,
+        "top": 61,
+        "right": 1190,
+        "bottom": 286.5,
+        "left": 290
+      }
+    ],
+    "docWidth": 2160,
+    "viewport": 2160
+  },
+  "source": "same public v3 function, last remaining stale shape name fixed",
+  "runnerSha256": "179f0d103237ae67ce038c135fdb80b1eb657d33ccefe0998f0e73f9944ec515",
+  "staticSymbolAudit": {
+    "inspect_reveal_raster": [
+      "Image",
+      "np",
+      "out",
+      "src"
+    ],
+    "children": [
+      {
+        "genexpr": [],
+        "children": []
+      },
+      {
+        "slab": [
+          "np"
+        ],
+        "children": []
+      },
+      {
+        "classify": [
+          "np"
+        ],
+        "children": []
+      },
+      {
+        "genexpr": [],
+        "children": []
+      }
+    ]
+  },
+  "raster": {
+    "scope": "public CSS screenshot source first-hit; no physical line of sight; normal camera differs from explicit concept, no B-vs-normal outside comparison claim",
+    "classes": {
+      "start-jamb": {
+        "stable": 3280,
+        "colorExact": 3280,
+        "pass": true
+      },
+      "end-jamb": {
+        "stable": 3280,
+        "colorExact": 3280,
+        "pass": true
+      },
+      "lintel": {
+        "stable": 992,
+        "colorExact": 992,
+        "pass": true
+      }
+    },
+    "pass": true,
+    "outsideSourceColor": 0,
+    "stableTarget": 189702
+  },
+  "originalRuntimeChecks": {
+    "source actually imported": true,
+    "exact authored ceiling source": true,
+    "all authored fixtures exact": true,
+    "exact authored canonical Near links": true,
+    "public plan reference reachable": true,
+    "tenant reference publicly enabled": true,
+    "viewing no canvas before launch": true,
+    "old depth separate collapsed": true,
+    "M11 explicit default collapsed": true,
+    "all explicit blank and disabled": true,
+    "prepare explicit only": true,
+    "bounded horizontal": true,
+    "strict prior": true,
+    "prepared CPU only": true,
+    "cancel explicit reprepare": true,
+    "exact source dimensions and clip": true,
+    "actual all role budget": true,
+    "normal source still same metrics and one canvas": true,
+    "ordinary tools inert": true,
+    "readout exact source thickness and limits": true
+  },
+  "newBrowser": false
+}

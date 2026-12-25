@@ -1,0 +1,96 @@
+{
+  "scope": "FL chain exact footer rebase after d9d6e6e; previous pre-footer actual proof retained separately",
+  "base": "/workspace/scratch/ccdb7c42ce26/selection-v3-adopted-footer-current",
+  "baselineBuildSha256": "1cb68494abf2c33112f4c05db7c8a1a389b709753b6c90d06d04780dcb9c7e61",
+  "preimageVerified": true,
+  "dependenciesVerified": true,
+  "applyCheckExit": 0,
+  "applyCheckOutput": [
+    "Checking patch src/lib/tenantFrontageElevationSvg.ts...",
+    "Checking patch src/lib/tenantFrontageElevationSvg.test.ts...",
+    "Checking patch src/lib/tenantFrontageElevationPdf.test.ts..."
+  ],
+  "patchGit": "048b451cf9fc307cb14ac2796dae88069fc6bbff",
+  "paths": {
+    "src/lib/tenantFrontageElevationSvg.ts": [
+      "987c2ba124501e275da7cb34c2823c27e69bf7e256d69958ca15124795f2f818",
+      "39aca42147682bfc971897549b49d3842bfd92f85171c913a63a3593e08d6be1"
+    ],
+    "src/lib/tenantFrontageElevationSvg.test.ts": [
+      "8a490a47b643dfe060539332e6fe685115b0ca5f1af1acbd721e8d673d8c7a6a",
+      "639174e5d6022675435698cdb8046a2c91e3a84d5ad07daa989ac5aeb813ea5e"
+    ],
+    "src/lib/tenantFrontageElevationPdf.test.ts": [
+      "f5d0859f2326d81eaafdd94f60175b001d4f8fba1759b765efe70dbf0d72357b",
+      "fc3b7e2c9be1aec4eb886518fb97acc288790bf00a94cc1a42d507d65cee5784"
+    ]
+  },
+  "stageRecipeGit": "997608d6cc708b681b509d8a1b911d519ff7dd49",
+  "actualRunnerGit": "46506734382eda732b6624d9a74b3d5a29c76992",
+  "previousActual": {
+    "baselineChecks": 104,
+    "candidateChecks": 184,
+    "pass": true,
+    "build": "ef0fc3ea9671ae382f3d8e7b700a05a5947b67c2e4b5d933d595d4e9160719e7",
+    "receiptSha256": "3bc66680f2758d16f36aac3c1bac49e30bf698bc01a98d862db9b68a2283593d",
+    "widths": [
+      1440,
+      320
+    ],
+    "scale50": {
+      "FL": [
+        2600,
+        2490,
+        2200,
+        2100,
+        0
+      ],
+      "trueYmm": [
+        117,
+        119.2,
+        125,
+        127,
+        169
+      ],
+      "nativeLineCount": 11,
+      "nominalFontMm": 3,
+      "minNativeLabelBboxGapMm": 0.656,
+      "changedPixelsInsideRoi": 9430,
+      "changedOutsideRoi": 0
+    },
+    "scale20": {
+      "FL": [
+        2200,
+        1200.5,
+        0
+      ],
+      "trueYmm": [
+        59,
+        108.975,
+        169
+      ],
+      "nativeLineCount": 7,
+      "nominalFontMm": 3,
+      "changedPixelsInsideRoi": 9440,
+      "changedOutsideRoi": 0
+    },
+    "nearHold": {
+      "explicitScheduleReference": true,
+      "vectorLineCount": 0,
+      "changedInsideRoi": 3497,
+      "changedOutsideRoi": 0
+    },
+    "control": {
+      "pdfBytesExact": true,
+      "svgBytesExact": true,
+      "changedPixels": 0
+    },
+    "standardOutputs": "all parity checks passed",
+    "visualCropReviewed": true
+  },
+  "newStage": "NOT EXECUTED read-only",
+  "newBuild": "NOT EXECUTED",
+  "newActual": "NOT EXECUTED",
+  "ref": "UNCHANGED",
+  "scopeLimit": "No UI/App/CSS changes; standard drawing source and old DXF/font/PDF renderer unchanged; no physical printer or JIS certification."
+}
