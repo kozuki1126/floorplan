@@ -1,0 +1,176 @@
+diff --git a/src/components/ExportPanel.tsx b/src/components/ExportPanel.tsx
+--- a/src/components/ExportPanel.tsx
++++ b/src/components/ExportPanel.tsx
+@@ -31,6 +31,7 @@
+ } from '../lib/exporters';
+ import { grayscalePlanPreview } from '../lib/planGrayPreview';
+ import { fixtureSpecificationAuditCsvBlob } from '../lib/fixtureSpecificationAudit';
++import { buildFixtureLocatorSvg, fixtureLocatorSelection } from '../lib/fixtureLocatorReference';
+ import { prewarmPlanExportWorker } from '../lib/planSvgAsync';
+ import { equipmentDrawingSvgBlob,equipmentDrawingPdfBlob } from '../lib/fixtureDrawingExport';
+ import { buildEquipmentDrawingSvg } from '../lib/fixtureDrawingSvg';
+@@ -371,6 +372,7 @@
+         {equipment&&<p className="hint">選択設備: {equipment.name} / ID {equipment.id}</p>}
+         {equipmentError&&<p role="alert" className="hint">出力不可: {equipmentError}</p>}
+         <div className="export-grid" aria-busy={busy!==null}>
++          <button type="button" className="export-item" disabled={busy!==null||!equipment||!equipmentLevel||!fixtureLocatorSelection(doc,equipmentLevel,equipment.id)} aria-busy={busy==='什器照合図SVG（参考）'} onClick={run('什器照合図SVG（参考）',async()=>{if(!equipment||!equipmentLevel||!fixtureLocatorSelection(doc,equipmentLevel,equipment.id))throw new Error('対象設備を確認してください');const source=await svgBlob(doc,{levelId:equipmentLevel,drawingScaleMode:'jis'});const derived=await buildFixtureLocatorSvg(await source.text(),doc,equipmentLevel,equipment.id);downloadBlob(new Blob([derived],{type:'image/svg+xml'}),`${equipmentStem(equipment.id)}_locator_reference.svg`);})}><span className="export-icon"><FileType2 size={15}/></span><span className="export-text">{busy==='什器照合図SVG（参考）'?'書き出し中…':'什器照合図SVG（参考）'}<small>現在階・設備表番号・非正本／表示位置要確認</small></span></button>
+           <button type="button" className="export-item" disabled={busy!==null||!equipmentEnabled} aria-busy={busy==='単体機器SVG（試作）'} onClick={run('単体機器SVG（試作）',()=>{if(!equipmentEnabled||!equipment)throw new Error('対象設備を確認してください');downloadBlob(equipmentDrawingSvgBlob(doc,equipment.id),`${equipmentStem(equipment.id)}.svg`);})}><span className="export-icon"><FileType2 size={15}/></span><span className="export-text">{busy==='単体機器SVG（試作）'?'書き出し中…':'単体機器SVG（試作）'}<small>A3・正面/上面/右側面・登録包絡と参考線</small></span></button>
+           <button type="button" className="export-item" disabled={busy!==null||!equipmentEnabled} aria-busy={busy==='単体機器PDF（試作）'} onClick={run('単体機器PDF（試作）',async()=>{if(!equipmentEnabled||!equipment)throw new Error('対象設備を確認してください');downloadBlob(await equipmentDrawingPdfBlob(doc,equipment.id),`${equipmentStem(equipment.id)}_A3.pdf`);})}><span className="export-icon"><FileText size={15}/></span><span className="export-text">{busy==='単体機器PDF（試作）'?'書き出し中…':'単体機器PDF（試作）'}<small>A3 100%印刷・線/寸法値ベクター、他文字ラスタ</small></span></button>
+           <button type="button" className="export-item" disabled={busy!==null||!equipmentEnabled} aria-busy={busy==='単体機器DXF（試作）'} onClick={run('単体機器DXF（試作）',()=>{if(!equipmentEnabled||!equipment)throw new Error('対象設備を確認してください');downloadBlob(equipmentDrawingDxfBlob(doc,equipment.id),`${equipmentStem(equipment.id)}_1unit-1mm_R12.dxf`);})}><span className="export-icon"><FileType2 size={15}/></span><span className="export-text">{busy==='単体機器DXF（試作）'?'書き出し中…':'単体機器DXF（試作）'}<small>R12・原寸1 unit = 1 mm・CAD取込単位mm（建築DXFはm）</small></span></button>
+diff --git a/src/lib/fixtureLocatorReference.ts b/src/lib/fixtureLocatorReference.ts
+new file mode 100644
+--- /dev/null
++++ b/src/lib/fixtureLocatorReference.ts
+@@ -0,0 +1,110 @@
++import type { FloorplanDocument } from '../types';
++import { fixtureAuthoredMm } from './fixtureAuthoredDimensions';
++
++const NS='http://www.w3.org/2000/svg';
++type Box={x:number;y:number;width:number;height:number};
++const finite=(b:Box)=>[b.x,b.y,b.width,b.height].every(Number.isFinite)&&b.width>=0&&b.height>=0;
++const overlap=(a:Box,b:Box,pad=0)=>a.x<b.x+b.width+pad&&a.x+a.width+pad>b.x&&a.y<b.y+b.height+pad&&a.y+a.height+pad>b.y;
++const inside=(a:Box,b:Box,pad=0)=>a.x>=b.x+pad&&a.y>=b.y+pad&&a.x+a.width<=b.x+b.width-pad&&a.y+a.height<=b.y+b.height-pad;
++function hold():never{throw new Error('什器照合図: 安全な表示位置・選択設備を確認できません（通常図面は変更しません）');}
++const esc=(s:string)=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&apos;');
++
++/** Same-document ordinal only, not a stable key. Whole-building schedule uses doc.fixtures order. */
++export function fixtureLocatorSelection(doc:FloorplanDocument,levelId:string,fixtureId:string){
++  const i=doc.fixtures.findIndex(f=>f.id===fixtureId);
++  if(!levelId||!fixtureId||doc.levels.filter(l=>l.id===levelId).length!==1||i<0||doc.fixtures.filter(f=>f.id===fixtureId).length!==1) return null;
++  const f=doc.fixtures[i]!;
++  if(f.levelId!==levelId||![f.x,f.y,f.width,f.depth,f.rotation].every(Number.isFinite)||f.width<=0||f.depth<=0||f.rotation!==0||f.height!==undefined&&(!Number.isFinite(f.height)||f.height<=0))return null;
++  return {fixture:f,ordinal:i+1};
++}
++
++/** Geometry-only gate, expressed in the existing 1400×990 viewBox (0.3 paper mm/unit). */
++export function fixtureLocatorLayout(target:Box,fixtureBoxes:readonly Box[],laterBoxes:readonly Box[],noteBlockers:readonly Box[]){
++  const page={x:0,y:0,width:1400,height:990};
++  if(![target,...fixtureBoxes,...laterBoxes,...noteBlockers].every(finite)||!inside(target,page))return null;
++  const tag={x:target.x+target.width/2-14,y:target.y+target.height/2-7.5,width:28,height:15};
++  // Mark is allowed only strictly inside this plain footprint. Do not obscure another fixture or any foreground mark.
++  if(!inside(tag,target,1.5)||fixtureBoxes.some(b=>overlap(tag,b,3))||laterBoxes.some(b=>overlap(tag,b,3)))return null;
++  const noteCandidates=[{x:70,y:5,width:530,height:52},{x:70,y:59,width:530,height:52}];
++  const note=noteCandidates.find(b=>inside(b,page,3)&&!overlap(b,tag,3)&&!noteBlockers.some(c=>overlap(b,c,3)));
++  return note?{tag,note}:null;
++}
++
++const graphicSelector='rect,line,path,polygon,polyline,circle,ellipse,text,image,use';
++function axisRect(points:string|null):boolean{
++  if(!points)return false;
++  const values=points.trim().split(/[\s,]+/).map(Number);
++  if(values.length!==8||!values.every(Number.isFinite))return false;
++  const xs=[...new Set(values.filter((_,i)=>i%2===0))],ys=[...new Set(values.filter((_,i)=>i%2===1))];
++  return xs.length===2&&ys.length===2&&new Set([0,2,4,6].map(i=>values[i]+','+values[i+1])).size===4;
++}
++function isSafeGeneratedSvg(root:Element){
++  // Only the application-generated SVG is accepted; no active content or external resources.
++  if(root.querySelector('script,foreignObject,style,iframe,object,embed,animate,animateMotion,animateTransform,set,a'))return false;
++  for(const el of [root,...Array.from(root.querySelectorAll('*'))]){
++    for(const attr of Array.from(el.attributes)){
++      if(/^on/i.test(attr.localName))return false;
++      if(attr.localName==='href'&&!(attr.value.startsWith('#')||el.localName==='image'&&/^data:image\/(?:png|jpeg|webp|gif);base64,/i.test(attr.value)))return false;
++      if(/url\s*\(/i.test(attr.value)&&!/^(?:url\(#[A-Za-z0-9_-]+\))$/.test(attr.value))return false;
++    }
++  }
++  return true;
++}
++
++/** Reference-only output. The old source string is not serialized again or mutated.
++ * Measure generated artwork in an inert offscreen shadow tree; no viewport fit or geometry changes.
++ * A missing/ambiguous visible footprint, unsafe content, font measurement failure or collision is HOLD. */
++export async function buildFixtureLocatorSvg(source:string,doc:FloorplanDocument,levelId:string,fixtureId:string):Promise<string>{
++  const selection=fixtureLocatorSelection(doc,levelId,fixtureId);if(!selection)return hold();
++  const {fixture:f,ordinal}=selection;
++  const parsed=new DOMParser().parseFromString(source,'image/svg+xml');
++  const src=parsed.documentElement;
++  if(parsed.querySelector('parsererror')||src.namespaceURI!==NS||src.localName!=='svg'||src.getAttribute('viewBox')!=='0 0 1400 990'||src.getAttribute('width')!=='420mm'||src.getAttribute('height')!=='297mm'||src.getAttribute('data-project-id')!==doc.project.id||src.getAttribute('data-level-id')!==levelId||src.getAttribute('data-document-revision')!==doc.updatedAt||src.getAttribute('data-scale-mode')!=='jis'||!isSafeGeneratedSvg(src)||!source.endsWith('</svg>'))return hold();
++  const host=document.createElement('div');host.style.cssText='position:fixed;left:-20000px;top:0;width:1400px;height:990px;opacity:0;pointer-events:none;overflow:hidden';host.setAttribute('aria-hidden','true');host.inert=true;
++  const shadow=host.attachShadow({mode:'closed'});
++  const root=document.importNode(src,true) as unknown as SVGSVGElement;
++  root.setAttribute('width','1400');root.setAttribute('height','990');
++  shadow.append(root);document.body.append(host);
++  try{
++    await document.fonts.ready;
++    const frame=root.getBoundingClientRect();
++    if(frame.width!==1400||frame.height!==990)return hold();
++    const leaves=Array.from(root.querySelectorAll<SVGGraphicsElement>(graphicSelector)).filter(e=>!e.closest('defs,clipPath,marker,pattern,mask'));
++    const targetMatches=leaves.filter(e=>e.localName==='polygon'&&e.getAttribute('data-fixture-id')===fixtureId);
++    if(targetMatches.length!==1)return hold();
++    const target=targetMatches[0]!;
++    if(target.parentElement?.getAttribute('id')!=='fixtures'||target.getAttribute('data-fixture-placement')!=='floor'||!axisRect(target.getAttribute('points'))||target.hasAttribute('transform')||target.getAttribute('data-registered-width-mm')!==String(fixtureAuthoredMm(f.width))||target.getAttribute('data-registered-depth-mm')!==String(fixtureAuthoredMm(f.depth)))return hold();
++    if(getComputedStyle(target).visibility!=='visible'||getComputedStyle(target).display==='none')return hold();
++    const box=(el:SVGGraphicsElement):Box=>{const b=el.getBoundingClientRect();const r={x:b.x-frame.x,y:b.y-frame.y,width:b.width,height:b.height};if(!finite(r))return hold();return r;};
++    const targetBox=box(target);
++    const scale=Number(src.getAttribute('data-scale-svg-units-per-meter'));
++    if(!Number.isFinite(scale)||scale<=0||Math.abs(targetBox.width-f.width*scale)>.03||Math.abs(targetBox.height-f.depth*scale)>.03)return hold();
++    const targetIndex=leaves.indexOf(target);
++    const others=leaves.filter(e=>e!==target&&e.localName==='polygon'&&e.hasAttribute('data-fixture-id')).map(box);
++    const later=leaves.slice(targetIndex+1).map(box);
++    const background=leaves.find(e=>e.localName==='rect'&&e.parentNode===root&&e.getAttribute('width')==='1400'&&e.getAttribute('height')==='990');
++    if(!background)return hold();
++    const blockers=leaves.filter(e=>e!==background).map(box);
++    const layout=fixtureLocatorLayout(targetBox,others,later,blockers);
++    if(!layout)return hold();
++    const {tag,note}=layout;
++    const phase=f.phase==='existing'?'既存':f.phase==='demolish'?'撤去':'新設';
++    const mm=(value:number|undefined)=>value===undefined?'未設定':String(fixtureAuthoredMm(value));
++    const lines=[
++      '什器照合図（参考） / 設備表 No.'+ordinal+' / 登録区分:'+phase+' / 施工・規格適合未認証',
++      'ID: '+f.id,
++      '登録型番: '+(f.model||'未設定')+' / X'+mm(f.x)+' Y'+mm(f.y)+' / W'+mm(f.width)+' D'+mm(f.depth)+' H'+mm(f.height)+' mm',
++    ];
++    if(lines.some(s=>s.length>160)||ordinal>9999)return hold();
++    const group=document.createElementNS(NS,'g');group.setAttribute('data-role','fixture-locator-reference');group.setAttribute('data-fixture-id',fixtureId);group.setAttribute('data-schedule-ordinal',String(ordinal));group.setAttribute('data-source-revision',doc.updatedAt);group.setAttribute('data-source-level-id',levelId);
++    group.innerHTML='<rect data-role="fixture-locator-tag" x="'+tag.x+'" y="'+tag.y+'" width="'+tag.width+'" height="'+tag.height+'" rx="2" fill="#fff" stroke="#1d433d" stroke-width="1"/><text data-role="fixture-locator-number" x="'+(tag.x+tag.width/2)+'" y="'+(tag.y+11)+'" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d433d">'+ordinal+'</text><rect data-role="fixture-locator-note" x="'+note.x+'" y="'+note.y+'" width="'+note.width+'" height="'+note.height+'" rx="3" fill="#fffef9" stroke="#1d433d" stroke-width="1"/>'+lines.map((s,i)=>'<text x="'+(note.x+6)+'" y="'+(note.y+14+i*15)+'" font-size="11" fill="#1d433d"'+(i===0?' font-weight="bold"':'')+'>'+esc(s)+'</text>').join('');
++    root.append(group);
++    // Exact rendered glyph bounds after actual font/layout resolution. A too-long name/ID is rejected, not truncated.
++    for(const el of Array.from(group.querySelectorAll<SVGGraphicsElement>('text'))){
++      const b=box(el);if(!inside(b,el.getAttribute('data-role')==='fixture-locator-number'?tag:note,1))return hold();
++    }
++    const overlay=new XMLSerializer().serializeToString(group);
++    // The old SVG bytes, including original drawing profile and revision, remain the embedded base.
++    return source.slice(0,-6)+overlay+'</svg>';
++  }finally{host.remove();}
++}
+diff --git a/src/lib/fixtureLocatorReference.test.ts b/src/lib/fixtureLocatorReference.test.ts
+new file mode 100644
+--- /dev/null
++++ b/src/lib/fixtureLocatorReference.test.ts
+@@ -0,0 +1,37 @@
++import {describe,it,expect} from 'vitest';
++import type {FloorplanDocument} from '../types';
++import {fixtureLocatorLayout,fixtureLocatorSelection} from './fixtureLocatorReference';
++const fixture={id:'r-62',levelId:'ground',x:3.1,y:18.075,width:1.825,depth:.6,height:1.2,rotation:0};
++const doc=(fixtures:unknown[],levels=[{id:'ground'},{id:'upper'}])=>({fixtures,levels} as unknown as FloorplanDocument);
++describe('fixture locator exact identity and bounded printed mark',()=>{
++ it('uses the whole-building order without filtering by floor',()=>{
++   const d=doc([{...fixture,id:'upper-a',levelId:'upper'},fixture]);
++   expect(fixtureLocatorSelection(d,'ground','r-62')).toEqual({fixture,ordinal:2});
++   expect(fixtureLocatorSelection(d,'upper','r-62')).toBeNull();
++   expect(fixtureLocatorSelection(d,'missing','r-62')).toBeNull();
++   expect(fixtureLocatorSelection(d,'ground','missing')).toBeNull();
++ });
++ it('rejects duplicate fixture and level identity and non-finite / unsupported geometry',()=>{
++   expect(fixtureLocatorSelection(doc([fixture,{...fixture,levelId:'upper'}]),'ground','r-62')).toBeNull();
++   expect(fixtureLocatorSelection(doc([fixture],[{id:'ground'},{id:'ground'}]),'ground','r-62')).toBeNull();
++   for(const f of [{...fixture,width:0},{...fixture,x:NaN},{...fixture,rotation:90},{...fixture,height:Infinity}])expect(fixtureLocatorSelection(doc([f]),'ground','r-62')).toBeNull();
++ });
++ it('places the real RCS bounded centre tag and top lane without moving original geometry',()=>{
++   const target={x:290.33333333333337,y:673.1666666666666,width:60.83333333333333,height:20};
++   const other={x:362.83333333333337,y:673.1666666666666,width:60.83333333333333,height:20};
++   const r=fixtureLocatorLayout(target,[other],[],[{x:620,y:8,width:170,height:50},{x:187,y:70,width:600,height:667},target,other]);
++   expect(r!.tag.x+r!.tag.width/2).toBeCloseTo(320.75,10);
++   expect(r!.tag.y+r!.tag.height/2).toBeCloseTo(683.1666666666666,10);
++   expect(r?.note).toEqual({x:70,y:5,width:530,height:52});
++ });
++ it('fails closed for narrow footprint, other fixture or foreground label/leader, blocked note lanes',()=>{
++   const t={x:300,y:670,width:61,height:20};
++   const cover={x:320,y:675,width:12,height:8};
++   const top={x:65,y:0,width:540,height:120};
++   expect(fixtureLocatorLayout({...t,height:16},[],[],[])).toBeNull();
++   expect(fixtureLocatorLayout(t,[cover],[],[])).toBeNull();
++   expect(fixtureLocatorLayout(t,[],[cover],[])).toBeNull();
++   expect(fixtureLocatorLayout(t,[],[],[top])).toBeNull();
++   expect(fixtureLocatorLayout({...t,x:NaN},[],[],[])).toBeNull();
++ });
++});
