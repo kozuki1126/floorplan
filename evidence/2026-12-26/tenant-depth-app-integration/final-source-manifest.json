@@ -1,0 +1,198 @@
+{
+  "base": "8026ffb3a59ca7b63741f9bc5a6ac4ac53c081e5",
+  "scope": "candidate final app source only, full/adoption pending",
+  "before": 832,
+  "after": 847,
+  "unchanged": 828,
+  "independentActualReceiptManifestGit": "19806659ee22733bcf0854d67bac3abee02cc270",
+  "actualTotal": 152,
+  "changes": [
+    {
+      "path": "src/App.tsx",
+      "pre": {
+        "sha256": "c502ff22a5c8abf69c27de90141d13c0b6d188743cdcd52fbc289cae113fd429",
+        "git": "e70c89bf553bb5c13a5db875926eca9252ea02bb",
+        "bytes": 220395
+      },
+      "post": {
+        "sha256": "d1505a9bd2868fe4b4c61ca41a041d43bce6304172334d6e7e818d32465cd902",
+        "git": "1c8e305302a03b216ecec0c014253976a10e34f0",
+        "bytes": 220506
+      }
+    },
+    {
+      "path": "src/components/TenantDepthConceptControls.css",
+      "pre": null,
+      "post": {
+        "sha256": "644eafa9a4b9eb157d3167bb2dad6d83cc71c4328c0df3cf706d114dca939b39",
+        "git": "d1524f8c1831c907ec853496ec84a2d832f96064",
+        "bytes": 3704
+      }
+    },
+    {
+      "path": "src/components/TenantDepthConceptControls.test.tsx",
+      "pre": null,
+      "post": {
+        "sha256": "612b691dc9fc608420482678579903c2158fae99c851e8713e42b207e00bf795",
+        "git": "7ad5acac884f086288080944dd6571cfa1b9d638",
+        "bytes": 3171
+      }
+    },
+    {
+      "path": "src/components/TenantDepthConceptControls.tsx",
+      "pre": null,
+      "post": {
+        "sha256": "8500735a747f6c25c7fd54359f96c8e292379b5caaeab6a5f5be2ed4196a886d",
+        "git": "2e826bd717143d941d75d50e8629ba3f51940552",
+        "bytes": 6975
+      }
+    },
+    {
+      "path": "src/components/ThreePreview.tsx",
+      "pre": {
+        "sha256": "8798c285997083b123904a990ef920ee9b01c262701b2425731b8131eb152f35",
+        "git": "a5b54216a08264f42e20f7e6431cffa70283f6d1",
+        "bytes": 1381442
+      },
+      "post": {
+        "sha256": "88a362e662289527a80935c7906f414196bbe87fbb748233b6fce637d625efed",
+        "git": "c9af874c32b81ff4e9bb079a71cee2d8744aa936",
+        "bytes": 1384820
+      }
+    },
+    {
+      "path": "src/lib/tenantConceptCorridorCameraV1.test.ts",
+      "pre": null,
+      "post": {
+        "sha256": "2e0ad9c1731494907a0660f9ed2b831306740a0f4003728e176b07be7a24cb5d",
+        "git": "d93e8514f200e1b24045703aa8b80d7b2a86f13e",
+        "bytes": 7990
+      }
+    },
+    {
+      "path": "src/lib/tenantConceptCorridorCameraV1.ts",
+      "pre": null,
+      "post": {
+        "sha256": "6f68484705d26105407a02bd3277d0137a542b40962fd0b094b6cbf276fd7c8d",
+        "git": "7a4d4e17d39b6a36695dd10401ed5db621fcd926",
+        "bytes": 11272
+      }
+    },
+    {
+      "path": "src/lib/tenantConceptCorridorViewpointV2.test.ts",
+      "pre": null,
+      "post": {
+        "sha256": "22313b2e6876df3a68672fa5f9db4a7c6860c5c9d6294640bcaf3c25494fa8ea",
+        "git": "d36c82e0a62e0a3e39584af5ddb3cda2f9e96697",
+        "bytes": 6538
+      }
+    },
+    {
+      "path": "src/lib/tenantConceptCorridorViewpointV2.ts",
+      "pre": null,
+      "post": {
+        "sha256": "99b0658623c5e329d2a4ab6f32d1ae387ffe03f405ae46d8cdfa07d3c26b1733",
+        "git": "7bed07a24c875f31cc82043a4896769fc1fb5df2",
+        "bytes": 6091
+      }
+    },
+    {
+      "path": "src/lib/tenantConceptCorridorVisibilityProofV2Isolated.ts",
+      "pre": null,
+      "post": {
+        "sha256": "dc1708e28a57bf34412970ec60f79d75e255c1d22c81065d79100f80465cc951",
+        "git": "05e361cb5c239811438fceb722ccf4773994c087",
+        "bytes": 11855
+      }
+    },
+    {
+      "path": "src/lib/tenantConceptInteriorFloorReference.test.ts",
+      "pre": null,
+      "post": {
+        "sha256": "87b0ba050fcb151bdd94e9d26a478fff96f114cf299b5eebd56b19090c8fdf43",
+        "git": "96d540d7de586b13109023e6a4fb0c8a0b9dc173",
+        "bytes": 7108
+      }
+    },
+    {
+      "path": "src/lib/tenantConceptInteriorFloorReference.ts",
+      "pre": null,
+      "post": {
+        "sha256": "4429bd3a55ddecd9eabc2e83ed2fd253ad8c6a28648f9473936103dc438eac3c",
+        "git": "a01c6b94cdf99dbb613b2478826567121400aea9",
+        "bytes": 9036
+      }
+    },
+    {
+      "path": "src/lib/tenantConceptInteriorPassage.test.ts",
+      "pre": null,
+      "post": {
+        "sha256": "ba93484390269a7e31cc8cd7ac148b4d99504a75dd5938ba2c39c706a13e0fa0",
+        "git": "caff1c3c9b2eae24cf8209f818c3390a1eb098e5",
+        "bytes": 8189
+      }
+    },
+    {
+      "path": "src/lib/tenantConceptInteriorPassage.ts",
+      "pre": null,
+      "post": {
+        "sha256": "9462278564e4a5c18cdb9c98bfe6adc431befed9a9bf2e16f77bd6d5097dfd22",
+        "git": "a61ce52c11fb590ab4e1e65fce4131b797f22baf",
+        "bytes": 11024
+      }
+    },
+    {
+      "path": "src/lib/tenantConceptThreeProof.ts",
+      "pre": {
+        "sha256": "1f758d8d37ae56254a57b7e24858409569952f5497a77dc12984b6903c220703",
+        "git": "960cc290a71a0afe2ce70e12a374cc07e06f8927",
+        "bytes": 11012
+      },
+      "post": {
+        "sha256": "76a2a045f3a04a024fd83f0ccd958bf02c14e81e66623d729ab16cdaa6d09009",
+        "git": "3f7de7e131974301f8f6280921f08dad36eb0074",
+        "bytes": 12363
+      }
+    },
+    {
+      "path": "src/lib/tenantConceptThreeScene.ts",
+      "pre": {
+        "sha256": "1bd65fa40728e05bc5ee9967e1b20b6ecec369998639b80aef17160394703f77",
+        "git": "e0d6601ae21226f44613bea076722453daac10e0",
+        "bytes": 10870
+      },
+      "post": {
+        "sha256": "d795d05948435197924c7c860bc75cdac3d483367b2acad1fa8de72228aa5677",
+        "git": "acf9a87b8ef752d8730dc383fcfa75f8e5dda828",
+        "bytes": 12869
+      }
+    },
+    {
+      "path": "src/lib/tenantDepthConceptAdmission.ts",
+      "pre": null,
+      "post": {
+        "sha256": "00bddedd6606833a54dbfe7891144f65e1f74efa329f44b4445f8d11305f7f16",
+        "git": "76350fcba1061efc339a2f4495dd58abd38c539e",
+        "bytes": 3282
+      }
+    },
+    {
+      "path": "src/lib/tenantDepthConceptScene.test.ts",
+      "pre": null,
+      "post": {
+        "sha256": "24b58ecbad2e3d0f7dc4cfb4a2a9955ceba4e2271fb4584b109a6d9ccd191722",
+        "git": "b6ad058cc1effb7675313b0ef3e106ddf6b9f359",
+        "bytes": 7038
+      }
+    },
+    {
+      "path": "src/lib/tenantDepthConceptScene.ts",
+      "pre": null,
+      "post": {
+        "sha256": "6f23c95c29a1d3c6ce70632309dee83a5ca7abc343e0bf9c4711427d55541c90",
+        "git": "57b689a38bacabc881838dfefa5521f6d08e690f",
+        "bytes": 5273
+      }
+    }
+  ]
+}

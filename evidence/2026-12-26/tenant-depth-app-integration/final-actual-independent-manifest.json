@@ -1,0 +1,1118 @@
+{
+  "scope": "independent read-only source and receipt inventory, not full regression or release; software renderer and synthetic source only",
+  "base": "8026ffb3a59ca7b63741f9bc5a6ac4ac53c081e5",
+  "before": 832,
+  "after": 847,
+  "unchanged": 828,
+  "changes": [
+    {
+      "path": "src/App.tsx",
+      "pre": "c502ff22a5c8abf69c27de90141d13c0b6d188743cdcd52fbc289cae113fd429",
+      "post": "d1505a9bd2868fe4b4c61ca41a041d43bce6304172334d6e7e818d32465cd902"
+    },
+    {
+      "path": "src/components/TenantDepthConceptControls.css",
+      "pre": null,
+      "post": "644eafa9a4b9eb157d3167bb2dad6d83cc71c4328c0df3cf706d114dca939b39"
+    },
+    {
+      "path": "src/components/TenantDepthConceptControls.test.tsx",
+      "pre": null,
+      "post": "612b691dc9fc608420482678579903c2158fae99c851e8713e42b207e00bf795"
+    },
+    {
+      "path": "src/components/TenantDepthConceptControls.tsx",
+      "pre": null,
+      "post": "8500735a747f6c25c7fd54359f96c8e292379b5caaeab6a5f5be2ed4196a886d"
+    },
+    {
+      "path": "src/components/ThreePreview.tsx",
+      "pre": "8798c285997083b123904a990ef920ee9b01c262701b2425731b8131eb152f35",
+      "post": "88a362e662289527a80935c7906f414196bbe87fbb748233b6fce637d625efed"
+    },
+    {
+      "path": "src/lib/tenantConceptCorridorCameraV1.test.ts",
+      "pre": null,
+      "post": "2e0ad9c1731494907a0660f9ed2b831306740a0f4003728e176b07be7a24cb5d"
+    },
+    {
+      "path": "src/lib/tenantConceptCorridorCameraV1.ts",
+      "pre": null,
+      "post": "6f68484705d26105407a02bd3277d0137a542b40962fd0b094b6cbf276fd7c8d"
+    },
+    {
+      "path": "src/lib/tenantConceptCorridorViewpointV2.test.ts",
+      "pre": null,
+      "post": "22313b2e6876df3a68672fa5f9db4a7c6860c5c9d6294640bcaf3c25494fa8ea"
+    },
+    {
+      "path": "src/lib/tenantConceptCorridorViewpointV2.ts",
+      "pre": null,
+      "post": "99b0658623c5e329d2a4ab6f32d1ae387ffe03f405ae46d8cdfa07d3c26b1733"
+    },
+    {
+      "path": "src/lib/tenantConceptCorridorVisibilityProofV2Isolated.ts",
+      "pre": null,
+      "post": "dc1708e28a57bf34412970ec60f79d75e255c1d22c81065d79100f80465cc951"
+    },
+    {
+      "path": "src/lib/tenantConceptInteriorFloorReference.test.ts",
+      "pre": null,
+      "post": "87b0ba050fcb151bdd94e9d26a478fff96f114cf299b5eebd56b19090c8fdf43"
+    },
+    {
+      "path": "src/lib/tenantConceptInteriorFloorReference.ts",
+      "pre": null,
+      "post": "4429bd3a55ddecd9eabc2e83ed2fd253ad8c6a28648f9473936103dc438eac3c"
+    },
+    {
+      "path": "src/lib/tenantConceptInteriorPassage.test.ts",
+      "pre": null,
+      "post": "ba93484390269a7e31cc8cd7ac148b4d99504a75dd5938ba2c39c706a13e0fa0"
+    },
+    {
+      "path": "src/lib/tenantConceptInteriorPassage.ts",
+      "pre": null,
+      "post": "9462278564e4a5c18cdb9c98bfe6adc431befed9a9bf2e16f77bd6d5097dfd22"
+    },
+    {
+      "path": "src/lib/tenantConceptThreeProof.ts",
+      "pre": "1f758d8d37ae56254a57b7e24858409569952f5497a77dc12984b6903c220703",
+      "post": "76a2a045f3a04a024fd83f0ccd958bf02c14e81e66623d729ab16cdaa6d09009"
+    },
+    {
+      "path": "src/lib/tenantConceptThreeScene.ts",
+      "pre": "1bd65fa40728e05bc5ee9967e1b20b6ecec369998639b80aef17160394703f77",
+      "post": "d795d05948435197924c7c860bc75cdac3d483367b2acad1fa8de72228aa5677"
+    },
+    {
+      "path": "src/lib/tenantDepthConceptAdmission.ts",
+      "pre": null,
+      "post": "00bddedd6606833a54dbfe7891144f65e1f74efa329f44b4445f8d11305f7f16"
+    },
+    {
+      "path": "src/lib/tenantDepthConceptScene.test.ts",
+      "pre": null,
+      "post": "24b58ecbad2e3d0f7dc4cfb4a2a9955ceba4e2271fb4584b109a6d9ccd191722"
+    },
+    {
+      "path": "src/lib/tenantDepthConceptScene.ts",
+      "pre": null,
+      "post": "6f23c95c29a1d3c6ce70632309dee83a5ca7abc343e0bf9c4711427d55541c90"
+    }
+  ],
+  "actual": [
+    {
+      "case": "m7-closed-1440-v4",
+      "receiptSha256": "bb06a0e54dc0e3f770c3ec1d3d0f93ba9636896d7ac7564abc1b5318c9683a15",
+      "status": "PASS_EXPECTED_SOURCE_HOLD",
+      "checks": 12,
+      "indexSha256": "3c76bf9082f5f0e4fbb4556bdfd5e6911ef1fa0b8526e974b5319355a9eff82c",
+      "driverSha256": "38f11765788e3552b2aa267b219a9c1ec46b0502378a3137bc292140ca788e39",
+      "fixtureSha256": "f0fbf928c498775552dde84b219dd43c9702f6a5692eb4e79b72f21a4cf6e71a",
+      "metrics": {},
+      "ray": null,
+      "rollback": null,
+      "downloads": {
+        "before.json": {
+          "sha": "b9a4dfb6aa5638436f061615114717bf5e2e2dcb491d5a94be095bce6dd58e47",
+          "bytes": 11362
+        },
+        "before.svg": {
+          "sha": "80c607578ce0ff53c9f081392214060d289b862ee1a482e793adae48fb8afb8e",
+          "bytes": 23230
+        },
+        "before.dxf": {
+          "sha": "e1fb83babc1665151ef2227db7c6ed060deab863b7a50fd2e1b9adbddd278497",
+          "bytes": 16694
+        },
+        "before.csv": {
+          "sha": "0ffd52b4258e8b1355caf132acc2b21ca7dbbdf878e152887895c0cd94f46519",
+          "bytes": 340
+        },
+        "after.json": {
+          "sha": "b9a4dfb6aa5638436f061615114717bf5e2e2dcb491d5a94be095bce6dd58e47",
+          "bytes": 11362
+        },
+        "after.svg": {
+          "sha": "80c607578ce0ff53c9f081392214060d289b862ee1a482e793adae48fb8afb8e",
+          "bytes": 23230
+        },
+        "after.dxf": {
+          "sha": "e1fb83babc1665151ef2227db7c6ed060deab863b7a50fd2e1b9adbddd278497",
+          "bytes": 16694
+        },
+        "after.csv": {
+          "sha": "0ffd52b4258e8b1355caf132acc2b21ca7dbbdf878e152887895c0cd94f46519",
+          "bytes": 340
+        }
+      },
+      "screens": {
+        "normal-baseline": "a3b9a772bb71cae4d48c376611ffe3dcd3fe628baae0fa9fb85f902229486397",
+        "depth-blank": "a23ec364aeec3920f1e640b54dc8c0555fd86b465ab6f13ea20cf7574d99a5f4",
+        "closed-source-HOLD": "a23ec364aeec3920f1e640b54dc8c0555fd86b465ab6f13ea20cf7574d99a5f4"
+      }
+    },
+    {
+      "case": "m7-missing-wall-1440-v4",
+      "receiptSha256": "4a216634984c8d7786eecc608a275af6d1947111a4029d53d4b65228ddc478d0",
+      "status": "PASS_EXPECTED_SOURCE_HOLD",
+      "checks": 12,
+      "indexSha256": "3c76bf9082f5f0e4fbb4556bdfd5e6911ef1fa0b8526e974b5319355a9eff82c",
+      "driverSha256": "38f11765788e3552b2aa267b219a9c1ec46b0502378a3137bc292140ca788e39",
+      "fixtureSha256": "32ca0d35d135ea1e0f881da3f1343edba9b070babf3636b53115c6d6adb078e2",
+      "metrics": {},
+      "ray": null,
+      "rollback": null,
+      "downloads": {
+        "before.json": {
+          "sha": "3211966211821c506e456edce452f719d0a5df2bd867e57fa99ef3f7bcd72d39",
+          "bytes": 10221
+        },
+        "before.svg": {
+          "sha": "90352905e6188268fa153cd76f74c68664e22212bd1ce4567ab407e56dd683f7",
+          "bytes": 17863
+        },
+        "before.dxf": {
+          "sha": "756893d99f89f2769ff6908af604f4b83ba7da86a82513e57df30693b85902ce",
+          "bytes": 15904
+        },
+        "before.csv": {
+          "sha": "0ffd52b4258e8b1355caf132acc2b21ca7dbbdf878e152887895c0cd94f46519",
+          "bytes": 340
+        },
+        "after.json": {
+          "sha": "3211966211821c506e456edce452f719d0a5df2bd867e57fa99ef3f7bcd72d39",
+          "bytes": 10221
+        },
+        "after.svg": {
+          "sha": "90352905e6188268fa153cd76f74c68664e22212bd1ce4567ab407e56dd683f7",
+          "bytes": 17863
+        },
+        "after.dxf": {
+          "sha": "756893d99f89f2769ff6908af604f4b83ba7da86a82513e57df30693b85902ce",
+          "bytes": 15904
+        },
+        "after.csv": {
+          "sha": "0ffd52b4258e8b1355caf132acc2b21ca7dbbdf878e152887895c0cd94f46519",
+          "bytes": 340
+        }
+      },
+      "screens": {
+        "normal-baseline": "9076c3eb9ff9b0b971cdca80a5af0192eb725a5ead4c8964dfcf97490f4ac1ea",
+        "depth-blank": "39604cd204b895f69427e11cddff808a019ff40b55f568c16e8a45bfd76cd3b8",
+        "missing-wall-source-HOLD": "39604cd204b895f69427e11cddff808a019ff40b55f568c16e8a45bfd76cd3b8"
+      }
+    },
+    {
+      "case": "m7-openfront-1281-v4",
+      "receiptSha256": "ca4877fb36ff9ba2e7322c213868bca2919ba2353f575830b61ace365ee48c61",
+      "status": "PASS_ACTUAL_APP_DEPTH_AND_ROLLBACK",
+      "checks": 35,
+      "indexSha256": "3c76bf9082f5f0e4fbb4556bdfd5e6911ef1fa0b8526e974b5319355a9eff82c",
+      "driverSha256": "38f11765788e3552b2aa267b219a9c1ec46b0502378a3137bc292140ca788e39",
+      "fixtureSha256": "7a66fd99e887a5e8102f7423fcb2e146634b8bf20abf4461538d826619cc5859",
+      "metrics": {
+        "state": "pass",
+        "frames": 3,
+        "stableFrames": 2,
+        "elapsedMs": 30.299999997019768,
+        "metrics": {
+          "draws": 8,
+          "triangles": 48,
+          "lines": 0,
+          "points": 0,
+          "programIds": [
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            37
+          ],
+          "textures": 11,
+          "geometries": 64,
+          "glError": 0,
+          "contextLost": false,
+          "rendererClass": "software",
+          "normalEligibility": "SOFTWARE_ONLY",
+          "actualRoleIds": [
+            "common-floor-reference",
+            "left-jamb-wall",
+            "right-jamb-wall",
+            "lintel-wall",
+            "tenant-interior-floor-reference",
+            "panel-opaque",
+            "panel-glass-schematic",
+            "sign-overlay"
+          ]
+        },
+        "hardwareCertification": false
+      },
+      "ray": {
+        "scope": "actual screenshot source plane/wall rays under explicit view, not physical sightline",
+        "classes": {
+          "left-wall": {
+            "predictedStableVisiblePixels": 17952,
+            "sourceColorPixels": 17952,
+            "pass": true
+          },
+          "right-wall": {
+            "predictedStableVisiblePixels": 17952,
+            "sourceColorPixels": 17952,
+            "pass": true
+          },
+          "lintel": {
+            "predictedStableVisiblePixels": 5289,
+            "sourceColorPixels": 5289,
+            "pass": true
+          },
+          "floor-before": {
+            "predictedStableVisiblePixels": 35014,
+            "sourceColorPixels": 35014,
+            "pass": true
+          },
+          "floor-through": {
+            "predictedStableVisiblePixels": 12371,
+            "sourceColorPixels": 12371,
+            "pass": true
+          },
+          "other-floor": {
+            "predictedStableVisiblePixels": 0,
+            "sourceColorPixels": 0,
+            "pass": true
+          },
+          "no-wall-or-floor-color-outside-predicted-visible": true
+        },
+        "pass": true,
+        "ambiguousExcluded": 7686,
+        "overlayExcluded": 154790
+      },
+      "rollback": {
+        "status": "pass",
+        "audit": {
+          "before": {
+            "draws": 104,
+            "triangles": 52276,
+            "lines": 70,
+            "textures": 11,
+            "geometries": 56,
+            "programIds": [
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35
+            ]
+          },
+          "after": {
+            "draws": 104,
+            "triangles": 52276,
+            "lines": 70,
+            "textures": 11,
+            "geometries": 56,
+            "programIds": [
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35
+            ]
+          },
+          "glError": 0,
+          "contextLost": false
+        },
+        "visual": {
+          "checked": 265219,
+          "changed": 0,
+          "pass": true
+        }
+      },
+      "downloads": {
+        "before.json": {
+          "sha": "70a93272b871cdf14c041745ac0e6eea3d834512912437f261e0b348fab36973",
+          "bytes": 10890
+        },
+        "before.svg": {
+          "sha": "a7832de37111f42ef7f89894e0c4c4608da1097b572bed6ea16f50863c71a31f",
+          "bytes": 23262
+        },
+        "before.dxf": {
+          "sha": "8c56277191a18210e3c59d7a737422687029d7e17b17a390c310539498c18c42",
+          "bytes": 16734
+        },
+        "before.csv": {
+          "sha": "0ffd52b4258e8b1355caf132acc2b21ca7dbbdf878e152887895c0cd94f46519",
+          "bytes": 340
+        },
+        "before.glb": {
+          "sha": "57a59cf9fe68736d0c5ab14b6b2553f0ba503b9979821c7813141d558c12695c",
+          "bytes": 6924644
+        },
+        "after.json": {
+          "sha": "70a93272b871cdf14c041745ac0e6eea3d834512912437f261e0b348fab36973",
+          "bytes": 10890
+        },
+        "after.svg": {
+          "sha": "a7832de37111f42ef7f89894e0c4c4608da1097b572bed6ea16f50863c71a31f",
+          "bytes": 23262
+        },
+        "after.dxf": {
+          "sha": "8c56277191a18210e3c59d7a737422687029d7e17b17a390c310539498c18c42",
+          "bytes": 16734
+        },
+        "after.csv": {
+          "sha": "0ffd52b4258e8b1355caf132acc2b21ca7dbbdf878e152887895c0cd94f46519",
+          "bytes": 340
+        },
+        "after.glb": {
+          "sha": "57a59cf9fe68736d0c5ab14b6b2553f0ba503b9979821c7813141d558c12695c",
+          "bytes": 6924644
+        }
+      },
+      "screens": {
+        "normal-baseline": "2bf409ba87081b4d436cfede80dd93401ee89f3d3fe9a8280997fe5171bb52d9",
+        "old-default-normal-before": "2bf409ba87081b4d436cfede80dd93401ee89f3d3fe9a8280997fe5171bb52d9",
+        "old-default-concept": "e727ee87b60fa1e3ade8be542ed0aabcea1fbcd77992086a22747ed25bab8c08",
+        "old-default-normal-restored": "46b46965de7e95f1a51aa0ee0b7b4b6f636e9810a77ff46bfc586c8e4c96e293",
+        "depth-blank": "7a35fa458500e018db961ad8e2b76364d5aa168942e05ce4fc8684561419013b",
+        "depth-explicit-selected": "481eff14db8992a5eda9b043df3f7074f7342c4da1588635973ad27b714a961b",
+        "depth-normal-before": "b121aac796e2a6ce891e9c10e7b91cc22896e3f75c2ec1dddfa8425d93e7fd58",
+        "depth-pass": "5f8b28f32484d33ebfc8e32e90c19eeed8fefb2abbbae34788453724de921f25",
+        "depth-actual-pass": "5f8b28f32484d33ebfc8e32e90c19eeed8fefb2abbbae34788453724de921f25",
+        "depth-normal-restored": "b121aac796e2a6ce891e9c10e7b91cc22896e3f75c2ec1dddfa8425d93e7fd58",
+        "invalid-distance-HOLD": "3f1824066032fccf9d6546c67fe67e6f6db8af2f56b0f7875c28593c19393b18",
+        "depth-disclosure-closed": "8c91087e19eae3e938c8bb79a9057f9ba0b18f95d9b883b70740c8e90fd347fd"
+      }
+    },
+    {
+      "case": "m7-positive-1440-v4",
+      "receiptSha256": "c6ebf8c85e721d3ae45bb38472ba3beb9b38d0306dba7837c181e618fd9ed210",
+      "status": "PASS_ACTUAL_APP_DEPTH_AND_ROLLBACK",
+      "checks": 33,
+      "indexSha256": "3c76bf9082f5f0e4fbb4556bdfd5e6911ef1fa0b8526e974b5319355a9eff82c",
+      "driverSha256": "38f11765788e3552b2aa267b219a9c1ec46b0502378a3137bc292140ca788e39",
+      "fixtureSha256": "7a66fd99e887a5e8102f7423fcb2e146634b8bf20abf4461538d826619cc5859",
+      "metrics": {
+        "state": "pass",
+        "frames": 3,
+        "stableFrames": 2,
+        "elapsedMs": 38.70000000298023,
+        "metrics": {
+          "draws": 8,
+          "triangles": 48,
+          "lines": 0,
+          "points": 0,
+          "programIds": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            24
+          ],
+          "textures": 11,
+          "geometries": 64,
+          "glError": 0,
+          "contextLost": false,
+          "rendererClass": "software",
+          "normalEligibility": "SOFTWARE_ONLY",
+          "actualRoleIds": [
+            "common-floor-reference",
+            "left-jamb-wall",
+            "right-jamb-wall",
+            "lintel-wall",
+            "tenant-interior-floor-reference",
+            "panel-opaque",
+            "panel-glass-schematic",
+            "sign-overlay"
+          ]
+        },
+        "hardwareCertification": false
+      },
+      "ray": {
+        "scope": "actual screenshot source plane/wall rays under explicit view, not physical sightline",
+        "classes": {
+          "left-wall": {
+            "predictedStableVisiblePixels": 17993,
+            "sourceColorPixels": 17993,
+            "pass": true
+          },
+          "right-wall": {
+            "predictedStableVisiblePixels": 17993,
+            "sourceColorPixels": 17993,
+            "pass": true
+          },
+          "lintel": {
+            "predictedStableVisiblePixels": 5254,
+            "sourceColorPixels": 5254,
+            "pass": true
+          },
+          "floor-before": {
+            "predictedStableVisiblePixels": 35136,
+            "sourceColorPixels": 35136,
+            "pass": true
+          },
+          "floor-through": {
+            "predictedStableVisiblePixels": 12460,
+            "sourceColorPixels": 12460,
+            "pass": true
+          },
+          "other-floor": {
+            "predictedStableVisiblePixels": 0,
+            "sourceColorPixels": 0,
+            "pass": true
+          },
+          "no-wall-or-floor-color-outside-predicted-visible": true
+        },
+        "pass": true,
+        "ambiguousExcluded": 7694,
+        "overlayExcluded": 191360
+      },
+      "rollback": {
+        "status": "pass",
+        "audit": {
+          "before": {
+            "draws": 104,
+            "triangles": 52276,
+            "lines": 70,
+            "textures": 11,
+            "geometries": 56,
+            "programIds": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22
+            ]
+          },
+          "after": {
+            "draws": 104,
+            "triangles": 52276,
+            "lines": 70,
+            "textures": 11,
+            "geometries": 56,
+            "programIds": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22
+            ]
+          },
+          "glError": 0,
+          "contextLost": false
+        },
+        "visual": {
+          "checked": 412335,
+          "changed": 0,
+          "pass": true
+        }
+      },
+      "downloads": {
+        "before.json": {
+          "sha": "72517951ff203b28be6e00ff1e4670981b43bb9ef35f2f3be430034e802fd6a2",
+          "bytes": 10890
+        },
+        "before.svg": {
+          "sha": "a06590f1e3de9b8f8ff93a17ca77f8f1397f94d7fa575dda6144253458a908ca",
+          "bytes": 23262
+        },
+        "before.dxf": {
+          "sha": "a2e8182055a5b9580b67d3910b2cef4b2e89fcee0f56b47d9e47cee1a4c15319",
+          "bytes": 16734
+        },
+        "before.csv": {
+          "sha": "0ffd52b4258e8b1355caf132acc2b21ca7dbbdf878e152887895c0cd94f46519",
+          "bytes": 340
+        },
+        "after.json": {
+          "sha": "72517951ff203b28be6e00ff1e4670981b43bb9ef35f2f3be430034e802fd6a2",
+          "bytes": 10890
+        },
+        "after.svg": {
+          "sha": "a06590f1e3de9b8f8ff93a17ca77f8f1397f94d7fa575dda6144253458a908ca",
+          "bytes": 23262
+        },
+        "after.dxf": {
+          "sha": "a2e8182055a5b9580b67d3910b2cef4b2e89fcee0f56b47d9e47cee1a4c15319",
+          "bytes": 16734
+        },
+        "after.csv": {
+          "sha": "0ffd52b4258e8b1355caf132acc2b21ca7dbbdf878e152887895c0cd94f46519",
+          "bytes": 340
+        }
+      },
+      "screens": {
+        "normal-baseline": "a3b9a772bb71cae4d48c376611ffe3dcd3fe628baae0fa9fb85f902229486397",
+        "old-default-normal-before": "a3b9a772bb71cae4d48c376611ffe3dcd3fe628baae0fa9fb85f902229486397",
+        "old-default-concept": "e68befc1833a68bdcfea8870078f5ee083ce50f85645ed7742442dd5bccb7445",
+        "old-default-normal-restored": "a3b9a772bb71cae4d48c376611ffe3dcd3fe628baae0fa9fb85f902229486397",
+        "depth-blank": "60babe8c77a8e72f52b0293451964d2a6535a660dfab42357e91b21e21e9d2de",
+        "depth-explicit-selected": "10902653f7aa3403d5f535f16edc3018c1d83a154bc3af934224237b0fa83f83",
+        "depth-normal-before": "8c105246d589c2099f7aef3645972bed6ecbcade5b9fa68f0dd583ecd40dc867",
+        "depth-pass": "f5d29cb01f73ec6eb19f05ec722b5ee8481c50eb30b11fe9599755eb002b27e9",
+        "depth-actual-pass": "f5d29cb01f73ec6eb19f05ec722b5ee8481c50eb30b11fe9599755eb002b27e9",
+        "depth-normal-restored": "8c105246d589c2099f7aef3645972bed6ecbcade5b9fa68f0dd583ecd40dc867",
+        "invalid-distance-HOLD": "3a2e59bf484e1f35900e7d2705ecb69b55b5375ba870cee6582b4a581ce0305e",
+        "depth-disclosure-closed": "43d334c0e943641c23eb28e58ab4d73e243f3091c36d3cdd953574f1bec16624"
+      }
+    },
+    {
+      "case": "m7-positive-320-v4",
+      "receiptSha256": "feb6ca5f40833d8419fea2a10ee1e75e8309d2add6bb56a9ebf8b6053d730692",
+      "status": "PASS_ACTUAL_APP_DEPTH_AND_ROLLBACK",
+      "checks": 33,
+      "indexSha256": "3c76bf9082f5f0e4fbb4556bdfd5e6911ef1fa0b8526e974b5319355a9eff82c",
+      "driverSha256": "38f11765788e3552b2aa267b219a9c1ec46b0502378a3137bc292140ca788e39",
+      "fixtureSha256": "7a66fd99e887a5e8102f7423fcb2e146634b8bf20abf4461538d826619cc5859",
+      "metrics": {
+        "state": "pass",
+        "frames": 3,
+        "stableFrames": 2,
+        "elapsedMs": 36.5,
+        "metrics": {
+          "draws": 8,
+          "triangles": 48,
+          "lines": 0,
+          "points": 0,
+          "programIds": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "textures": 11,
+          "geometries": 64,
+          "glError": 0,
+          "contextLost": false,
+          "rendererClass": "software",
+          "normalEligibility": "SOFTWARE_ONLY",
+          "actualRoleIds": [
+            "common-floor-reference",
+            "left-jamb-wall",
+            "right-jamb-wall",
+            "lintel-wall",
+            "tenant-interior-floor-reference",
+            "panel-opaque",
+            "panel-glass-schematic",
+            "sign-overlay"
+          ]
+        },
+        "hardwareCertification": false
+      },
+      "ray": {
+        "scope": "actual screenshot source plane/wall rays under explicit view, not physical sightline",
+        "classes": {
+          "left-wall": {
+            "predictedStableVisiblePixels": 7656,
+            "sourceColorPixels": 7656,
+            "pass": true
+          },
+          "right-wall": {
+            "predictedStableVisiblePixels": 7656,
+            "sourceColorPixels": 7656,
+            "pass": true
+          },
+          "lintel": {
+            "predictedStableVisiblePixels": 2254,
+            "sourceColorPixels": 2254,
+            "pass": true
+          },
+          "floor-before": {
+            "predictedStableVisiblePixels": 15200,
+            "sourceColorPixels": 15200,
+            "pass": true
+          },
+          "floor-through": {
+            "predictedStableVisiblePixels": 5244,
+            "sourceColorPixels": 5244,
+            "pass": true
+          },
+          "other-floor": {
+            "predictedStableVisiblePixels": 0,
+            "sourceColorPixels": 0,
+            "pass": true
+          },
+          "no-wall-or-floor-color-outside-predicted-visible": true
+        },
+        "pass": true,
+        "ambiguousExcluded": 4990,
+        "overlayExcluded": 39624
+      },
+      "rollback": {
+        "status": "pass",
+        "audit": {
+          "before": {
+            "draws": 104,
+            "triangles": 52276,
+            "lines": 70,
+            "textures": 11,
+            "geometries": 56,
+            "programIds": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22
+            ]
+          },
+          "after": {
+            "draws": 104,
+            "triangles": 52276,
+            "lines": 70,
+            "textures": 11,
+            "geometries": 56,
+            "programIds": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22
+            ]
+          },
+          "glError": 0,
+          "contextLost": false
+        },
+        "visual": {
+          "checked": 7680,
+          "changed": 0,
+          "pass": true
+        }
+      },
+      "downloads": {
+        "before.json": {
+          "sha": "a2ba95c7a4e2198f2bda4d63c135e84999e164c75cb0932ff1f7b463a596ea61",
+          "bytes": 10890
+        },
+        "before.svg": {
+          "sha": "b02327756f49cce0e9b926420c49139bfeff8373179ebf7b108eae055c0da602",
+          "bytes": 23262
+        },
+        "before.dxf": {
+          "sha": "b8739cdc62e51209f3d5823cd49e568b45d7142aad4332b24f41aa4dda6f0a49",
+          "bytes": 16734
+        },
+        "before.csv": {
+          "sha": "0ffd52b4258e8b1355caf132acc2b21ca7dbbdf878e152887895c0cd94f46519",
+          "bytes": 340
+        },
+        "after.json": {
+          "sha": "a2ba95c7a4e2198f2bda4d63c135e84999e164c75cb0932ff1f7b463a596ea61",
+          "bytes": 10890
+        },
+        "after.svg": {
+          "sha": "b02327756f49cce0e9b926420c49139bfeff8373179ebf7b108eae055c0da602",
+          "bytes": 23262
+        },
+        "after.dxf": {
+          "sha": "b8739cdc62e51209f3d5823cd49e568b45d7142aad4332b24f41aa4dda6f0a49",
+          "bytes": 16734
+        },
+        "after.csv": {
+          "sha": "0ffd52b4258e8b1355caf132acc2b21ca7dbbdf878e152887895c0cd94f46519",
+          "bytes": 340
+        }
+      },
+      "screens": {
+        "normal-baseline": "354509f89ea9a2131f7c239cd5758cee20cf4a6219685c1d30129160f378804f",
+        "depth-blank": "88b30fcd685920876f45124fa92f51511476948b9c8dfef629ece005838f1eac",
+        "depth-explicit-selected": "f29b783146d7bf4e45bae8365a480f331850c3ab583c911b8c501e430c3762f2",
+        "depth-normal-before": "a526c12fd8fbd07790a714b0715c4d466c727776b027792821313c1f356a44f5",
+        "depth-pass": "286f32da9ece569b3302de88888c442c0a1b45ddaa1c5bf0e8e83c93ccb1adc5",
+        "depth-actual-pass": "286f32da9ece569b3302de88888c442c0a1b45ddaa1c5bf0e8e83c93ccb1adc5",
+        "depth-normal-restored": "a526c12fd8fbd07790a714b0715c4d466c727776b027792821313c1f356a44f5",
+        "invalid-distance-HOLD": "cb9c1b814be684d6689a4caf090a3352877188eab6a3995f9f3b3cdf112e81a6",
+        "depth-disclosure-closed": "da50c65a1bfa0490d673d8dae14601ebb68c5698f25d88e73ce8e040fa0ccb0b"
+      }
+    },
+    {
+      "case": "m7-positive-390-v4",
+      "receiptSha256": "306107c5379b3a5ed42a6bc0871a518fe852c0d03c4ac93e4058ba91571af342",
+      "status": "PASS_ACTUAL_APP_DEPTH_AND_ROLLBACK",
+      "checks": 27,
+      "indexSha256": "3c76bf9082f5f0e4fbb4556bdfd5e6911ef1fa0b8526e974b5319355a9eff82c",
+      "driverSha256": "38f11765788e3552b2aa267b219a9c1ec46b0502378a3137bc292140ca788e39",
+      "fixtureSha256": "7a66fd99e887a5e8102f7423fcb2e146634b8bf20abf4461538d826619cc5859",
+      "metrics": {
+        "state": "pass",
+        "frames": 3,
+        "stableFrames": 2,
+        "elapsedMs": 40.20000000298023,
+        "metrics": {
+          "draws": 8,
+          "triangles": 48,
+          "lines": 0,
+          "points": 0,
+          "programIds": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "textures": 11,
+          "geometries": 64,
+          "glError": 0,
+          "contextLost": false,
+          "rendererClass": "software",
+          "normalEligibility": "SOFTWARE_ONLY",
+          "actualRoleIds": [
+            "common-floor-reference",
+            "left-jamb-wall",
+            "right-jamb-wall",
+            "lintel-wall",
+            "tenant-interior-floor-reference",
+            "panel-opaque",
+            "panel-glass-schematic",
+            "sign-overlay"
+          ]
+        },
+        "hardwareCertification": false
+      },
+      "ray": {
+        "scope": "actual screenshot source plane/wall rays under explicit view, not physical sightline",
+        "classes": {
+          "left-wall": {
+            "predictedStableVisiblePixels": 13323,
+            "sourceColorPixels": 13323,
+            "pass": true
+          },
+          "right-wall": {
+            "predictedStableVisiblePixels": 13323,
+            "sourceColorPixels": 13323,
+            "pass": true
+          },
+          "lintel": {
+            "predictedStableVisiblePixels": 3902,
+            "sourceColorPixels": 3902,
+            "pass": true
+          },
+          "floor-before": {
+            "predictedStableVisiblePixels": 25792,
+            "sourceColorPixels": 25792,
+            "pass": true
+          },
+          "floor-through": {
+            "predictedStableVisiblePixels": 9120,
+            "sourceColorPixels": 9120,
+            "pass": true
+          },
+          "other-floor": {
+            "predictedStableVisiblePixels": 0,
+            "sourceColorPixels": 0,
+            "pass": true
+          },
+          "no-wall-or-floor-color-outside-predicted-visible": true
+        },
+        "pass": true,
+        "ambiguousExcluded": 6628,
+        "overlayExcluded": 77546
+      },
+      "rollback": {
+        "status": "pass",
+        "audit": {
+          "before": {
+            "draws": 104,
+            "triangles": 52276,
+            "lines": 70,
+            "textures": 11,
+            "geometries": 56,
+            "programIds": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22
+            ]
+          },
+          "after": {
+            "draws": 104,
+            "triangles": 52276,
+            "lines": 70,
+            "textures": 11,
+            "geometries": 56,
+            "programIds": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22
+            ]
+          },
+          "glError": 0,
+          "contextLost": false
+        },
+        "visual": {
+          "checked": 16444,
+          "changed": 0,
+          "pass": true
+        }
+      },
+      "downloads": {
+        "before.json": {
+          "sha": "e1f19c16443179150f24e7df94330eef13a0da4f39803956422cd538309a955a",
+          "bytes": 10890
+        },
+        "before.svg": {
+          "sha": "f478aa507d8fa9508beb80c3639b8f9d152f52ca4d44cebdf9733eff35224f61",
+          "bytes": 23262
+        },
+        "before.dxf": {
+          "sha": "6380abcc1f912da5adf50f411ef288af231293e529142cc3183fa33e9c621943",
+          "bytes": 16734
+        },
+        "before.csv": {
+          "sha": "0ffd52b4258e8b1355caf132acc2b21ca7dbbdf878e152887895c0cd94f46519",
+          "bytes": 340
+        },
+        "after.json": {
+          "sha": "e1f19c16443179150f24e7df94330eef13a0da4f39803956422cd538309a955a",
+          "bytes": 10890
+        },
+        "after.svg": {
+          "sha": "f478aa507d8fa9508beb80c3639b8f9d152f52ca4d44cebdf9733eff35224f61",
+          "bytes": 23262
+        },
+        "after.dxf": {
+          "sha": "6380abcc1f912da5adf50f411ef288af231293e529142cc3183fa33e9c621943",
+          "bytes": 16734
+        },
+        "after.csv": {
+          "sha": "0ffd52b4258e8b1355caf132acc2b21ca7dbbdf878e152887895c0cd94f46519",
+          "bytes": 340
+        }
+      },
+      "screens": {
+        "normal-baseline": "f8a837813feda7eedb8105747101aaada74df8612d8a0946a3e6ec2645f91b03",
+        "depth-blank": "afad39207a764dba18fb6812dcb68bb0e3d86585e114464c1bd4a08d316bfc24",
+        "depth-explicit-selected": "1dd1b29e4e7b7eb27122774385a73af0771d73ed25a0b55e5026b6354e399609",
+        "depth-normal-before": "8b43524b0cf8302e08e259a1ece38dae9f1e42ba787a1f628c34b822b522a751",
+        "depth-pass": "3737b43e9d1b73409a7a4d6364b1bbd0e959a5e26c621d267db422b13ab12f5a",
+        "depth-actual-pass": "3737b43e9d1b73409a7a4d6364b1bbd0e959a5e26c621d267db422b13ab12f5a",
+        "depth-normal-restored": "8b43524b0cf8302e08e259a1ece38dae9f1e42ba787a1f628c34b822b522a751",
+        "invalid-distance-HOLD": "52f0a349d04986c3de5c5e77d62b87bbf4163c51777db693f4185450566701ec",
+        "depth-disclosure-closed": "1380217d5b51c87cbf4ff0bcad2d91ce1df31d5a2e8d0e920482441d59b44dd7"
+      }
+    }
+  ]
+}
