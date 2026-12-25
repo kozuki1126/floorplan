@@ -1,0 +1,115 @@
+--- a/src/components/ViewPanel.tsx
++++ b/src/components/ViewPanel.tsx
+@@ -1,4 +1,5 @@
+ import { isBuiltinAssetStorageKey } from '../lib/builtinAssets';
++import './ViewPanelLevelAttributes.css';
+ import { useEffect, useRef, useState } from 'react';
+ import { Box, FileImage, Layers3, Link2, Plus, Trash2, Upload } from 'lucide-react';
+ import { MAX_LEVEL_ELEVATION, MAX_LEVEL_HEIGHT, MIN_LEVEL_ELEVATION, MIN_LEVEL_HEIGHT } from '../lib/levels';
+@@ -246,12 +247,21 @@
+           ))}
+         </div>
+         {activeLevel && <div id="active-level-panel" className="underlay-card" role="tabpanel" aria-labelledby={`level-tab-${activeLevelIndex}`} key={activeLevel.id}>
+-          <div className="block-header"><strong>現在階: {activeLevel.name}</strong><span className="unit">FL {activeLevel.elevation.toFixed(2)}m</span></div>
++          <details className="panel-disclosure level-attributes-disclosure" data-role="level-attributes-disclosure">
++            <summary aria-label={`階属性：現在階 ${activeLevel.name}、FL ${activeLevel.elevation}m、階高 ${activeLevel.height}m`}
++              title={`現在階: ${activeLevel.name} / FL ${activeLevel.elevation}m / 階高 ${activeLevel.height}m`}
++              onKeyDown={event=>{if(event.code==='Space'||event.key===' ')event.stopPropagation();}}>
++              <span className="level-attributes-disclosure-title">現在階: {activeLevel.name}</span>
++              <span className="level-attributes-disclosure-value">FL {activeLevel.elevation}m · 階高 {activeLevel.height}m</span>
++            </summary>
++            <div className="level-attributes-disclosure-fields">
+           <label className="field"><span>名称</span><input disabled={readOnly || activeLevel.locked} value={activeLevel.name} onChange={(event) => onUpdateLevel(activeLevel.id, { name: event.target.value })} /></label>
+           <div className="field-grid">
+             <label className="field"><span>FL</span><div className="field-input"><input disabled={readOnly || activeLevel.locked} type="number" min={MIN_LEVEL_ELEVATION} max={MAX_LEVEL_ELEVATION} step={0.01} value={activeLevel.elevation} onChange={(event) => onUpdateLevel(activeLevel.id, { elevation: Number(event.target.value) })} /><span className="unit">m</span></div></label>
+             <label className="field"><span>階高</span><div className="field-input"><input disabled={readOnly || activeLevel.locked} type="number" min={MIN_LEVEL_HEIGHT} max={MAX_LEVEL_HEIGHT} step={0.01} value={activeLevel.height} onChange={(event) => onUpdateLevel(activeLevel.id, { height: Number(event.target.value) })} /><span className="unit">m</span></div></label>
+           </div>
++            </div>
++          </details>
+           <label className="check"><input type="checkbox" disabled={readOnly} checked={activeLevel.locked} onChange={(event) => onUpdateLevel(activeLevel.id, { locked: event.target.checked })} />ロック</label>
+           {activeLevel.locked && <p className="hint" role="status">この階はロック中です。ロック解除以外の階属性・配置要素の変更は履歴境界で拒否されます。</p>}
+         </div>}
+--- /dev/null
++++ b/src/components/ViewPanelLevelAttributes.css
+@@ -0,0 +1,29 @@
++/* Local floor identity/settings disclosure. Level tabs and lock remain direct. */
++.view-panel .level-attributes-disclosure {
++  border: 0;
++  background: transparent;
++  min-width: 0;
++}
++.view-panel .level-attributes-disclosure > summary {
++  min-height: 44px;
++  border: 1px solid var(--border);
++  border-radius: 7px;
++  gap: 4px;
++  background: color-mix(in srgb,var(--bg-input) 72%,transparent);
++}
++.view-panel .level-attributes-disclosure-title,
++.view-panel .level-attributes-disclosure-value {
++  min-width: 0;
++  overflow-wrap: anywhere;
++  white-space: pre-wrap;
++}
++.view-panel .level-attributes-disclosure-value {
++  grid-column: 1 / -1;
++  color: var(--text-dim);
++  font-size: 11px;
++  font-weight: 500;
++  font-variant-numeric: tabular-nums;
++}
++.view-panel .level-attributes-disclosure-fields {
++  padding-block-start: 5px;
++}
+--- /dev/null
++++ b/src/components/ViewPanelLevelAttributes.test.tsx
+@@ -0,0 +1,49 @@
++import { renderToStaticMarkup } from 'react-dom/server';
++import { describe, expect, it, vi } from 'vitest';
++import { createDefaultProject } from '../data/templates';
++import { makeDocument } from '../lib/storage';
++import { ViewPanel } from './ViewPanel';
++
++describe('level attributes overview disclosure',()=>{
++  const doc=makeDocument(createDefaultProject('restaurant'),[],[],[]);
++  const levelName='参考階・'+ 'LongLevelNameWithoutSpaces'.repeat(4);
++  const render=(readOnly=false,locked=false)=>{
++    const level={...doc.levels[0],name:levelName,elevation:1.2345,height:3.5001,locked};
++    const noop=vi.fn();
++    const html=renderToStaticMarkup(<ViewPanel readOnly={readOnly} project={doc.project} levels={[level]} verticalConnections={[]} activeLevelId={level.id}
++      onActiveLevel={noop} assets={[]} underlays={[]} settings={doc.viewSettings} onUpdate={noop} onTemplate={noop}
++      onImportAsset={async()=>{}} modelImportDisabled={true} assetUsage={{}} onAssignModelAsset={noop} onDeleteModelAsset={async()=>false}
++      onUpdateUnderlay={noop} onDeleteUnderlay={noop} onAddLevel={noop} onUpdateLevel={noop}
++      onAddVerticalConnection={noop} onUpdateVerticalConnection={noop} onDeleteVerticalConnection={noop}/>);
++    expect(noop).not.toHaveBeenCalled();
++    return html;
++  };
++  for(const [readOnly,locked]of [[false,false],[true,false],[false,true],[true,true]]as const){
++    it(`keeps precise overview and original native controls (readOnly=${readOnly}, locked=${locked})`,()=>{
++      const html=render(readOnly,locked);
++      const start=html.indexOf('data-role="level-attributes-disclosure"'),end=html.indexOf('</details>',start);
++      expect(start).toBeGreaterThan(html.indexOf('id="active-level-panel"'));
++      const part=html.slice(html.lastIndexOf('<details',start),end);
++      expect(part.slice(0,part.indexOf('>'))).not.toContain('open=""');
++      expect(part).toContain(`aria-label="階属性：現在階 ${levelName}、FL 1.2345m、階高 3.5001m"`);
++      expect(part).toContain(`現在階: ${levelName}</span>`);
++      expect(part).toContain('FL 1.2345m · 階高 3.5001m');
++      const inputs=part.match(/<input\b[^>]*>/g)??[];
++      expect(inputs).toHaveLength(3);
++      expect(inputs.some(i=>i.includes(`value="${levelName}"`))).toBe(true);
++      expect(inputs.some(i=>i.includes('value="1.2345"'))).toBe(true);
++      expect(inputs.some(i=>i.includes('value="3.5001"'))).toBe(true);
++      expect(inputs.every(i=>i.includes('disabled=""')===(readOnly||locked))).toBe(true);
++      // Lock must stay directly accessible, with its existing protection.
++      expect(part).not.toContain('type="checkbox"');
++      const lock=html.slice(end).match(/<label class="check"><input[^>]*type="checkbox"[^>]*\/>ロック<\/label>/)?.[0]??'';
++      expect(lock).not.toBe('');
++      expect(lock.includes('disabled=""')).toBe(readOnly);
++      expect(lock.includes('checked=""')).toBe(locked);
++      if(locked)expect(html.indexOf('この階はロック中です。ロック解除以外の階属性・配置要素の変更は履歴境界で拒否されます。')).toBeGreaterThan(end);
++      if(readOnly)expect(html.indexOf('閲覧モード中です。表示・カメラ設定だけを変更でき')).toBeLessThan(start);
++      expect(html).toContain('role="tablist" aria-label="編集する階"');
++      expect(html).toContain('aria-label="階を追加"');
++    });
++  }
++});
