@@ -1,0 +1,40 @@
+{
+  "base": "/workspace/scratch/ccdb7c42ce26/tenant-opening-comparison-current",
+  "status": "STATIC source only",
+  "newFiles": [
+    {
+      "path": "src/components/TenantFrontageOpeningComparison.tsx",
+      "pre": "ABSENT",
+      "post": "283966261da14b3d5aa1f3f21fe3f8d8188ccce2"
+    },
+    {
+      "path": "src/components/TenantFrontageOpeningComparison.test.tsx",
+      "pre": "ABSENT",
+      "post": "c46f41eddd56bcc7e73d0de780a185a8207d1080"
+    }
+  ],
+  "replace": [
+    {
+      "path": "src/components/TenantFrontageReference.tsx",
+      "pre": "0af8230baf346fa22798a2f67ed956e3d0a280c8",
+      "post": "1777fa9578ec7e043eb42ab3e146401b2f671435"
+    }
+  ],
+  "appHunk": {
+    "path": "src/App.tsx",
+    "pre": "eb753a4de76e517aa42652ccf4a11356db46262f",
+    "post": "4a9a9186f8fdbb3ada5f1e1c21bb45b2c746b251",
+    "oldLines": [
+      "              layouts={project.tenantFrontageLayouts}",
+      "              onOpenThreeConcept={openTenantConceptWorkspace}"
+    ],
+    "newLines": [
+      "              layouts={project.tenantFrontageLayouts}",
+      "              comparisonScene={{projectId:project.id,activeLevelId:resolvedActiveLevelId,context:tenantContext,layouts:project.tenantFrontageLayouts,levels,walls,openings}}",
+      "              onOpenThreeConcept={openTenantConceptWorkspace}"
+    ],
+    "newline": "CRLF, assert unique old hunk; on newer App preimage preserve other hunks and recompute post SHA."
+  },
+  "tests": "nice -n15 node_modules/.bin/vitest run src/components/TenantFrontageOpeningComparison.test.tsx src/components/TenantFrontageReference.test.tsx src/components/TenantFrontageElevationDownload.test.tsx src/lib/tenantFrontageOpeningComparisonV1.test.ts src/lib/tenantFrontageFrame.test.ts src/lib/tenantFrontageLayout.test.ts src/lib/tenantFrontageLayoutsV1.test.ts src/lib/wallElevationSvg.test.ts --maxWorkers=1; app tsc",
+  "qaDoc": "ac36327052681b6b1d618bc119947e7dac781ad4"
+}
