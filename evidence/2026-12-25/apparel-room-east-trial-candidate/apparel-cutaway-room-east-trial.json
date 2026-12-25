@@ -1,0 +1,714 @@
+{
+  "id": "apparel-cutaway-room-east-trial",
+  "title": "アパレル・収納東扉と店内動線検証案",
+  "storeType": "apparel",
+  "footprintMm": [
+    10000,
+    12000
+  ],
+  "ceilingHeightMm": 2800,
+  "entryMm": [
+    3700,
+    12000,
+    2600
+  ],
+  "notes": [
+    "合成検証用。実店舗・実地計測ではない。",
+    "予約寸法は設計上の仮定。製品公称寸法と別。",
+    "通路目標は図上の参考値。施工、水道、電気、換気、避難、衛生、アクセシビリティ未認証。",
+    "旧アパレル16・BL005比較17・BL007比較17は独立保持。この案も17台、元1800×600予約の残600×600はX6400/Y1000の未充足参考。",
+    "収納ゾーン中心線3900×2800=10.92㎡、仮壁100mm四周の内法3800×2700=10.26㎡、棚等占有後空き床9.42165㎡。9.6㎡は面積比較ガイド、法適合や収納容量ではない。外周壁厚・所有・施工未確認。",
+    "内壁4本と引戸2件は概念設計、FL0/高さ2800mm・扉W900 H2100 FL0仮。外周壁・入口開口は自動生成しない。既存入口参考2600mmと外部避難/商業施設共用通路の接続は未確認。",
+    "BL007 X5200/Y1000、旧SKUと寸法回転維持。POSは未配置。支持・荷重、配線、開閉・鍵・店舗運用は未認証。製品価格参考や積算は既存仕組みの範囲のみ。",
+    "スタッフ東扉経路・試着内外着床・売場横断経路・入口側横断経路は図上仮定。引戸の戸袋/レール・有効開口・固定・プライバシー・外部避難は未確認。"
+  ],
+  "fixtures": [
+    {
+      "key": "stock",
+      "presetId": "okamura-63y6am-za75",
+      "nominalMm": [
+        1200,
+        450,
+        2100
+      ],
+      "rectMm": [
+        250,
+        250,
+        1200,
+        450
+      ],
+      "xMm": 250,
+      "yMm": 250,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "kallax",
+      "presetId": "ikea-kallax-20351884-white-upright",
+      "nominalMm": [
+        765,
+        390,
+        1465
+      ],
+      "rectMm": [
+        2200,
+        250,
+        765,
+        390
+      ],
+      "xMm": 2200,
+      "yMm": 250,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "fit1",
+      "presetId": "storeexpress-61-427-34-1-white-curtainless",
+      "nominalMm": [
+        870,
+        900,
+        2100
+      ],
+      "rectMm": [
+        7400,
+        250,
+        870,
+        900
+      ],
+      "xMm": 7400,
+      "yMm": 250,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "fit2",
+      "presetId": "storeexpress-61-427-34-1-white-curtainless",
+      "nominalMm": [
+        870,
+        900,
+        2100
+      ],
+      "rectMm": [
+        8870,
+        250,
+        870,
+        900
+      ],
+      "xMm": 8870,
+      "yMm": 250,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "mirror",
+      "presetId": "storeexpress-61-139-7-1-shoe-mirror-stool",
+      "nominalMm": [
+        760,
+        355,
+        400
+      ],
+      "rectMm": [
+        9100,
+        5100,
+        760,
+        355
+      ],
+      "xMm": 9100,
+      "yMm": 5100,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "showcase",
+      "presetId": "storeexpress-lateral-showcase-90-180",
+      "nominalMm": [
+        954,
+        419,
+        1800
+      ],
+      "rectMm": [
+        400,
+        10100,
+        954,
+        419
+      ],
+      "xMm": 400,
+      "yMm": 10100,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "sign",
+      "presetId": "first-comabo-cm691-yellow-open",
+      "nominalMm": [
+        330,
+        380,
+        887
+      ],
+      "rectMm": [
+        2150,
+        10100,
+        330,
+        380
+      ],
+      "xMm": 2150,
+      "yMm": 10100,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "rack0-0",
+      "presetId": "storeexpress-61-818-91-2-black-min1160",
+      "nominalMm": [
+        1250,
+        470,
+        1160
+      ],
+      "rectMm": [
+        1800,
+        4100,
+        1250,
+        470
+      ],
+      "xMm": 1800,
+      "yMm": 4100,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "rack0-1",
+      "presetId": "storeexpress-61-818-91-2-black-min1160",
+      "nominalMm": [
+        1250,
+        470,
+        1160
+      ],
+      "rectMm": [
+        1800,
+        5950,
+        1250,
+        470
+      ],
+      "xMm": 1800,
+      "yMm": 5950,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "rack0-2",
+      "presetId": "storeexpress-61-818-91-2-black-min1160",
+      "nominalMm": [
+        1250,
+        470,
+        1160
+      ],
+      "rectMm": [
+        1800,
+        8650,
+        1250,
+        470
+      ],
+      "xMm": 1800,
+      "yMm": 8650,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "rack1-0",
+      "presetId": "storeexpress-61-818-91-2-black-min1160",
+      "nominalMm": [
+        1250,
+        470,
+        1160
+      ],
+      "rectMm": [
+        4650,
+        4100,
+        1250,
+        470
+      ],
+      "xMm": 4650,
+      "yMm": 4100,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "rack1-1",
+      "presetId": "storeexpress-61-818-91-2-black-min1160",
+      "nominalMm": [
+        1250,
+        470,
+        1160
+      ],
+      "rectMm": [
+        4650,
+        5950,
+        1250,
+        470
+      ],
+      "xMm": 4650,
+      "yMm": 5950,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "rack1-2",
+      "presetId": "storeexpress-61-818-91-2-black-min1160",
+      "nominalMm": [
+        1250,
+        470,
+        1160
+      ],
+      "rectMm": [
+        4650,
+        8650,
+        1250,
+        470
+      ],
+      "xMm": 4650,
+      "yMm": 8650,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "rack2-0",
+      "presetId": "storeexpress-61-818-91-2-black-min1160",
+      "nominalMm": [
+        1250,
+        470,
+        1160
+      ],
+      "rectMm": [
+        7500,
+        4100,
+        1250,
+        470
+      ],
+      "xMm": 7500,
+      "yMm": 4100,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "rack2-1",
+      "presetId": "storeexpress-61-818-91-2-black-min1160",
+      "nominalMm": [
+        1250,
+        470,
+        1160
+      ],
+      "rectMm": [
+        7500,
+        5950,
+        1250,
+        470
+      ],
+      "xMm": 7500,
+      "yMm": 5950,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "rack2-2",
+      "presetId": "storeexpress-61-818-91-2-black-min1160",
+      "nominalMm": [
+        1250,
+        470,
+        1160
+      ],
+      "rectMm": [
+        7500,
+        8650,
+        1250,
+        470
+      ],
+      "xMm": 7500,
+      "yMm": 8650,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "cutaway-checkout",
+      "presetId": "storeexpress-61-830-2-1-white-cutaway-h900-reference",
+      "nominalMm": [
+        1200,
+        600,
+        900
+      ],
+      "rectMm": [
+        5200,
+        1000,
+        1200,
+        600
+      ],
+      "xMm": 5200,
+      "yMm": 1000,
+      "rotationDeg": 0,
+      "modelState": "P1-fixed-cutaway-storage-closed-drawers-reference",
+      "placement": "floor"
+    }
+  ],
+  "gaps": [
+    {
+      "key": "cash",
+      "label": "会計カウンター残余／BL005未配置・BL007機能条件未確認",
+      "priority": "P0",
+      "reason": "BL007原寸参考配置のみ。BL005は未配置、BL007機能・施工・支持・開閉条件は未確認。残余不足に対し別候補を検討、元需要の充足判定ではない。",
+      "sizeBasis": "旧仮予約1800×600の残余600×600を新規試験案内で移動した参考枠（製品寸法ではない）",
+      "placementState": "unplaced",
+      "backlogIds": [
+        "BL-005",
+        "BL-007"
+      ],
+      "requiredRectMm": [
+        6400,
+        1000,
+        600,
+        600
+      ]
+    },
+    {
+      "key": "security",
+      "label": "防犯ゲート",
+      "priority": "P1",
+      "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+      "sizeBasis": "設計仮予約寸法（製品寸法ではない）",
+      "placementState": "unplaced",
+      "backlogIds": [
+        "BL-041"
+      ],
+      "requiredRectMm": [
+        650,
+        11200,
+        400,
+        600
+      ]
+    },
+    {
+      "key": "curtain",
+      "label": "試着カーテン",
+      "priority": "P1",
+      "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+      "sizeBasis": "設計仮予約寸法（製品寸法ではない）",
+      "placementState": "unplaced",
+      "backlogIds": [
+        "BL-042"
+      ]
+    },
+    {
+      "key": "garment",
+      "label": "衣類占有量・ラック幅展開",
+      "priority": "P1",
+      "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+      "sizeBasis": "設計仮予約寸法（製品寸法ではない）",
+      "placementState": "unplaced",
+      "backlogIds": [
+        "BL-043"
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "key": "route1",
+      "label": "設計動線1",
+      "rectMm": [
+        3200,
+        3000,
+        1350,
+        6600
+      ],
+      "designMinMm": 1350,
+      "source": "設計仮定、対象区間のみ"
+    },
+    {
+      "key": "route2",
+      "label": "設計動線2",
+      "rectMm": [
+        6050,
+        3000,
+        1350,
+        6600
+      ],
+      "designMinMm": 1350,
+      "source": "設計仮定、対象区間のみ"
+    },
+    {
+      "key": "room-cross",
+      "label": "売場側横断動線",
+      "rectMm": [
+        3000,
+        2850,
+        6750,
+        1200
+      ],
+      "designMinMm": 1200,
+      "source": "上段ラック移動後の図上横断ルート、実運用未確認"
+    },
+    {
+      "key": "room-front-cross",
+      "label": "入口側横断動線",
+      "rectMm": [
+        3200,
+        9600,
+        4200,
+        1350
+      ],
+      "designMinMm": 1350,
+      "source": "既存縦動線2本の店内接続、外部避難未確認"
+    },
+    {
+      "key": "room-entry",
+      "label": "入口側の店内動線",
+      "rectMm": [
+        3700,
+        10400,
+        1350,
+        1550
+      ],
+      "designMinMm": 1350,
+      "source": "仮外周内面Y11950まで、元entryMm参考。外壁開口・外部接続未確認"
+    },
+    {
+      "key": "fit-inner",
+      "label": "試着室内の仮着床",
+      "rectMm": [
+        8750,
+        1450,
+        900,
+        900
+      ],
+      "designMinMm": 900,
+      "source": "着床参考のみ、実有効開口・車椅子・プライバシー未確認"
+    },
+    {
+      "key": "fit-outer",
+      "label": "試着室外の仮着床",
+      "rectMm": [
+        8750,
+        2450,
+        900,
+        900
+      ],
+      "designMinMm": 900,
+      "source": "横断動線へ接続、実有効開口未確認"
+    },
+    {
+      "key": "stock-inner",
+      "label": "収納内の仮着床",
+      "rectMm": [
+        2950,
+        1200,
+        900,
+        900
+      ],
+      "designMinMm": 900,
+      "source": "東扉内側・荷物取扱未確認"
+    },
+    {
+      "key": "stock-outer",
+      "label": "スタッフ東扉側仮動線",
+      "rectMm": [
+        3950,
+        1200,
+        900,
+        2850
+      ],
+      "designMinMm": 900,
+      "source": "東扉外側から横断動線へ、客との分離運用未確認"
+    }
+  ],
+  "zones": [
+    {
+      "key": "z1",
+      "kind": "storage",
+      "rectMm": [
+        0,
+        0,
+        3900,
+        2800
+      ]
+    },
+    {
+      "key": "z2",
+      "kind": "fitting",
+      "rectMm": [
+        7300,
+        0,
+        2700,
+        2400
+      ]
+    },
+    {
+      "key": "z3",
+      "kind": "checkout",
+      "rectMm": [
+        5000,
+        0,
+        2200,
+        2600
+      ]
+    },
+    {
+      "key": "z4",
+      "kind": "sales",
+      "rectMm": [
+        0,
+        2800,
+        10000,
+        6800
+      ]
+    },
+    {
+      "key": "z5",
+      "kind": "display",
+      "rectMm": [
+        0,
+        9850,
+        2600,
+        1750
+      ]
+    },
+    {
+      "key": "z6",
+      "kind": "entrance",
+      "rectMm": [
+        3600,
+        10500,
+        2800,
+        1500
+      ]
+    }
+  ],
+  "planningMemos": [
+    {
+      "key": "bl007-apparel-cutaway-trial",
+      "label": "BL007 切欠き原寸別試験／元会計要件未充足",
+      "detail": "元apparel会計仮予約X4200/Y500 W1800×D600を閉時公称・登録参考1200×600×900のBL007で試験。X4200/Y500、回転0、残余X5400/Y500 W600×D600。BL005と同じ比較座標だが別SKU・独立案。BL005未配置・BL007機能条件未確認を維持、残600幅に1200幅のBL005/007を縮小配置しない。矩形上、既存什器最短1835、対象動線1900、スタッフ側500・客側900はzone基準のみ。開閉・利用・POS/荷重・固定・施工未認証。",
+      "backlogIds": [
+        "BL-005",
+        "BL-007"
+      ],
+      "state": "layout-trial-not-fulfillment"
+    },
+    {
+      "key": "room-east-trial",
+      "label": "収納東扉・動線の設計参考",
+      "detail": "旧BL007案の残600×600を別座標へ移動（未充足）。収納gross10.92㎡/仮壁内法10.26㎡/棚等差引空き床9.42165㎡。内壁4/引戸2は参考、外周・入口・外部避難未確認。スタッフ・試着・売場横断・入口動線は図上仮定、法令・施工・店舗運用・支持・POS未確認。",
+      "state": "layout-trial-not-fulfillment"
+    }
+  ],
+  "roomAccessTrial": {
+    "state": "concept-only",
+    "externalConnection": "unverified",
+    "walls": [
+      {
+        "key": "stock-east",
+        "name": "収納東間仕切（参考）",
+        "startMm": [
+          3900,
+          0
+        ],
+        "endMm": [
+          3900,
+          2800
+        ],
+        "thicknessMm": 100,
+        "heightMm": 2800,
+        "baseOffsetMm": 0
+      },
+      {
+        "key": "stock-south",
+        "name": "収納南間仕切（参考）",
+        "startMm": [
+          0,
+          2800
+        ],
+        "endMm": [
+          3900,
+          2800
+        ],
+        "thicknessMm": 100,
+        "heightMm": 2800,
+        "baseOffsetMm": 0
+      },
+      {
+        "key": "fit-west",
+        "name": "試着西間仕切（参考）",
+        "startMm": [
+          7300,
+          0
+        ],
+        "endMm": [
+          7300,
+          2400
+        ],
+        "thicknessMm": 100,
+        "heightMm": 2800,
+        "baseOffsetMm": 0
+      },
+      {
+        "key": "fit-south",
+        "name": "試着南間仕切（参考）",
+        "startMm": [
+          7300,
+          2400
+        ],
+        "endMm": [
+          10000,
+          2400
+        ],
+        "thicknessMm": 100,
+        "heightMm": 2800,
+        "baseOffsetMm": 0
+      }
+    ],
+    "openings": [
+      {
+        "key": "stock-east-door",
+        "name": "収納東・概念引戸",
+        "hostWallKey": "stock-east",
+        "offsetMm": 1650,
+        "widthMm": 900,
+        "heightMm": 2100,
+        "sillMm": 0,
+        "kind": "door",
+        "operation": "sliding",
+        "handing": "left",
+        "purpose": "概念引戸・有効幅/引込み/固定/施工未確認",
+        "interiorRouteKey": "stock-inner",
+        "exteriorRouteKey": "stock-outer"
+      },
+      {
+        "key": "fit-south-door",
+        "name": "試着南・概念引戸",
+        "hostWallKey": "fit-south",
+        "offsetMm": 1900,
+        "widthMm": 900,
+        "heightMm": 2100,
+        "sillMm": 0,
+        "kind": "door",
+        "operation": "sliding",
+        "handing": "left",
+        "purpose": "概念引戸・有効幅/引込み/固定/施工未確認",
+        "interiorRouteKey": "fit-inner",
+        "exteriorRouteKey": "fit-outer"
+      }
+    ]
+  }
+}

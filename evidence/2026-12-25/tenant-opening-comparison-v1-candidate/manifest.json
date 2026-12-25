@@ -1,0 +1,28 @@
+{
+  "status": "STATIC pure helper candidate / not built/tested, no UI/storage/geometry/export changes.",
+  "base": "/workspace/scratch/ccdb7c42ce26/bl007-cutaway-drawing-price-current",
+  "designDoc": "7b85ac0081acb02b408f9184713ce1349ff3e25e",
+  "newFiles": [
+    {
+      "path": "src/lib/tenantFrontageOpeningComparisonV1.ts",
+      "before": "ABSENT",
+      "git": "60f9f846f3564ecff805ec92922985ea86359b93",
+      "bytes": 13978
+    },
+    {
+      "path": "src/lib/tenantFrontageOpeningComparisonV1.test.ts",
+      "before": "ABSENT",
+      "git": "ba901643a6c2a9763d64c7195a959cd472fb1ac1",
+      "bytes": 13270
+    }
+  ],
+  "readDependencies": {
+    "src/lib/tenantFrontageFrame.ts": "8551b4d115a6e14d8632caf6f1f0373ed3f3bc61",
+    "src/lib/tenantFrontageLayoutsV1.ts": "af690ba25a3460fc0ce36cd13ffb1d35cbc0385e",
+    "src/lib/openingGeometry2D.ts": "85748a8fccc493fa3d0201dc66cc0db712715daf",
+    "src/lib/tenantContextV1.ts": "9d5471acf8713a42b715fca44392a781e6625e9a"
+  },
+  "scope": "Exact live selected context/layout/entrance/wall/opening identity only. Compare raw authored opening centreline endpoints (metres) projected station/normal, FL base+sill; reject any clamp. No nearest fallback, no geometry changes, no saved link, no construction/legal/clear width/operation certification. referenceReviewRequired is only reference evidence/geometry, NOT approval.",
+  "target": "After full quiet, isolated clone add two new files by Git blob; verify no existing source modification. `nice -n15 node_modules/.bin/vitest run src/lib/tenantFrontageOpeningComparisonV1.test.ts src/lib/tenantFrontageFrame.test.ts src/lib/tenantFrontageLayout.test.ts src/lib/tenantFrontageLayoutsV1.test.ts src/lib/wallElevationSvg.test.ts --maxWorkers=1`, app tsc. No browser until separate UI candidate. Full previous tests remain.",
+  "next": "If pure tests pass, one collapsed comparison action inside existing selected frontage dialog, no additional persistent panel. Explicit IDs/datum/owner/source, measured reference difference and unknown distinct. UI-only compare no JSON/Undo/export change; later explicit reference link persistence only after separate approval workflow and proof."
+}
