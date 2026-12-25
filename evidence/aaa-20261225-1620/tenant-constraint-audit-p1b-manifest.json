@@ -1,0 +1,25 @@
+{
+  "scope": "P1b read-only authored fixture rotated footprint & FL reference audit; no mutation, compliance or construction approval; src-only candidate unrun.",
+  "base": "floorplan-m25-mihl-cjk-gvfr-compact-current",
+  "files": [
+    {
+      "path": "src/lib/tenantConstraintAuditV1.ts",
+      "blob": "fe7f6d579692aed75abeeee97f08ca8c782b657c",
+      "bytes": 16946,
+      "sha256": "d85b3947a2d3f954a367cbfcf8099ae385575ad66df2dfba443ef1e5c0ccf2a8"
+    },
+    {
+      "path": "src/lib/tenantConstraintAuditV1.test.ts",
+      "blob": "1e0e64cfa6e18fce9f1a87c5a0d2f0499a5f2364",
+      "bytes": 11055,
+      "sha256": "b9759f1661685c3594a6a79d02d52b81e43ba639b24d1f9d03345da124dbe918"
+    }
+  ],
+  "dependencies": {
+    "src/lib/geometry.ts": "2b0874297ad6ae5859498393ee31dfb15fd45afb3d1862bc37dc3468e8123653",
+    "src/lib/fixturePlacement.ts": "9936f5f4d48de1bdbcae971db128f7daee464bdbab1d9b21b8cd8e8b746cd4b5",
+    "src/lib/tenantContextV1.ts": "cd43ac1ae727a9eaab76003d813ec5a235d5516c47fde2611adb37fc74550814",
+    "src/types.ts": "2d885e8366ef8731a44c9c8a0e81207e010abc13fc8bb46f46ac5c45deda30bd"
+  },
+  "scopeNotes": "Input context/level/fixtures/walls/ceilings/openings; outputs per-fixture plan relation, closest edge distances and owner/evidence; common overlap; fixed XY/FL; height delta; conflicts and uncertainties independent. EPS=1e-9 m, line split robust for concave, no corner-only/no AABB, existing area helper diagnostic only; explicit mode/height+valid unique support/host chain required FL, no implicit zero fallback. Standalone absent not applicable; stale/invalid active/target level hold; different level not applicable; duplicate/invalid row hold; complexity cap 512 active/4096 total/250k edge pair estimate. 10 targeted source tests unrun. Does not change normal placement/count/quantity/export/facade."
+}
