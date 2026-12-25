@@ -45,3 +45,7 @@
 .tsr-error{display:grid;gap:4px;border:1px solid #a85e47;border-inline-start:3px solid #ffb47b;border-radius:5px;padding:8px;background:#4c2b20;color:#ffe0c2}
 
 .tsr-panel button.tsr-save:not(:disabled){background:#326778;border-color:#8cc8d7;color:#fff;font-weight:700}
+
+/* Separate optional success guidance; no change to any history action. */
+.tsr-mobile-undo-hint{display:none}
+@media(max-width:1024px){.tsr-mobile-undo-hint{display:block;color:#d5e3eb;border-inline-start:3px solid #8cc8d7;padding-inline-start:7px;font-size:12px}}

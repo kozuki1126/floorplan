@@ -3,7 +3,7 @@ import {describe,it,expect} from 'vitest';
 import type {Level,Opening,TenantContextV1,TenantEvidenceV1,Wall} from '../types';
 import {inspectTenantServiceReferenceLinkV1,prepareTenantServiceReferenceLinkV1,type TenantServiceReferenceSceneV1,type TenantAirReturnHandoffReferenceV1} from '../lib/tenantServiceReferenceCoordinationV1';
 import {beginTenantServiceReferenceAuthoringV1,prepareTenantServiceReferenceAuthoringSaveV1} from '../lib/tenantServiceReferenceAuthoringV1';
-import {TenantServiceReferencePanel,TenantServiceReferenceReadoutCard,TenantServiceReferenceAirSourceCard,tenantServiceReferencePage,verifyTenantServiceDraftV1,tenantServiceSaveRequestV1,blankServiceDraft,makeServiceDraftLink,type ServiceDraftInput} from './TenantServiceReferencePanel';
+import {TenantServiceReferencePanel,TenantServiceReferenceReadoutCard,TenantServiceReferenceAirSourceCard,tenantServiceReferencePage,verifyTenantServiceDraftV1,tenantServiceSaveRequestV1,TenantServiceSaveNotice,blankServiceDraft,makeServiceDraftLink,type ServiceDraftInput} from './TenantServiceReferencePanel';
 
 const source:TenantEvidenceV1={state:'reference',label:'合成資料・未承認'};
 const level:Level={id:'l2',name:'2階',height:3.2,elevation:4.25,locked:false};
@@ -104,6 +104,13 @@ describe('P3c read-only reference list + unsaved draft UI, no App or persistence
   expect(tenantServiceSaveRequestV1(st,a,d2,check2,true,false)).toBeNull();
   const html=renderToStaticMarkup(<TenantServiceReferencePanel state={st} onSave={async()=>({ok:true,linkId:'link-a'})}/>);
   expect(html).not.toContain('参考記録として保存（接続未設計）');
+ });
+ it('mobile undo guidance appears only for confirmed success notice and is text, never history action',()=>{
+  expect(renderToStaticMarkup(<TenantServiceSaveNotice notice=""/>)).toBe('');
+  const failed=renderToStaticMarkup(<TenantServiceSaveNotice notice="保存結果を確認できません。"/>);
+  expect(failed).not.toContain('tenant-service-mobile-undo-hint');
+  const saved=renderToStaticMarkup(<TenantServiceSaveNotice notice="参考記録を保存しました（接続未設計）。元に戻すで取り消せます。"/>);
+  expect(saved).toContain('role="status"');expect(saved).toContain('編集パネルを閉じ');expect(saved).toContain('画面上部の「元に戻す」');expect(saved).not.toContain('<button');
  });
  it('known exact reference and unknown are distinct and text escaped; no capacity values or approve button',()=>{
   const r=captured();const exact=renderToStaticMarkup(<TenantServiceReferenceReadoutCard link={r.link} row={r.readout}/>);

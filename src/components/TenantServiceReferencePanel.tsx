@@ -14,6 +14,12 @@ import {parseTenantServiceReferenceMetadataV1,sanitizeTenantAirReturnHandoffRefe
 import type {TenantServiceReferenceSaveCallbackV1} from '../lib/tenantServiceReferenceCommitV1';
 import './TenantServiceReferencePanel.css';
 
+const SERVICE_SAVE_NOTICE='参考記録を保存しました（接続未設計）。元に戻すで取り消せます。';
+/** Mobile undo guidance is explanatory only; no history action or data write. */
+export function TenantServiceSaveNotice({notice}:{notice:string}){
+ if(!notice)return null;
+ return <><p role="status">{notice}</p>{notice===SERVICE_SAVE_NOTICE&&<p className="tsr-mobile-undo-hint" data-role="tenant-service-mobile-undo-hint">小さい画面では編集パネルを閉じ、画面上部の「元に戻す」で取り消せます。</p>}</>;
+}
 const owners={landlord:'貸主',tenant:'テナント',shared:'共用',unknown:'所有未確認'} as const;
 const utility={power:'電気',water:'給水',drain:'排水',gas:'ガス',exhaust:'排気（一般還気とは別）',refrigerant:'冷媒',data:'通信'} as const;
 const status={'reference-only':'参照ID・資料一致（参考）',unknown:'未確認事項あり',stale:'旧参照・再確認', 'needs-confirmation':'参照確認が必要',hold:'確認保留','not-applicable':'現在階の対象外'} as const;
@@ -173,7 +179,7 @@ export function TenantServiceReferencePanel({state,onSave}:{state:TenantServiceR
   try{
    const receipt=await onSave(request.session,request.rawDraft,request.checkedLink);
    if(receipt.ok&&receipt.linkId===request.checkedLink.id){
-    inFlight.current=false;closeDraft();setNotice('参考記録を保存しました（接続未設計）。元に戻すで取り消せます。');
+    inFlight.current=false;closeDraft();setNotice(SERVICE_SAVE_NOTICE);
    }else{
     // Never close or claim success on a wrong/stale/missing receipt. A fresh
     // explicit verification is required to retry; preserve the user's draft.
@@ -202,7 +208,7 @@ export function TenantServiceReferencePanel({state,onSave}:{state:TenantServiceR
     {view.pages>1&&<nav className="tsr-pages" aria-label="取り合い参照ページ"><button type="button" disabled={view.page===0} onClick={()=>setPage(view.page-1)}>前へ</button><span>{view.page+1} / {view.pages}</span><button type="button" disabled={view.page===view.pages-1} onClick={()=>setPage(view.page+1)}>次へ</button></nav>}
    </>}
    {!session&&<button ref={startRef} type="button" disabled={disabled||audit?.ok===false} onClick={start}>{onSave?'新規参照の下書き':'新規参照の下書き（保存なし）'}</button>}
-   {notice&&<p role="status">{notice}</p>}
+   <TenantServiceSaveNotice notice={notice}/>
    {session&&<section className="tsr-draft" data-role="tenant-service-reference-draft" aria-label="未保存の取り合い参考案" aria-busy={saving}>
     <header className="tsr-draft-sticky"><h3 ref={draftHeading} tabIndex={-1}>新規取り合い参考案（未保存）</h3><button type="button" disabled={saving} onClick={closeDraft}>下書きを閉じる（保存なし）</button></header><p>出典・所有は入力した参照資料の区分です。外部承認ではありません。</p>
     {disabled&&<p role="alert">階・閲覧状態が変わりました。確認できません。</p>}
