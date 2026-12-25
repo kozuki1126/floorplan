@@ -1,0 +1,145 @@
+diff --git a/src/lib/tenantFrontageElevationSvg.ts b/src/lib/tenantFrontageElevationSvg.ts
+--- a/src/lib/tenantFrontageElevationSvg.ts
++++ b/src/lib/tenantFrontageElevationSvg.ts
+@@ -37,6 +37,31 @@
+ };
+ const text=(x:number,y:number,s:string,size=2.8,extra='')=>`<text x="${x}" y="${y}" font-size="${size}"${extra}>${xml(s)}</text>`;
+ const line=(x:number,y:number,x2:number,y2:number,extra='')=>`<line x1="${x}" y1="${y}" x2="${x2}" y2="${y2}" ${extra}/>`;
++/** Supplemental FL projection rail; never a recalculation of frontage geometry.
++ * All distinct authored levels must be printable with exact witnesses, a bounded
++ * leader, and ordered text. If not, preserve the existing component schedule.
++ * Geometry and standard-sheet scale never change to accommodate this rail. */
++export function planTenantFlLevelChain(values:readonly number[],height:number,scale:20|50,faceRight:number,top:number,bottom:number){
++ const levels=[...new Set([0,height,...values])].sort((a,b)=>b-a);
++ if(!Number.isFinite(height)||height<=0||!(scale===20||scale===50)||!levels.every(v=>Number.isFinite(v)&&v>=0&&v<=height)||!Number.isFinite(faceRight)||!Number.isFinite(top)||!Number.isFinite(bottom)||Math.abs(bottom-top-height/scale)>1e-7)
++  return {state:'hold',reason:'invalid-levels'} as const;
++ if(levels.length<=2)return {state:'not-needed'} as const;
++ const railX=faceRight+4,labelX=faceRight+9,fs=3,gap=5,lo=top+3,hi=bottom-3;
++ const rows=levels.map(fl=>({fl,y:bottom-fl/scale,label:'FL'+mm(fl),center:0}));
++ if(rows.some((r,i)=>r.y<top-1e-8||r.y>bottom+1e-8||labelX+wide(r.label,fs)>PAGE.right-1||
++   i>0&&r.y-rows[i-1]!.y<.4)||hi-lo<(rows.length-1)*gap)
++  return {state:'hold',reason:'print-fit'} as const;
++ // Pack labels in source-y order, but never move witness ticks. Distinct
++ // ordered endpoint and label-center sequences produce non-crossing leaders.
++ let cursor=lo;
++ for(const row of rows){row.center=Math.max(cursor,row.y);cursor=row.center+gap;}
++ cursor=hi;
++ for(const row of [...rows].reverse()){row.center=Math.min(cursor,row.center);cursor=row.center-gap;}
++ if(rows[0]!.center<lo-1e-8||rows.at(-1)!.center>hi+1e-8||rows.some((r,i)=>i>0&&r.center-rows[i-1]!.center<gap-1e-8))
++  return {state:'hold',reason:'label-fit'} as const;
++ return {state:'ready',rows,railX,labelX,fs,top,bottom} as const;
++}
++
+ /** One explicit, persisted edge per physical A3 sheet. No normal-plan output
+  * integration. View stations come from the existing master; no projection
+  * re-solve, world snapping, facade synthesis, or equipment geometry here. */
+@@ -230,6 +255,22 @@
+   a.push('</g>');
+  }
+  a.push('</g>');
++ // Supplementary right-hand FL rail. Known authored footprints only, deduped
++ // across coincident component edges; unknown entries are not treated as geometry.
++ const flLevels=entries.filter(row=>row.key!=='unknown-omitted').flatMap(row=>row.g.rect?[row.g.rect.bottomFlMm,row.g.rect.topFlMm]:[]);
++ const flChain=planTenantFlLevelChain(flLevels,height,scale,ox+pw,oy-ph,oy);
++ if(flChain.state==='ready'){
++  const {railX,labelX,fs,rows}=flChain;
++  a.push(`<g data-role="fl-level-chain" data-fl-datum="local-floor" data-level-count="${rows.length}" data-paper-rail-x="${railX}" stroke="#465a62" stroke-width=".20">`,
++   line(railX,flChain.top,railX,flChain.bottom,'data-role="fl-level-spine"'));
++  for(const row of rows){
++   a.push(`<g data-role="fl-level-witness" data-fl-mm-exact="${number(row.fl)}" data-true-paper-y="${number(row.y)}" data-label-paper-y="${number(row.center)}">`,
++    line(ox+pw+1,row.y,railX+1,row.y,'data-role="fl-level-tick"'),
++    line(railX+1,row.y,labelX-1,row.center,'data-role="fl-level-leader"'),
++    text(labelX,row.center+1,row.label,fs,' stroke="none" data-role="fl-level-label"'),'</g>');
++  }
++  a.push('</g>');
++ }
+  a.push(
+   `<g data-role="dimension-rails" stroke="#34464c" stroke-width=".20" fill="none">`,
+   line(ox,oy+10.5,ox,oy+16),line(ox+pw,oy+10.5,ox+pw,oy+16),line(ox,oy+14,ox+pw,oy+14),
+@@ -241,7 +282,8 @@
+   text(ox-7,oy-ph/2,`全高 ${mm(height)}`,3,` text-anchor="middle" transform="rotate(-90 ${ox-7} ${oy-ph/2})" data-role="overall-height"`),
+   text(ox,oy-1,'FL0',2.6,' text-anchor="end" data-role="fl-zero"'),
+   text(10,PAGE.tableTop,`構成・根拠一覧（mm｜未確認 ${entries.filter(r=>r.key==='unknown-omitted').length} 件は図示なし）`,3.2,' font-weight="bold"'));
+- if(deferred)a.push(text(410,PAGE.tableTop,'密集station・区間寸法は構成表参照',2.6,' text-anchor="end" fill="#52646a"'));
++ if(deferred)a.push(text(410,PAGE.tableTop,flChain.state==='hold'?'密集station・区間寸法・FLは構成表参照':'密集station・区間寸法は構成表参照',2.6,' text-anchor="end" fill="#52646a"'+(flChain.state==='hold'?' data-role="fl-level-chain-hold"':'') ));
++ else if(flChain.state==='hold')a.push(text(410,PAGE.tableTop,'FL寸法は構成表参照',2.6,' text-anchor="end" fill="#52646a" data-role="fl-level-chain-hold"'));
+  let yy=PAGE.tableTop+5;
+  for(const col of columns)a.push(text(col.x+1,yy,col.title,fs,' font-weight="bold"'));
+  a.push(line(10,yy+1.2,410,yy+1.2,'stroke="#839096" stroke-width=".2"'));
+diff --git a/src/lib/tenantFrontageElevationSvg.test.ts b/src/lib/tenantFrontageElevationSvg.test.ts
+--- a/src/lib/tenantFrontageElevationSvg.test.ts
++++ b/src/lib/tenantFrontageElevationSvg.test.ts
+@@ -2,7 +2,7 @@
+ import type {Point,TenantContextV1,TenantFrontageElementV1,TenantFrontageLayoutV1,TenantFrontageRectMm} from '../types';
+ import {deriveTenantFrontageFrame} from './tenantFrontageFrame';
+ import {deriveTenantFrontageLayout} from './tenantFrontageLayout';
+-import {buildTenantFrontageElevationSvg} from './tenantFrontageElevationSvg';
++import {buildTenantFrontageElevationSvg,planTenantFlLevelChain} from './tenantFrontageElevationSvg';
+ 
+ const level={id:'floor2',height:3.5,elevation:1.2345};
+ const src={state:'reference',label:'合成参考資料 <未承認>',documentRef:'図面 A & B',recordedOn:'2026-12-25'} as const;
+@@ -198,3 +198,46 @@
+   expect(JSON.stringify([c,ls])).toBe(before);
+  });
+ });
++
++describe('supplementary exact FL height witnesses (separate tenant reference sheet only)',()=>{
++ it('packs all 1:50 authored FL labels in order without changing any true witness position',()=>{
++  const r=planTenantFlLevelChain([0,2100,2200,2490,2600,2100],2600,50,290,117,169);
++  if(r.state!=='ready')throw Error(r.state);
++  expect(r.rows.map(x=>x.fl)).toEqual([2600,2490,2200,2100,0]);
++  expect(r.rows.map(x=>x.y)).toEqual([117,119.2,125,127,169]);
++  expect(r.fs).toBe(3);expect(r.railX).toBe(294);expect(r.labelX).toBe(299);
++  expect(r.rows.some(x=>x.y!==x.center)).toBe(true);
++  expect(r.rows.every((x,i)=>i===0||x.center-r.rows[i-1]!.center>=5-1e-8)).toBe(true);
++  expect(r.rows.every(x=>x.center>=120&&x.center<=166)).toBe(true);
++ });
++ it('renders exact master geometry only, deduplicates coincident entrance/shutter and omits unknown FL geometry',()=>{
++  const c=context(),layout=l(entries),before=JSON.stringify([c,layout,level]),r=ok(c,[layout],'edge2'),s=r.svg;
++  const ws=[...s.matchAll(/<g data-role="fl-level-witness"[^>]*>/g)].map(x=>x[0]!);
++  expect(ws.map(x=>n(x,'data-fl-mm-exact'))).toEqual([2600,2500,2300,2200,0]);
++  expect(ws.every(x=>Math.abs((169-n(x,'data-true-paper-y'))*r.scale-n(x,'data-fl-mm-exact'))<1e-7)).toBe(true);
++  expect(ws.some(x=>n(x,'data-fl-mm-exact')===100||n(x,'data-fl-mm-exact')===300)).toBe(false);
++  expect(s.match(/data-role="fl-level-tick"/g)).toHaveLength(5);
++  expect(s.match(/data-role="fl-level-leader"/g)).toHaveLength(5);
++  expect(s).not.toContain('data-role="fl-level-chain-hold"');
++  expect(JSON.stringify([c,layout,level])).toBe(before);
++ });
++ it('uses true 1:20 paper coordinates for a two-panel horizontal split, never changing scale',()=>{
++  const c=context([{x:0,y:0},{x:4,y:0},{x:4,y:12},{x:0,y:12}]);
++  const r=ok(c,[l([panel('lower',rect(0,4000,0,1200.5)),panel('upper',rect(0,4000,1200.5,2200))],'edge2',2200)],'edge2');
++  expect(r.scale).toBe(20);
++  const ws=[...r.svg.matchAll(/<g data-role="fl-level-witness"[^>]*>/g)].map(x=>x[0]!);
++  expect(ws.map(x=>n(x,'data-fl-mm-exact'))).toEqual([2200,1200.5,0]);
++  expect(n(ws[1]!,'data-true-paper-y')).toBeCloseTo(169-1200.5/20,9);
++  expect(r.svg).toContain('>FL1200.5</text>');
++ });
++ it('leaves single full-height panel unchanged, refuses impossible supplementary print fit with an explicit schedule reference',()=>{
++  const c=context(),r=ok(c,[l([panel('only',rect(0,8000,0,2600))])],'edge2');
++  expect(r.svg).not.toContain('data-role="fl-level-chain"');expect(r.svg).not.toContain('data-role="fl-level-chain-hold"');
++  expect(planTenantFlLevelChain([.1,2400],2600,50,290,117,169)).toMatchObject({state:'hold',reason:'print-fit'});
++  expect(planTenantFlLevelChain([2100],2600,50,385,117,169)).toMatchObject({state:'hold',reason:'print-fit'});
++  expect(planTenantFlLevelChain([NaN],2600,50,290,117,169)).toMatchObject({state:'hold',reason:'invalid-levels'});
++  const hold=ok(c,[l([panel('near-zero',rect(0,8000,.1,2600))])],'edge2');
++  expect(hold.svg).not.toContain('data-role="fl-level-chain"');expect(hold.svg).toContain('data-role="fl-level-chain-hold"');
++  expect(hold.svg).toContain('>0.1 – 2600</text>');
++ });
++});
+diff --git a/src/lib/tenantFrontageElevationPdf.test.ts b/src/lib/tenantFrontageElevationPdf.test.ts
+--- a/src/lib/tenantFrontageElevationPdf.test.ts
++++ b/src/lib/tenantFrontageElevationPdf.test.ts
+@@ -65,3 +65,14 @@
+   expect(new TextDecoder().decode(r.buffer)).toContain('/ToUnicode');
+  }
+ });
++
++it('native PDF accepts the supplemental exact FL chain without new glyphs, image operators or source edits',()=>{
++ const before=JSON.stringify(input);
++ const svg=buildTenantFrontageElevationSvg(input.context,input.levels,input.layouts,'edge-2');if(!svg.ok)throw Error(svg.issue);
++ expect(svg.svg).toContain('data-role="fl-level-chain"');
++ expect(svg.svg.match(/data-role="fl-level-witness"/g)).toHaveLength(5);
++ expect(svg.svg).toContain('>FL2490</text>');
++ const r=buildTenantFrontageNativePdf(input,fonts);if(!r.ok)throw Error(JSON.stringify(r));
++ expect(r.scale).toBe(50);expect(r.imageOps).toBe(0);expect(JSON.stringify(input)).toBe(before);
++ const raw=new TextDecoder().decode(r.buffer);expect(raw).toContain('/FontFile2');expect(raw).toContain('/ToUnicode');expect(raw).not.toContain('/Subtype /Image');
++});
