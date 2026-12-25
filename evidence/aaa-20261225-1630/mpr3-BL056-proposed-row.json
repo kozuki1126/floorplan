@@ -1,0 +1,27 @@
+{
+  "operation": "append proposal only if ID absent; preserve entire current ledger, parent BL044 unchanged",
+  "parent": "BL-044",
+  "row": {
+    "backlog_id": "BL-056",
+    "priority": "P1",
+    "family": "樹脂底板ロールボックスパレット（BL-044子候補）",
+    "need_scenarios": "convenience / mini-super / apparel 搬入・品出し",
+    "sample_quantity_range": "1-2（要設計）",
+    "maker": "株式会社マキテック",
+    "candidate_model": "MPR-3 Cタイプ",
+    "nominal_width_mm": "850",
+    "nominal_depth_mm": "650",
+    "nominal_height_mm": "1700",
+    "source_url": "https://www.makitech.co.jp/carry/MPR-3.html",
+    "source_scope_status": "公式MPR-3図/写真照合。呼称850×650×1700、公式図最外857×656×1700、販売店記載859×654.5は相違として分離。Cタイプφ150四輪自在/2ストッパ、内790×595×1449、底板FL212、前閉黄色バーFL1255.8、側3/背5棒φ7/150pitch。",
+    "model_status": "blender_candidate_raw_only",
+    "related_existing_preset": "BL-044 搬入台車要件未充足",
+    "next_gate": "独立raw 3LOD3456/1066/464tri・4draw/4mat、実外/四輪150mm接地、真の底格子140/70/20、前・側背開口、法線/面重複PASS。実画像未検証HOLD。折畳/車輪旋回・積載・荷重・安定性/支持・搬入動線・施工・アプリ未認証。看板/中棚/ベルトは別売除外。",
+    "catalog_reference_price_ex_tax_yen": "",
+    "catalog_price_observed_jst": "",
+    "catalog_price_scope": "公式メーカー価格未確認、販売店¥22,880税込は参考のみ。",
+    "candidate_archive": "assets/pilots/MPR3C-static-raw-v010-HOLD-studio.zip",
+    "candidate_sha256": "05d12c4971fc45be41d1aa62ec2ce01351ae2c70fbfe19c4e13a914b54c8c00a",
+    "integration_status": "raw_candidate_studio_pending_not_integrated"
+  }
+}
