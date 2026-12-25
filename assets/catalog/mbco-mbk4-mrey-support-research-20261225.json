@@ -1,0 +1,82 @@
+{
+  "checkedJst": "2026-12-25",
+  "scope": "Independent catalog-and-drawing research; source-based modeling requirements only. No runtime changes or placement/install/load/fixing certification.",
+  "catalog": {
+    "edition": "2026年7月版",
+    "combinationPage": "https://www.maruzen-kitchen.co.jp/catalog/pdf/46001.pdf#page=26",
+    "combinationPrintedPage": 25,
+    "standPage": "https://www.maruzen-kitchen.co.jp/catalog/pdf/46001.pdf#page=27",
+    "standPrintedPage": 26,
+    "photoScope": "Printed p25 single-stand catalog example is MBCO-5E+MBK-5, not 4E+4. Two-stack/MBKH examples have different product identity. No exact official photograph or installed assembly drawing located for MBCO-4E+MBK-4."
+  },
+  "backlogProposal": {
+    "id": "PROPOSED_NEW_MBK4",
+    "parentGap": "BL-024",
+    "model": "MBK-4",
+    "manufacturer": "マルゼン",
+    "status": "source-verified independent stand modeling candidate, not a verified support host",
+    "priority": "P0 enabling dependency for bakery oven; reuse independently while preserving BL-024 open",
+    "nominalMM": [770,645,850],
+    "priceExTaxYen": 83000,
+    "manufacturerDrawing": {
+      "sourceUrl": "https://www.epoch88.com/wp-content/item_spec/MBK-4.pdf",
+      "origin": "MARUZEN branded drawing 02710, 2007.2, hosted by a dealer",
+      "dealerLink": "https://www.epoch88.com/202392868123/",
+      "drawingScope": "Orthographic front/side/plan. Feet 125, body 685, top 40; right open compartment width253, left seven rails at pitch88. Listed product weight60kg (not load rating). Top/bottom/rails SUS430 t1.2, casing SUS430 t1.0. Top plan outer 770x645 is not an authenticated effective bearing polygon.",
+      "compatibility": "2007 drawing cites old models MBCO-4B(L), MBDO-4/D4. Current catalog explicitly names MBCO-4E(L), MBDO-4E/D4E for same stand MBK-4. Geometry revision and attachment details unresolved."
+    },
+    "requirements": "Model only dimensions and visible details confirmed by exact drawing; estimate hidden seams/material roughness with explicit scope. Do not claim support capacity, fastening, interlock, stability, effective contact polygon or arbitrary stacking. MBK-S4 H500 stand distinct, not a scaling preset.",
+    "acceptance": "Independent raw BLENDER and LOD receipts, exact 770x645x850 static registered envelope only if later admitted, floor candidate not support host, no inferred upper area permissions; existing oven, proofer and other worktables unchanged."
+  },
+  "oven": {
+    "backlogId": "BL-024",
+    "model": "MBCO-4E",
+    "productOfficial": "https://www.maruzen-kitchen.co.jp/product/bakery-machine/bakery-oven/item-bakery_050/",
+    "priceExTaxYen": 874000,
+    "nominalMM": [770,645,610],
+    "candidateId": "maruzen-mbco4e-fixed805740",
+    "candidateEnvelopeMM": [805,740,610],
+    "scope": "Independent fixed-projection visual candidate; source nominal dimensions differ, complete installed occupied envelope unknown. HOLD standalone floor and arbitrary host placement. Reverse hinge L is independent."
+  },
+  "combination": {
+    "proposedReferenceId": "maruzen-mbco4e-plus-mbk4-catalog1410-reference",
+    "configurationLabel": "MBCO-4E＋MBK-4",
+    "notManufacturerIndependentSKU": true,
+    "sourceCatalogNominalMM": [770,645,1410],
+    "componentHeightSumMM": 1460,
+    "unresolvedHeightDifferenceMM": -50,
+    "heightExplanation": "Actual interface, hidden overlap/foot treatment not shown; do not infer a mechanism, removal, cut, fit, or support contact.",
+    "scope": "Published combination outline and constituent identity only, no installed occupied envelope. No final assembled GLB or certified front/side view yet. Do not use stand-only drawing or different exact-model photo to certify an assembled view.",
+    "secondaryEvidence": {
+      "source": "https://xn--fiq86kefm9g87vupl.jp/heat-cooking/oven/detail/2411-HC-1026.html",
+      "model": "MBCO-4E+MBK-4",
+      "nominalMM": [770,645,1410],
+      "year": 2021,
+      "scope": "Used retailer identifies exact pair and source dimensions; beyond listing identity, photos/angles/install interface not independently verified. Not manufacturer documentation or current price source."
+    },
+    "runtimeAdmission": false,
+    "displayPolicy": "Catalog-reference planning memo or non-physical reservation only; no normal floor fixture, collision, capacity, stock fulfillment, automatic support, export as built geometry, quoting or price calculation until separate admission.",
+    "components": [{"maker":"マルゼン","model":"MBCO-4E","qty":1,"priceExTaxYen":874000},{"maker":"マルゼン","model":"MBK-4","qty":1,"priceExTaxYen":83000}],
+    "catalogCombinedReferenceYen": 957000,
+    "pricePolicy": "Two purchase constituent entries are visible. Display 957000 only as combined reference subtotal of these two, not third item or additive line. If later admitted in eligible new scope, count once by chosen group/constituents; no double count, no costs inferred for tax/freight/installation/quote."
+  },
+  "mrey": {
+    "backlogId": "BL-050",
+    "model": "MREY-06",
+    "officialProduct": "https://www.maruzen-kitchen.co.jp/product/warmer-all/boiled-noodle-machine/item-noodle_ddy_020/",
+    "officialDrawing": "https://www.maruzen-kitchen.co.jp/pdf/syouninzu/MREY-06.pdf",
+    "drawingRevision": "承認図06782 2024.10",
+    "catalog": "https://www.maruzen-kitchen.co.jp/catalog/pdf/41341.pdf#page=6",
+    "priceExTaxYen": 449000,
+    "nominalBodyMM": [450,600,800],
+    "knownBodyGuardEnvelopeMM": [450,600,950],
+    "estimatedVisualEnvelopeMM": [450,600,1040],
+    "estimatedExtraHeightMM": 90,
+    "candidateId": "maruzen-mrey06-guard950-faucet1040-est",
+    "actualMaximumHeight": null,
+    "openDoorFrontExtraDrawingMM": 430,
+    "fixedScope": "Six-basket standard manual electric product with guards; model uses six closed empty shutters, removable baskets and handles omitted. Faucet diameter9.5; upper end absolute verified elevation not found. Separate manual MREY-06 from automatic MRY-CL06, 06D, 04, 03, and IH.",
+    "runtimeAdmission": false,
+    "designPolicy": "Show manufacturer body800 and guard950 as confirmed; estimated visual highest1040 as distinct non-authoritative label. Never use 1040 as an exact manufacturer or installed collision maximum. Existing 900x650 reserved space remains planning-only, unfulfilled. Optional simplified verified body/guard preview excludes faucet, explicitly incomplete; no exact installed registration without max evidence. Price source recorded but no runtime amount while candidate not admitted."
+  }
+}
