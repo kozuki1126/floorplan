@@ -43,6 +43,11 @@ const line=(x:number,y:number,x2:number,y2:number,extra='')=>`<line x1="${x}" y1
 export function buildTenantFrontageElevationSvg(
  rawContext:unknown,levels:readonly Pick<Level,'id'|'height'|'elevation'>[],rawLayouts:unknown,edgeId:string,
 ):TenantFrontageElevationResult{
+ return buildTenantFrontageElevationSvgAtScale(rawContext,levels,rawLayouts,edgeId);
+}
+function buildTenantFrontageElevationSvgAtScale(
+ rawContext:unknown,levels:readonly Pick<Level,'id'|'height'|'elevation'>[],rawLayouts:unknown,edgeId:string,forcedScale?:Scale,
+):TenantFrontageElevationResult{
  if(typeof edgeId!=='string'||!edgeId)return fail('invalid-selection');
  const context=sanitizeTenantContextV1(rawContext);
  if(!context)return fail('invalid-context');
@@ -55,7 +60,8 @@ export function buildTenantFrontageElevationSvg(
  if(layout.heightMm===null)return fail('unknown-height','frontage-height-unknown');
  const height=layout.heightMm,width=frame.lengthMmExact,fl0=frame.levelElevationM*1000;
  if(![width,height,fl0].every(Number.isFinite)||width<=0||height<=0)return fail('canonical-mismatch');
- const fit=([20,50] as const).find(d=>width/d<=PAGE.plotRight-PAGE.plotLeft&&height/d<=PAGE.plotBottom-PAGE.plotTop);
+ const candidates:readonly Scale[]=forcedScale===undefined?[20,50]:[forcedScale];
+ const fit=candidates.find(d=>width/d<=PAGE.plotRight-PAGE.plotLeft&&height/d<=PAGE.plotBottom-PAGE.plotTop);
  if(!fit)return fail('scale-hold','no-A3-1:20-or-1:50');
  const scale:Scale=fit,pw=width/scale,ph=height/scale,ox=(PAGE.width-pw)/2,oy=PAGE.plotBottom;
  // Extremely small authored faces cannot convey a dimensioned elevation at these
@@ -142,7 +148,18 @@ export function buildTenantFrontageElevationSvg(
  a.push('</g>');
  if(external.length){
   const geometryTop=oy-ph,topGap=geometryTop-PAGE.plotTop;
-  if(topGap<14)return fail('sheet-content-hold','component-callout-headroom');
+  if(topGap<14){
+   // The first valid physical scale can still lack annotation headroom. Only
+   // that specific 1:20 failure allows a fresh 1:50 attempt. Re-run *all*
+   // authored context/identity, physical fit, typography, callout, source
+   // and footer checks; discard incomplete SVG, never resize it or its text.
+   if(scale===20&&forcedScale===undefined){
+    const retry=buildTenantFrontageElevationSvgAtScale(rawContext,levels,rawLayouts,edgeId,50);
+    if(retry.ok)return retry;
+   }
+   // Preserve the original HOLD and reason when no complete sheet is possible.
+   return fail('sheet-content-hold','component-callout-headroom');
+  }
   const markSize=2.8;
   // Distribute same/overlapping plan stations across the face without altering
   // the component extents. Explicit role-ranked anchors for coincident overlays.

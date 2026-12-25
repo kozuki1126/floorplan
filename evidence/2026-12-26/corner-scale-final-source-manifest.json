@@ -1,0 +1,125 @@
+{
+  "scope": "Corner A3 fit scale narrowly changes two source paths; existing893 exact, no data/asset/sample/dimensions changed. Actual 2D and native PDF concept only, no formal JIS/site/install/printer/GPU certification. Full quiet regression PASS.",
+  "base": "1dedce6",
+  "baseCount": 895,
+  "candidateCount": 895,
+  "unchanged": 893,
+  "removed": [],
+  "added": [],
+  "diff": {
+    "src/lib/tenantFrontageElevationSvg.test.ts": {
+      "baseSHA": "e4d3529671081493589fa1fb4902464518a2a854eaeaca44699ba0b961c70d71",
+      "candidateSHA": "dceab13d0bfe0b2173516bafad6ae7ffa8da33799f185325a13cd553cd238092",
+      "candidateGit": "defa0d839e67205c3d3a53b8fdb3d6fdc7121734"
+    },
+    "src/lib/tenantFrontageElevationSvg.ts": {
+      "baseSHA": "0c9f11394bc35f42d29e409cb99f76fda726370430ea7eec70ee37e7f14614f4",
+      "candidateSHA": "c3f39147f413f24ef92859d2a0359c89df2604b3047039edeebaa80ccbff7548",
+      "candidateGit": "42d13d337e6819c798ee0b3ccf5712de4964d61c"
+    }
+  },
+  "candidateSHA": "f026069c07429fa624976cf03e213120cac8cc7689ce09e16c73767998011c61",
+  "baselineSHA": "8e2e29df98bb3d05f0ea487b4785ed8e25f17433e6599cd2ab21446f3acc6656",
+  "target": {
+    "tests": 27,
+    "tscExit": 0,
+    "logSha": "56ef5e7740efa3b97e6c87a049ed68aa217b4c189ba05d5ca697b6bfd9a327b3",
+    "tscLogSha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "actual": {
+    "actual-1440-A0": {
+      "pass": true,
+      "checks": 39,
+      "sha": "4c95f3d338c2b731b57ccbdc0ebccadbe2f75f6922a97db45d2935a3d0ca0b87",
+      "git": "bf3a855019f393a64c27adebf929857a0f568b8b",
+      "build": "8e2e29df98bb3d05f0ea487b4785ed8e25f17433e6599cd2ab21446f3acc6656",
+      "widths": [
+        1440
+      ],
+      "inputs": {
+        "inline": "7f524fdb13c6edb2b035b59a8a70b49924356c597c6340bba4e477b6f553ebd2",
+        "corner": "4a86074c84b9e1773d509d0b1ecd7e802955e1a3b0e2f1ece7fec53caca7d5fc",
+        "short": "93d5bfb2de7b80546ce97af0a31fe129b68bf1152933805e7dac694c02b43c6e"
+      },
+      "clock": "2026-12-25T13:35:00.000Z"
+    },
+    "actual-1440-B": {
+      "pass": true,
+      "checks": 74,
+      "sha": "c5b1f8eb4d78db3dd3c492284cc8832bcec799124de47f83cc85f960a8d83f0a",
+      "git": "e01eac59bb71543f83e29557a2f8a0df90b01bda",
+      "build": "f026069c07429fa624976cf03e213120cac8cc7689ce09e16c73767998011c61",
+      "widths": [
+        1440
+      ],
+      "inputs": {
+        "inline": "7f524fdb13c6edb2b035b59a8a70b49924356c597c6340bba4e477b6f553ebd2",
+        "corner": "4a86074c84b9e1773d509d0b1ecd7e802955e1a3b0e2f1ece7fec53caca7d5fc",
+        "short": "93d5bfb2de7b80546ce97af0a31fe129b68bf1152933805e7dac694c02b43c6e"
+      },
+      "clock": "2026-12-25T13:35:00.000Z"
+    },
+    "actual-mobile-A0": {
+      "pass": true,
+      "checks": 78,
+      "sha": "1181deaf54694f7d429238f4b5275737cdce1a9782f5062558caebf23e608b1a",
+      "git": "3af83f8d47caa64ce16495d3f41cf217eb9fb976",
+      "build": "8e2e29df98bb3d05f0ea487b4785ed8e25f17433e6599cd2ab21446f3acc6656",
+      "widths": [
+        390,
+        320
+      ],
+      "inputs": {
+        "inline": "7f524fdb13c6edb2b035b59a8a70b49924356c597c6340bba4e477b6f553ebd2",
+        "corner": "4a86074c84b9e1773d509d0b1ecd7e802955e1a3b0e2f1ece7fec53caca7d5fc",
+        "short": "93d5bfb2de7b80546ce97af0a31fe129b68bf1152933805e7dac694c02b43c6e"
+      },
+      "clock": "2026-12-25T13:35:00.000Z"
+    },
+    "actual-mobile-B": {
+      "pass": true,
+      "checks": 148,
+      "sha": "0b70ab6b0a88b80b6856d23b966ca81f5baf314143d19771149dfe9bf8f21c32",
+      "git": "52be2a409a8e6771bc7cee482f81da4d7bf66298",
+      "build": "f026069c07429fa624976cf03e213120cac8cc7689ce09e16c73767998011c61",
+      "widths": [
+        390,
+        320
+      ],
+      "inputs": {
+        "inline": "7f524fdb13c6edb2b035b59a8a70b49924356c597c6340bba4e477b6f553ebd2",
+        "corner": "4a86074c84b9e1773d509d0b1ecd7e802955e1a3b0e2f1ece7fec53caca7d5fc",
+        "short": "93d5bfb2de7b80546ce97af0a31fe129b68bf1152933805e7dac694c02b43c6e"
+      },
+      "clock": "2026-12-25T13:35:00.000Z"
+    }
+  },
+  "final": {
+    "filesPassed": 291,
+    "testsPassed": 3282,
+    "durationSeconds": 339.96,
+    "docsIndexes": 159,
+    "docsBroken": 0,
+    "exitCode": 0,
+    "distSHA": "f026069c07429fa624976cf03e213120cac8cc7689ce09e16c73767998011c61",
+    "postRunSourceExact": true,
+    "files": {
+      "final-build.log": {
+        "sha256": "c995bc995fb15afccb06d96bc61968a00e5ea93cf10637c3d73e50c49ca4ee81",
+        "gitBlob": "fe8e77e36fbf5c2810aab6a941a885270179bb93"
+      },
+      "final-build-sha.txt": {
+        "sha256": "8c63dbb19e59fbbca6b210ca09b4d4fd04bf6c2ad7cba8bca405b880aca1ca97",
+        "gitBlob": "39619f81472f16f2c120e36873b0e3cb24de2701"
+      },
+      "final-full.log": {
+        "sha256": "d42385df0f23307fd0d0da80ad6ca7f02644c7c659cdf23e54841b096f4fe2ef",
+        "gitBlob": "97352e4efdbd4181b4b590a572becb00edea3e25"
+      },
+      "final-exit.txt": {
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "gitBlob": "573541ac9702dd3969c9bc859d2b91ec1f7e6e56"
+      }
+    }
+  }
+}

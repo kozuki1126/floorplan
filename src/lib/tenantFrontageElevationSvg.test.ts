@@ -86,11 +86,25 @@ describe('isolated tenant exact-scale elevation only',()=>{
   const wide=context([{x:0,y:0},{x:20,y:0},{x:20,y:12},{x:0,y:12}]);expect(buildTenantFrontageElevationSvg(wide,[level],[l([panel('big',rect(0,20000,0,2600))])],'edge2')).toMatchObject({ok:false,issue:'scale-hold'});
   expect(build('edge2',[...ls,...ls])).toMatchObject({ok:false,issue:'invalid-collection'});
  });
- it('keeps 1:20 scale honest when external identifiers cannot fit above a tall narrow face',()=>{
+ it('rebuilds at explicit physical 1:50 only when 1:20 callout headroom is insufficient',()=>{
   const c=context([{x:0,y:0},{x:4,y:0},{x:4,y:12},{x:0,y:12}]);
   const opening=rect(1000,2000,0,2100);
-  const r=buildTenantFrontageElevationSvg(c,[level],[l([{id:'door',kind:'entrance',rect:opening,evidence:src},{id:'closed',kind:'security-shutter',rect:opening,entranceId:'door',pose:'closed-reference',evidence:src}])],'edge2');
-  expect(r).toMatchObject({ok:false,issue:'sheet-content-hold',reason:'component-callout-headroom'});expect('svg'in r).toBe(false);
+  const layout=l([{id:'door',kind:'entrance',rect:opening,evidence:src},{id:'closed',kind:'security-shutter',rect:opening,entranceId:'door',pose:'closed-reference',evidence:src}]),before=JSON.stringify([c,layout]);
+  const r=ok(c,[layout],'edge2');
+  expect(r.scale).toBe(50);expect(r.svg).toContain('A3 ｜ 1:50 ｜ mm');expect(r.svg).not.toContain('1:20');
+  const profile=tag(r.svg,'elevation-profile');expect(n(profile,'data-frame-paper-width')*50).toBe(4000);expect(n(profile,'data-frame-paper-height')*50).toBe(2600);
+  expect(groups(r.svg).map(x=>n(x.rect,'width')*50)).toEqual([1000,1000]);
+  const calls=[...r.svg.matchAll(/<g data-role="component-callout"[^>]*>/g)].map(m=>m[0]!);
+  expect(calls).toHaveLength(2);expect(new Set(calls.map(x=>att(x,'data-reference-x'))).size).toBe(2);
+  expect(JSON.stringify([c,layout])).toBe(before);
+ });
+ it('keeps original headroom HOLD if 1:50 face is too small or annotation anchors still collide',()=>{
+  const narrow=context([{x:0,y:0},{x:.9,y:0},{x:.9,y:12},{x:0,y:12}]);
+  const opening=rect(100,700,0,2100);
+  const a=buildTenantFrontageElevationSvg(narrow,[level],[l([{id:'door',kind:'entrance',rect:opening,evidence:src},{id:'closed',kind:'security-shutter',rect:opening,entranceId:'door',pose:'closed-reference',evidence:src}])],'edge2');
+  const c=context([{x:0,y:0},{x:4,y:0},{x:4,y:12},{x:0,y:12}]);
+  const b=buildTenantFrontageElevationSvg(c,[level],[l([panel('tiny-a',rect(1000,1050,0,100)),panel('tiny-b',rect(1000,1050,200,300))])],'edge2');
+  for(const r of [a,b]){expect(r).toMatchObject({ok:false,issue:'sheet-content-hold',reason:'component-callout-headroom'});expect('svg'in r).toBe(false);}
  });
  it('fails closed if physically same reference x prevents distinct callout stems',()=>{
   const a=panel('tiny-a',rect(1000,1050,0,100)),b=panel('tiny-b',rect(1000,1050,200,300));
@@ -153,8 +167,15 @@ describe('app-authored full UUID schedule lines',()=>{
   const many=Array.from({length:12},(_,i)=>({id:'frontage-00000000-0000-4000-8000-'+String(i).padStart(12,'0'),kind:'unknown' as const,rect:null,evidence:unknown}));
   expect(build(many)).toMatchObject({ok:false,issue:'sheet-content-hold',reason:'rows-or-source-register'});
  });
- it('does not change 1:20 headroom HOLD when corner frontage has overlapping components',()=>{
+ it('corner 7m overlapping components plus full UUID rows fit independently at 1:50',()=>{
   const c=context([{x:0,y:0},{x:8,y:0},{x:8,y:5},{x:5,y:5},{x:5,y:12},{x:0,y:12}],[3]);c.edges[3]!.owner='shared';
-  expect(buildTenantFrontageElevationSvg(c,[level],[l(sample,'edge3')],'edge3')).toMatchObject({ok:false,issue:'sheet-content-hold',reason:'component-callout-headroom'});
+  const layout=l(sample,'edge3'),before=JSON.stringify([c,layout]),r=ok(c,[layout],'edge3');
+  expect(r.scale).toBe(50);expect(r.svg).toContain('共用（権限未確認）');expect(r.svg).toContain('A3 ｜ 1:50 ｜ mm');
+  const profile=tag(r.svg,'elevation-profile');expect(n(profile,'data-frame-paper-width')*50).toBe(7000);expect(n(profile,'data-frame-paper-height')*50).toBe(2600);
+  const rows=rowGroups(r.svg);expect(rows).toHaveLength(4);
+  for(const [i,row] of rows.entries())expect([...row.matchAll(/<text[^>]*data-role="component-id-line"[^>]*>([^<]+)<\/text>/g)].map(m=>m[1]).join('')).toBe(uuids[i]);
+  const calls=[...r.svg.matchAll(/<g data-role="component-callout"[^>]*>/g)].map(m=>m[0]!);
+  expect(new Set(calls.map(x=>att(x,'data-reference-x'))).size).toBe(calls.length);expect(calls.length).toBeGreaterThan(0);
+  expect(JSON.stringify([c,layout])).toBe(before);
  });
 });
