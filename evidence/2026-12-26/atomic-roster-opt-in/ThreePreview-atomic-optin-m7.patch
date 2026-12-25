@@ -1,0 +1,140 @@
+--- a/src/components/ThreePreview.tsx
++++ b/src/components/ThreePreview.tsx
+@@ -36,6 +36,8 @@
+ import { auditThreeShaderLease } from '../lib/threeShaderLeaseAdapter';
+ import { releaseShaderMaterialLease, SOFTWARE_SHADER_LEASE_CAP } from '../lib/shaderMaterialLease';
+ import { stageAtomicNativePreview, validateNativeBatchPlan, verifyNativeBatchEvidence } from '../lib/atomicNativePreview';
++import { inspectExactAtomicRosterPilot, exactAtomicRosterPilotStillCurrent } from '../lib/exactAtomicRosterPilot';
++import { atomicRosterExperimentMode, nativeRosterTimingReceipt } from '../lib/atomicRosterExperiment';
+ import { verifiedImportedFixtureScale } from '../lib/verifiedImportScale';
+ import { decideCameraViewRequest, isSafeSelectedNdc, validateCameraViewToken, type CameraViewFrame, type CameraViewToken } from '../lib/cameraViewContract';
+ import { levelElevation, levelHeight, levelWorldY } from '../lib/levels';
+@@ -5578,6 +5580,14 @@
+   useEffect(()=>{invalidateRef.current();},[viewIsolationId]);
+   const fastBuiltinRefresh = fastBuiltinReady ? `${activeLevelId}:${fastBuiltinGeneration}` : '';
+   const fastPlan=useMemo(()=>fastBuiltinReady?planFastBuiltinFixtureImports(fixtures,fixtureTypes,assets,activeLevelId,{walls,levels,ceilings,openings,defaultStoreyHeight:project.ceilingHeight}):null,[fastBuiltinReady,fixtures,fixtureTypes,assets,activeLevelId,walls,levels,ceilings,openings,project.ceilingHeight]);
++  // Explicit isolated experiment compile flag AND query. Off in ordinary builds and URLs.
++  const exactAtomicExperimentMode=import.meta.env.VITE_EXACT_ATOMIC_ROSTER_PILOT==='1'&&typeof window!=='undefined'
++    ?atomicRosterExperimentMode(import.meta.env.VITE_EXACT_ATOMIC_ROSTER_PILOT,window.location.search):'off';
++  const exactAtomicModeRef=useRef(exactAtomicExperimentMode);exactAtomicModeRef.current=exactAtomicExperimentMode;
++  const exactAtomicInputRef=useRef<Parameters<typeof inspectExactAtomicRosterPilot>[0]|null>(null);
++  exactAtomicInputRef.current=exactAtomicExperimentMode!=='off'&&fastBuiltinReady&&webglRendererClass==='software'
++    &&qualityStateKey==='viewing:fast:work'&&!selection&&!validationFocus&&!sectionBoxRef.current.enabled&&!viewIsolationRef.current
++    ?{source:{project,levels,fixtures,fixtureTypes,assets,zones,obstacles,walls,openings,ceilings,verticalConnections},plan:fastPlan,activeLevelId,budget:FAST_BUILTIN_PREVIEW_BUDGET,experimentEnabled:true}:null;
+   const wallImportHostSignature=useMemo(()=>allocatedSceneRenderingPolicy.intent==='viewing'?JSON.stringify(fixtures.filter(f=>fixturePlacementMode(f)==='wall'||f.assetPresetId==='mitsubishi-pl-zrp80ea-plp-p160ewf-panel').map(f=>[f.id,f.levelId,f.x,f.y,f.rotation,f.hostWallId,f.hostWallSide,f.wallMountBaseElevation])):'',[fixtures,allocatedSceneRenderingPolicy.intent]);
+   const xfxImportHostSignature=useMemo(()=>JSON.stringify(fixtures.filter(f=>isVisualOnlyXfxLight(f)||isByfpVisibleReference(f)).map(f=>[f.id,f.levelId,f.x,f.y,f.rotation,isByfpVisibleReference(f)?byfpVisibleNominal(f):xfxLightNominal(f),f.hostWallId,f.hostWallSide,f.wallMountBaseElevation])),[fixtures]);
+   const qt300ImportSupportSignature=useMemo(()=>JSON.stringify(fixtures.filter(isVisualOnlyQt300).map(f=>[f.id,f.levelId,f.x,f.y,f.rotation,qt300Nominal(f),f.supportFixtureId,hasValidQt300Support(f,fixtures)])),[fixtures]);
+@@ -5648,6 +5658,7 @@
+       delete canvas.dataset.fastBuiltinBatchProof;
+       delete canvas.dataset.fastBuiltinBatchState;
+       delete canvas.dataset.fastBuiltinBatchFailureReason;
++      delete canvas.dataset.exactAtomicRosterPilotTiming;
+     }
+     const skippedByBudget = requestedImports.length - importRequests.length;
+     setImportBudgetFeedback(skippedByBudget > 0 ? {
+@@ -5669,6 +5680,7 @@
+       renderer.domElement.dataset.fastBuiltinBytes = String(loadedImportedRoots.reduce((n, item) => n + Number(item.userData.fastBuiltinBytes), 0));
+       renderer.domElement.dataset.fastBuiltinDarkFillMaterials = String(loadedImportedRoots.reduce((n,item)=>n+Number(item.userData.fastBuiltinDarkFillMaterials??0),0));
+     };
++    let markExactAtomicPilotEnd:(()=>void)|undefined;
+     const loadImport = async ({ fixture, type, asset }: FixtureImportRequest, stageOnly=false):Promise<THREE.Group|undefined> => {
+       if (!asset) throw new Error(`GLB asset is unavailable for fixture type: ${type.id}`);
+       const source = await getCachedGltfScene(gltfCacheRef.current, asset);
+@@ -5730,6 +5742,7 @@
+           if (lost || glError !== context.NO_ERROR || renderer.info.render.calls <= 0) throw new Error('Fast built-in WebGL proof failed');
+           loadedImportedRoots.push(importedRoot);
+           publishFastNativeRoots(renderer);
++          markExactAtomicPilotEnd?.();
+         } catch (error) {
+           if (importedRoot.parent === root) {
+             unregisterLevelPresentationRoot(levelPresentationRef.current, importedRoot);
+@@ -5912,6 +5925,44 @@
+       &&levels.length===1&&!validationFocus&&!sectionBoxRef.current.enabled&&!viewIsolationRef.current
+       &&cameraPresetRef.current==='iso'&&!cameraUserAdjustedRef.current&&canvas?.dataset.cameraFrameSafe==='true'
+       &&!!batchRenderer&&!!batchCamera&&!!batchScene&&importRequests.every(({fixture})=>fixture.levelId===activeLevelIdRef.current);
++    // The established full-12 batch condition above remains exact. This separate
++    // complete 3..11 roster experiment is opt-in, and the control stays direct.
++    const pilotInput=exactAtomicInputRef.current;
++    const pilotLease=pilotInput&&pilotInput.plan===fastPlan&&fastPlan?.requests===importRequests
++      &&importRequests.length>=3&&importRequests.length<=11&&fastBuiltinReady&&webglRendererClass==='software'
++      &&levels.length===1&&!selection&&!validationFocus&&!sectionBoxRef.current.enabled&&!viewIsolationRef.current
++      &&cameraPresetRef.current==='iso'&&!cameraUserAdjustedRef.current&&canvas?.dataset.cameraFrameSafe==='true'
++      &&batchRenderer&&batchCamera&&batchScene&&!batchRenderer.xr.isPresenting&&batchRenderer.getRenderTarget()===null
++      ?inspectExactAtomicRosterPilot(pilotInput):null;
++    const pilotMode=pilotLease?exactAtomicExperimentMode:'off';
++    const pilotCameraPose=pilotLease&&batchCamera?{position:batchCamera.position.clone(),quaternion:batchCamera.quaternion.clone(),projection:batchCamera.projectionMatrix.elements.slice()}:null;
++    const pilotCurrent=()=>!!pilotLease&&!!exactAtomicInputRef.current&&!!pilotCameraPose&&!!batchCamera&&!!batchRenderer
++      &&!cancelled&&modelRootRef.current===root&&rendererRef.current===batchRenderer&&cameraRef.current===batchCamera&&sceneRef.current===batchScene
++      &&!pendingQualityFrameRef.current&&qualityStateKeyRef.current===qualityStateKey&&interactionModeRef.current==='viewing'
++      &&!sectionBoxRef.current.enabled&&!viewIsolationRef.current&&cameraPresetRef.current==='iso'&&!cameraUserAdjustedRef.current
++      &&canvas?.dataset.cameraFrameSafe==='true'&&!batchRenderer.xr.isPresenting&&batchRenderer.getRenderTarget()===null
++      &&batchCamera.position.distanceToSquared(pilotCameraPose.position)<1e-12&&batchCamera.quaternion.angleTo(pilotCameraPose.quaternion)<1e-5
++      &&batchCamera.projectionMatrix.elements.every((v,i)=>Math.abs(v-pilotCameraPose.projection[i])<1e-8)
++      &&exactAtomicModeRef.current===pilotMode&&exactAtomicRosterPilotStillCurrent(pilotLease,exactAtomicInputRef.current);
++    let pilotStartMs:number|null=null,pilotEndMs:number|null=null,pilotFinalized=false;
++    const startPilotTiming=()=>{
++      if(pilotMode==='off'||!canvas)return;
++      try{
++        canvas.dataset.exactAtomicRosterPilotTiming=JSON.stringify({version:1,scope:'isolated-native-lifecycle',mode:pilotMode,state:'staging',requestedCount:importRequests.length});
++        // Endpoint 1: immediately before the existing serial prepare/settle call.
++        pilotStartMs=performance.now();
++      }catch{pilotStartMs=null;pilotFinalized=true;try{canvas.dataset.exactAtomicRosterPilotTiming=JSON.stringify({version:1,scope:'isolated-native-lifecycle',mode:pilotMode,state:'failed',reason:'timing-unavailable'});}catch{/* measurement never controls the renderer */}}
++    };
++    if(pilotMode!=='off')markExactAtomicPilotEnd=()=>{
++      // Endpoint 2: immediately after existing successful final native publication.
++      if(pilotStartMs!==null&&pilotEndMs===null&&loadedImportedRoots.length===importRequests.length){try{pilotEndMs=performance.now();}catch{pilotEndMs=null;}}
++    };
++    const finishPilotTiming=(fulfilled:boolean)=>{
++      if(pilotMode==='off'||pilotFinalized||pilotStartMs===null||!canvas||rendererRef.current?.domElement!==canvas||modelRootRef.current!==root)return;
++      pilotFinalized=true;
++      try{canvas.dataset.exactAtomicRosterPilotTiming=JSON.stringify(nativeRosterTimingReceipt({mode:pilotMode,requested:importRequests.map(r=>r.fixture.id),published:loadedImportedRoots.map(r=>String(r.userData.selectableId)),current:pilotCurrent(),fulfilled,startedAt:pilotStartMs,finishedAt:pilotEndMs}));}
++      catch{try{canvas.dataset.exactAtomicRosterPilotTiming=JSON.stringify({version:1,scope:'isolated-native-lifecycle',mode:pilotMode,state:'failed',reason:'timing-unavailable'});}catch{/* measurement never controls the renderer */}}
++    };
+     const runFastBatch=async()=>{
+       if(!batchRenderer||!batchCamera||!batchScene||!canvas)throw Error('Native batch context unavailable');
+       const position=batchCamera.position.clone(),quaternion=batchCamera.quaternion.clone(),projection=batchCamera.projectionMatrix.elements.slice();
+@@ -5920,9 +5971,11 @@
+         &&!pendingQualityFrameRef.current&&qualityStateKeyRef.current===qualityStateKey&&!sectionBoxRef.current.enabled&&!viewIsolationRef.current
+         &&fixturesRef.current===batchFixtures&&activeLevelIdRef.current===batchLevel&&interactionModeRef.current==='viewing'
+         &&cameraPresetRef.current==='iso'&&!cameraUserAdjustedRef.current&&batchCamera.position.distanceToSquared(position)<1e-12
+-        &&batchCamera.quaternion.angleTo(quaternion)<1e-5&&batchCamera.projectionMatrix.elements.every((v,i)=>Math.abs(v-projection[i])<1e-8);
++        &&batchCamera.quaternion.angleTo(quaternion)<1e-5&&batchCamera.projectionMatrix.elements.every((v,i)=>Math.abs(v-projection[i])<1e-8)
++        &&(pilotMode!=='atomic'||pilotCurrent());
+       const touched=new Set<string>();let drawStarted=false;
+       canvas.dataset.fastBuiltinBatchState='staging';
++      if(pilotMode==='atomic')startPilotTiming();
+       const results=await stageAtomicNativePreview(importRequests,request=>loadImport(request,true),valid,staged=>{
+         const costs=staged.map(item=>({id:String(item.userData.selectableId),draws:Number(item.userData.fastBuiltinDraws),triangles:Number(item.userData.fastBuiltinRenderTriangles),bytes:Number(item.userData.fastBuiltinBytes)}));
+         if(!validateNativeBatchPlan(costs,importRequests.map(({fixture})=>fixture.id),FAST_BUILTIN_PREVIEW_BUDGET))throw Error('Native batch identity or budget');
+@@ -5974,6 +6027,7 @@
+         canvas.dataset.fastBuiltinProofWebglError=String(post);canvas.dataset.fastBuiltinProofContextLost=String(lost);
+         canvas.dataset.fastBuiltinProofRenderMs=(renderMs+postMs).toFixed(1);
+         canvas.dataset.fastBuiltinBatchState='committed';publishFastNativeRoots(batchRenderer);
++        markExactAtomicPilotEnd?.();
+       },staged=>{
+         if(tenantConceptRunRef.current)tenantConceptStopRef.current('通常ネイティブ復帰処理');
+         for(const item of staged){
+@@ -5994,9 +6048,14 @@
+       if(!cancelled&&modelRootRef.current===root){const failed=results.find(r=>r.status==='rejected');if(failed?.status==='rejected')canvas.dataset.fastBuiltinBatchFailureReason=String(failed.reason);}
+       return results;
+     };
++    const runMeasuredDirect=()=>{
++      startPilotTiming();
++      return settleFastBuiltinPreviews(importRequests, async request=>{await loadImport(request)}, () => cancelled);
++    };
+     const work = (fastBuiltinReady
+-      ? (batchEligible?runFastBatch():settleFastBuiltinPreviews(importRequests, async request=>{await loadImport(request)}, () => cancelled))
++      ? ((batchEligible||pilotMode==='atomic')?runFastBatch():pilotMode==='direct'?runMeasuredDirect():settleFastBuiltinPreviews(importRequests, async request=>{await loadImport(request)}, () => cancelled))
+       : Promise.allSettled(importRequests.map(request=>loadImport(request)))).then((results) => {
++      if(pilotMode!=='off')finishPilotTiming(results.length===importRequests.length&&results.every(r=>r.status==='fulfilled'));
+       if (cancelled) return;
+       const failed = results.filter((result) => result.status === 'rejected').length;
+       if (fastBuiltinReady) { if (canvas) canvas.dataset.fastBuiltinFailedCount = String(failed); if(failed>0)setFastBuiltinFailureFeedback({plan:fastPlan,generation:fastBuiltinRefresh,count:failed}); return; }
+@@ -6012,6 +6071,7 @@
+         if (importedRoot.parent === root) root.remove(importedRoot);
+         disposeObject(importedRoot);
+       });
++      if(pilotMode!=='off')finishPilotTiming(false);
+       if (modelRootRef.current === root) {
+         resetProceduralFixtureProxyVisibility(root);
+         if (fastBuiltinReady) updateRetainedFixtureTransforms(root, fixturesRef.current, projectRef.current, levels, ceilingsRef.current, walls, openings);
