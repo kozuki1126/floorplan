@@ -16,6 +16,7 @@ import apparel17Text from '../../assets/samples/apparel-smalltop-checkout.json?r
 import ramen23Text from '../../assets/samples/ramen-bs096-width-trial.json?raw';
 import convenience39Text from '../../assets/samples/convenience-open-chilled-trial.json?raw';
 import board33Text from '../../assets/samples/convenience-board-gondola-trial.json?raw';
+import tre9Text from '../../assets/samples/bakery-tre-nb-width-trial.json?raw';
 import {analyzeDesign,analyzeDesignScope} from './analysis';
 import {fixtureSpecificationAudit,fixtureSpecificationAuditCsvBlob,summarizeFixtureSpecificationBudget} from './fixtureSpecificationAudit';
 import {MetricsPanel} from '../components/MetricsPanel';
@@ -30,7 +31,7 @@ const LEVELS:Level[]=[{id:'level_ground',name:'1階',elevation:0,height:3.2,lock
 const unit=(id:string,i:number,overrides:Partial<Fixture>={}):Fixture=>({...createFixtureFromPreset(findAssetPreset(id)!,2+i*.25,2),id:'instance-'+i,phase:'new',...overrides});
 const unknown=(id='unpriced',overrides:Partial<Fixture>={}):Fixture=>({...createFixture('custom',2,2),id,phase:'new',...overrides});
 const registeredType=(id:string,unitCostYen:number):FixtureTypeDefinition=>({id,name:'入力単価の型',width:1,depth:1,height:1,unitCostYen,frontClearance:0,sideClearance:0,utilities:[]});
-const sourceTotal=6466000;
+const sourceTotal=6596000;
 function csvRows(s:string):string[][]{
  const rows:string[][]=[];let row:string[]=[],cell='',q=false;
  for(let i=0;i<s.length;i++){
@@ -45,10 +46,10 @@ function csvRows(s:string):string[][]{
 }
 
 describe('Manufacturer official tax-exclusive comparison budget, independent from authored estimate',()=>{
- it('all sixteen exact records with verified identity, reference dimensions, source and price',()=>{
-  expect(catalog).toHaveLength(16);
-  expect(catalog.map(x=>x.unitPriceExTaxYen)).toEqual([25970,27960,53000,75000,880000,307000,1612000,548000,1020000,219000,93000,86000,106000,1373000,23880,16190]);
-  expect(new Set(catalog.map(x=>x.presetId)).size).toBe(16);
+ it('all eighteen exact records with verified identity, reference dimensions, source and price',()=>{
+  expect(catalog).toHaveLength(18);
+  expect(catalog.map(x=>x.unitPriceExTaxYen)).toEqual([25970,27960,53000,75000,880000,307000,1612000,548000,1020000,219000,93000,86000,106000,1373000,23880,16190,54000,76000]);
+  expect(new Set(catalog.map(x=>x.presetId)).size).toBe(18);
   expect(catalog.every(x=>x.taxScope==='ex-tax'&&x.checkedDateJst===MANUFACTURER_REFERENCE_DATE&&x.sourceUrl.startsWith('https://'))).toBe(true);
   const fixtures=catalog.map((r,i)=>unit(r.presetId,i));
   const before=JSON.stringify(fixtures);
@@ -60,8 +61,8 @@ describe('Manufacturer official tax-exclusive comparison budget, independent fro
    expect(r.productScope).toContain(r.presetId.includes('storeexpress')?'本体1台':r.presetId.includes('maruzen-bw')?'1台':'単体');
   }
   const summary=summarizeManufacturerReferenceBudget(fixtures,LEVELS.map(l=>l.id));
-  expect(summary).toMatchObject({newFixtureRecordCount:16,pricedFixtureCount:16,unconfirmedPriceCount:0,conditionExcludedCount:0,duplicateExcludedCount:0,phaseExcludedCount:0,subtotalExTaxYen:sourceTotal});
-  expect(summary.lines).toHaveLength(16);
+  expect(summary).toMatchObject({newFixtureRecordCount:18,pricedFixtureCount:18,unconfirmedPriceCount:0,conditionExcludedCount:0,duplicateExcludedCount:0,phaseExcludedCount:0,subtotalExTaxYen:sourceTotal});
+  expect(summary.lines).toHaveLength(18);
   expect(JSON.stringify(fixtures)).toBe(before);
   const hoshi=catalog.filter(x=>x.manufacturer==='ホシザキ');
   expect(hoshi.every(x=>x.sourceObservation.includes('検索索引')&&x.sourceObservation.includes('メンテナンス'))).toBe(true);
@@ -235,10 +236,10 @@ describe('Manufacturer official tax-exclusive comparison budget, independent fro
   expect(rows[2].slice(27,31)).toEqual(['individual','0','','unverified']);
   expect(JSON.stringify(docs)).toBe(prior);
  });
- it('all fourteen prior built-in samples retain exact old estimates and prior reference subtotals; unplaced reservations never count',()=>{
+ it('all fifteen prior built-in samples retain exact old estimates and prior reference subtotals; unplaced reservations never count',()=>{
   const base=JSON.parse(baselineScenesText) as {scenes:BusinessSampleManifest[]};
-  const scenes=[...base.scenes,...[espressoText,bakery10Text,bakery13Text,bakery14Text,ramen22Text,apparel17Text,ramen23Text,convenience39Text].map(t=>JSON.parse(t) as BusinessSampleManifest)];
-  // Independent pre-KZ-board totals derived from the existing manifests + preset kind/category rates.
+  const scenes=[...base.scenes,...[espressoText,bakery10Text,bakery13Text,bakery14Text,ramen22Text,apparel17Text,ramen23Text,convenience39Text,board33Text].map(t=>JSON.parse(t) as BusinessSampleManifest)];
+  // Independent pre-TRE-WT-NB totals derived from the existing manifests + preset kind/category rates.
   const want:Record<string,readonly [number,number,number,number|null]>={
    'cafe-compact':[26,1342000,0,null],'ramen-quick':[21,1116000,0,null],
    bakery:[8,1200000,0,null],convenience:[30,2420000,0,null],apparel:[16,830000,0,null],
@@ -248,9 +249,10 @@ describe('Manufacturer official tax-exclusive comparison budget, independent fro
    'ramen-fryer-extension':[22,1166000,1,219000],
    'apparel-smalltop-checkout':[17,950000,1,93000],
    'ramen-bs096-width-trial':[23,1276000,3,411000],
-   'convenience-open-chilled-trial':[39,5570000,9,12357000]
+   'convenience-open-chilled-trial':[39,5570000,9,12357000],
+   'convenience-board-gondola-trial':[33,5210000,11,12397070]
   };
-  expect(scenes).toHaveLength(14);
+  expect(scenes).toHaveLength(15);
   for(const sample of scenes){
    const {document:doc,diagnostics}=buildBusinessSampleDocument(sample);
    expect(diagnostics.issues,sample.id).toEqual([]);
@@ -261,8 +263,9 @@ describe('Manufacturer official tax-exclusive comparison budget, independent fro
    expect(analysis.manufacturerReferenceBudget,sample.id).toMatchObject({newFixtureRecordCount:n,pricedFixtureCount:priced,unconfirmedPriceCount:n-priced,subtotalExTaxYen:subtotal});
    expect(analysis.manufacturerReferenceBudget.lines.some(l=>l.reference.model==='61-830-18-1'),sample.id).toBe(sample.id==='apparel-smalltop-checkout');
    expect(analysis.manufacturerReferenceBudget.lines.some(l=>['BS1-096','BS2-096'].includes(l.reference.model)),sample.id).toBe(sample.id==='ramen-bs096-width-trial');
-   expect(analysis.manufacturerReferenceBudget.lines.some(l=>l.reference.model==='SAR-350TVC'),sample.id).toBe(sample.id==='convenience-open-chilled-trial');
-   expect(analysis.manufacturerReferenceBudget.lines.some(l=>['61-535-29-1','61-26-5-1'].includes(l.reference.model)),sample.id).toBe(false);
+   expect(analysis.manufacturerReferenceBudget.lines.some(l=>l.reference.model==='SAR-350TVC'),sample.id).toBe(['convenience-open-chilled-trial','convenience-board-gondola-trial'].includes(sample.id));
+   expect(analysis.manufacturerReferenceBudget.lines.some(l=>['61-535-29-1','61-26-5-1'].includes(l.reference.model)),sample.id).toBe(sample.id==='convenience-board-gondola-trial');
+   expect(analysis.manufacturerReferenceBudget.lines.some(l=>['TRE-WT-90NB','TRE-WT-150NB'].includes(l.reference.model)),sample.id).toBe(false);
    expect(JSON.stringify(doc),sample.id).toBe(before);
   }
  });
@@ -386,6 +389,65 @@ describe('Manufacturer official tax-exclusive comparison budget, independent fro
   expect(priced.reduce((sum,r)=>sum+Number(r[32]),0)).toBe(12397070);
   expect(rows.filter(r=>r[31]==='price-unconfirmed')).toHaveLength(22);
   expect(priced.filter(r=>r[32]==='1373000')).toHaveLength(9);
+  expect(JSON.stringify([old.document,next.document])).toBe(before);
+ });
+ it('TRE NB exact width variants separate source body prices, legacy 180NB and BW unchanged',async()=>{
+  const a=unit('tanico-tre-wt90nb',1),b=unit('tanico-tre-wt150nb',2);
+  const old=unit('tanico-tre-wt180nb',3),bw=unit('maruzen-bw096-bg950',4);
+  const ar=manufacturerReferencePriceAudit(a),br=manufacturerReferencePriceAudit(b);
+  const url='https://www.tanico.co.jp/catalog/PDF/sougou/88.pdf?20251001=#page=1';
+  expect(ar).toMatchObject({status:'reference-listed',reference:{manufacturer:'タニコー',model:'TRE-WT-90NB',kind:'counter',registeredDimensionsMm:[900,600,850],unitPriceExTaxYen:54000,taxScope:'ex-tax',sourceUrl:url}});
+  expect(br).toMatchObject({status:'reference-listed',reference:{manufacturer:'タニコー',model:'TRE-WT-150NB',kind:'counter',registeredDimensionsMm:[1500,600,850],unitPriceExTaxYen:76000,taxScope:'ex-tax',sourceUrl:url}});
+  expect(ar.reference?.productScope).toContain('取外し式スノコW350×2枚');
+  expect(br.reference?.productScope).toContain('W250×1枚＋W350×3枚');
+  expect(ar.reference?.sourceObservation).toContain('荷作り・運賃は別');
+  for(const [f,other] of [[a,b],[b,a]] as const){
+   for(const patch of [{assetPresetId:other.assetPresetId},{model:other.model},{width:other.width},{shapeKey:old.shapeKey},{model:'TRE-WT-180NB'},{height:.8},{height:.95},{depth:.75},{adjustment:{kind:'custom-dimension' as const,referencePresetId:f.assetPresetId,reason:'別寸法'}},{supportFixtureId:'unapproved'}])
+    expect(manufacturerReferencePriceAudit({...f,...patch}).status).toBe('identity-dimensions-unconfirmed');
+  }
+  expect(manufacturerReferencePriceAudit(old).status).toBe('price-unconfirmed');
+  expect(manufacturerReferencePriceAudit(bw).reference?.unitPriceExTaxYen).toBe(53000);
+  const docs=makeDocument(createDefaultProject('restaurant'),[],[a,b,old,bw],[]);
+  const prior=JSON.stringify(docs);
+  const result=analyzeDesign({project:docs.project,zones:docs.zones,fixtures:docs.fixtures,fixtureTypes:docs.fixtureTypes,levels:docs.levels});
+  expect(result.totalCostYen).toBe(480000);
+  expect(result.manufacturerReferenceBudget).toMatchObject({newFixtureRecordCount:4,pricedFixtureCount:3,unconfirmedPriceCount:1,subtotalExTaxYen:183000});
+  const [header,...rows]=csvRows(await fixtureSpecificationAuditCsvBlob(docs).text());
+  expect(header).toHaveLength(38);expect(rows).toHaveLength(4);
+  expect(rows.map(r=>r.slice(27,31))).toEqual(Array.from({length:4},()=>['category-estimate','','120000','unverified']));
+  expect(rows[0].slice(31,34)).toEqual(['reference-listed','54000',url]);
+  expect(rows[1].slice(31,34)).toEqual(['reference-listed','76000',url]);
+  expect(rows[2].slice(31)).toEqual(['price-unconfirmed','','','','','','']);
+  expect(rows[3][32]).toBe('53000');
+  expect(JSON.stringify(docs)).toBe(prior);
+ });
+ it('16th bakery NB trial preserves seven legacy fixtures, replaces one 180NB only and adds a distinct 90NB reference',async()=>{
+  const base=JSON.parse(baselineScenesText) as {scenes:BusinessSampleManifest[]};
+  const old=buildBusinessSampleDocument(base.scenes.find(s=>s.id==='bakery')!);
+  const next=buildBusinessSampleDocument(JSON.parse(tre9Text) as BusinessSampleManifest);
+  expect(old.diagnostics.issues).toEqual([]);expect(next.diagnostics.issues).toEqual([]);
+  const before=JSON.stringify([old.document,next.document]);
+  const analyze=(doc:typeof old.document)=>analyzeDesign({project:doc.project,zones:doc.zones,fixtures:doc.fixtures,fixtureTypes:doc.fixtureTypes,levels:doc.levels,walls:doc.walls,openings:doc.openings,ceilings:doc.ceilings,materials:doc.materials});
+  const a=analyze(old.document),b=analyze(next.document);
+  expect(a.totalCostYen).toBe(1200000);expect(b.totalCostYen).toBe(1320000);
+  expect(a.manufacturerReferenceBudget).toMatchObject({newFixtureRecordCount:8,pricedFixtureCount:0,unconfirmedPriceCount:8,subtotalExTaxYen:null});
+  expect(b.manufacturerReferenceBudget).toMatchObject({newFixtureRecordCount:9,pricedFixtureCount:2,unconfirmedPriceCount:7,subtotalExTaxYen:130000});
+  const known=Object.fromEntries(b.manufacturerReferenceBudget.lines.map(l=>[l.reference.model,[l.quantity,l.reference.unitPriceExTaxYen,l.subtotalExTaxYen]]));
+  expect(known).toEqual({'TRE-WT-90NB':[1,54000,54000],'TRE-WT-150NB':[1,76000,76000]});
+  const oldRows=old.document.fixtures,newRows=next.document.fixtures;
+  expect(oldRows.filter(f=>f.assetPresetId==='tanico-tre-wt180nb')).toHaveLength(2);
+  const retained180=newRows.filter(f=>f.assetPresetId==='tanico-tre-wt180nb');
+  expect(retained180).toHaveLength(1);expect(retained180[0].id).toContain('prep2');expect(manufacturerReferencePriceAudit(retained180[0]).status).toBe('price-unconfirmed');
+  expect(newRows.find(f=>f.id.endsWith('-prep'))).toMatchObject({assetPresetId:'tanico-tre-wt150nb',width:1.5,depth:.6,height:.85,rotation:180,placementMode:'floor'});
+  expect(newRows.find(f=>f.id.endsWith('-prep-90nb'))).toMatchObject({assetPresetId:'tanico-tre-wt90nb',width:.9,depth:.6,height:.85,rotation:0,placementMode:'floor'});
+  const previous=a.costLines.filter(x=>x.category==='fixture'),current=b.costLines.filter(x=>x.category==='fixture');
+  const cost=(x:typeof previous[number])=>[x.label,x.quantity,x.unitPriceYen,x.subtotalYen];
+  expect(previous.filter((_,i)=>i!==1).map(cost)).toEqual(current.slice(0,8).filter((_,i)=>i!==1).map(cost));
+  expect([previous[1].unitPriceYen,current[1].unitPriceYen,current[8].unitPriceYen]).toEqual([120000,120000,120000]);
+  const [header,...rows]=csvRows(await fixtureSpecificationAuditCsvBlob(next.document).text());
+  expect(header).toHaveLength(38);expect(rows).toHaveLength(9);
+  expect(rows.filter(r=>r[31]==='reference-listed').map(r=>r[32])).toEqual(['76000','54000']);
+  expect(rows.filter(r=>r[31]==='price-unconfirmed')).toHaveLength(7);
   expect(JSON.stringify([old.document,next.document])).toBe(before);
  });
  it('visible separate reference subtotal, price source and unknown state in Metrics/Inspector',()=>{

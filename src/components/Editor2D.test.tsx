@@ -2110,3 +2110,12 @@ it('KZ board only exact black glyph receives light contrast, white and invalid d
  expect(renderEditor(false,{fixtures:[b],initialScale:150})).not.toContain('stroke="#e4e9df"');
  expect(renderEditor(false,{fixtures:[{...a,model:'WRONG'}],initialScale:150})).not.toContain('stroke="#e4e9df"');
 });
+
+it('TRE WT90/150NB exact markers show top only, not occluded lower panels',()=>{
+ const a:Fixture={...createFixture('counter',2,3),id:'tre90',assetPresetId:'tanico-tre-wt90nb',shapeKey:'worktable-no-backguard-removable-slat-reference',manufacturer:'タニコー',model:'TRE-WT-90NB',width:.9,depth:.6,height:.85,rotation:0,phase:'new',placementMode:'floor'};
+ const b:Fixture={...a,id:'tre150',assetPresetId:'tanico-tre-wt150nb',model:'TRE-WT-150NB',width:1.5};
+ for(const f of [a,b])for(const rotation of [0,180,37.125]){
+  const m=renderEditor(false,{fixtures:[{...f,rotation}],initialScale:150});expect(m.match(/data-role="fixture-tre-nb-top-reference"/g)).toHaveLength(1);expect(m).not.toContain('fixture-tre-nb-hidden-panel');
+  expect(renderEditor(false,{fixtures:[{...f,model:'TRE-WT-180NB'}],initialScale:150})).not.toContain('fixture-tre-nb-top-reference');
+ }
+});

@@ -2318,3 +2318,13 @@ it('KZ board exact black glyph contrast only, old white/invalid unchanged',()=>{
  expect(buildPlanSvg(floorplan({fixtures:[b],zones:[]}))).not.toContain('stroke="#e4e9df"');
  expect(buildPlanSvg(floorplan({fixtures:[{...a,model:'WRONG'}],zones:[]}))).not.toContain('stroke="#e4e9df"');
 });
+
+it('TRE WT90/150NB exact plan shows top only; no hidden lower shelf in default layout output',()=>{
+ const a:Fixture={...fixture,id:'tre90',kind:'counter',assetPresetId:'tanico-tre-wt90nb',shapeKey:'worktable-no-backguard-removable-slat-reference',manufacturer:'タニコー',model:'TRE-WT-90NB',width:.9,depth:.6,height:.85,rotation:0,phase:'new',placementMode:'floor'};
+ const b:Fixture={...a,id:'tre150',assetPresetId:'tanico-tre-wt150nb',model:'TRE-WT-150NB',width:1.5};
+ for(const f of [a,b])for(const rotation of [0,180,37.125]){
+  const doc=floorplan({fixtures:[{...f,rotation}],zones:[]}),before=JSON.stringify(doc),svg=buildPlanSvg(doc);
+  expect(svg.match(/data-role="fixture-tre-nb-top-reference"/g)).toHaveLength(1);expect(svg).not.toContain('fixture-tre-nb-hidden-panel');expect(JSON.stringify(doc)).toBe(before);
+  expect(buildPlanSvg(floorplan({fixtures:[{...f,model:'TRE-WT-180NB'}],zones:[]}))).not.toContain('fixture-tre-nb-top-reference');
+ }
+});

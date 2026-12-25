@@ -45,6 +45,8 @@ const bs2096 = { presetId: 'maruzen-bs2096-bg950', revision: '0.1.0', dimensions
 const sar350tvc = { presetId: 'panasonic-sar350tvc-open-three-shelf-glass-sides', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 890, depth: 600, height: 1500 }), placementMode: 'floor' as const };
 const kzBoardDouble = { presetId: 'storeexpress-61-535-29-1-black-board-double', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 1226, depth: 876, height: 1200 }), placementMode: 'floor' as const };
 const kzBoardSingle = { presetId: 'storeexpress-61-26-5-1-white-board-single', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 926, depth: 478, height: 1200 }), placementMode: 'floor' as const };
+const treWtNbWide = { presetId: 'tanico-tre-wt150nb', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 1500, depth: 600, height: 850 }), placementMode: 'floor' as const };
+const treWtNbNarrow = { presetId: 'tanico-tre-wt90nb', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 900, depth: 600, height: 850 }), placementMode: 'floor' as const };
 const checkoutSmalltop = { presetId: 'storeexpress-61-830-18-1-white-smalltop-open-h1100', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 1200, depth: 600, height: 1100 }), placementMode: 'floor' as const };
 const mgf18k = { presetId: 'maruzen-mgf18k-bg-chimney1015', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 430, depth: 600, height: 1015 }), placementMode: 'floor' as const };
 const as25c = { presetId: 'aicohsha-as25c-closed', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 566, depth: 847, height: 1055 }), placementMode: 'floor' as const };
@@ -202,6 +204,12 @@ const VERIFIED_NATIVE_ASSETS: readonly VerifiedNativeAsset[] = Object.freeze([
   Object.freeze({ ...common, ...kzBoardSingle, lod: 'near' as const, byteLength: 42424, sha256: '02516fa40faa511c3b7a34c4f07821cfdd8d693f40fd35afd1d846b10ea8019b' }),
   Object.freeze({ ...common, ...kzBoardSingle, lod: 'mid' as const, byteLength: 37044, sha256: '5a2f5df650ec4b56625ebb3808a00f86ab09a8c7ecc718e149754dd687f14cc7' }),
   Object.freeze({ ...common, ...kzBoardSingle, lod: 'far' as const, byteLength: 22296, sha256: 'f48ddae2314eb708f4b21d6e6efef4bae4f31b1bb3c8fa9894f8363ff3b70bba' }),
+  Object.freeze({ ...common, ...treWtNbWide, lod: 'near' as const, byteLength: 70140, sha256: '3e21cdca239a063934374af34548a76255cd2b9b78f5d02d0e74c90b1d24a8cd' }),
+  Object.freeze({ ...common, ...treWtNbWide, lod: 'mid' as const, byteLength: 45940, sha256: 'd4724089be40a38121cc66777682d66debe48bcba7b1e6878bfe113b19bcd244' }),
+  Object.freeze({ ...common, ...treWtNbWide, lod: 'far' as const, byteLength: 24720, sha256: '02ff33d56489c28d9b6b3dae6bac6fc8e1a75d0ded76925273cce58364be8ab1' }),
+  Object.freeze({ ...common, ...treWtNbNarrow, lod: 'near' as const, byteLength: 63680, sha256: '0d9cbbe8d6eb5808fa6a6011b1784a1308bd42db821af8e51de2070745b3397f' }),
+  Object.freeze({ ...common, ...treWtNbNarrow, lod: 'mid' as const, byteLength: 39480, sha256: '963181f426a1b674f221518545aa0bcecfc62b308c980d51560d8c4f065672fa' }),
+  Object.freeze({ ...common, ...treWtNbNarrow, lod: 'far' as const, byteLength: 20852, sha256: 'c4e4b7fd2b1309b94892d9aad59f74d39bace16f2c4f3d9fa52648e496d5ad97' }),
   Object.freeze({ ...common, ...checkoutSmalltop, lod: 'near' as const, byteLength: 85952, sha256: 'aa53d4ee19006db63b0d1ab9a1fcb8885e37ad247847f936833ec7d4a878e7f2' }),
   Object.freeze({ ...common, ...checkoutSmalltop, lod: 'mid' as const, byteLength: 55372, sha256: '2020f9ccf944ff28d2f92765d637d41b725e2c37b6639ac918c1c99194ade122' }),
   Object.freeze({ ...common, ...checkoutSmalltop, lod: 'far' as const, byteLength: 24744, sha256: '0d85e0dea86b59bfcfd596928b7331b99d6ac20b9f6b44c5d2177d99f1f83b7a' }),

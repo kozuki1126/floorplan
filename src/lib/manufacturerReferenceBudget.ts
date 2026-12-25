@@ -9,7 +9,8 @@ import {
  CHECKOUT_SMALLTOP_PRESET_ID,checkoutSmalltopNominal,
  BS1096_BG_PRESET_ID,BS2096_BG_PRESET_ID,bs096BgNominal,
  SAR350TVC_PRESET_ID,sar350tvcNominal,
- KZ_BOARD_DOUBLE_PRESET_ID,KZ_BOARD_SINGLE_PRESET_ID,kzBoardNominal
+ KZ_BOARD_DOUBLE_PRESET_ID,KZ_BOARD_SINGLE_PRESET_ID,kzBoardNominal,
+ TRE_WT90NB_PRESET_ID,TRE_WT150NB_PRESET_ID,treWtNbNominal
 } from './fixturePlacement';
 
 /** Source-backed comparison only. Never a purchase price, user-entered estimate,
@@ -54,6 +55,8 @@ export const MANUFACTURER_REFERENCE_PRICES:readonly ManufacturerReferencePriceRe
  record({presetId:SAR350TVC_PRESET_ID,manufacturer:'パナソニック',model:'SAR-350TVC',kind:'fridge',registeredDimensionsMm:[890,600,1500],unitPriceExTaxYen:1373000,priceSourceKind:'official-product-standard',sourceUrl:'https://panasonic.co.jp/hvac-cc/biz/products/cold-chain/item/details.php?no=SAR-350TVC',sourceObservation:'メーカー公式の税抜希望小売価格を確認。搬入据付費・その他工事費用等は含まない。現行見積ではない。',productScope:'標準機単体（左右側板・空棚3枚の独立参考形状）。公称W890 D600 H1500。付属品・追加部品・側板撤去・連結・施工は別確認。'}),
  record({presetId:KZ_BOARD_DOUBLE_PRESET_ID,manufacturer:'ストア・エキスプレス',model:'61-535-29-1',kind:'shelf',registeredDimensionsMm:[1226,876,1200],unitPriceExTaxYen:23880,priceSourceKind:'official-sku-listing',sourceUrl:'https://www.store-express.com/shop/g/g61-535-29-1/',sourceObservation:'公式本体SKU (1) 高さ120cmの税抜掲載価格を確認。税込26,268円とは別。現行見積ではない。',productScope:'本体1台・黒両面ボード、標準ステージD400×2面のみ。追加棚・連結部材・大型送料・組立／施工は別。'}),
  record({presetId:KZ_BOARD_SINGLE_PRESET_ID,manufacturer:'ストア・エキスプレス',model:'61-26-5-1',kind:'shelf',registeredDimensionsMm:[926,478,1200],unitPriceExTaxYen:16190,priceSourceKind:'official-sku-listing',sourceUrl:'https://www.store-express.com/shop/g/g61-26-5-1/',sourceObservation:'公式本体SKU (1) 高さ120cmの税抜掲載価格を確認。税込17,809円とは別。現行見積ではない。',productScope:'本体1台・白片面ボード、標準ステージD400×1面のみ。追加棚・連結部材・大型送料・組立／施工は別。'}),
+ record({presetId:TRE_WT90NB_PRESET_ID,manufacturer:'タニコー',model:'TRE-WT-90NB',kind:'counter',registeredDimensionsMm:[900,600,850],unitPriceExTaxYen:54000,priceSourceKind:'official-catalog-standard',sourceUrl:'https://www.tanico.co.jp/catalog/PDF/sougou/88.pdf?20251001=#page=1',sourceObservation:'公式作業機器カタログP88の税抜本体価格を確認。荷作り・運賃は別。現行見積ではない。',productScope:'標準SKU単体・バックガードなしH850。取外し式スノコW350×2枚。H800受注仕様・追加部品・施工は別確認。'}),
+ record({presetId:TRE_WT150NB_PRESET_ID,manufacturer:'タニコー',model:'TRE-WT-150NB',kind:'counter',registeredDimensionsMm:[1500,600,850],unitPriceExTaxYen:76000,priceSourceKind:'official-catalog-standard',sourceUrl:'https://www.tanico.co.jp/catalog/PDF/sougou/88.pdf?20251001=#page=1',sourceObservation:'公式作業機器カタログP88の税抜本体価格を確認。荷作り・運賃は別。現行見積ではない。',productScope:'標準SKU単体・バックガードなしH850。取外し式スノコW250×1枚＋W350×3枚。H800受注仕様・追加部品・施工は別確認。'}),
 ]);
 const priceById=new Map(MANUFACTURER_REFERENCE_PRICES.map(r=>[r.presetId,r]));
 const strictNominalById:Readonly<Record<string,(f:Fixture)=>boolean>>=Object.freeze({
@@ -63,6 +66,7 @@ const strictNominalById:Readonly<Record<string,(f:Fixture)=>boolean>>=Object.fre
  [MBKH4E_PRESET_ID]:mbkh4eNominal,[AS25C_PRESET_ID]:as25cNominal,[MGF18K_PRESET_ID]:mgf18kNominal,[CHECKOUT_SMALLTOP_PRESET_ID]:checkoutSmalltopNominal,
  [BS1096_BG_PRESET_ID]:bs096BgNominal,[BS2096_BG_PRESET_ID]:bs096BgNominal,[SAR350TVC_PRESET_ID]:sar350tvcNominal,
  [KZ_BOARD_DOUBLE_PRESET_ID]:kzBoardNominal,[KZ_BOARD_SINGLE_PRESET_ID]:kzBoardNominal,
+ [TRE_WT90NB_PRESET_ID]:treWtNbNominal,[TRE_WT150NB_PRESET_ID]:treWtNbNominal,
 });
 export type ManufacturerReferencePriceStatus='reference-listed'|'price-unconfirmed'|'identity-dimensions-unconfirmed'|'unplaced-invalid'|'duplicate-instance-excluded'|'phase-excluded';
 export const MANUFACTURER_REFERENCE_STATUS_LABEL:Readonly<Record<ManufacturerReferencePriceStatus,string>>={

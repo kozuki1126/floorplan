@@ -369,6 +369,7 @@ export type FixtureShapeKey =
   | 'pos-self-checkout'
   | 'pos-checkout-lane-tower'
   | 'worktable-open'
+  | 'worktable-no-backguard-removable-slat-reference'
   | 'worktable-backguard-shelf-open'
   | 'worktable-backguard-shelf-open-width-variant'
   | 'cabinet-solid'

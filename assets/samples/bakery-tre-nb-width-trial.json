@@ -1,0 +1,399 @@
+{
+  "id": "bakery-tre-nb-width-trial",
+  "title": "ベーカリー・BGなし作業台幅90/150比較検証案",
+  "storeType": "restaurant",
+  "footprintMm": [
+    8000,
+    12000
+  ],
+  "ceilingHeightMm": 2800,
+  "entryMm": [
+    3500,
+    12000,
+    2000
+  ],
+  "notes": [
+    "合成検証用。実店舗・実地計測ではない。",
+    "予約寸法は設計上の仮定。製品公称寸法と別。",
+    "通路目標は図上の参考値。施工、水道、電気、換気、避難、衛生、アクセシビリティ未認証。",
+    "元ベーカリー8台/8未配置要件/4zone/2routeは別サンプルとして維持。このvariantのみ旧prep TRE-WT-180NB区画 X1200/Y250/W1800×D600 を150NBの原寸W1500×D600×H850/回転180へ置換（元幅残300・奥行残0）。他7台（別prep2 180NB含む）をそのまま、別の90NB W900×D600×H850を1台追加。実際の工程容量・作業要件・互換充足は未確認。",
+    "90NBは別仮枠 X1650/Y2975/W1000×D650 内 X1700/Y3000/回転0、幅残100・奥行残50。対象図上動線Y1550..2750まで150NB=700、90NB=250mm。図上動線幅1200。施工・保守・清掃・作業・荷重・支持・安全離隔は未認証。旧8要件全維持。",
+    "天板t1.2／BGなし、下棚90NB=350+350公称2枚、150NB=250+350+350+350公称4枚。清掃下部150はシリーズ資料。棚FL175・脚寸法は推定、取外し未実装。平面では天板のみ・下棚の隠れ参考図は別。支持載置・施工保証なし。"
+  ],
+  "fixtures": [
+    {
+      "key": "frbc",
+      "presetId": "fujimak-frbc121eb-closed",
+      "nominalMm": [
+        840.0,
+        880.0,
+        1950.0
+      ],
+      "rectMm": [
+        250,
+        250,
+        840.0,
+        880.0
+      ],
+      "xMm": 250.0,
+      "yMm": 250.0,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "prep",
+      "presetId": "tanico-tre-wt150nb",
+      "nominalMm": [
+        1500,
+        600,
+        850
+      ],
+      "rectMm": [
+        1200,
+        250,
+        1500,
+        600
+      ],
+      "xMm": 1200,
+      "yMm": 250,
+      "rotationDeg": 180,
+      "modelState": "P0-static-no-bg-four-panel-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "sink",
+      "presetId": "maruzen-bs2-126n",
+      "nominalMm": [
+        1200.0,
+        600.0,
+        800.0
+      ],
+      "rectMm": [
+        6500,
+        250,
+        1200.0,
+        600.0
+      ],
+      "xMm": 6500.0,
+      "yMm": 250.0,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "cart1",
+      "presetId": "maruzen-mbrc620",
+      "nominalMm": [
+        495.0,
+        620.0,
+        1705.0
+      ],
+      "rectMm": [
+        250,
+        2850,
+        495.0,
+        620.0
+      ],
+      "xMm": 250.0,
+      "yMm": 2850.0,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "cart2",
+      "presetId": "maruzen-mbrc620",
+      "nominalMm": [
+        495.0,
+        620.0,
+        1705.0
+      ],
+      "rectMm": [
+        950,
+        2850,
+        495.0,
+        620.0
+      ],
+      "xMm": 950.0,
+      "yMm": 2850.0,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "rack",
+      "presetId": "tanico-tre-pr-150",
+      "nominalMm": [
+        1500.0,
+        600.0,
+        1850.0
+      ],
+      "rectMm": [
+        6400,
+        3000,
+        1500.0,
+        600.0
+      ],
+      "xMm": 6400.0,
+      "yMm": 3000.0,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "prep2",
+      "presetId": "tanico-tre-wt180nb",
+      "nominalMm": [
+        1800.0,
+        600.0,
+        850.0
+      ],
+      "rectMm": [
+        5900,
+        6500,
+        1800.0,
+        600.0
+      ],
+      "xMm": 5900.0,
+      "yMm": 6500.0,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "cold",
+      "presetId": "hoshizaki-ssb48dt",
+      "nominalMm": [
+        485.0,
+        450.0,
+        1410.0
+      ],
+      "rectMm": [
+        6900,
+        8800,
+        485.0,
+        450.0
+      ],
+      "xMm": 6900.0,
+      "yMm": 8800.0,
+      "rotationDeg": 0,
+      "modelState": "existing-ledger-reference",
+      "placement": "floor"
+    },
+    {
+      "key": "prep-90nb",
+      "presetId": "tanico-tre-wt90nb",
+      "nominalMm": [
+        900,
+        600,
+        850
+      ],
+      "rectMm": [
+        1700,
+        3000,
+        900,
+        600
+      ],
+      "xMm": 1700,
+      "yMm": 3000,
+      "rotationDeg": 0,
+      "modelState": "P0-static-no-bg-two-panel-reference",
+      "placement": "floor"
+    }
+  ],
+  "gaps": [
+    {
+      "key": "oven",
+      "label": "焼成オーブン",
+      "priority": "P0",
+      "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+      "sizeBasis": "設計仮予約寸法（製品寸法ではない）",
+      "placementState": "unplaced",
+      "backlogIds": [
+        "BL-024"
+      ],
+      "requiredRectMm": [
+        3150,
+        250,
+        1200,
+        1200
+      ]
+    },
+    {
+      "key": "proofer",
+      "label": "ホイロ",
+      "priority": "P0",
+      "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+      "sizeBasis": "設計仮予約寸法（製品寸法ではない）",
+      "placementState": "unplaced",
+      "backlogIds": [
+        "BL-025"
+      ],
+      "requiredRectMm": [
+        4500,
+        250,
+        1000,
+        850
+      ]
+    },
+    {
+      "key": "mixer",
+      "label": "ミキサー",
+      "priority": "P1",
+      "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+      "sizeBasis": "設計仮予約寸法（製品寸法ではない）",
+      "placementState": "unplaced",
+      "backlogIds": [
+        "BL-037"
+      ],
+      "requiredRectMm": [
+        5650,
+        250,
+        600,
+        800
+      ]
+    },
+    {
+      "key": "counter",
+      "label": "販売カウンター",
+      "priority": "P0",
+      "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+      "sizeBasis": "設計仮予約寸法（製品寸法ではない）",
+      "placementState": "unplaced",
+      "backlogIds": [
+        "BL-005"
+      ],
+      "requiredRectMm": [
+        350,
+        5200,
+        3500,
+        650
+      ]
+    },
+    {
+      "key": "bread1",
+      "label": "パン陳列台1",
+      "priority": "P0",
+      "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+      "sizeBasis": "設計仮予約寸法（製品寸法ではない）",
+      "placementState": "unplaced",
+      "backlogIds": [
+        "BL-028"
+      ],
+      "requiredRectMm": [
+        350,
+        6500,
+        1400,
+        650
+      ]
+    },
+    {
+      "key": "bread2",
+      "label": "パン陳列台2",
+      "priority": "P0",
+      "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+      "sizeBasis": "設計仮予約寸法（製品寸法ではない）",
+      "placementState": "unplaced",
+      "backlogIds": [
+        "BL-028"
+      ],
+      "requiredRectMm": [
+        350,
+        8700,
+        1400,
+        650
+      ]
+    },
+    {
+      "key": "flour",
+      "label": "原料保管・トレー返却",
+      "priority": "P1",
+      "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+      "sizeBasis": "設計仮予約寸法（製品寸法ではない）",
+      "placementState": "unplaced",
+      "backlogIds": [
+        "BL-038"
+      ]
+    },
+    {
+      "key": "scale",
+      "label": "秤（載置条件未確認）",
+      "priority": "P1",
+      "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+      "sizeBasis": "設計仮予約寸法（製品寸法ではない）",
+      "placementState": "unplaced",
+      "backlogIds": [
+        "BL-039"
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "key": "route1",
+      "label": "設計動線1",
+      "rectMm": [
+        0,
+        1550,
+        8000,
+        1200
+      ],
+      "designMinMm": 1200,
+      "source": "設計仮定、対象区間のみ"
+    },
+    {
+      "key": "route2",
+      "label": "設計動線2",
+      "rectMm": [
+        2500,
+        6200,
+        2500,
+        4300
+      ],
+      "designMinMm": 2500,
+      "source": "設計仮定、対象区間のみ"
+    }
+  ],
+  "zones": [
+    {
+      "key": "z1",
+      "kind": "kitchen",
+      "rectMm": [
+        0,
+        0,
+        8000,
+        5100
+      ]
+    },
+    {
+      "key": "z2",
+      "kind": "checkout",
+      "rectMm": [
+        0,
+        5100,
+        3900,
+        1000
+      ]
+    },
+    {
+      "key": "z3",
+      "kind": "sales",
+      "rectMm": [
+        0,
+        6200,
+        8000,
+        4400
+      ]
+    },
+    {
+      "key": "z4",
+      "kind": "entrance",
+      "rectMm": [
+        3400,
+        11000,
+        2200,
+        1000
+      ]
+    }
+  ]
+}

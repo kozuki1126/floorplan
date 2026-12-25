@@ -827,6 +827,23 @@ export const FIXTURE_ASSET_PRESETS: FixtureAssetPreset[] = [
     sourceNote: '公式カタログ 間口1800×奥行600×天板高850mm、バックガードH150×厚60。全高未認証・汎用表示。',
   },
 
+
+  {
+    id: 'tanico-tre-wt90nb', category: 'kitchen',
+    label: 'TRE-WT-90NB ステンレス作業台 W900（バックガードなし・板スノコ2枚）',
+    manufacturer: 'タニコー', model: 'TRE-WT-90NB', kind: 'counter',
+    widthMm: 900, depthMm: 600, heightMm: 850, color: '#a0a8a7',
+    sourceUrl: 'https://www.tanico.co.jp/catalog/PDF/sougou/88.pdf?20251001=',
+    sourceNote: '公式総合カタログp88 NB型900×600×850mm・天板t1.2・板スノコ350mm×2枚。p83同シリーズ清掃用横桟下FL150。独立参考姿勢の棚上FL175、脚径・ピッチ・棚奥行・板位置は推定、個別承認図未確認。静止・空・着脱不可。上面/下棚の載置支持・荷重・据付・衛生・施工未認証。',
+  },
+  {
+    id: 'tanico-tre-wt150nb', category: 'kitchen',
+    label: 'TRE-WT-150NB ステンレス作業台 W1500（バックガードなし・板スノコ4枚）',
+    manufacturer: 'タニコー', model: 'TRE-WT-150NB', kind: 'counter',
+    widthMm: 1500, depthMm: 600, heightMm: 850, color: '#a0a8a7',
+    sourceUrl: 'https://www.tanico.co.jp/catalog/PDF/sougou/88.pdf?20251001=',
+    sourceNote: '公式総合カタログp88 NB型1500×600×850mm・天板t1.2・板スノコ250mm×1+350mm×3枚。p83同シリーズ清掃用横桟下FL150。独立参考姿勢の棚上FL175、脚数/径/ピッチ・棚奥行・短板位置は推定、個別承認図未確認。静止・空・着脱不可。上面/下棚の載置支持・荷重・据付・衛生・施工未認証。',
+  },
   {
     id: 'tanico-tre-wt180nb',
     category: 'kitchen',
@@ -1770,6 +1787,8 @@ const ASSET_RENDER_PROFILES: Record<string, AssetRenderProfile> = {
   'maruzen-bw126': { shapeKey: 'worktable-open', placementMode: 'floor' },
   'tanico-tre-wt120': { shapeKey: 'worktable-open', placementMode: 'floor' },
   'tanico-tre-wt180': { shapeKey: 'worktable-open', placementMode: 'floor' },
+  'tanico-tre-wt90nb': { shapeKey: 'worktable-no-backguard-removable-slat-reference', placementMode: 'floor' },
+  'tanico-tre-wt150nb': { shapeKey: 'worktable-no-backguard-removable-slat-reference', placementMode: 'floor' },
   'tanico-tre-wt180nb': { shapeKey: 'worktable-open', placementMode: 'floor' },
   'maruzen-mgtx126f-backguard1000': { shapeKey: 'gas-table-four-ring-backguard-nominal', placementMode: 'floor' },
   'maruzen-mgtx-126e': { shapeKey: 'stove-range', placementMode: 'floor' },
