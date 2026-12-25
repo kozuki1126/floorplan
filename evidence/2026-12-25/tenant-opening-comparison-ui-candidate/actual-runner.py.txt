@@ -1,0 +1,168 @@
+"""Tenant opening comparison 2D actual A/B. Native Chrome emulation, reference only.
+No design writes except explicit JSON import of synthetic QA copy. No WebGL.
+Run baseline and candidate using same exact --cases/--widths/--output-widths."""
+import argparse,copy,hashlib,json,re,traceback,threading,http.server,socketserver,functools
+from pathlib import Path
+import fitz
+from playwright.sync_api import sync_playwright,expect
+a=argparse.ArgumentParser();a.add_argument('dist',type=Path);a.add_argument('--expected-build-sha',required=True);a.add_argument('--mode',choices=['baseline','candidate'],required=True);a.add_argument('--out',type=Path,required=True);a.add_argument('--baseline-receipt',type=Path);a.add_argument('--cases',nargs='+',choices=['inline','corner'],default=['inline','corner']);a.add_argument('--widths',nargs='+',type=int,choices=[1440,390,320],default=[1440,390,320]);a.add_argument('--output-widths',nargs='*',type=int,choices=[1440,390,320],default=[1440,390,320]);args=a.parse_args()
+assert set(args.output_widths)<=set(args.widths)
+out=args.out.resolve();out.mkdir(parents=True,exist_ok=False)
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+hsh=lambda b:hashlib.sha256(b).hexdigest()
+assert sha(args.dist/'index.html')==args.expected_build_sha
+source=Path('/workspace/scratch/ccdb7c42ce26/tenant-workbench-actual/actual-workbench-v3')
+receipt={'scope':'Synthetic plan reference; no usable width/operation/installation/fire/egress/legal/landlord approval. No real device, native GPU, Windows or IME certification.','fixedDateUTC':'2026-12-25T13:35:00.000Z','buildSha256':args.expected_build_sha,'mode':args.mode,'cases':args.cases,'widths':args.widths,'outputWidths':args.output_widths,'inputs':{},'runs':{},'pass':False}
+base=json.loads(args.baseline_receipt.read_text()) if args.baseline_receipt else None
+if args.mode=='candidate':
+ assert base and base['pass'] and all(base[k]==receipt[k] for k in ['cases','widths','outputWidths','fixedDateUTC'])
+def synth(tag):
+ raw=source/tag/'390'/'after.json';d=json.loads(raw.read_text());assert not d['walls'] and not d['openings'] and len(d['levels'])==1
+ ctx=d['project']['tenantContext'];layout,=d['project']['tenantFrontageLayouts'];edge=next(e for e in ctx['edges'] if e['id']==layout['edgeId']);v={p['id']:p for p in ctx['vertices']};s,t=v[edge['startVertexId']],v[edge['endVertexId']];ent,=[e for e in layout['elements'] if e['kind']=='entrance'];rect=ent['rect'];assert [rect[k] for k in ['startStationMm','endStationMm','bottomFlMm','topFlMm']]==[2000.1,3600.1,0,2100]
+ full=copy.deepcopy(d);level=d['levels'][0]['id'];other='qa-other-level';full['levels'].append(dict(id=other,name='QA別階',height=2.8,elevation=3,locked=False))
+ def wall(id,start,end,l=level):
+  return dict(id=id,name='QA登録壁',levelId=l,start={k:start[k] for k in ['x','y']},end={k:end[k] for k in ['x','y']},thickness=.12,height=2.8,baseOffset=0,phase='existing',locked=False)
+ def opening(id,host='qa-wall',offset=2.8001,kind='door',operation='swing-in'):
+  return dict(id=id,name='QA登録扉',hostWallId=host,offset=offset,width=1.6,height=2.1,sillHeight=0,handing='left',operation=operation,locked=False)
+ p,q={**s,'y':s['y']+.01},{**t,'y':t['y']+.01}
+ if s['x']==t['x']:p,q={**s,'x':s['x']+.01},{**t,'x':t['x']+.01}
+ full['walls']=[wall('qa-wall',s,t),wall('qa-offset-wall',p,q),wall('qa-other-wall',s,t,other)]
+ full['openings']=[opening('qa-match'),opening('qa-shift',offset=2.8002),opening('qa-raw-clamp',offset=0),opening('qa-other-plane','qa-offset-wall'),opening('qa-foreign','qa-other-wall'),opening('qa-window',kind='window',operation='fixed')]
+ # Overlapping same-wall openings intentionally stress reference comparisons; never portrayed as approved/feasible plan.
+ original=out/(tag+'-original.json');synthetic=out/(tag+'-authored.json')
+ original.write_bytes(raw.read_bytes());synthetic.write_text(json.dumps(full,ensure_ascii=False,sort_keys=True))
+ receipt['inputs'][tag]={'original':sha(original),'synthetic':sha(synthetic),'edge':layout['edgeId'],'entrance':ent['id']}
+ return original,synthetic,layout['edgeId'],ent['id']
+inputs={tag:synth(tag) for tag in args.cases}
+if base:assert base['inputs']==receipt['inputs']
+def canonical_json(p):d=json.loads(p.read_text());d.pop('updatedAt',None);return d
+def pdf(p):
+ with fitz.open(p) as doc:
+  pages=[]
+  for pg in doc:
+   pix=pg.get_pixmap(matrix=fitz.Matrix(1.5,1.5),alpha=False)
+   pages.append({'rect':list(pg.rect),'pixels':[pix.width,pix.height,hsh(pix.samples)],'text':pg.get_text(),'vectors':hsh(repr(pg.get_drawings()).encode()),'images':hsh(repr(pg.get_image_info(hashes=True,xrefs=False)).encode())})
+  return {'metadata':doc.metadata,'pages':pages}
+def art(p):
+ d={'sha256':sha(p),'bytes':p.stat().st_size}
+ if p.suffix=='.pdf':d['pdf']=pdf(p)
+ return d
+class Quiet(http.server.SimpleHTTPRequestHandler):
+ def log_message(self,*a):pass
+srv=socketserver.TCPServer(('127.0.0.1',0),functools.partial(Quiet,directory=str(args.dist.resolve())));threading.Thread(target=srv.serve_forever,daemon=True).start()
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path='/tmp/gk-chromium/chromium',headless=True,args=['--no-sandbox','--disable-gpu','--disable-webgl','--disable-dev-shm-usage'])
+ try:
+  for tag in args.cases:
+   for w in args.widths:
+    h={1440:900,390:844,320:720}[w];key=f'{tag}/{w}';sub=out/tag/str(w);sub.mkdir(parents=True);r={'checks':{},'metrics':{},'errors':[],'exports':{}};receipt['runs'][key]=r
+    c=b.new_context(viewport={'width':w,'height':h},accept_downloads=True);page=c.new_page();page.clock.set_fixed_time(receipt['fixedDateUTC']);page.set_default_timeout(25000);page.on('pageerror',lambda e:r['errors'].append(str(e)))
+    original,synthetic,edge,entrance=inputs[tag]
+    def ck(k,v,detail=None):
+     r['checks'][k]=bool(v)
+     if detail is not None:r['metrics'][k]=detail
+     assert v,(k,detail)
+    def btn(label):return page.get_by_role('button',name=label,exact=True)
+    def right(tab):
+     q=page.get_by_role('dialog',name='プロジェクト条件とゾーン',exact=True)
+     if q.count() and q.is_visible():q.get_by_role('button',name='条件パネルを閉じる',exact=True).click()
+     q=btn('編集パネルを開く')
+     if q.count() and q.is_visible():q.click()
+     page.get_by_role('tab',name=tab,exact=True).click()
+    def close_right():
+     q=page.get_by_role('dialog',name='編集と検証',exact=True)
+     if q.count() and q.is_visible():q.get_by_role('button',name='編集パネルを閉じる',exact=True).click()
+    def load(p):
+     right('出力');page.locator('input[type=file][accept*="json"]').set_input_files(str(p));btn('読み込んで置き換える').click()
+     right('編集');close_right();page.locator('button[data-group-value="plan"]').click()
+    def save(label,name,tab='出力'):
+     right(tab)
+     q=page.get_by_role('button',name=re.compile('^'+re.escape(label)))
+     with page.expect_download(timeout=60000) as event:q.click()
+     p=sub/name;event.value.save_as(str(p));r['exports'][name]=art(p);return p
+    def select():
+     right('表示');panel=page.locator('[data-role=tenant-context-panel]');toggle=panel.get_by_role('button',name='施設内テナント参照を表示',exact=True)
+     if toggle.get_attribute('aria-pressed')=='false':toggle.click()
+     panel.get_by_role('button',name=re.compile('^境界辺 '+edge+'、')).click()
+    def concept_outputs(prefix):
+     select()
+     for label,ext in [('A3概念SVGを保存','svg'),('概念立面DXFを保存','dxf'),('A3概念PDFを保存（試作）','pdf')]:
+      save(label,prefix+'-concept.'+ext,'表示')
+    def normal_outputs(prefix):
+     for label,ext in [('SVG図面','svg'),('DXF','dxf'),('什器表CSV','csv')]:save(label,prefix+'-normal.'+ext)
+    def open_dialog():
+     select();page.locator('[data-role=tenant-frontage-reference]').get_by_role('button',name='正面展開の参考図を開く',exact=True).click()
+     d=page.get_by_role('dialog',name='テナント正面展開（参考）',exact=True);expect(d).to_be_visible();return d
+    def close_dialog(d,escape=False):
+     if escape:page.keyboard.press('Escape')
+     else:d.get_by_role('button',name='テナント正面展開を閉じる',exact=True).click()
+     expect(d).not_to_be_visible()
+     if w<1280:ck('parent-drawer-preserved',page.get_by_role('dialog',name='編集と検証',exact=True).is_visible())
+    def snap(name):
+     page.wait_for_timeout(120);page.screenshot(path=str(sub/(name+'.png')))
+    def measure(d):
+     return d.evaluate("""d=>{const box=e=>{const r=e.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height}};const c=d.querySelector('[data-role=tenant-opening-comparison]');return {dialog:box(d),header:box(d.querySelector('header')),bodyScroll:d.scrollHeight,bodyClient:d.clientHeight,bodyWidth:d.clientWidth,bodyScrollWidth:d.scrollWidth,elevation:box(d.querySelector('[data-role=tenant-frontage-elevation]')),comparison:c?box(c):null,controls:c?[...c.querySelectorAll('select,input,summary')].filter(x=>x.getClientRects().length).map(x=>({name:x.closest('label')?.textContent||x.textContent,...box(x)})):[],pageWidth:document.documentElement.scrollWidth}}""")
+    def bounds(d,k):
+     m=measure(d);ck(k+'-bounds',m['dialog']['left']>=-1 and m['dialog']['right']<=w+1 and m['bodyScrollWidth']<=m['bodyWidth']+1 and m['pageWidth']<=w+1 and all(x['height']>=43.5 and x['left']>=m['dialog']['left']-1 and x['right']<=m['dialog']['right']+1 for x in m['controls']),m);return m
+    try:
+     page.goto('http://127.0.0.1:'+str(srv.server_address[1]));load(original)
+     ob=save('JSON プロジェクト保存','original-before.json');ck('original-no-architecture',not canonical_json(ob)['walls'] and not canonical_json(ob)['openings'])
+     d=open_dialog();snap('00-original-collapsed')
+     if args.mode=='candidate':
+      panel=d.locator('[data-role=tenant-opening-comparison]');ck('original-default-closed',panel.get_attribute('open') is None);panel.locator(':scope > summary').click()
+      ck('original-no-architecture-message',panel.get_by_text('同階の照合可能な登録済み扉・通路開口がありません。',exact=True).is_visible());ck('original-no-opening-option',panel.get_by_label('建築開口（同階）',exact=True).locator('option').count()==1);snap('01-original-empty')
+     close_dialog(d,True);oa=save('JSON プロジェクト保存','original-after.json');ck('original-readonly',canonical_json(ob)==canonical_json(oa))
+     load(synthetic);before=save('JSON プロジェクト保存','before.json');d0=canonical_json(before)
+     ck('import-exact-architecture',len(d0['walls'])==3 and len(d0['openings'])==6 and len(d0['levels'])==2 and next(x for x in d0['openings'] if x['id']=='qa-raw-clamp')['offset']==0)
+     undo_before=btn('元に戻す').is_enabled() if btn('元に戻す').count()==1 else None
+     if w in args.output_widths:normal_outputs('before');concept_outputs('before')
+     d=open_dialog();d.evaluate('e=>e.scrollTop=0');m=bounds(d,'initial');snap('02-initial-elevation')
+     if args.mode=='baseline':ck('baseline-no-comparison',d.locator('[data-role=tenant-opening-comparison]').count()==0)
+     else:
+      bm=base['runs'][key]['metrics']['initial-bounds'];ck('elevation-size-exact',m['elevation']['width']==bm['elevation']['width'] and m['elevation']['height']==bm['elevation']['height'])
+      panel=d.locator('[data-role=tenant-opening-comparison]');summary=panel.locator(':scope > summary');ck('closed-default',panel.get_attribute('open') is None);ck('closed-height-bounded',m['comparison']['height']<=58,m['comparison']);ck('closed-no-input-visible',not panel.get_by_label('概念出入口',exact=True).is_visible())
+      summary.focus();page.keyboard.press('Enter');ck('enter-opens',panel.get_attribute('open') is not None)
+      ent=panel.get_by_label('概念出入口',exact=True);op=panel.get_by_label('建築開口（同階）',exact=True);datum=panel.get_by_label('比較基準',exact=True);owner=panel.get_by_label('建築開口の所有者（参考）',exact=True);evidence=panel.get_by_label('建築開口の出典（任意・参考入力）',exact=True)
+      readout=panel.locator('[data-role=tenant-opening-comparison-result]')
+      ck('defaults-explicit',ent.input_value()==op.input_value()=='' and datum.input_value()==owner.input_value()=='unknown' and evidence.input_value()=='')
+      ck('choices-exact-identity',op.locator('option').evaluate_all('a=>a.map(x=>x.value)')==['','qa-match','qa-shift','qa-raw-clamp','qa-other-plane'])
+      ent.select_option(entrance);op.select_option('qa-match');ck('unknown-first',readout.get_attribute('data-geometry')=='datum-unconfirmed');ck('unknown-review',readout.get_attribute('data-review')=='true')
+      datum.select_option('wall-centerline-reference');owner.select_option('landlord');evidence.fill('QA図面参考')
+      ck('match-reference',readout.get_attribute('data-geometry')=='same-authored-envelope-reference');ck('source-unknown-remains',readout.get_by_text(re.compile('出典未確認あり')).is_visible())
+      ck('no-approval',panel.get_by_text('実有効幅・開閉・施工・法令・避難・消防・貸主承認は未評価。',exact=True).is_visible())
+      ck('no-save',panel.get_by_role('button').count()==0)
+      readout.scroll_into_view_if_needed();snap('03-match-reference')
+      op.select_option('qa-shift');ck('target-change-clears-evidence',datum.input_value()==owner.input_value()=='unknown' and evidence.input_value()=='')
+      datum.select_option('wall-centerline-reference');ck('shift-reference',readout.get_attribute('data-geometry')=='different-envelope-reference' and 'station 始 +0.1 / 終 +0.1' in readout.inner_text());readout.scroll_into_view_if_needed();snap('04-shift-01mm')
+      op.select_option('qa-other-plane');datum.select_option('wall-centerline-reference');ck('plane-reference',readout.get_attribute('data-geometry')=='different-plane-reference');readout.scroll_into_view_if_needed();snap('05-plane')
+      op.select_option('qa-raw-clamp');ck('raw-clamp-hold',readout.get_attribute('data-state')=='hold' and '補正値で照合しません' in readout.inner_text());readout.scroll_into_view_if_needed();snap('06-raw-hold')
+      bounds(d,'expanded')
+      # Exact focus cycle: each control must be visible above sticky header, not just inside DOM.
+      summary.focus();checks=[]
+      for keypress in ['Tab']*5+['Shift+Tab']*5:
+       page.keyboard.press(keypress)
+       f=page.evaluate("""()=>{const e=document.activeElement,d=e.closest('dialog.tenant-frontage-dialog'),h=d?.querySelector('header'),r=e.getBoundingClientRect(),b=d?.getBoundingClientRect(),hr=h?.getBoundingClientRect();return {tag:e.tagName,scope:!!d,center:(r.top+r.bottom)/2,top:hr?.bottom,bottom:b?.bottom,label:e.closest('label')?.textContent||e.textContent?.trim().slice(0,80)}}""")
+       checks.append(f)
+      ck('focus-visible-scope',all(f['scope'] and f['top']-1<=f['center']<=f['bottom']+1 for f in checks),checks)
+      summary.focus();page.keyboard.press('Space');ck('space-closes',panel.get_attribute('open') is None);summary.focus();page.keyboard.press('Enter');ck('enter-reopens',panel.get_attribute('open') is not None)
+     close_dialog(d,True)
+     if args.mode=='candidate':
+      d=open_dialog();p=d.locator('[data-role=tenant-opening-comparison]');ck('reopen-reset-closed',p.get_attribute('open') is None);p.locator(':scope > summary').click()
+      ck('reopen-reset-input',p.get_by_label('概念出入口',exact=True).input_value()==p.get_by_label('建築開口（同階）',exact=True).input_value()=='' and p.get_by_label('比較基準',exact=True).input_value()=='unknown');close_dialog(d)
+     after=save('JSON プロジェクト保存','after.json');ck('readonly-plan-exact',canonical_json(after)==d0)
+     undo_after=btn('元に戻す').is_enabled() if btn('元に戻す').count()==1 else None;ck('undo-availability-unchanged',undo_before==undo_after,[undo_before,undo_after])
+     if w in args.output_widths:
+      normal_outputs('after');concept_outputs('after')
+      for name in ['normal.svg','normal.dxf','normal.csv','concept.svg','concept.dxf','concept.pdf']:
+       ck('before-after-byte:'+name,r['exports']['before-'+name]==r['exports']['after-'+name])
+     if base:
+      for name,v in r['exports'].items():ck('baseline-byte:'+name,v==base['runs'][key]['exports'][name])
+     ck('no-page-errors',not r['errors'])
+    except Exception as e:
+     r['errors'].append(str(e));r['traceback']=traceback.format_exc();snap('HOLD')
+    finally:
+     c.close();(out/'receipt.json').write_text(json.dumps(receipt,ensure_ascii=False,indent=2))
+ finally:b.close();srv.shutdown();srv.server_close()
+receipt['pass']=len(receipt['runs'])==len(args.cases)*len(args.widths) and all(not x['errors'] and all(x['checks'].values()) for x in receipt['runs'].values())
+(out/'receipt.json').write_text(json.dumps(receipt,ensure_ascii=False,indent=2))
+print(json.dumps({'pass':receipt['pass'],'checks':sum(len(x['checks']) for x in receipt['runs'].values()),'errors':{k:x['errors'] for k,x in receipt['runs'].items() if x['errors']}},ensure_ascii=False));raise SystemExit(0 if receipt['pass'] else 1)
