@@ -1,0 +1,96 @@
+BL042 C3a macro visual attempt, fixed 720x720 180mm 24sample t2. GPU slot target <=60s, individual timeout29s. A1 import check reached render; timeout before image, C3a not run pursuant failure-stop gate. No visual or runtime conclusions; HOLD. No source changes/ref updates. Next either 80s budget same pair or separately approved identical lower sample pair.
+{
+  "scope": "Blender imported node inspection only; not Three.js/native app proof",
+  "variant": "A1",
+  "parent_sha256": "4febfd48ddf8061d74c3b5ec81b152dfcdee1185ed086b3efb4dcae2387d1b04",
+  "cloth_sha256": "6fa566f9b3c2453655edcbc53f06c59545d032afddaec4de50bbdfa1338af9a3",
+  "child_object": "BL042_single_sheet_closed-reference_near",
+  "vertex_count": 1677,
+  "uv_layers": [],
+  "material": "Illustrative black polyester fabric",
+  "base_color": [
+    0.012000000104308128,
+    0.012000000104308128,
+    0.014000000432133675,
+    1.0
+  ],
+  "roughness": 0.6800000071525574,
+  "metallic": 0.0,
+  "normal_path": [],
+  "normal_map_nodes": [],
+  "camera": {
+    "loc": [
+      0.35,
+      -1.65,
+      1.1
+    ],
+    "target": [
+      0,
+      -0.398,
+      1.02
+    ],
+    "ortho_scale_m": 0.18
+  },
+  "samples": 24,
+  "threads": 2,
+  "resolution": 720,
+  "denoise": false
+}
+---- LOG ----
+22:04:20 | INFO: Data are loaded, start creating Blender stuff
+22:04:20 | INFO: Blender create Mesh node Cube.008
+22:04:20 | INFO: Blender create Mesh node Cube.007
+22:04:20 | INFO: Blender create Mesh node Cylinder
+22:04:20 | INFO: Blender create Mesh node Cube
+22:04:20 | INFO: glTF import finished in 0.03s
+22:04:20 | INFO: Data are loaded, start creating Blender stuff
+22:04:20 | INFO: Blender create Mesh node cloth_closed-reference_near
+22:04:20 | INFO: glTF import finished in 0.01s
+Blender 4.3.2
+Fra:1 Mem:11.92M (Peak 11.92M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | BL042_single_sheet_closed-reference_near
+Fra:1 Mem:13.93M (Peak 13.93M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Plane
+Fra:1 Mem:13.93M (Peak 13.93M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Material batch Mirror metallic display proxy
+Fra:1 Mem:14.14M (Peak 14.14M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Material batch Neutral charcoal carpet stage
+Fra:1 Mem:14.15M (Peak 14.15M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Material batch Satin silver and dark fixture hardware
+Fra:1 Mem:14.56M (Peak 14.56M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Material batch Warm white coated wood panels and diffuser
+Fra:1 Mem:14.55M (Peak 14.56M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
+Fra:1 Mem:14.52M (Peak 14.56M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Images | Loading Original charcoal textile micro-pattern 256x256
+Fra:1 Mem:14.25M (Peak 14.56M) | Time:00:00.03 | Mem:0.25M, Peak:0.25M | Scene, ViewLayer | Waiting for render to start
+Fra:1 Mem:14.25M (Peak 14.56M) | Time:00:00.03 | Mem:0.25M, Peak:0.25M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:14.25M (Peak 14.56M) | Time:00:00.03 | Mem:0.25M, Peak:0.25M | Scene, ViewLayer | Updating Scene
+Fra:1 Mem:14.25M (Peak 14.56M) | Time:00:00.03 | Mem:0.25M, Peak:0.25M | Scene, ViewLayer | Updating Shaders
+Fra:1 Mem:14.34M (Peak 14.56M) | Time:00:00.03 | Mem:0.25M, Peak:0.25M | Scene, ViewLayer | Updating Procedurals
+Fra:1 Mem:14.34M (Peak 14.56M) | Time:00:00.03 | Mem:0.25M, Peak:0.25M | Scene, ViewLayer | Updating Background
+Fra:1 Mem:14.34M (Peak 14.56M) | Time:00:00.03 | Mem:0.25M, Peak:0.25M | Scene, ViewLayer | Updating Camera
+Fra:1 Mem:14.34M (Peak 14.56M) | Time:00:00.03 | Mem:0.25M, Peak:0.25M | Scene, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:14.34M (Peak 14.56M) | Time:00:00.03 | Mem:0.25M, Peak:0.25M | Scene, ViewLayer | Updating Objects
+Fra:1 Mem:14.34M (Peak 14.56M) | Time:00:00.03 | Mem:0.25M, Peak:0.25M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:14.34M (Peak 14.56M) | Time:00:00.03 | Mem:0.26M, Peak:0.26M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:14.34M (Peak 14.56M) | Time:00:00.03 | Mem:0.26M, Peak:0.26M | Scene, ViewLayer | Updating Particle Systems
+Fra:1 Mem:14.34M (Peak 14.56M) | Time:00:00.03 | Mem:0.26M, Peak:0.26M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:1 Mem:14.34M (Peak 14.56M) | Time:00:00.03 | Mem:0.26M, Peak:0.26M | Scene, ViewLayer | Updating Meshes
+Fra:1 Mem:14.42M (Peak 14.56M) | Time:00:00.03 | Mem:0.26M, Peak:0.26M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:14.49M (Peak 14.56M) | Time:00:00.03 | Mem:0.26M, Peak:0.26M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:14.49M (Peak 14.56M) | Time:00:00.03 | Mem:0.33M, Peak:0.33M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:14.49M (Peak 14.56M) | Time:00:00.03 | Mem:0.33M, Peak:0.33M | Scene, ViewLayer | Updating Scene BVH | Building BVH
+Fra:1 Mem:14.49M (Peak 14.56M) | Time:00:00.03 | Mem:0.49M, Peak:0.49M | Scene, ViewLayer | Updating Scene BVH | Building BVH 0%
+Fra:1 Mem:14.49M (Peak 14.56M) | Time:00:00.03 | Mem:0.70M, Peak:0.87M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:14.49M (Peak 14.56M) | Time:00:00.03 | Mem:0.70M, Peak:0.87M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:14.79M (Peak 14.79M) | Time:00:00.04 | Mem:0.70M, Peak:0.87M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:14.79M (Peak 14.79M) | Time:00:00.04 | Mem:0.99M, Peak:0.99M | Scene, ViewLayer | Updating Objects Flags
+Fra:1 Mem:14.79M (Peak 14.79M) | Time:00:00.04 | Mem:0.99M, Peak:0.99M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:14.79M (Peak 14.79M) | Time:00:00.04 | Mem:0.99M, Peak:0.99M | Scene, ViewLayer | Updating Images
+Fra:1 Mem:14.79M (Peak 14.79M) | Time:00:00.04 | Mem:0.99M, Peak:0.99M | Scene, ViewLayer | Updating Camera Volume
+Fra:1 Mem:14.79M (Peak 14.79M) | Time:00:00.04 | Mem:0.99M, Peak:0.99M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:14.79M (Peak 14.79M) | Time:00:00.04 | Mem:1.07M, Peak:1.07M | Scene, ViewLayer | Updating Lights
+Fra:1 Mem:14.79M (Peak 14.79M) | Time:00:00.04 | Mem:1.07M, Peak:1.07M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:14.79M (Peak 14.79M) | Time:00:00.04 | Mem:1.07M, Peak:1.07M | Scene, ViewLayer | Updating Integrator
+Fra:1 Mem:14.79M (Peak 14.79M) | Time:00:00.04 | Mem:1.07M, Peak:1.07M | Scene, ViewLayer | Updating Film
+Fra:1 Mem:14.79M (Peak 14.79M) | Time:00:00.04 | Mem:0.99M, Peak:1.07M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:14.79M (Peak 14.79M) | Time:00:00.04 | Mem:1.08M, Peak:1.08M | Scene, ViewLayer | Updating Baking
+Fra:1 Mem:14.79M (Peak 14.79M) | Time:00:00.04 | Mem:1.08M, Peak:1.08M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:14.79M (Peak 14.79M) | Time:00:00.04 | Mem:1.08M, Peak:1.08M | Scene, ViewLayer | Sample 0/24
+Fra:1 Mem:32.60M (Peak 32.60M) | Time:00:01.35 | Remaining:00:30.20 | Mem:18.89M, Peak:18.89M | Scene, ViewLayer | Sample 1/24
+Fra:1 Mem:32.60M (Peak 32.60M) | Time:00:22.08 | Remaining:00:09.07 | Mem:18.89M, Peak:18.89M | Scene, ViewLayer | Sample 17/24
+1e032ef91aac4a1b1cab436467cabb2b1af123561c2666830a1928f58c063e32  /tmp/bl042-C3a-macro-actual/A1-macro-inspection.json
+6026d3e11ded3f84c0ef64679e5141b9db45713de95c975ed3592951553a3c0e  /tmp/bl042-C3a-macro-actual/A1.log
