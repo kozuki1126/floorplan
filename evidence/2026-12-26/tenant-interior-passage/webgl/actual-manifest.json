@@ -1,0 +1,86 @@
+{
+  "scope": "standalone software WebGL synthetic open-front depth proof. Not app, GPU hardware, physical LOS, actual material, structural/installation/door approval.",
+  "baseMobileStageBlob": "751fafc8f6a07dd8994a119ecf69b4433df2dc87",
+  "cpuProofBlob": "069e846d8cd12f06af7ae0e3286270ff82b34c1b",
+  "sourceSha256": {
+    "m5-proof.ts": "f7296c262b5a869b87439e7129aba348ab4537ea7caef9be145b9e7fa9b9a308",
+    "m5-proof.html": "65af225e6a86a1a5ce3c96f446e3ae6a0df0be09cc472e885389efd46c394c33",
+    "tsconfig.m5-proof.json": "8523003a5766bae5d767f42e19cca4f6c1c4c0f253af6078bea6f393e349888d",
+    "run_m5_isolated.py": "99d8cc31cc76295e48cde6de20bf31ac063d29e4dd60dc245439ee340ceae983",
+    "m5-proof-input.json": "659f1f3a018ff0e6e9c01dbb0e90c5e46b3e49433c992a3927f6739f46f886d4",
+    "src/lib/tenantConceptInteriorPassage.ts": "9462278564e4a5c18cdb9c98bfe6adc431befed9a9bf2e16f77bd6d5097dfd22",
+    "src/lib/tenantConceptInteriorPassage.test.ts": "ba93484390269a7e31cc8cd7ac148b4d99504a75dd5938ba2c39c706a13e0fa0",
+    "src/lib/tenantConceptThreeScene.ts": "fde6e335d5e79ddc7a8484406a06c54193d201cecb3c11a40265b65724c3210b",
+    "src/lib/tenantConceptCorridorCameraV1.ts": "6f68484705d26105407a02bd3277d0137a542b40962fd0b094b6cbf276fd7c8d",
+    "src/lib/tenantConceptCorridorViewpointV2.ts": "99b0658623c5e329d2a4ab6f32d1ae387ffe03f405ae46d8cdfa07d3c26b1733",
+    "src/lib/tenantConceptCorridorVisibilityProofV2Isolated.ts": "dc1708e28a57bf34412970ec60f79d75e255c1d22c81065d79100f80465cc951"
+  },
+  "proofFiles": {
+    "harness-tsc.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "stage-receipt.json": {
+      "sha256": "96f3d36836fbc322c2880c47a5ff67f88a9197017eba9d95d5d5a1500013564d",
+      "bytes": 2894
+    },
+    "actual-source-sha256.txt": {
+      "sha256": "4efb2beea584e179cb288a842b0d6fc5d1e614daf088ae04c90f4b40d742724e",
+      "bytes": 847
+    },
+    "actual.log": {
+      "sha256": "206850b6281a8b2338f26c468cb67f7bc62c6d9084bdd67110e33cbae5a39b2c",
+      "bytes": 98
+    },
+    "vite.log": {
+      "sha256": "1845bf4a76f33bfd1eb86a8b261fd0e80acec13eba166bd6f43fad9e8ee181e2",
+      "bytes": 402
+    },
+    "actual-triad/isolated-actual-receipt.json": {
+      "sha256": "c0e6b231c6db183b0c75186303b8c11994d03b6a7f14195a562e1afad5fcab29",
+      "bytes": 58258
+    },
+    "actual-triad/m5-openfront-depth/actual-after-rollback.png": {
+      "sha256": "c39019fd3ed41dcfa0621f6adbb73101d8d24b88c8237c70e2a392043387d0c9",
+      "bytes": 15712
+    },
+    "actual-triad/m5-openfront-depth/A1-canvas.png": {
+      "sha256": "9c116284c90b8afe0d35e7df183669dd44b18fcd2ea25bbed6fc6e1c71037c66",
+      "bytes": 13042
+    },
+    "actual-triad/m5-openfront-depth/B-canvas.png": {
+      "sha256": "9d05f5316603e6b6d5d0c7379de685dc99c774e98f23d6148939c0c32f0f85ab",
+      "bytes": 13114
+    },
+    "actual-triad/m5-openfront-depth/receipt.json": {
+      "sha256": "a4142aa46e758418d89781cb171e0af97e2a8faa77a31257ddb75d072aa24944",
+      "bytes": 49243
+    },
+    "actual-triad/m5-openfront-depth/actual-before-rollback.png": {
+      "sha256": "001a391dad5b6baf994e8f614b612663d3191c939d02b21027931dd857f61547",
+      "bytes": 18007
+    },
+    "actual-triad/m5-openfront-depth/A0-canvas.png": {
+      "sha256": "9c116284c90b8afe0d35e7df183669dd44b18fcd2ea25bbed6fc6e1c71037c66",
+      "bytes": 13042
+    }
+  },
+  "actual": {
+    "tscExit": 0,
+    "A0DrawTri": [
+      4,
+      10
+    ],
+    "BDrawTri": [
+      7,
+      46
+    ],
+    "A1DrawTri": [
+      4,
+      10
+    ],
+    "all7RasterChecksPass": true,
+    "A0A1PngExact": true
+  },
+  "visualReview": "B shows actual authored inside wall and narrower negative aperture through front negative opening; bottom floats visually because tenant FL0 interior floor is not in scene. Flat source color only, no realistic materials/lighting, thickness side-face visibility not certified, mobile not tested. Recommend separate source-backed interior floor plane next, not camera tricks."
+}
