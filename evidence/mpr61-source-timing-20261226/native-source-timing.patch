@@ -1,0 +1,103 @@
+--- a/src/components/ThreePreview.tsx
++++ b/src/components/ThreePreview.tsx
+@@ -5659,6 +5659,7 @@
+       delete canvas.dataset.fastBuiltinBatchState;
+       delete canvas.dataset.fastBuiltinBatchFailureReason;
+       delete canvas.dataset.exactAtomicRosterPilotTiming;
++      delete canvas.dataset.nativeSourceTimingDiagnostic;
+     }
+     const skippedByBudget = requestedImports.length - importRequests.length;
+     setImportBudgetFeedback(skippedByBudget > 0 ? {
+@@ -5680,10 +5681,21 @@
+       renderer.domElement.dataset.fastBuiltinBytes = String(loadedImportedRoots.reduce((n, item) => n + Number(item.userData.fastBuiltinBytes), 0));
+       renderer.domElement.dataset.fastBuiltinDarkFillMaterials = String(loadedImportedRoots.reduce((n,item)=>n+Number(item.userData.fastBuiltinDarkFillMaterials??0),0));
+     };
++    // Disposable read-only timing probe. Build flag AND exact query; no
++    // diagnostics on ordinary/default-off builds. No names/positions/source keys.
++    type SourceTimingRow={ordinal:number;cacheEntryHit:boolean;sourceWaitMs:number;rootPrepareMs:number;compileMs:number};
++    const sourceTimingRows:SourceTimingRow[]=[];
++    let sourceTimingEnabled=false, sourceTimingInvalid=false;
++    let sourceTimingStartedAt=0,sourceTimingCommitStart=0,sourceTimingCommitEnd=0;
++    const sourceTimingNow=()=>{try{return performance.now();}catch{sourceTimingInvalid=true;return 0;}};
+     let markExactAtomicPilotEnd:(()=>void)|undefined;
+     const loadImport = async ({ fixture, type, asset }: FixtureImportRequest, stageOnly=false):Promise<THREE.Group|undefined> => {
+       if (!asset) throw new Error(`GLB asset is unavailable for fixture type: ${type.id}`);
++      const measured=sourceTimingEnabled&&stageOnly;
++      const sourceStart=measured?sourceTimingNow():0;
++      const cacheEntryHit=measured&&gltfCacheRef.current.get(asset.id)?.signature===gltfAssetSignature(asset);
+       const source = await getCachedGltfScene(gltfCacheRef.current, asset);
++      const sourceEnd=measured?sourceTimingNow():0;
+       if (cancelled) return;
+       if (fastBuiltinReady) {
+         const verified = verifiedNativeScenes.get(source);
+@@ -5715,11 +5727,19 @@
+           prepareFastBuiltinPreview(importedRoot);
+           // Compile the isolated lightweight lit preview against the already committed scene before changing
+           // any visible proxy. The high-quality pipeline and its milestones are not modified.
++          const compileStart=measured?sourceTimingNow():0;
+           await guardedShaderCompile(renderer, importedRoot, camera, scene, () => !cancelled
+             && rendererRef.current === renderer && sceneRef.current === scene && modelRootRef.current === root
+             && !pendingQualityFrameRef.current && qualityStateKeyRef.current === qualityStateKey);
+           if (cancelled || modelRootRef.current !== root || pendingQualityFrameRef.current || qualityStateKeyRef.current !== qualityStateKey) {
+             disposeObject(importedRoot); return;
++          }
++          if(measured){
++            const compileEnd=sourceTimingNow();
++            try{
++              if(sourceTimingRows.length>=12)sourceTimingInvalid=true;
++              else sourceTimingRows.push({ordinal:sourceTimingRows.length,cacheEntryHit,sourceWaitMs:sourceEnd-sourceStart,rootPrepareMs:compileStart-sourceEnd,compileMs:compileEnd-compileStart});
++            }catch{sourceTimingInvalid=true;}
+           }
+           if(stageOnly)return importedRoot;
+           if(tenantConceptRunRef.current)tenantConceptStopRef.current('通常ネイティブ描画再開');
+@@ -5976,7 +5996,20 @@
+       const touched=new Set<string>();let drawStarted=false;
+       canvas.dataset.fastBuiltinBatchState='staging';
+       if(pilotMode==='atomic')startPilotTiming();
++      // Measure only the incumbent full-12 path on canonical MPR61, after
++      // core commit. The opt-in complete-roster pilot remains independent.
++      if(import.meta.env.VITE_MPR61_NATIVE_SOURCE_TIMING_DIAGNOSTIC==='1'){
++        try{
++          const q=new URLSearchParams(window.location.search).getAll('nativeSourceTiming');
++          sourceTimingEnabled=q.length===1&&q[0]==='1'&&batchEligible&&pilotMode==='off'
++            &&projectRef.current.id==='business-sample-mini-super-mpr3-receiving-trial'
++            &&fixturesRef.current.length===61&&importRequests.length===12&&fastPlan?.budgetSkippedFixtureIds.length===49
++            &&valid();
++        }catch{sourceTimingEnabled=false;}
++      }
++      if(sourceTimingEnabled)sourceTimingStartedAt=sourceTimingNow();
+       const results=await stageAtomicNativePreview(importRequests,request=>loadImport(request,true),valid,staged=>{
++        if(sourceTimingEnabled)sourceTimingCommitStart=sourceTimingNow();
+         const costs=staged.map(item=>({id:String(item.userData.selectableId),draws:Number(item.userData.fastBuiltinDraws),triangles:Number(item.userData.fastBuiltinRenderTriangles),bytes:Number(item.userData.fastBuiltinBytes)}));
+         if(!validateNativeBatchPlan(costs,importRequests.map(({fixture})=>fixture.id),FAST_BUILTIN_PREVIEW_BUDGET))throw Error('Native batch identity or budget');
+         const expectedDraws=costs.reduce((n,item)=>n+item.draws,0);
+@@ -6028,6 +6061,7 @@
+         canvas.dataset.fastBuiltinProofRenderMs=(renderMs+postMs).toFixed(1);
+         canvas.dataset.fastBuiltinBatchState='committed';publishFastNativeRoots(batchRenderer);
+         markExactAtomicPilotEnd?.();
++        if(sourceTimingEnabled)sourceTimingCommitEnd=sourceTimingNow();
+       },staged=>{
+         if(tenantConceptRunRef.current)tenantConceptStopRef.current('通常ネイティブ復帰処理');
+         for(const item of staged){
+@@ -6046,6 +6080,21 @@
+         }
+       });
+       if(!cancelled&&modelRootRef.current===root){const failed=results.find(r=>r.status==='rejected');if(failed?.status==='rejected')canvas.dataset.fastBuiltinBatchFailureReason=String(failed.reason);}
++      if(sourceTimingEnabled){
++        const end=sourceTimingNow();
++        try{
++          const complete=!sourceTimingInvalid&&valid()&&results.length===12&&results.every(x=>x.status==='fulfilled')
++            &&sourceTimingRows.length===12&&sourceTimingCommitStart>=sourceTimingStartedAt
++            &&sourceTimingCommitEnd>=sourceTimingCommitStart&&end>=sourceTimingCommitEnd
++            &&sourceTimingRows.every(x=>[x.sourceWaitMs,x.rootPrepareMs,x.compileMs].every(v=>Number.isFinite(v)&&v>=0));
++          // Current canvas only; failed/stale measurements are never success.
++          if(!cancelled&&modelRootRef.current===root&&rendererRef.current===batchRenderer)
++            canvas.dataset.nativeSourceTimingDiagnostic=JSON.stringify(complete?{
++              version:1,scope:'mpr61-existing-full-12-native-transaction',state:'complete',rows:sourceTimingRows,
++              prepareWallMs:sourceTimingCommitStart-sourceTimingStartedAt,commitWallMs:sourceTimingCommitEnd-sourceTimingCommitStart,totalWallMs:end-sourceTimingStartedAt,
++            }:{version:1,scope:'mpr61-existing-full-12-native-transaction',state:'incomplete'});
++        }catch{/* observation cannot reject the native transaction */}
++      }
+       return results;
+     };
+     const runMeasuredDirect=()=>{

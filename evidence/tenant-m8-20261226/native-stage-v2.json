@@ -1,0 +1,54 @@
+{
+  "scope": "independent static M8 native CPU scene candidate; 5 new source paths, no execution or app changes",
+  "adopted": "2532e9477d20640aa2ae333f8f652be7071c0b77",
+  "root": "/workspace/scratch/ccdb7c42ce26/m7-adopted-sidebar-identity-current",
+  "base": "/workspace/scratch/ccdb7c42ce26/m7-sidebar-m8-preflight-current",
+  "candidate": "/workspace/scratch/ccdb7c42ce26/m7-sidebar-m8-native-scene-current",
+  "old": 852,
+  "previous": 855,
+  "current": 857,
+  "unchanged": 852,
+  "new": {
+    "src/lib/tenantDepthFixtureAdmission.test.ts": {
+      "sha256": "91a0cd118cf4ac40ea303f7e1f1a76fe729857ff954681f043f21832e7700087",
+      "git": "b888a38522f4efafbc31961c1b3b9e79290f6ac7",
+      "bytes": 8985
+    },
+    "src/lib/tenantDepthFixtureAdmission.ts": {
+      "sha256": "1c35e1ace489ad2f89dcb4e051d5bed2d47f74acc08fb59aecd4f54a156289c5",
+      "git": "75accbc0234bfad41406069f737d7f21a4cd2dd2",
+      "bytes": 7042
+    },
+    "src/lib/tenantDepthFixturePreflight.ts": {
+      "sha256": "a7260130b6b72551cb5159df50a8834b2a230fbed104b470bebeeefcc1323c0e",
+      "git": "86fc94ac9113e59f6854a8f4f22303c73b0301d2",
+      "bytes": 3424
+    },
+    "src/lib/tenantDepthFixtureScene.test.ts": {
+      "sha256": "6155dd714b882556b6069291385b5435df64b6f86fa89077b65a12f471bece44",
+      "git": "008d9571cecd95c4424ae0d8f085ff9af4fd2505",
+      "bytes": 8827
+    },
+    "src/lib/tenantDepthFixtureScene.ts": {
+      "sha256": "389d67e262e849be9bcfaee1a76726a0438e555c1f32ee81811de4fcb3a2c368",
+      "git": "f1871fafb2c381b22a0568e1728564d5b0febeac",
+      "bytes": 12158
+    }
+  },
+  "priorReceiptGit": "183b8b316a558d6748ab0cca9134fd4e8bbdbc04",
+  "applicationWiringPlanGit": "38702ab3f527fa2fac2ce6795e0d3d61ecbeb877",
+  "oracleOnlyRevision": {
+    "removed": "unused tenantFixtureFootprint import only",
+    "pre": {
+      "sha256": "be03e68c7d20a01c7864da539dc95c7d2ce23cf3152f6bc28735e3e780686cfc",
+      "git": "0e6ce5eb65e452d42574e0718d972e251bcf13ba",
+      "bytes": 9008
+    },
+    "post": {
+      "sha256": "91a0cd118cf4ac40ea303f7e1f1a76fe729857ff954681f043f21832e7700087",
+      "git": "b888a38522f4efafbc31961c1b3b9e79290f6ac7",
+      "bytes": 8985
+    },
+    "priorTsc": "TS6133 preserved by root"
+  }
+}
