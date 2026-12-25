@@ -1,13 +1,15 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { ExportPanel, yieldToExportPaint,resolveEquipmentExportSelection,partitionPlanExportItems } from './ExportPanel';
+import { ExportPanel, yieldToExportPaint,resolveEquipmentExportSelection,partitionPlanExportItems,fixtureSpecificationCsvForLevel } from './ExportPanel';
 import { makeDocument } from '../lib/storage';
 import { createDefaultProject } from '../data/templates';
 import type { Fixture } from '../types';
+import {createFixtureFromPreset,findAssetPreset} from '../data/fixtureAssets';
+import {fixtureSpecificationAuditCsvBlob} from '../lib/fixtureSpecificationAudit';
 
 describe('Plan export prototype presentation', () => {
-  const standardLabels = ['JSON','SVG図面','PNG画像','3DビューPNG','DXF','A3設計図PDF','PDFレポート','面積表CSV','什器表CSV','全館什器台帳PDF','GLB 3Dモデル','ZIP一括'];
+  const standardLabels = ['JSON','SVG図面','PNG画像','3DビューPNG','DXF','A3設計図PDF','PDFレポート','面積表CSV','什器表CSV','仕様根拠CSV','全館什器台帳PDF','GLB 3Dモデル','ZIP一括'];
   const trialLabels = ['灰色図面SVG（試作）','灰色A3 PDF（試作）','A3寸法線ベクターPDF（試作）','壁展開図ZIP（試作）','壁展開図A3 PDF（試作）','壁展開図 Hybrid PDF（試作）'];
   it('partitions only six exact reviewed trials, preserving item identity and original subgroup order',()=>{
     const rows=[...standardLabels.slice(0,2),trialLabels[0],...standardLabels.slice(2,6),...trialLabels.slice(1,3),...standardLabels.slice(6,9),...trialLabels.slice(3),...standardLabels.slice(9),'将来出力（試作）'].map(label=>({label,handler:vi.fn()}));
@@ -30,6 +32,10 @@ describe('Plan export prototype presentation', () => {
     for(const label of trialLabels){expect(standard).not.toContain(label);expect(prototype).toContain(label);}
     expect(standard).toContain('R12・1単位=1m／取込時にm指定・自動倍率非保証');
     expect(standard).toContain('標準尺度・100%印刷用（規格適合未認証）');
+    expect(standard.match(/仕様根拠CSV/g)).toHaveLength(1);
+    expect(standard.indexOf('什器表CSV')).toBeLessThan(standard.indexOf('仕様根拠CSV'));
+    expect(standard.indexOf('仕様根拠CSV')).toBeLessThan(standard.indexOf('全館什器台帳PDF'));
+    expect(standard).toContain('現在階・登録寸法差／価格出典（参考）');
     const equipment=markup.slice(0,start);expect(equipment).toContain('単体機器DXF（試作）');expect(equipment).toContain('R12・原寸1 unit = 1 mm');
     expect(equipment).toContain('規格適合・施工図としての認証は未取得です');
     expect(markup.slice(end)).toContain('全出力は初期検討用です。施工・申請用の最終成果物ではありません。');
@@ -118,4 +124,39 @@ it('keeps non-associative equipment dimensional-object DXF an independent select
  expect(dim).toContain('PROFILE_VARIANT=R12_DIMENSION_OBJECT_PREVIEW');expect(dim).toContain('ASSOCIATIVITY=NON_ASSOCIATIVE');expect(base).not.toContain('PROFILE_VARIANT=R12_DIMENSION_OBJECT_PREVIEW');
  expect(await equipmentDrawingDxfBlob(d,f.id).text()).toBe(base);expect(JSON.stringify(d)).toBe(before);
  expect(resolveEquipmentExportSelection(d,'level_second',{levelId:'level_ground',fixtureId:f.id}).enabled).toBe(false);
+});
+
+it('standalone specification CSV is exact existing floor audit, empty floor header only, invalid floor rejected',async()=>{
+ const known={...createFixtureFromPreset(findAssetPreset('maruzen-bw096-bg950')!,1,1),id:'ground-known',phase:'new' as const};
+ const upper={...known,id:'upper-edited',levelId:'level_upper',width:known.width+.0005,adjustment:{kind:'custom-dimension' as const,reason:'比較用'}};
+ const d=makeDocument(createDefaultProject('retail'),[],[known],[]);
+ d.levels.push({...d.levels[0]!,id:'level_upper',name:'2階',elevation:3},{...d.levels[0]!,id:'level_empty',name:'3階',elevation:6});d.fixtures.push(upper);
+ const prior=JSON.stringify(d);
+ for(const id of ['level_ground','level_upper','level_empty']){
+  const csv=fixtureSpecificationCsvForLevel(d,id),existing=fixtureSpecificationAuditCsvBlob(d,{levelId:id});
+  expect(csv.type).toBe('text/csv;charset=utf-8');
+  const bytes=new Uint8Array(await csv.arrayBuffer());
+  expect([...bytes.slice(0,3)]).toEqual([239,187,191]);expect(bytes).toEqual(new Uint8Array(await existing.arrayBuffer()));
+  const text=await csv.text();
+  if(id==='level_ground'){expect(text).toContain('ground-known,level_ground');expect(text).toContain('reference-listed,53000');expect(text).not.toContain('upper-edited');}
+  if(id==='level_upper'){expect(text).toContain('upper-edited,level_upper');expect(text).toContain('900,900.5,0.5');expect(text).toContain('identity-dimensions-unconfirmed,');expect(text).not.toContain('ground-known');}
+  if(id==='level_empty')expect(text).not.toContain('\r\n');
+ }
+ for(const id of ['','missing'])expect(()=>fixtureSpecificationCsvForLevel(d,id)).toThrow('現在階を確認してください');
+ expect(JSON.stringify(d)).toBe(prior);
+ expect(()=>fixtureSpecificationCsvForLevel({...d,levels:[...d.levels,d.levels[0]!]},'level_ground')).toThrow('現在階を確認してください');
+});
+
+it('floor filtering preserves global duplicate manufacturer price exclusion',async()=>{
+ const f={...createFixtureFromPreset(findAssetPreset('maruzen-bw096-bg950')!,1,1),id:'duplicated-price-id',phase:'new' as const};
+ const d=makeDocument(createDefaultProject('retail'),[],[f],[]);
+ d.levels.push({...d.levels[0]!,id:'level_upper',name:'2階',elevation:3});
+ // Intentionally malformed in-memory records; ordinary document import rejects duplicate IDs.
+ d.fixtures.push({...f,levelId:'level_upper'});
+ const prior=JSON.stringify(d);
+ for(const id of ['level_ground','level_upper']){
+  const csv=await fixtureSpecificationCsvForLevel(d,id).text();
+  expect(csv).toContain('duplicated-price-id,'+id);expect(csv).toContain('duplicate-instance-excluded,');expect(csv).not.toContain('reference-listed,53000');
+ }
+ expect(JSON.stringify(d)).toBe(prior);
 });

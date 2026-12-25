@@ -30,6 +30,7 @@ import {
   zonesCsvBlob,
 } from '../lib/exporters';
 import { grayscalePlanPreview } from '../lib/planGrayPreview';
+import { fixtureSpecificationAuditCsvBlob } from '../lib/fixtureSpecificationAudit';
 import { prewarmPlanExportWorker } from '../lib/planSvgAsync';
 import { equipmentDrawingSvgBlob,equipmentDrawingPdfBlob } from '../lib/fixtureDrawingExport';
 import { buildEquipmentDrawingSvg } from '../lib/fixtureDrawingSvg';
@@ -92,6 +93,13 @@ export function yieldToExportPaint(): Promise<void> {
   // the awaiting microtask start synchronous SVG construction in that same
   // pre-paint update. A second rAF crosses one complete paint opportunity.
   return new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+}
+
+/** Explicit current floor only. Keep the original whole-document context for
+ * cross-floor duplicate/price exclusion; never fall back to all floors. */
+export function fixtureSpecificationCsvForLevel(doc:FloorplanDocument,levelId:string):Blob {
+  if(!levelId||doc.levels.filter(level=>level.id===levelId).length!==1)throw new Error('現在階を確認してください');
+  return fixtureSpecificationAuditCsvBlob(doc,{levelId});
 }
 
 /** A UI-only selection. A level change must not export a stale off-level fixture. */
@@ -242,6 +250,12 @@ export function ExportPanel({ readOnly = false, document: doc, activeLevelId, va
       icon: <FileSpreadsheet size={15} />,
       note: '階ID・階名付き什器一覧',
       handler: run('什器表CSV', () => downloadBlob(fixturesCsvBlob(doc, levelOptions), `${drawingStem()}_fixtures.csv`)),
+    },
+    {
+      label: '仕様根拠CSV',
+      icon: <FileSpreadsheet size={15} />,
+      note: '現在階・登録寸法差／価格出典（参考）',
+      handler: run('仕様根拠CSV', () => downloadBlob(fixtureSpecificationCsvForLevel(doc,activeLevelId), `${drawingStem()}_fixture-specification-audit.csv`)),
     },
     {label:'壁展開図ZIP（試作）',icon:<FileType2 size={15}/>,note:'現在階の登録壁・両側・A3 SVG',handler:run('壁展開図ZIP（試作）',async()=>downloadBlob(await wallElevationZipBlob(doc,levelOptions.levelId),`${drawingStem()}_wall-elevations.zip`))},
     {label:'壁展開図A3 PDF（試作）',icon:<FileText size={15}/>,note:'現在階・全壁両側・254dpiラスタ',handler:run('壁展開図A3 PDF（試作）',async()=>downloadBlob(await wallElevationPdfBlob(doc,levelOptions.levelId),`${drawingStem()}_wall-elevations-raster.pdf`))},
