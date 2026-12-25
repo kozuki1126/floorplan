@@ -1,0 +1,52 @@
+{
+  "status": "STATIC_ONLY_NOT_BUILT",
+  "base": "/workspace/scratch/ccdb7c42ce26/a3-adopted-m8-app-static-current",
+  "candidate": "/workspace/scratch/ccdb7c42ce26/m8-adopted-mpr61-floor-material-timing-current",
+  "baselineAdoptedCommit": "462d6de (parent-provided)",
+  "changed": [
+    {
+      "path": "src/lib/threeMaterials.ts",
+      "before": "6660f1d71038fb67189fd12ccdcb01620e92cf29e240d77213d8e245bafc4bfb",
+      "after": "f11437036bb27499009f4574dba94325c4161b7893457f09a8b142f2d0917024"
+    },
+    {
+      "path": "src/components/ThreePreview.tsx",
+      "before": "750b9caa6d84b7fb43c064ca45682345aae7ce11fb6ee622e93b99e6b11decac",
+      "after": "2eb23b8f1a9733522e406ea3831651cf0371d6d811408dd47a79ff9a10d5a829"
+    }
+  ],
+  "unchangedSourceAndAssetFiles": 944,
+  "hunkAddRemoveLinesExact": true,
+  "configHashes": {
+    "index.html": "b014a7e5d65a005d7a0fab88d0600ef87c3268df0a465be176a81f8596eb58fd",
+    "package.json": "d5bcd138e676fc773b489004108e1c128b1be740829b75c7d11a7dc6b2936085",
+    "tsconfig.app.json": "13be63b3bfc9c0ee08500ff4e46c105b2dcc59a89807d871b63afd5cddd42387",
+    "tsconfig.json": "770b4140bbb581e2dfd9ea9946ffc9c75a1d86ba7d2db5f77c83e37cbdf9d808",
+    "tsconfig.node.json": "7bcafaef7cb494b44fc1123b4de6bf3d99d03885d9a16c6eca31bac60bc4a586",
+    "vite.config.ts": "d2d1dd00bb77530bd35d9ed685e8b1c46a10ba1f7ebe575f79dc64124eac4e98"
+  },
+  "symlinkTargets": {
+    "assets": "/workspace/scratch/ccdb7c42ce26/atomic-adopted-metrics-estimate-current/assets",
+    "node_modules": "/tmp/floorplan-20261223/repo/node_modules",
+    "scripts": "/tmp/floorplan-20261223/repo/scripts",
+    "public": "/workspace/scratch/ccdb7c42ce26/vtb20-p3g-m4-integration-current/public",
+    "docs": "/tmp/floorplan-20261223/repo/docs",
+    "evidence": "/workspace/scratch/ccdb7c42ce26/tenant-print-scale-metrics-current/evidence"
+  },
+  "evidenceSymlinkPreserved": true,
+  "evidenceAdoption": "b796077 (parent-provided)",
+  "distCopied": false,
+  "flag": "VITE_MPR61_FLOOR_MATERIAL_TIMING_DIAGNOSTIC=1",
+  "query": "floorMaterialTiming=1",
+  "manifestSha": "bcef20ef18c0bc385049d137e475de727c5dc70aad1c73312556c1e6563b144d",
+  "baseSourceUntouched": true,
+  "tests": "not run",
+  "proofHashes": {
+    "floor-material-timing.patch": "1af83880c87135f9f79fd7a2900ab63613a9c282f71bdad24e15ccee2fd6e129",
+    "run-mpr61-floor-material-timing.py": "09c4c5d5441f863a0e0a552ab2a006e3ce1755bffbc9a2f774175fea543fba23",
+    "compare-mpr61-floor-material-timing.py": "bd0bc569890386f3f62866b14efa64fc2314db70574bf9a0a819da9e781d3a94",
+    "prepare-floor-map-equality.mjs": "236281702dfd4c8f80d9f6a15988a23ea32ec502216c86c7eec808a822a5bf35",
+    "run-floor-map-equality.py": "d5e68ccbec8f0b191583ff6bdd52e4f4e976b6bd522434d526f211d16863beb0",
+    "RUNBOOK.md": "feec22ce028bfe76d637c8916711095bc764c7372a19aef76d18e6f177d7d3ee"
+  }
+}

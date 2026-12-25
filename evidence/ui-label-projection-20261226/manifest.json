@@ -1,0 +1,37 @@
+{
+  "base": "a3-adopted-m8-app-static-current",
+  "paths": [
+    {
+      "path": "src/components/Editor2D.tsx",
+      "pre": "7f6c3b1115e51931020867f2dba5496b93f66533",
+      "post": "bfe3622e7529af0b7d81775aa624e64dfdfba36a",
+      "newline": "CRLF",
+      "replacements": [
+        {
+          "old": "export type SelectedFixtureLabelAnchor2D = {mode:",
+          "new": "/** Project measured glyph bounds in the same local world-space/viewport\n * coordinate system as the fixture and blocker rectangles. SVG has no viewBox;\n * its viewport group uses only the shared translation and uniform scale. */\nexport function projectSelectedFixtureLabelRect2D(\n  local:Readonly<{x:number;y:number;width:number;height:number}>,\n  view:Readonly<Viewport>,origin:Readonly<{left:number;top:number}>,\n):ScreenRect2D|null {\n  if (![local.x,local.y,local.width,local.height,view.x,view.y,view.scale,origin.left,origin.top].every(Number.isFinite)\n    ||local.width<=0||local.height<=0||view.scale<=0)return null;\n  const left=origin.left+view.x+local.x*view.scale,top=origin.top+view.y+local.y*view.scale;\n  const right=left+local.width*view.scale,bottom=top+local.height*view.scale;\n  return [left,top,right,bottom].every(Number.isFinite)?{left,top,right,bottom}:null;\n}\n\nexport type SelectedFixtureLabelAnchor2D = {mode:"
+        },
+        {
+          "old": "    const text=original.getBoundingClientRect();\n    const fixtureScreen=",
+          "new": "    // getBoundingClientRect may still reflect the previous parent SVG CTM\n    // during a view commit. Measuring local glyph geometry and projecting it\n    // through this exact view keeps the text/fixture/blockers coherent.\n    // Unsupported or temporarily invalid local measurement keeps the prior\n    // screen-rect behavior; this is not a new hidden-label policy.\n    let projected:ScreenRect2D|null=null;\n    try { projected=projectSelectedFixtureLabelRect2D(original.getBBox(),view,svgRect); } catch { /* legacy screen measurement fallback */ }\n    const text=projected??original.getBoundingClientRect();\n    const fixtureScreen="
+        }
+      ]
+    },
+    {
+      "path": "src/components/Editor2D.test.tsx",
+      "pre": "5c3d3ee70f18d29da7db11fae20028a423a5f10e",
+      "post": "e7d16af62b679290a5e439afd12e6c87b079f7ca",
+      "newline": "LF",
+      "replacements": [
+        {
+          "old": "  resolveSelectedFixtureLabelAnchor2D,\n",
+          "new": "  resolveSelectedFixtureLabelAnchor2D,\n  projectSelectedFixtureLabelRect2D,\n"
+        },
+        {
+          "old": " it('keeps every legal preferred anchor exactly, including the public 12px boundary',()=>{",
+          "new": " it('projects the measured local glyph bounds using the exact new viewport, rather than an old screen CTM',()=>{\n  // Actual NKB focus HOLD had a safe fixture but a stale relocated label below\n  // the screen at 1440; the preferred local glyph belongs above the fixture.\n  const view={x:-1916,y:-3528.6953125,scale:400},origin={left:280,top:50};\n  const rect=projectSelectedFixtureLabelRect2D({x:5.7230075,y:9.5525,width:.2539845,height:.035},view,origin)!;\n  expect(rect.left).toBeCloseTo(653.203,5);expect(rect.right).toBeCloseTo(754.7968,4);\n  expect(rect.top).toBeCloseTo(342.3046875,6);expect(rect.bottom).toBeCloseTo(356.3046875,6);\n  expect(resolveSelectedFixtureLabelAnchor2D(rect,{left:464,top:361.3046875,right:944,bottom:601.3046875},{left:280,top:102,right:1128,bottom:838.609375})).toEqual({mode:'preferred',dx:0,dy:0});\n  const other=projectSelectedFixtureLabelRect2D({x:5.7230075,y:9.5525,width:.2539845,height:.035},{x:0,y:0,scale:50},origin)!;\n  expect(other).not.toEqual(rect);\n });\n it('rejects invalid local glyph measurements without inventing an extent',()=>{\n  const view={x:0,y:0,scale:100},origin={left:0,top:0};\n  expect(projectSelectedFixtureLabelRect2D({x:0,y:0,width:0,height:1},view,origin)).toBeNull();\n  expect(projectSelectedFixtureLabelRect2D({x:NaN,y:0,width:1,height:1},view,origin)).toBeNull();\n  expect(projectSelectedFixtureLabelRect2D({x:0,y:0,width:1,height:1},{...view,scale:0},origin)).toBeNull();\n });\n it('keeps every legal preferred anchor exactly, including the public 12px boundary',()=>{"
+        }
+      ]
+    }
+  ]
+}

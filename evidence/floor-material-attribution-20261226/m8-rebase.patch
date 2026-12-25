@@ -1,0 +1,208 @@
+--- a/src/lib/threeMaterials.ts
++++ b/src/lib/threeMaterials.ts
+@@ -163,9 +163,12 @@
+   width: number,
+   depth: number,
+   maxAnisotropy = 1,
++  timingMark?: (phase: string) => void,
+ ): THREE.MeshStandardMaterial {
++  timingMark?.("factory-start");
+   const resolvedFinish = finish ?? 'concrete';
+-  const canvases = createFloorCanvases(resolvedFinish);
++  const canvases = createFloorCanvases(resolvedFinish,timingMark);
++  timingMark?.("textures-start");
+   const map = canvasTexture(canvases.color, true, maxAnisotropy);
+   const bumpMap = canvasTexture(canvases.height, false, maxAnisotropy);
+   const normalMap = canvasTexture(canvases.normal, false, maxAnisotropy);
+@@ -192,6 +195,7 @@
+     envMapIntensity: 0.72,
+     side: THREE.DoubleSide,
+   });
++  timingMark?.("factory-end");
+   return material;
+ }
+ 
+@@ -217,9 +221,10 @@
+   return shadow;
+ }
+ 
+-function createFloorCanvases(finish: FloorFinish): TextureCanvasSet {
++function createFloorCanvases(finish: FloorFinish,timingMark?: (phase: string) => void): TextureCanvasSet {
+   const cached = floorCanvasCache.get(finish);
+-  if (cached) return cached;
++  if (cached) { timingMark?.("cache-hit"); return cached; }
++  timingMark?.("cache-miss");
+   const color = makeCanvas();
+   const height = makeCanvas();
+   const roughness = makeCanvas();
+@@ -247,17 +252,18 @@
+     bumpScale = 0.004;
+     normalScale = 0.3;
+   } else {
+-    paintConcrete(colorContext, heightContext, roughnessContext, random);
++    paintConcrete(colorContext, heightContext, roughnessContext, random,timingMark);
+     worldSize = 2.4;
+     bumpScale = 0.008;
+     normalScale = 0.2;
+   }
+   // RepeatWrapping補間で境界が露出しないよう、全source mapの対辺を周期化する。
+-  [color, height, roughness].forEach((canvas) => makeCanvasSeamless(canvas));
+-  const normal = heightToNormalCanvas(height, finish === 'oak' ? 3.4 : finish === 'dark-tile' ? 3 : 2.2);
+-  makeCanvasSeamless(normal);
++  [color, height, roughness].forEach((canvas,index) => makeCanvasSeamless(canvas,timingMark,timingMark?["color-seam","height-seam","roughness-seam"][index]:undefined));
++  const normal = heightToNormalCanvas(height, finish === 'oak' ? 3.4 : finish === 'dark-tile' ? 3 : 2.2,timingMark);
++  makeCanvasSeamless(normal,timingMark,"normal-seam");
+   const result = { color, height, normal, roughness, worldSize, bumpScale, normalScale };
+   floorCanvasCache.set(finish, result);
++  timingMark?.("canvas-cache-published");
+   return result;
+ }
+ 
+@@ -266,10 +272,13 @@
+   height: CanvasRenderingContext2D,
+   roughness: CanvasRenderingContext2D,
+   random: () => number,
++  timingMark?: (phase: string) => void,
+ ): void {
++  timingMark?.("concrete-paint-allocate-start");
+   const colorImage = color.createImageData(TEXTURE_SIZE, TEXTURE_SIZE);
+   const heightImage = height.createImageData(TEXTURE_SIZE, TEXTURE_SIZE);
+   const roughnessImage = roughness.createImageData(TEXTURE_SIZE, TEXTURE_SIZE);
++  timingMark?.("concrete-pixel-start");
+   for (let index = 0; index < colorImage.data.length; index += 4) {
+     const broad = (random() - 0.5) * 15;
+     const speckle = random() > 0.985 ? (random() - 0.5) * 52 : 0;
+@@ -279,9 +288,11 @@
+     const roughnessValue = 224 + broad * 0.9 + Math.abs(speckle) * 0.22;
+     setPixel(roughnessImage.data, index, roughnessValue, roughnessValue, roughnessValue);
+   }
++  timingMark?.("concrete-pixel-end");
+   color.putImageData(colorImage, 0, 0);
+   height.putImageData(heightImage, 0, 0);
+   roughness.putImageData(roughnessImage, 0, 0);
++  timingMark?.("concrete-put-end");
+   for (let i = 0; i < 46; i += 1) {
+     const x = random() * TEXTURE_SIZE;
+     const y = random() * TEXTURE_SIZE;
+@@ -292,6 +303,7 @@
+     color.fillStyle = gradient;
+     color.fillRect(x - radius, y - radius, radius * 2, radius * 2);
+   }
++  timingMark?.("concrete-gradient-end");
+ }
+ 
+ function paintOak(
+@@ -459,8 +471,10 @@
+   }
+ }
+ 
+-function heightToNormalCanvas(heightCanvas: HTMLCanvasElement, strength: number): HTMLCanvasElement {
++function heightToNormalCanvas(heightCanvas: HTMLCanvasElement, strength: number,timingMark?: (phase: string) => void): HTMLCanvasElement {
++  timingMark?.("normal-read-start");
+   const source = getContext(heightCanvas).getImageData(0, 0, heightCanvas.width, heightCanvas.height);
++  timingMark?.("normal-read-end");
+   const normalCanvas = makeCanvas(heightCanvas.width);
+   const normalContext = getContext(normalCanvas);
+   const normalImage = normalContext.createImageData(heightCanvas.width, heightCanvas.height);
+@@ -471,6 +485,7 @@
+     const wrappedY = (y + height) % height;
+     return source.data[(wrappedY * width + wrappedX) * 4] / 255;
+   };
++  timingMark?.("normal-pixel-start");
+   for (let y = 0; y < height; y += 1) {
+     for (let x = 0; x < width; x += 1) {
+       const slopeX = (sample(x + 1, y) - sample(x - 1, y)) * strength;
+@@ -483,7 +498,9 @@
+       normalImage.data[index + 3] = 255;
+     }
+   }
++  timingMark?.("normal-pixel-end");
+   normalContext.putImageData(normalImage, 0, 0);
++  timingMark?.("normal-put-end");
+   return normalCanvas;
+ }
+ 
+@@ -533,11 +550,15 @@
+   return context;
+ }
+ 
+-function makeCanvasSeamless(canvas: HTMLCanvasElement): void {
++function makeCanvasSeamless(canvas: HTMLCanvasElement,timingMark?: (phase: string) => void,phase?:string): void {
++  if(timingMark&&phase)timingMark(phase+"-read-start");
+   const context = getContext(canvas);
+   const image = context.getImageData(0, 0, canvas.width, canvas.height);
++  if(timingMark&&phase)timingMark(phase+"-read-end");
+   blendTileEdges(image.data, canvas.width, canvas.height, Math.max(4, Math.round(Math.min(canvas.width, canvas.height) * 0.0625)));
++  if(timingMark&&phase)timingMark(phase+"-blend-end");
+   context.putImageData(image, 0, 0);
++  if(timingMark&&phase)timingMark(phase+"-put-end");
+ }
+ 
+ /**
+--- a/src/components/ThreePreview.tsx
++++ b/src/components/ThreePreview.tsx
+@@ -3813,7 +3813,7 @@
+         'enhancementCompileRepresentativeCount',
+         'sceneBuildCpuMs', 'sceneBuildWallMs', 'sceneBuildMaximumJobMs',
+         'sceneBuildMaximumJobId', 'sceneBuildJobCount', 'sceneBuildCompletedJobCount',
+-        'sceneBuildBudgetStatus', 'sceneBuildJobProfile',
++        'sceneBuildBudgetStatus', 'sceneBuildJobProfile', 'floorMaterialTimingDiagnostic',
+         'sceneBuildInterleavedRenderCount', 'sceneBuildInterleavedRenderPhase',
+         'candidateResourceBuildMs', 'candidateExactCompileDispatchMs',
+         'candidateLightingBuildMs', 'candidateEnvironmentBuildMs', 'candidateAtmosphereBuildMs',
+@@ -4760,6 +4760,24 @@
+         : 'progressive-double-candidate-v1';
+     const candidateBuildStartedAt = performance.now();
+     const buildScheduler = createViewportPreparationTaskScheduler();
++    // Disposable observation of the exact concrete MPR61 floor job only.
++    let floorTimingEnabled=false;
++    if(import.meta.env.VITE_MPR61_FLOOR_MATERIAL_TIMING_DIAGNOSTIC==='1'){
++      try{
++        const q=new URLSearchParams(window.location.search).getAll('floorMaterialTiming');
++        floorTimingEnabled=q.length===1&&q[0]==='1'&&stage==='fast'&&sceneRenderingPolicy.intent==='viewing'
++          &&project.id==='business-sample-mini-super-mpr3-receiving-trial'&&project.floorFinish==='concrete'
++          &&project.frontage===18&&project.depth===20&&fixtures.length===61&&levels.length===1;
++      }catch{/* probe remains OFF */}
++    }
++    const floorTimingMarks:Array<{phase:string;atMs:number}>=[];
++    let floorTimingInvalid=false;
++    const floorTimingMark=(phase:string)=>{
++      try{
++        if(floorTimingMarks.length>=40){floorTimingInvalid=true;return;}
++        floorTimingMarks.push({phase,atMs:performance.now()});
++      }catch{floorTimingInvalid=true;}
++    };
+     const buildInput: StackedStoreModelBuildInput = {
+       modelRoot: candidateModelRoot,
+       helperRoot: candidateHelperRoot,
+@@ -4776,7 +4794,9 @@
+       viewSettings: sceneViewSettings,
+       renderLod: sceneRenderingPolicy.renderLod,
+       maxAnisotropy: renderer.capabilities.getMaxAnisotropy(),
+-      floorMaterialFactory: createProceduralFloorMaterial,
++      floorMaterialFactory: floorTimingEnabled
++        ? (finish,width,depth,anisotropy)=>createProceduralFloorMaterial(finish,width,depth,anisotropy,floorTimingMark)
++        : createProceduralFloorMaterial,
+       renderingPolicy: sceneRenderingPolicy,
+       verticalConnections,
+       viewportTexturePool: sceneRenderingPolicy.reasons.includes('low-memory-cap')
+@@ -4986,6 +5006,19 @@
+     renderer.domElement.dataset.sceneBuildJobCount = String(buildStats.completedJobCount);
+     renderer.domElement.dataset.sceneBuildWallMs = candidateBuildMs.toFixed(1);
+     renderer.domElement.dataset.sceneBuildBudgetStatus = buildStats.maximumJobMs < 100 ? 'pass' : 'fail';
++    if(floorTimingEnabled){
++      try{
++        const floorJobs=buildStats.timings.filter(row=>row.id===`level:${activeLevelId}:floor-material`);
++        const first=floorTimingMarks[0]?.atMs??NaN;
++        const complete=!floorTimingInvalid&&floorJobs.length===1&&Number.isFinite(first)
++          &&floorTimingMarks[0]?.phase==='factory-start'&&floorTimingMarks.at(-1)?.phase==='factory-end'
++          &&floorTimingMarks.every((row,i)=>Number.isFinite(row.atMs)&&(!i||row.atMs>=floorTimingMarks[i-1].atMs));
++        renderer.domElement.dataset.floorMaterialTimingDiagnostic=JSON.stringify(complete?{
++          version:1,scope:'mpr61-concrete-floor-material',state:'observed',floorJobMs:floorJobs[0].durationMs,
++          marks:floorTimingMarks.map(row=>({phase:row.phase,ms:row.atMs-first})),
++        }:{version:1,scope:'mpr61-concrete-floor-material',state:'incomplete'});
++      }catch{/* observer cannot reject candidate */}
++    }
+     renderer.domElement.dataset.sceneBuildJobProfile = JSON.stringify(
+       [...buildStats.timings]
+         .sort((first, second) => second.durationMs - first.durationMs || first.id.localeCompare(second.id))
