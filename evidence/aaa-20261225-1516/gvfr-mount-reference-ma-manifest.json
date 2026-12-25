@@ -1,0 +1,53 @@
+{
+  "scope": "Detached GV-FR M-A native-v4 future metadata pure candidate only; no storage/UI/import/fixture/renderer/history/export registration yet",
+  "checkedJst": "2026-12-25",
+  "productSource": "SG-6239 2015.08.31",
+  "productAssetId": "kyoritsu-gvfr200x200-face216-depth74-reference",
+  "sourceDrawing": "https://kak-biru.jp/drawing/pdf/air/SG-6239.pdf",
+  "testedBase": "M24-MBK concept",
+  "baseFiles": {
+    "src/types.ts": {
+      "bytes": 26637,
+      "sha256": "24de29b9a8e5de0be126aa2176f223266a457d98bf02d5b747517df902a78a5e",
+      "gitBlobSha": "170d2c0de4107957336bebf7892fbe70c9f1ddc2"
+    },
+    "src/lib/geometry.ts": {
+      "bytes": 27912,
+      "sha256": "2b0874297ad6ae5859498393ee31dfb15fd45afb3d1862bc37dc3468e8123653",
+      "gitBlobSha": "cc9f24461ccf940148020e3cb7b72a86e5f5d54e"
+    }
+  },
+  "newFiles": {
+    "src/lib/gvfrMountReferenceV1.ts": {
+      "bytes": 15043,
+      "sha256": "8af4df53dcc31ac6ce3c18db7978a1415c23730e0c9152d04822aa1884c79761",
+      "gitBlobSha": "1846887813635f66545d7e63f33c2620873762cb"
+    },
+    "src/lib/gvfrMountReferenceV1.test.ts": {
+      "bytes": 12480,
+      "sha256": "c5a67fa645db237cfdd645f7c25696751e3b54fac1c2bbdd0f6fbed8b6b3baef",
+      "gitBlobSha": "8b473a865b94fc554f47c62b6dbab4ba5c524ed2"
+    }
+  },
+  "patch": {
+    "bytes": 28001,
+    "sha256": "1ae7c2fb7166b634bd8be29b99f111beb0e05e646fffdb8da8388903d4cc17ad",
+    "gitBlobSha": "1b4a0f0d6b3eabc33b44c41dbd50698db902c159"
+  },
+  "targetReceipts": {
+    "testsPassed": 10,
+    "testsFailed": 0,
+    "workers": 1,
+    "nice": 12,
+    "log": {
+      "bytes": 250,
+      "sha256": "ab942e388f75d33b31a03f786c6bfe0f265cab81a97fe670ab8bb53e4afe34f4",
+      "gitBlobSha": "57c13e0bd164d797a8ac3898265bbe1ce442fe14"
+    }
+  },
+  "runtimeAdmission": false,
+  "installation": "HOLD",
+  "manufacturerPrice": "unconfirmed",
+  "normalOutputExcluded": true,
+  "futureProductPolicy": "Separate immutable source specs indexed by exact assetId+manufacturer+model+raw geometry proof. 300/400 not registered until source geometry, blade count estimate policy, separate GLB hashes, exact dimensions and independent tests; never use string prefix, proportional scaling, price or alias inheritance."
+}
