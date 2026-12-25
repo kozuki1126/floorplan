@@ -3,6 +3,7 @@ import type { Fixture, StoreProject, Zone } from '../types';
 import { computeMetrics } from '../lib/metrics';
 import { formatArea, formatYen } from '../lib/geometry';
 import type { AnalysisScopeInfo, DesignAnalysis } from '../lib/analysis';
+import { MANUFACTURER_REFERENCE_SCOPE_NOTE } from '../lib/manufacturerReferenceBudget';
 
 interface MetricsPanelProps {
   project: StoreProject;
@@ -28,6 +29,7 @@ export function MetricsPanel({ project, zones, fixtures, analysis, scope, onScop
   const registeredCost = Math.round(analysis.totalCostYen);
   const budgetUsedRatio = scope.kind === 'building' && project.budgetYen > 0 ? registeredCost / project.budgetYen : null;
   const fixtureCostLines = analysis.costLines.filter((line) => line.category === 'fixture');
+  const manufacturerBudget=analysis.manufacturerReferenceBudget;
 
   const stats: { icon: React.ReactNode; label: string; value: string; sub?: string }[] = [
     {
@@ -151,6 +153,23 @@ export function MetricsPanel({ project, zones, fixtures, analysis, scope, onScop
             <tbody>{analysis.costLines.filter((line) => line.category !== 'fixture').map((line, index) => <tr key={`${line.category}-${index}`}><td>{line.label}</td><td className="num">{line.quantity.toFixed(1)}{line.unit}</td><td className="num">{formatYen(line.unitPriceYen)}</td><td className="num">{formatYen(Math.round(line.subtotalYen))}</td></tr>)}</tbody>
           </table>
         )}
+        <section className="analysis-summary" aria-label="メーカー公表参考価格（登録概算と別枠）" data-role="manufacturer-reference-budget">
+          <strong>メーカー・公式商品公表参考（税抜）</strong>
+          <p>この範囲の新設配置 {manufacturerBudget.newFixtureRecordCount}件 / 価格資料一致 {manufacturerBudget.pricedFixtureCount}台 / メーカー価格未確認 {manufacturerBudget.unconfirmedPriceCount}件</p>
+          <p>参照条件外 {manufacturerBudget.conditionExcludedCount}件 / 重複ID除外 {manufacturerBudget.duplicateExcludedCount}件 / 既設・撤去除外 {manufacturerBudget.phaseExcludedCount}件</p>
+          <p>資料小計：<strong data-role="manufacturer-reference-subtotal">{manufacturerBudget.subtotalExTaxYen===null?'—（資料一致単価なし）':formatFixtureCostYenExact(manufacturerBudget.subtotalExTaxYen)}</strong></p>
+          {manufacturerBudget.lines.length>0&&<details>
+            <summary>SKU別の参考価格・出典</summary>
+            <table className="cost-table" aria-label="メーカー公表参考価格のSKU内訳">
+              <thead><tr><th>製品/出典</th><th>数</th><th>税抜単価</th><th>税抜小計</th></tr></thead>
+              <tbody>{manufacturerBudget.lines.map(({reference:r,quantity,subtotalExTaxYen})=><tr key={r.presetId} data-reference-preset={r.presetId}>
+                <td>{r.manufacturer}<br/>{r.model}<br/><a href={r.sourceUrl} target="_blank" rel="noreferrer" title={r.sourceObservation} aria-label={`${r.model} 参考価格資料`}>公式資料</a><br/><small>{r.checkedDateJst} JST</small><br/><small>{r.productScope} {r.sourceObservation}</small></td>
+                <td className="num">{quantity}</td><td className="num fixture-cost-exact">{formatFixtureCostYenExact(r.unitPriceExTaxYen)}</td><td className="num fixture-cost-exact">{formatFixtureCostYenExact(subtotalExTaxYen)}</td>
+              </tr>)}</tbody>
+            </table>
+          </details>}
+          <p className="hint">{MANUFACTURER_REFERENCE_SCOPE_NOTE}</p>
+        </section>
         <div className="analysis-summary">
           <strong>設備要求</strong>
           <p>{Object.keys(analysis.utilityCounts).length > 0 ? Object.entries(analysis.utilityCounts).map(([kind, count]) => `${kind} ${count}`).join(' / ') : '登録なし'}</p>

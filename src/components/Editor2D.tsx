@@ -1,5 +1,5 @@
 import { isTableOnlyFixture } from '../data/fixtures';
-import { formatLengthInput } from '../lib/units';
+import { formatLengthInput, formatZoneDimensions } from '../lib/units';
 import { fixturePlacementMode, coldWorktableDeckOverlay, isMgtxNominalReference } from '../lib/fixturePlacement';
 import { orderedPlanFixtures } from '../lib/fixturePlanPaintOrder';
 import { planFixtureOverlapCandidates, type FixtureOverlapRelation } from '../lib/fixtureOverlapSelection';
@@ -2283,7 +2283,7 @@ export function Editor2D({
       const displayLabel = planAnnotationLod.name === 'overview' && zone.kind === 'entrance' ? '入口' : zone.name;
       const fontPx = clamp(Math.min(widthPx, depthPx) * 0.16, 11, planAnnotationLod.zoneMaxFontPx);
       const fontSize = fontPx / scale;
-      const sublabel = `${formatArea(zoneArea(zone))} ${zone.width.toFixed(1)}×${zone.depth.toFixed(1)}`;
+      const sublabel = `${formatArea(zoneArea(zone))} ${formatZoneDimensions(zone.width,zone.depth)}`;
       const showSublabel = planAnnotationLod.showZoneSublabels && depthPx >= 48;
       const estimatedTextPx = Math.max(displayLabel.length * fontPx * 0.68, showSublabel ? sublabel.length * fontPx * 0.48 : 0);
       const labelWidth = Math.min(zone.width * 0.92, (estimatedTextPx + 14) / scale);
@@ -2585,7 +2585,7 @@ export function Editor2D({
                   style={readOnly ? { cursor: 'pointer' } : undefined}
                   role="button"
                   tabIndex={-1}
-                  aria-label={`ゾーン ${zone.name}、${formatArea(area)}${zone.locked || readOnly ? '、閲覧専用' : ''}`}
+                  aria-label={`ゾーン ${zone.name}、${formatArea(area)}、${formatZoneDimensions(zone.width,zone.depth)}${zone.locked || readOnly ? '、閲覧専用' : ''}`}
                   aria-pressed={isSelected}
                   onKeyDown={(event) => handleEntityKeyDown(event, { type: 'zone', id: zone.id })}
                   onPointerDown={(event) => handleZonePointerDown(event, zone)}
@@ -2993,7 +2993,7 @@ export function Editor2D({
             <metadata data-role="zone-annotation-index">{JSON.stringify(zones.map((zone) => ({
               id: zone.id,
               name: zone.name,
-              detail: `${formatArea(zoneArea(zone))} ${zone.width.toFixed(1)}×${zone.depth.toFixed(1)}`,
+              detail: `${formatArea(zoneArea(zone))} ${formatZoneDimensions(zone.width,zone.depth)}`,
               visible: zoneLabelLayouts.has(zone.id),
             })))}</metadata>
             {zones.map((zone) => {

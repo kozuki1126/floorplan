@@ -1,3 +1,4 @@
+import { formatZoneDimensions } from './units';
 import { describe, expect, it } from 'vitest';
 import { parseLengthExpression, formatLengthInput } from './units';
 
@@ -34,4 +35,11 @@ describe('chosen length input unit',()=>{
     expect(formatLengthInput(.7995,'mm')).toBe('799.5');
     expect(formatLengthInput(1.123,'m')).toBe('1.123');
   });
+});
+
+it('formats zone dimensions at authored input precision without trailing zeros or float noise',()=>{
+  expect(formatZoneDimensions(7.6,2.75)).toBe('7.6×2.75m');
+  expect(formatZoneDimensions(3,2.7501)).toBe('3×2.7501m');
+  expect(formatZoneDimensions(0.1+0.2,1.0002)).toBe('0.3×1.0002m');
+  expect(formatZoneDimensions(NaN,2)).toBe('—×2m');
 });

@@ -2,6 +2,7 @@ import { FIXTURE_KINDS } from '../data/fixtures';
 import type { Ceiling, Fixture, FixtureTypeDefinition, Level, MaterialDefinition, Obstacle, Opening, Point, StoreProject, ValidationIssue, VerticalConnection, Wall, Zone } from '../types';
 import { fixturePolygon, pointInPolygon, pointInProjectFootprint, pointToPolygonBoundaryDistance, pointToPolygonDistance, polygonArea, projectFootprintBoundaryRings, shellPolygon, zoneCentroid, zonePolygon } from './geometry';
 import { fixturePlacementMode } from './fixturePlacement';
+import { summarizeManufacturerReferenceBudget,type ManufacturerReferenceBudget } from './manufacturerReferenceBudget';
 import { hasMeaningfulVerticalRise } from './verticalConnections';
 import { deriveExteriorOpeningPlans2D } from './storefrontPlan2D';
 import { deriveVerticalConnectionDesign, findVerticalRequiredFootprintConflicts } from './verticalCirculationDesign';
@@ -47,6 +48,8 @@ export interface DesignAnalysis {
   utilityCounts: Record<string, number>;
   costLines: DesignCostLine[];
   totalCostYen: number;
+  /** Separate tax-exclusive official reference subtotal, never added to totalCostYen. */
+  manufacturerReferenceBudget: ManufacturerReferenceBudget;
   entranceSightlines: EntranceSightlineAnalysis;
   issues: ValidationIssue[];
   rulePackId: string;
@@ -426,6 +429,7 @@ export function analyzeDesign(input: AnalysisInput): DesignAnalysis {
 
   const costLines = buildCostLines(fixtures, fixtureTypes, walls, openings, ceilings, materials);
   const totalCostYen = costLines.reduce((sum, line) => sum + line.subtotalYen, 0);
+  const manufacturerReferenceBudget=summarizeManufacturerReferenceBudget(fixtures,input.levels?.map(level=>level.id));
   const excludedExistingCount = fixtures.filter((fixture) => fixture.phase === 'existing').length + walls.filter((wall) => wall.phase === 'existing').length;
   const excludedDemolishCount = fixtures.filter((fixture) => fixture.phase === 'demolish').length + walls.filter((wall) => wall.phase === 'demolish').length;
   if (excludedExistingCount + excludedDemolishCount > 0) {
@@ -481,6 +485,7 @@ export function analyzeDesign(input: AnalysisInput): DesignAnalysis {
     utilityCounts,
     costLines,
     totalCostYen,
+    manufacturerReferenceBudget,
     entranceSightlines,
     issues: [...scopedIssues, ...routeIssues],
     rulePackId: STORE_DESIGN_RULE_PACK.id,

@@ -2458,6 +2458,49 @@ button.wide {
 
 .cost-table td.fixture-cost-exact { overflow-wrap:anywhere; }
 
+/* Reference prices are intentionally separate from the legacy cost table.
+   The narrow sidebar needs a full-width evidence row and unbroken prices. */
+[data-role="manufacturer-reference-budget"] .cost-table,
+[data-role="manufacturer-reference-budget"] .cost-table thead,
+[data-role="manufacturer-reference-budget"] .cost-table tbody {
+  display: block;
+}
+[data-role="manufacturer-reference-budget"] .cost-table tr {
+  display: grid;
+  grid-template-columns: minmax(24px, .35fr) repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+[data-role="manufacturer-reference-budget"] .cost-table th,
+[data-role="manufacturer-reference-budget"] .cost-table td {
+  min-width: 0;
+  padding: 4px;
+}
+[data-role="manufacturer-reference-budget"] .cost-table tr > :first-child {
+  grid-column: 1 / -1;
+  border: 0;
+  overflow-wrap: anywhere;
+}
+[data-role="manufacturer-reference-budget"] .cost-table tr > :not(:first-child) {
+  text-align: right;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+[data-role="manufacturer-reference-budget"] a,
+[data-role="manufacturer-reference-price"] a {
+  color: var(--accent-strong);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+[data-role="manufacturer-reference-budget"] a:focus-visible,
+[data-role="manufacturer-reference-price"] a:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 2px;
+}
+[data-role="manufacturer-reference-budget"] .cost-table td.fixture-cost-exact {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
 .cost-table tfoot td {
   font-weight: 700;
   border-top: 1px solid var(--border-strong);

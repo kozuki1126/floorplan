@@ -3,6 +3,7 @@ import { findAssetPreset } from '../data/fixtureAssets';
 import { FIXTURE_KINDS } from '../data/fixtures';
 import { verifiedNativeManifestForPreset } from './verifiedImportRegistry';
 import { fixtureAuthoredMm } from './fixtureAuthoredDimensions';
+import { manufacturerReferencePriceAudit,manufacturerReferencePriceContext,MANUFACTURER_REFERENCE_SCOPE_NOTE,type ManufacturerReferencePriceContext } from './manufacturerReferenceBudget';
 
 export type PriceBasis = 'individual'|'registered-type'|'category-estimate'|'unpriced'|'invalid'|'ambiguous-type';
 const validMm=(n:number|undefined):number|null=>{
@@ -14,7 +15,7 @@ const normalizedDelta=(a:number|null,b:number|null)=>a===null||b===null?null:Num
 
 /** Registered catalog dimensions are a comparison baseline, not permission to
  * scale or admit a verified native asset. A filler is a separate custom component. */
-export function fixtureSpecificationAudit(f:Fixture, fixtureTypes:readonly FixtureTypeDefinition[]=[]){
+export function fixtureSpecificationAudit(f:Fixture, fixtureTypes:readonly FixtureTypeDefinition[]=[],manufacturerContext:ManufacturerReferencePriceContext={}){
   const raw=f.adjustment;
   const adjustment=raw&&['countertop-height','gap-filler','custom-dimension'].includes(raw.kind)&&typeof raw.reason==='string'?{...raw,reason:raw.reason.trim()}:null;
   const basisId=f.assetPresetId??(adjustment?.kind!=='gap-filler'?adjustment?.referencePresetId:undefined);
@@ -36,7 +37,7 @@ export function fixtureSpecificationAudit(f:Fixture, fixtureTypes:readonly Fixtu
   else if(types.length>1)priceBasis='ambiguous-type';
   else if(types.length===1&&types[0].unitCostYen!==undefined){const v=types[0].unitCostYen;if(validPrice(v)){priceBasis='registered-type';enteredUnitPriceYen=v;}else priceBasis='invalid';}
   else if(validPrice(categoryEstimate)){priceBasis='category-estimate';estimateUnitPriceYen=categoryEstimate;}
-  return {fixtureId:f.id,levelId:f.levelId,name:f.name,phase:f.phase??'new',claimedPresetId:f.assetPresetId??null,referenceRole,referencePresetId:basisId??null,referenceManufacturer:basis?.manufacturer??null,referenceModel:basis?.model??null,referenceSourceUrl:basis?.sourceUrl??null,referenceSourceNote:basis?.sourceNote??null,identityStatus,dimensions,dimensionStatus,modelRecordStatus,adjustment,adjustmentStatus,priceBasis,enteredUnitPriceYen,estimateUnitPriceYen,quoteStatus:'unverified' as const};
+  return {fixtureId:f.id,levelId:f.levelId,name:f.name,phase:f.phase??'new',claimedPresetId:f.assetPresetId??null,referenceRole,referencePresetId:basisId??null,referenceManufacturer:basis?.manufacturer??null,referenceModel:basis?.model??null,referenceSourceUrl:basis?.sourceUrl??null,referenceSourceNote:basis?.sourceNote??null,identityStatus,dimensions,dimensionStatus,modelRecordStatus,adjustment,adjustmentStatus,priceBasis,enteredUnitPriceYen,estimateUnitPriceYen,quoteStatus:'unverified' as const,manufacturerReferencePrice:manufacturerReferencePriceAudit(f,manufacturerContext)};
 }
 export type FixtureSpecificationAudit=ReturnType<typeof fixtureSpecificationAudit>;
 export function summarizeFixtureSpecificationBudget(rows:readonly FixtureSpecificationAudit[]){
@@ -44,7 +45,8 @@ export function summarizeFixtureSpecificationBudget(rows:readonly FixtureSpecifi
 }
 export function fixtureSpecificationAuditCsvBlob(document:FloorplanDocument,options:{levelId?:string}={}):Blob{
  type Cell=string|number|null;
- const rows:Cell[][]=[['什器ID','階ID','名称','工事区分','登録製品ID','比較資料の役割','比較資料ID','資料メーカー','資料型番','寸法資料URL','資料注記','登録幅(mm)','編集幅(mm)','幅差(mm)','登録奥行(mm)','編集奥行(mm)','奥行差(mm)','登録高さ(mm)','編集高さ(mm)','高さ差(mm)','寸法比較','製品名照合','モデル台帳参照のみ','調整区分','調整参照ID','調整理由','調整状態','単価根拠','入力・登録単価(円)','種別概算参考(円)','見積確認']];
- document.fixtures.filter(f=>!options.levelId||f.levelId===options.levelId).forEach(f=>{const r=fixtureSpecificationAudit(f,document.fixtureTypes);rows.push([r.fixtureId,r.levelId,r.name,r.phase,r.claimedPresetId,r.referenceRole,r.referencePresetId,r.referenceManufacturer,r.referenceModel,r.referenceSourceUrl,r.referenceSourceNote,...r.dimensions.flatMap(v=>[v.registeredMm,v.authoredMm,v.deltaMm]),r.dimensionStatus,r.identityStatus,r.modelRecordStatus,r.adjustment?.kind??null,r.adjustment?.referencePresetId??null,r.adjustment?.reason??null,r.adjustmentStatus,r.priceBasis,r.enteredUnitPriceYen,r.estimateUnitPriceYen,r.quoteStatus]);});
+ const manufacturerContext=manufacturerReferencePriceContext(document.fixtures,document.levels.map(level=>level.id));
+ const rows:Cell[][]=[['什器ID','階ID','名称','工事区分','登録製品ID','比較資料の役割','比較資料ID','資料メーカー','資料型番','寸法資料URL','資料注記','登録幅(mm)','編集幅(mm)','幅差(mm)','登録奥行(mm)','編集奥行(mm)','奥行差(mm)','登録高さ(mm)','編集高さ(mm)','高さ差(mm)','寸法比較','製品名照合','モデル台帳参照のみ','調整区分','調整参照ID','調整理由','調整状態','単価根拠','入力・登録単価(円)','種別概算参考(円)','見積確認','メーカー公表参考価格状態','メーカー公表参考単価(税抜円)','参考価格出典URL','価格資料確認日(JST)','価格資料種別','価格資料確認状況','参考対象・条件']];
+ document.fixtures.filter(f=>!options.levelId||f.levelId===options.levelId).forEach(f=>{const r=fixtureSpecificationAudit(f,document.fixtureTypes,manufacturerContext);const price=r.manufacturerReferencePrice,ref=price.reference;rows.push([r.fixtureId,r.levelId,r.name,r.phase,r.claimedPresetId,r.referenceRole,r.referencePresetId,r.referenceManufacturer,r.referenceModel,r.referenceSourceUrl,r.referenceSourceNote,...r.dimensions.flatMap(v=>[v.registeredMm,v.authoredMm,v.deltaMm]),r.dimensionStatus,r.identityStatus,r.modelRecordStatus,r.adjustment?.kind??null,r.adjustment?.referencePresetId??null,r.adjustment?.reason??null,r.adjustmentStatus,r.priceBasis,r.enteredUnitPriceYen,r.estimateUnitPriceYen,r.quoteStatus,price.status,ref?.unitPriceExTaxYen??null,ref?.sourceUrl??null,ref?.checkedDateJst??null,ref?.priceSourceKind??null,ref?.sourceObservation??null,ref?ref.productScope+' '+MANUFACTURER_REFERENCE_SCOPE_NOTE:null]);});
  const csv=rows.map(row=>row.map(cell=>{if(cell===null)return '';if(typeof cell==='number')return String(cell);const safe=/^\s*[=+\-@]/.test(cell)?`'${cell}`:cell;return /[",\r\n]/.test(safe)?`"${safe.replace(/"/g,'""')}"`:safe;}).join(',')).join('\r\n');return new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'});
 }

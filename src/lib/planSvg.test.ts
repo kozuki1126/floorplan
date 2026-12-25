@@ -2260,3 +2260,19 @@ it('CL513 solid closed top only, no fabricated hidden/interior or swing marks',(
  const edited=buildPlanSvg(floorplan({fixtures:[{...f,height:1.789}],zones:[]}));expect(edited).toContain('data-cl513-reference-status="needs-review"');expect(edited).not.toContain('fixture-cl513-');
  const old=buildPlanSvg(floorplan({fixtures:[{...f,assetPresetId:undefined,shapeKey:undefined,model:'generic'}],zones:[]}));expect(old).not.toContain('data-cl513-reference-status');
 });
+
+it('keeps 0.1 mm authored zone precision in plan label and schedule without rewriting the document or design scale',()=>{
+  const z={...zone,name:'厨房',kind:'kitchen' as const,x:0.5,y:0.5,width:7.6,depth:2.75,polygon:undefined};
+  const portrait={...project,frontage:9,depth:14};
+  const d=floorplan({project:portrait,zones:[z],fixtures:[],obstacles:[]}),before=JSON.stringify(d);
+  const svg=buildPlanSvg(d);
+  expect(svg).toContain('7.6×2.75m');expect(svg).not.toContain('7.6×2.8m');
+  expect(svg).toMatch(/<text data-role="zone-schedule-dimensions"[^>]*>[^<]*7\.6×2\.75m<\/text>/);
+  expect(svg).toContain('20.9㎡');
+  const precise=buildPlanSvg(floorplan({project:portrait,zones:[{...z,width:7.6001,depth:2.7501}],fixtures:[],obstacles:[]}));
+  expect(precise).toContain('7.6001×2.7501m');
+  expect(JSON.stringify(d)).toBe(before);
+  const baseline=buildPlanSvg(floorplan({project:portrait,zones:[zone],fixtures:[],obstacles:[]}));
+  expect(svg.match(/data-scale-denominator="[^"]+"/)?.[0]).toBe(baseline.match(/data-scale-denominator="[^"]+"/)?.[0]);
+  expect(svg.match(/<line data-role="frontage-dimension-line"[^>]+>/)?.[0]).toBe(baseline.match(/<line data-role="frontage-dimension-line"[^>]+>/)?.[0]);
+});

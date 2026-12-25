@@ -1939,3 +1939,21 @@ it('net basket stand shows one co-spatial three-basket schematic, seven wires an
  expect(markup).toContain('data-basket-count="3"');expect(markup).toContain('schematic-overlapping-three-baskets');
  for(const g of [{...f,depth:.3455},{...f,placementMode:'surface' as const},{...f,assetPresetId:undefined},{...f,model:'other'},{...f,shapeKey:'shelf-open' as const}])expect(renderEditor(false,{fixtures:[g],initialScale:150})).not.toContain('fixture-netbasket-projection-reference');
 });
+
+it('uses the same precise zone label, annotation metadata and accessible dimension at design and overview scales',()=>{
+  const kitchen:Zone={...zones[0]!,id:'precise-kitchen-zone',name:'厨房',kind:'kitchen',x:0.5,y:0.5,width:7.6,depth:2.75,polygon:undefined};
+  for(const readOnly of [false,true])for(const initialScale of [58,15]){
+    const before=JSON.stringify(kitchen);
+    const markup=renderEditor(readOnly,{zones:[kitchen],fixtures:[],obstacles:[],initialScale});
+    expect(markup).toContain('7.6×2.75m');
+    expect(markup).toMatch(/aria-label="ゾーン 厨房、[^"]*7\.6×2\.75m[^"]*"/);
+    const metadata=markup.match(/<metadata data-role="zone-annotation-index">([\s\S]*?)<\/metadata>/)?.[1];
+    expect(metadata).toContain('7.6×2.75m');expect(metadata).not.toContain('7.6×2.8');
+    expect(markup).not.toContain('7.6×2.8');
+    if(initialScale===58)expect(markup).toContain('data-source-detail="20.9㎡ 7.6×2.75m"');
+    expect(JSON.stringify(kitchen)).toBe(before);
+  }
+  const precise={...kitchen,width:7.6001,depth:2.7501};
+  const exact=renderEditor(false,{zones:[precise],fixtures:[],obstacles:[],initialScale:58});
+  expect(exact).toContain('data-source-detail="20.9㎡ 7.6001×2.7501m"');
+});

@@ -67,3 +67,11 @@ export function formatLengthInput(value: number, unit: LengthInputUnit = 'm'): s
   return Number(displayed.toFixed(unit === 'mm' ? 1 : 4)).toString();
 }
 
+
+/** Presentation-only zone width/depth in metres, using the same authored
+ * 0.1 mm input resolution as the length editor. Omit redundant trailing zeros;
+ * do not modify geometry or area calculations. */
+export function formatZoneDimensions(width: number, depth: number): string {
+  const value=(m:number)=>Number.isFinite(m)?formatLengthInput(m,'m'):'—';
+  return `${value(width)}×${value(depth)}m`;
+}

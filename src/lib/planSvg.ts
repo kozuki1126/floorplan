@@ -1,3 +1,4 @@
+import { formatZoneDimensions } from './units';
 import { fixtureAuthoredMm, hasFractionalAuthoredMm } from './fixtureAuthoredDimensions';
 import { storeTypeLabel, zoneKindLabel } from '../data/templates';
 import { fixtureDrawingMount } from './fixtureDrawingMount';
@@ -2280,7 +2281,7 @@ export function buildPlanSvg(document: FloorplanDocument, options: PlanSvgOption
     if (widthPx < 58 || depthPx < 38) return;
     const fontSize = Math.min(20, Math.max(MIN_PRINT_TEXT, Math.min(widthPx, depthPx) * 0.15));
     const subFontSize = Math.max(MIN_PRINT_TEXT, fontSize * 0.78);
-    const sublabel = `${formatArea(zoneArea(zone))} / ${zone.width.toFixed(1)}×${zone.depth.toFixed(1)}m`;
+    const sublabel = `${formatArea(zoneArea(zone))} / ${formatZoneDimensions(zone.width,zone.depth)}`;
     const bounds = polygonBounds(zonePolygon(zone));
     const touchesOpening = openingBlockers.some((opening) => !(
       opening.x + opening.width <= bounds.x
@@ -2573,7 +2574,7 @@ export function buildPlanSvg(document: FloorplanDocument, options: PlanSvgOption
           const prefix = `${zoneIndex + 1}. `;
           const nameText = `${prefix}${zone.name}`;
           const areaText = formatArea(zoneArea(zone));
-          const dimensionText = `${zoneKindLabel(zone.kind)} · ${zone.width.toFixed(1)}×${zone.depth.toFixed(1)}m`;
+          const dimensionText = `${zoneKindLabel(zone.kind)} · ${formatZoneDimensions(zone.width,zone.depth)}`;
           const usableWidth = columnWidth - 53;
           const nameWidth = estimateScheduleTextWidth(nameText, MIN_PRINT_TEXT);
           const areaWidth = estimateScheduleTextWidth(areaText, MIN_PRINT_TEXT);
