@@ -1,3 +1,4 @@
+import rcs612nTrialText from '../../assets/samples/mini-super-rcs612n-bagging-trial.json?raw';
 import apparelCutawayText from '../../assets/samples/apparel-cutaway-checkout.json?raw';
 import bakeryNkb120Text from '../../assets/samples/bakery-nkb120-display-trial.json?raw';
 import ramenVtb20Text from '../../assets/samples/ramen-vtb20-estimated-ticket-trial.json?raw';
@@ -39,6 +40,7 @@ manifest.scenes.push(JSON.parse(miniSuperMpr3Text) as BusinessSampleManifest);
 manifest.scenes.push(JSON.parse(ramenVtb20Text) as BusinessSampleManifest);
 manifest.scenes.push(JSON.parse(bakeryNkb120Text) as BusinessSampleManifest);
 manifest.scenes.push(JSON.parse(apparelCutawayText) as BusinessSampleManifest);
+manifest.scenes.push(JSON.parse(rcs612nTrialText) as BusinessSampleManifest);
 export const BUSINESS_SAMPLE_CHOICES=manifest.scenes.map(s=>({id:s.id,title:s.title,footprintMm:s.footprintMm,fixtureCount:s.fixtures.length,gapCount:s.gaps.length}));
 export function resolveBusinessSampleSelection(id:string){return BUSINESS_SAMPLE_CHOICES.find(s=>s.id===id)??null;}
 /** Uses the ordinary import confirmation; does not modify a current document. */

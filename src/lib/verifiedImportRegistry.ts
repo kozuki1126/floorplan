@@ -137,8 +137,12 @@ const sandsberg = { presetId: 'ikea-sandsberg-09420394-black', revision: '0.1.0'
 const sandsbergChair = { presetId: 'ikea-sandsberg-chair-80605430-black', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 390, depth: 470, height: 770 }), placementMode: 'floor' as const };
 const teraoka104 = { presetId: 'teraoka-web3800p-g3-customer104', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 360, depth: 368, height: 332 }), placementMode: 'surface' as const };
 const panasonicLX = { presetId: 'panasonic-cslx903d2', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 799, depth: 385, height: 295 }), placementMode: 'wall' as const };
+const rcsTrial={presetId:'sanyoss-rcs612n-white-open-cart-in-reference',revision:'0.1.0',dimensionsMm:Object.freeze({width:1825,depth:600,height:1200}),placementMode:'floor' as const};
 const common = { fidelity: Object.freeze({ dimensions: 'manufacturer-listing-verified' }), coordinateSystem: Object.freeze({ anchor: 'support-plane-centered' }) };
 const VERIFIED_NATIVE_ASSETS: readonly VerifiedNativeAsset[] = Object.freeze([
+  Object.freeze({ ...common,...rcsTrial,lod:'near' as const,byteLength:156036,sha256:'8abbdce6dfc6aaee9305d93e6c56acd0c58845e8b35e1e573ca3ed2158e45f35' }),
+  Object.freeze({ ...common,...rcsTrial,lod:'mid' as const,byteLength:16024,sha256:'2ee53f56a52fb4d0b1d9b8bcc1f94af9721b54248fe9bf1a63ed686e607ef92d' }),
+  Object.freeze({ ...common,...rcsTrial,lod:'far' as const,byteLength:14920,sha256:'16554bc79455aa10b1131103af3d59cdf41b8656621937f1735269de2d67c910' }),
   // MSHC-30SE body D1000 + manufacturer's depicted 300mm forward ramp reference.
   // Total occupied envelope is not a claim of standard ramp supply, attachment, rise or installation.
   Object.freeze({ ...common, ...mgtxNominalAsset, lod: 'near' as const, byteLength: 353144, sha256: 'c8457ad295b7bf758901f4acbe185087263f213f5bfe805042f41b8a6ee72e15' }),

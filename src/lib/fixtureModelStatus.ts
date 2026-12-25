@@ -1,4 +1,6 @@
 import type { AssetModel, Ceiling, Fixture, FixtureTypeDefinition, Opening, Wall } from '../types';
+import {RCS612N_TRIAL} from './rcs612nTrialDescriptor';
+import {referencesTrial,nominalTrial} from './rcs612nTrialContract';
 import { builtinAssetForPreset, builtinManifestForPreset, isReservedBuiltinStorageKey } from './builtinAssets';
 import { RTS90_PRESET_ID, HRF120_PRESET_ID, RT150_MNCJ_PRESET_ID, BW096_BG_PRESET_ID, BW156_BG_PRESET_ID, isBwWidthVariantReference, bwWidthVariantNominal, isStrictRefrigerationReference, strictRefrigerationNominal } from './fixturePlacement';
 import {isKzBoardReference,kzBoardIdentity,kzBoardExplicitFloor,kzBoardNominal,KZ_BOARD_DOUBLE_PRESET_ID} from './fixturePlacement';
@@ -41,6 +43,7 @@ export type FixtureModelReferenceStatus={
   checkoutProoferReference?:true;
   closedFreezerHandleReference?:true;
   componentGeometryApproximate?:true;
+  trialVisualHold?:true;
   adjustableShelfPoseReference?:true;
   tableOnlyReference?:true;
   placement:string;shape:string|null;reference:string|null;referenceNote:string|null;
@@ -68,7 +71,40 @@ function exactBuiltinMetadata(asset:AssetModel):VerifiedNativeAsset|null {
 const mm=(value:number|undefined)=>typeof value==='number'&&Number.isFinite(value)?Number((value*1000).toFixed(6)):null;
 const delta=(a:number|null,b:number)=>a===null?null:Number((a-b).toFixed(6));
 
+/** RCS612N is only an isolated visual-HOLD trial, with exact identity not generic tolerance. */
+function inspectRcs612nTrialReference(f:Fixture,state:ModelState):FixtureModelReferenceStatus|null{
+ const expected=builtinAssetForPreset(RCS612N_TRIAL.presetId,'near',RCS612N_TRIAL.revision);
+ const candidates=(['near','mid','far'] as const).map(l=>builtinAssetForPreset(RCS612N_TRIAL.presetId,l,RCS612N_TRIAL.revision));
+ const types=state.fixtureTypes.filter(t=>!!f.fixtureTypeId&&t.id===f.fixtureTypeId),t=types[0];
+ const related=types.some(x=>!!x.assetModelId&&candidates.some(a=>!!a&&a.id===x.assetModelId));
+ if(!referencesTrial(RCS612N_TRIAL,f)&&!related)return null;
+ const assets=state.assets.filter(a=>!!t?.assetModelId&&a.id===t.assetModelId),a=assets[0];
+ const levelId=f.levelId;
+ // Status lacks project-owned level list; real admission separately checks levels.
+ const nominal=nominalTrial(RCS612N_TRIAL,f,[levelId]);
+ const dimExact=f.width===1.825&&f.depth===.6&&f.height===1.2;
+ const rows:ModelDimensionRow[]=([['幅',1825,mm(f.width)],['奥行',600,mm(f.depth)],['高さ',1200,mm(f.height)]] as const).map(([axis,registeredMm,editedMm])=>({axis,registeredMm,editedMm,deltaMm:delta(editedMm,registeredMm)}));
+ const unknown=rows.some(r=>r.editedMm===null||r.editedMm<=0);
+ const typeOK=types.length===1&&t.manufacturer==='三洋スーパースタンド株式会社'&&t.model==='RCS-612N'&&t.width===1.825&&t.depth===.6&&t.height===1.2;
+ const assetOK=!!expected&&assets.length===1&&a.id===expected.id&&a.storageKey===expected.storageKey&&a.mimeType==='model/gltf-binary'&&a.byteLength===expected.byteLength&&!state.assets.some(z=>z!==a&&z.storageKey===a.storageKey);
+ const instanceOK=typeof f.id==='string'&&f.id.trim().length>0&&state.fixtures.filter(x=>x.id===f.id).length===1;
+ const matched=instanceOK&&nominal&&typeOK&&assetOK&&!state.fixtures.some(x=>x.supportFixtureId===f.id);
+ const placementOK=instanceOK&&f.placementMode==='floor'&&!!f.levelId&&f.phase!=='demolish'&&f.supportFixtureId===undefined&&f.hostWallId===undefined&&f.hostWallSide===undefined&&f.wallMountBaseElevation===undefined;
+ return {headline:matched?'RCS-612N 未採用試験・視覚HOLD':'RCS-612N 試験原寸・識別要確認／視覚HOLD',
+  registration:matched?'内蔵Near候補の登録情報一致・実描画/採用未確認':'内蔵Near候補の原寸・型番・割当条件不一致/未確認',
+  dimensions:unknown?'寸法未確認':dimExact?'登録公称参考1825×600×1200一致（未採用）':'登録原寸不一致・試験モデル条件外',
+  rows,componentGeometryApproximate:true,trialVisualHold:true,placement:placementOK?'床置参考・支持対象外（階所有は実描画で確認）':'床置/支持条件未確認',
+  shape:f.assetPresetId===RCS612N_TRIAL.presetId&&f.shapeKey===RCS612N_TRIAL.shapeKey?'RCS-612N 2区画・天板下開放静止参考':'試験専用型番・形状不一致',
+  reference:'RCS-612N / v'+RCS612N_TRIAL.revision+' Near raw v1',
+  referenceNote:'視覚HOLD・隔離試験のみ。公称W1825 D600 H1200／開放静止参考モデル、実占有追加条件・カート通過・調整範囲・荷重・施工未確認。袋詰台の既存要求未充足。',
+  referenceConditionsMatch:false,dimensionStatus:unknown?'unknown':dimExact?'exact':'mismatch',
+  registrationStatus:matched?'matched':!instanceOK?'invalid':!t?.assetModelId?'unassigned':'invalid',
+  placementStatus:placementOK?'matched':'unconfirmed',
+  shapeStatus:f.assetPresetId===RCS612N_TRIAL.presetId&&f.shapeKey===RCS612N_TRIAL.shapeKey?'matched':'mismatch'};
+}
+
 export function inspectFixtureModelReference(fixture:Fixture,state:ModelState,context:PlacementContext={}):FixtureModelReferenceStatus|null {
+  const rcs612n=inspectRcs612nTrialReference(fixture,state);if(rcs612n)return rcs612n;
   if(!fixture.assetPresetId&&!fixture.fixtureTypeId)return null;
   const typeMatches=fixture.fixtureTypeId?state.fixtureTypes.filter(t=>t.id===fixture.fixtureTypeId):[];
   const type=typeMatches[0];const intended=fixture.assetPresetId?builtinManifestForPreset(fixture.assetPresetId):null;
@@ -297,12 +333,12 @@ export function summarizeFixtureModelReference(status:FixtureModelReferenceStatu
   const changes=status.rows.filter(row=>row.deltaMm!==null&&Math.abs(row.deltaMm)>1e-6)
     .map(row=>`${row.axis} ${modelStatusMm(row.deltaMm,true)} mm`);
   return {
-    attention:abnormalDimensions||activeShapeWarning||placementWarning||registrationWarning||status.anchoringRequired===true||((status.checkoutProoferReference||status.bwWidthVariantReference||status.dimensionScope==='derived-closed-body-with-front-reference-projection-unverified')&&!status.referenceConditionsMatch),
+    attention:status.trialVisualHold===true||abnormalDimensions||activeShapeWarning||placementWarning||registrationWarning||status.anchoringRequired===true||((status.checkoutProoferReference||status.bwWidthVariantReference||status.dimensionScope==='derived-closed-body-with-front-reference-projection-unverified')&&!status.referenceConditionsMatch),
     dimensionLine:status.dimensionStatus==='exact'&&status.rows.length===3
       ?`${status.dimensionScope==='derived-closed-body-with-handle-open-installation-clearance-unverified'?'登録閉扉参考一致':status.dimensionScope==='nominal-body-with-fixed-backguard-front-projection-unverified'?'登録公称参考一致':'登録外形一致'}：${status.rows.map(row=>modelStatusMm(row.registeredMm)).join('×')} mm`:status.dimensions,
     deltaLine:abnormalDimensions&&changes.length?`編集差：${changes.join(' / ')}`:null,
     showPlacement:placementWarning,showShape:activeShapeWarning,
     showRegistration:registrationWarning||status.registrationStatus==='matched',
-    showReferenceNote:Boolean(status.referenceNote&&(status.checkoutProoferReference||status.anchoringRequired||status.wallBodyOnlyReference||status.projectedSupportOnlyReference||status.backguardHeightReference||status.componentGeometryApproximate||status.adjustableShelfPoseReference||status.tableOnlyReference||status.dimensionScope||abnormalDimensions||activeShapeWarning||placementWarning)),
+    showReferenceNote:Boolean(status.referenceNote&&(status.trialVisualHold||status.checkoutProoferReference||status.anchoringRequired||status.wallBodyOnlyReference||status.projectedSupportOnlyReference||status.backguardHeightReference||status.componentGeometryApproximate||status.adjustableShelfPoseReference||status.tableOnlyReference||status.dimensionScope||abnormalDimensions||activeShapeWarning||placementWarning)),
   };
 }

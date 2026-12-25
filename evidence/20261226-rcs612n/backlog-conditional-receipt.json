@@ -1,0 +1,40 @@
+{
+  "status": "CONDITIONAL_ON_ROOT_FULL_REGRESSION_AND_ADOPTION_ONLY",
+  "notCurrentLedger": true,
+  "baseGitBlob": "4cf7d19a4ec0e7931fc99e739554bdefc2b638c8",
+  "baseSha256": "562c1d73250d0207140e24938f27e335030f71c79aeb0c2185bef4441c27583e",
+  "conditionalPostGitBlob": "ce93d085ff1d8ee991893a0798770fb6b3050ea2",
+  "conditionalPostSha256": "05e1ce537137b3112c92e25f23dad7e69b2efa06581fedf4f890d98ecca44404",
+  "baseAssetRows": 56,
+  "conditionalAssetRows": 57,
+  "columns": 21,
+  "unchangedExistingRows": 55,
+  "changedExistingRow": "BL-029 next_gate only",
+  "addedRow": "BL-057",
+  "lineEndings": "all CRLF; header and 55 other rows byte-for-byte identical",
+  "candidateArchiveIntendedPath": "assets/pilots/sanyoss-rcs612n-white-open-cart-in-reference-v0.1.0-candidate.zip",
+  "candidateArchiveGitBlob": "6b6579fd5022d6e6e1906c0300a5618d79f47284",
+  "evidence": {
+    "source": {
+      "local": "/workspace/scratch/ccdb7c42ce26/bl029-rcs612n-source/README.md",
+      "gitBlob": "44618590490e3d4d12aa6c3fa72cfb08b39497a7",
+      "sha256": "f37f91e20f61a1ec89e5a334481c1caeb876e8a40829a9863cded00045e9956b"
+    },
+    "raw": {
+      "local": "/workspace/scratch/ccdb7c42ce26/bl029-rcs612n-run/rcs612n-raw-PASS.zip",
+      "gitBlob": "6b6579fd5022d6e6e1906c0300a5618d79f47284",
+      "sha256": "a8326ec4dbe44e06d2311e3da3a1f9ed889e3218e169aa79ce7861a725698c08"
+    },
+    "studio": {
+      "local": "/workspace/scratch/ccdb7c42ce26/bl029-rcs612n-run/rcs612n-actual-studio-3views.zip",
+      "gitBlob": "44755a65acce20c39c9abc372e456caf777047ee",
+      "sha256": "5e614fd15c3653ed5264ffcb1dff0a26c25d4a9fc96f142dc66f3a5d19c26e76"
+    },
+    "app": {
+      "local": "/workspace/scratch/ccdb7c42ce26/rcs612n-app-proof/rcs612n-actual-2d-near-loader-PASS.zip",
+      "gitBlob": "b3869faa7208fee6cb393d573062d59bcc24fc8f",
+      "sha256": "78effc24a3930a6b3148bae575147b101dd5bb6d185a2093458cda723e4ced93"
+    }
+  },
+  "immutableSourceNotes": "full ongoing at preparation: only apply after root verifies full passes, formal adoption exact source/archives, and base blob still matches; otherwise do not apply. No current ledger/ref changes."
+}

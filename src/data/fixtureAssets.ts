@@ -36,6 +36,7 @@ export const ASSET_CATEGORY_LABELS: Record<AssetCategory, string> = {
 export const ASSET_CATEGORY_ORDER: AssetCategory[] = ['pos', 'ticketing', 'kitchen', 'refrigeration', 'hvac', 'lighting', 'display', 'furniture', 'sanitary'];
 
 export const FIXTURE_ASSET_PRESETS: FixtureAssetPreset[] = [
+  {id:'sanyoss-rcs612n-white-open-cart-in-reference',category:'pos',label:'RCS-612N カートイン袋詰台（未採用試験参考）',manufacturer:'三洋スーパースタンド株式会社',model:'RCS-612N',kind:'custom',widthMm:1825,depthMm:600,heightMm:1200,color:'#dadbd9',sourceUrl:'https://www.sanyoss.jp/products/register/checker/checker-sacker/cart-in.html',sourceNote:'公称W1825 D600 H1200・天板D550・高さ25mmピッチ資料値、天板FL800と外観推定。天板下開放・2区画。カート・オプションなし。実適合/調整範囲/作業/支持/荷重/施工未認証。メーカー価格未確認。販売店税込標準225060円・販売163918円（2026-12-26表示、別参考・積算外）。隔離試験のみ、未採用。'},
   {
     id: 'panasonic-xfx450denle9', category: 'lighting',
     label: 'XFX450DEN LE9 iDシリーズ 40形 Dスタイル 天井直付型ベースライト（消灯）',
@@ -1794,6 +1795,7 @@ export interface AssetRenderProfile {
 }
 
 const ASSET_RENDER_PROFILES: Record<string, AssetRenderProfile> = {
+  'sanyoss-rcs612n-white-open-cart-in-reference': {shapeKey:'cart-in-bagging-two-open-bays-reference',placementMode:'floor'},
   'maruzen-meg066': { shapeKey: 'electric-griddle-countertop', placementMode: 'surface' },
   'maruzen-bs1096-bg950': { shapeKey: 'sink-single-bg950-reference', placementMode: 'floor' },
   'maruzen-bs2096-bg950': { shapeKey: 'sink-double-bg950-reference', placementMode: 'floor' },

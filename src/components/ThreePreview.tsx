@@ -43,6 +43,9 @@ import { releaseShaderMaterialLease, SOFTWARE_SHADER_LEASE_CAP } from '../lib/sh
 import { stageAtomicNativePreview, validateNativeBatchPlan, verifyNativeBatchEvidence } from '../lib/atomicNativePreview';
 import { inspectExactAtomicRosterPilot, exactAtomicRosterPilotStillCurrent } from '../lib/exactAtomicRosterPilot';
 import { atomicRosterExperimentMode, nativeRosterTimingReceipt } from '../lib/atomicRosterExperiment';
+import {RCS612N_TRIAL} from '../lib/rcs612nTrialDescriptor';
+import {referencesTrial,exactTrialAdmission} from '../lib/rcs612nTrialContract';
+import {assertOpaqueTrialRoles} from '../lib/rcs612nTrialRoles';
 import { verifiedImportedFixtureScale } from '../lib/verifiedImportScale';
 import { decideCameraViewRequest, isSafeSelectedNdc, validateCameraViewToken, type CameraViewFrame, type CameraViewToken } from '../lib/cameraViewContract';
 import { levelElevation, levelHeight, levelWorldY } from '../lib/levels';
@@ -19709,6 +19712,10 @@ export function createImportedFixtureRoot(
   const size = box.getSize(new THREE.Vector3());
   const targetHeight = fixture.height ?? type.height ?? 1;
   const verified = verifiedNativeScenes.get(source);
+  if(referencesTrial(RCS612N_TRIAL,fixture)||verified?.presetId===RCS612N_TRIAL.presetId){
+    if(!exactTrialAdmission(RCS612N_TRIAL,fixture,type,asset,verified,levels.map(l=>l.id),fixtures)||Math.abs(size.x-1.825)>1e-4||Math.abs(size.y-1.2)>1e-4||Math.abs(size.z-.6)>1e-4||Math.abs(box.min.y)>1e-4)throw Error('RCS612N 未採用試験: 原寸・型番・床・実GLB識別不一致');
+    assertOpaqueTrialRoles(RCS612N_TRIAL,object,'near');
+  }
   if((isByfpVisibleReference(fixture)||verified?.presetId===BYFP_VISIBLE_PRESET_ID)&&(verified?.presetId!==BYFP_VISIBLE_PRESET_ID||!byfpVisibleNominal(fixture)||!levels.some(level=>level.id===fixture.levelId)||!hasValidDirectCeilingReferenceHost(fixture,fixtureProject.ceilingHeight,ceilings))){
     throw new Error('BYFP56D室内露出8mm専用原寸と同階天井面を確認できません。計測用プロキシを維持します。施工・気流・吊り支持は未認証です。');
   }

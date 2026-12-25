@@ -243,6 +243,9 @@ import refrigeratorUrl from '../assets/builtin/hoshizaki-hr75bt3-v0.1.0-near.glb
 import stoveUrl from '../assets/builtin/maruzen-m822e-v0.1.1-near.glb?inline';
 import stoveFarUrl from '../assets/builtin/maruzen-m822e-v0.1.1-far.glb?inline';
 import type { AssetModel } from '../types';
+import rcs612nNearUrl from '../assets/builtin/sanyoss-rcs612n-white-open-cart-in-reference-v0.1.0-near.glb?inline';
+import rcs612nMidUrl from '../assets/builtin/sanyoss-rcs612n-white-open-cart-in-reference-v0.1.0-mid.glb?inline';
+import rcs612nFarUrl from '../assets/builtin/sanyoss-rcs612n-white-open-cart-in-reference-v0.1.0-far.glb?inline';
 import { authenticateVerifiedNativeAsset, verifiedNativeManifestForPreset, type VerifiedNativeAsset } from './verifiedImportRegistry';
 
 /** Independent, illustrative models bundled in the offline app. Metadata is
@@ -261,6 +264,9 @@ function record(presetId:string,lod:VerifiedNativeAsset['lod'],name:string,url:s
   };
 }
 const records=Object.freeze([
+  record('sanyoss-rcs612n-white-open-cart-in-reference','near','RCS-612N（隔離試験・未採用参考）',rcs612nNearUrl,'0.1.0'),
+  record('sanyoss-rcs612n-white-open-cart-in-reference','mid','RCS-612N（隔離試験・未採用参考）',rcs612nMidUrl,'0.1.0'),
+  record('sanyoss-rcs612n-white-open-cart-in-reference','far','RCS-612N（隔離試験・未採用参考）',rcs612nFarUrl,'0.1.0'),
   record('maruzen-mgtx126f-backguard1000','near','MGTX-126F（組込・公称参考・背板込）',mgtxNominalNearUrl,'0.1.3'),
   record('maruzen-mgtx126f-backguard1000','far','MGTX-126F（組込・軽量公称参考）',mgtxNominalFarUrl,'0.1.3'),
   record('panasonic-sar-es120fu-open-glass','near','SAR-ES120FU（組込・上部開放・空槽）',sarOpenGlassNearUrl,'0.1.2'),

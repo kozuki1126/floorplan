@@ -1,4 +1,5 @@
 import './InspectorReferenceCompact.css';
+import {RCS612N_TRIAL} from '../lib/rcs612nTrialDescriptor';
 import { InspectorOperationGuide } from './InspectorOperationGuide';
 import { CatalogPresetIdentity } from './CatalogPresetIdentity';
 import { FixturePlacementModeControls } from './FixturePlacementModeControls';
@@ -196,6 +197,7 @@ export function FixtureModelReferenceCard({status,legacyUpgradeBlockReason,later
 export function catalogModelAvailability(presetId: string): { label: string; detail: string } {
   const preset = findAssetPreset(presetId);
   const native = catalogNativeManifest(preset);
+  if(presetId===RCS612N_TRIAL.presetId)return {label:'未採用・視覚HOLD／Near候補',detail:'隔離試験のみ。公称参考W1825×D600×H1200、天板FL800推定、実描画未確認、実占有追加条件・カート通過・支持・荷重・施工未確認。'};
   if (!preset || !native) {
     if(presetId==='maruzen-mgtx-126e')return {label:'汎用3D・旧型番参照',detail:'従来MGTX-126EのW1200 D600 H800mmを保持し、新F型の固定背板込み公称モデルとは区別します。既存配置を自動変更しません。'};
     if(presetId==='panasonic-sar-es120fu')return {label:'汎用3D・旧型番参照',detail:'旧登録寸法を保持し、専用の上部開放四面ガラスモデルとは区別します。既存の配置・外観形状を自動変更しません。'};
