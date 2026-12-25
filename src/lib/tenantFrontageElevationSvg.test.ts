@@ -103,3 +103,58 @@ describe('isolated tenant exact-scale elevation only',()=>{
   expect(r).toMatchObject({ok:false,issue:'sheet-content-hold'});expect('svg'in r).toBe(false);
  });
 });
+
+describe('app-authored full UUID schedule lines',()=>{
+ const uuids=[
+  'frontage-457f5d34-03dd-45ed-9df9-7dd18755575b',
+  'frontage-daa1fedf-5497-4ba2-afca-d651bcce7d03',
+  'frontage-d854445b-476e-42c0-95f8-c9fdfba2fd23',
+  'frontage-5ed9bf78-eeaa-4987-bf9d-2fb7df008dc6',
+ ];
+ const sample:TenantFrontageElementV1[]=[
+  panel(uuids[0]!,rect(0,2000.1,0,2600),'glass'),
+  {id:uuids[1]!,kind:'entrance',rect:rect(2000.1,3600.1,0,2100),evidence:unknown},
+  {id:uuids[2]!,kind:'sign',rect:rect(2000.1,3600.1,2200,2490),evidence:unknown},
+  {id:uuids[3]!,kind:'security-shutter',entranceId:uuids[1]!,pose:'closed-reference',rect:rect(2000.1,3600.1,0,2100),evidence:unknown},
+ ];
+ const rowGroups=(svg:string)=>[...svg.matchAll(/<g data-role="component-schedule-row"[^>]*>([\s\S]*?)<\/g>/g)].map(m=>m[0]!);
+ it('uses two exact source ID lines, existing glyph size and physical geometry; dynamic rows fit sources',()=>{
+  const ctx=context(),layout=l(sample),before=JSON.stringify([ctx,layout]),r=ok(ctx,[layout],'edge2'),s=r.svg;
+  expect(r.scale).toBe(50);expect(n(tag(s,'elevation-profile'),'data-frame-paper-width')*50).toBe(8000);
+  const rows=rowGroups(s);expect(rows).toHaveLength(4);
+  const firstY:number[]=[];
+  for(const [i,row] of rows.entries()){
+   const id=uuids[i]!;expect(att(row.split('\n')[0]!,'data-component-id')).toBe(id);
+   const parts=[...row.matchAll(/<text[^>]*data-role="component-id-line"[^>]*>([^<]+)<\/text>/g)];
+   expect(parts).toHaveLength(2);expect(parts.map(x=>x[1]).join('')).toBe(id);expect(parts[0]![1]!.length).toBe(28);expect(parts[1]![1]!.length).toBe(17);
+   expect(parts.every(x=>n(x[0],'font-size')===2.6&&x[1]!.length*2.6<=77&&n(x[0],'x')===25)).toBe(true);
+   const y=n(parts[0]![0],'y');firstY.push(y);expect(n(parts[1]![0],'y')-y).toBeCloseTo(4.6,8);
+   const separator=row.match(/<line[^>]+\/>/)![0];expect(n(separator,'y1')-y).toBeCloseTo(5.8,8);
+  }
+  for(let i=1;i<firstY.length;i++)expect(firstY[i]!-firstY[i-1]!).toBeCloseTo(9.2,8);
+  expect(s).toContain('data-entrance-id="'+uuids[1]+'"');expect(s).toContain('data-station-start-mm="2000.1"');expect(s).toContain('data-station-end-mm="3600.1"');
+  const heading=s.match(/<text[^>]+>根拠参照（出典記載は承認・現地測定の保証ではない）<\/text>/)![0];
+  expect(n(heading,'y')).toBeCloseTo(243.4,8);
+  expect(n(heading,'y')).toBeGreaterThan(firstY.at(-1)!+5.8+2);
+  expect(JSON.stringify([ctx,layout])).toBe(before);
+ });
+ it('mixed short and UUID rows retain one-line size where possible; unknown ID remains exact and no shape',()=>{
+  const e:TenantFrontageElementV1={id:uuids[0]!,kind:'unknown',rect:null,evidence:unknown};
+  const r=ok(context(),[l([panel('short',rect(0,8000,0,2600)),e])],'edge2'),rows=rowGroups(r.svg);
+  expect(rows[0]).not.toContain('component-id-line');expect(rows[0]).toContain('>short</text>');
+  expect(rows[1]).toContain('component-id-line');expect(rows[1]).toContain('data-component-id="'+uuids[0]+'"');
+  expect(groups(r.svg)).toHaveLength(1);
+ });
+ it('arbitrary overlong and non-v4 IDs remain HOLD; wrapped capacity retains strict footer gate',()=>{
+  const build=(es:TenantFrontageElementV1[])=>buildTenantFrontageElevationSvg(context(),[level],[l(es)],'edge2');
+  for(const id of ['x'.repeat(45),uuids[0]!.replace('-45ed-','-55ed-')]){
+   expect(build([panel(id,rect(0,8000,0,2600))])).toMatchObject({ok:false,issue:'sheet-content-hold',reason:'component-table-text:'+id});
+  }
+  const many=Array.from({length:12},(_,i)=>({id:'frontage-00000000-0000-4000-8000-'+String(i).padStart(12,'0'),kind:'unknown' as const,rect:null,evidence:unknown}));
+  expect(build(many)).toMatchObject({ok:false,issue:'sheet-content-hold',reason:'rows-or-source-register'});
+ });
+ it('does not change 1:20 headroom HOLD when corner frontage has overlapping components',()=>{
+  const c=context([{x:0,y:0},{x:8,y:0},{x:8,y:5},{x:5,y:5},{x:5,y:12},{x:0,y:12}],[3]);c.edges[3]!.owner='shared';
+  expect(buildTenantFrontageElevationSvg(c,[level],[l(sample,'edge3')],'edge3')).toMatchObject({ok:false,issue:'sheet-content-hold',reason:'component-callout-headroom'});
+ });
+});

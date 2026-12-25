@@ -86,13 +86,24 @@ export function buildTenantFrontageElevationSvg(
  // and unknown source remain auditable in rows.
  const columns=[{x:10,w:14,title:'番号'},{x:24,w:79,title:'構成 ID'},{x:103,w:50,title:'区分'},{x:153,w:86,title:'station 始 – 終'},{x:239,w:70,title:'FL 下 – 上'},{x:309,w:79,title:'W × H'},{x:388,w:22,title:'根拠'}] as const;
  const fs=2.6,rowH=4.6;
- for(const row of entries)if(row.cells.some((s,i)=>!validText(s)||wide(s,fs)>columns[i]!.w-2))return fail('sheet-content-hold','component-table-text:'+row.e.id);
+ // Only app-authored UUID v4 IDs get two natural lines. Preserve all original
+ // characters, including the original hyphen, and the existing exact ID metadata.
+ // All other cells retain their original conservative width and one-line gate.
+ const idLines=new Map<string,readonly string[]>();
+ for(const row of entries){
+  const full=row.cells[1]!;
+  const wrapped=wide(full,fs)>columns[1]!.w-2&&/^frontage-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(full)
+   ?[full.slice(0,28),full.slice(28)]:[full];
+  if(wrapped.join('')!==full||wrapped.some(s=>!validText(s)||wide(s,fs)>columns[1]!.w-2)
+    ||row.cells.some((s,i)=>i!==1&&(!validText(s)||wide(s,fs)>columns[i]!.w-2)))return fail('sheet-content-hold','component-table-text:'+row.e.id);
+  idLines.set(row.e.id,wrapped);
+ }
  const sourceRows=sources.flatMap((e,i)=>{
   const s=evidenceText(e);
   if(!validText(s))return [{invalid:true,mark:'',text:''}];
   return wraps(s,376,fs).map((t,j)=>({invalid:false,mark:j===0?'S'+(i+1):'',text:t}));
  });
- const tableEnd=PAGE.tableTop+7+(entries.length+1)*rowH,sourceStart=tableEnd+4,sourceEnd=sourceStart+sourceRows.length*rowH;
+ const tableEnd=PAGE.tableTop+7+(1+entries.reduce((n,r)=>n+idLines.get(r.e.id)!.length,0))*rowH,sourceStart=tableEnd+4,sourceEnd=sourceStart+sourceRows.length*rowH;
  if(sourceRows.some(r=>r.invalid)||sourceEnd>PAGE.footerTop-4)return fail('sheet-content-hold','rows-or-source-register');
  const a:string[]=[`<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 420 297" font-family="'Noto Sans CJK JP','Yu Gothic',Meiryo,sans-serif" fill="#25343a" data-profile="${TENANT_ELEVATION_PROFILE}" data-scale-denominator="${scale}" data-scale-unit="paper-mm" data-layout-id="${xml(layout.id)}" data-edge-id="${xml(edgeId)}" data-level-id="${xml(frame.levelId)}" data-owner="${frame.owner}" data-length-mm-exact="${number(width)}" data-height-mm-exact="${number(height)}" data-fl0-building-mm="${number(fl0)}" data-view-reversed="${frame.viewReversed}" data-scope="concept-only-not-approved-not-construction">`,
   '<rect width="420" height="297" fill="#fffef9"/>',
@@ -220,9 +231,13 @@ export function buildTenantFrontageElevationSvg(
  yy+=rowH;
  for(const row of entries){
   a.push(`<g data-role="component-schedule-row" data-component-id="${xml(row.e.id)}" data-component-role="${row.key}" data-evidence="${row.e.evidence.state}">`);
-  row.cells.forEach((c,i)=>a.push(text(columns[i]!.x+1,yy,c,fs)));
-  a.push(line(10,yy+1.2,410,yy+1.2,'stroke="#c8d0d1" stroke-width=".15"'),'</g>');
-  yy+=rowH;
+  const ids=idLines.get(row.e.id)!;
+  row.cells.forEach((c,i)=>{
+   if(i===1&&ids.length>1)ids.forEach((part,j)=>a.push(text(columns[i]!.x+1,yy+j*rowH,part,fs,` data-role="component-id-line" data-line-index="${j}"`)));
+   else a.push(text(columns[i]!.x+1,yy,c,fs));
+  });
+  a.push(line(10,yy+(ids.length-1)*rowH+1.2,410,yy+(ids.length-1)*rowH+1.2,'stroke="#c8d0d1" stroke-width=".15"'),'</g>');
+  yy+=ids.length*rowH;
  }
  a.push(text(10,sourceStart-1,'根拠参照（出典記載は承認・現地測定の保証ではない）',2.8,' font-weight="bold"'));
  let sy=sourceStart+rowH;
