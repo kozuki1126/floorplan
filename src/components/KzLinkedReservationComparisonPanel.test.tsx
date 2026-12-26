@@ -47,6 +47,16 @@ describe('KZ linked compact metric grid: closed original disclosure plus optiona
    expect(standalone).toContain('連結 '+l+'：900 × 876 × '+h+' mm／資料税抜 '+lp+' 円（未登録・単独不可）');
    expect(standalone).toContain('https://www.store-express.com/shop/g/g'+b+'/');expect(standalone).toContain('https://www.store-express.com/shop/g/g'+l+'/');
   }
+  expect(standalone.match(/data-role="kz-link-model-reference"/g)).toHaveLength(1);
+  expect(standalone.split('data-role="kz-link-source-details"')[0]).not.toContain('data-role="kz-link-model-reference"');
+  expect(standalone).toContain('data-model-state="local-static-visual-reference-only"');
+  expect(standalone).toContain('data-reference-raw-sha256="7d51340c68d0f58226f7af352eb77c68605d54b00dae687b108d479a2bd8f028"');
+  expect(standalone).toContain('data-reference-front-sha256="5251e1af104bcec6399cec35f843aeacf3afec74154b74a357a53aa4500fddcb"');
+  expect(standalone).toContain('data-reference-oblique-sha256="eac6c062fc3ea550f4597086b2fa0d78f221ce0c998eca518815dd10831025df"');
+  expect(standalone).toContain('data-reference-h1650-raw-sha256="79ff04d8b3ee5157f6a135b6cd3c2b76622f0351d2a3a0e601ae4d10b79d94f1"');
+  expect(standalone).toContain('data-reference-h1650-front-sha256="6f97884a3c66e25dabc67a8e38619348f341df57213de3fbbd30a85d0017da76"');
+  expect(standalone).toContain('data-reference-h1650-oblique-sha256="9d9b5fcc3ac87951f720e04110c9206f513ac045689ee197c3476db9bd87f82a"');
+  expect(standalone).toContain('H1200／1650：局所描画確認（公称W900／モデルW899.8、仮連結W1826・隙間0.2 mm）。実接合・施工未確認。');
   expect(standalone).toContain('算術例のみ・数量／概算へ加算なし。');expect(standalone).toContain('接合爪・締結・設置未確認。混高／ボード／エンド対象外。');
   expect(standalone).toContain('混高・ボード・エンドの適合は対象外。');expect(standalone).toContain('別棚BL-049（61-27-11-6）は既存柱参考形状との干渉HOLD（6 mm）');
   expect(standalone).toContain('https://www.store-express.com/img/goods/D2/61-651-4_d2.jpg');expect(standalone).toContain('https://www.store-express.com/pdf/KZKS_assembly-instructions.pdf#page=4');
@@ -60,7 +70,7 @@ describe('KZ linked compact metric grid: closed original disclosure plus optiona
   const doc=await load(id),r=doc.project.planningReference!,key=id==='convenience'?'gondola':'endcap',g=r.gaps.find(x=>x.key===key)!;
   for(const v of [kzLinkedReservationComparison(r,g,doc.project,'edited-layout','level_ground'),kzLinkedReservationComparison(r,g,doc.project,'source-level-missing','level_ground'),kzLinkedReservationComparison(r,g,doc.project,'original-layout','other')]){
    expect(v?.state).toBe('hold');if(!v)throw Error('HOLD absent');
-   const html=renderToStaticMarkup(<KzLinkedReservationComparisonPanel readout={v}/>);expect(html).toContain('data-state="hold" role="status"');expect(html).not.toMatch(/<details|<a |data-kz-link-height|円|1826/);
+   const html=renderToStaticMarkup(<KzLinkedReservationComparisonPanel readout={v}/>);expect(html).toContain('data-state="hold" role="status"');expect(html).not.toMatch(/<details|<a |data-kz-link-height|kz-link-model-reference|円|1826/);
   }
  });
  it('existing source comparisons remain independent',async()=>{

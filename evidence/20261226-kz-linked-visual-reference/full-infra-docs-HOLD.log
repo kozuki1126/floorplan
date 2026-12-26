@@ -1,0 +1,48 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> floorplan@3.0.0 test
+> node scripts/check-doc-links.mjs && vitest run --exclude "evidence/**" --maxWorkers=2
+
+Broken documentation links:
+/workspace/scratch/ccdb7c42ce26/kz-both-reference-current1063/docs/14_3D性能測定契約.md -> ../evidence/performance/round12-1-quality-gate.json
+/workspace/scratch/ccdb7c42ce26/kz-both-reference-current1063/docs/AAA_CONTINUOUS_CHECKPOINT_20261224.md -> ../evidence/aaa-20261224-1040/full-suite-final.log
+/workspace/scratch/ccdb7c42ce26/kz-both-reference-current1063/docs/AAA_CONTINUOUS_CHECKPOINT_20261224.md -> ../evidence/aaa-20261224-1040/sink-actual.zip
+/workspace/scratch/ccdb7c42ce26/kz-both-reference-current1063/docs/AAA_CONTINUOUS_CHECKPOINT_20261224.md -> ../evidence/aaa-20261224-1040/ceiling-ledger-actual.zip
+/workspace/scratch/ccdb7c42ce26/kz-both-reference-current1063/docs/AAA_ROUND11_STATUS_AND_ROADMAP.md -> ../artifacts/round11-final-report/facade-all-floors-front.png
+/workspace/scratch/ccdb7c42ce26/kz-both-reference-current1063/docs/AAA_ROUND11_STATUS_AND_ROADMAP.md -> ../artifacts/round11-final-report/facade-base-floor-front.png
+/workspace/scratch/ccdb7c42ce26/kz-both-reference-current1063/docs/AAA_ROUND11_STATUS_AND_ROADMAP.md -> ../artifacts/round11-final-report/facade-top-floor-front.png
+/workspace/scratch/ccdb7c42ce26/kz-both-reference-current1063/docs/AAA_ROUND11_STATUS_AND_ROADMAP.md -> ../artifacts/round11-final-report/plan-2f-facade-vertical.png
+/workspace/scratch/ccdb7c42ce26/kz-both-reference-current1063/docs/AAA_ROUND12_1_STATUS_AND_ROADMAP.md -> ../evidence/visual/round12-1/01-presentation-all-level-iso-panels-closed.jpg
+/workspace/scratch/ccdb7c42ce26/kz-both-reference-current1063/docs/AAA_ROUND12_1_STATUS_AND_ROADMAP.md -> ../evidence/visual/round12-1/02-front-facade-panel-open.jpg
+/workspace/scratch/ccdb7c42ce26/kz-both-reference-current1063/docs/AAA_ROUND12_1_STATUS_AND_ROADMAP.md -> ../evidence/visual/round12-1/03-front-stair-specs.jpg
+/workspace/scratch/ccdb7c42ce26/kz-both-reference-current1063/docs/AAA_ROUND12_1_STATUS_AND_ROADMAP.md -> ../evidence/visual/round12-1/04-front-ev-specs.jpg
+/workspace/scratch/ccdb7c42ce26/kz-both-reference-current1063/docs/AAA_ROUND12_1_STATUS_AND_ROADMAP.md -> ../evidence/visual/round12-1/05-work-split-ui.jpg
+/workspace/scratch/ccdb7c42ce26/kz-both-reference-current1063/docs/AAA_ROUND12_1_STATUS_AND_ROADMAP.md -> ../artifacts/round12-strict-audit/post/round121-camera-split-front-fixed.png
+/workspace/scratch/ccdb7c42ce26/kz-both-reference-current1063/docs/AAA_ROUND12_1_STATUS_AND_ROADMAP.md -> ../artifacts/round12-strict-audit/post/round121-camera-full-front-all-levels-fixed.png
+/workspace/scratch/ccdb7c42ce26/kz-both-reference-current1063/docs/AAA_ROUND12_1_STATUS_AND_ROADMAP.md -> ../artifacts/round12-strict-audit/post/round121-camera-full-iso-all-levels-fixed.png
+/workspace/scratch/ccdb7c42ce26/kz-both-reference-current1063/docs/AAA_ROUND12_1_STATUS_AND_ROADMAP.md -> ../evidence/performance/round12-1-quality-gate.json
+/workspace/scratch/ccdb7c42ce26/kz-both-reference-current1063/docs/AAA_ROUND12_2_CHECKPOINT.md -> ../evidence/visual/round12-1/01-presentation-all-level-iso-panels-closed.jpg
+/workspace/scratch/ccdb7c42ce26/kz-both-reference-current1063/docs/AAA_ROUND12_2_CHECKPOINT.md -> ../evidence/visual/round12-1/02-front-facade-panel-open.jpg
+/workspace/scratch/ccdb7c42ce26/kz-both-reference-current1063/docs/AAA_ROUND12_2_CHECKPOINT.md -> ../evidence/visual/round12-1/03-front-stair-specs.jpg
+/workspace/scratch/ccdb7c42ce26/kz-both-reference-current1063/docs/AAA_ROUND12_2_CHECKPOINT.md -> ../evidence/visual/round12-1/04-front-ev-specs.jpg
+/workspace/scratch/ccdb7c42ce26/kz-both-reference-current1063/docs/AAA_ROUND12_2_CHECKPOINT.md -> ../evidence/performance/round12-2-checkpoint-diagnostic.json
+/workspace/scratch/ccdb7c42ce26/kz-both-reference-current1063/docs/AAA_ROUND12_STATUS_AND_ROADMAP.md -> ../artifacts/round12-strict-audit/post/desktop-1280-reference-metrics-100-reachability.png
+/workspace/scratch/ccdb7c42ce26/kz-both-reference-current1063/docs/AAA_ROUND12_STATUS_AND_ROADMAP.md -> ../artifacts/round12-strict-audit/post/final-desktop-1680x960-split-after-home-reset.png
+/workspace/scratch/ccdb7c42ce26/kz-both-reference-current1063/docs/AAA_ROUND12_STATUS_AND_ROADMAP.md -> ../artifacts/round12-strict-audit/post/final-desktop-1680x960-facade-front-after-home.png
+/workspace/scratch/ccdb7c42ce26/kz-both-reference-current1063/docs/AAA_ROUND12_STATUS_AND_ROADMAP.md -> ../artifacts/round12-strict-audit/post/final-desktop-1680x960-stair-ev-isometric.png
+/workspace/scratch/ccdb7c42ce26/kz-both-reference-current1063/docs/AAA_ROUND12_STATUS_AND_ROADMAP.md -> ../artifacts/round12-strict-audit/post/mobile-390x844-full-building-validation-100.png
+/workspace/scratch/ccdb7c42ce26/kz-both-reference-current1063/docs/AAA_ROUND12_STATUS_AND_ROADMAP.md -> ../artifacts/round12-strict-audit/post/final-desktop-1280-presentation-cold-ready-4825ms.png
+/workspace/scratch/ccdb7c42ce26/kz-both-reference-current1063/docs/AAA_ROUND12_STATUS_AND_ROADMAP.md -> ../evidence/round10/artifact-manifest.json
+/workspace/scratch/ccdb7c42ce26/kz-both-reference-current1063/docs/AAA_ROUND13_CHECKPOINT.md -> ../artifacts/jis-a3-final/floorplan-a3-pdf-current.png
+/workspace/scratch/ccdb7c42ce26/kz-both-reference-current1063/docs/AAA_ROUND13_CHECKPOINT.md -> ../artifacts/round13-final-hq.png
+/workspace/scratch/ccdb7c42ce26/kz-both-reference-current1063/docs/AAA_ROUND14_CHECKPOINT.md -> ../evidence/performance/round14-standardized-profile-1.json
+/workspace/scratch/ccdb7c42ce26/kz-both-reference-current1063/docs/AAA_ROUND15_CHECKPOINT.md -> ../evidence/round15/visual/visual-capture.json
+/workspace/scratch/ccdb7c42ce26/kz-both-reference-current1063/docs/AAA_ROUND15_CHECKPOINT.md -> ../evidence/round15/performance/quality-gate-r15c.json
+/workspace/scratch/ccdb7c42ce26/kz-both-reference-current1063/docs/AAA_ROUND15_CHECKPOINT.md -> ../evidence/round15/mobile/mobile-acceptance.json
+/workspace/scratch/ccdb7c42ce26/kz-both-reference-current1063/docs/AAA_ROUND15_CHECKPOINT.md -> ../evidence/round15/export/runs/run-1.json
+/workspace/scratch/ccdb7c42ce26/kz-both-reference-current1063/docs/AAA_ROUND15_CHECKPOINT.md -> ../evidence/round15/performance/quality-gate-r15c.json
+/workspace/scratch/ccdb7c42ce26/kz-both-reference-current1063/docs/AAA_ROUND9_PLAN.md -> ../evidence/round9/README.md
+/workspace/scratch/ccdb7c42ce26/kz-both-reference-current1063/docs/AAA_SCORECARD.md -> ../evidence/round3/README.md
+/workspace/scratch/ccdb7c42ce26/kz-both-reference-current1063/docs/AAA_SCORECARD.md -> ../evidence/round4/README.md
+/workspace/scratch/ccdb7c42ce26/kz-both-reference-current1063/docs/AAA_SCORECARD.md -> ../evidence/round5/README.md
+/workspace/scratch/ccdb7c42ce26/kz-both-reference-current1063/docs/AAA_SCORECARD.md -> ../evidence/round9/README.md
