@@ -745,6 +745,7 @@ export function validate(
               targetType: 'fixture',
               category: 'geometry',
               ruleId: 'geometry.fixture.collision',
+              diagnosticId: fixturePairDiagnosticId('geometry.fixture.collision', b.fixture.levelId, a.fixture.id, b.fixture.id),
             });
           }
           continue;
@@ -764,6 +765,7 @@ export function validate(
               targetType: 'fixture',
               category: 'geometry',
               ruleId: 'geometry.fixture.clearance',
+              diagnosticId: fixturePairDiagnosticId('geometry.fixture.clearance', b.fixture.levelId, a.fixture.id, b.fixture.id),
             });
           }
         }
@@ -952,6 +954,31 @@ export function validate(
   const representedPenalty = scopedIssues.reduce((sum, issue) => sum + PENALTY[issue.severity], 0);
   const score = Math.max(0, Math.min(100, Math.round(100 - representedPenalty - rawBoundedPenalty + representedBoundedPenalty)));
   return { issues: scopedIssues, score };
+}
+
+/**
+ * Stable authored pair identity, independent of display names, distance rounding
+ * and input permutation. The legacy target remains b (the inspected fixture).
+ * Encode UTF-16 code units injectively; no delimiter ambiguity or hash collision
+ * within this new pair namespace, including imported unusual identifier strings.
+ * Only represented pair diagnostics receive this ID; counts, scoring and shapes
+ * are untouched. Old transient pair IDs intentionally change on revalidation.
+ */
+export function fixturePairDiagnosticId(
+  ruleId: 'geometry.fixture.collision' | 'geometry.fixture.clearance',
+  levelId: string,
+  firstFixtureId: string,
+  secondFixtureId: string,
+): string {
+  const pair = [firstFixtureId, secondFixtureId].sort();
+  const encode = (value: string) => {
+    let result = '';
+    for (let index = 0; index < value.length; index += 1) {
+      result += value.charCodeAt(index).toString(16).padStart(4, '0');
+    }
+    return result;
+  };
+  return 'fixture_pair_' + [ruleId, levelId, ...pair].map(encode).join('_');
 }
 
 function fixtureClearance(a: Fixture, b: Fixture): number {

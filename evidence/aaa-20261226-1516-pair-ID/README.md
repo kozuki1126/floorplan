@@ -1,0 +1,3 @@
+# Validation pair identity fix current TEMPO runtime
+
+Current source two paths only; build a4199ba666c408481c755482290f62c903633d5a169c78f2b7e3e24bf977df34, full374/3998 PASS. Fresh 320/1440 A0/B/A1 protocol516+48 independent cross. Old expected-negative 44 rows/38 unique (5 duplicate groups, 6 repeats) → candidate44 rows/44 unique → old44/38, all11 affected rows select exactly one candidate row vs multiple old, same primary focus target & actual SVG overlay geometry. Warning text/severity/score/order/count/geometry and 6 ordinary raw downloads unchanged. No compact rule ID UI candidate mixed. Previously derived IDs for pair issues change on revalidation. No main or deployment.

@@ -6,7 +6,8 @@ import { createDefaultProject, generateZones } from '../data/templates';
 import { createCeiling, createDefaultLevel, createOpening, createWall } from '../data/architecture';
 import type { Fixture, Level, Obstacle, Opening, StoreProject, VerticalConnection, Zone } from '../types';
 import { orientedFixtureFront, pointInPolygon, polygonInsidePolygon, shellPolygon } from './geometry';
-import { validate, validateDesignScope } from './validate';
+import { fixturePairDiagnosticId, validate, validateDesignScope } from './validate';
+import { validationIssueStableId, validationIssueSourceSelection } from './validationFocus';
 
 const STRICT_PERFORMANCE = import.meta.env.VITE_FLOORPLAN_STRICT_PERF === '1';
 
@@ -26,6 +27,41 @@ function zone(id: string, name: string, levelId: string): Zone {
     notes: '',
   };
 }
+
+describe('represented fixture pair diagnostic identity', () => {
+  it('is canonical under fixture permutation and distinct for each rule, level and both source ids', () => {
+    const c='geometry.fixture.collision' as const, d='geometry.fixture.clearance' as const;
+    const id=(level:string,a:string,b:string)=>fixturePairDiagnosticId(c,level,a,b);
+    expect(id('1階','a','b')).toBe(id('1階','b','a'));
+    const distinct=[id('1階','a','b'),id('1階','a','c'),id('2階','a','b'),fixturePairDiagnosticId(d,'1階','a','b'),
+      id('1階','a_b','c'),id('1階','a','b_c'),id('1階','a\uD800','b'),id('1階','a\uFFFD','b')];
+    expect(new Set(distinct).size).toBe(distinct.length);
+    expect(distinct.every(x=>/^fixture_pair_[0-9a-f_]+$/.test(x))).toBe(true);
+  });
+  it.each(['geometry.fixture.collision','geometry.fixture.clearance'] as const)('preserves two distinct same-message %s rows and b focus across input permutations', ruleId => {
+    const project={...createDefaultProject('retail'),frontage:10,depth:10};
+    const base={...createFixture('shelf',2,2),levelId:'level_ground',rotation:0,width:1,depth:1,height:1,placementMode:'floor' as const,name:'同名棚'};
+    const collision=ruleId==='geometry.fixture.collision';
+    const fixtures: Fixture[]=[{...base,id:'pair-a',x:2,y:2},{...base,id:'pair-b',x:2,y:collision?2:3},{...base,id:'pair-c',x:collision?2:3.2,y:collision?2:2.5}];
+    const get=(xs:Fixture[])=>validate(project,[],xs);
+    const original=get(fixtures),permuted=get([fixtures[2],fixtures[0],fixtures[1]]);
+    const pairRows=(r:ReturnType<typeof validate>)=>r.issues.filter(x=>x.ruleId===ruleId);
+    const rows=pairRows(original),sameTarget=rows.filter(x=>x.targetId==='pair-c');
+    expect(rows).toHaveLength(3);
+    expect(sameTarget).toHaveLength(2);
+    expect(new Set(sameTarget.map(x=>x.message)).size).toBe(1);
+    expect(sameTarget[0].message).toBe(collision?'什器「同名棚」と「同名棚」が実形状で干渉しています':'什器「同名棚」と「同名棚」の実離隔が0.20mです（0.75m以上を推奨）');
+    expect(rows.every(x=>x.severity==='warn'&&x.category==='geometry'&&x.levelId==='level_ground'&&x.targetType==='fixture')).toBe(true);
+    expect(new Set(rows.map(validationIssueStableId)).size).toBe(3);
+    expect(new Set(sameTarget.map(validationIssueStableId))).toEqual(new Set([
+      fixturePairDiagnosticId(ruleId,'level_ground','pair-a','pair-c'),
+      fixturePairDiagnosticId(ruleId,'level_ground','pair-b','pair-c'),
+    ]));
+    expect(sameTarget.map(validationIssueSourceSelection)).toEqual([{type:'fixture',id:'pair-c'},{type:'fixture',id:'pair-c'}]);
+    expect(pairRows(permuted)).toEqual(rows);
+    expect(permuted.score).toBe(original.score);
+  });
+});
 
 describe('multi-level validation', () => {
   it('rejects a non-zero-area self-intersecting zone polygon', () => {

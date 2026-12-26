@@ -1,0 +1,521 @@
+{
+  "scope": "predeclared exact source-derived pair ID order from live A0 original DOM 44/38; rule/level/canonical pair all fields. Only 24 represented collision/clearance IDs change; other20 exact. Candidate validation source static target passed, actual pending.",
+  "sourceOriginalDocSHA256": "3ee42ad00206cd7eb65761f1779326383f0b69012a6f7a4b7049ce75dc7673e5",
+  "expectedOldUnique": 38,
+  "expectedNewUnique": 44,
+  "pairRows": 24,
+  "rows": [
+    {
+      "index": 0,
+      "oldId": "validation_l1xuyf",
+      "newId": "validation_l1xuyf",
+      "message": "閉室「搬入 z1」に床まで通れる扉・通路開口がありません。建具と開閉軌跡を設定してください",
+      "ruleText": "geometry / geometry.room.passable-opening",
+      "severity": "lucide lucide-octagon-alert issue-icon error",
+      "target": null,
+      "pair": null
+    },
+    {
+      "index": 1,
+      "oldId": "validation_1ogge1x",
+      "newId": "validation_1ogge1x",
+      "message": "閉室「バックヤード z2」に床まで通れる扉・通路開口がありません。建具と開閉軌跡を設定してください",
+      "ruleText": "geometry / geometry.room.passable-opening",
+      "severity": "lucide lucide-octagon-alert issue-icon error",
+      "target": null,
+      "pair": null
+    },
+    {
+      "index": 2,
+      "oldId": "validation_1alc4gz",
+      "newId": "validation_1alc4gz",
+      "message": "「搬入 z1」に必要な荷受棚が配置されていません",
+      "ruleText": "equipment / equipment.fixture.required-receiving",
+      "severity": "lucide lucide-octagon-alert issue-icon error",
+      "target": null,
+      "pair": null
+    },
+    {
+      "index": 3,
+      "oldId": "validation_2v1629",
+      "newId": "validation_2v1629",
+      "message": "「日配・チルド z3」に必要な冷蔵ケースが配置されていません",
+      "ruleText": "equipment / equipment.fixture.required-dairy",
+      "severity": "lucide lucide-octagon-alert issue-icon error",
+      "target": null,
+      "pair": null
+    },
+    {
+      "index": 4,
+      "oldId": "validation_8pz7v0",
+      "newId": "validation_8pz7v0",
+      "message": "「売場 z4」に必要な売場什器が配置されていません",
+      "ruleText": "equipment / equipment.fixture.required-sales",
+      "severity": "lucide lucide-octagon-alert issue-icon error",
+      "target": null,
+      "pair": null
+    },
+    {
+      "index": 5,
+      "oldId": "validation_kurqu",
+      "newId": "validation_kurqu",
+      "message": "「青果 z5」に必要な青果陳列什器が配置されていません",
+      "ruleText": "equipment / equipment.fixture.required-produce",
+      "severity": "lucide lucide-octagon-alert issue-icon error",
+      "target": null,
+      "pair": null
+    },
+    {
+      "index": 6,
+      "oldId": "validation_cg0hus",
+      "newId": "validation_cg0hus",
+      "message": "「レジ z6」に必要なレジが配置されていません",
+      "ruleText": "equipment / equipment.fixture.required-checkout",
+      "severity": "lucide lucide-octagon-alert issue-icon error",
+      "target": null,
+      "pair": null
+    },
+    {
+      "index": 7,
+      "oldId": "validation_1j2pm1a",
+      "newId": "fixture_pair_00670065006f006d0065007400720079002e0066006900780074007500720065002e0063006c0065006100720061006e00630065_006c006500760065006c005f00670072006f0075006e0064_0066006900780074007500720065002d006d0069006e0069002d00730075007000650072002d006d007000720033002d0072006500630065006900760069006e0067002d0074007200690061006c002d0070006f00730030_0066006900780074007500720065002d006d0069006e0069002d00730075007000650072002d006d007000720033002d0072006500630065006900760069006e0067002d0074007200690061006c002d0070006f00730031",
+      "message": "什器「1人制レーンチェックアウト WebSpeezaSL-S」と「1人制レーンチェックアウト WebSpeezaSL-S」の実離隔が0.40mです（0.75m以上を推奨）",
+      "ruleText": "geometry / geometry.fixture.clearance",
+      "severity": "lucide lucide-triangle-alert issue-icon warn",
+      "target": "fixture-mini-super-mpr3-receiving-trial-pos1",
+      "pair": [
+        "fixture-mini-super-mpr3-receiving-trial-pos0",
+        "fixture-mini-super-mpr3-receiving-trial-pos1"
+      ]
+    },
+    {
+      "index": 8,
+      "oldId": "validation_1jrcnp5",
+      "newId": "fixture_pair_00670065006f006d0065007400720079002e0066006900780074007500720065002e0063006c0065006100720061006e00630065_006c006500760065006c005f00670072006f0075006e0064_0066006900780074007500720065002d006d0069006e0069002d00730075007000650072002d006d007000720033002d0072006500630065006900760069006e0067002d0074007200690061006c002d0070006f00730031_0066006900780074007500720065002d006d0069006e0069002d00730075007000650072002d006d007000720033002d0072006500630065006900760069006e0067002d0074007200690061006c002d0070006f00730032",
+      "message": "什器「1人制レーンチェックアウト WebSpeezaSL-S」と「1人制レーンチェックアウト WebSpeezaSL-S」の実離隔が0.40mです（0.75m以上を推奨）",
+      "ruleText": "geometry / geometry.fixture.clearance",
+      "severity": "lucide lucide-triangle-alert issue-icon warn",
+      "target": "fixture-mini-super-mpr3-receiving-trial-pos2",
+      "pair": [
+        "fixture-mini-super-mpr3-receiving-trial-pos1",
+        "fixture-mini-super-mpr3-receiving-trial-pos2"
+      ]
+    },
+    {
+      "index": 9,
+      "oldId": "validation_rgissp",
+      "newId": "fixture_pair_00670065006f006d0065007400720079002e0066006900780074007500720065002e0063006c0065006100720061006e00630065_006c006500760065006c005f00670072006f0075006e0064_0066006900780074007500720065002d006d0069006e0069002d00730075007000650072002d006d007000720033002d0072006500630065006900760069006e0067002d0074007200690061006c002d00670030002d00300061_0066006900780074007500720065002d006d0069006e0069002d00730075007000650072002d006d007000720033002d0072006500630065006900760069006e0067002d0074007200690061006c002d00670030002d00310061",
+      "message": "什器「ZAP A25706 片面メッシュ スタート（基台のみ）」と「ZAP A25706 片面メッシュ スタート（基台のみ）」の実離隔が0.00mです（0.75m以上を推奨）",
+      "ruleText": "geometry / geometry.fixture.clearance",
+      "severity": "lucide lucide-triangle-alert issue-icon warn",
+      "target": "fixture-mini-super-mpr3-receiving-trial-g0-1a",
+      "pair": [
+        "fixture-mini-super-mpr3-receiving-trial-g0-0a",
+        "fixture-mini-super-mpr3-receiving-trial-g0-1a"
+      ]
+    },
+    {
+      "index": 10,
+      "oldId": "validation_1bqo0sn",
+      "newId": "fixture_pair_00670065006f006d0065007400720079002e0066006900780074007500720065002e0063006f006c006c006900730069006f006e_006c006500760065006c005f00670072006f0075006e0064_0066006900780074007500720065002d006d0069006e0069002d00730075007000650072002d006d007000720033002d0072006500630065006900760069006e0067002d0074007200690061006c002d00670030002d00300061_0066006900780074007500720065002d006d0069006e0069002d00730075007000650072002d006d007000720033002d0072006500630065006900760069006e0067002d0074007200690061006c002d00670030002d00300062",
+      "message": "什器「ZAP A25706 片面メッシュ スタート（基台のみ）」と「ZAP A25706 片面メッシュ スタート（基台のみ）」が実形状で干渉しています",
+      "ruleText": "geometry / geometry.fixture.collision",
+      "severity": "lucide lucide-triangle-alert issue-icon warn",
+      "target": "fixture-mini-super-mpr3-receiving-trial-g0-0b",
+      "pair": [
+        "fixture-mini-super-mpr3-receiving-trial-g0-0a",
+        "fixture-mini-super-mpr3-receiving-trial-g0-0b"
+      ]
+    },
+    {
+      "index": 11,
+      "oldId": "validation_moyswu",
+      "newId": "fixture_pair_00670065006f006d0065007400720079002e0066006900780074007500720065002e0063006c0065006100720061006e00630065_006c006500760065006c005f00670072006f0075006e0064_0066006900780074007500720065002d006d0069006e0069002d00730075007000650072002d006d007000720033002d0072006500630065006900760069006e0067002d0074007200690061006c002d00670030002d00300061_0066006900780074007500720065002d006d0069006e0069002d00730075007000650072002d006d007000720033002d0072006500630065006900760069006e0067002d0074007200690061006c002d00670030002d00310062",
+      "message": "什器「ZAP A25706 片面メッシュ スタート（基台のみ）」と「ZAP A25706 片面メッシュ スタート（基台のみ）」の実離隔が0.00mです（0.75m以上を推奨）",
+      "ruleText": "geometry / geometry.fixture.clearance",
+      "severity": "lucide lucide-triangle-alert issue-icon warn",
+      "target": "fixture-mini-super-mpr3-receiving-trial-g0-1b",
+      "pair": [
+        "fixture-mini-super-mpr3-receiving-trial-g0-0a",
+        "fixture-mini-super-mpr3-receiving-trial-g0-1b"
+      ]
+    },
+    {
+      "index": 12,
+      "oldId": "validation_2hcwaw",
+      "newId": "fixture_pair_00670065006f006d0065007400720079002e0066006900780074007500720065002e0063006c0065006100720061006e00630065_006c006500760065006c005f00670072006f0075006e0064_0066006900780074007500720065002d006d0069006e0069002d00730075007000650072002d006d007000720033002d0072006500630065006900760069006e0067002d0074007200690061006c002d00670030002d00310061_0066006900780074007500720065002d006d0069006e0069002d00730075007000650072002d006d007000720033002d0072006500630065006900760069006e0067002d0074007200690061006c002d00670030002d00320061",
+      "message": "什器「ZAP A25706 片面メッシュ スタート（基台のみ）」と「ZAP A25706 片面メッシュ スタート（基台のみ）」の実離隔が0.00mです（0.75m以上を推奨）",
+      "ruleText": "geometry / geometry.fixture.clearance",
+      "severity": "lucide lucide-triangle-alert issue-icon warn",
+      "target": "fixture-mini-super-mpr3-receiving-trial-g0-2a",
+      "pair": [
+        "fixture-mini-super-mpr3-receiving-trial-g0-1a",
+        "fixture-mini-super-mpr3-receiving-trial-g0-2a"
+      ]
+    },
+    {
+      "index": 13,
+      "oldId": "validation_1dzhmnt",
+      "newId": "fixture_pair_00670065006f006d0065007400720079002e0066006900780074007500720065002e0063006c0065006100720061006e00630065_006c006500760065006c005f00670072006f0075006e0064_0066006900780074007500720065002d006d0069006e0069002d00730075007000650072002d006d007000720033002d0072006500630065006900760069006e0067002d0074007200690061006c002d00670030002d00300062_0066006900780074007500720065002d006d0069006e0069002d00730075007000650072002d006d007000720033002d0072006500630065006900760069006e0067002d0074007200690061006c002d00670030002d00310061",
+      "message": "什器「ZAP A25706 片面メッシュ スタート（基台のみ）」と「ZAP A25706 片面メッシュ スタート（基台のみ）」の実離隔が0.00mです（0.75m以上を推奨）",
+      "ruleText": "geometry / geometry.fixture.clearance",
+      "severity": "lucide lucide-triangle-alert issue-icon warn",
+      "target": "fixture-mini-super-mpr3-receiving-trial-g0-0b",
+      "pair": [
+        "fixture-mini-super-mpr3-receiving-trial-g0-1a",
+        "fixture-mini-super-mpr3-receiving-trial-g0-0b"
+      ]
+    },
+    {
+      "index": 14,
+      "oldId": "validation_103zww",
+      "newId": "fixture_pair_00670065006f006d0065007400720079002e0066006900780074007500720065002e0063006f006c006c006900730069006f006e_006c006500760065006c005f00670072006f0075006e0064_0066006900780074007500720065002d006d0069006e0069002d00730075007000650072002d006d007000720033002d0072006500630065006900760069006e0067002d0074007200690061006c002d00670030002d00310061_0066006900780074007500720065002d006d0069006e0069002d00730075007000650072002d006d007000720033002d0072006500630065006900760069006e0067002d0074007200690061006c002d00670030002d00310062",
+      "message": "什器「ZAP A25706 片面メッシュ スタート（基台のみ）」と「ZAP A25706 片面メッシュ スタート（基台のみ）」が実形状で干渉しています",
+      "ruleText": "geometry / geometry.fixture.collision",
+      "severity": "lucide lucide-triangle-alert issue-icon warn",
+      "target": "fixture-mini-super-mpr3-receiving-trial-g0-1b",
+      "pair": [
+        "fixture-mini-super-mpr3-receiving-trial-g0-1a",
+        "fixture-mini-super-mpr3-receiving-trial-g0-1b"
+      ]
+    },
+    {
+      "index": 15,
+      "oldId": "validation_6ljedb",
+      "newId": "fixture_pair_00670065006f006d0065007400720079002e0066006900780074007500720065002e0063006c0065006100720061006e00630065_006c006500760065006c005f00670072006f0075006e0064_0066006900780074007500720065002d006d0069006e0069002d00730075007000650072002d006d007000720033002d0072006500630065006900760069006e0067002d0074007200690061006c002d00670030002d00310061_0066006900780074007500720065002d006d0069006e0069002d00730075007000650072002d006d007000720033002d0072006500630065006900760069006e0067002d0074007200690061006c002d00670030002d00320062",
+      "message": "什器「ZAP A25706 片面メッシュ スタート（基台のみ）」と「ZAP A25706 片面メッシュ スタート（基台のみ）」の実離隔が0.00mです（0.75m以上を推奨）",
+      "ruleText": "geometry / geometry.fixture.clearance",
+      "severity": "lucide lucide-triangle-alert issue-icon warn",
+      "target": "fixture-mini-super-mpr3-receiving-trial-g0-2b",
+      "pair": [
+        "fixture-mini-super-mpr3-receiving-trial-g0-1a",
+        "fixture-mini-super-mpr3-receiving-trial-g0-2b"
+      ]
+    },
+    {
+      "index": 16,
+      "oldId": "validation_1xiwkt9",
+      "newId": "fixture_pair_00670065006f006d0065007400720079002e0066006900780074007500720065002e0063006f006c006c006900730069006f006e_006c006500760065006c005f00670072006f0075006e0064_0066006900780074007500720065002d006d0069006e0069002d00730075007000650072002d006d007000720033002d0072006500630065006900760069006e0067002d0074007200690061006c002d00670030002d00320061_0066006900780074007500720065002d006d0069006e0069002d00730075007000650072002d006d007000720033002d0072006500630065006900760069006e0067002d0074007200690061006c002d00670030002d00330061",
+      "message": "什器「ZAP A25706 片面メッシュ スタート（基台のみ）」と「ZAP A25706 片面メッシュ スタート（基台のみ）」が実形状で干渉しています",
+      "ruleText": "geometry / geometry.fixture.collision",
+      "severity": "lucide lucide-triangle-alert issue-icon warn",
+      "target": "fixture-mini-super-mpr3-receiving-trial-g0-3a",
+      "pair": [
+        "fixture-mini-super-mpr3-receiving-trial-g0-2a",
+        "fixture-mini-super-mpr3-receiving-trial-g0-3a"
+      ]
+    },
+    {
+      "index": 17,
+      "oldId": "validation_moyswu",
+      "newId": "fixture_pair_00670065006f006d0065007400720079002e0066006900780074007500720065002e0063006c0065006100720061006e00630065_006c006500760065006c005f00670072006f0075006e0064_0066006900780074007500720065002d006d0069006e0069002d00730075007000650072002d006d007000720033002d0072006500630065006900760069006e0067002d0074007200690061006c002d00670030002d00310062_0066006900780074007500720065002d006d0069006e0069002d00730075007000650072002d006d007000720033002d0072006500630065006900760069006e0067002d0074007200690061006c002d00670030002d00320061",
+      "message": "什器「ZAP A25706 片面メッシュ スタート（基台のみ）」と「ZAP A25706 片面メッシュ スタート（基台のみ）」の実離隔が0.00mです（0.75m以上を推奨）",
+      "ruleText": "geometry / geometry.fixture.clearance",
+      "severity": "lucide lucide-triangle-alert issue-icon warn",
+      "target": "fixture-mini-super-mpr3-receiving-trial-g0-1b",
+      "pair": [
+        "fixture-mini-super-mpr3-receiving-trial-g0-2a",
+        "fixture-mini-super-mpr3-receiving-trial-g0-1b"
+      ]
+    },
+    {
+      "index": 18,
+      "oldId": "validation_d04dhp",
+      "newId": "fixture_pair_00670065006f006d0065007400720079002e0066006900780074007500720065002e0063006f006c006c006900730069006f006e_006c006500760065006c005f00670072006f0075006e0064_0066006900780074007500720065002d006d0069006e0069002d00730075007000650072002d006d007000720033002d0072006500630065006900760069006e0067002d0074007200690061006c002d00670030002d00320061_0066006900780074007500720065002d006d0069006e0069002d00730075007000650072002d006d007000720033002d0072006500630065006900760069006e0067002d0074007200690061006c002d00670030002d00320062",
+      "message": "什器「ZAP A25706 片面メッシュ スタート（基台のみ）」と「ZAP A25706 片面メッシュ スタート（基台のみ）」が実形状で干渉しています",
+      "ruleText": "geometry / geometry.fixture.collision",
+      "severity": "lucide lucide-triangle-alert issue-icon warn",
+      "target": "fixture-mini-super-mpr3-receiving-trial-g0-2b",
+      "pair": [
+        "fixture-mini-super-mpr3-receiving-trial-g0-2a",
+        "fixture-mini-super-mpr3-receiving-trial-g0-2b"
+      ]
+    },
+    {
+      "index": 19,
+      "oldId": "validation_1xgi4ba",
+      "newId": "fixture_pair_00670065006f006d0065007400720079002e0066006900780074007500720065002e0063006f006c006c006900730069006f006e_006c006500760065006c005f00670072006f0075006e0064_0066006900780074007500720065002d006d0069006e0069002d00730075007000650072002d006d007000720033002d0072006500630065006900760069006e0067002d0074007200690061006c002d00670030002d00320061_0066006900780074007500720065002d006d0069006e0069002d00730075007000650072002d006d007000720033002d0072006500630065006900760069006e0067002d0074007200690061006c002d00670030002d00330062",
+      "message": "什器「ZAP A25706 片面メッシュ スタート（基台のみ）」と「ZAP A25706 片面メッシュ スタート（基台のみ）」が実形状で干渉しています",
+      "ruleText": "geometry / geometry.fixture.collision",
+      "severity": "lucide lucide-triangle-alert issue-icon warn",
+      "target": "fixture-mini-super-mpr3-receiving-trial-g0-3b",
+      "pair": [
+        "fixture-mini-super-mpr3-receiving-trial-g0-2a",
+        "fixture-mini-super-mpr3-receiving-trial-g0-3b"
+      ]
+    },
+    {
+      "index": 20,
+      "oldId": "validation_1a0soay",
+      "newId": "fixture_pair_00670065006f006d0065007400720079002e0066006900780074007500720065002e0063006c0065006100720061006e00630065_006c006500760065006c005f00670072006f0075006e0064_0066006900780074007500720065002d006d0069006e0069002d00730075007000650072002d006d007000720033002d0072006500630065006900760069006e0067002d0074007200690061006c002d00670030002d00330061_0066006900780074007500720065002d006d0069006e0069002d00730075007000650072002d006d007000720033002d0072006500630065006900760069006e0067002d0074007200690061006c002d00670030002d00340061",
+      "message": "什器「ZAP A25706 片面メッシュ スタート（基台のみ）」と「ZAP A25706 片面メッシュ スタート（基台のみ）」の実離隔が0.00mです（0.75m以上を推奨）",
+      "ruleText": "geometry / geometry.fixture.clearance",
+      "severity": "lucide lucide-triangle-alert issue-icon warn",
+      "target": "fixture-mini-super-mpr3-receiving-trial-g0-4a",
+      "pair": [
+        "fixture-mini-super-mpr3-receiving-trial-g0-3a",
+        "fixture-mini-super-mpr3-receiving-trial-g0-4a"
+      ]
+    },
+    {
+      "index": 21,
+      "oldId": "validation_d04dhp",
+      "newId": "fixture_pair_00670065006f006d0065007400720079002e0066006900780074007500720065002e0063006f006c006c006900730069006f006e_006c006500760065006c005f00670072006f0075006e0064_0066006900780074007500720065002d006d0069006e0069002d00730075007000650072002d006d007000720033002d0072006500630065006900760069006e0067002d0074007200690061006c002d00670030002d00320062_0066006900780074007500720065002d006d0069006e0069002d00730075007000650072002d006d007000720033002d0072006500630065006900760069006e0067002d0074007200690061006c002d00670030002d00330061",
+      "message": "什器「ZAP A25706 片面メッシュ スタート（基台のみ）」と「ZAP A25706 片面メッシュ スタート（基台のみ）」が実形状で干渉しています",
+      "ruleText": "geometry / geometry.fixture.collision",
+      "severity": "lucide lucide-triangle-alert issue-icon warn",
+      "target": "fixture-mini-super-mpr3-receiving-trial-g0-2b",
+      "pair": [
+        "fixture-mini-super-mpr3-receiving-trial-g0-3a",
+        "fixture-mini-super-mpr3-receiving-trial-g0-2b"
+      ]
+    },
+    {
+      "index": 22,
+      "oldId": "validation_1xgi4ba",
+      "newId": "fixture_pair_00670065006f006d0065007400720079002e0066006900780074007500720065002e0063006f006c006c006900730069006f006e_006c006500760065006c005f00670072006f0075006e0064_0066006900780074007500720065002d006d0069006e0069002d00730075007000650072002d006d007000720033002d0072006500630065006900760069006e0067002d0074007200690061006c002d00670030002d00330061_0066006900780074007500720065002d006d0069006e0069002d00730075007000650072002d006d007000720033002d0072006500630065006900760069006e0067002d0074007200690061006c002d00670030002d00330062",
+      "message": "什器「ZAP A25706 片面メッシュ スタート（基台のみ）」と「ZAP A25706 片面メッシュ スタート（基台のみ）」が実形状で干渉しています",
+      "ruleText": "geometry / geometry.fixture.collision",
+      "severity": "lucide lucide-triangle-alert issue-icon warn",
+      "target": "fixture-mini-super-mpr3-receiving-trial-g0-3b",
+      "pair": [
+        "fixture-mini-super-mpr3-receiving-trial-g0-3a",
+        "fixture-mini-super-mpr3-receiving-trial-g0-3b"
+      ]
+    },
+    {
+      "index": 23,
+      "oldId": "validation_6ymd45",
+      "newId": "fixture_pair_00670065006f006d0065007400720079002e0066006900780074007500720065002e0063006c0065006100720061006e00630065_006c006500760065006c005f00670072006f0075006e0064_0066006900780074007500720065002d006d0069006e0069002d00730075007000650072002d006d007000720033002d0072006500630065006900760069006e0067002d0074007200690061006c002d00670030002d00330061_0066006900780074007500720065002d006d0069006e0069002d00730075007000650072002d006d007000720033002d0072006500630065006900760069006e0067002d0074007200690061006c002d00670030002d00340062",
+      "message": "什器「ZAP A25706 片面メッシュ スタート（基台のみ）」と「ZAP A25706 片面メッシュ スタート（基台のみ）」の実離隔が0.00mです（0.75m以上を推奨）",
+      "ruleText": "geometry / geometry.fixture.clearance",
+      "severity": "lucide lucide-triangle-alert issue-icon warn",
+      "target": "fixture-mini-super-mpr3-receiving-trial-g0-4b",
+      "pair": [
+        "fixture-mini-super-mpr3-receiving-trial-g0-3a",
+        "fixture-mini-super-mpr3-receiving-trial-g0-4b"
+      ]
+    },
+    {
+      "index": 24,
+      "oldId": "validation_5gz5b3",
+      "newId": "fixture_pair_00670065006f006d0065007400720079002e0066006900780074007500720065002e0063006f006c006c006900730069006f006e_006c006500760065006c005f00670072006f0075006e0064_0066006900780074007500720065002d006d0069006e0069002d00730075007000650072002d006d007000720033002d0072006500630065006900760069006e0067002d0074007200690061006c002d00670030002d00340061_0066006900780074007500720065002d006d0069006e0069002d00730075007000650072002d006d007000720033002d0072006500630065006900760069006e0067002d0074007200690061006c002d00670030002d00350061",
+      "message": "什器「ZAP A25706 片面メッシュ スタート（基台のみ）」と「ZAP A25706 片面メッシュ スタート（基台のみ）」が実形状で干渉しています",
+      "ruleText": "geometry / geometry.fixture.collision",
+      "severity": "lucide lucide-triangle-alert issue-icon warn",
+      "target": "fixture-mini-super-mpr3-receiving-trial-g0-5a",
+      "pair": [
+        "fixture-mini-super-mpr3-receiving-trial-g0-4a",
+        "fixture-mini-super-mpr3-receiving-trial-g0-5a"
+      ]
+    },
+    {
+      "index": 25,
+      "oldId": "validation_vhr6xo",
+      "newId": "fixture_pair_00670065006f006d0065007400720079002e0066006900780074007500720065002e0063006c0065006100720061006e00630065_006c006500760065006c005f00670072006f0075006e0064_0066006900780074007500720065002d006d0069006e0069002d00730075007000650072002d006d007000720033002d0072006500630065006900760069006e0067002d0074007200690061006c002d00670030002d00330062_0066006900780074007500720065002d006d0069006e0069002d00730075007000650072002d006d007000720033002d0072006500630065006900760069006e0067002d0074007200690061006c002d00670030002d00340061",
+      "message": "什器「ZAP A25706 片面メッシュ スタート（基台のみ）」と「ZAP A25706 片面メッシュ スタート（基台のみ）」の実離隔が0.00mです（0.75m以上を推奨）",
+      "ruleText": "geometry / geometry.fixture.clearance",
+      "severity": "lucide lucide-triangle-alert issue-icon warn",
+      "target": "fixture-mini-super-mpr3-receiving-trial-g0-3b",
+      "pair": [
+        "fixture-mini-super-mpr3-receiving-trial-g0-4a",
+        "fixture-mini-super-mpr3-receiving-trial-g0-3b"
+      ]
+    },
+    {
+      "index": 26,
+      "oldId": "validation_107zpwr",
+      "newId": "fixture_pair_00670065006f006d0065007400720079002e0066006900780074007500720065002e0063006f006c006c006900730069006f006e_006c006500760065006c005f00670072006f0075006e0064_0066006900780074007500720065002d006d0069006e0069002d00730075007000650072002d006d007000720033002d0072006500630065006900760069006e0067002d0074007200690061006c002d00670030002d00340061_0066006900780074007500720065002d006d0069006e0069002d00730075007000650072002d006d007000720033002d0072006500630065006900760069006e0067002d0074007200690061006c002d00670030002d00340062",
+      "message": "什器「ZAP A25706 片面メッシュ スタート（基台のみ）」と「ZAP A25706 片面メッシュ スタート（基台のみ）」が実形状で干渉しています",
+      "ruleText": "geometry / geometry.fixture.collision",
+      "severity": "lucide lucide-triangle-alert issue-icon warn",
+      "target": "fixture-mini-super-mpr3-receiving-trial-g0-4b",
+      "pair": [
+        "fixture-mini-super-mpr3-receiving-trial-g0-4a",
+        "fixture-mini-super-mpr3-receiving-trial-g0-4b"
+      ]
+    },
+    {
+      "index": 27,
+      "oldId": "validation_12snwqc",
+      "newId": "fixture_pair_00670065006f006d0065007400720079002e0066006900780074007500720065002e0063006f006c006c006900730069006f006e_006c006500760065006c005f00670072006f0075006e0064_0066006900780074007500720065002d006d0069006e0069002d00730075007000650072002d006d007000720033002d0072006500630065006900760069006e0067002d0074007200690061006c002d00670030002d00340061_0066006900780074007500720065002d006d0069006e0069002d00730075007000650072002d006d007000720033002d0072006500630065006900760069006e0067002d0074007200690061006c002d00670030002d00350062",
+      "message": "什器「ZAP A25706 片面メッシュ スタート（基台のみ）」と「ZAP A25706 片面メッシュ スタート（基台のみ）」が実形状で干渉しています",
+      "ruleText": "geometry / geometry.fixture.collision",
+      "severity": "lucide lucide-triangle-alert issue-icon warn",
+      "target": "fixture-mini-super-mpr3-receiving-trial-g0-5b",
+      "pair": [
+        "fixture-mini-super-mpr3-receiving-trial-g0-4a",
+        "fixture-mini-super-mpr3-receiving-trial-g0-5b"
+      ]
+    },
+    {
+      "index": 28,
+      "oldId": "validation_107zpwr",
+      "newId": "fixture_pair_00670065006f006d0065007400720079002e0066006900780074007500720065002e0063006f006c006c006900730069006f006e_006c006500760065006c005f00670072006f0075006e0064_0066006900780074007500720065002d006d0069006e0069002d00730075007000650072002d006d007000720033002d0072006500630065006900760069006e0067002d0074007200690061006c002d00670030002d00340062_0066006900780074007500720065002d006d0069006e0069002d00730075007000650072002d006d007000720033002d0072006500630065006900760069006e0067002d0074007200690061006c002d00670030002d00350061",
+      "message": "什器「ZAP A25706 片面メッシュ スタート（基台のみ）」と「ZAP A25706 片面メッシュ スタート（基台のみ）」が実形状で干渉しています",
+      "ruleText": "geometry / geometry.fixture.collision",
+      "severity": "lucide lucide-triangle-alert issue-icon warn",
+      "target": "fixture-mini-super-mpr3-receiving-trial-g0-4b",
+      "pair": [
+        "fixture-mini-super-mpr3-receiving-trial-g0-5a",
+        "fixture-mini-super-mpr3-receiving-trial-g0-4b"
+      ]
+    },
+    {
+      "index": 29,
+      "oldId": "validation_12snwqc",
+      "newId": "fixture_pair_00670065006f006d0065007400720079002e0066006900780074007500720065002e0063006f006c006c006900730069006f006e_006c006500760065006c005f00670072006f0075006e0064_0066006900780074007500720065002d006d0069006e0069002d00730075007000650072002d006d007000720033002d0072006500630065006900760069006e0067002d0074007200690061006c002d00670030002d00350061_0066006900780074007500720065002d006d0069006e0069002d00730075007000650072002d006d007000720033002d0072006500630065006900760069006e0067002d0074007200690061006c002d00670030002d00350062",
+      "message": "什器「ZAP A25706 片面メッシュ スタート（基台のみ）」と「ZAP A25706 片面メッシュ スタート（基台のみ）」が実形状で干渉しています",
+      "ruleText": "geometry / geometry.fixture.collision",
+      "severity": "lucide lucide-triangle-alert issue-icon warn",
+      "target": "fixture-mini-super-mpr3-receiving-trial-g0-5b",
+      "pair": [
+        "fixture-mini-super-mpr3-receiving-trial-g0-5a",
+        "fixture-mini-super-mpr3-receiving-trial-g0-5b"
+      ]
+    },
+    {
+      "index": 30,
+      "oldId": "validation_moyswu",
+      "newId": "fixture_pair_00670065006f006d0065007400720079002e0066006900780074007500720065002e0063006c0065006100720061006e00630065_006c006500760065006c005f00670072006f0075006e0064_0066006900780074007500720065002d006d0069006e0069002d00730075007000650072002d006d007000720033002d0072006500630065006900760069006e0067002d0074007200690061006c002d00670030002d00300062_0066006900780074007500720065002d006d0069006e0069002d00730075007000650072002d006d007000720033002d0072006500630065006900760069006e0067002d0074007200690061006c002d00670030002d00310062",
+      "message": "什器「ZAP A25706 片面メッシュ スタート（基台のみ）」と「ZAP A25706 片面メッシュ スタート（基台のみ）」の実離隔が0.00mです（0.75m以上を推奨）",
+      "ruleText": "geometry / geometry.fixture.clearance",
+      "severity": "lucide lucide-triangle-alert issue-icon warn",
+      "target": "fixture-mini-super-mpr3-receiving-trial-g0-1b",
+      "pair": [
+        "fixture-mini-super-mpr3-receiving-trial-g0-0b",
+        "fixture-mini-super-mpr3-receiving-trial-g0-1b"
+      ]
+    },
+    {
+      "index": 31,
+      "oldId": "validation_snqsdq",
+      "newId": "validation_snqsdq",
+      "message": "レジ「1人制レーンチェックアウト WebSpeezaSL-S」の接客面が入口・待機列側を向いていません",
+      "ruleText": "equipment / equipment.checkout.front-direction",
+      "severity": "lucide lucide-triangle-alert issue-icon warn",
+      "target": null,
+      "pair": null
+    },
+    {
+      "index": 32,
+      "oldId": "validation_pl7dgj",
+      "newId": "validation_pl7dgj",
+      "message": "レジ「1人制レーンチェックアウト WebSpeezaSL-S」の接客面が入口・待機列側を向いていません",
+      "ruleText": "equipment / equipment.checkout.front-direction",
+      "severity": "lucide lucide-triangle-alert issue-icon warn",
+      "target": null,
+      "pair": null
+    },
+    {
+      "index": 33,
+      "oldId": "validation_g0y1yo",
+      "newId": "validation_g0y1yo",
+      "message": "レジ「1人制レーンチェックアウト WebSpeezaSL-S」の接客面が入口・待機列側を向いていません",
+      "ruleText": "equipment / equipment.checkout.front-direction",
+      "severity": "lucide lucide-triangle-alert issue-icon warn",
+      "target": null,
+      "pair": null
+    },
+    {
+      "index": 34,
+      "oldId": "validation_5vmqwt",
+      "newId": "validation_5vmqwt",
+      "message": "レジ「1人制レーンチェックアウト WebSpeezaSL-S」の接客面が入口・待機列側を向いていません",
+      "ruleText": "equipment / equipment.checkout.front-direction",
+      "severity": "lucide lucide-triangle-alert issue-icon warn",
+      "target": null,
+      "pair": null
+    },
+    {
+      "index": 35,
+      "oldId": "validation_1691w9m",
+      "newId": "validation_1691w9m",
+      "message": "「出入口 z8」に直径1.50mの車椅子転回スペースを確保できない可能性があります",
+      "ruleText": "accessibility / access.turning-circle",
+      "severity": "lucide lucide-triangle-alert issue-icon warn",
+      "target": null,
+      "pair": null
+    },
+    {
+      "index": 36,
+      "oldId": "validation_1kfd3yw",
+      "newId": "validation_1kfd3yw",
+      "message": "什器「PVN901E-C100 ショッピングカート（2段・かごなし）」はどのゾーンにも属していません（通路上の可能性）",
+      "ruleText": null,
+      "severity": "lucide lucide-info issue-icon info",
+      "target": null,
+      "pair": null
+    },
+    {
+      "index": 37,
+      "oldId": "validation_5htipx",
+      "newId": "validation_5htipx",
+      "message": "什器「PVN901E-C100 ショッピングカート（2段・かごなし）」はどのゾーンにも属していません（通路上の可能性）",
+      "ruleText": null,
+      "severity": "lucide lucide-info issue-icon info",
+      "target": null,
+      "pair": null
+    },
+    {
+      "index": 38,
+      "oldId": "validation_1yu7ko2",
+      "newId": "validation_1yu7ko2",
+      "message": "什器「PVN901E-C100 ショッピングカート（2段・かごなし）」はどのゾーンにも属していません（通路上の可能性）",
+      "ruleText": null,
+      "severity": "lucide lucide-info issue-icon info",
+      "target": null,
+      "pair": null
+    },
+    {
+      "index": 39,
+      "oldId": "validation_1dl0uoj",
+      "newId": "validation_1dl0uoj",
+      "message": "1階の目標ガラス比62%のうち、39.1㎡は意匠提案で、施工開口として未確定です",
+      "ruleText": "recommendation / facade.glazing.uncommitted",
+      "severity": "lucide lucide-info issue-icon info",
+      "target": null,
+      "pair": null
+    },
+    {
+      "index": 40,
+      "oldId": "validation_12dudp0",
+      "newId": "validation_12dudp0",
+      "message": "1階の電源を要する機器が6台あります。最初の対象は「JCMC-310 チェストフリーザー（閉蓋・停止）」、ほか5台です。設備プロットとの接続を確認してください",
+      "ruleText": "equipment / equipment.utility.power",
+      "severity": "lucide lucide-info issue-icon info",
+      "target": null,
+      "pair": null
+    },
+    {
+      "index": 41,
+      "oldId": "validation_17xiogd",
+      "newId": "validation_17xiogd",
+      "message": "geometry.fixture.clearanceを86件検出しました。代表12件を表示し、採点には全件を反映しています",
+      "ruleText": "geometry / geometry.fixture.clearance.summary",
+      "severity": "lucide lucide-info issue-icon info",
+      "target": null,
+      "pair": null
+    },
+    {
+      "index": 42,
+      "oldId": "validation_132qtp3",
+      "newId": "validation_132qtp3",
+      "message": "geometry.fixture.collisionを26件検出しました。代表12件を表示し、採点には全件を反映しています",
+      "ruleText": "geometry / geometry.fixture.collision.summary",
+      "severity": "lucide lucide-info issue-icon info",
+      "target": null,
+      "pair": null
+    },
+    {
+      "index": 43,
+      "oldId": "validation_1or9ta5",
+      "newId": "validation_1or9ta5",
+      "message": "必須構成・需要容量・予算・全館避難は全館スコープで評価します",
+      "ruleText": "recommendation / scope.building-only",
+      "severity": "lucide lucide-info issue-icon info",
+      "target": null,
+      "pair": null
+    }
+  ]
+}
