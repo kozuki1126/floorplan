@@ -2050,6 +2050,7 @@ it('recovers actual bakery checkout card to compact kind without moving a previo
  expect(tag(rendered,'z1')).toBe(tag(baseline,'z1'));
  const t=tag(rendered,'z2');
  expect(t).toContain('data-label-mode="compact-kind"');expect(t).toContain('data-collision-search="edge"');
+ expect(t).toMatch(/data-screen-font-px="[^"]+" data-label-mode="compact-kind" data-collision-search="edge"/);
  expect(t).toContain('data-source-detail="3.9㎡ 3.9×1m"');expect(t).toContain('data-source-label="レジ z2"');
  const x=Number(t.match(/data-label-x="([^"]+)"/)?.[1]),w=Number(t.match(/data-label-width="([^"]+)"/)?.[1]);
  expect(x).toBeGreaterThanOrEqual(3.01);expect(x+w).toBeLessThanOrEqual(3.9);
@@ -2068,7 +2069,7 @@ it('keeps a shallow unobstructed overview entrance marker despite legacy zone-ed
  const entrance:Zone={...zones[0]!,id:'shallow-entry',name:'出入口 z4',kind:'entrance',x:3.4,y:11,width:2.2,depth:1,polygon:undefined};
  const m=renderEditor(false,{project:{...project,frontage:8,depth:12},zones:[entrance],fixtures:[],obstacles:[],initialScale:22,selection:null});
  const tag=m.match(/<g[^>]*data-zone-label="shallow-entry"[^>]*>/)?.[0]??'';
- expect(tag).toContain('data-source-label="出入口 z4"');expect(tag).not.toContain('data-label-mode=');
+ expect(tag).toContain('data-source-label="出入口 z4"');expect(tag).toContain('data-screen-font-px=');expect(tag).not.toContain('data-label-mode=');expect(tag).not.toContain('data-collision-search=');
  expect(m).toContain('>入口</text>');
 });
 
