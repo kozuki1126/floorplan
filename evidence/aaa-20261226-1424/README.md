@@ -1,0 +1,5 @@
+# Independent RFTRC-11OA and source-proof ledger update
+
+Official current model photo, individual maker three-view drawing and assembly source reviewed. Independent1100 cabinet with two bays, four shelves, right keyed drawer and baggage tray; nominal body1100×500×1000, baggage tray closed reference1100×618×1000. Not a scaled 600 mesh. Raw 556/444/332 triangles/four draws, exact source ray/partition/watertight/normals/plane audit. Original V2 oak texture actual input verified. Whole visual HOLD: finer source grain, color, edges/lock and shelf shading. [Static](./rftrc11-static.zip) · [Raw](./rftrc11-raw.zip) · [Actual studio & pre-render oracle HOLD](./rftrc11-studio.zip). No registration/fit/operation/support claim.
+
+Current [eleven-row source-proof companion](../../docs/asset-source-proof/README.md) retains prior rows plus distinct 1100 width; source direct retail税込 price, no inferred tax-free or budget. Original counts27 designs,157 registered assets,57 backlog,164 unresolved gaps unchanged. TEMPO source-only reservation comparator [static](./tempo-oak-source-static.zip) for19 exact original source rows, not incremental demand, no runtime placement.
