@@ -164,9 +164,22 @@
   font-weight: 650;
 }
 .inspector .fixture-envelope-disclosure-note {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:0 6px;
+  min-width:0;
   color: var(--text-dim);
   font-size: 11px;
   line-height: 1.35;
+}
+.inspector .fixture-envelope-disclosure-note > span {
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+.inspector .fixture-envelope-safety-note {
+  color:var(--warn);
+  font-weight:650;
 }
 /* The full original text is exposed once, even before visual expansion. */
 .inspector .fixture-envelope-disclosure[open] + .fixture-envelope-closed-accessible {

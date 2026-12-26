@@ -18,7 +18,10 @@ describe('authored projected envelope compact readout',()=>{
     expect(summary).toContain('回転後の図面外形（mm）');
     expect(summary).toContain('投影 X 1200.1 × Y 600.1 mm');
     expect(summary).toContain('FL 0 ～ 1500 mm（床置き）');
-    expect(summary).toContain('図面投影（実表面・動作範囲とは別）／施工安全未確認・詳細');
+    expect(summary).toContain('実表面・動作範囲とは別');
+    expect(summary).toContain('data-role="fixture-envelope-safety-note">施工・安全未確認');
+    expect(summary).toContain('title="X/Y端・中心座標・FLと留意事項の詳細を開閉"');
+    expect(summary).not.toContain('図面投影（');
     expect(summary).not.toContain('5250.1');expect(summary).not.toContain('中心 X');
     for(const body of [part(markup,'full'),part(markup,'accessible')]){
       expect(body).toContain('X 5250.1 ～ 6450.2 / 幅 1200.1');

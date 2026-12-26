@@ -4,6 +4,7 @@ import { buildPlanSvg, PLAN_SVG_FONT_FAMILY, PLAN_SVG_SIZE } from './planSvg';
 import { buildA3DrawingPdfBuffer, rgbaToRgb, canEmbedDraftJpPlanFont, canEmbedDraftJpTitlePlanFont } from './planPdfWorker';
 import { grayscalePlanPreview } from './planGrayPreview';
 import { splitOverallDimensionsForPdf } from './planPdfVectorDimensions';
+import { splitNonrectOverallDimensionsForPdf,nonrectVectorStrokeBands,nonrectVectorBandsAreClear } from './planPdfNonrectDimensions';
 import type { PlanExportWorkerRequest, PlanExportWorkerResponse } from './planSvgWorkerProtocol';
 import { collectImageHrefs, parseSvg, renderSvgToContext } from './svgCanvasRenderer';
 
@@ -86,8 +87,10 @@ workerScope.onmessage = async (event: MessageEvent<PlanExportWorkerRequest>) => 
       : request.vectorDimensionsPreview
         ? svg.replace('>初期検討用図面（施工・申請用途不可）</text>', '>寸法線ベクター試作（正本・施工・申請不可）</text>') : svg;
     const parsedRoot=parseSvg(previewSvg);
-    const split=request.vectorDimensionsPreview?splitOverallDimensionsForPdf(parsedRoot,canEmbedDraftJpPlanFont(),canEmbedDraftJpTitlePlanFont()):null;
-    if(request.vectorDimensionsPreview && !split)throw new Error('矩形外形の直線寸法のみベクター試作に対応します。通常のA3 PDFをご利用ください。');
+    const rectangular=request.vectorDimensionsPreview?splitOverallDimensionsForPdf(parsedRoot,canEmbedDraftJpPlanFont(),canEmbedDraftJpTitlePlanFont()):null;
+    const nonrect=request.vectorDimensionsPreview&&!rectangular?splitNonrectOverallDimensionsForPdf(parsedRoot,document,options.levelId??document.levels[0]?.id??''):null;
+    const split=rectangular??nonrect;
+    if(request.vectorDimensionsPreview && !split)throw new Error('外形の直線寸法を検証できません。通常のA3 PDFをご利用ください。');
     const root=split?.rasterRoot??parsedRoot;
     const images = await decodeRasterImages(collectImageHrefs(root));
     const canvas = new OffscreenCanvas(
@@ -95,8 +98,20 @@ workerScope.onmessage = async (event: MessageEvent<PlanExportWorkerRequest>) => 
       Math.round(PLAN_SVG_SIZE.height * 2.4),
     );
     // CPU-backed and opaque: the pixels are read back once for PDF embedding.
-    const context = canvas.getContext('2d', { alpha: false, willReadFrequently: true });
+    const context = canvas.getContext('2d', { alpha: nonrect!==null, willReadFrequently: true });
     if (!context) throw new Error('Offscreen Canvas 2D context unavailable');
+    if(nonrect){
+      // Reuse the SAME canvas; no second full-sheet image allocation or replay.
+      // Verify later ink against conservative stroke-band masks before painting
+      // the opaque sheet. If touched, do not alter painter order.
+      try{
+        const bands=nonrectVectorStrokeBands(nonrect.vectorLines,canvas.width,canvas.height);
+        if(!bands)throw Error('非矩形外形の寸法線領域を確認できません。通常のA3 PDFをご利用ください。');
+        renderSvgToContext(context,nonrect.tailRoot,{width:canvas.width,height:canvas.height,images,createCanvas:(width,height)=>new OffscreenCanvas(width,height)});
+        if(!nonrectVectorBandsAreClear(bands,b=>context.getImageData(b.x,b.y,b.width,b.height).data))throw Error('非矩形外形寸法と後続描画が重なります。通常のA3 PDFをご利用ください。');
+        context.clearRect(0,0,canvas.width,canvas.height);
+      }catch(e){images.forEach(image=>image.close());throw e;}
+    }
     renderSvgToContext(context, root, {
       width: canvas.width,
       height: canvas.height,
@@ -121,7 +136,8 @@ workerScope.onmessage = async (event: MessageEvent<PlanExportWorkerRequest>) => 
     };
 
     const pdfStartedAt = performance.now();
-    const buffer = buildA3DrawingPdfBuffer({ width: canvas.width, height: canvas.height, flateRgb }, request.creationDate, request.metadata, split?.vectorLines??[],split?.vectorLabels??[],split?.vectorRects??[]);
+    const metadata=nonrect?{...request.metadata,subject:'Derived A3 concept drawing; six checked nonrectangular external bounding dimension strokes native; labels, scale bar and all other content raster; not certified'}:request.metadata;
+    const buffer = buildA3DrawingPdfBuffer({ width: canvas.width, height: canvas.height, flateRgb }, request.creationDate, metadata, split?.vectorLines??[],split?.vectorLabels??[],split?.vectorRects??[]);
     const pdfDurationMs = performance.now() - pdfStartedAt;
     const response: PlanExportWorkerResponse = {
       id,

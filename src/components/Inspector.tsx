@@ -66,7 +66,7 @@ export function FixtureAuthoredEnvelopeReadout({envelope,nominalReference=false}
         <strong>{heading}</strong>
         <span data-role="fixture-envelope-projected">投影 X {mmText(envelope.spanX)} × Y {mmText(envelope.spanY)} mm</span>
         <span data-role="fixture-envelope-fl" className={flWarning?'fixture-envelope-warning':undefined}>{fl}</span>
-        <small className="fixture-envelope-disclosure-note">図面投影（実表面・動作範囲とは別）／施工安全未確認・詳細</small>
+        <small className="fixture-envelope-disclosure-note"><span>実表面・動作範囲とは別</span><span className="fixture-envelope-safety-note" data-role="fixture-envelope-safety-note">施工・安全未確認</span></small>
       </span></summary>
       <div className="model-reference-detail-body" data-role="fixture-envelope-full-readout">
         <span>{x}</span><span>{y}</span><span>{center}</span><span>{fl}</span><small className="hint">{scope}</small>
