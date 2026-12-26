@@ -1,0 +1,112 @@
+{
+  "status": "COMBINED_A1_BUILD_PASS_QUIET_ACTUAL_PENDING",
+  "rootCommit": "1e4cc61bb865692020b8bc3b6f9172830b34841b",
+  "rootTree": "8dbe7e2\u2026",
+  "baseRoot": "/workspace/scratch/ccdb7c42ce26/facade-a1-combined-a0-current",
+  "candidateRoot": "/workspace/scratch/ccdb7c42ce26/facade-a1-combined-b-current",
+  "rootInventoryExactA0": true,
+  "sourceCounts": [
+    945,
+    946
+  ],
+  "inventoryPaths": [
+    1240,
+    1241
+  ],
+  "unchanged": 1239,
+  "changes": {
+    "src/components/ThreePreview.facadeConsolidation.test.ts": {
+      "before": null,
+      "after": {
+        "sha256": "9a3091e9d787a87a59ab8fa01bedaaff26fbe65b71ddeebd810955dc3f95f26f",
+        "gitBlob": "05111d1c3e792de2a39fb6cc7a84d2cc59794ce6",
+        "bytes": 11473
+      }
+    },
+    "src/components/ThreePreview.tsx": {
+      "before": {
+        "sha256": "66d7f05fd4ef0db2ecaebfb0a818697bea9ffe3bd79953621e99cd2652d2afd2",
+        "gitBlob": "cda86447619d41ceeda953b034a03d0762c8e96e",
+        "bytes": 1420597
+      },
+      "after": {
+        "sha256": "7d838e0cdd9233fde604de2ae29ef212ff27d8ac127e652daa0c852160f4351e",
+        "gitBlob": "b5f5a99754fd4cb501553263d74c52bb74fefe0a",
+        "bytes": 1421942
+      }
+    }
+  },
+  "adoptedPackage": {
+    "sha256": "33b31a6c080d951a017c884a384c7fb3aa26b8d8868bfeca867697dcb4599882",
+    "gitBlob": "762c521eaa19dc7a832dfa18a1bb92398c9d07f7",
+    "bytes": 1379
+  },
+  "input": {
+    "sha256": "cd23272ba1583fec505d20a439aae2bfd3b2e3a9767ca7db02bf968fb3f74468",
+    "gitBlob": "9da9449acd95262dc6e0e44a2d44b11003682848",
+    "bytes": 3867
+  },
+  "previousDedicatedTarget": {
+    "sha256": "2f66ff0dcdc0e09c5bc62d9b6c7e15328b6f5726665caa0b8da7cff2cb66394d",
+    "gitBlob": "56f189be63af9741e1a91473a33489b46901a5fe",
+    "bytes": 247
+  },
+  "noRendererGateChange": true,
+  "candidateIsolated": true,
+  "runnerSha256": "a322daa6c31e36418597623bc463a9d6fd1fa1a7219876e89d95ed3399793391",
+  "sourcePinsA": {
+    "src/components/ThreePreview.tsx": "66d7f05fd4ef0db2ecaebfb0a818697bea9ffe3bd79953621e99cd2652d2afd2",
+    "src/components/ViewPanel.tsx": "a0b7fb81465490742b13870b8381890c86fe2677752b120eb5b8f147b5f1bbe6",
+    "src/components/ViewSectionBoxControls.tsx": "6df6229b3c60fbd22b249ba50de93800dd361cb1da7dda770cdd8ff2d1f9481c",
+    "src/components/ViewSectionBoxControls.css": "b97830ed8807fdd177ffe2434e8eb6989fc3443b1cf3755d7bc727dbbee5d627",
+    "src/App.tsx": "de302073ae66617edbd54a9ffeaf4a032d1bd1bca339d59cccd3bb5d6407e33d",
+    "src/lib/threeMaterials.ts": "6660f1d71038fb67189fd12ccdcb01620e92cf29e240d77213d8e245bafc4bfb",
+    "src/lib/cooperativeJobGraph.ts": "790d0aa815ba33914d9e78b5a5bf010d9a6720da688460a131d2800b818bef4b",
+    "src/lib/businessSampleLibrary.ts": "1f14f46599f719d8b1d64c7a2722840bdfb5325c739fa4c1a7f9217677bccf80",
+    "package.json": "33b31a6c080d951a017c884a384c7fb3aa26b8d8868bfeca867697dcb4599882"
+  },
+  "sourcePinsB": {
+    "src/components/ThreePreview.tsx": "7d838e0cdd9233fde604de2ae29ef212ff27d8ac127e652daa0c852160f4351e",
+    "src/components/ViewPanel.tsx": "a0b7fb81465490742b13870b8381890c86fe2677752b120eb5b8f147b5f1bbe6",
+    "src/components/ViewSectionBoxControls.tsx": "6df6229b3c60fbd22b249ba50de93800dd361cb1da7dda770cdd8ff2d1f9481c",
+    "src/components/ViewSectionBoxControls.css": "b97830ed8807fdd177ffe2434e8eb6989fc3443b1cf3755d7bc727dbbee5d627",
+    "src/App.tsx": "de302073ae66617edbd54a9ffeaf4a032d1bd1bca339d59cccd3bb5d6407e33d",
+    "src/lib/threeMaterials.ts": "6660f1d71038fb67189fd12ccdcb01620e92cf29e240d77213d8e245bafc4bfb",
+    "src/lib/cooperativeJobGraph.ts": "790d0aa815ba33914d9e78b5a5bf010d9a6720da688460a131d2800b818bef4b",
+    "src/lib/businessSampleLibrary.ts": "1f14f46599f719d8b1d64c7a2722840bdfb5325c739fa4c1a7f9217677bccf80",
+    "package.json": "33b31a6c080d951a017c884a384c7fb3aa26b8d8868bfeca867697dcb4599882"
+  },
+  "browserPins": [
+    "78af8b346e62fd075f14f898754c867a217302095cac0efb5560f9307aff3121  /workspace/scratch/ccdb7c42ce26/restore-browser/chromium/chromium",
+    "fed4962486068be22085ba13f7e43473e25967f3499973dac2593993342ebe4b  /workspace/scratch/ccdb7c42ce26/restore-browser/chromium/libEGL.so",
+    "05bb5e46459d4949ddbf3f8bd0f12518c40ae1a648da2d131a3dfc9f6fc99d19  /workspace/scratch/ccdb7c42ce26/restore-browser/chromium/libGLESv2.so",
+    "a68cb7cfcd37c7afe5276885b0b70c90503f8c557b1f72143976e739538e4c82  /workspace/scratch/ccdb7c42ce26/restore-browser/chromium/libvk_swiftshader.so",
+    "7d36e711f0ffa6101e965e86461bbc4368399f2c541e21c62a673140e9338079  /workspace/scratch/ccdb7c42ce26/restore-browser/chromium/libvulkan.so.1",
+    "c9eef28b6b984fec220ef0abfecc40b502d46946706e47bfe97707027cb818bd  /workspace/scratch/ccdb7c42ce26/restore-browser/chromium/vk_swiftshader_icd.json"
+  ],
+  "performanceObserverScope": "bounded 512 real browser longtask entries, same all arms; actual initial 3D transition from pre-view click to terminal captured, read only after terminal; unsupported/overflow prevents external responsiveness claim. No gate modification.",
+  "builds": {
+    "A0": {
+      "sha256": "76af39149fdc525222384fd7bae262eb04e539e8ddf75a26fd40a17e6921fec6",
+      "logSha256": "9b9dfbc2786c508f63f9fe1a3c702c299162ff77c05a4f34fc674f5b0ffc6564",
+      "tscAndVite": true
+    },
+    "B": {
+      "sha256": "616bce25f3cca68e2d2bac39a30c98beaa46dab9d6a77a7165e581ef936bdfc8",
+      "logSha256": "d8e0d6707d7958eff78c2132e901c70fe27f1057d502dfedd38013937f6cb2a2",
+      "tscAndVite": true
+    }
+  },
+  "compareSha256": "9cfd27196a3445ed0d288d98d6eae6066fd16e0d2c2caa67f34a2575c767e35c",
+  "actualPreregistered": {
+    "count": "3 fresh A0/B/A1 pairs, no rerun or escalating gate; halt failed environment/contract and preserve",
+    "browser": "Chromium 158 same binary + SwiftShader all5 pin each run; new VM comparison only",
+    "softwareGate": "existing 3s/6 frames/2stable, delta0, exact requested/rendered viewing:fast:work; strict clip false",
+    "maxJob": "each candidate <100ms and median paired overall max >=20% improvement",
+    "facadeBatch": "top12 profile primary observed or candidate upper bound only, >=20% median reduction conservative",
+    "cpuWall": "candidate median <=110% paired baseline",
+    "externalLongTask": "real bounded observer supported and no overflow; each B <= paired max A",
+    "renderAndExports": "actual 6 before/after and cross raw, all canvas and full screenshots exact, draw/tri/lines/renderable/camera/program counts exact; GLB and full regression separate pending",
+    "sourceChange": "only facade lazy singleton clones, no fallback/admission/threshold changes"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "scope": "Pure runner oracle correction after Undo only; no product/source changes, no threshold relaxation or skip.",
+  "priorManifest": "7c85a45b79a18c6f8551ed4f2a32d35478a46e14",
+  "priorFinalRunner": "e8aade94ce9fc8808cc8153cf24388ea424425fd",
+  "finalRunner": "45cb6e9b6a6764d6b44f9a2fc7c254dfc18e8937",
+  "legacyRunnerPreserved": "0585e8eece4b9e7b59dcf55c21f1474906baee8c",
+  "legacyCorrectedRunner": "f2a28b2765b6233142f75f5c61e616e133ba8ea3",
+  "observedHOLD": {
+    "file": "noodle-strict-actual-1138-390/B/receipt.json",
+    "sha256": "1f2f676397fd99e3ea5da875b9e5c505811825fb44d9e65aa786ac64171611e7",
+    "checks": 160,
+    "status": "HOLD, not reclassified",
+    "message": "Expected source-reference-only, actual source-comparison-only after Undo. Previous check undo-exact-except-updatedAt true.",
+    "sameLaneRawBeforeAndRestoredSha256": "5cd12f4c1c840fc7e4d25f8821c0f72ec0aba67dff1d4d9e1b20f3cfcb2ceee0",
+    "rawBytesEqual": true,
+    "sourceVersion": "manifest-v1-fnv32-67a38de0-6947"
+  },
+  "sourceEvidence": {
+    "lib": "194c16c506e4ac4b95377f1375abe58d8f0c661b",
+    "declaration": "lines54,73 state:source-comparison-only",
+    "component": "440319c5e50586086e2309a1aee73483d9013b8a",
+    "markup": "line42 data-state={r.state}",
+    "oldActualInitialOracle": "line123 source-comparison-only",
+    "SPFIndependentOracle": "line175 source-reference-only, retained",
+    "correctedOracle": "line191 expected source-comparison-only now, still exact closed disclosure and restored source gate"
+  },
+  "baselineA0full390Receipt": "6c5ee3423faa539932192a68a28b1c2332015d6d28f1525a3fea0181aa86d7b3",
+  "finalBuildPin": "f54ec7f1903280ab9e052ed49dfb919ae78e550922161921c572170fad04147d",
+  "decision": "Only final B actual after package parity (new output folder), original 390 HOLD remains. Prior A0 old eligible exact receipts, not old B evidence. No rerun of legacy B necessary; no run performed here."
+}

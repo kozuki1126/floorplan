@@ -1,0 +1,19 @@
+{
+  "scope": "Final B1440 capture-safe evidence lane only, no source changes or thresholds relaxed",
+  "priorRunner": "45cb6e9b6a6764d6b44f9a2fc7c254dfc18e8937",
+  "newRunner": "9758e0fcf8e485636480c087619b696d0db18607",
+  "priorHold": {
+    "path": "noodle-final-B-1142/1440/receipt.json",
+    "sha256": "1625d5225535756853fdccdac31822f82ce5534b6496dd5f5926a8361a88904b",
+    "status": "HOLD not reclassified",
+    "checks": 31,
+    "allRecordedChecksTrue": true,
+    "failure": "summary.focus timed out after tall locator screenshot",
+    "closedViewport": "855f0ac3c0ea4576240ede855fdce6c11382e1d81149285af130196e22ffe903",
+    "expandedLocator": "122a242a7a262cd31f34cd6e63c97ea01c400519bddaf896c3c59d0692f9f3db",
+    "holdViewport": "474a51207b6fc41b08810282f4c9e1a5e9f6d210c5adaa25c4fb78dfbe7249cb",
+    "observation": "Expanded locator image 247×1233 contains displaced 2D floorplan segment, not expected right-panel contents; subsequent 1440 viewport has both sidebar panels absent and plan displaced. Capture abnormality observed, temporary responsive viewport cause remains hypothesis."
+  },
+  "change": "No locator screenshot nor full_page. Viewport-only captures with short visible anchors via ordinary scroll. Before/after exact viewport+visualViewport+right panel rect+selected state/disclosure/active state and rendered PNG size, capture anchors intersection visible. Strict extra gate; original keyboard and all numeric/fit/source/output guards retained. All tall details split top/tail. Non-target product files identical.",
+  "proof": "AST PASS only. New B actual not run here; if regular normal sequence loses summary before/after capture still HOLD, not workaround; no repeated rerun."
+}

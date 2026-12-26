@@ -1,0 +1,98 @@
+{
+  "scope": "final candidate exact source pins; no runtime/adoption claim, dark one-line plus package-only discovery hygiene, prior B scoped proof independent",
+  "base": "/workspace/scratch/ccdb7c42ce26/spf-utility-dark-glb-combined-current",
+  "candidate": "/workspace/scratch/ccdb7c42ce26/next-ui-final-package-current",
+  "counts": {
+    "baseSrc": 945,
+    "candidateSrc": 949,
+    "unchangedExisting": 941
+  },
+  "srcInventorySha256": "aac734a6cbf03e3c8693b26c4c44780819d33e2cbf987c3ae278b0b77aae6fe6",
+  "baseSrcInventorySha256": "d8a4068f2018282d6aed099e9d90bae9cbe62616817b43e2d188af38e2fae16c",
+  "changedSourcePaths": [
+    {
+      "path": "src/components/NoodlePlanningComparisonPanel.test.tsx",
+      "preSha256": null,
+      "postSha256": "7391c968eac55dfcbfb3d6971083224bba29ef75a0a84442c569515682a80478"
+    },
+    {
+      "path": "src/components/NoodlePlanningComparisonPanel.tsx",
+      "preSha256": null,
+      "postSha256": "efa0d603c370264f18b2021d1ccc4e06c9ddbb54c3b1d6806bf11096adf3f7db"
+    },
+    {
+      "path": "src/components/PlanningReservationReference.tsx",
+      "preSha256": "38fbbaa3dc514ff44a521de90624d48a9f24cb46fdca7d4219ea665651180e20",
+      "postSha256": "22c0ee6286d4e06fa0a9c258abbe0d553edfe47f1051e81453ee3a8857f11e78"
+    },
+    {
+      "path": "src/components/TenantConstraintAuditPanel.css",
+      "preSha256": "c513651a67db29a5f88d72b38fba653d548d555d741dc8e0a30169f357ddcf74",
+      "postSha256": "28c41c18025dc793ffaf598cc462a9e37f4dea72083c19818d3533478b8d918f"
+    },
+    {
+      "path": "src/components/TenantConstraintAuditPanel.test.tsx",
+      "preSha256": "4d32dfe9b4fe118a23c102db2c80d1dd6dc099c1e383521b74f8cbb2a8bf973d",
+      "postSha256": "e04f350307baa649aca1bcb47450f4f4b045a4099ea03973e3da3f1c61e2effd"
+    },
+    {
+      "path": "src/components/TenantConstraintAuditPanel.tsx",
+      "preSha256": "207001a6b1f462707cb912b709234a89da6124e90166c109a24586785fcf3c6c",
+      "postSha256": "6a2c9b422b335aafd1fead5dbbba9ff7058b06d5da56959ef1700a43ea6bf988"
+    },
+    {
+      "path": "src/lib/noodlePlanningComparison.test.ts",
+      "preSha256": null,
+      "postSha256": "2f4f0cd81e0c524e6f1741d81c6d7683a9106eae68e6c6b64ab8d1b75f673ecc"
+    },
+    {
+      "path": "src/lib/noodlePlanningComparison.ts",
+      "preSha256": null,
+      "postSha256": "c747abbddd2d54857d75d60470c53410c2b83622e3b1c9578e7dc43e14e7557b"
+    }
+  ],
+  "darkSelectLine": {
+    "preNoodleTenantSha256": "f47ae5414c6cce458a43cbc298015d21672e4b2b7d32ad36bd976aec332d6f8f",
+    "postSha256": "22c0ee6286d4e06fa0a9c258abbe0d553edfe47f1051e81453ee3a8857f11e78",
+    "onlyReplacement": [
+      "style={{boxSizing:'border-box',width:'100%',maxWidth:'100%',minHeight:44,fontSize:12}}>",
+      "style={{boxSizing:'border-box',width:'100%',maxWidth:'100%',minHeight:44,fontSize:12,background:'var(--bg-input)',color:'var(--text)',border:'1px solid var(--border-strong)',borderRadius:7,colorScheme:'dark'}}>"
+    ]
+  },
+  "hygienePackage": {
+    "preSha256": "d5bcd138e676fc773b489004108e1c128b1be740829b75c7d11a7dc6b2936085",
+    "postSha256": "33b31a6c080d951a017c884a384c7fb3aa26b8d8868bfeca867697dcb4599882",
+    "onlyTestScript": [
+      "node scripts/check-doc-links.mjs && vitest run",
+      "node scripts/check-doc-links.mjs && vitest run --exclude \"evidence/**\""
+    ],
+    "lockSha256": "2fa1935afbdf4d32802e55b05903a842f7284c5221ff5027ba5d80be0291ef5d",
+    "viteConfigSha256": "d2d1dd00bb77530bd35d9ed685e8b1c46a10ba1f7ebe575f79dc64124eac4e98"
+  },
+  "distFilesExactAgainstDarkSelectCandidate": {
+    "dist/index.html": "f54ec7f1903280ab9e052ed49dfb919ae78e550922161921c572170fad04147d",
+    "dist/tenant-pdf-fonts/v1.floorplan-pdf-fontpack.json": "8d2aafb3c19fec0eb707d0445e3a8f6ce0e458ffa94757b3af170e8b22ee1396"
+  },
+  "tenantOriginalA0": {
+    "desktop": {
+      "path": "/workspace/scratch/ccdb7c42ce26/tenant-compact-strict-actual-1133/A0/receipt.json",
+      "sha256": "7b68d6e129f4b2582c72931db36c0ca46198480ab2f0c91a39a8e9ced3205251",
+      "build": "76af39149fdc525222384fd7bae262eb04e539e8ddf75a26fd40a17e6921fec6",
+      "widths": [
+        1440
+      ],
+      "checks": 556
+    },
+    "other": {
+      "path": "/workspace/scratch/ccdb7c42ce26/tenant-compact-strict-actual-1138-other/A0/receipt.json",
+      "sha256": "fb5b37dec5fae2699251b08500a87ea8510725d825c3f155dcd870bd058f9f09",
+      "build": "76af39149fdc525222384fd7bae262eb04e539e8ddf75a26fd40a17e6921fec6",
+      "widths": [
+        1281,
+        390,
+        320
+      ],
+      "checks": 1668
+    }
+  }
+}
