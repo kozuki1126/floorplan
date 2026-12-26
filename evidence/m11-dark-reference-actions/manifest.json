@@ -1,0 +1,25 @@
+{
+  "base": "/workspace/scratch/ccdb7c42ce26/m11-detail-lg90-v3-current",
+  "baseDistSha256": "d0df0e6d0126b0b05b61e20650750d79bb9c8f1dcbc49b193e8ea86a53915797",
+  "scope": "style-only two reference action buttons, existing secondary class plus concept button existing min44 touch sizing guaranteed; no labels/ARIA/handlers/logic/global CSS changes",
+  "paths": [
+    {
+      "path": "src/components/TenantEntranceRevealDetailDownload.tsx",
+      "preSha256": "7747836915c86acca2da394100acd2b295cd0b719f2ae55882d53b5f5c6d1a25",
+      "postSha256": "b2f4e571bc2c2ff7af31541b878d53fb21489f00c406297c5ea2558c5ac2f0fc",
+      "onlyReplacement": [
+        "<button type=\"button\" style={{minHeight:44,width:'100%'}} aria-describedby={id}",
+        "<button type=\"button\" className=\"secondary\" style={{minHeight:44,width:'100%'}} aria-describedby={id}"
+      ]
+    },
+    {
+      "path": "src/components/TenantFrontageAuthoring.tsx",
+      "preSha256": "4296220e8d41dba0801387f11fa006d0d3d036eb356e053c61348fce194c4eb7",
+      "postSha256": "27ee9c5af7aff8136dff384609f83cc569a4a7a833e5fc46d1de7593a1fc8992",
+      "onlyReplacement": [
+        "<button ref={opener} type=\"button\" disabled={isOpen||!probe?.ok}",
+        "<button ref={opener} type=\"button\" className=\"secondary\" style={{minHeight:44}} disabled={isOpen||!probe?.ok}"
+      ]
+    }
+  ]
+}
