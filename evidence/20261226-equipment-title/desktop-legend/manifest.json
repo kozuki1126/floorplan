@@ -1,0 +1,28 @@
+{
+  "scope": "latest real app desktop PASS + actual download independent PDF parser PASS2/2, other scopes unrun",
+  "wholeZip": {
+    "bytes": 986159,
+    "sha256": "a24c7c18eebc49e22b2a4527269848d94da919edae4bf336c8283fc17bfa3a72",
+    "logicalFiles": 126,
+    "newUniqueObjects": 8,
+    "priorExactReuse": 115
+  },
+  "orderedParts": [
+    {
+      "name": "E1-app-latest-desktop-PASS.part00",
+      "bytes": 800000,
+      "sha256": "2c6a965b6486d76e1e8a64cf54ae6607893ba0831d9de2acc7dfb2696dc09c7c",
+      "gitBlob": "dc342b04b3f21be2d5d71d84d5a0c6c115c39b26"
+    },
+    {
+      "name": "E1-app-latest-desktop-PASS.part01",
+      "bytes": 186159,
+      "sha256": "6626b4b79a86784326004236bfe81d6b9c652b14ecdc89aa63f75591bac8c84a",
+      "gitBlob": "c1a20cf1c4a758b86dcbeb6a340d7d0a03829d76"
+    }
+  ],
+  "actualReceiptSha": "f639ec6f2d846bb322bdc2ea27d4acf9bc4ed08c455f41f5dc4a6371ae9db2c5",
+  "bridgeReceiptSha": "04afcbb60bbdab061fc8b6426854bc133b32b5a50d3d9ff0e0e1be5d2940457d",
+  "parserReceiptSha": "cf5c75444f384c7dab517832845dc56e6bfcd053895d98bcf143532ae09cf381",
+  "reconstruction": "ordered concat then verify whole and object refs exact hash, prior manifests inner ZIP"
+}
