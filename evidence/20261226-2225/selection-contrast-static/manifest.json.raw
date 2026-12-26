@@ -1,0 +1,142 @@
+{
+  "status": "STATIC SOURCE + TEST PLAN ONLY; no target/tsc/build/browser. Current adopted catalog1090 build879a730600dd0f2f4ccac0d2b80021ca65fd2c8e30e341d776c6b6e63034f01a.",
+  "actualDiscovery": {
+    "catalog-thumbnail-v2-1090-actual-1440-2115/B/all-initial.png": "b853412741716dce5dc19af93eb0304af80056f0063980628119888f092a2fb0",
+    "catalog-thumbnail-v2-1090-actual-1440-2115/B/hoshizaki-hr120bt-handle683-preview.png": "0408f2255df4fe807a950e9dfe67bc09c21e346e7169fe1e4ea3a69f957816b7",
+    "catalog-thumbnail-v2-1090-actual-1440-2115/B/hoshizaki-hr120bt-handle683-add-transition.png": "8a8604df7492387c72818d70afffe0c1311365633137f1bdf739e7d5506f65e1",
+    "catalog-thumbnail-v2-1090-actual-1440-2115/B/storeexpress-61-830-18-1-white-smalltop-open-h1100-add-transition.png": "5b2e5d3c1fba83903c9e3a7b58114c73160c2e3c6fc754e9fa220eb656e86884",
+    "catalog-thumbnail-v2-1090-actual-1440-2115/B/before.json": "f7ada5f6946f7f48a1de9b8ad976278268f65e3b6a1519db4494b8012dea0cfb",
+    "catalog-thumbnail-v2-1090-actual-1440-2115/B/hoshizaki-hr120bt-handle683-added.json": "4bede6710c56927b21c72aed0263ddbab81ed1200fc88540edb3ed53fea2a552",
+    "catalog-thumbnail-v2-1090-actual-1440-2115/B/storeexpress-61-830-18-1-white-smalltop-open-h1100-added.json": "907615f40e783317d771afd92fc994df5aa7b3642b82f0e92e8133ce4ab62a29",
+    "catalog-thumbnail-v2-1090-actual-1440-2115/receipt.json": "153d02d330c723495e1d8f0e4179dda37bef120d1bce9d002f17fdd133c5f7c4"
+  },
+  "sourceInventory": {
+    "src/components/Editor2D.tsx": "8342a5bf6f32863bfa32af5b1c429ed4260f0077eb8cca8fe44af2c0accab58d",
+    "src/components/Editor2D.test.tsx": "0b0452132887e4d1eede10edf19c6a15c37d14df9b05d11d67ccad7bf9785271",
+    "src/components/Inspector.tsx": "ea54122493f8dcb6441cd8ba29ab2bb23f3e356e6a4813ed1cbda139515e5fff",
+    "src/components/Header.tsx": "2bdb97f73022c0a7103f2af3fbc1197e0c9f0e102c626ce33fff4ff65c5f0df9",
+    "src/styles.css": "6428962dee6894f16be7b94461d5101927888e9b0b023c88e19ece75e898ec90",
+    "src/lib/geometry.ts": "2b0874297ad6ae5859498393ee31dfb15fd45afb3d1862bc37dc3468e8123653",
+    "src/components/FixtureSpecificationCard.tsx": "44d76f5cdb7669520f4f5cd162a5bc34a6aae6990fbe7e8b6f5f9cef5dc0cce9",
+    "src/lib/fixtureModelStatus.ts": "c0ff6418d579c9beee176ae36658309da64234cc6811dd5df09f33780704f32c"
+  },
+  "sourceDelta": {
+    "src/components/Editor2D.test.tsx": {
+      "preSha": "0b0452132887e4d1eede10edf19c6a15c37d14df9b05d11d67ccad7bf9785271",
+      "preGit": "3e30a6e6597dbeb5833faf5a8bb82af1a8ff7f01",
+      "postSha": "c0734d4aee88e370350d56b84fda860bcc422fedb62071be26793d3753a64e35",
+      "postGit": "fdae6478f149c55cdc4628a0f1782d6ff63f8f03"
+    },
+    "src/components/Editor2D.tsx": {
+      "preSha": "8342a5bf6f32863bfa32af5b1c429ed4260f0077eb8cca8fe44af2c0accab58d",
+      "preGit": "f74d54ddac6696f3b179afcaade5dd76d17527cb",
+      "postSha": "66de91910d8d34c4f486fdb516f5a7ccff82d87a9bd8fe070446b9923b6a1b14",
+      "postGit": "45ed04912e9840d7dc1d106cf449fad22cb8310b"
+    }
+  },
+  "visualAuditTop3": [
+    {
+      "priority": 1,
+      "problem": "Selected gold outline lacks strong contrast on actual pastel yellow, white and gray fill; selection boundary/next action recognition weak.",
+      "evidence": "Adopted catalog HR120 add-transition, pale yellow zone + gray fixture, white checkout alternate; actual screenshot RGB samples from adjacent selected footprint, source gold #ffd34e.",
+      "proposal": "Same exact rotated polygon, same 1.45px width and round join, continuous dark underlay #18332d beneath unchanged gold dashed stroke; no physical stroke expansion. In gaps dark visible on pale, gold remains on dark. No new text/hit/geometry/fit extent; classical single normal unlocked edit static selection only, actual min true local edge>=24 screen px."
+    },
+    {
+      "priority": 2,
+      "problem": "Catalog search is the obvious task but placed after tabletop support select + multi-line scope. At actual 1440 all-initial, search begins y300 vs support label y196 (~104px reach).",
+      "proposal": "Next separate source candidate: move existing search/filter group before support selector, retain exact support scope/selection and full warning visible before add results; no auto-support/interaction changes or thumbnail path mutation. Actual current A0 needed; gain search reach>=64px, no lost result count or control. Preserve / focus, Escape, ArrowDown, order/AX meaningful, add/support/undo/readonly/7 outputs."
+    },
+    {
+      "priority": 3,
+      "problem": "HR selected card has long model/registered match/uncertified headline plus second matching status; next direct dimension control below dense block. NKB/KZ already compact source-specific profiles.",
+      "proposal": "Separate future exact matched HR profile only after source verification, preserve complete uncertainty visible and original full facts accessible in existing detail. No family inference, no generic warning suppression, mismatched/unknown/external full legacy. Measurable card height/X reach, not arbitrary font shrink."
+    }
+  ],
+  "contrastArithmetic": {
+    "type": "sRGB ratio of source stroke vs adjacent actual screenshot RGB; not observation of B actual stroke or calibrated luminance",
+    "gold": [
+      255,
+      211,
+      78
+    ],
+    "dark": [
+      24,
+      51,
+      45
+    ],
+    "samples": [
+      {
+        "rgb": [
+          239,
+          218,
+          169
+        ],
+        "goldRatio": 1.04,
+        "darkRatio": 9.851
+      },
+      {
+        "rgb": [
+          244,
+          241,
+          232
+        ],
+        "goldRatio": 1.267,
+        "darkRatio": 11.994
+      },
+      {
+        "rgb": [
+          173,
+          179,
+          182
+        ],
+        "goldRatio": 1.483,
+        "darkRatio": 6.386
+      },
+      {
+        "rgb": [
+          194,
+          205,
+          224
+        ],
+        "goldRatio": 1.12,
+        "darkRatio": 8.452
+      }
+    ]
+  },
+  "actualPreRegistration": {
+    "sourceCases": [
+      {
+        "name": "HR pale+gray",
+        "input": "catalog-thumbnail-v2-1090-actual-1440-2115/B/hoshizaki-hr120bt-handle683-added.json",
+        "fixtureId": "fix_my3xe8tc_1ffigj",
+        "width": 1.2,
+        "depth": 0.683,
+        "rotation": 90,
+        "note": "Existing captured exact added plan, public import rather than regenerate IDs."
+      },
+      {
+        "name": "white checkout pale",
+        "input": "catalog-thumbnail-v2-1090-actual-1440-2115/B/storeexpress-61-830-18-1-white-smalltop-open-h1100-added.json",
+        "fixtureId": "fix_my3xe8tc_1g9niu",
+        "width": 1.2,
+        "depth": 0.6,
+        "rotation": 90
+      },
+      {
+        "name": "dark checkout interior",
+        "input": "catalog-thumbnail-v2-1090-actual-1440-2115/B/before.json",
+        "fixtureId": "fixture-bakery-equipment-line-checkout1",
+        "width": 1.2,
+        "depth": 0.6,
+        "rotation": 0,
+        "color": "#242528",
+        "note": "Existing actual unselected black model in same plan; actual selection must be newly obtained, not claimed from saved screenshot."
+      }
+    ],
+    "geometry": "Independent actual CTM projection of fixturePolygon exact rotated points; same underlay/gold path and stroke 1.45, round join, no new fit marker. Strict actual fit extent count/union/getBBox/CTM, dimension label text/anchor/bbox exact, entity hit/keyboard role/aria/selection/drag/undo/JSON, readOnly/lock/rotation/low zoom/multiple/unselected/layer hidden literal old. Underlay pointer-events none, aria-hidden. No new design state or export.",
+    "pixelROI": "Before B freeze same exact source/fixture/viewport/scale/fit; use actual transformed footprint segments and mask pixel squares that intersect the old 0.725px half-stroke + <=1px raster fringe, including rounded joins. No arbitrary rectangular crop; glyph/dimension label and center control excluded exactly, outside diff0. Because stroke width/path same no physical expansion, actual Fit/viewport geometry must remain exact. If non-target pixel diff genuine HOLD, no prior calibration reuse.",
+    "visualGate": "On pale/gray surfaces, sample only predicted gold-dash gaps (derive dash phase from source order, screen length), actual new darker line must be identifiable along >=3 footprint sides with >=5 meaningful pixels each and local sRGB contrast>=3:1 against old adjacent fill/gap; preserve gold dashes as distinct printable-looking selection not a new geometry claim. On black fixture, existing gold dash remains clear with source-based actual core/adjacent sample contrast>=3:1, dark underlay not substitute for gold. Use human severe actual crop review, no claim of certified physical luminance. If no useful signal HOLD, no threshold tuning.",
+    "outputs": "Source geometry + ordinary JSON/SVG/DXF/fixtures CSV/zones CSV/specification CSV exact, separate ordinary A3 independent raw gate, existing normal model/export states unchanged. Actual 1440 first, 390/320 if fit/selection true, 1281/negative controls separately; no previous Fit blur calibration reuse. Full root owner.",
+    "staticTest": "Existing Editor2D SSR tests exact rotated path at0/90/37.125; same stroke width and dash unchanged, no new AX/hit/fit attrs; admission min24 and invalid values, readOnly/locked/rotating/multi/low/no selection/layer hidden. No test run yet."
+  }
+}
