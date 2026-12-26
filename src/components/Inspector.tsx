@@ -1,4 +1,6 @@
 import './InspectorReferenceCompact.css';
+import './CatalogThumbnail.css';
+import {CatalogThumbnail,useCatalogThumbnails} from './CatalogThumbnail';
 import {SAR_ES90_TRIAL} from '../lib/sarEs90TrialDescriptor';
 import {RCS612N_TRIAL} from '../lib/rcs612nTrialDescriptor';
 import { InspectorOperationGuide } from './InspectorOperationGuide';
@@ -597,6 +599,7 @@ export function Inspector({
   const assetSearchRef = useRef<HTMLInputElement>(null);
   const assetCatalogRef = useRef<HTMLDetailsElement>(null);
   const assetPresetListRef = useRef<HTMLDivElement>(null);
+  const catalogThumbnails=useCatalogThumbnails(assetCatalogRef,assetPresetListRef);
   useEffect(() => {
     if (!selection) return;
     const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
@@ -2030,6 +2033,7 @@ export function Inspector({
                           <span className="asset-preset-size">{preset.widthMm}×{preset.depthMm}×{preset.heightMm} mm</span>
                           <span className="asset-availability" data-native={native} title={availability.detail}>{availability.label}</span>
                         </small>
+                        <CatalogThumbnail presetId={preset.id} state={catalogThumbnails.get(preset.id)}/>
                       </span>
                     </button>
                     );

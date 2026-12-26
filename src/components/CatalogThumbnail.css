@@ -1,0 +1,31 @@
+/* Ready rows only: preserve the complete full-width product title and the existing
+ * button/main wrapper. Place a larger static illustration alongside metadata.
+ * Compact empty vertical space, not text or semantic content. */
+.asset-preset-main:has(> img[data-catalog-thumbnail]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 48px;
+  grid-template-rows: auto auto;
+  gap: 1px 5px;
+  align-items: center;
+}
+.asset-preset-main:has(> img[data-catalog-thumbnail]) > .asset-preset-name {
+  grid-column: 1 / -1;
+  grid-row: 1;
+}
+.asset-preset-main:has(> img[data-catalog-thumbnail]) > .asset-preset-details {
+  grid-column: 1;
+  grid-row: 2;
+  row-gap: 0;
+}
+.asset-preset-main:has(> img[data-catalog-thumbnail]) .asset-preset-size {
+  padding-block: 1px;
+}
+.asset-preset-main > img[data-catalog-thumbnail] {
+  grid-column: 2;
+  grid-row: 2;
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}

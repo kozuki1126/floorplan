@@ -1,0 +1,95 @@
+{
+  "scope": "Adopt 2-SKU source-backed catalog reference thumbnails only; no registry/model/asset/ledger/quantity or estimate change",
+  "build": "879a730600dd0f2f4ccac0d2b80021ca65fd2c8e30e341d776c6b6e63034f01a",
+  "previousBuild": "6443808a2f3602faf094bc8b8fe68c017cde6cabce5fd94aed69242617f7cc37",
+  "sourceBefore": 1083,
+  "sourceAfter": 1090,
+  "publicBefore": 3,
+  "publicAfter": 5,
+  "manifestSource": {
+    "public/catalog-thumbnails/v1/hoshizaki-hr120bt-handle683-53735430e5395689-2eff2cfd87e240d2.webp": {
+      "before": null,
+      "after": "2eff2cfd87e240d2d98c3a88b8171828636abd7990a58895658d9b8b855f9502",
+      "bytes": 6706
+    },
+    "public/catalog-thumbnails/v1/storeexpress-61-830-18-1-white-smalltop-open-h1100-aa53d4ee19006db6-dc153f1457c8bda4.webp": {
+      "before": null,
+      "after": "dc153f1457c8bda4ad8355d7a0252b2c3463447cd0d3f2f4f26eff027bccd26d",
+      "bytes": 9142
+    },
+    "src/components/CatalogThumbnail.css": {
+      "before": null,
+      "after": "8f805e26e165c659a3bda548ce003e44827885de1324e7e754c8a1ce9fdc6dbf",
+      "bytes": 952
+    },
+    "src/components/CatalogThumbnail.test.tsx": {
+      "before": null,
+      "after": "57bdc20deeeeb878080438517b9a8eb32d607f17f174971d498ddbd211187e08",
+      "bytes": 1269
+    },
+    "src/components/CatalogThumbnail.tsx": {
+      "before": null,
+      "after": "8db59dfe51d9c7523f5b8928885fa960843185ffaecc1ba2cedd900ff6115ee9",
+      "bytes": 4340
+    },
+    "src/components/Inspector.tsx": {
+      "before": "d2f549937d85243daf7b5f7b1693e6936ba8ee4c5cc41759ef0c2a5e572d74d0",
+      "after": "ea54122493f8dcb6441cd8ba29ab2bb23f3e356e6a4813ed1cbda139515e5fff",
+      "bytes": 210005
+    },
+    "src/lib/catalogThumbnailAcquisition.test.ts": {
+      "before": null,
+      "after": "038c7ec47423accdbc6204861cdc886bc492187834471797da0cdc48425223bd",
+      "bytes": 10438
+    },
+    "src/lib/catalogThumbnailAcquisition.ts": {
+      "before": null,
+      "after": "8c911f957f75b2caba84f17582bcd84dce26614002fe90b0c1e0cbb292e4f04a",
+      "bytes": 11961
+    },
+    "src/lib/catalogThumbnailBrowserAdapter.ts": {
+      "before": null,
+      "after": "9a801c64ef84d1e643ee95b48685684c3ac912afa9f04aab9d95cec97de2d12e",
+      "bytes": 2730
+    },
+    "src/lib/catalogThumbnailManifest.ts": {
+      "before": null,
+      "after": "f59a090f3ee195749185a7e8b246466fce36ffe258bc023a86ce6f3d74050ca8",
+      "bytes": 1071
+    }
+  },
+  "independent": {
+    "uiNetworkJson": {
+      "390": 238,
+      "1440": 238,
+      "320-causal": 242,
+      "total": 718
+    },
+    "ordinary6": {
+      "checks": 207,
+      "rawFiles": 108
+    },
+    "ordinaryA3": {
+      "scope": "Three independent widths; 18 PDFs exact within each, no legacy DWP50 broad resolution",
+      "checks": 177,
+      "rawPdfs": 18,
+      "timeoutSeconds": 15
+    },
+    "target": {
+      "suites": 12,
+      "tests": 433
+    },
+    "full": {
+      "suites": 403,
+      "tests": 4211,
+      "archiveGit": "b61c642145d19d1b9299780ac986fb6ab65ef2cc"
+    },
+    "docs": "317/0 after MRS correction"
+  },
+  "holds": [
+    "old 1440 V1 +18px HOLD retained",
+    "old 320 lower-bound HOLD retained; separate causal check verified metadata bands and 6px reduction",
+    "old DWP50 cold A3 timeout unresolved",
+    "no formal production, native GPU or JIS compliance"
+  ]
+}
