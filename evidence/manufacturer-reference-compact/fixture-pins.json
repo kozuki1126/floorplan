@@ -1,0 +1,59 @@
+{
+  "scope": "diagnostic input only; no change to project samples or reference calculations",
+  "sources": {
+    "unknown-zero": {
+      "path": "sar-es90fu-fl-footer-proof/actual-2d/base-loaded.json",
+      "sha256": "ed9b459d5503893a2f56e8cd7794c83ba0507bc612bc5748c24561cdf378a30f",
+      "expectedCounts": [
+        63,
+        0,
+        63,
+        0,
+        0,
+        0
+      ],
+      "expectedSubtotal": null
+    },
+    "known-zero": {
+      "path": "sar-es90fu-fl-footer-proof/actual-2d/trial-loaded.json",
+      "sha256": "70f9c2aad4bb54dfb5b64cb143df36355c340cf250d20fca8bbe512896fcee0e",
+      "expectedCounts": [
+        65,
+        2,
+        63,
+        0,
+        0,
+        0
+      ],
+      "expectedSubtotal": 1834000
+    },
+    "nonzero": {
+      "path": "manufacturer-reference-compact-blacklg-static/diagnostic-exclusion-conditions.json",
+      "sha256": "003da4509406b75bdf4cbfc8af1a341217752253d9bb689935f26c8fbcc613d3",
+      "delta": [
+        {
+          "id": "fixture-mini-super-sar-es90fu-island-trial-deli-sar-es90fu-1",
+          "phase": "new -> existing"
+        },
+        {
+          "id": "fixture-mini-super-sar-es90fu-island-trial-deli-sar-es90fu-2",
+          "depth": "0.87 -> 0.871"
+        }
+      ],
+      "expectedCounts": [
+        64,
+        0,
+        63,
+        1,
+        0,
+        1
+      ],
+      "expectedSubtotal": null
+    },
+    "multi-level": {
+      "path": "metrics-estimate-stage-post-atomic-proof/B-v3/1440/two-level-before.json",
+      "sha256": "00204b4aaaeec8716b25a79a36459336658f01f8a17bef2bd241ced71d16425d",
+      "expected": "independent baseline counts both current and whole; exact across candidate"
+    }
+  }
+}

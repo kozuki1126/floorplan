@@ -1,0 +1,138 @@
+--- /dev/null
++++ b/src/components/ManufacturerReferenceBudgetSummary.css
+@@ -0,0 +1,55 @@
++/* Manufacturer reference summary only; no estimate/price table arithmetic or layout changes. */
++.manufacturer-reference-summary {
++  min-width:0;
++}
++.manufacturer-reference-summary .manufacturer-reference-headline {
++  color:var(--text);
++  font-size:12px;
++  overflow-wrap:anywhere;
++}
++.manufacturer-reference-summary .manufacturer-reference-headline strong {
++  color:var(--text);
++  font-size:14px;
++  font-variant-numeric:tabular-nums;
++}
++.manufacturer-reference-summary .manufacturer-reference-counts {
++  display:flex;
++  flex-wrap:wrap;
++  column-gap:8px;
++  row-gap:2px;
++  margin-top:5px;
++  min-width:0;
++  color:var(--text-dim);
++  font-size:11px;
++}
++.manufacturer-reference-summary .manufacturer-reference-counts > span {
++  min-width:0;
++  overflow-wrap:anywhere;
++  font-variant-numeric:tabular-nums;
++}
++.manufacturer-reference-summary [data-role="manufacturer-reference-unknown-count"] {
++  color:var(--text);
++}
++.manufacturer-reference-summary .manufacturer-reference-exclusions {
++  position:relative;
++  overflow-wrap:anywhere;
++}
++.manufacturer-reference-price-detail > summary {
++  box-sizing:border-box;
++  min-height:44px;
++  padding:11px 4px;
++  cursor:pointer;
++  list-style-position:inside;
++}
++.manufacturer-reference-price-detail > summary .manufacturer-reference-detail-label {
++  display:inline-flex;
++  align-items:center;
++  gap:5px;
++  min-width:0;
++  overflow-wrap:anywhere;
++  vertical-align:middle;
++}
++.manufacturer-reference-price-detail > summary:focus-visible {
++  outline:2px solid var(--accent-strong);
++  outline-offset:2px;
++}
+--- /dev/null
++++ b/src/components/ManufacturerReferenceBudgetSummary.test.tsx
+@@ -0,0 +1,26 @@
++import {renderToStaticMarkup} from 'react-dom/server';
++import {describe,expect,it} from 'vitest';
++import {ManufacturerReferenceBudgetSummary} from './ManufacturerReferenceBudgetSummary';
++
++const counts={newFixtureRecordCount:63,pricedFixtureCount:0,unconfirmedPriceCount:63,conditionExcludedCount:0,duplicateExcludedCount:0,phaseExcludedCount:0};
++describe('manufacturer reference visual summary',()=>{
++  it('places exact supplied subtotal first, and condenses only the three all-zero exclusions',()=>{
++    const before=JSON.stringify(counts);
++    const html=renderToStaticMarkup(<ManufacturerReferenceBudgetSummary counts={counts} subtotalLabel="—（資料一致単価なし）"/>);
++    expect(html.indexOf('manufacturer-reference-subtotal')).toBeLessThan(html.indexOf('manufacturer-reference-counts'));
++    expect(html).toContain('—（資料一致単価なし）');
++    expect(html).toContain('新設配置 63件');expect(html).toContain('価格資料一致 0台');expect(html).toContain('メーカー価格未確認 63件');
++    expect(html).toContain('除外なし（参照条件外・重複ID・既設／撤去）');
++    expect(html).toContain('class="sr-only">参照条件外 0件 / 重複ID除外 0件 / 既設・撤去除外 0件');
++    expect(JSON.stringify(counts)).toBe(before);
++  });
++  it('does not hide any nonzero exclusions or round the supplied subtotal',()=>{
++    for(const key of ['conditionExcludedCount','duplicateExcludedCount','phaseExcludedCount'] as const){
++      const value={...counts,pricedFixtureCount:1,unconfirmedPriceCount:12,[key]:2};
++      const html=renderToStaticMarkup(<ManufacturerReferenceBudgetSummary counts={value} subtotalLabel="1,234,567.89円"/>);
++      expect(html).toContain('1,234,567.89円');expect(html).toContain('価格資料一致 1台');expect(html).toContain('メーカー価格未確認 12件');
++      expect(html).toContain(`参照条件外 ${value.conditionExcludedCount}件 / 重複ID除外 ${value.duplicateExcludedCount}件 / 既設・撤去除外 ${value.phaseExcludedCount}件`);
++      expect(html).not.toContain('除外なし');expect(html).not.toContain('sr-only');
++    }
++  });
++});
+--- /dev/null
++++ b/src/components/ManufacturerReferenceBudgetSummary.tsx
+@@ -0,0 +1,21 @@
++import type {ManufacturerReferenceBudget} from '../lib/manufacturerReferenceBudget';
++import './ManufacturerReferenceBudgetSummary.css';
++
++type SummaryCounts=Pick<ManufacturerReferenceBudget,'newFixtureRecordCount'|'pricedFixtureCount'|'unconfirmedPriceCount'|'conditionExcludedCount'|'duplicateExcludedCount'|'phaseExcludedCount'>;
++
++/** Presentation only: supplied counts and formatted subtotal are never recomputed here. */
++export function ManufacturerReferenceBudgetSummary({counts,subtotalLabel}: {counts:SummaryCounts;subtotalLabel:string}) {
++  const zeroExclusions=counts.conditionExcludedCount===0&&counts.duplicateExcludedCount===0&&counts.phaseExcludedCount===0;
++  const exclusionDetail=`参照条件外 ${counts.conditionExcludedCount}件 / 重複ID除外 ${counts.duplicateExcludedCount}件 / 既設・撤去除外 ${counts.phaseExcludedCount}件`;
++  return <div className="manufacturer-reference-summary" data-role="manufacturer-reference-summary">
++    <p className="manufacturer-reference-headline">資料小計：<strong data-role="manufacturer-reference-subtotal">{subtotalLabel}</strong></p>
++    <div className="manufacturer-reference-counts" role="group" aria-label="参考価格の集計件数">
++      <span data-role="manufacturer-reference-new-count">{`新設配置 ${counts.newFixtureRecordCount}件`}</span>
++      <span data-role="manufacturer-reference-matched-count">{`価格資料一致 ${counts.pricedFixtureCount}台`}</span>
++      <span data-role="manufacturer-reference-unknown-count">{`メーカー価格未確認 ${counts.unconfirmedPriceCount}件`}</span>
++    </div>
++    <p className="manufacturer-reference-exclusions" data-role="manufacturer-reference-exclusions">
++      {zeroExclusions?<><span aria-hidden="true">除外なし（参照条件外・重複ID・既設／撤去）</span><span className="sr-only">{exclusionDetail}</span></>:exclusionDetail}
++    </p>
++  </div>;
++}
+--- a/src/components/MetricsPanel.tsx
++++ b/src/components/MetricsPanel.tsx
+@@ -1,5 +1,6 @@
+-import { Armchair, Banknote, LayoutGrid, ScanLine } from 'lucide-react';
++import { Armchair, Banknote, LayoutGrid, List, ScanLine } from 'lucide-react';
+ import './MetricsFixtureEstimateDisclosure.css';
++import {ManufacturerReferenceBudgetSummary} from './ManufacturerReferenceBudgetSummary';
+ import type { Fixture, StoreProject, Zone } from '../types';
+ import { computeMetrics } from '../lib/metrics';
+ import { formatArea, formatYen } from '../lib/geometry';
+@@ -165,11 +166,11 @@
+         )}
+         <section className="analysis-summary" aria-label="メーカー公表参考価格（登録概算と別枠）" data-role="manufacturer-reference-budget">
+           <strong>メーカー・公式商品公表参考（税抜）</strong>
+-          <p>この範囲の新設配置 {manufacturerBudget.newFixtureRecordCount}件 / 価格資料一致 {manufacturerBudget.pricedFixtureCount}台 / メーカー価格未確認 {manufacturerBudget.unconfirmedPriceCount}件</p>
+-          <p>参照条件外 {manufacturerBudget.conditionExcludedCount}件 / 重複ID除外 {manufacturerBudget.duplicateExcludedCount}件 / 既設・撤去除外 {manufacturerBudget.phaseExcludedCount}件</p>
+-          <p>資料小計：<strong data-role="manufacturer-reference-subtotal">{manufacturerBudget.subtotalExTaxYen===null?'—（資料一致単価なし）':formatFixtureCostYenExact(manufacturerBudget.subtotalExTaxYen)}</strong></p>
+-          {manufacturerBudget.lines.length>0&&<details>
+-            <summary>SKU別の参考価格・出典</summary>
++          <ManufacturerReferenceBudgetSummary counts={manufacturerBudget} subtotalLabel={manufacturerBudget.subtotalExTaxYen===null?'—（資料一致単価なし）':formatFixtureCostYenExact(manufacturerBudget.subtotalExTaxYen)}/>
++          {manufacturerBudget.lines.length>0&&<details className="manufacturer-reference-price-detail">
++            <summary aria-label="SKU別の参考価格・出典" onKeyDown={event=>{if(event.code==='Space'||event.key===' '||event.key==='Enter')event.stopPropagation();}}>
++              <span className="manufacturer-reference-detail-label"><List size={14} aria-hidden="true"/>SKU別価格・出典</span>
++            </summary>
+             <table className="cost-table" aria-label="メーカー公表参考価格のSKU内訳">
+               <thead><tr><th>製品/出典</th><th>数</th><th>税抜単価</th><th>税抜小計</th></tr></thead>
+               <tbody>{manufacturerBudget.lines.map(({reference:r,quantity,subtotalExTaxYen})=><tr key={r.presetId} data-reference-preset={r.presetId}>
