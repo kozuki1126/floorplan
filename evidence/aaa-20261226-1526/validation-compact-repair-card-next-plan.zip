@@ -1,0 +1,9 @@
+# 検証パネル・基準案カードの別UI改善案（静的計画のみ）
+## 実画面の根拠
+Compact rule-ID候補 1007 (build e733326dfbf2283a74e64b3b01c415137f48ea53f8b1db5e83eaf92c41e953fe) の実320 B、既存MPR61什器/8ゾーン/44指摘。画像 mini-super-mpr3-receiving-trial-validation-default.png SHA256 5d98c14021adfb4da1415d139cea50702ee7272d396cdcc46b221c2f8f05d457。既存repair cardは目視概ねy462–662(約200px)、第一error行実bbox y673.234375..794.109375、可視0。旧A0はy648.234375..785.171875、可視0。390 B第一行y673.234375..770.171875可視1、1440 B第一行y538.234375..633.734375可視3。ルールID短縮は全体scroll大幅減だが、topの重大指摘可視数は不変。警告/採点の情報欠落はない。
+## 次の狭い変更案
+現行src/components/ValidationPanel.tsxのgoldenRepair sectionのみ。従来は指摘一覧前に常時広い代替計画カード。緑CTA『保存して基準案を適用』が先に目立つため、問題修正でなく別案への置換であるという永続的なラベルを明示する。既存のsection名/見出し『全館AAA基準案』、全館score、modeを区別する短いvisible scope warning（reference-replacement: 別案へ置換・現案を自動修正しない／legacy-upgrade: 未編集旧初期案の更新）をnative details summaryに置く。default collapsed、44px以上、Space native defaultを止めずcanvasへの伝播のみ停止、Enterもnative。展開後の既存本文、CTAラベル、disabled能力、snapshot/Undo説明全文を保ち、callbackは変更しない。自動focusや自動適用しない。Escの既存親drawer挙動、focus/選択、score/actionable list/order/severity/warnings/basis/法規免責は維持。Repair proposalなし時は従来通りセクションなし。
+## 事前登録ゲート
+全体採用後最新基点に別branch/隔離候補、今回rule-ID candidateとは混ぜない。実A0/B/A1 320/390/1440、固定MPR sourceとlegacy upgrade/readonly disabled/repair proposalなし例。現行A0で基準案カードbbox/first issue bbox/viewport/完整visible件数を独立採寸。**320のfirst complete actionable warning ≥1** を最優先必須、他幅でcomplete件数非減・net height−100px以上を候補のみ確認。openで旧文言/説明/CTA/disabled/score全て復元。native Space/Enter・親drawer Escape/フォーカスと位置b overlayの原形、通常6出力raw/JSON保持、source document no write、scope and repair action callback semantics unchanged. 現在案置換CTAは本実画面で押さない（変更検証ではなく、非破壊開示/readonly/cancelのみ）。既存の復元機能テストを残し、必要なら別の明示承認済み使い捨てスナップショットで検証。height onlyで採用しない、complete issue gateが失敗ならHOLD。
+## 変更しない領域
+機械ルールIDの短縮、canonical pair IDs、検証計算法、Project geometry、通常export/GLB、他のUIコンポーネント、既存repair dataや処理、全館基準案への選択。その案の実性能・認証/施工適合は未証明。静的計画、未実装・未検証。
