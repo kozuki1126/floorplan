@@ -1,0 +1,55 @@
+{
+  "base": "/workspace/scratch/ccdb7c42ce26/detail-lg90-v3-section-box-compact-current",
+  "baseDistSha256": "a05c7336976918eae6adc087d71b8ead0a3f4df494df6c6f78b0ac49844b2f14",
+  "scope": "conditional exact 2 style-only CTA source changes atop adopted section; BlackLG7/section4 and detail4 of 5 exact; fifth entrance detail button class only; price remains independent",
+  "paths": [
+    {
+      "path": "src/components/TenantEntranceRevealDetailDownload.tsx",
+      "preSha256": "7747836915c86acca2da394100acd2b295cd0b719f2ae55882d53b5f5c6d1a25",
+      "postSha256": "b2f4e571bc2c2ff7af31541b878d53fb21489f00c406297c5ea2558c5ac2f0fc",
+      "onlyReplacement": [
+        "<button type=\"button\" style={{minHeight:44,width:'100%'}} aria-describedby={id}",
+        "<button type=\"button\" className=\"secondary\" style={{minHeight:44,width:'100%'}} aria-describedby={id}"
+      ]
+    },
+    {
+      "path": "src/components/TenantFrontageAuthoring.tsx",
+      "preSha256": "4296220e8d41dba0801387f11fa006d0d3d036eb356e053c61348fce194c4eb7",
+      "postSha256": "27ee9c5af7aff8136dff384609f83cc569a4a7a833e5fc46d1de7593a1fc8992",
+      "onlyReplacement": [
+        "<button ref={opener} type=\"button\" disabled={isOpen||!probe?.ok}",
+        "<button ref={opener} type=\"button\" className=\"secondary\" style={{minHeight:44}} disabled={isOpen||!probe?.ok}"
+      ]
+    }
+  ],
+  "stage": "/workspace/scratch/ccdb7c42ce26/detail-section-dark-reference-actions-current",
+  "otherSourceHardlinkCount": 932,
+  "blackLgSevenPreserved": {
+    "src/components/ApparelLg90CheckoutComparison.test.tsx": "664da51b169dd88e458f452cfd18211e1d841437cf8088b4cdec100d024cb0fa",
+    "src/components/ApparelLg90CheckoutComparison.tsx": "25f9271732ef6c530f63bafcb4430eb4fc3cfa1a52da4c9634b71c066c653016",
+    "src/components/BakeryNarrowCheckoutComparison.test.tsx": "6a8736b8e30c06a36efa91492c9b3f38ab2dcd46668d1e00e38905f6d210236f",
+    "src/components/BakeryNarrowCheckoutComparison.tsx": "27a338fee6ca20c39459305aec262c1f107c553952c346b6033eb4351889003d",
+    "src/components/PlanningReservationReference.tsx": "055e454986b0c4f749ba97691d698f5c28cf20cdb0fdf89ab9e6e2c49c37c63b",
+    "src/lib/apparelLg90CheckoutComparison.ts": "594d4929d67bb278bcde98bafc9836a3dfdca67a3c2e2cee9f4f2f022cf8b546",
+    "src/lib/bakeryNarrowCheckoutComparison.ts": "0ce3929c2483ebeb364bd7bc0ba5854d87f754262e961ccdb5ab51fd7c4f0dcd"
+  },
+  "sectionFourPreserved": {
+    "src/components/ViewPanel.tsx": "0e0868c44e66808e2cebae956c79c3ab8794b95a6cc79919dcdff01afffa8d07",
+    "src/components/ViewSectionBoxControls.css": "b97830ed8807fdd177ffe2434e8eb6989fc3443b1cf3755d7bc727dbbee5d627",
+    "src/components/ViewSectionBoxControls.test.tsx": "e999a6b1d47f1729bb72a1efaea508b73236210febfcc9efdb98f2fc4f7298bd",
+    "src/components/ViewSectionBoxControls.tsx": "6df6229b3c60fbd22b249ba50de93800dd361cb1da7dda770cdd8ff2d1f9481c"
+  },
+  "detailFiveBasePins": {
+    "src/App.tsx": "de302073ae66617edbd54a9ffeaf4a032d1bd1bca339d59cccd3bb5d6407e33d",
+    "src/components/TenantEntranceRevealDetailDownload.test.tsx": "77ea1213436cc944858fddf65e3ae4201dac7a8b03737774f3ba210700fa4790",
+    "src/components/TenantEntranceRevealDetailDownload.tsx": "7747836915c86acca2da394100acd2b295cd0b719f2ae55882d53b5f5c6d1a25",
+    "src/lib/tenantEntranceRevealDetailSvg.test.ts": "7de381eaa40c291a6cf48f5e44bfd750390392fd92cd7216f0ff065047499ef4",
+    "src/lib/tenantEntranceRevealDetailSvg.ts": "da9c14b7f801dc0444583cacdc58c7d8e70732c3bbfdf15a0b67c37765908f9e"
+  },
+  "detailFourUnchangedPins": {
+    "src/App.tsx": "de302073ae66617edbd54a9ffeaf4a032d1bd1bca339d59cccd3bb5d6407e33d",
+    "src/components/TenantEntranceRevealDetailDownload.test.tsx": "77ea1213436cc944858fddf65e3ae4201dac7a8b03737774f3ba210700fa4790",
+    "src/lib/tenantEntranceRevealDetailSvg.test.ts": "7de381eaa40c291a6cf48f5e44bfd750390392fd92cd7216f0ff065047499ef4",
+    "src/lib/tenantEntranceRevealDetailSvg.ts": "da9c14b7f801dc0444583cacdc58c7d8e70732c3bbfdf15a0b67c37765908f9e"
+  }
+}

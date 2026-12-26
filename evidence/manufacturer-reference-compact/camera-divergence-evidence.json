@@ -1,0 +1,100 @@
+{
+  "scope": "static price non-target natural camera divergence, not accepted or masked",
+  "lanes": {
+    "A0": {
+      "receiptSha256": "70c28e515e870372130bc390d5bb388abda0b21b8bec73a2dc1cf2f3ef72015c",
+      "naturalSha256": "f610ec5c2de3d520cd96fa34d1c1c858c7c4d403bb9d4225a7cd26ca2b9cb6d0",
+      "canvasRect": [
+        280,
+        50,
+        1128,
+        870
+      ]
+    },
+    "B": {
+      "receiptSha256": "9fb16f4ead94fa80e9e1210d8d9789172d96ac064b6064a64977f41eb74d5ff6",
+      "naturalSha256": "611ea1bf1c27ca56497eb2be8a793693dc3f7e99181021734b58271ea3ffede3",
+      "canvasRect": [
+        280,
+        50,
+        1128,
+        870
+      ]
+    }
+  },
+  "sameLaneCanvasExact": {
+    "A0": {
+      "active-caveat.png": true,
+      "active-default.png": true,
+      "building-caveat.png": true,
+      "building-default.png": true,
+      "natural.png": true
+    },
+    "B": {
+      "active-caveat.png": true,
+      "active-default.png": true,
+      "building-caveat.png": true,
+      "building-default.png": true,
+      "natural.png": true
+    }
+  },
+  "crossLaneCanvasDiff": {
+    "natural": {
+      "pixels": 222532,
+      "bboxHalfOpen": [
+        401,
+        126,
+        975,
+        855
+      ],
+      "maxEncodedRGBDelta": 231
+    },
+    "active-default": {
+      "pixels": 222532,
+      "bboxHalfOpen": [
+        401,
+        126,
+        975,
+        855
+      ],
+      "maxEncodedRGBDelta": 231
+    },
+    "building-default": {
+      "pixels": 222532,
+      "bboxHalfOpen": [
+        401,
+        126,
+        975,
+        855
+      ],
+      "maxEncodedRGBDelta": 231
+    },
+    "active-caveat": {
+      "pixels": 222532,
+      "bboxHalfOpen": [
+        401,
+        126,
+        975,
+        855
+      ],
+      "maxEncodedRGBDelta": 231
+    },
+    "building-caveat": {
+      "pixels": 222532,
+      "bboxHalfOpen": [
+        401,
+        126,
+        975,
+        855
+      ],
+      "maxEncodedRGBDelta": 231
+    }
+  },
+  "sourcePins": {
+    "src/components/Editor2D.tsx": "40f6b0dbc2574f95a3bd36555ca6e73f59d2a4d028e9d141e2a3bdf09866bf40",
+    "src/App.tsx": "de302073ae66617edbd54a9ffeaf4a032d1bd1bca339d59cccd3bb5d6407e33d",
+    "src/styles.css": "6428962dee6894f16be7b94461d5101927888e9b0b023c88e19ece75e898ec90"
+  },
+  "knownFitRisk": "Editor2D refineRenderedFit prior confirmed stale DOM attribute vs CTM in separate fit evidence; present trial did not record CTM. Price local CSS cannot be proven causal; initial render workload could alter timing.",
+  "decision": "Keep natural divergence as HOLD for non-target global visual parity. Separate deterministic explicit F control only, no previous Fit/whole viewport gate change."
+}
