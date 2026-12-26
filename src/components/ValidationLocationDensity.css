@@ -1,0 +1,18 @@
+/* Source-locatable validation rows only. Keep existing text/glyph size,
+   horizontal padding and native hit areas; no global style change. */
+.validation .issue-list .issue-item[data-validation-action="locate-target"] {
+  min-height: 44px;
+  padding-block: 6px;
+}
+.validation .validation-locate-legend {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text);
+  margin: 0 0 4px;
+}
+.validation .validation-locate-legend svg {
+  flex: none;
+}

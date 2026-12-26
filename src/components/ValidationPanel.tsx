@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import './ValidationRuleIdCompact.css';
 import './ValidationGoldenRepairDisclosure.css';
+import './ValidationLocationDensity.css';
 import { AlertTriangle, CheckCircle2, Crosshair, Info, OctagonAlert, WandSparkles } from 'lucide-react';
 import type { ValidationIssue, ValidationResult } from '../types';
 import type { AnalysisScopeInfo } from '../lib/analysis';
@@ -123,6 +124,9 @@ export function ValidationPanel({ result, pending = false, scope, onScopeChange,
           </details>
         </section>
       )}
+      {orderedIssues.some(({ source }) => Boolean(source)) && (
+        <p className="validation-locate-legend" data-role="validation-locate-legend"><Crosshair size={12} aria-hidden="true" />項目を選ぶと位置を表示</p>
+      )}
       <ul
         className="issue-list"
         aria-label="検証指摘（重大度順、移動可能な項目を優先）"
@@ -150,7 +154,7 @@ export function ValidationPanel({ result, pending = false, scope, onScopeChange,
                 {issue.category && <small className="rule-tag">{issue.category}{showRuleIds && issue.ruleId ? ` / ${issue.ruleId}` : ''}</small>}
                 {source && <small className="issue-target-chip">{validationTargetTypeLabel(source.type)}</small>}
                 {levelLabel && <small className="issue-level-chip">{levelLabel}</small>}
-                {navigationLabel && <small className="issue-locate"><Crosshair size={12} aria-hidden="true" />{navigationLabel}</small>}
+                {navigationLabel && <small className="issue-locate"><Crosshair size={12} aria-hidden="true" />{source && !active ? null : navigationLabel}</small>}
               </span>
             </span>
           </>;
@@ -161,6 +165,7 @@ export function ValidationPanel({ result, pending = false, scope, onScopeChange,
                 className={`issue-item${active ? ' active' : ''}`}
                 aria-current={active ? 'location' : undefined}
                 aria-label={`${issue.message}、${navigationLabel}`}
+                title={source && !active ? navigationLabel ?? undefined : undefined}
                 data-validation-issue-id={issueId}
                 data-validation-active={active || undefined}
                 data-validation-action={source ? 'locate-target' : 'open-level'}

@@ -1,0 +1,62 @@
+{
+  "status": "static next UI design only; no code, no test execution; contingent on icon candidate legitimate adoption or fresh baseline if rejected",
+  "source": [
+    "src/components/ValidationPanel.tsx",
+    "src/components/ValidationRuleIdCompact.css",
+    "src/components/ValidationGoldenRepairDisclosure.css",
+    "src/styles.css existing scope/panel/score classes only read; plan one new component-local stylesheet (no global edits)"
+  ],
+  "baseline": "latest icon candidate 38dcaf...320 actual B, not independently adopted yet; 390 current B exact",
+  "evidence": {
+    "sourceReceiptSHA256": "1fb29f95e721a192adc7c2f58399e5e69fa2c2ff7ce02341697beaaa9bf75636",
+    "actual320": {
+      "body": [
+        39.40625,
+        207,
+        280.59375,
+        481,
+        320,
+        688
+      ],
+      "list": [
+        49.40625,
+        574,
+        260.59375,
+        4635.9375,
+        310,
+        5209.9375
+      ],
+      "firstTwo": [
+        [
+          49.40625,
+          574,
+          260.59375,
+          92.9375,
+          310,
+          666.9375
+        ],
+        [
+          49.40625,
+          670.9375,
+          260.59375,
+          92.9375,
+          310,
+          763.875
+        ]
+      ],
+      "needPx": 75.875,
+      "fullVisible": 1
+    },
+    "visual": "B-320/mpr-320/validation-default.png",
+    "actual319_5_list_density_gain_does_not_increase_complete_visible_count": true
+  },
+  "priority": "At320, recover at least80px preceding list so complete first2 warnings appear; retain meaningful hierarchy and repair warning (not just text/size).",
+  "candidate": "CSS only local narrow max480 where need proven, no state. Scope card with rule-ID button present: section grid cols minmax(0,1fr) auto. Existing group (two actual native 44px controls) first visual column, rule-ID existing native 44px third control, all names/order within group and pressed exact. Keep section h2 and repeated scope badge in accessible tree via carefully contained visually hidden only when same scope text visibly retained by score status; never remove field values or heading semantics. If no rule IDs, leave existing section layout exact. Existing score card compact by reducing only vertical/padding/gap, numeric24px+all old count labels, live status semantics/pending text/full scope values unchanged. Existing AAA summary warning/body/44px/not automatic and source restoration unchanged. Use CSS ordering carefully: visual and keyboard sequence must match (if necessary use same native DOM order by placing rule toggle as first visual column or explicit source order changes only with AX verified). Long scope labels wrap, pending state may legitimately be taller; never truncate. No hidden warnings or small fonts.",
+  "preflightPotential": "Old scope card ~124px two 44px bands +9 gap +26 padding/borders. Single 44px band +14 block padding/borders estimates58px, gain~66. Score old102px compact box estimated 74–84px via spacing; potential18–28. Net estimate84–94px, not actual. No changes to AAA card currently70px. If fit insufficient, stop and redesign, never hide warnings automatically.",
+  "gates": [
+    "Actual A0/B/A1 current adopted source 320,390,1281,1440 with most recently adopted exact warning roster/geometry and downloads. 320 top scroll zero and no auto-scroll, first2 complete visible and >=80px list start earlier; 390 no visible regression and target third fully visible if >=31px; desktop/other widths no runtime visual change beyond intended responsive scope. Baseline actual all first2 positions measured before code.",
+    "Three native controls all min44x44, names/AX/pressed/source/worker pending sequence exact; focus traversal matches visual order and prior accessibility (not CSS order surprise), Enter/Space/touch, keyboard and screen reader labels preserved. Long level/score/pending all wrap/no overflow; no truncation. No-rule and empty list exact closed baseline layout.",
+    "Score ring numeric/font/color/threshold and four exact severity/action counts, full current scope, aria-live/atomic/pending unchanged. AAA replacement warning/score/open text/actions/read-only disable and Undo information exact. No repair apply. All existing 44 unique issue IDs, 41 suffix toggles, position-vs-level behavior; 7 raw ordinary downloads exact and same Fit/selection/geometry restoration. Source markup and no app/CSS-global changes verified.",
+    "No new browser before current icon lane releases and root approval. Maintain prior label-only HOLD separately. Stop first genuine HOLD."
+  ]
+}
