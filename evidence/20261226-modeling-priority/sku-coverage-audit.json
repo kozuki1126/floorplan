@@ -1,0 +1,437 @@
+{
+  "scope": "read-only exact literal SKU leads; no modeling, registration, or demand changes",
+  "searchedRoots": [
+    "src",
+    "assets/catalog",
+    "assets/pilots",
+    "evidence",
+    "docs"
+  ],
+  "stats": {
+    "files_indexed": 5877,
+    "text_read": 2960,
+    "zip_indexed": 1682,
+    "zip_member_names_indexed": 36975,
+    "zip_metadata_read": 5616,
+    "zip_metadata_skipped": 51,
+    "zip_unreadable": 8,
+    "split_or_other_archives_not_reconstructed": 1
+  },
+  "unreadable": [
+    {
+      "path": "evidence/2026-12-26/bw186n-layout-trial-static.zip",
+      "reason": "BadZipFile"
+    },
+    {
+      "path": "evidence/2026-12-26/usf-wire-roughness-one-factor-static.zip",
+      "reason": "BadZipFile"
+    },
+    {
+      "path": "evidence/20261225-bl042-b2/BL042-C1-C2-C3-alternative-plan.zip",
+      "reason": "BadZipFile"
+    },
+    {
+      "path": "evidence/20261225-bl042-b2/BL042-C3a-macro-timeout-HOLD.zip",
+      "reason": "BadZipFile"
+    },
+    {
+      "path": "evidence/20261226-next-priority-static/fixture-locator-static.zip",
+      "reason": "BadZipFile"
+    },
+    {
+      "path": "evidence/mrey-l06/source-plan-static.zip",
+      "reason": "BadZipFile"
+    },
+    {
+      "path": "docs/evidence/20261226-frontage-fl-chain-source.zip",
+      "reason": "BadZipFile"
+    },
+    {
+      "path": "docs/evidence/20261226-lg90-60ra-source-dossier.zip",
+      "reason": "BadZipFile"
+    }
+  ],
+  "results": {
+    "MREY-L06": {
+      "count": 15,
+      "hits": [
+        {
+          "kind": "text",
+          "path": "src/lib/manufacturerReferenceBudget.test.tsx",
+          "snippet": " for(const value of ['MRY-C06','MRY-CL04','MRY-CL06D','MREY-06','MREY-L06','MRIY-06'])expect(manufacturerReferencePriceAudit({...mry,model:value}).status).toB"
+        },
+        {
+          "kind": "text",
+          "path": "src/lib/noodlePlanningComparison.test.ts",
+          "snippet": "ceMm,x.basketDifference,x.automaticRequirement])).toEqual([    ['MREY-L06',[300,50],null,'not-specified'],    ['MREY-L04W',[500,50],null,'not-specified'],    "
+        },
+        {
+          "kind": "text",
+          "path": "src/lib/noodlePlanningComparison.ts",
+          "snippet": "])}); export const NOODLE_SOURCE_ROWS=Object.freeze([  row({sku:'MREY-L06',nominalBodyMm:[600,600,800],backGuardTopMm:950,baskets:6,tankLitres:40,heatSource:'"
+        },
+        {
+          "kind": "text",
+          "path": "assets/catalog/business-asset-backlog.csv",
+          "snippet": "電気式自動ゆで麺機6籠（BL-022関連別SKU）,ラーメン／飲食,7原ラーメン仮枠各1要求（必要台数未確定）,株式会社マルゼン,MREY-L06,600,600,800,https://maruzen-kitchen.co.jp/product/warmer-all/boiled-noodle-machine/i"
+        },
+        {
+          "kind": "path",
+          "path": "evidence/mrey-l06/actual-raw-studio-v010.zip",
+          "snippet": "evidence/mrey-l06/actual-raw-studio-v010.zip"
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "evidence/mrey-l06/actual-raw-studio-v010.zip!output/actual-source-manifest.json",
+          "snippet": "valDrawingUrl\": \"https://www.maruzen-kitchen.co.jp/pdf/syouninzu/MREY-L06.pdf\",     \"productPhoto\": \"https://www.maruzen-kitchen.co.jp/maruzen-cms/wp-content/"
+        },
+        {
+          "kind": "path",
+          "path": "evidence/mrey-l06/actual-raw-v010.zip",
+          "snippet": "evidence/mrey-l06/actual-raw-v010.zip"
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "evidence/mrey-l06/actual-raw-v010.zip!output/actual-source-manifest.json",
+          "snippet": "valDrawingUrl\": \"https://www.maruzen-kitchen.co.jp/pdf/syouninzu/MREY-L06.pdf\",     \"productPhoto\": \"https://www.maruzen-kitchen.co.jp/maruzen-cms/wp-content/"
+        },
+        {
+          "kind": "path",
+          "path": "evidence/mrey-l06/generate_mreyl06.py",
+          "snippet": "evidence/mrey-l06/generate_mreyl06.py"
+        },
+        {
+          "kind": "text",
+          "path": "evidence/mrey-l06/generate_mreyl06.py",
+          "snippet": "ovalDrawingUrl':'https://www.maruzen-kitchen.co.jp/pdf/syouninzu/MREY-L06.pdf', 'productPhoto':'https://www.maruzen-kitchen.co.jp/maruzen-cms/wp-content/uploa"
+        },
+        {
+          "kind": "path",
+          "path": "evidence/mrey-l06/initial-oidn-environment-failure.log",
+          "snippet": "evidence/mrey-l06/initial-oidn-environment-failure.log"
+        },
+        {
+          "kind": "path",
+          "path": "evidence/mrey-l06/run-manifest.json",
+          "snippet": "evidence/mrey-l06/run-manifest.json"
+        },
+        {
+          "kind": "path",
+          "path": "evidence/mrey-l06/source-plan-static.zip",
+          "snippet": "evidence/mrey-l06/source-plan-static.zip"
+        },
+        {
+          "kind": "path",
+          "path": "evidence/mrey-l06/verify_mreyl06.py",
+          "snippet": "evidence/mrey-l06/verify_mreyl06.py"
+        },
+        {
+          "kind": "text",
+          "path": "docs/BUSINESS_MODELING_PRIORITY_CHECKPOINT_20261226_1831.md",
+          "snippet": "理由 | 次のゲート | | --- | --- | --- | --- | | 1 | BL-022関連別SKU **マルゼン MREY-L06**（電気式6自動籠） | 7ラーメン元仮枠900×650に公称600×600は残+300/+50mm。既存CL06のD700は奥行−50mm。公式承認図06787/20"
+        }
+      ]
+    },
+    "MS-25": {
+      "count": 1,
+      "hits": [
+        {
+          "kind": "text",
+          "path": "docs/BUSINESS_MODELING_PRIORITY_CHECKPOINT_20261226_1831.md",
+          "snippet": "考枠比較。ガス機同等・電気施工・加熱/能力・支持未認証、未充足のまま。| | 2 | BL-037関連別SKU **愛工舎製作所 MS-25**（縦型ミキサー） | 5ベーカリー元枠600×800に公称545×790は残+55/+10mm。既存AS25Cは+34/−47mm。個別公式図M2-6619A 202"
+        }
+      ]
+    },
+    "MRN-63RGBSPS": {
+      "count": 1,
+      "hits": [
+        {
+          "kind": "text",
+          "path": "docs/BUSINESS_MODELING_PRIORITY_CHECKPOINT_20261226_1831.md",
+          "snippet": "とspiralの製パン用途・能力同等性は未判定。高さ・作業離隔別、未充足。| | 3 | BL-008の惣菜4要求に対応する **MRN-63RGBSPS** | 公称1790×900×890。2台幅3580＋仮20間隙で3600、元枠4200の横残600・奥残100は算術のみ。冷蔵9要求のうち惣菜4件に限定。 | 現SK"
+        }
+      ]
+    },
+    "SPF-120": {
+      "count": 52,
+      "hits": [
+        {
+          "kind": "text",
+          "path": "src/components/Spf120PlanningDossier.test.tsx",
+          "snippet": "ata-state=\"source-reference-only\"');   expect(markup).toContain('SPF-120 · 1200 × 700 × 850 mm');expect(markup).toContain('本体参考・未登録／取付・風量未確認');   expect(mark"
+        },
+        {
+          "kind": "text",
+          "path": "src/components/Spf120PlanningDossier.tsx",
+          "snippet": "-role=\"spf120-planning-dossier\" data-state={r.state} aria-label=\"SPF-120 資料参考（未配置）\" style={{marginTop:6,overflowWrap:'anywhere'}}>   <details data-role=\"spf1"
+        },
+        {
+          "kind": "text",
+          "path": "src/lib/spf120HoodReference.test.ts",
+          "snippet": "xdata.find(v=>v.startsWith(k+'='))?.slice(k.length+1); describe('SPF-120 unregistered body drawing, not mounted equipment',()=>{  it('source variant and hist"
+        },
+        {
+          "kind": "text",
+          "path": "src/lib/spf120HoodReference.ts",
+          "snippet": "50-unmachined-reference',revision:'0.1.0',maker:'サンタ株式会社',model:'SPF-120',backlogId:'BL-026',  sourceProduct:'https://no1-santa.com/products/chubo.html',sour"
+        },
+        {
+          "kind": "text",
+          "path": "src/lib/spf120PlanningReadout.ts",
+          "snippet": "se;readonly installationVerified:false; }; const candidateLabel='SPF-120 D700/H850 未加工単体参考・未登録（取付/風量未確認）'; const exact=(a:readonly unknown[]|undefined,b:read"
+        },
+        {
+          "kind": "text",
+          "path": "src/lib/spf120SampleReference.test.ts",
+          "snippet": "GeometryKey} from './planningReservationReference'; const label='SPF-120 D700/H850 未加工単体参考・未登録（取付/風量未確認）'; const prior=(JSON.parse(linkedText)as{scenes:Busin"
+        },
+        {
+          "kind": "text",
+          "path": "assets/catalog/bl026-bl036-source-priority-20261225.json",
+          "snippet": "date subasset\",       \"manufacturer\": \"サンタ株式会社\",       \"model\": \"SPF-120\",       \"id\": \"santa-spf120-d700-h850-unmachined-reference\",       \"pose\": \"D700 ori"
+        },
+        {
+          "kind": "text",
+          "path": "assets/catalog/business-asset-backlog.csv",
+          "snippet": "view_visual_hold  BL-026,P0,排気フード・給気/排気口,飲食/惣菜/ベーカリー,1-3,サンタ株式会社,SPF-120,1200,700,850,https://no1-santa.com/pdf/santa-hood.pdf#page=2,公式カタログD700/H850別姿勢;SUS4"
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "assets/pilots/aichi-4015-double-unpainted-fixed-reference-v0.1.0-visual-HOLD.zip!PRIORITIES-AND-PLAN.md",
+          "snippet": "26 hood also 7 variants, already two raw orientation candidates (SPF-120 D700/H850 and D850/H700); ceiling, heat source, required exhaust/air/fire and mount "
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "assets/pilots/bl045-aichi4015-static-HOLD.zip!PRIORITIES-AND-PLAN.md",
+          "snippet": "26 hood also 7 variants, already two raw orientation candidates (SPF-120 D700/H850 and D850/H700); ceiling, heat source, required exhaust/air/fire and mount "
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "assets/pilots/maruzen-mihl10-back1325-reference-v0.1.0-candidate.zip!source-research-team.json",
+          "snippet": "date subasset\",       \"manufacturer\": \"サンタ株式会社\",       \"model\": \"SPF-120\",       \"id\": \"santa-spf120-d700-h850-unmachined-reference\",       \"pose\": \"D700 ori"
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "assets/pilots/santa-spf120-d700-h850-unmachined-reference-v0.1.0-candidate.zip!output/actual-source-manifest.json",
+          "snippet": "h850-unmachined-reference\",   \"manufacturer\": \"サンタ\",   \"model\": \"SPF-120\",   \"revision\": \"0.1.0\",   \"backlogId\": \"BL-026\",   \"checkedJst\": \"2026-12-25\",   \"o"
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "assets/pilots/santa-spf120-d700-h850-unmachined-reference-v0.1.0-candidate.zip!source-research-team.json",
+          "snippet": "date subasset\",       \"manufacturer\": \"サンタ株式会社\",       \"model\": \"SPF-120\",       \"id\": \"santa-spf120-d700-h850-unmachined-reference\",       \"pose\": \"D700 ori"
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "assets/pilots/santa-spf120-d700-h850-unmachined-reference-v0.1.0-candidate.zip!source-research.json",
+          "snippet": "20-d700-h850-unmachined-reference\",\"manufacturer\":\"サンタ\",\"model\":\"SPF-120\",\"revision\":\"0.1.0\",\"backlogId\":\"BL-026\",\"checkedJst\":\"2026-12-25\",  \"officialProduc"
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "assets/pilots/santa-spf120-d850-h700-static-HOLD.zip!model-static/SOURCE.md",
+          "snippet": "# BL026 P0 Santa SPF-120 D850/H700 separate orientation reference only Official maker source https://no1-sant"
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "assets/pilots/santa-spf120-d850-h700-unmachined-reference-v0.1.0-visual-HOLD.zip!model-static/SOURCE.md",
+          "snippet": "# BL026 P0 Santa SPF-120 D850/H700 separate orientation reference only Official maker source https://no1-sant"
+        },
+        {
+          "kind": "text",
+          "path": "evidence/20261225-next-modeling-priority/NEXT-MODELING-PRIORITIES.md",
+          "snippet": "t/bakery-machine/bakery-oven/item-bakery_050/ 5. **厨房・施設設備 BL026 SPF-120 / BL052 GV-FR — P0、資料/設備計画の統合先。新規フード造形で解決しない。**    - Ramen7案の排気/給気要求、位置寸法は未確定。SPF-12"
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "evidence/20261225-next-modeling-priority/priority-source-audit.zip!NEXT-MODELING-PRIORITIES.md",
+          "snippet": "t/bakery-machine/bakery-oven/item-bakery_050/ 5. **厨房・施設設備 BL026 SPF-120 / BL052 GV-FR — P0、資料/設備計画の統合先。新規フード造形で解決しない。**    - Ramen7案の排気/給気要求、位置寸法は未確定。SPF-12"
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "evidence/20261225-next-modeling-priority/priority-source-audit.zip!source-audit.json",
+          "snippet": ": \"1-3\",         \"maker\": \"サンタ株式会社\",         \"candidate_model\": \"SPF-120\",         \"nominal_width_mm\": \"1200\",         \"nominal_depth_mm\": \"700\",         \"no"
+        },
+        {
+          "kind": "path",
+          "path": "evidence/aaa-20261225-1452/SPF-120-studio-contact-sheet.jpg",
+          "snippet": "evidence/aaa-20261225-1452/SPF-120-studio-contact-sheet.jpg"
+        },
+        {
+          "kind": "text",
+          "path": "evidence/aaa-20261225-1856/business-sample-asset-backlog-priority-audit.md",
+          "snippet": " price; no operation/load/utilities/installation claim. 2. BL026 SPF-120 Santa wall kitchen hood: seven ramen scenes all P0 hood gap unplaced; no planned XY "
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "evidence/aaa-20261225-1859/spf120-source-reference-and-sample-metadata-proof.zip!source/INTEGRATION-PLAN.md",
+          "snippet": "# BL-026 SPF-120 — static reference stage, not installed equipment 2026-12-25 JST 18:57 checkpoint. B"
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "evidence/aaa-20261225-1859/spf120-source-reference-and-sample-metadata-proof.zip!source/sample-metadata-manifest.json",
+          "snippet": "nonactive business-samples.json untouched\",   \"candidateLabel\": \"SPF-120 D700/H850 未加工単体参考・未登録（取付/風量未確認）\",   \"paths\": [     {       \"path\": \"assets/samples/b"
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "evidence/aaa-20261225-1859/spf120-source-reference-and-sample-metadata-proof.zip!existing-candidate/source-research.json",
+          "snippet": "20-d700-h850-unmachined-reference\",\"manufacturer\":\"サンタ\",\"model\":\"SPF-120\",\"revision\":\"0.1.0\",\"backlogId\":\"BL-026\",\"checkedJst\":\"2026-12-25\",  \"officialProduc"
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "evidence/aaa-20261225-1859/spf120-source-reference-and-sample-metadata-proof.zip!existing-candidate/source-research-team.json",
+          "snippet": "date subasset\",       \"manufacturer\": \"サンタ株式会社\",       \"model\": \"SPF-120\",       \"id\": \"santa-spf120-d700-h850-unmachined-reference\",       \"pose\": \"D700 ori"
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "evidence/aaa-20261225-1859/spf120-source-reference-and-sample-metadata-proof.zip!existing-candidate/actual-source-manifest.json",
+          "snippet": "h850-unmachined-reference\",   \"manufacturer\": \"サンタ\",   \"model\": \"SPF-120\",   \"revision\": \"0.1.0\",   \"backlogId\": \"BL-026\",   \"checkedJst\": \"2026-12-25\",   \"o"
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "evidence/aaa-20261225-1859/spf120-source-reference-and-sample-metadata-proof.zip!source/current-ledger-BL026-unchanged.txt",
+          "snippet": "BL-026,P0,排気フード・給気/排気口,飲食/惣菜/ベーカリー,1-3,サンタ株式会社,SPF-120,1200,700,850,https://no1-santa.com/pdf/santa-hood.pdf#page=2,公式カタログD700/H850別姿勢;SUS4"
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "evidence/aaa-20261225-1912/spf120-vt-pure-cad-and-seven-sample-tests-proof.zip!sample-metadata-manifest.json",
+          "snippet": "nonactive business-samples.json untouched\",   \"candidateLabel\": \"SPF-120 D700/H850 未加工単体参考・未登録（取付/風量未確認）\",   \"paths\": [     {       \"path\": \"assets/samples/b"
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "evidence/aaa-20261225-1923/spf120-m4-p3h-final-actual-proof.zip!m4-p3h-normal-actual-v2/receipt.json",
+          "snippet": "：BL-026（連携リンク未設定）\\n\\n位置・寸法未確定（図示なし）\\n\\n設計仮予約寸法（製品寸法ではない）\\n\\n参考候補：SPF-120 D700/H850 未加工単体参考・未登録（取付/風量未確認）（登録・配置なし）\\n\\n必要製品寸法・不足寸法：未確定\\n\\n業態の必要設備。原寸型番・設置条件を確認し"
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "evidence/dimension-reference-20261226/hr-reference-app-1440-v2-HOLD.zip!actual-1440-v2/hr-normal-source-changed.json",
+          "snippet": "      ],           \"candidateReference\": {             \"label\": \"SPF-120 D700/H850 未加工単体参考・未登録（取付/風量未確認）\",             \"state\": \"unregistered-reference\"     "
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "evidence/dimension-reference-20261226/hr-reference-v3-actual-PASS.zip!actual-1440-v3/hr-normal-source-restored-by-undo.json",
+          "snippet": "      ],           \"candidateReference\": {             \"label\": \"SPF-120 D700/H850 未加工単体参考・未登録（取付/風量未確認）\",             \"state\": \"unregistered-reference\"     "
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "evidence/dimension-reference-20261226/hr-reference-v3-actual-PASS.zip!actual-1440-v3/hr-normal-source-changed.json",
+          "snippet": "      ],           \"candidateReference\": {             \"label\": \"SPF-120 D700/H850 未加工単体参考・未登録（取付/風量未確認）\",             \"state\": \"unregistered-reference\"     "
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "evidence/dimension-reference-20261226/hr-reference-v3-actual-PASS.zip!actual-390-v3/hr-normal-source-restored-by-undo.json",
+          "snippet": "      ],           \"candidateReference\": {             \"label\": \"SPF-120 D700/H850 未加工単体参考・未登録（取付/風量未確認）\",             \"state\": \"unregistered-reference\"     "
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "evidence/dimension-reference-20261226/hr-reference-v3-actual-PASS.zip!actual-390-v3/hr-normal-source-changed.json",
+          "snippet": "      ],           \"candidateReference\": {             \"label\": \"SPF-120 D700/H850 未加工単体参考・未登録（取付/風量未確認）\",             \"state\": \"unregistered-reference\"     "
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "evidence/dimension-reference-20261226/hr-reference-v3-actual-PASS.zip!actual-320-v3/hr-normal-source-restored-by-undo.json",
+          "snippet": "      ],           \"candidateReference\": {             \"label\": \"SPF-120 D700/H850 未加工単体参考・未登録（取付/風量未確認）\",             \"state\": \"unregistered-reference\"     "
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "evidence/dimension-reference-20261226/hr-reference-v3-actual-PASS.zip!actual-320-v3/hr-normal-source-changed.json",
+          "snippet": "      ],           \"candidateReference\": {             \"label\": \"SPF-120 D700/H850 未加工単体参考・未登録（取付/風量未確認）\",             \"state\": \"unregistered-reference\"     "
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "evidence/dimension-reference-20261226/hr-reference-v3-oracle-proof.zip!actual-1440-v2/hr-normal-source-changed.json",
+          "snippet": "      ],           \"candidateReference\": {             \"label\": \"SPF-120 D700/H850 未加工単体参考・未登録（取付/風量未確認）\",             \"state\": \"unregistered-reference\"     "
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "evidence/dimension-reference-20261226/hr120b3-extension-static.zip!dimension-reference-hr120b3-static/provenance/current-17th-source-manifest.json",
+          "snippet": "BL-026\"       ],       \"candidateReference\": {         \"label\": \"SPF-120 D700/H850 未加工単体参考・未登録（取付/風量未確認）\",         \"state\": \"unregistered-reference\"       } "
+        },
+        {
+          "kind": "text",
+          "path": "evidence/spf120-reference/spf-black-stage.py",
+          "snippet": "eadonly installationVerified:false;\\\\n};\\\\nconst candidateLabel='SPF-120 D700/H850 未加工単体参考・未登録（取付/風量未確認）';\\\\nconst exact=(a:readonly unknown[]|undefined,b:re"
+        },
+        {
+          "kind": "text",
+          "path": "evidence/spf120-reference/spf-detail-stage.py",
+          "snippet": "eadonly installationVerified:false;\\\\n};\\\\nconst candidateLabel='SPF-120 D700/H850 未加工単体参考・未登録（取付/風量未確認）';\\\\nconst exact=(a:readonly unknown[]|undefined,b:re"
+        },
+        {
+          "kind": "text",
+          "path": "evidence/spf120-reference/spf-price-stage.py",
+          "snippet": "eadonly installationVerified:false;\\\\n};\\\\nconst candidateLabel='SPF-120 D700/H850 未加工単体参考・未登録（取付/風量未確認）';\\\\nconst exact=(a:readonly unknown[]|undefined,b:re"
+        },
+        {
+          "kind": "text",
+          "path": "evidence/spf120-reference/spf-section-stage.py",
+          "snippet": "eadonly installationVerified:false;\\\\n};\\\\nconst candidateLabel='SPF-120 D700/H850 未加工単体参考・未登録（取付/風量未確認）';\\\\nconst exact=(a:readonly unknown[]|undefined,b:re"
+        },
+        {
+          "kind": "text",
+          "path": "evidence/spf120-reference/spf-source-actual-price.py",
+          "snippet": "     c('no-SPF-or-FO-model-placement',not any(f.get('model')in ['SPF-120','FO-150','FO-250']for f in doc['fixtures']))      c('CSV-quantity-exact',all(len(li"
+        },
+        {
+          "kind": "text",
+          "path": "evidence/spf120-reference/spf-source-actual-section.py",
+          "snippet": "     c('no-SPF-or-FO-model-placement',not any(f.get('model')in ['SPF-120','FO-150','FO-250']for f in doc['fixtures']))      c('CSV-quantity-exact',all(len(li"
+        },
+        {
+          "kind": "text",
+          "path": "evidence/spf120-reference/spf-source-actual-utility.py",
+          "snippet": "     c('no-SPF-or-FO-model-placement',not any(f.get('model')in ['SPF-120','FO-150','FO-250']for f in doc['fixtures']))      c('CSV-quantity-exact',all(len(li"
+        },
+        {
+          "kind": "text",
+          "path": "evidence/spf120-reference/spf-source-actual.py",
+          "snippet": "     c('no-SPF-or-FO-model-placement',not any(f.get('model')in ['SPF-120','FO-150','FO-250']for f in doc['fixtures']))      c('CSV-quantity-exact',all(len(li"
+        },
+        {
+          "kind": "text",
+          "path": "evidence/spf120-reference/spf-utility-stage.py",
+          "snippet": "eadonly installationVerified:false;\\\\n};\\\\nconst candidateLabel='SPF-120 D700/H850 未加工単体参考・未登録（取付/風量未確認）';\\\\nconst exact=(a:readonly unknown[]|undefined,b:re"
+        },
+        {
+          "kind": "text",
+          "path": "docs/BUSINESS_MODELING_PRIORITY_CHECKPOINT_20261226_1033.md",
+          "snippet": " 部材候補1。新たな候補は検証中で、この集計には足さない。  ## 優先順位（数ではなく実際の不足解消） 1. P0 BL026 SPF-120：飲食・惣菜・ベーカリー共通の資料参照を優先。7原本の未配置要求、資料の機種区分、元の数量と価格を保持。取付や能力は未確認。比較UIは候補として分離。 2. P0 BL0"
+        },
+        {
+          "kind": "text",
+          "path": "docs/SPF_MIHL_ADMISSION_DESIGN_20261225.md",
+          "snippet": "# SPF-120 / MIHL-10 admission design (source-only, no implementation) 基点: mbk4-integration-cur"
+        },
+        {
+          "kind": "text",
+          "path": "docs/evidence/20261226-sar-backlog-conditional.csv",
+          "snippet": "view_visual_hold  BL-026,P0,排気フード・給気/排気口,飲食/惣菜/ベーカリー,1-3,サンタ株式会社,SPF-120,1200,700,850,https://no1-santa.com/pdf/santa-hood.pdf#page=2,公式カタログD700/H850別姿勢;SUS4"
+        },
+        {
+          "kind": "text",
+          "path": "docs/evidence/20261226-spf-hood-source-dossier.json",
+          "snippet": "gn or statutory/installation approval.\",   \"priority\": \"Existing SPF-120 unmachined body source reference first (7 actual ramen requirement records). FO-150/"
+        },
+        {
+          "kind": "text",
+          "path": "docs/pilots/BL045_4015_PRIORITY_AND_MODELING_PLAN_20261226.md",
+          "snippet": "26 hood also 7 variants, already two raw orientation candidates (SPF-120 D700/H850 and D850/H700); ceiling, heat source, required exhaust/air/fire and mount "
+        }
+      ]
+    },
+    "TST120K1": {
+      "count": 1,
+      "hits": [
+        {
+          "kind": "text",
+          "path": "docs/BUSINESS_MODELING_PRIORITY_CHECKPOINT_20261226_1831.md",
+          "snippet": "既存ホスト形状/吊・壁支持/必要離隔の資料照合。根拠が揃うまで独立参考、通常登録・自動支持なし。| | 5 | BL-045 **TST120K1** 青果什器 | 4青果枠5700×3000。既存raw外観候補と写真の角部/天板形状が未解決。 | exact SKU写真と寸法図を照合・独立形状差を確認後、角部/棚"
+        }
+      ]
+    }
+  },
+  "limits": [
+    "case-insensitive literal matching, not aliases",
+    "archive member names indexed; only bounded metadata text read",
+    "split/other archives not reconstructed; consult exact manifest",
+    "no hit is not proof of ungenerated; source + registry + archive identity required"
+  ]
+}
