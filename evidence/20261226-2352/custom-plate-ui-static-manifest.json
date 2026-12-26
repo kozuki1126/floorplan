@@ -1,0 +1,109 @@
+{
+  "scope": "static candidate only. Base exact custom-plate-v2-mrs-sar-current1098 previously target26/tsc0. No shared root/stage writes, no new tsc/build/browser.",
+  "priorPureProof": "corrected core 2426c9a7bcc2c6039ec9e97a1578e215c50a1bba; V1 target PASS/tsc HOLD log13a5062c69d9a1af1d024b4c7bcb4eeefab52660 preserved.",
+  "files": [
+    {
+      "path": "src/lib/checkoutCustomPlateReferenceV1.ts",
+      "preSHA256": "1dcef23fcfbd49569e0fe08eed51d66d30d17732714df540ee202578db08097f",
+      "postSHA256": "0873347db0053252be448ddf38965c93553ef25a833a131b05f555028e85a2fa",
+      "postGit": "dd3066871d4a725aa9f94f2655100653808d4f89",
+      "bytes": 16111
+    },
+    {
+      "path": "src/lib/checkoutCustomPlateReferenceSvg.ts",
+      "preSHA256": "ff93c65c7523c9932908a6b019a8a6af1e0b25574b4337be617eed4d24d0c6f5",
+      "postSHA256": "7e5572903443f8a7f63b23bb116be0659de374731a568298eefdc80df79942db",
+      "postGit": "8c1c4a2ac40d89a18426e91b473eb41bee1ac1e4",
+      "bytes": 8509
+    },
+    {
+      "path": "src/lib/checkoutCustomPlateReferenceV1.test.ts",
+      "preSHA256": "a6f4fd8bd44ef5acf71aa1c66296daaac56514c4ec7a05db7c0bc5b0ed37c91d",
+      "postSHA256": "613ffc390b751cc970d8b4be43f3a6ffde12c85c89b2eccf3aae58c43e01b4ca",
+      "postGit": "879f711745697893c0bd684a62d97efdaab24c17",
+      "bytes": 11342
+    },
+    {
+      "path": "src/components/CheckoutCustomPlateReferenceDialog.tsx",
+      "preSHA256": null,
+      "postSHA256": "b8b81e5d1b3126393ab6b4caebd473fb5e0647ce99bfb422e3478bd7f55b8352",
+      "postGit": "c1dd993116de2e3000ac1481b1ca108594c2bb4e",
+      "bytes": 11758
+    },
+    {
+      "path": "src/components/CheckoutCustomPlateReferenceDialog.css",
+      "preSHA256": null,
+      "postSHA256": "8d620a61e93cca1f75211bca333ae5bb6045af92d4b0da47acf254e364b62350",
+      "postGit": "d0dd701cfc0dc9a05472b905929c6618f05cbee6",
+      "bytes": 2467
+    },
+    {
+      "path": "src/components/CheckoutCustomPlateReferenceDialog.test.tsx",
+      "preSHA256": null,
+      "postSHA256": "86390f98eb9760b373ab8cdb89bfdd13a89faf3008741e26b4d50fd133dfc78b",
+      "postGit": "548e1cb116bf7c75366d3d9e74203271db353e5f",
+      "bytes": 4234
+    }
+  ],
+  "mountRulesBlob": "e72b3f45c3d14ac2d85ce73f5a198a0cdd01efbe",
+  "mountRules": [
+    {
+      "path": "src/components/CheckoutLongRunComparisonPanel.tsx",
+      "preSHA256": "abeadd6399d51a6437920c956a1fe08adcb661d13b05ed601849d5a2624fcbd4",
+      "postSHA256": "40b9bebd5d0a7f60c8679295a354b6459ca423f4ec15957f1cefbb2025542c89",
+      "postGit": "914f9614824be98976244778645fed7c2bbcc92b",
+      "rules": [
+        [
+          "import type {CheckoutLongArithmeticRow,CheckoutLongRunReadout} from '../lib/checkoutLongRunComparison';",
+          "import type {CheckoutLongArithmeticRow,CheckoutLongRunReadout} from '../lib/checkoutLongRunComparison';\nimport {CheckoutCustomPlateReferenceEntry,type CheckoutCustomPlateEntryContext} from './CheckoutCustomPlateReferenceDialog';"
+        ],
+        [
+          "export function CheckoutLongRunComparisonPanel({readout:r}:{readout:CheckoutLongRunReadout}){",
+          "export function CheckoutLongRunComparisonPanel({readout:r,customPlateContext}:{readout:CheckoutLongRunReadout;customPlateContext?:CheckoutCustomPlateEntryContext}){"
+        ],
+        [
+          "<div data-role=\"long-checkout-primary-arithmetic\">{arithmetic(main)}</div>",
+          "<div data-role=\"long-checkout-primary-arithmetic\">{arithmetic(main)}{customPlateContext&&r.scope==='bakery-3500'&&<CheckoutCustomPlateReferenceEntry context={customPlateContext}/>}</div>"
+        ]
+      ]
+    },
+    {
+      "path": "src/components/PlanningReservationReference.tsx",
+      "preSHA256": "ef21f20de0bb2d04fde17b5c4d2757424d1e356135be98e4569e23e41b8de32c",
+      "postSHA256": "50495e2a16cadea3afa7dc864818182f71155ce56b890d4f342a718333a02701",
+      "postGit": "f4606e332d43fe682b76d8b9ed67b739ce9a443f",
+      "rules": [
+        [
+          "readout={longCheckoutReference}/>",
+          "readout={longCheckoutReference} customPlateContext={mbcoDocument&&mbcoDocument.project.id===project.id&&JSON.stringify(mbcoDocument.project.planningReference)===JSON.stringify(sanitizePlanningReference(reference))?{document:mbcoDocument,visible,activeLevelId,selectedGapKey:selected.key}:undefined}/>"
+        ]
+      ]
+    },
+    {
+      "path": "src/App.tsx",
+      "preSHA256": "6659b60bb9666ba7b32d0c12ccfef2f8c2876ff3448922af54c9c01f07a123d7",
+      "postSHA256": "a9ae7acf60dd551fbd6ea9b7f7a5421831e27e24e3c9b3652e9236a9f7b42be4",
+      "postGit": "1b67fdd5785729d4faac6238887b2858b6db8b6c",
+      "rules": [
+        [
+          "dialog.tc-author-dialog[open],dialog.dimension-reference-app-dialog[open]')) return;",
+          "dialog.tc-author-dialog[open],dialog.dimension-reference-app-dialog[open],dialog.custom-plate-reference-dialog[open]')) return;"
+        ],
+        [
+          "dialog.tc-author-dialog[open],dialog.dimension-reference-app-dialog[open]'))return; // Local draft owns keyboard;",
+          "dialog.tc-author-dialog[open],dialog.dimension-reference-app-dialog[open],dialog.custom-plate-reference-dialog[open]'))return; // Local draft owns keyboard;"
+        ]
+      ]
+    }
+  ],
+  "candidateSourceCount": 1101,
+  "changedPaths": 9,
+  "newPaths": 3,
+  "semantics": "One optional launcher inside primary long checkout closed details, exact four bakery, actual document guard from mbcoDocument; reason enum explicit blank, source10 vs designer20 separate, quote residual uses single pure function, full explicit W/D/FL/T/margins/orientation, no hidden defaults. Render-time source/session and explicit reviewed artifact save; no normal output/fixture/price/qty/ledger/history/geometry changes, separate SVG only. Native modal with exact App whitelist two anchors. No actual arbitrary Blender run. No code-approved adoption.",
+  "tests": {
+    "command": "npx vitest run src/lib/checkoutCustomPlateReferenceV1.test.ts src/lib/checkoutLongRunComparison.test.ts src/components/CheckoutCustomPlateReferenceDialog.test.tsx src/components/CheckoutLongRunComparisonPanel.test.tsx --maxWorkers=1",
+    "typecheck": "npx tsc -p tsconfig.app.json --noEmit",
+    "actual": "Four widths old source closed, one launcher and native modal top blocker; required blank reason and seam/margins/dims/orientation; source10 W180 quote, explicitly width; alternative20 W160 old row unchanged; 900/910 and source vs reference delta, invalid residual/W/precision/space, update clears reviewed, download exact reviewed SVG, reason included, no normal document changes/export6. Escape should close only modal, drawer retained, focus restore, Tab trap and dark 44px controls; selection/source/level/Undo closes stale modal and reopen blank. Wrong source ramen/no counter not mounted, same source closed old UI, existing other reference cards byte/source exact."
+  },
+  "caution": "Parent App and PlanningReservation files may have newer adopted paths later; use exact localized mount rules only on verified latest preimages, recompute and check other feature diffs; do not blindly overwrite source. Root run only quiet authorization."
+}
