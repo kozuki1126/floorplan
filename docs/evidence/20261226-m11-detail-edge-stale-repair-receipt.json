@@ -1,0 +1,35 @@
+{
+  "scope": "M11 public SVG detail v1 real stale selection HOLD, corrected v2 static only",
+  "originalHold": {
+    "receiptSha256": "4b3db051df39d7690559091ab98235e8f50d6fb50006f1e46f6a67fb5aa42d7a",
+    "candidateBuildSha": "ac521135aecf8673a48d0848c030ebb0de0db06b6b37f663d4e8515f0b475cbf",
+    "result": "A/B both 1440/320 public SVG bytes exact but edge return never auto-restores FAIL; CDEF both widths passed, old HOLD retained",
+    "cause": "Scope comparison selected blank while edge changed, but retained old state revived when original edge returned. Real state bug, not runner issue."
+  },
+  "fix": {
+    "patchGit": "086690f23ea706b128ea731bd41f7f6fe5621acc",
+    "patchSha256": "76aa3bea9cf353232aaebeb22a7f0ab9e3a04c24eff2743bfa534ad221266b72",
+    "paths": {
+      "src/components/TenantEntranceRevealDetailDownload.tsx": [
+        "7dc160ab769237e841a3e6e40a2e66d1d7ddcc6d992793408669a55dddf4b940",
+        "7747836915c86acca2da394100acd2b295cd0b719f2ae55882d53b5f5c6d1a25"
+      ],
+      "src/components/TenantEntranceRevealDetailDownload.test.tsx": [
+        "960a9bbacf69aaaca849a2fa4b5dc4ef7c369317ffa8f297d1c08593f18f3458",
+        "fee02f2e2e0e0b32c02a29b68fddbec7ca50065da2e7fa2fd0bf79ac5ea780c0"
+      ]
+    },
+    "changes": "conditional own-state render-time adjustment on any scope identity mismatch clears selection and feedback, no previous cache; also invalidates pending topology changes; no remount/disclosure closure; fresh click source gate unchanged",
+    "test": "new pure sequence old refs → different edge/source/level/pending → old refs returns null"
+  },
+  "combined": {
+    "patchGit": "661bf6dea29aa1e8d15823fc2d0d9db58b671793",
+    "patchSha256": "50f8cdde133485772f1371e73dbe973a66612c0ee4a49976cf43ce968595174d",
+    "base": "/workspace/scratch/ccdb7c42ce26/sar-fl-footer-m11-public-current",
+    "readOnlyApplyCheckExit": 0,
+    "stageGit": "4a75b9a24d1f693b2f5b7a6f60266631890e0fd9",
+    "actualRunnerGit": "c9c00936ba2246c84d6a563214a9675c1ef95dea",
+    "actualRunnerSha256": "7b3dba554acb3485cca3fa5a96911184e0a6d1675bdf594ca2f265c1e206de70",
+    "status": "static only, no run or adoption"
+  }
+}

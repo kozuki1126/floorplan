@@ -1,0 +1,12 @@
+diff --git a/src/components/TenantEntranceRevealDetailDownload.test.tsx b/src/components/TenantEntranceRevealDetailDownload.test.tsx
+--- a/src/components/TenantEntranceRevealDetailDownload.test.tsx
++++ b/src/components/TenantEntranceRevealDetailDownload.test.tsx
+@@ -40,7 +40,7 @@
+ });
+ 
+ it('discards source/edge/level and pending-state drafts and feedback; returning to old refs does not revive them',()=>{
+- const project={},walls=[],level='l2',edge='e2';
++ const project={},walls:TenantDepthAuthoredCeilingSource['walls']=[],level='l2',edge='e2';
+  const selected=[project,walls,level,edge,false];
+  const stored={scope:selected,draft,feedback:'ready'};
+  expect(retainEntranceDetailScope(stored,[project,walls,level,edge,false])).toBe(stored);
