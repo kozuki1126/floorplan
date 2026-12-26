@@ -1,0 +1,109 @@
+--- a/src/components/TenantConstraintAuditPanel.tsx
++++ b/src/components/TenantConstraintAuditPanel.tsx
+@@ -1,4 +1,4 @@
+-import {useMemo,useState} from 'react';
++import {useId,useMemo,useState} from 'react';
+ import {ChevronDown,ChevronUp,Crosshair} from 'lucide-react';
+ import {inspectTenantLayoutAgainstLease,type TenantConstraintAuditScene,type TenantConstraintRow} from '../lib/tenantConstraintAuditV1';
+ import './TenantConstraintAuditPanel.css';
+@@ -43,6 +43,15 @@
+   return row.state==='geometric-conflict'||!name||!row.fixtureId.trim()||names.get(name)!==1||ids.get(row.fixtureId)!==1;
+  };
+ }
++/** Compact caption: range is a separate live region, not part of the filter's accessible name. */
++export function TenantConstraintAuditFilter({filter,view,onFilterChange}:{filter:Filter;view:Pick<ReturnType<typeof tenantAuditPage>,'page'|'total'>;onFilterChange:(filter:Filter)=>void}){
++ const filterId=useId();
++ return <div className="tap-audit-filter">
++  <label htmlFor={filterId}>絞り込み</label>
++  <span className="tap-audit-range" aria-live="polite">{view.total?view.page*PAGE+1:0}–{Math.min(view.total,(view.page+1)*PAGE)}／{view.total} 件</span>
++  <select id={filterId} aria-label="絞り込み" value={filter} onChange={e=>onFilterChange(e.target.value as Filter)}><option value="all">すべて（図上干渉を優先）</option>{Object.entries(labels).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select>
++ </div>;
++}
+ function empty(text:string){return <p className="tap-audit-muted">{text}</p>;}
+ /** Only calculated references; never writes geometry or implies clearance/approval. */
+ export function TenantConstraintAuditDetail({row}:{row:TenantConstraintRow}){
+@@ -70,7 +79,7 @@
+  return <li data-fixture-id={row.fixtureId} data-audit-state={row.state}>
+   <strong>{row.name||'名称未設定'}</strong>{(showId||duplicate||row.state==='geometric-conflict'||!row.name.trim()||!row.fixtureId.trim())&&<small className="tap-audit-id">ID {row.fixtureId}</small>}
+   <p className="tap-audit-badge" data-state={row.state}>{labels[row.state]}</p>
+-  <p>{row.lease?leaseText[row.lease.relation]+' ／ 境界 '+number(row.lease.minBoundaryDistanceMm):'境界未確認'} ／ {row.fl?'上端FL '+number(row.fl.topMm):'上下FL未確認'}</p>
++  <p className="tap-audit-readout">{row.lease?leaseText[row.lease.relation]+' ／ 境界 '+number(row.lease.minBoundaryDistanceMm):'境界未確認'} ／ {row.fl?'上端FL '+number(row.fl.topMm):'上下FL未確認'}</p>
+   <small>干渉 {row.conflicts.length} ／ 未確認・要確認 {row.uncertainties.length}</small>
+   <div className="tap-audit-actions">
+    <button type="button" aria-expanded={!!opened} aria-label={`${row.name}（ID ${row.fixtureId}）の参考詳細`} onClick={onToggleDetail}>{opened?<ChevronUp size={13} aria-hidden="true"/>:<ChevronDown size={13} aria-hidden="true"/>}{opened?'閉じる':'詳細'}</button>
+@@ -96,8 +105,7 @@
+    {audit.state==='not-applicable'?<p role="status">現在階はテナント参照の対象外です。</p>:audit.state==='hold'?<p role="status" data-audit-state="hold">計算保留：{{'invalid-context':'参照データ不正','invalid-level':'階参照不正','complexity-limit':'計算上限超過'}[audit.reason]}。未検査であり、干渉なしとはみなしません。</p>:<>
+     <p role="status">現在階 {rows.length}什器 ／ 図上干渉あり {counts['geometric-conflict']} ／ 要確認 {counts['review-required']} ／ 図上干渉未検出（参考） {counts['no-geometric-conflict-reference']}</p>
+     <p className="tap-audit-muted">別階除外 {audit.excludedOtherLevelIds.length} ／ 撤去対象除外 {audit.excludedDemolishIds.length}。干渉行にも未確認事項が併存します。</p>
+-    <label>絞り込み<select aria-label="絞り込み" value={filter} onChange={e=>{setFilter(e.target.value as Filter);setPage(0);setDetail(null);}}><option value="all">すべて（図上干渉を優先）</option>{Object.entries(labels).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select></label>
+-    <p aria-live="polite">{view.total?view.page*PAGE+1:0}–{Math.min(view.total,(view.page+1)*PAGE)}／{view.total} 件</p>
++    <TenantConstraintAuditFilter filter={filter} view={view} onFilterChange={value=>{setFilter(value);setPage(0);setDetail(null);}}/>
+     <ul className="tap-audit-list" aria-label="什器別参考レビュー">{view.entries.map(({row,index})=>{
+      const duplicate=rows.filter(r=>r.fixtureId===row.fixtureId).length!==1;
+      const opened=detail?.id===row.fixtureId&&detail.index===index&&detail.context===context&&detail.level===activeLevelId;
+--- a/src/components/TenantConstraintAuditPanel.css
++++ b/src/components/TenantConstraintAuditPanel.css
+@@ -7,16 +7,21 @@
+ .tap-audit-toggle{width:100%;font-weight:700!important}
+ .tap-audit-notice{border-inline-start:3px solid #957034;padding-inline-start:8px;font-weight:600}
+ .tap-audit-muted{font-size:11px}
+-.tap-audit label{display:flex;flex-direction:column;gap:4px;font-weight:600}
++.tap-audit-filter{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px;align-items:baseline}
++.tap-audit-filter>label{font-weight:600}
++.tap-audit-range{text-align:end;overflow-wrap:anywhere}
++.tap-audit-filter>select{grid-column:1/-1}
+ .tap-audit select{width:100%}
+-.tap-audit-list{list-style:none;padding:0;margin:8px 0;display:grid;gap:8px}
+-.tap-audit-list>li{border:1px solid var(--panel-border,#bac3c8);border-radius:6px;padding:8px}
++.tap-audit-list{list-style:none;padding:0;margin:8px 0;display:grid;gap:5px}
++.tap-audit-list>li{border:1px solid var(--panel-border,#bac3c8);border-radius:6px;padding:6px}
++.tap-audit-list>li>.tap-audit-badge,.tap-audit-list>li>.tap-audit-readout{margin:3px 0}
+ .tap-audit-id{display:block;overflow-wrap:anywhere}
+ .tap-audit-badge{display:inline-block;border:1px solid currentColor;border-radius:4px;padding:2px 6px;font-weight:700}
+ .tap-audit-badge[data-state="geometric-conflict"]{background:#fce9e5;color:#8e2d1e}
+ .tap-audit-badge[data-state="review-required"]{background:#fff3dc;color:#75500b}
+ .tap-audit-badge[data-state="no-geometric-conflict-reference"]{background:#e6edf3;color:#334f68}
+ .tap-audit-actions,.tap-audit-pages{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
++.tap-audit-list>li>.tap-audit-actions{margin-top:4px}
+ .tap-audit-actions button{flex:1 1 100px}
+ .tap-audit-pages button{flex:1 1 64px}
+ .tap-audit-detail{border-top:1px solid var(--panel-border,#bac3c8);margin-top:8px;padding-top:8px}
+--- a/src/components/TenantConstraintAuditPanel.test.tsx
++++ b/src/components/TenantConstraintAuditPanel.test.tsx
+@@ -2,7 +2,7 @@
+ import {describe,expect,it} from 'vitest';
+ import type {Fixture,Level,TenantContextV1,TenantEvidenceV1} from '../types';
+ import {inspectTenantLayoutAgainstLease,type TenantConstraintAuditScene} from '../lib/tenantConstraintAuditV1';
+-import {TenantConstraintAuditPanel,TenantConstraintAuditDetail,TenantConstraintAuditRow,tenantAuditPage,tenantAuditIdentityVisibility} from './TenantConstraintAuditPanel';
++import {TenantConstraintAuditPanel,TenantConstraintAuditDetail,TenantConstraintAuditRow,TenantConstraintAuditFilter,tenantAuditPage,tenantAuditIdentityVisibility} from './TenantConstraintAuditPanel';
+ 
+ const source:TenantEvidenceV1={state:'reference',label:'資料例・未承認'};
+ const unknown:TenantEvidenceV1={state:'unknown'};
+@@ -121,3 +121,26 @@
+   expect(calls).toBe(0);
+  });
+ });
++
++describe('compact reference filter caption and live pagination range',()=>{
++ it('keeps the exact filter name, options and current range separate in the DOM',()=>{
++  let calls=0;
++  const html=renderToStaticMarkup(<TenantConstraintAuditFilter filter="review-required" view={{page:1,total:13}} onFilterChange={()=>{calls++;}}/>);
++  const label=html.match(/<label for="([^"]+)">絞り込み<\/label>/);
++  const select=html.match(/<select id="([^"]+)" aria-label="絞り込み">/);
++  expect(label?.[1]).toBeTruthy();expect(select?.[1]).toBe(label?.[1]);
++  expect(html).toContain('<span class="tap-audit-range" aria-live="polite">9–13／13 件</span>');
++  for(const [value,text] of [['all','すべて（図上干渉を優先）'],['geometric-conflict','図上干渉あり'],['review-required','要確認'],['no-geometric-conflict-reference','図上干渉未検出（参考）']]){
++   expect(html).toContain('<option value="'+value+'"'+(value==='review-required'?' selected=""':'')+'>'+text+'</option>');
++  }
++  expect(calls).toBe(0);
++ });
++ it('preserves initial, last and empty ranges with no extra interactive controls',()=>{
++  const range=(page:number,total:number)=>renderToStaticMarkup(<TenantConstraintAuditFilter filter="all" view={{page,total}} onFilterChange={()=>{}}/>);
++  expect(range(0,13)).toContain('1–8／13 件');
++  expect(range(1,13)).toContain('9–13／13 件');
++  expect(range(0,0)).toContain('0–0／0 件');
++  expect(range(0,13).match(/<select /g)).toHaveLength(1);
++  expect(range(0,13)).not.toContain('<button');
++ });
++});
+

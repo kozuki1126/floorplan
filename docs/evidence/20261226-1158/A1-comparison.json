@@ -1,0 +1,1117 @@
+{
+  "scope": "Repeated cold software-fast only, original strict section clipping HOLD; native certification false. Exact A/B source/build and unchanged engine gate.",
+  "cases": [
+    {
+      "pair": 1,
+      "arm": "A0",
+      "case": "1-A0",
+      "build": "76af39149fdc525222384fd7bae262eb04e539e8ddf75a26fd40a17e6921fec6",
+      "receiptSha256": "96be63f441a159c82025f2cac98eb4e6ffe69390438de2c72897a0c978f16e21",
+      "browserVersion": "158.0.8127.0",
+      "browserLauncherSha256": "78af8b346e62fd075f14f898754c867a217302095cac0efb5560f9307aff3121",
+      "status": "DIAGNOSTIC_SOFTWARE_FAST_PROGRAM_PASS_ONLY",
+      "proofFrameCount": "4",
+      "stableFrames": "2",
+      "proofMs": "961.0",
+      "programDelta": "0",
+      "maximumJobMs": 112.0,
+      "maximumJobId": "level:level_ground:floor-material",
+      "sceneCpuMs": 258.0,
+      "sceneWallMs": 336.0,
+      "sceneJobCount": "24",
+      "sceneBudgetStatus": "fail",
+      "maxFacadeBatchMsOrUpperBound": 31,
+      "facadeBatchObserved": true,
+      "externalLongTaskMaxMs": 883,
+      "externalLongTaskSupported": true,
+      "sceneJobProfile": [
+        {
+          "id": "level:level_ground:floor-material",
+          "durationMs": 112
+        },
+        {
+          "id": "level:level_ground:facade:elevation:facade-elevation-0chv11u1628v6f",
+          "durationMs": 58
+        },
+        {
+          "id": "level:level_ground:facade:batch:facade-elevation-0chv11u1628v6f",
+          "durationMs": 31
+        },
+        {
+          "id": "level:level_ground:exterior-shell",
+          "durationMs": 29
+        },
+        {
+          "id": "level:level_ground:facade:elevation:facade-elevation-0lec5w7028z8v0",
+          "durationMs": 6
+        },
+        {
+          "id": "level:level_ground:derive-plan",
+          "durationMs": 5
+        },
+        {
+          "id": "level:level_ground:facade:corner-closures",
+          "durationMs": 5
+        },
+        {
+          "id": "level:level_ground:facade:elevation:facade-elevation-1cv4aua0icpb2r",
+          "durationMs": 3
+        },
+        {
+          "id": "level:level_ground:facade:elevation:facade-elevation-1nu3tp81gujz8x",
+          "durationMs": 2
+        },
+        {
+          "id": "level:level_ground:context-ground",
+          "durationMs": 1
+        },
+        {
+          "id": "level:level_ground:facade:materials",
+          "durationMs": 1
+        },
+        {
+          "id": "level:level_ground:floor-shell-geometry",
+          "durationMs": 1
+        }
+      ],
+      "metrics": {
+        "drawCalls": "93",
+        "renderedTriangles": "54376",
+        "renderedLines": "40",
+        "visibleRenderables": "48",
+        "visibleRenderableProfile": "{\"facade\":39,\"fixtures\":0,\"vertical\":0,\"shell\":9,\"openings\":0,\"spaces\":0,\"obstacles\":0,\"visualization\":0,\"other\":0}",
+        "visibleTriangleProfile": "{\"facade\":26688,\"fixtures\":0,\"vertical\":0,\"shell\":684,\"openings\":0,\"spaces\":0,\"obstacles\":0,\"visualization\":0,\"other\":0}",
+        "shaderProgramCount": "19",
+        "candidatePreparedProgramCount": "19",
+        "candidateRenderedProgramCount": "19",
+        "cameraFrameSafe": "true",
+        "cameraFrameReason": "render-settings",
+        "cameraFrameHorizontalMarginNdc": "0.0896",
+        "cameraFrameVerticalMarginNdc": "0.3585",
+        "cameraUserAdjusted": "false",
+        "pixelRatio": "1",
+        "fastBuiltinRequestedCount": "0"
+      },
+      "exports": {
+        "before.json": "dc4cdbf096ecd4dfc9b75d9da5f71d431cecff1d8c55bc679f2437a1b4b2829d",
+        "before.svg": "a4843a8171705f4608ef34840a43021624b1bf152f0be62737ed1c17874b50a1",
+        "before.dxf": "352e438fec54c4daf0c8eaa1dbea33e013d9783a04c22df9d2fcbf672d45f404",
+        "before.csv": "0ffd52b4258e8b1355caf132acc2b21ca7dbbdf878e152887895c0cd94f46519",
+        "before.zones.csv": "68d1d1997c8b0d033bd7928ac58b03a15b3506763f4d37d40ba0b95300dc5947",
+        "before.spec.csv": "ab1baf6a2e30ebef8248ae87d8baeac57d6ca8b1fb74410ac03766612660ca0b",
+        "after.json": "dc4cdbf096ecd4dfc9b75d9da5f71d431cecff1d8c55bc679f2437a1b4b2829d",
+        "after.svg": "a4843a8171705f4608ef34840a43021624b1bf152f0be62737ed1c17874b50a1",
+        "after.dxf": "352e438fec54c4daf0c8eaa1dbea33e013d9783a04c22df9d2fcbf672d45f404",
+        "after.csv": "0ffd52b4258e8b1355caf132acc2b21ca7dbbdf878e152887895c0cd94f46519",
+        "after.zones.csv": "68d1d1997c8b0d033bd7928ac58b03a15b3506763f4d37d40ba0b95300dc5947",
+        "after.spec.csv": "ab1baf6a2e30ebef8248ae87d8baeac57d6ca8b1fb74410ac03766612660ca0b"
+      },
+      "canvasSha256": "885744b909e0fe10c64baaaacc2d0cec93e3f2fd7330b9ca3339b04c090c1905",
+      "fullSha256": "4632c16291cca18981cdca54ca5afa82f94f790c9a09c795000c37950b3a62a4",
+      "canvasChangedPixels": 0,
+      "fullChangedPixels": 0
+    },
+    {
+      "pair": 1,
+      "arm": "B",
+      "case": "1-B",
+      "build": "616bce25f3cca68e2d2bac39a30c98beaa46dab9d6a77a7165e581ef936bdfc8",
+      "receiptSha256": "e614e7ffcead0babcf019eaf461007214dd768c4c536193d6ea67acc1aea4727",
+      "browserVersion": "158.0.8127.0",
+      "browserLauncherSha256": "78af8b346e62fd075f14f898754c867a217302095cac0efb5560f9307aff3121",
+      "status": "DIAGNOSTIC_SOFTWARE_FAST_PROGRAM_PASS_ONLY",
+      "proofFrameCount": "4",
+      "stableFrames": "2",
+      "proofMs": "660.0",
+      "programDelta": "0",
+      "maximumJobMs": 157.0,
+      "maximumJobId": "level:level_ground:floor-material",
+      "sceneCpuMs": 310.0,
+      "sceneWallMs": 364.0,
+      "sceneJobCount": "24",
+      "sceneBudgetStatus": "fail",
+      "maxFacadeBatchMsOrUpperBound": 28,
+      "facadeBatchObserved": true,
+      "externalLongTaskMaxMs": 603,
+      "externalLongTaskSupported": true,
+      "sceneJobProfile": [
+        {
+          "id": "level:level_ground:floor-material",
+          "durationMs": 157
+        },
+        {
+          "id": "level:level_ground:facade:elevation:facade-elevation-0chv11u1628v6f",
+          "durationMs": 71
+        },
+        {
+          "id": "level:level_ground:exterior-shell",
+          "durationMs": 34
+        },
+        {
+          "id": "level:level_ground:facade:batch:facade-elevation-0chv11u1628v6f",
+          "durationMs": 28
+        },
+        {
+          "id": "level:level_ground:derive-plan",
+          "durationMs": 4
+        },
+        {
+          "id": "level:level_ground:facade:corner-closures",
+          "durationMs": 4
+        },
+        {
+          "id": "level:level_ground:facade:elevation:facade-elevation-0lec5w7028z8v0",
+          "durationMs": 2
+        },
+        {
+          "id": "level:level_ground:facade:elevation:facade-elevation-1cv4aua0icpb2r",
+          "durationMs": 2
+        },
+        {
+          "id": "level:level_ground:facade:materials",
+          "durationMs": 2
+        },
+        {
+          "id": "level:level_ground:facade:elevation:facade-elevation-1nu3tp81gujz8x",
+          "durationMs": 1
+        },
+        {
+          "id": "level:level_ground:fixtures:fast-batch",
+          "durationMs": 1
+        },
+        {
+          "id": "level:level_ground:floor-shell-geometry",
+          "durationMs": 1
+        }
+      ],
+      "metrics": {
+        "drawCalls": "93",
+        "renderedTriangles": "54376",
+        "renderedLines": "40",
+        "visibleRenderables": "48",
+        "visibleRenderableProfile": "{\"facade\":39,\"fixtures\":0,\"vertical\":0,\"shell\":9,\"openings\":0,\"spaces\":0,\"obstacles\":0,\"visualization\":0,\"other\":0}",
+        "visibleTriangleProfile": "{\"facade\":26688,\"fixtures\":0,\"vertical\":0,\"shell\":684,\"openings\":0,\"spaces\":0,\"obstacles\":0,\"visualization\":0,\"other\":0}",
+        "shaderProgramCount": "19",
+        "candidatePreparedProgramCount": "19",
+        "candidateRenderedProgramCount": "19",
+        "cameraFrameSafe": "true",
+        "cameraFrameReason": "scene-bounds",
+        "cameraFrameHorizontalMarginNdc": "0.0896",
+        "cameraFrameVerticalMarginNdc": "0.3585",
+        "cameraUserAdjusted": "false",
+        "pixelRatio": "1",
+        "fastBuiltinRequestedCount": "0"
+      },
+      "exports": {
+        "before.json": "dc4cdbf096ecd4dfc9b75d9da5f71d431cecff1d8c55bc679f2437a1b4b2829d",
+        "before.svg": "a4843a8171705f4608ef34840a43021624b1bf152f0be62737ed1c17874b50a1",
+        "before.dxf": "352e438fec54c4daf0c8eaa1dbea33e013d9783a04c22df9d2fcbf672d45f404",
+        "before.csv": "0ffd52b4258e8b1355caf132acc2b21ca7dbbdf878e152887895c0cd94f46519",
+        "before.zones.csv": "68d1d1997c8b0d033bd7928ac58b03a15b3506763f4d37d40ba0b95300dc5947",
+        "before.spec.csv": "ab1baf6a2e30ebef8248ae87d8baeac57d6ca8b1fb74410ac03766612660ca0b",
+        "after.json": "dc4cdbf096ecd4dfc9b75d9da5f71d431cecff1d8c55bc679f2437a1b4b2829d",
+        "after.svg": "a4843a8171705f4608ef34840a43021624b1bf152f0be62737ed1c17874b50a1",
+        "after.dxf": "352e438fec54c4daf0c8eaa1dbea33e013d9783a04c22df9d2fcbf672d45f404",
+        "after.csv": "0ffd52b4258e8b1355caf132acc2b21ca7dbbdf878e152887895c0cd94f46519",
+        "after.zones.csv": "68d1d1997c8b0d033bd7928ac58b03a15b3506763f4d37d40ba0b95300dc5947",
+        "after.spec.csv": "ab1baf6a2e30ebef8248ae87d8baeac57d6ca8b1fb74410ac03766612660ca0b"
+      },
+      "canvasSha256": "885744b909e0fe10c64baaaacc2d0cec93e3f2fd7330b9ca3339b04c090c1905",
+      "fullSha256": "4632c16291cca18981cdca54ca5afa82f94f790c9a09c795000c37950b3a62a4",
+      "canvasChangedPixels": 0,
+      "fullChangedPixels": 0
+    },
+    {
+      "pair": 1,
+      "arm": "A1",
+      "case": "1-A1",
+      "build": "76af39149fdc525222384fd7bae262eb04e539e8ddf75a26fd40a17e6921fec6",
+      "receiptSha256": "5ba21233633a0c4cc1cae7cba42384a12f0cb0aa7a01430d9c3f44c613daf8e2",
+      "browserVersion": "158.0.8127.0",
+      "browserLauncherSha256": "78af8b346e62fd075f14f898754c867a217302095cac0efb5560f9307aff3121",
+      "status": "DIAGNOSTIC_SOFTWARE_FAST_PROGRAM_PASS_ONLY",
+      "proofFrameCount": "4",
+      "stableFrames": "2",
+      "proofMs": "759.0",
+      "programDelta": "0",
+      "maximumJobMs": 79.0,
+      "maximumJobId": "level:level_ground:floor-material",
+      "sceneCpuMs": 211.0,
+      "sceneWallMs": 273.0,
+      "sceneJobCount": "24",
+      "sceneBudgetStatus": "pass",
+      "maxFacadeBatchMsOrUpperBound": 21,
+      "facadeBatchObserved": true,
+      "externalLongTaskMaxMs": 678,
+      "externalLongTaskSupported": true,
+      "sceneJobProfile": [
+        {
+          "id": "level:level_ground:floor-material",
+          "durationMs": 79
+        },
+        {
+          "id": "level:level_ground:facade:elevation:facade-elevation-0chv11u1628v6f",
+          "durationMs": 54
+        },
+        {
+          "id": "level:level_ground:exterior-shell",
+          "durationMs": 35
+        },
+        {
+          "id": "level:level_ground:facade:batch:facade-elevation-0chv11u1628v6f",
+          "durationMs": 21
+        },
+        {
+          "id": "level:level_ground:derive-plan",
+          "durationMs": 5
+        },
+        {
+          "id": "level:level_ground:facade:corner-closures",
+          "durationMs": 5
+        },
+        {
+          "id": "level:level_ground:facade:elevation:facade-elevation-1nu3tp81gujz8x",
+          "durationMs": 4
+        },
+        {
+          "id": "level:level_ground:facade:elevation:facade-elevation-0lec5w7028z8v0",
+          "durationMs": 2
+        },
+        {
+          "id": "level:level_ground:context-ground",
+          "durationMs": 1
+        },
+        {
+          "id": "level:level_ground:facade:elevation:facade-elevation-1cv4aua0icpb2r",
+          "durationMs": 1
+        },
+        {
+          "id": "level:level_ground:facade:materials",
+          "durationMs": 1
+        },
+        {
+          "id": "level:level_ground:floor-shell-geometry",
+          "durationMs": 1
+        }
+      ],
+      "metrics": {
+        "drawCalls": "93",
+        "renderedTriangles": "54376",
+        "renderedLines": "40",
+        "visibleRenderables": "48",
+        "visibleRenderableProfile": "{\"facade\":39,\"fixtures\":0,\"vertical\":0,\"shell\":9,\"openings\":0,\"spaces\":0,\"obstacles\":0,\"visualization\":0,\"other\":0}",
+        "visibleTriangleProfile": "{\"facade\":26688,\"fixtures\":0,\"vertical\":0,\"shell\":684,\"openings\":0,\"spaces\":0,\"obstacles\":0,\"visualization\":0,\"other\":0}",
+        "shaderProgramCount": "19",
+        "candidatePreparedProgramCount": "19",
+        "candidateRenderedProgramCount": "19",
+        "cameraFrameSafe": "true",
+        "cameraFrameReason": "render-settings",
+        "cameraFrameHorizontalMarginNdc": "0.0896",
+        "cameraFrameVerticalMarginNdc": "0.3585",
+        "cameraUserAdjusted": "false",
+        "pixelRatio": "1",
+        "fastBuiltinRequestedCount": "0"
+      },
+      "exports": {
+        "before.json": "dc4cdbf096ecd4dfc9b75d9da5f71d431cecff1d8c55bc679f2437a1b4b2829d",
+        "before.svg": "a4843a8171705f4608ef34840a43021624b1bf152f0be62737ed1c17874b50a1",
+        "before.dxf": "352e438fec54c4daf0c8eaa1dbea33e013d9783a04c22df9d2fcbf672d45f404",
+        "before.csv": "0ffd52b4258e8b1355caf132acc2b21ca7dbbdf878e152887895c0cd94f46519",
+        "before.zones.csv": "68d1d1997c8b0d033bd7928ac58b03a15b3506763f4d37d40ba0b95300dc5947",
+        "before.spec.csv": "ab1baf6a2e30ebef8248ae87d8baeac57d6ca8b1fb74410ac03766612660ca0b",
+        "after.json": "dc4cdbf096ecd4dfc9b75d9da5f71d431cecff1d8c55bc679f2437a1b4b2829d",
+        "after.svg": "a4843a8171705f4608ef34840a43021624b1bf152f0be62737ed1c17874b50a1",
+        "after.dxf": "352e438fec54c4daf0c8eaa1dbea33e013d9783a04c22df9d2fcbf672d45f404",
+        "after.csv": "0ffd52b4258e8b1355caf132acc2b21ca7dbbdf878e152887895c0cd94f46519",
+        "after.zones.csv": "68d1d1997c8b0d033bd7928ac58b03a15b3506763f4d37d40ba0b95300dc5947",
+        "after.spec.csv": "ab1baf6a2e30ebef8248ae87d8baeac57d6ca8b1fb74410ac03766612660ca0b"
+      },
+      "canvasSha256": "885744b909e0fe10c64baaaacc2d0cec93e3f2fd7330b9ca3339b04c090c1905",
+      "fullSha256": "4632c16291cca18981cdca54ca5afa82f94f790c9a09c795000c37950b3a62a4",
+      "canvasChangedPixels": 0,
+      "fullChangedPixels": 0
+    },
+    {
+      "pair": 2,
+      "arm": "A0",
+      "case": "2-A0",
+      "build": "76af39149fdc525222384fd7bae262eb04e539e8ddf75a26fd40a17e6921fec6",
+      "receiptSha256": "5e2b3e3245412e42c0504262235205380d9817ab4150ff8c400834edb59e62e9",
+      "browserVersion": "158.0.8127.0",
+      "browserLauncherSha256": "78af8b346e62fd075f14f898754c867a217302095cac0efb5560f9307aff3121",
+      "status": "DIAGNOSTIC_SOFTWARE_FAST_PROGRAM_PASS_ONLY",
+      "proofFrameCount": "4",
+      "stableFrames": "2",
+      "proofMs": "798.0",
+      "programDelta": "0",
+      "maximumJobMs": 139.0,
+      "maximumJobId": "level:level_ground:floor-material",
+      "sceneCpuMs": 296.0,
+      "sceneWallMs": 339.0,
+      "sceneJobCount": "24",
+      "sceneBudgetStatus": "fail",
+      "maxFacadeBatchMsOrUpperBound": 38,
+      "facadeBatchObserved": true,
+      "externalLongTaskMaxMs": 724,
+      "externalLongTaskSupported": true,
+      "sceneJobProfile": [
+        {
+          "id": "level:level_ground:floor-material",
+          "durationMs": 139
+        },
+        {
+          "id": "level:level_ground:facade:elevation:facade-elevation-0chv11u1628v6f",
+          "durationMs": 64
+        },
+        {
+          "id": "level:level_ground:facade:batch:facade-elevation-0chv11u1628v6f",
+          "durationMs": 38
+        },
+        {
+          "id": "level:level_ground:exterior-shell",
+          "durationMs": 37
+        },
+        {
+          "id": "level:level_ground:facade:corner-closures",
+          "durationMs": 4
+        },
+        {
+          "id": "level:level_ground:derive-plan",
+          "durationMs": 3
+        },
+        {
+          "id": "level:level_ground:facade:elevation:facade-elevation-0lec5w7028z8v0",
+          "durationMs": 2
+        },
+        {
+          "id": "level:level_ground:facade:elevation:facade-elevation-1cv4aua0icpb2r",
+          "durationMs": 2
+        },
+        {
+          "id": "level:level_ground:context-ground",
+          "durationMs": 1
+        },
+        {
+          "id": "level:level_ground:facade:elevation:facade-elevation-1nu3tp81gujz8x",
+          "durationMs": 1
+        },
+        {
+          "id": "level:level_ground:facade:materials",
+          "durationMs": 1
+        },
+        {
+          "id": "level:level_ground:floor-shell-geometry",
+          "durationMs": 1
+        }
+      ],
+      "metrics": {
+        "drawCalls": "93",
+        "renderedTriangles": "54376",
+        "renderedLines": "40",
+        "visibleRenderables": "48",
+        "visibleRenderableProfile": "{\"facade\":39,\"fixtures\":0,\"vertical\":0,\"shell\":9,\"openings\":0,\"spaces\":0,\"obstacles\":0,\"visualization\":0,\"other\":0}",
+        "visibleTriangleProfile": "{\"facade\":26688,\"fixtures\":0,\"vertical\":0,\"shell\":684,\"openings\":0,\"spaces\":0,\"obstacles\":0,\"visualization\":0,\"other\":0}",
+        "shaderProgramCount": "19",
+        "candidatePreparedProgramCount": "19",
+        "candidateRenderedProgramCount": "19",
+        "cameraFrameSafe": "true",
+        "cameraFrameReason": "render-settings",
+        "cameraFrameHorizontalMarginNdc": "0.0896",
+        "cameraFrameVerticalMarginNdc": "0.3585",
+        "cameraUserAdjusted": "false",
+        "pixelRatio": "1",
+        "fastBuiltinRequestedCount": "0"
+      },
+      "exports": {
+        "before.json": "dc4cdbf096ecd4dfc9b75d9da5f71d431cecff1d8c55bc679f2437a1b4b2829d",
+        "before.svg": "a4843a8171705f4608ef34840a43021624b1bf152f0be62737ed1c17874b50a1",
+        "before.dxf": "352e438fec54c4daf0c8eaa1dbea33e013d9783a04c22df9d2fcbf672d45f404",
+        "before.csv": "0ffd52b4258e8b1355caf132acc2b21ca7dbbdf878e152887895c0cd94f46519",
+        "before.zones.csv": "68d1d1997c8b0d033bd7928ac58b03a15b3506763f4d37d40ba0b95300dc5947",
+        "before.spec.csv": "ab1baf6a2e30ebef8248ae87d8baeac57d6ca8b1fb74410ac03766612660ca0b",
+        "after.json": "dc4cdbf096ecd4dfc9b75d9da5f71d431cecff1d8c55bc679f2437a1b4b2829d",
+        "after.svg": "a4843a8171705f4608ef34840a43021624b1bf152f0be62737ed1c17874b50a1",
+        "after.dxf": "352e438fec54c4daf0c8eaa1dbea33e013d9783a04c22df9d2fcbf672d45f404",
+        "after.csv": "0ffd52b4258e8b1355caf132acc2b21ca7dbbdf878e152887895c0cd94f46519",
+        "after.zones.csv": "68d1d1997c8b0d033bd7928ac58b03a15b3506763f4d37d40ba0b95300dc5947",
+        "after.spec.csv": "ab1baf6a2e30ebef8248ae87d8baeac57d6ca8b1fb74410ac03766612660ca0b"
+      },
+      "canvasSha256": "885744b909e0fe10c64baaaacc2d0cec93e3f2fd7330b9ca3339b04c090c1905",
+      "fullSha256": "4632c16291cca18981cdca54ca5afa82f94f790c9a09c795000c37950b3a62a4",
+      "canvasChangedPixels": 0,
+      "fullChangedPixels": 0
+    },
+    {
+      "pair": 2,
+      "arm": "B",
+      "case": "2-B",
+      "build": "616bce25f3cca68e2d2bac39a30c98beaa46dab9d6a77a7165e581ef936bdfc8",
+      "receiptSha256": "d9266161a8242ba98cfe674ec83e4b0fdce7ce53ee1a22a2a1b5cbbfb597c84b",
+      "browserVersion": "158.0.8127.0",
+      "browserLauncherSha256": "78af8b346e62fd075f14f898754c867a217302095cac0efb5560f9307aff3121",
+      "status": "DIAGNOSTIC_SOFTWARE_FAST_PROGRAM_PASS_ONLY",
+      "proofFrameCount": "4",
+      "stableFrames": "2",
+      "proofMs": "816.0",
+      "programDelta": "0",
+      "maximumJobMs": 126.0,
+      "maximumJobId": "level:level_ground:floor-material",
+      "sceneCpuMs": 282.0,
+      "sceneWallMs": 359.0,
+      "sceneJobCount": "24",
+      "sceneBudgetStatus": "fail",
+      "maxFacadeBatchMsOrUpperBound": 29,
+      "facadeBatchObserved": true,
+      "externalLongTaskMaxMs": 10149,
+      "externalLongTaskSupported": true,
+      "sceneJobProfile": [
+        {
+          "id": "level:level_ground:floor-material",
+          "durationMs": 126
+        },
+        {
+          "id": "level:level_ground:facade:elevation:facade-elevation-0chv11u1628v6f",
+          "durationMs": 67
+        },
+        {
+          "id": "level:level_ground:exterior-shell",
+          "durationMs": 36
+        },
+        {
+          "id": "level:level_ground:facade:batch:facade-elevation-0chv11u1628v6f",
+          "durationMs": 29
+        },
+        {
+          "id": "level:level_ground:facade:corner-closures",
+          "durationMs": 5
+        },
+        {
+          "id": "level:level_ground:derive-plan",
+          "durationMs": 4
+        },
+        {
+          "id": "level:level_ground:facade:elevation:facade-elevation-0lec5w7028z8v0",
+          "durationMs": 2
+        },
+        {
+          "id": "level:level_ground:facade:elevation:facade-elevation-1cv4aua0icpb2r",
+          "durationMs": 2
+        },
+        {
+          "id": "level:level_ground:facade:elevation:facade-elevation-1nu3tp81gujz8x",
+          "durationMs": 2
+        },
+        {
+          "id": "level:level_ground:floor-shell-geometry",
+          "durationMs": 2
+        },
+        {
+          "id": "level:level_ground:context-ground",
+          "durationMs": 1
+        },
+        {
+          "id": "level:level_ground:facade:materials",
+          "durationMs": 1
+        }
+      ],
+      "metrics": {
+        "drawCalls": "93",
+        "renderedTriangles": "54376",
+        "renderedLines": "40",
+        "visibleRenderables": "48",
+        "visibleRenderableProfile": "{\"facade\":39,\"fixtures\":0,\"vertical\":0,\"shell\":9,\"openings\":0,\"spaces\":0,\"obstacles\":0,\"visualization\":0,\"other\":0}",
+        "visibleTriangleProfile": "{\"facade\":26688,\"fixtures\":0,\"vertical\":0,\"shell\":684,\"openings\":0,\"spaces\":0,\"obstacles\":0,\"visualization\":0,\"other\":0}",
+        "shaderProgramCount": "19",
+        "candidatePreparedProgramCount": "19",
+        "candidateRenderedProgramCount": "19",
+        "cameraFrameSafe": "true",
+        "cameraFrameReason": "render-settings",
+        "cameraFrameHorizontalMarginNdc": "0.0896",
+        "cameraFrameVerticalMarginNdc": "0.3585",
+        "cameraUserAdjusted": "false",
+        "pixelRatio": "1",
+        "fastBuiltinRequestedCount": "0"
+      },
+      "exports": {
+        "before.json": "dc4cdbf096ecd4dfc9b75d9da5f71d431cecff1d8c55bc679f2437a1b4b2829d",
+        "before.svg": "a4843a8171705f4608ef34840a43021624b1bf152f0be62737ed1c17874b50a1",
+        "before.dxf": "352e438fec54c4daf0c8eaa1dbea33e013d9783a04c22df9d2fcbf672d45f404",
+        "before.csv": "0ffd52b4258e8b1355caf132acc2b21ca7dbbdf878e152887895c0cd94f46519",
+        "before.zones.csv": "68d1d1997c8b0d033bd7928ac58b03a15b3506763f4d37d40ba0b95300dc5947",
+        "before.spec.csv": "ab1baf6a2e30ebef8248ae87d8baeac57d6ca8b1fb74410ac03766612660ca0b",
+        "after.json": "dc4cdbf096ecd4dfc9b75d9da5f71d431cecff1d8c55bc679f2437a1b4b2829d",
+        "after.svg": "a4843a8171705f4608ef34840a43021624b1bf152f0be62737ed1c17874b50a1",
+        "after.dxf": "352e438fec54c4daf0c8eaa1dbea33e013d9783a04c22df9d2fcbf672d45f404",
+        "after.csv": "0ffd52b4258e8b1355caf132acc2b21ca7dbbdf878e152887895c0cd94f46519",
+        "after.zones.csv": "68d1d1997c8b0d033bd7928ac58b03a15b3506763f4d37d40ba0b95300dc5947",
+        "after.spec.csv": "ab1baf6a2e30ebef8248ae87d8baeac57d6ca8b1fb74410ac03766612660ca0b"
+      },
+      "canvasSha256": "885744b909e0fe10c64baaaacc2d0cec93e3f2fd7330b9ca3339b04c090c1905",
+      "fullSha256": "1299648778a0b53d789743154b8551c629632cb8e627a800bec8ee6ae227a562",
+      "canvasChangedPixels": 0,
+      "fullChangedPixels": 605
+    },
+    {
+      "pair": 2,
+      "arm": "A1",
+      "case": "2-A1",
+      "build": "76af39149fdc525222384fd7bae262eb04e539e8ddf75a26fd40a17e6921fec6",
+      "receiptSha256": "6535880b767f6dbbb98b727301cbf9228809910dd0c263d78d8f36a8dbf6252d",
+      "browserVersion": "158.0.8127.0",
+      "browserLauncherSha256": "78af8b346e62fd075f14f898754c867a217302095cac0efb5560f9307aff3121",
+      "status": "DIAGNOSTIC_SOFTWARE_FAST_PROGRAM_PASS_ONLY",
+      "proofFrameCount": "4",
+      "stableFrames": "2",
+      "proofMs": "707.0",
+      "programDelta": "0",
+      "maximumJobMs": 182.0,
+      "maximumJobId": "level:level_ground:floor-material",
+      "sceneCpuMs": 415.0,
+      "sceneWallMs": 483.0,
+      "sceneJobCount": "24",
+      "sceneBudgetStatus": "fail",
+      "maxFacadeBatchMsOrUpperBound": 30,
+      "facadeBatchObserved": true,
+      "externalLongTaskMaxMs": 610,
+      "externalLongTaskSupported": true,
+      "sceneJobProfile": [
+        {
+          "id": "level:level_ground:floor-material",
+          "durationMs": 182
+        },
+        {
+          "id": "level:level_ground:facade:elevation:facade-elevation-0chv11u1628v6f",
+          "durationMs": 111
+        },
+        {
+          "id": "level:level_ground:exterior-shell",
+          "durationMs": 65
+        },
+        {
+          "id": "level:level_ground:facade:batch:facade-elevation-0chv11u1628v6f",
+          "durationMs": 30
+        },
+        {
+          "id": "level:level_ground:derive-plan",
+          "durationMs": 5
+        },
+        {
+          "id": "level:level_ground:facade:corner-closures",
+          "durationMs": 4
+        },
+        {
+          "id": "level:level_ground:facade:elevation:facade-elevation-1nu3tp81gujz8x",
+          "durationMs": 4
+        },
+        {
+          "id": "level:level_ground:facade:elevation:facade-elevation-1cv4aua0icpb2r",
+          "durationMs": 3
+        },
+        {
+          "id": "level:level_ground:facade:materials",
+          "durationMs": 3
+        },
+        {
+          "id": "level:level_ground:facade:elevation:facade-elevation-0lec5w7028z8v0",
+          "durationMs": 2
+        },
+        {
+          "id": "level:level_ground:floor-shell-geometry",
+          "durationMs": 2
+        },
+        {
+          "id": "level:level_ground:fixtures:fast-batch",
+          "durationMs": 1
+        }
+      ],
+      "metrics": {
+        "drawCalls": "93",
+        "renderedTriangles": "54376",
+        "renderedLines": "40",
+        "visibleRenderables": "48",
+        "visibleRenderableProfile": "{\"facade\":39,\"fixtures\":0,\"vertical\":0,\"shell\":9,\"openings\":0,\"spaces\":0,\"obstacles\":0,\"visualization\":0,\"other\":0}",
+        "visibleTriangleProfile": "{\"facade\":26688,\"fixtures\":0,\"vertical\":0,\"shell\":684,\"openings\":0,\"spaces\":0,\"obstacles\":0,\"visualization\":0,\"other\":0}",
+        "shaderProgramCount": "19",
+        "candidatePreparedProgramCount": "19",
+        "candidateRenderedProgramCount": "19",
+        "cameraFrameSafe": "true",
+        "cameraFrameReason": "render-settings",
+        "cameraFrameHorizontalMarginNdc": "0.0896",
+        "cameraFrameVerticalMarginNdc": "0.3585",
+        "cameraUserAdjusted": "false",
+        "pixelRatio": "1",
+        "fastBuiltinRequestedCount": "0"
+      },
+      "exports": {
+        "before.json": "dc4cdbf096ecd4dfc9b75d9da5f71d431cecff1d8c55bc679f2437a1b4b2829d",
+        "before.svg": "a4843a8171705f4608ef34840a43021624b1bf152f0be62737ed1c17874b50a1",
+        "before.dxf": "352e438fec54c4daf0c8eaa1dbea33e013d9783a04c22df9d2fcbf672d45f404",
+        "before.csv": "0ffd52b4258e8b1355caf132acc2b21ca7dbbdf878e152887895c0cd94f46519",
+        "before.zones.csv": "68d1d1997c8b0d033bd7928ac58b03a15b3506763f4d37d40ba0b95300dc5947",
+        "before.spec.csv": "ab1baf6a2e30ebef8248ae87d8baeac57d6ca8b1fb74410ac03766612660ca0b",
+        "after.json": "dc4cdbf096ecd4dfc9b75d9da5f71d431cecff1d8c55bc679f2437a1b4b2829d",
+        "after.svg": "a4843a8171705f4608ef34840a43021624b1bf152f0be62737ed1c17874b50a1",
+        "after.dxf": "352e438fec54c4daf0c8eaa1dbea33e013d9783a04c22df9d2fcbf672d45f404",
+        "after.csv": "0ffd52b4258e8b1355caf132acc2b21ca7dbbdf878e152887895c0cd94f46519",
+        "after.zones.csv": "68d1d1997c8b0d033bd7928ac58b03a15b3506763f4d37d40ba0b95300dc5947",
+        "after.spec.csv": "ab1baf6a2e30ebef8248ae87d8baeac57d6ca8b1fb74410ac03766612660ca0b"
+      },
+      "canvasSha256": "885744b909e0fe10c64baaaacc2d0cec93e3f2fd7330b9ca3339b04c090c1905",
+      "fullSha256": "4632c16291cca18981cdca54ca5afa82f94f790c9a09c795000c37950b3a62a4",
+      "canvasChangedPixels": 0,
+      "fullChangedPixels": 0
+    },
+    {
+      "pair": 3,
+      "arm": "A0",
+      "case": "3-A0",
+      "build": "76af39149fdc525222384fd7bae262eb04e539e8ddf75a26fd40a17e6921fec6",
+      "receiptSha256": "89082c05db0e40a926e35a4c033c05bbf61f0886b02ab5b68ef1dc0c283d7896",
+      "browserVersion": "158.0.8127.0",
+      "browserLauncherSha256": "78af8b346e62fd075f14f898754c867a217302095cac0efb5560f9307aff3121",
+      "status": "DIAGNOSTIC_SOFTWARE_FAST_PROGRAM_PASS_ONLY",
+      "proofFrameCount": "4",
+      "stableFrames": "2",
+      "proofMs": "659.0",
+      "programDelta": "0",
+      "maximumJobMs": 82.0,
+      "maximumJobId": "level:level_ground:floor-material",
+      "sceneCpuMs": 227.0,
+      "sceneWallMs": 279.0,
+      "sceneJobCount": "24",
+      "sceneBudgetStatus": "pass",
+      "maxFacadeBatchMsOrUpperBound": 27,
+      "facadeBatchObserved": true,
+      "externalLongTaskMaxMs": 4534,
+      "externalLongTaskSupported": true,
+      "sceneJobProfile": [
+        {
+          "id": "level:level_ground:floor-material",
+          "durationMs": 82
+        },
+        {
+          "id": "level:level_ground:facade:elevation:facade-elevation-0chv11u1628v6f",
+          "durationMs": 65
+        },
+        {
+          "id": "level:level_ground:exterior-shell",
+          "durationMs": 33
+        },
+        {
+          "id": "level:level_ground:facade:batch:facade-elevation-0chv11u1628v6f",
+          "durationMs": 27
+        },
+        {
+          "id": "level:level_ground:facade:corner-closures",
+          "durationMs": 5
+        },
+        {
+          "id": "level:level_ground:derive-plan",
+          "durationMs": 3
+        },
+        {
+          "id": "level:level_ground:facade:elevation:facade-elevation-0lec5w7028z8v0",
+          "durationMs": 2
+        },
+        {
+          "id": "level:level_ground:context-ground",
+          "durationMs": 1
+        },
+        {
+          "id": "level:level_ground:facade:batch:facade-elevation-0lec5w7028z8v0",
+          "durationMs": 1
+        },
+        {
+          "id": "level:level_ground:facade:elevation:facade-elevation-1cv4aua0icpb2r",
+          "durationMs": 1
+        },
+        {
+          "id": "level:level_ground:facade:elevation:facade-elevation-1nu3tp81gujz8x",
+          "durationMs": 1
+        },
+        {
+          "id": "level:level_ground:facade:materials",
+          "durationMs": 1
+        }
+      ],
+      "metrics": {
+        "drawCalls": "93",
+        "renderedTriangles": "54376",
+        "renderedLines": "40",
+        "visibleRenderables": "48",
+        "visibleRenderableProfile": "{\"facade\":39,\"fixtures\":0,\"vertical\":0,\"shell\":9,\"openings\":0,\"spaces\":0,\"obstacles\":0,\"visualization\":0,\"other\":0}",
+        "visibleTriangleProfile": "{\"facade\":26688,\"fixtures\":0,\"vertical\":0,\"shell\":684,\"openings\":0,\"spaces\":0,\"obstacles\":0,\"visualization\":0,\"other\":0}",
+        "shaderProgramCount": "19",
+        "candidatePreparedProgramCount": "19",
+        "candidateRenderedProgramCount": "19",
+        "cameraFrameSafe": "true",
+        "cameraFrameReason": "render-settings",
+        "cameraFrameHorizontalMarginNdc": "0.0896",
+        "cameraFrameVerticalMarginNdc": "0.3585",
+        "cameraUserAdjusted": "false",
+        "pixelRatio": "1",
+        "fastBuiltinRequestedCount": "0"
+      },
+      "exports": {
+        "before.json": "dc4cdbf096ecd4dfc9b75d9da5f71d431cecff1d8c55bc679f2437a1b4b2829d",
+        "before.svg": "a4843a8171705f4608ef34840a43021624b1bf152f0be62737ed1c17874b50a1",
+        "before.dxf": "352e438fec54c4daf0c8eaa1dbea33e013d9783a04c22df9d2fcbf672d45f404",
+        "before.csv": "0ffd52b4258e8b1355caf132acc2b21ca7dbbdf878e152887895c0cd94f46519",
+        "before.zones.csv": "68d1d1997c8b0d033bd7928ac58b03a15b3506763f4d37d40ba0b95300dc5947",
+        "before.spec.csv": "ab1baf6a2e30ebef8248ae87d8baeac57d6ca8b1fb74410ac03766612660ca0b",
+        "after.json": "dc4cdbf096ecd4dfc9b75d9da5f71d431cecff1d8c55bc679f2437a1b4b2829d",
+        "after.svg": "a4843a8171705f4608ef34840a43021624b1bf152f0be62737ed1c17874b50a1",
+        "after.dxf": "352e438fec54c4daf0c8eaa1dbea33e013d9783a04c22df9d2fcbf672d45f404",
+        "after.csv": "0ffd52b4258e8b1355caf132acc2b21ca7dbbdf878e152887895c0cd94f46519",
+        "after.zones.csv": "68d1d1997c8b0d033bd7928ac58b03a15b3506763f4d37d40ba0b95300dc5947",
+        "after.spec.csv": "ab1baf6a2e30ebef8248ae87d8baeac57d6ca8b1fb74410ac03766612660ca0b"
+      },
+      "canvasSha256": "885744b909e0fe10c64baaaacc2d0cec93e3f2fd7330b9ca3339b04c090c1905",
+      "fullSha256": "4632c16291cca18981cdca54ca5afa82f94f790c9a09c795000c37950b3a62a4",
+      "canvasChangedPixels": 0,
+      "fullChangedPixels": 0
+    },
+    {
+      "pair": 3,
+      "arm": "B",
+      "case": "3-B",
+      "build": "616bce25f3cca68e2d2bac39a30c98beaa46dab9d6a77a7165e581ef936bdfc8",
+      "receiptSha256": "07c8ec21c946f5f0ab6283ce24c07d8f5d8e66f5b3059c06362abeb280e23a6a",
+      "browserVersion": "158.0.8127.0",
+      "browserLauncherSha256": "78af8b346e62fd075f14f898754c867a217302095cac0efb5560f9307aff3121",
+      "status": "DIAGNOSTIC_SOFTWARE_FAST_PROGRAM_PASS_ONLY",
+      "proofFrameCount": "4",
+      "stableFrames": "2",
+      "proofMs": "883.0",
+      "programDelta": "0",
+      "maximumJobMs": 166.0,
+      "maximumJobId": "level:level_ground:floor-material",
+      "sceneCpuMs": 339.0,
+      "sceneWallMs": 416.0,
+      "sceneJobCount": "24",
+      "sceneBudgetStatus": "fail",
+      "maxFacadeBatchMsOrUpperBound": 39,
+      "facadeBatchObserved": true,
+      "externalLongTaskMaxMs": 801,
+      "externalLongTaskSupported": true,
+      "sceneJobProfile": [
+        {
+          "id": "level:level_ground:floor-material",
+          "durationMs": 166
+        },
+        {
+          "id": "level:level_ground:facade:elevation:facade-elevation-0chv11u1628v6f",
+          "durationMs": 69
+        },
+        {
+          "id": "level:level_ground:facade:batch:facade-elevation-0chv11u1628v6f",
+          "durationMs": 39
+        },
+        {
+          "id": "level:level_ground:exterior-shell",
+          "durationMs": 37
+        },
+        {
+          "id": "level:level_ground:facade:corner-closures",
+          "durationMs": 10
+        },
+        {
+          "id": "level:level_ground:derive-plan",
+          "durationMs": 4
+        },
+        {
+          "id": "level:level_ground:facade:elevation:facade-elevation-1cv4aua0icpb2r",
+          "durationMs": 4
+        },
+        {
+          "id": "level:level_ground:facade:elevation:facade-elevation-0lec5w7028z8v0",
+          "durationMs": 2
+        },
+        {
+          "id": "level:level_ground:facade:elevation:facade-elevation-1nu3tp81gujz8x",
+          "durationMs": 2
+        },
+        {
+          "id": "level:level_ground:facade:materials",
+          "durationMs": 1
+        },
+        {
+          "id": "level:level_ground:floor-shell-geometry",
+          "durationMs": 1
+        },
+        {
+          "id": "level:level_ground:grid",
+          "durationMs": 1
+        }
+      ],
+      "metrics": {
+        "drawCalls": "93",
+        "renderedTriangles": "54376",
+        "renderedLines": "40",
+        "visibleRenderables": "48",
+        "visibleRenderableProfile": "{\"facade\":39,\"fixtures\":0,\"vertical\":0,\"shell\":9,\"openings\":0,\"spaces\":0,\"obstacles\":0,\"visualization\":0,\"other\":0}",
+        "visibleTriangleProfile": "{\"facade\":26688,\"fixtures\":0,\"vertical\":0,\"shell\":684,\"openings\":0,\"spaces\":0,\"obstacles\":0,\"visualization\":0,\"other\":0}",
+        "shaderProgramCount": "19",
+        "candidatePreparedProgramCount": "19",
+        "candidateRenderedProgramCount": "19",
+        "cameraFrameSafe": "true",
+        "cameraFrameReason": "render-settings",
+        "cameraFrameHorizontalMarginNdc": "0.0896",
+        "cameraFrameVerticalMarginNdc": "0.3585",
+        "cameraUserAdjusted": "false",
+        "pixelRatio": "1",
+        "fastBuiltinRequestedCount": "0"
+      },
+      "exports": {
+        "before.json": "dc4cdbf096ecd4dfc9b75d9da5f71d431cecff1d8c55bc679f2437a1b4b2829d",
+        "before.svg": "a4843a8171705f4608ef34840a43021624b1bf152f0be62737ed1c17874b50a1",
+        "before.dxf": "352e438fec54c4daf0c8eaa1dbea33e013d9783a04c22df9d2fcbf672d45f404",
+        "before.csv": "0ffd52b4258e8b1355caf132acc2b21ca7dbbdf878e152887895c0cd94f46519",
+        "before.zones.csv": "68d1d1997c8b0d033bd7928ac58b03a15b3506763f4d37d40ba0b95300dc5947",
+        "before.spec.csv": "ab1baf6a2e30ebef8248ae87d8baeac57d6ca8b1fb74410ac03766612660ca0b",
+        "after.json": "dc4cdbf096ecd4dfc9b75d9da5f71d431cecff1d8c55bc679f2437a1b4b2829d",
+        "after.svg": "a4843a8171705f4608ef34840a43021624b1bf152f0be62737ed1c17874b50a1",
+        "after.dxf": "352e438fec54c4daf0c8eaa1dbea33e013d9783a04c22df9d2fcbf672d45f404",
+        "after.csv": "0ffd52b4258e8b1355caf132acc2b21ca7dbbdf878e152887895c0cd94f46519",
+        "after.zones.csv": "68d1d1997c8b0d033bd7928ac58b03a15b3506763f4d37d40ba0b95300dc5947",
+        "after.spec.csv": "ab1baf6a2e30ebef8248ae87d8baeac57d6ca8b1fb74410ac03766612660ca0b"
+      },
+      "canvasSha256": "885744b909e0fe10c64baaaacc2d0cec93e3f2fd7330b9ca3339b04c090c1905",
+      "fullSha256": "4632c16291cca18981cdca54ca5afa82f94f790c9a09c795000c37950b3a62a4",
+      "canvasChangedPixels": 0,
+      "fullChangedPixels": 0
+    },
+    {
+      "pair": 3,
+      "arm": "A1",
+      "case": "3-A1",
+      "build": "76af39149fdc525222384fd7bae262eb04e539e8ddf75a26fd40a17e6921fec6",
+      "receiptSha256": "cae59cb8bda314966fedb58ff6777a4fb01365c9b7efed4d05faa695f109b958",
+      "browserVersion": "158.0.8127.0",
+      "browserLauncherSha256": "78af8b346e62fd075f14f898754c867a217302095cac0efb5560f9307aff3121",
+      "status": "DIAGNOSTIC_SOFTWARE_FAST_PROGRAM_PASS_ONLY",
+      "proofFrameCount": "4",
+      "stableFrames": "2",
+      "proofMs": "685.0",
+      "programDelta": "0",
+      "maximumJobMs": 156.0,
+      "maximumJobId": "level:level_ground:floor-material",
+      "sceneCpuMs": 281.0,
+      "sceneWallMs": 340.0,
+      "sceneJobCount": "24",
+      "sceneBudgetStatus": "fail",
+      "maxFacadeBatchMsOrUpperBound": 20,
+      "facadeBatchObserved": true,
+      "externalLongTaskMaxMs": 611,
+      "externalLongTaskSupported": true,
+      "sceneJobProfile": [
+        {
+          "id": "level:level_ground:floor-material",
+          "durationMs": 156
+        },
+        {
+          "id": "level:level_ground:facade:elevation:facade-elevation-0chv11u1628v6f",
+          "durationMs": 57
+        },
+        {
+          "id": "level:level_ground:exterior-shell",
+          "durationMs": 30
+        },
+        {
+          "id": "level:level_ground:facade:batch:facade-elevation-0chv11u1628v6f",
+          "durationMs": 20
+        },
+        {
+          "id": "level:level_ground:facade:corner-closures",
+          "durationMs": 4
+        },
+        {
+          "id": "level:level_ground:derive-plan",
+          "durationMs": 3
+        },
+        {
+          "id": "level:level_ground:facade:elevation:facade-elevation-0lec5w7028z8v0",
+          "durationMs": 2
+        },
+        {
+          "id": "level:level_ground:facade:elevation:facade-elevation-1cv4aua0icpb2r",
+          "durationMs": 2
+        },
+        {
+          "id": "level:level_ground:facade:elevation:facade-elevation-1nu3tp81gujz8x",
+          "durationMs": 2
+        },
+        {
+          "id": "level:level_ground:context-ground",
+          "durationMs": 1
+        },
+        {
+          "id": "level:level_ground:facade:materials",
+          "durationMs": 1
+        },
+        {
+          "id": "level:level_ground:floor-shell-geometry",
+          "durationMs": 1
+        }
+      ],
+      "metrics": {
+        "drawCalls": "93",
+        "renderedTriangles": "54376",
+        "renderedLines": "40",
+        "visibleRenderables": "48",
+        "visibleRenderableProfile": "{\"facade\":39,\"fixtures\":0,\"vertical\":0,\"shell\":9,\"openings\":0,\"spaces\":0,\"obstacles\":0,\"visualization\":0,\"other\":0}",
+        "visibleTriangleProfile": "{\"facade\":26688,\"fixtures\":0,\"vertical\":0,\"shell\":684,\"openings\":0,\"spaces\":0,\"obstacles\":0,\"visualization\":0,\"other\":0}",
+        "shaderProgramCount": "19",
+        "candidatePreparedProgramCount": "19",
+        "candidateRenderedProgramCount": "19",
+        "cameraFrameSafe": "true",
+        "cameraFrameReason": "render-settings",
+        "cameraFrameHorizontalMarginNdc": "0.0896",
+        "cameraFrameVerticalMarginNdc": "0.3585",
+        "cameraUserAdjusted": "false",
+        "pixelRatio": "1",
+        "fastBuiltinRequestedCount": "0"
+      },
+      "exports": {
+        "before.json": "dc4cdbf096ecd4dfc9b75d9da5f71d431cecff1d8c55bc679f2437a1b4b2829d",
+        "before.svg": "a4843a8171705f4608ef34840a43021624b1bf152f0be62737ed1c17874b50a1",
+        "before.dxf": "352e438fec54c4daf0c8eaa1dbea33e013d9783a04c22df9d2fcbf672d45f404",
+        "before.csv": "0ffd52b4258e8b1355caf132acc2b21ca7dbbdf878e152887895c0cd94f46519",
+        "before.zones.csv": "68d1d1997c8b0d033bd7928ac58b03a15b3506763f4d37d40ba0b95300dc5947",
+        "before.spec.csv": "ab1baf6a2e30ebef8248ae87d8baeac57d6ca8b1fb74410ac03766612660ca0b",
+        "after.json": "dc4cdbf096ecd4dfc9b75d9da5f71d431cecff1d8c55bc679f2437a1b4b2829d",
+        "after.svg": "a4843a8171705f4608ef34840a43021624b1bf152f0be62737ed1c17874b50a1",
+        "after.dxf": "352e438fec54c4daf0c8eaa1dbea33e013d9783a04c22df9d2fcbf672d45f404",
+        "after.csv": "0ffd52b4258e8b1355caf132acc2b21ca7dbbdf878e152887895c0cd94f46519",
+        "after.zones.csv": "68d1d1997c8b0d033bd7928ac58b03a15b3506763f4d37d40ba0b95300dc5947",
+        "after.spec.csv": "ab1baf6a2e30ebef8248ae87d8baeac57d6ca8b1fb74410ac03766612660ca0b"
+      },
+      "canvasSha256": "885744b909e0fe10c64baaaacc2d0cec93e3f2fd7330b9ca3339b04c090c1905",
+      "fullSha256": "4632c16291cca18981cdca54ca5afa82f94f790c9a09c795000c37950b3a62a4",
+      "canvasChangedPixels": 0,
+      "fullChangedPixels": 0
+    }
+  ],
+  "checks": {
+    "1-A0-software-real-proof": true,
+    "1-A0-build-browser": true,
+    "1-A0-timing-recorded": true,
+    "1-B-software-real-proof": true,
+    "1-B-build-browser": true,
+    "1-B-timing-recorded": true,
+    "1-A1-software-real-proof": true,
+    "1-A1-build-browser": true,
+    "1-A1-timing-recorded": true,
+    "2-A0-software-real-proof": true,
+    "2-A0-build-browser": true,
+    "2-A0-timing-recorded": true,
+    "2-B-software-real-proof": true,
+    "2-B-build-browser": true,
+    "2-B-timing-recorded": true,
+    "2-A1-software-real-proof": true,
+    "2-A1-build-browser": true,
+    "2-A1-timing-recorded": true,
+    "3-A0-software-real-proof": true,
+    "3-A0-build-browser": true,
+    "3-A0-timing-recorded": true,
+    "3-B-software-real-proof": true,
+    "3-B-build-browser": true,
+    "3-B-timing-recorded": true,
+    "3-A1-software-real-proof": true,
+    "3-A1-build-browser": true,
+    "3-A1-timing-recorded": true,
+    "same-browser-version": true,
+    "all-candidate-job-gates-original": false,
+    "median-facade-batch-reduction-20%-conservative": false,
+    "median-overall-max-job-reduction-20%": false,
+    "median-scene-cpu-plus10pct-max": false,
+    "median-scene-wall-plus10pct-max": false,
+    "external-long-task-supported-no-overflow": true,
+    "external-long-task-not-worse": false,
+    "1-A0-renderer-count-camera-metrics-exact": true,
+    "1-A0-ordinary-six-exports-cross-arm-raw-exact": true,
+    "1-A0-canvas-pixel-exact": true,
+    "1-A0-full-screen-pixel-exact": true,
+    "1-B-renderer-count-camera-metrics-exact": false,
+    "1-B-ordinary-six-exports-cross-arm-raw-exact": true,
+    "1-B-canvas-pixel-exact": true,
+    "1-B-full-screen-pixel-exact": true,
+    "1-A1-renderer-count-camera-metrics-exact": true,
+    "1-A1-ordinary-six-exports-cross-arm-raw-exact": true,
+    "1-A1-canvas-pixel-exact": true,
+    "1-A1-full-screen-pixel-exact": true,
+    "2-A0-renderer-count-camera-metrics-exact": true,
+    "2-A0-ordinary-six-exports-cross-arm-raw-exact": true,
+    "2-A0-canvas-pixel-exact": true,
+    "2-A0-full-screen-pixel-exact": true,
+    "2-B-renderer-count-camera-metrics-exact": true,
+    "2-B-ordinary-six-exports-cross-arm-raw-exact": true,
+    "2-B-canvas-pixel-exact": true,
+    "2-B-full-screen-pixel-exact": false,
+    "2-A1-renderer-count-camera-metrics-exact": true,
+    "2-A1-ordinary-six-exports-cross-arm-raw-exact": true,
+    "2-A1-canvas-pixel-exact": true,
+    "2-A1-full-screen-pixel-exact": true,
+    "3-A0-renderer-count-camera-metrics-exact": true,
+    "3-A0-ordinary-six-exports-cross-arm-raw-exact": true,
+    "3-A0-canvas-pixel-exact": true,
+    "3-A0-full-screen-pixel-exact": true,
+    "3-B-renderer-count-camera-metrics-exact": true,
+    "3-B-ordinary-six-exports-cross-arm-raw-exact": true,
+    "3-B-canvas-pixel-exact": true,
+    "3-B-full-screen-pixel-exact": true,
+    "3-A1-renderer-count-camera-metrics-exact": true,
+    "3-A1-ordinary-six-exports-cross-arm-raw-exact": true,
+    "3-A1-canvas-pixel-exact": true,
+    "3-A1-full-screen-pixel-exact": true
+  },
+  "outcome": "HOLD",
+  "paired": [
+    {
+      "pair": 1,
+      "baselineMaxJobMs": 95.5,
+      "candidateMaxJobMs": 157.0,
+      "baselineFacadeMaxMs": 26,
+      "baselineFacadeObserved": true,
+      "candidateFacadeMaxMsOrUpperBound": 28,
+      "candidateFacadeObserved": true,
+      "baselineCpuMs": 234.5,
+      "candidateCpuMs": 310.0,
+      "baselineWallMs": 304.5,
+      "candidateWallMs": 364.0,
+      "baselineExternalMaxMs": 883,
+      "candidateExternalMaxMs": 603
+    },
+    {
+      "pair": 2,
+      "baselineMaxJobMs": 160.5,
+      "candidateMaxJobMs": 126.0,
+      "baselineFacadeMaxMs": 34,
+      "baselineFacadeObserved": true,
+      "candidateFacadeMaxMsOrUpperBound": 29,
+      "candidateFacadeObserved": true,
+      "baselineCpuMs": 355.5,
+      "candidateCpuMs": 282.0,
+      "baselineWallMs": 411.0,
+      "candidateWallMs": 359.0,
+      "baselineExternalMaxMs": 724,
+      "candidateExternalMaxMs": 10149
+    },
+    {
+      "pair": 3,
+      "baselineMaxJobMs": 119.0,
+      "candidateMaxJobMs": 166.0,
+      "baselineFacadeMaxMs": 23.5,
+      "baselineFacadeObserved": true,
+      "candidateFacadeMaxMsOrUpperBound": 39,
+      "candidateFacadeObserved": true,
+      "baselineCpuMs": 254.0,
+      "candidateCpuMs": 339.0,
+      "baselineWallMs": 309.5,
+      "candidateWallMs": 416.0,
+      "baselineExternalMaxMs": 4534,
+      "candidateExternalMaxMs": 801
+    }
+  ],
+  "facadeLocalGainOnly": false
+}

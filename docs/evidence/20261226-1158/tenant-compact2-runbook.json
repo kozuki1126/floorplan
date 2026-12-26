@@ -1,0 +1,24 @@
+{
+  "protocol": "tenant-audit-caption-spacing-v1",
+  "runnerBlob": "a104dc78e1f4e3ca69011ebb8530481fc7c1ddda",
+  "runnerSha256": "0fb75fbf17d351c378ddf9333f401d952d17559f9f581ea1be036f13314eb0ab",
+  "staticOnly": true,
+  "baseline": {
+    "stage": "next-ui-final-package-current",
+    "build": "f54ec7f1903280ab9e052ed49dfb919ae78e550922161921c572170fad04147d",
+    "sourceInventory949": "aac734a6cbf03e3c8693b26c4c44780819d33e2cbf987c3ae278b0b77aae6fe6"
+  },
+  "candidate": {
+    "patch": "08ee697a78819c59900dc998fb28fa90142e2a98",
+    "sourceInventory949": "c33b9817c54ee91dd7e6b1361cd5f16075441b845b155b90de7d758e24644fb1",
+    "build": "root supplies new exact SHA after isolated build"
+  },
+  "sourceManifest": "5a381a85532936eb92192cea1e29cea12038aac2",
+  "inputPlan": "df50da5778b3954ef6e547ed5f3ef64ea40df001",
+  "baselineNote": "Existing final-B-1141 receipts are actual f54 exact and same widths/inputs, but predated new live range/header/explicit-label/full detail/raw ID cross comparison. Retain as supporting historical evidence, do not reuse as authoritative new-protocol A0. Fresh A0 in adopted final dist required; candidate B cross-checks exact new-protocol A0 receipt hash, build, source and browser. No pre-ID compact A0 accepted.",
+  "commands": [
+    "python RUNNER W/next-ui-final-package-current/dist --source-root W/next-ui-final-package-current --repo-root W/floorplan-recovered-repo --input-plan W/restore-next-ui/runner/tenant-audit-compact-input-plan.json --expected-build f54ec7f1903280ab9e052ed49dfb919ae78e550922161921c572170fad04147d --lane A0 --out NEW/A0 --widths 1440 1281 390 320",
+    "python RUNNER CANDIDATE/dist --source-root CANDIDATE --repo-root W/floorplan-recovered-repo --input-plan W/restore-next-ui/runner/tenant-audit-compact-input-plan.json --expected-build CANDIDATE_SHA --lane B --baseline NEW/A0 --baseline-receipt-sha EXACT_SHA256 --out NEW/B --widths 1440 1281 390 320"
+  ],
+  "proof": "Native trusted actual pointer/touch/keyboard, no WebGL, viewport-only PNG size and before/after scroll/focus/camera state check, natural-before/after-open separate, row anchors after. Exact row ID visibility and full raw ID detail in both; exact old option text/range, safety notice, 44px, dimensions, six raw normal exports. First8 header >=18 desktop, no growth mobile; list>=100 desktop,>=80 mobile. No screenshot masks. No runtime run yet."
+}

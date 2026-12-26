@@ -1,0 +1,747 @@
+diff --git a/src/lib/tenantConstraintAuditV1.ts b/src/lib/tenantConstraintAuditV1.ts
+--- a/src/lib/tenantConstraintAuditV1.ts
++++ b/src/lib/tenantConstraintAuditV1.ts
+@@ -243,3 +243,102 @@
+   excludedDemolishIds:scene.fixtures.filter(f=>f.levelId===context.levelId&&f.phase==='demolish').map(f=>f.id),
+   excludedOtherLevelIds:scene.fixtures.filter(f=>f.levelId!==context.levelId).map(f=>f.id),approval:'not-assessed'};
+ }
++
++/** Audit only the complete authored wall work envelope, not actual wall solids,
++ * openings, demolition quantities, physical clashes, permission or compliance.
++ * Wall phase is an authored work category; lock is an editor flag, never owner.
++ * Reuse the original fixture audit's topology predicates without changing it. */
++export interface TenantWallWorkAuditSceneV1 {
++ context:TenantContextV1|undefined;activeLevelId:string;levels:readonly Level[];walls:readonly Wall[];
++}
++type WallPhase=Wall['phase']|'unknown';
++type WallReferenceContact={referenceId:string;source:SourceState;relation:PairRelation;distanceMm:number;overlapMm2:number|null};
++type WallFixedContact=WallReferenceContact&{owner:'landlord';vertical:'overlap'|'touching'|'separated'|'unknown'|'not-applicable';overlapFlMm:number|null;bottomFlMm:number|null;topFlMm:number|null};
++export interface TenantWallWorkAuditRowV1 {
++ wallId:string;name:string;phase:WallPhase;locked:boolean|null;owner:'unrecorded';
++ workScope:'existing-reference'|'proposed-work'|'unknown';
++ state:'envelope-intersection-reference'|'review-required'|'no-envelope-intersection-reference';
++ footprintM:Point[]|null;sourceGeometry:{start:Point;end:Point;thicknessMm:number;lengthMm:number;bottomFlMm:number;topFlMm:number}|null;
++ lease:null|{relation:PlanRelation;contact:boolean;outsideAreaMm2:number|null;source:SourceState;edges:{edgeId:string;role:TenantContextV1['edges'][number]['role'];owner:TenantContextV1['edges'][number]['owner'];source:SourceState;contact:boolean;distanceMm:number}[]};
++ common:WallReferenceContact[];fixed:WallFixedContact[];
++ intersections:{kind:'lease-outside'|'common-envelope-overlap'|'fixed-envelope-overlap';referenceId:string}[];
++ reviewReasons:string[];
++ coordination:'not-assessed';approval:'not-assessed';
++}
++export type TenantWallWorkAuditV1 =
++ | {state:'not-applicable';reason:'standalone'|'different-level';rows:[]}
++ | {state:'hold';reason:'invalid-context'|'invalid-level'|'complexity-limit';rows:[]}
++ | {state:'reference-only';contextId:string;levelId:string;scope:'authored-wall-work-envelopes-only';rows:TenantWallWorkAuditRowV1[];otherLevelWallIds:string[];heightLimitsAssessed:false;openingsSubtracted:false;approval:'not-assessed'};
++const wallPhase=(w:Wall):WallPhase=>w.phase==='existing'||w.phase==='new'||w.phase==='demolish'?w.phase:'unknown';
++function wallSourceEnvelope(w:Wall){
++ if(!w.start||!w.end||!finitePt(w.start)||!finitePt(w.end)||![w.start.x,w.start.y,w.end.x,w.end.y].every(n=>Math.abs(n)<=1000)
++ ||!Number.isFinite(w.thickness)||w.thickness<.03||w.thickness>2||!Number.isFinite(w.height)||w.height<.001||w.height>100||!Number.isFinite(w.baseOffset)||Math.abs(w.baseOffset)>100)return null;
++ const u=sub(w.end,w.start),length=len(u);if(length<.001)return null;
++ const n={x:-u.y/length*w.thickness/2,y:u.x/length*w.thickness/2};
++ const footprintM=[{x:w.start.x+n.x,y:w.start.y+n.y},{x:w.end.x+n.x,y:w.end.y+n.y},{x:w.end.x-n.x,y:w.end.y-n.y},{x:w.start.x-n.x,y:w.start.y-n.y}];
++ if(!footprintM.every(finitePt))return null;
++ return {footprintM,sourceGeometry:{start:{...w.start},end:{...w.end},thicknessMm:w.thickness*1000,lengthMm:length*1000,bottomFlMm:w.baseOffset*1000,topFlMm:(w.baseOffset+w.height)*1000}};
++}
++export function inspectTenantWallWorkAgainstReferences(scene:TenantWallWorkAuditSceneV1):TenantWallWorkAuditV1{
++ if(scene.context===undefined)return {state:'not-applicable',reason:'standalone',rows:[]};
++ const context=sanitizeTenantContextV1(scene.context,new Set(scene.levels.map(l=>l.id)));
++ if(!context)return {state:'hold',reason:'invalid-context',rows:[]};
++ const active=scene.levels.filter(l=>l.id===scene.activeLevelId),levels=scene.levels.filter(l=>l.id===context.levelId);
++ if(active.length!==1||levels.length!==1||![active[0],levels[0]].every(l=>Number.isFinite(l.height)&&l.height>0&&Number.isFinite(l.elevation)))return {state:'hold',reason:'invalid-level',rows:[]};
++ if(scene.activeLevelId!==context.levelId)return {state:'not-applicable',reason:'different-level',rows:[]};
++ const level=levels[0],walls=scene.walls.filter(w=>w.levelId===context.levelId),edgeTotal=context.vertices.length+[...context.commonAreas,...context.fixedReferences].reduce((n,a)=>n+a.polygon.length,0);
++ if(scene.walls.length>4096||walls.length>512||walls.length*edgeTotal*4>250000)return {state:'hold',reason:'complexity-limit',rows:[]};
++ const ring=context.vertices.map(({x,y})=>({x,y})),counts=new Map<string,number>();for(const w of scene.walls)counts.set(w.id,(counts.get(w.id)??0)+1);
++ const rows=walls.map((w):TenantWallWorkAuditRowV1=>{
++  const phase=wallPhase(w),workScope:TenantWallWorkAuditRowV1['workScope']=phase==='existing'?'existing-reference':phase==='unknown'?'unknown':'proposed-work',locked=typeof w.locked==='boolean'?w.locked:null;
++  const base={wallId:w.id,name:w.name,phase,locked,owner:'unrecorded' as const,workScope,coordination:'not-assessed' as const,approval:'not-assessed' as const};
++  const evidenceReasons:string[]=[];
++  if(phase==='unknown')evidenceReasons.push('wall-phase-unknown');
++  if(locked===null)evidenceReasons.push('wall-lock-unknown');
++  if(context.evidence.state==='unknown')evidenceReasons.push('lease-evidence-unknown');
++  const geom=wallSourceEnvelope(w);
++  if(!w.id||counts.get(w.id)!==1||!geom||phase==='unknown')return {...base,state:'review-required',footprintM:null,sourceGeometry:null,lease:null,common:[],fixed:[],intersections:[],reviewReasons:[...evidenceReasons,...(!w.id||counts.get(w.id)!==1?['invalid-or-duplicate-wall-id']:[]),...(!geom?['invalid-authored-wall-envelope']:[])]};
++  const {footprintM,sourceGeometry}=geom,fl=sourceGeometry,t=pairTopology(footprintM,ring);
++  const relation:PlanRelation=!t.aOutside?(t.contact?'touching':'inside'):t.positive?'crossing':'outside';
++  const overlap=overlapMeasure(footprintM,ring,t.positive);
++  const outsideAreaMm2=relation==='inside'||relation==='touching'?0:overlap===null?null:Math.max(0,Math.abs(signedArea(footprintM))*1e6-overlap);
++  const intersections:TenantWallWorkAuditRowV1['intersections']=[],reviewReasons=[...evidenceReasons];
++  if(relation==='crossing'||relation==='outside')intersections.push({kind:'lease-outside',referenceId:context.id});
++  if(outsideAreaMm2===null)reviewReasons.push('lease-area-unresolved');
++  if(fl.bottomFlMm<0||fl.topFlMm>level.height*1000+EPS_MM)reviewReasons.push('wall-fl-outside-storey-reference');
++  const boundary=context.edges.map((e,i)=>{
++   const a=ring[i],b=ring[(i+1)%ring.length],d=Math.min(...edges(footprintM).map(([u,v])=>segmentDistance(a,b,u,v))),contact=d<=EPS;
++   if(e.owner==='unknown')reviewReasons.push('boundary-owner-unknown:'+e.id);
++   if(e.role==='unknown')reviewReasons.push('boundary-role-unknown:'+e.id);
++   if(e.evidence.state==='unknown')reviewReasons.push('boundary-evidence-unknown:'+e.id);
++   if(contact)reviewReasons.push('boundary-envelope-contact:'+e.id);
++   return {edgeId:e.id,role:e.role,owner:e.owner,source:e.evidence.state,contact,distanceMm:contact?0:d*1000};
++  });
++  const common=context.commonAreas.map(a=>{
++   const r=refPair(footprintM,a.polygon);
++   if(r.relation==='overlap')intersections.push({kind:'common-envelope-overlap',referenceId:a.id});
++   if(r.relation==='touching')reviewReasons.push('common-envelope-contact:'+a.id);
++   if(a.evidence.state==='unknown')reviewReasons.push('common-evidence-unknown:'+a.id);
++   if(r.overlapMm2===null)reviewReasons.push('common-area-unresolved:'+a.id);
++   return {referenceId:a.id,source:a.evidence.state,...r};
++  });
++  const fixed=context.fixedReferences.map((a):WallFixedContact=>{
++   const r=refPair(footprintM,a.polygon),bottomFlMm=a.bottomFlM===null?null:a.bottomFlM*1000,topFlMm=a.topFlM===null?null:a.topFlM*1000;
++   let vertical:WallFixedContact['vertical']='not-applicable',overlapFlMm:number|null=null;
++   if(r.relation!=='separated'){
++    if(bottomFlMm===null||topFlMm===null){vertical='unknown';reviewReasons.push('fixed-fl-unknown:'+a.id);}
++    else{
++     const over=Math.min(fl.topFlMm,topFlMm)-Math.max(fl.bottomFlMm,bottomFlMm);
++     vertical=over>EPS_MM?'overlap':over>=-EPS_MM?'touching':'separated';overlapFlMm=vertical==='overlap'?over:0;
++     if(r.relation==='overlap'&&vertical==='overlap')intersections.push({kind:'fixed-envelope-overlap',referenceId:a.id});
++     else if((r.relation==='touching'&&vertical!=='separated')||vertical==='touching')reviewReasons.push('fixed-envelope-contact:'+a.id);
++    }
++   }
++   if(a.evidence.state==='unknown')reviewReasons.push('fixed-evidence-unknown:'+a.id);
++   if(r.overlapMm2===null)reviewReasons.push('fixed-area-unresolved:'+a.id);
++   return {referenceId:a.id,owner:a.owner,source:a.evidence.state,...r,vertical,overlapFlMm,bottomFlMm,topFlMm};
++  });
++  return {...base,state:intersections.length?'envelope-intersection-reference':reviewReasons.length?'review-required':'no-envelope-intersection-reference',footprintM,sourceGeometry,lease:{relation,contact:t.contact,outsideAreaMm2,source:context.evidence.state,edges:boundary},common,fixed,intersections,reviewReasons};
++ });
++ return {state:'reference-only',contextId:context.id,levelId:context.levelId,scope:'authored-wall-work-envelopes-only',rows,otherLevelWallIds:scene.walls.filter(w=>w.levelId!==context.levelId).map(w=>w.id),heightLimitsAssessed:false,openingsSubtracted:false,approval:'not-assessed'};
++}
+diff --git a/src/lib/tenantWallWorkAuditV1.test.ts b/src/lib/tenantWallWorkAuditV1.test.ts
+new file mode 100644
+--- /dev/null
++++ b/src/lib/tenantWallWorkAuditV1.test.ts
+@@ -0,0 +1,81 @@
++import {describe,it,expect} from 'vitest';
++import type {Level,Point,TenantContextV1,TenantEvidenceV1,Wall} from '../types';
++import {inspectTenantWallWorkAgainstReferences,type TenantWallWorkAuditSceneV1} from './tenantConstraintAuditV1';
++const level:Level={id:'l2',name:'2F',height:3.2,elevation:4.2505,locked:false},other:Level={id:'l1',name:'1F',height:3,elevation:0,locked:false};
++const source:TenantEvidenceV1={state:'reference',label:'合成資料・未承認'};
++const unknown:TenantEvidenceV1={state:'unknown'};
++const rect=(x:number,y:number,w:number,d:number):Point[]=>[{x,y},{x:x+w,y},{x:x+w,y:y+d},{x,y:y+d}];
++function context(points=rect(0,0,8,12)):TenantContextV1 {
++ const vertices=points.map((p,i)=>({...p,id:'v'+i}));
++ return {schemaVersion:1,coordinateUnit:'m',mode:'commercial-tenant',id:'tenant',levelId:level.id,facilityName:'施設',unitName:'区画',evidence:source,vertices,
++ edges:vertices.map((p,i)=>({id:'e'+i,startVertexId:p.id,endVertexId:vertices[(i+1)%vertices.length].id,role:i===2?'mall-front':'party-wall',owner:i===1?'landlord':i===2?'shared':'tenant',evidence:source})),
++ primaryFrontEdgeId:'e2',commonAreas:[],fixedReferences:[],heightLimits:[],utilityHandoffs:[]};
++}
++const wall=(p:Partial<Wall>={}):Wall=>({id:'w',name:'登録壁',levelId:level.id,start:{x:1,y:1},end:{x:3,y:1},thickness:.12,height:2.6,baseOffset:0,phase:'new',locked:false,...p});
++const scene=(patch:Partial<TenantWallWorkAuditSceneV1>={}):TenantWallWorkAuditSceneV1=>({context:context(),activeLevelId:level.id,levels:[level,other],walls:[wall()],...patch});
++const result=(s:TenantWallWorkAuditSceneV1)=>{const r=inspectTenantWallWorkAgainstReferences(s);if(r.state!=='reference-only')throw Error(r.reason);return r;};
++const row=(s:TenantWallWorkAuditSceneV1)=>result(s).rows[0];
++function fixed(id:string,polygon:Point[],bottomFlM:number|null,topFlM:number|null,evidence:TenantEvidenceV1=source):TenantContextV1['fixedReferences'][number]{
++ return {id,name:id,kind:'column',owner:'landlord',polygon,bottomFlM,topFlM,evidence};
++}
++const complete=()=>({...context(),commonAreas:[{id:'common',name:'共用側',polygon:rect(0,12,8,4),evidence:source}],fixedReferences:[fixed('pillar',rect(4,2,1,1),0,3.2),fixed('beam',rect(1,6,1,1),2.8,3.2),fixed('shaft',rect(6,8,1,1),null,null,unknown)]});
++describe('Tenant wall work envelopes: source-only, no construction authority',()=>{
++ it('exact source phase, lock is not ownership, relative FL and full uncut envelope, no source mutation',()=>{
++  const s=scene({walls:[wall({phase:'existing',locked:true,baseOffset:.1001}),wall({id:'w2',phase:'demolish'}),wall({id:'w3'}),wall({id:'foreign',levelId:other.id})]});
++  const before=JSON.stringify(s),r=result(s);
++  expect(r).toMatchObject({contextId:'tenant',levelId:'l2',scope:'authored-wall-work-envelopes-only',heightLimitsAssessed:false,openingsSubtracted:false,approval:'not-assessed',otherLevelWallIds:['foreign']});
++  expect(r.rows.map(v=>[v.wallId,v.phase,v.workScope,v.locked,v.owner,v.approval])).toEqual([['w','existing','existing-reference',true,'unrecorded','not-assessed'],['w2','demolish','proposed-work',false,'unrecorded','not-assessed'],['w3','new','proposed-work',false,'unrecorded','not-assessed']]);
++  const w=r.rows[0];expect(w.sourceGeometry).toMatchObject({start:{x:1,y:1},end:{x:3,y:1},thicknessMm:120,lengthMm:2000});expect(w.sourceGeometry!.bottomFlMm).toBeCloseTo(100.1,7);expect(w.sourceGeometry!.topFlMm).toBeCloseTo(2700.1,7);
++  expect(w.footprintM).toEqual([{x:1,y:1.06},{x:3,y:1.06},{x:3,y:.94},{x:1,y:.94}]);expect(w.state).toBe('no-envelope-intersection-reference');expect(JSON.stringify(s)).toBe(before);
++ });
++ it('120mm wall exact lease contact, 0.1mm outward and inward or entirely outside',()=>{
++  const r=(x:number)=>row(scene({walls:[wall({start:{x,y:2},end:{x,y:4}})]}));
++  expect(r(7.94).lease).toMatchObject({relation:'touching',contact:true,outsideAreaMm2:0});
++  expect(r(7.94).lease!.edges[1]).toMatchObject({edgeId:'e1',owner:'landlord',contact:true,distanceMm:0});
++  expect(r(7.9401).lease).toMatchObject({relation:'crossing',contact:true});expect(r(7.9401).lease!.outsideAreaMm2).toBeCloseTo(200,4);expect(r(7.9401).intersections).toContainEqual({kind:'lease-outside',referenceId:'tenant'});
++  expect(r(7.9399).lease).toMatchObject({relation:'inside',contact:false,outsideAreaMm2:0});expect(r(7.9399).lease!.edges[1].distanceMm).toBeCloseTo(.1,6);
++  expect(r(8.5).lease!.relation).toBe('outside');
++ });
++ it('common contact and outward 0.1mm work area are distinct',()=>{
++  const r=(y:number)=>row(scene({context:complete(),walls:[wall({start:{x:1,y},end:{x:3,y}})]}));
++  const t=r(11.94);expect(t.common[0]).toMatchObject({referenceId:'common',relation:'touching',overlapMm2:0});expect(t.intersections).toEqual([]);expect(t.reviewReasons).toContain('common-envelope-contact:common');
++  const o=r(11.9401);expect(o.common[0].relation).toBe('overlap');expect(o.common[0].overlapMm2).toBeCloseTo(200,4);expect(o.intersections).toContainEqual({kind:'common-envelope-overlap',referenceId:'common'});
++ });
++ it('demolition work envelope intersects known column, but does not infer landlord wall ownership or approval',()=>{
++  const r=row(scene({context:complete(),walls:[wall({phase:'demolish',locked:true,start:{x:3.5,y:2.5},end:{x:5.5,y:2.5}})]}));
++  expect(r.fixed[0]).toMatchObject({referenceId:'pillar',owner:'landlord',relation:'overlap',vertical:'overlap',bottomFlMm:0,topFlMm:3200,overlapFlMm:2600});expect(r.fixed[0].overlapMm2).toBeCloseTo(120000,4);
++  expect(r.intersections).toContainEqual({kind:'fixed-envelope-overlap',referenceId:'pillar'});expect(r).toMatchObject({phase:'demolish',owner:'unrecorded',locked:true,state:'envelope-intersection-reference',approval:'not-assessed',coordination:'not-assessed'});
++ });
++ it('FL separation/touch/0.1mm overlap against beam; FL unknown remains unknown not a collision claim',()=>{
++  const r=(h:number)=>row(scene({context:complete(),walls:[wall({start:{x:1.1,y:6.5},end:{x:1.9,y:6.5},height:h})]}));
++  expect(r(2.7999).fixed[1]).toMatchObject({relation:'overlap',vertical:'separated',overlapFlMm:0});expect(r(2.8).fixed[1]).toMatchObject({relation:'overlap',vertical:'touching',overlapFlMm:0});expect(r(2.8).reviewReasons).toContain('fixed-envelope-contact:beam');
++  expect(r(2.8001).fixed[1].vertical).toBe('overlap');expect(r(2.8001).fixed[1].overlapFlMm).toBeCloseTo(.1,6);expect(r(2.8001).intersections).toContainEqual({kind:'fixed-envelope-overlap',referenceId:'beam'});
++  const u=row(scene({context:complete(),walls:[wall({start:{x:6.1,y:8.5},end:{x:6.9,y:8.5}})]}));
++  expect(u.fixed[2]).toMatchObject({relation:'overlap',vertical:'unknown',overlapFlMm:null,bottomFlMm:null,topFlMm:null});expect(u.intersections).toEqual([]);expect(u.reviewReasons).toContain('fixed-fl-unknown:shaft');
++ });
++ it('arbitrary diagonal uses authored centerline normal; reverse endpoints hold equivalent geometry and measurements',()=>{
++  const rad=37.125*Math.PI/180,a={x:2,y:2},b={x:2+2*Math.cos(rad),y:2+2*Math.sin(rad)};
++  const p=row(scene({walls:[wall({start:a,end:b,thickness:.3})]})),q=row(scene({walls:[wall({start:b,end:a,thickness:.3})]}));
++  expect(p.sourceGeometry!.lengthMm).toBeCloseTo(2000,8);expect(p.sourceGeometry!.thicknessMm).toBe(300);expect(p.footprintM).toHaveLength(4);
++  for(let i=0;i<4;i++){const x=p.footprintM![i],y=q.footprintM![(i+2)%4];expect(x.x).toBeCloseTo(y.x,10);expect(x.y).toBeCloseTo(y.y,10);}
++  expect(p.lease!.relation).toBe(q.lease!.relation);for(let i=0;i<4;i++)expect(p.lease!.edges[i].distanceMm).toBeCloseTo(q.lease!.edges[i].distanceMm,7);
++ });
++ it('concave L/notch lease edge crossing despite inside endpoints and signed base offset kept',()=>{
++  const c=context([{x:0,y:0},{x:8,y:0},{x:8,y:8},{x:5,y:8},{x:5,y:3},{x:3,y:3},{x:3,y:8},{x:0,y:8}]);
++  const r=row(scene({context:c,walls:[wall({start:{x:2,y:4},end:{x:6,y:4},thickness:.1,baseOffset:-.0001})]}));
++  expect(r.lease!.relation).toBe('crossing');expect(r.lease!.outsideAreaMm2).toBeCloseTo(200000,4);expect(r.sourceGeometry!.bottomFlMm).toBeCloseTo(-.1,7);expect(r.reviewReasons).toContain('wall-fl-outside-storey-reference');
++ });
++ it('unknown evidence, unknown phase, malformed geometry and duplicates never yield positive certainty; no row omitted',()=>{
++  const c=context();c.edges[1]={...c.edges[1],owner:'unknown',role:'unknown',evidence:unknown};
++  const u=row(scene({context:c}));expect(u.state).toBe('review-required');expect(u.reviewReasons).toContain('boundary-owner-unknown:e1');expect(u.reviewReasons).toContain('boundary-evidence-unknown:e1');
++  for(const patch of [{thickness:0},{end:{x:1,y:1}},{height:NaN},{baseOffset:Infinity},{phase:'unexpected' as Wall['phase']}]){const r=row(scene({walls:[wall(patch)]}));expect(r).toMatchObject({state:'review-required',footprintM:null,sourceGeometry:null,lease:null,intersections:[]});expect(r.reviewReasons.length).toBeGreaterThan(0);}
++  const dup=result(scene({walls:[wall(),wall({levelId:other.id})]}));expect(dup.rows[0].reviewReasons).toContain('invalid-or-duplicate-wall-id');expect(dup.otherLevelWallIds).toEqual(['w']);
++ });
++ it('standalone, other floor, malformed context, duplicate level, and complexity limit fail closed',()=>{
++  expect(inspectTenantWallWorkAgainstReferences(scene({context:undefined}))).toEqual({state:'not-applicable',reason:'standalone',rows:[]});
++  expect(inspectTenantWallWorkAgainstReferences(scene({activeLevelId:other.id}))).toEqual({state:'not-applicable',reason:'different-level',rows:[]});
++  expect(inspectTenantWallWorkAgainstReferences(scene({context:{...context(),vertices:[]}}))).toMatchObject({state:'hold',reason:'invalid-context'});
++  expect(inspectTenantWallWorkAgainstReferences(scene({levels:[level,{...level}]}))).toMatchObject({state:'hold',reason:'invalid-level'});
++  expect(inspectTenantWallWorkAgainstReferences(scene({walls:Array.from({length:513},(_,i)=>wall({id:'w'+i}))}))).toMatchObject({state:'hold',reason:'complexity-limit',rows:[]});
++ });
++});
+diff --git a/src/lib/tenantWallWorkFixedReferenceSvg.ts b/src/lib/tenantWallWorkFixedReferenceSvg.ts
+new file mode 100644
+--- /dev/null
++++ b/src/lib/tenantWallWorkFixedReferenceSvg.ts
+@@ -0,0 +1,99 @@
++import {inspectTenantWallWorkAgainstReferences,type TenantWallWorkAuditSceneV1} from './tenantConstraintAuditV1';
++import {sanitizeTenantContextV1} from './tenantContextV1';
++import type {Point,TenantEvidenceV1} from '../types';
++import {wallWorkPlanDimensionOverlay,wallWorkFlDimensionOverlay} from './tenantWallWorkReferenceDimensions';
++export const TENANT_WALL_WORK_DETAIL_PROFILE='tenant-wall-work-fixed-reference-a3-v1';
++const esc=(s:string)=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]!));
++const num=(n:number)=>String(Object.is(n,-0)?0:n);
++const mm=(n:number)=>Math.abs(n*10-Math.round(n*10))<1e-6?num(Math.round(n*10)/10):'≈'+n.toFixed(1);
++const safe=(s:string)=>!/[\u0000-\u001f\ufffe\uffff\ud800-\udfff]/u.test(s);
++const width=(s:string,z:number)=>Array.from(s).length*z;
++const text=(x:number,y:number,s:string,z=3,attrs='')=>`<text x="${x}" y="${y}" font-size="${z}"${attrs}>${esc(s)}</text>`;
++const line=(x1:number,y1:number,x2:number,y2:number,attrs='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#34464c" stroke-width=".22"${attrs}/>`;
++const rect=(x:number,y:number,w:number,h:number,attrs='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" ${attrs}/>`;
++const evText=(e:TenantEvidenceV1)=>e.state==='reference'?e.label+(e.documentRef?' ／ '+e.documentRef:'')+(e.recordedOn?' ／ '+e.recordedOn:''):'未確認';
++/** A single explicit wall and a single explicit landlord-fixed source.
++ * Conservative full work envelope, not wall solids, physical interference,
++ * cutting, demolition quantity, construction, ownership or approval.
++ * Plan and aligned FL interval comparison only; not a section through both.
++ * Recompute strict input audit every time; never accept a cached row. */
++export function buildTenantWallWorkFixedReferenceSvg(scene:TenantWallWorkAuditSceneV1,wallId:string,fixedId:string){
++ const hold=(reason:string)=>({ok:false as const,reason});
++ if(!wallId||!fixedId)return hold('explicit-ids-required');
++ const audit=inspectTenantWallWorkAgainstReferences(scene);
++ if(audit.state!=='reference-only')return hold(audit.reason);
++ const ctx=sanitizeTenantContextV1(scene.context,new Set(scene.levels.map(l=>l.id)));
++ if(!ctx||ctx.id!==audit.contextId||ctx.evidence.state!=='reference')return hold('context-evidence-hold');
++ const rows=audit.rows.filter(r=>r.wallId===wallId),refs=ctx.fixedReferences.filter(r=>r.id===fixedId),level=scene.levels.filter(l=>l.id===audit.levelId);
++ if(rows.length!==1||refs.length!==1||level.length!==1)return hold('source-id-hold');
++ const row=rows[0],ref=refs[0],geometry=row.sourceGeometry,points=row.footprintM,cells=row.fixed.filter(r=>r.referenceId===fixedId);
++ if(!geometry||!points||row.phase==='unknown'||cells.length!==1||ref.evidence.state!=='reference'||ref.bottomFlM===null||ref.topFlM===null)return hold('source-envelope-hold');
++ const cell=cells[0];if(cell.owner!=='landlord'||cell.source!=='reference'||cell.relation!=='overlap'||cell.overlapMm2===null||cell.overlapMm2<=0||cell.vertical==='unknown'||cell.vertical==='not-applicable'||cell.overlapFlMm===null)return hold('plan-overlap-or-fl-hold');
++ const wallFL=[geometry.bottomFlMm,geometry.topFlMm],refFL=[ref.bottomFlM*1000,ref.topFlM*1000];
++ const actualOverlap=Math.max(0,Math.min(wallFL[1],refFL[1])-Math.max(wallFL[0],refFL[0]));
++ if(cell.bottomFlMm===null||cell.topFlMm===null||![...wallFL,...refFL,geometry.thicknessMm,geometry.lengthMm,level[0].elevation].every(Number.isFinite)||wallFL[1]<=wallFL[0]||refFL[1]<=refFL[0]||Math.abs(actualOverlap-cell.overlapFlMm)>1e-6||Math.abs(refFL[0]-(cell.bottomFlMm??NaN))>1e-6||Math.abs(refFL[1]-(cell.topFlMm??NaN))>1e-6)return hold('canonical-fl-hold');
++ const all=[...points,...ref.polygon],xs=all.map(p=>p.x*1000),ys=all.map(p=>p.y*1000),xmin=Math.min(...xs),xmax=Math.max(...xs),ymin=Math.min(...ys),ymax=Math.max(...ys);
++ const flMin=Math.min(0,...wallFL,...refFL),flMax=Math.max(0,...wallFL,...refFL);
++ // No free fit or text shrinking. Minimum width permits a visible 1.5mm wall
++ // strip. All full source polygons must fit together, never clipped.
++ const scale=[20,50].find(d=>(xmax-xmin)/d<=166&&(ymax-ymin)/d<=111&&(flMax-flMin)/d<=160&&geometry.thicknessMm/d>=1.5);
++ if(!scale)return hold('paper-fit-hold');
++ const px=(x:number)=>18+(x*1000-xmin)/scale,py=(y:number)=>66+(y*1000-ymin)/scale;
++ const fy=(f:number)=>216-(f-flMin)/scale;
++ const pstr=(p:readonly Point[])=>p.map(x=>num(px(x.x))+','+num(py(x.y))).join(' ');
++ const raw=(p:readonly Point[])=>esc(JSON.stringify(p));
++ const phase={existing:'既存',new:'新設',demolish:'撤去'}[row.phase],style={existing:['#d8dddf','#53666e'],new:['#d9eee7','#28745c'],demolish:['#f4dada','#a84942']}[row.phase];
++ const planArea=mm(cell.overlapMm2),flOverlap=mm(cell.overlapFlMm);
++ const flStatus=cell.vertical==='overlap'?'重複':cell.vertical==='touching'?'接触':'離隔';
++ const leftRows=[
++  '壁ID '+row.wallId+' ／ '+phase+' ／ 所有未記録',
++  '固定資料ID '+ref.id+' ／ 貸主（資料属性）',
++  '区画 '+ctx.id+' ／ 階 '+audit.levelId+' ／ FL0: 建物基準 '+mm(level[0].elevation*1000)+' mm',
++ ];
++ const sourceRows=['施設出典：'+evText(ctx.evidence),'固定資料出典：'+evText(ref.evidence)];
++ const planRows=[
++  '壁中心線始点 X'+mm(geometry.start.x*1000)+' Y'+mm(geometry.start.y*1000)+' mm',
++  '壁中心線終点 X'+mm(geometry.end.x*1000)+' Y'+mm(geometry.end.y*1000)+' mm',
++  '長さ '+mm(geometry.lengthMm)+' ／ 厚 '+mm(geometry.thicknessMm)+' mm',
++  '平面包絡の重複 '+planArea+' mm²',
++ ];
++ const intervalRows=[
++  '壁FL '+mm(wallFL[0])+' ～ '+mm(wallFL[1])+' mm',
++  '固定資料FL '+mm(refFL[0])+' ～ '+mm(refFL[1])+' mm',
++  'FL '+flStatus+' ／ 重複 '+flOverlap+' mm',
++ ];
++ if([...leftRows,...sourceRows].some(s=>!safe(s)||width(s,3)>397)||[...planRows,...intervalRows].some(s=>!safe(s)||width(s,3.2)>184))return hold('source-text-hold');
++ const mLength=50*scale;
++ const svg=[
++  `<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 420 297" font-family="'Noto Sans CJK JP','Yu Gothic',Meiryo,sans-serif" fill="#25343a" data-profile="${TENANT_WALL_WORK_DETAIL_PROFILE}" data-scale-denominator="${scale}" data-scope="full-work-envelope-reference-not-wall-solid" data-wall-id="${esc(row.wallId)}" data-fixed-id="${esc(ref.id)}" data-context-id="${esc(ctx.id)}" data-level-id="${esc(audit.levelId)}" data-phase="${row.phase}" data-wall-owner="unrecorded" data-reference-owner="landlord" data-approval="not-assessed" data-openings-subtracted="false" data-height-limits-assessed="false" data-level-datum-mm="${num(level[0].elevation*1000)}" data-overlap-mm2="${num(cell.overlapMm2)}" data-fl-overlap-mm="${num(cell.overlapFlMm)}" data-fl-relation="${cell.vertical}">`,
++  '<rect width="420" height="297" fill="#fffef9"/>',
++  text(10,14,'壁工事包絡・貸主固定資料 照合図（参考）',5,' font-weight="bold"'),text(410,14,'A3 ｜ 1:'+scale+' ｜ mm',3.5,' text-anchor="end" font-weight="bold"'),
++  text(10,20,'登録壁を囲む全包絡。開口は差し引かない。施工・撤去可否・貸主承認未判定。',3.3,' fill="#923d2c" font-weight="bold"'),
++  ...leftRows.map((s,i)=>text(10,26+i*5,s)),line(210,42,210,241,' data-role="view-divider"'),
++  text(10,49,'平面包絡の位置照合',4,' font-weight="bold"'),text(10,55,'X → ／ Y ↓（階の記録原点基準）'),
++  `<g data-role="plan" data-origin-x-mm="${num(xmin)}" data-origin-y-mm="${num(ymin)}" data-paper-origin-x="18" data-paper-origin-y="66">`,
++  `<polygon data-role="landlord-fixed-plan" data-reference-id="${esc(ref.id)}" data-world-m="${raw(ref.polygon)}" points="${pstr(ref.polygon)}" fill="#d9e5f2" stroke="#43678a" stroke-width=".30"/>`,
++  `<polygon data-role="wall-work-envelope-plan" data-wall-id="${esc(row.wallId)}" data-world-m="${raw(points)}" points="${pstr(points)}" fill="${style[0]}" fill-opacity=".65" stroke="${style[1]}" stroke-width=".3"${row.phase==='demolish'?' stroke-dasharray="1.5 .7"':''}/>`,
++  line(px(geometry.start.x),py(geometry.start.y),px(geometry.end.x),py(geometry.end.y),' data-role="wall-centerline" stroke-dasharray="1 .8"'),
++  '</g>',
++  ...planRows.map((s,i)=>text(10,190+i*6,s,3.2)),
++  rect(10,217,6,4,`fill="${style[0]}" stroke="${style[1]}" stroke-width=".25"`),text(19,221,'壁全包絡（'+phase+'）'),
++  rect(10,227,6,4,'fill="#d9e5f2" stroke="#43678a" stroke-width=".25"'),text(19,231,'貸主固定資料（平面）'),
++  text(220,49,'FL区間の照合',4,' font-weight="bold"'),text(220,55,'同一縮尺・並列表示（横断面ではない）'),
++  `<g data-role="fl-intervals" data-min-fl-mm="${num(flMin)}" data-paper-min-fl-y="216">`,
++  rect(258,fy(wallFL[1]),17,(wallFL[1]-wallFL[0])/scale,`data-role="wall-fl-interval" data-bottom-fl-mm="${num(wallFL[0])}" data-top-fl-mm="${num(wallFL[1])}" fill="${style[0]}" stroke="${style[1]}" stroke-width=".3"`),
++  rect(330,fy(refFL[1]),17,(refFL[1]-refFL[0])/scale,`data-role="fixed-fl-interval" data-bottom-fl-mm="${num(refFL[0])}" data-top-fl-mm="${num(refFL[1])}" fill="#d9e5f2" stroke="#43678a" stroke-width=".3"`),
++  line(238,fy(0),367,fy(0),' data-role="fl-zero" stroke-dasharray="1.2 .8"'),text(368,fy(0)-1,'FL0'),
++  text(266.5,222,'壁',3,' text-anchor="middle"'),text(338.5,222,'固定資料',3,' text-anchor="middle"'),'</g>',
++  ...intervalRows.map((s,i)=>text(220,228+i*5,s,3.2)),
++  line(10,244,410,244),...sourceRows.map((s,i)=>text(10,251+i*6,s)),
++  text(10,265,'工事数量・構造・実体積・開口・高さ制限・法令・規格適合は未判定。通常の設計図／積算とは別。',3),
++  line(10,269,410,269),text(10,280,'協議参考図 ｜ 施工・申請不可 ｜ 規格適合未認証',3.2,' font-weight="bold"'),
++  `<g data-role="print-scale-check" data-paper-length-mm="50" data-model-length-mm="${mLength}">`,text(370,276,'印刷確認（図上50 mm）',3,' text-anchor="middle"'),line(345,280,395,280,' data-role="print-scale-span"'),...[345,370,395].map(x=>line(x,278.7,x,281.3)),text(370,286,'実寸 '+mLength+' mm',3,' text-anchor="middle"'),'</g>','</svg>',
++ ];
++ // Append independent dimension overlays without changing original SVG nodes.
++ const paper=(p:Point)=>({x:px(p.x),y:py(p.y)});
++ svg.splice(svg.length-1,0,wallWorkPlanDimensionOverlay(points.map(paper),ref.polygon.map(paper),geometry.lengthMm,geometry.thicknessMm,scale),
++  wallWorkFlDimensionOverlay([wallFL[0],wallFL[1]],[refFL[0],refFL[1]],fy));
++ return {ok:true as const,svg:svg.join('\n'),profile:TENANT_WALL_WORK_DETAIL_PROFILE,scale,wallId,fixedId};
++}
+diff --git a/src/lib/tenantWallWorkFixedReferenceSvg.test.ts b/src/lib/tenantWallWorkFixedReferenceSvg.test.ts
+new file mode 100644
+--- /dev/null
++++ b/src/lib/tenantWallWorkFixedReferenceSvg.test.ts
+@@ -0,0 +1,64 @@
++import {describe,it,expect} from 'vitest';
++import type {Level,TenantContextV1,TenantEvidenceV1,Wall,Point} from '../types';
++import {buildTenantWallWorkFixedReferenceSvg} from './tenantWallWorkFixedReferenceSvg';
++import type {TenantWallWorkAuditSceneV1} from './tenantConstraintAuditV1';
++const source:TenantEvidenceV1={state:'reference',label:'合成資料・未承認',documentRef:'QA-WORK',recordedOn:'2026-12-26'};
++const level:Level={id:'l2',name:'2F',height:3.2,elevation:4.2505,locked:false};
++const rect=(x:number,y:number,w:number,d:number):Point[]=>[{x,y},{x:x+w,y},{x:x+w,y:y+d},{x,y:y+d}];
++function context():TenantContextV1{
++ const vertices=rect(0,0,8,12).map((p,i)=>({...p,id:'v'+i}));
++ return {schemaVersion:1,coordinateUnit:'m',mode:'commercial-tenant',id:'tenant',levelId:level.id,facilityName:'施設',unitName:'区画',evidence:source,vertices,edges:vertices.map((p,i)=>({id:'e'+i,startVertexId:p.id,endVertexId:vertices[(i+1)%vertices.length].id,role:i===2?'mall-front':'party-wall',owner:'landlord',evidence:source})),primaryFrontEdgeId:'e2',commonAreas:[],heightLimits:[],utilityHandoffs:[],fixedReferences:[{id:'pillar',name:'貸主柱',kind:'column',owner:'landlord',polygon:rect(4,2,1,1),bottomFlM:0,topFlM:3.2,evidence:source}]};
++}
++const wall=(p:Partial<Wall>={}):Wall=>({id:'demolish-pillar',name:'登録撤去壁',levelId:level.id,start:{x:3.5,y:2.5},end:{x:5.5,y:2.5},thickness:.12,height:2.6,baseOffset:0,phase:'demolish',locked:true,...p});
++const scene=(p:Partial<TenantWallWorkAuditSceneV1>={}):TenantWallWorkAuditSceneV1=>({context:context(),activeLevelId:level.id,levels:[level],walls:[wall()],...p});
++const result=(s=scene(),fixture='pillar')=>{const r=buildTenantWallWorkFixedReferenceSvg(s,'demolish-pillar',fixture);if(!r.ok)throw Error(r.reason);return r;};
++const tag=(svg:string,role:string)=>{const t=svg.match(new RegExp('<[^>]+data-role="'+role+'"[^>]*>'))?.[0];if(!t)throw Error(role);return t;};
++const attr=(t:string,k:string)=>{const v=t.match(new RegExp('(?:^| )'+k+'="([^"]*)"'))?.[1];if(v===undefined)throw Error(k);return v;};
++const n=(t:string,k:string)=>Number(attr(t,k));
++const positions=(t:string)=>attr(t,'points').split(' ').map(v=>v.split(',').map(Number));
++describe('explicit registered wall full-work envelope and landlord-fixed source A3 reference',()=>{
++ it('exact source, paper dimensions and FL aligned intervals; no ownership, quantity, section, claim or mutation',()=>{
++  const s=scene(),before=JSON.stringify(s),r=result(s),v=r.svg;
++  expect(r.scale).toBe(20);expect(v).toContain('width="420mm" height="297mm" viewBox="0 0 420 297"');expect(v).toContain('data-wall-owner="unrecorded" data-reference-owner="landlord" data-approval="not-assessed"');
++  expect(v).toContain('data-level-datum-mm="4250.5"');expect(v).toContain('data-openings-subtracted="false"');expect(v).toContain('横断面ではない');expect(v).toContain('工事数量・構造・実体積');expect(v).toContain('施工・申請不可');
++  const p=positions(tag(v,'wall-work-envelope-plan'));expect(Math.max(...p.map(a=>a[0]))-Math.min(...p.map(a=>a[0]))).toBeCloseTo(100,9);expect(Math.max(...p.map(a=>a[1]))-Math.min(...p.map(a=>a[1]))).toBeCloseTo(6,9);
++  const f=positions(tag(v,'landlord-fixed-plan'));expect(Math.max(...f.map(a=>a[0]))-Math.min(...f.map(a=>a[0]))).toBeCloseTo(50,9);expect(Math.max(...f.map(a=>a[1]))-Math.min(...f.map(a=>a[1]))).toBeCloseTo(50,9);
++  const wfl=tag(v,'wall-fl-interval'),ffl=tag(v,'fixed-fl-interval');expect(n(wfl,'height')).toBeCloseTo(130,9);expect(n(ffl,'height')).toBeCloseTo(160,9);
++  expect(n(wfl,'y')+n(wfl,'height')).toBeCloseTo(n(ffl,'y')+n(ffl,'height'),9);
++  expect(v).toContain('120000 mm²');expect(v).toContain('FL 重複 ／ 重複 2600 mm');expect(v).toContain('data-paper-length-mm="50" data-model-length-mm="1000"');
++  expect(JSON.stringify(s)).toBe(before);
++ });
++ it('exact fixed reference bounds and scale fallback; one selected ID, no automatic references',()=>{
++  const c=context();c.fixedReferences[0].topFlM=3.2;c.fixedReferences.push({...c.fixedReferences[0],id:'other',polygon:rect(0,0,1,1)});
++  const r=result(scene({context:c}));expect(r.svg).not.toContain('data-reference-id="other"');
++  const s=scene({walls:[wall({start:{x:1,y:2.5},end:{x:7,y:2.5}})]});const f=result(s);expect(f.scale).toBe(50);expect(f.svg).toContain('data-paper-length-mm="50" data-model-length-mm="2500"');
++  expect(buildTenantWallWorkFixedReferenceSvg(scene(),'','pillar')).toMatchObject({ok:false,reason:'explicit-ids-required'});
++  expect(buildTenantWallWorkFixedReferenceSvg(scene(),'not-registered','pillar')).toMatchObject({ok:false,reason:'source-id-hold'});
++  expect(buildTenantWallWorkFixedReferenceSvg(scene(),'demolish-pillar','missing')).toMatchObject({ok:false,reason:'source-id-hold'});
++ });
++ it('fresh authored geometry: adjacent FLs exactly touch or separate, no false volume claim',()=>{
++  for(const [height,rel]of [[2.7999,'separated'],[2.8,'touching'],[2.8001,'overlap']]as const){
++   const c=context();c.fixedReferences[0].bottomFlM=2.8;const r=result(scene({context:c,walls:[wall({height})]}));
++   expect(r.svg).toContain('data-fl-relation="'+rel+'"');
++   const t=tag(r.svg,'wall-fl-interval');expect(n(t,'data-top-fl-mm')).toBeCloseTo(height*1000,7);
++  }
++  const c=context();c.fixedReferences[0].bottomFlM=2.8;const f=result(scene({context:c,walls:[wall({height:2.8001})]}));expect(f.svg).toContain('重複 0.1 mm');
++ });
++ it('stale/far/touch-only, missing provenance, invalid geometry, duplicate walls and source unfit refuse export',()=>{
++  const checks:TenantWallWorkAuditSceneV1[]=[
++   scene({walls:[wall({start:{x:1,y:1},end:{x:3,y:1}})]}),
++   scene({walls:[wall({start:{x:3.5,y:1.94},end:{x:5.5,y:1.94}})]}),
++   scene({context:undefined}),scene({walls:[wall({thickness:0})]}),scene({walls:[wall(),wall()]}),scene({walls:[wall({start:{x:-100,y:2.5},end:{x:100,y:2.5}})]}),
++  ];
++  const c=context();c.fixedReferences[0].bottomFlM=null;c.fixedReferences[0].topFlM=null;checks.push(scene({context:c}));
++  const u=context();u.fixedReferences[0].evidence={state:'unknown'};checks.push(scene({context:u}));
++  const far=context();far.evidence={state:'unknown'};checks.push(scene({context:far}));
++  for(const input of checks){const r=buildTenantWallWorkFixedReferenceSvg(input,'demolish-pillar','pillar');expect(r.ok).toBe(false);expect(r).not.toHaveProperty('svg');}
++ });
++ it('actual input strings escaped; unfit evidence is HOLD, not clipped or truncated',()=>{
++  const s=scene();s.context!.fixedReferences[0].evidence={state:'reference',label:'<柱>&資料'};
++  const v=result(s).svg;expect(v).toContain('&lt;柱&gt;&amp;資料');expect(v).not.toContain('<柱>');
++  s.context!.fixedReferences[0].evidence={state:'reference',label:'長'.repeat(150)};
++  expect(buildTenantWallWorkFixedReferenceSvg(s,'demolish-pillar','pillar')).toMatchObject({ok:false,reason:'source-text-hold'});
++ });
++});
+diff --git a/src/lib/tenantWallWorkReferenceDimensions.ts b/src/lib/tenantWallWorkReferenceDimensions.ts
+new file mode 100644
+--- /dev/null
++++ b/src/lib/tenantWallWorkReferenceDimensions.ts
+@@ -0,0 +1,113 @@
++/** Independent paper-mm dimensions for the selected-wall reference SVG.
++ * No source admission, scale choice, geometry change, quantity or compliance. */
++type P={x:number;y:number};type Seg=readonly [P,P];type Box=readonly P[];
++type Item={lines:Seg[];label:{p:P;angle:number;value:string;box:Box};id:string;source:Seg;dimension:Seg;valueMm:number};
++const EPS=1e-7;
++const add=(p:P,v:P,k=1):P=>({x:p.x+v.x*k,y:p.y+v.y*k});
++const sub=(a:P,b:P):P=>({x:a.x-b.x,y:a.y-b.y});
++const len=(v:P)=>Math.hypot(v.x,v.y);
++const unit=(v:P):P=>{const l=len(v);return {x:v.x/l,y:v.y/l};};
++const norm=(v:P):P=>({x:-v.y,y:v.x});
++const mid=(a:P,b:P):P=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2});
++const cross=(a:P,b:P)=>a.x*b.y-a.y*b.x;
++const orientation=(a:P,b:P,c:P)=>cross(sub(b,a),sub(c,a));
++const edges=(p:readonly P[]):Seg[]=>p.map((a,i)=>[a,p[(i+1)%p.length]]);
++const on=(p:P,a:P,b:P)=>Math.abs(orientation(a,b,p))<=EPS&&p.x>=Math.min(a.x,b.x)-EPS&&p.x<=Math.max(a.x,b.x)+EPS&&p.y>=Math.min(a.y,b.y)-EPS&&p.y<=Math.max(a.y,b.y)+EPS;
++const hit=([a,b]:Seg,[c,d]:Seg)=>{
++ const x=orientation(a,b,c),y=orientation(a,b,d),z=orientation(c,d,a),w=orientation(c,d,b);
++ return (x>EPS&&y< -EPS||x< -EPS&&y>EPS)&&(z>EPS&&w< -EPS||z< -EPS&&w>EPS)||on(c,a,b)||on(d,a,b)||on(a,c,d)||on(b,c,d);
++};
++const inside=(x:P,p:readonly P[])=>{let inRing=false;for(const [a,b]of edges(p)){if(on(x,a,b))return true;if((a.y>x.y)!==(b.y>x.y)&&x.x<a.x+(x.y-a.y)*(b.x-a.x)/(b.y-a.y))inRing=!inRing;}return inRing;};
++const linePoly=(s:Seg,p:readonly P[])=>inside(s[0],p)||inside(s[1],p)||edges(p).some(e=>hit(s,e));
++const polyPoly=(a:readonly P[],b:readonly P[])=>a.some(p=>inside(p,b))||b.some(p=>inside(p,a))||edges(a).some(e=>linePoly(e,b));
++const n=(v:number)=>String(Object.is(v,-0)?0:v);
++const mm=(v:number)=>Math.abs(v*10-Math.round(v*10))<1e-6?n(Math.round(v*10)/10):'≈'+v.toFixed(1);
++const xml=(v:string)=>v.replace(/[&<>"]/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]!));
++const rot=(p:P,u:P,v:P,x:number,y:number)=>add(add(p,u,x),v,y);
++const rectBox=(p:P,angle:number,value:string):Box=>{
++ const u={x:Math.cos(angle*Math.PI/180),y:Math.sin(angle*Math.PI/180)},v=norm(u);
++ // Conservative 3.2mm per glyph plus .6mm margin on each side, not a
++ // substitute for the independent actual raster/text-bounds review.
++ const w=Array.from(value).length*3.2/2+.6,h=2.5;
++ return [rot(p,u,v,-w,-h),rot(p,u,v,w,-h),rot(p,u,v,w,h),rot(p,u,v,-w,h)];
++};
++const within=(p:P,minX:number,minY:number,maxX:number,maxY:number)=>p.x>=minX+EPS&&p.x<=maxX-EPS&&p.y>=minY+EPS&&p.y<=maxY-EPS;
++const textAngle=(u:P)=>{let a=Math.atan2(u.y,u.x)*180/Math.PI;if(a>90)a-=180;if(a< -90)a+=180;return a;};
++const tick=(p:P,u:P):Seg=>[add(p,u,-1.35),add(p,u,1.35)];
++const line=(s:Seg,role:string)=>`<line data-role="${role}" x1="${n(s[0].x)}" y1="${n(s[0].y)}" x2="${n(s[1].x)}" y2="${n(s[1].y)}" stroke="#34464c" stroke-width=".22" fill="none"/>`;
++const txt=(p:P,v:string,angle=0,attrs='')=>`<text x="${n(p.x)}" y="${n(p.y+1.1)}" font-size="3.2" fill="#25343a" stroke="none" text-anchor="middle"${angle!==0?` transform="rotate(${n(angle)} ${n(p.x)} ${n(p.y)})"`:''}${attrs}>${xml(v)}</text>`;
++const enc=(p:Seg)=>xml(JSON.stringify(p));
++function safeItem(x:Item,obstacles:readonly Box[],other?:Item){
++ if(!x.lines.flat().concat([...x.label.box]).every(p=>within(p,8,59,202,180)))return false;
++ if(obstacles.some(p=>x.lines.some(s=>linePoly(s,p))||polyPoly(x.label.box,p)))return false;
++ if(x.lines.some(s=>linePoly(s,x.label.box)))return false;
++ return !other||(!x.lines.some(s=>other.lines.some(t=>hit(s,t))||linePoly(s,other.label.box))&&!other.lines.some(s=>linePoly(s,x.label.box))&&!polyPoly(x.label.box,other.label.box));
++}
++function item(id:string,source:Seg,away:P,dist:number,valueMm:number,thickness=false):Item{
++ const [a,b]=source,u=unit(sub(b,a)),p=add(a,away,dist),q=add(b,away,dist),value=(thickness?'t':'')+mm(valueMm);
++ const angle=thickness?0:textAngle(u),center=add(mid(p,q),away,thickness?(Array.from(value).length*3.2/2+3.5):4.5);
++ return {id,source,dimension:[p,q],valueMm,lines:[[p,q],[add(a,away,.8),add(p,away,1.4)],[add(b,away,.8),add(q,away,1.4)],tick(p,away),tick(q,away)],label:{p:center,angle,value,box:rectBox(center,angle,value)}};
++}
++function emitItem(x:Item){
++ return `<g data-role="${x.id}" data-value-mm="${n(x.valueMm)}" data-source-anchors-paper="${enc(x.source)}">`+
++ x.lines.map((s,i)=>line(s,i===0?'dimension-span':i<=2?'dimension-extension':'dimension-tick')).join('')+
++ txt(x.label.p,x.label.value,x.label.angle,' data-role="dimension-text"')+'</g>';
++}
++/** Plan input corners in exact source order; fixed polygon is the complete
++ * authored reference, independent of its shape. No guessed extent dimension. */
++export function wallWorkPlanDimensionOverlay(p:readonly P[],fixed:readonly P[],lengthMm:number,thicknessMm:number,scale:number){
++ const fallback='<g data-role="wall-plan-dimension-overlay" data-state="table-reference"><text x="10" y="183" font-size="3.2" fill="#596a73">寸法は下表参照（図上混雑）</text></g>';
++ if(p.length!==4||fixed.length<3||![lengthMm,thicknessMm,scale].every(x=>Number.isFinite(x)&&x>0))return fallback;
++ const [a,b,c,d]=p,u=unit(sub(b,a)),v=unit(sub(a,d)),obstacles=[p,fixed];
++ if(![...p,...fixed].every(x=>Number.isFinite(x.x)&&Number.isFinite(x.y))||Math.abs(len(sub(b,a))*scale-lengthMm)>1e-6||Math.abs(len(sub(a,d))*scale-thicknessMm)>1e-6)return fallback;
++ const lengthCandidates:Item[]=[],thickCandidates:Item[]=[];
++ for(const [edge,away]of [[[a,b],v],[[d,c],{x:-v.x,y:-v.y}]]as const)for(const dist of [8,14,20,26,32,38,44]){
++  const x=item('wall-length-dimension',edge,away,dist,lengthMm);if(safeItem(x,obstacles))lengthCandidates.push(x);
++ }
++ for(const [edge,away]of [[[b,c],u],[[a,d],{x:-u.x,y:-u.y}]]as const)for(const dist of [8,14,20,26]){
++  const x=item('wall-thickness-dimension',edge,away,dist,thicknessMm,true);if(safeItem(x,obstacles))thickCandidates.push(x);
++ }
++ for(const l of lengthCandidates)for(const t of thickCandidates)if(safeItem(t,obstacles,l))return '<g data-role="wall-plan-dimension-overlay" data-state="dimensioned">'+emitItem(l)+emitItem(t)+'</g>';
++ return fallback;
++}
++type FlLabel={role:string;value:number;anchor:P;label:P;box:Box;segments:Seg[]};
++function flLabel(role:string,value:number,y:number,left:boolean,adjust:number):FlLabel{
++ const sign=left?-1:1,edge=left?258:347,a={x:edge,y},k={x:edge+6*sign,y},q={x:edge+8*sign,y:y+adjust},v='FL '+mm(value),w=Array.from(v).length*3.2/2+.6,center={x:q.x+(w+2)*sign,y:q.y};
++ return {role,value,anchor:a,label:center,box:rectBox(center,0,v),segments:adjust===0?[[a,q]]:[[a,k],[k,q]]};
++}
++function safeFl(l:FlLabel,left:boolean,zeroY:number,other?:FlLabel){
++ const minX=left?214:348,maxX=left?257:410;
++ if(!l.box.every(p=>within(p,minX,59,maxX,214))||!l.segments.flat().every(p=>p.x>=218&&p.x<=410&&p.y>=55.8&&p.y<=216.2))return false;
++ // Avoid obscuring the existing zero line/label. A nonzero tick never shifts.
++ if(l.segments.some(s=>hit(s,[{x:238,y:zeroY},{x:367,y:zeroY}]))||linePoly([{x:238,y:zeroY},{x:367,y:zeroY}],l.box))return false;
++ if(!left&&polyPoly(l.box,rectBox({x:373,y:zeroY-2},0,'FL0')))return false;
++ return !other||(!polyPoly(l.box,other.box)&&!l.segments.some(s=>other.segments.some(t=>hit(s,t))||linePoly(s,other.box))&&!other.segments.some(s=>linePoly(s,l.box)));
++}
++function flLane(values:readonly [number,number],fy:(v:number)=>number,left:boolean,zeroY:number,kind:string):FlLabel[]|null{
++ const entries=[{value:values[1],role:kind+'-top-fl-label'},{value:values[0],role:kind+'-bottom-fl-label'}].filter(v=>v.value!==0);
++ if(entries.length===0)return [];
++ const offsets=[0,3,-3,6,-6,9,-9,12,-12];
++ const first=entries[0];const firsts=offsets.map(a=>flLabel(first.role,first.value,fy(first.value),left,a)).filter(v=>safeFl(v,left,zeroY));
++ if(entries.length===1)return firsts.length?[firsts[0]]:null;
++ const second=entries[1];
++ // Ordered labels on the same side. Keep top value label above bottom label,
++ // with enough vertical gap, preserving exact anchoring at the interval end.
++ for(const f of firsts)for(const offset of offsets){const t=flLabel(second.role,second.value,fy(second.value),left,offset);
++  if(f.label.y+6<=t.label.y&&safeFl(t,left,zeroY,f))return [f,t];
++ }
++ return null;
++}
++function emitFl(l:FlLabel){
++ const s=l.segments.map((v,i)=>line(v,i===0?'fl-anchor-tick':'fl-label-leader')).join('');
++ return `<g data-role="${l.role}" data-fl-mm="${n(l.value)}" data-paper-anchor-x="${n(l.anchor.x)}" data-paper-anchor-y="${n(l.anchor.y)}">`+s+txt(l.label,'FL '+mm(l.value),0,' data-role="fl-dimension-text"')+'</g>';
++}
++/** Two independent FL lanes; shared exact FL0 already drawn in original SVG.
++ * No bar, zero line or interval label is moved, and no microscopic FL delta
++ * is exaggerated. Fallback preserves every original table value. */
++export function wallWorkFlDimensionOverlay(wall:readonly [number,number],fixed:readonly [number,number],fy:(v:number)=>number){
++ const fallback='<g data-role="wall-fl-dimension-overlay" data-state="table-reference"><text x="220" y="61" font-size="3.2" fill="#596a73">FL寸法は下表参照</text></g>';
++ if(![...wall,...fixed].every(Number.isFinite)||wall[1]<=wall[0]||fixed[1]<=fixed[0])return fallback;
++ const zero=fy(0),a=flLane(wall,fy,true,zero,'wall'),b=flLane(fixed,fy,false,zero,'fixed');
++ if(a===null||b===null)return fallback;
++ return '<g data-role="wall-fl-dimension-overlay" data-state="dimensioned" data-zero-label="original-shared-FL0">'+[...a,...b].map(emitFl).join('')+'</g>';
++}
+diff --git a/src/lib/tenantWallWorkReferenceDimensions.test.ts b/src/lib/tenantWallWorkReferenceDimensions.test.ts
+new file mode 100644
+--- /dev/null
++++ b/src/lib/tenantWallWorkReferenceDimensions.test.ts
+@@ -0,0 +1,62 @@
++import {describe,it,expect} from 'vitest';
++import {wallWorkPlanDimensionOverlay,wallWorkFlDimensionOverlay} from './tenantWallWorkReferenceDimensions';
++const rect=(x:number,y:number,w:number,h:number)=>[{x,y:y+h},{x:x+w,y:y+h},{x:x+w,y},{x,y}];
++const tag=(s:string,role:string)=>{const t=s.match(new RegExp('<[^>]+data-role="'+role+'"[^>]*>'))?.[0];if(!t)throw Error(role);return t;};
++const attrs=(t:string,k:string)=>{const v=t.match(new RegExp('(?:^| )'+k+'="([^"]*)"'))?.[1];if(v===undefined)throw Error(k);return v;};
++const sub=(s:string,role:string)=>{const start=s.indexOf('<g data-role="'+role+'"');expect(start).toBeGreaterThanOrEqual(0);return s.slice(start,s.indexOf('</g>',start)+4);};
++const paperLength=(line:string)=>Math.hypot(Number(attrs(line,'x2'))-Number(attrs(line,'x1')),Number(attrs(line,'y2'))-Number(attrs(line,'y1')));
++describe('reference dimensions: overlay only, no geometry changes',()=>{
++ it('actual pillar paper viewport can label wall 2000 and t120 without crossing the fixed polygon',()=>{
++  const w=rect(18,88,100,6),p=rect(43,66,50,50),before=JSON.stringify([w,p]);
++  const svg=wallWorkPlanDimensionOverlay(w,p,2000,120,20);
++  expect(svg).toContain('data-state="dimensioned"');const l=sub(svg,'wall-length-dimension'),t=sub(svg,'wall-thickness-dimension');
++  expect(attrs(tag(l,'wall-length-dimension'),'data-value-mm')).toBe('2000');expect(attrs(tag(t,'wall-thickness-dimension'),'data-value-mm')).toBe('120');
++  expect(paperLength(tag(l,'dimension-span'))).toBeCloseTo(100,8);expect(paperLength(tag(t,'dimension-span'))).toBeCloseTo(6,8);
++  expect(svg).toContain('>2000</text>');expect(svg).toContain('>t120</text>');expect(svg).toContain('font-size="3.2"');
++  expect(JSON.stringify([w,p])).toBe(before);
++ });
++ it('1:50 supports same physical source dimensions on paper or falls back unambiguously without partial overlay',()=>{
++  const svg=wallWorkPlanDimensionOverlay(rect(18,88,120,2.4),rect(78,78,20,20),6000,120,50);
++  if(svg.includes('data-state="dimensioned"')){
++   expect(paperLength(tag(sub(svg,'wall-length-dimension'),'dimension-span'))).toBeCloseTo(120,8);
++   expect(paperLength(tag(sub(svg,'wall-thickness-dimension'),'dimension-span'))).toBeCloseTo(2.4,8);
++  }else{expect(svg).toContain('寸法は下表参照');expect(svg).not.toContain('dimension-span');}
++ });
++ it('diagonal exact length/normal station, narrow bounds never force partially visible dimensions',()=>{
++  const rad=37.125*Math.PI/180,u={x:Math.cos(rad),y:Math.sin(rad)},v={x:-u.y,y:u.x},a={x:50,y:70},b={x:a.x+u.x*60,y:a.y+u.y*60};
++  const w=[{x:a.x+v.x*3,y:a.y+v.y*3},{x:b.x+v.x*3,y:b.y+v.y*3},{x:b.x-v.x*3,y:b.y-v.y*3},{x:a.x-v.x*3,y:a.y-v.y*3}];
++  const svg=wallWorkPlanDimensionOverlay(w,rect(83,89,12,12),1200,120,20);
++  if(svg.includes('data-state="dimensioned"')){expect(paperLength(tag(sub(svg,'wall-length-dimension'),'dimension-span'))).toBeCloseTo(60,8);expect(paperLength(tag(sub(svg,'wall-thickness-dimension'),'dimension-span'))).toBeCloseTo(6,8);}
++  else expect(svg).toContain('寸法は下表参照');
++  const blocked=wallWorkPlanDimensionOverlay(rect(18,66,160,110),rect(8,59,194,121),3200,2200,20);
++  expect(blocked).toContain('data-state="table-reference"');expect(blocked).not.toContain('dimension-span');
++  expect(wallWorkPlanDimensionOverlay(w,rect(83,89,12,12),1199,120,20)).toContain('table-reference');
++ });
++ it('true FL anchors and separate labels at top, fixed source top shifted label only, retains shared zero',()=>{
++  const fy=(v:number)=>216-v/20;
++  const s=wallWorkFlDimensionOverlay([0,2600],[0,3200],fy);
++  expect(s).toContain('data-state="dimensioned"');expect(s).toContain('data-zero-label="original-shared-FL0"');
++  expect(Number(attrs(tag(s,'wall-top-fl-label'),'data-paper-anchor-y'))).toBe(86);
++  expect(Number(attrs(tag(s,'fixed-top-fl-label'),'data-paper-anchor-y'))).toBe(56);
++  expect(s).toContain('>FL 2600</text>');expect(s).toContain('>FL 3200</text>');expect(s).not.toContain('bottom-fl-label');
++ });
++ it('near FL 0.1mm difference uses true per-side anchors, never rounds or inflates',()=>{
++  const fy=(v:number)=>216-v/20;
++  for(const h of [2799.9,2800,2800.1]){
++   const s=wallWorkFlDimensionOverlay([0,h],[2800,3200],fy);
++   expect(s).toContain('data-state="dimensioned"');
++   expect(Number(attrs(tag(s,'wall-top-fl-label'),'data-paper-anchor-y'))).toBeCloseTo(fy(h),10);
++   expect(Number(attrs(tag(s,'fixed-bottom-fl-label'),'data-paper-anchor-y'))).toBeCloseTo(76,10);
++   expect(s).toContain('>FL '+h+'</text>');
++  }
++ });
++ it('close labels use safe displacement or complete source table fallback; invalid intervals no annotation',()=>{
++  const fy=(v:number)=>216-v/50;
++  const s=wallWorkFlDimensionOverlay([1000,1000.1],[1000,1000.1],fy);
++  if(s.includes('data-state="dimensioned"')){
++   expect(Number(attrs(tag(s,'wall-top-fl-label'),'data-paper-anchor-y'))).toBeCloseTo(fy(1000.1),10);
++   expect(Number(attrs(tag(s,'wall-bottom-fl-label'),'data-paper-anchor-y'))).toBeCloseTo(fy(1000),10);
++  }else{expect(s).toContain('FL寸法は下表参照');expect(s).not.toContain('fl-dimension-text');}
++  expect(wallWorkFlDimensionOverlay([50,50],[0,100],fy)).toContain('table-reference');
++ });
++});
+diff --git a/src/App.tsx b/src/App.tsx
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -9,6 +9,7 @@
+ import {prepareTenantFrontageAuthoringSave,type FrontageAuthoringSession,type FrontageAuthoringState,type AuthoringIssue} from './lib/tenantFrontageAuthoring';
+ import {TenantContextAuthoring} from './components/TenantContextAuthoring';
+ import {TenantConstraintAuditPanel} from './components/TenantConstraintAuditPanel';
++import {TenantWallWorkReferenceDownload} from './components/TenantWallWorkReferenceDownload';
+ import {TenantServiceReferencePanel} from './components/TenantServiceReferencePanel';
+ import {prepareTenantServiceReferenceCommitV1,type TenantServiceReferenceSaveCallbackV1,type TenantServiceReferenceSaveResultV1} from './lib/tenantServiceReferenceCommitV1';
+ import type {TenantServiceReferenceAuthoringStateV1,TenantServiceReferenceAuthoringSessionV1} from './lib/tenantServiceReferenceAuthoringV1';
+@@ -3430,6 +3431,8 @@
+                 materials={materials}
+                 selection={selection}
+                 selectedCount={selections.length}
++                selectedWallReferenceAction={viewMode==='plan'&&tenantContext&&tenantContext.levelId===resolvedActiveLevelId&&selection?.type==='wall'&&selections.length===1&&selections[0]?.type==='wall'&&selections[0].id===selection.id&&walls.filter(w=>w.id===selection.id).length===1&&activeWalls.some(w=>w.id===selection.id)?
++                  <TenantWallWorkReferenceDownload projectId={project.id} scene={{context:tenantContext,activeLevelId:resolvedActiveLevelId,levels,walls}} wallId={selection.id} disabled={topologyPending} modeToken={interactionMode}/>:undefined}
+                 onSelectSupportFixture={handleSelectSupportFixture}
+                 onChangeFixtureSupport={handleChangeFixtureSupport}
+                 onSurfaceFixtureEdgeAlign={handleSurfaceFixtureEdgeAlign}
+diff --git a/src/components/Inspector.tsx b/src/components/Inspector.tsx
+--- a/src/components/Inspector.tsx
++++ b/src/components/Inspector.tsx
+@@ -5,7 +5,7 @@
+ import { CatalogPresetIdentity } from './CatalogPresetIdentity';
+ import { FixturePlacementModeControls } from './FixturePlacementModeControls';
+ import { FixtureSpecificationCard } from './FixtureSpecificationCard';
+-import { useEffect, useMemo, useRef, useState } from 'react';
++import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+ import { Copy, Lock, LockOpen, RotateCw, Search, Trash2, X } from 'lucide-react';
+ import { ZONE_KINDS, zoneKindLabel } from '../data/templates';
+ import { FIXTURE_PALETTE, fixtureKindLabel } from '../data/fixtures';
+@@ -329,6 +329,7 @@
+   materials: MaterialDefinition[];
+   selection: Selection;
+   selectedCount?: number;
++  selectedWallReferenceAction?: ReactNode;
+   onSelectSupportFixture?: (childId: string, supportId: string) => void;
+   onSurfaceFixtureCenterTransfer?: (childId:string,targetId:string)=>void;
+   onApplyPreciseSurfaceHeading?: (fixtureId:string,rotation:number)=>void;
+@@ -395,6 +396,7 @@
+   materials,
+   selection,
+   selectedCount = selection ? 1 : 0,
++  selectedWallReferenceAction,
+   onSelectSupportFixture,
+   onChangeFixtureSupport: commitChangeFixtureSupport,
+   onSurfaceFixtureEdgeAlign: commitSurfaceFixtureEdgeAlign,
+@@ -758,6 +760,8 @@
+         </fieldset>
+       )}
+ 
++      {wall&&selectedCount===1&&selectedWallReferenceAction}
++
+       {opening && (
+         <fieldset ref={selectedPanelRef} className="panel-block selected-properties" disabled={readOnly} aria-describedby={openingEffectivelyLocked ? 'selected-element-lock-hint' : undefined} style={{ margin: 0, minWidth: 0 }}>
+           <div className="block-header"><h2>開口プロパティ</h2><div className="inline-tools">
+diff --git a/src/components/TenantWallWorkReferenceDownload.tsx b/src/components/TenantWallWorkReferenceDownload.tsx
+new file mode 100644
+--- /dev/null
++++ b/src/components/TenantWallWorkReferenceDownload.tsx
+@@ -0,0 +1,81 @@
++import {useId,useMemo,useRef,useState} from 'react';
++import type {TenantWallWorkAuditSceneV1} from '../lib/tenantConstraintAuditV1';
++import {sanitizeTenantContextV1} from '../lib/tenantContextV1';
++import {buildTenantWallWorkFixedReferenceSvg} from '../lib/tenantWallWorkFixedReferenceSvg';
++import {downloadBlob} from '../lib/exporters';
++
++type Choice={scope:readonly unknown[];fixedId:string};
++interface Props {projectId:string;scene:TenantWallWorkAuditSceneV1;wallId:string;disabled:boolean;modeToken:string}
++const same=(a:readonly unknown[],b:readonly unknown[])=>a.length===b.length&&a.every((v,i)=>Object.is(v,b[i]));
++export function retainWallWorkReferenceScope<T extends {scope:readonly unknown[]}>(value:T|null,scope:readonly unknown[]):T|null{
++ return value&&same(value.scope,scope)?value:null;
++}
++const scopeOf=(p:Props):readonly unknown[]=>[p.projectId,p.scene.activeLevelId,p.scene.context,p.scene.levels,p.scene.walls,p.wallId,p.disabled,p.modeToken];
++const hold=(reason:string)=>({ok:false as const,reason});
++/** No implicit wall or fixed-source selection. IDs belong to the current authored
++ * floor, not the UI display name. Duplicate, stale or foreign IDs fail closed. */
++export function wallWorkReferenceOptions(p:Props){
++ const {scene,wallId}=p;
++ const ctx=sanitizeTenantContextV1(scene.context,new Set(scene.levels.map(l=>l.id)));
++ const walls=scene.walls.filter(w=>w.id===wallId),levels=scene.levels.filter(l=>l.id===scene.activeLevelId);
++ if(!p.projectId||!ctx||ctx.levelId!==scene.activeLevelId||walls.length!==1||walls[0].levelId!==scene.activeLevelId||levels.length!==1)return hold('source-id-hold');
++ return {ok:true as const,refs:ctx.fixedReferences};
++}
++export function prepareWallWorkReferenceDownload(p:Props,fixedId:string){
++ if(p.disabled)return hold('source-busy-hold');
++ const o=wallWorkReferenceOptions(p);
++ if(!o.ok)return o;
++ if(!fixedId||o.refs.filter(r=>r.id===fixedId).length!==1)return hold('explicit-ids-required');
++ return buildTenantWallWorkFixedReferenceSvg(p.scene,p.wallId,fixedId);
++}
++const safe=(s:string)=>s.replace(/[^A-Za-z0-9_.-]/g,'_').replace(/^\.+/,'').slice(0,80)||'source';
++export function downloadWallWorkReferenceSvg(p:Props,fixedId:string,save:typeof downloadBlob=downloadBlob){
++ const r=prepareWallWorkReferenceDownload(p,fixedId);
++ if(r.ok)save(new Blob([r.svg],{type:'image/svg+xml'}),`tenant-wall-work_${safe(r.wallId)}_${safe(r.fixedId)}_A3-1-${r.scale}-reference.svg`);
++ return r;
++}
++function reasonText(reason:string){
++ if(reason==='source-busy-hold')return '設計変更の確定を待ってください。';
++ if(reason==='explicit-ids-required')return '貸主固定資料を選択してください。';
++ if(reason==='context-evidence-hold')return '施設出典未確認。';
++ if(reason==='source-envelope-hold')return '壁包絡・固定資料・FLを確認してください。';
++ if(reason==='plan-overlap-or-fl-hold')return '正の平面重複・FL資料が必要です。';
++ if(reason==='paper-fit-hold'||reason==='source-text-hold')return '参考図の紙面に収まりません。';
++ return '参照条件を確認できません。';
++}
++/** Placed outside the disabled editing fieldset. Viewing and lock are not
++ * authorization; detached references may be downloaded without design writes. */
++export function TenantWallWorkReferenceDownload(p:Props){
++ const scope=scopeOf(p),id=useId();
++ const [opened,setOpened]=useState(false),[choice,setChoice]=useState<Choice|null>(null),[feedback,setFeedback]=useState<{scope:readonly unknown[];fixedId:string;text:string}|null>(null);
++ const retained=retainWallWorkReferenceScope(choice,scope),retainedFeedback=retainWallWorkReferenceScope(feedback,scope);
++ // Synchronously discard obsolete choice so a return/Undo never revives it.
++ if(choice!==retained)setChoice(retained);
++ if(feedback!==retainedFeedback)setFeedback(retainedFeedback);
++ const fixedId=retained?.fixedId??'';
++ const options=useMemo(()=>opened?wallWorkReferenceOptions(p):null,[opened,p.projectId,p.scene.activeLevelId,p.scene.context,p.scene.levels,p.scene.walls,p.wallId]);
++ const prepared=useMemo(()=>opened?prepareWallWorkReferenceDownload(p,fixedId):null,[opened,p.projectId,p.scene.activeLevelId,p.scene.context,p.scene.levels,p.scene.walls,p.wallId,p.disabled,p.modeToken,fixedId]);
++ const live=useRef({p,scope,opened,fixedId});live.current={p,scope,opened,fixedId};
++ const save=()=>{
++  const now=live.current;
++  if(!now.opened||!same(now.scope,scope)||now.fixedId!==fixedId)return;
++  try{const result=downloadWallWorkReferenceSvg(now.p,now.fixedId);
++   setFeedback({scope:now.scope,fixedId:now.fixedId,text:result.ok?'SVGの保存を開始しました。':reasonText(result.reason)+'（保存なし）'});
++  }catch{setFeedback({scope:now.scope,fixedId:now.fixedId,text:'SVGを保存できませんでした。'});}
++ };
++ const info=retainedFeedback?.fixedId===fixedId?retainedFeedback.text:null;
++ const selectStyle={width:'100%',minWidth:0,minHeight:44,boxSizing:'border-box' as const};
++ return <details className="tenant-context-detail" data-role="tenant-wall-work-reference-disclosure" onToggle={e=>{
++  const open=e.currentTarget.open;setOpened(open);if(!open){setChoice(null);setFeedback(null);}
++ }}>
++  <summary style={{minHeight:44}}>貸主資料照合図（SVG・参考）</summary>
++  {opened&&<section className="tenant-frontage-svg-download" data-role="tenant-wall-work-reference-download" data-output-state={prepared?.ok?'ready':'hold'} aria-label="貸主資料照合図出力" onKeyDown={e=>e.stopPropagation()}>
++   <label className="field"><span>貸主固定資料</span><select aria-label="貸主固定資料" style={selectStyle} value={fixedId} disabled={p.disabled||!options?.ok} onChange={e=>{setChoice({scope,fixedId:e.target.value});setFeedback(null);}}>
++    <option value="">選択</option>{options?.ok&&options.refs.map(r=><option key={r.id} value={r.id}>{r.name} ／ {r.id}</option>)}
++   </select></label>
++   <p className="tenant-frontage-svg-warning">全包絡の資料照合。施工・承認未判定。</p>
++   <button type="button" disabled={!prepared?.ok} aria-describedby={id} style={{minHeight:44}} onClick={save}>SVGを保存</button>
++   <p role="status" id={id} data-role="tenant-wall-work-reference-status" data-reason={prepared?.ok?'ready':prepared?.reason??'explicit-ids-required'}>{info??(prepared?.ok?'1:'+prepared.scale+' ｜ 参考':prepared?reasonText(prepared.reason):'資料を選択してください。')}</p>
++  </section>}
++ </details>;
++}
+diff --git a/src/components/TenantWallWorkReferenceDownload.test.tsx b/src/components/TenantWallWorkReferenceDownload.test.tsx
+new file mode 100644
+--- /dev/null
++++ b/src/components/TenantWallWorkReferenceDownload.test.tsx
+@@ -0,0 +1,49 @@
++import {renderToStaticMarkup} from 'react-dom/server';
++import {describe,it,expect,vi} from 'vitest';
++import type {Level,TenantContextV1,TenantEvidenceV1,Wall} from '../types';
++import {buildTenantWallWorkFixedReferenceSvg} from '../lib/tenantWallWorkFixedReferenceSvg';
++import {TenantWallWorkReferenceDownload,wallWorkReferenceOptions,prepareWallWorkReferenceDownload,downloadWallWorkReferenceSvg,retainWallWorkReferenceScope} from './TenantWallWorkReferenceDownload';
++const source:TenantEvidenceV1={state:'reference',label:'合成資料・未承認'};
++const level:Level={id:'l2',name:'2F',height:3.2,elevation:4.2505,locked:false};
++const points=[{x:0,y:0},{x:8,y:0},{x:8,y:12},{x:0,y:12}];
++function context():TenantContextV1{
++ const vertices=points.map((p,i)=>({...p,id:'v'+i}));
++ return {schemaVersion:1,coordinateUnit:'m',mode:'commercial-tenant',id:'tenant',levelId:level.id,facilityName:'施設',unitName:'区画',evidence:source,vertices,
++ edges:vertices.map((p,i)=>({id:'e'+i,startVertexId:p.id,endVertexId:vertices[(i+1)%vertices.length].id,role:i===2?'mall-front':'party-wall',owner:'tenant',evidence:source})),
++ primaryFrontEdgeId:'e2',commonAreas:[],heightLimits:[],utilityHandoffs:[],fixedReferences:[{id:'pillar',name:'柱',kind:'column',owner:'landlord',polygon:[{x:4,y:2},{x:5,y:2},{x:5,y:3},{x:4,y:3}],bottomFlM:0,topFlM:3.2,evidence:source}]};
++}
++const wall:Wall={id:'demolish-pillar',name:'登録撤去壁',levelId:level.id,start:{x:3.5,y:2.5},end:{x:5.5,y:2.5},thickness:.12,height:2.6,baseOffset:0,phase:'demolish',locked:true};
++const props=()=>({projectId:'project',scene:{context:context(),activeLevelId:level.id,levels:[level],walls:[wall]},wallId:wall.id,disabled:false,modeToken:'viewing'});
++describe('Selected wall public detached reference SVG action',()=>{
++ it('closed default has one compact disclosure and no chooser or save, including locked viewing source',()=>{
++  const p=props(),before=JSON.stringify(p),html=renderToStaticMarkup(<TenantWallWorkReferenceDownload {...p}/>);
++  expect(html).toContain('data-role="tenant-wall-work-reference-disclosure"');expect(html).toContain('貸主資料照合図（SVG・参考）');
++  expect(html).not.toContain(' open=""');expect(html).not.toContain('type="button"');expect(html).not.toContain('<select');expect(JSON.stringify(p)).toBe(before);
++ });
++ it('explicit fixture ID only; exact pure bytes and filename in viewing mode, no state or source writes',async()=>{
++  const p=props(),before=JSON.stringify(p),opts=wallWorkReferenceOptions(p);expect(opts.ok).toBe(true);
++  if(!opts.ok)throw Error(opts.reason);expect(opts.refs.map(r=>r.id)).toEqual(['pillar']);
++  expect(prepareWallWorkReferenceDownload(p,'').ok).toBe(false);
++  const expected=buildTenantWallWorkFixedReferenceSvg(p.scene,p.wallId,'pillar'),calls:{blob:Blob;name:string}[]=[];
++  expect(expected.ok).toBe(true);if(!expected.ok)throw Error(expected.reason);
++  expect(downloadWallWorkReferenceSvg(p,'pillar',(blob,name)=>calls.push({blob,name}))).toEqual(expected);
++  expect(calls).toHaveLength(1);expect(calls[0].name).toBe('tenant-wall-work_demolish-pillar_pillar_A3-1-20-reference.svg');expect(calls[0].blob.type).toBe('image/svg+xml');expect(await calls[0].blob.text()).toBe(expected.svg);expect(JSON.stringify(p)).toBe(before);
++ });
++ it('busy, missing/foreign reference, foreign floor or duplicate selected wall, unknown source and changed geometry all fail without any download',()=>{
++  const p=props(),save=vi.fn(),no=()=>props();const unknown=no();unknown.scene.context.fixedReferences[0].bottomFlM=null;unknown.scene.context.fixedReferences[0].topFlM=null;
++  const noEvidence=no();noEvidence.scene.context.fixedReferences[0].evidence={state:'unknown'};
++  const departed=no();departed.scene.walls=[{...wall,start:{x:1,y:1},end:{x:3,y:1}}];
++  const other=no();other.scene.activeLevelId='other';
++  for(const [state,ref]of [[{...p,disabled:true},'pillar'],[p,''],[p,'missing'],[{...p,wallId:'other'},'pillar'],[{...p,scene:{...p.scene,walls:[wall,wall]}},'pillar'],[unknown,'pillar'],[noEvidence,'pillar'],[departed,'pillar'],[other,'pillar']] as const)
++   expect(downloadWallWorkReferenceSvg(state,ref,save).ok).toBe(false);
++  expect(save).not.toHaveBeenCalled();
++ });
++ it('scope reset discards rather than masks stored choices on wall/floor/geometry/mode change and return',()=>{
++  const p=props(),a=[p.projectId,p.scene.activeLevelId,p.scene.context,p.scene.levels,p.scene.walls,p.wallId,p.disabled,p.modeToken] as const;
++  const value={scope:a,fixedId:'pillar'};
++  expect(retainWallWorkReferenceScope(value,[...a])).toBe(value);
++  for(const x of [[...a.slice(0,5),'other',...a.slice(6)],[...a.slice(0,1),'other',...a.slice(2)],[...a.slice(0,4),[...p.scene.walls],...a.slice(5)],[...a.slice(0,7),'editing']]){
++   const discarded=retainWallWorkReferenceScope(value,x);expect(discarded).toBeNull();expect(retainWallWorkReferenceScope(discarded,a)).toBeNull();
++  }
++ });
++});

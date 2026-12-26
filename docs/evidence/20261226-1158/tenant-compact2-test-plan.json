@@ -1,0 +1,28 @@
+{
+  "status": "static candidate only; no source writes/build/browser/target/full",
+  "base": "175a06c0 adopted tenant/noodle/dark source per root, exact three preimages checked from recovered checkout",
+  "priorPlan": "a36b377e67e096eb7dc2669b4ebfd10e7053846a",
+  "paths": {
+    "src/components/TenantConstraintAuditPanel.tsx": {
+      "pre": "6a2c9b422b335aafd1fead5dbbba9ff7058b06d5da56959ef1700a43ea6bf988",
+      "post": "93973a5ad63fc2d98c60b3a57a6525d935c3191a89680e1a4d48d9ade6daed78",
+      "blob": "d2a47a72657a741c81c239f61fd506b4372bedd5"
+    },
+    "src/components/TenantConstraintAuditPanel.css": {
+      "pre": "28c41c18025dc793ffaf598cc462a9e37f4dea72083c19818d3533478b8d918f",
+      "post": "b059556ff088f4f5c402cced4721c2e372526bd5ff70a71fc6e66064508a05e8",
+      "blob": "90fbebbdc772fc5cf9b20f4a67df9c16f40380d6"
+    },
+    "src/components/TenantConstraintAuditPanel.test.tsx": {
+      "pre": "e04f350307baa649aca1bcb47450f4f4b045a4099ea03973e3da3f1c61e2effd",
+      "post": "985b9da880db16a5c2f6906931bca9ffd8422b3e174b5d1832782e6b1108c2e6",
+      "blob": "b9ae9192418da933d06b60064d4d11eb55ec9184"
+    }
+  },
+  "patchBlob": "08ee697a78819c59900dc998fb28fa90142e2a98",
+  "design": "Filter label and live range share one caption grid row; label explicitly htmlFor useId, native select full width on row2. Range remains aria-live polite, no interactive additions; noninteractive reading order now follows visual label/range/select, tab unchanged. Only direct list spacing changes: gap8→5, padding8→6 (mobile already6), direct badge/readout p margins6→3, direct action margin8→4. Existing warning text and color incl no-geometric-conflict-reference full label preserved; no abbreviation: '干渉なし' misstates scope, '未検出' alone ambiguous and reference status must stay visible. Nested detail warning/design unchanged.",
+  "testPlan": {
+    "target": "TenantConstraintAuditPanel.test.tsx existing9 + 2 new filter static tests, tenantConstraintAuditV1 target; tsc + build later root",
+    "actual": "Pin adopted f54ec7... baseline and candidate exact build/source, Chrome same; original registered Bakery/Apparel synthetic lease fixtures df50da... unchanged; A0/B each widths1440,1281,390,320. All existing controls, selection, warnings/IDs, validation and JSON/SVG/DXF/CSV/PDF/PNG exact via existing runner, update comparison metrics to test relative closed list density rather than prior ID-fold gain (IDs now identical in A0/B). Header from same toggle bottom to first row top >=18px shorter desktop/tablet, no growth mobile. First closed 8-row list >=100px reduction desktop/tablet and >=80px mobile, other pages no growth, same exact row IDs/name/badge/readout/count/ARIA labels and order; 44px targets and no overflow, range text exact initially and after page/filter changes, empty range 0–0／0 件; select label and live range independent AX; no hidden warnings, no text or size reduction, no body scroll jumps; screenshot natural and anchored as distinct evidence. Expanded detail full text and warnings exact, closure/switch/Undo unchanged; fixed/height .1mm reads and ambiguous/conflict IDs visible. Preserve previous gates/HOLD histories; no broad visual claim."
+  }
+}
