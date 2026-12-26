@@ -1,0 +1,73 @@
+
+ RUN  v4.1.10 /workspace/scratch/ccdb7c42ce26/e1-validation-location-compact-target
+
+ ❯ src/components/ValidationLocationCompact.test.tsx (3 tests | 3 failed) 30ms
+     × shortens only the two distinct inactive visible badges and keeps exact accessible names, title and full floor chip 20ms
+     × keeps the full active label and location state for qa-source 4ms
+     × keeps the full active label and location state for qa-level 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/ValidationLocationCompact.test.tsx > validation inactive navigation badges > shortens only the two distinct inactive visible badges and keeps exact accessible names, title and full floor chip
+AssertionError: expected undefined to be '位置へ' // Object.is equality
+
+- Expected:
+"位置へ"
+
++ Received:
+undefined
+
+ ❯ src/components/ValidationLocationCompact.test.tsx:33:28
+     31|   it('shortens only the two distinct inactive visible badges and keeps…
+     32|     const html=render(null),s=row(html,'qa-source'),l=row(html,'qa-lev…
+     33|     expect(actionBadge(s)).toBe('位置へ');expect(actionBadge(l)).toBe('階を…
+       |                            ^
+     34|     expect(s).toContain(`aria-label="${sourceMessage}、位置を表示"`);
+     35|     expect(s).toContain('title="位置を表示"');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/components/ValidationLocationCompact.test.tsx > validation inactive navigation badges > keeps the full active label and location state for qa-source
+AssertionError: expected undefined to be '位置を表示中' // Object.is equality
+
+- Expected:
+"位置を表示中"
+
++ Received:
+undefined
+
+ ❯ src/components/ValidationLocationCompact.test.tsx:51:35
+     49|       const html=render(id),active=row(html,id),inactive=row(html,id==…
+     50|       const label=id==='qa-source'?'位置を表示中':`${longLevel}を表示中`;
+     51|       expect(actionBadge(active)).toBe(label);expect(active).toContain…
+       |                                   ^
+     52|       expect(active).toContain(`aria-label="${id==='qa-source'?sourceM…
+     53|       expect(active).toContain('aria-current="location"');expect(activ…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/components/ValidationLocationCompact.test.tsx > validation inactive navigation badges > keeps the full active label and location state for qa-level
+AssertionError: expected undefined to be 'QA・長い階名・LongLevelNameWithoutSpacesLon…' // Object.is equality
+
+- Expected:
+"QA・長い階名・LongLevelNameWithoutSpacesLongLevelNameWithoutSpacesLongLevelNameWithoutSpacesを表示中"
+
++ Received:
+undefined
+
+ ❯ src/components/ValidationLocationCompact.test.tsx:51:35
+     49|       const html=render(id),active=row(html,id),inactive=row(html,id==…
+     50|       const label=id==='qa-source'?'位置を表示中':`${longLevel}を表示中`;
+     51|       expect(actionBadge(active)).toBe(label);expect(active).toContain…
+       |                                   ^
+     52|       expect(active).toContain(`aria-label="${id==='qa-source'?sourceM…
+     53|       expect(active).toContain('aria-current="location"');expect(activ…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  3 failed | 11 passed (14)
+   Start at  18:06:32
+   Duration  1.85s (transform 162ms, setup 0ms, import 1.01s, tests 76ms, environment 0ms)
+
