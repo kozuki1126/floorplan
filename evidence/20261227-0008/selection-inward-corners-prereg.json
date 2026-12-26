@@ -1,0 +1,51 @@
+{
+  "scope": "STATIC distinct inward solid corner witness, adopted TRE base8d03. Old V7 phase gate HOLD remains intact. No browser/build/tests.",
+  "files": {
+    "src/components/Editor2D.tsx": {
+      "preSHA": "8342a5bf6f32863bfa32af5b1c429ed4260f0077eb8cca8fe44af2c0accab58d",
+      "preGit": "f74d54ddac6696f3b179afcaade5dd76d17527cb",
+      "postSHA": "4e95e824b17013eb3e10abded9b8a1af6a992b953f09390cf328404f31e80b6b",
+      "postGit": "dc645035a9bf35803b0f04a87b3cc51105735349"
+    },
+    "src/components/Editor2D.test.tsx": {
+      "preSHA": "0b0452132887e4d1eede10edf19c6a15c37d14df9b05d11d67ccad7bf9785271",
+      "preGit": "3e30a6e6597dbeb5833faf5a8bb82af1a8ff7f01",
+      "postSHA": "6d664afea746b42768fccc62fbac1f6fc1da17898bcdb6fa0edf5f1c0a6be3d2",
+      "postGit": "113afbb21ec9770cae6b67bfc9a6ab28504c673c"
+    }
+  },
+  "priorActual": {
+    "selection-keyline-tre-adopted-white1440-A0-v7/receipt.json": "aad3a9ff4e03291fec2583fbe888fc37a7d7306a3982c33f95bbb34dda92d5fe",
+    "selection-keyline-tre-adopted-white1440-A0-v7/selected.png": "f4eed04bf000282f2aaeff5c7e02e7e4340d41dfca00a5a201b0639a5d7dbe12",
+    "selection-keyline-tre-adopted-white1440-B-v7/receipt.json": "d86a869acc7910ea70c6b2d9ca1b2890431b5b14e46d43cca5d890f76ced8dc7",
+    "selection-keyline-tre-adopted-white1440-B-v7/selected.png": "0197a9cb559d38d608798e81b3488b3f3a4c9a0a8ef9e3b3a02213d40b8f44d9"
+  },
+  "geometryProof": {
+    "insetPx": 3.5,
+    "legPx": 5,
+    "darkStrokePx": 4.5,
+    "goldStrokePx": 2,
+    "maskStrokeRadiusPlusAA": 3.25,
+    "minSidePx": 28,
+    "centerCrossRadialRequiredPx": 14.95,
+    "edgePaintMarginPx": 0.25,
+    "minimumSameEdgeSeparationPx": 11,
+    "minimumSameEdgePaintGapPx": 4.5,
+    "whiteMeasuredScreenSides": [
+      60.29297,
+      30.14648
+    ],
+    "whiteRadialLowerBound": 24.54608312853244,
+    "hrMeasuredScreenSides": [
+      60.29297,
+      34.31675
+    ],
+    "hrRadialLowerBound": 25.595341773374503,
+    "notes": "Orthogonal local directions; closest radial point on every arm occurs at inward endpoint. Cross centerline lies inside radius10 at every rotation; including .7 cross stroke/1AA + marker2.25 stroke/1AA yields 14.95 sufficient for EVERY rotation. Compact28px square fails radial (11.85); 36px square passes radial (17.33). This conservative guard does not flicker on rotation; white/HR aspect ratios passed independent angle sweep. Existing dimension label preferred is external to fixture AABB and relocated anchors reject intersecting AABB; actual all visible text/symbol overlap must be audited, not assumed."
+  },
+  "actualPrereg": {
+    "scope": "Fresh A0 same source document + fixed origin, exact output pixels outside independent inward L paths. New B no periodic phase or previous mask. Before B freeze canonical actual source polygon × CTM and independent L geometry inset3.5 leg5, exact segment-to-pixel-square distance<=3.25, all SVG text and center-guide pixels excluded and unchanged. Explicitly require old gold perimeter unchanged, no exterior mask overlaps fixture boundary; analytic paint margin .25px; if actual clip/Fit/getBBox/rect/CTM or prior boundary raster differs HOLD.",
+    "visual": "Each corner both arms witnessed. Actual meaningful dark flank vs adjacent A0 fixture fill contrast>=3 (pale/white/gray) and gold core vs dark flank>=3, >=5 distinct meaningful pixels in each qualifying corner, >=3 of4 corners; dark fixture requires clear gold center vs old local dark fill >=3; no candidate color tuning. Pixel allow only physical inward ROI; actual arrows/fixture glyph/text unchanged outside and severe human review. Verify arbitrary rotation 37.125/45 and orthogonal 0/90; no general claim until actual. If compact square guard refuses, verify exact old visual negative.",
+    "identity": "Same source document, selection count, relayed exact IDs, normal geometry/AX/keyboard/hit/selection/Undo/off/readOnly/lock/multi/lowzoom, JSON/raw normal six+independent A3; actual all scopes required before adoption. No hidden source edit or automatic placement."
+  }
+}
