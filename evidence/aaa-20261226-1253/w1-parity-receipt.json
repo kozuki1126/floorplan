@@ -1,0 +1,128 @@
+{
+  "scope": "Actual HTMLCanvas control vs worker OffscreenCanvas + transferable RGBA + main HTMLCanvas copy, source parity only. No timing/app/WebGL/clip/hardware claim.",
+  "source": {
+    "status": "STATIC_PARITY_SOURCE_PREPARED_NOT_RUN",
+    "sourceSha256": "6660f1d71038fb67189fd12ccdcb01620e92cf29e240d77213d8e245bafc4bfb",
+    "originalSourceSha256": "25c73c9aa8a8823ba468b78c9140e263234e03fb26d76918cdf2905a41271903",
+    "workerOnlyFactoryChangedReversible": true,
+    "files": {
+      "main": {
+        "tsSha256": "dde50ebb1dd80b8c3de462762baa23f297a2b120a48555cb443b1cef2e5610e8",
+        "jsSha256": "d37a69e909391213ce0433b58b2dc3cdd25afbf5c4c54bfa29bb6156d40f8b79"
+      },
+      "worker": {
+        "tsSha256": "b05e4b84228247bac617b18506e04ad192d29950926949975f8d1ea3052d7769",
+        "jsSha256": "53dc3b4ee65b7e556bd9a296df3e7f38950315e173bf6b32e0c6eac7ea8f0000"
+      }
+    },
+    "htmlSha256": "2bc230c6b678bfcca43c9d3d72eddae926ed7d3a2c73e0bb951c1231bd106d2a",
+    "browserSha256": "78af8b346e62fd075f14f898754c867a217302095cac0efb5560f9307aff3121",
+    "scope": "A HTMLCanvas original vs B OffscreenCanvas same source via single-role transferable ArrayBuffer and exact main Canvas copy; no timing/app/GL/clip proof"
+  },
+  "expectedPriorMapHashes": {
+    "color": "d150f3756978610036697e8dea8098a8312743ad1bd628bbe0d30daf930c536f",
+    "height": "b136334fd061a8d855f27d23d8f7e939e0521cb74d00f86c5f730b4c34f62fda",
+    "roughness": "4f01ad2c735291c7c4bf97cb8ff57ac4b775a650ca04f6013ddee300f6f86512",
+    "normal": "019c934cd9f67f766289b4a18da7a466ee08bfab2b8285a09fa5a5356c03c3b4"
+  },
+  "cases": [
+    {
+      "scope": "control actual HTMLCanvas",
+      "maps": {
+        "color": {
+          "width": 512,
+          "height": 512,
+          "sha256": "d150f3756978610036697e8dea8098a8312743ad1bd628bbe0d30daf930c536f"
+        },
+        "height": {
+          "width": 512,
+          "height": 512,
+          "sha256": "b136334fd061a8d855f27d23d8f7e939e0521cb74d00f86c5f730b4c34f62fda"
+        },
+        "roughness": {
+          "width": 512,
+          "height": 512,
+          "sha256": "4f01ad2c735291c7c4bf97cb8ff57ac4b775a650ca04f6013ddee300f6f86512"
+        },
+        "normal": {
+          "width": 512,
+          "height": 512,
+          "sha256": "019c934cd9f67f766289b4a18da7a466ee08bfab2b8285a09fa5a5356c03c3b4"
+        }
+      },
+      "worldSize": 2.4,
+      "bumpScale": 0.008,
+      "normalScale": 0.2,
+      "cacheIdentity": true,
+      "arm": "A",
+      "browserVersion": "158.0.8127.0",
+      "features": {
+        "Worker": "function",
+        "OffscreenCanvas": "function"
+      }
+    },
+    {
+      "scope": "worker OffscreenCanvas actual + main raw transfer/copy parity",
+      "maps": {
+        "color": {
+          "width": 512,
+          "height": 512,
+          "sha256": "d150f3756978610036697e8dea8098a8312743ad1bd628bbe0d30daf930c536f"
+        },
+        "height": {
+          "width": 512,
+          "height": 512,
+          "sha256": "b136334fd061a8d855f27d23d8f7e939e0521cb74d00f86c5f730b4c34f62fda"
+        },
+        "roughness": {
+          "width": 512,
+          "height": 512,
+          "sha256": "4f01ad2c735291c7c4bf97cb8ff57ac4b775a650ca04f6013ddee300f6f86512"
+        },
+        "normal": {
+          "width": 512,
+          "height": 512,
+          "sha256": "019c934cd9f67f766289b4a18da7a466ee08bfab2b8285a09fa5a5356c03c3b4"
+        }
+      },
+      "workerPins": {
+        "color": "d150f3756978610036697e8dea8098a8312743ad1bd628bbe0d30daf930c536f",
+        "height": "b136334fd061a8d855f27d23d8f7e939e0521cb74d00f86c5f730b4c34f62fda",
+        "roughness": "4f01ad2c735291c7c4bf97cb8ff57ac4b775a650ca04f6013ddee300f6f86512",
+        "normal": "019c934cd9f67f766289b4a18da7a466ee08bfab2b8285a09fa5a5356c03c3b4"
+      },
+      "copyPins": {
+        "color": "d150f3756978610036697e8dea8098a8312743ad1bd628bbe0d30daf930c536f",
+        "height": "b136334fd061a8d855f27d23d8f7e939e0521cb74d00f86c5f730b4c34f62fda",
+        "roughness": "4f01ad2c735291c7c4bf97cb8ff57ac4b775a650ca04f6013ddee300f6f86512",
+        "normal": "019c934cd9f67f766289b4a18da7a466ee08bfab2b8285a09fa5a5356c03c3b4"
+      },
+      "detached": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "worldSize": 2.4,
+      "bumpScale": 0.008,
+      "normalScale": 0.2,
+      "oneRoleInFlight": true,
+      "transferBytesPerRole": 1048576,
+      "workerDifferentRawRoles": [],
+      "arm": "B",
+      "browserVersion": "158.0.8127.0",
+      "features": {
+        "Worker": "function",
+        "OffscreenCanvas": "function"
+      }
+    }
+  ],
+  "outcome": "WORKER_ACTUAL_MAP_PARITY_ONLY_PASS",
+  "checks": {
+    "allControlAndWorkerFinalRawMatchesPrior": true,
+    "workerRawMatchesPrior": true,
+    "mainCopyRawMatchesWorker": true,
+    "allTransfersDetached": true,
+    "sameCurrentBrowser": true
+  }
+}
