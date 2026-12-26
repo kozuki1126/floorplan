@@ -1,0 +1,3 @@
+# Validation issue ID duplicate bug — actual proof
+
+Current adopted MPR 320 actual 44 visible rows, 38 unique IDs, 5 duplicate groups /6 excess, actual 7 errors /29 warn /8 info, score0,41 focusable. Source re-derivation including level_ground exactly matches raw DOM ID/rule/count/message. Collisions and clearance only: other fixture a omitted by old target b/message/hash (identical SKU names and rounded clearance). Candidate compact UI not executed, old A0 HOLD preserved. Separate pair-ID fix deterministic injective rule+level+canonical both source fixture IDs; preserves count/severity/message/score/current target, no geometry or output changes; existing derived IDs migrate on revalidation. Source candidate static only pending tests.
