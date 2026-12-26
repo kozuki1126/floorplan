@@ -1,0 +1,48 @@
+{
+  "scope": "exact post-adoption W1800 root\u2192asset readout 5 paths; latest two audit scripts and docs preserved; no build/actual",
+  "base": "/workspace/scratch/ccdb7c42ce26/floorplan-recovered-repo",
+  "candidate": "/workspace/scratch/ccdb7c42ce26/w1800-adopted-model-asset-envelope-current1065",
+  "baseRuntime": 1377,
+  "candidateRuntime": 1379,
+  "baseSrc": 1063,
+  "candidateSrc": 1065,
+  "changed": [
+    {
+      "path": "src/components/ModelAssetLibraryRow.css",
+      "pre": "fa4aa8a83c21af002edd42ef433c4d1816b4b8b26ef776a30392670ebfcdea2b",
+      "post": "9eeb80e3b06779091866db284593a5757d2291368bd6df734ef19299ed48974d",
+      "git": "eee94d6d321071b180b6e9e969c0561626d320b1"
+    },
+    {
+      "path": "src/components/ModelAssetLibraryRow.tsx",
+      "pre": "576a7cd0cc3631a08d3691cd64839cd9ccfce9747a24bc09f4f8a15c6266f3a8",
+      "post": "7d06fb2d23f076a021bdec528f29f9380fd4c5355b90b0ba5512b79ccc4f805e",
+      "git": "0411e6a9a43c8c4f265bee0d282949eef7bb4b44"
+    },
+    {
+      "path": "src/components/ModelAssetRegisteredEnvelope.test.tsx",
+      "pre": null,
+      "post": "69d6cadee67ab36c9fd7767b227842c79d729f8a4d1c1ad69cb416253f52515d",
+      "git": "4de5b5416880f5b6be99842029e01496c69f6c97"
+    },
+    {
+      "path": "src/lib/builtinAssets.ts",
+      "pre": "b8f016483de1dcca3e69401d8385e369c47b3af4f835c405c81009d5298e6398",
+      "post": "06b8ce4e11520ae62e3601bdcc42b64986aeee9d5099f9c8c38a630998c68441",
+      "git": "1ae19bdc8ee394b1245c9917526922f2aff23d8e"
+    },
+    {
+      "path": "src/lib/modelAssetCardReference.ts",
+      "pre": null,
+      "post": "66c11872a08827b8105df90f49a729fc571166200e28c3f42d620f216047ff14",
+      "git": "bf5c2fa4511cb9984fdbd3fff1afba6ca9dd8286"
+    }
+  ],
+  "backlog": "69fa1e10696a5a2d69f25f2c04589266c1d794e5f09e397c1a2927052ee27ac1",
+  "ledger": "000e405b6db84dd77c8b966c7c4c92d5ad164e8ff5a6692c9dd9e90df83ec369",
+  "prospectiveDocOnlyDifference": [
+    "assets/catalog/business-asset-backlog.csv",
+    "scripts/audit-model-sku-coverage.py",
+    "scripts/test_sku_coverage.py"
+  ]
+}
