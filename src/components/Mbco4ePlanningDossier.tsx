@@ -1,10 +1,13 @@
 import type { Mbco4ePlanningReference } from '../lib/mbco4ePlanningReference';
 import type { Mbco4eAssemblyPlanningReadout } from '../lib/mbco4eAssemblyPlanningReadout';
+import type {Mbco5eReservationReadout} from '../lib/mbco5eReservationComparison';
+import type {MbcoCatalogPairReservationReadout} from '../lib/mbcoCatalogPairComparison';
+import {MbcoCatalogComparison} from './MbcoCatalogComparison';
 const dimensions=(values:readonly number[])=>values.map((v,i)=>['W','D','H'][i]+v).join(' × ')+' mm';
 const yen=(value:number)=>'¥'+value.toLocaleString('ja-JP');
 /** Read-only candidate detail for an existing unresolved gap, without placement,
  * support, model loading, geometry, state transitions, quantities or cost mutations. */
-export function Mbco4ePlanningDossier({reference:r,assemblyReadout}:{reference:Mbco4ePlanningReference;assemblyReadout?:Mbco4eAssemblyPlanningReadout|null}){
+export function Mbco4ePlanningDossier({reference:r,assemblyReadout,catalogComparison,pairReadout}:{reference:Mbco4ePlanningReference;assemblyReadout?:Mbco4eAssemblyPlanningReadout|null;catalogComparison?:Mbco5eReservationReadout|null;pairReadout?:MbcoCatalogPairReservationReadout|null}){
  const s=r.source;
  return <section data-role="mbco4e-source-dossier" data-scope={r.scope} data-admission="unregistered-reference-only" aria-label="MBCO-4E 未配置資料参考"
    style={{borderTop:'1px dashed var(--border)',paddingTop:8,marginTop:8,overflowWrap:'anywhere'}}>
@@ -37,6 +40,7 @@ export function Mbco4ePlanningDossier({reference:r,assemblyReadout}:{reference:M
    <p>MBK-4/MBKH-4Eは既存の単体参照。製品自重88kgは支持許可ではありません。支持面・接合・脚処理・熱源・給排水・荷重・安定・施工未確認。組合せを自動配置しません。</p>
   </details>
   <p><a href={s.officialProduct} target="_blank" rel="noreferrer" style={{color:'var(--accent-strong)'}}>メーカー製品・価格</a> ／ <a href={s.drawing} target="_blank" rel="noreferrer" style={{color:'var(--accent-strong)'}}>承認図06916</a> ／ <a href={s.combinationCatalog} target="_blank" rel="noreferrer" style={{color:'var(--accent-strong)'}}>公式組合せカタログ</a></p>
+  {catalogComparison&&<MbcoCatalogComparison readout={catalogComparison} pairReadout={pairReadout}/>}
   <small>未配置／需要未充足。元予約・登録済み什器・図面・数量・価格・履歴は変更しません。材料・反射・実機能・設置・法令は未認証。</small>
  </section>;
 }
