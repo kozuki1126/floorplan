@@ -1,0 +1,208 @@
+--- a/src/components/ProjectIdentityDisclosure.test.tsx
++++ b/src/components/ProjectIdentityDisclosure.test.tsx
+@@ -37,8 +37,11 @@
+     const html=render(true);
+     expect(head(html)).toContain(' open=""');
+     expect(html).toContain('<span>配置・生成</span>');
+-    expect(html).toContain('<span>建物・図面設定</span>');
+-    expect(html).toContain('<span>運用・予算・メモ</span>');
++    const initial=createDefaultProject('restaurant');
++    expect(html).toContain('<span class="project-summary-long project-summary-ax">建物・図面設定</span><span class="project-summary-short" aria-hidden="true">建物・図面</span>');
++    expect(html).toContain(`${initial.frontage} × ${initial.depth} m · H ${initial.ceilingHeight} m`);
++    expect(html).toContain('<span class="project-summary-long project-summary-ax">運用・予算・メモ</span><span class="project-summary-short" aria-hidden="true">運用・予算</span>');
++    expect(html).toContain(`来店 ${initial.expectedCustomers}人/日 · ${initial.staffCount}名`);
+     expect(html).toContain('<span>プラン名</span>');
+   });
+   it('keeps read-only and shared building warnings outside before the identity disclosure',()=>{
+--- a/src/components/ReadonlyPanels.test.tsx
++++ b/src/components/ReadonlyPanels.test.tsx
+@@ -222,11 +222,15 @@
+     );
+ 
+     expect(markup).toContain('<span>プラン名</span>');
+-    expect(markup.match(/<details class="panel-disclosure">/g)).toHaveLength(2);
+-    expect(markup).not.toContain('<details class="panel-disclosure" open=""');
+-    expect(markup).toContain('<span>建物・図面設定</span>');
++    const compact=Array.from(markup.matchAll(/<details class="panel-disclosure project-summary-compact"[^>]*>/g), m=>m[0]);
++    expect(compact).toHaveLength(3);
++    expect(compact.every(x=>!x.includes(' open=""'))).toBe(true);
++    expect(compact.map(x=>x.match(/data-role="([^"]+)"/)?.[1])).toEqual(['project-building-summary','facade-design-panel','project-operations-summary']);
++    expect(markup).toContain('<span class="project-summary-long project-summary-ax">建物・図面設定</span><span class="project-summary-short" aria-hidden="true">建物・図面</span>');
+     expect(markup).toContain(`${project.frontage} × ${project.depth} m · H ${project.ceilingHeight} m`);
+-    expect(markup).toContain('<span>運用・予算・メモ</span>');
++    expect(markup).toContain('<span class="project-summary-long">外観・ファサード</span><span class="project-summary-short" aria-hidden="true">ファサード</span>');
++    expect(markup).toContain('<span class="project-summary-long project-summary-ax">運用・予算・メモ</span><span class="project-summary-short" aria-hidden="true">運用・予算</span>');
++    expect(markup).toContain(`来店 ${project.expectedCustomers}人/日 · ${project.staffCount}名`);
+   });
+ 
+   it('compacts generation actions only on initially populated plans, without changing their labels', () => {
+--- a/src/components/Sidebar.tsx
++++ b/src/components/Sidebar.tsx
+@@ -1,5 +1,6 @@
+ import { useEffect, useRef, useState } from 'react';
+ import { ProjectIdentityDisclosure } from './ProjectIdentityDisclosure';
++import './SidebarProjectSummaryCompact.css';
+ import { BrickWall, Lock, Plus, Sparkles, Wand2, X } from 'lucide-react';
+ import { STORE_TEMPLATES, STORE_TYPE_ORDER, ZONE_KINDS, zoneKindLabel } from '../data/templates';
+ import type { FloorFinish, Selection, StoreProject, StoreType, Zone } from '../types';
+@@ -234,9 +235,9 @@
+             </select>
+           </label>
+         </ProjectIdentityDisclosure>
+-        <details className="panel-disclosure">
+-          <summary>
+-            <span>建物・図面設定</span>
++        <details className="panel-disclosure project-summary-compact" data-role="project-building-summary">
++          <summary onKeyDown={(event) => { if (event.code === 'Space') event.stopPropagation(); }}>
++            <span className="project-summary-long project-summary-ax">建物・図面設定</span><span className="project-summary-short" aria-hidden="true">建物・図面</span>
+             <span className="disclosure-summary-value">{project.frontage} × {project.depth} m · H {project.ceilingHeight} m</span>
+           </summary>
+           <div className="panel-disclosure-content">
+@@ -286,9 +287,9 @@
+             </div>
+           </div>
+         </details>
+-        <details className="panel-disclosure" data-role="facade-design-panel">
++        <details className="panel-disclosure project-summary-compact" data-role="facade-design-panel">
+           <summary aria-label={`外観・ファサード：${fullFacadeSummary}`} onKeyDown={(event) => { if (event.code === 'Space') event.stopPropagation(); }}>
+-            <span>外観・ファサード</span>
++            <span className="project-summary-long">外観・ファサード</span><span className="project-summary-short" aria-hidden="true">ファサード</span>
+             <span className="disclosure-summary-value" data-role="facade-compact-summary" title={fullFacadeSummary} style={{ whiteSpace: 'normal', overflow: 'visible', textOverflow: 'clip' }}>ガラス{facadeGlazingPercent}% · {FACADE_STYLE_SHORT[facade.style]} · {FACADE_MATERIAL_SHORT[facade.materialPreset]}</span>
+           </summary>
+           <div className="panel-disclosure-content">
+@@ -333,9 +334,9 @@
+             <p className="hint">正面は出入口のある外周辺を優先し、未配置時は道路側（図面下側）を自動選定します。全階共通のためロック階がある場合は保護されます。</p>
+           </div>
+         </details>
+-        <details className="panel-disclosure">
+-          <summary>
+-            <span>運用・予算・メモ</span>
++        <details className="panel-disclosure project-summary-compact" data-role="project-operations-summary">
++          <summary onKeyDown={(event) => { if (event.code === 'Space') event.stopPropagation(); }}>
++            <span className="project-summary-long project-summary-ax">運用・予算・メモ</span><span className="project-summary-short" aria-hidden="true">運用・予算</span>
+             <span className="disclosure-summary-value">来店 {project.expectedCustomers}人/日 · {project.staffCount}名</span>
+           </summary>
+           <div className="panel-disclosure-content">
+--- /dev/null
++++ b/src/components/SidebarProjectSummaryCompact.css
+@@ -0,0 +1,58 @@
++/* Only existing narrow mobile / wide desktop classes receive compact rows.
++ * Intermediate heading remains original direct grid child; value text nodes
++ * remain original JSX. Hidden short sibling participates in neither layout nor AX. */
++.sidebar .project-summary-compact > summary {
++  min-height: 44px;
++}
++.sidebar .project-summary-compact .project-summary-short {
++  display: none;
++}
++@media (max-width: 480px), (min-width: 1281px) {
++  .sidebar .project-summary-compact .project-summary-short {
++    display: inline;
++  }
++  .sidebar .project-summary-compact .project-summary-long:not(.project-summary-ax) {
++    display: none;
++  }
++  /* Match the existing global sr-only rule for legacy AX text in compact
++   * scope. The visible value below never uses this rule. */
++  .sidebar .project-summary-compact .project-summary-long.project-summary-ax {
++    position: absolute !important;
++    width: 1px !important;
++    height: 1px !important;
++    padding: 0 !important;
++    margin: -1px !important;
++    overflow: hidden !important;
++    clip: rect(0, 0, 0, 0) !important;
++    white-space: nowrap !important;
++    border: 0 !important;
++  }
++  .sidebar .project-summary-compact > summary {
++    grid-template-columns: max-content minmax(0, 1fr) auto;
++    align-items: center;
++    column-gap: 6px;
++    row-gap: 3px;
++    min-height: 44px;
++    padding: 7px 9px;
++  }
++  .sidebar .project-summary-compact > summary::before {
++    grid-column: 3;
++    grid-row: 1;
++  }
++  .sidebar .project-summary-compact > summary > .project-summary-short {
++    grid-column: 1;
++    grid-row: 1;
++  }
++  .sidebar .project-summary-compact > summary > .disclosure-summary-value {
++    grid-column: 2;
++    grid-row: 1;
++    min-width: 0;
++    font-size: 10.5px;
++    line-height: 1.35;
++    text-align: right;
++    white-space: normal;
++    overflow: visible;
++    overflow-wrap: anywhere;
++    text-overflow: clip;
++  }
++}
+--- /dev/null
++++ b/src/components/SidebarProjectSummaryCompact.test.tsx
+@@ -0,0 +1,59 @@
++import {describe,expect,it,vi} from 'vitest';
++import {renderToStaticMarkup} from 'react-dom/server';
++import {createDefaultProject,generateZones} from '../data/templates';
++import {Sidebar} from './Sidebar';
++import {readFileSync} from 'node:fs';
++const css=readFileSync(new URL('./SidebarProjectSummaryCompact.css', import.meta.url), 'utf8');
++const normal=createDefaultProject('restaurant');
++const p={...normal,frontage:120,depth:120,ceilingHeight:12,expectedCustomers:100000,staffCount:1000,facade:{...normal.facade!,style:'industrial' as const,materialPreset:'brushed-metal' as const,targetGlazingRatio:.92}};
++const zones=generateZones(normal);
++function render(readOnly=false,sharedStructureReadOnly=false){
++ const cb=vi.fn(),before=JSON.stringify([p,zones]);
++ const html=renderToStaticMarkup(<Sidebar project={p} zones={zones} selection={null} readOnly={readOnly} sharedStructureReadOnly={sharedStructureReadOnly} lockedLevelNames={sharedStructureReadOnly?['参考ロック階']:[]} onUpdateProject={cb} onGenerate={cb} onGenerateArchitecture={cb} onAutoFixtures={cb} onAddZone={cb} onSelect={cb}/>);
++ expect(cb).not.toHaveBeenCalled();expect(JSON.stringify([p,zones])).toBe(before);return html;
++}
++describe('only the three persistent summary rows',()=>{
++ it('keeps visible maximum readouts, old full accessible heading contents and native closed details',()=>{
++  const html=render();
++  const starts=Array.from(html.matchAll(/<details class="panel-disclosure project-summary-compact"[^>]*>/g),m=>m[0]);
++  expect(starts).toHaveLength(3);expect(starts.every(x=>!x.includes(' open=""'))).toBe(true);
++  expect(starts.map(x=>x.match(/data-role="([^"]+)"/)?.[1])).toEqual(['project-building-summary','facade-design-panel','project-operations-summary']);
++  expect(html).toContain('<span class="project-summary-long project-summary-ax">建物・図面設定</span><span class="project-summary-short" aria-hidden="true">建物・図面</span>');
++  expect(html).toContain('<span class="project-summary-long project-summary-ax">運用・予算・メモ</span><span class="project-summary-short" aria-hidden="true">運用・予算</span>');
++  expect(html).toContain('120 × 120 m · H 12 m');expect(html).toContain('来店 100000人/日 · 1000名');
++  expect(html).toContain('aria-label="外観・ファサード：インダストリアル · ヘアライン金属 · ガラス 92%"');
++  expect(html).toContain('title="インダストリアル · ヘアライン金属 · ガラス 92%"');
++  expect(html).toMatch(/data-role="facade-compact-summary"[^>]*>ガラス92% · 工業調 · ヘアライン金属<\/span>/);
++  expect(html).toContain('<span class="project-summary-long">外観・ファサード</span><span class="project-summary-short" aria-hidden="true">ファサード</span>');expect(html).toContain('<span>配置・生成</span>');expect(html).toContain('用途の凡例');
++  for(const label of ['間口','奥行','天井高','床レベル','主通路','床仕上げ','外形壁','意匠スタイル','外装材プリセット','来店/日','スタッフ','予算','条件メモ'])expect(html).toContain(label);
++  expect(html.match(/data-zone-id=/g)).toHaveLength(zones.length);
++ });
++ it('locked and shared warnings and protected fields remain outside the compact preview',()=>{
++  const locked=render(true);expect(locked).toContain('この階はロック中です。閲覧と選択のみ行えます。');expect(locked).toMatch(/<fieldset[^>]*class="panel-block"[^>]*disabled=""/);
++  const shared=render(false,true);expect(shared).toContain('id="shared-structure-lock-hint"');expect(shared).toContain('参考ロック階');
++  const frontage=shared.match(/<input[^>]*data-project-field="frontage"[^>]*>/)?.[0];expect(frontage).toContain('disabled=""');
++  const operations=shared.match(/<summary>[\s\S]*?運用・予算・メモ[\s\S]*?<\/summary>/);expect(operations).toBeTruthy();
++ });
++ it('preserves native Space toggle by isolating both project summaries from global canvas pan',()=>{
++  const source=readFileSync(new URL('./Sidebar.tsx', import.meta.url),'utf8');
++  expect(source).toContain('{project.frontage} × {project.depth} m · H {project.ceilingHeight} m');
++  expect(source).toContain('来店 {project.expectedCustomers}人/日 · {project.staffCount}名');
++  expect(source).not.toContain('const buildingSummary');expect(source).not.toContain('const operationsSummary');
++  for(const role of ['project-building-summary','project-operations-summary']){
++   const at=source.indexOf('data-role="'+role+'"');
++   expect(at).toBeGreaterThan(-1);
++   const summary=source.slice(at,source.indexOf('</summary>',at));
++   expect(summary).toContain("onKeyDown={(event) => { if (event.code === 'Space') event.stopPropagation(); }}");
++   expect(summary).not.toContain('preventDefault');
++  }
++ });
++ it('uses only locally scoped 44px minimum and never ellipsis or hidden overflow',()=>{
++  expect(css).toContain('.sidebar .project-summary-compact > summary');expect(css).toContain('min-height: 44px');expect(css).toContain('grid-template-columns: max-content minmax(0, 1fr) auto');
++  expect(css).toContain('@media (max-width: 480px), (min-width: 1281px)');
++  const tablet=css.slice(0,css.indexOf('@media (max-width: 480px)'));expect(tablet).toContain('.project-summary-short');expect(tablet).toContain('display: none');expect(tablet).not.toContain('.project-summary-long');expect(tablet).not.toContain('position:');expect(tablet).not.toContain('grid-template-columns');expect(tablet).not.toContain('font-size');
++  const visibleValue=css.slice(css.indexOf('.sidebar .project-summary-compact > summary > .disclosure-summary-value'));
++  expect(visibleValue).toContain('white-space: normal');expect(visibleValue).toContain('overflow-wrap: anywhere');expect(visibleValue).toContain('overflow: visible');expect(visibleValue).toContain('text-overflow: clip');expect(visibleValue).not.toContain('overflow: hidden');expect(visibleValue).not.toContain('ellipsis');
++  const axOnly=css.slice(css.indexOf('/* Match the existing global sr-only rule'),css.indexOf('  .sidebar .project-summary-compact > summary {',css.indexOf('/* Match the existing global sr-only rule')));
++  expect(axOnly).toContain('.project-summary-long.project-summary-ax');expect(axOnly).toContain('clip: rect(0, 0, 0, 0) !important');
++ });
++});

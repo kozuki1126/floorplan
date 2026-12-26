@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ProjectIdentityDisclosure } from './ProjectIdentityDisclosure';
+import './SidebarProjectSummaryCompact.css';
 import { BrickWall, Lock, Plus, Sparkles, Wand2, X } from 'lucide-react';
 import { STORE_TEMPLATES, STORE_TYPE_ORDER, ZONE_KINDS, zoneKindLabel } from '../data/templates';
 import type { FloorFinish, Selection, StoreProject, StoreType, Zone } from '../types';
@@ -234,9 +235,9 @@ export function Sidebar({
             </select>
           </label>
         </ProjectIdentityDisclosure>
-        <details className="panel-disclosure">
-          <summary>
-            <span>建物・図面設定</span>
+        <details className="panel-disclosure project-summary-compact" data-role="project-building-summary">
+          <summary onKeyDown={(event) => { if (event.code === 'Space') event.stopPropagation(); }}>
+            <span className="project-summary-long project-summary-ax">建物・図面設定</span><span className="project-summary-short" aria-hidden="true">建物・図面</span>
             <span className="disclosure-summary-value">{project.frontage} × {project.depth} m · H {project.ceilingHeight} m</span>
           </summary>
           <div className="panel-disclosure-content">
@@ -286,9 +287,9 @@ export function Sidebar({
             </div>
           </div>
         </details>
-        <details className="panel-disclosure" data-role="facade-design-panel">
+        <details className="panel-disclosure project-summary-compact" data-role="facade-design-panel">
           <summary aria-label={`外観・ファサード：${fullFacadeSummary}`} onKeyDown={(event) => { if (event.code === 'Space') event.stopPropagation(); }}>
-            <span>外観・ファサード</span>
+            <span className="project-summary-long">外観・ファサード</span><span className="project-summary-short" aria-hidden="true">ファサード</span>
             <span className="disclosure-summary-value" data-role="facade-compact-summary" title={fullFacadeSummary} style={{ whiteSpace: 'normal', overflow: 'visible', textOverflow: 'clip' }}>ガラス{facadeGlazingPercent}% · {FACADE_STYLE_SHORT[facade.style]} · {FACADE_MATERIAL_SHORT[facade.materialPreset]}</span>
           </summary>
           <div className="panel-disclosure-content">
@@ -333,9 +334,9 @@ export function Sidebar({
             <p className="hint">正面は出入口のある外周辺を優先し、未配置時は道路側（図面下側）を自動選定します。全階共通のためロック階がある場合は保護されます。</p>
           </div>
         </details>
-        <details className="panel-disclosure">
-          <summary>
-            <span>運用・予算・メモ</span>
+        <details className="panel-disclosure project-summary-compact" data-role="project-operations-summary">
+          <summary onKeyDown={(event) => { if (event.code === 'Space') event.stopPropagation(); }}>
+            <span className="project-summary-long project-summary-ax">運用・予算・メモ</span><span className="project-summary-short" aria-hidden="true">運用・予算</span>
             <span className="disclosure-summary-value">来店 {project.expectedCustomers}人/日 · {project.staffCount}名</span>
           </summary>
           <div className="panel-disclosure-content">

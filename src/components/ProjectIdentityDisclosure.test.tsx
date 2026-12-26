@@ -37,8 +37,11 @@ describe('project identity disclosure',()=>{
     const html=render(true);
     expect(head(html)).toContain(' open=""');
     expect(html).toContain('<span>配置・生成</span>');
-    expect(html).toContain('<span>建物・図面設定</span>');
-    expect(html).toContain('<span>運用・予算・メモ</span>');
+    const initial=createDefaultProject('restaurant');
+    expect(html).toContain('<span class="project-summary-long project-summary-ax">建物・図面設定</span><span class="project-summary-short" aria-hidden="true">建物・図面</span>');
+    expect(html).toContain(`${initial.frontage} × ${initial.depth} m · H ${initial.ceilingHeight} m`);
+    expect(html).toContain('<span class="project-summary-long project-summary-ax">運用・予算・メモ</span><span class="project-summary-short" aria-hidden="true">運用・予算</span>');
+    expect(html).toContain(`来店 ${initial.expectedCustomers}人/日 · ${initial.staffCount}名`);
     expect(html).toContain('<span>プラン名</span>');
   });
   it('keeps read-only and shared building warnings outside before the identity disclosure',()=>{

@@ -1,0 +1,102 @@
+{
+  "scope": "development candidate only; no release or branch change",
+  "baseCommit": "6fbe1a47",
+  "base": "/workspace/scratch/ccdb7c42ce26/export-compact-v2-current",
+  "candidate": "/workspace/scratch/ccdb7c42ce26/export-v2-adopted-left-responsive-current",
+  "baseBuild": "f5fb56c716ef8cec6f624a6f9ee01b8813904f0bef24664130416cc3e1004a17",
+  "candidateBuild": "74917e8f6a38fa3ed59702a4419787acbc81128cf2e47eeef8c2e19d3a873094",
+  "sourceCounts": [
+    1306,
+    1308
+  ],
+  "changes": {
+    "src/components/ProjectIdentityDisclosure.test.tsx": {
+      "pre": "33c0fb6df82252a5942bf97ad535999fa5dbe92f5b280010cbe49a10f7ef1958",
+      "post": "b2d7ad2862630aaa6543c0ce8ca10d6f69a00cb069be17ffea5a7245a66b6a1c",
+      "postGit": "d7f01e01a23c0f8660268db06d00fd76dff41e08"
+    },
+    "src/components/ReadonlyPanels.test.tsx": {
+      "pre": "60f1e1f77f3583fa67cd61e1aa9c03c6224fd79548931abf8b29ef5d66bd3e66",
+      "post": "b1e5862bc528a6e54d3d612ec457029acc4c9def85e7d68a8bc5aa1e6aa4d2aa",
+      "postGit": "c81efa28e6d080610c37962b4a27ce01887da249"
+    },
+    "src/components/Sidebar.tsx": {
+      "pre": "85d34db44ad27a8221cdd856acd82bb49fc34d2ca58b47bd3aef374d99990646",
+      "post": "a82aa8256dc973e96ef0c08abf1b45ed049e565a6825ccf1bb59e241ea6f2805",
+      "postGit": "7f0f595bcb17c7f4de3abc2112e648e00d422802"
+    },
+    "src/components/SidebarProjectSummaryCompact.css": {
+      "pre": null,
+      "post": "93871ad7092c6768179f5985850a47d87fd6640e03f2b5cb985f53ba6c2a34e8",
+      "postGit": "b21fae9a97d05b1ba7e5bd9742d54385e6759f70"
+    },
+    "src/components/SidebarProjectSummaryCompact.test.tsx": {
+      "pre": null,
+      "post": "d425776ec3da6e7ce5520be9d259a6ffa6389715e677754f81d7abcc472d206e",
+      "postGit": "e24141b01339e96c242f78a689fc3d27bdd38cdf"
+    }
+  },
+  "postFullSourcePinned": true,
+  "fullExitCode": 0,
+  "fullFiles": 371,
+  "fullTests": 3942,
+  "fullDurationSeconds": 339.11,
+  "docsIndexes": 315,
+  "docsBroken": 0,
+  "targetFiles": 5,
+  "targetTests": 51,
+  "actualCount": 558,
+  "crossCount": 113,
+  "checksByWidth": {
+    "1440": {
+      "actual": [
+        50,
+        86,
+        50
+      ],
+      "cross": 35,
+      "allPass": true
+    },
+    "481": {
+      "actual": [
+        52,
+        79,
+        52
+      ],
+      "cross": 43,
+      "allPass": true
+    },
+    "320": {
+      "actual": [
+        51,
+        87,
+        51
+      ],
+      "cross": 35,
+      "allPass": true
+    }
+  },
+  "oldHoldsPreserved": [
+    "prior allwidth NKB768 zone gain HOLD",
+    "prior responsive v1 481 geometry/pixel HOLD"
+  ],
+  "originalSourceProof8Widths": "c96dd85f06475482913cf9fbbdb0955c8ee74c4f",
+  "directNKB768Proof": "6491daeced66c64b07ed6833415eb278a11082a2",
+  "combinedProofs": {
+    "1440": "8a1c45b8b603bc3f1dc55d4ef10ca5ddc0ab7bd1",
+    "320": "023d3585b971d70950557d8d28171f7e57d4e39e",
+    "481_and_aggregate": "47611c6bea08a4c4dba1cd19b6e05dc5b9896e8d"
+  },
+  "sourcePinGit": "30cdddb75f9c84a32d8f0537e0ccb4e628832cbc",
+  "runnerGit": "a03d294a2a474cb1e29eafd29d82dce018a98361",
+  "comparatorGit": "16b089c4dbc6665f8292cc1951fbfdef6a119325",
+  "logSHA256": {
+    "left-responsive-v2-export-full.log": "ad63449be7189f33e12f12928cf727dcbd02ac1f3ed885fa3361b335f66ea1dd",
+    "left-responsive-v2-export-target.log": "97eaf21eeb5ddf0f37ed128660d3fc197da999e68b7e3cb8f6e92f1e3d996908",
+    "left-responsive-v2-export-build.log": "ffe51fd39cabb218916ba7d6c389c54fc141cb1c51fafb09a0b94b2d119cbe20",
+    "cross-through-481.json": "f75de527c253678d5ffd85e18a0d3bd7b56ed680c9003d5fc10ea49b4140a64c"
+  },
+  "memoryGuard": "2GiB min, not triggered",
+  "actualNoWebGL": true,
+  "proven": "scope only, ordinary data/exports exact; no production timing/3D claims"
+}

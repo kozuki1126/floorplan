@@ -1,0 +1,58 @@
+/* Only existing narrow mobile / wide desktop classes receive compact rows.
+ * Intermediate heading remains original direct grid child; value text nodes
+ * remain original JSX. Hidden short sibling participates in neither layout nor AX. */
+.sidebar .project-summary-compact > summary {
+  min-height: 44px;
+}
+.sidebar .project-summary-compact .project-summary-short {
+  display: none;
+}
+@media (max-width: 480px), (min-width: 1281px) {
+  .sidebar .project-summary-compact .project-summary-short {
+    display: inline;
+  }
+  .sidebar .project-summary-compact .project-summary-long:not(.project-summary-ax) {
+    display: none;
+  }
+  /* Match the existing global sr-only rule for legacy AX text in compact
+   * scope. The visible value below never uses this rule. */
+  .sidebar .project-summary-compact .project-summary-long.project-summary-ax {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+  }
+  .sidebar .project-summary-compact > summary {
+    grid-template-columns: max-content minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 6px;
+    row-gap: 3px;
+    min-height: 44px;
+    padding: 7px 9px;
+  }
+  .sidebar .project-summary-compact > summary::before {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .sidebar .project-summary-compact > summary > .project-summary-short {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .sidebar .project-summary-compact > summary > .disclosure-summary-value {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+    font-size: 10.5px;
+    line-height: 1.35;
+    text-align: right;
+    white-space: normal;
+    overflow: visible;
+    overflow-wrap: anywhere;
+    text-overflow: clip;
+  }
+}

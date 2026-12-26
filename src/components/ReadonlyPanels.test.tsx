@@ -222,11 +222,15 @@ describe('read-only panel controls', () => {
     );
 
     expect(markup).toContain('<span>プラン名</span>');
-    expect(markup.match(/<details class="panel-disclosure">/g)).toHaveLength(2);
-    expect(markup).not.toContain('<details class="panel-disclosure" open=""');
-    expect(markup).toContain('<span>建物・図面設定</span>');
+    const compact=Array.from(markup.matchAll(/<details class="panel-disclosure project-summary-compact"[^>]*>/g), m=>m[0]);
+    expect(compact).toHaveLength(3);
+    expect(compact.every(x=>!x.includes(' open=""'))).toBe(true);
+    expect(compact.map(x=>x.match(/data-role="([^"]+)"/)?.[1])).toEqual(['project-building-summary','facade-design-panel','project-operations-summary']);
+    expect(markup).toContain('<span class="project-summary-long project-summary-ax">建物・図面設定</span><span class="project-summary-short" aria-hidden="true">建物・図面</span>');
     expect(markup).toContain(`${project.frontage} × ${project.depth} m · H ${project.ceilingHeight} m`);
-    expect(markup).toContain('<span>運用・予算・メモ</span>');
+    expect(markup).toContain('<span class="project-summary-long">外観・ファサード</span><span class="project-summary-short" aria-hidden="true">ファサード</span>');
+    expect(markup).toContain('<span class="project-summary-long project-summary-ax">運用・予算・メモ</span><span class="project-summary-short" aria-hidden="true">運用・予算</span>');
+    expect(markup).toContain(`来店 ${project.expectedCustomers}人/日 · ${project.staffCount}名`);
   });
 
   it('compacts generation actions only on initially populated plans, without changing their labels', () => {
