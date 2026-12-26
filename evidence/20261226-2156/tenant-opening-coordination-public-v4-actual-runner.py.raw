@@ -1,0 +1,121 @@
+"""Public one-pair tenant opening reference; actual native UI inputs, no injected state.
+Raw normal output before/after/cross and exact direct helper replay are separate gates."""
+import argparse,hashlib,json,re,traceback,threading,http.server,socketserver,functools,copy,xml.etree.ElementTree as ET
+from pathlib import Path
+from playwright.sync_api import sync_playwright,expect
+p=argparse.ArgumentParser();p.add_argument('--source-root',type=Path,required=True);p.add_argument('--dist',type=Path,required=True);p.add_argument('--build-sha',required=True);p.add_argument('--mode',choices=['A0','B'],required=True);p.add_argument('--base',type=Path);p.add_argument('--base-receipt-sha');p.add_argument('--out',type=Path,required=True);p.add_argument('--widths',type=int,nargs='+',choices=[1440,390,320],default=[1440,390,320]);p.add_argument('--cases',nargs='+',choices=['inline','changed','offsetPlane','standalone'],default=['inline','changed','offsetPlane','standalone']);p.add_argument('--chrome',type=Path,required=True);a=p.parse_args()
+H=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+assert H(a.dist/'index.html')==a.build_sha and H(a.chrome)=='78af8b346e62fd075f14f898754c867a217302095cac0efb5560f9307aff3121'
+candidate=a.mode=='B';src={str(f.relative_to(a.source_root)):H(f)for f in (a.source_root/'src').rglob('*')if f.is_file()}
+inventory=hashlib.sha256(json.dumps(src,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+assert inventory==('7df57f1a8e938bffa6c4368e6e471408a3241759df77941505bdf9d7463b6c8f'if candidate else'fd659370d98637ff96ac07cf09837e7201afed8cc68c7efe9364df9a974599a8')
+assert bool(a.base)==candidate==bool(a.base_receipt_sha)
+base=None
+if candidate:
+ assert H(a.base/'receipt.json')==a.base_receipt_sha
+ base=json.loads((a.base/'receipt.json').read_text());assert base['pass'] and base['mode']=='A0' and base['widths']==a.widths and base['cases']==a.cases
+W=Path('/workspace/scratch/ccdb7c42ce26');template=W/'tenant2-actual-1157/A0/apparel-archived-source.json';assert H(template)=='2290fdb865a681f8087359e0b59e6e83943ddd067daa6f8ae573131ab173c01b'
+pure=W/'tenant-opening-coordination-v4-proof-2137/actual'
+pins={'inline':'1e41b6d205fa8312421183f3923cb2fc3ec49f0b9323c5ac09d16a362f363553','changed':'aba5dc4aadd00192f557e3432d07165fa3d3ec4dfb21c390aaa20da1848de119'}
+for k,v in pins.items():assert H(pure/(k+'.input.json'))==v
+a.out.mkdir(parents=True,exist_ok=False);docs={};clock='2026-12-26T00:00:00.000Z'
+for case in a.cases:
+ tag='changed'if case=='changed'else'inline';w=json.loads((pure/(tag+'.input.json')).read_text());scene=w['scene'];doc=json.loads(template.read_text());pr=doc['project']
+ for k in ('planningReference','tenantContext','tenantFrontageLayouts','ventilationMountReferencesV1','tenantAirReturnHandoffReferencesV1','tenantServiceReferenceLinksV1'):pr.pop(k,None)
+ pr.update({'id':scene['projectId'],'name':'合成テナント開口照合 QA','frontage':8,'depth':12,'ceilingHeight':2.8,'floorElevation':1.2345,'notes':'合成QA、実施工・貸主承認なし'})
+ pr['footprint']['base']['regions'][0]['outer']['points']=[{'x':0,'y':0},{'x':8,'y':0},{'x':8,'y':12},{'x':0,'y':12}]
+ if case!='standalone':pr.update({'tenantContext':scene['context'],'tenantFrontageLayouts':scene['layouts']})
+ doc['levels']=[{**l,'name':'参考階','locked':False}for l in scene['levels']];doc['walls']=scene['walls'];doc['openings']=scene['openings']
+ for k in ('fixtures','zones','obstacles','ceilings','underlays','verticalConnections'):doc[k]=[]
+ if case=='offsetPlane':
+  for pt in ('start','end'):doc['walls'][0][pt]['y']+=.0001
+ doc['updatedAt']=clock;f=a.out/(case+'-input.json');f.write_text(json.dumps(doc,ensure_ascii=False,indent=2));docs[case]=f
+rpt={'mode':a.mode,'sourceInventory':inventory,'buildSha':a.build_sha,'widths':a.widths,'cases':a.cases,'inputs':{k:H(f)for k,f in docs.items()},'clock':clock,'pass':False,'runs':{},'directReplay':'PENDING for B; separate source exact gate'}
+if base:assert base['inputs']==rpt['inputs'] and base['clock']==clock
+def persist():(a.out/'receipt.json').write_text(json.dumps(rpt,ensure_ascii=False,indent=2))
+class Quiet(http.server.SimpleHTTPRequestHandler):
+ def log_message(self,*_):pass
+srv=socketserver.TCPServer(('127.0.0.1',0),functools.partial(Quiet,directory=str(a.dist.resolve())));threading.Thread(target=srv.serve_forever,daemon=True).start()
+NORMAL={'json':'JSON プロジェクト保存','svg':'SVG図面','dxf':'DXF','pdf':'A3設計図PDF','csv':'什器表CSV','spec.csv':'仕様根拠CSV'}
+try:
+ with sync_playwright()as pw:
+  browser=pw.chromium.launch(executable_path=str(a.chrome),headless=True,args=['--no-sandbox','--disable-gpu','--disable-webgl','--disable-dev-shm-usage']);assert browser.version=='158.0.8127.0'
+  for case,source in docs.items():
+   for width in a.widths:
+    tag=case+'/'+str(width);d=a.out/case/str(width);d.mkdir(parents=True);r={'checks':{},'hashes':{},'errors':[],'downloads':[]};rpt['runs'][tag]=r;persist()
+    ctx=browser.new_context(viewport={'width':width,'height':900 if width==1440 else 740},accept_downloads=True);pg=ctx.new_page();pg.clock.set_fixed_time(clock);pg.set_default_timeout(25000);pg.on('pageerror',lambda e:r['errors'].append(str(e)));pg.on('download',lambda e:r['downloads'].append(e.suggested_filename))
+    def c(k,v):r['checks'][k]=bool(v);persist();assert v,k
+    def btn(s):return pg.get_by_role('button',name=s,exact=True)
+    def output():
+     q=pg.get_by_role('dialog',name='プロジェクト条件とゾーン',exact=True)
+     if q.count()and q.is_visible():q.get_by_role('button',name='条件パネルを閉じる',exact=True).click()
+     else:
+      z=btn('条件パネルを閉じる')
+      if z.count()==1 and z.is_visible():z.click()
+     panel=pg.locator('.right-panel')
+     if not panel.is_visible():btn('編集パネルを開く').click()
+     panel.get_by_role('tab',name='出力',exact=True).click();return panel
+    def save(loc,name):
+     expect(loc).to_have_count(1);expect(loc).to_be_enabled()
+     with pg.expect_download(timeout=90000) as e:loc.click()
+     f=d/name;e.value.save_as(str(f));r['hashes'][name]=H(f);persist();return f
+    def normal(prefix):
+     q=output().locator('[data-role="standard-plan-exports"]')
+     return {k:save(q.get_by_role('button',name=re.compile('^'+re.escape(v))),prefix+'.'+k)for k,v in NORMAL.items()}
+    def bounds(loc,name,minheight=44):
+     loc.scroll_into_view_if_needed();b=loc.bounding_box();c(name+' touch/width',b is not None and b['height']>=minheight-.1 and b['x']>=-1 and b['x']+b['width']<=width+1)
+    def openfold():
+     q=output().locator('[data-role="tenant-opening-coordination-disclosure"]');expect(q).to_have_count(1);c('default collapsed '+str(len(r['checks'])),q.get_attribute('open')is None and q.locator('[data-role=tenant-opening-coordination-form]').count()==0)
+     summary=q.locator(':scope > summary');bounds(summary,'summary '+str(len(r['checks'])));summary.click();form=q.locator('[data-role=tenant-opening-coordination-form]');expect(form).to_be_visible()
+     return q,form
+    def controls(form):
+     return [form.get_by_label('照合する概念出入口',exact=True),form.get_by_label('照合する登録開口',exact=True),form.get_by_role('checkbox',name='境界を壁芯として比較（参考）'),form.get_by_label('登録開口の所有区分',exact=True),form.get_by_label('登録開口の出典',exact=True),form.get_by_role('button',name='照合図SVGを保存',exact=True)]
+    def blank(form,suffix):
+     e,o,datum,owner,evidence,button=controls(form)
+     c(suffix+' no defaults',e.input_value()=='' and o.input_value()=='' and not datum.is_checked() and owner.input_value()=='unknown' and evidence.input_value()=='' and button.is_disabled())
+    def fill(form,suffix):
+     e,o,datum,owner,evidence,button=controls(form)
+     for loc,n in [(e,'C'),(o,'R'),(owner,'owner'),(evidence,'source'),(button,'save')]:bounds(loc,suffix+n)
+     datum_label=datum.locator('..');bounds(datum_label,suffix+'datum')
+     C=json.dumps(['e2','layout-a','entry-a'],separators=(',',':'));R=json.dumps(['wall-a','opening-a'],separators=(',',':'))
+     e.select_option(C);expect(button).to_be_disabled();o.select_option(R);expect(button).to_be_disabled();datum.check();owner.select_option('landlord');expect(button).to_be_disabled();evidence.fill('合成QA参照・承認なし')
+     return button
+    try:
+     pg.goto('http://127.0.0.1:'+str(srv.server_address[1]));q=output();q.locator('input[type=file][accept*="json"]').set_input_files(str(source));btn('読み込んで置き換える').click()
+     before=normal('before');loaded=json.loads(before['json'].read_text());original=json.loads(source.read_text())
+     c('source walls/openings exact',loaded['walls']==original['walls'] and loaded['openings']==original['openings'])
+     c('source tenant/layout exact',all(loaded['project'].get(k)==original['project'].get(k)for k in ('tenantContext','tenantFrontageLayouts')))
+     c('AOP2 stock entry retained',output().locator('[data-role=architectural-opening-disclosure]').count()==1)
+     fold=output().locator('[data-role=tenant-opening-coordination-disclosure]')
+     if not candidate or case=='standalone':
+      c('no independent UI',fold.count()==0)
+     else:
+      fold,form=openfold();blank(form,'initial');button=fill(form,'explicit')
+      if case=='offsetPlane':
+       expect(button).to_be_disabled();c('hold distinct plane',form.get_by_role('status').inner_text()=='壁芯位置・方向を確認');pg.screenshot(path=str(d/'hold.png'))
+      else:
+       expect(button).to_be_enabled();want='一致'if case=='inline'else'差あり';c('ready disposition',want in form.get_by_role('status').inner_text());button.scroll_into_view_if_needed();pg.screenshot(path=str(d/'ready.png'))
+       f=save(button,'reference.svg');tree=ET.parse(f).getroot();m=json.loads(next(n for n in tree.iter()if n.get('data-role')=='coordination-contract').text)
+       c('actual reference exact IDs and source',m['ids']=={'projectId':'project-a','tenantId':'tenant-a','levelId':'floor-a','edgeId':'e2','layoutId':'layout-a','entranceId':'entry-a','wallId':'wall-a','openingId':'opening-a'} and m['buildingOpening']['phase']=='not-recorded' and m['evidence']['target']=={'state':'reference','label':'合成QA参照・承認なし'})
+       r['pureReplay']={'loadedJsonSha':H(before['json']),'actualSvgSha':H(f),'selection':{**m['ids'],'datum':'wall-centerline-reference','targetOwner':'landlord','targetEvidence':m['evidence']['target']}}
+       fold.locator(':scope > summary').click();expect(form).to_have_count(0);fold,form=openfold();blank(form,'collapse reset')
+       button=fill(form,'second');expect(button).to_be_enabled()
+       pg.locator('button[data-group-value="viewing"]').click();fold=output().locator('[data-role=tenant-opening-coordination-disclosure]');expect(fold).to_have_count(1);expect(fold.locator('[data-role=tenant-opening-coordination-form]')).to_have_count(0)
+       fold,form=openfold();blank(form,'viewing source reset');button=fill(form,'viewing');expect(button).to_be_enabled();rfile=save(button,'reference-viewing.svg');c('read-only exact SVG',H(rfile)==H(f))
+       pg.locator('button[data-group-value="editing"]').click();fold,form=openfold();blank(form,'return does not restore')
+     after=normal('after')
+     for ext in before:
+      c('ordinary before/after '+ext,before[ext].read_bytes()==after[ext].read_bytes())
+      if base:
+       old=a.base/case/str(width)/('before.'+ext);c('ordinary cross '+ext,H(old)==base['runs'][tag]['hashes']['before.'+ext]and old.read_bytes()==before[ext].read_bytes())
+     c('no 3D',pg.locator('canvas[aria-label*="3D"]').count()==0);c('zero pageerrors',not r['errors'])
+    except Exception as e:
+     r['errors'].append(str(e)or repr(e));r['traceback']=traceback.format_exc()
+     try:pg.screenshot(path=str(d/'terminal-HOLD.png'))
+     except Exception:pass
+     persist();raise
+    finally:ctx.close();persist()
+  browser.close()
+ rpt['pass']=len(rpt['runs'])==len(docs)*len(a.widths) and all(not r['errors']and all(r['checks'].values())for r in rpt['runs'].values())
+finally:srv.shutdown();persist()
+print(json.dumps({'pass':rpt['pass'],'checks':sum(sum(r['checks'].values())for r in rpt['runs'].values()),'runs':len(rpt['runs'])},ensure_ascii=False));raise SystemExit(0 if rpt['pass']else 1)

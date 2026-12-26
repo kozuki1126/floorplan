@@ -1,0 +1,24 @@
+import {it,expect} from 'vitest';
+import {readFileSync,writeFileSync} from 'node:fs';
+import {join} from 'node:path';
+import type {FloorplanDocument} from '../types';
+import type {TenantOpeningComparisonSelectionV1} from './tenantFrontageOpeningComparisonV1';
+import {buildTenantOpeningCoordinationReferenceSvg} from './tenantOpeningCoordinationReferenceSvg';
+it('actual public downloads replay exact direct helper from exported source only',()=>{
+ const root=process.env.TENANT_COORDINATION_ACTUAL_B!;
+ const receipt=JSON.parse(readFileSync(join(root,'receipt.json'),'utf8')) as {pass:boolean;mode:string;runs:Record<string,{pureReplay?:{selection:TenantOpeningComparisonSelectionV1;actualSvgSha:string;loadedJsonSha:string}}>};
+ expect(receipt.pass).toBe(true);expect(receipt.mode).toBe('B');
+ const rows=[];
+ for(const [lane,r]of Object.entries(receipt.runs)){
+  if(!r.pureReplay)continue;
+  const d=JSON.parse(readFileSync(join(root,lane,'before.json'),'utf8')) as FloorplanDocument;
+  const scene={projectId:d.project.id,activeLevelId:r.pureReplay.selection.levelId,context:d.project.tenantContext,layouts:d.project.tenantFrontageLayouts,levels:d.levels,walls:d.walls,openings:d.openings};
+  const direct=buildTenantOpeningCoordinationReferenceSvg(scene,r.pureReplay.selection);
+  expect(direct.ok).toBe(true);if(!direct.ok)throw Error(direct.issue);
+  expect(readFileSync(join(root,lane,'reference.svg'),'utf8')).toBe(direct.svg);
+  expect(readFileSync(join(root,lane,'reference-viewing.svg'),'utf8')).toBe(direct.svg);
+  rows.push({lane,state:'actual public SVG bytes equal fresh direct helper',actualSvgSha:r.pureReplay.actualSvgSha,loadedJsonSha:r.pureReplay.loadedJsonSha});
+ }
+ expect(rows.length).toBeGreaterThan(0);
+ writeFileSync(join(root,'direct-replay-receipt.json'),JSON.stringify({pass:true,rows},null,2),{flag:'wx'});
+});
