@@ -1,6 +1,7 @@
 import { isBuiltinAssetStorageKey } from '../lib/builtinAssets';
 import './ViewPanelLevelAttributes.css';
 import './ViewPanelFacadeKpiCompact.css';
+import './ViewPanelSingleFloorVertical.css';
 import {ViewSectionBoxControls} from './ViewSectionBoxControls';
 import {ModelAssetLibraryRow} from './ModelAssetLibraryRow';
 import { useEffect, useRef, useState } from 'react';
@@ -142,6 +143,7 @@ export function ViewPanel({
     return activeLevel.elevation >= Math.min(fromElevation!, toElevation!)
       && activeLevel.elevation <= Math.max(fromElevation!, toElevation!);
   });
+  const singleFloorWithoutConnections = levels.length === 1 && Boolean(activeLevel) && otherLevels.length === 0 && verticalConnections.length === 0 && activeConnections.length === 0;
   const facade = normalizeFacadeSpecification(project.facade);
   const facadeDesignResult = activeLevel ? deriveFacadeDesign({
     project,
@@ -307,7 +309,13 @@ export function ViewPanel({
 
       <section className="panel-block" aria-label="階間接続">
         <div className="block-header"><h2>階段・EV</h2><span className="rule-tag">全館動線</span></div>
-        {otherLevels.length === 0 ? (
+        {singleFloorWithoutConnections ? (
+          <details data-role="single-floor-vertical-reference">
+            <summary onKeyDown={(event) => { if (event.key === ' ') event.stopPropagation(); }}>単一階・階間接続なし</summary>
+            <p className="hint">階を追加すると、避難・バリアフリー動線を結ぶ階段またはEVを登録できます。</p>
+            <p className="hint">全館動線は最低FL階の出入口を外部避難点とし、各乗降点までの平面経路、通行方向、バリアフリー属性を含めて評価します。</p>
+          </details>
+        ) : otherLevels.length === 0 ? (
           <p className="hint">階を追加すると、避難・バリアフリー動線を結ぶ階段またはEVを登録できます。</p>
         ) : verticalTargetLevels.length === 0 ? (
           <p className="hint" role="status">現在階からFL差 {MIN_VERTICAL_CONNECTION_RISE.toFixed(2)}m 以上の接続可能な階がありません。同一・近接FLは階間接続として登録できません。</p>
@@ -474,7 +482,7 @@ export function ViewPanel({
             </div>
           );
         })}
-        <p className="hint">全館動線は最低FL階の出入口を外部避難点とし、各乗降点までの平面経路、通行方向、バリアフリー属性を含めて評価します。</p>
+        {!singleFloorWithoutConnections && <p className="hint">全館動線は最低FL階の出入口を外部避難点とし、各乗降点までの平面経路、通行方向、バリアフリー属性を含めて評価します。</p>}
       </section>
 
       <section className="panel-block">

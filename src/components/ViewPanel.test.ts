@@ -169,6 +169,50 @@ describe('ViewPanel asset import feedback', () => {
     expect(compact.match(/min-height:\s*44px/g)).toHaveLength(1);
   });
 
+  it('discloses only the single-floor empty vertical explanatory reference, retaining all source text and unchanged project data', () => {
+    const doc = createInitialDocument(), ground=doc.levels[0];
+    const before=JSON.stringify(doc),update=vi.fn(),add=vi.fn(),remove=vi.fn();
+    const render=(levels: typeof doc.levels, verticalConnections: typeof doc.verticalConnections, readOnly=false)=>renderToStaticMarkup(createElement(ViewPanel,{
+      project:doc.project,levels,verticalConnections,activeLevelId:ground.id,
+      onActiveLevel:vi.fn(),assets:[],underlays:[],settings:doc.viewSettings,onUpdate:vi.fn(),onUpdateProject:update,
+      onTemplate:vi.fn(),onImportAsset:vi.fn(),modelImportDisabled:false,assetUsage:{},onAssignModelAsset:vi.fn(),onDeleteModelAsset:vi.fn(),
+      onUpdateUnderlay:vi.fn(),onDeleteUnderlay:vi.fn(),onAddLevel:vi.fn(),onUpdateLevel:vi.fn(),
+      onAddVerticalConnection:add,onUpdateVerticalConnection:update,onDeleteVerticalConnection:remove,readOnly,
+    }));
+    const section=(markup:string)=>markup.match(/<section[^>]*aria-label="階間接続"[^>]*>([\s\S]*?)<\/section>/)?.[1]??'';
+    for(const readOnly of [false,true]){
+      const block=section(render([ground],[],readOnly));
+      expect(block).toContain('<details data-role="single-floor-vertical-reference"><summary>単一階・階間接続なし</summary>');
+      expect(block).not.toMatch(/<details[^>]*\bopen(?:=|\s|>)/);
+      expect(block.match(/<p class="hint">/g)).toHaveLength(2);
+      expect(block).toContain("階を追加すると、避難・バリアフリー動線を結ぶ階段またはEVを登録できます。");
+      expect(block).toContain("全館動線は最低FL階の出入口を外部避難点とし、各乗降点までの平面経路、通行方向、バリアフリー属性を含めて評価します。");
+      expect(block).not.toContain('階段を追加');
+      expect(block).not.toContain('EVを追加');
+    }
+    const upper={...ground,id:'qa_upper',name:'QA 2階',elevation:3.5,locked:false};
+    const near={...upper,elevation:0.1};
+    const multi=section(render([ground,upper],[]));
+    expect(multi).not.toContain('single-floor-vertical-reference');
+    expect(multi).toContain('階段を追加');expect(multi).toContain('EVを追加');
+    expect(multi).toContain('現在階に接続する階段・EVはありません。全館検証では階間動線未接続として扱われます。');
+    const nearBlock=section(render([ground,near],[]));
+    expect(nearBlock).not.toContain('single-floor-vertical-reference');
+    expect(nearBlock).toContain('同一・近接FLは階間接続として登録できません。');
+    const connected: typeof doc.verticalConnections=[{id:'stair-qa',name:'QA階段',kind:'stair',fromLevelId:ground.id,toLevelId:upper.id,from:{x:2,y:2},to:{x:2,y:2},direction:'both',accessible:false,locked:false}];
+    for(const end of [upper,{...upper,locked:true}]){
+      const block=section(render([ground,end],connected));
+      expect(block).not.toContain('single-floor-vertical-reference');
+      expect(block).toContain('階段施工仕様');expect(block).toContain('車椅子動線にはEVを登録してください');
+      expect(block).toContain("全館動線は最低FL階の出入口を外部避難点とし、各乗降点までの平面経路、通行方向、バリアフリー属性を含めて評価します。");
+    }
+    expect(update).not.toHaveBeenCalled();expect(add).not.toHaveBeenCalled();expect(remove).not.toHaveBeenCalled();expect(JSON.stringify(doc)).toBe(before);
+    const css=nodeProcess.getBuiltinModule('fs').readFileSync(new URL('./ViewPanelSingleFloorVertical.css',import.meta.url),'utf8');
+    expect(css).toContain('.view-panel > [aria-label="階間接続"] > details[data-role="single-floor-vertical-reference"] > summary');
+    expect(css).toContain('min-height: 44px;');
+    expect(css).not.toContain('font-size');expect(css).not.toContain('display: none');expect(css).not.toContain('overflow: hidden');
+  });
+
   it('shows reusable GLBs and prevents deletion while any recovery reference remains', () => {
     const doc = createInitialDocument();
     const model: AssetModel = {

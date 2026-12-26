@@ -1,0 +1,13 @@
+/* Single-floor/no-connections informative reference only. Native marker,
+ * focus, click/keyboard and full original text remain available. */
+.view-panel > [aria-label="階間接続"] > details[data-role="single-floor-vertical-reference"] > summary {
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 12px 8px;
+  cursor: pointer;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.view-panel > [aria-label="階間接続"] > details[data-role="single-floor-vertical-reference"] > p.hint {
+  margin: 8px 0 0;
+}
