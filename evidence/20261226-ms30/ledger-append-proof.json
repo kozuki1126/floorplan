@@ -1,0 +1,29 @@
+{
+  "scope": "append one exact distinct source SKU BL061; existing 60 rows byte-identical; no registry/quantity/price/fulfillment",
+  "pre": "c7b464c3129be627d829bb5b4879c6a61a422f4d4bd8161d299dff3cfab1c077",
+  "post": "ed7cd5825da3e477d76dbe814ded177fe909d227f54ded4b22efae67a28ccf3a",
+  "newRow": {
+    "backlog_id": "BL-061",
+    "priority": "P0",
+    "family": "縦型ミキサー（BL-037関連別SKU）",
+    "need_scenarios": "ベーカリー／製菓",
+    "sample_quantity_range": "5元ミキサー仮枠各1要求・必要量未確定",
+    "maker": "株式会社愛工舎製作所",
+    "candidate_model": "MS-30",
+    "nominal_width_mm": "545",
+    "nominal_depth_mm": "790",
+    "nominal_height_mm": "1445",
+    "source_url": "https://aicohsha.co.jp/mixer/vertical-mixer/ms/",
+    "source_scope_status": "公式個別承認図C2-6490A 2025.09.04・現MS-30個別写真。W545(右ハンドル含む)/本体520、D790、H1445、基台D645、ボール上下FL914/781、31L、3φ200V1.9kW・287kgは資料値、ガード/ボール/ハンドル実操作・コード突出は別、実最大/支持/施工未確認。旧MS-25資料のW/Hを混在させない。",
+    "model_status": "blender_candidate_visual_hold",
+    "related_existing_preset": "BL-037 AS25C spiral既登録と縦型planetary別機能。MS-25 source-only。5元要求未充足。",
+    "next_gate": "2026-12-26 5元600×800枠で公称残+55/+10、AS25C566×847は+34/−47、能力/容量/用途同等ではない。個別MS-30写真の確実性でMS-25資料比較より先にsource-only原寸モデル。Raw all3LOD Near3976/Mid1360/Far480 各5draw、W545 D790 H1445、空ボウル/ガード開口/4脚/右3スポークwheelを独立確認。固定実studioは静止形態参考、鏡面曲率/金属質感/ controls 粒状の全体外観HOLD。MS25/旧AS25Cの代替設置/容量・重量支持/ボール昇降/電気・作業/清掃/施工未認証。通常登録/配置/数量/価格総額/要求充足なし。",
+    "catalog_reference_price_ex_tax_yen": "",
+    "catalog_price_observed_jst": "",
+    "catalog_price_scope": "未確認。",
+    "candidate_archive": "evidence/20261226-ms30/raw-v010-proof.zip",
+    "candidate_sha256": "36002dab185da0901fd9929dd2fe5d986ebfb0a772a296917fb9f9c10f69411f",
+    "integration_status": "raw_candidate_visual_hold_not_integrated"
+  },
+  "assetLedgerUnchanged": true
+}
