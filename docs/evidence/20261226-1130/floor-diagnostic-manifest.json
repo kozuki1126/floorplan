@@ -1,0 +1,29 @@
+{
+  "status": "STATIC_HARNESS_UNEXECUTED",
+  "exactConcreteSource": {
+    "sha256": "6660f1d71038fb67189fd12ccdcb01620e92cf29e240d77213d8e245bafc4bfb",
+    "gitBlob": "33dfce82f685524a0f2e106177293ba5b0438fac",
+    "bytes": 24609
+  },
+  "plan": {
+    "sha256": "dae78dc9a0dab68b365033a5b8eb92dc69a62a390bd3ffd668df28e5d41dbbdf",
+    "gitBlob": "ea8e29c34a9ee0996efb7a57e017f5fead11b78b",
+    "bytes": 5055
+  },
+  "files": {
+    "prepare-floor-diagnostic.mjs": {
+      "sha256": "4ba5740345b5f63ed3be8b66d115ae62e6488e9257d5e18c389bf223512a6041",
+      "gitBlob": "fbd4c50154b4436a72e4cd266ff977b31efa12d6",
+      "bytes": 8551
+    },
+    "run-floor-diagnostic.py": {
+      "sha256": "cce1ef434cdf71bab8bee905acdb593b1d2c6f9f2d7f9ce348eb7aabe6a74d36",
+      "gitBlob": "a434459f8820c30de8d76d447e3f6bfa2bbc4870",
+      "bytes": 6039
+    }
+  },
+  "onlySyntaxChecked": true,
+  "browserExecuted": false,
+  "sourceTranspiled": false,
+  "notes": "Reversible extraction via TypeScript AST plus 38 natural timing marks. 4x512\u00b2 raw independent SHA equality in 3 A/B/A cold pairs. No app, no WebGL, no clip, no thresholds changed. Actual authorization required."
+}

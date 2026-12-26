@@ -1,0 +1,44 @@
+{
+  "base": "SPF original shared panel + exact pure noodle restored (root combined later allowed)",
+  "baseReference": "spf-noodle-planning-pure-current",
+  "paths": [
+    {
+      "path": "src/components/PlanningReservationReference.tsx",
+      "pre": "d3be644d3ea74eb8b4a77a153c410f532a3a33c8",
+      "post": "1510d7e7c265f1c51302dc90404788ee34debc11"
+    },
+    {
+      "path": "src/components/NoodlePlanningComparisonPanel.tsx",
+      "pre": null,
+      "post": "440319c5e50586086e2309a1aee73483d9013b8a"
+    },
+    {
+      "path": "src/components/NoodlePlanningComparisonPanel.test.tsx",
+      "pre": null,
+      "post": "7e2722383a52eb262434188fbecfe3240c27e6d0"
+    }
+  ],
+  "guards": {
+    "src/lib/noodlePlanningComparison.ts": "194c16c506e4ac4b95377f1375abe58d8f0c661b",
+    "src/lib/noodlePlanningComparison.test.ts": "13b0a103e5590edb06c3c56cc4efc4351916e60a",
+    "src/components/Spf120PlanningDossier.tsx": "a0e0793a0f5fa7e106ffa111e8571126458b6ad8",
+    "src/lib/spf120PlanningReadout.ts": "e456be63bfd39cb6a93d331e0f17116b4f4dc6f8"
+  },
+  "replacements": [
+    [
+      "import {Spf120PlanningDossier} from './Spf120PlanningDossier';",
+      "import {Spf120PlanningDossier} from './Spf120PlanningDossier';\nimport {noodlePlanningComparison} from '../lib/noodlePlanningComparison';\nimport {NoodlePlanningComparisonPanel} from './NoodlePlanningComparisonPanel';"
+    ],
+    [
+      " const spfReference=selected?spf120PlanningReadout(reference,selected,project,status,activeLevelId):null;",
+      " const spfReference=selected?spf120PlanningReadout(reference,selected,project,status,activeLevelId):null;\n const noodleReference=selected?noodlePlanningComparison(reference,selected,project,status,activeLevelId):null;"
+    ],
+    [
+      "    {spfReference&&<Spf120PlanningDossier key={reference.origin.sourceVersion+':'+selected.key} readout={spfReference}/>}",
+      "    {spfReference&&<Spf120PlanningDossier key={reference.origin.sourceVersion+':'+selected.key} readout={spfReference}/>}\n    {noodleReference&&<NoodlePlanningComparisonPanel key={reference.origin.sourceVersion+':'+selected.key} readout={noodleReference}/>}"
+    ]
+  ],
+  "sourceDossier": "8777a579a06a61aaa32e281c9e5c22663c10c385",
+  "otherDossier": "738b12bca47dbd802f0c71116479014fb6f9bec9",
+  "scope": "STATIC no tests/build/actual. Only 1 shared panel 3 exact insertion hunks + 2 new files; preserve every other source/assets path, parent combined ViewPanel/CTA unchanged. Repo ref unchanged. UI data no output hook."
+}

@@ -1,0 +1,31 @@
+{
+  "scope": "isolated tenant audit row compact proposal, not tested; only 3 source paths",
+  "baseCommit": "95a44b97f5814fc6adb81d6e89b7e0a31b986d55",
+  "paths": [
+    {
+      "path": "src/components/TenantConstraintAuditPanel.tsx",
+      "preSha256": "207001a6b1f462707cb912b709234a89da6124e90166c109a24586785fcf3c6c",
+      "postSha256": "6a2c9b422b335aafd1fead5dbbba9ff7058b06d5da56959ef1700a43ea6bf988",
+      "preGit": "05528191e39c78baf1e0e3cc347e0f977a8c1883",
+      "postGit": "3e6e1d56b4b640adbaf1ef930b9a558df1b9941e"
+    },
+    {
+      "path": "src/components/TenantConstraintAuditPanel.css",
+      "preSha256": "c513651a67db29a5f88d72b38fba653d548d555d741dc8e0a30169f357ddcf74",
+      "postSha256": "28c41c18025dc793ffaf598cc462a9e37f4dea72083c19818d3533478b8d918f",
+      "preGit": "55a9085799dcf8270da0d8d719c2084321aec178",
+      "postGit": "451416c08f5dfefe2b1f7fc25c1d1e011a9f40ae"
+    },
+    {
+      "path": "src/components/TenantConstraintAuditPanel.test.tsx",
+      "preSha256": "4d32dfe9b4fe118a23c102db2c80d1dd6dc099c1e383521b74f8cbb2a8bf973d",
+      "postSha256": "e04f350307baa649aca1bcb47450f4f4b045a4099ea03973e3da3f1c61e2effd",
+      "preGit": "84c473bf8fad65dfb036514629628304429dccc9",
+      "postGit": "595e1314f00b264a73d46a6fd3f2dee1483de47c"
+    }
+  ],
+  "patchGit": "915306ce35ad1b99cc147bbe6cba4f634902e749",
+  "designGit": "ee93c4754ca56e80092e109e07e471111c4037f2",
+  "constraints": "Unique and non-conflict names only hide default raw ID; ambiguous/conflict/blank/duplicate always explicit. Full ID in existing expanded detail and original AX labels. Original current FL/lease numbers, uncertainty/conflict/status, selection guard, parent callbacks and filter/page state unchanged. Native buttons direct, icon and concise text, 44px preserved. No global styles or model/data/export changes.",
+  "status": "SOURCE_PATCH_STATIC_ONLY_NO_BUILD_TEST_ACTUAL"
+}

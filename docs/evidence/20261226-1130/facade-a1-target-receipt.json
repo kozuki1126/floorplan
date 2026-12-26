@@ -1,0 +1,79 @@
+{
+  "status": "VM_RECOVERED_SOURCE_EXACT_PENDING_ROOT_QUIET_TARGET_BUILD",
+  "baseRoot": "/workspace/scratch/ccdb7c42ce26/floorplan-recovered-repo",
+  "candidateRoot": "/workspace/scratch/ccdb7c42ce26/facade-a1-recovered-spf-current",
+  "baseCommit": "0db6c21f8a6be2f568697b5845510439d0946654",
+  "sourceCountBefore": 942,
+  "sourceCountAfter": 943,
+  "inventoryBefore": 1237,
+  "inventoryAfter": 1238,
+  "unchanged": 1236,
+  "changes": {
+    "src/components/ThreePreview.facadeConsolidation.test.ts": {
+      "before": null,
+      "after": {
+        "sha256": "9a3091e9d787a87a59ab8fa01bedaaff26fbe65b71ddeebd810955dc3f95f26f",
+        "gitBlob": "05111d1c3e792de2a39fb6cc7a84d2cc59794ce6",
+        "bytes": 11473
+      }
+    },
+    "src/components/ThreePreview.tsx": {
+      "before": {
+        "sha256": "66d7f05fd4ef0db2ecaebfb0a818697bea9ffe3bd79953621e99cd2652d2afd2",
+        "gitBlob": "cda86447619d41ceeda953b034a03d0762c8e96e",
+        "bytes": 1420597
+      },
+      "after": {
+        "sha256": "7d838e0cdd9233fde604de2ae29ef212ff27d8ac127e652daa0c852160f4351e",
+        "gitBlob": "b5f5a99754fd4cb501553263d74c52bb74fefe0a",
+        "bytes": 1421942
+      }
+    }
+  },
+  "input": {
+    "sha256": "cd23272ba1583fec505d20a439aae2bfd3b2e3a9767ca7db02bf968fb3f74468",
+    "gitBlob": "9da9449acd95262dc6e0e44a2d44b11003682848",
+    "bytes": 3867
+  },
+  "inputArchive": "evidence/2026-12-26/sidebar-identity-disclosure/actual/desktop-receipt-summary.zip:qa-inputs/default-empty.json",
+  "ancestorObserver": {
+    "sha256": "532362dcdf815c830799f91f4e17e1563d6c3acd7cfba8fadb9a802a5d87da66",
+    "gitBlob": "043d50a697534035a5730f0e35d7bd39b940e418",
+    "bytes": 11459
+  },
+  "recoveredObserver": {
+    "sha256": "5357ed8f1a3e1c4ed0091f89dec424d09a92e7dc12a533f7d9e5cafbae61407b",
+    "gitBlob": "015139fb34030caf86700a64aade851c6563e205",
+    "bytes": 11656
+  },
+  "sourcePinsA": {
+    "src/components/ThreePreview.tsx": "66d7f05fd4ef0db2ecaebfb0a818697bea9ffe3bd79953621e99cd2652d2afd2",
+    "src/components/ViewPanel.tsx": "0e0868c44e66808e2cebae956c79c3ab8794b95a6cc79919dcdff01afffa8d07",
+    "src/components/ViewSectionBoxControls.tsx": "6df6229b3c60fbd22b249ba50de93800dd361cb1da7dda770cdd8ff2d1f9481c",
+    "src/components/ViewSectionBoxControls.css": "b97830ed8807fdd177ffe2434e8eb6989fc3443b1cf3755d7bc727dbbee5d627",
+    "src/App.tsx": "de302073ae66617edbd54a9ffeaf4a032d1bd1bca339d59cccd3bb5d6407e33d",
+    "src/lib/threeMaterials.ts": "6660f1d71038fb67189fd12ccdcb01620e92cf29e240d77213d8e245bafc4bfb",
+    "src/lib/cooperativeJobGraph.ts": "790d0aa815ba33914d9e78b5a5bf010d9a6720da688460a131d2800b818bef4b",
+    "src/lib/businessSampleLibrary.ts": "1f14f46599f719d8b1d64c7a2722840bdfb5325c739fa4c1a7f9217677bccf80"
+  },
+  "sourcePinsB": {
+    "src/components/ThreePreview.tsx": "7d838e0cdd9233fde604de2ae29ef212ff27d8ac127e652daa0c852160f4351e",
+    "src/components/ViewPanel.tsx": "0e0868c44e66808e2cebae956c79c3ab8794b95a6cc79919dcdff01afffa8d07",
+    "src/components/ViewSectionBoxControls.tsx": "6df6229b3c60fbd22b249ba50de93800dd361cb1da7dda770cdd8ff2d1f9481c",
+    "src/components/ViewSectionBoxControls.css": "b97830ed8807fdd177ffe2434e8eb6989fc3443b1cf3755d7bc727dbbee5d627",
+    "src/App.tsx": "de302073ae66617edbd54a9ffeaf4a032d1bd1bca339d59cccd3bb5d6407e33d",
+    "src/lib/threeMaterials.ts": "6660f1d71038fb67189fd12ccdcb01620e92cf29e240d77213d8e245bafc4bfb",
+    "src/lib/cooperativeJobGraph.ts": "790d0aa815ba33914d9e78b5a5bf010d9a6720da688460a131d2800b818bef4b",
+    "src/lib/businessSampleLibrary.ts": "1f14f46599f719d8b1d64c7a2722840bdfb5325c739fa4c1a7f9217677bccf80"
+  },
+  "oldRuntimeBuildNotReusable": "Prior SPF dist e2669\u2026 unavailable after VM reset, root recovered repo dist is committed historical. Fresh A and B build exact source required before benchmark; new Chromium cohort compare A/B/A only within recovered VM, explicit executable and version.",
+  "dedicatedTarget": {
+    "status": "PASS_4_OF_4",
+    "scope": "one vitest file, maxWorkers1, nice15, no tsc/build",
+    "log": {
+      "sha256": "2f66ff0dcdc0e09c5bc62d9b6c7e15328b6f5726665caa0b8da7cff2cb66394d",
+      "gitBlob": "56f189be63af9741e1a91473a33489b46901a5fe",
+      "bytes": 247
+    }
+  }
+}
