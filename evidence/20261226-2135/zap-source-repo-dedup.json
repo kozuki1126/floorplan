@@ -1,0 +1,86 @@
+{
+  "scope": "read-only exact literal SKU leads; no modeling, registration, or demand changes",
+  "searchedRoots": [
+    "src",
+    "assets/catalog",
+    "assets/pilots",
+    "evidence",
+    "docs"
+  ],
+  "stats": {
+    "files_indexed": 5906,
+    "text_read": 2986,
+    "zip_indexed": 1682,
+    "zip_member_names_indexed": 36975,
+    "zip_metadata_read": 5616,
+    "zip_metadata_skipped": 51,
+    "zip_unreadable": 8,
+    "split_or_other_archives_not_reconstructed": 1
+  },
+  "unreadable": [
+    {
+      "path": "evidence/2026-12-26/bw186n-layout-trial-static.zip",
+      "reason": "BadZipFile"
+    },
+    {
+      "path": "evidence/2026-12-26/usf-wire-roughness-one-factor-static.zip",
+      "reason": "BadZipFile"
+    },
+    {
+      "path": "evidence/20261225-bl042-b2/BL042-C1-C2-C3-alternative-plan.zip",
+      "reason": "BadZipFile"
+    },
+    {
+      "path": "evidence/20261225-bl042-b2/BL042-C3a-macro-timeout-HOLD.zip",
+      "reason": "BadZipFile"
+    },
+    {
+      "path": "evidence/20261226-next-priority-static/fixture-locator-static.zip",
+      "reason": "BadZipFile"
+    },
+    {
+      "path": "evidence/mrey-l06/source-plan-static.zip",
+      "reason": "BadZipFile"
+    },
+    {
+      "path": "docs/evidence/20261226-frontage-fl-chain-source.zip",
+      "reason": "BadZipFile"
+    },
+    {
+      "path": "docs/evidence/20261226-lg90-60ra-source-dossier.zip",
+      "reason": "BadZipFile"
+    }
+  ],
+  "results": {
+    "A25208": {
+      "count": 0,
+      "hits": []
+    },
+    "A25209": {
+      "count": 0,
+      "hits": []
+    },
+    "A18130": {
+      "count": 0,
+      "hits": []
+    },
+    "A18630": {
+      "count": 0,
+      "hits": []
+    },
+    "A18680": {
+      "count": 0,
+      "hits": []
+    },
+    "A82480": {
+      "count": 0,
+      "hits": []
+    }
+  },
+  "limits": [
+    "case-insensitive literal matching, not aliases",
+    "archive member names indexed; only bounded metadata text read",
+    "split/other archives not reconstructed; consult exact manifest",
+    "no hit is not proof of ungenerated; source + registry + archive identity required"
+  ]
+}
