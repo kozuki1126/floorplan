@@ -25,6 +25,8 @@ import {mrsHighReservationComparison} from '../lib/mrsHighReservationComparison'
 import {MrsHighReservationComparisonPanel} from './MrsHighReservationComparisonPanel';
 import {nkbWidthReservationComparison} from '../lib/nkbWidthReservationComparison';
 import {NkbWidthReservationComparisonPanel} from './NkbWidthReservationComparisonPanel';
+import {NkbPlacementTrialPanel,type NkbPlacementTrialControls} from './NkbPlacementTrialPanel';
+import type {Nkb120PlacementTrial} from '../lib/nkb120PlacementTrial';
 import {kzLinkedReservationComparison} from '../lib/kzLinkedReservationComparison';
 import {KzLinkedReservationComparisonPanel} from './KzLinkedReservationComparisonPanel';
 import {bl008ChilledReservationComparison} from '../lib/bl008ChilledReservationComparison';
@@ -35,6 +37,7 @@ export interface PlanningReservationDisplay {
  reference: SamplePlanningReferenceV1;
  status: PlanningReferenceStatus;
  selectedKey: string|null;
+ nkbTrial?:Nkb120PlacementTrial;
 }
 export function planningGapLabel(g:SamplePlanningGap):string{
  const ids=g.backlogIds.join(' / ');
@@ -44,6 +47,7 @@ export function planningGapLabel(g:SamplePlanningGap):string{
 /** Distinct visual-only world-space layer: not a fixture, selection, fit or export entity. */
 export function PlanningReservationOverlay({display,project,activeLevelId,scale}:{display:PlanningReservationDisplay;project:StoreProject;activeLevelId:string;scale:number}){
  const {reference,status,selectedKey}=display;
+ const nkbTrial=display.nkbTrial,nkbCandidate=nkbTrial?.candidate;
  const color=status==='original-layout'?'#087ea0':'#68776f';
  return <g data-role="planning-reservation-overlay" data-reference-status={status} pointerEvents="none" aria-hidden="true">
   {reference.gaps.map(g=>{
@@ -57,9 +61,19 @@ export function PlanningReservationOverlay({display,project,activeLevelId,scale}
     {showLabel&&<text x={r.x+r.width/2} y={r.y+r.depth/2} dominantBaseline="central" textAnchor="middle" fontSize={10/scale} fontWeight={700} fill={color} style={{paintOrder:'stroke fill',stroke:'#f9fbf7',strokeWidth:3/scale}}>{label}</text>}
    </g>;
   })}
+  {nkbTrial&&nkbCandidate&&status==='original-layout'&&nkbCandidate.levelId===activeLevelId&&nkbCandidate.gapKey===selectedKey&&(()=>{
+   const c=nkbCandidate,ready=nkbTrial.state==='preview-only';
+   const cx=c.centerMm[0]/1000,cy=c.centerMm[1]/1000,nx=c.frontNormal[0],ny=c.frontNormal[1],color=ready?'#087ea0':'#b45309';
+   return <g data-role="nkb-trial-ghost" data-state={nkbTrial.state} aria-hidden="true" pointerEvents="none">
+    <polygon points={c.outline.map(p=>p.x+','+p.y).join(' ')} fill={color} fillOpacity={0.12} stroke={color} strokeDasharray="6 3" strokeWidth={2} vectorEffect="non-scaling-stroke"/>
+    <line x1={cx} y1={cy} x2={cx+nx*.24} y2={cy+ny*.24} stroke={color} strokeWidth={2} vectorEffect="non-scaling-stroke"/>
+    <polyline points={[ [cx+nx*.17-ny*.045,cy+ny*.17+nx*.045],[cx+nx*.24,cy+ny*.24],[cx+nx*.17+ny*.045,cy+ny*.17-nx*.045] ].map(p=>p.join(',')).join(' ')} fill="none" stroke={color} strokeWidth={2} vectorEffect="non-scaling-stroke"/>
+    <text x={cx} y={cy-.06} textAnchor="middle" fontSize={10/scale} fill={color} fontWeight={700} style={{paintOrder:'stroke fill',stroke:'#f9fbf7',strokeWidth:2.5/scale}}>{ready?'NKB-120 仮':'枠超過／要確認'}</text>
+   </g>;
+  })()}
  </g>;
 }
-export function PlanningReservationPanel({reference,status,project,activeLevelId,visible,selectedKey,onToggle,onSelect}:{reference:SamplePlanningReferenceV1;status:PlanningReferenceStatus;project:StoreProject;activeLevelId:string;visible:boolean;selectedKey:string|null;onToggle:()=>void;onSelect:(key:string)=>void}){
+export function PlanningReservationPanel({reference,status,project,activeLevelId,visible,selectedKey,onToggle,onSelect,nkbTrialControls}:{reference:SamplePlanningReferenceV1;status:PlanningReferenceStatus;project:StoreProject;activeLevelId:string;visible:boolean;selectedKey:string|null;onToggle:()=>void;onSelect:(key:string)=>void;nkbTrialControls?:NkbPlacementTrialControls}){
  const selected=reference.gaps.find(g=>g.key===selectedKey);
  const mbcoReference=selected?mbco4ePlanningReference(reference,selected):null;
  const assemblyReadout=selected&&mbcoReference?mbco4eAssemblyPlanningReadout(reference,selected,project,status,activeLevelId):null;
@@ -111,6 +125,7 @@ export function PlanningReservationPanel({reference,status,project,activeLevelId
     {intracNsvd2680&&<IntracNsvd2680CheckoutComparison readout={intracNsvd2680}/>}
     {mrsHighReference&&<MrsHighReservationComparisonPanel key={reference.origin.sourceVersion+':'+selected.key} readout={mrsHighReference}/>}
     {nkbWidthReference&&<NkbWidthReservationComparisonPanel key={reference.origin.sourceVersion+':'+selected.key+':'+nkbWidthReference.state} readout={nkbWidthReference}/>}
+    {nkbTrialControls&&nkbWidthReference&&<NkbPlacementTrialPanel controls={nkbTrialControls}/>}
     {kzLinkedReference&&<KzLinkedReservationComparisonPanel key={reference.origin.sourceVersion+':'+selected.key+':'+kzLinkedReference.state} readout={kzLinkedReference}/>}
     {bl008ChilledReference&&<Bl008ChilledReservationComparisonPanel key={reference.origin.sourceVersion+':'+selected.key+':'+bl008ChilledReference.state} readout={bl008ChilledReference}/>}
     {bl008ChilledReference&&<Sar450PlanningReferencePanel key={'sar450:'+reference.origin.sourceVersion+':'+selected.key+':'+bl008ChilledReference.state} readout={bl008ChilledReference}/>}

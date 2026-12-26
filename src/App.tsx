@@ -20,6 +20,9 @@ import {prepareTenantContextAuthoringSave,type TenantContextAuthoringSession,typ
 import { TenantContextPanel, type TenantContextDisplay } from './components/TenantContextReference';
 import { TenantEntranceRevealDetailDownload } from './components/TenantEntranceRevealDetailDownload';
 import { PlanningReservationPanel, type PlanningReservationDisplay } from './components/PlanningReservationReference';
+import type {NkbPlacementTrialControls} from './components/NkbPlacementTrialPanel';
+import {nkb120PlacementTrial,NKB_TRIAL_ROTATIONS,type Nkb120PlacementTrial,type NkbTrialRotation,type NkbTrialRequest} from './lib/nkb120PlacementTrial';
+import {nkbTrialAuthoringDocument,prepareNkbTrialCommit} from './lib/nkb120PlacementTransaction';
 import { planningReferenceStatus } from './lib/planningReservationReference';
 import { startTransition, useCallback, useEffect, useMemo, useReducer, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
 import type { LengthInputUnit } from './lib/units';
@@ -168,10 +171,12 @@ interface AppHistory {
   lastTime: number;
   // Ephemeral UI transaction receipt. Not part of present/past/future or document serialization.
   tenantServiceReferenceReceipt?: {requestId:number;result:TenantServiceReferenceSaveResultV1};
+  nkbTrialReceipt?: {requestId:number;ok:boolean;fixtureId?:string};
 }
 
 type HistoryAction =
   | { type: 'commit'; next: HistoryState; key?: string }
+  | {type:'commitNkbPlacementTrial';requestId:number;expectedHistory:AppHistory;issuedUpdatedAt:string;request:NkbTrialRequest;preview:Nkb120PlacementTrial;fixtureId:string}
   | { type:'commitTenantServiceReference';requestId:number;expected:HistoryState;activeLevelId:string;readOnly:boolean;
       session:TenantServiceReferenceAuthoringSessionV1;rawDraft:TenantServiceReferenceLinkV1;checkedLink:TenantServiceReferenceLinkV1 }
   | { type: 'transient'; next: HistoryState }
@@ -200,6 +205,20 @@ function serviceReferenceState(current:HistoryState,activeLevelId:string,readOnl
 }
 
 export function historyReducer(state: AppHistory, action: HistoryAction): AppHistory {
+  if(action.type==='commitNkbPlacementTrial'){
+    const receipt=(ok:boolean)=>({requestId:action.requestId,ok,...(ok?{fixtureId:action.fixtureId}:{})});
+    if(state!==action.expectedHistory)return {...state,nkbTrialReceipt:receipt(false)};
+    const current=state.present;
+    const prepared=prepareNkbTrialCommit(nkbTrialAuthoringDocument(current,action.issuedUpdatedAt),action.request,action.preview,action.fixtureId);
+    if(!prepared.ok)return {...state,nkbTrialReceipt:receipt(false)};
+    const proposed={...current,...prepared.patch};
+    // Ordinary, keyless history step. Never relax locked-level or wall-host checks.
+    const next=historyReducerCore(state,{type:'commit',next:proposed});
+    // If normalization/protection changed any old source or the precise proposed instance,
+    // reject entirely rather than silently accept a different position or data.
+    if(next===state||JSON.stringify(next.present)!==JSON.stringify(proposed))return {...state,nkbTrialReceipt:receipt(false)};
+    return {...next,...(state.tenantServiceReferenceReceipt?{tenantServiceReferenceReceipt:state.tenantServiceReferenceReceipt}:{}),nkbTrialReceipt:receipt(true)};
+  }
   if(action.type==='commitTenantServiceReference'){
     const receipt=(result:TenantServiceReferenceSaveResultV1)=>({requestId:action.requestId,result});
     // CAS against the last committed document object: another queued history
@@ -215,16 +234,17 @@ export function historyReducer(state: AppHistory, action: HistoryAction): AppHis
     // Metadata-only: never invoke fixture host normalization or topology regeneration.
     // One keyless immutable history step, same history limit/redo reset as ordinary commit.
     return {past:[...state.past,current].slice(-HISTORY_LIMIT),present:{...current,project},future:[],lastKey:null,lastTime:0,
-      tenantServiceReferenceReceipt:receipt({ok:true,linkId:checked.link.id})};
+      ...(state.nkbTrialReceipt?{nkbTrialReceipt:state.nkbTrialReceipt}:{}),tenantServiceReferenceReceipt:receipt({ok:true,linkId:checked.link.id})};
   }
   const next=historyReducerCore(state,action);
   // Keep a pending receipt across batched unrelated actions until the mounted
   // effect can settle it. It stays outside every serialized HistoryState.
-  return state.tenantServiceReferenceReceipt&&next!==state&&next.tenantServiceReferenceReceipt!==state.tenantServiceReferenceReceipt
+  const withService=state.tenantServiceReferenceReceipt&&next!==state&&next.tenantServiceReferenceReceipt!==state.tenantServiceReferenceReceipt
     ?{...next,tenantServiceReferenceReceipt:state.tenantServiceReferenceReceipt}:next;
+  return state.nkbTrialReceipt&&withService!==state&&withService.nkbTrialReceipt!==state.nkbTrialReceipt?{...withService,nkbTrialReceipt:state.nkbTrialReceipt}:withService;
 }
 
-function historyReducerCore(state:AppHistory,action:Exclude<HistoryAction,{type:'commitTenantServiceReference'}>):AppHistory{
+function historyReducerCore(state:AppHistory,action:Exclude<HistoryAction,{type:'commitTenantServiceReference'|'commitNkbPlacementTrial'}>):AppHistory{
   switch (action.type) {
     case 'commit': {
       const next = normalizeHistoryWallHosts(protectLockedLevelEdits(state.present, action.next));
@@ -3112,6 +3132,53 @@ export default function App() {
     () => makeDocument(project, zones, fixtures, obstacles, documentExtras(history.present)),
     [history.present, project, zones, fixtures, obstacles],
   );
+  // UI-only trial ownership. No geometry, type, asset, cost or history changes until
+  // explicit trial-add of one selected candidate. The memo timestamp belongs to this history.
+  const [nkbRotation,setNkbRotation]=useState<NkbTrialRotation>(0);
+  const [nkbDraft,setNkbDraft]=useState<{owner:AppHistory;request:NkbTrialRequest;preview:Nkb120PlacementTrial;issuedUpdatedAt:string}|null>(null);
+  const [nkbPending,setNkbPending]=useState(false);
+  const [nkbNotice,setNkbNotice]=useState<{projectId:string;gapKey:string;text:string;fixtureId?:string}|null>(null);
+  const nkbPendingRef=useRef<{requestId:number;fixtureId:string;projectId:string;gapKey:string}|null>(null);
+  const nkbSequence=useRef(0);
+  const nkbSelected=planningVisible&&rightTab==='view'?planningUI.selectedKey:null;
+  const nkbReadOnly=interactionMode!=='editing'||topologyPending||levels.some(l=>l.id===resolvedActiveLevelId&&l.locked)||resolvedActiveLevelId!==reference?.origin.sourceLevelId||referenceStatus!=='original-layout';
+  const nkbScope=nkbSelected!==null&&['bread1','bread2'].includes(nkbSelected)&&!!reference?.gaps.some(g=>g.key===nkbSelected&&g.backlogIds.includes('BL-028'));
+  const nkbLiveRef=useRef({history,nkbSelected,nkbScope,nkbReadOnly,nkbRotation,issuedUpdatedAt:documentValue.updatedAt});
+  nkbLiveRef.current={history,nkbSelected,nkbScope,nkbReadOnly,nkbRotation,issuedUpdatedAt:documentValue.updatedAt};
+  const nkbActiveDraft=nkbScope&&!nkbReadOnly&&nkbDraft?.owner===history&&nkbDraft.request.gapKey===nkbSelected&&nkbDraft.request.activeLevelId===resolvedActiveLevelId&&nkbDraft.request.rotationDeg===nkbRotation?nkbDraft:null;
+  useEffect(()=>{if(nkbDraft&&!nkbActiveDraft)setNkbDraft(null);},[nkbDraft,nkbActiveDraft]);
+  useEffect(()=>{
+    const pending=nkbPendingRef.current,receipt=history.nkbTrialReceipt;
+    if(!pending||!receipt||pending.requestId!==receipt.requestId)return;
+    nkbPendingRef.current=null;setNkbPending(false);setNkbDraft(null);
+    const valid=receipt.ok&&receipt.fixtureId===pending.fixtureId&&project.id===pending.projectId&&history.present.fixtures.some(f=>f.id===pending.fixtureId);
+    setNkbNotice({projectId:pending.projectId,gapKey:pending.gapKey,...(valid?{fixtureId:pending.fixtureId}:{}),text:valid?'試験1台を追加済・要求は未充足。元に戻せます。':'図面が変わりました。再選択してください。'});
+  },[history.nkbTrialReceipt,history.present,project.id]);
+  const resetNkbTrial=()=>{if(!nkbPendingRef.current){setNkbDraft(null);setNkbNotice(null);setNkbRotation(0);}};
+  const nkbControls:NkbPlacementTrialControls|undefined=nkbScope?{
+    readOnly:nkbReadOnly,rotation:nkbRotation,trial:nkbActiveDraft?.preview??null,pending:nkbPending,
+    notice:nkbNotice?.projectId===project.id&&nkbNotice.gapKey===nkbSelected&&(!nkbNotice.fixtureId||fixtures.some(f=>f.id===nkbNotice.fixtureId))?nkbNotice.text:null,
+    onRotation:angle=>{if(nkbPendingRef.current||nkbLiveRef.current.nkbReadOnly||!NKB_TRIAL_ROTATIONS.includes(angle))return;setNkbRotation(angle);setNkbDraft(null);setNkbNotice(null);},
+    onPreview:()=>{
+      const live=nkbLiveRef.current;
+      if(nkbPendingRef.current||!appMountedRef.current||interactionModeRef.current!=='editing'||live.nkbReadOnly||!live.nkbScope||!live.nkbSelected||live.history.present!==presentRef.current||activeLevelIdRef.current!==resolvedActiveLevelId)return;
+      const request:NkbTrialRequest={activeLevelId:resolvedActiveLevelId,gapKey:live.nkbSelected,rotationDeg:live.nkbRotation,readOnly:false};
+      const preview=nkb120PlacementTrial(nkbTrialAuthoringDocument(live.history.present,live.issuedUpdatedAt),request);
+      setNkbDraft({owner:live.history,request,preview,issuedUpdatedAt:live.issuedUpdatedAt});setNkbNotice(null);
+    },
+    onCancel:()=>{if(!nkbPendingRef.current){setNkbDraft(null);setNkbNotice(null);}},
+    onCommit:()=>{
+      const live=nkbLiveRef.current,draft=nkbActiveDraft;
+      if(!appMountedRef.current||nkbPendingRef.current||!draft||draft.preview.state!=='preview-only'||draft.owner!==live.history||live.history.present!==presentRef.current||activeLevelIdRef.current!==draft.request.activeLevelId||live.nkbReadOnly||interactionModeRef.current!=='editing'||live.nkbSelected!==draft.request.gapKey||live.nkbRotation!==draft.request.rotationDeg||live.issuedUpdatedAt!==draft.issuedUpdatedAt)return;
+      // Reducer independently rechecks exact current history and fingerprint. No
+      // generic automatic placement, fallback, native registry change or gap mutation.
+      const requestId=++nkbSequence.current,fixtureId=uid('fix');
+      nkbPendingRef.current={requestId,fixtureId,projectId:presentRef.current.project.id,gapKey:draft.request.gapKey};
+      setNkbPending(true);
+      dispatch({type:'commitNkbPlacementTrial',requestId,expectedHistory:live.history,issuedUpdatedAt:draft.issuedUpdatedAt,request:draft.request,preview:draft.preview,fixtureId});
+    },
+  }:undefined;
+
 
   // This is intentionally independent from the selected active-floor validation. It runs only
   // while the validation tab is open, so a green floor score cannot conceal an 82-point building.
@@ -3268,7 +3335,7 @@ export default function App() {
               levels={levels}
               verticalConnections={verticalConnections}
               project={project}
-              planningReservationDisplay={planningDisplay}
+              planningReservationDisplay={planningDisplay?{...planningDisplay,nkbTrial:nkbActiveDraft?.preview}:undefined}
               tenantContextDisplay={tenantDisplay}
               zones={activeZones}
               fixtures={activeFixtures}
@@ -3503,8 +3570,9 @@ export default function App() {
             {mobileLayout && rightTab === 'view' && viewMode==='plan' && reference && referenceStatus && <PlanningReservationPanel
               reference={reference} status={referenceStatus} project={project} activeLevelId={resolvedActiveLevelId} visible={planningVisible}
               selectedKey={planningVisible?planningUI.selectedKey:null}
-              onToggle={()=>setPlanningUI({reference,visible:!planningVisible,selectedKey:null})}
-              onSelect={key=>setPlanningUI({reference,visible:true,selectedKey:key})}
+              nkbTrialControls={nkbControls}
+              onToggle={()=>{resetNkbTrial();setPlanningUI({reference,visible:!planningVisible,selectedKey:null});}}
+              onSelect={key=>{if(key!==planningUI.selectedKey)resetNkbTrial();setPlanningUI({reference,visible:true,selectedKey:key});}}
             />}
             {rightTab === 'view' && viewMode==='plan' && <TenantContextAuthoring
               state={{projectId:project.id,context:tenantContext,levels,activeLevelId:resolvedActiveLevelId,layouts:project.tenantFrontageLayouts,readOnly:interactionMode==='viewing'||topologyPending}}
@@ -3544,8 +3612,9 @@ export default function App() {
             {!mobileLayout && rightTab === 'view' && viewMode==='plan' && reference && referenceStatus && <PlanningReservationPanel
               reference={reference} status={referenceStatus} project={project} activeLevelId={resolvedActiveLevelId} visible={planningVisible}
               selectedKey={planningVisible?planningUI.selectedKey:null}
-              onToggle={()=>setPlanningUI({reference,visible:!planningVisible,selectedKey:null})}
-              onSelect={key=>setPlanningUI({reference,visible:true,selectedKey:key})}
+              nkbTrialControls={nkbControls}
+              onToggle={()=>{resetNkbTrial();setPlanningUI({reference,visible:!planningVisible,selectedKey:null});}}
+              onSelect={key=>{if(key!==planningUI.selectedKey)resetNkbTrial();setPlanningUI({reference,visible:true,selectedKey:key});}}
             />}
             {rightTab === 'view' && viewMode==='plan' && (tenantContext!==undefined || project.tenantServiceReferenceLinksV1!==undefined || project.tenantAirReturnHandoffReferencesV1!==undefined) && <TenantServiceReferencePanel
               key={project.id+':'+(tenantContext?.id??'no-context')+':'+resolvedActiveLevelId}
