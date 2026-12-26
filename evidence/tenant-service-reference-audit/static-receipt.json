@@ -1,0 +1,33 @@
+{
+  "scope": "Tenant facility handoff/link audit CSV pure candidate only; explicit source and saved reference rows separate from price/quantity/ordinary outputs",
+  "initialPlanGit": "22150476aab93210eae14c56c57f39d498d92a13",
+  "base": "/workspace/scratch/ccdb7c42ce26/m11-detail-lg90-v3-current",
+  "readOnlyApplyCheckExit": 0,
+  "patchGit": "a6251ebcc46645851865eb47e0fd0e9b37e3c49e",
+  "patchSha256": "769d4606b7d6f2335034d4ea2ab0fac052c610ee475d02e12fa9920911a0bacf",
+  "paths": {
+    "src/lib/tenantServiceReferenceAuditCsv.ts": "2cfb85f28c21cf77c88f7f485126068b1247877269ee13de4c8e187e30e310eb",
+    "src/lib/tenantServiceReferenceAuditCsv.test.ts": "8fa713833393d0dcd7c8b625087c6524db5af76ad5985a0841de17bbec431d82"
+  },
+  "stageGit": "142a20741cd4df1aa9f2aa2a1f5d38e1f3631779",
+  "stageSha256": "05d8ea922fd1df9dfa6f521129aeb5966585609e9b949ec68b8a8d1b9cc48368",
+  "disposableProofHarnessGit": "02f6ff7ad7a2ad91dfa3325494d2406266c807f4",
+  "disposableProofHarnessSha256": "b94130b6299efea63d8ebbd2e7f8ac5d8b577bdcdbc3d8367b75d6eef89086eb",
+  "independentAuditGit": "a1717e853703d7984b0430566ccbecbd20c47834",
+  "independentAuditSha256": "f7fda2cecb7e1474dbdae6f8b488a2915db59ba94cb0cf58d7615b2e858dff7c",
+  "sourceCases": [
+    "current",
+    "stale",
+    "retained-without-context",
+    "all-pages 13",
+    "empty"
+  ],
+  "negative": [
+    "duplicate",
+    "invalid-collection",
+    "standalone-no-reference",
+    "invalid-level"
+  ],
+  "sourceFixture": "Existing P3 synthetic wall/opening/GVFR patterns, exact known water source with 0 capacity and signed coordinate, unknown exhaust/data, independent general-air-return and foreign floor record. No real source assumptions.",
+  "status": "Static only: no target/build/full/UI/browser/proof executed; no App hook; previous normal outputs unchanged by untouched paths."
+}
