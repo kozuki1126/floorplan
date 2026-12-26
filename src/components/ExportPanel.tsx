@@ -37,6 +37,7 @@ import { equipmentDrawingSvgBlob,equipmentDrawingPdfBlob } from '../lib/fixtureD
 import { buildEquipmentDrawingSvg } from '../lib/fixtureDrawingSvg';
 import { equipmentDrawingDxfBlob } from '../lib/fixtureDrawingDxf';
 import { equipmentDrawingDimensionDxfBlob } from '../lib/fixtureDrawingDxfDimension';
+import { EquipmentTitleNativePdfDownload } from './EquipmentTitleNativePdfDownload';
 import { BUSINESS_SAMPLE_CHOICES,resolveBusinessSampleSelection,loadBusinessSample } from '../lib/businessSampleLibrary';
 import './ExportPanelStandardCompact.css';
 
@@ -408,6 +409,7 @@ export function ExportPanel({ readOnly = false, document: doc, activeLevelId, va
           <button type="button" className="export-item" disabled={busy!==null||!equipmentEnabled} aria-busy={busy==='単体機器DXF（試作）'} onClick={run('単体機器DXF（試作）',()=>{if(!equipmentEnabled||!equipment)throw new Error('対象設備を確認してください');downloadBlob(equipmentDrawingDxfBlob(doc,equipment.id),`${equipmentStem(equipment.id)}_1unit-1mm_R12.dxf`);})}><span className="export-icon"><FileType2 size={15}/></span><span className="export-text">{busy==='単体機器DXF（試作）'?'書き出し中…':'単体機器DXF（試作）'}<small>R12・原寸1 unit = 1 mm・CAD取込単位mm（建築DXFはm）</small></span></button>
           <button type="button" className="export-item" disabled={busy!==null||!equipmentEnabled} aria-busy={busy==='単体寸法オブジェクトDXF（試作）'} onClick={run('単体寸法オブジェクトDXF（試作）',()=>{if(!equipmentEnabled||!equipment)throw new Error('対象設備を確認してください');downloadBlob(equipmentDrawingDimensionDxfBlob(doc,equipment.id),`${equipmentStem(equipment.id)}_native-dimensions_1unit-1mm_R12.dxf`);})}><span className="export-icon"><FileType2 size={15}/></span><span className="export-text">{busy==='単体寸法オブジェクトDXF（試作）'?'書き出し中…':'単体寸法オブジェクトDXF（試作）'}<small>R12・原寸mm・W/D/H選択計測・非連動、再編集/施工未認証</small></span></button>
         </div>
+        <EquipmentTitleNativePdfDownload document={doc} activeLevelId={activeLevelId} selection={equipmentSelection} filenameStem={equipment?equipmentStem(equipment.id):''} busy={busy} run={run}/>
       </section>
       <section className="panel-block grow">
         <h2>書き出し</h2>

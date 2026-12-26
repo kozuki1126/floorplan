@@ -1,0 +1,3 @@
+// Exact separately verified optional E1 companion.
+export const EQUIPMENT_TITLE_FONT_PACK_SHA256="5676a9e0b95126270e397c9c7f44448716eef4109f20a0c2f5182be986023d83";
+export const EQUIPMENT_TITLE_FONT_PACK_BYTES=326977;
