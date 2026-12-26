@@ -1,0 +1,26 @@
+{
+  "staticOnly": true,
+  "base": "Editor2D.tsx exact pre40f6b0dbc2574f95a3bd36555ca6e73f59d2a4d028e9d141e2a3bdf09866bf40 current source-ui-next-current and next-pro-ui-current same",
+  "paths": {
+    "src/components/Editor2D.tsx": {
+      "pre": "40f6b0dbc2574f95a3bd36555ca6e73f59d2a4d028e9d141e2a3bdf09866bf40",
+      "post": "295a28014f4d50e4cdfc9f93858dd166c696801aa04ea9ab1cd36a0de4cafd88",
+      "blob": "2b7ba63fd5cf1f70eefc561b1090e8c0167eb5bc"
+    },
+    "src/lib/editor2dFitTrace.ts": {
+      "pre": null,
+      "post": "c862a09abafaeeb361ae0fd45e46392504fe9a2a8aac21634395acdcc87a4e22",
+      "blob": "e040e508a625f7de5fc7799838163b2e960b0b82"
+    },
+    "src/lib/editor2dFitTrace.test.ts": {
+      "pre": null,
+      "post": "3dd45e0f1a8f712f3e13ede699c759c15aff73ebe02250846e9cab9a286f85af",
+      "blob": "abe3b45c1ff9e08ceda4ee61b1127ebddd36ac79"
+    }
+  },
+  "patch": "8ac4925772456ce3afcf20854518b02a5d8c6408",
+  "exactCRLFReconstruction": "978baf6b8fa603284156886a4fa8d2c1eddcfdb4",
+  "scope": "Read-only diagnostic instrumentation, no changes to fit math/geometry/state/schedule/RAF/resizing/selection/manual actions. compile flag VITE_FLOORPLAN_FIT_TRACE=1 AND query ?fitTrace=1 required; default no global/no data allocations at call sites (boolean guard). Bounded128 numeric events only from existing observed refs/rects/gates/fitElements, no extra DOM measurement and no extra frame/wait. Trace global window.__floorplanFitTrace2D.snapshot() only initialized when both flags true. Event sequence+performance timestamp, fit seed/auto trigger, revision start/stale/missing/gate retry/abort, extent + chrome/usable/next, ResizeObserver previous/client basis vs contentRect and shift, manual cancel reason. No model IDs or names. Extra overhead exists only diagnostic enabled.",
+  "target": "vitest run src/lib/editor2dFitTrace.test.ts src/components/Editor2D.test.tsx --maxWorkers=1; tsc; isolated default build and trace build separate if root quiet. No actual until root. Six pure tests bounded ring/order/snapshot/default off/invalid capacity. Existing fit tests untouched. CRLF patch root git apply check; if line ending issue, use exact reconstruction manifest read bytes/decode/replace each anchor once then verify post SHA before writing.",
+  "actual": "Use exact same source diagnostic raw original point runner sequence (old precision source load+6 exports+select+Fit+fonts). Trace build with query flag; verify a no-query smoke no global (default off) first. In two independent A0/A1 sessions on same trace build, read snapshot at exact original raw capture point and +2RAF (read-only), compare raw SVG and trace numeric sequence. Capture all trace events if <128; if first sequence >1 mark truncated and HOLD; no extra measurement/camera actions. Correlate final committed transform with last refine pass, whether stale revision by resize/manual cancels explicit seed, size basis differences, tool/status/extents changes, retry exhaustion. If cause not reproduced, HOLD, do not claim source fix; if causal, choose minimal transaction fix plan f03… and revalidate exact geometry/manual/latency. Existing strict HOLD untouched."
+}

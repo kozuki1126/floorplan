@@ -1,0 +1,179 @@
+--- a/src/components/Editor2D.tsx
++++ b/src/components/Editor2D.tsx
+@@ -1,4 +1,5 @@
+ import {checkoutCutawayDrawingReference,checkoutCutawayPlanMarks} from '../lib/checkoutCutawayDrawingReference';
++import {fitTraceEnabled2D, recordFitTrace2D} from '../lib/editor2dFitTrace';
+ import {nkb120DrawingReference,nkb120PlanMarks} from '../lib/nkb120DrawingReference';
+ import {vtb20DrawingReference,vtb20PlanMarks} from '../lib/vtb20DrawingReference';
+ import {mpr3DrawingReference,mpr3PlanMarks} from '../lib/mpr3DrawingReference';
+@@ -1342,6 +1343,7 @@
+     const container = containerRef.current;
+     if (!container || container.clientWidth <= 0 || container.clientHeight <= 0) return;
+     ++fitRevisionRef.current;
++    if(fitTraceEnabled2D)recordFitTrace2D('cancel-validation',{revision:fitRevisionRef.current,view:{...viewRef.current}});
+     const frame = requestAnimationFrame(() => {
+       validationJumpFocusRef.current = validationFocus;
+       setView((current) => ({
+@@ -1443,23 +1445,36 @@
+     if (typeof window === 'undefined' || typeof window.requestAnimationFrame !== 'function') return;
+     const revision = ++fitRevisionRef.current;
+     let expected:Viewport=viewRef.current;
++    if(fitTraceEnabled2D)recordFitTrace2D('refine-start',{revision,passes,expected:{...expected}});
+     // React commits can lag even two animation frames under load. A bounded
+     // wait must verify the real SVG pose, not consume a refinement pass using
+     // stale screen-space extents interpreted with a future view.
+     const runFitPass = (remaining: number, retriesRemaining=8) => {
+       window.requestAnimationFrame(() => window.requestAnimationFrame(() => {
+-        if (fitRevisionRef.current !== revision) return;
++        if (fitRevisionRef.current !== revision) {
++          if(fitTraceEnabled2D)recordFitTrace2D('refine-stale',{revision,activeRevision:fitRevisionRef.current,remaining,retriesRemaining});
++          return;
++        }
+         const svg = svgRef.current;
+         const currentContainer = containerRef.current;
+         const group=viewportGroupRef.current;
+-        if (!svg || !currentContainer || !group) return;
+-        const gate=renderedFitCommitGate2D(group.getAttribute('transform'),expected,retriesRemaining);
++        if (!svg || !currentContainer || !group) {
++          if(fitTraceEnabled2D)recordFitTrace2D('refine-missing-dom',{revision,remaining,retriesRemaining});
++          return;
++        }
++        const renderedTransform=group.getAttribute('transform');
++        const gate=renderedFitCommitGate2D(renderedTransform,expected,retriesRemaining);
++        if(fitTraceEnabled2D)recordFitTrace2D('commit-gate',{revision,remaining,retriesRemaining,gate,renderedTransform,expected:{...expected}});
+         if(gate!=='ready'){
+           if(gate==='retry')runFitPass(remaining,retriesRemaining-1);
+           return;
+         }
+-        const renderedExtent = unionRenderedExtents(Array.from(svg.querySelectorAll('[data-fit-extent="true"]')));
+-        if (!renderedExtent) return;
++        const fitElements = Array.from(svg.querySelectorAll('[data-fit-extent="true"]'));
++        const renderedExtent = unionRenderedExtents(fitElements);
++        if (!renderedExtent) {
++          if(fitTraceEnabled2D)recordFitTrace2D('refine-no-extent',{revision,remaining,fitElementCount:fitElements.length});
++          return;
++        }
+ 
+         const svgRect = svg.getBoundingClientRect();
+         const toolsRect = currentContainer.querySelector('.editor2d-tools')?.getBoundingClientRect();
+@@ -1484,6 +1499,7 @@
+         const changed = Math.abs(next.scale - expected.scale) > 0.01
+           || Math.abs(next.x - expected.x) > 0.25
+           || Math.abs(next.y - expected.y) > 0.25;
++        if(fitTraceEnabled2D)recordFitTrace2D('refine-measured',{revision,remaining,fitElementCount:fitElements.length,expected:{...expected},svg:{left:svgRect.left,top:svgRect.top,width:svgRect.width,height:svgRect.height},tools:toolsRect?{top:toolsRect.top,bottom:toolsRect.bottom,width:toolsRect.width,height:toolsRect.height}:null,status:statusRect?{top:statusRect.top,bottom:statusRect.bottom,width:statusRect.width,height:statusRect.height}:null,extent:{...renderedExtent},usable:{left:gutter,top:top-svgRect.top,right:svgRect.width-gutter,bottom:bottom-svgRect.top},next:{...next},changed});
+         if (!changed) return;
+         expected=next;
+         viewRef.current = next;
+@@ -1508,12 +1524,14 @@
+       x: (w - width * scale) / 2 - footprintGeometry.bounds.x * scale,
+       y: (h - depth * scale) / 2 - footprintGeometry.bounds.y * scale,
+     };
++    if(fitTraceEnabled2D)recordFitTrace2D('full-seed',{revisionBefore:fitRevisionRef.current,widthPx:w,heightPx:h,footprint:{width,depth,x:footprintGeometry.bounds.x,y:footprintGeometry.bounds.y},pad,view:{...initialView}});
+     viewRef.current = initialView;
+     setView(initialView);
+     refineRenderedFit(4);
+   }, [footprintGeometry.bounds.depth, footprintGeometry.bounds.width, footprintGeometry.bounds.x, footprintGeometry.bounds.y, refineRenderedFit]);
+ 
+   useEffect(() => {
++    if(fitTraceEnabled2D)recordFitTrace2D('auto-fit-trigger',{revision:fitRevisionRef.current});
+     fitView();
+   }, [fitView]);
+ 
+@@ -1521,14 +1539,17 @@
+     const container = containerRef.current;
+     if (!container || typeof ResizeObserver === 'undefined') return;
+     let previous = { width: container.clientWidth, height: container.clientHeight };
++    if(fitTraceEnabled2D)recordFitTrace2D('resize-observer-start',{revision:fitRevisionRef.current,previous:{...previous}});
+     const observer = new ResizeObserver(([entry]) => {
+       const { width, height } = entry.contentRect;
+       const dx = (width - previous.width) / 2;
+       const dy = (height - previous.height) / 2;
++      if(fitTraceEnabled2D)recordFitTrace2D('resize-observed',{revision:fitRevisionRef.current,previous:{...previous},contentRect:{width,height},dx,dy,current:{...viewRef.current}});
+       previous = { width, height };
+       if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5) {
+         const current = viewRef.current;
+         const next = { ...current, x: current.x + dx, y: current.y + dy };
++        if(fitTraceEnabled2D)recordFitTrace2D('resize-shift',{revisionBefore:fitRevisionRef.current,current:{...current},next:{...next}});
+         viewRef.current = next;
+         setView(next);
+         // Keep fixed-pixel exterior notes and stair/EV tags inside the newly
+@@ -1634,6 +1655,7 @@
+     const normalizedDelta = clamp(event.deltaY * modeFactor, -240, 240);
+     const factor = Math.exp(-normalizedDelta * 0.0018);
+     ++fitRevisionRef.current;
++    if(fitTraceEnabled2D)recordFitTrace2D('cancel-wheel',{revision:fitRevisionRef.current,view:{...viewRef.current}});
+     setView((prev) => {
+       const scale = clamp(prev.scale * factor, 2, 400);
+       const px = event.clientX - rect.left;
+@@ -1650,6 +1672,7 @@
+     const px = container.clientWidth / 2;
+     const py = container.clientHeight / 2;
+     ++fitRevisionRef.current;
++    if(fitTraceEnabled2D)recordFitTrace2D('cancel-zoom',{revision:fitRevisionRef.current,view:{...viewRef.current}});
+     setView((previous) => {
+       const scale = clamp(previous.scale * factor, 2, 400);
+       const mx = (px - previous.x) / previous.scale;
+@@ -1679,6 +1702,7 @@
+     if(!result)return false;
+     // Explicit focus never triggers global extents refinement nor document/selection writes.
+     ++fitRevisionRef.current;
++    if(fitTraceEnabled2D)recordFitTrace2D('cancel-focus',{revision:fitRevisionRef.current,view:{...viewRef.current}});
+     closeOverlapPanel();
+     viewRef.current=result.view;
+     setView(result.view);
+@@ -2175,6 +2199,7 @@
+     }
+     if (drag.mode === 'pan') {
+       ++fitRevisionRef.current;
++      if(fitTraceEnabled2D)recordFitTrace2D('cancel-pan',{revision:fitRevisionRef.current,view:{...viewRef.current}});
+       setView({
+         ...drag.startView,
+         x: drag.startView.x + (event.clientX - drag.startClientX),
+--- /dev/null
++++ b/src/lib/editor2dFitTrace.ts
+@@ -0,0 +1,26 @@
++/** Opt-in diagnostic only. No measurements, scheduling, or camera mutation. */
++export type FitTraceEvent2D=Readonly<{sequence:number;atMs:number;kind:string;data:Readonly<Record<string,unknown>>}>;
++export function createFitTraceBuffer2D(capacity=128,now:()=>number=()=>performance.now()){
++  if(!Number.isInteger(capacity)||capacity<1||capacity>256)throw new RangeError('invalid fit trace capacity');
++  let sequence=0;
++  const events:FitTraceEvent2D[]=[];
++  return {
++    record(kind:string,data:Readonly<Record<string,unknown>>){
++      events.push({sequence:++sequence,atMs:now(),kind,data});
++      if(events.length>capacity)events.shift();
++    },
++    snapshot():readonly FitTraceEvent2D[]{return events.slice();},
++  };
++}
++export const fitTraceEnabled2D=import.meta.env.VITE_FLOORPLAN_FIT_TRACE==='1'
++  &&typeof window!=='undefined'&&new URLSearchParams(window.location.search).get('fitTrace')==='1';
++type TraceWindow=Window & {__floorplanFitTrace2D?:{snapshot:()=>readonly FitTraceEvent2D[]}};
++let buffer:ReturnType<typeof createFitTraceBuffer2D>|undefined;
++export function recordFitTrace2D(kind:string,data:Readonly<Record<string,unknown>>){
++  if(!fitTraceEnabled2D)return;
++  if(!buffer){
++    buffer=createFitTraceBuffer2D();
++    (window as TraceWindow).__floorplanFitTrace2D={snapshot:buffer.snapshot};
++  }
++  buffer.record(kind,data);
++}
+--- /dev/null
++++ b/src/lib/editor2dFitTrace.test.ts
+@@ -0,0 +1,15 @@
++import {describe,expect,it} from 'vitest';
++import {createFitTraceBuffer2D,fitTraceEnabled2D} from './editor2dFitTrace';
++describe('bounded fit event observer',()=>{
++ it('is off in normal test and production-like non-browser imports',()=>{expect(fitTraceEnabled2D).toBe(false);});
++ it('retains ordered bounded events and monotonic sequence, no scheduling',()=>{
++  let now=10;const b=createFitTraceBuffer2D(2,()=>now++);
++  b.record('seed',{revision:1});b.record('resize',{width:840});b.record('gate',{ready:true});
++  expect(b.snapshot()).toEqual([{sequence:2,atMs:11,kind:'resize',data:{width:840}},{sequence:3,atMs:12,kind:'gate',data:{ready:true}}]);
++ });
++ it('snapshot array cannot mutate observer buffer structure',()=>{
++  const b=createFitTraceBuffer2D(1,()=>0);b.record('seed',{revision:2});const snap=b.snapshot();
++  b.record('stale',{revision:3});expect(snap).toHaveLength(1);expect(snap[0].kind).toBe('seed');expect(b.snapshot()[0].kind).toBe('stale');
++ });
++ it.each([0,257,1.5])('rejects unsafe capacity %s',n=>{expect(()=>createFitTraceBuffer2D(n)).toThrow(RangeError);});
++});
+
