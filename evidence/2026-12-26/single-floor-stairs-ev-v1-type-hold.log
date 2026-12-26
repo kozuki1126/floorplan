@@ -1,0 +1,8 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> floorplan@3.0.0 build
+> tsc --noEmit -p tsconfig.app.json && vite build
+
+src/components/ViewPanel.test.ts(179,98): error TS2769: No overload matches this call.
+  The last overload gave the following error.
+    Object literal may only specify known properties, and 'onDeleteLevel' does not exist in type 'Attributes & ViewPanelProps'.

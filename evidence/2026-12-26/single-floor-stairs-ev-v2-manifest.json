@@ -1,0 +1,47 @@
+{
+  "status": "STATIC_V2_TEST_ONLY_TYPE_FIX",
+  "base": "/workspace/scratch/ccdb7c42ce26/sar450-m12-facade-kpi-select44-current1020-v2",
+  "baseBuild": "3f082762af6b505fe49d9f93eb56912239a618c596793a1060f91fccf606bc57",
+  "scope": "Exact single floor and zero connections informative paragraphs only; native details, all original texts expanded; multi warning/control DOM untouched; no model source or output changes",
+  "baselineReceipts": {
+    "7case52": "696b170fb8fb59ebf9deed38dd89a3168f450d66d9b3f772163397971dbf5fee",
+    "3width39": "d32c0ad822a3132d2dd8084341bb8c23a04a3c20d82930a8e47b1548a8b3b558"
+  },
+  "predeclaredNavigationGate": "all widths tab-top first/all distance >=24px reduction; 390/320 facade-anchor both first/all >=24px reduction except first390 prior6.09 requires zero; 1440 facade distance0 stays0; no 320 visible-count gain claim; exact prior source, AX and outputs; multi negative DOM/control exact; 44 summary keyboard disclosure.",
+  "files": {
+    "src/components/ViewPanel.tsx": {
+      "pre": {
+        "sha256": "435f2238c8790696fa235d62cc6a99695df6a5af3596c4f908ab26f1c98b7120",
+        "git": "4639a16477c1b76f7fb7a615f5f69dfc33b55622"
+      },
+      "post": {
+        "sha256": "05074601f8917ae472bf73b889be2d175c6a20f1dce005140a03362596a42165",
+        "git": "e42326bc7b264d5d00d8b02c4755c1e5e8737d31"
+      }
+    },
+    "src/components/ViewPanel.test.ts": {
+      "pre": {
+        "sha256": "15f767b42cf36a25aa2ef525497550547b0c290a5ab54fad02a4b60806bb7ebc",
+        "git": "a1cb9a550a73dc57c6618737737662bd39dc823b"
+      },
+      "post": {
+        "sha256": "7bae89a4db16df7b51a9c1e4742a71e62ddcda0cf329814aa0d74abb7046810e",
+        "git": "745106358a7ac44b2fc48a943392ae91b22a41ff"
+      }
+    },
+    "src/components/ViewPanelSingleFloorVertical.css": {
+      "pre": null,
+      "post": {
+        "sha256": "e58bafc7ee6f7cb5e30f695be61f00de6e3cbee4aa1692b811b7389546b74f50",
+        "git": "43f6c49c714eca84d76867800f4de0f72a81b2bb"
+      }
+    }
+  },
+  "initialTSCHold": {
+    "logSHA256": "35d636b562c312845d02e6040f6a4b86cea6d4a742f3524e5f17ddf27cbbcc2d",
+    "logGit": "33ea785234052598c6f94ead4cea21c041598257",
+    "reason": "TS2769 onDeleteLevel does not exist in ViewPanelProps",
+    "initialTarget17PASS": "e591a8371ffeaa354e8eb601123562307d2bcfe0",
+    "oldTestGit": "23b0ef8bfdaedb2c47d023a12fac17c62ccf7d11"
+  }
+}
