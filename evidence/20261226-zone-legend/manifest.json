@@ -1,0 +1,710 @@
+{
+  "status": "ACTUAL_ALL_PASS_ROOT_FULL_ADOPTION_SEPARATE",
+  "baseBuild": "70ac6ab8af6367a4fc18d7942334fcf9df1be299e09c559e93402af318fc7aeb",
+  "candidateBuild": "d3f58244e3a5ead16072ed24212d1935ce545228ac2ef0810a2291cd7f9db002",
+  "pin": "3545542e7491b81990c6302672ddfd816425567e",
+  "runner": "45b807c56dd3dc7decf5f242e668195d4d106201",
+  "crossRunner": "11ee882a50904354612b8267ee45a38168cd53d7",
+  "sourcePaths": [
+    "src/components/Sidebar.tsx",
+    "src/components/SidebarZoneLegendDisclosure.css",
+    "src/components/SidebarZoneLegendDisclosure.test.tsx"
+  ],
+  "sourceCandidateManifest": "11ea7e1502b5acdcb0ea6fb0e4585098f2141398",
+  "historicalHolds": {
+    "oldA0RegexShadow": "b74860707bb4c6c164a17305a4f1d9c61aab1477",
+    "oldA0NKB320ImmediateSelectionRestore": "be25531e2c5bb2847ef280b21a1a4ac8687890c6",
+    "firstCurrentActualThresholdLocator": "6f1e3f65beb6304f6858725ddd3b71336329ed8a"
+  },
+  "baselineDiscovery": [
+    "4bff46ce9a01cb0f1fa7b0f313b1f7f3ed4f743b",
+    "4c15173e573a63ff56cc7f40acf24a9958f63845"
+  ],
+  "archiveScope": "Content-addressed exact originals; all stored original filenames, SHA256, and bytes verified recoverable across all lanes; no payload normalization.",
+  "archives": {
+    "desktop-bakery-nkb120-display-trial-1440-raw.zip": {
+      "git": "a0b5f7ca8329a1129670497bd78ae74f6a0db606",
+      "sha256": "1ee999ceea037d1110784983be026af8b1423a01562d0963f46f0ecbb03b9495",
+      "bytes": 436411
+    },
+    "desktop-bakery-nkb120-display-trial-1440-screens.zip": {
+      "git": "238548c9da769e0de2cdb5c23eb75ec358dee80e",
+      "sha256": "30f5cc7783c79faaf98e9193d510c9209f22e3b6f898dcb7192be09cf7e9310d",
+      "bytes": 1956018
+    },
+    "desktop-mini-super-mpr3-receiving-trial-1281-A0-desktop-screens.zip": {
+      "git": "020f6a3fab323070cd481b3891cdc1750ad2c9cb",
+      "sha256": "4f05bb523aa5769d9a20c2a29f29981d70aac80971d5ce2386260869a838f5d3",
+      "bytes": 1168432
+    },
+    "desktop-mini-super-mpr3-receiving-trial-1281-A1-desktop-screens.zip": {
+      "git": "9c6dcb4aa65fa83299590d29541e3450f55916e2",
+      "sha256": "31aae20a61c23d1cbef67ad7bf2e26a4d1bfcdf05046dc76aa4878c9062c9257",
+      "bytes": 1168534
+    },
+    "desktop-mini-super-mpr3-receiving-trial-1281-B-desktop-screens.zip": {
+      "git": "8115b931ced60cda8dc2ed4db7d50e74aef42255",
+      "sha256": "bad894ea9576350691920c429defc0624220d0a20bdc5ac3676ce24ed7221edf",
+      "bytes": 2014830
+    },
+    "desktop-mini-super-mpr3-receiving-trial-1281-raw.zip": {
+      "git": "3a8b1e1335ddfa558a67e00c341bae1246f0909f",
+      "sha256": "d661a980e22b351bbec1a4bd46eb9136a89627b4e66d05efbb72175724a72772",
+      "bytes": 574947
+    },
+    "desktop-mini-super-mpr3-receiving-trial-1440-A0-desktop-screens.zip": {
+      "git": "dfb6a52d4be35a39886f19d286f84af490ece038",
+      "sha256": "bef3e976d03a18feab504d84547e652470d9dcf2a8e3c985ae1552d3baa04301",
+      "bytes": 2798541
+    },
+    "desktop-mini-super-mpr3-receiving-trial-1440-A1-desktop-screens.zip": {
+      "git": "f935e211afbc52877f28df704aa2808d823c2a31",
+      "sha256": "76417748ceb5f3c144601403e89643c89b15bca37484530c44b2ea4bbef85a5f",
+      "bytes": 2798879
+    },
+    "desktop-mini-super-mpr3-receiving-trial-1440-B-desktop-screens.zip": {
+      "git": "1d60d4bc0389722a8862ee8816a419a99c23ae8a",
+      "sha256": "097557309a21ac3db2f5da8f57a80c0be1a848637097d636a6e3eef9ac80182c",
+      "bytes": 3754620
+    },
+    "desktop-mini-super-mpr3-receiving-trial-1440-raw.zip": {
+      "git": "2408802fea701c401f23ed7e2ee51796693e4876",
+      "sha256": "626d5a413d3f28002d6c4c8468c9477761ae6eb2738bf466032535bde2af3a45",
+      "bytes": 574947
+    },
+    "mobile-bakery-nkb120-display-trial-320-all.zip": {
+      "git": "91b916e809e62cea7a11e5aecc9bce371b44cd1d",
+      "sha256": "97ce34956ea8831fde6314bd80465dcb34924a93ed78f975763419f637c768c0",
+      "bytes": 866507
+    },
+    "mobile-mini-super-mpr3-receiving-trial-320-all.zip": {
+      "git": "9fb14b577a5d08b7129bb3644fc3260af1f493f8",
+      "sha256": "2fe0049cc6d4ba7038d8c6dad38cd2f1bf2504efb3e76779cb50f3aaed712505",
+      "bytes": 1488908
+    },
+    "mobile-mini-super-mpr3-receiving-trial-390-all.zip": {
+      "git": "fb4c60c5fbcfe7acdb24c8645d0e3e30bcac9e25",
+      "sha256": "c0314fe3ed07645059e9136140a836da63a35e3ce29101f451c4325c54fb51ed",
+      "bytes": 1798430
+    }
+  },
+  "groups": {
+    "desktop": {
+      "actualChecks": [
+        71,
+        99,
+        71
+      ],
+      "crossChecks": 82,
+      "metrics": {
+        "mini-super-mpr3-receiving-trial-1440": {
+          "legendHeight": [
+            113,
+            46,
+            113
+          ],
+          "heightGain": 67,
+          "listHeight": [
+            276,
+            343,
+            276
+          ],
+          "completeRows": [
+            5,
+            6,
+            5
+          ],
+          "footerDistance": [
+            0,
+            0,
+            0
+          ],
+          "lastReach": [
+            {
+              "sidebar": 0,
+              "list": 136
+            },
+            {
+              "sidebar": 0,
+              "list": 69
+            },
+            {
+              "sidebar": 0,
+              "list": 136
+            }
+          ],
+          "thresholdStates": [
+            [
+              {
+                "count": 7,
+                "open": false
+              },
+              {
+                "count": 6,
+                "open": false
+              },
+              {
+                "count": 5,
+                "open": false
+              },
+              {
+                "count": 6,
+                "open": false
+              },
+              {
+                "count": 7,
+                "open": false
+              },
+              {
+                "count": 8,
+                "open": false
+              }
+            ],
+            [
+              {
+                "count": 7,
+                "open": true
+              },
+              {
+                "count": 6,
+                "open": true
+              },
+              {
+                "count": 5,
+                "open": false
+              },
+              {
+                "count": 6,
+                "open": true
+              },
+              {
+                "count": 7,
+                "open": true
+              },
+              {
+                "count": 8,
+                "open": true
+              }
+            ],
+            [
+              {
+                "count": 7,
+                "open": false
+              },
+              {
+                "count": 6,
+                "open": false
+              },
+              {
+                "count": 5,
+                "open": false
+              },
+              {
+                "count": 6,
+                "open": false
+              },
+              {
+                "count": 7,
+                "open": false
+              },
+              {
+                "count": 8,
+                "open": false
+              }
+            ]
+          ]
+        },
+        "mini-super-mpr3-receiving-trial-1281": {
+          "legendHeight": [
+            113,
+            46,
+            113
+          ],
+          "heightGain": 67,
+          "listHeight": [
+            276,
+            343,
+            276
+          ],
+          "completeRows": [
+            5,
+            6,
+            5
+          ],
+          "footerDistance": [
+            0,
+            0,
+            0
+          ],
+          "lastReach": [
+            {
+              "sidebar": 0,
+              "list": 136
+            },
+            {
+              "sidebar": 0,
+              "list": 69
+            },
+            {
+              "sidebar": 0,
+              "list": 136
+            }
+          ],
+          "thresholdStates": [
+            null,
+            null,
+            null
+          ]
+        }
+      },
+      "allRawCrossExact": true,
+      "caseDetails": {
+        "mini-super-mpr3-receiving-trial-1440": {
+          "actualChecks": [
+            25,
+            39,
+            25
+          ],
+          "legendHeight": [
+            113,
+            46,
+            113
+          ],
+          "zoneListClient": [
+            276,
+            343,
+            276
+          ],
+          "completeRows": [
+            5,
+            6,
+            5
+          ],
+          "newNativeAX": {
+            "default": {
+              "name": "用途の凡例（8）",
+              "role": "DisclosureTriangle",
+              "expanded": false
+            },
+            "click-open": {
+              "name": "用途の凡例（8）",
+              "role": "DisclosureTriangle",
+              "expanded": true
+            },
+            "click-closed": {
+              "name": "用途の凡例（8）",
+              "role": "DisclosureTriangle",
+              "expanded": false
+            },
+            "Space-open": {
+              "name": "用途の凡例（8）",
+              "role": "DisclosureTriangle",
+              "expanded": true
+            },
+            "Space-closed": {
+              "name": "用途の凡例（8）",
+              "role": "DisclosureTriangle",
+              "expanded": false
+            }
+          },
+          "lastReach": [
+            {
+              "sidebar": 0,
+              "list": 136
+            },
+            {
+              "sidebar": 0,
+              "list": 69
+            },
+            {
+              "sidebar": 0,
+              "list": 136
+            }
+          ],
+          "actualFitCrossExact": true
+        },
+        "mini-super-mpr3-receiving-trial-1281": {
+          "actualChecks": [
+            23,
+            37,
+            23
+          ],
+          "legendHeight": [
+            113,
+            46,
+            113
+          ],
+          "zoneListClient": [
+            276,
+            343,
+            276
+          ],
+          "completeRows": [
+            5,
+            6,
+            5
+          ],
+          "newNativeAX": {
+            "default": {
+              "name": "用途の凡例（8）",
+              "role": "DisclosureTriangle",
+              "expanded": false
+            },
+            "click-open": {
+              "name": "用途の凡例（8）",
+              "role": "DisclosureTriangle",
+              "expanded": true
+            },
+            "click-closed": {
+              "name": "用途の凡例（8）",
+              "role": "DisclosureTriangle",
+              "expanded": false
+            },
+            "Space-open": {
+              "name": "用途の凡例（8）",
+              "role": "DisclosureTriangle",
+              "expanded": true
+            },
+            "Space-closed": {
+              "name": "用途の凡例（8）",
+              "role": "DisclosureTriangle",
+              "expanded": false
+            }
+          },
+          "lastReach": [
+            {
+              "sidebar": 0,
+              "list": 136
+            },
+            {
+              "sidebar": 0,
+              "list": 69
+            },
+            {
+              "sidebar": 0,
+              "list": 136
+            }
+          ],
+          "actualFitCrossExact": true
+        },
+        "bakery-nkb120-display-trial-1440": {
+          "actualChecks": [
+            23,
+            23,
+            23
+          ],
+          "legendHeight": [
+            69,
+            69,
+            69
+          ],
+          "zoneListClient": [
+            204,
+            204,
+            204
+          ],
+          "completeRows": [
+            4,
+            4,
+            4
+          ],
+          "newNativeAX": null,
+          "lastReach": [
+            {
+              "sidebar": 0,
+              "list": 0
+            },
+            {
+              "sidebar": 0,
+              "list": 0
+            },
+            {
+              "sidebar": 0,
+              "list": 0
+            }
+          ],
+          "actualFitCrossExact": true
+        }
+      },
+      "receiptSHA256": [
+        "0d5647e49865c2d946ca25869032e4a0fbfa0b904c72c9ba21fa939d17dc2b09",
+        "4f8b335ff25ba77b988fe26bdf22219ae754094dfb1e155a2ad5d63b7bfb8321",
+        "93b2b63a58f8e1c70244c1c512cce077e0589fabc0863c2648a481cfa12f15e5"
+      ],
+      "crossSHA256": "01c6889ded139f0879ddede87a6ab012ed175cb36ce75d376b76fe658116c34b"
+    },
+    "mobile": {
+      "actualChecks": [
+        72,
+        100,
+        72
+      ],
+      "crossChecks": 79,
+      "metrics": {
+        "mini-super-mpr3-receiving-trial-390": {
+          "legendHeight": [
+            91,
+            46,
+            91
+          ],
+          "heightGain": 45,
+          "listHeight": [
+            412,
+            412,
+            412
+          ],
+          "completeRows": [
+            4,
+            4,
+            4
+          ],
+          "footerDistance": [
+            308,
+            263,
+            308
+          ],
+          "lastReach": [
+            {
+              "sidebar": 308,
+              "list": 0
+            },
+            {
+              "sidebar": 263,
+              "list": 0
+            },
+            {
+              "sidebar": 308,
+              "list": 0
+            }
+          ],
+          "thresholdStates": [
+            null,
+            null,
+            null
+          ]
+        },
+        "mini-super-mpr3-receiving-trial-320": {
+          "legendHeight": [
+            113,
+            46,
+            113
+          ],
+          "heightGain": 67,
+          "listHeight": [
+            412,
+            412,
+            412
+          ],
+          "completeRows": [
+            2,
+            2,
+            2
+          ],
+          "footerDistance": [
+            454,
+            387,
+            454
+          ],
+          "lastReach": [
+            {
+              "sidebar": 454,
+              "list": 0
+            },
+            {
+              "sidebar": 387,
+              "list": 0
+            },
+            {
+              "sidebar": 454,
+              "list": 0
+            }
+          ],
+          "thresholdStates": [
+            null,
+            null,
+            null
+          ]
+        }
+      },
+      "allRawCrossExact": true,
+      "caseDetails": {
+        "mini-super-mpr3-receiving-trial-390": {
+          "actualChecks": [
+            24,
+            38,
+            24
+          ],
+          "legendHeight": [
+            91,
+            46,
+            91
+          ],
+          "zoneListClient": [
+            412,
+            412,
+            412
+          ],
+          "completeRows": [
+            4,
+            4,
+            4
+          ],
+          "newNativeAX": {
+            "default": {
+              "name": "用途の凡例（8）",
+              "role": "DisclosureTriangle",
+              "expanded": false
+            },
+            "click-open": {
+              "name": "用途の凡例（8）",
+              "role": "DisclosureTriangle",
+              "expanded": true
+            },
+            "click-closed": {
+              "name": "用途の凡例（8）",
+              "role": "DisclosureTriangle",
+              "expanded": false
+            },
+            "Space-open": {
+              "name": "用途の凡例（8）",
+              "role": "DisclosureTriangle",
+              "expanded": true
+            },
+            "Space-closed": {
+              "name": "用途の凡例（8）",
+              "role": "DisclosureTriangle",
+              "expanded": false
+            }
+          },
+          "lastReach": [
+            {
+              "sidebar": 308,
+              "list": 0
+            },
+            {
+              "sidebar": 263,
+              "list": 0
+            },
+            {
+              "sidebar": 308,
+              "list": 0
+            }
+          ],
+          "actualFitCrossExact": true
+        },
+        "mini-super-mpr3-receiving-trial-320": {
+          "actualChecks": [
+            24,
+            38,
+            24
+          ],
+          "legendHeight": [
+            113,
+            46,
+            113
+          ],
+          "zoneListClient": [
+            412,
+            412,
+            412
+          ],
+          "completeRows": [
+            2,
+            2,
+            2
+          ],
+          "newNativeAX": {
+            "default": {
+              "name": "用途の凡例（8）",
+              "role": "DisclosureTriangle",
+              "expanded": false
+            },
+            "click-open": {
+              "name": "用途の凡例（8）",
+              "role": "DisclosureTriangle",
+              "expanded": true
+            },
+            "click-closed": {
+              "name": "用途の凡例（8）",
+              "role": "DisclosureTriangle",
+              "expanded": false
+            },
+            "Space-open": {
+              "name": "用途の凡例（8）",
+              "role": "DisclosureTriangle",
+              "expanded": true
+            },
+            "Space-closed": {
+              "name": "用途の凡例（8）",
+              "role": "DisclosureTriangle",
+              "expanded": false
+            }
+          },
+          "lastReach": [
+            {
+              "sidebar": 454,
+              "list": 0
+            },
+            {
+              "sidebar": 387,
+              "list": 0
+            },
+            {
+              "sidebar": 454,
+              "list": 0
+            }
+          ],
+          "actualFitCrossExact": true
+        },
+        "bakery-nkb120-display-trial-320": {
+          "actualChecks": [
+            24,
+            24,
+            24
+          ],
+          "legendHeight": [
+            69,
+            69,
+            69
+          ],
+          "zoneListClient": [
+            204,
+            204,
+            204
+          ],
+          "completeRows": [
+            2,
+            2,
+            2
+          ],
+          "newNativeAX": null,
+          "lastReach": [
+            {
+              "sidebar": 202,
+              "list": 0
+            },
+            {
+              "sidebar": 202,
+              "list": 0
+            },
+            {
+              "sidebar": 202,
+              "list": 0
+            }
+          ],
+          "actualFitCrossExact": true
+        }
+      },
+      "receiptSHA256": [
+        "04ce718003e6b6da6c23b63dd1e2249befa6b241015fa003efa5a50692e3c73c",
+        "3e07a8d4b63ccd3142b89f4b8a45147f919b651554760bf3a7e15a33c82cee1b",
+        "a47e43ca81941432f6f411ff9582ec598f6e6d5ac4fe4b6d2f869ee4c328645b"
+      ],
+      "crossSHA256": "bd3e2acf01670e340fb3e83068946fa6e501c2777476712a26af3f811c641c7d"
+    }
+  },
+  "totals": {
+    "actual": 485,
+    "cross": 161
+  }
+}
