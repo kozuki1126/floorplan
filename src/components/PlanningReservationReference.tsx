@@ -29,6 +29,7 @@ import {kzLinkedReservationComparison} from '../lib/kzLinkedReservationCompariso
 import {KzLinkedReservationComparisonPanel} from './KzLinkedReservationComparisonPanel';
 import {bl008ChilledReservationComparison} from '../lib/bl008ChilledReservationComparison';
 import {Bl008ChilledReservationComparisonPanel} from './Bl008ChilledReservationComparisonPanel';
+import {Sar450PlanningReferencePanel} from './Sar450PlanningReferencePanel';
 
 export interface PlanningReservationDisplay {
  reference: SamplePlanningReferenceV1;
@@ -112,6 +113,7 @@ export function PlanningReservationPanel({reference,status,project,activeLevelId
     {nkbWidthReference&&<NkbWidthReservationComparisonPanel key={reference.origin.sourceVersion+':'+selected.key+':'+nkbWidthReference.state} readout={nkbWidthReference}/>}
     {kzLinkedReference&&<KzLinkedReservationComparisonPanel key={reference.origin.sourceVersion+':'+selected.key+':'+kzLinkedReference.state} readout={kzLinkedReference}/>}
     {bl008ChilledReference&&<Bl008ChilledReservationComparisonPanel key={reference.origin.sourceVersion+':'+selected.key+':'+bl008ChilledReference.state} readout={bl008ChilledReference}/>}
+    {bl008ChilledReference&&<Sar450PlanningReferencePanel key={'sar450:'+reference.origin.sourceVersion+':'+selected.key+':'+bl008ChilledReference.state} readout={bl008ChilledReference}/>}
     <details data-role="planning-reservation-selected-source">
      <summary style={{boxSizing:'border-box',minHeight:44,padding:'11px 0',lineHeight:1.45,cursor:'pointer'}}>元予約の座標・資料</summary>
      <p>台帳参照ID：{selected.backlogIds.join(' / ')||'なし'}（連携リンク未設定）</p>
