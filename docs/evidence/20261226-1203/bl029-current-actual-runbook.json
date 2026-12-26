@@ -1,0 +1,24 @@
+{
+  "staticOnly": true,
+  "runnerBlob": "17dcc0b03c3d579a7186039c3dd6210198b4d4b2",
+  "runnerSha256": "7aae5033f538f0f82b7550f3de7b9eb0655ed27852d736945d1b06f7a4771ec5",
+  "baseline": {
+    "stage": "next-ui-final-package-current",
+    "commit": "175a06c0e2ceb78bb440062cdf2fb8f744a12045",
+    "build": "f54ec7f1903280ab9e052ed49dfb919ae78e550922161921c572170fad04147d",
+    "source949": "aac734a6cbf03e3c8693b26c4c44780819d33e2cbf987c3ae278b0b77aae6fe6"
+  },
+  "candidate": {
+    "stage": "bl029-current-949-stage",
+    "build": "b66df2e8936d62f13cfec3ffa5eeecedc21aedbd9b497e5d87ff1cb390754d30",
+    "source952": "42717597da8c834a9ef970d745c86325d287f72259236ac9c19b1d7be59988a5",
+    "changedExactly4": true,
+    "unchangedOld948": true
+  },
+  "commands": [
+    "python RUNNER --source-root W/next-ui-final-package-current --dist W/next-ui-final-package-current/dist --expected-build-sha f54ec7f1903280ab9e052ed49dfb919ae78e550922161921c572170fad04147d --lane A0 --width 1440 --case suite --out NEW/A0-1440",
+    "python RUNNER --source-root W/bl029-current-949-stage --dist W/bl029-current-949-stage/dist --expected-build-sha b66df2e8936d62f13cfec3ffa5eeecedc21aedbd9b497e5d87ff1cb390754d30 --lane B --baseline NEW/A0-1440 --baseline-receipt-sha EXACT --width 1440 --case suite --out NEW/B-1440",
+    "repeat width320; 1281/390 supported separately; --case all preserves four primary only, --case controls preserves old three only, --case suite all seven"
+  ],
+  "gates": "A0 primary new card absent, same original source identities/frames/fixture counts/price and six outputs, actual reversible edit/undo with card absent. B exact original four primary shortage arithmetic/model HOLD/unknown price/edited origin HOLD/undo restore and original three control details. All source hashes and imported samples pinned, fixed clock, browser exact, six raw output bytes within/cross lane, exact ordinary semantics/price, direct 44px native dark select/option, unrelated SPF/noodle/checkout cards absent, viewport screenshots only with before/after state/full PNG dimensions. No geometry/physical/installation/GLB/fulfillment approval."
+}

@@ -1,0 +1,40 @@
+{
+  "scope": "Static candidate only (no test/build/runtime/ref); current adopted dark panel source 3de1bfd; preserve pricing, source, quantity, geometry, previous SPF/noodle comparisons.",
+  "pureDependencies": {
+    "src/lib/checkoutLongRunComparison.ts": "1d3f753c279b62bec476763e55fc41749c5b5ad6",
+    "src/lib/checkoutLongRunComparison.test.ts": "830e5e04909cdf9047da901e983d3208d4f64446"
+  },
+  "uiNewFiles": {
+    "src/components/CheckoutLongRunComparisonPanel.tsx": "5af603346d1b6869f98a6625ca779ad665bb716f",
+    "src/components/CheckoutLongRunComparisonPanel.test.tsx": "f0cd53a22bf6be2e83f03adbb798f697f1f5f5fa"
+  },
+  "existingPanelPath": "src/components/PlanningReservationReference.tsx",
+  "alternatives": [
+    {
+      "base": "adopted dark select",
+      "pre": "3de1bfd6784c9a3a5ae0c5adf914d0086024846f",
+      "post": "70d66b27e0b2358af06baf11996198ef0243975f"
+    },
+    {
+      "base": "root BL029 merged static with exact dark select",
+      "pre": "ed39c5f775f974cc60e538bbfdd7965caab2cf70",
+      "post": "4b8a88d31bd05693956af4caa1f4d10cd148df3b"
+    }
+  ],
+  "replacements": [
+    [
+      "import {NoodlePlanningComparisonPanel} from './NoodlePlanningComparisonPanel';",
+      "import {NoodlePlanningComparisonPanel} from './NoodlePlanningComparisonPanel';\nimport {checkoutLongRunComparison} from '../lib/checkoutLongRunComparison';\nimport {CheckoutLongRunComparisonPanel} from './CheckoutLongRunComparisonPanel';"
+    ],
+    [
+      " const noodleReference=selected?noodlePlanningComparison(reference,selected,project,status,activeLevelId):null;",
+      " const noodleReference=selected?noodlePlanningComparison(reference,selected,project,status,activeLevelId):null;\n const longCheckoutReference=selected?checkoutLongRunComparison(reference,selected,project,status,activeLevelId):null;"
+    ],
+    [
+      "    {noodleReference&&<NoodlePlanningComparisonPanel key={reference.origin.sourceVersion+':'+selected.key} readout={noodleReference}/>}",
+      "    {noodleReference&&<NoodlePlanningComparisonPanel key={reference.origin.sourceVersion+':'+selected.key} readout={noodleReference}/>}\n    {longCheckoutReference&&<CheckoutLongRunComparisonPanel key={reference.origin.sourceVersion+':'+selected.key} readout={longCheckoutReference}/>}"
+    ]
+  ],
+  "staticProof": "Unique exact 3 insertions after noodle import/readout/render; both panel preimages observed locally and inverse hunk restores original bytes. BL029 independently inserted after apparel, non-overlap. Fetch only one post corresponding to verified base; do not overwrite unrelated file. Root existing pure 18PASS/tsc. No other file changes.",
+  "actualPlan": "A0/B/A1 full actual exact 11 sources 7 ramen (3300×600) /4 bakery (3500×650), 3 widths 1440/390/320. Closed summary min44 + warning height increase max100, details off initially, alternative nested off initially, no native popup custom behavior, no horizontal scroll, keyboard/touch disclosure and focus, actual top/tail viewport-only capture fixed size/panel prepost invariant; all ABC/6 alt signs/10mm hypothetical not manufacturer/registered H910 vs nominal900/C visual HOLD/E staff unknown/source prices separate checked. Selected source only with altered stale HOLD then Undo exact, unrelated scopes incl BL029, SPF/noodle unchanged. Normal JSON/SVG/DXF and three CSVs raw bytes exact before/after & cross; estimate/quantity/manufacturer registry exact. No realization of combination physical fit, interconnection, layout or stock quantity. Gate output only; do not use tall locator screenshot."
+}

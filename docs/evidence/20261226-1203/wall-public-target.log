@@ -1,0 +1,88 @@
+
+ RUN  v4.1.10 /workspace/scratch/ccdb7c42ce26/tenant-wall-public-current
+
+ ✓ src/App.test.ts > ThreePreview mount policy > mounts the viewport only when 3D is visible during normal interaction 5ms
+ ✓ src/App.test.ts > ThreePreview mount policy > temporarily mounts a hidden viewport while a plan-mode export owns a lease 1ms
+ ✓ src/App.test.ts > ThreePreview mount policy > treats malformed export counts as no active export 1ms
+ ✓ src/App.test.ts > Inspector envelope Escape ownership inside the responsive drawer > delegates Escape only to the exact open envelope containing the real focused target inside the right drawer 3ms
+ ✓ src/App.test.ts > Inspector envelope Escape ownership inside the responsive drawer > does not delegate Tab or left drawer Escape, even for an open envelope 1ms
+ ✓ src/App.test.ts > Inspector envelope Escape ownership inside the responsive drawer > retains normal drawer Escape when exact open=false, target inside=true, disclosure inside=true 1ms
+ ✓ src/App.test.ts > Inspector envelope Escape ownership inside the responsive drawer > retains normal drawer Escape when exact open=true, target inside=false, disclosure inside=true 1ms
+ ✓ src/App.test.ts > Inspector envelope Escape ownership inside the responsive drawer > retains normal drawer Escape when exact open=true, target inside=true, disclosure inside=false 1ms
+ ✓ src/App.test.ts > Inspector envelope Escape ownership inside the responsive drawer > retains normal drawer Escape without an Element event target 1ms
+ ✓ src/App.test.ts > initial workspace layout policy > uses split with both panels only when the viewport can sustain two decision-grade canvases 1ms
+ ✓ src/App.test.ts > initial workspace layout policy > turns the left panel into a drawer on laptop widths and keeps a full-width canvas on narrow layouts 1ms
+ ✓ src/App.test.ts > initial workspace layout policy > falls back to a stable wide desktop policy for malformed dimensions 0ms
+ ✓ src/App.test.ts > responsive workspace split orientation > uses columns on a wide workstation and rows when either axis is constrained 0ms
+ ✓ src/App.test.ts > responsive workspace split orientation > falls back to the stable wide-workstation orientation for malformed dimensions 0ms
+ ✓ src/App.test.ts > level selection ownership > does not let the old validation-selection render reclaim 1F after an explicit 2F choice 1ms
+ ✓ src/App.test.ts > level selection ownership > still accepts current-render selection and intentional 3D ghost-floor navigation 1ms
+ ✓ src/App.test.ts > project geometry level invalidation > invalidates only the authored level for a copy-on-write footprint override 7ms
+ ✓ src/App.test.ts > project geometry level invalidation > invalidates every known level for shared shell dimensions 0ms
+ ✓ src/App.test.ts > vertical connection placement transaction > fails closed for invalid-input without exposing the diagnostic fallback point 2ms
+ ✓ src/App.test.ts > vertical connection placement transaction > fails closed for no-common-bounds without exposing the diagnostic fallback point 1ms
+ ✓ src/App.test.ts > vertical connection placement transaction > fails closed for no-valid-grid-candidate without exposing the diagnostic fallback point 1ms
+ ✓ src/App.test.ts > vertical connection placement transaction > accepts only a non-fallback placed result 0ms
+ ✓ src/App.test.ts > new floor fixture placement transaction > rejects an unavailable/inconsistent floor placement 1ms
+ ✓ src/App.test.ts > new floor fixture placement transaction > rejects an unavailable/inconsistent floor placement 0ms
+ ✓ src/App.test.ts > new floor fixture placement transaction > rejects an unavailable/inconsistent floor placement 0ms
+ ✓ src/App.test.ts > new floor fixture placement transaction > accepts successful floor placement in zone 0ms
+ ✓ src/App.test.ts > new floor fixture placement transaction > accepts successful floor placement in plan 0ms
+ ✓ src/App.test.ts > new floor fixture placement transaction > preserves existing surface fallback 0ms
+ ✓ src/App.test.ts > new floor fixture placement transaction > preserves existing wall fallback 0ms
+ ✓ src/App.test.ts > new floor fixture placement transaction > preserves existing ceiling fallback 0ms
+ ✓ src/App.test.ts > verified native asset authoring constraints > admits dimensions within one millimeter and rejects resize or mounting mismatch before storing 1ms
+ ✓ src/App.test.ts > verified surface native asset support > admits an unchanged supported preset 1ms
+ ✓ src/App.test.ts > verified surface native asset support > rejects missing, non-existent or overhanging supports 1ms
+ ✓ src/App.test.ts > verified surface native asset support > rejects other-level, demolished, zero-height or ungrounded supports 1ms
+ ✓ src/App.test.ts > built-in preset asset attachment > links floor fixtures and reuses metadata exactly once 1ms
+ ✓ src/App.test.ts > built-in preset asset attachment > leaves unsupported surface generic and accepts grounded support only 1ms
+ ✓ src/App.test.ts > built-in preset asset attachment > leaves arbitrary presets and collisions unchanged 0ms
+ ✓ src/App.test.ts > bounded repeated furniture placement > creates three distinct positioned copies reusing exact model type and dimensions 196ms
+ ✓ src/App.test.ts > bounded repeated furniture placement > abandons the complete batch when the source zone cannot hold every new copy 35ms
+ ✓ src/App.test.ts > bounded repeated furniture placement > rejects unsafe or unbounded repeat requests before creating copies 1ms
+ ✓ src/App.test.ts > explicit countertop placement > keeps two surface models contained on the selected table without assuming installation certification 25ms
+ ✓ src/App.test.ts > explicit countertop placement > returns no candidate for a full, missing-chain, demolished or cross-floor table 37ms
+ ✓ src/App.test.ts > existing surface fixture support transaction > repositions onto the exact target ID without overlap or physical/model mutation 17ms
+ ✓ src/App.test.ts > existing surface fixture support transaction > does not commit a no-op or expose any partially detached result on failure 16ms
+ ✓ src/App.test.ts > existing surface fixture support transaction > permits explicit detach without changing the existing native fixture dimensions or type 1ms
+ ✓ src/App.test.ts > RT-120MNCG-ML deck auto placement contract > centers exactly on the rotated actual D600 deck and refuses handle-only fit 1ms
+ ✓ src/components/TenantConstraintAuditPanel.test.tsx > P1b read-only tenant reference UI > standalone absent; tenant explicit opt-in only, SSR never chooses fixture or mutates source 17ms
+ ✓ src/components/TenantConstraintAuditPanel.test.tsx > P1b read-only tenant reference UI > inside distance, explicit floor datum, owner, and zero source values; empty refs are not guarantees 13ms
+ ✓ src/components/TenantConstraintAuditPanel.test.tsx > P1b read-only tenant reference UI > 0.1 mm positive intrusion and source-unknown remain distinct even on conflict row 5ms
+ ✓ src/components/TenantConstraintAuditPanel.test.tsx > P1b read-only tenant reference UI > 3D fixed conflict and reference height shortfall are separate from unknown FL and never invent datum 6ms
+ ✓ src/components/TenantConstraintAuditPanel.test.tsx > P1b read-only tenant reference UI > bounded pages stable order, preserves missing and conflict counts, filter never changes source 9ms
+ ✓ src/components/TenantConstraintAuditPanel.test.tsx > P1b read-only tenant reference UI > tiny positive distances do not display as exact zero; untrusted IDs are escaped as text 3ms
+ ✓ src/components/TenantConstraintAuditPanel.test.tsx > compact tenant audit row presentation only > folds raw IDs only for unambiguous named non-conflict rows across the complete result 2ms
+ ✓ src/components/TenantConstraintAuditPanel.test.tsx > compact tenant audit row presentation only > keeps exact row name, safety status, dimensions, and accessible original actions when visual ID is folded 6ms
+ ✓ src/components/TenantConstraintAuditPanel.test.tsx > compact tenant audit row presentation only > keeps duplicate/conflict/missing identity visible and original native selection guard exact 6ms
+ ✓ src/lib/tenantWallWorkAuditV1.test.ts > Tenant wall work envelopes: source-only, no construction authority > exact source phase, lock is not ownership, relative FL and full uncut envelope, no source mutation 9ms
+ ✓ src/lib/tenantWallWorkAuditV1.test.ts > Tenant wall work envelopes: source-only, no construction authority > 120mm wall exact lease contact, 0.1mm outward and inward or entirely outside 6ms
+ ✓ src/lib/tenantWallWorkAuditV1.test.ts > Tenant wall work envelopes: source-only, no construction authority > common contact and outward 0.1mm work area are distinct 7ms
+ ✓ src/lib/tenantWallWorkAuditV1.test.ts > Tenant wall work envelopes: source-only, no construction authority > demolition work envelope intersects known column, but does not infer landlord wall ownership or approval 1ms
+ ✓ src/lib/tenantWallWorkAuditV1.test.ts > Tenant wall work envelopes: source-only, no construction authority > FL separation/touch/0.1mm overlap against beam; FL unknown remains unknown not a collision claim 8ms
+ ✓ src/lib/tenantWallWorkAuditV1.test.ts > Tenant wall work envelopes: source-only, no construction authority > arbitrary diagonal uses authored centerline normal; reverse endpoints hold equivalent geometry and measurements 3ms
+ ✓ src/lib/tenantWallWorkAuditV1.test.ts > Tenant wall work envelopes: source-only, no construction authority > concave L/notch lease edge crossing despite inside endpoints and signed base offset kept 1ms
+ ✓ src/lib/tenantWallWorkAuditV1.test.ts > Tenant wall work envelopes: source-only, no construction authority > unknown evidence, unknown phase, malformed geometry and duplicates never yield positive certainty; no row omitted 2ms
+ ✓ src/lib/tenantWallWorkAuditV1.test.ts > Tenant wall work envelopes: source-only, no construction authority > standalone, other floor, malformed context, duplicate level, and complexity limit fail closed 1ms
+ ✓ src/lib/tenantWallWorkFixedReferenceSvg.test.ts > explicit registered wall full-work envelope and landlord-fixed source A3 reference > exact source, paper dimensions and FL aligned intervals; no ownership, quantity, section, claim or mutation 18ms
+ ✓ src/lib/tenantWallWorkFixedReferenceSvg.test.ts > explicit registered wall full-work envelope and landlord-fixed source A3 reference > exact fixed reference bounds and scale fallback; one selected ID, no automatic references 15ms
+ ✓ src/lib/tenantWallWorkFixedReferenceSvg.test.ts > explicit registered wall full-work envelope and landlord-fixed source A3 reference > fresh authored geometry: adjacent FLs exactly touch or separate, no false volume claim 11ms
+ ✓ src/lib/tenantWallWorkFixedReferenceSvg.test.ts > explicit registered wall full-work envelope and landlord-fixed source A3 reference > stale/far/touch-only, missing provenance, invalid geometry, duplicate walls and source unfit refuse export 7ms
+ ✓ src/lib/tenantWallWorkFixedReferenceSvg.test.ts > explicit registered wall full-work envelope and landlord-fixed source A3 reference > actual input strings escaped; unfit evidence is HOLD, not clipped or truncated 4ms
+ ✓ src/lib/tenantWallWorkReferenceDimensions.test.ts > reference dimensions: overlay only, no geometry changes > actual pillar paper viewport can label wall 2000 and t120 without crossing the fixed polygon 17ms
+ ✓ src/lib/tenantWallWorkReferenceDimensions.test.ts > reference dimensions: overlay only, no geometry changes > 1:50 supports same physical source dimensions on paper or falls back unambiguously without partial overlay 5ms
+ ✓ src/lib/tenantWallWorkReferenceDimensions.test.ts > reference dimensions: overlay only, no geometry changes > diagonal exact length/normal station, narrow bounds never force partially visible dimensions 3ms
+ ✓ src/lib/tenantWallWorkReferenceDimensions.test.ts > reference dimensions: overlay only, no geometry changes > true FL anchors and separate labels at top, fixed source top shifted label only, retains shared zero 2ms
+ ✓ src/lib/tenantWallWorkReferenceDimensions.test.ts > reference dimensions: overlay only, no geometry changes > near FL 0.1mm difference uses true per-side anchors, never rounds or inflates 2ms
+ ✓ src/lib/tenantWallWorkReferenceDimensions.test.ts > reference dimensions: overlay only, no geometry changes > close labels use safe displacement or complete source table fallback; invalid intervals no annotation 2ms
+ ✓ src/components/TenantWallWorkReferenceDownload.test.tsx > Selected wall public detached reference SVG action > closed default has one compact disclosure and no chooser or save, including locked viewing source 14ms
+ ✓ src/components/TenantWallWorkReferenceDownload.test.tsx > Selected wall public detached reference SVG action > explicit fixture ID only; exact pure bytes and filename in viewing mode, no state or source writes 48ms
+ ✓ src/components/TenantWallWorkReferenceDownload.test.tsx > Selected wall public detached reference SVG action > busy, missing/foreign reference, foreign floor or duplicate selected wall, unknown source and changed geometry all fail without any download 11ms
+ ✓ src/components/TenantWallWorkReferenceDownload.test.tsx > Selected wall public detached reference SVG action > scope reset discards rather than masks stored choices on wall/floor/geometry/mode change and return 1ms
+
+ Test Files  6 passed (6)
+      Tests  79 passed (79)
+   Start at  11:57:41
+   Duration  20.00s (transform 12.40s, setup 0ms, import 18.14s, tests 651ms, environment 1ms)
+
