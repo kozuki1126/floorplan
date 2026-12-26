@@ -38,3 +38,7 @@
 .tap-audit button[aria-pressed="true"]{background:#78d8c8;color:#102c2e;border-color:#78d8c8}
 .tap-audit button:disabled{opacity:1;background:#263039;color:#95a4ae;border-color:#667681}
 .tap-audit button:focus-visible,.tap-audit select:focus-visible,.tap-audit summary:focus-visible{outline-color:#81ddce}
+
+/* Compact visible labels; native buttons retain original focus, guards and 44px hit areas. */
+.tap-audit-actions button{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:44px}
+.tap-audit-actions button>svg{flex:none}

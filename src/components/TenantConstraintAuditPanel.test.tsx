@@ -2,7 +2,7 @@ import {renderToStaticMarkup} from 'react-dom/server';
 import {describe,expect,it} from 'vitest';
 import type {Fixture,Level,TenantContextV1,TenantEvidenceV1} from '../types';
 import {inspectTenantLayoutAgainstLease,type TenantConstraintAuditScene} from '../lib/tenantConstraintAuditV1';
-import {TenantConstraintAuditPanel,TenantConstraintAuditDetail,tenantAuditPage} from './TenantConstraintAuditPanel';
+import {TenantConstraintAuditPanel,TenantConstraintAuditDetail,TenantConstraintAuditRow,tenantAuditPage,tenantAuditIdentityVisibility} from './TenantConstraintAuditPanel';
 
 const source:TenantEvidenceV1={state:'reference',label:'資料例・未承認'};
 const unknown:TenantEvidenceV1={state:'unknown'};
@@ -60,5 +60,64 @@ describe('P1b read-only tenant reference UI',()=>{
   const r=result(scene({fixtures:[fixture({y:.00001})]})).rows[0];
   const html=renderToStaticMarkup(<TenantConstraintAuditDetail row={{...r,uncertainties:['boundary-owner-unknown:<edge>']}}/>);
   expect(html).toContain('0.1未満 mm');expect(html).toContain('&lt;edge&gt;');expect(html).not.toContain('<edge>');
+ });
+});
+
+describe('compact tenant audit row presentation only',()=>{
+ it('folds raw IDs only for unambiguous named non-conflict rows across the complete result',()=>{
+  const first=result(scene()).rows[0];
+  const make=(id:string,name:string,state:typeof first.state='no-geometric-conflict-reference')=>({...first,fixtureId:id,name,state});
+  const unique=make('unique-a','一意の什器'),review=make('unique-review','確認対象','review-required'),conflict=make('conflict','干渉対象','geometric-conflict');
+  const sameName1=make('name-a','ＡＢＣ　棚'),sameName2=make('name-b','abc  棚');
+  const rejectedId1=make('duplicate','名称1'),rejectedId2=make('duplicate','名称2');
+  const unnamed=make('unnamed','　 '),missing=make('','IDなし'),blankId=make('  ','空白ID');
+  const many=Array.from({length:10},(_,i)=>make('extra'+i,'固有名'+i));
+  const rows=[sameName1,unique,review,conflict,rejectedId1,unnamed,missing,blankId,...many,sameName2,rejectedId2];
+  const before=JSON.stringify(rows),show=tenantAuditIdentityVisibility(rows);
+  expect(show(unique)).toBe(false);expect(show(review)).toBe(false);
+  expect(show(conflict)).toBe(true);
+  for(const row of [sameName1,sameName2,rejectedId1,rejectedId2,unnamed,missing,blankId])expect(show(row)).toBe(true);
+  expect(show(make('not-in-list','新規'))).toBe(true);
+  expect(tenantAuditPage(rows,'all',0).entries).toHaveLength(8);
+  expect(JSON.stringify(rows)).toBe(before);
+ });
+ it('keeps exact row name, safety status, dimensions, and accessible original actions when visual ID is folded',()=>{
+  const row=result(scene()).rows[0];const before=JSON.stringify(row);let calls=0;
+  const props={row,showId:false,duplicate:false,opened:false,selectedFixtureId:row.fixtureId,selectionDisabled:false,onToggleDetail:()=>{calls++;},onSelectFixture:()=>{calls++;}};
+  const html=renderToStaticMarkup(<TenantConstraintAuditRow {...props}/>);
+  expect(html).not.toContain('class="tap-audit-id"');
+  expect(html).toContain('data-fixture-id="f"');
+  expect(html).toContain('aria-label="参考什器（ID f）の参考詳細"');
+  expect(html).toContain('aria-label="参考什器（ID f）を図面で選択"');
+  expect(html).toContain('aria-expanded="false"');
+  expect(html).toContain('aria-pressed="true"');
+  expect(html).toContain('図上干渉未検出（参考）');
+  expect(html).toContain('区画内 ／ 境界 1000 mm ／ 上端FL 1000 mm');
+  expect(html).toContain('干渉 0 ／ 未確認・要確認 0');
+  expect(html.match(/<button/g)).toHaveLength(2);
+  expect(html).toContain('</svg>詳細</button>');
+  expect(html).toContain('</svg>選択</button>');
+  const expanded=renderToStaticMarkup(<TenantConstraintAuditRow {...props} opened/>);
+  expect(expanded).toContain('aria-expanded="true"');
+  expect(expanded).toContain('data-role="tenant-audit-fixture-id">f</dd>');
+  expect(expanded).toContain('必要離隔ではありません');
+  expect(expanded).toContain('下端 0 mm ／ 上端 1000 mm ／ 床基準');
+  expect(expanded).toContain('</svg>閉じる</button>');
+  expect(calls).toBe(0);expect(JSON.stringify(row)).toBe(before);
+ });
+ it('keeps duplicate/conflict/missing identity visible and original native selection guard exact',()=>{
+  const first=result(scene()).rows[0];let calls=0;
+  const props={row:first,showId:false,duplicate:false,opened:false,selectedFixtureId:first.fixtureId,selectionDisabled:false,onToggleDetail:()=>{calls++;},onSelectFixture:()=>{calls++;}};
+  const renderRow=(extra:Partial<typeof props>={})=>renderToStaticMarkup(<TenantConstraintAuditRow {...props} {...extra}/>);
+  const dup=renderRow({duplicate:true});
+  expect(dup).toContain('class="tap-audit-id">ID f</small>');
+  expect(dup).toContain('重複IDのため選択保留');
+  expect(dup).toMatch(/aria-label="参考什器（ID f）を図面で選択" aria-pressed="false" disabled=""/);
+  const conflict=renderRow({row:{...first,state:'geometric-conflict'}});
+  expect(conflict).toContain('class="tap-audit-id">ID f</small>');expect(conflict).toContain('図上干渉あり');
+  expect(renderRow({row:{...first,fixtureId:''}})).toMatch(/class="tap-audit-id">ID \s*<\/small>/);
+  expect(renderRow({row:{...first,footprint:null}})).toMatch(/aria-label="参考什器（ID f）を図面で選択" aria-pressed="true" disabled=""/);
+  expect(renderRow({selectionDisabled:true})).toMatch(/aria-label="参考什器（ID f）を図面で選択" aria-pressed="true" disabled=""/);
+  expect(calls).toBe(0);
  });
 });

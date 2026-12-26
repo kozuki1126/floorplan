@@ -1,4 +1,5 @@
 import {useMemo,useState} from 'react';
+import {ChevronDown,ChevronUp,Crosshair} from 'lucide-react';
 import {inspectTenantLayoutAgainstLease,type TenantConstraintAuditScene,type TenantConstraintRow} from '../lib/tenantConstraintAuditV1';
 import './TenantConstraintAuditPanel.css';
 
@@ -25,12 +26,29 @@ export function tenantAuditPage(rows:readonly TenantConstraintRow[],filter:Filte
  const pages=Math.max(1,Math.ceil(sorted.length/PAGE)),page=Math.min(pages-1,Math.max(0,Number.isFinite(requestedPage)?Math.floor(requestedPage):0));
  return {page,pages,total:sorted.length,entries:sorted.slice(page*PAGE,(page+1)*PAGE)};
 }
+/** Presentation only: preserve explicit IDs for ambiguous/conflict rows.
+ * Count across all audit rows, not the current filter/page. */
+function normalizedAuditDisplayName(name:string){
+ return name.normalize('NFKC').trim().replace(/\s+/gu,' ').toLowerCase();
+}
+export function tenantAuditIdentityVisibility(rows:readonly TenantConstraintRow[]){
+ const names=new Map<string,number>(),ids=new Map<string,number>();
+ for(const row of rows){
+  const name=normalizedAuditDisplayName(row.name);
+  names.set(name,(names.get(name)??0)+1);
+  ids.set(row.fixtureId,(ids.get(row.fixtureId)??0)+1);
+ }
+ return (row:TenantConstraintRow)=>{
+  const name=normalizedAuditDisplayName(row.name);
+  return row.state==='geometric-conflict'||!name||!row.fixtureId.trim()||names.get(name)!==1||ids.get(row.fixtureId)!==1;
+ };
+}
 function empty(text:string){return <p className="tap-audit-muted">{text}</p>;}
 /** Only calculated references; never writes geometry or implies clearance/approval. */
 export function TenantConstraintAuditDetail({row}:{row:TenantConstraintRow}){
  const f=row.fl,lease=row.lease;
  return <div className="tap-audit-detail" data-role="tenant-audit-detail">
-  <dl><dt>什器の上下FL（現在階基準）</dt><dd>{f?`下端 ${number(f.bottomMm)} ／ 上端 ${number(f.topMm)} ／ ${flText[f.reference]}`:'未確認（床FL 0とはみなしません）'}</dd>
+  <dl><dt>什器ID</dt><dd data-role="tenant-audit-fixture-id">{row.fixtureId||'未確認'}</dd><dt>什器の上下FL（現在階基準）</dt><dd>{f?`下端 ${number(f.bottomMm)} ／ 上端 ${number(f.topMm)} ／ ${flText[f.reference]}`:'未確認（床FL 0とはみなしません）'}</dd>
   <dt>賃貸境界との位置</dt><dd>{lease?leaseText[lease.relation]:'未確認'}</dd>
   {lease&&<><dt>境界最短距離</dt><dd>{number(lease.minBoundaryDistanceMm)}（必要離隔ではありません）<br/>最短辺ID：{lease.nearestEdgeIds.join('、')}</dd><dt>区画外面積（参考算出）</dt><dd>{number(lease.outsideAreaMm2,'mm²')} ／ {source(lease.source)}</dd></>}
   </dl>
@@ -46,6 +64,22 @@ export function TenantConstraintAuditDetail({row}:{row:TenantConstraintRow}){
    {row.heights.length?row.heights.map((a,i)=><article key={i}><strong>ID {a.referenceId} ／ {pairText[a.relation]}</strong><p>上限FL {number(a.maxFlMm)} ／ 什器上端FL {number(a.topFlMm)}<br/>上限との差 {number(a.remainingMm)}（負＝超過）<br/>{heightText[a.status]} ／ {source(a.source)}</p></article>):empty('高さ制約参照なし（無制限ではありません）')}</details>
  </div>;
 }
+type TenantConstraintAuditRowProps={row:TenantConstraintRow;showId:boolean;duplicate:boolean;opened:boolean;selectedFixtureId:string|null;selectionDisabled:boolean;onToggleDetail:()=>void;onSelectFixture:(id:string)=>void};
+/** Presentational row; parent remains sole owner of source scope/filter/page/detail. */
+export function TenantConstraintAuditRow({row,showId,duplicate,opened,selectedFixtureId,selectionDisabled,onToggleDetail,onSelectFixture}:TenantConstraintAuditRowProps){
+ return <li data-fixture-id={row.fixtureId} data-audit-state={row.state}>
+  <strong>{row.name||'名称未設定'}</strong>{(showId||duplicate||row.state==='geometric-conflict'||!row.name.trim()||!row.fixtureId.trim())&&<small className="tap-audit-id">ID {row.fixtureId}</small>}
+  <p className="tap-audit-badge" data-state={row.state}>{labels[row.state]}</p>
+  <p>{row.lease?leaseText[row.lease.relation]+' ／ 境界 '+number(row.lease.minBoundaryDistanceMm):'境界未確認'} ／ {row.fl?'上端FL '+number(row.fl.topMm):'上下FL未確認'}</p>
+  <small>干渉 {row.conflicts.length} ／ 未確認・要確認 {row.uncertainties.length}</small>
+  <div className="tap-audit-actions">
+   <button type="button" aria-expanded={!!opened} aria-label={`${row.name}（ID ${row.fixtureId}）の参考詳細`} onClick={onToggleDetail}>{opened?<ChevronUp size={13} aria-hidden="true"/>:<ChevronDown size={13} aria-hidden="true"/>}{opened?'閉じる':'詳細'}</button>
+   <button type="button" aria-label={`${row.name}（ID ${row.fixtureId}）を図面で選択`} aria-pressed={!duplicate&&selectedFixtureId===row.fixtureId} disabled={selectionDisabled||duplicate||!row.fixtureId||!row.footprint} onClick={()=>{if(!selectionDisabled&&!duplicate&&row.fixtureId&&row.footprint)onSelectFixture(row.fixtureId);}}><Crosshair size={13} aria-hidden="true"/>選択</button>
+  </div>
+  {duplicate&&<p>重複IDのため選択保留</p>}
+  {opened&&<TenantConstraintAuditDetail row={row}/>}
+ </li>;
+}
 export function TenantConstraintAuditPanel({scene,selectedFixtureId,onSelectFixture,selectionDisabled=false}:{scene:TenantConstraintAuditScene;selectedFixtureId:string|null;onSelectFixture:(id:string)=>void;selectionDisabled?:boolean}){
  const {context,activeLevelId,levels,fixtures,walls,ceilings,openings}=scene;
  const [visible,setVisible]=useState(false),[filter,setFilter]=useState<Filter>('all'),[requestedPage,setPage]=useState(0);
@@ -54,6 +88,7 @@ export function TenantConstraintAuditPanel({scene,selectedFixtureId,onSelectFixt
  if(context===undefined)return null;
  const rows=audit?.rows??[],counts=rows.reduce((acc,r)=>({...acc,[r.state]:acc[r.state]+1}),{'geometric-conflict':0,'review-required':0,'no-geometric-conflict-reference':0});
  const view=tenantAuditPage(rows,filter,requestedPage);
+ const showFixtureId=tenantAuditIdentityVisibility(rows);
  return <section className="tap-audit" data-role="tenant-constraint-audit" aria-label="施設内テナント・配置参考レビュー" onKeyDown={event=>{event.stopPropagation();}}>
   <button type="button" className="tap-audit-toggle" aria-expanded={visible} onClick={()=>{setVisible(v=>!v);setDetail(null);setPage(0);setFilter('all');}}>テナント配置参考レビュー ／ {visible?'表示中':'開く'}</button>
   {visible&&audit&&<>
@@ -66,18 +101,9 @@ export function TenantConstraintAuditPanel({scene,selectedFixtureId,onSelectFixt
     <ul className="tap-audit-list" aria-label="什器別参考レビュー">{view.entries.map(({row,index})=>{
      const duplicate=rows.filter(r=>r.fixtureId===row.fixtureId).length!==1;
      const opened=detail?.id===row.fixtureId&&detail.index===index&&detail.context===context&&detail.level===activeLevelId;
-     return <li key={index} data-fixture-id={row.fixtureId} data-audit-state={row.state}>
-      <strong>{row.name||'名称未設定'}</strong><small className="tap-audit-id">ID {row.fixtureId}</small>
-      <p className="tap-audit-badge" data-state={row.state}>{labels[row.state]}</p>
-      <p>{row.lease?leaseText[row.lease.relation]+' ／ 境界 '+number(row.lease.minBoundaryDistanceMm):'境界未確認'} ／ {row.fl?'上端FL '+number(row.fl.topMm):'上下FL未確認'}</p>
-      <small>干渉 {row.conflicts.length} ／ 未確認・要確認 {row.uncertainties.length}</small>
-      <div className="tap-audit-actions">
-       <button type="button" aria-expanded={!!opened} aria-label={`${row.name}（ID ${row.fixtureId}）の参考詳細`} onClick={()=>setDetail(opened?null:{id:row.fixtureId,index,context,level:activeLevelId})}>{opened?'詳細を閉じる':'参考詳細'}</button>
-       <button type="button" aria-label={`${row.name}（ID ${row.fixtureId}）を図面で選択`} aria-pressed={!duplicate&&selectedFixtureId===row.fixtureId} disabled={selectionDisabled||duplicate||!row.fixtureId||!row.footprint} onClick={()=>{if(!selectionDisabled&&!duplicate&&row.fixtureId&&row.footprint)onSelectFixture(row.fixtureId);}}>図面で選択</button>
-      </div>
-      {duplicate&&<p>重複IDのため選択保留</p>}
-      {opened&&<TenantConstraintAuditDetail row={row}/>}
-     </li>;
+     return <TenantConstraintAuditRow key={index} row={row} showId={showFixtureId(row)} duplicate={duplicate} opened={!!opened}
+      selectedFixtureId={selectedFixtureId} selectionDisabled={selectionDisabled}
+      onToggleDetail={()=>setDetail(opened?null:{id:row.fixtureId,index,context,level:activeLevelId})} onSelectFixture={onSelectFixture}/>;
     })}</ul>
     {!view.total&&empty(rows.length?'該当する行なし':'現在階に検査対象什器なし（設備・制約未確認）')}
     {view.pages>1&&<nav className="tap-audit-pages" aria-label="参考レビューのページ"><button type="button" disabled={view.page===0} onClick={()=>{setPage(view.page-1);setDetail(null);}}>前へ</button><span>{view.page+1} / {view.pages}</span><button type="button" disabled={view.page>=view.pages-1} onClick={()=>{setPage(view.page+1);setDetail(null);}}>次へ</button></nav>}

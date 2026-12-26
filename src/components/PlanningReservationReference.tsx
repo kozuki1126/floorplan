@@ -7,6 +7,8 @@ import {checkoutReservationComparison} from '../lib/checkoutReservationCompariso
 import {CheckoutReservationComparison} from './CheckoutReservationComparison';
 import {spf120PlanningReadout} from '../lib/spf120PlanningReadout';
 import {Spf120PlanningDossier} from './Spf120PlanningDossier';
+import {noodlePlanningComparison} from '../lib/noodlePlanningComparison';
+import {NoodlePlanningComparisonPanel} from './NoodlePlanningComparisonPanel';
 import {bakeryNarrowCheckoutComparison} from '../lib/bakeryNarrowCheckoutComparison';
 import {BakeryNarrowCheckoutComparison} from './BakeryNarrowCheckoutComparison';
 import {apparelLg90CheckoutComparison} from '../lib/apparelLg90CheckoutComparison';
@@ -46,6 +48,7 @@ export function PlanningReservationPanel({reference,status,project,activeLevelId
  const assemblyReadout=selected&&mbcoReference?mbco4eAssemblyPlanningReadout(reference,selected,project,status,activeLevelId):null;
  const checkoutComparison=selected?checkoutReservationComparison(reference,selected,project,status,activeLevelId):null;
  const spfReference=selected?spf120PlanningReadout(reference,selected,project,status,activeLevelId):null;
+ const noodleReference=selected?noodlePlanningComparison(reference,selected,project,status,activeLevelId):null;
  const bakeryNarrow=selected?bakeryNarrowCheckoutComparison(reference,selected,project,status,activeLevelId):null;
  const apparelLg90=selected?apparelLg90CheckoutComparison(reference,selected,project,status,activeLevelId):null;
  const sameLevel=reference.origin.sourceLevelId===activeLevelId;
@@ -61,7 +64,7 @@ export function PlanningReservationPanel({reference,status,project,activeLevelId
     <span data-role="planning-reservation-selector-caption" style={{display:'block',marginBottom:3}}>予約を選択（{reference.gaps.length}）</span>
     <select data-role="planning-reservation-select" aria-label={`未配置予約の選択（${reference.gaps.length}）`}
       value={selected?.key??''} onChange={event=>{const key=event.currentTarget.value;if(key&&reference.gaps.some(g=>g.key===key)&&key!==selected?.key)onSelect(key);}}
-      style={{boxSizing:'border-box',width:'100%',maxWidth:'100%',minHeight:44,fontSize:12}}>
+      style={{boxSizing:'border-box',width:'100%',maxWidth:'100%',minHeight:44,fontSize:12,background:'var(--bg-input)',color:'var(--text)',border:'1px solid var(--border-strong)',borderRadius:7,colorScheme:'dark'}}>
      <option value="" disabled>未配置予約を選択</option>
      {reference.gaps.map(g=><option key={g.key} value={g.key}>{g.priority}　{g.label}{g.rectMm?`（W${g.rectMm[2]}×D${g.rectMm[3]}）`:'（位置未確定）'}</option>)}
     </select>
@@ -72,6 +75,7 @@ export function PlanningReservationPanel({reference,status,project,activeLevelId
     {!!selected.rectMm&&!drawablePlanningGap(selected,reference,project,activeLevelId,status)&&<p>元の位置は現階に図示できません・要確認。</p>}
     {selected.candidateReference&&!spfReference&&<p>参考候補：{selected.candidateReference.label}（登録・配置なし）</p>}
     {spfReference&&<Spf120PlanningDossier key={reference.origin.sourceVersion+':'+selected.key} readout={spfReference}/>}
+    {noodleReference&&<NoodlePlanningComparisonPanel key={reference.origin.sourceVersion+':'+selected.key} readout={noodleReference}/>}
     {mbcoReference&&<Mbco4ePlanningDossier reference={mbcoReference} assemblyReadout={assemblyReadout}/>}
     {checkoutComparison&&<CheckoutReservationComparison readout={checkoutComparison}/>}
     {bakeryNarrow&&<BakeryNarrowCheckoutComparison readout={bakeryNarrow}/>}
