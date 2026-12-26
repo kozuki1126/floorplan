@@ -1,0 +1,54 @@
+{
+  "base": "sar-fl-footer-m11-public-current",
+  "baseBuild": "85be0a242f22c347338d06094373c09b6a2cd719bf52a112b21417906917ce99",
+  "scope": "SPF120 source-only optional details for seven exact original gaps. No geometry/model/placement/price/ledger modifications; no preservation of false alternate admission; strict source and current level guard.",
+  "paths": [
+    {
+      "path": "src/components/PlanningReservationReference.tsx",
+      "pre": "a1f90c8730ab815c2f3c4a241d7bac6f920c8213",
+      "post": "d8ca15e48394c182eb20533affcca6bce38fb5d7",
+      "newline": "LF",
+      "replacements": [
+        {
+          "old": "import {CheckoutReservationComparison} from './CheckoutReservationComparison';",
+          "new": "import {CheckoutReservationComparison} from './CheckoutReservationComparison';\nimport {spf120PlanningReadout} from '../lib/spf120PlanningReadout';\nimport {Spf120PlanningDossier} from './Spf120PlanningDossier';"
+        },
+        {
+          "old": " const checkoutComparison=selected?checkoutReservationComparison(reference,selected,project,status,activeLevelId):null;",
+          "new": " const checkoutComparison=selected?checkoutReservationComparison(reference,selected,project,status,activeLevelId):null;\n const spfReference=selected?spf120PlanningReadout(reference,selected,project,status,activeLevelId):null;"
+        },
+        {
+          "old": "    {selected.candidateReference&&<p>参考候補：{selected.candidateReference.label}（登録・配置なし）</p>}",
+          "new": "    {selected.candidateReference&&!spfReference&&<p>参考候補：{selected.candidateReference.label}（登録・配置なし）</p>}\n    {spfReference&&<Spf120PlanningDossier key={reference.origin.sourceVersion+':'+selected.key} readout={spfReference}/>}"
+        }
+      ]
+    },
+    {
+      "path": "src/lib/spf120PlanningReadout.ts",
+      "pre": null,
+      "post": "e456be63bfd39cb6a93d331e0f17116b4f4dc6f8",
+      "newline": "LF"
+    },
+    {
+      "path": "src/components/Spf120PlanningDossier.tsx",
+      "pre": null,
+      "post": "a0e0793a0f5fa7e106ffa111e8571126458b6ad8",
+      "newline": "LF"
+    },
+    {
+      "path": "src/components/Spf120PlanningDossier.test.tsx",
+      "pre": null,
+      "post": "83bff85bf7665c6f8644847e9dac3b8936abc6c7",
+      "newline": "LF"
+    }
+  ],
+  "sourceGuards": {
+    "spf120HoodReference": "2e3e8b18a851de3dd9c7cca2f34e61beea79d40a",
+    "gvfrMountReferenceV1": "8c05bc1ce68c8575ca60c45eb77a52ace48993b8"
+  },
+  "qa": {
+    "target": "src/components/Spf120PlanningDossier.test.tsx src/components/PlanningReservationReference.test.tsx",
+    "actual": "A0/B 1440/390/320, seven exact built-in source loads (all 3 widths if resources allow; all7 desktop and representative narrow minimum), no automatic selection; ON→hood selected only, summary default closed, 44px, touch/Enter/Space and source links actual; no placement or outline for hood, existing 3 rectangle outlines unchanged by scope. Raw normal exports JSON SVG DXF fixture and zone CSV and stats/price/BOM/source gaps same; source actual fields null; edited/other-level/missing version HOLD, nonramen negative; original SPF reference drawing unchanged though alt research status displayed accurately.",
+    "prohibited": "No external click needed; verify href exact and accessibility, no vendor communication. No source geometry or mounted fixture. No regulatory or operational approval."
+  }
+}
