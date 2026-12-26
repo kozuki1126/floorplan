@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "file": "kz-both-reference-v3-3901281-CAS.zip",
+  "status": "COMPLETED_390_AND_1281_REPRESENTATIVE_ONLY_CORRESPONDING_TO_ADOPTED_E74EDCAA",
+  "bytes": 5490284,
+  "sha256": "189154a9707982dbdf48c08caaa9af2e2bf4143b8b187aca4a99a421233bb87a",
+  "originalLogicalPaths": 355,
+  "uniqueCASPayloads": 55,
+  "claimedChecks": 1040,
+  "scope": "6 completed representative actual lanes at 390/1281. Related 1440/320 manifest 58e58974f79b8f229f12cbebd40f1eb26876c833 (2678 checks), combined claimed checks3718; no production or engineering certification.",
+  "receipts": {
+    "A0-390": {
+      "checks": 164,
+      "sha256": "6cac02afa421407ea9b3f875bc1cc77e8835539a168428e9150f60a443705587"
+    },
+    "B-390": {
+      "checks": 182,
+      "sha256": "d7cc9ac634e82a5e486e6d996c9d901d306c09966577d11b59abe210f31750a9"
+    },
+    "A1-390": {
+      "checks": 174,
+      "sha256": "7abb7718715a1d330c752b2816485302f5020ab2fba2942eb9feaa847570ae4e"
+    },
+    "A0-1281": {
+      "checks": 164,
+      "sha256": "34e6841141ed7cf774295651f1b029c3400342e5d40fd0f0ae95a273c1223064"
+    },
+    "B-1281": {
+      "checks": 182,
+      "sha256": "32d3b5dd806f5529ae840348a402a35b896b70b9fee35f6558650ee5a619ce42"
+    },
+    "A1-1281": {
+      "checks": 174,
+      "sha256": "685e2d0c54c0622a11aa3a45b8251edaa0a9a375e9c18d134b5144f5958bed3b"
+    }
+  },
+  "parts": [
+    {
+      "i": 0,
+      "offset": 0,
+      "bytes": 737280,
+      "sha256": "a8a61d7f0383295d8cfe9b437b22bc4d3e1c39658a55cd17014496909d3cdc0b",
+      "gitBlob": "98395020575c1b8c179a2babdf6dfb161ec1d78a"
+    },
+    {
+      "i": 1,
+      "offset": 737280,
+      "bytes": 737280,
+      "sha256": "7c3d4f93a7a790f481e8a748801017c0e25cdd6ef2a19f17792ce6a730279ee4",
+      "gitBlob": "5b54cbf8479f79aaeaa330c5fde5af9ac8ac8a68"
+    },
+    {
+      "i": 2,
+      "offset": 1474560,
+      "bytes": 737280,
+      "sha256": "72f18f9319fac2004cd59756d9ffc095ccfcab6ae57b384571c882d33c532118",
+      "gitBlob": "d3fc5b2769e76dce0a03d7b4c5a9ae7f8153fcc8"
+    },
+    {
+      "i": 3,
+      "offset": 2211840,
+      "bytes": 737280,
+      "sha256": "edcde97c12c08b9a1b4f919863d6d50f2fa0c5a655a74fd59c5f7f9f4255a129",
+      "gitBlob": "91bd1204e14a8ca33be6ab101ea09ace5d6b3a13"
+    },
+    {
+      "i": 4,
+      "offset": 2949120,
+      "bytes": 737280,
+      "sha256": "d248081529958f3b11345f204d05b40fe47f9f7906bdc170083764106760f71a",
+      "gitBlob": "079696d7876288e2177e850bd01c310841e7459e"
+    },
+    {
+      "i": 5,
+      "offset": 3686400,
+      "bytes": 737280,
+      "sha256": "c1bb067e93e8bb7720db6187641fcb339e068ee0b1425fdc0efba26c115fbf89",
+      "gitBlob": "281f9b4a7d2fed55198fd9fe9543189abb795b0e"
+    },
+    {
+      "i": 6,
+      "offset": 4423680,
+      "bytes": 737280,
+      "sha256": "b3f0c964e06ffae0af7e87ef712964c3b8f20c79f9120298f9d08d524a4e3e64",
+      "gitBlob": "6d97c9b26fbf71bbbb91a9420d919673920693f6"
+    },
+    {
+      "i": 7,
+      "offset": 5160960,
+      "bytes": 329324,
+      "sha256": "598abe2b12bb1c68a8ca0da748bd4ace092a21f9615ac44b358ee6c6a7bdd381",
+      "gitBlob": "8207fc5e1a55b1120f4661aad13a38fd1f551775"
+    }
+  ],
+  "validation": {
+    "allReturnedGitBlobIdsMatchLocalExactContent": true,
+    "orderedOffsetsContiguous": true,
+    "localWholeSHA256Exact": true,
+    "zipCRCChecked": true,
+    "all355LogicalRestoresByteEqualOriginal": true,
+    "remoteBinaryReadbackNotPerformed": true
+  },
+  "restore": "Fetch Git blob bytes by gitBlob in ascending i. Verify byte count/SHA256 per part, concatenate exactly. Verify whole SHA256 and ZIP CRC. CAS manifest preserves logical original files."
+}
