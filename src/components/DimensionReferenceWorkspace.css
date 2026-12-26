@@ -46,3 +46,11 @@
 .drw-result-details>summary{cursor:pointer;min-height:44px;padding:11px 0;color:#c0e4ee;font-weight:600}
 .drw-result-details>summary:focus-visible{outline:3px solid #cceba2;outline-offset:2px}
 @media(max-width:1000px){.drw-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Keep each critical numeric readout coherent on narrow reference cards.
+   The two comparative metrics remain paired; the price caveat gets the
+   same full-width treatment without changing any source text or value. */
+@media(max-width:480px){
+  .drw-summary-grid > [data-reference-summary="closed-dimensions"],
+  .drw-summary-grid > [data-reference-summary="reference-price"]{grid-column:1/-1}
+}

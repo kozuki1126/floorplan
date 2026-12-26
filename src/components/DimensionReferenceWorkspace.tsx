@@ -5,6 +5,7 @@ import type {FloorplanDocument} from '../types';
 import {resolveProjectFootprintRegions2D,fixturePolygon} from '../lib/geometry';
 import {dimensionReferenceCandidates,modelSize,exportDimensionReferenceSidecar,type ReferenceMeasurement,type ReferenceCandidateKey} from '../lib/dimensionReferenceSidecar';
 import {blankReferenceDraft,draftFromEntry,entryFromDraft,nextReferenceId,eligibleComparisonFixtures,draftAtComparison,pilotDraft,referenceVersionForEntries,referenceVersionFromFile,pushReferenceVersion,undoReferenceVersion,referenceDocumentMatches,referenceFailureLabel,type ReferenceDraft,type WorkspaceHistory,type WorkspaceVersion} from '../lib/dimensionReferenceWorkspaceState';
+import {NordenBirchNominalPoseReference}from './DimensionNominalPoseReference';
 import './DimensionReferenceWorkspace.css';
 const mm=(v:number)=>new Intl.NumberFormat('ja-JP',{maximumFractionDigits:1}).format(Math.abs(v)<.05?0:v);
 const signed=(v:number)=>Math.abs(v)<.05?'±0':v>0?'+'+mm(v):mm(v);
@@ -85,7 +86,7 @@ export function DimensionReferenceWorkspaceView(p:ViewProps){
    <section className="drw-main" aria-label="参考図と寸法結果"><div className="drw-tools"><h3>参考図・{version?.sidecar.entries.length??0}件</h3><div><button type="button" disabled={disabled||!p.canUndo} onClick={p.onUndo}>参考の元に戻す</button><button type="button" disabled={disabled||!p.selectedId} onClick={p.onDelete}>選択した参考を削除</button></div></div>
    <ReferencePlan doc={doc} levelId={draft.levelId} version={version}/>
    <div className="drw-gaps"><strong>既存未配置要件 {doc.project.planningReference?.gaps.length??0}件（状態を変更しない）</strong>{doc.project.planningReference?.gaps.length?<details><summary>元の不足一覧</summary><ul>{doc.project.planningReference.gaps.map(g=><li key={g.key}>{g.label} — 未配置参考</li>)}</ul></details>:null}</div>
-   {version?.measured.length?version.measured.map(m=><div key={m.id} className={p.selectedId===m.id?'drw-selected':'drw-card-shell'}><button type="button" disabled={disabled} aria-pressed={p.selectedId===m.id} onClick={()=>p.onSelect(m.id)}>この参考を選択・編集</button><DimensionReferenceMeasurementCard measurement={m}/></div>):<p className="drw-empty">まだ候補はありません。選択して「寸法参考に追加」を押してください。</p>}</section></div>
+   {version?.measured.length?version.measured.map(m=><div key={m.id} className={p.selectedId===m.id?'drw-selected':'drw-card-shell'}><button type="button" disabled={disabled} aria-pressed={p.selectedId===m.id} onClick={()=>p.onSelect(m.id)}>この参考を選択・編集</button><DimensionReferenceMeasurementCard measurement={m}/></div>):<p className="drw-empty">まだ候補はありません。選択して「寸法参考に追加」を押してください。</p>}{!disabled&&<NordenBirchNominalPoseReference/>}</section></div>
   <footer className="drw-footer"><div><strong>寸法参考試験だけのファイル</strong><p>元図面の保存・読込・書類出力とは別です。現在図面と完全一致する参照試験だけ復元します。</p></div><button type="button" disabled={disabled} onClick={p.onExport}>参照試験JSONを保存</button><label className="drw-file">参照試験JSONを読み込む（参照のみ置換）<input type="file" aria-label="参照試験JSONを読み込む" accept=".json,application/json" disabled={disabled} onChange={p.onImport}/></label></footer>
  </section>;
 }

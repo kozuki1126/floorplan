@@ -1,0 +1,24 @@
+/* Scoped read-only nominal pose disclosure. No changes to existing workspace layout,
+   reference measurement cards, buttons, sidecar form or responsive controls. */
+.drw-pose-reference{margin:10px 0;border:1px solid #577364;border-radius:8px;background:#172923;color:#f1f6f4;padding:0 12px;min-width:0}
+.drw-pose-reference>summary{min-height:44px;box-sizing:border-box;cursor:pointer;padding:11px 0;font-weight:600;color:#c7eef4;overflow-wrap:anywhere}
+.drw-pose-reference>summary:focus-visible{outline:3px solid #cceba2;outline-offset:2px}
+.drw-pose-content{display:grid;gap:8px;border-top:1px solid #4a6057;padding:10px 0 12px}
+.drw-pose-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 8px}
+.drw-pose-head small,.drw-pose-anchor small,.drw-pose-note,.drw-pose-model{color:#b5c9bf;font-size:12px}
+.drw-pose-reference .drw-pose-anchor,.drw-pose-reference .drw-pose-warning,.drw-pose-reference .drw-pose-note{margin:0;font-variant-numeric:tabular-nums}
+.drw-pose-anchor{font-weight:600}.drw-pose-anchor small{font-weight:400}
+.drw-pose-bars{margin:0;padding:8px;border-radius:6px;background:#111b18;display:grid;gap:4px;min-width:0}
+.drw-pose-bars svg{display:block;width:100%;height:clamp(88px,15vw,116px);overflow:hidden}
+.drw-pose-bars figcaption{font-size:12px;color:#b8cec4;overflow-wrap:anywhere}
+.drw-pose-envelope{fill:#d8c292;fill-opacity:.24;stroke:#e7d7a6;stroke-width:1.5}
+.drw-pose-axis{stroke:#a7e0d5;stroke-width:2;stroke-dasharray:4 3}
+.drw-pose-center{fill:#f7d57d;stroke:#111b18;stroke-width:1}
+.drw-pose-rows{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.drw-pose-rows>li{min-width:0;border:1px solid #4c625a;border-radius:5px;background:#21342d;padding:7px 8px;display:grid;gap:3px;font-variant-numeric:tabular-nums}
+.drw-pose-rowhead{display:flex;justify-content:space-between;gap:6px 8px;flex-wrap:wrap;align-items:baseline}.drw-pose-rowhead>strong:last-child{color:#f7e0a7}
+.drw-pose-extent{font-size:12px;overflow-wrap:anywhere}.drw-pose-model{line-height:1.35}
+.drw-pose-synthetic{display:grid;gap:2px;padding:8px;border:1px dashed #c4a156;border-radius:5px;background:#30291d;color:#ffe7b2;font-size:12px;font-variant-numeric:tabular-nums}
+.drw-pose-warning{font-size:12px;color:#ffc388}.drw-pose-note{font-size:12px}
+.drw-pose-links{display:flex;gap:8px;flex-wrap:wrap}.drw-pose-links>a{display:inline-flex;align-items:center;min-height:44px;padding:5px 8px;border:1px solid #658078;border-radius:5px}
+@media(max-width:530px){.drw-pose-rows{grid-template-columns:minmax(0,1fr)}.drw-pose-reference{padding:0 10px}.drw-pose-head{display:grid;gap:2px}}

@@ -1,0 +1,603 @@
+{
+  "widths": {
+    "1440": {
+      "checks": {
+        "individual": true,
+        "old-workspace-DOM-exact": true,
+        "phase-and-width-exact": true,
+        "same-fixed-clock": true,
+        "same-source-project": true,
+        "raw-cross-before.json": true,
+        "raw-cross-before.svg": true,
+        "raw-cross-before.dxf": true,
+        "raw-cross-before.fixtures.csv": true,
+        "raw-cross-before.zones.csv": true,
+        "raw-cross-before.specifications.csv": true,
+        "raw-cross-before-control.json": true,
+        "raw-cross-before-control.svg": true,
+        "raw-cross-before-control.dxf": true,
+        "raw-cross-before-control.fixtures.csv": true,
+        "raw-cross-before-control.zones.csv": true,
+        "raw-cross-before-control.specifications.csv": true,
+        "raw-cross-after.json": true,
+        "raw-cross-after.svg": true,
+        "raw-cross-after.dxf": true,
+        "raw-cross-after.fixtures.csv": true,
+        "raw-cross-after.zones.csv": true,
+        "raw-cross-after.specifications.csv": true,
+        "raw-cross-reference-sidecar.json": true,
+        "raw-cross-reference-sidecar-after-pose.json": true,
+        "A0-A1-normal-before-png": false,
+        "A0-A1-normal-after-png": false
+      },
+      "rawSHA256": {
+        "before.json": [
+          "4cffe3c5b0ba025304f98b67ca2d2f9a04f64b3d5f929e7b4c27a1ace57924c4",
+          "4cffe3c5b0ba025304f98b67ca2d2f9a04f64b3d5f929e7b4c27a1ace57924c4",
+          "4cffe3c5b0ba025304f98b67ca2d2f9a04f64b3d5f929e7b4c27a1ace57924c4"
+        ],
+        "before.svg": [
+          "6572d7c3766ac02c6cef5ad807b84ab5dc0f48c58d67ef1d24fccde9aab9f926",
+          "6572d7c3766ac02c6cef5ad807b84ab5dc0f48c58d67ef1d24fccde9aab9f926",
+          "6572d7c3766ac02c6cef5ad807b84ab5dc0f48c58d67ef1d24fccde9aab9f926"
+        ],
+        "before.dxf": [
+          "d60354356a1980afc24bd49209c12fefb110ea764ed55ac0dc5ae2bdc32f0307",
+          "d60354356a1980afc24bd49209c12fefb110ea764ed55ac0dc5ae2bdc32f0307",
+          "d60354356a1980afc24bd49209c12fefb110ea764ed55ac0dc5ae2bdc32f0307"
+        ],
+        "before.fixtures.csv": [
+          "9122be564570a906d62cd5d81855c36d9b356ee0bdea85c5ffd63b855c103c63",
+          "9122be564570a906d62cd5d81855c36d9b356ee0bdea85c5ffd63b855c103c63",
+          "9122be564570a906d62cd5d81855c36d9b356ee0bdea85c5ffd63b855c103c63"
+        ],
+        "before.zones.csv": [
+          "a1a6795e97e16e9180742418243f55111e3aca43eb723d6bf236e08eabb4fbdd",
+          "a1a6795e97e16e9180742418243f55111e3aca43eb723d6bf236e08eabb4fbdd",
+          "a1a6795e97e16e9180742418243f55111e3aca43eb723d6bf236e08eabb4fbdd"
+        ],
+        "before.specifications.csv": [
+          "5dbebb39ef40e59623c5f807a3d4e219a5b07952b4918384b8518462f37fad81",
+          "5dbebb39ef40e59623c5f807a3d4e219a5b07952b4918384b8518462f37fad81",
+          "5dbebb39ef40e59623c5f807a3d4e219a5b07952b4918384b8518462f37fad81"
+        ],
+        "before-control.json": [
+          "4cffe3c5b0ba025304f98b67ca2d2f9a04f64b3d5f929e7b4c27a1ace57924c4",
+          "4cffe3c5b0ba025304f98b67ca2d2f9a04f64b3d5f929e7b4c27a1ace57924c4",
+          "4cffe3c5b0ba025304f98b67ca2d2f9a04f64b3d5f929e7b4c27a1ace57924c4"
+        ],
+        "before-control.svg": [
+          "6572d7c3766ac02c6cef5ad807b84ab5dc0f48c58d67ef1d24fccde9aab9f926",
+          "6572d7c3766ac02c6cef5ad807b84ab5dc0f48c58d67ef1d24fccde9aab9f926",
+          "6572d7c3766ac02c6cef5ad807b84ab5dc0f48c58d67ef1d24fccde9aab9f926"
+        ],
+        "before-control.dxf": [
+          "d60354356a1980afc24bd49209c12fefb110ea764ed55ac0dc5ae2bdc32f0307",
+          "d60354356a1980afc24bd49209c12fefb110ea764ed55ac0dc5ae2bdc32f0307",
+          "d60354356a1980afc24bd49209c12fefb110ea764ed55ac0dc5ae2bdc32f0307"
+        ],
+        "before-control.fixtures.csv": [
+          "9122be564570a906d62cd5d81855c36d9b356ee0bdea85c5ffd63b855c103c63",
+          "9122be564570a906d62cd5d81855c36d9b356ee0bdea85c5ffd63b855c103c63",
+          "9122be564570a906d62cd5d81855c36d9b356ee0bdea85c5ffd63b855c103c63"
+        ],
+        "before-control.zones.csv": [
+          "a1a6795e97e16e9180742418243f55111e3aca43eb723d6bf236e08eabb4fbdd",
+          "a1a6795e97e16e9180742418243f55111e3aca43eb723d6bf236e08eabb4fbdd",
+          "a1a6795e97e16e9180742418243f55111e3aca43eb723d6bf236e08eabb4fbdd"
+        ],
+        "before-control.specifications.csv": [
+          "5dbebb39ef40e59623c5f807a3d4e219a5b07952b4918384b8518462f37fad81",
+          "5dbebb39ef40e59623c5f807a3d4e219a5b07952b4918384b8518462f37fad81",
+          "5dbebb39ef40e59623c5f807a3d4e219a5b07952b4918384b8518462f37fad81"
+        ],
+        "after.json": [
+          "4cffe3c5b0ba025304f98b67ca2d2f9a04f64b3d5f929e7b4c27a1ace57924c4",
+          "4cffe3c5b0ba025304f98b67ca2d2f9a04f64b3d5f929e7b4c27a1ace57924c4",
+          "4cffe3c5b0ba025304f98b67ca2d2f9a04f64b3d5f929e7b4c27a1ace57924c4"
+        ],
+        "after.svg": [
+          "6572d7c3766ac02c6cef5ad807b84ab5dc0f48c58d67ef1d24fccde9aab9f926",
+          "6572d7c3766ac02c6cef5ad807b84ab5dc0f48c58d67ef1d24fccde9aab9f926",
+          "6572d7c3766ac02c6cef5ad807b84ab5dc0f48c58d67ef1d24fccde9aab9f926"
+        ],
+        "after.dxf": [
+          "d60354356a1980afc24bd49209c12fefb110ea764ed55ac0dc5ae2bdc32f0307",
+          "d60354356a1980afc24bd49209c12fefb110ea764ed55ac0dc5ae2bdc32f0307",
+          "d60354356a1980afc24bd49209c12fefb110ea764ed55ac0dc5ae2bdc32f0307"
+        ],
+        "after.fixtures.csv": [
+          "9122be564570a906d62cd5d81855c36d9b356ee0bdea85c5ffd63b855c103c63",
+          "9122be564570a906d62cd5d81855c36d9b356ee0bdea85c5ffd63b855c103c63",
+          "9122be564570a906d62cd5d81855c36d9b356ee0bdea85c5ffd63b855c103c63"
+        ],
+        "after.zones.csv": [
+          "a1a6795e97e16e9180742418243f55111e3aca43eb723d6bf236e08eabb4fbdd",
+          "a1a6795e97e16e9180742418243f55111e3aca43eb723d6bf236e08eabb4fbdd",
+          "a1a6795e97e16e9180742418243f55111e3aca43eb723d6bf236e08eabb4fbdd"
+        ],
+        "after.specifications.csv": [
+          "5dbebb39ef40e59623c5f807a3d4e219a5b07952b4918384b8518462f37fad81",
+          "5dbebb39ef40e59623c5f807a3d4e219a5b07952b4918384b8518462f37fad81",
+          "5dbebb39ef40e59623c5f807a3d4e219a5b07952b4918384b8518462f37fad81"
+        ],
+        "reference-sidecar.json": [
+          "46e2be0eb6f686b396865d8a57ad98a5b9baf95f3a84b600c1e8c2b3d801c940",
+          "46e2be0eb6f686b396865d8a57ad98a5b9baf95f3a84b600c1e8c2b3d801c940",
+          "46e2be0eb6f686b396865d8a57ad98a5b9baf95f3a84b600c1e8c2b3d801c940"
+        ],
+        "reference-sidecar-after-pose.json": [
+          "46e2be0eb6f686b396865d8a57ad98a5b9baf95f3a84b600c1e8c2b3d801c940",
+          "46e2be0eb6f686b396865d8a57ad98a5b9baf95f3a84b600c1e8c2b3d801c940",
+          "46e2be0eb6f686b396865d8a57ad98a5b9baf95f3a84b600c1e8c2b3d801c940"
+        ]
+      },
+      "individualCounts": [
+        90,
+        103,
+        90
+      ],
+      "layout": {
+        "closedHeight": 46,
+        "expandedHeight": 662.375,
+        "viewport": 1440
+      },
+      "receiptSHA256": [
+        "b5de4ab672ad2034ea8a0cae3b02aac2ce223fe465eaef2b3a7e0ea0c7e3ddec",
+        "1190c03b1a7d4d554e002ad6880ace880d1ab37fddb76715184387555308567b",
+        "9fc96e94cdc80ba294fd4aa780bde45def9f37c23537da04084c3fa651f3afe0"
+      ],
+      "pass": false
+    },
+    "320": {
+      "checks": {
+        "individual": true,
+        "old-workspace-DOM-exact": true,
+        "phase-and-width-exact": true,
+        "same-fixed-clock": true,
+        "same-source-project": true,
+        "raw-cross-before.json": true,
+        "raw-cross-before.svg": true,
+        "raw-cross-before.dxf": true,
+        "raw-cross-before.fixtures.csv": true,
+        "raw-cross-before.zones.csv": true,
+        "raw-cross-before.specifications.csv": true,
+        "raw-cross-before-control.json": true,
+        "raw-cross-before-control.svg": true,
+        "raw-cross-before-control.dxf": true,
+        "raw-cross-before-control.fixtures.csv": true,
+        "raw-cross-before-control.zones.csv": true,
+        "raw-cross-before-control.specifications.csv": true,
+        "raw-cross-after.json": true,
+        "raw-cross-after.svg": true,
+        "raw-cross-after.dxf": true,
+        "raw-cross-after.fixtures.csv": true,
+        "raw-cross-after.zones.csv": true,
+        "raw-cross-after.specifications.csv": true,
+        "raw-cross-reference-sidecar.json": true,
+        "raw-cross-reference-sidecar-after-pose.json": true,
+        "A0-A1-normal-before-png": true,
+        "A0-A1-normal-after-png": true
+      },
+      "rawSHA256": {
+        "before.json": [
+          "4cffe3c5b0ba025304f98b67ca2d2f9a04f64b3d5f929e7b4c27a1ace57924c4",
+          "4cffe3c5b0ba025304f98b67ca2d2f9a04f64b3d5f929e7b4c27a1ace57924c4",
+          "4cffe3c5b0ba025304f98b67ca2d2f9a04f64b3d5f929e7b4c27a1ace57924c4"
+        ],
+        "before.svg": [
+          "6572d7c3766ac02c6cef5ad807b84ab5dc0f48c58d67ef1d24fccde9aab9f926",
+          "6572d7c3766ac02c6cef5ad807b84ab5dc0f48c58d67ef1d24fccde9aab9f926",
+          "6572d7c3766ac02c6cef5ad807b84ab5dc0f48c58d67ef1d24fccde9aab9f926"
+        ],
+        "before.dxf": [
+          "d60354356a1980afc24bd49209c12fefb110ea764ed55ac0dc5ae2bdc32f0307",
+          "d60354356a1980afc24bd49209c12fefb110ea764ed55ac0dc5ae2bdc32f0307",
+          "d60354356a1980afc24bd49209c12fefb110ea764ed55ac0dc5ae2bdc32f0307"
+        ],
+        "before.fixtures.csv": [
+          "9122be564570a906d62cd5d81855c36d9b356ee0bdea85c5ffd63b855c103c63",
+          "9122be564570a906d62cd5d81855c36d9b356ee0bdea85c5ffd63b855c103c63",
+          "9122be564570a906d62cd5d81855c36d9b356ee0bdea85c5ffd63b855c103c63"
+        ],
+        "before.zones.csv": [
+          "a1a6795e97e16e9180742418243f55111e3aca43eb723d6bf236e08eabb4fbdd",
+          "a1a6795e97e16e9180742418243f55111e3aca43eb723d6bf236e08eabb4fbdd",
+          "a1a6795e97e16e9180742418243f55111e3aca43eb723d6bf236e08eabb4fbdd"
+        ],
+        "before.specifications.csv": [
+          "5dbebb39ef40e59623c5f807a3d4e219a5b07952b4918384b8518462f37fad81",
+          "5dbebb39ef40e59623c5f807a3d4e219a5b07952b4918384b8518462f37fad81",
+          "5dbebb39ef40e59623c5f807a3d4e219a5b07952b4918384b8518462f37fad81"
+        ],
+        "before-control.json": [
+          "4cffe3c5b0ba025304f98b67ca2d2f9a04f64b3d5f929e7b4c27a1ace57924c4",
+          "4cffe3c5b0ba025304f98b67ca2d2f9a04f64b3d5f929e7b4c27a1ace57924c4",
+          "4cffe3c5b0ba025304f98b67ca2d2f9a04f64b3d5f929e7b4c27a1ace57924c4"
+        ],
+        "before-control.svg": [
+          "6572d7c3766ac02c6cef5ad807b84ab5dc0f48c58d67ef1d24fccde9aab9f926",
+          "6572d7c3766ac02c6cef5ad807b84ab5dc0f48c58d67ef1d24fccde9aab9f926",
+          "6572d7c3766ac02c6cef5ad807b84ab5dc0f48c58d67ef1d24fccde9aab9f926"
+        ],
+        "before-control.dxf": [
+          "d60354356a1980afc24bd49209c12fefb110ea764ed55ac0dc5ae2bdc32f0307",
+          "d60354356a1980afc24bd49209c12fefb110ea764ed55ac0dc5ae2bdc32f0307",
+          "d60354356a1980afc24bd49209c12fefb110ea764ed55ac0dc5ae2bdc32f0307"
+        ],
+        "before-control.fixtures.csv": [
+          "9122be564570a906d62cd5d81855c36d9b356ee0bdea85c5ffd63b855c103c63",
+          "9122be564570a906d62cd5d81855c36d9b356ee0bdea85c5ffd63b855c103c63",
+          "9122be564570a906d62cd5d81855c36d9b356ee0bdea85c5ffd63b855c103c63"
+        ],
+        "before-control.zones.csv": [
+          "a1a6795e97e16e9180742418243f55111e3aca43eb723d6bf236e08eabb4fbdd",
+          "a1a6795e97e16e9180742418243f55111e3aca43eb723d6bf236e08eabb4fbdd",
+          "a1a6795e97e16e9180742418243f55111e3aca43eb723d6bf236e08eabb4fbdd"
+        ],
+        "before-control.specifications.csv": [
+          "5dbebb39ef40e59623c5f807a3d4e219a5b07952b4918384b8518462f37fad81",
+          "5dbebb39ef40e59623c5f807a3d4e219a5b07952b4918384b8518462f37fad81",
+          "5dbebb39ef40e59623c5f807a3d4e219a5b07952b4918384b8518462f37fad81"
+        ],
+        "after.json": [
+          "4cffe3c5b0ba025304f98b67ca2d2f9a04f64b3d5f929e7b4c27a1ace57924c4",
+          "4cffe3c5b0ba025304f98b67ca2d2f9a04f64b3d5f929e7b4c27a1ace57924c4",
+          "4cffe3c5b0ba025304f98b67ca2d2f9a04f64b3d5f929e7b4c27a1ace57924c4"
+        ],
+        "after.svg": [
+          "6572d7c3766ac02c6cef5ad807b84ab5dc0f48c58d67ef1d24fccde9aab9f926",
+          "6572d7c3766ac02c6cef5ad807b84ab5dc0f48c58d67ef1d24fccde9aab9f926",
+          "6572d7c3766ac02c6cef5ad807b84ab5dc0f48c58d67ef1d24fccde9aab9f926"
+        ],
+        "after.dxf": [
+          "d60354356a1980afc24bd49209c12fefb110ea764ed55ac0dc5ae2bdc32f0307",
+          "d60354356a1980afc24bd49209c12fefb110ea764ed55ac0dc5ae2bdc32f0307",
+          "d60354356a1980afc24bd49209c12fefb110ea764ed55ac0dc5ae2bdc32f0307"
+        ],
+        "after.fixtures.csv": [
+          "9122be564570a906d62cd5d81855c36d9b356ee0bdea85c5ffd63b855c103c63",
+          "9122be564570a906d62cd5d81855c36d9b356ee0bdea85c5ffd63b855c103c63",
+          "9122be564570a906d62cd5d81855c36d9b356ee0bdea85c5ffd63b855c103c63"
+        ],
+        "after.zones.csv": [
+          "a1a6795e97e16e9180742418243f55111e3aca43eb723d6bf236e08eabb4fbdd",
+          "a1a6795e97e16e9180742418243f55111e3aca43eb723d6bf236e08eabb4fbdd",
+          "a1a6795e97e16e9180742418243f55111e3aca43eb723d6bf236e08eabb4fbdd"
+        ],
+        "after.specifications.csv": [
+          "5dbebb39ef40e59623c5f807a3d4e219a5b07952b4918384b8518462f37fad81",
+          "5dbebb39ef40e59623c5f807a3d4e219a5b07952b4918384b8518462f37fad81",
+          "5dbebb39ef40e59623c5f807a3d4e219a5b07952b4918384b8518462f37fad81"
+        ],
+        "reference-sidecar.json": [
+          "46e2be0eb6f686b396865d8a57ad98a5b9baf95f3a84b600c1e8c2b3d801c940",
+          "46e2be0eb6f686b396865d8a57ad98a5b9baf95f3a84b600c1e8c2b3d801c940",
+          "46e2be0eb6f686b396865d8a57ad98a5b9baf95f3a84b600c1e8c2b3d801c940"
+        ],
+        "reference-sidecar-after-pose.json": [
+          "46e2be0eb6f686b396865d8a57ad98a5b9baf95f3a84b600c1e8c2b3d801c940",
+          "46e2be0eb6f686b396865d8a57ad98a5b9baf95f3a84b600c1e8c2b3d801c940",
+          "46e2be0eb6f686b396865d8a57ad98a5b9baf95f3a84b600c1e8c2b3d801c940"
+        ]
+      },
+      "individualCounts": [
+        90,
+        103,
+        90
+      ],
+      "layout": {
+        "closedHeight": 64.28125,
+        "expandedHeight": 1000.296875,
+        "viewport": 320
+      },
+      "receiptSHA256": [
+        "742dfaff2f12548f88c4a987f95c9ddbaa244034460e9b0ff1c0271c1be8cf74",
+        "43c7e3a39819b80cc5cf250e83c751386a3a04ab8a11db6a9582dbd3cb7323d0",
+        "fc80bf1b07b168bed3c9ac5f50a30d99c3e8f842f3b751fb4427885f4625f912"
+      ],
+      "pass": true
+    },
+    "390": {
+      "checks": {
+        "individual": true,
+        "old-workspace-DOM-exact": true,
+        "phase-and-width-exact": true,
+        "same-fixed-clock": true,
+        "same-source-project": true,
+        "raw-cross-before.json": true,
+        "raw-cross-before.svg": true,
+        "raw-cross-before.dxf": true,
+        "raw-cross-before.fixtures.csv": true,
+        "raw-cross-before.zones.csv": true,
+        "raw-cross-before.specifications.csv": true,
+        "raw-cross-before-control.json": true,
+        "raw-cross-before-control.svg": true,
+        "raw-cross-before-control.dxf": true,
+        "raw-cross-before-control.fixtures.csv": true,
+        "raw-cross-before-control.zones.csv": true,
+        "raw-cross-before-control.specifications.csv": true,
+        "raw-cross-after.json": true,
+        "raw-cross-after.svg": true,
+        "raw-cross-after.dxf": true,
+        "raw-cross-after.fixtures.csv": true,
+        "raw-cross-after.zones.csv": true,
+        "raw-cross-after.specifications.csv": true,
+        "raw-cross-reference-sidecar.json": true,
+        "raw-cross-reference-sidecar-after-pose.json": true,
+        "A0-A1-normal-before-png": false,
+        "A0-A1-normal-after-png": false
+      },
+      "rawSHA256": {
+        "before.json": [
+          "4cffe3c5b0ba025304f98b67ca2d2f9a04f64b3d5f929e7b4c27a1ace57924c4",
+          "4cffe3c5b0ba025304f98b67ca2d2f9a04f64b3d5f929e7b4c27a1ace57924c4",
+          "4cffe3c5b0ba025304f98b67ca2d2f9a04f64b3d5f929e7b4c27a1ace57924c4"
+        ],
+        "before.svg": [
+          "6572d7c3766ac02c6cef5ad807b84ab5dc0f48c58d67ef1d24fccde9aab9f926",
+          "6572d7c3766ac02c6cef5ad807b84ab5dc0f48c58d67ef1d24fccde9aab9f926",
+          "6572d7c3766ac02c6cef5ad807b84ab5dc0f48c58d67ef1d24fccde9aab9f926"
+        ],
+        "before.dxf": [
+          "d60354356a1980afc24bd49209c12fefb110ea764ed55ac0dc5ae2bdc32f0307",
+          "d60354356a1980afc24bd49209c12fefb110ea764ed55ac0dc5ae2bdc32f0307",
+          "d60354356a1980afc24bd49209c12fefb110ea764ed55ac0dc5ae2bdc32f0307"
+        ],
+        "before.fixtures.csv": [
+          "9122be564570a906d62cd5d81855c36d9b356ee0bdea85c5ffd63b855c103c63",
+          "9122be564570a906d62cd5d81855c36d9b356ee0bdea85c5ffd63b855c103c63",
+          "9122be564570a906d62cd5d81855c36d9b356ee0bdea85c5ffd63b855c103c63"
+        ],
+        "before.zones.csv": [
+          "a1a6795e97e16e9180742418243f55111e3aca43eb723d6bf236e08eabb4fbdd",
+          "a1a6795e97e16e9180742418243f55111e3aca43eb723d6bf236e08eabb4fbdd",
+          "a1a6795e97e16e9180742418243f55111e3aca43eb723d6bf236e08eabb4fbdd"
+        ],
+        "before.specifications.csv": [
+          "5dbebb39ef40e59623c5f807a3d4e219a5b07952b4918384b8518462f37fad81",
+          "5dbebb39ef40e59623c5f807a3d4e219a5b07952b4918384b8518462f37fad81",
+          "5dbebb39ef40e59623c5f807a3d4e219a5b07952b4918384b8518462f37fad81"
+        ],
+        "before-control.json": [
+          "4cffe3c5b0ba025304f98b67ca2d2f9a04f64b3d5f929e7b4c27a1ace57924c4",
+          "4cffe3c5b0ba025304f98b67ca2d2f9a04f64b3d5f929e7b4c27a1ace57924c4",
+          "4cffe3c5b0ba025304f98b67ca2d2f9a04f64b3d5f929e7b4c27a1ace57924c4"
+        ],
+        "before-control.svg": [
+          "6572d7c3766ac02c6cef5ad807b84ab5dc0f48c58d67ef1d24fccde9aab9f926",
+          "6572d7c3766ac02c6cef5ad807b84ab5dc0f48c58d67ef1d24fccde9aab9f926",
+          "6572d7c3766ac02c6cef5ad807b84ab5dc0f48c58d67ef1d24fccde9aab9f926"
+        ],
+        "before-control.dxf": [
+          "d60354356a1980afc24bd49209c12fefb110ea764ed55ac0dc5ae2bdc32f0307",
+          "d60354356a1980afc24bd49209c12fefb110ea764ed55ac0dc5ae2bdc32f0307",
+          "d60354356a1980afc24bd49209c12fefb110ea764ed55ac0dc5ae2bdc32f0307"
+        ],
+        "before-control.fixtures.csv": [
+          "9122be564570a906d62cd5d81855c36d9b356ee0bdea85c5ffd63b855c103c63",
+          "9122be564570a906d62cd5d81855c36d9b356ee0bdea85c5ffd63b855c103c63",
+          "9122be564570a906d62cd5d81855c36d9b356ee0bdea85c5ffd63b855c103c63"
+        ],
+        "before-control.zones.csv": [
+          "a1a6795e97e16e9180742418243f55111e3aca43eb723d6bf236e08eabb4fbdd",
+          "a1a6795e97e16e9180742418243f55111e3aca43eb723d6bf236e08eabb4fbdd",
+          "a1a6795e97e16e9180742418243f55111e3aca43eb723d6bf236e08eabb4fbdd"
+        ],
+        "before-control.specifications.csv": [
+          "5dbebb39ef40e59623c5f807a3d4e219a5b07952b4918384b8518462f37fad81",
+          "5dbebb39ef40e59623c5f807a3d4e219a5b07952b4918384b8518462f37fad81",
+          "5dbebb39ef40e59623c5f807a3d4e219a5b07952b4918384b8518462f37fad81"
+        ],
+        "after.json": [
+          "4cffe3c5b0ba025304f98b67ca2d2f9a04f64b3d5f929e7b4c27a1ace57924c4",
+          "4cffe3c5b0ba025304f98b67ca2d2f9a04f64b3d5f929e7b4c27a1ace57924c4",
+          "4cffe3c5b0ba025304f98b67ca2d2f9a04f64b3d5f929e7b4c27a1ace57924c4"
+        ],
+        "after.svg": [
+          "6572d7c3766ac02c6cef5ad807b84ab5dc0f48c58d67ef1d24fccde9aab9f926",
+          "6572d7c3766ac02c6cef5ad807b84ab5dc0f48c58d67ef1d24fccde9aab9f926",
+          "6572d7c3766ac02c6cef5ad807b84ab5dc0f48c58d67ef1d24fccde9aab9f926"
+        ],
+        "after.dxf": [
+          "d60354356a1980afc24bd49209c12fefb110ea764ed55ac0dc5ae2bdc32f0307",
+          "d60354356a1980afc24bd49209c12fefb110ea764ed55ac0dc5ae2bdc32f0307",
+          "d60354356a1980afc24bd49209c12fefb110ea764ed55ac0dc5ae2bdc32f0307"
+        ],
+        "after.fixtures.csv": [
+          "9122be564570a906d62cd5d81855c36d9b356ee0bdea85c5ffd63b855c103c63",
+          "9122be564570a906d62cd5d81855c36d9b356ee0bdea85c5ffd63b855c103c63",
+          "9122be564570a906d62cd5d81855c36d9b356ee0bdea85c5ffd63b855c103c63"
+        ],
+        "after.zones.csv": [
+          "a1a6795e97e16e9180742418243f55111e3aca43eb723d6bf236e08eabb4fbdd",
+          "a1a6795e97e16e9180742418243f55111e3aca43eb723d6bf236e08eabb4fbdd",
+          "a1a6795e97e16e9180742418243f55111e3aca43eb723d6bf236e08eabb4fbdd"
+        ],
+        "after.specifications.csv": [
+          "5dbebb39ef40e59623c5f807a3d4e219a5b07952b4918384b8518462f37fad81",
+          "5dbebb39ef40e59623c5f807a3d4e219a5b07952b4918384b8518462f37fad81",
+          "5dbebb39ef40e59623c5f807a3d4e219a5b07952b4918384b8518462f37fad81"
+        ],
+        "reference-sidecar.json": [
+          "46e2be0eb6f686b396865d8a57ad98a5b9baf95f3a84b600c1e8c2b3d801c940",
+          "46e2be0eb6f686b396865d8a57ad98a5b9baf95f3a84b600c1e8c2b3d801c940",
+          "46e2be0eb6f686b396865d8a57ad98a5b9baf95f3a84b600c1e8c2b3d801c940"
+        ],
+        "reference-sidecar-after-pose.json": [
+          "46e2be0eb6f686b396865d8a57ad98a5b9baf95f3a84b600c1e8c2b3d801c940",
+          "46e2be0eb6f686b396865d8a57ad98a5b9baf95f3a84b600c1e8c2b3d801c940",
+          "46e2be0eb6f686b396865d8a57ad98a5b9baf95f3a84b600c1e8c2b3d801c940"
+        ]
+      },
+      "individualCounts": [
+        90,
+        103,
+        90
+      ],
+      "layout": {
+        "closedHeight": 46,
+        "expandedHeight": 889.453125,
+        "viewport": 390
+      },
+      "receiptSHA256": [
+        "61c780c133ec2318617f70c3bfa365de8043a48ee71ce60aed113b741560fa95",
+        "87bd2f581a5533613a65f32e7e17c15d40af63f0dcfc5bad8665e6f771a4dd9e",
+        "d0bac308d28da8a395f025b88855132b9af4b9a07c16beb07437707d31625c64"
+      ],
+      "pass": false
+    },
+    "768": {
+      "checks": {
+        "individual": true,
+        "old-workspace-DOM-exact": true,
+        "phase-and-width-exact": true,
+        "same-fixed-clock": true,
+        "same-source-project": true,
+        "raw-cross-before.json": true,
+        "raw-cross-before.svg": true,
+        "raw-cross-before.dxf": true,
+        "raw-cross-before.fixtures.csv": true,
+        "raw-cross-before.zones.csv": true,
+        "raw-cross-before.specifications.csv": true,
+        "raw-cross-before-control.json": true,
+        "raw-cross-before-control.svg": true,
+        "raw-cross-before-control.dxf": true,
+        "raw-cross-before-control.fixtures.csv": true,
+        "raw-cross-before-control.zones.csv": true,
+        "raw-cross-before-control.specifications.csv": true,
+        "raw-cross-after.json": true,
+        "raw-cross-after.svg": true,
+        "raw-cross-after.dxf": true,
+        "raw-cross-after.fixtures.csv": true,
+        "raw-cross-after.zones.csv": true,
+        "raw-cross-after.specifications.csv": true,
+        "raw-cross-reference-sidecar.json": true,
+        "raw-cross-reference-sidecar-after-pose.json": true,
+        "A0-A1-normal-before-png": false,
+        "A0-A1-normal-after-png": false
+      },
+      "rawSHA256": {
+        "before.json": [
+          "4cffe3c5b0ba025304f98b67ca2d2f9a04f64b3d5f929e7b4c27a1ace57924c4",
+          "4cffe3c5b0ba025304f98b67ca2d2f9a04f64b3d5f929e7b4c27a1ace57924c4",
+          "4cffe3c5b0ba025304f98b67ca2d2f9a04f64b3d5f929e7b4c27a1ace57924c4"
+        ],
+        "before.svg": [
+          "6572d7c3766ac02c6cef5ad807b84ab5dc0f48c58d67ef1d24fccde9aab9f926",
+          "6572d7c3766ac02c6cef5ad807b84ab5dc0f48c58d67ef1d24fccde9aab9f926",
+          "6572d7c3766ac02c6cef5ad807b84ab5dc0f48c58d67ef1d24fccde9aab9f926"
+        ],
+        "before.dxf": [
+          "d60354356a1980afc24bd49209c12fefb110ea764ed55ac0dc5ae2bdc32f0307",
+          "d60354356a1980afc24bd49209c12fefb110ea764ed55ac0dc5ae2bdc32f0307",
+          "d60354356a1980afc24bd49209c12fefb110ea764ed55ac0dc5ae2bdc32f0307"
+        ],
+        "before.fixtures.csv": [
+          "9122be564570a906d62cd5d81855c36d9b356ee0bdea85c5ffd63b855c103c63",
+          "9122be564570a906d62cd5d81855c36d9b356ee0bdea85c5ffd63b855c103c63",
+          "9122be564570a906d62cd5d81855c36d9b356ee0bdea85c5ffd63b855c103c63"
+        ],
+        "before.zones.csv": [
+          "a1a6795e97e16e9180742418243f55111e3aca43eb723d6bf236e08eabb4fbdd",
+          "a1a6795e97e16e9180742418243f55111e3aca43eb723d6bf236e08eabb4fbdd",
+          "a1a6795e97e16e9180742418243f55111e3aca43eb723d6bf236e08eabb4fbdd"
+        ],
+        "before.specifications.csv": [
+          "5dbebb39ef40e59623c5f807a3d4e219a5b07952b4918384b8518462f37fad81",
+          "5dbebb39ef40e59623c5f807a3d4e219a5b07952b4918384b8518462f37fad81",
+          "5dbebb39ef40e59623c5f807a3d4e219a5b07952b4918384b8518462f37fad81"
+        ],
+        "before-control.json": [
+          "4cffe3c5b0ba025304f98b67ca2d2f9a04f64b3d5f929e7b4c27a1ace57924c4",
+          "4cffe3c5b0ba025304f98b67ca2d2f9a04f64b3d5f929e7b4c27a1ace57924c4",
+          "4cffe3c5b0ba025304f98b67ca2d2f9a04f64b3d5f929e7b4c27a1ace57924c4"
+        ],
+        "before-control.svg": [
+          "6572d7c3766ac02c6cef5ad807b84ab5dc0f48c58d67ef1d24fccde9aab9f926",
+          "6572d7c3766ac02c6cef5ad807b84ab5dc0f48c58d67ef1d24fccde9aab9f926",
+          "6572d7c3766ac02c6cef5ad807b84ab5dc0f48c58d67ef1d24fccde9aab9f926"
+        ],
+        "before-control.dxf": [
+          "d60354356a1980afc24bd49209c12fefb110ea764ed55ac0dc5ae2bdc32f0307",
+          "d60354356a1980afc24bd49209c12fefb110ea764ed55ac0dc5ae2bdc32f0307",
+          "d60354356a1980afc24bd49209c12fefb110ea764ed55ac0dc5ae2bdc32f0307"
+        ],
+        "before-control.fixtures.csv": [
+          "9122be564570a906d62cd5d81855c36d9b356ee0bdea85c5ffd63b855c103c63",
+          "9122be564570a906d62cd5d81855c36d9b356ee0bdea85c5ffd63b855c103c63",
+          "9122be564570a906d62cd5d81855c36d9b356ee0bdea85c5ffd63b855c103c63"
+        ],
+        "before-control.zones.csv": [
+          "a1a6795e97e16e9180742418243f55111e3aca43eb723d6bf236e08eabb4fbdd",
+          "a1a6795e97e16e9180742418243f55111e3aca43eb723d6bf236e08eabb4fbdd",
+          "a1a6795e97e16e9180742418243f55111e3aca43eb723d6bf236e08eabb4fbdd"
+        ],
+        "before-control.specifications.csv": [
+          "5dbebb39ef40e59623c5f807a3d4e219a5b07952b4918384b8518462f37fad81",
+          "5dbebb39ef40e59623c5f807a3d4e219a5b07952b4918384b8518462f37fad81",
+          "5dbebb39ef40e59623c5f807a3d4e219a5b07952b4918384b8518462f37fad81"
+        ],
+        "after.json": [
+          "4cffe3c5b0ba025304f98b67ca2d2f9a04f64b3d5f929e7b4c27a1ace57924c4",
+          "4cffe3c5b0ba025304f98b67ca2d2f9a04f64b3d5f929e7b4c27a1ace57924c4",
+          "4cffe3c5b0ba025304f98b67ca2d2f9a04f64b3d5f929e7b4c27a1ace57924c4"
+        ],
+        "after.svg": [
+          "6572d7c3766ac02c6cef5ad807b84ab5dc0f48c58d67ef1d24fccde9aab9f926",
+          "6572d7c3766ac02c6cef5ad807b84ab5dc0f48c58d67ef1d24fccde9aab9f926",
+          "6572d7c3766ac02c6cef5ad807b84ab5dc0f48c58d67ef1d24fccde9aab9f926"
+        ],
+        "after.dxf": [
+          "d60354356a1980afc24bd49209c12fefb110ea764ed55ac0dc5ae2bdc32f0307",
+          "d60354356a1980afc24bd49209c12fefb110ea764ed55ac0dc5ae2bdc32f0307",
+          "d60354356a1980afc24bd49209c12fefb110ea764ed55ac0dc5ae2bdc32f0307"
+        ],
+        "after.fixtures.csv": [
+          "9122be564570a906d62cd5d81855c36d9b356ee0bdea85c5ffd63b855c103c63",
+          "9122be564570a906d62cd5d81855c36d9b356ee0bdea85c5ffd63b855c103c63",
+          "9122be564570a906d62cd5d81855c36d9b356ee0bdea85c5ffd63b855c103c63"
+        ],
+        "after.zones.csv": [
+          "a1a6795e97e16e9180742418243f55111e3aca43eb723d6bf236e08eabb4fbdd",
+          "a1a6795e97e16e9180742418243f55111e3aca43eb723d6bf236e08eabb4fbdd",
+          "a1a6795e97e16e9180742418243f55111e3aca43eb723d6bf236e08eabb4fbdd"
+        ],
+        "after.specifications.csv": [
+          "5dbebb39ef40e59623c5f807a3d4e219a5b07952b4918384b8518462f37fad81",
+          "5dbebb39ef40e59623c5f807a3d4e219a5b07952b4918384b8518462f37fad81",
+          "5dbebb39ef40e59623c5f807a3d4e219a5b07952b4918384b8518462f37fad81"
+        ],
+        "reference-sidecar.json": [
+          "46e2be0eb6f686b396865d8a57ad98a5b9baf95f3a84b600c1e8c2b3d801c940",
+          "46e2be0eb6f686b396865d8a57ad98a5b9baf95f3a84b600c1e8c2b3d801c940",
+          "46e2be0eb6f686b396865d8a57ad98a5b9baf95f3a84b600c1e8c2b3d801c940"
+        ],
+        "reference-sidecar-after-pose.json": [
+          "46e2be0eb6f686b396865d8a57ad98a5b9baf95f3a84b600c1e8c2b3d801c940",
+          "46e2be0eb6f686b396865d8a57ad98a5b9baf95f3a84b600c1e8c2b3d801c940",
+          "46e2be0eb6f686b396865d8a57ad98a5b9baf95f3a84b600c1e8c2b3d801c940"
+        ]
+      },
+      "individualCounts": [
+        90,
+        103,
+        90
+      ],
+      "layout": {
+        "closedHeight": 67.375,
+        "expandedHeight": 868.0625,
+        "viewport": 768
+      },
+      "receiptSHA256": [
+        "0a02098acac41b20e8b9e22db03d8f9fd37be0bc36cd4c11475b96417142015d",
+        "ea125eaa2fd2977dcfd47625f40c2e84f5f9fd621aca18333a3f40339bcd9f6e",
+        "df9f796efd9e08b895a55f12ae721833e9ff114ee7255ab41a1c139a45612182"
+      ],
+      "pass": false
+    }
+  },
+  "missing": [],
+  "scope": "Fixed Date, normal 2D six raw exports and MRS sidecar, DOM preexisting exact. No physical clearance, motion, placement, price or GL evidence.",
+  "pass": false
+}
