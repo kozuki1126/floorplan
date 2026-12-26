@@ -1,0 +1,45 @@
+{
+  "scope": "MRS isolated source native technical proof v2 exact DFG LUT lifecycle, old first run HOLD retained",
+  "files": {
+    "index.html": "0ab15db177e9fc760b55fc087eae9d8dd17f17b0",
+    "harness.mjs": "fd40160d0078852481efe3442b8592cfd0175d5e",
+    "run.py": "caadedfb60de279b1f87e5b25af62c13f289b9bb"
+  },
+  "oldHarnessManifest": "2ed9e2f2febc3f2892010e28ed1abb485678dc35",
+  "oldActual": "W/mrs-v12-native-actual-1729/receipt.json",
+  "oldObserved": "4 source/initial exact checks, error allocated source role resources, memory after render unrecorded; old HOLD unchanged",
+  "sourceProof": {
+    "dependency": "Three.js 0.185.1 pinned three.module.js bbf5ed13…",
+    "getDFGLUT": "line16033 creates shared DataTexture16×16 RGFormat HalfFloatType with DATA and no mipmaps",
+    "uniformAssignment": "line18694–97 sets m_uniforms.dfgLUT.value for physical materials",
+    "allocation": "line11757 info.memory.textures increments per actual WebGL texture source/cache",
+    "dataSHA256": "b41ba8e2bd29fa007dfbf034d4d58b853f378062183847846b1f6d228f2c7e79"
+  },
+  "expectations": {
+    "sourceMaterialTextures": 0,
+    "allRoleUniformsSameLiveRendererDFG": 1,
+    "frame": {
+      "geometries": 5,
+      "textures": 1,
+      "programs": "observed only"
+    },
+    "modelRelease": {
+      "geometries": 0,
+      "textures": 1,
+      "programs": 0
+    },
+    "finalExplicitDFGDispose": {
+      "events": 1,
+      "actualGLTextureGone": true,
+      "geometries": 0,
+      "textures": 0,
+      "programs": 0
+    },
+    "contextLoss": 1,
+    "canvasRemoved": true
+  },
+  "otherChecks": "identical old raw/source SHA, actual six calls/raw+4 triangles, geometry rays, 12 views, source no mutation",
+  "command": "python run.py --html index.html --js harness.mjs --three-root W/sar450-planning-reference-1012-current/node_modules/three --old W/bl040-mrs120fwtr2-raw-v1-1301 --new W/mrs-grille-v12-raw-1704 --chrome W/restore-browser/chromium/chromium --out UNIQUE",
+  "proof": "syntax/AST only; await one actual root-authorized run",
+  "stop": "Any other count/identity/GL mismatch HOLD; no repeated same candidate or visual promotion"
+}
