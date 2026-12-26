@@ -1,0 +1,372 @@
+diff --git a/src/lib/tenantEntranceRevealDetailSvg.ts b/src/lib/tenantEntranceRevealDetailSvg.ts
+new file mode 100644
+--- /dev/null
++++ b/src/lib/tenantEntranceRevealDetailSvg.ts
+@@ -0,0 +1,129 @@
++import type {TenantDepthAuthoredCeilingSource} from './tenantDepthAuthoredCeilingAdmission';
++import type {TenantDepthConceptSelection} from './tenantDepthConceptAdmission';
++import type {TenantFrontageGeometryMaster} from './tenantFrontageGeometry';
++import {deriveTenantDepthEntranceRevealAdmission,type TenantEntranceRevealChoice} from './tenantDepthEntranceRevealAdmission';
++
++export const TENANT_ENTRANCE_DETAIL_PROFILE='tenant-registered-entrance-wall-detail-a3-reference-v1';
++const DEN=20;
++const xml=(s:string)=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]!));
++const num=(n:number)=>String(Object.is(n,-0)?0:n);
++const finite=(n:number)=>Number.isFinite(n);
++const inGrid=(n:number)=>finite(n)&&Math.abs(n*10-Math.round(n*10))<1e-6;
++const mm=(n:number)=>num(n);
++const width=(s:string,size:number)=>Array.from(s).length*size;
++const validText=(s:string)=>!/[\u0000-\u001f\ufffe\uffff\ud800-\udfff]/u.test(s);
++const text=(x:number,y:number,s:string,size=3,attrs='')=>`<text x="${x}" y="${y}" font-size="${size}"${attrs}>${xml(s)}</text>`;
++const line=(x:number,y:number,x2:number,y2:number,attrs='')=>`<line x1="${x}" y1="${y}" x2="${x2}" y2="${y2}" stroke="#34464c" stroke-width=".2"${attrs}/>`;
++const rect=(x:number,y:number,w:number,h:number,attrs:string)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" ${attrs}/>`;
++
++/** Only the existing, fully validated M11 source admission supplies this
++ * independent physical detail. Its fixed reference aspect is the same as
++ * source-unit proof; no WebGL, scene, camera render, mesh, or float32 position
++ * is consumed. A different/unknown/stale source must not produce a sheet.
++ */
++export function buildTenantEntranceRevealDetailSvg(
++ source:TenantDepthAuthoredCeilingSource,master:TenantFrontageGeometryMaster,
++ selection:TenantDepthConceptSelection,choice:TenantEntranceRevealChoice,
++){
++ const result=deriveTenantDepthEntranceRevealAdmission(source,master,selection,16/9,choice);
++ const hold=(reason:string)=>({ok:false as const,reason});
++ if(!result.ok)return hold(result.reason);
++ const m=result.manifest,a=m.aperture;
++ const [s0,s1]=m.wallStationMm,[n0,n1]=m.normalFacesMm;
++ if(s0===undefined||s1===undefined||n0===undefined||n1===undefined)return hold('detail-canonical-source-hold');
++ const t=m.wallThicknessMm,h=m.wallHeightMm,fl0=m.levelDatumMm;
++ const left=a.stationStartMm,right=a.stationEndMm,ow=a.widthMm,oh=a.heightMm,sill=a.sillMm;
++ const jamb0=left-s0,jamb1=s1-right,lintel=h-(sill+oh);
++ const values=[s0,s1,n0,n1,t,h,fl0,left,right,ow,oh,sill,jamb0,jamb1,lintel];
++ if(!values.every(inGrid)||sill!==0||a.mesh!==null||a.depthMm!==t||Math.abs(n1-n0-t)>1e-7||Math.abs(n1+n0)>1e-7||Math.abs(right-left-ow)>1e-7||jamb0<=0||jamb1<=0||lintel<=0||n0>=0||n1<=0||m.solids.length!==3||m.wallSource.id!==m.frontWallId||m.openingSource.id!==m.frontOpeningId)return hold('detail-canonical-source-hold');
++ const ranges=[
++  {role:'front-wall-station-start-jamb',s:[s0,left],fl:[0,h]},
++  {role:'front-wall-station-end-jamb',s:[right,s1],fl:[0,h]},
++  {role:'front-wall-lintel',s:[left,right],fl:[oh,h]},
++ ];
++ // No constructing a missing solid. Verify all exact source ranges / distinct roles
++ // and volume from the M11 manifest rather than vertices or mesh precision.
++ if(ranges.some(r=>{const cells=m.solids.filter(c=>c.role===r.role);return cells.length!==1||JSON.stringify(cells[0]!.stationRangeMm)!==JSON.stringify(r.s)||JSON.stringify(cells[0]!.flRangeMm)!==JSON.stringify(r.fl);})
++  ||Math.abs(m.solids.reduce((sum,c)=>sum+c.volumeM3,0)-m.netVolumeM3)>1e-9)return hold('detail-solid-source-hold');
++ const sectionStation=left+ow/2,cutFl=sill+oh/2;
++ const planSolids=ranges.filter(c=>c.fl[0]!<cutFl&&c.fl[1]!>cutFl);
++ const sectionSolids=ranges.filter(c=>c.s[0]!<sectionStation&&c.s[1]!>sectionStation);
++ if(planSolids.length!==2||sectionSolids.length!==1||sectionSolids[0]!.role!=='front-wall-lintel')return hold('detail-cut-source-hold');
++ // Fixed two independent paper viewports within one A3; no fit scaling or
++ // dynamic font reduction. A wider/taller/very fine source is a detail HOLD.
++ const px=(s:number)=>35+(s-s0)/DEN,py=(n:number)=>100-n/DEN;
++ const qx=(n:number)=>295+n/DEN,qy=(fl:number)=>220-fl/DEN;
++ const planLeft=px(s0),planRight=px(s1),planTop=py(n1),planBottom=py(n0);
++ const secLeft=qx(n0),secRight=qx(n1),secTop=qy(h),secHead=qy(oh),secFloor=qy(0);
++ const label=(v:number)=>mm(v);
++ const aDim=(v:number)=>width(label(v),3);
++ if(planRight>175||planTop<62||planBottom>138||secTop<68||secLeft<280||secRight>310||t/DEN<3||
++  jamb0/DEN<aDim(jamb0)+1||jamb1/DEN<aDim(jamb1)+1||ow/DEN<width('W'+label(ow),3)+2||oh/DEN<30||lintel/DEN<width(label(lintel),3)+2||width('t'+label(t),3)>26)return hold('detail-paper-fit-hold');
++ // Complete IDs retained, no truncation; bounding checks conservative for
++ // source strings. No user-authored raw markup, URLs, or CSS.
++ const rows=[
++  '階 '+m.levelId+' ／ FL0 = 建物基準 '+mm(fl0)+' mm ／ '+(m.owner==='tenant'?'テナント':'共用（権限未確認）'),
++  '辺 '+m.edgeId+' ／ 面 '+m.layoutId,
++  '登録壁 '+m.frontWallId+' ／ 負開口 '+m.frontOpeningId,
++ ];
++ if(rows.some(s=>!validText(s)||width(s,3)>392))return hold('detail-source-text-hold');
++ const signed=(v:number)=>v>0?'+'+mm(v):mm(v);
++ const stationText='S'+mm(s0)+' / '+mm(left)+' / '+mm(right)+' / '+mm(s1)+' mm';
++ const normalText='n '+signed(n0)+' / 0 / '+signed(n1)+' mm';
++ if(width(stationText,3)>165||width(normalText,3)>165||width('S'+mm(sectionStation)+' mm',3)>80)return hold('detail-source-value-text-hold');
++ const out=[
++  `<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 420 297" font-family="'Noto Sans CJK JP','Yu Gothic',Meiryo,sans-serif" fill="#25343a" data-profile="${TENANT_ENTRANCE_DETAIL_PROFILE}" data-scale-denominator="20" data-scope="registered-design-reference-not-installation" data-edge-id="${xml(m.edgeId)}" data-layout-id="${xml(m.layoutId)}" data-level-id="${xml(m.levelId)}" data-wall-id="${xml(m.frontWallId)}" data-opening-id="${xml(m.frontOpeningId)}" data-wall-thickness-mm="${t}" data-wall-height-mm="${h}" data-level-datum-mm="${fl0}" data-opening-width-mm="${ow}" data-opening-height-mm="${oh}" data-opening-sill-mm="${sill}" data-wall-station-start-mm="${s0}" data-wall-station-end-mm="${s1}" data-opening-station-start-mm="${left}" data-opening-station-end-mm="${right}" data-normal-min-mm="${n0}" data-normal-max-mm="${n1}" data-plan-cut-fl-mm="${cutFl}" data-section-station-mm="${sectionStation}">`,
++  '<rect width="420" height="297" fill="#fffef9"/>',
++  text(10,14,'登録入口壁 詳細（参考）',5,' font-weight="bold"'),
++  text(410,14,'A3 ｜ 1:20 ｜ mm',3.5,' text-anchor="end" font-weight="bold"'),
++  text(10,20,'登録設計・建具なし・施工／貸主承認／実通行幅未確認',3.3,' fill="#923d2c" font-weight="bold"'),
++  ...rows.map((r,i)=>text(10,26+i*5,r,3)),
++  text(35,48,'水平断面 FL'+mm(cutFl)+' mm',4,' font-weight="bold"'),text(35,55,'station 増加 → ／ 共用側 +n ↑',3),
++  text(235,48,'横断面 S'+mm(sectionStation)+' mm',4,' font-weight="bold"'),text(235,55,'テナント −n ← ／ 共用 +n →',3),
++  `<g data-role="plan-cut" data-cut-fl-mm="${cutFl}" data-station-increases="right" data-normal-increases="up" data-paper-station-origin-x="${planLeft}" data-paper-normal-origin-y="100">`,
++ ];
++ const solid='fill="#d8dce1" stroke="#34464c" stroke-width=".25"';
++ const negative='fill="none" stroke="#748188" stroke-width=".20" stroke-dasharray="1.3 .7"';
++ for(const c of planSolids)out.push(rect(px(c.s[0]!),planTop,(c.s[1]!-c.s[0]!)/DEN,t/DEN,`data-role="plan-solid" data-solid-role="${c.role}" ${solid}`));
++ out.push(rect(px(left),planTop,ow/DEN,t/DEN,`data-role="plan-negative-aperture" ${negative}`),
++  line(planLeft,100,planRight,100,' data-role="normal-zero-reference" stroke-dasharray="1 .8"'),
++  line(px(sectionStation),planTop-8,px(sectionStation),planBottom+2,' data-role="section-position-reference" stroke-dasharray="1 .8"'),
++  text(px(sectionStation),planTop-10,'S'+mm(sectionStation),3,' text-anchor="middle"'),
++  text(planLeft,planBottom+40,stationText,3),
++  text(planLeft,planBottom+46,normalText,3));
++ function hDim(x0:number,x1:number,y:number,s:string,role:string){
++  out.push(line(x0,y,x1,y,` data-role="${role}"`),line(x0,y-1.4,x0,y+1.4),line(x1,y-1.4,x1,y+1.4),text((x0+x1)/2,y-2,s,3,' text-anchor="middle"'));
++ }
++ hDim(planLeft,px(left),planBottom+13,label(jamb0),'plan-jamb-start-dimension');
++ hDim(px(left),px(right),planBottom+13,'W'+label(ow),'plan-opening-width-dimension');
++ hDim(px(right),planRight,planBottom+13,label(jamb1),'plan-jamb-end-dimension');
++ hDim(planLeft,planRight,planBottom+25,label(s1-s0),'plan-wall-width-dimension');
++ out.push(line(planRight+12,planTop,planRight+12,planBottom,' data-role="plan-thickness-dimension"'),line(planRight+10,planTop,planRight+14,planTop),line(planRight+10,planBottom,planRight+14,planBottom),text(planRight+16,101,'t'+mm(t),3),'</g>',
++  `<g data-role="normal-section" data-section-station-mm="${sectionStation}" data-normal-increases="right" data-paper-normal-origin-x="295" data-paper-fl-zero-y="220">`,
++  rect(secLeft,secTop,t/DEN,lintel/DEN,`data-role="section-solid" data-solid-role="front-wall-lintel" ${solid}`),
++  rect(secLeft,secHead,t/DEN,oh/DEN,`data-role="section-negative-aperture" ${negative}`),
++  line(275,secFloor,325,secFloor,' data-role="section-fl-zero"'),
++  text(325,secFloor-1,'FL0',3),
++  line(295,secTop-2,295,secFloor+2,' data-role="section-normal-zero" stroke-dasharray="1 .8"'),
++  text(295,secFloor+6,'n0',3,' text-anchor="middle"'),
++  line(secLeft,secTop-9,secRight,secTop-9,' data-role="section-thickness-dimension"'),
++  line(secLeft,secTop-11,secLeft,secTop-7),line(secRight,secTop-11,secRight,secTop-7),
++  text(295,secTop-12,'t'+mm(t),3,' text-anchor="middle"'));
++ function vDim(x:number,y0:number,y1:number,s:string,role:string){
++  const mid=(y0+y1)/2;
++  out.push(line(x,y0,x,y1,` data-role="${role}"`),line(x-1.4,y0,x+1.4,y0),line(x-1.4,y1,x+1.4,y1),text(x-2.2,mid,s,3,` text-anchor="middle" transform="rotate(-90 ${x-2.2} ${mid})"`));
++ }
++ vDim(248,secTop,secFloor,mm(h),'section-wall-height-dimension');
++ vDim(260,secHead,secFloor,'H'+mm(oh),'section-opening-height-dimension');
++ vDim(318,secTop,secHead,mm(lintel),'section-lintel-height-dimension');
++ out.push('</g>',
++  rect(35,203,5,4,solid),text(43,207,'登録壁断面',3),rect(35,212,5,4,negative),text(43,216,'登録負開口（空白）',3),
++  text(10,235,'断面位置は登録開口の中点。壁厚と負開口の設計寸法のみ。仕上げ・枠・床断面・設備・実通行幅は図示しない。',3),
++  text(10,242,'貸主承認・支持・施工・操作・防火・光学は未確認。通常平面／展開／立面／数量・費用・施工図とは別。',3),
++  line(10,265,410,265),
++  text(10,276,'概念参考図・施工／申請不可・規格適合未認証',3.2,' font-weight="bold"'),
++  '<g data-role="print-scale-check" data-paper-length-mm="50" data-model-length-mm="1000">',
++  text(370,274,'印刷確認（図上50 mm）',3,' text-anchor="middle"'),line(345,280,395,280,' data-role="print-scale-span"'),
++  ...[345,370,395].map(x=>line(x,278.7,x,281.3)),text(370,286,'実寸 1000 mm',3,' text-anchor="middle"'),'</g>','</svg>');
++ return {ok:true as const,svg:out.join('\n'),profile:TENANT_ENTRANCE_DETAIL_PROFILE,scale:DEN,edgeId:m.edgeId,wallId:m.frontWallId,openingId:m.frontOpeningId};
++}
+diff --git a/src/lib/tenantEntranceRevealDetailSvg.test.ts b/src/lib/tenantEntranceRevealDetailSvg.test.ts
+new file mode 100644
+--- /dev/null
++++ b/src/lib/tenantEntranceRevealDetailSvg.test.ts
+@@ -0,0 +1,65 @@
++import {describe,it,expect} from 'vitest';
++import type {TenantDepthAuthoredCeilingSource} from './tenantDepthAuthoredCeilingAdmission';
++import type {TenantDepthConceptSelection} from './tenantDepthConceptAdmission';
++import {deriveTenantFrontageGeometry} from './tenantFrontageGeometry';
++import {deriveTenantDepthEntranceRevealAdmission,type TenantEntranceRevealChoice} from './tenantDepthEntranceRevealAdmission';
++import {buildTenantEntranceRevealDetailSvg,TENANT_ENTRANCE_DETAIL_PROFILE} from './tenantEntranceRevealDetailSvg';
++// Frozen exact source A from the existing public M11 synthetic trial. The
++// only B source change is walls[1].thickness=.3, already verified in M11.
++const sourceA={"project":{"aisleWidth":1.2,"budgetYen":15000000,"ceilingHeight":3.5,"depth":12,"expectedCustomers":200,"facade":{"accentColor":"#b9874e","awningProjection":0.9,"frameColor":"#24322f","glassTint":"#9fc8c8","glassType":"clear-low-e","materialPreset":"warm-stone","maximumBayWidth":1.8,"panelColor":"#ddd8cc","plinthHeight":0.32,"preferredBayWidth":1.5,"signBandHeight":0.62,"signIllumination":"halo","signLetterHeight":0.42,"signText":"STORE","style":"contemporary","targetGlazingRatio":0.62},"floorElevation":1.2345,"floorFinish":"concrete","footprint":{"base":{"id":"fps_sdhmp21mhasnj","regions":[{"holes":[],"id":"fpr_towvru2vossu","outer":{"id":"fpring_outer_1s6cx901na066j","points":[{"x":0,"y":0},{"x":8,"y":0},{"x":8,"y":12},{"x":0,"y":12}]}}]},"coordinateUnit":"m","levelOverrides":[],"schemaVersion":4},"frontage":8,"id":"m11-authored-entrance-reveal-trial","name":"M11 登録正面壁・原寸入口奥行き合成設計","notes":"明示合成QA参考案。実測、物理視認、施工、貸主承認なし。既存サンプル/実プロジェクトは変更しない。","staffCount":4,"storeType":"apparel","tenantContext":{"schemaVersion":1,"coordinateUnit":"m","mode":"commercial-tenant","id":"demo-tenant","levelId":"l2","facilityName":"合成施設","unitName":"別設計・開口あり","evidence":{"state":"reference","label":"明示合成設計・実施工承認なし"},"vertices":[{"x":0,"y":0,"id":"v0"},{"x":8,"y":0,"id":"v1"},{"x":8,"y":12,"id":"v2"},{"x":0,"y":12,"id":"v3"}],"edges":[{"id":"e0","startVertexId":"v0","endVertexId":"v1","role":"unknown","owner":"tenant","evidence":{"state":"reference","label":"明示合成設計・実施工承認なし"}},{"id":"e1","startVertexId":"v1","endVertexId":"v2","role":"unknown","owner":"tenant","evidence":{"state":"reference","label":"明示合成設計・実施工承認なし"}},{"id":"e2","startVertexId":"v2","endVertexId":"v3","role":"mall-front","owner":"tenant","evidence":{"state":"reference","label":"明示合成設計・実施工承認なし"}},{"id":"e3","startVertexId":"v3","endVertexId":"v0","role":"unknown","owner":"tenant","evidence":{"state":"reference","label":"明示合成設計・実施工承認なし"}}],"primaryFrontEdgeId":"e2","commonAreas":[{"id":"common","name":"4m共用参考","polygon":[{"x":0,"y":12},{"x":8,"y":12},{"x":8,"y":16},{"x":0,"y":16}],"evidence":{"state":"reference","label":"明示合成設計・実施工承認なし"}}],"fixedReferences":[{"id":"unknown-column","name":"未確認柱","kind":"column","owner":"landlord","polygon":[{"x":0.2,"y":10},{"x":0.5,"y":10},{"x":0.5,"y":10.3},{"x":0.2,"y":10.3}],"bottomFlM":null,"topFlM":null,"evidence":{"state":"unknown"}}],"heightLimits":[],"utilityHandoffs":[]},"tenantFrontageLayouts":[{"schemaVersion":1,"coordinateUnit":"mm","id":"m11-front-reveal-compatible","tenantId":"demo-tenant","levelId":"l2","edgeId":"e2","heightMm":2600,"evidence":{"state":"reference","label":"明示合成設計・実施工承認なし"},"elements":[{"id":"glass","kind":"panel","panelKind":"glass","rect":{"startStationMm":0,"endStationMm":1800,"bottomFlMm":0,"topFlMm":2600},"evidence":{"state":"reference","label":"明示合成設計・実施工承認なし"}},{"id":"opaque-pier","kind":"panel","panelKind":"opaque","rect":{"startStationMm":1800,"endStationMm":2000,"bottomFlMm":0,"topFlMm":2600},"evidence":{"state":"reference","label":"M11 合成明示設計・実施工承認なし"}},{"id":"entry","kind":"entrance","rect":{"startStationMm":2000,"endStationMm":3600,"bottomFlMm":0,"topFlMm":2100},"evidence":{"state":"reference","label":"明示合成設計・実施工承認なし"}},{"id":"above","kind":"panel","panelKind":"opaque","rect":{"startStationMm":2000,"endStationMm":3600,"bottomFlMm":2100,"topFlMm":2600},"evidence":{"state":"reference","label":"明示合成設計・実施工承認なし"}},{"id":"opaque","kind":"panel","panelKind":"opaque","rect":{"startStationMm":3600,"endStationMm":8000,"bottomFlMm":0,"topFlMm":2600},"evidence":{"state":"reference","label":"明示合成設計・実施工承認なし"}}]}]},"levels":[{"id":"l2","height":3.5,"elevation":1.2345,"name":"参考階","locked":false}],"walls":[{"id":"interior-wall","name":"設計内装壁","levelId":"l2","start":{"x":1,"y":9},"end":{"x":7,"y":9},"thickness":0.12,"height":2.6,"baseOffset":0,"materialId":"ivory","phase":"new","locked":false},{"id":"front-wall-authored","name":"登録正面壁・合成設計","levelId":"l2","start":{"x":4.2,"y":12},"end":{"x":6.2,"y":12},"thickness":0.12,"height":2.6,"baseOffset":0,"materialId":"mat_wall_white","phase":"new","locked":false}],"openings":[{"id":"passage","name":"設計通り抜け開口（負形）","hostWallId":"interior-wall","kind":"passage","offset":4.2,"width":1.4,"height":2.1,"sillHeight":0,"handing":"left","operation":"none","locked":false},{"id":"front-passage-authored","name":"登録正面通路・負形","kind":"passage","hostWallId":"front-wall-authored","offset":1,"width":1.6,"height":2.1,"sillHeight":0,"handing":"left","operation":"none","locked":false}],"materials":[{"baseColor":"#eee9dd","category":"wall","id":"mat_wall_white","metalness":0,"name":"壁・白塗装","opacity":1,"roughness":0.86,"textureScale":1,"unitCostYen":5600},{"baseColor":"#f5f3ed","category":"ceiling","id":"mat_ceiling_white","metalness":0,"name":"天井・白","opacity":1,"roughness":0.92,"textureScale":1,"unitCostYen":6200},{"baseColor":"#b8895d","category":"floor","id":"mat_floor_oak","metalness":0.01,"name":"オーク調床","opacity":1,"roughness":0.68,"textureScale":1.2,"unitCostYen":8900},{"baseColor":"#bfe8ee","category":"glass","id":"mat_glass_clear","metalness":0,"name":"透明ガラス","opacity":0.28,"roughness":0.12,"textureScale":1},{"baseColor":"#b8c2c1","category":"metal","id":"mat_metal_steel","metalness":0.72,"name":"ステンレス","opacity":1,"roughness":0.28,"textureScale":1},{"id":"ivory","name":"合成設計アイボリー","category":"wall","baseColor":"#ded8c5","roughness":0.8,"metalness":0,"opacity":1,"textureScale":1}],"fixtures":[],"obstacles":[],"ceilings":[{"id":"authored-ceiling","name":"登録天井参考","levelId":"l2","x":3.8,"y":9.15,"width":2.9,"depth":2.45,"elevation":2.25,"thickness":0.12,"materialId":"mat_ceiling_white","locked":false}],"fixtureTypes":[],"assets":[]};
++const clone=()=>JSON.parse(JSON.stringify(sourceA)) as TenantDepthAuthoredCeilingSource;
++const selection:TenantDepthConceptSelection={commonAreaId:'common',frontEntranceId:'entry',wallId:'interior-wall',passageId:'passage',stationMm:2800,normalOffsetMm:3900,verticalFovDeg:60};
++const choice:TenantEntranceRevealChoice={frontWallId:'front-wall-authored',frontOpeningId:'front-passage-authored',ceilingId:'authored-ceiling'};
++function master(s:TenantDepthAuthoredCeilingSource){const m=deriveTenantFrontageGeometry(s.project.tenantContext,s.levels,s.project.tenantFrontageLayouts,['e2']);if(!m.ok)throw Error(m.issue);return m.master;}
++function build(s:TenantDepthAuthoredCeilingSource){return buildTenantEntranceRevealDetailSvg(s,master(s),selection,choice);}
++function tag(svg:string,role:string){const t=svg.match(new RegExp('<[^>]+data-role="'+role+'"[^>]*>'));if(!t)throw Error(role);return t[0];}
++function tags(svg:string,role:string){return [...svg.matchAll(new RegExp('<[^>]+data-role="'+role+'"[^>]*>','g'))].map(m=>m[0]!);}
++function attr(t:string,k:string){return t.match(new RegExp('(?:^|\\s)'+k+'="([^"]*)"'))?.[1];}
++function n(t:string,k:string){return Number(attr(t,k));}
++const rect=(s:string)=>['x','y','width','height'].map(k=>n(s,k));
++const line=(s:string)=>['x1','y1','x2','y2'].map(k=>n(s,k));
++describe('registered entrance wall A3 detail, source-only M11 admission',()=>{
++ it.each([{t:.12,N:60,paper:6},{t:.3,N:150,paper:15}])('exact frozen A/B wall thickness and negative aperture, fixed physical section cuts %o',v=>{
++  const s=clone();s.walls=s.walls.map(w=>w.id===choice.frontWallId?{...w,thickness:v.t}:w);
++  const before=JSON.stringify(s),r=build(s);if(!r.ok)throw Error(r.reason);
++  expect(r.scale).toBe(20);expect(r.profile).toBe(TENANT_ENTRANCE_DETAIL_PROFILE);
++  const root=r.svg.split('\n')[0]!;
++  expect(attr(root,'width')).toBe('420mm');expect(attr(root,'height')).toBe('297mm');expect(attr(root,'viewBox')).toBe('0 0 420 297');
++  expect(['data-wall-station-start-mm','data-wall-station-end-mm','data-opening-station-start-mm','data-opening-station-end-mm','data-opening-width-mm','data-opening-height-mm','data-wall-height-mm','data-level-datum-mm','data-plan-cut-fl-mm','data-section-station-mm','data-wall-thickness-mm','data-normal-min-mm','data-normal-max-mm'].map(k=>n(root,k))).toEqual([1800,3800,2000,3600,1600,2100,2600,1234.5,1050,2800,v.t*1000,-v.N,v.N]);
++  const p=tags(r.svg,'plan-solid');expect(p).toHaveLength(2);expect(p.map(x=>attr(x,'data-solid-role'))).toEqual(['front-wall-station-start-jamb','front-wall-station-end-jamb']);
++  expect(p.map(rect)).toEqual([[35,100-v.N/20,10,v.paper],[125,100-v.N/20,10,v.paper]]);
++  expect(rect(tag(r.svg,'plan-negative-aperture'))).toEqual([45,100-v.N/20,80,v.paper]);expect(attr(tag(r.svg,'plan-negative-aperture'),'fill')).toBe('none');
++  expect(rect(tag(r.svg,'section-solid'))).toEqual([295-v.N/20,90,v.paper,25]);expect(attr(tag(r.svg,'section-solid'),'data-solid-role')).toBe('front-wall-lintel');
++  expect(rect(tag(r.svg,'section-negative-aperture'))).toEqual([295-v.N/20,115,v.paper,105]);expect(attr(tag(r.svg,'section-negative-aperture'),'fill')).toBe('none');
++  expect(line(tag(r.svg,'plan-thickness-dimension'))).toEqual([147,100-v.N/20,147,100+v.N/20]);
++  expect(line(tag(r.svg,'section-thickness-dimension'))).toEqual([295-v.N/20,81,295+v.N/20,81]);
++  expect(line(tag(r.svg,'section-opening-height-dimension'))).toEqual([260,115,260,220]);
++  expect(line(tag(r.svg,'section-lintel-height-dimension'))).toEqual([318,90,318,115]);
++  expect(line(tag(r.svg,'print-scale-span'))).toEqual([345,280,395,280]);
++  expect(r.svg).toContain('実通行幅未確認');expect(r.svg).toContain('規格適合未認証');
++  expect(r.svg).not.toContain('<image');expect(r.svg).not.toContain('<script');expect(JSON.stringify(s)).toBe(before);
++  expect(build(s)).toEqual(r);
++ });
++ it('preserves exact M11 admission HOLD for old glass, sign overlap, 0.1mm centerline offset, and 1mm aperture mismatch',()=>{
++  const c=clone();const l=c.project.tenantFrontageLayouts![0]!;
++  l.elements=l.elements.filter(e=>e.id!=='opaque-pier').map(e=>e.id==='glass'&&e.rect?{...e,rect:{...e.rect,endStationMm:2000}}:e);
++  const d=clone();const dl=d.project.tenantFrontageLayouts![0]!;dl.elements.push({id:'sign-over-entry',kind:'sign',rect:{startStationMm:2000,endStationMm:3600,bottomFlMm:2200,topFlMm:2490},evidence:dl.evidence});
++  const e=clone();e.walls=e.walls.map(w=>w.id===choice.frontWallId?{...w,start:{...w.start,y:12.0001},end:{...w.end,y:12.0001}}:w);
++  const f=clone();f.openings=f.openings.map(o=>o.id===choice.frontOpeningId?{...o,width:1.599}:o);
++  for(const s of [c,d,e,f]){
++   const m=master(s),prior=deriveTenantDepthEntranceRevealAdmission(s,m,selection,16/9,choice);
++   expect(prior.ok).toBe(false);if(prior.ok)throw Error('original gate accepted negative');
++   expect(buildTenantEntranceRevealDetailSvg(s,m,selection,choice)).toEqual({ok:false,reason:prior.reason});
++  }
++ });
++ it('requires explicit fresh identities and refuses unprintable thickness instead of stretching scale',()=>{
++  const s=clone(),m=master(s);
++  const wrong=buildTenantEntranceRevealDetailSvg(s,m,selection,{...choice,frontOpeningId:'missing'});expect(wrong.ok).toBe(false);expect('svg' in wrong).toBe(false);
++  s.project.tenantFrontageLayouts![0]!.id='qa-stale-master-different-layout';
++  expect(buildTenantEntranceRevealDetailSvg(s,m,selection,choice)).toEqual({ok:false,reason:'reveal-stale-master-hold'});
++  const thin=clone();thin.walls=thin.walls.map(w=>w.id===choice.frontWallId?{...w,thickness:.04}:w);
++  const mThin=master(thin),prior=deriveTenantDepthEntranceRevealAdmission(thin,mThin,selection,16/9,choice);
++  expect(prior.ok).toBe(true);
++  expect(buildTenantEntranceRevealDetailSvg(thin,mThin,selection,choice)).toEqual({ok:false,reason:'detail-paper-fit-hold'});
++ });
++});
+diff --git a/src/App.tsx b/src/App.tsx
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -15,6 +15,7 @@
+ import type {TenantServiceReferenceLinkV1} from './lib/tenantServiceReferenceCoordinationV1';
+ import {prepareTenantContextAuthoringSave,type TenantContextAuthoringSession,type TenantContextAuthoringState,type TenantContextAuthoringIssue,type TenantContextAuthoringImpact} from './lib/tenantContextAuthoringV1';
+ import { TenantContextPanel, type TenantContextDisplay } from './components/TenantContextReference';
++import { TenantEntranceRevealDetailDownload } from './components/TenantEntranceRevealDetailDownload';
+ import { PlanningReservationPanel, type PlanningReservationDisplay } from './components/PlanningReservationReference';
+ import { planningReferenceStatus } from './lib/planningReservationReference';
+ import { startTransition, useCallback, useEffect, useMemo, useReducer, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
+@@ -3513,6 +3514,10 @@
+               comparisonScene={{projectId:project.id,activeLevelId:resolvedActiveLevelId,context:tenantContext,layouts:project.tenantFrontageLayouts,levels,walls,openings}}
+               onOpenThreeConcept={openTenantConceptWorkspace}
+             />}
++            {rightTab === 'view' && viewMode==='plan' && tenantVisible && tenantContext && <TenantEntranceRevealDetailDownload
++              source={{project,levels,walls,openings,materials,fixtures,obstacles,ceilings,fixtureTypes,assets}}
++              activeLevelId={resolvedActiveLevelId} selectedEdgeId={tenantUI.selectedEdgeId} disabled={topologyPending}
++            />}
+             {rightTab === 'view' && tenantVisible && tenantContext && <TenantFrontageAuthoring
+               state={{projectId:project.id,context:tenantContext,levels,activeLevelId:resolvedActiveLevelId,selectedEdgeId:tenantUI.selectedEdgeId,
+                 layouts:project.tenantFrontageLayouts,readOnly:interactionMode==='viewing'||topologyPending}}
+diff --git a/src/components/TenantEntranceRevealDetailDownload.tsx b/src/components/TenantEntranceRevealDetailDownload.tsx
+new file mode 100644
+--- /dev/null
++++ b/src/components/TenantEntranceRevealDetailDownload.tsx
+@@ -0,0 +1,96 @@
++import {useId,useMemo,useState} from 'react';
++import {sanitizeTenantContextV1} from '../lib/tenantContextV1';
++import {deriveTenantFrontageGeometry} from '../lib/tenantFrontageGeometry';
++import type {TenantDepthAuthoredCeilingSource} from '../lib/tenantDepthAuthoredCeilingAdmission';
++import {buildTenantEntranceRevealDetailSvg} from '../lib/tenantEntranceRevealDetailSvg';
++import {downloadBlob} from '../lib/exporters';
++
++type Draft={commonAreaId:string;frontEntranceId:string;frontOpeningId:string;interiorOpeningId:string;ceilingId:string};
++const blank:Draft={commonAreaId:'',frontEntranceId:'',frontOpeningId:'',interiorOpeningId:'',ceilingId:''};
++type Props={source:TenantDepthAuthoredCeilingSource;activeLevelId:string;selectedEdgeId:string|null;disabled?:boolean};
++// Frozen source-admission probe only, identical to the already verified M11
++// pure proof. These are never print dimensions, an actual user camera, or a
++// renderer requirement. Unsupported source at this probe remains a HOLD.
++export const TENANT_ENTRANCE_DETAIL_SOURCE_PROBE=Object.freeze({stationMm:2800,normalOffsetMm:3900,verticalFovDeg:60 as const});
++const hold=(reason:string)=>({ok:false as const,reason});
++function inspectDetailSource(props:Props){
++ const {source,activeLevelId,selectedEdgeId}=props,context=sanitizeTenantContextV1(source.project.tenantContext);
++ if(!context||context.levelId!==activeLevelId||source.levels.filter(l=>l.id===activeLevelId).length!==1||!selectedEdgeId)return hold('detail-current-edge-hold');
++ const m=deriveTenantFrontageGeometry(context,source.levels,source.project.tenantFrontageLayouts,[selectedEdgeId]);
++ if(!m.ok||m.master.edges.length!==1||m.master.edges[0]!.levelId!==activeLevelId)return hold('detail-current-edge-hold');
++ const e=m.master.edges[0]!,areas=context.commonAreas.filter(c=>c.evidence.state==='reference');
++ const entries=e.components.filter(c=>c.role==='entrance-negative'&&c.evidenceState==='reference'&&c.rect.bottomFlMm===0&&!e.components.some(s=>s.role==='shutter-closed-overlay'&&s.linkedEntranceId===c.id));
++ const walls=source.walls.filter(w=>w.levelId===activeLevelId);
++ const pairs=walls.length===2&&new Set(walls.map(w=>w.id)).size===2?walls.flatMap(w=>{
++  const openings=source.openings.filter(o=>o.hostWallId===w.id);
++  return w.phase!=='demolish'&&openings.length===1&&openings[0]!.kind==='passage'&&openings[0]!.operation==='none'?[{wall:w,opening:openings[0]!}]:[];
++ }):[];
++ const ceilings=source.ceilings.filter(c=>c.levelId===activeLevelId);
++ return {ok:true as const,master:m.master,areas,entries,pairs,ceilings};
++}
++/** Explicit choices only. Always re-derive current source master and run the
++ * entire existing M11 pure gate; no call into ThreePreview or any renderer. */
++export function prepareTenantEntranceDetail(props:Props,draft:Draft){
++ if(props.disabled)return hold('detail-source-busy-hold');
++ const options=inspectDetailSource(props);if(!options.ok)return options;
++ const src=props.source;
++ if(!draft.commonAreaId||!draft.frontEntranceId||!draft.frontOpeningId||!draft.interiorOpeningId||
++ !options.areas.some(a=>a.id===draft.commonAreaId)||!options.entries.some(e=>e.id===draft.frontEntranceId)||
++ options.pairs.length!==2||new Set(options.pairs.map(p=>p.opening.id)).size!==2||draft.frontOpeningId===draft.interiorOpeningId||
++ (options.ceilings.length===0?!!draft.ceilingId:!draft.ceilingId||options.ceilings.filter(c=>c.id===draft.ceilingId).length!==1))return hold('detail-explicit-source-hold');
++ const front=options.pairs.find(p=>p.opening.id===draft.frontOpeningId),interior=options.pairs.find(p=>p.opening.id===draft.interiorOpeningId);
++ if(!front||!interior||front.wall.id===interior.wall.id)return hold('detail-explicit-source-hold');
++ return buildTenantEntranceRevealDetailSvg(src,options.master,{
++  commonAreaId:draft.commonAreaId,frontEntranceId:draft.frontEntranceId,wallId:interior.wall.id,passageId:interior.opening.id,...TENANT_ENTRANCE_DETAIL_SOURCE_PROBE,
++ },{frontWallId:front.wall.id,frontOpeningId:front.opening.id,...(draft.ceilingId?{ceilingId:draft.ceilingId}:{})});
++}
++function reasonText(reason:string){
++ if(reason==='detail-current-edge-hold')return '現在階の正面辺・保存案を確認してください。';
++ if(reason==='detail-explicit-source-hold')return '登録元をすべて明示選択してください。';
++ if(reason==='detail-source-busy-hold')return '設計変更の確定を待ってください。';
++ if(reason.includes('opaque')||reason.includes('partition'))return '正面案と登録壁の構成が一致しません。';
++ if(reason.includes('centerline'))return '登録壁芯と正面境界が一致しません。';
++ if(reason.includes('opening-frontage-rect-mismatch'))return '登録開口と正面案の寸法が一致しません。';
++ if(reason.includes('paper-fit')||reason.includes('source-text')||reason.includes('source-value-text'))return '固定1:20の紙面に収まりません。';
++ return '登録設計の参照条件を確認できません。';
++}
++const safe=(s:string)=>s.replace(/[^A-Za-z0-9_.-]/g,'_').replace(/^\.+/,'').slice(0,80)||'source';
++export function TenantEntranceRevealDetailDownload(props:Props){
++ const {source,activeLevelId,selectedEdgeId,disabled}=props;
++ const scope=[source.project,source.levels,source.walls,source.openings,source.materials,source.fixtures,source.obstacles,source.ceilings,source.fixtureTypes,source.assets,activeLevelId,selectedEdgeId];
++ const [state,setState]=useState<{scope:readonly unknown[];draft:Draft}|null>(null);
++ const [opened,setOpened]=useState(false);
++ const current=!!state&&scope.every((v,i)=>v===state.scope[i]),draft=current?state!.draft:blank;
++ const [feedback,setFeedback]=useState<{scope:readonly unknown[];draft:Draft;text:string}|null>(null);
++ const id=useId();
++ const update=(patch:Partial<Draft>)=>{setState({scope,draft:{...draft,...patch}});setFeedback(null);};
++ const options=useMemo(()=>opened?inspectDetailSource(props):null,[opened,source.project,source.levels,source.walls,source.openings,source.materials,source.fixtures,source.obstacles,source.ceilings,source.fixtureTypes,source.assets,activeLevelId,selectedEdgeId]);
++ const prepared=useMemo(()=>opened?prepareTenantEntranceDetail(props,draft):null,[opened,source.project,source.levels,source.walls,source.openings,source.materials,source.fixtures,source.obstacles,source.ceilings,source.fixtureTypes,source.assets,activeLevelId,selectedEdgeId,disabled,draft]);
++ const liveFeedback=feedback&&feedback.draft===draft&&scope.every((v,i)=>v===feedback.scope[i])?feedback.text:null;
++ const save=()=>{
++  try{
++   // Re-validate the live source and all explicit IDs at the click boundary.
++   const r=prepareTenantEntranceDetail(props,draft);
++   if(!r.ok){setFeedback({scope,draft,text:reasonText(r.reason)+'（保存なし）'});return;}
++   downloadBlob(new Blob([r.svg],{type:'image/svg+xml'}),`tenant-entrance-detail_${safe(r.wallId)}_${safe(r.openingId)}_A3-1-20-reference.svg`);
++   setFeedback({scope,draft,text:'SVGの保存を開始しました。'});
++  }catch{setFeedback({scope,draft,text:'SVGを保存できませんでした。'});}
++ };
++ const selectStyle={width:'100%',minWidth:0,minHeight:44,boxSizing:'border-box' as const};
++ return <details className="tenant-context-detail" data-role="tenant-entrance-detail-disclosure" onToggle={e=>setOpened(e.currentTarget.open)}>
++  <summary style={{minHeight:44}}>登録入口壁 詳細図（SVG・参考）</summary>
++  {opened&&<section className="tenant-frontage-svg-download" data-role="tenant-entrance-detail-download" data-output-state={prepared?.ok?'ready':'hold'} aria-label="登録入口壁 詳細図出力">
++   {options?.ok&&<div style={{display:'grid',gap:6,minWidth:0}}>
++    <label className="field"><span>共用資料</span><select aria-label="入口壁詳細 共用資料" style={selectStyle} value={draft.commonAreaId} onChange={e=>update({commonAreaId:e.target.value})}><option value="">選択</option>{options.areas.map(a=><option key={a.id} value={a.id}>{a.name} ／ {a.id}</option>)}</select></label>
++    <label className="field"><span>正面負開口</span><select aria-label="入口壁詳細 正面負開口" style={selectStyle} value={draft.frontEntranceId} onChange={e=>update({frontEntranceId:e.target.value})}><option value="">選択</option>{options.entries.map(a=><option key={a.id} value={a.id}>{a.id} ／ W{a.widthMm} H{a.heightMm}</option>)}</select></label>
++    <label className="field"><span>登録入口壁・通路</span><select aria-label="入口壁詳細 登録入口壁・通路" style={selectStyle} value={draft.frontOpeningId} onChange={e=>update({frontOpeningId:e.target.value})}><option value="">選択</option>{options.pairs.map(p=><option key={p.opening.id} value={p.opening.id}>{p.wall.name} ／ t{Math.round(p.wall.thickness*10000)/10}mm ({p.opening.id})</option>)}</select></label>
++    <label className="field"><span>登録内壁・通路</span><select aria-label="入口壁詳細 登録内壁・通路" style={selectStyle} value={draft.interiorOpeningId} onChange={e=>update({interiorOpeningId:e.target.value})}><option value="">選択</option>{options.pairs.map(p=><option key={p.opening.id} value={p.opening.id}>{p.wall.name} ({p.opening.id})</option>)}</select></label>
++    {options.ceilings.length>0&&<label className="field"><span>登録天井</span><select aria-label="入口壁詳細 登録天井" style={selectStyle} value={draft.ceilingId} onChange={e=>update({ceilingId:e.target.value})}><option value="">選択</option>{options.ceilings.map(c=><option key={c.id} value={c.id}>{c.name} ({c.id})</option>)}</select></label>}
++   </div>}
++   <p id={id} role="status" data-role="tenant-entrance-detail-status" data-reason={prepared&&!prepared.ok?prepared.reason:undefined}>{prepared?.ok?'A3・1:20 ／ 登録設計・施工未認証':reasonText(prepared&&!prepared.ok?prepared.reason:'detail-current-edge-hold')+'（出力なし）'}</p>
++   <button type="button" style={{minHeight:44,width:'100%'}} aria-describedby={id} disabled={!prepared?.ok||disabled} onClick={save}>登録入口壁 詳細図（SVG・参考）を保存</button>
++   {liveFeedback&&<p role="status">{liveFeedback}</p>}
++   <details><summary style={{minHeight:44}}>参照条件</summary><p>源検査の固定条件：station 2800mm／共用側距離 3900mm／視野60°／16:9。描画や図面寸法には使いません。貸主承認・施工・実通行幅・規格適合未確認。通常図面とは別です。</p></details>
++  </section>}
++ </details>;
++}
+diff --git a/src/components/TenantEntranceRevealDetailDownload.test.tsx b/src/components/TenantEntranceRevealDetailDownload.test.tsx
+new file mode 100644
+--- /dev/null
++++ b/src/components/TenantEntranceRevealDetailDownload.test.tsx
+@@ -0,0 +1,40 @@
++import {describe,it,expect} from 'vitest';
++import {createElement} from 'react';
++import {renderToStaticMarkup} from 'react-dom/server';
++import type {TenantDepthAuthoredCeilingSource} from '../lib/tenantDepthAuthoredCeilingAdmission';
++import {deriveTenantFrontageGeometry} from '../lib/tenantFrontageGeometry';
++import {buildTenantEntranceRevealDetailSvg} from '../lib/tenantEntranceRevealDetailSvg';
++import {prepareTenantEntranceDetail,TenantEntranceRevealDetailDownload,TENANT_ENTRANCE_DETAIL_SOURCE_PROBE} from './TenantEntranceRevealDetailDownload';
++const sourceA={"project":{"aisleWidth":1.2,"budgetYen":15000000,"ceilingHeight":3.5,"depth":12,"expectedCustomers":200,"facade":{"accentColor":"#b9874e","awningProjection":0.9,"frameColor":"#24322f","glassTint":"#9fc8c8","glassType":"clear-low-e","materialPreset":"warm-stone","maximumBayWidth":1.8,"panelColor":"#ddd8cc","plinthHeight":0.32,"preferredBayWidth":1.5,"signBandHeight":0.62,"signIllumination":"halo","signLetterHeight":0.42,"signText":"STORE","style":"contemporary","targetGlazingRatio":0.62},"floorElevation":1.2345,"floorFinish":"concrete","footprint":{"base":{"id":"fps_sdhmp21mhasnj","regions":[{"holes":[],"id":"fpr_towvru2vossu","outer":{"id":"fpring_outer_1s6cx901na066j","points":[{"x":0,"y":0},{"x":8,"y":0},{"x":8,"y":12},{"x":0,"y":12}]}}]},"coordinateUnit":"m","levelOverrides":[],"schemaVersion":4},"frontage":8,"id":"m11-authored-entrance-reveal-trial","name":"M11 登録正面壁・原寸入口奥行き合成設計","notes":"明示合成QA参考案。実測、物理視認、施工、貸主承認なし。既存サンプル/実プロジェクトは変更しない。","staffCount":4,"storeType":"apparel","tenantContext":{"schemaVersion":1,"coordinateUnit":"m","mode":"commercial-tenant","id":"demo-tenant","levelId":"l2","facilityName":"合成施設","unitName":"別設計・開口あり","evidence":{"state":"reference","label":"明示合成設計・実施工承認なし"},"vertices":[{"x":0,"y":0,"id":"v0"},{"x":8,"y":0,"id":"v1"},{"x":8,"y":12,"id":"v2"},{"x":0,"y":12,"id":"v3"}],"edges":[{"id":"e0","startVertexId":"v0","endVertexId":"v1","role":"unknown","owner":"tenant","evidence":{"state":"reference","label":"明示合成設計・実施工承認なし"}},{"id":"e1","startVertexId":"v1","endVertexId":"v2","role":"unknown","owner":"tenant","evidence":{"state":"reference","label":"明示合成設計・実施工承認なし"}},{"id":"e2","startVertexId":"v2","endVertexId":"v3","role":"mall-front","owner":"tenant","evidence":{"state":"reference","label":"明示合成設計・実施工承認なし"}},{"id":"e3","startVertexId":"v3","endVertexId":"v0","role":"unknown","owner":"tenant","evidence":{"state":"reference","label":"明示合成設計・実施工承認なし"}}],"primaryFrontEdgeId":"e2","commonAreas":[{"id":"common","name":"4m共用参考","polygon":[{"x":0,"y":12},{"x":8,"y":12},{"x":8,"y":16},{"x":0,"y":16}],"evidence":{"state":"reference","label":"明示合成設計・実施工承認なし"}}],"fixedReferences":[{"id":"unknown-column","name":"未確認柱","kind":"column","owner":"landlord","polygon":[{"x":0.2,"y":10},{"x":0.5,"y":10},{"x":0.5,"y":10.3},{"x":0.2,"y":10.3}],"bottomFlM":null,"topFlM":null,"evidence":{"state":"unknown"}}],"heightLimits":[],"utilityHandoffs":[]},"tenantFrontageLayouts":[{"schemaVersion":1,"coordinateUnit":"mm","id":"m11-front-reveal-compatible","tenantId":"demo-tenant","levelId":"l2","edgeId":"e2","heightMm":2600,"evidence":{"state":"reference","label":"明示合成設計・実施工承認なし"},"elements":[{"id":"glass","kind":"panel","panelKind":"glass","rect":{"startStationMm":0,"endStationMm":1800,"bottomFlMm":0,"topFlMm":2600},"evidence":{"state":"reference","label":"明示合成設計・実施工承認なし"}},{"id":"opaque-pier","kind":"panel","panelKind":"opaque","rect":{"startStationMm":1800,"endStationMm":2000,"bottomFlMm":0,"topFlMm":2600},"evidence":{"state":"reference","label":"M11 合成明示設計・実施工承認なし"}},{"id":"entry","kind":"entrance","rect":{"startStationMm":2000,"endStationMm":3600,"bottomFlMm":0,"topFlMm":2100},"evidence":{"state":"reference","label":"明示合成設計・実施工承認なし"}},{"id":"above","kind":"panel","panelKind":"opaque","rect":{"startStationMm":2000,"endStationMm":3600,"bottomFlMm":2100,"topFlMm":2600},"evidence":{"state":"reference","label":"明示合成設計・実施工承認なし"}},{"id":"opaque","kind":"panel","panelKind":"opaque","rect":{"startStationMm":3600,"endStationMm":8000,"bottomFlMm":0,"topFlMm":2600},"evidence":{"state":"reference","label":"明示合成設計・実施工承認なし"}}]}]},"levels":[{"id":"l2","height":3.5,"elevation":1.2345,"name":"参考階","locked":false}],"walls":[{"id":"interior-wall","name":"設計内装壁","levelId":"l2","start":{"x":1,"y":9},"end":{"x":7,"y":9},"thickness":0.12,"height":2.6,"baseOffset":0,"materialId":"ivory","phase":"new","locked":false},{"id":"front-wall-authored","name":"登録正面壁・合成設計","levelId":"l2","start":{"x":4.2,"y":12},"end":{"x":6.2,"y":12},"thickness":0.12,"height":2.6,"baseOffset":0,"materialId":"mat_wall_white","phase":"new","locked":false}],"openings":[{"id":"passage","name":"設計通り抜け開口（負形）","hostWallId":"interior-wall","kind":"passage","offset":4.2,"width":1.4,"height":2.1,"sillHeight":0,"handing":"left","operation":"none","locked":false},{"id":"front-passage-authored","name":"登録正面通路・負形","kind":"passage","hostWallId":"front-wall-authored","offset":1,"width":1.6,"height":2.1,"sillHeight":0,"handing":"left","operation":"none","locked":false}],"materials":[{"baseColor":"#eee9dd","category":"wall","id":"mat_wall_white","metalness":0,"name":"壁・白塗装","opacity":1,"roughness":0.86,"textureScale":1,"unitCostYen":5600},{"baseColor":"#f5f3ed","category":"ceiling","id":"mat_ceiling_white","metalness":0,"name":"天井・白","opacity":1,"roughness":0.92,"textureScale":1,"unitCostYen":6200},{"baseColor":"#b8895d","category":"floor","id":"mat_floor_oak","metalness":0.01,"name":"オーク調床","opacity":1,"roughness":0.68,"textureScale":1.2,"unitCostYen":8900},{"baseColor":"#bfe8ee","category":"glass","id":"mat_glass_clear","metalness":0,"name":"透明ガラス","opacity":0.28,"roughness":0.12,"textureScale":1},{"baseColor":"#b8c2c1","category":"metal","id":"mat_metal_steel","metalness":0.72,"name":"ステンレス","opacity":1,"roughness":0.28,"textureScale":1},{"id":"ivory","name":"合成設計アイボリー","category":"wall","baseColor":"#ded8c5","roughness":0.8,"metalness":0,"opacity":1,"textureScale":1}],"fixtures":[],"obstacles":[],"ceilings":[{"id":"authored-ceiling","name":"登録天井参考","levelId":"l2","x":3.8,"y":9.15,"width":2.9,"depth":2.45,"elevation":2.25,"thickness":0.12,"materialId":"mat_ceiling_white","locked":false}],"fixtureTypes":[],"assets":[]};
++const clone=()=>JSON.parse(JSON.stringify(sourceA)) as TenantDepthAuthoredCeilingSource;
++const draft={commonAreaId:'common',frontEntranceId:'entry',frontOpeningId:'front-passage-authored',interiorOpeningId:'passage',ceilingId:'authored-ceiling'};
++const props=(source=clone())=>({source,activeLevelId:'l2',selectedEdgeId:'e2'});
++describe('2D explicit registered entrance detail source download only',()=>{
++ it.each([.12,.3])('uses fixed source probe and returns identical pure SVG; no camera, GL or document mutation %s',t=>{
++  const s=clone();s.walls=s.walls.map(w=>w.id==='front-wall-authored'?{...w,thickness:t}:w);
++  const before=JSON.stringify(s),p=props(s),r=prepareTenantEntranceDetail(p,draft);if(!r.ok)throw Error(r.reason);
++  const m=deriveTenantFrontageGeometry(s.project.tenantContext,s.levels,s.project.tenantFrontageLayouts,['e2']);if(!m.ok)throw Error(m.issue);
++  const direct=buildTenantEntranceRevealDetailSvg(s,m.master,{commonAreaId:'common',frontEntranceId:'entry',wallId:'interior-wall',passageId:'passage',...TENANT_ENTRANCE_DETAIL_SOURCE_PROBE},{frontWallId:'front-wall-authored',frontOpeningId:'front-passage-authored',ceilingId:'authored-ceiling'});
++  expect(r).toEqual(direct);expect(r.scale).toBe(20);expect(r.svg).toContain('data-wall-thickness-mm="'+t*1000+'"');
++  expect(JSON.stringify(s)).toBe(before);
++ });
++ it('does not infer default edge, level, opening, common or ceiling and does not save during pending topology',()=>{
++  const p=props();
++  for(const key of Object.keys(draft) as (keyof typeof draft)[]){const r=prepareTenantEntranceDetail(p,{...draft,[key]:''});expect(r.ok).toBe(false);expect('svg'in r).toBe(false);}
++  for(const v of [{...p,activeLevelId:'other'},{...p,selectedEdgeId:null},{...p,selectedEdgeId:'e0'},{...p,disabled:true}])expect(prepareTenantEntranceDetail(v,draft).ok).toBe(false);
++  expect(prepareTenantEntranceDetail(p,{...draft,interiorOpeningId:draft.frontOpeningId}).ok).toBe(false);
++ });
++ it('fresh source rejects the four original M11 negatives, never emits a fallback SVG',()=>{
++  const c=clone();const l=c.project.tenantFrontageLayouts![0]!;
++  l.elements=l.elements.filter(e=>e.id!=='opaque-pier').map(e=>e.id==='glass'&&e.rect?{...e,rect:{...e.rect,endStationMm:2000}}:e);
++  const d=clone();const dl=d.project.tenantFrontageLayouts![0]!;dl.elements.push({id:'sign-over-entry',kind:'sign',rect:{startStationMm:2000,endStationMm:3600,bottomFlMm:2200,topFlMm:2490},evidence:dl.evidence});
++  const e=clone();e.walls=e.walls.map(w=>w.id==='front-wall-authored'?{...w,start:{...w.start,y:12.0001},end:{...w.end,y:12.0001}}:w);
++  const f=clone();f.openings=f.openings.map(o=>o.id==='front-passage-authored'?{...o,width:1.599}:o);
++  for(const s of [c,d,e,f]){const r=prepareTenantEntranceDetail(props(s),draft);expect(r.ok).toBe(false);expect('svg'in r).toBe(false);}
++ });
++ it('exposes only a collapsed secondary action on initial SSR, no visible source or camera fields',()=>{
++  const html=renderToStaticMarkup(createElement(TenantEntranceRevealDetailDownload,props()));
++  expect(html).toContain('data-role="tenant-entrance-detail-disclosure"');expect(html).toContain('登録入口壁 詳細図（SVG・参考）');
++  expect(html).not.toContain('data-role="tenant-entrance-detail-download"');expect(html).not.toContain('入口壁詳細 共用資料');expect(html).not.toContain('station 2800');
++ });
++});
