@@ -29,7 +29,7 @@ export function TenantFrontageConceptDrawing({projection}:{projection:Extract<Te
    {edge.elements.map(({component:c,points})=>{
     const s=style[c.role];
     return <g key={c.id} data-role="tenant-concept-element" data-edge-id={edge.edgeId} data-element-id={c.id} data-kind={c.role} data-mesh={c.mesh?'plane':'none'} data-thickness-mm="0" data-start-station-mm={c.rect.startStationMm} data-end-station-mm={c.rect.endStationMm} data-bottom-fl-mm={c.rect.bottomFlMm} data-top-fl-mm={c.rect.topFlMm}>
-      <title>{s.title} ／ {c.id} ／ W {mm(c.widthMm)} × H {mm(c.heightMm)} mm</title>
+      <title>{`${s.title} ／ ${c.id} ／ W ${mm(c.widthMm)} × H ${mm(c.heightMm)} mm`}</title>
       <polygon data-role={c.mesh?'tenant-concept-surface':'tenant-concept-negative-outline'} points={pointString(points)} fill={s.fill} stroke={s.stroke} strokeWidth="1.4" strokeDasharray={c.mesh?undefined:'5 4'} vectorEffect="non-scaling-stroke"/>
     </g>;
    })}

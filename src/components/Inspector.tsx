@@ -5,7 +5,7 @@ import { InspectorOperationGuide } from './InspectorOperationGuide';
 import { CatalogPresetIdentity } from './CatalogPresetIdentity';
 import { FixturePlacementModeControls } from './FixturePlacementModeControls';
 import { FixtureSpecificationCard } from './FixtureSpecificationCard';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Copy, Lock, LockOpen, RotateCw, Search, Trash2, X } from 'lucide-react';
 import { ZONE_KINDS, zoneKindLabel } from '../data/templates';
 import { FIXTURE_PALETTE, fixtureKindLabel } from '../data/fixtures';
@@ -329,6 +329,7 @@ interface InspectorProps {
   materials: MaterialDefinition[];
   selection: Selection;
   selectedCount?: number;
+  selectedWallReferenceAction?: ReactNode;
   onSelectSupportFixture?: (childId: string, supportId: string) => void;
   onSurfaceFixtureCenterTransfer?: (childId:string,targetId:string)=>void;
   onApplyPreciseSurfaceHeading?: (fixtureId:string,rotation:number)=>void;
@@ -395,6 +396,7 @@ export function Inspector({
   materials,
   selection,
   selectedCount = selection ? 1 : 0,
+  selectedWallReferenceAction,
   onSelectSupportFixture,
   onChangeFixtureSupport: commitChangeFixtureSupport,
   onSurfaceFixtureEdgeAlign: commitSurfaceFixtureEdgeAlign,
@@ -757,6 +759,8 @@ export function Inspector({
           </fieldset>
         </fieldset>
       )}
+
+      {wall&&selectedCount===1&&selectedWallReferenceAction}
 
       {opening && (
         <fieldset ref={selectedPanelRef} className="panel-block selected-properties" disabled={readOnly} aria-describedby={openingEffectivelyLocked ? 'selected-element-lock-hint' : undefined} style={{ margin: 0, minWidth: 0 }}>

@@ -9,6 +9,7 @@ import {TenantFrontageAuthoring} from './components/TenantFrontageAuthoring';
 import {prepareTenantFrontageAuthoringSave,type FrontageAuthoringSession,type FrontageAuthoringState,type AuthoringIssue} from './lib/tenantFrontageAuthoring';
 import {TenantContextAuthoring} from './components/TenantContextAuthoring';
 import {TenantConstraintAuditPanel} from './components/TenantConstraintAuditPanel';
+import {TenantWallWorkReferenceDownload} from './components/TenantWallWorkReferenceDownload';
 import {TenantServiceReferencePanel} from './components/TenantServiceReferencePanel';
 import {prepareTenantServiceReferenceCommitV1,type TenantServiceReferenceSaveCallbackV1,type TenantServiceReferenceSaveResultV1} from './lib/tenantServiceReferenceCommitV1';
 import type {TenantServiceReferenceAuthoringStateV1,TenantServiceReferenceAuthoringSessionV1} from './lib/tenantServiceReferenceAuthoringV1';
@@ -3430,6 +3431,8 @@ export default function App() {
                 materials={materials}
                 selection={selection}
                 selectedCount={selections.length}
+                selectedWallReferenceAction={viewMode==='plan'&&tenantContext&&tenantContext.levelId===resolvedActiveLevelId&&selection?.type==='wall'&&selections.length===1&&selections[0]?.type==='wall'&&selections[0].id===selection.id&&walls.filter(w=>w.id===selection.id).length===1&&activeWalls.some(w=>w.id===selection.id)?
+                  <TenantWallWorkReferenceDownload projectId={project.id} scene={{context:tenantContext,activeLevelId:resolvedActiveLevelId,levels,walls}} wallId={selection.id} disabled={topologyPending} modeToken={interactionMode}/>:undefined}
                 onSelectSupportFixture={handleSelectSupportFixture}
                 onChangeFixtureSupport={handleChangeFixtureSupport}
                 onSurfaceFixtureEdgeAlign={handleSurfaceFixtureEdgeAlign}

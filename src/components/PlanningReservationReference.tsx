@@ -9,10 +9,14 @@ import {spf120PlanningReadout} from '../lib/spf120PlanningReadout';
 import {Spf120PlanningDossier} from './Spf120PlanningDossier';
 import {noodlePlanningComparison} from '../lib/noodlePlanningComparison';
 import {NoodlePlanningComparisonPanel} from './NoodlePlanningComparisonPanel';
+import {checkoutLongRunComparison} from '../lib/checkoutLongRunComparison';
+import {CheckoutLongRunComparisonPanel} from './CheckoutLongRunComparisonPanel';
 import {bakeryNarrowCheckoutComparison} from '../lib/bakeryNarrowCheckoutComparison';
 import {BakeryNarrowCheckoutComparison} from './BakeryNarrowCheckoutComparison';
 import {apparelLg90CheckoutComparison} from '../lib/apparelLg90CheckoutComparison';
 import {ApparelLg90CheckoutComparison} from './ApparelLg90CheckoutComparison';
+import {intracNsvd2680CheckoutComparison} from '../lib/intracNsvd2680CheckoutComparison';
+import {IntracNsvd2680CheckoutComparison} from './IntracNsvd2680CheckoutComparison';
 
 export interface PlanningReservationDisplay {
  reference: SamplePlanningReferenceV1;
@@ -49,8 +53,10 @@ export function PlanningReservationPanel({reference,status,project,activeLevelId
  const checkoutComparison=selected?checkoutReservationComparison(reference,selected,project,status,activeLevelId):null;
  const spfReference=selected?spf120PlanningReadout(reference,selected,project,status,activeLevelId):null;
  const noodleReference=selected?noodlePlanningComparison(reference,selected,project,status,activeLevelId):null;
+ const longCheckoutReference=selected?checkoutLongRunComparison(reference,selected,project,status,activeLevelId):null;
  const bakeryNarrow=selected?bakeryNarrowCheckoutComparison(reference,selected,project,status,activeLevelId):null;
  const apparelLg90=selected?apparelLg90CheckoutComparison(reference,selected,project,status,activeLevelId):null;
+ const intracNsvd2680=selected?intracNsvd2680CheckoutComparison(reference,selected,project,status,activeLevelId):null;
  const sameLevel=reference.origin.sourceLevelId===activeLevelId;
  const statusText=status==='source-level-missing'?'元の階が現図にありません・元予約参考（要確認）':status==='edited-layout'?'レイアウト編集済・元予約参考（要確認）':'元サンプル予約・参考';
  return <section aria-label="未配置予約の参照" data-role="planning-reservation-panel" className="planning-reservation-panel"
@@ -76,10 +82,12 @@ export function PlanningReservationPanel({reference,status,project,activeLevelId
     {selected.candidateReference&&!spfReference&&<p>参考候補：{selected.candidateReference.label}（登録・配置なし）</p>}
     {spfReference&&<Spf120PlanningDossier key={reference.origin.sourceVersion+':'+selected.key} readout={spfReference}/>}
     {noodleReference&&<NoodlePlanningComparisonPanel key={reference.origin.sourceVersion+':'+selected.key} readout={noodleReference}/>}
+    {longCheckoutReference&&<CheckoutLongRunComparisonPanel key={reference.origin.sourceVersion+':'+selected.key} readout={longCheckoutReference}/>}
     {mbcoReference&&<Mbco4ePlanningDossier reference={mbcoReference} assemblyReadout={assemblyReadout}/>}
     {checkoutComparison&&<CheckoutReservationComparison readout={checkoutComparison}/>}
     {bakeryNarrow&&<BakeryNarrowCheckoutComparison readout={bakeryNarrow}/>}
     {apparelLg90&&<ApparelLg90CheckoutComparison readout={apparelLg90}/>}
+    {intracNsvd2680&&<IntracNsvd2680CheckoutComparison readout={intracNsvd2680}/>}
     <details data-role="planning-reservation-selected-source">
      <summary style={{boxSizing:'border-box',minHeight:44,padding:'11px 0',lineHeight:1.45,cursor:'pointer'}}>元予約の座標・資料</summary>
      <p>台帳参照ID：{selected.backlogIds.join(' / ')||'なし'}（連携リンク未設定）</p>

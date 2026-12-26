@@ -243,3 +243,102 @@ export function inspectTenantLayoutAgainstLease(scene:TenantConstraintAuditScene
   excludedDemolishIds:scene.fixtures.filter(f=>f.levelId===context.levelId&&f.phase==='demolish').map(f=>f.id),
   excludedOtherLevelIds:scene.fixtures.filter(f=>f.levelId!==context.levelId).map(f=>f.id),approval:'not-assessed'};
 }
+
+/** Audit only the complete authored wall work envelope, not actual wall solids,
+ * openings, demolition quantities, physical clashes, permission or compliance.
+ * Wall phase is an authored work category; lock is an editor flag, never owner.
+ * Reuse the original fixture audit's topology predicates without changing it. */
+export interface TenantWallWorkAuditSceneV1 {
+ context:TenantContextV1|undefined;activeLevelId:string;levels:readonly Level[];walls:readonly Wall[];
+}
+type WallPhase=Wall['phase']|'unknown';
+type WallReferenceContact={referenceId:string;source:SourceState;relation:PairRelation;distanceMm:number;overlapMm2:number|null};
+type WallFixedContact=WallReferenceContact&{owner:'landlord';vertical:'overlap'|'touching'|'separated'|'unknown'|'not-applicable';overlapFlMm:number|null;bottomFlMm:number|null;topFlMm:number|null};
+export interface TenantWallWorkAuditRowV1 {
+ wallId:string;name:string;phase:WallPhase;locked:boolean|null;owner:'unrecorded';
+ workScope:'existing-reference'|'proposed-work'|'unknown';
+ state:'envelope-intersection-reference'|'review-required'|'no-envelope-intersection-reference';
+ footprintM:Point[]|null;sourceGeometry:{start:Point;end:Point;thicknessMm:number;lengthMm:number;bottomFlMm:number;topFlMm:number}|null;
+ lease:null|{relation:PlanRelation;contact:boolean;outsideAreaMm2:number|null;source:SourceState;edges:{edgeId:string;role:TenantContextV1['edges'][number]['role'];owner:TenantContextV1['edges'][number]['owner'];source:SourceState;contact:boolean;distanceMm:number}[]};
+ common:WallReferenceContact[];fixed:WallFixedContact[];
+ intersections:{kind:'lease-outside'|'common-envelope-overlap'|'fixed-envelope-overlap';referenceId:string}[];
+ reviewReasons:string[];
+ coordination:'not-assessed';approval:'not-assessed';
+}
+export type TenantWallWorkAuditV1 =
+ | {state:'not-applicable';reason:'standalone'|'different-level';rows:[]}
+ | {state:'hold';reason:'invalid-context'|'invalid-level'|'complexity-limit';rows:[]}
+ | {state:'reference-only';contextId:string;levelId:string;scope:'authored-wall-work-envelopes-only';rows:TenantWallWorkAuditRowV1[];otherLevelWallIds:string[];heightLimitsAssessed:false;openingsSubtracted:false;approval:'not-assessed'};
+const wallPhase=(w:Wall):WallPhase=>w.phase==='existing'||w.phase==='new'||w.phase==='demolish'?w.phase:'unknown';
+function wallSourceEnvelope(w:Wall){
+ if(!w.start||!w.end||!finitePt(w.start)||!finitePt(w.end)||![w.start.x,w.start.y,w.end.x,w.end.y].every(n=>Math.abs(n)<=1000)
+ ||!Number.isFinite(w.thickness)||w.thickness<.03||w.thickness>2||!Number.isFinite(w.height)||w.height<.001||w.height>100||!Number.isFinite(w.baseOffset)||Math.abs(w.baseOffset)>100)return null;
+ const u=sub(w.end,w.start),length=len(u);if(length<.001)return null;
+ const n={x:-u.y/length*w.thickness/2,y:u.x/length*w.thickness/2};
+ const footprintM=[{x:w.start.x+n.x,y:w.start.y+n.y},{x:w.end.x+n.x,y:w.end.y+n.y},{x:w.end.x-n.x,y:w.end.y-n.y},{x:w.start.x-n.x,y:w.start.y-n.y}];
+ if(!footprintM.every(finitePt))return null;
+ return {footprintM,sourceGeometry:{start:{...w.start},end:{...w.end},thicknessMm:w.thickness*1000,lengthMm:length*1000,bottomFlMm:w.baseOffset*1000,topFlMm:(w.baseOffset+w.height)*1000}};
+}
+export function inspectTenantWallWorkAgainstReferences(scene:TenantWallWorkAuditSceneV1):TenantWallWorkAuditV1{
+ if(scene.context===undefined)return {state:'not-applicable',reason:'standalone',rows:[]};
+ const context=sanitizeTenantContextV1(scene.context,new Set(scene.levels.map(l=>l.id)));
+ if(!context)return {state:'hold',reason:'invalid-context',rows:[]};
+ const active=scene.levels.filter(l=>l.id===scene.activeLevelId),levels=scene.levels.filter(l=>l.id===context.levelId);
+ if(active.length!==1||levels.length!==1||![active[0],levels[0]].every(l=>Number.isFinite(l.height)&&l.height>0&&Number.isFinite(l.elevation)))return {state:'hold',reason:'invalid-level',rows:[]};
+ if(scene.activeLevelId!==context.levelId)return {state:'not-applicable',reason:'different-level',rows:[]};
+ const level=levels[0],walls=scene.walls.filter(w=>w.levelId===context.levelId),edgeTotal=context.vertices.length+[...context.commonAreas,...context.fixedReferences].reduce((n,a)=>n+a.polygon.length,0);
+ if(scene.walls.length>4096||walls.length>512||walls.length*edgeTotal*4>250000)return {state:'hold',reason:'complexity-limit',rows:[]};
+ const ring=context.vertices.map(({x,y})=>({x,y})),counts=new Map<string,number>();for(const w of scene.walls)counts.set(w.id,(counts.get(w.id)??0)+1);
+ const rows=walls.map((w):TenantWallWorkAuditRowV1=>{
+  const phase=wallPhase(w),workScope:TenantWallWorkAuditRowV1['workScope']=phase==='existing'?'existing-reference':phase==='unknown'?'unknown':'proposed-work',locked=typeof w.locked==='boolean'?w.locked:null;
+  const base={wallId:w.id,name:w.name,phase,locked,owner:'unrecorded' as const,workScope,coordination:'not-assessed' as const,approval:'not-assessed' as const};
+  const evidenceReasons:string[]=[];
+  if(phase==='unknown')evidenceReasons.push('wall-phase-unknown');
+  if(locked===null)evidenceReasons.push('wall-lock-unknown');
+  if(context.evidence.state==='unknown')evidenceReasons.push('lease-evidence-unknown');
+  const geom=wallSourceEnvelope(w);
+  if(!w.id||counts.get(w.id)!==1||!geom||phase==='unknown')return {...base,state:'review-required',footprintM:null,sourceGeometry:null,lease:null,common:[],fixed:[],intersections:[],reviewReasons:[...evidenceReasons,...(!w.id||counts.get(w.id)!==1?['invalid-or-duplicate-wall-id']:[]),...(!geom?['invalid-authored-wall-envelope']:[])]};
+  const {footprintM,sourceGeometry}=geom,fl=sourceGeometry,t=pairTopology(footprintM,ring);
+  const relation:PlanRelation=!t.aOutside?(t.contact?'touching':'inside'):t.positive?'crossing':'outside';
+  const overlap=overlapMeasure(footprintM,ring,t.positive);
+  const outsideAreaMm2=relation==='inside'||relation==='touching'?0:overlap===null?null:Math.max(0,Math.abs(signedArea(footprintM))*1e6-overlap);
+  const intersections:TenantWallWorkAuditRowV1['intersections']=[],reviewReasons=[...evidenceReasons];
+  if(relation==='crossing'||relation==='outside')intersections.push({kind:'lease-outside',referenceId:context.id});
+  if(outsideAreaMm2===null)reviewReasons.push('lease-area-unresolved');
+  if(fl.bottomFlMm<0||fl.topFlMm>level.height*1000+EPS_MM)reviewReasons.push('wall-fl-outside-storey-reference');
+  const boundary=context.edges.map((e,i)=>{
+   const a=ring[i],b=ring[(i+1)%ring.length],d=Math.min(...edges(footprintM).map(([u,v])=>segmentDistance(a,b,u,v))),contact=d<=EPS;
+   if(e.owner==='unknown')reviewReasons.push('boundary-owner-unknown:'+e.id);
+   if(e.role==='unknown')reviewReasons.push('boundary-role-unknown:'+e.id);
+   if(e.evidence.state==='unknown')reviewReasons.push('boundary-evidence-unknown:'+e.id);
+   if(contact)reviewReasons.push('boundary-envelope-contact:'+e.id);
+   return {edgeId:e.id,role:e.role,owner:e.owner,source:e.evidence.state,contact,distanceMm:contact?0:d*1000};
+  });
+  const common=context.commonAreas.map(a=>{
+   const r=refPair(footprintM,a.polygon);
+   if(r.relation==='overlap')intersections.push({kind:'common-envelope-overlap',referenceId:a.id});
+   if(r.relation==='touching')reviewReasons.push('common-envelope-contact:'+a.id);
+   if(a.evidence.state==='unknown')reviewReasons.push('common-evidence-unknown:'+a.id);
+   if(r.overlapMm2===null)reviewReasons.push('common-area-unresolved:'+a.id);
+   return {referenceId:a.id,source:a.evidence.state,...r};
+  });
+  const fixed=context.fixedReferences.map((a):WallFixedContact=>{
+   const r=refPair(footprintM,a.polygon),bottomFlMm=a.bottomFlM===null?null:a.bottomFlM*1000,topFlMm=a.topFlM===null?null:a.topFlM*1000;
+   let vertical:WallFixedContact['vertical']='not-applicable',overlapFlMm:number|null=null;
+   if(r.relation!=='separated'){
+    if(bottomFlMm===null||topFlMm===null){vertical='unknown';reviewReasons.push('fixed-fl-unknown:'+a.id);}
+    else{
+     const over=Math.min(fl.topFlMm,topFlMm)-Math.max(fl.bottomFlMm,bottomFlMm);
+     vertical=over>EPS_MM?'overlap':over>=-EPS_MM?'touching':'separated';overlapFlMm=vertical==='overlap'?over:0;
+     if(r.relation==='overlap'&&vertical==='overlap')intersections.push({kind:'fixed-envelope-overlap',referenceId:a.id});
+     else if((r.relation==='touching'&&vertical!=='separated')||vertical==='touching')reviewReasons.push('fixed-envelope-contact:'+a.id);
+    }
+   }
+   if(a.evidence.state==='unknown')reviewReasons.push('fixed-evidence-unknown:'+a.id);
+   if(r.overlapMm2===null)reviewReasons.push('fixed-area-unresolved:'+a.id);
+   return {referenceId:a.id,owner:a.owner,source:a.evidence.state,...r,vertical,overlapFlMm,bottomFlMm,topFlMm};
+  });
+  return {...base,state:intersections.length?'envelope-intersection-reference':reviewReasons.length?'review-required':'no-envelope-intersection-reference',footprintM,sourceGeometry,lease:{relation,contact:t.contact,outsideAreaMm2,source:context.evidence.state,edges:boundary},common,fixed,intersections,reviewReasons};
+ });
+ return {state:'reference-only',contextId:context.id,levelId:context.levelId,scope:'authored-wall-work-envelopes-only',rows,otherLevelWallIds:scene.walls.filter(w=>w.levelId!==context.levelId).map(w=>w.id),heightLimitsAssessed:false,openingsSubtracted:false,approval:'not-assessed'};
+}

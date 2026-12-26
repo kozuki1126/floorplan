@@ -1,0 +1,224 @@
+{
+  "scope": "development branch integration only, selected-wall detached reference SVG, source comparison BL029 and long run, title text warning hygiene; no JIS/physical/installation/fulfillment/placement or production claims",
+  "ready": true,
+  "sourceBefore": 949,
+  "sourceAfter": 963,
+  "runtimeBuild": "34130f70bd1c21cc09fde7dae9a81c44bd6df760f40c0129722902b5128cbed7",
+  "fullDefaultFiles": 352,
+  "fullDefaultTests": 3724,
+  "docsIndexes": 315,
+  "titleWarnings": 0,
+  "ledgerBacklogUnchanged": true,
+  "packageUnchanged": true,
+  "wallActual": {
+    "A0": {
+      "checks": 120,
+      "sha": "005326b9aaa3f276722fbfd132357772fc413fb882b7d07a535cff1086f742ee"
+    },
+    "B": {
+      "checks": 330,
+      "sha": "65050ddd76db8bf1eed206815d5aa7502c5fb2a7077d9f9954c648a24e6828af"
+    }
+  },
+  "bl029Actual": {
+    "A0-1440": {
+      "checks": 182,
+      "sha": "5cd32b01c1e4efd7e1d11f9792f0a54730653973f4f4a09bc84484d3db516783"
+    },
+    "B-1440": {
+      "checks": 351,
+      "sha": "91a23d195825ccc9d1facff02427d19703bd9f9c2f4ef8c57d20d2e6be4ce7c1"
+    },
+    "A0-320": {
+      "checks": 182,
+      "sha": "d3084c718968692dfac906c4ba547cb592fcda88bfb7dfce3257effcfaa00837"
+    },
+    "B-320": {
+      "checks": 351,
+      "sha": "6c8b2c3a4f872a2b470351874556bdf4c20f6db63deb4161645fefc1c8a02a5f"
+    },
+    "A0-1281": {
+      "checks": 182,
+      "sha": "d3d6890fa8a3358967c208f70a61758b8a19bbf5bea592509faf43d33a7bb940"
+    },
+    "B-1281": {
+      "checks": 351,
+      "sha": "dca9c1cb62a1de3e59a0722ad7fce9b37dfa68d41c3e292629074cafa9dabd13"
+    },
+    "A0-390": {
+      "checks": 182,
+      "sha": "0d0a556655335bc8a68d1baa08aa1ccf9a182143f63d9a493d13233098358d3a"
+    },
+    "B-390": {
+      "checks": 351,
+      "sha": "d11420ab3cf7fedb67b88278d99206ff449a5bb41256f31152e6825e230b023a"
+    }
+  },
+  "checkoutLongActual": {
+    "A0-1440": {
+      "checks": 226,
+      "sha": "cc90bb3fa0e5164511e6af0d4ca14004c0133e655319dcb7bf776869b55c0df9"
+    },
+    "B-1440": {
+      "checks": 772,
+      "sha": "689fd831d68a04d839e4429b0bf961a51cf69b611969fc98d4295d60e39dd00b"
+    },
+    "A1-1440": {
+      "checks": 248,
+      "sha": "a0e67e63cd5c5dff4a7d4a23a25d96d568872c3176cdb94bedfdbf6468ec6809"
+    },
+    "A0-320": {
+      "checks": 208,
+      "sha": "225aff6628cd3d1a5e9750ec0dc7c02240f9210b1a5bc7bd2ad56702b49443f8"
+    },
+    "B-320": {
+      "checks": 752,
+      "sha": "6fd27d8d9e4a28ff40ad506376b7d94692405834f12064d0671be84d382acf67"
+    },
+    "A1-320": {
+      "checks": 230,
+      "sha": "31d980934481d792ff147308cd67a44f0b260335b7dc9d69e46a258079482d72"
+    },
+    "A0-390": {
+      "checks": 208,
+      "sha": "ad12fd999bb4df9f9eb98207850029d838848c2801f675b3b4f8ce68ffdcd47e"
+    },
+    "B-390": {
+      "checks": 752,
+      "sha": "6cd63abaeedd71495a2dac8eb2cd99fe3d199fc686a2b0404ccfe428657091f7"
+    },
+    "A1-390": {
+      "checks": 230,
+      "sha": "3f4a07a21e27bc8360b932743cb0b1c61ccb603572faa4f78b8b9925eb47eebd"
+    }
+  },
+  "changedPaths": [
+    {
+      "path": "src/App.tsx",
+      "beforeSha256": "de302073ae66617edbd54a9ffeaf4a032d1bd1bca339d59cccd3bb5d6407e33d",
+      "afterSha256": "460c34575a373a48b4982e914e61fccdcfb086c6c2bf445b50adf58dd2470876",
+      "gitBlob": "a6d12e93439bd9d88331e19acc87b0dd453f8ef5"
+    },
+    {
+      "path": "src/components/CheckoutLongRunComparisonPanel.test.tsx",
+      "beforeSha256": null,
+      "afterSha256": "75a63a584563066e4c26127ad39b096b32d66445529bd810b21280631fa10594",
+      "gitBlob": "f0cd53a22bf6be2e83f03adbb798f697f1f5f5fa"
+    },
+    {
+      "path": "src/components/CheckoutLongRunComparisonPanel.tsx",
+      "beforeSha256": null,
+      "afterSha256": "abeadd6399d51a6437920c956a1fe08adcb661d13b05ed601849d5a2624fcbd4",
+      "gitBlob": "5af603346d1b6869f98a6625ca779ad665bb716f"
+    },
+    {
+      "path": "src/components/DimensionReferenceWorkspace.tsx",
+      "beforeSha256": "40677fd7f7e0144f341ddb2941a6ae53bbe793b84177e4b0056d75b6c41648c3",
+      "afterSha256": "8b555c068038a23ceaf5c7c2d45c177dfbc9afba2d037c50da37a4deb65ef674",
+      "gitBlob": "6ec4f0cead5ce16f471246052190e0414ce1716f"
+    },
+    {
+      "path": "src/components/Inspector.tsx",
+      "beforeSha256": "c08808c971e7cde40cd103931bfe067c3f79a9cd2c79376b179182479d44c833",
+      "afterSha256": "c26961e99d26bf714906670bb668788bccc1ca34dbfe030999e5e6ec3b76b3f6",
+      "gitBlob": "d025c412c12f8d1ca7f90bf4fb3450d0c89b5132"
+    },
+    {
+      "path": "src/components/IntracNsvd2680CheckoutComparison.test.tsx",
+      "beforeSha256": null,
+      "afterSha256": "c2c473b4700071a40cd454f63639b8485227a3f32b1657fb63ef73534c171fb9",
+      "gitBlob": "55e80104ebadff4f53bf4653ee73245e73b3f4b7"
+    },
+    {
+      "path": "src/components/IntracNsvd2680CheckoutComparison.tsx",
+      "beforeSha256": null,
+      "afterSha256": "2dcbe491afb6894c3aaf0ca6308be1b7344df3226b4178884f443029383c0de2",
+      "gitBlob": "7337c18bfa52837f36baaa2e9c1ec7a73f51a7a3"
+    },
+    {
+      "path": "src/components/PlanningReservationReference.tsx",
+      "beforeSha256": "22c0ee6286d4e06fa0a9c258abbe0d553edfe47f1051e81453ee3a8857f11e78",
+      "afterSha256": "bfe666735dbc16c321680ad36d540f969bc4eb350c0c5522300026abf2aa8373",
+      "gitBlob": "4b8a88d31bd05693956af4caa1f4d10cd148df3b"
+    },
+    {
+      "path": "src/components/TenantFrontageConceptPreview.tsx",
+      "beforeSha256": "a517577af1375d0cab424c982c65f8498441281707654eb605271128719ad0df",
+      "afterSha256": "3dc2d2257c59c468592a319af10aaf623a1807cd48f836bda712b12b421a88a6",
+      "gitBlob": "8389148e5df139853df2fa251a9d2b7705e4a181"
+    },
+    {
+      "path": "src/components/TenantFrontageReference.tsx",
+      "beforeSha256": "d7b4554e4cf0621aaf988a4ffb0c99ae3eab3227f4bf4f2df5d1981050b48e41",
+      "afterSha256": "9d09a296fc077d0b3f112355f553e43b2b8de440e05007540b911ec0be4177e9",
+      "gitBlob": "faecaa8d2f6ed3412e6750484b1b0f3a58416577"
+    },
+    {
+      "path": "src/components/TenantWallWorkReferenceDownload.test.tsx",
+      "beforeSha256": null,
+      "afterSha256": "d580a81a53f1a59b7661d36d0f118be49a9ae49113d74c538f106d7cc502427e",
+      "gitBlob": "471d9645dd679aa23857023568beb20566e290cb"
+    },
+    {
+      "path": "src/components/TenantWallWorkReferenceDownload.tsx",
+      "beforeSha256": null,
+      "afterSha256": "2aee834653f71db4977b8b29d750d3e8b87ec7d4f353da01060f2b249f0fc03b",
+      "gitBlob": "ba567993f6069eede1c4e16d3bff9e81aaa10749"
+    },
+    {
+      "path": "src/lib/checkoutLongRunComparison.test.ts",
+      "beforeSha256": null,
+      "afterSha256": "7f7d53c49f6309d79033f79526cad24a537220353d34c39552fd693308cd362a",
+      "gitBlob": "830e5e04909cdf9047da901e983d3208d4f64446"
+    },
+    {
+      "path": "src/lib/checkoutLongRunComparison.ts",
+      "beforeSha256": null,
+      "afterSha256": "5503b05363cfcb37a50c18c6933fe5feae2319ad0614ddfd91d52aa38da6c48e",
+      "gitBlob": "1d3f753c279b62bec476763e55fc41749c5b5ad6"
+    },
+    {
+      "path": "src/lib/intracNsvd2680CheckoutComparison.ts",
+      "beforeSha256": null,
+      "afterSha256": "c454d3cded48ad5cc3be10c34b7f75ab87c2f1b33f9528e330d872d9964c677b",
+      "gitBlob": "f5374605c42beca57515674dfba897a1eb872d18"
+    },
+    {
+      "path": "src/lib/tenantConstraintAuditV1.ts",
+      "beforeSha256": "d85b3947a2d3f954a367cbfcf8099ae385575ad66df2dfba443ef1e5c0ccf2a8",
+      "afterSha256": "2176810c0a901373a201c7438592a52d139a98fe8f661f2a665e2908217b83c1",
+      "gitBlob": "3c48452cc855bf52f78d0b219bd2eda1284e1277"
+    },
+    {
+      "path": "src/lib/tenantWallWorkAuditV1.test.ts",
+      "beforeSha256": null,
+      "afterSha256": "c56815e8a704a89bb55e23526c87023d58bd2978462f470f2d74df37dd8c1e87",
+      "gitBlob": "f40b5736d96f6a834a95943ec40fd5930a291498"
+    },
+    {
+      "path": "src/lib/tenantWallWorkFixedReferenceSvg.test.ts",
+      "beforeSha256": null,
+      "afterSha256": "83e5f8ef670e766de65174ada3c6fa1a6296f023bca5f8827b87b6c2fc63faae",
+      "gitBlob": "af87bc9fe5a15244422b428177b0f700f882781c"
+    },
+    {
+      "path": "src/lib/tenantWallWorkFixedReferenceSvg.ts",
+      "beforeSha256": null,
+      "afterSha256": "fb921a1ca9f49c5ecf6a4d9c991f1615e0a9c859dc126f1715f0194f1cc0df13",
+      "gitBlob": "7c2c14f3997e3a76f49f2f51315c225e77f5ae2c"
+    },
+    {
+      "path": "src/lib/tenantWallWorkReferenceDimensions.test.ts",
+      "beforeSha256": null,
+      "afterSha256": "5c6f8fb4485b6dd01d45f0d4eac35ee24692903004dc3f99bbc55ea16ae4d408",
+      "gitBlob": "22b9ad57a0267bc950530204fef0a56b5d608fea"
+    },
+    {
+      "path": "src/lib/tenantWallWorkReferenceDimensions.ts",
+      "beforeSha256": null,
+      "afterSha256": "a3ede77d58646e7237a0de1eaa317dee2fbe183df37177f9c19958a216697daf",
+      "gitBlob": "42dd93fdb01dea57ccac674dfec54f1415ae531e"
+    }
+  ],
+  "oldHoldEvidenceRetained": true
+}

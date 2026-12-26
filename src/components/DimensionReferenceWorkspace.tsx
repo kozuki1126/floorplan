@@ -17,9 +17,9 @@ function ReferencePlan({doc,levelId,version}:{doc:Readonly<FloorplanDocument>;le
  const path=(p:readonly {x:number;y:number}[])=>'M'+p.map(q=>(q.x*1000)+','+(q.y*1000)).join(' L')+' Z';
  return <figure className="drw-plan"><svg viewBox={[x0-m,y0-m,x1-x0+2*m,y1-y0+2*m].join(' ')} role="img" aria-label="対象階の模式平面・未採用寸法参考（実占有や通路保証ではない）">
  {r.regions.map(x=><path key={x.id} d={[path(x.outer),...x.holes.map(path)].join(' ')} fillRule="evenodd" className="drw-footprint" vectorEffect="non-scaling-stroke"/>)}
- {doc.fixtures.filter(f=>f.levelId===levelId&&f.phase!=='demolish').map(f=><polygon key={f.id} points={fixturePolygon(f).map(p=>p.x*1000+','+p.y*1000).join(' ')} className="drw-existing" vectorEffect="non-scaling-stroke"><title>{f.name}（元配置）</title></polygon>)}
+ {doc.fixtures.filter(f=>f.levelId===levelId&&f.phase!=='demolish').map(f=><polygon key={f.id} points={fixturePolygon(f).map(p=>p.x*1000+','+p.y*1000).join(' ')} className="drw-existing" vectorEffect="non-scaling-stroke"><title>{`${f.name}（元配置）`}</title></polygon>)}
  {version?.sidecar.entries.filter(e=>e.levelId===levelId&&e.frameMm).map(e=>{const [x,y,w,d]=e.frameMm!;return <rect key={e.id} x={x} y={y} width={w} height={d} className="drw-frame" vectorEffect="non-scaling-stroke"><title>別仮枠（離隔保証なし）</title></rect>;})}
- {version?.measured.filter(e=>e.levelId===levelId).map(e=><polygon key={e.id} data-reference-id={e.id} points={e.polygonMm.map(p=>p.x+','+p.y).join(' ')} className="drw-candidate" vectorEffect="non-scaling-stroke"><title>{e.candidate.model} 未採用・閉参考</title></polygon>)}
+ {version?.measured.filter(e=>e.levelId===levelId).map(e=><polygon key={e.id} data-reference-id={e.id} points={e.polygonMm.map(p=>p.x+','+p.y).join(' ')} className="drw-candidate" vectorEffect="non-scaling-stroke"><title>{`${e.candidate.model} 未採用・閉参考`}</title></polygon>)}
  </svg><figcaption>灰：元配置　黄破線：未採用候補　細破線：別仮枠。模式平面。元配置は消去しません。外形外の候補は表示範囲外になる場合があります。</figcaption></figure>;
 }
 export function DimensionReferenceMeasurementCard({measurement:m}:{measurement:ReferenceMeasurement}){
