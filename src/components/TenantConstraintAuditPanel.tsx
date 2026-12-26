@@ -1,4 +1,4 @@
-import {useMemo,useState} from 'react';
+import {useId,useMemo,useState} from 'react';
 import {ChevronDown,ChevronUp,Crosshair} from 'lucide-react';
 import {inspectTenantLayoutAgainstLease,type TenantConstraintAuditScene,type TenantConstraintRow} from '../lib/tenantConstraintAuditV1';
 import './TenantConstraintAuditPanel.css';
@@ -43,6 +43,15 @@ export function tenantAuditIdentityVisibility(rows:readonly TenantConstraintRow[
   return row.state==='geometric-conflict'||!name||!row.fixtureId.trim()||names.get(name)!==1||ids.get(row.fixtureId)!==1;
  };
 }
+/** Compact caption: range is a separate live region, not part of the filter's accessible name. */
+export function TenantConstraintAuditFilter({filter,view,onFilterChange}:{filter:Filter;view:Pick<ReturnType<typeof tenantAuditPage>,'page'|'total'>;onFilterChange:(filter:Filter)=>void}){
+ const filterId=useId();
+ return <div className="tap-audit-filter">
+  <label htmlFor={filterId}>絞り込み</label>
+  <span className="tap-audit-range" aria-live="polite">{view.total?view.page*PAGE+1:0}–{Math.min(view.total,(view.page+1)*PAGE)}／{view.total} 件</span>
+  <select id={filterId} aria-label="絞り込み" value={filter} onChange={e=>onFilterChange(e.target.value as Filter)}><option value="all">すべて（図上干渉を優先）</option>{Object.entries(labels).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select>
+ </div>;
+}
 function empty(text:string){return <p className="tap-audit-muted">{text}</p>;}
 /** Only calculated references; never writes geometry or implies clearance/approval. */
 export function TenantConstraintAuditDetail({row}:{row:TenantConstraintRow}){
@@ -70,7 +79,7 @@ export function TenantConstraintAuditRow({row,showId,duplicate,opened,selectedFi
  return <li data-fixture-id={row.fixtureId} data-audit-state={row.state}>
   <strong>{row.name||'名称未設定'}</strong>{(showId||duplicate||row.state==='geometric-conflict'||!row.name.trim()||!row.fixtureId.trim())&&<small className="tap-audit-id">ID {row.fixtureId}</small>}
   <p className="tap-audit-badge" data-state={row.state}>{labels[row.state]}</p>
-  <p>{row.lease?leaseText[row.lease.relation]+' ／ 境界 '+number(row.lease.minBoundaryDistanceMm):'境界未確認'} ／ {row.fl?'上端FL '+number(row.fl.topMm):'上下FL未確認'}</p>
+  <p className="tap-audit-readout">{row.lease?leaseText[row.lease.relation]+' ／ 境界 '+number(row.lease.minBoundaryDistanceMm):'境界未確認'} ／ {row.fl?'上端FL '+number(row.fl.topMm):'上下FL未確認'}</p>
   <small>干渉 {row.conflicts.length} ／ 未確認・要確認 {row.uncertainties.length}</small>
   <div className="tap-audit-actions">
    <button type="button" aria-expanded={!!opened} aria-label={`${row.name}（ID ${row.fixtureId}）の参考詳細`} onClick={onToggleDetail}>{opened?<ChevronUp size={13} aria-hidden="true"/>:<ChevronDown size={13} aria-hidden="true"/>}{opened?'閉じる':'詳細'}</button>
@@ -96,8 +105,7 @@ export function TenantConstraintAuditPanel({scene,selectedFixtureId,onSelectFixt
    {audit.state==='not-applicable'?<p role="status">現在階はテナント参照の対象外です。</p>:audit.state==='hold'?<p role="status" data-audit-state="hold">計算保留：{{'invalid-context':'参照データ不正','invalid-level':'階参照不正','complexity-limit':'計算上限超過'}[audit.reason]}。未検査であり、干渉なしとはみなしません。</p>:<>
     <p role="status">現在階 {rows.length}什器 ／ 図上干渉あり {counts['geometric-conflict']} ／ 要確認 {counts['review-required']} ／ 図上干渉未検出（参考） {counts['no-geometric-conflict-reference']}</p>
     <p className="tap-audit-muted">別階除外 {audit.excludedOtherLevelIds.length} ／ 撤去対象除外 {audit.excludedDemolishIds.length}。干渉行にも未確認事項が併存します。</p>
-    <label>絞り込み<select aria-label="絞り込み" value={filter} onChange={e=>{setFilter(e.target.value as Filter);setPage(0);setDetail(null);}}><option value="all">すべて（図上干渉を優先）</option>{Object.entries(labels).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select></label>
-    <p aria-live="polite">{view.total?view.page*PAGE+1:0}–{Math.min(view.total,(view.page+1)*PAGE)}／{view.total} 件</p>
+    <TenantConstraintAuditFilter filter={filter} view={view} onFilterChange={value=>{setFilter(value);setPage(0);setDetail(null);}}/>
     <ul className="tap-audit-list" aria-label="什器別参考レビュー">{view.entries.map(({row,index})=>{
      const duplicate=rows.filter(r=>r.fixtureId===row.fixtureId).length!==1;
      const opened=detail?.id===row.fixtureId&&detail.index===index&&detail.context===context&&detail.level===activeLevelId;

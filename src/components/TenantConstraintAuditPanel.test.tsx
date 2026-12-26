@@ -2,7 +2,7 @@ import {renderToStaticMarkup} from 'react-dom/server';
 import {describe,expect,it} from 'vitest';
 import type {Fixture,Level,TenantContextV1,TenantEvidenceV1} from '../types';
 import {inspectTenantLayoutAgainstLease,type TenantConstraintAuditScene} from '../lib/tenantConstraintAuditV1';
-import {TenantConstraintAuditPanel,TenantConstraintAuditDetail,TenantConstraintAuditRow,tenantAuditPage,tenantAuditIdentityVisibility} from './TenantConstraintAuditPanel';
+import {TenantConstraintAuditPanel,TenantConstraintAuditDetail,TenantConstraintAuditRow,TenantConstraintAuditFilter,tenantAuditPage,tenantAuditIdentityVisibility} from './TenantConstraintAuditPanel';
 
 const source:TenantEvidenceV1={state:'reference',label:'資料例・未承認'};
 const unknown:TenantEvidenceV1={state:'unknown'};
@@ -119,5 +119,28 @@ describe('compact tenant audit row presentation only',()=>{
   expect(renderRow({row:{...first,footprint:null}})).toMatch(/aria-label="参考什器（ID f）を図面で選択" aria-pressed="true" disabled=""/);
   expect(renderRow({selectionDisabled:true})).toMatch(/aria-label="参考什器（ID f）を図面で選択" aria-pressed="true" disabled=""/);
   expect(calls).toBe(0);
+ });
+});
+
+describe('compact reference filter caption and live pagination range',()=>{
+ it('keeps the exact filter name, options and current range separate in the DOM',()=>{
+  let calls=0;
+  const html=renderToStaticMarkup(<TenantConstraintAuditFilter filter="review-required" view={{page:1,total:13}} onFilterChange={()=>{calls++;}}/>);
+  const label=html.match(/<label for="([^"]+)">絞り込み<\/label>/);
+  const select=html.match(/<select id="([^"]+)" aria-label="絞り込み">/);
+  expect(label?.[1]).toBeTruthy();expect(select?.[1]).toBe(label?.[1]);
+  expect(html).toContain('<span class="tap-audit-range" aria-live="polite">9–13／13 件</span>');
+  for(const [value,text] of [['all','すべて（図上干渉を優先）'],['geometric-conflict','図上干渉あり'],['review-required','要確認'],['no-geometric-conflict-reference','図上干渉未検出（参考）']]){
+   expect(html).toContain('<option value="'+value+'"'+(value==='review-required'?' selected=""':'')+'>'+text+'</option>');
+  }
+  expect(calls).toBe(0);
+ });
+ it('preserves initial, last and empty ranges with no extra interactive controls',()=>{
+  const range=(page:number,total:number)=>renderToStaticMarkup(<TenantConstraintAuditFilter filter="all" view={{page,total}} onFilterChange={()=>{}}/>);
+  expect(range(0,13)).toContain('1–8／13 件');
+  expect(range(1,13)).toContain('9–13／13 件');
+  expect(range(0,0)).toContain('0–0／0 件');
+  expect(range(0,13).match(/<select /g)).toHaveLength(1);
+  expect(range(0,13)).not.toContain('<button');
  });
 });

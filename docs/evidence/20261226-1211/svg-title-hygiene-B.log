@@ -1,0 +1,24 @@
+
+ RUN  v4.1.10 /workspace/scratch/ccdb7c42ce26/svg-title-hygiene-current
+
+ ✓ src/components/TenantFrontageReference.test.tsx > concept reference elevation only > no implicit primary/outer/other floor/unknown owner fallback, no duplicate choice 41ms
+ ✓ src/components/TenantFrontageReference.test.tsx > concept reference elevation only > collection inspection is authoritative: stale, ID-conflict, duplicate or malformed never admitted 11ms
+ ✓ src/components/TenantFrontageReference.test.tsx > concept reference elevation only > explicit valid selected reference opens only by button, no immediate SVG 11ms
+ ✓ src/components/TenantFrontageReference.test.tsx > concept reference elevation only > elevation preserves unrounded canonical .1mm station FL, view reverses, unknown no SVG shape 6ms
+ ✓ src/components/TenantFrontageReference.test.tsx > concept reference elevation only > workbench selection adds only transient dimensions, not canonical geometry or default reference view 13ms
+ ✓ src/components/TenantFrontageReference.test.tsx > comparison-only focus visibility correction > requires no scroll for already visible controls 1ms
+ ✓ src/components/TenantFrontageReference.test.tsx > comparison-only focus visibility correction > returns exact negative scroll for sticky header occlusion and positive for lower clipping 1ms
+ ✓ src/components/TenantFrontageReference.test.tsx > comparison-only focus visibility correction > does not oscillate on control taller than available viewport or invalid geometry 0ms
+ ✓ src/components/DimensionReferenceWorkspace.test.tsx > dimension reference workspace SSR candidate only; actual interactions separate > entry is opt-in empty; no seeded normal fixture and no normal export control 74ms
+ ✓ src/components/DimensionReferenceWorkspace.test.tsx > dimension reference workspace SSR candidate only; actual interactions separate > BW selected reference presents actual dimension delta, source and non-registration 33ms
+ ✓ src/components/DimensionReferenceWorkspace.test.tsx > dimension reference workspace SSR candidate only; actual interactions separate > TO reference shows residual 108/80 and price separate from unresolved 8 gaps 37ms
+ ✓ src/components/DimensionReferenceWorkspace.test.tsx > dimension reference workspace SSR candidate only; actual interactions separate > HR sidecar card separates nominal800 and closed833, deficit and other SKU; no normal adoption 53ms
+ ✓ src/components/DimensionReferenceWorkspace.test.tsx > dimension reference workspace SSR candidate only; actual interactions separate > stale/close-confirmation state visible with disabled reference form 17ms
+ ✓ src/components/TenantFrontageConceptPreview.test.tsx > tenant concept preview SSR, view-only and no GL > entry button only for explicit valid saved edge, never mounts projection by default 105ms
+ ✓ src/components/TenantFrontageConceptPreview.test.tsx > tenant concept preview SSR, view-only and no GL > projected view distinguishes negative and overlaid geometry, details and no canvas 18ms
+
+ Test Files  3 passed (3)
+      Tests  15 passed (15)
+   Start at  12:07:25
+   Duration  14.91s (transform 7.57s, setup 0ms, import 13.78s, tests 428ms, environment 1ms)
+
