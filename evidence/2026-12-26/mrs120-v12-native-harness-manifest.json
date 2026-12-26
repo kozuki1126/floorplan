@@ -1,0 +1,70 @@
+{
+  "scope": "MRS isolated 3LOD actual source reference technical only; previous whole visual HOLD; no app registry",
+  "files": {
+    "index.html": "0ab15db177e9fc760b55fc087eae9d8dd17f17b0",
+    "harness.mjs": "c13a70500941cff367e05620cecc8a58a31e12e8",
+    "run.py": "abbbc95f8c59dc83709e7ef3b6d106c7e48877c2"
+  },
+  "sourcePlan": "ca062bbc8209e17840b70da6ee8bdf11c81d5552",
+  "inputs": {
+    "old": "W/bl040-mrs120fwtr2-raw-v1-1301",
+    "new": "W/mrs-grille-v12-raw-1704",
+    "three": "W/sar450-planning-reference-1012-current/node_modules/three",
+    "chrome": "W/restore-browser/chromium/chromium"
+  },
+  "command": "python run.py --html index.html --js harness.mjs --three-root W/sar450-planning-reference-1012-current/node_modules/three --old W/bl040-mrs120fwtr2-raw-v1-1301 --new W/mrs-grille-v12-raw-1704 --chrome W/restore-browser/chromium/chromium --out UNIQUE",
+  "expected": {
+    "old": {
+      "near": {
+        "raw": 1400,
+        "render": 1404
+      },
+      "mid": {
+        "raw": 904,
+        "render": 908
+      },
+      "far": {
+        "raw": 440,
+        "render": 444
+      }
+    },
+    "new": {
+      "near": {
+        "raw": 1448,
+        "render": 1452
+      },
+      "mid": {
+        "raw": 952,
+        "render": 956
+      },
+      "far": {
+        "raw": 488,
+        "render": 492
+      }
+    },
+    "renderCalls": 6,
+    "sourceMaterials": 5,
+    "sourceGeometryRoles": 5,
+    "apertureRays": 6,
+    "shelfRays": 12,
+    "panes": 2,
+    "handles": 2,
+    "views": 12,
+    "disposePerLoad": {
+      "geometry": 5,
+      "materials": 5
+    },
+    "afterEach": {
+      "geometries": 0,
+      "textures": 0,
+      "programs": 0
+    },
+    "actualContext": {
+      "created": 1,
+      "lost": 1,
+      "finalLive": 0
+    }
+  },
+  "staticValidation": "Python AST and Node module syntax PASS; no browser actual, no build necessary",
+  "stop": "one actual run, any source/geometry/render/disposal/GL or runtime page error HOLD; preserve evidence; no gate relaxation, no whole visual acceptance"
+}

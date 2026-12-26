@@ -1,0 +1,31 @@
+/* Isolated tabletop reference workspace; existing candidate layout unchanged. */
+.swd-ref{border:1px solid #577364;border-radius:8px;background:#222f2b;margin:10px 0;padding:0 12px}
+.swd-ref summary{cursor:pointer;min-height:44px;padding:11px 0;color:#c0e4ee;font-weight:600;line-height:1.5}
+.swd-ref summary:focus-visible{outline:3px solid #cceba2;outline-offset:2px}
+.swd-ref-content{display:grid;gap:8px;padding-bottom:12px}
+.swd-ref-dims{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.swd-ref-dims>span,.swd-ref-numbers>div{display:grid;gap:3px;background:#172923;border:1px solid #577364;border-radius:6px;padding:8px;font-size:12px}
+.swd-ref-dims strong,.swd-ref-numbers dd{font-size:14px;color:#f3f8f5;font-variant-numeric:tabular-nums}
+.swd-ref-warning{color:#ffe7b2}.swd-ref-neutral{color:#cfe8c8}
+.drw-workspace .swd-ref-fields{margin:0;padding:8px}
+.swd-ref-inputgrid,.swd-ref-numbers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.swd-ref-inputgrid button{align-self:end}
+.swd-ref-diagram{margin:0}.swd-ref-diagram svg{display:block;width:100%;height:auto;max-height:240px;background:#111b18;border-radius:6px}
+.swd-ref-diagram figcaption,.swd-ref-result small,.swd-ref-content>small{font-size:12px;color:#b5c9bf}
+.swd-ref-deck{fill:#52635b;stroke:#b0bcb4;stroke-width:1.5}.swd-ref-origin{fill:none;stroke:#fff;stroke-width:2}
+.swd-ref-outline{fill:#e5b84b;fill-opacity:.25;stroke:#f4cd67;stroke-width:2;stroke-dasharray:7 4}
+.swd-ref-numbers{margin:6px 0}.swd-ref-numbers dt{color:#b5c9bf}.swd-ref-numbers dd{margin:0}
+.drw-workspace label.swd-ref-ack{display:flex;flex-direction:row;align-items:center;min-height:44px;gap:8px}
+.drw-workspace .swd-ref-ack input{width:22px;min-height:22px;height:22px;flex:none}
+.swd-ref-actions,.swd-ref-links{display:flex;flex-wrap:wrap;gap:8px}
+.swd-ref-actions button{flex:1 1 150px}.swd-ref-links a{display:inline-flex;min-height:44px;align-items:center}
+@media(max-width:400px){.swd-ref-dims{grid-template-columns:1fr}.swd-ref-numbers>div{padding:6px}.swd-ref-content{gap:6px}}
+
+/* V2 task-first desktop split. Mobile remains the same sequential flow. */
+.swd-ref-task,.swd-ref-editor,.swd-ref-preview{display:grid;min-width:0;gap:8px;align-content:start}
+@media(min-width:1000px){
+ .swd-ref-task{grid-template-columns:minmax(280px,380px) minmax(0,1fr);gap:16px;align-items:start}
+ .swd-ref-preview .swd-ref-diagram svg{max-height:190px}
+ .swd-ref-actions button{flex:0 1 auto;min-width:156px}
+}
+@media(max-width:400px){.swd-ref-task,.swd-ref-editor,.swd-ref-preview{gap:6px}}
