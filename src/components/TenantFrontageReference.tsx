@@ -1,4 +1,6 @@
 import {TenantFrontageOpeningComparison} from './TenantFrontageOpeningComparison';
+import {TenantFrontageEntranceLocatorPanel} from './TenantFrontageEntranceLocatorPanel';
+import {deriveTenantFrontageEntranceLocator} from '../lib/tenantFrontageEntranceLocator';
 import type {TenantOpeningComparisonSceneV1} from '../lib/tenantFrontageOpeningComparisonV1';
 import {TenantFrontageElevationDownload} from './TenantFrontageElevationDownload';
 import {TenantFrontageConceptPreview} from './TenantFrontageConceptPreview';
@@ -65,12 +67,22 @@ export function tenantComparisonFocusScrollDelta(top:number,bottom:number,safeTo
  }
  return top<safeTop?top-safeTop:bottom>safeBottom?bottom-safeBottom:0;
 }
+export function retainTenantEntranceLocatorChoice<T extends {scope:readonly unknown[]}>(value:T|null,scope:readonly unknown[]):T|null{
+ return value&&value.scope.length===scope.length&&scope.every((v,i)=>Object.is(v,value.scope[i]))?value:null;
+}
 function FrontageDialog({master,onClose,comparisonScene}:{master:TenantFrontageLayoutMaster;onClose:()=>void;comparisonScene?:TenantOpeningComparisonSceneV1}){
  const dialog=useRef<HTMLDialogElement>(null);
+ const scope=[comparisonScene?.projectId,comparisonScene?.activeLevelId,comparisonScene?.context,comparisonScene?.layouts,comparisonScene?.levels,master.frame.edgeId,master.layout.id];
+ const [locatorChoice,setLocatorChoice]=useState<{scope:readonly unknown[];id:string}|null>(null);
+ const retained=retainTenantEntranceLocatorChoice(locatorChoice,scope);
+ if(retained!==locatorChoice)setLocatorChoice(retained);
+ const entranceId=retained?.id??'';
+ const locator=useMemo(()=>comparisonScene&&entranceId?deriveTenantFrontageEntranceLocator(comparisonScene,{projectId:comparisonScene.projectId,tenantId:master.frame.tenantId,levelId:master.frame.levelId,edgeId:master.frame.edgeId,layoutId:master.layout.id,entranceId}):null,[comparisonScene?.projectId,comparisonScene?.activeLevelId,comparisonScene?.context,comparisonScene?.layouts,comparisonScene?.levels,master.frame.tenantId,master.frame.levelId,master.frame.edgeId,master.layout.id,entranceId]);
+ const entrances=master.layout.elements.filter((e):e is Extract<TenantFrontageElementV1,{kind:'entrance'}>=>e.kind==='entrance');
  useEffect(()=>{const node=dialog.current;if(node&&!node.open)node.showModal();return()=>{if(node?.open)node.close();};},[]);
  return <dialog ref={dialog} className="tenant-frontage-dialog" aria-label="テナント正面展開（参考）" onCancel={e=>{e.preventDefault();onClose();}} onKeyDown={e=>e.stopPropagation()} onFocusCapture={e=>{
    const target=e.target,node=dialog.current;
-   if(!node||!(target instanceof HTMLElement)||!target.closest('[data-role="tenant-opening-comparison"]'))return;
+   if(!node||!(target instanceof HTMLElement)||!target.closest('[data-role="tenant-opening-comparison"],[data-role="tenant-entrance-locator-disclosure"]'))return;
    // Wait until the native focus-scroll has finished; never move focus or intercept Tab.
    requestAnimationFrame(()=>{
     if(!node.open||!node.isConnected||document.activeElement!==target||!node.contains(target))return;
@@ -83,7 +95,8 @@ function FrontageDialog({master,onClose,comparisonScene}:{master:TenantFrontageL
   <header><div><small>施設内テナント ／ 参考・未認証</small><h2>テナント正面展開（参考）</h2><p>辺 {master.frame.edgeId} ／ {master.frame.owner==='shared'?'共用':'テナント'}所有参考 ／ {master.layout.id}</p></div><button type="button" onClick={onClose} aria-label="テナント正面展開を閉じる">閉じる</button></header>
   <div className="tenant-frontage-dialog-body">
    <p role="status">{master.status==='needs-review'?'要確認の参考案':'概念参考案'} ／ 実施設規約・施工・避難・防火・開閉・所有者承認は未認証。通常図面・数量・BOMへは反映しません。</p>
-   <div className="tenant-frontage-scroll" tabIndex={0} aria-label="正面参考図（狭い画面では横スクロール）"><TenantFrontageElevation master={master}/></div>
+   <div className="tenant-frontage-scroll" tabIndex={0} aria-label="正面参考図（狭い画面では横スクロール）"><TenantFrontageElevation master={master} selectedId={locator?.ok?locator.entranceId:null}/></div>
+   {comparisonScene&&<TenantFrontageEntranceLocatorPanel entrances={entrances} value={entranceId} onChange={id=>setLocatorChoice(id?{scope,id}:null)} result={locator}/>}
    <p className="tenant-frontage-legend" aria-label="正面参考図の凡例">{master.layout.elements.filter((e,i,a)=>a.findIndex(v=>label(v)===label(e))===i).map(e=><span key={e.id}><i style={{background:colors(e)[0],borderColor:colors(e)[1]}}/>{label(e)}</span>)}</p>
    <p>出典：{source(master.layout.evidence)} ／ FLは当該階の基準高（建物基準 {mm(master.frame.levelElevationM*1000)} mm）。外周ファサードとは別です。</p>
    <ul className="tenant-frontage-review" aria-label="正面展開の確認事項">{master.reviewIssues.map(i=><li key={i}>{review(i)}</li>)}</ul>
