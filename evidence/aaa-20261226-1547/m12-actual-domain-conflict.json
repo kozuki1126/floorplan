@@ -1,0 +1,1808 @@
+{
+  "scope": "actual original normal GLB raw BIN world bounds+exact extras identities; AABB positive overlap is conservative concern, no triangle intersection/physical certification",
+  "sourceSha": {
+    "A-t120-2160": "347232a39a343e1e0feeab950f7d9f220791842031def90ac97c6fbe6b385ecc",
+    "B-t300-2160": "460422920e35b429bdb538c7524774405d407833d6c32fb13afc39b46df6ec03"
+  },
+  "oldNormalGlbSha": "e73f782fdcabeb478797eaa0cdcbdbb1cf493f6420964830854ccf913ff162c0",
+  "oldNormalGlbBytes": 7058184,
+  "oldAandBByteExact": true,
+  "edgeId": "facade-edge-110v8i41ggtt6x",
+  "oldCellCount": 32,
+  "oldCells": [
+    {
+      "nodeIndex": 76,
+      "nodeName": "Wall_Front_Right",
+      "rectMm": [
+        0,
+        80,
+        0,
+        520
+      ],
+      "normalMm": [
+        -80,
+        80
+      ],
+      "role": "legacy-exterior-shell",
+      "cutIds": [
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-16gimxo01pkoh9:0-0-1000-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-1x82wxw0ypytd8:1000-0-1000-3500:glazing:vision-glass",
+        "facade-shell-cut:opening:front-passage-authored",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-165kohw18e7quz:2000-2100-1600-1400:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-02lzjm50gyaulx:3600-0-1466-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-0ppbk6z0uxc7mv:5066-0-1467-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-11wp3iw0g6p9lo:6533-0-1467-3500:glazing:vision-glass"
+      ]
+    },
+    {
+      "nodeIndex": 77,
+      "nodeName": "Wall_Front_Right_Cell_1",
+      "rectMm": [
+        0,
+        80,
+        520,
+        2820
+      ],
+      "normalMm": [
+        -80,
+        80
+      ],
+      "role": "legacy-exterior-shell",
+      "cutIds": [
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-16gimxo01pkoh9:0-0-1000-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-1x82wxw0ypytd8:1000-0-1000-3500:glazing:vision-glass",
+        "facade-shell-cut:opening:front-passage-authored",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-165kohw18e7quz:2000-2100-1600-1400:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-02lzjm50gyaulx:3600-0-1466-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-0ppbk6z0uxc7mv:5066-0-1467-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-11wp3iw0g6p9lo:6533-0-1467-3500:glazing:vision-glass"
+      ]
+    },
+    {
+      "nodeIndex": 78,
+      "nodeName": "Wall_Front_Right_Cell_2",
+      "rectMm": [
+        0,
+        80,
+        2820,
+        3500
+      ],
+      "normalMm": [
+        -80,
+        80
+      ],
+      "role": "legacy-exterior-shell",
+      "cutIds": [
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-16gimxo01pkoh9:0-0-1000-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-1x82wxw0ypytd8:1000-0-1000-3500:glazing:vision-glass",
+        "facade-shell-cut:opening:front-passage-authored",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-165kohw18e7quz:2000-2100-1600-1400:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-02lzjm50gyaulx:3600-0-1466-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-0ppbk6z0uxc7mv:5066-0-1467-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-11wp3iw0g6p9lo:6533-0-1467-3500:glazing:vision-glass"
+      ]
+    },
+    {
+      "nodeIndex": 79,
+      "nodeName": "Wall_Front_Right_Cell_3",
+      "rectMm": [
+        80,
+        919,
+        0,
+        520
+      ],
+      "normalMm": [
+        -80,
+        80
+      ],
+      "role": "legacy-exterior-shell",
+      "cutIds": [
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-16gimxo01pkoh9:0-0-1000-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-1x82wxw0ypytd8:1000-0-1000-3500:glazing:vision-glass",
+        "facade-shell-cut:opening:front-passage-authored",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-165kohw18e7quz:2000-2100-1600-1400:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-02lzjm50gyaulx:3600-0-1466-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-0ppbk6z0uxc7mv:5066-0-1467-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-11wp3iw0g6p9lo:6533-0-1467-3500:glazing:vision-glass"
+      ]
+    },
+    {
+      "nodeIndex": 80,
+      "nodeName": "Wall_Front_Right_Cell_4",
+      "rectMm": [
+        80,
+        919,
+        2820,
+        3500
+      ],
+      "normalMm": [
+        -80,
+        80
+      ],
+      "role": "legacy-exterior-shell",
+      "cutIds": [
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-16gimxo01pkoh9:0-0-1000-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-1x82wxw0ypytd8:1000-0-1000-3500:glazing:vision-glass",
+        "facade-shell-cut:opening:front-passage-authored",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-165kohw18e7quz:2000-2100-1600-1400:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-02lzjm50gyaulx:3600-0-1466-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-0ppbk6z0uxc7mv:5066-0-1467-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-11wp3iw0g6p9lo:6533-0-1467-3500:glazing:vision-glass"
+      ]
+    },
+    {
+      "nodeIndex": 81,
+      "nodeName": "Wall_Front_Right_Cell_5",
+      "rectMm": [
+        919,
+        1080,
+        0,
+        520
+      ],
+      "normalMm": [
+        -80,
+        80
+      ],
+      "role": "legacy-exterior-shell",
+      "cutIds": [
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-16gimxo01pkoh9:0-0-1000-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-1x82wxw0ypytd8:1000-0-1000-3500:glazing:vision-glass",
+        "facade-shell-cut:opening:front-passage-authored",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-165kohw18e7quz:2000-2100-1600-1400:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-02lzjm50gyaulx:3600-0-1466-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-0ppbk6z0uxc7mv:5066-0-1467-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-11wp3iw0g6p9lo:6533-0-1467-3500:glazing:vision-glass"
+      ]
+    },
+    {
+      "nodeIndex": 82,
+      "nodeName": "Wall_Front_Right_Cell_6",
+      "rectMm": [
+        919,
+        1080,
+        520,
+        2820
+      ],
+      "normalMm": [
+        -80,
+        80
+      ],
+      "role": "legacy-exterior-shell",
+      "cutIds": [
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-16gimxo01pkoh9:0-0-1000-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-1x82wxw0ypytd8:1000-0-1000-3500:glazing:vision-glass",
+        "facade-shell-cut:opening:front-passage-authored",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-165kohw18e7quz:2000-2100-1600-1400:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-02lzjm50gyaulx:3600-0-1466-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-0ppbk6z0uxc7mv:5066-0-1467-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-11wp3iw0g6p9lo:6533-0-1467-3500:glazing:vision-glass"
+      ]
+    },
+    {
+      "nodeIndex": 83,
+      "nodeName": "Wall_Front_Right_Cell_7",
+      "rectMm": [
+        919,
+        1080,
+        2820,
+        3500
+      ],
+      "normalMm": [
+        -80,
+        80
+      ],
+      "role": "legacy-exterior-shell",
+      "cutIds": [
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-16gimxo01pkoh9:0-0-1000-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-1x82wxw0ypytd8:1000-0-1000-3500:glazing:vision-glass",
+        "facade-shell-cut:opening:front-passage-authored",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-165kohw18e7quz:2000-2100-1600-1400:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-02lzjm50gyaulx:3600-0-1466-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-0ppbk6z0uxc7mv:5066-0-1467-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-11wp3iw0g6p9lo:6533-0-1467-3500:glazing:vision-glass"
+      ]
+    },
+    {
+      "nodeIndex": 84,
+      "nodeName": "Wall_Front_Right_Cell_8",
+      "rectMm": [
+        1080,
+        1919,
+        0,
+        520
+      ],
+      "normalMm": [
+        -80,
+        80
+      ],
+      "role": "legacy-exterior-shell",
+      "cutIds": [
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-16gimxo01pkoh9:0-0-1000-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-1x82wxw0ypytd8:1000-0-1000-3500:glazing:vision-glass",
+        "facade-shell-cut:opening:front-passage-authored",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-165kohw18e7quz:2000-2100-1600-1400:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-02lzjm50gyaulx:3600-0-1466-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-0ppbk6z0uxc7mv:5066-0-1467-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-11wp3iw0g6p9lo:6533-0-1467-3500:glazing:vision-glass"
+      ]
+    },
+    {
+      "nodeIndex": 85,
+      "nodeName": "Wall_Front_Right_Cell_9",
+      "rectMm": [
+        1080,
+        1919,
+        2820,
+        3500
+      ],
+      "normalMm": [
+        -80,
+        80
+      ],
+      "role": "legacy-exterior-shell",
+      "cutIds": [
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-16gimxo01pkoh9:0-0-1000-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-1x82wxw0ypytd8:1000-0-1000-3500:glazing:vision-glass",
+        "facade-shell-cut:opening:front-passage-authored",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-165kohw18e7quz:2000-2100-1600-1400:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-02lzjm50gyaulx:3600-0-1466-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-0ppbk6z0uxc7mv:5066-0-1467-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-11wp3iw0g6p9lo:6533-0-1467-3500:glazing:vision-glass"
+      ]
+    },
+    {
+      "nodeIndex": 86,
+      "nodeName": "Wall_Front_Right_Cell_10",
+      "rectMm": [
+        1919,
+        2000,
+        0,
+        520
+      ],
+      "normalMm": [
+        -80,
+        80
+      ],
+      "role": "legacy-exterior-shell",
+      "cutIds": [
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-16gimxo01pkoh9:0-0-1000-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-1x82wxw0ypytd8:1000-0-1000-3500:glazing:vision-glass",
+        "facade-shell-cut:opening:front-passage-authored",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-165kohw18e7quz:2000-2100-1600-1400:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-02lzjm50gyaulx:3600-0-1466-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-0ppbk6z0uxc7mv:5066-0-1467-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-11wp3iw0g6p9lo:6533-0-1467-3500:glazing:vision-glass"
+      ]
+    },
+    {
+      "nodeIndex": 87,
+      "nodeName": "Wall_Front_Right_Cell_11",
+      "rectMm": [
+        1919,
+        2000,
+        520,
+        2820
+      ],
+      "normalMm": [
+        -80,
+        80
+      ],
+      "role": "legacy-exterior-shell",
+      "cutIds": [
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-16gimxo01pkoh9:0-0-1000-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-1x82wxw0ypytd8:1000-0-1000-3500:glazing:vision-glass",
+        "facade-shell-cut:opening:front-passage-authored",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-165kohw18e7quz:2000-2100-1600-1400:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-02lzjm50gyaulx:3600-0-1466-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-0ppbk6z0uxc7mv:5066-0-1467-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-11wp3iw0g6p9lo:6533-0-1467-3500:glazing:vision-glass"
+      ]
+    },
+    {
+      "nodeIndex": 88,
+      "nodeName": "Wall_Front_Right_Cell_12",
+      "rectMm": [
+        1919,
+        2000,
+        2820,
+        3500
+      ],
+      "normalMm": [
+        -80,
+        80
+      ],
+      "role": "legacy-exterior-shell",
+      "cutIds": [
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-16gimxo01pkoh9:0-0-1000-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-1x82wxw0ypytd8:1000-0-1000-3500:glazing:vision-glass",
+        "facade-shell-cut:opening:front-passage-authored",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-165kohw18e7quz:2000-2100-1600-1400:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-02lzjm50gyaulx:3600-0-1466-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-0ppbk6z0uxc7mv:5066-0-1467-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-11wp3iw0g6p9lo:6533-0-1467-3500:glazing:vision-glass"
+      ]
+    },
+    {
+      "nodeIndex": 90,
+      "nodeName": "Wall_Front_Left",
+      "rectMm": [
+        3600,
+        3717,
+        0,
+        520
+      ],
+      "normalMm": [
+        -80,
+        80
+      ],
+      "role": "legacy-exterior-shell",
+      "cutIds": [
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-16gimxo01pkoh9:0-0-1000-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-1x82wxw0ypytd8:1000-0-1000-3500:glazing:vision-glass",
+        "facade-shell-cut:opening:front-passage-authored",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-165kohw18e7quz:2000-2100-1600-1400:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-02lzjm50gyaulx:3600-0-1466-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-0ppbk6z0uxc7mv:5066-0-1467-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-11wp3iw0g6p9lo:6533-0-1467-3500:glazing:vision-glass"
+      ]
+    },
+    {
+      "nodeIndex": 91,
+      "nodeName": "Wall_Front_Left_Cell_1",
+      "rectMm": [
+        3600,
+        3717,
+        520,
+        2820
+      ],
+      "normalMm": [
+        -80,
+        80
+      ],
+      "role": "legacy-exterior-shell",
+      "cutIds": [
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-16gimxo01pkoh9:0-0-1000-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-1x82wxw0ypytd8:1000-0-1000-3500:glazing:vision-glass",
+        "facade-shell-cut:opening:front-passage-authored",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-165kohw18e7quz:2000-2100-1600-1400:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-02lzjm50gyaulx:3600-0-1466-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-0ppbk6z0uxc7mv:5066-0-1467-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-11wp3iw0g6p9lo:6533-0-1467-3500:glazing:vision-glass"
+      ]
+    },
+    {
+      "nodeIndex": 92,
+      "nodeName": "Wall_Front_Left_Cell_2",
+      "rectMm": [
+        3600,
+        3717,
+        2820,
+        3500
+      ],
+      "normalMm": [
+        -80,
+        80
+      ],
+      "role": "legacy-exterior-shell",
+      "cutIds": [
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-16gimxo01pkoh9:0-0-1000-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-1x82wxw0ypytd8:1000-0-1000-3500:glazing:vision-glass",
+        "facade-shell-cut:opening:front-passage-authored",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-165kohw18e7quz:2000-2100-1600-1400:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-02lzjm50gyaulx:3600-0-1466-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-0ppbk6z0uxc7mv:5066-0-1467-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-11wp3iw0g6p9lo:6533-0-1467-3500:glazing:vision-glass"
+      ]
+    },
+    {
+      "nodeIndex": 93,
+      "nodeName": "Wall_Front_Left_Cell_3",
+      "rectMm": [
+        3717,
+        4948,
+        0,
+        520
+      ],
+      "normalMm": [
+        -80,
+        80
+      ],
+      "role": "legacy-exterior-shell",
+      "cutIds": [
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-16gimxo01pkoh9:0-0-1000-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-1x82wxw0ypytd8:1000-0-1000-3500:glazing:vision-glass",
+        "facade-shell-cut:opening:front-passage-authored",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-165kohw18e7quz:2000-2100-1600-1400:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-02lzjm50gyaulx:3600-0-1466-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-0ppbk6z0uxc7mv:5066-0-1467-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-11wp3iw0g6p9lo:6533-0-1467-3500:glazing:vision-glass"
+      ]
+    },
+    {
+      "nodeIndex": 94,
+      "nodeName": "Wall_Front_Left_Cell_4",
+      "rectMm": [
+        3717,
+        4948,
+        2820,
+        3500
+      ],
+      "normalMm": [
+        -80,
+        80
+      ],
+      "role": "legacy-exterior-shell",
+      "cutIds": [
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-16gimxo01pkoh9:0-0-1000-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-1x82wxw0ypytd8:1000-0-1000-3500:glazing:vision-glass",
+        "facade-shell-cut:opening:front-passage-authored",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-165kohw18e7quz:2000-2100-1600-1400:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-02lzjm50gyaulx:3600-0-1466-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-0ppbk6z0uxc7mv:5066-0-1467-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-11wp3iw0g6p9lo:6533-0-1467-3500:glazing:vision-glass"
+      ]
+    },
+    {
+      "nodeIndex": 95,
+      "nodeName": "Wall_Front_Left_Cell_5",
+      "rectMm": [
+        4948,
+        5184,
+        0,
+        520
+      ],
+      "normalMm": [
+        -80,
+        80
+      ],
+      "role": "legacy-exterior-shell",
+      "cutIds": [
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-16gimxo01pkoh9:0-0-1000-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-1x82wxw0ypytd8:1000-0-1000-3500:glazing:vision-glass",
+        "facade-shell-cut:opening:front-passage-authored",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-165kohw18e7quz:2000-2100-1600-1400:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-02lzjm50gyaulx:3600-0-1466-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-0ppbk6z0uxc7mv:5066-0-1467-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-11wp3iw0g6p9lo:6533-0-1467-3500:glazing:vision-glass"
+      ]
+    },
+    {
+      "nodeIndex": 96,
+      "nodeName": "Wall_Front_Left_Cell_6",
+      "rectMm": [
+        4948,
+        5184,
+        520,
+        2820
+      ],
+      "normalMm": [
+        -80,
+        80
+      ],
+      "role": "legacy-exterior-shell",
+      "cutIds": [
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-16gimxo01pkoh9:0-0-1000-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-1x82wxw0ypytd8:1000-0-1000-3500:glazing:vision-glass",
+        "facade-shell-cut:opening:front-passage-authored",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-165kohw18e7quz:2000-2100-1600-1400:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-02lzjm50gyaulx:3600-0-1466-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-0ppbk6z0uxc7mv:5066-0-1467-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-11wp3iw0g6p9lo:6533-0-1467-3500:glazing:vision-glass"
+      ]
+    },
+    {
+      "nodeIndex": 97,
+      "nodeName": "Wall_Front_Left_Cell_7",
+      "rectMm": [
+        4948,
+        5184,
+        2820,
+        3500
+      ],
+      "normalMm": [
+        -80,
+        80
+      ],
+      "role": "legacy-exterior-shell",
+      "cutIds": [
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-16gimxo01pkoh9:0-0-1000-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-1x82wxw0ypytd8:1000-0-1000-3500:glazing:vision-glass",
+        "facade-shell-cut:opening:front-passage-authored",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-165kohw18e7quz:2000-2100-1600-1400:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-02lzjm50gyaulx:3600-0-1466-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-0ppbk6z0uxc7mv:5066-0-1467-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-11wp3iw0g6p9lo:6533-0-1467-3500:glazing:vision-glass"
+      ]
+    },
+    {
+      "nodeIndex": 98,
+      "nodeName": "Wall_Front_Left_Cell_8",
+      "rectMm": [
+        5184,
+        6415,
+        0,
+        520
+      ],
+      "normalMm": [
+        -80,
+        80
+      ],
+      "role": "legacy-exterior-shell",
+      "cutIds": [
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-16gimxo01pkoh9:0-0-1000-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-1x82wxw0ypytd8:1000-0-1000-3500:glazing:vision-glass",
+        "facade-shell-cut:opening:front-passage-authored",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-165kohw18e7quz:2000-2100-1600-1400:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-02lzjm50gyaulx:3600-0-1466-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-0ppbk6z0uxc7mv:5066-0-1467-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-11wp3iw0g6p9lo:6533-0-1467-3500:glazing:vision-glass"
+      ]
+    },
+    {
+      "nodeIndex": 99,
+      "nodeName": "Wall_Front_Left_Cell_9",
+      "rectMm": [
+        5184,
+        6415,
+        2820,
+        3500
+      ],
+      "normalMm": [
+        -80,
+        80
+      ],
+      "role": "legacy-exterior-shell",
+      "cutIds": [
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-16gimxo01pkoh9:0-0-1000-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-1x82wxw0ypytd8:1000-0-1000-3500:glazing:vision-glass",
+        "facade-shell-cut:opening:front-passage-authored",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-165kohw18e7quz:2000-2100-1600-1400:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-02lzjm50gyaulx:3600-0-1466-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-0ppbk6z0uxc7mv:5066-0-1467-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-11wp3iw0g6p9lo:6533-0-1467-3500:glazing:vision-glass"
+      ]
+    },
+    {
+      "nodeIndex": 100,
+      "nodeName": "Wall_Front_Left_Cell_10",
+      "rectMm": [
+        6415,
+        6651,
+        0,
+        520
+      ],
+      "normalMm": [
+        -80,
+        80
+      ],
+      "role": "legacy-exterior-shell",
+      "cutIds": [
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-16gimxo01pkoh9:0-0-1000-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-1x82wxw0ypytd8:1000-0-1000-3500:glazing:vision-glass",
+        "facade-shell-cut:opening:front-passage-authored",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-165kohw18e7quz:2000-2100-1600-1400:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-02lzjm50gyaulx:3600-0-1466-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-0ppbk6z0uxc7mv:5066-0-1467-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-11wp3iw0g6p9lo:6533-0-1467-3500:glazing:vision-glass"
+      ]
+    },
+    {
+      "nodeIndex": 101,
+      "nodeName": "Wall_Front_Left_Cell_11",
+      "rectMm": [
+        6415,
+        6651,
+        520,
+        2820
+      ],
+      "normalMm": [
+        -80,
+        80
+      ],
+      "role": "legacy-exterior-shell",
+      "cutIds": [
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-16gimxo01pkoh9:0-0-1000-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-1x82wxw0ypytd8:1000-0-1000-3500:glazing:vision-glass",
+        "facade-shell-cut:opening:front-passage-authored",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-165kohw18e7quz:2000-2100-1600-1400:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-02lzjm50gyaulx:3600-0-1466-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-0ppbk6z0uxc7mv:5066-0-1467-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-11wp3iw0g6p9lo:6533-0-1467-3500:glazing:vision-glass"
+      ]
+    },
+    {
+      "nodeIndex": 102,
+      "nodeName": "Wall_Front_Left_Cell_12",
+      "rectMm": [
+        6415,
+        6651,
+        2820,
+        3500
+      ],
+      "normalMm": [
+        -80,
+        80
+      ],
+      "role": "legacy-exterior-shell",
+      "cutIds": [
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-16gimxo01pkoh9:0-0-1000-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-1x82wxw0ypytd8:1000-0-1000-3500:glazing:vision-glass",
+        "facade-shell-cut:opening:front-passage-authored",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-165kohw18e7quz:2000-2100-1600-1400:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-02lzjm50gyaulx:3600-0-1466-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-0ppbk6z0uxc7mv:5066-0-1467-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-11wp3iw0g6p9lo:6533-0-1467-3500:glazing:vision-glass"
+      ]
+    },
+    {
+      "nodeIndex": 103,
+      "nodeName": "Wall_Front_Left_Cell_13",
+      "rectMm": [
+        6651,
+        7882,
+        0,
+        520
+      ],
+      "normalMm": [
+        -80,
+        80
+      ],
+      "role": "legacy-exterior-shell",
+      "cutIds": [
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-16gimxo01pkoh9:0-0-1000-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-1x82wxw0ypytd8:1000-0-1000-3500:glazing:vision-glass",
+        "facade-shell-cut:opening:front-passage-authored",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-165kohw18e7quz:2000-2100-1600-1400:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-02lzjm50gyaulx:3600-0-1466-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-0ppbk6z0uxc7mv:5066-0-1467-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-11wp3iw0g6p9lo:6533-0-1467-3500:glazing:vision-glass"
+      ]
+    },
+    {
+      "nodeIndex": 104,
+      "nodeName": "Wall_Front_Left_Cell_14",
+      "rectMm": [
+        6651,
+        7882,
+        2820,
+        3500
+      ],
+      "normalMm": [
+        -80,
+        80
+      ],
+      "role": "legacy-exterior-shell",
+      "cutIds": [
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-16gimxo01pkoh9:0-0-1000-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-1x82wxw0ypytd8:1000-0-1000-3500:glazing:vision-glass",
+        "facade-shell-cut:opening:front-passage-authored",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-165kohw18e7quz:2000-2100-1600-1400:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-02lzjm50gyaulx:3600-0-1466-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-0ppbk6z0uxc7mv:5066-0-1467-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-11wp3iw0g6p9lo:6533-0-1467-3500:glazing:vision-glass"
+      ]
+    },
+    {
+      "nodeIndex": 105,
+      "nodeName": "Wall_Front_Left_Cell_15",
+      "rectMm": [
+        7882,
+        8000,
+        0,
+        520
+      ],
+      "normalMm": [
+        -80,
+        80
+      ],
+      "role": "legacy-exterior-shell",
+      "cutIds": [
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-16gimxo01pkoh9:0-0-1000-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-1x82wxw0ypytd8:1000-0-1000-3500:glazing:vision-glass",
+        "facade-shell-cut:opening:front-passage-authored",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-165kohw18e7quz:2000-2100-1600-1400:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-02lzjm50gyaulx:3600-0-1466-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-0ppbk6z0uxc7mv:5066-0-1467-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-11wp3iw0g6p9lo:6533-0-1467-3500:glazing:vision-glass"
+      ]
+    },
+    {
+      "nodeIndex": 106,
+      "nodeName": "Wall_Front_Left_Cell_16",
+      "rectMm": [
+        7882,
+        8000,
+        520,
+        2820
+      ],
+      "normalMm": [
+        -80,
+        80
+      ],
+      "role": "legacy-exterior-shell",
+      "cutIds": [
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-16gimxo01pkoh9:0-0-1000-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-1x82wxw0ypytd8:1000-0-1000-3500:glazing:vision-glass",
+        "facade-shell-cut:opening:front-passage-authored",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-165kohw18e7quz:2000-2100-1600-1400:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-02lzjm50gyaulx:3600-0-1466-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-0ppbk6z0uxc7mv:5066-0-1467-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-11wp3iw0g6p9lo:6533-0-1467-3500:glazing:vision-glass"
+      ]
+    },
+    {
+      "nodeIndex": 107,
+      "nodeName": "Wall_Front_Left_Cell_17",
+      "rectMm": [
+        7882,
+        8000,
+        2820,
+        3500
+      ],
+      "normalMm": [
+        -80,
+        80
+      ],
+      "role": "legacy-exterior-shell",
+      "cutIds": [
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-16gimxo01pkoh9:0-0-1000-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-1x82wxw0ypytd8:1000-0-1000-3500:glazing:vision-glass",
+        "facade-shell-cut:opening:front-passage-authored",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-165kohw18e7quz:2000-2100-1600-1400:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-02lzjm50gyaulx:3600-0-1466-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-0ppbk6z0uxc7mv:5066-0-1467-3500:glazing:vision-glass",
+        "facade-shell-cut:facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-11wp3iw0g6p9lo:6533-0-1467-3500:glazing:vision-glass"
+      ]
+    },
+    {
+      "nodeIndex": 153,
+      "nodeName": "Shell_Opening_lintel_front-passage-authored",
+      "rectMm": [
+        2000,
+        3600,
+        2100,
+        3500
+      ],
+      "normalMm": [
+        -80,
+        80
+      ],
+      "role": "legacy-opening-lintel",
+      "cutIds": [
+        "facade-shell-cut:opening:front-passage-authored"
+      ]
+    }
+  ],
+  "projectedOverlapMm2": 0,
+  "coverage": {
+    "leftJamb": {
+      "rangeMm": [
+        1800,
+        2000,
+        0,
+        2600
+      ],
+      "requiredAreaMm2": 520000,
+      "actualOldCoverageMm2": 272480,
+      "uncoveredAreaMm2": 247520,
+      "clipped": [
+        {
+          "nodeIndex": 84,
+          "nodeName": "Wall_Front_Right_Cell_8",
+          "rectMm": [
+            1800,
+            1919,
+            0,
+            520
+          ]
+        },
+        {
+          "nodeIndex": 86,
+          "nodeName": "Wall_Front_Right_Cell_10",
+          "rectMm": [
+            1919,
+            2000,
+            0,
+            520
+          ]
+        },
+        {
+          "nodeIndex": 87,
+          "nodeName": "Wall_Front_Right_Cell_11",
+          "rectMm": [
+            1919,
+            2000,
+            520,
+            2600
+          ]
+        }
+      ]
+    },
+    "rightJamb": {
+      "rangeMm": [
+        3600,
+        3800,
+        0,
+        2600
+      ],
+      "requiredAreaMm2": 520000,
+      "actualOldCoverageMm2": 347360,
+      "uncoveredAreaMm2": 172640,
+      "clipped": [
+        {
+          "nodeIndex": 90,
+          "nodeName": "Wall_Front_Left",
+          "rectMm": [
+            3600,
+            3717,
+            0,
+            520
+          ]
+        },
+        {
+          "nodeIndex": 91,
+          "nodeName": "Wall_Front_Left_Cell_1",
+          "rectMm": [
+            3600,
+            3717,
+            520,
+            2600
+          ]
+        },
+        {
+          "nodeIndex": 93,
+          "nodeName": "Wall_Front_Left_Cell_3",
+          "rectMm": [
+            3717,
+            3800,
+            0,
+            520
+          ]
+        }
+      ]
+    },
+    "lintel": {
+      "rangeMm": [
+        2000,
+        3600,
+        2100,
+        2600
+      ],
+      "requiredAreaMm2": 800000,
+      "actualOldCoverageMm2": 800000,
+      "uncoveredAreaMm2": 0,
+      "clipped": [
+        {
+          "nodeIndex": 153,
+          "nodeName": "Shell_Opening_lintel_front-passage-authored",
+          "rectMm": [
+            2000,
+            3600,
+            2100,
+            2600
+          ]
+        }
+      ]
+    },
+    "negative": {
+      "rangeMm": [
+        2000,
+        3600,
+        0,
+        2100
+      ],
+      "requiredAreaMm2": 3360000,
+      "actualOldCoverageMm2": 0,
+      "uncoveredAreaMm2": 3360000,
+      "clipped": []
+    },
+    "upper": {
+      "rangeMm": [
+        1800,
+        3800,
+        2600,
+        3500
+      ],
+      "requiredAreaMm2": 1800000,
+      "actualOldCoverageMm2": 1755560,
+      "uncoveredAreaMm2": 44440,
+      "clipped": [
+        {
+          "nodeIndex": 85,
+          "nodeName": "Wall_Front_Right_Cell_9",
+          "rectMm": [
+            1800,
+            1919,
+            2820,
+            3500
+          ]
+        },
+        {
+          "nodeIndex": 87,
+          "nodeName": "Wall_Front_Right_Cell_11",
+          "rectMm": [
+            1919,
+            2000,
+            2600,
+            2820
+          ]
+        },
+        {
+          "nodeIndex": 88,
+          "nodeName": "Wall_Front_Right_Cell_12",
+          "rectMm": [
+            1919,
+            2000,
+            2820,
+            3500
+          ]
+        },
+        {
+          "nodeIndex": 91,
+          "nodeName": "Wall_Front_Left_Cell_1",
+          "rectMm": [
+            3600,
+            3717,
+            2600,
+            2820
+          ]
+        },
+        {
+          "nodeIndex": 92,
+          "nodeName": "Wall_Front_Left_Cell_2",
+          "rectMm": [
+            3600,
+            3717,
+            2820,
+            3500
+          ]
+        },
+        {
+          "nodeIndex": 94,
+          "nodeName": "Wall_Front_Left_Cell_4",
+          "rectMm": [
+            3717,
+            3800,
+            2820,
+            3500
+          ]
+        },
+        {
+          "nodeIndex": 153,
+          "nodeName": "Shell_Opening_lintel_front-passage-authored",
+          "rectMm": [
+            2000,
+            3600,
+            2600,
+            3500
+          ]
+        }
+      ]
+    }
+  },
+  "facadeAabbPotentialIntersections": {
+    "120": {
+      "count": 0,
+      "kindCounts": {},
+      "rows": []
+    },
+    "300": {
+      "count": 38,
+      "kindCounts": {
+        "canopy-soffit": 3,
+        "canopy-top": 3,
+        "drip": 3,
+        "flashing": 3,
+        "frame-jamb": 4,
+        "frame-sill": 3,
+        "glazing": 3,
+        "opaque-panel": 4,
+        "plinth": 2,
+        "reveal": 7,
+        "spandrel": 3
+      },
+      "rows": [
+        {
+          "nodeIndex": 161,
+          "nodeName": "Facade_Assembly_canopy-soffit_facade-element_facade-elevation-07yyt4y0bghlt1_awning_facade-awning-1c6luhe1f7ojbn_150-7850_canopy-soffit_soffit",
+          "facadeElementId": "facade-element:facade-elevation-07yyt4y0bghlt1:awning:facade-awning-1c6luhe1f7ojbn:150-7850:canopy-soffit:soffit",
+          "kind": "canopy-soffit",
+          "role": "soffit",
+          "sourceCell": "leftJamb",
+          "bboxMm": [
+            150,
+            7850,
+            2405,
+            2450,
+            80,
+            980
+          ],
+          "positiveOverlapMm": [
+            200,
+            45,
+            70
+          ]
+        },
+        {
+          "nodeIndex": 161,
+          "nodeName": "Facade_Assembly_canopy-soffit_facade-element_facade-elevation-07yyt4y0bghlt1_awning_facade-awning-1c6luhe1f7ojbn_150-7850_canopy-soffit_soffit",
+          "facadeElementId": "facade-element:facade-elevation-07yyt4y0bghlt1:awning:facade-awning-1c6luhe1f7ojbn:150-7850:canopy-soffit:soffit",
+          "kind": "canopy-soffit",
+          "role": "soffit",
+          "sourceCell": "rightJamb",
+          "bboxMm": [
+            150,
+            7850,
+            2405,
+            2450,
+            80,
+            980
+          ],
+          "positiveOverlapMm": [
+            200,
+            45,
+            70
+          ]
+        },
+        {
+          "nodeIndex": 161,
+          "nodeName": "Facade_Assembly_canopy-soffit_facade-element_facade-elevation-07yyt4y0bghlt1_awning_facade-awning-1c6luhe1f7ojbn_150-7850_canopy-soffit_soffit",
+          "facadeElementId": "facade-element:facade-elevation-07yyt4y0bghlt1:awning:facade-awning-1c6luhe1f7ojbn:150-7850:canopy-soffit:soffit",
+          "kind": "canopy-soffit",
+          "role": "soffit",
+          "sourceCell": "lintel",
+          "bboxMm": [
+            150,
+            7850,
+            2405,
+            2450,
+            80,
+            980
+          ],
+          "positiveOverlapMm": [
+            1600,
+            45,
+            70
+          ]
+        },
+        {
+          "nodeIndex": 164,
+          "nodeName": "Facade_Assembly_canopy-top_facade-element_facade-elevation-07yyt4y0bghlt1_awning_facade-awning-1c6luhe1f7ojbn_150-7850_canopy-top_sloped-top",
+          "facadeElementId": "facade-element:facade-elevation-07yyt4y0bghlt1:awning:facade-awning-1c6luhe1f7ojbn:150-7850:canopy-top:sloped-top",
+          "kind": "canopy-top",
+          "role": "sloped-top",
+          "sourceCell": "leftJamb",
+          "bboxMm": [
+            150,
+            7850,
+            2391.516,
+            2463.484,
+            79.528,
+            980.472
+          ],
+          "positiveOverlapMm": [
+            200,
+            71.968,
+            70.472
+          ]
+        },
+        {
+          "nodeIndex": 164,
+          "nodeName": "Facade_Assembly_canopy-top_facade-element_facade-elevation-07yyt4y0bghlt1_awning_facade-awning-1c6luhe1f7ojbn_150-7850_canopy-top_sloped-top",
+          "facadeElementId": "facade-element:facade-elevation-07yyt4y0bghlt1:awning:facade-awning-1c6luhe1f7ojbn:150-7850:canopy-top:sloped-top",
+          "kind": "canopy-top",
+          "role": "sloped-top",
+          "sourceCell": "rightJamb",
+          "bboxMm": [
+            150,
+            7850,
+            2391.516,
+            2463.484,
+            79.528,
+            980.472
+          ],
+          "positiveOverlapMm": [
+            200,
+            71.968,
+            70.472
+          ]
+        },
+        {
+          "nodeIndex": 164,
+          "nodeName": "Facade_Assembly_canopy-top_facade-element_facade-elevation-07yyt4y0bghlt1_awning_facade-awning-1c6luhe1f7ojbn_150-7850_canopy-top_sloped-top",
+          "facadeElementId": "facade-element:facade-elevation-07yyt4y0bghlt1:awning:facade-awning-1c6luhe1f7ojbn:150-7850:canopy-top:sloped-top",
+          "kind": "canopy-top",
+          "role": "sloped-top",
+          "sourceCell": "lintel",
+          "bboxMm": [
+            150,
+            7850,
+            2391.516,
+            2463.484,
+            79.528,
+            980.472
+          ],
+          "positiveOverlapMm": [
+            1600,
+            71.968,
+            70.472
+          ]
+        },
+        {
+          "nodeIndex": 166,
+          "nodeName": "Facade_Assembly_drip_facade-element_facade-elevation-07yyt4y0bghlt1_facade-cell_facade-elevation-07yyt4y0bghlt1_facade-bay-02lzjm50gyaulx_3600-0-1466-3500_drip_sill-drip",
+          "facadeElementId": "facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-02lzjm50gyaulx:3600-0-1466-3500:drip:sill-drip",
+          "kind": "drip",
+          "role": "sill-drip",
+          "sourceCell": "rightJamb",
+          "bboxMm": [
+            3672,
+            4993,
+            500,
+            520,
+            135,
+            285
+          ],
+          "positiveOverlapMm": [
+            128,
+            20,
+            15
+          ]
+        },
+        {
+          "nodeIndex": 167,
+          "nodeName": "Facade_Assembly_flashing_facade-element_facade-elevation-07yyt4y0bghlt1_facade-cell_facade-elevation-07yyt4y0bghlt1_facade-bay-02lzjm50gyaulx_3600-0-1466-3500_flashing_sill-flashing",
+          "facadeElementId": "facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-02lzjm50gyaulx:3600-0-1466-3500:flashing:sill-flashing",
+          "kind": "flashing",
+          "role": "sill-flashing",
+          "sourceCell": "rightJamb",
+          "bboxMm": [
+            3682,
+            4983,
+            485,
+            520,
+            125,
+            265
+          ],
+          "positiveOverlapMm": [
+            118,
+            35,
+            25
+          ]
+        },
+        {
+          "nodeIndex": 169,
+          "nodeName": "Facade_Assembly_frame-jamb_facade-element_facade-elevation-07yyt4y0bghlt1_facade-cell_facade-elevation-07yyt4y0bghlt1_facade-bay-02lzjm50gyaulx_3600-0-1466-3500_frame-jamb_left-jamb",
+          "facadeElementId": "facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-02lzjm50gyaulx:3600-0-1466-3500:frame-jamb:left-jamb",
+          "kind": "frame-jamb",
+          "role": "left-jamb",
+          "sourceCell": "rightJamb",
+          "bboxMm": [
+            3662,
+            3717,
+            520,
+            2820,
+            106,
+            226
+          ],
+          "positiveOverlapMm": [
+            55,
+            2080,
+            44
+          ]
+        },
+        {
+          "nodeIndex": 171,
+          "nodeName": "Facade_Assembly_frame-sill_facade-element_facade-elevation-07yyt4y0bghlt1_facade-cell_facade-elevation-07yyt4y0bghlt1_facade-bay-02lzjm50gyaulx_3600-0-1466-3500_frame-sill_sill-frame",
+          "facadeElementId": "facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-02lzjm50gyaulx:3600-0-1466-3500:frame-sill:sill-frame",
+          "kind": "frame-sill",
+          "role": "sill-frame",
+          "sourceCell": "rightJamb",
+          "bboxMm": [
+            3662,
+            5003,
+            465,
+            520,
+            106,
+            226
+          ],
+          "positiveOverlapMm": [
+            138,
+            55,
+            44
+          ]
+        },
+        {
+          "nodeIndex": 176,
+          "nodeName": "Facade_Assembly_glazing_facade-element_facade-elevation-07yyt4y0bghlt1_facade-cell_facade-elevation-07yyt4y0bghlt1_facade-bay-02lzjm50gyaulx_3600-0-1466-3500_glazing_vision-glass",
+          "facadeElementId": "facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-02lzjm50gyaulx:3600-0-1466-3500:glazing:vision-glass",
+          "kind": "glazing",
+          "role": "vision-glass",
+          "sourceCell": "rightJamb",
+          "bboxMm": [
+            3717,
+            4948,
+            520,
+            2820,
+            112,
+            136
+          ],
+          "positiveOverlapMm": [
+            83,
+            2080,
+            24
+          ]
+        },
+        {
+          "nodeIndex": 177,
+          "nodeName": "Facade_Assembly_opaque-panel_facade-element_facade-elevation-07yyt4y0bghlt1_facade-cell_facade-elevation-07yyt4y0bghlt1_facade-bay-02lzjm50gyaulx_3600-0-1466-3500_opaque-panel_left-panel",
+          "facadeElementId": "facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-02lzjm50gyaulx:3600-0-1466-3500:opaque-panel:left-panel",
+          "kind": "opaque-panel",
+          "role": "left-panel",
+          "sourceCell": "rightJamb",
+          "bboxMm": [
+            3600,
+            3717,
+            320,
+            3500,
+            86,
+            176
+          ],
+          "positiveOverlapMm": [
+            117,
+            2280,
+            64
+          ]
+        },
+        {
+          "nodeIndex": 179,
+          "nodeName": "Facade_Assembly_plinth_facade-element_facade-elevation-07yyt4y0bghlt1_facade-cell_facade-elevation-07yyt4y0bghlt1_facade-bay-02lzjm50gyaulx_3600-0-1466-3500_plinth_authored-plinth",
+          "facadeElementId": "facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-02lzjm50gyaulx:3600-0-1466-3500:plinth:authored-plinth",
+          "kind": "plinth",
+          "role": "authored-plinth",
+          "sourceCell": "rightJamb",
+          "bboxMm": [
+            3600,
+            5066,
+            0,
+            320,
+            86,
+            196
+          ],
+          "positiveOverlapMm": [
+            200,
+            320,
+            64
+          ]
+        },
+        {
+          "nodeIndex": 181,
+          "nodeName": "Facade_Assembly_reveal_facade-element_facade-elevation-07yyt4y0bghlt1_facade-cell_facade-elevation-07yyt4y0bghlt1_facade-bay-02lzjm50gyaulx_3600-0-1466-3500_reveal_left-reveal",
+          "facadeElementId": "facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-02lzjm50gyaulx:3600-0-1466-3500:reveal:left-reveal",
+          "kind": "reveal",
+          "role": "left-reveal",
+          "sourceCell": "rightJamb",
+          "bboxMm": [
+            3717,
+            3735,
+            520,
+            2820,
+            106,
+            226
+          ],
+          "positiveOverlapMm": [
+            18,
+            2080,
+            44
+          ]
+        },
+        {
+          "nodeIndex": 183,
+          "nodeName": "Facade_Assembly_reveal_facade-element_facade-elevation-07yyt4y0bghlt1_facade-cell_facade-elevation-07yyt4y0bghlt1_facade-bay-02lzjm50gyaulx_3600-0-1466-3500_reveal_sill-reveal",
+          "facadeElementId": "facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-02lzjm50gyaulx:3600-0-1466-3500:reveal:sill-reveal",
+          "kind": "reveal",
+          "role": "sill-reveal",
+          "sourceCell": "rightJamb",
+          "bboxMm": [
+            3717,
+            4948,
+            520,
+            538,
+            106,
+            226
+          ],
+          "positiveOverlapMm": [
+            83,
+            18,
+            44
+          ]
+        },
+        {
+          "nodeIndex": 184,
+          "nodeName": "Facade_Assembly_spandrel_facade-element_facade-elevation-07yyt4y0bghlt1_facade-cell_facade-elevation-07yyt4y0bghlt1_facade-bay-02lzjm50gyaulx_3600-0-1466-3500_spandrel_bottom-spandrel",
+          "facadeElementId": "facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-02lzjm50gyaulx:3600-0-1466-3500:spandrel:bottom-spandrel",
+          "kind": "spandrel",
+          "role": "bottom-spandrel",
+          "sourceCell": "rightJamb",
+          "bboxMm": [
+            3717,
+            4948,
+            320,
+            520,
+            86,
+            196
+          ],
+          "positiveOverlapMm": [
+            83,
+            200,
+            64
+          ]
+        },
+        {
+          "nodeIndex": 226,
+          "nodeName": "Facade_Assembly_drip_facade-element_facade-elevation-07yyt4y0bghlt1_facade-cell_facade-elevation-07yyt4y0bghlt1_facade-bay-165kohw18e7quz_2000-2100-1600-1400_drip_sill-drip",
+          "facadeElementId": "facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-165kohw18e7quz:2000-2100-1600-1400:drip:sill-drip",
+          "kind": "drip",
+          "role": "sill-drip",
+          "sourceCell": "lintel",
+          "bboxMm": [
+            2083,
+            3516,
+            2135,
+            2155,
+            135,
+            285
+          ],
+          "positiveOverlapMm": [
+            1433,
+            20,
+            15
+          ]
+        },
+        {
+          "nodeIndex": 227,
+          "nodeName": "Facade_Assembly_flashing_facade-element_facade-elevation-07yyt4y0bghlt1_facade-cell_facade-elevation-07yyt4y0bghlt1_facade-bay-165kohw18e7quz_2000-2100-1600-1400_flashing_sill-flashing",
+          "facadeElementId": "facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-165kohw18e7quz:2000-2100-1600-1400:flashing:sill-flashing",
+          "kind": "flashing",
+          "role": "sill-flashing",
+          "sourceCell": "lintel",
+          "bboxMm": [
+            2093,
+            3506,
+            2120,
+            2155,
+            125,
+            265
+          ],
+          "positiveOverlapMm": [
+            1413,
+            35,
+            25
+          ]
+        },
+        {
+          "nodeIndex": 229,
+          "nodeName": "Facade_Assembly_frame-jamb_facade-element_facade-elevation-07yyt4y0bghlt1_facade-cell_facade-elevation-07yyt4y0bghlt1_facade-bay-165kohw18e7quz_2000-2100-1600-1400_frame-jamb_left-jamb",
+          "facadeElementId": "facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-165kohw18e7quz:2000-2100-1600-1400:frame-jamb:left-jamb",
+          "kind": "frame-jamb",
+          "role": "left-jamb",
+          "sourceCell": "lintel",
+          "bboxMm": [
+            2073,
+            2128,
+            2155,
+            2820,
+            106,
+            226
+          ],
+          "positiveOverlapMm": [
+            55,
+            445,
+            44
+          ]
+        },
+        {
+          "nodeIndex": 230,
+          "nodeName": "Facade_Assembly_frame-jamb_facade-element_facade-elevation-07yyt4y0bghlt1_facade-cell_facade-elevation-07yyt4y0bghlt1_facade-bay-165kohw18e7quz_2000-2100-1600-1400_frame-jamb_right-jamb",
+          "facadeElementId": "facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-165kohw18e7quz:2000-2100-1600-1400:frame-jamb:right-jamb",
+          "kind": "frame-jamb",
+          "role": "right-jamb",
+          "sourceCell": "lintel",
+          "bboxMm": [
+            3471,
+            3526,
+            2155,
+            2820,
+            106,
+            226
+          ],
+          "positiveOverlapMm": [
+            55,
+            445,
+            44
+          ]
+        },
+        {
+          "nodeIndex": 231,
+          "nodeName": "Facade_Assembly_frame-sill_facade-element_facade-elevation-07yyt4y0bghlt1_facade-cell_facade-elevation-07yyt4y0bghlt1_facade-bay-165kohw18e7quz_2000-2100-1600-1400_frame-sill_sill-frame",
+          "facadeElementId": "facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-165kohw18e7quz:2000-2100-1600-1400:frame-sill:sill-frame",
+          "kind": "frame-sill",
+          "role": "sill-frame",
+          "sourceCell": "lintel",
+          "bboxMm": [
+            2073,
+            3526,
+            2100,
+            2155,
+            106,
+            226
+          ],
+          "positiveOverlapMm": [
+            1453,
+            55,
+            44
+          ]
+        },
+        {
+          "nodeIndex": 236,
+          "nodeName": "Facade_Assembly_glazing_facade-element_facade-elevation-07yyt4y0bghlt1_facade-cell_facade-elevation-07yyt4y0bghlt1_facade-bay-165kohw18e7quz_2000-2100-1600-1400_glazing_vision-glass",
+          "facadeElementId": "facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-165kohw18e7quz:2000-2100-1600-1400:glazing:vision-glass",
+          "kind": "glazing",
+          "role": "vision-glass",
+          "sourceCell": "lintel",
+          "bboxMm": [
+            2128,
+            3471,
+            2155,
+            2820,
+            112,
+            136
+          ],
+          "positiveOverlapMm": [
+            1343,
+            445,
+            24
+          ]
+        },
+        {
+          "nodeIndex": 237,
+          "nodeName": "Facade_Assembly_opaque-panel_facade-element_facade-elevation-07yyt4y0bghlt1_facade-cell_facade-elevation-07yyt4y0bghlt1_facade-bay-165kohw18e7quz_2000-2100-1600-1400_opaque-panel_left-panel",
+          "facadeElementId": "facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-165kohw18e7quz:2000-2100-1600-1400:opaque-panel:left-panel",
+          "kind": "opaque-panel",
+          "role": "left-panel",
+          "sourceCell": "lintel",
+          "bboxMm": [
+            2000,
+            2128,
+            2100,
+            3500,
+            86,
+            176
+          ],
+          "positiveOverlapMm": [
+            128,
+            500,
+            64
+          ]
+        },
+        {
+          "nodeIndex": 238,
+          "nodeName": "Facade_Assembly_opaque-panel_facade-element_facade-elevation-07yyt4y0bghlt1_facade-cell_facade-elevation-07yyt4y0bghlt1_facade-bay-165kohw18e7quz_2000-2100-1600-1400_opaque-panel_right-panel",
+          "facadeElementId": "facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-165kohw18e7quz:2000-2100-1600-1400:opaque-panel:right-panel",
+          "kind": "opaque-panel",
+          "role": "right-panel",
+          "sourceCell": "lintel",
+          "bboxMm": [
+            3471,
+            3600,
+            2100,
+            3500,
+            86,
+            176
+          ],
+          "positiveOverlapMm": [
+            129,
+            500,
+            64
+          ]
+        },
+        {
+          "nodeIndex": 240,
+          "nodeName": "Facade_Assembly_reveal_facade-element_facade-elevation-07yyt4y0bghlt1_facade-cell_facade-elevation-07yyt4y0bghlt1_facade-bay-165kohw18e7quz_2000-2100-1600-1400_reveal_left-reveal",
+          "facadeElementId": "facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-165kohw18e7quz:2000-2100-1600-1400:reveal:left-reveal",
+          "kind": "reveal",
+          "role": "left-reveal",
+          "sourceCell": "lintel",
+          "bboxMm": [
+            2128,
+            2146,
+            2155,
+            2820,
+            106,
+            226
+          ],
+          "positiveOverlapMm": [
+            18,
+            445,
+            44
+          ]
+        },
+        {
+          "nodeIndex": 241,
+          "nodeName": "Facade_Assembly_reveal_facade-element_facade-elevation-07yyt4y0bghlt1_facade-cell_facade-elevation-07yyt4y0bghlt1_facade-bay-165kohw18e7quz_2000-2100-1600-1400_reveal_right-reveal",
+          "facadeElementId": "facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-165kohw18e7quz:2000-2100-1600-1400:reveal:right-reveal",
+          "kind": "reveal",
+          "role": "right-reveal",
+          "sourceCell": "lintel",
+          "bboxMm": [
+            3453,
+            3471,
+            2155,
+            2820,
+            106,
+            226
+          ],
+          "positiveOverlapMm": [
+            18,
+            445,
+            44
+          ]
+        },
+        {
+          "nodeIndex": 242,
+          "nodeName": "Facade_Assembly_reveal_facade-element_facade-elevation-07yyt4y0bghlt1_facade-cell_facade-elevation-07yyt4y0bghlt1_facade-bay-165kohw18e7quz_2000-2100-1600-1400_reveal_sill-reveal",
+          "facadeElementId": "facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-165kohw18e7quz:2000-2100-1600-1400:reveal:sill-reveal",
+          "kind": "reveal",
+          "role": "sill-reveal",
+          "sourceCell": "lintel",
+          "bboxMm": [
+            2128,
+            3471,
+            2155,
+            2173,
+            106,
+            226
+          ],
+          "positiveOverlapMm": [
+            1343,
+            18,
+            44
+          ]
+        },
+        {
+          "nodeIndex": 243,
+          "nodeName": "Facade_Assembly_spandrel_facade-element_facade-elevation-07yyt4y0bghlt1_facade-cell_facade-elevation-07yyt4y0bghlt1_facade-bay-165kohw18e7quz_2000-2100-1600-1400_spandrel_bottom-spandrel",
+          "facadeElementId": "facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-165kohw18e7quz:2000-2100-1600-1400:spandrel:bottom-spandrel",
+          "kind": "spandrel",
+          "role": "bottom-spandrel",
+          "sourceCell": "lintel",
+          "bboxMm": [
+            2128,
+            3471,
+            2100,
+            2155,
+            86,
+            196
+          ],
+          "positiveOverlapMm": [
+            1343,
+            55,
+            64
+          ]
+        },
+        {
+          "nodeIndex": 265,
+          "nodeName": "Facade_Assembly_drip_facade-element_facade-elevation-07yyt4y0bghlt1_facade-cell_facade-elevation-07yyt4y0bghlt1_facade-bay-1x82wxw0ypytd8_1000-0-1000-3500_drip_sill-drip",
+          "facadeElementId": "facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-1x82wxw0ypytd8:1000-0-1000-3500:drip:sill-drip",
+          "kind": "drip",
+          "role": "sill-drip",
+          "sourceCell": "leftJamb",
+          "bboxMm": [
+            1035,
+            1964,
+            500,
+            520,
+            135,
+            285
+          ],
+          "positiveOverlapMm": [
+            164,
+            20,
+            15
+          ]
+        },
+        {
+          "nodeIndex": 266,
+          "nodeName": "Facade_Assembly_flashing_facade-element_facade-elevation-07yyt4y0bghlt1_facade-cell_facade-elevation-07yyt4y0bghlt1_facade-bay-1x82wxw0ypytd8_1000-0-1000-3500_flashing_sill-flashing",
+          "facadeElementId": "facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-1x82wxw0ypytd8:1000-0-1000-3500:flashing:sill-flashing",
+          "kind": "flashing",
+          "role": "sill-flashing",
+          "sourceCell": "leftJamb",
+          "bboxMm": [
+            1045,
+            1954,
+            485,
+            520,
+            125,
+            265
+          ],
+          "positiveOverlapMm": [
+            154,
+            35,
+            25
+          ]
+        },
+        {
+          "nodeIndex": 269,
+          "nodeName": "Facade_Assembly_frame-jamb_facade-element_facade-elevation-07yyt4y0bghlt1_facade-cell_facade-elevation-07yyt4y0bghlt1_facade-bay-1x82wxw0ypytd8_1000-0-1000-3500_frame-jamb_right-jamb",
+          "facadeElementId": "facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-1x82wxw0ypytd8:1000-0-1000-3500:frame-jamb:right-jamb",
+          "kind": "frame-jamb",
+          "role": "right-jamb",
+          "sourceCell": "leftJamb",
+          "bboxMm": [
+            1919,
+            1974,
+            520,
+            2820,
+            106,
+            226
+          ],
+          "positiveOverlapMm": [
+            55,
+            2080,
+            44
+          ]
+        },
+        {
+          "nodeIndex": 270,
+          "nodeName": "Facade_Assembly_frame-sill_facade-element_facade-elevation-07yyt4y0bghlt1_facade-cell_facade-elevation-07yyt4y0bghlt1_facade-bay-1x82wxw0ypytd8_1000-0-1000-3500_frame-sill_sill-frame",
+          "facadeElementId": "facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-1x82wxw0ypytd8:1000-0-1000-3500:frame-sill:sill-frame",
+          "kind": "frame-sill",
+          "role": "sill-frame",
+          "sourceCell": "leftJamb",
+          "bboxMm": [
+            1025,
+            1974,
+            465,
+            520,
+            106,
+            226
+          ],
+          "positiveOverlapMm": [
+            174,
+            55,
+            44
+          ]
+        },
+        {
+          "nodeIndex": 275,
+          "nodeName": "Facade_Assembly_glazing_facade-element_facade-elevation-07yyt4y0bghlt1_facade-cell_facade-elevation-07yyt4y0bghlt1_facade-bay-1x82wxw0ypytd8_1000-0-1000-3500_glazing_vision-glass",
+          "facadeElementId": "facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-1x82wxw0ypytd8:1000-0-1000-3500:glazing:vision-glass",
+          "kind": "glazing",
+          "role": "vision-glass",
+          "sourceCell": "leftJamb",
+          "bboxMm": [
+            1080,
+            1919,
+            520,
+            2820,
+            112,
+            136
+          ],
+          "positiveOverlapMm": [
+            119,
+            2080,
+            24
+          ]
+        },
+        {
+          "nodeIndex": 277,
+          "nodeName": "Facade_Assembly_opaque-panel_facade-element_facade-elevation-07yyt4y0bghlt1_facade-cell_facade-elevation-07yyt4y0bghlt1_facade-bay-1x82wxw0ypytd8_1000-0-1000-3500_opaque-panel_right-panel",
+          "facadeElementId": "facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-1x82wxw0ypytd8:1000-0-1000-3500:opaque-panel:right-panel",
+          "kind": "opaque-panel",
+          "role": "right-panel",
+          "sourceCell": "leftJamb",
+          "bboxMm": [
+            1919,
+            2000,
+            320,
+            3500,
+            86,
+            176
+          ],
+          "positiveOverlapMm": [
+            81,
+            2280,
+            64
+          ]
+        },
+        {
+          "nodeIndex": 278,
+          "nodeName": "Facade_Assembly_plinth_facade-element_facade-elevation-07yyt4y0bghlt1_facade-cell_facade-elevation-07yyt4y0bghlt1_facade-bay-1x82wxw0ypytd8_1000-0-1000-3500_plinth_authored-plinth",
+          "facadeElementId": "facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-1x82wxw0ypytd8:1000-0-1000-3500:plinth:authored-plinth",
+          "kind": "plinth",
+          "role": "authored-plinth",
+          "sourceCell": "leftJamb",
+          "bboxMm": [
+            1000,
+            2000,
+            0,
+            320,
+            86,
+            196
+          ],
+          "positiveOverlapMm": [
+            200,
+            320,
+            64
+          ]
+        },
+        {
+          "nodeIndex": 281,
+          "nodeName": "Facade_Assembly_reveal_facade-element_facade-elevation-07yyt4y0bghlt1_facade-cell_facade-elevation-07yyt4y0bghlt1_facade-bay-1x82wxw0ypytd8_1000-0-1000-3500_reveal_right-reveal",
+          "facadeElementId": "facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-1x82wxw0ypytd8:1000-0-1000-3500:reveal:right-reveal",
+          "kind": "reveal",
+          "role": "right-reveal",
+          "sourceCell": "leftJamb",
+          "bboxMm": [
+            1901,
+            1919,
+            520,
+            2820,
+            106,
+            226
+          ],
+          "positiveOverlapMm": [
+            18,
+            2080,
+            44
+          ]
+        },
+        {
+          "nodeIndex": 282,
+          "nodeName": "Facade_Assembly_reveal_facade-element_facade-elevation-07yyt4y0bghlt1_facade-cell_facade-elevation-07yyt4y0bghlt1_facade-bay-1x82wxw0ypytd8_1000-0-1000-3500_reveal_sill-reveal",
+          "facadeElementId": "facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-1x82wxw0ypytd8:1000-0-1000-3500:reveal:sill-reveal",
+          "kind": "reveal",
+          "role": "sill-reveal",
+          "sourceCell": "leftJamb",
+          "bboxMm": [
+            1080,
+            1919,
+            520,
+            538,
+            106,
+            226
+          ],
+          "positiveOverlapMm": [
+            119,
+            18,
+            44
+          ]
+        },
+        {
+          "nodeIndex": 283,
+          "nodeName": "Facade_Assembly_spandrel_facade-element_facade-elevation-07yyt4y0bghlt1_facade-cell_facade-elevation-07yyt4y0bghlt1_facade-bay-1x82wxw0ypytd8_1000-0-1000-3500_spandrel_bottom-spandrel",
+          "facadeElementId": "facade-element:facade-elevation-07yyt4y0bghlt1:facade-cell:facade-elevation-07yyt4y0bghlt1:facade-bay-1x82wxw0ypytd8:1000-0-1000-3500:spandrel:bottom-spandrel",
+          "kind": "spandrel",
+          "role": "bottom-spandrel",
+          "sourceCell": "leftJamb",
+          "bboxMm": [
+            1080,
+            1919,
+            320,
+            520,
+            86,
+            196
+          ],
+          "positiveOverlapMm": [
+            119,
+            200,
+            64
+          ]
+        }
+      ]
+    }
+  },
+  "ownerPlan": "old-shell-conflict HOLD, full synthetic witness not applicable",
+  "newScope": "isolated authored positive body plus actual clipped upper reference; omit generated facade/corners/context intentionally in separate artifact, do not alter normal GLB"
+}
