@@ -1,0 +1,52 @@
+import {describe,it,expect} from 'vitest';
+import {createElement} from 'react';
+import {renderToStaticMarkup} from 'react-dom/server';
+import type {TenantDepthAuthoredCeilingSource} from '../lib/tenantDepthAuthoredCeilingAdmission';
+import {deriveTenantFrontageGeometry} from '../lib/tenantFrontageGeometry';
+import {buildTenantEntranceRevealDetailSvg} from '../lib/tenantEntranceRevealDetailSvg';
+import {prepareTenantEntranceDetail,TenantEntranceRevealDetailDownload,TENANT_ENTRANCE_DETAIL_SOURCE_PROBE,retainEntranceDetailScope} from './TenantEntranceRevealDetailDownload';
+const sourceA={"project":{"aisleWidth":1.2,"budgetYen":15000000,"ceilingHeight":3.5,"depth":12,"expectedCustomers":200,"facade":{"accentColor":"#b9874e","awningProjection":0.9,"frameColor":"#24322f","glassTint":"#9fc8c8","glassType":"clear-low-e","materialPreset":"warm-stone","maximumBayWidth":1.8,"panelColor":"#ddd8cc","plinthHeight":0.32,"preferredBayWidth":1.5,"signBandHeight":0.62,"signIllumination":"halo","signLetterHeight":0.42,"signText":"STORE","style":"contemporary","targetGlazingRatio":0.62},"floorElevation":1.2345,"floorFinish":"concrete","footprint":{"base":{"id":"fps_sdhmp21mhasnj","regions":[{"holes":[],"id":"fpr_towvru2vossu","outer":{"id":"fpring_outer_1s6cx901na066j","points":[{"x":0,"y":0},{"x":8,"y":0},{"x":8,"y":12},{"x":0,"y":12}]}}]},"coordinateUnit":"m","levelOverrides":[],"schemaVersion":4},"frontage":8,"id":"m11-authored-entrance-reveal-trial","name":"M11 登録正面壁・原寸入口奥行き合成設計","notes":"明示合成QA参考案。実測、物理視認、施工、貸主承認なし。既存サンプル/実プロジェクトは変更しない。","staffCount":4,"storeType":"apparel","tenantContext":{"schemaVersion":1,"coordinateUnit":"m","mode":"commercial-tenant","id":"demo-tenant","levelId":"l2","facilityName":"合成施設","unitName":"別設計・開口あり","evidence":{"state":"reference","label":"明示合成設計・実施工承認なし"},"vertices":[{"x":0,"y":0,"id":"v0"},{"x":8,"y":0,"id":"v1"},{"x":8,"y":12,"id":"v2"},{"x":0,"y":12,"id":"v3"}],"edges":[{"id":"e0","startVertexId":"v0","endVertexId":"v1","role":"unknown","owner":"tenant","evidence":{"state":"reference","label":"明示合成設計・実施工承認なし"}},{"id":"e1","startVertexId":"v1","endVertexId":"v2","role":"unknown","owner":"tenant","evidence":{"state":"reference","label":"明示合成設計・実施工承認なし"}},{"id":"e2","startVertexId":"v2","endVertexId":"v3","role":"mall-front","owner":"tenant","evidence":{"state":"reference","label":"明示合成設計・実施工承認なし"}},{"id":"e3","startVertexId":"v3","endVertexId":"v0","role":"unknown","owner":"tenant","evidence":{"state":"reference","label":"明示合成設計・実施工承認なし"}}],"primaryFrontEdgeId":"e2","commonAreas":[{"id":"common","name":"4m共用参考","polygon":[{"x":0,"y":12},{"x":8,"y":12},{"x":8,"y":16},{"x":0,"y":16}],"evidence":{"state":"reference","label":"明示合成設計・実施工承認なし"}}],"fixedReferences":[{"id":"unknown-column","name":"未確認柱","kind":"column","owner":"landlord","polygon":[{"x":0.2,"y":10},{"x":0.5,"y":10},{"x":0.5,"y":10.3},{"x":0.2,"y":10.3}],"bottomFlM":null,"topFlM":null,"evidence":{"state":"unknown"}}],"heightLimits":[],"utilityHandoffs":[]},"tenantFrontageLayouts":[{"schemaVersion":1,"coordinateUnit":"mm","id":"m11-front-reveal-compatible","tenantId":"demo-tenant","levelId":"l2","edgeId":"e2","heightMm":2600,"evidence":{"state":"reference","label":"明示合成設計・実施工承認なし"},"elements":[{"id":"glass","kind":"panel","panelKind":"glass","rect":{"startStationMm":0,"endStationMm":1800,"bottomFlMm":0,"topFlMm":2600},"evidence":{"state":"reference","label":"明示合成設計・実施工承認なし"}},{"id":"opaque-pier","kind":"panel","panelKind":"opaque","rect":{"startStationMm":1800,"endStationMm":2000,"bottomFlMm":0,"topFlMm":2600},"evidence":{"state":"reference","label":"M11 合成明示設計・実施工承認なし"}},{"id":"entry","kind":"entrance","rect":{"startStationMm":2000,"endStationMm":3600,"bottomFlMm":0,"topFlMm":2100},"evidence":{"state":"reference","label":"明示合成設計・実施工承認なし"}},{"id":"above","kind":"panel","panelKind":"opaque","rect":{"startStationMm":2000,"endStationMm":3600,"bottomFlMm":2100,"topFlMm":2600},"evidence":{"state":"reference","label":"明示合成設計・実施工承認なし"}},{"id":"opaque","kind":"panel","panelKind":"opaque","rect":{"startStationMm":3600,"endStationMm":8000,"bottomFlMm":0,"topFlMm":2600},"evidence":{"state":"reference","label":"明示合成設計・実施工承認なし"}}]}]},"levels":[{"id":"l2","height":3.5,"elevation":1.2345,"name":"参考階","locked":false}],"walls":[{"id":"interior-wall","name":"設計内装壁","levelId":"l2","start":{"x":1,"y":9},"end":{"x":7,"y":9},"thickness":0.12,"height":2.6,"baseOffset":0,"materialId":"ivory","phase":"new","locked":false},{"id":"front-wall-authored","name":"登録正面壁・合成設計","levelId":"l2","start":{"x":4.2,"y":12},"end":{"x":6.2,"y":12},"thickness":0.12,"height":2.6,"baseOffset":0,"materialId":"mat_wall_white","phase":"new","locked":false}],"openings":[{"id":"passage","name":"設計通り抜け開口（負形）","hostWallId":"interior-wall","kind":"passage","offset":4.2,"width":1.4,"height":2.1,"sillHeight":0,"handing":"left","operation":"none","locked":false},{"id":"front-passage-authored","name":"登録正面通路・負形","kind":"passage","hostWallId":"front-wall-authored","offset":1,"width":1.6,"height":2.1,"sillHeight":0,"handing":"left","operation":"none","locked":false}],"materials":[{"baseColor":"#eee9dd","category":"wall","id":"mat_wall_white","metalness":0,"name":"壁・白塗装","opacity":1,"roughness":0.86,"textureScale":1,"unitCostYen":5600},{"baseColor":"#f5f3ed","category":"ceiling","id":"mat_ceiling_white","metalness":0,"name":"天井・白","opacity":1,"roughness":0.92,"textureScale":1,"unitCostYen":6200},{"baseColor":"#b8895d","category":"floor","id":"mat_floor_oak","metalness":0.01,"name":"オーク調床","opacity":1,"roughness":0.68,"textureScale":1.2,"unitCostYen":8900},{"baseColor":"#bfe8ee","category":"glass","id":"mat_glass_clear","metalness":0,"name":"透明ガラス","opacity":0.28,"roughness":0.12,"textureScale":1},{"baseColor":"#b8c2c1","category":"metal","id":"mat_metal_steel","metalness":0.72,"name":"ステンレス","opacity":1,"roughness":0.28,"textureScale":1},{"id":"ivory","name":"合成設計アイボリー","category":"wall","baseColor":"#ded8c5","roughness":0.8,"metalness":0,"opacity":1,"textureScale":1}],"fixtures":[],"obstacles":[],"ceilings":[{"id":"authored-ceiling","name":"登録天井参考","levelId":"l2","x":3.8,"y":9.15,"width":2.9,"depth":2.45,"elevation":2.25,"thickness":0.12,"materialId":"mat_ceiling_white","locked":false}],"fixtureTypes":[],"assets":[]};
+const clone=()=>JSON.parse(JSON.stringify(sourceA)) as TenantDepthAuthoredCeilingSource;
+const draft={commonAreaId:'common',frontEntranceId:'entry',frontOpeningId:'front-passage-authored',interiorOpeningId:'passage',ceilingId:'authored-ceiling'};
+const props=(source=clone())=>({source,activeLevelId:'l2',selectedEdgeId:'e2'});
+describe('2D explicit registered entrance detail source download only',()=>{
+ it.each([.12,.3])('uses fixed source probe and returns identical pure SVG; no camera, GL or document mutation %s',t=>{
+  const s=clone();s.walls=s.walls.map(w=>w.id==='front-wall-authored'?{...w,thickness:t}:w);
+  const before=JSON.stringify(s),p=props(s),r=prepareTenantEntranceDetail(p,draft);if(!r.ok)throw Error(r.reason);
+  const m=deriveTenantFrontageGeometry(s.project.tenantContext,s.levels,s.project.tenantFrontageLayouts,['e2']);if(!m.ok)throw Error(m.issue);
+  const direct=buildTenantEntranceRevealDetailSvg(s,m.master,{commonAreaId:'common',frontEntranceId:'entry',wallId:'interior-wall',passageId:'passage',...TENANT_ENTRANCE_DETAIL_SOURCE_PROBE},{frontWallId:'front-wall-authored',frontOpeningId:'front-passage-authored',ceilingId:'authored-ceiling'});
+  expect(r).toEqual(direct);expect(r.scale).toBe(20);expect(r.svg).toContain('data-wall-thickness-mm="'+t*1000+'"');
+  expect(JSON.stringify(s)).toBe(before);
+ });
+ it('does not infer default edge, level, opening, common or ceiling and does not save during pending topology',()=>{
+  const p=props();
+  for(const key of Object.keys(draft) as (keyof typeof draft)[]){const r=prepareTenantEntranceDetail(p,{...draft,[key]:''});expect(r.ok).toBe(false);expect('svg'in r).toBe(false);}
+  for(const v of [{...p,activeLevelId:'other'},{...p,selectedEdgeId:null},{...p,selectedEdgeId:'e0'},{...p,disabled:true}])expect(prepareTenantEntranceDetail(v,draft).ok).toBe(false);
+  expect(prepareTenantEntranceDetail(p,{...draft,interiorOpeningId:draft.frontOpeningId}).ok).toBe(false);
+ });
+ it('fresh source rejects the four original M11 negatives, never emits a fallback SVG',()=>{
+  const c=clone();const l=c.project.tenantFrontageLayouts![0]!;
+  l.elements=l.elements.filter(e=>e.id!=='opaque-pier').map(e=>e.id==='glass'&&e.rect?{...e,rect:{...e.rect,endStationMm:2000}}:e);
+  const d=clone();const dl=d.project.tenantFrontageLayouts![0]!;dl.elements.push({id:'sign-over-entry',kind:'sign',rect:{startStationMm:2000,endStationMm:3600,bottomFlMm:2200,topFlMm:2490},evidence:dl.evidence});
+  const e=clone();e.walls=e.walls.map(w=>w.id==='front-wall-authored'?{...w,start:{...w.start,y:12.0001},end:{...w.end,y:12.0001}}:w);
+  const f=clone();f.openings=f.openings.map(o=>o.id==='front-passage-authored'?{...o,width:1.599}:o);
+  for(const s of [c,d,e,f]){const r=prepareTenantEntranceDetail(props(s),draft);expect(r.ok).toBe(false);expect('svg'in r).toBe(false);}
+ });
+ it('exposes only a collapsed secondary action on initial SSR, no visible source or camera fields',()=>{
+  const html=renderToStaticMarkup(createElement(TenantEntranceRevealDetailDownload,props()));
+  expect(html).toContain('data-role="tenant-entrance-detail-disclosure"');expect(html).toContain('登録入口壁 詳細図（SVG・参考）');
+  expect(html).not.toContain('data-role="tenant-entrance-detail-download"');expect(html).not.toContain('入口壁詳細 共用資料');expect(html).not.toContain('station 2800');
+ });
+});
+
+it('discards source/edge/level and pending-state drafts and feedback; returning to old refs does not revive them',()=>{
+ const project={},walls:TenantDepthAuthoredCeilingSource['walls']=[],level='l2',edge='e2';
+ const selected=[project,walls,level,edge,false];
+ const stored={scope:selected,draft,feedback:'ready'};
+ expect(retainEntranceDetailScope(stored,[project,walls,level,edge,false])).toBe(stored);
+ for(const changed of [[project,walls,level,'e0',false],[project,walls,'other',edge,false],[project,[],level,edge,false],[{},walls,level,edge,false],[project,walls,level,edge,true]]){
+  const discarded=retainEntranceDetailScope(stored,changed);expect(discarded).toBeNull();
+  expect(retainEntranceDetailScope(discarded,selected)).toBeNull();
+ }
+ expect(retainEntranceDetailScope(stored,[...selected,'unexpected'])).toBeNull();
+});

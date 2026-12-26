@@ -15,6 +15,7 @@ import type {TenantServiceReferenceAuthoringStateV1,TenantServiceReferenceAuthor
 import type {TenantServiceReferenceLinkV1} from './lib/tenantServiceReferenceCoordinationV1';
 import {prepareTenantContextAuthoringSave,type TenantContextAuthoringSession,type TenantContextAuthoringState,type TenantContextAuthoringIssue,type TenantContextAuthoringImpact} from './lib/tenantContextAuthoringV1';
 import { TenantContextPanel, type TenantContextDisplay } from './components/TenantContextReference';
+import { TenantEntranceRevealDetailDownload } from './components/TenantEntranceRevealDetailDownload';
 import { PlanningReservationPanel, type PlanningReservationDisplay } from './components/PlanningReservationReference';
 import { planningReferenceStatus } from './lib/planningReservationReference';
 import { startTransition, useCallback, useEffect, useMemo, useReducer, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
@@ -3512,6 +3513,10 @@ export default function App() {
               layouts={project.tenantFrontageLayouts}
               comparisonScene={{projectId:project.id,activeLevelId:resolvedActiveLevelId,context:tenantContext,layouts:project.tenantFrontageLayouts,levels,walls,openings}}
               onOpenThreeConcept={openTenantConceptWorkspace}
+            />}
+            {rightTab === 'view' && viewMode==='plan' && tenantVisible && tenantContext && <TenantEntranceRevealDetailDownload
+              source={{project,levels,walls,openings,materials,fixtures,obstacles,ceilings,fixtureTypes,assets}}
+              activeLevelId={resolvedActiveLevelId} selectedEdgeId={tenantUI.selectedEdgeId} disabled={topologyPending}
             />}
             {rightTab === 'view' && tenantVisible && tenantContext && <TenantFrontageAuthoring
               state={{projectId:project.id,context:tenantContext,levels,activeLevelId:resolvedActiveLevelId,selectedEdgeId:tenantUI.selectedEdgeId,
