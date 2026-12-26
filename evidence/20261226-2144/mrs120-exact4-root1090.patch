@@ -1,0 +1,93 @@
+--- a/src/lib/mrsHighReservationComparison.ts
++++ b/src/lib/mrsHighReservationComparison.ts
+@@ -23,7 +23,7 @@
+ }
+ export const MRS_HIGH_STOCK=Object.freeze({
+  '060':stock('060','MRS-060FWSR2',600,500,276,1,1044000,12651,'source-only'),
+- '120':stock('120','MRS-120FWTR2',1200,1100,616,2,1755000,12653,'source-only'),
++ '120':stock('120','MRS-120FWTR2',1200,1100,616,2,1755000,12653,'raw-visual-hold'),
+  '180':stock('180','MRS-180FWTR2',1800,1700,955,3,2314000,12654,'raw-visual-hold'),
+ });
+ /** Source drawings dated 2025.03.28 R2. Closed and open are distinct
+@@ -33,6 +33,12 @@
+  priceBasis:'manufacturer-listed-tax-exclusive-reference-not-estimate' as const,
+  listUrl:'https://www.galilei.co.jp/products/search/?daibunrui_id=2&syobunrui_id=50&tyubunrui_id=5',
+  sourceDossierBlob:'4b704c8d889549f23a4e88eaefe42d807f4cb62d',
++ model120Proof:Object.freeze({revision:'0.1.2',rawScope:'raw-geometry-pass-only',localGrilleVisual:'front-oblique-local-pass',wholeVisual:'HOLD',
++  nativeOldBaseline:'v0.1.0-resource-hold',nativeCandidate:'not-attempted',registered:false,
++  rawArchiveBlob:'2f02d5f357a102428c6209084e3a5f89e54e83aa',nearSha256:'8a834e932726e158c498090cd5f57c2cbd05d0f9bed6a211a0a8f9b3ca7fe2e0',
++  frontLocalProofBlob:'bb89821bab3ea3f805e9109a2394aeb948fa658f',obliqueLocalProofBlob:'43315229d3b44d33055f1fde609b41326f464204',
++  oldHandleWholeHoldBlob:'5e36497e4c6fe62e68759da3f625c740ac237267',oldNativeHoldBlob:'5a2bd7581fd66ad33da1ffb83c0bba1d160637c9',
++  associatedPhotoUrl:'https://www.galilei.co.jp/Files/seihinsyasin/MRS-120FWTR1.jpg',associatedPhotoScope:'R1-filename-associated-with-R2-page-not-confirmed-exact-R2'} as const),
+  model180RawScope:'raw-geometry-pass-only' as const,model180WholeVisual:'HOLD' as const,
+  model180FrontImageSha256:'c16f5f08202749dc18862c455ca933ea8f6aa3bcbadb6737bd5b1d13ba30e36d',model180ObliqueImageSha256:'a6174ed4bbd01301f7abd849a56864b8927e84d953997d70ed78d410e0a7a27e',
+  bodyDepthMm:600,rearDrawingProjectionMm:50,frontDrawingProjectionMm:93.5,
+--- a/src/lib/mrsHighReservationComparison.test.ts
++++ b/src/lib/mrsHighReservationComparison.test.ts
+@@ -33,7 +33,7 @@
+   expect(Object.keys(MRS_HIGH_STOCK).sort()).toEqual(['060','120','180']);
+   expect((['060','120','180'] as const).map(k=>MRS_HIGH_STOCK[k]).map(s=>[s.key,s.sku,s.nominalMm,s.closedDrawingMm,s.innerDrawingMm,s.catalogCapacityL,s.doorCount,s.shelfCount,s.sourcePriceExTaxYen,s.modelState,s.visualState,s.registered])).toEqual([
+    ['060','MRS-060FWSR2',[600,650,1900],[600,743.5,1900],[500,525,1382],276,1,6,1044000,'source-only','not-modelled',false],
+-   ['120','MRS-120FWTR2',[1200,650,1900],[1200,743.5,1900],[1100,525,1382],616,2,12,1755000,'source-only','not-modelled',false],
++   ['120','MRS-120FWTR2',[1200,650,1900],[1200,743.5,1900],[1100,525,1382],616,2,12,1755000,'raw-visual-hold','HOLD',false],
+    ['180','MRS-180FWTR2',[1800,650,1900],[1800,743.5,1900],[1700,525,1382],955,3,18,2314000,'raw-visual-hold','HOLD',false],
+   ]);
+   expect(MRS_HIGH_SOURCE.closedDrawingDepthMm).toBe(600+50+93.5);
+@@ -43,6 +43,10 @@
+   expect(MRS_HIGH_SOURCE.relatedRegisteredLowModel).toEqual({sku:'MRS-060FWSR2-15',closedReferenceMm:[602,743.5,1500],substitution:'not-assessed'});
+   expect(MRS_HIGH_SOURCE.priceBasis).toBe('manufacturer-listed-tax-exclusive-reference-not-estimate');
+   expect([MRS_HIGH_SOURCE.model180RawScope,MRS_HIGH_SOURCE.model180WholeVisual]).toEqual(['raw-geometry-pass-only','HOLD']);
++  const p=MRS_HIGH_SOURCE.model120Proof;
++  expect([p.revision,p.rawScope,p.localGrilleVisual,p.wholeVisual,p.nativeOldBaseline,p.nativeCandidate,p.registered]).toEqual(['0.1.2','raw-geometry-pass-only','front-oblique-local-pass','HOLD','v0.1.0-resource-hold','not-attempted',false]);
++  expect([p.rawArchiveBlob,p.nearSha256,p.frontLocalProofBlob,p.obliqueLocalProofBlob,p.oldHandleWholeHoldBlob,p.oldNativeHoldBlob]).toEqual(['2f02d5f357a102428c6209084e3a5f89e54e83aa','8a834e932726e158c498090cd5f57c2cbd05d0f9bed6a211a0a8f9b3ca7fe2e0','bb89821bab3ea3f805e9109a2394aeb948fa658f','43315229d3b44d33055f1fde609b41326f464204','5e36497e4c6fe62e68759da3f625c740ac237267','5a2bd7581fd66ad33da1ffb83c0bba1d160637c9']);
++  expect(p.associatedPhotoScope).toBe('R1-filename-associated-with-R2-page-not-confirmed-exact-R2');
+   for(const s of Object.values(MRS_HIGH_STOCK))expect(s.drawingUrl).toBe('https://www.galilei.co.jp/Files/siyozu/'+s.sku+'.pdf');
+  });
+  it.each(['convenience','mini-super'])('fail closed for wrong, stale, edited, detached, duplicate and altered original %s',async id=>{
+--- a/src/components/MrsHighReservationComparisonPanel.tsx
++++ b/src/components/MrsHighReservationComparisonPanel.tsx
+@@ -6,13 +6,14 @@
+ const yen=(n:number)=>n.toLocaleString('ja-JP')+' 円';
+ type Ready=Extract<MrsHighReservationReadout,{state:'source-arithmetic-only'}>;
+ type Stock=Ready['stocks'][keyof Ready['stocks']];
+-function stock(s:Stock){
++function stock(s:Stock,proof:Ready['source']['model120Proof']){
+  return <article key={s.key} data-mrs-high-stock={s.key} style={{border:'1px solid var(--border)',borderRadius:5,padding:6,margin:'5px 0',minWidth:0,overflowWrap:'anywhere'}}>
+   <strong>{s.sku}</strong><br/>
+   <span data-role="mrs-high-stock-nominal">公称 {s.nominalMm.join(' × ')} mm</span><br/>
+   <span data-role="mrs-high-stock-closed">閉図 {s.closedDrawingMm.join(' × ')} mm</span><br/>
+   <span>資料上 {s.doorCount}扉・{s.shelfCount}棚・{s.catalogCapacityL} L</span><br/>
+   <small data-role="mrs-high-stock-state">{s.modelState==='raw-visual-hold'?'未登録・形状検証PASS／外観HOLD':'資料のみ・未登録'}</small><br/>
++  {s.key==='120'&&<><small data-role="mrs-high-120-proof" title={`v${proof.revision} 原寸raw合格・正面/斜めグリル局所のみ合格、旧v0.1.0 native resource HOLD・新v0.1.2実描画未到達。通常登録なし。`}>グリル局所PASS／旧native HOLD・新未試験</small><br/></>}
+   <span data-role="mrs-high-stock-price">資料税抜 {yen(s.sourcePriceExTaxYen)}</span>
+   <div style={{display:'flex',flexWrap:'wrap',gap:'0 10px'}}>
+    <a href={s.productUrl} target="_blank" rel="noreferrer" style={linkStyle}>製品資料 {s.sku}</a>
+@@ -45,10 +46,10 @@
+    <div data-role="mrs-high-primary-arithmetic">{arithmetic(main,true)}</div>
+    <div data-role="mrs-high-single-arithmetic" aria-label="単体の寸法差">{r.rows.slice(1).map(row=>arithmetic(row,false))}</div>
+    <div data-role="mrs-high-stocks" aria-label="各製品資料"><strong>{r.source.manufacturer}／別型番3種</strong>
+-    {(['060','120','180'] as const).map(k=>stock(r.stocks[k]))}
++    {(['060','120','180'] as const).map(k=>stock(r.stocks[k],r.source.model120Proof))}
+    </div>
+    <p data-role="mrs-high-low-separate" style={{margin:'5px 0'}}>既存参考登録 {r.source.relatedRegisteredLowModel.sku}（閉参考 {r.source.relatedRegisteredLowModel.closedReferenceMm.join(' × ')} mm）は低型の別SKU。同等・置換未判定。</p>
+-   <small data-role="mrs-high-source-caveats">図面 {r.source.drawingDate} R2。180型写真はR2ページに関連付けられたR1名画像で、実機外観は未確証。ケーブル等は閉図外形に含めない。設置・電源・冷却・容量要件は未確認。</small><br/>
++   <small data-role="mrs-high-source-caveats">図面 {r.source.drawingDate} R2。120・180型写真はR2ページに関連付けられたR1名画像で、実機外観は未確証。ケーブル等は閉図外形に含めない。設置・電源・冷却・容量要件は未確認。</small><br/>
+    <a href={r.source.listUrl} target="_blank" rel="noreferrer" style={linkStyle}>メーカー型番・価格一覧</a><br/>
+    <small data-role="mrs-high-price-boundary">資料価格は{r.source.priceObservedOn}の税抜表示。見積・送料・設置条件は未確認。現図の数量・費用・設計変更への加算なし。</small>
+   </details>
+--- a/src/components/MrsHighReservationComparisonPanel.test.tsx
++++ b/src/components/MrsHighReservationComparisonPanel.test.tsx
+@@ -44,8 +44,11 @@
+   for(const [sku,w,price]of [['MRS-060FWSR2',600,'1,044,000'],['MRS-120FWTR2',1200,'1,755,000'],['MRS-180FWTR2',1800,'2,314,000']]as const){
+    expect(markup).toContain('公称 '+w+' × 650 × 1900 mm');expect(markup).toContain('閉図 '+w+' × 743.5 × 1900 mm');expect(markup).toContain('資料税抜 '+price+' 円');expect(markup).toContain('https://www.galilei.co.jp/Files/siyozu/'+sku+'.pdf');
+   }
+-  expect(markup.match(/資料のみ・未登録/g)).toHaveLength(2);
+-  expect(markup).toContain('未登録・形状検証PASS／外観HOLD');
++  expect(markup.match(/資料のみ・未登録/g)).toHaveLength(1);
++  expect(markup.match(/未登録・形状検証PASS／外観HOLD/g)).toHaveLength(2);
++  expect(markup.match(/data-role="mrs-high-120-proof"/g)).toHaveLength(1);
++  expect(markup).toContain('グリル局所PASS／旧native HOLD・新未試験');
++  expect(markup).toContain('120・180型写真はR2ページに関連付けられたR1名画像で、実機外観は未確証。');
+   expect(markup).toContain('既存参考登録 MRS-060FWSR2-15（閉参考 602 × 743.5 × 1500 mm）は低型の別SKU。同等・置換未判定。');
+   expect(markup).toContain('現図の数量・費用・設計変更への加算なし。');
+   expect(markup).not.toMatch(/<button|<input|<select|<form|data-role="planning-reservation-outline"|適合済/);
