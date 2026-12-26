@@ -1,0 +1,89 @@
+import {describe,it,expect} from 'vitest';
+import type {Level,TenantContextV1,TenantEvidenceV1,TenantFrontageLayoutV1,Point,Wall} from '../types';
+import {createInitialDocument} from './storage';
+import {beginTenantContextAuthoring,prepareTenantContextAuthoringSave} from './tenantContextAuthoringV1';
+import {prepareTenantServiceReferenceLinkV1,type TenantServiceReferenceLinkV1} from './tenantServiceReferenceCoordinationV1';
+import {beginTenantExhaustHandoff,prepareTenantExhaustHandoff,prepareTenantExhaustHandoffCommit,type TenantExhaustHandoffState,type TenantExhaustHandoffDraft} from './tenantExhaustHandoffAuthoringV1';
+const evidence:TenantEvidenceV1={state:'reference',label:'合成施設資料（実施設ではない）',documentRef:'QA-FACILITY-EXHAUST-A'};
+const level:Level={id:'l-a',name:'参考階',height:2.8,elevation:1.2345,locked:false};
+const wall:Wall={id:'wall-a',name:'登録壁',levelId:level.id,start:{x:0,y:0},end:{x:8,y:0},thickness:.12,height:2.8,baseOffset:0,phase:'existing',locked:false};
+function make(points:Point[]=[{x:0,y:0},{x:8,y:0},{x:8,y:12},{x:0,y:12}]){
+ const d=createInitialDocument(),vertices=points.map((v,i)=>({...v,id:'v'+i}));
+ const context:TenantContextV1={schemaVersion:1,coordinateUnit:'m',mode:'commercial-tenant',id:'tenant-a',levelId:level.id,facilityName:'合成施設',unitName:'合成区画',evidence,vertices,
+  edges:vertices.map((v,i)=>({id:'e'+i,startVertexId:v.id,endVertexId:vertices[(i+1)%vertices.length].id,role:i===0?'mall-front':'party-wall',owner:i===0?'tenant':'unknown',evidence})),primaryFrontEdgeId:'e0',commonAreas:[],fixedReferences:[],heightLimits:[],
+  utilityHandoffs:[{id:'water-a',name:'給水資料',kind:'water',location:{x:1,y:1,flM:.1},capacity:null,evidence}]};
+ const layout:TenantFrontageLayoutV1={schemaVersion:1,coordinateUnit:'mm',id:'layout-a',tenantId:context.id,levelId:level.id,edgeId:'e0',heightMm:2600,evidence,elements:[{id:'entrance-a',kind:'entrance',rect:{startStationMm:100,endStationMm:1500,bottomFlMm:0,topFlMm:2100},evidence}]};
+ d.project={...d.project,id:'project-a',tenantContext:context,tenantFrontageLayouts:[layout]};d.levels=[{...level}];d.walls=[wall];d.openings=[];d.ceilings=[];
+ const link:TenantServiceReferenceLinkV1={schemaVersion:1,id:'link-water',projectId:d.project.id,tenantId:context.id,levelId:level.id,evidence,fingerprint:null,source:{kind:'utility-handoff',handoffId:'water-a',utilityKind:'water',owner:'landlord'},target:{kind:'wall-location-reference',wallId:wall.id,owner:'tenant',evidence}};
+ const captured=prepareTenantServiceReferenceLinkV1(link,{projectId:d.project.id,context,activeLevelId:level.id,levels:d.levels,walls:d.walls,openings:d.openings,ceilings:d.ceilings,airReturnHandoffs:undefined,ventilationMountReferences:undefined});if(!captured.ok)throw Error(captured.issue);
+ d.project.tenantServiceReferenceLinksV1=[captured.link,{...link,id:'stale-link',fingerprint:'old-capture',source:{kind:'utility-handoff',handoffId:'old-missing-source',utilityKind:'exhaust',owner:'unknown'}}];
+ d.project.tenantAirReturnHandoffReferencesV1=[{schemaVersion:1,id:'return-a',tenantId:context.id,levelId:level.id,kind:'general-air-return',location:{x:2,y:2,flM:2.45},owner:'shared',evidence}];
+ const state:TenantExhaustHandoffState={source:d,activeLevelId:level.id,readOnly:false};
+ return {d,state,context,layout};
+}
+const draft:TenantExhaustHandoffDraft={name:'排気 引渡し資料',xMm:'4000.1',yMm:'12000',flMm:'2450.1',sourceLabel:'合成施設排気図',sourceRef:'QA-E-01 rev A',recordedOn:''};
+function begin(s:TenantExhaustHandoffState,id='exhaust-new'){const r=beginTenantExhaustHandoff(s,id);expect(r.ok).toBe(true);if(!r.ok)throw Error(r.issue);return r.session;}
+function prep(s:TenantExhaustHandoffState,d=draft){const r=prepareTenantExhaustHandoff(s,begin(s),d);expect(r.ok).toBe(true);if(!r.ok)throw Error(r.issue);return r;}
+describe('explicit append-only tenant exhaust handoff source reference',()=>{
+ it('records actual source XY+FL only with capacity null and owner unrecorded; existing context/links/data retained exactly',()=>{
+  const {d,state,context}=make(),before=JSON.stringify(d),r=prep(state);
+  expect(r.handoff).toEqual({id:'exhaust-new',name:draft.name,kind:'exhaust',location:{x:4.0001,y:12,flM:2.4501},capacity:null,evidence:{state:'reference',label:draft.sourceLabel,documentRef:draft.sourceRef}});
+  expect(r.locationClass).toBe('boundary');expect(r.levelDatumMm).toBe(1234.5);expect(Object.keys(r.projectPatch)).toEqual(['tenantContext']);expect('owner'in r.handoff).toBe(false);
+  const old=r.projectPatch.tenantContext.utilityHandoffs.slice(0,-1);expect(old).toEqual(context.utilityHandoffs);
+  expect(JSON.stringify({...r.projectPatch.tenantContext,utilityHandoffs:old})).toBe(JSON.stringify(context));expect(JSON.stringify(d)).toBe(before);
+  const next={...d,project:{...d.project,...r.projectPatch}};expect(next.walls).toBe(d.walls);expect(next.fixtures).toBe(d.fixtures);expect(next.project.tenantServiceReferenceLinksV1).toBe(d.project.tenantServiceReferenceLinksV1);expect(next.project.budgetYen).toBe(d.project.budgetYen);
+  r.handoff.location!.x=0;expect(JSON.stringify(d)).toBe(before);
+ });
+ it('ordinary context geometry authoring still refuses new handoff; separate exact preview+commit gate only',()=>{
+  const {d,state,context}=make(),s=begin(state),r=prep(state);
+  const general={projectId:d.project.id,context,levels:d.levels,activeLevelId:level.id,layouts:d.project.tenantFrontageLayouts,readOnly:false};
+  const b=beginTenantContextAuthoring(general,{kind:'edit',contextId:context.id});expect(b.ok).toBe(true);if(!b.ok)throw Error(b.issue);
+  expect(prepareTenantContextAuthoringSave(general,b.session,r.projectPatch.tenantContext)).toMatchObject({ok:false,issue:'fixed-reference-changed'});
+  expect(prepareTenantExhaustHandoffCommit(state,s,draft,r.handoff)).toEqual(r);
+  for(const forged of [{...r.handoff,capacity:{value:1,unit:'m3/h'}},{...r.handoff,owner:'landlord'},{...r.handoff,kind:'data'},undefined])expect(prepareTenantExhaustHandoffCommit(state,s,draft,forged)).toMatchObject({ok:false,issue:'preview-changed'});
+ });
+ it('exact signed grid winding: inside, boundary, 0.1mm outside, diagonal/mirrored/concave notches',()=>{
+  const {state}=make();expect(prep(state,{...draft,yMm:'11999.9'}).locationClass).toBe('inside');
+  expect(prepareTenantExhaustHandoff(state,begin(state),{...draft,yMm:'12000.1'})).toMatchObject({ok:false,issue:'outside-lease'});
+  const diagonal=make([{x:0,y:0},{x:8,y:8},{x:0,y:12}]).state;
+  expect(prep(diagonal,{...draft,xMm:'4000.1',yMm:'4000.1'}).locationClass).toBe('boundary');
+  expect(prepareTenantExhaustHandoff(diagonal,begin(diagonal),{...draft,xMm:'4000.1',yMm:'4000.0'})).toMatchObject({ok:false,issue:'outside-lease'});
+  const reverse=make([{x:0,y:12},{x:8,y:12},{x:8,y:0},{x:0,y:0}]).state;expect(prep(reverse).locationClass).toBe('boundary');
+  const concave=make([{x:0,y:0},{x:8,y:0},{x:8,y:5},{x:5,y:5},{x:5,y:12},{x:0,y:12}]).state;
+  expect(prepareTenantExhaustHandoff(concave,begin(concave),{...draft,xMm:'5000.1',yMm:'7000'})).toMatchObject({ok:false,issue:'outside-lease'});
+ });
+ it('no defaults/rounding, exact FL scope and source provenance required',()=>{
+  const {state}=make(),s=begin(state);
+  for(const xMm of ['','1e3','4000.01','+4','NaN'])expect(prepareTenantExhaustHandoff(state,s,{...draft,xMm})).toMatchObject({ok:false,issue:'invalid-draft'});
+  for(const flMm of ['-0.1','2800.1'])expect(prepareTenantExhaustHandoff(state,s,{...draft,flMm})).toMatchObject({ok:false,issue:'outside-level-fl'});
+  for(const flMm of ['0','2800'])expect(prepareTenantExhaustHandoff(state,s,{...draft,flMm}).ok).toBe(true);
+  for(const patch of [{sourceLabel:''},{sourceRef:''},{sourceRef:' '},{sourceLabel:'x\u0001y'}])expect(prepareTenantExhaustHandoff(state,s,{...draft,...patch})).toMatchObject({ok:false,issue:'source-required'});
+  expect(prepareTenantExhaustHandoff(state,s,{...draft,recordedOn:'2026-02-30'})).toMatchObject({ok:false,issue:'collection-limit-or-invalid'});
+  const known=prep(state,{...draft,recordedOn:'2026-12-26'});expect(known.handoff.evidence).toMatchObject({recordedOn:'2026-12-26'});
+ });
+ it('blocks stale/non-current/unknown context, read-only/locked/duplicate level, and changed source before save',()=>{
+  const {d,state}=make(),s=begin(state);
+  expect(beginTenantExhaustHandoff({...state,readOnly:true},'new')).toMatchObject({ok:false,issue:'read-only'});
+  expect(beginTenantExhaustHandoff({...state,activeLevelId:'other'},'new')).toMatchObject({ok:false,issue:'invalid-level'});
+  expect(beginTenantExhaustHandoff({...state,source:{...d,levels:[{...level,locked:true}]}},'new')).toMatchObject({ok:false,issue:'locked-level'});
+  expect(beginTenantExhaustHandoff({...state,source:{...d,levels:[level,level]}},'new')).toMatchObject({ok:false,issue:'invalid-level'});
+  expect(beginTenantExhaustHandoff({...state,source:{...d,project:{...d.project,tenantContext:undefined}}},'new')).toMatchObject({ok:false,issue:'missing-context'});
+  expect(beginTenantExhaustHandoff({...state,source:{...d,project:{...d.project,tenantContext:{...d.project.tenantContext!,evidence:{state:'unknown'}}}}},'new')).toMatchObject({ok:false,issue:'context-source-unknown'});
+  const moved={...state,source:{...d,walls:[{...wall,end:{x:8.0001,y:0}}]}};
+  expect(prepareTenantExhaustHandoff(moved,s,draft)).toMatchObject({ok:false,issue:'stale-session'});
+ });
+ it('blocks existing IDs, historical link source resurrection and exact existing utility/return location collisions',()=>{
+  const {state}=make();for(const id of ['tenant-a','e0','v0','layout-a','entrance-a','wall-a','water-a','return-a','link-water','old-missing-source'])expect(beginTenantExhaustHandoff(state,id)).toMatchObject({ok:false,issue:'id-conflict'});
+  for(const d of [{...draft,xMm:'1000',yMm:'1000',flMm:'100'},{...draft,xMm:'2000',yMm:'2000',flMm:'2450'}])expect(prepareTenantExhaustHandoff(state,begin(state),d)).toMatchObject({ok:false,issue:'duplicate-location'});
+  expect(prepareTenantExhaustHandoff(state,begin(state),{...draft,xMm:'1000.1',yMm:'1000',flMm:'100'}).ok).toBe(true);
+ });
+ it('retains old records and fails closed on 33rd source, invalid link metadata and forged draft fields',()=>{
+  const {d,state,context}=make();
+  context.utilityHandoffs=Array.from({length:32},(_,i)=>({id:'old-h'+i,name:'旧資料'+i,kind:'water',location:null,capacity:null,evidence}));
+  // Link now stale but still structurally preserved.
+  expect(prepareTenantExhaustHandoff(state,begin(state),draft)).toMatchObject({ok:false,issue:'collection-limit-or-invalid'});
+  const bad={...state,source:{...d,project:{...d.project,tenantServiceReferenceLinksV1:[...d.project.tenantServiceReferenceLinksV1!,d.project.tenantServiceReferenceLinksV1![0]]}}};
+  expect(beginTenantExhaustHandoff(bad,'fresh')).toMatchObject({ok:false,issue:'invalid-metadata'});
+  const clean=make().state;expect(prepareTenantExhaustHandoff(clean,begin(clean),{...draft,capacity:'1'} as TenantExhaustHandoffDraft)).toMatchObject({ok:false,issue:'invalid-draft'});
+ });
+});

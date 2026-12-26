@@ -1,0 +1,13 @@
+.tenant-exhaust-handoff-disclosure{margin-block:8px;}
+.tenant-exhaust-handoff-disclosure>summary,.tenant-exhaust-handoff-extra>summary{min-height:44px;box-sizing:border-box;cursor:pointer;}
+.tenant-exhaust-handoff-content,.tenant-exhaust-handoff-content section{display:grid;gap:6px;min-width:0;padding:4px 8px 8px;overflow-wrap:anywhere;}
+.tenant-exhaust-handoff-content section{padding:0;}
+.tenant-exhaust-handoff-content label{display:grid;gap:3px;min-width:0;}
+.tenant-exhaust-handoff-content input{min-height:44px;min-width:0;width:100%;box-sizing:border-box;color:var(--text);background:var(--bg-panel);border:1px solid var(--border);border-radius:6px;padding:6px 8px;font:inherit;}
+.tenant-exhaust-handoff-xyz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;min-width:0;}
+.tenant-exhaust-handoff-content button.tenant-exhaust-handoff-action{min-height:44px;min-width:0;overflow-wrap:anywhere;}
+.tenant-exhaust-handoff-row{display:grid;grid-template-columns:1fr auto;gap:6px;}
+.tenant-exhaust-handoff-warning{color:var(--warn);font-size:.85rem;margin:2px 0;}
+.tenant-exhaust-handoff-preview{display:grid;gap:4px;border:1px solid var(--border);border-radius:6px;padding:6px;min-width:0;}
+.tenant-exhaust-handoff-preview p{margin:0;font-size:.85rem;}
+.tenant-exhaust-handoff-content :is(input,button,summary):focus-visible,.tenant-exhaust-handoff-disclosure>summary:focus-visible{outline:2px solid currentColor;outline-offset:2px;}
