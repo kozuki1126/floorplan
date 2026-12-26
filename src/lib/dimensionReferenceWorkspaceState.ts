@@ -54,6 +54,34 @@ export function pilotDraft(doc:Readonly<FloorplanDocument>,candidateKey:Referenc
   if(!f)return null;
   return draftAtComparison({...blankReferenceDraft(levelId),candidateKey,comparisonId:f.id,frameEnabled:true,frameX:'200',frameY:'2050',frameW:'1400',frameD:'750'},doc);
  }
+ if(candidateKey==='mrs180fwtr2'){
+  // Explicit draft only, no new fixture/quantity or silent replacement. Derived from
+  // eight exact imported original-layout sources; edited or any variant mismatch is generic manual only.
+  const pr=doc.project.planningReference, sample=pr?.origin.sampleId;
+  const origins:Readonly<Record<string,readonly [string,number,number,number,'cvs'|'mini']>>={
+   'convenience':['manifest-v1-fnv32-216d5a91-8477',30,5,5,'cvs'],
+   'convenience-open-chilled-trial':['manifest-v1-fnv32-541cc0b7-11275',39,4,5,'cvs'],
+   'convenience-board-gondola-trial':['manifest-v1-fnv32-865d7740-10883',33,4,5,'cvs'],
+   'convenience-mrs060-closed-freezer-trial':['manifest-v1-fnv32-4ddd69f1-11961',34,4,5,'cvs'],
+   'mini-super':['manifest-v1-fnv32-fd562651-16065',60,9,8,'mini'],
+   'mini-super-mpr3-receiving-trial':['manifest-v1-fnv32-dc4acaab-17037',61,9,8,'mini'],
+   'mini-super-rcs612n-bagging-trial':['manifest-v1-fnv32-20d2fe7c-18169',63,9,8,'mini'],
+   'mini-super-sar-es90fu-island-trial':['manifest-v1-fnv32-990182d5-19351',65,9,8,'mini'],
+  };
+  const o=sample&&Object.prototype.hasOwnProperty.call(origins,sample)?origins[sample]:undefined;
+  if(!pr||!sample||!o||doc.project.id!=='business-sample-'+sample||pr.origin.sourceLevelId!==levelId||
+    pr.origin.sourceKind!=='builtin-business-sample'||pr.origin.sourceVersion!==o[0]||doc.fixtures.length!==o[1]||
+    pr.gaps.length!==o[2]||doc.zones.length!==o[3]||planningReferenceStatus(doc)!=='original-layout')return null;
+  const isCvs=o[4]==='cvs', mm=isCvs?[10900,2550,850,3400]:[13800,4050,3800,1000];
+  const fp=isCvs?[12000,10000]:[18000,20000];
+  if(pr.origin.originalFootprintMm.some((n,i)=>n!==fp[i]))return null;
+  const matches=pr.gaps.filter(g=>g.key===(isCvs?'freezer':'frozen'));
+  if(matches.length!==1)return null;const g=matches[0];
+  if(g.state!=='unplaced-reference'||g.backlogIds.length!==1||g.backlogIds[0]!=='BL-040'||!g.rectMm||g.rectMm.some((n,i)=>n!==mm[i]))return null;
+  // Center a single closed schematic in separate copy of source reference frame.
+  // Rotation uses existing sidecar's unrotated top-left origin; not normal placement.
+  return {...blankReferenceDraft(levelId),candidateKey,xMm:String(mm[0]+mm[2]/2-900),yMm:String(mm[1]+mm[3]/2-371.75),rotationDeg:isCvs?'90':'0',frameEnabled:true,frameX:String(mm[0]),frameY:String(mm[1]),frameW:String(mm[2]),frameD:String(mm[3])};
+ }
  return null;
 }
 async function measuredVersion(result:ReferenceResult<DimensionReferenceSidecar>,raw:string,doc:Readonly<FloorplanDocument>):Promise<ReferenceResult<WorkspaceVersion>>{

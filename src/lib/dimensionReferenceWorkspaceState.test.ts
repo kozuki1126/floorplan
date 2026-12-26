@@ -6,6 +6,12 @@ import {blankReferenceDraft,entryFromDraft,pilotDraft,draftAtComparison,draftFro
 import bakeryText from '../../assets/samples/business-samples-linked.json?raw';
 import treText from '../../assets/samples/bakery-tre-nb-width-trial.json?raw';
 import hrText from '../../assets/samples/ramen-hr120bt-cold-access-trial.json?raw';
+import mrsManifest0 from '../../assets/samples/convenience-open-chilled-trial.json?raw';
+import mrsManifest1 from '../../assets/samples/convenience-board-gondola-trial.json?raw';
+import mrsManifest2 from '../../assets/samples/convenience-mrs060-closed-freezer-trial.json?raw';
+import mrsManifest3 from '../../assets/samples/mini-super-mpr3-receiving-trial.json?raw';
+import mrsManifest4 from '../../assets/samples/mini-super-rcs612n-bagging-trial.json?raw';
+import mrsManifest5 from '../../assets/samples/mini-super-sar-es90fu-island-trial.json?raw';
 const bakery=()=>buildBusinessSampleDocument(JSON.parse(bakeryText).scenes.find((s:{id:string})=>s.id==='bakery')).document;
 const tre=()=>buildBusinessSampleDocument(JSON.parse(treText)).document;
 const value=<T>(r:{ok:true;value:T}|{ok:false;reason:string})=>{if(!r.ok)throw Error(r.reason);return r.value;};
@@ -30,6 +36,21 @@ describe('isolated dimension reference UI controller',()=>{
   const doc2=structuredClone(doc);doc2.fixtures.find(f=>f.id===p.comparisonId)!.x+=.001;expect(pilotDraft(doc2,'hr120b3')).toBeNull();
   const doc3=structuredClone(doc);doc3.project.planningReference=undefined;expect(pilotDraft(doc3,'hr120b3')).toBeNull();
   const doc4=parseDocument(JSON.stringify(buildBusinessSampleDocument(JSON.parse(hrText)).document))!;doc4.fixtures.find(f=>f.id===p.comparisonId)!.model='HR-120B3';expect(pilotDraft(doc4,'hr120b3')).toBeNull();
+ });
+ it('MRS pilot draft only on all eight exact original reservations; stale and altered source fail closed',async()=>{
+  const manifests=[...JSON.parse(bakeryText).scenes.filter((m:{id:string})=>['convenience','mini-super'].includes(m.id)),...([mrsManifest0,mrsManifest1,mrsManifest2,mrsManifest3,mrsManifest4,mrsManifest5].map(x=>JSON.parse(x)))];
+  expect(manifests).toHaveLength(8);
+  for(const manifest of manifests){
+   const doc=parseDocument(JSON.stringify(buildBusinessSampleDocument(manifest).document))!,before=JSON.stringify(doc),p=pilotDraft(doc,'mrs180fwtr2');expect(p).not.toBeNull();if(!p)throw Error(manifest.id);
+   const cvs=manifest.id.startsWith('convenience');
+   expect(p).toMatchObject(cvs?{candidateKey:'mrs180fwtr2',xMm:'10425',yMm:'3878.25',rotationDeg:'90',comparisonId:'',frameX:'10900',frameY:'2550',frameW:'850',frameD:'3400'}:{candidateKey:'mrs180fwtr2',xMm:'14800',yMm:'4178.25',rotationDeg:'0',comparisonId:'',frameX:'13800',frameY:'4050',frameW:'3800',frameD:'1000'});
+   const e=value(entryFromDraft(p,'ref:r1')),version=value(await referenceVersionForEntries(before,doc,[e]));
+   version.measured[0].frame!.sizeResidualMm.forEach((n,i)=>expect(n).toBeCloseTo((cvs?[106.5,1600]:[2000,256.5])[i],6));
+   expect(version.measured[0].fulfillment).toBe(false);expect(JSON.stringify(doc)).toBe(before);
+   const changed=structuredClone(doc);changed.fixtures[0].x+=.001;expect(pilotDraft(changed,'mrs180fwtr2')).toBeNull();
+   const changedRect=structuredClone(doc);const pr=changedRect.project.planningReference!;changedRect.project.planningReference={...pr,gaps:pr.gaps.map(g=>g.key===(cvs?'freezer':'frozen')?{...g,rectMm:[g.rectMm![0],g.rectMm![1],g.rectMm![2]+1,g.rectMm![3]] as const}:g)};expect(pilotDraft(changedRect,'mrs180fwtr2')).toBeNull();
+  }
+  expect(pilotDraft(bakery(),'mrs180fwtr2')).toBeNull();
  });
  it('rejects blank, exponent and non-finite drafts, uses source ID not free dimensions',()=>{
   const d={...blankReferenceDraft('level_ground'),candidateKey:'bw186n' as const};

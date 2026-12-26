@@ -1,0 +1,92 @@
+
+ RUN  v4.1.10 /workspace/scratch/ccdb7c42ce26/bl040-mrs-reference-current
+
+ ✓ src/components/MrsHighReservationComparisonPanel.test.tsx > BL040 standalone reference panel before scoped integration: compact, exact, read-only > original convenience: one collapsed disclosure, visible signed drawing differences and separate sources 44ms
+ ✓ src/components/MrsHighReservationComparisonPanel.test.tsx > BL040 standalone reference panel before scoped integration: compact, exact, read-only > original convenience-open-chilled-trial: one collapsed disclosure, visible signed drawing differences and separate sources 45ms
+ ✓ src/components/MrsHighReservationComparisonPanel.test.tsx > BL040 standalone reference panel before scoped integration: compact, exact, read-only > original convenience-board-gondola-trial: one collapsed disclosure, visible signed drawing differences and separate sources 47ms
+ ✓ src/components/MrsHighReservationComparisonPanel.test.tsx > BL040 standalone reference panel before scoped integration: compact, exact, read-only > original convenience-mrs060-closed-freezer-trial: one collapsed disclosure, visible signed drawing differences and separate sources 54ms
+ ✓ src/components/MrsHighReservationComparisonPanel.test.tsx > BL040 standalone reference panel before scoped integration: compact, exact, read-only > original mini-super: one collapsed disclosure, visible signed drawing differences and separate sources 129ms
+ ✓ src/components/MrsHighReservationComparisonPanel.test.tsx > BL040 standalone reference panel before scoped integration: compact, exact, read-only > original mini-super-mpr3-receiving-trial: one collapsed disclosure, visible signed drawing differences and separate sources 107ms
+ ✓ src/components/MrsHighReservationComparisonPanel.test.tsx > BL040 standalone reference panel before scoped integration: compact, exact, read-only > original mini-super-rcs612n-bagging-trial: one collapsed disclosure, visible signed drawing differences and separate sources 136ms
+ ✓ src/components/MrsHighReservationComparisonPanel.test.tsx > BL040 standalone reference panel before scoped integration: compact, exact, read-only > original mini-super-sar-es90fu-island-trial: one collapsed disclosure, visible signed drawing differences and separate sources 16ms
+ ✓ src/components/MrsHighReservationComparisonPanel.test.tsx > BL040 standalone reference panel before scoped integration: compact, exact, read-only > stale/other source level HOLD without rows, prices or links convenience 7ms
+ ✓ src/components/MrsHighReservationComparisonPanel.test.tsx > BL040 standalone reference panel before scoped integration: compact, exact, read-only > stale/other source level HOLD without rows, prices or links mini-super 12ms
+ ✓ src/components/MrsHighReservationComparisonPanel.test.tsx > BL040 exact selected original hook only > selected freezer only, origin overlay unchanged convenience 27ms
+ ✓ src/components/MrsHighReservationComparisonPanel.test.tsx > BL040 exact selected original hook only > selected freezer only, origin overlay unchanged convenience-open-chilled-trial 18ms
+ ✓ src/components/MrsHighReservationComparisonPanel.test.tsx > BL040 exact selected original hook only > selected freezer only, origin overlay unchanged convenience-board-gondola-trial 12ms
+ ✓ src/components/MrsHighReservationComparisonPanel.test.tsx > BL040 exact selected original hook only > selected freezer only, origin overlay unchanged convenience-mrs060-closed-freezer-trial 12ms
+ ✓ src/components/MrsHighReservationComparisonPanel.test.tsx > BL040 exact selected original hook only > selected freezer only, origin overlay unchanged mini-super 25ms
+ ✓ src/components/MrsHighReservationComparisonPanel.test.tsx > BL040 exact selected original hook only > selected freezer only, origin overlay unchanged mini-super-mpr3-receiving-trial 27ms
+ ✓ src/components/MrsHighReservationComparisonPanel.test.tsx > BL040 exact selected original hook only > selected freezer only, origin overlay unchanged mini-super-rcs612n-bagging-trial 24ms
+ ✓ src/components/MrsHighReservationComparisonPanel.test.tsx > BL040 exact selected original hook only > selected freezer only, origin overlay unchanged mini-super-sar-es90fu-island-trial 25ms
+ ✓ src/components/MrsHighReservationComparisonPanel.test.tsx > BL040 exact selected original hook only > preserves legacy source-specific scopes 30ms
+ ✓ src/components/IntracNsvd2680CheckoutComparison.test.tsx > NSVD 2680 R diagram complete envelope dimensional reference only > four exact original samples show shortage rather than nominal-only fit, preserve all data, pricing and source 367ms
+ ✓ src/components/IntracNsvd2680CheckoutComparison.test.tsx > NSVD 2680 R diagram complete envelope dimensional reference only > stale, wrong identity or modified source fail closed before showing candidate math 76ms
+ ✓ src/components/IntracNsvd2680CheckoutComparison.test.tsx > NSVD 2680 R diagram complete envelope dimensional reference only > preserve legacy cafe and recent bakery/apparel comparisons; no extra sample 65ms
+ ✓ src/components/CheckoutLongRunComparisonPanel.test.tsx > long checkout comparison compact disclosure, separate arithmetic and source prices > exact original source ramen-quick with no authored mutation 58ms
+ ✓ src/components/CheckoutLongRunComparisonPanel.test.tsx > long checkout comparison compact disclosure, separate arithmetic and source prices > exact original source ramen-bs096-width-trial with no authored mutation 20ms
+ ✓ src/components/CheckoutLongRunComparisonPanel.test.tsx > long checkout comparison compact disclosure, separate arithmetic and source prices > exact original source ramen-fryer-extension with no authored mutation 17ms
+ ✓ src/components/CheckoutLongRunComparisonPanel.test.tsx > long checkout comparison compact disclosure, separate arithmetic and source prices > exact original source ramen-hr120bt-cold-access-trial with no authored mutation 14ms
+ ✓ src/components/CheckoutLongRunComparisonPanel.test.tsx > long checkout comparison compact disclosure, separate arithmetic and source prices > exact original source ramen-mihl10-reference-trial with no authored mutation 21ms
+ ✓ src/components/CheckoutLongRunComparisonPanel.test.tsx > long checkout comparison compact disclosure, separate arithmetic and source prices > exact original source ramen-mrycl06-fixed-trial with no authored mutation 181ms
+ ✓ src/components/CheckoutLongRunComparisonPanel.test.tsx > long checkout comparison compact disclosure, separate arithmetic and source prices > exact original source ramen-vtb20-estimated-ticket-trial with no authored mutation 13ms
+ ✓ src/components/CheckoutLongRunComparisonPanel.test.tsx > long checkout comparison compact disclosure, separate arithmetic and source prices > exact original source bakery with no authored mutation 12ms
+ ✓ src/components/CheckoutLongRunComparisonPanel.test.tsx > long checkout comparison compact disclosure, separate arithmetic and source prices > exact original source bakery-workline-width-variants with no authored mutation 25ms
+ ✓ src/components/CheckoutLongRunComparisonPanel.test.tsx > long checkout comparison compact disclosure, separate arithmetic and source prices > exact original source bakery-tre-nb-width-trial with no authored mutation 23ms
+ ✓ src/components/CheckoutLongRunComparisonPanel.test.tsx > long checkout comparison compact disclosure, separate arithmetic and source prices > exact original source bakery-nkb120-display-trial with no authored mutation 23ms
+ ✓ src/components/CheckoutLongRunComparisonPanel.test.tsx > long checkout comparison compact disclosure, separate arithmetic and source prices > fails closed edited/missing level, no numeric/source/alternative rows 23ms
+ ✓ src/components/CheckoutLongRunComparisonPanel.test.tsx > long checkout comparison compact disclosure, separate arithmetic and source prices > preserves prior noodle/SPF and unrelated counter disclosure scopes 176ms
+ ✓ src/components/DimensionReferenceWorkspace.test.tsx > dimension reference workspace SSR candidate only; actual interactions separate > entry is opt-in empty; no seeded normal fixture and no normal export control 46ms
+ ✓ src/components/DimensionReferenceWorkspace.test.tsx > dimension reference workspace SSR candidate only; actual interactions separate > BW selected reference presents actual dimension delta, source and non-registration 16ms
+ ✓ src/components/DimensionReferenceWorkspace.test.tsx > dimension reference workspace SSR candidate only; actual interactions separate > TO reference shows residual 108/80 and price separate from unresolved 8 gaps 18ms
+ ✓ src/components/DimensionReferenceWorkspace.test.tsx > dimension reference workspace SSR candidate only; actual interactions separate > HR sidecar card separates nominal800 and closed833, deficit and other SKU; no normal adoption 18ms
+ ✓ src/components/DimensionReferenceWorkspace.test.tsx > dimension reference workspace SSR candidate only; actual interactions separate > MRS selected reference discloses nominal, closed, open drawing and keeps HOLD & exact old project 49ms
+ ✓ src/components/DimensionReferenceWorkspace.test.tsx > dimension reference workspace SSR candidate only; actual interactions separate > stale/close-confirmation state visible with disabled reference form 9ms
+ ✓ src/lib/dimensionReferenceSidecar.test.ts > dimension-reference sidecar V1, never normal fixtures > uses four exact source-bound readonly candidates, no registration/physical status 3ms
+ ✓ src/lib/dimensionReferenceSidecar.test.ts > dimension-reference sidecar V1, never normal fixtures > BW same-footprint comparison shows -50 mm without substitution or source/BOM mutation 35ms
+ ✓ src/lib/dimensionReferenceSidecar.test.ts > dimension-reference sidecar V1, never normal fixtures > TO500 added reference rectangle gives 108/80 frame residual, not real placed fixture or gap closure 11ms
+ ✓ src/lib/dimensionReferenceSidecar.test.ts > dimension-reference sidecar V1, never normal fixtures > HR-120B3 shows actual closed-depth deficit without treating nominal, route or requirements as fulfilled 23ms
+ ✓ src/lib/dimensionReferenceSidecar.test.ts > dimension-reference sidecar V1, never normal fixtures > MRS closed envelope, source open drawing and price distinct; sidecar only with exact raw source hash 23ms
+ ✓ src/lib/dimensionReferenceSidecar.test.ts > dimension-reference sidecar V1, never normal fixtures > reference rotation uses exact rectangle, not frozen AABB or support 8ms
+ ✓ src/lib/dimensionReferenceSidecar.test.ts > dimension-reference sidecar V1, never normal fixtures > AABB overlap does not imply exact polygon intrusion; local zone geometry uses project offsets 6ms
+ ✓ src/lib/dimensionReferenceSidecar.test.ts > dimension-reference sidecar V1, never normal fixtures > authoritative level hole prevents inside claim 7ms
+ ✓ src/lib/dimensionReferenceSidecar.test.ts > dimension-reference sidecar V1, never normal fixtures > separate reference JSON only; exact reparse, normal doc parser rejects it 7ms
+ ✓ src/lib/dimensionReferenceSidecar.test.ts > dimension-reference sidecar V1, never normal fixtures > reject stale or mismatched snapshot and alternate base raw bytes 7ms
+ ✓ src/lib/dimensionReferenceSidecar.test.ts > dimension-reference sidecar V1, never normal fixtures > reject duplicate/foreign/source override, invalid pose/frame, and any normal support/asset/price fields 16ms
+ ✓ src/lib/dimensionReferenceSidecar.test.ts > dimension-reference sidecar V1, never normal fixtures > reject comparison target with children, unsupported placement and invalid authoritative geometry 6ms
+ ✓ src/lib/dimensionReferenceWorkspaceState.test.ts > isolated dimension reference UI controller > starts blank; pilot is draft only and never mutates base 18ms
+ ✓ src/lib/dimensionReferenceWorkspaceState.test.ts > isolated dimension reference UI controller > TO pilot needs proper sample, reference frame exact 7ms
+ ✓ src/lib/dimensionReferenceWorkspaceState.test.ts > isolated dimension reference UI controller > HR pilot is explicit input only, guarded by real source lineage and exact old fixture placement 23ms
+ ✓ src/lib/dimensionReferenceWorkspaceState.test.ts > isolated dimension reference UI controller > MRS pilot draft only on all eight exact original reservations; stale and altered source fail closed 212ms
+ ✓ src/lib/dimensionReferenceWorkspaceState.test.ts > isolated dimension reference UI controller > rejects blank, exponent and non-finite drafts, uses source ID not free dimensions 1ms
+ ✓ src/lib/dimensionReferenceWorkspaceState.test.ts > isolated dimension reference UI controller > eligible comparison excludes stale/foreign/support targets; preset sets position only 4ms
+ ✓ src/lib/dimensionReferenceWorkspaceState.test.ts > isolated dimension reference UI controller > isolated add/edit/undo/history and valid sidecar import leave normal JSON exact 14ms
+ ✓ src/components/PlanningReservationReference.test.tsx > display-only planning reference prototype > renders a separate immutable BL007 dashed outline at exact original coordinate, not an entity or fit extent 11ms
+ ✓ src/components/PlanningReservationReference.test.tsx > display-only planning reference prototype > retains original rect and marks edited reference, never redraws on another level or missing source 3ms
+ ✓ src/components/PlanningReservationReference.test.tsx > display-only planning reference prototype > OFF only shows the distinct toggle; ON detail shows exact BL007 residual and unconfirmed shortage, no pricing or product commitment 5ms
+ ✓ src/components/PlanningReservationReference.test.tsx > display-only planning reference prototype > shows dimensional trial memos separately without increasing gap count or drawing extra rectangles 3ms
+ ✓ src/components/PlanningReservationReference.test.tsx > display-only planning reference prototype > preserves explicit MREY candidate as unregistered and keeps no-rect gaps as list-only 6ms
+ ✓ src/components/PlanningReservationReference.test.tsx > selection-first reservation panel, no auto focus or placement > compact primary selection before selected result; accessible full list and source collapsed after it 6ms
+ ✓ src/components/PlanningReservationReference.test.tsx > selection-first reservation panel, no auto focus or placement > no implicit initial selection; OFF has no controls or result; edited warning and HOLD remain visible 4ms
+ ✓ src/components/PlanningReservationReference.test.tsx > selection-first reservation panel, no auto focus or placement > BL024 existing detail before full list; RCS old memo content/count accessible without altering data 8ms
+ ✓ src/lib/mrsHighReservationComparison.test.ts > BL040 high MRS source-only comparative arithmetic, no actual fit or registration > matches exact original freezer reservation convenience 45ms
+ ✓ src/lib/mrsHighReservationComparison.test.ts > BL040 high MRS source-only comparative arithmetic, no actual fit or registration > matches exact original freezer reservation convenience-open-chilled-trial 20ms
+ ✓ src/lib/mrsHighReservationComparison.test.ts > BL040 high MRS source-only comparative arithmetic, no actual fit or registration > matches exact original freezer reservation convenience-board-gondola-trial 20ms
+ ✓ src/lib/mrsHighReservationComparison.test.ts > BL040 high MRS source-only comparative arithmetic, no actual fit or registration > matches exact original freezer reservation convenience-mrs060-closed-freezer-trial 37ms
+ ✓ src/lib/mrsHighReservationComparison.test.ts > BL040 high MRS source-only comparative arithmetic, no actual fit or registration > matches exact original freezer reservation mini-super 34ms
+ ✓ src/lib/mrsHighReservationComparison.test.ts > BL040 high MRS source-only comparative arithmetic, no actual fit or registration > matches exact original freezer reservation mini-super-mpr3-receiving-trial 33ms
+ ✓ src/lib/mrsHighReservationComparison.test.ts > BL040 high MRS source-only comparative arithmetic, no actual fit or registration > matches exact original freezer reservation mini-super-rcs612n-bagging-trial 26ms
+ ✓ src/lib/mrsHighReservationComparison.test.ts > BL040 high MRS source-only comparative arithmetic, no actual fit or registration > matches exact original freezer reservation mini-super-sar-es90fu-island-trial 22ms
+ ✓ src/lib/mrsHighReservationComparison.test.ts > BL040 high MRS source-only comparative arithmetic, no actual fit or registration > exact three independently sourced SKUs, closed/open/source-price distinct, lower registered -15 is not substituted 1ms
+ ✓ src/lib/mrsHighReservationComparison.test.ts > BL040 high MRS source-only comparative arithmetic, no actual fit or registration > fail closed for wrong, stale, edited, detached, duplicate and altered original convenience 8ms
+ ✓ src/lib/mrsHighReservationComparison.test.ts > BL040 high MRS source-only comparative arithmetic, no actual fit or registration > fail closed for wrong, stale, edited, detached, duplicate and altered original mini-super 13ms
+ ✓ src/lib/mrsHighReservationComparison.test.ts > BL040 high MRS source-only comparative arithmetic, no actual fit or registration > unrelated scope not offered ramen-quick 4ms
+ ✓ src/lib/mrsHighReservationComparison.test.ts > BL040 high MRS source-only comparative arithmetic, no actual fit or registration > unrelated scope not offered bakery 3ms
+ ✓ src/lib/mrsHighReservationComparison.test.ts > BL040 high MRS source-only comparative arithmetic, no actual fit or registration > unrelated scope not offered cafe-compact 5ms
+ ✓ src/lib/mrsHighReservationComparison.test.ts > BL040 high MRS source-only comparative arithmetic, no actual fit or registration > unrelated scope not offered apparel 3ms
+
+ Test Files  8 passed (8)
+      Tests  83 passed (83)
+   Start at  12:34:42
+   Duration  21.24s (transform 6.60s, setup 0ms, import 16.47s, tests 2.85s, environment 1ms)
+

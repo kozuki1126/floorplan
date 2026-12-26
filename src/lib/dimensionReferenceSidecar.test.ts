@@ -25,12 +25,13 @@ async function create(d:FloorplanDocument,entries:unknown){return value(await cr
 async function measure(d:FloorplanDocument,s:DimensionReferenceSidecar){return value(await measureDimensionReferenceSidecar(s,raw(d),d));}
 
 describe('dimension-reference sidecar V1, never normal fixtures',()=>{
- it('uses only three exact source-bound readonly candidates, no registration/physical status',()=>{
-  expect(catalog.map(x=>x.candidateKey)).toEqual(['bw186n','to500-sa1208','hr120b3']);
+ it('uses four exact source-bound readonly candidates, no registration/physical status',()=>{
+  expect(catalog.map(x=>x.candidateKey)).toEqual(['bw186n','to500-sa1208','hr120b3','mrs180fwtr2']);
   expect(catalog.map(x=>[x.nominalMm,x.modelClosedBoundsMm,x.referencePriceExTaxYen,x.visual,x.adoption,x.realOccupiedMm])).toEqual([
    [[1800,600,800],[-900,-300,0,900,300,800],88000,'HOLD','not-registered',null],
    [[412,570,700],[-206,-285,0,206,285,700],190000,'HOLD','not-registered',null],
    [[1200,800,1910],[-600,-433,0,600,400,1910],1463000,'HOLD','not-registered',null],
+   [[1800,650,1900],[-900,-371.75,0,900,371.75,1900],2314000,'HOLD','not-registered',null],
   ]);
   expect(Object.isFrozen(catalog)&&catalog.every(x=>Object.isFrozen(x)&&Object.isFrozen(x.nominalMm)&&Object.isFrozen(x.modelClosedBoundsMm))).toBe(true);
  });
@@ -65,6 +66,18 @@ describe('dimension-reference sidecar V1, never normal fixtures',()=>{
   expect(doc.fixtures).toHaveLength(22);expect(doc.project.planningReference!.gaps).toHaveLength(5);expect([r.fulfillment,r.physicalCertification,r.defaultExport]).toEqual([false,false,false]);
   const file=value(await exportDimensionReferenceSidecar(s,before,doc));expect(parseDocument(file)).toBeNull();expect(value(await parseDimensionReferenceSidecar(file,before,doc))).toEqual(s);
   expect(await createDimensionReferenceSidecar(before,doc,[{...entry,nearSha256:bw.nearSha256}])).toEqual({ok:false,reason:'source-mismatch'});expect(raw(doc)).toBe(before);
+ });
+ it('MRS closed envelope, source open drawing and price distinct; sidecar only with exact raw source hash',async()=>{
+  const doc=buildBusinessSampleDocument(JSON.parse(bakeryText).scenes.find((s:{id:string})=>s.id==='convenience')).document,before=raw(doc),c=catalog.find(x=>x.candidateKey==='mrs180fwtr2')!;
+  expect(c).toMatchObject({nearSha256:'90bd5b655836c3067990709b69d5b315ff2a25b9acbb9f6273d808054c57143d',nearByteLength:166344,rawArchiveBlob:'2ff2b5955f86133b05d855fa7b2ca0b0e2ed5916',sourceOpenDrawingDepthMm:1262,sourceOpenDrawingAngleDeg:110,sourceOpenLateralReferenceMm:227,sourceAdjustHeightMinMm:1895,sourceAdjustHeightMaxMm:1910,realOccupiedMm:null,operatingClearanceMm:null});
+  const e:ReferenceEntry={id:'ref:mrs',candidateKey:'mrs180fwtr2',nearSha256:c.nearSha256,levelId:'level_ground',xMm:10425,yMm:3878.25,rotationDeg:90,frameMm:[10900,2550,850,3400]};
+  const s=await create(doc,[e]),[m]=await measure(doc,s);expect(m.modelClosedMm).toEqual([1800,743.5,1900]);
+  for(const [k,n] of Object.entries({minX:10953.25,maxX:11696.75,minY:3350,maxY:5150}))expect(m.aabbMm[k as keyof typeof m.aabbMm]).toBeCloseTo(n,6);
+  m.frame!.sizeResidualMm.forEach((n,i)=>expect(n).toBeCloseTo([106.5,1600][i],6));expect(m.frame).toMatchObject({containsAabb:true,scope:'conceptual-frame-not-clearance'});expect(m.candidateReferencePrice).toMatchObject({yen:2314000,scope:'manufacturer-ex-tax-reference-not-budget'});
+  expect([m.fulfillment,m.physicalCertification,m.defaultExport]).toEqual([false,false,false]);expect(doc.fixtures).toHaveLength(30);expect(doc.project.planningReference!.gaps).toHaveLength(5);
+  const file=value(await exportDimensionReferenceSidecar(s,before,doc));expect(parseDocument(file)).toBeNull();expect(value(await parseDimensionReferenceSidecar(file,before,doc))).toEqual(s);
+  expect(await createDimensionReferenceSidecar(before,doc,[{...e,nearSha256:bw.nearSha256}])).toEqual({ok:false,reason:'source-mismatch'});
+  expect(await createDimensionReferenceSidecar(before,doc,[{...e,sourceOpenDrawingDepthMm:1262}])).toEqual({ok:false,reason:'invalid-sidecar'});expect(raw(doc)).toBe(before);
  });
  it('reference rotation uses exact rectangle, not frozen AABB or support',async()=>{
   const doc=base(),s=await create(doc,[{...bwEntry,xMm:3000,yMm:2000,rotationDeg:90,comparisonFixtureId:undefined}].map(x=>Object.fromEntries(Object.entries(x).filter(([,v])=>v!==undefined))));

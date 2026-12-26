@@ -42,6 +42,12 @@ describe('dimension reference workspace SSR candidate only; actual interactions 
   for(const t of ['既存未配置要件 5件','HR-120B3','HR-120BT','1,200×833×1,910','公称 1,200×800×1,910','固定閉取手＋33mm','±0 / +150 / ±0','+200 / -83','+50 / +150 / +50 / -133','1,463,000円','未採用・視覚HOLD','仮枠外','元の設備要求は未充足','閉参考','HR-120B3 深型比較を入力'])expect(text).toContain(t);
   expect(text).not.toContain('実寸確認済み');expect(JSON.stringify(doc)).toBe(raw);expect(doc.fixtures).toHaveLength(22);
  });
+ it('MRS selected reference discloses nominal, closed, open drawing and keeps HOLD & exact old project',async()=>{
+  const doc=buildBusinessSampleDocument(JSON.parse(bakeryText).scenes.find((x:{id:string})=>x.id==='mini-super')).document,raw=JSON.stringify(doc),draft=pilotDraft(doc,'mrs180fwtr2')!,entry=value(entryFromDraft(draft,'ref:r1')),version=value(await referenceVersionForEntries(raw,doc,[entry]));
+  const text=renderToStaticMarkup(<DimensionReferenceWorkspaceView doc={doc} draft={draft} selectedId={entry.id} version={version} loading={false} stale={false} error="" canUndo={true} confirmClose={false} {...callbacks}/>);
+  for(const t of ['MRS-180FWTR2','未採用・視覚HOLD','1,800×743.5×1,900','公称 1,800×650×1,900','開図D 1,262 mm（資料）','開図資料値（離隔ではない）','110°','横方向資料 227 mm','調整高資料値（未実装）','+2,000 / +256.5','2,314,000円','既存未配置要件 9件','MRS-180FWTR2 冷凍枠の参考を入力','元の設備要求は未充足'])expect(text).toContain(t);
+  expect(text).not.toContain('実寸確認済み');expect(text).not.toContain('GLB 3Dモデル');expect(doc.fixtures).toHaveLength(60);expect(JSON.stringify(doc)).toBe(raw);
+ });
  it('stale/close-confirmation state visible with disabled reference form',()=>{
   const doc=bakery(),draft=blankReferenceDraft('level_ground');const s=renderToStaticMarkup(<DimensionReferenceWorkspaceView doc={doc} draft={draft} loading={false} stale={true} error="" canUndo={false} confirmClose={true} {...callbacks}/>);
   expect(s).toContain('基準図面が更新されました');expect(s).toContain('保存・変更を停止');expect(s).toContain('参照だけ破棄して閉じる');expect(s).toContain('<fieldset disabled=""');

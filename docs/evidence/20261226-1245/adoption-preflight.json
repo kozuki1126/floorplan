@@ -1,0 +1,185 @@
+{
+  "scope": "development branch only: original BL040 source comparison and opt-in MRS sidecar dimensional references, no normal registration/placement, no thermal/installation/fit/operation or production claims",
+  "ready": true,
+  "srcBefore": 963,
+  "srcAfter": 967,
+  "runtimeBuild": "5a19370d71ff8628b67f50ebc6a5818c37c52357410eb4254647d9e4670aeaa3",
+  "fullFiles": 354,
+  "fullTests": 3761,
+  "docIndexes": 315,
+  "titleWarnings": 0,
+  "bl040Actual": {
+    "A0-1440": {
+      "checks": 174,
+      "sha": "b59ca834ea8da85c2d7c884c2aefeb1c578c8fb9c359375a3babf19a5ee337fe"
+    },
+    "B-1440": {
+      "checks": 555,
+      "sha": "e9b470bfc3ae36c9d6896e51f928344c1cd29f735ab9d8f759ad3300755e107c"
+    },
+    "A1-1440": {
+      "checks": 190,
+      "sha": "7e24dc3938858f892897ccf7d3e32c8c44433f0b318141ed7bacda243e490dcd"
+    },
+    "A0-320": {
+      "checks": 38,
+      "sha": "522324c66bed93cc4067b53706dc3250ead510d08220c05723bbeebcf6adae7a"
+    },
+    "B-320": {
+      "checks": 132,
+      "sha": "33adc4eeff3f488e18e714874d2b1aea33bf7d3e451dcf963197cb5f57eef4fd"
+    },
+    "A1-320": {
+      "checks": 42,
+      "sha": "18f598aee4500ed37a5cfb0ea324028e53ba9c47f60d8187b02f1a6caa993e80"
+    },
+    "A0-390": {
+      "checks": 38,
+      "sha": "3b30c991e106355095c9cc55665de4d0669165754517d7806ee19ec23d0e26b9"
+    },
+    "B-390": {
+      "checks": 132,
+      "sha": "a37c3dc70bfc89646d14a3f73a645057699220d460743799fc0cce00832c6dcf"
+    },
+    "A1-390": {
+      "checks": 42,
+      "sha": "7cf192bc443a442293c7620c1730ebd64fc241640496525e286e9c2b2ecfb29f"
+    }
+  },
+  "sidecarRepresentative": {
+    "A0-1440-convenience": {
+      "checks": 29,
+      "sha": "ce6be59b5de0b686ad53a0e0002671254bad89df4ae0301d3180ac4758670565"
+    },
+    "B-1440-convenience": {
+      "checks": 84,
+      "sha": "348e97d980dd5b47aec8c419d9d77b1261855897331a8a2f62c71f2b867d933f"
+    },
+    "A0-1440-mini-super": {
+      "checks": 29,
+      "sha": "a5610529dd5f10c6198551d41ea0138df276d09eb3d6616249c93e2c7c5e0096"
+    },
+    "B-1440-mini-super": {
+      "checks": 84,
+      "sha": "f137dc41fa5c97cdc39eff4a09ad6fc98d79063b70f80dc72993a5ac131a23d1"
+    },
+    "A0-320-convenience": {
+      "checks": 29,
+      "sha": "e0a2e64030b14f5208df088902dd9eb6f66953d1cd75f3078c1491f453f7ebcf"
+    },
+    "B-320-convenience": {
+      "checks": 84,
+      "sha": "7ee8653ad48b1498b1d6c2f8027c87036ef0cb087a45ee0f9de84f45e208de74"
+    },
+    "A0-320-mini-super": {
+      "checks": 29,
+      "sha": "1ca17b77f2ed481da840d4e13c431ac971b01015b2833be36e42e25b20f19cb6"
+    },
+    "B-320-mini-super": {
+      "checks": 84,
+      "sha": "25de2a5218273019997720aaaeecdf435483dcffc71c480038333e4ed277e0e3"
+    }
+  },
+  "sidecarCross6Exports": {
+    "1440-convenience": "dfabeb5943c8a116f376fef310a5bb70db069f7f246d62ab1f9a35d425ba8c5f",
+    "1440-mini-super": "09206c6d71be93ddb918199f6d89d56184bea757ebb46073c5916bcb656c84c8",
+    "320-convenience": "d0dad38f3272f11d12a0accbf54ad01b025e2053fba53005d638000272360034",
+    "320-mini-super": "7970c3813bedb98ae7000231c5bc6ebdf1ac2e5215cf55bd4036fae0ac7f91fb"
+  },
+  "sidecarOtherSixSourceScopeOnly": {
+    "1440-convenience-open-chilled-trial": {
+      "checks": 42,
+      "sha": "e65826e7c3c51078979254a58db15028abd524499ff1e53fdc3bcc4cb0f24806"
+    },
+    "1440-convenience-board-gondola-trial": {
+      "checks": 42,
+      "sha": "038e6b4ccd65d9bfbfb27339db77f0ab6026f350448516cd084f3cec3c5a5a53"
+    },
+    "1440-convenience-mrs060-closed-freezer-trial": {
+      "checks": 42,
+      "sha": "601d6d71b92e9d717cfbed0683b66bf84ca6897c750b630c1113bd842fc2907b"
+    },
+    "320-mini-super-mpr3-receiving-trial": {
+      "checks": 42,
+      "sha": "2393b9a4e187f7bbe4bb1fbb7e77917e5e16007a07d7f6a4785abd518e8b9fa5"
+    },
+    "320-mini-super-rcs612n-bagging-trial": {
+      "checks": 42,
+      "sha": "6548f18f2c0d551ad5606b61d1abebeabdf18080858d4cf4a8129a20d2e12ca2"
+    },
+    "320-mini-super-sar-es90fu-island-trial": {
+      "checks": 42,
+      "sha": "556839f125c5a12a22faebf688d68afac809e8517e37e4c2a69da2460c881a53"
+    }
+  },
+  "sourceChanges": [
+    {
+      "path": "src/components/DimensionReferenceWorkspace.test.tsx",
+      "beforeSha256": "45c975d60b50bbb1e0ea093bac0f1b31b403e199fb2a98d1cff6fb5a819a3544",
+      "afterSha256": "a862126afe8ef4ae05b6b822dc8e971ae0cddab749ad7031a0d538d7ecf0de79",
+      "gitBlob": "9b81d108eaf5622521e43d5149c00a5f94cd438b"
+    },
+    {
+      "path": "src/components/DimensionReferenceWorkspace.tsx",
+      "beforeSha256": "8b555c068038a23ceaf5c7c2d45c177dfbc9afba2d037c50da37a4deb65ef674",
+      "afterSha256": "3e4ca7ca40ae1db4b865589c3f8185a7bcabcef4d9db8070b51e2b30fb830a18",
+      "gitBlob": "ec32754e19b127c6e5731f5bd36e14dfda12db1f"
+    },
+    {
+      "path": "src/components/MrsHighReservationComparisonPanel.test.tsx",
+      "beforeSha256": null,
+      "afterSha256": "7ed6072dcfdbfe55256b4763ea6272835957dbfcc80a1db53ac51a17078d3171",
+      "gitBlob": "104d508ec33b81f4acbebf31c1281f66bacc46de"
+    },
+    {
+      "path": "src/components/MrsHighReservationComparisonPanel.tsx",
+      "beforeSha256": null,
+      "afterSha256": "4d72f7dd6838e72e3d1180e999aed1e13adc7ac1f12cbc594faad954385352c8",
+      "gitBlob": "157e2d2617ee0a21b617dd2f62cf3111e331ad1b"
+    },
+    {
+      "path": "src/components/PlanningReservationReference.tsx",
+      "beforeSha256": "bfe666735dbc16c321680ad36d540f969bc4eb350c0c5522300026abf2aa8373",
+      "afterSha256": "9f95335b6a4b440dae6a6f928d2524bbfcb210826f8b4f17423dc047e86474cd",
+      "gitBlob": "cda680b5f5a68eb406c74b91ce3ba1866ad466fb"
+    },
+    {
+      "path": "src/lib/dimensionReferenceSidecar.test.ts",
+      "beforeSha256": "20063196cbe23b21a7b6005832cf81bd8ebb75c0922faf28e0acec9ad448497b",
+      "afterSha256": "15e109ecc9c885fb22906d4ec01828b918361cd840b46163cdc73cc23078c0ee",
+      "gitBlob": "41b8e5a00a11a8fd2971afb1de31398959e09402"
+    },
+    {
+      "path": "src/lib/dimensionReferenceSidecar.ts",
+      "beforeSha256": "1ce3b423227cc899b1b6b328b09af01b1a9e328284f812848a370652a2066ce2",
+      "afterSha256": "e4d95fc560483fa8dc9139b57f30ab92810ad844af9296b6fbd0220cace79ff1",
+      "gitBlob": "43ecc745d2479965fc4db22d513a0df68be79c23"
+    },
+    {
+      "path": "src/lib/dimensionReferenceWorkspaceState.test.ts",
+      "beforeSha256": "7fe3498ac25c430110e0233798540762e0fab1d8b3b3c6c255eccc0cf9f7d691",
+      "afterSha256": "5af6af474b0bdf025b48bab4bde94877847804ebb7ee68dd725ec74dfe8cae9b",
+      "gitBlob": "2dbf29506c5829d6c070f65a7963fcf9f1a46763"
+    },
+    {
+      "path": "src/lib/dimensionReferenceWorkspaceState.ts",
+      "beforeSha256": "ee06b0d59dfba23d60481e3f33461e1a4e9291eed218c7878a127f391377d99d",
+      "afterSha256": "aa7ce429d9ca529a0a2a155c3c70978f520107a0d9c69370824b5dfcf960a0fa",
+      "gitBlob": "f6aa65b1b3b3d3baad0eb2b7201bbf72612fe9c4"
+    },
+    {
+      "path": "src/lib/mrsHighReservationComparison.test.ts",
+      "beforeSha256": null,
+      "afterSha256": "b196d6e1c5cf82f2b74fbe11ddcabd332f93faa229a1b03f01e5c403b6e6a3dc",
+      "gitBlob": "7cd87a721c6dba6e0b588d2aba434eb1dc608432"
+    },
+    {
+      "path": "src/lib/mrsHighReservationComparison.ts",
+      "beforeSha256": null,
+      "afterSha256": "1c3c5f40c84ed0a4fb1e8d5113629efd659bc091df99e5807920259023aeb297",
+      "gitBlob": "be01c4c7fd1c6d429439b4f86fcf4748c5bc0256"
+    }
+  ],
+  "ledgerBacklogUnchanged": true,
+  "mobileNumericWrapVisualImprovementPending": true
+}
