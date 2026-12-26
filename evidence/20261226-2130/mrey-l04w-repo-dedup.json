@@ -1,0 +1,107 @@
+{
+  "scope": "read-only exact literal SKU leads; no modeling, registration, or demand changes",
+  "searchedRoots": [
+    "src",
+    "assets/catalog",
+    "assets/pilots",
+    "evidence",
+    "docs"
+  ],
+  "stats": {
+    "files_indexed": 5902,
+    "text_read": 2982,
+    "zip_indexed": 1682,
+    "zip_member_names_indexed": 36975,
+    "zip_metadata_read": 5616,
+    "zip_metadata_skipped": 51,
+    "zip_unreadable": 8,
+    "split_or_other_archives_not_reconstructed": 1
+  },
+  "unreadable": [
+    {
+      "path": "evidence/2026-12-26/bw186n-layout-trial-static.zip",
+      "reason": "BadZipFile"
+    },
+    {
+      "path": "evidence/2026-12-26/usf-wire-roughness-one-factor-static.zip",
+      "reason": "BadZipFile"
+    },
+    {
+      "path": "evidence/20261225-bl042-b2/BL042-C1-C2-C3-alternative-plan.zip",
+      "reason": "BadZipFile"
+    },
+    {
+      "path": "evidence/20261225-bl042-b2/BL042-C3a-macro-timeout-HOLD.zip",
+      "reason": "BadZipFile"
+    },
+    {
+      "path": "evidence/20261226-next-priority-static/fixture-locator-static.zip",
+      "reason": "BadZipFile"
+    },
+    {
+      "path": "evidence/mrey-l06/source-plan-static.zip",
+      "reason": "BadZipFile"
+    },
+    {
+      "path": "docs/evidence/20261226-frontage-fl-chain-source.zip",
+      "reason": "BadZipFile"
+    },
+    {
+      "path": "docs/evidence/20261226-lg90-60ra-source-dossier.zip",
+      "reason": "BadZipFile"
+    }
+  ],
+  "results": {
+    "MREY-L04W": {
+      "count": 3,
+      "hits": [
+        {
+          "kind": "text",
+          "path": "src/components/NoodlePlanningComparisonPanel.test.tsx",
+          "snippet": "rkup).toContain('https://www.maruzen-kitchen.co.jp/pdf/syouninzu/MREY-L04W.pdf');   const result=noodlePlanningComparison(ref,gap,doc.project,'original-layout'"
+        },
+        {
+          "kind": "text",
+          "path": "src/lib/noodlePlanningComparison.test.ts",
+          "snippet": ")).toEqual([    ['MREY-L06',[300,50],null,'not-specified'],    ['MREY-L04W',[500,50],null,'not-specified'],    ['MREY-L04',[300,200],null,'not-specified'],    "
+        },
+        {
+          "kind": "text",
+          "path": "src/lib/noodlePlanningComparison.ts",
+          "snippet": "rawingNo:'06787',modelState:'raw-pass-visual-hold'}),  row({sku:'MREY-L04W',nominalBodyMm:[400,600,800],backGuardTopMm:950,baskets:4,tankLitres:28,heatSource:'"
+        }
+      ]
+    },
+    "MRS-120FWTR2": {
+      "count": 4,
+      "hits": [
+        {
+          "kind": "text",
+          "path": "src/components/MrsHighReservationComparisonPanel.test.tsx",
+          "snippet": "   for(const [sku,w,price]of [['MRS-060FWSR2',600,'1,044,000'],['MRS-120FWTR2',1200,'1,755,000'],['MRS-180FWTR2',1800,'2,314,000']]as const){    expect(markup).to"
+        },
+        {
+          "kind": "text",
+          "path": "src/lib/mrsHighReservationComparison.test.ts",
+          "snippet": ",276,1,6,1044000,'source-only','not-modelled',false],    ['120','MRS-120FWTR2',[1200,650,1900],[1200,743.5,1900],[1100,525,1382],616,2,12,1755000,'source-only','n"
+        },
+        {
+          "kind": "text",
+          "path": "src/lib/mrsHighReservationComparison.ts",
+          "snippet": ",600,500,276,1,1044000,12651,'source-only'),  '120':stock('120','MRS-120FWTR2',1200,1100,616,2,1755000,12653,'source-only'),  '180':stock('180','MRS-180FWTR2',180"
+        },
+        {
+          "kind": "text",
+          "path": "docs/BUSINESS_MODELING_NEXT6_TENANT_CHECKPOINT_20261226_2124.md",
+          "snippet": "aw/whole visual HOLD、MRS-060FWSR2高1900 source-only。次の **具体的未生成候補 MRS-120FWTR2**（既存source-only比較あり、制作重複は改めて確認）。2026-12-26確認メーカー個別頁 https://www.galilei.co.jp/produc"
+        }
+      ]
+    }
+  },
+  "limits": [
+    "case-insensitive literal matching, not aliases",
+    "archive member names indexed; only bounded metadata text read",
+    "split/other archives not reconstructed; consult exact manifest",
+    "no hit is not proof of ungenerated; source + registry + archive identity required"
+  ]
+}
