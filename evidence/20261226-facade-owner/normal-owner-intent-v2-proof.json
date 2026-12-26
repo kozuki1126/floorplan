@@ -1,0 +1,34 @@
+{
+  "stage": {
+    "rootCount": 1052,
+    "stageCount": 1054,
+    "new": {
+      "lib/normalFacadeOwnerIntent.test.ts": "ef1bef99e45e2a52511fd81ad3449448868e1fc907cca7fdd4fd73bbcdd390d7",
+      "lib/normalFacadeOwnerIntent.ts": "c2c83a4adb0b26e5025879e8ad37d0210fd5edbe6555d1f7c9bb16d71bf43db5"
+    },
+    "missing": [],
+    "changedExisting": [],
+    "v1v2Changed": {
+      "lib/normalFacadeOwnerIntent.ts": [
+        "5ba7e376afa42b7a40631c7afa2216c925ac123f702d78a070d229ab14062333",
+        "c2c83a4adb0b26e5025879e8ad37d0210fd5edbe6555d1f7c9bb16d71bf43db5"
+      ]
+    },
+    "sourceManifestSha256": "9035fddeef5f5155ee631e9f4c481371b8071152bccb13b583cd63eee702058b"
+  },
+  "base": "adopted E1 71dd5737, src1052",
+  "candidateSourceGit": "1e1db5987accae2378908cdf23f45d5cb238f099",
+  "testGit": "e00e7105bcfc78091eed36d91ed28b5f88b91beb",
+  "v1": {
+    "sourceGit": "8cdfa5bccdef73eea2185bcb2d582ea4eed06664",
+    "target": "1 file, 8 passed, 1.23s",
+    "tsc": "HOLD TS7006 line130 parameter r implicit any"
+  },
+  "v2": {
+    "onlyTypeAnnotation": "x.retainedRects.some((r:R)=>!rectOk(r))",
+    "target": "1 file, 8 passed, 2.89s",
+    "appTscExitCode": 0
+  },
+  "scope": "Both success states geometryAdmission:false, neverNormalAdmission:true; no actual app source hook; M12 archived HOLD unchanged",
+  "nextPlan": "f65a719367ff062fb248b0df5bc2339412b815d8"
+}
