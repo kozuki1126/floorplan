@@ -1,0 +1,75 @@
+"""Named ordinary A3 event gate after independent tenant coordination action.
+A0/B both exact frozen source; 2 source cases 1440. No perf/global JIS claim."""
+import argparse,hashlib,json,re,traceback,threading,http.server,socketserver,functools
+from pathlib import Path
+from playwright.sync_api import sync_playwright,expect
+P=argparse.ArgumentParser();P.add_argument('--out',type=Path,required=True);P.add_argument('--chrome',type=Path,required=True);a=P.parse_args()
+W=Path('/workspace/scratch/ccdb7c42ce26');base=W/'vt-tbse-actual-base1090-2143';candidate=W/'tenant-opening-coordination-public-v5-current1095';prior=W/'tenant-opening-coordination-public-actual-A0-2157';pos=W/'tenant-opening-coordination-public-actual-B-v5-2207'
+H=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+def inventory(p):return hashlib.sha256(json.dumps({str(f.relative_to(p)):H(f)for f in (p/'src').rglob('*')if f.is_file()},sort_keys=True,separators=(',',':')).encode()).hexdigest()
+assert inventory(base)=='fd659370d98637ff96ac07cf09837e7201afed8cc68c7efe9364df9a974599a8' and inventory(candidate)=='ef39648c40add04db1c9ed9894b7fade399d04b295a4e4321f38ed7f621c9990'
+assert H(base/'dist/index.html')=='879a730600dd0f2f4ccac0d2b80021ca65fd2c8e30e341d776c6b6e63034f01a' and H(candidate/'dist/index.html')=='00d223a8724e2066789b286f076ab1d3804ae76ac8551f156f655fd6c7b55b35'
+assert H(a.chrome)=='78af8b346e62fd075f14f898754c867a217302095cac0efb5560f9307aff3121'
+assert H(prior/'receipt.json')=='9589ebb0ccebcd5eca77d63d742d53bbddeb2189ec1b1c3e2f52473f9a859339' and H(pos/'receipt.json')=='6bb2c3f240dbaac30ab9722779138cd5e2dc3968db5ffd94eb167d55a87e6d69'
+assert H(pos/'direct-replay-receipt.json')=='44930b22b8662878d1690cb4ba906f15e4819bd18ed767b0a34e20c25b16e0be'
+pr=json.loads((prior/'receipt.json').read_text());pp=json.loads((pos/'receipt.json').read_text());assert pr['pass'] and pp['pass']
+a.out.mkdir(parents=True,exist_ok=False);R={'scope':'named ordinary A3 worker and export-event before/after after explicit independent SVG only; not global speed/JIS','width':1440,'cases':['inline','changed'],'arms':['A0','B'],'status':'HOLD','runs':{}}
+def persist():(a.out/'receipt.json').write_text(json.dumps(R,ensure_ascii=False,indent=2))
+class Quiet(http.server.SimpleHTTPRequestHandler):
+ def log_message(self,*_):pass
+servers={}
+for arm,root in [('A0',base),('B',candidate)]:
+ s=socketserver.TCPServer(('127.0.0.1',0),functools.partial(Quiet,directory=str(root/'dist')));threading.Thread(target=s.serve_forever,daemon=True).start();servers[arm]=s
+def run(browser,case,arm):
+ key=case+'/'+arm;d=a.out/case/arm;d.mkdir(parents=True);r={'checks':{},'events':{},'hashes':{},'errors':[]};R['runs'][key]=r
+ inp=prior/(case+'-input.json');assert H(inp)==pr['inputs'][case]
+ priorpdf=prior/case/'1440/before.pdf';priorjson=prior/case/'1440/before.json';ref=pos/case/'1440/reference.svg'
+ assert H(priorpdf)==pr['runs'][case+'/1440']['hashes']['before.pdf'] and H(priorjson)==pr['runs'][case+'/1440']['hashes']['before.json'] and H(ref)==pp['runs'][case+'/1440']['hashes']['reference.svg']
+ ctx=browser.new_context(viewport={'width':1440,'height':900},accept_downloads=True);pg=ctx.new_page();pg.clock.set_fixed_time(pr['clock']);pg.set_default_timeout(25000);pg.on('pageerror',lambda e:r['errors'].append(str(e)))
+ pg.add_init_script("window.__openingA3Events=[];for(const name of ['floorplan:export-performance','floorplan:drawing-pdf-performance'])window.addEventListener(name,e=>window.__openingA3Events.push({name,detail:e.detail,at:performance.now()}));")
+ def c(k,v):r['checks'][k]=bool(v);persist();assert v,k
+ def output():q=pg.locator('.right-panel');expect(q).to_be_visible();q.get_by_role('tab',name='出力',exact=True).click();return q
+ def save(loc,name):
+  expect(loc).to_have_count(1);expect(loc).to_be_enabled()
+  with pg.expect_download(timeout=30000)as e:loc.click()
+  f=d/name;e.value.save_as(str(f));r['hashes'][name]=H(f);persist();return f
+ def named_a3(tag):
+  q=output().locator('[data-role=standard-plan-exports]');button=q.get_by_role('button',name=re.compile('^A3設計図PDF'))
+  offset=pg.evaluate('window.__openingA3Events.length');f=save(button,tag+'.pdf')
+  events=pg.evaluate(f'window.__openingA3Events.slice({offset})');r['events'][tag]=events;persist()
+  worker=[e['detail']for e in events if e['name']=='floorplan:drawing-pdf-performance'];public=[e['detail']for e in events if e['name']=='floorplan:export-performance'and e['detail'].get('label')=='A3設計図PDF']
+  c(tag+' one actual ordinary worker event',len(worker)==1 and worker[0]['mode']=='worker' and worker[0]['requestId']>=0 and not worker[0].get('error'))
+  c(tag+' actual worker 15000ms bounded',0<worker[0]['totalDurationMs']<=15000)
+  c(tag+' named public busy-painted→complete',len(public)==2 and [e['phase']for e in public]==['busy-painted','complete'] and public[0]['elapsedMs']<=public[1]['elapsedMs']<=15000)
+  c(tag+' exact prior ordinary PDF bytes',f.read_bytes()==priorpdf.read_bytes())
+  return f
+ try:
+  pg.goto('http://127.0.0.1:'+str(servers[arm].server_address[1]));q=output();q.locator('input[type=file][accept*="json"]').set_input_files(str(inp));pg.get_by_role('button',name='読み込んで置き換える',exact=True).click()
+  beforejson=save(output().locator('[data-role=standard-plan-exports]').get_by_role('button',name=re.compile('^JSON')),'before.json');c('actual saved source exact prior',beforejson.read_bytes()==priorjson.read_bytes())
+  before=named_a3('before')
+  fold=output().locator('[data-role=tenant-opening-coordination-disclosure]')
+  if arm=='A0':c('baseline no action',fold.count()==0)
+  else:
+   expect(fold).to_have_count(1);fold.locator(':scope>summary').click();form=fold.locator('[data-role=tenant-opening-coordination-form]');expect(form).to_be_visible()
+   form.get_by_label('照合する概念出入口',exact=True).select_option('["e2","layout-a","entry-a"]');form.get_by_label('照合する登録開口',exact=True).select_option('["wall-a","opening-a"]');form.get_by_role('checkbox',name='境界を壁芯として比較（参考）').check();form.get_by_label('登録開口の所有区分').select_option('landlord');form.get_by_label('登録開口の出典').fill('合成QA参照・承認なし')
+   button=form.get_by_role('button',name='照合図SVGを保存',exact=True);expect(button).to_be_enabled();offset=pg.evaluate('window.__openingA3Events.length');f=save(button,'reference.svg')
+   c('actual independent reference exact prior public SVG',f.read_bytes()==ref.read_bytes());c('reference generates no ordinary A3/normal export events',pg.evaluate(f'window.__openingA3Events.slice({offset})')==[])
+   fold.locator(':scope>summary').click();expect(form).to_have_count(0)
+  after=named_a3('after');c('before after ordinary PDF byte exact',before.read_bytes()==after.read_bytes())
+  afterjson=save(output().locator('[data-role=standard-plan-exports]').get_by_role('button',name=re.compile('^JSON')),'after.json');c('before after saved source byte exact',beforejson.read_bytes()==afterjson.read_bytes())
+  c('AOP2 stock disclosure unchanged',output().locator('[data-role=architectural-opening-disclosure]').count()==1);c('zero errors',not r['errors']);r['outcome']='PASS';persist()
+ except Exception:
+  r['failure']=traceback.format_exc();r['allEvents']=pg.evaluate('window.__openingA3Events.slice()');pg.screenshot(path=str(d/'HOLD.png'));persist();raise
+ finally:ctx.close()
+try:
+ with sync_playwright()as pw:
+  browser=pw.chromium.launch(executable_path=str(a.chrome),headless=True,args=['--no-sandbox','--disable-gpu','--disable-webgl','--disable-dev-shm-usage']);assert browser.version=='158.0.8127.0'
+  for case in R['cases']:
+   for arm in R['arms']:run(browser,case,arm)
+   d=a.out/case;assert (d/'A0/before.pdf').read_bytes()==(d/'B/before.pdf').read_bytes()==(d/'B/after.pdf').read_bytes();R['runs'][case+'/B']['checks']['cross ordinary A3 exact']=True;persist()
+  browser.close()
+ R['status']='PASS_SCOPED_ORDINARY_A3_REFERENCE_NONINTERFERENCE'
+finally:
+ for s in servers.values():s.shutdown()
+ persist()
+print(json.dumps({'status':R['status'],'runs':len(R['runs']),'checks':sum(sum(r['checks'].values())for r in R['runs'].values())},ensure_ascii=False));raise SystemExit(0 if R['status'].startswith('PASS')else 1)
