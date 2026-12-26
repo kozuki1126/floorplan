@@ -1,3 +1,5 @@
+import { useState } from 'react';
+import './ValidationRuleIdCompact.css';
 import { AlertTriangle, CheckCircle2, Crosshair, Info, OctagonAlert, WandSparkles } from 'lucide-react';
 import type { ValidationIssue, ValidationResult } from '../types';
 import type { AnalysisScopeInfo } from '../lib/analysis';
@@ -56,11 +58,18 @@ export function ValidationPanel({ result, pending = false, scope, onScopeChange,
       || first.index - second.index
     ));
   const navigableCount = orderedIssues.filter((item) => item.navigable).length;
+  // Presentation-only diagnostic disclosure: no validation/source or project mutations.
+  const [showRuleIds, setShowRuleIds] = useState(false);
+  const hasRuleIds = orderedIssues.some(({ issue }) => Boolean(issue.category && issue.ruleId));
 
   return (
     <div className="validation">
       <section className="panel-block" aria-label="検証範囲">
-        <div className="block-header"><h2>検証範囲</h2><span className="rule-tag">{scope.label}</span></div>
+        <div className={hasRuleIds ? 'block-header validation-rule-id-header' : 'block-header'}><h2>検証範囲</h2><span className="rule-tag">{scope.label}</span>
+          {hasRuleIds && <button type="button" className={showRuleIds ? 'secondary active validation-rule-id-toggle' : 'secondary validation-rule-id-toggle'} aria-label="検証ルールIDを表示" aria-pressed={showRuleIds} data-role="validation-rule-id-toggle"
+            onKeyDown={event => { if (event.code === 'Space') event.stopPropagation(); }}
+            onClick={() => setShowRuleIds(value => !value)}>ルールID</button>}
+        </div>
         <div className="shape-actions" role="group" aria-label="検証範囲を選択">
           <button type="button" className={scope.kind === 'active-level' ? 'secondary active' : 'secondary'} aria-pressed={scope.kind === 'active-level'} onClick={() => onScopeChange('active-level')}>現在階</button>
           <button type="button" className={scope.kind === 'building' ? 'secondary active' : 'secondary'} aria-pressed={scope.kind === 'building'} onClick={() => onScopeChange('building')}>全館</button>
@@ -128,7 +137,7 @@ export function ValidationPanel({ result, pending = false, scope, onScopeChange,
             <span className="issue-copy">
               <span>{issue.message}</span>
               <span className="issue-meta">
-                {issue.category && <small className="rule-tag">{issue.category}{issue.ruleId ? ` / ${issue.ruleId}` : ''}</small>}
+                {issue.category && <small className="rule-tag">{issue.category}{showRuleIds && issue.ruleId ? ` / ${issue.ruleId}` : ''}</small>}
                 {source && <small className="issue-target-chip">{validationTargetTypeLabel(source.type)}</small>}
                 {levelLabel && <small className="issue-level-chip">{levelLabel}</small>}
                 {navigationLabel && <small className="issue-locate"><Crosshair size={12} aria-hidden="true" />{navigationLabel}</small>}

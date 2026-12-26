@@ -1,0 +1,16 @@
+/* Only the diagnostic-code toggle and its own scope header are affected.
+ * Keep existing issue copy, rule typography, severity and location chips. */
+.validation .validation-rule-id-header {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.validation .validation-rule-id-header > .rule-tag {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.validation .validation-rule-id-toggle {
+  min-height: 44px;
+  min-width: 44px;
+  flex: none;
+  white-space: nowrap;
+}

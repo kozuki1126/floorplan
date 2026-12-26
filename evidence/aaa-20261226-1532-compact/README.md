@@ -1,0 +1,3 @@
+# Adopted validation rule metadata disclosure
+
+Exact current union1009 3 paths, build e10e31f69036a2bad0d2703961927d3f49cc37d8abe2f8f461eab2202b91b0ab, full375/4006 PASS. Latest 320/1440 190 actual+48 cross PASS with all 44 canonical diagnostic IDs, 41 complete old rule suffixes on explicit toggle (old full metadata restore), warnings/score/focus/overlay/6 normal exports exact. Latest 320 reduction1468.5px, 1440 reduction969.5px, complete visible counts0/3 unchanged; original 390 independent pass reduction1099px. Previous 3-width whole proof and full4001 preserved. Compact-only: no repair-card behavior or source changes. No main/deploy.
