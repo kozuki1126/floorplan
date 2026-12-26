@@ -1,9 +1,10 @@
 /** Isolated lazy catalog thumbnail pilot. No component hook, DOM, fetch, image data,
  * manifest file, initial request or registration. Every effect is injected by caller.
- * Two accepted exact existing Near source IDs only; TRE alpha HOLD excluded. A missing/mismatched manifest fails closed. */
+ * Three exact existing Near source IDs for independent third candidate; TRE universal alpha HOLD remains; source-conditioned S1 silhouette only. A missing/mismatched manifest fails closed. */
 export const THUMBNAIL_EXPECTED_NEAR=Object.freeze({
  'storeexpress-61-830-18-1-white-smalltop-open-h1100':'aa53d4ee19006db63b0d1ab9a1fcb8885e37ad247847f936833ec7d4a878e7f2',
  'hoshizaki-hr120bt-handle683':'53735430e5395689eca6fd531e28046a993c663cec7e5b0b499cde383439bd64',
+ 'tanico-tre-wt150nb':'3e21cdca239a063934374af34548a76255cd2b9b78f5d02d0e74c90b1d24a8cd',
 } as const);
 export const THUMBNAIL_EDGE=128,THUMBNAIL_BYTE_LIMIT=24*1024,THUMBNAIL_CACHE_LIMIT=72*1024;
 export const THUMBNAIL_MIME='image/webp';

@@ -17,11 +17,11 @@ function fixture(overrides:Partial<ThumbnailAdapters>={},raw:unknown=manifest(),
  return {controller,requests,rows,revoked,created,pending,stats:()=>({active,max,decoded})};
 }
 const finish=async(f:ReturnType<typeof fixture>,i:number)=>{const p=f.pending[i];p.d.resolve(response(p.q));await flush();};
-describe('two accepted exact-source lazy acquisition; synthetic fixture data only',()=>{
- it('empty pending manifest never enables thumbnail or network; exact 2 IDs and bytes required',()=>{
+describe('three exact-source trial; synthetic fixture data only (prior two-flow tests retained)',()=>{
+ it('empty pending manifest never enables thumbnail or network; exact 3 IDs and bytes required',()=>{
   expect(validateThumbnailManifest(null)).toBeNull();expect(validateThumbnailManifest([])).toBeNull();expect(validateThumbnailManifest(manifest())).not.toBeNull();expect(validateThumbnailManifest(manifest(THUMBNAIL_BYTE_LIMIT))).not.toBeNull();expect(validateThumbnailManifest(manifest(THUMBNAIL_BYTE_LIMIT+1))).toBeNull();
-  for(const change of [{presetId:'unlisted'},{nearSHA:'b'.repeat(64)},{imageSHA:'bad'},{filename:'../x.webp'},{bytes:0},{mime:'image/png'},{width:127},{height:129}]){const m=manifest();expect(validateThumbnailManifest([{...m[0],...change},m[1]])).toBeNull();}
-  const m=manifest();expect(validateThumbnailManifest([m[0],m[0]])).toBeNull();
+  for(const change of [{presetId:'unlisted'},{nearSHA:'b'.repeat(64)},{imageSHA:'bad'},{filename:'../x.webp'},{bytes:0},{mime:'image/png'},{width:127},{height:129}]){const m=manifest();expect(validateThumbnailManifest([{...m[0],...change},m[1],m[2]])).toBeNull();}
+  const m=manifest();expect(validateThumbnailManifest([m[0],m[0],m[2]])).toBeNull();
  });
  it('same origin fixed static URL; file and unsafe scheme/credentials fallback',()=>{
   const entry=validateThumbnailManifest(manifest())!.get(ids[0]!)!;
@@ -67,13 +67,51 @@ describe('two accepted exact-source lazy acquisition; synthetic fixture data onl
  });
 });
 
-import {CATALOG_THUMBNAIL_MANIFEST} from './catalogThumbnailManifest';
-it('actual manifest is exactly two accepted source-image tuples; original TRE HOLD excluded',()=>{
+import {CATALOG_THUMBNAIL_MANIFEST,TRE_THUMBNAIL_SOURCE_EVIDENCE} from './catalogThumbnailManifest';
+it('actual three source-image tuples retain existing two exact fields, new TRE S1 only',()=>{
  const entries=validateThumbnailManifest(CATALOG_THUMBNAIL_MANIFEST)!;
- expect([...entries.keys()]).toEqual(['storeexpress-61-830-18-1-white-smalltop-open-h1100','hoshizaki-hr120bt-handle683']);
- expect([...entries.values()].map(x=>x.bytes)).toEqual([9142,6706]);
- expect([...entries.values()].reduce((n,x)=>n+x.bytes,0)).toBe(15848);
- const tre={...CATALOG_THUMBNAIL_MANIFEST[0],presetId:'tanico-tre-wt150nb',nearSHA:'3e21cdca239a063934374af34548a76255cd2b9b78f5d02d0e74c90b1d24a8cd'};
- expect(validateThumbnailManifest([CATALOG_THUMBNAIL_MANIFEST[0],tre])).toBeNull();
+ expect([...entries.keys()]).toEqual(['storeexpress-61-830-18-1-white-smalltop-open-h1100','hoshizaki-hr120bt-handle683','tanico-tre-wt150nb']);
+ expect(CATALOG_THUMBNAIL_MANIFEST[0]).toEqual({presetId:'storeexpress-61-830-18-1-white-smalltop-open-h1100',nearSHA:'aa53d4ee19006db63b0d1ab9a1fcb8885e37ad247847f936833ec7d4a878e7f2',imageSHA:'dc153f1457c8bda4ad8355d7a0252b2c3463447cd0d3f2f4f26eff027bccd26d',filename:'storeexpress-61-830-18-1-white-smalltop-open-h1100-aa53d4ee19006db6-dc153f1457c8bda4.webp',bytes:9142,mime:'image/webp',width:128,height:128});
+ expect(CATALOG_THUMBNAIL_MANIFEST[1]).toEqual({presetId:'hoshizaki-hr120bt-handle683',nearSHA:'53735430e5395689eca6fd531e28046a993c663cec7e5b0b499cde383439bd64',imageSHA:'2eff2cfd87e240d2d98c3a88b8171828636abd7990a58895658d9b8b855f9502',filename:'hoshizaki-hr120bt-handle683-53735430e5395689-2eff2cfd87e240d2.webp',bytes:6706,mime:'image/webp',width:128,height:128});
+ const tre=CATALOG_THUMBNAIL_MANIFEST[2];
+ expect(tre).toEqual({presetId:'tanico-tre-wt150nb',nearSHA:'3e21cdca239a063934374af34548a76255cd2b9b78f5d02d0e74c90b1d24a8cd',imageSHA:'891cfac040b2338c476ac6c6f2ec218649d890e227a987c9bb13ea6030543a67',filename:'tanico-tre-wt150nb-3e21cdca239a0639-891cfac040b2338c.webp',bytes:6054,mime:'image/webp',width:128,height:128});
+ expect([...entries.values()].map(x=>x.bytes)).toEqual([9142,6706,6054]);
+ expect([...entries.values()].reduce((n,x)=>n+x.bytes,0)).toBe(21902);
+ expect(validateThumbnailManifest(CATALOG_THUMBNAIL_MANIFEST.slice(0,2))).toBeNull(); // exact new manifest cardinality; old runtime proof independent.
  expect(validateThumbnailManifest([...CATALOG_THUMBNAIL_MANIFEST,tre])).toBeNull();
+ for(const change of [{presetId:'tanico-tre-wt180nb'},{nearSHA:'b'.repeat(64)},{imageSHA:'bad'},{filename:'../x.webp'},{bytes:0},{mime:'image/png'},{width:127},{height:129}])expect(validateThumbnailManifest([CATALOG_THUMBNAIL_MANIFEST[0],CATALOG_THUMBNAIL_MANIFEST[1],{...tre,...change}])).toBeNull();
+ expect(THUMBNAIL_CACHE_LIMIT).toBe(72*1024);expect(THUMBNAIL_BYTE_LIMIT).toBe(24*1024);
+ expect(TRE_THUMBNAIL_SOURCE_EVIDENCE.originalUniversalAlphaStatus).toBe('HOLD');
+ expect(TRE_THUMBNAIL_SOURCE_EVIDENCE.originalUniversalAlphaPct).toBe(19.232177734375);
+ expect(TRE_THUMBNAIL_SOURCE_EVIDENCE.originalUniversalAlphaPct).toBeLessThan(TRE_THUMBNAIL_SOURCE_EVIDENCE.originalUniversalAlphaMinimumPct);
+ expect(TRE_THUMBNAIL_SOURCE_EVIDENCE.sourceConditionedCoreIoU).toBe(0.9978548444762245);
+ expect(TRE_THUMBNAIL_SOURCE_EVIDENCE.sourceConditionedChecksPassed).toBe(15);
+ expect(TRE_THUMBNAIL_SOURCE_EVIDENCE.sourceConditionedScope).toBe('silhouette-only');
+ expect(TRE_THUMBNAIL_SOURCE_EVIDENCE.appearanceVerified).toBe(false);
+ expect(TRE_THUMBNAIL_SOURCE_EVIDENCE.installationVerified).toBe(false);
+});
+it('three eligible IDs: focus first, one active, no more than three encoded residents or 72KiB',async()=>{
+ const f=fixture({},manifest(THUMBNAIL_BYTE_LIMIT)),c=f.controller;c.setCatalogOpen(true);
+ c.updateRow('white',ids[0]!,true,false);c.updateRow('cold',ids[1]!,true,false);c.updateRow('tre',ids[2]!,false,true);
+ expect(f.requests).toHaveLength(1);expect(c.snapshot().inFlight).toBe(1);
+ await finish(f,0);expect(f.requests[1]!.url).toContain(ids[2]!);await finish(f,1);expect(f.requests[2]!.url).toContain(ids[1]!);await finish(f,2);
+ expect(f.stats().max).toBe(1);expect(c.snapshot().cachedCount).toBe(3);expect(c.snapshot().cachedBytes).toBe(72*1024);expect(c.snapshot().inFlight).toBe(0);
+ expect(f.rows.filter(x=>x.state.kind==='ready')).toHaveLength(3);
+ c.dispose();expect(c.snapshot().cachedCount).toBe(0);expect(c.snapshot().cachedBytes).toBe(0);expect(f.revoked).toEqual(f.created);
+});
+it('wrong TRE SHA stays fallback and does not cancel or alter existing two accepted rows',async()=>{
+ const raw=manifest();raw[2]!.bytes=34;
+ const f=fixture({sha256Hex:async bytes=>bytes.byteLength===34?'b'.repeat(64):H},raw),c=f.controller;
+ c.setCatalogOpen(true);c.updateRow('checkout',ids[0]!,true,true);await finish(f,0);
+ const first=f.rows[0]!.state;expect(first).toMatchObject({kind:'ready',presetId:ids[0]});
+ c.updateRow('tre',ids[2]!,true,false);await finish(f,1);
+ expect(f.created).toHaveLength(1);expect(c.snapshot().failedCount).toBe(1);expect(f.rows).toHaveLength(1);expect(f.rows[0]!.state).toEqual(first);
+ c.updateRow('hr',ids[1]!,false,true);await finish(f,2);
+ expect(f.rows.map(x=>x.key)).toEqual(['checkout','hr']);expect(c.snapshot().cachedCount).toBe(2);expect(f.stats().max).toBe(1);
+ c.updateRow('tre',ids[2]!,true,true);expect(f.requests).toHaveLength(3); // no same-epoch retry
+ c.setCatalogOpen(false);expect(f.revoked).toEqual(f.created);
+});
+it('unknown width variant stays text-only even with a valid TRE Near digest',()=>{
+ const f=fixture(),c=f.controller;c.setCatalogOpen(true);
+ c.updateRow('other','tanico-tre-wt180nb',true,true);expect(f.requests).toHaveLength(0);expect(c.snapshot().eligibleRows).toBe(0);
 });
