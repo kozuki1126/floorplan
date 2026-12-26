@@ -1,0 +1,192 @@
+diff --git a/src/lib/tenantConstraintAuditV1.ts b/src/lib/tenantConstraintAuditV1.ts
+--- a/src/lib/tenantConstraintAuditV1.ts
++++ b/src/lib/tenantConstraintAuditV1.ts
+@@ -243,3 +243,102 @@
+   excludedDemolishIds:scene.fixtures.filter(f=>f.levelId===context.levelId&&f.phase==='demolish').map(f=>f.id),
+   excludedOtherLevelIds:scene.fixtures.filter(f=>f.levelId!==context.levelId).map(f=>f.id),approval:'not-assessed'};
+ }
++
++/** Audit only the complete authored wall work envelope, not actual wall solids,
++ * openings, demolition quantities, physical clashes, permission or compliance.
++ * Wall phase is an authored work category; lock is an editor flag, never owner.
++ * Reuse the original fixture audit's topology predicates without changing it. */
++export interface TenantWallWorkAuditSceneV1 {
++ context:TenantContextV1|undefined;activeLevelId:string;levels:readonly Level[];walls:readonly Wall[];
++}
++type WallPhase=Wall['phase']|'unknown';
++type WallReferenceContact={referenceId:string;source:SourceState;relation:PairRelation;distanceMm:number;overlapMm2:number|null};
++type WallFixedContact=WallReferenceContact&{owner:'landlord';vertical:'overlap'|'touching'|'separated'|'unknown'|'not-applicable';overlapFlMm:number|null;bottomFlMm:number|null;topFlMm:number|null};
++export interface TenantWallWorkAuditRowV1 {
++ wallId:string;name:string;phase:WallPhase;locked:boolean|null;owner:'unrecorded';
++ workScope:'existing-reference'|'proposed-work'|'unknown';
++ state:'envelope-intersection-reference'|'review-required'|'no-envelope-intersection-reference';
++ footprintM:Point[]|null;sourceGeometry:{start:Point;end:Point;thicknessMm:number;lengthMm:number;bottomFlMm:number;topFlMm:number}|null;
++ lease:null|{relation:PlanRelation;contact:boolean;outsideAreaMm2:number|null;source:SourceState;edges:{edgeId:string;role:TenantContextV1['edges'][number]['role'];owner:TenantContextV1['edges'][number]['owner'];source:SourceState;contact:boolean;distanceMm:number}[]};
++ common:WallReferenceContact[];fixed:WallFixedContact[];
++ intersections:{kind:'lease-outside'|'common-envelope-overlap'|'fixed-envelope-overlap';referenceId:string}[];
++ reviewReasons:string[];
++ coordination:'not-assessed';approval:'not-assessed';
++}
++export type TenantWallWorkAuditV1 =
++ | {state:'not-applicable';reason:'standalone'|'different-level';rows:[]}
++ | {state:'hold';reason:'invalid-context'|'invalid-level'|'complexity-limit';rows:[]}
++ | {state:'reference-only';contextId:string;levelId:string;scope:'authored-wall-work-envelopes-only';rows:TenantWallWorkAuditRowV1[];otherLevelWallIds:string[];heightLimitsAssessed:false;openingsSubtracted:false;approval:'not-assessed'};
++const wallPhase=(w:Wall):WallPhase=>w.phase==='existing'||w.phase==='new'||w.phase==='demolish'?w.phase:'unknown';
++function wallSourceEnvelope(w:Wall){
++ if(!w.start||!w.end||!finitePt(w.start)||!finitePt(w.end)||![w.start.x,w.start.y,w.end.x,w.end.y].every(n=>Math.abs(n)<=1000)
++ ||!Number.isFinite(w.thickness)||w.thickness<.03||w.thickness>2||!Number.isFinite(w.height)||w.height<.001||w.height>100||!Number.isFinite(w.baseOffset)||Math.abs(w.baseOffset)>100)return null;
++ const u=sub(w.end,w.start),length=len(u);if(length<.001)return null;
++ const n={x:-u.y/length*w.thickness/2,y:u.x/length*w.thickness/2};
++ const footprintM=[{x:w.start.x+n.x,y:w.start.y+n.y},{x:w.end.x+n.x,y:w.end.y+n.y},{x:w.end.x-n.x,y:w.end.y-n.y},{x:w.start.x-n.x,y:w.start.y-n.y}];
++ if(!footprintM.every(finitePt))return null;
++ return {footprintM,sourceGeometry:{start:{...w.start},end:{...w.end},thicknessMm:w.thickness*1000,lengthMm:length*1000,bottomFlMm:w.baseOffset*1000,topFlMm:(w.baseOffset+w.height)*1000}};
++}
++export function inspectTenantWallWorkAgainstReferences(scene:TenantWallWorkAuditSceneV1):TenantWallWorkAuditV1{
++ if(scene.context===undefined)return {state:'not-applicable',reason:'standalone',rows:[]};
++ const context=sanitizeTenantContextV1(scene.context,new Set(scene.levels.map(l=>l.id)));
++ if(!context)return {state:'hold',reason:'invalid-context',rows:[]};
++ const active=scene.levels.filter(l=>l.id===scene.activeLevelId),levels=scene.levels.filter(l=>l.id===context.levelId);
++ if(active.length!==1||levels.length!==1||![active[0],levels[0]].every(l=>Number.isFinite(l.height)&&l.height>0&&Number.isFinite(l.elevation)))return {state:'hold',reason:'invalid-level',rows:[]};
++ if(scene.activeLevelId!==context.levelId)return {state:'not-applicable',reason:'different-level',rows:[]};
++ const level=levels[0],walls=scene.walls.filter(w=>w.levelId===context.levelId),edgeTotal=context.vertices.length+[...context.commonAreas,...context.fixedReferences].reduce((n,a)=>n+a.polygon.length,0);
++ if(scene.walls.length>4096||walls.length>512||walls.length*edgeTotal*4>250000)return {state:'hold',reason:'complexity-limit',rows:[]};
++ const ring=context.vertices.map(({x,y})=>({x,y})),counts=new Map<string,number>();for(const w of scene.walls)counts.set(w.id,(counts.get(w.id)??0)+1);
++ const rows=walls.map((w):TenantWallWorkAuditRowV1=>{
++  const phase=wallPhase(w),workScope:TenantWallWorkAuditRowV1['workScope']=phase==='existing'?'existing-reference':phase==='unknown'?'unknown':'proposed-work',locked=typeof w.locked==='boolean'?w.locked:null;
++  const base={wallId:w.id,name:w.name,phase,locked,owner:'unrecorded' as const,workScope,coordination:'not-assessed' as const,approval:'not-assessed' as const};
++  const evidenceReasons:string[]=[];
++  if(phase==='unknown')evidenceReasons.push('wall-phase-unknown');
++  if(locked===null)evidenceReasons.push('wall-lock-unknown');
++  if(context.evidence.state==='unknown')evidenceReasons.push('lease-evidence-unknown');
++  const geom=wallSourceEnvelope(w);
++  if(!w.id||counts.get(w.id)!==1||!geom||phase==='unknown')return {...base,state:'review-required',footprintM:null,sourceGeometry:null,lease:null,common:[],fixed:[],intersections:[],reviewReasons:[...evidenceReasons,...(!w.id||counts.get(w.id)!==1?['invalid-or-duplicate-wall-id']:[]),...(!geom?['invalid-authored-wall-envelope']:[])]};
++  const {footprintM,sourceGeometry}=geom,fl=sourceGeometry,t=pairTopology(footprintM,ring);
++  const relation:PlanRelation=!t.aOutside?(t.contact?'touching':'inside'):t.positive?'crossing':'outside';
++  const overlap=overlapMeasure(footprintM,ring,t.positive);
++  const outsideAreaMm2=relation==='inside'||relation==='touching'?0:overlap===null?null:Math.max(0,Math.abs(signedArea(footprintM))*1e6-overlap);
++  const intersections:TenantWallWorkAuditRowV1['intersections']=[],reviewReasons=[...evidenceReasons];
++  if(relation==='crossing'||relation==='outside')intersections.push({kind:'lease-outside',referenceId:context.id});
++  if(outsideAreaMm2===null)reviewReasons.push('lease-area-unresolved');
++  if(fl.bottomFlMm<0||fl.topFlMm>level.height*1000+EPS_MM)reviewReasons.push('wall-fl-outside-storey-reference');
++  const boundary=context.edges.map((e,i)=>{
++   const a=ring[i],b=ring[(i+1)%ring.length],d=Math.min(...edges(footprintM).map(([u,v])=>segmentDistance(a,b,u,v))),contact=d<=EPS;
++   if(e.owner==='unknown')reviewReasons.push('boundary-owner-unknown:'+e.id);
++   if(e.role==='unknown')reviewReasons.push('boundary-role-unknown:'+e.id);
++   if(e.evidence.state==='unknown')reviewReasons.push('boundary-evidence-unknown:'+e.id);
++   if(contact)reviewReasons.push('boundary-envelope-contact:'+e.id);
++   return {edgeId:e.id,role:e.role,owner:e.owner,source:e.evidence.state,contact,distanceMm:contact?0:d*1000};
++  });
++  const common=context.commonAreas.map(a=>{
++   const r=refPair(footprintM,a.polygon);
++   if(r.relation==='overlap')intersections.push({kind:'common-envelope-overlap',referenceId:a.id});
++   if(r.relation==='touching')reviewReasons.push('common-envelope-contact:'+a.id);
++   if(a.evidence.state==='unknown')reviewReasons.push('common-evidence-unknown:'+a.id);
++   if(r.overlapMm2===null)reviewReasons.push('common-area-unresolved:'+a.id);
++   return {referenceId:a.id,source:a.evidence.state,...r};
++  });
++  const fixed=context.fixedReferences.map((a):WallFixedContact=>{
++   const r=refPair(footprintM,a.polygon),bottomFlMm=a.bottomFlM===null?null:a.bottomFlM*1000,topFlMm=a.topFlM===null?null:a.topFlM*1000;
++   let vertical:WallFixedContact['vertical']='not-applicable',overlapFlMm:number|null=null;
++   if(r.relation!=='separated'){
++    if(bottomFlMm===null||topFlMm===null){vertical='unknown';reviewReasons.push('fixed-fl-unknown:'+a.id);}
++    else{
++     const over=Math.min(fl.topFlMm,topFlMm)-Math.max(fl.bottomFlMm,bottomFlMm);
++     vertical=over>EPS_MM?'overlap':over>=-EPS_MM?'touching':'separated';overlapFlMm=vertical==='overlap'?over:0;
++     if(r.relation==='overlap'&&vertical==='overlap')intersections.push({kind:'fixed-envelope-overlap',referenceId:a.id});
++     else if((r.relation==='touching'&&vertical!=='separated')||vertical==='touching')reviewReasons.push('fixed-envelope-contact:'+a.id);
++    }
++   }
++   if(a.evidence.state==='unknown')reviewReasons.push('fixed-evidence-unknown:'+a.id);
++   if(r.overlapMm2===null)reviewReasons.push('fixed-area-unresolved:'+a.id);
++   return {referenceId:a.id,owner:a.owner,source:a.evidence.state,...r,vertical,overlapFlMm,bottomFlMm,topFlMm};
++  });
++  return {...base,state:intersections.length?'envelope-intersection-reference':reviewReasons.length?'review-required':'no-envelope-intersection-reference',footprintM,sourceGeometry,lease:{relation,contact:t.contact,outsideAreaMm2,source:context.evidence.state,edges:boundary},common,fixed,intersections,reviewReasons};
++ });
++ return {state:'reference-only',contextId:context.id,levelId:context.levelId,scope:'authored-wall-work-envelopes-only',rows,otherLevelWallIds:scene.walls.filter(w=>w.levelId!==context.levelId).map(w=>w.id),heightLimitsAssessed:false,openingsSubtracted:false,approval:'not-assessed'};
++}
+diff --git a/src/lib/tenantWallWorkAuditV1.test.ts b/src/lib/tenantWallWorkAuditV1.test.ts
+new file mode 100644
+--- /dev/null
++++ b/src/lib/tenantWallWorkAuditV1.test.ts
+@@ -0,0 +1,81 @@
++import {describe,it,expect} from 'vitest';
++import type {Level,Point,TenantContextV1,TenantEvidenceV1,Wall} from '../types';
++import {inspectTenantWallWorkAgainstReferences,type TenantWallWorkAuditSceneV1} from './tenantConstraintAuditV1';
++const level:Level={id:'l2',name:'2F',height:3.2,elevation:4.2505,locked:false},other:Level={id:'l1',name:'1F',height:3,elevation:0,locked:false};
++const source:TenantEvidenceV1={state:'reference',label:'合成資料・未承認'};
++const unknown:TenantEvidenceV1={state:'unknown'};
++const rect=(x:number,y:number,w:number,d:number):Point[]=>[{x,y},{x:x+w,y},{x:x+w,y:y+d},{x,y:y+d}];
++function context(points=rect(0,0,8,12)):TenantContextV1 {
++ const vertices=points.map((p,i)=>({...p,id:'v'+i}));
++ return {schemaVersion:1,coordinateUnit:'m',mode:'commercial-tenant',id:'tenant',levelId:level.id,facilityName:'施設',unitName:'区画',evidence:source,vertices,
++ edges:vertices.map((p,i)=>({id:'e'+i,startVertexId:p.id,endVertexId:vertices[(i+1)%vertices.length].id,role:i===2?'mall-front':'party-wall',owner:i===1?'landlord':i===2?'shared':'tenant',evidence:source})),
++ primaryFrontEdgeId:'e2',commonAreas:[],fixedReferences:[],heightLimits:[],utilityHandoffs:[]};
++}
++const wall=(p:Partial<Wall>={}):Wall=>({id:'w',name:'登録壁',levelId:level.id,start:{x:1,y:1},end:{x:3,y:1},thickness:.12,height:2.6,baseOffset:0,phase:'new',locked:false,...p});
++const scene=(patch:Partial<TenantWallWorkAuditSceneV1>={}):TenantWallWorkAuditSceneV1=>({context:context(),activeLevelId:level.id,levels:[level,other],walls:[wall()],...patch});
++const result=(s:TenantWallWorkAuditSceneV1)=>{const r=inspectTenantWallWorkAgainstReferences(s);if(r.state!=='reference-only')throw Error(r.reason);return r;};
++const row=(s:TenantWallWorkAuditSceneV1)=>result(s).rows[0];
++function fixed(id:string,polygon:Point[],bottomFlM:number|null,topFlM:number|null,evidence:TenantEvidenceV1=source):TenantContextV1['fixedReferences'][number]{
++ return {id,name:id,kind:'column',owner:'landlord',polygon,bottomFlM,topFlM,evidence};
++}
++const complete=()=>({...context(),commonAreas:[{id:'common',name:'共用側',polygon:rect(0,12,8,4),evidence:source}],fixedReferences:[fixed('pillar',rect(4,2,1,1),0,3.2),fixed('beam',rect(1,6,1,1),2.8,3.2),fixed('shaft',rect(6,8,1,1),null,null,unknown)]});
++describe('Tenant wall work envelopes: source-only, no construction authority',()=>{
++ it('exact source phase, lock is not ownership, relative FL and full uncut envelope, no source mutation',()=>{
++  const s=scene({walls:[wall({phase:'existing',locked:true,baseOffset:.1001}),wall({id:'w2',phase:'demolish'}),wall({id:'w3'}),wall({id:'foreign',levelId:other.id})]});
++  const before=JSON.stringify(s),r=result(s);
++  expect(r).toMatchObject({contextId:'tenant',levelId:'l2',scope:'authored-wall-work-envelopes-only',heightLimitsAssessed:false,openingsSubtracted:false,approval:'not-assessed',otherLevelWallIds:['foreign']});
++  expect(r.rows.map(v=>[v.wallId,v.phase,v.workScope,v.locked,v.owner,v.approval])).toEqual([['w','existing','existing-reference',true,'unrecorded','not-assessed'],['w2','demolish','proposed-work',false,'unrecorded','not-assessed'],['w3','new','proposed-work',false,'unrecorded','not-assessed']]);
++  const w=r.rows[0];expect(w.sourceGeometry).toMatchObject({start:{x:1,y:1},end:{x:3,y:1},thicknessMm:120,lengthMm:2000});expect(w.sourceGeometry!.bottomFlMm).toBeCloseTo(100.1,7);expect(w.sourceGeometry!.topFlMm).toBeCloseTo(2700.1,7);
++  expect(w.footprintM).toEqual([{x:1,y:1.06},{x:3,y:1.06},{x:3,y:.94},{x:1,y:.94}]);expect(w.state).toBe('no-envelope-intersection-reference');expect(JSON.stringify(s)).toBe(before);
++ });
++ it('120mm wall exact lease contact, 0.1mm outward and inward or entirely outside',()=>{
++  const r=(x:number)=>row(scene({walls:[wall({start:{x,y:2},end:{x,y:4}})]}));
++  expect(r(7.94).lease).toMatchObject({relation:'touching',contact:true,outsideAreaMm2:0});
++  expect(r(7.94).lease!.edges[1]).toMatchObject({edgeId:'e1',owner:'landlord',contact:true,distanceMm:0});
++  expect(r(7.9401).lease).toMatchObject({relation:'crossing',contact:true});expect(r(7.9401).lease!.outsideAreaMm2).toBeCloseTo(200,4);expect(r(7.9401).intersections).toContainEqual({kind:'lease-outside',referenceId:'tenant'});
++  expect(r(7.9399).lease).toMatchObject({relation:'inside',contact:false,outsideAreaMm2:0});expect(r(7.9399).lease!.edges[1].distanceMm).toBeCloseTo(.1,6);
++  expect(r(8.5).lease!.relation).toBe('outside');
++ });
++ it('common contact and outward 0.1mm work area are distinct',()=>{
++  const r=(y:number)=>row(scene({context:complete(),walls:[wall({start:{x:1,y},end:{x:3,y}})]}));
++  const t=r(11.94);expect(t.common[0]).toMatchObject({referenceId:'common',relation:'touching',overlapMm2:0});expect(t.intersections).toEqual([]);expect(t.reviewReasons).toContain('common-envelope-contact:common');
++  const o=r(11.9401);expect(o.common[0].relation).toBe('overlap');expect(o.common[0].overlapMm2).toBeCloseTo(200,4);expect(o.intersections).toContainEqual({kind:'common-envelope-overlap',referenceId:'common'});
++ });
++ it('demolition work envelope intersects known column, but does not infer landlord wall ownership or approval',()=>{
++  const r=row(scene({context:complete(),walls:[wall({phase:'demolish',locked:true,start:{x:3.5,y:2.5},end:{x:5.5,y:2.5}})]}));
++  expect(r.fixed[0]).toMatchObject({referenceId:'pillar',owner:'landlord',relation:'overlap',vertical:'overlap',bottomFlMm:0,topFlMm:3200,overlapFlMm:2600});expect(r.fixed[0].overlapMm2).toBeCloseTo(120000,4);
++  expect(r.intersections).toContainEqual({kind:'fixed-envelope-overlap',referenceId:'pillar'});expect(r).toMatchObject({phase:'demolish',owner:'unrecorded',locked:true,state:'envelope-intersection-reference',approval:'not-assessed',coordination:'not-assessed'});
++ });
++ it('FL separation/touch/0.1mm overlap against beam; FL unknown remains unknown not a collision claim',()=>{
++  const r=(h:number)=>row(scene({context:complete(),walls:[wall({start:{x:1.1,y:6.5},end:{x:1.9,y:6.5},height:h})]}));
++  expect(r(2.7999).fixed[1]).toMatchObject({relation:'overlap',vertical:'separated',overlapFlMm:0});expect(r(2.8).fixed[1]).toMatchObject({relation:'overlap',vertical:'touching',overlapFlMm:0});expect(r(2.8).reviewReasons).toContain('fixed-envelope-contact:beam');
++  expect(r(2.8001).fixed[1].vertical).toBe('overlap');expect(r(2.8001).fixed[1].overlapFlMm).toBeCloseTo(.1,6);expect(r(2.8001).intersections).toContainEqual({kind:'fixed-envelope-overlap',referenceId:'beam'});
++  const u=row(scene({context:complete(),walls:[wall({start:{x:6.1,y:8.5},end:{x:6.9,y:8.5}})]}));
++  expect(u.fixed[2]).toMatchObject({relation:'overlap',vertical:'unknown',overlapFlMm:null,bottomFlMm:null,topFlMm:null});expect(u.intersections).toEqual([]);expect(u.reviewReasons).toContain('fixed-fl-unknown:shaft');
++ });
++ it('arbitrary diagonal uses authored centerline normal; reverse endpoints hold equivalent geometry and measurements',()=>{
++  const rad=37.125*Math.PI/180,a={x:2,y:2},b={x:2+2*Math.cos(rad),y:2+2*Math.sin(rad)};
++  const p=row(scene({walls:[wall({start:a,end:b,thickness:.3})]})),q=row(scene({walls:[wall({start:b,end:a,thickness:.3})]}));
++  expect(p.sourceGeometry!.lengthMm).toBeCloseTo(2000,8);expect(p.sourceGeometry!.thicknessMm).toBe(300);expect(p.footprintM).toHaveLength(4);
++  for(let i=0;i<4;i++){const x=p.footprintM![i],y=q.footprintM![(i+2)%4];expect(x.x).toBeCloseTo(y.x,10);expect(x.y).toBeCloseTo(y.y,10);}
++  expect(p.lease!.relation).toBe(q.lease!.relation);for(let i=0;i<4;i++)expect(p.lease!.edges[i].distanceMm).toBeCloseTo(q.lease!.edges[i].distanceMm,7);
++ });
++ it('concave L/notch lease edge crossing despite inside endpoints and signed base offset kept',()=>{
++  const c=context([{x:0,y:0},{x:8,y:0},{x:8,y:8},{x:5,y:8},{x:5,y:3},{x:3,y:3},{x:3,y:8},{x:0,y:8}]);
++  const r=row(scene({context:c,walls:[wall({start:{x:2,y:4},end:{x:6,y:4},thickness:.1,baseOffset:-.0001})]}));
++  expect(r.lease!.relation).toBe('crossing');expect(r.lease!.outsideAreaMm2).toBeCloseTo(200000,4);expect(r.sourceGeometry!.bottomFlMm).toBeCloseTo(-.1,7);expect(r.reviewReasons).toContain('wall-fl-outside-storey-reference');
++ });
++ it('unknown evidence, unknown phase, malformed geometry and duplicates never yield positive certainty; no row omitted',()=>{
++  const c=context();c.edges[1]={...c.edges[1],owner:'unknown',role:'unknown',evidence:unknown};
++  const u=row(scene({context:c}));expect(u.state).toBe('review-required');expect(u.reviewReasons).toContain('boundary-owner-unknown:e1');expect(u.reviewReasons).toContain('boundary-evidence-unknown:e1');
++  for(const patch of [{thickness:0},{end:{x:1,y:1}},{height:NaN},{baseOffset:Infinity},{phase:'unexpected' as Wall['phase']}]){const r=row(scene({walls:[wall(patch)]}));expect(r).toMatchObject({state:'review-required',footprintM:null,sourceGeometry:null,lease:null,intersections:[]});expect(r.reviewReasons.length).toBeGreaterThan(0);}
++  const dup=result(scene({walls:[wall(),wall({levelId:other.id})]}));expect(dup.rows[0].reviewReasons).toContain('invalid-or-duplicate-wall-id');expect(dup.otherLevelWallIds).toEqual(['w']);
++ });
++ it('standalone, other floor, malformed context, duplicate level, and complexity limit fail closed',()=>{
++  expect(inspectTenantWallWorkAgainstReferences(scene({context:undefined}))).toEqual({state:'not-applicable',reason:'standalone',rows:[]});
++  expect(inspectTenantWallWorkAgainstReferences(scene({activeLevelId:other.id}))).toEqual({state:'not-applicable',reason:'different-level',rows:[]});
++  expect(inspectTenantWallWorkAgainstReferences(scene({context:{...context(),vertices:[]}}))).toMatchObject({state:'hold',reason:'invalid-context'});
++  expect(inspectTenantWallWorkAgainstReferences(scene({levels:[level,{...level}]}))).toMatchObject({state:'hold',reason:'invalid-level'});
++  expect(inspectTenantWallWorkAgainstReferences(scene({walls:Array.from({length:513},(_,i)=>wall({id:'w'+i}))}))).toMatchObject({state:'hold',reason:'complexity-limit',rows:[]});
++ });
++});
