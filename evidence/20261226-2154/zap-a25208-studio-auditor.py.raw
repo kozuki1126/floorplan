@@ -1,0 +1,40 @@
+"""Independent source-local A25208 studio image audit, not product appearance certification."""
+import argparse,hashlib,json
+from pathlib import Path
+import numpy as np
+from PIL import Image
+p=argparse.ArgumentParser();p.add_argument('--root',type=Path,required=True);a=p.parse_args()
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+rp=a.root/'studio-receipt.json';pp=a.root/'studio-preflight.json';r=json.loads(rp.read_text());q=json.loads(pp.read_text())
+assert q['status']=='PASS_LOCAL_VIEW_SOURCE_RAY_PREFLIGHT' and r['preflightSHA256']==sha(pp)
+assert r['sourceRawSHA256']==q['sourceRawSHA256']=='992bf2ce50f856c1db3682640f2a65a33524faee0b59172bbf65285dbbf38060'
+assert r['rawAuditSHA256']==q['rawAuditSHA256']=='4360dd13167d52415882d7557ecb79084fe2ea5f739f4577e3088f291afd8652'
+assert r['geometryMaterialSHA256']==q['geometryMaterialSHA256'] and r['sourceWholeAppearanceHOLD']is True and r['sourceIndividualPhotoVerified']is False
+assert r['resolution']==[720,720]and r['orthoScaleM']==2.2 and r['samples']==24 and r['seed']==42 and r['threads']==1 and not r['denoise']and not r['adaptiveSampling']and not r['metadataStamp']
+V={'front-oblique':[2.35,-3.15,2.0],'rear-oblique':[-2.35,3.15,2.0]}
+assert set(q['views'])==set(V) and len(r['views'])==2
+rows=[]
+def luma(im):return im[:,:,:3].astype(float)@np.array([.2126,.7152,.0722])
+for view in r['views']:
+ name=view['name'];pre=q['views'][name];assert view['location']==V[name]and view['target']==[0,0,.59]and view['rawUnchanged']and view['geometryMaterialUnchanged'] and all(pre['gates'].values())
+ f=a.root/(name+'.png');assert sha(f)==view['imageSHA256'] and f.stat().st_size==view['bytes']
+ im=np.asarray(Image.open(f).convert('RGBA'));assert im.shape==(720,720,4)
+ Y=luma(im)
+ def val(s):
+  x,y=s['px'];assert 0<=x<720 and 0<=y<720;return float(Y[y,x])
+ pairs=[]
+ for p in pre['pairs']:
+  assert p['wire']['ray']['role']=='White_thin_shared_mesh_proxy' and p['hole']['ray']['role'] in ('floor','background')and p['wire']['px']!=p['hole']['px']
+  wi=val(p['wire']);ho=val(p['hole']);pairs.append({'xMm':p['xMm'],'flMm':p['wireFLMm'],'wireLuma':wi,'holeLuma':ho,'contrast':abs(wi-ho)})
+ hole=float(np.median([x['holeLuma']for x in pairs]));groups=[]
+ for g in pre['posts']+pre['decks']:
+  assert len(g['points'])>=2 and all(p['ray']['role']=='White_powder_coated_frame_stage_proxy'for p in g['points'])
+  # Material values unknown: broad encoded-luma distinction from background only.
+  v=[val(p)for p in g['points']];groups.append({'kind':'post'if 'xMm'in g else'stage','source':g.get('xMm',g.get('side')),'sampleCount':len(v),'medianLuma':float(np.median(v)),'absoluteContrastFromHoleMedian':abs(float(np.median(v))-hole)})
+ contrast=[x['contrast']for x in pairs]
+ gates={'sourceBothPostsAndBothStages':len(groups)==4 and all(g['sampleCount']>=2 for g in groups),'sourceWireHolePairsAtLeast12':len(pairs)>=12,'medianWireHoleContrastAtLeast8':float(np.median(contrast))>=8,'atLeast80PctWirePairContrast4':sum(x>=4 for x in contrast)/len(contrast)>=.8,'allFourBodyGroupsContrastAtLeast12':all(x['absoluteContrastFromHoleMedian']>=12 for x in groups),'unchangedGeometryMaterialSource':True}
+ rows.append({'view':name,'gates':gates,'wirePairCount':len(pairs),'medianWireHoleContrast':float(np.median(contrast)),'pairs':pairs,'groups':groups,'imageSHA256':sha(f)})
+ok=len(rows)==2 and all(all(x['gates'].values())for x in rows)
+result={'status':'LOCAL_DIMENSIONAL_REFERENCE_VISIBILITY_PASS_ONLY'if ok else'HOLD','wholeAppearanceStatus':'HOLD','individualProductPhotoVerified':False,'physicalInstallationVerified':False,'normalAssetRegistered':False,'endcapFourRequirementsUnfulfilled':True,'rows':rows}
+out=a.root/'local-visual-audit.json';assert not out.exists();out.write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result,indent=2))
+if not ok:raise SystemExit(1)
