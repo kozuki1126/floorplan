@@ -1,0 +1,40 @@
+{
+  "scope": "latest E1 mobile390+320 real app PASS56; actual PDF independent parser4; negative27+offline10 PASS; desktop in prior manifest",
+  "wholeZip": {
+    "bytes": 1706658,
+    "sha256": "3193b6cc0a480681f4b9625a812ff1d840c7e45ace34c7e60ea3d2d5714cb501",
+    "logicalFiles": 132,
+    "newUniqueObjects": 19,
+    "priorExactReuse": 111
+  },
+  "desktopManifestGit": "d1a54c653bf39f013b4b96bc50fa3f6fbac4f4c8",
+  "orderedParts": [
+    {
+      "name": "E1-app-latest-mno-PASS.part00",
+      "bytes": 800000,
+      "sha256": "b32ec4e6b087377a84d783c223944e83f51a24abe29233be589948f47a1d8008",
+      "gitBlob": "d0989612dd24261a044387d26c24b3b17e43dec6"
+    },
+    {
+      "name": "E1-app-latest-mno-PASS.part01",
+      "bytes": 800000,
+      "sha256": "f5bcc3705d9434494af54e55e183b2b5cc64551b25cb3a2e92280e3e1df53cf4",
+      "gitBlob": "8facb4a38ae24f8a896a28f9778be40142692727"
+    },
+    {
+      "name": "E1-app-latest-mno-PASS.part02",
+      "bytes": 106658,
+      "sha256": "da2690fbfec829254ad856a5e6232f295b2d7ddbd735ebca6f51e1d4990dfb76",
+      "gitBlob": "7f7485ced72f556a003e66f6e279d0ffe20cd32d"
+    }
+  ],
+  "receiptShas": {
+    "actual-mobile390-1747/receipt.json": "5c338098ccd2f3986b71363872c3f000175d3ec3e2eb380e6633037a86c5dbdd",
+    "actual-mobile320-1748/receipt.json": "2e666e91e97d2130a314d18313511faf4f782dbd095c84ebb07f76d70d99d4de",
+    "actual-negative-1748/receipt.json": "e24ce5d03a7a6c0d134de9daca2d2e9589e496d86ac3629c22fc5c4231ab4e8e",
+    "actual-offline-1749/receipt.json": "7c68dfddfaf88ffd14398a97eff63b8e1dd44e5a5ffa822f08beab311b3e4805",
+    "independent-mobile390-1747/bridge-receipt.json": "04afcbb60bbdab061fc8b6426854bc133b32b5a50d3d9ff0e0e1be5d2940457d",
+    "independent-mobile320-1748/bridge-receipt.json": "04afcbb60bbdab061fc8b6426854bc133b32b5a50d3d9ff0e0e1be5d2940457d"
+  },
+  "reconstruction": "ordered concat then verify whole and object refs exact hash, prior manifests inner ZIP"
+}

@@ -1,0 +1,38 @@
+{
+  "scope": "Synthetic raw GLB visual evidence only. No M12 or production integration. Reconstruct each jamb PNG by binary concatenation part-aa, part-ab in this order.",
+  "sha256AndSizes": "48c536b087ef70f563a61e2e8a83224390c8440463c01e0e46a4f0ba316f2b26  t120-jamb.png\ndaac495b20215b444ca2c2b44daa3e02006f29a4f6a607bd58373f10cf8c2eee  t300-jamb.png\nb5a9faf71441ebf7364cd880864cf2b2e5d396d8423e9616923d4caddca26b39  t120-jamb.png.part-aa\n6de56c1d4c5210998b81f2f3bdece05ae278e90fbf5deff125900a3d48245701  t120-jamb.png.part-ab\n9c7afbdd546641ee5937277dbb3368a78e1630cbfc0a82e97d129afe83d85585  t300-jamb.png.part-aa\n78297484395fb63310b3be5959ca9774d9cf804a6415063d4d0a63a074550da1  t300-jamb.png.part-ab\nd0b13a37a2036f3103f6bc240fc1123b0e413474b85a155632497d6a70b1594e  t120-overview.png\nc8a24a61c4e86418ddeb20f340874aaa78e5b7032de16cbf9379e32e716373d1  t300-overview.png\nt120-jamb.png 821449\nt120-overview.png 658403\nt300-jamb.png 845296\nt300-overview.png 662500\nt120-jamb.png.part-aa 450000\nt120-jamb.png.part-ab 371449\nt300-jamb.png.part-aa 450000\nt300-jamb.png.part-ab 395296\n",
+  "exactDirect": [
+    {
+      "path": "evidence/20261226-facade-owner/visual/t120-overview.png",
+      "sha": "180d1bcabd7f939232af419539a7649a50e08c2a",
+      "expected": "180d1bcabd7f939232af419539a7649a50e08c2a"
+    },
+    {
+      "path": "evidence/20261226-facade-owner/visual/t300-overview.png",
+      "sha": "2c87d6b6da9f00799883549cac3ccb73d7434403",
+      "expected": "2c87d6b6da9f00799883549cac3ccb73d7434403"
+    }
+  ],
+  "exactParts": [
+    {
+      "path": "evidence/20261226-facade-owner/visual/t120-jamb.png.part-aa",
+      "sha": "01baee21a58ff2bef56e557aa8315d9cb54def60",
+      "expected": "01baee21a58ff2bef56e557aa8315d9cb54def60"
+    },
+    {
+      "path": "evidence/20261226-facade-owner/visual/t120-jamb.png.part-ab",
+      "sha": "93053c1907d60c4bf83c3313cabb619f719aac33",
+      "expected": "93053c1907d60c4bf83c3313cabb619f719aac33"
+    },
+    {
+      "path": "evidence/20261226-facade-owner/visual/t300-jamb.png.part-aa",
+      "sha": "8a7b496b8af66347cee50a94480a00fb4d0d1ad6",
+      "expected": "8a7b496b8af66347cee50a94480a00fb4d0d1ad6"
+    },
+    {
+      "path": "evidence/20261226-facade-owner/visual/t300-jamb.png.part-ab",
+      "sha": "531aae091bd40edd67a948ce03cc1d49e1999520",
+      "expected": "531aae091bd40edd67a948ce03cc1d49e1999520"
+    }
+  ]
+}
