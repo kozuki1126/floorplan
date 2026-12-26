@@ -1,0 +1,103 @@
+{
+  "scope": "read-only existing E1 combined current1052 source / two archived actual SVGs, no new build/raster",
+  "sourceHashes": {
+    "src/lib/planSvg.ts": "be97e4d4eda934faeb1ff8ae1e115f9d733363a456d71b812293ac7a08e13ccf",
+    "src/lib/planPdfVectorDimensions.ts": "321ef78528105188291b44a299815dff4cbd00e41806b700219fc911c6880527",
+    "src/lib/planPdfNonrectDimensions.ts": "db952e768b58fba2160cc2410d969ef13ca785caccb6c070b114394bbe585690",
+    "src/lib/planPdfWorker.ts": "544d659588fd29a5fa7c387c732620e944b335fe9579bf5c8c67b070b531d7ae",
+    "src/lib/planSvg.worker.ts": "7057a49567eade844a8047a01f665d55e99a6752a169bab54d606f87a4286d2a",
+    "src/lib/svgCanvasRenderer.ts": "e4bbe363cee8f0d41fe8d69cc91d55ecb2032b932d596517541682ca8dacb712",
+    "src/lib/equipmentTitleFontCoverage.ts": "9a6e94034820e175c73db49d725342336b61e8cfee7eff3e13803c4062ba6ac6",
+    "src/lib/tenantFrontagePdfFontCoverage.ts": "6b928bace0a9e5bedeecc61eafbb269df64ffa542d76c09b562a2838521e0ece",
+    "src/lib/FloorplanDraftJP-OFL.txt": "21ab11429ef1a3d58653fced1cf687ad2837935cb4fd644e77126c27e33142fa",
+    "scripts/build-equipment-title-pdf-font.py": "077907f955dad1f68981047882da7239dc3044be9ff9c9bdde31d4eac73114b8",
+    "public/equipment-title-pdf-fonts/v1.floorplan-equipment-title-fontpack.json": "5676a9e0b95126270e397c9c7f44448716eef4109f20a0c2f5182be986023d83",
+    "public/tenant-pdf-fonts/v1.floorplan-pdf-fontpack.json": "8d2aafb3c19fec0eb707d0445e3a8f6ce0e458ffa94757b3af170e8b22ee1396",
+    "src/lib/planSvg.test.ts": "d494b5a49c7a4ebf7b15d165471e59a9ccbc6b8bf046817b09ed291138468595",
+    "docs/11_出力仕様書.md": "3a7468dca8c3f9e8e374694b03d8ab9410b057fe18a975a6cf66427e4b54dd1c"
+  },
+  "archivedActualRows": [
+    {
+      "sourceName": "bakery-before.svg",
+      "sha256": "1685feaeeae66a79a2624d20791a180f81734acdf9a766f6d309703619065ddd",
+      "scale": "100",
+      "rowStep": "21",
+      "openingRows": [
+        {
+          "data-opening-schedule-row": "E01",
+          "data-source-text": "E01 自動引戸・扉 2200×2300 @3500 自動引戸",
+          "data-line-count": "1",
+          "data-safe-right": "1288",
+          "data-row-bottom": "397",
+          "x": "970",
+          "y": "392",
+          "font-size": "14",
+          "fill": "#4c5c55"
+        }
+      ]
+    },
+    {
+      "sourceName": "t300.svg",
+      "sha256": "a29e7d980640c5e114aa113b59e9b51e5932e3c8de5628888ea231b510bf4bc8",
+      "scale": "100",
+      "rowStep": "21",
+      "openingRows": [
+        {
+          "data-opening-schedule-row": "P01",
+          "data-source-text": "P01 設計通り抜け開口（負形）・通路 1400×2100 @4200 OPEN",
+          "data-line-count": "2",
+          "data-safe-right": "1288",
+          "data-row-bottom": "262",
+          "x": "970",
+          "y": "240",
+          "font-size": "14",
+          "fill": "#4c5c55"
+        },
+        {
+          "data-opening-schedule-row": "P02",
+          "data-source-text": "P02 登録正面通路・負形・通路 1600×2100 @1000 OPEN",
+          "data-line-count": "2",
+          "data-safe-right": "1288",
+          "data-row-bottom": "300",
+          "x": "970",
+          "y": "278",
+          "font-size": "14",
+          "fill": "#4c5c55"
+        }
+      ]
+    }
+  ],
+  "existingE1FontCoverageCount": 600,
+  "fixedCorpusMissingFromE1": [
+    "　",
+    "両",
+    "具",
+    "動",
+    "引",
+    "戸",
+    "扉",
+    "搬",
+    "片",
+    "称",
+    "種",
+    "端",
+    "置",
+    "自",
+    "違"
+  ],
+  "fixedCorpus": [
+    "建具表　MARK / 名称・種別 / W×H / 壁端位置 / 仕様",
+    "D01 扉 900×2100 @1200 片開き N+ L",
+    "W01 窓 1600×1200 @1000 / SL900 FIX",
+    "P01 通路 1200×2100 @500 OPEN",
+    "D02 扉 1000×2100 @1000 片引き",
+    "D03 扉 1200×2100 @1400 引違い",
+    "D04 扉 1800×2100 @500 両開き N- R",
+    "E01 入口・扉 1600×2100 @1200 自動引戸",
+    "R01 搬入口・扉 1400×2100 @2000 搬入口サービス引戸",
+    "E01 自動引戸・扉 2200×2300 @3500 自動引戸",
+    "搬入口サービス引戸",
+    "建具"
+  ],
+  "actualFontMetricBasis": "prior E1 actual font UPEM1000/ascent1160/descent288; new derivative must independently verify same"
+}
