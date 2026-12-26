@@ -1,0 +1,81 @@
+import json,math,hashlib,xml.etree.ElementTree as ET
+from pathlib import Path
+import sys,itertools
+base=Path(sys.argv[1]);out=Path(sys.argv[2]);EPS=1e-6
+local=lambda n:n.tag.rsplit('}',1)[-1]
+def eq(a,b):assert math.isclose(float(a),float(b),rel_tol=0,abs_tol=EPS),(a,b)
+def pair(a,b):[eq(x,y)for x,y in zip(a,b)]
+def assertion(v,m):assert v,m
+results=[]
+for name in ('inline','changed','diagonal','corner'):
+ s=(base/(name+'.svg')).read_bytes();tree=ET.fromstring(s);doc=json.loads((base/(name+'.input.json')).read_text());scene=doc['scene'];choice=doc['choice'];ctx=scene['context'];layout=next(x for x in scene['layouts']if x['id']==choice['layoutId']);wall=next(x for x in scene['walls']if x['id']==choice['wallId']);opening=next(x for x in scene['openings']if x['id']==choice['openingId']);entry=next(x for x in layout['elements']if x['id']==choice['entranceId'])
+ def find(role):
+  a=[e for e in tree.iter()if e.get('data-role')==role];assert len(a)==1,(name,role,len(a));return a[0]
+ def v(e,k):return float(e.attrib[k])
+ m=json.loads(find('coordination-contract').text);assert tree.attrib['width']=='420mm' and tree.attrib['height']=='297mm' and tree.attrib['viewBox']=='0 0 420 297'
+ assert m['ids']=={k:choice[k]for k in ('projectId','tenantId','levelId','edgeId','layoutId','entranceId','wallId','openingId')}
+ e=next(e for e in ctx['edges']if e['id']==choice['edgeId']);p=next(p for p in ctx['vertices']if p['id']==e['startVertexId']);q=next(p for p in ctx['vertices']if p['id']==e['endVertexId'])
+ L=math.hypot(q['x']-p['x'],q['y']-p['y']);ux=(q['x']-p['x'])/L;uy=(q['y']-p['y'])/L
+ station=lambda a:1000*((a['x']-p['x'])*ux+(a['y']-p['y'])*uy)
+ wL=math.hypot(wall['end']['x']-wall['start']['x'],wall['end']['y']-wall['start']['y']);t0=(opening['offset']-opening['width']/2)/wL;t1=(opening['offset']+opening['width']/2)/wL
+ frame=lambda t:{k:wall['start'][k]+t*(wall['end'][k]-wall['start'][k])for k in ('x','y')}
+ R0,R1=sorted([station(frame(t0)),station(frame(t1))]);Rlo=1000*(wall['baseOffset']+opening['sillHeight']);Rhi=Rlo+1000*opening['height']
+ C=[entry['rect'][k]for k in ('startStationMm','endStationMm','bottomFlMm','topFlMm')];R=[R0,R1,Rlo,Rhi];S=m['scale'];ox=m['ox'];FY=m['flY'];PY=m['planY']
+ eq(m['edgeLengthMm'],L*1000);eq(m['frontageHeightMm'],layout['heightMm']);eq(m['levelDatumMm'],1000*scene['levels'][0]['elevation'])
+ for typ,id,raw in [('C',choice['entranceId'],C),('R',choice['openingId'],R)]:
+  plan=find('plan-'+typ);elev=find('elevation-'+typ)
+  assert plan.get('data-id')==id==elev.get('data-id') and plan.get('data-mark')=='P01'==elev.get('data-mark')
+  for node in [plan,elev]:pair([v(node,k)for k in ('data-station-start-mm','data-station-end-mm','data-fl-bottom-mm','data-fl-top-mm')],raw)
+  pair([v(plan,'x1'),v(plan,'x2'),v(plan,'y1'),v(plan,'y2')],[ox+raw[0]/S,ox+raw[1]/S,PY,PY])
+  pair([v(elev,k)for k in ('x','y','width','height')],[ox+raw[0]/S,FY-raw[3]/S,(raw[1]-raw[0])/S,(raw[3]-raw[2])/S])
+ delta=[r-c for r,c in zip(R,C)]+[(R1-R0)-(C[1]-C[0]),(Rhi-Rlo)-(C[3]-C[2]),(R1-R0)-(C[1]-C[0])]
+ pair(list(m['delta'].values()),delta);assert m['wall']['phase']==wall['phase'] and m['buildingOpening']['phase']=='not-recorded'
+ edge=find('edge-width-rail');H=find('frontage-height-rail');ruler=find('paper-scale-50mm')
+ eq(v(edge,'x2')-v(edge,'x1'),1000*L/S);eq(v(H,'y2')-v(H,'y1'),layout['heightMm']/S);eq(v(ruler,'x2')-v(ruler,'x1'),50)
+ eq(v(find('edge-width-start-tick'),'x1'),ox);eq(v(find('edge-width-end-tick'),'x1'),ox+1000*L/S);eq(v(find('frontage-height-top-tick'),'y1'),FY-layout['heightMm']/S);eq(v(find('frontage-height-zero-tick'),'y1'),FY)
+ assert v(H,'x1')<ox and v(edge,'y1')>PY+1000*wall['thickness']/2/S
+ assert v(find('common-normal-direction'),'y2')<v(find('common-normal-direction'),'y1')
+ assert len(m['detailSpecimens'])==2
+ detailResults=[]
+ for kind,raw,id,physicalwidth in [('C',C,choice['entranceId'],C[1]-C[0]),('R',R,choice['openingId'],1000*opening['width'])]:
+  spec=next(q for q in m['detailSpecimens']if q['kind']==kind)
+  node=find('detail-'+kind+'-rect');W=find('detail-'+kind+'-width-rail');H=find('detail-'+kind+'-height-rail')
+  lx,ty,pw,ph=[v(node,k)for k in ('x','y','width','height')];rx=lx+pw;by=ty+ph
+  assert spec['stationPosition']=='central-drawing-only' and spec['scale']==S and spec['id']==id and spec['flZeroPaperY']==FY
+  pair([pw,ph,ty,by],[physicalwidth/S,(raw[3]-raw[2])/S,FY-raw[3]/S,FY-raw[2]/S])
+  pair([v(W,'x1'),v(W,'x2'),v(W,'y1'),v(W,'y2')],[lx,rx,ty-4,ty-4])
+  pair([v(H,'x1'),v(H,'x2'),v(H,'y1'),v(H,'y2')],[rx+5,rx+5,ty,by])
+  for role,coords in [('width-start-extension',[lx,ty,lx,ty-5.5]),('width-end-extension',[rx,ty,rx,ty-5.5]),('height-top-extension',[rx,ty,rx+6.5,ty]),('height-bottom-extension',[rx,by,rx+6.5,by])]:
+   a=find('detail-'+kind+'-'+role);assert a.get('data-id')==id and a.get('data-mark')=='P01';pair([v(a,k)for k in ('x1','y1','x2','y2')],coords)
+  # Each dimension tick crosses its own rail at its exact endpoint (diagonal extents).
+  for role,expectedMid in [('width-start-tick',[lx,ty-4]),('width-end-tick',[rx,ty-4]),('height-top-tick',[rx+5,ty]),('height-bottom-tick',[rx+5,by])]:
+   a=find('detail-'+kind+'-'+role);assert a.get('data-id')==id;pair([(v(a,'x1')+v(a,'x2'))/2,(v(a,'y1')+v(a,'y2'))/2],expectedMid)
+  for l,q in [('width-label',physicalwidth),('height-label',raw[3]-raw[2])]:
+   a=find('detail-'+kind+'-'+l);assert a.get('data-id')==id;assert a.text.startswith(l[0].upper()+' ');eq(float(a.text[2:].lstrip('≈')),q)
+  box=spec['paper'];assert box['slotLeft']<=lx and rx+12<=box['slotRight'];assert (box['slotRight']<ox-9-EPS if kind=='C' else box['slotLeft']>ox+1000*L/S+EPS)
+  detailResults.append({'kind':kind,'id':id,'paperRect':[lx,ty,pw,ph],'sameFlAndScale':True,'railEndpointsAndTickMidpoints':'pass','disjointCentralScope':True})
+ # Preserve complete IDs and source strings even when rows wrap.
+ ids=''.join(e.text or '' for e in tree.iter() if e.get('data-role')=='identity-text')
+ prov=''.join(e.text or '' for e in tree.iter() if e.get('data-role')=='source-evidence-text')
+ assert all(x in ids for x in m['ids'].values()) 
+ assert all(x.get('label','') in prov and x.get('documentRef','') in prov for x in m['evidence'].values())
+ textboxes=[]
+ for node in tree.iter():
+  if local(node) in ('rect','line'):
+   if local(node)=='rect':
+    x,y,w,h=[v(node,k)for k in ('x','y','width','height')]if node.get('x') is not None else (0,0,v(node,'width'),v(node,'height'));assert min(x,y,w,h)>=-EPS and x+w<=420+EPS and y+h<=297+EPS
+   else:assert all(10-EPS<=v(node,k)<=410+EPS for k in ('x1','x2'))and all(10-EPS<=v(node,k)<=287+EPS for k in ('y1','y2'))
+  elif local(node)=='text':
+   x,y,fs=v(node,'x'),v(node,'y'),v(node,'font-size');string=''.join(node.itertext());w=len(string)*fs
+   anchor=node.get('text-anchor','start');left=x-w if anchor=='end'else x-w/2 if anchor=='middle'else x
+   if node.get('transform'):
+    assert node.get('data-role') in ('frontage-height-label','detail-C-height-label','detail-R-height-label') and node.attrib['transform'].startswith('rotate(-90 ');box=(x-fs,y-w/2,x+.35*fs,y+w/2)
+   else:box=(left,y-fs,left+w,y+.30*fs)
+   assert box[0]>=9.9 and box[2]<=410.1 and box[1]>=5 and box[3]<=290,(name,string,box)
+   textboxes.append((string,box))
+ for (a,A),(b,B) in itertools.combinations(textboxes,2):
+  assert min(A[2],B[2])-max(A[0],B[0])<=EPS or min(A[3],B[3])-max(A[1],B[1])<=EPS,(name,a,b,A,B)
+ results.append({'name':name,'svgSha256':hashlib.sha256(s).hexdigest(),'paperScale':S,'C':C,'R':R,'delta':delta,'detailSpecimens':detailResults,'textBoxes':len(textboxes),'geometryAndTextBounds':'pass','noTextOverlap':'pass'})
+r=json.loads((base/'receipt.json').read_text());holds=[x for x in r['rows']if x.get('ok')is False];assert len(holds)==5 and all(not (base/(x['name']+'.svg')).exists()for x in holds)
+receipt={'status':'INDEPENDENT_XML_PAPER_SOURCE_REFERENCE_PASS','scope':'synthetic standalone SVG, no ordinary app integration or JIS/installation claim','cases':results,'holds':holds}
+out.write_text(json.dumps(receipt,indent=2));print(json.dumps(receipt,indent=2))
