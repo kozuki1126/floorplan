@@ -1,0 +1,12 @@
+diff --git a/src/components/TenantWallWorkReferenceDownload.tsx b/src/components/TenantWallWorkReferenceDownload.tsx
+--- a/src/components/TenantWallWorkReferenceDownload.tsx
++++ b/src/components/TenantWallWorkReferenceDownload.tsx
+@@ -74,7 +74,7 @@
+     <option value="">選択</option>{options?.ok&&options.refs.map(r=><option key={r.id} value={r.id}>{r.name} ／ {r.id}</option>)}
+    </select></label>
+    <p className="tenant-frontage-svg-warning">全包絡の資料照合。施工・承認未判定。</p>
+-   <button type="button" disabled={!prepared?.ok} aria-describedby={id} style={{minHeight:44}} onClick={save}>SVGを保存</button>
++   <button type="button" className="secondary" disabled={!prepared?.ok} aria-describedby={id} style={{minHeight:44}} onClick={save}>SVGを保存</button>
+    <p role="status" id={id} data-role="tenant-wall-work-reference-status" data-reason={prepared?.ok?'ready':prepared?.reason??'explicit-ids-required'}>{info??(prepared?.ok?'1:'+prepared.scale+' ｜ 参考':prepared?reasonText(prepared.reason):'資料を選択してください。')}</p>
+   </section>}
+  </details>;
