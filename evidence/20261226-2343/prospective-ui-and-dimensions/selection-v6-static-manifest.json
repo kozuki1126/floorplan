@@ -1,0 +1,32 @@
+{
+  "scope": "STATIC ONLY. Distinct new candidate on current unchanged adopted root Editor2D preimages. Old V4 AX HOLD and V5 visual HOLD maintained. No source semantics certification or build/browser run.",
+  "baseBuild": "8e1d555252b00f6afd6c3df2575100945bd8ee6ad51b70fc711f1cfd8749b23e",
+  "priorCandidateBuild": "40d9ad36813685d6c91f6987239825cc21da6f39bc7488145e028e1f5b6fc9d4",
+  "files": {
+    "src/components/Editor2D.tsx": {
+      "preSHA": "8342a5bf6f32863bfa32af5b1c429ed4260f0077eb8cca8fe44af2c0accab58d",
+      "preGit": "f74d54ddac6696f3b179afcaade5dd76d17527cb",
+      "postSHA": "d5d767b7ea0bf47227786584ec946984de8ad33ca3c089762862d9c47b603736",
+      "postGit": "8052e8e350859948aaf0e574172fef838820e57c"
+    },
+    "src/components/Editor2D.test.tsx": {
+      "preSHA": "0b0452132887e4d1eede10edf19c6a15c37d14df9b05d11d67ccad7bf9785271",
+      "preGit": "3e30a6e6597dbeb5833faf5a8bb82af1a8ff7f01",
+      "postSHA": "dfe094c1c3599457f357080c8938c3378d73dde3eaecd17b44b9c72daeaf56e5",
+      "postGit": "b3c6beb29a3eb984514c772d9c2b272bf7ecb178"
+    }
+  },
+  "priorActual": {
+    "selection-contrast-mrs-sar-hr1440-A0-v5/receipt.json": "e0e3b58fadcefe81036f527f1ab7122488685b341d3d6c771bdd1308e9f4c7bd",
+    "selection-contrast-mrs-sar-hr1440-A0-v5/selected.png": "5d85866f7a8914dd70a2a6b13a500a93b4ed315836265d399f6381ad0991bd97",
+    "selection-contrast-mrs-sar-hr1440-B-v5/receipt.json": "85e5a390f7c199bcb4b1a9732b003e4bc8f26134b9b2cddd1315e90a8d5c7242",
+    "selection-contrast-mrs-sar-hr1440-B-v5/selected.png": "ca2e05b749565e029e908cf17217175a5fc498511502816013d9a3ed2ec4ce3a"
+  },
+  "gate": {
+    "facts": "Old non-scaling SVG raw dash=6/scale and 4/scale; actual HR core A0 mostly continuous gold and B olive mixture, 496 changed/0 outside; predicted gap and nonoldGold sample eligible side counts 5,18,18,20 all darkened; max contrast vs A0=1.670529,1.734682,1.399875,1.680169, none >=3. Distinct fixed raw 6/4 dash and wider keyline hypothesis; SVG presentation semantics are not certified from source alone.",
+    "pre-B": "Fresh A0 fixed origin, same true source HR selected, freeze polygon points from independent model and actual CTM, ROI exact pixel-square segment distance <=1.75+1AA from new intentional paint envelope; old 0.725 mask not reused. Exclude all text and center guide bbox+1 AA (strict unchanged elsewhere). Freeze source/clock/viewport/AX/JSON/CTM/fit extents and same baseline phase evidence, before B. New B raw dash exactly 6 4, non-scaling. Independently require actual raster dash on/off lengths along long unobstructed sides consistent with screen 6/4 and 10px repeat from canonical path station, otherwise HOLD; do not multiply non-scaling raw dash by world scale for this new B intent. Distinct source behavior, no retroactive acceptance of old observation.",
+    "visibility": "Dark gap count >=5 meaningful pixels on >=3 sides, contrast >=3 against previous actual gap core and local adjacent fill/edge; gold retain distinct dash shape and dark checkout gold >=3 on >=3 sides. Use actual pixel and severe human review; no color calibration claims. Candidate underlay 3.5px dark; expected ink expands old by 1.025px each side. No extent geometry delta accepted: getBBox, actual rect, CTM, fit markers, clip-safe margins exact; no label or hit changes. Whole outside0 and A1 full exact. If any genuine fail stop.",
+    "negative": "readOnly, locked, rotating, multi, hidden, absent, invalid min <24px must preserve old literal dash/width and no contrast element. Source test 0/90/arbitrary rotation x 40/50/100 zoom, candidate min-side24 and invalid values. Actual public 1440 HR first, white+dark separate, other sizes/keyboard/selection/Undo/lock/readOnly/low zoom and normal exports6 + independent A3 pending. No auto-fit, schema, fixture data, renderer, global CSS, or model source change.",
+    "next": "If physical paint clipping or actual Fit differs, stop; alternative inward-only corner markers separately pre-register. No retune width/dash after candidate pixels."
+  }
+}

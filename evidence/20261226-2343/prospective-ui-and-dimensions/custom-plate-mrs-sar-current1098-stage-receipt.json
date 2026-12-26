@@ -1,0 +1,37 @@
+{
+  "scope": "isolated-source-only; no tests/build/browser",
+  "source": "/workspace/scratch/ccdb7c42ce26/v5-mrs-sar-combined-current1095",
+  "dest": "/workspace/scratch/ccdb7c42ce26/custom-plate-mrs-sar-current1098",
+  "sourceCountBefore": 1095,
+  "sourceCountAfter": 1098,
+  "newPaths": {
+    "src/lib/checkoutCustomPlateReferenceV1.ts": {
+      "git": "28b4046c203ff115b4dfcf1cafd9fc098d4d7370",
+      "sha256": "cb49382f74101218844b66a5437cf4dcb21613ba34bb9f0c9a099196e4b89c51",
+      "bytes": 14280
+    },
+    "src/lib/checkoutCustomPlateReferenceSvg.ts": {
+      "git": "3631d9869c98717e1d225130537cd5b2a238ce47",
+      "sha256": "ff93c65c7523c9932908a6b019a8a6af1e0b25574b4337be617eed4d24d0c6f5",
+      "bytes": 8405
+    },
+    "src/lib/checkoutCustomPlateReferenceV1.test.ts": {
+      "git": "1308bb5ab5759ab28a7d2d367808b782daaf894d",
+      "sha256": "a6f4fd8bd44ef5acf71aa1c66296daaac56514c4ec7a05db7c0bc5b0ed37c91d",
+      "bytes": 11041
+    }
+  },
+  "unchangedOrigin": true,
+  "allOldSrcExact": true,
+  "sourceDependencies": {
+    "src/lib/checkoutLongRunComparison.ts": "5503b05363cfcb37a50c18c6933fe5feae2319ad0614ddfd91d52aa38da6c48e",
+    "src/components/CheckoutLongRunComparisonPanel.tsx": "abeadd6399d51a6437920c956a1fe08adcb661d13b05ed601849d5a2624fcbd4",
+    "src/lib/planningReservationReference.ts": "f9d6ad60b4da83904f82c0eb8a035417d71c9f92b3c8ac039e5f2d74323791ad",
+    "src/types.ts": "81b69ce49447b4eff271b165d3803d729aff373d2e4959cdf98f8b8466725551",
+    "src/lib/checkoutLongRunComparison.test.ts": "7f7d53c49f6309d79033f79526cad24a537220353d34c39552fd693308cd362a"
+  },
+  "safeCloneHelperSHA256": "68e6319e0ae1d65231178f31476d2a89331a2f2ec39a5799b46c24807c16d964",
+  "sharedRootUntouched": true,
+  "testCommand": "npx vitest run src/lib/checkoutCustomPlateReferenceV1.test.ts src/lib/checkoutLongRunComparison.test.ts --maxWorkers=1",
+  "typecheckCommand": "npx tsc -p tsconfig.app.json --noEmit"
+}

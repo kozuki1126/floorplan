@@ -1,0 +1,136 @@
+--- a/src/components/Editor2D.tsx
++++ b/src/components/Editor2D.tsx
+@@ -3410,17 +3410,31 @@
+               if (!fixture) return null;
+               const footprint = fixturePolygon(fixture).map((point) => `${point.x},${point.y}`).join(' ');
+               const rotating = !readOnly && rotationFixtureId === fixture.id;
++              const showContrast = shouldShowSelectedFixtureContrast2D(fixture, scale, readOnly, rotating, selections.length);
+               const cx = fixture.x + fixture.width / 2;
+               const cy = fixture.y + fixture.depth / 2;
+               const radius = fixtureRotationGuideRadius(fixture, scale);
+               const radians = (fixture.rotation * Math.PI) / 180;
+               return (
+                 <g pointerEvents="none" data-fit-extent="true">
++                  {showContrast && (
++                    <polygon
++                      data-role="selected-fixture-contrast-underlay"
++                      points={footprint}
++                      fill="none"
++                      stroke="#18332d"
++                      strokeWidth={3.5}
++                      vectorEffect="non-scaling-stroke"
++                      strokeLinejoin="round"
++                      pointerEvents="none"
++                      aria-hidden="true"
++                    />
++                  )}
+                   <polygon
+                     points={footprint}
+                     fill="none"
+                     stroke={rotating ? '#43d8b4' : '#ffd34e'}
+-                    strokeDasharray={`${6 / scale} ${4 / scale}`}
++                    strokeDasharray={showContrast ? '6 4' : `${6 / scale} ${4 / scale}`}
+                     strokeWidth={1.45}
+                     vectorEffect="non-scaling-stroke"
+                     strokeLinejoin="round"
+@@ -5488,6 +5502,28 @@
+   return feedback.length > 24 ? `${feedback.slice(0, 23)}…` : feedback;
+ }
+ 
++/** A same-width dark line under the existing gold dashes makes the
++ * selected boundary distinguishable on light or colored fills without
++ * changing the footprint, hit area, fit marker, or dimension label.
++ * The 3.5px non-scaling keyline and 6/4 dash are paint-only; actual Fit
++ * and raster separation must be verified, not inferred from these attributes.
++ * Leave small, locked, read-only, rotating and multi-selection visuals
++ * exactly in their established form. */
++export function shouldShowSelectedFixtureContrast2D(
++  fixture: Pick<Fixture, 'width' | 'depth' | 'locked'>,
++  scale: number,
++  readOnly: boolean,
++  rotating: boolean,
++  selectionCount: number,
++): boolean {
++  return !readOnly && !rotating && !fixture.locked && selectionCount === 1
++    && Number.isFinite(scale) && scale > 0
++    && Number.isFinite(fixture.width) && Number.isFinite(fixture.depth)
++    && fixture.width > 0 && fixture.depth > 0
++    && Number.isFinite(Math.min(fixture.width, fixture.depth) * scale)
++    && Math.min(fixture.width, fixture.depth) * scale >= 24;
++}
++
+ /** Rotation affordance stays a fixed 8 screen pixels outside the true footprint. */
+ export function fixtureRotationGuideRadius(fixture: Pick<Fixture, 'width' | 'depth'>, scale: number): number {
+   return Math.hypot(fixture.width, fixture.depth) / 2 + 8 / Math.max(0.001, scale);
+--- a/src/components/Editor2D.test.tsx
++++ b/src/components/Editor2D.test.tsx
+@@ -37,6 +37,7 @@
+   viewportTransform2D,
+   renderedFitCommitGate2D,
+   fixtureRotationGuideRadius,
++  shouldShowSelectedFixtureContrast2D,
+   formatFootprintDraftCoordinate2D,
+   formatFootprintDraftLength2D,
+   layoutExteriorPlanAnnotations2D,
+@@ -1825,6 +1826,61 @@
+  });
+ });
+ 
++describe('Selected fixture fixed-pixel two-tone contrast keyline only',()=>{
++ it('admits only a valid single normal editing selection at actual min-side 24 screen pixels',()=>{
++  const f={width:1.2,depth:.6,locked:false};
++  expect(shouldShowSelectedFixtureContrast2D(f,40,false,false,1)).toBe(true);
++  expect(shouldShowSelectedFixtureContrast2D(f,39.99,false,false,1)).toBe(false);
++  expect(shouldShowSelectedFixtureContrast2D(f,100,true,false,1)).toBe(false);
++  expect(shouldShowSelectedFixtureContrast2D(f,100,false,true,1)).toBe(false);
++  expect(shouldShowSelectedFixtureContrast2D({...f,locked:true},100,false,false,1)).toBe(false);
++  for(const n of [0,2,3,NaN])expect(shouldShowSelectedFixtureContrast2D(f,100,false,false,n)).toBe(false);
++  for(const scale of [0,-1,NaN,Infinity])expect(shouldShowSelectedFixtureContrast2D(f,scale,false,false,1)).toBe(false);
++  for(const depth of [0,-1,NaN,Infinity])expect(shouldShowSelectedFixtureContrast2D({...f,depth},100,false,false,1)).toBe(false);
++ });
++ it('uses exact rotated footprint + fixed 3.5px dark keyline and 1.45px gold 6/4 dash independent of zoom; no added hit/fit/AX role',()=>{
++  for(const scale of [40,50,100])for(const rotation of [0,90,37.125]){
++   const f:Fixture={...createFixture('shelf',3,3),id:'qa-contrast-selected',width:1.2,depth:.6,rotation,locked:false};
++   const selection={type:'fixture' as const,id:f.id};
++   const html=renderEditor(false,{fixtures:[f],selection,initialScale:scale});
++   const underlay=html.match(/<polygon data-role="selected-fixture-contrast-underlay"[^>]*>/g)??[];
++   const gold=html.match(/<polygon[^>]*stroke="#ffd34e"[^>]*>/g)??[];
++   expect(underlay).toHaveLength(1);expect(gold).toHaveLength(1);
++   const points=fixturePolygon(f).map(q=>`${q.x},${q.y}`).join(' ');
++   expect(underlay[0]).toContain(`points="${points}"`);expect(gold[0]).toContain(`points="${points}"`);
++   for(const attrs of ['fill="none"','vector-effect="non-scaling-stroke"','stroke-linejoin="round"']){expect(underlay[0]).toContain(attrs);expect(gold[0]).toContain(attrs);}
++   expect(underlay[0]).toContain('stroke-width="3.5"');expect(gold[0]).toContain('stroke-width="1.45"');
++   expect(underlay[0]).toContain('stroke="#18332d"');
++   expect(underlay[0]).toContain('pointer-events="none"');expect(underlay[0]).toContain('aria-hidden="true"');
++   expect(underlay[0]).not.toMatch(/data-fit-extent|data-editor-entity|aria-label|tabindex|role="button"|stroke-dasharray/);
++   expect(gold[0]).toContain('stroke-dasharray="6 4"');
++   const underlayTag=underlay[0],goldTag=gold[0];
++   if(!underlayTag||!goldTag)throw new Error('Expected one selected outline pair');
++   expect(html.indexOf(underlayTag)).toBeLessThan(html.indexOf(goldTag));
++   expect(html).toContain(formatSelectedFixtureDimensions(f));
++  }
++ });
++ it('does not add any contrast element for locked/read-only/low scale/multiple/absent or hidden-layer selections',()=>{
++  const f:Fixture={...createFixture('shelf',3,3),id:'qa-contrast-legacy',width:1.2,depth:.6,locked:false};
++  const selection={type:'fixture' as const,id:f.id};
++  const configs=[
++   renderEditor(true,{fixtures:[f],selection,initialScale:50}),
++   renderEditor(false,{fixtures:[{...f,locked:true}],selection,initialScale:50}),
++   renderEditor(false,{fixtures:[f],selection,initialScale:39}),
++   renderEditor(false,{fixtures:[f,{...f,id:'other'}],selection,selections:[selection,{type:'fixture',id:'other'}],initialScale:50}),
++   renderEditor(false,{fixtures:[f],selection:null,initialScale:50}),
++   renderEditor(false,{fixtures:[f],selection,initialScale:50,viewSettings:{...DEFAULT_VIEW_SETTINGS,layers:{...DEFAULT_VIEW_SETTINGS.layers,fixtures:false}}}),
++  ];for(const html of configs){expect(html).not.toContain('selected-fixture-contrast-underlay');
++   expect(html.match(/<polygon[^>]*stroke="#ffd34e"[^>]*stroke-dasharray="6 4"[^>]*>/g)??[]).toHaveLength(0);}
++  for(const [i,scale] of [[0,50],[1,50],[2,39],[3,50]]as const){
++   const html=configs[i];if(html===undefined)throw new Error('Missing legacy control');
++   const gold=html.match(/<polygon[^>]*stroke="#ffd34e"[^>]*>/g)??[];
++   expect(gold).toHaveLength(1);expect(gold[0]).toContain(`stroke-dasharray="${6/scale} ${4/scale}"`);
++   expect(gold[0]).toContain('stroke-width="1.45"');
++  }
++ });
++});
++
+ describe('Selected fixture exact dimension labels',()=>{
+  it('uses explicit mm and the existing 0.1mm precision without changing heading rounding',()=>{
+   expect(formatSelectedFixtureDimensions({width:1.2005,depth:.6,rotation:37.125})).toBe('1200.5 × 600 mm · 37.125°');
