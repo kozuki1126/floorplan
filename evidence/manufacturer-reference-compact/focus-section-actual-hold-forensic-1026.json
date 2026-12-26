@@ -1,0 +1,61 @@
+{
+  "scope": "read-only forensic diagnosis; OLD HOLD remains for both, no tests rerun or gates changed",
+  "priceFocus": {
+    "receiptSha256": "6cd9adc148393c81bc0b29750d44d0c5274e705c8c742f4f8350ea91a4c217a0",
+    "images": {
+      "explicit-F-svg.png": "1efcba4eff5c1887bbb89291a0ec69e2db709de8e77376ba5c252438baf9cf90",
+      "active-svg.png": "ac35a37c2b5845e33d35267c0941ee63ef037d57b98675f79f3f29739280ecb9",
+      "explicit-F-full.png": "f3b2a6be6829c670ee22c5c5684396bfb6bcb48ff36df3edaaa6806fa9970b64",
+      "active-full.png": "a2f351da77936090b8028a522619ff3e7e5aa65826b05c36559e24f6136a0056"
+    },
+    "shape": [
+      820,
+      848,
+      3
+    ],
+    "differentPixels": 6640,
+    "halfOpenBbox": [
+      1,
+      1,
+      847,
+      819
+    ],
+    "maskExactlyRing": true,
+    "rgbBeforeUnique": [
+      [
+        103,
+        211,
+        189
+      ]
+    ],
+    "interiorDiffCount": 0,
+    "maxRGBDelta": 141,
+    "fullCropsEqual": {
+      "explicit-F": true,
+      "active": true
+    },
+    "terminalPoseExact": true,
+    "sourceEvidence": "styles.css L11 accent-strong #67d3bd; L999 tabindex focus-visible outline 2px; L1138 editor2d-svg outline-offset -3px; runner L52 svg.focus() F then L54/56 tab and button clicks move focus, matching observed ring. Browser event telemetry not collected.",
+    "verdict": "A0 HOLD original exact raster; B unrun. No geometry/camera drift observed within A0 F-to-active; independent local price matrix remains separate, natural fit divergence unchanged."
+  },
+  "sectionOptional3D": {
+    "receiptSha256": "dfb929e0dda088634f9a4192b055d8b3a23826da99086cdf6acb1ecbcfb7b2c3",
+    "dataset": {
+      "webglRendererClass": "software",
+      "qualityFallback": "software-webgl-fast",
+      "qualityBuildStage": "enhancement-ready",
+      "requestedQualityKey": "viewing:fast:work",
+      "visibleRenderables": "48",
+      "sceneBuildJobCount": "24",
+      "candidateProbeProgramCount": "16",
+      "candidateRenderedProgramCount": "19",
+      "candidateProgramCountDelta": "3",
+      "candidateProgramStabilizationFrameCount": "2",
+      "candidateProgramStableFrameCount": "0",
+      "candidateProgramValidation": "settling-growth",
+      "candidateProgramStabilizationMs": "714.0",
+      "candidateUnexpectedProgramProfile": "[{\"id\":16,\"name\":\"\"},{\"id\":17,\"name\":\"\"},{\"id\":18,\"name\":\"\"}]"
+    },
+    "verdict": "A0 strict readiness HOLD before clipping; no observed clip behavior, no retry."
+  }
+}
