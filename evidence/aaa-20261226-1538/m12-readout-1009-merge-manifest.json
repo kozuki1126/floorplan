@@ -1,0 +1,60 @@
+{
+  "stage": "M12 selected-wall/opening readout only, no geometry changes, static merge candidate",
+  "sourceA": "fit-witness-left-export-rebase-current1002",
+  "sourceB": "m12-shell-readout-fit1002-current",
+  "base": "pair-tempo-fit-nonrect-inspector-current1008",
+  "baseBuild": "1298c45f58b66ed05dbeed5b92c1dae7615b17cdcccc414fea2dc9124c9ccabc",
+  "srcCount": [
+    1002,
+    1006,
+    1008,
+    1012
+  ],
+  "pins": {
+    "src/App.tsx": {
+      "m12Base": "460c34575a373a48b4982e914e61fccdcfb086c6c2bf445b50adf58dd2470876",
+      "m12Post": "703a50d154301d2b13e922ed66cb27f8cfb8ce6d0b545d980eb8736d04077c45",
+      "unionBase": "460c34575a373a48b4982e914e61fccdcfb086c6c2bf445b50adf58dd2470876",
+      "mergedPost": "703a50d154301d2b13e922ed66cb27f8cfb8ce6d0b545d980eb8736d04077c45"
+    },
+    "src/components/Inspector.tsx": {
+      "m12Base": "c26961e99d26bf714906670bb668788bccc1ca34dbfe030999e5e6ec3b76b3f6",
+      "m12Post": "fbb5e0a64cb2c1c9cc374df9ec2201452706df60a5b3f4c7a02d8c428d9426ca",
+      "unionBase": "ee95050f45b088564d212d3ef8849e8abcefccba0fe66130f9a7f30006b92160",
+      "mergedPost": "d2f549937d85243daf7b5f7b1693e6936ba8ee4c5cc41759ef0c2a5e572d74d0"
+    },
+    "src/components/TenantShellDimensionReadout.tsx": {
+      "m12Base": null,
+      "m12Post": "6e280c5c7ac667c0926225be5399862a8ba339dd73660660414ae6834cdbea26",
+      "unionBase": null,
+      "mergedPost": "6e280c5c7ac667c0926225be5399862a8ba339dd73660660414ae6834cdbea26"
+    },
+    "src/components/ThreePreview.tsx": {
+      "m12Base": "66d7f05fd4ef0db2ecaebfb0a818697bea9ffe3bd79953621e99cd2652d2afd2",
+      "m12Post": "91ed886edbf4b4ae8a5762d57fa23d7cf9a2ebb93d668254cde5a41bbc321ba7",
+      "unionBase": "66d7f05fd4ef0db2ecaebfb0a818697bea9ffe3bd79953621e99cd2652d2afd2",
+      "mergedPost": "91ed886edbf4b4ae8a5762d57fa23d7cf9a2ebb93d668254cde5a41bbc321ba7"
+    },
+    "src/lib/exteriorShellOwnership.ts": {
+      "m12Base": null,
+      "m12Post": "807ffd8f1b824920f8f8c41ad8a717b40549241e0de0dd933db1c3756b62261f",
+      "unionBase": null,
+      "mergedPost": "807ffd8f1b824920f8f8c41ad8a717b40549241e0de0dd933db1c3756b62261f"
+    },
+    "src/lib/tenantShellDimensionReadout.test.ts": {
+      "m12Base": null,
+      "m12Post": "0c01fc61019aa3624e54a4fdc8a024e005e61108e66e03dc91c918e62841d3b3",
+      "unionBase": null,
+      "mergedPost": "0c01fc61019aa3624e54a4fdc8a024e005e61108e66e03dc91c918e62841d3b3"
+    },
+    "src/lib/tenantShellDimensionReadout.ts": {
+      "m12Base": null,
+      "m12Post": "17d01b0ad551f7ee9ba314665eddace5253cc6460d869fe11afba268c895b7ec",
+      "unionBase": null,
+      "mergedPost": "17d01b0ad551f7ee9ba314665eddace5253cc6460d869fe11afba268c895b7ec"
+    }
+  },
+  "unrelated": "All source paths outside exact seven identical to current union; no overwritten caution CSS/test/nonrect worker or new pure dimensions; do not include separate repeat-cache fix unless root independently rebase.",
+  "classifierAudit": "11 extracted helper function bodies exact text (excluding export keyword); compare old block with new derive call: fixed 0.16 constant relocated, same normalized footprint/owner/opening/facade conditions, same old caller args. Static only, actual 3D equivalence not certified.",
+  "actual": "Previous t120/t300 UI partial PASS, A3 worker timeout HOLD. New combined exact source needs pure+app target, tsc/build then actual selected wall/opening t120/t300 with distinct evidence; exact source/mm and old normal A3/DXF/JSON etc, worker separately validated. No repeat blind."
+}
