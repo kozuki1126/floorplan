@@ -1,0 +1,64 @@
+{
+  "scope": "Latest TEMPO1006 base pair-ID development candidate; branch adoption by root only. Old compact HOLD separate and compact excluded. No geometry/collision physical correctness claim.",
+  "baseCommit": "a01d944",
+  "baseBuild": "f57aa5b9ce1f2e5c6ec30603b23fcd7dc965f543173db8438c6ff504d812c584",
+  "candidateBuild": "a4199ba666c408481c755482290f62c903633d5a169c78f2b7e3e24bf977df34",
+  "sourceCounts": [
+    1314,
+    1314
+  ],
+  "postFullAndActualSourcePinned": true,
+  "changes": {
+    "src/lib/validate.test.ts": [
+      "0ea4c5d79c4adbe699ffcda7cc77e8bd940d9e4019dd7a2341a11246efe29e48",
+      "164fd399973e8102b9e94edae67d5c1dcdf9157c8c6e9c0d173d5d350d4c981e"
+    ],
+    "src/lib/validate.ts": [
+      "7941dcc5f65819f93dd15eab81dfa7f6007c3684d4b41c3796c6fff38781ebfd",
+      "2e387ce514da8cb947a840275cb7b91b29a7b6198db640fa8a5478901c91bfc7"
+    ]
+  },
+  "inheritedTempoSourceDelta": {
+    "src/components/PlanningReservationReference.tsx": [
+      "f04fde423202299a7cc4d7a41e46070f7389d22c87a4a325281e9f5d012b60ca",
+      "22d0b5cc1f8db846f9ac9ff34a91d16480001d37aec1d9bd1d5cacf966a1f28d"
+    ],
+    "src/components/TempoOakReservationComparisonPanel.test.tsx": [
+      null,
+      "a09e78567ffe02da6db979ca087b0b87464a8a53464801735dd34e48bbae6f5f"
+    ],
+    "src/components/TempoOakReservationComparisonPanel.tsx": [
+      null,
+      "4d93883231d2b8002bade4f389e35a3f027e18f369db9fd9ac375a543aa92874"
+    ],
+    "src/lib/tempoOakReservationComparison.test.ts": [
+      null,
+      "6886e06577ee5c728e3d34ea74c506614b75846ff70448ab8efa4fa67f5bef00"
+    ],
+    "src/lib/tempoOakReservationComparison.ts": [
+      null,
+      "c984808cbcc8e0c53ad3b0215c18c4fcfdb3447e8d45bf292aebb10db4303d62"
+    ]
+  },
+  "targetPriorFit76Pass": true,
+  "full": {
+    "files": 374,
+    "tests": 3998,
+    "docsIndexes": 315,
+    "docsBroken": 0,
+    "seconds": 250.34,
+    "git": "3456fdc25b2d2fb2f9dd19e210fd6e8d4909d826"
+  },
+  "actualCount": 516,
+  "crossCount": 48,
+  "actual320Git": "74f7ae18be08fcf0bfa91f1c4062a2bf3a540822",
+  "actual1440AndAggregateGit": "82f46358603d3cc41b76464f08452460d4934694",
+  "sourcePinGit": "acbcbddea7daee70fc063431895c76416a57666b",
+  "driverGit": "1e7a95dcbf1aae8dea971447860bf453647a2a84",
+  "comparatorGit": "459ce790acdccc5189394aaa1eaf5cd760b4b20a",
+  "expectedMapGit": "1193c1e43d0ca18f4ae5f34b8935501fd8ab6bde",
+  "priorFitTerminalProof": "0f3c9fe8ac374567043101dea7525c262afaabbb",
+  "originalCompactHoldGit": "901a9e3fbbeb3026e2d4b0b6def0ca49c067de2d",
+  "sourceAndLiveOriginalDiagnosticGit": "29694e7a5af986a2e49009847413a2d8e4c64663",
+  "legacyNegative": "Old 44 rows/38 unique, duplicate active state verified from 11 clicks. Same count/message/score/primary target/overlay geometry and six export bytes. B44 unique and one active each. A1 old expected-negative restored. Legacy pair IDs intentionally replaced, external ID migration not certified."
+}
