@@ -92,7 +92,7 @@ export function TenantFrontageAuthoring({state,onSave}:{state:FrontageAuthoringS
  }
  return <section className="tenant-frontage-authoring" aria-label="テナント正面案の編集">
   <h3>正面案の作成・編集（概念）</h3><p>施設規約、所有者承認、施工、防火、開閉は未確認。通常図面・数量・BOMに反映しません。</p>
-  <button ref={opener} type="button" disabled={isOpen||!probe?.ok} onClick={open}>{probe?.ok&&!probe.session.isNew?'選択辺の正面案を編集':'選択辺に正面案を作成'}</button>
+  <button ref={opener} type="button" className="secondary" style={{minHeight:44}} disabled={isOpen||!probe?.ok} onClick={open}>{probe?.ok&&!probe.session.isNew?'選択辺の正面案を編集':'選択辺に正面案を作成'}</button>
   {!session&&probe&&!probe.ok&&<p>{issueText[probe.issue]}</p>}
   {session&&<dialog ref={dialog} className="tenant-frontage-workbench" aria-label="テナント正面案ワークベンチ" onCancel={e=>{e.preventDefault();cancel();}} onKeyDown={e=>e.stopPropagation()}>
    <header className="tenant-workbench-header">

@@ -177,7 +177,9 @@ describe('ViewPanel asset import feedback', () => {
 
     expect(markup).toContain('保存済みGLB（1）');
     expect(markup).toContain('hero-counter.glb');
-    expect(markup).toContain('2.5 MB · 現在参照 1 · 履歴/保存参照 2');
+    expect(markup).toContain('現在参照 1 · 履歴/保存参照 2');
+    expect(markup).toContain('2.5 MB');
+    expect(markup).toContain('data-role="model-asset-unavailable-disclosure"');
     expect(markup).toMatch(/<button[^>]*disabled=""[^>]*>[^<]*(?:<svg[\s\S]*?<\/svg>)?割当済み<\/button>/);
     expect(markup).toMatch(/<button[^>]*class="text-danger"[^>]*disabled=""[^>]*title="現在の配置、Undo\/Redo履歴、またはスナップショットで参照中です"/);
   });

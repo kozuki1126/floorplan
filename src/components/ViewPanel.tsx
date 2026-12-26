@@ -1,8 +1,9 @@
 import { isBuiltinAssetStorageKey } from '../lib/builtinAssets';
 import './ViewPanelLevelAttributes.css';
 import {ViewSectionBoxControls} from './ViewSectionBoxControls';
+import {ModelAssetLibraryRow} from './ModelAssetLibraryRow';
 import { useEffect, useRef, useState } from 'react';
-import { FileImage, Layers3, Link2, Plus, Trash2, Upload } from 'lucide-react';
+import { FileImage, Layers3, Plus, Upload } from 'lucide-react';
 import { MAX_LEVEL_ELEVATION, MAX_LEVEL_HEIGHT, MIN_LEVEL_ELEVATION, MIN_LEVEL_HEIGHT } from '../lib/levels';
 import {
   DEFAULT_ELEVATOR_SPECIFICATION,
@@ -556,56 +557,17 @@ export function ViewPanel({
           </div>
           {modelAssets.length === 0 && <p className="empty">GLBを読み込むと、ここから別の什器にも再利用できます。</p>}
           <ul className="model-asset-list">
-            {modelAssets.map((asset) => {
-              const usage = assetUsage[asset.id] ?? { currentReferences: 0, recoveryReferences: 0 };
-              const referenced = usage.currentReferences + usage.recoveryReferences > 0;
-              const assigned = selectedFixtureAssetId === asset.id;
-              const busy = assetActionId !== null || importPending;
-              const metadataId = `model-asset-meta-${asset.id}`;
-              const assignTitle = !selectedFixtureName
-                ? '割り当て先の什器を選択してください'
-                : modelImportDisabled
-                  ? '選択中の什器または階のロックを解除してください'
-                  : assigned ? '選択中の什器へ割り当て済みです' : '選択中の什器へ割り当て';
-              const builtin=isBuiltinAssetStorageKey(asset.storageKey);
-              const deleteTitle = referenced
-                ? '現在の配置、Undo/Redo履歴、またはスナップショットで参照中です'
-                : builtin?'未使用の内蔵GLBの登録を解除':'未使用のGLBを完全に削除';
-              return (
-                <li className={assigned ? 'model-asset-card assigned' : 'model-asset-card'} key={asset.id}>
-                  <div className="model-asset-summary">
-                    <strong title={asset.name}>{asset.name}</strong>
-                    {builtin && <span className="model-asset-badge">内蔵・外観未認証</span>}
-                    {assigned && <span className="model-asset-badge">割当中</span>}
-                  </div>
-                  <p id={metadataId} className="model-asset-meta">
-                    {formatAssetSize(asset.byteLength)} · 現在参照 {usage.currentReferences} · 履歴/保存参照 {usage.recoveryReferences}
-                  </p>
-                  <div className="model-asset-actions">
-                    <button
-                      type="button"
-                      className="secondary"
-                      disabled={readOnly || busy || !selectedFixtureName || modelImportDisabled || assigned}
-                      title={assignTitle}
-                      aria-describedby={metadataId}
-                      onClick={() => void runAssetAssignment(asset)}
-                    >
-                      <Link2 size={13} aria-hidden="true" />{assigned ? '割当済み' : '選択什器へ割当'}
-                    </button>
-                    <button
-                      type="button"
-                      className="text-danger"
-                      disabled={readOnly || busy || referenced}
-                      title={deleteTitle}
-                      aria-describedby={metadataId}
-                      onClick={() => void runAssetDeletion(asset)}
-                    >
-                      <Trash2 size={13} aria-hidden="true" />削除
-                    </button>
-                  </div>
-                </li>
-              );
-            })}
+            {modelAssets.map((asset) => (
+              <ModelAssetLibraryRow key={asset.id} asset={asset}
+                sizeLabel={formatAssetSize(asset.byteLength)}
+                usage={assetUsage[asset.id] ?? { currentReferences: 0, recoveryReferences: 0 }}
+                readOnly={readOnly} busy={assetActionId !== null || importPending}
+                selectedFixtureName={selectedFixtureName} modelImportDisabled={modelImportDisabled}
+                assigned={selectedFixtureAssetId === asset.id}
+                onAssign={() => void runAssetAssignment(asset)}
+                onDelete={() => void runAssetDeletion(asset)}
+              />
+            ))}
           </ul>
         </div>
         {underlays.map((underlay) => (
