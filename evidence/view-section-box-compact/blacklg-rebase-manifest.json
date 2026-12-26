@@ -1,0 +1,39 @@
+{
+  "base": "/workspace/scratch/ccdb7c42ce26/apparel-lg90-comparison-disposable-m11-v1",
+  "baseDistSha256": "4f7c6730f6cf620c42feea121178b27b3b541a00349b07c42eb9824c235224ac",
+  "scope": "static exact four-path source draft rebase; all existing seven blackLG comparator paths unchanged; no build/runtime test/browser",
+  "paths": [
+    {
+      "path": "src/components/ViewPanel.tsx",
+      "preSha256": "945e232e00c29dccd3b749dac88c6d427cfe963794d77a82d50b8fbc580777e3",
+      "postSha256": "0e0868c44e66808e2cebae956c79c3ab8794b95a6cc79919dcdff01afffa8d07"
+    },
+    {
+      "path": "src/components/ViewSectionBoxControls.css",
+      "preSha256": null,
+      "postSha256": "b97830ed8807fdd177ffe2434e8eb6989fc3443b1cf3755d7bc727dbbee5d627"
+    },
+    {
+      "path": "src/components/ViewSectionBoxControls.test.tsx",
+      "preSha256": null,
+      "postSha256": "e999a6b1d47f1729bb72a1efaea508b73236210febfcc9efdb98f2fc4f7298bd"
+    },
+    {
+      "path": "src/components/ViewSectionBoxControls.tsx",
+      "preSha256": null,
+      "postSha256": "6df6229b3c60fbd22b249ba50de93800dd361cb1da7dda770cdd8ff2d1f9481c"
+    }
+  ],
+  "stage": "/workspace/scratch/ccdb7c42ce26/blacklg-m11-view-section-box-compact-current",
+  "priorBusinessBase": "/workspace/scratch/ccdb7c42ce26/sar-fl-footer-m11-public-current",
+  "otherSourceHardlinkCount": 926,
+  "blackLgSevenDeltaPreserved": {
+    "src/components/ApparelLg90CheckoutComparison.test.tsx": "664da51b169dd88e458f452cfd18211e1d841437cf8088b4cdec100d024cb0fa",
+    "src/components/ApparelLg90CheckoutComparison.tsx": "25f9271732ef6c530f63bafcb4430eb4fc3cfa1a52da4c9634b71c066c653016",
+    "src/components/BakeryNarrowCheckoutComparison.test.tsx": "6a8736b8e30c06a36efa91492c9b3f38ab2dcd46668d1e00e38905f6d210236f",
+    "src/components/BakeryNarrowCheckoutComparison.tsx": "27a338fee6ca20c39459305aec262c1f107c553952c346b6033eb4351889003d",
+    "src/components/PlanningReservationReference.tsx": "055e454986b0c4f749ba97691d698f5c28cf20cdb0fdf89ab9e6e2c49c37c63b",
+    "src/lib/apparelLg90CheckoutComparison.ts": "594d4929d67bb278bcde98bafc9836a3dfdca67a3c2e2cee9f4f2f022cf8b546",
+    "src/lib/bakeryNarrowCheckoutComparison.ts": "0ce3929c2483ebeb364bd7bc0ba5854d87f754262e961ccdb5ab51fd7c4f0dcd"
+  }
+}
