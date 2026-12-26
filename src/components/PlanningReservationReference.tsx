@@ -17,6 +17,8 @@ import {bakeryNarrowCheckoutComparison} from '../lib/bakeryNarrowCheckoutCompari
 import {BakeryNarrowCheckoutComparison} from './BakeryNarrowCheckoutComparison';
 import {apparelLg90CheckoutComparison} from '../lib/apparelLg90CheckoutComparison';
 import {ApparelLg90CheckoutComparison} from './ApparelLg90CheckoutComparison';
+import {tempoOakReservationComparison} from '../lib/tempoOakReservationComparison';
+import {TempoOakReservationComparisonPanel} from './TempoOakReservationComparisonPanel';
 import {intracNsvd2680CheckoutComparison} from '../lib/intracNsvd2680CheckoutComparison';
 import {IntracNsvd2680CheckoutComparison} from './IntracNsvd2680CheckoutComparison';
 import {mrsHighReservationComparison} from '../lib/mrsHighReservationComparison';
@@ -68,6 +70,7 @@ export function PlanningReservationPanel({reference,status,project,activeLevelId
  const longCheckoutReference=selected?checkoutLongRunComparison(reference,selected,project,status,activeLevelId):null;
  const bakeryNarrow=selected?bakeryNarrowCheckoutComparison(reference,selected,project,status,activeLevelId):null;
  const apparelLg90=selected?apparelLg90CheckoutComparison(reference,selected,project,status,activeLevelId):null;
+ const tempoOakReference=selected?tempoOakReservationComparison(reference,selected,project,status,activeLevelId):null;
  const intracNsvd2680=selected?intracNsvd2680CheckoutComparison(reference,selected,project,status,activeLevelId):null;
  const mrsHighReference=selected?mrsHighReservationComparison(reference,selected,project,status,activeLevelId):null;
  const nkbWidthReference=selected?nkbWidthReservationComparison(reference,selected,project,status,activeLevelId):null;
@@ -103,6 +106,7 @@ export function PlanningReservationPanel({reference,status,project,activeLevelId
     {checkoutComparison&&<CheckoutReservationComparison readout={checkoutComparison}/>}
     {bakeryNarrow&&<BakeryNarrowCheckoutComparison readout={bakeryNarrow}/>}
     {apparelLg90&&<ApparelLg90CheckoutComparison readout={apparelLg90}/>}
+    {tempoOakReference&&<TempoOakReservationComparisonPanel key={reference.origin.sourceVersion+':'+selected.key+':'+tempoOakReference.state} readout={tempoOakReference}/>}
     {intracNsvd2680&&<IntracNsvd2680CheckoutComparison readout={intracNsvd2680}/>}
     {mrsHighReference&&<MrsHighReservationComparisonPanel key={reference.origin.sourceVersion+':'+selected.key} readout={mrsHighReference}/>}
     {nkbWidthReference&&<NkbWidthReservationComparisonPanel key={reference.origin.sourceVersion+':'+selected.key+':'+nkbWidthReference.state} readout={nkbWidthReference}/>}
