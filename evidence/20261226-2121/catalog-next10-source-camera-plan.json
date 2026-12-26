@@ -1,0 +1,504 @@
+{
+  "scope": "next 7 phase1 + 3 reserves; no image generation until 2SKU UI actual adoption",
+  "sourceLedgerSHA": "000e405b6db84dd77c8b966c7c4c92d5ad164e8ff5a6692c9dd9e90df83ec369",
+  "backlogSHA": "06bf447fdd420629d9db9b0798da4c5fe2843cedb20a3cb805d6a9ba39fd0da0",
+  "registrySHA": "1612f579ee59bdd33879a7fa1958751eddec9a67b707e27e726237c39aef6b9a",
+  "sampleCount": 27,
+  "sourceRows": [
+    {
+      "id": "maruzen-mgf18k-bg-chimney1015",
+      "model": "MGF-18K",
+      "maker": "マルゼン",
+      "registeredDimsMm": [
+        430,
+        600,
+        1015
+      ],
+      "rawMeasuredMm": [
+        430.0000071525574,
+        600.0000238418579,
+        1014.9999856948853
+      ],
+      "nearRevision": "0.1.2",
+      "nearPath": "src/assets/builtin/maruzen-mgf18k-bg-chimney1015-v0.1.2-near.glb",
+      "nearSHA": "74ccb9defa086053564ef05fbe3192420e35163c512b35adf825cf39a648ef28",
+      "nearBytes": 45092,
+      "triangles": 918,
+      "materials": 3,
+      "opaqueIdentityNodes": true,
+      "sourceURL": "https://www.maruzen-kitchen.co.jp/thai/drawing/Fryer/MGF-18K%2816.1%29.pdf",
+      "sourceFacts": "Official nominal430×600×800; BG950/chimney1015 surveyed source; closed controls, empty tank 390×440×120/foot pitch404×547. Right accessory unmounted, independent rounded heater shape and dark marker estimates nonfunctional.",
+      "sourceZIP": "assets/pilots/BL023-MGF18K-v0.1.2-candidate.zip",
+      "sourceZIPSHA": "9444c1ad02bb773eaaa3f32140eef6d82205e16990746a50345f8dca3cd1ce54",
+      "sourceNearMember": "v012/maruzen-mgf18k-bg-chimney1015-near.glb",
+      "sourceRenderScript": "v012/render.py",
+      "sourceRenderScriptSHA": "ab4ec23d86affed81dd9f47e3a9f9164c00d8073152ff192b7988d096a2cb843",
+      "sourceFrontEvidence": [
+        "for lod,v,loc in [('near','front',(1.4,-2.7,1.62)),('near','rear',(-1.5,2.7,1.60)),('near','top',(1.2,-2.3,3.2)),('far','far',(1.4,-2.7,1.62))]:"
+      ],
+      "cameraFit": {
+        "front": "-Y",
+        "azimuthDeg": 30,
+        "elevationDeg": 20,
+        "projectedSpanM": [
+          0.672390941742534,
+          1.1883498505782517
+        ],
+        "orthoScaleM": 1.523525449459297,
+        "expectedSpanPx128": [
+          56.49137044188491,
+          99.84
+        ]
+      },
+      "existingSampleOccurrences": 6,
+      "existingPlacementCount": 6,
+      "state": "source-camera-plan-only-no-image"
+    },
+    {
+      "id": "hoshizaki-rt150mncj-handle626",
+      "model": "RT-150MNCJ",
+      "maker": "ホシザキ",
+      "registeredDimsMm": [
+        1500,
+        626,
+        800
+      ],
+      "rawMeasuredMm": [
+        1500.0,
+        625.9999871253967,
+        800.000011920929
+      ],
+      "nearRevision": "0.1.1",
+      "nearPath": "src/assets/builtin/hoshizaki-rt150mncj-handle626-v0.1.1-near.glb",
+      "nearSHA": "a657ed7806b8de809f74443f56837dec173e33dc0af7ade5701e2bc41c898cd4",
+      "nearBytes": 88040,
+      "triangles": 1492,
+      "materials": 5,
+      "opaqueIdentityNodes": true,
+      "sourceURL": "https://www.epoch88.com/wp-content/item_spec/RT-150MNCJ.pdf",
+      "sourceFacts": "Manufacturer-authored D38330 image and public procurement attachment 2024-09-18, nominal D600 plus26 reference; two closed doors (non-ML), left unit, foot pitch1120×423; v011 color/vertical filter bands. Actual maximum cable/operation/maintenance not modeled. Independent approximations.",
+      "sourceZIP": "assets/pilots/BL014-rt150mncj-v0.1.1-candidate.zip",
+      "sourceZIPSHA": "b0d2af6e1fbdd7b1ceed889e458409265f43d2faea1df43574dbac664d8dc4c8",
+      "sourceNearMember": "output/hoshizaki-rt150mncj-handle626-near.glb",
+      "sourceRenderScript": "render.py",
+      "sourceRenderScriptSHA": "6332956111f99d94f5caddb02ae42ce70ee466575219e8807a78fed8055d88b3",
+      "sourceFrontEvidence": [
+        "for lod,name,loc in [('near','front',(2.2,-4.3,2.3)),('near','straight',(0,-4.8,.65)),('near','rear-side',(-3.4,3.4,2.0)),('far','far',(2.2,-4.3,2.3))]:"
+      ],
+      "cameraFit": {
+        "front": "-Y",
+        "azimuthDeg": 30,
+        "elevationDeg": 20,
+        "projectedSpanM": [
+          1.5990381026964258,
+          1.1469620938171061
+        ],
+        "orthoScaleM": 2.050048849610802,
+        "expectedSpanPx128": [
+          99.84000000000002,
+          71.61348766711652
+        ]
+      },
+      "existingSampleOccurrences": 4,
+      "existingPlacementCount": 4,
+      "state": "source-camera-plan-only-no-image"
+    },
+    {
+      "id": "maruzen-bw096-bg950",
+      "model": "BW-096",
+      "maker": "マルゼン",
+      "registeredDimsMm": [
+        900,
+        600,
+        950
+      ],
+      "rawMeasuredMm": [
+        899.9999761581421,
+        600.0000238418579,
+        949.999988079071
+      ],
+      "nearRevision": "0.1.0",
+      "nearPath": "src/assets/builtin/maruzen-bw096-bg950-v0.1.0-near.glb",
+      "nearSHA": "67bef48c8036bb421bc093b7f245e8417640bc51554dca88f826afe958cd568d",
+      "nearBytes": 48208,
+      "triangles": 1408,
+      "materials": 2,
+      "opaqueIdentityNodes": true,
+      "sourceURL": "https://www.maruzen-kitchen.co.jp/pdf/syouninzu/BW-096.pdf",
+      "sourceFacts": "Official drawing 08242 2019.2 W900/D600/H800 worktop + BG150 -> H950; nominal D540 vs flat530; phi38 legs pitch834×495 FL200 shelf. Width-only independent parametric variant; six family raw comparisons max.001mm, old BW126 unchanged.",
+      "sourceZIP": "assets/pilots/maruzen-bw096-bg950-v0.1.0-candidate.zip",
+      "sourceZIPSHA": "143fe5927e9613c9d964a93fe077a9fcd9263b0e6f9ab1969d711da43913a62b",
+      "sourceNearMember": "maruzen-bw096-bg950-near.glb",
+      "sourceRenderScript": "render_bw.py",
+      "sourceRenderScriptSHA": "cb67a42f336a720901eb21a593187ba6bd75642eb7ae747e4c2dc3d60ac43f70",
+      "sourceFrontEvidence": [
+        "for lod,orientation,name in [('near',-1,'studio-front.png'),('near',1,'studio-rear.png'),('near',2,'studio-top.png'),('far',-1,'studio-far.png')]:",
+        "bpy.ops.object.camera_add(location=(0,0,4.2) if orientation==2 else (-1.5 if orientation==1 else 1.60,orientation*3.5,1.86));cam=bpy.context.object;aim(cam,(0,0,.52));cam.data.type='ORTHO';cam.data.ortho_scale=2.1;sc.camera=cam"
+      ],
+      "cameraFit": {
+        "front": "-Y",
+        "azimuthDeg": 30,
+        "elevationDeg": 20,
+        "projectedSpanM": [
+          1.079422854679269,
+          1.2145686962855557
+        ],
+        "orthoScaleM": 1.557139354212251,
+        "expectedSpanPx128": [
+          88.73073885467623,
+          99.84
+        ]
+      },
+      "existingSampleOccurrences": 4,
+      "existingPlacementCount": 4,
+      "state": "source-camera-plan-only-no-image"
+    },
+    {
+      "id": "storeexpress-61-838-6-1-black-flat-open-h910-reference",
+      "model": "61-838-6-1",
+      "maker": "ストア・エキスプレス",
+      "registeredDimsMm": [
+        1200,
+        600,
+        910
+      ],
+      "rawMeasuredMm": [
+        1200.0000476837158,
+        600.0000238418579,
+        910.0000262260437
+      ],
+      "nearRevision": "0.1.2",
+      "nearPath": "src/assets/builtin/storeexpress-61-838-6-1-black-flat-open-h910-reference-v0.1.2-near.glb",
+      "nearSHA": "dde04b95c22b8b80aa04fbe91b2b695e822c54d0068848af74586fb108c073e6",
+      "nearBytes": 43716,
+      "triangles": 956,
+      "materials": 5,
+      "opaqueIdentityNodes": true,
+      "sourceURL": "https://www.store-express.com/shop/g/g61-838-6-1/",
+      "sourceFacts": "Exact official SKU nominal H900 versus reference H910 (cause unknown); W1155 D577 H647 storage, T30, closed drawers. No support/load/installation.",
+      "sourceZIP": "assets/pilots/BL006-storeexpress-61-838-6-1-v0.1.2-candidate.zip",
+      "sourceZIPSHA": "e09ba0ea80fae5a06b912280b1d8270cc849e8f0ab9509d53a969e7df98c072c",
+      "sourceNearMember": "output/storeexpress-61-838-6-1-black-flat-open-h910-reference-near.glb",
+      "sourceRenderScript": "render.py",
+      "sourceRenderScriptSHA": "bc77a9ad8cdb3bdfb5e667cf07e4afe3da06dafc440b2cee6b35d10ac27e7ad4",
+      "sourceFrontEvidence": [
+        "for lod,name,loc in [('near','front',(1.7,-3.4,1.9)),('near','straight',(0,-4.8,.65)),('near','rear-side',(-2.6,3.4,2.0)),('far','far',(1.7,-3.4,1.9))]:"
+      ],
+      "cameraFit": {
+        "front": "-Y",
+        "azimuthDeg": 30,
+        "elevationDeg": 20,
+        "projectedSpanM": [
+          1.3392305377575646,
+          1.221624967307818
+        ],
+        "orthoScaleM": 1.7169622278943135,
+        "expectedSpanPx128": [
+          99.84,
+          91.07247280982459
+        ]
+      },
+      "existingSampleOccurrences": 3,
+      "existingPlacementCount": 6,
+      "state": "source-camera-plan-only-no-image"
+    },
+    {
+      "id": "maruzen-bs1096-bg950",
+      "model": "BS1-096",
+      "maker": "マルゼン",
+      "registeredDimsMm": [
+        900,
+        600,
+        950
+      ],
+      "rawMeasuredMm": [
+        899.9999761581421,
+        600.0000238418579,
+        949.999988079071
+      ],
+      "nearRevision": "0.1.0",
+      "nearPath": "src/assets/builtin/maruzen-bs1096-bg950-v0.1.0-near.glb",
+      "nearSHA": "2f08ae2f5835c4c207cf57327473736c274afc35c5966a76b5f155f28923402f",
+      "nearBytes": 55072,
+      "triangles": 1082,
+      "materials": 4,
+      "opaqueIdentityNodes": true,
+      "sourceURL": "https://www.maruzen-kitchen.co.jp/pdf/syouninzu/BS1-096.pdf",
+      "sourceFacts": "Official approved drawing 07186 2018.8, nominal 900x600x800, fixed BG150x60 -> 950; 1 bowl(s), 820x460x250, drain phi186 each; leg pitch834x485, shelfFL200. Static dry reference.",
+      "sourceZIP": "assets/pilots/BL020-BS1-096-v0.1.0-candidate.zip",
+      "sourceZIPSHA": "89582fcfd9b7cbeb4e78ac02f20f099a954274429f051dd9c14e737fe5445a60",
+      "sourceNearMember": "maruzen-bs1096-bg950-near.glb",
+      "sourceRenderScript": "render.py",
+      "sourceRenderScriptSHA": "f301608d3c51a8216593cb6147cfc92832e875f22c4ff3386ecaf7a624594ab3",
+      "sourceFrontEvidence": [
+        "for lod,v,loc in [('near','front',(1.6,-2.8,1.56)),('near','top',(1.4,-2.3,3.0)),('far','far',(1.6,-2.8,1.56))]:"
+      ],
+      "cameraFit": {
+        "front": "-Y",
+        "azimuthDeg": 30,
+        "elevationDeg": 20,
+        "projectedSpanM": [
+          1.079422854679269,
+          1.2131740135656701
+        ],
+        "orthoScaleM": 1.5553512994431669,
+        "expectedSpanPx128": [
+          88.83274501934801,
+          99.84
+        ]
+      },
+      "existingSampleOccurrences": 1,
+      "existingPlacementCount": 1,
+      "state": "source-camera-plan-only-no-image"
+    },
+    {
+      "id": "maruzen-bs2096-bg950",
+      "model": "BS2-096",
+      "maker": "マルゼン",
+      "registeredDimsMm": [
+        900,
+        600,
+        950
+      ],
+      "rawMeasuredMm": [
+        899.9999761581421,
+        600.0000238418579,
+        949.999988079071
+      ],
+      "nearRevision": "0.1.0",
+      "nearPath": "src/assets/builtin/maruzen-bs2096-bg950-v0.1.0-near.glb",
+      "nearSHA": "680cacf5dc6c35f8fe7f26aeaf3ee3903b8e865b27455d5e3d72c8fd90cea8b2",
+      "nearBytes": 75932,
+      "triangles": 1556,
+      "materials": 4,
+      "opaqueIdentityNodes": true,
+      "sourceURL": "https://www.maruzen-kitchen.co.jp/pdf/syouninzu/BS2-096.pdf",
+      "sourceFacts": "Official approved drawing 07263 2018.8, nominal 900x600x800, fixed BG150x60 -> 950; 2 bowl(s), 395x460x250, drain phi186 each; leg pitch834x485, shelfFL200. Static dry reference.",
+      "sourceZIP": "assets/pilots/BL021-BS2-096-v0.1.0-candidate.zip",
+      "sourceZIPSHA": "5a1ea02ed9639309bf5bdb82cbae1f3e3218fdf223d6ddb8089ebf4e9d509c3b",
+      "sourceNearMember": "maruzen-bs2096-bg950-near.glb",
+      "sourceRenderScript": "render.py",
+      "sourceRenderScriptSHA": "f301608d3c51a8216593cb6147cfc92832e875f22c4ff3386ecaf7a624594ab3",
+      "sourceFrontEvidence": [
+        "for lod,v,loc in [('near','front',(1.6,-2.8,1.56)),('near','top',(1.4,-2.3,3.0)),('far','far',(1.6,-2.8,1.56))]:"
+      ],
+      "cameraFit": {
+        "front": "-Y",
+        "azimuthDeg": 30,
+        "elevationDeg": 20,
+        "projectedSpanM": [
+          1.079422854679269,
+          1.2131740135656701
+        ],
+        "orthoScaleM": 1.5553512994431669,
+        "expectedSpanPx128": [
+          88.83274501934801,
+          99.84
+        ]
+      },
+      "existingSampleOccurrences": 1,
+      "existingPlacementCount": 1,
+      "state": "source-camera-plan-only-no-image"
+    },
+    {
+      "id": "storeexpress-61-535-29-1-black-board-double",
+      "model": "61-535-29-1",
+      "maker": "ストア・エキスプレス",
+      "registeredDimsMm": [
+        1226,
+        876,
+        1200
+      ],
+      "rawMeasuredMm": [
+        1225.9999513626099,
+        875.9999871253967,
+        1200.0000476837158
+      ],
+      "nearRevision": "0.1.0",
+      "nearPath": "src/assets/builtin/storeexpress-61-535-29-1-black-board-double-v0.1.0-near.glb",
+      "nearSHA": "e59d895709fce2bbef029a8c71dac5020213f3e09471970ec02dcade94575adf",
+      "nearBytes": 61876,
+      "triangles": 1108,
+      "materials": 4,
+      "opaqueIdentityNodes": true,
+      "sourceURL": "https://www.store-express.com/shop/g/g61-535-29-1/",
+      "sourceFacts": "Official SKU standalone solid resin panel, powder coat steel, D400 standard stage x2; FL110 estimated family reference. Width class distinct; separately sold upper shelves/connectors not modeled; load/install unverified.",
+      "sourceZIP": "assets/pilots/storeexpress-61-535-29-1-black-board-double-v0.1.0-candidate.zip",
+      "sourceZIPSHA": "97210e1c0a7038ae8d2052301b02c3d806f958262ba28b009b0620c92fb14f66",
+      "sourceNearMember": "storeexpress-61-535-29-1-black-board-double-near.glb",
+      "sourceRenderScript": "render.py",
+      "sourceRenderScriptSHA": "bb679b00abf9b5e756875f8630411d6b97a68d121694d38e80c379fc1b8ece35",
+      "sourceFrontEvidence": [
+        "for lod,v in [('near','front'),('near','rear'),('near','top'),('far','far')]:",
+        "loc={'front':(1.8,-3.5,1.75),'rear':(-1.8,3.5,1.75),'top':(.75,-1,4),'far':(2.5,-4,2.0)}[v]"
+      ],
+      "cameraFit": {
+        "front": "-Y",
+        "azimuthDeg": 30,
+        "elevationDeg": 20,
+        "projectedSpanM": [
+          1.4997470964812047,
+          1.4731008429313974
+        ],
+        "orthoScaleM": 1.9227526877964163,
+        "expectedSpanPx128": [
+          99.84,
+          98.06612628445512
+        ]
+      },
+      "existingSampleOccurrences": 2,
+      "existingPlacementCount": 2,
+      "state": "source-camera-plan-only-no-image"
+    },
+    {
+      "id": "maruzen-bw156-bg950",
+      "model": "BW-156",
+      "maker": "マルゼン",
+      "registeredDimsMm": [
+        1500,
+        600,
+        950
+      ],
+      "rawMeasuredMm": [
+        1500.0,
+        600.0000238418579,
+        949.999988079071
+      ],
+      "nearRevision": "0.1.0",
+      "nearPath": "src/assets/builtin/maruzen-bw156-bg950-v0.1.0-near.glb",
+      "nearSHA": "e23f6a82caf4c6be57964f58cdf9ed22933fda055dfc450a7f6fe18cd44cf418",
+      "nearBytes": 48176,
+      "triangles": 1408,
+      "materials": 2,
+      "opaqueIdentityNodes": true,
+      "sourceURL": "https://www.maruzen-kitchen.co.jp/pdf/syouninzu/BW-156.pdf",
+      "sourceFacts": "Official drawing 08245 2019.2 W1500/D600/H800 worktop + BG150 -> H950; nominal D540 vs flat530; phi38 legs pitch1434×495 FL200 shelf. Width-only independent parametric variant; no uniform scaling.",
+      "sourceZIP": "assets/pilots/maruzen-bw156-bg950-v0.1.0-candidate.zip",
+      "sourceZIPSHA": "649f58b7a9267fc75fccffc9f7c4216b478becfee1d9c1888216bc43ed8e635f",
+      "sourceNearMember": "maruzen-bw156-bg950-near.glb",
+      "sourceRenderScript": "render_bw.py",
+      "sourceRenderScriptSHA": "cb67a42f336a720901eb21a593187ba6bd75642eb7ae747e4c2dc3d60ac43f70",
+      "sourceFrontEvidence": [
+        "for lod,orientation,name in [('near',-1,'studio-front.png'),('near',1,'studio-rear.png'),('near',2,'studio-top.png'),('far',-1,'studio-far.png')]:",
+        "bpy.ops.object.camera_add(location=(0,0,4.2) if orientation==2 else (-1.5 if orientation==1 else 1.60,orientation*3.5,1.86));cam=bpy.context.object;aim(cam,(0,0,.52));cam.data.type='ORTHO';cam.data.ortho_scale=2.1;sc.camera=cam"
+      ],
+      "cameraFit": {
+        "front": "-Y",
+        "azimuthDeg": 30,
+        "elevationDeg": 20,
+        "projectedSpanM": [
+          1.599038117597587,
+          1.3171747382639567
+        ],
+        "orthoScaleM": 2.050048868714855,
+        "expectedSpanPx128": [
+          99.84,
+          82.2411451115691
+        ]
+      },
+      "existingSampleOccurrences": 4,
+      "existingPlacementCount": 4,
+      "state": "source-camera-plan-only-no-image"
+    },
+    {
+      "id": "storeexpress-61-26-5-1-white-board-single",
+      "model": "61-26-5-1",
+      "maker": "ストア・エキスプレス",
+      "registeredDimsMm": [
+        926,
+        478,
+        1200
+      ],
+      "rawMeasuredMm": [
+        925.9999990463257,
+        477.9999852180481,
+        1200.0000476837158
+      ],
+      "nearRevision": "0.1.0",
+      "nearPath": "src/assets/builtin/storeexpress-61-26-5-1-white-board-single-v0.1.0-near.glb",
+      "nearSHA": "02516fa40faa511c3b7a34c4f07821cfdd8d693f40fd35afd1d846b10ea8019b",
+      "nearBytes": 42424,
+      "triangles": 748,
+      "materials": 4,
+      "opaqueIdentityNodes": true,
+      "sourceURL": "https://www.store-express.com/shop/g/g61-26-5-1/",
+      "sourceFacts": "Official SKU standalone solid resin panel, powder coat steel, D400 standard stage x1; FL110 official. Width class distinct; separately sold upper shelves/connectors not modeled; load/install unverified.",
+      "sourceZIP": "assets/pilots/storeexpress-61-26-5-1-white-board-single-v0.1.0-candidate.zip",
+      "sourceZIPSHA": "c1ef63f1e8c86d9935d4dde0f197ba53efef5bcfdea119789695cdd2d3356abb",
+      "sourceNearMember": "storeexpress-61-26-5-1-white-board-single-near.glb",
+      "sourceRenderScript": "render.py",
+      "sourceRenderScriptSHA": "bb679b00abf9b5e756875f8630411d6b97a68d121694d38e80c379fc1b8ece35",
+      "sourceFrontEvidence": [
+        "for lod,v in [('near','front'),('near','rear'),('near','top'),('far','far')]:",
+        "loc={'front':(1.8,-3.5,1.75),'rear':(-1.8,3.5,1.75),'top':(.75,-1,4),'far':(2.5,-4,2.0)}[v]"
+      ],
+      "cameraFit": {
+        "front": "-Y",
+        "azimuthDeg": 30,
+        "elevationDeg": 20,
+        "projectedSpanM": [
+          1.040939515687508,
+          1.4217978229663986
+        ],
+        "orthoScaleM": 1.822817721751793,
+        "expectedSpanPx128": [
+          73.09576619649737,
+          99.84
+        ]
+      },
+      "existingSampleOccurrences": 2,
+      "existingPlacementCount": 2,
+      "state": "source-camera-plan-only-no-image"
+    },
+    {
+      "id": "maruzen-mrycl06-fixed-lift1190",
+      "model": "MRY-CL06",
+      "maker": "マルゼン",
+      "registeredDimsMm": [
+        600,
+        700,
+        1190
+      ],
+      "rawMeasuredMm": [
+        600.0000238418579,
+        699.999988079071,
+        1190.000057220459
+      ],
+      "nearRevision": "0.1.0",
+      "nearPath": "src/assets/builtin/maruzen-mrycl06-fixed-lift1190-v0.1.0-near.glb",
+      "nearSHA": "d42920180d00eede02e3d10d8a01b01576eeecf8b23bb65e68f9ecf588a6529d",
+      "nearBytes": 171776,
+      "triangles": 3202,
+      "materials": 4,
+      "opaqueIdentityNodes": true,
+      "sourceURL": "https://www.maruzen-kitchen.co.jp/pdf/syouninzu/MRY-CL06.pdf",
+      "sourceFacts": "Official approval 06797 2024.10 nominal600×700×800, BG950/exhaust1145; fixed reference max1190 with 1 raised/5 inferred lower1030, six closed shutters, empty/no baskets, foot pitch400×567. Heating/operation/plumbing/support/installation/complete occupancy unverified.",
+      "sourceZIP": "assets/pilots/maruzen-mrycl06-fixed-lift1190-v0.1.0-candidate.zip",
+      "sourceZIPSHA": "134c8e9e36e0bfc594b57fc0df657e853959f86ef512c02bc7cbffc1a10d69d7",
+      "sourceNearMember": "maruzen-mrycl06-fixed-lift1190-near.glb",
+      "sourceRenderScript": "render.py",
+      "sourceRenderScriptSHA": "a203b9322a9d0addad6f4c4e1dbf992db2c60451487388206b34bc69c5a3eb4b",
+      "sourceFrontEvidence": [
+        "for lod,v in [('near','front'),('near','top'),('near','rear-side'),('far','far')]:",
+        "loc={'front':(1.65,-3.5,1.8),'top':(.75,-1.1,3.6),'rear-side':(-2.2,3.5,1.8),'far':(2.5,-4.0,2.0)}[v]"
+      ],
+      "cameraFit": {
+        "front": "-Y",
+        "azimuthDeg": 30,
+        "elevationDeg": 20,
+        "projectedSpanM": [
+          0.8696152569578532,
+          1.3329322710531963
+        ],
+        "orthoScaleM": 1.7088875269912773,
+        "expectedSpanPx128": [
+          65.13638325079388,
+          99.84
+        ]
+      },
+      "existingSampleOccurrences": 3,
+      "existingPlacementCount": 3,
+      "state": "source-camera-plan-only-no-image"
+    }
+  ]
+}
