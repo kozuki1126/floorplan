@@ -1,0 +1,37 @@
+# 157実寸プリセット・サムネイル段階台帳（静的開発計画／2026-12-26）
+目的：実在型番の探しやすさと設計判断を改善する。モデル量産ではなく、既存原寸GLBと現行レジストリの対応が証明できたものだけを形状参考画像にする。通常プリセット、アセット登録、配置、数量・価格・CSV/BOM・通常図面の正本は変更しない。
+
+現状：asset-ledger 157 unique、builtinAssets.ts literal Near対応120（kitchen40/display23/refrigeration19/furniture16/pos6/hvac6/sanitary8/lighting1/ticket1）、raw nearファイル123。残37はliteral Near対応なし（旧汎用等）。これは静的棚卸であり、実行時 catalogNativeManifest + exact registry admission を全120に行うまで120合格と宣言しない。157画像を無条件に用意せず、157行それぞれ「画像あり／原寸確認待ち／汎用テキスト／外観または画像HOLD／同型番不一致」を台帳化する。汎用37行に似た画像を紐付けない。既存全157件inline画像は禁止。
+既存状態：checkout 9,142B + HR 6,706B, 2枚合計15,848B、独立pixel/source PASS・実UI候補のみ。TRE 6,054B は旧3SKU alpha20–80%ゲートHOLD（5c004f050ebe915e8790e67182a0ab0be08af672）を保持し、別S0 source mask (ade4081e16b9af579325d4880acb78e5dd6aade7)／S1 15/15 (d160f24234135dbe7cd510f113b191de6b67a2c7) の独立source-conditioned proof: IoU99.785%, 空洞980px alpha0。第三候補止まりで2SKU UI pilotに混ぜない。2SKU actual UI adoption前は以下の新規生成/追加を始めない。
+
+## Phase 1: 10件のP0（うち3既存候補、あと7は静的選定のみ）
+27実サンプルを businessSampleLibrary.ts 正本のimportから限定カウント。出現数は元案の数（実店舗件数ではない）／配置数はモデル採用候補の既存数（未配置需要の充足ではない）。採用済みで外観未認証のものに限定。新7件は builtin Near raw SHA が verifiedImportRegistry.ts のexact一件かつ制作元ZIP内GLBとbyte一致まで読み取り照合済。画像未生成、未入庫。
+|順|BL|exact preset ID|現行Near revision / byte / SHA256|registered W/D/H|27案出現／配置数|理由|
+|--|--|--|--|--|--|--|
+|1|005|storeexpress-61-830-18-1-white-smalltop-open-h1100|0.1.0 /85952/aa53d4ee19006db63b0d1ab9a1fcb8885e37ad247847f936833ec7d4a878e7f2|1200/600/1100|1/1|白小天板・収納開口|
+|2|011|hoshizaki-hr120bt-handle683|0.1.0 /118700/53735430e5395689eca6fd531e28046a993c663cec7e5b0b499cde383439bd64|1200/683/1910 (本体D650)|4/4|冷蔵4閉扉・取手差|
+|3 独立|019|tanico-tre-wt150nb|0.1.0 /70140/3e21cdca239a063934374af34548a76255cd2b9b78f5d02d0e74c90b1d24a8cd|1500/600/850|2/2|開棚・細脚 source-mask gate|
+|4|023|maruzen-mgf18k-bg-chimney1015|0.1.2 /45092/74ccb9defa086053564ef05fbe3192420e35163c512b35adf825cf39a648ef28|430/600/1015|6/6|厨房フライヤー・異なる機能|
+|5|014|hoshizaki-rt150mncj-handle626|0.1.1 /88040/a657ed7806b8de809f74443f56837dec173e33dc0af7ade5701e2bc41c898cd4|1500/626/800|4/4|冷蔵作業台・高さ違い|
+|6|015|maruzen-bw096-bg950|0.1.0 /48208/67bef48c8036bb421bc093b7f245e8417640bc51554dca88f826afe958cd568d|900/600/950|4/4|背板有・棚、NBと識別|
+|7|006|storeexpress-61-838-6-1-black-flat-open-h910-reference|0.1.2 /43716/dde04b95c22b8b80aa04fbe91b2b695e822c54d0068848af74586fb108c073e6|1200/600/910|3/6|黒平台レジ、小天板SKUと明確に別|
+|8|020|maruzen-bs1096-bg950|0.1.0 /55072/2f08ae2f5835c4c207cf57327473736c274afc35c5966a76b5f155f28923402f|900/600/950|1/1|同一外寸1槽、表示機能の差|
+|9|021|maruzen-bs2096-bg950|0.1.0 /75932/680cacf5dc6c35f8fe7f26aeaf3ee3903b8e865b27455d5e3d72c8fd90cea8b2|900/600/950|1/1|同一外寸2槽、1槽画像流用禁止|
+|10|003|storeexpress-61-535-29-1-black-board-double|0.1.0 /61876/e59d895709fce2bbef029a8c71dac5020213f3e09471970ec02dcade94575adf|1226/876/1200|2/2|小売両面ボード、黒の視認性gate|
+計10候補（画像合格数ではない）。新7件はいずれもopaque素材。旧GLB校正・正本ZIP member exactを再実行し、nominal/closed/未知の施工占有を別々に台帳へ記録してから1SKUずつ生成する。各Near SHAの読み取り専用確認済み、旧source/actual archiveの完全照合はphase admission時。3SKU共通手順から独立source-conditioned methodへ切り替える場合は新しい事前固定scopeで実施し旧HOLDを合格扱いしない。Phase1 total≤240KiB external pack.
+
+## Phase 2: 候補30件（追加20、exact registration/source admission待ち）
+Phase1 UI三幅A/B、usageとresource予算の合格後のみ。多業態に出現する既存什器を優先しつつ、小売棚・椅子・設備・サイズ違いを含める。以下は現行157のexact IDs、出現数／配置数、候補順（順位は外観証拠が不足すれば後送り）。
+11 tanico-tre-wt180nb（16/17,3業態）／12 tanico-tre-pr-150（15/23,3）／13 maruzen-bs2-126n（15/15,3）／14 ikea-sandsberg-chair-80605430-black（9/88,2）／15 ikea-sandsberg-09420394-black（9/22,2）／16 hoshizaki-hr75bt3（9/9,3）／17 hoshizaki-ssb48dt（9/9,2; transparent gate別）／18 maruzen-bshd064h（9/9,2）／19 zap-a25706-single-mesh-925515（8/272,2; thin-grid source mask）／20 teraoka-webspeeza-sl-s（8/20,2）／21 maruzen-mbrc620（7/14; thin rack）／22 fujimak-frbc121eb-closed（7/7）／23 hoshizaki-im25m2（7/7）／24 maruzen-mgtx126f-backguard1000（7/7）／25 okamura-63y6am-za75（7/7,2）／26 maruzen-bw156-bg950（4/4; W156独立）／27 panasonic-sar350tvc-open-three-shelf-glass-sides（3/27; 透明材の別proof待ち）／28 storeexpress-61-26-5-1-white-board-single（2/2; 片面白）／29 mitsubishi-pl-zrp80ea-plp-p160ewf-panel（施設用天井パネル、使用数は次回計測）／30 panasonic-xfx450denle9（照明、施設テナントの視覚識別・使用数次回計測）。この20件は exact IDs/現行台帳候補のみ。各Near raw/registry/source archiveの完全照合を未実施で、登録状態改善やメーカー認証の主張なし。個別 Near revisionとFar revisionが異なるものはNear current exactを参照し、新Farをsourceにしない。SKU/色/幅/機能等価不明を画像で混同しない。Transparent未検証の件数はtext fallbackのままphase completenessを保留する。30 ×24KiB=720KiB external pack上限。
+
+## Phase 3: 157行の網羅監査（上限120 native候補、残37 generic）
+30候補のあと使用頻度×業態横断数×画像で識別できる差×source confidenceで並べ替え、バッチ10件ごとに進捗証拠更新。画像の見た目はモデル静止形状参考であって、実物/仕上げ・法令・支持・機能・寸法調整の証明ではない。Native登録条件が不一致の時は画像を出さない。120 ×24KiB=2.8125MiB、将来全157が正当な近似GLBを持つ場合でも3.68MiB以下、総pack上限4MiB（画像・manifest込み、画像上限24KiB/各、disk/ZIP証跡は別）。全157が画像化可能という意味ではない。
+
+## 保存・品質・重複排除
+台帳1行1preset、immutable key = exact presetId + maker + model + effective placement + registeredDims + Near revision + full Near SHA/byteLen + source archive/member SHA + visual recipe revision + image SHA/byteLen + source-only proof SHA + actual UI proof revision。名寄せprefix・近似名・同寸法で使い回し禁止。画像同一SHA/原本Near同一SHAを別SKUが主張した場合は原則HOLD、正確なsource-backed同一物理部品という証跡を個別に確認するまで表示しない。元データ更新で1byteでも変われば旧サムネイル失効／text fallback。古い原本の証跡は削除せず、branch staging採用までasset/price/registryに反映禁止。Photos cannot substitute for exact raw; official exact photo is source only, no copyright source bitmap distribution.
+検証分類：opaque geometry（exact raw hash、固定camera、透明PNG、128² lossless WebP、padding≥8/byte≤24KiB/metadata不含/duplicate hash）；open frame / mesh / legsは独立source-conditioned opaque projection + core boundary/negative-space/features。旧面積閾値を再分類しない。透明/ガラス製品はopaque unionをそのまま用いない：frame/opaque components source masksと透過部のsource-derived coverageを別々に登録した新独立proof、その前はHOLD。透明材の光学透過・反射/色は近似、実材質検証なし。黒部材の実48px背景 contrastが不足する時は画像不採用、光や濃淡を任意にいじって合格させない。撮影画像でなくGLB静止参考。48px UIで識別可能か、人間の視覚QAと画像形式QAを分離。
+Row state: generic-no-exact-near / pending-source / source-hash-mismatch / render-hold / pixel-hold / source-mask-pass / image-static-pass / UI-pilot-pass / adopted-preview; appearance-unverifiedとinstallation-unverifiedは常に別フィールド。新画像はstatic PASSだけで採用しない。Git source pins/actual PNG+128 WebP/独立proof/旧HOLD/actual UI A/B、各batchをimmutable保存。実画像不足/素材情報不足は原因理由を保存、リトライ無制限禁止。
+
+## 速度・UI予算
+外部optional same-origin companionのみ。初回閉・未選択検索・非対象rowのfetch0、実寸プリセット結果の表示中かつ対象row内に限る。Exact hash bytes check/decode寸法/型、AbortController、同origin redirect禁止、単一in-flight、最大3 decoded resident (3 ×128²×4=192KiB) / compressed own cache≤72KiB、close/unmount/filterで失効とURL release、offscreen prefetch禁止。既存single-file HTML file:// (secure fetch unavailable) は従来テキスト表示のまま、画像なしでも検索追加可能、offline単一HTML契約維持。Phase1 inline metadata≤8KiB gzip、Phase2以降は必要時に64KiB以下のversioned hash-pinned external manifestを取得、一回検証・画像データinline0。manifest unknown/stale/fetch failはtext fallback、不要なネットワークアクセスなし。App初期実行/Canvas/3D rendererは変更なし。
+実UI gate 1440/390/320（1281追加）：対象だけ48px silhouette、rows敷居44px、文字・寸法・警告省略なし、閉時/非対象154行（phase後は157-N）pixel/AX exact、search/rank/count/prefix negatives, arrow/page/home/end, readonly, Enter/tap追加一回・Undo/Redo・通常7 raw outputs・価格/BOM/JSON exact。画像のload/fail/cancel/漏れ/全件restart/metadata invalidation測定、n≥3 timing/memory比較で既存性能を検証。2SKU pilot actualの採用前は追加生成・追加登録をしない。
