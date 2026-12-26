@@ -1,0 +1,227 @@
+--- a/src/components/Inspector.tsx
++++ b/src/components/Inspector.tsx
+@@ -5,6 +5,7 @@
+ import {RCS612N_TRIAL} from '../lib/rcs612nTrialDescriptor';
+ import { InspectorOperationGuide } from './InspectorOperationGuide';
+ import { CatalogPresetIdentity } from './CatalogPresetIdentity';
++import { CatalogPresetVisualProfile, resolveCatalogPresetVisualProfile } from './CatalogPresetVisualProfile';
+ import { FixturePlacementModeControls } from './FixturePlacementModeControls';
+ import { FixtureSpecificationCard } from './FixtureSpecificationCard';
+ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+@@ -2011,6 +2012,7 @@
+                   <span className="asset-category-title">{ASSET_CATEGORY_LABELS[category]}</span>
+                   {catalogResults.results.filter(entry=>entry.preset.category===category).map(({preset,native}) => {
+                     const availability = catalogModelAvailability(preset.id);
++                    const visualProfile = resolveCatalogPresetVisualProfile(preset, availability, native);
+                     return (
+                     <button
+                       key={preset.id}
+@@ -2026,13 +2028,15 @@
+                       onKeyDown={movePresetFocus}
+                       onClick={() => onAddAssetPreset(preset.id, explicitCatalogSupport?.id)}
+                     >
+-                      <span className="asset-preset-main">
+-                        <span className="asset-preset-name">{preset.label}</span>
+-                        <small className="asset-preset-details">
+-                          <CatalogPresetIdentity label={preset.label} manufacturer={preset.manufacturer} model={preset.model}/>
+-                          <span className="asset-preset-size">{preset.widthMm}×{preset.depthMm}×{preset.heightMm} mm</span>
+-                          <span className="asset-availability" data-native={native} title={availability.detail}>{availability.label}</span>
+-                        </small>
++                      <span className="asset-preset-main" data-catalog-visual-profile={visualProfile?.source.id}>
++                        {visualProfile ? <CatalogPresetVisualProfile profile={visualProfile} preset={preset} availability={availability} native={native}/> : <>
++                          <span className="asset-preset-name">{preset.label}</span>
++                          <small className="asset-preset-details">
++                            <CatalogPresetIdentity label={preset.label} manufacturer={preset.manufacturer} model={preset.model}/>
++                            <span className="asset-preset-size">{preset.widthMm}×{preset.depthMm}×{preset.heightMm} mm</span>
++                            <span className="asset-availability" data-native={native} title={availability.detail}>{availability.label}</span>
++                          </small>
++                        </>}
+                         <CatalogThumbnail presetId={preset.id} state={catalogThumbnails.get(preset.id)}/>
+                       </span>
+                     </button>
+--- /dev/null
++++ b/src/components/CatalogPresetVisualProfile.tsx
+@@ -0,0 +1,108 @@
++import './CatalogPresetVisualProfile.css';
++import type { FixtureAssetPreset } from '../data/fixtureAssets';
++type Availability = {label:string; detail:string};
++type CatalogPresetProfile = {
++  source: Omit<FixtureAssetPreset,'dimensionReference'>;
++  availability: Availability;
++  noun:string;
++  variant:string;
++};
++/** Literal source snapshots. Never split/truncate a generic title or infer a
++ * product family. Any metadata/availability change falls back to the old row.
++ * No change to search, preset identity, support, renderer or thumbnail loader. */
++const PROFILES = [
++  {
++    "source": {
++      "id": "hoshizaki-hr120bt-handle683",
++      "category": "refrigeration",
++      "label": "HR-120BT 縦型業務用冷蔵庫（4閉扉・取手込参考D683）",
++      "manufacturer": "ホシザキ",
++      "model": "HR-120BT",
++      "kind": "fridge",
++      "color": "#a6aeb1",
++      "sourceUrl": "https://www.epoch88.com/wp-content/item_spec/HR-120BT.pdf",
++      "sourceNote": "メーカー原図D39032 (2024-09-30、販売店掲載) 公称1200×650×1910mm＋前方取手参考突出33mm＝閉扉参考D683。冷蔵4扉、フィルタ1/右操作表示OFF・静止独自近似。脚ピッチ1080×480、脚最低FL90、調節高1910–1940、開扉参考D1191は資料値のみ。上面支持・冷却・扉動作・接続・施工安全未認証。",
++      "widthMm": 1200,
++      "depthMm": 683,
++      "heightMm": 1910
++    },
++    "availability": {
++      "label": "内蔵実寸3D・独自近似",
++      "detail": "実寸確認済みの独自近似モデル。外観・施工条件は未認証です。"
++    },
++    "noun": "縦型業務用冷蔵庫",
++    "variant": "4閉扉・取手込参考"
++  },
++  {
++    "source": {
++      "id": "storeexpress-61-830-18-1-white-smalltop-open-h1100",
++      "category": "display",
++      "label": "61-830-18-1 木製レジカウンター 白（小天板・開口収納・閉引出し）",
++      "manufacturer": "ストア・エキスプレス",
++      "model": "61-830-18-1",
++      "kind": "counter",
++      "color": "#e6e4df",
++      "sourceUrl": "https://www.store-express.com/shop/g/g61-830-18-1/",
++      "sourceNote": "公式SKU寸法・写真・組立説明書参照。外形1200×600×1100mm、スタッフ主天板FL900、小天板FL1100・D200・T30、下空間H170、収納開口1156×579×648。2閉引出し・右鍵、追加棚/仕切なし、部品形状は独自静止近似。主天板/小天板とも載置支持対象外。荷重・鍵・配線・組立・施工未認証。",
++      "widthMm": 1200,
++      "depthMm": 600,
++      "heightMm": 1100
++    },
++    "availability": {
++      "label": "内蔵実寸3D・独自近似",
++      "detail": "実寸確認済みの独自近似モデル。外観・施工条件は未認証です。"
++    },
++    "noun": "木製レジカウンター 白",
++    "variant": "小天板・開口収納・閉引出し"
++  },
++  {
++    "source": {
++      "id": "tanico-tre-wt150nb",
++      "category": "kitchen",
++      "label": "TRE-WT-150NB ステンレス作業台 W1500（バックガードなし・板スノコ4枚）",
++      "manufacturer": "タニコー",
++      "model": "TRE-WT-150NB",
++      "kind": "counter",
++      "color": "#a0a8a7",
++      "sourceUrl": "https://www.tanico.co.jp/catalog/PDF/sougou/88.pdf?20251001=",
++      "sourceNote": "公式総合カタログp88 NB型1500×600×850mm・天板t1.2・板スノコ250mm×1+350mm×3枚。p83同シリーズ清掃用横桟下FL150。独立参考姿勢の棚上FL175、脚数/径/ピッチ・棚奥行・短板位置は推定、個別承認図未確認。静止・空・着脱不可。上面/下棚の載置支持・荷重・据付・衛生・施工未認証。",
++      "widthMm": 1500,
++      "depthMm": 600,
++      "heightMm": 850
++    },
++    "availability": {
++      "label": "内蔵実寸3D・独自近似",
++      "detail": "実寸確認済みの独自近似モデル。外観・施工条件は未認証です。"
++    },
++    "noun": "ステンレス作業台",
++    "variant": "バックガードなし・板スノコ4枚"
++  }
++] satisfies CatalogPresetProfile[];
++const SOURCE_FIELDS = ['id','category','label','manufacturer','model','kind','color','sourceUrl','sourceNote','widthMm','depthMm','heightMm'] as const;
++export function resolveCatalogPresetVisualProfile(
++  preset: FixtureAssetPreset, availability: Availability, native: boolean,
++): CatalogPresetProfile | null {
++  if(!native || preset.dimensionReference!==undefined)return null;
++  const profile=PROFILES.find(x=>x.source.id===preset.id);
++  return profile && SOURCE_FIELDS.every(key=>preset[key]===profile.source[key])
++    && availability.label===profile.availability.label
++    && availability.detail===profile.availability.detail ? profile : null;
++}
++/** Visible hierarchy only; parent button retains literal original accessible
++ * name and source-note title. Exact dimensions and availability remain
++ * visible, as does every original source-specific variant qualifier. */
++export function CatalogPresetVisualProfile({profile,preset,availability,native}:{
++  profile:CatalogPresetProfile; preset:FixtureAssetPreset; availability:Availability; native:boolean;
++}){
++  return <>
++    <span className="asset-preset-name catalog-profile-heading">
++      <span className="catalog-profile-code">{preset.model}</span>
++      <span className="asset-preset-model catalog-profile-maker" title={`${preset.manufacturer} / ${preset.model}`}>{preset.manufacturer}</span>
++    </span>
++    <small className="asset-preset-details catalog-profile-body">
++      <span className="catalog-profile-variant">{profile.noun}・{profile.variant}</span>
++      <span className="asset-preset-size">{preset.widthMm}×{preset.depthMm}×{preset.heightMm} mm</span>
++      <span className="asset-availability" data-native={native} title={availability.detail}>{availability.label}</span>
++    </small>
++  </>;
++}
+--- /dev/null
++++ b/src/components/CatalogPresetVisualProfile.test.tsx
+@@ -0,0 +1,52 @@
++import {readFileSync} from 'node:fs';
++import {renderToStaticMarkup} from 'react-dom/server';
++import {describe,expect,it} from 'vitest';
++import {FIXTURE_ASSET_PRESETS,findAssetPreset} from '../data/fixtureAssets';
++import {catalogModelAvailability} from './Inspector';
++import {CatalogPresetVisualProfile,resolveCatalogPresetVisualProfile} from './CatalogPresetVisualProfile';
++const IDS=['hoshizaki-hr120bt-handle683','storeexpress-61-830-18-1-white-smalltop-open-h1100','tanico-tre-wt150nb'] as const;
++const expected=[
++ ['縦型業務用冷蔵庫・4閉扉・取手込参考','1200×683×1910 mm'],
++ ['木製レジカウンター 白・小天板・開口収納・閉引出し','1200×600×1100 mm'],
++ ['ステンレス作業台・バックガードなし・板スノコ4枚','1500×600×850 mm'],
++] as const;
++describe('Exact three native catalog visual profiles',()=>{
++ it('admits only exact three source snapshots; all other presets legacy',()=>{
++  const actual=FIXTURE_ASSET_PRESETS.filter(p=>resolveCatalogPresetVisualProfile(p,catalogModelAvailability(p.id),true)).map(p=>p.id).sort();
++  expect(actual).toEqual([...IDS].sort());expect(FIXTURE_ASSET_PRESETS.length-actual.length).toBe(154);
++ });
++ it.each(IDS)('falls back on any source or status mismatch: %s',id=>{
++  const p=findAssetPreset(id);if(!p)throw new Error('Missing approved source preset');
++  const a=catalogModelAvailability(id);expect(resolveCatalogPresetVisualProfile(p,a,true)).not.toBeNull();
++  expect(resolveCatalogPresetVisualProfile(p,a,false)).toBeNull();
++  for(const field of ['id','label','manufacturer','model','sourceUrl','sourceNote','color']as const)
++   expect(resolveCatalogPresetVisualProfile({...p,[field]:p[field]+' changed'},a,true)).toBeNull();
++  for(const field of ['widthMm','depthMm','heightMm']as const)
++   expect(resolveCatalogPresetVisualProfile({...p,[field]:p[field]+1},a,true)).toBeNull();
++  expect(resolveCatalogPresetVisualProfile({...p,category:p.category==='display'?'kitchen':'display'},a,true)).toBeNull();
++  expect(resolveCatalogPresetVisualProfile({...p,kind:p.kind==='counter'?'fridge':'counter'},a,true)).toBeNull();
++  expect(resolveCatalogPresetVisualProfile({...p,dimensionReference:{manufacturerBodyMm:[1,1,1],manufacturerTotalHeightMm:1,modeledEnvelopeMm:[1,1,1],depthProjectionEstimateMm:0,scope:'estimated-front-projection-reference'}},a,true)).toBeNull();
++  expect(resolveCatalogPresetVisualProfile(p,{...a,label:a.label+' changed'},true)).toBeNull();
++  expect(resolveCatalogPresetVisualProfile(p,{...a,detail:a.detail+' changed'},true)).toBeNull();
++ });
++ it('renders exact model/maker/WDH/availability and concise source qualifiers without repeated W or depth',()=>{
++  IDS.forEach((id,i)=>{
++   const p=findAssetPreset(id);if(!p)throw new Error('Missing approved source');
++   const a=catalogModelAvailability(id),profile=resolveCatalogPresetVisualProfile(p,a,true),e=expected[i];
++   if(!profile||!e)throw new Error('Missing source profile');
++   const html=renderToStaticMarkup(<CatalogPresetVisualProfile profile={profile} preset={p} availability={a} native={true}/>);
++   expect(html).toContain(`>${p.model}</span>`);expect(html).toContain(`title="${p.manufacturer} / ${p.model}">${p.manufacturer}</span>`);
++   expect(html).toContain(e[0]);expect(html).toContain(e[1]);expect(html).toContain(a.label);expect(html).toContain(a.detail);
++   expect(html).not.toContain('W1500');expect(html).not.toContain('参考D683');expect(html).not.toContain('<button');expect(html).not.toContain('<img');
++  });
++ });
++ it('keeps parent original source title, AX, search, thumbnail loader and full legacy branch literal',()=>{
++  const source=readFileSync(new URL('./Inspector.tsx',import.meta.url),'utf8');
++  expect(source).toContain('title={`${preset.label} — ${preset.sourceNote}。 ${availability.detail}`}');
++  expect(source).toContain('aria-label={`${preset.label}、${preset.manufacturer} ${preset.model}、幅${preset.widthMm}、奥行${preset.depthMm}、高さ${preset.heightMm}ミリメートルを追加。 ${availability.label}`}');
++  expect(source).toContain('<CatalogThumbnail presetId={preset.id} state={catalogThumbnails.get(preset.id)}/>');
++  expect(source).toContain('<span className="asset-preset-name">{preset.label}</span>');
++  expect(source).toContain('onClick={() => onAddAssetPreset(preset.id, explicitCatalogSupport?.id)}');
++  expect(source).toContain('内蔵候補は登録情報の照合のみ。外観・表示・施工は未確認。');
++ });
++});
+--- /dev/null
++++ b/src/components/CatalogPresetVisualProfile.css
+@@ -0,0 +1,17 @@
++/* Exact three guarded presets only. Existing ready-image 48px grid remains
++ * intact; no reserved image column when not ready, no ellipsis/font reduction,
++ * fixed row height or hidden source warning. */
++.asset-preset-main[data-catalog-visual-profile] .catalog-profile-heading {
++  display: flex; flex-wrap: wrap; align-items: baseline; gap: 1px 6px; min-width: 0;
++}
++.asset-preset-main[data-catalog-visual-profile] .catalog-profile-code {
++  color: var(--text); font-size: 11.5px; font-weight: 700; overflow-wrap: anywhere;
++}
++.asset-preset-main[data-catalog-visual-profile] .catalog-profile-maker {
++  flex: 0 1 auto; font-size: 10.5px; font-weight: 400; overflow-wrap: anywhere;
++}
++.asset-preset-main[data-catalog-visual-profile] .catalog-profile-body { row-gap: 0; }
++.asset-preset-main[data-catalog-visual-profile] .catalog-profile-variant {
++  flex: 1 1 100%; color: var(--text); font-size: 11.5px; line-height: 1.35;
++  white-space: normal; overflow-wrap: anywhere;
++}
