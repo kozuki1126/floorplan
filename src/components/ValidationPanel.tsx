@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import './ValidationRuleIdCompact.css';
+import './ValidationGoldenRepairDisclosure.css';
 import { AlertTriangle, CheckCircle2, Crosshair, Info, OctagonAlert, WandSparkles } from 'lucide-react';
 import type { ValidationIssue, ValidationResult } from '../types';
 import type { AnalysisScopeInfo } from '../lib/analysis';
@@ -92,25 +93,34 @@ export function ValidationPanel({ result, pending = false, scope, onScopeChange,
       </div>
       {goldenRepair && (
         <section className="panel-block golden-repair-card" aria-label="全館AAA基準案">
-          <div className="block-header">
-            <h2><WandSparkles size={15} aria-hidden="true" />全館AAA基準案</h2>
-            <span className="rule-tag">全館 {goldenRepair.buildingScore}/100</span>
-          </div>
-          <p>
-            {goldenRepair.mode === 'legacy-upgrade'
-              ? '未編集の旧初期案を、検証済みの2階・階段・EV・厨房動線を持つ基準案へ更新できます。'
-              : '現在案は保持用スナップショットを作成してから、検証済みの複層基準案へ置き換えられます。現在の図面内容は自動修正されません。'}
-          </p>
-          <button
-            type="button"
-            className="primary golden-repair-action"
-            disabled={goldenRepair.disabled}
-            onClick={goldenRepair.onApply}
-          >
-            <WandSparkles size={14} aria-hidden="true" />
-            {goldenRepair.mode === 'legacy-upgrade' ? '基準案へ安全更新' : '保存して基準案を適用'}
-          </button>
-          <small>適用後はUndo、または自動作成されるスナップショットから元へ戻せます。</small>
+          <details className="validation-golden-repair-details" data-role="validation-golden-repair-disclosure">
+            <summary className="validation-golden-repair-summary"
+              aria-label={`全館AAA基準案、全館 ${goldenRepair.buildingScore}/100、${goldenRepair.mode === 'legacy-upgrade' ? '未編集の旧初期案を更新' : '別案へ置換・現案を自動修正しない'}`}
+              onKeyDown={event => { if (event.code === 'Space') event.stopPropagation(); }}>
+              <h2 className="validation-golden-repair-heading">
+                <span className="validation-golden-repair-title"><WandSparkles size={15} aria-hidden="true" />全館AAA基準案</span>
+                <span className="rule-tag">全館 {goldenRepair.buildingScore}/100</span>
+                <span className="validation-golden-repair-warning">{goldenRepair.mode === 'legacy-upgrade' ? '未編集の旧初期案を更新' : '別案へ置換・現案を自動修正しない'}</span>
+              </h2>
+            </summary>
+            <div className="validation-golden-repair-content">
+              <p>
+                {goldenRepair.mode === 'legacy-upgrade'
+                  ? '未編集の旧初期案を、検証済みの2階・階段・EV・厨房動線を持つ基準案へ更新できます。'
+                  : '現在案は保持用スナップショットを作成してから、検証済みの複層基準案へ置き換えられます。現在の図面内容は自動修正されません。'}
+              </p>
+              <button
+                type="button"
+                className="primary golden-repair-action"
+                disabled={goldenRepair.disabled}
+                onClick={goldenRepair.onApply}
+              >
+                <WandSparkles size={14} aria-hidden="true" />
+                {goldenRepair.mode === 'legacy-upgrade' ? '基準案へ安全更新' : '保存して基準案を適用'}
+              </button>
+              <small>適用後はUndo、または自動作成されるスナップショットから元へ戻せます。</small>
+            </div>
+          </details>
         </section>
       )}
       <ul

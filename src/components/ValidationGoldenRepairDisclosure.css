@@ -1,0 +1,66 @@
+/* Only the optional whole-building reference proposal. Native details keeps
+ * the existing repair action unreachable until an intentional disclosure. */
+.validation .validation-golden-repair-details {
+  min-width: 0;
+}
+.validation .validation-golden-repair-summary {
+  min-height: 44px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  list-style: none;
+}
+.validation .validation-golden-repair-summary::-webkit-details-marker {
+  display: none;
+}
+.validation .validation-golden-repair-summary::after {
+  content: '›';
+  color: var(--text-dim);
+  font-size: 17px;
+  line-height: 1;
+}
+.validation .validation-golden-repair-details[open] > .validation-golden-repair-summary::after {
+  transform: rotate(90deg);
+}
+.validation .validation-golden-repair-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 6px;
+  min-width: 0;
+}
+.validation .validation-golden-repair-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.validation .validation-golden-repair-title svg {
+  flex-shrink: 0;
+}
+.validation .validation-golden-repair-heading > .rule-tag {
+  margin-top: 0;
+  white-space: nowrap;
+}
+.validation .validation-golden-repair-warning {
+  grid-column: 1 / -1;
+  color: var(--warn);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: normal;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.validation .validation-golden-repair-content {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 9px;
+}
+/* Explicit local closed rendering matches native disclosure state; the old action
+ * cannot be reached through layout/keyboard when collapsed even on fallback UAs. */
+.validation .validation-golden-repair-details:not([open]) > .validation-golden-repair-content {
+  display: none;
+}
