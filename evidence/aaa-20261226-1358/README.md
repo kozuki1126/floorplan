@@ -1,0 +1,5 @@
+# R1 baseline reentry trace and separated UI source candidates
+
+R1 real first and one reentry observed (no retry). Original first software program proof PASS 1138ms/4frames/2stable; reentry HOLD3247ms/2frames/0stable. All six original outputs byte exact; no context loss. Instrumented first-live wall time 1068 vs2765ms; actual nonshadow getProgramParameter status calls on reentry frame1 totaled2678ms vs489ms on first, with 30 calls in each; same six new depth/shader programs first frame, and subsequent 4 depth programs in both. These are observed blocking call timings, not GPU execution or proof of a source cause, no performance improvement. WebGL context recreation intentional on reentry. No extra prewarm, no timing/gate change or adoption. [Real trace archive](./r1-actual.zip).
+
+Two separated future source candidates [996 BL008/KZ compact](./bl008-kz-compact-static.zip) and [998 revised MBCO/left controls](./future-998-visual-v3-static.zip). Current adopted runtime stays 992; old authentic MBCO density/Space/precision/C1 holds preserved. Final actual source/visual/interaction gates remain mandatory.
