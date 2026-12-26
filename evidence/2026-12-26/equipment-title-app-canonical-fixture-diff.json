@@ -1,0 +1,55 @@
+{
+  "outcome": "HOLD_A0_BS_FIXTURE_EXACT",
+  "sourceInputSha": "0487b30760c4f68e94f55b8d71cf0786fc41d3a2da1bb6ca7b27d87b3313bce1",
+  "actualNormalJsonSha": "78eedf54cc015f4434f7ba64c3000d76e330d1604eba137ed9b354c803e60981",
+  "priorActualE1StandaloneManifestGit": "cf84c78e7597ed98dfe2baf81fd98e4d9f6652b7",
+  "sourceFixture": {
+    "id": "sink-1",
+    "name": "BS2-126N",
+    "kind": "custom",
+    "levelId": "level_ground",
+    "x": 1,
+    "y": 1,
+    "width": 1.2,
+    "depth": 0.6,
+    "height": 0.8,
+    "rotation": 30,
+    "color": "#ddd",
+    "locked": false,
+    "manufacturer": "マルゼン",
+    "model": "BS2-126N",
+    "assetPresetId": "maruzen-bs2-126n",
+    "shapeKey": "sink-double-no-backguard",
+    "placementMode": "floor"
+  },
+  "actualImportedFixture": {
+    "assetPresetId": "maruzen-bs2-126n",
+    "color": "#ddd",
+    "depth": 0.6,
+    "height": 0.8,
+    "id": "sink-1",
+    "kind": "custom",
+    "levelId": "level_ground",
+    "locked": false,
+    "manufacturer": "マルゼン",
+    "model": "BS2-126N",
+    "name": "BS2-126N",
+    "phase": "new",
+    "placementMode": "floor",
+    "rotation": 30,
+    "shapeKey": "sink-double-no-backguard",
+    "width": 1.2,
+    "x": 1,
+    "y": 1
+  },
+  "soleFixtureDiff": {
+    "phase": {
+      "before": "absent",
+      "after": "new"
+    }
+  },
+  "sameRevision": true,
+  "sameProjectIdentity": true,
+  "B_not_run": true,
+  "note": "actual normal import canonical phase default. Original strict fixture source equality failed, old A0 HOLD preserved; proposed new explicit phase seed is separate scope, no source/renderer/threshold change"
+}

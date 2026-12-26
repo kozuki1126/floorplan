@@ -1,0 +1,50 @@
+{
+  "scope": "E1 app initial desktop A0 MGF exact PASS, A0 BS canonical phase source fixture equality HOLD, B unrun",
+  "wholeZip": {
+    "bytes": 4618227,
+    "sha256": "e12fee24d043c1cefdd190ace87c9a3e5ce12bcc6abe6ba21d73b49f4aff3797",
+    "logicalFiles": 30,
+    "uniqueObjects": 16
+  },
+  "fixtureDiffGit": "46658f5cde367b08f84346fa0b612effd541da77",
+  "orderedParts": [
+    {
+      "name": "E1-app-initial-HOLD.part00",
+      "bytes": 800000,
+      "sha256": "42354c750617b1fcef3474a11742f6065eeb674620613da4f8b95a59a50a3803",
+      "gitBlob": "b683fa92c1d3b3ee08f173773767073ad067abb0"
+    },
+    {
+      "name": "E1-app-initial-HOLD.part01",
+      "bytes": 800000,
+      "sha256": "d147dd77d14c9a68437ab55dfccdf0d859640c9b9f024277025d2293c1787aaa",
+      "gitBlob": "d36ff76ad678e4e1c7f938712e36b0c70fd7dd6a"
+    },
+    {
+      "name": "E1-app-initial-HOLD.part02",
+      "bytes": 800000,
+      "sha256": "0068a38b3ed4e7421a7bfafbbe42654cf261526aa89922f81a33d7ea07acbfdf",
+      "gitBlob": "68108ddd66624ea7e2c6d7622221b5a1731760a7"
+    },
+    {
+      "name": "E1-app-initial-HOLD.part03",
+      "bytes": 800000,
+      "sha256": "fd6dddaf74f22d45e6eb73906ef40e8b7544041cb595289d3eb300565cd93794",
+      "gitBlob": "ce84d49c06e29d3a6b84885844c220f7db66768a"
+    },
+    {
+      "name": "E1-app-initial-HOLD.part04",
+      "bytes": 800000,
+      "sha256": "d44b07a123024f007c36b2a9d657c9417e1ce188ecdb02850ce21498e6d34ac2",
+      "gitBlob": "3a7480dc52e2119eac511b71045f1517cf5c89ba"
+    },
+    {
+      "name": "E1-app-initial-HOLD.part05",
+      "bytes": 618227,
+      "sha256": "f4919e178419822d0e664367b95fd1d75c626d8d9975b0570e94a2d52a3445e6",
+      "gitBlob": "a17852968b6605f0714bc141b46d6105d7ec93ea"
+    }
+  ],
+  "receiptSha": "cbfd947f3afffaaa28c75e386194138e131f0de7f4d563a927cd5ac27e3f2baf",
+  "reconstruction": "concatenate ordered immutable Git blobs exact, verify whole SHA, unzip manifest/objects or prior refs by hash"
+}
