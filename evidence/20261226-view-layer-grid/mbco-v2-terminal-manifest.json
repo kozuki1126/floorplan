@@ -1,0 +1,823 @@
+{
+  "status": "PASS_ALL_4_WIDTHS_CANDIDATE_ADOPTION_ROOT_ONLY",
+  "scope": "CSS-only grid of 8 native display layer checkboxes; 2D ordinary exports exact; no WebGL proof. Prior E1 screenshot caret empty-style A0 HOLD retained, MBCO dependency infrastructure HOLD retained. Candidate 320 full labels wrap awkwardly but not clipped, no font shrink. Next section heading already visible, no reach improvement claimed when zero.",
+  "baselineRef": "b022f0bc9bf1cb15ed3b72b8f02d2b8ffffa8b8b",
+  "baseBuild": "9c42038e380e9223b4c56a7a65f78fe65b1aa654213788e703c1145add443a16",
+  "candidateBuild": "4773f08637393edd6326835d91bec556515688dadfc1048af27b39bfe66168ab",
+  "stage": "9925df64b90e45d2a4789a4ba1acd3092cecfe78",
+  "pin": "a19365fcc5fdba2a1ee31378e55f7eaca0e50a11",
+  "runner": "bb45a676d3ffae754ad622926abb709cbfb8f32f",
+  "comparator": "8abd2820dd51bd56f787bce3b7aa88af876b1f75",
+  "target": "6726cb3643e9583e6287ebe6d497ac3f0f49a640",
+  "buildLog": "f49277266eacb3e843d215891c03b80350d86cdd",
+  "fullLog": "725e298229278c5470ddce77060de9ff3e969002",
+  "fullRootReport": "393 suites/4136 tests PASS, docs315/0",
+  "source3": [
+    {
+      "path": "src/components/ViewPanel.tsx",
+      "pre": "05074601f8917ae472bf73b889be2d175c6a20f1dce005140a03362596a42165",
+      "post": "a5e14898fedeb6540212389940e7b4bd36af7478b6cc5439bf28870eda14d23c",
+      "git": "f2dc5e02db832872a9abe66f8e6fa060e6e2869d"
+    },
+    {
+      "path": "src/components/ViewPanelLayerGrid.css",
+      "pre": null,
+      "post": "983c40290637a932a5a85726d0c1783d08cc9272182a04e291af02c5f6689201",
+      "git": "fc2a47e875d4db5c8bc57945083d21f87a744298"
+    },
+    {
+      "path": "src/components/ViewPanelLayerGrid.test.tsx",
+      "pre": null,
+      "post": "207271f41f315e54892822b7abd28c1257e6b2a81a4b7604f8cdda29ba7e0737",
+      "git": "9ef83c3fbfbfc719c22867cb74cf9d9e0367a82e"
+    }
+  ],
+  "oldCaretHOLD": "1b2af8e1f219faf284cebe74bd8851a47bd65d52",
+  "oldDependencyHOLD": "3b17837ff561a912b194158e8b2ba2b7204c9149",
+  "actual": {
+    "1440": {
+      "counts": [
+        76,
+        79,
+        76
+      ],
+      "cross": 40,
+      "receipts": [
+        {
+          "git": "604f4f27d4e4acdfeae8cfc0704f1705582bd68b",
+          "sha256": "52dddf1a23e8fdfed82b4abe0d38a5baae79f342bef6b1ea9d5d355251592cff"
+        },
+        {
+          "git": "18a66b1a33ccd8ba9c504dd56dee24efc1352535",
+          "sha256": "03c676c0c73fd7800531026ee4bf72f70880e4e7a95e6d17c4ea82102c3e32d0"
+        },
+        {
+          "git": "f4d0952b8444bf83b0a34ed299cff8a15dcd3c67",
+          "sha256": "d0e0542464b0238e4a9583cb9997defcae4fe154011c8b5b3c98ed34d3351ffc"
+        }
+      ],
+      "independentCrossGit": "a58ba6c1071c901b2b5f84ed85e641622e1feb95",
+      "crossMetrics": {
+        "mini-super-mpr3-receiving-trial-1440": {
+          "initial-layer-card": {
+            "grid": [
+              299,
+              240,
+              299
+            ],
+            "rowHeight": [
+              [
+                33,
+                33,
+                33,
+                33,
+                33,
+                33,
+                33,
+                33
+              ],
+              [
+                44,
+                44,
+                44,
+                44,
+                44,
+                44,
+                44,
+                44
+              ],
+              [
+                33,
+                33,
+                33,
+                33,
+                33,
+                33,
+                33,
+                33
+              ]
+            ],
+            "fullControls": [
+              8,
+              8,
+              8
+            ],
+            "nextReach": [
+              0,
+              0,
+              0
+            ],
+            "gain": 59,
+            "reachGain": 0
+          },
+          "restored-layer-card": {
+            "grid": [
+              299,
+              240,
+              299
+            ],
+            "rowHeight": [
+              [
+                33,
+                33,
+                33,
+                33,
+                33,
+                33,
+                33,
+                33
+              ],
+              [
+                44,
+                44,
+                44,
+                44,
+                44,
+                44,
+                44,
+                44
+              ],
+              [
+                33,
+                33,
+                33,
+                33,
+                33,
+                33,
+                33,
+                33
+              ]
+            ],
+            "fullControls": [
+              8,
+              8,
+              8
+            ],
+            "nextReach": [
+              0,
+              0,
+              0
+            ],
+            "gain": 59,
+            "reachGain": 0
+          },
+          "readonly-layer-card": {
+            "grid": [
+              299,
+              240,
+              299
+            ],
+            "rowHeight": [
+              [
+                33,
+                33,
+                33,
+                33,
+                33,
+                33,
+                33,
+                33
+              ],
+              [
+                44,
+                44,
+                44,
+                44,
+                44,
+                44,
+                44,
+                44
+              ],
+              [
+                33,
+                33,
+                33,
+                33,
+                33,
+                33,
+                33,
+                33
+              ]
+            ],
+            "fullControls": [
+              8,
+              8,
+              8
+            ],
+            "nextReach": [
+              0,
+              0,
+              0
+            ],
+            "gain": 59,
+            "reachGain": 0
+          }
+        }
+      }
+    },
+    "320": {
+      "counts": [
+        76,
+        79,
+        76
+      ],
+      "cross": 40,
+      "receipts": [
+        {
+          "git": "e1f422f2335786e28aea8777cf31750a547f9524",
+          "sha256": "28ba1f185852a417e0e339b6a57848e61f08505633933e9c486c16bf35dbb913"
+        },
+        {
+          "git": "6a324ea54d54240774e93ea2d115c6ad35a88769",
+          "sha256": "16bde965575df9eafd3851709746038ecc45695de1847ad1d3f6b80ff996889b"
+        },
+        {
+          "git": "3404cc59d7e050405192cffec96a5bbd005076a9",
+          "sha256": "88a0d29f6a3996519c0a198353361613ccae693e22c9d5d1191416607a539ff2"
+        }
+      ],
+      "independentCrossGit": "6a9278d54b227250f485928c922723f5df007072",
+      "crossMetrics": {
+        "mini-super-mpr3-receiving-trial-320": {
+          "initial-layer-card": {
+            "grid": [
+              387,
+              252,
+              387
+            ],
+            "rowHeight": [
+              [
+                44,
+                44,
+                44,
+                44,
+                44,
+                44,
+                44,
+                44
+              ],
+              [
+                50,
+                50,
+                50,
+                50,
+                44,
+                44,
+                44,
+                44
+              ],
+              [
+                44,
+                44,
+                44,
+                44,
+                44,
+                44,
+                44,
+                44
+              ]
+            ],
+            "fullControls": [
+              8,
+              8,
+              8
+            ],
+            "nextReach": [
+              0,
+              0,
+              0
+            ],
+            "gain": 135,
+            "reachGain": 0
+          },
+          "restored-layer-card": {
+            "grid": [
+              387,
+              252,
+              387
+            ],
+            "rowHeight": [
+              [
+                44,
+                44,
+                44,
+                44,
+                44,
+                44,
+                44,
+                44
+              ],
+              [
+                50,
+                50,
+                50,
+                50,
+                44,
+                44,
+                44,
+                44
+              ],
+              [
+                44,
+                44,
+                44,
+                44,
+                44,
+                44,
+                44,
+                44
+              ]
+            ],
+            "fullControls": [
+              8,
+              8,
+              8
+            ],
+            "nextReach": [
+              0,
+              0,
+              0
+            ],
+            "gain": 135,
+            "reachGain": 0
+          },
+          "readonly-layer-card": {
+            "grid": [
+              387,
+              252,
+              387
+            ],
+            "rowHeight": [
+              [
+                44,
+                44,
+                44,
+                44,
+                44,
+                44,
+                44,
+                44
+              ],
+              [
+                50,
+                50,
+                50,
+                50,
+                44,
+                44,
+                44,
+                44
+              ],
+              [
+                44,
+                44,
+                44,
+                44,
+                44,
+                44,
+                44,
+                44
+              ]
+            ],
+            "fullControls": [
+              8,
+              8,
+              8
+            ],
+            "nextReach": [
+              0.40625,
+              0,
+              0.40625
+            ],
+            "gain": 135,
+            "reachGain": 0.40625
+          }
+        }
+      }
+    },
+    "390": {
+      "counts": [
+        76,
+        79,
+        76
+      ],
+      "cross": 40,
+      "receipts": [
+        {
+          "git": "64ebb0d28f71a91d5e7ec428f35785db7a24a4f8",
+          "sha256": "a80697c5202c0042ae8acee3ba72f39d898362d3afc48aabd7751b5ec60fa577"
+        },
+        {
+          "git": "8bfb251968be5eaa3ab92934ac910594a74fa1ea",
+          "sha256": "14e0bc41da4cacfa98cda19ae61bd0700990991da676c6b30814b2f9765f0cf8"
+        },
+        {
+          "git": "91ee363406a7e8a008a34de9242a40984044feca",
+          "sha256": "56be7a4384f016fccde0296279bcfe4dde551f3d02330a50f939242f3c14f6eb"
+        }
+      ],
+      "independentCrossGit": "9fa3a461a84d7034f498a5f6eda5bfc3e764eb97",
+      "crossMetrics": {
+        "mini-super-mpr3-receiving-trial-390": {
+          "initial-layer-card": {
+            "grid": [
+              387,
+              240,
+              387
+            ],
+            "rowHeight": [
+              [
+                44,
+                44,
+                44,
+                44,
+                44,
+                44,
+                44,
+                44
+              ],
+              [
+                44,
+                44,
+                44,
+                44,
+                44,
+                44,
+                44,
+                44
+              ],
+              [
+                44,
+                44,
+                44,
+                44,
+                44,
+                44,
+                44,
+                44
+              ]
+            ],
+            "fullControls": [
+              8,
+              8,
+              8
+            ],
+            "nextReach": [
+              0,
+              0,
+              0
+            ],
+            "gain": 147,
+            "reachGain": 0
+          },
+          "restored-layer-card": {
+            "grid": [
+              387,
+              240,
+              387
+            ],
+            "rowHeight": [
+              [
+                44,
+                44,
+                44,
+                44,
+                44,
+                44,
+                44,
+                44
+              ],
+              [
+                44,
+                44,
+                44,
+                44,
+                44,
+                44,
+                44,
+                44
+              ],
+              [
+                44,
+                44,
+                44,
+                44,
+                44,
+                44,
+                44,
+                44
+              ]
+            ],
+            "fullControls": [
+              8,
+              8,
+              8
+            ],
+            "nextReach": [
+              0,
+              0,
+              0
+            ],
+            "gain": 147,
+            "reachGain": 0
+          },
+          "readonly-layer-card": {
+            "grid": [
+              387,
+              240,
+              387
+            ],
+            "rowHeight": [
+              [
+                44,
+                44,
+                44,
+                44,
+                44,
+                44,
+                44,
+                44
+              ],
+              [
+                44,
+                44,
+                44,
+                44,
+                44,
+                44,
+                44,
+                44
+              ],
+              [
+                44,
+                44,
+                44,
+                44,
+                44,
+                44,
+                44,
+                44
+              ]
+            ],
+            "fullControls": [
+              8,
+              8,
+              8
+            ],
+            "nextReach": [
+              0,
+              0,
+              0
+            ],
+            "gain": 147,
+            "reachGain": 0
+          }
+        }
+      }
+    },
+    "1281": {
+      "counts": [
+        76,
+        79,
+        76
+      ],
+      "cross": 40,
+      "receipts": [
+        {
+          "git": "59984d74a5a398b58c0ac465649586e493768522",
+          "sha256": "259e4f8cfac69d4e09d2de2967b355d97201d7c0e7cd34a798a6e07db1e94947"
+        },
+        {
+          "git": "a26f466d5dd96be9b23bb38560bb0fb05fad1d49",
+          "sha256": "7b1e7193de51e2676bf9039a400b2965725b7a8f4959417d70e7acd86f24fd55"
+        },
+        {
+          "git": "86fb02106f011bb92f147d161664f9ef4eb8d0d8",
+          "sha256": "bd9030c406f2b4c04131192ac1311833e0f668969b8349e4aa3cd157876c2170"
+        }
+      ],
+      "independentCrossGit": "0bd036696cc3436a9d4b4e6ea69edc5a9ad0372e",
+      "crossMetrics": {
+        "mini-super-mpr3-receiving-trial-1281": {
+          "initial-layer-card": {
+            "grid": [
+              299,
+              240,
+              299
+            ],
+            "rowHeight": [
+              [
+                33,
+                33,
+                33,
+                33,
+                33,
+                33,
+                33,
+                33
+              ],
+              [
+                44,
+                44,
+                44,
+                44,
+                44,
+                44,
+                44,
+                44
+              ],
+              [
+                33,
+                33,
+                33,
+                33,
+                33,
+                33,
+                33,
+                33
+              ]
+            ],
+            "fullControls": [
+              8,
+              8,
+              8
+            ],
+            "nextReach": [
+              0,
+              0,
+              0
+            ],
+            "gain": 59,
+            "reachGain": 0
+          },
+          "restored-layer-card": {
+            "grid": [
+              299,
+              240,
+              299
+            ],
+            "rowHeight": [
+              [
+                33,
+                33,
+                33,
+                33,
+                33,
+                33,
+                33,
+                33
+              ],
+              [
+                44,
+                44,
+                44,
+                44,
+                44,
+                44,
+                44,
+                44
+              ],
+              [
+                33,
+                33,
+                33,
+                33,
+                33,
+                33,
+                33,
+                33
+              ]
+            ],
+            "fullControls": [
+              8,
+              8,
+              8
+            ],
+            "nextReach": [
+              0,
+              0,
+              0
+            ],
+            "gain": 59,
+            "reachGain": 0
+          },
+          "readonly-layer-card": {
+            "grid": [
+              299,
+              240,
+              299
+            ],
+            "rowHeight": [
+              [
+                33,
+                33,
+                33,
+                33,
+                33,
+                33,
+                33,
+                33
+              ],
+              [
+                44,
+                44,
+                44,
+                44,
+                44,
+                44,
+                44,
+                44
+              ],
+              [
+                33,
+                33,
+                33,
+                33,
+                33,
+                33,
+                33,
+                33
+              ]
+            ],
+            "fullControls": [
+              8,
+              8,
+              8
+            ],
+            "nextReach": [
+              0,
+              0,
+              0
+            ],
+            "gain": 59,
+            "reachGain": 0
+          }
+        }
+      }
+    }
+  },
+  "archives": [
+    {
+      "name": "mbco-v2-1281-A0-screens.zip",
+      "sha256": "43a32ff9a6d2ca49f2e588a369fc900ef2d4d3e87bee16d6f82ebecd829a1284",
+      "git": "48d1ec5eaa6711d525acf7be6c98c419d365391d",
+      "bytes": 688671
+    },
+    {
+      "name": "mbco-v2-1281-A1-screens.zip",
+      "sha256": "c74b439cd9322d6ca2f175f7e4416717a71a738a0bdaf46a93a1f5c6fef25450",
+      "git": "5a7cb5b354573bff7a1d07f99e3060bff59a4b82",
+      "bytes": 688741
+    },
+    {
+      "name": "mbco-v2-1281-B-screens.zip",
+      "sha256": "bb26709124bccfffd9daca19951c2eb213af9aefc4967f378358d7be9f188b95",
+      "git": "1892af9060480a2e19d1c3bf08806aad3ce17ce8",
+      "bytes": 704062
+    },
+    {
+      "name": "mbco-v2-1281-raw.zip",
+      "sha256": "f04186d82b76e6bcf3de7fa5589686ec158a8fc5845adfe4993e7160eda0b108",
+      "git": "02f99228c66d61b4466687593abe0f0efa3886c2",
+      "bytes": 501205
+    },
+    {
+      "name": "mbco-v2-1440-A0-screens.zip",
+      "sha256": "2feaae920add9ed444970ec5478ded2843bdbe7020ecd4e7767e0275f4a4cb05",
+      "git": "730160e4aa7cfcc64dff80a5356cfc60cb9abcd0",
+      "bytes": 769919
+    },
+    {
+      "name": "mbco-v2-1440-A1-screens.zip",
+      "sha256": "73cc7051a92e608b45331266a74054d628e317baeba0f41100570b7c2d34ba67",
+      "git": "8b4f2596fffc6a2548ab44baf1cead019a87e359",
+      "bytes": 769895
+    },
+    {
+      "name": "mbco-v2-1440-B-screens.zip",
+      "sha256": "e4f8444683ed0fdf5402dd7d6e33a4f727529ee0867c4a5061e8b22ddfd6b62c",
+      "git": "6de1490018db99687d77a434eb97970b11e14893",
+      "bytes": 782674
+    },
+    {
+      "name": "mbco-v2-1440-raw.zip",
+      "sha256": "160dbd6de9e4448a338d2ee04f8c8c2eb8c5d0a108f67f2b3a6573a6e9c8e6bd",
+      "git": "ec00f9d23847ac7b4483c0628f98926557457261",
+      "bytes": 501479
+    },
+    {
+      "name": "mbco-v2-320-all.zip",
+      "sha256": "72b4f15bdf211bfc3659b4b194211933f9949a67ac52d4991c5bb993e44ce30c",
+      "git": "e0c868e8db900dcee89493238b25c1267e66708b",
+      "bytes": 837026
+    },
+    {
+      "name": "mbco-v2-390-all.zip",
+      "sha256": "80918cf72990d18c72b72f191739ab546b7b11b3d1aa0a1911cb6af4f6b13a41",
+      "git": "d67b41c0d9f6f0b40130165d9065620e2cf50b0c",
+      "bytes": 961453
+    }
+  ],
+  "actualCount": 924,
+  "crossCount": 160
+}
