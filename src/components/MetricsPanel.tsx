@@ -1,5 +1,6 @@
 import { Armchair, Banknote, LayoutGrid, List, ScanLine } from 'lucide-react';
 import './MetricsFixtureEstimateDisclosure.css';
+import './MetricsBuildingEstimateDisclosure.css';
 import {ManufacturerReferenceBudgetSummary} from './ManufacturerReferenceBudgetSummary';
 import type { Fixture, StoreProject, Zone } from '../types';
 import { computeMetrics } from '../lib/metrics';
@@ -33,6 +34,10 @@ export function MetricsPanel({ project, zones, fixtures, analysis, scope, onScop
   const fixtureCostLines = analysis.costLines.filter((line) => line.category === 'fixture');
   const fixtureCostQuantity=fixtureCostLines.reduce((sum,line)=>sum+line.quantity,0);
   const fixtureCostTotalLabel=formatYen(Math.round(fixtureCostLines.reduce((sum,line)=>sum+line.subtotalYen,0)));
+  const buildingCostLines=analysis.costLines.filter(line=>line.category!=='fixture');
+  const buildingWallRows=buildingCostLines.filter(line=>line.category==='wall').length;
+  const buildingCeilingRows=buildingCostLines.filter(line=>line.category==='ceiling').length;
+  const buildingCostTotalLabel=formatYen(Math.round(buildingCostLines.reduce((sum,line)=>sum+line.subtotalYen,0)));
   const manufacturerBudget=analysis.manufacturerReferenceBudget;
 
   const stats: { icon: React.ReactNode; label: string; value: string; sub?: string }[] = [
@@ -158,11 +163,18 @@ export function MetricsPanel({ project, zones, fixtures, analysis, scope, onScop
           </table>
           </details>
         )}
-        {analysis.costLines.some((line) => line.category !== 'fixture') && (
-          <table className="cost-table">
-            <thead><tr><th>建築・仕上</th><th>数量</th><th>単価</th><th>小計</th></tr></thead>
-            <tbody>{analysis.costLines.filter((line) => line.category !== 'fixture').map((line, index) => <tr key={`${line.category}-${index}`}><td>{line.label}</td><td className="num">{line.quantity.toFixed(1)}{line.unit}</td><td className="num">{formatYen(line.unitPriceYen)}</td><td className="num">{formatYen(Math.round(line.subtotalYen))}</td></tr>)}</tbody>
-          </table>
+        {buildingCostLines.length > 0 && (
+          <details key={project.id+':'+scope.kind+':'+(scope.levelId??'all')} className="panel-disclosure building-estimate-disclosure" data-role="building-estimate-disclosure">
+            <summary aria-label={`建築・仕上内訳：壁 ${buildingWallRows}行、天井 ${buildingCeilingRows}行、概算合計 ${buildingCostTotalLabel}`}
+              onKeyDown={event=>{if(event.code==='Space'||event.key===' '||event.key==='Enter')event.stopPropagation();}}>
+              <span>建築・仕上内訳</span>
+              <span className="building-estimate-summary-value"><span>壁 {buildingWallRows}行 / 天井 {buildingCeilingRows}行</span><strong>{buildingCostTotalLabel}</strong></span>
+            </summary>
+            <table className="cost-table">
+              <thead><tr><th>建築・仕上</th><th>数量</th><th>単価</th><th>小計</th></tr></thead>
+              <tbody>{buildingCostLines.map((line, index) => <tr key={`${line.category}-${index}`}><td>{line.label}</td><td className="num">{line.quantity.toFixed(1)}{line.unit}</td><td className="num">{formatYen(line.unitPriceYen)}</td><td className="num">{formatYen(Math.round(line.subtotalYen))}</td></tr>)}</tbody>
+            </table>
+          </details>
         )}
         <section className="analysis-summary" aria-label="メーカー公表参考価格（登録概算と別枠）" data-role="manufacturer-reference-budget">
           <strong>メーカー・公式商品公表参考（税抜）</strong>
