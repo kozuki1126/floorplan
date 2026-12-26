@@ -1,0 +1,19 @@
+/* Display layers: retain native labels, source order and individual toggles. */
+.view-panel > .panel-block > .layer-list {
+  grid-template-columns: repeat(2, minmax(44px, 1fr));
+}
+.view-panel > .panel-block > .layer-list > .layer-row {
+  box-sizing: border-box;
+  min-width: 44px;
+  min-height: 44px;
+}
+.view-panel > .panel-block > .layer-list > .layer-row:nth-child(n+7) {
+  grid-column: 1 / -1;
+}
+.view-panel > .panel-block > .layer-list > .layer-row > input {
+  flex: 0 0 auto;
+}
+.view-panel > .panel-block > .layer-list > .layer-row > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
