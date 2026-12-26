@@ -2,7 +2,7 @@ import {renderToStaticMarkup} from 'react-dom/server';
 import {describe,expect,it} from 'vitest';
 import type {TenantContextV1,TenantFrontageLayoutV1,TenantEvidenceV1} from '../types';
 import {deriveTenantFrontageEntranceLocator} from '../lib/tenantFrontageEntranceLocator';
-import {entranceLocatorPlanTransform,TenantEntranceLocatorPlan,TenantFrontageEntranceLocatorPanel} from './TenantFrontageEntranceLocatorPanel';
+import {entranceLocatorPlanTransform,TenantEntranceLocatorPlan,TenantFrontageEntranceLocatorPanel,TenantEntranceLocatorResult,hasExactClosedShutterLink} from './TenantFrontageEntranceLocatorPanel';
 import {retainTenantEntranceLocatorChoice} from './TenantFrontageReference';
 const level={id:'l2',height:3.2,elevation:4.2505};
 const source:TenantEvidenceV1={state:'reference',label:'合成資料・未承認'};
@@ -38,5 +38,27 @@ describe('conceptual entrance locator presentation',()=>{
   for(const next of [[...scope.slice(0,5),'other',scope[6]],[...scope.slice(0,2),{...scene.context},...scope.slice(3)],[...scope.slice(0,1),'other',...scope.slice(2)]]){
    const discarded=retainTenantEntranceLocatorChoice(value,next);expect(discarded).toBeNull();expect(retainTenantEntranceLocatorChoice(discarded,scope)).toBeNull();
   }
+ });
+});
+
+describe('linked shutter clarity and responsive result layout',()=>{
+ it('only an exact authored closed shutter link for the chosen entry qualifies; overlap or wrong ID never inferred',()=>{
+  const {layout}=data(),entrance=layout.elements[0] as Extract<TenantFrontageLayoutV1['elements'][number],{kind:'entrance'}>,shutter={id:'shutter',kind:'security-shutter' as const,pose:'closed-reference' as const,entranceId:'entry',rect:{...entrance.rect},evidence:source};
+  expect(hasExactClosedShutterLink([entrance,shutter],'entry')).toBe(true);
+  expect(hasExactClosedShutterLink([entrance,{...shutter,entranceId:'other'}],'entry')).toBe(false);
+  expect(hasExactClosedShutterLink([entrance,{...shutter,rect:{...shutter.rect,endStationMm:shutter.rect.endStationMm+.1}}],'entry')).toBe(false);
+  expect(hasExactClosedShutterLink([entrance,shutter,{...shutter,id:'second'}],'entry')).toBe(false);
+  expect(hasExactClosedShutterLink([entrance,shutter],'other')).toBe(false);
+ });
+ it('compact badge is conditional, original plan exact, source text and warning unchanged; DOM values then plan then notes',()=>{
+  const {result}=data(),before=JSON.stringify(result);
+  const linked=renderToStaticMarkup(<TenantEntranceLocatorResult data={result} linkedShutter/>),plain=renderToStaticMarkup(<TenantEntranceLocatorResult data={result}/>);
+  expect(linked).toContain('選択：入口 ｜ 閉シャッター重ね表示');expect(plain).not.toContain('data-role="tenant-entrance-locator-linked-shutter"');
+  for(const html of [linked,plain]){
+   expect(html).toContain('data-role="tenant-entrance-locator-result-grid"');expect(html).toContain('概念位置のみ。実開口・通行幅・施工・承認未判定。');
+   expect(html.indexOf('data-role="tenant-entrance-locator-values"')).toBeLessThan(html.indexOf('data-role="tenant-entrance-locator-plan-cell"'));
+   expect(html.indexOf('data-role="tenant-entrance-locator-plan-cell"')).toBeLessThan(html.indexOf('data-role="tenant-entrance-locator-notes"'));
+  }
+  const svg=renderToStaticMarkup(<TenantEntranceLocatorPlan data={result}/>);expect(linked).toContain(svg);expect(plain).toContain(svg);expect(JSON.stringify(result)).toBe(before);
  });
 });

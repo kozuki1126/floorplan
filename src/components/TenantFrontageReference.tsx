@@ -1,5 +1,5 @@
 import {TenantFrontageOpeningComparison} from './TenantFrontageOpeningComparison';
-import {TenantFrontageEntranceLocatorPanel} from './TenantFrontageEntranceLocatorPanel';
+import {TenantFrontageEntranceLocatorPanel,hasExactClosedShutterLink} from './TenantFrontageEntranceLocatorPanel';
 import {deriveTenantFrontageEntranceLocator} from '../lib/tenantFrontageEntranceLocator';
 import type {TenantOpeningComparisonSceneV1} from '../lib/tenantFrontageOpeningComparisonV1';
 import {TenantFrontageElevationDownload} from './TenantFrontageElevationDownload';
@@ -96,7 +96,7 @@ function FrontageDialog({master,onClose,comparisonScene}:{master:TenantFrontageL
   <div className="tenant-frontage-dialog-body">
    <p role="status">{master.status==='needs-review'?'要確認の参考案':'概念参考案'} ／ 実施設規約・施工・避難・防火・開閉・所有者承認は未認証。通常図面・数量・BOMへは反映しません。</p>
    <div className="tenant-frontage-scroll" tabIndex={0} aria-label="正面参考図（狭い画面では横スクロール）"><TenantFrontageElevation master={master} selectedId={locator?.ok?locator.entranceId:null}/></div>
-   {comparisonScene&&<TenantFrontageEntranceLocatorPanel entrances={entrances} value={entranceId} onChange={id=>setLocatorChoice(id?{scope,id}:null)} result={locator}/>}
+   {comparisonScene&&<TenantFrontageEntranceLocatorPanel entrances={entrances} value={entranceId} onChange={id=>setLocatorChoice(id?{scope,id}:null)} result={locator} linkedShutter={!!locator?.ok&&hasExactClosedShutterLink(master.layout.elements,locator.entranceId)}/>}
    <p className="tenant-frontage-legend" aria-label="正面参考図の凡例">{master.layout.elements.filter((e,i,a)=>a.findIndex(v=>label(v)===label(e))===i).map(e=><span key={e.id}><i style={{background:colors(e)[0],borderColor:colors(e)[1]}}/>{label(e)}</span>)}</p>
    <p>出典：{source(master.layout.evidence)} ／ FLは当該階の基準高（建物基準 {mm(master.frame.levelElevationM*1000)} mm）。外周ファサードとは別です。</p>
    <ul className="tenant-frontage-review" aria-label="正面展開の確認事項">{master.reviewIssues.map(i=><li key={i}>{review(i)}</li>)}</ul>

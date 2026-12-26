@@ -23,6 +23,8 @@ import {mrsHighReservationComparison} from '../lib/mrsHighReservationComparison'
 import {MrsHighReservationComparisonPanel} from './MrsHighReservationComparisonPanel';
 import {nkbWidthReservationComparison} from '../lib/nkbWidthReservationComparison';
 import {NkbWidthReservationComparisonPanel} from './NkbWidthReservationComparisonPanel';
+import {kzLinkedReservationComparison} from '../lib/kzLinkedReservationComparison';
+import {KzLinkedReservationComparisonPanel} from './KzLinkedReservationComparisonPanel';
 
 export interface PlanningReservationDisplay {
  reference: SamplePlanningReferenceV1;
@@ -67,6 +69,7 @@ export function PlanningReservationPanel({reference,status,project,activeLevelId
  const intracNsvd2680=selected?intracNsvd2680CheckoutComparison(reference,selected,project,status,activeLevelId):null;
  const mrsHighReference=selected?mrsHighReservationComparison(reference,selected,project,status,activeLevelId):null;
  const nkbWidthReference=selected?nkbWidthReservationComparison(reference,selected,project,status,activeLevelId):null;
+ const kzLinkedReference=selected?kzLinkedReservationComparison(reference,selected,project,status,activeLevelId):null;
  const sameLevel=reference.origin.sourceLevelId===activeLevelId;
  const statusText=status==='source-level-missing'?'元の階が現図にありません・元予約参考（要確認）':status==='edited-layout'?'レイアウト編集済・元予約参考（要確認）':'元サンプル予約・参考';
  return <section aria-label="未配置予約の参照" data-role="planning-reservation-panel" className="planning-reservation-panel"
@@ -100,6 +103,7 @@ export function PlanningReservationPanel({reference,status,project,activeLevelId
     {intracNsvd2680&&<IntracNsvd2680CheckoutComparison readout={intracNsvd2680}/>}
     {mrsHighReference&&<MrsHighReservationComparisonPanel key={reference.origin.sourceVersion+':'+selected.key} readout={mrsHighReference}/>}
     {nkbWidthReference&&<NkbWidthReservationComparisonPanel key={reference.origin.sourceVersion+':'+selected.key+':'+nkbWidthReference.state} readout={nkbWidthReference}/>}
+    {kzLinkedReference&&<KzLinkedReservationComparisonPanel key={reference.origin.sourceVersion+':'+selected.key+':'+kzLinkedReference.state} readout={kzLinkedReference}/>}
     <details data-role="planning-reservation-selected-source">
      <summary style={{boxSizing:'border-box',minHeight:44,padding:'11px 0',lineHeight:1.45,cursor:'pointer'}}>元予約の座標・資料</summary>
      <p>台帳参照ID：{selected.backlogIds.join(' / ')||'なし'}（連携リンク未設定）</p>

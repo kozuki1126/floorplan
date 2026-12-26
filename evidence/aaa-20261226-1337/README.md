@@ -1,0 +1,9 @@
+# Tenant entrance compact reference and KZ linked source disclosure
+
+Exact runtime992 source, seven changes and 985 unchanged. Precision duplicate candidate excluded; its strict SVG HOLD remains separate. [Preflight](./preflight.json) · [Build](./build.log) · [Target](./target.log) · [Full 367 files, 3912 tests](./full-exact.log). Independent cumulative incremental remote Markdown audit through c025825: 348 docs,33 changed Markdown blobs,172 links, zero invalid or broken ([receipt](./remote-document-audit.json)).
+
+Tenant entrance visual clarity: right-side dimensions next to plan on desktop, mobile stacked, explicit compact badge only when selected opening has exact linked closed shutter. Actual A0 158 + final exact B 211 = 369 checks PASS (corner/oblique × 1440/320), including independent geometry/CTM, scope, minimum height gain, warnings, normal six outputs. [Actual](./tenant-clarity.zip). Concept only, no construction/usable egress or installation claim.
+
+KZ same-height body/link nominal source comparison. Actual representative 1440/320/390 three each: A0 42 + B108 + A1 46 = 588 checks; all eight original source cases A0 171 + B440 + A1 187 = 798; total 1386 PASS. Six regular output files/cost/quantity exact, edited reference HOLD and Undo. One closed disclosure with source-only arithmetic, no rectangle for original reservations, linked unit cannot stand alone, no fulfillment or assembly compatibility. [320](./kz-320.zip) · [390](./kz-390.zip) · [1440](./kz-1440.zip) · [All source records and eight actual images](./kz-all-records.zip). Existing 6 mm interference HOLD unchanged.
+
+Precision source SVG raw diagnostic found same-source fit transform Y varies even with same scale; no candidate acceptance. Separate fit trace and compact numeric readout follow-up planned; no gate changed. 

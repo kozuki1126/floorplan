@@ -1,0 +1,24 @@
+/* Only explicit entrance locator result. Source plan SVG/geometry is unchanged. */
+.tenant-entrance-locator-result-grid {
+ display:grid; min-width:0; gap:10px;
+ grid-template-areas:"values" "plan" "notes";
+ grid-template-columns:minmax(0,1fr);
+ align-items:start;
+}
+.tenant-entrance-locator-result-grid > * {min-width:0;overflow-wrap:anywhere}
+.tenant-entrance-locator-values {grid-area:values}
+.tenant-entrance-locator-plan-cell {grid-area:plan}
+.tenant-entrance-locator-notes {grid-area:notes}
+.tenant-entrance-locator-linked-shutter {
+ justify-self:start; display:inline-block; max-width:100%;
+ padding:4px 7px; border:1px solid #a78a56; border-radius:6px;
+ color:#ffd387;background:#25333f;font-size:12px;line-height:1.35; font-weight:600;
+ overflow-wrap:anywhere;box-sizing:border-box;
+}
+@media(min-width:741px){
+ .tenant-entrance-locator-result-grid {
+  grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);
+  grid-template-areas:"plan values" "plan notes";
+  grid-template-rows:max-content minmax(0,1fr);
+ }
+}

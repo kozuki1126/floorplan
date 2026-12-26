@@ -1,4 +1,5 @@
 import {useState} from 'react';
+import './TenantFrontageEntranceLocatorPanel.css';
 import type {Point,TenantFrontageElementV1} from '../types';
 import type {TenantFrontageEntranceLocatorV1} from '../lib/tenantFrontageEntranceLocator';
 type Ready=Extract<TenantFrontageEntranceLocatorV1,{ok:true}>;
@@ -32,7 +33,30 @@ export function TenantEntranceLocatorPlan({data}:{data:Ready}){
   <circle data-role="tenant-entrance-locator-end" cx={b.x} cy={b.y} r="3.5" fill="#ffd387" stroke="#101b23" strokeWidth="1.4"/>
  </svg>;
 }
-export function TenantFrontageEntranceLocatorPanel({entrances,value,onChange,result}:{entrances:readonly Extract<TenantFrontageElementV1,{kind:'entrance'}>[];value:string;onChange:(v:string)=>void;result:TenantFrontageEntranceLocatorV1|null}){
+/** A stored linked shutter only; equal geometry alone cannot establish a link. */
+export function hasExactClosedShutterLink(elements:readonly TenantFrontageElementV1[],entranceId:string):boolean{
+ const entrances=elements.filter((e):e is Extract<TenantFrontageElementV1,{kind:'entrance'}>=>e.kind==='entrance'&&e.id===entranceId);
+ const shutters=elements.filter((e):e is Extract<TenantFrontageElementV1,{kind:'security-shutter'}>=>e.kind==='security-shutter'&&e.entranceId===entranceId&&e.pose==='closed-reference');
+ if(entrances.length!==1||shutters.length!==1)return false;
+ const a=entrances[0].rect,b=shutters[0].rect;
+ return a.startStationMm===b.startStationMm&&a.endStationMm===b.endStationMm&&a.bottomFlMm===b.bottomFlMm&&a.topFlMm===b.topFlMm;
+}
+export function TenantEntranceLocatorResult({data,linkedShutter=false}:{data:Ready;linkedShutter?:boolean}){
+ return <div className="tenant-entrance-locator-result-grid" data-role="tenant-entrance-locator-result-grid">
+  <div className="tenant-entrance-locator-values" data-role="tenant-entrance-locator-values" style={{display:'grid',gap:4,minWidth:0}}>
+   {linkedShutter&&<span className="tenant-entrance-locator-linked-shutter" data-role="tenant-entrance-locator-linked-shutter" title="選択は概念入口。閉状態のシャッターを重ねた参考表示であり、実通行幅は未判定です。">選択：入口 ｜ 閉シャッター重ね表示</span>}
+   <strong>W {mm(data.canonical.widthMm)} × H {mm(data.canonical.heightMm)} mm</strong>
+   <p>共用側から見た残幅：左 {mm(data.view.leftMarginMm)} ／ 右 {mm(data.view.rightMarginMm)} mm</p>
+   <p>FL {mm(data.rect.bottomFlMm)}–{mm(data.rect.topFlMm)} mm</p>
+  </div>
+  <div className="tenant-entrance-locator-plan-cell" data-role="tenant-entrance-locator-plan-cell"><TenantEntranceLocatorPlan data={data}/></div>
+  <div className="tenant-entrance-locator-notes" data-role="tenant-entrance-locator-notes">
+   <p style={{fontSize:12,color:'var(--text-dim)'}}>黄線＝入口の範囲、水色＝正面辺、白抜き点＝station始端。{data.plan.common.length?'共用資料あり。':'共用資料未登録。'}</p>
+   <p role="status">概念位置のみ。実開口・通行幅・施工・承認未判定。{data.reviewIssues.length?' 要確認資料あり。':''}</p>
+  </div>
+ </div>;
+}
+export function TenantFrontageEntranceLocatorPanel({entrances,value,onChange,result,linkedShutter=false}:{entrances:readonly Extract<TenantFrontageElementV1,{kind:'entrance'}>[];value:string;onChange:(v:string)=>void;result:TenantFrontageEntranceLocatorV1|null;linkedShutter?:boolean}){
  const [opened,setOpened]=useState(false);
  if(!entrances.length)return null;
  return <details className="tenant-context-detail" data-role="tenant-entrance-locator-disclosure" onToggle={e=>{const next=e.currentTarget.open;setOpened(next);if(!next)onChange('');}}>
@@ -40,14 +64,7 @@ export function TenantFrontageEntranceLocatorPanel({entrances,value,onChange,res
   {opened&&<section data-role="tenant-entrance-locator-panel" aria-label="入口の位置・寸法照合" style={{minWidth:0,display:'grid',gap:6}}>
    <label className="field"><span>概念入口</span><select aria-label="概念入口" value={value} onChange={e=>onChange(e.target.value)} style={{width:'100%',minWidth:0,minHeight:44,boxSizing:'border-box',background:'var(--bg-panel-2)',color:'var(--text)'}}><option value="">選択</option>{entrances.map(e=><option key={e.id} value={e.id}>{e.id}</option>)}</select></label>
    {!result||!result.ok?<p role="status">{!result?'入口を明示選択してください。':'現在の参照条件を確認できません。'}</p>:<>
-    <div data-role="tenant-entrance-locator-values" style={{display:'grid',gap:4,minWidth:0}}>
-     <strong>W {mm(result.canonical.widthMm)} × H {mm(result.canonical.heightMm)} mm</strong>
-     <p>共用側から見た残幅：左 {mm(result.view.leftMarginMm)} ／ 右 {mm(result.view.rightMarginMm)} mm</p>
-     <p>FL {mm(result.rect.bottomFlMm)}–{mm(result.rect.topFlMm)} mm</p>
-    </div>
-    <TenantEntranceLocatorPlan data={result}/>
-    <p style={{fontSize:12,color:'var(--text-dim)'}}>黄線＝入口の範囲、水色＝正面辺、白抜き点＝station始端。{result.plan.common.length?'共用資料あり。':'共用資料未登録。'}</p>
-    <p role="status">概念位置のみ。実開口・通行幅・施工・承認未判定。{result.reviewIssues.length?' 要確認資料あり。':''}</p>
+    <TenantEntranceLocatorResult data={result} linkedShutter={linkedShutter}/>
     <details className="tenant-context-detail"><summary style={{minHeight:44}}>元座標・出典</summary>
      <p>station {mm(result.rect.startStationMm)}–{mm(result.rect.endStationMm)} mm（正本辺方向）</p>
      <p>始端 X{mm(result.plan.entranceStart.x*1000)} Y{mm(result.plan.entranceStart.y*1000)} ／ 終端 X{mm(result.plan.entranceEnd.x*1000)} Y{mm(result.plan.entranceEnd.y*1000)} mm</p>
