@@ -7,6 +7,8 @@ import {dimensionReferenceCandidates,modelSize,exportDimensionReferenceSidecar,t
 import {blankReferenceDraft,draftFromEntry,entryFromDraft,nextReferenceId,eligibleComparisonFixtures,draftAtComparison,pilotDraft,referenceVersionForEntries,referenceVersionFromFile,pushReferenceVersion,undoReferenceVersion,referenceDocumentMatches,referenceFailureLabel,type ReferenceDraft,type WorkspaceHistory,type WorkspaceVersion} from '../lib/dimensionReferenceWorkspaceState';
 import {NordenBirchNominalPoseReference}from './DimensionNominalPoseReference';
 import {SwdTabletopReference} from './SwdTabletopReference';
+import {UdsTabletopReference} from './UdsTabletopReference';
+import {openUdsReferenceSession} from '../lib/uds211w10TabletopReference';
 import {Checkout1800Reference} from './Checkout1800Reference';
 import './DimensionReferenceWorkspace.css';
 const mm=(v:number)=>new Intl.NumberFormat('ja-JP',{maximumFractionDigits:1}).format(Math.abs(v)<.05?0:v);
@@ -68,14 +70,16 @@ interface ViewProps {
 }
 export function DimensionReferenceWorkspaceView(p:ViewProps){
  const {doc,draft,version}=p,disabled=p.loading||p.stale||p.confirmClose||!version,c=dimensionReferenceCandidates().find(x=>x.candidateKey===draft.candidateKey);
+ const udsScopeReady=!disabled&&openUdsReferenceSession(doc,draft.levelId).state==='ready-for-explicit-selection';
  const patch=(v:Partial<ReferenceDraft>)=>p.onDraft({...draft,...v});
  const field=(label:string,key:'xMm'|'yMm'|'rotationDeg'|'frameX'|'frameY'|'frameW'|'frameD')=><label>{label}<input inputMode="decimal" value={draft[key]} onChange={e=>patch({[key]:e.target.value})} required/></label>;
  return <section className="drw-workspace" aria-label="未採用の寸法参考ワークスペース">
   <header className="drw-head"><div><p className="drw-muted">別ワークスペース / 原寸確認のみ</p><h2>寸法参考候補</h2><p>{doc.project.name}　元図面・通常什器・BOM・通常書類を変更しません。</p></div><button type="button" onClick={p.onClose}>閉じる</button></header>
   {p.confirmClose&&<div className="drw-confirm" role="alert"><p>未保存の参考試験を閉じますか？ 元の図面は変更されません。</p><button type="button" onClick={p.onStay}>続ける</button><button type="button" onClick={p.onDiscardClose}>参照だけ破棄して閉じる</button></div>}
-  <p className="drw-notice">候補は未登録・視覚HOLD。図上閉静止参考のみ（実占有・施工・機能・支持・AAA品質は未確認）。通常の見積・図面・要求充足とは別です。</p>
+  <p className="drw-notice">{udsScopeReady?'未採用候補のみ未登録・視覚HOLD。既登録秤は参考位置のみ。':'候補は未登録・視覚HOLD。'}図上閉静止参考のみ（実占有・施工・機能・支持・AAA品質は未確認）。通常の見積・図面・要求充足とは別です。</p>
   {p.stale&&<p role="alert" className="drw-error">基準図面が更新されました。保存・変更を停止しています。閉じて最新の図面から開き直してください。</p>}{p.error&&<p role="alert" className="drw-error">{p.error}</p>}{p.loading&&<p role="status">参照条件を確認中…</p>}
   {!disabled&&<SwdTabletopReference doc={doc} levelId={draft.levelId}/>}
+  {!disabled&&<UdsTabletopReference doc={doc} levelId={draft.levelId}/>}
   <div className="drw-layout"><aside className="drw-controls"><form onSubmit={p.onSubmit}><fieldset disabled={disabled}><legend>{p.selectedId?'参考候補を編集':'参考候補を明示選択'}</legend>
    <label>候補（未採用）<select value={draft.candidateKey} onChange={e=>patch({candidateKey:e.target.value as ReferenceCandidateKey|''})} required><option value="">候補を選択</option>{dimensionReferenceCandidates().map(x=><option key={x.candidateKey} value={x.candidateKey}>{x.model} {modelSize(x).join('×')} mm{(x.candidateKey==='hr120b3'||x.candidateKey==='mrs180fwtr2')?'（閉参考）':''}</option>)}</select></label>
    {c&&<div className="drw-draft-source"><strong>{c.maker}　{c.sku}</strong><span>閉参考 {modelSize(c).map(mm).join('×')} mm</span>{c.candidateKey==='hr120b3'&&<span>公称 {c.nominalMm.map(mm).join('×')} mm（固定閉取手＋33mm）</span>}{c.candidateKey==='mrs180fwtr2'&&<span>公称 {c.nominalMm.map(mm).join('×')} mm / 開図D {mm(c.sourceOpenDrawingDepthMm!)} mm（資料）</span>}<span>メーカー税抜資料 {yen(c.referencePriceExTaxYen)}（{c.priceObservedJst}）</span><a href={c.sourceUrl} target="_blank" rel="noreferrer">原寸の製品資料</a> <a href={c.priceSourceUrl} target="_blank" rel="noreferrer">価格資料</a></div>}

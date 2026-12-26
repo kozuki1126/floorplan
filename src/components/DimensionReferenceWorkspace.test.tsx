@@ -53,3 +53,31 @@ describe('dimension reference workspace SSR candidate only; actual interactions 
   expect(s).toContain('基準図面が更新されました');expect(s).toContain('保存・変更を停止');expect(s).toContain('参照だけ破棄して閉じる');expect(s).toContain('<fieldset disabled=""');
  });
 });
+
+describe('BL039 scope-specific notice, registered scale is not an unregistered candidate',()=>{
+ const old='候補は未登録・視覚HOLD。図上閉静止参考のみ（実占有・施工・機能・支持・AAA品質は未確認）。通常の見積・図面・要求充足とは別です。';
+ const current='未採用候補のみ未登録・視覚HOLD。既登録秤は参考位置のみ。図上閉静止参考のみ（実占有・施工・機能・支持・AAA品質は未確認）。通常の見積・図面・要求充足とは別です。';
+ async function ready(doc:ReturnType<typeof bakery>,levelId='level_ground',stale=false,loading=false){
+  const version=value(await referenceVersionForEntries(JSON.stringify(doc),doc,[]));
+  return renderToStaticMarkup(<DimensionReferenceWorkspaceView doc={doc} draft={blankReferenceDraft(levelId)} version={version} loading={loading} stale={stale} error="" canUndo={false} confirmClose={false} {...callbacks}/>);
+ }
+ it('exact source ready only: differentiates reference position from other unregistered candidates and keeps every caution',async()=>{
+  const doc=parseDocument(JSON.stringify(bakery()))!,before=JSON.stringify(doc),html=await ready(doc);
+  expect(html).toContain('<p class="drw-notice">'+current+'</p>');
+  expect(html).toContain('data-role="uds-tabletop-reference"');
+  expect(html).not.toContain('<p class="drw-notice">'+old+'</p>');
+  expect(JSON.stringify(doc)).toBe(before);
+ });
+ it('unready/other industry preserve complete original notice exactly',async()=>{
+  const doc=parseDocument(JSON.stringify(bakery()))!;
+  for(const html of [await ready(doc,'level_ground',true),await ready(doc,'level_ground',false,true),await ready(doc,'level_upper'),await ready(parseDocument(JSON.stringify(buildBusinessSampleDocument(JSON.parse(hrText)).document))!)]){
+   expect(html).toContain('<p class="drw-notice">'+old+'</p>');
+   expect(html).not.toContain('data-role="uds-tabletop-reference"');
+   expect(html).not.toContain(current);
+  }
+  const changed=structuredClone(doc);changed.fixtures[0].x+=.0001;
+  const edited=await ready(changed);
+  expect(edited).toContain('<p class="drw-notice">'+old+'</p>');
+  expect(edited).not.toContain('data-role="uds-tabletop-reference"');
+ });
+});
