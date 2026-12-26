@@ -1,0 +1,248 @@
+{
+  "scope": "independent source AABB sphere/frustum preflight at explicit camera, not actual runtime/visibility; preclip original opaque and final residual both included. Same source as current 320 HOLD. Exact Three guard remains in actual runtime. Positive planned view only; no auto-fit or source writes.",
+  "priorReceiptSha256": "0395dfa82551f3aaa7001739f6566d7aebe359929038e26f24f2095f3b8607c7",
+  "isolatedGeometryReceiptSha256": "c5e34327eb0dcc8a037f6f2da69e9f264732345793b4317daeed5246900bb74c",
+  "scopeCamera": {
+    "stationMm": 2800,
+    "normalOffsetMm": 3500,
+    "verticalFovDeg": 45,
+    "eye": [
+      5.2,
+      2.8345000000000002,
+      15.5
+    ],
+    "aspect": 0.5904059040590406
+  },
+  "geometryExpectedStablePrediction": {
+    "old3900_60_noOverlay": [
+      0,
+      0,
+      0
+    ],
+    "close3500_45_inPriorActualOverlay": [
+      725,
+      725,
+      292
+    ],
+    "sourceColorRequiresActual": true
+  },
+  "frustumPlanesWithAabbSphere": [
+    {
+      "role": "panel-opaque-original",
+      "boundsM": [
+        [
+          0,
+          1.2345,
+          12
+        ],
+        [
+          6.2,
+          3.8345000000000002,
+          12
+        ]
+      ],
+      "sphereRadiusM": 3.361547262794322,
+      "minPlanePlusRadiusM": 2.1530986760679354,
+      "allPlanesPositive": true
+    },
+    {
+      "role": "panel-opaque-residual",
+      "boundsM": [
+        [
+          0,
+          1.2345,
+          12
+        ],
+        [
+          4.2,
+          3.8345000000000002,
+          12
+        ]
+      ],
+      "sphereRadiusM": 2.4698178070456938,
+      "minPlanePlusRadiusM": 0.2899947956673037,
+      "allPlanesPositive": true
+    },
+    {
+      "role": "panel-glass-schematic",
+      "boundsM": [
+        [
+          6.2,
+          1.2345,
+          12
+        ],
+        [
+          8,
+          3.8345000000000002,
+          12
+        ]
+      ],
+      "sphereRadiusM": 1.5811388300841893,
+      "minPlanePlusRadiusM": 0.5669651282882038,
+      "allPlanesPositive": true
+    },
+    {
+      "role": "common-floor-reference",
+      "boundsM": [
+        [
+          0,
+          1.2345,
+          12
+        ],
+        [
+          8,
+          1.2345,
+          16
+        ]
+      ],
+      "sphereRadiusM": 4.47213595499958,
+      "minPlanePlusRadiusM": 3.5679538515291553,
+      "allPlanesPositive": true
+    },
+    {
+      "role": "left-jamb-wall",
+      "boundsM": [
+        [
+          1,
+          1.2345,
+          8.94
+        ],
+        [
+          4.5,
+          3.8345000000000002,
+          9.06
+        ]
+      ],
+      "sphereRadiusM": 2.1808484587426062,
+      "minPlanePlusRadiusM": 1.345079713424721,
+      "allPlanesPositive": true
+    },
+    {
+      "role": "right-jamb-wall",
+      "boundsM": [
+        [
+          5.9,
+          1.2345,
+          8.94
+        ],
+        [
+          7,
+          3.8345000000000002,
+          9.06
+        ]
+      ],
+      "sphereRadiusM": 1.412834031300209,
+      "minPlanePlusRadiusM": 1.742714595564728,
+      "allPlanesPositive": true
+    },
+    {
+      "role": "lintel-wall",
+      "boundsM": [
+        [
+          4.5,
+          3.3345000000000002,
+          8.94
+        ],
+        [
+          5.9,
+          3.8345000000000002,
+          9.06
+        ]
+      ],
+      "sphereRadiusM": 0.7457211275000866,
+      "minPlanePlusRadiusM": 2.28981972257961,
+      "allPlanesPositive": true
+    },
+    {
+      "role": "tenant-interior-floor-reference",
+      "boundsM": [
+        [
+          0,
+          1.2345,
+          0
+        ],
+        [
+          8,
+          1.2345,
+          12
+        ]
+      ],
+      "sphereRadiusM": 7.211102550927978,
+      "minPlanePlusRadiusM": 8.3022127264618,
+      "allPlanesPositive": true
+    },
+    {
+      "role": "front-wall-station-start-jamb",
+      "boundsM": [
+        [
+          6,
+          1.2345,
+          11.94
+        ],
+        [
+          6.2,
+          3.8345,
+          12.06
+        ]
+      ],
+      "sphereRadiusM": 1.3052202879207786,
+      "minPlanePlusRadiusM": 1.2624210107767964,
+      "allPlanesPositive": true
+    },
+    {
+      "role": "front-wall-station-end-jamb",
+      "boundsM": [
+        [
+          4.2,
+          1.2345,
+          11.94
+        ],
+        [
+          4.4,
+          3.8345,
+          12.06
+        ]
+      ],
+      "sphereRadiusM": 1.3052202879207786,
+      "minPlanePlusRadiusM": 1.2624210107767964,
+      "allPlanesPositive": true
+    },
+    {
+      "role": "front-wall-lintel",
+      "boundsM": [
+        [
+          4.4,
+          3.3345,
+          11.94
+        ],
+        [
+          6,
+          3.8345,
+          12.06
+        ]
+      ],
+      "sphereRadiusM": 0.8402975663418286,
+      "minPlanePlusRadiusM": 1.4867799302361782,
+      "allPlanesPositive": true
+    },
+    {
+      "role": "tenant-authored-ceiling-reference:authored-ceiling",
+      "boundsM": [
+        [
+          3.8,
+          3.4845,
+          9.15
+        ],
+        [
+          6.7,
+          3.6045,
+          11.6
+        ]
+      ],
+      "sphereRadiusM": 1.8991379623397557,
+      "minPlanePlusRadiusM": 3.068031594919857,
+      "allPlanesPositive": true
+    }
+  ],
+  "runtimeRequired": true
+}

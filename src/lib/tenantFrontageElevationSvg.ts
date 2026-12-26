@@ -37,6 +37,31 @@ const ROLES:Record<string,{label:string;fill:string;stroke:string;dash:string}>=
 };
 const text=(x:number,y:number,s:string,size=2.8,extra='')=>`<text x="${x}" y="${y}" font-size="${size}"${extra}>${xml(s)}</text>`;
 const line=(x:number,y:number,x2:number,y2:number,extra='')=>`<line x1="${x}" y1="${y}" x2="${x2}" y2="${y2}" ${extra}/>`;
+/** Supplemental FL projection rail; never a recalculation of frontage geometry.
+ * All distinct authored levels must be printable with exact witnesses, a bounded
+ * leader, and ordered text. If not, preserve the existing component schedule.
+ * Geometry and standard-sheet scale never change to accommodate this rail. */
+export function planTenantFlLevelChain(values:readonly number[],height:number,scale:20|50,faceRight:number,top:number,bottom:number){
+ const levels=[...new Set([0,height,...values])].sort((a,b)=>b-a);
+ if(!Number.isFinite(height)||height<=0||!(scale===20||scale===50)||!levels.every(v=>Number.isFinite(v)&&v>=0&&v<=height)||!Number.isFinite(faceRight)||!Number.isFinite(top)||!Number.isFinite(bottom)||Math.abs(bottom-top-height/scale)>1e-7)
+  return {state:'hold',reason:'invalid-levels'} as const;
+ if(levels.length<=2)return {state:'not-needed'} as const;
+ const railX=faceRight+4,labelX=faceRight+9,fs=3,gap=5,lo=top+3,hi=bottom-3;
+ const rows=levels.map(fl=>({fl,y:bottom-fl/scale,label:'FL'+mm(fl),center:0}));
+ if(rows.some((r,i)=>r.y<top-1e-8||r.y>bottom+1e-8||labelX+wide(r.label,fs)>PAGE.right-1||
+   i>0&&r.y-rows[i-1]!.y<.4)||hi-lo<(rows.length-1)*gap)
+  return {state:'hold',reason:'print-fit'} as const;
+ // Pack labels in source-y order, but never move witness ticks. Distinct
+ // ordered endpoint and label-center sequences produce non-crossing leaders.
+ let cursor=lo;
+ for(const row of rows){row.center=Math.max(cursor,row.y);cursor=row.center+gap;}
+ cursor=hi;
+ for(const row of [...rows].reverse()){row.center=Math.min(cursor,row.center);cursor=row.center-gap;}
+ if(rows[0]!.center<lo-1e-8||rows.at(-1)!.center>hi+1e-8||rows.some((r,i)=>i>0&&r.center-rows[i-1]!.center<gap-1e-8))
+  return {state:'hold',reason:'label-fit'} as const;
+ return {state:'ready',rows,railX,labelX,fs,top,bottom} as const;
+}
+
 /** One explicit, persisted edge per physical A3 sheet. No normal-plan output
  * integration. View stations come from the existing master; no projection
  * re-solve, world snapping, facade synthesis, or equipment geometry here. */
@@ -230,6 +255,22 @@ function buildTenantFrontageElevationSvgAtScale(
   a.push('</g>');
  }
  a.push('</g>');
+ // Supplementary right-hand FL rail. Known authored footprints only, deduped
+ // across coincident component edges; unknown entries are not treated as geometry.
+ const flLevels=entries.filter(row=>row.key!=='unknown-omitted').flatMap(row=>row.g.rect?[row.g.rect.bottomFlMm,row.g.rect.topFlMm]:[]);
+ const flChain=planTenantFlLevelChain(flLevels,height,scale,ox+pw,oy-ph,oy);
+ if(flChain.state==='ready'){
+  const {railX,labelX,fs,rows}=flChain;
+  a.push(`<g data-role="fl-level-chain" data-fl-datum="local-floor" data-level-count="${rows.length}" data-paper-rail-x="${railX}" stroke="#465a62" stroke-width=".20">`,
+   line(railX,flChain.top,railX,flChain.bottom,'data-role="fl-level-spine"'));
+  for(const row of rows){
+   a.push(`<g data-role="fl-level-witness" data-fl-mm-exact="${number(row.fl)}" data-true-paper-y="${number(row.y)}" data-label-paper-y="${number(row.center)}">`,
+    line(ox+pw+1,row.y,railX+1,row.y,'data-role="fl-level-tick"'),
+    line(railX+1,row.y,labelX-1,row.center,'data-role="fl-level-leader"'),
+    text(labelX,row.center+1,row.label,fs,' stroke="none" data-role="fl-level-label"'),'</g>');
+  }
+  a.push('</g>');
+ }
  a.push(
   `<g data-role="dimension-rails" stroke="#34464c" stroke-width=".20" fill="none">`,
   line(ox,oy+10.5,ox,oy+16),line(ox+pw,oy+10.5,ox+pw,oy+16),line(ox,oy+14,ox+pw,oy+14),
@@ -241,7 +282,8 @@ function buildTenantFrontageElevationSvgAtScale(
   text(ox-7,oy-ph/2,`全高 ${mm(height)}`,3,` text-anchor="middle" transform="rotate(-90 ${ox-7} ${oy-ph/2})" data-role="overall-height"`),
   text(ox,oy-1,'FL0',2.6,' text-anchor="end" data-role="fl-zero"'),
   text(10,PAGE.tableTop,`構成・根拠一覧（mm｜未確認 ${entries.filter(r=>r.key==='unknown-omitted').length} 件は図示なし）`,3.2,' font-weight="bold"'));
- if(deferred)a.push(text(410,PAGE.tableTop,'密集station・区間寸法は構成表参照',2.6,' text-anchor="end" fill="#52646a"'));
+ if(deferred)a.push(text(410,PAGE.tableTop,flChain.state==='hold'?'密集station・区間寸法・FLは構成表参照':'密集station・区間寸法は構成表参照',2.6,' text-anchor="end" fill="#52646a"'+(flChain.state==='hold'?' data-role="fl-level-chain-hold"':'') ));
+ else if(flChain.state==='hold')a.push(text(410,PAGE.tableTop,'FL寸法は構成表参照',2.6,' text-anchor="end" fill="#52646a" data-role="fl-level-chain-hold"'));
  let yy=PAGE.tableTop+5;
  for(const col of columns)a.push(text(col.x+1,yy,col.title,fs,' font-weight="bold"'));
  a.push(line(10,yy+1.2,410,yy+1.2,'stroke="#839096" stroke-width=".2"'));

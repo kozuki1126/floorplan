@@ -2,7 +2,7 @@ import {describe,it,expect} from 'vitest';
 import type {Point,TenantContextV1,TenantFrontageElementV1,TenantFrontageLayoutV1,TenantFrontageRectMm} from '../types';
 import {deriveTenantFrontageFrame} from './tenantFrontageFrame';
 import {deriveTenantFrontageLayout} from './tenantFrontageLayout';
-import {buildTenantFrontageElevationSvg} from './tenantFrontageElevationSvg';
+import {buildTenantFrontageElevationSvg,planTenantFlLevelChain} from './tenantFrontageElevationSvg';
 
 const level={id:'floor2',height:3.5,elevation:1.2345};
 const src={state:'reference',label:'合成参考資料 <未承認>',documentRef:'図面 A & B',recordedOn:'2026-12-25'} as const;
@@ -196,5 +196,48 @@ describe('A3 physical print calibration witness',()=>{
   expect(g![0]).toContain('印刷確認（図上50 mm）');expect(g![0]).toContain('実寸 '+model+' mm');
   expect(s).toContain('印刷時は実際のサイズ');expect(s).toContain('概念・施工/承認未確認');
   expect(JSON.stringify([c,ls])).toBe(before);
+ });
+});
+
+describe('supplementary exact FL height witnesses (separate tenant reference sheet only)',()=>{
+ it('packs all 1:50 authored FL labels in order without changing any true witness position',()=>{
+  const r=planTenantFlLevelChain([0,2100,2200,2490,2600,2100],2600,50,290,117,169);
+  if(r.state!=='ready')throw Error(r.state);
+  expect(r.rows.map(x=>x.fl)).toEqual([2600,2490,2200,2100,0]);
+  expect(r.rows.map(x=>x.y)).toEqual([117,119.2,125,127,169]);
+  expect(r.fs).toBe(3);expect(r.railX).toBe(294);expect(r.labelX).toBe(299);
+  expect(r.rows.some(x=>x.y!==x.center)).toBe(true);
+  expect(r.rows.every((x,i)=>i===0||x.center-r.rows[i-1]!.center>=5-1e-8)).toBe(true);
+  expect(r.rows.every(x=>x.center>=120&&x.center<=166)).toBe(true);
+ });
+ it('renders exact master geometry only, deduplicates coincident entrance/shutter and omits unknown FL geometry',()=>{
+  const c=context(),layout=l(entries),before=JSON.stringify([c,layout,level]),r=ok(c,[layout],'edge2'),s=r.svg;
+  const ws=[...s.matchAll(/<g data-role="fl-level-witness"[^>]*>/g)].map(x=>x[0]!);
+  expect(ws.map(x=>n(x,'data-fl-mm-exact'))).toEqual([2600,2500,2300,2200,0]);
+  expect(ws.every(x=>Math.abs((169-n(x,'data-true-paper-y'))*r.scale-n(x,'data-fl-mm-exact'))<1e-7)).toBe(true);
+  expect(ws.some(x=>n(x,'data-fl-mm-exact')===100||n(x,'data-fl-mm-exact')===300)).toBe(false);
+  expect(s.match(/data-role="fl-level-tick"/g)).toHaveLength(5);
+  expect(s.match(/data-role="fl-level-leader"/g)).toHaveLength(5);
+  expect(s).not.toContain('data-role="fl-level-chain-hold"');
+  expect(JSON.stringify([c,layout,level])).toBe(before);
+ });
+ it('uses true 1:20 paper coordinates for a two-panel horizontal split, never changing scale',()=>{
+  const c=context([{x:0,y:0},{x:4,y:0},{x:4,y:12},{x:0,y:12}]);
+  const r=ok(c,[l([panel('lower',rect(0,4000,0,1200.5)),panel('upper',rect(0,4000,1200.5,2200))],'edge2',2200)],'edge2');
+  expect(r.scale).toBe(20);
+  const ws=[...r.svg.matchAll(/<g data-role="fl-level-witness"[^>]*>/g)].map(x=>x[0]!);
+  expect(ws.map(x=>n(x,'data-fl-mm-exact'))).toEqual([2200,1200.5,0]);
+  expect(n(ws[1]!,'data-true-paper-y')).toBeCloseTo(169-1200.5/20,9);
+  expect(r.svg).toContain('>FL1200.5</text>');
+ });
+ it('leaves single full-height panel unchanged, refuses impossible supplementary print fit with an explicit schedule reference',()=>{
+  const c=context(),r=ok(c,[l([panel('only',rect(0,8000,0,2600))])],'edge2');
+  expect(r.svg).not.toContain('data-role="fl-level-chain"');expect(r.svg).not.toContain('data-role="fl-level-chain-hold"');
+  expect(planTenantFlLevelChain([.1,2400],2600,50,290,117,169)).toMatchObject({state:'hold',reason:'print-fit'});
+  expect(planTenantFlLevelChain([2100],2600,50,385,117,169)).toMatchObject({state:'hold',reason:'print-fit'});
+  expect(planTenantFlLevelChain([NaN],2600,50,290,117,169)).toMatchObject({state:'hold',reason:'invalid-levels'});
+  const hold=ok(c,[l([panel('near-zero',rect(0,8000,.1,2600))])],'edge2');
+  expect(hold.svg).not.toContain('data-role="fl-level-chain"');expect(hold.svg).toContain('data-role="fl-level-chain-hold"');
+  expect(hold.svg).toContain('>0.1 – 2600</text>');
  });
 });

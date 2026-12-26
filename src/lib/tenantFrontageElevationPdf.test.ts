@@ -65,3 +65,14 @@ it('print witness uses existing supported native font and line dialect at both p
   expect(new TextDecoder().decode(r.buffer)).toContain('/ToUnicode');
  }
 });
+
+it('native PDF accepts the supplemental exact FL chain without new glyphs, image operators or source edits',()=>{
+ const before=JSON.stringify(input);
+ const svg=buildTenantFrontageElevationSvg(input.context,input.levels,input.layouts,'edge-2');if(!svg.ok)throw Error(svg.issue);
+ expect(svg.svg).toContain('data-role="fl-level-chain"');
+ expect(svg.svg.match(/data-role="fl-level-witness"/g)).toHaveLength(5);
+ expect(svg.svg).toContain('>FL2490</text>');
+ const r=buildTenantFrontageNativePdf(input,fonts);if(!r.ok)throw Error(JSON.stringify(r));
+ expect(r.scale).toBe(50);expect(r.imageOps).toBe(0);expect(JSON.stringify(input)).toBe(before);
+ const raw=new TextDecoder().decode(r.buffer);expect(raw).toContain('/FontFile2');expect(raw).toContain('/ToUnicode');expect(raw).not.toContain('/Subtype /Image');
+});
