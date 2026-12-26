@@ -1,0 +1,35 @@
+{
+  "status": "STATIC ONLY, no target/tsc/Vite/browser",
+  "baseSourceCount": 1083,
+  "baseBuild": "6443808a2f3602faf094bc8b8fe68c017cde6cabce5fd94aed69242617f7cc37",
+  "files": {
+    "src/components/FixturePlacementModeControls.tsx": {
+      "preSha": "2066fa5512d69f9e2db151b3cfe359341f0bd01fd8378c24d64130b0f2adcf0f",
+      "preGit": "32f34a554234931db3a4892d38a488d9cf57e97e",
+      "postSha": "e2d40ce37f0b53986c5a14ee0886ad392fc2b837fc3038b5144d194b64c4fe00",
+      "postGit": "1d26713d5e1dc4cf61f394e20639c1c353e54923"
+    },
+    "src/components/FixturePlacementModeControls.test.tsx": {
+      "preSha": "5fbef811874ab63e633eaa1f95df2cdae7062f305dd016ccdb53411618a9f0fb",
+      "preGit": "2d9696e39e6a9d755acb5b5967c0ebf698dff6e9",
+      "postSha": "fcf372b925cf3f86839132064c9daef4813265ae496c1a21847f42a6a64c18dc",
+      "postGit": "c3a23c6cc2abb06024e73ddd94513ad7db6be0b2"
+    },
+    "src/components/FixturePlacementModeControls.css": {
+      "preSha": "d395dc2ece44d1111388cb8233fbbd7408363e5c5e937f34da62262e49d48347",
+      "preGit": "98cfdd5d25cf4a3b3226142d3adbb58b1ff4fd66",
+      "postSha": "ec231db7800dbfc29d98cee11f05657c4317e4be25241def324b188c0dcf7b69",
+      "postGit": "2c1f2d658a18b3c91dd86f86d8cb06e3ef3b6812"
+    }
+  },
+  "discovery": {
+    "priorActual": "precision-duplicate-actual-v2-1323/A0-1440/basic-name-field.png",
+    "sha256": "c3bcfd2fa120976ec16ecae1d0124e10d2c44b7803c596c0528bfd7fdd949d4a",
+    "caveat": "old actual discovery only, latest current A0 required; old 34/30px non-target desktop controls do not become 44 in this scope"
+  },
+  "gates": {
+    "layout": "same four radio native names/order/fieldset/selected and label44x44, source-width>=240px two groups side-by-side with natural wrap, mode block height reduction>=24px and X input advance>=24px; <240px same stacked layout/no growth; no clipped text or horizontal overflow; source units m/mm/anchor center/corner retained",
+    "semantic": "all previous input unit/explicit m cm mm, arithmetic, grid independent wording meaning; old full accessible instructions; no dimension/identity/reference/safety/selected/lock or other control changes",
+    "actual": "A0/B/A1 1440/1281/390/320; exact natural width, 239/240/241 component boundary separately via test fixture; native CDP AX and labels, Tab arrow Space, pointer, center anchor resize fixed, mm/m/explicit units/arithmetic/invalid + Undo, locked/readonly and selection changes. Exact old non-target DOM, fit + JSON + ordinary raw7 independent; if baseline genuine hold must stop, no old border envelope reuse."
+  }
+}
