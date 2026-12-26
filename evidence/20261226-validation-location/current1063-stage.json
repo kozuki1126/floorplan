@@ -1,0 +1,23 @@
+{
+  "sourceBase": "current adopted W1800 0f974674 runtime source1063",
+  "candidate": "w1800-adopted-validation-location-current1064",
+  "baseRuntime": 1377,
+  "candidateRuntime": 1378,
+  "backlog": "ed7cd5825da3e477d76dbe814ded177fe909d227f54ded4b22efae67a28ccf3a",
+  "ledger": "000e405b6db84dd77c8b966c7c4c92d5ad164e8ff5a6692c9dd9e90df83ec369",
+  "files": [
+    {
+      "path": "src/components/ValidationLocationCompact.test.tsx",
+      "pre": null,
+      "post": "a49267f5b2a3f87db8f74edc2b28f617a92d59d6a8e7b2a5bfe299b7e176b7d3",
+      "git": "050dc43f58c03f58f5f5ac8ee73b4c4d2dfed0b4"
+    },
+    {
+      "path": "src/components/ValidationPanel.tsx",
+      "pre": "acbcafb1a8174d6dd5b50e44065bbf1ef59f161354839cca599792f19a832e72",
+      "post": "a0856bfe11184cfdaf3f61bc546aa8247de435c17543c74c82f06a030bec54cd",
+      "git": "efbacf74082775b16788767e8ed2328b7ba2f0a2"
+    }
+  ],
+  "scope": "static exact2 only, no target/tsc/build/actual; current root scripts/doc-only data preserved, no stale replay"
+}

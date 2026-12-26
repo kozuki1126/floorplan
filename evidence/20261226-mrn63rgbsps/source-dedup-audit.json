@@ -1,0 +1,102 @@
+{
+  "scope": "read-only exact literal SKU leads; no modeling, registration, or demand changes",
+  "searchedRoots": [
+    "src",
+    "assets/catalog",
+    "assets/pilots",
+    "evidence",
+    "docs"
+  ],
+  "stats": {
+    "files_indexed": 5881,
+    "text_read": 2964,
+    "zip_indexed": 1682,
+    "zip_member_names_indexed": 36975,
+    "zip_metadata_read": 5616,
+    "zip_metadata_skipped": 51,
+    "zip_unreadable": 8,
+    "split_or_other_archives_not_reconstructed": 1
+  },
+  "unreadable": [
+    {
+      "path": "evidence/2026-12-26/bw186n-layout-trial-static.zip",
+      "reason": "BadZipFile"
+    },
+    {
+      "path": "evidence/2026-12-26/usf-wire-roughness-one-factor-static.zip",
+      "reason": "BadZipFile"
+    },
+    {
+      "path": "evidence/20261225-bl042-b2/BL042-C1-C2-C3-alternative-plan.zip",
+      "reason": "BadZipFile"
+    },
+    {
+      "path": "evidence/20261225-bl042-b2/BL042-C3a-macro-timeout-HOLD.zip",
+      "reason": "BadZipFile"
+    },
+    {
+      "path": "evidence/20261226-next-priority-static/fixture-locator-static.zip",
+      "reason": "BadZipFile"
+    },
+    {
+      "path": "evidence/mrey-l06/source-plan-static.zip",
+      "reason": "BadZipFile"
+    },
+    {
+      "path": "docs/evidence/20261226-frontage-fl-chain-source.zip",
+      "reason": "BadZipFile"
+    },
+    {
+      "path": "docs/evidence/20261226-lg90-60ra-source-dossier.zip",
+      "reason": "BadZipFile"
+    }
+  ],
+  "results": {
+    "MRN-63RGBSPS": {
+      "count": 1,
+      "hits": [
+        {
+          "kind": "text",
+          "path": "docs/BUSINESS_MODELING_PRIORITY_CHECKPOINT_20261226_1831.md",
+          "snippet": "とspiralの製パン用途・能力同等性は未判定。高さ・作業離隔別、未充足。| | 3 | BL-008の惣菜4要求に対応する **MRN-63RGBSPS** | 公称1790×900×890。2台幅3580＋仮20間隙で3600、元枠4200の横残600・奥残100は算術のみ。冷蔵9要求のうち惣菜4件に限定。 | 現SK"
+        }
+      ]
+    },
+    "MRN-63RGBSPS(N)": {
+      "count": 0,
+      "hits": []
+    },
+    "MRN-62RGBSPS": {
+      "count": 0,
+      "hits": []
+    },
+    "MRN-53RGBSPS": {
+      "count": 0,
+      "hits": []
+    },
+    "MRN-43RGBSPS": {
+      "count": 0,
+      "hits": []
+    },
+    "MRN-63": {
+      "count": 0,
+      "hits": []
+    },
+    "MRN": {
+      "count": 1,
+      "hits": [
+        {
+          "kind": "text",
+          "path": "docs/BUSINESS_MODELING_PRIORITY_CHECKPOINT_20261226_1831.md",
+          "snippet": "とspiralの製パン用途・能力同等性は未判定。高さ・作業離隔別、未充足。| | 3 | BL-008の惣菜4要求に対応する **MRN-63RGBSPS** | 公称1790×900×890。2台幅3580＋仮20間隙で3600、元枠4200の横残600・奥残100は算術のみ。冷蔵9要求のうち惣菜4件に"
+        }
+      ]
+    }
+  },
+  "limits": [
+    "case-insensitive literal matching, not aliases",
+    "archive member names indexed; only bounded metadata text read",
+    "split/other archives not reconstructed; consult exact manifest",
+    "no hit is not proof of ungenerated; source + registry + archive identity required"
+  ]
+}
