@@ -1,7 +1,8 @@
 import { isBuiltinAssetStorageKey } from '../lib/builtinAssets';
 import './ViewPanelLevelAttributes.css';
+import {ViewSectionBoxControls} from './ViewSectionBoxControls';
 import { useEffect, useRef, useState } from 'react';
-import { Box, FileImage, Layers3, Link2, Plus, Trash2, Upload } from 'lucide-react';
+import { FileImage, Layers3, Link2, Plus, Trash2, Upload } from 'lucide-react';
 import { MAX_LEVEL_ELEVATION, MAX_LEVEL_HEIGHT, MIN_LEVEL_ELEVATION, MIN_LEVEL_HEIGHT } from '../lib/levels';
 import {
   DEFAULT_ELEVATOR_SPECIFICATION,
@@ -522,19 +523,7 @@ export function ViewPanel({
         </div>
       </section>
 
-      <section className="panel-block">
-        <h2><Box size={14} /> 3D断面ボックス</h2>
-        <label className="check"><input type="checkbox" checked={settings.sectionBox.enabled} onChange={(event) => onUpdate({ sectionBox: { ...settings.sectionBox, enabled: event.target.checked } })} />断面を有効化</label>
-        <div className="field-grid">
-          {([
-            ['X最小', 'minX'], ['X最大', 'maxX'], ['高さ最小', 'minY'], ['高さ最大', 'maxY'], ['Y最小', 'minZ'], ['Y最大', 'maxZ'],
-          ] as const).map(([label, key]) => (
-            <label className="field" key={key}><span>{label}</span><div className="field-input">
-              <input type="number" step={0.1} value={settings.sectionBox[key]} onChange={(event) => onUpdate({ sectionBox: { ...settings.sectionBox, [key]: Number(event.target.value) } })} /><span className="unit">m</span>
-            </div></label>
-          ))}
-        </div>
-      </section>
+      <ViewSectionBoxControls box={settings.sectionBox} onChange={sectionBox=>onUpdate({sectionBox})}/>
 
       <section className="panel-block">
         <h2><FileImage size={14} /> 下図・3Dアセット</h2>

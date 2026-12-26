@@ -1,0 +1,134 @@
+{
+  "root": "/tmp/floorplan-20261223/repo",
+  "base": "/workspace/scratch/ccdb7c42ce26/m11-detail-lg90-v3-current",
+  "candidate": "/workspace/scratch/ccdb7c42ce26/detail-lg90-v3-section-box-compact-current",
+  "oldSrc": 931,
+  "newSrc": 934,
+  "unchanged": 930,
+  "changes": {
+    "src/components/ViewPanel.tsx": {
+      "pre": "945e232e00c29dccd3b749dac88c6d427cfe963794d77a82d50b8fbc580777e3",
+      "post": "0e0868c44e66808e2cebae956c79c3ab8794b95a6cc79919dcdff01afffa8d07"
+    },
+    "src/components/ViewSectionBoxControls.css": {
+      "pre": null,
+      "post": "b97830ed8807fdd177ffe2434e8eb6989fc3443b1cf3755d7bc727dbbee5d627"
+    },
+    "src/components/ViewSectionBoxControls.test.tsx": {
+      "pre": null,
+      "post": "e999a6b1d47f1729bb72a1efaea508b73236210febfcc9efdb98f2fc4f7298bd"
+    },
+    "src/components/ViewSectionBoxControls.tsx": {
+      "pre": null,
+      "post": "6df6229b3c60fbd22b249ba50de93800dd361cb1da7dda770cdd8ff2d1f9481c"
+    }
+  },
+  "ledger": {
+    "assets/catalog/asset-ledger.csv": "7474d4554af4b0fa353c7474e21f7d739acdb256",
+    "assets/catalog/business-asset-backlog.csv": "4e2f14268193b791b9f080b7665fa7ffad111466"
+  },
+  "actualA": 220,
+  "actualB": 340,
+  "actualComparison": {
+    "scope": "local off section box density and public functional gate only; full viewport screenshots evidence, not geometry/3D certification",
+    "outcome": "STRICT_SECTION_BOX_LOCAL_UI_PASS",
+    "widths": {
+      "1440": {
+        "off-initial": {
+          "oldPx": 257,
+          "newPx": 150,
+          "reductionPx": 107,
+          "nextHeaderAdvancePx": 107.0,
+          "otherSectionsExact": true,
+          "originalFieldValuesExact": true
+        },
+        "off-restored": {
+          "oldPx": 257,
+          "newPx": 150,
+          "reductionPx": 107,
+          "nextHeaderAdvancePx": 107.0,
+          "otherSectionsExact": true,
+          "originalFieldValuesExact": true
+        },
+        "rawExportsExact": true,
+        "reservationOrderExact": true,
+        "activeFieldValuesExact": true
+      },
+      "1281": {
+        "off-initial": {
+          "oldPx": 257,
+          "newPx": 150,
+          "reductionPx": 107,
+          "nextHeaderAdvancePx": 107.0,
+          "otherSectionsExact": true,
+          "originalFieldValuesExact": true
+        },
+        "off-restored": {
+          "oldPx": 257,
+          "newPx": 150,
+          "reductionPx": 107,
+          "nextHeaderAdvancePx": 107.0,
+          "otherSectionsExact": true,
+          "originalFieldValuesExact": true
+        },
+        "rawExportsExact": true,
+        "reservationOrderExact": true,
+        "activeFieldValuesExact": true
+      },
+      "390": {
+        "off-initial": {
+          "oldPx": 320,
+          "newPx": 150,
+          "reductionPx": 170,
+          "nextHeaderAdvancePx": 170.0,
+          "otherSectionsExact": true,
+          "originalFieldValuesExact": true
+        },
+        "off-restored": {
+          "oldPx": 320,
+          "newPx": 150,
+          "reductionPx": 170,
+          "nextHeaderAdvancePx": 170.0,
+          "otherSectionsExact": true,
+          "originalFieldValuesExact": true
+        },
+        "rawExportsExact": true,
+        "reservationOrderExact": true,
+        "activeFieldValuesExact": true
+      },
+      "320": {
+        "off-initial": {
+          "oldPx": 320,
+          "newPx": 150,
+          "reductionPx": 170,
+          "nextHeaderAdvancePx": 170.0,
+          "otherSectionsExact": true,
+          "originalFieldValuesExact": true
+        },
+        "off-restored": {
+          "oldPx": 320,
+          "newPx": 150,
+          "reductionPx": 170,
+          "nextHeaderAdvancePx": 170.0,
+          "otherSectionsExact": true,
+          "originalFieldValuesExact": true
+        },
+        "rawExportsExact": true,
+        "reservationOrderExact": true,
+        "activeFieldValuesExact": true
+      }
+    },
+    "errors": []
+  },
+  "fullPending": false,
+  "runtimeDistSha256": "a05c7336976918eae6adc087d71b8ead0a3f4df494df6c6f78b0ac49844b2f14",
+  "status": "adopted exact four source changes",
+  "fullFiles": 339,
+  "fullTests": 3619,
+  "normalExportsUnchanged": true,
+  "runtimeAssetsUnchanged": true,
+  "sourceMatch": true,
+  "branch": "work/aaa-foundation-20261223",
+  "mainUnchanged": true,
+  "scope": "public 2D controls and raw output invariance; no actual native GPU certification"
+}

@@ -1,0 +1,38 @@
+/* Local display inspector controls only. Never affect clipping, canvas or other cards. */
+.view-section-box-controls .section-box-enable {
+  display:flex;
+  min-height:44px;
+  align-items:center;
+  gap:8px;
+}
+.view-section-box-controls .section-box-range-disclosure {
+  min-width:0;
+}
+.view-section-box-controls .section-box-range-disclosure > summary {
+  display:list-item;
+  box-sizing:border-box;
+  cursor:pointer;
+  min-height:44px;
+  padding:11px 10px;
+  border:1px solid var(--border);
+  border-radius:7px;
+  background:var(--bg-input);
+  color:var(--text);
+  overflow-wrap:anywhere;
+}
+.view-section-box-controls .section-box-range-disclosure[open] > summary {
+  margin-bottom:8px;
+}
+.view-section-box-controls .section-box-range-disclosure > summary:focus-visible {
+  outline:2px solid var(--accent-strong);
+  outline-offset:2px;
+}
+.view-section-box-controls .section-box-range-fields {
+  grid-template-columns:repeat(2,minmax(0,1fr));
+}
+.view-section-box-controls .section-box-range-fields :is(.field,.field-input,input) {
+  min-width:0;
+}
+.view-section-box-controls .section-box-range-fields input[type="number"] {
+  min-height:44px;
+}
