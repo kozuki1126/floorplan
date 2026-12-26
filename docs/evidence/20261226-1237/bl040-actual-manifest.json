@@ -1,0 +1,70 @@
+{
+  "scope": "BL040 high MRS actual A0/B/A1; sidecar not invoked, no physical integration claims",
+  "runner": "52065984592c545883da94e0fc66b00142b78c5a",
+  "sourceStageManifest": "8ec880d54d268a329c2ff45f8fb360790dfe40f1",
+  "baseline": {
+    "root": "wall-checkout-combined-final-current",
+    "build": "34130f70bd1c21cc09fde7dae9a81c44bd6df760f40c0129722902b5128cbed7"
+  },
+  "candidate": {
+    "root": "bl040-mrs-reference-current",
+    "build": "5a19370d71ff8628b67f50ebc6a5818c37c52357410eb4254647d9e4670aeaa3"
+  },
+  "inventory": {
+    "counts": [
+      1258,
+      1262
+    ],
+    "pins": {
+      "src/components/DimensionReferenceWorkspace.test.tsx": [
+        "71e6e9361c1862a58716fd1bc301d151ffcc167d",
+        "9b81d108eaf5622521e43d5149c00a5f94cd438b"
+      ],
+      "src/components/DimensionReferenceWorkspace.tsx": [
+        "6ec4f0cead5ce16f471246052190e0414ce1716f",
+        "ec32754e19b127c6e5731f5bd36e14dfda12db1f"
+      ],
+      "src/components/MrsHighReservationComparisonPanel.test.tsx": [
+        null,
+        "104d508ec33b81f4acbebf31c1281f66bacc46de"
+      ],
+      "src/components/MrsHighReservationComparisonPanel.tsx": [
+        null,
+        "157e2d2617ee0a21b617dd2f62cf3111e331ad1b"
+      ],
+      "src/components/PlanningReservationReference.tsx": [
+        "4b8a88d31bd05693956af4caa1f4d10cd148df3b",
+        "cda680b5f5a68eb406c74b91ce3ba1866ad466fb"
+      ],
+      "src/lib/dimensionReferenceSidecar.test.ts": [
+        "162dad89ffb1a545589b7c06c69662ec5f72451a",
+        "41b8e5a00a11a8fd2971afb1de31398959e09402"
+      ],
+      "src/lib/dimensionReferenceSidecar.ts": [
+        "ee188a1690e10ad63211957d04f5a599dec0db8b",
+        "43ecc745d2479965fc4db22d513a0df68be79c23"
+      ],
+      "src/lib/dimensionReferenceWorkspaceState.test.ts": [
+        "c21a695c0ed7a268b78f5818c261d12ffbb8c8c8",
+        "2dbf29506c5829d6c070f65a7963fcf9f1a46763"
+      ],
+      "src/lib/dimensionReferenceWorkspaceState.ts": [
+        "19937fa475b711cb79590fabfab06231a59e1523",
+        "f6aa65b1b3b3d3baad0eb2b7201bbf72612fe9c4"
+      ],
+      "src/lib/mrsHighReservationComparison.test.ts": [
+        null,
+        "7cd87a721c6dba6e0b588d2aba434eb1dc608432"
+      ],
+      "src/lib/mrsHighReservationComparison.ts": [
+        null,
+        "be01c4c7fd1c6d429439b4f86fcf4748c5bc0256"
+      ]
+    },
+    "common": "a398b83c3c17e72d339eac14be5a43fb44d7daee0587c6a2c29e1b984a170494"
+  },
+  "browser": "78af8b346e62fd075f14f898754c867a217302095cac0efb5560f9307aff3121",
+  "scopePriority": "1440 all8; 320/390 representative convenience, mini-super; all widths if time. A0/B/A1 exact same width/case/controls and baseline receipt SHA required. Legacy controls optional 4 visibility only; each 8 original gets full six ordinary output byte parity, cost/qty, original source and existing checkout comparison check. Nudge/Undo on convenience-mrs060-closed-freezer-trial only.",
+  "proof": "Read-only inventory source, exact build, original source pins, AST checked. Parent target83 pass reported; actual not executed.",
+  "limits": "Does not prove opt-in sidecar interactions; independent agent covers that. No source registration, fit, operation or installation. No branch or shared writes."
+}

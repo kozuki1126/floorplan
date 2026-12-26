@@ -1,0 +1,37 @@
+{
+  "scope": "conditional source-only BL040 scoped integration after final union adoption; no apply or runtime",
+  "base": {
+    "root": "wall-checkout-combined-final-current",
+    "build": "34130f70bd1c21cc09fde7dae9a81c44bd6df760f40c0129722902b5128cbed7",
+    "adoption": "pending parent confirmation"
+  },
+  "paths": {
+    "src/lib/mrsHighReservationComparison.ts": [
+      null,
+      "be01c4c7fd1c6d429439b4f86fcf4748c5bc0256"
+    ],
+    "src/lib/mrsHighReservationComparison.test.ts": [
+      null,
+      "7cd87a721c6dba6e0b588d2aba434eb1dc608432"
+    ],
+    "src/components/MrsHighReservationComparisonPanel.tsx": [
+      null,
+      "157e2d2617ee0a21b617dd2f62cf3111e331ad1b"
+    ],
+    "src/components/MrsHighReservationComparisonPanel.test.tsx": [
+      null,
+      "104d508ec33b81f4acbebf31c1281f66bacc46de"
+    ],
+    "src/components/PlanningReservationReference.tsx": [
+      "4b8a88d31bd05693956af4caa1f4d10cd148df3b",
+      "cda680b5f5a68eb406c74b91ce3ba1866ad466fb"
+    ]
+  },
+  "oldStandaloneTest": "c4f7a4076ee232e1db9a76adbce38d1b879fc6c5",
+  "stage": "verify actual adopted App root and preimage on the shared panel, only write exact 5 changed/new paths to isolated candidate; compare entire src/assets/config inventory against adopted source, keep all unrelated exact. Never copy older panel over unknown preimage.",
+  "hookInverse": "Remove two imports, one derived reference const and one JSX conditional only; exact SHA verified inverse4b8a88d31bd05693956af4caa1f4d10cd148df3b; overlay and all controls unchanged.",
+  "target": "npx vitest run src/lib/mrsHighReservationComparison.test.ts src/components/MrsHighReservationComparisonPanel.test.tsx src/components/CheckoutLongRunComparisonPanel.test.tsx src/components/IntracNsvd2680CheckoutComparison.test.tsx --maxWorkers=1; npx tsc --noEmit -p tsconfig.app.json",
+  "expectedNewProof": "15 pure +19 UI including prior standalone10 + mounted8 + legacy1; actual prior pure/SSR v2 parent44 pass including NORDEN, new hook untested",
+  "actualPlan": "6cab8d0f936a14eb75244e2878e491c531ef79aa",
+  "sidecar": "MRS independent dimension reference workspace hook separate, do not combine or overwrite unless latest preimage verified"
+}

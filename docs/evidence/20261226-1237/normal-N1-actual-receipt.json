@@ -1,0 +1,2020 @@
+{
+  "scope": "N1 standalone pure concrete Canvas actual one-factor address arithmetic; all A/B/A instrumented38. Not app performance, no native/GL/clip proof",
+  "source": {
+    "status": "N1_SOURCE_EXACT_PREPARED_NOT_MEASURED",
+    "sourceSha256": "6660f1d71038fb67189fd12ccdcb01620e92cf29e240d77213d8e245bafc4bfb",
+    "priorInstrumentedControl": {
+      "inputSha256": "d11dccb148ecbe55cc4fe21b8b4c575bf9d418cd9b154cc0760d68977f36fbfb",
+      "sha256": "041ed0a55216adf7c999e0262e1bb0207947b43b02dd014b828339940143845e"
+    },
+    "code": {
+      "A": {
+        "sha256": "041ed0a55216adf7c999e0262e1bb0207947b43b02dd014b828339940143845e",
+        "inputSha256": "d11dccb148ecbe55cc4fe21b8b4c575bf9d418cd9b154cc0760d68977f36fbfb"
+      },
+      "B": {
+        "sha256": "b22945425753e9018e1fdf6c8e08d0061e4c03a81b5507b7e40f952ca8e5ab7f",
+        "inputSha256": "3a3499ae215af3e03282e4a4f6f81de9ea694bf336369be40b52a1050982664a"
+      }
+    },
+    "htmlSha256": "5b7b9e0233b207da496241e8e2e9de995238bb790aa63a29116855555d306aae",
+    "markBound": 40,
+    "expectedMarks": 38,
+    "allArmsInstrumented": true,
+    "reversibleN1Only": true,
+    "sourceEdit": "Only heightToNormalCanvas address arithmetic: remove sample closure, hoist wrapped row addresses, exact conditional wrapped X byte offsets; preserve division per sample, slope operation order, Math.hypot, clampByte, imageData and Canvas ops.",
+    "sourceRestoredExactlyByReverse": true
+  },
+  "browserLauncher": "/workspace/scratch/ccdb7c42ce26/restore-browser/chromium/chromium",
+  "browserLauncherSha256": "78af8b346e62fd075f14f898754c867a217302095cac0efb5560f9307aff3121",
+  "cases": [
+    {
+      "elapsedMs": 145.90000000037253,
+      "marking": true,
+      "marks": [
+        {
+          "name": "cache.check.begin",
+          "ms": 63.40000000037253
+        },
+        {
+          "name": "cache.check.end",
+          "ms": 63.40000000037253
+        },
+        {
+          "name": "floor.canvas.setup.begin",
+          "ms": 63.40000000037253
+        },
+        {
+          "name": "floor.canvas.setup.end",
+          "ms": 64.29999999981374
+        },
+        {
+          "name": "paint.image.allocate.begin",
+          "ms": 64.40000000037253
+        },
+        {
+          "name": "paint.image.allocate.end",
+          "ms": 64.6000000005588
+        },
+        {
+          "name": "paint.seed.pixels.begin",
+          "ms": 64.6000000005588
+        },
+        {
+          "name": "paint.seed.pixels.end",
+          "ms": 89.29999999981374
+        },
+        {
+          "name": "paint.put3.begin",
+          "ms": 89.40000000037253
+        },
+        {
+          "name": "paint.put3.end",
+          "ms": 91.79999999981374
+        },
+        {
+          "name": "paint.gradient46.begin",
+          "ms": 91.79999999981374
+        },
+        {
+          "name": "paint.gradient46.end",
+          "ms": 92.20000000018626
+        },
+        {
+          "name": "seam.0.read.begin",
+          "ms": 92.20000000018626
+        },
+        {
+          "name": "seam.0.read.end-blend.begin",
+          "ms": 100.90000000037253
+        },
+        {
+          "name": "seam.0.blend.end-put.begin",
+          "ms": 108.40000000037253
+        },
+        {
+          "name": "seam.0.put.end",
+          "ms": 108.6000000005588
+        },
+        {
+          "name": "seam.1.read.begin",
+          "ms": 108.6000000005588
+        },
+        {
+          "name": "seam.1.read.end-blend.begin",
+          "ms": 109.70000000018626
+        },
+        {
+          "name": "seam.1.blend.end-put.begin",
+          "ms": 119.29999999981374
+        },
+        {
+          "name": "seam.1.put.end",
+          "ms": 119.5
+        },
+        {
+          "name": "seam.2.read.begin",
+          "ms": 119.5
+        },
+        {
+          "name": "seam.2.read.end-blend.begin",
+          "ms": 120.90000000037253
+        },
+        {
+          "name": "seam.2.blend.end-put.begin",
+          "ms": 127.5
+        },
+        {
+          "name": "seam.2.put.end",
+          "ms": 127.70000000018626
+        },
+        {
+          "name": "normal.read.begin",
+          "ms": 127.90000000037253
+        },
+        {
+          "name": "normal.read.end",
+          "ms": 132.1000000005588
+        },
+        {
+          "name": "normal.allocate.begin",
+          "ms": 132.1000000005588
+        },
+        {
+          "name": "normal.allocate.end",
+          "ms": 132.40000000037253
+        },
+        {
+          "name": "normal.pixels.begin",
+          "ms": 132.40000000037253
+        },
+        {
+          "name": "normal.pixels.end",
+          "ms": 189
+        },
+        {
+          "name": "normal.put.begin",
+          "ms": 189
+        },
+        {
+          "name": "normal.put.end",
+          "ms": 193.40000000037253
+        },
+        {
+          "name": "seam.3.read.begin",
+          "ms": 193.5
+        },
+        {
+          "name": "seam.3.read.end-blend.begin",
+          "ms": 195.29999999981374
+        },
+        {
+          "name": "seam.3.blend.end-put.begin",
+          "ms": 205.6000000005588
+        },
+        {
+          "name": "seam.3.put.end",
+          "ms": 208.40000000037253
+        },
+        {
+          "name": "cache.commit.begin",
+          "ms": 208.90000000037253
+        },
+        {
+          "name": "cache.commit.end",
+          "ms": 208.90000000037253
+        }
+      ],
+      "seamCount": 4,
+      "cacheSize": 1,
+      "cacheIdentity": true,
+      "worldSize": 2.4,
+      "bumpScale": 0.008,
+      "normalScale": 0.2,
+      "maps": {
+        "color": {
+          "width": 512,
+          "height": 512,
+          "sha256": "d150f3756978610036697e8dea8098a8312743ad1bd628bbe0d30daf930c536f"
+        },
+        "height": {
+          "width": 512,
+          "height": 512,
+          "sha256": "b136334fd061a8d855f27d23d8f7e939e0521cb74d00f86c5f730b4c34f62fda"
+        },
+        "roughness": {
+          "width": 512,
+          "height": 512,
+          "sha256": "4f01ad2c735291c7c4bf97cb8ff57ac4b775a650ca04f6013ddee300f6f86512"
+        },
+        "normal": {
+          "width": 512,
+          "height": 512,
+          "sha256": "019c934cd9f67f766289b4a18da7a466ee08bfab2b8285a09fa5a5356c03c3b4"
+        }
+      },
+      "pair": 1,
+      "arm": "A0",
+      "browserVersion": "158.0.8127.0",
+      "phaseDurationsMs": {
+        "cacheCheck": 0.0,
+        "canvasSetup": 0.8999999994412065,
+        "paintAllocate": 0.20000000018626451,
+        "seedPixels": 24.699999999254942,
+        "put3": 2.3999999994412065,
+        "gradient46": 0.40000000037252903,
+        "normalRead": 4.2000000001862645,
+        "normalAllocate": 0.2999999998137355,
+        "normalPixels": 56.59999999962747,
+        "normalPut": 4.400000000372529,
+        "cacheCommit": 0.0,
+        "colorSeamRead": 8.700000000186265,
+        "colorSeamBlend": 7.5,
+        "colorSeamPut": 0.20000000018626451,
+        "heightSeamRead": 1.099999999627471,
+        "heightSeamBlend": 9.599999999627471,
+        "heightSeamPut": 0.20000000018626451,
+        "roughnessSeamRead": 1.400000000372529,
+        "roughnessSeamBlend": 6.599999999627471,
+        "roughnessSeamPut": 0.20000000018626451,
+        "normalSeamRead": 1.7999999998137355,
+        "normalSeamBlend": 10.300000000745058,
+        "normalSeamPut": 2.7999999998137355
+      },
+      "unattributedMs": 1.4000000013038516
+    },
+    {
+      "elapsedMs": 144.09999999962747,
+      "marking": true,
+      "marks": [
+        {
+          "name": "cache.check.begin",
+          "ms": 45.09999999962747
+        },
+        {
+          "name": "cache.check.end",
+          "ms": 45.19999999925494
+        },
+        {
+          "name": "floor.canvas.setup.begin",
+          "ms": 45.19999999925494
+        },
+        {
+          "name": "floor.canvas.setup.end",
+          "ms": 47.19999999925494
+        },
+        {
+          "name": "paint.image.allocate.begin",
+          "ms": 47.299999999813735
+        },
+        {
+          "name": "paint.image.allocate.end",
+          "ms": 47.39999999944121
+        },
+        {
+          "name": "paint.seed.pixels.begin",
+          "ms": 47.39999999944121
+        },
+        {
+          "name": "paint.seed.pixels.end",
+          "ms": 70.8999999994412
+        },
+        {
+          "name": "paint.put3.begin",
+          "ms": 70.8999999994412
+        },
+        {
+          "name": "paint.put3.end",
+          "ms": 73.79999999981374
+        },
+        {
+          "name": "paint.gradient46.begin",
+          "ms": 73.79999999981374
+        },
+        {
+          "name": "paint.gradient46.end",
+          "ms": 74.29999999981374
+        },
+        {
+          "name": "seam.0.read.begin",
+          "ms": 74.3999999994412
+        },
+        {
+          "name": "seam.0.read.end-blend.begin",
+          "ms": 76.09999999962747
+        },
+        {
+          "name": "seam.0.blend.end-put.begin",
+          "ms": 85.8999999994412
+        },
+        {
+          "name": "seam.0.put.end",
+          "ms": 86.29999999981374
+        },
+        {
+          "name": "seam.1.read.begin",
+          "ms": 86.29999999981374
+        },
+        {
+          "name": "seam.1.read.end-blend.begin",
+          "ms": 89.5
+        },
+        {
+          "name": "seam.1.blend.end-put.begin",
+          "ms": 101.09999999962747
+        },
+        {
+          "name": "seam.1.put.end",
+          "ms": 101.29999999981374
+        },
+        {
+          "name": "seam.2.read.begin",
+          "ms": 101.29999999981374
+        },
+        {
+          "name": "seam.2.read.end-blend.begin",
+          "ms": 102.5
+        },
+        {
+          "name": "seam.2.blend.end-put.begin",
+          "ms": 108.79999999981374
+        },
+        {
+          "name": "seam.2.put.end",
+          "ms": 108.8999999994412
+        },
+        {
+          "name": "normal.read.begin",
+          "ms": 109.19999999925494
+        },
+        {
+          "name": "normal.read.end",
+          "ms": 109.8999999994412
+        },
+        {
+          "name": "normal.allocate.begin",
+          "ms": 109.8999999994412
+        },
+        {
+          "name": "normal.allocate.end",
+          "ms": 110
+        },
+        {
+          "name": "normal.pixels.begin",
+          "ms": 110
+        },
+        {
+          "name": "normal.pixels.end",
+          "ms": 178.8999999994412
+        },
+        {
+          "name": "normal.put.begin",
+          "ms": 178.8999999994412
+        },
+        {
+          "name": "normal.put.end",
+          "ms": 179.5
+        },
+        {
+          "name": "seam.3.read.begin",
+          "ms": 179.5
+        },
+        {
+          "name": "seam.3.read.end-blend.begin",
+          "ms": 180.09999999962747
+        },
+        {
+          "name": "seam.3.blend.end-put.begin",
+          "ms": 189.09999999962747
+        },
+        {
+          "name": "seam.3.put.end",
+          "ms": 189.09999999962747
+        },
+        {
+          "name": "cache.commit.begin",
+          "ms": 189.09999999962747
+        },
+        {
+          "name": "cache.commit.end",
+          "ms": 189.09999999962747
+        }
+      ],
+      "seamCount": 4,
+      "cacheSize": 1,
+      "cacheIdentity": true,
+      "worldSize": 2.4,
+      "bumpScale": 0.008,
+      "normalScale": 0.2,
+      "maps": {
+        "color": {
+          "width": 512,
+          "height": 512,
+          "sha256": "d150f3756978610036697e8dea8098a8312743ad1bd628bbe0d30daf930c536f"
+        },
+        "height": {
+          "width": 512,
+          "height": 512,
+          "sha256": "b136334fd061a8d855f27d23d8f7e939e0521cb74d00f86c5f730b4c34f62fda"
+        },
+        "roughness": {
+          "width": 512,
+          "height": 512,
+          "sha256": "4f01ad2c735291c7c4bf97cb8ff57ac4b775a650ca04f6013ddee300f6f86512"
+        },
+        "normal": {
+          "width": 512,
+          "height": 512,
+          "sha256": "019c934cd9f67f766289b4a18da7a466ee08bfab2b8285a09fa5a5356c03c3b4"
+        }
+      },
+      "pair": 1,
+      "arm": "B",
+      "browserVersion": "158.0.8127.0",
+      "phaseDurationsMs": {
+        "cacheCheck": 0.09999999962747097,
+        "canvasSetup": 2.0,
+        "paintAllocate": 0.09999999962747097,
+        "seedPixels": 23.5,
+        "put3": 2.900000000372529,
+        "gradient46": 0.5,
+        "normalRead": 0.7000000001862645,
+        "normalAllocate": 0.10000000055879354,
+        "normalPixels": 68.8999999994412,
+        "normalPut": 0.6000000005587935,
+        "cacheCommit": 0.0,
+        "colorSeamRead": 1.7000000001862645,
+        "colorSeamBlend": 9.799999999813735,
+        "colorSeamPut": 0.40000000037252903,
+        "heightSeamRead": 3.2000000001862645,
+        "heightSeamBlend": 11.599999999627471,
+        "heightSeamPut": 0.20000000018626451,
+        "roughnessSeamRead": 1.2000000001862645,
+        "roughnessSeamBlend": 6.2999999998137355,
+        "roughnessSeamPut": 0.09999999962747097,
+        "normalSeamRead": 0.599999999627471,
+        "normalSeamBlend": 9.0,
+        "normalSeamPut": 0.0
+      },
+      "unattributedMs": 0.599999999627471
+    },
+    {
+      "elapsedMs": 82.29999999981374,
+      "marking": true,
+      "marks": [
+        {
+          "name": "cache.check.begin",
+          "ms": 52.10000000055879
+        },
+        {
+          "name": "cache.check.end",
+          "ms": 52.10000000055879
+        },
+        {
+          "name": "floor.canvas.setup.begin",
+          "ms": 52.10000000055879
+        },
+        {
+          "name": "floor.canvas.setup.end",
+          "ms": 53
+        },
+        {
+          "name": "paint.image.allocate.begin",
+          "ms": 53
+        },
+        {
+          "name": "paint.image.allocate.end",
+          "ms": 53.200000000186265
+        },
+        {
+          "name": "paint.seed.pixels.begin",
+          "ms": 53.200000000186265
+        },
+        {
+          "name": "paint.seed.pixels.end",
+          "ms": 73.90000000037253
+        },
+        {
+          "name": "paint.put3.begin",
+          "ms": 73.90000000037253
+        },
+        {
+          "name": "paint.put3.end",
+          "ms": 76.5
+        },
+        {
+          "name": "paint.gradient46.begin",
+          "ms": 76.5
+        },
+        {
+          "name": "paint.gradient46.end",
+          "ms": 76.90000000037253
+        },
+        {
+          "name": "seam.0.read.begin",
+          "ms": 77
+        },
+        {
+          "name": "seam.0.read.end-blend.begin",
+          "ms": 78.30000000074506
+        },
+        {
+          "name": "seam.0.blend.end-put.begin",
+          "ms": 82.5
+        },
+        {
+          "name": "seam.0.put.end",
+          "ms": 82.70000000018626
+        },
+        {
+          "name": "seam.1.read.begin",
+          "ms": 82.70000000018626
+        },
+        {
+          "name": "seam.1.read.end-blend.begin",
+          "ms": 83.40000000037253
+        },
+        {
+          "name": "seam.1.blend.end-put.begin",
+          "ms": 90.20000000018626
+        },
+        {
+          "name": "seam.1.put.end",
+          "ms": 90.20000000018626
+        },
+        {
+          "name": "seam.2.read.begin",
+          "ms": 90.20000000018626
+        },
+        {
+          "name": "seam.2.read.end-blend.begin",
+          "ms": 91
+        },
+        {
+          "name": "seam.2.blend.end-put.begin",
+          "ms": 95.20000000018626
+        },
+        {
+          "name": "seam.2.put.end",
+          "ms": 95.30000000074506
+        },
+        {
+          "name": "normal.read.begin",
+          "ms": 95.40000000037253
+        },
+        {
+          "name": "normal.read.end",
+          "ms": 96.40000000037253
+        },
+        {
+          "name": "normal.allocate.begin",
+          "ms": 96.40000000037253
+        },
+        {
+          "name": "normal.allocate.end",
+          "ms": 96.6000000005588
+        },
+        {
+          "name": "normal.pixels.begin",
+          "ms": 96.6000000005588
+        },
+        {
+          "name": "normal.pixels.end",
+          "ms": 121.1000000005588
+        },
+        {
+          "name": "normal.put.begin",
+          "ms": 121.1000000005588
+        },
+        {
+          "name": "normal.put.end",
+          "ms": 121.80000000074506
+        },
+        {
+          "name": "seam.3.read.begin",
+          "ms": 121.80000000074506
+        },
+        {
+          "name": "seam.3.read.end-blend.begin",
+          "ms": 123.70000000018626
+        },
+        {
+          "name": "seam.3.blend.end-put.begin",
+          "ms": 134.30000000074506
+        },
+        {
+          "name": "seam.3.put.end",
+          "ms": 134.40000000037253
+        },
+        {
+          "name": "cache.commit.begin",
+          "ms": 134.40000000037253
+        },
+        {
+          "name": "cache.commit.end",
+          "ms": 134.40000000037253
+        }
+      ],
+      "seamCount": 4,
+      "cacheSize": 1,
+      "cacheIdentity": true,
+      "worldSize": 2.4,
+      "bumpScale": 0.008,
+      "normalScale": 0.2,
+      "maps": {
+        "color": {
+          "width": 512,
+          "height": 512,
+          "sha256": "d150f3756978610036697e8dea8098a8312743ad1bd628bbe0d30daf930c536f"
+        },
+        "height": {
+          "width": 512,
+          "height": 512,
+          "sha256": "b136334fd061a8d855f27d23d8f7e939e0521cb74d00f86c5f730b4c34f62fda"
+        },
+        "roughness": {
+          "width": 512,
+          "height": 512,
+          "sha256": "4f01ad2c735291c7c4bf97cb8ff57ac4b775a650ca04f6013ddee300f6f86512"
+        },
+        "normal": {
+          "width": 512,
+          "height": 512,
+          "sha256": "019c934cd9f67f766289b4a18da7a466ee08bfab2b8285a09fa5a5356c03c3b4"
+        }
+      },
+      "pair": 1,
+      "arm": "A1",
+      "browserVersion": "158.0.8127.0",
+      "phaseDurationsMs": {
+        "cacheCheck": 0.0,
+        "canvasSetup": 0.8999999994412065,
+        "paintAllocate": 0.20000000018626451,
+        "seedPixels": 20.700000000186265,
+        "put3": 2.599999999627471,
+        "gradient46": 0.40000000037252903,
+        "normalRead": 1.0,
+        "normalAllocate": 0.20000000018626451,
+        "normalPixels": 24.5,
+        "normalPut": 0.7000000001862645,
+        "cacheCommit": 0.0,
+        "colorSeamRead": 1.300000000745058,
+        "colorSeamBlend": 4.199999999254942,
+        "colorSeamPut": 0.20000000018626451,
+        "heightSeamRead": 0.7000000001862645,
+        "heightSeamBlend": 6.7999999998137355,
+        "heightSeamPut": 0.0,
+        "roughnessSeamRead": 0.7999999998137355,
+        "roughnessSeamBlend": 4.2000000001862645,
+        "roughnessSeamPut": 0.10000000055879354,
+        "normalSeamRead": 1.8999999994412065,
+        "normalSeamBlend": 10.600000000558794,
+        "normalSeamPut": 0.09999999962747097
+      },
+      "unattributedMs": 0.19999999925494194
+    },
+    {
+      "elapsedMs": 113.1000000005588,
+      "marking": true,
+      "marks": [
+        {
+          "name": "cache.check.begin",
+          "ms": 57.19999999925494
+        },
+        {
+          "name": "cache.check.end",
+          "ms": 57.19999999925494
+        },
+        {
+          "name": "floor.canvas.setup.begin",
+          "ms": 57.19999999925494
+        },
+        {
+          "name": "floor.canvas.setup.end",
+          "ms": 58.19999999925494
+        },
+        {
+          "name": "paint.image.allocate.begin",
+          "ms": 58.19999999925494
+        },
+        {
+          "name": "paint.image.allocate.end",
+          "ms": 58.39999999944121
+        },
+        {
+          "name": "paint.seed.pixels.begin",
+          "ms": 58.39999999944121
+        },
+        {
+          "name": "paint.seed.pixels.end",
+          "ms": 95.5
+        },
+        {
+          "name": "paint.put3.begin",
+          "ms": 95.5
+        },
+        {
+          "name": "paint.put3.end",
+          "ms": 100.79999999981374
+        },
+        {
+          "name": "paint.gradient46.begin",
+          "ms": 100.79999999981374
+        },
+        {
+          "name": "paint.gradient46.end",
+          "ms": 101
+        },
+        {
+          "name": "seam.0.read.begin",
+          "ms": 101.09999999962747
+        },
+        {
+          "name": "seam.0.read.end-blend.begin",
+          "ms": 102.3999999994412
+        },
+        {
+          "name": "seam.0.blend.end-put.begin",
+          "ms": 118.69999999925494
+        },
+        {
+          "name": "seam.0.put.end",
+          "ms": 118.79999999981374
+        },
+        {
+          "name": "seam.1.read.begin",
+          "ms": 118.8999999994412
+        },
+        {
+          "name": "seam.1.read.end-blend.begin",
+          "ms": 119.5
+        },
+        {
+          "name": "seam.1.blend.end-put.begin",
+          "ms": 135.59999999962747
+        },
+        {
+          "name": "seam.1.put.end",
+          "ms": 135.69999999925494
+        },
+        {
+          "name": "seam.2.read.begin",
+          "ms": 135.69999999925494
+        },
+        {
+          "name": "seam.2.read.end-blend.begin",
+          "ms": 136.59999999962747
+        },
+        {
+          "name": "seam.2.blend.end-put.begin",
+          "ms": 139.3999999994412
+        },
+        {
+          "name": "seam.2.put.end",
+          "ms": 139.5
+        },
+        {
+          "name": "normal.read.begin",
+          "ms": 139.69999999925494
+        },
+        {
+          "name": "normal.read.end",
+          "ms": 140.29999999981374
+        },
+        {
+          "name": "normal.allocate.begin",
+          "ms": 140.29999999981374
+        },
+        {
+          "name": "normal.allocate.end",
+          "ms": 140.3999999994412
+        },
+        {
+          "name": "normal.pixels.begin",
+          "ms": 140.3999999994412
+        },
+        {
+          "name": "normal.pixels.end",
+          "ms": 166.09999999962747
+        },
+        {
+          "name": "normal.put.begin",
+          "ms": 166.09999999962747
+        },
+        {
+          "name": "normal.put.end",
+          "ms": 166.69999999925494
+        },
+        {
+          "name": "seam.3.read.begin",
+          "ms": 166.69999999925494
+        },
+        {
+          "name": "seam.3.read.end-blend.begin",
+          "ms": 167.3999999994412
+        },
+        {
+          "name": "seam.3.blend.end-put.begin",
+          "ms": 170.19999999925494
+        },
+        {
+          "name": "seam.3.put.end",
+          "ms": 170.29999999981374
+        },
+        {
+          "name": "cache.commit.begin",
+          "ms": 170.29999999981374
+        },
+        {
+          "name": "cache.commit.end",
+          "ms": 170.29999999981374
+        }
+      ],
+      "seamCount": 4,
+      "cacheSize": 1,
+      "cacheIdentity": true,
+      "worldSize": 2.4,
+      "bumpScale": 0.008,
+      "normalScale": 0.2,
+      "maps": {
+        "color": {
+          "width": 512,
+          "height": 512,
+          "sha256": "d150f3756978610036697e8dea8098a8312743ad1bd628bbe0d30daf930c536f"
+        },
+        "height": {
+          "width": 512,
+          "height": 512,
+          "sha256": "b136334fd061a8d855f27d23d8f7e939e0521cb74d00f86c5f730b4c34f62fda"
+        },
+        "roughness": {
+          "width": 512,
+          "height": 512,
+          "sha256": "4f01ad2c735291c7c4bf97cb8ff57ac4b775a650ca04f6013ddee300f6f86512"
+        },
+        "normal": {
+          "width": 512,
+          "height": 512,
+          "sha256": "019c934cd9f67f766289b4a18da7a466ee08bfab2b8285a09fa5a5356c03c3b4"
+        }
+      },
+      "pair": 2,
+      "arm": "A0",
+      "browserVersion": "158.0.8127.0",
+      "phaseDurationsMs": {
+        "cacheCheck": 0.0,
+        "canvasSetup": 1.0,
+        "paintAllocate": 0.20000000018626451,
+        "seedPixels": 37.10000000055879,
+        "put3": 5.2999999998137355,
+        "gradient46": 0.20000000018626451,
+        "normalRead": 0.6000000005587935,
+        "normalAllocate": 0.09999999962747097,
+        "normalPixels": 25.700000000186265,
+        "normalPut": 0.599999999627471,
+        "cacheCommit": 0.0,
+        "colorSeamRead": 1.2999999998137355,
+        "colorSeamBlend": 16.299999999813735,
+        "colorSeamPut": 0.10000000055879354,
+        "heightSeamRead": 0.6000000005587935,
+        "heightSeamBlend": 16.09999999962747,
+        "heightSeamPut": 0.09999999962747097,
+        "roughnessSeamRead": 0.900000000372529,
+        "roughnessSeamBlend": 2.7999999998137355,
+        "roughnessSeamPut": 0.10000000055879354,
+        "normalSeamRead": 0.7000000001862645,
+        "normalSeamBlend": 2.7999999998137355,
+        "normalSeamPut": 0.10000000055879354
+      },
+      "unattributedMs": 0.3999999985098839
+    },
+    {
+      "elapsedMs": 130.5,
+      "marking": true,
+      "marks": [
+        {
+          "name": "cache.check.begin",
+          "ms": 80.70000000018626
+        },
+        {
+          "name": "cache.check.end",
+          "ms": 80.79999999981374
+        },
+        {
+          "name": "floor.canvas.setup.begin",
+          "ms": 80.79999999981374
+        },
+        {
+          "name": "floor.canvas.setup.end",
+          "ms": 81.79999999981374
+        },
+        {
+          "name": "paint.image.allocate.begin",
+          "ms": 81.90000000037253
+        },
+        {
+          "name": "paint.image.allocate.end",
+          "ms": 82.1000000005588
+        },
+        {
+          "name": "paint.seed.pixels.begin",
+          "ms": 82.1000000005588
+        },
+        {
+          "name": "paint.seed.pixels.end",
+          "ms": 136.5
+        },
+        {
+          "name": "paint.put3.begin",
+          "ms": 136.5
+        },
+        {
+          "name": "paint.put3.end",
+          "ms": 141.5
+        },
+        {
+          "name": "paint.gradient46.begin",
+          "ms": 141.5
+        },
+        {
+          "name": "paint.gradient46.end",
+          "ms": 141.70000000018626
+        },
+        {
+          "name": "seam.0.read.begin",
+          "ms": 141.90000000037253
+        },
+        {
+          "name": "seam.0.read.end-blend.begin",
+          "ms": 146.1000000005588
+        },
+        {
+          "name": "seam.0.blend.end-put.begin",
+          "ms": 157.20000000018626
+        },
+        {
+          "name": "seam.0.put.end",
+          "ms": 157.29999999981374
+        },
+        {
+          "name": "seam.1.read.begin",
+          "ms": 157.29999999981374
+        },
+        {
+          "name": "seam.1.read.end-blend.begin",
+          "ms": 158
+        },
+        {
+          "name": "seam.1.blend.end-put.begin",
+          "ms": 166.6000000005588
+        },
+        {
+          "name": "seam.1.put.end",
+          "ms": 166.79999999981374
+        },
+        {
+          "name": "seam.2.read.begin",
+          "ms": 166.79999999981374
+        },
+        {
+          "name": "seam.2.read.end-blend.begin",
+          "ms": 167.6000000005588
+        },
+        {
+          "name": "seam.2.blend.end-put.begin",
+          "ms": 170.40000000037253
+        },
+        {
+          "name": "seam.2.put.end",
+          "ms": 170.5
+        },
+        {
+          "name": "normal.read.begin",
+          "ms": 170.70000000018626
+        },
+        {
+          "name": "normal.read.end",
+          "ms": 171.5
+        },
+        {
+          "name": "normal.allocate.begin",
+          "ms": 171.5
+        },
+        {
+          "name": "normal.allocate.end",
+          "ms": 171.6000000005588
+        },
+        {
+          "name": "normal.pixels.begin",
+          "ms": 171.6000000005588
+        },
+        {
+          "name": "normal.pixels.end",
+          "ms": 201.29999999981374
+        },
+        {
+          "name": "normal.put.begin",
+          "ms": 201.29999999981374
+        },
+        {
+          "name": "normal.put.end",
+          "ms": 203.29999999981374
+        },
+        {
+          "name": "seam.3.read.begin",
+          "ms": 203.29999999981374
+        },
+        {
+          "name": "seam.3.read.end-blend.begin",
+          "ms": 205.40000000037253
+        },
+        {
+          "name": "seam.3.blend.end-put.begin",
+          "ms": 211
+        },
+        {
+          "name": "seam.3.put.end",
+          "ms": 211
+        },
+        {
+          "name": "cache.commit.begin",
+          "ms": 211.1000000005588
+        },
+        {
+          "name": "cache.commit.end",
+          "ms": 211.1000000005588
+        }
+      ],
+      "seamCount": 4,
+      "cacheSize": 1,
+      "cacheIdentity": true,
+      "worldSize": 2.4,
+      "bumpScale": 0.008,
+      "normalScale": 0.2,
+      "maps": {
+        "color": {
+          "width": 512,
+          "height": 512,
+          "sha256": "d150f3756978610036697e8dea8098a8312743ad1bd628bbe0d30daf930c536f"
+        },
+        "height": {
+          "width": 512,
+          "height": 512,
+          "sha256": "b136334fd061a8d855f27d23d8f7e939e0521cb74d00f86c5f730b4c34f62fda"
+        },
+        "roughness": {
+          "width": 512,
+          "height": 512,
+          "sha256": "4f01ad2c735291c7c4bf97cb8ff57ac4b775a650ca04f6013ddee300f6f86512"
+        },
+        "normal": {
+          "width": 512,
+          "height": 512,
+          "sha256": "019c934cd9f67f766289b4a18da7a466ee08bfab2b8285a09fa5a5356c03c3b4"
+        }
+      },
+      "pair": 2,
+      "arm": "B",
+      "browserVersion": "158.0.8127.0",
+      "phaseDurationsMs": {
+        "cacheCheck": 0.09999999962747097,
+        "canvasSetup": 1.0,
+        "paintAllocate": 0.20000000018626451,
+        "seedPixels": 54.39999999944121,
+        "put3": 5.0,
+        "gradient46": 0.20000000018626451,
+        "normalRead": 0.7999999998137355,
+        "normalAllocate": 0.10000000055879354,
+        "normalPixels": 29.699999999254942,
+        "normalPut": 2.0,
+        "cacheCommit": 0.0,
+        "colorSeamRead": 4.2000000001862645,
+        "colorSeamBlend": 11.099999999627471,
+        "colorSeamPut": 0.09999999962747097,
+        "heightSeamRead": 0.7000000001862645,
+        "heightSeamBlend": 8.600000000558794,
+        "heightSeamPut": 0.19999999925494194,
+        "roughnessSeamRead": 0.8000000007450581,
+        "roughnessSeamBlend": 2.7999999998137355,
+        "roughnessSeamPut": 0.09999999962747097,
+        "normalSeamRead": 2.1000000005587935,
+        "normalSeamBlend": 5.599999999627471,
+        "normalSeamPut": 0.0
+      },
+      "unattributedMs": 0.7000000011175871
+    },
+    {
+      "elapsedMs": 68.70000000018626,
+      "marking": true,
+      "marks": [
+        {
+          "name": "cache.check.begin",
+          "ms": 51
+        },
+        {
+          "name": "cache.check.end",
+          "ms": 51
+        },
+        {
+          "name": "floor.canvas.setup.begin",
+          "ms": 51
+        },
+        {
+          "name": "floor.canvas.setup.end",
+          "ms": 51.700000000186265
+        },
+        {
+          "name": "paint.image.allocate.begin",
+          "ms": 51.799999999813735
+        },
+        {
+          "name": "paint.image.allocate.end",
+          "ms": 51.89999999944121
+        },
+        {
+          "name": "paint.seed.pixels.begin",
+          "ms": 51.89999999944121
+        },
+        {
+          "name": "paint.seed.pixels.end",
+          "ms": 72.29999999981374
+        },
+        {
+          "name": "paint.put3.begin",
+          "ms": 72.3999999994412
+        },
+        {
+          "name": "paint.put3.end",
+          "ms": 74.09999999962747
+        },
+        {
+          "name": "paint.gradient46.begin",
+          "ms": 74.20000000018626
+        },
+        {
+          "name": "paint.gradient46.end",
+          "ms": 74.5
+        },
+        {
+          "name": "seam.0.read.begin",
+          "ms": 74.59999999962747
+        },
+        {
+          "name": "seam.0.read.end-blend.begin",
+          "ms": 76
+        },
+        {
+          "name": "seam.0.blend.end-put.begin",
+          "ms": 80.59999999962747
+        },
+        {
+          "name": "seam.0.put.end",
+          "ms": 80.70000000018626
+        },
+        {
+          "name": "seam.1.read.begin",
+          "ms": 80.70000000018626
+        },
+        {
+          "name": "seam.1.read.end-blend.begin",
+          "ms": 81.3999999994412
+        },
+        {
+          "name": "seam.1.blend.end-put.begin",
+          "ms": 86.3999999994412
+        },
+        {
+          "name": "seam.1.put.end",
+          "ms": 86.5
+        },
+        {
+          "name": "seam.2.read.begin",
+          "ms": 86.5
+        },
+        {
+          "name": "seam.2.read.end-blend.begin",
+          "ms": 87.09999999962747
+        },
+        {
+          "name": "seam.2.blend.end-put.begin",
+          "ms": 89.70000000018626
+        },
+        {
+          "name": "seam.2.put.end",
+          "ms": 89.79999999981374
+        },
+        {
+          "name": "normal.read.begin",
+          "ms": 90
+        },
+        {
+          "name": "normal.read.end",
+          "ms": 90.59999999962747
+        },
+        {
+          "name": "normal.allocate.begin",
+          "ms": 90.59999999962747
+        },
+        {
+          "name": "normal.allocate.end",
+          "ms": 90.70000000018626
+        },
+        {
+          "name": "normal.pixels.begin",
+          "ms": 90.70000000018626
+        },
+        {
+          "name": "normal.pixels.end",
+          "ms": 114.5
+        },
+        {
+          "name": "normal.put.begin",
+          "ms": 114.5
+        },
+        {
+          "name": "normal.put.end",
+          "ms": 115.29999999981374
+        },
+        {
+          "name": "seam.3.read.begin",
+          "ms": 115.29999999981374
+        },
+        {
+          "name": "seam.3.read.end-blend.begin",
+          "ms": 116
+        },
+        {
+          "name": "seam.3.blend.end-put.begin",
+          "ms": 119.29999999981374
+        },
+        {
+          "name": "seam.3.put.end",
+          "ms": 119.5
+        },
+        {
+          "name": "cache.commit.begin",
+          "ms": 119.5
+        },
+        {
+          "name": "cache.commit.end",
+          "ms": 119.5
+        }
+      ],
+      "seamCount": 4,
+      "cacheSize": 1,
+      "cacheIdentity": true,
+      "worldSize": 2.4,
+      "bumpScale": 0.008,
+      "normalScale": 0.2,
+      "maps": {
+        "color": {
+          "width": 512,
+          "height": 512,
+          "sha256": "d150f3756978610036697e8dea8098a8312743ad1bd628bbe0d30daf930c536f"
+        },
+        "height": {
+          "width": 512,
+          "height": 512,
+          "sha256": "b136334fd061a8d855f27d23d8f7e939e0521cb74d00f86c5f730b4c34f62fda"
+        },
+        "roughness": {
+          "width": 512,
+          "height": 512,
+          "sha256": "4f01ad2c735291c7c4bf97cb8ff57ac4b775a650ca04f6013ddee300f6f86512"
+        },
+        "normal": {
+          "width": 512,
+          "height": 512,
+          "sha256": "019c934cd9f67f766289b4a18da7a466ee08bfab2b8285a09fa5a5356c03c3b4"
+        }
+      },
+      "pair": 2,
+      "arm": "A1",
+      "browserVersion": "158.0.8127.0",
+      "phaseDurationsMs": {
+        "cacheCheck": 0.0,
+        "canvasSetup": 0.7000000001862645,
+        "paintAllocate": 0.09999999962747097,
+        "seedPixels": 20.40000000037253,
+        "put3": 1.7000000001862645,
+        "gradient46": 0.2999999998137355,
+        "normalRead": 0.599999999627471,
+        "normalAllocate": 0.10000000055879354,
+        "normalPixels": 23.799999999813735,
+        "normalPut": 0.7999999998137355,
+        "cacheCommit": 0.0,
+        "colorSeamRead": 1.400000000372529,
+        "colorSeamBlend": 4.599999999627471,
+        "colorSeamPut": 0.10000000055879354,
+        "heightSeamRead": 0.6999999992549419,
+        "heightSeamBlend": 5.0,
+        "heightSeamPut": 0.10000000055879354,
+        "roughnessSeamRead": 0.599999999627471,
+        "roughnessSeamBlend": 2.6000000005587935,
+        "roughnessSeamPut": 0.09999999962747097,
+        "normalSeamRead": 0.7000000001862645,
+        "normalSeamBlend": 3.2999999998137355,
+        "normalSeamPut": 0.20000000018626451
+      },
+      "unattributedMs": 0.7999999998137355
+    },
+    {
+      "elapsedMs": 101.80000000074506,
+      "marking": true,
+      "marks": [
+        {
+          "name": "cache.check.begin",
+          "ms": 152.19999999925494
+        },
+        {
+          "name": "cache.check.end",
+          "ms": 152.19999999925494
+        },
+        {
+          "name": "floor.canvas.setup.begin",
+          "ms": 152.19999999925494
+        },
+        {
+          "name": "floor.canvas.setup.end",
+          "ms": 153.5
+        },
+        {
+          "name": "paint.image.allocate.begin",
+          "ms": 153.5
+        },
+        {
+          "name": "paint.image.allocate.end",
+          "ms": 154.09999999962747
+        },
+        {
+          "name": "paint.seed.pixels.begin",
+          "ms": 154.09999999962747
+        },
+        {
+          "name": "paint.seed.pixels.end",
+          "ms": 186.5
+        },
+        {
+          "name": "paint.put3.begin",
+          "ms": 186.59999999962747
+        },
+        {
+          "name": "paint.put3.end",
+          "ms": 190.69999999925494
+        },
+        {
+          "name": "paint.gradient46.begin",
+          "ms": 190.69999999925494
+        },
+        {
+          "name": "paint.gradient46.end",
+          "ms": 191.5
+        },
+        {
+          "name": "seam.0.read.begin",
+          "ms": 191.5
+        },
+        {
+          "name": "seam.0.read.end-blend.begin",
+          "ms": 193.29999999981374
+        },
+        {
+          "name": "seam.0.blend.end-put.begin",
+          "ms": 201.3999999994412
+        },
+        {
+          "name": "seam.0.put.end",
+          "ms": 201.5
+        },
+        {
+          "name": "seam.1.read.begin",
+          "ms": 201.5
+        },
+        {
+          "name": "seam.1.read.end-blend.begin",
+          "ms": 202.3999999994412
+        },
+        {
+          "name": "seam.1.blend.end-put.begin",
+          "ms": 209
+        },
+        {
+          "name": "seam.1.put.end",
+          "ms": 209.09999999962747
+        },
+        {
+          "name": "seam.2.read.begin",
+          "ms": 209.09999999962747
+        },
+        {
+          "name": "seam.2.read.end-blend.begin",
+          "ms": 210.09999999962747
+        },
+        {
+          "name": "seam.2.blend.end-put.begin",
+          "ms": 215.79999999981374
+        },
+        {
+          "name": "seam.2.put.end",
+          "ms": 215.8999999994412
+        },
+        {
+          "name": "normal.read.begin",
+          "ms": 216.09999999962747
+        },
+        {
+          "name": "normal.read.end",
+          "ms": 217.8999999994412
+        },
+        {
+          "name": "normal.allocate.begin",
+          "ms": 217.8999999994412
+        },
+        {
+          "name": "normal.allocate.end",
+          "ms": 218.19999999925494
+        },
+        {
+          "name": "normal.pixels.begin",
+          "ms": 218.19999999925494
+        },
+        {
+          "name": "normal.pixels.end",
+          "ms": 247.29999999981374
+        },
+        {
+          "name": "normal.put.begin",
+          "ms": 247.29999999981374
+        },
+        {
+          "name": "normal.put.end",
+          "ms": 249.8999999994412
+        },
+        {
+          "name": "seam.3.read.begin",
+          "ms": 249.8999999994412
+        },
+        {
+          "name": "seam.3.read.end-blend.begin",
+          "ms": 250.69999999925494
+        },
+        {
+          "name": "seam.3.blend.end-put.begin",
+          "ms": 253.8999999994412
+        },
+        {
+          "name": "seam.3.put.end",
+          "ms": 254
+        },
+        {
+          "name": "cache.commit.begin",
+          "ms": 254
+        },
+        {
+          "name": "cache.commit.end",
+          "ms": 254
+        }
+      ],
+      "seamCount": 4,
+      "cacheSize": 1,
+      "cacheIdentity": true,
+      "worldSize": 2.4,
+      "bumpScale": 0.008,
+      "normalScale": 0.2,
+      "maps": {
+        "color": {
+          "width": 512,
+          "height": 512,
+          "sha256": "d150f3756978610036697e8dea8098a8312743ad1bd628bbe0d30daf930c536f"
+        },
+        "height": {
+          "width": 512,
+          "height": 512,
+          "sha256": "b136334fd061a8d855f27d23d8f7e939e0521cb74d00f86c5f730b4c34f62fda"
+        },
+        "roughness": {
+          "width": 512,
+          "height": 512,
+          "sha256": "4f01ad2c735291c7c4bf97cb8ff57ac4b775a650ca04f6013ddee300f6f86512"
+        },
+        "normal": {
+          "width": 512,
+          "height": 512,
+          "sha256": "019c934cd9f67f766289b4a18da7a466ee08bfab2b8285a09fa5a5356c03c3b4"
+        }
+      },
+      "pair": 3,
+      "arm": "A0",
+      "browserVersion": "158.0.8127.0",
+      "phaseDurationsMs": {
+        "cacheCheck": 0.0,
+        "canvasSetup": 1.300000000745058,
+        "paintAllocate": 0.599999999627471,
+        "seedPixels": 32.40000000037253,
+        "put3": 4.099999999627471,
+        "gradient46": 0.8000000007450581,
+        "normalRead": 1.7999999998137355,
+        "normalAllocate": 0.2999999998137355,
+        "normalPixels": 29.100000000558794,
+        "normalPut": 2.599999999627471,
+        "cacheCommit": 0.0,
+        "colorSeamRead": 1.7999999998137355,
+        "colorSeamBlend": 8.099999999627471,
+        "colorSeamPut": 0.10000000055879354,
+        "heightSeamRead": 0.8999999994412065,
+        "heightSeamBlend": 6.6000000005587935,
+        "heightSeamPut": 0.09999999962747097,
+        "roughnessSeamRead": 1.0,
+        "roughnessSeamBlend": 5.7000000001862645,
+        "roughnessSeamPut": 0.09999999962747097,
+        "normalSeamRead": 0.7999999998137355,
+        "normalSeamBlend": 3.2000000001862645,
+        "normalSeamPut": 0.10000000055879354
+      },
+      "unattributedMs": 0.2999999998137355
+    },
+    {
+      "elapsedMs": 88.5,
+      "marking": true,
+      "marks": [
+        {
+          "name": "cache.check.begin",
+          "ms": 284.09999999962747
+        },
+        {
+          "name": "cache.check.end",
+          "ms": 284.29999999981374
+        },
+        {
+          "name": "floor.canvas.setup.begin",
+          "ms": 284.29999999981374
+        },
+        {
+          "name": "floor.canvas.setup.end",
+          "ms": 286.79999999981374
+        },
+        {
+          "name": "paint.image.allocate.begin",
+          "ms": 286.8999999994412
+        },
+        {
+          "name": "paint.image.allocate.end",
+          "ms": 287.19999999925494
+        },
+        {
+          "name": "paint.seed.pixels.begin",
+          "ms": 287.19999999925494
+        },
+        {
+          "name": "paint.seed.pixels.end",
+          "ms": 310.5
+        },
+        {
+          "name": "paint.put3.begin",
+          "ms": 310.59999999962747
+        },
+        {
+          "name": "paint.put3.end",
+          "ms": 314
+        },
+        {
+          "name": "paint.gradient46.begin",
+          "ms": 314
+        },
+        {
+          "name": "paint.gradient46.end",
+          "ms": 314.59999999962747
+        },
+        {
+          "name": "seam.0.read.begin",
+          "ms": 314.79999999981374
+        },
+        {
+          "name": "seam.0.read.end-blend.begin",
+          "ms": 316.5
+        },
+        {
+          "name": "seam.0.blend.end-put.begin",
+          "ms": 322.69999999925494
+        },
+        {
+          "name": "seam.0.put.end",
+          "ms": 322.8999999994412
+        },
+        {
+          "name": "seam.1.read.begin",
+          "ms": 322.8999999994412
+        },
+        {
+          "name": "seam.1.read.end-blend.begin",
+          "ms": 323.59999999962747
+        },
+        {
+          "name": "seam.1.blend.end-put.begin",
+          "ms": 330
+        },
+        {
+          "name": "seam.1.put.end",
+          "ms": 330.09999999962747
+        },
+        {
+          "name": "seam.2.read.begin",
+          "ms": 330.09999999962747
+        },
+        {
+          "name": "seam.2.read.end-blend.begin",
+          "ms": 331.09999999962747
+        },
+        {
+          "name": "seam.2.blend.end-put.begin",
+          "ms": 334.3999999994412
+        },
+        {
+          "name": "seam.2.put.end",
+          "ms": 334.5
+        },
+        {
+          "name": "normal.read.begin",
+          "ms": 334.69999999925494
+        },
+        {
+          "name": "normal.read.end",
+          "ms": 335.5
+        },
+        {
+          "name": "normal.allocate.begin",
+          "ms": 335.5
+        },
+        {
+          "name": "normal.allocate.end",
+          "ms": 335.69999999925494
+        },
+        {
+          "name": "normal.pixels.begin",
+          "ms": 335.69999999925494
+        },
+        {
+          "name": "normal.pixels.end",
+          "ms": 361.8999999994412
+        },
+        {
+          "name": "normal.put.begin",
+          "ms": 361.8999999994412
+        },
+        {
+          "name": "normal.put.end",
+          "ms": 363.79999999981374
+        },
+        {
+          "name": "seam.3.read.begin",
+          "ms": 363.79999999981374
+        },
+        {
+          "name": "seam.3.read.end-blend.begin",
+          "ms": 367.69999999925494
+        },
+        {
+          "name": "seam.3.blend.end-put.begin",
+          "ms": 372.29999999981374
+        },
+        {
+          "name": "seam.3.put.end",
+          "ms": 372.3999999994412
+        },
+        {
+          "name": "cache.commit.begin",
+          "ms": 372.3999999994412
+        },
+        {
+          "name": "cache.commit.end",
+          "ms": 372.3999999994412
+        }
+      ],
+      "seamCount": 4,
+      "cacheSize": 1,
+      "cacheIdentity": true,
+      "worldSize": 2.4,
+      "bumpScale": 0.008,
+      "normalScale": 0.2,
+      "maps": {
+        "color": {
+          "width": 512,
+          "height": 512,
+          "sha256": "d150f3756978610036697e8dea8098a8312743ad1bd628bbe0d30daf930c536f"
+        },
+        "height": {
+          "width": 512,
+          "height": 512,
+          "sha256": "b136334fd061a8d855f27d23d8f7e939e0521cb74d00f86c5f730b4c34f62fda"
+        },
+        "roughness": {
+          "width": 512,
+          "height": 512,
+          "sha256": "4f01ad2c735291c7c4bf97cb8ff57ac4b775a650ca04f6013ddee300f6f86512"
+        },
+        "normal": {
+          "width": 512,
+          "height": 512,
+          "sha256": "019c934cd9f67f766289b4a18da7a466ee08bfab2b8285a09fa5a5356c03c3b4"
+        }
+      },
+      "pair": 3,
+      "arm": "B",
+      "browserVersion": "158.0.8127.0",
+      "phaseDurationsMs": {
+        "cacheCheck": 0.20000000018626451,
+        "canvasSetup": 2.5,
+        "paintAllocate": 0.2999999998137355,
+        "seedPixels": 23.300000000745058,
+        "put3": 3.400000000372529,
+        "gradient46": 0.599999999627471,
+        "normalRead": 0.8000000007450581,
+        "normalAllocate": 0.19999999925494194,
+        "normalPixels": 26.200000000186265,
+        "normalPut": 1.900000000372529,
+        "cacheCommit": 0.0,
+        "colorSeamRead": 1.7000000001862645,
+        "colorSeamBlend": 6.199999999254942,
+        "colorSeamPut": 0.20000000018626451,
+        "heightSeamRead": 0.7000000001862645,
+        "heightSeamBlend": 6.400000000372529,
+        "heightSeamPut": 0.09999999962747097,
+        "roughnessSeamRead": 1.0,
+        "roughnessSeamBlend": 3.2999999998137355,
+        "roughnessSeamPut": 0.10000000055879354,
+        "normalSeamRead": 3.8999999994412065,
+        "normalSeamBlend": 4.6000000005587935,
+        "normalSeamPut": 0.09999999962747097
+      },
+      "unattributedMs": 0.7999999988824129
+    },
+    {
+      "elapsedMs": 67.90000000037253,
+      "marking": true,
+      "marks": [
+        {
+          "name": "cache.check.begin",
+          "ms": 72
+        },
+        {
+          "name": "cache.check.end",
+          "ms": 72
+        },
+        {
+          "name": "floor.canvas.setup.begin",
+          "ms": 72
+        },
+        {
+          "name": "floor.canvas.setup.end",
+          "ms": 72.80000000074506
+        },
+        {
+          "name": "paint.image.allocate.begin",
+          "ms": 72.90000000037253
+        },
+        {
+          "name": "paint.image.allocate.end",
+          "ms": 73
+        },
+        {
+          "name": "paint.seed.pixels.begin",
+          "ms": 73
+        },
+        {
+          "name": "paint.seed.pixels.end",
+          "ms": 91.6000000005588
+        },
+        {
+          "name": "paint.put3.begin",
+          "ms": 91.6000000005588
+        },
+        {
+          "name": "paint.put3.end",
+          "ms": 93.40000000037253
+        },
+        {
+          "name": "paint.gradient46.begin",
+          "ms": 93.40000000037253
+        },
+        {
+          "name": "paint.gradient46.end",
+          "ms": 93.6000000005588
+        },
+        {
+          "name": "seam.0.read.begin",
+          "ms": 93.80000000074506
+        },
+        {
+          "name": "seam.0.read.end-blend.begin",
+          "ms": 94.70000000018626
+        },
+        {
+          "name": "seam.0.blend.end-put.begin",
+          "ms": 99.40000000037253
+        },
+        {
+          "name": "seam.0.put.end",
+          "ms": 99.5
+        },
+        {
+          "name": "seam.1.read.begin",
+          "ms": 99.5
+        },
+        {
+          "name": "seam.1.read.end-blend.begin",
+          "ms": 100.30000000074506
+        },
+        {
+          "name": "seam.1.blend.end-put.begin",
+          "ms": 105.5
+        },
+        {
+          "name": "seam.1.put.end",
+          "ms": 105.70000000018626
+        },
+        {
+          "name": "seam.2.read.begin",
+          "ms": 105.70000000018626
+        },
+        {
+          "name": "seam.2.read.end-blend.begin",
+          "ms": 106.5
+        },
+        {
+          "name": "seam.2.blend.end-put.begin",
+          "ms": 109.80000000074506
+        },
+        {
+          "name": "seam.2.put.end",
+          "ms": 109.90000000037253
+        },
+        {
+          "name": "normal.read.begin",
+          "ms": 110.1000000005588
+        },
+        {
+          "name": "normal.read.end",
+          "ms": 110.80000000074506
+        },
+        {
+          "name": "normal.allocate.begin",
+          "ms": 110.80000000074506
+        },
+        {
+          "name": "normal.allocate.end",
+          "ms": 110.90000000037253
+        },
+        {
+          "name": "normal.pixels.begin",
+          "ms": 110.90000000037253
+        },
+        {
+          "name": "normal.pixels.end",
+          "ms": 135.40000000037253
+        },
+        {
+          "name": "normal.put.begin",
+          "ms": 135.5
+        },
+        {
+          "name": "normal.put.end",
+          "ms": 136
+        },
+        {
+          "name": "seam.3.read.begin",
+          "ms": 136
+        },
+        {
+          "name": "seam.3.read.end-blend.begin",
+          "ms": 136.70000000018626
+        },
+        {
+          "name": "seam.3.blend.end-put.begin",
+          "ms": 139.80000000074506
+        },
+        {
+          "name": "seam.3.put.end",
+          "ms": 139.80000000074506
+        },
+        {
+          "name": "cache.commit.begin",
+          "ms": 139.80000000074506
+        },
+        {
+          "name": "cache.commit.end",
+          "ms": 139.80000000074506
+        }
+      ],
+      "seamCount": 4,
+      "cacheSize": 1,
+      "cacheIdentity": true,
+      "worldSize": 2.4,
+      "bumpScale": 0.008,
+      "normalScale": 0.2,
+      "maps": {
+        "color": {
+          "width": 512,
+          "height": 512,
+          "sha256": "d150f3756978610036697e8dea8098a8312743ad1bd628bbe0d30daf930c536f"
+        },
+        "height": {
+          "width": 512,
+          "height": 512,
+          "sha256": "b136334fd061a8d855f27d23d8f7e939e0521cb74d00f86c5f730b4c34f62fda"
+        },
+        "roughness": {
+          "width": 512,
+          "height": 512,
+          "sha256": "4f01ad2c735291c7c4bf97cb8ff57ac4b775a650ca04f6013ddee300f6f86512"
+        },
+        "normal": {
+          "width": 512,
+          "height": 512,
+          "sha256": "019c934cd9f67f766289b4a18da7a466ee08bfab2b8285a09fa5a5356c03c3b4"
+        }
+      },
+      "pair": 3,
+      "arm": "A1",
+      "browserVersion": "158.0.8127.0",
+      "phaseDurationsMs": {
+        "cacheCheck": 0.0,
+        "canvasSetup": 0.8000000007450581,
+        "paintAllocate": 0.09999999962747097,
+        "seedPixels": 18.600000000558794,
+        "put3": 1.7999999998137355,
+        "gradient46": 0.20000000018626451,
+        "normalRead": 0.7000000001862645,
+        "normalAllocate": 0.09999999962747097,
+        "normalPixels": 24.5,
+        "normalPut": 0.5,
+        "cacheCommit": 0.0,
+        "colorSeamRead": 0.8999999994412065,
+        "colorSeamBlend": 4.7000000001862645,
+        "colorSeamPut": 0.09999999962747097,
+        "heightSeamRead": 0.8000000007450581,
+        "heightSeamBlend": 5.199999999254942,
+        "heightSeamPut": 0.20000000018626451,
+        "roughnessSeamRead": 0.7999999998137355,
+        "roughnessSeamBlend": 3.300000000745058,
+        "roughnessSeamPut": 0.09999999962747097,
+        "normalSeamRead": 0.7000000001862645,
+        "normalSeamBlend": 3.1000000005587935,
+        "normalSeamPut": 0.0
+      },
+      "unattributedMs": 0.6999999992549419
+    }
+  ],
+  "outcome": "N1_PURE_CANVAS_HOLD",
+  "allMapBytesExact": true,
+  "allPriorActualMapBytesExact": true,
+  "paired": [
+    {
+      "pair": 1,
+      "A0normalMs": 56.59999999962747,
+      "A1normalMs": 24.5,
+      "BnormalMs": 68.8999999994412,
+      "baselineNormalMs": 40.549999999813735,
+      "baselineNormalMaxMs": 56.59999999962747,
+      "candidateNormalMs": 68.8999999994412,
+      "baselineWholeMs": 114.10000000009313,
+      "candidateWholeMs": 144.09999999962747
+    },
+    {
+      "pair": 2,
+      "A0normalMs": 25.700000000186265,
+      "A1normalMs": 23.799999999813735,
+      "BnormalMs": 29.699999999254942,
+      "baselineNormalMs": 24.75,
+      "baselineNormalMaxMs": 25.700000000186265,
+      "candidateNormalMs": 29.699999999254942,
+      "baselineWholeMs": 90.90000000037253,
+      "candidateWholeMs": 130.5
+    },
+    {
+      "pair": 3,
+      "A0normalMs": 29.100000000558794,
+      "A1normalMs": 24.5,
+      "BnormalMs": 26.200000000186265,
+      "baselineNormalMs": 26.800000000279397,
+      "baselineNormalMaxMs": 29.100000000558794,
+      "candidateNormalMs": 26.200000000186265,
+      "baselineWholeMs": 84.8500000005588,
+      "candidateWholeMs": 88.5
+    }
+  ],
+  "medianNormalMs": {
+    "Apaired": 26.800000000279397,
+    "B": 29.699999999254942
+  },
+  "medianWholeMs": {
+    "Apaired": 90.90000000037253,
+    "B": 130.5
+  },
+  "checks": {
+    "allNineRealCanvasAndFourMapsExact": true,
+    "allArmsSame38Marks": true,
+    "normalMedianReduction20pct": false,
+    "everyBNormalNoWorseThanPairedMax": false,
+    "wholeMedianPlus10pctMax": false
+  }
+}
