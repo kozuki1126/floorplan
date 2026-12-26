@@ -1,0 +1,78 @@
+{
+  "status": "ALL_REMOTE_GIT_SHA_VERIFIED_LOCAL_RECONSTRUCTION_EXACT",
+  "archive": "TRE-all-width-original-PNG-CAS.zip",
+  "bytes": 6675351,
+  "sha256": "494fb7cff7ed4760a6daf8eb700e5df050635c71c5be7a6105735b3f999ffa7e",
+  "parts": [
+    {
+      "index": 0,
+      "filename": "archive.part000",
+      "bytes": 921600,
+      "sha256": "50206af517d1e7c0da1659153d53700acf76d96b6d286cc72920622d6723a06b",
+      "expectedGitBlob": "d34cb760f3fe9a2721183eefbbca07c909b769a1"
+    },
+    {
+      "index": 1,
+      "filename": "archive.part001",
+      "bytes": 921600,
+      "sha256": "d7ad7253686facb2d0ce011d2513eebef5efda1d38ed6fed9ced2a7fa98f0d56",
+      "expectedGitBlob": "1deb62a7fb9c4b8c8abbc6ecd6445a9391547bfd"
+    },
+    {
+      "index": 2,
+      "filename": "archive.part002",
+      "bytes": 921600,
+      "sha256": "b60fb9c3d1635600337d8ff77a712785ebfedfa0945cea108aa6e605c4b1775e",
+      "expectedGitBlob": "39d74c9b667a14797c20e7def490b4049673d369"
+    },
+    {
+      "index": 3,
+      "filename": "archive.part003",
+      "bytes": 921600,
+      "sha256": "dee58ef008ee60db02db5d3424d0c49cc59627387773e48a10c14fff5fdb8692",
+      "expectedGitBlob": "2d944556379f97a2272fdbc648f1c830ba8b1b6b"
+    },
+    {
+      "index": 4,
+      "filename": "archive.part004",
+      "bytes": 921600,
+      "sha256": "e1e9be7769697e00b6c01134b5abf8541228451c9a2b62c0bd4addbd5abf48b8",
+      "expectedGitBlob": "6b33679ae223aba6b757ec45a08e11e40177dee3"
+    },
+    {
+      "index": 5,
+      "filename": "archive.part005",
+      "bytes": 921600,
+      "sha256": "4c09df3c0310f31e434e92c8501558d408c46547c1d698e51526e4b870be8052",
+      "expectedGitBlob": "e3b84fe376600955a22dbfcfc7ff0efab3dcb87d"
+    },
+    {
+      "index": 6,
+      "filename": "archive.part006",
+      "bytes": 921600,
+      "sha256": "2cf85fb568080fdae14ade530bb0183a6231e40f622931de0ce4e6e793d67db7",
+      "expectedGitBlob": "535a91c0eadcd82f661dba3b7ec0e2f7e6ec2209"
+    },
+    {
+      "index": 7,
+      "filename": "archive.part007",
+      "bytes": 224151,
+      "sha256": "a3c4a3e1b9ee61f75854f81a3412b60259a7d52671f872839ba506d20b7c5e3d",
+      "expectedGitBlob": "0ecf11420b7cc96d0b62996dea7893b19cdaba8e"
+    }
+  ],
+  "logicalCount": 75,
+  "uniqueCount": 49,
+  "manifestSHA": "768119f5fb7cfc9f9c07b876e24b68dcef866c201d57643ca2347802288c6f79",
+  "remoteVerifiedGitBlobs": {
+    "archive.part000": "d34cb760f3fe9a2721183eefbbca07c909b769a1",
+    "archive.part001": "1deb62a7fb9c4b8c8abbc6ecd6445a9391547bfd",
+    "archive.part002": "39d74c9b667a14797c20e7def490b4049673d369",
+    "archive.part003": "2d944556379f97a2272fdbc648f1c830ba8b1b6b",
+    "archive.part004": "6b33679ae223aba6b757ec45a08e11e40177dee3",
+    "archive.part005": "e3b84fe376600955a22dbfcfc7ff0efab3dcb87d",
+    "archive.part006": "535a91c0eadcd82f661dba3b7ec0e2f7e6ec2209",
+    "archive.part007": "0ecf11420b7cc96d0b62996dea7893b19cdaba8e"
+  },
+  "restore": "Concatenate raw binary parts in index order; verify SHA256 then ZIP CRC + manifest exact original PNGs. Connector returned each matching expected Git digest; remote data not redownloaded."
+}
