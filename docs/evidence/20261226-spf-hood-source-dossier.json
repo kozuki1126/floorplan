@@ -1,0 +1,326 @@
+{
+  "scope": "BL-026/BL-052 source research receipt only. No new model, no placement, no ledger or sample changes. No vendor contact. Manufacturer examples are not project design or statutory/installation approval.",
+  "priority": "Existing SPF-120 unmachined body source reference first (7 actual ramen requirement records). FO-150/FO-250 optional supply grille research second; no exact model until exterior SKU-specific images/drawing details resolved. GV-FR general return remains separate, not kitchen oil-smoke exhaust or equivalent makeup air.",
+  "repo": "kozuki1126/floorplan",
+  "checkedSources": {
+    "ledger": {
+      "path": "assets/catalog/business-asset-backlog.csv",
+      "sha256": "eee1fa63c9580fd39d891fc4d440c10547ec44088514bbda23642f30b2b1d424"
+    },
+    "spfRuntime": {
+      "path": "src/lib/spf120HoodReference.ts",
+      "gitBlob": "2e3e8b18a851de3dd9c7cca2f34e61beea79d40a"
+    },
+    "gvfrRuntime": {
+      "path": "src/lib/gvfrMountReferenceV1.ts",
+      "gitBlob": "8c05bc1ce68c8575ca60c45eb77a52ace48993b8"
+    }
+  },
+  "sevenRamenRequirements": {
+    "common": {
+      "footprintMm": [
+        7000,
+        11000
+      ],
+      "ceilingHeightMm": 2700,
+      "hoodGapKey": "hood",
+      "backlogId": "BL-026",
+      "state": "unplaced",
+      "requiredRectMm": null,
+      "demandFulfilled": false,
+      "placementCoordinates": null,
+      "hostId": null,
+      "mountFlMm": null,
+      "coverageAssignment": null,
+      "actualAirflow": null
+    },
+    "rows": [
+      {
+        "id": "ramen-quick",
+        "path": "assets/samples/business-samples-linked.json",
+        "sha256": "f02cc25d04545c9cd7658cc85e218a54cafd0b057c008221e79a7c17e6c3ce15",
+        "fixtureCount": 21,
+        "planningMemos": 0
+      },
+      {
+        "id": "ramen-bs096-width-trial",
+        "path": "assets/samples/ramen-bs096-width-trial.json",
+        "sha256": "5e709f996033a1399940d5b1e963b6f42584ba9d86cdf5202cb6157ad4fe0c44",
+        "fixtureCount": 23,
+        "planningMemos": 1
+      },
+      {
+        "id": "ramen-fryer-extension",
+        "path": "assets/samples/ramen-fryer-extension.json",
+        "sha256": "e9d07b2aa0a6d23de359ab67a8bca2e8844828ccf38f8e41b0742f7335020c74",
+        "fixtureCount": 22,
+        "planningMemos": 0
+      },
+      {
+        "id": "ramen-hr120bt-cold-access-trial",
+        "path": "assets/samples/ramen-hr120bt-cold-access-trial.json",
+        "sha256": "50babc7971c3399dac3c78ce9c612c45aea0a0bdb519187e8614d96c832ab552",
+        "fixtureCount": 22,
+        "planningMemos": 1
+      },
+      {
+        "id": "ramen-mihl10-reference-trial",
+        "path": "assets/samples/ramen-mihl10-reference-trial.json",
+        "sha256": "d46538b9dbc1096f0a43d951ffb99d2293d84004e6ca63ceb7f3354eed5b0207",
+        "fixtureCount": 24,
+        "planningMemos": 2
+      },
+      {
+        "id": "ramen-mrycl06-fixed-trial",
+        "path": "assets/samples/ramen-mrycl06-fixed-trial.json",
+        "sha256": "d4839228140dd3e3535e35037ba7ad128728ca826e8cdcf0edd85e5daf569562",
+        "fixtureCount": 23,
+        "planningMemos": 1
+      },
+      {
+        "id": "ramen-vtb20-estimated-ticket-trial",
+        "path": "assets/samples/ramen-vtb20-estimated-ticket-trial.json",
+        "sha256": "be7a66b74c9c3d643e42af173a5da4ee0c03b6975187f084b800985f9c95adbb",
+        "fixtureCount": 25,
+        "planningMemos": 3
+      }
+    ],
+    "separateBaseline": "assets/samples/business-samples.json duplicate legacy ramen-quick; no eighth current reservation counted. Current linked sample and six derived scenarios each need individual design, not one shared automatically accepted hood."
+  },
+  "existingSpfBody": {
+    "model": "サンタ株式会社 SPF-120",
+    "referenceId": "santa-spf120-d700-h850-unmachined-reference",
+    "revision": "0.1.0",
+    "exactDimensionsMm": {
+      "width": 1200,
+      "depth": 700,
+      "height": 850
+    },
+    "alternateOrientationMm": {
+      "width": 1200,
+      "depth": 850,
+      "height": 700
+    },
+    "material": "SUS430 t1.0",
+    "finish": "body 2B; front apron #400",
+    "frontApronHeightMm": 300,
+    "rearLowerHorizontalDrawingReferenceMm": 300,
+    "modelState": "unmachined closed roof; 3LOD raw historical pass; studio reference only visual HOLD, native unregistered",
+    "archiveSha256": "5bb9b345dfc5e178f14b1001f71e92e10b23eaa130970e7b5e9df22e8e3004f0",
+    "alternateState": "Ledger has distinct D850/H700 raw 3LOD candidate, visual HOLD, not app integrated. Old source readout 'unmodeled' is historical/stale for research status; do not overwrite archived source reference or silently register alternate.",
+    "alternateArchiveSha256": "7f2ed42ec8f9e11b763e7adb40b74a051f07a3f3ff78ec1a5642e2992181924f",
+    "alternateEvidenceBlob": "dcc9c9bc6457ca1d0a408ac17e3253605a34b237",
+    "sources": [
+      {
+        "url": "https://no1-santa.com/pdf/santa-hood.pdf#page=2",
+        "edition": "PDF filename metadata 2023.7",
+        "observed": "PDF page2 (printed pp1–2): installed assembly photo, panel/side/roof exploded drawing, material/finish, example mounting section"
+      },
+      {
+        "url": "https://no1-santa.com/pdf/santa-hood.pdf#page=3",
+        "observed": "PDF page3 (printed pp3–4): exact SPF-120 labeled angled photo and both dimensions; source catalogue range 0–3380 m³/h not site result"
+      },
+      {
+        "url": "https://no1-santa.com/pdf/santa-hood.pdf#page=4",
+        "observed": "PDF page4 (printed pp5–6): connection/cutout table, optional upper apron source dimensions, FO-150/250, separate filter and other optional components"
+      },
+      {
+        "url": "https://no1-santa.com/products/chubo.html",
+        "observed": "Official family product information and photos"
+      },
+      {
+        "url": "https://no1-santa.com/images/products/chubo/fig_01.jpg",
+        "observed": "SPF-140+SGW-512-2S configuration. Family surface/side/drain/filter visual reference, explicitly different SKU/optional configuration; not source for SPF120 exact dimensions"
+      },
+      {
+        "url": "https://no1-santa.com/images/products/chubo/fig_02.jpg",
+        "observed": "Family installed hood photo including optional front upper fascia, two supply grilles and filter; exact SKU/pose unknown"
+      },
+      {
+        "url": "https://no1-santa.com/images/products/chubo/fig_03.jpg",
+        "observed": "Manufacturer family exploded graphic: roof, front apron, back/sides, folded edges and embossed recesses; geometry of emboss/folds not dimensioned"
+      },
+      {
+        "url": "https://no1-santa.com/images/products/chubo/fig_04.jpg",
+        "observed": "Manufacturer example section with D700/D850, nominal front underside height/ceiling, rear wall, heat source/optional filter distance; not project-specific installation plan"
+      }
+    ],
+    "manufacturerDocumentedExample": {
+      "status": "Only catalogue-illustrated relationship; not project requirement, actual installed FL or design rule",
+      "standardCeilingMinExampleMm": 2300,
+      "frontHoodBottomExampleFlMm": 2000,
+      "rearLowestExampleFlMmForH850": 1450,
+      "conditionalDifferentFilterLowerCeilingExampleMm": 2150,
+      "conditionalDifferentFilterClause": "Manufacturer notes filter change and airflow consideration; no product/actual suitability determination here.",
+      "fireSourceToGreaseFilterDistanceSourceConditionMm": 1000,
+      "fireSourceToGreaseFilterCondition": "Only catalogue statement with grease filter installed; not independently evaluated, no certification or auto validation.",
+      "gasEquipmentDepthExampleMm": [
+        450,
+        600,
+        750
+      ],
+      "sourceVariantHOptionsMm": [
+        [
+          850
+        ],
+        [
+          850,
+          700
+        ],
+        [
+          700
+        ]
+      ],
+      "geometrySourceMarginsMentionedMm": [
+        100,
+        150
+      ],
+      "flags": "Source page3 example 3-side/four-side open geometry depends on actual equipment, heat source and layout; do not treat as law, placement rule, required rectangle, or compatibility test.",
+      "roofStandardFieldMachiningOpeningChoicesMm": [
+        [
+          500,
+          250
+        ],
+        [
+          500,
+          400
+        ]
+      ],
+      "roofMachiningState": "not modeled, catalogue choices only; body asset stays uncut; installation/connection/host or ceiling penetration not assigned",
+      "upperApron": {
+        "model": "SPF-120M",
+        "sourceGapXRangeMm": [
+          0,
+          600
+        ],
+        "sourceWidthMm": 1200,
+        "sourceDepthOptionsMm": [
+          700,
+          850
+        ],
+        "sourceGapMeaning": "hood body top to ceiling plane; manufacturer catalogue table range, optional and distinct from body",
+        "sourceMaterial": "SUS430 t1.0/#400 front"
+      }
+    },
+    "actualAppFieldsRemainNull": [
+      "mountBottomFlMm",
+      "mountHost",
+      "operationalAirflowM3h"
+    ],
+    "actualClearance": "unknown",
+    "actualWallsCeilingPlane": "unknown",
+    "actualGasEquipmentAndHeatSource": "unverified",
+    "greaseFilter": "excluded",
+    "damper": "excluded",
+    "duct": "excluded",
+    "fan": "excluded",
+    "supplyGrille": "excluded",
+    "upperApron": "excluded",
+    "fireBuildingSafetyLoad": "not assessed",
+    "sourcePriceOnly": {
+      "jpyTaxExcluded": 138000,
+      "date": "2025.07 distributor catalogue",
+      "url": "https://www.sankikogyo.co.jp/images/pdf/2025_sankisougoukatarogu.pdf#page=84",
+      "scope": "Historical estimate, no current quote; machining, installation, accessories excluded"
+    }
+  },
+  "optionalSupplyCoverResearch": {
+    "status": "SOURCE_ONLY, no new asset or ledger number, no geometry or placement, no exact external appearance certification",
+    "maker": "サンタ株式会社",
+    "source": "https://no1-santa.com/pdf/santa-hood.pdf#page=4",
+    "alternateHistoricalSource": "https://no1-santa.com/pdf/santahood0708.pdf#page=4",
+    "sourceFamilyPhoto": "https://no1-santa.com/images/products/chubo/fig_02.jpg",
+    "parts": [
+      {
+        "model": "FO-150",
+        "sourceEnvelopeMm": {
+          "length": 500,
+          "faceSecondDimension": 150,
+          "thickness": 8
+        },
+        "sourceOpeningMm": [
+          440,
+          110
+        ],
+        "sourceCatalogueAirVolumeM3h": [
+          60,
+          97
+        ],
+        "priceCurrent": null
+      },
+      {
+        "model": "FO-250",
+        "sourceEnvelopeMm": {
+          "length": 500,
+          "faceSecondDimension": 250,
+          "thickness": 8
+        },
+        "sourceOpeningMm": [
+          440,
+          210
+        ],
+        "sourceCatalogueAirVolumeM3h": [
+          115,
+          186
+        ],
+        "priceCurrent": null
+      }
+    ],
+    "sourceAttachment": "Disposable filter and magnetic attachment in manufacturer's brochure. Upper apron X>=200 source annotation; actual apron/configuration/opening count not validated.",
+    "unknown": [
+      "SKU-individually identified multi-angle images",
+      "blade count/section/pitch",
+      "exact filter geometry",
+      "magnet number/location",
+      "actual thickness behind face/protrusions beyond specified t",
+      "current price",
+      "specific apron configuration and attachment quantities",
+      "actual air source and supply system",
+      "ducting/operating capacity",
+      "installation clearances and approval"
+    ],
+    "differentiation": "FO-150/250 are hood manufacturer's optional supply cover. GV-FR 200×200 is other manufacturer general room return intake; never substitute or count either as closing BL026 or assume equivalence. No manufacturer airflow sum/selection advice.",
+    "priority": "FO-150 first if SKU-specific exterior evidence becomes available; same 500 width, narrower source face; FO-250 remains separate SKU. Do not resize GV-FR or a hood body."
+  },
+  "existingGvfr": {
+    "maker": "協立エアテック",
+    "model": "GV-FR 200×200",
+    "source": "https://kak-biru.jp/drawing/pdf/air/SG-6239.pdf",
+    "application": "general-return-intake-only",
+    "nominalDuctMm": [
+      200,
+      200
+    ],
+    "faceMm": [
+      216,
+      216
+    ],
+    "totalDepthMm": 74,
+    "visibleDepthMm": 5,
+    "concealedDepthMm": 69,
+    "sourceCutoutMm": 205,
+    "reference": "Already source-based wall/ceiling reference authoring, not mounted/native fixture, no oil-smoke exhaust capacity or actual approved installation."
+  },
+  "proposedOptionalReadout": {
+    "task": "Independent source documentation, existing SPF120 reference details only; default collapsed as user requests less text.",
+    "fields": "Visible compact labels: body/variant, unplaced, source link; on explicit details show source example H2300/FL2000/1450 and conditional H2150 with caveat, source drawings and separate opening/FO/filters as not assigned. Distinct data namespaces for sourceExample vs actual placement null; warning unplaced/safety unknown visible outside. Update old alternate lifecycle text to raw candidate HOLD in separate research receipt, never mutate original reference asset/drawing/IDs.",
+    "noGeometryOrCountChange": true,
+    "excluded": [
+      "automatic placement or required rectangle",
+      "host/clearance match",
+      "actual ventilation calculation",
+      "legal compliance or fire safety approval",
+      "machining or duct geometry",
+      "price/budget/BOM/asset count",
+      "fixture/scene alteration",
+      "normal export output changes"
+    ],
+    "gates": [
+      "7 sample hood records unplaced and rect absent before/after; exact source IDs/coordinates/files unchanged",
+      "source facts independent from actual placement null; FO distinct from GV-FR",
+      "optional source details accessible and keyboard/320/390/1440 bounded; no extra persistent text",
+      "ordinary JSON/SVG/DXF/CSV unchanged; existing SPF reference drawing bytes unchanged",
+      "no model admission or operational guidance"
+    ]
+  }
+}
