@@ -1,0 +1,9 @@
+# YB analytical straight RGBA studio (source-only, no runtime)
+Former Canvas experiment strict HOLD retained; forensic Git 4a01574b10c100be6e79f2c137d8068f3d05e0be.
+New distinct baseline: fixed 128×128 broad and 256×128 four center lobe analytical scalar radial straight white RGB, alpha quantized nearest integer, fixed profile and 8/62 radii in normalized reference. Texture orientation/filter/wrap/mips preserved from CanvasTexture, no premultiplication. All raw array bytes captured and separately recreated in Python per texel; no readback normalization. This does not recreate former Canvas baseline bytewise.
+Exact sources (Git blob/SHA256):
+harness.mjs f168add89cb7555f472d43a4e91a71205cfe376e / 8286feb0830de3e10a8201418bed84c3ee9f6b930a06a4716ab5dbe0c8464ede
+run.py 36dcad3782db675f57efc3c1f191e272edcfbb59 / 73951ac60d37407bec982d8603d8c9a596f5abd6ab3ecfc3f552be265b83f262
+index.html 4204743ac100b60f3baf1de5d919271a8f582622 / 824d6f8636a86ba6afab4979c278ecff7c7abb564a949793af82a3f3c17c705d
+Node ESM check and Python AST PASS only. Old source geometry, pads, camera/lights, plane/opacity/color, independent ray-mask & sample definitions, strict image comparator untouched. Same draw 7/3246, textures3/4/4, programs and GL handles (including A0 restored exact same object, immutable array, upload version and handle; both maps deleted on explicit close), no extra geometry/texture out of scope. A0/A1 byte-identical map/fb and all outside ROI pixels unchanged; old strict local gain>=2 per foot, middle floor and clipping and release checks retained.
+CLI (root only after permission): python run.py --html index.html --js harness.mjs --three-root EXACT_RESOLVED_THREE_DEPENDENCY_DIR --near EXACT_YB_NEAR --chrome EXACT_CHROME --out NEW_UNCREATED_DIR. The previous corrected dependency launch path was valid; no new build. Actual stop on first false. No production / hardware certification, no app or physical source claim.
