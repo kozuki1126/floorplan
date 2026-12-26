@@ -1,0 +1,45 @@
+{
+  "status": "STATIC_NEW_SCOPE_SOURCE_ONLY",
+  "base": "/workspace/scratch/ccdb7c42ce26/sar450-planning-reference-m12-current1019",
+  "baseBuild": "7033a9985fe904eee1cc59139bc0dc58adf003eb69761c8bb8e76bb258f5f7d0",
+  "scope": "Preserve 1020 old desktop34 HOLD; new A0/A1 desktop34 exact, B44; mobile44 exact; 3 files total, KPI groups >=48 gain, card net gain >=38 desktop and >=48 adjusted select delta. All source/CTM/18raw/AX exact. No source adoption or runtime proof.",
+  "old_1020_320_actual": "522635cf286f03dd40871c3c5b45fb8200b3ed3e",
+  "old_1020_390_actual": "5189b22c39cd678daf0f1b36f51ee755bcf4c26d",
+  "old_raw_string_hold": "f83c57f815c7551a323aa040d0141ce0efe905bb",
+  "files": {
+    "src/components/ViewPanel.tsx": {
+      "pre": {
+        "sha256": "a0b7fb81465490742b13870b8381890c86fe2677752b120eb5b8f147b5f1bbe6",
+        "git": "a3b02095fcd634fedf61a8e0353b471d0535e9e3",
+        "bytes": 48034
+      },
+      "post": {
+        "sha256": "435f2238c8790696fa235d62cc6a99695df6a5af3596c4f908ab26f1c98b7120",
+        "git": "4639a16477c1b76f7fb7a615f5f69dfc33b55622",
+        "bytes": 48076
+      }
+    },
+    "src/components/ViewPanelFacadeKpiCompact.css": {
+      "pre": null,
+      "post": {
+        "sha256": "52b713da3cf10b53ff5bb4a0ac32e52cac75a9bf9e714576fc05b04b7678d52e",
+        "git": "a5a7e4e98fc91898b15b8d9d8256183d5aa380ea",
+        "bytes": 1004
+      }
+    },
+    "src/components/ViewPanel.test.ts": {
+      "pre": {
+        "sha256": "a53d3a219da957d4561353468f29417530f8684b689ddfd8b3189c74c81f6213",
+        "git": "841589d459b46b375eb7a2c6eeccef8f79f17853",
+        "bytes": 17226
+      },
+      "post": {
+        "sha256": "15f767b42cf36a25aa2ef525497550547b0c290a5ab54fad02a4b60806bb7ebc",
+        "git": "a1cb9a550a73dc57c6618737737662bd39dc823b",
+        "bytes": 20157
+      }
+    }
+  },
+  "runner": "b569c98e0ba6a722065440c665fe1d0573b68f85",
+  "comparator": "c605a00310992795a2e0b55f1810898ba6fb7766"
+}
