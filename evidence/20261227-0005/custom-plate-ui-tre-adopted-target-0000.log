@@ -1,0 +1,15 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+ RUN  v4.1.10 /workspace/scratch/ccdb7c42ce26/custom-plate-ui-prospective-if-tre-adopted1101
+
+
+ Test Files  4 passed (4)
+      Tests  41 passed (41)
+   Start at  23:59:45
+   Duration  27.63s (transform 11.64s, setup 0ms, import 24.28s, tests 1.61s, environment 1ms)
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+src/lib/checkoutCustomPlateReferenceV1.ts(173,8): error TS2322: Type 'Readonly<{ schemaVersion: 1; purpose: "non-stock-custom-plate-reference-only"; coordinateUnit: "0.1mm"; source: Readonly<{ projectId: string; sampleId: string; sourceVersion: string; levelId: string; gapKey: string; ... 5 more ...; stock: readonly { ...; }[]; }>; designer: Readonly<...>; reference: Readonly<...>; re...' is not assignable to type 'CheckoutCustomPlateRecipeV1'.
+  The types of 'designer.seamScenario' are incompatible between these types.
+    Type '"" | "designer-explicit" | "source-assumption"' is not assignable to type '"designer-explicit" | "source-assumption"'.
+      Type '""' is not assignable to type '"designer-explicit" | "source-assumption"'.
