@@ -1,0 +1,15 @@
+# QA hygiene after restored full checkout: archive discovery only
+
+Root full checkout includes 36 historical evidence/**/*.test.* source copies for rejected/integrated/independently tested candidates. These are durable archival evidence, not co-resident runnable modules; accidental import failures are not proof of runtime regression. Root's first full run HOLD remains original evidence; executable source/script results and subsequent targeted rerun reported separately. No test source is deleted, altered, weakened, or relocated. Do not overwrite old reports.
+
+Minimal package-only alternative:
+  "test": "node scripts/check-doc-links.mjs && vitest run --exclude \"evidence/**\""
+Double quotes are JSON-escaped for POSIX and Windows npm shell; pattern applies only root evidence tree. Direct separate archive reproduction is possible in an isolated source stage. Keep all default-discovered real test locations, including future tests outside src/scripts. Do not use substring positional filters as permanent policy. Keep test:artifacts, perf:gate, docs checks, Vite, package-lock/dependencies unchanged; no product/runtime/renderer/threshold effect.
+
+Actual installed Vitest 4.1.10 source inspection:
+- dist/chunks/cac.DdICfEr1.js normalizeCliOptions (~2326) converts argv.exclude to cliExclude and removes argv.exclude.
+- dist/chunks/coverage.DM_a_rWm.js (~355) pushes cliExclude onto resolved.exclude, preserving defaults.
+- dist/chunks/defaults.9aQKnqFk.js defaultInclude ["**/*.{test,spec}.?(c|m)[jt]s?(x)"]; defaultExclude ["**/node_modules/**", "**/.git/**"].
+- dist/chunks/cli-api.BK8pd4xc.js globFiles invokes tinyglobby with dot:true, cwd=root, ignore=exclude, expandDirectories:false. Independent static invocation of same actual installed glob engine with exact default patterns and appended evidence/** confirmed root 378 files→342 (341 src + one scripts), latest combined 379→343 (342src+one scripts), all36 removed paths rooted evidence/, all real files retained, especially scripts/render-plan-svg-audit.test.ts. No new Vitest test execution.
+- README.md lines 75–80 documents npm test; docs/08_テスト計画書.md line7 requires npm test alongside lint/build; historical AAA checkpoint counts unchanged. No superseding configuration of test directory present in vite.config.ts. The real script renders current A3 audit via src/lib/storage and planSvg, retained.
+Adoption oracle: root may first run Vitest list --filesOnly --exclude "evidence/**" (discovery, no suite execution) and compare retained paths against latest static inventory. Then explicitly run npm test -- --maxWorkers=1; require docs links unchanged and ALL real suites (current actual source plus current real script) pass, independent source/test counts and script output verified. Keep initial archive import errors and rerun separate, never present initial run as full PASS. Saved evidence ZIPs/files remain available for explicit reproduction; future runnable new tests belong under live src/scripts, not archived evidence. No ref or source edits by this agent. Static patch only.

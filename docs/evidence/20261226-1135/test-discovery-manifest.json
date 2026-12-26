@@ -1,0 +1,36 @@
+{
+  "status": "STATIC_QA_HYGIENE_PROPOSAL_NO_TEST_EXECUTION",
+  "change": "One package.json test script appends a root-relative evidence/** archive exclusion. All default discoverable nonarchive suites retained, docs check unchanged, no runtime app/test/threshold edits.",
+  "before": {
+    "sha256": "d5bcd138e676fc773b489004108e1c128b1be740829b75c7d11a7dc6b2936085",
+    "gitBlob": "3462cbad807148f5fd24d4904f9ab8bacf8f007d",
+    "bytes": 1353
+  },
+  "after": {
+    "sha256": "33b31a6c080d951a017c884a384c7fb3aa26b8d8868bfeca867697dcb4599882",
+    "gitBlob": "762c521eaa19dc7a832dfa18a1bb92398c9d07f7",
+    "bytes": 1379
+  },
+  "patch": {
+    "sha256": "a03da6e489870f7b61da680dfad0f4c8c9ac5e2e9c467e4061f1872ff422f7c3",
+    "gitBlob": "84780abf5ff41cd4fcab242cb696aaaf607ac4e2",
+    "bytes": 660
+  },
+  "inventory": {
+    "sha256": "98a34855e80be2b5b8488c967ef8f753040c653c66da78f85cb7594d841c2266",
+    "gitBlob": "eb99528ae4804dc68299aeed17f777606d2bf45e",
+    "bytes": 19146
+  },
+  "packageLockUnchanged": {
+    "sha256": "2fa1935afbdf4d32802e55b05903a842f7284c5221ff5027ba5d80be0291ef5d",
+    "gitBlob": "7096bd8efecebfae26e8a4ba6273fff576352a07",
+    "bytes": 77493
+  },
+  "viteConfigUnchanged": {
+    "sha256": "d2d1dd00bb77530bd35d9ed685e8b1c46a10ba1f7ebe575f79dc64124eac4e98",
+    "gitBlob": "287ab40a65e9557ad3c5b6f70c62336f1b992098",
+    "bytes": 291
+  },
+  "verification": "Real Vitest4.1.10 default globs + actual tinyglobby from installed dependencies: original 378 file candidates 341src+1scripts+36evidence; candidate342 341src+1script; removed exclusively evidence. No Vitest suite run.",
+  "next": "Root post-adoption npm test -- --maxWorkers=1; optionally vitest list --filesOnly --exclude \"evidence/**\" under exact restored checkout; expected root current counts may grow on latest combined. Existing historical tests remain tracked."
+}

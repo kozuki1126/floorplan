@@ -1,0 +1,11 @@
+--- a/package.json
++++ b/package.json
+@@ -8,7 +8,7 @@
+     "build": "tsc --noEmit -p tsconfig.app.json && vite build",
+     "preview": "vite preview --host 0.0.0.0",
+     "lint": "tsc --noEmit -p tsconfig.app.json",
+-    "test": "node scripts/check-doc-links.mjs && vitest run",
++    "test": "node scripts/check-doc-links.mjs && vitest run --exclude \"evidence/**\"",
+     "test:artifacts": "vitest run src/lib/artifactAudit.test.ts",
+     "perf:gate": "node scripts/run-quality-gate.mjs",
+     "perf:gate:diagnostic": "node scripts/run-quality-gate.mjs --diagnostic --cohorts 1 --skip-build --out evidence/performance/round12-1-quality-gate-diagnostic.json",
