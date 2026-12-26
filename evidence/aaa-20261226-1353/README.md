@@ -1,0 +1,5 @@
+# MBKH-5E studio sampling diagnostic and source-proof ledger update
+
+One fixed MBKH front render, all mesh/material/camera/light/seed/exposure unchanged, denoise off; sample count 32→96 only. Window ROI adjacent variation 13.785→8.144 (approx 41% lower), residual MAD7→4; silhouette/edge positions unchanged, shelf contrast reduced rather than improved, red mean almost unchanged. Actual source resemblance remains HOLD. No new visual admission, floor placement, asset registration or support/installation claim. [Exact diagnostic evidence](./mbkh5e-sampling-diagnostic.zip).
+
+Updated existing MBKH row of the nine-record source-proof companion only, 8 other rows byte exact. Actual raw3LOD and visual HOLD documented; original asset/backlog ledgers remain untouched. The current companion is maintained in its [reference directory](../../docs/asset-source-proof/README.md).
