@@ -1,0 +1,7 @@
+# D1 actual upload diagnosis and source-proof ledger companion
+
+D1 isolated diagnostic only, not production: actual pinned software Chromium, synthetic single/double floor configurations, off/on. All 12 checks PASS. Single floor: three role maps, source1 each, actual three GL transfers and allocations. Two floors sharing immutable canvas and identical driver sampling state: source2 per role, six actual GL storage/subimage/mipmap transfers and six allocations, confirming three redundant transfers and allocations. All nine hooks restored, same-configuration off/on canvas pixel difference zero and six original output files byte exact. Original native strict stays false all four. No speed, physical GPU memory, installation or native hardware claim. Separate constrained source-sharing candidate awaits source/lifecycle/actual proof.
+
+[Diagnostic static source](./d1-static.zip) · [Actual lossless evidence](./d1-actual.zip) · [Exact receipt](./d1-receipt.json).
+
+The nine-SKU source companion preserves existing backlog and registry. [Companion CSV](./business-asset-source-proof.csv) · [Scope](./source-proof-scope.md) · [Manifest](./source-proof-manifest.json). Current count 27 sample designs,157 asset rows,57 backlog rows,164 unresolved gaps unchanged. Companion rows are not new models, required quantities, budget or fulfilled demand. BL008 source comparator target 10/10 only, not integrated. [Comparator source](./bl008-source-comparator.zip) · [MRN priority](./mrn-priority.md).
