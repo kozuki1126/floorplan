@@ -1,0 +1,111 @@
+{
+  "scope": "conditional SPF+utility+price exact isolated glb UI rebase, no runtime/branch; BlackLG panel adopts exact SPF successor",
+  "base": "/workspace/scratch/ccdb7c42ce26/utility-price-adopted-spf-current",
+  "baseDistSha256": "e2669c14f23261bfb4c2908bf2e3bca6b08b2c71d600396ea8488aa48d9e1171",
+  "stage": "/workspace/scratch/ccdb7c42ce26/spf-utility-model-asset-library-compact-current",
+  "baseSourceCount": 942,
+  "candidateSourceCount": 945,
+  "untouchedSourceHardlinkCount": 940,
+  "paths": [
+    {
+      "path": "src/components/ViewPanel.tsx",
+      "preSha256": "0e0868c44e66808e2cebae956c79c3ab8794b95a6cc79919dcdff01afffa8d07",
+      "postSha256": "a0b7fb81465490742b13870b8381890c86fe2677752b120eb5b8f147b5f1bbe6"
+    },
+    {
+      "path": "src/components/ViewPanel.test.ts",
+      "preSha256": "8be5a7ff8cab427d3c280cdbde44d19740f8599b44f9279c1b684a7885f177e4",
+      "postSha256": "a53d3a219da957d4561353468f29417530f8684b689ddfd8b3189c74c81f6213"
+    },
+    {
+      "path": "src/components/ModelAssetLibraryRow.tsx",
+      "preSha256": null,
+      "postSha256": "576a7cd0cc3631a08d3691cd64839cd9ccfce9747a24bc09f4f8a15c6266f3a8"
+    },
+    {
+      "path": "src/components/ModelAssetLibraryRow.css",
+      "preSha256": null,
+      "postSha256": "fa4aa8a83c21af002edd42ef433c4d1816b4b8b26ef776a30392670ebfcdea2b"
+    },
+    {
+      "path": "src/components/ModelAssetLibraryRow.test.tsx",
+      "preSha256": null,
+      "postSha256": "8d862c2dcf8f23fcc820decd3ecbccbe85e2dbb583841798565ded18f75b4204"
+    }
+  ],
+  "priceFourPreserved": {
+    "src/components/ManufacturerReferenceBudgetSummary.css": "a08b09ec0506dd3cfea1684a46624a8fbb88ad4abbe210f605e292313253c22b",
+    "src/components/ManufacturerReferenceBudgetSummary.test.tsx": "a999a5a2404b001194cb66b4e1e46ab0cf506cb33d45173d44bab834cadf19d3",
+    "src/components/ManufacturerReferenceBudgetSummary.tsx": "381edea974d9aaf8c2022c72354192a1b3e2c75e8267cbe5202603e3980dd957",
+    "src/components/MetricsPanel.tsx": "6b7a70ff822b53962cc01dd04b8e7a22d209d3e9f6d2ff049b57e978b10a2ec3"
+  },
+  "sectionThreeUnchanged": {
+    "src/components/ViewSectionBoxControls.css": "b97830ed8807fdd177ffe2434e8eb6989fc3443b1cf3755d7bc727dbbee5d627",
+    "src/components/ViewSectionBoxControls.test.tsx": "e999a6b1d47f1729bb72a1efaea508b73236210febfcc9efdb98f2fc4f7298bd",
+    "src/components/ViewSectionBoxControls.tsx": "6df6229b3c60fbd22b249ba50de93800dd361cb1da7dda770cdd8ff2d1f9481c"
+  },
+  "sectionViewPanelExactlyScoped": {
+    "preSha256": "0e0868c44e66808e2cebae956c79c3ab8794b95a6cc79919dcdff01afffa8d07",
+    "postSha256": "a0b7fb81465490742b13870b8381890c86fe2677752b120eb5b8f147b5f1bbe6",
+    "only": "import row, remove unused lucide icons, substitute GLB map body; existing section component and all other panel code unchanged"
+  },
+  "detailFivePreserved": {
+    "src/App.tsx": "de302073ae66617edbd54a9ffeaf4a032d1bd1bca339d59cccd3bb5d6407e33d",
+    "src/components/TenantEntranceRevealDetailDownload.test.tsx": "77ea1213436cc944858fddf65e3ae4201dac7a8b03737774f3ba210700fa4790",
+    "src/components/TenantEntranceRevealDetailDownload.tsx": "7747836915c86acca2da394100acd2b295cd0b719f2ae55882d53b5f5c6d1a25",
+    "src/lib/tenantEntranceRevealDetailSvg.test.ts": "7de381eaa40c291a6cf48f5e44bfd750390392fd92cd7216f0ff065047499ef4",
+    "src/lib/tenantEntranceRevealDetailSvg.ts": "da9c14b7f801dc0444583cacdc58c7d8e70732c3bbfdf15a0b67c37765908f9e"
+  },
+  "darkCTA2Unchanged": {
+    "src/components/TenantFrontageAuthoring.tsx": "4296220e8d41dba0801387f11fa006d0d3d036eb356e053c61348fce194c4eb7",
+    "src/components/TenantEntranceRevealDetailDownload.tsx": "7747836915c86acca2da394100acd2b295cd0b719f2ae55882d53b5f5c6d1a25"
+  },
+  "appRendererStyleUnchanged": {
+    "src/App.tsx": "de302073ae66617edbd54a9ffeaf4a032d1bd1bca339d59cccd3bb5d6407e33d",
+    "src/components/ThreePreview.tsx": "66d7f05fd4ef0db2ecaebfb0a818697bea9ffe3bd79953621e99cd2652d2afd2",
+    "src/styles.css": "6428962dee6894f16be7b94461d5101927888e9b0b023c88e19ece75e898ec90"
+  },
+  "fixtureInput": {
+    "path": "/workspace/scratch/ccdb7c42ce26/blacklg-section-actual-proof/B/1440/before.json",
+    "sha256": "be7f8220fc93a21fb7524d0c7b00169d70eb31e8fb26413dae38dd101cc8d619",
+    "rows": 8,
+    "currentReferences": 26,
+    "recoveryReferencesAtFreshLoad": 0
+  },
+  "status": "static draft; no build/tsc/tests/Chrome executed",
+  "utilityFourPreserved": {
+    "src/lib/tenantServiceReferenceAuditCsv.ts": "2cfb85f28c21cf77c88f7f485126068b1247877269ee13de4c8e187e30e310eb",
+    "src/lib/tenantServiceReferenceAuditCsv.test.ts": "8fa713833393d0dcd7c8b625087c6524db5af76ad5985a0841de17bbec431d82",
+    "src/components/TenantServiceReferencePanel.tsx": "a20ce9047f34d6b3f89886fd7d5d45c36739603ce46d77b9a7b9d3f3512c5b1e",
+    "src/components/TenantServiceReferencePanel.test.tsx": "82a1ecda136ecb168647ff564162fa1c42da23da9806f3900a5a5e300d386b64"
+  },
+  "utilityStageReceiptSha256": "fa881fc07fdd079cf39d3a618eeae4ac02d9a1ec1aa8c758218b0405bff127a0",
+  "priorIndependentManifestSha256": "c3980fb51011f54495ac1427a8af10fb2788d0bbf969814997986a8c8da8f85a",
+  "sourceDiffFromPriceBaseExactlyUtilityFour": true,
+  "blackLgSevenPreSpfPins": {
+    "src/components/ApparelLg90CheckoutComparison.test.tsx": "664da51b169dd88e458f452cfd18211e1d841437cf8088b4cdec100d024cb0fa",
+    "src/components/ApparelLg90CheckoutComparison.tsx": "25f9271732ef6c530f63bafcb4430eb4fc3cfa1a52da4c9634b71c066c653016",
+    "src/components/BakeryNarrowCheckoutComparison.test.tsx": "6a8736b8e30c06a36efa91492c9b3f38ab2dcd46668d1e00e38905f6d210236f",
+    "src/components/BakeryNarrowCheckoutComparison.tsx": "27a338fee6ca20c39459305aec262c1f107c553952c346b6033eb4351889003d",
+    "src/components/PlanningReservationReference.tsx": "055e454986b0c4f749ba97691d698f5c28cf20cdb0fdf89ab9e6e2c49c37c63b",
+    "src/lib/apparelLg90CheckoutComparison.ts": "594d4929d67bb278bcde98bafc9836a3dfdca67a3c2e2cee9f4f2f022cf8b546",
+    "src/lib/bakeryNarrowCheckoutComparison.ts": "0ce3929c2483ebeb364bd7bc0ba5854d87f754262e961ccdb5ab51fd7c4f0dcd"
+  },
+  "blackLgSixUnchangedPlusSpfPanelSuccessor": {
+    "src/components/ApparelLg90CheckoutComparison.test.tsx": "664da51b169dd88e458f452cfd18211e1d841437cf8088b4cdec100d024cb0fa",
+    "src/components/ApparelLg90CheckoutComparison.tsx": "25f9271732ef6c530f63bafcb4430eb4fc3cfa1a52da4c9634b71c066c653016",
+    "src/components/BakeryNarrowCheckoutComparison.test.tsx": "6a8736b8e30c06a36efa91492c9b3f38ab2dcd46668d1e00e38905f6d210236f",
+    "src/components/BakeryNarrowCheckoutComparison.tsx": "27a338fee6ca20c39459305aec262c1f107c553952c346b6033eb4351889003d",
+    "src/components/PlanningReservationReference.tsx": "38fbbaa3dc514ff44a521de90624d48a9f24cb46fdca7d4219ea665651180e20",
+    "src/lib/apparelLg90CheckoutComparison.ts": "594d4929d67bb278bcde98bafc9836a3dfdca67a3c2e2cee9f4f2f022cf8b546",
+    "src/lib/bakeryNarrowCheckoutComparison.ts": "0ce3929c2483ebeb364bd7bc0ba5854d87f754262e961ccdb5ab51fd7c4f0dcd"
+  },
+  "spfFourPreserved": {
+    "src/components/PlanningReservationReference.tsx": "38fbbaa3dc514ff44a521de90624d48a9f24cb46fdca7d4219ea665651180e20",
+    "src/lib/spf120PlanningReadout.ts": "c697ce11cc43d0f9078dc2018a2da78b0d151a88dd17704d8c3ce9c952f2612b",
+    "src/components/Spf120PlanningDossier.tsx": "f283009902914afe3ff39e20f846d5db782506a6d66424fd37ab7ffc8b4b250e",
+    "src/components/Spf120PlanningDossier.test.tsx": "19eee6d28c9a178f55f0de7be617178d4252594ddf0b498d2693f6e8e1408a0c"
+  },
+  "spfStageReceiptSha256": "84f2a694c99461a68936d97bd982fb36d5edda14c5abe7cd51c52601fb81fb74",
+  "sourceDiffFromUtilityBaseExactlySpfFour": true
+}
