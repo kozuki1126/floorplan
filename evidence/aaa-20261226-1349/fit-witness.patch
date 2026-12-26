@@ -1,0 +1,51 @@
+--- a/src/components/Editor2D.tsx
++++ b/src/components/Editor2D.tsx
+@@ -1,5 +1,6 @@
+ import {checkoutCutawayDrawingReference,checkoutCutawayPlanMarks} from '../lib/checkoutCutawayDrawingReference';
+ import {fitTraceEnabled2D, recordFitTrace2D} from '../lib/editor2dFitTrace';
++import {footprintFitWitness2D} from '../lib/editor2dFitWitness';
+ import {nkb120DrawingReference,nkb120PlanMarks} from '../lib/nkb120DrawingReference';
+ import {vtb20DrawingReference,vtb20PlanMarks} from '../lib/vtb20DrawingReference';
+ import {mpr3DrawingReference,mpr3PlanMarks} from '../lib/mpr3DrawingReference';
+@@ -857,8 +858,8 @@
+   </>;
+ }
+ 
+-function unionRenderedExtents(elements: readonly Element[]): ScreenRect2D | null {
+-  const rects = elements.map((element) => element.getBoundingClientRect()).filter((rect) => (
++function unionRenderedExtents(measuredRects: readonly DOMRect[]): ScreenRect2D | null {
++  const rects = measuredRects.filter((rect) => (
+     Number.isFinite(rect.left) && Number.isFinite(rect.top)
+     && Number.isFinite(rect.right) && Number.isFinite(rect.bottom)
+     && rect.width > 0 && rect.height > 0
+@@ -1470,7 +1471,28 @@
+           return;
+         }
+         const fitElements = Array.from(svg.querySelectorAll('[data-fit-extent="true"]'));
+-        const renderedExtent = unionRenderedExtents(fitElements);
++        const measuredRects=fitElements.map(element=>element.getBoundingClientRect());
++        if(fitTraceEnabled2D){
++          const roleMetrics=fitElements.slice(0,24).map((element,index)=>{
++            const rect=measuredRects[index];const graphics=element as SVGGraphicsElement;
++            let local:null|{x:number;y:number;width:number;height:number}=null;let matrix:null|{a:number;b:number;c:number;d:number;e:number;f:number}=null;
++            try{const b=graphics.getBBox();local={x:b.x,y:b.y,width:b.width,height:b.height};const m=graphics.getScreenCTM();if(m)matrix={a:m.a,b:m.b,c:m.c,d:m.d,e:m.e,f:m.f};}catch{/* diagnostic only */}
++            return {index,tag:element.tagName,role:element.getAttribute('data-role'),direct:element.parentNode===group,rect:{left:rect.left,top:rect.top,right:rect.right,bottom:rect.bottom},local,matrix};
++          });
++          recordFitTrace2D('fit-role-measurements',{revision,remaining,retriesRemaining,count:fitElements.length,rows:roleMetrics});
++        }
++        const directFloorIndex=fitElements.findIndex(element=>element.parentNode===group&&element.getAttribute('data-role')==='footprint-floor');
++        if(directFloorIndex>=0){
++          const floor=fitElements[directFloorIndex] as SVGGraphicsElement;
++          let witness:'coherent'|'stale'|'unsupported'='unsupported';
++          try{witness=footprintFitWitness2D(svg.getScreenCTM(),measuredRects[directFloorIndex],floor.getBBox(),expected);}catch{/* Unsupported geometry API does not imply coherence. */}
++          if(fitTraceEnabled2D)recordFitTrace2D('footprint-witness',{revision,remaining,retriesRemaining,witness,expected:{...expected}});
++          if(witness==='stale'){
++            if(retriesRemaining>0)runFitPass(remaining,retriesRemaining-1);
++            return;
++          }
++        }
++        const renderedExtent = unionRenderedExtents(measuredRects);
+         if (!renderedExtent) {
+           if(fitTraceEnabled2D)recordFitTrace2D('refine-no-extent',{revision,remaining,fitElementCount:fitElements.length});
+           return;
+
