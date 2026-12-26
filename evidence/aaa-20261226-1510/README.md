@@ -1,0 +1,5 @@
+# TEMPO current adoption and independent candidate evidence
+
+Runtime a01d944 exact1006, build f57aa5b9ce1f2e5c6ec30603b23fcd7dc965f543173db8438c6ff504d812c584, full374/3995 pass. Fresh representative three widths each385+87, total1155+261; prior full original 19 source rows with extra420 actual preserved. Source-only alternative comparison, no equipment placement, demand fulfillment, or budget/geometry claim. Ordinary outputs and existing old comparison exact. Raw current archives attached.
+
+MRY B2 three-view fixed studio front controls readable, still whole visual HOLD; B3 static split-closed shutter anatomy source reference only. M12 A shared classifier/readout static build only, B future explicit envelope vs authored owner contract. Inspector FIT V3 strict pixel HOLD remains; 5 sparse pixels in same-build A1 vs A0, raw live SVG/CTM exact, other semantic/output checks exact; independent semantic-only scope preregistered, not reclassified. Validation pair ID source/actual separate, old duplicate bug unchanged until new runtime independently admitted.
