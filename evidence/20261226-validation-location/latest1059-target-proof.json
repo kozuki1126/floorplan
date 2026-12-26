@@ -1,0 +1,26 @@
+{
+  "base": "floorplan-recovered-repo",
+  "stage": "adopted-view-validation-location-target1060",
+  "base_ref": "901a2652",
+  "scope": "target-only minimal source hardlinks; no app build/actual",
+  "base_src_count": 1059,
+  "candidate_src_count": 1060,
+  "inventory_base": 1371,
+  "inventory_candidate": 1372,
+  "paths": [
+    {
+      "path": "src/components/ValidationLocationCompact.test.tsx",
+      "before_sha256": null,
+      "after_sha256": "a49267f5b2a3f87db8f74edc2b28f617a92d59d6a8e7b2a5bfe299b7e176b7d3",
+      "git": "050dc43f58c03f58f5f5ac8ee73b4c4d2dfed0b4"
+    },
+    {
+      "path": "src/components/ValidationPanel.tsx",
+      "before_sha256": "acbcafb1a8174d6dd5b50e44065bbf1ef59f161354839cca599792f19a832e72",
+      "after_sha256": "a0856bfe11184cfdaf3f61bc546aa8247de435c17543c74c82f06a030bec54cd",
+      "git": "efbacf74082775b16788767e8ed2328b7ba2f0a2"
+    }
+  ],
+  "oldTargetHOLD": "a05c525daa766646a842567975df5aa395d79dab",
+  "oldTestBlob": "5a226eb11b2e99a50ea0f0b5cd73b3dc4a350962"
+}
