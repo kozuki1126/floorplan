@@ -1,0 +1,622 @@
+{
+  "base": "latest KZ1063 e74edcaa",
+  "scope": "3 source paths, source-locatable row spacing only, no default global CSS, old A0 level-only Escape contract preserved, visible single glyph legend, original warning/message/full AX/active+level-only true label preserved; separate former label-only HOLD archive 084d6b48abc8758e032c94badec3f868951601ca. No Vite/actual.",
+  "paths": [
+    {
+      "path": "src/components/ValidationLocationDensity.css",
+      "pre": null,
+      "post": "374ea2cc4a9f58a28317155482b0aabc5cad2c5f8278c0b11048ae06dfcb49a4"
+    },
+    {
+      "path": "src/components/ValidationLocationDensity.test.tsx",
+      "pre": null,
+      "post": "add836d0766a7bf8eb62929d7ad2b609fca14eb1d0a3c06d764d2ebb3e8e7831"
+    },
+    {
+      "path": "src/components/ValidationPanel.tsx",
+      "pre": "acbcafb1a8174d6dd5b50e44065bbf1ef59f161354839cca599792f19a832e72",
+      "post": "4fe93fc1513a7a4cec9885a4fe84316a8f3ea595c9b53f2d8ec59fd120918a7a"
+    }
+  ],
+  "baseBuild": "4572a568162baab8859871a0591bc606baaddadc3e8e3f5cc347ea3144039e22",
+  "baseline": "/workspace/scratch/ccdb7c42ce26/validation-location-kz-baseline-1063",
+  "candidate": "/workspace/scratch/ccdb7c42ce26/kz-validation-icon-density-target1065",
+  "runtimeFiles": [
+    1377,
+    1379
+  ],
+  "srcFiles": [
+    1063,
+    1065
+  ],
+  "backlogSHA256": "4074019160a241f0fa75d209f27ce5072b3600837a15573da2e1983edd3fae59",
+  "ledgerSHA256": "000e405b6db84dd77c8b966c7c4c92d5ad164e8ff5a6692c9dd9e90df83ec369",
+  "candidateBuild": "38dcafcc55f1cabf763fe3dab9ff4929c1612c71eb78bebef0ca17480dc2c1f7",
+  "targetResult": "3 files /16 PASS, tsc/Vite exit0",
+  "actualVerdict": "PASS four widths MPR; long-level actual separate not run; current source target/fixture roster only; no claim deployed/approved or performance",
+  "oldLabelOnlyHOLD": "084d6b48abc8758e032c94badec3f868951601ca",
+  "oldEscapeHOLD": "42df51c22a8c633e83dccdac2adaf1e1b3e267aa",
+  "actualPin": {
+    "name": "kz-icon-actual-pin.json",
+    "bytes": 334450,
+    "sha256": "3b791769b77457416bd6ef4d3fe25c8de34bd36b76ba1e3f72dd74d0f1a08f66",
+    "gitBlob": "6a306e2275545c210afeb3574e3b1fccd763eb5a"
+  },
+  "actualRunner": {
+    "name": "run_validation_location_icon_actual.py",
+    "bytes": 27602,
+    "sha256": "73e0c36a62790e9f7d665ac6906f8d01236409f60aff9eccacf6976259ca5072",
+    "gitBlob": "c9da524e79cbcb91a72f29ae653da6991d30cad4"
+  },
+  "comparator": {
+    "name": "compare_validation_location_icon_actual.py",
+    "bytes": 6601,
+    "sha256": "16f228e26e821e593d2cd7d23e9c686b2a24c5505c7501143de1f0abf8e8f6c2",
+    "gitBlob": "0e73bc13f9ab0ab4bf17e4ab9e27288db0b08bfd"
+  },
+  "targetLog": {
+    "name": "target-final.log",
+    "bytes": 256,
+    "sha256": "18bd084ffac00abe1f3ddf3ca30d7d724e22b7a6a16ecf97ad59fd2ad0a2a406",
+    "gitBlob": "c086dc9c15149846e1da5ee81447f9fb7e734c83"
+  },
+  "buildLog": {
+    "name": "build-final.log",
+    "bytes": 802,
+    "sha256": "79cabc7f6e76c38b23cbda5c0ce8e1a4c60ba3a7ba51e0b6e4f76311472aedff",
+    "gitBlob": "94293918f36602a65da1b235ee3cb10cfea19ea0"
+  },
+  "fullRootIndependentReported": "396 suites /4177 PASS, docs316/0,375.27s; root owns original terminal log",
+  "widths": {
+    "320": {
+      "cross": {
+        "name": "cross-320.json",
+        "bytes": 409213,
+        "sha256": "3e1b00979f792a7b40272e90ed1533163eeda1f2b245083012057608c2a767c8",
+        "gitBlob": "955b071bc3298eab5f2387cb63f4f13fe7b49a9c"
+      },
+      "crossChecks": 1115,
+      "crossPASS": 1115,
+      "initialMetrics": {
+        "listHeight": [
+          4987.4375,
+          4635.9375,
+          4987.4375
+        ],
+        "firstHeight": [
+          120.875,
+          92.9375,
+          120.875
+        ],
+        "firstMetadataRows": [
+          2,
+          1,
+          2
+        ],
+        "effectiveSectionHeight": [
+          4987.4375,
+          4667.9375,
+          4987.4375
+        ],
+        "legendHeight": 18,
+        "listGain": 319.5,
+        "firstGain": 27.9375,
+        "completeView": [
+          1,
+          1,
+          1
+        ],
+        "actualScroll": [
+          [
+            0,
+            481,
+            5408,
+            281,
+            281
+          ],
+          [
+            0,
+            481,
+            5089,
+            281,
+            281
+          ],
+          [
+            0,
+            481,
+            5408,
+            281,
+            281
+          ]
+        ]
+      },
+      "controlArchive": {
+        "name": "kz-icon-320-control.zip",
+        "bytes": 173482,
+        "sha256": "6454a5acdfd694f6e84f5c663287cb388905ce570a3488fa7c78c3122db07a16",
+        "gitBlob": "21ae753f0e7fecf276fd292585be25493c6858e9"
+      },
+      "lanes": [
+        {
+          "lane": "A0",
+          "receipt": {
+            "name": "receipt.json",
+            "bytes": 2883606,
+            "sha256": "7b94774374c6516233677c258b9d7dc311cf1174cd7eac8815208af040f1eb26",
+            "gitBlob": "e7bbe0f2dc6f3031bc6293899b932e505d2f20d0"
+          },
+          "checks": 2097,
+          "archive": {
+            "name": "kz-icon-320-A0.zip",
+            "bytes": 2227797,
+            "sha256": "94b054d63b3b97cf5ed77e505f91ac760e516b5d7a23d7151ab5d9b52352caa7",
+            "gitBlob": "f6d7233c8973080cf9a83ba99c33e7f49ea14cc8"
+          },
+          "screen": {
+            "name": "validation-default.png",
+            "bytes": 70774,
+            "sha256": "a0835b33dcbf27256d25eac2b57e81d29c83fb1adc34f0122495b8226739ab70",
+            "gitBlob": "bb554b6bac2145992862681e858b11546653a528"
+          }
+        },
+        {
+          "lane": "B",
+          "receipt": {
+            "name": "receipt.json",
+            "bytes": 2825996,
+            "sha256": "1fb29f95e721a192adc7c2f58399e5e69fa2c2ff7ce02341697beaaa9bf75636",
+            "gitBlob": "ba2c4b1f81308cf9626fc970d039203d810df656"
+          },
+          "checks": 2122,
+          "archive": {
+            "name": "kz-icon-320-B.zip",
+            "bytes": 2215988,
+            "sha256": "db089f61ebc1b4e524dde0c0f3b8c0716bdcb0e147069b69855cd02a50f3fd08",
+            "gitBlob": "b077f65b20beaed907cc8d1aa3e9f41eb99231d3"
+          },
+          "screen": {
+            "name": "validation-default.png",
+            "bytes": 71754,
+            "sha256": "d584ab75031bc5bba4c913b00fe584a22ebca21eb58ea84f12af07c6ce3e2088",
+            "gitBlob": "7ff4759eaa681f538da8339d60c04c240a062e4f"
+          }
+        },
+        {
+          "lane": "A1",
+          "receipt": {
+            "name": "receipt.json",
+            "bytes": 2883606,
+            "sha256": "2a47a59c49b4e5110baecbe58eb7df83a1275aae0696b40701389b03ef488814",
+            "gitBlob": "2d6dfc5b44cb88b11a90af87621ca7fb6784c1a5"
+          },
+          "checks": 2097,
+          "archive": {
+            "name": "kz-icon-320-A1.zip",
+            "bytes": 2227720,
+            "sha256": "9c4eabce4887157eda609c9e8be48d917c4148c0e6dd3efbd3961590b819ccbb",
+            "gitBlob": "f50e2e4b583e414b856cf5df8c3de86b586ff907"
+          },
+          "screen": {
+            "name": "validation-default.png",
+            "bytes": 70774,
+            "sha256": "a0835b33dcbf27256d25eac2b57e81d29c83fb1adc34f0122495b8226739ab70",
+            "gitBlob": "bb554b6bac2145992862681e858b11546653a528"
+          }
+        }
+      ]
+    },
+    "390": {
+      "cross": {
+        "name": "cross-390.json",
+        "bytes": 409125,
+        "sha256": "9bfaa3ef7acfd3b7a73a8878b4d3d6ee879a431804c08f65a6cbaecccb4d1222",
+        "gitBlob": "d4dbb642218cc0494e6c828248c56772fd96d4a5"
+      },
+      "crossChecks": 1114,
+      "crossPASS": 1114,
+      "initialMetrics": {
+        "listHeight": [
+          4507.9375,
+          4347.9375,
+          4507.9375
+        ],
+        "firstHeight": [
+          96.9375,
+          92.9375,
+          96.9375
+        ],
+        "firstMetadataRows": [
+          1,
+          1,
+          1
+        ],
+        "effectiveSectionHeight": [
+          4507.9375,
+          4379.9375,
+          4507.9375
+        ],
+        "legendHeight": 18,
+        "listGain": 128.0,
+        "firstGain": 4.0,
+        "completeView": [
+          2,
+          2,
+          2
+        ],
+        "actualScroll": [
+          [
+            0,
+            605,
+            4912,
+            319,
+            319
+          ],
+          [
+            0,
+            605,
+            4784,
+            319,
+            319
+          ],
+          [
+            0,
+            605,
+            4912,
+            319,
+            319
+          ]
+        ]
+      },
+      "controlArchive": {
+        "name": "kz-icon-390-control.zip",
+        "bytes": 14056,
+        "sha256": "c4fea6b42e289efb43480e25f4e0beb3b532fadf94e8ebbe9ebd913f394bd76f",
+        "gitBlob": "d6e8c108ee6c0e93f4374b03a3f0ce4b4bfe9d7e"
+      },
+      "lanes": [
+        {
+          "lane": "A0",
+          "receipt": {
+            "name": "receipt.json",
+            "bytes": 2824834,
+            "sha256": "0891fa61720bee9c270da50aead0bd9b980eb7e07e9d57a0c25968bcf58da535",
+            "gitBlob": "039862875e52486acebb3260483a0e9956003168"
+          },
+          "checks": 2097,
+          "archive": {
+            "name": "kz-icon-390-A0.zip",
+            "bytes": 2468881,
+            "sha256": "89043ffb8c3535fb4f12af62bb511e3ae8eb9ce96e0848af35e69da7ce67db95",
+            "gitBlob": "e3b638b8100b4c88a843659ebc0f42ba3533a05e"
+          },
+          "screen": {
+            "name": "validation-default.png",
+            "bytes": 94271,
+            "sha256": "cdab1b2c687965e230adb94ca610f73f1d4a3daa794e1f0d3ddf19b76acc5110",
+            "gitBlob": "f5b926c4ec7c316bb760545082a2dc55c8ae7dbf"
+          }
+        },
+        {
+          "lane": "B",
+          "receipt": {
+            "name": "receipt.json",
+            "bytes": 2766296,
+            "sha256": "f41d3573ced80a59c3e1ef7873c9725f9805cda78de5332908db909842958fb4",
+            "gitBlob": "3a3183b385d3e26a10ca98ea317d424c83185324"
+          },
+          "checks": 2122,
+          "archive": {
+            "name": "kz-icon-390-B.zip",
+            "bytes": 2453125,
+            "sha256": "16afc2c92a2e9ca13c790da479673725a39f505a3fc946bb96bcef121c3ed7ee",
+            "gitBlob": "8bf4107a88cfbe1f2c0e9820b44a809628fee6c5"
+          },
+          "screen": {
+            "name": "validation-default.png",
+            "bytes": 91139,
+            "sha256": "ffa53d1fbd0b1eff2f109da3f13951fdcc46f95c9028b2d5f5d27e91a66b0783",
+            "gitBlob": "0f4a240c3879dc1f03bb5418cbd7e1b931828348"
+          }
+        },
+        {
+          "lane": "A1",
+          "receipt": {
+            "name": "receipt.json",
+            "bytes": 2824834,
+            "sha256": "55ed6270d80f82454480c4bf6b2bac6669458fc222f11168a9f67a4ad36f318d",
+            "gitBlob": "2c14935fa75f3d37572867c2785b1f4a04d604b2"
+          },
+          "checks": 2097,
+          "archive": {
+            "name": "kz-icon-390-A1.zip",
+            "bytes": 2468060,
+            "sha256": "293454d7caadbf5c67cad3313cea68a1f4ea3f0674a45dc5aa9bca67c5a96fb5",
+            "gitBlob": "d0e3bcfa37400ae5629a25225201c913156024e3"
+          },
+          "screen": {
+            "name": "validation-default.png",
+            "bytes": 94263,
+            "sha256": "92322acecf6fab7d619ca2fdee4c6b6202446cef5b0f86c4ef39304d02561a86",
+            "gitBlob": "be0706ab9f28b50435971e2c85b249816c524a17"
+          }
+        }
+      ]
+    },
+    "1440": {
+      "cross": {
+        "name": "cross-1440.json",
+        "bytes": 409988,
+        "sha256": "cf610a745417cac1c65292ffdb12132598da70a125230aa12c1aaef4ba68ff3f",
+        "gitBlob": "1d268392a4307bdbebe8718e8db6f5aa6e285d58"
+      },
+      "crossChecks": 1114,
+      "crossPASS": 1114,
+      "initialMetrics": {
+        "listHeight": [
+          4676.25,
+          4516.25,
+          4676.25
+        ],
+        "firstHeight": [
+          95.5,
+          91.5,
+          95.5
+        ],
+        "firstMetadataRows": [
+          1,
+          1,
+          1
+        ],
+        "effectiveSectionHeight": [
+          4676.25,
+          4548.25,
+          4676.25
+        ],
+        "legendHeight": 18,
+        "listGain": 128.0,
+        "firstGain": 4.0,
+        "completeView": [
+          5,
+          5,
+          5
+        ],
+        "actualScroll": [
+          [
+            0,
+            778,
+            5069,
+            311,
+            311
+          ],
+          [
+            0,
+            778,
+            4941,
+            311,
+            311
+          ],
+          [
+            0,
+            778,
+            5069,
+            311,
+            311
+          ]
+        ]
+      },
+      "controlArchive": {
+        "name": "kz-icon-1440-control.zip",
+        "bytes": 14100,
+        "sha256": "f94fef149661b70f02ab334cf5359532768f3a08a803efe32edfe0db61dbb9ce",
+        "gitBlob": "8d8b9c39f945252879c1cf08542928497af77eda"
+      },
+      "lanes": [
+        {
+          "lane": "A0",
+          "receipt": {
+            "name": "receipt.json",
+            "bytes": 2822449,
+            "sha256": "dcb70ea40aaabf91dd386867c272fbe70e455a94c81353665329c38d78f5a1eb",
+            "gitBlob": "ca8ae4c58b102c476ad5328d97100b8c12c3e149"
+          },
+          "checks": 2097,
+          "archive": {
+            "name": "kz-icon-1440-A0.zip",
+            "bytes": 5610576,
+            "sha256": "37d39c7111317b84c0d288a441b5a4b8416086f17d54c0901c5f952e4f33fad8",
+            "gitBlob": "54119b0ce819169543defacffa370a6e5213a6a4"
+          },
+          "screen": {
+            "name": "validation-default.png",
+            "bytes": 300362,
+            "sha256": "98b8760ff399e9d406e150ddbd828c5cff0a9521b47621ce86f11e0bfd9a4350",
+            "gitBlob": "62a309e78a2c1299221e26f3528e335078105e73"
+          }
+        },
+        {
+          "lane": "B",
+          "receipt": {
+            "name": "receipt.json",
+            "bytes": 2765894,
+            "sha256": "f029ada6477a8d46c54102c2bf748314fdba26881225dc5aa7a570ead8411529",
+            "gitBlob": "b0bf8e4eb488edf2db3fcb6bec3e39900c47a2f9"
+          },
+          "checks": 2122,
+          "archive": {
+            "name": "kz-icon-1440-B.zip",
+            "bytes": 5575724,
+            "sha256": "04d021c4517e18dd942ec83edcd8d47d087dfc5b36da2f38bdc85a39e74d729f",
+            "gitBlob": "d858706357c7710afc9bc3efb42906cd67f2e54d"
+          },
+          "screen": {
+            "name": "validation-default.png",
+            "bytes": 297095,
+            "sha256": "b976875644db4016201ca3248ba5c617d4204b76b479c73d2aee70f5a5f8b90e",
+            "gitBlob": "8a15617b90188f440d0dfbcc271c3ca5b46909e8"
+          }
+        },
+        {
+          "lane": "A1",
+          "receipt": {
+            "name": "receipt.json",
+            "bytes": 2822449,
+            "sha256": "7f25be36336f76e2d46d8cd6334c4d71c8cb9d2642abebf48f7b3f61c130d6db",
+            "gitBlob": "03ff97b4edf953f59dba91fc375d0bdb47f3e2a8"
+          },
+          "checks": 2097,
+          "archive": {
+            "name": "kz-icon-1440-A1.zip",
+            "bytes": 5610794,
+            "sha256": "86cc702d2be4fc41c563f364011fccc89bf569775aea62ecadf68a46967deb90",
+            "gitBlob": "e5a659b3e4e71654bfd67d2d80dcc4dcf6d43036"
+          },
+          "screen": {
+            "name": "validation-default.png",
+            "bytes": 300354,
+            "sha256": "e23ffa50836b6d9b1025622c8acb06592123bf85a8ff7d943d1676b995dc0fb3",
+            "gitBlob": "95df521e964e419b525c2be2d38f9754cc2a1c79"
+          }
+        }
+      ]
+    },
+    "1281": {
+      "cross": {
+        "name": "cross-1281.json",
+        "bytes": 409988,
+        "sha256": "95f301f2e9a6b867bccbea4b374a626746b35494b1358e89b2658364488f29a3",
+        "gitBlob": "4b36070d2a20bf7d3ed4dc961573119bbd898c71"
+      },
+      "crossChecks": 1114,
+      "crossPASS": 1114,
+      "initialMetrics": {
+        "listHeight": [
+          4676.25,
+          4516.25,
+          4676.25
+        ],
+        "firstHeight": [
+          95.5,
+          91.5,
+          95.5
+        ],
+        "firstMetadataRows": [
+          1,
+          1,
+          1
+        ],
+        "effectiveSectionHeight": [
+          4676.25,
+          4548.25,
+          4676.25
+        ],
+        "legendHeight": 18,
+        "listGain": 128.0,
+        "firstGain": 4.0,
+        "completeView": [
+          5,
+          5,
+          5
+        ],
+        "actualScroll": [
+          [
+            0,
+            778,
+            5069,
+            311,
+            311
+          ],
+          [
+            0,
+            778,
+            4941,
+            311,
+            311
+          ],
+          [
+            0,
+            778,
+            5069,
+            311,
+            311
+          ]
+        ]
+      },
+      "controlArchive": {
+        "name": "kz-icon-1281-control.zip",
+        "bytes": 14101,
+        "sha256": "7f18f2618b0a0cbae320e8f8e4f61ce3c23a4224fcd38973ff4fc4e41282ac86",
+        "gitBlob": "5a261ed9eea99e0b63b16b7a3a967f55c2eba849"
+      },
+      "lanes": [
+        {
+          "lane": "A0",
+          "receipt": {
+            "name": "receipt.json",
+            "bytes": 2821147,
+            "sha256": "b04f55f5cb50e494e427c9d7ba46a2630eaa25a1c876314c627b0553e74feb94",
+            "gitBlob": "0e6dbcccd1df68a7513d3939481eb5ce8d9d9a29"
+          },
+          "checks": 2097,
+          "archive": {
+            "name": "kz-icon-1281-A0.zip",
+            "bytes": 5263817,
+            "sha256": "bb041482d03f640056db5ba627362906dbc8f48b703263594bd7cd35f4abe1c2",
+            "gitBlob": "02813edd3a00ba191b0df38830f6a4230c31640c"
+          },
+          "screen": {
+            "name": "validation-default.png",
+            "bytes": 271921,
+            "sha256": "6d2354efe49d2ccb5c461a00237930c205211814fc53a1b7d910135a09ae5006",
+            "gitBlob": "819e10511b6fd17d08a4ac29a3db8cdc81ee93f2"
+          }
+        },
+        {
+          "lane": "B",
+          "receipt": {
+            "name": "receipt.json",
+            "bytes": 2764580,
+            "sha256": "0fc99a85cfbfe96b3a046bdc3fedb2d5ee182052140fa352e4fe21f093f06f82",
+            "gitBlob": "b0be34a71ecb37451054f35b27daef36acc41146"
+          },
+          "checks": 2122,
+          "archive": {
+            "name": "kz-icon-1281-B.zip",
+            "bytes": 5231999,
+            "sha256": "9d28af63234e97add33e11cf5836f96c14ed167b532fc0367be3e5e8f3e15a48",
+            "gitBlob": "6226e8b0dec8f6557a6889d1153190b6c483e754"
+          },
+          "screen": {
+            "name": "validation-default.png",
+            "bytes": 268646,
+            "sha256": "eae0bc6213e980f475f8dc30e80b0304b3132d98bb367784f784ab6af38d6849",
+            "gitBlob": "1dc2ee7b1daac45f7cf0442e1417f0555e4f9e27"
+          }
+        },
+        {
+          "lane": "A1",
+          "receipt": {
+            "name": "receipt.json",
+            "bytes": 2821147,
+            "sha256": "f957d6a644a07523972ce0286f54bed5afcdaedf55f9b1c1586477e94c759109",
+            "gitBlob": "87c6bf07e1b539cf8c2bb95e2761c5f00f0b9cd7"
+          },
+          "checks": 2097,
+          "archive": {
+            "name": "kz-icon-1281-A1.zip",
+            "bytes": 5263906,
+            "sha256": "51caaf6759457bbc2bb1cb5cc0e184b0f50056fd7839ee29386194f0d3ee521b",
+            "gitBlob": "7f88e47b7e5398e15898e81d2d4018be43c26a47"
+          },
+          "screen": {
+            "name": "validation-default.png",
+            "bytes": 271921,
+            "sha256": "6d2354efe49d2ccb5c461a00237930c205211814fc53a1b7d910135a09ae5006",
+            "gitBlob": "819e10511b6fd17d08a4ac29a3db8cdc81ee93f2"
+          }
+        }
+      ]
+    }
+  },
+  "allLocalChecks": 25264,
+  "allCrossChecks": 4457
+}
