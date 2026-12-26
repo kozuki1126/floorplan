@@ -1,0 +1,32 @@
+{
+  "scope": "new exact distinct source SKU documentation only; original59 rows byte-identical; active read-only UI not model registry",
+  "pre": "69fa1e10696a5a2d69f25f2c04589266c1d794e5f09e397c1a2927052ee27ac1",
+  "post": "c7b464c3129be627d829bb5b4879c6a61a422f4d4bd8161d299dff3cfab1c077",
+  "row": {
+    "backlog_id": "BL-060",
+    "priority": "P0",
+    "family": "白W1800 3分割レジカウンター（BL-005/006関連別SKU）",
+    "need_scenarios": "ラーメン／ベーカリー／カフェ／小売",
+    "sample_quantity_range": "26原要求比較（直接14、別機能4、幅不足等8。必要量未確定）",
+    "maker": "ストア・エキスプレス",
+    "candidate_model": "61-830-21-2",
+    "nominal_width_mm": "1800",
+    "nominal_depth_mm": "600",
+    "nominal_height_mm": "1100",
+    "source_url": "https://www.store-express.com/shop/g/g61-830-21-2/",
+    "source_scope_status": "公式現SKU写真・公称W1800 D600 H1100、左＋中央連続収納W1156×579×648、右W568、広棚2／右棚1、3閉引出し・右錠、客側小天板D200、staff天板H900はfamily推定、6脚/棚絶対高/取付・鍵可動未確認。旧W1200拡大でない。",
+    "model_status": "blender_candidate_visual_hold",
+    "related_existing_preset": "BL-005/006 既存別SKU、26原レジ要求未充足。コンベア式等別機能。",
+    "next_gate": "2026-12-26独立Blender raw3LOD Near3168/Mid1832/Far480各5draw、原寸誤差≤0.000024mm、3棚/3引出し/右錠・広bay中仕切りなし・開口ray等PASS。固定staff/customer/正投影で形状参考、ノイズ/材質/細部全体外観HOLD。採用0f974674 read-only Workspace全26原対象＋非対象対照、320/390代表、105 phases/3630現画面チェック、35 A0/B/A1通常7原本バイト一致、全4172合格。幅残差/別機能/収納内寸仮比較は公称算術のみ、実収納通過・支持・接合/施工未認証。通常Asset/fixture登録・自動配置/数量/概算/要求充足なし。",
+    "catalog_reference_price_ex_tax_yen": "145000",
+    "catalog_price_observed_jst": "2026-12-26",
+    "catalog_price_scope": "公式現SKU税抜標準価格、配送・組立/施工・最終見積別。",
+    "candidate_archive": "evidence/20261226-checkout1800/raw-v010.zip",
+    "candidate_sha256": "b0622508eca634ea49d353181090444f66639d490945e1c2e45e109ca24d1ca4",
+    "integration_status": "raw_candidate_visual_hold_read_only_reference_development_integrated"
+  },
+  "actual_manifest": "1d48672806c63b6683172ddacee6f4dbc8fa759f",
+  "checks": 3630,
+  "full": 4172,
+  "assetLedgerUnchanged": true
+}
