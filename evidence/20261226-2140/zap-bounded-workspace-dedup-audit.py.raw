@@ -1,0 +1,56 @@
+import os, re, json, zipfile
+from pathlib import Path
+from collections import defaultdict
+w=Path('.').resolve();keys=['A25208','A25209','A18130','A18630','A18680','A82480'];rx={k:re.compile(r'(?<![A-Za-z0-9])'+k+r'(?![A-Za-z0-9])',re.I)for k in keys}
+meta=re.compile(r'(?:manifest|source|research|catalog|ledger|audit|readme|plan|report|metadata|model|validation|receipt|proof|scope|summary|index)',re.I)
+ext={'.ts','.tsx','.js','.mjs','.py','.json','.jsonl','.csv','.md','.txt','.yaml','.yml','.xml'}
+stats=defaultdict(int);hits=defaultdict(list);skips=[];seen=set();clones=[]
+def check(label,text,kind):
+ for k,p in rx.items():
+  m=p.search(text)
+  if m:hits[k].append({'kind':kind,'path':label,'snippet':text[max(0,m.start()-65):m.end()+75].replace('\n',' ')})
+def file(path):
+ try:
+  st=path.stat();key=(st.st_dev,st.st_ino)
+  if key in seen:return
+  seen.add(key); stats['uniqueFilesIndexed']+=1
+  rel=str(path.relative_to(w));check(rel,rel,'path')
+  if path.suffix.lower()=='.zip':
+   stats['zipIndexed']+=1
+   try:
+    with zipfile.ZipFile(path) as z:
+     count=0
+     for i in z.infolist():
+      if i.is_dir():continue
+      label=rel+'!'+i.filename;stats['membersIndexed']+=1;check(label,i.filename,'memberName')
+      name=Path(i.filename).name
+      if Path(name).suffix.lower() not in ext or not meta.search(name):continue
+      if i.file_size>500000 or count+i.file_size>1800000 or i.flag_bits&1 or(i.compress_size and i.file_size/i.compress_size>1000):stats['metadataSkipped']+=1;continue
+      data=z.read(i);count+=len(data);stats['metadataRead']+=1;check(label,data.decode('utf-8','replace'),'metadata')
+   except (zipfile.BadZipFile,OSError,RuntimeError,NotImplementedError) as e:stats['unreadableZIP']+=1;skips.append({'path':rel,'reason':type(e).__name__})
+  elif '.zip.part'in path.name or path.suffix.lower() in {'.7z','.tar','.gz'}:stats['splitOtherNotReconstructed']+=1
+  elif path.suffix.lower() in ext:
+   if st.st_size>4*1024*1024:stats['textSizeSkipped']+=1;return
+   stats['textRead']+=1;check(rel,path.read_bytes().decode('utf-8','replace'),'text')
+ except OSError as e:stats['unreadable']+=1;skips.append({'path':str(path.relative_to(w)),'reason':type(e).__name__})
+def walk(top):
+ for d,ds,fs in os.walk(top,followlinks=False):
+  ds[:]=[x for x in ds if x not in {'node_modules','.git','dist','__pycache__','.venv','venv'} and not (Path(d)/x).is_symlink()]
+  for f in fs:
+   p=Path(d)/f
+   if not p.is_symlink():file(p)
+for p in sorted(w.iterdir()):
+ if p.is_symlink():continue
+ if p.is_dir():
+  if (p/'package.json').is_file() and (p/'src').is_dir():clones.append(p);continue
+  walk(p)
+ else:file(p)
+# Prior isolated repository clones contain hardlinked evidence. Include evidence/docs/assets/pilots unique inode paths,
+# excluding current complete root already scanned by the official audit. This is metadata only.
+for p in clones:
+ if p.name=='vt-tbse-reservation-combined-current1088':continue
+ for sub in ('evidence','docs','assets/pilots','assets/catalog'):
+  q=p/sub
+  if q.is_dir():walk(q)
+r={'scope':'workspace distinct artifacts plus prior repo clone evidence/docs/catalog/pilots; inode dedup; current repo scanned separately official tool; no nested archives expanded','stats':dict(stats),'clonesEnumerated':len(clones),'unreadable':skips,'results':{k:{'count':len(hits[k]),'hits':hits[k]}for k in keys},'limits':['bounded ZIP manifest-like text only; file/member names indexed; split and nested archives not decoded','case-insensitive exact literals, not aliases; symlinks skipped','node_modules and generated dist skipped; source of current repo separate exact audit','hits are leads, absence not universal proof']}
+print(json.dumps(r,ensure_ascii=False))
