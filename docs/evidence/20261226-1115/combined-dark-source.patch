@@ -1,0 +1,22 @@
+--- a/src/components/TenantEntranceRevealDetailDownload.tsx
++++ b/src/components/TenantEntranceRevealDetailDownload.tsx
+@@ -100,7 +100,7 @@
+     {options.ceilings.length>0&&<label className="field"><span>登録天井</span><select aria-label="入口壁詳細 登録天井" style={selectStyle} value={draft.ceilingId} onChange={e=>update({ceilingId:e.target.value})}><option value="">選択</option>{options.ceilings.map(c=><option key={c.id} value={c.id}>{c.name} ({c.id})</option>)}</select></label>}
+    </div>}
+    <p id={id} role="status" data-role="tenant-entrance-detail-status" data-reason={prepared&&!prepared.ok?prepared.reason:undefined}>{prepared?.ok?'A3・1:20 ／ 登録設計・施工未認証':reasonText(prepared&&!prepared.ok?prepared.reason:'detail-current-edge-hold')+'（出力なし）'}</p>
+-   <button type="button" style={{minHeight:44,width:'100%'}} aria-describedby={id} disabled={!prepared?.ok||disabled} onClick={save}>登録入口壁 詳細図（SVG・参考）を保存</button>
++   <button type="button" className="secondary" style={{minHeight:44,width:'100%'}} aria-describedby={id} disabled={!prepared?.ok||disabled} onClick={save}>登録入口壁 詳細図（SVG・参考）を保存</button>
+    {liveFeedback&&<p role="status">{liveFeedback}</p>}
+    <details><summary style={{minHeight:44}}>参照条件</summary><p>源検査の固定条件：station 2800mm／共用側距離 3900mm／視野60°／16:9。描画や図面寸法には使いません。貸主承認・施工・実通行幅・規格適合未確認。通常図面とは別です。</p></details>
+   </section>}
+--- a/src/components/TenantFrontageAuthoring.tsx
++++ b/src/components/TenantFrontageAuthoring.tsx
+@@ -92,7 +92,7 @@
+  }
+  return <section className="tenant-frontage-authoring" aria-label="テナント正面案の編集">
+   <h3>正面案の作成・編集（概念）</h3><p>施設規約、所有者承認、施工、防火、開閉は未確認。通常図面・数量・BOMに反映しません。</p>
+-  <button ref={opener} type="button" disabled={isOpen||!probe?.ok} onClick={open}>{probe?.ok&&!probe.session.isNew?'選択辺の正面案を編集':'選択辺に正面案を作成'}</button>
++  <button ref={opener} type="button" className="secondary" style={{minHeight:44}} disabled={isOpen||!probe?.ok} onClick={open}>{probe?.ok&&!probe.session.isNew?'選択辺の正面案を編集':'選択辺に正面案を作成'}</button>
+   {!session&&probe&&!probe.ok&&<p>{issueText[probe.issue]}</p>}
+   {session&&<dialog ref={dialog} className="tenant-frontage-workbench" aria-label="テナント正面案ワークベンチ" onCancel={e=>{e.preventDefault();cancel();}} onKeyDown={e=>e.stopPropagation()}>
+    <header className="tenant-workbench-header">

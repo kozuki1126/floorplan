@@ -1,0 +1,36 @@
+# Noodle equipment source comparison / seven original ramen gaps (static proposal)
+2026-12-26 JST. No implementation adoption, no price/quantity/geometry/placement/fulfillment, no operational, utility, installation or construction compliance.
+
+## Source facts (all nominal body W,D,H in mm)
+|SKU|Body|Type|Baskets|Tank L|Drawn raised top|Door front swing|Notes|
+|---|---|---|---:|---:|---:|---:|---|
+|MREY-L06|600×600×800|electric side auto|6|40|1215|430|source 06787: 855+360; isolated raw pass/visual HOLD, not registered|
+|MREY-L04W|400×600×800|electric rear auto, pair lift|4|28|unknown|380|source 06800: lift upper endpoint depicted but no numerical ordinate; not infer from another SKU|
+|MREY-L04|600×450×800|electric side auto|4|28|1215|430|source 06786: 855+360; not a scaled L04W|
+|MREY-06|450×600×800|electric manual (no auto lift)|6|40|not applicable|430|source06782: curved supply tube rises above backguard without marked highest extent, prior 1040 estimate remains HOLD|
+|MRY-CL06|600×700×800|gas side auto|6|48|1190|not measured|source06797: 850+340; exhaust1145 separate, previously registered reference not proof of equivalence|
+All five backguard source height150 → nominal BG top950. High lift/door travel separate source facts, not guaranteed installed bounding envelope or operating clearance. Source drawings are 2024.10, exact SKU; product photos/operating descriptions are manufacturer facts and not testing.  MREY-L04W manufacturer describes two baskets moving together by rear lift, not individual six-basket workflow; no throughput or service capacity inference.
+
+Sources:
+- [Manufacturer auto range](https://www.maruzen-kitchen.co.jp/product/warmer-all/boiled-noodle-machine/item-noodle_ddy_010/) current exact table and L04W paired arrangement; [manual range](https://www.maruzen-kitchen.co.jp/product/warmer-all/boiled-noodle-machine/item-noodle_ddy_020/).
+- Exact source drawing [L06](https://www.maruzen-kitchen.co.jp/pdf/syouninzu/MREY-L06.pdf), [L04W](https://www.maruzen-kitchen.co.jp/pdf/syouninzu/MREY-L04W.pdf), [L04](https://www.maruzen-kitchen.co.jp/pdf/syouninzu/MREY-L04.pdf), [manual06](https://www.maruzen-kitchen.co.jp/pdf/syouninzu/MREY-06.pdf), [gas CL06](https://www.maruzen-kitchen.co.jp/pdf/syouninzu/MRY-CL06.pdf) visually inspected; all source facts separated from estimated model dimensions. L06 evidence raw Studio archive 5da9b6e91fc1c0287267703179afc9c64ae0b791, visual HOLD. KZ prior mount HOLD unaffected.
+- Manufacturer prices deliberately omitted from comparison, existing reference prices/BOM and design estimates unchanged. No vendor contact.
+
+## Exact scope and arithmetic
+Existing seven source samples ramen-quick, ramen-bs096-width-trial, ramen-fryer-extension, ramen-hr120bt-cold-access-trial, ramen-mihl10-reference-trial, ramen-mrycl06-fixed-trial, ramen-vtb20-estimated-ticket-trial all original source gap BL022 key noodle priority P0 state unplaced (runtime unplaced-reference), rect [1550,250,900,650]. ramen-quick no candidate field; six others exact unregistered label MREY参考・未登録. Original 7×11 m H2700, 5 gaps each. Exact original source versions and actual source ID/level/project scope are guarded. The rectangle and reservation are not product geometry. Original gap has no specified automatic function, basket count, heat source, facility services, or raised height requirement. Compare signed difference (reservation nominal W/D minus product nominal W/D), no 'fit' status.
+
+|SKU|Actual original W900 D650 differences|Synthetic W500 D650 differences|Synthetic minimum6 basket difference|Synthetic automatic class|
+|---|---|---|---:|---|
+|L06|+300,+50|−100,+50|0|automatic|
+|L04W|+500,+50|+100,+50|−2|automatic pair lift|
+|L04|+300,+200|−100,+200|−2|automatic|
+|manual06|+450,+50|+50,+50|0|not automatic|
+|gas CL06|+300,−50|−100,−50|0|automatic, different heat source|
+
+Synthetic example 500×650/minimum6 baskets/automatic is explicitly fabricated QA reference, never original source data or a proposed remodel. No candidate simultaneously satisfies even these arithmetic/attribute conditions, and even if one did, no physical suitability conclusion. Heat source/utility/capacity unknown in both cases. No rounding, orientation change, resize, auto swap or support admission.
+
+## Implementation proposal
+Two independent new pure lib/test files (no existing code change): {"src/lib/noodlePlanningComparison.ts":"194c16c506e4ac4b95377f1375abe58d8f0c661b","src/lib/noodlePlanningComparison.test.ts":"13b0a103e5590edb06c3c56cc4efc4351916e60a"}.
+- Use built-in original source-version + selected exact gap and active ground level + original-layout status; altered/stale/wrong source or dimensions returns HOLD with no figures, unrelated returns null. Package returns frozen manufacturer rows and non-mutating comparison; no application/registry/BOM/geometry/export/ordinary price hook. Explicit false flags fulfill/admit/contribute/installed. Source hash is comparison scope, not trust/admission.
+- UI next, separate approval: selected noodle gap only compact folded native Details, summary "麺ゆで機：寸法・方式比較（参考）", real W900×650 always called "設計仮予約"; rows display body W×D×H and signed residual, basket count/auto/manual/gas/electric; expansion includes source drawing/vertical/door facts, raised not dimensioned unknown visible. Separate nested "合成例 500×650・自動6籠" default closed; no green pass check, no fake requirement on actual. Use short "差 W−100" or "2籠不足" only synthetic and retain unresolved actual. Full source IDs and status accessible keyboard, 44px mobile, no additional rectangle/placement. For source unknown/missing/edited HOLD, hide source-number section, never mutation. This is planning metadata not a replacement selection. 
+- QA target: 7 exact original fixture samples load, 5 gaps per sample and same rectangle, source label/version, pure signed rows, synthetic outcomes, stale and wrong scope, document raw JSON equality. Independent current adopted snapshot, maxWorkers1 + app tsc after root approval. Later UI actual 1440/390/320 same original source imports, screen/keyboard/details open/closed, synthetic distinct, no auto filling, no cost/quantity/fixture/normal JSON/SVG/DXF/CSV changes, no overflow. Existing MRY placed in trial still separate from its unfilled demand. No model or prices added; no user data changes. Source-only prototype static, not executed.
