@@ -1,0 +1,71 @@
+/* Known touch and desktop widths when the existing rule-ID toggle is present.
+   Preserve DOM/keyboard order: rule ID first, then current-level / building. */
+@media (max-width: 480px), (min-width: 1281px) {
+  .validation > .validation-scope-compact {
+    position: relative;
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    align-items: stretch;
+    gap: 6px;
+    padding-block: 6px;
+  }
+
+  .validation > .validation-scope-compact > .validation-rule-id-header {
+    align-items: stretch;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    gap: 0;
+    min-width: 0;
+  }
+
+  /* Only duplicate visible heading/current scope is visually compacted.
+     They remain in the accessibility tree; complete scope is visibly
+     repeated in the unchanged following score live region. */
+  .validation > .validation-scope-compact > .validation-rule-id-header > h2,
+  .validation > .validation-scope-compact > .validation-rule-id-header > .rule-tag {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .validation > .validation-scope-compact > .shape-actions {
+    grid-template-columns: repeat(2, minmax(44px, 1fr));
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .validation > .validation-scope-compact > .shape-actions > button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .validation > .validation-scope-compact + .score-row {
+    padding: 6px 8px;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .validation > .validation-scope-compact + .score-row > .score-ring {
+    flex: none;
+    padding: 4px 8px;
+  }
+
+  .validation > .validation-scope-compact + .score-row > .score-summary {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .validation > .validation-scope-compact + .score-row > .score-summary .rule-tag {
+    display: inline;
+    margin-top: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "scope": "Development-only compact validation header; independently gated UI geometry/accessibility, ordinary output invariance, and regression; no deployment or AAA certification",
+  "oldSource1065Build": "38dcafcc55f1cabf763fe3dab9ff4929c1612c71eb78bebef0ca17480dc2c1f7",
+  "candidate1067Build": "92bb1d3fbc89193eae99c780a16d9d3427cb84b2ed29c0e81223a1c4bc8cb843",
+  "priorStrict1281HOLD": "8dd3b0d2438476bc393857594d79d8521bfb0295 records retained; A1 unrelated boundary difference not reclassified",
+  "baselineCalibration": {
+    "scope": "UI/JSON only; candidate not open; 5 independent baseline",
+    "local": 10870,
+    "cross": 31,
+    "frozenObserved64": 64,
+    "maxEncoded": 3,
+    "otherPixels": 0,
+    "frozenGit": "a38b4549be1d8ac247731980316b3ad07ab7d2d7"
+  },
+  "desktop1440": {
+    "local": 6513,
+    "cross": 124,
+    "ordinary7RawExact": true,
+    "headerDelta": -84,
+    "complete": [
+      5,
+      6
+    ]
+  },
+  "desktop1281": {
+    "priorOrdinary7RawExact": true,
+    "priorStrictHOLD": true,
+    "newCalibratedUiJsonLocal": 6525,
+    "newCalibratedCross": 118,
+    "observedFrozenOnly": true,
+    "headerDelta": -84,
+    "complete": [
+      5,
+      6
+    ]
+  },
+  "mobile": {
+    "oldSourceSameRuntime": "all TSX exact and only CSS comment/media adds min-width1281; test-only other change",
+    "oldProofLocal": 25890,
+    "oldProofCross": 442,
+    "oldNormal7Exact": true,
+    "newUiJsonDirectLocal": 8678,
+    "newCross": 40,
+    "newPanelPixelsExact": true,
+    "normal320": [
+      -96,
+      1,
+      2
+    ],
+    "normal390": [
+      -96,
+      2,
+      3
+    ],
+    "long320": [
+      -141,
+      0,
+      1
+    ],
+    "long390": [
+      -159,
+      1,
+      2
+    ]
+  },
+  "middle768_1280": {
+    "local": 13026,
+    "cross": 226,
+    "viewportPixelExact": true,
+    "uiJsonExact": true
+  },
+  "full": {
+    "suites": 397,
+    "tests": 4181,
+    "docIndexes": 316,
+    "broken": 0,
+    "logGit": "2a8187ed6662d14a1a62a0a3c7c5d70845683c31"
+  },
+  "noRule": "SSR only; no public zero-rule input verified",
+  "notClaimed": [
+    "new mobile seven ordinary downloads not repeated (previous mobile source and identical declarations plus new direct evidence)",
+    "full-screen pixel strict historical HOLD remains",
+    "production deployment",
+    "formal standards conformity"
+  ]
+}

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import './ValidationRuleIdCompact.css';
 import './ValidationGoldenRepairDisclosure.css';
 import './ValidationLocationDensity.css';
+import './ValidationHeaderCompact.css';
 import { AlertTriangle, CheckCircle2, Crosshair, Info, OctagonAlert, WandSparkles } from 'lucide-react';
 import type { ValidationIssue, ValidationResult } from '../types';
 import type { AnalysisScopeInfo } from '../lib/analysis';
@@ -66,7 +67,7 @@ export function ValidationPanel({ result, pending = false, scope, onScopeChange,
 
   return (
     <div className="validation">
-      <section className="panel-block" aria-label="検証範囲">
+      <section className={hasRuleIds ? 'panel-block validation-scope-compact' : 'panel-block'} aria-label="検証範囲">
         <div className={hasRuleIds ? 'block-header validation-rule-id-header' : 'block-header'}><h2>検証範囲</h2><span className="rule-tag">{scope.label}</span>
           {hasRuleIds && <button type="button" className={showRuleIds ? 'secondary active validation-rule-id-toggle' : 'secondary validation-rule-id-toggle'} aria-label="検証ルールIDを表示" aria-pressed={showRuleIds} data-role="validation-rule-id-toggle"
             onKeyDown={event => { if (event.code === 'Space') event.stopPropagation(); }}
