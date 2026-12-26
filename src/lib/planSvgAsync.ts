@@ -22,6 +22,8 @@ export interface DrawingPdfPerformanceTelemetry {
   rasterDurationMs: number;
   rasterPhasesMs?: { draw: number; rasterise: number; rgb: number; deflate: number };
   pdfDurationMs: number;
+  /** Explicit exact-repeat cache diagnostic. Zero raster/PDF time means actual reuse only when state is hit. */
+  repeatCache?: { state:'hit'|'miss'|'ineligible'; retainedBytes:number; preparationMs:number };
   totalDurationMs: number;
   coordinationDurationMs: number;
   error?: string;
@@ -188,6 +190,7 @@ export class PlanSvgWorkerClient {
         buildDurationMs: response.buildDurationMs,
         rasterDurationMs: response.rasterDurationMs,
         ...(response.rasterPhasesMs ? { rasterPhasesMs: response.rasterPhasesMs } : {}),
+        ...(response.repeatCache ? { repeatCache: response.repeatCache } : {}),
         pdfDurationMs: response.pdfDurationMs,
         totalDurationMs,
         coordinationDurationMs: Math.max(0, totalDurationMs - workerDurationMs),

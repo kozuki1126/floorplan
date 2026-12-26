@@ -1,14 +1,22 @@
 /// <reference lib="webworker" />
 
-import { buildPlanSvg, PLAN_SVG_FONT_FAMILY, PLAN_SVG_SIZE } from './planSvg';
+import { buildPlanSvg, PLAN_SVG_FONT_FAMILY, PLAN_SVG_SIZE, PLAN_SVG_PHYSICAL_SIZE } from './planSvg';
 import { buildA3DrawingPdfBuffer, rgbaToRgb, canEmbedDraftJpPlanFont, canEmbedDraftJpTitlePlanFont } from './planPdfWorker';
 import { grayscalePlanPreview } from './planGrayPreview';
 import { splitOverallDimensionsForPdf } from './planPdfVectorDimensions';
 import { splitNonrectOverallDimensionsForPdf,nonrectVectorStrokeBands,nonrectVectorBandsAreClear } from './planPdfNonrectDimensions';
 import type { PlanExportWorkerRequest, PlanExportWorkerResponse } from './planSvgWorkerProtocol';
 import { collectImageHrefs, parseSvg, renderSvgToContext } from './svgCanvasRenderer';
+import { ExactA3RepeatCache,makeExactA3RepeatKey } from './exactA3RepeatCache';
 
 const workerScope = self as DedicatedWorkerGlobalScope;
+// Worker-local, one completed exact normal-A3 PDF. Does not persist beyond worker teardown.
+const repeatCache=new ExactA3RepeatCache();
+let warmupCompleted=false;
+const fontSet=(workerScope as unknown as {fonts?:{status:string;addEventListener:(name:string,listener:()=>void)=>void}}).fonts;
+let fontEpochObserved=false;
+try{if(fontSet){for(const name of ['loading','loadingdone','loadingerror'])fontSet.addEventListener(name,()=>repeatCache.clear());fontEpochObserved=true;}}catch{/* no cache when font lifecycle cannot be observed */}
+
 
 /** Native zlib (PDF FlateDecode) compression; far faster than a JS deflate of 24 MB RGB. */
 async function deflate(bytes: Uint8Array): Promise<Uint8Array> {
@@ -57,7 +65,9 @@ workerScope.onmessage = async (event: MessageEvent<PlanExportWorkerRequest>) => 
   const startedAt = performance.now();
   if (request.kind === 'warmup') {
     try {
+      repeatCache.clear();
       warmFontCaches();
+      warmupCompleted=true;
       workerScope.postMessage({ id: request.id, kind: 'warmup', ok: true, durationMs: performance.now() - startedAt } satisfies PlanExportWorkerResponse);
     } catch (error) {
       workerScope.postMessage({ id: request.id, kind: 'warmup', ok: false, message: error instanceof Error ? error.message : String(error) } satisfies PlanExportWorkerResponse);
@@ -65,6 +75,7 @@ workerScope.onmessage = async (event: MessageEvent<PlanExportWorkerRequest>) => 
     return;
   }
   const { id, document, options } = request;
+  let cacheTicket:ReturnType<ExactA3RepeatCache['begin']>|undefined;
   try {
     const svg = buildPlanSvg(document, options);
     const buildDurationMs = performance.now() - startedAt;
@@ -92,11 +103,26 @@ workerScope.onmessage = async (event: MessageEvent<PlanExportWorkerRequest>) => 
     const split=rectangular??nonrect;
     if(request.vectorDimensionsPreview && !split)throw new Error('外形の直線寸法を検証できません。通常のA3 PDFをご利用ください。');
     const root=split?.rasterRoot??parsedRoot;
-    const images = await decodeRasterImages(collectImageHrefs(root));
-    const canvas = new OffscreenCanvas(
-      Math.round(PLAN_SVG_SIZE.width * 2.4),
-      Math.round(PLAN_SVG_SIZE.height * 2.4),
-    );
+    const hrefs=collectImageHrefs(root);
+    const width=Math.round(PLAN_SVG_SIZE.width * 2.4),height=Math.round(PLAN_SVG_SIZE.height * 2.4);
+    const background=request.grayZoningPreview?'#fbfbfb':'#fcfbf7';
+    let key:ReturnType<typeof makeExactA3RepeatKey>=null;
+    // Existing vector/oblique/grayscale paths always bypass completed normal-PDF reuse.
+    try{if(!request.vectorDimensionsPreview&&!request.grayZoningPreview&&!nonrect)key=makeExactA3RepeatKey({request,svg:previewSvg,imageCount:hrefs.length,width,height,
+      physicalWidthMm:PLAN_SVG_PHYSICAL_SIZE.widthMm,physicalHeightMm:PLAN_SVG_PHYSICAL_SIZE.heightMm,scale:2.4,background,fontFamily:PLAN_SVG_FONT_FAMILY,
+      fontReady:fontEpochObserved&&warmupCompleted&&fontSet?.status==='loaded'});}catch{ /* unsupported key; keep normal render */ }
+    cacheTicket=repeatCache.begin(key,performance.now());
+    const cachePreparationMs=performance.now()-rasterStartedAt;
+    if(cacheTicket.hit){
+      const buffer=cacheTicket.hit;
+      const repeat=repeatCache.finish(cacheTicket,null,performance.now());
+      const response:PlanExportWorkerResponse={id,kind:'a3-pdf',ok:true,buffer,buildDurationMs,rasterDurationMs:0,pdfDurationMs:0,
+        repeatCache:{...repeat,preparationMs:cachePreparationMs}};
+      workerScope.postMessage(response,[buffer]);
+      return;
+    }
+    const images = await decodeRasterImages(hrefs);
+    const canvas = new OffscreenCanvas(width,height);
     // CPU-backed and opaque: the pixels are read back once for PDF embedding.
     const context = canvas.getContext('2d', { alpha: nonrect!==null, willReadFrequently: true });
     if (!context) throw new Error('Offscreen Canvas 2D context unavailable');
@@ -115,7 +141,7 @@ workerScope.onmessage = async (event: MessageEvent<PlanExportWorkerRequest>) => 
     renderSvgToContext(context, root, {
       width: canvas.width,
       height: canvas.height,
-      background: request.grayZoningPreview ? '#fbfbfb' : '#fcfbf7',
+      background,
       images,
       createCanvas: (width, height) => new OffscreenCanvas(width, height),
     });
@@ -139,6 +165,7 @@ workerScope.onmessage = async (event: MessageEvent<PlanExportWorkerRequest>) => 
     const metadata=nonrect?{...request.metadata,subject:'Derived A3 concept drawing; six checked nonrectangular external bounding dimension strokes native; labels, scale bar and all other content raster; not certified'}:request.metadata;
     const buffer = buildA3DrawingPdfBuffer({ width: canvas.width, height: canvas.height, flateRgb }, request.creationDate, metadata, split?.vectorLines??[],split?.vectorLabels??[],split?.vectorRects??[]);
     const pdfDurationMs = performance.now() - pdfStartedAt;
+    const repeat=repeatCache.finish(cacheTicket,buffer,performance.now());
     const response: PlanExportWorkerResponse = {
       id,
       kind: 'a3-pdf',
@@ -148,9 +175,11 @@ workerScope.onmessage = async (event: MessageEvent<PlanExportWorkerRequest>) => 
       rasterDurationMs,
       rasterPhasesMs,
       pdfDurationMs,
+      repeatCache:{...repeat,preparationMs:cachePreparationMs},
     };
     workerScope.postMessage(response, [buffer]);
   } catch (error) {
+    repeatCache.fail(cacheTicket);
     const response: PlanExportWorkerResponse = {
       id,
       kind: request.kind,

@@ -51,6 +51,8 @@ export interface DrawingPdfWorkerSuccess {
   /** Diagnostic split of rasterDurationMs. */
   rasterPhasesMs?: { draw: number; rasterise: number; rgb: number; deflate: number };
   pdfDurationMs: number;
+  /** Explicit exact-repeat cache diagnostic. Zero raster/PDF time means actual reuse only when state is hit. */
+  repeatCache?: { state:'hit'|'miss'|'ineligible'; retainedBytes:number; preparationMs:number };
 }
 
 export interface PlanExportWarmupSuccess {
