@@ -1,0 +1,27 @@
+/* Only the eight non-interactive facade readout tiles. Keep both live-status
+ * groups, value-first source text/order, existing typography and all full text.
+ * Long values may wrap naturally; no truncation, hidden overflow or font shrink. */
+.view-panel > [data-role="facade-elevation-summary"] > .facade-design-kpis {
+  gap: 4px;
+}
+.view-panel > [data-role="facade-elevation-summary"] > .facade-design-kpis > span {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2px 5px;
+  min-width: 0;
+  padding: 4px 6px;
+  overflow-wrap: anywhere;
+}
+.view-panel > [data-role="facade-elevation-summary"] > .facade-design-kpis > span > strong {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+/* Local desktop size correction; the existing coarse-pointer 44px remains
+ * unchanged. Do not change other fields or the native select semantics. */
+.view-panel > [data-role="facade-elevation-summary"] > label.field > select {
+  min-height: 44px;
+}

@@ -1,5 +1,6 @@
 import { isBuiltinAssetStorageKey } from '../lib/builtinAssets';
 import './ViewPanelLevelAttributes.css';
+import './ViewPanelFacadeKpiCompact.css';
 import {ViewSectionBoxControls} from './ViewSectionBoxControls';
 import {ModelAssetLibraryRow} from './ModelAssetLibraryRow';
 import { useEffect, useRef, useState } from 'react';

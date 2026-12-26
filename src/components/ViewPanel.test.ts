@@ -138,6 +138,37 @@ describe('ViewPanel asset import feedback', () => {
     expect(markup).toContain('文字高 380mm');
   });
 
+  it('keeps the eight full facade values/order, status semantics and long untruncated sign in the local compact tiles', () => {
+    const doc = createInitialDocument();
+    const longSign='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789日本商業施設店舗設計'; // 46 characters, below source limit.
+    doc.project.facade={...doc.project.facade!,materialPreset:'porcelain',glassType:'neutral',signText:longSign,signIllumination:'backlit'};
+    const before=JSON.stringify(doc),update=vi.fn();
+    const markup=renderToStaticMarkup(createElement(ViewPanel,{
+      project:doc.project,levels:doc.levels,verticalConnections:doc.verticalConnections,activeLevelId:doc.levels[0].id,
+      onActiveLevel:vi.fn(),assets:[],underlays:[],settings:doc.viewSettings,
+      onUpdate:vi.fn(),onUpdateProject:update,onTemplate:vi.fn(),onImportAsset:vi.fn(),modelImportDisabled:false,assetUsage:{},
+      onAssignModelAsset:vi.fn(),onDeleteModelAsset:vi.fn(),onUpdateUnderlay:vi.fn(),onDeleteUnderlay:vi.fn(),
+      onAddLevel:vi.fn(),onUpdateLevel:vi.fn(),onAddVerticalConnection:vi.fn(),onUpdateVerticalConnection:vi.fn(),onDeleteVerticalConnection:vi.fn(),
+      readOnly:true,
+    }));
+    const groups=[...markup.matchAll(/<div class="facade-design-kpis" role="status"[^>]*>([\s\S]*?)<\/div>/g)].map(m=>m[1]);
+    expect(groups).toHaveLength(2);
+    const tiles=groups.flatMap(g=>[...g.matchAll(/<span><strong>([^<]*)<\/strong>([^<]*)<\/span>/g)].map(m=>[m[1],m[2]]));
+    expect(tiles).toHaveLength(8);
+    expect(tiles.map(x=>x[1])).toEqual(['ベイ','方立','目標ガラス','庇の出','外装材','ガラス','サイン','照明']);
+    expect(tiles.slice(4)).toEqual([['磁器質パネル','外装材'],['ニュートラル','ガラス'],[longSign,'サイン'],['内照式','照明']]);
+    expect(markup).toContain('data-role="facade-signage-fit"');
+    expect(markup).toMatch(/主ファサード<\/span><select[^>]*disabled=""/);
+    expect(update).not.toHaveBeenCalled();expect(JSON.stringify(doc)).toBe(before);
+    const compact=nodeProcess.getBuiltinModule('fs').readFileSync(new URL('./ViewPanelFacadeKpiCompact.css',import.meta.url),'utf8');
+    expect(compact).toContain('.view-panel > [data-role="facade-elevation-summary"] > .facade-design-kpis');
+    expect(compact).toContain('flex-wrap: wrap');expect(compact).toContain('overflow-wrap: anywhere');expect(compact).toContain('min-width: 0');
+    expect(compact).not.toContain('font-size');expect(compact).not.toContain('overflow: hidden');expect(compact).not.toContain('text-overflow');expect(compact).not.toContain('display: none');const selectRule = '.view-panel > [data-role="facade-elevation-summary"] > label.field > select {\n  min-height: 44px;\n}';
+    expect(compact).toContain(selectRule);
+    expect(compact.replace(selectRule, '').replace(/\/\*[\s\S]*?\*\//g, '')).not.toContain('select');
+    expect(compact.match(/min-height:\s*44px/g)).toHaveLength(1);
+  });
+
   it('shows reusable GLBs and prevents deletion while any recovery reference remains', () => {
     const doc = createInitialDocument();
     const model: AssetModel = {
