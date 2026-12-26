@@ -38,6 +38,7 @@ import { buildEquipmentDrawingSvg } from '../lib/fixtureDrawingSvg';
 import { equipmentDrawingDxfBlob } from '../lib/fixtureDrawingDxf';
 import { equipmentDrawingDimensionDxfBlob } from '../lib/fixtureDrawingDxfDimension';
 import { BUSINESS_SAMPLE_CHOICES,resolveBusinessSampleSelection,loadBusinessSample } from '../lib/businessSampleLibrary';
+import './ExportPanelStandardCompact.css';
 
 interface ExportPanelProps {
   readOnly?: boolean;
@@ -57,6 +58,30 @@ const PROTOTYPE_PLAN_EXPORT_LABELS: ReadonlySet<string> = new Set([
   '灰色図面SVG（試作）', '灰色A3 PDF（試作）', 'A3寸法線ベクターPDF（試作）',
   '壁展開図ZIP（試作）', '壁展開図A3 PDF（試作）', '壁展開図 Hybrid PDF（試作）',
 ]);
+/** Compact visible metadata for exact reviewed standard exports only.
+ * Keep each complete original note as the accessible name; unknown formats
+ * retain their original layout and full note. Critical unit/quality warnings
+ * remain visible, not relegated to a tooltip. */
+const STANDARD_COMPACT_NOTES: Readonly<Record<string,readonly [string,string]>> = Object.freeze({
+  'JSON':['プロジェクト保存・再読込用','プロジェクト保存・再読込'],
+  'SVG図面':['A3・標準尺度・mm寸法','A3・標準尺度・mm寸法'],
+  'PNG画像':['A3比率・縮尺バー付き','A3比率・縮尺バー付き'],
+  '3DビューPNG':['現在の3D視点画像・軽量／代理表示の場合あり','現在の3D視点画像・軽量／代理表示の場合あり'],
+  'DXF':['R12・1単位=1m／取込時にm指定・自動倍率非保証','R12・1単位=1m／取込m指定・自動倍率非保証'],
+  'A3設計図PDF':['標準尺度・100%印刷用（規格適合未認証）','標準尺度・100%印刷／規格適合未認証'],
+  'PDFレポート':['A4計画レポート','A4計画レポート'],
+  '面積表CSV':['階ID・階名付きゾーン一覧','階ID・階名／ゾーン一覧'],
+  '什器表CSV':['階ID・階名付き什器一覧','階ID・階名／什器一覧'],
+  '仕様根拠CSV':['現在階・登録寸法差／価格出典（参考）','現在階・登録寸法差／価格出典（参考）'],
+  '全館什器台帳PDF':['全階・全件・A4。対応する登録寸法・座標・ASCII識別子・メーカー型番を選択可、他はラスタ','全階・全件・A4。対応する登録寸法・座標・ASCII識別子・メーカー型番を選択可、他はラスタ'],
+  'GLB 3Dモデル':['単位m・内蔵実寸モデルは表示LODに関わらず近景原本','単位m・内蔵実寸モデルは表示LODに関わらず近景原本'],
+  'ZIP一括':['図面+資料+3D一式','図面+資料+3D一式'],
+});
+export function standardExportCompactNote(label:string,note:string):string|undefined{
+  if(!Object.prototype.hasOwnProperty.call(STANDARD_COMPACT_NOTES,label))return undefined;
+  const [original,compact]=STANDARD_COMPACT_NOTES[label]!;
+  return note===original?compact:undefined;
+}
 export function partitionPlanExportItems<T extends { label: string }>(items: readonly T[]) {
   return { standard: items.filter(item => !PROTOTYPE_PLAN_EXPORT_LABELS.has(item.label)), prototype: items.filter(item => PROTOTYPE_PLAN_EXPORT_LABELS.has(item.label)) };
 }
@@ -298,15 +323,20 @@ export function ExportPanel({ readOnly = false, document: doc, activeLevelId, va
 
   const { standard, prototype } = partitionPlanExportItems(items);
   const prototypeBusy = busy !== null && PROTOTYPE_PLAN_EXPORT_LABELS.has(busy);
-  const renderExportItems = (group: typeof items) => group.map((item) => (
-    <button key={item.label} type="button" className="export-item" disabled={busy !== null} aria-busy={busy === item.label} onClick={item.handler}>
-      <span className="export-icon">{item.icon}</span>
-      <span className="export-text">
-        {busy === item.label ? '書き出し中…' : item.label}
-        <small>{item.note}</small>
-      </span>
-    </button>
-  ));
+  const renderExportItems = (group: typeof items, compactStandard = false) => group.map((item) => {
+    const short = compactStandard ? standardExportCompactNote(item.label,item.note) : undefined;
+    return (
+      <button key={item.label} type="button" className="export-item" data-role={short === undefined ? undefined : 'standard-export-compact-item'} disabled={busy !== null} aria-busy={busy === item.label} onClick={item.handler}>
+        <span className="export-icon">{item.icon}</span>
+        <span className="export-text">
+          {short === undefined ? <>{busy === item.label ? '書き出し中…' : item.label}<small>{item.note}</small></> : <>
+            <span data-role="standard-export-format">{busy === item.label ? '書き出し中…' : item.label}</span>
+            {short === item.note ? <small data-role="standard-export-metadata">{item.note}</small> : <><small data-role="standard-export-metadata" aria-hidden="true" title={item.note}>{short}</small><span className="sr-only">{item.note}</span></>}
+          </>}
+        </span>
+      </button>
+    );
+  });
   return (
     <div className="export-panel">
       {message && (
@@ -384,7 +414,7 @@ export function ExportPanel({ readOnly = false, document: doc, activeLevelId, va
         <p className="hint">単体図面の対象階: <strong>{levelName}</strong>（SVG / PNG / DXF / PDF / CSV）</p>
         <p className="hint">A3設計図はJIS A 0150等を参照する初期検討プロファイルです。規格適合・施工図としての認証は未取得です。</p>
         <div className="export-grid" data-role="standard-plan-exports" aria-busy={busy !== null}>
-          {renderExportItems(standard)}
+          {renderExportItems(standard, true)}
         </div>
         <details className="panel-disclosure" data-role="prototype-plan-exports" aria-busy={prototypeBusy}>
           <summary style={{ minHeight: 44 }} aria-label={`試作出力（${prototype.length}件）・非正本・規格／施工未認証${prototypeBusy ? '・書き出し中' : ''}`}

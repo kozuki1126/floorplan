@@ -32,8 +32,8 @@ describe('viewing mode is editing protection, not a render-quality promise', () 
       validation={{ score: 100, issues: [] }}
       requestGlb={vi.fn()} requestThreePng={vi.fn()} onImport={vi.fn()}
     />);
-    expect(markup).toContain('3DビューPNG<small>現在の3D視点画像・軽量／代理表示の場合あり</small>');
-    expect(markup).toContain('GLB 3Dモデル<small>単位m・内蔵実寸モデルは表示LODに関わらず近景原本</small>');
+    expect(markup).toContain('<span data-role="standard-export-format">3DビューPNG</span><small data-role="standard-export-metadata">現在の3D視点画像・軽量／代理表示の場合あり</small>');
+    expect(markup).toContain('<span data-role="standard-export-format">GLB 3Dモデル</span><small data-role="standard-export-metadata">単位m・内蔵実寸モデルは表示LODに関わらず近景原本</small>');
   });
 
   it('downloads original PNG Blob and filename unchanged while returning an explicit unconfirmed-quality warning', async () => {

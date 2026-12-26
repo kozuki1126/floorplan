@@ -1,0 +1,30 @@
+/* Only reviewed standard output rows; equipment and prototypes retain their
+ * existing layout. Notes keep the original 10.5px, labels 12.5px. */
+[data-role="standard-plan-exports"] > [data-role="standard-export-compact-item"] {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 5px 8px;
+  gap: 8px;
+}
+[data-role="standard-plan-exports"] > [data-role="standard-export-compact-item"] .export-icon {
+  flex: 0 0 15px;
+}
+[data-role="standard-plan-exports"] > [data-role="standard-export-compact-item"] .export-text {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: row;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 7px;
+}
+[data-role="standard-export-format"] {
+  font-weight: 600;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+[data-role="standard-export-metadata"] {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
