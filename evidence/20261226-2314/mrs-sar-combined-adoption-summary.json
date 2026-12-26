@@ -1,0 +1,74 @@
+{
+  "scope": "Development adoption of source-only MRS120 model status correction and W8400 mixed SAR350/450 arithmetic row within existing closed reference. No model registry, layout, demand, quantities, prices, estimates, cooling, installation, or normal outputs changed.",
+  "sourceBefore": 1095,
+  "sourceAfter": 1095,
+  "publicFiles": 5,
+  "baseBuild": "00d223a8724e2066789b286f076ab1d3804ae76ac8551f156f655fd6c7b55b35",
+  "candidateBuild": "8e1d555252b00f6afd6c3df2575100945bd8ee6ad51b70fc711f1cfd8749b23e",
+  "changes": {
+    "src/components/MrsHighReservationComparisonPanel.test.tsx": {
+      "before": "7ed6072dcfdbfe55256b4763ea6272835957dbfcc80a1db53ac51a17078d3171",
+      "after": "02f109cdddb41aca9a8fe84e54790a53152333791758edead86775ce120b105d",
+      "git": "cf417eb3e85fce76aa3b89eaae521acdd471c8c3"
+    },
+    "src/lib/mrsHighReservationComparison.test.ts": {
+      "before": "b196d6e1c5cf82f2b74fbe11ddcabd332f93faa229a1b03f01e5c403b6e6a3dc",
+      "after": "38a2f0eef2a10e0f05d76e2f97796fc2b65dfdac8da4237795e3c4cf3da22c46",
+      "git": "a6e51ace0e1f39b1d31af7f9ca4f62601269d04b"
+    },
+    "src/lib/sar450PlanningReference.ts": {
+      "before": "46de3d75e912520ee6e6421465a8ddd62355245de6537c91b701fb41609d1a65",
+      "after": "4765cbdfaa4a29b99f7283a00c517c4327ad6fe553dd5868afa2251c1041c94d",
+      "git": "7b755649148b1fce58b271d8e09cf9b6f755fb82"
+    },
+    "src/components/Sar450PlanningReferencePanel.test.tsx": {
+      "before": "944bbc634b3f8aef807ed42c1677cbaf3a65181d78bbecf1c66190da5bba5cab",
+      "after": "b77a584279790b875a4c78d905a8ed60ea03cc32c1a85ca7566db12e958e7fb1",
+      "git": "6a210ae2f0693e4bfcefad6febc62d5f8656887f"
+    },
+    "src/components/MrsHighReservationComparisonPanel.tsx": {
+      "before": "4d72f7dd6838e72e3d1180e999aed1e13adc7ac1f12cbc594faad954385352c8",
+      "after": "f299ecb05e1795ffbc7759880ca1d2276b618516c2d7d2a82c535eb29a24e13e",
+      "git": "b9833e67e08ae42660bb80ac6f5d8e0fff0ef111"
+    },
+    "src/components/Sar450PlanningReferencePanel.tsx": {
+      "before": "21bb217ce5ae1bd88cfa043acfc33741ba96592944f60e1771f557136e51589e",
+      "after": "9667f0b9e03a5fcc1c2271faaf869d5befd94531576d67e6d45b58a87015f568",
+      "git": "924750d488a2deffc98e858aae0d436f177ca8d0"
+    },
+    "src/lib/mrsHighReservationComparison.ts": {
+      "before": "1c3c5f40c84ed0a4fb1e8d5113629efd659bc091df99e5807920259023aeb297",
+      "after": "53601ebff6f0671b0a020534efb0a8da5174e0f2cfc7a782c0bc73dbc2e8fc42",
+      "git": "331cacace67098d33daa9b2af1a07359fabeef02"
+    }
+  },
+  "gates": {
+    "uiJson": {
+      "checks": 4431,
+      "all8DesktopProjects": 8,
+      "representativeMobileEach": 2,
+      "crossRawJsonFiles": 72
+    },
+    "normalSixRepresentative": {
+      "scopedChecks": 2538,
+      "rawFiles": 216
+    },
+    "desktopA3Representative": {
+      "scopedChecks": 856,
+      "rawPdfs": 12,
+      "deadlineMs": 15000
+    },
+    "target": {
+      "suites": 6,
+      "tests": 70
+    },
+    "full": {
+      "suites": 405,
+      "tests": 4230,
+      "docs": "317/0"
+    },
+    "rootAssetInventory": "289 exact, ledger 157 rows SHA000e405b6db84dd77c8b966c7c4c92d5ad164e8ff5a6692c9dd9e90df83ec369"
+  },
+  "fullLogGit": "1c9576813d4b14c8d220225b12994c4815b9de7d",
+  "holds": "MRS120 whole appearance HOLD/new v012 native unattempted, SAR450 source-only unregistered, no actual installation certification; ordinary desktop A3 representative only, old DWP50 failure not reclassified; no all8 normal-six or native GPU claim."
+}

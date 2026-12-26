@@ -33,7 +33,7 @@ describe('BL040 high MRS source-only comparative arithmetic, no actual fit or re
   expect(Object.keys(MRS_HIGH_STOCK).sort()).toEqual(['060','120','180']);
   expect((['060','120','180'] as const).map(k=>MRS_HIGH_STOCK[k]).map(s=>[s.key,s.sku,s.nominalMm,s.closedDrawingMm,s.innerDrawingMm,s.catalogCapacityL,s.doorCount,s.shelfCount,s.sourcePriceExTaxYen,s.modelState,s.visualState,s.registered])).toEqual([
    ['060','MRS-060FWSR2',[600,650,1900],[600,743.5,1900],[500,525,1382],276,1,6,1044000,'source-only','not-modelled',false],
-   ['120','MRS-120FWTR2',[1200,650,1900],[1200,743.5,1900],[1100,525,1382],616,2,12,1755000,'source-only','not-modelled',false],
+   ['120','MRS-120FWTR2',[1200,650,1900],[1200,743.5,1900],[1100,525,1382],616,2,12,1755000,'raw-visual-hold','HOLD',false],
    ['180','MRS-180FWTR2',[1800,650,1900],[1800,743.5,1900],[1700,525,1382],955,3,18,2314000,'raw-visual-hold','HOLD',false],
   ]);
   expect(MRS_HIGH_SOURCE.closedDrawingDepthMm).toBe(600+50+93.5);
@@ -43,6 +43,10 @@ describe('BL040 high MRS source-only comparative arithmetic, no actual fit or re
   expect(MRS_HIGH_SOURCE.relatedRegisteredLowModel).toEqual({sku:'MRS-060FWSR2-15',closedReferenceMm:[602,743.5,1500],substitution:'not-assessed'});
   expect(MRS_HIGH_SOURCE.priceBasis).toBe('manufacturer-listed-tax-exclusive-reference-not-estimate');
   expect([MRS_HIGH_SOURCE.model180RawScope,MRS_HIGH_SOURCE.model180WholeVisual]).toEqual(['raw-geometry-pass-only','HOLD']);
+  const p=MRS_HIGH_SOURCE.model120Proof;
+  expect([p.revision,p.rawScope,p.localGrilleVisual,p.wholeVisual,p.nativeOldBaseline,p.nativeCandidate,p.registered]).toEqual(['0.1.2','raw-geometry-pass-only','front-oblique-local-pass','HOLD','v0.1.0-resource-hold','not-attempted',false]);
+  expect([p.rawArchiveBlob,p.nearSha256,p.frontLocalProofBlob,p.obliqueLocalProofBlob,p.oldHandleWholeHoldBlob,p.oldNativeHoldBlob]).toEqual(['2f02d5f357a102428c6209084e3a5f89e54e83aa','8a834e932726e158c498090cd5f57c2cbd05d0f9bed6a211a0a8f9b3ca7fe2e0','bb89821bab3ea3f805e9109a2394aeb948fa658f','43315229d3b44d33055f1fde609b41326f464204','5e36497e4c6fe62e68759da3f625c740ac237267','5a2bd7581fd66ad33da1ffb83c0bba1d160637c9']);
+  expect(p.associatedPhotoScope).toBe('R1-filename-associated-with-R2-page-not-confirmed-exact-R2');
   for(const s of Object.values(MRS_HIGH_STOCK))expect(s.drawingUrl).toBe('https://www.galilei.co.jp/Files/siyozu/'+s.sku+'.pdf');
  });
  it.each(['convenience','mini-super'])('fail closed for wrong, stale, edited, detached, duplicate and altered original %s',async id=>{

@@ -44,8 +44,11 @@ describe('BL040 standalone reference panel before scoped integration: compact, e
   for(const [sku,w,price]of [['MRS-060FWSR2',600,'1,044,000'],['MRS-120FWTR2',1200,'1,755,000'],['MRS-180FWTR2',1800,'2,314,000']]as const){
    expect(markup).toContain('公称 '+w+' × 650 × 1900 mm');expect(markup).toContain('閉図 '+w+' × 743.5 × 1900 mm');expect(markup).toContain('資料税抜 '+price+' 円');expect(markup).toContain('https://www.galilei.co.jp/Files/siyozu/'+sku+'.pdf');
   }
-  expect(markup.match(/資料のみ・未登録/g)).toHaveLength(2);
-  expect(markup).toContain('未登録・形状検証PASS／外観HOLD');
+  expect(markup.match(/資料のみ・未登録/g)).toHaveLength(1);
+  expect(markup.match(/未登録・形状検証PASS／外観HOLD/g)).toHaveLength(2);
+  expect(markup.match(/data-role="mrs-high-120-proof"/g)).toHaveLength(1);
+  expect(markup).toContain('グリル局所PASS／旧native HOLD・新未試験');
+  expect(markup).toContain('120・180型写真はR2ページに関連付けられたR1名画像で、実機外観は未確証。');
   expect(markup).toContain('既存参考登録 MRS-060FWSR2-15（閉参考 602 × 743.5 × 1500 mm）は低型の別SKU。同等・置換未判定。');
   expect(markup).toContain('現図の数量・費用・設計変更への加算なし。');
   expect(markup).not.toMatch(/<button|<input|<select|<form|data-role="planning-reservation-outline"|適合済/);

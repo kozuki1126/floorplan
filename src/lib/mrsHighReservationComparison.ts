@@ -23,7 +23,7 @@ function stock(key:StockKey,sku:string,w:number,inside:number,capacity:number,do
 }
 export const MRS_HIGH_STOCK=Object.freeze({
  '060':stock('060','MRS-060FWSR2',600,500,276,1,1044000,12651,'source-only'),
- '120':stock('120','MRS-120FWTR2',1200,1100,616,2,1755000,12653,'source-only'),
+ '120':stock('120','MRS-120FWTR2',1200,1100,616,2,1755000,12653,'raw-visual-hold'),
  '180':stock('180','MRS-180FWTR2',1800,1700,955,3,2314000,12654,'raw-visual-hold'),
 });
 /** Source drawings dated 2025.03.28 R2. Closed and open are distinct
@@ -33,6 +33,12 @@ export const MRS_HIGH_SOURCE=Object.freeze({
  priceBasis:'manufacturer-listed-tax-exclusive-reference-not-estimate' as const,
  listUrl:'https://www.galilei.co.jp/products/search/?daibunrui_id=2&syobunrui_id=50&tyubunrui_id=5',
  sourceDossierBlob:'4b704c8d889549f23a4e88eaefe42d807f4cb62d',
+ model120Proof:Object.freeze({revision:'0.1.2',rawScope:'raw-geometry-pass-only',localGrilleVisual:'front-oblique-local-pass',wholeVisual:'HOLD',
+  nativeOldBaseline:'v0.1.0-resource-hold',nativeCandidate:'not-attempted',registered:false,
+  rawArchiveBlob:'2f02d5f357a102428c6209084e3a5f89e54e83aa',nearSha256:'8a834e932726e158c498090cd5f57c2cbd05d0f9bed6a211a0a8f9b3ca7fe2e0',
+  frontLocalProofBlob:'bb89821bab3ea3f805e9109a2394aeb948fa658f',obliqueLocalProofBlob:'43315229d3b44d33055f1fde609b41326f464204',
+  oldHandleWholeHoldBlob:'5e36497e4c6fe62e68759da3f625c740ac237267',oldNativeHoldBlob:'5a2bd7581fd66ad33da1ffb83c0bba1d160637c9',
+  associatedPhotoUrl:'https://www.galilei.co.jp/Files/seihinsyasin/MRS-120FWTR1.jpg',associatedPhotoScope:'R1-filename-associated-with-R2-page-not-confirmed-exact-R2'} as const),
  model180RawScope:'raw-geometry-pass-only' as const,model180WholeVisual:'HOLD' as const,
  model180FrontImageSha256:'c16f5f08202749dc18862c455ca933ea8f6aa3bcbadb6737bd5b1d13ba30e36d',model180ObliqueImageSha256:'a6174ed4bbd01301f7abd849a56864b8927e84d953997d70ed78d410e0a7a27e',
  bodyDepthMm:600,rearDrawingProjectionMm:50,frontDrawingProjectionMm:93.5,

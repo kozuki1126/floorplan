@@ -6,13 +6,14 @@ const signed=(n:number)=>n<0?'−'+Math.abs(n):n>0?'+'+n:'0';
 const yen=(n:number)=>n.toLocaleString('ja-JP')+' 円';
 type Ready=Extract<MrsHighReservationReadout,{state:'source-arithmetic-only'}>;
 type Stock=Ready['stocks'][keyof Ready['stocks']];
-function stock(s:Stock){
+function stock(s:Stock,proof:Ready['source']['model120Proof']){
  return <article key={s.key} data-mrs-high-stock={s.key} style={{border:'1px solid var(--border)',borderRadius:5,padding:6,margin:'5px 0',minWidth:0,overflowWrap:'anywhere'}}>
   <strong>{s.sku}</strong><br/>
   <span data-role="mrs-high-stock-nominal">公称 {s.nominalMm.join(' × ')} mm</span><br/>
   <span data-role="mrs-high-stock-closed">閉図 {s.closedDrawingMm.join(' × ')} mm</span><br/>
   <span>資料上 {s.doorCount}扉・{s.shelfCount}棚・{s.catalogCapacityL} L</span><br/>
   <small data-role="mrs-high-stock-state">{s.modelState==='raw-visual-hold'?'未登録・形状検証PASS／外観HOLD':'資料のみ・未登録'}</small><br/>
+  {s.key==='120'&&<><small data-role="mrs-high-120-proof" title={`v${proof.revision} 原寸raw合格・正面/斜めグリル局所のみ合格、旧v0.1.0 native resource HOLD・新v0.1.2実描画未到達。通常登録なし。`}>グリル局所PASS／旧native HOLD・新未試験</small><br/></>}
   <span data-role="mrs-high-stock-price">資料税抜 {yen(s.sourcePriceExTaxYen)}</span>
   <div style={{display:'flex',flexWrap:'wrap',gap:'0 10px'}}>
    <a href={s.productUrl} target="_blank" rel="noreferrer" style={linkStyle}>製品資料 {s.sku}</a>
@@ -45,10 +46,10 @@ export function MrsHighReservationComparisonPanel({readout:r}:{readout:MrsHighRe
    <div data-role="mrs-high-primary-arithmetic">{arithmetic(main,true)}</div>
    <div data-role="mrs-high-single-arithmetic" aria-label="単体の寸法差">{r.rows.slice(1).map(row=>arithmetic(row,false))}</div>
    <div data-role="mrs-high-stocks" aria-label="各製品資料"><strong>{r.source.manufacturer}／別型番3種</strong>
-    {(['060','120','180'] as const).map(k=>stock(r.stocks[k]))}
+    {(['060','120','180'] as const).map(k=>stock(r.stocks[k],r.source.model120Proof))}
    </div>
    <p data-role="mrs-high-low-separate" style={{margin:'5px 0'}}>既存参考登録 {r.source.relatedRegisteredLowModel.sku}（閉参考 {r.source.relatedRegisteredLowModel.closedReferenceMm.join(' × ')} mm）は低型の別SKU。同等・置換未判定。</p>
-   <small data-role="mrs-high-source-caveats">図面 {r.source.drawingDate} R2。180型写真はR2ページに関連付けられたR1名画像で、実機外観は未確証。ケーブル等は閉図外形に含めない。設置・電源・冷却・容量要件は未確認。</small><br/>
+   <small data-role="mrs-high-source-caveats">図面 {r.source.drawingDate} R2。120・180型写真はR2ページに関連付けられたR1名画像で、実機外観は未確証。ケーブル等は閉図外形に含めない。設置・電源・冷却・容量要件は未確認。</small><br/>
    <a href={r.source.listUrl} target="_blank" rel="noreferrer" style={linkStyle}>メーカー型番・価格一覧</a><br/>
    <small data-role="mrs-high-price-boundary">資料価格は{r.source.priceObservedOn}の税抜表示。見積・送料・設置条件は未確認。現図の数量・費用・設計変更への加算なし。</small>
   </details>
