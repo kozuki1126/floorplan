@@ -1,0 +1,50 @@
+{
+  "scope": "actual baseline HOLD preserved; harness-only wrong action sequence with intentional modal scrim; not candidate bug or gate relaxation",
+  "receiptSha256": "690256e845fe1f93ad54d032e46fe70212d7f454624ce6840c3ebfce855dc3c0",
+  "holdImageSha256": "0c32d7022f8b6a90f9e191fc571d8f1d4c861ba1a02f463643d164bf5c1d61e8",
+  "checksTotal": 394,
+  "runs": 14,
+  "failedCase": "m11-A-t120/320",
+  "error": "Locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"button[data-group-value=viewing]\")\n    - locator resolved to <button type=\"button\" tabindex=\"-1\" aria-pressed=\"false\" data-group-value=\"viewing\" class=\"interaction-button viewing\" aria-describedby=\"interaction-mode-status\" title=\"閲覧モード：設計データを編集から保護します。実描画品質は3D画面で確認してください\">…</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <div aria-hidden=\"true\" class=\"panel-scrim\"></div> from <main class=\"app-main left-collapsed\">…</main> subtree intercepts pointer events\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <div aria-hidden=\"true\" class=\"panel-scrim\"></div> from <main class=\"app-main left-collapsed\">…</main> subtree intercepts pointer events\n    - retrying click action\n      - waiting 100ms\n    57 × waiting for element to be visible, enabled and stable\n       - element is visible, enabled and stable\n       - scrolling into view if needed\n       - done scrolling\n       - <div aria-hidden=\"true\" class=\"panel-scrim\"></div> from <main class=\"app-main left-collapsed\">…</main> subtree intercepts pointer events\n     - retrying click action\n       - waiting 500ms\n",
+  "successfulPriorChecks": {
+    "registered sources exact": true,
+    "existing concept edit ready": true,
+    "concept-edit visual pose stable": true,
+    "concept-edit visible unoccluded and text fits": true,
+    "concept-edit native disabled exact": true,
+    "concept-edit legacy white observed": true,
+    "concept existing edge shown": true,
+    "concept Escape returns focus": true,
+    "concept-edit keyboard focus visible": true,
+    "concept Cancel returns focus": true,
+    "concept HOLD disabled with reason": true,
+    "concept-hold visual pose stable": true,
+    "concept-hold visible unoccluded and text fits": true,
+    "concept-hold native disabled exact": true,
+    "concept edit restored": true
+  },
+  "sourceEvidence": {
+    "App.tsx": {
+      "sha": "de302073ae66617edbd54a9ffeaf4a032d1bd1bca339d59cccd3bb5d6407e33d",
+      "anchors": [
+        "L826 mobile right panel is activeDrawer; L3223 panel-scrim while activeDrawer; L3382 visible native 編集パネルを閉じる; L870 closeDrawer returns focus to public drawer opener",
+        "L842 mode handler sets inert guard then commits, L865 effect releases matching guard"
+      ]
+    },
+    "styles.css": {
+      "sha": "6428962dee6894f16be7b94461d5101927888e9b0b023c88e19ece75e898ec90",
+      "anchors": [
+        "L3623 panel-scrim fixed inset0 z-index30 dims header and footer while modal"
+      ]
+    },
+    "TenantContextReference.tsx": {
+      "sha": "97a4af18724d354a5af8111b210612bac05ed0fb4dd7c76abef5abf4dbc1f6c3",
+      "anchors": [
+        "L86 aria-pressed reflects exact selectedEdgeId, verified without reselection"
+      ]
+    }
+  },
+  "oldRunnerSha256": "fcd714b53783d88b1dbd46f01ed8a8dfef8450a6999feb8dc22bea2adf1fbb37",
+  "newRunnerSha256": "c451f733347027f5bcc839be6c5677272b56474c427ec8f116ffc41373703d26",
+  "correction": "on modal mode-switch only, click visible drawer close and wait for actual drawer/scrim hidden; ordinary toolbar trusted click; wait aria pressed, app main not inert and matching guard removed; reopen public View tab and prove same e2 selection with readonly/action state; do both directions. Desktop keeps old route but adds commit/edge checks. No force, DOM mutation, mode state injection, gate removal or candidate source change. Use unique output. Old A0 HOLD, new unrun."
+}

@@ -1,0 +1,69 @@
+{
+  "status": "STATIC_CPU_ALTERNATIVES_UNIMPLEMENTED",
+  "originalStrictHold": {
+    "sha256": "dfb929e0dda088634f9a4192b055d8b3a23826da99086cdf6acb1ecbcfb7b2c3",
+    "gitBlob": "4e55b0899694ad24ef8ee0ef8676e60b48e41d66",
+    "bytes": 51975
+  },
+  "diagnosticActual": {
+    "sha256": "a2893caf7f9e6c00643edc5199fb2550566a23d743ceb5a921efa0aeaf8c9a0f",
+    "gitBlob": "5817643d45cbd8ea4466c556cbf8dea6af062117",
+    "bytes": 72632
+  },
+  "oldPlan": {
+    "sha256": "570445d2111a649e752e509d654bf705ddc8eaf30afd0631f2805fd04ffcaec9",
+    "gitBlob": "c02f3c7cd325386d60841eb1a808cbb40ea116b7",
+    "bytes": 6201
+  },
+  "sourceRoot": "/workspace/scratch/ccdb7c42ce26/detail-lg90-v3-section-box-compact-current",
+  "pins": {
+    "src/components/ThreePreview.tsx": {
+      "sha256": "66d7f05fd4ef0db2ecaebfb0a818697bea9ffe3bd79953621e99cd2652d2afd2",
+      "gitBlob": "cda86447619d41ceeda953b034a03d0762c8e96e",
+      "bytes": 1420597
+    },
+    "src/lib/threeMaterials.ts": {
+      "sha256": "6660f1d71038fb67189fd12ccdcb01620e92cf29e240d77213d8e245bafc4bfb",
+      "gitBlob": "33dfce82f685524a0f2e106177293ba5b0438fac",
+      "bytes": 24609
+    },
+    "src/lib/cooperativeJobGraph.ts": {
+      "sha256": "790d0aa815ba33914d9e78b5a5bf010d9a6720da688460a131d2800b818bef4b",
+      "gitBlob": "847859b8b2289968c6fceb9d7708cb2d82792c0a",
+      "bytes": 3993
+    },
+    "src/components/ThreePreview.test.ts": {
+      "sha256": "3a449692386b9f7d6cce2e76419ddbc497d0d6186e1dd4c437b2b93fd5a35048",
+      "gitBlob": "368f7b5aa4f75b5d44b6f68938aafa6b9ddf1c00",
+      "bytes": 839777
+    },
+    "src/lib/threeMaterials.test.ts": {
+      "sha256": "e45cc498147686d284b273761d7b03791056ba06433b5434c97a5771009ae1a2",
+      "gitBlob": "60417af6bb34599f13168d2ef1701d2fd51eb9e7",
+      "bytes": 5763
+    },
+    "src/lib/cooperativeJobGraph.test.ts": {
+      "sha256": "90ee3c2fe8eca91d03bc7467fc799d60f6cbeb2d7389ccb19dcf1e8e7cc80a13",
+      "gitBlob": "ce17a0d095c7e1544e0cd5df0d85cb742a58bd24",
+      "bytes": 2896
+    },
+    "dist/index.html": {
+      "sha256": "a05c7336976918eae6adc087d71b8ead0a3f4df494df6c6f78b0ac49844b2f14",
+      "gitBlob": "d556694b9d1d9fca658f5b5008d9f7fdb4b83284",
+      "bytes": 33271899
+    }
+  },
+  "priorConcreteTimingStatic": {
+    "sha256": "138e1fb1d948e72926476363179122896f8e897f422cb16126479362b0604d4a",
+    "gitBlob": "f96c60e92b150e6116800104cf48c80ba3c971b0",
+    "bytes": 2844
+  },
+  "plan": {
+    "sha256": "b14fe42bdf2adb9766955fb3ed829108ddd78364a25b0fa1d031e90a689090c4",
+    "gitBlob": "58b575fe6e4260c198f33667bf1526115c7fa772",
+    "bytes": 10329
+  },
+  "noSourceChange": true,
+  "noRun": true,
+  "strictClipHold": true
+}
