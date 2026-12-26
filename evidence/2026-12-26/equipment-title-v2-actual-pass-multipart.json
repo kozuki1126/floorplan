@@ -1,0 +1,46 @@
+{
+  "scope": "complete raw actual E1 v2 two-machine PDF standalone PASS, no app adoption",
+  "wholeZip": {
+    "bytes": 3666137,
+    "sha256": "e34e26bf09c8d2ad239731da9d2157c7bf8e8d222d1cdc9df5fedabe74e59f4a",
+    "logicalFiles": 33,
+    "newUniqueObjects": 18,
+    "priorExactReuse": 7
+  },
+  "priorV1ManifestGit": "9e5606771c9ca15b6f0e667c754c48a623ca7fc7",
+  "orderedParts": [
+    {
+      "name": "E1-v2-actual-PASS.part00",
+      "bytes": 800000,
+      "sha256": "da12dee260899c6bef10fa49f77c05dd354ade66b78f1437207f33958f44d200",
+      "gitBlob": "c438ef6462aabeefbbbb978176421d0f6cf0c2d3"
+    },
+    {
+      "name": "E1-v2-actual-PASS.part01",
+      "bytes": 800000,
+      "sha256": "8ea57974226ca7d0b379b91e2fd4b81758d6912dc36c61d16911be963c454131",
+      "gitBlob": "793abfcbe6c909eaa21b430567fef6575af991ff"
+    },
+    {
+      "name": "E1-v2-actual-PASS.part02",
+      "bytes": 800000,
+      "sha256": "5e0ac8583ceab0a253cb93037025a8295d20a633e51c05ce3561ee41427b2429",
+      "gitBlob": "73a89a1d9d90e79c0e7301b502a1d76d396ffbfe"
+    },
+    {
+      "name": "E1-v2-actual-PASS.part03",
+      "bytes": 800000,
+      "sha256": "6289fe748010f6dc9a918fc1faf22b8ff150a705325f9c3df0b1065fa4e779a4",
+      "gitBlob": "0348c3eb25f87543c44a5fd3b97166a8f0526a4f"
+    },
+    {
+      "name": "E1-v2-actual-PASS.part04",
+      "bytes": 466137,
+      "sha256": "2f27f059063f10c14d0383ceb1adcd2d127ca3ce359f87de55ab1e9cae09725c",
+      "gitBlob": "f4b672cb087b07f11496f2f29f0f72db96c61fc2"
+    }
+  ],
+  "reconstruction": "concatenate ordered immutable Git blobs exact, verify whole SHA, unzip manifest and objects, prior refs by hash",
+  "actualReceiptSha": "a25565b52208223160bfcedc738128eb2f9bf662417a37be0de78f2ac5b80e79",
+  "independentReceiptSha": "cf5c75444f384c7dab517832845dc56e6bfcd053895d98bcf143532ae09cf381"
+}
