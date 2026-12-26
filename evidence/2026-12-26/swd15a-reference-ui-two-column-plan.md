@@ -1,0 +1,18 @@
+# SWD15A desktop task layout follow-up (static proposal only, not adopted)
+ 
+## Scope
+Current B1026 1440 original gate HOLD (old controls terminal HTML mismatch). Preserve proof Git 6362040da17f5efa26f6c35d7025b93395ba1c48; no A1/mobile original. Diagnostic 4f956fe01c41030235a247056be5900439f68d00 must identify first delta before any production change or adoption. This is a distinct UX design proposal based on actual B screenshots, not a retry to mask the gate.
+
+## Actual visual findings
+At 1440 the reference is a full-width vertical stack. The existing 240px diagram and full-width field rows push diagnostics, acknowledgement, confirmation, old floor candidate controls below the fold. Text and 2×2 metrics waste horizontal working area. Original screenshot trial-placement-preview.png / trial-diagnostics.png / HOLD-observed.png under swd15a-ui-actual-1640/B-1440. Original center diagram and numeric values are useful, source details already collapsed; do not hide those or convert them to a text wall.
+
+## Proposed next independent visual variant
+Only SwdTabletopReference.tsx + its scoped CSS, after old controls diagnosis. Keep same pure functions/state/actions/no normal document writes. One explicit task grid:
+- top compact two nominal vs conservative dimensions + existing warning, one full-width row;
+- desktop ≥1000 CSS px: left column 320–420px host selection, three numeric fields, example button; right column flexible diagram (180–200px max-height; no changed ratios/polygon), status, 2×2 numeric metric cards; lower shared row acknowledgement + confirm/reset. Existing source details below, collapsed. Source links and evidence unchanged. Preserve logical DOM order: inputs then reference result then ack/confirm then source. No duplicate controls and no extra panel.
+- 390/320 and below breakpoint: same stack as existing, host → explicit fields → diagram → diagnosis → ack → confirm/reset → source. 44px targets, 12px minimum information text, no clipping or horizontal scroll, values tabular and unchanged. No new sticky element or absolute overlay.
+- Existing visible warning remains: 実支持・荷重・温度・給排水・施工未確認。元要件は未配置のまま。 Do not turn a no-overlap diagnosis into safety green/approved state.
+- Scope-reset source key unchanged, stale must unmount. Busy-only local persistence is a separate behavior fix (not in this layout-only variant). If diagnosis proves ordinary old controls actual mutation, fix that separately before visual variant.
+
+## Predeclared actual metrics, after diagnosis
+Same original 1026 B source as layout A0 only if independently cleared or explicitly scoped as historical UX baseline; new layout B exact source and no other changes. 1440x900 candidate expanded height at same pose ≤75% original or ≥200px reduction, measured summary→confirm center y minus initial summary y. Key task confirmation reachable with ≤1 viewport scroll, ideally visible when summary top aligned, no horizontal scroll. Compare input and diagram panels simultaneously visible in natural desktop flow; ≥180px diagram rendered height where feasible, exact points; never shrink font to hit metric. All source warnings/metrics visible at same states. 390/320 no expanded-height growth > baseline same-input measured; no extra nested scroll, 44×44 action/field targets and ack label min44; viewport captures safe, focus keyboard and touch all controls. Numerical and raw gate strict: old ordinary controls HTML + live values exact, old source/sidecar JSON/normal six output bytes identical; user pose values, actual points center/edge0.1/90°/30.1° and stale/reset/ack unchanged. No JIS, support/load/thermal/utility/installation certification, no normal registry, no quantity/price. If criterion fails, stop/HOLD not whitespace retuning.
