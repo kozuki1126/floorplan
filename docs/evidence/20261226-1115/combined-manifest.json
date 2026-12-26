@@ -1,0 +1,125 @@
+{
+  "scope": "both independent full actual proofs PASS; exact source union only, combined runtime untested, existing independent evidence preserved",
+  "base": "/workspace/scratch/ccdb7c42ce26/utility-price-adopted-spf-current",
+  "baseDistSha256": "e2669c14f23261bfb4c2908bf2e3bca6b08b2c71d600396ea8488aa48d9e1171",
+  "stage": "/workspace/scratch/ccdb7c42ce26/spf-utility-dark-glb-combined-current",
+  "baseSourceCount": 942,
+  "candidateSourceCount": 945,
+  "unchangedHardlinkedSourceCount": 938,
+  "baseInventorySha256": "d79bd10d6777f22f2bcdb52296336a204fe96a8844fb4968b2593ba9711dd64c",
+  "combinedInventorySha256": "d8a4068f2018282d6aed099e9d90bae9cbe62616817b43e2d188af38e2fae16c",
+  "paths": [
+    {
+      "path": "src/components/TenantEntranceRevealDetailDownload.tsx",
+      "preSha256": "7747836915c86acca2da394100acd2b295cd0b719f2ae55882d53b5f5c6d1a25",
+      "postSha256": "b2f4e571bc2c2ff7af31541b878d53fb21489f00c406297c5ea2558c5ac2f0fc",
+      "onlyReplacement": [
+        "<button type=\"button\" style={{minHeight:44,width:'100%'}} aria-describedby={id}",
+        "<button type=\"button\" className=\"secondary\" style={{minHeight:44,width:'100%'}} aria-describedby={id}"
+      ]
+    },
+    {
+      "path": "src/components/TenantFrontageAuthoring.tsx",
+      "preSha256": "4296220e8d41dba0801387f11fa006d0d3d036eb356e053c61348fce194c4eb7",
+      "postSha256": "27ee9c5af7aff8136dff384609f83cc569a4a7a833e5fc46d1de7593a1fc8992",
+      "onlyReplacement": [
+        "<button ref={opener} type=\"button\" disabled={isOpen||!probe?.ok}",
+        "<button ref={opener} type=\"button\" className=\"secondary\" style={{minHeight:44}} disabled={isOpen||!probe?.ok}"
+      ]
+    },
+    {
+      "path": "src/components/ViewPanel.tsx",
+      "preSha256": "0e0868c44e66808e2cebae956c79c3ab8794b95a6cc79919dcdff01afffa8d07",
+      "postSha256": "a0b7fb81465490742b13870b8381890c86fe2677752b120eb5b8f147b5f1bbe6"
+    },
+    {
+      "path": "src/components/ViewPanel.test.ts",
+      "preSha256": "8be5a7ff8cab427d3c280cdbde44d19740f8599b44f9279c1b684a7885f177e4",
+      "postSha256": "a53d3a219da957d4561353468f29417530f8684b689ddfd8b3189c74c81f6213"
+    },
+    {
+      "path": "src/components/ModelAssetLibraryRow.tsx",
+      "preSha256": null,
+      "postSha256": "576a7cd0cc3631a08d3691cd64839cd9ccfce9747a24bc09f4f8a15c6266f3a8"
+    },
+    {
+      "path": "src/components/ModelAssetLibraryRow.css",
+      "preSha256": null,
+      "postSha256": "fa4aa8a83c21af002edd42ef433c4d1816b4b8b26ef776a30392670ebfcdea2b"
+    },
+    {
+      "path": "src/components/ModelAssetLibraryRow.test.tsx",
+      "preSha256": null,
+      "postSha256": "8d862c2dcf8f23fcc820decd3ecbccbe85e2dbb583841798565ded18f75b4204"
+    }
+  ],
+  "darkPaths": [
+    "src/components/TenantEntranceRevealDetailDownload.tsx",
+    "src/components/TenantFrontageAuthoring.tsx"
+  ],
+  "glbPaths": [
+    "src/components/ViewPanel.tsx",
+    "src/components/ViewPanel.test.ts",
+    "src/components/ModelAssetLibraryRow.tsx",
+    "src/components/ModelAssetLibraryRow.css",
+    "src/components/ModelAssetLibraryRow.test.tsx"
+  ],
+  "independentProofs": {
+    "darkA0": {
+      "path": "/workspace/scratch/ccdb7c42ce26/dark-spf-proof/actual/A0/receipt.json",
+      "sha256": "2f045bb4690126e3e177665d0dca56f07ffbb719c81eaedcb77a27d4d076de80",
+      "build": "e2669c14f23261bfb4c2908bf2e3bca6b08b2c71d600396ea8488aa48d9e1171",
+      "runs": 28,
+      "checks": 892
+    },
+    "darkB": {
+      "path": "/workspace/scratch/ccdb7c42ce26/dark-spf-proof/actual/B/receipt.json",
+      "sha256": "5a38c555fcfb9abeb153260c7f04875f9dfb761f84651f3d2376c59d2ae6a785",
+      "build": "929c5edbbac1c1855fd76c620439ad52edb5ee422d263405dd69539c7387f3ca",
+      "runs": 28,
+      "checks": 1672
+    },
+    "glbA0": {
+      "path": "/workspace/scratch/ccdb7c42ce26/spf-utility-glb-compact-actual-proof/A0/receipt.json",
+      "sha256": "23176ec3f220871d4fa2b672f8fb05f4c4d1fa4875293ea8a37ba64df4b6f208",
+      "build": "e2669c14f23261bfb4c2908bf2e3bca6b08b2c71d600396ea8488aa48d9e1171",
+      "runs": 8,
+      "checks": 1260
+    },
+    "glbB": {
+      "path": "/workspace/scratch/ccdb7c42ce26/spf-utility-glb-compact-actual-proof/B/receipt.json",
+      "sha256": "97582d075b6c2c64239d5be78a13ffb6ffc25a272465e78394fc2e7c1711fe35",
+      "build": "f1353da65069be3b43efcc1e555ae700fc2d13fd4ce8b2cbc6a741274150709f",
+      "runs": 8,
+      "checks": 2986
+    }
+  },
+  "sourceManifests": {
+    "/workspace/scratch/ccdb7c42ce26/m11-dark-reference-actions-static/spf-utility-rebase-manifest.json": "72f943007ac77cdfa5a1d6f8c21a269cb973c9db3e5134b6307c9db51ff3d1f5",
+    "/workspace/scratch/ccdb7c42ce26/model-asset-library-compact-design/spf-utility-library-compact-manifest.json": "cd5bdfa188b036eb917403c9f3e69bc53c7a3401b5643d7e188e5e6d6f468791"
+  },
+  "preserved": {
+    "src/App.tsx": "de302073ae66617edbd54a9ffeaf4a032d1bd1bca339d59cccd3bb5d6407e33d",
+    "src/components/ApparelLg90CheckoutComparison.test.tsx": "664da51b169dd88e458f452cfd18211e1d841437cf8088b4cdec100d024cb0fa",
+    "src/components/ApparelLg90CheckoutComparison.tsx": "25f9271732ef6c530f63bafcb4430eb4fc3cfa1a52da4c9634b71c066c653016",
+    "src/components/BakeryNarrowCheckoutComparison.test.tsx": "6a8736b8e30c06a36efa91492c9b3f38ab2dcd46668d1e00e38905f6d210236f",
+    "src/components/BakeryNarrowCheckoutComparison.tsx": "27a338fee6ca20c39459305aec262c1f107c553952c346b6033eb4351889003d",
+    "src/components/ManufacturerReferenceBudgetSummary.css": "a08b09ec0506dd3cfea1684a46624a8fbb88ad4abbe210f605e292313253c22b",
+    "src/components/ManufacturerReferenceBudgetSummary.test.tsx": "a999a5a2404b001194cb66b4e1e46ab0cf506cb33d45173d44bab834cadf19d3",
+    "src/components/ManufacturerReferenceBudgetSummary.tsx": "381edea974d9aaf8c2022c72354192a1b3e2c75e8267cbe5202603e3980dd957",
+    "src/components/MetricsPanel.tsx": "6b7a70ff822b53962cc01dd04b8e7a22d209d3e9f6d2ff049b57e978b10a2ec3",
+    "src/components/PlanningReservationReference.tsx": "38fbbaa3dc514ff44a521de90624d48a9f24cb46fdca7d4219ea665651180e20",
+    "src/components/Spf120PlanningDossier.test.tsx": "19eee6d28c9a178f55f0de7be617178d4252594ddf0b498d2693f6e8e1408a0c",
+    "src/components/Spf120PlanningDossier.tsx": "f283009902914afe3ff39e20f846d5db782506a6d66424fd37ab7ffc8b4b250e",
+    "src/components/TenantServiceReferencePanel.test.tsx": "82a1ecda136ecb168647ff564162fa1c42da23da9806f3900a5a5e300d386b64",
+    "src/components/TenantServiceReferencePanel.tsx": "a20ce9047f34d6b3f89886fd7d5d45c36739603ce46d77b9a7b9d3f3512c5b1e",
+    "src/components/ThreePreview.tsx": "66d7f05fd4ef0db2ecaebfb0a818697bea9ffe3bd79953621e99cd2652d2afd2",
+    "src/lib/apparelLg90CheckoutComparison.ts": "594d4929d67bb278bcde98bafc9836a3dfdca67a3c2e2cee9f4f2f022cf8b546",
+    "src/lib/bakeryNarrowCheckoutComparison.ts": "0ce3929c2483ebeb364bd7bc0ba5854d87f754262e961ccdb5ab51fd7c4f0dcd",
+    "src/lib/spf120PlanningReadout.ts": "c697ce11cc43d0f9078dc2018a2da78b0d151a88dd17704d8c3ce9c952f2612b",
+    "src/lib/tenantServiceReferenceAuditCsv.test.ts": "8fa713833393d0dcd7c8b625087c6524db5af76ad5985a0841de17bbec431d82",
+    "src/lib/tenantServiceReferenceAuditCsv.ts": "2cfb85f28c21cf77c88f7f485126068b1247877269ee13de4c8e187e30e310eb",
+    "src/styles.css": "6428962dee6894f16be7b94461d5101927888e9b0b023c88e19ece75e898ec90"
+  },
+  "status": "SOURCE_UNION_EXACT_NOT_TESTED"
+}

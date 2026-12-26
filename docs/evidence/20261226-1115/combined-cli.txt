@@ -1,0 +1,27 @@
+# Conditional exact dark CTA + GLB compact source union
+Independent candidate source and actual evidence stay separate. Do NOT create combined stage before BOTH existing separate actual B receipts final PASS with full four widths, expected 28 dark cases /8 GLB contexts, all strict checks and baseline comparisons. Generator asserts this and fails closed while either actual is incomplete. It performs source stage clone with 7 exact disjoint paths (dark2, GLB5 including 3 additions; 942→945 total source files, 938 old byte-identical hardlinks); no build, browser, ref or source authority changes. SPF4, utility4, price4, BlackLG6+exact SPF panel successor, unrelated detail/section code, App/ThreePreview/styles retained. No same-loop retries or threshold relaxations.
+
+Paths W=/workspace/scratch/ccdb7c42ce26, C=W/spf-ui-compact-combined-static, B=W/spf-utility-dark-glb-combined-current. Both independent exact baseline receipts used unchanged. The new candidate-only runner scripts add other-lane source pins and exact combined receipt identity; original baseline source pins, source fixtures, normal export hashes, actual checks, action order, source proofs and thresholds are unchanged. Both require original A0 receipt exact SHA pinned by generator. Combined candidate must run against both original full width A0 proofs anew, without reusing candidate actuals. GLB density/functional scope and dark visual/functional scope are separate, no whole viewport/native GPU certification.
+
+After explicit root authorization and both PASS, stage generation command (source only; root may see already-created stage from reviewer, do not regenerate):
+```sh
+python /workspace/scratch/ccdb7c42ce26/spf-ui-compact-combined-static/prepare-conditional-combined.py
+```
+Then root runs related targets, tsc and Vite once, freeze combined index SHA, use new output directories and candidate-only actual commands:
+```sh
+W=/workspace/scratch/ccdb7c42ce26
+C="$W/spf-ui-compact-combined-static"
+B="$W/spf-utility-dark-glb-combined-current"
+O="$W/spf-ui-compact-combined-actual-proof"
+mkdir -p "$O"
+BSHA=$(sha256sum "$B/dist/index.html" | cut -d' ' -f1)
+DA="$W/dark-spf-proof/actual/A0"
+GA="$W/spf-utility-glb-compact-actual-proof/A0"
+DSHA=$(sha256sum "$DA/receipt.json" | cut -d' ' -f1)
+GSHA=$(sha256sum "$GA/receipt.json" | cut -d' ' -f1)
+python "$C/run-combined-dark-B.py" "$B/dist" --source-root "$B" --expected-build-sha "$BSHA" \
+ --mode candidate --baseline "$DA" --baseline-receipt-sha "$DSHA" --widths 1440 1281 390 320 --out "$O/dark-B" &&
+python "$C/run-combined-glb-B.py" "$B/dist" --source-root "$B" --expected-build "$BSHA" \
+ --lane B --baseline "$GA" --baseline-receipt-sha "$GSHA" --widths 1440 1281 390 320 --out "$O/glb-B"
+```
+No source adoption from separate B proofs only. Combined both B actual PASS then full one-worker regression and exact root integration is mandatory; either HOLD stops combined adoption. Existing source visual evidence and old UI/GLB/focus/render HOLDs stay independent. Imported irreversible deletion, snapshot-only, locked live QA remain out-of-scope of existing GLB local stage (pure guard proof separate), no expansion of claim. 
