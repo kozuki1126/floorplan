@@ -1,0 +1,8 @@
+.architectural-opening-disclosure{margin-block-start:8px;}
+.architectural-opening-disclosure>summary{min-height:44px;display:list-item;box-sizing:border-box;padding-block:12px;line-height:1.35;cursor:pointer;overflow-wrap:anywhere;}
+.architectural-opening-content{display:grid;gap:6px;padding:0 4px 6px;min-width:0;}
+.architectural-opening-save{min-height:44px;overflow-wrap:anywhere;}
+.architectural-opening-file{display:grid;gap:4px;min-width:0;}
+.architectural-opening-file input{width:100%;min-width:0;min-height:44px;}
+.architectural-opening-status{overflow-wrap:anywhere;color:var(--text,inherit);font-size:.85rem;line-height:1.4;}
+.architectural-opening-content button:focus-visible,.architectural-opening-disclosure summary:focus-visible,.architectural-opening-content input:focus-visible{outline:2px solid currentColor;outline-offset:2px;}

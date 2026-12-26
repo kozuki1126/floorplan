@@ -1272,7 +1272,32 @@ function fixtureSymbolSvg(fixture: Fixture, sx: (m: number) => number, sy: (m: n
 }
 
 /** 図面SVG（1400×980）を文字列で生成する。SVG/PNG/PDF出力の共通ソース。 */
+/** Independent optional observer, never serialized into the ordinary SVG or document. */
+export interface PlanOpeningScheduleObservation {
+  projectId:string; levelId:string|undefined; revision:string;
+  allPlans:number; geometryEntries:number; rowStep:number; openingColumns:number;
+  headerY:number; separatorY:number;
+  rows:ReadonlyArray<{
+    openingId:string; hostWallId:string; mark:string; origin:'registered'|'derived';
+    derivedZoneId:string|null; derivedBoundaryEdgeId:string|null; derivedRole:'entrance'|'receiving'|null;
+    kind:Opening['kind']; widthM:number; heightM:number; offsetM:number; sillM:number;
+    placedWidthM:number; placedCenterOffsetM:number; wallLengthM:number;
+    operation:string; variant:string; handing:string; opensToward:string; leafCount:number;
+    sourceText:string; x:number;y:number;safeRight:number; rowBottom:number;
+    visibleLines:ReadonlyArray<{text:string;estimatedWidth:number}>;
+  }>;
+}
 export function buildPlanSvg(document: FloorplanDocument, options: PlanSvgOptions = {}): string {
+  return buildPlanSvgInternal(document,options);
+}
+/** Evidence-only API; same canonical generator, no alternate source or mutation. */
+export function observePlanOpeningSchedule(document:FloorplanDocument,options:PlanSvgOptions={}):{svg:string;observation:PlanOpeningScheduleObservation|null} {
+  let observation:PlanOpeningScheduleObservation|null=null;
+  const svg=buildPlanSvgInternal(document,options,value=>{observation=value;});
+  return {svg,observation};
+}
+function buildPlanSvgInternal(document: FloorplanDocument, options: PlanSvgOptions, observe?: (value:PlanOpeningScheduleObservation)=>void): string {
+
   const {
     project,
     zones: documentZones,
@@ -2942,6 +2967,27 @@ export function buildPlanSvg(document: FloorplanDocument, options: PlanSvgOption
       const verticalRowsY = verticalHeaderY + headerToRowsGap;
       const ceilingHeaderY = verticalRowsY + verticalScheduleLayout.advance + 22;
       const ceilingRowsY = ceilingHeaderY + headerToRowsGap;
+      if (observe) observe({
+        projectId:project.id,levelId:activeLevelId,revision:document.updatedAt,
+        allPlans:planOpenings.length,geometryEntries:openingEntries.length,
+        rowStep:resolvedTableConfig.rowStep,openingColumns:resolvedTableConfig.openingColumns,
+        headerY:openingHeaderY,separatorY:verticalHeaderY-14,
+        rows:openingScheduleLayout.entries.map(({mark,text,column,offsetY,lines,wrapWidth},index)=>{
+          // Layout retains source order. Consumer verifies exact bijection again.
+          const entry=openingEntries[index]!,o=entry.opening,derived=entry.exteriorPlan;
+          const sem=entry.geometry.semantics;
+          const x=panelX+30+column*openingScheduleLayout.columnWidth,y=openingRowsY+offsetY;
+          return {
+            openingId:o.id,hostWallId:o.hostWallId,mark,origin:derived?'derived':'registered',
+            derivedZoneId:derived?.zoneId??null,derivedBoundaryEdgeId:derived?.gap.boundaryEdgeId??null,derivedRole:derived?.role??null,
+            kind:o.kind,widthM:o.width,heightM:o.height,offsetM:o.offset,sillM:o.sillHeight,
+            placedWidthM:entry.geometry.placement.placedWidthM,placedCenterOffsetM:entry.geometry.placement.centerOffsetM,wallLengthM:entry.geometry.placement.frame.lengthM,
+            operation:sem.operation,variant:sem.variant,handing:sem.handing,opensToward:sem.opensToward,leafCount:sem.leafCount,
+            sourceText:text,x,y,safeRight:x+wrapWidth,rowBottom:y+(lines.length-1)*17+5,
+            visibleLines:lines.map(l=>({text:l.text,estimatedWidth:l.estimatedWidth}))
+          };
+        }),
+      });
       parts.push(
         `<g id="architectural-schedules" data-detail-top="${detailY}" data-detail-bottom="${detailBottom}" data-row-step="${resolvedTableConfig.rowStep}" data-opening-columns="${resolvedTableConfig.openingColumns}" data-vertical-columns="${resolvedTableConfig.verticalColumns}" data-ceiling-columns="${resolvedTableConfig.ceilingColumns}">`,
         `<rect x="${panelX + 16}" y="${detailY}" width="${scheduleW - 32}" height="${detailHeight}" rx="6" fill="#f8faf9" stroke="#cbd4d0"/>`,

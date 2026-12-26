@@ -38,6 +38,7 @@ import { buildEquipmentDrawingSvg } from '../lib/fixtureDrawingSvg';
 import { equipmentDrawingDxfBlob } from '../lib/fixtureDrawingDxf';
 import { equipmentDrawingDimensionDxfBlob } from '../lib/fixtureDrawingDxfDimension';
 import { EquipmentTitleNativePdfDownload } from './EquipmentTitleNativePdfDownload';
+import { ArchitecturalOpeningNativePdfDownload } from './ArchitecturalOpeningNativePdfDownload';
 import { BUSINESS_SAMPLE_CHOICES,resolveBusinessSampleSelection,loadBusinessSample } from '../lib/businessSampleLibrary';
 import './ExportPanelStandardCompact.css';
 
@@ -430,6 +431,7 @@ export function ExportPanel({ readOnly = false, document: doc, activeLevelId, va
             </div>
           </div>
         </details>
+        <ArchitecturalOpeningNativePdfDownload document={doc} activeLevelId={activeLevelId} filenameStem={drawingStem()} busy={busy} run={run}/>
         <p className="hint">全出力は初期検討用です。施工・申請用の最終成果物ではありません。</p>
       </section>
     </div>
