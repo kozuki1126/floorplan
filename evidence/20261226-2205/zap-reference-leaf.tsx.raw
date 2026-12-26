@@ -1,0 +1,20 @@
+const linkStyle={color:'var(--accent-strong)',display:'inline-flex',alignItems:'center',minHeight:44,maxWidth:'100%',overflowWrap:'anywhere' as const};
+const summaryStyle={boxSizing:'border-box' as const,minHeight:44,padding:'10px 0',lineHeight:1.45,cursor:'pointer'};
+const metricRowStyle={display:'flex',flexWrap:'wrap' as const,justifyContent:'space-between',gap:'2px 6px',margin:'3px 0',fontVariantNumeric:'tabular-nums'};
+const singleDepthMm=515,dualDepthMm=960,twoSingleDepthMm=2*singleDepthMm,sourceDifferenceMm=twoSingleDepthMm-dualDepthMm;
+/** Called only beside the exact original mini-endcap KZ source guard.
+ * ZAP's independent dual body is NOT a KZ part, endcap, or fit/placement calculation. */
+export function ZapDualBodyArithmeticReference(){
+ return <details data-role="zap-dual-body-reference" data-state="source-arithmetic-only" style={{marginTop:4,minWidth:0,overflowWrap:'anywhere'}}>
+  <summary style={summaryStyle} onKeyDown={e=>{if(e.code==='Space')e.stopPropagation();}}><strong>ZAP 両面本体・奥行資料比較（参考）</strong></summary>
+  <div data-role="zap-dual-common-dimensions">共通：実幅925・高さ1200 mm、底棚FL110 mm。</div>
+  <div data-role="zap-dual-two-single" style={metricRowStyle}><span>片面 A25706 ×2</span><strong>{singleDepthMm}×2 = {twoSingleDepthMm.toLocaleString('ja-JP')} mm</strong></div>
+  <div data-role="zap-dual-independent" style={metricRowStyle}><span>独立両面 A25208</span><strong>{dualDepthMm} mm（−{sourceDifferenceMm} mm）</strong></div>
+  <small data-role="zap-dual-boundary" style={{display:'block',color:'var(--warn)',lineHeight:1.5}}>隙間0の奥行算術。実接合・容量・配置・通路は未判定。エンド未解決、A25209連結は対象外。</small>
+  <small data-role="zap-dual-model-reference" data-model-state="local-dimensional-reference-visibility-only" data-reference-raw-sha256="992bf2ce50f856c1db3682640f2a65a33524faee0b59172bbf65285dbbf38060" data-reference-front-sha256="de9af527b810daf55692075307648378bfa0729945d238a1451fe9100bf62966" data-reference-rear-sha256="5d05d14457bee4f769de680180dbe9996299489f5c530657da4aabdba2bc3cd0" style={{display:'block',marginTop:4}}>原寸参考の局所描画確認。全外観・施工未確認。数量／価格／配置への加算なし。</small>
+  <div style={{display:'flex',flexWrap:'wrap',gap:'0 10px'}}>
+   <a href="https://zap-ss.com/uploads/Products/tenpoJuki/gondorajuki/steelGondoraJuki-oneMesh_price.pdf#page=1" target="_blank" rel="noreferrer" style={linkStyle}>片面公式図</a>
+   <a href="https://zap-ss.com/uploads/Products/tenpoJuki/gondorajuki/steelGondoraJuki-bothMesh_price.pdf#page=1" target="_blank" rel="noreferrer" style={linkStyle}>両面公式図</a>
+  </div>
+ </details>;
+}

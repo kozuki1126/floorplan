@@ -1,0 +1,71 @@
+import {renderToStaticMarkup} from 'react-dom/server';
+import {describe,expect,it} from 'vitest';
+import {loadBusinessSample} from '../lib/businessSampleLibrary';
+import {parseDocument} from '../lib/storage';
+import {planningReferenceStatus} from '../lib/planningReservationReference';
+import {KZ_LINK_ORIGINS,kzLinkedReservationComparison} from '../lib/kzLinkedReservationComparison';
+import {KzLinkedReservationComparisonPanel} from './KzLinkedReservationComparisonPanel';
+import {PlanningReservationPanel,PlanningReservationOverlay} from './PlanningReservationReference';
+import {ZapDualBodyArithmeticReference} from './ZapDualBodyArithmeticReference';
+import type {FloorplanDocument} from '../types';
+async function load(id:string):Promise<FloorplanDocument>{
+ let doc:FloorplanDocument|null=null;
+ expect(await loadBusinessSample(id,false,raw=>{doc=parseDocument(raw);return doc!==null;})).toBe(true);
+ if(!doc)throw Error('sample failed');return doc;
+}
+const miniIds=['mini-super','mini-super-mpr3-receiving-trial','mini-super-rcs612n-bagging-trial','mini-super-sar-es90fu-island-trial']as const;
+const cvsIds=['convenience','convenience-open-chilled-trial','convenience-board-gondola-trial','convenience-mrs060-closed-freezer-trial']as const;
+const role='data-role="zap-dual-body-reference"';
+const noop=()=>{};
+function render(doc:FloorplanDocument,key:string|null,visible=true,status:'original-layout'|'edited-layout'|'source-level-missing'='original-layout',level='level_ground'){
+ return renderToStaticMarkup(<PlanningReservationPanel reference={doc.project.planningReference!} project={doc.project} status={status} activeLevelId={level} visible={visible} selectedKey={key} onToggle={noop} onSelect={noop}/>);
+}
+describe('ZAP independent dual-body source arithmetic: closed sibling, not KZ, not endcap admission',()=>{
+ it('native closed source only, 44px summary and links, no controls, clear arithmetic and independent model limits',()=>{
+  const html=renderToStaticMarkup(<ZapDualBodyArithmeticReference/>);
+  expect(html.match(/<details(?:\s|>)/g)).toHaveLength(1);expect(html).not.toMatch(/<details[^>]*\sopen[= >]/);
+  expect(html).toContain('data-role="zap-dual-body-reference" data-state="source-arithmetic-only"');
+  expect(html).toMatch(/<summary[^>]*min-height:44px/);
+  expect(html).toContain('ZAP 両面本体・奥行資料比較（参考）');
+  expect(html).toContain('共通：実幅925・高さ1200 mm、底棚FL110 mm。');
+  expect(html).toContain('片面 A25706 ×2');expect(html).toContain('515×2 = 1,030 mm');
+  expect(html).toContain('独立両面 A25208');expect(html).toContain('960 mm（−70 mm）');
+  expect(html).toContain('隙間0の奥行算術。実接合・容量・配置・通路は未判定。エンド未解決、A25209連結は対象外。');
+  expect(html).toContain('原寸参考の局所描画確認。全外観・施工未確認。数量／価格／配置への加算なし。');
+  expect(html).toContain('data-model-state="local-dimensional-reference-visibility-only"');
+  for(const h of ['992bf2ce50f856c1db3682640f2a65a33524faee0b59172bbf65285dbbf38060','de9af527b810daf55692075307648378bfa0729945d238a1451fe9100bf62966','5d05d14457bee4f769de680180dbe9996299489f5c530657da4aabdba2bc3cd0'])expect(html).toContain(h);
+  expect(html.match(/<a [^>]*min-height:44px/g)).toHaveLength(2);expect(html).toContain('steelGondoraJuki-oneMesh_price.pdf#page=1');expect(html).toContain('steelGondoraJuki-bothMesh_price.pdf#page=1');
+  expect(html).not.toMatch(/<button|<input|<select|<form|41778|41,778|円|施工適合済|配置済/);
+ });
+ it.each(miniIds)('exact unframed original %s: independent sibling, original KZ and authored source unchanged',async id=>{
+  const doc=await load(id),before=JSON.stringify(doc),r=doc.project.planningReference!,g=r.gaps.find(x=>x.key==='endcap')!;
+  expect(planningReferenceStatus(doc)).toBe('original-layout');expect(r.origin.sourceVersion).toBe(KZ_LINK_ORIGINS[id].version);
+  expect(g.rectMm).toBeUndefined();expect(g.state).toBe('unplaced-reference');
+  const kz=kzLinkedReservationComparison(r,g,doc.project,'original-layout','level_ground');
+  if(!kz||kz.state!=='source-arithmetic-no-frame'||kz.scope!=='mini-endcap-no-frame')throw Error('original guard rejected');
+  const kzHtml=renderToStaticMarkup(<KzLinkedReservationComparisonPanel readout={kz}/>),leaf=renderToStaticMarkup(<ZapDualBodyArithmeticReference/>),html=render(doc,'endcap');
+  expect(html.match(/data-role="zap-dual-body-reference"/g)).toHaveLength(1);
+  expect(html).toContain(kzHtml+leaf);expect(kzHtml).not.toContain(role);
+  expect(html).toContain('位置・寸法未確定（図示なし）');
+  expect(render(doc,null)).not.toContain(role);expect(render(doc,'endcap',false)).not.toContain(role);
+  for(const other of r.gaps.filter(x=>x.key!=='endcap'))expect(render(doc,other.key)).not.toContain(role);
+  const ov=renderToStaticMarkup(<svg><PlanningReservationOverlay display={{reference:r,status:'original-layout',selectedKey:'endcap'}} project={doc.project} activeLevelId="level_ground" scale={45}/></svg>);
+  expect(ov).not.toContain('data-gap-key="endcap"');expect(ov).not.toContain(role);
+  expect(JSON.stringify(doc)).toBe(before);
+ });
+ it.each(cvsIds)('other original scope %s: KZ controls retained, no ZAP',async id=>{
+  const d=await load(id);const html=render(d,'gondola');expect(html).toContain('data-role="kz-linked-comparison"');expect(html).not.toContain(role);
+ });
+ it.each(miniIds)('held/stale origin %s never shows ZAP arithmetic',async id=>{
+  const d=await load(id);
+  for(const [status,level]of [['edited-layout','level_ground'],['source-level-missing','level_ground'],['original-layout','other']]as const){
+   const html=render(d,'endcap',true,status,level);expect(html).toContain('data-role="kz-linked-comparison" data-state="hold"');expect(html).not.toContain(role);
+  }
+  const copy=JSON.parse(JSON.stringify(d))as FloorplanDocument;
+  Object.assign(copy.project.planningReference!.origin,{sourceVersion:'changed-source-version'});
+  expect(render(copy,'endcap')).not.toContain(role);
+  const framed=JSON.parse(JSON.stringify(d))as FloorplanDocument;
+  Object.assign(framed.project.planningReference!.gaps.find(x=>x.key==='endcap')!,{rectMm:[100,100,400,500]});
+  expect(render(framed,'endcap')).not.toContain(role);
+ });
+});

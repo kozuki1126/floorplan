@@ -1,0 +1,49 @@
+{
+  "status": "STATIC_SOURCE_ONLY_NO_RUNTIME_TEST",
+  "base": [
+    "catalog-thumbnail-metadata-v2-current1090",
+    "vt-tbse-reservation-combined-conditional1095"
+  ],
+  "planGit": "3aba47a31c3f8d627b35c1229cfa3e8b6ea6ef39",
+  "paths": [
+    {
+      "path": "src/components/ZapDualBodyArithmeticReference.tsx",
+      "sha256": "d92dd437d9c02615234fad542a83d8c5081f8b08026aaf16e24b68037a6868b2",
+      "bytes": 2767,
+      "git": "c159ba54630720249112e2fde95a82247d825a71"
+    },
+    {
+      "path": "src/components/ZapDualBodyArithmeticReference.test.tsx",
+      "sha256": "b4046aeadb69c90c2fab4abbef78392ddd2df5b344c8de3331adce9e1ff6fe90",
+      "bytes": 6317,
+      "git": "df6b7e9e30a04607f4da61d22eb62626c4f5ee3f"
+    },
+    {
+      "path": "src/components/PlanningReservationReference.tsx",
+      "base": "1090",
+      "preSHA256": "ef21f20de0bb2d04fde17b5c4d2757424d1e356135be98e4569e23e41b8de32c",
+      "sha256": "33303fa78b9248eb0a1f744f74e7ded84c34d051cc90d0e65f26dd7b73a60ba0",
+      "bytes": 17207,
+      "git": "50735fa63416cade002d71b93bb446d8ae520b09"
+    },
+    {
+      "path": "src/components/PlanningReservationReference.tsx",
+      "base": "1095-TB-VT-conditional",
+      "preSHA256": "40bf2f9a6c249e16ff7ec9a092101c3d30ec12b70b714a6be35391a07b55ff22",
+      "sha256": "c340adcc095e7cc3e473b85a2b18b185eab84c914478f84e2154e39c2d9bc0af",
+      "bytes": 20687,
+      "git": "3e0ebfb95415c7c1576849fd5a5eb42f6570caf3"
+    }
+  ],
+  "unchangedKzPanelSHA256": "b1879409702aff4750def5ac756acf1b859c664c2049bf645ef15ffef420eebf",
+  "unchangedKzReadoutSHA256": "00dd55178b6dad716b91ac4965f47b72d2c9131e8b5773c8923f9d423aa603fd",
+  "proof": {
+    "twoExactAnchorInsertionsOnly": true,
+    "reverseRemoveBothNewLinesRestoresEachBaseExact": true,
+    "TBVTConditionalSourcePreserved": true,
+    "testExecution": false,
+    "tscExecution": false,
+    "sourceSyntaxParserAttempt": "unavailable module: installed TypeScript is native shim, no JS parser; no type/runtime result claimed"
+  },
+  "scope": "4 exact original mini-super unframed endcap origins, no placement, registration, price, quantities, fit, demand fulfillment, normal output or KZ changes"
+}
