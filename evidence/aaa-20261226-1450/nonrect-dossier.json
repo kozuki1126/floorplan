@@ -1,0 +1,168 @@
+{
+  "status": "HOLD original target L and oblique combined; no adoption; scoped oblique trial only proposed",
+  "A0": {
+    "pass": true,
+    "checks": 62,
+    "audit": {
+      "l": {
+        "hold": "A3寸法線ベクターPDF（試作）の書き出しに失敗: 矩形外形の直線寸法のみベクター試作に対応します。通常のA3 PDFをご利用ください。",
+        "paperDenominator": 100
+      },
+      "oblique": {
+        "hold": "A3寸法線ベクターPDF（試作）の書き出しに失敗: 矩形外形の直線寸法のみベクター試作に対応します。通常のA3 PDFをご利用ください。",
+        "paperDenominator": 100
+      }
+    },
+    "receipt": "c9e19b27ab794eea1864bbde90aacd19831df8b116e040e43cfe00196dc1d8ab"
+  },
+  "B": {
+    "pass": false,
+    "checks": 90,
+    "errors": {
+      "l": "TimeoutError('Timeout 90000ms exceeded while waiting for event \"download\"\\n=========================== logs ===========================\\nwaiting for event \"download\"\\n============================================================')"
+    },
+    "audit": {
+      "oblique": {
+        "paperDenominator": 100,
+        "vectorLinesMm": [
+          [
+            106.09999999999998,
+            182.89999999999998,
+            186.09999999999997,
+            182.89999999999998,
+            0.36
+          ],
+          [
+            106.09999999999998,
+            181.1,
+            106.09999999999998,
+            184.7,
+            0.36
+          ],
+          [
+            186.09999999999997,
+            181.1,
+            186.09999999999997,
+            184.7,
+            0.36
+          ],
+          [
+            97.09999999999998,
+            67.5,
+            97.09999999999998,
+            177.49999999999997,
+            0.36
+          ],
+          [
+            95.29999999999998,
+            67.5,
+            98.89999999999999,
+            67.5,
+            0.36
+          ],
+          [
+            95.29999999999998,
+            177.49999999999997,
+            98.89999999999999,
+            177.49999999999997,
+            0.36
+          ]
+        ],
+        "nonTargetExclusionPixelBoxes": [
+          [
+            1248,
+            2155,
+            2204,
+            2166
+          ],
+          [
+            1248,
+            2133,
+            1259,
+            2187
+          ],
+          [
+            2193,
+            2133,
+            2204,
+            2187
+          ],
+          [
+            1141,
+            792,
+            1153,
+            2102
+          ],
+          [
+            1120,
+            792,
+            1174,
+            803
+          ],
+          [
+            1120,
+            2091,
+            1174,
+            2102
+          ],
+          [
+            3388,
+            3277,
+            4656,
+            3371
+          ]
+        ],
+        "rasterDpi": 300,
+        "notCertified": true
+      }
+    },
+    "receipt": "92ceb3d11af4d92a46b5db5f564059babce6dd2a3a9fe73fa0be4f638833b074",
+    "rectRawExact": true,
+    "obliqueNative": true,
+    "obliqueNoPixelDifference": true,
+    "obliqueNormalRawChecks": {
+      "oblique-normal-byte-json": true,
+      "oblique-normal-byte-svg": true,
+      "oblique-normal-byte-dxf": true,
+      "oblique-normal-byte-fixtures.csv": true,
+      "oblique-normal-byte-zones.csv": true,
+      "oblique-normal-byte-specifications.csv": true,
+      "oblique-normal-byte-A3.pdf": true,
+      "oblique-after-json-exact": true
+    },
+    "LNormalRawChecks": {
+      "l-normal-byte-json": true,
+      "l-normal-byte-svg": true,
+      "l-normal-byte-dxf": true,
+      "l-normal-byte-fixtures.csv": true,
+      "l-normal-byte-zones.csv": true,
+      "l-normal-byte-specifications.csv": true,
+      "l-normal-byte-A3.pdf": true
+    }
+  },
+  "LHoldScreenshot": "35ec24e6d8ed71348659112194381d256fbad3e32b75f52d53217e773f9aee91",
+  "LVisibleActualAlert": "非矩形外形寸法と後続描画が重なります。通常のA3 PDFをご利用ください。",
+  "LSourceExact": {
+    "frontageLineY": 588.6666666666666,
+    "strokeWidthSvg": 1.2,
+    "knockoutTop": 589.6666666666666,
+    "knockoutX": 402.46666666666664,
+    "knockoutWidth": 102.39999999999999,
+    "nominalGapSvgUnit": 0.4,
+    "gapPaperMm": 0.12,
+    "gapRasterPx": 0.96,
+    "guardPx": 2,
+    "originalSvgSha": "b929d6b264accaec573984c4e52928f4e5cd51f885bdde7869105382bb969a05"
+  },
+  "obliquePDF": "26227bbef8c163c8306ce8e24b0fdc693c802a888d1b2b041a1496b075b51089",
+  "oblique300dpiImage": "57ce2c85dcd1088666b7b84aad111f829d65d4b92f7b17b4e938e7ccdc9e292d",
+  "rawArchive": {
+    "file": "positive-1440-A0-B-HOLD.zip",
+    "bytes": 10662094,
+    "sha256": "bfff691af7d4ee64223d2144af2f00029ceced5845c9cb766a565924e4f4e7ef",
+    "gitBlobExpected": "2d5b56c539d1c672407c5f3324ddd6ba6d7d3c92"
+  },
+  "newScopedRunner": "a23ad970b6004bd8735c50d101a186bedbde2071",
+  "A1NotRun": true,
+  "formalJisCertified": false
+}
