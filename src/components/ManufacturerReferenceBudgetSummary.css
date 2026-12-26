@@ -1,0 +1,55 @@
+/* Manufacturer reference summary only; no estimate/price table arithmetic or layout changes. */
+.manufacturer-reference-summary {
+  min-width:0;
+}
+.manufacturer-reference-summary .manufacturer-reference-headline {
+  color:var(--text);
+  font-size:12px;
+  overflow-wrap:anywhere;
+}
+.manufacturer-reference-summary .manufacturer-reference-headline strong {
+  color:var(--text);
+  font-size:14px;
+  font-variant-numeric:tabular-nums;
+}
+.manufacturer-reference-summary .manufacturer-reference-counts {
+  display:flex;
+  flex-wrap:wrap;
+  column-gap:8px;
+  row-gap:2px;
+  margin-top:5px;
+  min-width:0;
+  color:var(--text-dim);
+  font-size:11px;
+}
+.manufacturer-reference-summary .manufacturer-reference-counts > span {
+  min-width:0;
+  overflow-wrap:anywhere;
+  font-variant-numeric:tabular-nums;
+}
+.manufacturer-reference-summary [data-role="manufacturer-reference-unknown-count"] {
+  color:var(--text);
+}
+.manufacturer-reference-summary .manufacturer-reference-exclusions {
+  position:relative;
+  overflow-wrap:anywhere;
+}
+.manufacturer-reference-price-detail > summary {
+  box-sizing:border-box;
+  min-height:44px;
+  padding:11px 4px;
+  cursor:pointer;
+  list-style-position:inside;
+}
+.manufacturer-reference-price-detail > summary .manufacturer-reference-detail-label {
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  min-width:0;
+  overflow-wrap:anywhere;
+  vertical-align:middle;
+}
+.manufacturer-reference-price-detail > summary:focus-visible {
+  outline:2px solid var(--accent-strong);
+  outline-offset:2px;
+}

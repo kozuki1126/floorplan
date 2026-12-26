@@ -1,5 +1,6 @@
-import { Armchair, Banknote, LayoutGrid, ScanLine } from 'lucide-react';
+import { Armchair, Banknote, LayoutGrid, List, ScanLine } from 'lucide-react';
 import './MetricsFixtureEstimateDisclosure.css';
+import {ManufacturerReferenceBudgetSummary} from './ManufacturerReferenceBudgetSummary';
 import type { Fixture, StoreProject, Zone } from '../types';
 import { computeMetrics } from '../lib/metrics';
 import { formatArea, formatYen } from '../lib/geometry';
@@ -165,11 +166,11 @@ export function MetricsPanel({ project, zones, fixtures, analysis, scope, onScop
         )}
         <section className="analysis-summary" aria-label="メーカー公表参考価格（登録概算と別枠）" data-role="manufacturer-reference-budget">
           <strong>メーカー・公式商品公表参考（税抜）</strong>
-          <p>この範囲の新設配置 {manufacturerBudget.newFixtureRecordCount}件 / 価格資料一致 {manufacturerBudget.pricedFixtureCount}台 / メーカー価格未確認 {manufacturerBudget.unconfirmedPriceCount}件</p>
-          <p>参照条件外 {manufacturerBudget.conditionExcludedCount}件 / 重複ID除外 {manufacturerBudget.duplicateExcludedCount}件 / 既設・撤去除外 {manufacturerBudget.phaseExcludedCount}件</p>
-          <p>資料小計：<strong data-role="manufacturer-reference-subtotal">{manufacturerBudget.subtotalExTaxYen===null?'—（資料一致単価なし）':formatFixtureCostYenExact(manufacturerBudget.subtotalExTaxYen)}</strong></p>
-          {manufacturerBudget.lines.length>0&&<details>
-            <summary>SKU別の参考価格・出典</summary>
+          <ManufacturerReferenceBudgetSummary counts={manufacturerBudget} subtotalLabel={manufacturerBudget.subtotalExTaxYen===null?'—（資料一致単価なし）':formatFixtureCostYenExact(manufacturerBudget.subtotalExTaxYen)}/>
+          {manufacturerBudget.lines.length>0&&<details className="manufacturer-reference-price-detail">
+            <summary aria-label="SKU別の参考価格・出典" onKeyDown={event=>{if(event.code==='Space'||event.key===' '||event.key==='Enter')event.stopPropagation();}}>
+              <span className="manufacturer-reference-detail-label"><List size={14} aria-hidden="true"/>SKU別価格・出典</span>
+            </summary>
             <table className="cost-table" aria-label="メーカー公表参考価格のSKU内訳">
               <thead><tr><th>製品/出典</th><th>数</th><th>税抜単価</th><th>税抜小計</th></tr></thead>
               <tbody>{manufacturerBudget.lines.map(({reference:r,quantity,subtotalExTaxYen})=><tr key={r.presetId} data-reference-preset={r.presetId}>
