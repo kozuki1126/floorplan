@@ -1,0 +1,20 @@
+button.secondary.custom-plate-entry{box-sizing:border-box;min-width:44px;min-height:44px;max-width:100%;margin:6px 0}
+.custom-plate-reference-dialog{box-sizing:border-box;padding:0;margin:auto;width:min(920px,calc(100% - 24px));max-width:100%;max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;background:var(--bg-panel,#18211f);color:var(--text,#e8eeec);border:1px solid var(--border-strong,#658078);border-radius:10px;font-size:14px}
+.custom-plate-reference-dialog::backdrop{background:#07130ed9}
+.custom-plate-heading{padding:14px 16px 8px;border-bottom:1px solid var(--border)}
+.custom-plate-heading h2{font-size:18px;margin:0 0 4px}
+.custom-plate-heading h2:focus-visible{outline:2px solid var(--accent-strong,#cceba2)}
+.custom-plate-heading p{margin:0;color:var(--warn,#f0b67b);font-size:12px;overflow-wrap:anywhere}
+.custom-plate-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:14px;padding:12px 16px}
+.custom-plate-form,.custom-plate-preview{min-width:0;display:grid;align-content:start;gap:8px;overflow-wrap:anywhere}
+.custom-plate-form label{font-size:12px;display:grid;gap:3px;min-width:0}
+.custom-plate-form input,.custom-plate-form select{box-sizing:border-box;width:100%;min-width:0;max-width:100%;min-height:44px;padding:6px 8px;border:1px solid var(--border-strong,#658078);border-radius:5px;font-size:16px;background:var(--bg-input,#111c19);color:var(--text,#e8eeec);color-scheme:dark}
+.custom-plate-number-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.custom-plate-residual{background:var(--bg-input,#111c19);padding:7px 9px;border:1px solid var(--border);border-radius:5px;font-size:12px}
+.custom-plate-warning{color:var(--warn,#f0b67b)}
+.custom-plate-preview{padding:10px;border:1px solid var(--border);border-radius:6px}
+.custom-plate-preview p,.custom-plate-form p{margin:0}
+.custom-plate-preview img{display:block;width:100%;height:auto;background:white}
+.custom-plate-actions{position:sticky;bottom:0;display:flex;justify-content:flex-end;gap:8px;padding:10px 16px;border-top:1px solid var(--border);background:var(--bg-panel,#18211f)}
+dialog.custom-plate-reference-dialog button.secondary{box-sizing:border-box;min-width:44px;min-height:44px}
+@media(max-width:680px){.custom-plate-reference-dialog{width:100%;max-height:100dvh;border-radius:0}.custom-plate-body{grid-template-columns:minmax(0,1fr);padding:10px 12px;gap:10px}.custom-plate-heading,.custom-plate-actions{padding:10px 12px}.custom-plate-actions button{flex:1;min-width:0}.custom-plate-preview{padding:6px}}

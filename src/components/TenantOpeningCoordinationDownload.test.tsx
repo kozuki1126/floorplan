@@ -56,6 +56,23 @@ describe('tenant opening independent export action',()=>{
   expect(pure.ok).toBe(true);if(!pure.ok)throw Error(pure.issue);
   expect(result.svg).toBe(pure.svg);expect(result.state).toBe('same');expect(save).toHaveBeenCalledTimes(1);const [blob,name]=save.mock.calls[0];expect(blob.type).toBe('image/svg+xml;charset=utf-8');expect(name).toBe('tenant-opening-coordination-reference.svg');expect(await blob.text()).toBe(pure.svg);expect(JSON.stringify(doc)).toBe(before);
  });
+ it('notifies independent actual valid save before download only; invalid/busy/stale never consume a recovery offer',async()=>{
+  const {props,draft,scope,doc}=make(),events:string[]=[],before=JSON.stringify(doc);
+  const onOutputStart=vi.fn(()=>events.push('invalidate')),save=vi.fn<(blob:Blob,name:string)=>void>(()=>{events.push('save');});
+  const p={...props,onOutputStart};
+  expect(saveCoordinationDownload(p,blankCoordinationDraft(),scope.key,save).ok).toBe(false);
+  expect(saveCoordinationDownload({...p,busy:true},draft,scope.key,save).ok).toBe(false);
+  expect(saveCoordinationDownload(p,draft,'wrong scope',save).ok).toBe(false);
+  expect(events).toEqual([]);expect(onOutputStart).not.toHaveBeenCalled();expect(save).not.toHaveBeenCalled();
+  const expected=prepareCoordinationDownload(props,draft,scope.key);expect(expected.ok).toBe(true);if(!expected.ok)throw Error(expected.issue);
+  const valid=saveCoordinationDownload(p,draft,scope.key,save);expect(valid).toEqual(expected);
+  expect(events).toEqual(['invalidate','save']);expect(onOutputStart).toHaveBeenCalledTimes(1);expect(save).toHaveBeenCalledTimes(1);
+  expect(await save.mock.calls[0][0].text()).toBe(expected.svg);expect(JSON.stringify(doc)).toBe(before);
+  const throwing=vi.fn(()=>{throw Error('observer only');});
+  expect(saveCoordinationDownload({...props,onOutputStart:throwing},draft,scope.key,save)).toEqual(expected);
+  expect(throwing).toHaveBeenCalledTimes(1);expect(save).toHaveBeenCalledTimes(2);
+  expect(await save.mock.calls[1][0].text()).toBe(expected.svg);expect(JSON.stringify(doc)).toBe(before);
+ });
  it('unselected/missing datum/unknown evidence or owner/fabricated keys and busy block all download',()=>{
   const {props,scope,draft}=make(),save=vi.fn();
   for(const d of [blankCoordinationDraft(),{...draft,conceptKey:'fake'},{...draft,registeredKey:'fake'},{...draft,datum:false},{...draft,owner:'unknown' as const},{...draft,source:''}]){

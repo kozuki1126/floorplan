@@ -1,0 +1,98 @@
+{
+  "phase": "B",
+  "width": 1440,
+  "sourceId": "bakery",
+  "sourceManifestSHA256": "f02cc25d04545c9cd7658cc85e218a54cafd0b057c008221e79a7c17e6c3ce15",
+  "sourceVersion": "manifest-v1-fnv32-28bd9cd3-3935",
+  "scope": "independent non-stock custom plate reference only",
+  "buildSHA256": "b1231e117a4759123d52912a73bea64f535754476b7e6d97a1dc1fc6dcbfe245",
+  "pinSHA256": "e377ca0e3686687630afd8309cce5a5252f8af7158fa9fd2a215851f65db228f",
+  "browserSHA256": "78af8b346e62fd075f14f898754c867a217302095cac0efb5560f9307aff3121",
+  "browserVersion": "Chromium 158.0.8127.0",
+  "runnerSHA256": "c4973624c402752161d2f9f3f4d54fc27aafa9e94b328fadb3e20e8933fe997d",
+  "checks": {
+    "menu27-exact": true,
+    "normal6-self-exact": true,
+    "source-identity": true,
+    "entire-source-gaps-exact": true,
+    "normal-qty-exact": true,
+    "cross-A0-normal6-before-exact": true,
+    "cross-A0-price-exact": true,
+    "initial-no-selection": true,
+    "source-initial-closed": true,
+    "source-entry-hidden": true,
+    "44px-source-summary": true,
+    "source-source-10-and-180": true,
+    "old-primary-exact": true,
+    "history-observed-before": true,
+    "normal-no-webgl": true,
+    "44px-first-entry": false
+  },
+  "screens": {
+    "source-closed.png": "8ef54425450f88396d3d249b51e627e40ea3db893e67f72eaa96a06a35691115"
+  },
+  "downloads": {
+    "before.json": {
+      "sha256": "0f571cc06244d07df6f4150f55fd92ecb6bc0460c9c9792606b393662afc469d",
+      "bytes": 22035
+    },
+    "before.svg": {
+      "sha256": "c5102f5967f6bf63f0497655b612aba8a5ff6681dbabb1517a8bf5eb9e0a4d71",
+      "bytes": 41356
+    },
+    "before.dxf": {
+      "sha256": "6081ae096e108aacf8f95fc986426948d571b18f23441474a6212d00f3eb9c09",
+      "bytes": 27183
+    },
+    "before.fixtures.csv": {
+      "sha256": "b122b01543dae758a09638d013ce777544861cc7e9032bc31fbc887e8fa952be",
+      "bytes": 3024
+    },
+    "before.zones.csv": {
+      "sha256": "2f6155ba93b14d969124b29a11dee55db33110fa277bb5cd3bbf136284e1a72d",
+      "bytes": 568
+    },
+    "before.specifications.csv": {
+      "sha256": "af0411a81c6215c1c2529e59e2c971d0f9d1f49531ce29358756cdd99974bb94",
+      "bytes": 5142
+    },
+    "control.json": {
+      "sha256": "0f571cc06244d07df6f4150f55fd92ecb6bc0460c9c9792606b393662afc469d",
+      "bytes": 22035
+    },
+    "control.svg": {
+      "sha256": "c5102f5967f6bf63f0497655b612aba8a5ff6681dbabb1517a8bf5eb9e0a4d71",
+      "bytes": 41356
+    },
+    "control.dxf": {
+      "sha256": "6081ae096e108aacf8f95fc986426948d571b18f23441474a6212d00f3eb9c09",
+      "bytes": 27183
+    },
+    "control.fixtures.csv": {
+      "sha256": "b122b01543dae758a09638d013ce777544861cc7e9032bc31fbc887e8fa952be",
+      "bytes": 3024
+    },
+    "control.zones.csv": {
+      "sha256": "2f6155ba93b14d969124b29a11dee55db33110fa277bb5cd3bbf136284e1a72d",
+      "bytes": 568
+    },
+    "control.specifications.csv": {
+      "sha256": "af0411a81c6215c1c2529e59e2c971d0f9d1f49531ce29358756cdd99974bb94",
+      "bytes": 5142
+    }
+  },
+  "errors": [
+    "44px-first-entry"
+  ],
+  "layout": {},
+  "priceBefore": {
+    "manufacturer": "メーカー・公式商品公表参考（税抜）\n\n資料小計：—（資料一致単価なし）\n\n新設配置 8件\n価格資料一致 0台\nメーカー価格未確認 8件\n\n除外なし（参照条件外・重複ID・既設／撤去）\n参照条件外 0件 / 重複ID除外 0件 / 既設・撤去除外 0件\n\n税抜の公表参考単価。税・送料・組立／施工・値引・在庫・見積未確認。現行価格保証なし。登録範囲概算との合算不可。",
+    "estimate": "新設什器の登録概算内訳：合計数量 8、概算合計 120万円",
+    "subtotal": "—（資料一致単価なし）"
+  },
+  "oldPrimaryText": "A + B + C（寸法加算のみ）\n公称合計W 3300／最大D 600 mm\n最大公称H 1100 mm（連続天板高ではない）\n継ぎ目0の差 W +200／D +50 mm\n仮の継ぎ目 10 mm × 2（計20 mm）／想定W 3320 mm・幅差 +180 mm\n資料税抜価格の算術計 245,000 円",
+  "closedStatus": "寸法比較のみ・連結／適合未判定",
+  "sourceBuildUnchanged": true,
+  "browserClosed": true,
+  "pass": false
+}

@@ -42,6 +42,24 @@ import { ArchitecturalOpeningNativePdfDownload } from './ArchitecturalOpeningNat
 import { TenantOpeningCoordinationDownload } from './TenantOpeningCoordinationDownload';
 import { BUSINESS_SAMPLE_CHOICES,resolveBusinessSampleSelection,loadBusinessSample } from '../lib/businessSampleLibrary';
 import './ExportPanelStandardCompact.css';
+import {useA3RecoveryOptin} from './useA3RecoveryOptin';
+
+type ExportFeedbackMessage={text:string;tone:'success'|'warning'|'error'|'neutral'};
+/** Keep ordinary status DOM unchanged. Only an eligible error's existing
+ * recovery CTA shares the original sticky viewport; role alert contains text,
+ * not the native interactive button. No scrolling or focus side effects. */
+export function ExportFeedback({message,offer}:{message:ExportFeedbackMessage|null;offer?:{busy:boolean;onClick:()=>void}}){
+  if(!message)return null;
+  const status=<p className={`export-message ${message.tone}`} role={message.tone==='error'?'alert':'status'} aria-atomic="true">{message.text}</p>;
+  if(message.tone!=='error'||!offer)return status;
+  return <div className="a3-recovery-sticky" data-role="a3-recovery-sticky">
+    {status}
+    <div data-role="a3-recovery-offer">
+      <button type="button" className="secondary wide" style={{minHeight:44}} disabled={offer.busy} aria-describedby="a3-recovery-warning" onClick={offer.onClick}>別経路で再試行（試作）</button>
+      <small id="a3-recovery-warning">最大15秒・端末負荷増の可能性／成功保証なし</small>
+    </div>
+  </div>;
+}
 
 interface ExportPanelProps {
   readOnly?: boolean;
@@ -157,6 +175,7 @@ export function ExportPanel({ readOnly = false, document: doc, activeLevelId, va
   const safeLevelName = levelName.trim().replace(/[\\/:*?"<>|\s]+/g, '_') || 'level';
   const drawingStem = () => `${projectStem()}_${safeLevelName}`;
   const levelOptions = { levelId: activeLevel?.id ?? activeLevelId, drawingScaleMode: 'jis' as const };
+  const recovery=useA3RecoveryOptin(doc,levelOptions.levelId,drawingStem());
   const equipmentLevel=activeLevel?.id;
   const {options:equipmentOptions,equipment,error:equipmentError,enabled:equipmentEnabled}=resolveEquipmentExportSelection(doc,equipmentLevel,equipmentSelection);
   const equipmentStem=(id:string)=>`${drawingStem()}_equipment_${id.replace(/[\\/:*?"<>|\s]+/g,'_').replace(/^\.+|\.+$/g,'')||'fixture'}`;
@@ -171,8 +190,9 @@ export function ExportPanel({ readOnly = false, document: doc, activeLevelId, va
     return () => clearTimeout(handle);
   }, []);
 
-  const run = (label: string, task: () => Promise<string | void> | string | void) => async () => {
+  const run = (label: string, task: () => Promise<string | void> | string | void, recoveryOwn=false) => async () => {
     if (busy) return;
+    if(!recoveryOwn)recovery.invalidate();
     const startedAt = exportNow();
     setBusy(label);
     setMessage(null);
@@ -239,7 +259,12 @@ export function ExportPanel({ readOnly = false, document: doc, activeLevelId, va
       label: 'A3設計図PDF',
       icon: <FileText size={15} />,
       note: '標準尺度・100%印刷用（規格適合未認証）',
-      handler: run('A3設計図PDF', async () => downloadBlob(await drawingPdfBlob(doc, levelOptions), `${drawingStem()}_A3.pdf`)),
+      handler: async()=>{
+        if(busy)return;
+        const pending=recovery.begin();
+        await run('A3設計図PDF',async()=>downloadBlob(await drawingPdfBlob(doc,levelOptions,pending?.capture),`${drawingStem()}_A3.pdf`),true)();
+        if(pending)await recovery.finishOrdinary(pending.attempt);
+      },
     },
     {
       label: '灰色A3 PDF（試作）',
@@ -342,15 +367,7 @@ export function ExportPanel({ readOnly = false, document: doc, activeLevelId, va
   });
   return (
     <div className="export-panel">
-      {message && (
-        <p
-          className={`export-message ${message.tone}`}
-          role={message.tone === 'error' ? 'alert' : 'status'}
-          aria-atomic="true"
-        >
-          {message.text}
-        </p>
-      )}
+      <ExportFeedback message={message} offer={message?.tone==='error'&&recovery.visible?{busy:busy!==null,onClick:()=>{const task=recovery.claim();if(task)void run('A3別経路（試作）',task,true)();}}:undefined}/>
       <section className="panel-block">
         <h2>読み込み</h2>
         <button type="button" className="secondary wide" disabled={readOnly} title={readOnly ? '編集モードでJSONを読み込めます' : undefined} onClick={() => fileRef.current?.click()}>
@@ -433,7 +450,7 @@ export function ExportPanel({ readOnly = false, document: doc, activeLevelId, va
           </div>
         </details>
         <ArchitecturalOpeningNativePdfDownload document={doc} activeLevelId={activeLevelId} filenameStem={drawingStem()} busy={busy} run={run}/>
-        <TenantOpeningCoordinationDownload document={doc} activeLevelId={activeLevelId} busy={busy!==null} readOnly={readOnly}/>
+        <TenantOpeningCoordinationDownload document={doc} activeLevelId={activeLevelId} busy={busy!==null} readOnly={readOnly} onOutputStart={recovery.invalidate}/>
         <p className="hint">全出力は初期検討用です。施工・申請用の最終成果物ではありません。</p>
       </section>
     </div>

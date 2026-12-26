@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { ExportPanel, yieldToExportPaint,resolveEquipmentExportSelection,partitionPlanExportItems,fixtureSpecificationCsvForLevel } from './ExportPanel';
+import { ExportPanel, ExportFeedback, yieldToExportPaint,resolveEquipmentExportSelection,partitionPlanExportItems,fixtureSpecificationCsvForLevel } from './ExportPanel';
 import { makeDocument } from '../lib/storage';
 import { createDefaultProject } from '../data/templates';
 import type { Fixture } from '../types';
@@ -159,4 +159,33 @@ it('floor filtering preserves global duplicate manufacturer price exclusion',asy
   expect(csv).toContain('duplicated-price-id,'+id);expect(csv).toContain('duplicate-instance-excluded,');expect(csv).not.toContain('reference-listed,53000');
  }
  expect(JSON.stringify(d)).toBe(prior);
+});
+
+describe('Eligible recovery sticky feedback only',()=>{
+  it('preserves exact ordinary message markup; absent and normal statuses never render recovery action',()=>{
+    const click=vi.fn();
+    expect(renderToStaticMarkup(createElement(ExportFeedback,{message:null}))).toBe('');
+    for(const tone of ['success','warning','neutral','error'] as const){
+      const msg={text:'実際の出力結果',tone};
+      const expected='<p class="export-message '+tone+'" role="'+(tone==='error'?'alert':'status')+'" aria-atomic="true">実際の出力結果</p>';
+      expect(renderToStaticMarkup(createElement(ExportFeedback,{message:msg}))).toBe(expected);
+      if(tone!=='error')expect(renderToStaticMarkup(createElement(ExportFeedback,{message:msg,offer:{busy:false,onClick:click}}))).toBe(expected);
+    }
+    expect(click).not.toHaveBeenCalled();
+  });
+  it('renders one native CTA as sibling of alert in sticky group, 44px and mandatory accessible warning, no automatic action',()=>{
+    const click=vi.fn(),message={text:'A3設計図PDFの書き出しに失敗: SVG worker request 3 exceeded 15000ms',tone:'error' as const};
+    const normal=renderToStaticMarkup(createElement(ExportFeedback,{message,offer:{busy:false,onClick:click}}));
+    expect(normal).toContain('data-role="a3-recovery-sticky"');
+    expect(normal).toContain('<p class="export-message error" role="alert" aria-atomic="true">'+message.text+'</p><div data-role="a3-recovery-offer">');
+    expect(normal.match(/data-role="a3-recovery-offer"/g)).toHaveLength(1);
+    expect(normal.match(/別経路で再試行（試作）/g)).toHaveLength(1);
+    expect(normal).toContain('style="min-height:44px"');
+    expect(normal).toContain('aria-describedby="a3-recovery-warning"');
+    expect(normal).toContain('<small id="a3-recovery-warning">最大15秒・端末負荷増の可能性／成功保証なし</small>');
+    expect(normal).not.toContain('disabled=""');
+    const busy=renderToStaticMarkup(createElement(ExportFeedback,{message,offer:{busy:true,onClick:click}}));
+    expect(busy).toContain('disabled=""');
+    expect(click).not.toHaveBeenCalled();
+  });
 });

@@ -9,7 +9,7 @@ import {downloadBlob} from '../lib/exporters';
 import './TenantOpeningCoordinationDownload.css';
 
 type ScopeDocument=Pick<FloorplanDocument,'project'|'levels'|'walls'|'openings'|'updatedAt'>;
-export type CoordinationDownloadProps={document:ScopeDocument;activeLevelId:string;busy:boolean;readOnly?:boolean};
+export type CoordinationDownloadProps={document:ScopeDocument;activeLevelId:string;busy:boolean;readOnly?:boolean;onOutputStart?:()=>void};
 type Draft={conceptKey:string;registeredKey:string;datum:boolean;owner:TenantReferenceOwnerV1;source:string};
 export const blankCoordinationDraft=():Draft=>({conceptKey:'',registeredKey:'',datum:false,owner:'unknown',source:''});
 export function changeCoordinationPair(draft:Draft,kind:'conceptKey'|'registeredKey',value:string):Draft{
@@ -61,7 +61,12 @@ export function prepareCoordinationDownload(props:CoordinationDownloadProps,draf
  * project mutation, selection assignment, bundle membership or edit callbacks. */
 export function saveCoordinationDownload(props:CoordinationDownloadProps,draft:Draft,expectedScopeKey:string,save:typeof downloadBlob=downloadBlob):PreparedCoordinationDownload{
  const r=prepareCoordinationDownload(props,draft,expectedScopeKey);
- if(r.ok)save(new Blob([r.svg],{type:'image/svg+xml;charset=utf-8'}),'tenant-opening-coordination-reference.svg');
+ if(r.ok){
+  // Optional internal lifecycle notification: only after valid preparation,
+  // before actual independent save; no change to reference SVG or default UI.
+  try{props.onOutputStart?.();}catch{/* observer failure never replaces valid reference output */}
+  save(new Blob([r.svg],{type:'image/svg+xml;charset=utf-8'}),'tenant-opening-coordination-reference.svg');
+ }
  return r;
 }
 function holdLabel(issue:string){

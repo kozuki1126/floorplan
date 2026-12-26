@@ -28,3 +28,44 @@
   max-width: 100%;
   overflow-wrap: anywhere;
 }
+
+/* Eligible recovery only: keep the actionable control visible in the same
+ * sticky viewport as the original error. Other status rows unchanged. */
+.export-panel > .a3-recovery-sticky {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 7px 9px;
+  border: 1px solid color-mix(in srgb, var(--danger) 55%, var(--border));
+  border-radius: 7px;
+  background: var(--bg-panel-2);
+}
+.export-panel > .a3-recovery-sticky > .export-message {
+  position: static;
+  z-index: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  overflow-wrap: anywhere;
+}
+.a3-recovery-sticky > [data-role="a3-recovery-offer"] {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.a3-recovery-sticky > [data-role="a3-recovery-offer"] > button {
+  min-height: 44px;
+  min-width: 44px;
+  overflow-wrap: anywhere;
+}
+.a3-recovery-sticky > [data-role="a3-recovery-offer"] > small {
+  color: var(--text);
+  font-size: 11.5px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}

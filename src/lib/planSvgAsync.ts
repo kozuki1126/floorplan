@@ -56,6 +56,47 @@ export interface PlanSvgWorkerClientOptions {
   telemetrySink?: PlanExportTelemetrySink;
 }
 
+/** Optional internal sidecar; no public event or Worker payload changes.
+ * Only the initiating request's real timer closure can establish this proof.
+ * terminateReturned denotes the Worker API call, not native memory release. */
+export interface OwnA3TimeoutProof {
+  readonly client: PlanSvgWorkerClient;
+  readonly requestId: number;
+  readonly requestKind: 'a3-pdf';
+  readonly cause: Error;
+  readonly timeoutMs: 15000;
+  readonly terminateReturned: true;
+  readonly collateralPending: false;
+}
+type OwnA3TimeoutObserver = (proof: OwnA3TimeoutProof) => void;
+export interface DiscardedOwnA3TimeoutProof extends OwnA3TimeoutProof {
+  readonly ownerInvocation: object;
+  readonly sharedGeneration: number;
+  readonly discarded: true;
+}
+export interface OwnA3TimeoutCapture {
+  readonly ownerInvocation: object;
+  readonly onDiscardedOwnTimeout: (proof: DiscardedOwnA3TimeoutProof) => void;
+}
+
+/** Optional eligibility is never allowed to replace an ordinary export outcome.
+ * Unknown/accessor/malformed capture data disables the observer only. */
+function ordinaryTimeoutOptionsEligible(options: PlanSvgOptions, vector: boolean, gray: boolean): boolean {
+  try {
+    return !vector && !gray && options.drawingScaleMode === 'jis' && typeof options.levelId === 'string' && options.levelId.trim() !== '';
+  } catch { return false; }
+}
+function resolveOwnTimeoutCapture(document: FloorplanDocument, options: PlanSvgOptions, vector: boolean, gray: boolean, capture?: OwnA3TimeoutCapture): OwnA3TimeoutCapture | undefined {
+  if (!capture) return undefined;
+  try {
+    if (!ordinaryTimeoutOptionsEligible(options, vector, gray) || !Array.isArray(document.levels)
+      || document.levels.filter(level => level.id === options.levelId).length !== 1) return undefined;
+    const ownerInvocation = capture.ownerInvocation, onDiscardedOwnTimeout = capture.onDiscardedOwnTimeout;
+    if (!ownerInvocation || typeof ownerInvocation !== 'object' || typeof onDiscardedOwnTimeout !== 'function') return undefined;
+    return { ownerInvocation, onDiscardedOwnTimeout };
+  } catch { return undefined; }
+}
+
 function monotonicNow(): number {
   return typeof performance !== 'undefined' ? performance.now() : Date.now();
 }
@@ -116,12 +157,15 @@ export class PlanSvgWorkerClient {
     },
     vectorDimensionsPreview = false,
     grayZoningPreview = false,
+    onOwnTimeout?: OwnA3TimeoutObserver,
   ): Promise<ArrayBuffer> {
     if (this.terminalError) return Promise.reject(this.terminalError);
     const id = this.nextRequestId;
     this.nextRequestId += 1;
     return new Promise<ArrayBuffer>((resolve, reject) => {
-      const timeoutId = this.startTimeout(id);
+      const observer = onOwnTimeout && ordinaryTimeoutOptionsEligible(options, vectorDimensionsPreview, grayZoningPreview)
+        ? onOwnTimeout : undefined;
+      const timeoutId = observer ? this.startTimeout(id, observer) : this.startTimeout(id);
       this.pending.set(id, { kind: 'a3-pdf', startedAt: monotonicNow(), timeoutId, resolve, reject });
       try {
         this.worker.postMessage({ id, kind: 'a3-pdf', document, options, creationDate, metadata, ...(vectorDimensionsPreview?{vectorDimensionsPreview:true}:{}), ...(grayZoningPreview?{grayZoningPreview:true}:{}) });
@@ -201,10 +245,19 @@ export class PlanSvgWorkerClient {
     pending.reject(new Error(`SVG worker response kind mismatch: expected ${pending.kind}, received ${response.kind}`));
   }
 
-  private startTimeout(id: number): ReturnType<typeof setTimeout> {
+  private startTimeout(id: number, onOwnTimeout?: OwnA3TimeoutObserver): ReturnType<typeof setTimeout> {
     return setTimeout(() => {
-      if (!this.pending.has(id)) return;
-      this.abort(new Error(`SVG worker request ${id} exceeded ${this.requestTimeoutMs}ms`));
+      const pending = this.pending.get(id);
+      if (!pending) return;
+      const eligible = onOwnTimeout && pending.kind === 'a3-pdf' && this.pending.size === 1 && this.requestTimeoutMs === 15000 && !this.terminalError;
+      const cause = new Error(`SVG worker request ${id} exceeded ${this.requestTimeoutMs}ms`);
+      this.abort(cause);
+      // After original terminate/failAll return; public promise/error untouched.
+      // An observer failure must never replace the existing rejection.
+      if (eligible) {
+        try { onOwnTimeout(Object.freeze({ client: this, requestId: id, requestKind: 'a3-pdf', cause, timeoutMs: 15000, terminateReturned: true, collateralPending: false })); }
+        catch { /* optional sidecar only */ }
+      }
     }, this.requestTimeoutMs);
   }
 
@@ -227,10 +280,21 @@ export class PlanSvgWorkerClient {
 }
 
 let sharedClient: PlanSvgWorkerClient | null = null;
+let sharedGeneration = 0;
+let issuedRecoveryProofs: WeakSet<DiscardedOwnA3TimeoutProof> | undefined;
 
 function planSvgWorkerClient(): PlanSvgWorkerClient {
-  if (!sharedClient) sharedClient = new PlanSvgWorkerClient(new PlanSvgWorker({ name: 'floorplan-plan-svg' }));
+  if (!sharedClient) {
+    sharedClient = new PlanSvgWorkerClient(new PlanSvgWorker({ name: 'floorplan-plan-svg' }));
+    sharedGeneration += 1;
+  }
   return sharedClient;
+}
+
+/** Read-only lifecycle guard for future explicit claim. A replacement client,
+ * even if subsequently discarded, permanently invalidates old proof. */
+export function isDiscardedOwnA3TimeoutCurrent(proof: DiscardedOwnA3TimeoutProof): boolean {
+  return !!issuedRecoveryProofs?.has(proof) && proof.sharedGeneration === sharedGeneration && sharedClient === null;
 }
 
 function discardSharedClient(client: PlanSvgWorkerClient): void {
@@ -312,6 +376,7 @@ export async function buildDrawingPdfAsync(
   },
   vectorDimensionsPreview = false,
     grayZoningPreview = false,
+    captureOwnTimeout?: OwnA3TimeoutCapture,
 ): Promise<Blob> {
   const startedAt = monotonicNow();
   if (typeof window === 'undefined' || typeof Worker === 'undefined') {
@@ -330,11 +395,29 @@ export async function buildDrawingPdfAsync(
   }
   try {
     const client = planSvgWorkerClient();
+    const generation = sharedGeneration;
+    // Existing callers never supply the observer; no snapshot capture or new
+    // worker is performed here. Source/epoch eligibility is future work.
+    const capture = captureOwnTimeout
+      ? resolveOwnTimeoutCapture(document, options, vectorDimensionsPreview, grayZoningPreview, captureOwnTimeout)
+      : undefined;
+    const own: { proof?: OwnA3TimeoutProof } | undefined = capture ? {} : undefined;
     try {
-      const buffer = await client.buildDrawingPdf(document, options, creationDate, metadata, vectorDimensionsPreview, grayZoningPreview);
+      const buffer = capture
+        ? await client.buildDrawingPdf(document, options, creationDate, metadata, vectorDimensionsPreview, grayZoningPreview, proof => { if (own) own.proof = proof; })
+        : await client.buildDrawingPdf(document, options, creationDate, metadata, vectorDimensionsPreview, grayZoningPreview);
       return new Blob([buffer], { type: 'application/pdf' });
     } catch (cause) {
+      const sameClient = capture && own?.proof && own.proof.client === client && own.proof.cause === cause
+        && sharedClient === client && sharedGeneration === generation;
       discardSharedClient(client);
+      if (sameClient && capture && own?.proof && sharedClient === null && sharedGeneration === generation) {
+        try {
+          const proof: DiscardedOwnA3TimeoutProof = Object.freeze({ ...own.proof, ownerInvocation: capture.ownerInvocation, sharedGeneration: generation, discarded: true });
+          (issuedRecoveryProofs ??= new WeakSet()).add(proof);
+          capture.onDiscardedOwnTimeout(proof);
+        } catch { /* preserve exact existing failure and public telemetry */ }
+      }
       throw cause;
     }
   } catch (cause) {

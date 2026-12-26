@@ -71,7 +71,9 @@ import { findZoneLabelCenter, fixtureBounds, fixturePolygon, polygonBounds, rect
 import { buildOpeningPlanGeometry } from './openingGeometry2D';
 import { deriveExteriorOpeningPlans2D } from './storefrontPlan2D';
 import { PLAN_SVG_PHYSICAL_SIZE, PLAN_SVG_SIZE, type PlanSvgOptions } from './planSvg';
-import { buildDrawingPdfAsync, buildPlanSvgAsync } from './planSvgAsync';
+import { buildDrawingPdfAsync, buildPlanSvgAsync, type OwnA3TimeoutCapture } from './planSvgAsync';
+import {canonicalDocumentJson,RawShapeRecorder,A3_RECOVERY_CAPTURE_MAX,type CapturedCanonical} from './a3RecoveryCanonicalSource';
+import type {RecoveryRasterInput} from './a3RecoveryRasterCore';
 import { validateDesignScope } from './validate';
 import { deriveVerticalConnectionDesign } from './verticalCirculationDesign';
 import { resolveVerticalPlanDiagnosticMm, resolveVerticalPlanGeometryMm, type VerticalPlanGeometryMm, type VerticalPlanPolygonMm } from './verticalPlanGeometry2D';
@@ -144,41 +146,11 @@ function buildingFootprintArea(document: Pick<FloorplanDocument, 'project' | 'le
 
 // ---------- JSON ----------
 
-function canonicalJsonValue(value: unknown, path: string, ancestors: Set<object>): unknown {
-  if (value === null || typeof value === 'string' || typeof value === 'boolean') return value;
-  if (typeof value === 'number') {
-    if (!Number.isFinite(value)) throw new Error(`JSON出力できない非有限数です: ${path}`);
-    return Object.is(value, -0) ? 0 : value;
-  }
-  if (value === undefined) return undefined;
-  if (typeof value !== 'object') throw new Error(`JSON出力できない値です: ${path}`);
-  if (ancestors.has(value)) throw new Error(`JSON出力に循環参照があります: ${path}`);
-  ancestors.add(value);
-  try {
-    if (Array.isArray(value)) {
-      return value.map((item, index) => {
-        const canonical = canonicalJsonValue(item, `${path}[${index}]`, ancestors);
-        if (canonical === undefined) throw new Error(`JSON配列に未定義値があります: ${path}[${index}]`);
-        return canonical;
-      });
-    }
-    const record = value as Record<string, unknown>;
-    return Object.keys(record).sort().reduce<Record<string, unknown>>((result, key) => {
-      const canonical = canonicalJsonValue(record[key], `${path}.${key}`, ancestors);
-      if (canonical !== undefined) result[key] = canonical;
-      return result;
-    }, {});
-  } finally {
-    ancestors.delete(value);
-  }
-}
-
-function canonicalDocumentJson(document: FloorplanDocument): string {
-  return JSON.stringify(canonicalJsonValue(document, '$', new Set()), null, 2);
-}
-
-function deterministicHexId(document: FloorplanDocument, discriminator = 'document'): string {
-  const source = `${canonicalDocumentJson(document)}\n${discriminator}`;
+function deterministicHexId(document: FloorplanDocument, discriminator = 'document', capture?: (data:CapturedCanonical)=>void): string {
+  const shape=capture?new RawShapeRecorder():undefined;
+  const canonical=canonicalDocumentJson(document,shape);
+  if(capture&&shape)try{const ownShapeText=shape.finish();if(ownShapeText&&canonical.length*3<=A3_RECOVERY_CAPTURE_MAX)capture({canonicalText:canonical,ownShapeText});}catch{/* optional sidecar cannot alter ordinary output */}
+  const source = `${canonical}\n${discriminator}`;
   const hashes = [0x811c9dc5, 0x9e3779b9, 0x85ebca6b, 0xc2b2ae35];
   for (let index = 0; index < source.length; index += 1) {
     const code = source.charCodeAt(index);
@@ -215,6 +187,7 @@ export function pdfArtifactLineage(
   document: FloorplanDocument,
   drawingProfile: PdfArtifactProfile,
   requestedLevelId?: string,
+  capture?: (data:CapturedCanonical)=>void,
 ): PdfArtifactLineage {
   const buildingScope = drawingProfile === 'a4-building-report' || drawingProfile === 'a4-building-equipment-schedule';
   const level = buildingScope
@@ -226,7 +199,7 @@ export function pdfArtifactLineage(
   const levelIndex = level ? document.levels.findIndex((candidate) => candidate.id === level.id) : -1;
   const drawingNumber = buildingScope ? 'FP-ALL' : `FP-${String(Math.max(0, levelIndex) + 1).padStart(2, '0')}`;
   const stableIdentity = `floorplan:${document.project.id}:level:${levelId}:profile:${drawingProfile}`;
-  const fileId = deterministicHexId(document, stableIdentity);
+  const fileId = deterministicHexId(document, stableIdentity, capture);
   const title = `${document.project.name} — ${drawingProfile} — project:${document.project.id} — level:${levelId}`;
   const purpose = drawingProfile === 'a3-jis-plan'
     ? 'JIS-aligned architectural concept drawing; not a certified construction document'
@@ -1386,28 +1359,42 @@ function drawDxfOpening(
 
 // ---------- PDF (日本語はCanvas描画で画像化) ----------
 
+/** Direct ordinary A3 UI call only; no other normal/ZIP/preview caller supplies this. */
+export interface A3RecoveryOrdinaryCapture extends OwnA3TimeoutCapture {
+ captureSource:(input:RecoveryRasterInput,canonical:CapturedCanonical)=>void;
+}
 /** A3・100%印刷時にSVGの標準尺度を保つ設計図単票。A4帳票PDFと用途を分離する。 */
 export async function drawingPdfBlob(
   floorplan: FloorplanDocument,
   options: PlanSvgOptions = {},
+  recoveryCapture?: A3RecoveryOrdinaryCapture,
 ): Promise<Blob> {
   const drawingOptions: PlanSvgOptions = {
     ...options,
     drawingScaleMode: options.drawingScaleMode ?? 'jis',
   };
   if (typeof window !== 'undefined') {
+    let captured:CapturedCanonical|undefined;
+    const allowCapture=drawingOptions.drawingScaleMode==='jis'?recoveryCapture:undefined;
     const lineage = pdfArtifactLineage(
       floorplan,
       drawingOptions.drawingScaleMode === 'fit' ? 'a3-fit-reference' : 'a3-jis-plan',
       drawingOptions.levelId,
+      allowCapture ? value=>{captured=value;} : undefined,
     );
-    return buildDrawingPdfAsync(floorplan, drawingOptions, pdfCreationDate(floorplan.updatedAt), {
+    const creationDate=pdfCreationDate(floorplan.updatedAt);
+    const metadata={
       fileId: lineage.fileId,
       title: lineage.title,
       subject: lineage.subject,
       keywords: lineage.keywords,
       creator: 'floorplan v3.0',
-    });
+    };
+    let observer:OwnA3TimeoutCapture|undefined;
+    if(allowCapture&&captured)try{allowCapture.captureSource({document:floorplan,options:drawingOptions,creationDate,metadata},captured);observer=allowCapture;}catch{/* preserve ordinary source/result */}
+    return observer
+      ? buildDrawingPdfAsync(floorplan,drawingOptions,creationDate,metadata,false,false,observer)
+      : buildDrawingPdfAsync(floorplan,drawingOptions,creationDate,metadata);
   }
   const pdf = new jsPDF({ unit: 'mm', format: 'a3', orientation: 'landscape', compress: true });
   applyPdfArtifactLineage(
