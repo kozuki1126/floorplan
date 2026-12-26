@@ -1,0 +1,17 @@
+{
+  "scope": "STATIC ONLY: no Blender or raw test run; both Python AST parse PASS; no repo ref or registry changes",
+  "assetId": "maruzen-mreyl06-drawn-lift1215",
+  "sourceDossierBlob": "468c3385d3fe5ec782be434e39901131040a512b",
+  "sourceNotes": "Source official 06787 and exact photo; nominal shoulder800 vs source lift base855 and BG950; cover plane855 pictorial estimate, fixed raised top1215 (=855+360), one raised/five low, door swing430 separate metadata, no basket. Price1160000 tax excluded. No physical installation/operation/certification. Raw geometry does not represent source tank interior depth; tank plan marker W380 D470 only.",
+  "files": {
+    "generate_mreyl06.py": "d58376f2da50a59e2c401e4e26306f36648289a5",
+    "verify_mreyl06.py": "24e60be8eb6583cf98e147ce2035f8d11b190909"
+  },
+  "commands": [
+    "Create new empty scratch directory, fetch exact two blob files below and verify git hash-object before run.",
+    "cd scratch; blender -b -t 1 --python-exit-code 1 --python generate_mreyl06.py > generate.log 2>&1",
+    "python verify_mreyl06.py > verify.log 2>&1",
+    "If fail preserve output directory and logs; no gate relaxation or repeated blind scaling. Studio actual independent front/side/top/iso render only after raw pass and root release."
+  ],
+  "tests": "Bounds exact candidate geometry W600 D600 H1215, <=500 far, strict raw normals, axis overlap <0.01mm², 6 shutter disc and ring and caps, one raised, source shoulder800 source base855/BG950, four feet pitch340x380, front closed and supply diameter9.5/outward normals. Source coverage and runtime admission are separate; no gap closure."
+}

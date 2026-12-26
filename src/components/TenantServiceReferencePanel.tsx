@@ -12,6 +12,8 @@ import {
 } from '../lib/tenantServiceReferenceAuthoringV1';
 import {parseTenantServiceReferenceMetadataV1,sanitizeTenantAirReturnHandoffReferenceV1} from '../lib/tenantServiceReferenceMetadataV1';
 import type {TenantServiceReferenceSaveCallbackV1} from '../lib/tenantServiceReferenceCommitV1';
+import {buildTenantServiceReferenceAuditCsv} from '../lib/tenantServiceReferenceAuditCsv';
+import {downloadBlob} from '../lib/exporters';
 import './TenantServiceReferencePanel.css';
 
 const SERVICE_SAVE_NOTICE='参考記録を保存しました（接続未設計）。元に戻すで取り消せます。';
@@ -129,6 +131,29 @@ export function tenantServiceReferencePage(rows:readonly TenantServiceReferenceR
 type InputsKey=readonly unknown[];
 const snapshot=(s:TenantServiceReferenceAuthoringStateV1):InputsKey=>[s.readOnly,s.links,s.scene.projectId,s.scene.activeLevelId,s.scene.context,s.scene.levels,s.scene.walls,s.scene.openings,s.scene.ceilings,s.scene.ventilationMountReferences,s.scene.airReturnHandoffs];
 const sameInputs=(a:InputsKey,b:InputsKey)=>a.length===b.length&&a.every((x,i)=>Object.is(x,b[i]));
+/** A detached saved-record worksheet; read-only/locked views may export, and
+ * the existing authoring callbacks are never invoked. Rebuild on every click. */
+export function downloadTenantServiceAuditCsv(state:TenantServiceReferenceAuthoringStateV1,save:typeof downloadBlob=downloadBlob){
+ const r=buildTenantServiceReferenceAuditCsv(state.scene,state.links);
+ if(r.ok)save(new Blob([r.csv],{type:'text/csv;charset=utf-8'}),r.filename);
+ return r;
+}
+export function TenantServiceAuditCsvAction({state,pending=false}:{state:TenantServiceReferenceAuthoringStateV1;pending?:boolean}){
+ const inputs=snapshot(state);
+ const prepared=useMemo(()=>buildTenantServiceReferenceAuditCsv(state.scene,state.links),[state.links,state.scene.context,state.scene.projectId,state.scene.activeLevelId,state.scene.levels,state.scene.walls,state.scene.openings,state.scene.ceilings,state.scene.airReturnHandoffs,state.scene.ventilationMountReferences]);
+ const [feedback,setFeedback]=useState<{inputs:InputsKey;text:string}|null>(null);
+ const live=useRef({state,pending});live.current={state,pending};
+ const save=()=>{
+  if(live.current.pending)return;
+  const now=live.current.state,stamp=snapshot(now);
+  try{const r=downloadTenantServiceAuditCsv(now);setFeedback({inputs:stamp,text:r.ok?'参考CSVの保存を開始しました。':'参照データ確認保留：'+r.issue});}
+  catch{setFeedback({inputs:stamp,text:'参考CSVを保存できませんでした。'});}
+ };
+ return <>
+  <button type="button" data-role="tenant-service-audit-csv" disabled={pending||!prepared.ok} title="保存済み引渡し資料・参照の全件（別階含む）。未保存案・接続設計・数量・価格は含みません。" data-admission={prepared.ok?'ready':prepared.issue} onClick={save}>設備照合表CSV（参考）</button>
+  {!prepared.ok?<p role="status">CSV確認保留：{prepared.issue}</p>:feedback&&sameInputs(feedback.inputs,inputs)?<p role="status">{feedback.text}</p>:null}
+ </>;
+}
 type DraftCheck={kind:'ok';rawDraft:TenantServiceReferenceLinkV1;link:TenantServiceReferenceLinkV1;row:TenantServiceReferenceReadout;inputs:InputsKey}|{kind:'fail';text:string;row?:TenantServiceReferenceReadout;inputs:InputsKey};
 /** Verification remains a detached candidate; only App's fresh commit gate may save. */
 export function verifyTenantServiceDraftV1(state:TenantServiceReferenceAuthoringStateV1,session:TenantServiceReferenceAuthoringSessionV1,input:ServiceDraftInput):DraftCheck{
@@ -196,6 +221,7 @@ export function TenantServiceReferencePanel({state,onSave}:{state:TenantServiceR
   {visible&&<>
    <p className="tsr-notice">資料・IDの対応確認のみ。接続、空調容量、配管、設備穴、施工、法令、貸主承認は未判定です。一般還気は厨房排気の代替ではありません。</p>
    <p>{!c?'施設区画情報なし（元記録を保持し、新規案作成不可）':c.levelId===x.activeLevelId?'現在階の施設参照':'別階の施設参照（新規案作成不可）'}</p>
+   <TenantServiceAuditCsvAction state={state} pending={saving}/>
    {sourceCollection.ok?<details className="tsr-source-list"><summary>独立一般還気引渡し資料（{sourceCollection.metadata.tenantAirReturnHandoffReferencesV1?.length??0} 件）</summary>
     {(sourceCollection.metadata.tenantAirReturnHandoffReferencesV1??[]).length?(sourceCollection.metadata.tenantAirReturnHandoffReferencesV1??[]).map(a=><TenantServiceReferenceAirSourceCard key={a.id} source={a} contextId={c?.id??null} activeLevelId={x.activeLevelId}/>):<p>独立一般還気資料なし（還気設備が不要・接続済みという意味ではありません）。</p>}
    </details>:<p role="status">一般還気資料の形式不正。元データは変更しません。</p>}

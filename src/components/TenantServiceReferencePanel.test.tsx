@@ -1,9 +1,10 @@
+import {buildTenantServiceReferenceAuditCsv} from '../lib/tenantServiceReferenceAuditCsv';
 import {renderToStaticMarkup} from 'react-dom/server';
 import {describe,it,expect} from 'vitest';
 import type {Level,Opening,TenantContextV1,TenantEvidenceV1,Wall} from '../types';
 import {inspectTenantServiceReferenceLinkV1,prepareTenantServiceReferenceLinkV1,type TenantServiceReferenceSceneV1,type TenantAirReturnHandoffReferenceV1} from '../lib/tenantServiceReferenceCoordinationV1';
 import {beginTenantServiceReferenceAuthoringV1,prepareTenantServiceReferenceAuthoringSaveV1} from '../lib/tenantServiceReferenceAuthoringV1';
-import {TenantServiceReferencePanel,TenantServiceReferenceReadoutCard,TenantServiceReferenceAirSourceCard,tenantServiceReferencePage,verifyTenantServiceDraftV1,tenantServiceSaveRequestV1,TenantServiceSaveNotice,blankServiceDraft,makeServiceDraftLink,type ServiceDraftInput} from './TenantServiceReferencePanel';
+import {TenantServiceReferencePanel,TenantServiceReferenceReadoutCard,TenantServiceReferenceAirSourceCard,tenantServiceReferencePage,verifyTenantServiceDraftV1,tenantServiceSaveRequestV1,TenantServiceSaveNotice,TenantServiceAuditCsvAction,downloadTenantServiceAuditCsv,blankServiceDraft,makeServiceDraftLink,type ServiceDraftInput} from './TenantServiceReferencePanel';
 
 const source:TenantEvidenceV1={state:'reference',label:'合成資料・未承認'};
 const level:Level={id:'l2',name:'2階',height:3.2,elevation:4.25,locked:false};
@@ -121,5 +122,35 @@ describe('P3c read-only reference list + unsaved draft UI, no App or persistence
   const html=renderToStaticMarkup(<TenantServiceReferenceReadoutCard link={v.link} row={v.readout}/>);
   for(const t of ['data-state="unknown"','引渡し位置未確認','引渡し所有未確認','&lt;資料&gt;','容量未評価'])expect(html).toContain(t);
   expect(html).not.toContain('<資料>');expect(html).not.toContain('<button');
+ });
+});
+
+describe('Facility service reference CSV public action',()=>{
+ it('collapsed panel hides export; detached action is available for read-only source-only records and excludes draft, authoring and price',()=>{
+  const st={...state(),readOnly:true};
+  expect(renderToStaticMarkup(<TenantServiceReferencePanel state={st}/>)).not.toContain('tenant-service-audit-csv');
+  const html=renderToStaticMarkup(<TenantServiceAuditCsvAction state={st}/>);
+  expect(html).toContain('設備照合表CSV（参考）');expect(html).toContain('data-admission="ready"');expect(html).not.toContain(' disabled=""');
+  expect(renderToStaticMarkup(<TenantServiceAuditCsvAction state={st} pending/>)).toContain(' disabled=""');
+ });
+ it('rebuilds exact all-record bytes, including stale saved links, with no source update or authoring callback',async()=>{
+  const s=scene(),r=captured(s),changed={...s,openings:[]};const st={...state(changed),readOnly:true,links:[r.link]};
+  const before=JSON.stringify(st),calls:{blob:Blob;name:string}[]=[];
+  const expected=buildTenantServiceReferenceAuditCsv(st.scene,st.links);
+  expect(expected.ok).toBe(true);
+  const result=downloadTenantServiceAuditCsv(st,(blob,name)=>calls.push({blob,name}));
+  expect(result).toEqual(expected);expect(calls).toHaveLength(1);expect(calls[0].name).toBe('tenant-service-reference-audit.csv');
+  expect(calls[0].blob.type).toBe('text/csv;charset=utf-8');
+  if(!expected.ok)throw Error(expected.issue);
+  expect(Array.from(new Uint8Array(await calls[0].blob.arrayBuffer()))).toEqual(Array.from(new TextEncoder().encode(expected.csv)));
+  expect(expected.csv).toContain('stale');expect(JSON.stringify(st)).toBe(before);
+ });
+ it('holds malformed or no-reference sources with no file; same action rechecks latest scope',()=>{
+  const bad={...state(),links:[{schemaVersion:1}]},save=()=>{throw Error('must not download');};
+  const html=renderToStaticMarkup(<TenantServiceAuditCsvAction state={bad}/>);
+  expect(html).toContain(' disabled=""');expect(html).toContain('CSV確認保留：');
+  expect(downloadTenantServiceAuditCsv(bad,save).ok).toBe(false);
+  expect(downloadTenantServiceAuditCsv(state(scene({context:undefined})),save).ok).toBe(false);
+  expect(downloadTenantServiceAuditCsv(state(scene({activeLevelId:'unknown-level'})),save).ok).toBe(false);
  });
 });

@@ -1,0 +1,39 @@
+{
+  "base": "/workspace/scratch/ccdb7c42ce26/detail-section-manufacturer-reference-compact-current",
+  "candidate": "/workspace/scratch/ccdb7c42ce26/tenant-service-audit-public-price-current",
+  "root": "/tmp/floorplan-20261223/repo",
+  "oldSrc": 937,
+  "newSrc": 939,
+  "changes": {
+    "src/components/TenantServiceReferencePanel.test.tsx": {
+      "pre": "a6f236224dfdfb2c9314cdde533efa11d263e23b23d94beb290b37345da95918",
+      "post": "82a1ecda136ecb168647ff564162fa1c42da23da9806f3900a5a5e300d386b64"
+    },
+    "src/components/TenantServiceReferencePanel.tsx": {
+      "pre": "6b1315e4a48b5e4152a7bd3a6a977a7d9c98505d75a7d264845b9f826e8341f7",
+      "post": "a20ce9047f34d6b3f89886fd7d5d45c36739603ce46d77b9a7b9d3f3512c5b1e"
+    },
+    "src/lib/tenantServiceReferenceAuditCsv.test.ts": {
+      "pre": null,
+      "post": "8fa713833393d0dcd7c8b625087c6524db5af76ad5985a0841de17bbec431d82"
+    },
+    "src/lib/tenantServiceReferenceAuditCsv.ts": {
+      "pre": null,
+      "post": "2cfb85f28c21cf77c88f7f485126068b1247877269ee13de4c8e187e30e310eb"
+    }
+  },
+  "actualA": 166,
+  "actualB": 284,
+  "distSha256": "54ae54efbcdd956acce0bea83f01dfa9bfa999a7ab72e5e363c94694f1f0ec6f",
+  "fullPending": false,
+  "status": "adopted exact four source paths; dedicated reference CSV only",
+  "fullFiles": 341,
+  "fullTests": 3628,
+  "normalExportsUnchanged": true,
+  "dedicatedCsvPureExact": true,
+  "runtimeAssetsUnchanged": true,
+  "sourceMatch": true,
+  "branch": "work/aaa-foundation-20261223",
+  "mainUnchanged": true,
+  "scope": "source/reference coordination only; no actual utility connection, engineering capacity, installation, approval, JIS certification"
+}

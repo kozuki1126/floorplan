@@ -1,0 +1,120 @@
+{
+  "base": "tenant-service-audit-public-price-current",
+  "baseBuild": "54ae54efbcdd956acce0bea83f01dfa9bfa999a7ab72e5e363c94694f1f0ec6f",
+  "scope": "SPF120 source-only optional details for seven exact original gaps. No geometry/model/placement/price/ledger modifications; no preservation of false alternate admission; strict source and current level guard.",
+  "paths": [
+    {
+      "path": "src/components/PlanningReservationReference.tsx",
+      "pre": "cee65288877ac2a776e2c6fd4a19979e503caf11",
+      "post": "d3be644d3ea74eb8b4a77a153c410f532a3a33c8",
+      "newline": "LF",
+      "replacements": [
+        {
+          "old": "import {CheckoutReservationComparison} from './CheckoutReservationComparison';",
+          "new": "import {CheckoutReservationComparison} from './CheckoutReservationComparison';\nimport {spf120PlanningReadout} from '../lib/spf120PlanningReadout';\nimport {Spf120PlanningDossier} from './Spf120PlanningDossier';"
+        },
+        {
+          "old": " const checkoutComparison=selected?checkoutReservationComparison(reference,selected,project,status,activeLevelId):null;",
+          "new": " const checkoutComparison=selected?checkoutReservationComparison(reference,selected,project,status,activeLevelId):null;\n const spfReference=selected?spf120PlanningReadout(reference,selected,project,status,activeLevelId):null;"
+        },
+        {
+          "old": "    {selected.candidateReference&&<p>参考候補：{selected.candidateReference.label}（登録・配置なし）</p>}",
+          "new": "    {selected.candidateReference&&!spfReference&&<p>参考候補：{selected.candidateReference.label}（登録・配置なし）</p>}\n    {spfReference&&<Spf120PlanningDossier key={reference.origin.sourceVersion+':'+selected.key} readout={spfReference}/>}"
+        }
+      ]
+    },
+    {
+      "path": "src/lib/spf120PlanningReadout.ts",
+      "pre": null,
+      "post": "e456be63bfd39cb6a93d331e0f17116b4f4dc6f8",
+      "newline": "LF"
+    },
+    {
+      "path": "src/components/Spf120PlanningDossier.tsx",
+      "pre": null,
+      "post": "a0e0793a0f5fa7e106ffa111e8571126458b6ad8",
+      "newline": "LF"
+    },
+    {
+      "path": "src/components/Spf120PlanningDossier.test.tsx",
+      "pre": null,
+      "post": "83bff85bf7665c6f8644847e9dac3b8936abc6c7",
+      "newline": "LF"
+    }
+  ],
+  "sourceGuards": {
+    "spf120HoodReference": "2e3e8b18a851de3dd9c7cca2f34e61beea79d40a",
+    "gvfrMountReferenceV1": "8c05bc1ce68c8575ca60c45eb77a52ace48993b8"
+  },
+  "qa": {
+    "target": "src/components/Spf120PlanningDossier.test.tsx src/components/PlanningReservationReference.test.tsx",
+    "actual": "A0/B 1440/390/320, seven exact built-in source loads (all 3 widths if resources allow; all7 desktop and representative narrow minimum), no automatic selection; ON→hood selected only, summary default closed, 44px, touch/Enter/Space and source links actual; no placement or outline for hood, existing 3 rectangle outlines unchanged by scope. Raw normal exports JSON SVG DXF fixture and zone CSV and stats/price/BOM/source gaps same; source actual fields null; edited/other-level/missing version HOLD, nonramen negative; original SPF reference drawing unchanged though alt research status displayed accurately.",
+    "prohibited": "No external click needed; verify href exact and accessibility, no vendor communication. No source geometry or mounted fixture. No regulatory or operational approval."
+  },
+  "staticProof": {
+    "blackLgDeltaSevenPaths": {
+      "src/components/ApparelLg90CheckoutComparison.test.tsx": {
+        "before": null,
+        "after": "072bfe3e2b8fc11c45c2b4d9ff50da691f118013"
+      },
+      "src/components/ApparelLg90CheckoutComparison.tsx": {
+        "before": null,
+        "after": "3f0e58a9dce4d7b54ca9780917f67997daa297c9"
+      },
+      "src/components/BakeryNarrowCheckoutComparison.test.tsx": {
+        "before": null,
+        "after": "a62e39f4a73c39cc58af0d33c94f9631c64fe1da"
+      },
+      "src/components/BakeryNarrowCheckoutComparison.tsx": {
+        "before": null,
+        "after": "cfc0d92694f63424bef1f9f901cbbd438ad18b62"
+      },
+      "src/components/PlanningReservationReference.tsx": {
+        "before": "a1f90c8730ab815c2f3c4a241d7bac6f920c8213",
+        "after": "cee65288877ac2a776e2c6fd4a19979e503caf11"
+      },
+      "src/lib/apparelLg90CheckoutComparison.ts": {
+        "before": null,
+        "after": "183bed6ed9a4c05279000f76b5f2f849caab7a0c"
+      },
+      "src/lib/bakeryNarrowCheckoutComparison.ts": {
+        "before": null,
+        "after": "d47b933e4b9a5b6c75fff95ec0b4fb0de84b549d"
+      }
+    },
+    "inverseRestoresBlackLgPanelBytes": true,
+    "newPathsAbsent": true,
+    "sourceGuardsExact": true,
+    "sourceWrites": false,
+    "evidenceSha256": "b796077186cca606d0d5968a6f182a9abbb0ca2370c0b877777193a28748d501",
+    "detailDeltaFivePaths": {
+      "src/App.tsx": "d7f392f9f81a6b0075371c3798ecc575ee44e661",
+      "src/components/TenantEntranceRevealDetailDownload.test.tsx": "7c92766f40bbfd655d227d18766ef1722d3391d9",
+      "src/components/TenantEntranceRevealDetailDownload.tsx": "fa4e67534c3f2ecd536a47dab21862e4c2f04726",
+      "src/lib/tenantEntranceRevealDetailSvg.test.ts": "4263e858bce3586fc91149e48d8d634a29063aec",
+      "src/lib/tenantEntranceRevealDetailSvg.ts": "7a202b6a13f9fde3033da6a3343d4f5f413007d5"
+    },
+    "adoptionPrerequisite": "Parent must adopt utility-price candidate before use",
+    "sectionDeltaFourPaths": {
+      "src/components/ViewPanel.tsx": "168d533bcd287abe77fbef2d04ceb14cf7c99aef",
+      "src/components/ViewSectionBoxControls.css": "f3eed79aae3ab26dbf1710e01c6062b9e389b2da",
+      "src/components/ViewSectionBoxControls.test.tsx": "b8a9b1b01265671d29cc159e1ead9e40e5c75de4",
+      "src/components/ViewSectionBoxControls.tsx": "a1066b99dc529c896d745d1a78aaf53caf535444"
+    },
+    "priceDeltaFourPaths": {
+      "src/components/ManufacturerReferenceBudgetSummary.css": "49cd06656d85fa649f957d9a896a0abd54d62780",
+      "src/components/ManufacturerReferenceBudgetSummary.test.tsx": "52c2dd813389271f2068e29d142ea5a83876f918",
+      "src/components/ManufacturerReferenceBudgetSummary.tsx": "3daaac08de10ec6b635d1d714c1fe74adc7b2e09",
+      "src/components/MetricsPanel.tsx": "89dbcf613efac056cf21892f2e057e48f2dfbba8"
+    },
+    "utilityDeltaFourPaths": {
+      "src/lib/tenantServiceReferenceAuditCsv.test.ts": "56cfd492a4cbab735eb638ed49db4a142a9e73b8",
+      "src/lib/tenantServiceReferenceAuditCsv.ts": "98de40e821b53b752dd481ee5352dbb994b3c4db",
+      "src/components/TenantServiceReferencePanel.test.tsx": "ddb5a02b91ea0f59e6c03bc11f5e873d3ad107e8",
+      "src/components/TenantServiceReferencePanel.tsx": "d7f34418de8fed9a99c4f1fe195c15f80ae29a26"
+    },
+    "priorPriceSourceAndAssetsCount": 1018,
+    "utilityPriceSourceAndAssetsCount": 1020,
+    "utilityPriceSrcFiles": 939
+  }
+}
