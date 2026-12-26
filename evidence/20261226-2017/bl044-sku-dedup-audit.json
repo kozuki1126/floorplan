@@ -1,0 +1,443 @@
+{
+  "scope": "read-only exact literal SKU leads; no modeling, registration, or demand changes",
+  "searchedRoots": [
+    "src",
+    "assets/catalog",
+    "assets/pilots",
+    "evidence",
+    "docs"
+  ],
+  "stats": {
+    "files_indexed": 5883,
+    "text_read": 2965,
+    "zip_indexed": 1682,
+    "zip_member_names_indexed": 36975,
+    "zip_metadata_read": 5616,
+    "zip_metadata_skipped": 51,
+    "zip_unreadable": 8,
+    "split_or_other_archives_not_reconstructed": 1
+  },
+  "unreadable": [
+    {
+      "path": "evidence/2026-12-26/bw186n-layout-trial-static.zip",
+      "reason": "BadZipFile"
+    },
+    {
+      "path": "evidence/2026-12-26/usf-wire-roughness-one-factor-static.zip",
+      "reason": "BadZipFile"
+    },
+    {
+      "path": "evidence/20261225-bl042-b2/BL042-C1-C2-C3-alternative-plan.zip",
+      "reason": "BadZipFile"
+    },
+    {
+      "path": "evidence/20261225-bl042-b2/BL042-C3a-macro-timeout-HOLD.zip",
+      "reason": "BadZipFile"
+    },
+    {
+      "path": "evidence/20261226-next-priority-static/fixture-locator-static.zip",
+      "reason": "BadZipFile"
+    },
+    {
+      "path": "evidence/mrey-l06/source-plan-static.zip",
+      "reason": "BadZipFile"
+    },
+    {
+      "path": "docs/evidence/20261226-frontage-fl-chain-source.zip",
+      "reason": "BadZipFile"
+    },
+    {
+      "path": "docs/evidence/20261226-lg90-60ra-source-dossier.zip",
+      "reason": "BadZipFile"
+    }
+  ],
+  "results": {
+    "RC-P-1C": {
+      "count": 0,
+      "hits": []
+    },
+    "RC-P-1A": {
+      "count": 0,
+      "hits": []
+    },
+    "RC-P-11C": {
+      "count": 0,
+      "hits": []
+    },
+    "RC-1C": {
+      "count": 0,
+      "hits": []
+    },
+    "MPR-3": {
+      "count": 72,
+      "hits": [
+        {
+          "kind": "text",
+          "path": "src/components/FixtureSpecificationCard.mpr3.test.tsx",
+          "snippet": "ture} fixtureTypes={[]} disabled onUpdate={()=>{}}/>); describe('MPR-3 dedicated source-dimension comparison card',()=>{  it('shows catalog nominal, offici"
+        },
+        {
+          "kind": "text",
+          "path": "src/components/FixtureSpecificationCard.tsx",
+          "snippet": "sion-comparison\" className=\"business-spec-dimension\" aria-label=\"MPR-3 呼称と公式図最外の比較\">     <strong>呼称・公式図最外は別寸法</strong>     <div>メーカー呼称：{sourceDims(mpr3.man"
+        },
+        {
+          "kind": "text",
+          "path": "src/components/ThreePreview.tsx",
+          "snippet": "=fixture.levelId)||!mpr3Nominal(fixture))){     throw new Error('MPR-3の公式図最外857×656×1700固定参考外形と明示床置条件を確認できません。計測用外形を維持します。移動・折畳・支持・荷重・施工未認証。');   }   if(ve"
+        },
+        {
+          "kind": "text",
+          "path": "src/data/fixtureAssets.ts",
+          "snippet": "c-cage-8576561700-reference', category: 'furniture',     label: 'MPR-3 C型 搬入カゴ台車（展開空・閉黄バー・図面外形）',     manufacturer: '株式会社マキテック', model: 'MPR-3', kind: 'cus"
+        },
+        {
+          "kind": "text",
+          "path": "src/lib/builtinAssets.ts",
+          "snippet": "'),   record('makitech-mpr3-c-cage-8576561700-reference','near','MPR-3（組込・展開空・閉黄バー・C型）',mpr3NearUrl,'0.1.1'),   record('makitech-mpr3-c-cage-8576561700-ref"
+        },
+        {
+          "kind": "text",
+          "path": "src/lib/fixtureDrawingDxf.ts",
+          "snippet": "D']):[]),     ...(meta.mpr3Reference?(meta.mpr3Reference.valid?['MPR-3 C NOMINAL W850 D650 H1700 / DRAWN FIXED W857 D656 H1700','DECK FL212 / CLOSED BAR FL"
+        },
+        {
+          "kind": "text",
+          "path": "src/lib/fixtureDrawingSvg.ts",
+          "snippet": "考条件外・要確認'):mpr3Ref?(mpr3?'公式図固定参考857×656×1700 / 呼称850×650×1700':'MPR-3 C型専用固定参考条件外・要確認'):mrs060Ref?(mrs060?'閉時固定参考外形一致 / 公称600（前602）×650 / 背50・前93.5':'MRS-"
+        },
+        {
+          "kind": "text",
+          "path": "src/lib/fixtureModelStatus.ts",
+          "snippet": "Reference(fixture)){dimensionStatus='mismatch';dimensions='寸法不一致・MPR-3 固定参考原寸条件外';}     else if(isVtb20Reference(fixture)){dimensionStatus='mismatch';dimen"
+        },
+        {
+          "kind": "text",
+          "path": "src/lib/fixturePlacement.ts",
+          "snippet": "   &&f.kind==='custom'&&f.manufacturer==='株式会社マキテック'&&f.model==='MPR-3'   &&f.sourceUrl==='https://www.makitech.co.jp/support/download?id=9999'; } /** Exac"
+        },
+        {
+          "kind": "text",
+          "path": "src/lib/mpr3Core.test.ts",
+          "snippet": "ures:[],walls:[],obstacles:[],verticalConnections:[]}; describe('MPR-3 closed drawn reference (not installed envelope)',()=>{  it('separates catalog case a"
+        },
+        {
+          "kind": "text",
+          "path": "src/lib/mpr3DrawingReference.test.ts",
+          "snippet": "const n=(a:SvgNode,k:string)=>Number(a.attributes[k]); describe('MPR-3 C-type source-specific static cage reference',()=>{  it('authenticates exact separat"
+        },
+        {
+          "kind": "text",
+          "path": "src/lib/mpr3DrawingReference.ts",
+          "snippet": "ct.freeze({id:'makitech-mpr3-c-cage-8576561700-reference',model:'MPR-3',width:857,depth:656,height:1700,nominalWidth:850,nominalDepth:650,revision:'0.1.1',"
+        },
+        {
+          "kind": "text",
+          "path": "assets/catalog/asset-ledger.csv",
+          "snippet": "t  makitech-mpr3-c-cage-8576561700-reference,furniture,株式会社マキテック,MPR-3,857,656,1700,https://www.makitech.co.jp/support/download?id=9999,\"Official C-type no"
+        },
+        {
+          "kind": "text",
+          "path": "assets/catalog/business-asset-backlog.csv",
+          "snippet": "候補）,convenience / mini-super / apparel 搬入・品出し,1-2（要設計）,株式会社マキテック,MPR-3 Cタイプ,850,650,1700,https://www.makitech.co.jp/carry/MPR-3.html,公式MPR-3図/写真照合。呼称850×65"
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "assets/pilots/MPR3C-static-v011-reference-candidate.zip!source-research.json",
+          "snippet": "c-cage-8576561700-reference\",   \"revision\": \"0.1.1\",   \"model\": \"MPR-3\",   \"wheelType\": \"C type (MPR-3C retailer designation)\",   \"manufacturer\": \"株式会社マキテッ"
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "assets/pilots/MPR3C-static-v011-reference-candidate.zip!mini-super-placement-plan.json",
+          "snippet": "00は未配置のまま。受入区画内の別試験枠X1800/Y500 W1200×D1200に、公式図最外W857×D656×H1700のMPR-3 C型1台をX1971.5/Y772 回転0°・床に静置。残幅343mm/奥行544mm（図上参考）、元予約まで371.5mm、既存設備まで2471.5mm、登録動線矩形"
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "assets/pilots/MPR3C-static-v011-reference-candidate.zip!output/actual-source-manifest.json",
+          "snippet": "c-cage-8576561700-reference\",   \"revision\": \"0.1.1\",   \"model\": \"MPR-3\",   \"wheelType\": \"C type (MPR-3C retailer designation)\",   \"manufacturer\": \"株式会社マキテッ"
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "assets/pilots/MPR3C-static-v011-reference-candidate.zip!first-hold/actual-source-manifest.json",
+          "snippet": "c-cage-8576561700-reference\",   \"revision\": \"0.1.1\",   \"model\": \"MPR-3\",   \"wheelType\": \"C type (MPR-3C retailer designation)\",   \"manufacturer\": \"株式会社マキテッ"
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "assets/pilots/sanyoss-rcs612n-white-open-cart-in-reference-v0.1.0-candidate.zip!bl029-rcs612n-source/README.md",
+          "snippet": "材を含む例であり開放N型にそのまま足さない。カートに応じ調整、SC-RGIN705M推奨。専用カートは別売/別形状でモデル対象外。MPR-3適合を意味しない。 - 公式総合カタログvol2 p220（レジ周辺什器）でホワイト、スチール・木工・樹脂、要工具、別オプション上棚RCSO-TR620 W1825 D2"
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "evidence/2026-12-26/bw186n-isolated-app-overlay-v2.zip!overlay/src/lib/fixtureModelStatus.ts",
+          "snippet": "Reference(fixture)){dimensionStatus='mismatch';dimensions='寸法不一致・MPR-3 固定参考原寸条件外';}     else if(isVtb20Reference(fixture)){dimensionStatus='mismatch';dimen"
+        },
+        {
+          "kind": "text",
+          "path": "evidence/2026-12-26/mrc-s5-source-shape-goal.md",
+          "snippet": "te **Need**: BL044 mini-super receiving is still unplaced. BL056 MPR-3 C (resin floor, actual source outer857×656×1700) integrated only in alternative 61-f"
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "evidence/2026-12-26/to500-isolated-app-overlay-v2.zip!overlay/src/lib/fixtureModelStatus.ts",
+          "snippet": "Reference(fixture)){dimensionStatus='mismatch';dimensions='寸法不一致・MPR-3 固定参考原寸条件外';}     else if(isVtb20Reference(fixture)){dimensionStatus='mismatch';dimen"
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "evidence/2026-12-26/to500-isolated-app-overlay.zip!overlay/src/lib/fixtureModelStatus.ts",
+          "snippet": "Reference(fixture)){dimensionStatus='mismatch';dimensions='寸法不一致・MPR-3 固定参考原寸条件外';}     else if(isVtb20Reference(fixture)){dimensionStatus='mismatch';dimen"
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "evidence/20261225-next-modeling-priority/BL007-stage-19path-static.zip!src/lib/fixtureModelStatus.ts",
+          "snippet": "Reference(fixture)){dimensionStatus='mismatch';dimensions='寸法不一致・MPR-3 固定参考原寸条件外';}     else if(isVtb20Reference(fixture)){dimensionStatus='mismatch';dimen"
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "evidence/20261225-next-modeling-priority/priority-source-audit.zip!source-audit.json",
+          "snippet": "要設計）\",         \"maker\": \"株式会社マキテック\",         \"candidate_model\": \"MPR-3 Cタイプ\",         \"nominal_width_mm\": \"850\",         \"nominal_depth_mm\": \"650\",        "
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "evidence/20261226-rcs612n/rcs612n-actual-2d-near-loader-PASS.zip!actual-2d/receipt.json",
+          "snippet": ": \"ミニスーパー・カートイン袋詰台2台試験（未採用）\"     }   ],   \"base-referenceCard\": \"MPR-3 C型 857×656×1700固定参考原寸条件一致（公称850×650×1700・支持・荷重・移動未認証）\\n内蔵GLBの登録参照一致\\n登録外形一致：857×656×"
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "evidence/20261226-rcs612n/rcs612n-raw-PASS.zip!bl029-rcs612n-source/README.md",
+          "snippet": "材を含む例であり開放N型にそのまま足さない。カートに応じ調整、SC-RGIN705M推奨。専用カートは別売/別形状でモデル対象外。MPR-3適合を意味しない。 - 公式総合カタログvol2 p220（レジ周辺什器）でホワイト、スチール・木工・樹脂、要工具、別オプション上棚RCSO-TR620 W1825 D2"
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "evidence/20261226-rcs612n/rcs612n-static.zip!README.md",
+          "snippet": "材を含む例であり開放N型にそのまま足さない。カートに応じ調整、SC-RGIN705M推奨。専用カートは別売/別形状でモデル対象外。MPR-3適合を意味しない。 - 公式総合カタログvol2 p220（レジ周辺什器）でホワイト、スチール・木工・樹脂、要工具、別オプション上棚RCSO-TR620 W1825 D2"
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "evidence/aaa-20261225-1629/mpr3-raw-v010-candidate.zip!source-research.json",
+          "snippet": "c-cage-8576561700-reference\",   \"revision\": \"0.1.0\",   \"model\": \"MPR-3\",   \"wheelType\": \"C type (MPR-3C retailer designation)\",   \"manufacturer\": \"株式会社マキテッ"
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "evidence/aaa-20261225-1629/mpr3-raw-v010-candidate.zip!output/actual-source-manifest.json",
+          "snippet": "c-cage-8576561700-reference\",   \"revision\": \"0.1.0\",   \"model\": \"MPR-3\",   \"wheelType\": \"C type (MPR-3C retailer designation)\",   \"manufacturer\": \"株式会社マキテッ"
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "evidence/aaa-20261225-1629/mpr3-raw-v010-candidate.zip!pre-fix-v010/actual-source-manifest.json",
+          "snippet": "c-cage-8576561700-reference\",   \"revision\": \"0.1.0\",   \"model\": \"MPR-3\",   \"wheelType\": \"C type (MPR-3C retailer designation)\",   \"manufacturer\": \"株式会社マキテッ"
+        },
+        {
+          "kind": "text",
+          "path": "evidence/aaa-20261225-1630/mpr3-BL056-proposed-row.json",
+          "snippet": "\": \"1-2（要設計）\",     \"maker\": \"株式会社マキテック\",     \"candidate_model\": \"MPR-3 Cタイプ\",     \"nominal_width_mm\": \"850\",     \"nominal_depth_mm\": \"650\",     \"nominal_he"
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "evidence/aaa-20261225-1630/mpr3-visual-v010-HOLD.zip!source-research.json",
+          "snippet": "c-cage-8576561700-reference\",   \"revision\": \"0.1.0\",   \"model\": \"MPR-3\",   \"wheelType\": \"C type (MPR-3C retailer designation)\",   \"manufacturer\": \"株式会社マキテッ"
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "evidence/aaa-20261225-1630/mpr3-visual-v010-HOLD.zip!output/actual-source-manifest.json",
+          "snippet": "c-cage-8576561700-reference\",   \"revision\": \"0.1.0\",   \"model\": \"MPR-3\",   \"wheelType\": \"C type (MPR-3C retailer designation)\",   \"manufacturer\": \"株式会社マキテッ"
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "evidence/aaa-20261225-1630/mpr3-visual-v010-HOLD.zip!pre-fix-v010/actual-source-manifest.json",
+          "snippet": "c-cage-8576561700-reference\",   \"revision\": \"0.1.0\",   \"model\": \"MPR-3\",   \"wheelType\": \"C type (MPR-3C retailer designation)\",   \"manufacturer\": \"株式会社マキテッ"
+        },
+        {
+          "kind": "text",
+          "path": "evidence/aaa-20261225-1638/mpr3-BL056-row-delta.json",
+          "snippet": "\": \"1-2（要設計）\",     \"maker\": \"株式会社マキテック\",     \"candidate_model\": \"MPR-3 Cタイプ\",     \"nominal_width_mm\": \"850\",     \"nominal_depth_mm\": \"650\",     \"nominal_he"
+        },
+        {
+          "kind": "text",
+          "path": "evidence/aaa-20261225-1638/mpr3-integration-requirements.json",
+          "snippet": "niture\",   \"kind\": \"custom\",   \"maker\": \"株式会社マキテック\",   \"model\": \"MPR-3\",   \"wheelConfiguration\": \"C (retailer MPR-3C designation alternate only)\",   \"sourc"
+        },
+        {
+          "kind": "text",
+          "path": "evidence/aaa-20261225-1638/mpr3-placement-plan.json",
+          "snippet": "00は未配置のまま。受入区画内の別試験枠X1800/Y500 W1200×D1200に、公式図最外W857×D656×H1700のMPR-3 C型1台をX1971.5/Y772 回転0°・床に静置。残幅343mm/奥行544mm（図上参考）、元予約まで371.5mm、既存設備まで2471.5mm、登録動線矩形"
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "evidence/aaa-20261225-1646/mpr3-integration-source-17path-candidate.zip!source/src/lib/fixtureModelStatus.ts",
+          "snippet": "Reference(fixture)){dimensionStatus='mismatch';dimensions='寸法不一致・MPR-3 固定参考原寸条件外';}     else if(isCheckoutSmalltopReference(fixture)){dimensionStatus='mism"
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "evidence/aaa-20261225-1654/mpr3-actual-runners-candidate.zip!cad-audit.py",
+          "snippet": "ws=list(csv.DictReader(f)) row=next(x for x in rows if x['型番']=='MPR-3');assert len(rows)==61 and [row[k]for k in ['幅(mm)','奥行(mm)','高さ(mm)']]==['857','656"
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "evidence/aaa-20261225-1654/mpr3-tested-23path-source-candidate.zip!source/src/lib/fixtureModelStatus.ts",
+          "snippet": "Reference(fixture)){dimensionStatus='mismatch';dimensions='寸法不一致・MPR-3 固定参考原寸条件外';}     else if(isCheckoutSmalltopReference(fixture)){dimensionStatus='mism"
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "evidence/aaa-20261225-1706/mpr3-actual2d-CAD-plan-hold.zip!actual-2d/browser-receipt.json",
+          "snippet": "{   \"scope\": \"Actual browser CPU 2D only, static MPR-3 C source reference. No app 3D, wheel movement/sweep, load/transport/installation/pri"
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "evidence/aaa-20261225-1706/mpr3-actual2d-CAD-plan-hold.zip!cad-audit/receipt.json",
+          "snippet": "al\",       \"階ID\": \"level_ground\",       \"階名\": \"1階\",       \"名称\": \"MPR-3 C型 搬入カゴ台車（展開空・閉黄バー・図面外形）\",       \"種別\": \"その他什器\",       \"メーカー\": \"株式会社マキテック\",       \"型番"
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "evidence/aaa-20261225-1706/mpr3-actual2d-CAD-plan-hold.zip!cad-audit.py",
+          "snippet": "ws=list(csv.DictReader(f)) row=next(x for x in rows if x['型番']=='MPR-3');assert len(rows)==61 and [row[k]for k in ['幅(mm)','奥行(mm)','高さ(mm)']]==['857','656"
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "evidence/aaa-20261225-1706/mpr3-actual2d-CAD-plan-hold.zip!cad-audit-initial.py",
+          "snippet": "ws=list(csv.DictReader(f)) row=next(x for x in rows if x['型番']=='MPR-3');assert len(rows)==61 and [row[k]for k in ['幅(mm)','奥行(mm)','高さ(mm)']]==['857','656"
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "evidence/aaa-20261225-1706/mpr3-card-final-source-candidate.zip!source/src/lib/fixtureModelStatus.ts",
+          "snippet": "Reference(fixture)){dimensionStatus='mismatch';dimensions='寸法不一致・MPR-3 固定参考原寸条件外';}     else if(isCheckoutSmalltopReference(fixture)){dimensionStatus='mism"
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "evidence/aaa-20261225-1706/mpr3-corrected-actual2d-cad-proof.zip!actual-2d-coordinate/browser-receipt.json",
+          "snippet": "{   \"scope\": \"Actual browser CPU 2D only, static MPR-3 C source reference. No app 3D, wheel movement/sweep, load/transport/installation/pri"
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "evidence/aaa-20261225-1706/mpr3-corrected-actual2d-cad-proof.zip!cad-audit-coordinate/receipt.json",
+          "snippet": "al\",       \"階ID\": \"level_ground\",       \"階名\": \"1階\",       \"名称\": \"MPR-3 C型 搬入カゴ台車（展開空・閉黄バー・図面外形）\",       \"種別\": \"その他什器\",       \"メーカー\": \"株式会社マキテック\",       \"型番"
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "evidence/aaa-20261225-1706/mpr3-corrected-actual2d-cad-proof.zip!cad-audit.py",
+          "snippet": "ws=list(csv.DictReader(f)) row=next(x for x in rows if x['型番']=='MPR-3');assert len(rows)==61 and [row[k]for k in ['幅(mm)','奥行(mm)','高さ(mm)']]==['857','656"
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "evidence/aaa-20261225-1708/mpr3-final-26path-source-candidate.zip!source/src/lib/fixtureModelStatus.ts",
+          "snippet": "Reference(fixture)){dimensionStatus='mismatch';dimensions='寸法不一致・MPR-3 固定参考原寸条件外';}     else if(isCheckoutSmalltopReference(fixture)){dimensionStatus='mism"
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "evidence/aaa-20261225-1719/mpr3-final-combined-actual2d-CAD-proof.zip!actual-2d-combined/browser-receipt.json",
+          "snippet": "{   \"scope\": \"Actual browser CPU 2D only, static MPR-3 C source reference. No app 3D, wheel movement/sweep, load/transport/installation/pri"
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "evidence/aaa-20261225-1719/mpr3-final-combined-actual2d-CAD-proof.zip!cad-audit-combined/receipt.json",
+          "snippet": "al\",       \"階ID\": \"level_ground\",       \"階名\": \"1階\",       \"名称\": \"MPR-3 C型 搬入カゴ台車（展開空・閉黄バー・図面外形）\",       \"種別\": \"その他什器\",       \"メーカー\": \"株式会社マキテック\",       \"型番"
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "evidence/aaa-20261225-1719/mpr3-final-combined-actual2d-CAD-proof.zip!cad-audit.py",
+          "snippet": "ws=list(csv.DictReader(f)) row=next(x for x in rows if x['型番']=='MPR-3');assert len(rows)==61 and [row[k]for k in ['幅(mm)','奥行(mm)','高さ(mm)']]==['857','656"
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "evidence/aaa-20261225-1730/mpr3-anchor-v2-actual-CAD-and-regression-proof.zip!actual-2d-anchor-v2/browser-receipt.json",
+          "snippet": "{   \"scope\": \"Actual browser CPU 2D only, static MPR-3 C source reference. No app 3D, wheel movement/sweep, load/transport/installation/pri"
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "evidence/aaa-20261225-1730/mpr3-anchor-v2-actual-CAD-and-regression-proof.zip!cad-audit-anchor-v2/receipt.json",
+          "snippet": "al\",       \"階ID\": \"level_ground\",       \"階名\": \"1階\",       \"名称\": \"MPR-3 C型 搬入カゴ台車（展開空・閉黄バー・図面外形）\",       \"種別\": \"その他什器\",       \"メーカー\": \"株式会社マキテック\",       \"型番"
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "evidence/aaa-20261225-1730/mpr3-anchor-v2-actual-CAD-and-regression-proof.zip!cad-audit.py",
+          "snippet": "ws=list(csv.DictReader(f)) row=next(x for x in rows if x['型番']=='MPR-3');assert len(rows)==61 and [row[k]for k in ['幅(mm)','奥行(mm)','高さ(mm)']]==['857','656"
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "evidence/aaa-20261225-1811/vtb20-p3e-p4-static-source-candidate.zip!src/lib/fixtureModelStatus.ts",
+          "snippet": "Reference(fixture)){dimensionStatus='mismatch';dimensions='寸法不一致・MPR-3 固定参考原寸条件外';}     else if(isVtb20Reference(fixture)){dimensionStatus='mismatch';dimen"
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "evidence/aaa-20261225-1819/vtb20-p3e-p4-v2-source-target-proof.zip!src/lib/fixtureModelStatus.ts",
+          "snippet": "Reference(fixture)){dimensionStatus='mismatch';dimensions='寸法不一致・MPR-3 固定参考原寸条件外';}     else if(isVtb20Reference(fixture)){dimensionStatus='mismatch';dimen"
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "evidence/aaa-20261225-1827/vtb20-latest-v3-source-target-build.zip!src/lib/fixtureModelStatus.ts",
+          "snippet": "Reference(fixture)){dimensionStatus='mismatch';dimensions='寸法不一致・MPR-3 固定参考原寸条件外';}     else if(isVtb20Reference(fixture)){dimensionStatus='mismatch';dimen"
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "evidence/aaa-20261225-1846/vtb20-latest-source-ledger-final-candidate.zip!src/lib/fixtureModelStatus.ts",
+          "snippet": "Reference(fixture)){dimensionStatus='mismatch';dimensions='寸法不一致・MPR-3 固定参考原寸条件外';}     else if(isVtb20Reference(fixture)){dimensionStatus='mismatch';dimen"
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "evidence/aaa-20261225-1846/vtb20-latest-source-ledger-final-candidate.zip!assets/catalog/asset-ledger.csv",
+          "snippet": "t  makitech-mpr3-c-cage-8576561700-reference,furniture,株式会社マキテック,MPR-3,857,656,1700,https://www.makitech.co.jp/support/download?id=9999,\"Official C-type no"
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "evidence/aaa-20261225-1937/nkb120-core-source-candidate-and-target-receipts.zip!src/lib/fixtureModelStatus.ts",
+          "snippet": "Reference(fixture)){dimensionStatus='mismatch';dimensions='寸法不一致・MPR-3 固定参考原寸条件外';}     else if(isVtb20Reference(fixture)){dimensionStatus='mismatch';dimen"
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "evidence/aaa-20261225-1937/nkb120-core-source-candidate-and-target-receipts.zip!assets/catalog/asset-ledger.csv",
+          "snippet": "t  makitech-mpr3-c-cage-8576561700-reference,furniture,株式会社マキテック,MPR-3,857,656,1700,https://www.makitech.co.jp/support/download?id=9999,\"Official C-type no"
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "evidence/bl030-bl044/source-priorities.zip!BL044-source.md",
+          "snippet": "ini-super-sar-es90fu-island-trial; key receiving. Existing BL056 MPR-3 C (nominal850×650×1700, actual diagram857×656×1700) is a distinct registered develop"
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "evidence/bl044-mjk5c/source-generator-static.zip!SOURCE.md",
+          "snippet": "ini-super-sar-es90fu-island-trial; key receiving. Existing BL056 MPR-3 C (nominal850×650×1700, actual diagram857×656×1700) is a distinct registered develop"
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "evidence/manufacturer-reference-compact/scoped-legacy-HOLD-candidate-pass.zip!A0/receipt.json",
+          "snippet": "lue\\\">50,000円</span></td></tr><tr role=\\\"row\\\"><td role=\\\"cell\\\">MPR-3 C型 搬入カゴ台車（展開空・閉黄バー・図面外形）</td><td role=\\\"cell\\\" class=\\\"num\\\" data-cost-label=\\\"数\\\" a"
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "evidence/manufacturer-reference-compact/scoped-legacy-HOLD-candidate-pass.zip!B/receipt.json",
+          "snippet": "lue\\\">50,000円</span></td></tr><tr role=\\\"row\\\"><td role=\\\"cell\\\">MPR-3 C型 搬入カゴ台車（展開空・閉黄バー・図面外形）</td><td role=\\\"cell\\\" class=\\\"num\\\" data-cost-label=\\\"数\\\" a"
+        },
+        {
+          "kind": "text",
+          "path": "docs/evidence/20261226-sar-asset-ledger-conditional.csv",
+          "snippet": "t  makitech-mpr3-c-cage-8576561700-reference,furniture,株式会社マキテック,MPR-3,857,656,1700,https://www.makitech.co.jp/support/download?id=9999,\"Official C-type no"
+        },
+        {
+          "kind": "text",
+          "path": "docs/evidence/20261226-sar-backlog-conditional.csv",
+          "snippet": "候補）,convenience / mini-super / apparel 搬入・品出し,1-2（要設計）,株式会社マキテック,MPR-3 Cタイプ,850,650,1700,https://www.makitech.co.jp/carry/MPR-3.html,公式MPR-3図/写真照合。呼称850×65"
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "docs/evidence/20261226-sar-es90fu-footer-rebase.zip!overlay/src/lib/fixtureModelStatus.ts",
+          "snippet": "Reference(fixture)){dimensionStatus='mismatch';dimensions='寸法不一致・MPR-3 固定参考原寸条件外';}     else if(isVtb20Reference(fixture)){dimensionStatus='mismatch';dimen"
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "docs/evidence/20261226-sar-es90fu-isolated-app-stage.zip!overlay/src/lib/fixtureModelStatus.ts",
+          "snippet": "Reference(fixture)){dimensionStatus='mismatch';dimensions='寸法不一致・MPR-3 固定参考原寸条件外';}     else if(isVtb20Reference(fixture)){dimensionStatus='mismatch';dimen"
+        },
+        {
+          "kind": "archive-metadata",
+          "path": "docs/evidence/20261226-sar-fl-footer-rebase.zip!overlay/src/lib/fixtureModelStatus.ts",
+          "snippet": "Reference(fixture)){dimensionStatus='mismatch';dimensions='寸法不一致・MPR-3 固定参考原寸条件外';}     else if(isVtb20Reference(fixture)){dimensionStatus='mismatch';dimen"
+        }
+      ]
+    }
+  },
+  "limits": [
+    "case-insensitive literal matching, not aliases",
+    "archive member names indexed; only bounded metadata text read",
+    "split/other archives not reconstructed; consult exact manifest",
+    "no hit is not proof of ungenerated; source + registry + archive identity required"
+  ]
+}
