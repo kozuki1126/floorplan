@@ -3571,6 +3571,7 @@ export default function App() {
               reference={reference} status={referenceStatus} project={project} activeLevelId={resolvedActiveLevelId} visible={planningVisible}
               selectedKey={planningVisible?planningUI.selectedKey:null}
               nkbTrialControls={nkbControls}
+              mbcoDocument={documentValue}
               onToggle={()=>{resetNkbTrial();setPlanningUI({reference,visible:!planningVisible,selectedKey:null});}}
               onSelect={key=>{if(key!==planningUI.selectedKey)resetNkbTrial();setPlanningUI({reference,visible:true,selectedKey:key});}}
             />}
@@ -3613,6 +3614,7 @@ export default function App() {
               reference={reference} status={referenceStatus} project={project} activeLevelId={resolvedActiveLevelId} visible={planningVisible}
               selectedKey={planningVisible?planningUI.selectedKey:null}
               nkbTrialControls={nkbControls}
+              mbcoDocument={documentValue}
               onToggle={()=>{resetNkbTrial();setPlanningUI({reference,visible:!planningVisible,selectedKey:null});}}
               onSelect={key=>{if(key!==planningUI.selectedKey)resetNkbTrial();setPlanningUI({reference,visible:true,selectedKey:key});}}
             />}

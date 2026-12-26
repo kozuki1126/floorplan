@@ -1,7 +1,8 @@
-import type { SamplePlanningGap, SamplePlanningReferenceV1, StoreProject } from '../types';
-import { drawablePlanningGap, planningGapRect, type PlanningReferenceStatus } from '../lib/planningReservationReference';
+import type { SamplePlanningGap, SamplePlanningReferenceV1, StoreProject, FloorplanDocument } from '../types';
+import { drawablePlanningGap, planningGapRect, sanitizePlanningReference, type PlanningReferenceStatus } from '../lib/planningReservationReference';
 import {mbco4ePlanningReference} from '../lib/mbco4ePlanningReference';
 import {Mbco4ePlanningDossier} from './Mbco4ePlanningDossier';
+import {Mbco4eDimensionalPreviewPanel} from './Mbco4eDimensionalPreviewPanel';
 import {mbco4eAssemblyPlanningReadout} from '../lib/mbco4eAssemblyPlanningReadout';
 import {mbco5eReservationComparison} from '../lib/mbco5eReservationComparison';
 import {mbcoCatalogPairReservationReadout} from '../lib/mbcoCatalogPairComparison';
@@ -73,7 +74,7 @@ export function PlanningReservationOverlay({display,project,activeLevelId,scale}
   })()}
  </g>;
 }
-export function PlanningReservationPanel({reference,status,project,activeLevelId,visible,selectedKey,onToggle,onSelect,nkbTrialControls}:{reference:SamplePlanningReferenceV1;status:PlanningReferenceStatus;project:StoreProject;activeLevelId:string;visible:boolean;selectedKey:string|null;onToggle:()=>void;onSelect:(key:string)=>void;nkbTrialControls?:NkbPlacementTrialControls}){
+export function PlanningReservationPanel({reference,status,project,activeLevelId,visible,selectedKey,onToggle,onSelect,nkbTrialControls,mbcoDocument}:{reference:SamplePlanningReferenceV1;status:PlanningReferenceStatus;project:StoreProject;activeLevelId:string;visible:boolean;selectedKey:string|null;onToggle:()=>void;onSelect:(key:string)=>void;nkbTrialControls?:NkbPlacementTrialControls;mbcoDocument?:FloorplanDocument}){
  const selected=reference.gaps.find(g=>g.key===selectedKey);
  const mbcoReference=selected?mbco4ePlanningReference(reference,selected):null;
  const assemblyReadout=selected&&mbcoReference?mbco4eAssemblyPlanningReadout(reference,selected,project,status,activeLevelId):null;
@@ -117,6 +118,7 @@ export function PlanningReservationPanel({reference,status,project,activeLevelId
     {spfReference&&<Spf120PlanningDossier key={reference.origin.sourceVersion+':'+selected.key} readout={spfReference}/>}
     {noodleReference&&<NoodlePlanningComparisonPanel key={reference.origin.sourceVersion+':'+selected.key} readout={noodleReference}/>}
     {longCheckoutReference&&<CheckoutLongRunComparisonPanel key={reference.origin.sourceVersion+':'+selected.key} readout={longCheckoutReference}/>}
+    {mbcoReference&&mbcoDocument&&mbcoDocument.project.id===project.id&&JSON.stringify(mbcoDocument.project.planningReference)===JSON.stringify(sanitizePlanningReference(reference))&&selected&&(selected.key==='oven'||selected.key==='oven-proofer-assembly')&&<Mbco4eDimensionalPreviewPanel key={reference.origin.sourceVersion+':'+selected.key+':'+activeLevelId} document={mbcoDocument} activeLevelId={activeLevelId} gapKey={selected.key}/>}
     {mbcoReference&&<Mbco4ePlanningDossier reference={mbcoReference} assemblyReadout={assemblyReadout} catalogComparison={catalogComparison} pairReadout={pairReadout}/>}
     {checkoutComparison&&<CheckoutReservationComparison readout={checkoutComparison}/>}
     {bakeryNarrow&&<BakeryNarrowCheckoutComparison readout={bakeryNarrow}/>}
