@@ -1,0 +1,183 @@
+{
+  "status": "HOLD_PIXEL_PRESERVED",
+  "actualReceiptSHA256": "4bd2be48fcaa99b0c92fcf755b9f6c6627060ced1f417a8f706a044b26d71ea0",
+  "maskSHA256": "fc5dc2de7c3db951b2b196c169bba993428485fafd04fd6ae61b759b3e49616d",
+  "pngSHA256": {
+    "A0": "ebd4bb563ecb102625b74059be444b3923da80c5fb53884062e6a3e34de472ea",
+    "B": "3cc1a40870012d10ead1ee965d3116e98ff49e992f6f6a813cd9a3c9dcf32d81",
+    "A1": "ebd4bb563ecb102625b74059be444b3923da80c5fb53884062e6a3e34de472ea"
+  },
+  "actualPixelGate": {
+    "rows": [
+      {
+        "drawer": 1,
+        "corePixels": 21836,
+        "medianIncrease": 10.0682,
+        "p95Increase": 10.353,
+        "nonnegativeFraction": 1.0,
+        "newWhiteClipFraction": 0.0,
+        "pass": true
+      },
+      {
+        "drawer": 2,
+        "corePixels": 21669,
+        "medianIncrease": 11.353,
+        "p95Increase": 13.2808,
+        "nonnegativeFraction": 1.0,
+        "newWhiteClipFraction": 0.0,
+        "pass": true
+      }
+    ],
+    "outsideStableChanged": 7,
+    "outsideStableCount": 864956,
+    "A0A1FullChanged": 0,
+    "ambiguousPixels": 10237,
+    "featherPixels": 2902,
+    "rawRuntimePass": true,
+    "pass": false
+  },
+  "outsideSevenCoordinates": [
+    {
+      "x": 647,
+      "y": 382,
+      "A0": [
+        64,
+        71,
+        76
+      ],
+      "B": [
+        67,
+        73,
+        79
+      ],
+      "delta": [
+        3,
+        2,
+        3
+      ],
+      "unchangedOriginalMaskClass": 0
+    },
+    {
+      "x": 648,
+      "y": 382,
+      "A0": [
+        41,
+        46,
+        49
+      ],
+      "B": [
+        45,
+        49,
+        52
+      ],
+      "delta": [
+        4,
+        3,
+        3
+      ],
+      "unchangedOriginalMaskClass": 0
+    },
+    {
+      "x": 647,
+      "y": 383,
+      "A0": [
+        42,
+        46,
+        49
+      ],
+      "B": [
+        45,
+        49,
+        52
+      ],
+      "delta": [
+        3,
+        3,
+        3
+      ],
+      "unchangedOriginalMaskClass": 0
+    },
+    {
+      "x": 650,
+      "y": 383,
+      "A0": [
+        64,
+        71,
+        76
+      ],
+      "B": [
+        67,
+        73,
+        79
+      ],
+      "delta": [
+        3,
+        2,
+        3
+      ],
+      "unchangedOriginalMaskClass": 0
+    },
+    {
+      "x": 649,
+      "y": 384,
+      "A0": [
+        35,
+        39,
+        41
+      ],
+      "B": [
+        39,
+        42,
+        44
+      ],
+      "delta": [
+        4,
+        3,
+        3
+      ],
+      "unchangedOriginalMaskClass": 0
+    },
+    {
+      "x": 650,
+      "y": 384,
+      "A0": [
+        64,
+        71,
+        76
+      ],
+      "B": [
+        67,
+        73,
+        79
+      ],
+      "delta": [
+        3,
+        2,
+        3
+      ],
+      "unchangedOriginalMaskClass": 0
+    },
+    {
+      "x": 648,
+      "y": 385,
+      "A0": [
+        64,
+        71,
+        76
+      ],
+      "B": [
+        67,
+        73,
+        79
+      ],
+      "delta": [
+        3,
+        2,
+        3
+      ],
+      "unchangedOriginalMaskClass": 0
+    }
+  ],
+  "visualReview": "Modest drawers brightening still gray, all seven pixels lie immediately around right lock. Underlying shade and anti-alias boundary mixture plausible, no exact GPU contribution proof. No mask reclassification, no new trial.",
+  "next": "Separate explicit authored lighting reference, not changing default Work lighting or static fixture."
+}
