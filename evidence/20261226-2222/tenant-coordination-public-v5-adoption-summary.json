@@ -1,0 +1,74 @@
+{
+  "scope": "Adopt explicit tenant frontage opening coordination reference SVG under independent closed fold, distinct from ordinary/bulk/AOP2, one explicit C/R selection with datum/order/source, no quantities or price/geometry changes. No formal JIS/installation certification.",
+  "baseBuild": "879a730600dd0f2f4ccac0d2b80021ca65fd2c8e30e341d776c6b6e63034f01a",
+  "candidateBuild": "00d223a8724e2066789b286f076ab1d3804ae76ac8551f156f655fd6c7b55b35",
+  "sourceBefore": 1090,
+  "sourceAfter": 1095,
+  "publicFiles": 5,
+  "sourceDelta": {
+    "src/components/ExportPanel.tsx": {
+      "before": "9a14c46999633800487ce668772ceed24abe5b308f3b7394f997fba98d4d1e63",
+      "after": "c6583589f41e555955cf41821070912a5c55e12c68e2938ff6b8c2319105f677",
+      "git": "c9123ece721be1d299a0bfa7efacc3fcfc6dbd9d"
+    },
+    "src/components/TenantOpeningCoordinationDownload.css": {
+      "before": null,
+      "after": "52c2931f9ac7d20fb2ae6b6e73335567235c0beae19d0a52d12d0900733e688d",
+      "git": "44e0d703568e716113b341771217112bf4487799"
+    },
+    "src/components/TenantOpeningCoordinationDownload.test.tsx": {
+      "before": null,
+      "after": "af2cc62d1b39b658918dc2d6aae2a79d4bea7fca738186732a3f44c28c52d229",
+      "git": "09676ced3db69613e54d2b1221fa501fd4ac8b7a"
+    },
+    "src/components/TenantOpeningCoordinationDownload.tsx": {
+      "before": null,
+      "after": "587b0d4e8f5c31cbe44ef8436e90166871ed1d36e38f4e79267e671e9adc3729",
+      "git": "b2c2a4a4b4f11e144570cc818e2e806b986336ab"
+    },
+    "src/lib/tenantOpeningCoordinationReferenceSvg.test.ts": {
+      "before": null,
+      "after": "b7fce7a2cc5e1eae9645dffb7e6b16a9966b381c932cd14284ae88e159a49704",
+      "git": "76a39ffb85080fb3be0c88dfb09d4c923d682648"
+    },
+    "src/lib/tenantOpeningCoordinationReferenceSvg.ts": {
+      "before": null,
+      "after": "1a51205411d84c835ea69588ac49f2ec3c354883f692be67e53b25d9f09b3642",
+      "git": "2bab46d90d82ea61b51e2f98f1513470baf3c16d"
+    }
+  },
+  "gates": {
+    "positive": {
+      "checks": 320,
+      "lanes": 6,
+      "directReplaySvg": 12,
+      "rawExact": true
+    },
+    "negative": {
+      "checks": 90,
+      "lanes": 4,
+      "referenceDownloads": 0
+    },
+    "baseline": 120,
+    "ordinaryA3": {
+      "checks": 60,
+      "lanes": 4,
+      "rawPDFs": 8,
+      "timeoutSeconds": 15
+    },
+    "target": 51,
+    "full": {
+      "suites": 405,
+      "tests": 4230,
+      "postRestoreRelevantTests": 89,
+      "pythonSkuAuditTests": 1,
+      "docs": "317/0"
+    }
+  },
+  "oldHolds": [
+    "V1 CTA height",
+    "V2 native modal test runner blocked",
+    "V3 direct raw metadata order"
+  ],
+  "incidentGit": "065b549a514960020282a20e0f6548d7bffc87b1"
+}
