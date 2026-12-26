@@ -1,0 +1,26 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> floorplan@3.0.0 build
+> tsc --noEmit -p tsconfig.app.json && vite build
+
+vite v8.1.4 building client environment for production...
+[2Ktransforming...[33m[PLUGIN_TIMINGS] [0mYour build spent significant time in plugins. Here is a breakdown:
+  - vite:worker (37%)
+  - vite:asset (31%)
+See https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.
+
+✓ 2624 modules transformed.
+rendering chunks...
+[plugin vite:singlefile] 
+
+[plugin vite:singlefile] Inlining: index-DTlj5RIK.js
+[plugin vite:singlefile] Inlining: style-B_krX5Mz.css
+computing gzip size...
+dist/index.html  33,438.02 kB │ gzip: 7,118.17 kB
+
+✓ built in 21.18s
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
