@@ -1,0 +1,31 @@
+{
+  "sourceBase": "/workspace/scratch/ccdb7c42ce26/sar-es90fu-disposable-fl-footer-v3-checkout-oracle-current",
+  "candidate": "/workspace/scratch/ccdb7c42ce26/sar-adopted-coherent-fit-current",
+  "baseBuildSha256": "ba3c9afc291463cdab954cd9f6fb1c2c7e77177ff12dfe904dfb662dfdc7661e",
+  "priorCandidateBuildSha256": "fc7a0b34a9f348079ef46af5dd817f4c2c422e5e898a86c23db20b452b5f4e68",
+  "paths": [
+    {
+      "path": "src/components/Editor2D.tsx",
+      "preSha256": "40f6b0dbc2574f95a3bd36555ca6e73f59d2a4d028e9d141e2a3bdf09866bf40",
+      "postSha256": "4011a39e7e91eab87a534dc2180c15d579fa1892e11df2cd894a0645e58cf643"
+    },
+    {
+      "path": "src/components/Editor2D.test.tsx",
+      "preSha256": "acb560a74315d8c20824dc018364700a260ea8541e1c6357329ceb7203ff1ad5",
+      "postSha256": "6589241e29554bdc9b4757f9d54bf266bbd6395ef68de23a859f12f1657d21dc"
+    }
+  ],
+  "unchangedHardlinkCount": 991,
+  "detachedChangedPaths": [
+    "src/components/Editor2D.tsx",
+    "src/components/Editor2D.test.tsx"
+  ],
+  "scope": "SAR v3 checkout test-only inherited, existing coherent-fit 2path overlay, no runtime difference beyond 2path, no build/Chrome",
+  "unchangedExactDetachedCount": 1,
+  "checkoutOracleInherited": {
+    "path": "src/components/CheckoutReservationComparison.test.tsx",
+    "sha256": "ee585f71d57a95e22fbd2dc0056577151e1d54c3e63f748b71cad9881d2f756b",
+    "exact": true,
+    "detached": true
+  }
+}
