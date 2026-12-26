@@ -76,3 +76,10 @@
 - 2D選択輪郭：旧同1.45px暗線は視認性HOLD（固定originでAX/geometry/outside0だがcontrast0）。新方式V6は独立raw 6/4pxの金破線＋3.5px濃色連続輪郭。HR1440 A0/B/A1 11/19/16=46、実contrast暗ギャップ pixel17/18/18/20・実6/4反復周期4/2/5/0、物理対象内869画素変化・外0、AX/Fit/CTM/座標/通常JSON完全一致、A0=A1全画素完全。別背景・操作否定系・他幅・通常出力は未検証、まだ統合しない。
 - 検索先頭化は最新MRS/SAR基点97/tsc/Vite合格。1440通常A0実22項目後に閲覧モードのタブ名変更（編集→情報）でランナーHOLD、B未到達。V4は閲覧実ラベルだけに合わせる、検証条件は変更しない。旧HOLDは保持。HR-120BTの原寸情報カードはexact SKU限定で3寸法タイルと資料／注意の階層を再設計、83対象/型合格、実画面高さ効果未確認。
 - テナント排気引渡し階FL V2 51/型/Vite合格、非index資源5完全一致、実画面は別。特寸天板明示入力と独立参考SVGは26/型合格（未使用宣言による旧型HOLD保全）、元図・価格・数量を変えない専用UI静的候補を別9pathとして準備。施工や実物の性能は認証しない。
+
+## 00:20 JST テナント排気引渡し・階FLの原寸照合
+- **開発版統合** 貸主資料に基づく排気引渡し点は施設文脈・階ID・同階基準FL・座標・出典を設計者が明示入力した時だけ1記録追加。貸区画の既存設備接続や施工能力を自動認証せず、未知容量と責任区分を表示。合成2F QAの階FL2450.1／建物基準4200を区別、建物基準の誤入力・ロック・スタンドアロン・取消・古い識別子・既存リンクの状態を分離。通常配置・数量・見積・元需要は不変。
+- 旧V2 raw ordinary PDF比較のHOLDを保持。実際に1 source row追記した文書で exporter deterministicHexId が全文書canonical JSON＋描画identityを用いるため、PDFの2つの真正/ID値だけ変わったことを独立再計算し、変更されたIDを除く全元バイト202695/202772一致、恣意的なPDF正規化はしない。V3は新旧canonical文書と画面保存・実PDF trailer ID2値・全非ID bytesを厳格照合。Undo/Redoは同一文書の完全raw7＋ref2原本一致。
+- TRE採用基点で全3幅の実正常390＋異常312＝702合格（A0 198、B504）。貸区画参考SVGは新しい3 roleだけと全既存比較exact、設備参照CSVは新1行・全旧行exact。locked/standalone 全幅は0増、通常7 raw/canonical完全一致。392原本→58正本CAS ZIP3,170,028B SHA2a2f00dc… 16分割全Git照合と復元manifest。全408 suites 4,252 PASS、対象51・型/Vite、docs317/0。独立全source差7のみ、全assets289/public6/scripts23/docs221 exact、dist indexのみ。実施設・正式JIS・性能・施工認証ではない。
+- UI: HR原寸カードV1は実213.28→230.42pxで密度HOLD、元source/AX/44/Undoは合格。V2は寸法を一列にまとめ、同じ注意語・文字サイズ・操作面を保つ別構造。147対象/tsc/Vite合格、実画面は別。選択輪郭V7 HR46 pass、white短辺の事前周期数不足でHOLD（全10 eligible周期正色、dark contrast・outside0、次dark未実施）。新候補は周縁literalを維持し、物理内側の四隅だけにLの二色マーカー（中心cross・角・ラベル/paint clearance strict）。142対象/tsc/Vite合格、実画面は別。
+- BL039（ベーカリー7元案の秤）既存登録UDS-211W-10 H168を再利用、メーカー調整H168–175別記、支持FL850では上端1018/1025。明示host・位置・回転・承認、余白突出・同階未知/干渉の別判定。正本需要・数量・価格・通常登録/出力を変えない。pure12/tsc、独立UI28/tsc/Vite合格、実画面別。特寸レジ天板の明示理由・残幅quote・独立参考SVG UIは41/tsc/Vite合格、旧未使用宣言/enum narrowingの型HOLD保全。いずれも自動配置/実支持/施工を認証しない。
