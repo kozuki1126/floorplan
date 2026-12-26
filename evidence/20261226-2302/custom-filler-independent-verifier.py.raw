@@ -1,0 +1,95 @@
+#!/usr/bin/env python3
+"""Independent pure stdlib raw GLB audit for the two frozen synthetic QA plates."""
+import argparse, collections, hashlib, json, math, struct
+from pathlib import Path
+PINNED={'assets/samples/business-samples-linked.json':'f02cc25d04545c9cd7658cc85e218a54cafd0b057c008221e79a7c17e6c3ce15','src/lib/checkoutLongRunComparison.ts':'5503b05363cfcb37a50c18c6933fe5feae2319ad0614ddfd91d52aa38da6c48e','src/components/CheckoutLongRunComparisonPanel.tsx':'abeadd6399d51a6437920c956a1fe08adcb661d13b05ed601849d5a2624fcbd4'}
+EXPECTED={10:(180,3670,3760,'33360dfd27c3770bbc8dba2f51e35499a721ec20b7bc91f0df06c09c6bccd14c'),20:(160,3690,3770,'01ad69cc38c92179f650657e3e2ab25d1e95dee2f27215fff7f054310d8e26c4')}
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+def get_glb(raw):
+ assert len(raw)>=20 and struct.unpack_from('<4sII',raw)==(b'glTF',2,len(raw))
+ off=12;chunks=[]
+ while off<len(raw):
+  n,k=struct.unpack_from('<I4s',raw,off);off+=8;assert n%4==0 and off+n<=len(raw)
+  chunks.append((k,raw[off:off+n]));off+=n
+ assert off==len(raw) and [k for k,_ in chunks]==[b'JSON',b'BIN\0']
+ return json.loads(chunks[0][1]),chunks[1][1]
+def access(g,b,i):
+ a=g['accessors'][i];v=g['bufferViews'][a['bufferView']]
+ assert v['buffer']==0 and 'sparse' not in a and a.get('normalized',False)==False
+ c,n={5126:('f',4),5125:('I',4),5123:('H',2),5121:('B',1)}[a['componentType']]
+ count={'VEC3':3,'SCALAR':1}[a['type']];size=n*count;step=v.get('byteStride',size)
+ o=v.get('byteOffset',0)+a.get('byteOffset',0)
+ assert step>=size and o+(a['count']-1)*step+size<=v.get('byteOffset',0)+v['byteLength']<=len(b)
+ values=[struct.unpack_from('<'+str(count)+c,b,o+step*j) for j in range(a['count'])]
+ assert all(math.isfinite(z) for row in values for z in row)
+ return values
+def cross(a,b):return (a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0])
+def sub(a,b):return tuple(x-y for x,y in zip(a,b))
+def dot(a,b):return sum(x*y for x,y in zip(a,b))
+def audit(root,directory,joint):
+ w,x,cx,digest=EXPECTED[joint];r=Path(root);d=Path(directory)
+ for p,h in PINNED.items(): assert sha((r/p).read_bytes())==h,p
+ m=json.loads((d/'design-reference-manifest.json').read_bytes())
+ assert m['inputDigestSHA256']==digest
+ stripped=dict(m);del stripped['artifacts'];del stripped['inputDigestSHA256']
+ assert sha(json.dumps(stripped,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode())==digest
+ assert m['source']['sampleId']=='bakery' and m['source']['sourceSHA256']==PINNED['assets/samples/business-samples-linked.json']
+ assert m['source']['frameMm']==[350,5200,3500,650] and m['source']['originalJointEachMm']==10 and m['source']['originalResidualMm']==180
+ assert m['source']['sourceStaffWorktopFlMm']==[900,900,900] and m['source']['stockRegisteredBReferenceEnvelopeTopMm']==910 and m['source']['registeredBReferenceMinusNominalMm']==10 and m['source']['stockAOverallUpperMm']==1100
+ assert m['designerInput']=={'jointEachMm':joint,'widthMm':w,'depthMm':600,'finishedTopFlMm':900,'plateThicknessMm':30,'leftMarginMm':0,'rightMarginMm':0,'end':'right','depthAlignment':'center'}
+ assert 3500-3300-2*joint==w and m['arithmetic']['targetMinusRegisteredBReferenceEnvelopeTopMm']==-10
+ assert m['arithmetic']['targetMinusNominalStaffWorktopMm']==0 and m['arithmetic']['residualMm']==w and m['arithmetic']['remainderMm']==0
+ assert m['localDimensionsMm']==[w,600,30] and m['localOrigin']=='centerXY_bottomZ'
+ assert m['sidecarReferenceTransformOnly']=={'rectMm':[x,5225,w,600],'centerXYmm':[cx,5525],'bottomFlMm':870,'topFlMm':900,'rotationDeg':0,'levelReference':'level_ground','notFixturePlacement':True}
+ assert m['syntheticQA'] is True
+ for k in ['normalRegistration','contributesToBudget','fulfillsDemand','admitsFixture','physicalCertification','mutableStock','normalScene']:assert m[k] is False,k
+ for k in ['support','attachment','fixing','materialSpecification','safeLoad','customPriceExTaxYen','actualFit','installation','customManufacturerSKU','actualContinuousTop']:assert m[k] is None,k
+ raw=(d/'design-reference-plate.glb').read_bytes()
+ for name,file in [('glb','design-reference-plate.glb'),('blend','design-reference-plate.blend')]:
+  p=d/file;a=m['artifacts'][name];assert a['file']==file and a['bytes']==p.stat().st_size and a['sha256']==sha(p.read_bytes()),name
+ assert [m['artifacts'][k] for k in ('meshVertexCountBeforeExport','meshPolygonCountBeforeExport','meshTriangleCountBeforeExport')]==[8,6,12]
+ g,buf=get_glb(raw);assert len(g['meshes'])==len(g['materials'])==len(g['nodes'])==len(g['scenes'])==1
+ assert g['scene']==0 and g['scenes'][0]['nodes']==[0] and g['nodes'][0]['mesh']==0
+ n=g['nodes'][0];assert n.get('translation',[0,0,0])==[0,0,0] and n.get('rotation',[0,0,0,1])==[0,0,0,1] and n.get('scale',[1,1,1])==[1,1,1] and 'matrix' not in n and 'children' not in n
+ assert not any(g.get(k) for k in ['images','textures','cameras','skins','animations','extensionsRequired'])
+ assert len(g['buffers'])==1 and len(g['meshes'][0]['primitives'])==1
+ p=g['meshes'][0]['primitives'][0];assert p.get('mode',4)==4 and p['material']==0 and set(p['attributes'])=={'POSITION','NORMAL'} and 'indices' in p
+ P=access(g,buf,p['attributes']['POSITION']);N=access(g,buf,p['attributes']['NORMAL']);I=[x[0] for x in access(g,buf,p['indices'])]
+ assert len(P)==len(N) and len(I)==36 and set(I)==set(range(len(P)))
+ # Blender Z-up to glTF Y-up: X width, Y height, Z depth; origin center X/Z and bottom Y.
+ expect=[(-w/2000,w/2000),(0,.03),(-.3,.3)]
+ tol=1e-6
+ bounds=[(min(row[k] for row in P),max(row[k] for row in P)) for k in range(3)]
+ assert all(abs(a-b)<tol for x,y in zip(expect,bounds) for a,b in zip(x,y)),bounds
+ corner=[]
+ for row in P:
+  signs=[]
+  for k,value in enumerate(row):
+   lo,hi=expect[k];matches=[i for i,x in enumerate([lo,hi]) if abs(value-x)<tol];assert len(matches)==1
+   signs.append(matches[0])
+  corner.append(tuple(signs))
+ assert len(set(corner))==8
+ edge=collections.Counter();direct=collections.Counter();faces=collections.Counter();triangles=set();vol=0
+ for k in range(0,36,3):
+  inds=I[k:k+3];ids=tuple(corner[i] for i in inds)
+  assert len(set(ids))==3
+  tri=tuple(sorted(ids));assert tri not in triangles;triangles.add(tri)
+  axis=[j for j in range(3) if len({x[j] for x in ids})==1];assert len(axis)==1
+  j=axis[0];sign=1 if ids[0][j] else -1
+  faces[(j,sign)]+=1
+  a,b,c=[P[i] for i in inds];det=cross(sub(b,a),sub(c,a));length=math.sqrt(dot(det,det));assert length>1e-8
+  expected_normal=tuple(sign if v==j else 0 for v in range(3))
+  assert dot(det,expected_normal)/length>0.99999
+  for i in inds: assert dot(N[i],expected_normal)>0.99999 and abs(dot(N[i],N[i])-1)<1e-5
+  vol+=dot(a,cross(b,c))/6
+  for a,b in zip(ids,ids[1:]+ids[:1]):direct[(a,b)]+=1;edge[tuple(sorted((a,b)))]+=1
+ assert len(triangles)==12 and len(edge)==18 and all(v==2 for v in edge.values())
+ assert all(direct[(a,b)]==direct[(b,a)]==1 for a,b in edge)
+ assert len(faces)==6 and all(v==2 for v in faces.values())
+ expected_volume=(w/1000)*.6*.03;assert abs(vol-expected_volume)<1e-8
+ return {'state':'PASS_SYNTHETIC_CUSTOM_PLATE_RAW_GEOMETRY_ONLY','glbSHA256':sha(raw),'actualBoundsM':bounds,'attributeVertexCount':len(P),'uniqueSpatialVertexCount':8,'triangles':12,'materials':1,'drawPrimitives':1,'outwardManifold':True,'volumeM3':vol,'inputDigestSHA256':digest,'sidecarReferenceTransformOnly':m['sidecarReferenceTransformOnly'],'normalRegistry':False,'physicalCertification':False,'customCost':None}
+if __name__=='__main__':
+ p=argparse.ArgumentParser();p.add_argument('--source-root',required=True);p.add_argument('--case10',required=True);p.add_argument('--case20',required=True);a=p.parse_args()
+ reports=[audit(a.source_root,a.case10,10),audit(a.source_root,a.case20,20)]
+ assert reports[0]['glbSHA256']!=reports[1]['glbSHA256']
+ print(json.dumps({'state':'PASS_SYNTHETIC_CUSTOM_PLATE_PAIR_RAW_ONLY','cases':reports},indent=2))

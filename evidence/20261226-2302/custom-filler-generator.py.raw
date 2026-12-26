@@ -1,0 +1,99 @@
+#!/usr/bin/env python3
+"""Synthetic QA-only custom plate: isolated Blender geometry, never a normal fixture."""
+import argparse, decimal, hashlib, json, re, sys
+from pathlib import Path
+SOURCE_PATH='assets/samples/business-samples-linked.json'
+SOURCE_SHA='f02cc25d04545c9cd7658cc85e218a54cafd0b057c008221e79a7c17e6c3ce15'
+CORE_PATH='src/lib/checkoutLongRunComparison.ts'
+CORE_SHA='5503b05363cfcb37a50c18c6933fe5feae2319ad0614ddfd91d52aa38da6c48e'
+PANEL_PATH='src/components/CheckoutLongRunComparisonPanel.tsx'
+PANEL_SHA='abeadd6399d51a6437920c956a1fe08adcb661d13b05ed601849d5a2624fcbd4'
+ID='synthetic-bakery-custom-end-plate-reference-v1'
+DISCLAIMER='特寸天板・設計参考（支持・接続・施工未確認／見積・通常配置外）'
+def sha(path): return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+def exact10(text):
+    if not re.fullmatch(r'(?:0|[1-9][0-9]{0,5})(?:\.[0-9])?', str(text)):
+        raise ValueError('finite unsigned mm, max one decimal, no exponent')
+    return int(decimal.Decimal(str(text))*10)
+def mm(n): return n/10
+def prepare(root, *, joint, width, depth, top, thick, left_margin, right_margin, depth_alignment, end):
+    root=Path(root)
+    for p,h in [(SOURCE_PATH,SOURCE_SHA),(CORE_PATH,CORE_SHA),(PANEL_PATH,PANEL_SHA)]:
+        if sha(root/p)!=h: raise ValueError('source pin stale: '+p)
+    scenes=json.loads((root/SOURCE_PATH).read_bytes())['scenes']
+    matches=[s for s in scenes if s['id']=='bakery']
+    if len(matches)!=1: raise ValueError('source origin ambiguous')
+    scene=matches[0]
+    gaps=[g for g in scene['gaps'] if g['key']=='counter']
+    if len(gaps)!=1 or len(scene['gaps'])!=8 or len(scene['fixtures'])!=8 or scene['footprintMm']!=[8000,12000]:
+        raise ValueError('wrong original')
+    x,y,w,d=[int(v*10) for v in gaps[0]['requiredRectMm']]
+    if (x,y,w,d)!=(3500,52000,35000,6500) or gaps[0]['backlogIds']!=['BL-005'] or gaps[0]['priority']!='P0' or gaps[0]['placementState']!='unplaced':
+        raise ValueError('source reservation mismatch')
+    if end!='right' or depth_alignment!='center': raise ValueError('v1 right end and center depth only')
+    j,W,D,H,T,L,R=map(exact10,[joint,width,depth,top,thick,left_margin,right_margin])
+    residual=w-33000-2*j-L-R
+    # Designer width explicitly typed; do not calculate a default or silently clamp.
+    if residual<10 or W<10 or W!=residual or D<10 or D>d or T<10 or H<T or H>28000:
+        raise ValueError('positive exact whole residual, positive D/T, valid explicit FL required')
+    # With a 0.1mm grid, a center-depth placement may produce an exact 0.05mm
+    # half-step. v1 rejects it rather than rounding silently.
+    if (d-D)%2: raise ValueError('center depth requires 0.1mm-aligned edges')
+    start=x+L
+    body=[]
+    for k,ww in [('A',12000),('B',12000),('C',9000)]:
+        body.append({'sourceStockKey':k,'hypotheticalExtentXmm':[mm(start),mm(start+ww)]})
+        start+=ww+j
+    start-=j
+    py=y+(d-D)//2
+    if start+W+R!=x+w: raise AssertionError('exact end arithmetic failed')
+    meta={'schemaVersion':1,'purpose':ID,'disclaimer':DISCLAIMER,'syntheticQA':True,'normalRegistration':False,
+          'source':{'sampleId':'bakery','sourceVersion':'manifest-v1-fnv32-28bd9cd3-3935','gapKey':'counter','sourcePath':SOURCE_PATH,'sourceSHA256':SOURCE_SHA,'coreSHA256':CORE_SHA,'panelSHA256':PANEL_SHA,'frameMm':[mm(x),mm(y),mm(w),mm(d)],'originalJointEachMm':10,'originalResidualMm':180,'stockNominalWidthMm':[1200,1200,900],'stockNominalDepthMm':600,'sourceStaffWorktopFlMm':[900,900,900],'stockRegisteredBReferenceEnvelopeTopMm':910,'stockAOverallUpperMm':1100,'registeredBReferenceMinusNominalMm':10},
+          'designerInput':{'jointEachMm':mm(j),'widthMm':mm(W),'depthMm':mm(D),'finishedTopFlMm':mm(H),'plateThicknessMm':mm(T),'leftMarginMm':mm(L),'rightMarginMm':mm(R),'end':end,'depthAlignment':depth_alignment},
+          'arithmetic':{'residualMm':mm(residual),'chosenWidthMm':mm(W),'remainderMm':0,'stockWidthWithHypotheticalJointsMm':mm(33000+2*j),'depthResidualMm':mm(d-D),'targetMinusNominalStaffWorktopMm':mm(H-9000),'targetMinusRegisteredBReferenceEnvelopeTopMm':mm(H-9100),'bodyHypotheticalExtents':body},
+          'localDimensionsMm':[mm(W),mm(D),mm(T)],'localOrigin':'centerXY_bottomZ','localBoundsMm':[[-W/20,-D/20,0],[W/20,D/20,mm(T)]],
+          'sidecarReferenceTransformOnly':{'rectMm':[mm(start),mm(py),mm(W),mm(D)],'centerXYmm':[(2*start+W)/20,(2*py+D)/20],'bottomFlMm':mm(H-T),'topFlMm':mm(H),'rotationDeg':0,'levelReference':'level_ground','notFixturePlacement':True},
+          'support':None,'attachment':None,'fixing':None,'materialSpecification':None,'safeLoad':None,'customPriceExTaxYen':None,'actualFit':None,'installation':None,'contributesToBudget':False,'fulfillsDemand':False,'admitsFixture':False,'physicalCertification':False,'mutableStock':False,'customManufacturerSKU':None,'normalScene':False,'actualContinuousTop':None}
+    meta['inputDigestSHA256']=hashlib.sha256(json.dumps(meta,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode()).hexdigest()
+    return meta
+def build(meta, out):
+    import bpy
+    dest=Path(out)
+    dest.mkdir(parents=True,exist_ok=False)
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    w,d,t=(v/1000 for v in meta['localDimensionsMm'])
+    vertices=[(-w/2,-d/2,0),(w/2,-d/2,0),(w/2,d/2,0),(-w/2,d/2,0),(-w/2,-d/2,t),(w/2,-d/2,t),(w/2,d/2,t),(-w/2,d/2,t)]
+    faces=[(3,2,1,0),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)]
+    mesh=bpy.data.meshes.new('Design_reference_plate_8_unique_positions')
+    mesh.from_pydata(vertices,[],faces);mesh.update()
+    obj=bpy.data.objects.new('CUSTOM_DESIGN_REFERENCE_PLATE_NOT_SKU',mesh)
+    bpy.context.collection.objects.link(obj)
+    mat=bpy.data.materials.new('DESIGN_REFERENCE_NEUTRAL_NOT_MATERIAL_SPECIFICATION');mat.use_nodes=True
+    bsdf=mat.node_tree.nodes.get('Principled BSDF');bsdf.inputs['Base Color'].default_value=(0.33,0.46,0.55,1);bsdf.inputs['Roughness'].default_value=.7
+    obj.data.materials.append(mat)
+    for p in mesh.polygons: p.use_smooth=False
+    obj.select_set(True);bpy.context.view_layer.objects.active=obj
+    assert len(mesh.vertices)==8 and len(mesh.polygons)==6
+    mesh.calc_loop_triangles();assert len(mesh.loop_triangles)==12
+    scene=bpy.context.scene;scene.unit_settings.system='METRIC';scene.unit_settings.scale_length=1.0
+    # No transform, no floor object, no support. FL placement in separate metadata only.
+    blend=dest/'design-reference-plate.blend';bpy.ops.wm.save_as_mainfile(filepath=str(blend.resolve()))
+    glb=dest/'design-reference-plate.glb'
+    bpy.ops.export_scene.gltf(filepath=str(glb.resolve()),export_format='GLB',export_yup=True,export_apply=True,use_selection=True,export_normals=True,export_materials='EXPORT',export_animations=False,export_texcoords=False,export_tangents=False)
+    meta['artifacts']={'glb':{'file':glb.name,'sha256':sha(glb),'bytes':glb.stat().st_size},'blend':{'file':blend.name,'sha256':sha(blend),'bytes':blend.stat().st_size},'blenderVersion':bpy.app.version_string,'meshVertexCountBeforeExport':8,'meshPolygonCountBeforeExport':6,'meshTriangleCountBeforeExport':12}
+    (dest/'design-reference-manifest.json').write_text(json.dumps(meta,ensure_ascii=False,sort_keys=True,indent=2)+'\n')
+    return meta
+def main(argv):
+    p=argparse.ArgumentParser()
+    p.add_argument('--source-root',required=True);p.add_argument('--mode',choices=['preflight','blender'],required=True)
+    for name in ('joint','width','depth','top','thick','left-margin','right-margin','depth-alignment','end'):p.add_argument('--'+name,required=True)
+    p.add_argument('--out')
+    a=vars(p.parse_args(argv));root=a.pop('source_root');mode=a.pop('mode');out=a.pop('out')
+    meta=prepare(root,**a)
+    if mode=='blender':
+        if not out: raise ValueError('--out mandatory for Blender mode')
+        meta=build(meta,out)
+    elif out: raise ValueError('preflight does not create files')
+    print(json.dumps(meta,ensure_ascii=False,sort_keys=True,indent=2))
+if __name__=='__main__':
+    main(sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else sys.argv[1:])
