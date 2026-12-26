@@ -1,0 +1,19 @@
+/* Only the many-kind passive legend relinquishes desktop list space.
+ * Do not alter zone list, other panels, typography, or modal scroll owners. */
+.sidebar > details.sidebar-zone-legend-disclosure[data-role="zone-legend-disclosure"] {
+  display: block;
+  flex: 0 0 auto;
+  padding: 0;
+  min-width: 0;
+}
+.sidebar > details.sidebar-zone-legend-disclosure[data-role="zone-legend-disclosure"] > summary {
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.sidebar > details.sidebar-zone-legend-disclosure[data-role="zone-legend-disclosure"] > .sidebar-zone-legend-content {
+  padding: 0 12px 12px;
+}

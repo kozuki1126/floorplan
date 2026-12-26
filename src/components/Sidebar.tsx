@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ProjectIdentityDisclosure } from './ProjectIdentityDisclosure';
 import './SidebarProjectSummaryCompact.css';
+import './SidebarZoneLegendDisclosure.css';
 import { BrickWall, Lock, Plus, Sparkles, Wand2, X } from 'lucide-react';
 import { STORE_TEMPLATES, STORE_TYPE_ORDER, ZONE_KINDS, zoneKindLabel } from '../data/templates';
 import type { FloorFinish, Selection, StoreProject, StoreType, Zone } from '../types';
@@ -75,6 +76,25 @@ export function Sidebar({
 }: SidebarProps) {
   // Keep this disclosure local to the UI: no saved preference or plan/history write.
   // Opening an empty plan exposes its starting actions; never auto-close after generation.
+  // UI-only preference within this mounted Sidebar and project. Keep the
+  // user's open choice even when temporarily falling below the kind threshold.
+  // A new project identity starts closed; pane unmount remains normal reset.
+  const [zoneLegendDisclosure, setZoneLegendDisclosure] = useState(() => ({ projectId: project.id, open: false }));
+  const legendEntries = Object.entries(ZONE_KINDS).filter(([kind]) => zones.some((zone) => zone.kind === kind));
+  const zoneLegendOpen = zoneLegendDisclosure.projectId === project.id && zoneLegendDisclosure.open;
+  useEffect(() => {
+    setZoneLegendDisclosure((current) => current.projectId === project.id ? current : { projectId: project.id, open: false });
+  }, [project.id]);
+  const zoneLegend = (
+    <div className="legend">
+      {legendEntries.map(([kind, meta]) => (
+        <span key={kind} className="legend-item">
+          <span className="swatch" style={{ background: meta.color }} />
+          {meta.label}
+        </span>
+      ))}
+    </div>
+  );
   const generationDisclosure = useRef<HTMLDetailsElement>(null);
   const initialGenerationOpen = useRef(zones.length === 0);
   const generationProjectId = useRef(project.id);
@@ -409,19 +429,25 @@ export function Sidebar({
         </ul>
       </section>
 
-      <section className="panel-block">
-        <h2>用途の凡例</h2>
-        <div className="legend">
-          {Object.entries(ZONE_KINDS)
-            .filter(([kind]) => zones.some((zone) => zone.kind === kind))
-            .map(([kind, meta]) => (
-              <span key={kind} className="legend-item">
-                <span className="swatch" style={{ background: meta.color }} />
-                {meta.label}
-              </span>
-            ))}
-        </div>
-      </section>
+      {legendEntries.length >= 6 ? (
+        <details
+          className="panel-block sidebar-zone-legend-disclosure"
+          data-role="zone-legend-disclosure"
+          open={zoneLegendOpen}
+          onToggle={(event) => {
+            const open = event.currentTarget.open;
+            setZoneLegendDisclosure((current) => current.projectId === project.id && current.open === open ? current : { projectId: project.id, open });
+          }}
+        >
+          <summary onKeyDown={(event) => { if (event.code === 'Space') event.stopPropagation(); }}>用途の凡例（{legendEntries.length}）</summary>
+          <div className="sidebar-zone-legend-content">{zoneLegend}</div>
+        </details>
+      ) : (
+        <section className="panel-block">
+          <h2>用途の凡例</h2>
+          {zoneLegend}
+        </section>
+      )}
     </aside>
   );
 }
