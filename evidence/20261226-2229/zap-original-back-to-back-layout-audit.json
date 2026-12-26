@@ -1,0 +1,6437 @@
+{
+  "schema": "reference-only-1",
+  "basis": "tenant-opening-coordination-public-v5-current1095 actual manifest files read-only",
+  "logicalScenarios": 4,
+  "sourceFiles": 5,
+  "perScenarioExistingSingles": 48,
+  "logicalPairsPerScenario": 24,
+  "logicalPairsTotal": 96,
+  "sourceDuplicateBaseIdentical": true,
+  "sourceSamePairPlacementsAll": true,
+  "allPairChecks": "exact SKU, original rectangle and nominal, floor, rotations opposite, matching edge, no positive AABB overlap with other fixtures/registered route boxes/declared reserved rects for original pair union and centered reference alternate, not physical clearance",
+  "pairGeometry": [
+    {
+      "keys": [
+        "g0-0a",
+        "g0-0b"
+      ],
+      "original": [
+        4000,
+        6200,
+        1030,
+        925
+      ],
+      "reference": [
+        4035,
+        6200,
+        960,
+        925
+      ],
+      "sourcePlacement": [
+        {
+          "key": "g0-0a",
+          "presetId": "zap-a25706-single-mesh-925515",
+          "nominalMm": [
+            925,
+            515,
+            1200
+          ],
+          "rectMm": [
+            4000,
+            6200,
+            515,
+            925
+          ],
+          "xMm": 3795,
+          "yMm": 6405,
+          "rotationDeg": 90,
+          "modelState": "existing-ledger-reference",
+          "placement": "floor"
+        },
+        {
+          "key": "g0-0b",
+          "presetId": "zap-a25706-single-mesh-925515",
+          "nominalMm": [
+            925,
+            515,
+            1200
+          ],
+          "rectMm": [
+            4515,
+            6200,
+            515,
+            925
+          ],
+          "xMm": 4310,
+          "yMm": 6405,
+          "rotationDeg": 270,
+          "modelState": "existing-ledger-reference",
+          "placement": "floor"
+        }
+      ],
+      "routeNearest": [
+        [
+          "route2",
+          20,
+          55
+        ],
+        [
+          "route1",
+          50,
+          50
+        ]
+      ],
+      "allOtherMinOld": 0,
+      "allOtherMinRef": 0
+    },
+    {
+      "keys": [
+        "g0-1a",
+        "g0-1b"
+      ],
+      "original": [
+        4000,
+        7125,
+        1030,
+        925
+      ],
+      "reference": [
+        4035,
+        7125,
+        960,
+        925
+      ],
+      "sourcePlacement": [
+        {
+          "key": "g0-1a",
+          "presetId": "zap-a25706-single-mesh-925515",
+          "nominalMm": [
+            925,
+            515,
+            1200
+          ],
+          "rectMm": [
+            4000,
+            7125,
+            515,
+            925
+          ],
+          "xMm": 3795,
+          "yMm": 7330,
+          "rotationDeg": 90,
+          "modelState": "existing-ledger-reference",
+          "placement": "floor"
+        },
+        {
+          "key": "g0-1b",
+          "presetId": "zap-a25706-single-mesh-925515",
+          "nominalMm": [
+            925,
+            515,
+            1200
+          ],
+          "rectMm": [
+            4515,
+            7125,
+            515,
+            925
+          ],
+          "xMm": 4310,
+          "yMm": 7330,
+          "rotationDeg": 270,
+          "modelState": "existing-ledger-reference",
+          "placement": "floor"
+        }
+      ],
+      "routeNearest": [
+        [
+          "route2",
+          20,
+          55
+        ],
+        [
+          "route1",
+          975,
+          975
+        ]
+      ],
+      "allOtherMinOld": 0,
+      "allOtherMinRef": 0
+    },
+    {
+      "keys": [
+        "g0-2a",
+        "g0-2b"
+      ],
+      "original": [
+        4000,
+        8050,
+        1030,
+        925
+      ],
+      "reference": [
+        4035,
+        8050,
+        960,
+        925
+      ],
+      "sourcePlacement": [
+        {
+          "key": "g0-2a",
+          "presetId": "zap-a25706-single-mesh-925515",
+          "nominalMm": [
+            925,
+            515,
+            1200
+          ],
+          "rectMm": [
+            4000,
+            8050,
+            515,
+            925
+          ],
+          "xMm": 3795,
+          "yMm": 8255,
+          "rotationDeg": 90,
+          "modelState": "existing-ledger-reference",
+          "placement": "floor"
+        },
+        {
+          "key": "g0-2b",
+          "presetId": "zap-a25706-single-mesh-925515",
+          "nominalMm": [
+            925,
+            515,
+            1200
+          ],
+          "rectMm": [
+            4515,
+            8050,
+            515,
+            925
+          ],
+          "xMm": 4310,
+          "yMm": 8255,
+          "rotationDeg": 270,
+          "modelState": "existing-ledger-reference",
+          "placement": "floor"
+        }
+      ],
+      "routeNearest": [
+        [
+          "route2",
+          20,
+          55
+        ],
+        [
+          "route1",
+          1900,
+          1900
+        ]
+      ],
+      "allOtherMinOld": 0,
+      "allOtherMinRef": 0
+    },
+    {
+      "keys": [
+        "g0-3a",
+        "g0-3b"
+      ],
+      "original": [
+        4000,
+        8975,
+        1030,
+        925
+      ],
+      "reference": [
+        4035,
+        8975,
+        960,
+        925
+      ],
+      "sourcePlacement": [
+        {
+          "key": "g0-3a",
+          "presetId": "zap-a25706-single-mesh-925515",
+          "nominalMm": [
+            925,
+            515,
+            1200
+          ],
+          "rectMm": [
+            4000,
+            8975,
+            515,
+            925
+          ],
+          "xMm": 3795,
+          "yMm": 9180,
+          "rotationDeg": 90,
+          "modelState": "existing-ledger-reference",
+          "placement": "floor"
+        },
+        {
+          "key": "g0-3b",
+          "presetId": "zap-a25706-single-mesh-925515",
+          "nominalMm": [
+            925,
+            515,
+            1200
+          ],
+          "rectMm": [
+            4515,
+            8975,
+            515,
+            925
+          ],
+          "xMm": 4310,
+          "yMm": 9180,
+          "rotationDeg": 270,
+          "modelState": "existing-ledger-reference",
+          "placement": "floor"
+        }
+      ],
+      "routeNearest": [
+        [
+          "route2",
+          20,
+          55
+        ],
+        [
+          "route5",
+          2200,
+          2200
+        ]
+      ],
+      "allOtherMinOld": 0,
+      "allOtherMinRef": 0
+    },
+    {
+      "keys": [
+        "g0-4a",
+        "g0-4b"
+      ],
+      "original": [
+        4000,
+        9900,
+        1030,
+        925
+      ],
+      "reference": [
+        4035,
+        9900,
+        960,
+        925
+      ],
+      "sourcePlacement": [
+        {
+          "key": "g0-4a",
+          "presetId": "zap-a25706-single-mesh-925515",
+          "nominalMm": [
+            925,
+            515,
+            1200
+          ],
+          "rectMm": [
+            4000,
+            9900,
+            515,
+            925
+          ],
+          "xMm": 3795,
+          "yMm": 10105,
+          "rotationDeg": 90,
+          "modelState": "existing-ledger-reference",
+          "placement": "floor"
+        },
+        {
+          "key": "g0-4b",
+          "presetId": "zap-a25706-single-mesh-925515",
+          "nominalMm": [
+            925,
+            515,
+            1200
+          ],
+          "rectMm": [
+            4515,
+            9900,
+            515,
+            925
+          ],
+          "xMm": 4310,
+          "yMm": 10105,
+          "rotationDeg": 270,
+          "modelState": "existing-ledger-reference",
+          "placement": "floor"
+        }
+      ],
+      "routeNearest": [
+        [
+          "route2",
+          20,
+          55
+        ],
+        [
+          "route5",
+          1275,
+          1275
+        ]
+      ],
+      "allOtherMinOld": 0,
+      "allOtherMinRef": 0
+    },
+    {
+      "keys": [
+        "g0-5a",
+        "g0-5b"
+      ],
+      "original": [
+        4000,
+        10825,
+        1030,
+        925
+      ],
+      "reference": [
+        4035,
+        10825,
+        960,
+        925
+      ],
+      "sourcePlacement": [
+        {
+          "key": "g0-5a",
+          "presetId": "zap-a25706-single-mesh-925515",
+          "nominalMm": [
+            925,
+            515,
+            1200
+          ],
+          "rectMm": [
+            4000,
+            10825,
+            515,
+            925
+          ],
+          "xMm": 3795,
+          "yMm": 11030,
+          "rotationDeg": 90,
+          "modelState": "existing-ledger-reference",
+          "placement": "floor"
+        },
+        {
+          "key": "g0-5b",
+          "presetId": "zap-a25706-single-mesh-925515",
+          "nominalMm": [
+            925,
+            515,
+            1200
+          ],
+          "rectMm": [
+            4515,
+            10825,
+            515,
+            925
+          ],
+          "xMm": 4310,
+          "yMm": 11030,
+          "rotationDeg": 270,
+          "modelState": "existing-ledger-reference",
+          "placement": "floor"
+        }
+      ],
+      "routeNearest": [
+        [
+          "route2",
+          20,
+          55
+        ],
+        [
+          "route5",
+          350,
+          350
+        ]
+      ],
+      "allOtherMinOld": 0,
+      "allOtherMinRef": 0
+    },
+    {
+      "keys": [
+        "g1-0a",
+        "g1-0b"
+      ],
+      "original": [
+        7200,
+        6200,
+        1030,
+        925
+      ],
+      "reference": [
+        7235,
+        6200,
+        960,
+        925
+      ],
+      "sourcePlacement": [
+        {
+          "key": "g1-0a",
+          "presetId": "zap-a25706-single-mesh-925515",
+          "nominalMm": [
+            925,
+            515,
+            1200
+          ],
+          "rectMm": [
+            7200,
+            6200,
+            515,
+            925
+          ],
+          "xMm": 6995,
+          "yMm": 6405,
+          "rotationDeg": 90,
+          "modelState": "existing-ledger-reference",
+          "placement": "floor"
+        },
+        {
+          "key": "g1-0b",
+          "presetId": "zap-a25706-single-mesh-925515",
+          "nominalMm": [
+            925,
+            515,
+            1200
+          ],
+          "rectMm": [
+            7715,
+            6200,
+            515,
+            925
+          ],
+          "xMm": 7510,
+          "yMm": 6405,
+          "rotationDeg": 270,
+          "modelState": "existing-ledger-reference",
+          "placement": "floor"
+        }
+      ],
+      "routeNearest": [
+        [
+          "route3",
+          20,
+          55
+        ],
+        [
+          "route1",
+          50,
+          50
+        ]
+      ],
+      "allOtherMinOld": 0,
+      "allOtherMinRef": 0
+    },
+    {
+      "keys": [
+        "g1-1a",
+        "g1-1b"
+      ],
+      "original": [
+        7200,
+        7125,
+        1030,
+        925
+      ],
+      "reference": [
+        7235,
+        7125,
+        960,
+        925
+      ],
+      "sourcePlacement": [
+        {
+          "key": "g1-1a",
+          "presetId": "zap-a25706-single-mesh-925515",
+          "nominalMm": [
+            925,
+            515,
+            1200
+          ],
+          "rectMm": [
+            7200,
+            7125,
+            515,
+            925
+          ],
+          "xMm": 6995,
+          "yMm": 7330,
+          "rotationDeg": 90,
+          "modelState": "existing-ledger-reference",
+          "placement": "floor"
+        },
+        {
+          "key": "g1-1b",
+          "presetId": "zap-a25706-single-mesh-925515",
+          "nominalMm": [
+            925,
+            515,
+            1200
+          ],
+          "rectMm": [
+            7715,
+            7125,
+            515,
+            925
+          ],
+          "xMm": 7510,
+          "yMm": 7330,
+          "rotationDeg": 270,
+          "modelState": "existing-ledger-reference",
+          "placement": "floor"
+        }
+      ],
+      "routeNearest": [
+        [
+          "route3",
+          20,
+          55
+        ],
+        [
+          "route2",
+          100,
+          135
+        ]
+      ],
+      "allOtherMinOld": 0,
+      "allOtherMinRef": 0
+    },
+    {
+      "keys": [
+        "g1-2a",
+        "g1-2b"
+      ],
+      "original": [
+        7200,
+        8050,
+        1030,
+        925
+      ],
+      "reference": [
+        7235,
+        8050,
+        960,
+        925
+      ],
+      "sourcePlacement": [
+        {
+          "key": "g1-2a",
+          "presetId": "zap-a25706-single-mesh-925515",
+          "nominalMm": [
+            925,
+            515,
+            1200
+          ],
+          "rectMm": [
+            7200,
+            8050,
+            515,
+            925
+          ],
+          "xMm": 6995,
+          "yMm": 8255,
+          "rotationDeg": 90,
+          "modelState": "existing-ledger-reference",
+          "placement": "floor"
+        },
+        {
+          "key": "g1-2b",
+          "presetId": "zap-a25706-single-mesh-925515",
+          "nominalMm": [
+            925,
+            515,
+            1200
+          ],
+          "rectMm": [
+            7715,
+            8050,
+            515,
+            925
+          ],
+          "xMm": 7510,
+          "yMm": 8255,
+          "rotationDeg": 270,
+          "modelState": "existing-ledger-reference",
+          "placement": "floor"
+        }
+      ],
+      "routeNearest": [
+        [
+          "route3",
+          20,
+          55
+        ],
+        [
+          "route2",
+          100,
+          135
+        ]
+      ],
+      "allOtherMinOld": 0,
+      "allOtherMinRef": 0
+    },
+    {
+      "keys": [
+        "g1-3a",
+        "g1-3b"
+      ],
+      "original": [
+        7200,
+        8975,
+        1030,
+        925
+      ],
+      "reference": [
+        7235,
+        8975,
+        960,
+        925
+      ],
+      "sourcePlacement": [
+        {
+          "key": "g1-3a",
+          "presetId": "zap-a25706-single-mesh-925515",
+          "nominalMm": [
+            925,
+            515,
+            1200
+          ],
+          "rectMm": [
+            7200,
+            8975,
+            515,
+            925
+          ],
+          "xMm": 6995,
+          "yMm": 9180,
+          "rotationDeg": 90,
+          "modelState": "existing-ledger-reference",
+          "placement": "floor"
+        },
+        {
+          "key": "g1-3b",
+          "presetId": "zap-a25706-single-mesh-925515",
+          "nominalMm": [
+            925,
+            515,
+            1200
+          ],
+          "rectMm": [
+            7715,
+            8975,
+            515,
+            925
+          ],
+          "xMm": 7510,
+          "yMm": 9180,
+          "rotationDeg": 270,
+          "modelState": "existing-ledger-reference",
+          "placement": "floor"
+        }
+      ],
+      "routeNearest": [
+        [
+          "route3",
+          20,
+          55
+        ],
+        [
+          "route2",
+          100,
+          135
+        ]
+      ],
+      "allOtherMinOld": 0,
+      "allOtherMinRef": 0
+    },
+    {
+      "keys": [
+        "g1-4a",
+        "g1-4b"
+      ],
+      "original": [
+        7200,
+        9900,
+        1030,
+        925
+      ],
+      "reference": [
+        7235,
+        9900,
+        960,
+        925
+      ],
+      "sourcePlacement": [
+        {
+          "key": "g1-4a",
+          "presetId": "zap-a25706-single-mesh-925515",
+          "nominalMm": [
+            925,
+            515,
+            1200
+          ],
+          "rectMm": [
+            7200,
+            9900,
+            515,
+            925
+          ],
+          "xMm": 6995,
+          "yMm": 10105,
+          "rotationDeg": 90,
+          "modelState": "existing-ledger-reference",
+          "placement": "floor"
+        },
+        {
+          "key": "g1-4b",
+          "presetId": "zap-a25706-single-mesh-925515",
+          "nominalMm": [
+            925,
+            515,
+            1200
+          ],
+          "rectMm": [
+            7715,
+            9900,
+            515,
+            925
+          ],
+          "xMm": 7510,
+          "yMm": 10105,
+          "rotationDeg": 270,
+          "modelState": "existing-ledger-reference",
+          "placement": "floor"
+        }
+      ],
+      "routeNearest": [
+        [
+          "route3",
+          20,
+          55
+        ],
+        [
+          "route2",
+          100,
+          135
+        ]
+      ],
+      "allOtherMinOld": 0,
+      "allOtherMinRef": 0
+    },
+    {
+      "keys": [
+        "g1-5a",
+        "g1-5b"
+      ],
+      "original": [
+        7200,
+        10825,
+        1030,
+        925
+      ],
+      "reference": [
+        7235,
+        10825,
+        960,
+        925
+      ],
+      "sourcePlacement": [
+        {
+          "key": "g1-5a",
+          "presetId": "zap-a25706-single-mesh-925515",
+          "nominalMm": [
+            925,
+            515,
+            1200
+          ],
+          "rectMm": [
+            7200,
+            10825,
+            515,
+            925
+          ],
+          "xMm": 6995,
+          "yMm": 11030,
+          "rotationDeg": 90,
+          "modelState": "existing-ledger-reference",
+          "placement": "floor"
+        },
+        {
+          "key": "g1-5b",
+          "presetId": "zap-a25706-single-mesh-925515",
+          "nominalMm": [
+            925,
+            515,
+            1200
+          ],
+          "rectMm": [
+            7715,
+            10825,
+            515,
+            925
+          ],
+          "xMm": 7510,
+          "yMm": 11030,
+          "rotationDeg": 270,
+          "modelState": "existing-ledger-reference",
+          "placement": "floor"
+        }
+      ],
+      "routeNearest": [
+        [
+          "route3",
+          20,
+          55
+        ],
+        [
+          "route2",
+          100,
+          135
+        ]
+      ],
+      "allOtherMinOld": 0,
+      "allOtherMinRef": 0
+    },
+    {
+      "keys": [
+        "g2-0a",
+        "g2-0b"
+      ],
+      "original": [
+        10400,
+        6200,
+        1030,
+        925
+      ],
+      "reference": [
+        10435,
+        6200,
+        960,
+        925
+      ],
+      "sourcePlacement": [
+        {
+          "key": "g2-0a",
+          "presetId": "zap-a25706-single-mesh-925515",
+          "nominalMm": [
+            925,
+            515,
+            1200
+          ],
+          "rectMm": [
+            10400,
+            6200,
+            515,
+            925
+          ],
+          "xMm": 10195,
+          "yMm": 6405,
+          "rotationDeg": 90,
+          "modelState": "existing-ledger-reference",
+          "placement": "floor"
+        },
+        {
+          "key": "g2-0b",
+          "presetId": "zap-a25706-single-mesh-925515",
+          "nominalMm": [
+            925,
+            515,
+            1200
+          ],
+          "rectMm": [
+            10915,
+            6200,
+            515,
+            925
+          ],
+          "xMm": 10710,
+          "yMm": 6405,
+          "rotationDeg": 270,
+          "modelState": "existing-ledger-reference",
+          "placement": "floor"
+        }
+      ],
+      "routeNearest": [
+        [
+          "route4",
+          20,
+          55
+        ],
+        [
+          "route1",
+          50,
+          50
+        ]
+      ],
+      "allOtherMinOld": 0,
+      "allOtherMinRef": 0
+    },
+    {
+      "keys": [
+        "g2-1a",
+        "g2-1b"
+      ],
+      "original": [
+        10400,
+        7125,
+        1030,
+        925
+      ],
+      "reference": [
+        10435,
+        7125,
+        960,
+        925
+      ],
+      "sourcePlacement": [
+        {
+          "key": "g2-1a",
+          "presetId": "zap-a25706-single-mesh-925515",
+          "nominalMm": [
+            925,
+            515,
+            1200
+          ],
+          "rectMm": [
+            10400,
+            7125,
+            515,
+            925
+          ],
+          "xMm": 10195,
+          "yMm": 7330,
+          "rotationDeg": 90,
+          "modelState": "existing-ledger-reference",
+          "placement": "floor"
+        },
+        {
+          "key": "g2-1b",
+          "presetId": "zap-a25706-single-mesh-925515",
+          "nominalMm": [
+            925,
+            515,
+            1200
+          ],
+          "rectMm": [
+            10915,
+            7125,
+            515,
+            925
+          ],
+          "xMm": 10710,
+          "yMm": 7330,
+          "rotationDeg": 270,
+          "modelState": "existing-ledger-reference",
+          "placement": "floor"
+        }
+      ],
+      "routeNearest": [
+        [
+          "route4",
+          20,
+          55
+        ],
+        [
+          "route3",
+          100,
+          135
+        ]
+      ],
+      "allOtherMinOld": 0,
+      "allOtherMinRef": 0
+    },
+    {
+      "keys": [
+        "g2-2a",
+        "g2-2b"
+      ],
+      "original": [
+        10400,
+        8050,
+        1030,
+        925
+      ],
+      "reference": [
+        10435,
+        8050,
+        960,
+        925
+      ],
+      "sourcePlacement": [
+        {
+          "key": "g2-2a",
+          "presetId": "zap-a25706-single-mesh-925515",
+          "nominalMm": [
+            925,
+            515,
+            1200
+          ],
+          "rectMm": [
+            10400,
+            8050,
+            515,
+            925
+          ],
+          "xMm": 10195,
+          "yMm": 8255,
+          "rotationDeg": 90,
+          "modelState": "existing-ledger-reference",
+          "placement": "floor"
+        },
+        {
+          "key": "g2-2b",
+          "presetId": "zap-a25706-single-mesh-925515",
+          "nominalMm": [
+            925,
+            515,
+            1200
+          ],
+          "rectMm": [
+            10915,
+            8050,
+            515,
+            925
+          ],
+          "xMm": 10710,
+          "yMm": 8255,
+          "rotationDeg": 270,
+          "modelState": "existing-ledger-reference",
+          "placement": "floor"
+        }
+      ],
+      "routeNearest": [
+        [
+          "route4",
+          20,
+          55
+        ],
+        [
+          "route3",
+          100,
+          135
+        ]
+      ],
+      "allOtherMinOld": 0,
+      "allOtherMinRef": 0
+    },
+    {
+      "keys": [
+        "g2-3a",
+        "g2-3b"
+      ],
+      "original": [
+        10400,
+        8975,
+        1030,
+        925
+      ],
+      "reference": [
+        10435,
+        8975,
+        960,
+        925
+      ],
+      "sourcePlacement": [
+        {
+          "key": "g2-3a",
+          "presetId": "zap-a25706-single-mesh-925515",
+          "nominalMm": [
+            925,
+            515,
+            1200
+          ],
+          "rectMm": [
+            10400,
+            8975,
+            515,
+            925
+          ],
+          "xMm": 10195,
+          "yMm": 9180,
+          "rotationDeg": 90,
+          "modelState": "existing-ledger-reference",
+          "placement": "floor"
+        },
+        {
+          "key": "g2-3b",
+          "presetId": "zap-a25706-single-mesh-925515",
+          "nominalMm": [
+            925,
+            515,
+            1200
+          ],
+          "rectMm": [
+            10915,
+            8975,
+            515,
+            925
+          ],
+          "xMm": 10710,
+          "yMm": 9180,
+          "rotationDeg": 270,
+          "modelState": "existing-ledger-reference",
+          "placement": "floor"
+        }
+      ],
+      "routeNearest": [
+        [
+          "route4",
+          20,
+          55
+        ],
+        [
+          "route3",
+          100,
+          135
+        ]
+      ],
+      "allOtherMinOld": 0,
+      "allOtherMinRef": 0
+    },
+    {
+      "keys": [
+        "g2-4a",
+        "g2-4b"
+      ],
+      "original": [
+        10400,
+        9900,
+        1030,
+        925
+      ],
+      "reference": [
+        10435,
+        9900,
+        960,
+        925
+      ],
+      "sourcePlacement": [
+        {
+          "key": "g2-4a",
+          "presetId": "zap-a25706-single-mesh-925515",
+          "nominalMm": [
+            925,
+            515,
+            1200
+          ],
+          "rectMm": [
+            10400,
+            9900,
+            515,
+            925
+          ],
+          "xMm": 10195,
+          "yMm": 10105,
+          "rotationDeg": 90,
+          "modelState": "existing-ledger-reference",
+          "placement": "floor"
+        },
+        {
+          "key": "g2-4b",
+          "presetId": "zap-a25706-single-mesh-925515",
+          "nominalMm": [
+            925,
+            515,
+            1200
+          ],
+          "rectMm": [
+            10915,
+            9900,
+            515,
+            925
+          ],
+          "xMm": 10710,
+          "yMm": 10105,
+          "rotationDeg": 270,
+          "modelState": "existing-ledger-reference",
+          "placement": "floor"
+        }
+      ],
+      "routeNearest": [
+        [
+          "route4",
+          20,
+          55
+        ],
+        [
+          "route3",
+          100,
+          135
+        ]
+      ],
+      "allOtherMinOld": 0,
+      "allOtherMinRef": 0
+    },
+    {
+      "keys": [
+        "g2-5a",
+        "g2-5b"
+      ],
+      "original": [
+        10400,
+        10825,
+        1030,
+        925
+      ],
+      "reference": [
+        10435,
+        10825,
+        960,
+        925
+      ],
+      "sourcePlacement": [
+        {
+          "key": "g2-5a",
+          "presetId": "zap-a25706-single-mesh-925515",
+          "nominalMm": [
+            925,
+            515,
+            1200
+          ],
+          "rectMm": [
+            10400,
+            10825,
+            515,
+            925
+          ],
+          "xMm": 10195,
+          "yMm": 11030,
+          "rotationDeg": 90,
+          "modelState": "existing-ledger-reference",
+          "placement": "floor"
+        },
+        {
+          "key": "g2-5b",
+          "presetId": "zap-a25706-single-mesh-925515",
+          "nominalMm": [
+            925,
+            515,
+            1200
+          ],
+          "rectMm": [
+            10915,
+            10825,
+            515,
+            925
+          ],
+          "xMm": 10710,
+          "yMm": 11030,
+          "rotationDeg": 270,
+          "modelState": "existing-ledger-reference",
+          "placement": "floor"
+        }
+      ],
+      "routeNearest": [
+        [
+          "route4",
+          20,
+          55
+        ],
+        [
+          "route3",
+          100,
+          135
+        ]
+      ],
+      "allOtherMinOld": 0,
+      "allOtherMinRef": 0
+    },
+    {
+      "keys": [
+        "g3-0a",
+        "g3-0b"
+      ],
+      "original": [
+        13600,
+        6200,
+        1030,
+        925
+      ],
+      "reference": [
+        13635,
+        6200,
+        960,
+        925
+      ],
+      "sourcePlacement": [
+        {
+          "key": "g3-0a",
+          "presetId": "zap-a25706-single-mesh-925515",
+          "nominalMm": [
+            925,
+            515,
+            1200
+          ],
+          "rectMm": [
+            13600,
+            6200,
+            515,
+            925
+          ],
+          "xMm": 13395,
+          "yMm": 6405,
+          "rotationDeg": 90,
+          "modelState": "existing-ledger-reference",
+          "placement": "floor"
+        },
+        {
+          "key": "g3-0b",
+          "presetId": "zap-a25706-single-mesh-925515",
+          "nominalMm": [
+            925,
+            515,
+            1200
+          ],
+          "rectMm": [
+            14115,
+            6200,
+            515,
+            925
+          ],
+          "xMm": 13910,
+          "yMm": 6405,
+          "rotationDeg": 270,
+          "modelState": "existing-ledger-reference",
+          "placement": "floor"
+        }
+      ],
+      "routeNearest": [
+        [
+          "route1",
+          50,
+          50
+        ],
+        [
+          "route4",
+          100,
+          135
+        ]
+      ],
+      "allOtherMinOld": 0,
+      "allOtherMinRef": 0
+    },
+    {
+      "keys": [
+        "g3-1a",
+        "g3-1b"
+      ],
+      "original": [
+        13600,
+        7125,
+        1030,
+        925
+      ],
+      "reference": [
+        13635,
+        7125,
+        960,
+        925
+      ],
+      "sourcePlacement": [
+        {
+          "key": "g3-1a",
+          "presetId": "zap-a25706-single-mesh-925515",
+          "nominalMm": [
+            925,
+            515,
+            1200
+          ],
+          "rectMm": [
+            13600,
+            7125,
+            515,
+            925
+          ],
+          "xMm": 13395,
+          "yMm": 7330,
+          "rotationDeg": 90,
+          "modelState": "existing-ledger-reference",
+          "placement": "floor"
+        },
+        {
+          "key": "g3-1b",
+          "presetId": "zap-a25706-single-mesh-925515",
+          "nominalMm": [
+            925,
+            515,
+            1200
+          ],
+          "rectMm": [
+            14115,
+            7125,
+            515,
+            925
+          ],
+          "xMm": 13910,
+          "yMm": 7330,
+          "rotationDeg": 270,
+          "modelState": "existing-ledger-reference",
+          "placement": "floor"
+        }
+      ],
+      "routeNearest": [
+        [
+          "route4",
+          100,
+          135
+        ],
+        [
+          "route1",
+          975,
+          975
+        ]
+      ],
+      "allOtherMinOld": 0,
+      "allOtherMinRef": 0
+    },
+    {
+      "keys": [
+        "g3-2a",
+        "g3-2b"
+      ],
+      "original": [
+        13600,
+        8050,
+        1030,
+        925
+      ],
+      "reference": [
+        13635,
+        8050,
+        960,
+        925
+      ],
+      "sourcePlacement": [
+        {
+          "key": "g3-2a",
+          "presetId": "zap-a25706-single-mesh-925515",
+          "nominalMm": [
+            925,
+            515,
+            1200
+          ],
+          "rectMm": [
+            13600,
+            8050,
+            515,
+            925
+          ],
+          "xMm": 13395,
+          "yMm": 8255,
+          "rotationDeg": 90,
+          "modelState": "existing-ledger-reference",
+          "placement": "floor"
+        },
+        {
+          "key": "g3-2b",
+          "presetId": "zap-a25706-single-mesh-925515",
+          "nominalMm": [
+            925,
+            515,
+            1200
+          ],
+          "rectMm": [
+            14115,
+            8050,
+            515,
+            925
+          ],
+          "xMm": 13910,
+          "yMm": 8255,
+          "rotationDeg": 270,
+          "modelState": "existing-ledger-reference",
+          "placement": "floor"
+        }
+      ],
+      "routeNearest": [
+        [
+          "route4",
+          100,
+          135
+        ],
+        [
+          "route1",
+          1900,
+          1900
+        ]
+      ],
+      "allOtherMinOld": 0,
+      "allOtherMinRef": 0
+    },
+    {
+      "keys": [
+        "g3-3a",
+        "g3-3b"
+      ],
+      "original": [
+        13600,
+        8975,
+        1030,
+        925
+      ],
+      "reference": [
+        13635,
+        8975,
+        960,
+        925
+      ],
+      "sourcePlacement": [
+        {
+          "key": "g3-3a",
+          "presetId": "zap-a25706-single-mesh-925515",
+          "nominalMm": [
+            925,
+            515,
+            1200
+          ],
+          "rectMm": [
+            13600,
+            8975,
+            515,
+            925
+          ],
+          "xMm": 13395,
+          "yMm": 9180,
+          "rotationDeg": 90,
+          "modelState": "existing-ledger-reference",
+          "placement": "floor"
+        },
+        {
+          "key": "g3-3b",
+          "presetId": "zap-a25706-single-mesh-925515",
+          "nominalMm": [
+            925,
+            515,
+            1200
+          ],
+          "rectMm": [
+            14115,
+            8975,
+            515,
+            925
+          ],
+          "xMm": 13910,
+          "yMm": 9180,
+          "rotationDeg": 270,
+          "modelState": "existing-ledger-reference",
+          "placement": "floor"
+        }
+      ],
+      "routeNearest": [
+        [
+          "route4",
+          100,
+          135
+        ],
+        [
+          "route5",
+          2200,
+          2200
+        ]
+      ],
+      "allOtherMinOld": 0,
+      "allOtherMinRef": 0
+    },
+    {
+      "keys": [
+        "g3-4a",
+        "g3-4b"
+      ],
+      "original": [
+        13600,
+        9900,
+        1030,
+        925
+      ],
+      "reference": [
+        13635,
+        9900,
+        960,
+        925
+      ],
+      "sourcePlacement": [
+        {
+          "key": "g3-4a",
+          "presetId": "zap-a25706-single-mesh-925515",
+          "nominalMm": [
+            925,
+            515,
+            1200
+          ],
+          "rectMm": [
+            13600,
+            9900,
+            515,
+            925
+          ],
+          "xMm": 13395,
+          "yMm": 10105,
+          "rotationDeg": 90,
+          "modelState": "existing-ledger-reference",
+          "placement": "floor"
+        },
+        {
+          "key": "g3-4b",
+          "presetId": "zap-a25706-single-mesh-925515",
+          "nominalMm": [
+            925,
+            515,
+            1200
+          ],
+          "rectMm": [
+            14115,
+            9900,
+            515,
+            925
+          ],
+          "xMm": 13910,
+          "yMm": 10105,
+          "rotationDeg": 270,
+          "modelState": "existing-ledger-reference",
+          "placement": "floor"
+        }
+      ],
+      "routeNearest": [
+        [
+          "route4",
+          100,
+          135
+        ],
+        [
+          "route5",
+          1275,
+          1275
+        ]
+      ],
+      "allOtherMinOld": 0,
+      "allOtherMinRef": 0
+    },
+    {
+      "keys": [
+        "g3-5a",
+        "g3-5b"
+      ],
+      "original": [
+        13600,
+        10825,
+        1030,
+        925
+      ],
+      "reference": [
+        13635,
+        10825,
+        960,
+        925
+      ],
+      "sourcePlacement": [
+        {
+          "key": "g3-5a",
+          "presetId": "zap-a25706-single-mesh-925515",
+          "nominalMm": [
+            925,
+            515,
+            1200
+          ],
+          "rectMm": [
+            13600,
+            10825,
+            515,
+            925
+          ],
+          "xMm": 13395,
+          "yMm": 11030,
+          "rotationDeg": 90,
+          "modelState": "existing-ledger-reference",
+          "placement": "floor"
+        },
+        {
+          "key": "g3-5b",
+          "presetId": "zap-a25706-single-mesh-925515",
+          "nominalMm": [
+            925,
+            515,
+            1200
+          ],
+          "rectMm": [
+            14115,
+            10825,
+            515,
+            925
+          ],
+          "xMm": 13910,
+          "yMm": 11030,
+          "rotationDeg": 270,
+          "modelState": "existing-ledger-reference",
+          "placement": "floor"
+        }
+      ],
+      "routeNearest": [
+        [
+          "route4",
+          100,
+          135
+        ],
+        [
+          "route5",
+          350,
+          350
+        ]
+      ],
+      "allOtherMinOld": 0,
+      "allOtherMinRef": 0
+    }
+  ],
+  "caseReports": [
+    {
+      "path": "assets/samples/business-samples-linked.json",
+      "sha256": "f02cc25d04545c9cd7658cc85e218a54cafd0b057c008221e79a7c17e6c3ce15",
+      "id": "mini-super",
+      "counts": {
+        "fixtures": 60,
+        "routes": 5,
+        "zones": 8,
+        "gaps": 9
+      },
+      "endcap": {
+        "key": "endcap",
+        "label": "両面ゴンドラ・エンド部材",
+        "priority": "P0",
+        "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+        "sizeBasis": "設計仮予約寸法（製品寸法ではない）",
+        "placementState": "unplaced",
+        "backlogIds": [
+          "BL-001",
+          "BL-002",
+          "BL-003",
+          "BL-027"
+        ]
+      },
+      "routes": [
+        {
+          "key": "route1",
+          "label": "設計動線1",
+          "rectMm": [
+            300,
+            5100,
+            17400,
+            1050
+          ],
+          "designMinMm": 1050,
+          "source": "設計仮定、対象区間のみ"
+        },
+        {
+          "key": "route2",
+          "label": "設計動線2",
+          "rectMm": [
+            5050,
+            6100,
+            2050,
+            5700
+          ],
+          "designMinMm": 2050,
+          "source": "設計仮定、対象区間のみ"
+        },
+        {
+          "key": "route3",
+          "label": "設計動線3",
+          "rectMm": [
+            8250,
+            6100,
+            2050,
+            5700
+          ],
+          "designMinMm": 2050,
+          "source": "設計仮定、対象区間のみ"
+        },
+        {
+          "key": "route4",
+          "label": "設計動線4",
+          "rectMm": [
+            11450,
+            6100,
+            2050,
+            5700
+          ],
+          "designMinMm": 2050,
+          "source": "設計仮定、対象区間のみ"
+        },
+        {
+          "key": "route5",
+          "label": "設計動線5",
+          "rectMm": [
+            300,
+            12100,
+            17400,
+            1700
+          ],
+          "designMinMm": 1700,
+          "source": "設計仮定、対象区間のみ"
+        }
+      ],
+      "pairCount": 24,
+      "nearestOtherAndReserved": [
+        {
+          "keys": [
+            "g0-0a",
+            "g0-0b"
+          ],
+          "gapNearest": [
+            [
+              "deli",
+              1150,
+              1150
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g0-1a",
+              0,
+              0
+            ],
+            [
+              "g0-1b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g0-1a",
+            "g0-1b"
+          ],
+          "gapNearest": [
+            [
+              "deli",
+              2075,
+              2075
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g0-0a",
+              0,
+              0
+            ],
+            [
+              "g0-0b",
+              0,
+              0
+            ],
+            [
+              "g0-2a",
+              0,
+              0
+            ],
+            [
+              "g0-2b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g0-2a",
+            "g0-2b"
+          ],
+          "gapNearest": [
+            [
+              "deli",
+              3000,
+              3000
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g0-1a",
+              0,
+              0
+            ],
+            [
+              "g0-1b",
+              0,
+              0
+            ],
+            [
+              "g0-3a",
+              0,
+              0
+            ],
+            [
+              "g0-3b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g0-3a",
+            "g0-3b"
+          ],
+          "gapNearest": [
+            [
+              "deli",
+              3925,
+              3925
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g0-2a",
+              0,
+              0
+            ],
+            [
+              "g0-2b",
+              0,
+              0
+            ],
+            [
+              "g0-4a",
+              0,
+              0
+            ],
+            [
+              "g0-4b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g0-4a",
+            "g0-4b"
+          ],
+          "gapNearest": [
+            [
+              "checkout",
+              3251.2498,
+              3258.9646
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g0-3a",
+              0,
+              0
+            ],
+            [
+              "g0-3b",
+              0,
+              0
+            ],
+            [
+              "g0-5a",
+              0,
+              0
+            ],
+            [
+              "g0-5b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g0-5a",
+            "g0-5b"
+          ],
+          "gapNearest": [
+            [
+              "checkout",
+              2356.3743,
+              2367.0076
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g0-4a",
+              0,
+              0
+            ],
+            [
+              "g0-4b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g1-0a",
+            "g1-0b"
+          ],
+          "gapNearest": [
+            [
+              "chilled",
+              1200,
+              1200
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g1-1a",
+              0,
+              0
+            ],
+            [
+              "g1-1b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g1-1a",
+            "g1-1b"
+          ],
+          "gapNearest": [
+            [
+              "chilled",
+              2125,
+              2125
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g1-0a",
+              0,
+              0
+            ],
+            [
+              "g1-0b",
+              0,
+              0
+            ],
+            [
+              "g1-2a",
+              0,
+              0
+            ],
+            [
+              "g1-2b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g1-2a",
+            "g1-2b"
+          ],
+          "gapNearest": [
+            [
+              "chilled",
+              3050,
+              3050
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g1-1a",
+              0,
+              0
+            ],
+            [
+              "g1-1b",
+              0,
+              0
+            ],
+            [
+              "g1-3a",
+              0,
+              0
+            ],
+            [
+              "g1-3b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g1-3a",
+            "g1-3b"
+          ],
+          "gapNearest": [
+            [
+              "chilled",
+              3975,
+              3975
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g1-2a",
+              0,
+              0
+            ],
+            [
+              "g1-2b",
+              0,
+              0
+            ],
+            [
+              "g1-4a",
+              0,
+              0
+            ],
+            [
+              "g1-4b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g1-4a",
+            "g1-4b"
+          ],
+          "gapNearest": [
+            [
+              "produce",
+              4557.7983,
+              4582.9739
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g1-3a",
+              0,
+              0
+            ],
+            [
+              "g1-3b",
+              0,
+              0
+            ],
+            [
+              "g1-5a",
+              0,
+              0
+            ],
+            [
+              "g1-5b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g1-5a",
+            "g1-5b"
+          ],
+          "gapNearest": [
+            [
+              "produce",
+              3969.3072,
+              3998.1902
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g1-4a",
+              0,
+              0
+            ],
+            [
+              "g1-4b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g2-0a",
+            "g2-0b"
+          ],
+          "gapNearest": [
+            [
+              "chilled",
+              1200,
+              1200
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g2-1a",
+              0,
+              0
+            ],
+            [
+              "g2-1b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g2-1a",
+            "g2-1b"
+          ],
+          "gapNearest": [
+            [
+              "chilled",
+              2125,
+              2125
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g2-0a",
+              0,
+              0
+            ],
+            [
+              "g2-0b",
+              0,
+              0
+            ],
+            [
+              "g2-2a",
+              0,
+              0
+            ],
+            [
+              "g2-2b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g2-2a",
+            "g2-2b"
+          ],
+          "gapNearest": [
+            [
+              "chilled",
+              3050,
+              3050
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g2-1a",
+              0,
+              0
+            ],
+            [
+              "g2-1b",
+              0,
+              0
+            ],
+            [
+              "g2-3a",
+              0,
+              0
+            ],
+            [
+              "g2-3b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g2-3a",
+            "g2-3b"
+          ],
+          "gapNearest": [
+            [
+              "chilled",
+              3975,
+              3975
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g2-2a",
+              0,
+              0
+            ],
+            [
+              "g2-2b",
+              0,
+              0
+            ],
+            [
+              "g2-4a",
+              0,
+              0
+            ],
+            [
+              "g2-4b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g2-4a",
+            "g2-4b"
+          ],
+          "gapNearest": [
+            [
+              "produce",
+              3175.7716,
+              3176.7357
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g2-3a",
+              0,
+              0
+            ],
+            [
+              "g2-3b",
+              0,
+              0
+            ],
+            [
+              "g2-5a",
+              0,
+              0
+            ],
+            [
+              "g2-5b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g2-5a",
+            "g2-5b"
+          ],
+          "gapNearest": [
+            [
+              "produce",
+              2251.0886,
+              2252.4487
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g2-4a",
+              0,
+              0
+            ],
+            [
+              "g2-4b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g3-0a",
+            "g3-0b"
+          ],
+          "gapNearest": [
+            [
+              "frozen",
+              1150,
+              1150
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g3-1a",
+              0,
+              0
+            ],
+            [
+              "g3-1b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g3-1a",
+            "g3-1b"
+          ],
+          "gapNearest": [
+            [
+              "frozen",
+              2075,
+              2075
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g3-0a",
+              0,
+              0
+            ],
+            [
+              "g3-0b",
+              0,
+              0
+            ],
+            [
+              "g3-2a",
+              0,
+              0
+            ],
+            [
+              "g3-2b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g3-2a",
+            "g3-2b"
+          ],
+          "gapNearest": [
+            [
+              "frozen",
+              3000,
+              3000
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g3-1a",
+              0,
+              0
+            ],
+            [
+              "g3-1b",
+              0,
+              0
+            ],
+            [
+              "g3-3a",
+              0,
+              0
+            ],
+            [
+              "g3-3b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g3-3a",
+            "g3-3b"
+          ],
+          "gapNearest": [
+            [
+              "frozen",
+              3925,
+              3925
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g3-2a",
+              0,
+              0
+            ],
+            [
+              "g3-2b",
+              0,
+              0
+            ],
+            [
+              "g3-4a",
+              0,
+              0
+            ],
+            [
+              "g3-4b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g3-4a",
+            "g3-4b"
+          ],
+          "gapNearest": [
+            [
+              "produce",
+              3175,
+              3175
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g3-3a",
+              0,
+              0
+            ],
+            [
+              "g3-3b",
+              0,
+              0
+            ],
+            [
+              "g3-5a",
+              0,
+              0
+            ],
+            [
+              "g3-5b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g3-5a",
+            "g3-5b"
+          ],
+          "gapNearest": [
+            [
+              "produce",
+              2250,
+              2250
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g3-4a",
+              0,
+              0
+            ],
+            [
+              "g3-4b",
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "minRouteGapOld": 20,
+      "minRouteGapReference": 50
+    },
+    {
+      "path": "assets/samples/business-samples.json",
+      "sha256": "20a34a0237ca52dc677b633edeb32b7a3034066022ed8a5dce4b955bd7b4112e",
+      "id": "mini-super",
+      "counts": {
+        "fixtures": 60,
+        "routes": 5,
+        "zones": 8,
+        "gaps": 9
+      },
+      "endcap": {
+        "key": "endcap",
+        "label": "両面ゴンドラ・エンド部材",
+        "priority": "P0",
+        "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+        "sizeBasis": "設計仮予約寸法（製品寸法ではない）",
+        "placementState": "unplaced",
+        "backlogIds": [
+          "BL-001",
+          "BL-002",
+          "BL-003",
+          "BL-027"
+        ]
+      },
+      "routes": [
+        {
+          "key": "route1",
+          "label": "設計動線1",
+          "rectMm": [
+            300,
+            5100,
+            17400,
+            1050
+          ],
+          "designMinMm": 1050,
+          "source": "設計仮定、対象区間のみ"
+        },
+        {
+          "key": "route2",
+          "label": "設計動線2",
+          "rectMm": [
+            5050,
+            6100,
+            2050,
+            5700
+          ],
+          "designMinMm": 2050,
+          "source": "設計仮定、対象区間のみ"
+        },
+        {
+          "key": "route3",
+          "label": "設計動線3",
+          "rectMm": [
+            8250,
+            6100,
+            2050,
+            5700
+          ],
+          "designMinMm": 2050,
+          "source": "設計仮定、対象区間のみ"
+        },
+        {
+          "key": "route4",
+          "label": "設計動線4",
+          "rectMm": [
+            11450,
+            6100,
+            2050,
+            5700
+          ],
+          "designMinMm": 2050,
+          "source": "設計仮定、対象区間のみ"
+        },
+        {
+          "key": "route5",
+          "label": "設計動線5",
+          "rectMm": [
+            300,
+            12100,
+            17400,
+            1700
+          ],
+          "designMinMm": 1700,
+          "source": "設計仮定、対象区間のみ"
+        }
+      ],
+      "pairCount": 24,
+      "nearestOtherAndReserved": [
+        {
+          "keys": [
+            "g0-0a",
+            "g0-0b"
+          ],
+          "gapNearest": [
+            [
+              "deli",
+              1150,
+              1150
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g0-1a",
+              0,
+              0
+            ],
+            [
+              "g0-1b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g0-1a",
+            "g0-1b"
+          ],
+          "gapNearest": [
+            [
+              "deli",
+              2075,
+              2075
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g0-0a",
+              0,
+              0
+            ],
+            [
+              "g0-0b",
+              0,
+              0
+            ],
+            [
+              "g0-2a",
+              0,
+              0
+            ],
+            [
+              "g0-2b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g0-2a",
+            "g0-2b"
+          ],
+          "gapNearest": [
+            [
+              "deli",
+              3000,
+              3000
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g0-1a",
+              0,
+              0
+            ],
+            [
+              "g0-1b",
+              0,
+              0
+            ],
+            [
+              "g0-3a",
+              0,
+              0
+            ],
+            [
+              "g0-3b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g0-3a",
+            "g0-3b"
+          ],
+          "gapNearest": [
+            [
+              "deli",
+              3925,
+              3925
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g0-2a",
+              0,
+              0
+            ],
+            [
+              "g0-2b",
+              0,
+              0
+            ],
+            [
+              "g0-4a",
+              0,
+              0
+            ],
+            [
+              "g0-4b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g0-4a",
+            "g0-4b"
+          ],
+          "gapNearest": [
+            [
+              "checkout",
+              3251.2498,
+              3258.9646
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g0-3a",
+              0,
+              0
+            ],
+            [
+              "g0-3b",
+              0,
+              0
+            ],
+            [
+              "g0-5a",
+              0,
+              0
+            ],
+            [
+              "g0-5b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g0-5a",
+            "g0-5b"
+          ],
+          "gapNearest": [
+            [
+              "checkout",
+              2356.3743,
+              2367.0076
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g0-4a",
+              0,
+              0
+            ],
+            [
+              "g0-4b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g1-0a",
+            "g1-0b"
+          ],
+          "gapNearest": [
+            [
+              "chilled",
+              1200,
+              1200
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g1-1a",
+              0,
+              0
+            ],
+            [
+              "g1-1b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g1-1a",
+            "g1-1b"
+          ],
+          "gapNearest": [
+            [
+              "chilled",
+              2125,
+              2125
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g1-0a",
+              0,
+              0
+            ],
+            [
+              "g1-0b",
+              0,
+              0
+            ],
+            [
+              "g1-2a",
+              0,
+              0
+            ],
+            [
+              "g1-2b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g1-2a",
+            "g1-2b"
+          ],
+          "gapNearest": [
+            [
+              "chilled",
+              3050,
+              3050
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g1-1a",
+              0,
+              0
+            ],
+            [
+              "g1-1b",
+              0,
+              0
+            ],
+            [
+              "g1-3a",
+              0,
+              0
+            ],
+            [
+              "g1-3b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g1-3a",
+            "g1-3b"
+          ],
+          "gapNearest": [
+            [
+              "chilled",
+              3975,
+              3975
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g1-2a",
+              0,
+              0
+            ],
+            [
+              "g1-2b",
+              0,
+              0
+            ],
+            [
+              "g1-4a",
+              0,
+              0
+            ],
+            [
+              "g1-4b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g1-4a",
+            "g1-4b"
+          ],
+          "gapNearest": [
+            [
+              "produce",
+              4557.7983,
+              4582.9739
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g1-3a",
+              0,
+              0
+            ],
+            [
+              "g1-3b",
+              0,
+              0
+            ],
+            [
+              "g1-5a",
+              0,
+              0
+            ],
+            [
+              "g1-5b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g1-5a",
+            "g1-5b"
+          ],
+          "gapNearest": [
+            [
+              "produce",
+              3969.3072,
+              3998.1902
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g1-4a",
+              0,
+              0
+            ],
+            [
+              "g1-4b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g2-0a",
+            "g2-0b"
+          ],
+          "gapNearest": [
+            [
+              "chilled",
+              1200,
+              1200
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g2-1a",
+              0,
+              0
+            ],
+            [
+              "g2-1b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g2-1a",
+            "g2-1b"
+          ],
+          "gapNearest": [
+            [
+              "chilled",
+              2125,
+              2125
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g2-0a",
+              0,
+              0
+            ],
+            [
+              "g2-0b",
+              0,
+              0
+            ],
+            [
+              "g2-2a",
+              0,
+              0
+            ],
+            [
+              "g2-2b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g2-2a",
+            "g2-2b"
+          ],
+          "gapNearest": [
+            [
+              "chilled",
+              3050,
+              3050
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g2-1a",
+              0,
+              0
+            ],
+            [
+              "g2-1b",
+              0,
+              0
+            ],
+            [
+              "g2-3a",
+              0,
+              0
+            ],
+            [
+              "g2-3b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g2-3a",
+            "g2-3b"
+          ],
+          "gapNearest": [
+            [
+              "chilled",
+              3975,
+              3975
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g2-2a",
+              0,
+              0
+            ],
+            [
+              "g2-2b",
+              0,
+              0
+            ],
+            [
+              "g2-4a",
+              0,
+              0
+            ],
+            [
+              "g2-4b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g2-4a",
+            "g2-4b"
+          ],
+          "gapNearest": [
+            [
+              "produce",
+              3175.7716,
+              3176.7357
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g2-3a",
+              0,
+              0
+            ],
+            [
+              "g2-3b",
+              0,
+              0
+            ],
+            [
+              "g2-5a",
+              0,
+              0
+            ],
+            [
+              "g2-5b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g2-5a",
+            "g2-5b"
+          ],
+          "gapNearest": [
+            [
+              "produce",
+              2251.0886,
+              2252.4487
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g2-4a",
+              0,
+              0
+            ],
+            [
+              "g2-4b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g3-0a",
+            "g3-0b"
+          ],
+          "gapNearest": [
+            [
+              "frozen",
+              1150,
+              1150
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g3-1a",
+              0,
+              0
+            ],
+            [
+              "g3-1b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g3-1a",
+            "g3-1b"
+          ],
+          "gapNearest": [
+            [
+              "frozen",
+              2075,
+              2075
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g3-0a",
+              0,
+              0
+            ],
+            [
+              "g3-0b",
+              0,
+              0
+            ],
+            [
+              "g3-2a",
+              0,
+              0
+            ],
+            [
+              "g3-2b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g3-2a",
+            "g3-2b"
+          ],
+          "gapNearest": [
+            [
+              "frozen",
+              3000,
+              3000
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g3-1a",
+              0,
+              0
+            ],
+            [
+              "g3-1b",
+              0,
+              0
+            ],
+            [
+              "g3-3a",
+              0,
+              0
+            ],
+            [
+              "g3-3b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g3-3a",
+            "g3-3b"
+          ],
+          "gapNearest": [
+            [
+              "frozen",
+              3925,
+              3925
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g3-2a",
+              0,
+              0
+            ],
+            [
+              "g3-2b",
+              0,
+              0
+            ],
+            [
+              "g3-4a",
+              0,
+              0
+            ],
+            [
+              "g3-4b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g3-4a",
+            "g3-4b"
+          ],
+          "gapNearest": [
+            [
+              "produce",
+              3175,
+              3175
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g3-3a",
+              0,
+              0
+            ],
+            [
+              "g3-3b",
+              0,
+              0
+            ],
+            [
+              "g3-5a",
+              0,
+              0
+            ],
+            [
+              "g3-5b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g3-5a",
+            "g3-5b"
+          ],
+          "gapNearest": [
+            [
+              "produce",
+              2250,
+              2250
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g3-4a",
+              0,
+              0
+            ],
+            [
+              "g3-4b",
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "minRouteGapOld": 20,
+      "minRouteGapReference": 50
+    },
+    {
+      "path": "assets/samples/mini-super-mpr3-receiving-trial.json",
+      "sha256": "bcef20ef18c0bc385049d137e475de727c5dc70aad1c73312556c1e6563b144d",
+      "id": "mini-super-mpr3-receiving-trial",
+      "counts": {
+        "fixtures": 61,
+        "routes": 5,
+        "zones": 8,
+        "gaps": 9
+      },
+      "endcap": {
+        "key": "endcap",
+        "label": "両面ゴンドラ・エンド部材",
+        "priority": "P0",
+        "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+        "sizeBasis": "設計仮予約寸法（製品寸法ではない）",
+        "placementState": "unplaced",
+        "backlogIds": [
+          "BL-001",
+          "BL-002",
+          "BL-003",
+          "BL-027"
+        ]
+      },
+      "routes": [
+        {
+          "key": "route1",
+          "label": "設計動線1",
+          "rectMm": [
+            300,
+            5100,
+            17400,
+            1050
+          ],
+          "designMinMm": 1050,
+          "source": "設計仮定、対象区間のみ"
+        },
+        {
+          "key": "route2",
+          "label": "設計動線2",
+          "rectMm": [
+            5050,
+            6100,
+            2050,
+            5700
+          ],
+          "designMinMm": 2050,
+          "source": "設計仮定、対象区間のみ"
+        },
+        {
+          "key": "route3",
+          "label": "設計動線3",
+          "rectMm": [
+            8250,
+            6100,
+            2050,
+            5700
+          ],
+          "designMinMm": 2050,
+          "source": "設計仮定、対象区間のみ"
+        },
+        {
+          "key": "route4",
+          "label": "設計動線4",
+          "rectMm": [
+            11450,
+            6100,
+            2050,
+            5700
+          ],
+          "designMinMm": 2050,
+          "source": "設計仮定、対象区間のみ"
+        },
+        {
+          "key": "route5",
+          "label": "設計動線5",
+          "rectMm": [
+            300,
+            12100,
+            17400,
+            1700
+          ],
+          "designMinMm": 1700,
+          "source": "設計仮定、対象区間のみ"
+        }
+      ],
+      "pairCount": 24,
+      "nearestOtherAndReserved": [
+        {
+          "keys": [
+            "g0-0a",
+            "g0-0b"
+          ],
+          "gapNearest": [
+            [
+              "deli",
+              1150,
+              1150
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g0-1a",
+              0,
+              0
+            ],
+            [
+              "g0-1b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g0-1a",
+            "g0-1b"
+          ],
+          "gapNearest": [
+            [
+              "deli",
+              2075,
+              2075
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g0-0a",
+              0,
+              0
+            ],
+            [
+              "g0-0b",
+              0,
+              0
+            ],
+            [
+              "g0-2a",
+              0,
+              0
+            ],
+            [
+              "g0-2b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g0-2a",
+            "g0-2b"
+          ],
+          "gapNearest": [
+            [
+              "deli",
+              3000,
+              3000
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g0-1a",
+              0,
+              0
+            ],
+            [
+              "g0-1b",
+              0,
+              0
+            ],
+            [
+              "g0-3a",
+              0,
+              0
+            ],
+            [
+              "g0-3b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g0-3a",
+            "g0-3b"
+          ],
+          "gapNearest": [
+            [
+              "deli",
+              3925,
+              3925
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g0-2a",
+              0,
+              0
+            ],
+            [
+              "g0-2b",
+              0,
+              0
+            ],
+            [
+              "g0-4a",
+              0,
+              0
+            ],
+            [
+              "g0-4b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g0-4a",
+            "g0-4b"
+          ],
+          "gapNearest": [
+            [
+              "checkout",
+              3251.2498,
+              3258.9646
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g0-3a",
+              0,
+              0
+            ],
+            [
+              "g0-3b",
+              0,
+              0
+            ],
+            [
+              "g0-5a",
+              0,
+              0
+            ],
+            [
+              "g0-5b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g0-5a",
+            "g0-5b"
+          ],
+          "gapNearest": [
+            [
+              "checkout",
+              2356.3743,
+              2367.0076
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g0-4a",
+              0,
+              0
+            ],
+            [
+              "g0-4b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g1-0a",
+            "g1-0b"
+          ],
+          "gapNearest": [
+            [
+              "chilled",
+              1200,
+              1200
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g1-1a",
+              0,
+              0
+            ],
+            [
+              "g1-1b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g1-1a",
+            "g1-1b"
+          ],
+          "gapNearest": [
+            [
+              "chilled",
+              2125,
+              2125
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g1-0a",
+              0,
+              0
+            ],
+            [
+              "g1-0b",
+              0,
+              0
+            ],
+            [
+              "g1-2a",
+              0,
+              0
+            ],
+            [
+              "g1-2b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g1-2a",
+            "g1-2b"
+          ],
+          "gapNearest": [
+            [
+              "chilled",
+              3050,
+              3050
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g1-1a",
+              0,
+              0
+            ],
+            [
+              "g1-1b",
+              0,
+              0
+            ],
+            [
+              "g1-3a",
+              0,
+              0
+            ],
+            [
+              "g1-3b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g1-3a",
+            "g1-3b"
+          ],
+          "gapNearest": [
+            [
+              "chilled",
+              3975,
+              3975
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g1-2a",
+              0,
+              0
+            ],
+            [
+              "g1-2b",
+              0,
+              0
+            ],
+            [
+              "g1-4a",
+              0,
+              0
+            ],
+            [
+              "g1-4b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g1-4a",
+            "g1-4b"
+          ],
+          "gapNearest": [
+            [
+              "produce",
+              4557.7983,
+              4582.9739
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g1-3a",
+              0,
+              0
+            ],
+            [
+              "g1-3b",
+              0,
+              0
+            ],
+            [
+              "g1-5a",
+              0,
+              0
+            ],
+            [
+              "g1-5b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g1-5a",
+            "g1-5b"
+          ],
+          "gapNearest": [
+            [
+              "produce",
+              3969.3072,
+              3998.1902
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g1-4a",
+              0,
+              0
+            ],
+            [
+              "g1-4b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g2-0a",
+            "g2-0b"
+          ],
+          "gapNearest": [
+            [
+              "chilled",
+              1200,
+              1200
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g2-1a",
+              0,
+              0
+            ],
+            [
+              "g2-1b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g2-1a",
+            "g2-1b"
+          ],
+          "gapNearest": [
+            [
+              "chilled",
+              2125,
+              2125
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g2-0a",
+              0,
+              0
+            ],
+            [
+              "g2-0b",
+              0,
+              0
+            ],
+            [
+              "g2-2a",
+              0,
+              0
+            ],
+            [
+              "g2-2b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g2-2a",
+            "g2-2b"
+          ],
+          "gapNearest": [
+            [
+              "chilled",
+              3050,
+              3050
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g2-1a",
+              0,
+              0
+            ],
+            [
+              "g2-1b",
+              0,
+              0
+            ],
+            [
+              "g2-3a",
+              0,
+              0
+            ],
+            [
+              "g2-3b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g2-3a",
+            "g2-3b"
+          ],
+          "gapNearest": [
+            [
+              "chilled",
+              3975,
+              3975
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g2-2a",
+              0,
+              0
+            ],
+            [
+              "g2-2b",
+              0,
+              0
+            ],
+            [
+              "g2-4a",
+              0,
+              0
+            ],
+            [
+              "g2-4b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g2-4a",
+            "g2-4b"
+          ],
+          "gapNearest": [
+            [
+              "produce",
+              3175.7716,
+              3176.7357
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g2-3a",
+              0,
+              0
+            ],
+            [
+              "g2-3b",
+              0,
+              0
+            ],
+            [
+              "g2-5a",
+              0,
+              0
+            ],
+            [
+              "g2-5b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g2-5a",
+            "g2-5b"
+          ],
+          "gapNearest": [
+            [
+              "produce",
+              2251.0886,
+              2252.4487
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g2-4a",
+              0,
+              0
+            ],
+            [
+              "g2-4b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g3-0a",
+            "g3-0b"
+          ],
+          "gapNearest": [
+            [
+              "frozen",
+              1150,
+              1150
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g3-1a",
+              0,
+              0
+            ],
+            [
+              "g3-1b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g3-1a",
+            "g3-1b"
+          ],
+          "gapNearest": [
+            [
+              "frozen",
+              2075,
+              2075
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g3-0a",
+              0,
+              0
+            ],
+            [
+              "g3-0b",
+              0,
+              0
+            ],
+            [
+              "g3-2a",
+              0,
+              0
+            ],
+            [
+              "g3-2b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g3-2a",
+            "g3-2b"
+          ],
+          "gapNearest": [
+            [
+              "frozen",
+              3000,
+              3000
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g3-1a",
+              0,
+              0
+            ],
+            [
+              "g3-1b",
+              0,
+              0
+            ],
+            [
+              "g3-3a",
+              0,
+              0
+            ],
+            [
+              "g3-3b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g3-3a",
+            "g3-3b"
+          ],
+          "gapNearest": [
+            [
+              "frozen",
+              3925,
+              3925
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g3-2a",
+              0,
+              0
+            ],
+            [
+              "g3-2b",
+              0,
+              0
+            ],
+            [
+              "g3-4a",
+              0,
+              0
+            ],
+            [
+              "g3-4b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g3-4a",
+            "g3-4b"
+          ],
+          "gapNearest": [
+            [
+              "produce",
+              3175,
+              3175
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g3-3a",
+              0,
+              0
+            ],
+            [
+              "g3-3b",
+              0,
+              0
+            ],
+            [
+              "g3-5a",
+              0,
+              0
+            ],
+            [
+              "g3-5b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g3-5a",
+            "g3-5b"
+          ],
+          "gapNearest": [
+            [
+              "produce",
+              2250,
+              2250
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g3-4a",
+              0,
+              0
+            ],
+            [
+              "g3-4b",
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "minRouteGapOld": 20,
+      "minRouteGapReference": 50
+    },
+    {
+      "path": "assets/samples/mini-super-rcs612n-bagging-trial.json",
+      "sha256": "519904ec2ef9f7aa805003a9470f38462d9dea9a234b25e90161aba16bf69e59",
+      "id": "mini-super-rcs612n-bagging-trial",
+      "counts": {
+        "fixtures": 63,
+        "routes": 5,
+        "zones": 8,
+        "gaps": 9
+      },
+      "endcap": {
+        "key": "endcap",
+        "label": "両面ゴンドラ・エンド部材",
+        "priority": "P0",
+        "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+        "sizeBasis": "設計仮予約寸法（製品寸法ではない）",
+        "placementState": "unplaced",
+        "backlogIds": [
+          "BL-001",
+          "BL-002",
+          "BL-003",
+          "BL-027"
+        ]
+      },
+      "routes": [
+        {
+          "key": "route1",
+          "label": "設計動線1",
+          "rectMm": [
+            300,
+            5100,
+            17400,
+            1050
+          ],
+          "designMinMm": 1050,
+          "source": "設計仮定、対象区間のみ"
+        },
+        {
+          "key": "route2",
+          "label": "設計動線2",
+          "rectMm": [
+            5050,
+            6100,
+            2050,
+            5700
+          ],
+          "designMinMm": 2050,
+          "source": "設計仮定、対象区間のみ"
+        },
+        {
+          "key": "route3",
+          "label": "設計動線3",
+          "rectMm": [
+            8250,
+            6100,
+            2050,
+            5700
+          ],
+          "designMinMm": 2050,
+          "source": "設計仮定、対象区間のみ"
+        },
+        {
+          "key": "route4",
+          "label": "設計動線4",
+          "rectMm": [
+            11450,
+            6100,
+            2050,
+            5700
+          ],
+          "designMinMm": 2050,
+          "source": "設計仮定、対象区間のみ"
+        },
+        {
+          "key": "route5",
+          "label": "設計動線5",
+          "rectMm": [
+            300,
+            12100,
+            17400,
+            1700
+          ],
+          "designMinMm": 1700,
+          "source": "設計仮定、対象区間のみ"
+        }
+      ],
+      "pairCount": 24,
+      "nearestOtherAndReserved": [
+        {
+          "keys": [
+            "g0-0a",
+            "g0-0b"
+          ],
+          "gapNearest": [
+            [
+              "deli",
+              1150,
+              1150
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g0-1a",
+              0,
+              0
+            ],
+            [
+              "g0-1b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g0-1a",
+            "g0-1b"
+          ],
+          "gapNearest": [
+            [
+              "deli",
+              2075,
+              2075
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g0-0a",
+              0,
+              0
+            ],
+            [
+              "g0-0b",
+              0,
+              0
+            ],
+            [
+              "g0-2a",
+              0,
+              0
+            ],
+            [
+              "g0-2b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g0-2a",
+            "g0-2b"
+          ],
+          "gapNearest": [
+            [
+              "deli",
+              3000,
+              3000
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g0-1a",
+              0,
+              0
+            ],
+            [
+              "g0-1b",
+              0,
+              0
+            ],
+            [
+              "g0-3a",
+              0,
+              0
+            ],
+            [
+              "g0-3b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g0-3a",
+            "g0-3b"
+          ],
+          "gapNearest": [
+            [
+              "deli",
+              3925,
+              3925
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g0-2a",
+              0,
+              0
+            ],
+            [
+              "g0-2b",
+              0,
+              0
+            ],
+            [
+              "g0-4a",
+              0,
+              0
+            ],
+            [
+              "g0-4b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g0-4a",
+            "g0-4b"
+          ],
+          "gapNearest": [
+            [
+              "checkout",
+              3251.2498,
+              3258.9646
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g0-3a",
+              0,
+              0
+            ],
+            [
+              "g0-3b",
+              0,
+              0
+            ],
+            [
+              "g0-5a",
+              0,
+              0
+            ],
+            [
+              "g0-5b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g0-5a",
+            "g0-5b"
+          ],
+          "gapNearest": [
+            [
+              "checkout",
+              2356.3743,
+              2367.0076
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g0-4a",
+              0,
+              0
+            ],
+            [
+              "g0-4b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g1-0a",
+            "g1-0b"
+          ],
+          "gapNearest": [
+            [
+              "chilled",
+              1200,
+              1200
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g1-1a",
+              0,
+              0
+            ],
+            [
+              "g1-1b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g1-1a",
+            "g1-1b"
+          ],
+          "gapNearest": [
+            [
+              "chilled",
+              2125,
+              2125
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g1-0a",
+              0,
+              0
+            ],
+            [
+              "g1-0b",
+              0,
+              0
+            ],
+            [
+              "g1-2a",
+              0,
+              0
+            ],
+            [
+              "g1-2b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g1-2a",
+            "g1-2b"
+          ],
+          "gapNearest": [
+            [
+              "chilled",
+              3050,
+              3050
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g1-1a",
+              0,
+              0
+            ],
+            [
+              "g1-1b",
+              0,
+              0
+            ],
+            [
+              "g1-3a",
+              0,
+              0
+            ],
+            [
+              "g1-3b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g1-3a",
+            "g1-3b"
+          ],
+          "gapNearest": [
+            [
+              "chilled",
+              3975,
+              3975
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g1-2a",
+              0,
+              0
+            ],
+            [
+              "g1-2b",
+              0,
+              0
+            ],
+            [
+              "g1-4a",
+              0,
+              0
+            ],
+            [
+              "g1-4b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g1-4a",
+            "g1-4b"
+          ],
+          "gapNearest": [
+            [
+              "produce",
+              4557.7983,
+              4582.9739
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g1-3a",
+              0,
+              0
+            ],
+            [
+              "g1-3b",
+              0,
+              0
+            ],
+            [
+              "g1-5a",
+              0,
+              0
+            ],
+            [
+              "g1-5b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g1-5a",
+            "g1-5b"
+          ],
+          "gapNearest": [
+            [
+              "produce",
+              3969.3072,
+              3998.1902
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g1-4a",
+              0,
+              0
+            ],
+            [
+              "g1-4b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g2-0a",
+            "g2-0b"
+          ],
+          "gapNearest": [
+            [
+              "chilled",
+              1200,
+              1200
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g2-1a",
+              0,
+              0
+            ],
+            [
+              "g2-1b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g2-1a",
+            "g2-1b"
+          ],
+          "gapNearest": [
+            [
+              "chilled",
+              2125,
+              2125
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g2-0a",
+              0,
+              0
+            ],
+            [
+              "g2-0b",
+              0,
+              0
+            ],
+            [
+              "g2-2a",
+              0,
+              0
+            ],
+            [
+              "g2-2b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g2-2a",
+            "g2-2b"
+          ],
+          "gapNearest": [
+            [
+              "chilled",
+              3050,
+              3050
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g2-1a",
+              0,
+              0
+            ],
+            [
+              "g2-1b",
+              0,
+              0
+            ],
+            [
+              "g2-3a",
+              0,
+              0
+            ],
+            [
+              "g2-3b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g2-3a",
+            "g2-3b"
+          ],
+          "gapNearest": [
+            [
+              "chilled",
+              3975,
+              3975
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g2-2a",
+              0,
+              0
+            ],
+            [
+              "g2-2b",
+              0,
+              0
+            ],
+            [
+              "g2-4a",
+              0,
+              0
+            ],
+            [
+              "g2-4b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g2-4a",
+            "g2-4b"
+          ],
+          "gapNearest": [
+            [
+              "produce",
+              3175.7716,
+              3176.7357
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g2-3a",
+              0,
+              0
+            ],
+            [
+              "g2-3b",
+              0,
+              0
+            ],
+            [
+              "g2-5a",
+              0,
+              0
+            ],
+            [
+              "g2-5b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g2-5a",
+            "g2-5b"
+          ],
+          "gapNearest": [
+            [
+              "produce",
+              2251.0886,
+              2252.4487
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g2-4a",
+              0,
+              0
+            ],
+            [
+              "g2-4b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g3-0a",
+            "g3-0b"
+          ],
+          "gapNearest": [
+            [
+              "frozen",
+              1150,
+              1150
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g3-1a",
+              0,
+              0
+            ],
+            [
+              "g3-1b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g3-1a",
+            "g3-1b"
+          ],
+          "gapNearest": [
+            [
+              "frozen",
+              2075,
+              2075
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g3-0a",
+              0,
+              0
+            ],
+            [
+              "g3-0b",
+              0,
+              0
+            ],
+            [
+              "g3-2a",
+              0,
+              0
+            ],
+            [
+              "g3-2b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g3-2a",
+            "g3-2b"
+          ],
+          "gapNearest": [
+            [
+              "frozen",
+              3000,
+              3000
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g3-1a",
+              0,
+              0
+            ],
+            [
+              "g3-1b",
+              0,
+              0
+            ],
+            [
+              "g3-3a",
+              0,
+              0
+            ],
+            [
+              "g3-3b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g3-3a",
+            "g3-3b"
+          ],
+          "gapNearest": [
+            [
+              "frozen",
+              3925,
+              3925
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g3-2a",
+              0,
+              0
+            ],
+            [
+              "g3-2b",
+              0,
+              0
+            ],
+            [
+              "g3-4a",
+              0,
+              0
+            ],
+            [
+              "g3-4b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g3-4a",
+            "g3-4b"
+          ],
+          "gapNearest": [
+            [
+              "produce",
+              3175,
+              3175
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g3-3a",
+              0,
+              0
+            ],
+            [
+              "g3-3b",
+              0,
+              0
+            ],
+            [
+              "g3-5a",
+              0,
+              0
+            ],
+            [
+              "g3-5b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g3-5a",
+            "g3-5b"
+          ],
+          "gapNearest": [
+            [
+              "produce",
+              2250,
+              2250
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g3-4a",
+              0,
+              0
+            ],
+            [
+              "g3-4b",
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "minRouteGapOld": 20,
+      "minRouteGapReference": 50
+    },
+    {
+      "path": "assets/samples/mini-super-sar-es90fu-island-trial.json",
+      "sha256": "5c26d257661924e07dbd88eaf610b5b7fe0ced8e9c84ced62388946ee993f64a",
+      "id": "mini-super-sar-es90fu-island-trial",
+      "counts": {
+        "fixtures": 65,
+        "routes": 5,
+        "zones": 8,
+        "gaps": 9
+      },
+      "endcap": {
+        "key": "endcap",
+        "label": "両面ゴンドラ・エンド部材",
+        "priority": "P0",
+        "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+        "sizeBasis": "設計仮予約寸法（製品寸法ではない）",
+        "placementState": "unplaced",
+        "backlogIds": [
+          "BL-001",
+          "BL-002",
+          "BL-003",
+          "BL-027"
+        ]
+      },
+      "routes": [
+        {
+          "key": "route1",
+          "label": "設計動線1",
+          "rectMm": [
+            300,
+            5100,
+            17400,
+            1050
+          ],
+          "designMinMm": 1050,
+          "source": "設計仮定、対象区間のみ"
+        },
+        {
+          "key": "route2",
+          "label": "設計動線2",
+          "rectMm": [
+            5050,
+            6100,
+            2050,
+            5700
+          ],
+          "designMinMm": 2050,
+          "source": "設計仮定、対象区間のみ"
+        },
+        {
+          "key": "route3",
+          "label": "設計動線3",
+          "rectMm": [
+            8250,
+            6100,
+            2050,
+            5700
+          ],
+          "designMinMm": 2050,
+          "source": "設計仮定、対象区間のみ"
+        },
+        {
+          "key": "route4",
+          "label": "設計動線4",
+          "rectMm": [
+            11450,
+            6100,
+            2050,
+            5700
+          ],
+          "designMinMm": 2050,
+          "source": "設計仮定、対象区間のみ"
+        },
+        {
+          "key": "route5",
+          "label": "設計動線5",
+          "rectMm": [
+            300,
+            12100,
+            17400,
+            1700
+          ],
+          "designMinMm": 1700,
+          "source": "設計仮定、対象区間のみ"
+        }
+      ],
+      "pairCount": 24,
+      "nearestOtherAndReserved": [
+        {
+          "keys": [
+            "g0-0a",
+            "g0-0b"
+          ],
+          "gapNearest": [
+            [
+              "deli",
+              1150,
+              1150
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g0-1a",
+              0,
+              0
+            ],
+            [
+              "g0-1b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g0-1a",
+            "g0-1b"
+          ],
+          "gapNearest": [
+            [
+              "deli",
+              2075,
+              2075
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g0-0a",
+              0,
+              0
+            ],
+            [
+              "g0-0b",
+              0,
+              0
+            ],
+            [
+              "g0-2a",
+              0,
+              0
+            ],
+            [
+              "g0-2b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g0-2a",
+            "g0-2b"
+          ],
+          "gapNearest": [
+            [
+              "deli",
+              3000,
+              3000
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g0-1a",
+              0,
+              0
+            ],
+            [
+              "g0-1b",
+              0,
+              0
+            ],
+            [
+              "g0-3a",
+              0,
+              0
+            ],
+            [
+              "g0-3b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g0-3a",
+            "g0-3b"
+          ],
+          "gapNearest": [
+            [
+              "deli",
+              3925,
+              3925
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g0-2a",
+              0,
+              0
+            ],
+            [
+              "g0-2b",
+              0,
+              0
+            ],
+            [
+              "g0-4a",
+              0,
+              0
+            ],
+            [
+              "g0-4b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g0-4a",
+            "g0-4b"
+          ],
+          "gapNearest": [
+            [
+              "checkout",
+              3251.2498,
+              3258.9646
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g0-3a",
+              0,
+              0
+            ],
+            [
+              "g0-3b",
+              0,
+              0
+            ],
+            [
+              "g0-5a",
+              0,
+              0
+            ],
+            [
+              "g0-5b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g0-5a",
+            "g0-5b"
+          ],
+          "gapNearest": [
+            [
+              "checkout",
+              2356.3743,
+              2367.0076
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g0-4a",
+              0,
+              0
+            ],
+            [
+              "g0-4b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g1-0a",
+            "g1-0b"
+          ],
+          "gapNearest": [
+            [
+              "chilled",
+              1200,
+              1200
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g1-1a",
+              0,
+              0
+            ],
+            [
+              "g1-1b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g1-1a",
+            "g1-1b"
+          ],
+          "gapNearest": [
+            [
+              "chilled",
+              2125,
+              2125
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g1-0a",
+              0,
+              0
+            ],
+            [
+              "g1-0b",
+              0,
+              0
+            ],
+            [
+              "g1-2a",
+              0,
+              0
+            ],
+            [
+              "g1-2b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g1-2a",
+            "g1-2b"
+          ],
+          "gapNearest": [
+            [
+              "chilled",
+              3050,
+              3050
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g1-1a",
+              0,
+              0
+            ],
+            [
+              "g1-1b",
+              0,
+              0
+            ],
+            [
+              "g1-3a",
+              0,
+              0
+            ],
+            [
+              "g1-3b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g1-3a",
+            "g1-3b"
+          ],
+          "gapNearest": [
+            [
+              "chilled",
+              3975,
+              3975
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g1-2a",
+              0,
+              0
+            ],
+            [
+              "g1-2b",
+              0,
+              0
+            ],
+            [
+              "g1-4a",
+              0,
+              0
+            ],
+            [
+              "g1-4b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g1-4a",
+            "g1-4b"
+          ],
+          "gapNearest": [
+            [
+              "produce",
+              4557.7983,
+              4582.9739
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g1-3a",
+              0,
+              0
+            ],
+            [
+              "g1-3b",
+              0,
+              0
+            ],
+            [
+              "g1-5a",
+              0,
+              0
+            ],
+            [
+              "g1-5b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g1-5a",
+            "g1-5b"
+          ],
+          "gapNearest": [
+            [
+              "produce",
+              3969.3072,
+              3998.1902
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g1-4a",
+              0,
+              0
+            ],
+            [
+              "g1-4b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g2-0a",
+            "g2-0b"
+          ],
+          "gapNearest": [
+            [
+              "chilled",
+              1200,
+              1200
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g2-1a",
+              0,
+              0
+            ],
+            [
+              "g2-1b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g2-1a",
+            "g2-1b"
+          ],
+          "gapNearest": [
+            [
+              "chilled",
+              2125,
+              2125
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g2-0a",
+              0,
+              0
+            ],
+            [
+              "g2-0b",
+              0,
+              0
+            ],
+            [
+              "g2-2a",
+              0,
+              0
+            ],
+            [
+              "g2-2b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g2-2a",
+            "g2-2b"
+          ],
+          "gapNearest": [
+            [
+              "chilled",
+              3050,
+              3050
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g2-1a",
+              0,
+              0
+            ],
+            [
+              "g2-1b",
+              0,
+              0
+            ],
+            [
+              "g2-3a",
+              0,
+              0
+            ],
+            [
+              "g2-3b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g2-3a",
+            "g2-3b"
+          ],
+          "gapNearest": [
+            [
+              "chilled",
+              3975,
+              3975
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g2-2a",
+              0,
+              0
+            ],
+            [
+              "g2-2b",
+              0,
+              0
+            ],
+            [
+              "g2-4a",
+              0,
+              0
+            ],
+            [
+              "g2-4b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g2-4a",
+            "g2-4b"
+          ],
+          "gapNearest": [
+            [
+              "produce",
+              3175.7716,
+              3176.7357
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g2-3a",
+              0,
+              0
+            ],
+            [
+              "g2-3b",
+              0,
+              0
+            ],
+            [
+              "g2-5a",
+              0,
+              0
+            ],
+            [
+              "g2-5b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g2-5a",
+            "g2-5b"
+          ],
+          "gapNearest": [
+            [
+              "produce",
+              2251.0886,
+              2252.4487
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g2-4a",
+              0,
+              0
+            ],
+            [
+              "g2-4b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g3-0a",
+            "g3-0b"
+          ],
+          "gapNearest": [
+            [
+              "frozen",
+              1150,
+              1150
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g3-1a",
+              0,
+              0
+            ],
+            [
+              "g3-1b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g3-1a",
+            "g3-1b"
+          ],
+          "gapNearest": [
+            [
+              "frozen",
+              2075,
+              2075
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g3-0a",
+              0,
+              0
+            ],
+            [
+              "g3-0b",
+              0,
+              0
+            ],
+            [
+              "g3-2a",
+              0,
+              0
+            ],
+            [
+              "g3-2b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g3-2a",
+            "g3-2b"
+          ],
+          "gapNearest": [
+            [
+              "frozen",
+              3000,
+              3000
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g3-1a",
+              0,
+              0
+            ],
+            [
+              "g3-1b",
+              0,
+              0
+            ],
+            [
+              "g3-3a",
+              0,
+              0
+            ],
+            [
+              "g3-3b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g3-3a",
+            "g3-3b"
+          ],
+          "gapNearest": [
+            [
+              "frozen",
+              3925,
+              3925
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g3-2a",
+              0,
+              0
+            ],
+            [
+              "g3-2b",
+              0,
+              0
+            ],
+            [
+              "g3-4a",
+              0,
+              0
+            ],
+            [
+              "g3-4b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g3-4a",
+            "g3-4b"
+          ],
+          "gapNearest": [
+            [
+              "produce",
+              3175,
+              3175
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g3-3a",
+              0,
+              0
+            ],
+            [
+              "g3-3b",
+              0,
+              0
+            ],
+            [
+              "g3-5a",
+              0,
+              0
+            ],
+            [
+              "g3-5b",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "keys": [
+            "g3-5a",
+            "g3-5b"
+          ],
+          "gapNearest": [
+            [
+              "produce",
+              2250,
+              2250
+            ]
+          ],
+          "allOtherMinOld": 0,
+          "allOtherMinRef": 0,
+          "neighbors": [
+            [
+              "g3-4a",
+              0,
+              0
+            ],
+            [
+              "g3-4b",
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "minRouteGapOld": 20,
+      "minRouteGapReference": 50
+    }
+  ],
+  "selected": {
+    "keys": [
+      "g1-2a",
+      "g1-2b"
+    ],
+    "rectOld": [
+      7200,
+      8050,
+      1030,
+      925
+    ],
+    "rectRef": [
+      7235,
+      8050,
+      960,
+      925
+    ],
+    "sourcePlacement": [
+      {
+        "key": "g1-2a",
+        "presetId": "zap-a25706-single-mesh-925515",
+        "nominalMm": [
+          925,
+          515,
+          1200
+        ],
+        "rectMm": [
+          7200,
+          8050,
+          515,
+          925
+        ],
+        "xMm": 6995,
+        "yMm": 8255,
+        "rotationDeg": 90,
+        "modelState": "existing-ledger-reference",
+        "placement": "floor"
+      },
+      {
+        "key": "g1-2b",
+        "presetId": "zap-a25706-single-mesh-925515",
+        "nominalMm": [
+          925,
+          515,
+          1200
+        ],
+        "rectMm": [
+          7715,
+          8050,
+          515,
+          925
+        ],
+        "xMm": 7510,
+        "yMm": 8255,
+        "rotationDeg": 270,
+        "modelState": "existing-ledger-reference",
+        "placement": "floor"
+      }
+    ],
+    "allOtherMinOld": 0,
+    "allOtherMinRef": 0,
+    "routeNearest": [
+      [
+        "route3",
+        20,
+        55
+      ],
+      [
+        "route2",
+        100,
+        135
+      ]
+    ],
+    "gapNearest": [
+      [
+        "chilled",
+        3050,
+        3050
+      ]
+    ],
+    "sameLongitudinalNeighbors": [
+      [
+        "g1-1a",
+        0,
+        0
+      ],
+      [
+        "g1-1b",
+        0,
+        0
+      ],
+      [
+        "g1-3a",
+        0,
+        0
+      ],
+      [
+        "g1-3b",
+        0,
+        0
+      ]
+    ]
+  },
+  "trial": {
+    "id": "mini-super-a25208-dimensional-comparison-sidecar-v1",
+    "notSampleManifest": true,
+    "readOnly": true,
+    "referencePosition": {
+      "centerPlanMm": [
+        7715,
+        8512.5
+      ],
+      "rectMm": [
+        7235,
+        8050,
+        960,
+        925
+      ],
+      "rotationDeg": 90,
+      "pose": "static floor FL0"
+    },
+    "oldPairUnion": [
+      7200,
+      8050,
+      1030,
+      925
+    ],
+    "oldAndNewAlternativePanelsNotCoexistent": true,
+    "sourceWidthMm": 925,
+    "sourceDepthMm": 960,
+    "nominalWidthMm": 900,
+    "nominalDepthPerSideMm": 450,
+    "sourceHeightMm": 1200,
+    "baseHeightFlMm": 110,
+    "edgeResidualEachMm": 35,
+    "sourceRawReceiptSha256": "4360dd13167d52415882d7557ecb79084fe2ea5f739f4577e3088f291afd8652",
+    "nearSha256": "992bf2ce50f856c1db3682640f2a65a33524faee0b59172bbf65285dbbf38060",
+    "normalRegistry": false,
+    "wholeAppearance": "HOLD",
+    "sourceManufacturerPriceUse": false,
+    "sourceAttachment": "unknown",
+    "capacityAndAssortment": "unknown",
+    "endcapFulfilled": false,
+    "normalOutputsUnchanged": true
+  }
+}
