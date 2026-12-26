@@ -1,0 +1,26 @@
+{
+  "status": "STATIC_TEST_ORACLE_ONLY_PENDING_RERUN",
+  "base": "/workspace/scratch/ccdb7c42ce26/sar-es90fu-disposable-fl-footer-v2-rebase-current",
+  "candidate": "/workspace/scratch/ccdb7c42ce26/sar-es90fu-disposable-fl-footer-v3-checkout-oracle-current",
+  "paths": 1002,
+  "unchanged": 1001,
+  "onlyChangedPath": "src/components/CheckoutReservationComparison.test.tsx",
+  "before": {
+    "sha256": "7c6ff15f2e256648b9c3b51f7477ddffe4d629e38cc140e6f3cd322878371284",
+    "gitBlob": "0b0716a68ff3a299c2057b5dc2e94ff4f53b2d7f"
+  },
+  "after": {
+    "sha256": "ee585f71d57a95e22fbd2dc0056577151e1d54c3e63f748b71cad9881d2f756b",
+    "gitBlob": "356a19fbd8a89d3333044b1843c931c5c388a57b"
+  },
+  "distIndex": {
+    "sha256": "ba3c9afc291463cdab954cd9f6fb1c2c7e77177ff12dfe904dfb662dfdc7661e",
+    "gitBlob": "18e3de02266e5f3beaca5d8d5acae0b8f6c6c04d"
+  },
+  "originalFullFailureLog": {
+    "sha256": "4cd4495d68e6e923ba698bdfcca750662f40a2d69c03ff88abd3bcb288f30751",
+    "gitBlob": "fae2f5f604b68979a7aa7c15f5d9f3fc2af1a248"
+  },
+  "originalFull": "330 suites pass, one suite fails only stale 26 menu count; 3578 passed / 1 failed",
+  "reason": "Legitimate 27th isolated SAR append. Preserve exact original 26 IDs order, exact appended identity and 65/9, old KZ pilot explicitly absent. No price-registry assertion in original failing test; unchanged source-arithmetic and nonfulfillment checks. No runtime source, GLB, build or threshold change. Root reruns target + full."
+}
