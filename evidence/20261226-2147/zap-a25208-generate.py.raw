@@ -1,0 +1,107 @@
+"""ZAP A25208 independent double-sided starter source dimensional-reference geometry only.
+Official p7 dimension/photo family. No A25209 connect, endcap, upper shelves or actual mounting."""
+import argparse, json, hashlib, math, sys
+from pathlib import Path
+ID='zap-a25208-double-mesh-925960-reference'
+MATS={
+ 'White_powder_coated_frame_stage_proxy':((.76,.775,.76,1),.06,.55),
+ 'White_thin_shared_mesh_proxy':((.70,.72,.70,1),.08,.54),
+ 'Pale_blue_gray_blank_trim_proxy':((.46,.65,.73,1),0,.58),
+ 'Dark_contact_and_slot_cue_proxy':((.13,.14,.14,1),0,.68)}
+COUNTS={'near':2164,'mid':1372,'far':486}
+SOURCE='https://zap-ss.com/uploads/Products/tenpoJuki/gondorajuki/steelGondoraJuki-bothMesh_price.pdf#page=1'
+META={'assetId':ID,'revision':'0.1.0-source-dimensional-reference','maker':'ZAP','sku':'A25208','sourceRole':'dual-sided mesh starter S; independent body','sourceURL':SOURCE,'sourcePagePrinted':7,'sourceNominalMm':[900,450,1200],'nominalDepthMeaning':'per-side catalogue label, not measured panel section','sourceActualEnvelopeMm':[925,960,1200],'sourceBottomStageTopFLMm':110,'sourcePriceInclTaxJPY':41778,'sourcePriceExTaxJPY':None,'priceBasis':'displayed official catalogue tax-included reference only; quote/freight/installation unknown','sourceRelatedConnectSKU':'A25209','sourceRelatedConnectStandaloneAllowed':False,'sourceRelatedSingleSKU':'A25706','sourceIndividualSkuPhotoVerified':False,'sourceFamilyPhotoObserved':True,'sourceVisualScope':'two white mesh units with additional shelves (excluded); only family photo, not A25208 exact individual photo','inferred':'post section25x45, frame rail sections, plate thickness/inner extent/blank trim dimension and color, mesh35x42 pitch and 3mm wire profile, floor contacts/slot cues; static geometric seams only, no actual joint','excluded':['A25209 connect','existing A25706 single starter','KZ parts','end components','all additional upper shelves or hooks','stock, labels, actual connectors/anchoring','load/assembly/physical installation or capacity equivalence'],'physicalInstallationVerified':False,'normalAssetRegistered':False,'supportSurface':False,'fulfillsDemand':False,'actualLoadVerified':False,'wholeAppearanceStatus':'HOLD','sourceDedupRepoGit':'d65795367b1ea8a5814d81b4b83ee9df3ad349b7','sourceDedupWorkspaceGit':'d03e66a5dd061f006ea94844206e9dd6008326a4','sourcePlanGit':'d835518980cd2a3d999239830e117439e874640f'}
+def sub(a,b):return tuple(x-y for x,y in zip(a,b))
+def dot(a,b):return sum(x*y for x,y in zip(a,b))
+def cross(a,b):return(a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0])
+def quad(a,b,c,d):return[(a,b,c),(a,c,d)]
+def shell(ts):
+ p=ts[0][0];v=sum(dot(sub(a,p),cross(sub(b,p),sub(c,p)))/6 for a,b,c in ts)
+ assert abs(v)>1e-9
+ return ts if v>0 else [t[::-1]for t in ts]
+def box(x0,x1,y0,y1,z0,z1):
+ assert x0<x1 and y0<y1 and z0<z1
+ p=[(x0,y0,z0),(x1,y0,z0),(x1,y1,z0),(x0,y1,z0),(x0,y0,z1),(x1,y0,z1),(x1,y1,z1),(x0,y1,z1)]
+ return shell([t for f in [(0,3,2,1),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)]for t in quad(*(p[i]for i in f))])
+def rod(axis,lo,hi,y,c,n):
+ r=1.5 # visually approximate family proxy, actual wire diameter unconfirmed
+ if n==0:
+  return quad((lo,y,c-r),(hi,y,c-r),(hi,y,c+r),(lo,y,c+r))if axis==0 else quad((c-r,y,lo),(c+r,y,lo),(c+r,y,hi),(c-r,y,hi))
+ def ring(a):
+  return [(a,y+r*math.cos(math.tau*i/n),c+r*math.sin(math.tau*i/n))if axis==0 else(c+r*math.sin(math.tau*i/n),y+r*math.cos(math.tau*i/n),a)for i in range(n)]
+ a,b=ring(lo),ring(hi);t=[(a[0],a[i+1],a[i])for i in range(1,n-1)]+[(b[0],b[i],b[i+1])for i in range(1,n-1)]
+ t+=[t for i in range(n)for t in quad(a[i],a[(i+1)%n],b[(i+1)%n],b[i])]
+ return shell(t)
+def build(lod):
+ W,M,R,D=MATS;g={k:[]for k in MATS};parts=[]
+ def add(name,mat,t,solid=True):
+  assert len(t) and all(len(x)==3 for x in t)
+  g[mat]+=t;p=[v for tr in t for v in tr]
+  parts.append({'name':name,'material':mat,'solid':solid,'triangles':len(t),'boundsMm':[[min(v[i]for v in p),max(v[i]for v in p)]for i in range(3)]})
+ def b(name,mat,*args):add(name,mat,box(*args))
+ # One central frame only. Approximate section based on family modeling, not OEM measured.
+ for i,x in enumerate((-450,450)):
+  b('starter-post-'+str(i),W,x-12.5,x+12.5,-22.5,22.5,25,1200)
+  b('post-floor-contact-'+str(i),D,x-12.5,x+12.5,-22.5,22.5,0,24.8)
+ b('shared-upper-frame',W,-437.3,437.3,-11,11,1185,1200)
+ b('shared-lower-frame',W,-437.3,437.3,-11,11,112,128)
+ # Mirrored lower-stage parts, but not two duplicated single-sided bodies.
+ # Nominal D450 label kept separate from inferred board cross section. Deck top FL110 fixed.
+ for side in (-1,1):
+  n='front'if side<0 else'rear'
+  def sb(name,mat,x0,x1,y0,y1,z0,z1):
+   lo,hi=sorted((side*y0,side*y1));b(n+'-'+name,mat,x0,x1,lo,hi,z0,z1)
+  sb('supplied-empty-stage',W,-437.3,437.3,10,460,92,110)
+  sb('blank-price-trim',R,-450,450,460.2,480,85,110)
+  sb('lower-fascia',W,-450,450,460.2,480,64,84.8)
+  sb('kick-plate',W,-437.3,437.3,437.8,459.8,16,91.8)
+  for i,x in enumerate((-424.8,424.8)):
+   sb('base-beam-'+str(i),W,x-12.5,x+12.5,10,437.6,16,91.8)
+   sb('ground-contact-'+str(i),D,x-12.5,x+12.5,438,459.8,0,15.8)
+ # One shared lattice, horizontal/vertical proxy axes in two closely spaced planes.
+ # Both faces view the same panel. No claim these artificial 0.1mm gaps are real welded geometry.
+ nx,nz=35,42;x0,x1=-435.5,435.5;z0,z1=130,1183
+ n=6 if lod=='near'else 4 if lod=='mid'else 0
+ for i in range(nz+1):add('shared-horizontal-wire-'+str(i),M,rod(0,x0,x1,-1.55,z0+(z1-z0)*i/nz,n),n!=0)
+ for i in range(nx+1):add('shared-vertical-wire-'+str(i),M,rod(2,z0,z1,1.55,x0+(x1-x0)*i/nx,n),n!=0)
+ # Decorative slot cues only; flat quads actually separated by .2mm from both post faces.
+ count={'near':40,'mid':20,'far':8}[lod]
+ for side in (-1,1):
+  for xi,x in enumerate((-450,450)):
+   for i in range(count):
+    z=144+1020*i/count;y=side*22.7
+    t=quad((x-2.5,y,z-4),(x+2.5,y,z-4),(x+2.5,y,z+4),(x-2.5,y,z+4))
+    if side>0:t=[q[::-1]for q in t]
+    add(f'slot-cue-{side}-{xi}-{i}',D,t,False)
+ assert sum(map(len,g.values()))==COUNTS[lod]
+ assert len(g)==4 and all(g.values())
+ return g,parts
+def export(lod,out,bpy):
+ bpy.ops.wm.read_factory_settings(use_empty=True);s=bpy.context.scene;s.unit_settings.system='METRIC';s.unit_settings.scale_length=1
+ g,parts=build(lod);root=bpy.data.objects.new(ID,None);bpy.context.collection.objects.link(root)
+ for k,v in {'assetId':ID,'revision':META['revision'],'lod':lod,'supportSurface':False,'normalAssetRegistered':False,'actualInstallationVerified':False,'fulfillsDemand':False,'sourceScope':'independent two-sided starter, dimensional reference only; no upper shelves, no endcap'}.items():root[k]=v
+ for role,ts in g.items():
+  v=[];idx={};f=[]
+  for t in ts:
+   ids=[]
+   for p in t:
+    k=tuple(round(x,7)for x in p)
+    if k not in idx:idx[k]=len(v);v.append(tuple(x/1000 for x in p))
+    ids.append(idx[k])
+   assert len(set(ids))==3;f.append(ids)
+  me=bpy.data.meshes.new(role);me.from_pydata(v,[],f);me.update();assert not me.validate(verbose=False,clean_customdata=False)
+  ob=bpy.data.objects.new(role,me);bpy.context.collection.objects.link(ob);ob.parent=root
+  m=bpy.data.materials.new(role);m.use_nodes=True;rgba,metal,rough=MATS[role];m.diffuse_color=rgba;bs=m.node_tree.nodes.get('Principled BSDF');bs.inputs['Base Color'].default_value=rgba;bs.inputs['Metallic'].default_value=metal;bs.inputs['Roughness'].default_value=rough;m.use_backface_culling=False
+  ob.data.materials.append(m)
+ bpy.ops.object.select_all(action='DESELECT');root.select_set(True);bpy.context.view_layer.objects.active=root
+ for ob in root.children:ob.select_set(True)
+ if lod=='near':bpy.ops.wm.save_as_mainfile(filepath=str(out/f'{ID}.blend'))
+ p=out/f'{ID}-{lod}.glb';bpy.ops.export_scene.gltf(filepath=str(p),export_format='GLB',use_selection=True,export_yup=True,export_apply=True,export_extras=True,export_normals=True,export_animations=False)
+ (out/f'{lod}-parts.json').write_text(json.dumps({**META,'lod':lod,'triangles':COUNTS[lod],'draws':4,'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'parts':parts},ensure_ascii=False,indent=2)+'\n')
+def main():
+ import bpy
+ assert bpy.app.version_string=='4.3.2'
+ p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);a=p.parse_args(sys.argv[sys.argv.index('--')+1:]);a.out.mkdir(parents=True,exist_ok=False)
+ for lod in COUNTS:export(lod,a.out,bpy)
+ (a.out/'manifest.json').write_text(json.dumps(META,ensure_ascii=False,indent=2)+'\n')
+if __name__=='__main__':main()

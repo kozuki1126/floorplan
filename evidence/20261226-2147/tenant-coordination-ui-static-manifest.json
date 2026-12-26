@@ -1,0 +1,55 @@
+{
+  "sourceBase": "root adopted 1090 exact at Dec26 21:44; V4 pure proofs separate base1083",
+  "sourcePathCountBase": 1090,
+  "sourcePathCountCandidate": 1095,
+  "added": [
+    {
+      "path": "src/lib/tenantOpeningCoordinationReferenceSvg.ts",
+      "git": "62497941a4cee86caccb94f60654799d66ec25d9"
+    },
+    {
+      "path": "src/lib/tenantOpeningCoordinationReferenceSvg.test.ts",
+      "git": "82c9dc7d74232baa771bda871b63bf81d6db7551"
+    },
+    {
+      "path": "src/components/TenantOpeningCoordinationDownload.tsx",
+      "git": "b2c2a4a4b4f11e144570cc818e2e806b986336ab"
+    },
+    {
+      "path": "src/components/TenantOpeningCoordinationDownload.css",
+      "git": "b5b9d206044ebf9b0817468321f5792684d4b61e"
+    },
+    {
+      "path": "src/components/TenantOpeningCoordinationDownload.test.tsx",
+      "git": "984373076108eee8db1c8b40ede99972119b87b5"
+    }
+  ],
+  "modified": [
+    {
+      "path": "src/components/ExportPanel.tsx",
+      "preGit": "bed695d7403ebf506a86b30561bfc09ed563d25e",
+      "preSha256": "9a14c46999633800487ce668772ceed24abe5b308f3b7394f997fba98d4d1e63",
+      "postGit": "c9123ece721be1d299a0bfa7efacc3fcfc6dbd9d",
+      "scope": "exact import and one JSX mount after AOP2"
+    }
+  ],
+  "target": [
+    "src/lib/tenantOpeningCoordinationReferenceSvg.test.ts",
+    "src/lib/tenantFrontageOpeningComparisonV1.test.ts",
+    "src/lib/tenantFrontageEntranceLocator.test.ts",
+    "src/components/TenantOpeningCoordinationDownload.test.tsx",
+    "src/components/ExportPanel.test.ts",
+    "src/components/ExportPanelStandardCompact.test.ts"
+  ],
+  "normalPathsUntouched": [
+    "App.tsx",
+    "exporters.ts",
+    "architecturalOpeningNativePdf.ts",
+    "planSvg.ts",
+    "storage.ts",
+    "types.ts"
+  ],
+  "priorPureProofGit": "e49808b8e4b7b76565342dbbd59cecce71060805",
+  "ordinaryAtomicBehavior": "unchanged; dedicated synchronous pure SVG; no persist/no requestThree/no ordinary/bulk/price/quantity",
+  "uiPlanGit": "ad40361d1fcbec233507e25c1e62c4fb1585d3e7"
+}

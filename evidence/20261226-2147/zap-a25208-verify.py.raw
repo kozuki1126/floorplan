@@ -1,0 +1,175 @@
+"""Independent A25208 strict source-dimensional geometry audit.
+No generator import. GLB raw accessors, role components, rays, separation."""
+import argparse, json, struct, math, hashlib,collections
+from pathlib import Path
+ID='zap-a25208-double-mesh-925960-reference'
+W='White_powder_coated_frame_stage_proxy';M='White_thin_shared_mesh_proxy';R='Pale_blue_gray_blank_trim_proxy';D='Dark_contact_and_slot_cue_proxy'
+MATS={W:((.76,.775,.76,1),.06,.55),M:((.70,.72,.70,1),.08,.54),R:((.46,.65,.73,1),0,.58),D:((.13,.14,.14,1),0,.68)}
+EXPECT={'near':{W:168,M:1580,R:24,D:392},'mid':{W:168,M:948,R:24,D:232},'far':{W:168,M:158,R:24,D:136}}
+LIMIT={'near':12000,'mid':3000,'far':500}
+def sub(a,b):return tuple(x-y for x,y in zip(a,b))
+def cross(a,b):return(a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0])
+def dot(a,b):return sum(x*y for x,y in zip(a,b))
+def norm(a):return math.sqrt(dot(a,a))
+def bb(p):return tuple((min(x[i]for x in p),max(x[i]for x in p))for i in range(3))
+def close(a,b,t=.001):return abs(a-b)<=t
+def samebox(a,b):return all(close(x,y)for p,q in zip(a,b)for x,y in zip(p,q))
+def raw(path):
+ b=path.read_bytes();assert len(b)<=1048576
+ magic,version,total=struct.unpack_from('<4sII',b);assert(magic,version,total)==(b'glTF',2,len(b))
+ pos=12;chunks={}
+ while pos<len(b):
+  n,k=struct.unpack_from('<II',b,pos);pos+=8;assert k not in chunks;chunks[k]=b[pos:pos+n];pos+=n
+ assert pos==len(b);d=json.loads(chunks[0x4e4f534a]);dat=chunks[0x004e4942]
+ assert not d.get('images')and not d.get('textures')and not d.get('animations')and len(d['buffers'])==1 and 'uri'not in d['buffers'][0]
+ assert len(d['materials'])==4
+ for m in d['materials']:
+  rgba,metal,rough=MATS[m['name']];p=m['pbrMetallicRoughness'];assert all(close(x,y,1e-6)for x,y in zip(rgba,p.get('baseColorFactor',[1,1,1,1]))) and close(metal,p.get('metallicFactor',1),1e-6) and close(rough,p.get('roughnessFactor',1),1e-6)
+  assert m.get('alphaMode','OPAQUE')=='OPAQUE' and m.get('doubleSided') is True and not any(m.get('emissiveFactor',[0,0,0]))
+ assert len(d['nodes'])==5 and len(d['meshes'])==4
+ for n in d['nodes']:
+  assert n.get('translation',[0,0,0])==[0,0,0] and n.get('rotation',[0,0,0,1])==[0,0,0,1] and n.get('scale',[1,1,1])==[1,1,1] and 'matrix'not in n
+ roots=[n for n in d['nodes']if 'mesh'not in n]
+ assert len(roots)==1 and len(roots[0]['children'])==4
+ ex=roots[0]['extras'];assert ex['assetId']==ID and ex['supportSurface'] is False and ex['normalAssetRegistered'] is False and ex['actualInstallationVerified'] is False and ex['fulfillsDemand'] is False
+ def acc(i):
+  q=d['accessors'][i];v=d['bufferViews'][q['bufferView']];assert 'sparse'not in q and v['buffer']==0
+  fmt='<'+{5126:'f',5123:'H',5125:'I',5121:'B'}[q['componentType']]*{'SCALAR':1,'VEC3':3}[q['type']]
+  size=struct.calcsize(fmt);start=v.get('byteOffset',0)+q.get('byteOffset',0);stride=v.get('byteStride',size)
+  assert start+(q['count']-1)*stride+size<=v.get('byteOffset',0)+v['byteLength']<=len(dat)
+  return [struct.unpack_from(fmt,dat,start+k*stride)for k in range(q['count'])]
+ roles={};mincos=1;draw=0
+ for n in d['nodes']:
+  if 'mesh'not in n:continue
+  for p in d['meshes'][n['mesh']]['primitives']:
+   k=d['materials'][p['material']]['name'];assert k not in roles and p.get('mode',4)==4;draw+=1
+   P=[(x*1000,-z*1000,y*1000)for x,y,z in acc(p['attributes']['POSITION'])];N=[(x,-z,y)for x,y,z in acc(p['attributes']['NORMAL'])];idx=[i[0]for i in acc(p['indices'])]
+   assert len(P)==len(N)and len(idx)%3==0 and max(idx)<len(P) and min(idx)>=0 and all(math.isfinite(c)for q in P+N for c in q)
+   t=[]
+   for j in range(0,len(idx),3):
+    ids=idx[j:j+3];a,b,c=[P[i]for i in ids];v=cross(sub(b,a),sub(c,a));ln=norm(v);assert ln>1e-5
+    for i in ids:
+     cos=dot(v,N[i])/(ln*norm(N[i]));assert cos>.999;mincos=min(mincos,cos)
+    t.append((a,b,c))
+   roles[k]=t
+ assert draw==4 and set(roles)==set(MATS)
+ return roles,mincos,ex,hashlib.sha256(path.read_bytes()).hexdigest(),len(path.read_bytes())
+def comp(ts):
+ # Recover disconnected geometry components, preserving real winding and open sheets only if intentional.
+ par=list(range(len(ts)));V={}
+ def root(i):
+  while par[i]!=i:par[i]=par[par[i]];i=par[i]
+  return i
+ def merge(x,y):
+  x,y=root(x),root(y)
+  if x!=y:par[y]=x
+ for i,t in enumerate(ts):
+  for p in t:
+   k=tuple(round(x,4)for x in p)
+   if k in V:merge(i,V[k])
+   else:V[k]=i
+ out=collections.defaultdict(list)
+ for i,t in enumerate(ts):out[root(i)].append(t)
+ rows=[]
+ for t in out.values():
+  e=collections.defaultdict(list);v=[];anchor=t[0][0];vol=0
+  for tri in t:
+   a,b,c=tri;vol+=dot(sub(a,anchor),cross(sub(b,anchor),sub(c,anchor)))/6;v.extend(tri)
+   p=[tuple(round(x,4)for x in q)for q in tri];assert len(set(p))==3
+   for a,b in zip(p,p[1:]+p[:1]):e[tuple(sorted((a,b)))].append((a,b))
+  closed=all(len(x)==2 for x in e.values())
+  if closed:
+   assert all(x[0]==x[1][::-1]for x in e.values())and vol>1e-6
+  else:
+   assert len(t)==2 and len(set(v))==4 and sorted(map(len,e.values()))==[1,1,1,1,2]and all(len(x)==1 or x[0]==x[1][::-1]for x in e.values())
+  rows.append({'bbox':bb(v),'tris':t,'closed':closed,'volume':vol,'verts':set(v)})
+ return rows
+def unique(rows,bounds,tri,closed):
+ hit=[x for x in rows if samebox(x['bbox'],bounds)];assert len(hit)==1,(bounds,len(hit))
+ r=hit[0];assert len(r['tris'])==tri and r['closed'] is closed
+ return r
+def hit(ts,a,b,axis):
+ d=sub(b,a);hh=[]
+ for p,q,r in ts:
+  e1=sub(q,p);e2=sub(r,p);h=cross(d,e2);det=dot(e1,h)
+  if abs(det)<1e-8:continue
+  s=sub(a,p);u=dot(s,h)/det
+  if u< -1e-8 or u>1+1e-8:continue
+  qv=cross(s,e1);v=dot(d,qv)/det
+  if v< -1e-8 or u+v>1+1e-8:continue
+  t=dot(e2,qv)/det
+  if -1e-8<=t<=1+1e-8:hh.append(round(a[axis]+d[axis]*t,4))
+ return sorted(set(hh),reverse=b[axis]<a[axis])
+def inspect(lod,roles):
+ assert set(roles)==set(MATS)and {k:len(v)for k,v in roles.items()}==EXPECT[lod]
+ ts=[t for g in roles.values()for t in g];assert len(ts)<=LIMIT[lod]
+ assert len({tuple(sorted(tuple(round(x,4)for x in p)for p in t))for t in ts})==len(ts)
+ bounds=bb([p for t in ts for p in t]);assert samebox(bounds,[[-462.5,462.5],[-480,480],[0,1200]])
+ C={k:comp(v)for k,v in roles.items()}
+ count={'near':40,'mid':20,'far':8}[lod];n={'near':6,'mid':4,'far':0}[lod];rodtri=4*n-4 if n else 2
+ assert [len(C[k])for k in (W,M,R,D)]==[14,79,2,6+4*count]
+ assert [sum(x['closed']for x in C[k])for k in (W,M,R,D)]==[14,79 if n else 0,2,6]
+ for x in (-450,450):
+  unique(C[W],[(x-12.5,x+12.5),(-22.5,22.5),(25,1200)],12,True)
+  unique(C[D],[(x-12.5,x+12.5),(-22.5,22.5),(0,24.8)],12,True)
+ for zlo,zhi in ((1185,1200),(112,128)):unique(C[W],[(-437.3,437.3),(-11,11),(zlo,zhi)],12,True)
+ for s in (-1,1):
+  def b(x1,x2,y1,y2,z1,z2):return[(x1,x2),tuple(sorted((s*y1,s*y2))),(z1,z2)]
+  unique(C[W],b(-437.3,437.3,10,460,92,110),12,True)
+  unique(C[R],b(-450,450,460.2,480,85,110),12,True)
+  unique(C[W],b(-450,450,460.2,480,64,84.8),12,True)
+  unique(C[W],b(-437.3,437.3,437.8,459.8,16,91.8),12,True)
+  for x in (-424.8,424.8):
+   unique(C[W],b(x-12.5,x+12.5,10,437.6,16,91.8),12,True)
+   unique(C[D],b(x-12.5,x+12.5,438,459.8,0,15.8),12,True)
+  for x in (-450,450):
+   for i in range(count):
+    z=144+1020*i/count;unique(C[D],[(x-2.5,x+2.5),(s*22.7,s*22.7),(z-4,z+4)],2,False)
+ # Independent exact rod component coordinate audit; dimensional assumptions labelled proxy.
+ r=1.5;lat=max(abs(r*math.sin(math.tau*i/n))for i in range(n))if n else r
+ xx=[-435.5+871*i/35 for i in range(36)];zz=[130+1053*i/42 for i in range(43)]
+ for z in zz:
+  b=[(-435.5,435.5),(-1.55-r,-1.55+r)if n else(-1.55,-1.55),(z-lat,z+lat)]
+  q=unique(C[M],b,rodtri,n!=0);assert len(q['verts'])==(2*n if n else 4)
+ for x in xx:
+  b=[(x-lat,x+lat),(1.55-r,1.55+r)if n else(1.55,1.55),(130,1183)]
+  q=unique(C[M],b,rodtri,n!=0);assert len(q['verts'])==(2*n if n else 4)
+ # AABB strict positive separation between all distinct solids/sheets.
+ # This guarantees no same-plane positives or 3D intersections among individual parts,
+ # in addition to duplicate triangle and each manifold/winding tests above.
+ cells=[x for v in C.values()for x in v];gap=1e9
+ for i,a in enumerate(cells):
+  for b in cells[i+1:]:
+   value=max(max(a['bbox'][k][0]-b['bbox'][k][1],b['bbox'][k][0]-a['bbox'][k][1])for k in range(3))
+   assert value>.09,('component overlap/touch',lod,value,a['bbox'],b['bbox']);gap=min(gap,value)
+ # 18 vertical clearance rays at explicitly independent lower stages. No upper shelves above.
+ for side in (-1,1):
+  for x in (-300,0,300):
+   for y in (100,250,400):
+    h=hit(ts,(x,side*y,1300),(x,side*y,0),2);assert h and close(h[0],110),('stage top',side,x,y,h)
+ # Mesh open hole rays across the SAME central panel from both sides, plus occupied wire crossings.
+ holes=0;wires=0
+ for i in (1,8,17,25,33):
+  for j in (1,7,14,21,28,35,40):
+   x=(xx[i]+xx[i+1])/2;z=(zz[j]+zz[j+1])/2
+   for s in (-1,1):
+    assert not hit(ts,(x,s*60,z),(x,-s*60,z),1),('blocked source proxy mesh hole',x,z);holes+=1
+ for i in (1,17,34):
+  for j in (1,21,41):
+   h=hit(roles[M],(xx[i],-60,zz[j]),(xx[i],60,zz[j]),1)
+   assert len(h)==(4 if n else 2)and h[0]<0<h[-1],('shared wire intersection projection',i,j,h);wires+=1
+ # No mesh or second upright frame at either exterior face above deck.
+ for y in (-400,400):
+  assert not hit(ts,(0,y,500),(0,y,1300),2)
+ return {'triangles':len(ts),'roleTriangles':{k:len(v)for k,v in roles.items()},'components':{k:len(v)for k,v in C.items()},'boundsMm':bounds,'minPartSeparationMm':gap,'stageTopFLMm':110,'stageVerticalRays':18,'sharedMeshHolesRays':holes,'sharedMeshWireRays':wires,'sharedMeshPanels':1,'starterPosts':2,'sourceNominalMm':[900,450,1200],'sourceActualEnvelopeMm':[925,960,1200],'sourceFitInstallationVerified':False,'wholeAppearanceStatus':'HOLD'}
+def main():
+ p=argparse.ArgumentParser();p.add_argument('--root',type=Path,required=True);a=p.parse_args();rows={}
+ for lod in EXPECT:
+  roles,normal,ex,sha,size=raw(a.root/f'{ID}-{lod}.glb');assert ex['lod']==lod
+  r=inspect(lod,roles);m=json.loads((a.root/f'{lod}-parts.json').read_text())
+  assert m['sha256']==sha and m['triangles']==r['triangles'] and m['draws']==4 and m['sourceActualEnvelopeMm']==[925,960,1200] and m['sourceBottomStageTopFLMm']==110 and m['sourceIndividualSkuPhotoVerified']is False
+  assert all(m[k]is False for k in ('normalAssetRegistered','physicalInstallationVerified','fulfillsDemand','actualLoadVerified','supportSurface'))
+  rows[lod]={**r,'rawSHA256':sha,'bytes':size,'normalMinCosine':normal,'draws':4}
+ receipt={'status':'PASS_SOURCE_DIMENSIONAL_REFERENCE_GEOMETRY_ONLY','raw':rows,'wholeAppearanceStatus':'HOLD','sourceIndividualSkuPhotoVerified':False,'normalAssetRegistered':False,'physicalInstallationVerified':False,'fulfillsDemand':False,'endcapFourRequirementsUnfulfilled':True}
+ (a.root/'raw-verification.json').write_text(json.dumps(receipt,indent=2)+'\n');print(json.dumps(receipt,indent=2))
+if __name__=='__main__':main()

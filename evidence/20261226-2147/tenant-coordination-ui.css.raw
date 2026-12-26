@@ -1,0 +1,12 @@
+.tenant-opening-coordination-disclosure{margin-block-start:8px;}
+.tenant-opening-coordination-disclosure>summary{min-height:44px;box-sizing:border-box;cursor:pointer;overflow-wrap:anywhere;display:flex;align-items:center;justify-content:space-between;gap:6px;}
+.tenant-opening-coordination-disclosure .disclosure-summary-value{white-space:normal;text-overflow:clip;overflow:visible;}
+.tenant-opening-coordination-content{display:grid;gap:6px;padding:4px 8px 8px;min-width:0;overflow-wrap:anywhere;}
+.tenant-opening-coordination-content label{display:grid;gap:3px;min-width:0;}
+.tenant-opening-coordination-content select,.tenant-opening-coordination-content input:not([type=checkbox]){min-height:44px;min-width:0;width:100%;box-sizing:border-box;color:var(--text);background:var(--bg-panel);border:1px solid var(--border);border-radius:6px;padding:6px 8px;font:inherit;}
+.tenant-opening-coordination-content label.tenant-opening-coordination-datum{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;}
+.tenant-opening-coordination-datum input[type=checkbox]{width:20px;height:20px;flex:0 0 auto;accent-color:var(--text);}
+.tenant-opening-coordination-save{min-height:44px;overflow-wrap:anywhere;}
+.tenant-opening-coordination-warning{margin:3px 0;color:var(--warn);font-size:.85rem;}
+.tenant-opening-coordination-status{margin:2px 0;font-size:.85rem;color:var(--text);}
+.tenant-opening-coordination-content :is(button,input,select):focus-visible,.tenant-opening-coordination-disclosure summary:focus-visible{outline:2px solid currentColor;outline-offset:2px;}
