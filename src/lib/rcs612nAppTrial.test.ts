@@ -22,7 +22,7 @@ const target=(d:FloorplanDocument)=>d.fixtures.find(f=>f.assetPresetId===C.prese
 describe('RCS612N isolated ordinary app tests',()=>{
  it('all old25, old61 fixtures and gap/route/zone preserved; only two added',async()=>{
   const base=JSON.parse(baseText),trial=JSON.parse(trialText);
-  expect(BUSINESS_SAMPLE_CHOICES).toHaveLength(26);expect(BUSINESS_SAMPLE_CHOICES[25]).toMatchObject({id:trialId,fixtureCount:63,gapCount:9});
+  expect(BUSINESS_SAMPLE_CHOICES).toHaveLength(27);expect(BUSINESS_SAMPLE_CHOICES[25]).toMatchObject({id:trialId,fixtureCount:63,gapCount:9});
   for(const k of ['footprintMm','entryMm','ceilingHeightMm','gaps','routes','zones'])expect(trial[k]).toEqual(base[k]);
   expect(trial.fixtures.slice(0,61)).toEqual(base.fixtures);expect(trial.fixtures.slice(61).map((x:any)=>x.rectMm)).toEqual([[3100,18075,1825,600],[5275,18075,1825,600]]);
   const a=await load(oldId),b=await load(trialId),f=target(b);

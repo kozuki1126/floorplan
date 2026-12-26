@@ -1,0 +1,42 @@
+{
+  "scope": "M11 source-only SVG detail public 2D action separate stage on current M11/SAR source; user sees only collapsed secondary action by default",
+  "base": "/workspace/scratch/ccdb7c42ce26/sar-fl-footer-m11-public-current",
+  "pureProof": {
+    "receiptSHA": "e08ae42a61b8d1faafc2d2cb6399dd98d830e1a82371d316e0f4cfb07416fc97",
+    "A": "613fa25635469714abd1ea35d6c0ad233aeadc46633c72a9543edce6b17eb23e",
+    "B": "b6eb6c7cd5b78fbe0e09264af4b196598d47f5efe942c29b7adafb1041a0e225",
+    "scope": "previous pure A/B generated actual and CDEF guard; public UI untested"
+  },
+  "uiPatchGit": "3c138bd41c193250dfeb720ad7c6d1c63b9b8c88",
+  "uiPatchSha256": "fac7aa3519df5afd6a84c1bbde7731a7548967378f756ee8ca57d864399432bb",
+  "uiPaths": {
+    "src/App.tsx": [
+      "25f535b9d02c351a20779f620fc304e534cdd9404d592ac81609154a461ff923",
+      "de302073ae66617edbd54a9ffeaf4a032d1bd1bca339d59cccd3bb5d6407e33d"
+    ],
+    "src/components/TenantEntranceRevealDetailDownload.tsx": [
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "7dc160ab769237e841a3e6e40a2e66d1d7ddcc6d992793408669a55dddf4b940"
+    ],
+    "src/components/TenantEntranceRevealDetailDownload.test.tsx": [
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "960a9bbacf69aaaca849a2fa4b5dc4ef7c369317ffa8f297d1c08593f18f3458"
+    ]
+  },
+  "purePaths": {
+    "src/lib/tenantEntranceRevealDetailSvg.ts": "da9c14b7f801dc0444583cacdc58c7d8e70732c3bbfdf15a0b67c37765908f9e",
+    "src/lib/tenantEntranceRevealDetailSvg.test.ts": "7de381eaa40c291a6cf48f5e44bfd750390392fd92cd7216f0ff065047499ef4"
+  },
+  "combinedPatchGit": "6b1e5dec8a3563d96b7924e62b78582d5e8b9b72",
+  "combinedPatchSha256": "f354904b723fa51e91f18e36c56b8750e170f6d2aa53c226ae0d886a9bf735ea",
+  "readOnlyApplyCheck": "all5 exit0",
+  "stageRecipeGit": "86810c56cca84c3558c09516254cb41a876395ef",
+  "stageRecipeSha256": "8bd80a5e55e63b9eafd751d0c771effe6f09616f0674e0509b0da15c26a1a563",
+  "actualRunnerGit": "689953f17277299099ceb58137aa7f2235100bf3",
+  "actualRunnerSha256": "7c33ec10a40a53e040bc21a05a12d0d177754f8c2fb68a159eb114a89f450ad2",
+  "scopeGuard": "Explicit source IDs (common, negative entrance, front wall/passage, interior wall/passage, ceiling if present), fixed source-only 2800/3900/60/16:9 same existing pure proof; no WebGL or camera fields, no automatic source fallback, live revalidation and scope invalidation; existing M11/normal output unchanged. No PDF conversion or JIS certification.",
+  "stage": "NOT EXECUTED",
+  "target": "NOT EXECUTED",
+  "actual": "NOT EXECUTED",
+  "ref": "UNCHANGED"
+}

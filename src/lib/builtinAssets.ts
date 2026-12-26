@@ -243,6 +243,9 @@ import refrigeratorUrl from '../assets/builtin/hoshizaki-hr75bt3-v0.1.0-near.glb
 import stoveUrl from '../assets/builtin/maruzen-m822e-v0.1.1-near.glb?inline';
 import stoveFarUrl from '../assets/builtin/maruzen-m822e-v0.1.1-far.glb?inline';
 import type { AssetModel } from '../types';
+import sarEs90NearUrl from '../assets/builtin/panasonic-sar-es90fu-four-side-open-island-reference-v0.1.0-near.glb?inline';
+import sarEs90MidUrl from '../assets/builtin/panasonic-sar-es90fu-four-side-open-island-reference-v0.1.0-mid.glb?inline';
+import sarEs90FarUrl from '../assets/builtin/panasonic-sar-es90fu-four-side-open-island-reference-v0.1.0-far.glb?inline';
 import rcs612nNearUrl from '../assets/builtin/sanyoss-rcs612n-white-open-cart-in-reference-v0.1.0-near.glb?inline';
 import rcs612nMidUrl from '../assets/builtin/sanyoss-rcs612n-white-open-cart-in-reference-v0.1.0-mid.glb?inline';
 import rcs612nFarUrl from '../assets/builtin/sanyoss-rcs612n-white-open-cart-in-reference-v0.1.0-far.glb?inline';
@@ -264,6 +267,9 @@ function record(presetId:string,lod:VerifiedNativeAsset['lod'],name:string,url:s
   };
 }
 const records=Object.freeze([
+  record('panasonic-sar-es90fu-four-side-open-island-reference','near','SAR-ES90FU（隔離試験・未採用参考）',sarEs90NearUrl,'0.1.0'),
+  record('panasonic-sar-es90fu-four-side-open-island-reference','mid','SAR-ES90FU（隔離試験・未採用参考）',sarEs90MidUrl,'0.1.0'),
+  record('panasonic-sar-es90fu-four-side-open-island-reference','far','SAR-ES90FU（隔離試験・未採用参考）',sarEs90FarUrl,'0.1.0'),
   record('sanyoss-rcs612n-white-open-cart-in-reference','near','RCS-612N（隔離試験・未採用参考）',rcs612nNearUrl,'0.1.0'),
   record('sanyoss-rcs612n-white-open-cart-in-reference','mid','RCS-612N（隔離試験・未採用参考）',rcs612nMidUrl,'0.1.0'),
   record('sanyoss-rcs612n-white-open-cart-in-reference','far','RCS-612N（隔離試験・未採用参考）',rcs612nFarUrl,'0.1.0'),

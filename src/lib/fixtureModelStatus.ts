@@ -1,4 +1,6 @@
 import type { AssetModel, Ceiling, Fixture, FixtureTypeDefinition, Opening, Wall } from '../types';
+import {SAR_ES90_TRIAL} from './sarEs90TrialDescriptor';
+import {referencesSarEs90Trial,nominalSarEs90Trial} from './sarEs90TrialContract';
 import {RCS612N_TRIAL} from './rcs612nTrialDescriptor';
 import {referencesTrial,nominalTrial} from './rcs612nTrialContract';
 import { builtinAssetForPreset, builtinManifestForPreset, isReservedBuiltinStorageKey } from './builtinAssets';
@@ -103,7 +105,40 @@ function inspectRcs612nTrialReference(f:Fixture,state:ModelState):FixtureModelRe
   shapeStatus:f.assetPresetId===RCS612N_TRIAL.presetId&&f.shapeKey===RCS612N_TRIAL.shapeKey?'matched':'mismatch'};
 }
 
+/** SAR-ES90FU is only an isolated visual-HOLD trial, with exact identity not generic tolerance. */
+function inspectSarEs90TrialReference(f:Fixture,state:ModelState):FixtureModelReferenceStatus|null{
+ const expected=builtinAssetForPreset(SAR_ES90_TRIAL.presetId,'near',SAR_ES90_TRIAL.revision);
+ const candidates=(['near','mid','far'] as const).map(l=>builtinAssetForPreset(SAR_ES90_TRIAL.presetId,l,SAR_ES90_TRIAL.revision));
+ const types=state.fixtureTypes.filter(t=>!!f.fixtureTypeId&&t.id===f.fixtureTypeId),t=types[0];
+ const related=types.some(x=>!!x.assetModelId&&candidates.some(a=>!!a&&a.id===x.assetModelId));
+ if(!referencesSarEs90Trial(SAR_ES90_TRIAL,f)&&!related)return null;
+ const assets=state.assets.filter(a=>!!t?.assetModelId&&a.id===t.assetModelId),a=assets[0];
+ const levelId=f.levelId;
+ // Status lacks project-owned level list; real admission separately checks levels.
+ const nominal=nominalSarEs90Trial(SAR_ES90_TRIAL,f,[levelId]);
+ const dimExact=f.width===.87&&f.depth===.87&&f.height===.83;
+ const rows:ModelDimensionRow[]=([['幅',870,mm(f.width)],['奥行',870,mm(f.depth)],['高さ',830,mm(f.height)]] as const).map(([axis,registeredMm,editedMm])=>({axis,registeredMm,editedMm,deltaMm:delta(editedMm,registeredMm)}));
+ const unknown=rows.some(r=>r.editedMm===null||r.editedMm<=0);
+ const typeOK=types.length===1&&t.manufacturer==='パナソニック'&&t.model==='SAR-ES90FU'&&t.width===.87&&t.depth===.87&&t.height===.83;
+ const assetOK=!!expected&&assets.length===1&&a.id===expected.id&&a.storageKey===expected.storageKey&&a.mimeType==='model/gltf-binary'&&a.byteLength===expected.byteLength&&!state.assets.some(z=>z!==a&&z.storageKey===a.storageKey);
+ const instanceOK=typeof f.id==='string'&&f.id.trim().length>0&&state.fixtures.filter(x=>x.id===f.id).length===1;
+ const matched=instanceOK&&nominal&&typeOK&&assetOK&&!state.fixtures.some(x=>x.supportFixtureId===f.id);
+ const placementOK=instanceOK&&f.placementMode==='floor'&&!!f.levelId&&f.phase!=='demolish'&&f.supportFixtureId===undefined&&f.hostWallId===undefined&&f.hostWallSide===undefined&&f.wallMountBaseElevation===undefined;
+ return {headline:matched?'SAR-ES90FU 未採用試験・視覚HOLD':'SAR-ES90FU 試験原寸・識別要確認／視覚HOLD',
+  registration:matched?'内蔵Near候補の登録情報一致・実描画/採用未確認':'内蔵Near候補の原寸・型番・割当条件不一致/未確認',
+  dimensions:unknown?'寸法未確認':dimExact?'登録公称参考870×870×830一致（未採用）':'登録原寸不一致・試験モデル条件外',
+  rows,componentGeometryApproximate:true,trialVisualHold:true,placement:placementOK?'床置参考・支持対象外（階所有は実描画で確認）':'床置/支持条件未確認',
+  shape:f.assetPresetId===SAR_ES90_TRIAL.presetId&&f.shapeKey===SAR_ES90_TRIAL.shapeKey?'SAR-ES90FU 四面透明ガード・上開放静止参考':'試験専用型番・形状不一致',
+  reference:'SAR-ES90FU / v'+SAR_ES90_TRIAL.revision+' Near raw v1',
+  referenceNote:'視覚HOLD・隔離試験のみ。公称W870 D870 H830／開放静止参考モデル、冷却・温度・ガラス光学・追加占有・荷重・施工未確認。元惣菜予約の既存要求未充足。',
+  referenceConditionsMatch:false,dimensionStatus:unknown?'unknown':dimExact?'exact':'mismatch',
+  registrationStatus:matched?'matched':!instanceOK?'invalid':!t?.assetModelId?'unassigned':'invalid',
+  placementStatus:placementOK?'matched':'unconfirmed',
+  shapeStatus:f.assetPresetId===SAR_ES90_TRIAL.presetId&&f.shapeKey===SAR_ES90_TRIAL.shapeKey?'matched':'mismatch'};
+}
+
 export function inspectFixtureModelReference(fixture:Fixture,state:ModelState,context:PlacementContext={}):FixtureModelReferenceStatus|null {
+  const sarEs90=inspectSarEs90TrialReference(fixture,state);if(sarEs90)return sarEs90;
   const rcs612n=inspectRcs612nTrialReference(fixture,state);if(rcs612n)return rcs612n;
   if(!fixture.assetPresetId&&!fixture.fixtureTypeId)return null;
   const typeMatches=fixture.fixtureTypeId?state.fixtureTypes.filter(t=>t.id===fixture.fixtureTypeId):[];

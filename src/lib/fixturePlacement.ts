@@ -1,3 +1,5 @@
+import {SAR_ES90_TRIAL} from './sarEs90TrialDescriptor';
+import {referencesSarEs90Trial,rejectSarEs90TrialSupport} from './sarEs90TrialContract';
 import {RCS612N_TRIAL} from './rcs612nTrialDescriptor';
 import {referencesTrial,rejectTrialSupport} from './rcs612nTrialContract';
 import { FIXTURE_KINDS } from '../data/fixtures';
@@ -113,6 +115,7 @@ export function planFloorFixtureWallGap(fixture:Fixture, fixtures:readonly Fixtu
 }
 
 export function isSurfacePlaceable(fixture: Fixture): boolean {
+  if(referencesSarEs90Trial(SAR_ES90_TRIAL,fixture))return false;
   if(referencesTrial(RCS612N_TRIAL,fixture))return false;
   return !isMbk4Reference(fixture)&&!isMihl10Reference(fixture)&&!isMrs060Reference(fixture)&&!isNkb120Reference(fixture)&&!isVtb20Reference(fixture)&&!isMpr3Reference(fixture)&&!isMrycl06Reference(fixture)&&!isHr120btReference(fixture)&&!isTreWtNbReference(fixture)&&!isKzBoardReference(fixture)&&!isSar350tvcReference(fixture)&&!isBs096BgReference(fixture)&&!isCheckoutCutawayReference(fixture)&&!isCheckoutSmalltopReference(fixture)&&!isMgf18kReference(fixture)&&fixturePlacementMode(fixture) === 'surface';
 }
@@ -1199,6 +1202,7 @@ export function isColdWorktableFixture(fixture:Fixture):boolean {
  * body/deck D600 excludes 26mm front handle protrusion. Exact ID/dimensions only. */
 export type FixtureSupportPlane={x:number;y:number;width:number;depth:number;rotation:number;height:number;strict:boolean};
 export function fixtureSupportPlane(fixture:Fixture):FixtureSupportPlane|null {
+  if(referencesSarEs90Trial(SAR_ES90_TRIAL,fixture))return null;
   if(referencesTrial(RCS612N_TRIAL,fixture))return null;
   if(isMbk4Reference(fixture))return null;
   if(isMihl10Reference(fixture))return null;
@@ -1614,6 +1618,7 @@ export function findSupportFixture(fixtures: Fixture[], fixture: Fixture): Fixtu
 
 /** surface子・支持可能親・同階・実フットプリント包含・DAGを一括検証する。 */
 export function isValidFixtureSupport(fixtures: Fixture[], child: Fixture, support: Fixture): boolean {
+  if(rejectSarEs90TrialSupport(SAR_ES90_TRIAL,child,support))return false;
   if(rejectTrialSupport(RCS612N_TRIAL,child,support))return false;
   if(isMbk4Reference(child)||isMbk4Reference(support))return false;
   if(isMihl10Reference(child)||isMihl10Reference(support))return false;

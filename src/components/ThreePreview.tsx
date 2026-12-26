@@ -45,6 +45,9 @@ import { releaseShaderMaterialLease, SOFTWARE_SHADER_LEASE_CAP } from '../lib/sh
 import { stageAtomicNativePreview, validateNativeBatchPlan, verifyNativeBatchEvidence } from '../lib/atomicNativePreview';
 import { inspectExactAtomicRosterPilot, exactAtomicRosterPilotStillCurrent } from '../lib/exactAtomicRosterPilot';
 import { atomicRosterExperimentMode, nativeRosterTimingReceipt } from '../lib/atomicRosterExperiment';
+import {SAR_ES90_TRIAL} from '../lib/sarEs90TrialDescriptor';
+import {referencesSarEs90Trial,exactSarEs90TrialAdmission} from '../lib/sarEs90TrialContract';
+import {assertSarEs90TrialRoles} from '../lib/sarEs90TrialRoles';
 import {RCS612N_TRIAL} from '../lib/rcs612nTrialDescriptor';
 import {referencesTrial,exactTrialAdmission} from '../lib/rcs612nTrialContract';
 import {assertOpaqueTrialRoles} from '../lib/rcs612nTrialRoles';
@@ -19748,6 +19751,10 @@ export function createImportedFixtureRoot(
   const size = box.getSize(new THREE.Vector3());
   const targetHeight = fixture.height ?? type.height ?? 1;
   const verified = verifiedNativeScenes.get(source);
+  if(referencesSarEs90Trial(SAR_ES90_TRIAL,fixture)||verified?.presetId===SAR_ES90_TRIAL.presetId){
+    if(!exactSarEs90TrialAdmission(SAR_ES90_TRIAL,fixture,type,asset,verified,levels.map(l=>l.id),fixtures)||Math.abs(size.x-.87)>1e-4||Math.abs(size.y-.83)>1e-4||Math.abs(size.z-.87)>1e-4||Math.abs(box.min.y)>1e-4)throw Error('SAR-ES90FU 未採用試験: 原寸・型番・床・実GLB識別不一致');
+    assertSarEs90TrialRoles(SAR_ES90_TRIAL,object,'near');
+  }
   if(referencesTrial(RCS612N_TRIAL,fixture)||verified?.presetId===RCS612N_TRIAL.presetId){
     if(!exactTrialAdmission(RCS612N_TRIAL,fixture,type,asset,verified,levels.map(l=>l.id),fixtures)||Math.abs(size.x-1.825)>1e-4||Math.abs(size.y-1.2)>1e-4||Math.abs(size.z-.6)>1e-4||Math.abs(box.min.y)>1e-4)throw Error('RCS612N 未採用試験: 原寸・型番・床・実GLB識別不一致');
     assertOpaqueTrialRoles(RCS612N_TRIAL,object,'near');

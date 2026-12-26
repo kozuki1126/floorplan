@@ -1,3 +1,5 @@
+import {SAR_ES90_TRIAL} from './sarEs90TrialDescriptor';
+import {sarEs90TrialPriceNominal} from './sarEs90TrialContract';
 import type {Fixture,FixtureKind} from '../types';
 import {findAssetPreset,resolveAssetRenderProfile} from '../data/fixtureAssets';
 import {
@@ -39,8 +41,8 @@ export interface ManufacturerReferencePriceRecord {
  readonly taxScope:'ex-tax';
  readonly productScope:string;
 }
-function record(value:Omit<ManufacturerReferencePriceRecord,'checkedDateJst'|'taxScope'>):ManufacturerReferencePriceRecord{
- return Object.freeze({...value,registeredDimensionsMm:Object.freeze([...value.registeredDimensionsMm]) as readonly [number,number,number],checkedDateJst:MANUFACTURER_REFERENCE_DATE,taxScope:'ex-tax' as const});
+function record(value:Omit<ManufacturerReferencePriceRecord,'checkedDateJst'|'taxScope'>,checkedDateJst=MANUFACTURER_REFERENCE_DATE):ManufacturerReferencePriceRecord{
+ return Object.freeze({...value,registeredDimensionsMm:Object.freeze([...value.registeredDimensionsMm]) as readonly [number,number,number],checkedDateJst,taxScope:'ex-tax' as const});
 }
 const live='公式掲載価格確認';
 const hoshiIndexed='公式掲載資料の検索索引を確認（当日サイトメンテナンス）。現行見積ではない。';
@@ -69,9 +71,11 @@ export const MANUFACTURER_REFERENCE_PRICES:readonly ManufacturerReferencePriceRe
  record({presetId:MIHL10_PRESET_ID,manufacturer:'マルゼン',model:'MIHL-10',kind:'custom',registeredDimensionsMm:[600,765,1325],unitPriceExTaxYen:929000,priceSourceKind:'official-lineup-standard',sourceUrl:'https://www.maruzen-kitchen.co.jp/product/warmer-all/ih-stove/item-ih_rtcs_070/',sourceObservation:'2026-12-25 公式商品ページの標準プレート仕様・価格表、MIHL-10の税抜標準価格を確認。現行見積・在庫保証ではない。',productScope:'IHクリーンスープレンジMIHL-10標準プレート単体。公称本体600×750×450mm、総高H1325。前操作ノブ突出15mmは独立推定、登録参考D765（公称D750／設置寸法保証ではない）。標準プレート500角1口、水栓S・耐衝撃K別型、別売センサー・鍋・支持架台を含まない。加熱・電気・安全・支持・施工は未確認。'}),
  record({presetId:MRS060_PRESET_ID,manufacturer:'フクシマガリレイ株式会社',model:'MRS-060FWSR2-15',kind:'fridge',registeredDimensionsMm:[602,743.5,1500],unitPriceExTaxYen:992000,priceSourceKind:'official-lineup-standard',sourceUrl:'https://www.galilei.co.jp/products/search/?daibunrui_id=2&syobunrui_id=50&tyubunrui_id=5',sourceObservation:'2026-12-25 公式製品一覧の正確なR2-15型番・税抜標準価格を確認。個別製品ページに当該価格の掲載は確認できず。現行見積・在庫保証ではない。',productScope:'冷凍リーチインMRS-060FWSR2-15単体。公称600×650×1500mm（正面W602）、固定閉参考602×743.5×1500mm（胴D600＋後50＋前93.5）。開110°D1262・横227、調整H1510は資料値のみ。6棚・三重玻璃資料値、単一透過面参考。冷却・光学・開閉・電気・荷重・支持・施工未確認。'}),
  record({presetId:CHECKOUT_CUTAWAY_PRESET_ID,manufacturer:'ストア・エキスプレス',model:'61-830-2-1',kind:'counter',registeredDimensionsMm:[1200,600,900],unitPriceExTaxYen:92000,priceSourceKind:'official-sku-listing',sourceUrl:'https://www.store-express.com/shop/g/g61-830-2-1/',sourceObservation:'2026-12-25 公式SKUの検索取得本文に税抜92,000円（税込101,200円）を確認。価格保証・現行見積ではない。',productScope:'本体1台・白切欠き。公称・登録1200×600×900、スタッフ側左高天板H900／右低天板H750、段差150、可動棚3枚。閉引出・保管形状の静止参考のみ。POS、追加棚、前面台、送料、組立、支持、施工は別確認。'}),
+ record({presetId:SAR_ES90_TRIAL.presetId,manufacturer:SAR_ES90_TRIAL.maker,model:SAR_ES90_TRIAL.model,kind:'fridge',registeredDimensionsMm:[870,870,830],unitPriceExTaxYen:917000,priceSourceKind:'official-product-standard',sourceUrl:SAR_ES90_TRIAL.sourceUrl,sourceObservation:'メーカー現行公式税抜希望小売価格。旧公式873000円とは別。搬入・据付・工事・見積未確認。',productScope:'標準SKU単体、四面透明ガード・上開放・空参考。実占有/冷却/施工未認証。'},SAR_ES90_TRIAL.priceObservedJst)
 ]);
 const priceById=new Map(MANUFACTURER_REFERENCE_PRICES.map(r=>[r.presetId,r]));
 const strictNominalById:Readonly<Record<string,(f:Fixture)=>boolean>>=Object.freeze({
+ [SAR_ES90_TRIAL.presetId]:sarEs90TrialPriceNominal,
  [KZ1200_PRESET_ID]:kzDoubleNominal,[KZ1650_PRESET_ID]:kzDoubleNominal,
  [BW096_BG_PRESET_ID]:bwWidthVariantNominal,[BW156_BG_PRESET_ID]:bwWidthVariantNominal,
  [RT150_MNCJ_PRESET_ID]:rt150MncjNominal,[RTS90_PRESET_ID]:rts90Nominal,[HRF120_PRESET_ID]:hrf120Nominal,

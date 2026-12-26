@@ -57,7 +57,19 @@ describe('source-only checkout comparison',()=>{
   expect(checkoutReservationComparison(r,r.gaps.find(x=>x.key==='chilled')!,d.project,'original-layout','level_ground')).toBeNull();expect(panel(d,'chilled')).not.toContain('既製カウンター比較');
  });
  it('unimported KZ pilot not counted, other scenarios not offered, no new registry/counts/price records',()=>{
-  expect(BUSINESS_SAMPLE_CHOICES).toHaveLength(26);expect(BUSINESS_SAMPLE_CHOICES.some(s=>s.id==='convenience-kz-pilot')).toBe(false);
+  expect(BUSINESS_SAMPLE_CHOICES).toHaveLength(27);
+  // Preserve the original 26 scenario identities in order; SAR is a distinct non-checkout trial.
+  expect(BUSINESS_SAMPLE_CHOICES.slice(0,26).map(s=>s.id)).toEqual([
+   'cafe-compact', 'ramen-quick', 'bakery', 'convenience',
+   'apparel', 'mini-super', 'cafe-espresso', 'bakery-workline-width-variants',
+   'bakery-equipment-line', 'bakery-mixer-line', 'ramen-fryer-extension', 'apparel-smalltop-checkout',
+   'ramen-bs096-width-trial', 'convenience-open-chilled-trial', 'convenience-board-gondola-trial', 'bakery-tre-nb-width-trial',
+   'ramen-hr120bt-cold-access-trial', 'ramen-mrycl06-fixed-trial', 'bakery-mbk4-stand-trial', 'ramen-mihl10-reference-trial',
+   'convenience-mrs060-closed-freezer-trial', 'mini-super-mpr3-receiving-trial', 'ramen-vtb20-estimated-ticket-trial', 'bakery-nkb120-display-trial',
+   'apparel-cutaway-checkout', 'mini-super-rcs612n-bagging-trial',
+  ]);
+  expect(BUSINESS_SAMPLE_CHOICES[26]).toMatchObject({id:'mini-super-sar-es90fu-island-trial',fixtureCount:65,gapCount:9});
+  expect(BUSINESS_SAMPLE_CHOICES.some(s=>s.id==='convenience-kz-pilot')).toBe(false);
   const d=docFor(cvs[0]),r=d.project.planningReference!,g=r.gaps.find(g=>g.key==='cash')!,unimported=JSON.parse(legacyKz) as BusinessSampleManifest;expect(unimported.id).toBe('convenience-kz-pilot');
   expect(checkoutReservationComparison({...r,origin:{...r.origin,sampleId:unimported.id}},g,d.project,'original-layout','level_ground')).toBeNull();
   expect(S.smalltop.referenceMm).toEqual([1200,600,1100]);expect(S.flat.nominalMm).toEqual([1200,600,900]);expect(S.flat.referenceMm).toEqual([1200,600,910]);

@@ -370,6 +370,7 @@ export type FixtureShapeKey =
   | 'pos-checkout-lane-tower'
   | 'worktable-open'
   | 'cart-in-bagging-two-open-bays-reference'
+  | 'refrigerated-island-four-side-open-reference'
   | 'worktable-no-backguard-removable-slat-reference'
   | 'worktable-backguard-shelf-open'
   | 'worktable-backguard-shelf-open-width-variant'

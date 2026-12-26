@@ -137,9 +137,13 @@ const sandsberg = { presetId: 'ikea-sandsberg-09420394-black', revision: '0.1.0'
 const sandsbergChair = { presetId: 'ikea-sandsberg-chair-80605430-black', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 390, depth: 470, height: 770 }), placementMode: 'floor' as const };
 const teraoka104 = { presetId: 'teraoka-web3800p-g3-customer104', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 360, depth: 368, height: 332 }), placementMode: 'surface' as const };
 const panasonicLX = { presetId: 'panasonic-cslx903d2', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 799, depth: 385, height: 295 }), placementMode: 'wall' as const };
+const sarEs90Trial={presetId:'panasonic-sar-es90fu-four-side-open-island-reference',revision:'0.1.0',dimensionsMm:Object.freeze({width:870,depth:870,height:830}),placementMode:'floor' as const};
 const rcsTrial={presetId:'sanyoss-rcs612n-white-open-cart-in-reference',revision:'0.1.0',dimensionsMm:Object.freeze({width:1825,depth:600,height:1200}),placementMode:'floor' as const};
 const common = { fidelity: Object.freeze({ dimensions: 'manufacturer-listing-verified' }), coordinateSystem: Object.freeze({ anchor: 'support-plane-centered' }) };
 const VERIFIED_NATIVE_ASSETS: readonly VerifiedNativeAsset[] = Object.freeze([
+  Object.freeze({...common,...sarEs90Trial,lod:'near' as const,byteLength:138392,sha256:'d703322284e8aa13d0ac416e693bdbb3e952401249da42adc4b13990d2604629'}),
+  Object.freeze({...common,...sarEs90Trial,lod:'mid' as const,byteLength:70800,sha256:'0183b739032fc545b09e2b562f288662b8335deaec73b0c6c13998b65432d683'}),
+  Object.freeze({...common,...sarEs90Trial,lod:'far' as const,byteLength:29220,sha256:'4d6e563a85a499a7eb6f9125bd506df4e5a3496de79e169a2287576a5ed493eb'}),
   Object.freeze({ ...common,...rcsTrial,lod:'near' as const,byteLength:156036,sha256:'8abbdce6dfc6aaee9305d93e6c56acd0c58845e8b35e1e573ca3ed2158e45f35' }),
   Object.freeze({ ...common,...rcsTrial,lod:'mid' as const,byteLength:16024,sha256:'2ee53f56a52fb4d0b1d9b8bcc1f94af9721b54248fe9bf1a63ed686e607ef92d' }),
   Object.freeze({ ...common,...rcsTrial,lod:'far' as const,byteLength:14920,sha256:'16554bc79455aa10b1131103af3d59cdf41b8656621937f1735269de2d67c910' }),

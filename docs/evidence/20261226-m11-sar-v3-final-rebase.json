@@ -1,0 +1,380 @@
+{
+  "base": "/workspace/scratch/ccdb7c42ce26/sar-es90fu-disposable-fl-footer-v3-checkout-oracle-current",
+  "stage": "/workspace/scratch/ccdb7c42ce26/sar-fl-footer-m11-public-current",
+  "baseBuildIndexSha256": "ba3c9afc291463cdab954cd9f6fb1c2c7e77177ff12dfe904dfb662dfdc7661e",
+  "baseStatus": "SAR v3 checkout oracle only correction; full pending",
+  "previousM11Blob": "428e7051f4baf413055c974b11e5220384d16758",
+  "previousFLRebase": "96de4c9921852b821481f5b4058d1b61ed369f98",
+  "counts": {
+    "base": 913,
+    "candidate": 921,
+    "unchanged": 911,
+    "changed": 10
+  },
+  "m11Changes": [
+    {
+      "path": "src/components/TenantDepthConceptControls.tsx",
+      "before": {
+        "sha256": "024723edb5526a13111b9dc2bdd3359ab5a66ec7a03690e08b9863e4426088d4",
+        "git": "32ac911f2ad8f10e8040f3965371d60bed4ca520",
+        "bytes": 19810
+      },
+      "after": {
+        "sha256": "34191d5bd339fdd5980881ec86c1872467877988ead118dfcd4a3c74bb6699ec",
+        "git": "3140821f68022db9c7436d85251dd8ceb7d62ef0",
+        "bytes": 20108
+      }
+    },
+    {
+      "path": "src/components/TenantEntranceRevealControls.test.tsx",
+      "before": null,
+      "after": {
+        "sha256": "37cf111def4664a84aef8d10b09a07b005240172ebf8cd5afcbb93dafe0f817d",
+        "git": "516a7b38f3f02f5bb544c7e1210e144a0fd3f529",
+        "bytes": 2272
+      }
+    },
+    {
+      "path": "src/components/TenantEntranceRevealControls.tsx",
+      "before": null,
+      "after": {
+        "sha256": "98eac59175dc52cf33dbd8ae11e3c0985c2729362dce694b3ecb597d5db46483",
+        "git": "c382c9b10483a84683cfbf6115d02ff9f5bcc65b",
+        "bytes": 7949
+      }
+    },
+    {
+      "path": "src/components/ThreePreview.tsx",
+      "before": {
+        "sha256": "acae09bd53e07112720a531ba7409e7b57fb9faebe1fc37068dfc1baa7590095",
+        "git": "3a384b591b3128abf0437e207236093ad8c8442f",
+        "bytes": 1413102
+      },
+      "after": {
+        "sha256": "66d7f05fd4ef0db2ecaebfb0a818697bea9ffe3bd79953621e99cd2652d2afd2",
+        "git": "cda86447619d41ceeda953b034a03d0762c8e96e",
+        "bytes": 1420597
+      }
+    },
+    {
+      "path": "src/lib/tenantDepthEntranceRevealAdmission.ts",
+      "before": null,
+      "after": {
+        "sha256": "38f122ddaa1319c840ceda1a71fa12471012f9f6c277d6d5d7b5f05bca3c8baf",
+        "git": "a34c0fe5014192951fe912fe813ecace747ecf7a",
+        "bytes": 15343
+      }
+    },
+    {
+      "path": "src/lib/tenantDepthEntranceRevealOpaqueClip.test.ts",
+      "before": null,
+      "after": {
+        "sha256": "918ab281c9c964379094df5ff72751be5560042ed3775f9cf20603c7170f145b",
+        "git": "385630c50f38d539e11f1dc9abf06aebc80bd189",
+        "bytes": 12378
+      }
+    },
+    {
+      "path": "src/lib/tenantDepthEntranceRevealOpaqueClip.ts",
+      "before": null,
+      "after": {
+        "sha256": "a8619e7042ea8a3c9f731bf632a3d8ed36fcd7af61fa9e5c9bb14cb778510362",
+        "git": "4cb4be93bbfc9a3ddd0c5ccf363bcb4c6ec0e47a",
+        "bytes": 12327
+      }
+    },
+    {
+      "path": "src/lib/tenantDepthEntranceRevealScene.test.ts",
+      "before": null,
+      "after": {
+        "sha256": "1b4b61d9f1e5fa4aa12a47568bf0a1a1ddf4613065b3b6009206c58a105d9c86",
+        "git": "0cd5d364f6a9f3d3b24b5d365785d0ac73695de3",
+        "bytes": 18101
+      }
+    },
+    {
+      "path": "src/lib/tenantDepthEntranceRevealScene.ts",
+      "before": null,
+      "after": {
+        "sha256": "9d9cb62cb2a86d1dfcf5ecabe29abdac9580559316b29b92724b06f3e99e0823",
+        "git": "067e71762bec622004b0056fca207ee4c6706fa2",
+        "bytes": 7170
+      }
+    },
+    {
+      "path": "src/lib/useTenantEntranceRevealPreparation.ts",
+      "before": null,
+      "after": {
+        "sha256": "4cf2924273400829166fe372dfef8dc4c09aefa1ccb86c7a8fbfa305f72eea59",
+        "git": "ab1f13a086fb0c7f0a21805a1aa63f4bdb70f067",
+        "bytes": 3606
+      }
+    }
+  ],
+  "sarSrcDeltaPreserved": [
+    {
+      "path": "src/assets/builtin/panasonic-sar-es90fu-four-side-open-island-reference-v0.1.0-far.glb",
+      "hash": {
+        "sha256": "4d6e563a85a499a7eb6f9125bd506df4e5a3496de79e169a2287576a5ed493eb",
+        "git": "790dc06d13ae3c9af363dd5fd153a58afa4e15a0",
+        "bytes": 29220
+      }
+    },
+    {
+      "path": "src/assets/builtin/panasonic-sar-es90fu-four-side-open-island-reference-v0.1.0-mid.glb",
+      "hash": {
+        "sha256": "0183b739032fc545b09e2b562f288662b8335deaec73b0c6c13998b65432d683",
+        "git": "16901b78cf8d25fb57607a42adc0d9978028822d",
+        "bytes": 70800
+      }
+    },
+    {
+      "path": "src/assets/builtin/panasonic-sar-es90fu-four-side-open-island-reference-v0.1.0-near.glb",
+      "hash": {
+        "sha256": "d703322284e8aa13d0ac416e693bdbb3e952401249da42adc4b13990d2604629",
+        "git": "d71046c5ec448f0117acc0e73219277ca5871608",
+        "bytes": 138392
+      }
+    },
+    {
+      "path": "src/components/Inspector.tsx",
+      "hash": {
+        "sha256": "c08808c971e7cde40cd103931bfe067c3f79a9cd2c79376b179182479d44c833",
+        "git": "a9bcedcfa82c0edbb9e494d1cdd66b1c84af2a2f",
+        "bytes": 209326
+      }
+    },
+    {
+      "path": "src/data/fixtureAssets.ts",
+      "hash": {
+        "sha256": "8c6ce3e62fe12ce231ef5bb84ad553532c541b854649c65977f4b78ab294fca7",
+        "git": "e322ff143d343dd77fac7737715850f27d5f2914",
+        "bytes": 118439
+      }
+    },
+    {
+      "path": "src/lib/builtinAssets.ts",
+      "hash": {
+        "sha256": "b8f016483de1dcca3e69401d8385e369c47b3af4f835c405c81009d5298e6398",
+        "git": "13a5c1d98969aaf4ce61f9a6494fc7696ec16f6c",
+        "bytes": 58405
+      }
+    },
+    {
+      "path": "src/lib/businessSampleLibrary.test.ts",
+      "hash": {
+        "sha256": "e0912a430f3b2d6e3ec69c3db5dff8732fb7fa3f500327f66e9cde94260d2971",
+        "git": "df2b7ccfd12c6e6bb35e3e0be17790e29c7748c8",
+        "bytes": 9648
+      }
+    },
+    {
+      "path": "src/lib/businessSampleLibrary.ts",
+      "hash": {
+        "sha256": "1f14f46599f719d8b1d64c7a2722840bdfb5325c739fa4c1a7f9217677bccf80",
+        "git": "775c27a4d9a373448ba3e95649c3eb741be7d088",
+        "bytes": 4657
+      }
+    },
+    {
+      "path": "src/lib/fixtureModelStatus.ts",
+      "hash": {
+        "sha256": "c0ff6418d579c9beee176ae36658309da64234cc6811dd5df09f33780704f32c",
+        "git": "4ad2b8363eeabb9858128e729147a7795c902972",
+        "bytes": 77281
+      }
+    },
+    {
+      "path": "src/lib/fixturePlacement.ts",
+      "hash": {
+        "sha256": "f49d5f33246f4af408f326fbbd72537c035a0e14b40132ade4b604610466cc47",
+        "git": "66ddbd620342a564e8753ea58a4d0c268e92bfed",
+        "bytes": 159443
+      }
+    },
+    {
+      "path": "src/lib/manufacturerReferenceBudget.test.tsx",
+      "hash": {
+        "sha256": "426b039a2b5df375f7638922c8392f1b3c73069cc8319ff9e78137454ec50351",
+        "git": "8f2101799ee86c305c46252bf3952eea06c8995a",
+        "bytes": 76696
+      }
+    },
+    {
+      "path": "src/lib/manufacturerReferenceBudget.ts",
+      "hash": {
+        "sha256": "bc94e6cfc474cb8bfda09408daa4bca17c476164d9ff792e4b7b508b44b4816c",
+        "git": "21a2ebde5f4ebfd9bf7055a1a6da6d1be09c61cd",
+        "bytes": 23701
+      }
+    },
+    {
+      "path": "src/lib/rcs612nAppTrial.test.ts",
+      "hash": {
+        "sha256": "3390f64d3ee2ac6596354967941d599ee945d02b86a6c560450bb54d6825d48b",
+        "git": "2c958f507518641e135d0f26953572d24d81dfbc",
+        "bytes": 9365
+      }
+    },
+    {
+      "path": "src/lib/sarEs90AppTrial.test.ts",
+      "hash": {
+        "sha256": "c6919bc8555edec776e9e658c8bf839ddaba8f4e6fde81e3b288e7e972a76a77",
+        "git": "36e7fef2d8ba85410a5fcd50d9185904136f21d0",
+        "bytes": 7585
+      }
+    },
+    {
+      "path": "src/lib/sarEs90TrialContract.ts",
+      "hash": {
+        "sha256": "7c9b955ff73517043a3688523897d354aa1d9d4002d44511e43c2ab08ac3eb43",
+        "git": "7dc9700f2dabb190ddb4936eb086f46e1183f6e9",
+        "bytes": 2675
+      }
+    },
+    {
+      "path": "src/lib/sarEs90TrialDescriptor.ts",
+      "hash": {
+        "sha256": "df12137fcf162dac1e518069d18fe80b17d4111f817a083141699cae48e76782",
+        "git": "4dbfb0a68be8afecacfa26c0aeca03f17f6a0bcc",
+        "bytes": 6234
+      }
+    },
+    {
+      "path": "src/lib/sarEs90TrialRoles.ts",
+      "hash": {
+        "sha256": "f540fe4dfdec4fddbc002b7032aa37034c26580c2fb547360ba775e38208a747",
+        "git": "d0cdb2dac09eeb854e37dbe243be07c18135afd8",
+        "bytes": 1743
+      }
+    },
+    {
+      "path": "src/lib/storage.ts",
+      "hash": {
+        "sha256": "005bbf01622b6ca1b8281e3aa53daa4cc9072430033359e1556773a405c0891c",
+        "git": "5782adfbe7fb38d947a00f9ddded3e7eea69d7a0",
+        "bytes": 53670
+      }
+    },
+    {
+      "path": "src/lib/verifiedImportRegistry.ts",
+      "hash": {
+        "sha256": "1612f579ee59bdd33879a7fa1958751eddec9a67b707e27e726237c39aef6b9a",
+        "git": "4bc90079a9b07441836e0d61842dbf3cd65e1f88",
+        "bytes": 90969
+      }
+    },
+    {
+      "path": "src/types.ts",
+      "hash": {
+        "sha256": "81b69ce49447b4eff271b165d3803d729aff373d2e4959cdf98f8b8466725551",
+        "git": "04fe0cbabe13ae5db81da4bd3601b6e6ea458b9c",
+        "bytes": 27692
+      }
+    }
+  ],
+  "threePreviewMerge": {
+    "base": {
+      "sha256": "91580bab647d523c4e5c6794b8df32c75fe0483ea6efd0258fe912e95e369d07",
+      "git": "922dc37230865cdd1e88f7463c94c980cf278918",
+      "bytes": 1412411
+    },
+    "sar": {
+      "sha256": "acae09bd53e07112720a531ba7409e7b57fb9faebe1fc37068dfc1baa7590095",
+      "git": "3a384b591b3128abf0437e207236093ad8c8442f",
+      "bytes": 1413102
+    },
+    "m11": {
+      "sha256": "7877c8b2d6f888bef10563be48203ac91e5962dba1af528f82c745e19956700a",
+      "git": "cdd3b1ae4aaa9ec16857f3420afe6053fb60def2",
+      "bytes": 1419906
+    },
+    "merged": {
+      "sha256": "66d7f05fd4ef0db2ecaebfb0a818697bea9ffe3bd79953621e99cd2652d2afd2",
+      "git": "cda86447619d41ceeda953b034a03d0762c8e96e",
+      "bytes": 1420597
+    },
+    "bothOrderExact": true,
+    "inverseM11RestoresSARExact": true,
+    "inverseSARRestoresM11Exact": true,
+    "intersectionOnly": "src/components/ThreePreview.tsx"
+  },
+  "rootAppAndCss": [
+    {
+      "path": "src/App.tsx",
+      "hash": {
+        "sha256": "25f535b9d02c351a20779f620fc304e534cdd9404d592ac81609154a461ff923",
+        "git": "0bafa2f19ab91f906dbf2bed677adf1422547576",
+        "bytes": 223380
+      }
+    },
+    {
+      "path": "src/styles.css",
+      "hash": {
+        "sha256": "6428962dee6894f16be7b94461d5101927888e9b0b023c88e19ece75e898ec90",
+        "git": "c853bcc5f1ba3e7483efef93cc31fdd48e151849",
+        "bytes": 99476
+      }
+    }
+  ],
+  "runners": {
+    "run_m11_public_actual_v4.py": {
+      "sha256": "179f0d103237ae67ce038c135fdb80b1eb657d33ccefe0998f0e73f9944ec515",
+      "git": "ae7ee6d755e4660ff975c06b22f7d1c99678edab",
+      "bytes": 25134
+    },
+    "run_m11_public_actual_v5_closeup.py": {
+      "sha256": "61ba4bd44e82bac0e45b9caf446f80b06841449558926f381af3c669b3c6e11d",
+      "git": "9ef94447a1b13eba3c53872171ce6db1b2dc978f",
+      "bytes": 25765
+    }
+  },
+  "fixturePins": {
+    "m11-E-offset-centerline.json": {
+      "sha256": "af1126431d047ca92a00aa78b3c00d68bf16dd10d62facb1ff779e607d603350",
+      "git": "d057f86d3960e66e2807526d106716031a8ce45d",
+      "bytes": 6818
+    },
+    "m11-F-opening-mismatch.json": {
+      "sha256": "1ee9c7adf5d4e67348de7ca54d74fe4bb69d0f98cc6ace9ff296eae9b3004aaf",
+      "git": "33ce46bb02dae4b577f3ea94c49205aab4a608bc",
+      "bytes": 6810
+    },
+    "m11-B-t300.json": {
+      "sha256": "3dfd7cc2e8d92839b4df95b5cfe8a51e72c8b6146edf5cefd1aa31c2846931c6",
+      "git": "4077932e43239ac8cbec618d2c48d48d8ae02b6b",
+      "bytes": 6807
+    },
+    "m11-A-t120.json": {
+      "sha256": "beb714961632db71e4df04f8519f0727226c91bf67e6e6ba36b1b2ea9e030174",
+      "git": "48e8eae9f680e823f622e0d3f0fcc0a248be9c0e",
+      "bytes": 6808
+    },
+    "m11-C-old-glass.json": {
+      "sha256": "4424f81000d34f5c1153eac0d54eb88edf5381b42f47be5024705e70a5738d5e",
+      "git": "239f0cc0989300e2b097ec2f86e0b891fc5b10f1",
+      "bytes": 6580
+    },
+    "m11-D-sign-overlap.json": {
+      "sha256": "5ba0c9b83b922cb4b3fee23066dd1cc38829be20b021f7bd2a4a52aa396ef83c",
+      "git": "7a0a3dac088df3dcc6d67b076419fa70fa678315",
+      "bytes": 6991
+    }
+  },
+  "scope": "exact inherited v3 test-only correction. Preserved previous source and receipt. Combined execution still pending.",
+  "previousSARCombinedReceipt": "7bd681aecc26d3dacf598186fb412cedac448a8a",
+  "inheritedV3OracleOnly": {
+    "path": "src/components/CheckoutReservationComparison.test.tsx",
+    "previous": {
+      "sha256": "7c6ff15f2e256648b9c3b51f7477ddffe4d629e38cc140e6f3cd322878371284",
+      "git": "0b0716a68ff3a299c2057b5dc2e94ff4f53b2d7f",
+      "bytes": 7587
+    },
+    "final": {
+      "sha256": "ee585f71d57a95e22fbd2dc0056577151e1d54c3e63f748b71cad9881d2f756b",
+      "git": "356a19fbd8a89d3333044b1843c931c5c388a57b",
+      "bytes": 8598
+    },
+    "onlyChangedInM11Stage": true
+  }
+}
