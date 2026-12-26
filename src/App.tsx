@@ -1039,7 +1039,7 @@ export default function App() {
     requestAnimationFrame(() => focusables()[0]?.focus({ preventScroll: true }));
     const containFocus = (event: KeyboardEvent) => {
       // The nested native modal owns Escape and Tab focus; leave the parent drawer open.
-      if ((event.key === 'Escape' || event.key === 'Tab') && document.querySelector('dialog.tenant-frontage-dialog[open],dialog.tenant-frontage-workbench[open],dialog.tenant-concept-dialog[open],dialog.ventilation-authoring-dialog[open],dialog.tc-author-dialog[open],dialog.dimension-reference-app-dialog[open]')) return;
+      if ((event.key === 'Escape' || event.key === 'Tab') && document.querySelector('dialog.tenant-frontage-dialog[open],dialog.tenant-frontage-workbench[open],dialog.tenant-concept-dialog[open],dialog.ventilation-authoring-dialog[open],dialog.tc-author-dialog[open],dialog.dimension-reference-app-dialog[open],dialog.custom-plate-reference-dialog[open]')) return;
       if (event.key === 'Escape') {
         // A nonempty catalog query clears first; an empty query still closes
         // the drawer. Do not steal an IME's native cancel/composition event.
@@ -2937,7 +2937,7 @@ export default function App() {
   useEffect(() => {
     const handler = (event: KeyboardEvent) => {
       if(tenantConceptActiveRef.current)return; // Read-only conceptual renderer lease.
-      if(document.querySelector('dialog.ventilation-authoring-dialog[open],dialog.tc-author-dialog[open],dialog.dimension-reference-app-dialog[open]'))return; // Local draft owns keyboard; no parent fixture/history shortcuts.
+      if(document.querySelector('dialog.ventilation-authoring-dialog[open],dialog.tc-author-dialog[open],dialog.dimension-reference-app-dialog[open],dialog.custom-plate-reference-dialog[open]'))return; // Local draft owns keyboard; no parent fixture/history shortcuts.
       const target = event.target as HTMLElement | null;
       if (target && (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName))) return;
       const insideCanvas = Boolean(target?.closest('.editor2d-svg, .three-canvas'));

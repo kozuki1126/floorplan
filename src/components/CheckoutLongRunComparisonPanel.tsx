@@ -1,4 +1,5 @@
 import type {CheckoutLongArithmeticRow,CheckoutLongRunReadout} from '../lib/checkoutLongRunComparison';
+import {CheckoutCustomPlateReferenceEntry,type CheckoutCustomPlateEntryContext} from './CheckoutCustomPlateReferenceDialog';
 
 const summaryStyle={boxSizing:'border-box' as const,minHeight:44,padding:'10px 0',lineHeight:1.45,cursor:'pointer'};
 const signed=(x:number)=>x<0?'−'+Math.abs(x):x>0?'+'+x:'0';
@@ -38,14 +39,14 @@ function arithmetic(row:CheckoutLongArithmeticRow){
 }
 /** Optional reference only: no authoring action, no quantity/cost integration,
  * no actual arrangement, coupled fixture or physical-fit claim. */
-export function CheckoutLongRunComparisonPanel({readout:r}:{readout:CheckoutLongRunReadout}){
+export function CheckoutLongRunComparisonPanel({readout:r,customPlateContext}:{readout:CheckoutLongRunReadout;customPlateContext?:CheckoutCustomPlateEntryContext}){
  if(r.state==='hold')return <p data-role="checkout-long-run-comparison" data-state="hold" role="status">現図との原本照合HOLD・比較を保留。</p>;
  const main=r.rows[0];
  return <section data-role="checkout-long-run-comparison" data-state={r.state} aria-label="長尺カウンターの公称寸法比較（参考）" style={{marginTop:6,minWidth:0,overflowWrap:'anywhere'}}>
   <details data-role="checkout-long-run-details">
    <summary style={summaryStyle}><strong>長尺カウンター比較（参考）</strong></summary>
    <p data-role="long-checkout-original-scope" style={{margin:'4px 0'}}><strong>元の仮予約 W {r.gapMm[2]} × D {r.gapMm[3]} mm</strong><br/>差は仮予約−製品公称。組合せは寸法の加算例で、連結・端部・作業空間は未確認。</p>
-   <div data-role="long-checkout-primary-arithmetic">{arithmetic(main)}</div>
+   <div data-role="long-checkout-primary-arithmetic">{arithmetic(main)}{customPlateContext&&r.scope==='bakery-3500'&&<CheckoutCustomPlateReferenceEntry context={customPlateContext}/>}</div>
    <p data-role="long-checkout-joint-boundary" style={{margin:'5px 0'}}>仮の継ぎ目はメーカー指定ではありません。0の差も設置可能を意味しません。</p>
    <div data-role="long-checkout-primary-stock" aria-label="主比較の製品資料">
     <strong>{r.source.manufacturer}／実在する別型番 A・B・C</strong>

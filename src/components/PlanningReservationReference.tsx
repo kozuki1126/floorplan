@@ -117,7 +117,7 @@ export function PlanningReservationPanel({reference,status,project,activeLevelId
     {selected.candidateReference&&!spfReference&&<p>参考候補：{selected.candidateReference.label}（登録・配置なし）</p>}
     {spfReference&&<Spf120PlanningDossier key={reference.origin.sourceVersion+':'+selected.key} readout={spfReference}/>}
     {noodleReference&&<NoodlePlanningComparisonPanel key={reference.origin.sourceVersion+':'+selected.key} readout={noodleReference}/>}
-    {longCheckoutReference&&<CheckoutLongRunComparisonPanel key={reference.origin.sourceVersion+':'+selected.key} readout={longCheckoutReference}/>}
+    {longCheckoutReference&&<CheckoutLongRunComparisonPanel key={reference.origin.sourceVersion+':'+selected.key} readout={longCheckoutReference} customPlateContext={mbcoDocument&&mbcoDocument.project.id===project.id&&JSON.stringify(mbcoDocument.project.planningReference)===JSON.stringify(sanitizePlanningReference(reference))?{document:mbcoDocument,visible,activeLevelId,selectedGapKey:selected.key}:undefined}/>}
     {mbcoReference&&mbcoDocument&&mbcoDocument.project.id===project.id&&JSON.stringify(mbcoDocument.project.planningReference)===JSON.stringify(sanitizePlanningReference(reference))&&selected&&(selected.key==='oven'||selected.key==='oven-proofer-assembly')&&<Mbco4eDimensionalPreviewPanel key={reference.origin.sourceVersion+':'+selected.key+':'+activeLevelId} document={mbcoDocument} activeLevelId={activeLevelId} gapKey={selected.key}/>}
     {mbcoReference&&<Mbco4ePlanningDossier reference={mbcoReference} assemblyReadout={assemblyReadout} catalogComparison={catalogComparison} pairReadout={pairReadout}/>}
     {checkoutComparison&&<CheckoutReservationComparison readout={checkoutComparison}/>}
