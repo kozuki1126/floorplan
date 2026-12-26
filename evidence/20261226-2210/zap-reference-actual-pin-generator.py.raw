@@ -1,0 +1,19 @@
+"""Static exact source+dist A/B pin for ZAP independent dual-body source-only sibling candidate. No build/browser."""
+import argparse,hashlib,json
+from pathlib import Path
+p=argparse.ArgumentParser();p.add_argument('--base',type=Path,required=True);p.add_argument('--candidate',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args()
+A,B=a.base.resolve(),a.candidate.resolve()
+h=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+def inv(root,dirs):return {str(f.relative_to(root)):h(f)for d in dirs for f in(root/d).rglob('*')if f.is_file()}
+aa,bb=inv(A,['src','assets','scripts','public']),inv(B,['src','assets','scripts','public'])
+expected={'src/components/PlanningReservationReference.tsx':'33303fa78b9248eb0a1f744f74e7ded84c34d051cc90d0e65f26dd7b73a60ba0','src/components/ZapDualBodyArithmeticReference.tsx':'d92dd437d9c02615234fad542a83d8c5081f8b08026aaf16e24b68037a6868b2','src/components/ZapDualBodyArithmeticReference.test.tsx':'b4046aeadb69c90c2fab4abbef78392ddd2df5b344c8de3331adce9e1ff6fe90'}
+pre={'src/components/PlanningReservationReference.tsx':'ef21f20de0bb2d04fde17b5c4d2757424d1e356135be98e4569e23e41b8de32c','src/components/ZapDualBodyArithmeticReference.tsx':None,'src/components/ZapDualBodyArithmeticReference.test.tsx':None}
+diff={k for k in aa.keys()|bb.keys()if aa.get(k)!=bb.get(k)}
+assert diff==set(expected),(sorted(diff),sorted(set(expected)))
+assert all(bb[k]==v for k,v in expected.items()) and all(aa.get(k)==v for k,v in pre.items())
+for f in ('index.html','package.json','package-lock.json','tsconfig.app.json','tsconfig.json','tsconfig.node.json','vite.config.ts'):
+ assert h(A/f)==h(B/f),f
+ad,bd=inv(A,['dist']),inv(B,['dist']);assert ad['dist/index.html']=='879a730600dd0f2f4ccac0d2b80021ca65fd2c8e30e341d776c6b6e63034f01a' and bd['dist/index.html']=='e3c9875845127b12dc55963c7f547fd9fe5a70a78f696e800982d5e85ca40a6e' and ad!=bd
+chrome=A.parent/'restore-browser/chromium/chromium';assert h(chrome)=='78af8b346e62fd075f14f898754c867a217302095cac0efb5560f9307aff3121'
+receipt={'base':str(A),'candidate':str(B),'baseBuild':ad['dist/index.html'],'candidateBuild':bd['dist/index.html'],'baselineFiles':aa,'candidateFiles':bb,'baselineDist':ad,'candidateDist':bd,'sourceDiff':sorted(diff),'browserSHA':h(chrome),'browserVersion':'158.0.8127.0'}
+assert not a.out.exists();a.out.write_text(json.dumps(receipt,indent=2,sort_keys=True)+'\n');print(h(a.out))

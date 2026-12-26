@@ -1,0 +1,218 @@
+"""Strict ZAP independent dual-body source arithmetic sibling A0/B/A1; original KZ guard preserved, 4 mini and 4 CVS originals. No model registration, fit, placement, assembly, quantities or price changes."""
+import argparse,hashlib,json,re,functools,http.server,socketserver,threading,sys,csv,io,struct
+from pathlib import Path
+from playwright.sync_api import sync_playwright,expect
+CASES=json.loads("{\"convenience\":[30,0,5,5,4,\"assets/samples/business-samples-linked.json\",\"f02cc25d04545c9cd7658cc85e218a54cafd0b057c008221e79a7c17e6c3ce15\",\"manifest-v1-fnv32-216d5a91-8477\",\"cvs-gondola-no-frame\",3],\"convenience-open-chilled-trial\":[39,1,4,5,4,\"assets/samples/convenience-open-chilled-trial.json\",\"e8f5be90476483cce44b9d3be847641edbed3abda8cd0fa307fa11f478308b3a\",\"manifest-v1-fnv32-541cc0b7-11275\",\"cvs-gondola-no-frame\",2],\"convenience-board-gondola-trial\":[33,2,4,5,4,\"assets/samples/convenience-board-gondola-trial.json\",\"ed330ea305667fdc95e9059fc49e746bb877ea0fc5bf53e9d68cd915bca951f8\",\"manifest-v1-fnv32-865d7740-10883\",\"cvs-gondola-no-frame\",2],\"convenience-mrs060-closed-freezer-trial\":[34,3,4,5,4,\"assets/samples/convenience-mrs060-closed-freezer-trial.json\",\"be1d94e3789073aa79e39459c2af8a7a4143e8653d75b4ffa9cea961297eca44\",\"manifest-v1-fnv32-4ddd69f1-11961\",\"cvs-gondola-no-frame\",2],\"mini-super\":[60,0,9,8,5,\"assets/samples/business-samples-linked.json\",\"f02cc25d04545c9cd7658cc85e218a54cafd0b057c008221e79a7c17e6c3ce15\",\"manifest-v1-fnv32-fd562651-16065\",\"mini-endcap-no-frame\",7],\"mini-super-mpr3-receiving-trial\":[61,1,9,8,5,\"assets/samples/mini-super-mpr3-receiving-trial.json\",\"bcef20ef18c0bc385049d137e475de727c5dc70aad1c73312556c1e6563b144d\",\"manifest-v1-fnv32-dc4acaab-17037\",\"mini-endcap-no-frame\",7],\"mini-super-rcs612n-bagging-trial\":[63,2,9,8,5,\"assets/samples/mini-super-rcs612n-bagging-trial.json\",\"519904ec2ef9f7aa805003a9470f38462d9dea9a234b25e90161aba16bf69e59\",\"manifest-v1-fnv32-20d2fe7c-18169\",\"mini-endcap-no-frame\",7],\"mini-super-sar-es90fu-island-trial\":[65,3,9,8,5,\"assets/samples/mini-super-sar-es90fu-island-trial.json\",\"5c26d257661924e07dbd88eaf610b5b7fe0ced8e9c84ced62388946ee993f64a\",\"manifest-v1-fnv32-990182d5-19351\",\"mini-endcap-no-frame\",7]}")
+BROWSER_SHA='78af8b346e62fd075f14f898754c867a217302095cac0efb5560f9307aff3121'
+P=argparse.ArgumentParser();P.add_argument('--lane',choices=['A0','B','A1'],required=True);P.add_argument('--source-root',type=Path,required=True);P.add_argument('--dist',type=Path,required=True);P.add_argument('--expected-build-sha',required=True);P.add_argument('--pin',type=Path,required=True);P.add_argument('--baseline-receipt',type=Path);P.add_argument('--baseline-receipt-sha');P.add_argument('--width',type=int,choices=[320,390,1281,1440],required=True);P.add_argument('--case',choices=['all','representative',*CASES],default='representative');P.add_argument('--controls',action='store_true',help='additional public negative/legacy control probes; not full output proof for these four extra samples');P.add_argument('--out',type=Path,required=True);P.add_argument('--chrome',default='/workspace/scratch/ccdb7c42ce26/restore-browser/chromium/chromium');a=P.parse_args()
+D=a.source_root.resolve();dist=a.dist.resolve();O=a.out.resolve()
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+pin=json.loads(a.pin.read_text());BASE_BUILD=pin['baseBuild'];CANDIDATE_BUILD=pin['candidateBuild']
+assert BASE_BUILD=='879a730600dd0f2f4ccac0d2b80021ca65fd2c8e30e341d776c6b6e63034f01a' and CANDIDATE_BUILD=='e3c9875845127b12dc55963c7f547fd9fe5a70a78f696e800982d5e85ca40a6e'
+pinKey='candidate'if a.lane=='B'else'baseline'
+build=CANDIDATE_BUILD if a.lane=='B' else BASE_BUILD
+assert str(D)==pin['candidate'if a.lane=='B'else'base'] and dist.parent==D and sha(dist/'index.html')==a.expected_build_sha==build
+assert sha(Path(a.chrome))==BROWSER_SHA==pin['browserSHA']
+assert set(pin['sourceDiff'])=={'src/components/PlanningReservationReference.tsx','src/components/ZapDualBodyArithmeticReference.tsx','src/components/ZapDualBodyArithmeticReference.test.tsx'}
+COMMON_SOURCE_SHA=hashlib.sha256(json.dumps({k:v for k,v in pin['baselineFiles'].items()if k not in pin['sourceDiff']},sort_keys=True,separators=(',',':')).encode()).hexdigest()
+def inventory(dirs):return {str(f.relative_to(D)):sha(f)for k in dirs for f in (D/k).rglob('*')if f.is_file()}
+def pinned():return inventory(['src','assets','scripts','public'])==pin[pinKey+'Files'] and inventory(['dist'])==pin[pinKey+'Dist']
+assert pinned()
+for n,m,g,z,rr,p,hash_,ver,scope,rectcount in CASES.values():assert sha(D/p)==hash_
+assert sha(D/'src/components/KzLinkedReservationComparisonPanel.tsx')=='b1879409702aff4750def5ac756acf1b859c664c2049bf645ef15ffef420eebf' and sha(D/'src/lib/kzLinkedReservationComparison.ts')=='00dd55178b6dad716b91ac4965f47b72d2c9131e8b5773c8923f9d423aa603fd'
+source_paths=re.findall(r"from '../../(assets/samples/[^']+)\?raw'",(D/'src/lib/businessSampleLibrary.ts').read_text());manifest={}
+for p in source_paths:
+ v=json.loads((D/p).read_text())
+ for s in v.get('scenes',[v]):assert s['id']not in manifest;manifest[s['id']]=s
+EXPECTED_MENU=['cafe-compact','ramen-quick','bakery','convenience','apparel','mini-super','cafe-espresso','bakery-workline-width-variants','bakery-equipment-line','bakery-mixer-line','ramen-fryer-extension','apparel-smalltop-checkout','ramen-bs096-width-trial','convenience-open-chilled-trial','convenience-board-gondola-trial','bakery-tre-nb-width-trial','ramen-hr120bt-cold-access-trial','ramen-mrycl06-fixed-trial','bakery-mbk4-stand-trial','ramen-mihl10-reference-trial','convenience-mrs060-closed-freezer-trial','mini-super-mpr3-receiving-trial','ramen-vtb20-estimated-ticket-trial','bakery-nkb120-display-trial','apparel-cutaway-checkout','mini-super-rcs612n-bagging-trial','mini-super-sar-es90fu-island-trial']
+assert set(manifest)==set(EXPECTED_MENU) and len(manifest)==27
+selection=list(CASES)if a.case=='all'else['convenience','mini-super']if a.case=='representative'else[a.case]
+for sid,(n,m,gcount,zcount,rcount,p,hash_,ver,scope,rectcount)in CASES.items():
+ s=manifest[sid];cvs=scope=='cvs-gondola-no-frame';key='gondola'if cvs else'endcap';g=next(g for g in s['gaps']if g['key']==key)
+ assert (len(s['fixtures']),len(s['gaps']),len(s['zones']),len(s['routes']),len(s.get('planningMemos',[])),sum('requiredRectMm'in g for g in s['gaps']))==(n,gcount,zcount,rcount,m,rectcount)
+ assert s['footprintMm']==([12000,10000]if cvs else[18000,20000])and s['ceilingHeightMm']==(2600 if cvs else 3500)
+ assert g['backlogIds']==['BL-001','BL-002','BL-003','BL-027']and g['placementState']=='unplaced'and 'requiredRectMm'not in g and 'candidateReference'not in g
+assert not O.exists();O.mkdir(parents=True)
+r={'scope':'public ZAP independent dual-body source arithmetic only; mini endcap unresolved, no data/fit/placement/price mutation; existing KZ exact','commonSourceSha':COMMON_SOURCE_SHA,'pinSHA256':sha(a.pin),'browserSha':BROWSER_SHA,'lane':a.lane,'build':a.expected_build_sha,'width':a.width,'cases':selection,'controlProbes':a.controls,'clock':'2026-12-25T13:35:00.000Z','checks':{},'screens':{},'downloads':{},'semantic':{},'layoutMetrics':{},'captureProof':{},'errors':{}}
+baseline=None
+if a.lane!='A0':
+ assert a.baseline_receipt and a.baseline_receipt_sha and re.fullmatch('[0-9a-f]{64}',a.baseline_receipt_sha)and sha(a.baseline_receipt)==a.baseline_receipt_sha
+ baseline=json.loads(a.baseline_receipt.read_text());r['baselineReceiptSha']=a.baseline_receipt_sha
+ assert baseline['lane']=='A0'and baseline['commonSourceSha']==COMMON_SOURCE_SHA and baseline['pinSHA256']==sha(a.pin) and baseline['build']==BASE_BUILD and baseline['browserSha']==BROWSER_SHA and baseline['pass']and baseline['sourcePinPreserved'] and bool(baseline['checks']) and all(baseline['checks'].values())and not baseline['errors'] and all(baseline[k]==r[k]for k in ('width','cases','clock','controlProbes'))
+ for sid in selection:
+  assert sid in baseline['semantic'] and sid in baseline['layoutMetrics']
+  for phase in ('before','after'):
+   for ext in ('json','svg','dxf','fixtures.csv','zones.csv','specifications.csv'):
+    name=f'{sid}-{phase}.{ext}';p=a.baseline_receipt.parent/name;meta=baseline['downloads'][name]
+    assert p.is_file() and {'sha256':sha(p),'bytes':p.stat().st_size}==meta,(name,'A0 artifact pin')
+else:assert a.baseline_receipt is None and a.baseline_receipt_sha is None
+def ck(k,v):r['checks'][k]=bool(v);assert v,k
+class Quiet(http.server.SimpleHTTPRequestHandler):
+ def log_message(self,*_):pass
+srv=socketserver.TCPServer(('127.0.0.1',0),functools.partial(Quiet,directory=str(dist)));threading.Thread(target=srv.serve_forever,daemon=True).start();origin=f'http://127.0.0.1:{srv.server_address[1]}'
+exports={'json':('JSON','プロジェクト保存・再読込用'),'svg':('SVG図面','A3・標準尺度・mm寸法'),'dxf':('DXF','R12・1単位=1m／取込時にm指定・自動倍率非保証'),'fixtures.csv':('什器表CSV','階ID・階名付き什器一覧'),'zones.csv':('面積表CSV','階ID・階名付きゾーン一覧'),'specifications.csv':('仕様根拠CSV','現在階・登録寸法差／価格出典（参考）')}
+try:
+ with sync_playwright()as pw:
+  B=pw.chromium.launch(executable_path=a.chrome,headless=True,args=['--no-sandbox','--disable-gpu','--disable-webgl','--disable-dev-shm-usage'])
+  assert B.version=='158.0.8127.0';r['browserVersion']=B.version
+  try:
+   for sid in selection:
+    n,m,gcount,zcount,rcount,_,_,ver,scope,rectcount=CASES[sid];source=manifest[sid];cvs=scope=='cvs-gondola-no-frame';key='gondola'if cvs else'endcap';rect=None
+    C=B.new_context(viewport={'width':a.width,'height':900 if a.width in (1281,1440) else 844 if a.width==390 else 680},device_scale_factor=1,accept_downloads=True,has_touch=a.width not in (1281,1440),reduced_motion='reduce')
+    C.route('**/*',lambda z:z.continue_()if z.request.url.startswith(origin+'/')or z.request.url.startswith(('blob:','data:'))else z.abort())
+    pg=C.new_page();pg.clock.set_fixed_time(r['clock']);pg.set_default_timeout(25000);pg.on('pageerror',lambda e:r['errors'].update({sid+':pageerror':str(e)}))
+    def c(k,v):ck(sid+':'+k,v)
+    def btn(t,scope=None):return(pg if scope is None else scope).get_by_role('button',name=t,exact=True)
+    def capture_state():
+     return pg.evaluate("""()=>{const box=(e)=>{if(!e)return null;const b=e.getBoundingClientRect(),s=getComputedStyle(e);return {shown:!!(b.width&&b.height&&s.display!=='none'&&s.visibility!=='hidden'),rect:[b.x,b.y,b.width,b.height],scrollTop:e.scrollTop,scrollLeft:e.scrollLeft}};const rp=document.querySelector('.right-panel'),lp=document.querySelector('.left-panel'),sel=document.querySelector('[data-role="planning-reservation-select"]'),f=document.activeElement;return {viewport:[innerWidth,innerHeight],visual:visualViewport?[visualViewport.width,visualViewport.height,visualViewport.scale]:null,root:[document.documentElement.clientWidth,document.documentElement.clientHeight],mobile:matchMedia('(max-width:1024px)').matches,right:box(rp),left:box(lp),rightCount:document.querySelectorAll('.right-panel').length,selected:sel?.value??null,selectedTab:rp?.querySelector('[role="tab"][aria-selected="true"]')?.textContent??null,actualOpen:document.querySelector('[data-role="kz-linked-details"]')?.open??null,secondaryOpen:document.querySelector('[data-role="kz-link-source-details"]')?.open??null,zapOpen:document.querySelector('[data-role="zap-dual-body-reference"]')?.open??null,sidecarOpen:!!document.querySelector('.drw-workspace'),active:[f?.tagName??null,f?.id??null,f?.getAttribute('role')??null,f?.getAttribute('data-role')??null]}}""")
+    def cap(name,loc=None):
+     # Viewport-only capture: never invoke locator.screenshot or full_page mode.
+     # The original tall locator capture produced a displaced canvas instead of
+     # the card. Scroll a short visible anchor legitimately before imaging.
+     f=O/f'{sid}-{name}.png';anchor=None
+     if loc is not None:
+      expect(loc).to_be_visible();loc.scroll_into_view_if_needed();anchor=loc.bounding_box()
+      c('capture-'+name+'-anchor-visible',anchor is not None and anchor['height']>0 and anchor['width']>0 and anchor['y']<pg.viewport_size['height'] and anchor['y']+anchor['height']>0 and anchor['x']<pg.viewport_size['width'] and anchor['x']+anchor['width']>0)
+     pre=capture_state()
+     pg.screenshot(path=str(f),full_page=False,caret='initial')
+     post=capture_state();png=f.read_bytes();assert png[:8]==b'\x89PNG\r\n\x1a\n';image_size=list(struct.unpack('>II',png[16:24]))
+     r['screens'][f.name]=sha(f);r['captureProof'][f.name]={'mode':'viewport-only','imageSize':image_size,'anchorRect':anchor,'before':pre,'after':post}
+     if name!='HOLD-observed':
+      expected=[a.width,900 if a.width in (1281,1440) else 844 if a.width==390 else 680]
+      c('capture-'+name+'-viewport-panel-invariant',pre==post and image_size==expected and pre['viewport']==expected and pre['rightCount']==1 and pre['right'] is not None and pre['right']['shown'])
+    def close_drawer():
+     scrim=pg.locator('.panel-scrim')
+     if scrim.count()and scrim.is_visible():
+      drawer=pg.locator('.right-panel[role="dialog"]')
+      if drawer.count()and drawer.is_visible():btn('編集パネルを閉じる',drawer).click()
+      else:pg.keyboard.press('Escape')
+      scrim.wait_for(state='hidden');pg.wait_for_function("()=>!document.querySelector('.app-header')?.inert")
+    def right():
+     p=pg.locator('.right-panel')
+     if p.count()and p.is_visible():return p
+     if a.width not in (1281,1440):close_drawer()
+     btn('編集パネルを開く').click();expect(p).to_be_visible();return p
+    def tab(t):
+     p=right();p.get_by_role('tab',name=t,exact=True).click();return p
+    def dl(kind,name):
+     p=tab('出力').locator('[data-role="standard-plan-exports"]');title,note=exports[kind]
+     loc=p.get_by_role('button',name=re.compile('^'+re.escape(title)+r'\s*'+re.escape(note)+'$'));expect(loc).to_have_count(1)
+     with pg.expect_download(timeout=60000)as ev:loc.click()
+     f=O/f'{sid}-{name}';ev.value.save_as(str(f));r['downloads'][f.name]={'sha256':sha(f),'bytes':f.stat().st_size};return f
+    def normal(stage):return {k:dl(k,stage+'.'+k)for k in exports}
+    def cost():
+     p=tab('指標');pg.wait_for_timeout(300);budget=p.locator('[data-role="manufacturer-reference-budget"]');estimate=p.locator('[data-role="fixture-estimate-disclosure"] > summary')
+     expect(budget).to_be_visible();expect(estimate).to_be_visible();return {'manufacturer':budget.inner_text(),'estimate':estimate.get_attribute('aria-label'),'subtotal':budget.locator('[data-role="manufacturer-reference-subtotal"]').inner_text()}
+    def panel_select(key=None,first=False,expected_gaps=None):
+     p=tab('表示');panel=p.locator('[data-role="planning-reservation-panel"]');expect(panel).to_be_visible()
+     toggle=btn(f'未配置予約（{gcount if expected_gaps is None else expected_gaps}）',panel)
+     if toggle.get_attribute('aria-pressed')!='true':toggle.click()
+     sel=panel.locator('select[data-role="planning-reservation-select"]');expect(sel).to_have_count(1)
+     if first:
+      c('no-initial-selection',sel.input_value()=='' and panel.locator('[data-role="kz-linked-comparison"],[data-role="zap-dual-body-reference"]').count()==0)
+     if key is not None:sel.select_option(key);expect(sel).to_have_value(key)
+     return panel
+    def overflow():
+     v=pg.evaluate("()=>({w:innerWidth,d:document.documentElement.scrollWidth,p:document.querySelector('.right-panel').clientWidth,ps:document.querySelector('.right-panel').scrollWidth})")
+     return v['d']<=v['w']+1 and v['ps']<=v['p']+1
+    def check_no_geometry():
+     close_drawer();svg=pg.locator('.editor2d-svg');ov=svg.locator('[data-role="planning-reservation-overlay"]');expect(ov).to_have_count(1)
+     c('original-no-frame-no-new-fit',ov.locator('[data-gap-key="'+key+'"]').count()==0 and ov.locator('[data-role="planning-reservation-outline"]').count()==rectcount and ov.locator('[data-fit-extent]').count()==0)
+    def load_sample(sample):
+     p=tab('出力');menu=p.get_by_role('combobox',name='業態別設計サンプル')
+     c('menu27-exact-'+sample,menu.locator('option').evaluate_all('es=>es.map(e=>e.value)')==EXPECTED_MENU)
+     menu.select_option(sample);btn('選択中の業態サンプルを読み込む',p).click();btn('読み込んで置き換える').click();close_drawer();pg.locator('button[data-group-value="plan"]').click()
+    def no_long_other_controls(panel):
+     return all(panel.locator('[data-role="'+x+'"]').count()==0 for x in ('checkout-reservation-comparison','bakery-narrow-checkout-comparison','apparel-lg90-checkout-comparison','intrac-nsvd2680-checkout-comparison'))
+    def yn(v):return f'{v:,} 円'
+    def sign(v):return '−'+str(abs(v))if v<0 else '+'+str(v)if v>0 else '0'
+    try:
+     pg.goto(origin+'/',wait_until='domcontentloaded');load_sample(sid)
+     before=normal('before');control=normal('control');c('six-deterministic-control',all(before[k].read_bytes()==control[k].read_bytes()for k in exports));doc=json.loads(before['json'].read_text());pr=doc['project']['planningReference'];g=next(q for q in pr['gaps']if q['key']==key)
+     c('exact-source-identity-counts',doc['project']['id']=='business-sample-'+sid and len(doc['fixtures'])==n and len(doc['zones'])==zcount and len(pr['gaps'])==gcount and len(pr.get('planningMemos',[]))==m and pr['origin']['sourceVersion']==ver and pr['origin']['sourceLevelId']=='level_ground')
+     c('no-automatic-sidecar-wall-work-before',pg.locator('.drw-workspace,[data-role="tenant-wall-work-reference-disclosure"],[data-role="tenant-wall-work-reference-download"]').count()==0)
+     expected=[]
+     for x in source['gaps']:
+      y={k:x[k]for k in ('key','label','priority','reason')};y['backlogIds']=x.get('backlogIds',[]);y['state']='unplaced-reference'
+      for k in ('sizeBasis','candidateReference'):
+       if k in x:y[k]=x[k]
+      if 'requiredRectMm'in x:y['rectMm']=x['requiredRectMm']
+      expected.append(y)
+     c('all-original-gap-records-exact',pr['gaps']==expected and g['backlogIds']==['BL-001','BL-002','BL-003','BL-027']and 'rectMm'not in g and g['state']=='unplaced-reference'and 'candidateReference'not in g)
+     c('CSV-quantity-exact',all(len(list(csv.DictReader(io.StringIO(before[x].read_text(encoding='utf-8-sig')))))==n for x in ('fixtures.csv','specifications.csv')))
+     budget0=cost();panel=panel_select(key,first=True);detail=panel.locator('[data-role="planning-reservation-detail"]')
+     c('original-no-frame-label',detail.locator('[data-role="planning-reservation-frame"]').count()==0 and '位置・寸法未確定（図示なし）'in detail.inner_text()and ('P0　両面ゴンドラ・連結部材（既存片面組合せは代替参考）・未配置'if cvs else'P0　両面ゴンドラ・エンド部材・未配置')in detail.inner_text())
+     c('unrelated-comparisons-absent',no_long_other_controls(panel)and panel.locator('[data-role="checkout-long-run-comparison"],[data-role="mrs-high-reservation-comparison"],[data-role="mbco-catalog-comparison"],[data-role="nkb-width-comparison"]').count()==0)
+     q=panel.locator('[data-role="kz-linked-comparison"]');height=detail.bounding_box()['height'];r['layoutMetrics'][sid]={'selectedClosedHeight':height}
+     expect(q).to_have_attribute('data-state','source-arithmetic-no-frame')
+     details=q.locator('details[data-role="kz-linked-details"]');summary=details.locator(':scope > summary');status=q.locator('[data-role="kz-linked-status"]')
+     c('KZ-warning-visible-exact',status.is_visible()and status.inner_text()==('実接合・設置適合未判定'if cvs else'実接合未確認・エンド未解決'))
+     c('KZ-disclosures-remain-closed',q.locator('details').count()==2 and details.get_attribute('open')is None and q.locator('[data-role="kz-link-source-details"]').get_attribute('open')is None)
+     kzMarkup=q.evaluate('e=>e.outerHTML');kzSha=hashlib.sha256(kzMarkup.encode()).hexdigest()
+     c('KZ-local-evidence-retained',q.locator('[data-role="kz-link-model-reference"]').count()==1 and q.locator('[data-role="kz-link-model-reference"]:visible').count()==0)
+     old=baseline['layoutMetrics'][sid]if baseline else None;metrics=r['layoutMetrics'][sid];metrics['comparisonClosedHeight']=q.bounding_box()['height']
+     if old:c('KZ-closed-height-exact',metrics['comparisonClosedHeight']==old['comparisonClosedHeight'])
+     zap=panel.locator('[data-role="zap-dual-body-reference"]');is_new=a.lane=='B'and not cvs
+     c('eligible-only-exact-source',zap.count()==(1 if is_new else 0))
+     c('closed-no-overflow',overflow())
+     if is_new:
+      expect(zap).to_have_attribute('data-state','source-arithmetic-only');su=zap.locator(':scope > summary')
+      c('closed-summary-only',zap.get_attribute('open')is None and su.inner_text()=='ZAP 両面本体・奥行資料比較（参考）' and zap.locator('a:visible').count()==0 and zap.locator('[data-role="zap-dual-two-single"]:visible').count()==0)
+      c('separate-KZ-sibling',zap.evaluate('e=>e.previousElementSibling?.dataset.role==="kz-linked-comparison" && !e.closest("[data-role=kz-linked-comparison]")'))
+      box=su.bounding_box();c('summary-touch44',box['height']>=44 and box['width']>=44)
+      metrics['zapClosedHeight']=zap.bounding_box()['height'];c('closed-added-height-bounded',old is not None and 44<=metrics['selectedClosedHeight']-old['selectedClosedHeight']<=100)
+      cap('zap-closed',su);su.focus();su.press('Enter');expect(zap).to_have_attribute('open','')
+      c('exact-two-body-source-facts',zap.locator('[data-role="zap-dual-common-dimensions"]').inner_text()=='共通：実幅925・高さ1200 mm、底棚FL110 mm。' and zap.locator('[data-role="zap-dual-two-single"]').get_by_text('片面 A25706 ×2',exact=True).is_visible() and zap.locator('[data-role="zap-dual-two-single"] strong').inner_text()=='515×2 = 1,030 mm' and zap.locator('[data-role="zap-dual-independent"]').get_by_text('独立両面 A25208',exact=True).is_visible() and zap.locator('[data-role="zap-dual-independent"] strong').inner_text()=='960 mm（−70 mm）')
+      c('no-fit-no-endcap-claim',zap.locator('[data-role="zap-dual-boundary"]').inner_text()=='隙間0の奥行算術。実接合・容量・配置・通路は未判定。エンド未解決、A25209連結は対象外。')
+      ref=zap.locator('[data-role="zap-dual-model-reference"]')
+      c('local-only-source-raw-image-pins',ref.inner_text()=='原寸参考の局所描画確認。全外観・施工未確認。数量／価格／配置への加算なし。'and ref.get_attribute('data-model-state')=='local-dimensional-reference-visibility-only'and ref.get_attribute('data-reference-raw-sha256')=='992bf2ce50f856c1db3682640f2a65a33524faee0b59172bbf65285dbbf38060'and ref.get_attribute('data-reference-front-sha256')=='de9af527b810daf55692075307648378bfa0729945d238a1451fe9100bf62966'and ref.get_attribute('data-reference-rear-sha256')=='5d05d14457bee4f769de680180dbe9996299489f5c530657da4aabdba2bc3cd0')
+      links=zap.locator('a');c('links-exact-touch44',links.count()==2 and links.evaluate_all('es=>es.map(e=>e.getAttribute("href"))')==['https://zap-ss.com/uploads/Products/tenpoJuki/gondorajuki/steelGondoraJuki-oneMesh_price.pdf#page=1','https://zap-ss.com/uploads/Products/tenpoJuki/gondorajuki/steelGondoraJuki-bothMesh_price.pdf#page=1'] and all(links.nth(i).bounding_box()['height']>=44 and links.nth(i).bounding_box()['width']>=44 for i in range(2)))
+      c('no-authoring-or-price-values',zap.locator('button,input,select,form,img,canvas').count()==0 and not re.search(r'円|41,778|41778|配置済|施工適合済',zap.inner_text()))
+      c('open-overflow',overflow());cap('zap-open',zap.locator('[data-role="zap-dual-independent"]'));cap('zap-source-boundary',ref)
+      su.focus();su.press('Tab');c('keyboard-first-source',links.first.evaluate('e=>document.activeElement===e'));links.first.press('Shift+Tab');c('keyboard-back-summary',su.evaluate('e=>document.activeElement===e'));su.press('Space');expect(zap).not_to_have_attribute('open','')
+      c('keyboard-close',not links.first.is_visible())
+      c('KZ-unchanged-after-ZAP',q.evaluate('e=>e.outerHTML')==kzMarkup)
+     else:
+      if old:c('non-target-height-exact',metrics['selectedClosedHeight']==old['selectedClosedHeight'])
+      cap('KZ-closed-control',summary)
+     check_no_geometry()
+     panel=panel_select('freezer'if cvs else'frozen');c('other-gap-no-kz-zap',panel.locator('[data-role="kz-linked-comparison"],[data-role="zap-dual-body-reference"]').count()==0)
+     legacy=panel.locator('[data-role="mrs-high-reservation-comparison"]');expect(legacy).to_have_attribute('data-state','source-arithmetic-only');c('MRS-independent',legacy.is_visible())
+     panel=panel_select('cash'if cvs else'checkout');c('checkout-other-gap-no-kz-zap',panel.locator('[data-role="kz-linked-comparison"],[data-role="zap-dual-body-reference"]').count()==0)
+     legacy=panel.locator('[data-role="'+('checkout-reservation-comparison'if cvs else'intrac-nsvd2680-checkout-comparison')+'"]');expect(legacy).to_have_attribute('data-state','source-arithmetic-only');c('existing-checkout-independent',legacy.is_visible())
+     panel=panel_select(key)
+     c('return-original-closed',panel.locator('[data-role="kz-linked-details"]').get_attribute('open')is None and (not is_new or panel.locator('[data-role="zap-dual-body-reference"]').get_attribute('open')is None))
+     toggle=btn(f'未配置予約（{gcount}）',panel);toggle.click();c('OFF-no-kz-zap',panel.locator('[data-role="kz-linked-comparison"],[data-role="zap-dual-body-reference"]').count()==0)
+     after=normal('after');c('ordinary-six-exports-byte-exact',all(before[k].read_bytes()==after[k].read_bytes()for k in before))
+     budget1=cost();c('ordinary-quantity-cost-summary-exact',budget1==budget0)
+     r['semantic'][sid]={'budget':budget0,'gapCount':len(pr['gaps']),'fixtureCount':len(doc['fixtures']),'zoneCount':len(doc['zones']),'sourceVersion':ver,'kzOriginalMarkupSHA256':kzSha}
+     if baseline:
+      c('cross-lane-quantity-cost-source',r['semantic'][sid]==baseline['semantic'][sid])
+      c('cross-lane-six-export-byte-exact',all(r['downloads'][f'{sid}-{phase}.{k}']==baseline['downloads'][f'{sid}-{phase}.{k}']for phase in ('before','after')for k in exports))
+     if not cvs:
+      close_drawer();target=doc['fixtures'][0];loc=pg.locator('#floorplan-editor-fixture-'+target['id']);loc.focus();loc.press('Enter');svg=pg.locator('.editor2d-svg');svg.focus();pg.keyboard.press('ArrowRight')
+      changed=json.loads(dl('json','ordinary-changed.json').read_text());c('actual-edit-changed-existing-placement',next(v for v in changed['fixtures']if v['id']==target['id'])['x']!=target['x'])
+      panel=panel_select(key);q=panel.locator('[data-role="kz-linked-comparison"]')
+      expect(q).to_have_attribute('data-state','hold');c('edited-origin-HOLD-no-source-numbers','原本照合HOLD'in q.inner_text()and q.locator('details,a,[data-kz-link-height],[data-role="kz-link-model-reference"]').count()==0 and panel.locator('[data-role="zap-dual-body-reference"]').count()==0);cap('edited-HOLD',q)
+      close_drawer();svg.focus();pg.keyboard.press('Control+z');rest=json.loads(dl('json','ordinary-restored.json').read_text());c('undo-exact-except-updatedAt',{k:v for k,v in rest.items()if k!='updatedAt'}=={k:v for k,v in doc.items()if k!='updatedAt'})
+      panel=panel_select(key);q=panel.locator('[data-role="kz-linked-comparison"]')
+      expect(q).to_have_attribute('data-state','source-arithmetic-no-frame');c('source-reference-restored-after-Undo',q.locator('[data-role="kz-linked-details"]').get_attribute('open')is None and panel.locator('[data-role="zap-dual-body-reference"]').count()==(1 if is_new else 0) and (not is_new or panel.locator('[data-role="zap-dual-body-reference"]').get_attribute('open')is None));cap('restored',q)
+     c('no-automatic-sidecar-wall-work-after',pg.locator('.drw-workspace,[data-role="tenant-wall-work-reference-disclosure"],[data-role="tenant-wall-work-reference-download"]').count()==0)
+     c('no-WebGL',pg.locator('canvas[aria-label="店舗3Dプレビュー"]').count()==0)
+     if a.controls and sid==selection[-1]:
+      for ctl,otherkey,role in [('ramen-quick','noodle','noodle-planning-comparison'),('ramen-quick','hood','spf120-planning-dossier'),('bakery','oven','mbco-catalog-comparison'),('bakery','bread1','nkb-width-comparison')]:
+       load_sample(ctl);panel=panel_select(otherkey,expected_gaps=len(manifest[ctl]['gaps']))
+       c('legacy-control-no-kz-'+ctl+'-'+otherkey,panel.locator('[data-role="kz-linked-comparison"],[data-role="zap-dual-body-reference"]').count()==0)
+       other=panel.locator('[data-role="'+role+'"]');expect(other).to_be_visible();c('legacy-control-'+ctl+'-'+otherkey,other.is_visible());cap('control-'+ctl+'-'+otherkey,other.locator('strong').first if role!='nkb-width-comparison' else other.locator('summary'))
+    except Exception as e:
+     r['errors'][sid]=str(e)
+     try:cap('HOLD-observed')
+     except Exception:pass
+     raise
+    finally:C.close()
+  finally:B.close()
+except Exception as e:r['errors']['fatal']=str(e)
+finally:srv.shutdown();srv.server_close()
+r['sourcePinPreserved']=pinned()and sha(dist/'index.html')==build and sha(Path(a.chrome))==BROWSER_SHA and (a.lane=='A0'or sha(a.baseline_receipt)==a.baseline_receipt_sha)
+r['pass']=not r['errors']and r['sourcePinPreserved']and set(r['semantic'])==set(selection)and bool(r['checks'])and all(r['checks'].values())
+(O/'receipt.json').write_text(json.dumps(r,ensure_ascii=False,indent=2)+'\n');print('PASS'if r['pass']else'HOLD',len(r['checks']));sys.exit(0 if r['pass']else 1)
