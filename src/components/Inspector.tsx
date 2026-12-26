@@ -330,6 +330,7 @@ interface InspectorProps {
   selection: Selection;
   selectedCount?: number;
   selectedWallReferenceAction?: ReactNode;
+  selectedShellDimensionAction?: ReactNode;
   onSelectSupportFixture?: (childId: string, supportId: string) => void;
   onSurfaceFixtureCenterTransfer?: (childId:string,targetId:string)=>void;
   onApplyPreciseSurfaceHeading?: (fixtureId:string,rotation:number)=>void;
@@ -397,6 +398,7 @@ export function Inspector({
   selection,
   selectedCount = selection ? 1 : 0,
   selectedWallReferenceAction,
+  selectedShellDimensionAction,
   onSelectSupportFixture,
   onChangeFixtureSupport: commitChangeFixtureSupport,
   onSurfaceFixtureEdgeAlign: commitSurfaceFixtureEdgeAlign,
@@ -761,6 +763,7 @@ export function Inspector({
       )}
 
       {wall&&selectedCount===1&&selectedWallReferenceAction}
+      {(wall||opening)&&selectedCount===1&&selectedShellDimensionAction}
 
       {opening && (
         <fieldset ref={selectedPanelRef} className="panel-block selected-properties" disabled={readOnly} aria-describedby={openingEffectivelyLocked ? 'selected-element-lock-hint' : undefined} style={{ margin: 0, minWidth: 0 }}>

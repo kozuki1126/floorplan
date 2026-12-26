@@ -10,6 +10,7 @@ import {prepareTenantFrontageAuthoringSave,type FrontageAuthoringSession,type Fr
 import {TenantContextAuthoring} from './components/TenantContextAuthoring';
 import {TenantConstraintAuditPanel} from './components/TenantConstraintAuditPanel';
 import {TenantWallWorkReferenceDownload} from './components/TenantWallWorkReferenceDownload';
+import {TenantShellDimensionReadout} from './components/TenantShellDimensionReadout';
 import {TenantServiceReferencePanel} from './components/TenantServiceReferencePanel';
 import {prepareTenantServiceReferenceCommitV1,type TenantServiceReferenceSaveCallbackV1,type TenantServiceReferenceSaveResultV1} from './lib/tenantServiceReferenceCommitV1';
 import type {TenantServiceReferenceAuthoringStateV1,TenantServiceReferenceAuthoringSessionV1} from './lib/tenantServiceReferenceAuthoringV1';
@@ -3433,6 +3434,8 @@ export default function App() {
                 selectedCount={selections.length}
                 selectedWallReferenceAction={viewMode==='plan'&&tenantContext&&tenantContext.levelId===resolvedActiveLevelId&&selection?.type==='wall'&&selections.length===1&&selections[0]?.type==='wall'&&selections[0].id===selection.id&&walls.filter(w=>w.id===selection.id).length===1&&activeWalls.some(w=>w.id===selection.id)?
                   <TenantWallWorkReferenceDownload projectId={project.id} scene={{context:tenantContext,activeLevelId:resolvedActiveLevelId,levels,walls}} wallId={selection.id} disabled={topologyPending} modeToken={interactionMode}/>:undefined}
+                selectedShellDimensionAction={viewMode==='plan'&&!topologyPending&&tenantContext&&tenantContext.levelId===resolvedActiveLevelId&&(selection?.type==='wall'||selection?.type==='opening')&&selections.length===1&&selections[0]?.type===selection.type&&selections[0].id===selection.id?
+                  <TenantShellDimensionReadout source={{project,levels,levelId:resolvedActiveLevelId,walls,openings,zones,selection:{type:selection.type,id:selection.id}}}/>:undefined}
                 onSelectSupportFixture={handleSelectSupportFixture}
                 onChangeFixtureSupport={handleChangeFixtureSupport}
                 onSurfaceFixtureEdgeAlign={handleSurfaceFixtureEdgeAlign}
