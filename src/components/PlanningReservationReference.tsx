@@ -5,6 +5,8 @@ import {Mbco4ePlanningDossier} from './Mbco4ePlanningDossier';
 import {mbco4eAssemblyPlanningReadout} from '../lib/mbco4eAssemblyPlanningReadout';
 import {checkoutReservationComparison} from '../lib/checkoutReservationComparison';
 import {CheckoutReservationComparison} from './CheckoutReservationComparison';
+import {spf120PlanningReadout} from '../lib/spf120PlanningReadout';
+import {Spf120PlanningDossier} from './Spf120PlanningDossier';
 import {bakeryNarrowCheckoutComparison} from '../lib/bakeryNarrowCheckoutComparison';
 import {BakeryNarrowCheckoutComparison} from './BakeryNarrowCheckoutComparison';
 import {apparelLg90CheckoutComparison} from '../lib/apparelLg90CheckoutComparison';
@@ -43,6 +45,7 @@ export function PlanningReservationPanel({reference,status,project,activeLevelId
  const mbcoReference=selected?mbco4ePlanningReference(reference,selected):null;
  const assemblyReadout=selected&&mbcoReference?mbco4eAssemblyPlanningReadout(reference,selected,project,status,activeLevelId):null;
  const checkoutComparison=selected?checkoutReservationComparison(reference,selected,project,status,activeLevelId):null;
+ const spfReference=selected?spf120PlanningReadout(reference,selected,project,status,activeLevelId):null;
  const bakeryNarrow=selected?bakeryNarrowCheckoutComparison(reference,selected,project,status,activeLevelId):null;
  const apparelLg90=selected?apparelLg90CheckoutComparison(reference,selected,project,status,activeLevelId):null;
  const sameLevel=reference.origin.sourceLevelId===activeLevelId;
@@ -67,7 +70,8 @@ export function PlanningReservationPanel({reference,status,project,activeLevelId
     <strong>{selected.priority}　{selected.label}・未配置</strong>
     {selected.rectMm?<p data-role="planning-reservation-frame" style={{margin:'5px 0'}}>元仮枠 W {selected.rectMm[2]} × D {selected.rectMm[3]} mm（参考）</p>:<p style={{margin:'5px 0'}}>位置・寸法未確定（図示なし）</p>}
     {!!selected.rectMm&&!drawablePlanningGap(selected,reference,project,activeLevelId,status)&&<p>元の位置は現階に図示できません・要確認。</p>}
-    {selected.candidateReference&&<p>参考候補：{selected.candidateReference.label}（登録・配置なし）</p>}
+    {selected.candidateReference&&!spfReference&&<p>参考候補：{selected.candidateReference.label}（登録・配置なし）</p>}
+    {spfReference&&<Spf120PlanningDossier key={reference.origin.sourceVersion+':'+selected.key} readout={spfReference}/>}
     {mbcoReference&&<Mbco4ePlanningDossier reference={mbcoReference} assemblyReadout={assemblyReadout}/>}
     {checkoutComparison&&<CheckoutReservationComparison readout={checkoutComparison}/>}
     {bakeryNarrow&&<BakeryNarrowCheckoutComparison readout={bakeryNarrow}/>}

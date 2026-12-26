@@ -1,0 +1,47 @@
+{
+  "root": "/tmp/floorplan-20261223/repo",
+  "base": "/workspace/scratch/ccdb7c42ce26/tenant-service-audit-public-price-current",
+  "candidate": "/workspace/scratch/ccdb7c42ce26/utility-price-adopted-spf-current",
+  "oldSrc": 939,
+  "newSrc": 942,
+  "changes": {
+    "src/components/PlanningReservationReference.tsx": {
+      "pre": "055e454986b0c4f749ba97691d698f5c28cf20cdb0fdf89ab9e6e2c49c37c63b",
+      "post": "38fbbaa3dc514ff44a521de90624d48a9f24cb46fdca7d4219ea665651180e20"
+    },
+    "src/components/Spf120PlanningDossier.test.tsx": {
+      "pre": null,
+      "post": "19eee6d28c9a178f55f0de7be617178d4252594ddf0b498d2693f6e8e1408a0c"
+    },
+    "src/components/Spf120PlanningDossier.tsx": {
+      "pre": null,
+      "post": "f283009902914afe3ff39e20f846d5db782506a6d66424fd37ab7ffc8b4b250e"
+    },
+    "src/lib/spf120PlanningReadout.ts": {
+      "pre": null,
+      "post": "c697ce11cc43d0f9078dc2018a2da78b0d151a88dd17704d8c3ce9c952f2612b"
+    }
+  },
+  "actualChecks": {
+    "A0-1440": 101,
+    "B-1440": 193,
+    "A0-390": 101,
+    "B-390": 193,
+    "A0-320": 101,
+    "B-320": 193
+  },
+  "distSha256": "e2669c14f23261bfb4c2908bf2e3bca6b08b2c71d600396ea8488aa48d9e1171",
+  "fullPending": false,
+  "status": "adopted source-only SPF reference on seven original ramen samples",
+  "fullFiles": 342,
+  "fullTests": 3637,
+  "actualBaselineChecks": 303,
+  "actualCandidateChecks": 579,
+  "normalExportsUnchanged": true,
+  "originalGapsUnchanged": true,
+  "runtimeAssetsUnchanged": true,
+  "sourceMatch": true,
+  "branch": "work/aaa-foundation-20261223",
+  "mainUnchanged": true,
+  "scope": "source-only duct/hood reference; no automatic fit, placement, fulfillment, price, mounting/airflow/installation/approval claim"
+}
