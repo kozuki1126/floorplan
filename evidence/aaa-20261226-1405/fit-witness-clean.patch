@@ -1,0 +1,42 @@
+--- a/src/components/Editor2D.tsx
++++ b/src/components/Editor2D.tsx
+@@ -1,4 +1,5 @@
+ import {checkoutCutawayDrawingReference,checkoutCutawayPlanMarks} from '../lib/checkoutCutawayDrawingReference';
++import {footprintFitWitness2D} from '../lib/editor2dFitWitness';
+ import {nkb120DrawingReference,nkb120PlanMarks} from '../lib/nkb120DrawingReference';
+ import {vtb20DrawingReference,vtb20PlanMarks} from '../lib/vtb20DrawingReference';
+ import {mpr3DrawingReference,mpr3PlanMarks} from '../lib/mpr3DrawingReference';
+@@ -856,8 +857,8 @@
+   </>;
+ }
+ 
+-function unionRenderedExtents(elements: readonly Element[]): ScreenRect2D | null {
+-  const rects = elements.map((element) => element.getBoundingClientRect()).filter((rect) => (
++function unionRenderedExtents(measuredRects: readonly DOMRect[]): ScreenRect2D | null {
++  const rects = measuredRects.filter((rect) => (
+     Number.isFinite(rect.left) && Number.isFinite(rect.top)
+     && Number.isFinite(rect.right) && Number.isFinite(rect.bottom)
+     && rect.width > 0 && rect.height > 0
+@@ -1458,7 +1459,20 @@
+           if(gate==='retry')runFitPass(remaining,retriesRemaining-1);
+           return;
+         }
+-        const renderedExtent = unionRenderedExtents(Array.from(svg.querySelectorAll('[data-fit-extent="true"]')));
++        const fitElements = Array.from(svg.querySelectorAll('[data-fit-extent="true"]'));
++        const measuredRects=fitElements.map(element=>element.getBoundingClientRect());
++        const directFloorIndex=fitElements.findIndex(element=>element.parentNode===group&&element.getAttribute('data-role')==='footprint-floor');
++        if(directFloorIndex>=0){
++          const floor=fitElements[directFloorIndex] as SVGGraphicsElement;
++          let witness:'coherent'|'stale'|'unsupported'='unsupported';
++          try{witness=footprintFitWitness2D(svg.getScreenCTM(),measuredRects[directFloorIndex],floor.getBBox(),expected);}catch{/* Unsupported geometry API does not imply coherence. */}
++
++          if(witness==='stale'){
++            if(retriesRemaining>0)runFitPass(remaining,retriesRemaining-1);
++            return;
++          }
++        }
++        const renderedExtent = unionRenderedExtents(measuredRects);
+         if (!renderedExtent) return;
+ 
+         const svgRect = svg.getBoundingClientRect();
+

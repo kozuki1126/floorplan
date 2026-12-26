@@ -1,0 +1,14 @@
+[
+  [
+    "import {checkoutCutawayDrawingReference,checkoutCutawayPlanMarks} from '../lib/checkoutCutawayDrawingReference';",
+    "import {checkoutCutawayDrawingReference,checkoutCutawayPlanMarks} from '../lib/checkoutCutawayDrawingReference';\nimport {footprintFitWitness2D} from '../lib/editor2dFitWitness';"
+  ],
+  [
+    "function unionRenderedExtents(elements: readonly Element[]): ScreenRect2D | null {\n  const rects = elements.map((element) => element.getBoundingClientRect()).filter((rect) => (",
+    "function unionRenderedExtents(measuredRects: readonly DOMRect[]): ScreenRect2D | null {\n  const rects = measuredRects.filter((rect) => ("
+  ],
+  [
+    "        const renderedExtent = unionRenderedExtents(Array.from(svg.querySelectorAll('[data-fit-extent=\"true\"]')));",
+    "        const fitElements = Array.from(svg.querySelectorAll('[data-fit-extent=\"true\"]'));\n        const measuredRects=fitElements.map(element=>element.getBoundingClientRect());\n        const directFloorIndex=fitElements.findIndex(element=>element.parentNode===group&&element.getAttribute('data-role')==='footprint-floor');\n        if(directFloorIndex>=0){\n          const floor=fitElements[directFloorIndex] as SVGGraphicsElement;\n          let witness:'coherent'|'stale'|'unsupported'='unsupported';\n          try{witness=footprintFitWitness2D(svg.getScreenCTM(),measuredRects[directFloorIndex],floor.getBBox(),expected);}catch{/* Unsupported geometry API does not imply coherence. */}\n\n          if(witness==='stale'){\n            if(retriesRemaining>0)runFitPass(remaining,retriesRemaining-1);\n            return;\n          }\n        }\n        const renderedExtent = unionRenderedExtents(measuredRects);"
+  ]
+]

@@ -1,0 +1,7 @@
+# Independent C1 handle lifecycle and future oak material library
+
+Standalone actual WebGL C1 owned-handle test, 18 checks PASS_ONLY. Six wrappers share three actual driver handles; disposing the first three wrappers causes no owned-handle delete or reupload, and actual remaining framebuffer bytes/pixels match. Last wrapper disposal deletes each owned handle exactly once; fresh creation gives new distinct handles and release; same Source with different wrap yields distinct handles. All eight explicit owned handles deleted once across tested scenarios. No context/error, source map hashes exact, hooks restored. Preflight TypeScript 7 native CommonJS path mismatch retained; fixed by exact source Node type stripping without updating deps. [Actual standalone evidence](./c1-owned-lifecycle.zip). Existing app reentry baseline HOLD remains; no app adoption, native hardware, whole-renderer/GPU teardown or speed claim.
+
+[Procedural oak independent library static design](./oak-laminate-static.zip). Original procedural texture generation only, non-periodic multiscale grain, board direction, independent PVC edge, explicit near/mid/far mip budget. Static only; no actual material, studio image, or asset integration yet.
+
+[Clean viewport witness candidate](./fit-witness-clean.patch), trace-free source preserving original fit math, retry budget and manual interactions. Prior two-session diagnostic exact raw equality is evidence, not full runtime adoption.
