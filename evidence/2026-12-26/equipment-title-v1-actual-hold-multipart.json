@@ -1,0 +1,38 @@
+{
+  "scope": "complete source original actual E1 raw evidence, browser generation PASS, independent parser HOLD, no adoption",
+  "wholeZip": {
+    "bytes": 3141302,
+    "sha256": "7223684e94da670d2aea2363bab7ec2db3f22c375844740c7bffc9ae1129785b",
+    "logicalFiles": 34,
+    "uniqueObjects": 26
+  },
+  "orderedParts": [
+    {
+      "name": "E1-actual-HOLD.part00",
+      "bytes": 800000,
+      "sha256": "ca243e5e558b3f59e9c1aa583fc1f95814da03b3c3c9b54b72e0c890594b11ca",
+      "gitBlob": "82fc6c83389245b7898da01a08ab9eba70a6ef50"
+    },
+    {
+      "name": "E1-actual-HOLD.part01",
+      "bytes": 800000,
+      "sha256": "43972099f4d9b90cf9cdbdf0a39f38e80c35da65ea6e37bb83505e56d08c621c",
+      "gitBlob": "cd9f94ac1fd3f465a0631e2772a2b449dd7b7e4c"
+    },
+    {
+      "name": "E1-actual-HOLD.part02",
+      "bytes": 800000,
+      "sha256": "ddbad69a9ace84679ce7d3193bb7bc88326b6ea3e8ba0cfe0b16611fea4c6e30",
+      "gitBlob": "ea74813a608f2eab798c791de95e7a2751a1a628"
+    },
+    {
+      "name": "E1-actual-HOLD.part03",
+      "bytes": 741302,
+      "sha256": "14a20e0ee2f847ae8aa705999a65a50def565043e8b489e5624bc857e2b8e32e",
+      "gitBlob": "b4a460f2efaa33b6814f305c93c05ce6e9da08f7"
+    }
+  ],
+  "reconstruction": "concatenate ordered immutable Git blobs exact, verify whole SHA, unzip manifest and objects",
+  "actualReceiptSha": "ab66f58e35d033e90aea1c85b53062716632acdad98792ec4b24be1edbc94496",
+  "independentReceiptSha": "143317b7bf8b649c710b329123dd814aaf9999141cada0c2bb72c18a2b628863"
+}
