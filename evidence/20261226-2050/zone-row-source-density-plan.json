@@ -1,0 +1,933 @@
+{
+  "status": "Findings + next static design only. No candidate source or test execution, no current actual beyond prior saved actual receipts and latest PC screenshot independently reviewed. Root manages decision. User seeks less text and pro usability.",
+  "currentSource": {
+    "src/components/Sidebar.tsx": "2fdcfcd8d86f1ee856f8846b78785468cfa28b8c47b7250d4b5705cbe91d95b4",
+    "src/styles.css": "6428962dee6894f16be7b94461d5101927888e9b0b023c88e19ece75e898ec90",
+    "src/lib/businessSampleDocument.ts": "b9b2ff4f22d9e990d297bd213a38eb776d9e1d801ea70b5a4b59511b9841ceb3",
+    "src/lib/businessSampleLibrary.ts": "1f14f46599f719d8b1d64c7a2722840bdfb5325c739fa4c1a7f9217677bccf80",
+    "src/data/templates.ts": "875a8d81cfe8df5646c1e2594f1d7afab1d9a9c4ef5b79b08182771b2f645a0b"
+  },
+  "evidence": [
+    {
+      "case": "mini-super-mpr3-receiving-trial-1440",
+      "oldBuild": "d3f58244e3a5ead16072ed24212d1935ce545228ac2ef0810a2291cd7f9db002",
+      "actualReceiptSHA256": "4f8b335ff25ba77b988fe26bdf22219ae754094dfb1e155a2ad5d63b7bfb8321",
+      "actualScreenshot": "zone-legend-actual-1039-v2/B-desktop/mini-super-mpr3-receiving-trial-1440/initial.png",
+      "actualScreenshotSHA256": "ded9f24bb4a72e2e88b8a79de6500017299b8eabfdf704f366a1c944dc4b578e",
+      "sampleSource": "assets/samples/mini-super-mpr3-receiving-trial.json",
+      "sampleSHA256": "bcef20ef18c0bc385049d137e475de727c5dc70aad1c73312556c1e6563b144d",
+      "zoneRows": 8,
+      "strictRepeatedLabelCount": 8,
+      "strictRepeatedChars": 27,
+      "completeVisible": 6,
+      "oldListBox": [
+        23,
+        448,
+        233,
+        343,
+        256,
+        791
+      ],
+      "oldListScroll": [
+        343,
+        412,
+        0,
+        233,
+        233
+      ],
+      "oldSidebarBox": [
+        0,
+        50,
+        280,
+        820,
+        280,
+        870
+      ],
+      "strictPairs": [
+        {
+          "id": "zone-mini-super-mpr3-receiving-trial-z1",
+          "fullNameDisplay": "1. 搬入 z1",
+          "repeatedLabel": "搬入",
+          "area": "17.5㎡",
+          "kind": "receiving",
+          "duplicateChars": 2,
+          "rowBox": [
+            23,
+            448,
+            233,
+            48,
+            256,
+            496
+          ],
+          "oldVisible": true
+        },
+        {
+          "id": "zone-mini-super-mpr3-receiving-trial-z2",
+          "fullNameDisplay": "2. バックヤード z2",
+          "repeatedLabel": "バックヤード",
+          "area": "21.0㎡",
+          "kind": "storage",
+          "duplicateChars": 6,
+          "rowBox": [
+            23,
+            500,
+            233,
+            48,
+            256,
+            548
+          ],
+          "oldVisible": true
+        },
+        {
+          "id": "zone-mini-super-mpr3-receiving-trial-z3",
+          "fullNameDisplay": "3. 日配・チルド z3",
+          "repeatedLabel": "日配・チルド",
+          "area": "32.4㎡",
+          "kind": "dairy",
+          "duplicateChars": 6,
+          "rowBox": [
+            23,
+            552,
+            233,
+            48,
+            256,
+            600
+          ],
+          "oldVisible": true
+        },
+        {
+          "id": "zone-mini-super-mpr3-receiving-trial-z4",
+          "fullNameDisplay": "4. 売場 z4",
+          "repeatedLabel": "売場",
+          "area": "102㎡",
+          "kind": "sales",
+          "duplicateChars": 2,
+          "rowBox": [
+            23,
+            604,
+            233,
+            48,
+            256,
+            652
+          ],
+          "oldVisible": true
+        },
+        {
+          "id": "zone-mini-super-mpr3-receiving-trial-z5",
+          "fullNameDisplay": "5. 青果 z5",
+          "repeatedLabel": "青果",
+          "area": "23.1㎡",
+          "kind": "produce",
+          "duplicateChars": 2,
+          "rowBox": [
+            23,
+            656,
+            233,
+            48,
+            256,
+            704
+          ],
+          "oldVisible": true
+        },
+        {
+          "id": "zone-mini-super-mpr3-receiving-trial-z6",
+          "fullNameDisplay": "6. レジ z6",
+          "repeatedLabel": "レジ",
+          "area": "20.0㎡",
+          "kind": "checkout",
+          "duplicateChars": 2,
+          "rowBox": [
+            23,
+            708,
+            233,
+            48,
+            256,
+            756
+          ],
+          "oldVisible": true
+        },
+        {
+          "id": "zone-mini-super-mpr3-receiving-trial-z7",
+          "fullNameDisplay": "7. レジ待ち z7",
+          "repeatedLabel": "レジ待ち",
+          "area": "16.5㎡",
+          "kind": "queue",
+          "duplicateChars": 4,
+          "rowBox": [
+            23,
+            760,
+            233,
+            48,
+            256,
+            808
+          ],
+          "oldVisible": false
+        },
+        {
+          "id": "zone-mini-super-mpr3-receiving-trial-z8",
+          "fullNameDisplay": "8. 出入口 z8",
+          "repeatedLabel": "出入口",
+          "area": "3.6㎡",
+          "kind": "entrance",
+          "duplicateChars": 3,
+          "rowBox": [
+            23,
+            812,
+            233,
+            48,
+            256,
+            860
+          ],
+          "oldVisible": false
+        }
+      ]
+    },
+    {
+      "case": "mini-super-mpr3-receiving-trial-1281",
+      "oldBuild": "d3f58244e3a5ead16072ed24212d1935ce545228ac2ef0810a2291cd7f9db002",
+      "actualReceiptSHA256": "4f8b335ff25ba77b988fe26bdf22219ae754094dfb1e155a2ad5d63b7bfb8321",
+      "actualScreenshot": "zone-legend-actual-1039-v2/B-desktop/mini-super-mpr3-receiving-trial-1281/initial.png",
+      "actualScreenshotSHA256": "16352094bb7b09c290e2fdba2ae3856bee1029cddc1d8c441251c07c4e6d348f",
+      "sampleSource": "assets/samples/mini-super-mpr3-receiving-trial.json",
+      "sampleSHA256": "bcef20ef18c0bc385049d137e475de727c5dc70aad1c73312556c1e6563b144d",
+      "zoneRows": 8,
+      "strictRepeatedLabelCount": 8,
+      "strictRepeatedChars": 27,
+      "completeVisible": 6,
+      "oldListBox": [
+        23,
+        448,
+        233,
+        343,
+        256,
+        791
+      ],
+      "oldListScroll": [
+        343,
+        412,
+        0,
+        233,
+        233
+      ],
+      "oldSidebarBox": [
+        0,
+        50,
+        280,
+        820,
+        280,
+        870
+      ],
+      "strictPairs": [
+        {
+          "id": "zone-mini-super-mpr3-receiving-trial-z1",
+          "fullNameDisplay": "1. 搬入 z1",
+          "repeatedLabel": "搬入",
+          "area": "17.5㎡",
+          "kind": "receiving",
+          "duplicateChars": 2,
+          "rowBox": [
+            23,
+            448,
+            233,
+            48,
+            256,
+            496
+          ],
+          "oldVisible": true
+        },
+        {
+          "id": "zone-mini-super-mpr3-receiving-trial-z2",
+          "fullNameDisplay": "2. バックヤード z2",
+          "repeatedLabel": "バックヤード",
+          "area": "21.0㎡",
+          "kind": "storage",
+          "duplicateChars": 6,
+          "rowBox": [
+            23,
+            500,
+            233,
+            48,
+            256,
+            548
+          ],
+          "oldVisible": true
+        },
+        {
+          "id": "zone-mini-super-mpr3-receiving-trial-z3",
+          "fullNameDisplay": "3. 日配・チルド z3",
+          "repeatedLabel": "日配・チルド",
+          "area": "32.4㎡",
+          "kind": "dairy",
+          "duplicateChars": 6,
+          "rowBox": [
+            23,
+            552,
+            233,
+            48,
+            256,
+            600
+          ],
+          "oldVisible": true
+        },
+        {
+          "id": "zone-mini-super-mpr3-receiving-trial-z4",
+          "fullNameDisplay": "4. 売場 z4",
+          "repeatedLabel": "売場",
+          "area": "102㎡",
+          "kind": "sales",
+          "duplicateChars": 2,
+          "rowBox": [
+            23,
+            604,
+            233,
+            48,
+            256,
+            652
+          ],
+          "oldVisible": true
+        },
+        {
+          "id": "zone-mini-super-mpr3-receiving-trial-z5",
+          "fullNameDisplay": "5. 青果 z5",
+          "repeatedLabel": "青果",
+          "area": "23.1㎡",
+          "kind": "produce",
+          "duplicateChars": 2,
+          "rowBox": [
+            23,
+            656,
+            233,
+            48,
+            256,
+            704
+          ],
+          "oldVisible": true
+        },
+        {
+          "id": "zone-mini-super-mpr3-receiving-trial-z6",
+          "fullNameDisplay": "6. レジ z6",
+          "repeatedLabel": "レジ",
+          "area": "20.0㎡",
+          "kind": "checkout",
+          "duplicateChars": 2,
+          "rowBox": [
+            23,
+            708,
+            233,
+            48,
+            256,
+            756
+          ],
+          "oldVisible": true
+        },
+        {
+          "id": "zone-mini-super-mpr3-receiving-trial-z7",
+          "fullNameDisplay": "7. レジ待ち z7",
+          "repeatedLabel": "レジ待ち",
+          "area": "16.5㎡",
+          "kind": "queue",
+          "duplicateChars": 4,
+          "rowBox": [
+            23,
+            760,
+            233,
+            48,
+            256,
+            808
+          ],
+          "oldVisible": false
+        },
+        {
+          "id": "zone-mini-super-mpr3-receiving-trial-z8",
+          "fullNameDisplay": "8. 出入口 z8",
+          "repeatedLabel": "出入口",
+          "area": "3.6㎡",
+          "kind": "entrance",
+          "duplicateChars": 3,
+          "rowBox": [
+            23,
+            812,
+            233,
+            48,
+            256,
+            860
+          ],
+          "oldVisible": false
+        }
+      ]
+    },
+    {
+      "case": "bakery-nkb120-display-trial-1440",
+      "oldBuild": "d3f58244e3a5ead16072ed24212d1935ce545228ac2ef0810a2291cd7f9db002",
+      "actualReceiptSHA256": "4f8b335ff25ba77b988fe26bdf22219ae754094dfb1e155a2ad5d63b7bfb8321",
+      "actualScreenshot": "zone-legend-actual-1039-v2/B-desktop/bakery-nkb120-display-trial-1440/initial.png",
+      "actualScreenshotSHA256": "6aa9d372d609563b7f67d2908062750f450cfd70d618207e061d5359271c3bd8",
+      "sampleSource": "assets/samples/bakery-nkb120-display-trial.json",
+      "sampleSHA256": "a563d11608beab1014868fd20e0e4426bb3851146f29c9ce3f4569289d44ec2b",
+      "zoneRows": 4,
+      "strictRepeatedLabelCount": 4,
+      "strictRepeatedChars": 9,
+      "completeVisible": 4,
+      "oldListBox": [
+        23,
+        448,
+        233,
+        204,
+        256,
+        652
+      ],
+      "oldListScroll": [
+        204,
+        204,
+        0,
+        233,
+        233
+      ],
+      "oldSidebarBox": [
+        0,
+        50,
+        280,
+        820,
+        280,
+        870
+      ],
+      "strictPairs": [
+        {
+          "id": "zone-bakery-nkb120-display-trial-z1",
+          "fullNameDisplay": "1. 厨房 z1",
+          "repeatedLabel": "厨房",
+          "area": "40.8㎡",
+          "kind": "kitchen",
+          "duplicateChars": 2,
+          "rowBox": [
+            23,
+            448,
+            233,
+            48,
+            256,
+            496
+          ],
+          "oldVisible": true
+        },
+        {
+          "id": "zone-bakery-nkb120-display-trial-z2",
+          "fullNameDisplay": "2. レジ z2",
+          "repeatedLabel": "レジ",
+          "area": "3.9㎡",
+          "kind": "checkout",
+          "duplicateChars": 2,
+          "rowBox": [
+            23,
+            500,
+            233,
+            48,
+            256,
+            548
+          ],
+          "oldVisible": true
+        },
+        {
+          "id": "zone-bakery-nkb120-display-trial-z3",
+          "fullNameDisplay": "3. 売場 z3",
+          "repeatedLabel": "売場",
+          "area": "35.2㎡",
+          "kind": "sales",
+          "duplicateChars": 2,
+          "rowBox": [
+            23,
+            552,
+            233,
+            48,
+            256,
+            600
+          ],
+          "oldVisible": true
+        },
+        {
+          "id": "zone-bakery-nkb120-display-trial-z4",
+          "fullNameDisplay": "4. 出入口 z4",
+          "repeatedLabel": "出入口",
+          "area": "2.2㎡",
+          "kind": "entrance",
+          "duplicateChars": 3,
+          "rowBox": [
+            23,
+            604,
+            233,
+            48,
+            256,
+            652
+          ],
+          "oldVisible": true
+        }
+      ]
+    },
+    {
+      "case": "mini-super-mpr3-receiving-trial-390",
+      "oldBuild": "d3f58244e3a5ead16072ed24212d1935ce545228ac2ef0810a2291cd7f9db002",
+      "actualReceiptSHA256": "3e07a8d4b63ccd3142b89f4b8a45147f919b651554760bf3a7e15a33c82cee1b",
+      "actualScreenshot": "zone-legend-actual-1039-v2/B-mobile/mini-super-mpr3-receiving-trial-390/initial.png",
+      "actualScreenshotSHA256": "397b77835307ff3023487fac0607a4b81c59a842b919b43ecc7b1b01ae6eb56d",
+      "sampleSource": "assets/samples/mini-super-mpr3-receiving-trial.json",
+      "sampleSHA256": "bcef20ef18c0bc385049d137e475de727c5dc70aad1c73312556c1e6563b144d",
+      "zoneRows": 8,
+      "strictRepeatedLabelCount": 8,
+      "strictRepeatedChars": 27,
+      "completeVisible": 4,
+      "oldListBox": [
+        23,
+        584,
+        253,
+        412,
+        276,
+        996
+      ],
+      "oldListScroll": [
+        412,
+        412,
+        0,
+        253,
+        253
+      ],
+      "oldSidebarBox": [
+        0,
+        105,
+        300,
+        707,
+        300,
+        812
+      ],
+      "strictPairs": [
+        {
+          "id": "zone-mini-super-mpr3-receiving-trial-z1",
+          "fullNameDisplay": "1. 搬入 z1",
+          "repeatedLabel": "搬入",
+          "area": "17.5㎡",
+          "kind": "receiving",
+          "duplicateChars": 2,
+          "rowBox": [
+            23,
+            584,
+            253,
+            48,
+            276,
+            632
+          ],
+          "oldVisible": true
+        },
+        {
+          "id": "zone-mini-super-mpr3-receiving-trial-z2",
+          "fullNameDisplay": "2. バックヤード z2",
+          "repeatedLabel": "バックヤード",
+          "area": "21.0㎡",
+          "kind": "storage",
+          "duplicateChars": 6,
+          "rowBox": [
+            23,
+            636,
+            253,
+            48,
+            276,
+            684
+          ],
+          "oldVisible": true
+        },
+        {
+          "id": "zone-mini-super-mpr3-receiving-trial-z3",
+          "fullNameDisplay": "3. 日配・チルド z3",
+          "repeatedLabel": "日配・チルド",
+          "area": "32.4㎡",
+          "kind": "dairy",
+          "duplicateChars": 6,
+          "rowBox": [
+            23,
+            688,
+            253,
+            48,
+            276,
+            736
+          ],
+          "oldVisible": true
+        },
+        {
+          "id": "zone-mini-super-mpr3-receiving-trial-z4",
+          "fullNameDisplay": "4. 売場 z4",
+          "repeatedLabel": "売場",
+          "area": "102㎡",
+          "kind": "sales",
+          "duplicateChars": 2,
+          "rowBox": [
+            23,
+            740,
+            253,
+            48,
+            276,
+            788
+          ],
+          "oldVisible": true
+        },
+        {
+          "id": "zone-mini-super-mpr3-receiving-trial-z5",
+          "fullNameDisplay": "5. 青果 z5",
+          "repeatedLabel": "青果",
+          "area": "23.1㎡",
+          "kind": "produce",
+          "duplicateChars": 2,
+          "rowBox": [
+            23,
+            792,
+            253,
+            48,
+            276,
+            840
+          ],
+          "oldVisible": false
+        },
+        {
+          "id": "zone-mini-super-mpr3-receiving-trial-z6",
+          "fullNameDisplay": "6. レジ z6",
+          "repeatedLabel": "レジ",
+          "area": "20.0㎡",
+          "kind": "checkout",
+          "duplicateChars": 2,
+          "rowBox": [
+            23,
+            844,
+            253,
+            48,
+            276,
+            892
+          ],
+          "oldVisible": false
+        },
+        {
+          "id": "zone-mini-super-mpr3-receiving-trial-z7",
+          "fullNameDisplay": "7. レジ待ち z7",
+          "repeatedLabel": "レジ待ち",
+          "area": "16.5㎡",
+          "kind": "queue",
+          "duplicateChars": 4,
+          "rowBox": [
+            23,
+            896,
+            253,
+            48,
+            276,
+            944
+          ],
+          "oldVisible": false
+        },
+        {
+          "id": "zone-mini-super-mpr3-receiving-trial-z8",
+          "fullNameDisplay": "8. 出入口 z8",
+          "repeatedLabel": "出入口",
+          "area": "3.6㎡",
+          "kind": "entrance",
+          "duplicateChars": 3,
+          "rowBox": [
+            23,
+            948,
+            253,
+            48,
+            276,
+            996
+          ],
+          "oldVisible": false
+        }
+      ]
+    },
+    {
+      "case": "mini-super-mpr3-receiving-trial-320",
+      "oldBuild": "d3f58244e3a5ead16072ed24212d1935ce545228ac2ef0810a2291cd7f9db002",
+      "actualReceiptSHA256": "3e07a8d4b63ccd3142b89f4b8a45147f919b651554760bf3a7e15a33c82cee1b",
+      "actualScreenshot": "zone-legend-actual-1039-v2/B-mobile/mini-super-mpr3-receiving-trial-320/initial.png",
+      "actualScreenshotSHA256": "97ddabf10d68fb2bef2849aaf1e2c22277a9ed26f9894adc9a7a53c6ba3b252a",
+      "sampleSource": "assets/samples/mini-super-mpr3-receiving-trial.json",
+      "sampleSHA256": "bcef20ef18c0bc385049d137e475de727c5dc70aad1c73312556c1e6563b144d",
+      "zoneRows": 8,
+      "strictRepeatedLabelCount": 8,
+      "strictRepeatedChars": 27,
+      "completeVisible": 2,
+      "oldListBox": [
+        23,
+        584,
+        228.1875,
+        412,
+        251.1875,
+        996
+      ],
+      "oldListScroll": [
+        412,
+        412,
+        0,
+        228,
+        228
+      ],
+      "oldSidebarBox": [
+        0,
+        105,
+        275.1875,
+        583,
+        275.1875,
+        688
+      ],
+      "strictPairs": [
+        {
+          "id": "zone-mini-super-mpr3-receiving-trial-z1",
+          "fullNameDisplay": "1. 搬入 z1",
+          "repeatedLabel": "搬入",
+          "area": "17.5㎡",
+          "kind": "receiving",
+          "duplicateChars": 2,
+          "rowBox": [
+            23,
+            584,
+            228.1875,
+            48,
+            251.1875,
+            632
+          ],
+          "oldVisible": true
+        },
+        {
+          "id": "zone-mini-super-mpr3-receiving-trial-z2",
+          "fullNameDisplay": "2. バックヤード z2",
+          "repeatedLabel": "バックヤード",
+          "area": "21.0㎡",
+          "kind": "storage",
+          "duplicateChars": 6,
+          "rowBox": [
+            23,
+            636,
+            228.1875,
+            48,
+            251.1875,
+            684
+          ],
+          "oldVisible": true
+        },
+        {
+          "id": "zone-mini-super-mpr3-receiving-trial-z3",
+          "fullNameDisplay": "3. 日配・チルド z3",
+          "repeatedLabel": "日配・チルド",
+          "area": "32.4㎡",
+          "kind": "dairy",
+          "duplicateChars": 6,
+          "rowBox": [
+            23,
+            688,
+            228.1875,
+            48,
+            251.1875,
+            736
+          ],
+          "oldVisible": false
+        },
+        {
+          "id": "zone-mini-super-mpr3-receiving-trial-z4",
+          "fullNameDisplay": "4. 売場 z4",
+          "repeatedLabel": "売場",
+          "area": "102㎡",
+          "kind": "sales",
+          "duplicateChars": 2,
+          "rowBox": [
+            23,
+            740,
+            228.1875,
+            48,
+            251.1875,
+            788
+          ],
+          "oldVisible": false
+        },
+        {
+          "id": "zone-mini-super-mpr3-receiving-trial-z5",
+          "fullNameDisplay": "5. 青果 z5",
+          "repeatedLabel": "青果",
+          "area": "23.1㎡",
+          "kind": "produce",
+          "duplicateChars": 2,
+          "rowBox": [
+            23,
+            792,
+            228.1875,
+            48,
+            251.1875,
+            840
+          ],
+          "oldVisible": false
+        },
+        {
+          "id": "zone-mini-super-mpr3-receiving-trial-z6",
+          "fullNameDisplay": "6. レジ z6",
+          "repeatedLabel": "レジ",
+          "area": "20.0㎡",
+          "kind": "checkout",
+          "duplicateChars": 2,
+          "rowBox": [
+            23,
+            844,
+            228.1875,
+            48,
+            251.1875,
+            892
+          ],
+          "oldVisible": false
+        },
+        {
+          "id": "zone-mini-super-mpr3-receiving-trial-z7",
+          "fullNameDisplay": "7. レジ待ち z7",
+          "repeatedLabel": "レジ待ち",
+          "area": "16.5㎡",
+          "kind": "queue",
+          "duplicateChars": 4,
+          "rowBox": [
+            23,
+            896,
+            228.1875,
+            48,
+            251.1875,
+            944
+          ],
+          "oldVisible": false
+        },
+        {
+          "id": "zone-mini-super-mpr3-receiving-trial-z8",
+          "fullNameDisplay": "8. 出入口 z8",
+          "repeatedLabel": "出入口",
+          "area": "3.6㎡",
+          "kind": "entrance",
+          "duplicateChars": 3,
+          "rowBox": [
+            23,
+            948,
+            228.1875,
+            48,
+            251.1875,
+            996
+          ],
+          "oldVisible": false
+        }
+      ]
+    },
+    {
+      "case": "bakery-nkb120-display-trial-320",
+      "oldBuild": "d3f58244e3a5ead16072ed24212d1935ce545228ac2ef0810a2291cd7f9db002",
+      "actualReceiptSHA256": "3e07a8d4b63ccd3142b89f4b8a45147f919b651554760bf3a7e15a33c82cee1b",
+      "actualScreenshot": "zone-legend-actual-1039-v2/B-mobile/bakery-nkb120-display-trial-320/initial.png",
+      "actualScreenshotSHA256": "61a44aa35eeb57e96844df88ec32b27d144810c1357df5430a9736efbc51d309",
+      "sampleSource": "assets/samples/bakery-nkb120-display-trial.json",
+      "sampleSHA256": "a563d11608beab1014868fd20e0e4426bb3851146f29c9ce3f4569289d44ec2b",
+      "zoneRows": 4,
+      "strictRepeatedLabelCount": 4,
+      "strictRepeatedChars": 9,
+      "completeVisible": 2,
+      "oldListBox": [
+        23,
+        584,
+        228.1875,
+        204,
+        251.1875,
+        788
+      ],
+      "oldListScroll": [
+        204,
+        204,
+        0,
+        228,
+        228
+      ],
+      "oldSidebarBox": [
+        0,
+        105,
+        275.1875,
+        583,
+        275.1875,
+        688
+      ],
+      "strictPairs": [
+        {
+          "id": "zone-bakery-nkb120-display-trial-z1",
+          "fullNameDisplay": "1. 厨房 z1",
+          "repeatedLabel": "厨房",
+          "area": "40.8㎡",
+          "kind": "kitchen",
+          "duplicateChars": 2,
+          "rowBox": [
+            23,
+            584,
+            228.1875,
+            48,
+            251.1875,
+            632
+          ],
+          "oldVisible": true
+        },
+        {
+          "id": "zone-bakery-nkb120-display-trial-z2",
+          "fullNameDisplay": "2. レジ z2",
+          "repeatedLabel": "レジ",
+          "area": "3.9㎡",
+          "kind": "checkout",
+          "duplicateChars": 2,
+          "rowBox": [
+            23,
+            636,
+            228.1875,
+            48,
+            251.1875,
+            684
+          ],
+          "oldVisible": true
+        },
+        {
+          "id": "zone-bakery-nkb120-display-trial-z3",
+          "fullNameDisplay": "3. 売場 z3",
+          "repeatedLabel": "売場",
+          "area": "35.2㎡",
+          "kind": "sales",
+          "duplicateChars": 2,
+          "rowBox": [
+            23,
+            688,
+            228.1875,
+            48,
+            251.1875,
+            736
+          ],
+          "oldVisible": false
+        },
+        {
+          "id": "zone-bakery-nkb120-display-trial-z4",
+          "fullNameDisplay": "4. 出入口 z4",
+          "repeatedLabel": "出入口",
+          "area": "2.2㎡",
+          "kind": "entrance",
+          "duplicateChars": 3,
+          "rowBox": [
+            23,
+            740,
+            228.1875,
+            48,
+            251.1875,
+            788
+          ],
+          "oldVisible": false
+        }
+      ]
+    }
+  ],
+  "latest1440SupportingScreenshot": {
+    "path": "fit-border-calibrated-pc-actual-2036/B/mpr-1281/validation-default.png",
+    "scope": "latest calibrated UI trial 1281; left zone list visually same duplicate labels; no fresh zone-specific bbox claims from this image alone"
+  },
+  "strictSourceIdentity": "Only when project.planningReference.origin.sourceKind==builtin-business-sample and current project.id==business-sample-{sampleId}; canonical library sample exists and exact current sourceLevelId; exact zone.id==zone-{sampleId}-{key} with bounded z-positive-integer key, canonical manifest current kind equals zone.kind, zone.name===zoneKindLabel(kind)+single ASCII space+key. Do not use startsWith/includes alone, do not infer from notes or color. No source/geometry writes. Already plain zone.name===kindLabel case stays existing full old layout. Free names, changed kind/id/level/origin, Unicode punctuation variants, long custom names, noncanonical keys all unchanged. Exact name/label text both still retained in accessible DOM.",
+  "proposal": "One source-based helper in businessSampleLibrary.ts uses canonical manifest exact key/kind and origin/project/level/name. Sidebar conditional existing eligible row only: same native button/id/handler, swatch, required badge, lock icon, selected notch/aria-current; primary full number/name, original metadata area as same 10.5px small and original repeated kind prefix visually hidden but not aria-hidden (preserve legacy computed AX exact; local positioned clipped span; no absolute escaping scroll). Use component-local CSS flex row-wrap, name 12.5px and area10.5px unchanged, right margin optional, gap8 and min44 all widths; wrap area cleanly if insufficient, no truncation, no height forcing. Avoid new action/tooltip required to see actual content. Noneligible markup CSS byte identical. No need model/data/exports change.",
+  "quantifiedConditionalBenefit": "MPR8 eight exact duplicates, 27 repeated Japanese chars plus eight separators/spaces, old seven/eighth row not fully visible desktop. Actual old height48 each; min44 means maximum saved4px/row×8=32px, no claim of 3rd mobile320 or5th mobile390. At desktop seventh old bottom808 vs list bottom791, need17px before seventh; seven successful44 rows can save28 and seventh can become fully visible. This is prediction only. At mobile320 first third bottom736 vs body688 needs48, even three44 saves12; visible2 remains, not claim increase. Mobile390 fifth needs28 (840 vs812), five×4=20 insufficient; visible4 remains. NKB old4 duplicate labels, 9 chars, already desktop4 visible. Benefit is deliberate text de-dup across all exact rows and potential one additional desktop row; not huge mobile height. If no net real result do not adopt.",
+  "predeclaredAcceptance": [
+    "Latest adopted actual A0/B/A1 baseline first 1440/320 MPR, then1281/390; old saved bbox discovery only. All 8 canonical rows show full name/number/area; duplicate kind text not painted only on eligible rows but same AX native button name and source kind full; visible kind already in exact displayed name. Every input title/role/required/lock/swatch and non-color selection-notch/focus unchanged, exact current row entity id. 44px minimum, font12.5/10.5 unchanged, no clip, no horizontal overflow/scroll escape, fit/selection/geometry and 7 normal exports exact, pointer/keyboard/readonly/Undo kind/name changes as required; all free/manual rows exact old markup. No new selection or source mutation.",
+    "Desktop MPR actual initial complete >=7 (old6), full-list total height reduction >=24px only if legitimately fits; mobile complete at least predecessor, old list height at least24 reduction across8, exact eligible repeated word removals. NKB4 no visible regression and actual source exact. Mobile no claim of extra visible row unless measured. If exact name+area cannot fit, safe wrap to second row and preserve legibility; no threshold retune. Synthetic required+locked and long/free/custom names verify full text and AX, unchanged old fallback.",
+    "Old actual strict pixel gates remain; new candidate intended panel row local scope preregistered. No use of 1281 Fit border calibrated envelope to this Sidebar area or other widths. Existing exact non-target canvas/geometry/source/outputs and candidate A0/A1 state restoration; if AA repeatability problem separate calibration before B."
+  ],
+  "fallback": "If desktop additional row/density benefit fails or exact source/AX scope cannot be preserved, stop zone label candidate. Next independent 2D canvas label-collision measurement should record actual SVG label text and callout bounding polygons after Fit, screen-space overlap count/coverage by layer and title/scale per zone, exact CTM/source/normal exports, no automatic hiding or changing legibility without measured evidence."
+}
