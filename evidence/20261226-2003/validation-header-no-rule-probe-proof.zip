@@ -1,0 +1,2292 @@
+[
+  {
+    "name": "original",
+    "doc": {
+      "app": "floorplan",
+      "version": 4,
+      "project": {
+        "id": "project_round12_golden_restaurant",
+        "name": "AAA 複層レストラン基準プラン",
+        "storeType": "restaurant",
+        "frontage": 12,
+        "depth": 16,
+        "footprint": {
+          "schemaVersion": 4,
+          "coordinateUnit": "m",
+          "base": {
+            "id": "fps_pzekdm1pn8fjo",
+            "regions": [
+              {
+                "id": "fpr_mjz57i1c53r4h",
+                "outer": {
+                  "id": "fpring_outer_32wcy8tga43s",
+                  "points": [
+                    {
+                      "x": 0,
+                      "y": 0
+                    },
+                    {
+                      "x": 12,
+                      "y": 0
+                    },
+                    {
+                      "x": 12,
+                      "y": 16
+                    },
+                    {
+                      "x": 0,
+                      "y": 16
+                    }
+                  ]
+                },
+                "holes": []
+              }
+            ]
+          },
+          "levelOverrides": []
+        },
+        "ceilingHeight": 3.2,
+        "floorElevation": 0,
+        "floorFinish": "concrete",
+        "facade": {
+          "style": "contemporary",
+          "materialPreset": "porcelain",
+          "glassType": "neutral",
+          "preferredBayWidth": 1.5,
+          "maximumBayWidth": 1.8,
+          "awningProjection": 1.1,
+          "signBandHeight": 0.78,
+          "signText": "ATELIER TABLE",
+          "signIllumination": "backlit",
+          "signLetterHeight": 0.46,
+          "plinthHeight": 0.32,
+          "targetGlazingRatio": 0.64,
+          "frameColor": "#24322f",
+          "panelColor": "#ddd8cc",
+          "accentColor": "#b9874e",
+          "glassTint": "#9fc8c8"
+        },
+        "expectedCustomers": 180,
+        "staffCount": 10,
+        "budgetYen": 80000000,
+        "aisleWidth": 1.5,
+        "notes": "Golden fixture: round12-multilevel-restaurant-v1"
+      },
+      "levels": [
+        {
+          "id": "level_ground",
+          "name": "1階",
+          "elevation": 0,
+          "height": 4,
+          "locked": false
+        },
+        {
+          "id": "level_upper",
+          "name": "2階",
+          "elevation": 4,
+          "height": 4,
+          "locked": false
+        }
+      ],
+      "verticalConnections": [
+        {
+          "id": "golden_main_stair",
+          "name": "主階段 ST-01",
+          "kind": "stair",
+          "fromLevelId": "level_ground",
+          "toLevelId": "level_upper",
+          "from": {
+            "x": 2.2,
+            "y": 9.3
+          },
+          "to": {
+            "x": 2.2,
+            "y": 9.3
+          },
+          "width": 2.5,
+          "depth": 4.28,
+          "stairSpecification": {
+            "constructionType": "rc-waist-slab",
+            "clearWidth": 1.2,
+            "treadDepth": 0.28,
+            "riserHeight": 0.167,
+            "riserCount": 24,
+            "landingDepth": 1.2,
+            "guardHeight": 1.1
+          },
+          "direction": "both",
+          "accessible": false,
+          "locked": false
+        },
+        {
+          "id": "golden_accessible_ev",
+          "name": "バリアフリーEV EV-01",
+          "kind": "elevator",
+          "fromLevelId": "level_ground",
+          "toLevelId": "level_upper",
+          "from": {
+            "x": 9.5,
+            "y": 9.3
+          },
+          "to": {
+            "x": 9.5,
+            "y": 9.3
+          },
+          "width": 2,
+          "depth": 2,
+          "elevatorSpecification": {
+            "shaftWidth": 2,
+            "shaftDepth": 2,
+            "carClearWidth": 1.4,
+            "carClearDepth": 1.4,
+            "doorClearWidth": 0.9,
+            "frontClearDepth": 1.5,
+            "doorClearHeight": 2.1,
+            "carClearHeight": 2.3,
+            "pitDepth": 1.4,
+            "overrunHeight": 3.8,
+            "sillDepth": 0.16,
+            "sillGap": 0.03
+          },
+          "direction": "both",
+          "accessible": true,
+          "locked": false
+        }
+      ],
+      "zones": [
+        {
+          "id": "ground_kitchen",
+          "name": "厨房",
+          "kind": "kitchen",
+          "levelId": "level_ground",
+          "x": 0.5,
+          "y": 0.5,
+          "width": 5.4,
+          "depth": 4,
+          "color": "#c76f5c",
+          "locked": false,
+          "required": false,
+          "notes": ""
+        },
+        {
+          "id": "ground_storage",
+          "name": "バックヤード",
+          "kind": "storage",
+          "levelId": "level_ground",
+          "x": 6.1,
+          "y": 0.5,
+          "width": 2.2,
+          "depth": 3,
+          "color": "#a8a29a",
+          "locked": false,
+          "required": false,
+          "notes": ""
+        },
+        {
+          "id": "ground_restroom",
+          "name": "バリアフリートイレ",
+          "kind": "restroom",
+          "levelId": "level_ground",
+          "x": 9,
+          "y": 3.9,
+          "width": 2.2,
+          "depth": 2.2,
+          "color": "#93c1bd",
+          "locked": false,
+          "required": false,
+          "notes": ""
+        },
+        {
+          "id": "ground_dining",
+          "name": "1階客席",
+          "kind": "dining",
+          "levelId": "level_ground",
+          "x": 0.3,
+          "y": 6.1,
+          "width": 11.4,
+          "depth": 7.5,
+          "color": "#e7a977",
+          "locked": false,
+          "required": false,
+          "notes": ""
+        },
+        {
+          "id": "ground_entrance",
+          "name": "メインエントランス",
+          "kind": "entrance",
+          "levelId": "level_ground",
+          "x": 5,
+          "y": 14.4,
+          "width": 2,
+          "depth": 1.6,
+          "color": "#7fb7a8",
+          "locked": false,
+          "required": true,
+          "notes": ""
+        },
+        {
+          "id": "upper_dining",
+          "name": "2階客席",
+          "kind": "dining",
+          "levelId": "level_upper",
+          "x": 0.5,
+          "y": 1,
+          "width": 10,
+          "depth": 11.5,
+          "color": "#e7a977",
+          "locked": false,
+          "required": false,
+          "notes": ""
+        },
+        {
+          "id": "upper_storage",
+          "name": "2階バックヤード",
+          "kind": "storage",
+          "levelId": "level_upper",
+          "x": 0.5,
+          "y": 12.5,
+          "width": 4,
+          "depth": 3,
+          "color": "#a8a29a",
+          "locked": false,
+          "required": false,
+          "notes": ""
+        },
+        {
+          "id": "upper_staff",
+          "name": "スタッフルーム",
+          "kind": "staff",
+          "levelId": "level_upper",
+          "x": 5,
+          "y": 12.5,
+          "width": 2,
+          "depth": 2,
+          "color": "#b5b8ac",
+          "locked": false,
+          "required": false,
+          "notes": ""
+        }
+      ],
+      "walls": [
+        {
+          "id": "za-wall-1jd3kqi",
+          "name": "W-01",
+          "levelId": "level_ground",
+          "start": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "end": {
+            "x": 5.9,
+            "y": 0.5
+          },
+          "thickness": 0.12,
+          "height": 3.2,
+          "baseOffset": 0,
+          "materialId": "mat_wall_white",
+          "phase": "new",
+          "locked": false
+        },
+        {
+          "id": "za-wall-1aygcwb",
+          "name": "W-02",
+          "levelId": "level_ground",
+          "start": {
+            "x": 6.1,
+            "y": 0.5
+          },
+          "end": {
+            "x": 8.3,
+            "y": 0.5
+          },
+          "thickness": 0.12,
+          "height": 3.2,
+          "baseOffset": 0,
+          "materialId": "mat_wall_white",
+          "phase": "new",
+          "locked": false
+        },
+        {
+          "id": "za-wall-07zi1jy",
+          "name": "W-03",
+          "levelId": "level_ground",
+          "start": {
+            "x": 6.1,
+            "y": 3.5
+          },
+          "end": {
+            "x": 8.3,
+            "y": 3.5
+          },
+          "thickness": 0.12,
+          "height": 3.2,
+          "baseOffset": 0,
+          "materialId": "mat_wall_white",
+          "phase": "new",
+          "locked": false
+        },
+        {
+          "id": "za-wall-14q03st",
+          "name": "W-04",
+          "levelId": "level_ground",
+          "start": {
+            "x": 9,
+            "y": 3.9
+          },
+          "end": {
+            "x": 11.2,
+            "y": 3.9
+          },
+          "thickness": 0.12,
+          "height": 3.2,
+          "baseOffset": 0,
+          "materialId": "mat_wall_white",
+          "phase": "new",
+          "locked": false
+        },
+        {
+          "id": "za-wall-0pbmwp0",
+          "name": "W-05",
+          "levelId": "level_ground",
+          "start": {
+            "x": 0.5,
+            "y": 4.5
+          },
+          "end": {
+            "x": 5.9,
+            "y": 4.5
+          },
+          "thickness": 0.12,
+          "height": 3.2,
+          "baseOffset": 0,
+          "materialId": "mat_wall_white",
+          "phase": "new",
+          "locked": false
+        },
+        {
+          "id": "za-wall-0jercc6",
+          "name": "W-06",
+          "levelId": "level_ground",
+          "start": {
+            "x": 9,
+            "y": 6.1
+          },
+          "end": {
+            "x": 11.2,
+            "y": 6.1
+          },
+          "thickness": 0.12,
+          "height": 3.2,
+          "baseOffset": 0,
+          "materialId": "mat_wall_white",
+          "phase": "new",
+          "locked": false
+        },
+        {
+          "id": "za-wall-1osrv6l",
+          "name": "W-07",
+          "levelId": "level_ground",
+          "start": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "end": {
+            "x": 0.5,
+            "y": 4.5
+          },
+          "thickness": 0.12,
+          "height": 3.2,
+          "baseOffset": 0,
+          "materialId": "mat_wall_white",
+          "phase": "new",
+          "locked": false
+        },
+        {
+          "id": "za-wall-0rxoa1o",
+          "name": "W-08",
+          "levelId": "level_ground",
+          "start": {
+            "x": 5.9,
+            "y": 0.5
+          },
+          "end": {
+            "x": 5.9,
+            "y": 4.5
+          },
+          "thickness": 0.12,
+          "height": 3.2,
+          "baseOffset": 0,
+          "materialId": "mat_wall_white",
+          "phase": "new",
+          "locked": false
+        },
+        {
+          "id": "za-wall-0daastu",
+          "name": "W-09",
+          "levelId": "level_ground",
+          "start": {
+            "x": 6.1,
+            "y": 0.5
+          },
+          "end": {
+            "x": 6.1,
+            "y": 3.5
+          },
+          "thickness": 0.12,
+          "height": 3.2,
+          "baseOffset": 0,
+          "materialId": "mat_wall_white",
+          "phase": "new",
+          "locked": false
+        },
+        {
+          "id": "za-wall-15lzlo6",
+          "name": "W-10",
+          "levelId": "level_ground",
+          "start": {
+            "x": 8.3,
+            "y": 0.5
+          },
+          "end": {
+            "x": 8.3,
+            "y": 3.5
+          },
+          "thickness": 0.12,
+          "height": 3.2,
+          "baseOffset": 0,
+          "materialId": "mat_wall_white",
+          "phase": "new",
+          "locked": false
+        },
+        {
+          "id": "za-wall-1pr95be",
+          "name": "W-11",
+          "levelId": "level_ground",
+          "start": {
+            "x": 9,
+            "y": 3.9
+          },
+          "end": {
+            "x": 9,
+            "y": 6.1
+          },
+          "thickness": 0.12,
+          "height": 3.2,
+          "baseOffset": 0,
+          "materialId": "mat_wall_white",
+          "phase": "new",
+          "locked": false
+        },
+        {
+          "id": "za-wall-1on0er5",
+          "name": "W-12",
+          "levelId": "level_ground",
+          "start": {
+            "x": 11.2,
+            "y": 3.9
+          },
+          "end": {
+            "x": 11.2,
+            "y": 6.1
+          },
+          "thickness": 0.12,
+          "height": 3.2,
+          "baseOffset": 0,
+          "materialId": "mat_wall_white",
+          "phase": "new",
+          "locked": false
+        },
+        {
+          "id": "za-wall-11tfn9a",
+          "name": "W-13",
+          "levelId": "level_upper",
+          "start": {
+            "x": 0.5,
+            "y": 12.5
+          },
+          "end": {
+            "x": 4.5,
+            "y": 12.5
+          },
+          "thickness": 0.12,
+          "height": 3.2,
+          "baseOffset": 0,
+          "materialId": "mat_wall_white",
+          "phase": "new",
+          "locked": false
+        },
+        {
+          "id": "za-wall-1f25fmy",
+          "name": "W-14",
+          "levelId": "level_upper",
+          "start": {
+            "x": 5,
+            "y": 12.5
+          },
+          "end": {
+            "x": 7,
+            "y": 12.5
+          },
+          "thickness": 0.12,
+          "height": 3.2,
+          "baseOffset": 0,
+          "materialId": "mat_wall_white",
+          "phase": "new",
+          "locked": false
+        },
+        {
+          "id": "za-wall-0ejjdo0",
+          "name": "W-15",
+          "levelId": "level_upper",
+          "start": {
+            "x": 5,
+            "y": 14.5
+          },
+          "end": {
+            "x": 7,
+            "y": 14.5
+          },
+          "thickness": 0.12,
+          "height": 3.2,
+          "baseOffset": 0,
+          "materialId": "mat_wall_white",
+          "phase": "new",
+          "locked": false
+        },
+        {
+          "id": "za-wall-1ij2hkv",
+          "name": "W-16",
+          "levelId": "level_upper",
+          "start": {
+            "x": 0.5,
+            "y": 15.5
+          },
+          "end": {
+            "x": 4.5,
+            "y": 15.5
+          },
+          "thickness": 0.12,
+          "height": 3.2,
+          "baseOffset": 0,
+          "materialId": "mat_wall_white",
+          "phase": "new",
+          "locked": false
+        },
+        {
+          "id": "za-wall-1da63io",
+          "name": "W-17",
+          "levelId": "level_upper",
+          "start": {
+            "x": 0.5,
+            "y": 12.5
+          },
+          "end": {
+            "x": 0.5,
+            "y": 15.5
+          },
+          "thickness": 0.12,
+          "height": 3.2,
+          "baseOffset": 0,
+          "materialId": "mat_wall_white",
+          "phase": "new",
+          "locked": false
+        },
+        {
+          "id": "za-wall-0e0vj9e",
+          "name": "W-18",
+          "levelId": "level_upper",
+          "start": {
+            "x": 4.5,
+            "y": 12.5
+          },
+          "end": {
+            "x": 4.5,
+            "y": 15.5
+          },
+          "thickness": 0.12,
+          "height": 3.2,
+          "baseOffset": 0,
+          "materialId": "mat_wall_white",
+          "phase": "new",
+          "locked": false
+        },
+        {
+          "id": "za-wall-1rpc2ml",
+          "name": "W-19",
+          "levelId": "level_upper",
+          "start": {
+            "x": 5,
+            "y": 12.5
+          },
+          "end": {
+            "x": 5,
+            "y": 14.5
+          },
+          "thickness": 0.12,
+          "height": 3.2,
+          "baseOffset": 0,
+          "materialId": "mat_wall_white",
+          "phase": "new",
+          "locked": false
+        },
+        {
+          "id": "za-wall-01xtr07",
+          "name": "W-20",
+          "levelId": "level_upper",
+          "start": {
+            "x": 7,
+            "y": 12.5
+          },
+          "end": {
+            "x": 7,
+            "y": 14.5
+          },
+          "thickness": 0.12,
+          "height": 3.2,
+          "baseOffset": 0,
+          "materialId": "mat_wall_white",
+          "phase": "new",
+          "locked": false
+        }
+      ],
+      "openings": [
+        {
+          "id": "za-opening-14wax2l",
+          "name": "D-01",
+          "kind": "door",
+          "hostWallId": "za-wall-07zi1jy",
+          "offset": 1.1,
+          "width": 1.2,
+          "height": 2.1,
+          "sillHeight": 0,
+          "handing": "left",
+          "operation": "sliding",
+          "opensToward": "negative-normal",
+          "leafCount": 1,
+          "locked": false
+        },
+        {
+          "id": "za-opening-19jbpu0",
+          "name": "D-02",
+          "kind": "door",
+          "hostWallId": "za-wall-0pbmwp0",
+          "offset": 2.7,
+          "width": 1.2,
+          "height": 2.1,
+          "sillHeight": 0,
+          "handing": "left",
+          "operation": "sliding",
+          "opensToward": "negative-normal",
+          "leafCount": 1,
+          "locked": false
+        },
+        {
+          "id": "za-opening-0q18m9w",
+          "name": "D-03",
+          "kind": "door",
+          "hostWallId": "za-wall-0jercc6",
+          "offset": 1.1,
+          "width": 1.2,
+          "height": 2.1,
+          "sillHeight": 0,
+          "handing": "left",
+          "operation": "sliding",
+          "opensToward": "positive-normal",
+          "leafCount": 1,
+          "locked": false
+        },
+        {
+          "id": "za-opening-1591r6j",
+          "name": "D-04",
+          "kind": "door",
+          "hostWallId": "za-wall-11tfn9a",
+          "offset": 2,
+          "width": 1.2,
+          "height": 2.1,
+          "sillHeight": 0,
+          "handing": "left",
+          "operation": "sliding",
+          "opensToward": "positive-normal",
+          "leafCount": 1,
+          "locked": false
+        },
+        {
+          "id": "za-opening-19vbhve",
+          "name": "D-05",
+          "kind": "door",
+          "hostWallId": "za-wall-1f25fmy",
+          "offset": 1,
+          "width": 1.2,
+          "height": 2.1,
+          "sillHeight": 0,
+          "handing": "left",
+          "operation": "sliding",
+          "opensToward": "positive-normal",
+          "leafCount": 1,
+          "locked": false
+        }
+      ],
+      "ceilings": [],
+      "fixtures": [
+        {
+          "id": "ground_sink",
+          "name": "シンク",
+          "kind": "sink",
+          "levelId": "level_ground",
+          "x": 0.7999999999999999,
+          "y": 0.7750000000000001,
+          "width": 1.2,
+          "depth": 0.65,
+          "height": 0.85,
+          "rotation": 180,
+          "color": "#8fa6a3",
+          "phase": "new",
+          "locked": false
+        },
+        {
+          "id": "ground_stove",
+          "name": "加熱調理台",
+          "kind": "stove",
+          "levelId": "level_ground",
+          "x": 3,
+          "y": 0.7750000000000001,
+          "width": 1.2,
+          "depth": 0.65,
+          "height": 0.85,
+          "rotation": 180,
+          "color": "#5c5a58",
+          "phase": "new",
+          "locked": false
+        },
+        {
+          "id": "ground_storage_shelf",
+          "name": "保管棚",
+          "kind": "shelf",
+          "levelId": "level_ground",
+          "x": 6.3,
+          "y": 0.95,
+          "width": 1.8,
+          "depth": 0.6,
+          "height": 1.5,
+          "rotation": 180,
+          "color": "#7d8a96",
+          "phase": "new",
+          "locked": false
+        },
+        {
+          "id": "ground_table",
+          "name": "4人テーブル",
+          "kind": "table4",
+          "levelId": "level_ground",
+          "x": 5.4,
+          "y": 7.199999999999999,
+          "width": 1.2,
+          "depth": 0.8,
+          "height": 0.72,
+          "rotation": 0,
+          "color": "#a97e52",
+          "phase": "new",
+          "locked": false
+        },
+        {
+          "id": "upper_table",
+          "name": "4人テーブル",
+          "kind": "table4",
+          "levelId": "level_upper",
+          "x": 5.4,
+          "y": 2.6,
+          "width": 1.2,
+          "depth": 0.8,
+          "height": 0.72,
+          "rotation": 0,
+          "color": "#a97e52",
+          "phase": "new",
+          "locked": false
+        },
+        {
+          "id": "upper_storage_shelf",
+          "name": "2階保管棚",
+          "kind": "shelf",
+          "levelId": "level_upper",
+          "x": 3.1,
+          "y": 13.7,
+          "width": 1.8,
+          "depth": 0.6,
+          "height": 1.5,
+          "rotation": 90,
+          "color": "#7d8a96",
+          "phase": "new",
+          "locked": false
+        }
+      ],
+      "fixtureTypes": [],
+      "obstacles": [],
+      "materials": [
+        {
+          "id": "mat_wall_white",
+          "name": "壁・白塗装",
+          "category": "wall",
+          "baseColor": "#eee9dd",
+          "roughness": 0.86,
+          "metalness": 0,
+          "opacity": 1,
+          "textureScale": 1,
+          "unitCostYen": 5600
+        },
+        {
+          "id": "mat_ceiling_white",
+          "name": "天井・白",
+          "category": "ceiling",
+          "baseColor": "#f5f3ed",
+          "roughness": 0.92,
+          "metalness": 0,
+          "opacity": 1,
+          "textureScale": 1,
+          "unitCostYen": 6200
+        },
+        {
+          "id": "mat_floor_oak",
+          "name": "オーク調床",
+          "category": "floor",
+          "baseColor": "#b8895d",
+          "roughness": 0.68,
+          "metalness": 0.01,
+          "opacity": 1,
+          "textureScale": 1.2,
+          "unitCostYen": 8900
+        },
+        {
+          "id": "mat_glass_clear",
+          "name": "透明ガラス",
+          "category": "glass",
+          "baseColor": "#bfe8ee",
+          "roughness": 0.12,
+          "metalness": 0,
+          "opacity": 0.28,
+          "textureScale": 1
+        },
+        {
+          "id": "mat_metal_steel",
+          "name": "ステンレス",
+          "category": "metal",
+          "baseColor": "#b8c2c1",
+          "roughness": 0.28,
+          "metalness": 0.72,
+          "opacity": 1,
+          "textureScale": 1
+        }
+      ],
+      "assets": [],
+      "underlays": [],
+      "viewSettings": {
+        "template": "work",
+        "projection": "perspective",
+        "layers": {
+          "spaces": true,
+          "walls": true,
+          "openings": true,
+          "ceilings": false,
+          "fixtures": true,
+          "obstacles": true,
+          "annotations": true,
+          "underlays": true
+        },
+        "sectionBox": {
+          "enabled": false,
+          "minX": -100,
+          "maxX": 100,
+          "minY": -1,
+          "maxY": 20,
+          "minZ": -100,
+          "maxZ": 100
+        },
+        "showShadows": true,
+        "showEdges": true,
+        "showGrid": true,
+        "exposure": 1.08
+      },
+      "updatedAt": "2026-12-26T10:53:27.370Z"
+    },
+    "scopes": [
+      {
+        "levelId": "level_ground",
+        "scope": {
+          "kind": "active-level",
+          "levelId": "level_ground",
+          "label": "現在階: 1階",
+          "levelCount": 1
+        },
+        "result": {
+          "issues": [
+            {
+              "severity": "info",
+              "message": "1階の目標ガラス比64%のうち、30.7㎡は意匠提案で、施工開口として未確定です",
+              "levelId": "level_ground",
+              "category": "recommendation",
+              "ruleId": "facade.glazing.uncommitted",
+              "sourceLabel": "店舗基本設計チェック 2026.1"
+            },
+            {
+              "severity": "info",
+              "message": "必須構成・需要容量・予算・全館避難は全館スコープで評価します",
+              "ruleId": "scope.building-only",
+              "category": "recommendation",
+              "sourceLabel": "店舗基本設計チェック 2026.1"
+            },
+            {
+              "severity": "info",
+              "message": "1階の排水を要する機器が1台あります。対象は「シンク」です。設備プロットとの接続を確認してください",
+              "ruleId": "equipment.utility.drain",
+              "category": "equipment",
+              "targetId": "ground_sink",
+              "targetType": "fixture",
+              "sourceLabel": "店舗基本設計チェック 2026.1",
+              "levelId": "level_ground",
+              "sourceSelection": {
+                "type": "fixture",
+                "id": "ground_sink"
+              }
+            },
+            {
+              "severity": "info",
+              "message": "1階の排気を要する機器が1台あります。対象は「加熱調理台」です。設備プロットとの接続を確認してください",
+              "ruleId": "equipment.utility.exhaust",
+              "category": "equipment",
+              "targetId": "ground_stove",
+              "targetType": "fixture",
+              "sourceLabel": "店舗基本設計チェック 2026.1",
+              "levelId": "level_ground",
+              "sourceSelection": {
+                "type": "fixture",
+                "id": "ground_stove"
+              }
+            },
+            {
+              "severity": "info",
+              "message": "1階のガスを要する機器が1台あります。対象は「加熱調理台」です。設備プロットとの接続を確認してください",
+              "ruleId": "equipment.utility.gas",
+              "category": "equipment",
+              "targetId": "ground_stove",
+              "targetType": "fixture",
+              "sourceLabel": "店舗基本設計チェック 2026.1",
+              "levelId": "level_ground",
+              "sourceSelection": {
+                "type": "fixture",
+                "id": "ground_stove"
+              }
+            },
+            {
+              "severity": "info",
+              "message": "1階の電源を要する機器が1台あります。対象は「加熱調理台」です。設備プロットとの接続を確認してください",
+              "ruleId": "equipment.utility.power",
+              "category": "equipment",
+              "targetId": "ground_stove",
+              "targetType": "fixture",
+              "sourceLabel": "店舗基本設計チェック 2026.1",
+              "levelId": "level_ground",
+              "sourceSelection": {
+                "type": "fixture",
+                "id": "ground_stove"
+              }
+            },
+            {
+              "severity": "info",
+              "message": "1階の給水を要する機器が1台あります。対象は「シンク」です。設備プロットとの接続を確認してください",
+              "ruleId": "equipment.utility.water",
+              "category": "equipment",
+              "targetId": "ground_sink",
+              "targetType": "fixture",
+              "sourceLabel": "店舗基本設計チェック 2026.1",
+              "levelId": "level_ground",
+              "sourceSelection": {
+                "type": "fixture",
+                "id": "ground_sink"
+              }
+            }
+          ],
+          "score": 100
+        },
+        "hasRuleIds": true
+      },
+      {
+        "levelId": "level_upper",
+        "scope": {
+          "kind": "active-level",
+          "levelId": "level_upper",
+          "label": "現在階: 2階",
+          "levelCount": 1
+        },
+        "result": {
+          "issues": [
+            {
+              "severity": "info",
+              "message": "2階の目標ガラス比64%のうち、30.7㎡は意匠提案で、施工開口として未確定です",
+              "levelId": "level_upper",
+              "category": "recommendation",
+              "ruleId": "facade.glazing.uncommitted",
+              "sourceLabel": "店舗基本設計チェック 2026.1"
+            },
+            {
+              "severity": "info",
+              "message": "必須構成・需要容量・予算・全館避難は全館スコープで評価します",
+              "ruleId": "scope.building-only",
+              "category": "recommendation",
+              "sourceLabel": "店舗基本設計チェック 2026.1"
+            }
+          ],
+          "score": 100
+        },
+        "hasRuleIds": true
+      },
+      {
+        "levelId": null,
+        "scope": {
+          "kind": "building",
+          "label": "全館（2階）",
+          "levelCount": 2
+        },
+        "result": {
+          "issues": [
+            {
+              "severity": "info",
+              "message": "想定席数は約8席です（回転数×席数で日次180人の充足を確認）"
+            },
+            {
+              "severity": "info",
+              "message": "1階の目標ガラス比64%のうち、30.7㎡は意匠提案で、施工開口として未確定です",
+              "levelId": "level_ground",
+              "category": "recommendation",
+              "ruleId": "facade.glazing.uncommitted",
+              "sourceLabel": "店舗基本設計チェック 2026.1"
+            },
+            {
+              "severity": "info",
+              "message": "2階の目標ガラス比64%のうち、30.7㎡は意匠提案で、施工開口として未確定です",
+              "levelId": "level_upper",
+              "category": "recommendation",
+              "ruleId": "facade.glazing.uncommitted",
+              "sourceLabel": "店舗基本設計チェック 2026.1"
+            },
+            {
+              "severity": "info",
+              "message": "1階の排水を要する機器が1台あります。対象は「シンク」です。設備プロットとの接続を確認してください",
+              "ruleId": "equipment.utility.drain",
+              "category": "equipment",
+              "targetId": "ground_sink",
+              "targetType": "fixture",
+              "sourceLabel": "店舗基本設計チェック 2026.1",
+              "levelId": "level_ground",
+              "sourceSelection": {
+                "type": "fixture",
+                "id": "ground_sink"
+              }
+            },
+            {
+              "severity": "info",
+              "message": "1階の排気を要する機器が1台あります。対象は「加熱調理台」です。設備プロットとの接続を確認してください",
+              "ruleId": "equipment.utility.exhaust",
+              "category": "equipment",
+              "targetId": "ground_stove",
+              "targetType": "fixture",
+              "sourceLabel": "店舗基本設計チェック 2026.1",
+              "levelId": "level_ground",
+              "sourceSelection": {
+                "type": "fixture",
+                "id": "ground_stove"
+              }
+            },
+            {
+              "severity": "info",
+              "message": "1階のガスを要する機器が1台あります。対象は「加熱調理台」です。設備プロットとの接続を確認してください",
+              "ruleId": "equipment.utility.gas",
+              "category": "equipment",
+              "targetId": "ground_stove",
+              "targetType": "fixture",
+              "sourceLabel": "店舗基本設計チェック 2026.1",
+              "levelId": "level_ground",
+              "sourceSelection": {
+                "type": "fixture",
+                "id": "ground_stove"
+              }
+            },
+            {
+              "severity": "info",
+              "message": "1階の電源を要する機器が1台あります。対象は「加熱調理台」です。設備プロットとの接続を確認してください",
+              "ruleId": "equipment.utility.power",
+              "category": "equipment",
+              "targetId": "ground_stove",
+              "targetType": "fixture",
+              "sourceLabel": "店舗基本設計チェック 2026.1",
+              "levelId": "level_ground",
+              "sourceSelection": {
+                "type": "fixture",
+                "id": "ground_stove"
+              }
+            },
+            {
+              "severity": "info",
+              "message": "1階の給水を要する機器が1台あります。対象は「シンク」です。設備プロットとの接続を確認してください",
+              "ruleId": "equipment.utility.water",
+              "category": "equipment",
+              "targetId": "ground_sink",
+              "targetType": "fixture",
+              "sourceLabel": "店舗基本設計チェック 2026.1",
+              "levelId": "level_ground",
+              "sourceSelection": {
+                "type": "fixture",
+                "id": "ground_sink"
+              }
+            }
+          ],
+          "score": 100
+        },
+        "hasRuleIds": true
+      }
+    ]
+  },
+  {
+    "name": "glazing-proposal-minimum",
+    "doc": {
+      "app": "floorplan",
+      "version": 4,
+      "project": {
+        "id": "project_round12_golden_restaurant",
+        "name": "AAA 複層レストラン基準プラン",
+        "storeType": "restaurant",
+        "frontage": 12,
+        "depth": 16,
+        "footprint": {
+          "schemaVersion": 4,
+          "coordinateUnit": "m",
+          "base": {
+            "id": "fps_pzekdm1pn8fjo",
+            "regions": [
+              {
+                "id": "fpr_mjz57i1c53r4h",
+                "outer": {
+                  "id": "fpring_outer_32wcy8tga43s",
+                  "points": [
+                    {
+                      "x": 0,
+                      "y": 0
+                    },
+                    {
+                      "x": 12,
+                      "y": 0
+                    },
+                    {
+                      "x": 12,
+                      "y": 16
+                    },
+                    {
+                      "x": 0,
+                      "y": 16
+                    }
+                  ]
+                },
+                "holes": []
+              }
+            ]
+          },
+          "levelOverrides": []
+        },
+        "ceilingHeight": 3.2,
+        "floorElevation": 0,
+        "floorFinish": "concrete",
+        "facade": {
+          "style": "contemporary",
+          "materialPreset": "porcelain",
+          "glassType": "neutral",
+          "preferredBayWidth": 1.5,
+          "maximumBayWidth": 1.8,
+          "awningProjection": 1.1,
+          "signBandHeight": 0.78,
+          "signText": "ATELIER TABLE",
+          "signIllumination": "backlit",
+          "signLetterHeight": 0.46,
+          "plinthHeight": 0.32,
+          "targetGlazingRatio": 0.15,
+          "frameColor": "#24322f",
+          "panelColor": "#ddd8cc",
+          "accentColor": "#b9874e",
+          "glassTint": "#9fc8c8"
+        },
+        "expectedCustomers": 180,
+        "staffCount": 10,
+        "budgetYen": 80000000,
+        "aisleWidth": 1.5,
+        "notes": "Golden fixture: round12-multilevel-restaurant-v1"
+      },
+      "levels": [
+        {
+          "id": "level_ground",
+          "name": "1階",
+          "elevation": 0,
+          "height": 4,
+          "locked": false
+        },
+        {
+          "id": "level_upper",
+          "name": "2階",
+          "elevation": 4,
+          "height": 4,
+          "locked": false
+        }
+      ],
+      "verticalConnections": [
+        {
+          "id": "golden_main_stair",
+          "name": "主階段 ST-01",
+          "kind": "stair",
+          "fromLevelId": "level_ground",
+          "toLevelId": "level_upper",
+          "from": {
+            "x": 2.2,
+            "y": 9.3
+          },
+          "to": {
+            "x": 2.2,
+            "y": 9.3
+          },
+          "width": 2.5,
+          "depth": 4.28,
+          "stairSpecification": {
+            "constructionType": "rc-waist-slab",
+            "clearWidth": 1.2,
+            "treadDepth": 0.28,
+            "riserHeight": 0.167,
+            "riserCount": 24,
+            "landingDepth": 1.2,
+            "guardHeight": 1.1
+          },
+          "direction": "both",
+          "accessible": false,
+          "locked": false
+        },
+        {
+          "id": "golden_accessible_ev",
+          "name": "バリアフリーEV EV-01",
+          "kind": "elevator",
+          "fromLevelId": "level_ground",
+          "toLevelId": "level_upper",
+          "from": {
+            "x": 9.5,
+            "y": 9.3
+          },
+          "to": {
+            "x": 9.5,
+            "y": 9.3
+          },
+          "width": 2,
+          "depth": 2,
+          "elevatorSpecification": {
+            "shaftWidth": 2,
+            "shaftDepth": 2,
+            "carClearWidth": 1.4,
+            "carClearDepth": 1.4,
+            "doorClearWidth": 0.9,
+            "frontClearDepth": 1.5,
+            "doorClearHeight": 2.1,
+            "carClearHeight": 2.3,
+            "pitDepth": 1.4,
+            "overrunHeight": 3.8,
+            "sillDepth": 0.16,
+            "sillGap": 0.03
+          },
+          "direction": "both",
+          "accessible": true,
+          "locked": false
+        }
+      ],
+      "zones": [
+        {
+          "id": "ground_kitchen",
+          "name": "厨房",
+          "kind": "kitchen",
+          "levelId": "level_ground",
+          "x": 0.5,
+          "y": 0.5,
+          "width": 5.4,
+          "depth": 4,
+          "color": "#c76f5c",
+          "locked": false,
+          "required": false,
+          "notes": ""
+        },
+        {
+          "id": "ground_storage",
+          "name": "バックヤード",
+          "kind": "storage",
+          "levelId": "level_ground",
+          "x": 6.1,
+          "y": 0.5,
+          "width": 2.2,
+          "depth": 3,
+          "color": "#a8a29a",
+          "locked": false,
+          "required": false,
+          "notes": ""
+        },
+        {
+          "id": "ground_restroom",
+          "name": "バリアフリートイレ",
+          "kind": "restroom",
+          "levelId": "level_ground",
+          "x": 9,
+          "y": 3.9,
+          "width": 2.2,
+          "depth": 2.2,
+          "color": "#93c1bd",
+          "locked": false,
+          "required": false,
+          "notes": ""
+        },
+        {
+          "id": "ground_dining",
+          "name": "1階客席",
+          "kind": "dining",
+          "levelId": "level_ground",
+          "x": 0.3,
+          "y": 6.1,
+          "width": 11.4,
+          "depth": 7.5,
+          "color": "#e7a977",
+          "locked": false,
+          "required": false,
+          "notes": ""
+        },
+        {
+          "id": "ground_entrance",
+          "name": "メインエントランス",
+          "kind": "entrance",
+          "levelId": "level_ground",
+          "x": 5,
+          "y": 14.4,
+          "width": 2,
+          "depth": 1.6,
+          "color": "#7fb7a8",
+          "locked": false,
+          "required": true,
+          "notes": ""
+        },
+        {
+          "id": "upper_dining",
+          "name": "2階客席",
+          "kind": "dining",
+          "levelId": "level_upper",
+          "x": 0.5,
+          "y": 1,
+          "width": 10,
+          "depth": 11.5,
+          "color": "#e7a977",
+          "locked": false,
+          "required": false,
+          "notes": ""
+        },
+        {
+          "id": "upper_storage",
+          "name": "2階バックヤード",
+          "kind": "storage",
+          "levelId": "level_upper",
+          "x": 0.5,
+          "y": 12.5,
+          "width": 4,
+          "depth": 3,
+          "color": "#a8a29a",
+          "locked": false,
+          "required": false,
+          "notes": ""
+        },
+        {
+          "id": "upper_staff",
+          "name": "スタッフルーム",
+          "kind": "staff",
+          "levelId": "level_upper",
+          "x": 5,
+          "y": 12.5,
+          "width": 2,
+          "depth": 2,
+          "color": "#b5b8ac",
+          "locked": false,
+          "required": false,
+          "notes": ""
+        }
+      ],
+      "walls": [
+        {
+          "id": "za-wall-1jd3kqi",
+          "name": "W-01",
+          "levelId": "level_ground",
+          "start": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "end": {
+            "x": 5.9,
+            "y": 0.5
+          },
+          "thickness": 0.12,
+          "height": 3.2,
+          "baseOffset": 0,
+          "materialId": "mat_wall_white",
+          "phase": "new",
+          "locked": false
+        },
+        {
+          "id": "za-wall-1aygcwb",
+          "name": "W-02",
+          "levelId": "level_ground",
+          "start": {
+            "x": 6.1,
+            "y": 0.5
+          },
+          "end": {
+            "x": 8.3,
+            "y": 0.5
+          },
+          "thickness": 0.12,
+          "height": 3.2,
+          "baseOffset": 0,
+          "materialId": "mat_wall_white",
+          "phase": "new",
+          "locked": false
+        },
+        {
+          "id": "za-wall-07zi1jy",
+          "name": "W-03",
+          "levelId": "level_ground",
+          "start": {
+            "x": 6.1,
+            "y": 3.5
+          },
+          "end": {
+            "x": 8.3,
+            "y": 3.5
+          },
+          "thickness": 0.12,
+          "height": 3.2,
+          "baseOffset": 0,
+          "materialId": "mat_wall_white",
+          "phase": "new",
+          "locked": false
+        },
+        {
+          "id": "za-wall-14q03st",
+          "name": "W-04",
+          "levelId": "level_ground",
+          "start": {
+            "x": 9,
+            "y": 3.9
+          },
+          "end": {
+            "x": 11.2,
+            "y": 3.9
+          },
+          "thickness": 0.12,
+          "height": 3.2,
+          "baseOffset": 0,
+          "materialId": "mat_wall_white",
+          "phase": "new",
+          "locked": false
+        },
+        {
+          "id": "za-wall-0pbmwp0",
+          "name": "W-05",
+          "levelId": "level_ground",
+          "start": {
+            "x": 0.5,
+            "y": 4.5
+          },
+          "end": {
+            "x": 5.9,
+            "y": 4.5
+          },
+          "thickness": 0.12,
+          "height": 3.2,
+          "baseOffset": 0,
+          "materialId": "mat_wall_white",
+          "phase": "new",
+          "locked": false
+        },
+        {
+          "id": "za-wall-0jercc6",
+          "name": "W-06",
+          "levelId": "level_ground",
+          "start": {
+            "x": 9,
+            "y": 6.1
+          },
+          "end": {
+            "x": 11.2,
+            "y": 6.1
+          },
+          "thickness": 0.12,
+          "height": 3.2,
+          "baseOffset": 0,
+          "materialId": "mat_wall_white",
+          "phase": "new",
+          "locked": false
+        },
+        {
+          "id": "za-wall-1osrv6l",
+          "name": "W-07",
+          "levelId": "level_ground",
+          "start": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "end": {
+            "x": 0.5,
+            "y": 4.5
+          },
+          "thickness": 0.12,
+          "height": 3.2,
+          "baseOffset": 0,
+          "materialId": "mat_wall_white",
+          "phase": "new",
+          "locked": false
+        },
+        {
+          "id": "za-wall-0rxoa1o",
+          "name": "W-08",
+          "levelId": "level_ground",
+          "start": {
+            "x": 5.9,
+            "y": 0.5
+          },
+          "end": {
+            "x": 5.9,
+            "y": 4.5
+          },
+          "thickness": 0.12,
+          "height": 3.2,
+          "baseOffset": 0,
+          "materialId": "mat_wall_white",
+          "phase": "new",
+          "locked": false
+        },
+        {
+          "id": "za-wall-0daastu",
+          "name": "W-09",
+          "levelId": "level_ground",
+          "start": {
+            "x": 6.1,
+            "y": 0.5
+          },
+          "end": {
+            "x": 6.1,
+            "y": 3.5
+          },
+          "thickness": 0.12,
+          "height": 3.2,
+          "baseOffset": 0,
+          "materialId": "mat_wall_white",
+          "phase": "new",
+          "locked": false
+        },
+        {
+          "id": "za-wall-15lzlo6",
+          "name": "W-10",
+          "levelId": "level_ground",
+          "start": {
+            "x": 8.3,
+            "y": 0.5
+          },
+          "end": {
+            "x": 8.3,
+            "y": 3.5
+          },
+          "thickness": 0.12,
+          "height": 3.2,
+          "baseOffset": 0,
+          "materialId": "mat_wall_white",
+          "phase": "new",
+          "locked": false
+        },
+        {
+          "id": "za-wall-1pr95be",
+          "name": "W-11",
+          "levelId": "level_ground",
+          "start": {
+            "x": 9,
+            "y": 3.9
+          },
+          "end": {
+            "x": 9,
+            "y": 6.1
+          },
+          "thickness": 0.12,
+          "height": 3.2,
+          "baseOffset": 0,
+          "materialId": "mat_wall_white",
+          "phase": "new",
+          "locked": false
+        },
+        {
+          "id": "za-wall-1on0er5",
+          "name": "W-12",
+          "levelId": "level_ground",
+          "start": {
+            "x": 11.2,
+            "y": 3.9
+          },
+          "end": {
+            "x": 11.2,
+            "y": 6.1
+          },
+          "thickness": 0.12,
+          "height": 3.2,
+          "baseOffset": 0,
+          "materialId": "mat_wall_white",
+          "phase": "new",
+          "locked": false
+        },
+        {
+          "id": "za-wall-11tfn9a",
+          "name": "W-13",
+          "levelId": "level_upper",
+          "start": {
+            "x": 0.5,
+            "y": 12.5
+          },
+          "end": {
+            "x": 4.5,
+            "y": 12.5
+          },
+          "thickness": 0.12,
+          "height": 3.2,
+          "baseOffset": 0,
+          "materialId": "mat_wall_white",
+          "phase": "new",
+          "locked": false
+        },
+        {
+          "id": "za-wall-1f25fmy",
+          "name": "W-14",
+          "levelId": "level_upper",
+          "start": {
+            "x": 5,
+            "y": 12.5
+          },
+          "end": {
+            "x": 7,
+            "y": 12.5
+          },
+          "thickness": 0.12,
+          "height": 3.2,
+          "baseOffset": 0,
+          "materialId": "mat_wall_white",
+          "phase": "new",
+          "locked": false
+        },
+        {
+          "id": "za-wall-0ejjdo0",
+          "name": "W-15",
+          "levelId": "level_upper",
+          "start": {
+            "x": 5,
+            "y": 14.5
+          },
+          "end": {
+            "x": 7,
+            "y": 14.5
+          },
+          "thickness": 0.12,
+          "height": 3.2,
+          "baseOffset": 0,
+          "materialId": "mat_wall_white",
+          "phase": "new",
+          "locked": false
+        },
+        {
+          "id": "za-wall-1ij2hkv",
+          "name": "W-16",
+          "levelId": "level_upper",
+          "start": {
+            "x": 0.5,
+            "y": 15.5
+          },
+          "end": {
+            "x": 4.5,
+            "y": 15.5
+          },
+          "thickness": 0.12,
+          "height": 3.2,
+          "baseOffset": 0,
+          "materialId": "mat_wall_white",
+          "phase": "new",
+          "locked": false
+        },
+        {
+          "id": "za-wall-1da63io",
+          "name": "W-17",
+          "levelId": "level_upper",
+          "start": {
+            "x": 0.5,
+            "y": 12.5
+          },
+          "end": {
+            "x": 0.5,
+            "y": 15.5
+          },
+          "thickness": 0.12,
+          "height": 3.2,
+          "baseOffset": 0,
+          "materialId": "mat_wall_white",
+          "phase": "new",
+          "locked": false
+        },
+        {
+          "id": "za-wall-0e0vj9e",
+          "name": "W-18",
+          "levelId": "level_upper",
+          "start": {
+            "x": 4.5,
+            "y": 12.5
+          },
+          "end": {
+            "x": 4.5,
+            "y": 15.5
+          },
+          "thickness": 0.12,
+          "height": 3.2,
+          "baseOffset": 0,
+          "materialId": "mat_wall_white",
+          "phase": "new",
+          "locked": false
+        },
+        {
+          "id": "za-wall-1rpc2ml",
+          "name": "W-19",
+          "levelId": "level_upper",
+          "start": {
+            "x": 5,
+            "y": 12.5
+          },
+          "end": {
+            "x": 5,
+            "y": 14.5
+          },
+          "thickness": 0.12,
+          "height": 3.2,
+          "baseOffset": 0,
+          "materialId": "mat_wall_white",
+          "phase": "new",
+          "locked": false
+        },
+        {
+          "id": "za-wall-01xtr07",
+          "name": "W-20",
+          "levelId": "level_upper",
+          "start": {
+            "x": 7,
+            "y": 12.5
+          },
+          "end": {
+            "x": 7,
+            "y": 14.5
+          },
+          "thickness": 0.12,
+          "height": 3.2,
+          "baseOffset": 0,
+          "materialId": "mat_wall_white",
+          "phase": "new",
+          "locked": false
+        }
+      ],
+      "openings": [
+        {
+          "id": "za-opening-14wax2l",
+          "name": "D-01",
+          "kind": "door",
+          "hostWallId": "za-wall-07zi1jy",
+          "offset": 1.1,
+          "width": 1.2,
+          "height": 2.1,
+          "sillHeight": 0,
+          "handing": "left",
+          "operation": "sliding",
+          "opensToward": "negative-normal",
+          "leafCount": 1,
+          "locked": false
+        },
+        {
+          "id": "za-opening-19jbpu0",
+          "name": "D-02",
+          "kind": "door",
+          "hostWallId": "za-wall-0pbmwp0",
+          "offset": 2.7,
+          "width": 1.2,
+          "height": 2.1,
+          "sillHeight": 0,
+          "handing": "left",
+          "operation": "sliding",
+          "opensToward": "negative-normal",
+          "leafCount": 1,
+          "locked": false
+        },
+        {
+          "id": "za-opening-0q18m9w",
+          "name": "D-03",
+          "kind": "door",
+          "hostWallId": "za-wall-0jercc6",
+          "offset": 1.1,
+          "width": 1.2,
+          "height": 2.1,
+          "sillHeight": 0,
+          "handing": "left",
+          "operation": "sliding",
+          "opensToward": "positive-normal",
+          "leafCount": 1,
+          "locked": false
+        },
+        {
+          "id": "za-opening-1591r6j",
+          "name": "D-04",
+          "kind": "door",
+          "hostWallId": "za-wall-11tfn9a",
+          "offset": 2,
+          "width": 1.2,
+          "height": 2.1,
+          "sillHeight": 0,
+          "handing": "left",
+          "operation": "sliding",
+          "opensToward": "positive-normal",
+          "leafCount": 1,
+          "locked": false
+        },
+        {
+          "id": "za-opening-19vbhve",
+          "name": "D-05",
+          "kind": "door",
+          "hostWallId": "za-wall-1f25fmy",
+          "offset": 1,
+          "width": 1.2,
+          "height": 2.1,
+          "sillHeight": 0,
+          "handing": "left",
+          "operation": "sliding",
+          "opensToward": "positive-normal",
+          "leafCount": 1,
+          "locked": false
+        }
+      ],
+      "ceilings": [],
+      "fixtures": [
+        {
+          "id": "ground_sink",
+          "name": "シンク",
+          "kind": "sink",
+          "levelId": "level_ground",
+          "x": 0.7999999999999999,
+          "y": 0.7750000000000001,
+          "width": 1.2,
+          "depth": 0.65,
+          "height": 0.85,
+          "rotation": 180,
+          "color": "#8fa6a3",
+          "phase": "new",
+          "locked": false
+        },
+        {
+          "id": "ground_stove",
+          "name": "加熱調理台",
+          "kind": "stove",
+          "levelId": "level_ground",
+          "x": 3,
+          "y": 0.7750000000000001,
+          "width": 1.2,
+          "depth": 0.65,
+          "height": 0.85,
+          "rotation": 180,
+          "color": "#5c5a58",
+          "phase": "new",
+          "locked": false
+        },
+        {
+          "id": "ground_storage_shelf",
+          "name": "保管棚",
+          "kind": "shelf",
+          "levelId": "level_ground",
+          "x": 6.3,
+          "y": 0.95,
+          "width": 1.8,
+          "depth": 0.6,
+          "height": 1.5,
+          "rotation": 180,
+          "color": "#7d8a96",
+          "phase": "new",
+          "locked": false
+        },
+        {
+          "id": "ground_table",
+          "name": "4人テーブル",
+          "kind": "table4",
+          "levelId": "level_ground",
+          "x": 5.4,
+          "y": 7.199999999999999,
+          "width": 1.2,
+          "depth": 0.8,
+          "height": 0.72,
+          "rotation": 0,
+          "color": "#a97e52",
+          "phase": "new",
+          "locked": false
+        },
+        {
+          "id": "upper_table",
+          "name": "4人テーブル",
+          "kind": "table4",
+          "levelId": "level_upper",
+          "x": 5.4,
+          "y": 2.6,
+          "width": 1.2,
+          "depth": 0.8,
+          "height": 0.72,
+          "rotation": 0,
+          "color": "#a97e52",
+          "phase": "new",
+          "locked": false
+        },
+        {
+          "id": "upper_storage_shelf",
+          "name": "2階保管棚",
+          "kind": "shelf",
+          "levelId": "level_upper",
+          "x": 3.1,
+          "y": 13.7,
+          "width": 1.8,
+          "depth": 0.6,
+          "height": 1.5,
+          "rotation": 90,
+          "color": "#7d8a96",
+          "phase": "new",
+          "locked": false
+        }
+      ],
+      "fixtureTypes": [],
+      "obstacles": [],
+      "materials": [
+        {
+          "id": "mat_wall_white",
+          "name": "壁・白塗装",
+          "category": "wall",
+          "baseColor": "#eee9dd",
+          "roughness": 0.86,
+          "metalness": 0,
+          "opacity": 1,
+          "textureScale": 1,
+          "unitCostYen": 5600
+        },
+        {
+          "id": "mat_ceiling_white",
+          "name": "天井・白",
+          "category": "ceiling",
+          "baseColor": "#f5f3ed",
+          "roughness": 0.92,
+          "metalness": 0,
+          "opacity": 1,
+          "textureScale": 1,
+          "unitCostYen": 6200
+        },
+        {
+          "id": "mat_floor_oak",
+          "name": "オーク調床",
+          "category": "floor",
+          "baseColor": "#b8895d",
+          "roughness": 0.68,
+          "metalness": 0.01,
+          "opacity": 1,
+          "textureScale": 1.2,
+          "unitCostYen": 8900
+        },
+        {
+          "id": "mat_glass_clear",
+          "name": "透明ガラス",
+          "category": "glass",
+          "baseColor": "#bfe8ee",
+          "roughness": 0.12,
+          "metalness": 0,
+          "opacity": 0.28,
+          "textureScale": 1
+        },
+        {
+          "id": "mat_metal_steel",
+          "name": "ステンレス",
+          "category": "metal",
+          "baseColor": "#b8c2c1",
+          "roughness": 0.28,
+          "metalness": 0.72,
+          "opacity": 1,
+          "textureScale": 1
+        }
+      ],
+      "assets": [],
+      "underlays": [],
+      "viewSettings": {
+        "template": "work",
+        "projection": "perspective",
+        "layers": {
+          "spaces": true,
+          "walls": true,
+          "openings": true,
+          "ceilings": false,
+          "fixtures": true,
+          "obstacles": true,
+          "annotations": true,
+          "underlays": true
+        },
+        "sectionBox": {
+          "enabled": false,
+          "minX": -100,
+          "maxX": 100,
+          "minY": -1,
+          "maxY": 20,
+          "minZ": -100,
+          "maxZ": 100
+        },
+        "showShadows": true,
+        "showEdges": true,
+        "showGrid": true,
+        "exposure": 1.08
+      },
+      "updatedAt": "2026-12-26T10:53:27.370Z"
+    },
+    "scopes": [
+      {
+        "levelId": "level_ground",
+        "scope": {
+          "kind": "active-level",
+          "levelId": "level_ground",
+          "label": "現在階: 1階",
+          "levelCount": 1
+        },
+        "result": {
+          "issues": [
+            {
+              "severity": "info",
+              "message": "1階の目標ガラス比15%のうち、7.2㎡は意匠提案で、施工開口として未確定です",
+              "levelId": "level_ground",
+              "category": "recommendation",
+              "ruleId": "facade.glazing.uncommitted",
+              "sourceLabel": "店舗基本設計チェック 2026.1"
+            },
+            {
+              "severity": "info",
+              "message": "必須構成・需要容量・予算・全館避難は全館スコープで評価します",
+              "ruleId": "scope.building-only",
+              "category": "recommendation",
+              "sourceLabel": "店舗基本設計チェック 2026.1"
+            },
+            {
+              "severity": "info",
+              "message": "1階の排水を要する機器が1台あります。対象は「シンク」です。設備プロットとの接続を確認してください",
+              "ruleId": "equipment.utility.drain",
+              "category": "equipment",
+              "targetId": "ground_sink",
+              "targetType": "fixture",
+              "sourceLabel": "店舗基本設計チェック 2026.1",
+              "levelId": "level_ground",
+              "sourceSelection": {
+                "type": "fixture",
+                "id": "ground_sink"
+              }
+            },
+            {
+              "severity": "info",
+              "message": "1階の排気を要する機器が1台あります。対象は「加熱調理台」です。設備プロットとの接続を確認してください",
+              "ruleId": "equipment.utility.exhaust",
+              "category": "equipment",
+              "targetId": "ground_stove",
+              "targetType": "fixture",
+              "sourceLabel": "店舗基本設計チェック 2026.1",
+              "levelId": "level_ground",
+              "sourceSelection": {
+                "type": "fixture",
+                "id": "ground_stove"
+              }
+            },
+            {
+              "severity": "info",
+              "message": "1階のガスを要する機器が1台あります。対象は「加熱調理台」です。設備プロットとの接続を確認してください",
+              "ruleId": "equipment.utility.gas",
+              "category": "equipment",
+              "targetId": "ground_stove",
+              "targetType": "fixture",
+              "sourceLabel": "店舗基本設計チェック 2026.1",
+              "levelId": "level_ground",
+              "sourceSelection": {
+                "type": "fixture",
+                "id": "ground_stove"
+              }
+            },
+            {
+              "severity": "info",
+              "message": "1階の電源を要する機器が1台あります。対象は「加熱調理台」です。設備プロットとの接続を確認してください",
+              "ruleId": "equipment.utility.power",
+              "category": "equipment",
+              "targetId": "ground_stove",
+              "targetType": "fixture",
+              "sourceLabel": "店舗基本設計チェック 2026.1",
+              "levelId": "level_ground",
+              "sourceSelection": {
+                "type": "fixture",
+                "id": "ground_stove"
+              }
+            },
+            {
+              "severity": "info",
+              "message": "1階の給水を要する機器が1台あります。対象は「シンク」です。設備プロットとの接続を確認してください",
+              "ruleId": "equipment.utility.water",
+              "category": "equipment",
+              "targetId": "ground_sink",
+              "targetType": "fixture",
+              "sourceLabel": "店舗基本設計チェック 2026.1",
+              "levelId": "level_ground",
+              "sourceSelection": {
+                "type": "fixture",
+                "id": "ground_sink"
+              }
+            }
+          ],
+          "score": 100
+        },
+        "hasRuleIds": true
+      },
+      {
+        "levelId": "level_upper",
+        "scope": {
+          "kind": "active-level",
+          "levelId": "level_upper",
+          "label": "現在階: 2階",
+          "levelCount": 1
+        },
+        "result": {
+          "issues": [
+            {
+              "severity": "info",
+              "message": "2階の目標ガラス比15%のうち、7.2㎡は意匠提案で、施工開口として未確定です",
+              "levelId": "level_upper",
+              "category": "recommendation",
+              "ruleId": "facade.glazing.uncommitted",
+              "sourceLabel": "店舗基本設計チェック 2026.1"
+            },
+            {
+              "severity": "info",
+              "message": "必須構成・需要容量・予算・全館避難は全館スコープで評価します",
+              "ruleId": "scope.building-only",
+              "category": "recommendation",
+              "sourceLabel": "店舗基本設計チェック 2026.1"
+            }
+          ],
+          "score": 100
+        },
+        "hasRuleIds": true
+      },
+      {
+        "levelId": null,
+        "scope": {
+          "kind": "building",
+          "label": "全館（2階）",
+          "levelCount": 2
+        },
+        "result": {
+          "issues": [
+            {
+              "severity": "info",
+              "message": "想定席数は約8席です（回転数×席数で日次180人の充足を確認）"
+            },
+            {
+              "severity": "info",
+              "message": "1階の目標ガラス比15%のうち、7.2㎡は意匠提案で、施工開口として未確定です",
+              "levelId": "level_ground",
+              "category": "recommendation",
+              "ruleId": "facade.glazing.uncommitted",
+              "sourceLabel": "店舗基本設計チェック 2026.1"
+            },
+            {
+              "severity": "info",
+              "message": "2階の目標ガラス比15%のうち、7.2㎡は意匠提案で、施工開口として未確定です",
+              "levelId": "level_upper",
+              "category": "recommendation",
+              "ruleId": "facade.glazing.uncommitted",
+              "sourceLabel": "店舗基本設計チェック 2026.1"
+            },
+            {
+              "severity": "info",
+              "message": "1階の排水を要する機器が1台あります。対象は「シンク」です。設備プロットとの接続を確認してください",
+              "ruleId": "equipment.utility.drain",
+              "category": "equipment",
+              "targetId": "ground_sink",
+              "targetType": "fixture",
+              "sourceLabel": "店舗基本設計チェック 2026.1",
+              "levelId": "level_ground",
+              "sourceSelection": {
+                "type": "fixture",
+                "id": "ground_sink"
+              }
+            },
+            {
+              "severity": "info",
+              "message": "1階の排気を要する機器が1台あります。対象は「加熱調理台」です。設備プロットとの接続を確認してください",
+              "ruleId": "equipment.utility.exhaust",
+              "category": "equipment",
+              "targetId": "ground_stove",
+              "targetType": "fixture",
+              "sourceLabel": "店舗基本設計チェック 2026.1",
+              "levelId": "level_ground",
+              "sourceSelection": {
+                "type": "fixture",
+                "id": "ground_stove"
+              }
+            },
+            {
+              "severity": "info",
+              "message": "1階のガスを要する機器が1台あります。対象は「加熱調理台」です。設備プロットとの接続を確認してください",
+              "ruleId": "equipment.utility.gas",
+              "category": "equipment",
+              "targetId": "ground_stove",
+              "targetType": "fixture",
+              "sourceLabel": "店舗基本設計チェック 2026.1",
+              "levelId": "level_ground",
+              "sourceSelection": {
+                "type": "fixture",
+                "id": "ground_stove"
+              }
+            },
+            {
+              "severity": "info",
+              "message": "1階の電源を要する機器が1台あります。対象は「加熱調理台」です。設備プロットとの接続を確認してください",
+              "ruleId": "equipment.utility.power",
+              "category": "equipment",
+              "targetId": "ground_stove",
+              "targetType": "fixture",
+              "sourceLabel": "店舗基本設計チェック 2026.1",
+              "levelId": "level_ground",
+              "sourceSelection": {
+                "type": "fixture",
+                "id": "ground_stove"
+              }
+            },
+            {
+              "severity": "info",
+              "message": "1階の給水を要する機器が1台あります。対象は「シンク」です。設備プロットとの接続を確認してください",
+              "ruleId": "equipment.utility.water",
+              "category": "equipment",
+              "targetId": "ground_sink",
+              "targetType": "fixture",
+              "sourceLabel": "店舗基本設計チェック 2026.1",
+              "levelId": "level_ground",
+              "sourceSelection": {
+                "type": "fixture",
+                "id": "ground_sink"
+              }
+            }
+          ],
+          "score": 100
+        },
+        "hasRuleIds": true
+      }
+    ]
+  }
+]

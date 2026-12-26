@@ -1,0 +1,205 @@
+{
+  "scope": "Original cross HOLD preserved, no reinterpretation or pass. Exact source styles.css L857-862 hover changes border/color to accent, active rule uses same accent. Geometry shows pointer center falls on rule-ID button in baseline A0/A1 after scope layout moves, not in B. Proposed neutral pointer same all lanes, not yet executed.",
+  "checks": 110,
+  "passChecks": 109,
+  "failed": [
+    "long-level-320-current-restored-header-DOM-AX-source-fonts-live-strings-exact"
+  ],
+  "observed": {
+    "A0": {
+      "actualBuildingCurrentButtonCenter": [
+        119.5546875,
+        305.0
+      ],
+      "currentRestoredButtons": [
+        {
+          "name": "検証ルールIDを表示",
+          "box": [
+            62.40625,
+            295,
+            74.375,
+            44,
+            136.78125,
+            339
+          ],
+          "contains": true,
+          "font": [
+            "12.5px",
+            "normal",
+            "rgb(103, 211, 189)",
+            "400"
+          ],
+          "pressed": "false"
+        },
+        {
+          "name": "現在階",
+          "box": [
+            62.40625,
+            348,
+            114.296875,
+            44,
+            176.703125,
+            392
+          ],
+          "contains": false,
+          "font": [
+            "11.5px",
+            "normal",
+            "rgb(103, 211, 189)",
+            "400"
+          ],
+          "pressed": "true"
+        },
+        {
+          "name": "全館",
+          "box": [
+            182.703125,
+            348,
+            114.296875,
+            44,
+            297,
+            392
+          ],
+          "contains": false,
+          "font": [
+            "11.5px",
+            "normal",
+            "rgb(230, 233, 231)",
+            "400"
+          ],
+          "pressed": "false"
+        }
+      ]
+    },
+    "B": {
+      "actualBuildingCurrentButtonCenter": [
+        179.8359375,
+        246.0
+      ],
+      "currentRestoredButtons": [
+        {
+          "name": "検証ルールIDを表示",
+          "box": [
+            62.40625,
+            224,
+            74.375,
+            44,
+            136.78125,
+            268
+          ],
+          "contains": false,
+          "font": [
+            "12.5px",
+            "normal",
+            "rgb(230, 233, 231)",
+            "400"
+          ],
+          "pressed": "false"
+        },
+        {
+          "name": "現在階",
+          "box": [
+            142.78125,
+            224,
+            74.109375,
+            44,
+            216.890625,
+            268
+          ],
+          "contains": true,
+          "font": [
+            "11.5px",
+            "normal",
+            "rgb(103, 211, 189)",
+            "400"
+          ],
+          "pressed": "true"
+        },
+        {
+          "name": "全館",
+          "box": [
+            222.890625,
+            224,
+            74.109375,
+            44,
+            297,
+            268
+          ],
+          "contains": false,
+          "font": [
+            "11.5px",
+            "normal",
+            "rgb(230, 233, 231)",
+            "400"
+          ],
+          "pressed": "false"
+        }
+      ]
+    },
+    "A1": {
+      "actualBuildingCurrentButtonCenter": [
+        119.5546875,
+        305.0
+      ],
+      "currentRestoredButtons": [
+        {
+          "name": "検証ルールIDを表示",
+          "box": [
+            62.40625,
+            295,
+            74.375,
+            44,
+            136.78125,
+            339
+          ],
+          "contains": true,
+          "font": [
+            "12.5px",
+            "normal",
+            "rgb(103, 211, 189)",
+            "400"
+          ],
+          "pressed": "false"
+        },
+        {
+          "name": "現在階",
+          "box": [
+            62.40625,
+            348,
+            114.296875,
+            44,
+            176.703125,
+            392
+          ],
+          "contains": false,
+          "font": [
+            "11.5px",
+            "normal",
+            "rgb(103, 211, 189)",
+            "400"
+          ],
+          "pressed": "true"
+        },
+        {
+          "name": "全館",
+          "box": [
+            182.703125,
+            348,
+            114.296875,
+            44,
+            297,
+            392
+          ],
+          "contains": false,
+          "font": [
+            "11.5px",
+            "normal",
+            "rgb(230, 233, 231)",
+            "400"
+          ],
+          "pressed": "false"
+        }
+      ]
+    }
+  }
+}
