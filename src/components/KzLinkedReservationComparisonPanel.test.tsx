@@ -17,7 +17,10 @@ const noop=()=>{};
 function mounted(doc:FloorplanDocument,key:string|null,visible=true,status:'original-layout'|'edited-layout'|'source-level-missing'='original-layout',level='level_ground'){
  return renderToStaticMarkup(<PlanningReservationPanel reference={doc.project.planningReference!} project={doc.project} status={status} activeLevelId={level} visible={visible} selectedKey={key} onToggle={noop} onSelect={noop}/>);
 }
-describe('KZ linked reference: one closed disclosure, no original frame or actual joined geometry',()=>{
+function metricRows(markup:string,role:string){
+ return Array.from(markup.matchAll(new RegExp('<tr[^>]*data-role="'+role+'"[^>]*>([\\s\\S]*?)</tr>','g')),m=>Array.from(m[1].matchAll(/<td[^>]*>([^<]*)<\/td>/g),c=>c[1]));
+}
+describe('KZ linked compact metric grid: closed original disclosure plus optional source detail, no frame or actual joined geometry',()=>{
  it.each(ids)('exact original %s, scope-only reference and no authored mutation',async id=>{
   const doc=await load(id),before=JSON.stringify(doc),r=doc.project.planningReference!,cvs=id.startsWith('convenience'),key=cvs?'gondola':'endcap',g=r.gaps.find(x=>x.key===key)!;
   expect(planningReferenceStatus(doc)).toBe('original-layout');expect(g.rectMm).toBeUndefined();
@@ -26,19 +29,25 @@ describe('KZ linked reference: one closed disclosure, no original frame or actua
   const standalone=renderToStaticMarkup(<KzLinkedReservationComparisonPanel readout={v}/>),html=mounted(doc,key);
   expect(html).toContain(standalone);expect(html).toContain('位置・寸法未確定（図示なし）');expect(html.match(/data-role="kz-linked-comparison"/g)).toHaveLength(1);
   expect(standalone).toContain('data-role="kz-linked-comparison" data-state="source-arithmetic-no-frame"');
-  expect(standalone.match(/<details(?:\s|>)/g)).toHaveLength(1);expect(standalone).not.toMatch(/<details[^>]*\sopen[= >]/);expect(standalone).toMatch(/<summary[^>]*min-height:44px/);
-  expect(standalone).toContain('KZ 連結寸法比較（参考）');const closed=standalone.split('</details>')[1];
+  expect(standalone.match(/<details(?:\s|>)/g)).toHaveLength(2);expect(standalone.match(/data-role="kz-linked-details"/g)).toHaveLength(1);expect(standalone.match(/data-role="kz-link-source-details"/g)).toHaveLength(1);expect(standalone).not.toMatch(/<details[^>]*\sopen[= >]/);expect(standalone.match(/<summary[^>]*min-height:44px/g)).toHaveLength(2);
+  expect(standalone).toContain('KZ 連結寸法比較（参考）');const closed=standalone.split('<details')[0];
   expect(closed).toContain(cvs?'実接合・設置適合未判定':'実接合未確認・エンド未解決');expect(closed).not.toMatch(/資料税抜|円|1826/);
   expect(standalone).toContain(cvs?'元予約は位置・寸法未確定。両面ゴンドラ・連結部材の資料参考。仮枠への適合差は算出しません。':'元予約は位置・寸法未確定。エンド部材は別要求で未解決。仮枠への適合差は算出しません。');
   expect(standalone.match(/data-kz-link-height=/g)).toHaveLength(2);
-  for(const [h,b,l,bp,lp,sum,two,delta]of [[1200,'61-651-3-1','61-651-4-1','25,970','20,380','46,350','51,940','−5,590'],[1650,'61-651-3-4','61-651-4-4','27,960','21,900','49,860','55,920','−6,060']]as const){
+  expect(standalone).toContain('本体 W926／連結 W900 mm');expect(standalone).toContain('同一H1200／1650 mmのみ。');
+  expect(metricRows(standalone,'kz-link-joined-nominal')).toEqual([['1826','876']]);
+  expect(metricRows(standalone,'kz-link-two-body-nominal')).toEqual([['1852','876']]);
+  expect(metricRows(standalone,'kz-link-source-price-joined')).toEqual([['46,350','49,860']]);
+  expect(metricRows(standalone,'kz-link-source-price-independent')).toEqual([['51,940','55,920']]);
+  expect(metricRows(standalone,'kz-link-source-price-difference')).toEqual([['−5,590','−6,060']]);
+  expect(standalone).toContain('data-kz-metric-column="H1200"');expect(standalone).toContain('data-kz-metric-column="H1650"');
+  expect(standalone).toContain('公称幅差 <strong');expect(standalone).toContain('−26 mm</strong>（実連結寸法ではない）');
+  for(const [h,b,l,bp,lp]of [[1200,'61-651-3-1','61-651-4-1','25,970','20,380'],[1650,'61-651-3-4','61-651-4-4','27,960','21,900']]as const){
    expect(standalone).toContain('H'+h+' mm・同一高さ');expect(standalone).toContain('本体 '+b+'：926 × 876 × '+h+' mm／資料税抜 '+bp+' 円');
    expect(standalone).toContain('連結 '+l+'：900 × 876 × '+h+' mm／資料税抜 '+lp+' 円（未登録・単独不可）');
-   expect(standalone).toContain('本体＋連結 公称加算 1826 × 876 × '+h+' mm');expect(standalone).toContain('独立本体2つ 公称加算 1852 × 876 × '+h+' mm');
-   expect(standalone).toContain('資料税抜価格の算術計：本体＋連結 '+sum+' 円／独立本体2つ '+two+' 円・差 '+delta+' 円');
    expect(standalone).toContain('https://www.store-express.com/shop/g/g'+b+'/');expect(standalone).toContain('https://www.store-express.com/shop/g/g'+l+'/');
   }
-  expect(standalone.match(/公称幅差 −26 mm（実連結寸法ではない）/g)).toHaveLength(2);
+  expect(standalone).toContain('算術例のみ・数量／概算へ加算なし。');expect(standalone).toContain('接合爪・締結・設置未確認。混高／ボード／エンド対象外。');
   expect(standalone).toContain('混高・ボード・エンドの適合は対象外。');expect(standalone).toContain('別棚BL-049（61-27-11-6）は既存柱参考形状との干渉HOLD（6 mm）');
   expect(standalone).toContain('https://www.store-express.com/img/goods/D2/61-651-4_d2.jpg');expect(standalone).toContain('https://www.store-express.com/pdf/KZKS_assembly-instructions.pdf#page=4');
   expect(standalone).toContain('現図の数量・概算・予約へ加算なし。');expect(standalone).not.toMatch(/<button|<input|<select|<form|施工適合済/);

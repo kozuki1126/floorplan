@@ -1,0 +1,2 @@
+# Complete KZ actual desktop source images
+Concatenate six numbered lossless archive parts in order: [01](./kz-1440.zip.part01), [02](./kz-1440.zip.part02), [03](./kz-1440.zip.part03), [04](./kz-1440.zip.part04), [05](./kz-1440.zip.part05), [06](./kz-1440.zip.part06). Full archive SHA256 4102cabd54ca43f39857ef9f54f5742a4b80ca33e76accb6909a5ddcadb9e568. Contains 72 exact original B screenshots across representative and all-source 1440 workflows; reconstruct per internal manifests. No image edits. [Raw record scope](./README.md).

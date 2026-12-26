@@ -25,6 +25,8 @@ import {nkbWidthReservationComparison} from '../lib/nkbWidthReservationCompariso
 import {NkbWidthReservationComparisonPanel} from './NkbWidthReservationComparisonPanel';
 import {kzLinkedReservationComparison} from '../lib/kzLinkedReservationComparison';
 import {KzLinkedReservationComparisonPanel} from './KzLinkedReservationComparisonPanel';
+import {bl008ChilledReservationComparison} from '../lib/bl008ChilledReservationComparison';
+import {Bl008ChilledReservationComparisonPanel} from './Bl008ChilledReservationComparisonPanel';
 
 export interface PlanningReservationDisplay {
  reference: SamplePlanningReferenceV1;
@@ -70,6 +72,7 @@ export function PlanningReservationPanel({reference,status,project,activeLevelId
  const mrsHighReference=selected?mrsHighReservationComparison(reference,selected,project,status,activeLevelId):null;
  const nkbWidthReference=selected?nkbWidthReservationComparison(reference,selected,project,status,activeLevelId):null;
  const kzLinkedReference=selected?kzLinkedReservationComparison(reference,selected,project,status,activeLevelId):null;
+ const bl008ChilledReference=selected?bl008ChilledReservationComparison(reference,selected,project,status,activeLevelId):null;
  const sameLevel=reference.origin.sourceLevelId===activeLevelId;
  const statusText=status==='source-level-missing'?'元の階が現図にありません・元予約参考（要確認）':status==='edited-layout'?'レイアウト編集済・元予約参考（要確認）':'元サンプル予約・参考';
  return <section aria-label="未配置予約の参照" data-role="planning-reservation-panel" className="planning-reservation-panel"
@@ -104,6 +107,7 @@ export function PlanningReservationPanel({reference,status,project,activeLevelId
     {mrsHighReference&&<MrsHighReservationComparisonPanel key={reference.origin.sourceVersion+':'+selected.key} readout={mrsHighReference}/>}
     {nkbWidthReference&&<NkbWidthReservationComparisonPanel key={reference.origin.sourceVersion+':'+selected.key+':'+nkbWidthReference.state} readout={nkbWidthReference}/>}
     {kzLinkedReference&&<KzLinkedReservationComparisonPanel key={reference.origin.sourceVersion+':'+selected.key+':'+kzLinkedReference.state} readout={kzLinkedReference}/>}
+    {bl008ChilledReference&&<Bl008ChilledReservationComparisonPanel key={reference.origin.sourceVersion+':'+selected.key+':'+bl008ChilledReference.state} readout={bl008ChilledReference}/>}
     <details data-role="planning-reservation-selected-source">
      <summary style={{boxSizing:'border-box',minHeight:44,padding:'11px 0',lineHeight:1.45,cursor:'pointer'}}>元予約の座標・資料</summary>
      <p>台帳参照ID：{selected.backlogIds.join(' / ')||'なし'}（連携リンク未設定）</p>
