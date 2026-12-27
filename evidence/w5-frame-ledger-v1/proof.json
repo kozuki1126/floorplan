@@ -1,0 +1,53 @@
+{
+  "scope": "Independent offline blocked frame ledger candidate, no app/ordinary export changes, no browser/build/render/music/process launch",
+  "rows": {
+    "scripts/walkthrough_frame_ledger_v1.py": {
+      "sha256": "32c3fd9daf0eff7a8b98fd445c8e380b083c8ac30766eee0e33a4797561c758a",
+      "git": "39cac687f4b9ced7c7951afae5c31ccd286fa546"
+    },
+    "scripts/test_walkthrough_frame_ledger_v1.py": {
+      "sha256": "36e0a533de438656b2b3388a4bea0f072b960a2b6db81c2c32ec08716389adfe",
+      "git": "8801a03bc1439a15e649af18ebeff2d4e3dcb407"
+    },
+    "evidence/w5-frame-ledger-v1/pure-unit.log": {
+      "sha256": "222283be512fc05d8826c925123f9d75773711e4f8feb95417de083ca990dda9",
+      "git": "cb5dcb4c7c08a4d86dfc18d550feb632ba8d4f97"
+    }
+  },
+  "priorOfflinePreflight": {
+    "sourceGit": "a4efe57a530ad1674aca09fc26564eb74ac2e49d",
+    "testGit": "23d292122bfdabbdb596d7e9c48cb208746ca1d6",
+    "proofGit": "abc4698d5f51058bf95f06ad780551881c8cdda7"
+  },
+  "tests": {
+    "pure": "7/7 actual in-memory PASS; synthetic positive, old actual MUGI frame0+receipt negative",
+    "filesystem": "4 unique tests source-only, not executed in read-only child; run in writable private temp"
+  },
+  "oldActual": {
+    "directory": "/tmp/mugi-aisle-clip-actual",
+    "frame0SHA": "2c2298be4339f74969a7b1756a494c5ad5de82add1593ec63720088e57ea399f",
+    "receiptSHA": "a596de87dfca27f14342915acc14279e3a723c5a303f2a228797a7f10e5a196f",
+    "header": {
+      "expectedFrameCount": 20,
+      "fps": 8,
+      "sourceFingerprint": "2cd9fc4e5e286eddd3a4eeb073eb0bbdb231a032c43f2aad1076fe364637a01e"
+    },
+    "result": "raw frame valid 320x180 RGB8 CRC/inflate; unrelated old producer/slot receipt rejected. Only actual frame0 recovered, no entire video claim."
+  },
+  "contract": {
+    "inputs": "external exact job fingerprint and exact preflight receipt SHA required; resume additionally declared renderer receipt SHA with source/scene/sidecar/settings/build/config exact, per-slot frame receipt binds hash and index/shot/time; claims unauthenticated",
+    "paths": "existing real job root/frames+receipts, canonical frame-NNNNNN.png/json only; no symlink/extra or colliding paths",
+    "journal": "cooperative exclusive lock, atomic local create/replace, fsync, exact prior integrity SHA, no accepted hash overwrite, missing/failed keep accepted identity, cancellation irreversible in journal without deleting input frames",
+    "rendererAdmission": false,
+    "videoAdmission": false,
+    "limits": "PNG RGB8/RGBA8 noninterlaced, known bounded ancillary chunks, CRC and bounded exact inflated scanline geometry/filter bytes, not pixel quality/render verification; snapshot files before/after, cooperative rather than hostile-process locking; no authenticated renderer proof"
+  },
+  "commands": [
+    "copy exact 4 source/test scripts (previous offline preflight pair + frame ledger pair) into isolated writable /tmp/W5-frame-ledger-v1",
+    "FLOORPLAN_MUGI_OLD_DIAGNOSTIC=/tmp/mugi-aisle-clip-actual python -B test_walkthrough_frame_ledger_v1.py",
+    "python -B walkthrough_frame_ledger_v1.py init --root JOB_ROOT --preflight PREFLIGHT.json --expected-preflight-sha256 EXTERNAL_RECEIPT_SHA --expected-job-fingerprint EXTERNAL_JOB_SHA",
+    "python -B walkthrough_frame_ledger_v1.py resume --root JOB_ROOT --preflight PREFLIGHT.json --expected-preflight-sha256 EXTERNAL_RECEIPT_SHA --expected-job-fingerprint EXTERNAL_JOB_SHA --renderer-receipt EXISTING_FRAME_PRODUCER.json --expected-renderer-receipt-sha256 EXTERNAL_RENDERER_RECEIPT_SHA",
+    "cancel same base flags with no producer receipt; journal-only operation; root/frames and root/receipts must already be real directories, init requires empty"
+  ],
+  "dataPinNotice": "scripts count toward data digest, archive prospective scripts under evidence first; no root source/data changes in child"
+}
