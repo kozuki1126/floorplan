@@ -1,0 +1,56 @@
+{
+  "scope": "Strict runtime dist original HOLD, independent read-only byte/source diagnosis. No normalized equality or candidate adoption.",
+  "adopted": {
+    "path": "/tmp/atelier-frontage-font-v2-rebase-03dda062/dist/index.html",
+    "sha256": "c39c63099698a748a70abd7b53fa2041e395d56586173f50e0b67bb88b792165",
+    "bytes": 37241839,
+    "srcLayout": "src/assets and src/data symlinks to root; public regular copy"
+  },
+  "candidate": {
+    "path": "/tmp/offline-cg-source-package-1203/dist/index.html",
+    "sha256": "f1b1e0e1f6a7059642bfdd012d8752b0d302a5cbdc60e8a25c3a36bfd65c51f9",
+    "bytes": 37199062,
+    "srcLayout": "all src regular; public symlink to root; eight standalone scripts"
+  },
+  "rawComparison": {
+    "same": false,
+    "lengthDelta": -42777,
+    "firstDiffOffset": 27169,
+    "commonSuffixBytes": 166535,
+    "firstA": "e=window.event,e===void 0?32:J(e.type)",
+    "firstB": "e=window.event,e===void 0?32:gp(e.type)",
+    "lastA": "var Ept=document.getElementById(`root`)...gp.createRoot...Cpt",
+    "lastB": "var Out=document.getElementById(`root`)...Fd.createRoot...Tut",
+    "interpretation": "minified identifier difference at first divergence; not sufficient to prove semantic equivalence"
+  },
+  "sourceComparison": {
+    "rootFollowingSymlinksBothCount": 1203,
+    "inventoryBothSha": "64acecae1111f11e483787174d2891d5069ce8dc203782dbd164e6f1671afa44",
+    "allFileBytesExact": true,
+    "noSourceAddsRemovesModifies": true,
+    "configsExact": [
+      "index.html",
+      "package.json",
+      "package-lock.json",
+      "vite.config.ts",
+      "tsconfig.json",
+      "tsconfig.app.json",
+      "tsconfig.node.json"
+    ],
+    "publicSevenContentsExact": true,
+    "scriptsOnlyEightAdded": true,
+    "nodeModulesSameTarget": true
+  },
+  "embeddedData": {
+    "validDataUrls": 256,
+    "glb": 251,
+    "gif": 4,
+    "png": 1,
+    "decodedTotalBytes": 19920371,
+    "uniqueFingerprints": 253,
+    "payloadShaMultisetAndOrderExact": true,
+    "invalidRegexMatchesFiveEach": "regex code literals, not actual data URLs; not a raw equality gate"
+  },
+  "baselinePlan": "Fresh A0 clean regular src no packaging scripts, same public symlink/node_modules/config, exact raw all8 compare to B and adopted. Then if independent A0 regular=B, fresh A0/B/A1 symlink layout copied adopted stage with B only scripts. Exact all8 equality to original adopted index mandatory for old runtime layout candidate distinction. No normalized compare used for acceptance.",
+  "adoption": false
+}
