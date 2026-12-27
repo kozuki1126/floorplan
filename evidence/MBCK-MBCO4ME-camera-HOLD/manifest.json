@@ -1,0 +1,93 @@
+{
+  "scope": "camera-only actual strict raw repeat HOLD, independent decoded pixel exact",
+  "archive": "camera-actual-HOLD.zip",
+  "bytes": 1562152,
+  "sha256": "bc905f13fb45aab4220bc849745548f1b8fe39675c3d2cd5482054d62273abd9",
+  "parts": [
+    {
+      "name": "part00.bin",
+      "offset": 0,
+      "bytes": 400000,
+      "sha256": "f0d045a1542324968b1e4ec1f8bbf974162a2939175ba22c1620b4045a284a05",
+      "git": "d6940bce91185fc11e24c7c3fc9c1bf79a32cde8"
+    },
+    {
+      "name": "part01.bin",
+      "offset": 400000,
+      "bytes": 400000,
+      "sha256": "d61778c86fd7c9b5a5bc2c5f0da38decbbd719606f3eca867c1c6909d38685d7",
+      "git": "7300f197da6ec7e4f54ca8c411b081b3fa6aa290"
+    },
+    {
+      "name": "part02.bin",
+      "offset": 800000,
+      "bytes": 400000,
+      "sha256": "0445e32e1be8bb3b363fed35b2a02a1f5f947e8e352d3bf1f7655de6af211626",
+      "git": "1cd8cf79aab5a51cf434af3764e5edc7cdef6c9f"
+    },
+    {
+      "name": "part03.bin",
+      "offset": 1200000,
+      "bytes": 362152,
+      "sha256": "e737448c212f9f02d72aa6f64d2a1f3fa963c16945f0e5c4e47d401ba1fc654b",
+      "git": "0086e5d0d24f10b3cceed00483f22533b1482db2"
+    }
+  ],
+  "dependencies": {
+    "originalA0VisualManifestGit": "2339b9cadb7466c510be71191c364b958f0e614b",
+    "sourcePreregGit": "224ef7ce3dce26a833c71fbc030aef15925490ba",
+    "rawProofGit": "2c50ee7de7df75524332c23fc819364b8ac079ce"
+  },
+  "files": [
+    {
+      "name": "A1.json",
+      "sha256": "4c62a9736ec533481fe315a7faca2065316a6acd0244758c58bd45c74ccdfb72",
+      "bytes": 493
+    },
+    {
+      "name": "A1.log",
+      "sha256": "e66484c533f939a64bc4d1f490a76b71eb6ee834e75e7c719e157c1ce2bd0c28",
+      "bytes": 6689
+    },
+    {
+      "name": "A1.png",
+      "sha256": "771f83c7caf71e4d435fecda7ea83e10c30ff35a457d087782a6b613b35c23b0",
+      "bytes": 850481
+    },
+    {
+      "name": "B.json",
+      "sha256": "5f04ec21bd15d815be3b41473888e4a6675e6cd7e11a4f357feee4ec933aacc5",
+      "bytes": 832
+    },
+    {
+      "name": "B.log",
+      "sha256": "8e34b2bcbec31e78078546876d4bc5d3a15b0ba91158f8b3ff0106b37c21432f",
+      "bytes": 6886
+    },
+    {
+      "name": "B.png",
+      "sha256": "64fde8dd1314b282b2749093de0eb1268d9885dafdf2d837ff4f7c87180b632d",
+      "bytes": 708139
+    },
+    {
+      "name": "compare-HOLD.log",
+      "sha256": "e8bdc101f6d0077ced6f5872480f870698e3c37f55385d2881c353daaf123743",
+      "bytes": 256
+    },
+    {
+      "name": "compare-receipt.json",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "name": "repeat-HOLD-diagnostic.json",
+      "sha256": "94d67427092707538842e7f97aa7e2f0d5f2710cb1859a3e8a53bbe828297621",
+      "bytes": 28225
+    },
+    {
+      "name": "review.md",
+      "sha256": "5c6cde39219386d5e0453134b0f52628518579daafc61453d9a97951daa61786",
+      "bytes": 1801
+    }
+  ]
+}

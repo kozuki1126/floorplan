@@ -1,0 +1,129 @@
+{
+  "scope": "G optical content control PASS, original strict raw PNG HOLD preserved, visual HOLD",
+  "archive": "optical-content-actual.zip",
+  "bytes": 2169701,
+  "sha256": "bf181a459c6c6417118a7153e7018bcbd0b62ddd7c59bd5928ec4fb477d9ab41",
+  "parts": [
+    {
+      "name": "part00.bin",
+      "offset": 0,
+      "bytes": 400000,
+      "sha256": "b21ca3c11a5ea0d762e67aaffcf50e3a00ac48a21a3650f0e99604965eefedc8",
+      "git": "10b459cefae62ad27636d4bab72f0381ca9d9ccc"
+    },
+    {
+      "name": "part01.bin",
+      "offset": 400000,
+      "bytes": 400000,
+      "sha256": "f51881c8c2cb949f0546439bf789ced27226709213ebb59604d49fc532d9cf04",
+      "git": "3067369d86058297fba3d2ae27ed6ae02c6af619"
+    },
+    {
+      "name": "part02.bin",
+      "offset": 800000,
+      "bytes": 400000,
+      "sha256": "226f746f146a1bbc20ab5b93ec9b3382fed974fc93ea3c96764797a9b634cf47",
+      "git": "e9f00501def2daf6d8bea5f26624b3343aca596d"
+    },
+    {
+      "name": "part03.bin",
+      "offset": 1200000,
+      "bytes": 400000,
+      "sha256": "da5cf5b0bdf0bf75b85f95276406955917cfd6a172f5588689b8d7364e1428e5",
+      "git": "9d1c6de869d3791b402a8c20d7e85308f6c7aca4"
+    },
+    {
+      "name": "part04.bin",
+      "offset": 1600000,
+      "bytes": 400000,
+      "sha256": "c4bee0c30c1f5893f383529a0734f43eaf9953cb91c5fc5301d142a4c4de87b4",
+      "git": "257abc411eec567d9a24f5e3e2740d040d83f97e"
+    },
+    {
+      "name": "part05.bin",
+      "offset": 2000000,
+      "bytes": 169701,
+      "sha256": "dad45eb6b035c4007ff92969d7aff2eb916e407b9747e69e7602140b71f93cfe",
+      "git": "abaa6f01b13cf280d3797d2a4f1d17e5268786ea"
+    }
+  ],
+  "dependencies": {
+    "cameraActualHOLDManifestGit": "d27fdc2bfd6aa56f9af2b595ccddc4416fcbd041",
+    "referenceSourcePreregGit": "224ef7ce3dce26a833c71fbc030aef15925490ba",
+    "newContentPreregREADMEGit": "1d34853d8e5292021fb521e62f40d76972e2cfa9",
+    "contentControlGit": "cefd368712bc99622ab5191069c45aab2c3c6794",
+    "rawProofGit": "2c50ee7de7df75524332c23fc819364b8ac079ce"
+  },
+  "files": [
+    {
+      "name": "B0-content-receipt.json",
+      "sha256": "b27cc30ca37aea0fb231e28b0d9d13e47c5a6e2370cb3965843ec9668939fe38",
+      "bytes": 7582
+    },
+    {
+      "name": "B0-content-stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "name": "B0.json",
+      "sha256": "7d599e9a942a2e8b58fed5ab7b27da4e4fe63ced507c836404356623323c2ec6",
+      "bytes": 832
+    },
+    {
+      "name": "B0.log",
+      "sha256": "d77fa6a66001cae35d7eabe2a05510aa3e318c202e4957021bc096f7af4d0fbf",
+      "bytes": 6395
+    },
+    {
+      "name": "B0.png",
+      "sha256": "b3488637dcfacf43c7955c2493212513164b5fed885068f141bafcb46033b6b7",
+      "bytes": 708139
+    },
+    {
+      "name": "B1.json",
+      "sha256": "d46865e7ce90614d57dc335ec54040dd703743e09455dc03c48fb832425d0bd3",
+      "bytes": 832
+    },
+    {
+      "name": "B1.log",
+      "sha256": "82730305b26d7d2fb9f1ac738e7aba896b88cdba384e59c93a47c10183ac6ff6",
+      "bytes": 6898
+    },
+    {
+      "name": "B1.png",
+      "sha256": "700429d1b3bf605033a15114965e321b75974c38e8b5f92abd18f58b3557339a",
+      "bytes": 708139
+    },
+    {
+      "name": "G.json",
+      "sha256": "6cd6eaddb6d73fc613a5a33332cf5cff9621430dce30bfc12dad9a5207933f0b",
+      "bytes": 937
+    },
+    {
+      "name": "G.log",
+      "sha256": "3797205f033529c9e42e21d7e9f1a8680a65548aba5445f5c11aad0085ac28dd",
+      "bytes": 6393
+    },
+    {
+      "name": "G.png",
+      "sha256": "be821f2816ea62ef47a71ce7ead3d0ddf005ec068232d821bc64cf3a9a3801e6",
+      "bytes": 757186
+    },
+    {
+      "name": "final-content-receipt.json",
+      "sha256": "ceecfd66ed185806a8b47a1ea3fd6e68bc3cfc554a4858af1ccadd5aef3447d2",
+      "bytes": 17633
+    },
+    {
+      "name": "final-content-stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "name": "review.md",
+      "sha256": "9bfcfe76d93170dd5509c3b68aaf3b5aa0cebff1327d2b21d188872863a3c29e",
+      "bytes": 1758
+    }
+  ]
+}

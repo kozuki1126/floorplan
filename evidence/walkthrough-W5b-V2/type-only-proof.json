@@ -1,0 +1,40 @@
+{
+  "schema": "floorplan-W5b-MUGI-v2-test-type-name-only-source-repin",
+  "prior": {
+    "files": 1194,
+    "source": "429bff120f49713d75927cd8a3da2ebb092b977d6e4082e6c4bdd3acdab7d2c6",
+    "target": "10 files/113 PASS",
+    "tsc": "HOLD TS2724 incorrect imported test type name",
+    "logs": [
+      {
+        "name": "target",
+        "path": "/tmp/W5b-MUGI-target.log",
+        "git": "75448c60f39930f5fa690828138c72465c55873e"
+      },
+      {
+        "name": "tsc",
+        "path": "/tmp/W5b-MUGI-tsc.log",
+        "git": "3b634cf4b3cbfc6507952f25896adb0095e1036d"
+      }
+    ]
+  },
+  "candidate": {
+    "files": 1194,
+    "source": "7848f7125b4f58783823c70d1bd6992de461e29f720cb0fc2e6348f5abc65ca2"
+  },
+  "patchGit": "9802e1de1eb444c4067c05f46ea12fc80ccfda8a",
+  "patchSha": "fa29c9adfe71d0b682d26a1d4f579154d8d7413be4358b83cef1ce59162f344f",
+  "applyCheck": true,
+  "changed": {
+    "path": "src/lib/useWalkthroughProductionPackageAppSession.test.ts",
+    "before": "3eb24d0510409f1f892d7c4a4fa594bf6bf49acec8bfc3f0239df6ccda93c2ab",
+    "after": "34b4382346e9a93350c4e50c0a5d9e47b046ae5c9e5b2c9406e26d685fb20b7f",
+    "git": "2faa399915c8a84df8fd7400c792093f6247f6b4"
+  },
+  "scope": "test-only type name corrected to existing WalkthroughProductionManifestV1; no runtime logic, tests assertions, source operation, UI, package/renderer/ordinary output changes",
+  "priorProof": "e1a40e0880a806e6ea43fbd6255a9a98333277eb",
+  "targetNotRun": true,
+  "tscNotRun": true,
+  "buildNotRun": true,
+  "browser": false
+}

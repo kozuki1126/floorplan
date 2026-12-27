@@ -1,0 +1,17 @@
+diff --git a/src/lib/useWalkthroughProductionPackageAppSession.test.ts b/src/lib/useWalkthroughProductionPackageAppSession.test.ts
+--- a/src/lib/useWalkthroughProductionPackageAppSession.test.ts
++++ b/src/lib/useWalkthroughProductionPackageAppSession.test.ts
+@@ -1,11 +1,11 @@
+ import {describe,expect,it,vi} from 'vitest';
+ import type {FloorplanDocument} from '../types';
+ import type {WalkthroughSidecarRecord} from './walkthroughSidecarSessionV1';
+-import type {WalkthroughPackageLeaseV1,WalkthroughPackageCgRequestV1,WalkthroughProductionPackageManifestV1,WalkthroughProductionPackageResultV1} from './walkthroughProductionPackageV1';
++import type {WalkthroughPackageLeaseV1,WalkthroughPackageCgRequestV1,WalkthroughProductionManifestV1,WalkthroughProductionPackageResultV1} from './walkthroughProductionPackageV1';
+ import {runWalkthroughProductionPackageAppV1} from './useWalkthroughProductionPackageAppSession';
+ const lease:WalkthroughPackageLeaseV1={owner:{projectId:'a',replacementEpoch:3},document:{project:{id:'a'}} as unknown as FloorplanDocument,record:{plan:{source:{projectId:'a',documentVersion:4,profile:'native-v4-scene-no-view-time-sha256-v1',sha256:'a'.repeat(64)}}} as unknown as WalkthroughSidecarRecord,eligible:true,generation:1};
+ const blob=new Blob(['package'],{type:'application/zip'});
+-const success:WalkthroughProductionPackageResultV1={ok:true,blob,filename:'walkthrough-production.zip',manifest:{} as WalkthroughProductionPackageManifestV1,archiveSha256:'b'.repeat(64),rendererAdmission:false};
++const success:WalkthroughProductionPackageResultV1={ok:true,blob,filename:'walkthrough-production.zip',manifest:{} as WalkthroughProductionManifestV1,archiveSha256:'b'.repeat(64),rendererAdmission:false};
+ const request:WalkthroughPackageCgRequestV1={lease,source:lease.record.plan.source,options:{ceilingPolicy:'include-registered'}};
+ const setup=()=>{
+  const lock={current:null as object|null},save=vi.fn(),requestCg=vi.fn(async()=>new Blob(['model'],{type:'model/gltf-binary'})),prepare=vi.fn(async()=>success);
