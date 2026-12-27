@@ -3,6 +3,7 @@ import { orderedRayFixtureCandidates, sampleRayPosition, raySampleStillCurrent, 
 import { Box, Eye, EyeOff, Footprints, Layers3, Magnet, Move3D, Rotate3D, RotateCw, Scan, View } from 'lucide-react';
 import * as THREE from 'three';
 import { guardedShaderCompile } from '../lib/guardedShaderCompile';
+import { zoneUsesExplicitFrontWallAuthorityV1 } from '../lib/zoneFrontWallAuthorityV1';
 import type {TenantFrontageGeometryMaster} from '../lib/tenantFrontageGeometry';
 import type {TenantFrontageProjectionView} from '../lib/tenantFrontageProjection';
 import {buildTenantConceptThreeScene} from '../lib/tenantConceptThreeScene';
@@ -11079,7 +11080,9 @@ function* createStoreModelBuildJobs(input: StoreModelBuildInput): IterableIterat
         addZoneEdgeWalls(modelRoot, zone, project, ZONE_KINDS[zone.kind]?.enclosed ? current.wallHeight : 0.1, ZONE_KINDS[zone.kind]?.enclosed ? selected ? '#2c625b' : partitionVisualColor(zone.kind) : '#51766f');
       }
     } else if (ZONE_KINDS[zone.kind]?.enclosed && !zoneUsesGeneratedWallArchitecture(zone, walls, project)) {
-      addZonePartitions(modelRoot, zone, project, current.wallHeight, selected ? '#2c625b' : partitionVisualColor(zone.kind));
+      const interiorWalls = walls.filter((wall) => !current.exteriorAuthoredWallIds.has(wall.id));
+      const explicitFront = zoneUsesExplicitFrontWallAuthorityV1(zone, interiorWalls, openings, storeyHeightForScene(current.wallHeight));
+      addZonePartitions(modelRoot, zone, project, current.wallHeight, selected ? '#2c625b' : partitionVisualColor(zone.kind), explicitFront);
     } else if (zone.kind !== 'entrance' && !current.presentationView) {
       addLowBoundary(modelRoot, zone, project);
     }
@@ -15793,7 +15796,7 @@ function planSegmentCoverage(
   return covered;
 }
 
-function addZonePartitions(root: THREE.Group, zone: Zone, project: StoreProject, height: number, color: string): void {
+function addZonePartitions(root: THREE.Group, zone: Zone, project: StoreProject, height: number, color: string, explicitFront = false): void {
   const material = new THREE.MeshPhysicalMaterial({
     color,
     roughness: 0.7,
@@ -15810,6 +15813,8 @@ function addZonePartitions(root: THREE.Group, zone: Zone, project: StoreProject,
   addWall(root, zone.width, h, t, cx, h / 2, cz - zone.depth / 2, material, `${zone.name}_BackPartition`);
   addWall(root, t, h, zone.depth, cx - zone.width / 2, h / 2, cz, material, `${zone.name}_LeftPartition`);
   addWall(root, t, h, zone.depth, cx + zone.width / 2, h / 2, cz, material, `${zone.name}_RightPartition`);
+  // The linked registered front wall already owns its cutouts and material. Keep all other legacy edges.
+  if (explicitFront) return;
   const frontSegment = Math.max(0.3, zone.width * 0.32);
   addWall(root, frontSegment, h, t, cx - zone.width / 2 + frontSegment / 2, h / 2, cz + zone.depth / 2, material, `${zone.name}_FrontLeftPartition`);
   addWall(root, frontSegment, h, t, cx + zone.width / 2 - frontSegment / 2, h / 2, cz + zone.depth / 2, material, `${zone.name}_FrontRightPartition`);

@@ -10,6 +10,7 @@ import { MAX_LEVEL_ELEVATION, MAX_LEVEL_HEIGHT, MIN_LEVEL_ELEVATION, MIN_LEVEL_H
 import { normalizeFixtureSupportGraph, normalizeFixtureWallHosts } from './fixturePlacement';
 import {W900_TRIAL} from './w900TrialDescriptor';
 import { normalizeFacadeSpecification } from './facadeSettings';
+import { sanitizeZoneFrontWallAuthorityV1 } from './zoneFrontWallAuthorityV1';
 import { sanitizeTenantContextV1 } from './tenantContextV1';
 import { inspectTenantFrontageLayoutsV1 } from './tenantFrontageLayoutsV1';
 import { sanitizeVentilationMountReferencesV1 } from './ventilationMountReferencesV1';
@@ -559,6 +560,7 @@ function sanitizeZone(value: unknown, levelIds: Set<string>, fallbackLevelId: st
   if (!value || typeof value !== 'object') return null;
   const v = value as Record<string, unknown>;
   const kind = (typeof v.kind === 'string' && v.kind in ZONE_KINDS ? v.kind : 'custom') as ZoneKind;
+  const frontWallAuthorityV1 = sanitizeZoneFrontWallAuthorityV1(v.frontWallAuthorityV1);
   const width = num(v.width, 2, 0.2, 500);
   const depth = num(v.depth, 2, 0.2, 500);
   const polygon = Array.isArray(v.polygon)
@@ -582,6 +584,7 @@ function sanitizeZone(value: unknown, levelIds: Set<string>, fallbackLevelId: st
     width,
     depth,
     polygon: polygon && isSimplePolygon(polygon) ? polygon : undefined,
+    ...(frontWallAuthorityV1 ? { frontWallAuthorityV1 } : {}),
     color: str(v.color, ZONE_KINDS[kind].color),
     locked: Boolean(v.locked),
     required: Boolean(v.required),

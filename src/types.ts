@@ -91,6 +91,8 @@ export interface Zone {
   y: number;
   width: number;
   depth: number;
+  /** Explicit registered front partition ownership for rectangular kitchen zones; no inferred linkage. */
+  frontWallAuthorityV1?: { wallId: string; openingIds: string[] };
   /** 任意形状。未指定時は x/y/width/depth の矩形。値はゾーン左上からのローカル座標 m。 */
   polygon?: Point[];
   color: string;
