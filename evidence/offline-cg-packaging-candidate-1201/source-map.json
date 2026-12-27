@@ -1,0 +1,83 @@
+{
+  "scope": "Source-only private packaging candidate for eventual dev, no app runtime/branch edits. Actual old CLI evidence separate.",
+  "currentSource": {
+    "adoptedCommit": "03dda0623bae8b0333a75d134989fd663b1b66e4",
+    "files": 1201,
+    "sha": "90bddb48c19a03c38d2bfc32faaa64e1fa2db48d090550dbd6e1fbd594fec20a",
+    "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+  },
+  "priorActualProof": "a16008784ecb558fd63fb75373a63defbd94cc28",
+  "priorSourceMap": "db06cefc29f66439686552717fc7b3bf4550da2c",
+  "files": [
+    {
+      "path": "scripts/offline-cg/admissions.mjs",
+      "git": "2f7696157d43784256ded2884a7b92604cc7c49c",
+      "sha": "1283f451a4d9230520820bb857866733905ac9f4914bb107c4a3d36826828e7c",
+      "size": 55256
+    },
+    {
+      "path": "scripts/offline-cg/make-manifest.mjs",
+      "git": "c2a2624517081e26eb97115c14e1e08809d822a0",
+      "sha": "2ee3c9d3235c6f5c95824e60da86cf78d99eedf315fe04299d6e84d248d0acbe",
+      "size": 1467
+    },
+    {
+      "path": "scripts/offline-cg/officialSourceDiagnostic.worker.ts",
+      "git": "7ba432f37d512b32cb437f20a2fbdaa986f010b5",
+      "sha": "f68c9e1190e903507516ca48d62f0b245da86bc4af41e22f750cc2a91b36bc79",
+      "size": 31109
+    },
+    {
+      "path": "scripts/offline-cg/vitest.offline.config.ts",
+      "git": "c2be5cc6b16be94fcc0aba5366b8a4ab4fd8e573",
+      "sha": "077d182f903bda2805696e0a3ec1d7bc53514988d1a93f1e4b569da9d3bb1cfa",
+      "size": 354
+    },
+    {
+      "path": "scripts/offline-cg/contract.mjs",
+      "git": "9493b15ec8c6b208881fb7000102459bd5e1e661",
+      "sha": "ddd3dacafc3b4ee184f3b5d9017953bb99b4b5e801d802ca417e5b96906990b3",
+      "size": 16934
+    },
+    {
+      "path": "scripts/offline-cg/supervisor.mjs",
+      "git": "c47675fcef973e8ac94fca793effae9a8362ae2a",
+      "sha": "adc229a94b1cd09b99cdccc1d77b5941304cb94651572c47695ffcd836238651",
+      "size": 5650
+    },
+    {
+      "path": "scripts/offline-cg/contract.unit.mjs",
+      "git": "ffe302268893ccd8abb347c5cb268d64212f8141",
+      "sha": "f9316513e3845785420dacbead3a0e09358674c6fa8f9f0f08f2f4ab5070828b",
+      "size": 12587
+    },
+    {
+      "path": "scripts/offline-cg/README.md",
+      "git": "be2bc41b96dc01f680f5836b98fd5c54f2a44adc",
+      "sha": "b2c54889c1fb1f575fafd5be321e5c2cd27a10319e353443efdfa044a7a067f1",
+      "size": 7546
+    }
+  ],
+  "doNotIncludeOld": [
+    "scripts/offline-cg/officialSourceDiagnostic.test.ts",
+    "scripts/offline-cg/contract.test.mjs"
+  ],
+  "defaultDiscoveryProof": {
+    "vitestVersion": "4.1.10",
+    "actualDefaultGlob": "**/*.{test,spec}.?(c|m)[jt]s?(x)",
+    "packageTestScript": "node scripts/check-doc-links.mjs && vitest run --exclude \"evidence/**\"",
+    "workerNewSuffix": "worker.ts",
+    "pureNewSuffix": "unit.mjs",
+    "explicitConfig": "scripts/offline-cg/vitest.offline.config.ts"
+  },
+  "handshake": "Worker before requiring native Skia checks exact external SHA manifest, private .work directory/path, cwd, preflight supervisor pending terminal and all control/source/backend pins, derived worker environment; no direct worker mode without explicit supervisor receipt.",
+  "expectedGates": {
+    "pure17": true,
+    "defaultNpmTestExcludesDiagnostic": true,
+    "fullExistingRegression": true,
+    "all4FreshSupervisorWholeRawExact": true,
+    "oldEvidencePreserved": true,
+    "productionAdmission": false
+  },
+  "next": "Root materialize clean private new stage, 17 pure Node tests; verify default npm test/list no diagnostic worker, actual historical/all4 through explicit supervisor config; separately source re-pin on any new adopted runtime/font change. No result asserted until observed."
+}
