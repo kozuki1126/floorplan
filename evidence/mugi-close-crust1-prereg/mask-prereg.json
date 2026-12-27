@@ -1,0 +1,102 @@
+{
+  "terminal": "PREREG_CRUST1_SINGLE_MATERIAL_NO_RENDER_YET",
+  "historicalImageSHA": "c9b430ff3e6bb5277ad5e680152396ddb2810f71daffc86752de61a72a59a9f3",
+  "historicalReceiptSHA": "e4170c1f5cbe7ca62769632a91757e19261c5aeaddfaf016451dfed290ca390c",
+  "candidateSHA": "38a2cb98596d5a15dbb5c86e1453d3a9832a9b50a3ef4142098be16aecb01d86",
+  "target": "CG_ONLY_BAKERY_PROP_2_1_1_4",
+  "controls": [
+    "CG_ONLY_BAKERY_PROP_2_1_2_2",
+    "CG_ONLY_BAKERY_PROP_2_1_2_4",
+    "CG_ONLY_BAKERY_PROP_2_1_2_3"
+  ],
+  "expectedCounts": [
+    722,
+    710,
+    687,
+    1039
+  ],
+  "slot1": 1,
+  "scoreSlot2": 2,
+  "edges": {
+    "leftUprightInner": [
+      140,
+      140,
+      153,
+      192,
+      "x"
+    ],
+    "rightUprightInner": [
+      454,
+      135,
+      473,
+      188,
+      "x"
+    ],
+    "leftProductSilhouette": [
+      198,
+      194,
+      224,
+      223,
+      "y"
+    ],
+    "rightProductSilhouette": [
+      403,
+      211,
+      431,
+      242,
+      "y"
+    ]
+  },
+  "far": {
+    "window": [
+      220,
+      35,
+      310,
+      65
+    ],
+    "wall": [
+      180,
+      170,
+      230,
+      193
+    ]
+  },
+  "thresholds": {
+    "targetSlot1Min": 200,
+    "targetCoreMin": 100,
+    "targetScoreMin": 20,
+    "targetAbsMeanMaxDN": 3,
+    "targetChangedMinFraction": 0.2,
+    "targetChangedAbsDN": 3,
+    "targetPatchMedianAbsMinDN": 2,
+    "targetClipMax": 0.01,
+    "controlAbsMeanMaxDN": 1,
+    "controlP95AbsMaxDN": 3,
+    "edgeRatioMin": 0.8,
+    "edgeShiftMaxPx": 1
+  },
+  "historicalEdges": {
+    "leftUprightInner": {
+      "coordinate": 147,
+      "gradient": 39.629803846153834
+    },
+    "rightUprightInner": {
+      "coordinate": 462,
+      "gradient": -36.5833660377358
+    },
+    "leftProductSilhouette": {
+      "coordinate": 204,
+      "gradient": -48.0651923076923
+    },
+    "rightProductSilhouette": {
+      "coordinate": 223,
+      "gradient": -46.409171428571426
+    }
+  },
+  "historicalFarMeans": {
+    "window": 120.91489155555556,
+    "wall": 159.99194191304346
+  },
+  "maskRule": "all 230400 rays exact source+prop reconstructed, nearest source or object; target material1 erode 3x3, material2 separate untouched; independent masks computed from geometry before candidate, unchanged raw bytes all 3 arms; no image-selected ROI",
+  "historicalSourceScope": "original exact props and source, no app/SKU/stock claims"
+}
