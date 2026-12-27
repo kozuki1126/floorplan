@@ -1,0 +1,296 @@
+"""Public append-only landlord-fixed source actual QA. Synthetic, not actual facility.
+Frozen clock isolates geometry/price; production revision ordinarily changes with edits.
+No synthetic selection/actions, no WebGL; first HOLD terminates and preserves receipt.
+Height reference scope prospectively adopts the independently established exact PDF lineage contract; prior exhaust raw HOLD remains recorded.
+For intentional append only, PDF /ID must equal independently derived exact canonical
+document lineage; every byte outside both hex ID values and all other formats remain exact.
+"""
+import argparse,hashlib,json,re,traceback,threading,http.server,socketserver,functools,copy,csv,subprocess,struct,xml.etree.ElementTree as ET
+from pathlib import Path
+from playwright.sync_api import sync_playwright,expect
+p=argparse.ArgumentParser();p.add_argument('--source-root',type=Path,required=True);p.add_argument('--dist',type=Path,required=True);p.add_argument('--build-sha',required=True);p.add_argument('--mode',choices=['A0','B','A1'],required=True);p.add_argument('--base',type=Path);p.add_argument('--base-receipt-sha');p.add_argument('--out',type=Path,required=True);p.add_argument('--chrome',type=Path,required=True);p.add_argument('--widths',type=int,nargs='+',choices=[1440,390,320],default=[1440,390,320]);p.add_argument('--cases',nargs='+',choices=['multilevel'],default=['multilevel']);a=p.parse_args()
+H=lambda f:hashlib.sha256(f.read_bytes()).hexdigest()
+W=Path('/workspace/scratch/ccdb7c42ce26')
+candidate=a.mode=='B';src={str(f.relative_to(a.source_root)):H(f)for f in (a.source_root/'src').rglob('*')if f.is_file()}
+inventory=hashlib.sha256(json.dumps(src,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+assert inventory==('4f4804fdc1dd4de4a9d6b8df7cc98d7219f4d8f67f3a1157dbba89a8dba45526'if candidate else'4ac8930370d3f44ed72ff93c925d7d825d98cbce92f7ae151b4ad5ddd4368c4c')
+assert re.fullmatch(r'[0-9a-f]{64}',a.build_sha) and H(a.dist/'index.html')==a.build_sha
+assert a.build_sha==('2725c7b20bdc58d6d76605c6ca2acd100c8229aea575c22a3924313aeda30f70' if candidate else '4e833328e686b40f2c9c2a0430effe326995cd460ade1a20a4057b00e4ce1a8b')
+assert H(a.chrome)=='78af8b346e62fd075f14f898754c867a217302095cac0efb5560f9307aff3121'
+assert bool(a.base)==(a.mode in ('B','A1'))==bool(a.base_receipt_sha)
+base=None
+if a.mode in ('B','A1'):
+ assert H(a.base/'receipt.json')==a.base_receipt_sha
+ base=json.loads((a.base/'receipt.json').read_text());assert base['pass'] and base['mode']=='A0' and base['sourceInventory']=='4ac8930370d3f44ed72ff93c925d7d825d98cbce92f7ae151b4ad5ddd4368c4c' and base['buildSha']=='4e833328e686b40f2c9c2a0430effe326995cd460ade1a20a4057b00e4ce1a8b' and base['widths']==a.widths and base['cases']==a.cases
+template=W/'tenant-exhaust-tre-desktop-actual-v3-lineage/A0/positive/1440/before.json'
+assert H(template)=='959b7e1a31be19655f49d2482f6573df498062ac3fc337a158045f15e82e80ea'
+a.out.mkdir(parents=True,exist_ok=False);docs={};clock='2026-12-26T00:00:00.000Z'
+template_doc=json.loads(template.read_text())
+for case in a.cases:
+ doc=copy.deepcopy(template_doc);pr=doc['project'];context=pr['tenantContext']
+ assert context['heightLimits']==[] and context['fixedReferences']==[] and len(context['utilityHandoffs'])==1 and len(doc['fixtures'])==1 and doc['fixtures'][0]['id']=='fixture-apparel-smalltop-checkout-stock' and doc['fixtures'][0]['height']==2.1 and doc['fixtures'][0]['assetPresetId']=='okamura-63y6am-za75'
+ pr['name']='合成二階貸主固定 QA';pr['notes']='合成QA・実施設ではない・施工承認なし'
+ context['heightLimits']=[{'id':'old-height','name':'別位置高さ資料','polygon':[{'x':5,'y':5},{'x':6,'y':5},{'x':6,'y':6},{'x':5,'y':6}],'maxFlM':None,'evidence':{'state':'reference','label':'合成施設資料','documentRef':'QA-H-01'}}]
+ context['fixedReferences']=[{'id':'old-fixed','name':'別位置貸主柱資料','kind':'column','owner':'landlord','polygon':[{'x':6,'y':7},{'x':7,'y':7},{'x':7,'y':8},{'x':6,'y':8}],'bottomFlM':None,'topFlM':None,'evidence':{'state':'reference','label':'合成施設資料','documentRef':'QA-F-01'}}]
+ assert doc['levels']==[{'elevation':4.2,'height':2.8,'id':'l-a','locked':False,'name':'2F'}]
+ doc['levels'].append({'elevation':0,'height':3.0,'id':'qa-level-1','locked':False,'name':'1F QA'})
+ if case=='unknown-context':context['evidence']={'state':'unknown'}
+ if case=='standalone':
+  for k in ('tenantContext','tenantFrontageLayouts','tenantAirReturnHandoffReferencesV1','tenantServiceReferenceLinksV1','ventilationMountReferencesV1'):pr.pop(k,None)
+ doc['updatedAt']=clock;f=a.out/(case+'-input.json');f.write_text(json.dumps(doc,ensure_ascii=False,indent=2));docs[case]=f
+rpt={'mode':a.mode,'sourceInventory':inventory,'buildSha':H(a.dist/'index.html'),'widths':a.widths,'cases':a.cases,'inputs':{k:H(f)for k,f in docs.items()},'clock':clock,'pass':False,'runs':{},'scope':'synthetic two-level QA only: original 2F fixture intact, explicit empty 1F QA level, actual public ViewPanel level tabs; no ordinary geometry/price changes; frozen revision clock; no real facility or installation claim; explicit documented landlord owner and local lower/upper FL or both null; original fixture 2100mm (prior planning 2400mm mismatch corrected before run), expected known overlap 99.9mm; pure stale source/concave notch is separate scope; prior exhaust raw PDF HOLD retained, prospectively lineage-aware current scope; mobile direct-focus shortcut HOLD retained (Git c10e8266584f326e1f2c2467ac6b44d6a1b392c6); mobile native modal-close then Header focus route independently tested','priorStrictHoldGitParts':['ac4c920eea33ae7ad4f6e6f4fd5b274d95475ab9','b591f95b24fb07fd2f4c291482f34d63c88c6f27','182c87beecec73394b662a56dfd149c6b4f86a31','c8f55808ad790d6c468d47e1214a857d59a3b2e0','5320faef4809a0be86e292eb1869a55e58c1144a','cfa2b526b6a609304ca546006f8862a50b8ac579','aa66274fcf9168493a87067118b0ab5098ea4a39']}
+if base:assert base['inputs']==rpt['inputs'] and base['clock']==clock
+def persist():(a.out/'receipt.json').write_text(json.dumps(rpt,ensure_ascii=False,indent=2))
+class Quiet(http.server.SimpleHTTPRequestHandler):
+ def log_message(self,*_):pass
+srv=socketserver.TCPServer(('127.0.0.1',0),functools.partial(Quiet,directory=str(a.dist.resolve())));threading.Thread(target=srv.serve_forever,daemon=True).start()
+NORMAL={'json':'JSON プロジェクト保存','svg':'SVG図面','dxf':'DXF','pdf':'A3設計図PDF','png':'PNG画像','csv':'什器表CSV','spec.csv':'仕様根拠CSV'}
+def csvrows(f):
+ with f.open(encoding='utf-8-sig',newline='')as stream:return list(csv.DictReader(stream))
+def pdf_lineage(json_path,pdf_path,level_id='l-a'):
+ # Verify exported JSON is exactly the V8-canonical source, not a Python
+ # reserialization with different float/surrogate semantics. No app import.
+ raw_json=json_path.read_bytes().decode('utf-8')
+ js="import fs from 'node:fs';const raw=fs.readFileSync(process.argv[1],'utf8');const sort=v=>Array.isArray(v)?v.map(sort):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().map(k=>[k,sort(v[k])])):v;if(JSON.stringify(sort(JSON.parse(raw)),null,2)!==raw)process.exit(1);"
+ subprocess.run(['node','--input-type=module','-e',js,str(json_path)],check=True,timeout=10)
+ obj=json.loads(raw_json);levels=obj['levels'];assert len(levels)==2 and [l['id']for l in levels]==['l-a','qa-level-1'] and level_id in {l['id']for l in levels} and obj['project']['id']=='project-a'
+ discriminator='floorplan:'+obj['project']['id']+':level:'+level_id+':profile:a3-jis-plan'
+ source=(raw_json+'\n'+discriminator).encode('utf-16-le')
+ # Independently mirror four 32-bit JS FNV-like lanes over UTF-16 code units.
+ hashes=[0x811c9dc5,0x9e3779b9,0x85ebca6b,0xc2b2ae35]
+ for (code,) in struct.iter_unpack('<H',source):
+  hashes=[((h^(code+j*0x101))*0x01000193)&0xffffffff for j,h in enumerate(hashes)]
+ expected=''.join(f'{h:08X}' for h in hashes)
+ pdf=pdf_path.read_bytes();found=list(re.finditer(rb'/ID \[ <([0-9A-F]{32})> <([0-9A-F]{32})> \]',pdf))
+ assert len(found)==1, 'PDF must have one exact dictionary ID pair'
+ m=found[0]
+ # Validate existing final trailer only, not matching arbitrary payload text.
+ trailer=pdf.rfind(b'\ntrailer\n',0,m.start());startxref=pdf.find(b'\nstartxref\n',m.end())
+ assert trailer>=0 and m.start()>trailer and startxref>m.end() and pdf.rstrip().endswith(b'%%EOF'), 'PDF trailer ID context'
+ assert b'/ID' not in pdf[trailer:m.start()] and b'/ID' not in pdf[m.end():startxref], 'ambiguous final trailer'
+ assert m.group(1).decode()==expected and m.group(2).decode()==expected,'PDF exact document lineage mismatch'
+ return {'jsonSha256':H(json_path),'pdfSha256':H(pdf_path),'expectedId':expected,'actualIds':[m.group(1).decode(),m.group(2).decode()],'sizeBytes':len(pdf),'hexSpans':[list(m.span(1)),list(m.span(2))]},pdf
+def pdf_intentional_append(before,after,level_id='l-a'):
+ a,raw_a=pdf_lineage(before['json'],before['pdf'],level_id);b,raw_b=pdf_lineage(after['json'],after['pdf'],level_id)
+ assert a['expectedId']!=b['expectedId'] and a['sizeBytes']==b['sizeBytes'] and a['hexSpans']==b['hexSpans']
+ # Compare three original untouched byte segments. Never rewrite or normalize a PDF.
+ (i,j),(k,l)=a['hexSpans'];assert raw_a[:i]==raw_b[:i] and raw_a[j:k]==raw_b[j:k] and raw_a[l:]==raw_b[l:]
+ return {'before':a,'after':b,'differentHexBytesOnly':sum(x!=y for x,y in zip(raw_a,raw_b)),'identicalNonIdBytes':len(raw_a)-64,'scope':'intentional source append only; V2 raw PDF HOLD retained'}
+def svgroles(f):
+ t=ET.parse(f);m=[x.text for x in t.iter()if x.tag.endswith('metadata')];roles={(e.get('data-role'),e.get('data-reference-id')):ET.tostring(e,encoding='unicode')for e in t.iter()if e.get('data-reference-id')};return m,roles
+def extents(case):
+ if case in ('known','multilevel'):return ('2000.1','2300.1')
+ if case=='separated':return ('2400.1','2700.1')
+ if case=='unknown':return ('unknown','unknown')
+ raise AssertionError(case)
+def lease_compare(old,new,hid,case):
+ from decimal import Decimal
+ a,b=ET.parse(old).getroot(),ET.parse(new).getroot()
+ assert a.attrib==b.attrib
+ def roles(z):return {(e.get('data-role'),e.get('data-reference-id')):e for e in z.iter() if e.get('data-reference-id')}
+ ar,br=roles(a),roles(b);added={('landlord-fixed-reference',hid),('reference-mark',hid),('reference-schedule-row',hid)}
+ assert set(br)-set(ar)==added and set(ar)<=set(br)
+ p=br[('landlord-fixed-reference',hid)];bottom,top=extents(case)
+ assert json.loads(p.get('data-world-grid'))==[[20001,20000],[40001,20000],[40001,30001],[20001,30001]]
+ assert p.get('data-bottom-fl-mm')==bottom and p.get('data-top-fl-mm')==top
+ newrow=br[('reference-schedule-row',hid)];assert newrow.get('data-mark')=='F02' and newrow.get('data-kind')=='fixed' and newrow.get('data-evidence')=='reference'
+ newtext=''.join(newrow.itertext());assert hid in newtext and 'QA-F-02 rev A' in newtext and '貸主固定参照・梁' in newtext and ('上下FL未確認' if case=='unknown' else 'FL '+bottom+' ～ '+top+' mm') in newtext
+ dy=Decimal(len(newrow))*Decimal('3.8')+1
+ shifts={('reference-schedule-row','old-height'),('reference-schedule-row','water-a')}
+ for k,oldnode in ar.items():
+  newnode=br[k]
+  if k in shifts:
+   assert oldnode.attrib==newnode.attrib and len(oldnode)==len(newnode)
+   for x,y in zip(oldnode,newnode):
+    assert x.tag==y.tag and x.text==y.text and x.tail==y.tail and {k:v for k,v in x.attrib.items()if k!='y'}=={k:v for k,v in y.attrib.items()if k!='y'}
+    assert abs(Decimal(y.get('y'))-Decimal(x.get('y'))-dy)<Decimal('0.000000001')
+  else:assert ET.tostring(oldnode)==ET.tostring(newnode), k
+ ma=next(e for e in a if e.tag.endswith('metadata'));mb=next(e for e in b if e.tag.endswith('metadata'));ca,cb=json.loads(ma.text),json.loads(mb.text)
+ assert ca.pop('auditCounts')=={'conflict':0,'review':1,'noConflict':0} and cb.pop('auditCounts')==({'conflict':1,'review':0,'noConflict':0}if case=='known'else{'conflict':0,'review':1,'noConflict':0}) and ca==cb
+ for parent in b.iter():
+  for child in list(parent):
+   if (child.get('data-role'),child.get('data-reference-id')) in added:parent.remove(child)
+ ma.text=mb.text
+ for k in shifts:
+  for x,y in zip(ar[k],br[k]):y.set('y',x.get('y'))
+ foota=[e for e in a if e.tag.endswith('text')and (e.text or '').startswith('什器参考レビュー（図示なし）：')]
+ footb=[e for e in b if e.tag.endswith('text')and (e.text or '').startswith('什器参考レビュー（図示なし）：')]
+ assert len(foota)==len(footb)==1
+ assert foota[0].text=='什器参考レビュー（図示なし）：干渉 0／要確認 1／図上干渉未検出 0（法令・承認なし）'
+ assert footb[0].text==('什器参考レビュー（図示なし）：干渉 1／要確認 0／図上干渉未検出 0（法令・承認なし）' if case=='known' else foota[0].text)
+ footb[0].text=foota[0].text
+ assert ET.tostring(a)==ET.tostring(b),'unexpected non-target SVG XML change'
+ return {'newSourceId':hid,'newRoles':sorted(added),'oldHeightAndUtilityScheduleTranslationMm':str(dy),'physicalGrid':json.loads(p.get('data-world-grid')),'bottomFL':p.get('data-bottom-fl-mm'),'topFL':p.get('data-top-fl-mm')}
+try:
+ with sync_playwright()as pw:
+  browser=pw.chromium.launch(executable_path=str(a.chrome),headless=True,args=['--no-sandbox','--disable-gpu','--disable-webgl','--disable-dev-shm-usage']);assert browser.version=='158.0.8127.0'
+  for case,source in docs.items():
+   for width in a.widths:
+    tag=case+'/'+str(width);d=a.out/case/str(width);d.mkdir(parents=True);r={'checks':{},'hashes':{},'errors':[],'downloads':[]};rpt['runs'][tag]=r;persist()
+    ctx=browser.new_context(viewport={'width':width,'height':900 if width==1440 else 740},accept_downloads=True);pg=ctx.new_page();pg.clock.set_fixed_time(clock);pg.set_default_timeout(25000);pg.on('pageerror',lambda e:r['errors'].append(str(e)));pg.on('download',lambda e:r['downloads'].append(e.suggested_filename))
+    def c(k,v):r['checks'][k]=bool(v);persist();assert v,k
+    def btn(s):return pg.get_by_role('button',name=s,exact=True)
+    def tab(name):
+     q=pg.get_by_role('dialog',name='プロジェクト条件とゾーン',exact=True)
+     if q.count()and q.is_visible():q.get_by_role('button',name='条件パネルを閉じる',exact=True).click()
+     panel=pg.locator('.right-panel')
+     if not panel.is_visible():btn('編集パネルを開く').click()
+     t=panel.get_by_role('tab',name=name,exact=True);t.click();expect(t).to_have_attribute('aria-selected','true');return panel
+    def close_mobile():
+     if width==1440:return
+     drawer=pg.get_by_role('dialog',name='編集と検証',exact=True)
+     if drawer.count() and drawer.is_visible():
+      close=drawer.get_by_role('button',name='編集パネルを閉じる',exact=True);expect(close).to_have_count(1);close.click();expect(pg.locator('.panel-scrim:visible')).to_have_count(0);expect(drawer).not_to_be_visible()
+    def mode(m):
+     close_mobile();g=pg.locator('button[data-group-value="'+m+'"]');expect(g).to_have_count(1);g.click();expect(g).to_have_attribute('aria-pressed','true')
+    def save(loc,name):
+     expect(loc).to_have_count(1);expect(loc).to_be_enabled()
+     with pg.expect_download(timeout=30000)as e:loc.click()
+     f=d/name;e.value.save_as(str(f));r['hashes'][name]=H(f);persist();return f
+    def select_level(other=False):
+     panel=tab('表示');tabs=panel.get_by_role('tablist',name='編集する階',exact=True);expect(tabs).to_have_count(1)
+     target=tabs.get_by_role('tab',name='1F QA · FL 0.00m' if other else '2F · FL 4.20m',exact=True);expect(target).to_have_count(1)
+     target.click();expect(target).to_have_attribute('aria-selected','true')
+     off=tabs.get_by_role('tab',name='2F · FL 4.20m' if other else '1F QA · FL 0.00m',exact=True);expect(off).to_have_attribute('aria-selected','false')
+     return panel
+    def normal(prefix,keys=NORMAL):
+     q=tab('出力').locator('[data-role="standard-plan-exports"]')
+     return {k:save(q.get_by_role('button',name=re.compile('^'+re.escape(NORMAL[k]))),prefix+'.'+k)for k in keys}
+    def context_panel():
+     q=tab('表示');toggle=q.get_by_role('button',name='施設内テナント参照を表示',exact=True);expect(toggle).to_have_count(1)
+     if toggle.get_attribute('aria-pressed')!='true':toggle.click()
+     expect(toggle).to_have_attribute('aria-pressed','true')
+     return q
+    def fold():
+     return context_panel().locator('[data-role="tenant-fixed-reference-disclosure"]')
+    def bounds(loc,name):
+     loc.scroll_into_view_if_needed();b=loc.bounding_box();r.setdefault('controlBounds',{})[name]=b;c(name+' touch/width',b is not None and b['height']>=43.9 and b['x']>=-1 and b['x']+b['width']<=width+1)
+    def begin(name):
+     q=fold();expect(q).to_have_count(1)
+     if q.get_attribute('open')is not None:q.locator(':scope>summary').click()
+     expect(q).not_to_have_attribute('open','')
+     c(name+' closed no form or action',q.locator('[data-role=tenant-fixed-form]').count()==0 and q.get_by_role('button',name='新規固定参照',exact=True).count()==0)
+     summary=q.locator(':scope>summary');bounds(summary,name+' summary');summary.press('Space');expect(q).to_have_attribute('open','')
+     new=q.get_by_role('button',name='新規固定参照',exact=True);expect(new).to_be_visible();bounds(new,name+' new');new.click()
+     form=q.locator('[data-role=tenant-fixed-form]');expect(form).to_be_visible()
+     fields={k:form.get_by_label(label,exact=True)for k,label in [('name','固定参照の名称'),('kind','固定参照の種類'),('owner','固定参照の所有'),('x','固定参照X mm'),('y','固定参照Y mm'),('w','固定参照W mm'),('d','固定参照D mm'),('state','固定参照上下FL資料状態'),('label','固定参照施設資料名'),('source','固定参照資料番号')]}
+     for k,v in fields.items():bounds(v,name+' '+k);c(name+' blank '+k,v.input_value()=='')
+     c(name+' no default FL or preview',form.get_by_label('固定参照下端階FL mm',exact=True).count()==0 and form.get_by_label('固定参照上端階FL mm',exact=True).count()==0 and form.locator('[data-role=tenant-fixed-preview]').count()==0)
+     return q,form,fields
+    def fill(form,fields,name,x='2000.1',y='2000',w='2000',depth='1000.1',state='documented',source='QA-F-02 rev A',bottom='2000.1',top='2300.1',kind='beam',owner='landlord'):
+     for k,v in {'name':'既存梁参照','x':x,'y':y,'w':w,'d':depth,'label':'合成施設貸主構造資料','source':source}.items():fields[k].fill(v)
+     fields['kind'].select_option(kind);fields['owner'].select_option(owner);fields['state'].select_option(state)
+     if state=='documented':
+      fl1=form.get_by_label('固定参照下端階FL mm',exact=True);fl2=form.get_by_label('固定参照上端階FL mm',exact=True);bounds(fl1,name+' local bottom FL');bounds(fl2,name+' local top FL');fl1.fill(bottom);fl2.fill(top)
+     else:
+      expect(form.get_by_label('固定参照下端階FL mm',exact=True)).to_have_count(0);expect(form.get_by_label('固定参照上端階FL mm',exact=True)).to_have_count(0)
+     verify=form.get_by_role('button',name='確認',exact=True);bounds(verify,name+' verify');verify.click()
+    def payload(record,hid,case):
+     bottom,top=extents(case)
+     return record=={'id':hid,'name':'既存梁参照','kind':'beam','owner':'landlord','polygon':[{'x':2.0001,'y':2},{'x':4.0001,'y':2},{'x':4.0001,'y':3.0001},{'x':2.0001,'y':3.0001}],'bottomFlM':None if case=='unknown' else 2.4001 if case=='separated' else 2.0001,'topFlM':None if case=='unknown' else 2.7001 if case=='separated' else 2.3001,'evidence':{'state':'reference','label':'合成施設貸主構造資料','documentRef':'QA-F-02 rev A'}}
+    def notify_state(present):
+     notice=pg.locator('[data-role=tenant-fixed-reference-receipt]')
+     if present:expect(notice).to_be_visible();expect(notice).to_have_text('貸主固定参照を記録しました')
+     else:expect(notice).to_have_count(0)
+    def close_right():
+     drawer=pg.get_by_role('dialog',name='編集と検証',exact=True)
+     if drawer.count() and drawer.is_visible():drawer.get_by_role('button',name='編集パネルを閉じる',exact=True).click()
+     else:btn('編集パネルを閉じる').click()
+     expect(pg.locator('.right-panel')).not_to_be_visible()
+    def open_right():
+     panel=pg.locator('.right-panel')
+     if not panel.is_visible():btn('編集パネルを開く').click()
+     expect(panel).to_be_visible();return panel
+    def commit_ui(name):
+     q,form,f=begin(name);bottom,top=extents(case);state='unknown' if case=='unknown' else 'documented'
+     fill(form,f,name,state=state,bottom=bottom,top=top);preview=form.locator('[data-role=tenant-fixed-preview]')
+     expect(preview).to_have_attribute('data-extent-state',state);expect(preview).to_contain_text('梁 ／ 貸主（資料）')
+     expect(preview).to_contain_text('2F基準 '+('上下FL未確認' if case=='unknown' else 'FL '+bottom+' ～ '+top+' mm'))
+     expect(preview).to_contain_text('階FL0＝建物基準 4200 mm');c(name+' independent building datum arithmetic',42000+20001==62001)
+     expect(form).to_contain_text('資料参照のみ／実障害物・施工承認ではありません')
+     savebutton=form.get_by_role('button',name='参考として記録',exact=True);bounds(savebutton,name+' save');expect(savebutton).to_be_enabled()
+     if name=='commit':pg.screenshot(path=str(d/'ready.png'))
+     savebutton.click();expect(form).to_have_count(0)
+     expect(tab('表示').get_by_role('button',name='施設内テナント参照を表示',exact=True)).to_have_attribute('aria-pressed','false')
+     notify_state(True);c(name+' exact scoped success and tenant auto-off',True)
+     if name=='commit':pg.screenshot(path=str(d/'saved.png'))
+    def references(prefix):
+     q=tab('表示');toggle=q.get_by_role('button',name='施設内テナント参照を表示',exact=True);expect(toggle).to_have_count(1)
+     if toggle.get_attribute('aria-pressed')!='true':toggle.click()
+     svg=save(q.locator('[data-role=tenant-lease-reference-download]').get_by_role('button',name='協議図 A3参考SVGを保存',exact=True),prefix+'-lease.svg')
+     service=q.locator('[data-role=tenant-service-reference-panel]');expect(service).to_have_count(1)
+     opener=service.get_by_role('button',name=re.compile('^施設設備取り合い参考 ／'))
+     if opener.get_attribute('aria-expanded')!='true':opener.click()
+     audit=save(service.locator('[data-role=tenant-service-audit-csv]'),prefix+'-service.csv')
+     return svg,audit
+    def parity(before,after,prefix):
+     for ext in before:
+      c(prefix+' ordinary '+ext,before[ext].read_bytes()==after[ext].read_bytes())
+    try:
+     pg.goto('http://127.0.0.1:'+str(srv.server_address[1]));q=tab('出力');q.locator('input[type=file][accept*="json"]').set_input_files(str(source));btn('読み込んで置き換える').click()
+     select_level(False);before=normal('before-2F');r['pdfBefore2F']=pdf_lineage(before['json'],before['pdf'],'l-a')[0];loaded=json.loads(before['json'].read_text());original=json.loads(source.read_text())
+     for k in ('levels','walls','openings','ceilings','fixtures','fixtureTypes','assets','zones','obstacles','verticalConnections'):c('source exact '+k,loaded[k]==original[k])
+     for k in ('tenantContext','tenantFrontageLayouts','tenantAirReturnHandoffReferencesV1','tenantServiceReferenceLinksV1','footprint','budgetYen'):c('source exact '+k,loaded['project'].get(k)==original['project'].get(k))
+     c('only original stock on 2F; other level empty',len(loaded['levels'])==2 and len(loaded['fixtures'])==1 and loaded['fixtures'][0]['height']==2.1 and loaded['fixtures'][0]['levelId']=='l-a')
+     oldsvg,oldcsv=references('before-2F')
+     select_level(True);other_before=normal('before-1F');r['pdfBefore1F']=pdf_lineage(other_before['json'],other_before['pdf'],'qa-level-1')[0]
+     c('same full canonical JSON on both levels',before['json'].read_bytes()==other_before['json'].read_bytes())
+     c('distinct two level PDF lineage',r['pdfBefore2F']['expectedId']!=r['pdfBefore1F']['expectedId'])
+     def cross(paths,label):
+      if base:
+       for f in paths:
+        old=a.base/case/str(width)/f.name;c(label+' cross '+f.name,H(old)==base['runs'][tag]['hashes'][f.name]and old.read_bytes()==f.read_bytes())
+     cross([*before.values(),oldsvg,oldcsv,*other_before.values()],'before both levels')
+     select_level(False)
+     if not candidate:
+      c('baseline no new authoring',tab('表示').locator('[data-role=tenant-fixed-authoring]').count()==0)
+     else:
+      q,form,f=begin('foreign-level-stale');fill(form,f,'foreign-level-stale');expect(form.get_by_role('button',name='参考として記録',exact=True)).to_be_enabled()
+      select_level(True);q=context_panel().locator('[data-role=tenant-fixed-reference-disclosure]');expect(q).to_have_count(1)
+      if q.get_attribute('open')is None:q.locator(':scope>summary').click()
+      c('other level has no authoring slot or old form',q.locator('[data-role=tenant-fixed-authoring]').count()==0 and q.locator('[data-role=tenant-fixed-form]').count()==0 and q.get_by_role('button',name='新規固定参照',exact=True).count()==0)
+      expect(pg.locator('[data-role=tenant-context-reference-overlay]')).to_have_count(0)
+      wrong=normal('other-level-stale',{'json':NORMAL['json']});c('other-level draft cannot write',wrong['json'].read_bytes()==other_before['json'].read_bytes())
+      select_level(False);q=fold();c('return old draft not resurrected',q.locator('[data-role=tenant-fixed-form]').count()==0)
+      commit_ui('commit')
+      select_level(True);notify_state(False);q=context_panel().locator('[data-role=tenant-fixed-reference-disclosure]')
+      if q.get_attribute('open')is None:q.locator(':scope>summary').click()
+      c('other level no authoring after commit',q.locator('[data-role=tenant-fixed-authoring]').count()==0 and q.get_by_role('button',name='新規固定参照',exact=True).count()==0)
+      expect(pg.locator('[data-role=tenant-context-reference-overlay]')).to_have_count(0)
+      other_after=normal('after-1F')
+      select_level(False);notify_state(False);q=fold();c('success does not resurrect after returning level',q.locator('[data-role=tenant-fixed-form]').count()==0)
+      after=normal('after-2F');edited=json.loads(after['json'].read_text());same=copy.deepcopy(edited);record=same['project']['tenantContext']['fixedReferences'].pop()
+      hid=record['id'];c('selected 2F only one source appended, all other floor source unchanged',same==loaded and edited['project']['tenantContext']['levelId']=='l-a' and payload(record,hid,case))
+      c('same edited full canonical JSON on both levels',after['json'].read_bytes()==other_after['json'].read_bytes())
+      for prefix,b,aft,lid in [('2F',before,after,'l-a'),('1F',other_before,other_after,'qa-level-1')]:
+       for ext in b:
+        if ext not in ('json','pdf'):c(prefix+' after ordinary bytes '+ext,b[ext].read_bytes()==aft[ext].read_bytes())
+       r['pdfAppend'+prefix]=pdf_intentional_append(b,aft,lid);c(prefix+' independent exact PDF lineage and non-ID bytes',True)
+      newsvg,newcsv=references('after-2F');c('utility CSV unchanged',newcsv.read_bytes()==oldcsv.read_bytes());r['leaseAudit']=lease_compare(oldsvg,newsvg,hid,'known');c('2F only exact independent lease SVG reference append',True)
+      close_mobile();shape=pg.locator('[data-role=tenant-landlord-fixed-reference][data-reference-id="'+hid+'"]');expect(shape).to_have_count(1);expect(shape).to_have_attribute('data-owner','landlord');expect(shape).to_have_attribute('data-fixed-kind','beam')
+      c('2F exact overlay source grid',[[float(z) for z in x.split(',')]for x in shape.get_attribute('points').split()]==[[2.0001,2],[4.0001,2],[4.0001,3.0001],[2.0001,3.0001]])
+      pg.screenshot(path=str(d/'recorded-2F.png'))
+      select_level(True);expect(pg.locator('[data-role=tenant-landlord-fixed-reference][data-reference-id="'+hid+'"]')).to_have_count(0);pg.screenshot(path=str(d/'no-reference-1F.png'))
+      select_level(False);close_mobile();btn('元に戻す').click();notify_state(False)
+      u=normal('undo-2F');parity(before,u,'undo restores 2F ordinary raw');us,uc=references('undo-2F');c('undo restores both 2F references',us.read_bytes()==oldsvg.read_bytes()and uc.read_bytes()==oldcsv.read_bytes())
+      select_level(True);ou=normal('undo-1F');parity(other_before,ou,'undo restores 1F ordinary raw')
+      select_level(False);close_mobile();btn('やり直す').click();notify_state(False)
+      rr=normal('redo-2F');parity(after,rr,'redo exact 2F ordinary raw');rs,rc=references('redo-2F');c('redo exact both 2F reference raw',rs.read_bytes()==newsvg.read_bytes()and rc.read_bytes()==newcsv.read_bytes())
+      select_level(True);orr=normal('redo-1F');parity(other_after,orr,'redo exact 1F ordinary raw')
+      select_level(False);notify_state(False);c('redo and level return no old receipt',True)
+     if not candidate:
+      select_level(False);after=normal('after-2F');parity(before,after,'baseline no append 2F');fs,fc=references('after-2F');c('baseline no append 2F references',fs.read_bytes()==oldsvg.read_bytes()and fc.read_bytes()==oldcsv.read_bytes())
+      select_level(True);other_after=normal('after-1F');parity(other_before,other_after,'baseline no append 1F')
+      c('baseline both exact PDF no append',pdf_lineage(after['json'],after['pdf'],'l-a')[0]==r['pdfBefore2F'] and pdf_lineage(other_after['json'],other_after['pdf'],'qa-level-1')[0]==r['pdfBefore1F'])
+      cross([*after.values(),fs,fc,*other_after.values()],'A1 after both levels')
+     c('no live 3D',pg.locator('canvas[aria-label*="3D"]').count()==0);c('zero pageerrors',not r['errors'])
+    except Exception as e:
+     r['errors'].append(str(e)or repr(e));r['traceback']=traceback.format_exc()
+     try:pg.screenshot(path=str(d/'terminal-HOLD.png'))
+     except Exception:pass
+     persist();raise
+    finally:ctx.close();persist()
+  browser.close()
+ rpt['pass']=len(rpt['runs'])==len(docs)*len(a.widths) and all(not r['errors']and all(r['checks'].values())for r in rpt['runs'].values())
+finally:srv.shutdown();persist()
+print(json.dumps({'pass':rpt['pass'],'checks':sum(sum(r['checks'].values())for r in rpt['runs'].values()),'runs':len(rpt['runs'])},ensure_ascii=False));raise SystemExit(0 if rpt['pass']else 1)

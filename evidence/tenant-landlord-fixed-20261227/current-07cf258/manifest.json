@@ -1,0 +1,190 @@
+{
+  "schema": "github-blob-parts-cas-archive-v1",
+  "archive": "tenant-landlord-fixed-07cf258-fresh-actual-CAS.zip",
+  "bytes": 7854278,
+  "sha256": "bc0f121f4b4fea2b8aba777258359b927cfe09439853952c796535e84a0be121",
+  "partBytes": 480000,
+  "verifiedLocalRestore": {
+    "pathCount": 1298,
+    "objectCount": 135,
+    "originalBytes": 70135275,
+    "allBytesExact": true
+  },
+  "restoration": "Concatenate decoded Git blob parts in index order, verify every part SHA256/size and archive complete SHA256/size; unzip manifest.json and restore paths from objects/<sha256>, verify exact raw file bytes.",
+  "baseCommit": "07cf2589297b7d553d38a72449147d27b161c2c1",
+  "baseSource": "4ac8930370d3f44ed72ff93c925d7d825d98cbce92f7ae151b4ad5ddd4368c4c",
+  "baseBuild": "4e833328e686b40f2c9c2a0430effe326995cd460ade1a20a4057b00e4ce1a8b",
+  "candidateSource": "4f4804fdc1dd4de4a9d6b8df7cc98d7219f4d8f67f3a1157dbba89a8dba45526",
+  "candidateBuild": "2725c7b20bdc58d6d76605c6ca2acd100c8229aea575c22a3924313aeda30f70",
+  "runnerV2": "5ad0c5d1caef721bd8a02cb5fb33f862c30ee62a",
+  "runnerV3": "38f3f6cd12ec52bd67c13a14a4cbbb9b22fbff9d",
+  "rebasePin": "24213e6a503fb70091c331172c3e1fb923405948",
+  "targetReceipt": "a40aaade4c21d9d2c3a9548326633f5f89494ba2",
+  "dependencyProof": "e32eb983dda22263fa93f47bd205ca525f72aa13",
+  "priorArchiveManifests": [
+    "684efcbe44ea9ff70a0e62baffed58774d8d326b",
+    "ac0782e9f6a0f8a13d1a2b065fb5ce42a238833d"
+  ],
+  "oldDirectMobileShortcutHOLD": "c10e8266584f326e1f2c2467ac6b44d6a1b392c6",
+  "currentKnownDesktop": {
+    "A0": 23,
+    "B": 311,
+    "A1": 41,
+    "total": 375
+  },
+  "currentUnknownSeparatedMobile": {
+    "A0": 92,
+    "B": 1238,
+    "A1": 164,
+    "total": 1494
+  },
+  "currentMultilevelAll": {
+    "A0": 114,
+    "B": 441,
+    "A1": 210,
+    "total": 765
+  },
+  "currentNonactiveAll": {
+    "A0": 204,
+    "B": 279,
+    "A1": 354,
+    "total": 837
+  },
+  "currentFreshTotal": 3471,
+  "scope": "Current fresh controlled A0/B/A1 partial positive matrix plus true multi-level all widths and all negative widths. Original prereg complete across historical/current source with documented dependency-exact bridge; not every positive combination fresh on new build. No certification, no full adoption until full regression.",
+  "receipts": {
+    "A0-known-1440": "aa2d46abd9527e22a7b04bad21091817789fedfc",
+    "B-known-1440": "dd28b6040af2fdf6326f427d6970ef026d521b88",
+    "A1-known-1440": "9aa4003fbd1ed8861ecc8b4d76c9cecda1ae2bec",
+    "A0-unknown-separated-mobile": "84a0efda8f8ed86adc10224f837713da9e0bf0b6",
+    "B-unknown-separated-mobile": "7fd9b6c2e6ab4d215b36d8cf1b7bcb722f48b112",
+    "A1-unknown-separated-mobile": "b7ca18b568a1bc2ef3a8a55d7856c495c1d586c1",
+    "A0-multilevel-all": "91f8824de545ea7b2540cbfc8de4287fd47fad6c",
+    "B-multilevel-all": "7d9a79701ad3de31ee10e9f022c52e5a88d6034f",
+    "A1-multilevel-all": "b569b380e65f1ffd932201d27357adc5db3439a1",
+    "A0-nonactive-all": "af44bd68b0c9648cb26923c3765711880d7f57cf",
+    "B-nonactive-all": "473b9e259847d5185f5fabe09155402e64a8c196",
+    "A1-nonactive-all": "e5eb317f1c7cc53069c87e76ac683b6c13fb5ec0"
+  },
+  "parts": [
+    {
+      "index": 0,
+      "offset": 0,
+      "bytes": 480000,
+      "gitsha": "2b5655b77665feb17071376d97e4295af2406a61",
+      "sha256": "28bbf7c8e72d69d335e314d3b1ca624c32d73caed0f9c2c774411b9a3a128a88"
+    },
+    {
+      "index": 1,
+      "offset": 480000,
+      "bytes": 480000,
+      "gitsha": "80f2c7e1ef944c8dbde03812986011bc5fb35147",
+      "sha256": "ca9ffeaa2dd7a5a7fd1689789daa9429ff8ff1285630f0316a0073aad20d03d5"
+    },
+    {
+      "index": 2,
+      "offset": 960000,
+      "bytes": 480000,
+      "gitsha": "3b410d1c96715242748272012f6a3033550cde69",
+      "sha256": "07424ad941482f87dd7f3c00515516da0d641da2eb2f0771d7cafa2a76832a0c"
+    },
+    {
+      "index": 3,
+      "offset": 1440000,
+      "bytes": 480000,
+      "gitsha": "b3b6df97806f279c78e9bf11df94fa23c41ed34f",
+      "sha256": "bcc0741c0540811a4c4d63ceeb5f93511654e0d4a76d043c2ce69cf56ef6a74e"
+    },
+    {
+      "index": 4,
+      "offset": 1920000,
+      "bytes": 480000,
+      "gitsha": "267739a8f48385e62b6d874d6cb9e1a445e31905",
+      "sha256": "eb98dd0e05ac63f81ea8f1fd0ea1cf2831334f99a7393f7d9e9f9670f7a9f6a8"
+    },
+    {
+      "index": 5,
+      "offset": 2400000,
+      "bytes": 480000,
+      "gitsha": "c7c7b3a1ce9df597c70f4299339b2a915f68191d",
+      "sha256": "f3a5ecf63e32c31cb148ac2c9281a9c4d6ce21a99276f737e184d3f7b7a0edb7"
+    },
+    {
+      "index": 6,
+      "offset": 2880000,
+      "bytes": 480000,
+      "gitsha": "9b56094f676285fb145c8c0cd3f371891e0e09ba",
+      "sha256": "dff98611cebfc5d6c8d1f9ee383f887a2b0da40c5cceacfe658bfd54aa6ab174"
+    },
+    {
+      "index": 7,
+      "offset": 3360000,
+      "bytes": 480000,
+      "gitsha": "968894642076467835bcaa4f74e508667e5ddfb7",
+      "sha256": "e24eb2dd56b01733f076f6a88a06cb4d6685669d8a1c164939b1367a751ebe91"
+    },
+    {
+      "index": 8,
+      "offset": 3840000,
+      "bytes": 480000,
+      "gitsha": "4c8e7ae2e215322307faa51c865b4c8480e9d9f7",
+      "sha256": "edf0a3dd7e6030fba0c2dcfb38c3e408cba2bd4399dc145ecd1d1cc2f471c090"
+    },
+    {
+      "index": 9,
+      "offset": 4320000,
+      "bytes": 480000,
+      "gitsha": "bf79c226086ef07de8831f8bcf2c3b34758d9d1c",
+      "sha256": "50844a8e81038bb49da075f9aa211301dcd015dd39dfd94efcfa5816961ae94b"
+    },
+    {
+      "index": 10,
+      "offset": 4800000,
+      "bytes": 480000,
+      "gitsha": "44e4d19d246402b0f3231cb196cc8eca3eeddb47",
+      "sha256": "97c9c8de52e8f87deb3d41fd5a588891911931067a99143bed1c76c8fb453286"
+    },
+    {
+      "index": 11,
+      "offset": 5280000,
+      "bytes": 480000,
+      "gitsha": "e4333c596a9235be5d7fd27fb025211d2a86484f",
+      "sha256": "c36b7ea2d054df77a9f907a7d980942425865fe2b5771499034e67bef9f9db65"
+    },
+    {
+      "index": 12,
+      "offset": 5760000,
+      "bytes": 480000,
+      "gitsha": "c6927f274cb75bd3897074437cb19b337e24d221",
+      "sha256": "aec1315acd78b93173703eed841172352232e90f643cb8efbd935bfd9e33c020"
+    },
+    {
+      "index": 13,
+      "offset": 6240000,
+      "bytes": 480000,
+      "gitsha": "6675391313bc8686aa52028a57bf7c855714a0f5",
+      "sha256": "f135a1365c1e717a62696c358c5c697a4e074964f62640448355feb937ad9aa2"
+    },
+    {
+      "index": 14,
+      "offset": 6720000,
+      "bytes": 480000,
+      "gitsha": "a6ccf71f545579256bcfb55b0c2bf581ff9f79c8",
+      "sha256": "3f693468ac113e719555b5aa3669412cec9d8e605f47ca035e0bef36c31a1c5f"
+    },
+    {
+      "index": 15,
+      "offset": 7200000,
+      "bytes": 480000,
+      "gitsha": "698bf52872884f5a5f1c23b14c34222235222496",
+      "sha256": "099374052a73b803d32c30b329839f650d7f153f2453d044457f4d4f92a99070"
+    },
+    {
+      "index": 16,
+      "offset": 7680000,
+      "bytes": 174278,
+      "gitsha": "99a81609d8e04b1804d52488f336376b010e62ed",
+      "sha256": "7d7ed6990c100aa39b6a1b75dc21c96f7193a6df4cb049ba466a4e5ba2e7f0aa"
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "schema": "github-blob-parts-cas-archive-v1",
+  "archive": "tenant-landlord-fixed-known-v1-v2-actual-CAS.zip",
+  "bytes": 3205555,
+  "sha256": "3cbe20812202f641aeb3a8cf356371ec45905be165c358ab66a3324be6ad33fa",
+  "partBytes": 480000,
+  "verifiedLocalRestore": {
+    "pathCount": 305,
+    "objectCount": 64,
+    "originalBytes": 15865141,
+    "allBytesExact": true
+  },
+  "restoration": "Concatenate decoded Git blob parts in index order, verify every part SHA256/size and archive complete SHA256/size; unzip manifest.json and restore paths from objects/<sha256>, verify exact raw file bytes.",
+  "baseCommit": "1f75030a4f62c29c6f79b0807d6c963757d2f941",
+  "candidateSource": "db27eeab17a0641d698c0a8192e288bbe22e916026a5c56c978effea9f9ae73d",
+  "candidateBuild": "cddb61a02f3db5ec1510a7d67870183d3b42d7b41979398c7f95aa4caa70651d",
+  "runnerV1": "c7a406ea590319bcfb36f5cf7365b450aa88d655",
+  "runnerV2": "e15d4383681c90f6d883e425606d8ab2a62a273c",
+  "supportedMobilePlan": "18f6aebdff1d5932f01b3d0fdcc8e026fd7593ea",
+  "knownDesktop": {
+    "baselineA0": 23,
+    "candidateB": 311,
+    "baselineA1": 41,
+    "scope": "direct Desktop focus supported"
+  },
+  "knownMobileV1": {
+    "baselineA0": 46,
+    "candidate390": 210,
+    "status": "HOLD on direct mobile shortcut from interactive control, no A1",
+    "holdReceiptGit": "c10e8266584f326e1f2c2467ac6b44d6a1b392c6",
+    "holdScreenshotGit": "a1303daf67dacdaac2a6ad7dcc0d225239d31bb1"
+  },
+  "knownMobileV2": {
+    "baselineA0Reused": 46,
+    "candidateB": 626,
+    "baselineA1": 82,
+    "scope": "independent supported native close→Header focus→reopen route, no threshold changes; old HOLD remains"
+  },
+  "receipts": {
+    "A0known1440": "0daca7ea09b011b4f00d46c0bb39aeb3cfec33ff",
+    "Bknown1440": "2e8239f26fda3ef8e165489d2481c02ba378e3be",
+    "A1known1440": "2bae917ed397c2778ab0a6c06a14ac19453c2104",
+    "A0knownMobile": "9c9b324101ce582f15ed4b214847f01c7c9ed854",
+    "BknownMobileV2": "6b12f510a24e57a9da26f8e6f283937ade1ad78f",
+    "A1knownMobileV2": "7ed851fa20e975494ecfb54e755251489bc0f8d9"
+  },
+  "parts": [
+    {
+      "index": 0,
+      "offset": 0,
+      "bytes": 480000,
+      "gitsha": "e6c6db84559f83b08b82ddcfdbba2fd47ed418c8",
+      "sha256": "aac4c533aad3a428dba76d10b0eb72b3c0692f0c0007c6892b00c49d022470f5"
+    },
+    {
+      "index": 1,
+      "offset": 480000,
+      "bytes": 480000,
+      "gitsha": "a6654c42abed4c062b6a99f426e1c8e76910386e",
+      "sha256": "169a6a3af641b73cea0517050efa35e4a7c3bca11020cfa9a112694fdfeed162"
+    },
+    {
+      "index": 2,
+      "offset": 960000,
+      "bytes": 480000,
+      "gitsha": "5c5a560998527bd9b1100fea5f979fc77a2a28ae",
+      "sha256": "5d2016e2042fb34ad4aebf906956e9a432bdf185050f62e2216fb5cca72ef173"
+    },
+    {
+      "index": 3,
+      "offset": 1440000,
+      "bytes": 480000,
+      "gitsha": "ae33607631075c75e2771f9c22de6fe9792b6980",
+      "sha256": "e5e5f3f67fe15b5e297769c9f3400c28d806d94e344765e1569fa671f04c242d"
+    },
+    {
+      "index": 4,
+      "offset": 1920000,
+      "bytes": 480000,
+      "gitsha": "46fd271be008c0c90581d7af735f14a9f748b003",
+      "sha256": "9bd7a1b1e51a294bcc8e352b684f5a50399f2609dd42ac53c435738d774054ad"
+    },
+    {
+      "index": 5,
+      "offset": 2400000,
+      "bytes": 480000,
+      "gitsha": "bd634ed4e3b667135d20acb2208069532c3892a4",
+      "sha256": "9c5f4facb49f0439b9e040eb6b0150a1e94f2245f7d11cf94bb647069ce99fa2"
+    },
+    {
+      "index": 6,
+      "offset": 2880000,
+      "bytes": 325555,
+      "gitsha": "f5cdb5790e7d721814661175e8f4fb7f1dab7541",
+      "sha256": "04f481704cf8f43bed96929cb96b2f9750ed79f9ed2b32429d961374b00961f4"
+    }
+  ]
+}

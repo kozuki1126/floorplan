@@ -1,0 +1,129 @@
+{
+  "schema": "tenant-fixed-dependency-exact-bridge-v1",
+  "olderBase": "1f75030a4f62c29c6f79b0807d6c963757d2f941",
+  "olderCandidateSourceCount": 1144,
+  "olderCandidateInventory": "db27eeab17a0641d698c0a8192e288bbe22e916026a5c56c978effea9f9ae73d",
+  "olderCandidateBuild": "cddb61a02f3db5ec1510a7d67870183d3b42d7b41979398c7f95aa4caa70651d",
+  "currentBase": "07cf2589297b7d553d38a72449147d27b161c2c1",
+  "currentCandidateSourceCount": 1160,
+  "currentCandidateInventory": "4f4804fdc1dd4de4a9d6b8df7cc98d7219f4d8f67f3a1157dbba89a8dba45526",
+  "currentCandidateBuild": "2725c7b20bdc58d6d76605c6ca2acd100c8229aea575c22a3924313aeda30f70",
+  "delta": {
+    "src/components/ArchitecturalOpeningNativePdfDownload.test.tsx": {
+      "old": "0e7def3eada7aaf88112e1dd9bc4d7b059d77c9db9db51c072b11a365db91000",
+      "current": "e97a90f9cc2c6a98cba7f8ef89357348cbefd952ddc8578700c78e383c55a6d7"
+    },
+    "src/components/ArchitecturalOpeningNativePdfDownload.tsx": {
+      "old": "a2c333edd06eb75313720cfffae94f750a566d7f70b484d17a830bbafc7ed3d5",
+      "current": "cd5898f392af0cf60142d509b512d27d57bf601d17428fc7719a75215b512a5d"
+    },
+    "src/lib/architecturalOpeningMarkDiagnostic.test.ts": {
+      "old": null,
+      "current": "e2a7d5d864be7c9bbf40560679c45b4c055237ebf1829054267552299c858c24"
+    },
+    "src/lib/architecturalOpeningMarkDiagnostic.ts": {
+      "old": null,
+      "current": "ab5dde20e8e74fb4a2936cab85f36cadc397f7e937adf28d36e4505ce41063e4"
+    },
+    "src/lib/architecturalOpeningMarkDiagnosticPdf.ts": {
+      "old": null,
+      "current": "0caf3712f476dcefd56b3b9cd3893f100eb54496ba443a8521b11cd1751e0156"
+    },
+    "src/lib/architecturalOpeningMarkNative.worker.test.ts": {
+      "old": null,
+      "current": "fccabcdce3a7f65589187f478cba5f73451fa54910f9e59d34f3fe2dee382b9b"
+    },
+    "src/lib/architecturalOpeningMarkNative.worker.ts": {
+      "old": null,
+      "current": "5bf20dbfb121ab4427af999f1fc411894a7a1a9935e8fb9535290902e6f6c666"
+    },
+    "src/lib/architecturalOpeningMarkNativeAction.test.ts": {
+      "old": null,
+      "current": "e7f97e6ea3a3054f963755d15d8b271d71d94b9dd9beba2b1dde8b2821c98324"
+    },
+    "src/lib/architecturalOpeningMarkNativeAction.ts": {
+      "old": null,
+      "current": "37d74798869a44ddd2de00d28b47f290fd6ff2a3732a3b747c4a3dc0f05db211"
+    },
+    "src/lib/architecturalOpeningMarkWorkerFactory.ts": {
+      "old": null,
+      "current": "b1e8ac115c4f978099e64778c43fae35287e7266cc7050aa2127c22a8514f66f"
+    },
+    "src/lib/architecturalOpeningMarkWorkerProtocol.ts": {
+      "old": null,
+      "current": "ba38b60e20ba4d76dfff07d9682ce5562ed25093a505304b1edbc4b0da49de31"
+    },
+    "src/lib/openingMarkDiagnosticFixtures/clamp.json": {
+      "old": null,
+      "current": "65f65f6f711ca9c9e8e71ceb4443b11176500bbc1fa1f0b70e7e7f2e9dd819a7"
+    },
+    "src/lib/openingMarkDiagnosticFixtures/dwp-100.json": {
+      "old": null,
+      "current": "c8b04a6edcba7b68a292088a7c56c568abbcc9bd5ffc55f8e9804926c9c0a6e2"
+    },
+    "src/lib/openingMarkDiagnosticFixtures/dwp-50.json": {
+      "old": null,
+      "current": "487106896679dd65cb8fd780713a99d7e8a4bc54aafc5492cdb6b24ca20bd44f"
+    },
+    "src/lib/openingMarkDiagnosticFixtures/e01.json": {
+      "old": null,
+      "current": "c4d17b68f98119f04a4dc83938c0f4af933838680a08829dd023b6df71cccbc8"
+    },
+    "src/lib/openingMarkDiagnosticFixtures/r01-wrapped.json": {
+      "old": null,
+      "current": "99b155668b74117e005eef2facfc25af4c8e82a30acf39d6672d0fc62c7d03ec"
+    },
+    "src/lib/openingMarkDiagnosticFixtures/t300-wrapped.json": {
+      "old": null,
+      "current": "91c81b26693d9fb53281b6883b38bbb8cf02ecfdce8135ccada07aba5a18996b"
+    },
+    "src/lib/openingMarkDiagnosticFixtures/unknown.json": {
+      "old": null,
+      "current": "6c0484d58a59f1fe48ed239541289748cb165883c6dd3e247e9db05ac93668a8"
+    }
+  },
+  "exactDependencySameSha256": {
+    "src/App.tsx": "2b29626c36291b3bcd4271f72cbaea10f3afdbf8516d7ca04be5aa36f50fe225",
+    "src/components/TenantContextReference.tsx": "806b703182345bf188a430811805a73623bb80a70fca60258b3c37457e234367",
+    "src/components/TenantFixedReferenceAuthoring.tsx": "58398124729fc5ed044470cefba801557c2bac0ddb2f40f3df0934ae76b46d89",
+    "src/components/TenantFixedReferenceAuthoring.css": "9ee430daae98d0dfe38fb33523b77a0ead88b8a6c693ad240ded61ec2dcaccff",
+    "src/components/TenantFixedReferenceAuthoring.test.tsx": "f5ab07d7f7d12953f47d60ed29f84719d3e80adfba0d3a8a491a953713ea5c62",
+    "src/lib/tenantFixedReferenceAuthoringV1.ts": "41bfbe230ad48d7c3c8988c0f7224092e0ea0c900b127e40d9dd9ccefac55df1",
+    "src/lib/tenantFixedReferenceAuthoringV1.test.ts": "81108e7a4fe76e9cde908d5a0d5d2f0c6097aaf6b8a6bec0bf33fe655644a819",
+    "src/lib/tenantFixedReferenceCommitHistory.test.ts": "1223cb4921bf1b5fe48250274a5fe98c51e96e111c22c4899d4358c48667f82e",
+    "src/types.ts": "81b69ce49447b4eff271b165d3803d729aff373d2e4959cdf98f8b8466725551",
+    "src/lib/storage.ts": "005bbf01622b6ca1b8281e3aa53daa4cc9072430033359e1556773a405c0891c",
+    "src/components/Editor2D.tsx": "8342a5bf6f32863bfa32af5b1c429ed4260f0077eb8cca8fe44af2c0accab58d",
+    "src/components/ViewPanel.tsx": "a5e14898fedeb6540212389940e7b4bd36af7478b6cc5439bf28870eda14d23c",
+    "src/components/ExportPanel.tsx": "f748cb0a5055d70e816ce7e4f1d71342447177e6370a0be006cae3bbfc1d7eaa",
+    "src/lib/exporters.ts": "5f9efa7458fa35b7f0b7244f9f98b43e42f932751789e4fefe167241ac2b578d",
+    "src/lib/planSvg.ts": "7160b687ad488aacf394e2ab1a35272303c6934c9f213a4c3a1073563e30cd3f",
+    "src/lib/tenantContextV1.ts": "cd43ac1ae727a9eaab76003d813ec5a235d5516c47fde2611adb37fc74550814",
+    "src/lib/tenantContextAuthoringV1.ts": "b005aca1974749f8c7bf51fc5cafd1ca48c6b0b3bd407af2352e68aa3daad7c9",
+    "src/lib/tenantConstraintAuditV1.ts": "2176810c0a901373a201c7438592a52d139a98fe8f661f2a665e2908217b83c1",
+    "src/lib/tenantLeaseReferenceSvg.ts": "6dc5af936f99defab9e14abee28770d4ef2d41301ad3f7b01a710df166a3d31f",
+    "src/lib/tenantServiceReferenceAuditCsv.ts": "2cfb85f28c21cf77c88f7f485126068b1247877269ee13de4c8e187e30e310eb",
+    "src/lib/tenantServiceReferenceCoordinationV1.ts": "5e8b75530fea047c9dfc3b917e968effdd0df5c0edfd4f4e206df471d9cd039b",
+    "src/lib/tenantFrontageLayoutsV1.ts": "07d88e4d9a756a01a00b37d97cdedf274963dd0fdc8b11fdcb7bb4b6ebd9964d",
+    "src/components/TenantConstraintAuditPanel.tsx": "93973a5ad63fc2d98c60b3a57a6525d935c3191a89680e1a4d48d9ade6daed78",
+    "src/components/TenantLeaseReferenceDownload.tsx": "5ebc3664099af1f81c85ae632c109320fd2b586e321fbc3b11c18b52daab9892"
+  },
+  "historicalEvidenceScope": {
+    "oldKnownAllWidths": 1129,
+    "oldUnknownSeparatedDesktop": 743,
+    "oldNonactiveAllWidths": 837,
+    "oldV1MobileDirectShortcutHoldRetained": true,
+    "rawArchiveManifests": [
+      "684efcbe44ea9ff70a0e62baffed58774d8d326b",
+      "ac0782e9f6a0f8a13d1a2b065fb5ce42a238833d"
+    ]
+  },
+  "newEvidenceScope": {
+    "known1440Fresh": 375,
+    "unknownSeparatedMobileFresh": 1494,
+    "multilevelAll3Fresh": 765,
+    "nonactiveAll3Fresh": 837,
+    "currentFreshTotal": 3471
+  },
+  "interpretation": "The only changes across candidates are separate opening-mark native child and fixtures, no direct tenant/geometry/ordinary export source change. New controlled A0/B/A1 raw baseline proves current ordinary and metadata path; original prereg case/width coverage completed across clearly different builds with exact tenant dependencies. This is explicit dependency bridge, not all nine fresh positive cases on latest build. Full regression required; old HOLD retained. Explicit missing fresh combinations known390/320 and unknown/separated1440 remain historical exact source scope, not reclassified."
+}

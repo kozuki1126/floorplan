@@ -1,4 +1,4 @@
-import {useRef} from 'react';
+import {useRef,useState,type ReactNode} from 'react';
 import type {Level, Point, TenantBoundaryRoleV1, TenantContextV1, TenantEvidenceV1, TenantReferenceOwnerV1, UtilityKind} from '../types';
 import type {TenantConstraintAuditScene} from '../lib/tenantConstraintAuditV1';
 import {TenantLeaseReferenceDownload} from './TenantLeaseReferenceDownload';
@@ -51,7 +51,15 @@ export function TenantContextOverlay({display,activeLevelId,scale}:{display:Tena
  </g>;
 }
 
-export function TenantContextPanel({context,levels,activeLevelId,visible,selectedEdgeId,onToggle,onSelectEdge,referenceScene}:{context:TenantContextV1;levels:readonly Level[];activeLevelId:string;visible:boolean;selectedEdgeId:string|null;onToggle:()=>void;onSelectEdge:(id:string)=>void;referenceScene?:Pick<TenantConstraintAuditScene,'fixtures'|'walls'|'ceilings'|'openings'>}){
+function TenantFixedReferenceDisclosure({context,authoring}:{context:TenantContextV1;authoring?:ReactNode}){
+ const [open,setOpen]=useState(false);
+ return <details className="tenant-context-detail" data-role="tenant-fixed-reference-disclosure" onToggle={e=>setOpen(e.currentTarget.open)}><summary style={authoring?{minHeight:44}:undefined}>貸主固定参照（{context.fixedReferences.length}）</summary>
+  {open&&authoring}
+    {!context.fixedReferences.length?<p>貸主固定情報未確認（障害物がないとは限りません）</p>:context.fixedReferences.map(a=><article key={a.id} className="tenant-context-card"><strong>{a.name} ／ {FIXED_LABEL[a.kind]}</strong><p>ID：{a.id} ／ 所有：貸主</p><p>{a.bottomFlM===null||a.topFlM===null?'上下FL未確認':`下端FL ${mm(a.bottomFlM)} mm ／ 上端FL ${mm(a.topFlM)} mm`}</p><p>{evidenceLabel(a.evidence)}</p><details><summary>元座標</summary><ol>{polygonCoordinates(a.polygon)}</ol></details></article>)}
+   </details>;
+}
+
+export function TenantContextPanel({context,levels,activeLevelId,visible,selectedEdgeId,onToggle,onSelectEdge,referenceScene,fixedReferenceAuthoring}:{context:TenantContextV1;levels:readonly Level[];activeLevelId:string;visible:boolean;selectedEdgeId:string|null;onToggle:()=>void;onSelectEdge:(id:string)=>void;referenceScene?:Pick<TenantConstraintAuditScene,'fixtures'|'walls'|'ceilings'|'openings'>;fixedReferenceAuthoring?:ReactNode}){
  const toggleRef=useRef<HTMLButtonElement>(null);
  const active=context.levelId===activeLevelId,level=levels.find(l=>l.id===context.levelId);
  const selected=context.edges.find(e=>e.id===selectedEdgeId);
@@ -99,9 +107,7 @@ export function TenantContextPanel({context,levels,activeLevelId,visible,selecte
    <details className="tenant-context-detail"><summary>共用エリア参照（{context.commonAreas.length}）</summary>
     {!context.commonAreas.length?<p>位置・形状未確認</p>:context.commonAreas.map(a=><article key={a.id} className="tenant-context-card"><strong>{a.name}</strong><p>ID：{a.id} ／ 共用参照</p><p>{evidenceLabel(a.evidence)}</p><details><summary>元座標</summary><ol>{polygonCoordinates(a.polygon)}</ol></details></article>)}
    </details>
-   <details className="tenant-context-detail"><summary>貸主固定参照（{context.fixedReferences.length}）</summary>
-    {!context.fixedReferences.length?<p>貸主固定情報未確認（障害物がないとは限りません）</p>:context.fixedReferences.map(a=><article key={a.id} className="tenant-context-card"><strong>{a.name} ／ {FIXED_LABEL[a.kind]}</strong><p>ID：{a.id} ／ 所有：貸主</p><p>{a.bottomFlM===null||a.topFlM===null?'上下FL未確認':`下端FL ${mm(a.bottomFlM)} mm ／ 上端FL ${mm(a.topFlM)} mm`}</p><p>{evidenceLabel(a.evidence)}</p><details><summary>元座標</summary><ol>{polygonCoordinates(a.polygon)}</ol></details></article>)}
-   </details>
+   <TenantFixedReferenceDisclosure context={context} authoring={fixedReferenceAuthoring}/>
    <details className="tenant-context-detail"><summary>高さ制約の参考（{context.heightLimits.length}）</summary>
     {!context.heightLimits.length?<p>高さ制約未確認（無制限ではありません）</p>:context.heightLimits.map(a=><article key={a.id} className="tenant-context-card"><strong>{a.name}</strong><p>ID：{a.id} ／ {a.maxFlM===null?'上限FL未確認（無制限ではない）':`参考上限FL ${mm(a.maxFlM)} mm`}</p><p>{evidenceLabel(a.evidence)}</p><details><summary>元座標</summary><ol>{polygonCoordinates(a.polygon)}</ol></details></article>)}
    </details>

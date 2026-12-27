@@ -1,0 +1,54 @@
+{
+  "baseCommit": "07cf2589297b7d553d38a72449147d27b161c2c1",
+  "baseTree": "e412202bd7bd6aae9f6ec3a737d2602b85489f51",
+  "baseSourceCount": 1154,
+  "baseSourceInventory": "4ac8930370d3f44ed72ff93c925d7d825d98cbce92f7ae151b4ad5ddd4368c4c",
+  "baseBuildSha": "4e833328e686b40f2c9c2a0430effe326995cd460ade1a20a4057b00e4ce1a8b",
+  "candidateSourceCount": 1160,
+  "candidateSourceInventory": "4f4804fdc1dd4de4a9d6b8df7cc98d7219f4d8f67f3a1157dbba89a8dba45526",
+  "oldCandidateInventory": "db27eeab17a0641d698c0a8192e288bbe22e916026a5c56c978effea9f9ae73d",
+  "oldCandidateBuildSha": "cddb61a02f3db5ec1510a7d67870183d3b42d7b41979398c7f95aa4caa70651d",
+  "exactDelta": {
+    "src/App.tsx": {
+      "before": "6277d7a94beee4bb3646f14349b6cc8963f3c16378bebe39e32a2597aa90dfa6",
+      "after": "2b29626c36291b3bcd4271f72cbaea10f3afdbf8516d7ca04be5aa36f50fe225",
+      "git": "c9ae4caad5c214d20a43a6f59e3d1f9a66fd1129"
+    },
+    "src/components/TenantContextReference.tsx": {
+      "before": "97a4af18724d354a5af8111b210612bac05ed0fb4dd7c76abef5abf4dbc1f6c3",
+      "after": "806b703182345bf188a430811805a73623bb80a70fca60258b3c37457e234367",
+      "git": "12f3e3e07f8ed3a3b6b30b18d9f119e2b5514b8b"
+    },
+    "src/components/TenantFixedReferenceAuthoring.css": {
+      "before": null,
+      "after": "9ee430daae98d0dfe38fb33523b77a0ead88b8a6c693ad240ded61ec2dcaccff",
+      "git": "28893bfc88bb2b19bf681ce71f7cdf789b7a05c7"
+    },
+    "src/components/TenantFixedReferenceAuthoring.test.tsx": {
+      "before": null,
+      "after": "f5ab07d7f7d12953f47d60ed29f84719d3e80adfba0d3a8a491a953713ea5c62",
+      "git": "80a620b88302ae913a87f6d1fa4c82cbd088f222"
+    },
+    "src/components/TenantFixedReferenceAuthoring.tsx": {
+      "before": null,
+      "after": "58398124729fc5ed044470cefba801557c2bac0ddb2f40f3df0934ae76b46d89",
+      "git": "d31ebebf5833b5bb8b777ece9ee93af6b3cb377a"
+    },
+    "src/lib/tenantFixedReferenceAuthoringV1.test.ts": {
+      "before": null,
+      "after": "81108e7a4fe76e9cde908d5a0d5d2f0c6097aaf6b8a6bec0bf33fe655644a819",
+      "git": "dae19a15c04dd63083ab55a1d9b7697fa76a0749"
+    },
+    "src/lib/tenantFixedReferenceAuthoringV1.ts": {
+      "before": null,
+      "after": "41bfbe230ad48d7c3c8988c0f7224092e0ea0c900b127e40d9dd9ccefac55df1",
+      "git": "a47783e58b6c5af8c08f7154f81386a52f833ce5"
+    },
+    "src/lib/tenantFixedReferenceCommitHistory.test.ts": {
+      "before": null,
+      "after": "1223cb4921bf1b5fe48250274a5fe98c51e96e111c22c4899d4358c48667f82e",
+      "git": "4e4172a18704a5e46e0d96553dec898a59412f66"
+    }
+  },
+  "scope": "new static source-only rebase; no tests, tsc, build/browser; old source/build proof unchanged (old build gzip frozen)"
+}

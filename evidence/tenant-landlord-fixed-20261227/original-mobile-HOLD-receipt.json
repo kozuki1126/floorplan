@@ -1,0 +1,1032 @@
+{
+  "mode": "B",
+  "sourceInventory": "db27eeab17a0641d698c0a8192e288bbe22e916026a5c56c978effea9f9ae73d",
+  "buildSha": "cddb61a02f3db5ec1510a7d67870183d3b42d7b41979398c7f95aa4caa70651d",
+  "widths": [
+    390,
+    320
+  ],
+  "cases": [
+    "known"
+  ],
+  "inputs": {
+    "known": "380a9d7761839a0880f5b4c862e4c8d93a91f2f37243d3f78ab2071ce5b31117"
+  },
+  "clock": "2026-12-26T00:00:00.000Z",
+  "pass": false,
+  "runs": {
+    "known/390": {
+      "checks": {
+        "before PDF exact canonical document IDs": true,
+        "source exact levels": true,
+        "source exact walls": true,
+        "source exact openings": true,
+        "source exact fixtures": true,
+        "source exact fixtureTypes": true,
+        "source exact assets": true,
+        "source exact tenantContext": true,
+        "source exact tenantFrontageLayouts": true,
+        "source exact tenantAirReturnHandoffReferencesV1": true,
+        "source exact tenantServiceReferenceLinksV1": true,
+        "baseline cross json": true,
+        "baseline cross svg": true,
+        "baseline cross dxf": true,
+        "baseline cross pdf": true,
+        "baseline cross png": true,
+        "baseline cross csv": true,
+        "baseline cross spec.csv": true,
+        "baseline cross before-lease.svg": true,
+        "baseline cross before-service.csv": true,
+        "cancel closed no form or action": true,
+        "cancel summary touch/width": true,
+        "cancel new touch/width": true,
+        "cancel name touch/width": true,
+        "cancel blank name": true,
+        "cancel kind touch/width": true,
+        "cancel blank kind": true,
+        "cancel owner touch/width": true,
+        "cancel blank owner": true,
+        "cancel x touch/width": true,
+        "cancel blank x": true,
+        "cancel y touch/width": true,
+        "cancel blank y": true,
+        "cancel w touch/width": true,
+        "cancel blank w": true,
+        "cancel d touch/width": true,
+        "cancel blank d": true,
+        "cancel state touch/width": true,
+        "cancel blank state": true,
+        "cancel label touch/width": true,
+        "cancel blank label": true,
+        "cancel source touch/width": true,
+        "cancel blank source": true,
+        "cancel no default FL or preview": true,
+        "kind local bottom FL touch/width": true,
+        "kind local top FL touch/width": true,
+        "kind verify touch/width": true,
+        "owner local bottom FL touch/width": true,
+        "owner local top FL touch/width": true,
+        "owner verify touch/width": true,
+        "invalidoutside local bottom FL touch/width": true,
+        "invalidoutside local top FL touch/width": true,
+        "invalidoutside verify touch/width": true,
+        "duplicate verify touch/width": true,
+        "invalid-order local bottom FL touch/width": true,
+        "invalid-order local top FL touch/width": true,
+        "invalid-order verify touch/width": true,
+        "wrong-building-datum-as-local local bottom FL touch/width": true,
+        "wrong-building-datum-as-local local top FL touch/width": true,
+        "wrong-building-datum-as-local verify touch/width": true,
+        "building datum rejected, no auto conversion": true,
+        "invalidsource local bottom FL touch/width": true,
+        "invalidsource local top FL touch/width": true,
+        "invalidsource verify touch/width": true,
+        "unspecified verify touch/width": true,
+        "collapse closed no form or action": true,
+        "collapse summary touch/width": true,
+        "collapse new touch/width": true,
+        "collapse name touch/width": true,
+        "collapse blank name": true,
+        "collapse kind touch/width": true,
+        "collapse blank kind": true,
+        "collapse owner touch/width": true,
+        "collapse blank owner": true,
+        "collapse x touch/width": true,
+        "collapse blank x": true,
+        "collapse y touch/width": true,
+        "collapse blank y": true,
+        "collapse w touch/width": true,
+        "collapse blank w": true,
+        "collapse d touch/width": true,
+        "collapse blank d": true,
+        "collapse state touch/width": true,
+        "collapse blank state": true,
+        "collapse label touch/width": true,
+        "collapse blank label": true,
+        "collapse source touch/width": true,
+        "collapse blank source": true,
+        "collapse no default FL or preview": true,
+        "collapse local bottom FL touch/width": true,
+        "collapse local top FL touch/width": true,
+        "collapse verify touch/width": true,
+        "stale closed no form or action": true,
+        "stale summary touch/width": true,
+        "stale new touch/width": true,
+        "stale name touch/width": true,
+        "stale blank name": true,
+        "stale kind touch/width": true,
+        "stale blank kind": true,
+        "stale owner touch/width": true,
+        "stale blank owner": true,
+        "stale x touch/width": true,
+        "stale blank x": true,
+        "stale y touch/width": true,
+        "stale blank y": true,
+        "stale w touch/width": true,
+        "stale blank w": true,
+        "stale d touch/width": true,
+        "stale blank d": true,
+        "stale state touch/width": true,
+        "stale blank state": true,
+        "stale label touch/width": true,
+        "stale blank label": true,
+        "stale source touch/width": true,
+        "stale blank source": true,
+        "stale no default FL or preview": true,
+        "stale local bottom FL touch/width": true,
+        "stale local top FL touch/width": true,
+        "stale verify touch/width": true,
+        "commit closed no form or action": true,
+        "commit summary touch/width": true,
+        "commit new touch/width": true,
+        "commit name touch/width": true,
+        "commit blank name": true,
+        "commit kind touch/width": true,
+        "commit blank kind": true,
+        "commit owner touch/width": true,
+        "commit blank owner": true,
+        "commit x touch/width": true,
+        "commit blank x": true,
+        "commit y touch/width": true,
+        "commit blank y": true,
+        "commit w touch/width": true,
+        "commit blank w": true,
+        "commit d touch/width": true,
+        "commit blank d": true,
+        "commit state touch/width": true,
+        "commit blank state": true,
+        "commit label touch/width": true,
+        "commit blank label": true,
+        "commit source touch/width": true,
+        "commit blank source": true,
+        "commit no default FL or preview": true,
+        "commit local bottom FL touch/width": true,
+        "commit local top FL touch/width": true,
+        "commit verify touch/width": true,
+        "commit independent building datum arithmetic": true,
+        "commit save touch/width": true,
+        "commit exact scoped success and tenant auto-off": true,
+        "success cannot resurrect after drawer close/reopen": true,
+        "only one document record changed, frozen revision": true,
+        "new unique source identity": true,
+        "exact source payload and no physical inference": true,
+        "after ordinary bytes svg": true,
+        "after ordinary bytes dxf": true,
+        "after ordinary bytes png": true,
+        "after ordinary bytes csv": true,
+        "after ordinary bytes spec.csv": true,
+        "after PDF exact canonical document ID pair and every non-ID byte unchanged": true,
+        "utility CSV untouched": true,
+        "lease SVG independent exact role/FL/grid/old geometry/schedule shift audit": true,
+        "plan marker exact m coordinates": true,
+        "Undo canonical PDF lineage identical": true,
+        "undo restores all ordinary raw ordinary json": true,
+        "undo restores all ordinary raw ordinary svg": true,
+        "undo restores all ordinary raw ordinary dxf": true,
+        "undo restores all ordinary raw ordinary pdf": true,
+        "undo restores all ordinary raw ordinary png": true,
+        "undo restores all ordinary raw ordinary csv": true,
+        "undo restores all ordinary raw ordinary spec.csv": true,
+        "undo restores both reference raw": true,
+        "Redo canonical PDF lineage identical": true,
+        "redo exact all ordinary raw ordinary json": true,
+        "redo exact all ordinary raw ordinary svg": true,
+        "redo exact all ordinary raw ordinary dxf": true,
+        "redo exact all ordinary raw ordinary pdf": true,
+        "redo exact all ordinary raw ordinary png": true,
+        "redo exact all ordinary raw ordinary csv": true,
+        "redo exact all ordinary raw ordinary spec.csv": true,
+        "redo exact both reference raw": true,
+        "fresh-focus closed no form or action": true,
+        "fresh-focus summary touch/width": true,
+        "fresh-focus new touch/width": true,
+        "fresh-focus name touch/width": true,
+        "fresh-focus blank name": true,
+        "fresh-focus kind touch/width": true,
+        "fresh-focus blank kind": true,
+        "fresh-focus owner touch/width": true,
+        "fresh-focus blank owner": true,
+        "fresh-focus x touch/width": true,
+        "fresh-focus blank x": true,
+        "fresh-focus y touch/width": true,
+        "fresh-focus blank y": true,
+        "fresh-focus w touch/width": true,
+        "fresh-focus blank w": true,
+        "fresh-focus d touch/width": true,
+        "fresh-focus blank d": true,
+        "fresh-focus state touch/width": true,
+        "fresh-focus blank state": true,
+        "fresh-focus label touch/width": true,
+        "fresh-focus blank label": true,
+        "fresh-focus source touch/width": true,
+        "fresh-focus blank source": true,
+        "fresh-focus no default FL or preview": true,
+        "fresh-focus local bottom FL touch/width": true,
+        "fresh-focus local top FL touch/width": true,
+        "fresh-focus verify touch/width": true,
+        "fresh-focus independent building datum arithmetic": true,
+        "fresh-focus save touch/width": true,
+        "fresh-focus exact scoped success and tenant auto-off": true
+      },
+      "hashes": {
+        "before.json": "51d195bf653a5c79407382a3d29f0d069e64bfddffbd1dd118e16457fa2c35c6",
+        "before.svg": "b1ebe5ded06048dcdc0a3902908f8189f932e461e5066fd9f8913a2e03c4c427",
+        "before.dxf": "c62182e901a917d545c54c335cb5fc80a6d900f9a4a084ae3eaea4adb9932a14",
+        "before.pdf": "649053f33754ea0fa62ad9b842130d5c63725cd1567c6528067b4e7e3bfcffb8",
+        "before.png": "c6a3bf88925453dce2ce87ea082ffa558facb0985c870df002988c5a2bbd35ff",
+        "before.csv": "6d12f988780ecdc293d72a38a04d9c232a49366a8a08b024191eede40b1891ed",
+        "before.spec.csv": "754a5dc60115f250e6939e00c6cd0fab36acc749fc088c63c70987ecfccde084",
+        "before-lease.svg": "cb0d8c46e64a9d7063232926205870cda233146256e39e91ae923b1615a92e37",
+        "before-service.csv": "8dddccd115c219ce7d8112712093bc8e078583927344ade84250eeb21f16e29a",
+        "after.json": "f4e11ea591eb139a9b3ba6cd5afc695c4be52e9dc55dcbe9abf109d62d3dd44e",
+        "after.svg": "b1ebe5ded06048dcdc0a3902908f8189f932e461e5066fd9f8913a2e03c4c427",
+        "after.dxf": "c62182e901a917d545c54c335cb5fc80a6d900f9a4a084ae3eaea4adb9932a14",
+        "after.pdf": "acf0ae53510da0fa1dc37ce4bfe0cfca18e18647c5d7369bc63259f82f60d12f",
+        "after.png": "c6a3bf88925453dce2ce87ea082ffa558facb0985c870df002988c5a2bbd35ff",
+        "after.csv": "6d12f988780ecdc293d72a38a04d9c232a49366a8a08b024191eede40b1891ed",
+        "after.spec.csv": "754a5dc60115f250e6939e00c6cd0fab36acc749fc088c63c70987ecfccde084",
+        "after-lease.svg": "a797bba54f692176d83796188f1c7b36f0e610d0b720c092518d9fc1320702bd",
+        "after-service.csv": "8dddccd115c219ce7d8112712093bc8e078583927344ade84250eeb21f16e29a",
+        "undo.json": "51d195bf653a5c79407382a3d29f0d069e64bfddffbd1dd118e16457fa2c35c6",
+        "undo.svg": "b1ebe5ded06048dcdc0a3902908f8189f932e461e5066fd9f8913a2e03c4c427",
+        "undo.dxf": "c62182e901a917d545c54c335cb5fc80a6d900f9a4a084ae3eaea4adb9932a14",
+        "undo.pdf": "649053f33754ea0fa62ad9b842130d5c63725cd1567c6528067b4e7e3bfcffb8",
+        "undo.png": "c6a3bf88925453dce2ce87ea082ffa558facb0985c870df002988c5a2bbd35ff",
+        "undo.csv": "6d12f988780ecdc293d72a38a04d9c232a49366a8a08b024191eede40b1891ed",
+        "undo.spec.csv": "754a5dc60115f250e6939e00c6cd0fab36acc749fc088c63c70987ecfccde084",
+        "undo-lease.svg": "cb0d8c46e64a9d7063232926205870cda233146256e39e91ae923b1615a92e37",
+        "undo-service.csv": "8dddccd115c219ce7d8112712093bc8e078583927344ade84250eeb21f16e29a",
+        "redo.json": "f4e11ea591eb139a9b3ba6cd5afc695c4be52e9dc55dcbe9abf109d62d3dd44e",
+        "redo.svg": "b1ebe5ded06048dcdc0a3902908f8189f932e461e5066fd9f8913a2e03c4c427",
+        "redo.dxf": "c62182e901a917d545c54c335cb5fc80a6d900f9a4a084ae3eaea4adb9932a14",
+        "redo.pdf": "acf0ae53510da0fa1dc37ce4bfe0cfca18e18647c5d7369bc63259f82f60d12f",
+        "redo.png": "c6a3bf88925453dce2ce87ea082ffa558facb0985c870df002988c5a2bbd35ff",
+        "redo.csv": "6d12f988780ecdc293d72a38a04d9c232a49366a8a08b024191eede40b1891ed",
+        "redo.spec.csv": "754a5dc60115f250e6939e00c6cd0fab36acc749fc088c63c70987ecfccde084",
+        "redo-lease.svg": "a797bba54f692176d83796188f1c7b36f0e610d0b720c092518d9fc1320702bd",
+        "redo-service.csv": "8dddccd115c219ce7d8112712093bc8e078583927344ade84250eeb21f16e29a"
+      },
+      "errors": [
+        "Locator expected not to be visible\nActual value: visible \nCall log:\n  - Expect \"not_to_be_visible\" with timeout 5000ms\n  - waiting for locator(\".right-panel\")\n    14 × locator resolved to <aside role=\"dialog\" tabindex=\"-1\" aria-modal=\"true\" aria-label=\"編集と検証\" class=\"right-panel\">…</aside>\n       - unexpected value \"visible\"\n\nAria snapshot:\n- dialog \"編集と検証\":\n  - strong: 編集と検証\n  - button \"編集パネルを閉じる\": ×\n  - tablist \"サイドパネル\"\n  - tabpanel \"表示\""
+      ],
+      "downloads": [
+        "合成貸主固定_QA_2026-12-26.json",
+        "合成貸主固定_QA_2026-12-26_2F.svg",
+        "合成貸主固定_QA_2026-12-26_2F.dxf",
+        "合成貸主固定_QA_2026-12-26_2F_A3.pdf",
+        "合成貸主固定_QA_2026-12-26_2F.png",
+        "合成貸主固定_QA_2026-12-26_2F_fixtures.csv",
+        "合成貸主固定_QA_2026-12-26_2F_fixture-specification-audit.csv",
+        "tenant-lease_tenant-a_l-a_A3_1-100_参考・施工申請不可.svg",
+        "tenant-service-reference-audit.csv",
+        "合成貸主固定_QA_2026-12-26.json",
+        "合成貸主固定_QA_2026-12-26_2F.svg",
+        "合成貸主固定_QA_2026-12-26_2F.dxf",
+        "合成貸主固定_QA_2026-12-26_2F_A3.pdf",
+        "合成貸主固定_QA_2026-12-26_2F.png",
+        "合成貸主固定_QA_2026-12-26_2F_fixtures.csv",
+        "合成貸主固定_QA_2026-12-26_2F_fixture-specification-audit.csv",
+        "tenant-lease_tenant-a_l-a_A3_1-100_参考・施工申請不可.svg",
+        "tenant-service-reference-audit.csv",
+        "合成貸主固定_QA_2026-12-26.json",
+        "合成貸主固定_QA_2026-12-26_2F.svg",
+        "合成貸主固定_QA_2026-12-26_2F.dxf",
+        "合成貸主固定_QA_2026-12-26_2F_A3.pdf",
+        "合成貸主固定_QA_2026-12-26_2F.png",
+        "合成貸主固定_QA_2026-12-26_2F_fixtures.csv",
+        "合成貸主固定_QA_2026-12-26_2F_fixture-specification-audit.csv",
+        "tenant-lease_tenant-a_l-a_A3_1-100_参考・施工申請不可.svg",
+        "tenant-service-reference-audit.csv",
+        "合成貸主固定_QA_2026-12-26.json",
+        "合成貸主固定_QA_2026-12-26_2F.svg",
+        "合成貸主固定_QA_2026-12-26_2F.dxf",
+        "合成貸主固定_QA_2026-12-26_2F_A3.pdf",
+        "合成貸主固定_QA_2026-12-26_2F.png",
+        "合成貸主固定_QA_2026-12-26_2F_fixtures.csv",
+        "合成貸主固定_QA_2026-12-26_2F_fixture-specification-audit.csv",
+        "tenant-lease_tenant-a_l-a_A3_1-100_参考・施工申請不可.svg",
+        "tenant-service-reference-audit.csv"
+      ],
+      "pdfBeforeLineage": {
+        "jsonSha256": "51d195bf653a5c79407382a3d29f0d069e64bfddffbd1dd118e16457fa2c35c6",
+        "pdfSha256": "649053f33754ea0fa62ad9b842130d5c63725cd1567c6528067b4e7e3bfcffb8",
+        "expectedId": "B1E22592574C69E42F970AE4E770F6DC",
+        "actualIds": [
+          "B1E22592574C69E42F970AE4E770F6DC",
+          "B1E22592574C69E42F970AE4E770F6DC"
+        ],
+        "sizeBytes": 199598,
+        "hexSpans": [
+          [
+            199502,
+            199534
+          ],
+          [
+            199537,
+            199569
+          ]
+        ]
+      },
+      "controlBounds": {
+        "cancel summary": {
+          "x": 94,
+          "y": 435.390625,
+          "width": 273,
+          "height": 44
+        },
+        "cancel new": {
+          "x": 94,
+          "y": 483.390625,
+          "width": 273,
+          "height": 44
+        },
+        "cancel name": {
+          "x": 94,
+          "y": 504.390625,
+          "width": 273,
+          "height": 44
+        },
+        "cancel kind": {
+          "x": 94,
+          "y": 575.390625,
+          "width": 273,
+          "height": 44
+        },
+        "cancel owner": {
+          "x": 94,
+          "y": 646.390625,
+          "width": 273,
+          "height": 44
+        },
+        "cancel x": {
+          "x": 94,
+          "y": 435.390625,
+          "width": 134.5,
+          "height": 44
+        },
+        "cancel y": {
+          "x": 232.5,
+          "y": 435.390625,
+          "width": 134.5,
+          "height": 44
+        },
+        "cancel w": {
+          "x": 94,
+          "y": 503.390625,
+          "width": 134.5,
+          "height": 44
+        },
+        "cancel d": {
+          "x": 232.5,
+          "y": 503.390625,
+          "width": 134.5,
+          "height": 44
+        },
+        "cancel state": {
+          "x": 94,
+          "y": 574.390625,
+          "width": 273,
+          "height": 44
+        },
+        "cancel label": {
+          "x": 94,
+          "y": 645.390625,
+          "width": 273,
+          "height": 44
+        },
+        "cancel source": {
+          "x": 94,
+          "y": 435.390625,
+          "width": 273,
+          "height": 44
+        },
+        "kind local bottom FL": {
+          "x": 94,
+          "y": 606.390625,
+          "width": 134.5,
+          "height": 44
+        },
+        "kind local top FL": {
+          "x": 232.5,
+          "y": 606.390625,
+          "width": 134.5,
+          "height": 44
+        },
+        "kind verify": {
+          "x": 94,
+          "y": 435.390625,
+          "width": 219,
+          "height": 44
+        },
+        "owner local bottom FL": {
+          "x": 94,
+          "y": 535.390625,
+          "width": 134.5,
+          "height": 44
+        },
+        "owner local top FL": {
+          "x": 232.5,
+          "y": 535.390625,
+          "width": 134.5,
+          "height": 44
+        },
+        "owner verify": {
+          "x": 94,
+          "y": 435.390625,
+          "width": 219,
+          "height": 44
+        },
+        "invalidoutside local bottom FL": {
+          "x": 94,
+          "y": 535.390625,
+          "width": 134.5,
+          "height": 44
+        },
+        "invalidoutside local top FL": {
+          "x": 232.5,
+          "y": 535.390625,
+          "width": 134.5,
+          "height": 44
+        },
+        "invalidoutside verify": {
+          "x": 94,
+          "y": 435.390625,
+          "width": 219,
+          "height": 44
+        },
+        "duplicate verify": {
+          "x": 94,
+          "y": 435.390625,
+          "width": 219,
+          "height": 44
+        },
+        "invalid-order local bottom FL": {
+          "x": 94,
+          "y": 571.390625,
+          "width": 134.5,
+          "height": 44
+        },
+        "invalid-order local top FL": {
+          "x": 232.5,
+          "y": 571.390625,
+          "width": 134.5,
+          "height": 44
+        },
+        "invalid-order verify": {
+          "x": 94,
+          "y": 435.390625,
+          "width": 219,
+          "height": 44
+        },
+        "wrong-building-datum-as-local local bottom FL": {
+          "x": 94,
+          "y": 535.390625,
+          "width": 134.5,
+          "height": 44
+        },
+        "wrong-building-datum-as-local local top FL": {
+          "x": 232.5,
+          "y": 535.390625,
+          "width": 134.5,
+          "height": 44
+        },
+        "wrong-building-datum-as-local verify": {
+          "x": 94,
+          "y": 435.390625,
+          "width": 219,
+          "height": 44
+        },
+        "invalidsource local bottom FL": {
+          "x": 94,
+          "y": 535.390625,
+          "width": 134.5,
+          "height": 44
+        },
+        "invalidsource local top FL": {
+          "x": 232.5,
+          "y": 535.390625,
+          "width": 134.5,
+          "height": 44
+        },
+        "invalidsource verify": {
+          "x": 94,
+          "y": 435.390625,
+          "width": 219,
+          "height": 44
+        },
+        "unspecified verify": {
+          "x": 94,
+          "y": 435.390625,
+          "width": 219,
+          "height": 44
+        },
+        "collapse summary": {
+          "x": 94,
+          "y": 435.390625,
+          "width": 273,
+          "height": 44
+        },
+        "collapse new": {
+          "x": 94,
+          "y": 483.390625,
+          "width": 273,
+          "height": 44
+        },
+        "collapse name": {
+          "x": 94,
+          "y": 504.390625,
+          "width": 273,
+          "height": 44
+        },
+        "collapse kind": {
+          "x": 94,
+          "y": 575.390625,
+          "width": 273,
+          "height": 44
+        },
+        "collapse owner": {
+          "x": 94,
+          "y": 646.390625,
+          "width": 273,
+          "height": 44
+        },
+        "collapse x": {
+          "x": 94,
+          "y": 435.390625,
+          "width": 134.5,
+          "height": 44
+        },
+        "collapse y": {
+          "x": 232.5,
+          "y": 435.390625,
+          "width": 134.5,
+          "height": 44
+        },
+        "collapse w": {
+          "x": 94,
+          "y": 503.390625,
+          "width": 134.5,
+          "height": 44
+        },
+        "collapse d": {
+          "x": 232.5,
+          "y": 503.390625,
+          "width": 134.5,
+          "height": 44
+        },
+        "collapse state": {
+          "x": 94,
+          "y": 574.390625,
+          "width": 273,
+          "height": 44
+        },
+        "collapse label": {
+          "x": 94,
+          "y": 645.390625,
+          "width": 273,
+          "height": 44
+        },
+        "collapse source": {
+          "x": 94,
+          "y": 435.390625,
+          "width": 273,
+          "height": 44
+        },
+        "collapse local bottom FL": {
+          "x": 94,
+          "y": 606.390625,
+          "width": 134.5,
+          "height": 44
+        },
+        "collapse local top FL": {
+          "x": 232.5,
+          "y": 606.390625,
+          "width": 134.5,
+          "height": 44
+        },
+        "collapse verify": {
+          "x": 94,
+          "y": 435.390625,
+          "width": 219,
+          "height": 44
+        },
+        "stale summary": {
+          "x": 94,
+          "y": 435.390625,
+          "width": 273,
+          "height": 44
+        },
+        "stale new": {
+          "x": 94,
+          "y": 483.390625,
+          "width": 273,
+          "height": 44
+        },
+        "stale name": {
+          "x": 94,
+          "y": 504.390625,
+          "width": 273,
+          "height": 44
+        },
+        "stale kind": {
+          "x": 94,
+          "y": 575.390625,
+          "width": 273,
+          "height": 44
+        },
+        "stale owner": {
+          "x": 94,
+          "y": 646.390625,
+          "width": 273,
+          "height": 44
+        },
+        "stale x": {
+          "x": 94,
+          "y": 435.390625,
+          "width": 134.5,
+          "height": 44
+        },
+        "stale y": {
+          "x": 232.5,
+          "y": 435.390625,
+          "width": 134.5,
+          "height": 44
+        },
+        "stale w": {
+          "x": 94,
+          "y": 503.390625,
+          "width": 134.5,
+          "height": 44
+        },
+        "stale d": {
+          "x": 232.5,
+          "y": 503.390625,
+          "width": 134.5,
+          "height": 44
+        },
+        "stale state": {
+          "x": 94,
+          "y": 574.390625,
+          "width": 273,
+          "height": 44
+        },
+        "stale label": {
+          "x": 94,
+          "y": 645.390625,
+          "width": 273,
+          "height": 44
+        },
+        "stale source": {
+          "x": 94,
+          "y": 435.390625,
+          "width": 273,
+          "height": 44
+        },
+        "stale local bottom FL": {
+          "x": 94,
+          "y": 606.390625,
+          "width": 134.5,
+          "height": 44
+        },
+        "stale local top FL": {
+          "x": 232.5,
+          "y": 606.390625,
+          "width": 134.5,
+          "height": 44
+        },
+        "stale verify": {
+          "x": 94,
+          "y": 435.390625,
+          "width": 219,
+          "height": 44
+        },
+        "commit summary": {
+          "x": 94,
+          "y": 435.390625,
+          "width": 273,
+          "height": 44
+        },
+        "commit new": {
+          "x": 94,
+          "y": 483.390625,
+          "width": 273,
+          "height": 44
+        },
+        "commit name": {
+          "x": 94,
+          "y": 504.390625,
+          "width": 273,
+          "height": 44
+        },
+        "commit kind": {
+          "x": 94,
+          "y": 575.390625,
+          "width": 273,
+          "height": 44
+        },
+        "commit owner": {
+          "x": 94,
+          "y": 646.390625,
+          "width": 273,
+          "height": 44
+        },
+        "commit x": {
+          "x": 94,
+          "y": 435.390625,
+          "width": 134.5,
+          "height": 44
+        },
+        "commit y": {
+          "x": 232.5,
+          "y": 435.390625,
+          "width": 134.5,
+          "height": 44
+        },
+        "commit w": {
+          "x": 94,
+          "y": 503.390625,
+          "width": 134.5,
+          "height": 44
+        },
+        "commit d": {
+          "x": 232.5,
+          "y": 503.390625,
+          "width": 134.5,
+          "height": 44
+        },
+        "commit state": {
+          "x": 94,
+          "y": 574.390625,
+          "width": 273,
+          "height": 44
+        },
+        "commit label": {
+          "x": 94,
+          "y": 645.390625,
+          "width": 273,
+          "height": 44
+        },
+        "commit source": {
+          "x": 94,
+          "y": 435.390625,
+          "width": 273,
+          "height": 44
+        },
+        "commit local bottom FL": {
+          "x": 94,
+          "y": 606.390625,
+          "width": 134.5,
+          "height": 44
+        },
+        "commit local top FL": {
+          "x": 232.5,
+          "y": 606.390625,
+          "width": 134.5,
+          "height": 44
+        },
+        "commit verify": {
+          "x": 94,
+          "y": 435.390625,
+          "width": 219,
+          "height": 44
+        },
+        "commit save": {
+          "x": 101,
+          "y": 629.390625,
+          "width": 259,
+          "height": 44
+        },
+        "fresh-focus summary": {
+          "x": 94,
+          "y": 435.390625,
+          "width": 273,
+          "height": 44
+        },
+        "fresh-focus new": {
+          "x": 94,
+          "y": 483.390625,
+          "width": 273,
+          "height": 44
+        },
+        "fresh-focus name": {
+          "x": 94,
+          "y": 504.390625,
+          "width": 273,
+          "height": 44
+        },
+        "fresh-focus kind": {
+          "x": 94,
+          "y": 575.390625,
+          "width": 273,
+          "height": 44
+        },
+        "fresh-focus owner": {
+          "x": 94,
+          "y": 646.390625,
+          "width": 273,
+          "height": 44
+        },
+        "fresh-focus x": {
+          "x": 94,
+          "y": 435.390625,
+          "width": 134.5,
+          "height": 44
+        },
+        "fresh-focus y": {
+          "x": 232.5,
+          "y": 435.390625,
+          "width": 134.5,
+          "height": 44
+        },
+        "fresh-focus w": {
+          "x": 94,
+          "y": 503.390625,
+          "width": 134.5,
+          "height": 44
+        },
+        "fresh-focus d": {
+          "x": 232.5,
+          "y": 503.390625,
+          "width": 134.5,
+          "height": 44
+        },
+        "fresh-focus state": {
+          "x": 94,
+          "y": 574.390625,
+          "width": 273,
+          "height": 44
+        },
+        "fresh-focus label": {
+          "x": 94,
+          "y": 645.390625,
+          "width": 273,
+          "height": 44
+        },
+        "fresh-focus source": {
+          "x": 94,
+          "y": 435.390625,
+          "width": 273,
+          "height": 44
+        },
+        "fresh-focus local bottom FL": {
+          "x": 94,
+          "y": 606.390625,
+          "width": 134.5,
+          "height": 44
+        },
+        "fresh-focus local top FL": {
+          "x": 232.5,
+          "y": 606.390625,
+          "width": 134.5,
+          "height": 44
+        },
+        "fresh-focus verify": {
+          "x": 94,
+          "y": 435.390625,
+          "width": 219,
+          "height": 44
+        },
+        "fresh-focus save": {
+          "x": 101,
+          "y": 629.390625,
+          "width": 259,
+          "height": 44
+        }
+      },
+      "pdfIntentionalAppendLineage": {
+        "before": {
+          "jsonSha256": "51d195bf653a5c79407382a3d29f0d069e64bfddffbd1dd118e16457fa2c35c6",
+          "pdfSha256": "649053f33754ea0fa62ad9b842130d5c63725cd1567c6528067b4e7e3bfcffb8",
+          "expectedId": "B1E22592574C69E42F970AE4E770F6DC",
+          "actualIds": [
+            "B1E22592574C69E42F970AE4E770F6DC",
+            "B1E22592574C69E42F970AE4E770F6DC"
+          ],
+          "sizeBytes": 199598,
+          "hexSpans": [
+            [
+              199502,
+              199534
+            ],
+            [
+              199537,
+              199569
+            ]
+          ]
+        },
+        "after": {
+          "jsonSha256": "f4e11ea591eb139a9b3ba6cd5afc695c4be52e9dc55dcbe9abf109d62d3dd44e",
+          "pdfSha256": "acf0ae53510da0fa1dc37ce4bfe0cfca18e18647c5d7369bc63259f82f60d12f",
+          "expectedId": "B50C6DF18CADF41C95D93F81D3D44F9E",
+          "actualIds": [
+            "B50C6DF18CADF41C95D93F81D3D44F9E",
+            "B50C6DF18CADF41C95D93F81D3D44F9E"
+          ],
+          "sizeBytes": 199598,
+          "hexSpans": [
+            [
+              199502,
+              199534
+            ],
+            [
+              199537,
+              199569
+            ]
+          ]
+        },
+        "differentHexBytesOnly": 62,
+        "identicalNonIdBytes": 199534,
+        "scope": "intentional source append only; V2 raw PDF HOLD retained"
+      },
+      "leaseAudit": {
+        "newSourceId": "fixed-reference_my3nklc0_h6cd1",
+        "newRoles": [
+          [
+            "landlord-fixed-reference",
+            "fixed-reference_my3nklc0_h6cd1"
+          ],
+          [
+            "reference-mark",
+            "fixed-reference_my3nklc0_h6cd1"
+          ],
+          [
+            "reference-schedule-row",
+            "fixed-reference_my3nklc0_h6cd1"
+          ]
+        ],
+        "oldHeightAndUtilityScheduleTranslationMm": "16.2",
+        "physicalGrid": [
+          [
+            20001,
+            20000
+          ],
+          [
+            40001,
+            20000
+          ],
+          [
+            40001,
+            30001
+          ],
+          [
+            20001,
+            30001
+          ]
+        ],
+        "bottomFL": "2000.1",
+        "topFL": "2300.1"
+      },
+      "pdfUndoLineage": {
+        "jsonSha256": "51d195bf653a5c79407382a3d29f0d069e64bfddffbd1dd118e16457fa2c35c6",
+        "pdfSha256": "649053f33754ea0fa62ad9b842130d5c63725cd1567c6528067b4e7e3bfcffb8",
+        "expectedId": "B1E22592574C69E42F970AE4E770F6DC",
+        "actualIds": [
+          "B1E22592574C69E42F970AE4E770F6DC",
+          "B1E22592574C69E42F970AE4E770F6DC"
+        ],
+        "sizeBytes": 199598,
+        "hexSpans": [
+          [
+            199502,
+            199534
+          ],
+          [
+            199537,
+            199569
+          ]
+        ]
+      },
+      "pdfRedoLineage": {
+        "jsonSha256": "f4e11ea591eb139a9b3ba6cd5afc695c4be52e9dc55dcbe9abf109d62d3dd44e",
+        "pdfSha256": "acf0ae53510da0fa1dc37ce4bfe0cfca18e18647c5d7369bc63259f82f60d12f",
+        "expectedId": "B50C6DF18CADF41C95D93F81D3D44F9E",
+        "actualIds": [
+          "B50C6DF18CADF41C95D93F81D3D44F9E",
+          "B50C6DF18CADF41C95D93F81D3D44F9E"
+        ],
+        "sizeBytes": 199598,
+        "hexSpans": [
+          [
+            199502,
+            199534
+          ],
+          [
+            199537,
+            199569
+          ]
+        ]
+      },
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/ccdb7c42ce26/tenant-landlord-fixed-ui-1f75030/actual-runner-fixed-v1.py\", line 298, in <module>\n    expect(pg.locator('.right-panel')).not_to_be_visible()\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/sync_api/_generated.py\", line 23358, in not_to_be_visible\n    self._sync(\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_sync_base.py\", line 115, in _sync\n    return task.result()\n           ^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_assertions.py\", line 866, in not_to_be_visible\n    await self._not.to_be_visible(visible, timeout)\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_assertions.py\", line 852, in to_be_visible\n    await self._expect_impl(\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_assertions.py\", line 128, in _expect_impl\n    _record_soft_or_raise(\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_assertions.py\", line 60, in _record_soft_or_raise\n    raise error\nAssertionError: Locator expected not to be visible\nActual value: visible \nCall log:\n  - Expect \"not_to_be_visible\" with timeout 5000ms\n  - waiting for locator(\".right-panel\")\n    14 × locator resolved to <aside role=\"dialog\" tabindex=\"-1\" aria-modal=\"true\" aria-label=\"編集と検証\" class=\"right-panel\">…</aside>\n       - unexpected value \"visible\"\n\nAria snapshot:\n- dialog \"編集と検証\":\n  - strong: 編集と検証\n  - button \"編集パネルを閉じる\": ×\n  - tablist \"サイドパネル\"\n  - tabpanel \"表示\"\n"
+    }
+  },
+  "scope": "synthetic 2F QA only; no ordinary geometry/price changes; frozen revision clock; no real facility or installation claim; explicit documented landlord owner and local lower/upper FL or both null; original fixture 2100mm (prior planning 2400mm mismatch corrected before run), expected known overlap 99.9mm; pure stale source/concave notch is separate scope; prior exhaust raw PDF HOLD retained, prospectively lineage-aware current scope",
+  "priorStrictHoldGitParts": [
+    "ac4c920eea33ae7ad4f6e6f4fd5b274d95475ab9",
+    "b591f95b24fb07fd2f4c291482f34d63c88c6f27",
+    "182c87beecec73394b662a56dfd149c6b4f86a31",
+    "c8f55808ad790d6c468d47e1214a857d59a3b2e0",
+    "5320faef4809a0be86e292eb1869a55e58c1144a",
+    "cfa2b526b6a609304ca546006f8862a50b8ac579",
+    "aa66274fcf9168493a87067118b0ab5098ea4a39"
+  ]
+}

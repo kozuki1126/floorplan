@@ -1,0 +1,12 @@
+.tenant-fixed-authoring,.tenant-fixed-authoring section{display:grid;gap:6px;min-width:0;overflow-wrap:anywhere;}
+.tenant-fixed-authoring{padding-block:4px 8px;}
+.tenant-fixed-authoring label{display:grid;gap:3px;min-width:0;}
+.tenant-fixed-authoring :is(input,select){min-height:44px;min-width:0;width:100%;box-sizing:border-box;color:var(--text);background:var(--bg-panel);border:1px solid var(--border);border-radius:6px;padding:6px 8px;font:inherit;}
+.tenant-fixed-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;min-width:0;}
+.tenant-fixed-authoring button.tenant-fixed-action,.tenant-fixed-extra>summary{min-height:44px;min-width:0;box-sizing:border-box;overflow-wrap:anywhere;}
+.tenant-fixed-row{display:grid;grid-template-columns:1fr auto;gap:6px;}
+.tenant-fixed-warning{color:var(--warn);font-size:.85rem;margin:2px 0;}
+.tenant-fixed-note{font-size:.85rem;margin:0;}
+.tenant-fixed-preview{display:grid;gap:4px;border:1px solid var(--border);border-radius:6px;padding:6px;min-width:0;}
+.tenant-fixed-preview p{margin:0;font-size:.85rem;}
+.tenant-fixed-authoring :is(input,select,button,summary):focus-visible{outline:2px solid currentColor;outline-offset:2px;}

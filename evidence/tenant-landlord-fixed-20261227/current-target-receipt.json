@@ -1,0 +1,35 @@
+{
+  "schema": "tenant-landlord-fixed-rebase-target-v1",
+  "baseCommit": "07cf2589297b7d553d38a72449147d27b161c2c1",
+  "baseTree": "e412202bd7bd6aae9f6ec3a737d2602b85489f51",
+  "baseSourceInventory": "4ac8930370d3f44ed72ff93c925d7d825d98cbce92f7ae151b4ad5ddd4368c4c",
+  "baseSourceCount": 1154,
+  "candidateSourceInventory": "4f4804fdc1dd4de4a9d6b8df7cc98d7219f4d8f67f3a1157dbba89a8dba45526",
+  "candidateSourceCount": 1160,
+  "baseBuildSha": "4e833328e686b40f2c9c2a0430effe326995cd460ade1a20a4057b00e4ce1a8b",
+  "candidateBuildSha": "2725c7b20bdc58d6d76605c6ca2acd100c8229aea575c22a3924313aeda30f70",
+  "rebasePinGit": "24213e6a503fb70091c331172c3e1fb923405948",
+  "oldTargetReceiptGit": "a0834c45041643ea9edce805ccb8cd0fad9ed834",
+  "oldSupportedRunnerGit": "e15d4383681c90f6d883e425606d8ab2a62a273c",
+  "newSupportedRunnerGit": "5ad0c5d1caef721bd8a02cb5fb33f862c30ee62a",
+  "oldMultilevelRunnerGit": "e3f562305176aaba34057b2b5c6fec8c4d5c4986",
+  "newMultilevelRunnerGit": "38f3f6cd12ec52bd67c13a14a4cbbb9b22fbff9d",
+  "runnerChanges": "Only four source/build pins, reverse replacement exact proves all checks/payload unchanged. Historical receipts not reused against new base.",
+  "commands": {
+    "vitest": "node_modules/.bin/vitest run --maxWorkers=1 --exclude 'evidence/**' src/lib/tenantFixedReferenceAuthoringV1.test.ts src/components/TenantFixedReferenceAuthoring.test.tsx src/lib/tenantFixedReferenceCommitHistory.test.ts src/lib/tenantContextV1.test.ts src/lib/tenantHeightLimitAuthoringV1.test.ts src/lib/tenantConstraintAuditV1.test.ts src/lib/tenantWallWorkAuditV1.test.ts src/lib/tenantLeaseReferenceSvg.test.ts src/lib/tenantFrontageGeometry.test.ts src/lib/tenantServiceReferenceCoordinationV1.test.ts src/components/TenantContextReference.test.tsx src/components/TenantHeightLimitAuthoring.test.tsx src/components/TenantExhaustHandoffAuthoring.test.tsx src/lib/tenantHeightLimitCommitHistory.test.ts src/lib/tenantExhaustHandoffCommitHistory.test.ts src/lib/tenantServiceReferenceCommitHistory.test.ts src/lib/nkb120PlacementTransaction.test.ts",
+    "tsc": "node_modules/.bin/tsc --noEmit -p tsconfig.app.json",
+    "vite": "node_modules/.bin/vite build"
+  },
+  "result": {
+    "testFiles": 17,
+    "tests": 100,
+    "failed": 0,
+    "durationSeconds": 39.34,
+    "typecheck": "PASS",
+    "viteModules": 2708,
+    "viteSeconds": 5.71,
+    "exit": 0,
+    "rawTerminal": "Test Files  17 passed (17)\n      Tests  100 passed (100)\n   Start at  17:24:51\n   Duration  39.34s (transform 12.36s, setup 0ms, import 31.45s, tests 2.53s, environment 4ms)\n\nTSC_PASS\nvite v8.1.4 building client environment for production...\n✓ 2708 modules transformed.\n[plugin vite:singlefile] Inlining: index-BhJglb9K.js\n[plugin vite:singlefile] Inlining: style-DurhaoOf.css\ndist/index.html  36,983.28 kB │ gzip: 8,452.96 kB\n✓ built in 5.71s\n2725c7b20bdc58d6d76605c6ca2acd100c8229aea575c22a3924313aeda30f70  dist/index.html"
+  },
+  "scope": "Private source and build; no branch update. Existing source and prior HOLD unchanged. Current actual checks separately."
+}

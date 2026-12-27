@@ -1,0 +1,108 @@
+{
+  "schema": "github-blob-parts-cas-archive-v1",
+  "archive": "tenant-landlord-fixed-unknown-separated-nonactive-actual-CAS.zip",
+  "bytes": 4177612,
+  "sha256": "2ad67c7633eae7067b50625108f4e715cc4de7ec34931925621b61e745f41a9d",
+  "partBytes": 480000,
+  "verifiedLocalRestore": {
+    "pathCount": 644,
+    "objectCount": 59,
+    "originalBytes": 35935486,
+    "allBytesExact": true
+  },
+  "restoration": "Concatenate decoded Git blob parts in index order, verify every part SHA256/size and archive complete SHA256/size; unzip manifest.json and restore paths from objects/<sha256>, verify exact raw file bytes.",
+  "baseCommit": "1f75030a4f62c29c6f79b0807d6c963757d2f941",
+  "candidateSource": "db27eeab17a0641d698c0a8192e288bbe22e916026a5c56c978effea9f9ae73d",
+  "candidateBuild": "cddb61a02f3db5ec1510a7d67870183d3b42d7b41979398c7f95aa4caa70651d",
+  "runnerV2": "e15d4383681c90f6d883e425606d8ab2a62a273c",
+  "priorKnownArchiveManifest": "684efcbe44ea9ff70a0e62baffed58774d8d326b",
+  "unknownSeparatedDesktop": {
+    "baselineA0": 46,
+    "candidateB": 615,
+    "baselineA1": 82,
+    "runsEach": 2,
+    "scope": "known upper-separated and unknown both-null desktop1440, independent no false overlap, strict actual raw"
+  },
+  "negativeWidths": {
+    "baselineA0": 204,
+    "candidateB": 279,
+    "baselineA1": 354,
+    "runsEach": 9,
+    "scope": "locked / standalone / context source unknown × 1440/390/320, no append, raw parity"
+  },
+  "currentTotalNamed": 2709,
+  "currentScopeLimit": "Not full prereg matrix. Remaining unknown/upper separated mobile390/320 and separate true multi-level public operation. No main/deploy, no full adoption until remaining gates and full regression.",
+  "receipts": {
+    "A0UnknownSeparated": "7f57c0307146236f2cf77a8a7daecf765472ad6a",
+    "BUnknownSeparated": "7e27bf0cd19670ec2c7dff5618fbec8f80e146f8",
+    "A1UnknownSeparated": "48e2537a6a4a098a77a5926699c048de60b69f94",
+    "A0Nonactive": "31807eefbcddba2257cbd8f21c759aabaa1ede19",
+    "BNonactive": "798b280fcd02d9acb75b06b23bca0786e7b97060",
+    "A1Nonactive": "51c9e7feef2550eb47b6f795978f8aa1f2f93cac"
+  },
+  "parts": [
+    {
+      "index": 0,
+      "offset": 0,
+      "bytes": 480000,
+      "gitsha": "c43e1050c6d94c6057dc11028ddcfabd6aa52fc0",
+      "sha256": "d26a12bc0ff88bedc24c411fbe570470f7cbf178b9265da9d00dfb2e9741f69b"
+    },
+    {
+      "index": 1,
+      "offset": 480000,
+      "bytes": 480000,
+      "gitsha": "a3453e182609073f75f375324cd3c1c0a3fc1edf",
+      "sha256": "0c2be110a7d0807f07205b8286abda040743ab89bf5a0b970331c8bf8759f08b"
+    },
+    {
+      "index": 2,
+      "offset": 960000,
+      "bytes": 480000,
+      "gitsha": "9ff2fc23da53ce0cb5bd68736b4f56f58f4c3f55",
+      "sha256": "aebc2f04fab37e5a84afa3f720df1de04086d8690da90628e10ef94a77ceaa3c"
+    },
+    {
+      "index": 3,
+      "offset": 1440000,
+      "bytes": 480000,
+      "gitsha": "ac0eaa668c3cb0c084e2dedd418741ea50229f29",
+      "sha256": "e7ee16116c15ceef94e66bc3aa664293e470ea7e8a04d7eb0d382d2507c5802c"
+    },
+    {
+      "index": 4,
+      "offset": 1920000,
+      "bytes": 480000,
+      "gitsha": "1c299c37e2a559bf07c103851728e202ba085aaf",
+      "sha256": "27c88f143c298ea313bbc59400b29ebc81024576398467eb525d77d979c1ee22"
+    },
+    {
+      "index": 5,
+      "offset": 2400000,
+      "bytes": 480000,
+      "gitsha": "db081fb55966db76fbd5f140ab6c2f346e21197d",
+      "sha256": "dc0d15d720de74b9195320ca885d4a9bb1a6ae5ac938262f98832105da2684d4"
+    },
+    {
+      "index": 6,
+      "offset": 2880000,
+      "bytes": 480000,
+      "gitsha": "6a3e99b4a66587725fa86114120a8c4a2fcd5800",
+      "sha256": "daeb8fc745b1e93f1ed082423db70a10504e20089362956a9763cd9549950403"
+    },
+    {
+      "index": 7,
+      "offset": 3360000,
+      "bytes": 480000,
+      "gitsha": "3c16f88106106eec6858a589406e8093b51a3605",
+      "sha256": "f0dc03c456713140bf01ed6aaac52bc40f06b236d8b365ba3d382909e218cdc9"
+    },
+    {
+      "index": 8,
+      "offset": 3840000,
+      "bytes": 337612,
+      "gitsha": "b1b5e39767e48c6925602fb26dd9dfc2879cae21",
+      "sha256": "6013e299b0f44894de98d7b143c772a3b3a8d2740173687ec93b7606be54406e"
+    }
+  ]
+}
