@@ -1,0 +1,157 @@
+{
+  "scope": "Read-only Node source algorithm prototype on actual raw fixtures, no runtime source modification; strict original HOLD retained",
+  "results": [
+    {
+      "path": "/tmp/W5b-PASSIVE-v3-320-B-mobile-stay-three-v8/B/direct-include-registered.glb",
+      "input": "6d1ad9558e4e65a6e37d961ac97c493c8fa5d6fc9d616aa4c6980f1711cd5d87",
+      "normalized": "6d1ad9558e4e65a6e37d961ac97c493c8fa5d6fc9d616aa4c6980f1711cd5d87",
+      "exact": true,
+      "order": [
+        3894,
+        3895,
+        3896,
+        3897,
+        3898,
+        3899,
+        3900,
+        3901,
+        3902,
+        3903,
+        3904,
+        3905,
+        3906,
+        3907,
+        3908,
+        3909
+      ],
+      "changed": false
+    },
+    {
+      "path": "/tmp/W5b-PASSIVE-v3-390-B-mobile-stay-three-v8/B/direct-omit-cutaway.glb",
+      "input": "4094b0b7592f003dba1073436a9981926f7d2c4018b4e2d276aa43477836d950",
+      "normalized": "4094b0b7592f003dba1073436a9981926f7d2c4018b4e2d276aa43477836d950",
+      "exact": true,
+      "order": [
+        3894,
+        3895,
+        3896,
+        3897,
+        3898,
+        3899,
+        3900,
+        3901,
+        3902,
+        3903,
+        3904,
+        3905,
+        3906,
+        3907,
+        3908,
+        3909
+      ],
+      "changed": false
+    },
+    {
+      "path": "/tmp/cg-passive-ceiling-MUGI-v2-actual/B/cg-passive.glb",
+      "input": "1593ccd952fce728b85a55b1a26e87dd313da276b97ef4587b5687a7375e6ffc",
+      "normalized": "1593ccd952fce728b85a55b1a26e87dd313da276b97ef4587b5687a7375e6ffc",
+      "exact": true,
+      "order": [
+        3924,
+        3925,
+        3926,
+        3927,
+        3928,
+        3929,
+        3930,
+        3931,
+        3932,
+        3933,
+        3934,
+        3935,
+        3936,
+        3937,
+        3938,
+        3939
+      ],
+      "changed": false
+    },
+    {
+      "path": "/tmp/cg-passive-ceiling-MUGI-v2-actual/B/cg-legacy.glb",
+      "input": "6782ae7ed6a2d078a909d5c4643b121db113d3b051bd04253dc61006e9e5a663",
+      "normalized": "6782ae7ed6a2d078a909d5c4643b121db113d3b051bd04253dc61006e9e5a663",
+      "exact": true,
+      "order": [
+        3924,
+        3925,
+        3926,
+        3927,
+        3928,
+        3929,
+        3930,
+        3931,
+        3932,
+        3933,
+        3934,
+        3935,
+        3936,
+        3937,
+        3938,
+        3939
+      ],
+      "changed": false
+    }
+  ],
+  "pair": {
+    "direct": "6d1ad9558e4e65a6e37d961ac97c493c8fa5d6fc9d616aa4c6980f1711cd5d87",
+    "pack": "81b5c57220932f88cff7e5443f7ed85b1455da98652eeac1ce1b9560520f17c5",
+    "canonicalDirect": "6d1ad9558e4e65a6e37d961ac97c493c8fa5d6fc9d616aa4c6980f1711cd5d87",
+    "canonicalPackage": "6d1ad9558e4e65a6e37d961ac97c493c8fa5d6fc9d616aa4c6980f1711cd5d87",
+    "exact": true,
+    "directUnchanged": true,
+    "packageChanged": true,
+    "idempotent": true
+  },
+  "tests": [
+    {
+      "name": "accessor-image-share",
+      "failClosed": "shared image view"
+    },
+    {
+      "name": "sparse-image-share",
+      "failClosed": "shared image view"
+    },
+    {
+      "name": "unknown-extension",
+      "failClosed": "unknown extension extensionsUsed"
+    },
+    {
+      "name": "unknown-extension-object",
+      "failClosed": "unknown extension object"
+    },
+    {
+      "name": "external-image-uri",
+      "failClosed": "image embedded profile"
+    },
+    {
+      "name": "invalid-image-index",
+      "failClosed": "image embedded profile"
+    },
+    {
+      "name": "interleaved-image-view",
+      "failClosed": "shared image view"
+    },
+    {
+      "name": "overlap-offset",
+      "failClosed": "view range"
+    },
+    {
+      "name": "image-view-target",
+      "failClosed": "image view keys"
+    },
+    {
+      "name": "ordinary-no-cg",
+      "failClosed": "CG only"
+    }
+  ]
+}
