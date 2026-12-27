@@ -1,0 +1,73 @@
+{
+  "terminal": "HISTORICAL_W1_W5_STATIC_PROBE_WITNESSES_EXACT_ONLY",
+  "scope": "separate historical artifacts; no render, package/job admission, material/visual or human/door safety claims",
+  "W1SHA": "e3e98553dce50b38a93830f6f45d8dce320c7294a4b7cc4f6975635054ea3e74",
+  "W5SHA": "5479bc91933dedf77ede9cdf733d05fd1969e3d7aeb252077b278309f5711107",
+  "importedTriangles": [
+    186976,
+    186954
+  ],
+  "oldExact": true,
+  "legacy40HzExact": true,
+  "current24fpsExact": true,
+  "exactFrameWitnesses": 312,
+  "nearProbes": [
+    2610,
+    1560
+  ],
+  "continuousSegments": 520,
+  "eyeMarginM": 0.4958000183105469,
+  "forwardMinM": 2.3516769409179688,
+  "maxEyeDeltaM": 0.0,
+  "maxForwardDeltaM": 0.0,
+  "cut": {
+    "timeSeconds": 5,
+    "frameIndex": 120,
+    "closedDoorSourceId": "opening-fictional-cafe-morning-light-entry",
+    "outsideLastEyeYmm": 13900.901215277778,
+    "insideFirstEyeYmm": 10950.0,
+    "frontHostPlaneYmm": 11500,
+    "crossCutSegmentTested": false,
+    "scope": "hard-cut discontinuity only; no physical door passage or pose claim"
+  },
+  "shotSummary": {
+    "exterior": {
+      "frames": 120,
+      "forwardRoleCounts": {
+        "opening|opening-fictional-cafe-morning-light-entry": 120
+      },
+      "minEyeM": 1.709644079208374,
+      "minForwardM": 2.35257625579834,
+      "maxForwardM": 6.720105171203613,
+      "targetBeforeAimCount": 120,
+      "noForwardHitCount": 0
+    },
+    "interior": {
+      "frames": 192,
+      "forwardRoleCounts": {
+        "unclassified|None": 170,
+        "fixture|fixture-fictional-cafe-morning-light-wash": 14,
+        "fixture|fixture-fictional-cafe-morning-light-display": 8
+      },
+      "minEyeM": 0.4958000183105469,
+      "minForwardM": 3.4624831676483154,
+      "maxForwardM": 10.884917259216309,
+      "targetBeforeAimCount": 0,
+      "noForwardHitCount": 0
+    }
+  },
+  "interiorUnclassifiedObjectNameCounts": {
+    "Wall_Back_Cell_16": 33,
+    "Wall_Back_Cell_11": 20,
+    "厨房_kitchen_BackPartition": 26,
+    "Wall_Back_Cell_6": 11,
+    "Wall_Back_Cell_21": 8,
+    "厨房_kitchen_PortalJamb.001": 10,
+    "Wall_Back_Cell_26": 62
+  },
+  "intentObservation": "object names only: back-wall cells134, kitchen back partition26, kitchen portal jamb10; not a source-role reclassification or visual occlusion certificate",
+  "priorW5ActualZIPMismatchHOLD": "b00471f4704a37917ed68d3456154acb11bf28f7",
+  "rendererAdmission": false,
+  "videoAdmission": false,
+  "packageAdmission": false
+}
