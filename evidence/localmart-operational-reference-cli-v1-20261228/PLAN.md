@@ -1,0 +1,35 @@
+# Standalone operational-reference audit CLI V1 (no browser)
+Source-only candidate scripts5 on exact already-tested but not runtime-adopted formatter source1198 a59af5dac1c5379f155ef4a21cdfdca5dad1359e0d8f7904d52287cb6e9a4977, src unchanged, data324 fa1ba594…→329 5d1b60339d3168d60629b6cf223b7aceadc0467400b4b1f25b19c5010b12c7b5. Base adopted pure module1196; formatter is independent candidate available under `/tmp/operational-reference-export-full-source`. No source registry, App/Inspector, normal drawings/estimate/CSV, history, selection, auto movement or severity changes. Existing formatter18 tests/TSC PASS per parent. CLI tests/build/output are not yet executed; actual browser remains HOLD and this is not UI integration.
+
+## Explicit local use
+`operational-reference-audit-v1.ts` only accepts three explicit canonical absolute paths `--source`, `--requests`, `--out-dir` (each exactly once, distinct). UTF8 fatal decoder, native direct floorplan version4 only (no wrapper/legacy/migration), source raw bytes <=4MiB, request <=64KiB. Required native arrays/project/updatedAt explicit; no guessed defaults. Request file exact schema1 and both named keys `projectionRequest` and `frontRequest`; each either explicit null or required fields. Projection level/opening/direction enum/depth/basis; two front selections level/fixture IDs/preset/revision/explicit basis. No inferred opening direction/default front/automatic move. Source file acceptance uses actual `src/lib/storage.ts:parseDocument`, not separate parser logic. Both original native and accepted parser result are fed to exact existing formatter; exact explicit reference result incl geometry snapshot hash must agree, including partial/not-assessed. Refuse parser-result mismatch rather than accept inferred source. Raw and parsed subset hashes may differ only when exact reference results unchanged (non-reference metadata normalization); report is from raw native, receipt clearly records raw and parsed fingerprints and equality/acceptance. Input files opened regular canonical non-symlink, fstat identity+size+mtime before/after; raw bytes SHA256, requests SHA256. No source write or registry mutation, no network, no Vite dev server, no browser.
+Output parent must existing canonical directory, output directory must not exist (including symlink). Strict final preflight, atomic nonrecursive exclusive mkdir, file `wx` and mode0600 (dir0700) with last JSON receipt completion witness. No cleanup/delete of partial outputs: if interrupted, no completion receipt, user may inspect/request fresh path. Writes only `operational-reference-audit.json` and `.csv` exact existing formatter output + `operational-reference-audit-receipt.json` with version/source bytes+SHA/requests bytes+SHA/explicit selection/parser accepted/native reference parity/raw+parsed subset fingerprint/output bytes+SHA/status/scope. No absolute source path disclosure in report; basename+digest suffice. `WRITTEN_OPERATIONAL_REFERENCE_ONLY` means files written, not physical operation/safety. Known0 and partial/unknown/not-selected stay explicit, no numeric guess, actual operation/installation/legal/approval not assessed. CSV formula-injection guard and UTF8 BOM/CRLF from unchanged formatter.
+
+## Guarded stage and test/build
+**Important** formatter stage `scripts` is a symlink to current root. Applying script patch there was correctly rejected, no write. Independent *real* copy apply --check PASS. Root should make fresh private stage from `/tmp/operational-reference-export-full-source` exact src1198; copy src/config, symlink existing assets/public/evidence/docs/artifacts/node_modules, **copy** `cp -aL /tmp/operational-reference-export-full-source/scripts "$STAGE/scripts"` (real directory, never write through symlink). Verify exact source and data324 precondition, apply `source.patch` checked, verify src1198 unchanged/data329. Candidate script test at `scripts/operational-reference-audit-v1.test.ts` (6 cases), existing pure10 and formatter8 rerun if desired. Separate tsc config for node entry/test/Vite config, no app tsconfig mutation:
+```
+cd "$STAGE"
+node_modules/.bin/vitest run --maxWorkers 1 scripts/operational-reference-audit-v1.test.ts src/lib/operationalReferenceAuditV1.test.ts src/lib/operationalReferenceAuditExportV1.test.ts
+node_modules/.bin/tsc --noEmit -p scripts/tsconfig.operational-reference-audit-v1.json
+node_modules/.bin/tsc --noEmit -p tsconfig.app.json
+BUILD=$(mktemp -d /tmp/floorplan-operational-cli-bundle.XXXXXX)
+node_modules/.bin/vite build --config scripts/operational-reference-audit-v1.vite.config.ts --outDir "$BUILD"
+node "$BUILD/operational-reference-audit-v1.mjs" --help
+```
+Vite8/Rolldown SSR build target Node22, config isolated, no server/socket/app dist; use fresh unique build directory only, emptyOutDir false. Actual bundled CLI verification after target/tsc/build (root grant):
+```
+RUN=$(mktemp -d /tmp/floorplan-operational-cli-actual.XXXXXX)
+cp evidence/fictional-retail-tenant-convenience-20261227/localmart.floorplan.json "$RUN/A.floorplan.json"
+cp scripts/operational-reference-audit-v1.localmart-requests.json "$RUN/requests.json"
+node --input-type=module - "$RUN" <<'JS'
+import {readFileSync,writeFileSync} from 'node:fs';
+const d=JSON.parse(readFileSync(process.argv[2]+'/A.floorplan.json','utf8'));
+Object.assign(d.fixtures.find(f=>f.id==='fx-mart-stock'),{x:.175,y:.55,rotation:90});
+Object.assign(d.fixtures.find(f=>f.id==='fx-mart-receiving-rack'),{x:1.85,y:.625,rotation:270});
+writeFileSync(process.argv[2]+'/B.floorplan.json',JSON.stringify(d,null,2)+'\n',{flag:'wx'});
+JS
+sha256sum "$RUN"/*.json > "$RUN/input-SHA-before.txt"
+for arm in A B; do node "$BUILD/operational-reference-audit-v1.mjs" --source "$RUN/$arm.floorplan.json" --requests "$RUN/requests.json" --out-dir "$RUN/$arm-result" || exit 1; done
+sha256sum -c "$RUN/input-SHA-before.txt"
+```
+B is explicit prior source-backed fictional two placement edits, stock closed rectangle ends 100mm outside entrance projection; this is testing known fixture rectangles, not human safety. Verify exact original pure reference: A union0.4875㎡/B union0㎡, B pair0.6㎡ overlap, gap1300mm, 900mm bands, A front not-assessed, B reference-only; source request/registry unchanged and native parser acceptance/geometry snapshot parity. Receipt SHA/bytes match two actual files; B source exact only six fields of two fixture edits. Run same B output path again must fail `output-already-exists` with original files unchanged. No malformed or unsupported source inferred: tests cover missing direction/extra keys/legacy/wrapper/parser negative, canonical absolute/symlink/hardlink/existing output, unknown opening formula injection, partial non-cardinal, explicit null, invalid UTF8/JSON. Preserve first true HOLD/result files, no schema/gate relaxation or raw-vs-parsed parity weakening. Test scripts create isolated temp directories; root stage only, no shared source edits. Actual CLI output artifact is reference-only, not an app/UI or official safety certification.

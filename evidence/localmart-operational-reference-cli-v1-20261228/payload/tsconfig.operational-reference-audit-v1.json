@@ -1,0 +1,5 @@
+{
+  "extends": "../tsconfig.app.json",
+  "compilerOptions": {"types": ["node", "vite/client"]},
+  "include": ["operational-reference-audit-v1.ts", "operational-reference-audit-v1.test.ts", "operational-reference-audit-v1.vite.config.ts", "../src/vite-env.d.ts"]
+}

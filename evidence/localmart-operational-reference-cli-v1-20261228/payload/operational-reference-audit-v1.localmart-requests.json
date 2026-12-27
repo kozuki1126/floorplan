@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "projectionRequest": {
+    "levelId": "level_ground",
+    "openingId": "opening-mart-receiving",
+    "toward": "positive-normal",
+    "depthMm": 2065,
+    "basis": "nominal-opening-cut-from-wall-face"
+  },
+  "frontRequest": {
+    "levelId": "level_ground",
+    "first": {"fixtureId": "fx-mart-stock", "presetId": "okamura-63y6am-za75", "revision": "0.1.2", "basis": "registered-native-plan-negative-y-reference"},
+    "second": {"fixtureId": "fx-mart-receiving-rack", "presetId": "tanico-tre-pr-150", "revision": "0.1.0", "basis": "registered-native-plan-negative-y-reference"}
+  }
+}

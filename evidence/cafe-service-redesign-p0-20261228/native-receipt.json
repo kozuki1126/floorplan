@@ -1,0 +1,302 @@
+{
+  "sourceCount": 1196,
+  "sourceDigest": "4b9111c3cf807cc9ebc3b43975676c5876b478aa2d7f0203b61b482eb7aaa74a",
+  "moduleSha256": "b3891161b4042d91d0678d9b6e706b1cba278faad0ff3956b415319a1b4e4ae5",
+  "A": {
+    "sha256": "e95789f17a4b1c99762decba0dc460683cb89130fa88758569343e4a370fd2b7",
+    "accepted": true,
+    "parseJsonValueDiff": [],
+    "nonJsonUndefinedTypePriceKeys": "present in runtime parse, omitted on JSON serialization",
+    "serializationDiff": [
+      "updatedAt"
+    ],
+    "allOtherKeysExact": true,
+    "fixtureCount": 30,
+    "assets": 12
+  },
+  "B": {
+    "sha256": "6d79768dc06785927d97f591312f07176808b032731319db66b648f87de9b244",
+    "accepted": true,
+    "parseJsonValueDiff": [],
+    "nonJsonUndefinedTypePriceKeys": "present in runtime parse, omitted on JSON serialization",
+    "serializationDiff": [
+      "updatedAt"
+    ],
+    "allOtherKeysExact": true,
+    "fixtureCount": 31,
+    "assets": 13
+  },
+  "authority": {
+    "active": true,
+    "wallId": "wall-fictional-cafe-service-redesign-kitchen-front",
+    "openingIds": [
+      "opening-fictional-cafe-service-redesign-kitchen-passage"
+    ]
+  },
+  "projections": [
+    {
+      "status": "partial-reference",
+      "scope": "authored-closed-rectangle-reference-only",
+      "actualOperation": "not-assessed",
+      "snapshot": {
+        "projectId": "business-sample-fictional-cafe-morning-light",
+        "levelId": "level_ground",
+        "nativeVersion": 4,
+        "updatedAt": "2026-12-27T09:45:08.024Z",
+        "referenceGeometryKey": "[[[0,0],[9,0],[9,11.5],[0,11.5]],[[\"level_ground\",0,2.8]],[[\"wall-fictional-cafe-morning-light-front\",\"level_ground\",0,11.5,9,11.5,0.16,2.8,0,\"new\"],[\"wall-fictional-cafe-service-redesign-kitchen-front\",\"level_ground\",0,3.25,9,3.25,0.09,2.8,0,\"new\"]],[[\"opening-fictional-cafe-morning-light-entry\",\"wall-fictional-cafe-morning-light-front\",\"door\",5.05,1.6,2.1,0,\"sliding\",\"left\",2,null],[\"opening-fictional-cafe-morning-light-left\",\"wall-fictional-cafe-morning-light-front\",\"window\",2,2.8,1.65,0.65,\"fixed\",\"left\",null,null],[\"opening-fictional-cafe-morning-light-right\",\"wall-fictional-cafe-morning-light-front\",\"window\",7.4,2.2,1.65,0.65,\"fixed\",\"left\",null,null],[\"opening-fictional-cafe-service-redesign-kitchen-passage\",\"wall-fictional-cafe-service-redesign-kitchen-front\",\"passage\",4.4325,3.265,2.065,0,\"none\",\"left\",null,null]],[[\"fixture-fictional-cafe-morning-light-cold-table-reference\",\"level_ground\",4.75,0.25,1.2,0.626,0.8,0,\"new\",\"floor\",\"hoshizaki-rt120mncgml\",\"type-fixture-fictional-cafe-morning-light-cold-table-reference\",\"ホシザキ\",\"RT-120MNCG-ML\",\"cold-worktable-closed\",null,null,null,null,null],[\"fixture-fictional-cafe-morning-light-dish\",\"level_ground\",2.65,0.25,0.6,0.6,0.8,0,\"new\",\"floor\",\"hoshizaki-jwe400tuc\",\"type-fixture-fictional-cafe-morning-light-dish\",\"ホシザキ\",\"JWE-400TUC\",\"dishwasher-undercounter\",null,null,null,null,null],[\"fixture-fictional-cafe-morning-light-display\",\"level_ground\",6.2,0.25,0.485,0.45,1.41,0,\"new\",\"floor\",\"hoshizaki-ssb48dt\",\"type-fixture-fictional-cafe-morning-light-display\",\"ホシザキ\",\"SSB-48DT\",\"showcase-glass\",null,null,null,null,null],[\"fixture-fictional-cafe-morning-light-fridge\",\"level_ground\",0.3,0.25,0.75,0.65,1.91,0,\"new\",\"floor\",\"hoshizaki-hr75bt3\",\"type-fixture-fictional-cafe-morning-light-fridge\",\"ホシザキ\",\"HR-75BT3\",\"fridge-vertical\",null,null,null,null,null],[\"fixture-fictional-cafe-morning-light-m26\",\"level_ground\",0.4,2.4,0.604,0.6,0.558,0,\"new\",\"surface\",\"cimbali-m26dt2cptts-handle600\",\"type-fixture-fictional-cafe-morning-light-m26\",\"ラ・チンバリ\",\"M26-DT/2CPT(TS)\",\"espresso-two-group-static\",null,\"fixture-fictional-cafe-morning-light-prep\",null,null,null],[\"fixture-fictional-cafe-morning-light-mod2\",\"level_ground\",1.25,2.5,0.215,0.405,0.625,0,\"new\",\"surface\",\"cimbali-mod2-empty-hopper\",\"type-fixture-fictional-cafe-morning-light-mod2\",\"ラ・チンバリ\",\"MOD-2 (MAGNUM ON DEMAND)\",\"coffee-grinder-empty-hopper-static\",null,\"fixture-fictional-cafe-morning-light-prep\",null,null,null],[\"fixture-fictional-cafe-morning-light-pickup-table-reference\",\"level_ground\",5.9,3.45,1.5,0.6,0.85,0,\"new\",\"floor\",\"tanico-tre-wt150nb\",\"type-fixture-fictional-cafe-morning-light-pickup-table-reference\",\"タニコー\",\"TRE-WT-150NB\",\"worktable-no-backguard-removable-slat-reference\",null,null,null,null,null],[\"fixture-fictional-cafe-morning-light-prep\",\"level_ground\",0.3,2.4,1.8,0.6,0.85,0,\"new\",\"floor\",\"tanico-tre-wt180nb\",\"type-fixture-fictional-cafe-morning-light-prep\",\"タニコー\",\"TRE-WT-180NB\",\"worktable-open\",null,null,null,null,null],[\"fixture-fictional-cafe-morning-light-seat0-c0n\",\"level_ground\",2.45,6.38,0.39,0.47,0.77,0,\"new\",null,\"ikea-sandsberg-chair-80605430-black\",\"type-fixture-fictional-cafe-morning-light-seat0-c0n\",\"IKEA\",\"SANDSBERG 806.054.30\",null,null,null,null,null,null],[\"fixture-fictional-cafe-morning-light-seat0-c0s\",\"level_ground\",2.45,7.62,0.39,0.47,0.77,180,\"new\",null,\"ikea-sandsberg-chair-80605430-black\",\"type-fixture-fictional-cafe-morning-light-seat0-c0s\",\"IKEA\",\"SANDSBERG 806.054.30\",null,null,null,null,null,null],[\"fixture-fictional-cafe-morning-light-seat0-c1n\",\"level_ground\",2.96,6.38,0.39,0.47,0.77,0,\"new\",null,\"ikea-sandsberg-chair-80605430-black\",\"type-fixture-fictional-cafe-morning-light-seat0-c1n\",\"IKEA\",\"SANDSBERG 806.054.30\",null,null,null,null,null,null],[\"fixture-fictional-cafe-morning-light-seat0-c1s\",\"level_ground\",2.96,7.62,0.39,0.47,0.77,180,\"new\",null,\"ikea-sandsberg-chair-80605430-black\",\"type-fixture-fictional-cafe-morning-light-seat0-c1s\",\"IKEA\",\"SANDSBERG 806.054.30\",null,null,null,null,null,null],[\"fixture-fictional-cafe-morning-light-seat0-t\",\"level_ground\",2.35,6.9,1.1,0.67,0.75,0,\"new\",\"floor\",\"ikea-sandsberg-09420394-black\",\"type-fixture-fictional-cafe-morning-light-seat0-t\",\"IKEA\",\"SANDSBERG 094.203.94\",\"table-light\",null,null,null,null,null],[\"fixture-fictional-cafe-morning-light-seat1-c0n\",\"level_ground\",6.65,5.68,0.39,0.47,0.77,0,\"new\",null,\"ikea-sandsberg-chair-80605430-black\",\"type-fixture-fictional-cafe-morning-light-seat1-c0n\",\"IKEA\",\"SANDSBERG 806.054.30\",null,null,null,null,null,null],[\"fixture-fictional-cafe-morning-light-seat1-c0s\",\"level_ground\",6.65,6.92,0.39,0.47,0.77,180,\"new\",null,\"ikea-sandsberg-chair-80605430-black\",\"type-fixture-fictional-cafe-morning-light-seat1-c0s\",\"IKEA\",\"SANDSBERG 806.054.30\",null,null,null,null,null,null],[\"fixture-fictional-cafe-morning-light-seat1-c1n\",\"level_ground\",7.16,5.68,0.39,0.47,0.77,0,\"new\",null,\"ikea-sandsberg-chair-80605430-black\",\"type-fixture-fictional-cafe-morning-light-seat1-c1n\",\"IKEA\",\"SANDSBERG 806.054.30\",null,null,null,null,null,null],[\"fixture-fictional-cafe-morning-light-seat1-c1s\",\"level_ground\",7.16,6.92,0.39,0.47,0.77,180,\"new\",null,\"ikea-sandsberg-chair-80605430-black\",\"type-fixture-fictional-cafe-morning-light-seat1-c1s\",\"IKEA\",\"SANDSBERG 806.054.30\",null,null,null,null,null,null],[\"fixture-fictional-cafe-morning-light-seat1-t\",\"level_ground\",6.55,6.2,1.1,0.67,0.75,0,\"new\",\"floor\",\"ikea-sandsberg-09420394-black\",\"type-fixture-fictional-cafe-morning-light-seat1-t\",\"IKEA\",\"SANDSBERG 094.203.94\",\"table-light\",null,null,null,null,null],[\"fixture-fictional-cafe-morning-light-seat2-c0n\",\"level_ground\",2.45,9.18,0.39,0.47,0.77,0,\"new\",null,\"ikea-sandsberg-chair-80605430-black\",\"type-fixture-fictional-cafe-morning-light-seat2-c0n\",\"IKEA\",\"SANDSBERG 806.054.30\",null,null,null,null,null,null],[\"fixture-fictional-cafe-morning-light-seat2-c0s\",\"level_ground\",2.45,10.42,0.39,0.47,0.77,180,\"new\",null,\"ikea-sandsberg-chair-80605430-black\",\"type-fixture-fictional-cafe-morning-light-seat2-c0s\",\"IKEA\",\"SANDSBERG 806.054.30\",null,null,null,null,null,null],[\"fixture-fictional-cafe-morning-light-seat2-c1n\",\"level_ground\",2.96,9.18,0.39,0.47,0.77,0,\"new\",null,\"ikea-sandsberg-chair-80605430-black\",\"type-fixture-fictional-cafe-morning-light-seat2-c1n\",\"IKEA\",\"SANDSBERG 806.054.30\",null,null,null,null,null,null],[\"fixture-fictional-cafe-morning-light-seat2-c1s\",\"level_ground\",2.96,10.42,0.39,0.47,0.77,180,\"new\",null,\"ikea-sandsberg-chair-80605430-black\",\"type-fixture-fictional-cafe-morning-light-seat2-c1s\",\"IKEA\",\"SANDSBERG 806.054.30\",null,null,null,null,null,null],[\"fixture-fictional-cafe-morning-light-seat2-t\",\"level_ground\",2.35,9.7,1.1,0.67,0.75,0,\"new\",\"floor\",\"ikea-sandsberg-09420394-black\",\"type-fixture-fictional-cafe-morning-light-seat2-t\",\"IKEA\",\"SANDSBERG 094.203.94\",\"table-light\",null,null,null,null,null],[\"fixture-fictional-cafe-morning-light-seat3-c0n\",\"level_ground\",6.65,8.28,0.39,0.47,0.77,0,\"new\",null,\"ikea-sandsberg-chair-80605430-black\",\"type-fixture-fictional-cafe-morning-light-seat3-c0n\",\"IKEA\",\"SANDSBERG 806.054.30\",null,null,null,null,null,null],[\"fixture-fictional-cafe-morning-light-seat3-c0s\",\"level_ground\",6.65,9.52,0.39,0.47,0.77,180,\"new\",null,\"ikea-sandsberg-chair-80605430-black\",\"type-fixture-fictional-cafe-morning-light-seat3-c0s\",\"IKEA\",\"SANDSBERG 806.054.30\",null,null,null,null,null,null],[\"fixture-fictional-cafe-morning-light-seat3-c1n\",\"level_ground\",7.16,8.28,0.39,0.47,0.77,0,\"new\",null,\"ikea-sandsberg-chair-80605430-black\",\"type-fixture-fictional-cafe-morning-light-seat3-c1n\",\"IKEA\",\"SANDSBERG 806.054.30\",null,null,null,null,null,null],[\"fixture-fictional-cafe-morning-light-seat3-c1s\",\"level_ground\",7.16,9.52,0.39,0.47,0.77,180,\"new\",null,\"ikea-sandsberg-chair-80605430-black\",\"type-fixture-fictional-cafe-morning-light-seat3-c1s\",\"IKEA\",\"SANDSBERG 806.054.30\",null,null,null,null,null,null],[\"fixture-fictional-cafe-morning-light-seat3-t\",\"level_ground\",6.55,8.8,1.1,0.67,0.75,0,\"new\",\"floor\",\"ikea-sandsberg-09420394-black\",\"type-fixture-fictional-cafe-morning-light-seat3-t\",\"IKEA\",\"SANDSBERG 094.203.94\",\"table-light\",null,null,null,null,null],[\"fixture-fictional-cafe-morning-light-sink\",\"level_ground\",1.3,0.25,1.2,0.6,0.8,0,\"new\",\"floor\",\"maruzen-bs2-126n\",\"type-fixture-fictional-cafe-morning-light-sink\",\"マルゼン\",\"BS2-126N\",\"sink-double-no-backguard\",null,null,null,null,null],[\"fixture-fictional-cafe-morning-light-wash\",\"level_ground\",3.4,0.25,0.6,0.45,1.25,0,\"new\",\"floor\",\"maruzen-bshd064h\",\"type-fixture-fictional-cafe-morning-light-wash\",\"マルゼン\",\"BSHD-064H\",\"handwash-dispenser-stand\",null,null,null,null,null],[\"fixture-fictional-cafe-service-redesign-bl005-reference\",\"level_ground\",2.95,3.45,1.2,0.6,1.1,0,\"new\",\"floor\",\"storeexpress-61-830-18-1-white-smalltop-open-h1100\",\"type-fixture-fictional-cafe-service-redesign-bl005-reference\",\"ストア・エキスプレス\",\"61-830-18-1\",\"checkout-smalltop-open-reference\",null,null,null,null,null]],[[\"type-fixture-fictional-cafe-morning-light-cold-table-reference\",1.2,0.626,0.8,0.9,0.1,\"builtin-hoshizaki-rt120mncgml-0.1.2-near-807cd04e8f52\",\"ホシザキ\",\"RT-120MNCG-ML\"],[\"type-fixture-fictional-cafe-morning-light-dish\",0.6,0.6,0.8,0.9,0.1,\"builtin-hoshizaki-jwe400tuc-0.1.2-near-0a858b39a2e2\",\"ホシザキ\",\"JWE-400TUC\"],[\"type-fixture-fictional-cafe-morning-light-display\",0.485,0.45,1.41,0.9,0.1,\"builtin-hoshizaki-ssb48dt-0.1.0-near-b037ca420223\",\"ホシザキ\",\"SSB-48DT\"],[\"type-fixture-fictional-cafe-morning-light-fridge\",0.75,0.65,1.91,0.9,0.1,\"builtin-hoshizaki-hr75bt3-0.1.0-near-705859afede9\",\"ホシザキ\",\"HR-75BT3\"],[\"type-fixture-fictional-cafe-morning-light-m26\",0.604,0.6,0.558,0.9,0.1,\"builtin-cimbali-m26dt2cptts-handle600-0.1.2-near-e3951d04a35c\",\"ラ・チンバリ\",\"M26-DT/2CPT(TS)\"],[\"type-fixture-fictional-cafe-morning-light-mod2\",0.215,0.405,0.625,0.9,0.1,\"builtin-cimbali-mod2-empty-hopper-0.1.1-near-fbb424b1616f\",\"ラ・チンバリ\",\"MOD-2 (MAGNUM ON DEMAND)\"],[\"type-fixture-fictional-cafe-morning-light-pickup-table-reference\",1.5,0.6,0.85,0.9,0.1,\"builtin-tanico-tre-wt150nb-0.1.0-near-3e21cdca239a\",\"タニコー\",\"TRE-WT-150NB\"],[\"type-fixture-fictional-cafe-morning-light-prep\",1.8,0.6,0.85,0.9,0.1,\"builtin-tanico-tre-wt180nb-0.1.0-near-6da7a17a2970\",\"タニコー\",\"TRE-WT-180NB\"],[\"type-fixture-fictional-cafe-morning-light-seat0-c0n\",0.39,0.47,0.77,0.9,0.1,\"builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494\",\"IKEA\",\"SANDSBERG 806.054.30\"],[\"type-fixture-fictional-cafe-morning-light-seat0-c0s\",0.39,0.47,0.77,0.9,0.1,\"builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494\",\"IKEA\",\"SANDSBERG 806.054.30\"],[\"type-fixture-fictional-cafe-morning-light-seat0-c1n\",0.39,0.47,0.77,0.9,0.1,\"builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494\",\"IKEA\",\"SANDSBERG 806.054.30\"],[\"type-fixture-fictional-cafe-morning-light-seat0-c1s\",0.39,0.47,0.77,0.9,0.1,\"builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494\",\"IKEA\",\"SANDSBERG 806.054.30\"],[\"type-fixture-fictional-cafe-morning-light-seat0-t\",1.1,0.67,0.75,0.9,0.1,\"builtin-ikea-sandsberg-09420394-black-0.1.0-near-1cf0bf4f93e2\",\"IKEA\",\"SANDSBERG 094.203.94\"],[\"type-fixture-fictional-cafe-morning-light-seat1-c0n\",0.39,0.47,0.77,0.9,0.1,\"builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494\",\"IKEA\",\"SANDSBERG 806.054.30\"],[\"type-fixture-fictional-cafe-morning-light-seat1-c0s\",0.39,0.47,0.77,0.9,0.1,\"builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494\",\"IKEA\",\"SANDSBERG 806.054.30\"],[\"type-fixture-fictional-cafe-morning-light-seat1-c1n\",0.39,0.47,0.77,0.9,0.1,\"builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494\",\"IKEA\",\"SANDSBERG 806.054.30\"],[\"type-fixture-fictional-cafe-morning-light-seat1-c1s\",0.39,0.47,0.77,0.9,0.1,\"builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494\",\"IKEA\",\"SANDSBERG 806.054.30\"],[\"type-fixture-fictional-cafe-morning-light-seat1-t\",1.1,0.67,0.75,0.9,0.1,\"builtin-ikea-sandsberg-09420394-black-0.1.0-near-1cf0bf4f93e2\",\"IKEA\",\"SANDSBERG 094.203.94\"],[\"type-fixture-fictional-cafe-morning-light-seat2-c0n\",0.39,0.47,0.77,0.9,0.1,\"builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494\",\"IKEA\",\"SANDSBERG 806.054.30\"],[\"type-fixture-fictional-cafe-morning-light-seat2-c0s\",0.39,0.47,0.77,0.9,0.1,\"builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494\",\"IKEA\",\"SANDSBERG 806.054.30\"],[\"type-fixture-fictional-cafe-morning-light-seat2-c1n\",0.39,0.47,0.77,0.9,0.1,\"builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494\",\"IKEA\",\"SANDSBERG 806.054.30\"],[\"type-fixture-fictional-cafe-morning-light-seat2-c1s\",0.39,0.47,0.77,0.9,0.1,\"builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494\",\"IKEA\",\"SANDSBERG 806.054.30\"],[\"type-fixture-fictional-cafe-morning-light-seat2-t\",1.1,0.67,0.75,0.9,0.1,\"builtin-ikea-sandsberg-09420394-black-0.1.0-near-1cf0bf4f93e2\",\"IKEA\",\"SANDSBERG 094.203.94\"],[\"type-fixture-fictional-cafe-morning-light-seat3-c0n\",0.39,0.47,0.77,0.9,0.1,\"builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494\",\"IKEA\",\"SANDSBERG 806.054.30\"],[\"type-fixture-fictional-cafe-morning-light-seat3-c0s\",0.39,0.47,0.77,0.9,0.1,\"builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494\",\"IKEA\",\"SANDSBERG 806.054.30\"],[\"type-fixture-fictional-cafe-morning-light-seat3-c1n\",0.39,0.47,0.77,0.9,0.1,\"builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494\",\"IKEA\",\"SANDSBERG 806.054.30\"],[\"type-fixture-fictional-cafe-morning-light-seat3-c1s\",0.39,0.47,0.77,0.9,0.1,\"builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494\",\"IKEA\",\"SANDSBERG 806.054.30\"],[\"type-fixture-fictional-cafe-morning-light-seat3-t\",1.1,0.67,0.75,0.9,0.1,\"builtin-ikea-sandsberg-09420394-black-0.1.0-near-1cf0bf4f93e2\",\"IKEA\",\"SANDSBERG 094.203.94\"],[\"type-fixture-fictional-cafe-morning-light-sink\",1.2,0.6,0.8,0.9,0.1,\"builtin-maruzen-bs2-126n-0.1.1-near-53d8110509d3\",\"マルゼン\",\"BS2-126N\"],[\"type-fixture-fictional-cafe-morning-light-wash\",0.6,0.45,1.25,0.9,0.1,\"builtin-maruzen-bshd064h-0.1.2-near-f597377f2138\",\"マルゼン\",\"BSHD-064H\"],[\"type-fixture-fictional-cafe-service-redesign-bl005-reference\",1.2,0.6,1.1,0.9,0.1,\"builtin-storeexpress-61-830-18-1-white-smalltop-open-h1100-0.1.0-near-aa53d4ee1900\",\"ストア・エキスプレス\",\"61-830-18-1\"]],[[\"builtin-cimbali-m26dt2cptts-handle600-0.1.2-near-e3951d04a35c\",\"builtin:cimbali-m26dt2cptts-handle600-0.1.2-near-e3951d04a35c\",210868,\"model/gltf-binary\"],[\"builtin-cimbali-mod2-empty-hopper-0.1.1-near-fbb424b1616f\",\"builtin:cimbali-mod2-empty-hopper-0.1.1-near-fbb424b1616f\",42216,\"model/gltf-binary\"],[\"builtin-hoshizaki-hr75bt3-0.1.0-near-705859afede9\",\"builtin:hoshizaki-hr75bt3-0.1.0-near-705859afede9\",268784,\"model/gltf-binary\"],[\"builtin-hoshizaki-jwe400tuc-0.1.2-near-0a858b39a2e2\",\"builtin:hoshizaki-jwe400tuc-0.1.2-near-0a858b39a2e2\",106360,\"model/gltf-binary\"],[\"builtin-hoshizaki-rt120mncgml-0.1.2-near-807cd04e8f52\",\"builtin:hoshizaki-rt120mncgml-0.1.2-near-807cd04e8f52\",104100,\"model/gltf-binary\"],[\"builtin-hoshizaki-ssb48dt-0.1.0-near-b037ca420223\",\"builtin:hoshizaki-ssb48dt-0.1.0-near-b037ca420223\",293728,\"model/gltf-binary\"],[\"builtin-ikea-sandsberg-09420394-black-0.1.0-near-1cf0bf4f93e2\",\"builtin:ikea-sandsberg-09420394-black-0.1.0-near-1cf0bf4f93e2\",147788,\"model/gltf-binary\"],[\"builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494\",\"builtin:ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494\",216456,\"model/gltf-binary\"],[\"builtin-maruzen-bs2-126n-0.1.1-near-53d8110509d3\",\"builtin:maruzen-bs2-126n-0.1.1-near-53d8110509d3\",173480,\"model/gltf-binary\"],[\"builtin-maruzen-bshd064h-0.1.2-near-f597377f2138\",\"builtin:maruzen-bshd064h-0.1.2-near-f597377f2138\",69696,\"model/gltf-binary\"],[\"builtin-storeexpress-61-830-18-1-white-smalltop-open-h1100-0.1.0-near-aa53d4ee1900\",\"builtin:storeexpress-61-830-18-1-white-smalltop-open-h1100-0.1.0-near-aa53d4ee1900\",85952,\"model/gltf-binary\"],[\"builtin-tanico-tre-wt150nb-0.1.0-near-3e21cdca239a\",\"builtin:tanico-tre-wt150nb-0.1.0-near-3e21cdca239a\",70140,\"model/gltf-binary\"],[\"builtin-tanico-tre-wt180nb-0.1.0-near-6da7a17a2970\",\"builtin:tanico-tre-wt180nb-0.1.0-near-6da7a17a2970\",189684,\"model/gltf-binary\"]]]"
+      },
+      "opening": {
+        "id": "opening-fictional-cafe-service-redesign-kitchen-passage",
+        "hostWallId": "wall-fictional-cafe-service-redesign-kitchen-front",
+        "nominalWidthMm": 3265,
+        "heightMm": 2065,
+        "sillFlMm": 0,
+        "toward": "negative-normal",
+        "depthMm": 955
+      },
+      "projectionMm": {
+        "minX": 2800,
+        "minY": 2250,
+        "maxX": 6065,
+        "maxY": 3205
+      },
+      "evaluatedFixtureIds": [
+        "fixture-fictional-cafe-morning-light-cold-table-reference",
+        "fixture-fictional-cafe-morning-light-dish",
+        "fixture-fictional-cafe-morning-light-display",
+        "fixture-fictional-cafe-morning-light-fridge",
+        "fixture-fictional-cafe-morning-light-pickup-table-reference",
+        "fixture-fictional-cafe-morning-light-prep",
+        "fixture-fictional-cafe-morning-light-seat0-t",
+        "fixture-fictional-cafe-morning-light-seat1-t",
+        "fixture-fictional-cafe-morning-light-seat2-t",
+        "fixture-fictional-cafe-morning-light-seat3-t",
+        "fixture-fictional-cafe-morning-light-sink",
+        "fixture-fictional-cafe-morning-light-wash",
+        "fixture-fictional-cafe-service-redesign-bl005-reference"
+      ],
+      "excludedDemolitionFixtureIds": [],
+      "unknownFixtures": [
+        {
+          "fixtureId": "fixture-fictional-cafe-morning-light-m26",
+          "reason": "unsupported-fixture-envelope"
+        },
+        {
+          "fixtureId": "fixture-fictional-cafe-morning-light-mod2",
+          "reason": "unsupported-fixture-envelope"
+        },
+        {
+          "fixtureId": "fixture-fictional-cafe-morning-light-seat0-c0n",
+          "reason": "unsupported-fixture-envelope"
+        },
+        {
+          "fixtureId": "fixture-fictional-cafe-morning-light-seat0-c0s",
+          "reason": "unsupported-fixture-envelope"
+        },
+        {
+          "fixtureId": "fixture-fictional-cafe-morning-light-seat0-c1n",
+          "reason": "unsupported-fixture-envelope"
+        },
+        {
+          "fixtureId": "fixture-fictional-cafe-morning-light-seat0-c1s",
+          "reason": "unsupported-fixture-envelope"
+        },
+        {
+          "fixtureId": "fixture-fictional-cafe-morning-light-seat1-c0n",
+          "reason": "unsupported-fixture-envelope"
+        },
+        {
+          "fixtureId": "fixture-fictional-cafe-morning-light-seat1-c0s",
+          "reason": "unsupported-fixture-envelope"
+        },
+        {
+          "fixtureId": "fixture-fictional-cafe-morning-light-seat1-c1n",
+          "reason": "unsupported-fixture-envelope"
+        },
+        {
+          "fixtureId": "fixture-fictional-cafe-morning-light-seat1-c1s",
+          "reason": "unsupported-fixture-envelope"
+        },
+        {
+          "fixtureId": "fixture-fictional-cafe-morning-light-seat2-c0n",
+          "reason": "unsupported-fixture-envelope"
+        },
+        {
+          "fixtureId": "fixture-fictional-cafe-morning-light-seat2-c0s",
+          "reason": "unsupported-fixture-envelope"
+        },
+        {
+          "fixtureId": "fixture-fictional-cafe-morning-light-seat2-c1n",
+          "reason": "unsupported-fixture-envelope"
+        },
+        {
+          "fixtureId": "fixture-fictional-cafe-morning-light-seat2-c1s",
+          "reason": "unsupported-fixture-envelope"
+        },
+        {
+          "fixtureId": "fixture-fictional-cafe-morning-light-seat3-c0n",
+          "reason": "unsupported-fixture-envelope"
+        },
+        {
+          "fixtureId": "fixture-fictional-cafe-morning-light-seat3-c0s",
+          "reason": "unsupported-fixture-envelope"
+        },
+        {
+          "fixtureId": "fixture-fictional-cafe-morning-light-seat3-c1n",
+          "reason": "unsupported-fixture-envelope"
+        },
+        {
+          "fixtureId": "fixture-fictional-cafe-morning-light-seat3-c1s",
+          "reason": "unsupported-fixture-envelope"
+        }
+      ],
+      "hits": [],
+      "knownIntersectionUnion": {
+        "mm2": 0,
+        "m2": 0,
+        "exactMm2": "0",
+        "exactM2": "0",
+        "exactGridArea": "0"
+      },
+      "knownIntersectionSum": {
+        "mm2": 0,
+        "m2": 0,
+        "exactMm2": "0",
+        "exactM2": "0",
+        "exactGridArea": "0"
+      }
+    },
+    {
+      "status": "partial-reference",
+      "scope": "authored-closed-rectangle-reference-only",
+      "actualOperation": "not-assessed",
+      "snapshot": {
+        "projectId": "business-sample-fictional-cafe-morning-light",
+        "levelId": "level_ground",
+        "nativeVersion": 4,
+        "updatedAt": "2026-12-27T09:45:08.024Z",
+        "referenceGeometryKey": "[[[0,0],[9,0],[9,11.5],[0,11.5]],[[\"level_ground\",0,2.8]],[[\"wall-fictional-cafe-morning-light-front\",\"level_ground\",0,11.5,9,11.5,0.16,2.8,0,\"new\"],[\"wall-fictional-cafe-service-redesign-kitchen-front\",\"level_ground\",0,3.25,9,3.25,0.09,2.8,0,\"new\"]],[[\"opening-fictional-cafe-morning-light-entry\",\"wall-fictional-cafe-morning-light-front\",\"door\",5.05,1.6,2.1,0,\"sliding\",\"left\",2,null],[\"opening-fictional-cafe-morning-light-left\",\"wall-fictional-cafe-morning-light-front\",\"window\",2,2.8,1.65,0.65,\"fixed\",\"left\",null,null],[\"opening-fictional-cafe-morning-light-right\",\"wall-fictional-cafe-morning-light-front\",\"window\",7.4,2.2,1.65,0.65,\"fixed\",\"left\",null,null],[\"opening-fictional-cafe-service-redesign-kitchen-passage\",\"wall-fictional-cafe-service-redesign-kitchen-front\",\"passage\",4.4325,3.265,2.065,0,\"none\",\"left\",null,null]],[[\"fixture-fictional-cafe-morning-light-cold-table-reference\",\"level_ground\",4.75,0.25,1.2,0.626,0.8,0,\"new\",\"floor\",\"hoshizaki-rt120mncgml\",\"type-fixture-fictional-cafe-morning-light-cold-table-reference\",\"ホシザキ\",\"RT-120MNCG-ML\",\"cold-worktable-closed\",null,null,null,null,null],[\"fixture-fictional-cafe-morning-light-dish\",\"level_ground\",2.65,0.25,0.6,0.6,0.8,0,\"new\",\"floor\",\"hoshizaki-jwe400tuc\",\"type-fixture-fictional-cafe-morning-light-dish\",\"ホシザキ\",\"JWE-400TUC\",\"dishwasher-undercounter\",null,null,null,null,null],[\"fixture-fictional-cafe-morning-light-display\",\"level_ground\",6.2,0.25,0.485,0.45,1.41,0,\"new\",\"floor\",\"hoshizaki-ssb48dt\",\"type-fixture-fictional-cafe-morning-light-display\",\"ホシザキ\",\"SSB-48DT\",\"showcase-glass\",null,null,null,null,null],[\"fixture-fictional-cafe-morning-light-fridge\",\"level_ground\",0.3,0.25,0.75,0.65,1.91,0,\"new\",\"floor\",\"hoshizaki-hr75bt3\",\"type-fixture-fictional-cafe-morning-light-fridge\",\"ホシザキ\",\"HR-75BT3\",\"fridge-vertical\",null,null,null,null,null],[\"fixture-fictional-cafe-morning-light-m26\",\"level_ground\",0.4,2.4,0.604,0.6,0.558,0,\"new\",\"surface\",\"cimbali-m26dt2cptts-handle600\",\"type-fixture-fictional-cafe-morning-light-m26\",\"ラ・チンバリ\",\"M26-DT/2CPT(TS)\",\"espresso-two-group-static\",null,\"fixture-fictional-cafe-morning-light-prep\",null,null,null],[\"fixture-fictional-cafe-morning-light-mod2\",\"level_ground\",1.25,2.5,0.215,0.405,0.625,0,\"new\",\"surface\",\"cimbali-mod2-empty-hopper\",\"type-fixture-fictional-cafe-morning-light-mod2\",\"ラ・チンバリ\",\"MOD-2 (MAGNUM ON DEMAND)\",\"coffee-grinder-empty-hopper-static\",null,\"fixture-fictional-cafe-morning-light-prep\",null,null,null],[\"fixture-fictional-cafe-morning-light-pickup-table-reference\",\"level_ground\",5.9,3.45,1.5,0.6,0.85,0,\"new\",\"floor\",\"tanico-tre-wt150nb\",\"type-fixture-fictional-cafe-morning-light-pickup-table-reference\",\"タニコー\",\"TRE-WT-150NB\",\"worktable-no-backguard-removable-slat-reference\",null,null,null,null,null],[\"fixture-fictional-cafe-morning-light-prep\",\"level_ground\",0.3,2.4,1.8,0.6,0.85,0,\"new\",\"floor\",\"tanico-tre-wt180nb\",\"type-fixture-fictional-cafe-morning-light-prep\",\"タニコー\",\"TRE-WT-180NB\",\"worktable-open\",null,null,null,null,null],[\"fixture-fictional-cafe-morning-light-seat0-c0n\",\"level_ground\",2.45,6.38,0.39,0.47,0.77,0,\"new\",null,\"ikea-sandsberg-chair-80605430-black\",\"type-fixture-fictional-cafe-morning-light-seat0-c0n\",\"IKEA\",\"SANDSBERG 806.054.30\",null,null,null,null,null,null],[\"fixture-fictional-cafe-morning-light-seat0-c0s\",\"level_ground\",2.45,7.62,0.39,0.47,0.77,180,\"new\",null,\"ikea-sandsberg-chair-80605430-black\",\"type-fixture-fictional-cafe-morning-light-seat0-c0s\",\"IKEA\",\"SANDSBERG 806.054.30\",null,null,null,null,null,null],[\"fixture-fictional-cafe-morning-light-seat0-c1n\",\"level_ground\",2.96,6.38,0.39,0.47,0.77,0,\"new\",null,\"ikea-sandsberg-chair-80605430-black\",\"type-fixture-fictional-cafe-morning-light-seat0-c1n\",\"IKEA\",\"SANDSBERG 806.054.30\",null,null,null,null,null,null],[\"fixture-fictional-cafe-morning-light-seat0-c1s\",\"level_ground\",2.96,7.62,0.39,0.47,0.77,180,\"new\",null,\"ikea-sandsberg-chair-80605430-black\",\"type-fixture-fictional-cafe-morning-light-seat0-c1s\",\"IKEA\",\"SANDSBERG 806.054.30\",null,null,null,null,null,null],[\"fixture-fictional-cafe-morning-light-seat0-t\",\"level_ground\",2.35,6.9,1.1,0.67,0.75,0,\"new\",\"floor\",\"ikea-sandsberg-09420394-black\",\"type-fixture-fictional-cafe-morning-light-seat0-t\",\"IKEA\",\"SANDSBERG 094.203.94\",\"table-light\",null,null,null,null,null],[\"fixture-fictional-cafe-morning-light-seat1-c0n\",\"level_ground\",6.65,5.68,0.39,0.47,0.77,0,\"new\",null,\"ikea-sandsberg-chair-80605430-black\",\"type-fixture-fictional-cafe-morning-light-seat1-c0n\",\"IKEA\",\"SANDSBERG 806.054.30\",null,null,null,null,null,null],[\"fixture-fictional-cafe-morning-light-seat1-c0s\",\"level_ground\",6.65,6.92,0.39,0.47,0.77,180,\"new\",null,\"ikea-sandsberg-chair-80605430-black\",\"type-fixture-fictional-cafe-morning-light-seat1-c0s\",\"IKEA\",\"SANDSBERG 806.054.30\",null,null,null,null,null,null],[\"fixture-fictional-cafe-morning-light-seat1-c1n\",\"level_ground\",7.16,5.68,0.39,0.47,0.77,0,\"new\",null,\"ikea-sandsberg-chair-80605430-black\",\"type-fixture-fictional-cafe-morning-light-seat1-c1n\",\"IKEA\",\"SANDSBERG 806.054.30\",null,null,null,null,null,null],[\"fixture-fictional-cafe-morning-light-seat1-c1s\",\"level_ground\",7.16,6.92,0.39,0.47,0.77,180,\"new\",null,\"ikea-sandsberg-chair-80605430-black\",\"type-fixture-fictional-cafe-morning-light-seat1-c1s\",\"IKEA\",\"SANDSBERG 806.054.30\",null,null,null,null,null,null],[\"fixture-fictional-cafe-morning-light-seat1-t\",\"level_ground\",6.55,6.2,1.1,0.67,0.75,0,\"new\",\"floor\",\"ikea-sandsberg-09420394-black\",\"type-fixture-fictional-cafe-morning-light-seat1-t\",\"IKEA\",\"SANDSBERG 094.203.94\",\"table-light\",null,null,null,null,null],[\"fixture-fictional-cafe-morning-light-seat2-c0n\",\"level_ground\",2.45,9.18,0.39,0.47,0.77,0,\"new\",null,\"ikea-sandsberg-chair-80605430-black\",\"type-fixture-fictional-cafe-morning-light-seat2-c0n\",\"IKEA\",\"SANDSBERG 806.054.30\",null,null,null,null,null,null],[\"fixture-fictional-cafe-morning-light-seat2-c0s\",\"level_ground\",2.45,10.42,0.39,0.47,0.77,180,\"new\",null,\"ikea-sandsberg-chair-80605430-black\",\"type-fixture-fictional-cafe-morning-light-seat2-c0s\",\"IKEA\",\"SANDSBERG 806.054.30\",null,null,null,null,null,null],[\"fixture-fictional-cafe-morning-light-seat2-c1n\",\"level_ground\",2.96,9.18,0.39,0.47,0.77,0,\"new\",null,\"ikea-sandsberg-chair-80605430-black\",\"type-fixture-fictional-cafe-morning-light-seat2-c1n\",\"IKEA\",\"SANDSBERG 806.054.30\",null,null,null,null,null,null],[\"fixture-fictional-cafe-morning-light-seat2-c1s\",\"level_ground\",2.96,10.42,0.39,0.47,0.77,180,\"new\",null,\"ikea-sandsberg-chair-80605430-black\",\"type-fixture-fictional-cafe-morning-light-seat2-c1s\",\"IKEA\",\"SANDSBERG 806.054.30\",null,null,null,null,null,null],[\"fixture-fictional-cafe-morning-light-seat2-t\",\"level_ground\",2.35,9.7,1.1,0.67,0.75,0,\"new\",\"floor\",\"ikea-sandsberg-09420394-black\",\"type-fixture-fictional-cafe-morning-light-seat2-t\",\"IKEA\",\"SANDSBERG 094.203.94\",\"table-light\",null,null,null,null,null],[\"fixture-fictional-cafe-morning-light-seat3-c0n\",\"level_ground\",6.65,8.28,0.39,0.47,0.77,0,\"new\",null,\"ikea-sandsberg-chair-80605430-black\",\"type-fixture-fictional-cafe-morning-light-seat3-c0n\",\"IKEA\",\"SANDSBERG 806.054.30\",null,null,null,null,null,null],[\"fixture-fictional-cafe-morning-light-seat3-c0s\",\"level_ground\",6.65,9.52,0.39,0.47,0.77,180,\"new\",null,\"ikea-sandsberg-chair-80605430-black\",\"type-fixture-fictional-cafe-morning-light-seat3-c0s\",\"IKEA\",\"SANDSBERG 806.054.30\",null,null,null,null,null,null],[\"fixture-fictional-cafe-morning-light-seat3-c1n\",\"level_ground\",7.16,8.28,0.39,0.47,0.77,0,\"new\",null,\"ikea-sandsberg-chair-80605430-black\",\"type-fixture-fictional-cafe-morning-light-seat3-c1n\",\"IKEA\",\"SANDSBERG 806.054.30\",null,null,null,null,null,null],[\"fixture-fictional-cafe-morning-light-seat3-c1s\",\"level_ground\",7.16,9.52,0.39,0.47,0.77,180,\"new\",null,\"ikea-sandsberg-chair-80605430-black\",\"type-fixture-fictional-cafe-morning-light-seat3-c1s\",\"IKEA\",\"SANDSBERG 806.054.30\",null,null,null,null,null,null],[\"fixture-fictional-cafe-morning-light-seat3-t\",\"level_ground\",6.55,8.8,1.1,0.67,0.75,0,\"new\",\"floor\",\"ikea-sandsberg-09420394-black\",\"type-fixture-fictional-cafe-morning-light-seat3-t\",\"IKEA\",\"SANDSBERG 094.203.94\",\"table-light\",null,null,null,null,null],[\"fixture-fictional-cafe-morning-light-sink\",\"level_ground\",1.3,0.25,1.2,0.6,0.8,0,\"new\",\"floor\",\"maruzen-bs2-126n\",\"type-fixture-fictional-cafe-morning-light-sink\",\"マルゼン\",\"BS2-126N\",\"sink-double-no-backguard\",null,null,null,null,null],[\"fixture-fictional-cafe-morning-light-wash\",\"level_ground\",3.4,0.25,0.6,0.45,1.25,0,\"new\",\"floor\",\"maruzen-bshd064h\",\"type-fixture-fictional-cafe-morning-light-wash\",\"マルゼン\",\"BSHD-064H\",\"handwash-dispenser-stand\",null,null,null,null,null],[\"fixture-fictional-cafe-service-redesign-bl005-reference\",\"level_ground\",2.95,3.45,1.2,0.6,1.1,0,\"new\",\"floor\",\"storeexpress-61-830-18-1-white-smalltop-open-h1100\",\"type-fixture-fictional-cafe-service-redesign-bl005-reference\",\"ストア・エキスプレス\",\"61-830-18-1\",\"checkout-smalltop-open-reference\",null,null,null,null,null]],[[\"type-fixture-fictional-cafe-morning-light-cold-table-reference\",1.2,0.626,0.8,0.9,0.1,\"builtin-hoshizaki-rt120mncgml-0.1.2-near-807cd04e8f52\",\"ホシザキ\",\"RT-120MNCG-ML\"],[\"type-fixture-fictional-cafe-morning-light-dish\",0.6,0.6,0.8,0.9,0.1,\"builtin-hoshizaki-jwe400tuc-0.1.2-near-0a858b39a2e2\",\"ホシザキ\",\"JWE-400TUC\"],[\"type-fixture-fictional-cafe-morning-light-display\",0.485,0.45,1.41,0.9,0.1,\"builtin-hoshizaki-ssb48dt-0.1.0-near-b037ca420223\",\"ホシザキ\",\"SSB-48DT\"],[\"type-fixture-fictional-cafe-morning-light-fridge\",0.75,0.65,1.91,0.9,0.1,\"builtin-hoshizaki-hr75bt3-0.1.0-near-705859afede9\",\"ホシザキ\",\"HR-75BT3\"],[\"type-fixture-fictional-cafe-morning-light-m26\",0.604,0.6,0.558,0.9,0.1,\"builtin-cimbali-m26dt2cptts-handle600-0.1.2-near-e3951d04a35c\",\"ラ・チンバリ\",\"M26-DT/2CPT(TS)\"],[\"type-fixture-fictional-cafe-morning-light-mod2\",0.215,0.405,0.625,0.9,0.1,\"builtin-cimbali-mod2-empty-hopper-0.1.1-near-fbb424b1616f\",\"ラ・チンバリ\",\"MOD-2 (MAGNUM ON DEMAND)\"],[\"type-fixture-fictional-cafe-morning-light-pickup-table-reference\",1.5,0.6,0.85,0.9,0.1,\"builtin-tanico-tre-wt150nb-0.1.0-near-3e21cdca239a\",\"タニコー\",\"TRE-WT-150NB\"],[\"type-fixture-fictional-cafe-morning-light-prep\",1.8,0.6,0.85,0.9,0.1,\"builtin-tanico-tre-wt180nb-0.1.0-near-6da7a17a2970\",\"タニコー\",\"TRE-WT-180NB\"],[\"type-fixture-fictional-cafe-morning-light-seat0-c0n\",0.39,0.47,0.77,0.9,0.1,\"builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494\",\"IKEA\",\"SANDSBERG 806.054.30\"],[\"type-fixture-fictional-cafe-morning-light-seat0-c0s\",0.39,0.47,0.77,0.9,0.1,\"builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494\",\"IKEA\",\"SANDSBERG 806.054.30\"],[\"type-fixture-fictional-cafe-morning-light-seat0-c1n\",0.39,0.47,0.77,0.9,0.1,\"builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494\",\"IKEA\",\"SANDSBERG 806.054.30\"],[\"type-fixture-fictional-cafe-morning-light-seat0-c1s\",0.39,0.47,0.77,0.9,0.1,\"builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494\",\"IKEA\",\"SANDSBERG 806.054.30\"],[\"type-fixture-fictional-cafe-morning-light-seat0-t\",1.1,0.67,0.75,0.9,0.1,\"builtin-ikea-sandsberg-09420394-black-0.1.0-near-1cf0bf4f93e2\",\"IKEA\",\"SANDSBERG 094.203.94\"],[\"type-fixture-fictional-cafe-morning-light-seat1-c0n\",0.39,0.47,0.77,0.9,0.1,\"builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494\",\"IKEA\",\"SANDSBERG 806.054.30\"],[\"type-fixture-fictional-cafe-morning-light-seat1-c0s\",0.39,0.47,0.77,0.9,0.1,\"builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494\",\"IKEA\",\"SANDSBERG 806.054.30\"],[\"type-fixture-fictional-cafe-morning-light-seat1-c1n\",0.39,0.47,0.77,0.9,0.1,\"builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494\",\"IKEA\",\"SANDSBERG 806.054.30\"],[\"type-fixture-fictional-cafe-morning-light-seat1-c1s\",0.39,0.47,0.77,0.9,0.1,\"builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494\",\"IKEA\",\"SANDSBERG 806.054.30\"],[\"type-fixture-fictional-cafe-morning-light-seat1-t\",1.1,0.67,0.75,0.9,0.1,\"builtin-ikea-sandsberg-09420394-black-0.1.0-near-1cf0bf4f93e2\",\"IKEA\",\"SANDSBERG 094.203.94\"],[\"type-fixture-fictional-cafe-morning-light-seat2-c0n\",0.39,0.47,0.77,0.9,0.1,\"builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494\",\"IKEA\",\"SANDSBERG 806.054.30\"],[\"type-fixture-fictional-cafe-morning-light-seat2-c0s\",0.39,0.47,0.77,0.9,0.1,\"builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494\",\"IKEA\",\"SANDSBERG 806.054.30\"],[\"type-fixture-fictional-cafe-morning-light-seat2-c1n\",0.39,0.47,0.77,0.9,0.1,\"builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494\",\"IKEA\",\"SANDSBERG 806.054.30\"],[\"type-fixture-fictional-cafe-morning-light-seat2-c1s\",0.39,0.47,0.77,0.9,0.1,\"builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494\",\"IKEA\",\"SANDSBERG 806.054.30\"],[\"type-fixture-fictional-cafe-morning-light-seat2-t\",1.1,0.67,0.75,0.9,0.1,\"builtin-ikea-sandsberg-09420394-black-0.1.0-near-1cf0bf4f93e2\",\"IKEA\",\"SANDSBERG 094.203.94\"],[\"type-fixture-fictional-cafe-morning-light-seat3-c0n\",0.39,0.47,0.77,0.9,0.1,\"builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494\",\"IKEA\",\"SANDSBERG 806.054.30\"],[\"type-fixture-fictional-cafe-morning-light-seat3-c0s\",0.39,0.47,0.77,0.9,0.1,\"builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494\",\"IKEA\",\"SANDSBERG 806.054.30\"],[\"type-fixture-fictional-cafe-morning-light-seat3-c1n\",0.39,0.47,0.77,0.9,0.1,\"builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494\",\"IKEA\",\"SANDSBERG 806.054.30\"],[\"type-fixture-fictional-cafe-morning-light-seat3-c1s\",0.39,0.47,0.77,0.9,0.1,\"builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494\",\"IKEA\",\"SANDSBERG 806.054.30\"],[\"type-fixture-fictional-cafe-morning-light-seat3-t\",1.1,0.67,0.75,0.9,0.1,\"builtin-ikea-sandsberg-09420394-black-0.1.0-near-1cf0bf4f93e2\",\"IKEA\",\"SANDSBERG 094.203.94\"],[\"type-fixture-fictional-cafe-morning-light-sink\",1.2,0.6,0.8,0.9,0.1,\"builtin-maruzen-bs2-126n-0.1.1-near-53d8110509d3\",\"マルゼン\",\"BS2-126N\"],[\"type-fixture-fictional-cafe-morning-light-wash\",0.6,0.45,1.25,0.9,0.1,\"builtin-maruzen-bshd064h-0.1.2-near-f597377f2138\",\"マルゼン\",\"BSHD-064H\"],[\"type-fixture-fictional-cafe-service-redesign-bl005-reference\",1.2,0.6,1.1,0.9,0.1,\"builtin-storeexpress-61-830-18-1-white-smalltop-open-h1100-0.1.0-near-aa53d4ee1900\",\"ストア・エキスプレス\",\"61-830-18-1\"]],[[\"builtin-cimbali-m26dt2cptts-handle600-0.1.2-near-e3951d04a35c\",\"builtin:cimbali-m26dt2cptts-handle600-0.1.2-near-e3951d04a35c\",210868,\"model/gltf-binary\"],[\"builtin-cimbali-mod2-empty-hopper-0.1.1-near-fbb424b1616f\",\"builtin:cimbali-mod2-empty-hopper-0.1.1-near-fbb424b1616f\",42216,\"model/gltf-binary\"],[\"builtin-hoshizaki-hr75bt3-0.1.0-near-705859afede9\",\"builtin:hoshizaki-hr75bt3-0.1.0-near-705859afede9\",268784,\"model/gltf-binary\"],[\"builtin-hoshizaki-jwe400tuc-0.1.2-near-0a858b39a2e2\",\"builtin:hoshizaki-jwe400tuc-0.1.2-near-0a858b39a2e2\",106360,\"model/gltf-binary\"],[\"builtin-hoshizaki-rt120mncgml-0.1.2-near-807cd04e8f52\",\"builtin:hoshizaki-rt120mncgml-0.1.2-near-807cd04e8f52\",104100,\"model/gltf-binary\"],[\"builtin-hoshizaki-ssb48dt-0.1.0-near-b037ca420223\",\"builtin:hoshizaki-ssb48dt-0.1.0-near-b037ca420223\",293728,\"model/gltf-binary\"],[\"builtin-ikea-sandsberg-09420394-black-0.1.0-near-1cf0bf4f93e2\",\"builtin:ikea-sandsberg-09420394-black-0.1.0-near-1cf0bf4f93e2\",147788,\"model/gltf-binary\"],[\"builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494\",\"builtin:ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494\",216456,\"model/gltf-binary\"],[\"builtin-maruzen-bs2-126n-0.1.1-near-53d8110509d3\",\"builtin:maruzen-bs2-126n-0.1.1-near-53d8110509d3\",173480,\"model/gltf-binary\"],[\"builtin-maruzen-bshd064h-0.1.2-near-f597377f2138\",\"builtin:maruzen-bshd064h-0.1.2-near-f597377f2138\",69696,\"model/gltf-binary\"],[\"builtin-storeexpress-61-830-18-1-white-smalltop-open-h1100-0.1.0-near-aa53d4ee1900\",\"builtin:storeexpress-61-830-18-1-white-smalltop-open-h1100-0.1.0-near-aa53d4ee1900\",85952,\"model/gltf-binary\"],[\"builtin-tanico-tre-wt150nb-0.1.0-near-3e21cdca239a\",\"builtin:tanico-tre-wt150nb-0.1.0-near-3e21cdca239a\",70140,\"model/gltf-binary\"],[\"builtin-tanico-tre-wt180nb-0.1.0-near-6da7a17a2970\",\"builtin:tanico-tre-wt180nb-0.1.0-near-6da7a17a2970\",189684,\"model/gltf-binary\"]]]"
+      },
+      "opening": {
+        "id": "opening-fictional-cafe-service-redesign-kitchen-passage",
+        "hostWallId": "wall-fictional-cafe-service-redesign-kitchen-front",
+        "nominalWidthMm": 3265,
+        "heightMm": 2065,
+        "sillFlMm": 0,
+        "toward": "positive-normal",
+        "depthMm": 155
+      },
+      "projectionMm": {
+        "minX": 2800,
+        "minY": 3295,
+        "maxX": 6065,
+        "maxY": 3450
+      },
+      "evaluatedFixtureIds": [
+        "fixture-fictional-cafe-morning-light-cold-table-reference",
+        "fixture-fictional-cafe-morning-light-dish",
+        "fixture-fictional-cafe-morning-light-display",
+        "fixture-fictional-cafe-morning-light-fridge",
+        "fixture-fictional-cafe-morning-light-pickup-table-reference",
+        "fixture-fictional-cafe-morning-light-prep",
+        "fixture-fictional-cafe-morning-light-seat0-t",
+        "fixture-fictional-cafe-morning-light-seat1-t",
+        "fixture-fictional-cafe-morning-light-seat2-t",
+        "fixture-fictional-cafe-morning-light-seat3-t",
+        "fixture-fictional-cafe-morning-light-sink",
+        "fixture-fictional-cafe-morning-light-wash",
+        "fixture-fictional-cafe-service-redesign-bl005-reference"
+      ],
+      "excludedDemolitionFixtureIds": [],
+      "unknownFixtures": [
+        {
+          "fixtureId": "fixture-fictional-cafe-morning-light-m26",
+          "reason": "unsupported-fixture-envelope"
+        },
+        {
+          "fixtureId": "fixture-fictional-cafe-morning-light-mod2",
+          "reason": "unsupported-fixture-envelope"
+        },
+        {
+          "fixtureId": "fixture-fictional-cafe-morning-light-seat0-c0n",
+          "reason": "unsupported-fixture-envelope"
+        },
+        {
+          "fixtureId": "fixture-fictional-cafe-morning-light-seat0-c0s",
+          "reason": "unsupported-fixture-envelope"
+        },
+        {
+          "fixtureId": "fixture-fictional-cafe-morning-light-seat0-c1n",
+          "reason": "unsupported-fixture-envelope"
+        },
+        {
+          "fixtureId": "fixture-fictional-cafe-morning-light-seat0-c1s",
+          "reason": "unsupported-fixture-envelope"
+        },
+        {
+          "fixtureId": "fixture-fictional-cafe-morning-light-seat1-c0n",
+          "reason": "unsupported-fixture-envelope"
+        },
+        {
+          "fixtureId": "fixture-fictional-cafe-morning-light-seat1-c0s",
+          "reason": "unsupported-fixture-envelope"
+        },
+        {
+          "fixtureId": "fixture-fictional-cafe-morning-light-seat1-c1n",
+          "reason": "unsupported-fixture-envelope"
+        },
+        {
+          "fixtureId": "fixture-fictional-cafe-morning-light-seat1-c1s",
+          "reason": "unsupported-fixture-envelope"
+        },
+        {
+          "fixtureId": "fixture-fictional-cafe-morning-light-seat2-c0n",
+          "reason": "unsupported-fixture-envelope"
+        },
+        {
+          "fixtureId": "fixture-fictional-cafe-morning-light-seat2-c0s",
+          "reason": "unsupported-fixture-envelope"
+        },
+        {
+          "fixtureId": "fixture-fictional-cafe-morning-light-seat2-c1n",
+          "reason": "unsupported-fixture-envelope"
+        },
+        {
+          "fixtureId": "fixture-fictional-cafe-morning-light-seat2-c1s",
+          "reason": "unsupported-fixture-envelope"
+        },
+        {
+          "fixtureId": "fixture-fictional-cafe-morning-light-seat3-c0n",
+          "reason": "unsupported-fixture-envelope"
+        },
+        {
+          "fixtureId": "fixture-fictional-cafe-morning-light-seat3-c0s",
+          "reason": "unsupported-fixture-envelope"
+        },
+        {
+          "fixtureId": "fixture-fictional-cafe-morning-light-seat3-c1n",
+          "reason": "unsupported-fixture-envelope"
+        },
+        {
+          "fixtureId": "fixture-fictional-cafe-morning-light-seat3-c1s",
+          "reason": "unsupported-fixture-envelope"
+        }
+      ],
+      "hits": [],
+      "knownIntersectionUnion": {
+        "mm2": 0,
+        "m2": 0,
+        "exactMm2": "0",
+        "exactM2": "0",
+        "exactGridArea": "0"
+      },
+      "knownIntersectionSum": {
+        "mm2": 0,
+        "m2": 0,
+        "exactMm2": "0",
+        "exactM2": "0",
+        "exactGridArea": "0"
+      }
+    }
+  ]
+}

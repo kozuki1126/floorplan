@@ -1,0 +1,140 @@
+{
+  "scope": "separate layout variant planning route sidecar; original manifest/native planningReference retained",
+  "changed": {
+    "guest-to-order": {
+      "old": {
+        "key": "guest-to-order",
+        "label": "注文前横動線",
+        "rectMm": [
+          1450,
+          4200,
+          4200,
+          1250
+        ],
+        "designMinMm": 1250,
+        "source": "架空設計目標・区間内固定外形のみ・避難/作業/アクセシビリティ未認証"
+      },
+      "new": {
+        "key": "guest-to-order",
+        "label": "注文前横動線",
+        "rectMm": [
+          350,
+          5150,
+          5300,
+          1200
+        ],
+        "designMinMm": 1200,
+        "source": "架空設計目標・区間内固定外形のみ・避難/作業/アクセシビリティ未認証"
+      }
+    },
+    "order-queue": {
+      "old": {
+        "key": "order-queue",
+        "label": "持帰り待ち別区間",
+        "rectMm": [
+          350,
+          5500,
+          1450,
+          3200
+        ],
+        "designMinMm": 1450,
+        "source": "架空設計目標・区間内固定外形のみ・避難/作業/アクセシビリティ未認証"
+      },
+      "new": {
+        "key": "order-queue",
+        "label": "持帰り待ち別区間",
+        "rectMm": [
+          350,
+          6350,
+          1450,
+          3200
+        ],
+        "designMinMm": 1450,
+        "source": "架空設計目標・区間内固定外形のみ・避難/作業/アクセシビリティ未認証"
+      }
+    }
+  },
+  "allRoutes": [
+    {
+      "key": "staff-back",
+      "label": "厨房横動線",
+      "rectMm": [
+        0,
+        1000,
+        9000,
+        1250
+      ],
+      "designMinMm": 1250,
+      "source": "架空設計目標・区間内固定外形のみ・避難/作業/アクセシビリティ未認証"
+    },
+    {
+      "key": "guest-main",
+      "label": "入口から中央動線",
+      "rectMm": [
+        4250,
+        4200,
+        1400,
+        7300
+      ],
+      "designMinMm": 1400,
+      "source": "架空設計目標・区間内固定外形のみ・避難/作業/アクセシビリティ未認証"
+    },
+    {
+      "key": "guest-to-order",
+      "label": "注文前横動線",
+      "rectMm": [
+        350,
+        5150,
+        5300,
+        1200
+      ],
+      "designMinMm": 1200,
+      "source": "架空設計目標・区間内固定外形のみ・避難/作業/アクセシビリティ未認証"
+    },
+    {
+      "key": "guest-to-pickup",
+      "label": "受取台前参考動線",
+      "rectMm": [
+        4250,
+        4200,
+        3150,
+        1200
+      ],
+      "designMinMm": 1200,
+      "source": "架空設計目標・区間内固定外形のみ・避難/作業/アクセシビリティ未認証"
+    },
+    {
+      "key": "order-queue",
+      "label": "持帰り待ち別区間",
+      "rectMm": [
+        350,
+        6350,
+        1450,
+        3200
+      ],
+      "designMinMm": 1450,
+      "source": "架空設計目標・区間内固定外形のみ・避難/作業/アクセシビリティ未認証"
+    }
+  ],
+  "additionalReferenceRectsMm": {
+    "staffEastConnectorPlanning": [
+      4250,
+      2250,
+      1400,
+      1950
+    ],
+    "staffWork1200": [
+      2950,
+      2250,
+      1200,
+      1200
+    ],
+    "customerStanding900Planning": [
+      2950,
+      4050,
+      1200,
+      900
+    ]
+  },
+  "unknown": "actual separation, width, movement, door, capacity, support, construction"
+}

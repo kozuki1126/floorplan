@@ -1,0 +1,57 @@
+{
+  "baseSource": [
+    1198,
+    "a59af5dac1c5379f155ef4a21cdfdca5dad1359e0d8f7904d52287cb6e9a4977"
+  ],
+  "candidateSource": [
+    1198,
+    "a59af5dac1c5379f155ef4a21cdfdca5dad1359e0d8f7904d52287cb6e9a4977"
+  ],
+  "baseData": [
+    324,
+    "fa1ba594ddf428e3633f2ec09bfedbcea12435bbe3a6a052c321108e8d2e474d"
+  ],
+  "candidateData": [
+    329,
+    "5d1b60339d3168d60629b6cf223b7aceadc0467400b4b1f25b19c5010b12c7b5"
+  ],
+  "unchangedRequiredLib": {
+    "src/lib/storage.ts": "b3891161b4042d91d0678d9b6e706b1cba278faad0ff3956b415319a1b4e4ae5",
+    "src/lib/operationalReferenceAuditV1.ts": "b6a3f43233cf37b0d151ef0d46e6c84f0a418b192fe824846aa50393cfaf1c3d",
+    "src/lib/operationalReferenceAuditExportV1.ts": "072d739f495ec6312380b866c5ccb5132005c57a08d51a81e599603a0c8f2198",
+    "src/lib/verifiedImportRegistry.ts": "ac85554e046e645436c9800f9dfba11145546da1706b48897d4000a036ed6d8b"
+  },
+  "changedPaths": [
+    {
+      "path": "scripts/operational-reference-audit-v1.localmart-requests.json",
+      "oldSHA256": null,
+      "newSHA256": "7f64c66827bf94139b7039c5f179a0cf77a47adaa430b0ce5d18a26bd9048b7d",
+      "newGit": "17b10c6823a57625dc7580aa2667a74ac7baba57"
+    },
+    {
+      "path": "scripts/operational-reference-audit-v1.test.ts",
+      "oldSHA256": null,
+      "newSHA256": "5fefe3c77d17d669b0a0a91e6896ec9d6d3854d7383dbca5215129e60a9d2d34",
+      "newGit": "21920c72b35fa53f8a1b1fe573144868fbd83787"
+    },
+    {
+      "path": "scripts/operational-reference-audit-v1.ts",
+      "oldSHA256": null,
+      "newSHA256": "1bb1c860b1cb5919aba3678aa754a8474a6e23967e4f48f14fb33c7620812ae2",
+      "newGit": "a02650d754f3e34c86e021fa189e39a196306ed4"
+    },
+    {
+      "path": "scripts/operational-reference-audit-v1.vite.config.ts",
+      "oldSHA256": null,
+      "newSHA256": "59817350be4cfe2a52452bc984de438c5b4b5b3e1ffb23f8901ae2dccb77bd4d",
+      "newGit": "dbf9b3c2d36ffcfbc9732f7445c45ef7e9fb2e2d"
+    },
+    {
+      "path": "scripts/tsconfig.operational-reference-audit-v1.json",
+      "oldSHA256": null,
+      "newSHA256": "077de2049999a0750b09f650deb1a0860625023e2e562f7197ed2508650fdcb7",
+      "newGit": "e77d40ff3bf6ed1b4210210688c8e79bf8adae03"
+    }
+  ],
+  "scope": "standalone CLI scripts only; formatter staged not runtime adopted; no app/browser/registry/ordinary outputs"
+}
