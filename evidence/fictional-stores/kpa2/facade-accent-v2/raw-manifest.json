@@ -1,0 +1,1190 @@
+{
+  "schemaVersion": 1,
+  "terminal": "PASS_V2_B_ONLY_UNDO_BOUNDARY_PRIOR_ACTIVE_RAW_EXACT",
+  "scope": "B-only fresh 180/180, 26 downloads, 7 capture PASS; prior V1 HOLD preserved, no A0/A1 or mobile/adoption",
+  "priorV1RawArchiveManifestGit": "92bedb7fbe5fa8491f1db9b21df35f68a98d91e5",
+  "externalV1Root": "KPA2-accent-v1-actual-1440",
+  "archive": {
+    "sha256": "a6594a4a24492ee94cc2ffdc0fcdb4b2e5812351d5c5cf386debe9f59cdf8915",
+    "bytes": 1171256,
+    "format": "gzip tar with only new unique raw",
+    "parts": [
+      {
+        "path": "evidence/fictional-stores/kpa2/facade-accent-v2/raw-new.tar.gz.part-00",
+        "gitBlob": "69ee6982886eef7365c6057847ebf6e58d138852",
+        "sha256": "c8682d0879e7aff5ae18d0ffffa96c9f0285ea195ff2af158161677309093585",
+        "bytes": 262144,
+        "offset": 0
+      },
+      {
+        "path": "evidence/fictional-stores/kpa2/facade-accent-v2/raw-new.tar.gz.part-01",
+        "gitBlob": "3a5016aee329adbea85ad1d514b5d7393ec9aae7",
+        "sha256": "6d24093dde822301855e3aaf21607601664867dd59d583f863de19ec99387182",
+        "bytes": 262144,
+        "offset": 262144
+      },
+      {
+        "path": "evidence/fictional-stores/kpa2/facade-accent-v2/raw-new.tar.gz.part-02",
+        "gitBlob": "911f664cb23a4ffa8be7ac70ba07f30c4ca1b319",
+        "sha256": "aab3c3ce4d686b198f8130f704c3aedcf1a6056dd576068248dae81e2c12a3a6",
+        "bytes": 262144,
+        "offset": 524288
+      },
+      {
+        "path": "evidence/fictional-stores/kpa2/facade-accent-v2/raw-new.tar.gz.part-03",
+        "gitBlob": "e8a996f5368618ec8f2432229dcfb7e692e697e2",
+        "sha256": "4617f658c5a8f269cd5b4f9677787072f9e9cb5e42cfaddc2f4ccb7206239528",
+        "bytes": 262144,
+        "offset": 786432
+      },
+      {
+        "path": "evidence/fictional-stores/kpa2/facade-accent-v2/raw-new.tar.gz.part-04",
+        "gitBlob": "89aba2af99a0f3c633f89b611362423b8f083e4c",
+        "sha256": "ba73e571eab76bcf65a7dcd4d5213949705d7a9483ace7a5f9928adb8b4e2aef",
+        "bytes": 122680,
+        "offset": 1048576
+      }
+    ],
+    "restore": "restore verified V1 raw archive first; concatenate parts by offset, verify SHA, extract gzip tar; copy external V1 entries to corresponding new raw paths, verify all path SHA+size"
+  },
+  "allRawPathCount": 35,
+  "newArchivePathCount": 6,
+  "externalV1PathCount": 29,
+  "allRawPathRestoreVerified": true,
+  "files": [
+    {
+      "path": "KPA2-accent-v2-undo-boundary-B-1440/01-legacy-facade-control.png",
+      "sha256": "db99d33b79250e922cd9ba751a2bf71be23da59f1238ecc92d939d8367faeaac",
+      "bytes": 296483,
+      "archivePath": "KPA2-accent-v2-undo-boundary-B-1440/01-legacy-facade-control.png"
+    },
+    {
+      "path": "KPA2-accent-v2-undo-boundary-B-1440/02-active-authored-control.png",
+      "sha256": "9948e990c097bb5f9a7489fb19f19fc022974e4d5f3d41ffa5d3231050311cd5",
+      "bytes": 295971,
+      "archivePath": "KPA2-accent-v2-undo-boundary-B-1440/02-active-authored-control.png"
+    },
+    {
+      "path": "KPA2-accent-v2-undo-boundary-B-1440/03-viewer-protection.png",
+      "sha256": "f8bb89a705c78df13c6ed02a26ea0ea9c05a5bb06fb778c43bdc1e860b9b6e5c",
+      "bytes": 319894,
+      "externalV1Path": "KPA2-accent-v1-actual-1440/B/03-viewer-protection.png"
+    },
+    {
+      "path": "KPA2-accent-v2-undo-boundary-B-1440/04-level-lock-protection.png",
+      "sha256": "844c842eefc0fc63161beb5adeb85abe1886539a5eaf7d8e41ac5f44088e6c5e",
+      "bytes": 288645,
+      "externalV1Path": "KPA2-accent-v1-actual-1440/B/04-level-lock-protection.png"
+    },
+    {
+      "path": "KPA2-accent-v2-undo-boundary-B-1440/05-reload-authored-control.png",
+      "sha256": "448ada6f5c7946b94128b6ddd8c2264096526eeb9d090d847e7b6bd1edf5b30f",
+      "bytes": 298888,
+      "archivePath": "KPA2-accent-v2-undo-boundary-B-1440/05-reload-authored-control.png"
+    },
+    {
+      "path": "KPA2-accent-v2-undo-boundary-B-1440/after-active.json",
+      "sha256": "83120d016dafd987866159de119c2a395d1a9e2058220d6c94e6c462d94a8218",
+      "bytes": 68785,
+      "externalV1Path": "KPA2-accent-v1-actual-1440/B/before.json"
+    },
+    {
+      "path": "KPA2-accent-v2-undo-boundary-B-1440/baseline.json",
+      "sha256": "20bfd8b51a16ffcb9d607952f651cffa48b68df7d683ab55833c28a64709831e",
+      "bytes": 68676,
+      "externalV1Path": "KPA2-accent-v1-actual-1440/A0/baseline.json"
+    },
+    {
+      "path": "KPA2-accent-v2-undo-boundary-B-1440/before.dxf",
+      "sha256": "05f3fb52b42c473e6b2a84f10c12a0376bc13337c5f65cbdc334cba35f23371a",
+      "bytes": 76486,
+      "externalV1Path": "KPA2-accent-v1-actual-1440/B/before.dxf"
+    },
+    {
+      "path": "KPA2-accent-v2-undo-boundary-B-1440/before.fixtures.csv",
+      "sha256": "99b2ccdd88e5693b900c350e3c71d02a4ff3378b4a5313ec020cae8c28bbf552",
+      "bytes": 16888,
+      "externalV1Path": "KPA2-accent-v1-actual-1440/A0/before.fixtures.csv"
+    },
+    {
+      "path": "KPA2-accent-v2-undo-boundary-B-1440/before.json",
+      "sha256": "83120d016dafd987866159de119c2a395d1a9e2058220d6c94e6c462d94a8218",
+      "bytes": 68785,
+      "externalV1Path": "KPA2-accent-v1-actual-1440/B/before.json"
+    },
+    {
+      "path": "KPA2-accent-v2-undo-boundary-B-1440/before.specifications.csv",
+      "sha256": "648788b1f613274e87911ab5172b75f8e27d9676be3172e09712728f598054f6",
+      "bytes": 27682,
+      "externalV1Path": "KPA2-accent-v1-actual-1440/A0/before.specifications.csv"
+    },
+    {
+      "path": "KPA2-accent-v2-undo-boundary-B-1440/before.svg",
+      "sha256": "b3c81df38c5eb57e592a773a8308acd9164cf65c4f4ec0d97de622c95391542b",
+      "bytes": 94539,
+      "externalV1Path": "KPA2-accent-v1-actual-1440/B/before.svg"
+    },
+    {
+      "path": "KPA2-accent-v2-undo-boundary-B-1440/before.zones.csv",
+      "sha256": "b06024f04e754acbad003625512e503b313c3f550748694da1743417b86b3ba0",
+      "bytes": 1186,
+      "externalV1Path": "KPA2-accent-v1-actual-1440/A0/before.zones.csv"
+    },
+    {
+      "path": "KPA2-accent-v2-undo-boundary-B-1440/cg-legacy-control.png",
+      "sha256": "1dfcddf0c7659a9d0ccaaef0632869924588fd3ba0b33f1eec6ffedf5e8695b0",
+      "bytes": 288939,
+      "externalV1Path": "KPA2-accent-v1-actual-1440/B/cg-legacy-control.png"
+    },
+    {
+      "path": "KPA2-accent-v2-undo-boundary-B-1440/cg-legacy.glb",
+      "sha256": "f8a2410117c9cfdc70cd7b51972835491bbbb623777380d376666a67ffeabd4c",
+      "bytes": 11016600,
+      "externalV1Path": "KPA2-accent-v1-actual-1440/B/cg-legacy.glb"
+    },
+    {
+      "path": "KPA2-accent-v2-undo-boundary-B-1440/cg-passive-control.png",
+      "sha256": "f495c805f1bc0054bf006a9fa1910acf078321667b06b51a28bc0535ce7bdf24",
+      "bytes": 289799,
+      "archivePath": "KPA2-accent-v2-undo-boundary-B-1440/cg-passive-control.png"
+    },
+    {
+      "path": "KPA2-accent-v2-undo-boundary-B-1440/cg-passive.glb",
+      "sha256": "0af20295deeba17e2c9e00f1c91e401b5d8230c58a282743046e6e0e9b325c37",
+      "bytes": 11016680,
+      "externalV1Path": "KPA2-accent-v1-actual-1440/B/cg-passive.glb"
+    },
+    {
+      "path": "KPA2-accent-v2-undo-boundary-B-1440/disabled.glb",
+      "sha256": "0183e8da59919f16a4d3c95d5385a2e6aa7be0fc1cc24f4478e2183750892903",
+      "bytes": 11027968,
+      "externalV1Path": "KPA2-accent-v1-actual-1440/B/disabled.glb"
+    },
+    {
+      "path": "KPA2-accent-v2-undo-boundary-B-1440/disabled.json",
+      "sha256": "dc8a617a0947d420b6e374ef1fc1117e78c2fc85aaa9676494cdee99370069c5",
+      "bytes": 68676,
+      "externalV1Path": "KPA2-accent-v1-actual-1440/B/draft.json"
+    },
+    {
+      "path": "KPA2-accent-v2-undo-boundary-B-1440/draft.glb",
+      "sha256": "0183e8da59919f16a4d3c95d5385a2e6aa7be0fc1cc24f4478e2183750892903",
+      "bytes": 11027968,
+      "externalV1Path": "KPA2-accent-v1-actual-1440/B/disabled.glb"
+    },
+    {
+      "path": "KPA2-accent-v2-undo-boundary-B-1440/draft.json",
+      "sha256": "dc8a617a0947d420b6e374ef1fc1117e78c2fc85aaa9676494cdee99370069c5",
+      "bytes": 68676,
+      "externalV1Path": "KPA2-accent-v1-actual-1440/B/draft.json"
+    },
+    {
+      "path": "KPA2-accent-v2-undo-boundary-B-1440/locked.json",
+      "sha256": "f5acf18e0b239081f6a40e73a8cd9851b0d966aa34a34cadb3896c4364edbbdc",
+      "bytes": 68784,
+      "externalV1Path": "KPA2-accent-v1-actual-1440/B/locked.json"
+    },
+    {
+      "path": "KPA2-accent-v2-undo-boundary-B-1440/ordinary.glb",
+      "sha256": "34eeeb2adc751bfb9afb28cd633b057c8d8b4a876ee1fd931e93f2a0b4913873",
+      "bytes": 11028104,
+      "externalV1Path": "KPA2-accent-v1-actual-1440/B/ordinary.glb"
+    },
+    {
+      "path": "KPA2-accent-v2-undo-boundary-B-1440/redo-colors.json",
+      "sha256": "dc8a617a0947d420b6e374ef1fc1117e78c2fc85aaa9676494cdee99370069c5",
+      "bytes": 68676,
+      "externalV1Path": "KPA2-accent-v1-actual-1440/B/draft.json"
+    },
+    {
+      "path": "KPA2-accent-v2-undo-boundary-B-1440/redo-disable.json",
+      "sha256": "dc8a617a0947d420b6e374ef1fc1117e78c2fc85aaa9676494cdee99370069c5",
+      "bytes": 68676,
+      "externalV1Path": "KPA2-accent-v1-actual-1440/B/draft.json"
+    },
+    {
+      "path": "KPA2-accent-v2-undo-boundary-B-1440/redo-enable.json",
+      "sha256": "83120d016dafd987866159de119c2a395d1a9e2058220d6c94e6c462d94a8218",
+      "bytes": 68785,
+      "externalV1Path": "KPA2-accent-v1-actual-1440/B/before.json"
+    },
+    {
+      "path": "KPA2-accent-v2-undo-boundary-B-1440/reload-active.json",
+      "sha256": "83120d016dafd987866159de119c2a395d1a9e2058220d6c94e6c462d94a8218",
+      "bytes": 68785,
+      "externalV1Path": "KPA2-accent-v1-actual-1440/B/before.json"
+    },
+    {
+      "path": "KPA2-accent-v2-undo-boundary-B-1440/report.json",
+      "sha256": "bae1efc7300778e0b86ae3955c73adc0727d503b88bd77c59e02d268a6fc0f08",
+      "bytes": 22849,
+      "archivePath": "KPA2-accent-v2-undo-boundary-B-1440/report.json"
+    },
+    {
+      "path": "KPA2-accent-v2-undo-boundary-B-1440/restored.glb",
+      "sha256": "f1aae038942c38b2d374b2c582e44b4fcd3067ef8f459aeeeb43d925cc2cdc41",
+      "bytes": 11027968,
+      "externalV1Path": "KPA2-accent-v1-actual-1440/A0/ordinary.glb"
+    },
+    {
+      "path": "KPA2-accent-v2-undo-boundary-B-1440/restored.json",
+      "sha256": "20bfd8b51a16ffcb9d607952f651cffa48b68df7d683ab55833c28a64709831e",
+      "bytes": 68676,
+      "externalV1Path": "KPA2-accent-v1-actual-1440/A0/baseline.json"
+    },
+    {
+      "path": "KPA2-accent-v2-undo-boundary-B-1440/undo-disable.json",
+      "sha256": "83120d016dafd987866159de119c2a395d1a9e2058220d6c94e6c462d94a8218",
+      "bytes": 68785,
+      "externalV1Path": "KPA2-accent-v1-actual-1440/B/before.json"
+    },
+    {
+      "path": "KPA2-accent-v2-undo-boundary-B-1440/undo-enable.json",
+      "sha256": "dc8a617a0947d420b6e374ef1fc1117e78c2fc85aaa9676494cdee99370069c5",
+      "bytes": 68676,
+      "externalV1Path": "KPA2-accent-v1-actual-1440/B/draft.json"
+    },
+    {
+      "path": "KPA2-accent-v2-undo-boundary-B-1440/undo-lock.json",
+      "sha256": "83120d016dafd987866159de119c2a395d1a9e2058220d6c94e6c462d94a8218",
+      "bytes": 68785,
+      "externalV1Path": "KPA2-accent-v1-actual-1440/B/before.json"
+    },
+    {
+      "path": "KPA2-accent-v2-undo-boundary-B-1440/viewing.json",
+      "sha256": "83120d016dafd987866159de119c2a395d1a9e2058220d6c94e6c462d94a8218",
+      "bytes": 68785,
+      "externalV1Path": "KPA2-accent-v1-actual-1440/B/before.json"
+    },
+    {
+      "path": "KPA2-accent-v2-undo-boundary-B-1440.log",
+      "sha256": "2df45a58ec57dfed8b0adad266b6da4dbf73ebe029673fbceb03c5508440c21f",
+      "bytes": 134,
+      "archivePath": "KPA2-accent-v2-undo-boundary-B-1440.log"
+    }
+  ],
+  "actualReceipt": {
+    "terminal": "PASS_V2_B_ONLY_UNDO_BOUNDARY_PRIOR_ACTIVE_RAW_EXACT",
+    "arm": "B",
+    "width": 1440,
+    "pins": {
+      "source": [
+        1194,
+        "8ef3782bb78269ff5b9ed2374b2f1a1580d6c1ccf02f53b322a8c5924b6b8eec"
+      ],
+      "data": [
+        318,
+        "7f054abdbcabb0e3f5ac7cb02081b0e17832f07088fea8a8676c894384c2b168"
+      ],
+      "dist": [
+        7,
+        "de8c2ae59570c3fe33f1bb2309dba3857b5a8bd76709a976803399d3e62e99aa"
+      ],
+      "index": "004c2457c8c77311c4fe98636be261988c482226c8ec6eaa5396987e8923b9c8"
+    },
+    "inputSHA": "28d550e18ba202a99c0064eac0415dd5b1c18ec9110626aea927bb61039ecbdc",
+    "checks": [
+      {
+        "name": "facade disclosure default closed",
+        "pass": true
+      },
+      {
+        "name": "accent mode control candidate presence",
+        "pass": true
+      },
+      {
+        "name": "authority actual 44px",
+        "pass": true
+      },
+      {
+        "name": "authority native disabled state",
+        "pass": true
+      },
+      {
+        "name": "accent color actual 44px",
+        "pass": true
+      },
+      {
+        "name": "accent color native disabled state",
+        "pass": true
+      },
+      {
+        "name": "facade no horizontal overflow",
+        "pass": true
+      },
+      {
+        "name": "baseline.json exactly one download event",
+        "pass": true
+      },
+      {
+        "name": "import exact source excluding only updatedAt",
+        "pass": true
+      },
+      {
+        "name": "default absent source authority",
+        "pass": true
+      },
+      {
+        "name": "accent mode control candidate presence",
+        "pass": true
+      },
+      {
+        "name": "authority actual 44px",
+        "pass": true
+      },
+      {
+        "name": "authority native disabled state",
+        "pass": true
+      },
+      {
+        "name": "accent color actual 44px",
+        "pass": true
+      },
+      {
+        "name": "accent color native disabled state",
+        "pass": true
+      },
+      {
+        "name": "facade no horizontal overflow",
+        "pass": true
+      },
+      {
+        "name": "intentional frozen-clock rapid two color edits",
+        "pass": true
+      },
+      {
+        "name": "draft.json exactly one download event",
+        "pass": true
+      },
+      {
+        "name": "actual existing color input source-only while off",
+        "pass": true
+      },
+      {
+        "name": "draft.glb exactly one download event",
+        "pass": true
+      },
+      {
+        "name": "draft.glb GLB2",
+        "pass": true
+      },
+      {
+        "name": "draft ordinary filename",
+        "pass": true
+      },
+      {
+        "name": "accent mode control candidate presence",
+        "pass": true
+      },
+      {
+        "name": "authority actual 44px",
+        "pass": true
+      },
+      {
+        "name": "authority native disabled state",
+        "pass": true
+      },
+      {
+        "name": "accent color actual 44px",
+        "pass": true
+      },
+      {
+        "name": "accent color native disabled state",
+        "pass": true
+      },
+      {
+        "name": "facade no horizontal overflow",
+        "pass": true
+      },
+      {
+        "name": "accent mode control candidate presence",
+        "pass": true
+      },
+      {
+        "name": "authority actual 44px",
+        "pass": true
+      },
+      {
+        "name": "authority native disabled state",
+        "pass": true
+      },
+      {
+        "name": "accent color actual 44px",
+        "pass": true
+      },
+      {
+        "name": "accent color native disabled state",
+        "pass": true
+      },
+      {
+        "name": "facade no horizontal overflow",
+        "pass": true
+      },
+      {
+        "name": "before.json exactly one download event",
+        "pass": true
+      },
+      {
+        "name": "before.svg exactly one download event",
+        "pass": true
+      },
+      {
+        "name": "before.dxf exactly one download event",
+        "pass": true
+      },
+      {
+        "name": "before.fixtures.csv exactly one download event",
+        "pass": true
+      },
+      {
+        "name": "before.zones.csv exactly one download event",
+        "pass": true
+      },
+      {
+        "name": "before.specifications.csv exactly one download event",
+        "pass": true
+      },
+      {
+        "name": "ordinary.glb exactly one download event",
+        "pass": true
+      },
+      {
+        "name": "ordinary.glb GLB2",
+        "pass": true
+      },
+      {
+        "name": "ordinary ordinary filename",
+        "pass": true
+      },
+      {
+        "name": "passive button presence include-registered",
+        "pass": true
+      },
+      {
+        "name": "summary 44px include-registered",
+        "pass": true
+      },
+      {
+        "name": "select 44px include-registered",
+        "pass": true
+      },
+      {
+        "name": "legacy 44px include-registered",
+        "pass": true
+      },
+      {
+        "name": "passive 44px include-registered",
+        "pass": true
+      },
+      {
+        "name": "passive enabled iff included include-registered",
+        "pass": true
+      },
+      {
+        "name": "CG no horizontal overflow",
+        "pass": true
+      },
+      {
+        "name": "registered ceiling count",
+        "pass": true
+      },
+      {
+        "name": "cg-legacy.glb exactly one download event",
+        "pass": true
+      },
+      {
+        "name": "cg-legacy.glb GLB2",
+        "pass": true
+      },
+      {
+        "name": "cg-legacy exact CG filename suffix",
+        "pass": true
+      },
+      {
+        "name": "passive button presence include-registered",
+        "pass": true
+      },
+      {
+        "name": "summary 44px include-registered",
+        "pass": true
+      },
+      {
+        "name": "select 44px include-registered",
+        "pass": true
+      },
+      {
+        "name": "legacy 44px include-registered",
+        "pass": true
+      },
+      {
+        "name": "passive 44px include-registered",
+        "pass": true
+      },
+      {
+        "name": "passive enabled iff included include-registered",
+        "pass": true
+      },
+      {
+        "name": "CG no horizontal overflow",
+        "pass": true
+      },
+      {
+        "name": "registered ceiling count",
+        "pass": true
+      },
+      {
+        "name": "cg-passive.glb exactly one download event",
+        "pass": true
+      },
+      {
+        "name": "cg-passive.glb GLB2",
+        "pass": true
+      },
+      {
+        "name": "cg-passive exact CG filename suffix",
+        "pass": true
+      },
+      {
+        "name": "active source only authorized marker/color",
+        "pass": true
+      },
+      {
+        "name": "after-active.json exactly one download event",
+        "pass": true
+      },
+      {
+        "name": "all active exports source exact no writes",
+        "pass": true
+      },
+      {
+        "name": "active ordinary/legacy/passive all distinct from historical",
+        "pass": true
+      },
+      {
+        "name": "prior acquired raw proof unchanged",
+        "pass": true
+      },
+      {
+        "name": "prior original HOLD explicitly retained",
+        "pass": true
+      },
+      {
+        "name": "V1 acquired active raw exact before.json",
+        "pass": true
+      },
+      {
+        "name": "V1 acquired active raw exact before.svg",
+        "pass": true
+      },
+      {
+        "name": "V1 acquired active raw exact before.dxf",
+        "pass": true
+      },
+      {
+        "name": "V1 acquired active raw exact before.fixtures.csv",
+        "pass": true
+      },
+      {
+        "name": "V1 acquired active raw exact before.zones.csv",
+        "pass": true
+      },
+      {
+        "name": "V1 acquired active raw exact before.specifications.csv",
+        "pass": true
+      },
+      {
+        "name": "V1 acquired active raw exact ordinary.glb",
+        "pass": true
+      },
+      {
+        "name": "V1 acquired active raw exact cg-legacy.glb",
+        "pass": true
+      },
+      {
+        "name": "V1 acquired active raw exact cg-passive.glb",
+        "pass": true
+      },
+      {
+        "name": "accent mode control candidate presence",
+        "pass": true
+      },
+      {
+        "name": "authority actual 44px",
+        "pass": true
+      },
+      {
+        "name": "authority native disabled state",
+        "pass": true
+      },
+      {
+        "name": "accent color actual 44px",
+        "pass": true
+      },
+      {
+        "name": "accent color native disabled state",
+        "pass": true
+      },
+      {
+        "name": "facade no horizontal overflow",
+        "pass": true
+      },
+      {
+        "name": "viewing.json exactly one download event",
+        "pass": true
+      },
+      {
+        "name": "viewing native exact no write",
+        "pass": true
+      },
+      {
+        "name": "accent mode control candidate presence",
+        "pass": true
+      },
+      {
+        "name": "authority actual 44px",
+        "pass": true
+      },
+      {
+        "name": "authority native disabled state",
+        "pass": true
+      },
+      {
+        "name": "accent color actual 44px",
+        "pass": true
+      },
+      {
+        "name": "accent color native disabled state",
+        "pass": true
+      },
+      {
+        "name": "facade no horizontal overflow",
+        "pass": true
+      },
+      {
+        "name": "locked.json exactly one download event",
+        "pass": true
+      },
+      {
+        "name": "level lock only source delta, accent protected",
+        "pass": true
+      },
+      {
+        "name": "accent mode control candidate presence",
+        "pass": true
+      },
+      {
+        "name": "authority actual 44px",
+        "pass": true
+      },
+      {
+        "name": "authority native disabled state",
+        "pass": true
+      },
+      {
+        "name": "accent color actual 44px",
+        "pass": true
+      },
+      {
+        "name": "accent color native disabled state",
+        "pass": true
+      },
+      {
+        "name": "facade no horizontal overflow",
+        "pass": true
+      },
+      {
+        "name": "undo-lock.json exactly one download event",
+        "pass": true
+      },
+      {
+        "name": "level-lock Undo restores active source",
+        "pass": true
+      },
+      {
+        "name": "accent mode control candidate presence",
+        "pass": true
+      },
+      {
+        "name": "authority actual 44px",
+        "pass": true
+      },
+      {
+        "name": "authority native disabled state",
+        "pass": true
+      },
+      {
+        "name": "accent color actual 44px",
+        "pass": true
+      },
+      {
+        "name": "accent color native disabled state",
+        "pass": true
+      },
+      {
+        "name": "facade no horizontal overflow",
+        "pass": true
+      },
+      {
+        "name": "disabled.json exactly one download event",
+        "pass": true
+      },
+      {
+        "name": "disable removes marker but retains authored color",
+        "pass": true
+      },
+      {
+        "name": "disabled.glb exactly one download event",
+        "pass": true
+      },
+      {
+        "name": "disabled.glb GLB2",
+        "pass": true
+      },
+      {
+        "name": "disabled ordinary filename",
+        "pass": true
+      },
+      {
+        "name": "disabled effective ordinary exact draft",
+        "pass": true
+      },
+      {
+        "name": "accent mode control candidate presence",
+        "pass": true
+      },
+      {
+        "name": "authority actual 44px",
+        "pass": true
+      },
+      {
+        "name": "authority native disabled state",
+        "pass": true
+      },
+      {
+        "name": "accent color actual 44px",
+        "pass": true
+      },
+      {
+        "name": "accent color native disabled state",
+        "pass": true
+      },
+      {
+        "name": "facade no horizontal overflow",
+        "pass": true
+      },
+      {
+        "name": "undo-disable.json exactly one download event",
+        "pass": true
+      },
+      {
+        "name": "Undo disable exact active",
+        "pass": true
+      },
+      {
+        "name": "accent mode control candidate presence",
+        "pass": true
+      },
+      {
+        "name": "authority actual 44px",
+        "pass": true
+      },
+      {
+        "name": "authority native disabled state",
+        "pass": true
+      },
+      {
+        "name": "accent color actual 44px",
+        "pass": true
+      },
+      {
+        "name": "accent color native disabled state",
+        "pass": true
+      },
+      {
+        "name": "facade no horizontal overflow",
+        "pass": true
+      },
+      {
+        "name": "undo-enable.json exactly one download event",
+        "pass": true
+      },
+      {
+        "name": "Undo enable exact draft",
+        "pass": true
+      },
+      {
+        "name": "accent mode control candidate presence",
+        "pass": true
+      },
+      {
+        "name": "authority actual 44px",
+        "pass": true
+      },
+      {
+        "name": "authority native disabled state",
+        "pass": true
+      },
+      {
+        "name": "accent color actual 44px",
+        "pass": true
+      },
+      {
+        "name": "accent color native disabled state",
+        "pass": true
+      },
+      {
+        "name": "facade no horizontal overflow",
+        "pass": true
+      },
+      {
+        "name": "restored.json exactly one download event",
+        "pass": true
+      },
+      {
+        "name": "Undo color exact original",
+        "pass": true
+      },
+      {
+        "name": "restored.glb exactly one download event",
+        "pass": true
+      },
+      {
+        "name": "restored.glb GLB2",
+        "pass": true
+      },
+      {
+        "name": "restored ordinary filename",
+        "pass": true
+      },
+      {
+        "name": "restored ordinary historical exact",
+        "pass": true
+      },
+      {
+        "name": "accent mode control candidate presence",
+        "pass": true
+      },
+      {
+        "name": "authority actual 44px",
+        "pass": true
+      },
+      {
+        "name": "authority native disabled state",
+        "pass": true
+      },
+      {
+        "name": "accent color actual 44px",
+        "pass": true
+      },
+      {
+        "name": "accent color native disabled state",
+        "pass": true
+      },
+      {
+        "name": "facade no horizontal overflow",
+        "pass": true
+      },
+      {
+        "name": "redo-colors.json exactly one download event",
+        "pass": true
+      },
+      {
+        "name": "Redo grouped two colors exact draft",
+        "pass": true
+      },
+      {
+        "name": "accent mode control candidate presence",
+        "pass": true
+      },
+      {
+        "name": "authority actual 44px",
+        "pass": true
+      },
+      {
+        "name": "authority native disabled state",
+        "pass": true
+      },
+      {
+        "name": "accent color actual 44px",
+        "pass": true
+      },
+      {
+        "name": "accent color native disabled state",
+        "pass": true
+      },
+      {
+        "name": "facade no horizontal overflow",
+        "pass": true
+      },
+      {
+        "name": "redo-enable.json exactly one download event",
+        "pass": true
+      },
+      {
+        "name": "Redo enable independent exact active",
+        "pass": true
+      },
+      {
+        "name": "accent mode control candidate presence",
+        "pass": true
+      },
+      {
+        "name": "authority actual 44px",
+        "pass": true
+      },
+      {
+        "name": "authority native disabled state",
+        "pass": true
+      },
+      {
+        "name": "accent color actual 44px",
+        "pass": true
+      },
+      {
+        "name": "accent color native disabled state",
+        "pass": true
+      },
+      {
+        "name": "facade no horizontal overflow",
+        "pass": true
+      },
+      {
+        "name": "redo-disable.json exactly one download event",
+        "pass": true
+      },
+      {
+        "name": "Redo disable exact draft",
+        "pass": true
+      },
+      {
+        "name": "frozen clock remained during all separate history transitions",
+        "pass": true
+      },
+      {
+        "name": "accent mode control candidate presence",
+        "pass": true
+      },
+      {
+        "name": "authority actual 44px",
+        "pass": true
+      },
+      {
+        "name": "authority native disabled state",
+        "pass": true
+      },
+      {
+        "name": "accent color actual 44px",
+        "pass": true
+      },
+      {
+        "name": "accent color native disabled state",
+        "pass": true
+      },
+      {
+        "name": "facade no horizontal overflow",
+        "pass": true
+      },
+      {
+        "name": "reload-active.json exactly one download event",
+        "pass": true
+      },
+      {
+        "name": "real public native reload roundtrip exact active marker/color",
+        "pass": true
+      },
+      {
+        "name": "source/data/build unchanged",
+        "pass": true
+      },
+      {
+        "name": "original source fixture unchanged",
+        "pass": true
+      },
+      {
+        "name": "no uncaught browser errors",
+        "pass": true
+      }
+    ],
+    "screens": {
+      "01-legacy-facade-control": {
+        "sha256": "db99d33b79250e922cd9ba751a2bf71be23da59f1238ecc92d939d8367faeaac",
+        "bytes": 296483
+      },
+      "02-active-authored-control": {
+        "sha256": "9948e990c097bb5f9a7489fb19f19fc022974e4d5f3d41ffa5d3231050311cd5",
+        "bytes": 295971
+      },
+      "cg-legacy-control": {
+        "sha256": "1dfcddf0c7659a9d0ccaaef0632869924588fd3ba0b33f1eec6ffedf5e8695b0",
+        "bytes": 288939
+      },
+      "cg-passive-control": {
+        "sha256": "f495c805f1bc0054bf006a9fa1910acf078321667b06b51a28bc0535ce7bdf24",
+        "bytes": 289799
+      },
+      "03-viewer-protection": {
+        "sha256": "f8bb89a705c78df13c6ed02a26ea0ea9c05a5bb06fb778c43bdc1e860b9b6e5c",
+        "bytes": 319894
+      },
+      "04-level-lock-protection": {
+        "sha256": "844c842eefc0fc63161beb5adeb85abe1886539a5eaf7d8e41ac5f44088e6c5e",
+        "bytes": 288645
+      },
+      "05-reload-authored-control": {
+        "sha256": "448ada6f5c7946b94128b6ddd8c2264096526eeb9d090d847e7b6bd1edf5b30f",
+        "bytes": 298888
+      }
+    },
+    "screenFailures": {},
+    "screenTerminal": "PASS_SCREEN_CAPTURE_ONLY",
+    "scope": "V2 fresh B-only Undo history; V1 original HOLD remains; no A0/A1 or adoption",
+    "priorRawProofSHA": "383afa0c134c2486594babe62ac552730cc3219a313e38c3ebde4c876e2da55e",
+    "downloads": {
+      "baseline.json": {
+        "sha256": "20bfd8b51a16ffcb9d607952f651cffa48b68df7d683ab55833c28a64709831e",
+        "bytes": 68676,
+        "suggested": "架空店舗｜朝灯珈琲_Morning_Light_2026-12-26.json"
+      },
+      "draft.json": {
+        "sha256": "dc8a617a0947d420b6e374ef1fc1117e78c2fc85aaa9676494cdee99370069c5",
+        "bytes": 68676,
+        "suggested": "架空店舗｜朝灯珈琲_Morning_Light_2026-12-26.json"
+      },
+      "draft.glb": {
+        "sha256": "0183e8da59919f16a4d3c95d5385a2e6aa7be0fc1cc24f4478e2183750892903",
+        "bytes": 11027968,
+        "suggested": "架空店舗｜朝灯珈琲_Morning_Light_2026-12-26.glb"
+      },
+      "before.json": {
+        "sha256": "83120d016dafd987866159de119c2a395d1a9e2058220d6c94e6c462d94a8218",
+        "bytes": 68785,
+        "suggested": "架空店舗｜朝灯珈琲_Morning_Light_2026-12-26.json"
+      },
+      "before.svg": {
+        "sha256": "b3c81df38c5eb57e592a773a8308acd9164cf65c4f4ec0d97de622c95391542b",
+        "bytes": 94539,
+        "suggested": "架空店舗｜朝灯珈琲_Morning_Light_2026-12-26_1階.svg"
+      },
+      "before.dxf": {
+        "sha256": "05f3fb52b42c473e6b2a84f10c12a0376bc13337c5f65cbdc334cba35f23371a",
+        "bytes": 76486,
+        "suggested": "架空店舗｜朝灯珈琲_Morning_Light_2026-12-26_1階.dxf"
+      },
+      "before.fixtures.csv": {
+        "sha256": "99b2ccdd88e5693b900c350e3c71d02a4ff3378b4a5313ec020cae8c28bbf552",
+        "bytes": 16888,
+        "suggested": "架空店舗｜朝灯珈琲_Morning_Light_2026-12-26_1階_fixtures.csv"
+      },
+      "before.zones.csv": {
+        "sha256": "b06024f04e754acbad003625512e503b313c3f550748694da1743417b86b3ba0",
+        "bytes": 1186,
+        "suggested": "架空店舗｜朝灯珈琲_Morning_Light_2026-12-26_1階_zones.csv"
+      },
+      "before.specifications.csv": {
+        "sha256": "648788b1f613274e87911ab5172b75f8e27d9676be3172e09712728f598054f6",
+        "bytes": 27682,
+        "suggested": "架空店舗｜朝灯珈琲_Morning_Light_2026-12-26_1階_fixture-specification-audit.csv"
+      },
+      "ordinary.glb": {
+        "sha256": "34eeeb2adc751bfb9afb28cd633b057c8d8b4a876ee1fd931e93f2a0b4913873",
+        "bytes": 11028104,
+        "suggested": "架空店舗｜朝灯珈琲_Morning_Light_2026-12-26.glb"
+      },
+      "cg-legacy.glb": {
+        "sha256": "f8a2410117c9cfdc70cd7b51972835491bbbb623777380d376666a67ffeabd4c",
+        "bytes": 11016600,
+        "suggested": "架空店舗｜朝灯珈琲_Morning_Light_2026-12-26_CG_include-registered.glb"
+      },
+      "cg-passive.glb": {
+        "sha256": "0af20295deeba17e2c9e00f1c91e401b5d8230c58a282743046e6e0e9b325c37",
+        "bytes": 11016680,
+        "suggested": "架空店舗｜朝灯珈琲_Morning_Light_2026-12-26_CG_include-registered_passive-white.glb"
+      },
+      "after-active.json": {
+        "sha256": "83120d016dafd987866159de119c2a395d1a9e2058220d6c94e6c462d94a8218",
+        "bytes": 68785,
+        "suggested": "架空店舗｜朝灯珈琲_Morning_Light_2026-12-26.json"
+      },
+      "viewing.json": {
+        "sha256": "83120d016dafd987866159de119c2a395d1a9e2058220d6c94e6c462d94a8218",
+        "bytes": 68785,
+        "suggested": "架空店舗｜朝灯珈琲_Morning_Light_2026-12-26.json"
+      },
+      "locked.json": {
+        "sha256": "f5acf18e0b239081f6a40e73a8cd9851b0d966aa34a34cadb3896c4364edbbdc",
+        "bytes": 68784,
+        "suggested": "架空店舗｜朝灯珈琲_Morning_Light_2026-12-26.json"
+      },
+      "undo-lock.json": {
+        "sha256": "83120d016dafd987866159de119c2a395d1a9e2058220d6c94e6c462d94a8218",
+        "bytes": 68785,
+        "suggested": "架空店舗｜朝灯珈琲_Morning_Light_2026-12-26.json"
+      },
+      "disabled.json": {
+        "sha256": "dc8a617a0947d420b6e374ef1fc1117e78c2fc85aaa9676494cdee99370069c5",
+        "bytes": 68676,
+        "suggested": "架空店舗｜朝灯珈琲_Morning_Light_2026-12-26.json"
+      },
+      "disabled.glb": {
+        "sha256": "0183e8da59919f16a4d3c95d5385a2e6aa7be0fc1cc24f4478e2183750892903",
+        "bytes": 11027968,
+        "suggested": "架空店舗｜朝灯珈琲_Morning_Light_2026-12-26.glb"
+      },
+      "undo-disable.json": {
+        "sha256": "83120d016dafd987866159de119c2a395d1a9e2058220d6c94e6c462d94a8218",
+        "bytes": 68785,
+        "suggested": "架空店舗｜朝灯珈琲_Morning_Light_2026-12-26.json"
+      },
+      "undo-enable.json": {
+        "sha256": "dc8a617a0947d420b6e374ef1fc1117e78c2fc85aaa9676494cdee99370069c5",
+        "bytes": 68676,
+        "suggested": "架空店舗｜朝灯珈琲_Morning_Light_2026-12-26.json"
+      },
+      "restored.json": {
+        "sha256": "20bfd8b51a16ffcb9d607952f651cffa48b68df7d683ab55833c28a64709831e",
+        "bytes": 68676,
+        "suggested": "架空店舗｜朝灯珈琲_Morning_Light_2026-12-26.json"
+      },
+      "restored.glb": {
+        "sha256": "f1aae038942c38b2d374b2c582e44b4fcd3067ef8f459aeeeb43d925cc2cdc41",
+        "bytes": 11027968,
+        "suggested": "架空店舗｜朝灯珈琲_Morning_Light_2026-12-26.glb"
+      },
+      "redo-colors.json": {
+        "sha256": "dc8a617a0947d420b6e374ef1fc1117e78c2fc85aaa9676494cdee99370069c5",
+        "bytes": 68676,
+        "suggested": "架空店舗｜朝灯珈琲_Morning_Light_2026-12-26.json"
+      },
+      "redo-enable.json": {
+        "sha256": "83120d016dafd987866159de119c2a395d1a9e2058220d6c94e6c462d94a8218",
+        "bytes": 68785,
+        "suggested": "架空店舗｜朝灯珈琲_Morning_Light_2026-12-26.json"
+      },
+      "redo-disable.json": {
+        "sha256": "dc8a617a0947d420b6e374ef1fc1117e78c2fc85aaa9676494cdee99370069c5",
+        "bytes": 68676,
+        "suggested": "架空店舗｜朝灯珈琲_Morning_Light_2026-12-26.json"
+      },
+      "reload-active.json": {
+        "sha256": "83120d016dafd987866159de119c2a395d1a9e2058220d6c94e6c462d94a8218",
+        "bytes": 68785,
+        "suggested": "架空店舗｜朝灯珈琲_Morning_Light_2026-12-26.json"
+      }
+    },
+    "errors": [],
+    "engine": {
+      "name": "Chromium",
+      "version": "158.0.8127.0",
+      "launchArgs": [
+        "--no-sandbox",
+        "--disable-dev-shm-usage",
+        "--use-angle=swiftshader",
+        "--enable-unsafe-swiftshader"
+      ]
+    }
+  },
+  "imageLibrary": [
+    "libfile_fde3_f-a7b52842cbc88191831a36149f3b2ed9_82339af13d2c81919adf618810d35f9d",
+    "libfile_fde3_f-a0f1980b124c8191a563e2283a44a674_82339af13d2c81919adf618810d35f9d"
+  ]
+}
