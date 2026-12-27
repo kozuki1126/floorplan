@@ -1,0 +1,236 @@
+{
+  "scope": "source-only exact 18 AOP3 archival; no build/browser/adoption",
+  "base": "1f75030a4f62c29c6f79b0807d6c963757d2f941",
+  "sourceCount": [
+    1138,
+    1154
+  ],
+  "sourceDigest": [
+    "71f9811d0fb16a4383becc8b31285b56617667b40b0fd9f98aeecb3410c64244",
+    "4ac8930370d3f44ed72ff93c925d7d825d98cbce92f7ae151b4ad5ddd4368c4c"
+  ],
+  "baseBuild": "69b8ce63c26d3f349c7c005638cb68b0c8afb1f07cb7c4c25cc138c42d063c57",
+  "candidateBuild": "4e833328e686b40f2c9c2a0430effe326995cd460ade1a20a4057b00e4ce1a8b",
+  "delta": {
+    "src/components/ArchitecturalOpeningNativePdfDownload.test.tsx": {
+      "before": "0e7def3eada7aaf88112e1dd9bc4d7b059d77c9db9db51c072b11a365db91000",
+      "after": "e97a90f9cc2c6a98cba7f8ef89357348cbefd952ddc8578700c78e383c55a6d7"
+    },
+    "src/components/ArchitecturalOpeningNativePdfDownload.tsx": {
+      "before": "a2c333edd06eb75313720cfffae94f750a566d7f70b484d17a830bbafc7ed3d5",
+      "after": "cd5898f392af0cf60142d509b512d27d57bf601d17428fc7719a75215b512a5d"
+    },
+    "src/lib/architecturalOpeningMarkDiagnostic.test.ts": {
+      "before": null,
+      "after": "e2a7d5d864be7c9bbf40560679c45b4c055237ebf1829054267552299c858c24"
+    },
+    "src/lib/architecturalOpeningMarkDiagnostic.ts": {
+      "before": null,
+      "after": "ab5dde20e8e74fb4a2936cab85f36cadc397f7e937adf28d36e4505ce41063e4"
+    },
+    "src/lib/architecturalOpeningMarkDiagnosticPdf.ts": {
+      "before": null,
+      "after": "0caf3712f476dcefd56b3b9cd3893f100eb54496ba443a8521b11cd1751e0156"
+    },
+    "src/lib/architecturalOpeningMarkNative.worker.test.ts": {
+      "before": null,
+      "after": "fccabcdce3a7f65589187f478cba5f73451fa54910f9e59d34f3fe2dee382b9b"
+    },
+    "src/lib/architecturalOpeningMarkNative.worker.ts": {
+      "before": null,
+      "after": "5bf20dbfb121ab4427af999f1fc411894a7a1a9935e8fb9535290902e6f6c666"
+    },
+    "src/lib/architecturalOpeningMarkNativeAction.test.ts": {
+      "before": null,
+      "after": "e7f97e6ea3a3054f963755d15d8b271d71d94b9dd9beba2b1dde8b2821c98324"
+    },
+    "src/lib/architecturalOpeningMarkNativeAction.ts": {
+      "before": null,
+      "after": "37d74798869a44ddd2de00d28b47f290fd6ff2a3732a3b747c4a3dc0f05db211"
+    },
+    "src/lib/architecturalOpeningMarkWorkerFactory.ts": {
+      "before": null,
+      "after": "b1e8ac115c4f978099e64778c43fae35287e7266cc7050aa2127c22a8514f66f"
+    },
+    "src/lib/architecturalOpeningMarkWorkerProtocol.ts": {
+      "before": null,
+      "after": "ba38b60e20ba4d76dfff07d9682ce5562ed25093a505304b1edbc4b0da49de31"
+    },
+    "src/lib/openingMarkDiagnosticFixtures/clamp.json": {
+      "before": null,
+      "after": "65f65f6f711ca9c9e8e71ceb4443b11176500bbc1fa1f0b70e7e7f2e9dd819a7"
+    },
+    "src/lib/openingMarkDiagnosticFixtures/dwp-100.json": {
+      "before": null,
+      "after": "c8b04a6edcba7b68a292088a7c56c568abbcc9bd5ffc55f8e9804926c9c0a6e2"
+    },
+    "src/lib/openingMarkDiagnosticFixtures/dwp-50.json": {
+      "before": null,
+      "after": "487106896679dd65cb8fd780713a99d7e8a4bc54aafc5492cdb6b24ca20bd44f"
+    },
+    "src/lib/openingMarkDiagnosticFixtures/e01.json": {
+      "before": null,
+      "after": "c4d17b68f98119f04a4dc83938c0f4af933838680a08829dd023b6df71cccbc8"
+    },
+    "src/lib/openingMarkDiagnosticFixtures/r01-wrapped.json": {
+      "before": null,
+      "after": "99b155668b74117e005eef2facfc25af4c8e82a30acf39d6672d0fc62c7d03ec"
+    },
+    "src/lib/openingMarkDiagnosticFixtures/t300-wrapped.json": {
+      "before": null,
+      "after": "91c81b26693d9fb53281b6883b38bbb8cf02ecfdce8135ccada07aba5a18996b"
+    },
+    "src/lib/openingMarkDiagnosticFixtures/unknown.json": {
+      "before": null,
+      "after": "6c0484d58a59f1fe48ed239541289748cb165883c6dd3e247e9db05ac93668a8"
+    }
+  },
+  "nonSourceParity": {
+    "assets": {
+      "count": 289,
+      "equal": true,
+      "nonidenticalInodeEqualHash": 0
+    },
+    "public": {
+      "count": 6,
+      "equal": true,
+      "nonidenticalInodeEqualHash": 0
+    },
+    "docs": {
+      "count": 221,
+      "equal": true,
+      "nonidenticalInodeEqualHash": 0
+    },
+    "scripts": {
+      "count": 23,
+      "equal": true,
+      "nonidenticalInodeEqualHash": 0
+    },
+    "evidence": {
+      "count": 4575,
+      "equal": true,
+      "nonidenticalInodeEqualHash": 0
+    },
+    "artifacts": {
+      "count": 124,
+      "equal": true,
+      "nonidenticalInodeEqualHash": 0
+    },
+    "benchmarks": {
+      "count": 1,
+      "equal": true,
+      "nonidenticalInodeEqualHash": 0
+    }
+  },
+  "appExportPanelUnchanged": true,
+  "files": [
+    {
+      "path": "src/components/ArchitecturalOpeningNativePdfDownload.test.tsx",
+      "git": "3340261ed8a2d4ffde0a700b5c4fe41aa60d0dd1",
+      "sha256": "e97a90f9cc2c6a98cba7f8ef89357348cbefd952ddc8578700c78e383c55a6d7",
+      "priorSHA256": "0e7def3eada7aaf88112e1dd9bc4d7b059d77c9db9db51c072b11a365db91000"
+    },
+    {
+      "path": "src/components/ArchitecturalOpeningNativePdfDownload.tsx",
+      "git": "cc06e1324f05fe51ee8b29ea9da30e231ed98085",
+      "sha256": "cd5898f392af0cf60142d509b512d27d57bf601d17428fc7719a75215b512a5d",
+      "priorSHA256": "a2c333edd06eb75313720cfffae94f750a566d7f70b484d17a830bbafc7ed3d5"
+    },
+    {
+      "path": "src/lib/architecturalOpeningMarkDiagnostic.test.ts",
+      "git": "f47dff1901982954075d83671714193a599eb971",
+      "sha256": "e2a7d5d864be7c9bbf40560679c45b4c055237ebf1829054267552299c858c24",
+      "priorSHA256": null
+    },
+    {
+      "path": "src/lib/architecturalOpeningMarkDiagnostic.ts",
+      "git": "14991f6f99b5acf599a12a1b4e5c258b40bdce9d",
+      "sha256": "ab5dde20e8e74fb4a2936cab85f36cadc397f7e937adf28d36e4505ce41063e4",
+      "priorSHA256": null
+    },
+    {
+      "path": "src/lib/architecturalOpeningMarkDiagnosticPdf.ts",
+      "git": "6248ee5dbc54c09b9903b50c1b0cce0e25d6539d",
+      "sha256": "0caf3712f476dcefd56b3b9cd3893f100eb54496ba443a8521b11cd1751e0156",
+      "priorSHA256": null
+    },
+    {
+      "path": "src/lib/architecturalOpeningMarkNative.worker.test.ts",
+      "git": "e778bbb63cddc3c301c39082a7cdb988d75ef697",
+      "sha256": "fccabcdce3a7f65589187f478cba5f73451fa54910f9e59d34f3fe2dee382b9b",
+      "priorSHA256": null
+    },
+    {
+      "path": "src/lib/architecturalOpeningMarkNative.worker.ts",
+      "git": "5d4afbaf90fd2c50574013fba5955a6f558bed17",
+      "sha256": "5bf20dbfb121ab4427af999f1fc411894a7a1a9935e8fb9535290902e6f6c666",
+      "priorSHA256": null
+    },
+    {
+      "path": "src/lib/architecturalOpeningMarkNativeAction.test.ts",
+      "git": "af9b1c5236011f9f780f9bdee296d315e66aeef7",
+      "sha256": "e7f97e6ea3a3054f963755d15d8b271d71d94b9dd9beba2b1dde8b2821c98324",
+      "priorSHA256": null
+    },
+    {
+      "path": "src/lib/architecturalOpeningMarkNativeAction.ts",
+      "git": "849f12d9470d65fe25a910ff1817e23a41438281",
+      "sha256": "37d74798869a44ddd2de00d28b47f290fd6ff2a3732a3b747c4a3dc0f05db211",
+      "priorSHA256": null
+    },
+    {
+      "path": "src/lib/architecturalOpeningMarkWorkerFactory.ts",
+      "git": "40544f14a988864a6b40e280db3829852e6e438a",
+      "sha256": "b1e8ac115c4f978099e64778c43fae35287e7266cc7050aa2127c22a8514f66f",
+      "priorSHA256": null
+    },
+    {
+      "path": "src/lib/architecturalOpeningMarkWorkerProtocol.ts",
+      "git": "d53680786fa58cb255b02dda505746bcac5f14fe",
+      "sha256": "ba38b60e20ba4d76dfff07d9682ce5562ed25093a505304b1edbc4b0da49de31",
+      "priorSHA256": null
+    },
+    {
+      "path": "src/lib/openingMarkDiagnosticFixtures/clamp.json",
+      "git": "046a8b418cb077ee2cbf370f9d7d627f7a1e3e49",
+      "sha256": "65f65f6f711ca9c9e8e71ceb4443b11176500bbc1fa1f0b70e7e7f2e9dd819a7",
+      "priorSHA256": null
+    },
+    {
+      "path": "src/lib/openingMarkDiagnosticFixtures/dwp-100.json",
+      "git": "e75d2c2ea67aea54b0442a2cf0e1f3aa138eee38",
+      "sha256": "c8b04a6edcba7b68a292088a7c56c568abbcc9bd5ffc55f8e9804926c9c0a6e2",
+      "priorSHA256": null
+    },
+    {
+      "path": "src/lib/openingMarkDiagnosticFixtures/dwp-50.json",
+      "git": "401b32b9119dcd40ad19a341019dc21d4017a30d",
+      "sha256": "487106896679dd65cb8fd780713a99d7e8a4bc54aafc5492cdb6b24ca20bd44f",
+      "priorSHA256": null
+    },
+    {
+      "path": "src/lib/openingMarkDiagnosticFixtures/e01.json",
+      "git": "e0e9635b705d49be51eca12ff6784f9f183a8c47",
+      "sha256": "c4d17b68f98119f04a4dc83938c0f4af933838680a08829dd023b6df71cccbc8",
+      "priorSHA256": null
+    },
+    {
+      "path": "src/lib/openingMarkDiagnosticFixtures/r01-wrapped.json",
+      "git": "f3e3a28c104bf56d30150c4e5b213f79fc44dc61",
+      "sha256": "99b155668b74117e005eef2facfc25af4c8e82a30acf39d6672d0fc62c7d03ec",
+      "priorSHA256": null
+    },
+    {
+      "path": "src/lib/openingMarkDiagnosticFixtures/t300-wrapped.json",
+      "git": "1a3d5ce0379410edc95a1136723cbc55e2a3a4e9",
+      "sha256": "91c81b26693d9fb53281b6883b38bbb8cf02ecfdce8135ccada07aba5a18996b",
+      "priorSHA256": null
+    },
+    {
+      "path": "src/lib/openingMarkDiagnosticFixtures/unknown.json",
+      "git": "da193959094857cd701eb4e1f5d244da0c3f8c0a",
+      "sha256": "6c0484d58a59f1fe48ed239541289748cb165883c6dd3e247e9db05ac93668a8",
+      "priorSHA256": null
+    }
+  ]
+}

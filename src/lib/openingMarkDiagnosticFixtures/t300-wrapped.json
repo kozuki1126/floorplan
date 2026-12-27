@@ -1,0 +1,498 @@
+{
+  "app": "floorplan",
+  "assets": [],
+  "ceilings": [
+    {
+      "depth": 2.45,
+      "elevation": 2.25,
+      "id": "authored-ceiling",
+      "levelId": "l2",
+      "locked": false,
+      "materialId": "mat_ceiling_white",
+      "name": "登録天井参考",
+      "thickness": 0.12,
+      "width": 2.9,
+      "x": 3.8,
+      "y": 9.15
+    }
+  ],
+  "fixtureTypes": [],
+  "fixtures": [],
+  "levels": [
+    {
+      "elevation": 1.2345,
+      "height": 3.5,
+      "id": "l2",
+      "locked": false,
+      "name": "参考階"
+    }
+  ],
+  "materials": [
+    {
+      "baseColor": "#eee9dd",
+      "category": "wall",
+      "id": "mat_wall_white",
+      "metalness": 0,
+      "name": "壁・白塗装",
+      "opacity": 1,
+      "roughness": 0.86,
+      "textureScale": 1,
+      "unitCostYen": 5600
+    },
+    {
+      "baseColor": "#f5f3ed",
+      "category": "ceiling",
+      "id": "mat_ceiling_white",
+      "metalness": 0,
+      "name": "天井・白",
+      "opacity": 1,
+      "roughness": 0.92,
+      "textureScale": 1,
+      "unitCostYen": 6200
+    },
+    {
+      "baseColor": "#b8895d",
+      "category": "floor",
+      "id": "mat_floor_oak",
+      "metalness": 0.01,
+      "name": "オーク調床",
+      "opacity": 1,
+      "roughness": 0.68,
+      "textureScale": 1.2,
+      "unitCostYen": 8900
+    },
+    {
+      "baseColor": "#bfe8ee",
+      "category": "glass",
+      "id": "mat_glass_clear",
+      "metalness": 0,
+      "name": "透明ガラス",
+      "opacity": 0.28,
+      "roughness": 0.12,
+      "textureScale": 1
+    },
+    {
+      "baseColor": "#b8c2c1",
+      "category": "metal",
+      "id": "mat_metal_steel",
+      "metalness": 0.72,
+      "name": "ステンレス",
+      "opacity": 1,
+      "roughness": 0.28,
+      "textureScale": 1
+    },
+    {
+      "baseColor": "#ded8c5",
+      "category": "wall",
+      "id": "ivory",
+      "metalness": 0,
+      "name": "合成設計アイボリー",
+      "opacity": 1,
+      "roughness": 0.8,
+      "textureScale": 1
+    }
+  ],
+  "obstacles": [],
+  "openings": [
+    {
+      "handing": "left",
+      "height": 2.1,
+      "hostWallId": "interior-wall",
+      "id": "passage",
+      "kind": "passage",
+      "locked": false,
+      "name": "設計通り抜け開口（負形）",
+      "offset": 4.2,
+      "operation": "none",
+      "sillHeight": 0,
+      "width": 1.4
+    },
+    {
+      "handing": "left",
+      "height": 2.1,
+      "hostWallId": "front-wall-authored",
+      "id": "front-passage-authored",
+      "kind": "passage",
+      "locked": false,
+      "name": "登録正面通路・負形",
+      "offset": 1,
+      "operation": "none",
+      "sillHeight": 0,
+      "width": 1.6
+    }
+  ],
+  "project": {
+    "aisleWidth": 1.2,
+    "budgetYen": 15000000,
+    "ceilingHeight": 3.5,
+    "depth": 12,
+    "expectedCustomers": 200,
+    "facade": {
+      "accentColor": "#b9874e",
+      "awningProjection": 0.9,
+      "frameColor": "#24322f",
+      "glassTint": "#9fc8c8",
+      "glassType": "clear-low-e",
+      "materialPreset": "warm-stone",
+      "maximumBayWidth": 1.8,
+      "panelColor": "#ddd8cc",
+      "plinthHeight": 0.32,
+      "preferredBayWidth": 1.5,
+      "signBandHeight": 0.62,
+      "signIllumination": "halo",
+      "signLetterHeight": 0.42,
+      "signText": "STORE",
+      "style": "contemporary",
+      "targetGlazingRatio": 0.62
+    },
+    "floorElevation": 1.2345,
+    "floorFinish": "concrete",
+    "footprint": {
+      "base": {
+        "id": "fps_sdhmp21mhasnj",
+        "regions": [
+          {
+            "holes": [],
+            "id": "fpr_towvru2vossu",
+            "outer": {
+              "id": "fpring_outer_1s6cx901na066j",
+              "points": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 8,
+                  "y": 0
+                },
+                {
+                  "x": 8,
+                  "y": 12
+                },
+                {
+                  "x": 0,
+                  "y": 12
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "coordinateUnit": "m",
+      "levelOverrides": [],
+      "schemaVersion": 4
+    },
+    "frontage": 8,
+    "id": "m11-authored-entrance-reveal-trial",
+    "name": "M11 登録正面壁・原寸入口奥行き合成設計",
+    "notes": "明示合成QA参考案。実測、物理視認、施工、貸主承認なし。既存サンプル/実プロジェクトは変更しない。",
+    "staffCount": 4,
+    "storeType": "apparel",
+    "tenantContext": {
+      "commonAreas": [
+        {
+          "evidence": {
+            "label": "明示合成設計・実施工承認なし",
+            "state": "reference"
+          },
+          "id": "common",
+          "name": "4m共用参考",
+          "polygon": [
+            {
+              "x": 0,
+              "y": 12
+            },
+            {
+              "x": 8,
+              "y": 12
+            },
+            {
+              "x": 8,
+              "y": 16
+            },
+            {
+              "x": 0,
+              "y": 16
+            }
+          ]
+        }
+      ],
+      "coordinateUnit": "m",
+      "edges": [
+        {
+          "endVertexId": "v1",
+          "evidence": {
+            "label": "明示合成設計・実施工承認なし",
+            "state": "reference"
+          },
+          "id": "e0",
+          "owner": "tenant",
+          "role": "unknown",
+          "startVertexId": "v0"
+        },
+        {
+          "endVertexId": "v2",
+          "evidence": {
+            "label": "明示合成設計・実施工承認なし",
+            "state": "reference"
+          },
+          "id": "e1",
+          "owner": "tenant",
+          "role": "unknown",
+          "startVertexId": "v1"
+        },
+        {
+          "endVertexId": "v3",
+          "evidence": {
+            "label": "明示合成設計・実施工承認なし",
+            "state": "reference"
+          },
+          "id": "e2",
+          "owner": "tenant",
+          "role": "mall-front",
+          "startVertexId": "v2"
+        },
+        {
+          "endVertexId": "v0",
+          "evidence": {
+            "label": "明示合成設計・実施工承認なし",
+            "state": "reference"
+          },
+          "id": "e3",
+          "owner": "tenant",
+          "role": "unknown",
+          "startVertexId": "v3"
+        }
+      ],
+      "evidence": {
+        "label": "明示合成設計・実施工承認なし",
+        "state": "reference"
+      },
+      "facilityName": "合成施設",
+      "fixedReferences": [
+        {
+          "bottomFlM": null,
+          "evidence": {
+            "state": "unknown"
+          },
+          "id": "unknown-column",
+          "kind": "column",
+          "name": "未確認柱",
+          "owner": "landlord",
+          "polygon": [
+            {
+              "x": 0.2,
+              "y": 10
+            },
+            {
+              "x": 0.5,
+              "y": 10
+            },
+            {
+              "x": 0.5,
+              "y": 10.3
+            },
+            {
+              "x": 0.2,
+              "y": 10.3
+            }
+          ],
+          "topFlM": null
+        }
+      ],
+      "heightLimits": [],
+      "id": "demo-tenant",
+      "levelId": "l2",
+      "mode": "commercial-tenant",
+      "primaryFrontEdgeId": "e2",
+      "schemaVersion": 1,
+      "unitName": "別設計・開口あり",
+      "utilityHandoffs": [],
+      "vertices": [
+        {
+          "id": "v0",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": "v1",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "id": "v2",
+          "x": 8,
+          "y": 12
+        },
+        {
+          "id": "v3",
+          "x": 0,
+          "y": 12
+        }
+      ]
+    },
+    "tenantFrontageLayouts": [
+      {
+        "coordinateUnit": "mm",
+        "edgeId": "e2",
+        "elements": [
+          {
+            "evidence": {
+              "label": "明示合成設計・実施工承認なし",
+              "state": "reference"
+            },
+            "id": "glass",
+            "kind": "panel",
+            "panelKind": "glass",
+            "rect": {
+              "bottomFlMm": 0,
+              "endStationMm": 1800,
+              "startStationMm": 0,
+              "topFlMm": 2600
+            }
+          },
+          {
+            "evidence": {
+              "label": "M11 合成明示設計・実施工承認なし",
+              "state": "reference"
+            },
+            "id": "opaque-pier",
+            "kind": "panel",
+            "panelKind": "opaque",
+            "rect": {
+              "bottomFlMm": 0,
+              "endStationMm": 2000,
+              "startStationMm": 1800,
+              "topFlMm": 2600
+            }
+          },
+          {
+            "evidence": {
+              "label": "明示合成設計・実施工承認なし",
+              "state": "reference"
+            },
+            "id": "entry",
+            "kind": "entrance",
+            "rect": {
+              "bottomFlMm": 0,
+              "endStationMm": 3600,
+              "startStationMm": 2000,
+              "topFlMm": 2100
+            }
+          },
+          {
+            "evidence": {
+              "label": "明示合成設計・実施工承認なし",
+              "state": "reference"
+            },
+            "id": "above",
+            "kind": "panel",
+            "panelKind": "opaque",
+            "rect": {
+              "bottomFlMm": 2100,
+              "endStationMm": 3600,
+              "startStationMm": 2000,
+              "topFlMm": 2600
+            }
+          },
+          {
+            "evidence": {
+              "label": "明示合成設計・実施工承認なし",
+              "state": "reference"
+            },
+            "id": "opaque",
+            "kind": "panel",
+            "panelKind": "opaque",
+            "rect": {
+              "bottomFlMm": 0,
+              "endStationMm": 8000,
+              "startStationMm": 3600,
+              "topFlMm": 2600
+            }
+          }
+        ],
+        "evidence": {
+          "label": "明示合成設計・実施工承認なし",
+          "state": "reference"
+        },
+        "heightMm": 2600,
+        "id": "m11-front-reveal-compatible",
+        "levelId": "l2",
+        "schemaVersion": 1,
+        "tenantId": "demo-tenant"
+      }
+    ]
+  },
+  "underlays": [],
+  "updatedAt": "2026-12-26T00:00:00.000Z",
+  "version": 4,
+  "verticalConnections": [],
+  "viewSettings": {
+    "exposure": 1.08,
+    "layers": {
+      "annotations": true,
+      "ceilings": false,
+      "fixtures": true,
+      "obstacles": true,
+      "openings": true,
+      "spaces": true,
+      "underlays": true,
+      "walls": true
+    },
+    "projection": "perspective",
+    "sectionBox": {
+      "enabled": false,
+      "maxX": 100,
+      "maxY": 20,
+      "maxZ": 100,
+      "minX": -100,
+      "minY": -1,
+      "minZ": -100
+    },
+    "showEdges": true,
+    "showGrid": true,
+    "showShadows": true,
+    "template": "work"
+  },
+  "walls": [
+    {
+      "baseOffset": 0,
+      "end": {
+        "x": 7,
+        "y": 9
+      },
+      "height": 2.6,
+      "id": "interior-wall",
+      "levelId": "l2",
+      "locked": false,
+      "materialId": "ivory",
+      "name": "設計内装壁",
+      "phase": "new",
+      "start": {
+        "x": 1,
+        "y": 9
+      },
+      "thickness": 0.12
+    },
+    {
+      "baseOffset": 0,
+      "end": {
+        "x": 6.2,
+        "y": 12
+      },
+      "height": 2.6,
+      "id": "front-wall-authored",
+      "levelId": "l2",
+      "locked": false,
+      "materialId": "mat_wall_white",
+      "name": "登録正面壁・合成設計",
+      "phase": "new",
+      "start": {
+        "x": 4.2,
+        "y": 12
+      },
+      "thickness": 0.3
+    }
+  ],
+  "zones": []
+}

@@ -1,0 +1,258 @@
+{
+  "app": "floorplan",
+  "version": 4,
+  "project": {
+    "id": "aop2-registered-dwp-50",
+    "name": "建具表の独立合成検証 50",
+    "storeType": "apparel",
+    "frontage": 6,
+    "depth": 5,
+    "footprint": {
+      "schemaVersion": 4,
+      "coordinateUnit": "m",
+      "base": {
+        "id": "fps_sdhmp21mhasnj",
+        "regions": [
+          {
+            "id": "fpr_towvru2vossu",
+            "outer": {
+              "id": "fpring_outer_1s6cx901na066j",
+              "points": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 6,
+                  "y": 0
+                },
+                {
+                  "x": 6,
+                  "y": 5
+                },
+                {
+                  "x": 0,
+                  "y": 5
+                }
+              ]
+            },
+            "holes": []
+          }
+        ]
+      },
+      "levelOverrides": []
+    },
+    "ceilingHeight": 3.5,
+    "floorElevation": 1.2345,
+    "floorFinish": "concrete",
+    "facade": {
+      "style": "contemporary",
+      "materialPreset": "warm-stone",
+      "glassType": "clear-low-e",
+      "preferredBayWidth": 1.5,
+      "maximumBayWidth": 1.8,
+      "awningProjection": 0.9,
+      "signBandHeight": 0.62,
+      "signText": "STORE",
+      "signIllumination": "halo",
+      "signLetterHeight": 0.42,
+      "plinthHeight": 0.32,
+      "targetGlazingRatio": 0.62,
+      "frameColor": "#24322f",
+      "panelColor": "#ddd8cc",
+      "accentColor": "#b9874e",
+      "glassTint": "#9fc8c8"
+    },
+    "expectedCustomers": 200,
+    "staffCount": 4,
+    "budgetYen": 15000000,
+    "aisleWidth": 1.2,
+    "notes": "合成試験のみ、実施工・規格適合未確認。"
+  },
+  "levels": [
+    {
+      "id": "l2",
+      "name": "参考階",
+      "elevation": 1.2345,
+      "height": 3.5,
+      "locked": false
+    }
+  ],
+  "verticalConnections": [],
+  "zones": [],
+  "walls": [
+    {
+      "id": "interior-wall",
+      "name": "独立合成壁",
+      "levelId": "l2",
+      "start": {
+        "x": 0.5,
+        "y": 2
+      },
+      "end": {
+        "x": 5.5,
+        "y": 2
+      },
+      "thickness": 0.12,
+      "height": 2.6,
+      "baseOffset": 0,
+      "materialId": "ivory",
+      "phase": "new",
+      "locked": false
+    }
+  ],
+  "openings": [
+    {
+      "id": "qa-D01",
+      "name": "入口𠮷🧪",
+      "kind": "door",
+      "hostWallId": "interior-wall",
+      "offset": 1,
+      "width": 0.8,
+      "height": 2.1,
+      "sillHeight": 0,
+      "handing": "left",
+      "operation": "sliding",
+      "locked": false
+    },
+    {
+      "id": "qa-W01",
+      "name": "W01",
+      "kind": "window",
+      "hostWallId": "interior-wall",
+      "offset": 2.5,
+      "width": 0.9,
+      "height": 1.1,
+      "sillHeight": 0.9,
+      "handing": "left",
+      "operation": "fixed",
+      "locked": false
+    },
+    {
+      "id": "qa-P01",
+      "name": "P01",
+      "kind": "passage",
+      "hostWallId": "interior-wall",
+      "offset": 4,
+      "width": 1,
+      "height": 2.1,
+      "sillHeight": 0,
+      "handing": "left",
+      "operation": "none",
+      "locked": false
+    }
+  ],
+  "ceilings": [
+    {
+      "id": "authored-ceiling",
+      "name": "登録天井参考",
+      "levelId": "l2",
+      "x": 3.8,
+      "y": 9.15,
+      "width": 2.9,
+      "depth": 2.45,
+      "elevation": 2.25,
+      "thickness": 0.12,
+      "materialId": "mat_ceiling_white",
+      "locked": false
+    }
+  ],
+  "fixtures": [],
+  "fixtureTypes": [],
+  "obstacles": [],
+  "materials": [
+    {
+      "id": "mat_wall_white",
+      "name": "壁・白塗装",
+      "category": "wall",
+      "baseColor": "#eee9dd",
+      "roughness": 0.86,
+      "metalness": 0,
+      "opacity": 1,
+      "textureScale": 1,
+      "unitCostYen": 5600
+    },
+    {
+      "id": "mat_ceiling_white",
+      "name": "天井・白",
+      "category": "ceiling",
+      "baseColor": "#f5f3ed",
+      "roughness": 0.92,
+      "metalness": 0,
+      "opacity": 1,
+      "textureScale": 1,
+      "unitCostYen": 6200
+    },
+    {
+      "id": "mat_floor_oak",
+      "name": "オーク調床",
+      "category": "floor",
+      "baseColor": "#b8895d",
+      "roughness": 0.68,
+      "metalness": 0.01,
+      "opacity": 1,
+      "textureScale": 1.2,
+      "unitCostYen": 8900
+    },
+    {
+      "id": "mat_glass_clear",
+      "name": "透明ガラス",
+      "category": "glass",
+      "baseColor": "#bfe8ee",
+      "roughness": 0.12,
+      "metalness": 0,
+      "opacity": 0.28,
+      "textureScale": 1
+    },
+    {
+      "id": "mat_metal_steel",
+      "name": "ステンレス",
+      "category": "metal",
+      "baseColor": "#b8c2c1",
+      "roughness": 0.28,
+      "metalness": 0.72,
+      "opacity": 1,
+      "textureScale": 1
+    },
+    {
+      "id": "ivory",
+      "name": "合成設計アイボリー",
+      "category": "wall",
+      "baseColor": "#ded8c5",
+      "roughness": 0.8,
+      "metalness": 0,
+      "opacity": 1,
+      "textureScale": 1
+    }
+  ],
+  "assets": [],
+  "underlays": [],
+  "viewSettings": {
+    "template": "work",
+    "projection": "perspective",
+    "layers": {
+      "spaces": true,
+      "walls": true,
+      "openings": true,
+      "ceilings": false,
+      "fixtures": true,
+      "obstacles": true,
+      "annotations": true,
+      "underlays": true
+    },
+    "sectionBox": {
+      "enabled": false,
+      "minX": -100,
+      "maxX": 100,
+      "minY": -1,
+      "maxY": 20,
+      "minZ": -100,
+      "maxZ": 100
+    },
+    "showShadows": true,
+    "showEdges": true,
+    "showGrid": true,
+    "exposure": 1.08
+  },
+  "updatedAt": "2026-12-26T09:30:00.000Z"
+}
