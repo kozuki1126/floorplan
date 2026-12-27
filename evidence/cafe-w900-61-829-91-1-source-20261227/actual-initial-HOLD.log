@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/tmp/cafe-w900-model-static/build.py", line 107, in <module>
+    for lod in ('near','mid','far'):build(lod)
+                                    ~~~~~^^^^^
+  File "/tmp/cafe-w900-model-static/build.py", line 97, in build
+    assert vol>0,(key,'nonpositive component volume',vol)
+           ^^^^^
+AssertionError: ('Dark_static_markers', 'nonpositive component volume', -1.962992731326129e-10)
+
+Error: script failed, file: '/tmp/cafe-w900-model-static/build.py', exiting.
+Blender 4.3.2
+
+Blender quit

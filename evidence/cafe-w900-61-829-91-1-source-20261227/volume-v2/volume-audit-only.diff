@@ -1,0 +1,52 @@
+--- /tmp/cafe-w900-model-static/build.py	2026-12-27 20:18:13.191603911 +0900
++++ /tmp/cafe-w900-volume-v2/build.py	2026-12-27 20:38:56.110588854 +0900
+@@ -79,8 +79,8 @@
+   mat=bpy.data.materials.new(key);mat.diffuse_color=MAT[key][0];mat.use_nodes=True
+   bs=mat.node_tree.nodes.get('Principled BSDF');bs.inputs['Base Color'].default_value=MAT[key][0];bs.inputs['Metallic'].default_value=MAT[key][1];bs.inputs['Roughness'].default_value=MAT[key][2]
+   mesh=bpy.data.meshes.new(key);mesh.from_pydata(bat.v,[],bat.f);mesh.update();assert not mesh.validate(verbose=False,clean_customdata=False),key
+-  bm=bmesh.new();bm.from_mesh(mesh);bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces));assert all(e.is_manifold for e in bm.edges), (key,'non-manifold edge')
+-  seen=set()
++  bm=bmesh.new();bm.from_mesh(mesh);bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces));assert all(e.is_manifold and e.is_contiguous for e in bm.edges), (key,'non-manifold or inconsistent winding edge')
++  seen=set();marker_count=0;marker_volumes=[]
+   for seed in bm.faces:
+    if seed in seen:continue
+    component=set();stack=[seed]
+@@ -89,12 +89,33 @@
+     if f in component:continue
+     component.add(f);stack.extend(q for e in f.edges for q in e.link_faces if q not in component)
+    seen|=component
+-   # positive signed volume after consistent outward face normals, triangle fan
+-   vol=0.
++   # Translation-invariant signed volume, local reference + Python binary64.
++   # The original Float32 origin-based dot/cross cancelled tiny marker volumes.
++   # No geometry, normals, faces or >0 gate changes. Never reverse or drop a
++   # component merely to pass this audit.
++   verts={v for f in component for v in f.verts}
++   ref=tuple(math.fsum(float(v.co[i]) for v in verts)/len(verts) for i in range(3))
++   terms=[]
+    for f in component:
+-    vv=[v.co for v in f.verts]
+-    for a in range(1,len(vv)-1):vol+=vv[0].dot(vv[a].cross(vv[a+1]))/6.
+-   assert vol>0,(key,'nonpositive component volume',vol)
++    vv=[tuple(float(v.co[i])-ref[i] for i in range(3)) for v in f.verts]
++    ax,ay,az=vv[0]
++    for a in range(1,len(vv)-1):
++     bx,by,bz=vv[a];cx,cy,cz=vv[a+1]
++     terms.append(ax*(by*cz-bz*cy)+ay*(bz*cx-bx*cz)+az*(bx*cy-by*cx))
++   vol=math.fsum(terms)/6.
++   assert vol>0,(key,'nonpositive component volume local binary64',vol,ref)
++   # Independently verify all 36 authored 0.2mm-thick, diameter3.2mm marker
++   # cylinders, not other decorative Dark components. Regular n-gon volume.
++   ext=tuple(max(float(v.co[i])for v in verts)-min(float(v.co[i])for v in verts)for i in range(3))
++   if key==D and abs(ext[0]-.0002)<1e-7 and abs(ext[1]-.0032)<1e-7 and abs(ext[2]-.0032)<1e-7:
++    assert not far
++    ns=8 if near else 4
++    expected=.0002*.5*ns*(.0016**2)*math.sin(2*pi/ns)
++    assert abs(vol-expected)/expected<=.005,(key,'marker volume mismatch',vol,expected,ext,ref)
++    marker_count+=1;marker_volumes.append(vol)
++  if key==D:
++   assert marker_count==(0 if far else 36),(lod,'marker count',marker_count)
++   print(ID,lod,'closed_marker_count',marker_count,'marker_volumes_m3',marker_volumes,flush=True)
+   bm.to_mesh(mesh);bm.free();mesh.update()
+   o=bpy.data.objects.new(key,mesh);bpy.context.collection.objects.link(o);o.data.materials.append(mat)
+   o['assetId']=ID;o['lod']=lod;o['scope']='independent closed reference, no support or operation certification';o.select_set(True)

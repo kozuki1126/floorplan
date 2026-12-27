@@ -1,0 +1,55 @@
+{
+  "status": "STATIC_V2_AUDIT_NUMERICAL_METHOD_FIX_NOT_EXECUTED",
+  "firstHold": {
+    "exit": 23,
+    "sourcePinsPASS": 9,
+    "blenderVersion": "4.3.2",
+    "error": "Dark_static_markers negative origin-based Float32 volume -1.962992731326129e-10 m3",
+    "noOutputFiles": true,
+    "logGit": "7909646e26fb4e60bd5eef4066339435790bacd1"
+  },
+  "sourceDelta": "Only BMesh topology assertion strengthening and numerical local binary64/floating-sum signed-volume audit; exact >0, all geometry/LOD/material unchanged; marker count36 near/mid and theoretical volume check0.5%; no face reversal by audit",
+  "files": {
+    "/tmp/cafe-w900-volume-v2/build.py": {
+      "sha256": "c659f15113bc58831d4ac63a8fb76dd166f85fa5eaf557385b6ebda42ef8c623",
+      "gitBlob": "8593934df6c39cc511b8fab19404af5b7bd21b98"
+    },
+    "/tmp/cafe-w900-volume-v2/volume-audit-only.diff": {
+      "sha256": "b19a8612cc5b1493aa3be88ea4fdb849389e905e389a4790f972dd8ed57119c3",
+      "gitBlob": "7838cebff48a49e1635f0f0b6e4adec12df36ba8"
+    },
+    "/tmp/cafe-w900-volume-v2/static_numeric_repro.py": {
+      "sha256": "1e6f7617b4c0c11476d5e15582d9bd31427a7b465c13a0369a71f8837206171b",
+      "gitBlob": "15d717d79c94dda6d7614b59d8e0ee51c4d88c88"
+    },
+    "/tmp/cafe-w900-volume-v2/static-numeric-receipt.json": {
+      "sha256": "b9d358bcada5295b41ea504e7f9cd0c91e9f9dadd7a89a74a28f6761b3e81873",
+      "gitBlob": "d4806e3191149a75a06b38dcebe1c13172a6cb78"
+    },
+    "/tmp/cafe-w900-volume-v2/first-HOLD.log": {
+      "sha256": "5ad5b4e42710ecd3ba393e0577857aa919af72d461c53c4a9e778cddef7b2ecd",
+      "gitBlob": "7909646e26fb4e60bd5eef4066339435790bacd1"
+    },
+    "/tmp/cafe-w900-model-static/build.py": {
+      "sha256": "ef99a6527d2687765d103e212eb0da1cee0224f0e07c007f4553da971116662f",
+      "gitBlob": "f4a720d88ff1f38a7b346f1fb64eae602fc9d10e"
+    },
+    "/tmp/cafe-w900-model-static/source-manifest.json": {
+      "sha256": "a994c1079bc071b91505f2dc29295d7359a1b358cab228541deca033fe24adff",
+      "gitBlob": "606d06b006136ac2f8ee75b57e5e5e51bb34ca94"
+    },
+    "/tmp/cafe-w900-model-static/verify_model.py": {
+      "sha256": "9ee701472143fecf2781a326ed5e2e23ea59f0e9ea91348ef0daf34b25e1c160",
+      "gitBlob": "8f4cde455c13c62729abd77f169a9da6cebc5ee2"
+    },
+    "/tmp/cafe-w900-model-static/verify.py": {
+      "sha256": "c2a83d5f14decee0e747b5c593b895790e9b2583955766bd70db67176848907e",
+      "gitBlob": "8e8f7d70d9f720673664baf3a12ea496b8991672"
+    },
+    "/tmp/cafe-w900-execution-readiness/material_audit.py": {
+      "sha256": "b2891463a079b4420d972bacc16602df9006987fcd9b2201227c08b2a138e110",
+      "gitBlob": "12c88bd61b35ef57405434a70e9eecb8dcace6fb"
+    }
+  },
+  "nextCommand": "blender -b -t 1 --python-exit-code 23 --python /tmp/cafe-w900-volume-v2/build.py -- /tmp/cafe-w900-model-actual-V2-UNIQUE (only parent exclusive grant), then unchanged verify_model.py and material_audit.py if PASS; no studio until separate grant"
+}

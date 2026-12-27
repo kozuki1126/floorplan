@@ -1,0 +1,15 @@
+.walkthrough-sidecar-panel { min-width: 0; }
+.walkthrough-sidecar-panel summary { min-height: 44px; align-content: center; cursor: pointer; overflow-wrap: anywhere; }
+.walkthrough-sidecar-disclosure > summary > .walkthrough-sidecar-status { display: block; font-size: 11px; }
+.walkthrough-sidecar-body { display: grid; min-width: 0; gap: 8px; }
+.walkthrough-sidecar-body p { margin: 0; overflow-wrap: anywhere; }
+.walkthrough-sidecar-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.walkthrough-sidecar-actions > button.secondary { box-sizing: border-box; min-width: 44px; min-height: 44px; white-space: normal; overflow-wrap: anywhere; }
+.walkthrough-sidecar-actions > button:last-child { grid-column: 1 / -1; }
+.walkthrough-sidecar-title { display: block; overflow-wrap: anywhere; }
+.walkthrough-sidecar-record { display: grid; min-width: 0; gap: 6px; }
+.walkthrough-sidecar-timeline { display: grid; gap: 6px; padding: 0; margin: 0; list-style: none; }
+.walkthrough-sidecar-timeline > li { border: 1px solid #42534f; border-radius: 6px; padding: 8px; min-width: 0; overflow-wrap: anywhere; }
+.walkthrough-shot-heading { display: flex; gap: 4px; justify-content: space-between; flex-wrap: wrap; font-size: 11px; }
+.walkthrough-sidecar-timeline li details { margin: 0; min-width: 0; }
+.walkthrough-sidecar-timeline li summary { font-size: 12px; }
