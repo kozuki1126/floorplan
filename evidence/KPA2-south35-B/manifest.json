@@ -1,0 +1,108 @@
+{
+  "scope": "KPA2 exact passive south35 B-only actual, predeclared 3/4 response genuine HOLD left window dominant edge x38->12, no A1 or AAA visual pass",
+  "archive": "KPA2-E24-south35-B-exact.zip",
+  "archiveBytes": 1499649,
+  "archiveSHA256": "1adef9345edb0b0ad351fdb44ed449677f26ca33011320beb25f7e01af95cbbd",
+  "objects": [
+    {
+      "name": "comparison.json",
+      "bytes": 6781,
+      "sha256": "435311ea02e1efb4954a8958cbfa02b06bc71968456366e079f840588a6191c0"
+    },
+    {
+      "name": "comparison.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "frame-000001.png",
+      "bytes": 1408233,
+      "sha256": "06ebaed9cd40705a88d8d09f6baa6bc4cde5d92c1c05136406c501bdc552f2ab"
+    },
+    {
+      "name": "walkthrough-receipt.json",
+      "bytes": 766976,
+      "sha256": "74b4bb263adfbb0df3f9960e642db5681cc44dbc8a927e1d5e481e65cad94819"
+    },
+    {
+      "name": "E-MUGI-kitchen-front-E24-south35-B-actual.log",
+      "bytes": 268417,
+      "sha256": "a0872ed8e0fa161a1d1fd213e1be822aebc306d9d646ff6f98308bff2e13bfa1"
+    }
+  ],
+  "exactRestoreVerified": true,
+  "parts": [
+    {
+      "name": "KPA2-E24-south35-B-exact.zip.part-000",
+      "offset": 0,
+      "bytes": 200000,
+      "sha256": "a7b35d7e2cfb882df86f7b72ea0295b69f529babb06448d785499caef5c82f59",
+      "git": "3905b52bf97e6f34e107b1561dcba1e3ec833c8d"
+    },
+    {
+      "name": "KPA2-E24-south35-B-exact.zip.part-001",
+      "offset": 200000,
+      "bytes": 200000,
+      "sha256": "de48fbdc160e1ac7944d03e18a3c90b798f01b1d957412163a0af332046c7045",
+      "git": "552f6ff5414449dbee086f0c268ab7487c8fffad"
+    },
+    {
+      "name": "KPA2-E24-south35-B-exact.zip.part-002",
+      "offset": 400000,
+      "bytes": 200000,
+      "sha256": "a8db05446574fe8ec6c63ee8eb34b87a0055b8aa694b4ea5faa3e2bc63fcb222",
+      "git": "dacb635b0f6996803da95057e7643c52a7d15afa"
+    },
+    {
+      "name": "KPA2-E24-south35-B-exact.zip.part-003",
+      "offset": 600000,
+      "bytes": 200000,
+      "sha256": "baeaa5aa9f1a826bd426e51a8bdc41370ffcdf1bcd28b6cda0967a10737616c6",
+      "git": "8d2070e574c7bf3d3cfddaf29daf5c6264ea6476"
+    },
+    {
+      "name": "KPA2-E24-south35-B-exact.zip.part-004",
+      "offset": 800000,
+      "bytes": 200000,
+      "sha256": "bf7f15e1fc3cf7bc3d10fd26f17b10c684e3126c2531831a68bb1e03abfb8bfb",
+      "git": "a4fbfc2551feff2d45a78c588d46d56f52a26562"
+    },
+    {
+      "name": "KPA2-E24-south35-B-exact.zip.part-005",
+      "offset": 1000000,
+      "bytes": 200000,
+      "sha256": "8d704c8cae0b69b802c964d9da06c7b09597358fd366705a1fc0420583391ccb",
+      "git": "dd08de67b166559ce1a5b4c63d51eba75de5ad9a"
+    },
+    {
+      "name": "KPA2-E24-south35-B-exact.zip.part-006",
+      "offset": 1200000,
+      "bytes": 200000,
+      "sha256": "0d4178bf6a3757057b3b8fb99fd67cfa84b2a1c2c62fe3cfaabc1cd865b6936a",
+      "git": "fa2030d801fd463592ba75e2c8348d9d7dd0305c"
+    },
+    {
+      "name": "KPA2-E24-south35-B-exact.zip.part-007",
+      "offset": 1400000,
+      "bytes": 99649,
+      "sha256": "8c9e89a57e99da0b9402e839ee9bae7c3bfcf208a5914ce2837589668128e8b6",
+      "git": "946fbc13e9268cef512555396269e2475347a6a4"
+    }
+  ],
+  "terminal": "HOLD_KPA2_SOUTH35_DAYLIGHT_RESPONSE",
+  "strictResponse": {
+    "passed": 3,
+    "total": 4,
+    "leftWindowDominantEdge": {
+      "locA0": 38,
+      "locB": 12,
+      "maxShift": 2,
+      "ratio": 1.5894189794680251
+    },
+    "visual": "HOLD",
+    "sourceGeometryUnchanged": true
+  },
+  "sourceScenarioGit": "326cc5fc50e6d05f812c72ca9358da6c0bb54c31",
+  "driverGit": "c618e671b1d32e9d4621f1b880366840680a4064",
+  "comparatorGit": "a1f455b2986556b33fa6612c2694dc3637ddd4f3"
+}
