@@ -1,0 +1,238 @@
+{
+  "baseSourceCount": 1194,
+  "baseSourceSHA": "8ef3782bb78269ff5b9ed2374b2f1a1580d6c1ccf02f53b322a8c5924b6b8eec",
+  "stableSourceCount": 1198,
+  "stableSourceSHA": "3bd24bb787673ea143eb69ed808bce170df08276d0db0c3d9b1ce0223145dc4f",
+  "candidateSourceCount": 1203,
+  "candidateSourceSHA": "3add25a23df7b18d7dbc918809098049b28759bc0e32242ffa77de23986d108e",
+  "overlappingPaths": [
+    {
+      "path": "src/App.tsx",
+      "facadeEdits": [
+        [
+          62,
+          62
+        ],
+        [
+          1492,
+          1493
+        ]
+      ],
+      "stableEdits": [
+        [
+          49,
+          49
+        ],
+        [
+          898,
+          898
+        ],
+        [
+          3229,
+          3230
+        ],
+        [
+          3233,
+          3233
+        ],
+        [
+          3239,
+          3239
+        ],
+        [
+          3350,
+          3350
+        ],
+        [
+          3918,
+          3919
+        ]
+      ]
+    },
+    {
+      "path": "src/components/ThreePreview.tsx",
+      "facadeEdits": [
+        [
+          136,
+          136
+        ],
+        [
+          9585,
+          9585
+        ],
+        [
+          9586,
+          9586
+        ],
+        [
+          9588,
+          9589
+        ],
+        [
+          9610,
+          9611
+        ],
+        [
+          9636,
+          9636
+        ],
+        [
+          9974,
+          9974
+        ],
+        [
+          9975,
+          9976
+        ]
+      ],
+      "stableEdits": [
+        [
+          45,
+          46
+        ],
+        [
+          6507,
+          6508
+        ],
+        [
+          6509,
+          6510
+        ]
+      ]
+    },
+    {
+      "path": "src/types.ts",
+      "facadeEdits": [
+        [
+          20,
+          20
+        ],
+        [
+          58,
+          58
+        ]
+      ],
+      "stableEdits": [
+        [
+          844,
+          845
+        ]
+      ]
+    }
+  ],
+  "patchPaths": 17,
+  "binaryFixture": "src/lib/__fixtures__/cgImageOrderActualV1.bin",
+  "rows": {
+    "src/App.tsx": {
+      "old": "18b71beb993556bf80a664120c740f4ea46f8b7eb59d9350216f5385a2a3e3f3",
+      "new": "6a0829997727adda5e15101b1805bfc31bdb8ba2fd8bd0714ce9b65c7365891c",
+      "git": "307bf9963d212ec11dde054133ee42aeb5ae5bb6",
+      "bytes": 257114
+    },
+    "src/components/ExportPanel.test.ts": {
+      "old": "4982f875ea9e1f29404c5e387e9bf5b705f0f7e98798db8873e9a25f9da23c8f",
+      "new": "9ff45cb60488c8d97acd798cf1e8d509b4e8dd36e8d5aa459fafa2361100e0a2",
+      "git": "fb7aa2488f06017e9ac6bdfbdad190ed15dd671d",
+      "bytes": 18212
+    },
+    "src/components/ExportPanel.tsx": {
+      "old": "91f1f064504b3de6eae6f7dc1269ce79b9814b9f579f72189ed2b422a57e674f",
+      "new": "d67b184fa64981b4fa30a9919e025e7fd440068ddde11cc93dd740e6da768fcc",
+      "git": "69d9726fac0c6ab92ccf78d5ee2f0db128364f91",
+      "bytes": 36069
+    },
+    "src/components/ThreePreview.tsx": {
+      "old": "19ec2bd27206ed646b18ea458591676ba31d8e5915ddffbbc743f40ed8efffc6",
+      "new": "1ea6ce766d4716d8919887203314c23af8e189226db001974e03c929ec14da0a",
+      "git": "b6ba87a95d6bdf036efb52fa0387960d3f1fa78e",
+      "bytes": 1421392
+    },
+    "src/components/WalkthroughProductionPackageExportControl.test.tsx": {
+      "old": null,
+      "new": "6d615a72cae217872b0a9af3bbfd64a673f250f7bb2fcb6e9fbc155e78227677",
+      "git": "f248f879c35b60d028d51c4e8367d831109edef2",
+      "bytes": 2660
+    },
+    "src/components/WalkthroughProductionPackageExportControl.tsx": {
+      "old": null,
+      "new": "9f37b25d28630eb1a6a71cc94ea99dd8d321b60df1101818f19a4a66f3f0ab1e",
+      "git": "c003f58d5605c8a2743c4a6aa53a1e06b68561ff",
+      "bytes": 2990
+    },
+    "src/lib/__fixtures__/cgImageOrderActualV1.bin": {
+      "old": null,
+      "new": "29f549e76355a77ec27b6bffed2e0a47adf4d7ab951882ddd07bb69e0abeb68f",
+      "git": "864ba71b03dcf59c0acaaffa38784a89eeede504",
+      "bytes": 291228
+    },
+    "src/lib/cgGlbExportContract.test.ts": {
+      "old": "335d1693f7240de9214fefe129ae5301725f83b8b84447ca3933c28059dbcb77",
+      "new": "d8b8f98a59fa3b5b76139649c5c1963b20afba58f3ec059a172bbf9d7d1c5745",
+      "git": "3bfbca15699c8e2e734f8bbde3413f149b33035d",
+      "bytes": 4599
+    },
+    "src/lib/cgGlbExportContract.ts": {
+      "old": "ae9e8c20852abeb7a4120647b6cb178d89ec8ff39767e51e5d28fce04eb480b1",
+      "new": "9d15c2187fbf3c3ed3c7b383246ab6d88c9ce0b64413b91af083b480f4ed74e6",
+      "git": "778cac7d1dafbdeda176bab28eed51b2253fb484",
+      "bytes": 4145
+    },
+    "src/lib/cgGlbStableImageOrderV1.test.ts": {
+      "old": null,
+      "new": "17b82c9e8e32916773a5089b86084e5c775c8e63a6bf2eeae51595ef42454bb7",
+      "git": "f4adfc223065020569dbc9a6223fa9df5c06bcb5",
+      "bytes": 11934
+    },
+    "src/lib/cgGlbStableImageOrderV1.ts": {
+      "old": null,
+      "new": "085bc3fa21b64052e48a9fbc0726191dac6432ac08dfc641f5121a75636c90c1",
+      "git": "2da161404bd4b4efc4f530d0f60184165600efa7",
+      "bytes": 10053
+    },
+    "src/lib/useWalkthroughProductionPackageAppSession.test.ts": {
+      "old": null,
+      "new": "080916082c1847c3cd3d91654d5a40cca1936fa6da905a02ec2f94b8461ed84a",
+      "git": "333602986644eb25a670f241d547271d3de0911c",
+      "bytes": 7493
+    },
+    "src/lib/useWalkthroughProductionPackageAppSession.ts": {
+      "old": null,
+      "new": "f39e989e135f1d44429522b4aba8a8e21761e7453ab0adc12b4f9d684cd88c08",
+      "git": "085d53fec307002bc9634bc33cad6b477b8977bc",
+      "bytes": 6928
+    },
+    "src/lib/useWalkthroughSidecarAppSession.test.ts": {
+      "old": "e9ef313c461e304b557d9b509db4552455ff21d70ad43dba90403a7ceae7d612",
+      "new": "7bcd4452c09e11db5ed97e1aeced7509971ea53beee4746bf86fb621c9c8da61",
+      "git": "1e650413066d5a62017c379dfd26be790b1e855c",
+      "bytes": 3896
+    },
+    "src/lib/useWalkthroughSidecarAppSession.ts": {
+      "old": "15868e55609e4bc17d50d93fe671992d5411a49b07d8ca31bf0d73e8808a3c33",
+      "new": "928a76d959a97aeb020c537013422680cdcb21dd872e8bb1f4d329045fb703ee",
+      "git": "46424bc09321b52ce716bf07d021a925bf8e2d85",
+      "bytes": 8838
+    },
+    "src/lib/walkthroughProductionPackageV1.test.ts": {
+      "old": null,
+      "new": "238375f6b0d49e7b1c2e0c44238e5800ad300523a55da4b7193d561f696f6382",
+      "git": "10fa89690cf5c1da0e3e36a4f8eb52b2390ee5dd",
+      "bytes": 21201
+    },
+    "src/lib/walkthroughProductionPackageV1.ts": {
+      "old": null,
+      "new": "9457ac0ef56aa2ea94d861a98b5ef0a87198cbfe4259dc3bc17d82c28f14a67a",
+      "git": "13b0fb0c52079e766927471bdaedd04230c15c41",
+      "bytes": 18655
+    },
+    "src/types.ts": {
+      "old": "5cf60daaa63e0397cf852f844057a41d8df94afa6eefa5f13665ffad76022d60",
+      "new": "135d065435479b82c80847036abebd9d637a876e7c6836d39d6f65a3c436a0d4",
+      "git": "853c37f2e56eadad07904d2f0077422ac292db24",
+      "bytes": 28579
+    }
+  },
+  "patchSHA": "79e5374f4af966f235090038debe07a8b6cee78c77f096e9a326c6a13eeda633",
+  "patchGit": "178c8332c756b1f7ceb7e8f0eb3f4acf33c1f19f",
+  "scope": "source-only exact base adopted facade V2 + previous stable W5 runtime candidate. 3 overlapping source paths have disjoint byte-preserved line spans, no conflict, apply-check PASS. Separate exact binary fixture. No tests/build/browser."
+}
