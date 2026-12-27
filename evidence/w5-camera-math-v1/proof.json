@@ -1,0 +1,68 @@
+{
+  "scope": "independent W5 source-bound camera math only, source-only candidate, no app changes/render/audio/video",
+  "rows": {
+    "scripts/walkthrough_camera_math_v1.py": {
+      "sha256": "276178e44df811f3e8e4c42ccee108d3e960d9ea4c5c728fa5351d6944585386",
+      "git": "bb72888ee3386b18adaaa8679a3e3a56e1e43291"
+    },
+    "scripts/test_walkthrough_camera_math_v1.py": {
+      "sha256": "5b4af8097dfea109725330995a1d56277f19d02a92467b811681b6834450e654",
+      "git": "f0f52d855af5b736885258ac943dca301aa44df1"
+    },
+    "evidence/w5-camera-math-v1/cafe-source-math-summary.json": {
+      "sha256": "29b571b1a0ceaa8e5f3091923d83b19f9677f534dd9d691aa5502ef070518bb8",
+      "git": "0f1d05b6c7dcadcadaa08479a4190fc6e3d846b1"
+    },
+    "evidence/w5-camera-math-v1/unit.log": {
+      "sha256": "9b289329b559828757174270f5d30c5ed28b470707eaca1c53a988c576f1b046",
+      "git": "e5889f833322266563ba75994814c3b5071da3c6"
+    }
+  },
+  "dependencies": {
+    "preflight": "a4efe57a530ad1674aca09fc26564eb74ac2e49d",
+    "preflightTests": "23d292122bfdabbdb596d7e9c48cb208746ca1d6",
+    "ledger": "39cac687f4b9ced7c7951afae5c31ccd286fa546"
+  },
+  "actualSource": {
+    "nativePath": "/tmp/W5b-recovered-inputs/cafe.floorplan.json",
+    "nativeSha": "e95789f17a4b1c99762decba0dc460683cb89130fa88758569343e4a370fd2b7",
+    "canonicalSourceGit": "26f623777b393b7fe5c738a194c1520bc7fb53a3",
+    "canonicalSourceSHA": "540e8848632bf3cd45e7df611b5dc7defd509e32ffb358ffab8bafac4586f098",
+    "sidecarPath": "/tmp/W5b-recovered-inputs/cafe-walkthrough-plan-v1.json",
+    "sidecarSHA": "5da23bda04620c8c09cd69def4f32be74ea65f95ecd66843d2ae18fa657f98a5",
+    "oldCafeMathGit": "7ee6c5b884cf3048e7f209f12987e6c415765d0c",
+    "oldCafeMathSHA": "d073736898556920de0bf4877d3cac0a1b280c1f37124268574dbc7410fba41c",
+    "oldMugiMathSHA": "f5f7f7d883492ec605619fb745216199c46825722adf6d9d87ccde58aedf8e86",
+    "full312PoseSetGit": "9f8916583a59fa8a28f0310ea5d03d40386a9560",
+    "poseSetSHA": "c5a476416dea7b7e18318b65b546c2c7ee976ff10abfa284a9075cae75c7a982",
+    "framesSHA": "7b161b8397ccce2834ad442a638278602d82b5a1d75eff0bf9dbe40b84c1e5a8",
+    "oldSamplerComparison": {
+      "sourceGit": "7ee6c5b884cf3048e7f209f12987e6c415765d0c",
+      "frames": 312,
+      "maxPositionDeltaM": 5.314852260756684e-13,
+      "maxForwardUnitVectorDelta": 8.223122434376281e-13,
+      "scope": "camera math only; not old renderer/quality/collision proof"
+    }
+  },
+  "test": {
+    "terminal": "PASS",
+    "count": 11,
+    "scope": "in-memory read-only tests all; synthetic W5 job math only; original restored CAFÉ source math separate; old actual 320 mismatched ZIP/direct raw cannot create job"
+  },
+  "commands": [
+    "materialize 3 dependency/source modules + 2 test modules into private /tmp/W5-camera-math-v1; canonical source Git26f623… to /tmp/W5b-recovered-inputs/cafe-canonical-source.json; old reviewed math Git7ee6c5b… to /tmp/W5-camera-math-v1/old-cafe-path.py",
+    "FLOORPLAN_CAFE_MATH_DIR=/tmp/W5b-recovered-inputs FLOORPLAN_OLD_CAFE_PATH=/tmp/W5-camera-math-v1/old-cafe-path.py FLOORPLAN_W5_HISTORICAL_320=/tmp/W5b-PASSIVE-v3-320-B-mobile-stay-three-v8/B python -B test_walkthrough_camera_math_v1.py",
+    "python -B walkthrough_camera_math_v1.py --mode source-math-only --native-json /tmp/W5b-recovered-inputs/cafe.floorplan.json --canonical-source-json /tmp/W5b-recovered-inputs/cafe-canonical-source.json --sidecar /tmp/W5b-recovered-inputs/cafe-walkthrough-plan-v1.json --expected-native-json-sha256 e95789f17a4b1c99762decba0dc460683cb89130fa88758569343e4a370fd2b7 --expected-source-sha256 540e8848632bf3cd45e7df611b5dc7defd509e32ffb358ffab8bafac4586f098 --expected-sidecar-sha256 5da23bda04620c8c09cd69def4f32be74ea65f95ecd66843d2ae18fa657f98a5",
+    "job mode additionally requires --preflight exact receipt --expected-preflight-sha256 external --expected-job-fingerprint external; no old mismatched package accepted"
+  ],
+  "authority": {
+    "rendererAdmission": false,
+    "videoAdmission": false,
+    "packageAdmission": false,
+    "collision": "not assessed",
+    "door": "identity only, physical state not assessed",
+    "quality": "not assessed",
+    "crossPlatformBytes": "not certified; same-runtime deterministic rounded math"
+  },
+  "dataPinNotice": "prospective scripts archived under evidence first, existing data318 and app source unchanged"
+}

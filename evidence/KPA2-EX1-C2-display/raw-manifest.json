@@ -1,0 +1,1784 @@
+{
+  "schemaVersion": 1,
+  "terminal": "HOLD_C2_DISPLAY_ONLY",
+  "scope": "C2 display-only actual A0/B/A1, 48/54, no render, source unchanged, C1 original2DN HOLD preserved",
+  "rawPathCount": 11,
+  "uniqueObjects": 8,
+  "exactRestoreVerified": true,
+  "archive": {
+    "sha256": "bab8cdfb0039b6782d31761b4cf32d3ce9c26c3c712641bb123266897804a916",
+    "bytes": 1113800,
+    "parts": [
+      {
+        "path": "evidence/KPA2-EX1-C2-display/raw-cas.tar.gz.part-00",
+        "offset": 0,
+        "bytes": 262144,
+        "sha256": "9f797d025130c867096a99f4af9acbb05f570be2764f0b5c12da92436b130361",
+        "gitBlob": "1d115949f5cd4301226cd8faeae5483dbf1273bc"
+      },
+      {
+        "path": "evidence/KPA2-EX1-C2-display/raw-cas.tar.gz.part-01",
+        "offset": 262144,
+        "bytes": 262144,
+        "sha256": "d09766d13f16cbef553898b69b4eac6fdebcc6f5b10606176dd697079bb9d1cd",
+        "gitBlob": "a075da1e58361643e97a909d90ed0d5b0adfe590"
+      },
+      {
+        "path": "evidence/KPA2-EX1-C2-display/raw-cas.tar.gz.part-02",
+        "offset": 524288,
+        "bytes": 262144,
+        "sha256": "83ebb3965b5d5012aa17ac42df6359aee0c867058df6446aed575947a5d818ca",
+        "gitBlob": "49da95cfd8179d5ead28ec8a82ed77c581912a01"
+      },
+      {
+        "path": "evidence/KPA2-EX1-C2-display/raw-cas.tar.gz.part-03",
+        "offset": 786432,
+        "bytes": 262144,
+        "sha256": "423786e66f07d6f65bb277702fa90a2966a0a8981e11ec54987dc61693d7d632",
+        "gitBlob": "749ef1cc08b9baf1f1d6863ba1ed77b2240d8507"
+      },
+      {
+        "path": "evidence/KPA2-EX1-C2-display/raw-cas.tar.gz.part-04",
+        "offset": 1048576,
+        "bytes": 65224,
+        "sha256": "fed3db831a46822356877b8faf97d9e548001664cbc938f0749087bf2d4c67d9",
+        "gitBlob": "8f910413aeb10368901ff82d3abc69aabf926820"
+      }
+    ],
+    "restore": "cat parts by ascending offset, verify SHA, extract gzip tar; materialize each named raw path from objects/<SHA>, verify all path/bytes/hash"
+  },
+  "paths": [
+    {
+      "path": "A0/display.png",
+      "sha256": "d702e268bfa47b937efa7ac4b85d4c9bd26bc3491d551b756d9684dc8b4f8594",
+      "bytes": 540091,
+      "object": "objects/d702e268bfa47b937efa7ac4b85d4c9bd26bc3491d551b756d9684dc8b4f8594"
+    },
+    {
+      "path": "A0/receipt.json",
+      "sha256": "b2a412773f51563108b8e094edd87704abac1e878ff93f85286ca47d89662a7e",
+      "bytes": 1246,
+      "object": "objects/b2a412773f51563108b8e094edd87704abac1e878ff93f85286ca47d89662a7e"
+    },
+    {
+      "path": "A0.log",
+      "sha256": "37e1d2f152a0de9e763c8f947591fc6e587ab6dd9ae72b367c3e7c5b14ce3687",
+      "bytes": 28,
+      "object": "objects/37e1d2f152a0de9e763c8f947591fc6e587ab6dd9ae72b367c3e7c5b14ce3687"
+    },
+    {
+      "path": "A1/display.png",
+      "sha256": "d702e268bfa47b937efa7ac4b85d4c9bd26bc3491d551b756d9684dc8b4f8594",
+      "bytes": 540091,
+      "object": "objects/d702e268bfa47b937efa7ac4b85d4c9bd26bc3491d551b756d9684dc8b4f8594"
+    },
+    {
+      "path": "A1/receipt.json",
+      "sha256": "0828b662ad7bc750341d8dc6f055c71c39022e01b9ab1bda4e43f5526152ffcf",
+      "bytes": 1246,
+      "object": "objects/0828b662ad7bc750341d8dc6f055c71c39022e01b9ab1bda4e43f5526152ffcf"
+    },
+    {
+      "path": "A1.log",
+      "sha256": "37e1d2f152a0de9e763c8f947591fc6e587ab6dd9ae72b367c3e7c5b14ce3687",
+      "bytes": 28,
+      "object": "objects/37e1d2f152a0de9e763c8f947591fc6e587ab6dd9ae72b367c3e7c5b14ce3687"
+    },
+    {
+      "path": "B/display.png",
+      "sha256": "c77c6e3910e160b7101dc5c54d8df058eb2be0f00fd028774f9ae0e4354053ac",
+      "bytes": 567252,
+      "object": "objects/c77c6e3910e160b7101dc5c54d8df058eb2be0f00fd028774f9ae0e4354053ac"
+    },
+    {
+      "path": "B/receipt.json",
+      "sha256": "2fca00a6c4088ec30d03f47b92b745e10818ee6c470feae79265b354009e2d07",
+      "bytes": 1261,
+      "object": "objects/2fca00a6c4088ec30d03f47b92b745e10818ee6c470feae79265b354009e2d07"
+    },
+    {
+      "path": "B.log",
+      "sha256": "37e1d2f152a0de9e763c8f947591fc6e587ab6dd9ae72b367c3e7c5b14ce3687",
+      "bytes": 28,
+      "object": "objects/37e1d2f152a0de9e763c8f947591fc6e587ab6dd9ae72b367c3e7c5b14ce3687"
+    },
+    {
+      "path": "compare.log",
+      "sha256": "4511d0b86b44ac06be6fb3919432ddce8ba3b564c599bdfbe9f2d05dd8d74885",
+      "bytes": 683,
+      "object": "objects/4511d0b86b44ac06be6fb3919432ddce8ba3b564c599bdfbe9f2d05dd8d74885"
+    },
+    {
+      "path": "comparison.json",
+      "sha256": "21edfba68c1c6cb9853e20589b7b736611524ba9b6f52c0c94dc52f75d113fae",
+      "bytes": 42223,
+      "object": "objects/21edfba68c1c6cb9853e20589b7b736611524ba9b6f52c0c94dc52f75d113fae"
+    }
+  ],
+  "comparison": {
+    "terminal": "HOLD_C2_DISPLAY_ONLY",
+    "checks": {
+      "onlyViewSettingChanges": true,
+      "A0A1DecodedRGBExact": true,
+      "C1Original2DNHoldStillExact": true,
+      "accentAllNoWhiteBlackClipIncrease": true,
+      "accentAllNoChannelRailIncrease": false,
+      "accentStableNoWhiteBlackClipIncrease": true,
+      "accentStableNoChannelRailIncrease": false,
+      "blueFacadeGlassNoWhiteBlackClipIncrease": true,
+      "blueFacadeGlassMedianYDeltaLE20": false,
+      "blueFacadeGlassWithinRegionContrastRetain80pct": true,
+      "canopyFasciaNoWhiteBlackClipIncrease": true,
+      "canopyFasciaNoChannelRailIncrease": false,
+      "doorLeafNoWhiteBlackClipIncrease": true,
+      "doorLeafMedianYDeltaLE20": false,
+      "doorLeafWithinRegionContrastRetain80pct": false,
+      "skyNoHitNoWhiteBlackClipIncrease": true,
+      "skyNoHitMedianYDeltaLE20": true,
+      "woodBayPanelNoWhiteBlackClipIncrease": true,
+      "woodBayPanelNoChannelRailIncrease": true,
+      "woodBayPanelMedianYDeltaLE20": true,
+      "woodBayPanelWithinRegionContrastRetain80pct": true,
+      "glyphReturnNoWhiteBlackClipIncrease": true,
+      "glyphReturnMedianYDeltaLE20": true,
+      "glyphReturnWithinRegionContrastRetain80pct": true,
+      "farBandNoWhiteBlackClipIncrease": true,
+      "farBandMedianYDeltaLE20": true,
+      "bandDirectionNotWorse1deg": true,
+      "bandOpponentMagnitudeGains25pctNoOvershoot": true,
+      "bandNotBrighterThanA0Plus5DN": true,
+      "bandWoodContrastSignRetain75pct": true,
+      "glyph0PositiveContrastRetain80pct": true,
+      "glyph0NoWhiteBlackClipIncrease": true,
+      "glyph1PositiveContrastRetain80pct": true,
+      "glyph1NoWhiteBlackClipIncrease": true,
+      "glyph10PositiveContrastRetain80pct": true,
+      "glyph10NoWhiteBlackClipIncrease": true,
+      "glyph11PositiveContrastRetain80pct": true,
+      "glyph11NoWhiteBlackClipIncrease": true,
+      "glyph12PositiveContrastRetain80pct": true,
+      "glyph12NoWhiteBlackClipIncrease": true,
+      "glyph2PositiveContrastRetain80pct": true,
+      "glyph2NoWhiteBlackClipIncrease": true,
+      "glyph3PositiveContrastRetain80pct": true,
+      "glyph3NoWhiteBlackClipIncrease": true,
+      "glyph4PositiveContrastRetain80pct": true,
+      "glyph4NoWhiteBlackClipIncrease": true,
+      "glyph5PositiveContrastRetain80pct": true,
+      "glyph5NoWhiteBlackClipIncrease": true,
+      "glyph6PositiveContrastRetain80pct": true,
+      "glyph6NoWhiteBlackClipIncrease": true,
+      "glyph8PositiveContrastRetain80pct": true,
+      "glyph8NoWhiteBlackClipIncrease": true,
+      "glyph9PositiveContrastRetain80pct": true,
+      "glyph9NoWhiteBlackClipIncrease": true
+    },
+    "C1OriginalHOLD": "PRESERVED",
+    "scope": "new A0/A1 AgX from same EXR; B only Khronos PBR Neutral view; no physical colorimetry, geometry or render",
+    "newA0VsOldCapture": {
+      "maxDN": 2,
+      "changedPixels": 361446,
+      "role": "descriptive, does not replace C1 original 1DN HOLD"
+    },
+    "newA0VsOldReencode": {
+      "maxDN": 0,
+      "changedPixels": 0
+    },
+    "regions": {
+      "accentAll": {
+        "A0": {
+          "n": 1311,
+          "medianRGB": [
+            244.0,
+            209.0,
+            193.0
+          ],
+          "medianY": 215.2858,
+          "p90MinusP10Y": 5.366199999999992,
+          "whiteAllGE250": 0.0,
+          "blackAllLE5": 0.0,
+          "anyChannelGE254": 0.0,
+          "anyChannelLE1": 0.0
+        },
+        "B": {
+          "n": 1311,
+          "medianRGB": [
+            254.0,
+            197.0,
+            176.0
+          ],
+          "medianY": 207.602,
+          "p90MinusP10Y": 5.2257999999999925,
+          "whiteAllGE250": 0.0,
+          "blackAllLE5": 0.0,
+          "anyChannelGE254": 0.5102974828375286,
+          "anyChannelLE1": 0.0
+        },
+        "A1": {
+          "n": 1311,
+          "medianRGB": [
+            244.0,
+            209.0,
+            193.0
+          ],
+          "medianY": 215.2858,
+          "p90MinusP10Y": 5.366199999999992,
+          "whiteAllGE250": 0.0,
+          "blackAllLE5": 0.0,
+          "anyChannelGE254": 0.0,
+          "anyChannelLE1": 0.0
+        }
+      },
+      "accentStable": {
+        "A0": {
+          "n": 410,
+          "medianRGB": [
+            244.0,
+            209.0,
+            193.0
+          ],
+          "medianY": 215.2136,
+          "p90MinusP10Y": 6.301220000000001,
+          "whiteAllGE250": 0.0,
+          "blackAllLE5": 0.0,
+          "anyChannelGE254": 0.0,
+          "anyChannelLE1": 0.0
+        },
+        "B": {
+          "n": 410,
+          "medianRGB": [
+            253.0,
+            197.0,
+            176.0
+          ],
+          "medianY": 207.602,
+          "p90MinusP10Y": 6.7356200000000115,
+          "whiteAllGE250": 0.0,
+          "blackAllLE5": 0.0,
+          "anyChannelGE254": 0.47804878048780486,
+          "anyChannelLE1": 0.0
+        },
+        "A1": {
+          "n": 410,
+          "medianRGB": [
+            244.0,
+            209.0,
+            193.0
+          ],
+          "medianY": 215.2136,
+          "p90MinusP10Y": 6.301220000000001,
+          "whiteAllGE250": 0.0,
+          "blackAllLE5": 0.0,
+          "anyChannelGE254": 0.0,
+          "anyChannelLE1": 0.0
+        }
+      },
+      "blueFacadeGlass": {
+        "A0": {
+          "n": 32,
+          "medianRGB": [
+            210.0,
+            199.5,
+            184.5
+          ],
+          "medianY": 200.8252,
+          "p90MinusP10Y": 36.8982,
+          "whiteAllGE250": 0.0,
+          "blackAllLE5": 0.0,
+          "anyChannelGE254": 0.0,
+          "anyChannelLE1": 0.0
+        },
+        "B": {
+          "n": 32,
+          "medianRGB": [
+            248.0,
+            221.5,
+            185.5
+          ],
+          "medianY": 223.18949999999998,
+          "p90MinusP10Y": 46.08373999999998,
+          "whiteAllGE250": 0.0,
+          "blackAllLE5": 0.0,
+          "anyChannelGE254": 0.0,
+          "anyChannelLE1": 0.0
+        },
+        "A1": {
+          "n": 32,
+          "medianRGB": [
+            210.0,
+            199.5,
+            184.5
+          ],
+          "medianY": 200.8252,
+          "p90MinusP10Y": 36.8982,
+          "whiteAllGE250": 0.0,
+          "blackAllLE5": 0.0,
+          "anyChannelGE254": 0.0,
+          "anyChannelLE1": 0.0
+        }
+      },
+      "canopyFascia": {
+        "A0": {
+          "n": 45,
+          "medianRGB": [
+            244.0,
+            209.0,
+            192.0
+          ],
+          "medianY": 215.2136,
+          "p90MinusP10Y": 2.156439999999975,
+          "whiteAllGE250": 0.0,
+          "blackAllLE5": 0.0,
+          "anyChannelGE254": 0.0,
+          "anyChannelLE1": 0.0
+        },
+        "B": {
+          "n": 45,
+          "medianRGB": [
+            254.0,
+            197.0,
+            175.0
+          ],
+          "medianY": 207.5298,
+          "p90MinusP10Y": 3.1049999999999898,
+          "whiteAllGE250": 0.0,
+          "blackAllLE5": 0.0,
+          "anyChannelGE254": 0.5555555555555556,
+          "anyChannelLE1": 0.0
+        },
+        "A1": {
+          "n": 45,
+          "medianRGB": [
+            244.0,
+            209.0,
+            192.0
+          ],
+          "medianY": 215.2136,
+          "p90MinusP10Y": 2.156439999999975,
+          "whiteAllGE250": 0.0,
+          "blackAllLE5": 0.0,
+          "anyChannelGE254": 0.0,
+          "anyChannelLE1": 0.0
+        }
+      },
+      "doorLeaf": {
+        "A0": {
+          "n": 1200,
+          "medianRGB": [
+            211.0,
+            212.5,
+            206.0
+          ],
+          "medianY": 211.7413,
+          "p90MinusP10Y": 38.61756,
+          "whiteAllGE250": 0.0,
+          "blackAllLE5": 0.0,
+          "anyChannelGE254": 0.0,
+          "anyChannelLE1": 0.0
+        },
+        "B": {
+          "n": 1200,
+          "medianRGB": [
+            238.0,
+            247.0,
+            221.0
+          ],
+          "medianY": 242.72979999999998,
+          "p90MinusP10Y": 28.0094,
+          "whiteAllGE250": 0.0,
+          "blackAllLE5": 0.0,
+          "anyChannelGE254": 0.07666666666666666,
+          "anyChannelLE1": 0.0
+        },
+        "A1": {
+          "n": 1200,
+          "medianRGB": [
+            211.0,
+            212.5,
+            206.0
+          ],
+          "medianY": 211.7413,
+          "p90MinusP10Y": 38.61756,
+          "whiteAllGE250": 0.0,
+          "blackAllLE5": 0.0,
+          "anyChannelGE254": 0.0,
+          "anyChannelLE1": 0.0
+        }
+      },
+      "skyNoHit": {
+        "A0": {
+          "n": 380,
+          "medianRGB": [
+            239.0,
+            243.0,
+            244.0
+          ],
+          "medianY": 242.2218,
+          "p90MinusP10Y": 0.21259999999998058,
+          "whiteAllGE250": 0.0,
+          "blackAllLE5": 0.0,
+          "anyChannelGE254": 0.0,
+          "anyChannelLE1": 0.0
+        },
+        "B": {
+          "n": 380,
+          "medianRGB": [
+            236.0,
+            250.0,
+            254.0
+          ],
+          "medianY": 247.31239999999997,
+          "p90MinusP10Y": 2.0682000000000187,
+          "whiteAllGE250": 0.0,
+          "blackAllLE5": 0.0,
+          "anyChannelGE254": 1.0,
+          "anyChannelLE1": 0.0
+        },
+        "A1": {
+          "n": 380,
+          "medianRGB": [
+            239.0,
+            243.0,
+            244.0
+          ],
+          "medianY": 242.2218,
+          "p90MinusP10Y": 0.21259999999998058,
+          "whiteAllGE250": 0.0,
+          "blackAllLE5": 0.0,
+          "anyChannelGE254": 0.0,
+          "anyChannelLE1": 0.0
+        }
+      },
+      "woodBayPanel": {
+        "A0": {
+          "n": 173,
+          "medianRGB": [
+            208.0,
+            162.0,
+            135.0
+          ],
+          "medianY": 170.31959999999998,
+          "p90MinusP10Y": 57.53352000000004,
+          "whiteAllGE250": 0.0,
+          "blackAllLE5": 0.0,
+          "anyChannelGE254": 0.0,
+          "anyChannelLE1": 0.0
+        },
+        "B": {
+          "n": 173,
+          "medianRGB": [
+            244.0,
+            161.0,
+            109.0
+          ],
+          "medianY": 173.7378,
+          "p90MinusP10Y": 68.12532,
+          "whiteAllGE250": 0.0,
+          "blackAllLE5": 0.0,
+          "anyChannelGE254": 0.0,
+          "anyChannelLE1": 0.0
+        },
+        "A1": {
+          "n": 173,
+          "medianRGB": [
+            208.0,
+            162.0,
+            135.0
+          ],
+          "medianY": 170.31959999999998,
+          "p90MinusP10Y": 57.53352000000004,
+          "whiteAllGE250": 0.0,
+          "blackAllLE5": 0.0,
+          "anyChannelGE254": 0.0,
+          "anyChannelLE1": 0.0
+        }
+      },
+      "glyphReturn": {
+        "A0": {
+          "n": 299,
+          "medianRGB": [
+            215.0,
+            171.0,
+            146.0
+          ],
+          "medianY": 178.0336,
+          "p90MinusP10Y": 57.02315999999999,
+          "whiteAllGE250": 0.0,
+          "blackAllLE5": 0.0,
+          "anyChannelGE254": 0.0,
+          "anyChannelLE1": 0.0
+        },
+        "B": {
+          "n": 299,
+          "medianRGB": [
+            247.0,
+            165.0,
+            120.0
+          ],
+          "medianY": 178.96259999999998,
+          "p90MinusP10Y": 62.40624,
+          "whiteAllGE250": 0.0,
+          "blackAllLE5": 0.0,
+          "anyChannelGE254": 0.0,
+          "anyChannelLE1": 0.0
+        },
+        "A1": {
+          "n": 299,
+          "medianRGB": [
+            215.0,
+            171.0,
+            146.0
+          ],
+          "medianY": 178.0336,
+          "p90MinusP10Y": 57.02315999999999,
+          "whiteAllGE250": 0.0,
+          "blackAllLE5": 0.0,
+          "anyChannelGE254": 0.0,
+          "anyChannelLE1": 0.0
+        }
+      },
+      "farBand": {
+        "A0": {
+          "n": 1170,
+          "medianRGB": [
+            244.0,
+            210.0,
+            193.0
+          ],
+          "medianY": 215.86059999999998,
+          "p90MinusP10Y": 4.64700000000002,
+          "whiteAllGE250": 0.0,
+          "blackAllLE5": 0.0,
+          "anyChannelGE254": 0.0,
+          "anyChannelLE1": 0.0
+        },
+        "B": {
+          "n": 1170,
+          "medianRGB": [
+            254.0,
+            198.0,
+            177.0
+          ],
+          "medianY": 208.17680000000001,
+          "p90MinusP10Y": 5.081400000000031,
+          "whiteAllGE250": 0.0,
+          "blackAllLE5": 0.0,
+          "anyChannelGE254": 0.5675213675213675,
+          "anyChannelLE1": 0.0
+        },
+        "A1": {
+          "n": 1170,
+          "medianRGB": [
+            244.0,
+            210.0,
+            193.0
+          ],
+          "medianY": 215.86059999999998,
+          "p90MinusP10Y": 4.64700000000002,
+          "whiteAllGE250": 0.0,
+          "blackAllLE5": 0.0,
+          "anyChannelGE254": 0.0,
+          "anyChannelLE1": 0.0
+        }
+      }
+    },
+    "bandHue": {
+      "A0": {
+        "medianDirectionErrorDeg": 3.7235031110218872,
+        "medianOpponentMagnitude": 0.18538169367746338,
+        "minimumMagnitude": 0.107215916403027
+      },
+      "B": {
+        "medianDirectionErrorDeg": 0.20354427204483277,
+        "medianOpponentMagnitude": 0.2940381343121342,
+        "minimumMagnitude": 0.21226299652860744
+      },
+      "A1": {
+        "medianDirectionErrorDeg": 3.7235031110218872,
+        "medianOpponentMagnitude": 0.18538169367746338,
+        "minimumMagnitude": 0.107215916403027
+      }
+    },
+    "bandHDRMedianOpponentMagnitude": 0.6436453255038905,
+    "bandWoodMedianContrast": {
+      "A0": 44.894000000000034,
+      "B": 33.86420000000001,
+      "A1": 44.894000000000034
+    },
+    "glyphs": {
+      "0": {
+        "pairs": 141,
+        "A0": {
+          "faceMinusBandMedian": 21.959400000000016,
+          "face": {
+            "n": 141,
+            "medianRGB": [
+              251.0,
+              248.0,
+              242.0
+            ],
+            "medianY": 248.2046,
+            "p90MinusP10Y": 5.715199999999953,
+            "whiteAllGE250": 0.0070921985815602835,
+            "blackAllLE5": 0.0,
+            "anyChannelGE254": 0.0070921985815602835,
+            "anyChannelLE1": 0.0
+          },
+          "pairedBand": {
+            "n": 141,
+            "medianRGB": [
+              242.0,
+              220.0,
+              209.0
+            ],
+            "medianY": 224.0956,
+            "p90MinusP10Y": 18.04079999999999,
+            "whiteAllGE250": 0.0,
+            "blackAllLE5": 0.0,
+            "anyChannelGE254": 0.0,
+            "anyChannelLE1": 0.0
+          }
+        },
+        "B": {
+          "faceMinusBandMedian": 26.417399999999986,
+          "face": {
+            "n": 141,
+            "medianRGB": [
+              254.0,
+              247.0,
+              233.0
+            ],
+            "medianY": 247.4774,
+            "p90MinusP10Y": 3.43840000000003,
+            "whiteAllGE250": 0.0070921985815602835,
+            "blackAllLE5": 0.0,
+            "anyChannelGE254": 0.9929078014184397,
+            "anyChannelLE1": 0.0
+          },
+          "pairedBand": {
+            "n": 141,
+            "medianRGB": [
+              254.0,
+              213.0,
+              192.0
+            ],
+            "medianY": 220.3448,
+            "p90MinusP10Y": 23.119399999999985,
+            "whiteAllGE250": 0.0,
+            "blackAllLE5": 0.0,
+            "anyChannelGE254": 0.6950354609929078,
+            "anyChannelLE1": 0.0
+          }
+        },
+        "A1": {
+          "faceMinusBandMedian": 21.959400000000016,
+          "face": {
+            "n": 141,
+            "medianRGB": [
+              251.0,
+              248.0,
+              242.0
+            ],
+            "medianY": 248.2046,
+            "p90MinusP10Y": 5.715199999999953,
+            "whiteAllGE250": 0.0070921985815602835,
+            "blackAllLE5": 0.0,
+            "anyChannelGE254": 0.0070921985815602835,
+            "anyChannelLE1": 0.0
+          },
+          "pairedBand": {
+            "n": 141,
+            "medianRGB": [
+              242.0,
+              220.0,
+              209.0
+            ],
+            "medianY": 224.0956,
+            "p90MinusP10Y": 18.04079999999999,
+            "whiteAllGE250": 0.0,
+            "blackAllLE5": 0.0,
+            "anyChannelGE254": 0.0,
+            "anyChannelLE1": 0.0
+          }
+        }
+      },
+      "1": {
+        "pairs": 127,
+        "A0": {
+          "faceMinusBandMedian": 29.203599999999994,
+          "face": {
+            "n": 127,
+            "medianRGB": [
+              250.0,
+              246.0,
+              240.0
+            ],
+            "medianY": 246.48940000000002,
+            "p90MinusP10Y": 9.463279999999997,
+            "whiteAllGE250": 0.0,
+            "blackAllLE5": 0.0,
+            "anyChannelGE254": 0.0,
+            "anyChannelLE1": 0.0
+          },
+          "pairedBand": {
+            "n": 127,
+            "medianRGB": [
+              242.0,
+              213.0,
+              198.0
+            ],
+            "medianY": 217.72939999999997,
+            "p90MinusP10Y": 26.590960000000024,
+            "whiteAllGE250": 0.0,
+            "blackAllLE5": 0.0,
+            "anyChannelGE254": 0.0,
+            "anyChannelLE1": 0.0
+          }
+        },
+        "B": {
+          "faceMinusBandMedian": 35.86620000000002,
+          "face": {
+            "n": 127,
+            "medianRGB": [
+              254.0,
+              246.0,
+              232.0
+            ],
+            "medianY": 246.61780000000002,
+            "p90MinusP10Y": 5.186480000000017,
+            "whiteAllGE250": 0.0,
+            "blackAllLE5": 0.0,
+            "anyChannelGE254": 1.0,
+            "anyChannelLE1": 0.0
+          },
+          "pairedBand": {
+            "n": 127,
+            "medianRGB": [
+              254.0,
+              202.0,
+              180.0
+            ],
+            "medianY": 211.182,
+            "p90MinusP10Y": 22.36784,
+            "whiteAllGE250": 0.0,
+            "blackAllLE5": 0.0,
+            "anyChannelGE254": 0.5039370078740157,
+            "anyChannelLE1": 0.0
+          }
+        },
+        "A1": {
+          "faceMinusBandMedian": 29.203599999999994,
+          "face": {
+            "n": 127,
+            "medianRGB": [
+              250.0,
+              246.0,
+              240.0
+            ],
+            "medianY": 246.48940000000002,
+            "p90MinusP10Y": 9.463279999999997,
+            "whiteAllGE250": 0.0,
+            "blackAllLE5": 0.0,
+            "anyChannelGE254": 0.0,
+            "anyChannelLE1": 0.0
+          },
+          "pairedBand": {
+            "n": 127,
+            "medianRGB": [
+              242.0,
+              213.0,
+              198.0
+            ],
+            "medianY": 217.72939999999997,
+            "p90MinusP10Y": 26.590960000000024,
+            "whiteAllGE250": 0.0,
+            "blackAllLE5": 0.0,
+            "anyChannelGE254": 0.0,
+            "anyChannelLE1": 0.0
+          }
+        }
+      },
+      "10": {
+        "pairs": 118,
+        "A0": {
+          "faceMinusBandMedian": 32.59730000000002,
+          "face": {
+            "n": 118,
+            "medianRGB": [
+              251.0,
+              247.0,
+              242.0
+            ],
+            "medianY": 247.4894,
+            "p90MinusP10Y": 8.172440000000023,
+            "whiteAllGE250": 0.03389830508474576,
+            "blackAllLE5": 0.0,
+            "anyChannelGE254": 0.0423728813559322,
+            "anyChannelLE1": 0.0
+          },
+          "pairedBand": {
+            "n": 118,
+            "medianRGB": [
+              242.0,
+              208.0,
+              191.0
+            ],
+            "medianY": 214.14339999999999,
+            "p90MinusP10Y": 57.768759999999986,
+            "whiteAllGE250": 0.0,
+            "blackAllLE5": 0.0,
+            "anyChannelGE254": 0.0,
+            "anyChannelLE1": 0.0
+          }
+        },
+        "B": {
+          "faceMinusBandMedian": 39.73040000000002,
+          "face": {
+            "n": 118,
+            "medianRGB": [
+              254.0,
+              246.0,
+              233.0
+            ],
+            "medianY": 246.7622,
+            "p90MinusP10Y": 4.462019999999995,
+            "whiteAllGE250": 0.0,
+            "blackAllLE5": 0.0,
+            "anyChannelGE254": 1.0,
+            "anyChannelLE1": 0.0
+          },
+          "pairedBand": {
+            "n": 118,
+            "medianRGB": [
+              253.0,
+              197.0,
+              173.0
+            ],
+            "medianY": 206.45759999999999,
+            "p90MinusP10Y": 42.963179999999994,
+            "whiteAllGE250": 0.0,
+            "blackAllLE5": 0.0,
+            "anyChannelGE254": 0.3305084745762712,
+            "anyChannelLE1": 0.0
+          }
+        },
+        "A1": {
+          "faceMinusBandMedian": 32.59730000000002,
+          "face": {
+            "n": 118,
+            "medianRGB": [
+              251.0,
+              247.0,
+              242.0
+            ],
+            "medianY": 247.4894,
+            "p90MinusP10Y": 8.172440000000023,
+            "whiteAllGE250": 0.03389830508474576,
+            "blackAllLE5": 0.0,
+            "anyChannelGE254": 0.0423728813559322,
+            "anyChannelLE1": 0.0
+          },
+          "pairedBand": {
+            "n": 118,
+            "medianRGB": [
+              242.0,
+              208.0,
+              191.0
+            ],
+            "medianY": 214.14339999999999,
+            "p90MinusP10Y": 57.768759999999986,
+            "whiteAllGE250": 0.0,
+            "blackAllLE5": 0.0,
+            "anyChannelGE254": 0.0,
+            "anyChannelLE1": 0.0
+          }
+        }
+      },
+      "11": {
+        "pairs": 105,
+        "A0": {
+          "faceMinusBandMedian": 33.063199999999995,
+          "face": {
+            "n": 105,
+            "medianRGB": [
+              252.0,
+              249.0,
+              243.0
+            ],
+            "medianY": 249.27679999999998,
+            "p90MinusP10Y": 8.477720000000005,
+            "whiteAllGE250": 0.0,
+            "blackAllLE5": 0.0,
+            "anyChannelGE254": 0.0,
+            "anyChannelLE1": 0.0
+          },
+          "pairedBand": {
+            "n": 105,
+            "medianRGB": [
+              242.0,
+              209.0,
+              193.0
+            ],
+            "medianY": 214.9328,
+            "p90MinusP10Y": 57.95703999999998,
+            "whiteAllGE250": 0.0,
+            "blackAllLE5": 0.0,
+            "anyChannelGE254": 0.0,
+            "anyChannelLE1": 0.0
+          }
+        },
+        "B": {
+          "faceMinusBandMedian": 39.73100000000002,
+          "face": {
+            "n": 105,
+            "medianRGB": [
+              254.0,
+              247.0,
+              234.0
+            ],
+            "medianY": 247.5496,
+            "p90MinusP10Y": 4.481719999999967,
+            "whiteAllGE250": 0.0,
+            "blackAllLE5": 0.0,
+            "anyChannelGE254": 1.0,
+            "anyChannelLE1": 0.0
+          },
+          "pairedBand": {
+            "n": 105,
+            "medianRGB": [
+              253.0,
+              197.0,
+              175.0
+            ],
+            "medianY": 207.3894,
+            "p90MinusP10Y": 45.89112,
+            "whiteAllGE250": 0.0,
+            "blackAllLE5": 0.0,
+            "anyChannelGE254": 0.21904761904761905,
+            "anyChannelLE1": 0.0
+          }
+        },
+        "A1": {
+          "faceMinusBandMedian": 33.063199999999995,
+          "face": {
+            "n": 105,
+            "medianRGB": [
+              252.0,
+              249.0,
+              243.0
+            ],
+            "medianY": 249.27679999999998,
+            "p90MinusP10Y": 8.477720000000005,
+            "whiteAllGE250": 0.0,
+            "blackAllLE5": 0.0,
+            "anyChannelGE254": 0.0,
+            "anyChannelLE1": 0.0
+          },
+          "pairedBand": {
+            "n": 105,
+            "medianRGB": [
+              242.0,
+              209.0,
+              193.0
+            ],
+            "medianY": 214.9328,
+            "p90MinusP10Y": 57.95703999999998,
+            "whiteAllGE250": 0.0,
+            "blackAllLE5": 0.0,
+            "anyChannelGE254": 0.0,
+            "anyChannelLE1": 0.0
+          }
+        }
+      },
+      "12": {
+        "pairs": 78,
+        "A0": {
+          "faceMinusBandMedian": 33.592699999999994,
+          "face": {
+            "n": 78,
+            "medianRGB": [
+              249.0,
+              245.5,
+              240.0
+            ],
+            "medianY": 245.84699999999998,
+            "p90MinusP10Y": 8.57038,
+            "whiteAllGE250": 0.01282051282051282,
+            "blackAllLE5": 0.0,
+            "anyChannelGE254": 0.01282051282051282,
+            "anyChannelLE1": 0.0
+          },
+          "pairedBand": {
+            "n": 78,
+            "medianRGB": [
+              242.0,
+              208.0,
+              192.0
+            ],
+            "medianY": 214.2497,
+            "p90MinusP10Y": 65.36545999999998,
+            "whiteAllGE250": 0.0,
+            "blackAllLE5": 0.0,
+            "anyChannelGE254": 0.0,
+            "anyChannelLE1": 0.0
+          }
+        },
+        "B": {
+          "faceMinusBandMedian": 39.7298,
+          "face": {
+            "n": 78,
+            "medianRGB": [
+              254.0,
+              246.0,
+              231.5
+            ],
+            "medianY": 246.65390000000002,
+            "p90MinusP10Y": 5.635299999999972,
+            "whiteAllGE250": 0.01282051282051282,
+            "blackAllLE5": 0.0,
+            "anyChannelGE254": 1.0,
+            "anyChannelLE1": 0.0
+          },
+          "pairedBand": {
+            "n": 78,
+            "medianRGB": [
+              253.0,
+              196.0,
+              174.0
+            ],
+            "medianY": 206.5298,
+            "p90MinusP10Y": 58.33340000000001,
+            "whiteAllGE250": 0.0,
+            "blackAllLE5": 0.0,
+            "anyChannelGE254": 0.19230769230769232,
+            "anyChannelLE1": 0.0
+          }
+        },
+        "A1": {
+          "faceMinusBandMedian": 33.592699999999994,
+          "face": {
+            "n": 78,
+            "medianRGB": [
+              249.0,
+              245.5,
+              240.0
+            ],
+            "medianY": 245.84699999999998,
+            "p90MinusP10Y": 8.57038,
+            "whiteAllGE250": 0.01282051282051282,
+            "blackAllLE5": 0.0,
+            "anyChannelGE254": 0.01282051282051282,
+            "anyChannelLE1": 0.0
+          },
+          "pairedBand": {
+            "n": 78,
+            "medianRGB": [
+              242.0,
+              208.0,
+              192.0
+            ],
+            "medianY": 214.2497,
+            "p90MinusP10Y": 65.36545999999998,
+            "whiteAllGE250": 0.0,
+            "blackAllLE5": 0.0,
+            "anyChannelGE254": 0.0,
+            "anyChannelLE1": 0.0
+          }
+        }
+      },
+      "2": {
+        "pairs": 134,
+        "A0": {
+          "faceMinusBandMedian": 34.022500000000036,
+          "face": {
+            "n": 134,
+            "medianRGB": [
+              251.0,
+              248.0,
+              242.0
+            ],
+            "medianY": 248.2046,
+            "p90MinusP10Y": 8.64579999999998,
+            "whiteAllGE250": 0.0,
+            "blackAllLE5": 0.0,
+            "anyChannelGE254": 0.0,
+            "anyChannelLE1": 0.0
+          },
+          "pairedBand": {
+            "n": 134,
+            "medianRGB": [
+              242.0,
+              208.0,
+              191.0
+            ],
+            "medianY": 214.3245,
+            "p90MinusP10Y": 70.10476000000003,
+            "whiteAllGE250": 0.0,
+            "blackAllLE5": 0.0,
+            "anyChannelGE254": 0.0,
+            "anyChannelLE1": 0.0
+          }
+        },
+        "B": {
+          "faceMinusBandMedian": 41.019800000000004,
+          "face": {
+            "n": 134,
+            "medianRGB": [
+              254.0,
+              247.0,
+              233.0
+            ],
+            "medianY": 247.4774,
+            "p90MinusP10Y": 5.586040000000025,
+            "whiteAllGE250": 0.0,
+            "blackAllLE5": 0.0,
+            "anyChannelGE254": 1.0,
+            "anyChannelLE1": 0.0
+          },
+          "pairedBand": {
+            "n": 134,
+            "medianRGB": [
+              253.0,
+              196.0,
+              173.0
+            ],
+            "medianY": 206.45759999999999,
+            "p90MinusP10Y": 62.67014,
+            "whiteAllGE250": 0.0,
+            "blackAllLE5": 0.0,
+            "anyChannelGE254": 0.26119402985074625,
+            "anyChannelLE1": 0.0
+          }
+        },
+        "A1": {
+          "faceMinusBandMedian": 34.022500000000036,
+          "face": {
+            "n": 134,
+            "medianRGB": [
+              251.0,
+              248.0,
+              242.0
+            ],
+            "medianY": 248.2046,
+            "p90MinusP10Y": 8.64579999999998,
+            "whiteAllGE250": 0.0,
+            "blackAllLE5": 0.0,
+            "anyChannelGE254": 0.0,
+            "anyChannelLE1": 0.0
+          },
+          "pairedBand": {
+            "n": 134,
+            "medianRGB": [
+              242.0,
+              208.0,
+              191.0
+            ],
+            "medianY": 214.3245,
+            "p90MinusP10Y": 70.10476000000003,
+            "whiteAllGE250": 0.0,
+            "blackAllLE5": 0.0,
+            "anyChannelGE254": 0.0,
+            "anyChannelLE1": 0.0
+          }
+        }
+      },
+      "3": {
+        "pairs": 158,
+        "A0": {
+          "faceMinusBandMedian": 24.176599999999993,
+          "face": {
+            "n": 158,
+            "medianRGB": [
+              251.0,
+              248.0,
+              242.0
+            ],
+            "medianY": 248.2046,
+            "p90MinusP10Y": 3.6863199999999665,
+            "whiteAllGE250": 0.0,
+            "blackAllLE5": 0.0,
+            "anyChannelGE254": 0.0,
+            "anyChannelLE1": 0.0
+          },
+          "pairedBand": {
+            "n": 158,
+            "medianRGB": [
+              242.0,
+              220.0,
+              208.0
+            ],
+            "medianY": 223.38559999999998,
+            "p90MinusP10Y": 24.891199999999998,
+            "whiteAllGE250": 0.0,
+            "blackAllLE5": 0.0,
+            "anyChannelGE254": 0.0,
+            "anyChannelLE1": 0.0
+          }
+        },
+        "B": {
+          "faceMinusBandMedian": 28.600499999999997,
+          "face": {
+            "n": 158,
+            "medianRGB": [
+              254.0,
+              247.0,
+              233.0
+            ],
+            "medianY": 247.4774,
+            "p90MinusP10Y": 2.289999999999992,
+            "whiteAllGE250": 0.0,
+            "blackAllLE5": 0.0,
+            "anyChannelGE254": 0.9936708860759493,
+            "anyChannelLE1": 0.0
+          },
+          "pairedBand": {
+            "n": 158,
+            "medianRGB": [
+              254.0,
+              212.0,
+              190.0
+            ],
+            "medianY": 219.1282,
+            "p90MinusP10Y": 26.131400000000014,
+            "whiteAllGE250": 0.0,
+            "blackAllLE5": 0.0,
+            "anyChannelGE254": 0.620253164556962,
+            "anyChannelLE1": 0.0
+          }
+        },
+        "A1": {
+          "faceMinusBandMedian": 24.176599999999993,
+          "face": {
+            "n": 158,
+            "medianRGB": [
+              251.0,
+              248.0,
+              242.0
+            ],
+            "medianY": 248.2046,
+            "p90MinusP10Y": 3.6863199999999665,
+            "whiteAllGE250": 0.0,
+            "blackAllLE5": 0.0,
+            "anyChannelGE254": 0.0,
+            "anyChannelLE1": 0.0
+          },
+          "pairedBand": {
+            "n": 158,
+            "medianRGB": [
+              242.0,
+              220.0,
+              208.0
+            ],
+            "medianY": 223.38559999999998,
+            "p90MinusP10Y": 24.891199999999998,
+            "whiteAllGE250": 0.0,
+            "blackAllLE5": 0.0,
+            "anyChannelGE254": 0.0,
+            "anyChannelLE1": 0.0
+          }
+        }
+      },
+      "4": {
+        "pairs": 10,
+        "A0": {
+          "faceMinusBandMedian": 26.31900000000003,
+          "face": {
+            "n": 10,
+            "medianRGB": [
+              249.0,
+              243.0,
+              236.5
+            ],
+            "medianY": 243.5937,
+            "p90MinusP10Y": 5.861040000000031,
+            "whiteAllGE250": 0.0,
+            "blackAllLE5": 0.0,
+            "anyChannelGE254": 0.0,
+            "anyChannelLE1": 0.0
+          },
+          "pairedBand": {
+            "n": 10,
+            "medianRGB": [
+              239.5,
+              216.0,
+              204.0
+            ],
+            "medianY": 219.95319999999998,
+            "p90MinusP10Y": 64.22137999999995,
+            "whiteAllGE250": 0.0,
+            "blackAllLE5": 0.0,
+            "anyChannelGE254": 0.0,
+            "anyChannelLE1": 0.0
+          }
+        },
+        "B": {
+          "faceMinusBandMedian": 29.88790000000003,
+          "face": {
+            "n": 10,
+            "medianRGB": [
+              254.0,
+              242.5,
+              226.5
+            ],
+            "medianY": 243.7897,
+            "p90MinusP10Y": 2.9961999999999875,
+            "whiteAllGE250": 0.0,
+            "blackAllLE5": 0.0,
+            "anyChannelGE254": 1.0,
+            "anyChannelLE1": 0.0
+          },
+          "pairedBand": {
+            "n": 10,
+            "medianRGB": [
+              253.0,
+              206.5,
+              186.0
+            ],
+            "medianY": 215.0482,
+            "p90MinusP10Y": 54.150480000000044,
+            "whiteAllGE250": 0.0,
+            "blackAllLE5": 0.0,
+            "anyChannelGE254": 0.3,
+            "anyChannelLE1": 0.0
+          }
+        },
+        "A1": {
+          "faceMinusBandMedian": 26.31900000000003,
+          "face": {
+            "n": 10,
+            "medianRGB": [
+              249.0,
+              243.0,
+              236.5
+            ],
+            "medianY": 243.5937,
+            "p90MinusP10Y": 5.861040000000031,
+            "whiteAllGE250": 0.0,
+            "blackAllLE5": 0.0,
+            "anyChannelGE254": 0.0,
+            "anyChannelLE1": 0.0
+          },
+          "pairedBand": {
+            "n": 10,
+            "medianRGB": [
+              239.5,
+              216.0,
+              204.0
+            ],
+            "medianY": 219.95319999999998,
+            "p90MinusP10Y": 64.22137999999995,
+            "whiteAllGE250": 0.0,
+            "blackAllLE5": 0.0,
+            "anyChannelGE254": 0.0,
+            "anyChannelLE1": 0.0
+          }
+        }
+      },
+      "5": {
+        "pairs": 156,
+        "A0": {
+          "faceMinusBandMedian": 31.092700000000008,
+          "face": {
+            "n": 156,
+            "medianRGB": [
+              251.0,
+              248.0,
+              242.0
+            ],
+            "medianY": 248.2046,
+            "p90MinusP10Y": 13.470500000000015,
+            "whiteAllGE250": 0.0,
+            "blackAllLE5": 0.0,
+            "anyChannelGE254": 0.0,
+            "anyChannelLE1": 0.0
+          },
+          "pairedBand": {
+            "n": 156,
+            "medianRGB": [
+              242.0,
+              206.0,
+              189.0
+            ],
+            "medianY": 212.7792,
+            "p90MinusP10Y": 16.133299999999963,
+            "whiteAllGE250": 0.0,
+            "blackAllLE5": 0.0,
+            "anyChannelGE254": 0.0,
+            "anyChannelLE1": 0.0
+          }
+        },
+        "B": {
+          "faceMinusBandMedian": 39.0493,
+          "face": {
+            "n": 156,
+            "medianRGB": [
+              254.0,
+              247.0,
+              233.0
+            ],
+            "medianY": 247.4774,
+            "p90MinusP10Y": 6.233800000000031,
+            "whiteAllGE250": 0.0,
+            "blackAllLE5": 0.0,
+            "anyChannelGE254": 1.0,
+            "anyChannelLE1": 0.0
+          },
+          "pairedBand": {
+            "n": 156,
+            "medianRGB": [
+              253.0,
+              194.0,
+              171.0
+            ],
+            "medianY": 204.95499999999998,
+            "p90MinusP10Y": 17.96860000000001,
+            "whiteAllGE250": 0.0,
+            "blackAllLE5": 0.0,
+            "anyChannelGE254": 0.21153846153846154,
+            "anyChannelLE1": 0.0
+          }
+        },
+        "A1": {
+          "faceMinusBandMedian": 31.092700000000008,
+          "face": {
+            "n": 156,
+            "medianRGB": [
+              251.0,
+              248.0,
+              242.0
+            ],
+            "medianY": 248.2046,
+            "p90MinusP10Y": 13.470500000000015,
+            "whiteAllGE250": 0.0,
+            "blackAllLE5": 0.0,
+            "anyChannelGE254": 0.0,
+            "anyChannelLE1": 0.0
+          },
+          "pairedBand": {
+            "n": 156,
+            "medianRGB": [
+              242.0,
+              206.0,
+              189.0
+            ],
+            "medianY": 212.7792,
+            "p90MinusP10Y": 16.133299999999963,
+            "whiteAllGE250": 0.0,
+            "blackAllLE5": 0.0,
+            "anyChannelGE254": 0.0,
+            "anyChannelLE1": 0.0
+          }
+        }
+      },
+      "6": {
+        "pairs": 120,
+        "A0": {
+          "faceMinusBandMedian": 34.886700000000005,
+          "face": {
+            "n": 120,
+            "medianRGB": [
+              251.0,
+              248.0,
+              242.0
+            ],
+            "medianY": 248.2046,
+            "p90MinusP10Y": 5.811979999999977,
+            "whiteAllGE250": 0.0,
+            "blackAllLE5": 0.0,
+            "anyChannelGE254": 0.025,
+            "anyChannelLE1": 0.0
+          },
+          "pairedBand": {
+            "n": 120,
+            "medianRGB": [
+              242.0,
+              207.0,
+              189.0
+            ],
+            "medianY": 213.5666,
+            "p90MinusP10Y": 64.89267999999998,
+            "whiteAllGE250": 0.0,
+            "blackAllLE5": 0.0,
+            "anyChannelGE254": 0.0,
+            "anyChannelLE1": 0.0
+          }
+        },
+        "B": {
+          "faceMinusBandMedian": 41.01980000000002,
+          "face": {
+            "n": 120,
+            "medianRGB": [
+              254.0,
+              246.5,
+              233.0
+            ],
+            "medianY": 247.2261,
+            "p90MinusP10Y": 3.7549999999999955,
+            "whiteAllGE250": 0.0,
+            "blackAllLE5": 0.0,
+            "anyChannelGE254": 1.0,
+            "anyChannelLE1": 0.0
+          },
+          "pairedBand": {
+            "n": 120,
+            "medianRGB": [
+              253.0,
+              195.5,
+              172.0
+            ],
+            "medianY": 206.1,
+            "p90MinusP10Y": 54.958980000000025,
+            "whiteAllGE250": 0.0,
+            "blackAllLE5": 0.0,
+            "anyChannelGE254": 0.31666666666666665,
+            "anyChannelLE1": 0.0
+          }
+        },
+        "A1": {
+          "faceMinusBandMedian": 34.886700000000005,
+          "face": {
+            "n": 120,
+            "medianRGB": [
+              251.0,
+              248.0,
+              242.0
+            ],
+            "medianY": 248.2046,
+            "p90MinusP10Y": 5.811979999999977,
+            "whiteAllGE250": 0.0,
+            "blackAllLE5": 0.0,
+            "anyChannelGE254": 0.025,
+            "anyChannelLE1": 0.0
+          },
+          "pairedBand": {
+            "n": 120,
+            "medianRGB": [
+              242.0,
+              207.0,
+              189.0
+            ],
+            "medianY": 213.5666,
+            "p90MinusP10Y": 64.89267999999998,
+            "whiteAllGE250": 0.0,
+            "blackAllLE5": 0.0,
+            "anyChannelGE254": 0.0,
+            "anyChannelLE1": 0.0
+          }
+        }
+      },
+      "8": {
+        "pairs": 65,
+        "A0": {
+          "faceMinusBandMedian": 32.063199999999995,
+          "face": {
+            "n": 65,
+            "medianRGB": [
+              252.0,
+              248.0,
+              243.0
+            ],
+            "medianY": 248.41719999999998,
+            "p90MinusP10Y": 6.9438399999999945,
+            "whiteAllGE250": 0.0,
+            "blackAllLE5": 0.0,
+            "anyChannelGE254": 0.0,
+            "anyChannelLE1": 0.0
+          },
+          "pairedBand": {
+            "n": 65,
+            "medianRGB": [
+              243.0,
+              210.0,
+              194.0
+            ],
+            "medianY": 215.78839999999997,
+            "p90MinusP10Y": 13.730839999999972,
+            "whiteAllGE250": 0.0,
+            "blackAllLE5": 0.0,
+            "anyChannelGE254": 0.0,
+            "anyChannelLE1": 0.0
+          }
+        },
+        "B": {
+          "faceMinusBandMedian": 39.372799999999984,
+          "face": {
+            "n": 65,
+            "medianRGB": [
+              254.0,
+              246.0,
+              233.0
+            ],
+            "medianY": 246.7622,
+            "p90MinusP10Y": 3.4095200000000148,
+            "whiteAllGE250": 0.0,
+            "blackAllLE5": 0.0,
+            "anyChannelGE254": 1.0,
+            "anyChannelLE1": 0.0
+          },
+          "pairedBand": {
+            "n": 65,
+            "medianRGB": [
+              253.0,
+              198.0,
+              177.0
+            ],
+            "medianY": 208.17680000000001,
+            "p90MinusP10Y": 15.434480000000008,
+            "whiteAllGE250": 0.0,
+            "blackAllLE5": 0.0,
+            "anyChannelGE254": 0.38461538461538464,
+            "anyChannelLE1": 0.0
+          }
+        },
+        "A1": {
+          "faceMinusBandMedian": 32.063199999999995,
+          "face": {
+            "n": 65,
+            "medianRGB": [
+              252.0,
+              248.0,
+              243.0
+            ],
+            "medianY": 248.41719999999998,
+            "p90MinusP10Y": 6.9438399999999945,
+            "whiteAllGE250": 0.0,
+            "blackAllLE5": 0.0,
+            "anyChannelGE254": 0.0,
+            "anyChannelLE1": 0.0
+          },
+          "pairedBand": {
+            "n": 65,
+            "medianRGB": [
+              243.0,
+              210.0,
+              194.0
+            ],
+            "medianY": 215.78839999999997,
+            "p90MinusP10Y": 13.730839999999972,
+            "whiteAllGE250": 0.0,
+            "blackAllLE5": 0.0,
+            "anyChannelGE254": 0.0,
+            "anyChannelLE1": 0.0
+          }
+        }
+      },
+      "9": {
+        "pairs": 11,
+        "A0": {
+          "faceMinusBandMedian": 22.68779999999998,
+          "face": {
+            "n": 11,
+            "medianRGB": [
+              248.0,
+              243.0,
+              237.0
+            ],
+            "medianY": 243.62980000000002,
+            "p90MinusP10Y": 6.14439999999999,
+            "whiteAllGE250": 0.0,
+            "blackAllLE5": 0.0,
+            "anyChannelGE254": 0.09090909090909091,
+            "anyChannelLE1": 0.0
+          },
+          "pairedBand": {
+            "n": 11,
+            "medianRGB": [
+              242.0,
+              219.0,
+              208.0
+            ],
+            "medianY": 222.88299999999998,
+            "p90MinusP10Y": 59.68259999999998,
+            "whiteAllGE250": 0.09090909090909091,
+            "blackAllLE5": 0.0,
+            "anyChannelGE254": 0.09090909090909091,
+            "anyChannelLE1": 0.0
+          }
+        },
+        "B": {
+          "faceMinusBandMedian": 27.132600000000025,
+          "face": {
+            "n": 11,
+            "medianRGB": [
+              254.0,
+              243.0,
+              227.0
+            ],
+            "medianY": 244.1834,
+            "p90MinusP10Y": 3.43840000000003,
+            "whiteAllGE250": 0.0,
+            "blackAllLE5": 0.0,
+            "anyChannelGE254": 1.0,
+            "anyChannelLE1": 0.0
+          },
+          "pairedBand": {
+            "n": 11,
+            "medianRGB": [
+              254.0,
+              210.0,
+              190.0
+            ],
+            "medianY": 217.91039999999998,
+            "p90MinusP10Y": 47.007000000000005,
+            "whiteAllGE250": 0.0,
+            "blackAllLE5": 0.0,
+            "anyChannelGE254": 0.6363636363636364,
+            "anyChannelLE1": 0.0
+          }
+        },
+        "A1": {
+          "faceMinusBandMedian": 22.68779999999998,
+          "face": {
+            "n": 11,
+            "medianRGB": [
+              248.0,
+              243.0,
+              237.0
+            ],
+            "medianY": 243.62980000000002,
+            "p90MinusP10Y": 6.14439999999999,
+            "whiteAllGE250": 0.0,
+            "blackAllLE5": 0.0,
+            "anyChannelGE254": 0.09090909090909091,
+            "anyChannelLE1": 0.0
+          },
+          "pairedBand": {
+            "n": 11,
+            "medianRGB": [
+              242.0,
+              219.0,
+              208.0
+            ],
+            "medianY": 222.88299999999998,
+            "p90MinusP10Y": 59.68259999999998,
+            "whiteAllGE250": 0.09090909090909091,
+            "blackAllLE5": 0.0,
+            "anyChannelGE254": 0.09090909090909091,
+            "anyChannelLE1": 0.0
+          }
+        }
+      }
+    },
+    "receipts": {
+      "A0": {
+        "sha256": "b2a412773f51563108b8e094edd87704abac1e878ff93f85286ca47d89662a7e",
+        "outputSHA": "d702e268bfa47b937efa7ac4b85d4c9bd26bc3491d551b756d9684dc8b4f8594"
+      },
+      "B": {
+        "sha256": "2fca00a6c4088ec30d03f47b92b745e10818ee6c470feae79265b354009e2d07",
+        "outputSHA": "c77c6e3910e160b7101dc5c54d8df058eb2be0f00fd028774f9ae0e4354053ac"
+      },
+      "A1": {
+        "sha256": "0828b662ad7bc750341d8dc6f055c71c39022e01b9ab1bda4e43f5526152ffcf",
+        "outputSHA": "d702e268bfa47b937efa7ac4b85d4c9bd26bc3491d551b756d9684dc8b4f8594"
+      }
+    },
+    "inputSHA": "900f7baa9bab38771fe439c42def846329c1b91e258370829ec4c6c3e469b0fb",
+    "maskSHA": "4b35893968f1a7748d7756faf7801ecd22b7a37775cebda81a0a3b888cae7612",
+    "failure": "AssertionError()"
+  },
+  "imagesLibrary": {
+    "A0": "libfile_fde3_f-a50905171d1081918548d6e773a8bca6_82339af13d2c81919adf618810d35f9d",
+    "B": "libfile_fde3_f-69b2493a5a3081918202e1ba42647d94_82339af13d2c81919adf618810d35f9d"
+  }
+}

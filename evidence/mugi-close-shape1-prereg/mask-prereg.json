@@ -1,0 +1,107 @@
+{
+  "terminal": "PREREG_SHAPE1_GEOMETRY_ONLY_NO_ACTUAL",
+  "oldImageSHA": "c9b430ff3e6bb5277ad5e680152396ddb2810f71daffc86752de61a72a59a9f3",
+  "oldReceiptSHA": "e4170c1f5cbe7ca62769632a91757e19261c5aeaddfaf016451dfed290ca390c",
+  "geometrySourceSHA": "56a237ba1bf153c754cf88be6eb674399e0665b5deeaa180cfd82fb0b1f541b2",
+  "candidateSHA": "f5cc3757dfd8d163291cd7f8d60eb51776b4318b2eb68969e17fee791deedd9b",
+  "target": "CG_ONLY_BAKERY_PROP_2_1_1_4",
+  "controls": [
+    "CG_ONLY_BAKERY_PROP_2_1_2_2",
+    "CG_ONLY_BAKERY_PROP_2_1_2_4",
+    "CG_ONLY_BAKERY_PROP_2_1_2_3"
+  ],
+  "controlOldCounts": [
+    710,
+    687,
+    1039
+  ],
+  "edges": {
+    "leftUprightInner": [
+      140,
+      140,
+      153,
+      192,
+      "x"
+    ],
+    "rightUprightInner": [
+      454,
+      135,
+      473,
+      188,
+      "x"
+    ],
+    "leftProductSilhouette": [
+      198,
+      194,
+      224,
+      223,
+      "y"
+    ],
+    "rightProductSilhouette": [
+      403,
+      211,
+      431,
+      242,
+      "y"
+    ]
+  },
+  "farControls": {
+    "window": [
+      220,
+      35,
+      310,
+      65
+    ],
+    "wall": [
+      180,
+      170,
+      230,
+      193
+    ]
+  },
+  "thresholds": {
+    "oldTargetCount": 722,
+    "newTargetRatioMin": 0.9,
+    "newTargetRatioMax": 1.2,
+    "bboxShiftMaxPx": 2,
+    "grooveVisibleTotalMin": 40,
+    "grooveEachMin": 10,
+    "controlRetainedFractionMin": 0.9,
+    "coreMin": 100,
+    "targetMeanAbsMaxDN": 3,
+    "targetChangedAbsMinDN": 3,
+    "targetChangedFractionMin": 0.2,
+    "targetCoherentPatchMedianMinDN": 2,
+    "grooveEachChangedFractionMin": 0.2,
+    "grooveEachMedianAbsMinDN": 2,
+    "targetClipMax": 0.01,
+    "controlMeanAbsMaxDN": 1,
+    "controlP95AbsMaxDN": 3,
+    "edgeRatioMin": 0.8,
+    "edgeShiftMaxPx": 1
+  },
+  "oldEdges": {
+    "leftUprightInner": {
+      "coordinate": 147,
+      "gradient": 39.629803846153834
+    },
+    "rightUprightInner": {
+      "coordinate": 462,
+      "gradient": -36.5833660377358
+    },
+    "leftProductSilhouette": {
+      "coordinate": 204,
+      "gradient": -48.0651923076923
+    },
+    "rightProductSilhouette": {
+      "coordinate": 223,
+      "gradient": -46.409171428571426
+    }
+  },
+  "oldFarMeans": {
+    "window": 120.91489155555556,
+    "wall": 159.99194191304346
+  },
+  "grooveMaskRule": "actual B nearest target surface triangle where any vertex depress>=0.5mm, group sign of triangle local x. Two groups; no image-selected ROI. Target-only analytic projection (ignores all other/source occlusion) 1068 total, 40/41 groove-group pixels upper bound only.",
+  "sourceChangeMaskRule": "A0/B target union; non-target owner AND material byte maps exact outside union; three control intersection masks >=90% prior count; A0/A1 all owner/material maps exact"
+}
