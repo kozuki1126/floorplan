@@ -1,0 +1,138 @@
+{
+  "sourceCount": 1201,
+  "digest": "5c5c02bceb0d123ca152cf3cf25c6234c3a95b7543db9bd4aeb719ea8e9966c0",
+  "overlap": {
+    "src/components/ThreePreview.tsx": {
+      "base": "d1cde0400efafae2cad5703689f16c965e81beb529478747c0ba37562e03610a",
+      "combined": "f33ba9bbb0567fb1a8ea05205d7084ffca2dc61ebc7252a02a7114f4a9a7baf7",
+      "mugi": "8471bf0705e501492234a8244ea4c13eac2632f87ef04c034dc2e98feed97491",
+      "merged": "7967fed559d1d6dd26da7f99c03ad8c3b1d05cc60dd5d306373aede5e29be778",
+      "git": "5831ac3f9fbb1e2d8bea565943598e4dada98dd7",
+      "bytes": 1422335,
+      "resolution": "clean both merge orders"
+    },
+    "src/lib/storage.ts": {
+      "base": "5542ddc79a41a4fa9c9ef7d7222808e31c7d428e205b1082fbc2cf64db802223",
+      "combined": "0e8140a6902306a4acfde519bf2811597d7086f7c06ef03ba2ce62ed035af72b",
+      "mugi": "f1960f7407c04525124a8626b30f16f033d5aaaad0d8fc79e2fe63bf3affa05c",
+      "merged": "afa7c0c8fcde1497c230273f0a2239cf7b5435b99fec0221b059c359d67e4b74",
+      "git": "f7b7dd55fdfcb2c1778ff1f67985c7f7d987183f",
+      "bytes": 58049,
+      "resolution": "both imports only explicit floor then MUGI"
+    },
+    "src/types.ts": {
+      "base": "5faa5f255be5cac7ece8cac9c3204731c50a03cd0e1cc6f69bf4e5227d1e2f02",
+      "combined": "0912354889006336c0e39217c67d882fc35d41bdc33e141f53660b371f447d5f",
+      "mugi": "577860afcf262df8dc1610d7fe9732166b6aa16aa38d3fd39f726ff9ec1f9422",
+      "merged": "4a2165da7aafaf58575ce11ef6cb0e8f0ed48fce0851e7837e2822a52332a480",
+      "git": "9a1a8dd65e3b705677fba1f99740608882501e0d",
+      "bytes": 29547,
+      "resolution": "clean both merge orders"
+    }
+  },
+  "mugiOnly": {
+    "src/lib/zoneFrontWallAuthorityV1.test.ts": "b6822622f76addc76d102988f745387315b1dd28b73a225737d1770cdc0b990c",
+    "src/lib/zoneFrontWallAuthorityV1.ts": "a63f2a5a1e02ec3ef222d7c0b3ce5ee587c8097c88f7cb20e61f686edbad0c96"
+  },
+  "combinedOnly": {
+    "src/App.tsx": "83650d8f864476ee792c2e9b71f84e94b54fd6f9449da47c01220438038ce617",
+    "src/components/Editor2D.tsx": "d500bc0488fdad9ef80e72f35cb990810d7df6710db9a6fe2be4b6fbf1dc86a8",
+    "src/lib/combinedDoorPhysicalFloorV1.test.ts": "f2ac7968d9bfec4b69c93e63891b1f587bbd89ce146a3d9a1f803fb92d690278",
+    "src/lib/doorLeafAppearanceV1.test.ts": "10db735588ffab7797b130556d47b2ec296857b5e80b77713838a593a8e2aa3d",
+    "src/lib/doorLeafAppearanceV1.ts": "88fe9ad115fc8a01d6c0eb872b140141decd2ed0c81d7d4e2645df91ab5b1ca5",
+    "src/lib/floorFinishRegionsV1.test.ts": "fdd4c575e84470f2dc0407be08647c0f97b4088fe810231bf89a993877f8889d",
+    "src/lib/floorFinishRegionsV1.ts": "7ddf1f35f94bed7bc85b5616c59d377d8373224a31830fbaecf8076c143ac9db",
+    "src/lib/physicalFloorLifecycle.test.ts": "8c86189b6c958ab1152947b81f0b3bd6371ac673afe78901025f906a8d32394e",
+    "src/lib/physicalFloorLifecycle.ts": "5aa4e8ef03f9acdbfccec9dbf8b3f71070cb7d09839ff6e6909d92756d1ca01f",
+    "src/lib/physicalFloorPartitionV1.test.ts": "a15f7160e38aeef8ea73015a0c54ec450c2f30667d8619f80190008f4f47f786",
+    "src/lib/physicalFloorPartitionV1.ts": "568762c12521a88204707942f0b31a539244c8f498c65fea47fda0f2c6964ea5",
+    "src/lib/physicalFloorSceneV1.test.ts": "de455849072316e02c744a2dfbfb180a169ed77a863d8cac777d7a34ef31bac4",
+    "src/lib/physicalFloorSceneV1.ts": "fd6b588bd07678fcda65b0d93aedeaa243ad0f2d2d50145025219b03b7c5ea8c",
+    "src/lib/physicalFloorWorldUvV1.test.ts": "08acb2703daaab4256387ee5e5820bc88fb17efbd74c768a5bf657464b4c07d5",
+    "src/lib/physicalFloorWorldUvV1.ts": "8abb5d3bcfe520bd34305e8d49ee9aa26cdb9392f1367c15f6322f62c054066c",
+    "src/lib/zoneArchitectureSync.test.ts": "3d53503cd5e150ed4018aa903243eae29198eb4a5555814ee3b02923bd13219a",
+    "src/lib/zoneArchitectureSync.ts": "f3e3845b1b08a55c912d8f7eded61e69056eacdbf1ef46cc51e9c767ba2bd785"
+  },
+  "deltaFromMugi": {
+    "src/App.tsx": {
+      "before": "02c6820064cc95d096de1a2e8ae515f441f6fbe27e15403604a9ca3e6cad6bf6",
+      "after": "83650d8f864476ee792c2e9b71f84e94b54fd6f9449da47c01220438038ce617"
+    },
+    "src/components/Editor2D.tsx": {
+      "before": "8342a5bf6f32863bfa32af5b1c429ed4260f0077eb8cca8fe44af2c0accab58d",
+      "after": "d500bc0488fdad9ef80e72f35cb990810d7df6710db9a6fe2be4b6fbf1dc86a8"
+    },
+    "src/components/ThreePreview.tsx": {
+      "before": "8471bf0705e501492234a8244ea4c13eac2632f87ef04c034dc2e98feed97491",
+      "after": "7967fed559d1d6dd26da7f99c03ad8c3b1d05cc60dd5d306373aede5e29be778"
+    },
+    "src/lib/combinedDoorPhysicalFloorV1.test.ts": {
+      "before": null,
+      "after": "f2ac7968d9bfec4b69c93e63891b1f587bbd89ce146a3d9a1f803fb92d690278"
+    },
+    "src/lib/doorLeafAppearanceV1.test.ts": {
+      "before": null,
+      "after": "10db735588ffab7797b130556d47b2ec296857b5e80b77713838a593a8e2aa3d"
+    },
+    "src/lib/doorLeafAppearanceV1.ts": {
+      "before": null,
+      "after": "88fe9ad115fc8a01d6c0eb872b140141decd2ed0c81d7d4e2645df91ab5b1ca5"
+    },
+    "src/lib/floorFinishRegionsV1.test.ts": {
+      "before": null,
+      "after": "fdd4c575e84470f2dc0407be08647c0f97b4088fe810231bf89a993877f8889d"
+    },
+    "src/lib/floorFinishRegionsV1.ts": {
+      "before": null,
+      "after": "7ddf1f35f94bed7bc85b5616c59d377d8373224a31830fbaecf8076c143ac9db"
+    },
+    "src/lib/physicalFloorLifecycle.test.ts": {
+      "before": null,
+      "after": "8c86189b6c958ab1152947b81f0b3bd6371ac673afe78901025f906a8d32394e"
+    },
+    "src/lib/physicalFloorLifecycle.ts": {
+      "before": null,
+      "after": "5aa4e8ef03f9acdbfccec9dbf8b3f71070cb7d09839ff6e6909d92756d1ca01f"
+    },
+    "src/lib/physicalFloorPartitionV1.test.ts": {
+      "before": null,
+      "after": "a15f7160e38aeef8ea73015a0c54ec450c2f30667d8619f80190008f4f47f786"
+    },
+    "src/lib/physicalFloorPartitionV1.ts": {
+      "before": null,
+      "after": "568762c12521a88204707942f0b31a539244c8f498c65fea47fda0f2c6964ea5"
+    },
+    "src/lib/physicalFloorSceneV1.test.ts": {
+      "before": null,
+      "after": "de455849072316e02c744a2dfbfb180a169ed77a863d8cac777d7a34ef31bac4"
+    },
+    "src/lib/physicalFloorSceneV1.ts": {
+      "before": null,
+      "after": "fd6b588bd07678fcda65b0d93aedeaa243ad0f2d2d50145025219b03b7c5ea8c"
+    },
+    "src/lib/physicalFloorWorldUvV1.test.ts": {
+      "before": null,
+      "after": "08acb2703daaab4256387ee5e5820bc88fb17efbd74c768a5bf657464b4c07d5"
+    },
+    "src/lib/physicalFloorWorldUvV1.ts": {
+      "before": null,
+      "after": "8abb5d3bcfe520bd34305e8d49ee9aa26cdb9392f1367c15f6322f62c054066c"
+    },
+    "src/lib/storage.ts": {
+      "before": "f1960f7407c04525124a8626b30f16f033d5aaaad0d8fc79e2fe63bf3affa05c",
+      "after": "afa7c0c8fcde1497c230273f0a2239cf7b5435b99fec0221b059c359d67e4b74"
+    },
+    "src/lib/zoneArchitectureSync.test.ts": {
+      "before": "363d3637318631fe13af0f827261f97cab0b6151f46c4af605f81484a5acb3f9",
+      "after": "3d53503cd5e150ed4018aa903243eae29198eb4a5555814ee3b02923bd13219a"
+    },
+    "src/lib/zoneArchitectureSync.ts": {
+      "before": "2de4f2709538601b1e8e69a545cbe52dd42aebb95f855f2678659daf872dcb7a",
+      "after": "f3e3845b1b08a55c912d8f7eded61e69056eacdbf1ef46cc51e9c767ba2bd785"
+    },
+    "src/types.ts": {
+      "before": "577860afcf262df8dc1610d7fe9732166b6aa16aa38d3fd39f726ff9ec1f9422",
+      "after": "4a2165da7aafaf58575ce11ef6cb0e8f0ed48fce0851e7837e2822a52332a480"
+    }
+  }
+}

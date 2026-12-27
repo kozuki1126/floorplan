@@ -1,0 +1,94 @@
+{
+  "status": "CONDITIONAL_SOURCE_ONLY_NOT_ADOPTED",
+  "baseA": {
+    "count": 1188,
+    "sha256": "89b40b90257bb62e54a5a7dc3648151fdfa89d15803eac79dc72d207e18a6819"
+  },
+  "candidateB": {
+    "count": 1189,
+    "sha256": "aee85e1fd4cee022b1f4c761d19668fd77c586b508a599476d37703710a58fe1"
+  },
+  "historicalW4A": {
+    "count": 1186,
+    "sha256": "0b95533eb0f879491de1af2197a00f4ff76b8e3ae6973a82f11756554c2217fc"
+  },
+  "historicalPassive": {
+    "count": 1187,
+    "sha256": "45494d4cf39c8a83f75fd35af58ed21b1dbbbe43cc54168c62b6bf647fa3c3d9"
+  },
+  "mugiDelta": {
+    "src/components/ThreePreview.tsx": {
+      "before": "d1cde0400efafae2cad5703689f16c965e81beb529478747c0ba37562e03610a",
+      "after": "8471bf0705e501492234a8244ea4c13eac2632f87ef04c034dc2e98feed97491"
+    },
+    "src/lib/storage.ts": {
+      "before": "5542ddc79a41a4fa9c9ef7d7222808e31c7d428e205b1082fbc2cf64db802223",
+      "after": "f1960f7407c04525124a8626b30f16f033d5aaaad0d8fc79e2fe63bf3affa05c"
+    },
+    "src/lib/zoneFrontWallAuthorityV1.test.ts": {
+      "before": null,
+      "after": "b6822622f76addc76d102988f745387315b1dd28b73a225737d1770cdc0b990c"
+    },
+    "src/lib/zoneFrontWallAuthorityV1.ts": {
+      "before": null,
+      "after": "a63f2a5a1e02ec3ef222d7c0b3ce5ee587c8097c88f7cb20e61f686edbad0c96"
+    },
+    "src/types.ts": {
+      "before": "5faa5f255be5cac7ece8cac9c3204731c50a03cd0e1cc6f69bf4e5227d1e2f02",
+      "after": "577860afcf262df8dc1610d7fe9732166b6aa16aa38d3fd39f726ff9ec1f9422"
+    }
+  },
+  "passiveRebasedDelta": {
+    "src/components/ExportPanel.test.ts": {
+      "before": "a94f7908f37fd4f449df2395b5deb4fb2a3b0ea837195cb4c3a2b6c2607ac672",
+      "after": "4982f875ea9e1f29404c5e387e9bf5b705f0f7e98798db8873e9a25f9da23c8f"
+    },
+    "src/components/ExportPanel.tsx": {
+      "before": "b6c910bc86cc6da2294df33b719eb9894920ae0b25953970cf3def56dde3c8ec",
+      "after": "91f1f064504b3de6eae6f7dc1269ce79b9814b9f579f72189ed2b422a57e674f"
+    },
+    "src/components/ThreePreview.test.ts": {
+      "before": "c5c9ae19b25754f201a1865a02eb922e85af5b2a924bafdb64628e7eed2765cf",
+      "after": "a79ad8cc58f12f68822021cfe67cdfccd653e23c5e0abef6f7784b70ea0b2b07"
+    },
+    "src/components/ThreePreview.tsx": {
+      "before": "8471bf0705e501492234a8244ea4c13eac2632f87ef04c034dc2e98feed97491",
+      "after": "785dde2039484af4010d954e7ddbc09ec3f269f27058c12d7414f44f2d57802b"
+    },
+    "src/lib/cgGlbExportContract.test.ts": {
+      "before": "808915d48b23cbd84d9c9088e03d131919ca4e0e9aa6e23366b2f0dfc74934c7",
+      "after": "335d1693f7240de9214fefe129ae5301725f83b8b84447ca3933c28059dbcb77"
+    },
+    "src/lib/cgGlbExportContract.ts": {
+      "before": "25dab215fc197f126c3f46b5da157b12e2a4c2c043b8dac5dac6021c3c8bb3b2",
+      "after": "ae9e8c20852abeb7a4120647b6cb178d89ec8ff39767e51e5d28fce04eb480b1"
+    },
+    "src/lib/cgPassiveCeiling.ts": {
+      "before": null,
+      "after": "846a9f73b856815d1f4ac3fe48ad9d72aadd287cad0b65a8e71d53ea15c7affd"
+    },
+    "src/types.ts": {
+      "before": "577860afcf262df8dc1610d7fe9732166b6aa16aa38d3fd39f726ff9ec1f9422",
+      "after": "92d3590b4f819321b0df7cc31912db9c63ecd86dbd751304b9d8e12027062567"
+    }
+  },
+  "overlapCommutativeThreeWay": {
+    "src/components/ThreePreview.tsx": {
+      "mugiBefore": "8471bf0705e501492234a8244ea4c13eac2632f87ef04c034dc2e98feed97491",
+      "passiveBefore": "8835232d88e034a600b60ae0c74124d23079b6d6f0c4c07ed67506b8fdaccdde",
+      "mergedBothDirections": "785dde2039484af4010d954e7ddbc09ec3f269f27058c12d7414f44f2d57802b",
+      "mergeExit": 0
+    },
+    "src/types.ts": {
+      "mugiBefore": "577860afcf262df8dc1610d7fe9732166b6aa16aa38d3fd39f726ff9ec1f9422",
+      "passiveBefore": "6e5fb04af7e0fa636651cf03d26809784684aabea6505fbeb82935606b160f14",
+      "mergedBothDirections": "92d3590b4f819321b0df7cc31912db9c63ecd86dbd751304b9d8e12027062567",
+      "mergeExit": 0
+    }
+  },
+  "rootAndBothOriginalStagesUnchanged": true,
+  "build": false,
+  "targetTests": false,
+  "browser": false,
+  "render": false
+}
