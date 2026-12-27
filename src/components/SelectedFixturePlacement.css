@@ -1,0 +1,21 @@
+/* Selected fixture only. DOM order is the keyboard order; no visual reordering. */
+.inspector .selected-fixture-quick-scope {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 8px;
+  row-gap: 2px;
+  min-width: 0;
+  font-size: 11px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.inspector .selected-fixture-quick-scope > strong {
+  font-weight: 600;
+}
+.inspector .model-reference-details.selected-fixture-precision-duplicate > summary {
+  min-height: 44px;
+}
+.inspector .selected-fixture-precision-duplicate > .property-fields {
+  padding: 8px;
+}

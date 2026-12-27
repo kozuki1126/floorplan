@@ -1,0 +1,74 @@
+import {useCallback,useLayoutEffect,useRef,useState} from 'react';
+import type {FloorplanDocument} from '../types';
+import {downloadBlob} from './exporters';
+import {acceptWalkthroughSidecarRecord,canUseWalkthroughSidecarScope,clearWalkthroughSidecarRecord,emptyWalkthroughSidecarSession,prepareWalkthroughSidecarDownload,prepareWalkthroughSidecarImport,reconcileWalkthroughSidecarSession,refreshWalkthroughSidecarRecord,type SidecarOwner,type WalkthroughSidecarIssue,type WalkthroughSidecarScope,type WalkthroughSidecarSession} from './walkthroughSidecarSessionV1';
+
+type Notice=WalkthroughSidecarIssue|'saved'|'cleared';
+type State={session:WalkthroughSidecarSession;checked:FloorplanDocument|null;pending:boolean;notice?:Notice};
+export type WalkthroughAppLease={owner:SidecarOwner;document:FloorplanDocument;eligible:boolean;generation:number};
+export function walkthroughAppLeaseIsCurrent(issued:WalkthroughAppLease,current:WalkthroughAppLease|null,replacementEpoch:number):boolean{
+ return !!current&&issued===current&&current.eligible&&current.owner.replacementEpoch===replacementEpoch;
+}
+const initial=(owner:SidecarOwner):State=>({session:emptyWalkthroughSidecarSession(owner),checked:null,pending:false});
+/** App-lifetime in-memory reference only. Committed layout effect owns
+ * generation; replacement epoch is synchronously invalidated before dispatch. */
+export function useWalkthroughSidecarAppSession(document:FloorplanDocument,replacementEpoch:number,replacementRef:{readonly current:number},scope:WalkthroughSidecarScope){
+ const owner={projectId:document.project.id,replacementEpoch};
+ const eligible=canUseWalkthroughSidecarScope(scope);
+ const [state,setState]=useState<State>(()=>initial(owner));
+ const stateRef=useRef(state),live=useRef<WalkthroughAppLease|null>(null),generation=useRef(0);
+ const publish=useCallback((next:State)=>{stateRef.current=next;setState(next);},[]);
+ const stillCurrent=useCallback((issued:WalkthroughAppLease)=>walkthroughAppLeaseIsCurrent(issued,live.current,replacementRef.current),[replacementRef]);
+ const adopt=useCallback((issued:WalkthroughAppLease,patch:State)=>{
+  if(stillCurrent(issued))publish(patch);
+ },[stillCurrent,publish]);
+ useLayoutEffect(()=>{
+  const issued:WalkthroughAppLease={owner:{projectId:document.project.id,replacementEpoch},document,eligible,generation:++generation.current};
+  live.current=issued;
+  const previous=stateRef.current,session=reconcileWalkthroughSidecarSession(previous.session,issued.owner);
+  if(session!==previous.session)publish(initial(issued.owner));
+  const current=stateRef.current;
+  if(!eligible){if(current.pending||current.notice)publish({...current,pending:false,notice:undefined});}
+  else if(current.session.record){
+   // Even same document on return to a committed scope is checked again.
+   const record=current.session.record;
+   publish({...current,pending:true,notice:undefined});
+   void refreshWalkthroughSidecarRecord(record.plan,document,()=>stillCurrent(issued)).then(result=>{
+    if(!stillCurrent(issued))return;
+    const latest=stateRef.current;
+    const next=result.ok?result.record:{...record,sourceState:'source-unconfirmed' as const,sourceIssue:undefined};
+    adopt(issued,{session:acceptWalkthroughSidecarRecord(latest.session,issued.owner,next,()=>stillCurrent(issued)),checked:document,pending:false,notice:result.ok?undefined:result.issue});
+   });
+  }
+  return ()=>{if(live.current===issued)live.current=null;};
+ },[document,replacementEpoch,eligible,stillCurrent,publish,adopt]);
+ const onLoad=useCallback((file:File)=>{
+  const issued=live.current,current=stateRef.current;
+  if(!issued||!stillCurrent(issued)||current.pending)return;
+  publish({...current,pending:true,notice:undefined});
+  void prepareWalkthroughSidecarImport(file,issued.document,()=>stillCurrent(issued)).then(result=>{
+   if(!stillCurrent(issued))return;
+   const latest=stateRef.current;
+   if(!result.ok){adopt(issued,{...latest,pending:false,notice:result.issue});return;}
+   adopt(issued,{session:acceptWalkthroughSidecarRecord(latest.session,issued.owner,result.record,()=>stillCurrent(issued)),checked:issued.document,pending:false});
+  });
+ },[adopt,publish,stillCurrent]);
+ const onSave=useCallback(()=>{
+  const issued=live.current,current=stateRef.current;
+  if(!issued||!stillCurrent(issued)||current.pending||current.checked!==issued.document||!current.session.record)return;
+  const result=prepareWalkthroughSidecarDownload(current.session.record.plan,issued.owner,()=>stillCurrent(issued));
+  if(!result.ok){adopt(issued,{...current,notice:result.issue});return;}
+  if(!stillCurrent(issued))return;
+  try{downloadBlob(new Blob([result.file.json],{type:result.file.mediaType}),result.file.filename);}
+  catch{adopt(issued,{...current,notice:'save-failed'});return;}
+  adopt(issued,{...current,notice:'saved'});
+ },[adopt,stillCurrent]);
+ const onClear=useCallback(()=>{
+  const issued=live.current,current=stateRef.current;
+  if(!issued||!stillCurrent(issued)||current.pending||current.checked!==issued.document||!current.session.record)return;
+  adopt(issued,{session:clearWalkthroughSidecarRecord(current.session,issued.owner,()=>stillCurrent(issued)),checked:null,pending:false,notice:'cleared'});
+ },[adopt,stillCurrent]);
+ const session=reconcileWalkthroughSidecarSession(state.session,owner);
+ const sameOwner=session===state.session;
+ return {scope,owner,session,pending:sameOwner&&(state.pending||!!session.record&&state.checked!==document),notice:sameOwner?state.notice:undefined,onLoad,onSave,onClear};
+}

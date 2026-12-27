@@ -1,4 +1,5 @@
 import './InspectorReferenceCompact.css';
+import './SelectedFixturePlacement.css';
 import './CatalogThumbnail.css';
 import {CatalogThumbnail,useCatalogThumbnails} from './CatalogThumbnail';
 import {SAR_ES90_TRIAL} from '../lib/sarEs90TrialDescriptor';
@@ -975,6 +976,53 @@ export function Inspector({
               </button>
             </div>
           </div>
+          <div className="selected-fixture-quick-scope" data-role="selected-fixture-quick-scope" role="status" aria-label="選択什器の参照状態と留意事項">
+            {modelReferenceStatus&&<span>{modelReferenceStatus.headline}{summarizeFixtureModelReference(modelReferenceStatus).attention?'・詳細確認':''}</span>}
+            <strong className="model-reference-warning">施工・安全未確認</strong>
+            {modelReferenceStatus?.anchoringRequired&&<strong className="model-reference-warning">壁固定必須・固定状態未確認</strong>}
+            {authoredEnvelope?.fl?.withinStorey===false&&<strong className="model-reference-warning">階高超過</strong>}
+            {authoredEnvelope&&!authoredEnvelope.fl&&<strong className="model-reference-warning">FL範囲：取付・支持未確認</strong>}
+          </div>
+          {fixture.locked && <p id="selected-element-lock-hint" className="hint element-lock-hint" role="status">この什器はロック中です。編集するにはロックを解除してください。</p>}
+          <fieldset className="property-fields" disabled={readOnly || fixture.locked} aria-label="基本配置" aria-disabled={readOnly || fixture.locked}>
+          <FixturePlacementModeControls unit={fixtureInputUnit} anchor={fixtureCoordinateAnchor} onChangeUnit={setFixtureInputUnit} onChangeAnchor={setFixtureCoordinateAnchor}/>
+          <div className="field-grid">
+            {(
+              [
+                ['X', 'x', 0.001],
+                ['Y', 'y', 0.001],
+                ['幅', 'width', 0.001],
+                ['奥行', 'depth', 0.001],
+                ['高さ', 'height', 0.001],
+              ] as const
+            ).map(([label, key]) => (
+              <label className="field" key={key==='width'||key==='depth'||key==='height'?`${fixture.id}:${key}`:key}>
+                <span>{label}</span>
+                <div className="field-input">
+                  <LengthInput value={fixturePoseInputValue(fixture,key,fixtureCoordinateAnchor)} unit={fixtureInputUnit} min={key === 'width' || key === 'depth' || key === 'height' ? 0.001 : undefined} rejectBelowMin={key==='width'||key==='depth'||key==='height'} onCommit={(value) => onUpdateFixture(fixture.id, fixturePoseInputPatch(fixture,key,value,fixtureCoordinateAnchor))} />
+                  <span className="unit">{fixtureInputUnit}</span>
+                </div>
+              </label>
+            ))}
+          </div>
+          <label className="field">
+            <span>名称</span>
+            <input
+              type="text"
+              value={fixture.name}
+              onChange={(event) => onUpdateFixture(fixture.id, { name: event.target.value })}
+            />
+          </label>
+          <p className="hint">{fixtureCoordinateAnchor==='center'?'X/Yは中心基準（幅・奥行変更時も中心を固定）。回転前左上':'X/Yは回転前の左上基準。中心'} X {formatLengthInput(fixturePoseInputValue(fixture,'x',fixtureCoordinateAnchor==='center'?'corner':'center'),fixtureInputUnit)} / Y {formatLengthInput(fixturePoseInputValue(fixture,'y',fixtureCoordinateAnchor==='center'?'corner':'center'),fixtureInputUnit)} {fixtureInputUnit}</p>
+          <label className="field">
+            <span>回転角度（30°刻み）</span>
+            <div className="field-input">
+              <BasicFixtureAngleInput key={fixture.id} value={fixture.rotation}
+                disabled={readOnly||fixture.locked||Boolean(selectedSupportFixture)}
+                onCommit={rotation=>onUpdateFixture(fixture.id,{rotation})}/>
+            </div>
+          </label>
+          </fieldset>
           {modelReferenceStatus&&<FixtureModelReferenceCard key={fixture.id} status={modelReferenceStatus} geometryReferenceAdmission={geometryReferenceAdmission} geometryReferenceContextBlock={geometryReferenceContextBlock} geometryReferenceModeToken={geometryReferenceModeToken}
             compactProfile={fixture.assetPresetId===NKB120_PRESET_ID?'nkb120':fixture.assetPresetId===KZ_BOARD_DOUBLE_PRESET_ID?'kz-board-double':fixture.assetPresetId===KZ_BOARD_SINGLE_PRESET_ID?'kz-board-single':undefined}
             lateral={fixture.assetPresetId===LATERAL_SHOWCASE_PRESET}
@@ -1311,47 +1359,12 @@ export function Inspector({
             <summary data-role="mehx-mobile-details-toggle">メーカー参考・未認証範囲の詳細</summary>
             <div className="model-reference-detail-body"><span>{MEHX_FULL_REFERENCE_DETAIL}</span></div>
           </details>}
-          {fixture.locked && <p id="selected-element-lock-hint" className="hint element-lock-hint" role="status">この什器はロック中です。編集するにはロックを解除してください。</p>}
-          <fieldset className="property-fields" disabled={readOnly || fixture.locked} aria-label="基本配置" aria-disabled={readOnly || fixture.locked}>
-          <label className="field">
-            <span>名称</span>
-            <input
-              type="text"
-              value={fixture.name}
-              onChange={(event) => onUpdateFixture(fixture.id, { name: event.target.value })}
-            />
-          </label>
-          <FixturePlacementModeControls unit={fixtureInputUnit} anchor={fixtureCoordinateAnchor} onChangeUnit={setFixtureInputUnit} onChangeAnchor={setFixtureCoordinateAnchor}/>
-          <div className="field-grid">
-            {(
-              [
-                ['X', 'x', 0.001],
-                ['Y', 'y', 0.001],
-                ['幅', 'width', 0.001],
-                ['奥行', 'depth', 0.001],
-                ['高さ', 'height', 0.001],
-              ] as const
-            ).map(([label, key]) => (
-              <label className="field" key={key==='width'||key==='depth'||key==='height'?`${fixture.id}:${key}`:key}>
-                <span>{label}</span>
-                <div className="field-input">
-                  <LengthInput value={fixturePoseInputValue(fixture,key,fixtureCoordinateAnchor)} unit={fixtureInputUnit} min={key === 'width' || key === 'depth' || key === 'height' ? 0.001 : undefined} rejectBelowMin={key==='width'||key==='depth'||key==='height'} onCommit={(value) => onUpdateFixture(fixture.id, fixturePoseInputPatch(fixture,key,value,fixtureCoordinateAnchor))} />
-                  <span className="unit">{fixtureInputUnit}</span>
-                </div>
-              </label>
-            ))}
-          </div>
-          <p className="hint">{fixtureCoordinateAnchor==='center'?'X/Yは中心基準（幅・奥行変更時も中心を固定）。回転前左上':'X/Yは回転前の左上基準。中心'} X {formatLengthInput(fixturePoseInputValue(fixture,'x',fixtureCoordinateAnchor==='center'?'corner':'center'),fixtureInputUnit)} / Y {formatLengthInput(fixturePoseInputValue(fixture,'y',fixtureCoordinateAnchor==='center'?'corner':'center'),fixtureInputUnit)} {fixtureInputUnit}</p>
-          <label className="field">
-            <span>回転角度（30°刻み）</span>
-            <div className="field-input">
-              <BasicFixtureAngleInput key={fixture.id} value={fixture.rotation}
-                disabled={readOnly||fixture.locked||Boolean(selectedSupportFixture)}
-                onCommit={rotation=>onUpdateFixture(fixture.id,{rotation})}/>
-            </div>
-          </label>
-          </fieldset>
           {onCheckFloorFixtureDuplicate&&commitFloorFixtureDuplicate&&fixturePlacementMode(fixture)==='floor'&&(
+            <details key={'selected-precision-duplicate-'+fixture.id} className="model-reference-details selected-fixture-precision-duplicate" data-role="selected-fixture-precision-duplicate" onKeyDown={event=>{
+              if(event.target===event.currentTarget.querySelector('summary')&&(event.key==='Enter'||event.key===' '||event.code==='Space'))event.stopPropagation();
+              if(event.target===event.currentTarget.querySelector('summary')&&event.key==='Escape'&&event.currentTarget.open){event.preventDefault();event.stopPropagation();event.currentTarget.open=false;event.currentTarget.querySelector('summary')?.focus({preventScroll:true});}
+            }}>
+              <summary>精密複製</summary>
             <fieldset className="property-fields" disabled={readOnly||selectedCount>1||!canPreciselyNudgeFixture(fixture,fixtures)}>
               <label className="field"><span>精密複製方向</span><select aria-label="床置き精密複製方向" value={floorDuplicateSide} onChange={event=>setFloorDuplicateSide(event.target.value as FloorPeerGapSide)}>
                 <option value="x-before">左側（−X）</option><option value="x-after">右側（＋X）</option><option value="y-before">上側（−Y）</option><option value="y-after">下側（＋Y）</option>
@@ -1364,6 +1377,7 @@ export function Inspector({
               {(isMgtxNominalReference(fixture))&&<small className="hint model-reference-warning" data-role="mgtx-nominal-precision-scope">公称図面外形のみ確認。実前面突出・全占有・安全離隔は未確認です。</small>}
               <small className="hint">同じ型・実寸3Dを参照する新規什器を等間隔で追加。1件でも重なる場合は全件追加しません。指定方向・間隔だけを使い、他軸・角度・寸法維持。支持関係がある什器は対象外。自動探索・余裕緩和なし、実使用クリアランス・施工条件は未確認です。</small>
             </fieldset>
+            </details>
           )}
           {commitRepeatFurniture && ['chair','table2','table4'].includes(fixture.kind) && fixturePlacementMode(fixture) === 'floor' && !fixture.supportFixtureId && fixture.phase !== 'demolish' && (
             <div className="property-fields">

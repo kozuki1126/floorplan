@@ -480,6 +480,20 @@ export function inspectorEnvelopeOwnsDrawerEscape(
   return disclosure !== null && panel.contains(disclosure);
 }
 
+/** Only the exact opened precision-duplicate summary owns Escape. Its local
+ * handler closes the disclosure; inputs, closed/unrelated details and other
+ * drawer targets retain the existing parent Escape behavior. */
+export function inspectorPrecisionDuplicateOwnsDrawerEscape(
+  drawer: 'left' | 'right',
+  key: string,
+  panel: Pick<Element, 'contains'>,
+  target: Element | null,
+): boolean {
+  if (drawer !== 'right' || key !== 'Escape' || !target || !panel.contains(target)) return false;
+  const disclosure = target.closest('details[data-role="selected-fixture-precision-duplicate"][open]');
+  return disclosure !== null && panel.contains(disclosure) && disclosure.querySelector(':scope > summary') === target;
+}
+
 export type InitialWorkspaceLayout = Readonly<{
   viewMode: ViewMode;
   leftPanelOpen: boolean;
@@ -1147,6 +1161,7 @@ export default function App() {
         // The exact opened Inspector disclosure handles its own Escape on the
         // local React handler; do not let this window capture close its drawer.
         if(inspectorEnvelopeOwnsDrawerEscape(activeDrawer,event.key,panel,target instanceof Element ? target : null))return;
+        if(inspectorPrecisionDuplicateOwnsDrawerEscape(activeDrawer,event.key,panel,target instanceof Element ? target : null))return;
         event.preventDefault();
         event.stopImmediatePropagation();
         closeDrawer(activeDrawer);

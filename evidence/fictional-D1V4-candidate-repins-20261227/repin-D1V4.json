@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "scope": "Conditional only. D1 V4 candidate pending adoption; no root edits/heavy execution. This does not adopt either next candidate.",
+  "base": {
+    "observedStage": "/tmp/selected-placement-W1-source",
+    "source": [
+      1164,
+      "5dddb026ec330dde4c3b7b758d4fe950dc8f33bbef748186ea04c9a293c0ff81"
+    ],
+    "data": [
+      318,
+      "7f054abdbcabb0e3f5ac7cb02081b0e17832f07088fea8a8676c894384c2b168"
+    ],
+    "dist": [
+      7,
+      "c606ae86bc52101e1d3b838ece6716e4aad09f71b8461060d1a714c70b5db67e"
+    ],
+    "indexSHA": "8e6ad1fba6faf4a40398db9dd73942a3ff4498145afdefe8f242bdcf1013e7d1",
+    "digestMethod": "SHA256 over UTF-8 compact sorted JSON map relative path to file SHA256; follows explicitly named data root symlink from observed private D1 stage, no link edits",
+    "adoption": "Parent verifies official full regression and remote commit/tree + sync exact root before applying; source/build mismatch fails closed. Existing stage's assets/public/scripts/docs/evidence symlink to root read only, observed not copied."
+  },
+  "entryBtoD1": {
+    "src/App.test.ts": [
+      "02badead6bf9d4688a82a39b026bf44a6eb7ba4d851231cb622ad488124fef0e",
+      "a9b354f235088bace155ec7d2523fccce66ba145bd5def1dfd0987fc77026455"
+    ],
+    "src/App.tsx": [
+      "2b29626c36291b3bcd4271f72cbaea10f3afdbf8516d7ca04be5aa36f50fe225",
+      "f31da4a4f42237f8d6474e13f28f8c773ae19ff2e873452d1637c7a4557ae804"
+    ],
+    "src/components/Inspector.test.tsx": [
+      "7b9675c0a2b8450d499ec8952c30902ecba1c4a8e8b8b39e79bad0289c146a7a",
+      "37c735f8f39248ad01b4b312c6bf9a60f4abc9066d3a19f03450df88563be185"
+    ],
+    "src/components/Inspector.tsx": [
+      "ea54122493f8dcb6441cd8ba29ab2bb23f3e356e6a4813ed1cbda139515e5fff",
+      "a871d5018341f003e98ad096fdfdd8b33ccca748f24cb55bde23e52f613cc7c5"
+    ],
+    "src/components/InspectorBasicPlacementOrder.test.tsx": [
+      "010c14a9efa9ab1832f332e04fe15198c5785f8aace2b24a721dfd75c5a9d377",
+      "bb13aacb6c6c42286ecaeb6fb88a3f787f18902babf201a63c37f4dc20047663"
+    ],
+    "src/components/SelectedFixturePlacement.css": [
+      null,
+      "ba20c6d4124d8e62c7582e7029729a0e6f69dea6a59a9ad2964ae584a78cc4f7"
+    ]
+  },
+  "independent": {
+    "W1": {
+      "source": [
+        1164,
+        "ae2f8ccc50f642663ad3a64353e7b550aefaccf26747450201a475f1d9ea2ba0"
+      ],
+      "paths": {
+        "src/components/ThreePreview.tsx": {
+          "preSHA256": "38a903d02c00028b0cb42da0fba139d68743442feabc26b23c6f2e0d1f5b23da",
+          "postSHA256": "a854d2656a9206659454260c18336bbacca701fc09f0e549523e5c4ecc0183ad",
+          "preGit": "7c03ada5c7d9bc3413a23c5a86a751dabe33e6e2",
+          "postGit": "b9f5801be0fe3c902f6355859480949bb3cf4b52",
+          "preBytes": 1409238,
+          "postBytes": 1409904
+        },
+        "src/components/ThreePreview.test.ts": {
+          "preSHA256": "186a9a91fc1fd389be85b67eb43f457fdb51bfbcc2e7ce011d5408842f511eb7",
+          "postSHA256": "8462cabf8cea0a81ff1b05ed69852daa71cd8bd333581fe1a9ca85843d7c870d",
+          "preGit": "4469c969f930f8cf5551f52d62402791a87d9813",
+          "postGit": "ca6ea37668b5dc0e65530225acb9cc2ea31e2c12",
+          "preBytes": 845436,
+          "postBytes": 850235
+        }
+      },
+      "priorEvidenceCommit": "9f8c46cab2ff22c6ce2cc1711b5c1f7a262ba231",
+      "priorPatch": "59e3c7d16269261ec5a54d82c905e8aec219f31f",
+      "priorGate": "a0b3fbcdcdd2f9e176f72e47d45b7bc2913b5736",
+      "stage": "w1-stage-D1V4.py",
+      "command": "python w1-stage-D1V4.py --root floorplan-recovered-repo --stage fictional-w1-zone-floor-private-D1V4 (dryrun default; parent explicit --apply only after adoption)",
+      "note": "2 exact existing source files, 8 added test cases; preserve CG separate contract and ordinary GLB."
+    },
+    "functional": {
+      "source": [
+        1166,
+        "d6a1eea2bc3e9bfaa50317b0ad8672a009fd9d9e08b43c5016abc074ed9017c5"
+      ],
+      "paths": {
+        "src/lib/functionalRequirementReference.ts": {
+          "bytes": 16137,
+          "sha256": "3a90ff0ebcc42cdfb8f156212375bf21f7ccfb89623693c6b8dcbb15c4541b2d",
+          "git": "1ff624dadd3f408266c2033f89482529d95ac787",
+          "preSHA256": null
+        },
+        "src/lib/functionalRequirementReference.test.ts": {
+          "bytes": 5988,
+          "sha256": "de6a71e09ed0bb64bab4876e680221d04ab6de80e3a605f18cc71b0963af9030",
+          "git": "9ec8849db4436323f1d4c68f1c64b3389b246a16",
+          "preSHA256": null
+        },
+        "src/lib/validate.ts": {
+          "bytes": 65385,
+          "sha256": "7fc1f2e76783cc206fd73c05d8a99f238f81e47860ab0248376fa293caf06e76",
+          "git": "2c5ceaf60bd78d88890ac2704a22bf1151c53803",
+          "preSHA256": "2e387ce514da8cb947a840275cb7b91b29a7b6198db640fa8a5478901c91bfc7"
+        }
+      },
+      "priorEvidenceCommit": "8ffa2f8639d7676a47bfe97f7029840e6ccadaf9",
+      "priorGateEntryBCommit": "4d87f476d534fea3a64e34acd4b8ef0db52e712e",
+      "priorGate": "6982929c570e724a1f0daf1200fdfa1e38379aac",
+      "stage": "functional-stage-D1V4.py",
+      "command": "python functional-stage-D1V4.py --root floorplan-recovered-repo --stage functional-reference-wording-private-D1V4 --candidate-dir <exact3 files dir> (dryrun default; parent explicit --apply only after adoption)",
+      "note": "1 exact existing source +2 new, same immutable bytes; preserve message-only scope, 12 rows expected, score/count/severity / all data unchanged. Existing DOM ID message-dependent fallback explicit as prior gate."
+    }
+  },
+  "bothReferenceOnly": {
+    "source": [
+      1166,
+      "3492570947f2d6e8acb33d331f53df475d710a4292986d5978957d0a55a1ca5f"
+    ],
+    "note": "Static mathematical composition only; no combined stage/build; do not combine independent A0/B/A1 or adoption gates. After first candidate adoption re-pin the other independently."
+  },
+  "actualGateCarryover": "Use earlier unchanged gates with D1 exact adopted base/build as A0/A1 and separately pinned candidate B. Full target/tsc/Vite, strict fresh actual and original files, full regression. Add D1 selected-fixture placement order/compact Escape/keyboard/Undo and browser flow as a non-target control on exact original café/atelier representative widths, preserving D1 existing four-scope pass criteria. Actual full app source/tests untouched; no weakening, no existing test edits. D1 source differences disjoint from both applications, no App/Inspector/CSS edits in either W1 or functional patch.",
+  "staticProof": "Exact prehashes unchanged, new functional paths absent, source/data/dist read-only calculated, both stage script AST compile PASS; no actual apply, no browser/render/build, no Git ref change."
+}

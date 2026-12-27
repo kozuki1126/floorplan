@@ -21,6 +21,7 @@ import {
   decideBuiltinPresetAttachment,
   deriveInitialWorkspaceLayout,
   inspectorEnvelopeOwnsDrawerEscape,
+  inspectorPrecisionDuplicateOwnsDrawerEscape,
   deriveWorkspaceSplitOrientation,
   deriveThreePreviewMountPolicy,
   nextLevelSelectionOwnership,
@@ -77,6 +78,38 @@ describe('Inspector envelope Escape ownership inside the responsive drawer', () 
     const n=nodes();
     expect(inspectorEnvelopeOwnsDrawerEscape('right','Escape',n.panel,null)).toBe(false);
     expect(n.contains).not.toHaveBeenCalled();
+  });
+});
+
+describe('Inspector precision duplicate Escape ownership inside the responsive drawer', () => {
+  const selector='details[data-role="selected-fixture-precision-duplicate"][open]';
+  function nodes(openExact=true,targetIsSummary=true,targetInside=true,disclosureInside=true) {
+    const summary={} as Element;
+    const querySelector=vi.fn((value:string)=>value===':scope > summary'?summary:null);
+    const disclosure={querySelector} as unknown as Element;
+    const closest=vi.fn((value:string)=>openExact&&value===selector?disclosure:null);
+    const target=targetIsSummary?Object.assign(summary,{closest}):{closest} as unknown as Element;
+    const contains=vi.fn((node:Node|null)=>(node===target&&targetInside)||(node===disclosure&&disclosureInside));
+    return {summary,target,disclosure,closest,querySelector,contains,panel:{contains}};
+  }
+  it('delegates only the exact open precision summary within the active right drawer',()=>{
+    const n=nodes();
+    expect(inspectorPrecisionDuplicateOwnsDrawerEscape('right','Escape',n.panel,n.target)).toBe(true);
+    expect(n.closest).toHaveBeenCalledTimes(1);expect(n.closest).toHaveBeenCalledWith(selector);
+    expect(n.querySelector).toHaveBeenCalledTimes(1);expect(n.querySelector).toHaveBeenCalledWith(':scope > summary');
+    expect(n.contains.mock.calls.map(row=>row[0])).toEqual([n.target,n.disclosure]);
+  });
+  it.each([[false,true,true,true],[true,false,true,true],[true,true,false,true],[true,true,true,false]] as const)(
+    'retains parent Escape for open=%s, exact summary=%s, target inside=%s, detail inside=%s',(openExact,targetIsSummary,targetInside,disclosureInside)=>{
+      const n=nodes(openExact,targetIsSummary,targetInside,disclosureInside);
+      expect(inspectorPrecisionDuplicateOwnsDrawerEscape('right','Escape',n.panel,n.target)).toBe(false);
+    });
+  it('does not delegate closed/unrelated details, duplicate field targets, Tab, left drawer or a null event target',()=>{
+    const n=nodes();
+    expect(inspectorPrecisionDuplicateOwnsDrawerEscape('right','Tab',n.panel,n.target)).toBe(false);
+    expect(inspectorPrecisionDuplicateOwnsDrawerEscape('left','Escape',n.panel,n.target)).toBe(false);
+    expect(inspectorPrecisionDuplicateOwnsDrawerEscape('right','Escape',n.panel,null)).toBe(false);
+    expect(n.closest).not.toHaveBeenCalled();expect(n.contains).not.toHaveBeenCalled();
   });
 });
 

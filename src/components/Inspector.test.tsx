@@ -73,8 +73,8 @@ describe('direct navigation to an overlapped support fixture', () => {
   const stove = {...createFixtureFromPreset(findAssetPreset('maruzen-m822e')!, 3, 4), supportFixtureId:table.id};
   const fixtures = [table, stove];
   const noop=()=>{};
-  function markup(child:Fixture, children:Fixture[], readOnly=false, unit?:'m'|'mm') {
-    return renderToStaticMarkup(<Inspector fixtureInputUnit={unit} readOnly={readOnly} zones={[]} fixtures={children} obstacles={[]} walls={[]} openings={[]} ceilings={[]} materials={[]} selection={{type:'fixture',id:child.id}} onSelectSupportFixture={noop} onChangeFixtureSupport={noop} onRepeatFurniture={noop} onUpdateZone={noop} onUpdateFixture={noop} onUpdateObstacle={noop} onUpdateWall={noop} onUpdateOpening={noop} onUpdateCeiling={noop} onAddFixture={noop} onAddAssetPreset={noop} onAddObstacle={noop} onAddWall={noop} onAddOpening={noop} onAddCeiling={noop} onDuplicate={noop} onDelete={noop}/>);
+  function markup(child:Fixture, children:Fixture[], readOnly=false, unit?:'m'|'mm', precisionDuplicate=false) {
+    return renderToStaticMarkup(<Inspector fixtureInputUnit={unit} readOnly={readOnly} zones={[]} fixtures={children} obstacles={[]} walls={[]} openings={[]} ceilings={[]} materials={[]} selection={{type:'fixture',id:child.id}} onCheckFloorFixtureDuplicate={precisionDuplicate?()=>({ok:false,reason:'invalid'}):undefined} onFloorFixtureDuplicate={precisionDuplicate?noop:undefined} onSelectSupportFixture={noop} onChangeFixtureSupport={noop} onRepeatFurniture={noop} onUpdateZone={noop} onUpdateFixture={noop} onUpdateObstacle={noop} onUpdateWall={noop} onUpdateOpening={noop} onUpdateCeiling={noop} onAddFixture={noop} onAddAssetPreset={noop} onAddObstacle={noop} onAddWall={noop} onAddOpening={noop} onAddCeiling={noop} onDuplicate={noop} onDelete={noop}/>);
   }
   it('resolves the authored parent without changing any design fields',()=>{
     const before=JSON.stringify(fixtures);
@@ -90,6 +90,21 @@ describe('direct navigation to an overlapped support fixture', () => {
     expect(ui).toContain('mm（ミリメートル）');
     expect(ui).toContain('X/Yは回転前の左上基準');
     expect(ui).toContain('グリッド間隔に依存しません');
+  });
+  it('puts numeric placement before identity and source details while retaining precise duplicate controls in a local closed disclosure',()=>{
+    const before=JSON.stringify(table),ui=markup(table,[table],false,'mm',true);
+    const quick=ui.indexOf('data-role="selected-fixture-quick-scope"'),basic=ui.indexOf('aria-label="基本配置"');
+    const unit=ui.indexOf('aria-label="什器寸法の入力単位"'),x=ui.indexOf('<span>X</span>',basic),width=ui.indexOf('<span>幅</span>',basic),height=ui.indexOf('<span>高さ</span>',basic),name=ui.indexOf('<span>名称</span>',basic);
+    const source=ui.indexOf('aria-label="製品寸法・調整・価格根拠"'),envelope=ui.indexOf('aria-label="回転後図面外形とFL"');
+    const duplicate=ui.indexOf('data-role="selected-fixture-precision-duplicate"');
+    expect(quick).toBeGreaterThan(-1);expect(ui.slice(quick,basic)).toContain('施工・安全未確認');
+    expect(quick).toBeLessThan(basic);expect(basic).toBeLessThan(unit);expect(unit).toBeLessThan(x);expect(x).toBeLessThan(width);expect(width).toBeLessThan(height);expect(height).toBeLessThan(name);
+    expect(name).toBeLessThan(source);expect(source).toBeLessThan(envelope);expect(envelope).toBeLessThan(duplicate);
+    expect(ui).toMatch(/<details\b(?=[^>]*data-role="selected-fixture-precision-duplicate")[^>]*><summary>精密複製<\/summary>/);
+    expect(ui.match(/aria-label="床置き精密複製方向"/g)).toHaveLength(1);expect(ui.match(/aria-label="床置き精密複製間隔"/g)).toHaveLength(1);
+    expect(ui).toContain('指定投影間隔で1件複製');expect(ui).toContain('実使用クリアランス・施工条件は未確認です。');
+    expect(markup({...table,locked:true},[{...table,locked:true}],false,'mm',true)).toMatch(/<fieldset\b(?=[^>]*aria-label="基本配置")(?=[^>]*disabled="")[^>]*>/);
+    expect(JSON.stringify(table)).toBe(before);
   });
   it('uses the mounted parent session unit when supplied, and standalone defaults to metres',()=>{
     const mm=markup(stove,fixtures,false,'mm');
