@@ -1,0 +1,246 @@
+{
+  "status": "PASS_STATIC_DIRECT_RECEIVING_PROJECTION_ONLY",
+  "original": {
+    "source": "evidence/fictional-retail-tenant-convenience-20261227/localmart.floorplan.json",
+    "sha256": "c386f9cf7ae453360be704bf6ed663dd489e4d9380c2030c9fa6ed41715988c0",
+    "bytes": 40326,
+    "routeAudit": "evidence/fictional-retail-tenant-convenience-20261227/static-design-audit-v2.json",
+    "routeAuditSHA256": "aa051e50e86c3750472e16d40db713ae49c67f893d27783da00be68147afcbb9",
+    "ledgerSHA256": "000e405b6db84dd77c8b966c7c4c92d5ad164e8ff5a6692c9dd9e90df83ec369"
+  },
+  "candidate": {
+    "sha256": "91b16dfcf84b78688a5fa4bf80982219e538219f2e0c98c282cbc5b20b4f5b7f",
+    "bytes": 40331,
+    "changedFixtures": [
+      {
+        "id": "fx-mart-stock",
+        "before": {
+          "x": 0.25,
+          "y": 0.25,
+          "rotation": 0
+        },
+        "after": {
+          "x": 0.175,
+          "y": 0.55,
+          "rotation": 90
+        }
+      },
+      {
+        "id": "fx-mart-receiving-rack",
+        "before": {
+          "x": 1.65,
+          "y": 0.25,
+          "rotation": 0
+        },
+        "after": {
+          "x": 1.85,
+          "y": 0.625,
+          "rotation": 270
+        }
+      }
+    ],
+    "reverseExactOriginalObject": true,
+    "allOtherFieldsExact": true,
+    "fixtureCount": 21,
+    "assetCount": 10,
+    "noNewModelOrStock": true,
+    "independentFromMRSAndFOS": true
+  },
+  "geometry": {
+    "AclosedMm": {
+      "fx-mart-stock": [
+        250,
+        250,
+        1450,
+        700
+      ],
+      "fx-mart-receiving-rack": [
+        1650,
+        250,
+        3150,
+        850
+      ]
+    },
+    "BclosedMm": {
+      "fx-mart-stock": [
+        550,
+        175,
+        1000,
+        1375
+      ],
+      "fx-mart-receiving-rack": [
+        2300,
+        175,
+        2900,
+        1675
+      ]
+    },
+    "outerDoorNominalCutXmm": [
+      1100,
+      2200
+    ],
+    "outerDoorNominalH_mm": 2200,
+    "innerDoorNominalCutXmm": [
+      1050,
+      2150
+    ],
+    "innerDoorNominalH_mm": 2100,
+    "bothSillFL_mm": 0,
+    "commonNominalXmm": [
+      1100,
+      2150
+    ],
+    "commonNominalWidthMm": 1050,
+    "receivingProjectionMm": [
+      1100,
+      75,
+      2200,
+      2140
+    ],
+    "AProjectionOverlapsMm2": {
+      "fx-mart-stock": 157500,
+      "fx-mart-receiving-rack": 330000
+    },
+    "AProjectionOverlapTotalMm2": 487500,
+    "AConcurrentBlockedYmm": [
+      250,
+      700
+    ],
+    "AConcurrentGeometricGapMm": 200,
+    "BProjectionOverlapCount": 0,
+    "BContinuousNominalStaffStripMm": [
+      1100,
+      -75,
+      2100,
+      7100
+    ],
+    "BBridgeMm": [
+      1100,
+      2260,
+      2100,
+      2300
+    ],
+    "BCommonNominalStripMm": [
+      1100,
+      -75,
+      2150,
+      2260
+    ],
+    "BExistingStaffWidthMm": 1000,
+    "BClosedFacingGapMm": 1300,
+    "BFrontDirections": {
+      "fx-mart-stock": "+X",
+      "fx-mart-receiving-rack": "-X"
+    },
+    "BChosenGeometricMarginsMm": {
+      "outerProjectionLeft": 100,
+      "outerProjectionRight": 100,
+      "backInnerWallToStock": 100,
+      "backInnerWallToRack": 100
+    },
+    "BInnerSideWallToRackRearMm": 340,
+    "BStockRearToExteriorInnerWallMm": 475,
+    "BFrontClearancePlanningMm": 900,
+    "BTypeSideClearanceGenericMm": 100,
+    "BBackWallSideGapShortfallRelativeToGenericMm": 0,
+    "BFrontPlanningOverlapWidthMm": 500,
+    "BFrontPlanningOverlapAreaMm2": 600000,
+    "BFrontPlanningStripsMm": [
+      [
+        1000,
+        175,
+        1900,
+        1375
+      ],
+      [
+        1400,
+        175,
+        2300,
+        1675
+      ]
+    ],
+    "BFrontStripsBothIntersectReceivingStrip": true,
+    "allExistingRoutesMm": {
+      "入口→中央主動線": [
+        4350,
+        2600,
+        5900,
+        9500
+      ],
+      "冷蔵陳列前": [
+        3450,
+        950,
+        10300,
+        2500
+      ],
+      "補充スタッフ区間": [
+        1100,
+        2300,
+        2100,
+        7100
+      ],
+      "右側回遊": [
+        7400,
+        2800,
+        9250,
+        6750
+      ],
+      "前方クロス動線": [
+        2500,
+        7050,
+        8100,
+        8200
+      ]
+    },
+    "A_BFixturePairOverlap": [
+      0,
+      0
+    ],
+    "A_BExistingRouteOverlap": [
+      0,
+      0
+    ],
+    "A_BStaticWallOverlap": [
+      0,
+      0
+    ],
+    "BClosedBoxContained": true,
+    "scope": "Nominal wall cuts and static boxes only, assume doors open for conceptual path. Not actual clear width, open/closed leaf motion, personnel/stock faces, access/turning, safety or installation. Original route rectangles unchanged."
+  },
+  "assets": [
+    {
+      "fixtureId": "fx-mart-stock",
+      "preset": "okamura-63y6am-za75",
+      "assetId": "builtin-okamura-63y6am-za75-0.1.2-near-563d2489ec9e",
+      "glbPath": "src/assets/builtin/okamura-63y6am-za75-v0.1.2-near.glb",
+      "glbSHA256": "563d2489ec9e37d051de3ab65288babe6159f7a7eea083fe862d4a17b2ba35e8",
+      "glbBytes": 224940,
+      "ledgerModelRevision": "0.1.2",
+      "manufacturerReference": "https://product.okamura.co.jp/ext/DispProductDetail.do?PID=63Y6AMZA75&volumeName=00001",
+      "nominalMm": [
+        1200,
+        450,
+        2100
+      ]
+    },
+    {
+      "fixtureId": "fx-mart-receiving-rack",
+      "preset": "tanico-tre-pr-150",
+      "assetId": "builtin-tanico-tre-pr-150-0.1.0-near-cd173f5ecf9c",
+      "glbPath": "src/assets/builtin/tanico-tre-pr-150-v0.1.0-near.glb",
+      "glbSHA256": "cd173f5ecf9caad79791ed41acd4003247dc1605e4e1ae4f8fedc3b65194df35",
+      "glbBytes": 338364,
+      "ledgerModelRevision": "near/mid/original far 0.1.0; batched far 0.1.1",
+      "manufacturerReference": "https://tanico.co.jp/product/category/detail/33",
+      "nominalMm": [
+        1500,
+        600,
+        1850
+      ]
+    }
+  ],
+  "planningDecision": "Minimal two-fixture relocation. Fixed opposite rotations first, then nearest per-axis desired centre with explicit 100mm planning margin to outer projection/back-wall inner face, selected after reviewing source type sideClearance100 (generic, not construction criterion). Initial 50mm alternative retained only as design history. Simultaneous shelf access, receipt and through-traffic unverified; neither generic 900 front strip overlaps opposing closed fixture, but the strips overlap each other and proposed receiving corridor. This is only a direct static projection candidate.",
+  "notAssessed": [
+    "actual door panel open position/rail/handle/pocket/stop and usable clear width, loaded boxes/roll cages/cart outer envelope, turning/passability and height, level difference/threshold, stock protrusion, load or anchoring, fire/egress/operation, staff schedule, real-site and current browser CAD/GLB."
+  ]
+}

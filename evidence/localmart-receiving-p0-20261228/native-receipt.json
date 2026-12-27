@@ -1,0 +1,345 @@
+{
+  "sourceCount": 1194,
+  "sourceDigest": "8ef3782bb78269ff5b9ed2374b2f1a1580d6c1ccf02f53b322a8c5924b6b8eec",
+  "method": "Actual parseDocument / makeDocument / buildOpeningPlanGeometry / deriveExteriorShellOwnership via read-only in-memory Rolldown generate. No filesystem output/browser.",
+  "candidateSHA": "91b16dfcf84b78688a5fa4bf80982219e538219f2e0c98c282cbc5b20b4f5b7f",
+  "sourceOpeningClearWidthScope": "tagClearWidthMm equals nominal placedWidth; not verified usable clear width; shown one-leaf panel is static symbol, no actual open leaf position.",
+  "observed": {
+    "A": {
+      "changedByParse": [],
+      "exactRound": true,
+      "fixtures": 21,
+      "assets": 10,
+      "types": 21,
+      "openings": [
+        {
+          "wallId": "wall-mart-back",
+          "requestedWidthMm": 1100,
+          "placedWidthMm": 1100,
+          "tagClearWidthMm": 1100,
+          "heightMm": 2200,
+          "sillMm": 0,
+          "wallCut": {
+            "role": "opening-wall-cut",
+            "start": {
+              "x": 1.0999999999999999,
+              "y": 0
+            },
+            "end": {
+              "x": 2.2,
+              "y": 0
+            }
+          },
+          "semantics": {
+            "variant": "sliding",
+            "handing": "left",
+            "operation": "sliding",
+            "opensToward": "positive-normal",
+            "normalSign": 1,
+            "leafCount": 1
+          },
+          "slidingPanelBoundsMm": [
+            1099.9999999999998,
+            7.000000000000003,
+            2200,
+            43
+          ],
+          "motionArrow": {
+            "role": "sliding-motion-primary-shaft",
+            "start": {
+              "x": 1.826,
+              "y": 0.025
+            },
+            "end": {
+              "x": 1.3419999999999999,
+              "y": 0.025
+            }
+          },
+          "trackSegments": [
+            {
+              "role": "sliding-track-positive",
+              "start": {
+                "x": 1.0999999999999999,
+                "y": 0.025
+              },
+              "end": {
+                "x": 2.2,
+                "y": 0.025
+              }
+            },
+            {
+              "role": "sliding-track-negative",
+              "start": {
+                "x": 1.0999999999999999,
+                "y": -0.025
+              },
+              "end": {
+                "x": 2.2,
+                "y": -0.025
+              }
+            }
+          ]
+        },
+        {
+          "wallId": "wall-mart-stock-front",
+          "requestedWidthMm": 1100,
+          "placedWidthMm": 1100,
+          "tagClearWidthMm": 1100,
+          "heightMm": 2100,
+          "sillMm": 0,
+          "wallCut": {
+            "role": "opening-wall-cut",
+            "start": {
+              "x": 1.05,
+              "y": 2.2
+            },
+            "end": {
+              "x": 2.1500000000000004,
+              "y": 2.2
+            }
+          },
+          "semantics": {
+            "variant": "sliding",
+            "handing": "left",
+            "operation": "sliding",
+            "opensToward": "positive-normal",
+            "normalSign": 1,
+            "leafCount": 1
+          },
+          "slidingPanelBoundsMm": [
+            1050,
+            2207.0000000000005,
+            2150.0000000000005,
+            2243
+          ],
+          "motionArrow": {
+            "role": "sliding-motion-primary-shaft",
+            "start": {
+              "x": 1.7760000000000002,
+              "y": 2.225
+            },
+            "end": {
+              "x": 1.292,
+              "y": 2.225
+            }
+          },
+          "trackSegments": [
+            {
+              "role": "sliding-track-positive",
+              "start": {
+                "x": 1.05,
+                "y": 2.225
+              },
+              "end": {
+                "x": 2.1500000000000004,
+                "y": 2.225
+              }
+            },
+            {
+              "role": "sliding-track-negative",
+              "start": {
+                "x": 1.05,
+                "y": 2.1750000000000003
+              },
+              "end": {
+                "x": 2.1500000000000004,
+                "y": 2.1750000000000003
+              }
+            }
+          ]
+        }
+      ],
+      "exteriorSourcePlans": [
+        {
+          "source": "authored",
+          "wallId": "wall-mart-front",
+          "openingId": "opening-mart-entry"
+        },
+        {
+          "source": "authored",
+          "wallId": "wall-mart-back",
+          "openingId": "opening-mart-receiving"
+        },
+        {
+          "source": "authored",
+          "wallId": "wall-mart-front",
+          "openingId": "opening-mart-glass-left"
+        },
+        {
+          "source": "authored",
+          "wallId": "wall-mart-front",
+          "openingId": "opening-mart-glass-right"
+        }
+      ],
+      "openingControlsExact": true
+    },
+    "B": {
+      "changedByParse": [],
+      "exactRound": true,
+      "fixtures": 21,
+      "assets": 10,
+      "types": 21,
+      "openings": [
+        {
+          "wallId": "wall-mart-back",
+          "requestedWidthMm": 1100,
+          "placedWidthMm": 1100,
+          "tagClearWidthMm": 1100,
+          "heightMm": 2200,
+          "sillMm": 0,
+          "wallCut": {
+            "role": "opening-wall-cut",
+            "start": {
+              "x": 1.0999999999999999,
+              "y": 0
+            },
+            "end": {
+              "x": 2.2,
+              "y": 0
+            }
+          },
+          "semantics": {
+            "variant": "sliding",
+            "handing": "left",
+            "operation": "sliding",
+            "opensToward": "positive-normal",
+            "normalSign": 1,
+            "leafCount": 1
+          },
+          "slidingPanelBoundsMm": [
+            1099.9999999999998,
+            7.000000000000003,
+            2200,
+            43
+          ],
+          "motionArrow": {
+            "role": "sliding-motion-primary-shaft",
+            "start": {
+              "x": 1.826,
+              "y": 0.025
+            },
+            "end": {
+              "x": 1.3419999999999999,
+              "y": 0.025
+            }
+          },
+          "trackSegments": [
+            {
+              "role": "sliding-track-positive",
+              "start": {
+                "x": 1.0999999999999999,
+                "y": 0.025
+              },
+              "end": {
+                "x": 2.2,
+                "y": 0.025
+              }
+            },
+            {
+              "role": "sliding-track-negative",
+              "start": {
+                "x": 1.0999999999999999,
+                "y": -0.025
+              },
+              "end": {
+                "x": 2.2,
+                "y": -0.025
+              }
+            }
+          ]
+        },
+        {
+          "wallId": "wall-mart-stock-front",
+          "requestedWidthMm": 1100,
+          "placedWidthMm": 1100,
+          "tagClearWidthMm": 1100,
+          "heightMm": 2100,
+          "sillMm": 0,
+          "wallCut": {
+            "role": "opening-wall-cut",
+            "start": {
+              "x": 1.05,
+              "y": 2.2
+            },
+            "end": {
+              "x": 2.1500000000000004,
+              "y": 2.2
+            }
+          },
+          "semantics": {
+            "variant": "sliding",
+            "handing": "left",
+            "operation": "sliding",
+            "opensToward": "positive-normal",
+            "normalSign": 1,
+            "leafCount": 1
+          },
+          "slidingPanelBoundsMm": [
+            1050,
+            2207.0000000000005,
+            2150.0000000000005,
+            2243
+          ],
+          "motionArrow": {
+            "role": "sliding-motion-primary-shaft",
+            "start": {
+              "x": 1.7760000000000002,
+              "y": 2.225
+            },
+            "end": {
+              "x": 1.292,
+              "y": 2.225
+            }
+          },
+          "trackSegments": [
+            {
+              "role": "sliding-track-positive",
+              "start": {
+                "x": 1.05,
+                "y": 2.225
+              },
+              "end": {
+                "x": 2.1500000000000004,
+                "y": 2.225
+              }
+            },
+            {
+              "role": "sliding-track-negative",
+              "start": {
+                "x": 1.05,
+                "y": 2.1750000000000003
+              },
+              "end": {
+                "x": 2.1500000000000004,
+                "y": 2.1750000000000003
+              }
+            }
+          ]
+        }
+      ],
+      "exteriorSourcePlans": [
+        {
+          "source": "authored",
+          "wallId": "wall-mart-front",
+          "openingId": "opening-mart-entry"
+        },
+        {
+          "source": "authored",
+          "wallId": "wall-mart-back",
+          "openingId": "opening-mart-receiving"
+        },
+        {
+          "source": "authored",
+          "wallId": "wall-mart-front",
+          "openingId": "opening-mart-glass-left"
+        },
+        {
+          "source": "authored",
+          "wallId": "wall-mart-front",
+          "openingId": "opening-mart-glass-right"
+        }
+      ],
+      "openingControlsExact": true
+    }
+  }
+}
