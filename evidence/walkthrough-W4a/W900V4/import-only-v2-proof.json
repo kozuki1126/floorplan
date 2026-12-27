@@ -1,0 +1,41 @@
+{
+  "schema": "floorplan-W4a-W900V4-v2-unused-import-only-repin",
+  "priorBase": "29a82507f92fc5c00f881146572661903bea36179e115ec26d937289646a60a8",
+  "source": {
+    "files": 1185,
+    "sha": "ae756517d289d9cf927db4fc8f0050051b346ecf5e8bceafaba2291df68d9421"
+  },
+  "patch": {
+    "git": "5ee6ff055c984a8bae532e0267640b6bdecd6011",
+    "sha": "571f7aa8a05fef9752c590837dcfe37b460f9add80dfafe268d672bc7d0e451f",
+    "applyCheck": true
+  },
+  "changed": {
+    "path": "src/lib/walkthroughPlanEditV1.ts",
+    "before": "3d9b99590a9b561cb619886decaf949ab82012898c563df6a9aead192d7e40b6",
+    "after": "d7a3cba0fdcc988b4107c747eae407fe35eb021ab291477cd78b6d71340e2fa2",
+    "git": "e615686b497dc0d7826e6a9afb8c958e7b3a8c4b"
+  },
+  "priorProof": "48f814fa63268c229973e22ec4e03cfeb03e18e3",
+  "priorTarget": "6files/40 tests PASS",
+  "priorTSC": "HOLD TS6133 unused type WalkthroughPlanV1",
+  "priorLogs": [
+    {
+      "key": "target",
+      "path": "/tmp/W4a-W900V4-target.log",
+      "git": "2af7687607b062aee7089332fba4a5bf082de650"
+    },
+    {
+      "key": "tsc",
+      "path": "/tmp/W4a-W900V4-tsc.log",
+      "git": "e7f04a2cba40b5c1c91a161556b2de106bd082b3"
+    }
+  ],
+  "testsChanged": false,
+  "semanticChange": false,
+  "newTestsRun": false,
+  "newTSC": false,
+  "newBuild": false,
+  "browser": false,
+  "rootWrites": false
+}
