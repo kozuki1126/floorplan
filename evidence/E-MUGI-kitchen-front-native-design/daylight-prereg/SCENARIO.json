@@ -1,0 +1,33 @@
+{
+  "scope": "Fictional standalone E KPA2 south-facing clear-sky daylight presentation diagnostic only; no real location/date, site, optical, lux/electrical or compliance claim",
+  "sourceProjectSHA": "28d550e18ba202a99c0064eac0415dd5b1c18ec9110626aea927bb61039ecbdc",
+  "sourceGLBSHA": "2a4f33fdc32b8d707c63ed51b82931b21ac0a8aa3908e9bc4293e9a0105567a1",
+  "rawSouthRayProofSHA": "b2f8a74191c783e840401fa3764fdd0cb378e0ef49d74b4e0c158e924bf4b25c",
+  "control18WImageSHA": "4e7acd076b41242f6f7343698f1c0e6ed80ed99df42950808363dbd850863989",
+  "control18WReceiptSHA": "a18784a9eb8a8696c607c8edb2e2d5d2308515002ae3a7531db51e5f19f7de4b",
+  "assumptions": {
+    "facadeSource": "南側・仮定ファサード壁 y11.5, x0..9; plan +Y south, Blender -Y south",
+    "site": "isolated open sky with no neighboring obstruction/ground addition; no latitude/longitude/date/time; atmosphere sea level is fictional",
+    "sunAzimuthDegFromNorth": 180,
+    "sunElevationDeg": 35,
+    "skyType": "NISHITA",
+    "worldStrength": 1.0,
+    "sunDisc": true,
+    "sunSizeRadians": 0.00951204,
+    "sunIntensity": 1.0,
+    "airDensity": 1.0,
+    "dustDensity": 1.0,
+    "ozoneDensity": 1.0,
+    "altitudeM": 0.0,
+    "sunRotationRad": 3.141592653589793
+  },
+  "sourceReferences": [
+    "https://docs.blender.org/api/4.3/bpy.types.ShaderNodeTexSky.html defaults for physical sky controls",
+    "https://github.com/blender/blender/blob/v4.3.2/intern/cycles/kernel/svm/sky.h Nishita source angle mapping (rotation plus pi/2) -> Blender -Y south for pi rotation"
+  ],
+  "onlyFactor": "replace original 3 exterior neutral studio area lamps + flat neutral world by one Nishita world; keep nine 18W illustrative interior analytical lights exactly, native OFF and passive zero emission, no added sun lamp (sky sun disc only), no geometry or exposure change",
+  "fixedRender": "Blender4.3.2 Cycles CPU1, t5.4, 960x540 24SPP seed17 no denoise/adaptive, AgX exposure0 gamma1, same lens/camera/path/first-hit masks and all source geometry/material fingerprints as passive18 control",
+  "admission": "exact raw KPA2 passive public comparator and native wall source; actual raw 7 south rays: six native fixed glass first, five floor next one chair; centered E01 opaque door first. Imported actual BVH520/2610 and first-hit masks exact; no glass optical calibration",
+  "responseGate": "New B only partial diagnostic, historical 18W control; fresh A1 18W decoded exact needed for full A/B/A1. Frozen ROI/masks/edges from existing KPA2 energy scenario f3ff4c742e20f5e25c2fd4ee18fe46b9fc7397c6e6ed50c9cc96ea2203378e81 used without changes; descriptive all regions, quality screen: floor mean +8%, whole shadow no increase, clip <=1% each including native masks, 4 edges same sign and >=65% gradient within 2px. No require positive kitchen/ceiling/wall gain due changed light direction; do not compare as 36W energy gate; independent visual quality HOLD if poor or clipping/noise. No adjustment during actual.",
+  "exteriorNext": "Separate future E context sidecar: reuse SITE1 roles as template, author E footprint and fictional walkway/ground/neighbor assumptions explicitly, raw non-target source and first-hit checks; do not import D geometry or claim actual site."
+}
