@@ -1,0 +1,271 @@
+{
+  "scope": "Strict raw W5 mobile320 HOLD remains, independent content-identity diagnosis only; no semantic comparator substitution",
+  "direct": {
+    "sha": "6d1ad9558e4e65a6e37d961ac97c493c8fa5d6fc9d616aa4c6980f1711cd5d87",
+    "bytes": 10983440,
+    "jsonSHA": "0ced45ffab11dc14ec488a14737a6b1ba6799a3794da846d00c44b5742f81618",
+    "binSHA": "c1a86f03aecf2cedc435827b1e63e2fc0c9cf283fd70427625b34da9ee3f11ec"
+  },
+  "packaged": {
+    "sha": "81b5c57220932f88cff7e5443f7ed85b1455da98652eeac1ce1b9560520f17c5",
+    "bytes": 10983440,
+    "jsonSHA": "ae62c4155214471cdd9263b094b30ad523ce2b66939ec644451238b8a786ca46",
+    "binSHA": "74d91b346ad606f80f205d1d6a21976bf456f7534ddb5ddef536c56f6f5f03b3",
+    "zipSHA": "e7b6de56cfe07299eb6b89aa2671060fa2fcc147e363bc48767b80e56d4979cb"
+  },
+  "jsonDiff": [
+    [
+      "/bufferViews/3906/byteLength",
+      31404,
+      53540
+    ],
+    [
+      "/bufferViews/3907/byteLength",
+      53540,
+      54424
+    ],
+    [
+      "/bufferViews/3907/byteOffset",
+      7128836,
+      7150972
+    ],
+    [
+      "/bufferViews/3908/byteLength",
+      54424,
+      151572
+    ],
+    [
+      "/bufferViews/3908/byteOffset",
+      7182376,
+      7205396
+    ],
+    [
+      "/bufferViews/3909/byteLength",
+      151572,
+      31404
+    ],
+    [
+      "/bufferViews/3909/byteOffset",
+      7236800,
+      7356968
+    ],
+    [
+      "/images/322/bufferView",
+      3906,
+      3909
+    ],
+    [
+      "/images/324/bufferView",
+      3907,
+      3906
+    ],
+    [
+      "/images/325/bufferView",
+      3908,
+      3907
+    ],
+    [
+      "/images/326/bufferView",
+      3909,
+      3908
+    ],
+    [
+      "/images/330/bufferView",
+      3907,
+      3906
+    ],
+    [
+      "/images/331/bufferView",
+      3909,
+      3908
+    ]
+  ],
+  "binDeltaBytes": 289582,
+  "binDeltaRange": [
+    7097475,
+    7388369
+  ],
+  "changedImageOnlyViews": [
+    {
+      "index": 3906,
+      "directView": {
+        "buffer": 0,
+        "byteOffset": 7097432,
+        "byteLength": 31404
+      },
+      "packageView": {
+        "buffer": 0,
+        "byteOffset": 7097432,
+        "byteLength": 53540
+      },
+      "directImages": [
+        322
+      ],
+      "packageImages": [
+        324,
+        330
+      ],
+      "accessorsA": [],
+      "accessorsB": []
+    },
+    {
+      "index": 3907,
+      "directView": {
+        "buffer": 0,
+        "byteOffset": 7128836,
+        "byteLength": 53540
+      },
+      "packageView": {
+        "buffer": 0,
+        "byteOffset": 7150972,
+        "byteLength": 54424
+      },
+      "directImages": [
+        324,
+        330
+      ],
+      "packageImages": [
+        325
+      ],
+      "accessorsA": [],
+      "accessorsB": []
+    },
+    {
+      "index": 3908,
+      "directView": {
+        "buffer": 0,
+        "byteOffset": 7182376,
+        "byteLength": 54424
+      },
+      "packageView": {
+        "buffer": 0,
+        "byteOffset": 7205396,
+        "byteLength": 151572
+      },
+      "directImages": [
+        325
+      ],
+      "packageImages": [
+        326,
+        331
+      ],
+      "accessorsA": [],
+      "accessorsB": []
+    },
+    {
+      "index": 3909,
+      "directView": {
+        "buffer": 0,
+        "byteOffset": 7236800,
+        "byteLength": 151572
+      },
+      "packageView": {
+        "buffer": 0,
+        "byteOffset": 7356968,
+        "byteLength": 31404
+      },
+      "directImages": [
+        326,
+        331
+      ],
+      "packageImages": [
+        322
+      ],
+      "accessorsA": [],
+      "accessorsB": []
+    }
+  ],
+  "logicalImageChanges": [
+    {
+      "index": 322,
+      "direct": {
+        "mimeType": "image/png",
+        "bufferView": 3906
+      },
+      "package": {
+        "mimeType": "image/png",
+        "bufferView": 3909
+      },
+      "samePayloadSHA": "8531d5c1f4ddc718ee8636f88a251782d9a5aa402f25504af502d6f447e793ed"
+    },
+    {
+      "index": 324,
+      "direct": {
+        "mimeType": "image/png",
+        "bufferView": 3907
+      },
+      "package": {
+        "mimeType": "image/png",
+        "bufferView": 3906
+      },
+      "samePayloadSHA": "f68f50938f84e224b4590429032ad69e6bde43a008533998a6d9ee4a9de82356"
+    },
+    {
+      "index": 325,
+      "direct": {
+        "mimeType": "image/png",
+        "bufferView": 3908
+      },
+      "package": {
+        "mimeType": "image/png",
+        "bufferView": 3907
+      },
+      "samePayloadSHA": "ade45ae66544b89fc642f38c717fe2b6abc8a88b4119f580d5cd69d2c269c368"
+    },
+    {
+      "index": 326,
+      "direct": {
+        "mimeType": "image/png",
+        "bufferView": 3909
+      },
+      "package": {
+        "mimeType": "image/png",
+        "bufferView": 3908
+      },
+      "samePayloadSHA": "70f7f37f49a43809a1c5e286195050b659db2ebd817dcc2829bba9d21edba74b"
+    },
+    {
+      "index": 330,
+      "direct": {
+        "mimeType": "image/png",
+        "bufferView": 3907
+      },
+      "package": {
+        "mimeType": "image/png",
+        "bufferView": 3906
+      },
+      "samePayloadSHA": "f68f50938f84e224b4590429032ad69e6bde43a008533998a6d9ee4a9de82356"
+    },
+    {
+      "index": 331,
+      "direct": {
+        "mimeType": "image/png",
+        "bufferView": 3909
+      },
+      "package": {
+        "mimeType": "image/png",
+        "bufferView": 3908
+      },
+      "samePayloadSHA": "70f7f37f49a43809a1c5e286195050b659db2ebd817dcc2829bba9d21edba74b"
+    }
+  ],
+  "allLogicalImages": [
+    333,
+    "062bcfadfa0c18234776806f375b45e73aec53a77077204e1ebbacb62ef2b1a9"
+  ],
+  "allAccessorViewPayloads": [
+    3894,
+    "9348d20a0375e6537a558dcffa830408556fffb88e90f0843d893955945ba3b8"
+  ],
+  "otherExact": {
+    "nodes": 1212,
+    "meshes": 1016,
+    "materials": 228,
+    "textures": 334,
+    "samplers": 334,
+    "scenes": 1,
+    "buffers": 1
+  },
+  "zipCRCDateSidecarManifestHashesExact": true,
+  "sourceMechanism": "Three r185 GLTFExporter processImage async canvas blob + FileReader processBufferViewImage appends buffer views on completion; consistent with order permutation, no actual timing trace causal proof"
+}
