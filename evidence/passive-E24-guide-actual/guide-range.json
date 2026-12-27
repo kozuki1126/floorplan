@@ -1,0 +1,79 @@
+{
+  "status": "PASS_PASSIVE_TRUE_GUIDE_RANGE_ONLY",
+  "captureReceiptSHA": "a1dfbfb954eaf12449d910f2b020efa48d772b8f5f0c09de90b1c8f842ea46a0",
+  "sourceGLBSHA": "1593ccd952fce728b85a55b1a26e87dd313da276b97ef4587b5687a7375e6ffc",
+  "activeHistoricalImageSHA": "57c9b3a1d0716ac60a14e6bdbb112a2d0e1b34364586897679a15455bc035d13",
+  "passiveRawImageSHA": "1e2fddf8a0d788cd23bcc07385e26e53e3fc4b9d71e712b1ab99f16ccfdd82ec",
+  "physicalImageDifference": {
+    "changedPixels": 518147,
+    "maxAbsChannelDN": 213,
+    "meanAbsChannelDN": 57.00080118312757,
+    "signedMeanChannelDN": -54.375023148148145,
+    "ROI": {
+      "ceiling": {
+        "legacyMeanLuma": 187.8845844666667,
+        "passiveMeanLuma": 75.5346783
+      },
+      "greenWall": {
+        "legacyMeanLuma": 118.93156166666665,
+        "passiveMeanLuma": 89.67503233333333
+      },
+      "floor": {
+        "legacyMeanLuma": 133.05969907142858,
+        "passiveMeanLuma": 89.05885774999999
+      }
+    }
+  },
+  "guide": {
+    "beauty": {
+      "EXRSHA": "9fbe5750b9412835d90dec82d83d12dc0e238c13aceb96f28d30e7f2f08340d1",
+      "topDownRGBSHA": "498eff6746ba52826c3d0fec1e5e3e60f30cf9a7e5ef52067497fd2a41d4d91d",
+      "finite": true,
+      "min": 0.0,
+      "max": 1.5828503370285034,
+      "std": 0.10141503065824509,
+      "outOfRangeComponents": 0,
+      "outOfRangePixels": 0,
+      "pass": true,
+      "ceilingROI": {
+        "min": 0.0,
+        "max": 1.0529745817184448,
+        "outOfRangeComponents": 0
+      }
+    },
+    "albedo": {
+      "EXRSHA": "079e74ce94cbe909769a4b9109c46a568f71f2814906309983844c9b633c394f",
+      "topDownRGBSHA": "3838b4e46b2e8f9fef61a07fe9115a535ddefbec56317f85b7997ac8a6863b94",
+      "finite": true,
+      "min": 0.03618805855512619,
+      "max": 0.9181050658226013,
+      "std": 0.27256736159324646,
+      "outOfRangeComponents": 0,
+      "outOfRangePixels": 0,
+      "pass": true,
+      "ceilingROI": {
+        "min": 0.791122317314148,
+        "max": 0.8819147348403931,
+        "outOfRangeComponents": 0
+      }
+    },
+    "normal": {
+      "EXRSHA": "3bceab7a313aed17757066c2d287f127643bb8bf9b128a89f92d5c09ecb7d16b",
+      "topDownRGBSHA": "9628b4122e09420d409543579544358e748f52c69cada6ceb4bc79a897f451c2",
+      "finite": true,
+      "min": -0.9998550415039062,
+      "max": 0.9999819993972778,
+      "std": 0.5515221953392029,
+      "outOfRangeComponents": 0,
+      "outOfRangePixels": 0,
+      "pass": true,
+      "ceilingROI": {
+        "min": -0.9986357688903809,
+        "max": 0.05408448725938797,
+        "outOfRangeComponents": 0
+      }
+    }
+  },
+  "noClamping": true,
+  "visualQuality": "unscored; raw physically changed ceiling, not denoised"
+}
