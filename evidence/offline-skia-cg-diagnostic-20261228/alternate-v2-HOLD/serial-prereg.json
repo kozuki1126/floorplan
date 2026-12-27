@@ -1,0 +1,57 @@
+{
+  "scope": "Independent alternate 40-fixture source actual V2 worker HOLD, precise queue observation not cause; V3 private serial candidate source-only",
+  "raw": [
+    {
+      "path": "/tmp/offline-skia-cafe-alternate-v2-trace/receipt.json",
+      "sha": "a2b742272ce9f6ce9f5d337c2afb931f50c8be7829e85c82695d69ccdab8928a",
+      "size": 62366,
+      "git": "3ecd25843d97c1968540a4dcae28be58a0666ecf",
+      "encoding": "raw"
+    },
+    {
+      "path": "/tmp/offline-skia-cafe-alternate-v2-trace.log",
+      "sha": "8798dcd4583ce71d544c39f6ae2dd3691ec420f0b89fcb493a28c48514236c56",
+      "size": 1430,
+      "git": "787a9c87092718ea65ee5e4012548bdaf68780ee",
+      "encoding": "raw"
+    },
+    {
+      "path": "/tmp/offline-skia-cafe-alternate-v2-trace/trace.jsonl",
+      "sha": "ab7f5f80919ce1b8f3c236fff33ace1fcaf289d840661ad68366287819aa8f9f",
+      "size": 1561325,
+      "git": "8f5aff03acbabf01ec5a401aad8e9f656bb21d4c",
+      "encoding": "gzip-n-level9",
+      "gzipSha": "92de2d446e85420c6c46d8191f76df5d762c61ac7b055cf4f080a84b0f7dba91",
+      "gzipBytes": 137553
+    }
+  ],
+  "v2Driver": "782dbb218f9b81bca9a9a01a707982d7ad5668a6",
+  "alternate": {
+    "nativeSha": "28d550e18ba202a99c0064eac0415dd5b1c18ec9110626aea927bb61039ecbdc",
+    "canonicalSha": "7d1aefd2380409029fa0c3ec4db676f1403a89352b7c7679b179782d6629739b",
+    "assets": 14,
+    "fixtureRows": 40,
+    "ceilingIncluded": 1,
+    "stagingCompleted": true,
+    "glb": false,
+    "events": 6949,
+    "encodesScheduled": 341,
+    "encodesResolved": 9,
+    "encodesOutstanding": 332,
+    "maxOutstanding": 341,
+    "rssPeakBytes": 946352128,
+    "lastEvent": "FileReader:before, bytes157836; previous canvas43 encode resolved"
+  },
+  "historicalV2": {
+    "terminal": "OFFLINE_NODE_SKIA_SOURCE_EXPORT_DIAGNOSTIC_ONLY",
+    "raw": "7391c4c8e878bc4d2f87f19fc72016d8dbec93b1423083b11866c261ff048a89",
+    "encodesScheduled": 333,
+    "encodesResolved": 333,
+    "maxOutstanding": 333,
+    "rssPeakBytes": 1053032448,
+    "textureBackendDifferenceProof": "50a022083ddf4bf3177977ceb42b04f437592cad"
+  },
+  "v3Driver": "6a8fab1dc4b2ed75f65466d0eb3a5a03cfa2601f",
+  "v3Scope": "One genuine async native encoder call at a time per process; same context, args, blob and source core, no proxy/texture fallback; prior gates unchanged, new strict same-source V2 control exact nonimage and image encoded+decoded, raw order separately reported; new source only after control actual exact. No stable package or renderer admission.",
+  "cause": "Not established; history simultaneous333 passed, alternate341 failed. Resource/async possibility tested separate new adapter, not posthoc claim."
+}

@@ -1,0 +1,58 @@
+{
+  "scope": "Actual historical source serial V3 control. Offline diagnostic only, no app/browser/package/video/render admission",
+  "driverGit": "6a8fab1dc4b2ed75f65466d0eb3a5a03cfa2601f",
+  "terminal": "OFFLINE_NODE_SKIA_SOURCE_EXPORT_DIAGNOSTIC_ONLY",
+  "nativeSha": "e95789f17a4b1c99762decba0dc460683cb89130fa88758569343e4a370fd2b7",
+  "canonicalSha": "540e8848632bf3cd45e7df611b5dc7defd509e32ffb358ffab8bafac4586f098",
+  "queue": {
+    "maxActive": 1,
+    "active": 0,
+    "enqueued": 333,
+    "resolved": 333,
+    "rejected": 0
+  },
+  "raw": [
+    {
+      "path": "/tmp/offline-skia-cafe-historical-v3-serial/receipt.json",
+      "size": 8210956,
+      "sha": "795f7483d1fb922238e61d37ac8fae5e51974c8951444463c9f43917dfb498d6"
+    },
+    {
+      "path": "/tmp/offline-skia-cafe-historical-v3-serial/trace.jsonl",
+      "size": 3747161,
+      "sha": "61ad30b1fea21baa44b5a19b8ba74a045883c1ddd0704af67b66b0712ba9a0e6"
+    },
+    {
+      "path": "/tmp/offline-skia-cafe-historical-v3-serial/offline-diagnostic.glb",
+      "size": 10356780,
+      "sha": "12d92d61afc1c8c19f6066fe8c53d0962a2b109d64d6090bed11275f19313701"
+    },
+    {
+      "path": "/tmp/offline-skia-cafe-historical-v3-serial.log",
+      "size": 220,
+      "sha": "0f87aefe2c985c5880c038fdc34fb0c9a54a7e632ccf910b03bfe714afc689a2"
+    }
+  ],
+  "priorSkiaV2": {
+    "sha": "7391c4c8e878bc4d2f87f19fc72016d8dbec93b1423083b11866c261ff048a89",
+    "scope": "same native, same backend",
+    "wholeRawExact": false,
+    "decodedImageLogicalExact": 333,
+    "encodedImageLogicalExact": 333,
+    "nonimageBufferViewExact": 3894,
+    "onlyJSONFieldsDifferent": [
+      "bufferViews",
+      "images"
+    ],
+    "imageBufferViewReferencesChanged": 324,
+    "imageBufferViewMetadataRowsChanged": 9,
+    "allOtherJSONExact": true
+  },
+  "metrics": {
+    "events": 16408,
+    "rssPeak": 1075728384,
+    "exportMs": 10978.45,
+    "totalSeconds": 25.74
+  },
+  "scopeLimitation": "No first alternate failure cause established, no resource/performance claim, no canonical stable raw/package acceptance. All original HOLD preserved."
+}

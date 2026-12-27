@@ -1,0 +1,96 @@
+{
+  "scope": "Alternate V3 source-bound active ceiling offline serial GLB. Independent raw fixture geometry audit; no browser/package/render admission.",
+  "terminal": "OFFLINE_NODE_SKIA_SOURCE_EXPORT_DIAGNOSTIC_ONLY",
+  "nativeSha": "28d550e18ba202a99c0064eac0415dd5b1c18ec9110626aea927bb61039ecbdc",
+  "canonicalSha": "7d1aefd2380409029fa0c3ec4db676f1403a89352b7c7679b179782d6629739b",
+  "assetCount": 14,
+  "fixtureCount": 40,
+  "registeredCeilingCount": 1,
+  "ceilingEmission": "active viewport fill present, not passive",
+  "controlReceiptSha": "795f7483d1fb922238e61d37ac8fae5e51974c8951444463c9f43917dfb498d6",
+  "queue": {
+    "maxActive": 1,
+    "active": 0,
+    "enqueued": 341,
+    "resolved": 341,
+    "rejected": 0
+  },
+  "output": {
+    "nodes": 1287,
+    "meshes": 1026,
+    "primitives": 1026,
+    "accessors": 3922,
+    "materials": 242,
+    "images": 341,
+    "allNonempty": true,
+    "distinctDecoded16": true,
+    "nodeFingerprint": "860f42f93c424666b3ff6a8ef8322c8cf25fd148d28f49965becc535a5c3f09d",
+    "accessorFingerprint": "833140ef6f25129e65c7953facd3ef6f9965edc55473002e416d753c3451a491",
+    "materialFingerprint": "f91f94c101590bea2282c3756c1f3797a9e5eec6af357e8c39e68b0ac39f95dc"
+  },
+  "raw": [
+    {
+      "path": "/tmp/offline-skia-cafe-alternate-v3-serial/offline-diagnostic.glb",
+      "sha": "65e92ec78742f2a5f63f0040d0298c97b43681cc6b2342fec11a0b332807ecf5",
+      "size": 10389808
+    },
+    {
+      "path": "/tmp/offline-skia-cafe-alternate-v3-serial/receipt.json",
+      "sha": "ab5b836bea05d5f58559fdea49044b969fd0db70e88a6a12c254456b1cb4ad96",
+      "size": 8299307
+    },
+    {
+      "path": "/tmp/offline-skia-cafe-alternate-v3-serial/trace.jsonl",
+      "sha": "94624eb416031fae7b7d43a5220e9dc302177561537093a4e8b0742b2810da39",
+      "size": 3205891
+    },
+    {
+      "path": "/tmp/offline-skia-cafe-alternate-v3-serial.log",
+      "sha": "68e229b7dc1bc8be29cf50ccacc71637a6d3ccaac6d1c0be86993461e1461452",
+      "size": 219
+    }
+  ],
+  "geometryAudit": {
+    "git": "832f2b67faf3fc6bb4417747f7c62ff3e393924f",
+    "source": "ac15dae57724c4fab1cb509803c3020f54a03f8c",
+    "count": 40,
+    "maxAabbDeltaM": 0
+  },
+  "P0firstHold": {
+    "reason": "Error: alternate exact native (old driver admission) after source export",
+    "sourceGit": "dc4851c617af561a53ee69a707f3b2045652a4de",
+    "nativeSha": "6d79768dc06785927d97f591312f07176808b032731319db66b648f87de9b244",
+    "canonicalSha": "641ed633a374cdc409e2581ef3ec1819cd9811e68464cd37e5dd1c2f96a3826d",
+    "sourceAssetCount": 13,
+    "sourceFixtureCount": 31,
+    "queue339Complete": true,
+    "raw": [
+      {
+        "path": "/tmp/offline-skia-cafe-P0-v3-serial/offline-diagnostic.glb",
+        "sha": "e77fedb4f4006d9e1fbc4d0bef5c45f73d8b9591c65eb5cfd9bb57f6ebc2aa9d",
+        "size": 10284932
+      },
+      {
+        "path": "/tmp/offline-skia-cafe-P0-v3-serial/receipt.json",
+        "sha": "0b00186822fc2b0987bf15af7d495e6a795b60893ede437ce3ef8ff053df3485",
+        "size": 4152920
+      },
+      {
+        "path": "/tmp/offline-skia-cafe-P0-v3-serial/trace.jsonl",
+        "sha": "4de45e35e7e02f3a77bfa518b3895cfe608e96c9bc47f74002a15891a71fa813",
+        "size": 2576417
+      },
+      {
+        "path": "/tmp/offline-skia-cafe-P0-v3-serial.log",
+        "sha": "c9f36dd10e4e347e782c108bb46b349ccc4cd28e5d4d4ba0a645f956809e5611",
+        "size": 34276
+      }
+    ],
+    "nextDriverGit": "2a63a61a0990b7bc553f28a9c74aea9dfa49fcfc"
+  },
+  "passiveNext": {
+    "driverGit": "2a997cb875b401dcc963f27ed83e5895d18caadf",
+    "browserOldSha": "2a4f33fdc32b8d707c63ed51b82931b21ac0a8aa3908e9bc4293e9a0105567a1",
+    "scope": "explicit existing CG passive policy only, active V3 same-source exact non-target raw and expected sole material emissive removal+root witness, source old browser passive geometry and materials exact but no raw/backend parity"
+  }
+}
