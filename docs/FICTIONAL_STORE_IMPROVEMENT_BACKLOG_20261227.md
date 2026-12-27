@@ -34,3 +34,6 @@
 
 ## 20:24 JST：FIC-P1-02 選択什器の数値優先表示（D1 V4）
 6 source pathsのみ（App.tsx/test、Inspector.tsx/test/BasicPlacementOrder.test、新SelectedFixturePlacement.css）。配置のX/Y/W/D/Hを参照情報の前に表示、重要安全/施工の短い注意を先頭に維持し、詳細な元製品/外形/精密複製は原文・機能を保持して折り畳み。現場で確認すべき注意を取り除かない。旧V2ではEscapeが親編集ドロワーごと閉じる真のHOLDを保存、V3で対象の開いたsummaryだけ局所Escapeを優先し入力/閉じたsummary/他パネルの従来挙動維持。V3 desktopではCSS競合で34px真のHOLDを保存、V4で対象summaryのみ明示44px。実V4のカフェ1440/320/390と独立ATELIER390：4事例182チェック合格（各A0/B/A1・cross条件）。モバイル0→5→0、desktop5/5/5、同一原本六通常出力 byte exact、非対象平面形状/入力値/role/ロック・閲覧保護/Undo/Redo完全維持。旧ordering testは仕様変更に限定した期待順のみ更新し、ロック/安全/元機能を保持、原本保存。対象137試験・tsc/Vite合格。evidence/selected-placement-W1/ に実raw各224ファイル復元可能。20:28 JST 正式全回帰430ファイル4,474試験合格、文書リンク341/破損0。採用先は開発枝のみ、main/本番未変更。
+
+## 21:14 JST：FIC-P1-03 什器表CSVの原本表現精度
+座標X/Yはmの小数3～6桁、回転後の投影幅/奥行等のmmは小数最大3桁で原本表現を保持。CSV列/行順/ID/UTF8 BOM/CRLFと負値インジェクション対策を維持し、登録W/D/H・JSON・SVG・DXFなど原本/規格上の整数表現に影響させない。実測・施工精度の保証ではない。食品小売ひびき市場のMRS-060実原本に対する公開出力A0/B/A1ではX 11.721→11.72075 m、Y 6.229→6.22925 m、投影幅744→743.5 mmの正確3セルのみ変化。その他5種類の出力、同CSVの他行/対象外セル、繰返し出力、JSON書き換えなしを厳密検証。独立ベーカリー整数原本は全CSVバイト一致。対象86試験/tSC/Vite、正式全回帰435ファイル4,502試験、文書リンク341/破損0合格。元HOLD・比較68 raw pathsの復元資料は evidence/fixture-csv-W3V2/。通常の登録寸法を自動変更/丸めない。開発枝のみ採用、本番未変更。

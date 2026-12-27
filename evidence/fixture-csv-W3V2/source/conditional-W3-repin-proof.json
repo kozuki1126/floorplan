@@ -1,0 +1,31 @@
+{
+  "schema": "fixture-csv-conditional-W3-V2-repin-v1",
+  "status": "W3_V2_ADOPTION_PENDING_SOURCE_ONLY",
+  "originalD1": {
+    "base": "2570045e363f82ca8af7614fb42a0848d71c3272",
+    "candidateSource": "cdd575bbc061cb73e222d5b12554a0d2c772da19dcea7c6bd50d94206df14cf3",
+    "sourceManifest": "07e1873ee45d12a10efefe7c126da9c64f25ebf6",
+    "stageGit": "db7782f9910d68a9a828f25791cae77a8b54fef9",
+    "runnerGit": "c3bc6a844fa2c7b18a93bf727723086e0725b2be",
+    "retainedIfW3Hold": true
+  },
+  "conditionalA": {
+    "privatePath": "/tmp/walkthrough-app-wire-D1V4-private",
+    "sourceCount": 1173,
+    "sourceDigest": "dcb2aead3215f63d6fcc3ab697f4677154a56362d73b0f46c681256476e3e8b7",
+    "dataCount": 318,
+    "dataDigest": "7f054abdbcabb0e3f5ac7cb02081b0e17832f07088fea8a8676c894384c2b168",
+    "distCount": 7,
+    "distDigest": "0cf70f1ebc000a644a5a95529110e6bb61e5a9e1e44f8f56ca0598a3f78b60b6",
+    "index": "b0e16d972e1cb8e1036fafad7ffe154a095e0d155eeacb506181e29622d9635f"
+  },
+  "conditionalB": {
+    "sourceCount": 1175,
+    "sourceDigest": "3554ca29717716b8cca5c07746bba813a623848e6813c659f6f96192c29c39e8",
+    "patchGit": "7b0e14b33e41b3745ad21fe9d94a92f2d5990361",
+    "stageGit": "15b75e461854e22476f62fe02926e2d8f4d17c7a",
+    "runnerGit": "50f524ca7534fddd52009907d161b98ac2382079"
+  },
+  "staticProof": "W3 actual source/data/dist pins read-only exact. Exporters/test/doc original SHA unchanged; four src patch git apply --check PASS; full patch direct W3 private blocked by docs symbolic link, no source conflict, doc exact and stage copies real file. Both scripts AST PASS. No root writes/heavy/browser.",
+  "gate": "Do not execute until root verifies exact W3 V2 remote adopted commit/tree and same source/data/dist pins. If W3 HOLD original D1 candidate remains. Foodretail exact3 MRS cell diff, bakery full integral CSV exact, other five normal exports raw exact, no project write; no gate change."
+}

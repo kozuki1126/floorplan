@@ -1,0 +1,45 @@
+{
+  "scope": "Strict additional witness test-only fix; initial actual target HOLD retained",
+  "oldSource": [
+    1175,
+    "9bcd25984ed0050f783c29a7352135b0773561365c41bd6874fb301c739ee081"
+  ],
+  "correctedSource": [
+    1175,
+    "1052af4ebec8cdc9aafed4e999f6a186a882d15c758e671c57f98b7e326430fb"
+  ],
+  "exactTestPath": {
+    "path": "src/components/ThreePreview.test.ts",
+    "preSHA256": "de6a104d2d4dfdd886f0e2f86b7960d8fa04681924d9457229985492ed648157",
+    "postSHA256": "c5c9ae19b25754f201a1865a02eb922e85af5b2a924bafdb64628e7eed2765cf",
+    "preGit": "abb0d5ad93e3f98aeb9f0de67a682cf6896831fa",
+    "postGit": "75cfc4baae862ab146c8d82579b6978327a73edd",
+    "preBytes": 851651,
+    "postBytes": 855757
+  },
+  "sourceRuntimeUnchanged": true,
+  "initialHOLD": {
+    "path": "initial-target-HOLD.log",
+    "sha256": "ca5d8fe9534dbaa33f3640189d9e490283ec0bfa74d2e6a78218a02b2e966f48",
+    "bytes": 59657,
+    "pass": 527,
+    "fail": 2,
+    "full": "not run"
+  },
+  "reason": [
+    "Line3916 only differences are runtime random Three cutawaySourceUuid; normalize solely after resolving exact same-parent shellCutaway source wall, stable hierarchical path. Preserve all other metadata, geometry attribute/index raw typed-array SHA, material stable fields and available DataTexture raw bytes, group transforms/draw range/shadows.",
+    "Line3930 ceiling checks all passed; fixture group owns ID, descendant mesh rows need not. Strict root exact fixture Group id/level/position, visible geometry witness, compare exact geometry/material between include/omit and ordinary/CG. No runtime or existing pre-CG target test edit."
+  ],
+  "AST": "test and both Python runner scripts PASS, no target rerun by child",
+  "runner": {
+    "projectPaths": {
+      "original": "/tmp/cafe-ceiling-source-variant/cafe-A0-original.floorplan.json",
+      "ceil1": "/tmp/cafe-ceiling-source-variant/cafe-B-ceiling-reference.floorplan.json"
+    },
+    "sourceGuard": "W3 adopted1173 exact base vs corrected CG1175 exact, data/index/dist/chromium/project pinned, B build digest supplied after target+tsc/Vite; no stage run before adoption",
+    "command": "python public-cg-arm.py --root <A or B> --project <pinned project path> --chromium <pinned executable> --arm A0|B|A1 --case original|ceil1 --width 1440 --out /tmp/<unique> [--b-index <B indexSHA> --b-dist <B dist digest> for arm B]",
+    "compare": "python compare-cg-raw.py --case original|ceil1 --a0 /tmp/<A0> --b /tmp/<B> --a1 /tmp/<A1> --out /tmp/<unique receipt.json>",
+    "mobile": "--ui-only only 320/390; explicit UI-only no GLB claims, or full artifact at those widths without flag. A0/B/A1 sequential, no automatic retries. Predeclared screenshot 30s based existing ceiling capture30, download120s. Disk original ~66MB GLB + six, CEIL1 ~110MB GLB + six; archive between cases."
+  },
+  "gate": "Prior W3 CG prereg preserved; separate sidecar UI-only non-target control still required as stated. Raw comparator normal full byte identity, CG exactly 11 semantic leaves + explicit CEIL1 omit only; no fixture/material/texture/transform delta. Existing independent native source fixture auditor and ceiling bbox/material auditor should be re-pinned to current source when running, never weaken. No render/camera/video claim."
+}

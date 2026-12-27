@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "scope": "Conditional combined CG (strict V2 test witness) on CSV precision candidate after CSV adoption only. No mixed runtime adoption, no root writes/no heavy. CSV HOLD retains prior W3 CG V2 untouched.",
+  "base": {
+    "observedStage": "/tmp/fixture-csv-W3V2-source",
+    "source": [
+      1175,
+      "3554ca29717716b8cca5c07746bba813a623848e6813c659f6f96192c29c39e8"
+    ],
+    "data": [
+      318,
+      "7f054abdbcabb0e3f5ac7cb02081b0e17832f07088fea8a8676c894384c2b168"
+    ],
+    "dist": [
+      7,
+      "50cad190274fc8586d1ad65893060b6d0dcd5d51992af102f705ec2813c70ea5"
+    ],
+    "indexSHA": "ece204a711c36fdfe3cdbdb12206caaa281ef660dc92a2783c5264e405860ede",
+    "adoptionState": "pending official full at observation; post-adoption sync exact source/data/dist and parent verified commit/tree required"
+  },
+  "priorW3CG": {
+    "source": [
+      1175,
+      "1052af4ebec8cdc9aafed4e999f6a186a882d15c758e671c57f98b7e326430fb"
+    ],
+    "commit": "3bd62b08c6d9b5b0c64444e314ffe9528f5235b3",
+    "rawComparatorGit": "7b495d0d20ef860df1e705a1cfb74c63b2035ea9",
+    "initialTargetHOLDGit": "b97b6c70558251fcc2260d66804de38f429b581a",
+    "testWitnessFixGit": "d368050ed17e42a6789c65d176d4901be97ef14e",
+    "state": "corrected test witness static not yet target rerun; all previous HOLD and prereg preserved"
+  },
+  "W3toCsvExactDiff": {
+    "src/lib/exporters.test.ts": [
+      "6c4188cf099eb43f58c1df21597646a8cb904d78da2b7240ec523ffbfd9e7c8c",
+      "6357fb95dfce557f70cc2b08a607ef62463ea8a6089b591c7431644afc2d65ac"
+    ],
+    "src/lib/exporters.ts": [
+      "5f9efa7458fa35b7f0b7244f9f98b43e42f932751789e4fefe167241ac2b578d",
+      "e4f0add33aadb472d8b1ed37d47b2ccc9c0c6949b87fe2339f6513086aca0a2b"
+    ],
+    "src/lib/fixtureCsvPrecisionReference.test.ts": [
+      null,
+      "d8f3ada80900741c5f38d90d4d069bc4abd3ced6ab9a64422bf4dec3d9783766"
+    ],
+    "src/lib/fixtureCsvPrecisionReference.ts": [
+      null,
+      "bddcd1762ebd85b68c9d1431b9ef5b1c42e2a64615d7f6bb8e047f8d2ec9ab1e"
+    ]
+  },
+  "csvPriorEvidence": {
+    "target": "4files 86 tests PASS",
+    "foodretailActualReportSHA": "98779e03e1a84182d1b15ba84ed280b00015db39c00ecb9c178c45ec614c6598",
+    "bakeryActualReportSHA": "85bdd0e270257b6270bfe739751464abeaaf7048e574a379d87fb2f6241614a7",
+    "full": "pending at observation",
+    "scope": "Existing CSV numeric representation only; no authored-data rounding, DXF, JSON or dimensions change."
+  },
+  "combined": {
+    "source": [
+      1177,
+      "41688f55d3245c960517f5b46cd753b46a6fc089e132ac5a0e0a2006c1ff6fc3"
+    ],
+    "exactPaths": {
+      "src/types.ts": {
+        "preSHA256": "81b69ce49447b4eff271b165d3803d729aff373d2e4959cdf98f8b8466725551",
+        "postSHA256": "98e2104261cc647e5d423d1c4e2cf70593ced1a882bc1115824565bcc23dc191",
+        "preGit": "04fe0cbabe13ae5db81da4bd3601b6e6ea458b9c",
+        "postGit": "0da05b1a06c8af1d23b3ce50e52edc46b2ad46d5",
+        "preBytes": 27692,
+        "postBytes": 27922
+      },
+      "src/App.tsx": {
+        "preSHA256": "3e1dce2fc5d97b85177b07ceaeaf264e310e156d7f74ebc482897857f9be8a99",
+        "postSHA256": "7615628fb8d5b71a34972732cd7fa56e550721e35406bcc3495321bee3d467d7",
+        "preGit": "8d1de651fe3a425ce33a15e71a45fcb71aca98f1",
+        "postGit": "dd42374118d874d1dddaae9109167aa17a16193c",
+        "preBytes": 254226,
+        "postBytes": 254996
+      },
+      "src/components/ExportPanel.tsx": {
+        "preSHA256": "f748cb0a5055d70e816ce7e4f1d71342447177e6370a0be006cae3bbfc1d7eaa",
+        "postSHA256": "b6c910bc86cc6da2294df33b719eb9894920ae0b25953970cf3def56dde3c8ec",
+        "preGit": "f9b15ab0083cc30a6c5219974f7241ed5d953c4e",
+        "postGit": "3e27ab4150bd2d242b001c36ff68345c5164f1c6",
+        "preBytes": 32444,
+        "postBytes": 34437
+      },
+      "src/components/ThreePreview.tsx": {
+        "preSHA256": "38a903d02c00028b0cb42da0fba139d68743442feabc26b23c6f2e0d1f5b23da",
+        "postSHA256": "e3b337182d869bb10929efddba6e7c623832a54ca3c30bda36fc0a8b3ae0ede5",
+        "preGit": "7c03ada5c7d9bc3413a23c5a86a751dabe33e6e2",
+        "postGit": "4c706bb2c7f841fbfcf92322010e23f7a96c9575",
+        "preBytes": 1409238,
+        "postBytes": 1417039
+      },
+      "src/components/ThreePreview.test.ts": {
+        "preSHA256": "186a9a91fc1fd389be85b67eb43f457fdb51bfbcc2e7ce011d5408842f511eb7",
+        "postSHA256": "c5c9ae19b25754f201a1865a02eb922e85af5b2a924bafdb64628e7eed2765cf",
+        "preGit": "4469c969f930f8cf5551f52d62402791a87d9813",
+        "postGit": "75cfc4baae862ab146c8d82579b6978327a73edd",
+        "preBytes": 845436,
+        "postBytes": 855757
+      },
+      "src/components/ExportPanel.test.ts": {
+        "preSHA256": "57598d1a61b0b3f209ea6277f9be107ffa89ae9a4ce1349aeeeddd816a41e829",
+        "postSHA256": "a94f7908f37fd4f449df2395b5deb4fb2a3b0ea837195cb4c3a2b6c2607ac672",
+        "preGit": "b1c36e0b201d75950b039500ca514f94bdae6ebd",
+        "postGit": "f9a07edc5ffea9099e0093784acdff298fee5273",
+        "preBytes": 16450,
+        "postBytes": 18068
+      },
+      "src/lib/cgGlbExportContract.ts": {
+        "preSHA256": null,
+        "postSHA256": "25dab215fc197f126c3f46b5da157b12e2a4c2c043b8dac5dac6021c3c8bb3b2",
+        "preGit": null,
+        "postGit": "9889d82f08ec4240e06cf0be8ad0a1896e0114db",
+        "preBytes": 0,
+        "postBytes": 2572
+      },
+      "src/lib/cgGlbExportContract.test.ts": {
+        "preSHA256": null,
+        "postSHA256": "808915d48b23cbd84d9c9088e03d131919ca4e0e9aa6e23366b2f0dfc74934c7",
+        "preGit": null,
+        "postGit": "94f901939a2c8a93c8f0d448d1593be525f5abf2",
+        "preBytes": 0,
+        "postBytes": 2736
+      }
+    },
+    "overlap": [],
+    "verification": "All CG prehashes exact against CSV candidate; old 8 CG posthashes exact (ThreePreview.test.ts first old then exact strict witness correction c5c9ae... applied in memory only). Four CSV source paths unchanged. 8 AST+stage+public runner compile PASS; no tests/build/browser by child."
+  },
+  "commands": {
+    "stage": "python stage-CSV-W3V2.py --root floorplan-recovered-repo --stage fictional-cg-glb-private-CSV-W3V2 (dryrun default, parent --apply after CSV adoption only)",
+    "actual": "python public-cg-arm-CSV-W3V2.py --root <A/B exact> --project <exact original/CEIL1 input> --chromium <pinned> --arm A0|B|A1 --case original|ceil1 --width 1440 --out /tmp/<unique> [--b-index <B indexSHA> --b-dist <B dist digest> for B]"
+  },
+  "gate": [
+    "Original CG prereg and strict witness corrected target/tsc/Vite/full unchanged; actual runner only base/candidate source counts, digests and A build/dist pins updated. Same exact project hashes, CEIL1 policy, 11 target leaves, raw GLB comparator original bytewise and metadata/physical/fixture raw gates unchanged. Existing W3 sidecar UI-only controls unaffected and required as previously declared.",
+    "Current ordinary six exports compare A0/B/A1 raw from adopted CSV build, not pre-CSV W3 output. In each arm before/after CG ordinary fixture CSV raw exact; cross-arm A0=A1=B exact under adopted precision writer. Existing CSV precision regression target tests included, no old integer rounding expectations or normalization reintroduced. No new ordinary export exclusions or semantic tolerance.",
+    "Ensure exact CG runtime and test patch from previously saved source and witness fix, no new behavior; if W3+CSV source different, stop/re-pin, do not copy source patch to future arbitrary root. If CSV official full HOLD, retain current W3 CG V2 1052af4e… as separately pinned candidate."
+  ]
+}

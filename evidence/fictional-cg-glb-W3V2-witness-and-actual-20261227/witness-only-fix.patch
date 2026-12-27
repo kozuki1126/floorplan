@@ -1,0 +1,83 @@
+--- a/src/components/ThreePreview.test.ts
++++ b/src/components/ThreePreview.test.ts
+@@ -1,5 +1,6 @@
+ import { describe, expect, it, vi } from 'vitest';
+ import { readFile } from 'node:fs/promises';
++import { createHash } from 'node:crypto';
+ import JSZip from 'jszip';
+ import { authenticateVerifiedNativeAsset } from '../lib/verifiedImportRegistry';
+ import { builtinAssetForPreset, builtinManifestForPreset, getBuiltinAssetBlob } from '../lib/builtinAssets';
+@@ -3903,18 +3904,61 @@
+     project,levels,activeLevelId:levels[0].id,zones,fixtures:[fixture],fixtureTypes:[],obstacles:[],walls:[],openings:[],ceilings:ceilingSource,materials,assets:[],viewSettings:view,cgOptions,
+     loadGltfScene,floorMaterialFactory:()=>new THREE.MeshStandardMaterial(),
+   });
++  const pathFor=(obj:THREE.Object3D):string=>obj.parent?pathFor(obj.parent)+'/'+obj.name+'#'+obj.parent.children.filter(sibling=>sibling.name===obj.name).indexOf(obj):obj.name;
++  const rawArray=(array:ArrayBufferView)=>({type:array.constructor.name,bytes:array.byteLength,sha:createHash('sha256').update(new Uint8Array(array.buffer,array.byteOffset,array.byteLength)).digest('hex')});
++  const attr=(a:THREE.BufferAttribute|THREE.InterleavedBufferAttribute)=>a instanceof THREE.InterleavedBufferAttribute
++    ? {count:a.count,itemSize:a.itemSize,normalized:a.normalized,offset:a.offset,stride:a.data.stride,array:rawArray(a.data.array)}
++    : {count:a.count,itemSize:a.itemSize,normalized:a.normalized,array:rawArray(a.array)};
++  const textureFingerprint=(t:THREE.Texture|null|undefined)=>{
++    if(!t)return null;
++    const image=t.image as {data?:ArrayBufferView;width?:number;height?:number}|undefined;
++    return {type:t.constructor.name,name:t.name,mapping:t.mapping,channel:t.channel,wrapS:t.wrapS,wrapT:t.wrapT,minFilter:t.minFilter,magFilter:t.magFilter,anisotropy:t.anisotropy,format:t.format,dataType:t.type,colorSpace:t.colorSpace,
++      repeat:t.repeat.toArray(),offset:t.offset.toArray(),center:t.center.toArray(),rotation:t.rotation,flipY:t.flipY,generateMipmaps:t.generateMipmaps,
++      image:image?{width:image.width,height:image.height,raw:image.data&&ArrayBuffer.isView(image.data)?rawArray(image.data):null}:null,
++      userData:t.userData};
++  };
++  const materialFingerprint=(m:THREE.Material)=>{
++    const p=m as THREE.MeshPhysicalMaterial;
++    return {type:m.type,name:m.name,visible:m.visible,opacity:m.opacity,transparent:m.transparent,depthWrite:m.depthWrite,colorWrite:m.colorWrite,side:m.side,
++      color:p.color?.toArray(),emissive:p.emissive?.toArray(),emissiveIntensity:p.emissiveIntensity,roughness:p.roughness,metalness:p.metalness,
++      clearcoat:p.clearcoat,clearcoatRoughness:p.clearcoatRoughness,transmission:p.transmission,thickness:p.thickness,ior:p.ior,envMapIntensity:p.envMapIntensity,
++      maps:[p.map,p.normalMap,p.roughnessMap,p.metalnessMap,p.bumpMap,p.alphaMap,p.aoMap,p.emissiveMap].map(textureFingerprint),normalScale:p.normalScale?.toArray(),bumpScale:p.bumpScale,userData:m.userData};
++  };
++  const meshRow=(root:THREE.Group,obj:THREE.Mesh)=>{
++    const metadata={...obj.userData};
++    if(metadata.cutawaySourceUuid!==undefined){
++      expect(metadata.cutawaySectionTrace).toBe(true);expect(metadata.exportExcluded).toBe(true);expect(metadata.ignoreRaycast).toBe(true);
++      const source=root.getObjectByProperty('uuid',metadata.cutawaySourceUuid);
++      expect(source).toBeInstanceOf(THREE.Mesh);expect(source?.userData.shellCutaway).toBe(true);expect(source?.parent).toBe(obj.parent);expect(source?.name).toMatch(/^(Wall_|Shell_Wall_)/);
++      // Resolve the ephemeral UUID to its exact wall source path; not a dropped field.
++      metadata.cutawaySourceUuid=pathFor(source!);
++    }
++    const geometry=obj.geometry,attributes=Object.fromEntries(Object.entries(geometry.attributes).map(([name,a])=>[name,attr(a)]));
++    return JSON.stringify([pathFor(obj),metadata,obj.position.toArray(),obj.quaternion.toArray(),obj.scale.toArray(),obj.visible,obj.castShadow,obj.receiveShadow,
++      attributes,geometry.index?attr(geometry.index):null,geometry.groups,geometry.drawRange,
++      (Array.isArray(obj.material)?obj.material:[obj.material]).map(materialFingerprint)]);
++  };
+   const nodes=(root:THREE.Group)=>{
+-    const rows:string[]=[];root.traverse(obj=>{if(obj instanceof THREE.Mesh)rows.push(JSON.stringify([obj.name,obj.userData,obj.position.toArray(),obj.quaternion.toArray(),obj.scale.toArray(),obj.geometry.attributes.position?.count]));});return rows;
++    const rows:string[]=[];root.traverse(obj=>{if(obj instanceof THREE.Mesh)rows.push(meshRow(root,obj));});return rows;
++  };
++  const assertFixtureWitness=(root:THREE.Group)=>{
++    const groups:THREE.Object3D[]=[];root.traverse(obj=>{if(obj.userData.selectableType==='fixture'&&obj.userData.selectableId==='cg-fixture')groups.push(obj);});
++    expect(groups).toHaveLength(1);const group=groups[0];expect(group.userData.fixtureId).toBe('cg-fixture');expect(group.visible).toBe(true);
++    expect(group.position.toArray()).toEqual([fixture.x+fixture.width/2-project.frontage/2,0,fixture.y+fixture.depth/2-project.depth/2]);
++    expect(group.parent?.userData.levelId).toBe(levels[0].id);
++    const visibleMeshes:THREE.Mesh[]=[];group.traverseVisible(obj=>{if(obj instanceof THREE.Mesh&&obj.geometry.attributes.position?.count>0&&!obj.userData.exportExcluded)visibleMeshes.push(obj);});
++    expect(visibleMeshes.length).toBeGreaterThan(0);
++    return visibleMeshes.map(mesh=>meshRow(root,mesh));
+   };
+   const planning=(obj:THREE.Object3D)=>obj.userData.selectableType==='zone'&&(obj.userData.presentationSurface===true||obj.userData.areaSqm!==undefined);
+   it('CG removes exactly trusted generated planning leaves and preserves all other mesh identity, ordinary artifact untouched',async()=>{
+     const original=await make(settings),cg=await make(settings,{ceilingPolicy:'include-registered'});
+     try{
+-      const expected:string[]=[];const targets:THREE.Object3D[]=[];original.root.traverse(obj=>{if(planning(obj))targets.push(obj);else if(obj instanceof THREE.Mesh)expected.push(JSON.stringify([obj.name,obj.userData,obj.position.toArray(),obj.quaternion.toArray(),obj.scale.toArray(),obj.geometry.attributes.position?.count]));});
++      const expected:string[]=[];const targets:THREE.Object3D[]=[];original.root.traverse(obj=>{if(planning(obj))targets.push(obj);else if(obj instanceof THREE.Mesh)expected.push(meshRow(original.root,obj));});
+       expect(targets).toHaveLength(3);expect(original.cgEvidence).toBeUndefined();
+       expect(cg.cgEvidence).toEqual({version:1,ceilingPolicy:'include-registered',registeredCeilingIds:['cg-ceiling'],includedCeilingIds:['cg-ceiling'],removedPlanningRows:[{zoneId:'cg-kitchen',role:'kind-surface'},{zoneId:'cg-kitchen',role:'tint'},{zoneId:'cg-entrance',role:'tint'}]});
+       expect(nodes(cg.root)).toEqual(expected);expect(cg.root.getObjectByName('Shell_Floor')).toBeDefined();
+-      expect(expected.some(row=>row.includes('cg-fixture'))).toBe(true);
++      expect(assertFixtureWitness(cg.root)).toEqual(assertFixtureWitness(original.root));
+       expect(nodes(original.root)).toHaveLength(expected.length+3);
+     }finally{original.dispose();cg.dispose();}
+   });
+@@ -3927,7 +3971,7 @@
+       const ceiling=cg.root.getObjectByName('Ceiling_registered_ceiling') as THREE.Mesh;
+       expect(ceiling.userData.selectableId).toBe('cg-ceiling');expect(ceiling.position.y).toBeCloseTo(2.77,8);
+       ceiling.geometry.computeBoundingBox();expect(ceiling.geometry.boundingBox?.getSize(new THREE.Vector3()).y).toBeCloseTo(.06,6);
+-      expect(nodes(cg.root).some(row=>row.includes('cg-fixture'))).toBe(true);expect(cg.cgEvidence?.includedCeilingIds).toEqual(['cg-ceiling']);expect(omit.cgEvidence?.includedCeilingIds).toEqual([]);expect(absent.cgEvidence?.registeredCeilingIds).toEqual([]);
++      expect(assertFixtureWitness(cg.root)).toEqual(assertFixtureWitness(omit.root));expect(cg.cgEvidence?.includedCeilingIds).toEqual(['cg-ceiling']);expect(omit.cgEvidence?.includedCeilingIds).toEqual([]);expect(absent.cgEvidence?.registeredCeilingIds).toEqual([]);
+       expect(JSON.stringify(hidden)).toBe(original);
+     }finally{normal.dispose();cg.dispose();omit.dispose();absent.dispose();}
+   });

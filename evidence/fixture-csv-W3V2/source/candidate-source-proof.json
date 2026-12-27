@@ -1,0 +1,103 @@
+{
+  "schema": "fixture-csv-precision-source-only-candidate-v1",
+  "base": {
+    "commit": "2570045e363f82ca8af7614fb42a0848d71c3272",
+    "tree": "99a05fc07c43d8fed80a767489f264784301150e",
+    "sourceCount": 1164,
+    "sourceDigest": "5dddb026ec330dde4c3b7b758d4fe950dc8f33bbef748186ea04c9a293c0ff81",
+    "dataDigest": "7f054abdbcabb0e3f5ac7cb02081b0e17832f07088fea8a8676c894384c2b168",
+    "distDigest": "c606ae86bc52101e1d3b838ece6716e4aad09f71b8461060d1a714c70b5db67e",
+    "index": "8e6ad1fba6faf4a40398db9dd73942a3ff4498145afdefe8f242bdcf1013e7d1"
+  },
+  "historicalAudit": {
+    "finding": "CSV-001 / FIC-P1-03",
+    "foodRetailProjectSHA": "1b7fec7027a4beaf35c559b470f0f95e8a6090404cdaffeedb02930ed58a7ddd",
+    "foodRetailRawArchive": "bc59aa37d99c6409002f181bb9bc0ed6fccd4a2e",
+    "bakeryRawArchive": "889b7a4ba2dbe7ad1caecc09c545d02a3c1eb5f2",
+    "fixture": "fixture-fictional-mini-super-hibiki-20261227-freezer-shop",
+    "originalCSV": "a0176ac9d7201cc675d30221f61dbe87ee4f266b89108b3b531a9365f3a63175",
+    "expectedChanges": [
+      [
+        "X(m)",
+        "11.721",
+        "11.72075"
+      ],
+      [
+        "Y(m)",
+        "6.229",
+        "6.22925"
+      ],
+      [
+        "平面投影X幅(mm)",
+        "744",
+        "743.5"
+      ]
+    ],
+    "originalProposal": [
+      {
+        "name": "fixtureCsvPrecisionReference.ts",
+        "git": "b9cf684a31cab3c652967ed56cf618bd35ac6a10"
+      },
+      {
+        "name": "fixtureCsvPrecisionReference.test.ts",
+        "git": "f65c8fdb7b51f6ce3de10e49836b2c858fcf87b5"
+      }
+    ]
+  },
+  "candidate": {
+    "patch": "7b0e14b33e41b3745ad21fe9d94a92f2d5990361",
+    "files": [
+      {
+        "path": "src/lib/exporters.ts",
+        "before": "5f9efa7458fa35b7f0b7244f9f98b43e42f932751789e4fefe167241ac2b578d",
+        "after": "e4f0add33aadb472d8b1ed37d47b2ccc9c0c6949b87fe2339f6513086aca0a2b",
+        "git": "aa2ee334c4baa7af388e1b8d3c8118d9c6aef516"
+      },
+      {
+        "path": "src/lib/exporters.test.ts",
+        "before": "6c4188cf099eb43f58c1df21597646a8cb904d78da2b7240ec523ffbfd9e7c8c",
+        "after": "6357fb95dfce557f70cc2b08a607ef62463ea8a6089b591c7431644afc2d65ac",
+        "git": "c2ca108285d488c0095c5a835edcce7506fea095"
+      },
+      {
+        "path": "src/lib/fixtureCsvPrecisionReference.ts",
+        "before": null,
+        "after": "bddcd1762ebd85b68c9d1431b9ef5b1c42e2a64615d7f6bb8e047f8d2ec9ab1e",
+        "git": "7ea7b84201826807149de42d1981289496e845db"
+      },
+      {
+        "path": "src/lib/fixtureCsvPrecisionReference.test.ts",
+        "before": null,
+        "after": "d8f3ada80900741c5f38d90d4d069bc4abd3ced6ab9a64422bf4dec3d9783766",
+        "git": "b96c052df37274bacbc68d124e09986d45068f16"
+      },
+      {
+        "path": "docs/11_出力仕様書.md",
+        "before": "f4170c332a01b034ab8a497dc97ffbb3c61670e0525a5e23d6ab03a5cdccd730",
+        "after": "5fc5b431f9230739d5d022cb21ead1730b321c8d833f98e1913bbe19f54a6196",
+        "git": "816979953064bf9cfffcb9a0ca6e58c39c1bbd47"
+      }
+    ],
+    "oldExporterTestGit": "03e13cbb78df3a6daa7bb3ea71627f99ad8df422",
+    "sourceCount": 1166,
+    "sourceDigest": "cdd575bbc061cb73e222d5b12554a0d2c772da19dcea7c6bd50d94206df14cf3"
+  },
+  "stageRecipeGit": "db7782f9910d68a9a828f25791cae77a8b54fef9",
+  "actualRunnerGit": "c3bc6a844fa2c7b18a93bf727723086e0725b2be",
+  "scope": "CSV numeric representation only; XY min3/max6 in m and calculated projection max3 in mm, no authored geometry/data changes, no physical/CAD precision claim. All legacy exact integral-mm rows unchanged. Negative numeric/text CSV injection escape policy unchanged; fixed-width external consumers must adapt. ZIP fixtures CSV changes intentionally as same exporter; do not claim raw ZIP byte identity.",
+  "staticProof": {
+    "gitApplyCheck": "PASS",
+    "exporterOnlyImportAndSixCalls": true,
+    "serializerAndAllLaterCodeBytesUnchanged": true,
+    "precedingCodeExceptImportUnchanged": true,
+    "oldTestRawPreserved": true,
+    "oldDxFAndSVGAssertionsUnchanged": true,
+    "stageRecipeAST": "PASS",
+    "actualRunnerAST": "PASS",
+    "targetTests": "NOT_RUN",
+    "tsc": "NOT_RUN",
+    "build": "NOT_RUN",
+    "browser": "NOT_RUN"
+  },
+  "gates": "Target formatter/exporters/ExportPanel tests incl ZIP regressions; actual fresh same case A0/B/A1 foodRetail direct6 and repeat CSV raw exact, B only specific 3 MRS coordinates, bakery integral control whole CSV exact. Other five direct outputs raw exact, raw JSON no writes. Any difference outside these exact gates HOLD."
+}

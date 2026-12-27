@@ -1,0 +1,199 @@
+{
+  "schema": "fixture-csv-W3V2-actual-tree-map-v1",
+  "status": "Foodretail and bakery scoped actual PASS, official full pending",
+  "candidateSource": "3554ca29717716b8cca5c07746bba813a623848e6813c659f6f96192c29c39e8",
+  "candidateDist": "50cad190274fc8586d1ad65893060b6d0dcd5d51992af102f705ec2813c70ea5",
+  "candidateIndex": "ece204a711c36fdfe3cdbdb12206caaa281ef660dc92a2783c5264e405860ede",
+  "manifests": [
+    {
+      "name": "foodretail",
+      "root": "/tmp/fixture-csv-W3V2-foodretail-1440",
+      "git": "557ad2eea1122ed3bcf3e0fdd52de55259474a01",
+      "raw": 34,
+      "archiveSHA": "03040593345fc39952d2f02f65039e01a23764aaa58e58f036c74af439ea28c7",
+      "chunks": [
+        {
+          "index": 0,
+          "bytes": 327680,
+          "sha256": "15d12ae2edbb5b4c50d9674a49c391abe0f76977c1d507b6496f661553c1cab8",
+          "git": "95cd91bd1d511b71846c34d1f6c7fa6d13a24543"
+        },
+        {
+          "index": 1,
+          "bytes": 327680,
+          "sha256": "f94fb171722959c422434ac5ceb7ee9d0c8e9fa3b1200175545e429825a1c7e9",
+          "git": "9e2d35fa637dc22973070923d3882e69cea7a2bd"
+        },
+        {
+          "index": 2,
+          "bytes": 1389,
+          "sha256": "14a98b8ce44935ddfe9429bba0aa75c17e9d6736854d6cd4071485ca1d04da7f",
+          "git": "9e64495fd0d26ce02c12a4193876cc112c1afbb1"
+        }
+      ],
+      "scope": {
+        "terminal": "FIXTURE_CSV_REPRESENTATION_SCOPED_PASS",
+        "case": "foodretail",
+        "armsEach": 8,
+        "changedCells": 3,
+        "candidateAdopted": false
+      }
+    },
+    {
+      "name": "bakery",
+      "root": "/tmp/fixture-csv-W3V2-bakery-1440",
+      "git": "1f3937912f577ada108231a17cfd8908860ab2c4",
+      "raw": 34,
+      "archiveSHA": "9432adf25db1242e9b5266bb7ab36f07bfbc87fafc38714cb2e781bbf2674130",
+      "chunks": [
+        {
+          "index": 0,
+          "bytes": 327680,
+          "sha256": "296dab2f79019017d4662818760075279ecbfe0d5ba1f404ce841379cebb9302",
+          "git": "b8bafc57de83fe9f236b5867677841e3ef93420f"
+        },
+        {
+          "index": 1,
+          "bytes": 327680,
+          "sha256": "3d5467ff36bfdfb15142833c5cb4dc2eb421e6b457043424cf3297d4fc6ad297",
+          "git": "d803d0dc3c2df54493103124b34811d2242eec4b"
+        },
+        {
+          "index": 2,
+          "bytes": 327680,
+          "sha256": "aa956e3e475858b411bd8b24c5b19fdb28d48af14ce13b7800cde7f4979a15f6",
+          "git": "22e0cd99dd1c8cdedd0fd5297be8bd5edfc1dcaa"
+        },
+        {
+          "index": 3,
+          "bytes": 22106,
+          "sha256": "ee29a6f3517687bcbca46f3337c26536da9d7ed0396549c3285edab8aaf68535",
+          "git": "0a5cb392e108e907db470a3b5bc97438e2133cad"
+        }
+      ],
+      "scope": {
+        "terminal": "FIXTURE_CSV_REPRESENTATION_SCOPED_PASS",
+        "case": "bakery",
+        "armsEach": 5,
+        "changedCells": 0,
+        "candidateAdopted": false
+      }
+    }
+  ],
+  "treeEntries": [
+    {
+      "path": "evidence/fixture-csv-W3V2/manifests/foodretail-1440-PASS.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "557ad2eea1122ed3bcf3e0fdd52de55259474a01"
+    },
+    {
+      "path": "evidence/fixture-csv-W3V2/chunks/95cd91bd1d511b71846c34d1f6c7fa6d13a24543",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "95cd91bd1d511b71846c34d1f6c7fa6d13a24543"
+    },
+    {
+      "path": "evidence/fixture-csv-W3V2/chunks/9e2d35fa637dc22973070923d3882e69cea7a2bd",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9e2d35fa637dc22973070923d3882e69cea7a2bd"
+    },
+    {
+      "path": "evidence/fixture-csv-W3V2/chunks/9e64495fd0d26ce02c12a4193876cc112c1afbb1",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9e64495fd0d26ce02c12a4193876cc112c1afbb1"
+    },
+    {
+      "path": "evidence/fixture-csv-W3V2/manifests/bakery-1440-PASS.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1f3937912f577ada108231a17cfd8908860ab2c4"
+    },
+    {
+      "path": "evidence/fixture-csv-W3V2/chunks/b8bafc57de83fe9f236b5867677841e3ef93420f",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b8bafc57de83fe9f236b5867677841e3ef93420f"
+    },
+    {
+      "path": "evidence/fixture-csv-W3V2/chunks/d803d0dc3c2df54493103124b34811d2242eec4b",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d803d0dc3c2df54493103124b34811d2242eec4b"
+    },
+    {
+      "path": "evidence/fixture-csv-W3V2/chunks/22e0cd99dd1c8cdedd0fd5297be8bd5edfc1dcaa",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "22e0cd99dd1c8cdedd0fd5297be8bd5edfc1dcaa"
+    },
+    {
+      "path": "evidence/fixture-csv-W3V2/chunks/0a5cb392e108e907db470a3b5bc97438e2133cad",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0a5cb392e108e907db470a3b5bc97438e2133cad"
+    },
+    {
+      "path": "evidence/fixture-csv-W3V2/source/candidate-source-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "07e1873ee45d12a10efefe7c126da9c64f25ebf6"
+    },
+    {
+      "path": "evidence/fixture-csv-W3V2/source/conditional-W3-repin-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ecacbab5a3ae8df1cdc7aab170d19782bff4db83"
+    },
+    {
+      "path": "evidence/fixture-csv-W3V2/source/fixture-csv.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7b0e14b33e41b3745ad21fe9d94a92f2d5990361"
+    },
+    {
+      "path": "evidence/fixture-csv-W3V2/source/stage-fixture-csv-W3.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "15b75e461854e22476f62fe02926e2d8f4d17c7a"
+    },
+    {
+      "path": "evidence/fixture-csv-W3V2/source/run-fixture-csv-W3.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "50f524ca7534fddd52009907d161b98ac2382079"
+    },
+    {
+      "path": "evidence/fixture-csv-W3V2/source/old-exporters-test.raw.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "03e13cbb78df3a6daa7bb3ea71627f99ad8df422"
+    },
+    {
+      "path": "evidence/fixture-csv-W3V2/source/original-layout-agent-formatter.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b9cf684a31cab3c652967ed56cf618bd35ac6a10"
+    },
+    {
+      "path": "evidence/fixture-csv-W3V2/source/original-layout-agent-formatter.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f65c8fdb7b51f6ce3de10e49836b2c858fcf87b5"
+    },
+    {
+      "path": "evidence/fixture-csv-W3V2/source/pack-evidence.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7008461401341c205ccefc21968118ca0be25f24"
+    },
+    {
+      "path": "evidence/fixture-csv-W3V2/source/restore-packed-evidence.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bb04d29aacc7cc0c4517c086a79114bd4f01d009"
+    }
+  ]
+}

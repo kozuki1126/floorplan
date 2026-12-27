@@ -1368,8 +1368,10 @@ it('distinguishes registered local dimensions and unrotated XY anchor from rotat
   expect(field('幅(mm)')).toBe('1500');expect(field('奥行(mm)')).toBe('600');
   expect(field('XY位置基準')).toContain('回転前基準矩形左上');
   const angle=37.125*Math.PI/180,wx=Math.abs(1.5*Math.cos(angle))+Math.abs(.6*Math.sin(angle)),wy=Math.abs(1.5*Math.sin(angle))+Math.abs(.6*Math.cos(angle));
-  const expected=[Math.round((7.75-wx/2)*1000),Math.round((2.75-wy/2)*1000),Math.round(wx*1000),Math.round(wy*1000)];
-  ['平面投影Xmin(mm)','平面投影Ymin(mm)','平面投影X幅(mm)','平面投影Y幅(mm)'].forEach((name,i)=>expect(Number(field(name))).toBe(expected[i]));
+  const projectionMm=[(7.75-wx/2)*1000,(2.75-wy/2)*1000,wx*1000,wy*1000];
+  const expected=projectionMm.map(value=>Math.round(value)); // Existing SVG/DXF integer-mm contract.
+  const csvExpected=projectionMm.map(value=>Number(value.toFixed(3))); // CSV representation only.
+  ['平面投影Xmin(mm)','平面投影Ymin(mm)','平面投影X幅(mm)','平面投影Y幅(mm)'].forEach((name,i)=>expect(Number(field(name))).toBe(csvExpected[i]));
   const dxf=await dxfBlob(doc).text();
   expect(dxf).toContain('XY_ANCHOR=UNROTATED_TOP_LEFT');expect(dxf).toContain('PLAN_AXES=X_RIGHT_Y_DOWN');expect(dxf).toContain('REG_W_MM=1500');expect(dxf).toContain('REG_D_MM=600');
   ['PLAN_X_MIN_MM','PLAN_Y_MIN_MM','PLAN_X_WIDTH_MM','PLAN_Y_WIDTH_MM'].forEach((key,i)=>expect(dxf).toContain(key+'='+expected[i]));
@@ -1795,4 +1797,29 @@ it('CL513 closed static source scope crossformat, old generic unaffected',async(
  expect(csv[1]![i('奥行(mm)')]).toBe('400');expect(csv[1]![i('XY位置基準')]).toContain('転倒防止・通風未確認');expect(csv[2]![i('XY位置基準')]).toContain('要確認');expect(csv[3]![i('XY位置基準')]).not.toContain('転倒防止');
  const svg=await (await svgBlob(d)).text();expect(svg).toContain('data-cl513-reference-status="valid"');expect(svg).toContain('data-cl513-reference-status="needs-review"');
  const raw=await dxfBlob(d).text();expect(raw).toContain('CL513_LOUVERS_DECORATIVE=YES');expect(raw).toContain('CL513_AIRFLOW_VERIFIED=NO');expect(summaryMarkdown(d,{issues:[],score:100})).toContain('455×400×1790mm（閉時・内部／開閉／固定未確認）');expect(JSON.stringify(d)).toBe(before);
+});
+
+it('retains actual MRS quarter-mm authored XY and half-mm projected width only in the fixture CSV representation',async()=>{
+  const doc=makeDocument(createDefaultProject('retail'),[],[],[]),level=doc.levels[0]!;
+  const freezer:Fixture={id:'fractional-mrs',name:'MRS-060',kind:'freezer',levelId:level.id,x:11.72075,y:6.22925,width:.602,depth:.7435,height:1.5,rotation:90,color:'#888888',locked:false,placementMode:'floor'};
+  const integral:Fixture={...freezer,id:'integral',name:'legacy',x:2.45,y:3,width:1.2,depth:.6,rotation:0};
+  const negative:Fixture={...integral,id:'negative',name:'-formula remains escaped',x:-1.234567,y:-0};
+  doc.fixtures=[freezer,integral,negative];
+  const original=JSON.stringify(doc),blob=fixturesCsvBlob(doc);
+  const csv=(await blob.text()).replace(/^\uFEFF/,'').split('\r\n').map(l=>l.split(','));
+  const field=(id:string,key:string)=>csv.find(row=>row[csv[0]!.indexOf('什器ID')]===id)![csv[0]!.indexOf(key)];
+  expect([...new Uint8Array(await blob.arrayBuffer()).slice(0,3)]).toEqual([0xef,0xbb,0xbf]);
+  expect(csv[0]).toHaveLength(28);expect(csv.slice(1).every(row=>row.length===28)).toBe(true);
+  const coords=['X(m)','Y(m)','平面投影Xmin(mm)','平面投影Ymin(mm)','平面投影X幅(mm)','平面投影Y幅(mm)'];
+  expect(coords.map(k=>field(freezer.id,k))).toEqual(['11.72075','6.22925','11650','6300','743.5','602']);
+  expect(['幅(mm)','奥行(mm)','高さ(mm)','回転(度)'].map(k=>field(freezer.id,k))).toEqual(['602','743.5','1500','90']);
+  expect(coords.map(k=>field(integral.id,k))).toEqual(['2.450','3.000','2450','3000','1200','600']);
+  expect(field(negative.id,'X(m)')).toBe("'-1.234567");expect(field(negative.id,'Y(m)')).toBe('0.000');
+  expect(field(negative.id,'名称')).toBe("'-formula remains escaped");
+  expect(JSON.stringify(doc)).toBe(original);
+  expect(await fixturesCsvBlob(doc,{levelId:level.id}).text()).toBe(await blob.text());
+  const dxf=await dxfBlob(doc).text();
+  expect(dxf).toContain('PLAN_X_WIDTH_MM=744'); // existing integer-mm metadata remains distinct.
+  const invalid={...doc,fixtures:[{...freezer,x:NaN}]};
+  expect(()=>fixturesCsvBlob(invalid)).toThrow('什器 fractional-mrs のXが有限数ではないため出力できません');
 });
