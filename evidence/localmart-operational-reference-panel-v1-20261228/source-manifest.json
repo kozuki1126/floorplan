@@ -1,0 +1,29 @@
+{
+  "baseSource": [
+    1196,
+    "4b9111c3cf807cc9ebc3b43975676c5876b478aa2d7f0203b61b482eb7aaa74a"
+  ],
+  "candidateSource": [
+    1198,
+    "d110d291a60e8d60b26b2d02c6c9b8afb87e714e0ea1d64ed5177a01920612e7"
+  ],
+  "unchangedRequiredLib": {
+    "src/lib/operationalReferenceAuditV1.ts": "b6a3f43233cf37b0d151ef0d46e6c84f0a418b192fe824846aa50393cfaf1c3d",
+    "src/lib/operationalReferenceAuditV1.test.ts": "a0db957a3dc78dfd5a29712f6ba891becdafdbbc518a4a269b15ffa404620a21"
+  },
+  "changedPaths": [
+    {
+      "path": "src/components/OperationalReferenceAuditPanelV1.test.tsx",
+      "oldSHA256": null,
+      "newSHA256": "c9148e3a8025b42f6ad7dc4344bf7f3f0a4157aa78eb1e0181589de4df61882a",
+      "newGit": "08ab93877b320c6d3bf8cce89fa25e6bb0c878ac"
+    },
+    {
+      "path": "src/components/OperationalReferenceAuditPanelV1.tsx",
+      "oldSHA256": null,
+      "newSHA256": "2db4a996b15589f17aae34270a8be29d93a0d3b430d8bda96f8007d4c61097f5",
+      "newGit": "23676420d5ad4eaa614a5d23219ce485fee88f14"
+    }
+  ],
+  "scope": "standalone presentation component and test, no App or Inspector integration, no actual E2E/adoption"
+}
