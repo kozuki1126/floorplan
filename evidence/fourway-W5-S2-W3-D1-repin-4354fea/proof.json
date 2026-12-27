@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "baseCommit": "4354fea1b11ae17626a3a01b693c70409a092ea0",
+  "base": [
+    1198,
+    "a59af5dac1c5379f155ef4a21cdfdca5dad1359e0d8f7904d52287cb6e9a4977"
+  ],
+  "data": [
+    329,
+    "c8f29fc118682178944623f0e0a308e054d8cb1160c5c3f62b49973d79eef981"
+  ],
+  "priorProofGit": "d2a07d771491c1437e9ff8386637ade1ee9b9fbd",
+  "priorBase": [
+    1196,
+    "4b9111c3cf807cc9ebc3b43975676c5876b478aa2d7f0203b61b482eb7aaa74a"
+  ],
+  "priorCandidate": [
+    1205,
+    "47410a2ef85921c179e9428c3eb2b445fa37a3330e46c039223355728b176498"
+  ],
+  "priorControlReconstructionExact": {
+    "noD1": [
+      1205,
+      "a5eac191198a7312dff8e5550a8f0bebd5c7abf37ca62e19e2aeacda0b6a2a17"
+    ],
+    "noW3": [
+      1205,
+      "67fc888436663ae106a209206918d57cb23a9e39f41e3e17aa793cd54ddf84d3"
+    ],
+    "noS2": [
+      1205,
+      "f7382d1f421afd18bf4484db8877beb67fb2f2b9354f18fedd2035d0464125d6"
+    ],
+    "noW5": [
+      1196,
+      "351acb3940becc02bf36a0cf7a58b24c9bd6ae37494fc891130a913ea32cdc13"
+    ]
+  },
+  "newAdoptedSourcePaths": {
+    "src/lib/operationalReferenceAuditExportV1.ts": "072d739f495ec6312380b866c5ccb5132005c57a08d51a81e599603a0c8f2198",
+    "src/lib/operationalReferenceAuditExportV1.test.ts": "bce0c2c4f1d32fa0789463071220af775f8c19a44940cbb1200ac889d24285bd"
+  },
+  "sourceOverlap": [],
+  "candidate": [
+    1207,
+    "9d71dbf0e3e0fcb8fec60b469c1501cc0a3c278b9b2cd8ff0fc5292e8c6bb1b2"
+  ],
+  "controls": {
+    "noD1": [
+      1207,
+      "6a3f3db8bc471441229a5185a7becc6754829f1be86d2be5ae02139933d6198a"
+    ],
+    "noW3": [
+      1207,
+      "1e660132a6217aecadbda0bb9ea65c191ee1c65cb4923bd2ee6e521c4b0a7f75"
+    ],
+    "noS2": [
+      1207,
+      "c614785482ecf1883c0900f855a8d2eeb950cb3f083623af91747f238a8ec22e"
+    ],
+    "noW5": [
+      1198,
+      "c2cdc489c2309adec9b35a17952db3ba9c1d312ad510bae2bbb906c58ac1fc0b"
+    ]
+  },
+  "delta23": {
+    "src/App.tsx": [
+      "18b71beb993556bf80a664120c740f4ea46f8b7eb59d9350216f5385a2a3e3f3",
+      "6a0829997727adda5e15101b1805bfc31bdb8ba2fd8bd0714ce9b65c7365891c"
+    ],
+    "src/components/ExportPanel.test.ts": [
+      "4982f875ea9e1f29404c5e387e9bf5b705f0f7e98798db8873e9a25f9da23c8f",
+      "9ff45cb60488c8d97acd798cf1e8d509b4e8dd36e8d5aa459fafa2361100e0a2"
+    ],
+    "src/components/ExportPanel.tsx": [
+      "91f1f064504b3de6eae6f7dc1269ce79b9814b9f579f72189ed2b422a57e674f",
+      "d67b184fa64981b4fa30a9919e025e7fd440068ddde11cc93dd740e6da768fcc"
+    ],
+    "src/components/Inspector.tsx": [
+      "dcab0959ddb030e665b7b67cc84b77e2c4d348b1bfcc770fbbc2c85cda74fd6f",
+      "4afde376b2066c81d8f6cd5984bbc6c7abb110bee0159a7cc08fe9168fa97155"
+    ],
+    "src/components/InspectorBasicPlacementOrder.test.tsx": [
+      "bb13aacb6c6c42286ecaeb6fb88a3f787f18902babf201a63c37f4dc20047663",
+      "0ff24b863f055ca635e57a9f2f66b7c693b168e2c63c06b886e5608bf854c596"
+    ],
+    "src/components/ThreePreview.test.ts": [
+      "72ae5d9b9ebbf49002932906c5220db1d0b3040ac972a7a813c9f2983d4bbdc6",
+      "4e7afc5162edafe637e5a4d6a6b5a8ac59634e808da80f3409a2f7e39ebcbac1"
+    ],
+    "src/components/ThreePreview.tsx": [
+      "19ec2bd27206ed646b18ea458591676ba31d8e5915ddffbbc743f40ed8efffc6",
+      "bab025f4aa4634738888bf5afb9d1037185969876bdf5c7d01b34e43a7ab421a"
+    ],
+    "src/components/WalkthroughProductionPackageExportControl.test.tsx": [
+      null,
+      "6d615a72cae217872b0a9af3bbfd64a673f250f7bb2fcb6e9fbc155e78227677"
+    ],
+    "src/components/WalkthroughProductionPackageExportControl.tsx": [
+      null,
+      "9f37b25d28630eb1a6a71cc94ea99dd8d321b60df1101818f19a4a66f3f0ab1e"
+    ],
+    "src/components/WalkthroughSidecarPanel.test.tsx": [
+      "d125c142582ef5cef687c1b5eb857a5805fe0b9ccf5552842c6ce29c6c89779a",
+      "c9f573a46e65b67d8cd9cd2dc5dff40973d7124d8dc09b0cb72ae2afccd4ee79"
+    ],
+    "src/components/WalkthroughSidecarPanel.tsx": [
+      "89b4b17583751b66ed403d0650897b0790a0cd143c4be3d911cab289f5bebbe5",
+      "abe9eb9448c533fd798d7fbb0ce36a83b212beefafdf4f084d62b4e5d3609f21"
+    ],
+    "src/lib/__fixtures__/cgImageOrderActualV1.bin": [
+      null,
+      "29f549e76355a77ec27b6bffed2e0a47adf4d7ab951882ddd07bb69e0abeb68f"
+    ],
+    "src/lib/cgGlbExportContract.test.ts": [
+      "335d1693f7240de9214fefe129ae5301725f83b8b84447ca3933c28059dbcb77",
+      "d8b8f98a59fa3b5b76139649c5c1963b20afba58f3ec059a172bbf9d7d1c5745"
+    ],
+    "src/lib/cgGlbExportContract.ts": [
+      "ae9e8c20852abeb7a4120647b6cb178d89ec8ff39767e51e5d28fce04eb480b1",
+      "9d15c2187fbf3c3ed3c7b383246ab6d88c9ce0b64413b91af083b480f4ed74e6"
+    ],
+    "src/lib/cgGlbStableImageOrderV1.test.ts": [
+      null,
+      "17b82c9e8e32916773a5089b86084e5c775c8e63a6bf2eeae51595ef42454bb7"
+    ],
+    "src/lib/cgGlbStableImageOrderV1.ts": [
+      null,
+      "085bc3fa21b64052e48a9fbc0726191dac6432ac08dfc641f5121a75636c90c1"
+    ],
+    "src/lib/useWalkthroughProductionPackageAppSession.test.ts": [
+      null,
+      "080916082c1847c3cd3d91654d5a40cca1936fa6da905a02ec2f94b8461ed84a"
+    ],
+    "src/lib/useWalkthroughProductionPackageAppSession.ts": [
+      null,
+      "f39e989e135f1d44429522b4aba8a8e21761e7453ab0adc12b4f9d684cd88c08"
+    ],
+    "src/lib/useWalkthroughSidecarAppSession.test.ts": [
+      "e9ef313c461e304b557d9b509db4552455ff21d70ad43dba90403a7ceae7d612",
+      "7bcd4452c09e11db5ed97e1aeced7509971ea53beee4746bf86fb621c9c8da61"
+    ],
+    "src/lib/useWalkthroughSidecarAppSession.ts": [
+      "15868e55609e4bc17d50d93fe671992d5411a49b07d8ca31bf0d73e8808a3c33",
+      "928a76d959a97aeb020c537013422680cdcb21dd872e8bb1f4d329045fb703ee"
+    ],
+    "src/lib/walkthroughProductionPackageV1.test.ts": [
+      null,
+      "238375f6b0d49e7b1c2e0c44238e5800ad300523a55da4b7193d561f696f6382"
+    ],
+    "src/lib/walkthroughProductionPackageV1.ts": [
+      null,
+      "9457ac0ef56aa2ea94d861a98b5ef0a87198cbfe4259dc3bc17d82c28f14a67a"
+    ],
+    "src/types.ts": [
+      "5cf60daaa63e0397cf852f844057a41d8df94afa6eefa5f13665ffad76022d60",
+      "135d065435479b82c80847036abebd9d637a876e7c6836d39d6f65a3c436a0d4"
+    ]
+  },
+  "patchGit": "556c0871c525c31677ef215f5253d3292c11ac80",
+  "patchSHA": "27fdfa50ed3465ba9d29c5ba4e5c38e998ec975dc466c7921cddf0c300db300f",
+  "binaryFixtureGit": "864ba71b03dcf59c0acaaffa38784a89eeede504",
+  "guard": "exact prior patch and binary, no algorithms changed; prior candidate/control reconstruction exact after subtracting newly adopted CLI source paths; data329 unchanged",
+  "scope": "fresh conditional source-only re-pin; browser socket EPERM and prior HOLD preserved; no branch/deploy"
+}

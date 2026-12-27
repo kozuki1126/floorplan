@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "terminal": "WRITTEN_OPERATIONAL_REFERENCE_ONLY",
+  "source": {
+    "file": "atelier-v2.floorplan.json",
+    "format": "direct-native-floorplan-v4-utf8-json",
+    "bytes": 34530,
+    "sha256": "c7090c33818523224691d958ac35ee2972c59787b3f989f8af724aca05d6eb17",
+    "referenceSubsetFingerprint": {
+      "state": "captured",
+      "profile": "operational-reference-subset-json-sha256-v1",
+      "sha256": "1d2894db1bce09c587031bfe0bf5b93104fe3a9dcbe5e016aa69e5321d2bb1ef",
+      "projectId": "fiction-atelier",
+      "updatedAt": "2026-12-27T09:40:00.000Z"
+    }
+  },
+  "requests": {
+    "file": "requests.json",
+    "bytes": 210,
+    "sha256": "72bfc3b78bcced06bdd321a357c88699c974cc3d6810db161c97b23bed68f1ef",
+    "selected": {
+      "schemaVersion": 1,
+      "projectionRequest": {
+        "levelId": "level_ground",
+        "openingId": "opening-atelier-entry",
+        "toward": "negative-normal",
+        "depthMm": 8140,
+        "basis": "nominal-opening-cut-from-wall-face"
+      },
+      "frontRequest": null
+    }
+  },
+  "parser": {
+    "entry": "src/lib/storage.ts:parseDocument",
+    "acceptedNativeV4": true,
+    "rawAndParsedExactReferenceResultsEqual": true,
+    "parsedReferenceSubsetFingerprint": {
+      "state": "captured",
+      "profile": "operational-reference-subset-json-sha256-v1",
+      "sha256": "1d2894db1bce09c587031bfe0bf5b93104fe3a9dcbe5e016aa69e5321d2bb1ef",
+      "projectId": "fiction-atelier",
+      "updatedAt": "2026-12-27T09:40:00.000Z"
+    },
+    "subsetFingerprintsEqual": true,
+    "reportSource": "raw-native-after-parser-admission-and-reference-result-parity"
+  },
+  "outputs": [
+    {
+      "name": "operational-reference-audit.json",
+      "bytes": 2935,
+      "sha256": "8298d8b12945254bbfbdd97052a54acb9ab0b36e4ab99ff59df4ae9c02f872fa"
+    },
+    {
+      "name": "operational-reference-audit.csv",
+      "bytes": 15677,
+      "sha256": "bd3e9f223a63737f71009d966dff62edd9a9ee52f0fccff3cad0e2559c41553d"
+    }
+  ],
+  "status": {
+    "projection": "complete-reference",
+    "front": "not-selected"
+  },
+  "scope": "authored-closed-rectangle-reference-only",
+  "note": "配置時点の閉矩形・指定名目開口投影・登録前面参考帯のみ。0㎡は安全・通行可・実作業可を意味しません。固定・移動・開閉・施工・法令・承認・実運用は未評価。",
+  "actualOperation": "not-assessed",
+  "legal": "not-assessed",
+  "installation": "not-assessed",
+  "approval": "not-assessed"
+}

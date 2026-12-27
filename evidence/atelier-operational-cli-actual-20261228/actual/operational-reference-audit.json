@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "kind": "operational-reference-audit",
+  "scope": "authored-closed-rectangle-reference-only",
+  "source": {
+    "state": "captured",
+    "profile": "operational-reference-subset-json-sha256-v1",
+    "sha256": "1d2894db1bce09c587031bfe0bf5b93104fe3a9dcbe5e016aa69e5321d2bb1ef",
+    "projectId": "fiction-atelier",
+    "updatedAt": "2026-12-27T09:40:00.000Z"
+  },
+  "units": {
+    "length": "mm",
+    "area": "m2",
+    "exactArea": "mm2"
+  },
+  "actualOperation": "not-assessed",
+  "installation": "not-assessed",
+  "legal": "not-assessed",
+  "approval": "not-assessed",
+  "note": "配置時点の閉矩形・指定名目開口投影・登録前面参考帯のみ。0㎡は安全・通行可・実作業可を意味しません。固定・移動・開閉・施工・法令・承認・実運用は未評価。",
+  "projection": {
+    "request": {
+      "state": "selected",
+      "value": {
+        "basis": "nominal-opening-cut-from-wall-face",
+        "depthMm": 8140,
+        "levelId": "level_ground",
+        "openingId": "opening-atelier-entry",
+        "toward": "negative-normal"
+      }
+    },
+    "status": "reference-result",
+    "result": {
+      "status": "complete-reference",
+      "scope": "authored-closed-rectangle-reference-only",
+      "actualOperation": "not-assessed",
+      "snapshot": {
+        "projectId": "fiction-atelier",
+        "levelId": "level_ground",
+        "nativeVersion": 4,
+        "updatedAt": "2026-12-27T09:40:00.000Z",
+        "referenceGeometrySha256": "d50b32bd4077ca35499167e73a92d5f6cbdda3515f350af1a75be0b6d6090c1b"
+      },
+      "opening": {
+        "id": "opening-atelier-entry",
+        "hostWallId": "wall-atelier-front",
+        "nominalWidthMm": 2400,
+        "heightMm": 2250,
+        "sillFlMm": 0,
+        "toward": "negative-normal",
+        "depthMm": 8140
+      },
+      "projectionMm": {
+        "minX": 3000,
+        "minY": 2600,
+        "maxX": 5400,
+        "maxY": 10740
+      },
+      "evaluatedFixtureIds": [
+        "fx-atelier-checkout",
+        "fx-atelier-fitting1",
+        "fx-atelier-fitting2",
+        "fx-atelier-kallax",
+        "fx-atelier-left1",
+        "fx-atelier-left2",
+        "fx-atelier-left3",
+        "fx-atelier-mirror",
+        "fx-atelier-right1",
+        "fx-atelier-right2",
+        "fx-atelier-sign",
+        "fx-atelier-stock",
+        "fx-atelier-windowdisplay"
+      ],
+      "excludedDemolitionFixtureIds": [],
+      "unknownFixtures": [],
+      "hits": [],
+      "knownIntersectionUnion": {
+        "mm2": 0,
+        "m2": 0,
+        "exactMm2": "0",
+        "exactM2": "0",
+        "exactGridArea": "0"
+      },
+      "knownIntersectionSum": {
+        "mm2": 0,
+        "m2": 0,
+        "exactMm2": "0",
+        "exactM2": "0",
+        "exactGridArea": "0"
+      }
+    }
+  },
+  "front": {
+    "request": {
+      "state": "not-selected"
+    },
+    "status": "not-selected",
+    "reason": "not-selected"
+  }
+}

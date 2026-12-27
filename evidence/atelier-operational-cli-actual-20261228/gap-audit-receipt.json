@@ -1,0 +1,78 @@
+{
+  "scope": "separate source gap audit; no native mutation, no operating/legal certification",
+  "pins": {
+    "evidence/fictional-retail-tenant-convenience-20261227/atelier-v2.floorplan.json": "c7090c33818523224691d958ac35ee2972c59787b3f989f8af724aca05d6eb17",
+    "evidence/fictional-retail-tenant-convenience-20261227/static-design-audit-v2.json": "aa051e50e86c3750472e16d40db713ae49c67f893d27783da00be68147afcbb9",
+    "evidence/fictional-retail-tenant-convenience-20261227/create-projects-v2.py": "aceac31502674f18efd589bd28ed7244e8b81d51f5dcbed514d8a6fa7d275e75",
+    "src/assets/builtin/storeexpress-61-830-18-1-white-smalltop-open-h1100-v0.1.0-near.glb": "aa53d4ee19006db63b0d1ab9a1fcb8885e37ad247847f936833ec7d4a878e7f2"
+  },
+  "nativeEntry": {
+    "projectionMm": [
+      3000,
+      2600,
+      5400,
+      10740
+    ],
+    "depthMm": 8140,
+    "mainRouteMm": [
+      3000,
+      2600,
+      5400,
+      10750
+    ],
+    "includedOnlyInside": true,
+    "sourceWallThicknessMm": 120,
+    "outwardSharedCorridorNotAssessed": true
+  },
+  "stockOpeningReference": {
+    "outwardFaceYmm": 2560,
+    "documentedRouteStartYmm": 2600,
+    "gapMm": 40,
+    "projectionRequest": "unselected; no bridge inferred"
+  },
+  "checkout": {
+    "closedCheckout": {
+      "rectMm": [
+        6350,
+        8650,
+        7550,
+        9250
+      ],
+      "routeIntersectionsMm2": {},
+      "otherSourceFixtureAABBIntersectionsMm2": {}
+    },
+    "staffGeneric900": {
+      "rectMm": [
+        6350,
+        9250,
+        7550,
+        10150
+      ],
+      "routeIntersectionsMm2": {
+        "会計スタッフ背面": 960000
+      },
+      "otherSourceFixtureAABBIntersectionsMm2": {}
+    },
+    "customerIllustrative900": {
+      "rectMm": [
+        6350,
+        7750,
+        7550,
+        8650
+      ],
+      "routeIntersectionsMm2": {
+        "会計待ち": 660000
+      },
+      "otherSourceFixtureAABBIntersectionsMm2": {}
+    }
+  },
+  "staffBandBasis": "registered BL005 type generic front900 and native rotation180 => staff +Y; overlap with designated staff work area is not automatically conflict",
+  "customerBandBasis": "separate illustrative planning sensitivity 900, not source product requirement",
+  "queueMainLateralGapMm": 500,
+  "staffBandRouteOverlapDepthMm": 800,
+  "customerBandQueueOverlapDepthMm": 550,
+  "fixtureCount": 13,
+  "assets": 8,
+  "frontPairRequest": "not selected; no two independently evidenced opposed operational faces; no zero or guessed second face",
+  "priceAndSourceUnchanged": true
+}
