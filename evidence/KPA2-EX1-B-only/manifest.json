@@ -1,0 +1,83 @@
+{
+  "scope": "KPA2 EX1 B-only actual30/30 technical PASS, fictional context, fixed40mm, source unchanged, A0/A1 pending; independent exterior AAA visual HOLD washed out and grain",
+  "archive": "KPA2-EX1-B-only-exact.zip",
+  "archiveBytes": 790261,
+  "archiveSHA256": "11c6e51772836bc853ec03102d6b77c0bc82abb300fb1eac4f51f49254b46740",
+  "objects": [
+    {
+      "name": "EX1-receipt.json",
+      "bytes": 9038,
+      "sha256": "24d4ca128e94041aedf513585ab99568bf75b94d965341d48bdad9736286ccb1"
+    },
+    {
+      "name": "frame-EX1.png",
+      "bytes": 666131,
+      "sha256": "ebb242acbf6446c4f13d7c95fe5ff594ba41936c46bfa970759ae22795c43783"
+    },
+    {
+      "name": "preflight.json",
+      "bytes": 901304,
+      "sha256": "8f79563ae748377a240f446533d81cdd51b36be2fc1205aa7f0fbc9b6fd45b14"
+    },
+    {
+      "name": "E-KPA2-EX1-B-actual.log",
+      "bytes": 268956,
+      "sha256": "7599b237bcfc185823da1c47f2387fea46289a4f0e65b2286620a5e00ae80f43"
+    }
+  ],
+  "exactRestoreVerified": true,
+  "parts": [
+    {
+      "name": "KPA2-EX1-B-only-exact.zip.part-000",
+      "offset": 0,
+      "bytes": 200000,
+      "sha256": "5c4083607abb5c628c5d8eb76fd5abbcfc3fcbe25ebb9d5bf5513fea5fdd6121",
+      "git": "8f5a6a3adc19ffb24ac8f237d65c4a3da6a8a728"
+    },
+    {
+      "name": "KPA2-EX1-B-only-exact.zip.part-001",
+      "offset": 200000,
+      "bytes": 200000,
+      "sha256": "a92e66f8e8342596cef82e9f4c80c348819b83eb95cad676994fbda39eb17684",
+      "git": "d590cfdaf21f07b924beff570bbe66548f6e16b2"
+    },
+    {
+      "name": "KPA2-EX1-B-only-exact.zip.part-002",
+      "offset": 400000,
+      "bytes": 200000,
+      "sha256": "87b251bf16dc59831c4401b88e9225a6b9eb670460ba99e6040ba3a2684c2d79",
+      "git": "4021c6b2777ce61b25f763560c70e338c5fc84b2"
+    },
+    {
+      "name": "KPA2-EX1-B-only-exact.zip.part-003",
+      "offset": 600000,
+      "bytes": 190261,
+      "sha256": "a49865bb11f514eaa9f037124ccf1f1f9800f509ae54357c449933d5138d774d",
+      "git": "b28cb4383bc1559d9fc57e863a6ced0144937f1e"
+    }
+  ],
+  "terminal": "EX1_B_ONLY_ACTUAL_PARTIAL_DIAGNOSTIC_A0_A1_PENDING",
+  "technicalChecks": {
+    "passed": 30,
+    "total": 30,
+    "forbiddenSourceOcclusion": 0,
+    "framingMargin": 0.10029278936540864,
+    "sourceNativeFirstHitCounts": {
+      "entry": 1314,
+      "leftWindow": 1848,
+      "rightWindow": 1452,
+      "sign": 177
+    },
+    "contextFirstHitCounts": {
+      "ground": 860,
+      "apron": 604,
+      "sidewalk": 1371,
+      "approach": 545,
+      "curb": 1200,
+      "street": 5280
+    }
+  },
+  "visualReview": "HOLD: actual full storefront grounded, lettering and native entry/windows visible, but severely washed-out palette/glass, 24SPP grain, generic flat surrounding and blank opaque doorway; no AAA or actual site certification.",
+  "driverGit": "2b649e9e35f41669cb26a14035928195588072eb",
+  "contextHelperGit": "e8d5b78d88ae850e033aabce651f3811d1ab4c48"
+}
