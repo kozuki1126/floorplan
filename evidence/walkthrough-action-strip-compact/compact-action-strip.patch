@@ -1,0 +1,53 @@
+diff --git a/src/components/WalkthroughSidecarPanel.test.tsx b/src/components/WalkthroughSidecarPanel.test.tsx
+index 3e01929..6097377 100644
+--- a/src/components/WalkthroughSidecarPanel.test.tsx
++++ b/src/components/WalkthroughSidecarPanel.test.tsx
+@@ -34,6 +34,15 @@ describe('compact explicit walkthrough reference panel',()=>{
+   expect(html).toContain('計画を読込');expect(html).toContain('別JSON保存');expect(html).not.toMatch(/<button[^>]*>再生/);
+   expect(html).not.toContain('a'.repeat(64));
+  });
++ it('single compact action strip retains public names, actions and warnings without redundant long visible labels',()=>{
++  const html=render();const actions=html.match(/<div[^>]*data-role="walkthrough-sidecar-actions"[^>]*>([\s\S]*?)<\/div>/)?.[0];expect(actions).toBeDefined();
++  expect(actions).toContain('grid-template-columns:repeat(3,minmax(0,1fr))');expect(actions).toContain('grid-column:auto');
++  const buttons=[...actions!.matchAll(/<button([^>]*)>([^<]*)<\/button>/g)];expect(buttons.map(b=>b[2])).toEqual(['読込','保存','閉じる']);expect(buttons.map(b=>b[2]).join('').length).toBe(7);
++  expect(buttons[0][1]).toContain('aria-label="計画を読込"');expect(buttons[1][1]).toContain('aria-label="別JSON保存"');expect(buttons.every(b=>!b[1].includes('disabled=""'))).toBe(true);
++  expect(actions).toContain('aria-label="動画計画JSONを読み込む"');expect(html).toContain('別JSON・設計変更なし。再生／描画・衝突検証は未実装。');expect(html).toContain('原本一致・描画未検証');expect(html).toContain('カット・閉扉参照');expect(html).toContain('開閉状態未確認');expect(html.replace(/<!-- -->/g,'').replace(/<[^>]*>/g,'')).toContain('FL 1620mm');
++  const noRecord=render({session:emptyWalkthroughSidecarSession(owner)});const pending=render({pending:true});
++  const getButtons=(markup:string)=>[...markup.matchAll(/<button([^>]*)>([^<]*)<\/button>/g)];expect(getButtons(noRecord).map(b=>b[1].includes('disabled=""'))).toEqual([false,true,true]);expect(getButtons(pending).map(b=>b[1].includes('disabled=""'))).toEqual([true,true,true]);
++ });
+  it('outside committed scope returns no DOM and no private title or path',()=>{
+   for(const patch of [{viewMode:'plan'},{viewMode:'split'},{committedTemplate:'work'},{committedTemplate:'coordination'},{rightTab:'other'},{panelAvailable:false},{topologyPending:true},{appDialogOpen:true},{tenantConceptActive:true},{pendingThreeExports:1}] as const){
+    expect(render({scope:{...scope,...patch}})).toBe('');
+@@ -47,10 +56,10 @@ describe('compact explicit walkthrough reference panel',()=>{
+  it('stale valid reference remains explicitly not checked, save copy allowed; pending disables every action',()=>{
+   const stale=render({session:{owner,record:{...record,sourceState:'stale',sourceIssue:'source-fingerprint-changed'}}});
+   expect(stale).toContain('原本変更・再照合要');expect(stale).not.toContain('原本一致・描画未検証');expect(stale).toContain('data-source-state="stale"');
+-  expect(stale.match(/<button[^>]*>別JSON保存<\/button>/)?.[0]).not.toContain('disabled=""');
++  const staleSave=stale.match(/<button[^>]*aria-label="別JSON保存"[^>]*>保存<\/button>/)?.[0];expect(staleSave).toBeDefined();expect(staleSave).not.toContain('disabled=""');
+   const pending=render({pending:true});expect(pending).toContain('data-source-state="checking"');expect(pending).not.toContain('原本一致・描画未検証');
+   expect([...pending.matchAll(/<button[^>]*>/g)].every(m=>m[0].includes('disabled=""'))).toBe(true);
+-  const empty=render({session:emptyWalkthroughSidecarSession(owner)});expect(empty).toContain('未読込');expect(empty.match(/<button[^>]*>別JSON保存<\/button>/)?.[0]).toContain('disabled=""');
++  const empty=render({session:emptyWalkthroughSidecarSession(owner)});expect(empty).toContain('未読込');const emptySave=empty.match(/<button[^>]*aria-label="別JSON保存"[^>]*>保存<\/button>/)?.[0];expect(emptySave).toBeDefined();expect(emptySave).toContain('disabled=""');
+  });
+ });
+ 
+diff --git a/src/components/WalkthroughSidecarPanel.tsx b/src/components/WalkthroughSidecarPanel.tsx
+index ec90b07..0c4e712 100644
+--- a/src/components/WalkthroughSidecarPanel.tsx
++++ b/src/components/WalkthroughSidecarPanel.tsx
+@@ -39,11 +39,11 @@ function WalkthroughSidecarSurface(props:Props){
+    <summary><strong>動画計画（参考）</strong><span className="walkthrough-sidecar-status" role="status">{pending?'照合中':status(record)}</span></summary>
+    <div className="walkthrough-sidecar-body">
+     <p className="hint">別JSON・設計変更なし。再生／描画・衝突検証は未実装。</p>
+-    <div className="walkthrough-sidecar-actions">
++    <div className="walkthrough-sidecar-actions" data-role="walkthrough-sidecar-actions" style={{gridTemplateColumns:'repeat(3,minmax(0,1fr))'}}>
+      <input hidden ref={picker} type="file" accept=".json,application/json" aria-label="動画計画JSONを読み込む" disabled={blocked||editing} onChange={e=>{const file=e.currentTarget.files?.[0];e.currentTarget.value='';if(file&&!blocked&&!editing)onLoad(file);}}/>
+-     <button type="button" className="secondary" disabled={blocked||editing} onClick={()=>picker.current?.click()}>計画を読込</button>
+-     <button type="button" className="secondary" disabled={blocked||editing||!record} onClick={onSave}>別JSON保存</button>
+-     <button type="button" className="secondary" disabled={blocked||editing||!record} onClick={onClear}>閉じる</button>
++     <button type="button" className="secondary" disabled={blocked||editing} onClick={()=>picker.current?.click()} aria-label="計画を読込" title="計画を読込">読込</button>
++     <button type="button" className="secondary" disabled={blocked||editing||!record} onClick={onSave} aria-label="別JSON保存" title="別JSON保存">保存</button>
++     <button type="button" className="secondary" disabled={blocked||editing||!record} onClick={onClear} style={{gridColumn:'auto'}}>閉じる</button>
+     </div>
+     {editing&&<p className="hint" role="status">適用または取消後に保存。</p>}
+     {validSameOwner&&notice&&<p role="status" className="hint">{feedback[notice]}</p>}
