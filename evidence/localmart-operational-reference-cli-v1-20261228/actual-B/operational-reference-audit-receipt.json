@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "terminal": "WRITTEN_OPERATIONAL_REFERENCE_ONLY",
+  "source": {
+    "file": "B.floorplan.json",
+    "format": "direct-native-floorplan-v4-utf8-json",
+    "bytes": 40331,
+    "sha256": "91b16dfcf84b78688a5fa4bf80982219e538219f2e0c98c282cbc5b20b4f5b7f",
+    "referenceSubsetFingerprint": {
+      "state": "captured",
+      "profile": "operational-reference-subset-json-sha256-v1",
+      "sha256": "d7b067ce13af1ee28f270c46ca2ce00929ada82e241eaac62feb33de19acf3ac",
+      "projectId": "fiction-localmart",
+      "updatedAt": "2026-12-27T09:40:00.000Z"
+    }
+  },
+  "requests": {
+    "file": "requests.json",
+    "bytes": 610,
+    "sha256": "7f64c66827bf94139b7039c5f179a0cf77a47adaa430b0ce5d18a26bd9048b7d",
+    "selected": {
+      "schemaVersion": 1,
+      "projectionRequest": {
+        "levelId": "level_ground",
+        "openingId": "opening-mart-receiving",
+        "toward": "positive-normal",
+        "depthMm": 2065,
+        "basis": "nominal-opening-cut-from-wall-face"
+      },
+      "frontRequest": {
+        "levelId": "level_ground",
+        "first": {
+          "fixtureId": "fx-mart-stock",
+          "presetId": "okamura-63y6am-za75",
+          "revision": "0.1.2",
+          "basis": "registered-native-plan-negative-y-reference"
+        },
+        "second": {
+          "fixtureId": "fx-mart-receiving-rack",
+          "presetId": "tanico-tre-pr-150",
+          "revision": "0.1.0",
+          "basis": "registered-native-plan-negative-y-reference"
+        }
+      }
+    }
+  },
+  "parser": {
+    "entry": "src/lib/storage.ts:parseDocument",
+    "acceptedNativeV4": true,
+    "rawAndParsedExactReferenceResultsEqual": true,
+    "parsedReferenceSubsetFingerprint": {
+      "state": "captured",
+      "profile": "operational-reference-subset-json-sha256-v1",
+      "sha256": "d7b067ce13af1ee28f270c46ca2ce00929ada82e241eaac62feb33de19acf3ac",
+      "projectId": "fiction-localmart",
+      "updatedAt": "2026-12-27T09:40:00.000Z"
+    },
+    "subsetFingerprintsEqual": true,
+    "reportSource": "raw-native-after-parser-admission-and-reference-result-parity"
+  },
+  "outputs": [
+    {
+      "name": "operational-reference-audit.json",
+      "bytes": 5823,
+      "sha256": "c99a975fbc54a7c789eb4394d11579f108e5833fff4556848e039d0bf7d2b26c"
+    },
+    {
+      "name": "operational-reference-audit.csv",
+      "bytes": 33591,
+      "sha256": "d43bdeaa577c404109ebe1a117ea579474d6ccd39f18a1327854c7ccec3091d2"
+    }
+  ],
+  "status": {
+    "projection": "complete-reference",
+    "front": "reference-only"
+  },
+  "scope": "authored-closed-rectangle-reference-only",
+  "note": "配置時点の閉矩形・指定名目開口投影・登録前面参考帯のみ。0㎡は安全・通行可・実作業可を意味しません。固定・移動・開閉・施工・法令・承認・実運用は未評価。",
+  "actualOperation": "not-assessed",
+  "legal": "not-assessed",
+  "installation": "not-assessed",
+  "approval": "not-assessed"
+}

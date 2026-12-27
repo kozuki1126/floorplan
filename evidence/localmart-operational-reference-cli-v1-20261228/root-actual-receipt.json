@@ -1,0 +1,27 @@
+{
+  "terminal": "PASS_STANDALONE_BUNDLED_REFERENCE_CLI_ACTUAL_OUTPUT_ONLY",
+  "testedSource1198": "a59af5dac1c5379f155ef4a21cdfdca5dad1359e0d8f7904d52287cb6e9a4977",
+  "firstNodeTscHold": "unused mkdir test import",
+  "correction": "test import only; no CLI/gate/behavior change",
+  "tests": 24,
+  "tscNode": 0,
+  "tscApp": 0,
+  "viteSSR": 0,
+  "actualA": {
+    "projectSha": "c386f9cf7ae453360be704bf6ed663dd489e4d9380c2030c9fa6ed41715988c0",
+    "unionM2": "0.4875",
+    "front": "not-assessed"
+  },
+  "actualB": {
+    "projectSha": "91b16dfcf84b78688a5fa4bf80982219e538219f2e0c98c282cbc5b20b4f5b7f",
+    "unionM2": "0",
+    "front": "reference-only",
+    "frontBandOverlapM2": "0.6",
+    "facingGapMm": 1300
+  },
+  "allInputSHAExact": true,
+  "duplicateOutputExit": 1,
+  "duplicateOutputUnchanged": true,
+  "actualOperation": "not-assessed",
+  "adopted": false
+}

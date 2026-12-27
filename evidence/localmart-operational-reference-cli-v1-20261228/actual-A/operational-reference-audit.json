@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "kind": "operational-reference-audit",
+  "scope": "authored-closed-rectangle-reference-only",
+  "source": {
+    "state": "captured",
+    "profile": "operational-reference-subset-json-sha256-v1",
+    "sha256": "588e062c05a617c278f6d0dbbfc6ff041a80cb8e99220b497f90afbe7ca636c8",
+    "projectId": "fiction-localmart",
+    "updatedAt": "2026-12-27T09:40:00.000Z"
+  },
+  "units": {
+    "length": "mm",
+    "area": "m2",
+    "exactArea": "mm2"
+  },
+  "actualOperation": "not-assessed",
+  "installation": "not-assessed",
+  "legal": "not-assessed",
+  "approval": "not-assessed",
+  "note": "配置時点の閉矩形・指定名目開口投影・登録前面参考帯のみ。0㎡は安全・通行可・実作業可を意味しません。固定・移動・開閉・施工・法令・承認・実運用は未評価。",
+  "projection": {
+    "request": {
+      "state": "selected",
+      "value": {
+        "basis": "nominal-opening-cut-from-wall-face",
+        "depthMm": 2065,
+        "levelId": "level_ground",
+        "openingId": "opening-mart-receiving",
+        "toward": "positive-normal"
+      }
+    },
+    "status": "reference-result",
+    "result": {
+      "status": "complete-reference",
+      "scope": "authored-closed-rectangle-reference-only",
+      "actualOperation": "not-assessed",
+      "snapshot": {
+        "projectId": "fiction-localmart",
+        "levelId": "level_ground",
+        "nativeVersion": 4,
+        "updatedAt": "2026-12-27T09:40:00.000Z",
+        "referenceGeometrySha256": "67081b8e61b457a97bddd242772447e41df125cd1b9097492e50da5800556f0f"
+      },
+      "opening": {
+        "id": "opening-mart-receiving",
+        "hostWallId": "wall-mart-back",
+        "nominalWidthMm": 1100,
+        "heightMm": 2200,
+        "sillFlMm": 0,
+        "toward": "positive-normal",
+        "depthMm": 2065
+      },
+      "projectionMm": {
+        "minX": 1100,
+        "minY": 75,
+        "maxX": 2200,
+        "maxY": 2140
+      },
+      "evaluatedFixtureIds": [
+        "fx-mart-basket",
+        "fx-mart-cart",
+        "fx-mart-chilled1",
+        "fx-mart-chilled2",
+        "fx-mart-chilled3",
+        "fx-mart-chilled4",
+        "fx-mart-chilled5",
+        "fx-mart-chilled6",
+        "fx-mart-freezer",
+        "fx-mart-gondola1-1",
+        "fx-mart-gondola1-2",
+        "fx-mart-gondola1-3",
+        "fx-mart-gondola2-1",
+        "fx-mart-gondola2-2",
+        "fx-mart-gondola2-3",
+        "fx-mart-island",
+        "fx-mart-pos",
+        "fx-mart-receiving-rack",
+        "fx-mart-stock",
+        "fx-mart-wall-single1",
+        "fx-mart-wall-single2"
+      ],
+      "excludedDemolitionFixtureIds": [],
+      "unknownFixtures": [],
+      "hits": [
+        {
+          "fixtureId": "fx-mart-receiving-rack",
+          "fixtureBoxMm": {
+            "minX": 1650,
+            "minY": 250,
+            "maxX": 3150,
+            "maxY": 850
+          },
+          "intersectionMm": {
+            "minX": 1650,
+            "minY": 250,
+            "maxX": 2200,
+            "maxY": 850
+          },
+          "area": {
+            "mm2": 330000,
+            "m2": 0.33,
+            "exactMm2": "330000",
+            "exactM2": "0.33",
+            "exactGridArea": "13200000000"
+          }
+        },
+        {
+          "fixtureId": "fx-mart-stock",
+          "fixtureBoxMm": {
+            "minX": 250,
+            "minY": 250,
+            "maxX": 1450,
+            "maxY": 700
+          },
+          "intersectionMm": {
+            "minX": 1100,
+            "minY": 250,
+            "maxX": 1450,
+            "maxY": 700
+          },
+          "area": {
+            "mm2": 157500,
+            "m2": 0.1575,
+            "exactMm2": "157500",
+            "exactM2": "0.1575",
+            "exactGridArea": "6300000000"
+          }
+        }
+      ],
+      "knownIntersectionUnion": {
+        "mm2": 487500,
+        "m2": 0.4875,
+        "exactMm2": "487500",
+        "exactM2": "0.4875",
+        "exactGridArea": "19500000000"
+      },
+      "knownIntersectionSum": {
+        "mm2": 487500,
+        "m2": 0.4875,
+        "exactMm2": "487500",
+        "exactM2": "0.4875",
+        "exactGridArea": "19500000000"
+      }
+    }
+  },
+  "front": {
+    "request": {
+      "state": "selected",
+      "value": {
+        "first": {
+          "basis": "registered-native-plan-negative-y-reference",
+          "fixtureId": "fx-mart-stock",
+          "presetId": "okamura-63y6am-za75",
+          "revision": "0.1.2"
+        },
+        "levelId": "level_ground",
+        "second": {
+          "basis": "registered-native-plan-negative-y-reference",
+          "fixtureId": "fx-mart-receiving-rack",
+          "presetId": "tanico-tre-pr-150",
+          "revision": "0.1.0"
+        }
+      }
+    },
+    "status": "reference-result",
+    "result": {
+      "status": "not-assessed",
+      "reason": "not-opposing-faces",
+      "scope": "authored-closed-rectangle-reference-only",
+      "actualOperation": "not-assessed",
+      "snapshot": {
+        "projectId": "fiction-localmart",
+        "levelId": "level_ground",
+        "nativeVersion": 4,
+        "updatedAt": "2026-12-27T09:40:00.000Z",
+        "referenceGeometrySha256": "67081b8e61b457a97bddd242772447e41df125cd1b9097492e50da5800556f0f"
+      },
+      "targetKind": "fixture",
+      "targetIds": [
+        "fx-mart-stock",
+        "fx-mart-receiving-rack"
+      ]
+    }
+  }
+}
