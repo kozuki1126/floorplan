@@ -1,0 +1,311 @@
+{
+  "scope": "source-only W5 stable + S2 sign proper transform + W3 compact actions; no runtime/test/browser/adoption",
+  "pins": [
+    [
+      1194,
+      "8ef3782bb78269ff5b9ed2374b2f1a1580d6c1ccf02f53b322a8c5924b6b8eec"
+    ],
+    [
+      1203,
+      "3add25a23df7b18d7dbc918809098049b28759bc0e32242ffa77de23986d108e"
+    ],
+    [
+      1194,
+      "d3a97ca1d89f420c74666715eb41ccfe7f45a80d4eb55eec84bafcffb9d9238e"
+    ],
+    [
+      1194,
+      "d25ac90040cdf6683359dd9854fee30f635f4e1bbd829cb024fb943c8ab55349"
+    ]
+  ],
+  "data": [
+    318,
+    "7f054abdbcabb0e3f5ac7cb02081b0e17832f07088fea8a8676c894384c2b168"
+  ],
+  "candidate": [
+    1203,
+    "2581d0960666009dedd6f35228a64b09fb9f7fd6b2354da43ac8b63db434ab75"
+  ],
+  "pairwiseOverlap": {
+    "W5-S2": [
+      "src/components/ThreePreview.tsx"
+    ],
+    "W5-W3": [],
+    "S2-W3": []
+  },
+  "overlapWitness": {
+    "src/components/ThreePreview.tsx": {
+      "W5": [
+        [
+          46,
+          46
+        ],
+        [
+          6509,
+          6509
+        ],
+        [
+          6511,
+          6511
+        ]
+      ],
+      "S2": [
+        [
+          9764,
+          9766
+        ],
+        [
+          9768,
+          9767
+        ]
+      ],
+      "zeroBasedHalfOpenW5": [
+        [
+          45,
+          46
+        ],
+        [
+          6508,
+          6509
+        ],
+        [
+          6510,
+          6511
+        ]
+      ],
+      "zeroBasedHalfOpenS2": [
+        [
+          9763,
+          9766
+        ],
+        [
+          9767,
+          9767
+        ]
+      ]
+    }
+  },
+  "incremental": {
+    "rows": {
+      "src/components/ThreePreview.test.ts": {
+        "baseW5SHA": "72ae5d9b9ebbf49002932906c5220db1d0b3040ac972a7a813c9f2983d4bbdc6",
+        "adoptedSHA": "72ae5d9b9ebbf49002932906c5220db1d0b3040ac972a7a813c9f2983d4bbdc6",
+        "peerSHA": "4e7afc5162edafe637e5a4d6a6b5a8ac59634e808da80f3409a2f7e39ebcbac1",
+        "mergedSHA": "4e7afc5162edafe637e5a4d6a6b5a8ac59634e808da80f3409a2f7e39ebcbac1",
+        "mergedGit": "7734ad7a10b2f0d8acc7d180625fe049c552a3cb",
+        "bytes": 864709
+      },
+      "src/components/ThreePreview.tsx": {
+        "baseW5SHA": "1ea6ce766d4716d8919887203314c23af8e189226db001974e03c929ec14da0a",
+        "adoptedSHA": "19ec2bd27206ed646b18ea458591676ba31d8e5915ddffbbc743f40ed8efffc6",
+        "peerSHA": "feb4701a3fff989f45a136352c323b812b0ebd6c8331fbd9a018a0abc91bd0c3",
+        "mergedSHA": "bab025f4aa4634738888bf5afb9d1037185969876bdf5c7d01b34e43a7ab421a",
+        "mergedGit": "07569e2c981db2ee68146e33af8839d4f9d63635",
+        "bytes": 1421389
+      },
+      "src/components/WalkthroughSidecarPanel.test.tsx": {
+        "baseW5SHA": "d125c142582ef5cef687c1b5eb857a5805fe0b9ccf5552842c6ce29c6c89779a",
+        "adoptedSHA": "d125c142582ef5cef687c1b5eb857a5805fe0b9ccf5552842c6ce29c6c89779a",
+        "peerSHA": "c9f573a46e65b67d8cd9cd2dc5dff40973d7124d8dc09b0cb72ae2afccd4ee79",
+        "mergedSHA": "c9f573a46e65b67d8cd9cd2dc5dff40973d7124d8dc09b0cb72ae2afccd4ee79",
+        "mergedGit": "60973777082ac9203bed4bdabbcbafab1736f481",
+        "bytes": 8878
+      },
+      "src/components/WalkthroughSidecarPanel.tsx": {
+        "baseW5SHA": "89b4b17583751b66ed403d0650897b0790a0cd143c4be3d911cab289f5bebbe5",
+        "adoptedSHA": "89b4b17583751b66ed403d0650897b0790a0cd143c4be3d911cab289f5bebbe5",
+        "peerSHA": "abe9eb9448c533fd798d7fbb0ce36a83b212beefafdf4f084d62b4e5d3609f21",
+        "mergedSHA": "abe9eb9448c533fd798d7fbb0ce36a83b212beefafdf4f084d62b4e5d3609f21",
+        "mergedGit": "0c4e712f54522810c68caf48aef1978b7e1e4192",
+        "bytes": 7217
+      }
+    },
+    "patchSHA": "c66e16d43d55618b2792a8d53e6d3f39521971ca611ee663195e8910485e68f8",
+    "bytes": 10836,
+    "patchGit": "5c803e4a6a46850a01eeae9585f9672f7560873f"
+  },
+  "full": {
+    "rows": {
+      "src/App.tsx": {
+        "old": "18b71beb993556bf80a664120c740f4ea46f8b7eb59d9350216f5385a2a3e3f3",
+        "new": "6a0829997727adda5e15101b1805bfc31bdb8ba2fd8bd0714ce9b65c7365891c",
+        "git": "307bf9963d212ec11dde054133ee42aeb5ae5bb6",
+        "bytes": 257114
+      },
+      "src/components/ExportPanel.test.ts": {
+        "old": "4982f875ea9e1f29404c5e387e9bf5b705f0f7e98798db8873e9a25f9da23c8f",
+        "new": "9ff45cb60488c8d97acd798cf1e8d509b4e8dd36e8d5aa459fafa2361100e0a2",
+        "git": "fb7aa2488f06017e9ac6bdfbdad190ed15dd671d",
+        "bytes": 18212
+      },
+      "src/components/ExportPanel.tsx": {
+        "old": "91f1f064504b3de6eae6f7dc1269ce79b9814b9f579f72189ed2b422a57e674f",
+        "new": "d67b184fa64981b4fa30a9919e025e7fd440068ddde11cc93dd740e6da768fcc",
+        "git": "69d9726fac0c6ab92ccf78d5ee2f0db128364f91",
+        "bytes": 36069
+      },
+      "src/components/ThreePreview.test.ts": {
+        "old": "72ae5d9b9ebbf49002932906c5220db1d0b3040ac972a7a813c9f2983d4bbdc6",
+        "new": "4e7afc5162edafe637e5a4d6a6b5a8ac59634e808da80f3409a2f7e39ebcbac1",
+        "git": "7734ad7a10b2f0d8acc7d180625fe049c552a3cb",
+        "bytes": 864709
+      },
+      "src/components/ThreePreview.tsx": {
+        "old": "19ec2bd27206ed646b18ea458591676ba31d8e5915ddffbbc743f40ed8efffc6",
+        "new": "bab025f4aa4634738888bf5afb9d1037185969876bdf5c7d01b34e43a7ab421a",
+        "git": "07569e2c981db2ee68146e33af8839d4f9d63635",
+        "bytes": 1421389
+      },
+      "src/components/WalkthroughProductionPackageExportControl.test.tsx": {
+        "old": null,
+        "new": "6d615a72cae217872b0a9af3bbfd64a673f250f7bb2fcb6e9fbc155e78227677",
+        "git": "f248f879c35b60d028d51c4e8367d831109edef2",
+        "bytes": 2660
+      },
+      "src/components/WalkthroughProductionPackageExportControl.tsx": {
+        "old": null,
+        "new": "9f37b25d28630eb1a6a71cc94ea99dd8d321b60df1101818f19a4a66f3f0ab1e",
+        "git": "c003f58d5605c8a2743c4a6aa53a1e06b68561ff",
+        "bytes": 2990
+      },
+      "src/components/WalkthroughSidecarPanel.test.tsx": {
+        "old": "d125c142582ef5cef687c1b5eb857a5805fe0b9ccf5552842c6ce29c6c89779a",
+        "new": "c9f573a46e65b67d8cd9cd2dc5dff40973d7124d8dc09b0cb72ae2afccd4ee79",
+        "git": "60973777082ac9203bed4bdabbcbafab1736f481",
+        "bytes": 8878
+      },
+      "src/components/WalkthroughSidecarPanel.tsx": {
+        "old": "89b4b17583751b66ed403d0650897b0790a0cd143c4be3d911cab289f5bebbe5",
+        "new": "abe9eb9448c533fd798d7fbb0ce36a83b212beefafdf4f084d62b4e5d3609f21",
+        "git": "0c4e712f54522810c68caf48aef1978b7e1e4192",
+        "bytes": 7217
+      },
+      "src/lib/__fixtures__/cgImageOrderActualV1.bin": {
+        "old": null,
+        "new": "29f549e76355a77ec27b6bffed2e0a47adf4d7ab951882ddd07bb69e0abeb68f",
+        "git": "864ba71b03dcf59c0acaaffa38784a89eeede504",
+        "bytes": 291228
+      },
+      "src/lib/cgGlbExportContract.test.ts": {
+        "old": "335d1693f7240de9214fefe129ae5301725f83b8b84447ca3933c28059dbcb77",
+        "new": "d8b8f98a59fa3b5b76139649c5c1963b20afba58f3ec059a172bbf9d7d1c5745",
+        "git": "3bfbca15699c8e2e734f8bbde3413f149b33035d",
+        "bytes": 4599
+      },
+      "src/lib/cgGlbExportContract.ts": {
+        "old": "ae9e8c20852abeb7a4120647b6cb178d89ec8ff39767e51e5d28fce04eb480b1",
+        "new": "9d15c2187fbf3c3ed3c7b383246ab6d88c9ce0b64413b91af083b480f4ed74e6",
+        "git": "778cac7d1dafbdeda176bab28eed51b2253fb484",
+        "bytes": 4145
+      },
+      "src/lib/cgGlbStableImageOrderV1.test.ts": {
+        "old": null,
+        "new": "17b82c9e8e32916773a5089b86084e5c775c8e63a6bf2eeae51595ef42454bb7",
+        "git": "f4adfc223065020569dbc9a6223fa9df5c06bcb5",
+        "bytes": 11934
+      },
+      "src/lib/cgGlbStableImageOrderV1.ts": {
+        "old": null,
+        "new": "085bc3fa21b64052e48a9fbc0726191dac6432ac08dfc641f5121a75636c90c1",
+        "git": "2da161404bd4b4efc4f530d0f60184165600efa7",
+        "bytes": 10053
+      },
+      "src/lib/useWalkthroughProductionPackageAppSession.test.ts": {
+        "old": null,
+        "new": "080916082c1847c3cd3d91654d5a40cca1936fa6da905a02ec2f94b8461ed84a",
+        "git": "333602986644eb25a670f241d547271d3de0911c",
+        "bytes": 7493
+      },
+      "src/lib/useWalkthroughProductionPackageAppSession.ts": {
+        "old": null,
+        "new": "f39e989e135f1d44429522b4aba8a8e21761e7453ab0adc12b4f9d684cd88c08",
+        "git": "085d53fec307002bc9634bc33cad6b477b8977bc",
+        "bytes": 6928
+      },
+      "src/lib/useWalkthroughSidecarAppSession.test.ts": {
+        "old": "e9ef313c461e304b557d9b509db4552455ff21d70ad43dba90403a7ceae7d612",
+        "new": "7bcd4452c09e11db5ed97e1aeced7509971ea53beee4746bf86fb621c9c8da61",
+        "git": "1e650413066d5a62017c379dfd26be790b1e855c",
+        "bytes": 3896
+      },
+      "src/lib/useWalkthroughSidecarAppSession.ts": {
+        "old": "15868e55609e4bc17d50d93fe671992d5411a49b07d8ca31bf0d73e8808a3c33",
+        "new": "928a76d959a97aeb020c537013422680cdcb21dd872e8bb1f4d329045fb703ee",
+        "git": "46424bc09321b52ce716bf07d021a925bf8e2d85",
+        "bytes": 8838
+      },
+      "src/lib/walkthroughProductionPackageV1.test.ts": {
+        "old": null,
+        "new": "238375f6b0d49e7b1c2e0c44238e5800ad300523a55da4b7193d561f696f6382",
+        "git": "10fa89690cf5c1da0e3e36a4f8eb52b2390ee5dd",
+        "bytes": 21201
+      },
+      "src/lib/walkthroughProductionPackageV1.ts": {
+        "old": null,
+        "new": "9457ac0ef56aa2ea94d861a98b5ef0a87198cbfe4259dc3bc17d82c28f14a67a",
+        "git": "13b0fb0c52079e766927471bdaedd04230c15c41",
+        "bytes": 18655
+      },
+      "src/types.ts": {
+        "old": "5cf60daaa63e0397cf852f844057a41d8df94afa6eefa5f13665ffad76022d60",
+        "new": "135d065435479b82c80847036abebd9d637a876e7c6836d39d6f65a3c436a0d4",
+        "git": "853c37f2e56eadad07904d2f0077422ac292db24",
+        "bytes": 28579
+      }
+    },
+    "patchSHA": "56b5db5f33b64ae2341fcc3f04e82f701174e67e416bd309a20824e4766ca1e1",
+    "bytes": 120990,
+    "binaryFixtureSeparate": {
+      "old": null,
+      "new": "29f549e76355a77ec27b6bffed2e0a47adf4d7ab951882ddd07bb69e0abeb68f",
+      "git": "864ba71b03dcf59c0acaaffa38784a89eeede504",
+      "bytes": 291228
+    },
+    "patchGit": "5d9d405ad8680fc0b1f74d8f85673ecf4972fe3b"
+  },
+  "applyCheck": "both PASS",
+  "controls": {
+    "noW5-S2-W3": [
+      1194,
+      "d24434d7fcdb46b67c4201141e4e8f650ad33798ba5b7243b379779259e83e35"
+    ],
+    "noS2-W5-W3": [
+      1203,
+      "56637a9328a1653e5989f2120fa4d6ea0fd18a22e8027bc64f0605017d9e8432"
+    ],
+    "noW3-W5-S2": [
+      1203,
+      "5327c3d60c6fd5713277d167ac3363626d9ecfa615fb6f9397afb854406ac615"
+    ]
+  },
+  "validationMatrix": [
+    {
+      "lane": "W5 stable",
+      "controlledA": "noW5-S2-W3",
+      "B": "all",
+      "tests": "original W5 12 files + full; old 320 strict raw HOLD and new browser EPERM HOLD preserved",
+      "actual": "new Chrome only once startup available; 320 then390/1440 B stable direct==ZIP both policy raw, repeat/viewer, native source, ordinary raw/canonical PDF+legacy GLB A/B exact; compare same S2/W3 source; no full video certification"
+    },
+    {
+      "lane": "S2 sign",
+      "controlledA": "noS2-W5-W3",
+      "B": "all",
+      "tests": "ThreePreview.test.ts sign proper transform and independent source/CG fixture tests",
+      "actual": "same source authored sign mask triplet/12 glyph sign transform, exact non-target geometry/material/raw excluding only predeclared sign transforms; no design/model changes; old B-only camera cannot establish whole-scene triad"
+    },
+    {
+      "lane": "W3 compact",
+      "controlledA": "noW3-W5-S2",
+      "B": "all",
+      "tests": "WalkthroughSidecarPanel.test.tsx + App/session W4a",
+      "actual": "320/390/1440 real 44px hit targets, keyboard and ARIA, details/sidecar draft Apply/Cancel/import/export, no ordinary/document/history writes; fresh independent baseline prior UI"
+    },
+    {
+      "lane": "overall",
+      "controlledA": "adopted current1194",
+      "B": "all",
+      "tests": "official full once target success, exact source and data inventories, TSC+Vite",
+      "actual": "do not demand old legacy raw across deliberate S2 sign changes; each lane A/B above is strict and distinct. No adoption without actual and official full pass."
+    }
+  ]
+}
