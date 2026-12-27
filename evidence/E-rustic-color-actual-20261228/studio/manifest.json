@@ -1,0 +1,88 @@
+{
+  "scope": "corrected C actual image-content A0/A1 PASS, source visual HOLD",
+  "archive": "actual-proof.zip",
+  "bytes": 1281881,
+  "sha256": "58adc4b5b0c897deb7cfd151bb496e42ffa863091d30e27454c96c72b5aac182",
+  "parts": [
+    {
+      "name": "part00.bin",
+      "offset": 0,
+      "bytes": 400000,
+      "sha256": "4244d8886e02f0d784035063e45b71edc0a8991e86f0e8a8da4321d198df649c",
+      "git": "47867ee5609ccba15e242bdfa9a591698c5b145a"
+    },
+    {
+      "name": "part01.bin",
+      "offset": 400000,
+      "bytes": 400000,
+      "sha256": "95c5f7ffeb9f5139aa434d3a04b0a0f4661f2d4802624f81e3ec69088f44d391",
+      "git": "e6ba6d4444945769d44d5cacdbbc7c38f0300a37"
+    },
+    {
+      "name": "part02.bin",
+      "offset": 800000,
+      "bytes": 400000,
+      "sha256": "a5515753aa24cca9c9a990971bc22dd669255251a65a9c7a651d11910d0ef46c",
+      "git": "3fa60705dac0f766a14e2ea2558ece66db314092"
+    },
+    {
+      "name": "part03.bin",
+      "offset": 1200000,
+      "bytes": 81881,
+      "sha256": "943286f8ed072300ffe9408e4d0deca495a5f88cf04da8d65340387767dce12e",
+      "git": "dab2e1cc3d8aca6470e309d03200255fdb632f4b"
+    }
+  ],
+  "dependencies": {
+    "encodingPreregGit": "6d938513826efafc315d0702170404204813909b",
+    "oldRawActualGit": "05f2201e0233e282b73552ebe10189ad8e51df3f",
+    "oldVisualHOLDGit": "35613a181b08edf4429f69144d0d544b07a87678"
+  },
+  "files": [
+    {
+      "name": "A1.json",
+      "sha256": "87c0a8344a12b4ca645e127fe56640b9d5b52ae0c138e9a90a0977d54a072feb",
+      "bytes": 788
+    },
+    {
+      "name": "A1.log",
+      "sha256": "1bda97dbf16236951a83c1328cab8ccbba25a4a93315eea508bf4b7a1480c700",
+      "bytes": 6085
+    },
+    {
+      "name": "A1.png",
+      "sha256": "0181f8db7b80798c43793455b29e9abc7ce9c0e57be18e7df184ff87eff886d0",
+      "bytes": 652907
+    },
+    {
+      "name": "C.json",
+      "sha256": "e532360fa02dc65af739266d99ef37ac62c6737efa34e91f8df721329ed7f7a1",
+      "bytes": 788
+    },
+    {
+      "name": "C.log",
+      "sha256": "610238e703ccde1250a632903b84a60e7467c4c0acb665b2c06835a28b433e10",
+      "bytes": 6084
+    },
+    {
+      "name": "C.png",
+      "sha256": "a7cd19210dac620aebbb2aa73e3e60723f202179be622581e8475c7c12f6b731",
+      "bytes": 623843
+    },
+    {
+      "name": "compare-receipt.json",
+      "sha256": "9d74b13dfdd4afa6bbe1b885f38c3c76dc4c010e1b9d9477b2963bb3856ece25",
+      "bytes": 3665
+    },
+    {
+      "name": "compare-stderr.log",
+      "sha256": "87874ba6927242e0eb9e1176d328b6a57e63a5c9dac1a37222f820eb6c53f4bb",
+      "bytes": 333
+    },
+    {
+      "name": "review.md",
+      "sha256": "33470a171711634b6f4c0ac761d57c32fcd5aff869b1c379d0b886e5e785379e",
+      "bytes": 1788
+    }
+  ]
+}
