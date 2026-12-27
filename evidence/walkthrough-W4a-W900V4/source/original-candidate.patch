@@ -1,0 +1,572 @@
+diff --git a/src/components/WalkthroughShotInspector.tsx b/src/components/WalkthroughShotInspector.tsx
+new file mode 100644
+--- /dev/null
++++ b/src/components/WalkthroughShotInspector.tsx
+@@ -0,0 +1,43 @@
++import {useState,type ReactNode} from 'react';
++import {walkthroughLensFovV1,type WalkthroughShotV1} from '../lib/walkthroughPlanV1';
++import type {WalkthroughSidecarRecord} from '../lib/walkthroughSidecarSessionV1';
++import {buildWalkthroughExistingShotEditV1,prepareExistingShotEditV1,walkthroughInspectorKeysV1,walkthroughInspectorRawV1,type WalkthroughExistingShotApplyResultV1,type WalkthroughExistingShotEditV1,type WalkthroughShotInspectorTrackV1} from '../lib/walkthroughShotInspectorV1';
++
++type Props={record:WalkthroughSidecarRecord;shot:WalkthroughShotV1;blocked:boolean;onDraftChange:(active:boolean)=>void;
++ onApply:(expected:WalkthroughSidecarRecord,action:WalkthroughExistingShotEditV1)=>Promise<WalkthroughExistingShotApplyResultV1>;onFinish:()=>void};
++const labels={basics:'基本',position:'位置',target:'注視点',yaw:'ヨー',pitch:'ピッチ'} as const;
++const fields:Record<string,string>={title:'タイトル',eyeHeightMm:'目線 FL (mm)',focalLengthMm:'焦点距離 (mm)',sensorWidthMm:'センサー幅 (mm)',nearClipMm:'近クリップ (mm)',xMm:'X (mm)',yMm:'Y (mm)',flMm:'注視 FL (mm)',degrees:'角度 (°)'};
++const messages={invalid:'値または小数桁を確認。',source:'原本との照合に失敗。変更なし。',stale:'操作範囲が変わりました。'} as const;
++export function WalkthroughShotInspector({record,shot,blocked,onDraftChange,onApply,onFinish}:Props){
++ const [track,setTrack]=useState<WalkthroughShotInspectorTrackV1>('basics'),[time,setTime]=useState(0);
++ const [draft,setDraft]=useState<Record<string,string>|null>(null),[issue,setIssue]=useState<keyof typeof messages|null>(null),[submitting,setSubmitting]=useState(false);
++ const locked=blocked||submitting,editing=draft!==null;
++ const keys=walkthroughInspectorKeysV1(shot,track),values=walkthroughInspectorRawV1(shot,track,time);
++ const choices:WalkthroughShotInspectorTrackV1[]=shot.aim.kind==='target'?['basics','position','target']:['basics','position','yaw','pitch'];
++ const fov=walkthroughLensFovV1(shot,record.plan.aspect);
++ const cancel=()=>{setDraft(null);setIssue(null);onDraftChange(false);onFinish();};
++ const apply=async()=>{
++  if(locked||!draft)return;
++  const action=buildWalkthroughExistingShotEditV1(shot,track,time,draft);
++  if(!action){setIssue('invalid');return;}
++  const prepared=prepareExistingShotEditV1(record,action);
++  if(prepared.kind==='invalid'){setIssue('invalid');return;}
++  if(prepared.kind==='unchanged'){cancel();return;}
++  setSubmitting(true);setIssue(null);
++  const result=await onApply(record,action);
++  if(result==='applied'||result==='unchanged'){cancel();}
++  else setIssue(result);
++  setSubmitting(false);
++ };
++ const field=(name:string):ReactNode=><label key={name}>{fields[name]}{draft?<input type="text" inputMode={name==='title'?undefined:'decimal'} value={draft[name]} disabled={locked} onChange={e=>{const value=e.currentTarget.value;setDraft(d=>d?{...d,[name]:value}:d);setIssue(null);}}/>:<output>{values?.[name]}</output>}</label>;
++ return <div className="walkthrough-shot-inspector" data-role="walkthrough-shot-inspector" data-track={track}>
++  <label>項目<select value={track} disabled={locked||editing} onChange={e=>{setTrack(e.currentTarget.value as WalkthroughShotInspectorTrackV1);setTime(0);setIssue(null);}}>{choices.map(c=><option key={c} value={c}>{labels[c]}</option>)}</select></label>
++  {track!=='basics'&&<label>キーフレーム（ショット内秒）<select value={String(time)} disabled={locked||editing} onChange={e=>{setTime(Number(e.currentTarget.value));setIssue(null);}}>{keys.map((k,i)=><option key={k.timeSeconds} value={String(k.timeSeconds)}>{i+1}/{keys.length} · {k.timeSeconds.toFixed(3)} s</option>)}</select></label>}
++  {track!=='basics'&&<p className="hint">{track==='yaw'?'0°＝−Y、正＝＋X':track==='pitch'?'正＝上向き':'X右／Y下・FLは階基準'} · 時刻固定</p>}
++  {values&&<div className="walkthrough-inspector-fields">{Object.keys(values).filter(k=>k!=='sensorWidthMm'&&k!=='nearClipMm').map(field)}
++   {track==='basics'&&<details><summary>レンズ詳細</summary>{field('sensorWidthMm')}{field('nearClipMm')}{fov&&<p className="hint">参考計算 H {fov.horizontalDeg.toFixed(1)}° / V {fov.verticalDeg.toFixed(1)}°（適用済み値）</p>}</details>}
++  </div>}
++  {issue&&<p role="alert" className="hint">{messages[issue]}</p>}
++  {editing?<div className="walkthrough-inspector-actions"><button type="button" className="secondary" disabled={locked} onClick={()=>void apply()}>適用</button><button type="button" className="secondary" disabled={locked} onClick={cancel}>取消</button></div>:<button type="button" className="secondary" disabled={locked||!values} onClick={()=>{if(values){setDraft({...values});setIssue(null);onDraftChange(true);}}}>編集</button>}
++ </div>;
++}
+diff --git a/src/components/WalkthroughSidecarPanel.css b/src/components/WalkthroughSidecarPanel.css
+--- a/src/components/WalkthroughSidecarPanel.css
++++ b/src/components/WalkthroughSidecarPanel.css
+@@ -13,3 +13,21 @@
+ .walkthrough-shot-heading { display: flex; gap: 4px; justify-content: space-between; flex-wrap: wrap; font-size: 11px; }
+ .walkthrough-sidecar-timeline li details { margin: 0; min-width: 0; }
+ .walkthrough-sidecar-timeline li summary { font-size: 12px; }
++
++/* W4a selected shot only, no global panel or renderer styles. */
++.walkthrough-sidecar-panel .walkthrough-sidecar-timeline > li > details > summary,
++.walkthrough-sidecar-panel .walkthrough-shot-inspector details > summary {
++ box-sizing:border-box; min-height:44px; min-width:44px;
++}
++.walkthrough-sidecar-panel .walkthrough-sidecar-timeline > li > details > summary[aria-disabled=true] { cursor:default; }
++.walkthrough-shot-inspector { display:grid; gap:6px; min-width:0; margin-top:8px; }
++.walkthrough-shot-inspector label { display:grid; gap:3px; min-width:0; overflow-wrap:anywhere; }
++.walkthrough-shot-inspector .walkthrough-inspector-fields { display:grid; min-width:0; gap:5px; }
++.walkthrough-shot-inspector output { display:block; min-width:0; overflow-wrap:anywhere; font-variant-numeric:tabular-nums; }
++.walkthrough-sidecar-panel .walkthrough-shot-inspector input,
++.walkthrough-sidecar-panel .walkthrough-shot-inspector select,
++.walkthrough-sidecar-panel .walkthrough-shot-inspector button.secondary {
++ box-sizing:border-box; width:100%; min-width:44px; min-height:44px; max-width:100%; white-space:normal;
++}
++.walkthrough-shot-inspector .walkthrough-inspector-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
++.walkthrough-shot-inspector details { min-width:0; }
+diff --git a/src/components/WalkthroughSidecarPanel.test.tsx b/src/components/WalkthroughSidecarPanel.test.tsx
+--- a/src/components/WalkthroughSidecarPanel.test.tsx
++++ b/src/components/WalkthroughSidecarPanel.test.tsx
+@@ -2,6 +2,7 @@
+ import {describe,expect,it,vi} from 'vitest';
+ import {validateWalkthroughPlanV1,type WalkthroughPlanV1} from '../lib/walkthroughPlanV1';
+ import {emptyWalkthroughSidecarSession,type WalkthroughSidecarRecord,type WalkthroughSidecarScope} from '../lib/walkthroughSidecarSessionV1';
++import {WalkthroughShotInspector} from './WalkthroughShotInspector';
+ import {WalkthroughSidecarPanel} from './WalkthroughSidecarPanel';
+ 
+ const owner={projectId:'project-a',replacementEpoch:1};
+@@ -52,3 +53,15 @@
+   const empty=render({session:emptyWalkthroughSidecarSession(owner)});expect(empty).toContain('未読込');expect(empty.match(/<button[^>]*>別JSON保存<\/button>/)?.[0]).toContain('disabled=""');
+  });
+ });
++
++describe('W4a selected camera inspector',()=>{
++ it('no default expanded editor or hidden input, explicit closed-door source reference remains',()=>{
++  const html=render({onApplyEdit:vi.fn()});expect(html).not.toContain('data-role="walkthrough-shot-inspector"');
++  expect(html).toContain('扉参照');expect(html).toContain('開閉状態未確認');expect(html).not.toContain('>外観 ／ 外観<');
++ });
++ it('selected basic view shows exact units, one mode-specific track selector, no playback or unintended input',()=>{
++  const noop=vi.fn();const html=renderToStaticMarkup(<WalkthroughShotInspector record={record} shot={record.plan.shots[0]} blocked={false} onDraftChange={noop} onApply={noop} onFinish={noop}/>);
++  expect(html).toContain('data-role="walkthrough-shot-inspector"');expect(html).toContain('目線 FL (mm)');expect(html).toContain('焦点距離 (mm)');expect(html).toContain('センサー幅 (mm)');expect(html).toContain('近クリップ (mm)');
++  expect(html).toContain('<output>1620</output>');expect(html).toContain('<output>26</output>');expect(html).toContain('注視点');expect(html).not.toContain('ヨー');expect(html).not.toContain('type="text"');expect(html).not.toContain('再生');expect(noop).not.toHaveBeenCalled();
++ });
++});
+diff --git a/src/components/WalkthroughSidecarPanel.tsx b/src/components/WalkthroughSidecarPanel.tsx
+--- a/src/components/WalkthroughSidecarPanel.tsx
++++ b/src/components/WalkthroughSidecarPanel.tsx
+@@ -1,40 +1,51 @@
+-import {useRef} from 'react';
++import {useRef,useState} from 'react';
+ import {canUseWalkthroughSidecarScope,reconcileWalkthroughSidecarSession,type SidecarOwner,type WalkthroughSidecarIssue,type WalkthroughSidecarRecord,type WalkthroughSidecarScope,type WalkthroughSidecarSession} from '../lib/walkthroughSidecarSessionV1';
++import {WalkthroughShotInspector} from './WalkthroughShotInspector';
++import type {WalkthroughExistingShotApplyResultV1,WalkthroughExistingShotEditV1} from '../lib/walkthroughShotInspectorV1';
+ import './WalkthroughSidecarPanel.css';
+ 
+ type Props={
+  scope:WalkthroughSidecarScope;owner:SidecarOwner;session:WalkthroughSidecarSession;
+  /** Parent owns pending generation/epoch, no file/source mutation here. */
+- pending:boolean;notice?:WalkthroughSidecarIssue|'saved'|'cleared';
+- onLoad:(file:File)=>void;onSave:()=>void;onClear:()=>void;
++ pending:boolean;notice?:WalkthroughSidecarIssue|'saved'|'cleared'|'applied';
++ onLoad:(file:File)=>void;onSave:()=>void;onClear:()=>void;onApplyEdit?:(expected:WalkthroughSidecarRecord,action:WalkthroughExistingShotEditV1)=>Promise<WalkthroughExistingShotApplyResultV1>;
+ };
+ const status=(record:WalkthroughSidecarRecord|null)=>!record?'未読込':record.sourceState==='current'?'原本一致・描画未検証':record.sourceState==='stale'?(record.sourceIssue==='source-fingerprint-changed'?'原本変更・再照合要':'参照不一致・要確認'):'原本照合保留';
+-const feedback:Record<WalkthroughSidecarIssue|'saved'|'cleared',string>={
+- 'stale-session':'操作範囲が変わりました。','file-size':'512 KiB以内の計画JSONを選択。','read-failed':'読込できませんでした。','invalid-json':'UTF-8のJSONを確認。','invalid-plan':'動画計画の形式・数値を確認。','foreign-project':'別プロジェクトの計画です。','source-unconfirmed':'原本を照合できませんでした。','save-failed':'別JSONを保存できませんでした。',saved:'別計画JSONの保存を開始。',cleared:'計画を閉じました。'
++const feedback:Record<WalkthroughSidecarIssue|'saved'|'cleared'|'applied',string>={
++ 'stale-session':'操作範囲が変わりました。','file-size':'512 KiB以内の計画JSONを選択。','read-failed':'読込できませんでした。','invalid-json':'UTF-8のJSONを確認。','invalid-plan':'動画計画の形式・数値を確認。','foreign-project':'別プロジェクトの計画です。','source-unconfirmed':'原本を照合できませんでした。','save-failed':'別JSONを保存できませんでした。',saved:'別計画JSONの保存を開始。',cleared:'計画を閉じました。',applied:'別計画へ適用済み。'
+ };
+ const domain={exterior:'外観',interior:'内観','common-corridor-reference':'共用通路参考'} as const;
+ const cut=(transition:WalkthroughSidecarRecord['plan']['shots'][number]['transition'])=>transition.kind==='start'?'開始':transition.reason==='closed-door-reference'?'カット・閉扉参照':transition.reason==='level-change'?'カット・別階':'カット';
+ const sec=(ms:number)=>String(ms/1000);
+-/** Read-only presentational surface. Parent controls session owner, import
+- * lease and download. No play button, no renderer lease and no app history. */
++/** Sidecar-only editorial surface. Parent controls session owner, import,
++ * edit lease and download. No play button, renderer lease or app history. */
+ export function WalkthroughSidecarPanel(props:Props){
+- const {scope,owner,pending,notice,onLoad,onSave,onClear}=props;
+- const picker=useRef<HTMLInputElement>(null);
+- if(!canUseWalkthroughSidecarScope(scope))return null;
++ if(!canUseWalkthroughSidecarScope(props.scope))return null;
++ return <WalkthroughSidecarSurface {...props}/>;
++}
++function WalkthroughSidecarSurface(props:Props){
++ const {owner,pending,notice,onLoad,onSave,onClear,onApplyEdit}=props;
++ const picker=useRef<HTMLInputElement>(null),summaryRefs=useRef<Record<string,HTMLElement|null>>({});
++ const [selection,setSelection]=useState<{record:WalkthroughSidecarRecord;shotId:string}|null>(null);
++ const [draftOwner,setDraftOwner]=useState<WalkthroughSidecarRecord|null>(null);
+  const session=reconcileWalkthroughSidecarSession(props.session,owner),record=session.record;
+  const validSameOwner=session===props.session;
+  const blocked=pending||!validSameOwner;
++ const selected=selection?.record===record?selection.shotId:null;
++ const editing=!!record&&draftOwner===record;
++ const resetExpansion=()=>{setSelection(null);setDraftOwner(null);};
+  return <section className="panel-block walkthrough-sidecar-panel" data-role="walkthrough-sidecar-panel" data-source-state={pending?'checking':record?.sourceState??'empty'} data-renderer-admission="false" aria-label="動画計画（別資料）">
+-  <details className="walkthrough-sidecar-disclosure">
++  <details className="walkthrough-sidecar-disclosure" onToggle={e=>{if(e.target===e.currentTarget&&!e.currentTarget.open)resetExpansion();}}>
+    <summary><strong>動画計画（参考）</strong><span className="walkthrough-sidecar-status" role="status">{pending?'照合中':status(record)}</span></summary>
+    <div className="walkthrough-sidecar-body">
+     <p className="hint">別JSON・設計変更なし。再生／描画・衝突検証は未実装。</p>
+     <div className="walkthrough-sidecar-actions">
+-     <input hidden ref={picker} type="file" accept=".json,application/json" aria-label="動画計画JSONを読み込む" disabled={blocked} onChange={e=>{const file=e.currentTarget.files?.[0];e.currentTarget.value='';if(file&&!blocked)onLoad(file);}}/>
+-     <button type="button" className="secondary" disabled={blocked} onClick={()=>picker.current?.click()}>計画を読込</button>
+-     <button type="button" className="secondary" disabled={blocked||!record} onClick={onSave}>別JSON保存</button>
+-     <button type="button" className="secondary" disabled={blocked||!record} onClick={onClear}>閉じる</button>
++     <input hidden ref={picker} type="file" accept=".json,application/json" aria-label="動画計画JSONを読み込む" disabled={blocked||editing} onChange={e=>{const file=e.currentTarget.files?.[0];e.currentTarget.value='';if(file&&!blocked&&!editing)onLoad(file);}}/>
++     <button type="button" className="secondary" disabled={blocked||editing} onClick={()=>picker.current?.click()}>計画を読込</button>
++     <button type="button" className="secondary" disabled={blocked||editing||!record} onClick={onSave}>別JSON保存</button>
++     <button type="button" className="secondary" disabled={blocked||editing||!record} onClick={onClear}>閉じる</button>
+     </div>
++    {editing&&<p className="hint" role="status">適用または取消後に保存。</p>}
+     {validSameOwner&&notice&&<p role="status" className="hint">{feedback[notice]}</p>}
+     {record&&<div className="walkthrough-sidecar-record" data-role="walkthrough-sidecar-record">
+      <strong className="walkthrough-sidecar-title">{record.plan.title}</strong>
+@@ -43,8 +54,15 @@
+       const start=record.plan.shots.slice(0,i).reduce((sum,s)=>sum+Math.round(s.durationSeconds*1000),0),end=start+Math.round(shot.durationSeconds*1000);
+       return <li key={shot.id} data-shot-id={shot.id}>
+        <div className="walkthrough-shot-heading"><span>{sec(start)}–{sec(end)}秒</span><span>{cut(shot.transition)}</span></div>
+-       <strong>{shot.title} ／ {domain[shot.domain]}</strong>
+-       <details><summary>レンズ・目線・経路</summary><p>階 {shot.levelId} · FL {shot.eyeHeightMm}mm · {shot.lens.focalLengthMm}mmレンズ · {shot.position.keys.length}位置点</p></details>
++       <strong>{shot.title}{shot.title!==domain[shot.domain]&&' ／ '+domain[shot.domain]}</strong>
++       <details open={selected===shot.id}>
++        <summary ref={el=>{summaryRefs.current[shot.id]=el;}} aria-disabled={blocked||editing} onClick={e=>{e.preventDefault();if(blocked||editing)return;setSelection(selected===shot.id?null:{record,shotId:shot.id});}}>レンズ・目線・経路</summary>
++        <p>階 {shot.levelId} · FL {shot.eyeHeightMm}mm · {shot.lens.focalLengthMm}mmレンズ · {shot.position.keys.length}位置点</p>
++        {shot.transition.kind==='hard-cut'&&shot.transition.reason==='closed-door-reference'&&<p className="hint">扉参照 {shot.transition.openingId}（開閉状態未確認）</p>}
++        {selected===shot.id&&onApplyEdit&&<WalkthroughShotInspector record={record} shot={shot} blocked={blocked} onApply={onApplyEdit}
++         onDraftChange={active=>setDraftOwner(previous=>active?record:previous===record?null:previous)}
++         onFinish={()=>{const anchor=summaryRefs.current[shot.id];if(anchor?.isConnected)anchor.focus();}}/>}
++       </details>
+       </li>;
+      })}</ol>
+     </div>}
+diff --git a/src/lib/useWalkthroughSidecarAppSession.test.ts b/src/lib/useWalkthroughSidecarAppSession.test.ts
+--- a/src/lib/useWalkthroughSidecarAppSession.test.ts
++++ b/src/lib/useWalkthroughSidecarAppSession.test.ts
+@@ -1,6 +1,7 @@
+ import {describe,expect,it} from 'vitest';
+ import type {FloorplanDocument} from '../types';
+-import {walkthroughAppLeaseIsCurrent,type WalkthroughAppLease} from './useWalkthroughSidecarAppSession';
++import {walkthroughAppEditLeaseIsCurrent,walkthroughAppLeaseIsCurrent,type WalkthroughAppLease} from './useWalkthroughSidecarAppSession';
++import type {WalkthroughSidecarRecord} from './walkthroughSidecarSessionV1';
+ const document={} as FloorplanDocument;
+ const issue=(replacementEpoch=2,eligible=true):WalkthroughAppLease=>({owner:{projectId:'a',replacementEpoch},document,eligible,generation:1});
+ describe('committed walkthrough app lease',()=>{
+@@ -24,3 +25,16 @@
+   expect(walkthroughAppLeaseIsCurrent(visibleAgain,undo,2)).toBe(false);
+  });
+ });
++
++describe('W4a exact accepted record and checked source edit lease',()=>{
++ it('rejects replaced record even if semantically equal, stale checked document, owner epoch and ABA lease',()=>{
++  const issued=issue(),record={} as WalkthroughSidecarRecord;
++  expect(walkthroughAppEditLeaseIsCurrent(issued,issued,2,document,record,record)).toBe(true);
++  expect(walkthroughAppEditLeaseIsCurrent(issued,issued,2,document,record,{...record})).toBe(false);
++  expect(walkthroughAppEditLeaseIsCurrent(issued,issued,2,document,record,null)).toBe(false);
++  expect(walkthroughAppEditLeaseIsCurrent(issued,issued,2,{...document},record,record)).toBe(false);
++  expect(walkthroughAppEditLeaseIsCurrent(issued,issued,2,null,record,record)).toBe(false);
++  expect(walkthroughAppEditLeaseIsCurrent(issued,issued,3,document,record,record)).toBe(false);
++  expect(walkthroughAppEditLeaseIsCurrent(issued,{...issued,generation:3},2,document,record,record)).toBe(false);
++ });
++});
+diff --git a/src/lib/useWalkthroughSidecarAppSession.ts b/src/lib/useWalkthroughSidecarAppSession.ts
+--- a/src/lib/useWalkthroughSidecarAppSession.ts
++++ b/src/lib/useWalkthroughSidecarAppSession.ts
+@@ -1,13 +1,19 @@
+ import {useCallback,useLayoutEffect,useRef,useState} from 'react';
+ import type {FloorplanDocument} from '../types';
+ import {downloadBlob} from './exporters';
+-import {acceptWalkthroughSidecarRecord,canUseWalkthroughSidecarScope,clearWalkthroughSidecarRecord,emptyWalkthroughSidecarSession,prepareWalkthroughSidecarDownload,prepareWalkthroughSidecarImport,reconcileWalkthroughSidecarSession,refreshWalkthroughSidecarRecord,type SidecarOwner,type WalkthroughSidecarIssue,type WalkthroughSidecarScope,type WalkthroughSidecarSession} from './walkthroughSidecarSessionV1';
++import {acceptWalkthroughSidecarRecord,canUseWalkthroughSidecarScope,clearWalkthroughSidecarRecord,emptyWalkthroughSidecarSession,prepareWalkthroughSidecarDownload,prepareWalkthroughSidecarImport,reconcileWalkthroughSidecarSession,refreshWalkthroughSidecarRecord,type SidecarOwner,type WalkthroughSidecarIssue,type WalkthroughSidecarRecord,type WalkthroughSidecarScope,type WalkthroughSidecarSession} from './walkthroughSidecarSessionV1';
+ 
+-type Notice=WalkthroughSidecarIssue|'saved'|'cleared';
++import {prepareExistingShotEditV1,canAcceptExistingShotEditV1,type WalkthroughExistingShotEditV1,type WalkthroughExistingShotApplyResultV1} from './walkthroughShotInspectorV1';
++
++type Notice=WalkthroughSidecarIssue|'saved'|'cleared'|'applied';
+ type State={session:WalkthroughSidecarSession;checked:FloorplanDocument|null;pending:boolean;notice?:Notice};
+ export type WalkthroughAppLease={owner:SidecarOwner;document:FloorplanDocument;eligible:boolean;generation:number};
+ export function walkthroughAppLeaseIsCurrent(issued:WalkthroughAppLease,current:WalkthroughAppLease|null,replacementEpoch:number):boolean{
+  return !!current&&issued===current&&current.eligible&&current.owner.replacementEpoch===replacementEpoch;
++}
++/** A sidecar edit also owns exact accepted record and checked native snapshot. */
++export function walkthroughAppEditLeaseIsCurrent(issued:WalkthroughAppLease,current:WalkthroughAppLease|null,replacementEpoch:number,checked:FloorplanDocument|null,expected:WalkthroughSidecarRecord,accepted:WalkthroughSidecarRecord|null):boolean{
++ return walkthroughAppLeaseIsCurrent(issued,current,replacementEpoch)&&checked===issued.document&&expected===accepted;
+ }
+ const initial=(owner:SidecarOwner):State=>({session:emptyWalkthroughSidecarSession(owner),checked:null,pending:false});
+ /** App-lifetime in-memory reference only. Committed layout effect owns
+@@ -53,6 +59,24 @@
+    adopt(issued,{session:acceptWalkthroughSidecarRecord(latest.session,issued.owner,result.record,()=>stillCurrent(issued)),checked:issued.document,pending:false});
+   });
+  },[adopt,publish,stillCurrent]);
++ const onApplyEdit=useCallback(async(expected:WalkthroughSidecarRecord,action:WalkthroughExistingShotEditV1):Promise<WalkthroughExistingShotApplyResultV1>=>{
++  const issued=live.current,current=stateRef.current;
++  if(!issued||current.pending||!walkthroughAppEditLeaseIsCurrent(issued,live.current,replacementRef.current,current.checked,expected,current.session.record))return 'stale';
++  const editCurrent=()=>walkthroughAppEditLeaseIsCurrent(issued,live.current,replacementRef.current,stateRef.current.checked,expected,stateRef.current.session.record);
++  const edited=prepareExistingShotEditV1(expected,action);
++  if(edited.kind!=='changed')return edited.kind;
++  publish({...current,pending:true,notice:undefined});
++  const result=await refreshWalkthroughSidecarRecord(edited.plan,issued.document,editCurrent);
++  if(!editCurrent())return 'stale';
++  const latest=stateRef.current;
++  if(!latest.pending)return 'stale';
++  if(!result.ok||!canAcceptExistingShotEditV1(expected,result.record)){
++   adopt(issued,{...latest,pending:false});
++   return 'source';
++  }
++  adopt(issued,{session:acceptWalkthroughSidecarRecord(latest.session,issued.owner,result.record,editCurrent),checked:issued.document,pending:false,notice:'applied'});
++  return 'applied';
++ },[adopt,publish,replacementRef]);
+  const onSave=useCallback(()=>{
+   const issued=live.current,current=stateRef.current;
+   if(!issued||!stillCurrent(issued)||current.pending||current.checked!==issued.document||!current.session.record)return;
+@@ -70,5 +94,5 @@
+  },[adopt,stillCurrent]);
+  const session=reconcileWalkthroughSidecarSession(state.session,owner);
+  const sameOwner=session===state.session;
+- return {scope,owner,session,pending:sameOwner&&(state.pending||!!session.record&&state.checked!==document),notice:sameOwner?state.notice:undefined,onLoad,onSave,onClear};
++ return {scope,owner,session,pending:sameOwner&&(state.pending||!!session.record&&state.checked!==document),notice:sameOwner?state.notice:undefined,onLoad,onSave,onClear,onApplyEdit};
+ }
+diff --git a/src/lib/walkthroughPlanEditV1.test.ts b/src/lib/walkthroughPlanEditV1.test.ts
+new file mode 100644
+--- /dev/null
++++ b/src/lib/walkthroughPlanEditV1.test.ts
+@@ -0,0 +1,72 @@
++import {describe,expect,it} from 'vitest';
++import {applyWalkthroughPlanEditV1,type WalkthroughPlanEditV1} from './walkthroughPlanEditV1';
++import type {WalkthroughPlanV1,WalkthroughShotV1} from './walkthroughPlanV1';
++const clone=<T>(x:T):T=>JSON.parse(JSON.stringify(x));
++const shot=(id='outside'):WalkthroughShotV1=>({id,title:'外観',levelId:'level_ground',domain:'exterior',durationSeconds:5,transition:{kind:'start'},eyeHeightMm:1620,lens:{focalLengthMm:26,sensorWidthMm:36,nearClipMm:50},position:{interpolation:'smoothstep',keys:[{timeSeconds:0,xMm:3950,yMm:18250},{timeSeconds:5,xMm:5050,yMm:13900}]},aim:{kind:'target',track:{interpolation:'linear',keys:[{timeSeconds:0,xMm:4500,yMm:11500,flMm:1450},{timeSeconds:5,xMm:5050,yMm:11500,flMm:1450}]}}});
++const inside=():WalkthroughShotV1=>({...shot('inside'),title:'内観',domain:'interior',durationSeconds:8,transition:{kind:'hard-cut',reason:'closed-door-reference',openingId:'door-e01'},position:{interpolation:'smoothstep',keys:[{timeSeconds:0,xMm:5000,yMm:10950},{timeSeconds:8,xMm:5000,yMm:5000}]},aim:{kind:'yaw-pitch',yaw:{interpolation:'smoothstep',keys:[{timeSeconds:0,degrees:0},{timeSeconds:2.64,degrees:-18},{timeSeconds:5.36,degrees:18},{timeSeconds:8,degrees:24}]},pitch:{interpolation:'smoothstep',keys:[{timeSeconds:0,degrees:-3},{timeSeconds:4.4,degrees:-5},{timeSeconds:8,degrees:-8}]}}});
++const recipe=():WalkthroughPlanV1=>({app:'floorplan-walkthrough-plan',version:1,id:'plan-a',title:'朝灯珈琲・映像計画',coordinateUnit:'mm',timeUnit:'seconds',axis:'plan-x-right-y-down-local-fl',source:{projectId:'cafe-a',documentVersion:4,profile:'native-v4-scene-no-view-time-sha256-v1',sha256:'a'.repeat(64)},aspect:{width:16,height:9},frameRate:24,shots:[shot(),inside()]});
++function apply(base:WalkthroughPlanV1,op:WalkthroughPlanEditV1){
++ const before=clone(base),beforeOp=clone(op),r=applyWalkthroughPlanEditV1(base,op);expect(base).toEqual(before);expect(op).toEqual(beforeOp);
++ if(!r.ok)throw Error(JSON.stringify(r));
++ expect(r.plan.source).toEqual(base.source);expect(r.scope).toBe('editorial-plan-only');expect(r.collision).toBe('not-assessed');expect(r.render).toBe('not-assessed');
++ return r.plan;
++}
++describe('W3 atomic editorial operations, no source rebind',()=>{
++ it('appends explicit complete shot as hard cut; original two and source remain exact',()=>{
++  const base=recipe(),third={...shot('third'),transition:{kind:'hard-cut',reason:'editorial'} as const};
++  const next=apply(base,{kind:'append-shot',shot:third});expect(next.shots).toEqual([...base.shots,third]);expect(next.shots[2]).not.toBe(third);
++ });
++ it('rejects first/start, duplicate ID, level hard cut mismatch, source injection and unknown action',()=>{
++  const b=recipe();
++  for(const a of [{kind:'append-shot',shot:shot('third')},{kind:'append-shot',shot:inside()},{kind:'append-shot',shot:{...shot('third'),levelId:'upper',transition:{kind:'hard-cut',reason:'editorial'}}}])expect(applyWalkthroughPlanEditV1(b,a)).toMatchObject({ok:false,issue:'validation-failed'});
++  expect(applyWalkthroughPlanEditV1(b,{kind:'append-shot',shot:inside(),source:{...b.source,sha256:'b'.repeat(64)}})).toEqual({ok:false,issue:'invalid-action'});
++  expect(applyWalkthroughPlanEditV1(b,{kind:'toString'})).toEqual({ok:false,issue:'invalid-action'});
++ });
++ it('sets only selected complete title/eye/lens, rejects bad numeric/range values and extras',()=>{
++  const b=recipe(),lens={focalLengthMm:28,sensorWidthMm:36,nearClipMm:50};
++  const n=apply(b,{kind:'shot-basics',shotId:'inside',title:'店内へ',eyeHeightMm:1600.1,lens});expect(n.shots[0]).toEqual(b.shots[0]);expect(n.shots[1]).toEqual({...b.shots[1],title:'店内へ',eyeHeightMm:1600.1,lens});
++  for(const wrong of [{eyeHeightMm:NaN},{eyeHeightMm:1600.01},{lens:{...lens,focalLengthMm:101}},{lens:{...lens,foo:1}}])expect(applyWalkthroughPlanEditV1(b,{kind:'shot-basics',shotId:'inside',title:'店内へ',eyeHeightMm:1600,lens,...wrong})).toMatchObject({ok:false,issue:'validation-failed'});
++ });
++ it('duration moves only terminal times in all target tracks, retaining millisecond/frame boundary',()=>{
++  const b=recipe();const n=apply(b,{kind:'duration-keep-key-times',shotId:'outside',durationSeconds:5.5}),s=n.shots[0];
++  expect(s.durationSeconds).toBe(5.5);expect(s.position.keys[1]).toEqual({...b.shots[0].position.keys[1],timeSeconds:5.5});
++  expect(s.aim.kind).toBe('target');if(s.aim.kind==='target')expect(s.aim.track.keys[1].timeSeconds).toBe(5.5);
++  expect(n.shots[1]).toEqual(b.shots[1]);expect(applyWalkthroughPlanEditV1(b,{kind:'duration-keep-key-times',shotId:'outside',durationSeconds:5.001})).toMatchObject({ok:false,issue:'validation-failed'});
++ });
++ it('yaw/pitch duration moves independent terminal times, no proportional rescaling or over-shortening',()=>{
++  const b=recipe();const n=apply(b,{kind:'duration-keep-key-times',shotId:'inside',durationSeconds:9}),s=n.shots[1];
++  expect(s.aim.kind).toBe('yaw-pitch');if(s.aim.kind==='yaw-pitch'){expect(s.aim.yaw.keys.map(k=>k.timeSeconds)).toEqual([0,2.64,5.36,9]);expect(s.aim.pitch.keys.map(k=>k.timeSeconds)).toEqual([0,4.4,9]);}
++  expect(applyWalkthroughPlanEditV1(b,{kind:'duration-keep-key-times',shotId:'inside',durationSeconds:5})).toEqual({ok:false,issue:'endpoint-protected'});
++ });
++ it('explicit transition edit preserves tracks and valid level-change semantics; first start protected by validator',()=>{
++  const b=recipe(),n=apply(b,{kind:'transition',shotId:'inside',transition:{kind:'hard-cut',reason:'editorial'}});
++  expect(n.shots[1]).toEqual({...b.shots[1],transition:{kind:'hard-cut',reason:'editorial'}});
++  expect(applyWalkthroughPlanEditV1(b,{kind:'transition',shotId:'outside',transition:{kind:'hard-cut',reason:'editorial'}})).toMatchObject({ok:false,issue:'validation-failed',validationIssue:'invalid-transition'});
++  expect(applyWalkthroughPlanEditV1(b,{kind:'transition',shotId:'inside',transition:{kind:'hard-cut',reason:'level-change'}})).toMatchObject({ok:false,issue:'validation-failed'});
++ });
++ it('inserts/replaces/removes explicit interior position key in sorted time, leaves independent aim exact',()=>{
++  const b=recipe(),a=apply(b,{kind:'insert-key',shotId:'outside',track:'position',key:{timeSeconds:2.5,xMm:4200.1,yMm:16000}}),c=apply(a,{kind:'replace-key',shotId:'outside',track:'position',previousTimeSeconds:2.5,key:{timeSeconds:2,xMm:4300,yMm:15900}});
++  expect(c.shots[0].position.keys.map(k=>k.timeSeconds)).toEqual([0,2,5]);expect(c.shots[0].aim).toEqual(b.shots[0].aim);
++  expect(apply(c,{kind:'remove-key',shotId:'outside',track:'position',previousTimeSeconds:2})).toEqual(b);
++ });
++ it('allows endpoint value replacement but no endpoint time move/removal, duplicates or missing key',()=>{
++  const b=recipe(),n=apply(b,{kind:'replace-key',shotId:'outside',track:'position',previousTimeSeconds:0,key:{timeSeconds:0,xMm:4000,yMm:18250}});expect(n.shots[0].position.keys[0].xMm).toBe(4000);
++  expect(applyWalkthroughPlanEditV1(b,{kind:'replace-key',shotId:'outside',track:'position',previousTimeSeconds:0,key:{timeSeconds:1,xMm:4000,yMm:18250}})).toEqual({ok:false,issue:'endpoint-protected'});
++  expect(applyWalkthroughPlanEditV1(b,{kind:'remove-key',shotId:'outside',track:'position',previousTimeSeconds:5})).toEqual({ok:false,issue:'endpoint-protected'});
++  expect(applyWalkthroughPlanEditV1(b,{kind:'remove-key',shotId:'outside',track:'position',previousTimeSeconds:2})).toEqual({ok:false,issue:'key-not-found'});
++  const a=apply(b,{kind:'insert-key',shotId:'outside',track:'position',key:{timeSeconds:2,xMm:4000,yMm:18250}});
++  expect(applyWalkthroughPlanEditV1(a,{kind:'insert-key',shotId:'outside',track:'position',key:{timeSeconds:2,xMm:4100,yMm:18100}})).toEqual({ok:false,issue:'duplicate-key'});
++ });
++ it('target/angle keys remain distinct, invalid target coincidence and angle rejected, independent pitch unchanged',()=>{
++  const b=recipe(),n=apply(b,{kind:'replace-key',shotId:'inside',track:'yaw',previousTimeSeconds:2.64,key:{timeSeconds:2.64,degrees:-20}});
++  if(n.shots[1].aim.kind==='yaw-pitch'&&b.shots[1].aim.kind==='yaw-pitch'){expect(n.shots[1].aim.pitch).toEqual(b.shots[1].aim.pitch);expect(n.shots[1].aim.yaw.keys[1].degrees).toBe(-20);}
++  expect(applyWalkthroughPlanEditV1(b,{kind:'insert-key',shotId:'inside',track:'target',key:{timeSeconds:2,xMm:1,yMm:2,flMm:3}})).toEqual({ok:false,issue:'invalid-track-selection'});
++  expect(applyWalkthroughPlanEditV1(b,{kind:'replace-key',shotId:'outside',track:'target',previousTimeSeconds:0,key:{timeSeconds:0,xMm:3950,yMm:18250,flMm:1620}})).toMatchObject({ok:false,issue:'validation-failed',validationIssue:'invalid-track'});
++  expect(applyWalkthroughPlanEditV1(b,{kind:'replace-key',shotId:'inside',track:'pitch',previousTimeSeconds:0,key:{timeSeconds:0,degrees:90}})).toMatchObject({ok:false,issue:'validation-failed'});
++ });
++ it('sets one interpolation only, rejects unknown source/shot/track without mutating base',()=>{
++  const b=recipe(),n=apply(b,{kind:'track-interpolation',shotId:'outside',track:'target',interpolation:'smoothstep'});expect(n.shots[0].position).toEqual(b.shots[0].position);expect(n.shots[0].aim.kind==='target'&&n.shots[0].aim.track.interpolation).toBe('smoothstep');
++  expect(applyWalkthroughPlanEditV1(b,{kind:'track-interpolation',shotId:'missing',track:'position',interpolation:'linear'})).toEqual({ok:false,issue:'unknown-shot'});
++  expect(applyWalkthroughPlanEditV1({...b,source:{...b.source,sha256:'invalid'}},{kind:'track-interpolation',shotId:'outside',track:'position',interpolation:'linear'})).toEqual({ok:false,issue:'invalid-base'});
++ });
++});
+diff --git a/src/lib/walkthroughPlanEditV1.ts b/src/lib/walkthroughPlanEditV1.ts
+new file mode 100644
+--- /dev/null
++++ b/src/lib/walkthroughPlanEditV1.ts
+@@ -0,0 +1,101 @@
++import {validateWalkthroughPlanV1,type WalkthroughPlanV1,type WalkthroughShotV1,type WalkthroughPlanValidationV1} from './walkthroughPlanV1';
++import {WALKTHROUGH_SIDECAR_MAX_BYTES} from './walkthroughSidecarSessionV1';
++
++type Valid=Extract<WalkthroughPlanValidationV1,{ok:true}>;
++export type WalkthroughEditTrackV1='position'|'target'|'yaw'|'pitch';
++type PositionKey=WalkthroughShotV1['position']['keys'][number];
++type TargetKey=PositionKey&{flMm:number};
++type AngleKey={timeSeconds:number;degrees:number};
++type Key=PositionKey|TargetKey|AngleKey;
++export type WalkthroughPlanEditV1=
++ | {kind:'append-shot';shot:WalkthroughShotV1}
++ | {kind:'shot-basics';shotId:string;title:string;eyeHeightMm:number;lens:WalkthroughShotV1['lens']}
++ | {kind:'duration-keep-key-times';shotId:string;durationSeconds:number}
++ | {kind:'transition';shotId:string;transition:WalkthroughShotV1['transition']}
++ | {kind:'track-interpolation';shotId:string;track:WalkthroughEditTrackV1;interpolation:'linear'|'smoothstep'}
++ | {kind:'insert-key';shotId:string;track:WalkthroughEditTrackV1;key:Key}
++ | {kind:'replace-key';shotId:string;track:WalkthroughEditTrackV1;previousTimeSeconds:number;key:Key}
++ | {kind:'remove-key';shotId:string;track:WalkthroughEditTrackV1;previousTimeSeconds:number};
++type EditIssue='invalid-base'|'invalid-action'|'unknown-shot'|'invalid-track-selection'|'key-not-found'|'endpoint-protected'|'duplicate-key'|'validation-failed'|'file-size';
++export type WalkthroughPlanEditResultV1=Valid|{ok:false;issue:EditIssue;validationIssue?:Exclude<WalkthroughPlanValidationV1,Valid>['issue'];shotIndex?:number};
++const obj=(v:unknown):v is Record<string,unknown>=>!!v&&typeof v==='object'&&!Array.isArray(v)&&(Object.getPrototypeOf(v)===Object.prototype||Object.getPrototypeOf(v)===null);
++const keys=(v:Record<string,unknown>,list:readonly string[])=>Object.keys(v).length===list.length&&list.every(k=>Object.hasOwn(v,k));
++const number=(v:unknown):v is number=>typeof v==='number'&&Number.isFinite(v);
++const hold=(issue:EditIssue):WalkthroughPlanEditResultV1=>({ok:false,issue});
++const actionFields:Record<WalkthroughPlanEditV1['kind'],readonly string[]>={
++ 'append-shot':['kind','shot'],'shot-basics':['kind','shotId','title','eyeHeightMm','lens'],
++ 'duration-keep-key-times':['kind','shotId','durationSeconds'],'transition':['kind','shotId','transition'],
++ 'track-interpolation':['kind','shotId','track','interpolation'],'insert-key':['kind','shotId','track','key'],
++ 'replace-key':['kind','shotId','track','previousTimeSeconds','key'],'remove-key':['kind','shotId','track','previousTimeSeconds'],
++};
++// Common track view is used only on a validated independent deep clone;
++// field/tuple compatibility is then revalidated by the native W3 validator.
++type EditableTrack={interpolation:'linear'|'smoothstep';keys:Key[]};
++function getTrack(shot:WalkthroughShotV1,key:unknown):EditableTrack|undefined{
++ if(key==='position')return shot.position;
++ if(key==='target'&&shot.aim.kind==='target')return shot.aim.track;
++ if((key==='yaw'||key==='pitch')&&shot.aim.kind==='yaw-pitch')return shot.aim[key];
++ return undefined;
++}
++function allTracks(shot:WalkthroughShotV1):EditableTrack[]{
++ return shot.aim.kind==='target'?[shot.position,shot.aim.track]:[shot.position,shot.aim.yaw,shot.aim.pitch];
++}
++/** Atomic editorial edit. Never modifies input or source link, never makes
++ * a project/history/renderer claim. Strict existing validator is final gate.
++ * Duration preserves interior timestamps and only moves terminal key times;
++ * shortening across an interior key HOLDs, no proportional guess or clamping. */
++export function applyWalkthroughPlanEditV1(rawPlan:unknown,rawAction:unknown):WalkthroughPlanEditResultV1{
++ const original=validateWalkthroughPlanV1(rawPlan);
++ if(!original.ok)return hold('invalid-base');
++ if(!obj(rawAction)||typeof rawAction.kind!=='string'||!Object.hasOwn(actionFields,rawAction.kind)||!keys(rawAction,actionFields[rawAction.kind as WalkthroughPlanEditV1['kind']]))return hold('invalid-action');
++ const sourceBefore=JSON.stringify(original.plan.source),plan=original.plan;
++ if(rawAction.kind==='append-shot'){
++  // Explicit full authored shot only, no fabricated default camera path or cut.
++  plan.shots.push(rawAction.shot as WalkthroughShotV1);
++ }else{
++  if(typeof rawAction.shotId!=='string')return hold('invalid-action');
++  const shot=plan.shots.find(s=>s.id===rawAction.shotId);if(!shot)return hold('unknown-shot');
++  if(rawAction.kind==='shot-basics'){
++   shot.title=rawAction.title as string;shot.eyeHeightMm=rawAction.eyeHeightMm as number;shot.lens=rawAction.lens as WalkthroughShotV1['lens'];
++  }else if(rawAction.kind==='duration-keep-key-times'){
++   const next=rawAction.durationSeconds;if(!number(next))return hold('invalid-action');
++   for(const track of allTracks(shot)){
++    if(next<=track.keys[track.keys.length-2].timeSeconds)return hold('endpoint-protected');
++    track.keys[track.keys.length-1]={...track.keys[track.keys.length-1],timeSeconds:next};
++   }
++   shot.durationSeconds=next;
++  }else if(rawAction.kind==='transition'){
++   shot.transition=rawAction.transition as WalkthroughShotV1['transition'];
++  }else{
++   const track=getTrack(shot,rawAction.track);if(!track)return hold('invalid-track-selection');
++   if(rawAction.kind==='track-interpolation'){
++    track.interpolation=rawAction.interpolation as EditableTrack['interpolation'];
++   }else if(rawAction.kind==='insert-key'||rawAction.kind==='replace-key'||rawAction.kind==='remove-key'){
++    const previous=rawAction.previousTimeSeconds;
++    const idx=rawAction.kind==='insert-key'?-1:track.keys.findIndex(k=>k.timeSeconds===previous);
++    if(rawAction.kind!=='insert-key'&&idx<0)return hold('key-not-found');
++    if(rawAction.kind==='remove-key'){
++     if(idx===0||idx===track.keys.length-1)return hold('endpoint-protected');
++     track.keys.splice(idx,1);
++    }else{
++     const key=rawAction.key;
++     if(!obj(key)||!number(key.timeSeconds))return hold('invalid-action');
++     const time=key.timeSeconds;
++     if(rawAction.kind==='insert-key'&&(time<=0||time>=shot.durationSeconds))return hold('endpoint-protected');
++     if(rawAction.kind==='replace-key'&&(idx===0||idx===track.keys.length-1)&&time!==previous)return hold('endpoint-protected');
++     if(rawAction.kind==='replace-key'&&idx>0&&idx<track.keys.length-1&&(time<=0||time>=shot.durationSeconds))return hold('endpoint-protected');
++     if(track.keys.some((k,i)=>i!==idx&&k.timeSeconds===time))return hold('duplicate-key');
++     if(idx>=0)track.keys.splice(idx,1);
++     track.keys.push(key as unknown as Key);track.keys.sort((a,b)=>a.timeSeconds-b.timeSeconds);
++    }
++   }else return hold('invalid-action');
++  }
++ }
++ const validated=validateWalkthroughPlanV1(plan);
++ if(!validated.ok)return {ok:false,issue:'validation-failed',validationIssue:validated.issue,...(validated.shotIndex===undefined?{}:{shotIndex:validated.shotIndex})};
++ // Source links are not an editable field in any operation. Export size guard
++ // matches the existing independent JSON file boundary.
++ if(JSON.stringify(validated.plan.source)!==sourceBefore)return hold('invalid-action');
++ if(new TextEncoder().encode(JSON.stringify(validated.plan,null,2)+'\n').byteLength>WALKTHROUGH_SIDECAR_MAX_BYTES)return hold('file-size');
++ return validated;
++}
+diff --git a/src/lib/walkthroughShotInspectorV1.test.ts b/src/lib/walkthroughShotInspectorV1.test.ts
+new file mode 100644
+--- /dev/null
++++ b/src/lib/walkthroughShotInspectorV1.test.ts
+@@ -0,0 +1,51 @@
++import {describe,expect,it} from 'vitest';
++import {buildWalkthroughExistingShotEditV1,canAcceptExistingShotEditV1,prepareExistingShotEditV1,walkthroughInspectorDecimalV1,walkthroughInspectorKeysV1,walkthroughInspectorRawV1} from './walkthroughShotInspectorV1';
++import {validateWalkthroughPlanV1,type WalkthroughPlanV1,type WalkthroughShotV1} from './walkthroughPlanV1';
++import type {WalkthroughSidecarRecord} from './walkthroughSidecarSessionV1';
++const a:WalkthroughShotV1={id:'outside',title:'外観',levelId:'l1',domain:'exterior',durationSeconds:5,transition:{kind:'start'},eyeHeightMm:1620,lens:{focalLengthMm:26,sensorWidthMm:36,nearClipMm:50},position:{interpolation:'linear',keys:[{timeSeconds:0,xMm:3950,yMm:18250},{timeSeconds:2.5,xMm:4200,yMm:16000},{timeSeconds:5,xMm:5050,yMm:13900}]},aim:{kind:'target',track:{interpolation:'linear',keys:[{timeSeconds:0,xMm:4500,yMm:11500,flMm:1450},{timeSeconds:5,xMm:5050,yMm:11500,flMm:1450}]}}};
++const b:WalkthroughShotV1={...a,id:'inside',title:'内観',domain:'interior',transition:{kind:'hard-cut',reason:'closed-door-reference',openingId:'door-a'},aim:{kind:'yaw-pitch',yaw:{interpolation:'linear',keys:[{timeSeconds:0,degrees:0},{timeSeconds:2.5,degrees:-18},{timeSeconds:5,degrees:30}]},pitch:{interpolation:'linear',keys:[{timeSeconds:0,degrees:-5},{timeSeconds:5,degrees:-8}]}}};
++const plan:WalkthroughPlanV1={app:'floorplan-walkthrough-plan',version:1,id:'plan-a',title:'参照カフェ',coordinateUnit:'mm',timeUnit:'seconds',axis:'plan-x-right-y-down-local-fl',source:{projectId:'a',documentVersion:4,profile:'native-v4-scene-no-view-time-sha256-v1',sha256:'a'.repeat(64)},aspect:{width:16,height:9},frameRate:24,shots:[a,b]};
++const v=validateWalkthroughPlanV1(plan);if(!v.ok)throw Error('invalid fixture');
++const record:WalkthroughSidecarRecord={...v,sourceState:'current',rendererAdmission:false};
++describe('W4a existing shot raw input and fixed-time operation boundary',()=>{
++ it('rejects blank, exponent, extra precision, commas, whitespace, sign alone; preserves exact signed decimals',()=>{
++  for(const raw of ['', ' ', '1e2','NaN','Infinity','1600.01','1,000','+1','-','1.','0.00',' 1','1 '])expect(walkthroughInspectorDecimalV1(raw)).toBeNull();
++  for(const [raw,value]of [['1600.1',1600.1],['-0.1',-.1],['0',0],['1620',1620]] as const)expect(walkthroughInspectorDecimalV1(raw)).toBe(value);
++ });
++ it('builds complete basics, rejects missing/extra fields and invalid lens without mutation',()=>{
++  const raw=walkthroughInspectorRawV1(a,'basics',0)!;expect(Object.keys(raw)).toEqual(['title','eyeHeightMm','focalLengthMm','sensorWidthMm','nearClipMm']);
++  const changed=buildWalkthroughExistingShotEditV1(a,'basics',0,{...raw,eyeHeightMm:'1600.1',focalLengthMm:'28'});
++  const result=prepareExistingShotEditV1(record,changed);
++  expect(result).toEqual({kind:'changed',plan:{...plan,shots:[{...a,eyeHeightMm:1600.1,lens:{...a.lens,focalLengthMm:28}},b]}});
++  expect(buildWalkthroughExistingShotEditV1(a,'basics',0,{...raw,unexpected:'1'})).toBeNull();
++  expect(buildWalkthroughExistingShotEditV1(a,'basics',0,{title:'短い'})).toBeNull();
++  expect(prepareExistingShotEditV1(record,buildWalkthroughExistingShotEditV1(a,'basics',0,{...raw,focalLengthMm:'101'}))).toEqual({kind:'invalid'});
++  expect(prepareExistingShotEditV1(record,buildWalkthroughExistingShotEditV1(a,'basics',0,raw))).toEqual({kind:'unchanged'});
++  expect(record.plan).toEqual(plan);
++ });
++ it('only existing key value, fixed local time, mode-specific tracks and exact other fields',()=>{
++  const raw=walkthroughInspectorRawV1(a,'position',2.5)!;
++  const action=buildWalkthroughExistingShotEditV1(a,'position',2.5,{...raw,xMm:'4200.1'});
++  expect(action).toEqual({kind:'replace-key',shotId:'outside',track:'position',previousTimeSeconds:2.5,key:{timeSeconds:2.5,xMm:4200.1,yMm:16000}});
++  const result=prepareExistingShotEditV1(record,action);
++  expect(result).toEqual({kind:'changed',plan:{...plan,shots:[{...a,position:{...a.position,keys:[a.position.keys[0],{...a.position.keys[1],xMm:4200.1},a.position.keys[2]]}},b]}});
++  expect(walkthroughInspectorKeysV1(a,'yaw')).toEqual([]);expect(walkthroughInspectorRawV1(b,'target',0)).toBeNull();
++  expect(walkthroughInspectorRawV1(b,'yaw',2.5)).toEqual({degrees:'-18'});expect(walkthroughInspectorRawV1(a,'target',0)).toEqual({xMm:'4500',yMm:'11500',flMm:'1450'});
++  expect(buildWalkthroughExistingShotEditV1(a,'position',2.501,raw)).toBeNull();
++  expect(prepareExistingShotEditV1(record,{...action,key:{timeSeconds:2.6,xMm:4200,yMm:16000}})).toEqual({kind:'invalid'});
++  for(const denied of [{kind:'duration-keep-key-times',shotId:'outside',durationSeconds:5.5},{kind:'append-shot',shot:b},{kind:'remove-key',shotId:'outside',track:'position',previousTimeSeconds:2.5},{kind:'transition',shotId:'inside',transition:{kind:'hard-cut',reason:'editorial'}}])expect(prepareExistingShotEditV1(record,denied)).toEqual({kind:'invalid'});
++ });
++ it('source immutable, current never invalidated, stale never promoted by editing',()=>{
++  expect(canAcceptExistingShotEditV1(record,record)).toBe(true);
++  const stale:WalkthroughSidecarRecord={...record,sourceState:'stale',sourceIssue:'source-fingerprint-changed'};
++  const missing:WalkthroughSidecarRecord={...record,sourceState:'stale',sourceIssue:'missing-level'};
++  const unknown:WalkthroughSidecarRecord={...record,sourceState:'source-unconfirmed'};
++  expect(canAcceptExistingShotEditV1(record,stale)).toBe(false);
++  expect(canAcceptExistingShotEditV1(record,missing)).toBe(false);
++  expect(canAcceptExistingShotEditV1(stale,stale)).toBe(true);
++  expect(canAcceptExistingShotEditV1(stale,record)).toBe(false);
++  expect(canAcceptExistingShotEditV1(unknown,unknown)).toBe(true);
++  expect(canAcceptExistingShotEditV1(missing,record)).toBe(false);
++  expect(canAcceptExistingShotEditV1(record,{...record,plan:{...plan,source:{...plan.source,sha256:'b'.repeat(64)}}})).toBe(false);
++ });
++});
+diff --git a/src/lib/walkthroughShotInspectorV1.ts b/src/lib/walkthroughShotInspectorV1.ts
+new file mode 100644
+--- /dev/null
++++ b/src/lib/walkthroughShotInspectorV1.ts
+@@ -0,0 +1,54 @@
++import {applyWalkthroughPlanEditV1,type WalkthroughPlanEditV1,type WalkthroughEditTrackV1} from './walkthroughPlanEditV1';
++import type {WalkthroughPlanV1,WalkthroughShotV1} from './walkthroughPlanV1';
++import type {WalkthroughSidecarRecord} from './walkthroughSidecarSessionV1';
++
++export type WalkthroughExistingShotEditV1=Extract<WalkthroughPlanEditV1,{kind:'shot-basics'|'replace-key'}>;
++export type WalkthroughExistingShotApplyResultV1='applied'|'unchanged'|'invalid'|'source'|'stale';
++export type WalkthroughShotInspectorTrackV1='basics'|WalkthroughEditTrackV1;
++type Raw=Record<string,string>;
++type Key=WalkthroughShotV1['position']['keys'][number]|(WalkthroughShotV1['position']['keys'][number]&{flMm:number})|{timeSeconds:number;degrees:number};
++export function walkthroughInspectorKeysV1(shot:WalkthroughShotV1,track:WalkthroughShotInspectorTrackV1):readonly Key[]{
++ if(track==='position')return shot.position.keys;
++ if(track==='target'&&shot.aim.kind==='target')return shot.aim.track.keys;
++ if((track==='yaw'||track==='pitch')&&shot.aim.kind==='yaw-pitch')return shot.aim[track].keys;
++ return [];
++}
++export function walkthroughInspectorRawV1(shot:WalkthroughShotV1,track:WalkthroughShotInspectorTrackV1,time:number):Raw|null{
++ if(track==='basics')return {title:shot.title,eyeHeightMm:String(shot.eyeHeightMm),focalLengthMm:String(shot.lens.focalLengthMm),sensorWidthMm:String(shot.lens.sensorWidthMm),nearClipMm:String(shot.lens.nearClipMm)};
++ const key=walkthroughInspectorKeysV1(shot,track).find(k=>k.timeSeconds===time);
++ if(!key)return null;
++ if('degrees'in key)return {degrees:String(key.degrees)};
++ return {xMm:String(key.xMm),yMm:String(key.yMm),...('flMm'in key?{flMm:String(key.flMm)}:{})};
++}
++export function walkthroughInspectorDecimalV1(raw:string):number|null{
++ if(raw.length>16||! /^-?\d+(?:\.\d)?$/.test(raw))return null;
++ const n=Number(raw);return Number.isFinite(n)?n:null;
++}
++export function buildWalkthroughExistingShotEditV1(shot:WalkthroughShotV1,track:WalkthroughShotInspectorTrackV1,time:number,raw:Raw):WalkthroughExistingShotEditV1|null{
++ const reference=walkthroughInspectorRawV1(shot,track,time);
++ if(!reference||Object.keys(raw).length!==Object.keys(reference).length||!Object.keys(reference).every(k=>Object.hasOwn(raw,k)&&typeof raw[k]==='string'))return null;
++ const values:Record<string,number>={};
++ for(const [k,v]of Object.entries(raw)){if(k==='title')continue;const number=walkthroughInspectorDecimalV1(v);if(number===null)return null;values[k]=number;}
++ if(track==='basics')return {kind:'shot-basics',shotId:shot.id,title:raw.title,eyeHeightMm:values.eyeHeightMm,lens:{focalLengthMm:values.focalLengthMm,sensorWidthMm:values.sensorWidthMm,nearClipMm:values.nearClipMm}};
++ const key:Key=track==='position'?{timeSeconds:time,xMm:values.xMm,yMm:values.yMm}:track==='target'?{timeSeconds:time,xMm:values.xMm,yMm:values.yMm,flMm:values.flMm}:{timeSeconds:time,degrees:values.degrees};
++ return {kind:'replace-key',shotId:shot.id,track,previousTimeSeconds:time,key};
++}
++const canonical=(v:unknown):string=>JSON.stringify(v,(_k,value:unknown)=>value&&typeof value==='object'&&!Array.isArray(value)?Object.fromEntries(Object.entries(value).sort(([a],[b])=>a<b?-1:a>b?1:0)):value);
++export function prepareExistingShotEditV1(record:WalkthroughSidecarRecord,raw:unknown):{kind:'invalid'|'unchanged'}|{kind:'changed';plan:WalkthroughPlanV1}{
++ if(!raw||typeof raw!=='object')return {kind:'invalid'};
++ const action=raw as WalkthroughExistingShotEditV1;
++ if(action.kind!=='shot-basics'&&(action.kind!=='replace-key'||!action.key||action.previousTimeSeconds!==action.key.timeSeconds))return {kind:'invalid'};
++ const result=applyWalkthroughPlanEditV1(record.plan,raw);
++ if(!result.ok)return {kind:'invalid'};
++ return canonical(result.plan)===canonical(record.plan)?{kind:'unchanged'}:{kind:'changed',plan:result.plan};
++}
++/** W4a never promotes a stale editorial record or permits a current reference
++ * to become invalid through a draft. All source links remain immutable. */
++export function canAcceptExistingShotEditV1(before:WalkthroughSidecarRecord,after:WalkthroughSidecarRecord):boolean{
++ if(canonical(before.plan.source)!==canonical(after.plan.source)||after.rendererAdmission!==false)return false;
++ if(before.sourceState==='current')return after.sourceState==='current';
++ if(before.sourceState==='stale'&&before.sourceIssue==='source-fingerprint-changed'||before.sourceState==='source-unconfirmed'){
++  return after.sourceState==='source-unconfirmed'||after.sourceState==='stale'&&after.sourceIssue==='source-fingerprint-changed';
++ }
++ return false;
++}

@@ -1,0 +1,9 @@
+diff --git a/src/lib/walkthroughPlanEditV1.ts b/src/lib/walkthroughPlanEditV1.ts
+--- a/src/lib/walkthroughPlanEditV1.ts
++++ b/src/lib/walkthroughPlanEditV1.ts
+@@ -1,4 +1,4 @@
+-import {validateWalkthroughPlanV1,type WalkthroughPlanV1,type WalkthroughShotV1,type WalkthroughPlanValidationV1} from './walkthroughPlanV1';
++import {validateWalkthroughPlanV1,type WalkthroughShotV1,type WalkthroughPlanValidationV1} from './walkthroughPlanV1';
+ import {WALKTHROUGH_SIDECAR_MAX_BYTES} from './walkthroughSidecarSessionV1';
+ 
+ type Valid=Extract<WalkthroughPlanValidationV1,{ok:true}>;

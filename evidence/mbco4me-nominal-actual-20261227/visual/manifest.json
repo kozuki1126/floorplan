@@ -1,0 +1,56 @@
+{
+  "scope": "MBCO-4ME nominal visual diagnostic actual HOLD",
+  "archive": "visual-proof.zip",
+  "bytes": 854040,
+  "sha256": "52e5b8f3ca59116cb12236c872934caf9dd12d90dd676cd84cd291c8f7b95732",
+  "parts": [
+    {
+      "name": "part00.bin",
+      "offset": 0,
+      "bytes": 400000,
+      "sha256": "db0c1a5e498764fcbaa2ddcf4b63c428c7752f6d38c7e454e8e7f532c66a60ec",
+      "git": "40c155c9f31ce4a9c6a4923e8395b7dc18469240"
+    },
+    {
+      "name": "part01.bin",
+      "offset": 400000,
+      "bytes": 400000,
+      "sha256": "957cfa831e057bfa354c2493aca96f9b1e4c3c5dd4a52306bf5ffaa75d352271",
+      "git": "871cb4277c59422f7e1c81f81d2379c99a2bca79"
+    },
+    {
+      "name": "part02.bin",
+      "offset": 800000,
+      "bytes": 54040,
+      "sha256": "72d3fb6cedf878671d6d62dcc543c764951a440ab30e5f44c77603a6efb9241c",
+      "git": "c119977e6b02f9da792daaa5de668ccf8d8b2615"
+    }
+  ],
+  "files": [
+    {
+      "name": "front-right.json",
+      "sha256": "50cd7e368cc51ae4a9158a644b3f1475e0463b1b61f39a4b43d117234896e613",
+      "bytes": 493
+    },
+    {
+      "name": "front-right.png",
+      "sha256": "a56b32ac0fe0413d1b54b415c38cde36d20a3206506c9aefa4f95a2c287c38d7",
+      "bytes": 850481
+    },
+    {
+      "name": "render.log",
+      "sha256": "7ec26787c42a945e1b825a2144e90632db5de2cee2d351e314258c153bb162f3",
+      "bytes": 6685
+    },
+    {
+      "name": "review.md",
+      "sha256": "9c1b6bc1a2a7dba0d197b4d8b12428ab94c4da6ba5cb6cadc6675b7bc2805919",
+      "bytes": 2076
+    },
+    {
+      "name": "studio.py",
+      "sha256": "eb2be9a3c47c127b5546a9683077a2281315740bca0fcab0831bbfcf5ad3859f",
+      "bytes": 3051
+    }
+  ]
+}

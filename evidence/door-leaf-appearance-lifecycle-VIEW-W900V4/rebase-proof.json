@@ -1,0 +1,87 @@
+{
+  "status": "STATIC_DISJOINT_THREEWAY_ONLY_VIEW_NOT_YET_ADOPTED",
+  "ancestor": {
+    "sourceCount": 1180,
+    "sha256": "ce6b989d29fe5e48a1903cbb75e81fa2c8e91fb574ef78505ede1209429bd7f3",
+    "commit": "fbe2fa9fc10b80ee57ab6a9ea09c17b750074f30"
+  },
+  "VIEW": {
+    "sourceCount": 1181,
+    "sha256": "d4b4a065390b1aae22ce3be5dfc3596a41d659b403037e2a44f75ce0898287a9",
+    "changedPaths": [
+      "src/App.tsx",
+      "src/components/ViewPanel.tsx",
+      "src/components/ViewPanelViewingTemplatePriority.test.tsx"
+    ]
+  },
+  "door": {
+    "sourceCount": 1182,
+    "sha256": "f82a9f7f4e9d4bd582bd0f8964f4494fc6cee164f443abaead31616ff0b97a37"
+  },
+  "overlay": {
+    "sourceCount": 1183,
+    "sha256": "3ab985759283a706a8cf742d5b4ff424ed559e822283555c7636ad56520c88b6"
+  },
+  "proof": {
+    "src/App.tsx": {
+      "VIEW_ancestor_ranges": [
+        [
+          3859,
+          3858
+        ]
+      ],
+      "door_ancestor_ranges": [
+        [
+          48,
+          47
+        ],
+        [
+          1699,
+          1703
+        ],
+        [
+          2141,
+          2141
+        ]
+      ]
+    }
+  },
+  "delta": {
+    "src/App.tsx": {
+      "beforeSHA": "02c6820064cc95d096de1a2e8ae515f441f6fbe27e15403604a9ca3e6cad6bf6",
+      "afterSHA": "f377642b6ca8b2e17a1755ae38303adea8cef004d3b09490224564fc4d352172",
+      "gitBlob": "0d7a464c0365087933783d6dd49249eba93f18de"
+    },
+    "src/lib/doorLeafAppearanceV1.test.ts": {
+      "beforeSHA": null,
+      "afterSHA": "10db735588ffab7797b130556d47b2ec296857b5e80b77713838a593a8e2aa3d",
+      "gitBlob": "c123999a89956527302cc9f4673fb6f3e140c59c"
+    },
+    "src/lib/doorLeafAppearanceV1.ts": {
+      "beforeSHA": null,
+      "afterSHA": "88fe9ad115fc8a01d6c0eb872b140141decd2ed0c81d7d4e2645df91ab5b1ca5",
+      "gitBlob": "da551d511b90ff1cae8c2b40b4af403a37e4b3bc"
+    },
+    "src/lib/storage.ts": {
+      "beforeSHA": "5542ddc79a41a4fa9c9ef7d7222808e31c7d428e205b1082fbc2cf64db802223",
+      "afterSHA": "8c776676808342338a71e11ef0aca53b1fb5854446c74830e90114c7553dcddb",
+      "gitBlob": "62f5a8e244bc31dba8efc445258f5de57dc5fd2b"
+    },
+    "src/lib/zoneArchitectureSync.test.ts": {
+      "beforeSHA": "363d3637318631fe13af0f827261f97cab0b6151f46c4af605f81484a5acb3f9",
+      "afterSHA": "3d53503cd5e150ed4018aa903243eae29198eb4a5555814ee3b02923bd13219a",
+      "gitBlob": "db151e819dbda0e5601c99d4ab130e092cd9f505"
+    },
+    "src/lib/zoneArchitectureSync.ts": {
+      "beforeSHA": "2de4f2709538601b1e8e69a545cbe52dd42aebb95f855f2678659daf872dcb7a",
+      "afterSHA": "f3e3845b1b08a55c912d8f7eded61e69056eacdbf1ef46cc51e9c767ba2bd785",
+      "gitBlob": "8245dd6b7532d1255868b314435f22e56bfb934d"
+    },
+    "src/types.ts": {
+      "beforeSHA": "5faa5f255be5cac7ece8cac9c3204731c50a03cd0e1cc6f69bf4e5227d1e2f02",
+      "afterSHA": "077ac129f417fe101aa5eb1151ede4ac3ac4149e49bb57ab1c092c8442491a54",
+      "gitBlob": "3d5876fa9f7a9c81c97f65ea2f2f2e1edb323123"
+    }
+  },
+  "noRuntimeTest": true
+}
