@@ -1,0 +1,178 @@
+{
+  "status": "CONDITIONAL_STATIC_DISJOINT_THREEWAY_ONLY",
+  "baseStage": "/tmp/w900-isolated-CG-v4-source",
+  "baseSource": {
+    "count": 1180,
+    "sha256": "ce6b989d29fe5e48a1903cbb75e81fa2c8e91fb574ef78505ede1209429bd7f3"
+  },
+  "ancestorCommit": "65c1791826e0bbd1c36a5bad84b8d028783979af",
+  "ancestorSource": {
+    "count": 1177,
+    "sha256": "41688f55d3245c960517f5b46cd753b46a6fc089e132ac5a0e0a2006c1ff6fc3"
+  },
+  "overlaySource": {
+    "count": 1182,
+    "sha256": "f82a9f7f4e9d4bd582bd0f8964f4494fc6cee164f443abaead31616ff0b97a37"
+  },
+  "disjointLineProof": {
+    "src/lib/storage.ts": {
+      "W900_ancestor_ranges": [
+        [
+          11,
+          10
+        ],
+        [
+          57,
+          57
+        ],
+        [
+          248,
+          247
+        ],
+        [
+          326,
+          325
+        ]
+      ],
+      "door_ancestor_ranges": [
+        [
+          50,
+          49
+        ],
+        [
+          102,
+          101
+        ],
+        [
+          131,
+          131
+        ],
+        [
+          298,
+          298
+        ],
+        [
+          709,
+          708
+        ],
+        [
+          726,
+          725
+        ]
+      ]
+    },
+    "src/types.ts": {
+      "W900_ancestor_ranges": [
+        [
+          381,
+          380
+        ]
+      ],
+      "door_ancestor_ranges": [
+        [
+          229,
+          228
+        ],
+        [
+          246,
+          245
+        ]
+      ]
+    }
+  },
+  "rendererRebaseAssessment": {
+    "status": "DISJOINT_STATIC_REBASE_FEASIBLE_NOT_MATERIALIZED_NOT_TESTED",
+    "ancestorSHA": "e3b337182d869bb10929efddba6e7c623832a54ca3c30bda36fc0a8b3ae0ede5",
+    "W900SHA": "d1cde0400efafae2cad5703689f16c965e81beb529478747c0ba37562e03610a",
+    "priorRendererSHA": "e4a59bb3efdd5dbe95b27f03879e9854df115195cd30c91a1bbe8b73bc50b534",
+    "hypotheticalMergeSHA": "5389108f9e8ceb1ebee956ba0a2b3a11d1f8b6efeb18ad5ecf02c49ae8f2e1eb",
+    "lineProof": {
+      "W900_ancestor_ranges": [
+        [
+          57,
+          56
+        ],
+        [
+          2919,
+          2918
+        ],
+        [
+          19616,
+          19615
+        ],
+        [
+          19988,
+          19987
+        ],
+        [
+          22145,
+          22144
+        ]
+      ],
+      "door_ancestor_ranges": [
+        [
+          63,
+          62
+        ],
+        [
+          17264,
+          17264
+        ],
+        [
+          17270,
+          17270
+        ],
+        [
+          17276,
+          17275
+        ],
+        [
+          17296,
+          17296
+        ],
+        [
+          17301,
+          17300
+        ]
+      ]
+    },
+    "scope": "only after lifecycle actual/adoption and fresh source pins, tests/build/public/raw/visual gates; no renderer source output or branch changes"
+  },
+  "delta": {
+    "src/App.tsx": {
+      "beforeSHA": "7615628fb8d5b71a34972732cd7fa56e550721e35406bcc3495321bee3d467d7",
+      "afterSHA": "ed9809547f3967b6010d10589f35b49b2e9eb91625a606d4fa0997444f535c41",
+      "gitBlob": "5be8c40973aa8c867ac176ff16456a98acccd24b"
+    },
+    "src/lib/doorLeafAppearanceV1.test.ts": {
+      "beforeSHA": null,
+      "afterSHA": "10db735588ffab7797b130556d47b2ec296857b5e80b77713838a593a8e2aa3d",
+      "gitBlob": "c123999a89956527302cc9f4673fb6f3e140c59c"
+    },
+    "src/lib/doorLeafAppearanceV1.ts": {
+      "beforeSHA": null,
+      "afterSHA": "88fe9ad115fc8a01d6c0eb872b140141decd2ed0c81d7d4e2645df91ab5b1ca5",
+      "gitBlob": "da551d511b90ff1cae8c2b40b4af403a37e4b3bc"
+    },
+    "src/lib/storage.ts": {
+      "beforeSHA": "5542ddc79a41a4fa9c9ef7d7222808e31c7d428e205b1082fbc2cf64db802223",
+      "afterSHA": "8c776676808342338a71e11ef0aca53b1fb5854446c74830e90114c7553dcddb",
+      "gitBlob": "62f5a8e244bc31dba8efc445258f5de57dc5fd2b"
+    },
+    "src/lib/zoneArchitectureSync.test.ts": {
+      "beforeSHA": "363d3637318631fe13af0f827261f97cab0b6151f46c4af605f81484a5acb3f9",
+      "afterSHA": "3d53503cd5e150ed4018aa903243eae29198eb4a5555814ee3b02923bd13219a",
+      "gitBlob": "db151e819dbda0e5601c99d4ab130e092cd9f505"
+    },
+    "src/lib/zoneArchitectureSync.ts": {
+      "beforeSHA": "2de4f2709538601b1e8e69a545cbe52dd42aebb95f855f2678659daf872dcb7a",
+      "afterSHA": "f3e3845b1b08a55c912d8f7eded61e69056eacdbf1ef46cc51e9c767ba2bd785",
+      "gitBlob": "8245dd6b7532d1255868b314435f22e56bfb934d"
+    },
+    "src/types.ts": {
+      "beforeSHA": "5faa5f255be5cac7ece8cac9c3204731c50a03cd0e1cc6f69bf4e5227d1e2f02",
+      "afterSHA": "077ac129f417fe101aa5eb1151ede4ac3ac4149e49bb57ab1c092c8442491a54",
+      "gitBlob": "3d5876fa9f7a9c81c97f65ea2f2f2e1edb323123"
+    }
+  }
+}
