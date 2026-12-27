@@ -1,0 +1,49 @@
+{
+  "status": "PASS_PUBLIC_PASSIVE_CEILING_ONLY",
+  "actualArmChecks": {
+    "A0": 53,
+    "B": 93,
+    "A1": 53
+  },
+  "crossArmRawExact": [
+    "baseline.json",
+    "before.json",
+    "before.svg",
+    "before.dxf",
+    "before.fixtures.csv",
+    "before.zones.csv",
+    "before.specifications.csv",
+    "ordinary.glb",
+    "cg-legacy.glb",
+    "cg-omit.glb",
+    "ordinary-after.glb",
+    "after.json",
+    "after.svg",
+    "after.dxf",
+    "after.fixtures.csv",
+    "after.zones.csv",
+    "after.specifications.csv"
+  ],
+  "raw": {
+    "status": "PASS_RAW_PASSIVE_CEILING_ONLY",
+    "legacySha256": "6782ae7ed6a2d078a909d5c4643b121db113d3b051bd04253dc61006e9e5a663",
+    "passiveSha256": "1593ccd952fce728b85a55b1a26e87dd313da276b97ef4587b5687a7375e6ffc",
+    "ordinarySha256": "ecf4660910dd8819944d9b94ee08589304758d0c783dd23715d7ed2c3872a562",
+    "sourceSha256": "56557e6d7ec132e4b7744a74bdb7d9809b0d6b497296b19385f3abde2b19d8e7",
+    "binSha256": "5e76d271f20519f28ea2beec3370c5797085bcf832c620b53180aba720f20508",
+    "node": 847,
+    "material": 181,
+    "fixtureCount": 40,
+    "evidence": {
+      "policy": "passive-registered-white",
+      "changedCeilingIds": [
+        "ceiling-fictional-cafe-morning-light-reference-v1"
+      ],
+      "untouchedCeilingIds": []
+    }
+  },
+  "sourceActualSavedSha256": "be91ffd6192d4b83e041db03e19695dab963005b0f04e47198fd5d896b1d9793",
+  "appMaterialAndGeometryOnly": true,
+  "visual": false,
+  "rendererGuide": false
+}
