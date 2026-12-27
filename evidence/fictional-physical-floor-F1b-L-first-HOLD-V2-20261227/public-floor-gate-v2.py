@@ -1,0 +1,199 @@
+"""F1b public source/physical floor gate. Strict pins, no automatic retries. No browser launch until explicit root grant."""
+import argparse,copy,functools,hashlib,http.server,json,re,socketserver,threading,traceback
+from pathlib import Path
+from playwright.sync_api import sync_playwright,expect
+BASE=(1180,'ce6b989d29fe5e48a1903cbb75e81fa2c8e91fb574ef78505ede1209429bd7f3')
+CANDIDATE=(1190,'fb468df28cf1c06e679e8ab792c28e4ff10157dfd8c786fd04c2d7905bc759a3')
+DATA=(318,'7f054abdbcabb0e3f5ac7cb02081b0e17832f07088fea8a8676c894384c2b168')
+ADIST=(7,'dcc95878df96c63375c3c0f2ecfd9cd6152f5ca784e6060f08e6d5c45ed7e4c6')
+AINDEX='0f68318f1513eeea4dc3a7f393f3a33255b0e23a4f877801912f2364bbc1edcf'
+BDIST=(7,'2e7953b4e8f090d84f36e454d956cc89978777e541f041d0fcc8944d70cbcfd8')
+BINDEX='c16efc28f6a6fa3fc6be3c9a70c265517be92ad26ba7beb283dc3c96695446e4'
+CHROME='78af8b346e62fd075f14f898754c867a217302095cac0efb5560f9307aff3121'
+ORIGINAL_SHA='e95789f17a4b1c99762decba0dc460683cb89130fa88758569343e4a370fd2b7'
+OWNER='finish-fictional-cafe-kitchen-reference-v1';ZONE='zone-fictional-cafe-morning-light-kitchen'
+POLY=[{'xMm':0,'yMm':0},{'xMm':9000,'yMm':0},{'xMm':9000,'yMm':3250},{'xMm':0,'yMm':3250}]
+ASSIGNMENT={'schemaVersion':1,'coordinateUnit':'mm','regions':[{'id':OWNER,'levelId':'level_ground','footprintRegionId':'fpr_1xsxb8klk52xk','polygonMm':POLY,'material':{'kind':'procedural','preset':'dark-tile'},'origin':{'kind':'zone-copy','zoneId':ZONE,'snapshotPolygonMm':POLY}}]}
+NORMAL={'json':'JSON プロジェクト保存','svg':'SVG図面','dxf':'DXF','fixtures.csv':'什器表CSV','zones.csv':'面積表CSV','specifications.csv':'仕様根拠CSV'}
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def inv(root,groups):
+ m={str(p.relative_to(root)):sha(p)for g in groups.split('/')for p in(root/g).rglob('*')if p.is_file()}
+ return len(m),hashlib.sha256(json.dumps(m,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+def norm(d):return {k:v for k,v in d.items()if k!='updatedAt'}
+def write_json(path,d):path.write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\n')
+def build_inputs(original,out):
+ d=json.loads(original.read_bytes());assert 'floorFinishRegionsV1'not in d['project'] and d['project']['floorFinish']=='oak'
+ assert len(d['fixtures'])==30 and len(d['zones'])==7 and not d['verticalConnections'] and not d['ceilings']
+ z=next(z for z in d['zones']if z['id']==ZONE);assert (z['x'],z['y'],z['width'],z['depth'])==(0,0,9,3.25)
+ assert d['project']['footprint']['base']['regions'][0]['id']=='fpr_1xsxb8klk52xk'
+ c=copy.deepcopy(d);c['project']['floorFinishRegionsV1']=copy.deepcopy(ASSIGNMENT)
+ neg=copy.deepcopy(c);row=copy.deepcopy(neg['project']['floorFinishRegionsV1']['regions'][0]);row['id']='overlap-negative';neg['project']['floorFinishRegionsV1']['regions'].append(row)
+ miss=copy.deepcopy(c);miss['project']['floorFinishRegionsV1']['regions'][0]['material']={'kind':'registered-floor','materialId':'missing-negative'}
+ unsupported=copy.deepcopy(c);assert any(m['id']=='mat_floor_oak'and m['category']=='floor'for m in c['materials'])
+ unsupported['project']['floorFinishRegionsV1']['regions'][0]['material']={'kind':'registered-floor','materialId':'mat_floor_oak'}
+ docs={'C':c,'NEG-overlap':neg,'NEG-missing':miss,'NEG-unsupported':unsupported};paths={'original':original}
+ for key,doc in docs.items():
+  p=out/(key+'-input.json');write_json(p,doc);paths[key]=p
+ return d,docs,paths
+def main():
+ p=argparse.ArgumentParser()
+ for k in ['root','original','chromium','out']:p.add_argument('--'+k,type=Path,required=True)
+ p.add_argument('--arm',choices=['L','A','B','C'],required=True);p.add_argument('--width',type=int,choices=[1440,390,320],required=True)
+ p.add_argument('--lifecycle-receipt',type=Path);a=p.parse_args()
+ assert a.out.resolve().is_relative_to(Path('/tmp'))and not a.out.exists() and sha(a.chromium)==CHROME and sha(a.original)==ORIGINAL_SHA
+ assert a.arm=='L'or a.width==1440,'raw artifacts desktop first'
+ expected=dict(source=BASE if a.arm=='A'else CANDIDATE,data=DATA,dist=ADIST if a.arm=='A'else BDIST,index=AINDEX if a.arm=='A'else BINDEX)
+ pins=lambda:dict(source=inv(a.root,'src'),data=inv(a.root,'assets/public/scripts'),dist=inv(a.root,'dist'),index=sha(a.root/'dist/index.html'))
+ def comparable_pins(v):return json.loads(json.dumps(v))
+ assert pins()==expected
+ a.out.mkdir();original,docs,inputs=build_inputs(a.original,a.out)
+ input_hash={k:sha(v)for k,v in inputs.items()}
+ if a.arm!='L':
+  assert a.lifecycle_receipt and a.lifecycle_receipt.is_file()
+  lifecycle=json.loads(a.lifecycle_receipt.read_bytes())
+  assert lifecycle['terminal']=='PASS_F05_PUBLIC_LIFECYCLE'and lifecycle['arm']=='L'and lifecycle['width']==1440 and lifecycle['pins']==comparable_pins(dict(source=CANDIDATE,data=DATA,dist=BDIST,index=BINDEX)) and lifecycle['inputs']==input_hash
+  assert all(x['pass']for x in lifecycle['checks'])and not lifecycle['errors']
+ r={'terminal':'HOLD','arm':a.arm,'width':a.width,'pins':expected,'inputs':input_hash,'checks':[],'screens':{},'downloads':{},'errors':[],'lifecycleReceiptSHA':sha(a.lifecycle_receipt)if a.lifecycle_receipt else None}
+ def persist():write_json(a.out/'report.json',r)
+ def ck(n,v):r['checks'].append({'name':n,'pass':bool(v)});persist();assert v,n
+ class H(http.server.SimpleHTTPRequestHandler):
+  def log_message(self,*_):pass
+ srv=socketserver.TCPServer(('127.0.0.1',0),functools.partial(H,directory=str(a.root/'dist')));threading.Thread(target=srv.serve_forever,daemon=True).start();url='http://127.0.0.1:'+str(srv.server_address[1])
+ try:
+  with sync_playwright()as pw:
+   args=['--no-sandbox','--disable-dev-shm-usage']+(['--disable-gpu','--disable-webgl']if a.arm=='L'else['--use-angle=swiftshader','--enable-unsafe-swiftshader'])
+   br=pw.chromium.launch(executable_path=str(a.chromium),headless=True,args=args)
+   ctx=br.new_context(viewport={'width':a.width,'height':900 if a.width==1440 else 844 if a.width==390 else 800},device_scale_factor=1,has_touch=a.width<800,accept_downloads=True)
+   ctx.route('**/*',lambda rt:rt.continue_()if rt.request.url.startswith((url+'/','blob:','data:'))else rt.abort())
+   pg=ctx.new_page();pg.set_default_timeout(22000);pg.clock.set_fixed_time('2026-12-26T04:35:00.000Z');pg.on('pageerror',lambda e:r['errors'].append(str(e)))
+   dl_events=[];pg.on('download',lambda d:dl_events.append(d.suggested_filename))
+   r['engine']={'version':br.version,'launchArgs':args}
+   def btn(n):return pg.get_by_role('button',name=n,exact=True)
+   def close():
+    for cls,label in [('.sidebar','条件パネルを閉じる'),('.right-panel','編集パネルを閉じる')]:
+     q=pg.locator(cls+'[role="dialog"]')
+     if q.count()and q.is_visible():q.get_by_role('button',name=label,exact=True).click();expect(q).to_be_hidden();pg.locator('.panel-scrim').wait_for(state='hidden')
+   def right(tab):
+    q=pg.locator('.right-panel')
+    if not q.is_visible():close();btn('編集パネルを開く').click();expect(q).to_be_visible()
+    q.get_by_role('tab',name=tab,exact=True).click();return q
+   def left():
+    q=pg.locator('.sidebar')
+    if not q.is_visible():close();btn('条件パネルを開く').click();expect(q).to_be_visible()
+    return q
+   def building():
+    q=left().locator('[data-role="project-building-summary"]')
+    if q.get_attribute('open')is None:q.locator('summary').click()
+    expect(q).to_have_attribute('open','');return q
+   def screen(n):
+    path=a.out/(n+'.png');pg.screenshot(path=str(path),timeout=30000);r['screens'][n]={'sha256':sha(path),'bytes':path.stat().st_size};persist()
+   def download(target,name,glb=False):
+    with pg.expect_download(timeout=120000 if glb else 65000)as event:target.click()
+    path=a.out/name;event.value.save_as(str(path));assert path.stat().st_size>0
+    r['downloads'][name]={'sha256':sha(path),'bytes':path.stat().st_size,'suggested':event.value.suggested_filename};persist()
+    if glb:ck(name+' GLB2',path.read_bytes()[:8]==b'glTF\x02\x00\x00\x00')
+    return path
+   def ordinary_target(key):
+    label='GLB 3Dモデル'if key=='glb'else NORMAL[key]
+    q=right('出力').locator('[data-role="standard-plan-exports"]').get_by_role('button',name=re.compile('^'+re.escape(label)))
+    expect(q).to_have_count(1);return q
+   def dl(key,prefix):
+    path=download(ordinary_target(key),prefix+'.'+key,key=='glb')
+    if key=='glb':ck(prefix+' ordinary suffix','_CG_'not in r['downloads'][path.name]['suggested'])
+    close();return path
+   def six(prefix):return {k:dl(k,prefix)for k in NORMAL}
+   def saved(prefix):return json.loads(dl('json',prefix).read_bytes())
+   def eqsrc(label,d,want):ck(label,norm(d)==norm(want))
+   def await_autosave(want,label):
+    pg.wait_for_function("""want=>{const raw=localStorage.getItem('floorplan.autosave.v4');if(!raw)return false;const norm=x=>Array.isArray(x)?x.map(norm):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,norm(x[k])])):x;const d=JSON.parse(raw);delete d.updatedAt;return JSON.stringify(norm(d))===JSON.stringify(norm(want));}""",arg=norm(want),timeout=20000)
+    d=pg.evaluate("JSON.parse(localStorage.getItem('floorplan.autosave.v4'))");eqsrc(label,d,want);write_json(a.out/(label+'.json'),d)
+   def import_key(key,invalid=False):
+    q=right('出力');q.locator('input[type=file][accept*="json"]').set_input_files(str(inputs[key]))
+    if invalid:
+     expect(q.get_by_role('alert')).to_have_text('読み込みに失敗: 対応していない形式です')
+     ck(key+' no replacement confirmation',btn('読み込んで置き換える').count()==0);screen(key+'-rejected')
+    else:
+     btn('読み込んで置き換える').click();expect(q.get_by_role('status').filter(has_text='読み込みました')).to_be_visible()
+    close()
+   def cg_target(policy):
+    q=right('出力').locator('[data-role="cg-glb-disclosure"]');expect(q).to_have_count(1)
+    if q.get_attribute('open')is None:q.locator('summary').click()
+    expect(q).to_have_attribute('open','');q.get_by_role('combobox',name='CG用GLBの天井方針',exact=True).select_option(policy)
+    return q.get_by_role('button',name='CG用GLBを書き出す',exact=True)
+   def cg(policy,prefix):
+    target=cg_target(policy);screen(prefix+'-control');path=download(target,prefix+'.glb',True)
+    ck(prefix+' suffix',r['downloads'][path.name]['suggested'].endswith('_CG_'+policy+'.glb'));close();return path
+   def reject_floor(label):
+    dialog=pg.get_by_role('dialog').filter(has_text='個別床仕上げを保持できません');expect(dialog).to_be_visible();screen(label);dialog.get_by_role('button',name='閉じる',exact=True).click();close()
+   def undo(label,want):
+    btn('元に戻す').click();eqsrc(label,saved(label),want)
+   def redo(label,want):
+    btn('やり直す').click();eqsrc(label,saved(label),want)
+   try:
+    pg.goto(url+'/',wait_until='domcontentloaded');pg.evaluate('document.fonts.ready')
+    import_key('C'if a.arm in ('L','C')else'original')
+    pg.locator('button[data-group-value="plan"]').click();btn('図面全体を表示').click();screen('01-import')
+    want=docs['C']if a.arm in ('L','C')else original
+    baseline=saved('baseline');eqsrc('exact normalized import',baseline,want)
+    if a.arm=='L':
+     await_autosave(baseline,'autosave-initial')
+     q=building();q.locator('select[data-project-field="floorFinish"]').select_option('concrete');close()
+     changed=copy.deepcopy(baseline);changed['project']['floorFinish']='concrete'
+     eqsrc('global fallback only changes',saved('fallback-changed'),changed)
+     undo('fallback-undo',baseline);redo('fallback-redo',changed);undo('fallback-restored',baseline)
+     q=building();q.locator('input[data-project-field="frontage"]').fill('8.999');reject_floor('shell-shrink-rejected')
+     eqsrc('rejected shell unchanged',saved('shell-after-reject'),baseline)
+     q=right('表示');q.get_by_role('button',name='階を追加',exact=True).click();reject_floor('level-add-rejected')
+     eqsrc('rejected level unchanged',saved('level-after-reject'),baseline)
+     q=left();q.locator('[data-zone-id="'+ZONE+'"]').click();close()
+     q=right('編集');zoneDepth=q.get_by_text('奥行',exact=True).locator('..').locator('input');expect(zoneDepth).to_have_count(1);zoneDepth.fill('3.2');zoneDepth.press('Enter');close()
+     moved=saved('zone-moved');z=next(x for x in moved['zones']if x['id']==ZONE)
+     ck('zone source changed not floor polygon',z['depth']==3.2 and moved['project']['floorFinishRegionsV1']==ASSIGNMENT)
+     undo('zone-undo',baseline)
+     # F0.5 shell drag local invalid and pointercancel. No project mutation through deferred draft.
+     toggle=pg.locator('[data-shell-edit-toggle="true"]');toggle.click()
+     handle=pg.locator('[data-shell-vertex="0"]');expect(handle).to_be_visible()
+     box=handle.bounding_box();assert box;cx=box['x']+box['width']/2;cy=box['y']+box['height']/2
+     pg.mouse.move(cx,cy);pg.mouse.down();pg.mouse.move(cx+30,cy+20,steps=4);pg.mouse.up()
+     reject=pg.get_by_role('dialog').filter(has_text='外形変更を取り消しました');expect(reject).to_be_visible();screen('invalid-drag-rejected');reject.get_by_role('button',name='閉じる',exact=True).click()
+     eqsrc('invalid drag unchanged',saved('after-invalid-drag'),baseline)
+     # Select same actual handle, send pointercancel to captured SVG; no hidden restore/new commit.
+     box=handle.bounding_box();assert box;cx=box['x']+box['width']/2;cy=box['y']+box['height']/2
+     pg.mouse.move(cx,cy);pg.mouse.down();pg.mouse.move(cx+20,cy+15,steps=2)
+     svg=handle.locator('xpath=ancestor::*[local-name()="svg"][1]')
+     expect(svg).to_have_count(1)
+     ck('pointercancel unique SVG ancestor witness',svg.evaluate("(el)=>el.localName==='svg'&&Array.from(el.querySelectorAll('[data-shell-vertex]')).some(x=>x.getAttribute('data-shell-vertex')==='0')"))
+     svg.dispatch_event('pointercancel',{'pointerId':1,'pointerType':'mouse','bubbles':True})
+     ck('synthetic pointercancel dispatched on actual SVG',True);pg.mouse.up()
+     eqsrc('pointercancel unchanged',saved('after-cancel'),baseline);toggle.click()
+     for key in ('NEG-overlap','NEG-missing'):
+      import_key(key,True);eqsrc(key+' kept current source',saved(key+'-after'),baseline)
+     await_autosave(baseline,'autosave-final');pg.reload(wait_until='domcontentloaded');pg.evaluate('document.fonts.ready');eqsrc('reload persisted exact source',saved('reload'),baseline)
+     ck('source field retained and no invented costs/geometry',baseline['project']['floorFinishRegionsV1']==ASSIGNMENT)
+     r['terminal']='PASS_F05_PUBLIC_LIFECYCLE'
+    else:
+     before=six('before');ordinary=dl('glb','ordinary')
+     cg('include-registered','cg-include');cg('omit-cutaway','cg-omit')
+     ck('ordinary raw stable after CG',sha(dl('glb','ordinary-after'))==sha(ordinary))
+     after=six('after')
+     for k in NORMAL:ck('same session ordinary '+k,sha(before[k])==sha(after[k]))
+     if a.arm=='C':
+      import_key('NEG-unsupported');eqsrc('registered reference valid source but unsupported renderer',saved('unsupported-import'),docs['NEG-unsupported'])
+      for label in ('ordinary','cg'):
+       target=ordinary_target('glb')if label=='ordinary'else cg_target('include-registered')
+       count=len(dl_events);target.click();q=right('出力');message='GLB 3Dモデルの書き出しに失敗'if label=='ordinary'else'CG用GLB（計画色なし）の書き出しに失敗';alert=q.get_by_role('alert').filter(has_text=message)
+       expect(alert).to_contain_text('個別床仕上げ',timeout=120000);screen('unsupported-'+label)
+       ck('unsupported '+label+' no download',len(dl_events)==count);close()
+      eqsrc('unsupported source retained, no hidden fallback',saved('unsupported-after'),docs['NEG-unsupported'])
+      import_key('original');eqsrc('legacy source explicitly restored',saved('restored-baseline'),original)
+      six('restored');dl('glb','restored-ordinary');cg('include-registered','restored-cg-include');cg('omit-cutaway','restored-cg-omit')
+     r['terminal']='PASS_PUBLIC_DOWNLOADS_RAW_COMPARE_PENDING'
+    ck('source/data/build unchanged',pins()==expected);ck('input hashes unchanged',{k:sha(v)for k,v in inputs.items()}==input_hash);ck('no uncaught browser errors',not r['errors']);screen('final')
+   except Exception as exc:
+    r['terminal']='HOLD';r['failure']=str(exc);r['traceback']=traceback.format_exc()
+    try:screen('HOLD-actual-screen')
+    except Exception:pass
+   finally:persist();ctx.close();br.close()
+ finally:srv.shutdown();srv.server_close()
+ print(json.dumps({'terminal':r['terminal'],'checks':len(r['checks']),'out':str(a.out)},ensure_ascii=False));raise SystemExit(1 if r['terminal']=='HOLD'else 0)
+if __name__=='__main__':main()

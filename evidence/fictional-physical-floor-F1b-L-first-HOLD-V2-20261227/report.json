@@ -1,0 +1,160 @@
+{
+  "terminal": "HOLD",
+  "arm": "L",
+  "width": 1440,
+  "pins": {
+    "source": [
+      1190,
+      "fb468df28cf1c06e679e8ab792c28e4ff10157dfd8c786fd04c2d7905bc759a3"
+    ],
+    "data": [
+      318,
+      "7f054abdbcabb0e3f5ac7cb02081b0e17832f07088fea8a8676c894384c2b168"
+    ],
+    "dist": [
+      7,
+      "2e7953b4e8f090d84f36e454d956cc89978777e541f041d0fcc8944d70cbcfd8"
+    ],
+    "index": "c16efc28f6a6fa3fc6be3c9a70c265517be92ad26ba7beb283dc3c96695446e4"
+  },
+  "inputs": {
+    "original": "e95789f17a4b1c99762decba0dc460683cb89130fa88758569343e4a370fd2b7",
+    "C": "fd07f9aa3aa68ae50cb82968c710f7504690b552a92fecad0089de25612d46fa",
+    "NEG-overlap": "0c9f9e46c38ed745c246156f9230ba4d6bf757ec951c64df5f2f08468aca463a",
+    "NEG-missing": "70f9d2c385936241eae57f59ceb909217f73f1b71773d8e99b67cf816299b80e",
+    "NEG-unsupported": "0b295305a9a8498ac896e9dc9658cc649ffa75c42f371829563c90b3d507744a"
+  },
+  "checks": [
+    {
+      "name": "exact normalized import",
+      "pass": true
+    },
+    {
+      "name": "autosave-initial",
+      "pass": true
+    },
+    {
+      "name": "global fallback only changes",
+      "pass": true
+    },
+    {
+      "name": "fallback-undo",
+      "pass": true
+    },
+    {
+      "name": "fallback-redo",
+      "pass": true
+    },
+    {
+      "name": "fallback-restored",
+      "pass": true
+    },
+    {
+      "name": "rejected shell unchanged",
+      "pass": true
+    },
+    {
+      "name": "rejected level unchanged",
+      "pass": true
+    },
+    {
+      "name": "zone source changed not floor polygon",
+      "pass": true
+    },
+    {
+      "name": "zone-undo",
+      "pass": true
+    },
+    {
+      "name": "invalid drag unchanged",
+      "pass": true
+    }
+  ],
+  "screens": {
+    "01-import": {
+      "sha256": "ac07cae8fa3bd89b7c1d4e0775b1455669fb30cc7b400f5947be4041d5c487d7",
+      "bytes": 326327
+    },
+    "shell-shrink-rejected": {
+      "sha256": "635e5bcd519f6a8085e4a3d33eb9c6eab9205e2c682500e398d9ab576532d204",
+      "bytes": 341601
+    },
+    "level-add-rejected": {
+      "sha256": "5063970bf97f1ae44ddadff964abefedb279ad8f104a99302ba75c32f39048eb",
+      "bytes": 344719
+    },
+    "invalid-drag-rejected": {
+      "sha256": "87b0d416511350e8362d40faecd05a9e2cfbef4a8727a277e6a5ebc7ba132b47",
+      "bytes": 344346
+    },
+    "HOLD-actual-screen": {
+      "sha256": "65af1de2a6bfd6f13e4173975886ae674980aa059ac6b21c14dcd344162528a3",
+      "bytes": 340348
+    }
+  },
+  "downloads": {
+    "baseline.json": {
+      "sha256": "289ce6d6bf009c3f300c9d8f4e16ce36b4ce83d773f6a56d78ac930d4e14e54b",
+      "bytes": 57727,
+      "suggested": "架空店舗｜朝灯珈琲_Morning_Light_2026-12-26.json"
+    },
+    "fallback-changed.json": {
+      "sha256": "fd5802954c4cf0b7cbf9084ad6fb9157d30a2ebe670fc78a8e37e6db681ff0f8",
+      "bytes": 57732,
+      "suggested": "架空店舗｜朝灯珈琲_Morning_Light_2026-12-26.json"
+    },
+    "fallback-undo.json": {
+      "sha256": "289ce6d6bf009c3f300c9d8f4e16ce36b4ce83d773f6a56d78ac930d4e14e54b",
+      "bytes": 57727,
+      "suggested": "架空店舗｜朝灯珈琲_Morning_Light_2026-12-26.json"
+    },
+    "fallback-redo.json": {
+      "sha256": "fd5802954c4cf0b7cbf9084ad6fb9157d30a2ebe670fc78a8e37e6db681ff0f8",
+      "bytes": 57732,
+      "suggested": "架空店舗｜朝灯珈琲_Morning_Light_2026-12-26.json"
+    },
+    "fallback-restored.json": {
+      "sha256": "289ce6d6bf009c3f300c9d8f4e16ce36b4ce83d773f6a56d78ac930d4e14e54b",
+      "bytes": 57727,
+      "suggested": "架空店舗｜朝灯珈琲_Morning_Light_2026-12-26.json"
+    },
+    "shell-after-reject.json": {
+      "sha256": "289ce6d6bf009c3f300c9d8f4e16ce36b4ce83d773f6a56d78ac930d4e14e54b",
+      "bytes": 57727,
+      "suggested": "架空店舗｜朝灯珈琲_Morning_Light_2026-12-26.json"
+    },
+    "level-after-reject.json": {
+      "sha256": "289ce6d6bf009c3f300c9d8f4e16ce36b4ce83d773f6a56d78ac930d4e14e54b",
+      "bytes": 57727,
+      "suggested": "架空店舗｜朝灯珈琲_Morning_Light_2026-12-26.json"
+    },
+    "zone-moved.json": {
+      "sha256": "b86adf2f3028d1c73a250fbd1662bd5932a91a8614377d0a95a221adf2857e0a",
+      "bytes": 57726,
+      "suggested": "架空店舗｜朝灯珈琲_Morning_Light_2026-12-26.json"
+    },
+    "zone-undo.json": {
+      "sha256": "289ce6d6bf009c3f300c9d8f4e16ce36b4ce83d773f6a56d78ac930d4e14e54b",
+      "bytes": 57727,
+      "suggested": "架空店舗｜朝灯珈琲_Morning_Light_2026-12-26.json"
+    },
+    "after-invalid-drag.json": {
+      "sha256": "289ce6d6bf009c3f300c9d8f4e16ce36b4ce83d773f6a56d78ac930d4e14e54b",
+      "bytes": 57727,
+      "suggested": "架空店舗｜朝灯珈琲_Morning_Light_2026-12-26.json"
+    }
+  },
+  "errors": [],
+  "lifecycleReceiptSHA": null,
+  "engine": {
+    "version": "158.0.8127.0",
+    "launchArgs": [
+      "--no-sandbox",
+      "--disable-dev-shm-usage",
+      "--disable-gpu",
+      "--disable-webgl"
+    ]
+  },
+  "failure": "Locator.dispatch_event: Timeout 22000ms exceeded.\nCall log:\n  - waiting for locator(\"[data-shell-vertex=\\\"0\\\"]\").locator(\"xpath=ancestor::svg[1]\")\n",
+  "traceback": "Traceback (most recent call last):\n  File \"/tmp/f1b-public-gate/public-floor-gate.py\", line 163, in main\n    svg=handle.locator('xpath=ancestor::svg[1]');svg.dispatch_event('pointercancel',{'pointerId':1,'pointerType':'mouse','bubbles':True});pg.mouse.up()\n                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/sync_api/_generated.py\", line 18037, in dispatch_event\n    self._sync(\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_sync_base.py\", line 115, in _sync\n    return task.result()\n           ^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_locator.py\", line 190, in dispatch_event\n    return await self._frame.dispatch_event(self._selector, strict=True, **params)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_frame.py\", line 445, in dispatch_event\n    await self._channel.send(\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py\", line 76, in send\n    return await self._connection.wrap_api_call(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py\", line 632, in wrap_api_call\n    raise rewrite_error(error, f\"{parsed_st['apiName']}: {error}\") from None\nplaywright._impl._errors.TimeoutError: Locator.dispatch_event: Timeout 22000ms exceeded.\nCall log:\n  - waiting for locator(\"[data-shell-vertex=\\\"0\\\"]\").locator(\"xpath=ancestor::svg[1]\")\n\n"
+}
