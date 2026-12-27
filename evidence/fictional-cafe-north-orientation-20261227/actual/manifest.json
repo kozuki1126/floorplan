@@ -1,0 +1,191 @@
+{
+  "scope": "actual N180 A0/B/A1 36 public checks and raw orientation of 6; A0/A1 corrected GLB exact, 1223 reachable graph nodes original preserved except six root angle+rotation metadata. No operation/access certification. All raw original paths restore exactly by content mapping; only same old A0/A1 GLB external immutable archive reference.",
+  "archivePath": "/tmp/cafe-north-archive-2021/north-actual-full-dedup.zip",
+  "archiveBytes": 4153433,
+  "archiveSHA": "d30c3ac525eee04a5b45a0375d7afb7b078488178b19505c180cf88f41d23b51",
+  "archiveGit": "c7ed8dc3c7285a3e036c7b0b28bc4c171c941919",
+  "paths": 29,
+  "uniquePayloads": 19,
+  "externalSameGLBPaths": 2,
+  "parts": [
+    {
+      "path": "part00.bin",
+      "offset": 0,
+      "bytes": 480000,
+      "sha256": "cfbf6b8e76472d7bbb622f6b6f2ba211dd003c53da5c19aa1554c137a8b679fa",
+      "git": "b13e9048914207c8bcd3ad66c99b3c2395c02f00"
+    },
+    {
+      "path": "part01.bin",
+      "offset": 480000,
+      "bytes": 480000,
+      "sha256": "8added58cf05eb469422ed31e0ebf243bd1cfb37c1a0001dbfd5a3ac93d1d1fc",
+      "git": "04574d5bc5625a96660d2c084ab9a523a778d647"
+    },
+    {
+      "path": "part02.bin",
+      "offset": 960000,
+      "bytes": 480000,
+      "sha256": "950e83ef0ef243beae2017003ec172b7643d6d21f0ce3bfc62ab5a884bad265c",
+      "git": "28558eee1114ccb9b91d521b9a65412c823ede2c"
+    },
+    {
+      "path": "part03.bin",
+      "offset": 1440000,
+      "bytes": 480000,
+      "sha256": "6e79c57ce3d0a317b171b2c4faec716458a47c0bf9ff077c14d444866ca3096f",
+      "git": "42e7adcdac85f8c19a1dfe477c34b3c30892f49c"
+    },
+    {
+      "path": "part04.bin",
+      "offset": 1920000,
+      "bytes": 480000,
+      "sha256": "88b3a7cb32ff9ec22a44659136646233a90537cb66592cbb1b1f1bdae59e8452",
+      "git": "8ff48fcf888340b52e7877dc506f542acfbbae5f"
+    },
+    {
+      "path": "part05.bin",
+      "offset": 2400000,
+      "bytes": 480000,
+      "sha256": "b58fab049a48f8db6c51318a83cdb83f72695fa5f238357d5b25b2496e59ce72",
+      "git": "571f3efbebe74ce0ff52517d032d8ff8cccec39c"
+    },
+    {
+      "path": "part06.bin",
+      "offset": 2880000,
+      "bytes": 480000,
+      "sha256": "f9d61582cb2a6e579a169b487e8d8598dcdf8ab33efa5509b4fc7da609a940b0",
+      "git": "1756b48183ae3dbce1c9c8717615da87dbd9cd26"
+    },
+    {
+      "path": "part07.bin",
+      "offset": 3360000,
+      "bytes": 480000,
+      "sha256": "aef959a43bef4d1226338d1ae6a54b6c84e58329cae0d30495aa0318e2235c36",
+      "git": "95536f3e5ea559ede2bb4be29f2594baf5572ac1"
+    },
+    {
+      "path": "part08.bin",
+      "offset": 3840000,
+      "bytes": 313433,
+      "sha256": "f940b31893e50547feef1815f748ac62f5928734be9fe8da84905089ac7d5696",
+      "git": "61e705dec3f3d743aba9ed9dccc2db606bb689ef"
+    }
+  ],
+  "restoreMapPath": "restore-map.json",
+  "BGLB": {
+    "sha256": "07844293735f89cbcd0383204099e3b81ad032ba762974222d1a74d8c586daec",
+    "bytes": 10995344,
+    "archivePath": "B/exported.glb"
+  },
+  "A0A1GLB": {
+    "previousArchiveSHA": "6a7a9a97afbbf52431fa08ff7836207b1ec8483afa49d2d5eb07b79f426225a7",
+    "previousArchiveGit": "127be1f4af6c63e56504d6f5ef31096771caeebe",
+    "priorCASManifestGit": "b0777fff7615d8a2a6ae15d4a3de827886191898",
+    "archivePath": "B/exported.glb",
+    "sha256": "b24f5a736fa99691cc914ab06ec4eec784a7ad4e293b0f47da8daf4ab42e260a",
+    "bytes": 10995044,
+    "parts": [
+      {
+        "filename": "proof-part-00",
+        "git": "ff71d640d8cb0546bef82ab973c5ebba568f653e",
+        "sha256": "651082c01ddf5ca66c168e7d883bb15d1a25c83813f4d8fc996c619eafa8fcbd",
+        "bytes": 250000,
+        "remoteExact": true
+      },
+      {
+        "filename": "proof-part-01",
+        "git": "e71151aa65ac46fcceba07264bdfed53b1f5b5ab",
+        "sha256": "6f5150b054feaeb17485e0f3921b33af94dce10bf7fe2ed9279ce0ec24d14fb4",
+        "bytes": 250000,
+        "remoteExact": true
+      },
+      {
+        "filename": "proof-part-02",
+        "git": "28b51ba7a193a5f60a73a6438f0db674e06a3dd8",
+        "sha256": "d3f824c0cff7a6fd167a9d88026e5964d6db6c69aaa6756ace76a84ed82d464d",
+        "bytes": 250000,
+        "remoteExact": true
+      },
+      {
+        "filename": "proof-part-03",
+        "git": "16cfd67e1b8f482331d9a0a6a1037b9aa677cb44",
+        "sha256": "6c231fd04c03b7d5bb79281ffc22a89f05c7111dda9dcfff99119e96ad41162b",
+        "bytes": 250000,
+        "remoteExact": true
+      },
+      {
+        "filename": "proof-part-04",
+        "git": "92ae8fa808d372113e8e92f7d3e2425784e260ab",
+        "sha256": "55c923a5b08232cbc45b001e103669b3f0bfc8221892cee100312c8ec94fd827",
+        "bytes": 250000,
+        "remoteExact": true
+      },
+      {
+        "filename": "proof-part-05",
+        "git": "681bce37198b97fe085244ed6415e09e6ebd9c9c",
+        "sha256": "abfdcbb6a685ca0bc1674474ca04a5d163c4a6679a4c1b1edc49ff8cec8724af",
+        "bytes": 250000,
+        "remoteExact": true
+      },
+      {
+        "filename": "proof-part-06",
+        "git": "a9fef5863bb13a9855c2fa588281ef4af8ca8fb2",
+        "sha256": "7eca109cbb347118e26dbdea18e0ce7b76a0ebc6ba1a9396b21c3c4ac78018d5",
+        "bytes": 250000,
+        "remoteExact": true
+      },
+      {
+        "filename": "proof-part-07",
+        "git": "5bf816850a53c1d1b76332e1f39385661f901ae9",
+        "sha256": "855490a8a1d99d30f9b7539bf5a2e2d6c4d5058a74b67d5f7e5cc2d705625ee6",
+        "bytes": 250000,
+        "remoteExact": true
+      },
+      {
+        "filename": "proof-part-08",
+        "git": "33e81c045cd0a493ac6fe11f8dea4bf90cc708e1",
+        "sha256": "ae2b3d65d0cbbd0663d9e2b3ebcb429e1bc6003fdf1c5237d2bc142b19d8adde",
+        "bytes": 250000,
+        "remoteExact": true
+      },
+      {
+        "filename": "proof-part-09",
+        "git": "803a0f43d7e48ab8502125f7af18c53c2387acf1",
+        "sha256": "a7ee9a2ea47dc78ddd120f595711369fbbc816b93fbe601fe013c89fde1e5397",
+        "bytes": 250000,
+        "remoteExact": true
+      },
+      {
+        "filename": "proof-part-10",
+        "git": "43a52e52b1a159624d4c022491c5c6819ffa64e6",
+        "sha256": "e949de5387d6b0f9a96ce48d365df842aadfd7be276a44857a872b9fe9deb569",
+        "bytes": 250000,
+        "remoteExact": true
+      },
+      {
+        "filename": "proof-part-11",
+        "git": "d2c3505381b07c5fd56f87938a66be3c3f0fbbb7",
+        "sha256": "02e0a122f5dcfe41dc418009fbbb8964641bb69ce01b01bea5a03b083ab67b01",
+        "bytes": 250000,
+        "remoteExact": true
+      },
+      {
+        "filename": "proof-part-12",
+        "git": "b41e41c4cfdd4deda0fb9f125f8d9439d481cf2f",
+        "sha256": "4f2de80652ceda706f1fc159c033069bb30d8a4b9c9f6c5b95041cbe927033bf",
+        "bytes": 250000,
+        "remoteExact": true
+      },
+      {
+        "filename": "proof-part-13",
+        "git": "933f90ba822e20de0c2d1b5fa5db98ffd1a2f768",
+        "sha256": "60da13ef2e6111910b6bd6488eca5eaff31382da1d8d17fb58f704d2962b5f2e",
+        "bytes": 84947,
+        "remoteExact": true
+      }
+    ]
+  },
+  "partCreateSHAExact": true,
+  "restoreVerifiedLocallyAll29": true
+}
