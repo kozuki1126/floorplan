@@ -17,6 +17,7 @@ import {
   facadeStyleLabel,
   normalizeFacadeSpecification,
 } from '../lib/facadeSettings';
+import { FACADE_ACCENT_TINT_AUTHORITY_V1 } from '../lib/facadeAccentTintV1';
 import type {
   FacadeGlassType,
   FacadeMaterialPreset,
@@ -343,13 +344,16 @@ export function Sidebar({
               <label className="field"><span>腰壁高さ</span><div className="field-input"><input disabled={sharedStructureReadOnly} type="number" min={0.08} max={1.5} step={0.05} value={facade.plinthHeight} onChange={(event) => updateFacade({ plinthHeight: Number(event.target.value) })} /><span className="unit">m</span></div></label>
               <label className="field"><span>目標ガラス比</span><div className="field-input"><input disabled={sharedStructureReadOnly} type="number" min={15} max={92} step={1} value={Math.round(facade.targetGlazingRatio * 100)} onChange={(event) => updateFacade({ targetGlazingRatio: Number(event.target.value) / 100 })} /><span className="unit">%</span></div></label>
             </div>
+            <label className="field"><span>サイン帯・庇の3D配色</span><select data-role="facade-accent-tint-authority" style={{ minHeight: 44 }} disabled={sharedStructureReadOnly} value={facade.authoredAccentTintV1 ? 'authored' : 'preset'} onChange={(event) => updateFacade({ authoredAccentTintV1: event.target.value === 'authored' ? FACADE_ACCENT_TINT_AUTHORITY_V1 : undefined })}>
+              <option value="preset">プリセット色</option><option value="authored">指定色を使用</option>
+            </select></label>
             <div className="facade-color-grid" role="group" aria-label="ファサード配色">
               {([
                 ['frameColor', 'フレーム'],
                 ['panelColor', '外装パネル'],
                 ['accentColor', 'サイン・庇'],
                 ['glassTint', 'ガラス'],
-              ] as const).map(([key, label]) => <label className="field facade-color" key={key}><span>{label}</span><input disabled={sharedStructureReadOnly} type="color" value={facade[key]} onChange={(event) => updateFacade({ [key]: event.target.value })} /></label>)}
+              ] as const).map(([key, label]) => <label className="field facade-color" key={key}><span>{label}</span><input disabled={sharedStructureReadOnly} type="color" style={key === 'accentColor' ? { minHeight: 44 } : undefined} value={facade[key]} onChange={(event) => updateFacade({ [key]: event.target.value })} /></label>)}
             </div>
             <p className="hint">正面は出入口のある外周辺を優先し、未配置時は道路側（図面下側）を自動選定します。全階共通のためロック階がある場合は保護されます。</p>
           </div>

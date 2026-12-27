@@ -19,6 +19,12 @@ export type FacadeGlassType = 'clear-low-e' | 'neutral' | 'bronze';
 /** サイン照明の施工方式。 */
 export type FacadeSignIllumination = 'none' | 'backlit' | 'halo' | 'projected';
 
+/** Explicitly authored accent-color authority, opt-in only. */
+export interface FacadeAccentTintAuthorityV1 {
+  readonly schemaVersion: 1;
+  readonly mode: 'authored-accent-color';
+}
+
 /**
  * 外観立面の保存正本。形状そのものは外周・壁・開口から決定論的に導出し、
  * ここには意匠と割付の設計条件だけを保持する。
@@ -56,6 +62,8 @@ export interface FacadeSpecification {
   frameColor: string;
   panelColor: string;
   accentColor: string;
+  /** Opt-in accent role only (sign band/canopy); absent keeps legacy PBR profile tint. */
+  authoredAccentTintV1?: FacadeAccentTintAuthorityV1;
   glassTint: string;
 }
 

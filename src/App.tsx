@@ -60,6 +60,7 @@ import { createFixtureFromPreset, findAssetPreset } from './data/fixtureAssets';
 import { createObstacle } from './data/obstacles';
 import { applyViewTemplate, createCeiling, createOpening, createWall, fixtureTypeFromFixture } from './data/architecture';
 import { loadSnapshots, makeDocument, parseDocument, saveAutosave, saveSnapshots, createInitialDocument, createInitialDocumentRepairProposal } from './lib/storage';
+import { projectCommitKeyForFacadeAccentV1 } from './lib/facadeAccentTintV1';
 import { inspectInitialLayoutRepairEligibility } from './lib/initialLayout';
 import { isDefaultEmptyProjectIdentityDraft } from './lib/projectIdentityDraft';
 import { useValidation } from './lib/useValidation';
@@ -1490,7 +1491,7 @@ export default function App() {
         from: clampVerticalPoint(connection.from, project),
         to: clampVerticalPoint(connection.to, project),
       }));
-      return commit({ project, verticalConnections }, `project:${Object.keys(patch).join(',')}`);
+      return commit({ project, verticalConnections }, projectCommitKeyForFacadeAccentV1(current.project, patch));
     },
     [commit, showAlert],
   );

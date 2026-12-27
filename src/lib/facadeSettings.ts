@@ -5,6 +5,7 @@ import type {
   FacadeSpecification,
   FacadeStyle,
 } from '../types';
+import { validateFacadeAccentTintSourceV1 } from './facadeAccentTintV1';
 
 export const FACADE_MATERIAL_PRESETS = ['warm-stone', 'porcelain', 'brushed-metal', 'timber'] as const satisfies readonly FacadeMaterialPreset[];
 export const FACADE_GLASS_TYPES = ['clear-low-e', 'neutral', 'bronze'] as const satisfies readonly FacadeGlassType[];
@@ -56,6 +57,7 @@ function signText(value: unknown, fallback: string): string {
 /** Normalizes both persisted input and UI patches to millimetre precision. */
 export function normalizeFacadeSpecification(value?: Partial<FacadeSpecification> | null): FacadeSpecification {
   const defaults = DEFAULT_FACADE_SPECIFICATION;
+  const authoredAccent = validateFacadeAccentTintSourceV1(value?.authoredAccentTintV1, value?.accentColor);
   const preferredBayWidth = quantized(value?.preferredBayWidth, defaults.preferredBayWidth, 0.6, 6);
   const maximumBayWidth = Math.max(
     preferredBayWidth,
@@ -84,6 +86,7 @@ export function normalizeFacadeSpecification(value?: Partial<FacadeSpecification
     frameColor: color(value?.frameColor, defaults.frameColor),
     panelColor: color(value?.panelColor, defaults.panelColor),
     accentColor: color(value?.accentColor, defaults.accentColor),
+    ...(authoredAccent.ok && authoredAccent.authority ? { authoredAccentTintV1: authoredAccent.authority } : {}),
     glassTint: color(value?.glassTint, defaults.glassTint),
   };
 }

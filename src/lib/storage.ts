@@ -10,6 +10,7 @@ import { MAX_LEVEL_ELEVATION, MAX_LEVEL_HEIGHT, MIN_LEVEL_ELEVATION, MIN_LEVEL_H
 import { normalizeFixtureSupportGraph, normalizeFixtureWallHosts } from './fixturePlacement';
 import {W900_TRIAL} from './w900TrialDescriptor';
 import { normalizeFacadeSpecification } from './facadeSettings';
+import { validateFacadeAccentTintSourceV1 } from './facadeAccentTintV1';
 import { sanitizeZoneFrontWallAuthorityV1 } from './zoneFrontWallAuthorityV1';
 import { sanitizeTenantContextV1 } from './tenantContextV1';
 import { inspectTenantFrontageLayoutsV1 } from './tenantFrontageLayoutsV1';
@@ -111,6 +112,8 @@ export function makeDocument(
   const ventilation = sanitizeVentilationMountReferencesV1(rawVentilationMountReferences);
   if (!ventilation.ok) throw new Error('Invalid ventilation mount references: ' + ventilation.issue);
   const planningReference = sanitizePlanningReference(rawPlanningReference);
+  const accentTint = validateFacadeAccentTintSourceV1(project.facade?.authoredAccentTintV1, project.facade?.accentColor);
+  if (!accentTint.ok) throw new Error('Invalid facade accent tint: ' + accentTint.reason);
   const projectWithFacade = { ...baseProject, ...(tenantContext ? { tenantContext } : {}), ...(frontages.layouts === undefined ? {} : { tenantFrontageLayouts: frontages.layouts }), ...(ventilation.references === undefined ? {} : { ventilationMountReferencesV1: ventilation.references }), ...serviceReferences.metadata, ...(planningReference ? { planningReference } : {}), facade: normalizeFacadeSpecification(project.facade) };
   const footprint = normalizeProjectFootprintV4(projectWithFacade, { knownLevelIds: [...levelIds] });
   if (!footprint.ok) throw new Error(`Invalid project footprint: ${footprint.issues.map((issue) => issue.code).join(', ')}`);
@@ -528,6 +531,10 @@ function sanitizeProject(value: unknown, allowPlanningReference = false): StoreP
   const tenantContext = v.tenantContext === undefined ? undefined : sanitizeTenantContextV1(v.tenantContext);
   if (v.tenantContext !== undefined && !tenantContext) return null;
   const planningReference = allowPlanningReference ? sanitizePlanningReference(v.planningReference) : undefined;
+  const rawFacade = v.facade && typeof v.facade === 'object' && !Array.isArray(v.facade) ? v.facade as Record<string, unknown> : undefined;
+  if (rawFacade?.authoredAccentTintV1 !== undefined && !allowPlanningReference) return null;
+  const accentTint = validateFacadeAccentTintSourceV1(rawFacade?.authoredAccentTintV1, rawFacade?.accentColor);
+  if (!accentTint.ok) return null;
   const footprint = v.footprint === undefined ? undefined : normalizeFootprintModelV4(v.footprint);
   if (footprint && !footprint.ok) return null;
   return {

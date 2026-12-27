@@ -134,6 +134,7 @@ import {
   type FacadeMaterialProfile,
   type FacadeMaterialRole,
 } from '../lib/facadeMaterialProfiles';
+import { resolveFacadeAccentRenderTintV1, validateFacadeAccentTintSourceV1 } from '../lib/facadeAccentTintV1';
 import {
   deriveFacadeAssembly,
   facadeOpeningIntervalsFromPlans,
@@ -9583,10 +9584,12 @@ function createFacadeNonPeriodicRoughnessTexture(profile: Readonly<FacadeMateria
 function createFacadeProfileMaterial(
   profile: Readonly<FacadeMaterialProfile>,
   renderLod: RenderLod,
+  tintSource: Extract<ReturnType<typeof validateFacadeAccentTintSourceV1>, { ok: true }>,
 ): THREE.MeshPhysicalMaterial {
+  const appearance = resolveFacadeAccentRenderTintV1(profile, tintSource);
   const glass = profile.role === 'glass';
   const material = new THREE.MeshPhysicalMaterial({
-    color: profile.baseTint,
+    color: appearance.effectiveTint,
     roughness: profile.roughness,
     metalness: profile.metalness,
     clearcoat: profile.clearcoat,
@@ -9608,7 +9611,7 @@ function createFacadeProfileMaterial(
     // A single broad repeat keeps the brushed response continuous without the former facade-wide
     // periodic stripes. The authored profile scalars remain authoritative after map binding.
     applyArchitecturalMicrostructure(material, surface, surface === 'brushed-metal' ? 1.2 : 2.4, surface === 'brushed-metal' ? 1.1 : 2.4);
-    material.color.set(profile.baseTint);
+    material.color.set(appearance.effectiveTint);
     material.roughness = profile.roughness;
     material.metalness = profile.metalness;
     material.clearcoat = profile.clearcoat;
@@ -9634,6 +9637,7 @@ function createFacadeProfileMaterial(
     facadeMaterialMicrostructureSeed: profile.microstructureSeed,
     facadeNonPeriodicRoughness: profile.role === 'accent',
     facadeDirectionalBanding: false,
+    ...(appearance.metadata ?? {}),
   };
   return material;
 }
@@ -9972,8 +9976,10 @@ function createFacadeDesignModelBuildContext(
   renderingPolicy?: RenderingPolicy,
 ): FacadeDesignModelBuildContext {
   const profiles = resolveFacadeMaterialProfiles(design.settings.materialPreset, design.settings.glassType);
+  const tintSource = validateFacadeAccentTintSourceV1(design.settings.authoredAccentTintV1, design.settings.accentColor);
+  if (!tintSource.ok) throw new Error('Invalid facade accent tint: ' + tintSource.reason);
   const facadeMaterials: FacadeProfileMaterialSet = Object.freeze(Object.fromEntries(
-    Object.entries(profiles).map(([role, profile]) => [role, createFacadeProfileMaterial(profile, renderLod)]),
+    Object.entries(profiles).map(([role, profile]) => [role, createFacadeProfileMaterial(profile, renderLod, tintSource)]),
   ) as Record<FacadeMaterialRole, THREE.MeshPhysicalMaterial>);
   return { root, design, assembly, project, renderLod, exteriorOpeningPlans, assemblyOpeningIntervals, renderingPolicy, facadeMaterials };
 }

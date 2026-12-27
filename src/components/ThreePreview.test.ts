@@ -198,6 +198,7 @@ import { deriveExteriorOpeningPlans2D, type ExteriorOpeningPlan2D } from '../lib
 import { deriveFacadeDesign } from '../lib/facadeDesign';
 import { resolveFacadeMaterialProfiles } from '../lib/facadeMaterialProfiles';
 import { normalizeFacadeSpecification } from '../lib/facadeSettings';
+import { FACADE_ACCENT_TINT_AUTHORITY_V1 } from '../lib/facadeAccentTintV1';
 import type { AssetModel, Ceiling, CgGlbExportOptions, Fixture, FixtureTypeDefinition, Level, MaterialDefinition, Obstacle, Opening, Point, StoreProject, ValidationFocus, VerticalConnection, ViewSettings, Wall, Zone } from '../types';
 
 function levelRoot(id: string, elevation: number): THREE.Group {
@@ -7511,14 +7512,15 @@ describe('ThreePreview facade PBR and dimensional signage integration', () => {
   const level: Level = { id: 'facade-level', name: 'Ground', elevation: 0, height: 3.2, locked: false };
   const floorFactory = () => new THREE.MeshStandardMaterial({ color: '#ffffff' });
 
-  function buildFacadeScene(renderLod: 'fast' | 'detailed', signIllumination: 'none' | 'backlit' | 'halo' | 'projected' = 'halo') {
+  function buildFacadeScene(renderLod: 'fast' | 'detailed', signIllumination: 'none' | 'backlit' | 'halo' | 'projected' = 'halo', facadePatch?: Parameters<typeof normalizeFacadeSpecification>[0], sourceId?: string) {
     const source = createDefaultProject('retail');
     const project = {
       ...source,
+      ...(sourceId ? { id: sourceId } : {}),
       frontage: 14,
       depth: 10,
       ceilingHeight: 3.2,
-      facade: normalizeFacadeSpecification({ ...source.facade, signText: 'STORE', signIllumination }),
+      facade: normalizeFacadeSpecification({ ...source.facade, signText: 'STORE', signIllumination, ...facadePatch }),
     };
     const modelRoot = new THREE.Group();
     const helperRoot = new THREE.Group();
@@ -7581,6 +7583,58 @@ describe('ThreePreview facade PBR and dimensional signage integration', () => {
     } finally {
       disposeTree(scene.modelRoot);
       disposeTree(scene.helperRoot);
+    }
+  });
+
+  it.each(['fast', 'detailed'] as const)('uses explicit authored accent tint only in %s, with all role geometry and non-target material scalars exact', (lod) => {
+    const common = { materialPreset: 'timber' as const, accentColor: '#6b452b' };
+    const a = buildFacadeScene(lod, 'none', common, 'explicit-accent-fixture');
+    const b = buildFacadeScene(lod, 'none', { ...common, authoredAccentTintV1: FACADE_ACCENT_TINT_AUTHORITY_V1 }, 'explicit-accent-fixture');
+    const capture = (root: THREE.Group) => {
+      const rows: { mesh: THREE.Mesh; material: THREE.MeshPhysicalMaterial }[] = [];
+      root.updateMatrixWorld(true);
+      root.traverse((o) => {
+        if (o instanceof THREE.Mesh && (typeof o.userData.facadeMaterialProfileId === 'string' || o.userData.facadeDesign === true || o.userData.facadeCornerClosure === true)) {
+          if (o.material instanceof THREE.MeshPhysicalMaterial) rows.push({ mesh: o, material: o.material });
+        }
+      });
+      return rows;
+    };
+    try {
+      const old = capture(a.modelRoot), next = capture(b.modelRoot);
+      expect(next.length).toBe(old.length);
+      expect(old.length).toBeGreaterThan(3);
+      let targets = 0;
+      for (let i = 0; i < old.length; i += 1) {
+        const x = old[i], y = next[i];
+        expect(y.mesh.name).toBe(x.mesh.name);
+        expect(y.mesh.matrixWorld.elements).toEqual(x.mesh.matrixWorld.elements);
+        expect(y.mesh.geometry.getAttribute('position').array).toEqual(x.mesh.geometry.getAttribute('position').array);
+        expect(y.mesh.geometry.index?.array).toEqual(x.mesh.geometry.index?.array);
+        expect(y.material.name).toBe(x.material.name);
+        expect(y.material.roughness).toBe(x.material.roughness);
+        expect(y.material.metalness).toBe(x.material.metalness);
+        expect(y.material.clearcoat).toBe(x.material.clearcoat);
+        expect(y.material.envMapIntensity).toBe(x.material.envMapIntensity);
+        expect(y.material.map?.name).toBe(x.material.map?.name);
+        expect(y.material.normalMap?.name).toBe(x.material.normalMap?.name);
+        expect(y.material.roughnessMap?.name).toBe(x.material.roughnessMap?.name);
+        if (x.material.userData.facadeMaterialRole === 'accent') {
+          targets += 1;
+          expect(x.material.color.getHexString()).toBe('c18b54');
+          expect(y.material.color.getHexString()).toBe('6b452b');
+          expect(y.material.userData.facadeMaterialTintAuthority).toBe('authored-accent-v1');
+          expect(y.material.userData.facadeMaterialBaseTint).toBe('#c18b54');
+          expect(y.material.userData.facadeMaterialEffectiveTint).toBe('#6b452b');
+        } else {
+          expect(y.material.color.getHexString()).toBe(x.material.color.getHexString());
+          expect(y.material.userData.facadeMaterialTintAuthority).toBeUndefined();
+        }
+      }
+      expect(targets).toBeGreaterThan(0);
+      expect(signageSnapshot(b.modelRoot)).toEqual(signageSnapshot(a.modelRoot));
+    } finally {
+      for (const scene of [a, b]) { disposeTree(scene.modelRoot); disposeTree(scene.helperRoot); }
     }
   });
 

@@ -1293,6 +1293,7 @@ function stableSettingsToken(settings: ResolvedFacadeDesignSettings): string {
     settings.panelColor,
     settings.accentColor,
     settings.glassTint,
+    ...(settings.authoredAccentTintV1 ? ['authored-accent-color-v1'] : []),
   ]);
 }
 
