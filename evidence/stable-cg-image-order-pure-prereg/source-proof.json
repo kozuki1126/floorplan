@@ -1,0 +1,106 @@
+{
+  "scope": "Pure canonicalizer source-only increment; no runtime/ordinary/default changes, no local stage/build/browser",
+  "baseAdopted": [
+    1189,
+    "6f2ef1edd080a0a4385aeff54539e2bc668b3094592c4c0e504666fdc330a6d2"
+  ],
+  "baseMerged": [
+    1195,
+    "ec4d5fa2a9db52244a6b1faa088a9d647b6592c92cf006514ad508e573d1868c"
+  ],
+  "candidateSources": {
+    "adopted": [
+      1192,
+      "b65d3fa1afe09addba9abf48de339f78cee97246eb214c9c316f25bcf5fac31e"
+    ],
+    "merged": [
+      1198,
+      "9e2aade6fa44667e2866f920ff556699e27d5800a79f335dfccdb78832d503fc"
+    ]
+  },
+  "patchGit": "720c0efc41d716a768512a180e5d0b9d7c93bc10",
+  "patchSHA": "df6d0ab830996ecd2e447b213df642f58244a54b2b6f561fd83b33666663a459",
+  "patchBytes": 21753,
+  "rows": [
+    {
+      "path": "src/lib/cgGlbStableImageOrderV1.ts",
+      "sha": "085bc3fa21b64052e48a9fbc0726191dac6432ac08dfc641f5121a75636c90c1",
+      "git": "2da161404bd4b4efc4f530d0f60184165600efa7",
+      "bytes": 10053
+    },
+    {
+      "path": "src/lib/cgGlbStableImageOrderV1.test.ts",
+      "sha": "883e4f0384d6f5fa257a55a0eb5e6d62768995893a938d8c8bb80ed582903e0b",
+      "git": "6e255b553d4adbc9ff1a747a9d0b60bcaf559890",
+      "bytes": 11062
+    },
+    {
+      "path": "src/lib/__fixtures__/cgImageOrderActualV1.bin",
+      "sha": "29f549e76355a77ec27b6bffed2e0a47adf4d7ab951882ddd07bb69e0abeb68f",
+      "git": "864ba71b03dcf59c0acaaffa38784a89eeede504",
+      "bytes": 291228
+    }
+  ],
+  "fixtureSource": {
+    "directSHA": "6d1ad9558e4e65a6e37d961ac97c493c8fa5d6fc9d616aa4c6980f1711cd5d87",
+    "noncanonicalPackageSHA": "81b5c57220932f88cff7e5443f7ed85b1455da98652eeac1ce1b9560520f17c5",
+    "parts": [
+      {
+        "sourceView": 0,
+        "offset": 0,
+        "bytes": 288,
+        "sha": "d08868faac248b1060fafe4a9e10225fca6b4d8038977ba18fe43e6eb7599109"
+      },
+      {
+        "sourceView": 3906,
+        "offset": 7097432,
+        "bytes": 31404,
+        "sha": "8531d5c1f4ddc718ee8636f88a251782d9a5aa402f25504af502d6f447e793ed"
+      },
+      {
+        "sourceView": 3907,
+        "offset": 7128836,
+        "bytes": 53540,
+        "sha": "f68f50938f84e224b4590429032ad69e6bde43a008533998a6d9ee4a9de82356"
+      },
+      {
+        "sourceView": 3908,
+        "offset": 7182376,
+        "bytes": 54424,
+        "sha": "ade45ae66544b89fc642f38c717fe2b6abc8a88b4119f580d5cd69d2c269c368"
+      },
+      {
+        "sourceView": 3909,
+        "offset": 7236800,
+        "bytes": 151572,
+        "sha": "70f7f37f49a43809a1c5e286195050b659db2ebd817dcc2829bba9d21edba74b"
+      }
+    ],
+    "originalLogicalImages": [
+      322,
+      324,
+      325,
+      326,
+      330,
+      331
+    ],
+    "directOrder": [
+      3906,
+      3907,
+      3908,
+      3909
+    ],
+    "packageOrder": [
+      3907,
+      3908,
+      3909,
+      3906
+    ],
+    "testWrapper": "Synthetic minimal wrapper carries exact extracted raw bytes; full actual verification separate explicit env."
+  },
+  "applyCheck": "Both exact adopted and merged source text patch git apply --check PASS; binary fixture separate exact blob.",
+  "target": "src/lib/cgGlbStableImageOrderV1.test.ts only; optional full raw env FLOORPLAN_STABLE_CG_ACTUAL_DIR=/tmp/W5b-PASSIVE-v3-320-B-mobile-stay-three-v8/B (test validates both raw SHA). No browser/Vite necessary for pure. TSC after target root grant. Original 320 strict HOLD remains.",
+  "priorProposal": "33976d26180105f4d250e298562c5a644a80eae8",
+  "prototype": "ed163815807077a3b38b497b5134a2a7695322a8",
+  "priorActualHold": "b00471f4704a37917ed68d3456154acb11bf28f7"
+}
