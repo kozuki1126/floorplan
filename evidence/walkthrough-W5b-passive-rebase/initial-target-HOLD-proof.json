@@ -1,0 +1,32 @@
+{
+  "scope": "Exact first merged W5b target HOLD; no tsc/Vite, inherited timeout source diagnosis",
+  "source": [
+    1195,
+    "ec4d5fa2a9db52244a6b1faa088a9d647b6592c92cf006514ad508e573d1868c"
+  ],
+  "logs": [
+    {
+      "name": "target",
+      "path": "/tmp/W5b-PASSIVE-v3-target.log",
+      "sha256": "0be693500193360498f4c8794a97e15c62b9e55853ae765e2b7cf859d1524267",
+      "git": "6c14bd39feffb2682813a71efbe253d072aa956c"
+    },
+    {
+      "name": "TZ",
+      "path": "/tmp/W5b-PASSIVE-v3-TZ.log",
+      "sha256": "bf3a17f1ce813ea96450293a9abd963d1e0d2b0ea8f2f6cb16994f0caec5e24a",
+      "git": "d399329801c7ff5c2c0d5d42ef3ab5e66b575b78"
+    }
+  ],
+  "original": "10/11 files, 583/585 checks, inherited ThreePreview two timeout 5000ms (6448/5745 actual duration), no assertion failure. First HOLD unchanged.",
+  "zones": "Asia/Tokyo UTC America/Los_Angeles each 2 files17/17 PASS.",
+  "staticRelativeImportClosure": {
+    "files": 105,
+    "changedPaths": 10,
+    "overlap": [],
+    "sourceSubsetExact": true,
+    "testSHA": "d0641cdc46a3eb91c46a8d09e9fddf0a1261cb5e956576eee0f5f725aa1685a3",
+    "runtimeSHA": "785dde2039484af4010d954e7ddbc09ec3f269f27058c12d7414f44f2d57802b",
+    "caveat": "static literal imports/reexports only; no runtime scheduling cause proven"
+  }
+}
