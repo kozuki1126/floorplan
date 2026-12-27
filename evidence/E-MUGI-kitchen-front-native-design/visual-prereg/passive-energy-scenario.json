@@ -1,0 +1,201 @@
+{
+  "scope": "KPA2 passive 18W control vs 36W renderer-only analytic energy response; no actual product photometric, electrical, installation, operational, design source or visual certification; no denoising or new exposure",
+  "sourceGLBSHA": "2a4f33fdc32b8d707c63ed51b82931b21ac0a8aa3908e9bc4293e9a0105567a1",
+  "controlImageSHA": "4e7acd076b41242f6f7343698f1c0e6ed80ed99df42950808363dbd850863989",
+  "controlReceiptSHA": "a18784a9eb8a8696c607c8edb2e2d5d2308515002ae3a7531db51e5f19f7de4b",
+  "energy_each": [
+    18,
+    36,
+    18
+  ],
+  "resolution": [
+    960,
+    540
+  ],
+  "encodedLumaWeights": [
+    0.2126,
+    0.7152,
+    0.0722
+  ],
+  "roisXYXY": {
+    "ceiling": [
+      330,
+      40,
+      430,
+      100
+    ],
+    "whiteWall": [
+      100,
+      180,
+      220,
+      290
+    ],
+    "floor": [
+      400,
+      420,
+      540,
+      500
+    ],
+    "kitchenRearFloor": [
+      400,
+      344,
+      565,
+      373
+    ],
+    "checkoutBBox": [
+      236,
+      292,
+      380,
+      416
+    ],
+    "rightWindow": [
+      862,
+      230,
+      882,
+      310
+    ]
+  },
+  "edgeRectXYXY": {
+    "leftWallInner": [
+      288,
+      200,
+      318,
+      270
+    ],
+    "rightWallInner": [
+      580,
+      200,
+      610,
+      280
+    ],
+    "leftWindowFrame": [
+      10,
+      235,
+      45,
+      330
+    ],
+    "checkoutRightSilhouette": [
+      365,
+      310,
+      397,
+      390
+    ]
+  },
+  "maskSources": {
+    "left/right/header": "exact control kpa2NativeWallFirstHitMask.roles, use XY only",
+    "nativeCheckout": "exact control nativeCheckoutLowerImageFirstHitSamples",
+    "nativeOFF": "exact control nativeOFFUpperImageFirstHitSamples"
+  },
+  "maskCounts": {
+    "left": 3597,
+    "right": 3800,
+    "header": 1136,
+    "nativeCheckout": 1110,
+    "nativeOFF": 536
+  },
+  "controlRegionMetrics": {
+    "ceiling": {
+      "meanEncodedLuma": 81.64396146666667,
+      "medianEncodedLuma": 79.7312,
+      "fractionBelow20": 0.031,
+      "fractionGt250": 0.0
+    },
+    "whiteWall": {
+      "meanEncodedLuma": 143.38525821212122,
+      "medianEncodedLuma": 144.4814,
+      "fractionBelow20": 0.0,
+      "fractionGt250": 0.0
+    },
+    "floor": {
+      "meanEncodedLuma": 91.73589389285713,
+      "medianEncodedLuma": 96.5423,
+      "fractionBelow20": 0.018660714285714287,
+      "fractionGt250": 0.0
+    },
+    "kitchenRearFloor": {
+      "meanEncodedLuma": 69.86627828631138,
+      "medianEncodedLuma": 58.3352,
+      "fractionBelow20": 0.24284221525600835,
+      "fractionGt250": 0.0
+    },
+    "checkoutBBox": {
+      "meanEncodedLuma": 129.8609331205197,
+      "medianEncodedLuma": 129.27679999999998,
+      "fractionBelow20": 0.0005600358422939068,
+      "fractionGt250": 0.0
+    },
+    "rightWindow": {
+      "meanEncodedLuma": 88.058192875,
+      "medianEncodedLuma": 89.8741,
+      "fractionBelow20": 0.015625,
+      "fractionGt250": 0.0
+    },
+    "whole": {
+      "meanEncodedLuma": 92.63801061535494,
+      "medianEncodedLuma": 97.13210000000001,
+      "fractionBelow20": 0.05525655864197531,
+      "fractionGt250": 0.0
+    },
+    "left": {
+      "meanEncodedLuma": 129.90622830136223,
+      "medianEncodedLuma": 132.9524,
+      "fractionBelow20": 0.0016680567139282735,
+      "fractionGt250": 0.0
+    },
+    "right": {
+      "meanEncodedLuma": 131.78687131578948,
+      "medianEncodedLuma": 135.55759999999998,
+      "fractionBelow20": 0.0015789473684210526,
+      "fractionGt250": 0.0
+    },
+    "header": {
+      "meanEncodedLuma": 107.31327024647888,
+      "medianEncodedLuma": 107.7851,
+      "fractionBelow20": 0.0035211267605633804,
+      "fractionGt250": 0.0
+    },
+    "nativeCheckout": {
+      "meanEncodedLuma": 130.7781118918919,
+      "medianEncodedLuma": 129.5358,
+      "fractionBelow20": 0.0,
+      "fractionGt250": 0.0
+    },
+    "nativeOFF": {
+      "meanEncodedLuma": 83.44704962686566,
+      "medianEncodedLuma": 79.7097,
+      "fractionBelow20": 0.014925373134328358,
+      "fractionGt250": 0.0
+    }
+  },
+  "controlEdgeMetrics": {
+    "leftWallInner": {
+      "locationPx": 305,
+      "signedGradientDN": -22.78540000000001
+    },
+    "rightWallInner": {
+      "locationPx": 589,
+      "signedGradientDN": 40.136399999999995
+    },
+    "leftWindowFrame": {
+      "locationPx": 38,
+      "signedGradientDN": 27.36220000000001
+    },
+    "checkoutRightSilhouette": {
+      "locationPx": 379,
+      "signedGradientDN": -54.314899999999994
+    }
+  },
+  "thresholds": {
+    "ceilingMeanGain": 0.05,
+    "whiteWallMeanGain": 0.08,
+    "floorMeanGain": 0.08,
+    "kitchenRearFloorMeanGain": 0.12,
+    "kitchenRelativeShadowMax": 0.9,
+    "wholeShadowNoIncrease": true,
+    "clipFractionMax": 0.01,
+    "edgeMaxLocationShiftPx": 2,
+    "edgeMinContrastRatio": 0.65,
+    "edgeSameSign": true
+  },
+  "terminalPolicy": "B36 only may yield partial diagnostic response, A1-18 fresh required for full response terminal with decoded A0=A1 exact RGB; independent whole visual review still required; preserve first HOLD, no threshold/ROI adjustment."
+}
