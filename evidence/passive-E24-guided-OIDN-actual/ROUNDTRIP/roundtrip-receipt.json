@@ -1,0 +1,68 @@
+{
+  "mode": "capture",
+  "rangeReceiptSHA": "b622301e5e51063f65fb8a1194460291746581510940eb9315042ddd3bc8fb18",
+  "captureReceiptSHA": "a1dfbfb954eaf12449d910f2b020efa48d772b8f5f0c09de90b1c8f842ea46a0",
+  "historicalImageSHA": "57c9b3a1d0716ac60a14e6bdbb112a2d0e1b34364586897679a15455bc035d13",
+  "colorConfig": {
+    "viewLayer": "ViewLayer",
+    "storePasses": true,
+    "denoise": false,
+    "fileFormat": "OPEN_EXR",
+    "depth": 32,
+    "codec": "ZIP",
+    "sockets": {
+      "beauty": "Image",
+      "albedo": "Denoising Albedo",
+      "normal": "Denoising Normal"
+    },
+    "displayDevice": "sRGB",
+    "viewTransform": "AgX",
+    "look": "None",
+    "exposure": 0.0,
+    "gamma": 1.0,
+    "useCurveMapping": false,
+    "filmTransparent": false,
+    "pngColorMode": "RGB",
+    "pngColorDepth": "8"
+  },
+  "sourceGLBSHA": "1593ccd952fce728b85a55b1a26e87dd313da276b97ef4587b5687a7375e6ffc",
+  "beauty": {
+    "loadColorSpace": "Linear Rec.709",
+    "readColorSpace": "Linear Rec.709",
+    "min": 0.0,
+    "max": 1.5828503370285034,
+    "std": 0.10141504555940628,
+    "origin": "Blender bottom-up pixel array",
+    "EXRSHA": "9fbe5750b9412835d90dec82d83d12dc0e238c13aceb96f28d30e7f2f08340d1",
+    "PFMSHA": "1cdc59800099393ecda83449d35607936c2b189e1231643c5e691428401f27ad",
+    "PFMBytes": 6220816,
+    "independentFFmpegTopDownRGBExact": true
+  },
+  "A0DirectImageSHA": "a16b434089f68a247a56aa94f81b89d1531dc63158ef68263e4cd6eecaf011d4",
+  "A0PFMRoundtripImageSHA": "db3398f1a83f8c868455971f0470c5ab94a198d273ecf4926b62f7d095843970",
+  "albedo": {
+    "loadColorSpace": "Linear Rec.709",
+    "readColorSpace": "Non-Color",
+    "min": 0.03618805855512619,
+    "max": 0.9181050658226013,
+    "std": 0.27256736159324646,
+    "origin": "Blender bottom-up pixel array",
+    "EXRSHA": "079e74ce94cbe909769a4b9109c46a568f71f2814906309983844c9b633c394f",
+    "PFMSHA": "a0fcac4d92fd57e03fc11775b7c13892e7204bb4aa0334ec839aa30b07b9d739",
+    "PFMBytes": 6220816,
+    "independentFFmpegTopDownRGBExact": true
+  },
+  "normal": {
+    "loadColorSpace": "Linear Rec.709",
+    "readColorSpace": "Non-Color",
+    "min": -0.9998550415039062,
+    "max": 0.9999819993972778,
+    "std": 0.5515223145484924,
+    "origin": "Blender bottom-up pixel array",
+    "EXRSHA": "3bceab7a313aed17757066c2d287f127643bb8bf9b128a89f92d5c09ecb7d16b",
+    "PFMSHA": "c15ef42a28c8680e8ae29e10e49ad5eebabbfd60c8f793ca341eeb85aca9ebe2",
+    "PFMBytes": 6220816,
+    "independentFFmpegTopDownRGBExact": true
+  },
+  "terminal": "PASS_TRUE_FLOAT_GUIDE_PFM_TECHNICAL_RGB_CHECK_PENDING"
+}

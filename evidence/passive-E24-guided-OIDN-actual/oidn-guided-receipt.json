@@ -1,0 +1,47 @@
+{
+  "terminal": "PASS_OFFICIAL_PASSIVE_GUIDED_OIDN_FLOAT_OUTPUT_ONLY",
+  "command": [
+    "/tmp/oidn-v2.5.1-isolated/unpacked/oidn-2.5.1.x86_64.linux/bin/oidnDenoise",
+    "--device",
+    "cpu",
+    "--filter",
+    "RT",
+    "--hdr",
+    "/tmp/passive-E24-guide-actual/ROUNDTRIP/beauty.pfm",
+    "--alb",
+    "/tmp/passive-E24-guide-actual/ROUNDTRIP/albedo.pfm",
+    "--nrm",
+    "/tmp/passive-E24-guide-actual/ROUNDTRIP/normal.pfm",
+    "--quality",
+    "high",
+    "--threads",
+    "1",
+    "--affinity",
+    "0",
+    "--type",
+    "float",
+    "--output",
+    "/tmp/passive-E24-guide-actual/B-guided-oidn.pfm"
+  ],
+  "device": "CPU",
+  "cleanAux": false,
+  "quality": "high",
+  "filter": "RT",
+  "type": "float",
+  "acquisitionGit": "551c2d9f231e944bd570ab32b549ee476860e3d3",
+  "sourceGLBSHA": "1593ccd952fce728b85a55b1a26e87dd313da276b97ef4587b5687a7375e6ffc",
+  "gateSHA": "697110e3fd72f937ea0a081bd164a2d76640d61cb6e23ccda4aa215f152bed8a",
+  "inputPFM": {
+    "beauty": "1cdc59800099393ecda83449d35607936c2b189e1231643c5e691428401f27ad",
+    "albedo": "a0fcac4d92fd57e03fc11775b7c13892e7204bb4aa0334ec839aa30b07b9d739",
+    "normal": "c15ef42a28c8680e8ae29e10e49ad5eebabbfd60c8f793ca341eeb85aca9ebe2"
+  },
+  "exit": 0,
+  "wallSeconds": 3.808,
+  "logSHA": "d37360533492df67f3a585bf47f4c759df5d06ff7b391fcb88ba55ff4a163a04",
+  "outputSHA": "c4b934944b963ea9bdbd78a46587a132b0be0a2ae2193a241a759959d10c1563",
+  "range": [
+    0.0001747850183164701,
+    0.5340876579284668
+  ]
+}
