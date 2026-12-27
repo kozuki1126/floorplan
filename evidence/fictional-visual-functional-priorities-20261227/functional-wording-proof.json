@@ -1,0 +1,157 @@
+{
+  "scope": "Independent source-only implementation candidate: two new helper/test and one validate.ts two-line change; no live app/branch/build/actual browser integration. Existing error message only corrected for exact known functional source body; all severity/rule IDs/score/issue count and capacity unknowns preserved.",
+  "baseCommit": "9b9840c7d5d6eb0d1bfc20b0e5b3512feb57bf3b",
+  "baseTree": "63f73abe49b41a597b324d13ee1fd4a072ff35bc",
+  "baseBuild": "5fcec98261fe8e4922ee6be6fdeb868ec51df962425d0be9624c08c81fb72dc0",
+  "sourceCountBefore": 1163,
+  "sourceAfterExpected": 1165,
+  "docs": 227,
+  "evidence": 5413,
+  "files": {
+    "src/lib/functionalRequirementReference.ts": {
+      "bytes": 16137,
+      "sha256": "3a90ff0ebcc42cdfb8f156212375bf21f7ccfb89623693c6b8dcbb15c4541b2d",
+      "git": "1ff624dadd3f408266c2033f89482529d95ac787",
+      "preSHA256": null
+    },
+    "src/lib/functionalRequirementReference.test.ts": {
+      "bytes": 5988,
+      "sha256": "de6a71e09ed0bb64bab4876e680221d04ab6de80e3a605f18cc71b0963af9030",
+      "git": "9ec8849db4436323f1d4c68f1c64b3389b246a16",
+      "preSHA256": null
+    },
+    "src/lib/validate.ts": {
+      "bytes": 65385,
+      "sha256": "7fc1f2e76783cc206fd73c05d8a99f238f81e47860ab0248376fa293caf06e76",
+      "git": "2c5ceaf60bd78d88890ac2704a22bf1151c53803",
+      "preSHA256": "2e387ce514da8cb947a840275cb7b91b29a7b6198db640fa8a5478901c91bfc7"
+    }
+  },
+  "virtualSourceComparisons": {
+    "AST": 3,
+    "checks": 203,
+    "raw": {
+      "cafe": {
+        "score": 0,
+        "issueCount": 23,
+        "changes": [
+          {
+            "ruleId": "equipment.fixture.required-kitchen-sink",
+            "targetId": "zone-fictional-cafe-morning-light-kitchen",
+            "before": "「厨房 kitchen」に必要なシンクが配置されていません",
+            "after": "「厨房 kitchen」：資料一致のシンク本体あり・給排水／必要能力未確認（充足未判定）"
+          }
+        ]
+      },
+      "ramen": {
+        "score": 0,
+        "issueCount": 25,
+        "changes": [
+          {
+            "ruleId": "equipment.fixture.required-kitchen-sink",
+            "targetId": "zone-fictional-ramen-yoru-kitchen",
+            "before": "「厨房 kitchen」に必要なシンクが配置されていません",
+            "after": "「厨房 kitchen」：資料一致のシンク本体あり・給排水／必要能力未確認（充足未判定）"
+          }
+        ]
+      },
+      "bakery": {
+        "score": 0,
+        "issueCount": 23,
+        "changes": [
+          {
+            "ruleId": "equipment.fixture.required-kitchen-sink",
+            "targetId": "zone-fictional-bakery-mugi-20261227-production",
+            "before": "「厨房 production」に必要なシンクが配置されていません",
+            "after": "「厨房 production」：資料一致のシンク本体あり・給排水／必要能力未確認（充足未判定）"
+          },
+          {
+            "ruleId": "equipment.fixture.required-display",
+            "targetId": "zone-fictional-bakery-mugi-20261227-display",
+            "before": "「ディスプレイ display」に必要な陳列什器が配置されていません",
+            "after": "「ディスプレイ display」：資料一致の陳列什器あり・荷重／必要陳列量未確認（充足未判定）"
+          },
+          {
+            "ruleId": "equipment.fixture.required-checkout",
+            "targetId": "zone-fictional-bakery-mugi-20261227-checkout",
+            "before": "「レジ checkout」に必要なレジが配置されていません",
+            "after": "「レジ checkout」：資料一致のレジ台あり・POS／必要能力未確認（充足未判定）"
+          }
+        ]
+      },
+      "foodretail": {
+        "score": 0,
+        "issueCount": 32,
+        "changes": [
+          {
+            "ruleId": "equipment.fixture.required-sales",
+            "targetId": "zone-fictional-mini-super-hibiki-20261227-selling",
+            "before": "「売場 selling」に必要な売場什器が配置されていません",
+            "after": "「売場 selling」：資料一致の陳列什器・本体あり・追加棚／必要陳列量未確認（充足未判定）"
+          },
+          {
+            "ruleId": "equipment.fixture.required-dairy",
+            "targetId": "zone-fictional-mini-super-hibiki-20261227-dairy",
+            "before": "「日配・チルド dairy」に必要な冷蔵ケースが配置されていません",
+            "after": "「日配・チルド dairy」：資料一致の冷蔵ケースあり・冷凍は別／温度帯・必要容量未確認（充足未判定）"
+          },
+          {
+            "ruleId": "equipment.fixture.required-checkout",
+            "targetId": "zone-fictional-mini-super-hibiki-20261227-checkout",
+            "before": "「レジ checkout」に必要なレジが配置されていません",
+            "after": "「レジ checkout」：資料一致のレジ台あり・POS／必要能力未確認（充足未判定）"
+          }
+        ]
+      },
+      "atelier": {
+        "score": 0,
+        "issueCount": 13,
+        "changes": [
+          {
+            "ruleId": "equipment.fixture.required-checkout",
+            "targetId": "zone-fiction-atelier-5",
+            "before": "「会計・スタッフ」に必要なレジが配置されていません",
+            "after": "「会計・スタッフ」：資料一致のレジ台あり・POS／必要能力未確認（充足未判定）"
+          }
+        ]
+      },
+      "convenience": {
+        "score": 0,
+        "issueCount": 27,
+        "changes": [
+          {
+            "ruleId": "equipment.fixture.required-dairy",
+            "targetId": "zone-fiction-localmart-2",
+            "before": "「冷蔵チルド」に必要な冷蔵ケースが配置されていません",
+            "after": "「冷蔵チルド」：資料一致の冷蔵ケースあり・冷凍は別／温度帯・必要容量未確認（充足未判定）"
+          },
+          {
+            "ruleId": "equipment.fixture.required-sales",
+            "targetId": "zone-fiction-localmart-3",
+            "before": "「日用品・常温棚」に必要な売場什器が配置されていません",
+            "after": "「日用品・常温棚」：資料一致の陳列本体あり・追加棚／必要陳列量未確認（充足未判定）"
+          },
+          {
+            "ruleId": "equipment.fixture.required-frozen",
+            "targetId": "zone-fiction-localmart-4",
+            "before": "「冷凍・特売」に必要な冷凍ケースが配置されていません",
+            "after": "「冷凍・特売」：資料一致の冷凍ケースあり・温度帯／必要容量未確認（充足未判定）"
+          }
+        ]
+      }
+    }
+  },
+  "scopeCounts": {
+    "issueTotal": 143,
+    "targetMessages": 12,
+    "nonTargetMessages": 131,
+    "actualSourceReadOnlyChecks": 203,
+    "allSixScoresUnchanged": true
+  },
+  "prereg": {
+    "target": "functionalRequirementReference.test.ts + validate.test.ts, tsc, Vite, current source pins, exact six original actual 1440 validation before/after and representative390/320 card",
+    "negative": "generic fixtures unchanged, duplicate/invalid identity/host/phase/outside zone/other taxonomy remain old issue wording; cold freezer never refrigerated role; no automatic fulfillment/score/quantity/price/geometry/data change",
+    "cross": "all issue ruleId severity target/sourceSelection/score/order unchanged; actual JSON raw six exports common behavior exact, old full regression required, if source change rebase exact before guards/build/counts",
+    "noStageApply": true
+  }
+}

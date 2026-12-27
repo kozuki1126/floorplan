@@ -1,0 +1,54 @@
+{
+  "schema": "design-presentation-boundary-source-plan-v1",
+  "status": "SOURCE_ONLY_PREREG_NO_NEW_RENDER_MODE_CANDIDATE",
+  "base": {
+    "commit": "9b9840c7d5d6eb0d1bfc20b0e5b3512feb57bf3b",
+    "tree": "63f73abe49b41a597b324d13ee1fd4a072ff35bc",
+    "sourceCount": 1163,
+    "sourceDigest": "b6ed527ff757cfff79d5c72a0e708dcd542539b43435151c38a2cd4db514d8ae",
+    "dataDigest": "7f054abdbcabb0e3f5ac7cb02081b0e17832f07088fea8a8676c894384c2b168",
+    "distDigest": "43a00c1e225fd6fcd55bcc29b2d510086ad2f6ba51840e16c7828f1e3eeb1727",
+    "indexSHA": "5fcec98261fe8e4922ee6be6fdeb868ec51df962425d0be9624c08c81fb72dc0",
+    "boundarySources": {
+      "src/components/Header.tsx": "2bdb97f73022c0a7103f2af3fbc1197e0c9f0e102c626ce33fff4ff65c5f0df9",
+      "src/components/ThreePreview.tsx": "91ed886edbf4b4ae8a5762d57fa23d7cf9a2ebb93d668254cde5a41bbc321ba7",
+      "src/components/ViewPanel.tsx": "a5e14898fedeb6540212389940e7b4bd36af7478b6cc5439bf28870eda14d23c",
+      "src/lib/renderingPolicy.ts": "045efe9cc620f16241d4113e23ca32a56fe30c67450ff9ef5a226a26f6deea58"
+    }
+  },
+  "priority": [
+    {
+      "id": "D1_SELECTED_PLACEMENT",
+      "sourceOnlyStageGit": "974b59ca685544ba0fe07833040acf10e8cc5ea7",
+      "patchGit": "c8a8737cd5e501c52af87467a329e97d6013f9d3",
+      "candidateSourceCount": 1164,
+      "candidateSourceDigest": "00e5c6e937fb58cb466ff37801886544c69c6e3e2dd5f32f2287bf221decb2a7",
+      "actualRunnerGit": "dcb7486bdce5a09884053210cdaff3e5472310ff",
+      "gate": "first-screen 5/5 at390 and actual benefit over repeated A0, no ordinary6/geometry/callback/keyboard/AX regressions; current root source exact, no build yet"
+    },
+    {
+      "id": "P1_EXISTING_PRESENTATION_ROUTE_A0",
+      "gate": "independent baseline-only first; no B if no real user action/visual gain"
+    }
+  ],
+  "sourceFacts": [
+    "Header editing/viewing is interaction intent; viewing protects editing with synchronous App transition guard. Header's quality text explicitly defers actual quality to 3D.",
+    "View mode plan/split/three separate from interaction intent. Existing focus mode hides panels and restores, session-only; user can open panel to exit focus. No extra mode required until baseline shows benefit.",
+    "ViewPanel presentation template is explicit project viewSettings commit/history, not permission or proof of actual detailed rendering. Do not silently auto-set template in a session-only mode shortcut.",
+    "ThreePreview quality switch button disabled in editing, software WebGL, or >160 fixtures. Existing compact operation guide and fallback status, retained frame/pending/proxy badges must remain; software fallback not full Presentation, actual native subset not all fixtures native.",
+    "Visualization staging decorative content only presentation/walkthrough templates and explicitly non-authored/unexported; preserve visible warning."
+  ],
+  "baselineRoute": [
+    "Fresh exact current source/browser; café and atelier fictional JSON, actual 1440 and390 plan/import/FIT; preserve source SHA.",
+    "Actual design/editing screenshot, selected placement and keyboard/coordinate edits/Undo/Redo, protected viewing negative.",
+    "From same design state actual pointer route 閲覧→3D→集中表示; count visible pointer actions/wheels, capture camera/canvas viewport area and toolbar/side-panel occupancy. Explicit presentation template only via existing ViewPanel and record viewSettings difference; separate session-only route with no template change. Existing focus mode restores panels; measure return to same design state.",
+    "Record visible label plus renderer actual dataset requestedQualityKey/renderedQualityKey/qualityBuildStage/qualityFallback/webglRendererClass/native subset counts, busy false, positive draws/triangles, retained or failed not fresh. Distinct viewpoints only if actual supported. Software cannot certify full detailed/GPU.",
+    "Raw JSON and ordinary6 before/after session-only route exact, selection/fixture geometry unchanged; explicit template route compare all geometry excluding viewSettings then public editing restore original saved JSON."
+  ],
+  "possibleFollowup": "Only after A0 shows >1 real pointer action and user-facing clarity benefit, propose one compact session-only presentation workspace shortcut using existing guarded editing→viewing and 3D/focus transitions. No renderer/preset/data changes; do not add new view state, no automatic quality/template claim. Existing 3D/focus/keyboard controls remain. If existing focus path adequate, no B; pivot model material/layout work.",
+  "gates": [
+    "Need A0/A1 repeat exact route, source and original behavior, all controls reachable, desktop/mobile no overflow. New action >=44px and one pointer route, readOnly lock applied before painted protection. No edit mutations via buttons/keyboard/drag while presentation. Return exact prior design state/selection or explicit choice; no hidden navigation.",
+    "No source mutation beyond narrow target, all ordinary6 raw exact, unchanged project/geometry; no renderer shader/LOD/budget changes. Actual fallback/retained/proxy/quality status visible, no proxy native mislabel.",
+    "No new UX score or quality claim without actual; original direct-search V3/POSITIVE_SCOPE HOLD preserved. No main/deploy; heavy only after root grant."
+  ]
+}

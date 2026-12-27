@@ -1,0 +1,56 @@
+{
+  "schema": "selected-fixture-placement-first-screen-v1",
+  "status": "SOURCE_ONLY_NO_ACTUAL_CANDIDATE_CLAIM",
+  "baseInspector": "ea54122493f8dcb6441cd8ba29ab2bb23f3e356e6a4813ed1cbda139515e5fff",
+  "baseInspectorTest": "7b9675c0a2b8450d499ec8952c30902ecba1c4a8e8b8b39e79bad0289c146a7a",
+  "patchGit": "c8a8737cd5e501c52af87467a329e97d6013f9d3",
+  "files": [
+    {
+      "path": "src/components/Inspector.tsx",
+      "git": "51eaaeb1145f3299e057af9f6c7341c1b28da0be",
+      "beforeSHA256": "ea54122493f8dcb6441cd8ba29ab2bb23f3e356e6a4813ed1cbda139515e5fff",
+      "afterSHA256": "a871d5018341f003e98ad096fdfdd8b33ccca748f24cb55bde23e52f613cc7c5"
+    },
+    {
+      "path": "src/components/Inspector.test.tsx",
+      "git": "2faa57d5a8f6e30c26f2a98b50fbec6b04cc7149",
+      "beforeSHA256": "7b9675c0a2b8450d499ec8952c30902ecba1c4a8e8b8b39e79bad0289c146a7a",
+      "afterSHA256": "37c735f8f39248ad01b4b312c6bf9a60f4abc9066d3a19f03450df88563be185"
+    },
+    {
+      "path": "src/components/SelectedFixturePlacement.css",
+      "git": "de5c21c1716d04b000edb7c3280260c0e97b957c",
+      "beforeSHA256": null,
+      "afterSHA256": "1001a1ac0a6282668e8a97ca031de1f9d5801e15e116fcc3759ae77d0d80600e"
+    }
+  ],
+  "historicalUX": [
+    {
+      "case": "cafe",
+      "projectSHA": "e95789f17a4b1c99762decba0dc460683cb89130fa88758569343e4a370fd2b7",
+      "fixture": "fixture-fictional-cafe-morning-light-fridge",
+      "screenshotSHA": "3943f727d8c1be88a32ca89eaaab07d04bcadfe7b24657ccf1b05db3f1d2aa9c",
+      "archiveManifest": "fe5d76532d3e886fda11fd2931dc6d1abc364faf"
+    },
+    {
+      "case": "atelier",
+      "projectSHA": "ab0ebd126b8a934324a744fe73468aad8f6a770be768ec2bca74b33cc91245f0",
+      "fixture": "fx-atelier-stock",
+      "screenshotSHA": "00bcd764427627595ce46a590b54bf7d3a2f531aa2b52bb2f641957facba5ede",
+      "archiveManifest": "2f343335841d99ba8537ec4d94c916d0789921a4"
+    }
+  ],
+  "historicalLimitation": "Both existing actual selected-dimension captures followed radio check; no initial zero-scroll metric claim. Actual A0 must independently establish route before B.",
+  "stageGuard": "After current units candidate adoption, pin exact A0 source count/digest, data digest, dist digest/index and remote adopted commit/tree. Compare A0/B source inventory all paths exactly except 3 manifest paths; B fresh build, units source identical between A0/B; direct-search candidate not present. Root source untouched. Existing current local root dirty docs/assets not consumed without exact pin verification.",
+  "route": "Fresh A0/B/A1, mobile 390x844 and 320x800 plus desktop1440x900. Public JSON import with scoped modal close; actual FIT; click visible fixture mouse/touch point; public drawer opener/tab if needed; wait natural app selection settle 500ms; before any form interaction or wheel capture first-screen. Never call focus/scrollIntoView/scrollTop write/locator.click on measured field. Existing app selectedPanelRef scrollIntoView preserved in both arms.",
+  "gates": [
+    "390 each café/atelier: A0 and A1 visible X/Y/W/D/H count identical, B >=5/5 fully visible labels+input hit inside actual panel clipping and viewport, B>A0. No claim if A0 already five; no posthoc alternate metric.",
+    "320 each: B >=4/5 labels+inputs visible and >=A0; prove all five reachable through natural user scroll; no horizontal document/drawer overflow. 1440 B >=A0 and no field size regression.",
+    "Warning: new quick strip exact headline and visible 施工・安全未確認, anchoring/FL warnings when applicable; old detailed reference card and SKU-specific warnings unchanged live DOM, accessible labels/data/help reachable. No safety/installation or source confidence claim.",
+    "Compare old controls as role/name/value/disabled/required multiset, native radio groups retain two choices and keyboard; open B precision duplicate native disclosure via Enter/Space (44px), verify all old direction/count/gap, status and preview; Escape closes summary and restores focus, no project write; native disclosure local state, original callback unchanged.",
+    "Test editable fixture coordinate +10mm via canonical numeric oracle (same units fix if adopted), Undo/Redo, raw JSON restored; readOnly and locked disabled as old, original controls/labels and lock hint preserved. No hidden safety disclosures. Existing duplication action tests unchanged.",
+    "Ordinary six raw before/after and A0/B/A1 exact (fixed time), no source/data/dist mutation during browser; no global screenshot pixel equality asserted because target panel intentionally changes; full before/after screens retained; non-target plan geometry/CTM/fixture identities exact after same fit under same width.",
+    "Target existing Inspector, FixturePlacementModeControls, LengthInput, units tests; TypeScript/Vite; full one worker only after actual scoped pass. No main/deploy."
+  ],
+  "holdPolicy": "Any source guard, baseline reproducibility, first-screen visibility, keyboard/AX, raw exports or functional failure HOLD; preserve all actual receipts, no threshold/crop rework."
+}

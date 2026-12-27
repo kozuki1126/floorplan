@@ -1,0 +1,41 @@
+{
+  "schema": "selected-fixture-placement-static-proof-v1",
+  "patchGit": "c8a8737cd5e501c52af87467a329e97d6013f9d3",
+  "preregGit": "3eb5f98eee882325633f9707b0b03e691196e05c",
+  "runnerGit": "dcb7486bdce5a09884053210cdaff3e5472310ff",
+  "files": [
+    {
+      "path": "src/components/Inspector.tsx",
+      "git": "51eaaeb1145f3299e057af9f6c7341c1b28da0be",
+      "beforeSHA256": "ea54122493f8dcb6441cd8ba29ab2bb23f3e356e6a4813ed1cbda139515e5fff",
+      "afterSHA256": "a871d5018341f003e98ad096fdfdd8b33ccca748f24cb55bde23e52f613cc7c5"
+    },
+    {
+      "path": "src/components/Inspector.test.tsx",
+      "git": "2faa57d5a8f6e30c26f2a98b50fbec6b04cc7149",
+      "beforeSHA256": "7b9675c0a2b8450d499ec8952c30902ecba1c4a8e8b8b39e79bad0289c146a7a",
+      "afterSHA256": "37c735f8f39248ad01b4b312c6bf9a60f4abc9066d3a19f03450df88563be185"
+    },
+    {
+      "path": "src/components/SelectedFixturePlacement.css",
+      "git": "de5c21c1716d04b000edb7c3280260c0e97b957c",
+      "beforeSHA256": null,
+      "afterSHA256": "1001a1ac0a6282668e8a97ca031de1f9d5801e15e116fcc3759ae77d0d80600e"
+    }
+  ],
+  "staticChecks": {
+    "gitApplyCheck": "PASS read-only at exact Inspector paths",
+    "basicFieldsetLineMultisetExact": true,
+    "modelReferenceThroughEnvelopeOriginalBytesExact": true,
+    "referenceBytes": 46184,
+    "advancedDuplicateFieldsetBytesExact": true,
+    "noOtherSelectionOrCatalogChange": true,
+    "runnerPythonAST": "PASS",
+    "tsxParser": "UNAVAILABLE missing local TypeScript module, not claimed",
+    "targetTests": "NOT_RUN",
+    "tsc": "NOT_RUN",
+    "build": "NOT_RUN",
+    "browser": "NOT_RUN"
+  },
+  "scope": "Selected fixture only; source unchanged root; current exact units adoption pin required; direct search B remains HOLD/unadopted."
+}
