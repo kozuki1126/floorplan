@@ -1,0 +1,108 @@
+{
+  "terminal": "MUGI_PASSIVE_CEILING_FIXED_FRAME_DIAGNOSTIC_PASS_ONLY",
+  "sourceGLBSHA": "57e779314c32c96092f4d9c6bbac839a24fc2c55ce5c1177d2205ab2d24a456a",
+  "sourceFingerprint": "dc99875db5c6b2194a5aa74da70b4b771a3e07dd130f572c1898fc2577ac6e7d",
+  "oldSourceFingerprint": "2cd9fc4e5e286eddd3a4eeb073eb0bbdb231a032c43f2aad1076fe364637a01e",
+  "fixedHistoricalFrameSHA": "2c2298be4339f74969a7b1756a494c5ad5de82add1593ec63720088e57ea399f",
+  "camera": {
+    "seconds": 6.5,
+    "shot": "customer-sales-aisle",
+    "planXYZm": [
+      4.85,
+      11.725454097148024,
+      1.62
+    ],
+    "planTargetXYZm": [
+      4.85,
+      7.6,
+      1.45
+    ],
+    "blenderXYZm": [
+      0.04999999999999982,
+      -5.3254540971480235,
+      1.62
+    ],
+    "blenderTargetXYZm": [
+      0.04999999999999982,
+      -1.1999999999999993,
+      1.45
+    ]
+  },
+  "cameraBvh": {
+    "terminal": "SYNTHETIC_CAMERA_BVH_PATH_PASS_ONLY",
+    "meshTriangles": 84198,
+    "segments": 100,
+    "nearFrustumProbes": 505,
+    "minEyeToMeshSurfaceM": 1.020345687866211,
+    "minForwardHitM": 3.9968883991241455,
+    "hardCutSeconds": [],
+    "narrativeSourceCutsSeconds": [
+      5.0,
+      11.0
+    ],
+    "cameraRadiusM": 0.2,
+    "sampleMarginM": 0.23,
+    "scope": "solid imported surfaces only, not real body/egress/door motion",
+    "actualFrontFacadeBBoxPlanM": [
+      [
+        -0.19599981307983416,
+        12.799999618530274,
+        -4.038885232475611e-16
+      ],
+      [
+        9.795999813079835,
+        13.65,
+        3.0240001678466797
+      ]
+    ]
+  },
+  "ceilingBBoxBlenderM": [
+    [
+      -4.800000190734863,
+      -6.400000095367432,
+      2.940000057220459
+    ],
+    [
+      4.800000190734863,
+      6.400000095367432,
+      3.0
+    ]
+  ],
+  "ceilingFirstHits": 640,
+  "pairedTransitions": {
+    "world->ceiling": 560,
+    "source-mesh->ceiling": 80,
+    "source-mesh->source-mesh": 2533,
+    "source-fixture->source-fixture": 427
+  },
+  "oldCounts": {
+    "world": 560,
+    "source-mesh": 2613,
+    "source-fixture": 427
+  },
+  "newCounts": {
+    "ceiling": 640,
+    "source-mesh": 2533,
+    "source-fixture": 427
+  },
+  "fixtureHitsExact": {
+    "fixture-fictional-bakery-mugi-20261227-ingredient-rack": 2,
+    "fixture-fictional-bakery-mugi-20261227-bread-b": 209,
+    "fixture-fictional-bakery-mugi-20261227-bread-c": 204,
+    "fixture-fictional-bakery-mugi-20261227-bread-a": 12
+  },
+  "resolution": [
+    320,
+    180
+  ],
+  "samples": 4,
+  "seed": 17,
+  "denoise": false,
+  "lighting": "same fixed diagnostic area lamps (2600 W/8m,1800 W/9m,1100 W/7m) and neutral world strength.45; illustrative energy settings, not lux/actual luminaire photometry",
+  "screenTerminal": "HOLD_SCREEN_CAPTURE_ONLY",
+  "scope": "actual one low-resolution still with authored passive ceiling only; matched historical actual frame0; no physical lighting or finished quality",
+  "renderSHA": "2c75136e1e8be52af520c8d9a14f019eaf771620f0757131715571c1b49db053",
+  "renderBytes": 84933,
+  "elapsedSeconds": 6.588,
+  "sourceFingerprintUnchanged": true
+}
