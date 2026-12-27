@@ -1,0 +1,161 @@
+{
+  "schema": "github-blob-parts-cas-archive-v1",
+  "archive": "tenant-height-canonical-resume-actual-CAS.zip",
+  "bytes": 6335716,
+  "sha256": "b13465b907a0db72f4b44d3f85c6b80f235389a1edc85b19c80642f9ddfc39f3",
+  "partBytes": 480000,
+  "restoration": "Concatenate decoded raw Git blobs in index order; verify per-part byte count/SHA256 and archive byte count/SHA256. Unzip manifest.json and restore every file from objects/<sha256>; verify paths, byte count and SHA256.",
+  "verifiedLocalRestore": {
+    "pathCount": 706,
+    "objectCount": 85,
+    "originalBytes": 39239488,
+    "allByteExact": true
+  },
+  "baseCommit": "349714ec0db21aa79ae3417e571e9256a6961bf1",
+  "sourceInventory": "e26fc0ee192a089b03cce905c39e3f16719f047e1ed37886d740548a4b4b303f",
+  "candidateBuildSha256": "b1fc99f8e1bdf0d59392c83e43b40e53e5fe9e0b2501b01cd9f45f907364aeb8",
+  "runnerGit": "69b1b941c2fdbc4dcbc168ae5bea3b61fbe26868",
+  "scope": "Synthetic E2E. No real facility installation or JIS certification. Strict candidate payload unchanged; historical genuine HOLD retained.",
+  "testSummary": {
+    "target": 15,
+    "typescript": "PASS",
+    "vite": "PASS",
+    "baselineActual": {
+      "checks": 342,
+      "runs": 15
+    },
+    "candidateActual": {
+      "checks": 1179,
+      "runs": 15
+    },
+    "oldHold": {
+      "checks": 120,
+      "expectedChecks": 121,
+      "reason": "maxFlM serialized as 2.0000999999999998 rather than canonical 2.0001"
+    }
+  },
+  "receiptBlobs": {
+    "oldA0": "ad1ef92cbe47ef0538cd5c1e80ceef2381f13e28",
+    "oldBHold": "d24c5b85a09d6d79b754c792d9f6a55cb22b2162",
+    "oldBAfter": "a6d77eb461e576498e7a64a3a02c2d6d44914d7b",
+    "oldBTerminalHoldScreenshot": "2e15ce7a07bd51232b2d6eb40b87d8e37b20891d",
+    "newBKnown1440": "aabe390b082c9335d8f45ff7445dd1c1877b4a3b",
+    "newA0Unknown1440": "405a9449736bb35e2c155ac948b7f384e3a9d6d9",
+    "newBUnknown1440": "b031b93aa33adf644138eadeba584c21ee6db9a4",
+    "newA0Mobile": "2af7398474edf58dcddb3e8a13421dd428ff3561",
+    "newBMobile": "61656adfdb8ece4984996365c2712fa8708aeb17",
+    "newA0Nonactive": "50cb58c506ca31963557f4117dd43655117351c9",
+    "newBNonactive": "8e74b3a283665272ca85dbb4bda52e0874644d50",
+    "newBKnown1440After": "d1d02dc782bf7e2d9e81a86465179515f9f5fc3e",
+    "newBUnknown1440After": "207d0ee7ab10e9c2a81a464b6c1cf38881eadc72"
+  },
+  "sourceGit": {
+    "src/App.tsx": "e32808b7e8cd82fe8acd7ad23a93d9218f070f6f",
+    "src/components/TenantHeightLimitAuthoring.css": "a895fa314a185874fbfd4de4dd991fe1a418edc3",
+    "src/components/TenantHeightLimitAuthoring.test.tsx": "194f451dde75ad1fd17632d62a6fb3c824c10d0f",
+    "src/components/TenantHeightLimitAuthoring.tsx": "4f872d3c4b059e9f480f6485ad074ffc6a9d7bb1",
+    "src/lib/tenantHeightLimitAuthoringV1.ts": "406784af0fbae9b36854518992ea7e6bd042cedf",
+    "src/lib/tenantHeightLimitAuthoringV1.test.ts": "b53701cc1007e50b151356ba0528366f0c51af6c",
+    "src/lib/tenantHeightLimitCommitHistory.test.ts": "f9936db1c23e28918c678bf0f68d47e45e599f9b"
+  },
+  "parts": [
+    {
+      "index": 0,
+      "offset": 0,
+      "bytes": 480000,
+      "gitsha": "f14fade6fa56b2d8c48bde128b6d3965eadb1ba4",
+      "sha256": "090ccb2412ab985b3519b5ab9615956533e0f0ee5e9ae9f59d89ad4ed813ecc8"
+    },
+    {
+      "index": 1,
+      "offset": 480000,
+      "bytes": 480000,
+      "gitsha": "bb18bb4f3b719cbaf56b43bbbbac3e7f6b4ed2dc",
+      "sha256": "2409919d47549adfc1f0148cc9ab92a09e782f9bc6b0798152f7ee3e048eea63"
+    },
+    {
+      "index": 2,
+      "offset": 960000,
+      "bytes": 480000,
+      "gitsha": "75374befac0c84ad4eac68637897af90d2430456",
+      "sha256": "f52975cfbfc5965214b301a9e81cd7870bd9656cd9fc1df0f30fe74ef584168e"
+    },
+    {
+      "index": 3,
+      "offset": 1440000,
+      "bytes": 480000,
+      "gitsha": "b680d057848b9924ecf9e2b0ddf3555abfbe4dd6",
+      "sha256": "6acd308da029486b391b78375076ffd87c4ab7117891417d28a3d785eccff8e8"
+    },
+    {
+      "index": 4,
+      "offset": 1920000,
+      "bytes": 480000,
+      "gitsha": "ab6fd675d11b4e149b4f36436cab3c572662fc70",
+      "sha256": "f598a6e000f7b6cef05f6433c2b56e1c6b76bc09aa9183cdbc95323cd5e05474"
+    },
+    {
+      "index": 5,
+      "offset": 2400000,
+      "bytes": 480000,
+      "gitsha": "c1381ea16d6f1bc9e10d3caf23271eb2ada22a65",
+      "sha256": "78ff31cf55ec0ebc565f2fc659358f05f9d693d5106d53fffee11deaf2d25e39"
+    },
+    {
+      "index": 6,
+      "offset": 2880000,
+      "bytes": 480000,
+      "gitsha": "cff6c2123d14ed66f97ec750b96ea41f3f48ac6a",
+      "sha256": "ad80b12cfb27327174619a2eb3838fe39e972a064dc58f3e360e0ca766fb6bb6"
+    },
+    {
+      "index": 7,
+      "offset": 3360000,
+      "bytes": 480000,
+      "gitsha": "f7221e485e084dfebdbb69f963c234e2276c9410",
+      "sha256": "6620f520e9cbd58082fcacfe6b280f204b7009e925681c855af8c8c2c66c7cb8"
+    },
+    {
+      "index": 8,
+      "offset": 3840000,
+      "bytes": 480000,
+      "gitsha": "9aec722b1318e768ae748dd746831e39dbcb3ed6",
+      "sha256": "3f5575105da253cf83ae602f86f33a9bae04f9570b30d5b5ec29abf782c50351"
+    },
+    {
+      "index": 9,
+      "offset": 4320000,
+      "bytes": 480000,
+      "gitsha": "f4d62a386bdceb0bcfe2a17f4b5562edafd1bc23",
+      "sha256": "9afa40f8eec4219a323e112611e0bdb3067be36c52895d4d206ff732bcf95bf1"
+    },
+    {
+      "index": 10,
+      "offset": 4800000,
+      "bytes": 480000,
+      "gitsha": "030fe96f17c4faf3056c98e623d4bb5cf341d4ad",
+      "sha256": "a02c1175aed4adac6137a250602d74b97baf3da90793c7fd7f28c7765737a102"
+    },
+    {
+      "index": 11,
+      "offset": 5280000,
+      "bytes": 480000,
+      "gitsha": "9e2e4713f46897d61ab6e1bc3e7295df0e232a2f",
+      "sha256": "decc592ef5ef153cde78d79e66c1d44cfb363b3a65c9eb5fdcd2a791d9a8532a"
+    },
+    {
+      "index": 12,
+      "offset": 5760000,
+      "bytes": 480000,
+      "gitsha": "40d66c172cf7260d9f18de94ad66d004aff7d1dc",
+      "sha256": "03c7e9f7cc0985d8df625b019ac0e9ebc1c1b9789116045e7509d97d04d7fdc8"
+    },
+    {
+      "index": 13,
+      "offset": 6240000,
+      "bytes": 95716,
+      "gitsha": "418eb7bc756faf70f05de6f517b7bda051692135",
+      "sha256": "2496b7602352b4084e91894b2c59e582c83738de310a34f9be952de05d42e47b"
+    }
+  ]
+}

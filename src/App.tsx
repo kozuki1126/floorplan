@@ -14,6 +14,9 @@ import {TenantShellDimensionReadout} from './components/TenantShellDimensionRead
 import {RegisteredWallDesignReferenceDownload} from './components/RegisteredWallDesignReferenceDownload';
 import {TenantServiceReferencePanel} from './components/TenantServiceReferencePanel';
 import {TenantExhaustHandoffAuthoring} from './components/TenantExhaustHandoffAuthoring';
+import {TenantHeightLimitAuthoring,type TenantHeightLimitSaveCallback,type TenantHeightLimitSaveResult} from './components/TenantHeightLimitAuthoring';
+import {prepareTenantHeightLimitCommit,type TenantHeightLimitSession,type TenantHeightLimitDraft} from './lib/tenantHeightLimitAuthoringV1';
+import type {TenantHeightLimitV1} from './types';
 import {prepareTenantExhaustHandoffCommit,type TenantExhaustHandoffSession,type TenantExhaustHandoffDraft,type TenantExhaustHandoffSaveResult,type TenantExhaustHandoffSaveCallback} from './lib/tenantExhaustHandoffAuthoringV1';
 import type {TenantUtilityHandoffV1} from './types';
 import {prepareTenantServiceReferenceCommitV1,type TenantServiceReferenceSaveCallbackV1,type TenantServiceReferenceSaveResultV1} from './lib/tenantServiceReferenceCommitV1';
@@ -176,12 +179,14 @@ interface AppHistory {
   tenantServiceReferenceReceipt?: {requestId:number;result:TenantServiceReferenceSaveResultV1};
   nkbTrialReceipt?: {requestId:number;ok:boolean;fixtureId?:string};
   exhaustHandoffReceipt?: {requestId:number;result:TenantExhaustHandoffSaveResult};
+  heightLimitReceipt?: {requestId:number;result:TenantHeightLimitSaveResult};
 }
 
 type HistoryAction =
   | { type: 'commit'; next: HistoryState; key?: string }
   | {type:'commitNkbPlacementTrial';requestId:number;expectedHistory:AppHistory;issuedUpdatedAt:string;request:NkbTrialRequest;preview:Nkb120PlacementTrial;fixtureId:string}
   | {type:'commitTenantExhaustHandoff';requestId:number;expectedHistory:AppHistory;activeLevelId:string;readOnly:boolean;session:TenantExhaustHandoffSession;rawDraft:TenantExhaustHandoffDraft;checkedHandoff:TenantUtilityHandoffV1}
+  | {type:'commitTenantHeightLimit';requestId:number;expectedHistory:AppHistory;activeLevelId:string;readOnly:boolean;session:TenantHeightLimitSession;rawDraft:TenantHeightLimitDraft;checkedReference:TenantHeightLimitV1}
   | { type:'commitTenantServiceReference';requestId:number;expected:HistoryState;activeLevelId:string;readOnly:boolean;
       session:TenantServiceReferenceAuthoringSessionV1;rawDraft:TenantServiceReferenceLinkV1;checkedLink:TenantServiceReferenceLinkV1 }
   | { type: 'transient'; next: HistoryState }
@@ -210,6 +215,24 @@ function serviceReferenceState(current:HistoryState,activeLevelId:string,readOnl
 }
 
 export function historyReducer(state: AppHistory, action: HistoryAction): AppHistory {
+  if(action.type==='commitTenantHeightLimit'){
+    const receipt=(result:TenantHeightLimitSaveResult)=>({requestId:action.requestId,result});
+    // Full history CAS: even a queued Undo/Redo to the same present invalidates the old lease.
+    if(state!==action.expectedHistory)return {...state,heightLimitReceipt:receipt({ok:false,issue:'stale-session'})};
+    const current=state.present;
+    const checked=prepareTenantHeightLimitCommit({source:current,activeLevelId:action.activeLevelId,readOnly:action.readOnly},
+      action.session,action.rawDraft,action.checkedReference);
+    if(!checked.ok)return {...state,heightLimitReceipt:receipt(checked)};
+    const project={...current.project,...checked.projectPatch};
+    if(projectArchitectureGeometrySignature(current.project)!==projectArchitectureGeometrySignature(project))
+      return {...state,heightLimitReceipt:receipt({ok:false,issue:'stale-session'})};
+    // Metadata-only facility source reference. One keyless history step, no host/topology normalization.
+    return {past:[...state.past,current].slice(-HISTORY_LIMIT),present:{...current,project},future:[],lastKey:null,lastTime:0,
+      ...(state.nkbTrialReceipt?{nkbTrialReceipt:state.nkbTrialReceipt}:{}),
+      ...(state.tenantServiceReferenceReceipt?{tenantServiceReferenceReceipt:state.tenantServiceReferenceReceipt}:{}),
+      ...(state.exhaustHandoffReceipt?{exhaustHandoffReceipt:state.exhaustHandoffReceipt}:{}),
+      heightLimitReceipt:receipt({ok:true,referenceId:checked.reference.id})};
+  }
   if(action.type==='commitTenantExhaustHandoff'){
     const receipt=(result:TenantExhaustHandoffSaveResult)=>({requestId:action.requestId,result});
     // Full history CAS also rejects a queued Undo/Redo that restores the same present object.
@@ -225,6 +248,7 @@ export function historyReducer(state: AppHistory, action: HistoryAction): AppHis
     return {past:[...state.past,current].slice(-HISTORY_LIMIT),present:{...current,project},future:[],lastKey:null,lastTime:0,
       ...(state.nkbTrialReceipt?{nkbTrialReceipt:state.nkbTrialReceipt}:{}),
       ...(state.tenantServiceReferenceReceipt?{tenantServiceReferenceReceipt:state.tenantServiceReferenceReceipt}:{}),
+      ...(state.heightLimitReceipt?{heightLimitReceipt:state.heightLimitReceipt}:{}),
       exhaustHandoffReceipt:receipt({ok:true,handoffId:checked.handoff.id})};
   }
   if(action.type==='commitNkbPlacementTrial'){
@@ -239,7 +263,7 @@ export function historyReducer(state: AppHistory, action: HistoryAction): AppHis
     // If normalization/protection changed any old source or the precise proposed instance,
     // reject entirely rather than silently accept a different position or data.
     if(next===state||JSON.stringify(next.present)!==JSON.stringify(proposed))return {...state,nkbTrialReceipt:receipt(false)};
-    return {...next,...(state.tenantServiceReferenceReceipt?{tenantServiceReferenceReceipt:state.tenantServiceReferenceReceipt}:{}),...(state.exhaustHandoffReceipt?{exhaustHandoffReceipt:state.exhaustHandoffReceipt}:{}),nkbTrialReceipt:receipt(true)};
+    return {...next,...(state.tenantServiceReferenceReceipt?{tenantServiceReferenceReceipt:state.tenantServiceReferenceReceipt}:{}),...(state.exhaustHandoffReceipt?{exhaustHandoffReceipt:state.exhaustHandoffReceipt}:{}),...(state.heightLimitReceipt?{heightLimitReceipt:state.heightLimitReceipt}:{}),nkbTrialReceipt:receipt(true)};
   }
   if(action.type==='commitTenantServiceReference'){
     const receipt=(result:TenantServiceReferenceSaveResultV1)=>({requestId:action.requestId,result});
@@ -256,7 +280,7 @@ export function historyReducer(state: AppHistory, action: HistoryAction): AppHis
     // Metadata-only: never invoke fixture host normalization or topology regeneration.
     // One keyless immutable history step, same history limit/redo reset as ordinary commit.
     return {past:[...state.past,current].slice(-HISTORY_LIMIT),present:{...current,project},future:[],lastKey:null,lastTime:0,
-      ...(state.nkbTrialReceipt?{nkbTrialReceipt:state.nkbTrialReceipt}:{}),...(state.exhaustHandoffReceipt?{exhaustHandoffReceipt:state.exhaustHandoffReceipt}:{}),tenantServiceReferenceReceipt:receipt({ok:true,linkId:checked.link.id})};
+      ...(state.nkbTrialReceipt?{nkbTrialReceipt:state.nkbTrialReceipt}:{}),...(state.exhaustHandoffReceipt?{exhaustHandoffReceipt:state.exhaustHandoffReceipt}:{}),...(state.heightLimitReceipt?{heightLimitReceipt:state.heightLimitReceipt}:{}),tenantServiceReferenceReceipt:receipt({ok:true,linkId:checked.link.id})};
   }
   const next=historyReducerCore(state,action);
   // Keep a pending receipt across batched unrelated actions until the mounted
@@ -264,10 +288,11 @@ export function historyReducer(state: AppHistory, action: HistoryAction): AppHis
   const withService=state.tenantServiceReferenceReceipt&&next!==state&&next.tenantServiceReferenceReceipt!==state.tenantServiceReferenceReceipt
     ?{...next,tenantServiceReferenceReceipt:state.tenantServiceReferenceReceipt}:next;
   const withNkb=state.nkbTrialReceipt&&withService!==state&&withService.nkbTrialReceipt!==state.nkbTrialReceipt?{...withService,nkbTrialReceipt:state.nkbTrialReceipt}:withService;
-  return state.exhaustHandoffReceipt&&withNkb!==state&&withNkb.exhaustHandoffReceipt!==state.exhaustHandoffReceipt?{...withNkb,exhaustHandoffReceipt:state.exhaustHandoffReceipt}:withNkb;
+  const withExhaust=state.exhaustHandoffReceipt&&withNkb!==state&&withNkb.exhaustHandoffReceipt!==state.exhaustHandoffReceipt?{...withNkb,exhaustHandoffReceipt:state.exhaustHandoffReceipt}:withNkb;
+  return state.heightLimitReceipt&&withExhaust!==state&&withExhaust.heightLimitReceipt!==state.heightLimitReceipt?{...withExhaust,heightLimitReceipt:state.heightLimitReceipt}:withExhaust;
 }
 
-function historyReducerCore(state:AppHistory,action:Exclude<HistoryAction,{type:'commitTenantServiceReference'|'commitNkbPlacementTrial'|'commitTenantExhaustHandoff'}>):AppHistory{
+function historyReducerCore(state:AppHistory,action:Exclude<HistoryAction,{type:'commitTenantServiceReference'|'commitNkbPlacementTrial'|'commitTenantExhaustHandoff'|'commitTenantHeightLimit'}>):AppHistory{
   switch (action.type) {
     case 'commit': {
       const next = normalizeHistoryWallHosts(protectLockedLevelEdits(state.present, action.next));
@@ -840,6 +865,10 @@ export default function App() {
   const activeLevelIdRef = useRef(activeLevelId);
   const levelSelectionGenerationRef = useRef(0);
   const presentRef = useRef(history.present);
+  const heightLimitHistoryRef=useRef(history);
+  heightLimitHistoryRef.current=history;
+  const heightLimitSequenceRef=useRef(0);
+  const heightLimitPendingRef=useRef<{requestId:number;projectId:string;tenantId:string;levelId:string;referenceId:string;referenceJson:string;resolve:(r:TenantHeightLimitSaveResult)=>void}|null>(null);
   const exhaustHandoffHistoryRef=useRef(history);
   exhaustHandoffHistoryRef.current=history;
   const exhaustHandoffSequenceRef=useRef(0);
@@ -989,6 +1018,17 @@ export default function App() {
   }, [threeMountPolicy.mount]);
 
   useEffect(()=>{
+    const pending=heightLimitPendingRef.current,receipt=history.heightLimitReceipt;
+    if(!pending||!receipt||pending.requestId!==receipt.requestId)return;
+    heightLimitPendingRef.current=null;
+    const context=history.present.project.tenantContext;
+    // A batched Undo/import before paint must not report a missing record as saved.
+    const stillPresent=receipt.result.ok&&receipt.result.referenceId===pending.referenceId&&history.present.project.id===pending.projectId&&
+      context?.id===pending.tenantId&&context.levelId===pending.levelId&&context.heightLimits.some(row=>JSON.stringify(row)===pending.referenceJson);
+    pending.resolve(receipt.result.ok&&!stillPresent?{ok:false,issue:'stale-session'}:receipt.result);
+  },[history.heightLimitReceipt,history.present]);
+
+  useEffect(()=>{
     const pending=exhaustHandoffPendingRef.current,receipt=history.exhaustHandoffReceipt;
     if(!pending||!receipt||pending.requestId!==receipt.requestId)return;
     exhaustHandoffPendingRef.current=null;
@@ -1020,6 +1060,9 @@ export default function App() {
       const exhaustPending=exhaustHandoffPendingRef.current;
       exhaustHandoffPendingRef.current=null;
       exhaustPending?.resolve({ok:false,issue:'stale-session'});
+      const heightPending=heightLimitPendingRef.current;
+      heightLimitPendingRef.current=null;
+      heightPending?.resolve({ok:false,issue:'stale-session'});
       assetImportAbortRef.current?.abort();
       threeHandleWaitersRef.current.forEach((waiter) => {
         clearTimeout(waiter.timeout);
@@ -1285,6 +1328,21 @@ export default function App() {
       serviceReferencePendingRef.current={requestId,projectId:current.project.id,linkId:prepared.link.id,checkedLinkJson:JSON.stringify(prepared.link),resolve};
       dispatch({type:'commitTenantServiceReference',requestId,expected:current,activeLevelId,readOnly,
         session:{...session},rawDraft:JSON.parse(JSON.stringify(rawDraft)),checkedLink:JSON.parse(JSON.stringify(checkedLink))});
+    });
+  },[]);
+
+  const saveTenantHeightLimitDraft=useCallback<TenantHeightLimitSaveCallback>((session,rawDraft,checkedReference)=>{
+    if(!appMountedRef.current||heightLimitPendingRef.current)return Promise.resolve({ok:false,issue:'stale-session'});
+    const expectedHistory=heightLimitHistoryRef.current,current=presentRef.current,live=frontageAuthoringLiveRef.current,activeLevelId=activeLevelIdRef.current;
+    if(expectedHistory.present!==current)return Promise.resolve({ok:false,issue:'stale-session'});
+    const readOnly=interactionModeRef.current!=='editing'||live.topologyPending||live.viewMode!=='plan'||live.rightTab!=='view';
+    const prepared=prepareTenantHeightLimitCommit({source:current,activeLevelId,readOnly},session,rawDraft,checkedReference);
+    if(!prepared.ok)return Promise.resolve(prepared);
+    const requestId=++heightLimitSequenceRef.current;
+    return new Promise<TenantHeightLimitSaveResult>(resolve=>{
+      heightLimitPendingRef.current={requestId,projectId:current.project.id,tenantId:session.tenantId,levelId:activeLevelId,referenceId:prepared.reference.id,referenceJson:JSON.stringify(prepared.reference),resolve};
+      dispatch({type:'commitTenantHeightLimit',requestId,expectedHistory,activeLevelId,readOnly,
+        session:{...session},rawDraft:JSON.parse(JSON.stringify(rawDraft)),checkedReference:JSON.parse(JSON.stringify(checkedReference))});
     });
   },[]);
 
@@ -3673,6 +3731,10 @@ export default function App() {
               mbcoDocument={documentValue}
               onToggle={()=>{resetNkbTrial();setPlanningUI({reference,visible:!planningVisible,selectedKey:null});}}
               onSelect={key=>{if(key!==planningUI.selectedKey)resetNkbTrial();setPlanningUI({reference,visible:true,selectedKey:key});}}
+            />}
+            {rightTab === 'view' && viewMode==='plan' && tenantContext && <TenantHeightLimitAuthoring
+              state={{source:history.present,activeLevelId:resolvedActiveLevelId,readOnly:interactionMode==='viewing'||topologyPending}}
+              onSave={saveTenantHeightLimitDraft}
             />}
             {rightTab === 'view' && viewMode==='plan' && tenantContext && <TenantExhaustHandoffAuthoring
               state={{source:history.present,activeLevelId:resolvedActiveLevelId,readOnly:interactionMode==='viewing'||topologyPending}}
