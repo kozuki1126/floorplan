@@ -1,0 +1,54 @@
+
+ RUN  v4.1.10 /tmp/w900-isolated-CG-source
+
+ ❯ src/lib/w900AppTrial.test.ts (4 tests | 1 failed) 139ms
+     × source SKU distinct, no Mid/Far registration or ordinary priced total; old trials unchanged 32ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/w900AppTrial.test.ts > W900 exact isolated near-only planning reference > source SKU distinct, no Mid/Far registration or ordinary priced total; old trials unchanged
+AssertionError: expected { id: 'w900-isolated', …(24) } to deeply equal { id: 'w900-isolated', …(19) }
+
+- Expected
++ Received
+
+@@ -2,21 +2,26 @@
+    "assetPresetId": "storeexpress-61-829-91-1-white-flat-open-w900-h900-reference",
+    "color": "#e6e4df",
+    "depth": 0.6,
+    "fixtureTypeId": "w900-type",
+    "height": 0.9,
++   "hostWallId": undefined,
++   "hostWallSide": undefined,
+    "id": "w900-isolated",
+    "kind": "counter",
+    "levelId": "level_ground",
+    "locked": false,
+    "manufacturer": "ストア・エキスプレス",
+    "model": "61-829-91-1",
+    "name": "61-829-91-1 白平台W900（未採用・視覚HOLD／隔離計画参考）",
+    "phase": "new",
+    "placementMode": "floor",
+    "rotation": 0,
+-   "shapeKey": "checkout-w900-flat-open-isolated-reference",
++   "shapeKey": undefined,
+    "sourceUrl": "https://www.store-express.com/shop/g/g61-829-91-1/",
++   "supportFixtureId": undefined,
++   "unitCostYen": undefined,
++   "wallMountBaseElevation": undefined,
+    "width": 0.9,
+    "x": 3,
+    "y": 3.45,
+  }
+
+ ❯ src/lib/w900AppTrial.test.ts:45:57
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 13 passed (14)
+      Tests  1 failed | 761 passed (762)
+   Start at  21:41:31
+   Duration  46.65s (transform 15.70s, setup 0ms, import 32.83s, tests 39.98s, environment 2ms)
+

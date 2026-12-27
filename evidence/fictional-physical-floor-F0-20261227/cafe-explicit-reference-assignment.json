@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "coordinateUnit": "mm",
+  "regions": [
+    {
+      "id": "finish-fictional-cafe-kitchen-reference-v1",
+      "levelId": "level_ground",
+      "footprintRegionId": "fpr_1xsxb8klk52xk",
+      "polygonMm": [
+        {
+          "xMm": 0,
+          "yMm": 0
+        },
+        {
+          "xMm": 9000,
+          "yMm": 0
+        },
+        {
+          "xMm": 9000,
+          "yMm": 3250
+        },
+        {
+          "xMm": 0,
+          "yMm": 3250
+        }
+      ],
+      "material": {
+        "kind": "procedural",
+        "preset": "dark-tile"
+      },
+      "origin": {
+        "kind": "zone-copy",
+        "zoneId": "zone-fictional-cafe-morning-light-kitchen",
+        "snapshotPolygonMm": [
+          {
+            "xMm": 0,
+            "yMm": 0
+          },
+          {
+            "xMm": 9000,
+            "yMm": 0
+          },
+          {
+            "xMm": 9000,
+            "yMm": 3250
+          },
+          {
+            "xMm": 0,
+            "yMm": 3250
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "status": "TEST_ONLY_NULL_UNPRICED_POLICY_CORRECTION_STATIC_NOT_RUN",
+  "beforeSource": {
+    "count": 1180,
+    "digest": "80063bb2215afff6128d58db547661b60fac2d9be4029b6af00ba8e6e03debf4"
+  },
+  "afterSource": {
+    "count": 1180,
+    "digest": "79fd108894776d5668e8fa188a12ee62de75738982b1012932697f13763724e3"
+  },
+  "adoptedCG": {
+    "count": 1177,
+    "digest": "41688f55d3245c960517f5b46cd753b46a6fc089e132ac5a0e0a2006c1ff6fc3"
+  },
+  "testPath": "src/lib/w900AppTrial.test.ts",
+  "beforeSHA": "6c8e599d1ad2d6cd388874fa8061eddb37fe93cc9ad65071e97f7dec9d22d2a4",
+  "afterSHA": "39bd29e20884ca71c3fa9e0c0245f92354de3f29d5741d25a4cea44e9d7ff78c",
+  "newGit": "6e1f9f1a28113237a9b98befddb5f5e1d8df9c3d",
+  "patchSHA": "853a93e3700d52ddc0fcb32b8afa9b9bd77776d3e0734666fd148c70c31e37c2",
+  "patchGit": "1a156a52e958b6019532fdbf5fa6d95e40be6e79",
+  "data": {
+    "count": 318,
+    "digest": "7f054abdbcabb0e3f5ac7cb02081b0e17832f07088fea8a8676c894384c2b168"
+  },
+  "previousHOLD": {
+    "path": "/tmp/w900-isolated-CG-target.log",
+    "sha256": "b6785472c09a59a3c7b04268fe36e6375a45eab84bb38812d41458a2c6b720e6",
+    "git": "8af5b53c87b826bb5a51c4c24763e9900e12081c",
+    "testsPassed": 761,
+    "testsFailed": 1
+  },
+  "rationale": "Existing aggregator comment and implementation explicitly use null for no price, not ¥0; MetricsPanel shows —（資料一致単価なし）. Test only correction preserves pricedFixtureCount0/unconfirmedPriceCount1, adds empty price lines and new fixture count1. Existing separate official price 72000 and fixture cost exclusion, all native/negative/source/geometry gates unchanged."
+}

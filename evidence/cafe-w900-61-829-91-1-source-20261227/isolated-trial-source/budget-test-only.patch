@@ -1,0 +1,11 @@
+--- a/src/lib/w900AppTrial.test.ts
++++ b/src/lib/w900AppTrial.test.ts
+@@ -41,7 +41,7 @@
+   expect(catalogModelAvailability(RCS612N_TRIAL.presetId).label).toBe('未採用・視覚HOLD／Near候補');
+   expect(catalogModelAvailability(SAR_ES90_TRIAL.presetId).label).toBe('未採用・視覚HOLD／Near候補');
+   const budget=summarizeManufacturerReferenceBudget(d.fixtures,d.levels.map(l=>l.id));
+-  expect(budget.subtotalExTaxYen).toBe(0);expect(budget.pricedFixtureCount).toBe(0);expect(budget.unconfirmedPriceCount).toBe(1);
++  expect(budget.subtotalExTaxYen).toBeNull();expect(budget.lines).toEqual([]);expect(budget.newFixtureRecordCount).toBe(1);expect(budget.pricedFixtureCount).toBe(0);expect(budget.unconfirmedPriceCount).toBe(1);
+   expect(parseDocument(JSON.stringify(d))!.fixtures[0]).toEqual(f);
+  });
+  it('explicit visual HOLD for status and catalog; forbidden support; no Fast preview',()=>{

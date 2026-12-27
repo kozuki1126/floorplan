@@ -1,0 +1,33 @@
+
+ RUN  v4.1.10 /tmp/w900-isolated-CG-source
+
+ ❯ src/lib/w900AppTrial.test.ts (4 tests | 1 failed) 128ms
+     × source SKU distinct, no Mid/Far registration or ordinary priced total; old trials unchanged 21ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/w900AppTrial.test.ts > W900 exact isolated near-only planning reference > source SKU distinct, no Mid/Far registration or ordinary priced total; old trials unchanged
+AssertionError: expected null to be +0 // Object.is equality
+
+- Expected:
+0
+
++ Received:
+null
+
+ ❯ src/lib/w900AppTrial.test.ts:44:35
+     42|   expect(catalogModelAvailability(SAR_ES90_TRIAL.presetId).label).toBe…
+     43|   const budget=summarizeManufacturerReferenceBudget(d.fixtures,d.level…
+     44|   expect(budget.subtotalExTaxYen).toBe(0);expect(budget.pricedFixtureC…
+       |                                   ^
+     45|   expect(parseDocument(JSON.stringify(d))!.fixtures[0]).toEqual(f);
+     46|  });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 13 passed (14)
+      Tests  1 failed | 761 passed (762)
+   Start at  21:37:00
+   Duration  47.38s (transform 16.67s, setup 0ms, import 34.22s, tests 39.83s, environment 2ms)
+

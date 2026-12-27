@@ -1,0 +1,120 @@
+{
+  "status": "STATIC_DISJOINT_THREEWAY_ONLY",
+  "baseCommit": "65c1791826e0bbd1c36a5bad84b8d028783979af",
+  "baseTree": "74a51d8b356e5abe9bdb2746e06d66eb60ffa025",
+  "baseSource": {
+    "count": 1177,
+    "sha256": "41688f55d3245c960517f5b46cd753b46a6fc089e132ac5a0e0a2006c1ff6fc3"
+  },
+  "ancestorSource": {
+    "count": 1173,
+    "sha256": "dcb2aead3215f63d6fcc3ab697f4677154a56362d73b0f46c681256476e3e8b7"
+  },
+  "overlaySource": {
+    "count": 1179,
+    "sha256": "2401c874322be3db3c7c8f8805cebaabd03767c92df235e3532bdf207dc2c42a"
+  },
+  "disjointLineProof": {
+    "src/App.tsx": {
+      "CG_ancestor_ranges": [
+        [
+          131,
+          130
+        ],
+        [
+          3229,
+          3229
+        ],
+        [
+          3231,
+          3230
+        ],
+        [
+          3234,
+          3233
+        ],
+        [
+          3241,
+          3240
+        ],
+        [
+          3913,
+          3913
+        ]
+      ],
+      "door_ancestor_ranges": [
+        [
+          48,
+          47
+        ],
+        [
+          1698,
+          1702
+        ],
+        [
+          2140,
+          2140
+        ]
+      ]
+    },
+    "src/types.ts": {
+      "CG_ancestor_ranges": [
+        [
+          841,
+          840
+        ],
+        [
+          842,
+          842
+        ]
+      ],
+      "door_ancestor_ranges": [
+        [
+          229,
+          228
+        ],
+        [
+          246,
+          245
+        ]
+      ]
+    }
+  },
+  "delta": {
+    "src/App.tsx": {
+      "beforeSHA": "7615628fb8d5b71a34972732cd7fa56e550721e35406bcc3495321bee3d467d7",
+      "afterSHA": "ed9809547f3967b6010d10589f35b49b2e9eb91625a606d4fa0997444f535c41",
+      "gitBlob": "5be8c40973aa8c867ac176ff16456a98acccd24b"
+    },
+    "src/lib/doorLeafAppearanceV1.test.ts": {
+      "beforeSHA": null,
+      "afterSHA": "10db735588ffab7797b130556d47b2ec296857b5e80b77713838a593a8e2aa3d",
+      "gitBlob": "c123999a89956527302cc9f4673fb6f3e140c59c"
+    },
+    "src/lib/doorLeafAppearanceV1.ts": {
+      "beforeSHA": null,
+      "afterSHA": "88fe9ad115fc8a01d6c0eb872b140141decd2ed0c81d7d4e2645df91ab5b1ca5",
+      "gitBlob": "da551d511b90ff1cae8c2b40b4af403a37e4b3bc"
+    },
+    "src/lib/storage.ts": {
+      "beforeSHA": "005bbf01622b6ca1b8281e3aa53daa4cc9072430033359e1556773a405c0891c",
+      "afterSHA": "9f5a18bc30aaa4fa83bb10c26b6afd64b956c9524e3d5c1eff3040cbd7c673c0",
+      "gitBlob": "caf039396d2412050a28c63fe350b6147786c57f"
+    },
+    "src/lib/zoneArchitectureSync.test.ts": {
+      "beforeSHA": "363d3637318631fe13af0f827261f97cab0b6151f46c4af605f81484a5acb3f9",
+      "afterSHA": "3d53503cd5e150ed4018aa903243eae29198eb4a5555814ee3b02923bd13219a",
+      "gitBlob": "db151e819dbda0e5601c99d4ab130e092cd9f505"
+    },
+    "src/lib/zoneArchitectureSync.ts": {
+      "beforeSHA": "2de4f2709538601b1e8e69a545cbe52dd42aebb95f855f2678659daf872dcb7a",
+      "afterSHA": "f3e3845b1b08a55c912d8f7eded61e69056eacdbf1ef46cc51e9c767ba2bd785",
+      "gitBlob": "8245dd6b7532d1255868b314435f22e56bfb934d"
+    },
+    "src/types.ts": {
+      "beforeSHA": "98e2104261cc647e5d423d1c4e2cf70593ced1a882bc1115824565bcc23dc191",
+      "afterSHA": "f5ac19bb40ac471af7db1545b8801f2f7400b64ca90249ca09d5250c37803c98",
+      "gitBlob": "28597c0a95ceab685eda16217fd36f3d089e6874"
+    }
+  }
+}
