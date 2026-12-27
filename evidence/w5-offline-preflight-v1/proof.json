@@ -1,0 +1,39 @@
+{
+  "scope": "standalone offline W5 preflight source-only candidate; no runtime source mutation, no renderer admission",
+  "sourceBase": "d63ec576aaa2e297870911aa8dfa301179ad7484",
+  "appSourceCount": 1194,
+  "appSourceSHA": "8ef3782bb78269ff5b9ed2374b2f1a1580d6c1ccf02f53b322a8c5924b6b8eec",
+  "rows": {
+    "scripts/walkthrough_package_preflight_v1.py": {
+      "sha256": "d32afe983880a79313fb9e4c327669595c0dd1528dfbdabd18408453720a2892",
+      "git": "a4efe57a530ad1674aca09fc26564eb74ac2e49d"
+    },
+    "scripts/test_walkthrough_package_preflight_v1.py": {
+      "sha256": "cc11995b7bc8dd2f6b4dcf8f564685170a1afe3b093e7bd02a8368cb65afc2dc",
+      "git": "23d292122bfdabbdb596d7e9c48cb208746ca1d6"
+    },
+    "evidence/w5-offline-preflight-v1/in-memory-unit.log": {
+      "sha256": "631afeab4ab215a879f7db44a4294fb816314faa8a2c6833ddacd5b9d6abc8c1",
+      "git": "7dbd83194c95e8c6daa24b1d2f3b660dd4c16713"
+    }
+  },
+  "tests": {
+    "terminal": "PASS",
+    "count": 17,
+    "actualHistorical320": "raw-direct-mismatch HOLD verified exact original SHA and embedded mismatch; not reclassified",
+    "syntheticPositive": "not live renderer/package proof",
+    "initialStrictTypeHarnessHold": "8cdcabc2a02710711c47918e310f64637a96138a",
+    "correction": "test-only copy instead of shared dict to isolate manifest field; production code unchanged"
+  },
+  "runtime": {
+    "rendererAdmission": false,
+    "externalProgram": false,
+    "network": false,
+    "designWrites": false
+  },
+  "commands": [
+    "FLOORPLAN_W5_HISTORICAL_320=/tmp/W5b-PASSIVE-v3-320-B-mobile-stay-three-v8/B python -B scripts/test_walkthrough_package_preflight_v1.py",
+    "python -B scripts/walkthrough_package_preflight_v1.py --package PATH.zip --direct-stable-glb PATH.glb --expected-source-sha256 EXPECTED_EXTERNAL_SHA --expected-project-id EXPECTED_PROJECT_ID --width 1920 --height 1080 --samples 64"
+  ],
+  "note": "Archive candidates under evidence until root decides scripts adoption, since scripts are part of data inventory pin; never alter W5 runtime or old tests."
+}
