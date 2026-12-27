@@ -1,0 +1,273 @@
+{
+  "schemaVersion": 1,
+  "terminal": "PASS_INDEPENDENT_ACTUAL_CLI_SOURCE_AND_FORMULA_GUARD_REVIEW",
+  "scope": "actual bundled local CLI A/B + formula unknown case; original node TSC unused-import HOLD preserved, corrected target24/TSC/build pass, full pending; not app integration/safety",
+  "archive": {
+    "sha256": "6dc00b5e9a682072ea0ba7729817fc5d6f0949fe4995fa3ac4f6efc0867755bf",
+    "bytes": 121293,
+    "parts": [
+      {
+        "path": "evidence/localmart-operational-reference-cli-v1-20261228/actual-raw.tar.gz.part-00",
+        "offset": 0,
+        "bytes": 121293,
+        "sha256": "6dc00b5e9a682072ea0ba7729817fc5d6f0949fe4995fa3ac4f6efc0867755bf",
+        "gitBlob": "ddd00b0a89b464fc0d4404b2f5325b5b1f810a57"
+      }
+    ],
+    "restore": "cat ordered parts; verify SHA; extract gzip tar; verify every path SHA and bytes",
+    "exactRestoreVerified": true
+  },
+  "paths": [
+    {
+      "path": "actual-A-B/A-result/operational-reference-audit-receipt.json",
+      "sha256": "bfaf4f66f30a9748a73c2681cf39bc234074a2d0682a77dcbe925c77e56defdf",
+      "bytes": 2963
+    },
+    {
+      "path": "actual-A-B/A-result/operational-reference-audit.csv",
+      "sha256": "c86e3e0efa5adda41c876224d6308e3741bbc53386f45938e16944254b91a107",
+      "bytes": 22764
+    },
+    {
+      "path": "actual-A-B/A-result/operational-reference-audit.json",
+      "sha256": "2d09a0e992a00721369904adafc4c7c70b4fe718bc0a5518992a13a3a6273863",
+      "bytes": 5356
+    },
+    {
+      "path": "actual-A-B/A.floorplan.json",
+      "sha256": "c386f9cf7ae453360be704bf6ed663dd489e4d9380c2030c9fa6ed41715988c0",
+      "bytes": 40326
+    },
+    {
+      "path": "actual-A-B/B-result/operational-reference-audit-receipt.json",
+      "sha256": "f928a722692db09bbea28d4fc64641d7fc9d9a7d13a0b46c76daf116f21617d7",
+      "bytes": 2965
+    },
+    {
+      "path": "actual-A-B/B-result/operational-reference-audit.csv",
+      "sha256": "d43bdeaa577c404109ebe1a117ea579474d6ccd39f18a1327854c7ccec3091d2",
+      "bytes": 33591
+    },
+    {
+      "path": "actual-A-B/B-result/operational-reference-audit.json",
+      "sha256": "c99a975fbc54a7c789eb4394d11579f108e5833fff4556848e039d0bf7d2b26c",
+      "bytes": 5823
+    },
+    {
+      "path": "actual-A-B/B.floorplan.json",
+      "sha256": "91b16dfcf84b78688a5fa4bf80982219e538219f2e0c98c282cbc5b20b4f5b7f",
+      "bytes": 40331
+    },
+    {
+      "path": "actual-A-B/duplicate-output.log",
+      "sha256": "082d58a19b9d4d852b6301f592db7f8081497a15175e7b2366c6e9df564ae586",
+      "bytes": 112
+    },
+    {
+      "path": "actual-A-B/input-SHA-before.txt",
+      "sha256": "2b1faf3b8cd9aa3b281b8cc5c03174ac336b6e576ba03f8935745796b0698e6b",
+      "bytes": 381
+    },
+    {
+      "path": "actual-A-B/output-SHA-before.txt",
+      "sha256": "a3d848ab1166d3965b6b7a4e290f865a2faaa8c109f3ade67e61f5d16f47fb65",
+      "bytes": 932
+    },
+    {
+      "path": "actual-A-B/requests.json",
+      "sha256": "7f64c66827bf94139b7039c5f179a0cf77a47adaa430b0ce5d18a26bd9048b7d",
+      "bytes": 610
+    },
+    {
+      "path": "actual-formula/cli.log",
+      "sha256": "da70d043a99813fe9744eda19277b5818ebef61b9905d5292755b56251788199",
+      "bytes": 503
+    },
+    {
+      "path": "actual-formula/independent-review.json",
+      "sha256": "98a6d72bc827278f7f0053e18719eca42fd0fe9c68c9d06b82c08514ab9902e7",
+      "bytes": 3438
+    },
+    {
+      "path": "actual-formula/input-after.log",
+      "sha256": "d27c0ebe00f6242844d170ce6ffe98f09d35b33c993bfabce9987f9657e0579d",
+      "bytes": 135
+    },
+    {
+      "path": "actual-formula/input-before.txt",
+      "sha256": "18c83777cae95926878e15684f5f332ca42b2121f8b36bc066082c4ae8b93c80",
+      "bytes": 259
+    },
+    {
+      "path": "actual-formula/requests-formula.json",
+      "sha256": "6b3440328e51f05a3eee1e3f9f94e6b89f25935a3aa63f2d9eff952e18ebb7cc",
+      "bytes": 244
+    },
+    {
+      "path": "actual-formula/result/operational-reference-audit-receipt.json",
+      "sha256": "17d75cba5018b48cee075a1ecde1a16fde8300c693cfe3f76274721847662f12",
+      "bytes": 2482
+    },
+    {
+      "path": "actual-formula/result/operational-reference-audit.csv",
+      "sha256": "2cd43450656a4bb235901aa70475ec7c9d8ccf2f29b3ee318630ad2c97302bd3",
+      "bytes": 3090
+    },
+    {
+      "path": "actual-formula/result/operational-reference-audit.json",
+      "sha256": "f639504a0bb0d22c65941abf9a2f08ba4bc73cbccf5c2e47cacf165ac85bfb95",
+      "bytes": 1841
+    },
+    {
+      "path": "bundle/operational-reference-audit-v1.mjs",
+      "sha256": "f8e4ae6f2040d7bbf62143f37adaf83dd64b005b6986e60d457dba70bb7d1891",
+      "bytes": 398420
+    },
+    {
+      "path": "logs/operational-reference-cli-v1-build.log",
+      "sha256": "50eaf37ef213c606730b61f98843189220bb8b09e6379ee20d8fc606b143763e",
+      "bytes": 366
+    },
+    {
+      "path": "logs/operational-reference-cli-v1-target-corrected.log",
+      "sha256": "acd44a90c26216c3705da5ae48c9fa8b79f3efcc3a1767b811ee58b730125fba",
+      "bytes": 232
+    },
+    {
+      "path": "logs/operational-reference-cli-v1-target.log",
+      "sha256": "95780d20f935297bf7113a82b074057f228f983bd82bc4680322102302be944f",
+      "bytes": 232
+    },
+    {
+      "path": "logs/operational-reference-cli-v1-tsc-app.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "logs/operational-reference-cli-v1-tsc-node-corrected.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "logs/operational-reference-cli-v1-tsc-node.log",
+      "sha256": "15d713fd422ebc64ab907d3afdfc9b1e804ca07daf4a5b82a31459671f4ec0e2",
+      "bytes": 117
+    }
+  ],
+  "actualReview": {
+    "terminal": "PASS_INDEPENDENT_ACTUAL_CLI_SOURCE_AND_FORMULA_GUARD_REVIEW",
+    "A_B": {
+      "A": {
+        "sourceSHA": "c386f9cf7ae453360be704bf6ed663dd489e4d9380c2030c9fa6ed41715988c0",
+        "sourceSubsetSHA": "588e062c05a617c278f6d0dbbfc6ff041a80cb8e99220b497f90afbe7ca636c8",
+        "geometrySHA": "67081b8e61b457a97bddd242772447e41df125cd1b9097492e50da5800556f0f",
+        "unionM2": "0.4875",
+        "knownCount": 21,
+        "frontStatus": "not-assessed",
+        "frontOverlapM2": null,
+        "facingGapMm": null,
+        "csvRows": 45,
+        "outputReceiptSHA": "bfaf4f66f30a9748a73c2681cf39bc234074a2d0682a77dcbe925c77e56defdf",
+        "outputFiles": [
+          {
+            "name": "operational-reference-audit.json",
+            "bytes": 5356,
+            "sha256": "2d09a0e992a00721369904adafc4c7c70b4fe718bc0a5518992a13a3a6273863"
+          },
+          {
+            "name": "operational-reference-audit.csv",
+            "bytes": 22764,
+            "sha256": "c86e3e0efa5adda41c876224d6308e3741bbc53386f45938e16944254b91a107"
+          }
+        ]
+      },
+      "B": {
+        "sourceSHA": "91b16dfcf84b78688a5fa4bf80982219e538219f2e0c98c282cbc5b20b4f5b7f",
+        "sourceSubsetSHA": "d7b067ce13af1ee28f270c46ca2ce00929ada82e241eaac62feb33de19acf3ac",
+        "geometrySHA": "ebcb507cd8a594841a852061590cce087db5b252fe6c3f49764e0fa25fa35c24",
+        "unionM2": "0",
+        "knownCount": 21,
+        "frontStatus": "reference-only",
+        "frontOverlapM2": "0.6",
+        "facingGapMm": 1300,
+        "csvRows": 67,
+        "outputReceiptSHA": "f928a722692db09bbea28d4fc64641d7fc9d9a7d13a0b46c76daf116f21617d7",
+        "outputFiles": [
+          {
+            "name": "operational-reference-audit.json",
+            "bytes": 5823,
+            "sha256": "c99a975fbc54a7c789eb4394d11579f108e5833fff4556848e039d0bf7d2b26c"
+          },
+          {
+            "name": "operational-reference-audit.csv",
+            "bytes": 33591,
+            "sha256": "d43bdeaa577c404109ebe1a117ea579474d6ccd39f18a1327854c7ccec3091d2"
+          }
+        ]
+      }
+    },
+    "BExactSixFieldDiff": [
+      [
+        "fx-mart-receiving-rack",
+        "rotation",
+        0,
+        270
+      ],
+      [
+        "fx-mart-receiving-rack",
+        "x",
+        1.65,
+        1.85
+      ],
+      [
+        "fx-mart-receiving-rack",
+        "y",
+        0.25,
+        0.625
+      ],
+      [
+        "fx-mart-stock",
+        "rotation",
+        0,
+        90
+      ],
+      [
+        "fx-mart-stock",
+        "x",
+        0.25,
+        0.175
+      ],
+      [
+        "fx-mart-stock",
+        "y",
+        0.25,
+        0.55
+      ]
+    ],
+    "formulaActual": {
+      "sourceSHA": "c386f9cf7ae453360be704bf6ed663dd489e4d9380c2030c9fa6ed41715988c0",
+      "requestSHA": "6b3440328e51f05a3eee1e3f9f94e6b89f25935a3aa63f2d9eff952e18ebb7cc",
+      "rawJSONIdentifier": "=SUM(1,2)",
+      "csvProtectedIdentifier": "'=SUM(1,2)",
+      "status": {
+        "projection": "not-assessed",
+        "front": "not-selected"
+      },
+      "receiptSHA": "17d75cba5018b48cee075a1ecde1a16fde8300c693cfe3f76274721847662f12",
+      "outputs": [
+        {
+          "name": "operational-reference-audit.json",
+          "bytes": 1841,
+          "sha256": "f639504a0bb0d22c65941abf9a2f08ba4bc73cbccf5c2e47cacf165ac85bfb95"
+        },
+        {
+          "name": "operational-reference-audit.csv",
+          "bytes": 3090,
+          "sha256": "2cd43450656a4bb235901aa70475ec7c9d8ccf2f29b3ee318630ad2c97302bd3"
+        }
+      ],
+      "noNumericFabrication": true
+    },
+    "scope": "actual separate CLI outputs only; no app integration or physical safety/operation"
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "baseCommit": "b6093ca80264c13c3f11d3f3b315dcb26bbb6ed8",
+  "baseSource": [
+    1196,
+    "4b9111c3cf807cc9ebc3b43975676c5876b478aa2d7f0203b61b482eb7aaa74a"
+  ],
+  "baseData": [
+    324,
+    "fa1ba594ddf428e3633f2ec09bfedbcea12435bbe3a6a052c321108e8d2e474d"
+  ],
+  "candidateSource": [
+    1198,
+    "a59af5dac1c5379f155ef4a21cdfdca5dad1359e0d8f7904d52287cb6e9a4977"
+  ],
+  "candidateData": [
+    329,
+    "c8f29fc118682178944623f0e0a308e054d8cb1160c5c3f62b49973d79eef981"
+  ],
+  "baseRuntimeDist": [
+    7,
+    "de8c2ae59570c3fe33f1bb2309dba3857b5a8bd76709a976803399d3e62e99aa"
+  ],
+  "baseRuntimeIndex": "004c2457c8c77311c4fe98636be261988c482226c8ec6eaa5396987e8923b9c8",
+  "changedPaths": [
+    {
+      "path": "scripts/operational-reference-audit-v1.localmart-requests.json",
+      "oldSHA256": null,
+      "oldGit": null,
+      "newSHA256": "7f64c66827bf94139b7039c5f179a0cf77a47adaa430b0ce5d18a26bd9048b7d",
+      "newGit": "17b10c6823a57625dc7580aa2667a74ac7baba57",
+      "bytes": 610
+    },
+    {
+      "path": "scripts/operational-reference-audit-v1.test.ts",
+      "oldSHA256": null,
+      "oldGit": null,
+      "newSHA256": "b0e3fb853a3381d84f5e720737ca7bffbd98670583d116ace30e6616076e08b6",
+      "newGit": "57444b0f11fb0e41feb7c777f6286445d5b59eab",
+      "bytes": 9319
+    },
+    {
+      "path": "scripts/operational-reference-audit-v1.ts",
+      "oldSHA256": null,
+      "oldGit": null,
+      "newSHA256": "1bb1c860b1cb5919aba3678aa754a8474a6e23967e4f48f14fb33c7620812ae2",
+      "newGit": "a02650d754f3e34c86e021fa189e39a196306ed4",
+      "bytes": 10787
+    },
+    {
+      "path": "scripts/operational-reference-audit-v1.vite.config.ts",
+      "oldSHA256": null,
+      "oldGit": null,
+      "newSHA256": "59817350be4cfe2a52452bc984de438c5b4b5b3e1ffb23f8901ae2dccb77bd4d",
+      "newGit": "dbf9b3c2d36ffcfbc9732f7445c45ef7e9fb2e2d",
+      "bytes": 426
+    },
+    {
+      "path": "scripts/tsconfig.operational-reference-audit-v1.json",
+      "oldSHA256": null,
+      "oldGit": null,
+      "newSHA256": "077de2049999a0750b09f650deb1a0860625023e2e562f7197ed2508650fdcb7",
+      "newGit": "e77d40ff3bf6ed1b4210210688c8e79bf8adae03",
+      "bytes": 264
+    },
+    {
+      "path": "src/lib/operationalReferenceAuditExportV1.test.ts",
+      "oldSHA256": null,
+      "oldGit": null,
+      "newSHA256": "bce0c2c4f1d32fa0789463071220af775f8c19a44940cbb1200ac889d24285bd",
+      "newGit": "5ca29f2456e2a9ece5401a1dc7b77d9afe6f413b",
+      "bytes": 11362
+    },
+    {
+      "path": "src/lib/operationalReferenceAuditExportV1.ts",
+      "oldSHA256": null,
+      "oldGit": null,
+      "newSHA256": "072d739f495ec6312380b866c5ccb5132005c57a08d51a81e599603a0c8f2198",
+      "newGit": "391d9d932562c8e4d8e84de41a149eada818364a",
+      "bytes": 14392
+    }
+  ],
+  "unchangedTotalPaths": 1520,
+  "correctedTestScope": "remove unused mkdir import only, original node TSC HOLD preserved in actual archive; no runtime/CLI algorithm or gate change",
+  "actualReviewManifestGit": "e8160561dbabb3124bc509af583678407aedc1af",
+  "scope": "candidate adoption source/data only, current full/TSC/runtime dist exact pending; no browser/app integration/production"
+}
