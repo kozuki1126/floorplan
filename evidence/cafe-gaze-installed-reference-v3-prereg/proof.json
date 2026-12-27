@@ -1,0 +1,271 @@
+{
+  "scope": "one independent installed-fixtures-only gaze V3 source-math candidate; V2 strict static HOLD preserved, original and V1 untouched; no runtime/static candidate execution/render",
+  "rows": {
+    "evidence/cafe-gaze-installed-reference-v3/cafe-gaze-installed-reference-v3.floorplan-walkthrough.json": {
+      "sha256": "83992e1768da6ca3ffbfb8ca145bbc9fdd0b0ee8cd8d75d4f5f031014bde0595",
+      "git": "87b4262016d2a3a2eabdd56d63b86aff6fd48dff"
+    },
+    "evidence/cafe-gaze-installed-reference-v3/make-proposal-and-rate-audit.py": {
+      "sha256": "3606885becdf161138cab6d71af71b50fafc93a60ef1758760940894f2630bdb",
+      "git": "5dc3663169a8f1a9a497e6120cf1b3f573e7ac0c"
+    },
+    "evidence/cafe-gaze-installed-reference-v3/static-gaze-probe.py": {
+      "sha256": "36a46bbe0fc40d12671481061af665a5a3760f80a291f9b206a8bb404269299d",
+      "git": "68a4975217ab860883a690577040344da85e6d6a"
+    },
+    "evidence/cafe-gaze-installed-reference-v3/source-math-receipt.json": {
+      "sha256": "4103e24d0ce89242daa3610d84566ea6e3753ce83dd4482ea2c361456e2bb01d",
+      "git": "7a6ffc1deb95ef4bb288662c8e30ac6ab9aacda6"
+    }
+  },
+  "oldPlanSHA": "5da23bda04620c8c09cd69def4f32be74ea65f95ecd66843d2ae18fa657f98a5",
+  "V1ActualProof": "02e50cd9866d22847697b6993a73f665de20c3be",
+  "V2ActualHOLDProof": "1786dbf77c2dce90ee07d4d734637270d1d24cbc",
+  "features": [
+    {
+      "id": "fixture-fictional-cafe-morning-light-seat3-t",
+      "kind": "fixture",
+      "anchorMmFL": [
+        7100,
+        9135,
+        750
+      ],
+      "holdLocalSeconds": [
+        0,
+        2.1
+      ],
+      "basis": "native unrotated tabletop center/top FL750, no optical centroid claim",
+      "expectedHoldFrames": [
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170
+      ]
+    },
+    {
+      "id": "fixture-fictional-cafe-morning-light-pickup-table-reference",
+      "kind": "fixture",
+      "anchorMmFL": [
+        6650,
+        3750,
+        850
+      ],
+      "holdLocalSeconds": [
+        4.8,
+        6
+      ],
+      "basis": "native worktable center/top FL850",
+      "expectedHoldFrames": [
+        236,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243,
+        244,
+        245,
+        246,
+        247,
+        248,
+        249,
+        250,
+        251,
+        252,
+        253,
+        254,
+        255,
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263
+      ]
+    },
+    {
+      "id": "fixture-fictional-cafe-morning-light-display",
+      "kind": "fixture",
+      "anchorMmFL": [
+        6442.5,
+        700,
+        1057.5
+      ],
+      "holdLocalSeconds": [
+        7.4,
+        8
+      ],
+      "basis": "native max-Y envelope, X center,75%H; no actual front orientation claim",
+      "expectedHoldFrames": [
+        298,
+        299,
+        300,
+        301,
+        302,
+        303,
+        304,
+        305,
+        306,
+        307,
+        308,
+        309,
+        310,
+        311
+      ]
+    }
+  ],
+  "creativeBounds": {
+    "angularVelocityDegPerSecond": 60,
+    "angularAccelerationDegPerSecond2": 180,
+    "sampleFps": [
+      24,
+      120
+    ],
+    "scope": "camera orientation angular vector diagnostic only, not medical comfort; no cut bridging"
+  },
+  "math": {
+    "terminal": "SOURCE_CAMERA_MATH_PASS_NO_PACKAGE_ADMISSION",
+    "poseSetSHA": "d9d937e5342ff32f17db77073dba7977eb5b025366cd7d758c7b0cc960999c62",
+    "framesSHA": "19a4356c3fa7e9b7ec22b2f3216922c0cf3cfd9603109af1634cb0c4466e3c53",
+    "all312RouteLensCutExact": true,
+    "exterior120Exact": true,
+    "rateRows": [
+      {
+        "shotId": "exterior",
+        "fps": 24,
+        "intervals": 120,
+        "accelerationPairs": 119,
+        "maxAngularVelocityDegPerSecond": 2.0668161938265857,
+        "velocityWitnessLocalSeconds": [
+          3.8333333333333335,
+          3.875
+        ],
+        "maxAngularAccelerationDegPerSecond2": 3.5383974368740776,
+        "accelerationWitnessLocalSeconds": 4.958333333333333,
+        "velocityGate": true,
+        "accelerationGate": true,
+        "endpointDiagnosticOnly": true
+      },
+      {
+        "shotId": "interior",
+        "fps": 24,
+        "intervals": 192,
+        "accelerationPairs": 191,
+        "maxAngularVelocityDegPerSecond": 36.02412914606687,
+        "velocityWitnessLocalSeconds": [
+          3.0416666666666665,
+          3.0833333333333335
+        ],
+        "maxAngularAccelerationDegPerSecond2": 134.10585635285594,
+        "accelerationWitnessLocalSeconds": 6.041666666666667,
+        "velocityGate": true,
+        "accelerationGate": true,
+        "endpointDiagnosticOnly": true
+      },
+      {
+        "shotId": "exterior",
+        "fps": 120,
+        "intervals": 600,
+        "accelerationPairs": 599,
+        "maxAngularVelocityDegPerSecond": 2.066988346346181,
+        "velocityWitnessLocalSeconds": [
+          3.8583333333333334,
+          3.8666666666666667
+        ],
+        "maxAngularAccelerationDegPerSecond2": 3.5953883219825924,
+        "accelerationWitnessLocalSeconds": 4.991666666666666,
+        "velocityGate": true,
+        "accelerationGate": true,
+        "endpointDiagnosticOnly": true
+      },
+      {
+        "shotId": "interior",
+        "fps": 120,
+        "intervals": 960,
+        "accelerationPairs": 959,
+        "maxAngularVelocityDegPerSecond": 36.03790379558369,
+        "velocityWitnessLocalSeconds": [
+          3.066666666666667,
+          3.075
+        ],
+        "maxAngularAccelerationDegPerSecond2": 136.73389372972397,
+        "accelerationWitnessLocalSeconds": 6.008333333333334,
+        "velocityGate": true,
+        "accelerationGate": true,
+        "endpointDiagnosticOnly": true
+      }
+    ],
+    "allCreativeMathGates": true,
+    "rendererAdmission": false,
+    "videoAdmission": false,
+    "packageAdmission": false
+  },
+  "staticGate": {
+    "status": "NOT_RUN",
+    "source": "same W5 historical direct6d1ad955… original package mismatch HOLD; no W5 job admission",
+    "unchanged": [
+      "all312 route/eye/lens/cuts",
+      "exterior120 witness",
+      "520/2610+312/1560 near/continuous",
+      "min eye .4958"
+    ],
+    "target": "all three installed fixture hold windows ≥70% exact intended ID first-hit; no planning zone or POS target",
+    "unclassified": "≤96/192 unchanged (original170, V1 83 PASS, V2 104 HOLD)",
+    "visibilityScope": "centre ray static diagnostics only; no optical appearance or human visibility proof"
+  },
+  "command": "PYTHONDONTWRITEBYTECODE=1 blender -b -t 1 --python-exit-code 23 --python /tmp/W5-camera-static-lineage/static-gaze-installed-v3-probe.py -- --lineage /tmp/W5-camera-static-lineage --math-dir /tmp/W5-camera-math-v1 --input-dir /tmp/W5b-recovered-inputs --w5-directory /tmp/W5b-PASSIVE-v3-320-B-mobile-stay-three-v8/B --candidate /tmp/W5-camera-static-lineage/cafe-gaze-installed-reference-v3.floorplan-walkthrough.json --out /tmp/W5-camera-static-lineage/cafe-gaze-installed-reference-v3-static.json",
+  "nextIfHold": "preserve exact V3 HOLD, do not generate another candidate in this lane or relax thresholds without new source/layout decision",
+  "rendererAdmission": false,
+  "videoAdmission": false,
+  "packageAdmission": false
+}
