@@ -1,0 +1,100 @@
+Traceback (most recent call last):
+  File "/tmp/run-W5b-FACADE-stable-v9.py", line 355, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/tmp/run-W5b-FACADE-stable-v9.py", line 346, in main
+    if a.phase=='candidate-stay-three-positive':arm(pw,'B',a.b_root)
+                                                ^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/run-W5b-FACADE-stable-v9.py", line 61, in arm
+    br=pw.chromium.launch(executable_path=str(a.chromium),args=['--no-sandbox','--disable-dev-shm-usage','--use-angle=swiftshader','--enable-unsafe-swiftshader']);mobile=a.width<800
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 16702, in launch
+    self._sync(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_browser_type.py", line 97, in launch
+    await self._channel.send(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 76, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 632, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TargetClosedError: BrowserType.launch: Target page, context or browser has been closed
+Browser logs:
+
+<launching> restore-browser/chrome-linux64/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --no-sandbox --disable-dev-shm-usage --use-angle=swiftshader --enable-unsafe-swiftshader --user-data-dir=/tmp/playwright_chromiumdev_profile-1HdmZ7 --remote-debugging-pipe --no-startup-window
+<launched> pid=20
+[pid=20][err] [20:20:1228/051653.260935:ERROR:third_party/crashpad/crashpad/util/file/filesystem_posix.cc:63] mkdir : No such file or directory (2)
+[pid=20][err] chrome_crashpad_handler: --database is required
+[pid=20][err] Try 'chrome_crashpad_handler --help' for more information.
+[pid=20][err] [20:20:1228/051653.264857:FATAL:chrome/browser/process_singleton_posix.cc:297] Check failed: . socket() failed: Operation not permitted (1)
+[pid=20][err] Received signal 6
+[pid=20][err] #0 0x5641614f1d23 (/workspace/scratch/ccdb7c42ce26/restore-browser/chrome-linux64/chrome+0x7377d22)
+[pid=20][err] #1 0x5641668345c4 (/workspace/scratch/ccdb7c42ce26/restore-browser/chrome-linux64/chrome+0xc6ba5c3)
+[pid=20][err] #2 0x7fc97d1c5d70 (/usr/lib/x86_64-linux-gnu/libc.so.6+0x3fd6f)
+[pid=20][err] #3 0x5641667ea49d (/workspace/scratch/ccdb7c42ce26/restore-browser/chrome-linux64/chrome+0xc67049c)
+[pid=20][err] #4 0x5641667ea42e (/workspace/scratch/ccdb7c42ce26/restore-browser/chrome-linux64/chrome+0xc67042d)
+[pid=20][err] #5 0x56415dd987d5 (/workspace/scratch/ccdb7c42ce26/restore-browser/chrome-linux64/chrome+0x3c1e7d4)
+[pid=20][err] #6 0x56415d9b8ad9 (/workspace/scratch/ccdb7c42ce26/restore-browser/chrome-linux64/chrome+0x383ead8)
+[pid=20][err] #7 0x5641667ea610 (/workspace/scratch/ccdb7c42ce26/restore-browser/chrome-linux64/chrome+0xc67060f)
+[pid=20][err] #8 0x56415f1f5e19 (/workspace/scratch/ccdb7c42ce26/restore-browser/chrome-linux64/chrome+0x507be18)
+[pid=20][err] #9 0x56416151d8ea (/workspace/scratch/ccdb7c42ce26/restore-browser/chrome-linux64/chrome+0x73a38e9)
+[pid=20][err] #10 0x564161096d04 (/workspace/scratch/ccdb7c42ce26/restore-browser/chrome-linux64/chrome+0x6f1cd03)
+[pid=20][err] #11 0x564160d3ac1f (/workspace/scratch/ccdb7c42ce26/restore-browser/chrome-linux64/chrome+0x6bc0c1e)
+[pid=20][err] #12 0x564160d3abe4 (/workspace/scratch/ccdb7c42ce26/restore-browser/chrome-linux64/chrome+0x6bc0be3)
+[pid=20][err] #13 0x564160d7d280 (/workspace/scratch/ccdb7c42ce26/restore-browser/chrome-linux64/chrome+0x6c0327f)
+[pid=20][err] #14 0x564160d7d933 (/workspace/scratch/ccdb7c42ce26/restore-browser/chrome-linux64/chrome+0x6c03932)
+[pid=20][err] #15 0x564160c1d967 (/workspace/scratch/ccdb7c42ce26/restore-browser/chrome-linux64/chrome+0x6aa3966)
+[pid=20][err] #16 0x564160c1c83c (/workspace/scratch/ccdb7c42ce26/restore-browser/chrome-linux64/chrome+0x6aa283b)
+[pid=20][err] #17 0x564160c1bc62 (/workspace/scratch/ccdb7c42ce26/restore-browser/chrome-linux64/chrome+0x6aa1c61)
+[pid=20][err] #18 0x7fc97d1afca8 (/usr/lib/x86_64-linux-gnu/libc.so.6+0x29ca7)
+[pid=20][err]   r8: 00001b14000986cb  r9: 0000000000000001 r10: 00001b14000986cb r11: 0000000000000246
+[pid=20][err]  r12: 00007ffc16cd3ed8 r13: 0000000000000006 r14: 000000000000008b r15: 00001b14000948c0
+[pid=20][err]   di: 0000000000000014  si: 0000000000000014  bp: 00007ffc16cd3e70  bx: 0000000000000014
+[pid=20][err]   dx: 0000000000000006  ax: 0000000000000000  cx: 00007fc97d21a51c  sp: 00007ffc16cd3d60
+[pid=20][err]   ip: 00007fc97d21a51c efl: 0000000000000246 cgf: 002b000000000033 erf: 0000000000000000
+[pid=20][err]  trp: 0000000000000000 msk: 0000000000000000 cr2: 0000000000000000
+[pid=20][err] [end of stack trace]
+Call log:
+  - <launching> restore-browser/chrome-linux64/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --no-sandbox --disable-dev-shm-usage --use-angle=swiftshader --enable-unsafe-swiftshader --user-data-dir=/tmp/playwright_chromiumdev_profile-1HdmZ7 --remote-debugging-pipe --no-startup-window
+  - <launched> pid=20
+  - [pid=20][err] [20:20:1228/051653.260935:ERROR:third_party/crashpad/crashpad/util/file/filesystem_posix.cc:63] mkdir : No such file or directory (2)
+  - [pid=20][err] chrome_crashpad_handler: --database is required
+  - [pid=20][err] Try 'chrome_crashpad_handler --help' for more information.
+  - [pid=20][err] [20:20:1228/051653.264857:FATAL:chrome/browser/process_singleton_posix.cc:297] Check failed: . socket() failed: Operation not permitted (1)
+  - [pid=20][err] Received signal 6
+  - [pid=20][err] #0 0x5641614f1d23 (/workspace/scratch/ccdb7c42ce26/restore-browser/chrome-linux64/chrome+0x7377d22)
+  - [pid=20][err] #1 0x5641668345c4 (/workspace/scratch/ccdb7c42ce26/restore-browser/chrome-linux64/chrome+0xc6ba5c3)
+  - [pid=20][err] #2 0x7fc97d1c5d70 (/usr/lib/x86_64-linux-gnu/libc.so.6+0x3fd6f)
+  - [pid=20][err] #3 0x5641667ea49d (/workspace/scratch/ccdb7c42ce26/restore-browser/chrome-linux64/chrome+0xc67049c)
+  - [pid=20][err] #4 0x5641667ea42e (/workspace/scratch/ccdb7c42ce26/restore-browser/chrome-linux64/chrome+0xc67042d)
+  - [pid=20][err] #5 0x56415dd987d5 (/workspace/scratch/ccdb7c42ce26/restore-browser/chrome-linux64/chrome+0x3c1e7d4)
+  - [pid=20][err] #6 0x56415d9b8ad9 (/workspace/scratch/ccdb7c42ce26/restore-browser/chrome-linux64/chrome+0x383ead8)
+  - [pid=20][err] #7 0x5641667ea610 (/workspace/scratch/ccdb7c42ce26/restore-browser/chrome-linux64/chrome+0xc67060f)
+  - [pid=20][err] #8 0x56415f1f5e19 (/workspace/scratch/ccdb7c42ce26/restore-browser/chrome-linux64/chrome+0x507be18)
+  - [pid=20][err] #9 0x56416151d8ea (/workspace/scratch/ccdb7c42ce26/restore-browser/chrome-linux64/chrome+0x73a38e9)
+  - [pid=20][err] #10 0x564161096d04 (/workspace/scratch/ccdb7c42ce26/restore-browser/chrome-linux64/chrome+0x6f1cd03)
+  - [pid=20][err] #11 0x564160d3ac1f (/workspace/scratch/ccdb7c42ce26/restore-browser/chrome-linux64/chrome+0x6bc0c1e)
+  - [pid=20][err] #12 0x564160d3abe4 (/workspace/scratch/ccdb7c42ce26/restore-browser/chrome-linux64/chrome+0x6bc0be3)
+  - [pid=20][err] #13 0x564160d7d280 (/workspace/scratch/ccdb7c42ce26/restore-browser/chrome-linux64/chrome+0x6c0327f)
+  - [pid=20][err] #14 0x564160d7d933 (/workspace/scratch/ccdb7c42ce26/restore-browser/chrome-linux64/chrome+0x6c03932)
+  - [pid=20][err] #15 0x564160c1d967 (/workspace/scratch/ccdb7c42ce26/restore-browser/chrome-linux64/chrome+0x6aa3966)
+  - [pid=20][err] #16 0x564160c1c83c (/workspace/scratch/ccdb7c42ce26/restore-browser/chrome-linux64/chrome+0x6aa283b)
+  - [pid=20][err] #17 0x564160c1bc62 (/workspace/scratch/ccdb7c42ce26/restore-browser/chrome-linux64/chrome+0x6aa1c61)
+  - [pid=20][err] #18 0x7fc97d1afca8 (/usr/lib/x86_64-linux-gnu/libc.so.6+0x29ca7)
+  - [pid=20][err]   r8: 00001b14000986cb  r9: 0000000000000001 r10: 00001b14000986cb r11: 0000000000000246
+  - [pid=20][err]  r12: 00007ffc16cd3ed8 r13: 0000000000000006 r14: 000000000000008b r15: 00001b14000948c0
+  - [pid=20][err]   di: 0000000000000014  si: 0000000000000014  bp: 00007ffc16cd3e70  bx: 0000000000000014
+  - [pid=20][err]   dx: 0000000000000006  ax: 0000000000000000  cx: 00007fc97d21a51c  sp: 00007ffc16cd3d60
+  - [pid=20][err]   ip: 00007fc97d21a51c efl: 0000000000000246 cgf: 002b000000000033 erf: 0000000000000000
+  - [pid=20][err]  trp: 0000000000000000 msk: 0000000000000000 cr2: 0000000000000000
+  - [pid=20][err] [end of stack trace]
+  - [pid=20] <gracefully close start>
+  - [pid=20] <kill>
+  - [pid=20] <will force kill>
+  - [pid=20] <process did exit: exitCode=null, signal=SIGABRT>
+  - [pid=20] starting temporary directories cleanup
+  - [pid=20] finished temporary directories cleanup
+  - [pid=20] <gracefully close end>
+

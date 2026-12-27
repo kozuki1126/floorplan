@@ -1,0 +1,5 @@
+# HD shelf dressing actual review — 05:18 JST
+
+Same D GLB/source fingerprint, 15 lights and camera; 640×360, 16spp, no denoise. Three raw actual frames A0/B/A1, strict decoded A0=A1. 48 original generic props (31 visible two hosts, prior 57600 geometric rays 359 first hits); 12,953/230,400 pixels changed (5.62%), 3524 max RGB delta>=20. Mid-tier effect is stronger than top. Independent visual HOLD: individually unrecognizable objects, wood trim, grain across walls/floor/ceiling, coarse glazing; no photorealism or stock/compliance claim. Prior 320 source exact. Next investigate targeted physical light/material/denoise with raw linear frame and strict preservation; don't hide prior glass beauty-only failure. Archive exact.
+
+Browser W5 candidate1203/558 scoped tests/TSC/Vite passed, but fresh actual Chrome startup fails process_singleton socket EPERM, including writable HOME/XDG, escalated attempt. Zero UI checks; both HOLD logs preserved. No adoption, no workaround around platform policy. Full regression proceeding separately.
