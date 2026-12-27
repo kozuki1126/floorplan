@@ -1,0 +1,15 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> floorplan@3.0.0 test
+> node scripts/check-doc-links.mjs && vitest run --exclude "evidence/**" --maxWorkers=1
+
+Documentation links: 341 indexes checked, 0 broken.
+
+ RUN  v4.1.10 /tmp/cg-passive-ceiling-MUGI-v2-source
+
+
+ Test Files  441 passed (441)
+      Tests  4543 passed (4543)
+   Start at  00:35:03
+   Duration  1118.96s (transform 91.19s, setup 0ms, import 715.52s, tests 186.24s, environment 100ms)
+

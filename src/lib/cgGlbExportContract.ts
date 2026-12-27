@@ -4,6 +4,7 @@ import { polygonArea, zonePolygon } from './geometry';
 /** Explicit CG-only artifact settings; all physical source layers, not a viewport cutaway. */
 export function cgGlbArtifactSettings(source: ViewSettings, options: CgGlbExportOptions): ViewSettings {
   if (!options || (options.ceilingPolicy !== 'include-registered' && options.ceilingPolicy !== 'omit-cutaway')) throw new Error('CG用GLBの天井方針を確認してください');
+  if (options.ceilingSurfacePolicy !== undefined && (options.ceilingSurfacePolicy !== 'passive-registered-white' || options.ceilingPolicy !== 'include-registered')) throw new Error('CG用GLBの標準白天井・補助発光除去は登録天井を含む場合のみ使用できます');
   return {
     ...source,
     template: 'work',

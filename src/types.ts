@@ -842,7 +842,7 @@ export interface GestureFinalUpdate {
 export type ViewMode = 'plan' | 'split' | 'three';
 
 /** Explicit opt-in CG artifact policy; never saved in the project or applied to ordinary GLB. */
-export type CgGlbExportOptions = Readonly<{ ceilingPolicy: 'include-registered' | 'omit-cutaway' }>;
+export type CgGlbExportOptions = Readonly<{ ceilingPolicy: 'include-registered' | 'omit-cutaway'; ceilingSurfacePolicy?: 'passive-registered-white' }>;
 
 export interface SceneExportHandle {
   exportGlb: (cgOptions?: CgGlbExportOptions) => Promise<Blob>;

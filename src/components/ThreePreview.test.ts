@@ -198,7 +198,7 @@ import { deriveExteriorOpeningPlans2D, type ExteriorOpeningPlan2D } from '../lib
 import { deriveFacadeDesign } from '../lib/facadeDesign';
 import { resolveFacadeMaterialProfiles } from '../lib/facadeMaterialProfiles';
 import { normalizeFacadeSpecification } from '../lib/facadeSettings';
-import type { AssetModel, Ceiling, Fixture, FixtureTypeDefinition, Level, MaterialDefinition, Obstacle, Opening, Point, StoreProject, ValidationFocus, VerticalConnection, ViewSettings, Wall, Zone } from '../types';
+import type { AssetModel, Ceiling, CgGlbExportOptions, Fixture, FixtureTypeDefinition, Level, MaterialDefinition, Obstacle, Opening, Point, StoreProject, ValidationFocus, VerticalConnection, ViewSettings, Wall, Zone } from '../types';
 
 function levelRoot(id: string, elevation: number): THREE.Group {
   const root = new THREE.Group();
@@ -3900,7 +3900,7 @@ describe('ThreePreview explicit CG artifact, independent of live planning view',
   const fixture={...createFixture('table2',4,4,levels[0].id),id:'cg-fixture'};
   const settings:ViewSettings={...DEFAULT_VIEW_SETTINGS,template:'work',showGrid:false,showShadows:false,layers:{...DEFAULT_VIEW_SETTINGS.layers,ceilings:true}};
   const loadGltfScene=vi.fn(async()=>new THREE.Group());
-  const make=(view:ViewSettings,cgOptions?:{ceilingPolicy:'include-registered'|'omit-cutaway'}, ceilingSource=ceilings, materials=DEFAULT_MATERIALS)=>createDetailedExportScene({
+  const make=(view:ViewSettings,cgOptions?:CgGlbExportOptions, ceilingSource=ceilings, materials=DEFAULT_MATERIALS)=>createDetailedExportScene({
     project,levels,activeLevelId:levels[0].id,zones,fixtures:[fixture],fixtureTypes:[],obstacles:[],walls:[],openings:[],ceilings:ceilingSource,materials,assets:[],viewSettings:view,cgOptions,
     loadGltfScene,floorMaterialFactory:()=>new THREE.MeshStandardMaterial(),
   });
@@ -3974,6 +3974,32 @@ describe('ThreePreview explicit CG artifact, independent of live planning view',
       expect(assertFixtureWitness(cg.root)).toEqual(assertFixtureWitness(omit.root));expect(cg.cgEvidence?.includedCeilingIds).toEqual(['cg-ceiling']);expect(omit.cgEvidence?.includedCeilingIds).toEqual([]);expect(absent.cgEvidence?.registeredCeilingIds).toEqual([]);
       expect(JSON.stringify(hidden)).toBe(original);
     }finally{normal.dispose();cg.dispose();omit.dispose();absent.dispose();}
+  });
+  it('passive opt-in changes only known registered white ceiling emissive values and leaves unknown ceiling materials and legacy repeat exact',async()=>{
+    const other={...ceilings[0],id:'cg-other-ceiling',name:'other ceiling',materialId:'other-ceiling'};
+    const source=[...ceilings,other], materials=[...DEFAULT_MATERIALS,{...DEFAULT_MATERIALS.find(m=>m.id==='mat_ceiling_white')!,id:'other-ceiling',name:'custom white'}];
+    const before=JSON.stringify([source,materials,settings]);
+    const a=await make(settings,{ceilingPolicy:'include-registered'},source,materials);
+    const b=await make(settings,{ceilingPolicy:'include-registered',ceilingSurfacePolicy:'passive-registered-white'},source,materials);
+    const a1=await make(settings,{ceilingPolicy:'include-registered'},source,materials);
+    try{
+      const expected=nodes(a.root).map(row=>{
+        const p=JSON.parse(row);
+        if(p[1].selectableType==='ceiling'&&p[1].selectableId==='cg-ceiling'){
+          expect(p[12][0].emissive).toEqual(new THREE.Color('#d4cbbb').toArray());expect(p[12][0].emissiveIntensity).toBe(1);
+          p[12][0].emissive=[0,0,0];p[12][0].emissiveIntensity=1;
+        }
+        return JSON.stringify(p);
+      });
+      expect(nodes(b.root)).toEqual(expected);expect(nodes(a1.root)).toEqual(nodes(a.root));
+      const passiveMesh=b.root.getObjectByName('Ceiling_registered_ceiling') as THREE.Mesh;
+      const passiveMaterial=passiveMesh.material as THREE.MeshStandardMaterial;
+      expect(passiveMaterial.emissiveIntensity).toBe(1);expect(passiveMaterial.emissiveMap).toBeNull();
+      expect(passiveMaterial.emissive.clone().multiplyScalar(passiveMaterial.emissiveIntensity).toArray()).toEqual([0,0,0]);
+      expect(b.cgEvidence?.passiveCeiling).toEqual({policy:'passive-registered-white',changedCeilingIds:['cg-ceiling'],untouchedCeilingIds:['cg-other-ceiling']});
+      expect(a.cgEvidence?.passiveCeiling).toBeUndefined();expect(a1.cgEvidence).toEqual(a.cgEvidence);expect(JSON.stringify([source,materials,settings])).toBe(before);
+    }finally{a.dispose();b.dispose();a1.dispose();}
+    await expect(make(settings,{ceilingPolicy:'include-registered',ceilingSurfacePolicy:'passive-registered-white'},[other],materials)).rejects.toThrow('対象がありません');
   });
   it('never treats unauthenticated metadata as generated plan surface; rejects incomplete authentic target set without partial deletion',()=>{
     const root=new THREE.Group(),helpers=new THREE.Group();

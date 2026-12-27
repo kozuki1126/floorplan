@@ -44,6 +44,7 @@ import { deduplicateEmbeddedGlbImages } from '../lib/glbImageDedup';
 import { snapFixturePosition, snapRectPosition } from '../lib/magnetSnap';
 import { getAssetBlob } from '../lib/assetStore';
 import { assertCgGlbSource, cgGlbArtifactSettings } from '../lib/cgGlbExportContract';
+import { markRegisteredWhiteCeilingFill, suppressRegisteredWhiteCeilingFill, type PassiveCeilingEvidence } from '../lib/cgPassiveCeiling';
 import { builtinAssetForPreset, builtinManifestForPreset } from '../lib/builtinAssets';
 import { authenticateVerifiedNativeAsset, type VerifiedNativeAsset } from '../lib/verifiedImportRegistry';
 import { auditThreeShaderLease } from '../lib/threeShaderLeaseAdapter';
@@ -11013,6 +11014,7 @@ function* createStoreModelBuildJobs(input: StoreModelBuildInput): IterableIterat
     mesh.name = `Ceiling_${safeObjectName(ceiling.name)}`;
     mesh.userData = { selectableType: 'ceiling', selectableId: ceiling.id };
     markCeilingCutaway(mesh);
+    markRegisteredWhiteCeilingFill(mesh,ceiling,definition);
     material.dispose();
     modelRoot.add(mesh);
     },
@@ -22025,7 +22027,7 @@ export interface DetailedExportScene {
   importedCount: number;
   failedImports: number;
   cancelled: boolean;
-  cgEvidence?: {version:1;ceilingPolicy:CgGlbExportOptions['ceilingPolicy'];registeredCeilingIds:string[];includedCeilingIds:string[];removedPlanningRows:Array<{zoneId:string;role:CgPlanningZoneProof['role']}>};
+  cgEvidence?: {version:1;ceilingPolicy:CgGlbExportOptions['ceilingPolicy'];registeredCeilingIds:string[];includedCeilingIds:string[];removedPlanningRows:Array<{zoneId:string;role:CgPlanningZoneProof['role']}>;passiveCeiling?:PassiveCeilingEvidence};
   dispose: () => void;
 }
 
@@ -22068,7 +22070,8 @@ export async function createDetailedExportScene(options: DetailedExportSceneOpti
       // owns independent decoding, do not publish a false authored image material.
       if(collectAuthoredMaterialTargets(root,options.materials).length)throw new Error('CG用GLBは画像指定の建材に未対応です。通常GLBを使用してください');
       const registeredCeilingIds=options.ceilings.map(c=>c.id);
-      cgEvidence={version:1,ceilingPolicy:cgOptions.ceilingPolicy,registeredCeilingIds,includedCeilingIds:cgOptions.ceilingPolicy==='include-registered'?[...registeredCeilingIds]:[],removedPlanningRows};
+      const passiveCeiling=cgOptions.ceilingSurfacePolicy==='passive-registered-white'?suppressRegisteredWhiteCeilingFill(root,options.ceilings,options.materials):undefined;
+      cgEvidence={version:1,ceilingPolicy:cgOptions.ceilingPolicy,registeredCeilingIds,includedCeilingIds:cgOptions.ceilingPolicy==='include-registered'?[...registeredCeilingIds]:[],removedPlanningRows,...(passiveCeiling?{passiveCeiling}:{})};
     }catch(error){disposeObject(root);root.clear();throw error;}
   }
   if (options.sourceRoot) {

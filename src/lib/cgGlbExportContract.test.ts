@@ -17,6 +17,12 @@ describe('CG GLB explicit artifact settings',()=>{
     expect(()=>assertCgGlbSource([level],[zone],[],DEFAULT_MATERIALS)).not.toThrow();
     expect(()=>assertCgGlbSource([level],[zone],[ceiling],DEFAULT_MATERIALS)).not.toThrow();
   });
+  it('admits explicit passive white only with included ceilings; leaves original settings exactly unchanged',()=>{
+    const legacy=cgGlbArtifactSettings(DEFAULT_VIEW_SETTINGS,{ceilingPolicy:'include-registered'});
+    expect(cgGlbArtifactSettings(DEFAULT_VIEW_SETTINGS,{ceilingPolicy:'include-registered',ceilingSurfacePolicy:'passive-registered-white'})).toEqual(legacy);
+    expect(()=>cgGlbArtifactSettings(DEFAULT_VIEW_SETTINGS,{ceilingPolicy:'omit-cutaway',ceilingSurfacePolicy:'passive-registered-white'})).toThrow('補助発光除去');
+    expect(()=>cgGlbArtifactSettings(DEFAULT_VIEW_SETTINGS,{ceilingPolicy:'include-registered',ceilingSurfacePolicy:'unknown'} as never)).toThrow('補助発光除去');
+  });
   it('fails closed for duplicate IDs, missing level, invalid geometry or missing authored material',()=>{
     expect(()=>assertCgGlbSource([level,level],[zone],[ceiling],DEFAULT_MATERIALS)).toThrow();
     expect(()=>assertCgGlbSource([level],[zone,zone],[ceiling],DEFAULT_MATERIALS)).toThrow();

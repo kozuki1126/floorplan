@@ -50,7 +50,7 @@ describe('Explicit CG GLB opt-in disclosure',()=>{
     const a=renderToStaticMarkup(createElement(ExportPanel,props)),b=renderToStaticMarkup(createElement(ExportPanel,{...props,requestCgGlb:cg}));
     const start=b.indexOf('data-role="cg-glb-disclosure"'),end=b.indexOf('</details>',start);
     expect(a).not.toContain('cg-glb-disclosure');expect(start).toBeGreaterThan(b.indexOf('data-role="prototype-plan-exports"'));expect(end).toBeGreaterThan(start);
-    const cgSection=b.slice(start,end);expect(cgSection).toContain('CG用GLB（計画色なし）');expect(cgSection).toContain('天井未登録・補完なし');expect(cgSection).toContain('含む（登録のみ）');expect(cgSection).toContain('省略（断面表現）');expect(cgSection).toContain('CG用GLBを書き出す');
+    const cgSection=b.slice(start,end);expect(cgSection).toContain('CG用GLB（計画色なし）');expect(cgSection).toContain('天井未登録・補完なし');expect(cgSection).toContain('含む（登録のみ）');expect(cgSection).toContain('省略（断面表現）');expect(cgSection).toContain('CG用GLBを書き出す');expect(cgSection).toContain('標準白天井・補助発光なし（試作）');
     expect(b.match(/<details[^>]*data-role="cg-glb-disclosure"[^>]*>/)?.[0]).not.toContain('open=""');
     const ordinary=(html:string)=>html.slice(html.indexOf('data-role="standard-plan-exports"'),html.indexOf('data-role="prototype-plan-exports"'));
     expect(ordinary(b)).toBe(ordinary(a));expect(normal).not.toHaveBeenCalled();expect(cg).not.toHaveBeenCalled();expect(JSON.stringify(d)).toBe(before);
