@@ -1,0 +1,243 @@
+{
+  "scope": "W900 V4 actual390 mobile source-only lifecycle HOLD at native viewer touch retarget after 45 candidate checks and 6 baseline checks; no renderer/optical claim",
+  "terminal": "HOLD",
+  "counts": {
+    "A0": {
+      "terminal": "PASS",
+      "checks": 6,
+      "failure": null
+    },
+    "B": {
+      "terminal": "HOLD",
+      "checks": 46,
+      "failure": "native trusted input exact E01 gap target"
+    }
+  },
+  "crossChecks": 0,
+  "archiveBytes": 1451835,
+  "archiveSHA": "a4ff7849cbdadf842e192d6912a5a4ce590f7cb8e1834e1de392d55fbf48536e",
+  "archiveGit": "3e93bf6e13100e37cb31f2b453a402a2ef8372f1",
+  "fileCount": 45,
+  "objectCount": 19,
+  "files": {
+    "A0/01-legacy-E01.png": {
+      "sha256": "ffac76a2f41ecd9123635cb61ee5e5dfce9ca779c1faaccf5a7a9c4c7d39300d",
+      "bytes": 49096
+    },
+    "A0/legacy.dxf": {
+      "sha256": "649eb8d6487a540cca3c6f0b43faf10366175b1d8d658344ae98dba1a4afd626",
+      "bytes": 59205
+    },
+    "A0/legacy.fixtures.csv": {
+      "sha256": "d06863318e8df903cb4716eecb05aa288cb49e2843fa6c4433b9718534b48d80",
+      "bytes": 11570
+    },
+    "A0/legacy.json": {
+      "sha256": "14f97d54d7be08db194cdb21945778e81e6e3bf77a7ea2adf7ed0e6072115b49",
+      "bytes": 56448
+    },
+    "A0/legacy.pdf": {
+      "sha256": "408e7ae3a3f57599b78910cb95d3c3f0ec861bf9ced95c53bbedaff160fb3169",
+      "bytes": 465921
+    },
+    "A0/legacy.png": {
+      "sha256": "01372db6cf801bdc96cfa5cce38e89039d77c0bee6642e5e0b3a2f6059a284d6",
+      "bytes": 411801
+    },
+    "A0/legacy.specifications.csv": {
+      "sha256": "3768ff75c31a653550b09480458d88415b33b05781dd7d190c3711940c4bff5f",
+      "bytes": 18542
+    },
+    "A0/legacy.svg": {
+      "sha256": "92b33b5d815b04be754227d422dc2503afb062609d216db18a9022b7890b88df",
+      "bytes": 78741
+    },
+    "A0/legacy.zones.csv": {
+      "sha256": "b06024f04e754acbad003625512e503b313c3f550748694da1743417b86b3ba0",
+      "bytes": 1186
+    },
+    "B/01-legacy-E01.png": {
+      "sha256": "ffac76a2f41ecd9123635cb61ee5e5dfce9ca779c1faaccf5a7a9c4c7d39300d",
+      "bytes": 49096
+    },
+    "B/02-explicit-E01.png": {
+      "sha256": "ffac76a2f41ecd9123635cb61ee5e5dfce9ca779c1faaccf5a7a9c4c7d39300d",
+      "bytes": 49096
+    },
+    "B/HOLD.png": {
+      "sha256": "84f176b93a931e523dfde19913011f251e0ce8549553afd62ea935450b2e3ead",
+      "bytes": 96766
+    },
+    "B/final-undo-passage.json": {
+      "sha256": "555e6d2c4662ba4c683d40b34dfd8b1f81184530cb2a52ef7dbc66fef8c58626",
+      "bytes": 56588
+    },
+    "B/final-undo-window.json": {
+      "sha256": "555e6d2c4662ba4c683d40b34dfd8b1f81184530cb2a52ef7dbc66fef8c58626",
+      "bytes": 56588
+    },
+    "B/glazed.dxf": {
+      "sha256": "649eb8d6487a540cca3c6f0b43faf10366175b1d8d658344ae98dba1a4afd626",
+      "bytes": 59205
+    },
+    "B/glazed.fixtures.csv": {
+      "sha256": "d06863318e8df903cb4716eecb05aa288cb49e2843fa6c4433b9718534b48d80",
+      "bytes": 11570
+    },
+    "B/glazed.json": {
+      "sha256": "555e6d2c4662ba4c683d40b34dfd8b1f81184530cb2a52ef7dbc66fef8c58626",
+      "bytes": 56588
+    },
+    "B/glazed.pdf": {
+      "sha256": "4fdb7d75e150cebe184fb6918696b82d1dfda32ddc51e3599f625b866992974e",
+      "bytes": 465921
+    },
+    "B/glazed.png": {
+      "sha256": "01372db6cf801bdc96cfa5cce38e89039d77c0bee6642e5e0b3a2f6059a284d6",
+      "bytes": 411801
+    },
+    "B/glazed.specifications.csv": {
+      "sha256": "3768ff75c31a653550b09480458d88415b33b05781dd7d190c3711940c4bff5f",
+      "bytes": 18542
+    },
+    "B/glazed.svg": {
+      "sha256": "92b33b5d815b04be754227d422dc2503afb062609d216db18a9022b7890b88df",
+      "bytes": 78741
+    },
+    "B/glazed.zones.csv": {
+      "sha256": "b06024f04e754acbad003625512e503b313c3f550748694da1743417b86b3ba0",
+      "bytes": 1186
+    },
+    "B/handing.json": {
+      "sha256": "05c24d026a67b75db3a318ac4860a3e27ef3ad984beb0c3efe6e86ac080602be",
+      "bytes": 56589
+    },
+    "B/leaf-count.json": {
+      "sha256": "1eef6398b2c517080a41af392aea4c82b4eee944b1f72065031ab20b048f770e",
+      "bytes": 56588
+    },
+    "B/legacy.dxf": {
+      "sha256": "649eb8d6487a540cca3c6f0b43faf10366175b1d8d658344ae98dba1a4afd626",
+      "bytes": 59205
+    },
+    "B/legacy.fixtures.csv": {
+      "sha256": "d06863318e8df903cb4716eecb05aa288cb49e2843fa6c4433b9718534b48d80",
+      "bytes": 11570
+    },
+    "B/legacy.json": {
+      "sha256": "14f97d54d7be08db194cdb21945778e81e6e3bf77a7ea2adf7ed0e6072115b49",
+      "bytes": 56448
+    },
+    "B/legacy.pdf": {
+      "sha256": "408e7ae3a3f57599b78910cb95d3c3f0ec861bf9ced95c53bbedaff160fb3169",
+      "bytes": 465921
+    },
+    "B/legacy.png": {
+      "sha256": "01372db6cf801bdc96cfa5cce38e89039d77c0bee6642e5e0b3a2f6059a284d6",
+      "bytes": 411801
+    },
+    "B/legacy.specifications.csv": {
+      "sha256": "3768ff75c31a653550b09480458d88415b33b05781dd7d190c3711940c4bff5f",
+      "bytes": 18542
+    },
+    "B/legacy.svg": {
+      "sha256": "92b33b5d815b04be754227d422dc2503afb062609d216db18a9022b7890b88df",
+      "bytes": 78741
+    },
+    "B/legacy.zones.csv": {
+      "sha256": "b06024f04e754acbad003625512e503b313c3f550748694da1743417b86b3ba0",
+      "bytes": 1186
+    },
+    "B/locked.json": {
+      "sha256": "9ce60a37acb1a4623d03d703dec8df193660e8c6d6b63d0c5a9e822003867fcc",
+      "bytes": 56587
+    },
+    "B/passage.json": {
+      "sha256": "69a27788b01e00a2f832084b09b33bdbbf167eaa89b152d180350b4f8c9daf78",
+      "bytes": 56451
+    },
+    "B/redo-passage.json": {
+      "sha256": "69a27788b01e00a2f832084b09b33bdbbf167eaa89b152d180350b4f8c9daf78",
+      "bytes": 56451
+    },
+    "B/redo-window.json": {
+      "sha256": "341faf0f165b96d759e2be6b6cc281037186a3fb6cdf9c7dc8af7871d185455c",
+      "bytes": 56450
+    },
+    "B/undo-handing.json": {
+      "sha256": "555e6d2c4662ba4c683d40b34dfd8b1f81184530cb2a52ef7dbc66fef8c58626",
+      "bytes": 56588
+    },
+    "B/undo-leaf-count.json": {
+      "sha256": "555e6d2c4662ba4c683d40b34dfd8b1f81184530cb2a52ef7dbc66fef8c58626",
+      "bytes": 56588
+    },
+    "B/undo-lock.json": {
+      "sha256": "555e6d2c4662ba4c683d40b34dfd8b1f81184530cb2a52ef7dbc66fef8c58626",
+      "bytes": 56588
+    },
+    "B/undo-passage.json": {
+      "sha256": "555e6d2c4662ba4c683d40b34dfd8b1f81184530cb2a52ef7dbc66fef8c58626",
+      "bytes": 56588
+    },
+    "B/undo-width.json": {
+      "sha256": "555e6d2c4662ba4c683d40b34dfd8b1f81184530cb2a52ef7dbc66fef8c58626",
+      "bytes": 56588
+    },
+    "B/undo-window.json": {
+      "sha256": "555e6d2c4662ba4c683d40b34dfd8b1f81184530cb2a52ef7dbc66fef8c58626",
+      "bytes": 56588
+    },
+    "B/width.json": {
+      "sha256": "03134cf94c2ea9e040b2c0ce262e2fc2f7e71e6d14019b1c881c0af8713e17ee",
+      "bytes": 56588
+    },
+    "B/window.json": {
+      "sha256": "341faf0f165b96d759e2be6b6cc281037186a3fb6cdf9c7dc8af7871d185455c",
+      "bytes": 56450
+    },
+    "report.json": {
+      "sha256": "efdb29bbd778d68c6e843dce7756d430bbf701a5834fb2f57ac699281e2c7418",
+      "bytes": 40213
+    }
+  },
+  "archiveActualName": "door-lifecycle-W900V4-v3-1440-actual-cas.zip (packer historical static basename only)",
+  "exactRestoreVerified": true,
+  "parts": [
+    {
+      "path": "raw-cas/mobile-v4-390-HOLD/part-000.bin",
+      "offset": 0,
+      "bytes": 360000,
+      "sha256": "19c9be3ada3ee341707d702439d871354cb61ecb7e4b0ab39aa1f0892e5aecc0",
+      "git": "bd18ce79136f8af19b30d40120e87aab24df327d"
+    },
+    {
+      "path": "raw-cas/mobile-v4-390-HOLD/part-001.bin",
+      "offset": 360000,
+      "bytes": 360000,
+      "sha256": "5c4c0f051af2b06e157e12cb680e24c336514b9ce78f566ac1b7232a9be6aba1",
+      "git": "5e56b7d24234e6719acc47d06f63eb4f26d61c93"
+    },
+    {
+      "path": "raw-cas/mobile-v4-390-HOLD/part-002.bin",
+      "offset": 720000,
+      "bytes": 360000,
+      "sha256": "42c940c5493f0adea2e9f8c0e86ee9cf944bee18f48e11b16c66f178efe7536a",
+      "git": "12b40fa4a5b982cd8edbf3d1b762e60c33fc4b9e"
+    },
+    {
+      "path": "raw-cas/mobile-v4-390-HOLD/part-003.bin",
+      "offset": 1080000,
+      "bytes": 360000,
+      "sha256": "b67559afdb5f27dd230747b215dedce4e62ef8ca82cf6b7c0b49b1fd56274e42",
+      "git": "c2c07f0a6721ee3ca33466f0fca5bb0c5f7eedb5"
+    },
+    {
+      "path": "raw-cas/mobile-v4-390-HOLD/part-004.bin",
+      "offset": 1440000,
+      "bytes": 11835,
+      "sha256": "c9670c312877d420558ea3fcbd2141f33947fbd420c6ff83d678ff22b2eda726",
+      "git": "3ea4dc84c120d44b891cd10676fb5472f96cc677"
+    }
+  ]
+}

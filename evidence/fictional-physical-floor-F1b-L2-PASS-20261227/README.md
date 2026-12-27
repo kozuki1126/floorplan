@@ -1,0 +1,1 @@
+# Public lifecycle L2 actual PASS\n24/24 checks, no page errors, exact F0.5 source import/edits/Undo/Redo/reject/zone provenance/synthetic pointercancel/negative malformed imports/autosave/reload. No GPU/WebGL or GLB export. First L HOLD archived independently; V2 selector-only correction. CAS restores 28 raw paths /15 objects. A/B/C actual raw separate scope.\n
