@@ -1,0 +1,476 @@
+{
+  "terminal": "MUGI_XFX12_SOURCE_LAYOUT_STATIC_ONLY",
+  "sourceC_SHA": "d0ab4139c1405b169b755c4457bf2d7c17ce1be62725198e59efc61f34a0ede9",
+  "candidateD_SHA": "1d57f37ae36c3cf6a0f8a26932e0cef24deb93e8782f796ce6f1c6e45050f858",
+  "existingVerifiedAssetSHA": "319c2fe0d1ebf6a4c6948d4c68686574d453a00af76851fa527bd85914b2919e",
+  "previousActualCafeRawSHA": "fbf257e4d56c6c8c3c9d21b8261dfc9761ed9e7080044894816b5b5f7c0509dd",
+  "sourceNativeAssetsOld": 14,
+  "sourceNativeAssetsNew": 15,
+  "fixtureCountOld": 17,
+  "fixtureCountNew": 29,
+  "newFixtureCount": 12,
+  "expectedNewNativeTriangles": 16704,
+  "expectedTotalNativeFixtureTriangles": 61950,
+  "expectedVisibleWholeCGTriangles": 100902,
+  "expectedOldFloorFixtureMaxHeightMm": 1950,
+  "minimumNominalVerticalSeparationToAnyFloorTopMm": 940,
+  "minSourceWallPlanFaceGapMm": 895,
+  "minPairPlanGapMm": 1950,
+  "rows": [
+    {
+      "id": "fixture-fictional-bakery-mugi-xfx-01-01",
+      "group": "production",
+      "centerMm": [
+        1600,
+        1500
+      ],
+      "rectangleMm": [
+        975,
+        1385,
+        2225,
+        1615
+      ],
+      "sourceHostId": "ceiling-fictional-bakery-mugi-reference-v1",
+      "bottomFLmm": 2890,
+      "topFLmm": 2940,
+      "minPlanSeparationToSourceWallFaceMm": 895,
+      "underlyingFixtureProjectionOverlap": [],
+      "nativeState": "OFF",
+      "expectedNativeNearTriangles": 1392,
+      "presentationOnlyAreaLightPlan": {
+        "centerBlenderM": [
+          -3.2,
+          4.9,
+          2.889
+        ],
+        "downward": true,
+        "sizeMeters": [
+          1.21,
+          0.076
+        ],
+        "illustrativePowerW": 36,
+        "sourceFixtureId": "fixture-fictional-bakery-mugi-xfx-01-01"
+      }
+    },
+    {
+      "id": "fixture-fictional-bakery-mugi-xfx-01-02",
+      "group": "production",
+      "centerMm": [
+        4800,
+        1500
+      ],
+      "rectangleMm": [
+        4175,
+        1385,
+        5425,
+        1615
+      ],
+      "sourceHostId": "ceiling-fictional-bakery-mugi-reference-v1",
+      "bottomFLmm": 2890,
+      "topFLmm": 2940,
+      "minPlanSeparationToSourceWallFaceMm": 1305,
+      "underlyingFixtureProjectionOverlap": [],
+      "nativeState": "OFF",
+      "expectedNativeNearTriangles": 1392,
+      "presentationOnlyAreaLightPlan": {
+        "centerBlenderM": [
+          0.0,
+          4.9,
+          2.889
+        ],
+        "downward": true,
+        "sizeMeters": [
+          1.21,
+          0.076
+        ],
+        "illustrativePowerW": 36,
+        "sourceFixtureId": "fixture-fictional-bakery-mugi-xfx-01-02"
+      }
+    },
+    {
+      "id": "fixture-fictional-bakery-mugi-xfx-01-03",
+      "group": "production",
+      "centerMm": [
+        8000,
+        1500
+      ],
+      "rectangleMm": [
+        7375,
+        1385,
+        8625,
+        1615
+      ],
+      "sourceHostId": "ceiling-fictional-bakery-mugi-reference-v1",
+      "bottomFLmm": 2890,
+      "topFLmm": 2940,
+      "minPlanSeparationToSourceWallFaceMm": 895,
+      "underlyingFixtureProjectionOverlap": [],
+      "nativeState": "OFF",
+      "expectedNativeNearTriangles": 1392,
+      "presentationOnlyAreaLightPlan": {
+        "centerBlenderM": [
+          3.2,
+          4.9,
+          2.889
+        ],
+        "downward": true,
+        "sizeMeters": [
+          1.21,
+          0.076
+        ],
+        "illustrativePowerW": 36,
+        "sourceFixtureId": "fixture-fictional-bakery-mugi-xfx-01-03"
+      }
+    },
+    {
+      "id": "fixture-fictional-bakery-mugi-xfx-02-01",
+      "group": "production",
+      "centerMm": [
+        1600,
+        3800
+      ],
+      "rectangleMm": [
+        975,
+        3685,
+        2225,
+        3915
+      ],
+      "sourceHostId": "ceiling-fictional-bakery-mugi-reference-v1",
+      "bottomFLmm": 2890,
+      "topFLmm": 2940,
+      "minPlanSeparationToSourceWallFaceMm": 895,
+      "underlyingFixtureProjectionOverlap": [
+        {
+          "id": "fixture-fictional-bakery-mugi-20261227-prep-large",
+          "sourceVerticalSeparationMm": 2040.0
+        }
+      ],
+      "nativeState": "OFF",
+      "expectedNativeNearTriangles": 1392,
+      "presentationOnlyAreaLightPlan": {
+        "centerBlenderM": [
+          -3.2,
+          2.6,
+          2.889
+        ],
+        "downward": true,
+        "sizeMeters": [
+          1.21,
+          0.076
+        ],
+        "illustrativePowerW": 36,
+        "sourceFixtureId": "fixture-fictional-bakery-mugi-xfx-02-01"
+      }
+    },
+    {
+      "id": "fixture-fictional-bakery-mugi-xfx-02-02",
+      "group": "production",
+      "centerMm": [
+        4800,
+        3800
+      ],
+      "rectangleMm": [
+        4175,
+        3685,
+        5425,
+        3915
+      ],
+      "sourceHostId": "ceiling-fictional-bakery-mugi-reference-v1",
+      "bottomFLmm": 2890,
+      "topFLmm": 2940,
+      "minPlanSeparationToSourceWallFaceMm": 1315,
+      "underlyingFixtureProjectionOverlap": [
+        {
+          "id": "fixture-fictional-bakery-mugi-20261227-prep-mid",
+          "sourceVerticalSeparationMm": 2040.0
+        }
+      ],
+      "nativeState": "OFF",
+      "expectedNativeNearTriangles": 1392,
+      "presentationOnlyAreaLightPlan": {
+        "centerBlenderM": [
+          0.0,
+          2.6,
+          2.889
+        ],
+        "downward": true,
+        "sizeMeters": [
+          1.21,
+          0.076
+        ],
+        "illustrativePowerW": 36,
+        "sourceFixtureId": "fixture-fictional-bakery-mugi-xfx-02-02"
+      }
+    },
+    {
+      "id": "fixture-fictional-bakery-mugi-xfx-02-03",
+      "group": "production",
+      "centerMm": [
+        8000,
+        3800
+      ],
+      "rectangleMm": [
+        7375,
+        3685,
+        8625,
+        3915
+      ],
+      "sourceHostId": "ceiling-fictional-bakery-mugi-reference-v1",
+      "bottomFLmm": 2890,
+      "topFLmm": 2940,
+      "minPlanSeparationToSourceWallFaceMm": 895,
+      "underlyingFixtureProjectionOverlap": [],
+      "nativeState": "OFF",
+      "expectedNativeNearTriangles": 1392,
+      "presentationOnlyAreaLightPlan": {
+        "centerBlenderM": [
+          3.2,
+          2.6,
+          2.889
+        ],
+        "downward": true,
+        "sizeMeters": [
+          1.21,
+          0.076
+        ],
+        "illustrativePowerW": 36,
+        "sourceFixtureId": "fixture-fictional-bakery-mugi-xfx-02-03"
+      }
+    },
+    {
+      "id": "fixture-fictional-bakery-mugi-xfx-03-01",
+      "group": "sales-display",
+      "centerMm": [
+        1600,
+        7250
+      ],
+      "rectangleMm": [
+        975,
+        7135,
+        2225,
+        7365
+      ],
+      "sourceHostId": "ceiling-fictional-bakery-mugi-reference-v1",
+      "bottomFLmm": 2890,
+      "topFLmm": 2940,
+      "minPlanSeparationToSourceWallFaceMm": 895,
+      "underlyingFixtureProjectionOverlap": [
+        {
+          "id": "fixture-fictional-bakery-mugi-20261227-bread-a",
+          "sourceVerticalSeparationMm": 1390.0
+        }
+      ],
+      "nativeState": "OFF",
+      "expectedNativeNearTriangles": 1392,
+      "presentationOnlyAreaLightPlan": {
+        "centerBlenderM": [
+          -3.2,
+          -0.85,
+          2.889
+        ],
+        "downward": true,
+        "sizeMeters": [
+          1.21,
+          0.076
+        ],
+        "illustrativePowerW": 36,
+        "sourceFixtureId": "fixture-fictional-bakery-mugi-xfx-03-01"
+      }
+    },
+    {
+      "id": "fixture-fictional-bakery-mugi-xfx-03-02",
+      "group": "sales-display",
+      "centerMm": [
+        4800,
+        7250
+      ],
+      "rectangleMm": [
+        4175,
+        7135,
+        5425,
+        7365
+      ],
+      "sourceHostId": "ceiling-fictional-bakery-mugi-reference-v1",
+      "bottomFLmm": 2890,
+      "topFLmm": 2940,
+      "minPlanSeparationToSourceWallFaceMm": 1765,
+      "underlyingFixtureProjectionOverlap": [
+        {
+          "id": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "sourceVerticalSeparationMm": 1390.0
+        }
+      ],
+      "nativeState": "OFF",
+      "expectedNativeNearTriangles": 1392,
+      "presentationOnlyAreaLightPlan": {
+        "centerBlenderM": [
+          0.0,
+          -0.85,
+          2.889
+        ],
+        "downward": true,
+        "sizeMeters": [
+          1.21,
+          0.076
+        ],
+        "illustrativePowerW": 36,
+        "sourceFixtureId": "fixture-fictional-bakery-mugi-xfx-03-02"
+      }
+    },
+    {
+      "id": "fixture-fictional-bakery-mugi-xfx-03-03",
+      "group": "sales-display",
+      "centerMm": [
+        8000,
+        7250
+      ],
+      "rectangleMm": [
+        7375,
+        7135,
+        8625,
+        7365
+      ],
+      "sourceHostId": "ceiling-fictional-bakery-mugi-reference-v1",
+      "bottomFLmm": 2890,
+      "topFLmm": 2940,
+      "minPlanSeparationToSourceWallFaceMm": 895,
+      "underlyingFixtureProjectionOverlap": [],
+      "nativeState": "OFF",
+      "expectedNativeNearTriangles": 1392,
+      "presentationOnlyAreaLightPlan": {
+        "centerBlenderM": [
+          3.2,
+          -0.85,
+          2.889
+        ],
+        "downward": true,
+        "sizeMeters": [
+          1.21,
+          0.076
+        ],
+        "illustrativePowerW": 36,
+        "sourceFixtureId": "fixture-fictional-bakery-mugi-xfx-03-03"
+      }
+    },
+    {
+      "id": "fixture-fictional-bakery-mugi-xfx-04-01",
+      "group": "sales-checkout",
+      "centerMm": [
+        1600,
+        10500
+      ],
+      "rectangleMm": [
+        975,
+        10385,
+        2225,
+        10615
+      ],
+      "sourceHostId": "ceiling-fictional-bakery-mugi-reference-v1",
+      "bottomFLmm": 2890,
+      "topFLmm": 2940,
+      "minPlanSeparationToSourceWallFaceMm": 895,
+      "underlyingFixtureProjectionOverlap": [],
+      "nativeState": "OFF",
+      "expectedNativeNearTriangles": 1392,
+      "presentationOnlyAreaLightPlan": {
+        "centerBlenderM": [
+          -3.2,
+          -4.1,
+          2.889
+        ],
+        "downward": true,
+        "sizeMeters": [
+          1.21,
+          0.076
+        ],
+        "illustrativePowerW": 36,
+        "sourceFixtureId": "fixture-fictional-bakery-mugi-xfx-04-01"
+      }
+    },
+    {
+      "id": "fixture-fictional-bakery-mugi-xfx-04-02",
+      "group": "sales-checkout",
+      "centerMm": [
+        4800,
+        10500
+      ],
+      "rectangleMm": [
+        4175,
+        10385,
+        5425,
+        10615
+      ],
+      "sourceHostId": "ceiling-fictional-bakery-mugi-reference-v1",
+      "bottomFLmm": 2890,
+      "topFLmm": 2940,
+      "minPlanSeparationToSourceWallFaceMm": 2105,
+      "underlyingFixtureProjectionOverlap": [],
+      "nativeState": "OFF",
+      "expectedNativeNearTriangles": 1392,
+      "presentationOnlyAreaLightPlan": {
+        "centerBlenderM": [
+          0.0,
+          -4.1,
+          2.889
+        ],
+        "downward": true,
+        "sizeMeters": [
+          1.21,
+          0.076
+        ],
+        "illustrativePowerW": 36,
+        "sourceFixtureId": "fixture-fictional-bakery-mugi-xfx-04-02"
+      }
+    },
+    {
+      "id": "fixture-fictional-bakery-mugi-xfx-04-03",
+      "group": "sales-checkout",
+      "centerMm": [
+        8000,
+        10500
+      ],
+      "rectangleMm": [
+        7375,
+        10385,
+        8625,
+        10615
+      ],
+      "sourceHostId": "ceiling-fictional-bakery-mugi-reference-v1",
+      "bottomFLmm": 2890,
+      "topFLmm": 2940,
+      "minPlanSeparationToSourceWallFaceMm": 895,
+      "underlyingFixtureProjectionOverlap": [],
+      "nativeState": "OFF",
+      "expectedNativeNearTriangles": 1392,
+      "presentationOnlyAreaLightPlan": {
+        "centerBlenderM": [
+          3.2,
+          -4.1,
+          2.889
+        ],
+        "downward": true,
+        "sizeMeters": [
+          1.21,
+          0.076
+        ],
+        "illustrativePowerW": 36,
+        "sourceFixtureId": "fixture-fictional-bakery-mugi-xfx-04-03"
+      }
+    }
+  ],
+  "sourceOnlyReverseExact": true,
+  "existingUnmetReservations": 5,
+  "sourceDesignNotesAndBudgetUnchanged": true,
+  "manufacturerNominalReference": {
+    "sourceUrl": "https://www2.panasonic.biz/jp/catalog/lighting/products/detail/shouhin.php?at=mvdetail&ct=zentai&hinban=XFX450DEN+LE9&id=S00391063",
+    "drawingUrl": "https://www2.panasonic.biz/jp/catalog/lighting/products/nsl/shiyouzu/2026/10/07/2026100700201508.PDF",
+    "eachLumens": 5200,
+    "eachCCTK": 5000,
+    "eachElectricalPowerW": 31.9,
+    "nominalTotalLumens": 62400,
+    "nominalTotalElectricalPowerW": 382.8,
+    "noCalibratedIESorSPD": true,
+    "noLightingComplianceOrCircuitClaim": true,
+    "currentPriceNotRechecked": true
+  }
+}
