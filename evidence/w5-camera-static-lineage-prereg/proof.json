@@ -1,0 +1,71 @@
+{
+  "scope": "historical source-math-only + separate raw geometry static W1 ordinary and old W5 direct; no current package/job admission; no render",
+  "rows": {
+    "evidence/w5-camera-static-lineage/raw-static-compare.py": {
+      "sha256": "af4ab87670633156643edac3868351ad5d8fd1c3d2b062652627ccd374fbb014",
+      "git": "4ac281ad5473235d522f6d3b54b6b3d5fc1ff554"
+    },
+    "evidence/w5-camera-static-lineage/raw-static-comparison.json": {
+      "sha256": "0d465b758ff95c753cdcb347a21fe59ce3a939f827803fa86162e3b23d9439b3",
+      "git": "3aaab3d39b42d04d682527f330a4c77115576766"
+    },
+    "evidence/w5-camera-static-lineage/static-bvh-probe.py": {
+      "sha256": "bb4bc13b0c6a9a15b17af6deff921c43b092b49e64e9fce793c17c4097966704",
+      "git": "a32860cd331005457b61395c15c3b27e1f3dba84"
+    }
+  },
+  "sourceRestoreGit": "7a671661f080fd37abdeec527c0e282bbdf6839f",
+  "firstRawImportedCountHOLD": {
+    "sourceGit": "6d022fe245784d3cca120aa61fb49585fa5725ad",
+    "terminal": "HOLD",
+    "issue": "W1 raw triangles",
+    "reason": "raw primitive accessor count 187040 != historical Blender loop triangles186976, no reason inferred; exact raw diagnostic separate"
+  },
+  "oldW1ReceiptSHA": "5bde3dc109c93fc9a8823b5801eea56e33a2c1ddac0e140e39001d4c1bbcabee",
+  "oldW1GLBSHA": "b24f5a736fa99691cc914ab06ec4eec784a7ad4e293b0f47da8daf4ab42e260a",
+  "W5ReportSHA": "35cd1fdce7f9d9287f0f662883019608368745c6351ae584f030296f98684700",
+  "W5DirectSHA": "6d1ad9558e4e65a6e37d961ac97c493c8fa5d6fc9d616aa4c6980f1711cd5d87",
+  "sourceMath": {
+    "frames312": "old/new exact within 1e-10",
+    "samples522": {
+      "maxPositionM": 2.220446049250313e-15,
+      "maxForwardUnit": 4.51241557672097e-16
+    },
+    "sidecarOriginalNotW5Edited": true
+  },
+  "rawResult": {
+    "terminal": "RAW_GEOMETRY_EXACT_EXCEPT_DISCLOSED_PLANNING_ROWS",
+    "retainedNodeCount": 1212,
+    "rawTriangles": [
+      187040,
+      187018
+    ],
+    "planningRemoval22": true,
+    "exactRetainedSignature": "ea3ddc9c97927bd21fdafbd3f5887a3d19aa6a89ec9a165f3d1c633b9b859f24"
+  },
+  "staticGate": {
+    "oldW1Exact": {
+      "version": "4.3.2",
+      "meshTriangles": 186976,
+      "segments": 520,
+      "nearFrustumProbes": 2610,
+      "minEye": 0.4958000183105469,
+      "minForward": 2.3516769409179688,
+      "fingerprint": "7f3f6f41155dacc87205b3d2144b10ec2a368542527ac14ffac1bcf50d074b46"
+    },
+    "W5ExpectedImportedTriangles": 186954,
+    "legacySame520Segments2610Probes": true,
+    "current312Frames1560Probes": true,
+    "thresholds": {
+      "maxSegmentM": 0.05,
+      "minEyeM": 0.23,
+      "cameraSphereRadiusM": 0.2,
+      "nearFiveRayM": 0.35,
+      "clipStartM": 0.05
+    },
+    "cut": "no path between 119 and120; source registered closed leaf identity, not physical passage",
+    "runtime": "Blender import BVHTree static only CPU1; no lights/cameras/render",
+    "resource": "root schedules if >=4GiB, no concurrent heavy render"
+  },
+  "status": "raw static source comparison PASS; Blender import static actual pending"
+}

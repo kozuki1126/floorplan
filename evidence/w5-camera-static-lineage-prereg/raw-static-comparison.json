@@ -1,0 +1,302 @@
+{
+  "terminal": "RAW_GEOMETRY_EXACT_EXCEPT_DISCLOSED_PLANNING_ROWS",
+  "rendererAdmission": false,
+  "videoAdmission": false,
+  "packageAdmission": false,
+  "scope": "historical distinct artifact lineages only; raw accessor count is not Blender imported loop count (first guard HOLD preserved); not current app export or material/visual validation; W5 actual sidecar acceptance edits differ from original camera plan, geometry against original source camera only",
+  "W1": {
+    "sha256": "b24f5a736fa99691cc914ab06ec4eec784a7ad4e293b0f47da8daf4ab42e260a",
+    "nodes": 1223,
+    "triangles": 187040,
+    "retainedTriangles": 187018,
+    "retainedNodeSignatureSHA": "ea3ddc9c97927bd21fdafbd3f5887a3d19aa6a89ec9a165f3d1c633b9b859f24",
+    "oldBvh": {
+      "terminal": "SYNTHETIC_CAMERA_BVH_PATH_PASS_ONLY",
+      "meshTriangles": 186976,
+      "segments": 520,
+      "nearFrustumProbes": 2610,
+      "minEyeToMeshSurfaceM": 0.4958000183105469,
+      "minForwardHitM": 2.3516769409179688,
+      "hardCutSeconds": 5,
+      "cameraRadiusM": 0.2,
+      "sampleMarginM": 0.23,
+      "scope": "solid imported surfaces only, not real body/egress/door motion"
+    },
+    "rawMinusHistoricalImportedTriangles": 64,
+    "sourceFingerprint": "7f3f6f41155dacc87205b3d2144b10ec2a368542527ac14ffac1bcf50d074b46"
+  },
+  "W5": {
+    "sha256": "6d1ad9558e4e65a6e37d961ac97c493c8fa5d6fc9d616aa4c6980f1711cd5d87",
+    "nodes": 1212,
+    "triangles": 187018,
+    "retainedNodeSignatureSHA": "ea3ddc9c97927bd21fdafbd3f5887a3d19aa6a89ec9a165f3d1c633b9b859f24",
+    "historicalRawMismatch": true,
+    "embeddedPackageSHA": "81b5c57220932f88cff7e5443f7ed85b1455da98652eeac1ce1b9560520f17c5"
+  },
+  "planningRowsRemoved": [
+    {
+      "zoneId": "zone-fictional-cafe-morning-light-kitchen",
+      "role": "kind-surface",
+      "name": "Zone_Surface_厨房_kitchen",
+      "triangles": 2
+    },
+    {
+      "zoneId": "zone-fictional-cafe-morning-light-kitchen",
+      "role": "tint",
+      "name": "Zone_厨房_kitchen",
+      "triangles": 2
+    },
+    {
+      "zoneId": "zone-fictional-cafe-morning-light-order",
+      "role": "tint",
+      "name": "Zone_レジ_order",
+      "triangles": 2
+    },
+    {
+      "zoneId": "zone-fictional-cafe-morning-light-pickup",
+      "role": "kind-surface",
+      "name": "Zone_Surface_サービスカウンター_pickup",
+      "triangles": 2
+    },
+    {
+      "zoneId": "zone-fictional-cafe-morning-light-pickup",
+      "role": "tint",
+      "name": "Zone_サービスカウンター_pickup",
+      "triangles": 2
+    },
+    {
+      "zoneId": "zone-fictional-cafe-morning-light-queue",
+      "role": "tint",
+      "name": "Zone_レジ待ち_queue",
+      "triangles": 2
+    },
+    {
+      "zoneId": "zone-fictional-cafe-morning-light-dining-west",
+      "role": "kind-surface",
+      "name": "Zone_Surface_客席_dining-west",
+      "triangles": 2
+    },
+    {
+      "zoneId": "zone-fictional-cafe-morning-light-dining-west",
+      "role": "tint",
+      "name": "Zone_客席_dining-west",
+      "triangles": 2
+    },
+    {
+      "zoneId": "zone-fictional-cafe-morning-light-dining-east",
+      "role": "kind-surface",
+      "name": "Zone_Surface_客席_dining-east",
+      "triangles": 2
+    },
+    {
+      "zoneId": "zone-fictional-cafe-morning-light-dining-east",
+      "role": "tint",
+      "name": "Zone_客席_dining-east",
+      "triangles": 2
+    },
+    {
+      "zoneId": "zone-fictional-cafe-morning-light-entrance",
+      "role": "tint",
+      "name": "Zone_出入口_entrance",
+      "triangles": 2
+    }
+  ],
+  "exactRetainedRows": true,
+  "differentRows": [],
+  "doorLeavesW1": [
+    {
+      "openingId": "opening-fictional-cafe-morning-light-entry",
+      "leafIndex": 0,
+      "name": "Opening_DoorSlidingLeaf_0",
+      "gltfBBoxM": [
+        [
+          -0.1840000099086762,
+          0.0412500381469727,
+          5.766200000610947
+        ],
+        [
+          0.608720009908676,
+          2.058749961853027,
+          5.804199999389052
+        ]
+      ],
+      "localTransform": {
+        "matrix": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          -0.3376399999999999,
+          1.05,
+          0.0352,
+          1
+        ]
+      }
+    },
+    {
+      "openingId": "opening-fictional-cafe-morning-light-entry",
+      "leafIndex": 1,
+      "name": "Opening_DoorSlidingLeaf_1",
+      "gltfBBoxM": [
+        [
+          0.4912799900913236,
+          0.0412500381469727,
+          5.695800000610948
+        ],
+        [
+          1.284000009908676,
+          2.058749961853027,
+          5.733799999389053
+        ]
+      ],
+      "localTransform": {
+        "matrix": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0.3376399999999999,
+          1.05,
+          -0.0352,
+          1
+        ]
+      }
+    }
+  ],
+  "doorLeavesW5": [
+    {
+      "openingId": "opening-fictional-cafe-morning-light-entry",
+      "leafIndex": 0,
+      "name": "Opening_DoorSlidingLeaf_0",
+      "gltfBBoxM": [
+        [
+          -0.1840000099086762,
+          0.0412500381469727,
+          5.766200000610947
+        ],
+        [
+          0.608720009908676,
+          2.058749961853027,
+          5.804199999389052
+        ]
+      ],
+      "localTransform": {
+        "matrix": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          -0.3376399999999999,
+          1.05,
+          0.0352,
+          1
+        ]
+      }
+    },
+    {
+      "openingId": "opening-fictional-cafe-morning-light-entry",
+      "leafIndex": 1,
+      "name": "Opening_DoorSlidingLeaf_1",
+      "gltfBBoxM": [
+        [
+          0.4912799900913236,
+          0.0412500381469727,
+          5.695800000610948
+        ],
+        [
+          1.284000009908676,
+          2.058749961853027,
+          5.733799999389053
+        ]
+      ],
+      "localTransform": {
+        "matrix": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0.3376399999999999,
+          1.05,
+          -0.0352,
+          1
+        ]
+      }
+    }
+  ],
+  "doorRawExact": true,
+  "sourceOpeningIds": [
+    "opening-fictional-cafe-morning-light-entry",
+    "opening-fictional-cafe-morning-light-left",
+    "opening-fictional-cafe-morning-light-right"
+  ],
+  "sourceFixtureIds": [
+    "fixture-fictional-cafe-morning-light-cold-table-reference",
+    "fixture-fictional-cafe-morning-light-dish",
+    "fixture-fictional-cafe-morning-light-display",
+    "fixture-fictional-cafe-morning-light-fridge",
+    "fixture-fictional-cafe-morning-light-m26",
+    "fixture-fictional-cafe-morning-light-mod2",
+    "fixture-fictional-cafe-morning-light-pickup-table-reference",
+    "fixture-fictional-cafe-morning-light-prep",
+    "fixture-fictional-cafe-morning-light-seat0-c0n",
+    "fixture-fictional-cafe-morning-light-seat0-c0s",
+    "fixture-fictional-cafe-morning-light-seat0-c1n",
+    "fixture-fictional-cafe-morning-light-seat0-c1s",
+    "fixture-fictional-cafe-morning-light-seat0-t",
+    "fixture-fictional-cafe-morning-light-seat1-c0n",
+    "fixture-fictional-cafe-morning-light-seat1-c0s",
+    "fixture-fictional-cafe-morning-light-seat1-c1n",
+    "fixture-fictional-cafe-morning-light-seat1-c1s",
+    "fixture-fictional-cafe-morning-light-seat1-t",
+    "fixture-fictional-cafe-morning-light-seat2-c0n",
+    "fixture-fictional-cafe-morning-light-seat2-c0s",
+    "fixture-fictional-cafe-morning-light-seat2-c1n",
+    "fixture-fictional-cafe-morning-light-seat2-c1s",
+    "fixture-fictional-cafe-morning-light-seat2-t",
+    "fixture-fictional-cafe-morning-light-seat3-c0n",
+    "fixture-fictional-cafe-morning-light-seat3-c0s",
+    "fixture-fictional-cafe-morning-light-seat3-c1n",
+    "fixture-fictional-cafe-morning-light-seat3-c1s",
+    "fixture-fictional-cafe-morning-light-seat3-t",
+    "fixture-fictional-cafe-morning-light-sink",
+    "fixture-fictional-cafe-morning-light-wash"
+  ],
+  "levelRoots": [
+    {
+      "levelId": "level_ground",
+      "levelElevation": 0
+    }
+  ]
+}
