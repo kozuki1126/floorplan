@@ -10806,3 +10806,96 @@ describe('P0 checkout flat and MBKH4E strict native offline',()=>{
   }
  });
 });
+
+
+describe('rectangular storefront authored entrance authority (fictional actual GLB regression)', () => {
+  const project = { ...createDefaultProject('cafe'), frontage: 9, depth: 11.5, ceilingHeight: 2.8 };
+  const level: Level = { id: 'active', name: 'Ground', elevation: 0, height: 2.8, locked: false };
+  const zone = exteriorZone3D('source-entry-zone', 'entrance', 4.25, 10.5, 1.6, 1.0);
+  const wall: Wall = {
+    ...createWall(project, { x: 0, y: 11.5 }, { x: 9, y: 11.5 }, level.id),
+    id: 'source-front-wall', thickness: 0.16, height: 2.8,
+  };
+  const door: Opening = {
+    ...createOpening(wall, 'door'), id: 'source-entry-door', offset: 5.05,
+    width: 1.6, height: 2.1, sillHeight: 0, operation: 'sliding', leafCount: 2,
+  };
+  const window: Opening = {
+    ...createOpening(wall, 'window'), id: 'source-front-window', offset: 2,
+    width: 2.8, height: 1.65, sillHeight: 0.65, operation: 'fixed', leafCount: undefined,
+  };
+  function build(renderLod: 'fast' | 'detailed', authored: boolean, showOpenings = true) {
+    const root = new THREE.Group();
+    const helpers = new THREE.Group();
+    const settings: ViewSettings = {
+      ...DEFAULT_VIEW_SETTINGS,
+      layers: { ...DEFAULT_VIEW_SETTINGS.layers, walls: true, openings: showOpenings, fixtures: false, ceilings: false },
+      sectionBox: { ...DEFAULT_VIEW_SETTINGS.sectionBox },
+    };
+    const walls = authored ? [wall] : [];
+    const openings = authored ? [door, window] : [];
+    const before = JSON.stringify({ project, zone, walls, openings, settings });
+    buildStackedStoreModel(root, helpers, project, [level], level.id, [zone], [], [], walls, openings, [],
+      DEFAULT_MATERIALS, settings, renderLod, 1, () => new THREE.MeshStandardMaterial({ color: '#fff' }));
+    root.updateMatrixWorld(true);
+    expect(JSON.stringify({ project, zone, walls, openings, settings })).toBe(before);
+    return { root, helpers, plans: deriveExteriorOpeningPlans2D({ project, zones: [zone], walls, openings, levelId: level.id }) };
+  }
+  it.each(['fast', 'detailed'] as const)('uses one exact authored 1600x2100 portal in %s; no legacy duplicate or 2300 metadata', (lod) => {
+    const { root, helpers, plans } = build(lod, true);
+    try {
+      expect(plans.find(plan => plan.zoneId === zone.id && plan.role === 'entrance')).toMatchObject({
+        source: 'authored', opening: { id: door.id, height: 2.1, width: 1.6 }, wall: { id: wall.id },
+      });
+      expect(root.getObjectByName('Entrance_Header')).toBeUndefined();
+      expect(root.getObjectByName('Storefront_GlazedEntry')).toBeUndefined();
+      const entries: THREE.Object3D[] = [];
+      root.traverse(node => {
+        if (node.userData.exteriorOpeningPlan === true && node.userData.sourceOpeningId === door.id) entries.push(node);
+      });
+      expect(entries).toHaveLength(1);
+      expect(entries[0].userData).toMatchObject({
+        exteriorOpeningSource: 'authored', sourceWallId: wall.id, openingWidthMm: 1600,
+        openingHeightMm: 2100, openingOperation: 'sliding', openingLeafCount: 2,
+      });
+      expect(entries[0].name.startsWith('Exterior_Opening_')).toBe(true);
+      const box = new THREE.Box3().setFromObject(entries[0]);
+      expect(box.min.y).toBeCloseTo(0, 5);
+      expect(box.max.y).toBeCloseTo(2.1, 5);
+      expect(box.max.x - box.min.x).toBeCloseTo(1.6, 5);
+      const leaves: THREE.Object3D[] = [];
+      entries[0].traverse(node => { if (node.userData.openingDoorLeaf === true) leaves.push(node); });
+      expect(leaves).toHaveLength(2);
+      const windows: THREE.Object3D[] = [];
+      root.traverse(node => { if (node.userData.exteriorOpeningPlan === true && node.userData.sourceOpeningId === window.id) windows.push(node); });
+      expect(windows).toHaveLength(1);
+      expect(windows[0].userData).toMatchObject({ sourceWallId: wall.id, openingWidthMm: 2800, openingHeightMm: 1650 });
+      const decorativeRoles: unknown[] = [];
+      root.traverse(node => { if (node.userData.facadeRole) decorativeRoles.push(node.userData.facadeRole); });
+      expect(decorativeRoles).toContain('entrance-canopy');
+      expect(decorativeRoles).toContain('entrance-vertical-frame');
+      expect(decorativeRoles).toContain('sign-band');
+    } finally { disposeTree(root); disposeTree(helpers); }
+  });
+  it.each(['fast', 'detailed'] as const)('keeps existing derived rectangular entry in %s when no authored source', (lod) => {
+    const { root, helpers, plans } = build(lod, false);
+    try {
+      expect(plans.find(plan => plan.zoneId === zone.id && plan.role === 'entrance')?.source).toBe('derived');
+      expect(root.getObjectByName('Entrance_Header')).toBeInstanceOf(THREE.Mesh);
+      const legacy = root.getObjectByName('Storefront_GlazedEntry');
+      expect(legacy).toBeInstanceOf(THREE.Group);
+      expect(legacy?.userData).toMatchObject({ exteriorOpeningSource: 'derived', openingWidthMm: 1600, openingHeightMm: 2300 });
+      expect(new THREE.Box3().setFromObject(legacy!).max.y).toBeCloseTo(2.3, 5);
+    } finally { disposeTree(root); disposeTree(helpers); }
+  });
+  it('does not resurrect a legacy doorway when authored opening layer is off', () => {
+    const { root, helpers } = build('detailed', true, false);
+    try {
+      expect(root.getObjectByName('Entrance_Header')).toBeUndefined();
+      expect(root.getObjectByName('Storefront_GlazedEntry')).toBeUndefined();
+      const entries: THREE.Object3D[] = [];
+      root.traverse(node => { if (node.userData.exteriorOpeningPlan === true && node.userData.sourceOpeningId === door.id) entries.push(node); });
+      expect(entries).toHaveLength(0);
+    } finally { disposeTree(root); disposeTree(helpers); }
+  });
+});

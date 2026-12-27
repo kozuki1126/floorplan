@@ -1,0 +1,187 @@
+{
+  "schema": 1,
+  "scope": "Pre-registration only; compare corrected authored-entry B as A0/A1 versus exact wording candidate as B. No adoption/build/browser performed.",
+  "entryB": {
+    "localStage": "fictional-entry-authority-private-9b9840",
+    "source": [
+      1163,
+      "5795a0fac6f561df35ca9471221105f2604c132ab367f761c428ffd6c1d83efc"
+    ],
+    "indexSHA": "bc96c0eedd3c4d11470b3f124c4d5882390b2b6a1330c1851a42047d74386a26",
+    "data": [
+      318,
+      "7f054abdbcabb0e3f5ac7cb02081b0e17832f07088fea8a8676c894384c2b168"
+    ],
+    "docs": 227,
+    "evidence": 5413,
+    "adoptionState": "pending; after adoption re-pin current commit/tree and changed docs/evidence counts; never reuse on different source"
+  },
+  "combined": {
+    "source": [
+      1165,
+      "c03e8b063e578d4da8b91995a9cecdc7ef15641ffbd9e289caa11cb63e9ce492"
+    ],
+    "sourceDigestMethod": "SHA256 UTF-8 compact JSON sorted keys mapping relative source path to content SHA256",
+    "newFiles": 2,
+    "modifiedFiles": 1,
+    "buildSHA": null
+  },
+  "candidateInputs": [
+    {
+      "sha": "eb26077857dbdfe71807e3806101c36abfdd2437686b7e6beafd5b41e13b7768",
+      "path": "/tmp/floorplan-fictional-atelier-plan-1440/baseline.json",
+      "case": "atelier"
+    },
+    {
+      "sha": "e4e1e37c394386ff3425d98fff9971fd53ca2bac190622bef6098c7a2bb8c49c",
+      "path": "/tmp/floorplan-fictional-bakery-plan-1440/baseline.json",
+      "case": "bakery"
+    },
+    {
+      "sha": "14f97d54d7be08db194cdb21945778e81e6e3bf77a7ea2adf7ed0e6072115b49",
+      "path": "/tmp/floorplan-fictional-cafe-plan-1440/baseline.json",
+      "case": "cafe"
+    },
+    {
+      "sha": "c4ffdf8f18220eaca04a6c269d280bc50b7d0f6996e502558597a3d7eebc1cad",
+      "path": "/tmp/floorplan-fictional-convenience-plan-1440/baseline.json",
+      "case": "convenience"
+    },
+    {
+      "sha": "e34f602fe6cc0351a000cc7a2233c3175d413a37da31b7e4ea3df08ab30e93a5",
+      "path": "/tmp/floorplan-fictional-foodretail-plan-1440/baseline.json",
+      "case": "foodretail"
+    },
+    {
+      "sha": "2640b11d202aa6736054c293c279c031c6db4c54a98457831eca8a36f55d4576",
+      "path": "/tmp/floorplan-fictional-ramen-plan-1440/baseline.json",
+      "case": "ramen"
+    }
+  ],
+  "expected": {
+    "priorDirectAssertions": 203,
+    "caseMap": {
+      "cafe": {
+        "score": 0,
+        "issueCount": 23,
+        "changes": [
+          {
+            "ruleId": "equipment.fixture.required-kitchen-sink",
+            "targetId": "zone-fictional-cafe-morning-light-kitchen",
+            "before": "「厨房 kitchen」に必要なシンクが配置されていません",
+            "after": "「厨房 kitchen」：資料一致のシンク本体あり・給排水／必要能力未確認（充足未判定）"
+          }
+        ]
+      },
+      "ramen": {
+        "score": 0,
+        "issueCount": 25,
+        "changes": [
+          {
+            "ruleId": "equipment.fixture.required-kitchen-sink",
+            "targetId": "zone-fictional-ramen-yoru-kitchen",
+            "before": "「厨房 kitchen」に必要なシンクが配置されていません",
+            "after": "「厨房 kitchen」：資料一致のシンク本体あり・給排水／必要能力未確認（充足未判定）"
+          }
+        ]
+      },
+      "bakery": {
+        "score": 0,
+        "issueCount": 23,
+        "changes": [
+          {
+            "ruleId": "equipment.fixture.required-kitchen-sink",
+            "targetId": "zone-fictional-bakery-mugi-20261227-production",
+            "before": "「厨房 production」に必要なシンクが配置されていません",
+            "after": "「厨房 production」：資料一致のシンク本体あり・給排水／必要能力未確認（充足未判定）"
+          },
+          {
+            "ruleId": "equipment.fixture.required-display",
+            "targetId": "zone-fictional-bakery-mugi-20261227-display",
+            "before": "「ディスプレイ display」に必要な陳列什器が配置されていません",
+            "after": "「ディスプレイ display」：資料一致の陳列什器あり・荷重／必要陳列量未確認（充足未判定）"
+          },
+          {
+            "ruleId": "equipment.fixture.required-checkout",
+            "targetId": "zone-fictional-bakery-mugi-20261227-checkout",
+            "before": "「レジ checkout」に必要なレジが配置されていません",
+            "after": "「レジ checkout」：資料一致のレジ台あり・POS／必要能力未確認（充足未判定）"
+          }
+        ]
+      },
+      "foodretail": {
+        "score": 0,
+        "issueCount": 32,
+        "changes": [
+          {
+            "ruleId": "equipment.fixture.required-sales",
+            "targetId": "zone-fictional-mini-super-hibiki-20261227-selling",
+            "before": "「売場 selling」に必要な売場什器が配置されていません",
+            "after": "「売場 selling」：資料一致の陳列什器・本体あり・追加棚／必要陳列量未確認（充足未判定）"
+          },
+          {
+            "ruleId": "equipment.fixture.required-dairy",
+            "targetId": "zone-fictional-mini-super-hibiki-20261227-dairy",
+            "before": "「日配・チルド dairy」に必要な冷蔵ケースが配置されていません",
+            "after": "「日配・チルド dairy」：資料一致の冷蔵ケースあり・冷凍は別／温度帯・必要容量未確認（充足未判定）"
+          },
+          {
+            "ruleId": "equipment.fixture.required-checkout",
+            "targetId": "zone-fictional-mini-super-hibiki-20261227-checkout",
+            "before": "「レジ checkout」に必要なレジが配置されていません",
+            "after": "「レジ checkout」：資料一致のレジ台あり・POS／必要能力未確認（充足未判定）"
+          }
+        ]
+      },
+      "atelier": {
+        "score": 0,
+        "issueCount": 13,
+        "changes": [
+          {
+            "ruleId": "equipment.fixture.required-checkout",
+            "targetId": "zone-fiction-atelier-5",
+            "before": "「会計・スタッフ」に必要なレジが配置されていません",
+            "after": "「会計・スタッフ」：資料一致のレジ台あり・POS／必要能力未確認（充足未判定）"
+          }
+        ]
+      },
+      "convenience": {
+        "score": 0,
+        "issueCount": 27,
+        "changes": [
+          {
+            "ruleId": "equipment.fixture.required-dairy",
+            "targetId": "zone-fiction-localmart-2",
+            "before": "「冷蔵チルド」に必要な冷蔵ケースが配置されていません",
+            "after": "「冷蔵チルド」：資料一致の冷蔵ケースあり・冷凍は別／温度帯・必要容量未確認（充足未判定）"
+          },
+          {
+            "ruleId": "equipment.fixture.required-sales",
+            "targetId": "zone-fiction-localmart-3",
+            "before": "「日用品・常温棚」に必要な売場什器が配置されていません",
+            "after": "「日用品・常温棚」：資料一致の陳列本体あり・追加棚／必要陳列量未確認（充足未判定）"
+          },
+          {
+            "ruleId": "equipment.fixture.required-frozen",
+            "targetId": "zone-fiction-localmart-4",
+            "before": "「冷凍・特売」に必要な冷凍ケースが配置されていません",
+            "after": "「冷凍・特売」：資料一致の冷凍ケースあり・温度帯／必要容量未確認（充足未判定）"
+          }
+        ]
+      }
+    },
+    "totalIssues": 143,
+    "wordingOnly": 12,
+    "unchangedIssueObjects": 131,
+    "existingSourceUnitTests": "All unchanged: target functionalRequirementReference.test.ts, validate.test.ts, analysis.test.ts, validationFocus.test.ts; full npm test/doc-link tests, tsc, Vite. Any existing expectation failure HOLD, do not silently change tests"
+  },
+  "publicActualGate": [
+    "Freeze base/candidate source/data/dist/Chromium/project digests and exact expectations. A0/B/A1 fresh isolated contexts; all six at1440, bakery and convenience representative at390/320. Visible UI import, verify exact project/level and ordinary JSON before validation. No test API or document mutation.",
+    "Open 2D right panel via actual visible UI, #right-tab-check. Wait for aria-busy false, no 再検証中. Select 全館→現在階→全館. Capture full .issue-list order, text, icon severity, meta, score and summary, target-action, rule IDs via [data-role=validation-rule-id-toggle]. A0=A1 strict; B exactly 12 expected wording rows desktop, same per representative mobile; no other content, order, count or score delta.",
+    "DOM ID fallback hashes message without diagnosticId; changed 12 issue IDs expected independently from validationIssueStableId FNV1a old/new message and identical rule/severity/category/level/source type/id/sorted related IDs. Other131 unchanged object/ID; A0=A1 every ID exact. Do not claim all DOM IDs fixed.",
+    "Navigate each affected row, inspect aria-current=location and [data-validation-focus-type=zone] [data-validation-focus-target=<expected targetId>], matching expected derived ID and identical zone highlight geometry/level. Include non-target issue control, focus clear/reselect, keyboard Tab/Enter and mobile touch/drawer. Accessible aria label exact wording, no clipping/overflow. If mobile overlay obscures focus, close via ordinary UI and inspect.",
+    "Restore public view and save/reopen original JSON. Six ordinary files JSON/SVG/DXF/fixture/spec/zone CSV A0/B/A1 exact using existing frozen normalization only (no new exclusions). Before/after canonical project exact and ordinary output unchanged; upstream authored-entry GLB proof remains independent.",
+    "Negative existing pure tests: mismatch/adjusted/duplicate/fake mapped name stays old text; unknown source/no body never says あり; freezer not refrigerated. Public synthetic negative only separately pinned with expected original wording/no count change, no mutation to actual six documents. Preserve all source tests, first HOLD and original artifacts without tolerance or repeated retries."
+  ],
+  "runtimeClaims": "No requirement fulfillment/price/capacity/installation, score/severity unchanged, heuristic remains the same, only existing diagnostic text. No adoption before full/actual and Git exact."
+}

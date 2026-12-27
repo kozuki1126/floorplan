@@ -10828,7 +10828,13 @@ function* createStoreModelBuildJobs(input: StoreModelBuildInput): IterableIterat
     addShellEdgeWalls(modelRoot, exteriorShellSegments, project, wallHeight, wallThickness, wallMaterial, facadeShellCuts, true, Boolean(renderingPolicy), renderingPolicy?.intent==='viewing'&&renderLod==='fast');
     addExteriorOpeningVerticalSolids3D(modelRoot, exteriorOpeningPlans3D, project, wallHeight, wallThickness, wallMaterial, facadeBoundaryEdges);
     const entrance = zones.find((zone) => zone.kind === 'entrance' && zone.y + zone.depth >= project.depth * 0.85);
-    if (entrance) {
+    const entrancePlan = entrance
+      ? facadeOpeningPlans3D.find((plan) => plan.role === 'entrance' && plan.zoneId === entrance.id)
+      : undefined;
+    // An adopted authored opening is rendered by exterior-openings below. The legacy
+    // rectangular storefront kit is only a derived/zone reference; adding it as well
+    // duplicates the authored door and invents a fixed 2.3m head height.
+    if (entrance && entrancePlan?.source !== 'authored') {
       const gapStart = entrance.x - project.frontage / 2;
       const portalMaterial = new THREE.MeshStandardMaterial({ color: '#174a43', metalness: 0.18, roughness: 0.46, envMapIntensity: 0.62 });
       const portal = boxMesh(entrance.width, 0.14, 0.24, portalMaterial);
@@ -10842,7 +10848,7 @@ function* createStoreModelBuildJobs(input: StoreModelBuildInput): IterableIterat
         entrance,
         project,
         wallHeight,
-        facadeOpeningPlans3D.find((plan) => plan.role === 'entrance' && plan.zoneId === entrance.id),
+        entrancePlan,
         renderLod,
       );
     }
