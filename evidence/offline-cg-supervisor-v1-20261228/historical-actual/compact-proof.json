@@ -1,0 +1,83 @@
+{
+  "scope": "Actual private reusable CLI supervisor historical sample. No browser/package/render/video or runtime adoption.",
+  "sourceMap": "db06cefc29f66439686552717fc7b3bf4550da2c",
+  "terminal": "OFFLINE_CG_DIAGNOSTIC_PASS_ONLY",
+  "sourceInventory": {
+    "files": 1198,
+    "sha256": "6739053c14941918236ffa36b24544e661d3b3dad319f700f3ef7aaf744d1d60",
+    "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1",
+    "prePostExact": true
+  },
+  "native": {
+    "sha": "e95789f17a4b1c99762decba0dc460683cb89130fa88758569343e4a370fd2b7",
+    "canonical": "540e8848632bf3cd45e7df611b5dc7defd509e32ffb358ffab8bafac4586f098",
+    "fixtureCount": 30,
+    "assetCount": 12
+  },
+  "queue": {
+    "maxActive": 1,
+    "active": 0,
+    "enqueued": 333,
+    "resolved": 333,
+    "rejected": 0,
+    "encodedRgbaBudget": 89653248
+  },
+  "workerExit": {
+    "code": 0,
+    "signal": null,
+    "interrupted": null
+  },
+  "rawPreviouslySerialV3Identical": true,
+  "rawGlbSha": "12d92d61afc1c8c19f6066fe8c53d0962a2b109d64d6090bed11275f19313701",
+  "rawAcceptedScope": "known source/backend private diagnostics only",
+  "small": [
+    {
+      "path": "/tmp/offline-cg-result-historical-v1/manifest.json",
+      "sha": "165d7b11a01f2660b3bceb3138eab2997ab0924dbb3f11cbcd8af89633d90849",
+      "size": 2044,
+      "git": "e08ddfca4b119c8fe1a23804cfed82c910f284fb"
+    },
+    {
+      "path": "/tmp/offline-cg-result-historical-v1/supervisor.json",
+      "sha": "5408e5806dd995284b89b9a39437118b27b592c1f564dbd29a26a10b6843405c",
+      "size": 2522,
+      "git": "d4ad7cf15148692be15112a15400643f2ccfddcf"
+    },
+    {
+      "path": "/tmp/offline-cg-result-historical-v1/worker.log",
+      "sha": "9eaf44fa044f08ea4255fefe0b96932f21349c2008ebb4f713bcf1d06fa677ae",
+      "size": 212,
+      "git": "dffe8d170319eda2c8dd17473164507662173e30"
+    },
+    {
+      "path": "/tmp/offline-cg-historical-v1.supervisor.log",
+      "sha": "27207559c6df6317f834b12745f75285cd7b39532124f13918a6c400e177ca9e",
+      "size": 210,
+      "git": "f38ffe6be1190406c1045860f83d67324b86c3ef"
+    }
+  ],
+  "large": [
+    {
+      "path": "/tmp/offline-cg-result-historical-v1/worker/offline-diagnostic.glb",
+      "sha": "12d92d61afc1c8c19f6066fe8c53d0962a2b109d64d6090bed11275f19313701",
+      "size": 10356780,
+      "duplicateOf": "/tmp/offline-skia-cafe-historical-v3-serial/offline-diagnostic.glb"
+    },
+    {
+      "path": "/tmp/offline-cg-result-historical-v1/worker/receipt.json",
+      "sha": "49ed35403040dc8ec5a99cb254914fb370a53ab2054784c886bdcadb559e63a4",
+      "size": 8211033
+    },
+    {
+      "path": "/tmp/offline-cg-result-historical-v1/worker/trace.jsonl",
+      "sha": "36b91f558020028b709bd034c22fcb6d474a996e89e3cabb68818ce5216c24f0",
+      "size": 3747391
+    }
+  ],
+  "admission": {
+    "rendererAdmission": false,
+    "videoAdmission": false,
+    "packageAdmission": false
+  },
+  "durationSeconds": 23.453
+}

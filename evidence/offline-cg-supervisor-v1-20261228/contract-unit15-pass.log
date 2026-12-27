@@ -1,0 +1,23 @@
+✔ four exact sample manifest identities and explicit policies (3.518598ms)
+✔ reject arbitrary native, unapproved source ID, stale canonical or project (0.997908ms)
+✔ reject policy mismatch; passive is only separately admitted 40 source (0.694912ms)
+✔ reject unknown fields, duplicated JSON keys and noncanonical representation (0.695162ms)
+✔ reject old source pins, wrong backend, driver or altered budget (1.245472ms)
+✔ reject missing stale and unexpected control role; paths cannot alias (0.511638ms)
+✔ reject path traversal, relative, nonprivate output/source and unsupported scope (0.422241ms)
+✔ actual pinned file SHA,size and symlink behavior in temporary fixture (2.150067ms)
+✔ fresh output collision including broken symlink cannot be overwritten (1.30846ms)
+✔ source inventory deterministic and symlink fail closed (1.293512ms)
+✔ synthetic roster parser only; exact allowed fixture asset link and duplicate checks (1.520347ms)
+✔ explicit worker env uses only admitted controls and source path (0.675875ms)
+✔ synthetic terminal contract only, no generated artifact: all four pass exact fields (9.993032ms)
+✔ abrupt worker exit and incomplete/unverified receipt fail closed (0.512239ms)
+✔ reject altered output/queue/asset/ceiling/control or admission flags (2.277544ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 275.816227

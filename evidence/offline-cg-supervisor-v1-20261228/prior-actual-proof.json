@@ -1,0 +1,116 @@
+{
+  "scope": "Actual separately pinned offline Node/Skia source diagnostics, not browser/package/video/renderer admission. Root large raw archive separate.",
+  "passiveV5": {
+    "driver": "2a997cb875b401dcc963f27ed83e5895d18caadf",
+    "terminal": "OFFLINE_NODE_SKIA_SOURCE_EXPORT_DIAGNOSTIC_ONLY",
+    "nativeSha": "28d550e18ba202a99c0064eac0415dd5b1c18ec9110626aea927bb61039ecbdc",
+    "canonicalSha": "7d1aefd2380409029fa0c3ec4db676f1403a89352b7c7679b179782d6629739b",
+    "queue": {
+      "maxActive": 1,
+      "active": 0,
+      "enqueued": 341,
+      "resolved": 341,
+      "rejected": 0
+    },
+    "fixtures": 40,
+    "assets": 14,
+    "passiveWitness": {
+      "policy": "passive-registered-white",
+      "changedCeilingIds": [
+        "ceiling-fictional-cafe-morning-light-reference-v1"
+      ],
+      "untouchedCeilingIds": []
+    },
+    "activeCross": {
+      "sameSource": true,
+      "onlyMaterial187EmissionRemovalAndRootWitness": true,
+      "nonimageExact": true,
+      "logicalEncodedImagesExact": 341
+    },
+    "browserCross": {
+      "nonimageExact": 3922,
+      "encodedExact": 0,
+      "decodedExact": 337,
+      "totalImages": 341,
+      "rawExact": false,
+      "sourceMetadataMatNodesFieldsExact": true,
+      "independentPixelProof": "82c9b6cf47cb13e3ed986e9556372ba7902cb2b7"
+    },
+    "raw": [
+      {
+        "path": "/tmp/offline-skia-cafe-alternate-passive-v5/offline-diagnostic.glb",
+        "sha": "76cb140ec8ceaf07954661fa43b5c408d2477b980d47e377877f8ff90d3038ce",
+        "size": 10389884
+      },
+      {
+        "path": "/tmp/offline-skia-cafe-alternate-passive-v5/receipt.json",
+        "sha": "812a9b950e412d3181745a2a7d557483b053635f649cf55406c02ad608952145",
+        "size": 8300687
+      },
+      {
+        "path": "/tmp/offline-skia-cafe-alternate-passive-v5/trace.jsonl",
+        "sha": "23ff53c5b5b1aba97ae97da00760f276c1e12e38d3fb7628cd2f2470c6b7eb0a",
+        "size": 3204868
+      },
+      {
+        "path": "/tmp/offline-skia-cafe-alternate-passive-v5.log",
+        "sha": "941fbf94964afb585c8456315ebb0539b69df843bf5bfed06ce17f88ffce95ea",
+        "size": 219
+      }
+    ]
+  },
+  "p0V4": {
+    "driver": "2a63a61a0990b7bc553f28a9c74aea9dfa49fcfc",
+    "terminal": "OFFLINE_NODE_SKIA_SOURCE_EXPORT_DIAGNOSTIC_ONLY",
+    "nativeSha": "6d79768dc06785927d97f591312f07176808b032731319db66b648f87de9b244",
+    "canonicalSha": "641ed633a374cdc409e2581ef3ec1819cd9811e68464cd37e5dd1c2f96a3826d",
+    "assetCount": 13,
+    "fixtureCount": 31,
+    "queue": {
+      "maxActive": 1,
+      "active": 0,
+      "enqueued": 339,
+      "resolved": 339,
+      "rejected": 0
+    },
+    "noCeiling": true,
+    "outputNodes": 1223,
+    "outputMeshes": 1022,
+    "outputAccessors": 3907,
+    "outputMaterials": 238,
+    "all339ImagesNonempty": true,
+    "priorFirstHoldRawIdentical": true,
+    "priorHoldReason": "old alternate-only source gate; preserved",
+    "raw": [
+      {
+        "path": "/tmp/offline-skia-cafe-p0-v4-serial/offline-diagnostic.glb",
+        "sha": "e77fedb4f4006d9e1fbc4d0bef5c45f73d8b9591c65eb5cfd9bb57f6ebc2aa9d",
+        "size": 10284932
+      },
+      {
+        "path": "/tmp/offline-skia-cafe-p0-v4-serial/receipt.json",
+        "sha": "64999ffd7802966f5d3a69895be406c5424655f4b99f2b0eae72e8fddcf6e8a9",
+        "size": 8234490
+      },
+      {
+        "path": "/tmp/offline-skia-cafe-p0-v4-serial/trace.jsonl",
+        "sha": "180732c2eee87d9a5855eb3be0347a88e7e989a0a2ef3ed77a87f63c32808703",
+        "size": 3189377
+      },
+      {
+        "path": "/tmp/offline-skia-cafe-p0-v4-serial.log",
+        "sha": "b5007dc223e1bea3cf6175a3dd24196683220e0478e0c64290fa6a6555dda92c",
+        "size": 219
+      }
+    ]
+  },
+  "independentRawAabb": {
+    "script": "89b9c079f85929dfde266f8c4ddee3e3daaf01f9",
+    "receipt": "cd0e54c9512fdcd2fcce2472b00985ecef95837d",
+    "passive40Count": 40,
+    "p031Count": 31,
+    "maxDeltaM": 0,
+    "thresholdM": 0.0001,
+    "scope": "actual root ID/source SHA/scale and transformed raw accessor boxes vs source scene receipt; not human operation/real building safety"
+  }
+}

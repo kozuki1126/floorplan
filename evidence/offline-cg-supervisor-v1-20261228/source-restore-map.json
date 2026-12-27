@@ -1,0 +1,61 @@
+{
+  "scope": "Private source candidate only. No actual test/scene/build yet; no runtime/branch/production adoption.",
+  "files": [
+    {
+      "path": "scripts/offline-cg/admissions.mjs",
+      "git": "2f7696157d43784256ded2884a7b92604cc7c49c",
+      "sha": "1283f451a4d9230520820bb857866733905ac9f4914bb107c4a3d36826828e7c",
+      "size": 55256
+    },
+    {
+      "path": "scripts/offline-cg/contract.mjs",
+      "git": "315c7538db3d289a0414cba701a1fd98b6456a64",
+      "sha": "742d8e79c5833ba12bdc7398366998eb8863327e74dd00829edb3731dc11a602",
+      "size": 15105
+    },
+    {
+      "path": "scripts/offline-cg/officialSourceDiagnostic.test.ts",
+      "git": "3fd64fc04a9a7c398dad8cc32a606b65e4547902",
+      "sha": "d0bd03ad319d56b07bb09add5c823ee775656ac7944cae9779c7e7d73ac039d2",
+      "size": 30234
+    },
+    {
+      "path": "scripts/offline-cg/supervisor.mjs",
+      "git": "78d95c59ecaa97efcda5726d92ee69fccb714823",
+      "sha": "3be1275623466b2edcb9542e7e37ae63d9a5be0762666a212e679413ff85c736",
+      "size": 5512
+    },
+    {
+      "path": "scripts/offline-cg/contract.test.mjs",
+      "git": "aa9474f838b5ce66699388608738c5ddc9035929",
+      "sha": "6ca2f9535dea14e5fb06f4b129444f3902a203fcac7a84adca16aa57a14d8235",
+      "size": 10660
+    },
+    {
+      "path": "scripts/offline-cg/make-manifest.mjs",
+      "git": "c2a2624517081e26eb97115c14e1e08809d822a0",
+      "sha": "2ee3c9d3235c6f5c95824e60da86cf78d99eedf315fe04299d6e84d248d0acbe",
+      "size": 1467
+    }
+  ],
+  "sourceInventory": {
+    "files": 1198,
+    "sha": "6739053c14941918236ffa36b24544e661d3b3dad319f700f3ef7aaf744d1d60",
+    "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1",
+    "currentRootAndPreviousExactPrivateStageWithoutDiagnosticFiles": true
+  },
+  "priorValidated": [
+    "historical serial V3 b90d58ace53d994c6b92a89c190aa27e811d3ff6",
+    "alternate V3 active de989c10a3e23c3da4c1edc99f422f4192c68ef7",
+    "passive V5 and P0 V4 actual 800854a7d7f3b29976cb54ba7e9ce222ea50ca07"
+  ],
+  "pureTests": 15,
+  "rootPaths": {
+    "sourceRoot": "/tmp/offline-cg-source-v1",
+    "manifest": "/tmp/offline-cg-historical-v1.manifest.json",
+    "output": "/tmp/offline-cg-result-historical-v1"
+  },
+  "unitCommand": "node --test scripts/offline-cg/contract.test.mjs",
+  "supervisorCommand": "node scripts/offline-cg/supervisor.mjs --manifest /tmp/offline-cg-historical-v1.manifest.json --sha256 $(sha256sum /tmp/offline-cg-historical-v1.manifest.json | cut -d' ' -f1)",
+  "requirements": "private source exact 1198, no prior test files inside src; no project dependency installation; backend Node24.24.0 & external Skia0.1.100 exact binary; no source/normal exports change; exact4 samples only, max512 encodes/max2048 side/128MiB encoded RGBA/32MiB GLB and 120s, all previous strict gates plus expected serialized raw artifact SHA, all failure or abrupt exit HOLD. No renderer/package/video admission even PASS."
+}
