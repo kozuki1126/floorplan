@@ -1,0 +1,202 @@
+{
+  "terminal": "PASS_SOURCE_NKB120_POST_AXES_AND_RAW_ROI_ONLY_NOT_RENDERED",
+  "sourceMeshNode": 875,
+  "originalNearSHA": "a5844ca1e882d5d2708710f1dfa8aeb12e9d6836f7288e1a03933b9cd8ef622a",
+  "sourceDGLB": "b3ff51d1d05c8f04f1559daf1c99e697373e34ef67d6ab5007385090fbcf72b6",
+  "accessors": {
+    "POSITION": "1f5df8bb94aec7cae482236c8e72e38aafc93ec0342453cba2869d58ed79cab7",
+    "NORMAL": "ced0c816476b4fff550d30b50a7d396d3778d095fe427533dfb884658453e635",
+    "indices": "d29e5694bdc0ada79a90b5483bda613a8240ad25227646fe9b20a487c558cd49"
+  },
+  "material": {
+    "doubleSided": true,
+    "name": "frame",
+    "pbrMetallicRoughness": {
+      "baseColorFactor": [
+        0.23000000417232513,
+        0.07100000232458115,
+        0.02500000037252903,
+        1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.5
+    }
+  },
+  "localPosts": [
+    {
+      "sign": -1,
+      "triangles": [
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107
+      ],
+      "bbox": [
+        [
+          -0.5960000157356262,
+          0.2409999966621399,
+          0.6004999876022339
+        ],
+        [
+          -0.5440000295639038,
+          0.28999999165534973,
+          1.5
+        ]
+      ]
+    },
+    {
+      "sign": 1,
+      "triangles": [
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119
+      ],
+      "bbox": [
+        [
+          0.5440000295639038,
+          0.2409999966621399,
+          0.6004999876022339
+        ],
+        [
+          0.5960000157356262,
+          0.28999999165534973,
+          1.5
+        ]
+      ]
+    }
+  ],
+  "rawGlobalTriangleIDs": {
+    "-1.77": [
+      43984,
+      43985,
+      43986,
+      43987,
+      43988,
+      43989,
+      43990,
+      43991,
+      43992,
+      43993,
+      43994,
+      43995
+    ],
+    "-0.63": [
+      43972,
+      43973,
+      43974,
+      43975,
+      43976,
+      43977,
+      43978,
+      43979,
+      43980,
+      43981,
+      43982,
+      43983
+    ]
+  },
+  "rois": {
+    "left": {
+      "rect": [
+        130,
+        145,
+        138,
+        185
+      ],
+      "step": 1,
+      "rawFirstHit": {
+        "postL": 320
+      }
+    },
+    "right": {
+      "rect": [
+        473,
+        145,
+        480,
+        185
+      ],
+      "step": 1,
+      "rawFirstHit": {
+        "postR": 280
+      }
+    },
+    "woodCounter": {
+      "rect": [
+        260,
+        315,
+        340,
+        335
+      ],
+      "step": 3,
+      "rawFirstHit": {
+        "fixture-fictional-bakery-mugi-20261227-bread-b/wood": 189
+      }
+    },
+    "frameHorizontal": {
+      "rect": [
+        250,
+        97,
+        365,
+        105
+      ],
+      "step": 3,
+      "rawFirstHit": {
+        "fixture-fictional-bakery-mugi-20261227-bread-b/frame": 117
+      }
+    },
+    "wall": {
+      "rect": [
+        545,
+        120,
+        590,
+        200
+      ],
+      "step": 5,
+      "rawFirstHit": {
+        "wall-fictional-bakery-mugi-20261227-partition/": 144
+      }
+    },
+    "window": {
+      "rect": [
+        300,
+        142,
+        390,
+        153
+      ],
+      "step": 5,
+      "rawFirstHit": {
+        "opening-fictional-bakery-mugi-20261227-production-view/": 54
+      }
+    },
+    "floor": {
+      "rect": [
+        25,
+        300,
+        75,
+        340
+      ],
+      "step": 5,
+      "rawFirstHit": {
+        "None/Shell_Floor": 80
+      }
+    }
+  },
+  "scope": "No UV, raw source wood role only; no manufacturer grain/color inference, no actual renderer, no source edits"
+}
