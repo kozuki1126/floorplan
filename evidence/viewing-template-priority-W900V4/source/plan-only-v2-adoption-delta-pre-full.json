@@ -1,0 +1,49 @@
+{
+  "schema": "floorplan-VIEW-plan-only-v2-adoption-delta-pre-full",
+  "base": "fbe2fa9fc10b80ee57ab6a9ea09c17b750074f30",
+  "tree": "2eae4a61862d03fa874eb9c16951764fe77d1596",
+  "sourceA": {
+    "files": 1180,
+    "sha": "ce6b989d29fe5e48a1903cbb75e81fa2c8e91fb574ef78505ede1209429bd7f3"
+  },
+  "sourceB": {
+    "files": 1181,
+    "sha": "d4b4a065390b1aae22ce3be5dfc3596a41d659b403037e2a44f75ce0898287a9"
+  },
+  "data": {
+    "files": 318,
+    "sha": "7f054abdbcabb0e3f5ac7cb02081b0e17832f07088fea8a8676c894384c2b168"
+  },
+  "dist": {
+    "files": 7,
+    "sha": "b1be7ba5348c97021289e675b03a214e0d227ceb3a4576b0ed3765f0dd1d6b83",
+    "index": "2ba1df6a30739c7fa07c01f91fd1eeb9eec421d02e42b16d0643fdc2a55054b0"
+  },
+  "patchGit": "542c52f0fce141a73bcca2dbe461e707a6a0228c",
+  "patchSha": "c4f4f740128d93d9642abed144cd63a7f1ef67fc32a1f5f5075d0a4e8f7e37b9",
+  "rows": [
+    {
+      "path": "src/App.tsx",
+      "old": "7615628fb8d5b71a34972732cd7fa56e550721e35406bcc3495321bee3d467d7",
+      "new": "02c6820064cc95d096de1a2e8ae515f441f6fbe27e15403604a9ca3e6cad6bf6",
+      "git": "a0829cfc18cac8d2efece990c2c18e36ed175d95"
+    },
+    {
+      "path": "src/components/ViewPanel.tsx",
+      "old": "93c8392e4b50b37fefc6e19253372ff7f9e6ea581d13d95ce81459fed631d681",
+      "new": "364dd9ff05692d2e7a9e1cea1bec58b53f1acbfeb4141dcc61c784e28c1d8a74",
+      "git": "6ffb1b51be0b4f1be1715ed7097a22686af3eb86"
+    },
+    {
+      "path": "src/components/ViewPanelViewingTemplatePriority.test.tsx",
+      "old": null,
+      "new": "4261b427245f0b633928fa0252ae3c675f99e60c86d69e7dc21e3f422d97d8c8",
+      "git": "e8e3c24bd0ab8f87bdd7722bae033e884e955a70"
+    }
+  ],
+  "applyCheck": true,
+  "scope": "plan viewer only, 3D/split UI-only legacy exact; no renderer certification",
+  "fullRegression": "PENDING_ROOT",
+  "refChanged": false,
+  "runtimeAdopted": false
+}
