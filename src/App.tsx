@@ -3856,6 +3856,7 @@ export default function App() {
             {rightTab === 'view' && (
               <ViewPanel
                 readOnly={interactionMode === 'viewing'}
+                viewMode={viewMode}
                 project={project}
                 levels={levels}
                 walls={activeWalls}

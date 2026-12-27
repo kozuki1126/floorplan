@@ -22,11 +22,13 @@ import {
   facadeSignIlluminationLabel,
   normalizeFacadeSpecification,
 } from '../lib/facadeSettings';
-import type { AssetModel, Level, Opening, StairSpecification, StoreProject, Underlay, VerticalConnection, ViewSettings, Wall } from '../types';
+import type { AssetModel, Level, Opening, StairSpecification, StoreProject, Underlay, VerticalConnection, ViewMode, ViewSettings, Wall } from '../types';
 
 interface ViewPanelProps {
   /** 全体の閲覧モード。カメラ・表示設定は操作できるが、設計データは変更しない。 */
   readOnly?: boolean;
+  /** Explicit committed App mode. Omitted callers retain legacy order. */
+  viewMode?: ViewMode;
   project: StoreProject;
   levels: Level[];
   walls?: readonly Wall[];
@@ -100,6 +102,7 @@ const LAYER_LABELS: Record<keyof ViewSettings['layers'], string> = {
 
 export function ViewPanel({
   readOnly = false,
+  viewMode,
   project,
   levels,
   walls = [],
@@ -214,9 +217,49 @@ export function ViewPanel({
       if (mountedRef.current) setAssetActionId(null);
     }
   };
+  // Only 2D plan viewing is task-first. Three/split and editing keep the legacy order.
+  const planViewing = readOnly && viewMode === 'plan';
+  const displayTemplateControls = (
+      <section key="display-template-controls" className="panel-block">
+        <h2><Layers3 size={14} /> 表示テンプレート</h2>
+        <div className="shape-actions">
+          {([
+            ['work', '作業'],
+            ['coordination', '調整'],
+            ['presentation', 'プレゼン'],
+            ['walkthrough', '歩行'],
+          ] as const).map(([template, label]) => (
+            <button
+              type="button"
+              key={template}
+              className={displayTemplate === template ? 'secondary active' : 'secondary'}
+              aria-pressed={displayTemplate === template}
+              onClick={() => {
+                setDisplayTemplate(template);
+                onTemplate(template);
+              }}
+            >{label}</button>
+          ))}
+        </div>
+        <label className="field"><span>投影方式</span><select value={settings.projection} onChange={(event) => onUpdate({ projection: event.target.value as ViewSettings['projection'] })}>
+          <option value="perspective">透視投影</option><option value="orthographic">平行投影</option>
+        </select></label>
+        <label className="field"><span>露出</span><input type="range" min={0.5} max={2} step={0.02} value={settings.exposure} onChange={(event) => onUpdate({ exposure: Number(event.target.value) })} /></label>
+        <div className="meta-row">
+          <label className="check"><input type="checkbox" checked={settings.showShadows} onChange={(event) => onUpdate({ showShadows: event.target.checked })} />影</label>
+          <label className="check"><input type="checkbox" checked={settings.showEdges} onChange={(event) => onUpdate({ showEdges: event.target.checked })} />輪郭</label>
+          <label className="check"><input type="checkbox" checked={settings.showGrid} onChange={(event) => onUpdate({ showGrid: event.target.checked })} />グリッド</label>
+        </div>
+      </section>
+  );
   return (
     <div className="view-panel">
-      {readOnly && <p className="mode-readonly-notice" role="status">閲覧モード中です。表示・カメラ設定だけを変更でき、階・開口・アセットなどの設計データは保護されます。</p>}
+      {planViewing && <p className="mode-readonly-notice" role="status">
+        <span aria-hidden="true">閲覧・編集保護｜表示・カメラ設定のみ</span>
+        <span className="sr-only">閲覧モード中です。表示・カメラ設定だけを変更でき、階・開口・アセットなどの設計データは保護されます。</span>
+      </p>}
+      {readOnly && !planViewing && <p className="mode-readonly-notice" role="status">閲覧モード中です。表示・カメラ設定だけを変更でき、階・開口・アセットなどの設計データは保護されます。</p>}
+      {planViewing && displayTemplateControls}
       <section className="panel-block">
         <div className="block-header"><h2>階・基準高さ</h2><button type="button" className="icon-tool" title={readOnly ? '編集モードで階を追加できます' : '階を追加'} aria-label="階を追加" disabled={readOnly} onClick={onAddLevel}><Plus size={14} /></button></div>
         <div
@@ -488,37 +531,7 @@ export function ViewPanel({
         {!singleFloorWithoutConnections && <p className="hint">全館動線は最低FL階の出入口を外部避難点とし、各乗降点までの平面経路、通行方向、バリアフリー属性を含めて評価します。</p>}
       </section>
 
-      <section className="panel-block">
-        <h2><Layers3 size={14} /> 表示テンプレート</h2>
-        <div className="shape-actions">
-          {([
-            ['work', '作業'],
-            ['coordination', '調整'],
-            ['presentation', 'プレゼン'],
-            ['walkthrough', '歩行'],
-          ] as const).map(([template, label]) => (
-            <button
-              type="button"
-              key={template}
-              className={displayTemplate === template ? 'secondary active' : 'secondary'}
-              aria-pressed={displayTemplate === template}
-              onClick={() => {
-                setDisplayTemplate(template);
-                onTemplate(template);
-              }}
-            >{label}</button>
-          ))}
-        </div>
-        <label className="field"><span>投影方式</span><select value={settings.projection} onChange={(event) => onUpdate({ projection: event.target.value as ViewSettings['projection'] })}>
-          <option value="perspective">透視投影</option><option value="orthographic">平行投影</option>
-        </select></label>
-        <label className="field"><span>露出</span><input type="range" min={0.5} max={2} step={0.02} value={settings.exposure} onChange={(event) => onUpdate({ exposure: Number(event.target.value) })} /></label>
-        <div className="meta-row">
-          <label className="check"><input type="checkbox" checked={settings.showShadows} onChange={(event) => onUpdate({ showShadows: event.target.checked })} />影</label>
-          <label className="check"><input type="checkbox" checked={settings.showEdges} onChange={(event) => onUpdate({ showEdges: event.target.checked })} />輪郭</label>
-          <label className="check"><input type="checkbox" checked={settings.showGrid} onChange={(event) => onUpdate({ showGrid: event.target.checked })} />グリッド</label>
-        </div>
-      </section>
+      {!planViewing && displayTemplateControls}
 
       {walkthroughSidecar}
       <section className="panel-block">
