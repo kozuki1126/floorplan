@@ -1,0 +1,131 @@
+{
+  "terminal": "PREREG_HYBRID_H1_FIXED_PHYSICAL_BUDGET_ONLY",
+  "L5CandidateSHA": "6c6de2213bdfaaec82d66d15da0781c24d72c5e8d1b02e314e562098f37c9b7a",
+  "L5ActualReceiptSHA": "8fb25dc0bb41330f7e6ad0f579b8b8fcf7f209ea9b6062afe286dbc30aa2599f",
+  "L5ActualComparisonSHA": "349b223ae55d34f94b30db906861289c1a0c9eedd33e53fff50a6ca85f4ee50e",
+  "L5ActualB": {
+    "pngSHA": "974c5ee91abb51701d99300087c8f3700f093c2049ef6bbc3b33442aa018666f",
+    "exrSHA": "6a57ae7cb012317e0f6afb5ec6a72b441291bae344992cd4a06e7039691c0535",
+    "nativeDigest": "2813330c5e76c8e7fb000cf1797c16d7910f9861b587214ffb5af0820a7f5d79"
+  },
+  "historicalAnalyticA0": {
+    "pngSHA": "3f1bfed4fd49ebf98651b3e1f2d7845278f300e2da7ef342bec09b2c3eb270e7",
+    "exrSHA": "9dd7218eeb57e3c2c45152221522fd96756cfa4fbfd1b0cb4cfb5c3217bbbf83",
+    "nativeDigest": "334eef9d01141e7f80a90db5386f2df4ecff6656d9126fa4290a80fb486bb7e5"
+  },
+  "sourceRayMasksSHA": {
+    "owners": "00b6b08d1a4916cb730e01b965a106c9e4151c42490fe34f93ec833f313f12bb",
+    "emitters": "423ffda9df2e878b3181eb045c7d530c84b79e78a1b92ccb734f79b6ce44e2ac",
+    "housing": "0d9b1c6ddfe010e4e2ac8987033424aeaca7ee66b4ce6e84087cc40fc98450f4"
+  },
+  "sourceGLBSHA": "b3ff51d1d05c8f04f1559daf1c99e697373e34ef67d6ab5007385090fbcf72b6",
+  "fixedBudget": {
+    "perFixtureIllustrativeTotal": 36.0,
+    "physicalMeshFraction": 0.1,
+    "physicalMeshNominalFlux": 3.6,
+    "analyticProxyNominalFlux": 32.4,
+    "nominalMeshFrontRadiance": 11.47773106008501,
+    "nominalProxyRadiance": 112.14919869894321,
+    "sourceDownwardAreaM2": 0.09983816350660854,
+    "analyticRectAreaM2": 0.09196,
+    "storedFloat32MeshRadiance": 11.477730751037598,
+    "storedFloat32ProxyEnergy": 32.400001525878906,
+    "actualRepresentedPerFixtureBudgetToleranceW": 2e-06,
+    "fixtureCount": 12,
+    "nominalTotalIllustrativeBudget": 432.0
+  },
+  "priorActualRationale": {
+    "priorL5DirectEmitterLinearMedian": 114.79372004776,
+    "priorL5DirectEmitterEncodedMedian": 254.99999999999997,
+    "priorAnalyticControlEmitterLinearMedian": 0.16005184075832368,
+    "priorAnalyticControlMaxHDR": 23.4514,
+    "reason": "single fixed 10% allocation gives nominal direct radiance11.48 below prior analytic frame HDR maximum23.45, while retaining an actual nonzero physical light source. 90% analytic proxy restores most of known efficient sampling. This is a diagnostic allocation, not calibrated luminous distribution or optimized value. No sweep."
+  },
+  "oldAnalyticOpticalThresholds": {
+    "directEmitterMinPixels": 30,
+    "directEmitterFixtureMin": 2,
+    "housingMinPixels": 10,
+    "emitterMedianGainMinDN": 40,
+    "emitterMedianMinDN": 220,
+    "emitter200FracMin": 0.7,
+    "housingClipMax": 0.01,
+    "roomMeanAbsMaxDN": 3,
+    "roomLinearMeanRatioMin": 0.8,
+    "roomLinearMeanRatioMax": 1.25,
+    "roomMADRatioMax": 1.2,
+    "roomClipMax": 0.01,
+    "glassMeanAbsMaxDN": 3,
+    "edgeRatioMin": 0.8,
+    "edgeShiftMaxPx": 1
+  },
+  "flatROIs": {
+    "ceiling": [
+      273,
+      30,
+      366,
+      60
+    ],
+    "partitionWall": [
+      300,
+      140,
+      366,
+      200
+    ],
+    "centerAisleFloor": [
+      280,
+      297,
+      366,
+      343
+    ]
+  },
+  "edgeROIs": {
+    "leftBreadDisplayRightUpright": [
+      243,
+      188,
+      254,
+      217
+    ],
+    "rightBreadDisplayLeftUpright": [
+      386,
+      188,
+      395,
+      217
+    ],
+    "productionWindowRightJamb": [
+      263,
+      121,
+      272,
+      164
+    ]
+  },
+  "glassROI": [
+    173,
+    109,
+    223,
+    118
+  ],
+  "mixedCeilingUnscored": [
+    273,
+    17,
+    366,
+    47
+  ],
+  "newPhysicalComparatorThresholds": {
+    "roomLinearMeanRatioVsL5Min": 0.8,
+    "roomLinearMeanRatioVsL5Max": 1.25,
+    "eachRoomCVRatioVsL5Max": 0.8,
+    "eachRoomTailRatioVsL5Max": 0.8,
+    "directEmitterLinearMedianRatioVsL5Min": 0.09,
+    "directEmitterLinearMedianRatioVsL5Max": 0.11
+  },
+  "manufacturer": {
+    "product": "Panasonic XFX450DEN LE9",
+    "nominalLumens": 5200,
+    "nominalCCTK": 5000,
+    "electricalW": 31.9,
+    "source": "https://www2.panasonic.biz/jp/catalog/lighting/products/detail/shouhin.php?at=mvdetail&ct=zentai&hinban=XFX450DEN+LE9&id=S00391063",
+    "polarChart": "https://www2.panasonic.biz/jp/lighting/lighting_export/haiko/pdf/a015/a015ol.pdf",
+    "status": "public manufacturer polar chart identified previously; current web fetch inaccessible, no machine-readable IES or verified angle/intensity table; does not justify 10/90 as manufacturer split. No real lux/electrical/installation claim."
+  },
+  "scope": "presentation surrogate: two concurrently physically contributing representations share one illustrative energy budget, not two actual fixtures; no new geometry, camera-only or post-process shader, no arbitrary gain, no source GLB or design changes; strict overall optical + variance + direct source + visual quality required; prior L3/L5 HOLD retained."
+}
