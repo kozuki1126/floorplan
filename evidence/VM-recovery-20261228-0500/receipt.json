@@ -1,0 +1,32 @@
+{
+  "event": "VM replacement detected after 19:54 report; old in-flight full session disconnected and not counted",
+  "recoveredRef": "3a9b0ad9ef07f85c6a00b7bccea070c4a157323f",
+  "adoptedRuntime": "86ca6049ad83f21cf19d52e19a663cafd58f127d",
+  "sourceCount": 1189,
+  "sourceSHA": "6f2ef1edd080a0a4385aeff54539e2bc668b3094592c4c0e504666fdc330a6d2",
+  "dataCount": 318,
+  "dataSHA": "7f054abdbcabb0e3f5ac7cb02081b0e17832f07088fea8a8676c894384c2b168",
+  "candidateV2": {
+    "count": 1194,
+    "sha": "8ef3782bb78269ff5b9ed2374b2f1a1580d6c1ccf02f53b322a8c5924b6b8eec"
+  },
+  "candidateStable": {
+    "count": 1198,
+    "sha": "3bd24bb787673ea143eb69ed808bce170df08276d0db0c3d9b1ce0223145dc4f"
+  },
+  "dependencies": "npm ci from exact lockfile, 108 packages; cache path relocated",
+  "browserRecovery": {
+    "version": "158.0.8127.0 Chrome for Testing",
+    "binarySHA": "10bb21e0ba1d773b58058a8e208e959bbc8790cc7b446458265c054b65c98d43",
+    "historicalBinaryDifferent": true,
+    "noOldBrowserClaim": true
+  },
+  "rawRecovery": {
+    "directGLB": "6d1ad9558e4e65a6e37d961ac97c493c8fa5d6fc9d616aa4c6980f1711cd5d87",
+    "failedPackage": "e7b6de56cfe07299eb6b89aa2671060fa2fcc147e363bc48767b80e56d4979cb",
+    "nativeCafe": "e95789f17a4b1c99762decba0dc460683cb89130fa88758569343e4a370fd2b7",
+    "scope": "exact historical, no re-export",
+    "sidecar": "5da23bda04620c8c09cd69def4f32be74ea65f95ecd66843d2ae18fa657f98a5"
+  },
+  "recoveryTests": "first incomplete checkout missing test fixture stopped; exact evidence fixture restored, full vitest fresh two workers pending, documentation links separately pending full evidence checkout"
+}
