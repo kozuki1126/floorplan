@@ -1,0 +1,90 @@
+--- a/src/components/ThreePreview.tsx
++++ b/src/components/ThreePreview.tsx
+@@ -22149,6 +22149,32 @@
+     ? Math.max(0, requests.length - importedIds.size)
+     : outcome.results.filter((result) => result.status === 'rejected').length;
+   if(cgOptions){try{if(outcome.cancelled||failedImports>0)throw new Error('CG用GLBの原本モデル確認が完了していません');assertCgFixtureRoster(root,options.fixtures);}catch(error){disposeObject(root);root.clear();throw error;}}
++  // W900 is an isolated Near-only trial. An ordinary artifact must never
++  // silently substitute its procedural proxy when the authenticated native
++  // root could not be admitted. Other ordinary GLB behavior is unchanged.
++  // An intentionally hidden fixture layer does not request an asset.
++  if(artifactSettings.layers.fixtures){
++    const trialAssetPrefix='builtin-'+W900_TRIAL.presetId+'-';
++    const trialStoragePrefix='builtin:'+W900_TRIAL.presetId+'-';
++    const trialFixtures=options.fixtures.filter(f=>{
++      if(referencesTrial(W900_TRIAL,f))return true;
++      const t=options.fixtureTypes.find(t=>t.id===f.fixtureTypeId);
++      return !!t?.assetModelId&&(t.assetModelId.startsWith(trialAssetPrefix)||
++        options.assets.some(a=>a.id===t.assetModelId&&a.storageKey.startsWith(trialStoragePrefix)));
++    });
++    if(trialFixtures.some(f=>{
++      const roots=completedImports.filter(c=>c.fixtureId===f.id);
++      return outcome.cancelled||roots.length!==1||!importedIds.has(f.id)||
++        roots[0].root.userData.importedAssetVerifiedPresetId!==W900_TRIAL.presetId||
++        roots[0].root.userData.importedAssetVerifiedLod!=='near'||
++        roots[0].root.userData.importedAssetVerifiedSha256!==W900_TRIAL.lods.near.sha256||
++        roots[0].root.userData.importedAssetUniformScaleMicrounits!==1000000||
++        roots[0].root.userData.importedAssetEvidenceStatus!=='candidate-visual-HOLD-not-adopted';
++    })){
++      disposeObject(root);root.clear();
++      throw new Error('W900 未採用試験: 原寸・型番・床・実GLB識別不一致（代理形状でのGLB出力を停止）');
++    }
++  }
+   let disposed = false;
+   return {
+     root,
+--- a/src/lib/w900AppTrial.test.ts
++++ b/src/lib/w900AppTrial.test.ts
+@@ -1,5 +1,6 @@
+ /** Isolated W900 planning geometry candidate. No ordinary registration or appearance claims. */
+ import {describe,it,expect} from 'vitest';
++import * as THREE from 'three';
+ import {W900_TRIAL as C} from './w900TrialDescriptor';
+ import {RCS612N_TRIAL} from './rcs612nTrialDescriptor';
+ import {SAR_ES90_TRIAL} from './sarEs90TrialDescriptor';
+@@ -12,7 +13,7 @@
+ import {fixtureSupportPlane,isSurfacePlaceable,isValidFixtureSupport} from './fixturePlacement';
+ import {inspectFixtureModelReference,summarizeFixtureModelReference} from './fixtureModelStatus';
+ import {catalogModelAvailability} from '../components/Inspector';
+-import {createImportedFixtureRoot,parseImportedGltfBuffer,fastBuiltinFixtureImportRequests} from '../components/ThreePreview';
++import {createImportedFixtureRoot,parseImportedGltfBuffer,fastBuiltinFixtureImportRequests,createDetailedExportScene} from '../components/ThreePreview';
+ import {assertOpaqueTrialRoles} from './rcs612nTrialRoles';
+ import {buildEquipmentDrawingSvg} from './fixtureDrawingSvg';
+ import {buildEquipmentDrawingDxf} from './fixtureDrawingDxf';
+@@ -90,6 +91,36 @@
+   expect(()=>createImportedFixtureRoot(source,f,t,a,d.project,d.levels,[f,{...f,id:'child',supportFixtureId:f.id}],[],1)).toThrow('W900');
+   expect(()=>createImportedFixtureRoot(source,f,t,a,d.project,d.levels,[f,f],[],1)).toThrow('W900');
+  });
++ it('detailed ordinary artifact cannot silently substitute W900 proxy; valid native and unrelated behavior retained',async()=>{
++  const {d,f,t,a}=trial();
++  const blob=await getBuiltinAssetBlob(a.storageKey),buf=await blob!.arrayBuffer();
++  const load=()=>parseImportedGltfBuffer(buf.slice(0));
++  const make=(fixtures:Fixture[]=[f],fixtureTypes=[t],assets=[a],viewSettings=d.viewSettings,cgOptions?:{ceilingPolicy:'include-registered'|'omit-cutaway'},loadGltfScene:typeof load=load)=>createDetailedExportScene({
++   project:d.project,levels:d.levels,activeLevelId:d.levels[0].id,zones:d.zones,fixtures,fixtureTypes,assets,obstacles:d.obstacles,walls:d.walls,openings:d.openings,ceilings:d.ceilings,materials:d.materials,viewSettings,cgOptions,loadGltfScene,floorMaterialFactory:()=>new THREE.MeshStandardMaterial(),
++  });
++  const exact=await make();
++  try{
++   expect(exact.importedCount).toBe(1);expect(exact.failedImports).toBe(0);
++   const original:THREE.Object3D[]=[];exact.root.traverse(o=>{if(o.userData.importedAssetVerifiedPresetId===C.presetId)original.push(o);});
++   expect(original).toHaveLength(1);expect(original[0].userData).toMatchObject({importedAssetVerifiedSha256:C.lods.near.sha256,importedAssetVerifiedLod:'near',importedAssetUniformScaleMicrounits:1000000,importedAssetEvidenceStatus:'candidate-visual-HOLD-not-adopted'});
++  }finally{exact.dispose();}
++  const message='W900 未採用試験: 原寸・型番・床・実GLB識別不一致（代理形状でのGLB出力を停止）';
++  for(const bad of [{...f,width:.901},{...f,hostWallId:'missing',hostWallSide:1 as const},{...f,supportFixtureId:'missing'},{...f,assetPresetId:undefined,shapeKey:undefined}]){
++   await expect(make([bad])).rejects.toThrow(message);
++  }
++  await expect(make([f,{...f,id:'child',assetPresetId:undefined,shapeKey:undefined,fixtureTypeId:undefined,supportFixtureId:f.id}])).rejects.toThrow(message);
++  await expect(make([f],[{...t,assetModelId:undefined}],[])).rejects.toThrow(message);
++  await expect(make([f],[t],[a],d.viewSettings,undefined,async()=>{throw new Error('decoder failed');})).rejects.toThrow(message);
++  await expect(make([{...f,width:.901}],[t],[a],d.viewSettings,{ceilingPolicy:'include-registered'})).rejects.toThrow('CG用GLBの原本モデル確認が完了していません');
++  const hidden=await make([f],[t],[a],{...d.viewSettings,layers:{...d.viewSettings.layers,fixtures:false}});
++  try{expect(hidden.importedCount).toBe(0);expect(hidden.failedImports).toBe(0);}finally{hidden.dispose();}
++  // Existing unrelated ordinary failed-import fallback remains untouched.
++  const other={...f,id:'other',assetPresetId:undefined,shapeKey:undefined,model:'other',manufacturer:'other',sourceUrl:undefined,fixtureTypeId:'other-type'};
++  const otherType={...t,id:'other-type',assetModelId:'other-asset'};
++  const otherAsset={...a,id:'other-asset',storageKey:'other-source'};
++  const ordinary=await make([other],[otherType],[otherAsset],d.viewSettings,undefined,async()=>{throw new Error('other decoder failed');});
++  try{expect(ordinary.importedCount).toBe(0);expect(ordinary.failedImports).toBe(1);}finally{ordinary.dispose();}
++ });
+  it('ordinary A3 envelope and CSV retain exact size/source, read-only',async()=>{
+   const {d,f}=trial();const before=JSON.stringify(d);const svg=parseSvg(buildEquipmentDrawingSvg(d,f.id));const meta=JSON.parse(svg.children.find(n=>n.name==='metadata')!.children[0]!.text);
+   expect(meta.registeredDimensionsMm).toEqual({width:900,depth:600,height:900});expect(svg.attributes['data-conformity']).toBe('not-certified');
