@@ -1,0 +1,49 @@
+{
+  "scope": "rustic 61-830-3-1 actual customer visual HOLD raw PASS separate",
+  "archive": "visual-HOLD-proof.zip",
+  "bytes": 655532,
+  "sha256": "77b37e0f1c9cd71fcf955c832e5812dbc3c3f144f9e4a3dd5b3aa59f80f82a8f",
+  "parts": [
+    {
+      "name": "part00.bin",
+      "offset": 0,
+      "bytes": 400000,
+      "sha256": "30a6359556cbfbafe59e8e72787432f65e2eb0ebae4fba2d9ce32cb9eba0e373",
+      "git": "13a54ff113ec91b45575d1134400c7563167f503"
+    },
+    {
+      "name": "part01.bin",
+      "offset": 400000,
+      "bytes": 255532,
+      "sha256": "d12d8b0437721614873ae0ab5eaea2dea480bfc45ecfe90335be8d2716479261",
+      "git": "fed199334a1a5b034b45b28af8dd8070199e34ea"
+    }
+  ],
+  "dependencies": {
+    "rawActualGitManifest": "05f2201e0233e282b73552ebe10189ad8e51df3f",
+    "studioScriptGit": "249d8248c360ca466994fb01d24bdbd1b0ab619e",
+    "studioPreregGit": "727a018a73a0ccf52140a9e43ddee597d2f22355"
+  },
+  "files": [
+    {
+      "name": "customer.json",
+      "sha256": "20ed87d813dd3b0db02401311f9a990431eab21a62aa0fd95454859f2104059e",
+      "bytes": 788
+    },
+    {
+      "name": "customer.png",
+      "sha256": "c7f9df17bd87ec2390652431c2205f6e1cea446f94249a4f56fdcec1479e9836",
+      "bytes": 652907
+    },
+    {
+      "name": "render.log",
+      "sha256": "67e7e088ac8181f8ecc212f654f03f9a452c73d306381e4037d3a3e8509771ef",
+      "bytes": 6092
+    },
+    {
+      "name": "review.md",
+      "sha256": "2ac53f23f0f86697e4ed6344477a8524f6e46365b4c526112060c016b5f7c726",
+      "bytes": 1886
+    }
+  ]
+}
