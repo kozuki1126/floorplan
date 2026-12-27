@@ -1,0 +1,29 @@
+{
+  "status": "SOURCE_ONLY_CANDIDATE_NOT_BUILT_OR_ADOPTED",
+  "sourceBaseSHA256": "4817aac8ebdeb3add9cfdbe627c9c5989e481426449cdad2589774adf5c223b6",
+  "fixtureCount": 17,
+  "uniqueAssets": 14,
+  "gapsUnchanged": 5,
+  "authoredChange": {
+    "zoneId": "zone-fictional-bakery-mugi-20261227-production",
+    "field": "frontWallAuthorityV1",
+    "value": {
+      "wallId": "wall-fictional-bakery-mugi-20261227-partition",
+      "openingIds": [
+        "opening-fictional-bakery-mugi-20261227-production-view",
+        "opening-fictional-bakery-mugi-20261227-replenish"
+      ]
+    }
+  },
+  "candidateHistoricalSHA256": "6797b597624eada75073e365fcacd65c68613f3198b0dbdb7b49be205ac6cb0d",
+  "sourcePatchSHA256": "3d29523442595f9ec0aed0914614c8051270d74273ed85d00c43d08cec568c2f",
+  "actualBaselineObstruction": {
+    "viewingRays": "21/30",
+    "replenishmentRays": "14/14",
+    "legacyOnly": true
+  },
+  "limits": [
+    "No source/runtime adoption or visual/operational claim.",
+    "Repository source-only patch and deterministic fictional change recipe preserved; original bundled archive not published due scope and execution-local path."
+  ]
+}

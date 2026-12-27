@@ -1,0 +1,270 @@
+{
+  "terminal": "PREREG_BEAUTY_ONLY_NEW_A0_ROUTE_EXACT_FLOAT_AND_RGB",
+  "sourceCaptureReceiptSHA": "35da3b7d886f48a1efb46df2dd5b7e96d76db9365824f990e43789f4a473da1e",
+  "sourceGLBSHA": "6782ae7ed6a2d078a909d5c4643b121db113d3b051bd04253dc61006e9e5a663",
+  "sourceProjectSHA": "56557e6d7ec132e4b7744a74bdb7d9809b0d6b497296b19385f3abde2b19d8e7",
+  "pins": {
+    "/tmp/E24-oidn-actual/CAPTURE/guide-receipt.json": "35da3b7d886f48a1efb46df2dd5b7e96d76db9365824f990e43789f4a473da1e",
+    "/tmp/E24-oidn-actual/CAPTURE/guide/beauty-0001.exr": "4b6ba9b6cc3a4728ae8b26858665e3ad4d478248ee88a00fbe4d6139f9bfc968",
+    "/tmp/E24-oidn-actual/ROUNDTRIP/beauty.pfm": "45c71bc64591339c51582fab856d17fd12102ae1605b8c5fe277261ef36bf94c",
+    "/tmp/E24-oidn-actual/ROUNDTRIP/A0-direct-exr.png": "96a88e28030d1ec3daeaee07bf918b97e6bfbbfd910240fc4369c24e7ebf2a5f",
+    "/tmp/E24-oidn-actual/ROUNDTRIP/A0-PFM.png": "c6b83acf5ea5a23e4655ddc48b84e5abc43aade12f27e177ebda22d8f4233899",
+    "/tmp/cafe-E-checkout-actual-W900/studio/frame-000001.png": "57c9b3a1d0716ac60a14e6bdbb112a2d0e1b34364586897679a15455bc035d13",
+    "/tmp/E-grain64-prereg/E-grain-historical-pin.json": "32d2fcc0ea89f6561683fca7792b5414bdbe978b0abd4e931712acfd1e5faf45",
+    "/tmp/oidn-v2.5.1-isolated/unpacked/oidn-2.5.1.x86_64.linux/bin/oidnDenoise": "1cb3a28ebc99b90d7548b0b8b16f70c163cb59abe8582458a254aa303338269c"
+  },
+  "inputPFM": {
+    "width": 960,
+    "height": 540,
+    "float32LittleEndian": true,
+    "bottomUp": true,
+    "min": 0.0,
+    "max": 1.9890450239181519,
+    "exactRawEXRFloat": true
+  },
+  "A0DirectVsPFMDecodedRGBChangedPixels": 0,
+  "historicalRouteDifference": {
+    "changedPixels": 366042,
+    "maxChannelDelta": 2,
+    "meanAbsChannelDelta": 0.4537429269547325
+  },
+  "A0NewRouteStats": {
+    "flat": {
+      "ceiling": {
+        "mean": 187.4624316,
+        "highPassRobustMAD": 3.0417762899999716,
+        "highlightsGt250Fraction": 0.0
+      },
+      "greenWall": {
+        "mean": 118.51274990909091,
+        "highPassRobustMAD": 11.630441024999989,
+        "highlightsGt250Fraction": 0.0
+      },
+      "floor": {
+        "mean": 132.64416010714285,
+        "highPassRobustMAD": 11.304639675000004,
+        "highlightsGt250Fraction": 0.0
+      }
+    },
+    "edge": {
+      "leftGreenInner": {
+        "locationPx": 307,
+        "signedGradientDN": 32.339800000000025,
+        "profile": [
+          128.4623,
+          130.46429999999998,
+          128.858,
+          128.6342,
+          127.7772,
+          129.7176,
+          128.4669,
+          127.4689,
+          127.7878,
+          126.2858,
+          128.0686,
+          124.1047,
+          106.3646,
+          76.9322,
+          74.11070000000001,
+          74.32130000000001,
+          71.1448,
+          70.2918,
+          77.9846,
+          86.22209999999998,
+          118.56190000000001,
+          135.2765,
+          134.9937,
+          132.20229999999998,
+          131.4851,
+          132.598,
+          130.5528,
+          133.84269999999998,
+          131.27049999999997,
+          132.9149
+        ]
+      },
+      "rightGreenInner": {
+        "locationPx": 589,
+        "signedGradientDN": -37.5352,
+        "profile": [
+          127.51919999999998,
+          122.2252,
+          125.3066,
+          126.5152,
+          122.6596,
+          127.1662,
+          126.5192,
+          127.2384,
+          127.03099999999999,
+          119.3616,
+          81.82639999999999,
+          73.07459999999999,
+          78.1468,
+          82.207,
+          79.156,
+          90.6534,
+          116.85799999999998,
+          128.0706,
+          132.7176,
+          130.71759999999998,
+          127.0706,
+          131.93019999999999,
+          130.7858,
+          132.505,
+          132.7176,
+          130.64939999999999,
+          134.5772,
+          128.4328,
+          133.27919999999997,
+          133.71759999999998
+        ]
+      },
+      "leftWindowFrame": {
+        "locationPx": 38,
+        "signedGradientDN": 29.560599999999994,
+        "profile": [
+          124.451,
+          128.2252,
+          127.1496,
+          129.3622,
+          131.4304,
+          131.1496,
+          132.29,
+          131.93699999999998,
+          131.5026,
+          131.07739999999998,
+          131.29,
+          130.4304,
+          130.2808,
+          131.1364,
+          131.29,
+          132.29,
+          131.29,
+          128.85559999999998,
+          112.996,
+          91.055,
+          81.761,
+          80.59819999999999,
+          69.5088,
+          60.635999999999996,
+          58.550599999999996,
+          51.92999999999999,
+          47.0572,
+          46.2698,
+          64.03479999999999,
+          93.59539999999998,
+          101.0166,
+          102.102,
+          99.8986,
+          94.89859999999999,
+          90.1702
+        ]
+      },
+      "checkoutRightSilhouette": {
+        "locationPx": 379,
+        "signedGradientDN": -46.77310000000003,
+        "profile": [
+          165.23409999999998,
+          167.15730000000002,
+          166.29969999999997,
+          161.6106,
+          157.22549999999998,
+          159.71890000000002,
+          159.051,
+          157.9722,
+          157.6782,
+          159.5083,
+          157.753,
+          157.9742,
+          156.28250000000003,
+          159.36790000000002,
+          152.82520000000002,
+          106.0521,
+          99.23750000000001,
+          98.2578,
+          98.9776,
+          97.0051,
+          99.8209,
+          99.37389999999999,
+          99.51829999999998,
+          104.4435,
+          95.44349999999999,
+          94.9776,
+          91.62459999999999,
+          99.94149999999999,
+          96.54119999999999,
+          98.4435,
+          98.77619999999999,
+          96.4074
+        ]
+      }
+    }
+  },
+  "flatROIs": {
+    "ceiling": [
+      330,
+      40,
+      430,
+      100
+    ],
+    "greenWall": [
+      100,
+      180,
+      220,
+      290
+    ],
+    "floor": [
+      400,
+      420,
+      540,
+      500
+    ]
+  },
+  "edgeROIs": {
+    "leftGreenInner": [
+      288,
+      150,
+      318,
+      270
+    ],
+    "rightGreenInner": [
+      580,
+      145,
+      610,
+      300
+    ],
+    "leftWindowFrame": [
+      10,
+      235,
+      45,
+      330
+    ],
+    "checkoutRightSilhouette": [
+      365,
+      310,
+      397,
+      390
+    ]
+  },
+  "thresholds": {
+    "madRatioMax": 0.8,
+    "meanDeltaAbsMax": 3,
+    "highlightsGt250Max": 0.01,
+    "edgeLocationDeltaPxMax": 1,
+    "edgeSignedGradientMagnitudeRatioMin": 0.8
+  },
+  "filter": {
+    "model": "official OIDN 2.5.1 RT",
+    "device": "CPU",
+    "threads": 1,
+    "quality": "high",
+    "dataType": "float",
+    "hdr": true,
+    "albedo": false,
+    "normal": false,
+    "cleanAux": false,
+    "inplace": false,
+    "maxMemoryMB": 512
+  },
+  "scope": "Independent beauty-only actual, prior guided and historical roundtrip HOLD untouched; A0/B/A1 all new identical save_render route, not historical pixel-exact claim, no re-render or source change"
+}

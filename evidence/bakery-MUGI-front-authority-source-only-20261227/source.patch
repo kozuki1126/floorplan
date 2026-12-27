@@ -1,0 +1,137 @@
+--- a/src/types.ts
++++ b/src/types.ts
+@@ -91,6 +91,8 @@
+   y: number;
+   width: number;
+   depth: number;
++  /** Explicit registered front partition ownership for rectangular kitchen zones; no inferred linkage. */
++  frontWallAuthorityV1?: { wallId: string; openingIds: string[] };
+   /** 任意形状。未指定時は x/y/width/depth の矩形。値はゾーン左上からのローカル座標 m。 */
+   polygon?: Point[];
+   color: string;
+--- a/src/lib/storage.ts
++++ b/src/lib/storage.ts
+@@ -10,6 +10,7 @@
+ import { normalizeFixtureSupportGraph, normalizeFixtureWallHosts } from './fixturePlacement';
+ import {W900_TRIAL} from './w900TrialDescriptor';
+ import { normalizeFacadeSpecification } from './facadeSettings';
++import { sanitizeZoneFrontWallAuthorityV1 } from './zoneFrontWallAuthorityV1';
+ import { sanitizeTenantContextV1 } from './tenantContextV1';
+ import { inspectTenantFrontageLayoutsV1 } from './tenantFrontageLayoutsV1';
+ import { sanitizeVentilationMountReferencesV1 } from './ventilationMountReferencesV1';
+@@ -559,6 +560,7 @@
+   if (!value || typeof value !== 'object') return null;
+   const v = value as Record<string, unknown>;
+   const kind = (typeof v.kind === 'string' && v.kind in ZONE_KINDS ? v.kind : 'custom') as ZoneKind;
++  const frontWallAuthorityV1 = sanitizeZoneFrontWallAuthorityV1(v.frontWallAuthorityV1);
+   const width = num(v.width, 2, 0.2, 500);
+   const depth = num(v.depth, 2, 0.2, 500);
+   const polygon = Array.isArray(v.polygon)
+@@ -582,6 +584,7 @@
+     width,
+     depth,
+     polygon: polygon && isSimplePolygon(polygon) ? polygon : undefined,
++    ...(frontWallAuthorityV1 ? { frontWallAuthorityV1 } : {}),
+     color: str(v.color, ZONE_KINDS[kind].color),
+     locked: Boolean(v.locked),
+     required: Boolean(v.required),
+--- a/src/components/ThreePreview.tsx
++++ b/src/components/ThreePreview.tsx
+@@ -3,6 +3,7 @@
+ import { Box, Eye, EyeOff, Footprints, Layers3, Magnet, Move3D, Rotate3D, RotateCw, Scan, View } from 'lucide-react';
+ import * as THREE from 'three';
+ import { guardedShaderCompile } from '../lib/guardedShaderCompile';
++import { zoneUsesExplicitFrontWallAuthorityV1 } from '../lib/zoneFrontWallAuthorityV1';
+ import type {TenantFrontageGeometryMaster} from '../lib/tenantFrontageGeometry';
+ import type {TenantFrontageProjectionView} from '../lib/tenantFrontageProjection';
+ import {buildTenantConceptThreeScene} from '../lib/tenantConceptThreeScene';
+@@ -11079,7 +11080,9 @@
+         addZoneEdgeWalls(modelRoot, zone, project, ZONE_KINDS[zone.kind]?.enclosed ? current.wallHeight : 0.1, ZONE_KINDS[zone.kind]?.enclosed ? selected ? '#2c625b' : partitionVisualColor(zone.kind) : '#51766f');
+       }
+     } else if (ZONE_KINDS[zone.kind]?.enclosed && !zoneUsesGeneratedWallArchitecture(zone, walls, project)) {
+-      addZonePartitions(modelRoot, zone, project, current.wallHeight, selected ? '#2c625b' : partitionVisualColor(zone.kind));
++      const interiorWalls = walls.filter((wall) => !current.exteriorAuthoredWallIds.has(wall.id));
++      const explicitFront = zoneUsesExplicitFrontWallAuthorityV1(zone, interiorWalls, openings, storeyHeightForScene(current.wallHeight));
++      addZonePartitions(modelRoot, zone, project, current.wallHeight, selected ? '#2c625b' : partitionVisualColor(zone.kind), explicitFront);
+     } else if (zone.kind !== 'entrance' && !current.presentationView) {
+       addLowBoundary(modelRoot, zone, project);
+     }
+@@ -15793,7 +15796,7 @@
+   return covered;
+ }
+ 
+-function addZonePartitions(root: THREE.Group, zone: Zone, project: StoreProject, height: number, color: string): void {
++function addZonePartitions(root: THREE.Group, zone: Zone, project: StoreProject, height: number, color: string, explicitFront = false): void {
+   const material = new THREE.MeshPhysicalMaterial({
+     color,
+     roughness: 0.7,
+@@ -15810,6 +15813,8 @@
+   addWall(root, zone.width, h, t, cx, h / 2, cz - zone.depth / 2, material, `${zone.name}_BackPartition`);
+   addWall(root, t, h, zone.depth, cx - zone.width / 2, h / 2, cz, material, `${zone.name}_LeftPartition`);
+   addWall(root, t, h, zone.depth, cx + zone.width / 2, h / 2, cz, material, `${zone.name}_RightPartition`);
++  // The linked registered front wall already owns its cutouts and material. Keep all other legacy edges.
++  if (explicitFront) return;
+   const frontSegment = Math.max(0.3, zone.width * 0.32);
+   addWall(root, frontSegment, h, t, cx - zone.width / 2 + frontSegment / 2, h / 2, cz + zone.depth / 2, material, `${zone.name}_FrontLeftPartition`);
+   addWall(root, frontSegment, h, t, cx + zone.width / 2 - frontSegment / 2, h / 2, cz + zone.depth / 2, material, `${zone.name}_FrontRightPartition`);
+--- /dev/null
++++ b/src/lib/zoneFrontWallAuthorityV1.ts
+@@ -0,0 +1,38 @@
++import type { Opening, Wall, Zone } from '../types';
++
++type Authority = NonNullable<Zone['frontWallAuthorityV1']>;
++const eps = 0.004;
++const validId = (v: unknown): v is string => typeof v === 'string' && v.length > 0 && v === v.trim();
++export function sanitizeZoneFrontWallAuthorityV1(v: unknown): Authority | undefined {
++  if (!v || typeof v !== 'object' || Array.isArray(v)) return undefined;
++  const a = v as Record<string, unknown>;
++  if (Object.keys(a).length !== 2 || !validId(a.wallId) || !Array.isArray(a.openingIds) || a.openingIds.length === 0 || !a.openingIds.every(validId) || new Set(a.openingIds).size !== a.openingIds.length) return undefined;
++  return { wallId: a.wallId, openingIds: [...a.openingIds] };
++}
++/** Explicit authoring only: no nearby-wall inference. Check actual host geometry at every scene rebuild. */
++export function zoneUsesExplicitFrontWallAuthorityV1(zone: Zone, interiorWalls: readonly Wall[], openings: readonly Opening[], height: number): boolean {
++  const a = sanitizeZoneFrontWallAuthorityV1(zone.frontWallAuthorityV1);
++  if (!a || zone.kind !== 'kitchen' || zone.polygon !== undefined || ![zone.x,zone.y,zone.width,zone.depth,height].every(Number.isFinite) || zone.width <= 0 || zone.depth <= 0 || height <= 0) return false;
++  const matching = interiorWalls.filter(w=>w.id===a.wallId);
++  if (matching.length !== 1) return false;
++  const w = matching[0];
++  if (w.levelId !== zone.levelId || w.phase === 'demolish' || ![w.start.x,w.start.y,w.end.x,w.end.y,w.thickness,w.height,w.baseOffset].every(Number.isFinite) || w.thickness <= 0 || w.height < height-eps || Math.abs(w.baseOffset)>eps) return false;
++  // Exactly the +Y face, finite full-height registered wall, physically adjacent to 90mm legacy wall band.
++  const front = zone.y+zone.depth;
++  if (Math.abs(w.start.y-w.end.y)>eps || Math.min(w.start.y,w.end.y)<front-eps || Math.max(w.start.y,w.end.y)-front>w.thickness/2+0.045+eps) return false;
++  if (Math.min(w.start.x,w.end.x)>zone.x+eps || Math.max(w.start.x,w.end.x)<zone.x+zone.width-eps) return false;
++  const hosted = openings.filter(o=>o.hostWallId===w.id);
++  if (hosted.length !== a.openingIds.length || new Set(hosted.map(o=>o.id)).size !== hosted.length || hosted.some(o=>!a.openingIds.includes(o.id))) return false;
++  const length = Math.hypot(w.end.x-w.start.x,w.end.y-w.start.y);
++  let cursor=0;
++  for(const o of [...hosted].sort((x,y)=>x.offset-y.offset)) {
++    if (!['window','passage','door'].includes(o.kind) || ![o.offset,o.width,o.height,o.sillHeight].every(Number.isFinite) || o.width<=0.02 || o.height<=0.02 || o.sillHeight<0 || o.sillHeight+o.height>w.height+eps) return false;
++    const from=o.offset-o.width/2,to=o.offset+o.width/2;
++    if (from<cursor-eps || to>length+eps) return false;
++    // Each explicitly linked opening must actually intersect this zone's front span.
++    const x0=w.start.x+(w.end.x-w.start.x)*from/length, x1=w.start.x+(w.end.x-w.start.x)*to/length;
++    if (Math.min(x0,x1)<zone.x-eps || Math.max(x0,x1)>zone.x+zone.width+eps) return false;
++    cursor=to;
++  }
++  return true;
++}
+--- /dev/null
++++ b/src/lib/zoneFrontWallAuthorityV1.test.ts
+@@ -0,0 +1,17 @@
++import { describe, expect, it } from 'vitest';
++import type { Opening, Wall, Zone } from '../types';
++import { sanitizeZoneFrontWallAuthorityV1 as sanitize, zoneUsesExplicitFrontWallAuthorityV1 as uses } from './zoneFrontWallAuthorityV1';
++const zone:Zone={id:'production',name:'Kitchen',kind:'kitchen',levelId:'L',x:.2,y:.2,width:9.2,depth:5,color:'#fff',required:false,locked:false,notes:'',frontWallAuthorityV1:{wallId:'wall',openingIds:['window','passage']}};
++const wall:Wall={id:'wall',name:'Partition',levelId:'L',start:{x:0,y:5.3},end:{x:9.6,y:5.3},thickness:.14,height:3,baseOffset:0,materialId:'white',phase:'new',locked:false};
++const win:Opening={id:'window',name:'Window',hostWallId:'wall',kind:'window',offset:2.6,width:3,height:1.4,sillHeight:.95,handing:'left',operation:'fixed',leafCount:1,locked:false};
++const pass:Opening={...win,id:'passage',kind:'passage',offset:7.95,width:1.4,height:2.2,sillHeight:0,operation:'none'};
++describe('explicit kitchen front wall authority',()=>{
++  it('accepts exact relationship, order independent',()=>{expect(uses(zone,[wall],[win,pass],3)).toBe(true);expect(uses(zone,[wall],[pass,win],3)).toBe(true);});
++  it('does not guess or retain stale source',()=>{
++    for(const z of [{...zone,frontWallAuthorityV1:undefined},{...zone,levelId:'X'},{...zone,y:0},{...zone,depth:5.4},{...zone,width:10},{...zone,kind:'storage' as const},{...zone,polygon:[{x:0,y:0},{x:1,y:0},{x:1,y:1}]}])expect(uses(z,[wall],[win,pass],3)).toBe(false);
++    for(const w of [{...wall,id:'other'},{...wall,phase:'demolish' as const},{...wall,baseOffset:.1},{...wall,height:2.9},{...wall,end:{x:9.6,y:5.4}},{...wall,end:{x:8,y:5.3}}])expect(uses(zone,[w],[win,pass],3)).toBe(false);
++    expect(uses(zone,[],[win,pass],3)).toBe(false);expect(uses(zone,[wall,wall],[win,pass],3)).toBe(false);
++    for(const os of [[win],[win,pass,{...pass,id:'extra'}],[win,{...pass,hostWallId:'wrong'}],[win,{...pass,offset:2}],[win,{...pass,offset:9.5}]])expect(uses(zone,[wall],os,3)).toBe(false);
++  });
++  it('sanitizes only explicit schema',()=>{expect(sanitize(zone.frontWallAuthorityV1)).toEqual(zone.frontWallAuthorityV1);for(const x of [undefined,{}, {wallId:'wall',openingIds:[]},{wallId:'wall',openingIds:['x','x']},{wallId:' wall',openingIds:['x']},{wallId:'wall',openingIds:['x'],extra:true}])expect(sanitize(x)).toBeUndefined();});
++});
