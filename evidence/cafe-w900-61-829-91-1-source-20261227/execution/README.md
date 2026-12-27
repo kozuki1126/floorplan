@@ -1,0 +1,25 @@
+# W900 exact SKU execution readiness (source only, no Blender run)
+Parent model/L1 exclusive slot currently in use. **Never launch until explicit grant.** Original proposed source 61-829-91-1 in /tmp/cafe-w900-model-static and prior raw fit evidence /tmp/cafe-service-alternative. Astra6.3 availability not demonstrated; do not claim it. Source photos were viewed for modeling only, not included in Blender, output archives or user images; URLs in source manifest. Product photos not copied into scene. Exact SKU W900 D600 H900, distinct FL1100 BL005 no customer lip; source reference tax-ex72000, no supplier contact or ordering.
+
+## 1. Exclusive generation and raw gates
+Before executing, verify local files against pins.json, Python syntax check and actual installed Blender version only after grant, no build of app. Use unique outputs in /tmp.
+
+    blender -b -t 1 --python-exit-code 23 --python /tmp/cafe-w900-model-static/build.py -- /tmp/cafe-w900-model-actual-UNIQUE > /tmp/cafe-w900-model-build-UNIQUE.log 2>&1
+
+If terminal nonzero preserve entire partial output and exact first log; no retry without specific diagnosis/new revision. Output 3 .blend + 3 .glb expected, never overwrite earlier candidate.
+
+    python /tmp/cafe-w900-model-static/verify_model.py /tmp/cafe-w900-model-actual-UNIQUE
+    python /tmp/cafe-w900-execution-readiness/material_audit.py /tmp/cafe-w900-model-actual-UNIQUE
+
+Strict raw LOD geometry/material terminal expected only, not visual. All 5 opaque materials/draws, exact PBR numerical authored values only, no images/textures/extension. Source standalone glTF +Z staff side, separate app wrapper. Material PBR estimated from photos not calibrated; no support, assembly, load, operation claim. Save raw output/log/receipts Git exact CAS promptly before another compute slot.
+
+## 2. Independent offline source-studio actual
+Only after raw/model PASS and root explicitly allows visual slot:
+
+    blender -b /tmp/cafe-w900-model-actual-UNIQUE/storeexpress-61-829-91-1-white-flat-open-w900-h900-reference-near.blend -t 1 --python-exit-code 23 --python /tmp/cafe-w900-execution-readiness/render_review.py -- /tmp/cafe-w900-studio-actual-UNIQUE
+
+Five stills at 768×768 Cycles CPU1/24 spp/denoise off (known OIDN environment limitation); 4 fixed views plus same staff-oblique secondary light. Source mesh/material/fingerprint must remain exact prior/post each frame; stage floor/camera/lights explicitly diagnostic. Source .blend/GLB never resaved or changed. Actual visual review manually compares original source URLs (staff, customer, front diagram, family detail only) against independently rendered image; do not redistribute product photos. Required visual features: white wood vs melamine subtly differentiated without gray plastic look, source W900 slender proportion, open lower bay actually empty/no phantom partitions/removable shelf, two distinct closed drawer fronts and right static lock (no left lock), 30mm top plane/no upper lip, cap cues/top and bottom right, plinth grounding/inset not floating, edge/contact shadows and leg invisibility plausible, no overexposure/same-color merge or source clone claim. Family staged shelves not interpreted as (1) open. If poor, preserve first visual HOLD, fix only independently justified geometry/material variable and maintain old evidence. Do not claim calibrated product finish/AAA, operation or app QA solely from render. Archive rendered actual and raw receipts/5 images.
+
+## 3. Later exact public app integration / screenshot plan (not executed)
+If raw + visual accepted, minimal private source candidate registers 61-829-91-1 distinct dedicated identity plus exact native 900x600x900 floor envelope, source/reference tax-ex 72,000 separate from estimate, no automatic POS support plane until exact authored support policy and separate test. Near/far verified auth, mid registry if workflow supports, no use as replacement for BL005/BL006. 2D actual search/select/show SKU with source/size; place via actual UI from catalog in private test (not automatically modifying existing user samples), inspector H/W/D fixed, invalid resize/support/incorrect SKU must not emit verified native, Undo/JSON reload. 1440/390/320 with compact UI; native 3D source parity and raw exported orientation witness. Actual app screenshots: 2D selected fixture evidence, 3D source viewer staff/customer fixed controls, output/crossformat evidence. A3 native source references separated from architectural plan; CSV/JSON/DXF/PDF exact source and dimensions; no JIS formal conformity or price/operating certification.
+Café service alternative W900 original reservation static fit as described; revision shifts seat0 group+100, order crossroute and queue amended. Do not auto-register/rewrite original project or mark four gaps fulfilled. Existing closed entrance/sidewall/door-swing and actual staff/guest operation HOLD. Actual revised layout needs its own public import, GLB raw source, full scene route/partition/door/clearance and independent visual check; standalone asset PASS is not café operating-fit PASS.

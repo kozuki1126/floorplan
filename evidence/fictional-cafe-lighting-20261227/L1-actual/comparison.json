@@ -1,0 +1,69 @@
+{
+  "terminal": "L1_LOCAL_LIGHT_DIAGNOSTIC_PASS_ONLY",
+  "sourceGLBSHA": "b80289026718843ce8af8ad536030b8a55ff84f223612379ed5e290dd35bc394",
+  "A0ImageSHA": "7f51c2e9d35b80f9f5c12a8e1644e6a6ee099dfdfbfa1cb2b0405c77d28ed7b5",
+  "BImageSHA": "4162fd7739228fe7351114b39d2ae7c822c72ca98a253253e00d819c6ebbc9d5",
+  "A1ImageSHA": "f070ec88c127901bb9c1a0b919612abc38bdc76ad090ac4339b51fab374041e8",
+  "oldBImageSHA": "0e896c216a9255ed50917ceb40af3e7892152ddc5fb2ff16497f25ebaaef5f8b",
+  "oldToFreshA0DecodedRGBExact": true,
+  "A0A1DecodedRGBExact": true,
+  "A0_B_A1SourceFingerprintExact": true,
+  "A0BAddedGeometryCount": 0,
+  "lightProxyCount": 9,
+  "regions": {
+    "upper_ceiling": {
+      "A0": {
+        "meanEncodedLuma": 183.72391666666667,
+        "highlightsGt250Fraction": 0.0,
+        "medianLocalResidual": 1.0
+      },
+      "B": {
+        "meanEncodedLuma": 187.05375,
+        "highlightsGt250Fraction": 0.0,
+        "medianLocalResidual": 2.0
+      },
+      "meanDelta": 3.3298333333333403
+    },
+    "green_wall_left": {
+      "A0": {
+        "meanEncodedLuma": 82.54319047619047,
+        "highlightsGt250Fraction": 0.0,
+        "medianLocalResidual": 5.0
+      },
+      "B": {
+        "meanEncodedLuma": 118.47980952380952,
+        "highlightsGt250Fraction": 0.0,
+        "medianLocalResidual": 6.0
+      },
+      "meanDelta": 35.93661904761905
+    },
+    "central_floor": {
+      "A0": {
+        "meanEncodedLuma": 108.04316909294513,
+        "highlightsGt250Fraction": 0.0,
+        "medianLocalResidual": 3.0
+      },
+      "B": {
+        "meanEncodedLuma": 135.11287793952968,
+        "highlightsGt250Fraction": 0.0,
+        "medianLocalResidual": 6.0
+      },
+      "meanDelta": 27.069708846584547
+    },
+    "rear_kitchen_wall": {
+      "A0": {
+        "meanEncodedLuma": 103.83478632478632,
+        "highlightsGt250Fraction": 0.0,
+        "medianLocalResidual": 5.0
+      },
+      "B": {
+        "meanEncodedLuma": 137.99529914529916,
+        "highlightsGt250Fraction": 0.0,
+        "medianLocalResidual": 11.0
+      },
+      "meanDelta": 34.160512820512835
+    }
+  },
+  "gate": "three fixed non-ceiling dark work regions mean encoded luma >=+15 and <1% encoded >250; no calibrated luminance or lux; independent visual quality HOLD unless separately reviewed",
+  "scope": "analytic illustrative lighting only, no luminaire operation/IES/installation, no real photometry, no evidence of app renderer emission"
+}
