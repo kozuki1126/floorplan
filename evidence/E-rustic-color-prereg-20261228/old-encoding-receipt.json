@@ -1,0 +1,149 @@
+{
+  "scope": "source-only readback; actual generated PNG vs exact intended encoded sRGB and linear-number hypotheses; no source product color calibration",
+  "actualPNG_SHA256": "9bfb32cff47ae9fe77f2cd982686d12a0b1965eef994e1f3c579a4c127656047",
+  "expectedEncodedRGB_SHA256": "6096ea2c99f79fe68ebc91724e7bfbea9508243d05d8f013e49b6458e2f54518",
+  "actualDecodedRGB_SHA256": "72c6089642b83144ec9cb3a4fa03814e584b6b979470d24ad7faf639bc24d192",
+  "expectedLinearNumberRGB_SHA256": "72c6089642b83144ec9cb3a4fa03814e584b6b979470d24ad7faf639bc24d192",
+  "actualVsIntendedEncoded": {
+    "pixelDifferenceCount": 262144,
+    "maxChannelDifference": 74,
+    "meanAbsChannelDifference": 64.82363637288411
+  },
+  "actualVsLinearNumbers": {
+    "pixelDifferenceCount": 0,
+    "maxChannelDifference": 0,
+    "meanAbsChannelDifference": 0.0
+  },
+  "actualMedianRGB": [
+    112,
+    55,
+    19
+  ],
+  "intendedEncodedMedianRGB": [
+    177,
+    128,
+    76
+  ],
+  "linearNumberMedianRGB": [
+    112,
+    55,
+    19
+  ],
+  "expectedStoredOrientation": "Blender buffer bottom-to-top -> PNG rows top-to-bottom",
+  "samplePixels": [
+    {
+      "x": 0,
+      "y": 0,
+      "actual": [
+        94,
+        45,
+        15
+      ],
+      "intendedEncoded": [
+        163,
+        116,
+        68
+      ],
+      "linearNumber": [
+        94,
+        45,
+        15
+      ]
+    },
+    {
+      "x": 1,
+      "y": 1,
+      "actual": [
+        95,
+        46,
+        15
+      ],
+      "intendedEncoded": [
+        165,
+        118,
+        68
+      ],
+      "linearNumber": [
+        95,
+        46,
+        15
+      ]
+    },
+    {
+      "x": 100,
+      "y": 100,
+      "actual": [
+        88,
+        42,
+        13
+      ],
+      "intendedEncoded": [
+        159,
+        112,
+        64
+      ],
+      "linearNumber": [
+        88,
+        42,
+        13
+      ]
+    },
+    {
+      "x": 256,
+      "y": 256,
+      "actual": [
+        129,
+        65,
+        22
+      ],
+      "intendedEncoded": [
+        189,
+        138,
+        84
+      ],
+      "linearNumber": [
+        129,
+        65,
+        22
+      ]
+    },
+    {
+      "x": 511,
+      "y": 511,
+      "actual": [
+        114,
+        56,
+        19
+      ],
+      "intendedEncoded": [
+        179,
+        129,
+        77
+      ],
+      "linearNumber": [
+        114,
+        56,
+        19
+      ]
+    },
+    {
+      "x": 400,
+      "y": 37,
+      "actual": [
+        114,
+        56,
+        19
+      ],
+      "intendedEncoded": [
+        179,
+        129,
+        77
+      ],
+      "linearNumber": [
+        114,
+        56,
+        19
+      ]
+    }
+  ]
+}
