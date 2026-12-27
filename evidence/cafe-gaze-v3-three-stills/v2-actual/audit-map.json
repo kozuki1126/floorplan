@@ -1,0 +1,82 @@
+{
+  "scope": "Historical W5 direct B-only actual technical images, visual HOLD. No package/render/video admission.",
+  "raw": [
+    {
+      "path": "/tmp/W5-camera-static-lineage/gaze-v3-three-stills-v2-actual/frame-000250.png",
+      "sha256": "f46717347dd0368fce36a77bb4dc4cde8dd53931f42a00e2549c0dffe318f3f0",
+      "size": 448399,
+      "git": {
+        "sha": "621ac1bd548dc74c615b9df7d1b162abe4ace5bc"
+      }
+    },
+    {
+      "path": "/tmp/W5-camera-static-lineage/gaze-v3-three-stills-v2-actual/frame-000281.png",
+      "sha256": "65b2ff33a18b56d3c60a1fd5700a083cd1cc74423293ec711f753d262b0800dc",
+      "size": 443731,
+      "git": {
+        "sha": "4edecaf177650b0223f5fd67aecf5f71b0d20b0a"
+      }
+    },
+    {
+      "path": "/tmp/W5-camera-static-lineage/gaze-v3-three-stills-v2-actual/frame-000305.png",
+      "sha256": "add418f2cdeb6e567adbb25b40df5e7d0818fbbeb719fe539b8fc7c1d51f68d9",
+      "size": 435415,
+      "git": {
+        "sha": "6b21590795e07087287297629979ffaf38acae6b"
+      }
+    },
+    {
+      "path": "/tmp/W5-camera-static-lineage/gaze-v3-three-stills-v2-actual/receipt.json",
+      "sha256": "eb8ae2fa84c5aa8d10a9bdbd9cc17786133d805456508cf5c811a4ba35729f73",
+      "size": 18714,
+      "git": {
+        "sha": "391734f10de32626110ebf62c711fe94ce803e54"
+      }
+    },
+    {
+      "path": "/tmp/W5-camera-static-lineage/gaze-v3-three-stills-v2-actual.log",
+      "sha256": "9024eaf764dde626d2c21e2a3f44f2673c078a1074bfb62ffdb0ae04cc226e3d",
+      "size": 698896,
+      "git": {
+        "sha": "c3cb3afa7e18312eca651482239fb8c96df19ad5"
+      }
+    }
+  ],
+  "driverGit": "699a1e34228e18dc7ebc175bfac9153eae27fde1",
+  "oldHOLD": "b2b835cb0279f3f13bc7cd777c54daac5492b791",
+  "terminal": "THREE_FIXED_DIAGNOSTIC_STILLS_TECHNICAL_ONLY_VISUAL_REVIEW_PENDING",
+  "visualIndependent": "HOLD",
+  "actualLights": [
+    2600,
+    1800,
+    1100
+  ],
+  "frameReviews": [
+    {
+      "index": 250,
+      "sourceID": "fixture-fictional-cafe-morning-light-pickup-table-reference",
+      "projectionPx": [
+        225.8864,
+        173.4228
+      ],
+      "visual": "Fully framed reference table and legs; huge blue-gray wall, generic white equipment and bare store do not communicate operational pickup/cash/POS. No installed counter."
+    },
+    {
+      "index": 281,
+      "sourceID": null,
+      "staticObject": "厨房_kitchen_PortalJamb.001",
+      "visual": "Right reference table cut by viewport; jamb/partition and white boxes dominate. No authored target credit."
+    },
+    {
+      "index": 305,
+      "sourceID": "fixture-fictional-cafe-morning-light-display",
+      "staticObject": "Rear_insulated_liner",
+      "projectionPx": [
+        57.9847,
+        142.3795
+      ],
+      "visual": "Back/opaque liner faces camera rather than product or display front. Center exact installed ID is insufficient for retail presentation."
+    }
+  ],
+  "future": "Design-owned actual service counter/POS and ceiling; source-front visibility and occlusion tests, distinguish reference table vs installed operational counter; route choice and focal view after actual new geometry, not restaging current HOLD."
+}

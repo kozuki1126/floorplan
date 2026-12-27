@@ -1,0 +1,44 @@
+{
+  "scope": "independent source proposal only, original source prior route retained; separate planning route sidecar",
+  "removedFromVariantOnly": "cold-front",
+  "oldRectMm": [
+    10200,
+    6100,
+    1300,
+    5400
+  ],
+  "newReferenceSegments": [
+    {
+      "id": "cold-front-north",
+      "rectMm": [
+        9500,
+        5850,
+        1300,
+        1050
+      ],
+      "designWidthMm": 1300
+    },
+    {
+      "id": "cold-front-transition",
+      "rectMm": [
+        9500,
+        6900,
+        2000,
+        1200
+      ],
+      "designWidthMm": 1200
+    },
+    {
+      "id": "cold-front-south",
+      "rectMm": [
+        10200,
+        8100,
+        1300,
+        3400
+      ],
+      "designWidthMm": 1300
+    }
+  ],
+  "allOtherRoutesOriginalExact": true,
+  "unverified": "turning, actual user/device/door motion, width, site installation and heat, no certification"
+}

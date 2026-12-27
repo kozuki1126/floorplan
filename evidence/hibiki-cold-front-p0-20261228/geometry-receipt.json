@@ -1,0 +1,642 @@
+{
+  "scope": "closed AABB and longitudinal manufacturer datum arithmetic; unilateral open projection mapping conditional, no physical operation/swept collision/legal cert",
+  "pins": {
+    "evidence/fictional-bakery-foodretail-20261227/food-retail.project.json": "1b7fec7027a4beaf35c559b470f0f95e8a6090404cdaffeedb02930ed58a7ddd",
+    "evidence/fictional-bakery-foodretail-20261227/plans.json": "49aa1d696dccf34d2e49cc11db0f589f3eac3e823ba2412a4d1c246ef4a2b77b",
+    "src/assets/builtin/galilei-mrs060fwsr2-15-closed-rear7435-reference-v0.1.0-near.glb": "c2494bf24e7d745aeb8c8f8ee2dc00d6f93c964263335c87efbb760f443703ff",
+    "assets/catalog/asset-ledger.csv": "000e405b6db84dd77c8b966c7c4c92d5ad164e8ff5a6692c9dd9e90df83ec369"
+  },
+  "originalCounts": {
+    "fixtures": 28,
+    "fixtureTypes": 28,
+    "assets": 14,
+    "walls": 5,
+    "openings": 7,
+    "zones": 9,
+    "ceilings": 0
+  },
+  "candidateSha256": "1b02a94d05d2041eed2853744da1fa89da417c35157fb811f4c098e2e4be91f0",
+  "changedPaths": [
+    "fixtures[id=fixture-fictional-mini-super-hibiki-20261227-freezer-shop].rotation",
+    "fixtures[id=fixture-fictional-mini-super-hibiki-20261227-freezer-shop].x",
+    "fixtures[id=fixture-fictional-mini-super-hibiki-20261227-freezer-shop].y"
+  ],
+  "allNonTargetDeepExact": true,
+  "selectedCandidate": "source-only conditional B, not accepted operation; original route and lateral ambiguity HOLD retained",
+  "rows": {
+    "A": {
+      "fixtureXyMm": [
+        11720.75,
+        6229.25
+      ],
+      "rotation": 90,
+      "closed": [
+        11650,
+        6300,
+        12393.5,
+        6902
+      ],
+      "genericFront900": [
+        12393.5,
+        6300,
+        13293.5,
+        6902
+      ],
+      "longitudinalReferenceOnly": [
+        12393.5,
+        6300,
+        12912,
+        6902
+      ],
+      "conditionalUnilateral227Rect": [
+        12393.5,
+        6073,
+        12912,
+        6902
+      ],
+      "symmetricUnknownHandSensitivityRect": [
+        12393.5,
+        6073,
+        12912,
+        7129
+      ],
+      "closedHits": {
+        "fixturesMm2": {},
+        "routesMm2": {},
+        "wallsMm2": {}
+      },
+      "genericHits": {
+        "fixturesMm2": {},
+        "routesMm2": {},
+        "wallsMm2": {
+          "wall-fictional-mini-super-hibiki-20261227-right": 96320
+        }
+      },
+      "longitudinalHits": {
+        "fixturesMm2": {},
+        "routesMm2": {},
+        "wallsMm2": {
+          "wall-fictional-mini-super-hibiki-20261227-right": 96320
+        }
+      },
+      "unilateralHits": {
+        "fixturesMm2": {},
+        "routesMm2": {},
+        "wallsMm2": {
+          "wall-fictional-mini-super-hibiki-20261227-right": 132640
+        }
+      },
+      "symmetricHits": {
+        "fixturesMm2": {},
+        "routesMm2": {},
+        "wallsMm2": {
+          "wall-fictional-mini-super-hibiki-20261227-right": 168960
+        }
+      }
+    },
+    "B0RotationOnly": {
+      "fixtureXyMm": [
+        11720.75,
+        6229.25
+      ],
+      "rotation": 270,
+      "closed": [
+        11650,
+        6300,
+        12393.5,
+        6902
+      ],
+      "genericFront900": [
+        10750,
+        6300,
+        11650,
+        6902
+      ],
+      "longitudinalReferenceOnly": [
+        11131.5,
+        6300,
+        11650,
+        6902
+      ],
+      "conditionalUnilateral227Rect": [
+        11131.5,
+        6300,
+        11650,
+        7129
+      ],
+      "symmetricUnknownHandSensitivityRect": [
+        11131.5,
+        6073,
+        11650,
+        7129
+      ],
+      "closedHits": {
+        "fixturesMm2": {},
+        "routesMm2": {},
+        "wallsMm2": {}
+      },
+      "genericHits": {
+        "fixturesMm2": {},
+        "routesMm2": {
+          "cold-front": 451500
+        },
+        "wallsMm2": {}
+      },
+      "longitudinalHits": {
+        "fixturesMm2": {},
+        "routesMm2": {
+          "cold-front": 221837
+        },
+        "wallsMm2": {}
+      },
+      "unilateralHits": {
+        "fixturesMm2": {},
+        "routesMm2": {
+          "cold-front": 305486.5
+        },
+        "wallsMm2": {}
+      },
+      "symmetricHits": {
+        "fixturesMm2": {},
+        "routesMm2": {
+          "cold-front": 379186.5
+        },
+        "wallsMm2": {}
+      }
+    },
+    "BmaxBackGapZeroBound": {
+      "fixtureXyMm": [
+        12047.25,
+        6229.25
+      ],
+      "rotation": 270,
+      "closed": [
+        11976.5,
+        6300,
+        12720,
+        6902
+      ],
+      "genericFront900": [
+        11076.5,
+        6300,
+        11976.5,
+        6902
+      ],
+      "longitudinalReferenceOnly": [
+        11458,
+        6300,
+        11976.5,
+        6902
+      ],
+      "conditionalUnilateral227Rect": [
+        11458,
+        6300,
+        11976.5,
+        7129
+      ],
+      "symmetricUnknownHandSensitivityRect": [
+        11458,
+        6073,
+        11976.5,
+        7129
+      ],
+      "closedHits": {
+        "fixturesMm2": {},
+        "routesMm2": {},
+        "wallsMm2": {}
+      },
+      "genericHits": {
+        "fixturesMm2": {},
+        "routesMm2": {
+          "cold-front": 254947
+        },
+        "wallsMm2": {}
+      },
+      "longitudinalHits": {
+        "fixturesMm2": {},
+        "routesMm2": {
+          "cold-front": 25284
+        },
+        "wallsMm2": {}
+      },
+      "unilateralHits": {
+        "fixturesMm2": {},
+        "routesMm2": {
+          "cold-front": 34818
+        },
+        "wallsMm2": {}
+      },
+      "symmetricHits": {
+        "fixturesMm2": {},
+        "routesMm2": {
+          "cold-front": 43218
+        },
+        "wallsMm2": {}
+      }
+    },
+    "B0FrontNorthAtSameCenter": {
+      "fixtureXyMm": [
+        11720.75,
+        6229.25
+      ],
+      "rotation": 0,
+      "closed": [
+        11720.75,
+        6229.25,
+        12322.75,
+        6972.75
+      ],
+      "genericFront900": [
+        11720.75,
+        5329.25,
+        12322.75,
+        6229.25
+      ],
+      "longitudinalReferenceOnly": [
+        11720.75,
+        5710.75,
+        12322.75,
+        6229.25
+      ],
+      "conditionalUnilateral227Rect": [
+        11493.75,
+        5710.75,
+        12322.75,
+        6229.25
+      ],
+      "symmetricUnknownHandSensitivityRect": [
+        11493.75,
+        5710.75,
+        12549.75,
+        6229.25
+      ],
+      "closedHits": {
+        "fixturesMm2": {},
+        "routesMm2": {},
+        "wallsMm2": {}
+      },
+      "genericHits": {
+        "fixturesMm2": {},
+        "routesMm2": {
+          "rear-shop-cross": 313491.5
+        },
+        "wallsMm2": {}
+      },
+      "longitudinalHits": {
+        "fixturesMm2": {},
+        "routesMm2": {
+          "rear-shop-cross": 83828.5
+        },
+        "wallsMm2": {}
+      },
+      "unilateralHits": {
+        "fixturesMm2": {},
+        "routesMm2": {
+          "rear-shop-cross": 115438.25,
+          "cold-front": 807.8125
+        },
+        "wallsMm2": {}
+      },
+      "symmetricHits": {
+        "fixturesMm2": {},
+        "routesMm2": {
+          "rear-shop-cross": 147048,
+          "cold-front": 807.8125
+        },
+        "wallsMm2": {}
+      }
+    },
+    "B180FrontSouthAtSameCenter": {
+      "fixtureXyMm": [
+        11720.75,
+        6229.25
+      ],
+      "rotation": 180,
+      "closed": [
+        11720.75,
+        6229.25,
+        12322.75,
+        6972.75
+      ],
+      "genericFront900": [
+        11720.75,
+        6972.75,
+        12322.75,
+        7872.75
+      ],
+      "longitudinalReferenceOnly": [
+        11720.75,
+        6972.75,
+        12322.75,
+        7491.25
+      ],
+      "conditionalUnilateral227Rect": [
+        11720.75,
+        6972.75,
+        12549.75,
+        7491.25
+      ],
+      "symmetricUnknownHandSensitivityRect": [
+        11493.75,
+        6972.75,
+        12549.75,
+        7491.25
+      ],
+      "closedHits": {
+        "fixturesMm2": {},
+        "routesMm2": {},
+        "wallsMm2": {}
+      },
+      "genericHits": {
+        "fixturesMm2": {
+          "fixture-fictional-mini-super-hibiki-20261227-chilled-1": 213492.5625
+        },
+        "routesMm2": {},
+        "wallsMm2": {}
+      },
+      "longitudinalHits": {
+        "fixturesMm2": {},
+        "routesMm2": {},
+        "wallsMm2": {}
+      },
+      "unilateralHits": {
+        "fixturesMm2": {},
+        "routesMm2": {},
+        "wallsMm2": {}
+      },
+      "symmetricHits": {
+        "fixturesMm2": {},
+        "routesMm2": {
+          "cold-front": 3240.625
+        },
+        "wallsMm2": {}
+      }
+    },
+    "B180NarrowYTrialNotSelected": {
+      "fixtureXyMm": [
+        11820.75,
+        5853.25
+      ],
+      "rotation": 180,
+      "closed": [
+        11820.75,
+        5853.25,
+        12422.75,
+        6596.75
+      ],
+      "genericFront900": [
+        11820.75,
+        6596.75,
+        12422.75,
+        7496.75
+      ],
+      "longitudinalReferenceOnly": [
+        11820.75,
+        6596.75,
+        12422.75,
+        7115.25
+      ],
+      "conditionalUnilateral227Rect": [
+        11820.75,
+        6596.75,
+        12649.75,
+        7115.25
+      ],
+      "symmetricUnknownHandSensitivityRect": [
+        11593.75,
+        6596.75,
+        12649.75,
+        7115.25
+      ],
+      "closedHits": {
+        "fixturesMm2": {},
+        "routesMm2": {},
+        "wallsMm2": {}
+      },
+      "genericHits": {
+        "fixturesMm2": {},
+        "routesMm2": {},
+        "wallsMm2": {}
+      },
+      "longitudinalHits": {
+        "fixturesMm2": {},
+        "routesMm2": {},
+        "wallsMm2": {}
+      },
+      "unilateralHits": {
+        "fixturesMm2": {},
+        "routesMm2": {},
+        "wallsMm2": {}
+      },
+      "symmetricHits": {
+        "fixturesMm2": {},
+        "routesMm2": {},
+        "wallsMm2": {}
+      }
+    },
+    "BFinalPoseOldRoutes": {
+      "fixtureXyMm": [
+        11820.75,
+        5929.25
+      ],
+      "rotation": 270,
+      "closed": [
+        11750,
+        6000,
+        12493.5,
+        6602
+      ],
+      "genericFront900": [
+        10850,
+        6000,
+        11750,
+        6602
+      ],
+      "longitudinalReferenceOnly": [
+        11231.5,
+        6000,
+        11750,
+        6602
+      ],
+      "conditionalUnilateral227Rect": [
+        11231.5,
+        6000,
+        11750,
+        6829
+      ],
+      "symmetricUnknownHandSensitivityRect": [
+        11231.5,
+        5773,
+        11750,
+        6829
+      ],
+      "closedHits": {
+        "fixturesMm2": {},
+        "routesMm2": {},
+        "wallsMm2": {}
+      },
+      "genericHits": {
+        "fixturesMm2": {},
+        "routesMm2": {
+          "cold-front": 326300
+        },
+        "wallsMm2": {}
+      },
+      "longitudinalHits": {
+        "fixturesMm2": {},
+        "routesMm2": {
+          "cold-front": 134787
+        },
+        "wallsMm2": {}
+      },
+      "unilateralHits": {
+        "fixturesMm2": {},
+        "routesMm2": {
+          "cold-front": 195736.5
+        },
+        "wallsMm2": {}
+      },
+      "symmetricHits": {
+        "fixturesMm2": {},
+        "routesMm2": {
+          "rear-shop-cross": 39924.5,
+          "cold-front": 195736.5
+        },
+        "wallsMm2": {}
+      }
+    },
+    "BFinalPoseNewRoutes": {
+      "fixtureXyMm": [
+        11820.75,
+        5929.25
+      ],
+      "rotation": 270,
+      "closed": [
+        11750,
+        6000,
+        12493.5,
+        6602
+      ],
+      "genericFront900": [
+        10850,
+        6000,
+        11750,
+        6602
+      ],
+      "longitudinalReferenceOnly": [
+        11231.5,
+        6000,
+        11750,
+        6602
+      ],
+      "conditionalUnilateral227Rect": [
+        11231.5,
+        6000,
+        11750,
+        6829
+      ],
+      "symmetricUnknownHandSensitivityRect": [
+        11231.5,
+        5773,
+        11750,
+        6829
+      ],
+      "closedHits": {
+        "fixturesMm2": {},
+        "routesMm2": {},
+        "wallsMm2": {}
+      },
+      "genericHits": {
+        "fixturesMm2": {},
+        "routesMm2": {},
+        "wallsMm2": {}
+      },
+      "longitudinalHits": {
+        "fixturesMm2": {},
+        "routesMm2": {},
+        "wallsMm2": {}
+      },
+      "unilateralHits": {
+        "fixturesMm2": {},
+        "routesMm2": {},
+        "wallsMm2": {}
+      },
+      "symmetricHits": {
+        "fixturesMm2": {},
+        "routesMm2": {
+          "rear-shop-cross": 39924.5
+        },
+        "wallsMm2": {}
+      }
+    }
+  },
+  "rightInnerWallXmm": 12720,
+  "originalFrontGapMm": 326.5,
+  "conditionalProjectionBeyondInnerWallMm": 192,
+  "minimumBackGapAssumptionUnknown": true,
+  "rotation270OnlyOldRouteLongitudinalIntrusionMm": [
+    368.5,
+    42
+  ],
+  "maxShiftBoundBackGapZeroMm": 326.5,
+  "rotation270OldRouteGenericIntrusionMm": [
+    750,
+    423.5
+  ],
+  "frontSouthUnchangedCenterGenericConflictChilledMm": 372.75,
+  "frontSouthSameRowSearchAvailableYmm": [
+    5850,
+    5856.5
+  ],
+  "frontSouthSameRowSlackMm": 6.5,
+  "finalRearWallGapMm": 226.5,
+  "finalGenericFrontToNorthRouteMm": 50,
+  "finalUnilateralTipToTransitionMm": 71,
+  "finalSymmetricSensitivityNorthRearCrossOverlapMm": 77,
+  "newRouteClosedHits": {
+    "cold-front-north": {
+      "fixtureHitsMm2": {},
+      "wallHitsMm2": {}
+    },
+    "cold-front-transition": {
+      "fixtureHitsMm2": {},
+      "wallHitsMm2": {}
+    },
+    "cold-front-south": {
+      "fixtureHitsMm2": {},
+      "wallHitsMm2": {}
+    }
+  },
+  "routeOld": [
+    10200,
+    6100,
+    11500,
+    11500
+  ],
+  "routeNew": {
+    "cold-front-north": [
+      9500,
+      5850,
+      10800,
+      6900
+    ],
+    "cold-front-transition": [
+      9500,
+      6900,
+      11500,
+      8100
+    ],
+    "cold-front-south": [
+      10200,
+      8100,
+      11500,
+      11500
+    ]
+  },
+  "newRouteTransitionsFullNominalWidthsMm": [
+    1300,
+    1300,
+    1300
+  ],
+  "newRouteTransitionDepthMm": 1200
+}
