@@ -1,0 +1,109 @@
+{
+  "path": "/tmp/D-site-frame40-actual.tar.gz",
+  "size": 651450,
+  "sha256": "7c46ad838a6e8523dcc80cf7da74394d3e28e9302286d25b9ecd4196c0124607",
+  "files": {
+    "D-site-frame40-A0.log": {
+      "size": 265809,
+      "sha256": "30e0736b3d7560ac7ad94905eba944983fa02ea848ef87739cfee1e06a0d449b"
+    },
+    "D-site-frame40-A1.log": {
+      "size": 265807,
+      "sha256": "de70b7f9843f6bbb133143b0792c9160432f9db7f387ce0f79f12de72ca1a511"
+    },
+    "D-site-frame40-B.log": {
+      "size": 705736,
+      "sha256": "252e89385e98e89eaf85de42390d2216123f6ae12b1e831633d3f9b9dac299f9"
+    },
+    "D-site-frame40-actual/A0/frame-000000.png": {
+      "size": 102854,
+      "sha256": "eab3d60727b0457664ea19a36f3c08dfb42e046576eac069483ef00b4c5e5f8c"
+    },
+    "D-site-frame40-actual/A0/walkthrough-receipt.json": {
+      "size": 13359,
+      "sha256": "123a53e73a6340523929f697244386b25743c7358872b05af4b727064b0eccd4"
+    },
+    "D-site-frame40-actual/A1/frame-000000.png": {
+      "size": 102854,
+      "sha256": "e07b78640104bf517117de7054b101508bda9db98a721c699264ec468a8774cf"
+    },
+    "D-site-frame40-actual/A1/walkthrough-receipt.json": {
+      "size": 13358,
+      "sha256": "d6db12492b033e35f1319ebaed6790972a3e2b45e8db153aa89b0a3e511cf3e4"
+    },
+    "D-site-frame40-actual/B/frame-000000.png": {
+      "size": 101387,
+      "sha256": "e3337e3248fc8b4a90c857a1982fb1cc48c167aae878421ddfc5cd1177fb7910"
+    },
+    "D-site-frame40-actual/B/frame-000009.png": {
+      "size": 104532,
+      "sha256": "7e77aa6ce6db8e81f59b6123090310277a429c7beb6c31909392f0545f82e281"
+    },
+    "D-site-frame40-actual/B/frame-000011.png": {
+      "size": 149201,
+      "sha256": "4137a5e08fdc3090ce59e6af832a44415d521cb452b486696f4d111d3f78bea2"
+    },
+    "D-site-frame40-actual/B/walkthrough-receipt.json": {
+      "size": 20629,
+      "sha256": "658d968a42a34434605c729edc611783cb5eef3e8d06281f5a49955e30f1f852"
+    },
+    "D-site-frame40-comparison.json": {
+      "size": 697,
+      "sha256": "73b08b857359c0a3c65b4cefbb543269f7bd9920ec374ba026a22c66a15a5bfa"
+    }
+  },
+  "parts": [
+    {
+      "name": "D-site-frame40-actual.tar.gz.part000",
+      "offset": 0,
+      "size": 480000,
+      "sha256": "9f24ac5f03dd32fdf5c6b491675c9940a85d624dedcee7356f1d0c53159b49f6",
+      "gitBlob": "314c38c10e02150e36bcefba37bc07a9467211d3"
+    },
+    {
+      "name": "D-site-frame40-actual.tar.gz.part001",
+      "offset": 480000,
+      "size": 171450,
+      "sha256": "1eda75f40839e35e143a2d6fc52534fbe00dcdfb704309155d7ff13ca2865080",
+      "gitBlob": "b7e8dbad51c91ebef565463845a18342e17df963"
+    }
+  ],
+  "technical": "PASS_D_SITE_FRAME40_STILLS_TECHNICAL_NOT_VISUAL",
+  "historicalA0RGBChanged": 0,
+  "A0A1RGBChanged": 0,
+  "sourceFingerprint": "a19a6fc807546e73e7c7d463aa307a59980a89837a053b234fed3651f4575007",
+  "sourceSupplementaryFingerprint": "5aa995a091787030118437828ebb19f0b2681aca668c233d19a3b2de268bcc5a",
+  "contextFingerprint": "93194c2f68f8121a615a032dcef301ac2dccd7d6c35d3477ad7a12bb4f5ef7b1",
+  "B": {
+    "fullTriangles": 199568,
+    "pathSegments": 520,
+    "nearFrustumRays": 2610,
+    "minimumMargin": 0.10029278936540864,
+    "sourceAabbPairChecks": 6588,
+    "seamGapMm": [
+      0,
+      0
+    ],
+    "forbiddenOcclusion": 0,
+    "comparisonChangedPixels": {
+      "0": 44269,
+      "9": 57591,
+      "11": 6999
+    }
+  },
+  "visual": "HOLD overall: exterior crop/float improved, severe 4spp grain, grey sky/empty road, opaque door, generic materials/lights; no real site, no new video or app integration",
+  "images": [
+    {
+      "frame": 0,
+      "id": "libfile_fde3_f-64c6adb6bb1081919e9ad6e654d7ea67_82339af13d2c81919adf618810d35f9d"
+    },
+    {
+      "frame": 9,
+      "id": "libfile_fde3_f-8f824cd6d9108191956d6094eaef46c7_82339af13d2c81919adf618810d35f9d"
+    },
+    {
+      "frame": 11,
+      "id": "libfile_fde3_f-4e7b4d1f2d188191b297806ca66bd9ec_82339af13d2c81919adf618810d35f9d"
+    }
+  ]
+}

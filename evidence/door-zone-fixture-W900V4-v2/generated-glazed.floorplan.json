@@ -1,0 +1,301 @@
+{
+  "app": "floorplan",
+  "version": 4,
+  "project": {
+    "id": "door-generated-zone-reference",
+    "name": "架空・生成扉の保持検証",
+    "storeType": "retail",
+    "frontage": 8,
+    "depth": 8,
+    "footprint": {
+      "schemaVersion": 4,
+      "coordinateUnit": "m",
+      "base": {
+        "id": "fps_1ij0ghe1mk6obp",
+        "regions": [
+          {
+            "id": "fpr_rkzx4mjq1awt",
+            "outer": {
+              "id": "fpring_outer_mt6sqw3xhfrd",
+              "points": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 8,
+                  "y": 0
+                },
+                {
+                  "x": 8,
+                  "y": 8
+                },
+                {
+                  "x": 0,
+                  "y": 8
+                }
+              ]
+            },
+            "holes": []
+          }
+        ]
+      },
+      "levelOverrides": []
+    },
+    "ceilingHeight": 2.8,
+    "floorElevation": 0,
+    "floorFinish": "concrete",
+    "facade": {
+      "style": "contemporary",
+      "materialPreset": "warm-stone",
+      "glassType": "clear-low-e",
+      "preferredBayWidth": 1.5,
+      "maximumBayWidth": 1.8,
+      "awningProjection": 0.9,
+      "signBandHeight": 0.62,
+      "signText": "STORE",
+      "signIllumination": "halo",
+      "signLetterHeight": 0.42,
+      "plinthHeight": 0.32,
+      "targetGlazingRatio": 0.62,
+      "frameColor": "#24322f",
+      "panelColor": "#ddd8cc",
+      "accentColor": "#b9874e",
+      "glassTint": "#9fc8c8"
+    },
+    "expectedCustomers": 300,
+    "staffCount": 5,
+    "budgetYen": 16000000,
+    "aisleWidth": 1.4,
+    "notes": ""
+  },
+  "levels": [
+    {
+      "id": "level_ground",
+      "name": "1階",
+      "elevation": 0,
+      "height": 2.8,
+      "locked": false
+    }
+  ],
+  "verticalConnections": [],
+  "zones": [
+    {
+      "id": "storage",
+      "name": "storage",
+      "kind": "storage",
+      "levelId": "level_ground",
+      "x": 1,
+      "y": 1,
+      "width": 4,
+      "depth": 4,
+      "color": "#999999",
+      "locked": false,
+      "required": false,
+      "notes": ""
+    },
+    {
+      "id": "sales",
+      "name": "sales",
+      "kind": "sales",
+      "levelId": "level_ground",
+      "x": 0,
+      "y": 0,
+      "width": 8,
+      "depth": 8,
+      "color": "#999999",
+      "locked": false,
+      "required": false,
+      "notes": ""
+    }
+  ],
+  "walls": [
+    {
+      "id": "za-wall-1wa9vvf",
+      "name": "W-01",
+      "levelId": "level_ground",
+      "start": {
+        "x": 1,
+        "y": 1
+      },
+      "end": {
+        "x": 5,
+        "y": 1
+      },
+      "thickness": 0.12,
+      "height": 2.8,
+      "baseOffset": 0,
+      "materialId": "mat_wall_white",
+      "phase": "new",
+      "locked": false
+    },
+    {
+      "id": "za-wall-0w3iq3j",
+      "name": "W-02",
+      "levelId": "level_ground",
+      "start": {
+        "x": 1,
+        "y": 5
+      },
+      "end": {
+        "x": 5,
+        "y": 5
+      },
+      "thickness": 0.12,
+      "height": 2.8,
+      "baseOffset": 0,
+      "materialId": "mat_wall_white",
+      "phase": "new",
+      "locked": false
+    },
+    {
+      "id": "za-wall-185mav1",
+      "name": "W-03",
+      "levelId": "level_ground",
+      "start": {
+        "x": 1,
+        "y": 1
+      },
+      "end": {
+        "x": 1,
+        "y": 5
+      },
+      "thickness": 0.12,
+      "height": 2.8,
+      "baseOffset": 0,
+      "materialId": "mat_wall_white",
+      "phase": "new",
+      "locked": false
+    },
+    {
+      "id": "za-wall-0w3ef09",
+      "name": "W-04",
+      "levelId": "level_ground",
+      "start": {
+        "x": 5,
+        "y": 1
+      },
+      "end": {
+        "x": 5,
+        "y": 5
+      },
+      "thickness": 0.12,
+      "height": 2.8,
+      "baseOffset": 0,
+      "materialId": "mat_wall_white",
+      "phase": "new",
+      "locked": false
+    }
+  ],
+  "openings": [
+    {
+      "id": "za-opening-00nfomr",
+      "name": "D-01",
+      "kind": "door",
+      "hostWallId": "za-wall-1wa9vvf",
+      "offset": 2,
+      "width": 0.9,
+      "height": 2.1,
+      "sillHeight": 0,
+      "handing": "left",
+      "operation": "swing-in",
+      "opensToward": "positive-normal",
+      "leafCount": 1,
+      "leafAppearance": {
+        "schemaVersion": 1,
+        "kind": "glazed-frame",
+        "basis": "authored-design-reference"
+      },
+      "locked": false
+    }
+  ],
+  "ceilings": [],
+  "fixtures": [],
+  "fixtureTypes": [],
+  "obstacles": [],
+  "materials": [
+    {
+      "id": "mat_wall_white",
+      "name": "壁・白塗装",
+      "category": "wall",
+      "baseColor": "#eee9dd",
+      "roughness": 0.86,
+      "metalness": 0,
+      "opacity": 1,
+      "textureScale": 1,
+      "unitCostYen": 5600
+    },
+    {
+      "id": "mat_ceiling_white",
+      "name": "天井・白",
+      "category": "ceiling",
+      "baseColor": "#f5f3ed",
+      "roughness": 0.92,
+      "metalness": 0,
+      "opacity": 1,
+      "textureScale": 1,
+      "unitCostYen": 6200
+    },
+    {
+      "id": "mat_floor_oak",
+      "name": "オーク調床",
+      "category": "floor",
+      "baseColor": "#b8895d",
+      "roughness": 0.68,
+      "metalness": 0.01,
+      "opacity": 1,
+      "textureScale": 1.2,
+      "unitCostYen": 8900
+    },
+    {
+      "id": "mat_glass_clear",
+      "name": "透明ガラス",
+      "category": "glass",
+      "baseColor": "#bfe8ee",
+      "roughness": 0.12,
+      "metalness": 0,
+      "opacity": 0.28,
+      "textureScale": 1
+    },
+    {
+      "id": "mat_metal_steel",
+      "name": "ステンレス",
+      "category": "metal",
+      "baseColor": "#b8c2c1",
+      "roughness": 0.28,
+      "metalness": 0.72,
+      "opacity": 1,
+      "textureScale": 1
+    }
+  ],
+  "assets": [],
+  "underlays": [],
+  "viewSettings": {
+    "template": "work",
+    "projection": "perspective",
+    "layers": {
+      "spaces": true,
+      "walls": true,
+      "openings": true,
+      "ceilings": false,
+      "fixtures": true,
+      "obstacles": true,
+      "annotations": true,
+      "underlays": true
+    },
+    "sectionBox": {
+      "enabled": false,
+      "minX": -100,
+      "maxX": 100,
+      "minY": -1,
+      "maxY": 20,
+      "minZ": -100,
+      "maxZ": 100
+    },
+    "showShadows": true,
+    "showEdges": true,
+    "showGrid": true,
+    "exposure": 1.08
+  },
+  "updatedAt": "2026-12-26T04:35:00.000Z"
+}
