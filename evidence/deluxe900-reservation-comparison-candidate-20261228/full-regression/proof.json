@@ -1,0 +1,68 @@
+{
+  "scope": "pure DELUXE/S145 comparator, no UI mount or registration",
+  "adoptedCommit": "03dda0623bae8b0333a75d134989fd663b1b66e4",
+  "sourceCount": 1201,
+  "source": [
+    {
+      "path": "src/lib/deluxe900ReservationComparison.ts",
+      "git": "9bcd62251c707b16a0149e8466a666a1cc46a7d0"
+    },
+    {
+      "path": "src/lib/deluxe900ReservationComparison.test.ts",
+      "git": "07eb5cab4da3d9ea6674b61fd2916ca3bcf52702"
+    },
+    {
+      "path": "src/lib/__fixtures__/deluxe900-fictional-cafe-native-e95789.floorplan.json",
+      "git": "08720fcc24e9f986c2f97dfe085a07c21daee7e1"
+    }
+  ],
+  "target": "6/6 PASS including actual historical native parsed import",
+  "full": "449 files / 4599 tests PASS 243.80s",
+  "build": "root confirmed both TSC and Vite PASS; 7 dist exact",
+  "docs": "610 checked / 0 broken",
+  "logs": [
+    {
+      "path": "deluxe-reservation-target-v3.log",
+      "bytes": 220,
+      "sha256": "de2a9b8c52807af4ee46b552701d9459a9af7fb78f33ab8f50c6955120216021",
+      "git": "7d29a2953fd99f5a817017482fd2d1064f78011b"
+    },
+    {
+      "path": "deluxe-reservation-tsc-v3.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "deluxe-reservation-full-vitest.log",
+      "bytes": 237,
+      "sha256": "baf773e0a231d78505dc5047bc482f3c26474b9becc6e7429416bc394d8d100a",
+      "git": "9c8f33e74f4f9929c453462edbf37c149760ecf1"
+    },
+    {
+      "path": "deluxe-reservation-full-app-tsc.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "deluxe-reservation-full-node-tsc.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "deluxe-reservation-full-vite.log",
+      "bytes": 597,
+      "sha256": "e9c755eefd733905acc3f01c6839b78547d9b20b14494fb038f9f670c81a4b0c",
+      "git": "3e61b9331c1dfaad71557860476cce444668e7d4"
+    },
+    {
+      "path": "deluxe-reservation-full-doclinks.log",
+      "bytes": 52,
+      "sha256": "d71e564612bf6cd85d1b499f1a9379d97b76170104b596a1bf4871ff4d478ef2",
+      "git": "0abf5e68db58ec50dd6712d01b8c79dcad56213c"
+    }
+  ],
+  "limits": "No UI mount, no placements, no adopted 3D model, no support, no budget add, no demand fulfillment. Empty TSC stdout is not standalone exit proof: root confirmed exit/status."
+}

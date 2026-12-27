@@ -1,0 +1,60 @@
+{
+  "scope": "Private source-only CLI re-pin after adopted pure DELUXE reservation comparison. No runtime, branch, build or actual supervisor execution performed by child.",
+  "baseCommit": "03dda0623bae8b0333a75d134989fd663b1b66e4",
+  "oldSource": {
+    "files": 1198,
+    "sha": "6739053c14941918236ffa36b24544e661d3b3dad319f700f3ef7aaf744d1d60",
+    "actualAll4Proof": "4b13137366e447827f2cac82e7da5212a36ea57b",
+    "oldContractGit": "315c7538db3d289a0414cba701a1fd98b6456a64"
+  },
+  "newSource": {
+    "files": 1201,
+    "sha": "90bddb48c19a03c38d2bfc32faaa64e1fa2db48d090550dbd6e1fbd594fec20a",
+    "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1",
+    "unchangedPaths": 1198,
+    "modified": 0,
+    "removed": 0,
+    "added": [
+      {
+        "path": "src/lib/__fixtures__/deluxe900-fictional-cafe-native-e95789.floorplan.json",
+        "size": 44379,
+        "sha": "e95789f17a4b1c99762decba0dc460683cb89130fa88758569343e4a370fd2b7"
+      },
+      {
+        "path": "src/lib/deluxe900ReservationComparison.test.ts",
+        "size": 7530,
+        "sha": "b1e80c1a56900519a2aa0f9b68ca903871af042cb8d595f1b59dca13d190dc29"
+      },
+      {
+        "path": "src/lib/deluxe900ReservationComparison.ts",
+        "size": 7214,
+        "sha": "d5aa0c598c2228868ca411a15b87f450036b19ebd04c6ee438d634fc63fb0bac"
+      }
+    ],
+    "dependencyReadback": "rg module references only new module and its explicit test; test fixture only imported in test; no app/official scene/export dependency imports.",
+    "sourcePinsExact": true,
+    "packageLockExact": true
+  },
+  "candidate": {
+    "path": "scripts/offline-cg/contract.mjs",
+    "git": "9294642607aa5166e37443355ea39b67a48e5fa1",
+    "sha": "a6176c37c034adaa1f0e83ff842a93c71330ac974781cb841a075e2776ef014c",
+    "size": 15228,
+    "delta": "SOURCE_INVENTORY files and sha + comments only; unchanged algo, all admissions, source pins, backend, budget, strict expected raw, worker and supervisor source."
+  },
+  "unchangedSourceMap": "db06cefc29f66439686552717fc7b3bf4550da2c",
+  "validation": {
+    "privateRoot": "/tmp/offline-cg-source-v2",
+    "unit": "node --test scripts/offline-cg/contract.test.mjs",
+    "actualModes": [
+      "historical-30-control",
+      "p0-service-31-active",
+      "alternate-40-active",
+      "alternate-40-passive"
+    ],
+    "manifest": "regenerate with make-manifest and sourceRoot v2, fresh result*-v2, sourceInventory new1201; all same native/known control paths and raw SHA.",
+    "oldEvidencePreserved": true,
+    "newPassNotClaimed": true,
+    "admissionFlags": false
+  }
+}
