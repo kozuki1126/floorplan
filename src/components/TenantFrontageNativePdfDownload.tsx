@@ -38,7 +38,7 @@ export function TenantFrontageNativePdfDownload(props:TenantElevationDownloadInp
   try{
    const result=await performTenantNativePdfAction({
     getLive:()=>mounted.current&&live.current.epoch===requestEpoch?live.current.props:null,
-    loadFonts:()=>selectedFile?loadSelectedTenantPdfFontPack(selectedFile):loadHostedTenantPdfFontPack(window.location.href,document.baseURI,controller.signal),
+    loadFonts:version=>selectedFile?loadSelectedTenantPdfFontPack(selectedFile):loadHostedTenantPdfFontPack(window.location.href,document.baseURI,controller.signal,undefined,version),
     // Singlefile may inline this small engine code; the font payload itself is
     // never imported and is fetched/read only within the explicit action.
     loadEngine:async()=>(await import('../lib/tenantFrontageElevationPdf')).buildTenantFrontageNativePdf,

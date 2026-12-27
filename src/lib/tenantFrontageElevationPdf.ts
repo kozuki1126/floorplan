@@ -18,7 +18,9 @@ type Hold={ok:false;issue:'selected-layout-hold'|'svg-native-hold'|'font-glyph-h
 type Ready={ok:true;buffer:ArrayBuffer;filename:string;scale:20|50;profile:typeof TENANT_NATIVE_PDF_PROFILE;vectorOps:number;textOps:number;imageOps:0};
 export type TenantNativePdfResult=Hold|Ready;
 const fail=(issue:Hold['issue'],reason:string):Hold=>({ok:false,issue,reason});
+import {TENANT_PDF_JP_ADDED_CODEPOINTS} from './tenantFrontagePdfFontCoverageV2';
 const supported=new Set<number>(TENANT_PDF_JP_CODEPOINTS);
+const supportedV2=new Set<number>([...TENANT_PDF_JP_CODEPOINTS,...TENANT_PDF_JP_ADDED_CODEPOINTS]);
 const parseNumber=(s:string|undefined):number=>{if(s===undefined||s.trim()===''||!Number.isFinite(Number(s)))throw Error('invalid-number');return Number(s);};
 const finite=(...v:number[])=>v.every(Number.isFinite);
 function color(s:string):Color|'none'|'hatch'{
@@ -150,7 +152,8 @@ export function buildTenantFrontageNativePdf(input:TenantElevationDownloadInput,
  let parsed:ReturnType<typeof nativeOps>;
  try{parsed=nativeOps(source.svg);}catch(e){return fail('svg-native-hold',String(e));}
  const labels=parsed.ops.filter((o):o is Label=>o.kind==='text');
- const missing=[...new Set(labels.flatMap(l=>[...l.text]).filter(c=>!supported.has(c.codePointAt(0)!)))];
+ const coverage=isVerifiedTenantPdfFontPack(fonts)&&fonts.version==='v2'?supportedV2:supported;
+ const missing=[...new Set(labels.flatMap(l=>[...l.text]).filter(c=>!coverage.has(c.codePointAt(0)!)))];
  if(missing.length)return fail('font-glyph-hold',missing.map(c=>'U+'+c.codePointAt(0)!.toString(16).toUpperCase().padStart(4,'0')).join(','));
  if(!isVerifiedTenantPdfFontPack(fonts))return fail('font-embedding-hold','unverified-companion-font-pack');
  try{
