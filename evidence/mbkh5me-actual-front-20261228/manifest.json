@@ -1,0 +1,39 @@
+{
+  "format": "zip deterministic exact readback",
+  "scope": "front actual whole visual HOLD; raw separate PASS",
+  "bytes": 592880,
+  "sha256": "87baaa2b3de64cc8dac9c296008c442bf2d393115667a03ca76224d6e0c91d27",
+  "files": [
+    {
+      "path": "visual/front.json",
+      "bytes": 825,
+      "sha256": "45a782974509f7fe9b6aa40c29d9accf5497d5bfbcb039ce987f2c5a2ba73fcd"
+    },
+    {
+      "path": "visual/front.png",
+      "bytes": 591412,
+      "sha256": "df465fe399f0b4eff89c38151723c5d304f3e113a1ea4b9465e5cf012eeafdf6"
+    },
+    {
+      "path": "visual/mbkh5me-actual-NEW-front.log",
+      "bytes": 6020,
+      "sha256": "93b3d01899dc63b98768dcf35310e1a14d428d5ae6ff758552522125a272ec40"
+    }
+  ],
+  "parts": [
+    {
+      "path": "part-00.bin",
+      "offset": 0,
+      "bytes": 300000,
+      "sha256": "6dc42164c455898f5ec55802ed8eed92d2d8c40e93c34d7d1b9cebd57a7ccb4f",
+      "git": "a9695bf9c10770cd1a897144bd031e9536dfcc40"
+    },
+    {
+      "path": "part-01.bin",
+      "offset": 300000,
+      "bytes": 292880,
+      "sha256": "408a122a04c6001648dfef10863c834a0fafbed1e3953619fc485ac6e0036210",
+      "git": "8b3fc2c8cf38329ae22a6066df82aabe630d9100"
+    }
+  ]
+}
