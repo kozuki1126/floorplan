@@ -1,0 +1,583 @@
+{
+  "terminal": "STATIC_SOURCE_DRAFT_GUARD_MIRROR_ONLY_NO_TS_OR_ACTUAL",
+  "A0sourceSHA": "56557e6d7ec132e4b7744a74bdb7d9809b0d6b497296b19385f3abde2b19d8e7",
+  "BsourceSHA": "28d550e18ba202a99c0064eac0415dd5b1c18ec9110626aea927bb61039ecbdc",
+  "BgGit": "fc6cfc10c9211dc9b5ee0dd6ef5a489f208be621",
+  "changedOnly": [
+    "zones[kitchen].frontWallAuthorityV1",
+    "walls append1",
+    "openings append1"
+  ],
+  "sourcePins": {
+    "src/lib/zoneFrontWallAuthorityV1.ts": "a63f2a5a1e02ec3ef222d7c0b3ce5ee587c8097c88f7cb20e61f686edbad0c96",
+    "src/lib/exteriorShellOwnership.ts": "807ffd8f1b824920f8f8c41ad8a717b40549241e0de0dd933db1c3756b62261f",
+    "src/lib/storage.ts": "f1960f7407c04525124a8626b30f16f033d5aaaad0d8fc79e2fe63bf3affa05c",
+    "src/components/ThreePreview.tsx": "8471bf0705e501492234a8244ea4c13eac2632f87ef04c034dc2e98feed97491"
+  },
+  "adoptedAuthorityGuardMirror": {
+    "schemaExact": true,
+    "rectKitchen": true,
+    "sameLevel": true,
+    "wallPhaseAndHeight": true,
+    "frontAxis": true,
+    "fullSpan": true,
+    "hostListExact": true,
+    "openingRange": true,
+    "interiorAwayFromAllExteriorEdges": true,
+    "noGeneratedWalls": true
+  },
+  "apertureIntent": {
+    "xMm": [
+      2935,
+      6065
+    ],
+    "FLMm": [
+      0,
+      2065
+    ],
+    "widthMm": 3130,
+    "heightMm": 2065,
+    "wallThicknessMm": 90,
+    "oldFramedClearMm": [
+      3130,
+      2065
+    ],
+    "oldGrossWidthMm": 3240,
+    "oldTrimRemoved": true,
+    "newHeaderFLMm": [
+      2065,
+      2800
+    ],
+    "oldUpperVoidClosedMm": [
+      2120,
+      2800
+    ],
+    "oldFrameDepthMm": 121.5,
+    "newWallDepthMm": 90
+  },
+  "sourceCounts": {
+    "zones": [
+      7,
+      7
+    ],
+    "walls": [
+      1,
+      2
+    ],
+    "openings": [
+      3,
+      4
+    ],
+    "fixtures": [
+      40,
+      40
+    ],
+    "assets": [
+      14,
+      14
+    ],
+    "ceilings": [
+      1,
+      1
+    ],
+    "materials": [
+      5,
+      5
+    ],
+    "obstacles": [
+      0,
+      0
+    ],
+    "verticalConnections": [
+      0,
+      0
+    ]
+  },
+  "sourceGaps": [
+    4,
+    4
+  ],
+  "all40FixtureAabb": [
+    {
+      "fixtureId": "fixture-fictional-cafe-morning-light-fridge",
+      "planAabbMm": [
+        300.0,
+        250.0,
+        1050.0,
+        900.0
+      ],
+      "distanceToWholeWallBandMm": 2305.0
+    },
+    {
+      "fixtureId": "fixture-fictional-cafe-morning-light-sink",
+      "planAabbMm": [
+        1300.0,
+        250.0,
+        2500.0,
+        850.0
+      ],
+      "distanceToWholeWallBandMm": 2355.0
+    },
+    {
+      "fixtureId": "fixture-fictional-cafe-morning-light-dish",
+      "planAabbMm": [
+        2650.0,
+        250.0,
+        3250.0,
+        850.0
+      ],
+      "distanceToWholeWallBandMm": 2355.0
+    },
+    {
+      "fixtureId": "fixture-fictional-cafe-morning-light-prep",
+      "planAabbMm": [
+        300.0,
+        2400.0,
+        2100.0,
+        3000.0
+      ],
+      "distanceToWholeWallBandMm": 205.0
+    },
+    {
+      "fixtureId": "fixture-fictional-cafe-morning-light-wash",
+      "planAabbMm": [
+        3400.0,
+        250.0,
+        4000.0,
+        700.0
+      ],
+      "distanceToWholeWallBandMm": 2505.0
+    },
+    {
+      "fixtureId": "fixture-fictional-cafe-morning-light-display",
+      "planAabbMm": [
+        6200.0,
+        250.0,
+        6685.0,
+        700.0
+      ],
+      "distanceToWholeWallBandMm": 2505.0
+    },
+    {
+      "fixtureId": "fixture-fictional-cafe-morning-light-seat0-t",
+      "planAabbMm": [
+        2350.0,
+        6900.0,
+        3450.0,
+        7570.0
+      ],
+      "distanceToWholeWallBandMm": 3605.0
+    },
+    {
+      "fixtureId": "fixture-fictional-cafe-morning-light-seat0-c0n",
+      "planAabbMm": [
+        2450.0,
+        6380.0,
+        2840.0,
+        6850.0
+      ],
+      "distanceToWholeWallBandMm": 3085.0
+    },
+    {
+      "fixtureId": "fixture-fictional-cafe-morning-light-seat0-c0s",
+      "planAabbMm": [
+        2450.0,
+        7620.0,
+        2840.0,
+        8090.0
+      ],
+      "distanceToWholeWallBandMm": 4325.0
+    },
+    {
+      "fixtureId": "fixture-fictional-cafe-morning-light-seat0-c1n",
+      "planAabbMm": [
+        2960.0,
+        6380.0,
+        3350.0,
+        6850.0
+      ],
+      "distanceToWholeWallBandMm": 3085.0
+    },
+    {
+      "fixtureId": "fixture-fictional-cafe-morning-light-seat0-c1s",
+      "planAabbMm": [
+        2960.0,
+        7620.0,
+        3350.0,
+        8090.0
+      ],
+      "distanceToWholeWallBandMm": 4325.0
+    },
+    {
+      "fixtureId": "fixture-fictional-cafe-morning-light-seat1-t",
+      "planAabbMm": [
+        6550.0,
+        6200.0,
+        7650.0,
+        6870.0
+      ],
+      "distanceToWholeWallBandMm": 2905.0
+    },
+    {
+      "fixtureId": "fixture-fictional-cafe-morning-light-seat1-c0n",
+      "planAabbMm": [
+        6650.0,
+        5680.0,
+        7040.0,
+        6150.0
+      ],
+      "distanceToWholeWallBandMm": 2385.0
+    },
+    {
+      "fixtureId": "fixture-fictional-cafe-morning-light-seat1-c0s",
+      "planAabbMm": [
+        6650.0,
+        6920.0,
+        7040.0,
+        7390.0
+      ],
+      "distanceToWholeWallBandMm": 3625.0
+    },
+    {
+      "fixtureId": "fixture-fictional-cafe-morning-light-seat1-c1n",
+      "planAabbMm": [
+        7160.0,
+        5680.0,
+        7550.0,
+        6150.0
+      ],
+      "distanceToWholeWallBandMm": 2385.0
+    },
+    {
+      "fixtureId": "fixture-fictional-cafe-morning-light-seat1-c1s",
+      "planAabbMm": [
+        7160.0,
+        6920.0,
+        7550.0,
+        7390.0
+      ],
+      "distanceToWholeWallBandMm": 3625.0
+    },
+    {
+      "fixtureId": "fixture-fictional-cafe-morning-light-seat2-t",
+      "planAabbMm": [
+        2350.0,
+        9700.0,
+        3450.0,
+        10370.0
+      ],
+      "distanceToWholeWallBandMm": 6405.0
+    },
+    {
+      "fixtureId": "fixture-fictional-cafe-morning-light-seat2-c0n",
+      "planAabbMm": [
+        2450.0,
+        9180.0,
+        2840.0,
+        9650.0
+      ],
+      "distanceToWholeWallBandMm": 5885.0
+    },
+    {
+      "fixtureId": "fixture-fictional-cafe-morning-light-seat2-c0s",
+      "planAabbMm": [
+        2450.0,
+        10420.0,
+        2840.0,
+        10890.0
+      ],
+      "distanceToWholeWallBandMm": 7125.0
+    },
+    {
+      "fixtureId": "fixture-fictional-cafe-morning-light-seat2-c1n",
+      "planAabbMm": [
+        2960.0,
+        9180.0,
+        3350.0,
+        9650.0
+      ],
+      "distanceToWholeWallBandMm": 5885.0
+    },
+    {
+      "fixtureId": "fixture-fictional-cafe-morning-light-seat2-c1s",
+      "planAabbMm": [
+        2960.0,
+        10420.0,
+        3350.0,
+        10890.0
+      ],
+      "distanceToWholeWallBandMm": 7125.0
+    },
+    {
+      "fixtureId": "fixture-fictional-cafe-morning-light-seat3-t",
+      "planAabbMm": [
+        6550.0,
+        8800.0,
+        7650.0,
+        9470.0
+      ],
+      "distanceToWholeWallBandMm": 5505.0
+    },
+    {
+      "fixtureId": "fixture-fictional-cafe-morning-light-seat3-c0n",
+      "planAabbMm": [
+        6650.0,
+        8280.0,
+        7040.0,
+        8750.0
+      ],
+      "distanceToWholeWallBandMm": 4985.0
+    },
+    {
+      "fixtureId": "fixture-fictional-cafe-morning-light-seat3-c0s",
+      "planAabbMm": [
+        6650.0,
+        9520.0,
+        7040.0,
+        9990.0
+      ],
+      "distanceToWholeWallBandMm": 6225.0
+    },
+    {
+      "fixtureId": "fixture-fictional-cafe-morning-light-seat3-c1n",
+      "planAabbMm": [
+        7160.0,
+        8280.0,
+        7550.0,
+        8750.0
+      ],
+      "distanceToWholeWallBandMm": 4985.0
+    },
+    {
+      "fixtureId": "fixture-fictional-cafe-morning-light-seat3-c1s",
+      "planAabbMm": [
+        7160.0,
+        9520.0,
+        7550.0,
+        9990.0
+      ],
+      "distanceToWholeWallBandMm": 6225.0
+    },
+    {
+      "fixtureId": "fixture-fictional-cafe-morning-light-m26",
+      "planAabbMm": [
+        400.0,
+        2400.0,
+        1004.0,
+        3000.0
+      ],
+      "distanceToWholeWallBandMm": 205.0
+    },
+    {
+      "fixtureId": "fixture-fictional-cafe-morning-light-mod2",
+      "planAabbMm": [
+        1250.0,
+        2500.0,
+        1465.0,
+        2905.0
+      ],
+      "distanceToWholeWallBandMm": 300.0
+    },
+    {
+      "fixtureId": "fixture-fictional-cafe-morning-light-cold-table-reference",
+      "planAabbMm": [
+        4750.0,
+        250.0,
+        5950.0,
+        876.0
+      ],
+      "distanceToWholeWallBandMm": 2329.0
+    },
+    {
+      "fixtureId": "fixture-fictional-cafe-morning-light-pickup-table-reference",
+      "planAabbMm": [
+        5900.0,
+        3450.0,
+        7400.0,
+        4050.0
+      ],
+      "distanceToWholeWallBandMm": 155.0
+    },
+    {
+      "fixtureId": "fixture-fictional-cafe-light-reference-kitchen-01",
+      "planAabbMm": [
+        975.0,
+        1435.0,
+        2225.0,
+        1665.0
+      ],
+      "distanceToWholeWallBandMm": 1540.0
+    },
+    {
+      "fixtureId": "fixture-fictional-cafe-light-reference-kitchen-02",
+      "planAabbMm": [
+        3875.0,
+        1435.0,
+        5125.0,
+        1665.0
+      ],
+      "distanceToWholeWallBandMm": 1540.0
+    },
+    {
+      "fixtureId": "fixture-fictional-cafe-light-reference-kitchen-03",
+      "planAabbMm": [
+        6775.0,
+        1435.0,
+        8025.0,
+        1665.0
+      ],
+      "distanceToWholeWallBandMm": 1540.0
+    },
+    {
+      "fixtureId": "fixture-fictional-cafe-light-reference-order-01",
+      "planAabbMm": [
+        1475.0,
+        4085.0,
+        2725.0,
+        4315.0
+      ],
+      "distanceToWholeWallBandMm": 790.0
+    },
+    {
+      "fixtureId": "fixture-fictional-cafe-light-reference-pickup-01",
+      "planAabbMm": [
+        6075.0,
+        4085.0,
+        7325.0,
+        4315.0
+      ],
+      "distanceToWholeWallBandMm": 790.0
+    },
+    {
+      "fixtureId": "fixture-fictional-cafe-light-reference-dining-w-01",
+      "planAabbMm": [
+        2275.0,
+        7085.0,
+        3525.0,
+        7315.0
+      ],
+      "distanceToWholeWallBandMm": 3790.0
+    },
+    {
+      "fixtureId": "fixture-fictional-cafe-light-reference-dining-w-02",
+      "planAabbMm": [
+        2275.0,
+        9785.0,
+        3525.0,
+        10015.0
+      ],
+      "distanceToWholeWallBandMm": 6490.0
+    },
+    {
+      "fixtureId": "fixture-fictional-cafe-light-reference-dining-e-01",
+      "planAabbMm": [
+        6375.0,
+        6285.0,
+        7625.0,
+        6515.0
+      ],
+      "distanceToWholeWallBandMm": 2990.0
+    },
+    {
+      "fixtureId": "fixture-fictional-cafe-light-reference-dining-e-02",
+      "planAabbMm": [
+        6375.0,
+        9085.0,
+        7625.0,
+        9315.0
+      ],
+      "distanceToWholeWallBandMm": 5790.0
+    },
+    {
+      "fixtureId": "fixture-fictional-cafe-checkout-only-reference-v1",
+      "planAabbMm": [
+        2700.0,
+        4250.0,
+        3900.0,
+        4850.0
+      ],
+      "distanceToWholeWallBandMm": 955.0
+    }
+  ],
+  "nearestFixtureDistances": [
+    {
+      "fixtureId": "fixture-fictional-cafe-morning-light-pickup-table-reference",
+      "planAabbMm": [
+        5900.0,
+        3450.0,
+        7400.0,
+        4050.0
+      ],
+      "distanceToWholeWallBandMm": 155.0
+    },
+    {
+      "fixtureId": "fixture-fictional-cafe-morning-light-prep",
+      "planAabbMm": [
+        300.0,
+        2400.0,
+        2100.0,
+        3000.0
+      ],
+      "distanceToWholeWallBandMm": 205.0
+    },
+    {
+      "fixtureId": "fixture-fictional-cafe-morning-light-m26",
+      "planAabbMm": [
+        400.0,
+        2400.0,
+        1004.0,
+        3000.0
+      ],
+      "distanceToWholeWallBandMm": 205.0
+    },
+    {
+      "fixtureId": "fixture-fictional-cafe-morning-light-mod2",
+      "planAabbMm": [
+        1250.0,
+        2500.0,
+        1465.0,
+        2905.0
+      ],
+      "distanceToWholeWallBandMm": 300.0
+    }
+  ],
+  "oneSyntheticApertureProbe": {
+    "coordinatePlanM": [
+      4.5,
+      3.25,
+      1.62
+    ],
+    "radiusM": 0.2,
+    "sideMarginMm": 1365.0,
+    "headMarginMm": 245,
+    "floorMarginMm": 1420,
+    "scope": "single synthetic sphere-vs-opening cross section only; no path, collision BVH, human or egress certification"
+  },
+  "newSolidPlanMm": [
+    [
+      0,
+      3205,
+      0,
+      2935,
+      3295,
+      2800
+    ],
+    [
+      6065,
+      3205,
+      0,
+      9000,
+      3295,
+      2800
+    ],
+    [
+      2935,
+      3205,
+      2065,
+      6065,
+      3295,
+      2800
+    ]
+  ],
+  "intentionalNewGeometry": "Opaque native header fills old upper void, legacy trim removed; visible lower clear rectangle unchanged, material white illustrative only; no claim same silhouette/operation or construction approval."
+}

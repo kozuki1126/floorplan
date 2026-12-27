@@ -1,0 +1,69 @@
+{
+  "schema": "floorplan-W5a-bounded-production-package-static-source-only-v1",
+  "status": "PURE_STATIC_NOT_RUN",
+  "originalW4aBase": {
+    "files": 1186,
+    "sha": "0b95533eb0f879491de1af2197a00f4ff76b8e3ae6973a82f11756554c2217fc",
+    "candidate": {
+      "files": 1188,
+      "sha": "d6e12afa607547eb7f845b4216b6fd7e411cc7a5d3798f0f50c2f3e80d0c0fdd"
+    },
+    "applyCheck": true
+  },
+  "currentMUGIBase": {
+    "commit": "e0afb65ea1b99a0c4a5c76aafb31dccfb875a727",
+    "tree": "fa288b9c26fe4c668ea5befe0e0ac30b8238a412",
+    "source": {
+      "files": 1188,
+      "sha": "89b40b90257bb62e54a5a7dc3648151fdfa89d15803eac79dc72d207e18a6819"
+    },
+    "data": {
+      "files": 318,
+      "sha": "7f054abdbcabb0e3f5ac7cb02081b0e17832f07088fea8a8676c894384c2b168"
+    },
+    "dist": {
+      "files": 7,
+      "sha": "416a4130d97d2ce4cfbd3cd4c27255e575394d900d711088df49eef0bf5e51c0",
+      "index": "a56dbe71cce30e253673fd944ec56a1e6ea7a8a7a579777151c9b68a5f36aa61"
+    },
+    "candidate": {
+      "files": 1190,
+      "sha": "b557678c3362f65f55e28ccb3db9a03ba48183a30eca256310189e507b91d6c5"
+    },
+    "applyCheck": true
+  },
+  "patch": {
+    "git": "9ca53f74b31ddd3fc00cdca3e3c1175cc53c1c83",
+    "sha": "6ab856c7ae819e5ed8514d2be76fc9e338de00003200740e6c460e21cbd00f9b"
+  },
+  "rows": [
+    {
+      "path": "src/lib/walkthroughProductionPackageV1.test.ts",
+      "old": null,
+      "new": "634295cd7de662546d544db39953134c0bd1344efcf8be0b186b6a39711048d3",
+      "git": "173687671968bd987415e329186530a2aa4db681"
+    },
+    {
+      "path": "src/lib/walkthroughProductionPackageV1.ts",
+      "old": null,
+      "new": "bfed2769c123783ccff9f3433b4cfbde57f306832fd4277d797dd95c5eef8574",
+      "git": "707c8dc46a4563e6f473a59a4d5b1e462d280bfb"
+    }
+  ],
+  "preregGit": "d1e3799d460d21b345cb20f38c8c14229f63a24f",
+  "sourceScope": "two new src/lib files only, pure fresh producer request identity + exact lease/source reinspection + bounded GLB/CG metadata/coordinate/hash/ZIP; no App/UI/renderer/ordinary outputs/source writes or external service/audio. Existing CG producer remains trust boundary; raw external GLB not accepted directly. Structural metadata only, no geometry quality claim.",
+  "historicalRawAudit": {
+    "include": "6d1ad9558e4e65a6e37d961ac97c493c8fa5d6fc9d616aa4c6980f1711cd5d87",
+    "omit": "4094b0b7592f003dba1073436a9981926f7d2c4018b4e2d276aa43477836d950",
+    "nativeBeforeNormalizedExact": true,
+    "uniqueReachable1212": true,
+    "levelRootDistinctFrom30ImportedDirectChildren": true,
+    "usage": "independent Python static bytes/metadata audit only, not actual pure TypeScript test or package export"
+  },
+  "testsRun": false,
+  "tsc": false,
+  "build": false,
+  "browser": false,
+  "rootWrites": false,
+  "next": "one-worker pure targeted tests incl W5 new + existing W3/CG contracts, TSC if root grant; no UI actual until W5b separate reviewed source"
+}
