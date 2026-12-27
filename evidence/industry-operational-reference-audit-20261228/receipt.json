@@ -1,0 +1,1221 @@
+{
+  "terminal": "SOURCE_REFERENCE_AUDIT_EXECUTED_NO_SOURCE_WRITES",
+  "sourcePin": {
+    "count": 1196,
+    "digest": "4b9111c3cf807cc9ebc3b43975676c5876b478aa2d7f0203b61b482eb7aaa74a",
+    "moduleSHA256": "b6a3f43233cf37b0d151ef0d46e6c84f0a418b192fe824846aa50393cfaf1c3d"
+  },
+  "sourceRefs": {
+    "MUGI": {
+      "rawSHA256": "4817aac8ebdeb3add9cfdbe627c9c5989e481426449cdad2589774adf5c223b6",
+      "sourcePath": "evidence/fictional-bakery-foodretail-20261227/bakery.project.json",
+      "routeSource": "evidence/fictional-bakery-foodretail-20261227/plans.json",
+      "routeSourceSHA256": "49aa1d696dccf34d2e49cc11db0f589f3eac3e823ba2412a4d1c246ef4a2b77b",
+      "projectId": "fictional-bakery-mugi-20261227",
+      "fixtures": 17,
+      "assets": 14,
+      "routeMetadata": {
+        "kitchen-cross": {
+          "label": "製造横断",
+          "rectMm": [
+            250,
+            1800,
+            9100,
+            1200
+          ],
+          "designMinMm": 1200
+        },
+        "kitchen-to-sales": {
+          "label": "製造から補充",
+          "rectMm": [
+            7250,
+            3000,
+            1400,
+            2300
+          ],
+          "designMinMm": 1200
+        },
+        "stock-to-display": {
+          "label": "陳列背面の補充",
+          "rectMm": [
+            450,
+            5550,
+            8200,
+            1200
+          ],
+          "designMinMm": 1200
+        },
+        "main-shop": {
+          "label": "入口から陳列",
+          "rectMm": [
+            4200,
+            7000,
+            1300,
+            5500
+          ],
+          "designMinMm": 1200
+        },
+        "cross-shop": {
+          "label": "売場横断",
+          "rectMm": [
+            1900,
+            8350,
+            5100,
+            1200
+          ],
+          "designMinMm": 1200
+        },
+        "cash-staff": {
+          "label": "レジ裏側移動参考",
+          "rectMm": [
+            7250,
+            6750,
+            1400,
+            3700
+          ],
+          "designMinMm": 1200
+        }
+      }
+    },
+    "HIBIKI": {
+      "rawSHA256": "1b7fec7027a4beaf35c559b470f0f95e8a6090404cdaffeedb02930ed58a7ddd",
+      "sourcePath": "evidence/fictional-bakery-foodretail-20261227/food-retail.project.json",
+      "routeSource": "evidence/fictional-bakery-foodretail-20261227/plans.json",
+      "routeSourceSHA256": "49aa1d696dccf34d2e49cc11db0f589f3eac3e823ba2412a4d1c246ef4a2b77b",
+      "projectId": "fictional-mini-super-hibiki-20261227",
+      "fixtures": 28,
+      "assets": 14,
+      "routeMetadata": {
+        "back-cross": {
+          "label": "搬入/保管横断",
+          "rectMm": [
+            250,
+            1650,
+            12300,
+            1200
+          ],
+          "designMinMm": 1200
+        },
+        "back-to-floor": {
+          "label": "補充出入口",
+          "rectMm": [
+            900,
+            2850,
+            1200,
+            1550
+          ],
+          "designMinMm": 1200
+        },
+        "cold-back-to-floor": {
+          "label": "冷蔵区画出入口",
+          "rectMm": [
+            10100,
+            2850,
+            1400,
+            1550
+          ],
+          "designMinMm": 1200
+        },
+        "rear-shop-cross": {
+          "label": "売場北横断",
+          "rectMm": [
+            250,
+            4650,
+            12300,
+            1200
+          ],
+          "designMinMm": 1200
+        },
+        "wood-replenish": {
+          "label": "木棚背面補充",
+          "rectMm": [
+            250,
+            6100,
+            1100,
+            5100
+          ],
+          "designMinMm": 1000
+        },
+        "west-shop": {
+          "label": "木棚と低什器の間",
+          "rectMm": [
+            2050,
+            6100,
+            1200,
+            5100
+          ],
+          "designMinMm": 1200
+        },
+        "center-shop": {
+          "label": "低什器と高什器の間",
+          "rectMm": [
+            4200,
+            6100,
+            2500,
+            5600
+          ],
+          "designMinMm": 1200
+        },
+        "east-shop": {
+          "label": "高什器と島型の間",
+          "rectMm": [
+            7800,
+            6100,
+            1100,
+            5600
+          ],
+          "designMinMm": 1000
+        },
+        "cold-front": {
+          "label": "冷蔵/冷凍前面",
+          "rectMm": [
+            10200,
+            6100,
+            1300,
+            5400
+          ],
+          "designMinMm": 1200
+        },
+        "front-cross": {
+          "label": "会計前横断",
+          "rectMm": [
+            250,
+            11800,
+            10400,
+            1200
+          ],
+          "designMinMm": 1200
+        },
+        "entry": {
+          "label": "主入口動線",
+          "rectMm": [
+            10800,
+            11400,
+            1750,
+            4800
+          ],
+          "designMinMm": 1200
+        },
+        "exit": {
+          "label": "袋詰め～出口",
+          "rectMm": [
+            3800,
+            13000,
+            1400,
+            3200
+          ],
+          "designMinMm": 1200
+        }
+      }
+    },
+    "APPAREL-ROOM-EAST": {
+      "rawSHA256": "e138b16106ad25956b171b68e42679def62fc181132a7264ff8c91e31245573d",
+      "sourcePath": "evidence/2026-12-26/proxy-badge-actual-apparel-A0-native-HOLD.zip!/actual1440-apparel-A0/apparel/1440/before.json",
+      "archiveSHA256": "d703b98a8db60ef0fe5c700a2e8e65e41a9cd96b44896d2286230cca16fb6b50",
+      "routeSource": "evidence/2026-12-25/apparel-room-east-trial-candidate/apparel-cutaway-room-east-trial.json",
+      "routeSourceSHA256": "a2f538cadb03babc71009332d5a9d94d3a96d9db2620200ba25b1f4269c346e8",
+      "projectId": "business-sample-apparel-cutaway-room-east-trial",
+      "fixtures": 17,
+      "assets": 8,
+      "routeMetadata": {
+        "route1": {
+          "label": "設計動線1",
+          "rectMm": [
+            3200,
+            3000,
+            1350,
+            6600
+          ],
+          "designMinMm": 1350,
+          "source": "設計仮定、対象区間のみ"
+        },
+        "route2": {
+          "label": "設計動線2",
+          "rectMm": [
+            6050,
+            3000,
+            1350,
+            6600
+          ],
+          "designMinMm": 1350,
+          "source": "設計仮定、対象区間のみ"
+        },
+        "room-cross": {
+          "label": "売場側横断動線",
+          "rectMm": [
+            3000,
+            2850,
+            6750,
+            1200
+          ],
+          "designMinMm": 1200,
+          "source": "上段ラック移動後の図上横断ルート、実運用未確認"
+        },
+        "room-front-cross": {
+          "label": "入口側横断動線",
+          "rectMm": [
+            3200,
+            9600,
+            4200,
+            1350
+          ],
+          "designMinMm": 1350,
+          "source": "既存縦動線2本の店内接続、外部避難未確認"
+        },
+        "room-entry": {
+          "label": "入口側の店内動線",
+          "rectMm": [
+            3700,
+            10400,
+            1350,
+            1550
+          ],
+          "designMinMm": 1350,
+          "source": "仮外周内面Y11950まで、元entryMm参考。外壁開口・外部接続未確認"
+        },
+        "fit-inner": {
+          "label": "試着室内の仮着床",
+          "rectMm": [
+            8750,
+            1450,
+            900,
+            900
+          ],
+          "designMinMm": 900,
+          "source": "着床参考のみ、実有効開口・車椅子・プライバシー未確認"
+        },
+        "fit-outer": {
+          "label": "試着室外の仮着床",
+          "rectMm": [
+            8750,
+            2450,
+            900,
+            900
+          ],
+          "designMinMm": 900,
+          "source": "横断動線へ接続、実有効開口未確認"
+        },
+        "stock-inner": {
+          "label": "収納内の仮着床",
+          "rectMm": [
+            2950,
+            1200,
+            900,
+            900
+          ],
+          "designMinMm": 900,
+          "source": "東扉内側・荷物取扱未確認"
+        },
+        "stock-outer": {
+          "label": "スタッフ東扉側仮動線",
+          "rectMm": [
+            3950,
+            1200,
+            900,
+            2850
+          ],
+          "designMinMm": 900,
+          "source": "東扉外側から横断動線へ、客との分離運用未確認"
+        }
+      }
+    }
+  },
+  "projectionResults": [
+    {
+      "query": {
+        "sample": "MUGI",
+        "openingId": "opening-fictional-bakery-mugi-20261227-replenish",
+        "hostWallId": "wall-fictional-bakery-mugi-20261227-partition",
+        "routeKey": "kitchen-to-sales",
+        "routeRectMm": [
+          7250,
+          3000,
+          1400,
+          2300
+        ],
+        "relationship": "manufacturing-to-refill route explicitly ends at partition centreline; clip to inner face",
+        "toward": "negative-normal",
+        "worldDirection": "-Y",
+        "cutTangentMm": [
+          7250,
+          8650
+        ],
+        "wallFaceNormalMm": 5230,
+        "unreservedNormalGapMm": 0,
+        "missingTangentialCoverageMm": 0,
+        "derivedDepthMmIfConnected": 2230,
+        "leafCountRaw": 1,
+        "operation": "none",
+        "request": {
+          "levelId": "level_ground",
+          "openingId": "opening-fictional-bakery-mugi-20261227-replenish",
+          "toward": "negative-normal",
+          "depthMm": 2230,
+          "basis": "nominal-opening-cut-from-wall-face"
+        },
+        "status": "QUERY_NOMINAL_SOURCE_ONLY"
+      },
+      "result": {
+        "status": "complete-reference",
+        "scope": "authored-closed-rectangle-reference-only",
+        "actualOperation": "not-assessed",
+        "snapshot": {
+          "projectId": "fictional-bakery-mugi-20261227",
+          "levelId": "level_ground",
+          "nativeVersion": 4,
+          "updatedAt": "2026-12-27T09:00:00.000Z",
+          "referenceGeometryKey": "[[[0,0],[9.6,0],[9.6,12.8],[0,12.8]],[[\"level_ground\",0,3]],[[\"wall-fictional-bakery-mugi-20261227-front\",\"level_ground\",0,12.8,9.6,12.8,0.16,3,0,\"new\"],[\"wall-fictional-bakery-mugi-20261227-left\",\"level_ground\",0,0,0,12.8,0.16,3,0,\"new\"],[\"wall-fictional-bakery-mugi-20261227-partition\",\"level_ground\",0,5.3,9.6,5.3,0.14,3,0,\"new\"],[\"wall-fictional-bakery-mugi-20261227-rear\",\"level_ground\",0,0,9.6,0,0.16,3,0,\"new\"],[\"wall-fictional-bakery-mugi-20261227-right\",\"level_ground\",9.6,0,9.6,12.8,0.16,3,0,\"new\"]],[[\"opening-fictional-bakery-mugi-20261227-entry\",\"wall-fictional-bakery-mugi-20261227-front\",\"door\",4.85,2.2,2.3,0,\"sliding\",\"left\",2,null],[\"opening-fictional-bakery-mugi-20261227-production-view\",\"wall-fictional-bakery-mugi-20261227-partition\",\"window\",2.6,3,1.4,0.95,\"fixed\",\"left\",1,null],[\"opening-fictional-bakery-mugi-20261227-replenish\",\"wall-fictional-bakery-mugi-20261227-partition\",\"passage\",7.95,1.4,2.2,0,\"none\",\"left\",1,null],[\"opening-fictional-bakery-mugi-20261227-show-left\",\"wall-fictional-bakery-mugi-20261227-front\",\"window\",1.7,2.5,2,0.45,\"fixed\",\"left\",1,null],[\"opening-fictional-bakery-mugi-20261227-show-right\",\"wall-fictional-bakery-mugi-20261227-front\",\"window\",7.9,2.5,2,0.45,\"fixed\",\"left\",1,null],[\"opening-fictional-bakery-mugi-20261227-staff-door\",\"wall-fictional-bakery-mugi-20261227-left\",\"door\",2.4,1.2,2.2,0,\"sliding\",\"left\",2,null]],[[\"fixture-fictional-bakery-mugi-20261227-blast\",\"level_ground\",0.4,0.35,0.84,0.88,1.95,0,\"new\",\"floor\",\"fujimak-frbc121eb-closed\",\"type-fixture-fictional-bakery-mugi-20261227-blast\",\"フジマック\",\"FRBC121EB\",\"blast-chiller-handleless-split-closed\",null,null,null,null,null],[\"fixture-fictional-bakery-mugi-20261227-bread-a\",\"level_ground\",0.5,7,1.2,0.6,1.5,0,\"new\",\"floor\",\"aichi-display-nkb120-back-open-box-shelf-reference\",\"type-fixture-fictional-bakery-mugi-20261227-bread-a\",\"愛知ディスプレイ製作所\",\"NKB-120\",\"shelf-back-open-two-box-sliding-storage-reference\",null,null,null,null,null],[\"fixture-fictional-bakery-mugi-20261227-bread-b\",\"level_ground\",3,7,1.2,0.6,1.5,0,\"new\",\"floor\",\"aichi-display-nkb120-back-open-box-shelf-reference\",\"type-fixture-fictional-bakery-mugi-20261227-bread-b\",\"愛知ディスプレイ製作所\",\"NKB-120\",\"shelf-back-open-two-box-sliding-storage-reference\",null,null,null,null,null],[\"fixture-fictional-bakery-mugi-20261227-bread-c\",\"level_ground\",5.5,7,1.2,0.6,1.5,0,\"new\",\"floor\",\"aichi-display-nkb120-back-open-box-shelf-reference\",\"type-fixture-fictional-bakery-mugi-20261227-bread-c\",\"愛知ディスプレイ製作所\",\"NKB-120\",\"shelf-back-open-two-box-sliding-storage-reference\",null,null,null,null,null],[\"fixture-fictional-bakery-mugi-20261227-cart-a\",\"level_ground\",0.4,3.65,0.495,0.62,1.705,0,\"new\",\"floor\",\"maruzen-mbrc620\",\"type-fixture-fictional-bakery-mugi-20261227-cart-a\",\"マルゼン\",\"MBRC-620\",\"bakery-rack-cart-empty\",null,null,null,null,null],[\"fixture-fictional-bakery-mugi-20261227-cart-b\",\"level_ground\",0.4,4.35,0.495,0.62,1.705,0,\"new\",\"floor\",\"maruzen-mbrc620\",\"type-fixture-fictional-bakery-mugi-20261227-cart-b\",\"マルゼン\",\"MBRC-620\",\"bakery-rack-cart-empty\",null,null,null,null,null],[\"fixture-fictional-bakery-mugi-20261227-cash\",\"level_ground\",7.05,10.7,1.2,0.6,1.1,180,\"new\",\"floor\",\"storeexpress-61-830-18-1-white-smalltop-open-h1100\",\"type-fixture-fictional-bakery-mugi-20261227-cash\",\"ストア・エキスプレス\",\"61-830-18-1\",\"checkout-smalltop-open-reference\",null,null,null,null,null],[\"fixture-fictional-bakery-mugi-20261227-cold\",\"level_ground\",0.5,9.4,1.2,0.45,0.8,0,\"new\",\"floor\",\"hoshizaki-rts120std\",\"type-fixture-fictional-bakery-mugi-20261227-cold\",\"ホシザキ\",\"RTS-120STD\",\"showcase-glass\",null,null,null,null,null],[\"fixture-fictional-bakery-mugi-20261227-fridge\",\"level_ground\",1.5,0.35,1.2,0.683,1.91,0,\"new\",\"floor\",\"hoshizaki-hr120bt-handle683\",\"type-fixture-fictional-bakery-mugi-20261227-fridge\",\"ホシザキ\",\"HR-120BT\",\"fridge-four-door-single-refrigerator-closed\",null,null,null,null,null],[\"fixture-fictional-bakery-mugi-20261227-ingredient-rack\",\"level_ground\",7.95,0.35,1.5,0.6,1.85,0,\"new\",\"floor\",\"tanico-tre-pr-150\",\"type-fixture-fictional-bakery-mugi-20261227-ingredient-rack\",\"タニコー\",\"TRE-PR-150\",\"shelf-open\",null,null,null,null,null],[\"fixture-fictional-bakery-mugi-20261227-mixer\",\"level_ground\",2.95,0.35,0.566,0.847,1.055,0,\"new\",\"floor\",\"aicohsha-as25c-closed\",\"type-fixture-fictional-bakery-mugi-20261227-mixer\",\"愛工舎\",\"AS25C\",\"spiral-mixer-closed-empty-reference\",null,null,null,null,null],[\"fixture-fictional-bakery-mugi-20261227-pack-aux\",\"level_ground\",8.5,10.7,0.9,0.45,0.92,180,\"new\",\"floor\",\"storeexpress-61-809-53-2-white\",\"type-fixture-fictional-bakery-mugi-20261227-pack-aux\",\"ストア・エキスプレス\",\"61-809-53-2\",\"cabinet-solid\",null,null,null,null,null],[\"fixture-fictional-bakery-mugi-20261227-prep-large\",\"level_ground\",1.65,3.65,1.8,0.6,0.85,180,\"new\",\"floor\",\"tanico-tre-wt180nb\",\"type-fixture-fictional-bakery-mugi-20261227-prep-large\",\"タニコー\",\"TRE-WT-180NB\",\"worktable-open\",null,null,null,null,null],[\"fixture-fictional-bakery-mugi-20261227-prep-mid\",\"level_ground\",4,3.65,1.5,0.6,0.85,180,\"new\",\"floor\",\"tanico-tre-wt150nb\",\"type-fixture-fictional-bakery-mugi-20261227-prep-mid\",\"タニコー\",\"TRE-WT-150NB\",\"worktable-no-backguard-removable-slat-reference\",null,null,null,null,null],[\"fixture-fictional-bakery-mugi-20261227-prep-small\",\"level_ground\",6.05,3.65,0.9,0.6,0.85,180,\"new\",\"floor\",\"tanico-tre-wt90nb\",\"type-fixture-fictional-bakery-mugi-20261227-prep-small\",\"タニコー\",\"TRE-WT-90NB\",\"worktable-no-backguard-removable-slat-reference\",null,null,null,null,null],[\"fixture-fictional-bakery-mugi-20261227-proofer\",\"level_ground\",3.8,0.35,0.77,0.68,1,0,\"new\",\"floor\",\"maruzen-mbkh4e-handle680-closed\",\"type-fixture-fictional-bakery-mugi-20261227-proofer\",\"マルゼン\",\"MBKH-4E\",\"proofer-ten-rail-closed-reference\",null,null,null,null,null],[\"fixture-fictional-bakery-mugi-20261227-sink\",\"level_ground\",6.45,0.35,1.2,0.6,0.8,0,\"new\",\"floor\",\"maruzen-bs2-126n\",\"type-fixture-fictional-bakery-mugi-20261227-sink\",\"マルゼン\",\"BS2-126N\",\"sink-double-no-backguard\",null,null,null,null,null]],[[\"type-fixture-fictional-bakery-mugi-20261227-blast\",0.84,0.88,1.95,0.9,0.1,\"builtin-fujimak-frbc121eb-closed-0.1.2-near-b723530521a9\",\"フジマック\",\"FRBC121EB\"],[\"type-fixture-fictional-bakery-mugi-20261227-bread-a\",1.2,0.6,1.5,0.9,0.1,\"builtin-aichi-display-nkb120-back-open-box-shelf-reference-0.1.1-near-a5844ca1e882\",\"愛知ディスプレイ製作所\",\"NKB-120\"],[\"type-fixture-fictional-bakery-mugi-20261227-bread-b\",1.2,0.6,1.5,0.9,0.1,\"builtin-aichi-display-nkb120-back-open-box-shelf-reference-0.1.1-near-a5844ca1e882\",\"愛知ディスプレイ製作所\",\"NKB-120\"],[\"type-fixture-fictional-bakery-mugi-20261227-bread-c\",1.2,0.6,1.5,0.9,0.1,\"builtin-aichi-display-nkb120-back-open-box-shelf-reference-0.1.1-near-a5844ca1e882\",\"愛知ディスプレイ製作所\",\"NKB-120\"],[\"type-fixture-fictional-bakery-mugi-20261227-cart-a\",0.495,0.62,1.705,0.9,0.1,\"builtin-maruzen-mbrc620-0.1.2-near-172f9c90985a\",\"マルゼン\",\"MBRC-620\"],[\"type-fixture-fictional-bakery-mugi-20261227-cart-b\",0.495,0.62,1.705,0.9,0.1,\"builtin-maruzen-mbrc620-0.1.2-near-172f9c90985a\",\"マルゼン\",\"MBRC-620\"],[\"type-fixture-fictional-bakery-mugi-20261227-cash\",1.2,0.6,1.1,0.9,0.1,\"builtin-storeexpress-61-830-18-1-white-smalltop-open-h1100-0.1.0-near-aa53d4ee1900\",\"ストア・エキスプレス\",\"61-830-18-1\"],[\"type-fixture-fictional-bakery-mugi-20261227-cold\",1.2,0.45,0.8,0.9,0.1,\"builtin-hoshizaki-rts120std-0.1.1-near-3bd7ec16ccb2\",\"ホシザキ\",\"RTS-120STD\"],[\"type-fixture-fictional-bakery-mugi-20261227-fridge\",1.2,0.683,1.91,0.9,0.1,\"builtin-hoshizaki-hr120bt-handle683-0.1.0-near-53735430e539\",\"ホシザキ\",\"HR-120BT\"],[\"type-fixture-fictional-bakery-mugi-20261227-ingredient-rack\",1.5,0.6,1.85,0.9,0.1,\"builtin-tanico-tre-pr-150-0.1.0-near-cd173f5ecf9c\",\"タニコー\",\"TRE-PR-150\"],[\"type-fixture-fictional-bakery-mugi-20261227-mixer\",0.566,0.847,1.055,0.9,0.1,\"builtin-aicohsha-as25c-closed-0.1.2-near-e14909a9c087\",\"愛工舎\",\"AS25C\"],[\"type-fixture-fictional-bakery-mugi-20261227-pack-aux\",0.9,0.45,0.92,0.9,0.1,\"builtin-storeexpress-61-809-53-2-white-0.1.0-near-0ac46a5af954\",\"ストア・エキスプレス\",\"61-809-53-2\"],[\"type-fixture-fictional-bakery-mugi-20261227-prep-large\",1.8,0.6,0.85,0.9,0.1,\"builtin-tanico-tre-wt180nb-0.1.0-near-6da7a17a2970\",\"タニコー\",\"TRE-WT-180NB\"],[\"type-fixture-fictional-bakery-mugi-20261227-prep-mid\",1.5,0.6,0.85,0.9,0.1,\"builtin-tanico-tre-wt150nb-0.1.0-near-3e21cdca239a\",\"タニコー\",\"TRE-WT-150NB\"],[\"type-fixture-fictional-bakery-mugi-20261227-prep-small\",0.9,0.6,0.85,0.9,0.1,\"builtin-tanico-tre-wt90nb-0.1.0-near-0d9cbbe8d6eb\",\"タニコー\",\"TRE-WT-90NB\"],[\"type-fixture-fictional-bakery-mugi-20261227-proofer\",0.77,0.68,1,0.9,0.1,\"builtin-maruzen-mbkh4e-handle680-closed-0.1.2-near-887f7805105d\",\"マルゼン\",\"MBKH-4E\"],[\"type-fixture-fictional-bakery-mugi-20261227-sink\",1.2,0.6,0.8,0.9,0.1,\"builtin-maruzen-bs2-126n-0.1.1-near-53d8110509d3\",\"マルゼン\",\"BS2-126N\"]],[[\"builtin-aichi-display-nkb120-back-open-box-shelf-reference-0.1.1-near-a5844ca1e882\",\"builtin:aichi-display-nkb120-back-open-box-shelf-reference-0.1.1-near-a5844ca1e882\",63396,\"model/gltf-binary\"],[\"builtin-aicohsha-as25c-closed-0.1.2-near-e14909a9c087\",\"builtin:aicohsha-as25c-closed-0.1.2-near-e14909a9c087\",110184,\"model/gltf-binary\"],[\"builtin-fujimak-frbc121eb-closed-0.1.2-near-b723530521a9\",\"builtin:fujimak-frbc121eb-closed-0.1.2-near-b723530521a9\",174120,\"model/gltf-binary\"],[\"builtin-hoshizaki-hr120bt-handle683-0.1.0-near-53735430e539\",\"builtin:hoshizaki-hr120bt-handle683-0.1.0-near-53735430e539\",118700,\"model/gltf-binary\"],[\"builtin-hoshizaki-rts120std-0.1.1-near-3bd7ec16ccb2\",\"builtin:hoshizaki-rts120std-0.1.1-near-3bd7ec16ccb2\",349308,\"model/gltf-binary\"],[\"builtin-maruzen-bs2-126n-0.1.1-near-53d8110509d3\",\"builtin:maruzen-bs2-126n-0.1.1-near-53d8110509d3\",173480,\"model/gltf-binary\"],[\"builtin-maruzen-mbkh4e-handle680-closed-0.1.2-near-887f7805105d\",\"builtin:maruzen-mbkh4e-handle680-closed-0.1.2-near-887f7805105d\",84432,\"model/gltf-binary\"],[\"builtin-maruzen-mbrc620-0.1.2-near-172f9c90985a\",\"builtin:maruzen-mbrc620-0.1.2-near-172f9c90985a\",169060,\"model/gltf-binary\"],[\"builtin-storeexpress-61-809-53-2-white-0.1.0-near-0ac46a5af954\",\"builtin:storeexpress-61-809-53-2-white-0.1.0-near-0ac46a5af954\",147636,\"model/gltf-binary\"],[\"builtin-storeexpress-61-830-18-1-white-smalltop-open-h1100-0.1.0-near-aa53d4ee1900\",\"builtin:storeexpress-61-830-18-1-white-smalltop-open-h1100-0.1.0-near-aa53d4ee1900\",85952,\"model/gltf-binary\"],[\"builtin-tanico-tre-pr-150-0.1.0-near-cd173f5ecf9c\",\"builtin:tanico-tre-pr-150-0.1.0-near-cd173f5ecf9c\",338364,\"model/gltf-binary\"],[\"builtin-tanico-tre-wt150nb-0.1.0-near-3e21cdca239a\",\"builtin:tanico-tre-wt150nb-0.1.0-near-3e21cdca239a\",70140,\"model/gltf-binary\"],[\"builtin-tanico-tre-wt180nb-0.1.0-near-6da7a17a2970\",\"builtin:tanico-tre-wt180nb-0.1.0-near-6da7a17a2970\",189684,\"model/gltf-binary\"],[\"builtin-tanico-tre-wt90nb-0.1.0-near-0d9cbbe8d6eb\",\"builtin:tanico-tre-wt90nb-0.1.0-near-0d9cbbe8d6eb\",63680,\"model/gltf-binary\"]]]"
+        },
+        "opening": {
+          "id": "opening-fictional-bakery-mugi-20261227-replenish",
+          "hostWallId": "wall-fictional-bakery-mugi-20261227-partition",
+          "nominalWidthMm": 1400,
+          "heightMm": 2200,
+          "sillFlMm": 0,
+          "toward": "negative-normal",
+          "depthMm": 2230
+        },
+        "projectionMm": {
+          "minX": 7250,
+          "minY": 3000,
+          "maxX": 8650,
+          "maxY": 5230
+        },
+        "evaluatedFixtureIds": [
+          "fixture-fictional-bakery-mugi-20261227-blast",
+          "fixture-fictional-bakery-mugi-20261227-bread-a",
+          "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "fixture-fictional-bakery-mugi-20261227-cart-a",
+          "fixture-fictional-bakery-mugi-20261227-cart-b",
+          "fixture-fictional-bakery-mugi-20261227-cash",
+          "fixture-fictional-bakery-mugi-20261227-cold",
+          "fixture-fictional-bakery-mugi-20261227-fridge",
+          "fixture-fictional-bakery-mugi-20261227-ingredient-rack",
+          "fixture-fictional-bakery-mugi-20261227-mixer",
+          "fixture-fictional-bakery-mugi-20261227-pack-aux",
+          "fixture-fictional-bakery-mugi-20261227-prep-large",
+          "fixture-fictional-bakery-mugi-20261227-prep-mid",
+          "fixture-fictional-bakery-mugi-20261227-prep-small",
+          "fixture-fictional-bakery-mugi-20261227-proofer",
+          "fixture-fictional-bakery-mugi-20261227-sink"
+        ],
+        "excludedDemolitionFixtureIds": [],
+        "unknownFixtures": [],
+        "hits": [],
+        "knownIntersectionUnion": {
+          "mm2": 0,
+          "m2": 0,
+          "exactMm2": "0",
+          "exactM2": "0",
+          "exactGridArea": "0"
+        },
+        "knownIntersectionSum": {
+          "mm2": 0,
+          "m2": 0,
+          "exactMm2": "0",
+          "exactM2": "0",
+          "exactGridArea": "0"
+        }
+      }
+    },
+    {
+      "query": {
+        "sample": "HIBIKI",
+        "openingId": "opening-fictional-mini-super-hibiki-20261227-refill",
+        "hostWallId": "wall-fictional-mini-super-hibiki-20261227-partition",
+        "routeKey": "back-to-floor",
+        "routeRectMm": [
+          900,
+          2850,
+          1200,
+          1550
+        ],
+        "relationship": "explicit replenishment route ends at partition centreline",
+        "toward": "negative-normal",
+        "worldDirection": "-Y",
+        "cutTangentMm": [
+          900,
+          2100
+        ],
+        "wallFaceNormalMm": 4330,
+        "unreservedNormalGapMm": 0,
+        "missingTangentialCoverageMm": 0,
+        "derivedDepthMmIfConnected": 1480,
+        "leafCountRaw": 1,
+        "operation": "none",
+        "request": {
+          "levelId": "level_ground",
+          "openingId": "opening-fictional-mini-super-hibiki-20261227-refill",
+          "toward": "negative-normal",
+          "depthMm": 1480,
+          "basis": "nominal-opening-cut-from-wall-face"
+        },
+        "status": "QUERY_NOMINAL_SOURCE_ONLY"
+      },
+      "result": {
+        "status": "complete-reference",
+        "scope": "authored-closed-rectangle-reference-only",
+        "actualOperation": "not-assessed",
+        "snapshot": {
+          "projectId": "fictional-mini-super-hibiki-20261227",
+          "levelId": "level_ground",
+          "nativeVersion": 4,
+          "updatedAt": "2026-12-27T09:00:00.000Z",
+          "referenceGeometryKey": "[[[0,0],[12.8,0],[12.8,16.4],[0,16.4]],[[\"level_ground\",0,3.3]],[[\"wall-fictional-mini-super-hibiki-20261227-front\",\"level_ground\",0,16.4,12.8,16.4,0.16,3.3,0,\"new\"],[\"wall-fictional-mini-super-hibiki-20261227-left\",\"level_ground\",0,0,0,16.4,0.16,3.3,0,\"new\"],[\"wall-fictional-mini-super-hibiki-20261227-partition\",\"level_ground\",0,4.4,12.8,4.4,0.14,3.3,0,\"new\"],[\"wall-fictional-mini-super-hibiki-20261227-rear\",\"level_ground\",0,0,12.8,0,0.16,3.3,0,\"new\"],[\"wall-fictional-mini-super-hibiki-20261227-right\",\"level_ground\",12.8,0,12.8,16.4,0.16,3.3,0,\"new\"]],[[\"opening-fictional-mini-super-hibiki-20261227-cold-refill\",\"wall-fictional-mini-super-hibiki-20261227-partition\",\"passage\",10.8,1.4,2.3,0,\"none\",\"left\",1,null],[\"opening-fictional-mini-super-hibiki-20261227-entry\",\"wall-fictional-mini-super-hibiki-20261227-front\",\"door\",11.55,2,2.4,0,\"sliding\",\"left\",2,null],[\"opening-fictional-mini-super-hibiki-20261227-exit\",\"wall-fictional-mini-super-hibiki-20261227-front\",\"door\",4.6,1.8,2.3,0,\"sliding\",\"left\",2,null],[\"opening-fictional-mini-super-hibiki-20261227-receiving\",\"wall-fictional-mini-super-hibiki-20261227-left\",\"door\",2.25,1.6,2.3,0,\"sliding\",\"left\",2,null],[\"opening-fictional-mini-super-hibiki-20261227-refill\",\"wall-fictional-mini-super-hibiki-20261227-partition\",\"passage\",1.5,1.2,2.3,0,\"none\",\"left\",1,null],[\"opening-fictional-mini-super-hibiki-20261227-show-center\",\"wall-fictional-mini-super-hibiki-20261227-front\",\"window\",7.5,3.2,2,0.45,\"fixed\",\"left\",1,null],[\"opening-fictional-mini-super-hibiki-20261227-show-left\",\"wall-fictional-mini-super-hibiki-20261227-front\",\"window\",1.55,2.2,2,0.45,\"fixed\",\"left\",1,null]],[[\"fixture-fictional-mini-super-hibiki-20261227-bag-aux-1\",\"level_ground\",1.4,14.5,0.9,0.45,0.92,0,\"new\",\"floor\",\"storeexpress-61-809-53-2-white\",\"type-fixture-fictional-mini-super-hibiki-20261227-bag-aux-1\",\"ストア・エキスプレス\",\"61-809-53-2\",\"cabinet-solid\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-bag-aux-2\",\"level_ground\",2.5,14.5,0.9,0.45,0.92,0,\"new\",\"floor\",\"storeexpress-61-809-53-2-white\",\"type-fixture-fictional-mini-super-hibiki-20261227-bag-aux-2\",\"ストア・エキスプレス\",\"61-809-53-2\",\"cabinet-solid\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-cage-a\",\"level_ground\",0.4,0.35,0.857,0.656,1.7,0,\"new\",\"floor\",\"makitech-mpr3-c-cage-8576561700-reference\",\"type-fixture-fictional-mini-super-hibiki-20261227-cage-a\",\"株式会社マキテック\",\"MPR-3\",\"rollbox-cage-deployed-closed-bar-reference\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-cage-b\",\"level_ground\",4.3,3.1,0.857,0.656,1.7,0,\"new\",\"floor\",\"makitech-mpr3-c-cage-8576561700-reference\",\"type-fixture-fictional-mini-super-hibiki-20261227-cage-b\",\"株式会社マキテック\",\"MPR-3\",\"rollbox-cage-deployed-closed-bar-reference\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-cash-1\",\"level_ground\",7.2,14.2,1.2,0.6,0.91,180,\"new\",\"floor\",\"storeexpress-61-838-6-1-black-flat-open-h910-reference\",\"type-fixture-fictional-mini-super-hibiki-20261227-cash-1\",\"ストア・エキスプレス\",\"61-838-6-1\",\"checkout-flat-open-storage-reference\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-cash-2\",\"level_ground\",9.4,14.2,1.2,0.6,0.91,180,\"new\",\"floor\",\"storeexpress-61-838-6-1-black-flat-open-h910-reference\",\"type-fixture-fictional-mini-super-hibiki-20261227-cash-2\",\"ストア・エキスプレス\",\"61-838-6-1\",\"checkout-flat-open-storage-reference\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-chilled-1\",\"level_ground\",11.605,7.645,0.89,0.6,1.5,90,\"new\",\"floor\",\"panasonic-sar350tvc-open-three-shelf-glass-sides\",\"type-fixture-fictional-mini-super-hibiki-20261227-chilled-1\",\"パナソニック\",\"SAR-350TVC\",\"refrigerated-open-three-shelf-glass-sides-reference\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-chilled-2\",\"level_ground\",11.605,9.145,0.89,0.6,1.5,90,\"new\",\"floor\",\"panasonic-sar350tvc-open-three-shelf-glass-sides\",\"type-fixture-fictional-mini-super-hibiki-20261227-chilled-2\",\"パナソニック\",\"SAR-350TVC\",\"refrigerated-open-three-shelf-glass-sides-reference\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-freezer-back\",\"level_ground\",5.2,0.35,1.104,0.743,0.852,0,\"new\",\"floor\",\"jcm-jcmc310-closed\",\"type-fixture-fictional-mini-super-hibiki-20261227-freezer-back\",\"JCM\",\"JCMC-310\",\"chest-freezer-lid-closed\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-freezer-shop\",\"level_ground\",11.72075,6.22925,0.602,0.7435,1.5,90,\"new\",\"floor\",\"galilei-mrs060fwsr2-15-closed-rear7435-reference\",\"type-fixture-fictional-mini-super-hibiki-20261227-freezer-shop\",\"フクシマガリレイ株式会社\",\"MRS-060FWSR2-15\",\"freezer-single-glass-door-six-shelf-closed-reference\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-fridge-back\",\"level_ground\",6.65,0.35,1.2,0.683,1.91,0,\"new\",\"floor\",\"hoshizaki-hr120bt-handle683\",\"type-fixture-fictional-mini-super-hibiki-20261227-fridge-back\",\"ホシザキ\",\"HR-120BT\",\"fridge-four-door-single-refrigerator-closed\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-high-1\",\"level_ground\",6.875,6.125,0.926,0.876,1.65,90,\"new\",\"floor\",\"storeexpress-61-651-3-4-black-net-double\",\"type-fixture-fictional-mini-super-hibiki-20261227-high-1\",\"ストア・エキスプレス\",\"61-651-3-4\",\"gondola-double-net-empty-static\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-high-2\",\"level_ground\",6.875,7.375,0.926,0.876,1.65,90,\"new\",\"floor\",\"storeexpress-61-651-3-4-black-net-double\",\"type-fixture-fictional-mini-super-hibiki-20261227-high-2\",\"ストア・エキスプレス\",\"61-651-3-4\",\"gondola-double-net-empty-static\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-high-3\",\"level_ground\",6.875,8.625,0.926,0.876,1.65,90,\"new\",\"floor\",\"storeexpress-61-651-3-4-black-net-double\",\"type-fixture-fictional-mini-super-hibiki-20261227-high-3\",\"ストア・エキスプレス\",\"61-651-3-4\",\"gondola-double-net-empty-static\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-high-4\",\"level_ground\",6.875,9.875,0.926,0.876,1.65,90,\"new\",\"floor\",\"storeexpress-61-651-3-4-black-net-double\",\"type-fixture-fictional-mini-super-hibiki-20261227-high-4\",\"ストア・エキスプレス\",\"61-651-3-4\",\"gondola-double-net-empty-static\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-island-1\",\"level_ground\",9,8.1,1.17,0.87,0.83,0,\"new\",\"floor\",\"panasonic-sar-es120fu-open-glass\",\"type-fixture-fictional-mini-super-hibiki-20261227-island-1\",\"パナソニック\",\"SAR-ES120FU\",\"showcase-island-open-glass\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-island-2\",\"level_ground\",9,10,1.17,0.87,0.83,0,\"new\",\"floor\",\"panasonic-sar-es120fu-open-glass\",\"type-fixture-fictional-mini-super-hibiki-20261227-island-2\",\"パナソニック\",\"SAR-ES120FU\",\"showcase-island-open-glass\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-low-1\",\"level_ground\",3.075,6.275,1.226,0.876,1.2,90,\"new\",\"floor\",\"storeexpress-61-535-29-1-black-board-double\",\"type-fixture-fictional-mini-super-hibiki-20261227-low-1\",\"ストア・エキスプレス\",\"61-535-29-1\",\"gondola-double-board-empty-static\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-low-2\",\"level_ground\",3.075,7.725,1.226,0.876,1.2,90,\"new\",\"floor\",\"storeexpress-61-535-29-1-black-board-double\",\"type-fixture-fictional-mini-super-hibiki-20261227-low-2\",\"ストア・エキスプレス\",\"61-535-29-1\",\"gondola-double-board-empty-static\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-low-3\",\"level_ground\",3.075,9.175,1.226,0.876,1.2,90,\"new\",\"floor\",\"storeexpress-61-535-29-1-black-board-double\",\"type-fixture-fictional-mini-super-hibiki-20261227-low-3\",\"ストア・エキスプレス\",\"61-535-29-1\",\"gondola-double-board-empty-static\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-low-4\",\"level_ground\",3.075,10.625,1.226,0.876,1.2,90,\"new\",\"floor\",\"storeexpress-61-535-29-1-black-board-double\",\"type-fixture-fictional-mini-super-hibiki-20261227-low-4\",\"ストア・エキスプレス\",\"61-535-29-1\",\"gondola-double-board-empty-static\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-prep\",\"level_ground\",8.2,0.35,1.5,0.6,0.85,0,\"new\",\"floor\",\"tanico-tre-wt150nb\",\"type-fixture-fictional-mini-super-hibiki-20261227-prep\",\"タニコー\",\"TRE-WT-150NB\",\"worktable-no-backguard-removable-slat-reference\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-sink\",\"level_ground\",10.05,0.35,1.2,0.6,0.8,0,\"new\",\"floor\",\"maruzen-bs2-126n\",\"type-fixture-fictional-mini-super-hibiki-20261227-sink\",\"マルゼン\",\"BS2-126N\",\"sink-double-no-backguard\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-stock-a\",\"level_ground\",1.6,0.35,1.5,0.6,1.85,0,\"new\",\"floor\",\"tanico-tre-pr-150\",\"type-fixture-fictional-mini-super-hibiki-20261227-stock-a\",\"タニコー\",\"TRE-PR-150\",\"shelf-open\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-stock-b\",\"level_ground\",3.35,0.35,1.5,0.6,1.85,0,\"new\",\"floor\",\"tanico-tre-pr-150\",\"type-fixture-fictional-mini-super-hibiki-20261227-stock-b\",\"タニコー\",\"TRE-PR-150\",\"shelf-open\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-wood-1\",\"level_ground\",1.15,6.6,1.2,0.6,1.5,270,\"new\",\"floor\",\"aichi-display-nkb120-back-open-box-shelf-reference\",\"type-fixture-fictional-mini-super-hibiki-20261227-wood-1\",\"愛知ディスプレイ製作所\",\"NKB-120\",\"shelf-back-open-two-box-sliding-storage-reference\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-wood-2\",\"level_ground\",1.15,8.4,1.2,0.6,1.5,270,\"new\",\"floor\",\"aichi-display-nkb120-back-open-box-shelf-reference\",\"type-fixture-fictional-mini-super-hibiki-20261227-wood-2\",\"愛知ディスプレイ製作所\",\"NKB-120\",\"shelf-back-open-two-box-sliding-storage-reference\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-wood-3\",\"level_ground\",1.15,10.2,1.2,0.6,1.5,270,\"new\",\"floor\",\"aichi-display-nkb120-back-open-box-shelf-reference\",\"type-fixture-fictional-mini-super-hibiki-20261227-wood-3\",\"愛知ディスプレイ製作所\",\"NKB-120\",\"shelf-back-open-two-box-sliding-storage-reference\",null,null,null,null,null]],[[\"type-fixture-fictional-mini-super-hibiki-20261227-bag-aux-1\",0.9,0.45,0.92,0.9,0.1,\"builtin-storeexpress-61-809-53-2-white-0.1.0-near-0ac46a5af954\",\"ストア・エキスプレス\",\"61-809-53-2\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-bag-aux-2\",0.9,0.45,0.92,0.9,0.1,\"builtin-storeexpress-61-809-53-2-white-0.1.0-near-0ac46a5af954\",\"ストア・エキスプレス\",\"61-809-53-2\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-cage-a\",0.857,0.656,1.7,0.9,0.1,\"builtin-makitech-mpr3-c-cage-8576561700-reference-0.1.1-near-f58200791ab4\",\"株式会社マキテック\",\"MPR-3\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-cage-b\",0.857,0.656,1.7,0.9,0.1,\"builtin-makitech-mpr3-c-cage-8576561700-reference-0.1.1-near-f58200791ab4\",\"株式会社マキテック\",\"MPR-3\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-cash-1\",1.2,0.6,0.91,0.9,0.1,\"builtin-storeexpress-61-838-6-1-black-flat-open-h910-reference-0.1.2-near-dde04b95c22b\",\"ストア・エキスプレス\",\"61-838-6-1\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-cash-2\",1.2,0.6,0.91,0.9,0.1,\"builtin-storeexpress-61-838-6-1-black-flat-open-h910-reference-0.1.2-near-dde04b95c22b\",\"ストア・エキスプレス\",\"61-838-6-1\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-chilled-1\",0.89,0.6,1.5,0.9,0.1,\"builtin-panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c\",\"パナソニック\",\"SAR-350TVC\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-chilled-2\",0.89,0.6,1.5,0.9,0.1,\"builtin-panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c\",\"パナソニック\",\"SAR-350TVC\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-freezer-back\",1.104,0.743,0.852,0.9,0.1,\"builtin-jcm-jcmc310-closed-0.1.2-near-2cfcdfe81d7f\",\"JCM\",\"JCMC-310\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-freezer-shop\",0.602,0.7435,1.5,0.9,0.1,\"builtin-galilei-mrs060fwsr2-15-closed-rear7435-reference-0.1.0-near-c2494bf24e7d\",\"フクシマガリレイ株式会社\",\"MRS-060FWSR2-15\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-fridge-back\",1.2,0.683,1.91,0.9,0.1,\"builtin-hoshizaki-hr120bt-handle683-0.1.0-near-53735430e539\",\"ホシザキ\",\"HR-120BT\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-high-1\",0.926,0.876,1.65,0.9,0.1,\"builtin-storeexpress-61-651-3-4-black-net-double-0.1.0-near-efc53dee714c\",\"ストア・エキスプレス\",\"61-651-3-4\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-high-2\",0.926,0.876,1.65,0.9,0.1,\"builtin-storeexpress-61-651-3-4-black-net-double-0.1.0-near-efc53dee714c\",\"ストア・エキスプレス\",\"61-651-3-4\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-high-3\",0.926,0.876,1.65,0.9,0.1,\"builtin-storeexpress-61-651-3-4-black-net-double-0.1.0-near-efc53dee714c\",\"ストア・エキスプレス\",\"61-651-3-4\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-high-4\",0.926,0.876,1.65,0.9,0.1,\"builtin-storeexpress-61-651-3-4-black-net-double-0.1.0-near-efc53dee714c\",\"ストア・エキスプレス\",\"61-651-3-4\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-island-1\",1.17,0.87,0.83,0.9,0.1,\"builtin-panasonic-sar-es120fu-open-glass-0.1.2-near-f69eec6328e1\",\"パナソニック\",\"SAR-ES120FU\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-island-2\",1.17,0.87,0.83,0.9,0.1,\"builtin-panasonic-sar-es120fu-open-glass-0.1.2-near-f69eec6328e1\",\"パナソニック\",\"SAR-ES120FU\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-low-1\",1.226,0.876,1.2,0.9,0.1,\"builtin-storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc\",\"ストア・エキスプレス\",\"61-535-29-1\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-low-2\",1.226,0.876,1.2,0.9,0.1,\"builtin-storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc\",\"ストア・エキスプレス\",\"61-535-29-1\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-low-3\",1.226,0.876,1.2,0.9,0.1,\"builtin-storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc\",\"ストア・エキスプレス\",\"61-535-29-1\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-low-4\",1.226,0.876,1.2,0.9,0.1,\"builtin-storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc\",\"ストア・エキスプレス\",\"61-535-29-1\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-prep\",1.5,0.6,0.85,0.9,0.1,\"builtin-tanico-tre-wt150nb-0.1.0-near-3e21cdca239a\",\"タニコー\",\"TRE-WT-150NB\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-sink\",1.2,0.6,0.8,0.9,0.1,\"builtin-maruzen-bs2-126n-0.1.1-near-53d8110509d3\",\"マルゼン\",\"BS2-126N\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-stock-a\",1.5,0.6,1.85,0.9,0.1,\"builtin-tanico-tre-pr-150-0.1.0-near-cd173f5ecf9c\",\"タニコー\",\"TRE-PR-150\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-stock-b\",1.5,0.6,1.85,0.9,0.1,\"builtin-tanico-tre-pr-150-0.1.0-near-cd173f5ecf9c\",\"タニコー\",\"TRE-PR-150\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-wood-1\",1.2,0.6,1.5,0.9,0.1,\"builtin-aichi-display-nkb120-back-open-box-shelf-reference-0.1.1-near-a5844ca1e882\",\"愛知ディスプレイ製作所\",\"NKB-120\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-wood-2\",1.2,0.6,1.5,0.9,0.1,\"builtin-aichi-display-nkb120-back-open-box-shelf-reference-0.1.1-near-a5844ca1e882\",\"愛知ディスプレイ製作所\",\"NKB-120\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-wood-3\",1.2,0.6,1.5,0.9,0.1,\"builtin-aichi-display-nkb120-back-open-box-shelf-reference-0.1.1-near-a5844ca1e882\",\"愛知ディスプレイ製作所\",\"NKB-120\"]],[[\"builtin-aichi-display-nkb120-back-open-box-shelf-reference-0.1.1-near-a5844ca1e882\",\"builtin:aichi-display-nkb120-back-open-box-shelf-reference-0.1.1-near-a5844ca1e882\",63396,\"model/gltf-binary\"],[\"builtin-galilei-mrs060fwsr2-15-closed-rear7435-reference-0.1.0-near-c2494bf24e7d\",\"builtin:galilei-mrs060fwsr2-15-closed-rear7435-reference-0.1.0-near-c2494bf24e7d\",41032,\"model/gltf-binary\"],[\"builtin-hoshizaki-hr120bt-handle683-0.1.0-near-53735430e539\",\"builtin:hoshizaki-hr120bt-handle683-0.1.0-near-53735430e539\",118700,\"model/gltf-binary\"],[\"builtin-jcm-jcmc310-closed-0.1.2-near-2cfcdfe81d7f\",\"builtin:jcm-jcmc310-closed-0.1.2-near-2cfcdfe81d7f\",71868,\"model/gltf-binary\"],[\"builtin-makitech-mpr3-c-cage-8576561700-reference-0.1.1-near-f58200791ab4\",\"builtin:makitech-mpr3-c-cage-8576561700-reference-0.1.1-near-f58200791ab4\",216688,\"model/gltf-binary\"],[\"builtin-maruzen-bs2-126n-0.1.1-near-53d8110509d3\",\"builtin:maruzen-bs2-126n-0.1.1-near-53d8110509d3\",173480,\"model/gltf-binary\"],[\"builtin-panasonic-sar-es120fu-open-glass-0.1.2-near-f69eec6328e1\",\"builtin:panasonic-sar-es120fu-open-glass-0.1.2-near-f69eec6328e1\",155608,\"model/gltf-binary\"],[\"builtin-panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c\",\"builtin:panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c\",66852,\"model/gltf-binary\"],[\"builtin-storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc\",\"builtin:storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc\",61876,\"model/gltf-binary\"],[\"builtin-storeexpress-61-651-3-4-black-net-double-0.1.0-near-efc53dee714c\",\"builtin:storeexpress-61-651-3-4-black-net-double-0.1.0-near-efc53dee714c\",81440,\"model/gltf-binary\"],[\"builtin-storeexpress-61-809-53-2-white-0.1.0-near-0ac46a5af954\",\"builtin:storeexpress-61-809-53-2-white-0.1.0-near-0ac46a5af954\",147636,\"model/gltf-binary\"],[\"builtin-storeexpress-61-838-6-1-black-flat-open-h910-reference-0.1.2-near-dde04b95c22b\",\"builtin:storeexpress-61-838-6-1-black-flat-open-h910-reference-0.1.2-near-dde04b95c22b\",43716,\"model/gltf-binary\"],[\"builtin-tanico-tre-pr-150-0.1.0-near-cd173f5ecf9c\",\"builtin:tanico-tre-pr-150-0.1.0-near-cd173f5ecf9c\",338364,\"model/gltf-binary\"],[\"builtin-tanico-tre-wt150nb-0.1.0-near-3e21cdca239a\",\"builtin:tanico-tre-wt150nb-0.1.0-near-3e21cdca239a\",70140,\"model/gltf-binary\"]]]"
+        },
+        "opening": {
+          "id": "opening-fictional-mini-super-hibiki-20261227-refill",
+          "hostWallId": "wall-fictional-mini-super-hibiki-20261227-partition",
+          "nominalWidthMm": 1200,
+          "heightMm": 2300,
+          "sillFlMm": 0,
+          "toward": "negative-normal",
+          "depthMm": 1480
+        },
+        "projectionMm": {
+          "minX": 900,
+          "minY": 2850,
+          "maxX": 2100,
+          "maxY": 4330
+        },
+        "evaluatedFixtureIds": [
+          "fixture-fictional-mini-super-hibiki-20261227-bag-aux-1",
+          "fixture-fictional-mini-super-hibiki-20261227-bag-aux-2",
+          "fixture-fictional-mini-super-hibiki-20261227-cage-a",
+          "fixture-fictional-mini-super-hibiki-20261227-cage-b",
+          "fixture-fictional-mini-super-hibiki-20261227-cash-1",
+          "fixture-fictional-mini-super-hibiki-20261227-cash-2",
+          "fixture-fictional-mini-super-hibiki-20261227-chilled-1",
+          "fixture-fictional-mini-super-hibiki-20261227-chilled-2",
+          "fixture-fictional-mini-super-hibiki-20261227-freezer-back",
+          "fixture-fictional-mini-super-hibiki-20261227-freezer-shop",
+          "fixture-fictional-mini-super-hibiki-20261227-fridge-back",
+          "fixture-fictional-mini-super-hibiki-20261227-high-1",
+          "fixture-fictional-mini-super-hibiki-20261227-high-2",
+          "fixture-fictional-mini-super-hibiki-20261227-high-3",
+          "fixture-fictional-mini-super-hibiki-20261227-high-4",
+          "fixture-fictional-mini-super-hibiki-20261227-island-1",
+          "fixture-fictional-mini-super-hibiki-20261227-island-2",
+          "fixture-fictional-mini-super-hibiki-20261227-low-1",
+          "fixture-fictional-mini-super-hibiki-20261227-low-2",
+          "fixture-fictional-mini-super-hibiki-20261227-low-3",
+          "fixture-fictional-mini-super-hibiki-20261227-low-4",
+          "fixture-fictional-mini-super-hibiki-20261227-prep",
+          "fixture-fictional-mini-super-hibiki-20261227-sink",
+          "fixture-fictional-mini-super-hibiki-20261227-stock-a",
+          "fixture-fictional-mini-super-hibiki-20261227-stock-b",
+          "fixture-fictional-mini-super-hibiki-20261227-wood-1",
+          "fixture-fictional-mini-super-hibiki-20261227-wood-2",
+          "fixture-fictional-mini-super-hibiki-20261227-wood-3"
+        ],
+        "excludedDemolitionFixtureIds": [],
+        "unknownFixtures": [],
+        "hits": [],
+        "knownIntersectionUnion": {
+          "mm2": 0,
+          "m2": 0,
+          "exactMm2": "0",
+          "exactM2": "0",
+          "exactGridArea": "0"
+        },
+        "knownIntersectionSum": {
+          "mm2": 0,
+          "m2": 0,
+          "exactMm2": "0",
+          "exactM2": "0",
+          "exactGridArea": "0"
+        }
+      }
+    },
+    {
+      "query": {
+        "sample": "HIBIKI",
+        "openingId": "opening-fictional-mini-super-hibiki-20261227-cold-refill",
+        "hostWallId": "wall-fictional-mini-super-hibiki-20261227-partition",
+        "routeKey": "cold-back-to-floor",
+        "routeRectMm": [
+          10100,
+          2850,
+          1400,
+          1550
+        ],
+        "relationship": "explicit cold replenishment route ends at partition centreline",
+        "toward": "negative-normal",
+        "worldDirection": "-Y",
+        "cutTangentMm": [
+          10100,
+          11500
+        ],
+        "wallFaceNormalMm": 4330,
+        "unreservedNormalGapMm": 0,
+        "missingTangentialCoverageMm": 0,
+        "derivedDepthMmIfConnected": 1480,
+        "leafCountRaw": 1,
+        "operation": "none",
+        "request": {
+          "levelId": "level_ground",
+          "openingId": "opening-fictional-mini-super-hibiki-20261227-cold-refill",
+          "toward": "negative-normal",
+          "depthMm": 1480,
+          "basis": "nominal-opening-cut-from-wall-face"
+        },
+        "status": "QUERY_NOMINAL_SOURCE_ONLY"
+      },
+      "result": {
+        "status": "complete-reference",
+        "scope": "authored-closed-rectangle-reference-only",
+        "actualOperation": "not-assessed",
+        "snapshot": {
+          "projectId": "fictional-mini-super-hibiki-20261227",
+          "levelId": "level_ground",
+          "nativeVersion": 4,
+          "updatedAt": "2026-12-27T09:00:00.000Z",
+          "referenceGeometryKey": "[[[0,0],[12.8,0],[12.8,16.4],[0,16.4]],[[\"level_ground\",0,3.3]],[[\"wall-fictional-mini-super-hibiki-20261227-front\",\"level_ground\",0,16.4,12.8,16.4,0.16,3.3,0,\"new\"],[\"wall-fictional-mini-super-hibiki-20261227-left\",\"level_ground\",0,0,0,16.4,0.16,3.3,0,\"new\"],[\"wall-fictional-mini-super-hibiki-20261227-partition\",\"level_ground\",0,4.4,12.8,4.4,0.14,3.3,0,\"new\"],[\"wall-fictional-mini-super-hibiki-20261227-rear\",\"level_ground\",0,0,12.8,0,0.16,3.3,0,\"new\"],[\"wall-fictional-mini-super-hibiki-20261227-right\",\"level_ground\",12.8,0,12.8,16.4,0.16,3.3,0,\"new\"]],[[\"opening-fictional-mini-super-hibiki-20261227-cold-refill\",\"wall-fictional-mini-super-hibiki-20261227-partition\",\"passage\",10.8,1.4,2.3,0,\"none\",\"left\",1,null],[\"opening-fictional-mini-super-hibiki-20261227-entry\",\"wall-fictional-mini-super-hibiki-20261227-front\",\"door\",11.55,2,2.4,0,\"sliding\",\"left\",2,null],[\"opening-fictional-mini-super-hibiki-20261227-exit\",\"wall-fictional-mini-super-hibiki-20261227-front\",\"door\",4.6,1.8,2.3,0,\"sliding\",\"left\",2,null],[\"opening-fictional-mini-super-hibiki-20261227-receiving\",\"wall-fictional-mini-super-hibiki-20261227-left\",\"door\",2.25,1.6,2.3,0,\"sliding\",\"left\",2,null],[\"opening-fictional-mini-super-hibiki-20261227-refill\",\"wall-fictional-mini-super-hibiki-20261227-partition\",\"passage\",1.5,1.2,2.3,0,\"none\",\"left\",1,null],[\"opening-fictional-mini-super-hibiki-20261227-show-center\",\"wall-fictional-mini-super-hibiki-20261227-front\",\"window\",7.5,3.2,2,0.45,\"fixed\",\"left\",1,null],[\"opening-fictional-mini-super-hibiki-20261227-show-left\",\"wall-fictional-mini-super-hibiki-20261227-front\",\"window\",1.55,2.2,2,0.45,\"fixed\",\"left\",1,null]],[[\"fixture-fictional-mini-super-hibiki-20261227-bag-aux-1\",\"level_ground\",1.4,14.5,0.9,0.45,0.92,0,\"new\",\"floor\",\"storeexpress-61-809-53-2-white\",\"type-fixture-fictional-mini-super-hibiki-20261227-bag-aux-1\",\"ストア・エキスプレス\",\"61-809-53-2\",\"cabinet-solid\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-bag-aux-2\",\"level_ground\",2.5,14.5,0.9,0.45,0.92,0,\"new\",\"floor\",\"storeexpress-61-809-53-2-white\",\"type-fixture-fictional-mini-super-hibiki-20261227-bag-aux-2\",\"ストア・エキスプレス\",\"61-809-53-2\",\"cabinet-solid\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-cage-a\",\"level_ground\",0.4,0.35,0.857,0.656,1.7,0,\"new\",\"floor\",\"makitech-mpr3-c-cage-8576561700-reference\",\"type-fixture-fictional-mini-super-hibiki-20261227-cage-a\",\"株式会社マキテック\",\"MPR-3\",\"rollbox-cage-deployed-closed-bar-reference\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-cage-b\",\"level_ground\",4.3,3.1,0.857,0.656,1.7,0,\"new\",\"floor\",\"makitech-mpr3-c-cage-8576561700-reference\",\"type-fixture-fictional-mini-super-hibiki-20261227-cage-b\",\"株式会社マキテック\",\"MPR-3\",\"rollbox-cage-deployed-closed-bar-reference\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-cash-1\",\"level_ground\",7.2,14.2,1.2,0.6,0.91,180,\"new\",\"floor\",\"storeexpress-61-838-6-1-black-flat-open-h910-reference\",\"type-fixture-fictional-mini-super-hibiki-20261227-cash-1\",\"ストア・エキスプレス\",\"61-838-6-1\",\"checkout-flat-open-storage-reference\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-cash-2\",\"level_ground\",9.4,14.2,1.2,0.6,0.91,180,\"new\",\"floor\",\"storeexpress-61-838-6-1-black-flat-open-h910-reference\",\"type-fixture-fictional-mini-super-hibiki-20261227-cash-2\",\"ストア・エキスプレス\",\"61-838-6-1\",\"checkout-flat-open-storage-reference\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-chilled-1\",\"level_ground\",11.605,7.645,0.89,0.6,1.5,90,\"new\",\"floor\",\"panasonic-sar350tvc-open-three-shelf-glass-sides\",\"type-fixture-fictional-mini-super-hibiki-20261227-chilled-1\",\"パナソニック\",\"SAR-350TVC\",\"refrigerated-open-three-shelf-glass-sides-reference\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-chilled-2\",\"level_ground\",11.605,9.145,0.89,0.6,1.5,90,\"new\",\"floor\",\"panasonic-sar350tvc-open-three-shelf-glass-sides\",\"type-fixture-fictional-mini-super-hibiki-20261227-chilled-2\",\"パナソニック\",\"SAR-350TVC\",\"refrigerated-open-three-shelf-glass-sides-reference\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-freezer-back\",\"level_ground\",5.2,0.35,1.104,0.743,0.852,0,\"new\",\"floor\",\"jcm-jcmc310-closed\",\"type-fixture-fictional-mini-super-hibiki-20261227-freezer-back\",\"JCM\",\"JCMC-310\",\"chest-freezer-lid-closed\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-freezer-shop\",\"level_ground\",11.72075,6.22925,0.602,0.7435,1.5,90,\"new\",\"floor\",\"galilei-mrs060fwsr2-15-closed-rear7435-reference\",\"type-fixture-fictional-mini-super-hibiki-20261227-freezer-shop\",\"フクシマガリレイ株式会社\",\"MRS-060FWSR2-15\",\"freezer-single-glass-door-six-shelf-closed-reference\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-fridge-back\",\"level_ground\",6.65,0.35,1.2,0.683,1.91,0,\"new\",\"floor\",\"hoshizaki-hr120bt-handle683\",\"type-fixture-fictional-mini-super-hibiki-20261227-fridge-back\",\"ホシザキ\",\"HR-120BT\",\"fridge-four-door-single-refrigerator-closed\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-high-1\",\"level_ground\",6.875,6.125,0.926,0.876,1.65,90,\"new\",\"floor\",\"storeexpress-61-651-3-4-black-net-double\",\"type-fixture-fictional-mini-super-hibiki-20261227-high-1\",\"ストア・エキスプレス\",\"61-651-3-4\",\"gondola-double-net-empty-static\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-high-2\",\"level_ground\",6.875,7.375,0.926,0.876,1.65,90,\"new\",\"floor\",\"storeexpress-61-651-3-4-black-net-double\",\"type-fixture-fictional-mini-super-hibiki-20261227-high-2\",\"ストア・エキスプレス\",\"61-651-3-4\",\"gondola-double-net-empty-static\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-high-3\",\"level_ground\",6.875,8.625,0.926,0.876,1.65,90,\"new\",\"floor\",\"storeexpress-61-651-3-4-black-net-double\",\"type-fixture-fictional-mini-super-hibiki-20261227-high-3\",\"ストア・エキスプレス\",\"61-651-3-4\",\"gondola-double-net-empty-static\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-high-4\",\"level_ground\",6.875,9.875,0.926,0.876,1.65,90,\"new\",\"floor\",\"storeexpress-61-651-3-4-black-net-double\",\"type-fixture-fictional-mini-super-hibiki-20261227-high-4\",\"ストア・エキスプレス\",\"61-651-3-4\",\"gondola-double-net-empty-static\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-island-1\",\"level_ground\",9,8.1,1.17,0.87,0.83,0,\"new\",\"floor\",\"panasonic-sar-es120fu-open-glass\",\"type-fixture-fictional-mini-super-hibiki-20261227-island-1\",\"パナソニック\",\"SAR-ES120FU\",\"showcase-island-open-glass\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-island-2\",\"level_ground\",9,10,1.17,0.87,0.83,0,\"new\",\"floor\",\"panasonic-sar-es120fu-open-glass\",\"type-fixture-fictional-mini-super-hibiki-20261227-island-2\",\"パナソニック\",\"SAR-ES120FU\",\"showcase-island-open-glass\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-low-1\",\"level_ground\",3.075,6.275,1.226,0.876,1.2,90,\"new\",\"floor\",\"storeexpress-61-535-29-1-black-board-double\",\"type-fixture-fictional-mini-super-hibiki-20261227-low-1\",\"ストア・エキスプレス\",\"61-535-29-1\",\"gondola-double-board-empty-static\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-low-2\",\"level_ground\",3.075,7.725,1.226,0.876,1.2,90,\"new\",\"floor\",\"storeexpress-61-535-29-1-black-board-double\",\"type-fixture-fictional-mini-super-hibiki-20261227-low-2\",\"ストア・エキスプレス\",\"61-535-29-1\",\"gondola-double-board-empty-static\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-low-3\",\"level_ground\",3.075,9.175,1.226,0.876,1.2,90,\"new\",\"floor\",\"storeexpress-61-535-29-1-black-board-double\",\"type-fixture-fictional-mini-super-hibiki-20261227-low-3\",\"ストア・エキスプレス\",\"61-535-29-1\",\"gondola-double-board-empty-static\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-low-4\",\"level_ground\",3.075,10.625,1.226,0.876,1.2,90,\"new\",\"floor\",\"storeexpress-61-535-29-1-black-board-double\",\"type-fixture-fictional-mini-super-hibiki-20261227-low-4\",\"ストア・エキスプレス\",\"61-535-29-1\",\"gondola-double-board-empty-static\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-prep\",\"level_ground\",8.2,0.35,1.5,0.6,0.85,0,\"new\",\"floor\",\"tanico-tre-wt150nb\",\"type-fixture-fictional-mini-super-hibiki-20261227-prep\",\"タニコー\",\"TRE-WT-150NB\",\"worktable-no-backguard-removable-slat-reference\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-sink\",\"level_ground\",10.05,0.35,1.2,0.6,0.8,0,\"new\",\"floor\",\"maruzen-bs2-126n\",\"type-fixture-fictional-mini-super-hibiki-20261227-sink\",\"マルゼン\",\"BS2-126N\",\"sink-double-no-backguard\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-stock-a\",\"level_ground\",1.6,0.35,1.5,0.6,1.85,0,\"new\",\"floor\",\"tanico-tre-pr-150\",\"type-fixture-fictional-mini-super-hibiki-20261227-stock-a\",\"タニコー\",\"TRE-PR-150\",\"shelf-open\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-stock-b\",\"level_ground\",3.35,0.35,1.5,0.6,1.85,0,\"new\",\"floor\",\"tanico-tre-pr-150\",\"type-fixture-fictional-mini-super-hibiki-20261227-stock-b\",\"タニコー\",\"TRE-PR-150\",\"shelf-open\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-wood-1\",\"level_ground\",1.15,6.6,1.2,0.6,1.5,270,\"new\",\"floor\",\"aichi-display-nkb120-back-open-box-shelf-reference\",\"type-fixture-fictional-mini-super-hibiki-20261227-wood-1\",\"愛知ディスプレイ製作所\",\"NKB-120\",\"shelf-back-open-two-box-sliding-storage-reference\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-wood-2\",\"level_ground\",1.15,8.4,1.2,0.6,1.5,270,\"new\",\"floor\",\"aichi-display-nkb120-back-open-box-shelf-reference\",\"type-fixture-fictional-mini-super-hibiki-20261227-wood-2\",\"愛知ディスプレイ製作所\",\"NKB-120\",\"shelf-back-open-two-box-sliding-storage-reference\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-wood-3\",\"level_ground\",1.15,10.2,1.2,0.6,1.5,270,\"new\",\"floor\",\"aichi-display-nkb120-back-open-box-shelf-reference\",\"type-fixture-fictional-mini-super-hibiki-20261227-wood-3\",\"愛知ディスプレイ製作所\",\"NKB-120\",\"shelf-back-open-two-box-sliding-storage-reference\",null,null,null,null,null]],[[\"type-fixture-fictional-mini-super-hibiki-20261227-bag-aux-1\",0.9,0.45,0.92,0.9,0.1,\"builtin-storeexpress-61-809-53-2-white-0.1.0-near-0ac46a5af954\",\"ストア・エキスプレス\",\"61-809-53-2\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-bag-aux-2\",0.9,0.45,0.92,0.9,0.1,\"builtin-storeexpress-61-809-53-2-white-0.1.0-near-0ac46a5af954\",\"ストア・エキスプレス\",\"61-809-53-2\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-cage-a\",0.857,0.656,1.7,0.9,0.1,\"builtin-makitech-mpr3-c-cage-8576561700-reference-0.1.1-near-f58200791ab4\",\"株式会社マキテック\",\"MPR-3\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-cage-b\",0.857,0.656,1.7,0.9,0.1,\"builtin-makitech-mpr3-c-cage-8576561700-reference-0.1.1-near-f58200791ab4\",\"株式会社マキテック\",\"MPR-3\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-cash-1\",1.2,0.6,0.91,0.9,0.1,\"builtin-storeexpress-61-838-6-1-black-flat-open-h910-reference-0.1.2-near-dde04b95c22b\",\"ストア・エキスプレス\",\"61-838-6-1\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-cash-2\",1.2,0.6,0.91,0.9,0.1,\"builtin-storeexpress-61-838-6-1-black-flat-open-h910-reference-0.1.2-near-dde04b95c22b\",\"ストア・エキスプレス\",\"61-838-6-1\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-chilled-1\",0.89,0.6,1.5,0.9,0.1,\"builtin-panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c\",\"パナソニック\",\"SAR-350TVC\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-chilled-2\",0.89,0.6,1.5,0.9,0.1,\"builtin-panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c\",\"パナソニック\",\"SAR-350TVC\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-freezer-back\",1.104,0.743,0.852,0.9,0.1,\"builtin-jcm-jcmc310-closed-0.1.2-near-2cfcdfe81d7f\",\"JCM\",\"JCMC-310\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-freezer-shop\",0.602,0.7435,1.5,0.9,0.1,\"builtin-galilei-mrs060fwsr2-15-closed-rear7435-reference-0.1.0-near-c2494bf24e7d\",\"フクシマガリレイ株式会社\",\"MRS-060FWSR2-15\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-fridge-back\",1.2,0.683,1.91,0.9,0.1,\"builtin-hoshizaki-hr120bt-handle683-0.1.0-near-53735430e539\",\"ホシザキ\",\"HR-120BT\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-high-1\",0.926,0.876,1.65,0.9,0.1,\"builtin-storeexpress-61-651-3-4-black-net-double-0.1.0-near-efc53dee714c\",\"ストア・エキスプレス\",\"61-651-3-4\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-high-2\",0.926,0.876,1.65,0.9,0.1,\"builtin-storeexpress-61-651-3-4-black-net-double-0.1.0-near-efc53dee714c\",\"ストア・エキスプレス\",\"61-651-3-4\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-high-3\",0.926,0.876,1.65,0.9,0.1,\"builtin-storeexpress-61-651-3-4-black-net-double-0.1.0-near-efc53dee714c\",\"ストア・エキスプレス\",\"61-651-3-4\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-high-4\",0.926,0.876,1.65,0.9,0.1,\"builtin-storeexpress-61-651-3-4-black-net-double-0.1.0-near-efc53dee714c\",\"ストア・エキスプレス\",\"61-651-3-4\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-island-1\",1.17,0.87,0.83,0.9,0.1,\"builtin-panasonic-sar-es120fu-open-glass-0.1.2-near-f69eec6328e1\",\"パナソニック\",\"SAR-ES120FU\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-island-2\",1.17,0.87,0.83,0.9,0.1,\"builtin-panasonic-sar-es120fu-open-glass-0.1.2-near-f69eec6328e1\",\"パナソニック\",\"SAR-ES120FU\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-low-1\",1.226,0.876,1.2,0.9,0.1,\"builtin-storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc\",\"ストア・エキスプレス\",\"61-535-29-1\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-low-2\",1.226,0.876,1.2,0.9,0.1,\"builtin-storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc\",\"ストア・エキスプレス\",\"61-535-29-1\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-low-3\",1.226,0.876,1.2,0.9,0.1,\"builtin-storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc\",\"ストア・エキスプレス\",\"61-535-29-1\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-low-4\",1.226,0.876,1.2,0.9,0.1,\"builtin-storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc\",\"ストア・エキスプレス\",\"61-535-29-1\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-prep\",1.5,0.6,0.85,0.9,0.1,\"builtin-tanico-tre-wt150nb-0.1.0-near-3e21cdca239a\",\"タニコー\",\"TRE-WT-150NB\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-sink\",1.2,0.6,0.8,0.9,0.1,\"builtin-maruzen-bs2-126n-0.1.1-near-53d8110509d3\",\"マルゼン\",\"BS2-126N\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-stock-a\",1.5,0.6,1.85,0.9,0.1,\"builtin-tanico-tre-pr-150-0.1.0-near-cd173f5ecf9c\",\"タニコー\",\"TRE-PR-150\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-stock-b\",1.5,0.6,1.85,0.9,0.1,\"builtin-tanico-tre-pr-150-0.1.0-near-cd173f5ecf9c\",\"タニコー\",\"TRE-PR-150\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-wood-1\",1.2,0.6,1.5,0.9,0.1,\"builtin-aichi-display-nkb120-back-open-box-shelf-reference-0.1.1-near-a5844ca1e882\",\"愛知ディスプレイ製作所\",\"NKB-120\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-wood-2\",1.2,0.6,1.5,0.9,0.1,\"builtin-aichi-display-nkb120-back-open-box-shelf-reference-0.1.1-near-a5844ca1e882\",\"愛知ディスプレイ製作所\",\"NKB-120\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-wood-3\",1.2,0.6,1.5,0.9,0.1,\"builtin-aichi-display-nkb120-back-open-box-shelf-reference-0.1.1-near-a5844ca1e882\",\"愛知ディスプレイ製作所\",\"NKB-120\"]],[[\"builtin-aichi-display-nkb120-back-open-box-shelf-reference-0.1.1-near-a5844ca1e882\",\"builtin:aichi-display-nkb120-back-open-box-shelf-reference-0.1.1-near-a5844ca1e882\",63396,\"model/gltf-binary\"],[\"builtin-galilei-mrs060fwsr2-15-closed-rear7435-reference-0.1.0-near-c2494bf24e7d\",\"builtin:galilei-mrs060fwsr2-15-closed-rear7435-reference-0.1.0-near-c2494bf24e7d\",41032,\"model/gltf-binary\"],[\"builtin-hoshizaki-hr120bt-handle683-0.1.0-near-53735430e539\",\"builtin:hoshizaki-hr120bt-handle683-0.1.0-near-53735430e539\",118700,\"model/gltf-binary\"],[\"builtin-jcm-jcmc310-closed-0.1.2-near-2cfcdfe81d7f\",\"builtin:jcm-jcmc310-closed-0.1.2-near-2cfcdfe81d7f\",71868,\"model/gltf-binary\"],[\"builtin-makitech-mpr3-c-cage-8576561700-reference-0.1.1-near-f58200791ab4\",\"builtin:makitech-mpr3-c-cage-8576561700-reference-0.1.1-near-f58200791ab4\",216688,\"model/gltf-binary\"],[\"builtin-maruzen-bs2-126n-0.1.1-near-53d8110509d3\",\"builtin:maruzen-bs2-126n-0.1.1-near-53d8110509d3\",173480,\"model/gltf-binary\"],[\"builtin-panasonic-sar-es120fu-open-glass-0.1.2-near-f69eec6328e1\",\"builtin:panasonic-sar-es120fu-open-glass-0.1.2-near-f69eec6328e1\",155608,\"model/gltf-binary\"],[\"builtin-panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c\",\"builtin:panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c\",66852,\"model/gltf-binary\"],[\"builtin-storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc\",\"builtin:storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc\",61876,\"model/gltf-binary\"],[\"builtin-storeexpress-61-651-3-4-black-net-double-0.1.0-near-efc53dee714c\",\"builtin:storeexpress-61-651-3-4-black-net-double-0.1.0-near-efc53dee714c\",81440,\"model/gltf-binary\"],[\"builtin-storeexpress-61-809-53-2-white-0.1.0-near-0ac46a5af954\",\"builtin:storeexpress-61-809-53-2-white-0.1.0-near-0ac46a5af954\",147636,\"model/gltf-binary\"],[\"builtin-storeexpress-61-838-6-1-black-flat-open-h910-reference-0.1.2-near-dde04b95c22b\",\"builtin:storeexpress-61-838-6-1-black-flat-open-h910-reference-0.1.2-near-dde04b95c22b\",43716,\"model/gltf-binary\"],[\"builtin-tanico-tre-pr-150-0.1.0-near-cd173f5ecf9c\",\"builtin:tanico-tre-pr-150-0.1.0-near-cd173f5ecf9c\",338364,\"model/gltf-binary\"],[\"builtin-tanico-tre-wt150nb-0.1.0-near-3e21cdca239a\",\"builtin:tanico-tre-wt150nb-0.1.0-near-3e21cdca239a\",70140,\"model/gltf-binary\"]]]"
+        },
+        "opening": {
+          "id": "opening-fictional-mini-super-hibiki-20261227-cold-refill",
+          "hostWallId": "wall-fictional-mini-super-hibiki-20261227-partition",
+          "nominalWidthMm": 1400,
+          "heightMm": 2300,
+          "sillFlMm": 0,
+          "toward": "negative-normal",
+          "depthMm": 1480
+        },
+        "projectionMm": {
+          "minX": 10100,
+          "minY": 2850,
+          "maxX": 11500,
+          "maxY": 4330
+        },
+        "evaluatedFixtureIds": [
+          "fixture-fictional-mini-super-hibiki-20261227-bag-aux-1",
+          "fixture-fictional-mini-super-hibiki-20261227-bag-aux-2",
+          "fixture-fictional-mini-super-hibiki-20261227-cage-a",
+          "fixture-fictional-mini-super-hibiki-20261227-cage-b",
+          "fixture-fictional-mini-super-hibiki-20261227-cash-1",
+          "fixture-fictional-mini-super-hibiki-20261227-cash-2",
+          "fixture-fictional-mini-super-hibiki-20261227-chilled-1",
+          "fixture-fictional-mini-super-hibiki-20261227-chilled-2",
+          "fixture-fictional-mini-super-hibiki-20261227-freezer-back",
+          "fixture-fictional-mini-super-hibiki-20261227-freezer-shop",
+          "fixture-fictional-mini-super-hibiki-20261227-fridge-back",
+          "fixture-fictional-mini-super-hibiki-20261227-high-1",
+          "fixture-fictional-mini-super-hibiki-20261227-high-2",
+          "fixture-fictional-mini-super-hibiki-20261227-high-3",
+          "fixture-fictional-mini-super-hibiki-20261227-high-4",
+          "fixture-fictional-mini-super-hibiki-20261227-island-1",
+          "fixture-fictional-mini-super-hibiki-20261227-island-2",
+          "fixture-fictional-mini-super-hibiki-20261227-low-1",
+          "fixture-fictional-mini-super-hibiki-20261227-low-2",
+          "fixture-fictional-mini-super-hibiki-20261227-low-3",
+          "fixture-fictional-mini-super-hibiki-20261227-low-4",
+          "fixture-fictional-mini-super-hibiki-20261227-prep",
+          "fixture-fictional-mini-super-hibiki-20261227-sink",
+          "fixture-fictional-mini-super-hibiki-20261227-stock-a",
+          "fixture-fictional-mini-super-hibiki-20261227-stock-b",
+          "fixture-fictional-mini-super-hibiki-20261227-wood-1",
+          "fixture-fictional-mini-super-hibiki-20261227-wood-2",
+          "fixture-fictional-mini-super-hibiki-20261227-wood-3"
+        ],
+        "excludedDemolitionFixtureIds": [],
+        "unknownFixtures": [],
+        "hits": [],
+        "knownIntersectionUnion": {
+          "mm2": 0,
+          "m2": 0,
+          "exactMm2": "0",
+          "exactM2": "0",
+          "exactGridArea": "0"
+        },
+        "knownIntersectionSum": {
+          "mm2": 0,
+          "m2": 0,
+          "exactMm2": "0",
+          "exactM2": "0",
+          "exactGridArea": "0"
+        }
+      }
+    },
+    {
+      "query": {
+        "sample": "APPAREL-ROOM-EAST",
+        "openingId": "opening-apparel-cutaway-room-east-trial-stock-east-door",
+        "hostWallId": "wall-apparel-cutaway-room-east-trial-stock-east",
+        "routeKey": "stock-inner",
+        "routeRectMm": [
+          2950,
+          1200,
+          900,
+          900
+        ],
+        "relationship": "explicit interior route key, reaches wall face; no leafCount in native archive",
+        "toward": "positive-normal",
+        "worldDirection": "-X",
+        "cutTangentMm": [
+          1200,
+          2100
+        ],
+        "wallFaceNormalMm": 3850,
+        "unreservedNormalGapMm": 0,
+        "missingTangentialCoverageMm": 0,
+        "derivedDepthMmIfConnected": 900,
+        "leafCountRaw": null,
+        "operation": "sliding",
+        "request": {
+          "levelId": "level_ground",
+          "openingId": "opening-apparel-cutaway-room-east-trial-stock-east-door",
+          "toward": "positive-normal",
+          "depthMm": 900,
+          "basis": "nominal-opening-cut-from-wall-face"
+        },
+        "status": "QUERY_NOMINAL_SOURCE_ONLY"
+      },
+      "result": {
+        "status": "not-assessed",
+        "reason": "unsupported-opening",
+        "scope": "authored-closed-rectangle-reference-only",
+        "actualOperation": "not-assessed",
+        "snapshot": {
+          "projectId": "business-sample-apparel-cutaway-room-east-trial",
+          "levelId": "level_ground",
+          "nativeVersion": 4,
+          "updatedAt": "2026-12-25T13:35:00.000Z",
+          "referenceGeometryKey": "[[[0,0],[10,0],[10,12],[0,12]],[[\"level_ground\",0,2.8]],[[\"wall-apparel-cutaway-room-east-trial-fit-south\",\"level_ground\",7.3,2.4,10,2.4,0.1,2.8,0,\"new\"],[\"wall-apparel-cutaway-room-east-trial-fit-west\",\"level_ground\",7.3,0,7.3,2.4,0.1,2.8,0,\"new\"],[\"wall-apparel-cutaway-room-east-trial-stock-east\",\"level_ground\",3.9,0,3.9,2.8,0.1,2.8,0,\"new\"],[\"wall-apparel-cutaway-room-east-trial-stock-south\",\"level_ground\",0,2.8,3.9,2.8,0.1,2.8,0,\"new\"]],[[\"opening-apparel-cutaway-room-east-trial-fit-south-door\",\"wall-apparel-cutaway-room-east-trial-fit-south\",\"door\",1.9,0.9,2.1,0,\"sliding\",\"left\",null,null],[\"opening-apparel-cutaway-room-east-trial-stock-east-door\",\"wall-apparel-cutaway-room-east-trial-stock-east\",\"door\",1.65,0.9,2.1,0,\"sliding\",\"left\",null,null]],[[\"fixture-apparel-cutaway-room-east-trial-cutaway-checkout\",\"level_ground\",5.2,1,1.2,0.6,0.9,0,\"new\",\"floor\",\"storeexpress-61-830-2-1-white-cutaway-h900-reference\",\"type-fixture-apparel-cutaway-room-east-trial-cutaway-checkout\",\"ストア・エキスプレス\",\"61-830-2-1\",\"checkout-cutaway-open-reference\",null,null,null,null,null],[\"fixture-apparel-cutaway-room-east-trial-fit1\",\"level_ground\",7.4,0.25,0.87,0.9,2.1,0,\"new\",\"floor\",\"storeexpress-61-427-34-1-white-curtainless\",\"type-fixture-apparel-cutaway-room-east-trial-fit1\",\"ストア・エキスプレス\",\"61-427-34-1\",\"fitting-room-curtainless-open-top\",null,null,null,null,null],[\"fixture-apparel-cutaway-room-east-trial-fit2\",\"level_ground\",8.87,0.25,0.87,0.9,2.1,0,\"new\",\"floor\",\"storeexpress-61-427-34-1-white-curtainless\",\"type-fixture-apparel-cutaway-room-east-trial-fit2\",\"ストア・エキスプレス\",\"61-427-34-1\",\"fitting-room-curtainless-open-top\",null,null,null,null,null],[\"fixture-apparel-cutaway-room-east-trial-kallax\",\"level_ground\",2.2,0.25,0.765,0.39,1.465,0,\"new\",\"floor\",\"ikea-kallax-20351884-white-upright\",\"type-fixture-apparel-cutaway-room-east-trial-kallax\",\"IKEA\",\"KALLAX 203.518.84\",\"shelf-cube-eight-open-upright\",null,null,null,null,null],[\"fixture-apparel-cutaway-room-east-trial-mirror\",\"level_ground\",9.1,5.1,0.76,0.355,0.4,0,\"new\",\"floor\",\"storeexpress-61-139-7-1-shoe-mirror-stool\",\"type-fixture-apparel-cutaway-room-east-trial-mirror\",\"ストア・エキスプレス\",\"61-139-7-1\",\"shoe-mirror-stool-dual-ended\",null,null,null,null,null],[\"fixture-apparel-cutaway-room-east-trial-rack0-0\",\"level_ground\",1.8,4.1,1.25,0.47,1.16,0,\"new\",\"floor\",\"storeexpress-61-818-91-2-black-min1160\",\"type-fixture-apparel-cutaway-room-east-trial-rack0-0\",\"ストア・エキスプレス\",\"61-818-91-2\",\"garment-rack-h-base-min1160\",null,null,null,null,null],[\"fixture-apparel-cutaway-room-east-trial-rack0-1\",\"level_ground\",1.8,5.95,1.25,0.47,1.16,0,\"new\",\"floor\",\"storeexpress-61-818-91-2-black-min1160\",\"type-fixture-apparel-cutaway-room-east-trial-rack0-1\",\"ストア・エキスプレス\",\"61-818-91-2\",\"garment-rack-h-base-min1160\",null,null,null,null,null],[\"fixture-apparel-cutaway-room-east-trial-rack0-2\",\"level_ground\",1.8,8.65,1.25,0.47,1.16,0,\"new\",\"floor\",\"storeexpress-61-818-91-2-black-min1160\",\"type-fixture-apparel-cutaway-room-east-trial-rack0-2\",\"ストア・エキスプレス\",\"61-818-91-2\",\"garment-rack-h-base-min1160\",null,null,null,null,null],[\"fixture-apparel-cutaway-room-east-trial-rack1-0\",\"level_ground\",4.65,4.1,1.25,0.47,1.16,0,\"new\",\"floor\",\"storeexpress-61-818-91-2-black-min1160\",\"type-fixture-apparel-cutaway-room-east-trial-rack1-0\",\"ストア・エキスプレス\",\"61-818-91-2\",\"garment-rack-h-base-min1160\",null,null,null,null,null],[\"fixture-apparel-cutaway-room-east-trial-rack1-1\",\"level_ground\",4.65,5.95,1.25,0.47,1.16,0,\"new\",\"floor\",\"storeexpress-61-818-91-2-black-min1160\",\"type-fixture-apparel-cutaway-room-east-trial-rack1-1\",\"ストア・エキスプレス\",\"61-818-91-2\",\"garment-rack-h-base-min1160\",null,null,null,null,null],[\"fixture-apparel-cutaway-room-east-trial-rack1-2\",\"level_ground\",4.65,8.65,1.25,0.47,1.16,0,\"new\",\"floor\",\"storeexpress-61-818-91-2-black-min1160\",\"type-fixture-apparel-cutaway-room-east-trial-rack1-2\",\"ストア・エキスプレス\",\"61-818-91-2\",\"garment-rack-h-base-min1160\",null,null,null,null,null],[\"fixture-apparel-cutaway-room-east-trial-rack2-0\",\"level_ground\",7.5,4.1,1.25,0.47,1.16,0,\"new\",\"floor\",\"storeexpress-61-818-91-2-black-min1160\",\"type-fixture-apparel-cutaway-room-east-trial-rack2-0\",\"ストア・エキスプレス\",\"61-818-91-2\",\"garment-rack-h-base-min1160\",null,null,null,null,null],[\"fixture-apparel-cutaway-room-east-trial-rack2-1\",\"level_ground\",7.5,5.95,1.25,0.47,1.16,0,\"new\",\"floor\",\"storeexpress-61-818-91-2-black-min1160\",\"type-fixture-apparel-cutaway-room-east-trial-rack2-1\",\"ストア・エキスプレス\",\"61-818-91-2\",\"garment-rack-h-base-min1160\",null,null,null,null,null],[\"fixture-apparel-cutaway-room-east-trial-rack2-2\",\"level_ground\",7.5,8.65,1.25,0.47,1.16,0,\"new\",\"floor\",\"storeexpress-61-818-91-2-black-min1160\",\"type-fixture-apparel-cutaway-room-east-trial-rack2-2\",\"ストア・エキスプレス\",\"61-818-91-2\",\"garment-rack-h-base-min1160\",null,null,null,null,null],[\"fixture-apparel-cutaway-room-east-trial-showcase\",\"level_ground\",0.4,10.1,0.954,0.419,1.8,0,\"new\",\"floor\",\"storeexpress-lateral-showcase-90-180\",\"type-fixture-apparel-cutaway-room-east-trial-showcase\",\"ストア・エキスプレス\",\"61-830-39-2\",\"lateral-glass-showcase-closed\",null,null,null,null,null],[\"fixture-apparel-cutaway-room-east-trial-sign\",\"level_ground\",2.15,10.1,0.33,0.38,0.887,0,\"new\",\"floor\",\"first-comabo-cm691-yellow-open\",\"type-fixture-apparel-cutaway-room-east-trial-sign\",\"FIRST / Comabo\",\"CM-691\",\"signage-digital-a-frame-open\",null,null,null,null,null],[\"fixture-apparel-cutaway-room-east-trial-stock\",\"level_ground\",0.25,0.25,1.2,0.45,2.1,0,\"new\",\"floor\",\"okamura-63y6am-za75\",\"type-fixture-apparel-cutaway-room-east-trial-stock\",\"オカムラ\",\"63Y6AM ZA75\",\"shelf-open\",null,null,null,null,null]],[[\"type-fixture-apparel-cutaway-room-east-trial-cutaway-checkout\",1.2,0.6,0.9,0.9,0.1,\"builtin-storeexpress-61-830-2-1-white-cutaway-h900-reference-0.1.0-near-5b91d0c30f76\",\"ストア・エキスプレス\",\"61-830-2-1\"],[\"type-fixture-apparel-cutaway-room-east-trial-fit1\",0.87,0.9,2.1,0.9,0.1,\"builtin-storeexpress-61-427-34-1-white-curtainless-0.1.3-near-4febfd48ddf8\",\"ストア・エキスプレス\",\"61-427-34-1\"],[\"type-fixture-apparel-cutaway-room-east-trial-fit2\",0.87,0.9,2.1,0.9,0.1,\"builtin-storeexpress-61-427-34-1-white-curtainless-0.1.3-near-4febfd48ddf8\",\"ストア・エキスプレス\",\"61-427-34-1\"],[\"type-fixture-apparel-cutaway-room-east-trial-kallax\",0.765,0.39,1.465,0.9,0.1,\"builtin-ikea-kallax-20351884-white-upright-0.1.0-near-60439b0b8e0f\",\"IKEA\",\"KALLAX 203.518.84\"],[\"type-fixture-apparel-cutaway-room-east-trial-mirror\",0.76,0.355,0.4,0.9,0.1,\"builtin-storeexpress-61-139-7-1-shoe-mirror-stool-0.1.1-near-5d3cf7f97c4f\",\"ストア・エキスプレス\",\"61-139-7-1\"],[\"type-fixture-apparel-cutaway-room-east-trial-rack0-0\",1.25,0.47,1.16,0.9,0.1,\"builtin-storeexpress-61-818-91-2-black-min1160-0.1.2-near-848a3eb24633\",\"ストア・エキスプレス\",\"61-818-91-2\"],[\"type-fixture-apparel-cutaway-room-east-trial-rack0-1\",1.25,0.47,1.16,0.9,0.1,\"builtin-storeexpress-61-818-91-2-black-min1160-0.1.2-near-848a3eb24633\",\"ストア・エキスプレス\",\"61-818-91-2\"],[\"type-fixture-apparel-cutaway-room-east-trial-rack0-2\",1.25,0.47,1.16,0.9,0.1,\"builtin-storeexpress-61-818-91-2-black-min1160-0.1.2-near-848a3eb24633\",\"ストア・エキスプレス\",\"61-818-91-2\"],[\"type-fixture-apparel-cutaway-room-east-trial-rack1-0\",1.25,0.47,1.16,0.9,0.1,\"builtin-storeexpress-61-818-91-2-black-min1160-0.1.2-near-848a3eb24633\",\"ストア・エキスプレス\",\"61-818-91-2\"],[\"type-fixture-apparel-cutaway-room-east-trial-rack1-1\",1.25,0.47,1.16,0.9,0.1,\"builtin-storeexpress-61-818-91-2-black-min1160-0.1.2-near-848a3eb24633\",\"ストア・エキスプレス\",\"61-818-91-2\"],[\"type-fixture-apparel-cutaway-room-east-trial-rack1-2\",1.25,0.47,1.16,0.9,0.1,\"builtin-storeexpress-61-818-91-2-black-min1160-0.1.2-near-848a3eb24633\",\"ストア・エキスプレス\",\"61-818-91-2\"],[\"type-fixture-apparel-cutaway-room-east-trial-rack2-0\",1.25,0.47,1.16,0.9,0.1,\"builtin-storeexpress-61-818-91-2-black-min1160-0.1.2-near-848a3eb24633\",\"ストア・エキスプレス\",\"61-818-91-2\"],[\"type-fixture-apparel-cutaway-room-east-trial-rack2-1\",1.25,0.47,1.16,0.9,0.1,\"builtin-storeexpress-61-818-91-2-black-min1160-0.1.2-near-848a3eb24633\",\"ストア・エキスプレス\",\"61-818-91-2\"],[\"type-fixture-apparel-cutaway-room-east-trial-rack2-2\",1.25,0.47,1.16,0.9,0.1,\"builtin-storeexpress-61-818-91-2-black-min1160-0.1.2-near-848a3eb24633\",\"ストア・エキスプレス\",\"61-818-91-2\"],[\"type-fixture-apparel-cutaway-room-east-trial-showcase\",0.954,0.419,1.8,0.9,0.1,\"builtin-storeexpress-lateral-showcase-90-180-0.1.2-near-4b867f20384e\",\"ストア・エキスプレス\",\"61-830-39-2\"],[\"type-fixture-apparel-cutaway-room-east-trial-sign\",0.33,0.38,0.887,0.9,0.1,\"builtin-first-comabo-cm691-yellow-open-0.1.2-near-0ad68a4830ea\",\"FIRST / Comabo\",\"CM-691\"],[\"type-fixture-apparel-cutaway-room-east-trial-stock\",1.2,0.45,2.1,0.9,0.1,\"builtin-okamura-63y6am-za75-0.1.2-near-563d2489ec9e\",\"オカムラ\",\"63Y6AM ZA75\"]],[[\"builtin-first-comabo-cm691-yellow-open-0.1.2-near-0ad68a4830ea\",\"builtin:first-comabo-cm691-yellow-open-0.1.2-near-0ad68a4830ea\",104400,\"model/gltf-binary\"],[\"builtin-ikea-kallax-20351884-white-upright-0.1.0-near-60439b0b8e0f\",\"builtin:ikea-kallax-20351884-white-upright-0.1.0-near-60439b0b8e0f\",76888,\"model/gltf-binary\"],[\"builtin-okamura-63y6am-za75-0.1.2-near-563d2489ec9e\",\"builtin:okamura-63y6am-za75-0.1.2-near-563d2489ec9e\",224940,\"model/gltf-binary\"],[\"builtin-storeexpress-61-139-7-1-shoe-mirror-stool-0.1.1-near-5d3cf7f97c4f\",\"builtin:storeexpress-61-139-7-1-shoe-mirror-stool-0.1.1-near-5d3cf7f97c4f\",121396,\"model/gltf-binary\"],[\"builtin-storeexpress-61-427-34-1-white-curtainless-0.1.3-near-4febfd48ddf8\",\"builtin:storeexpress-61-427-34-1-white-curtainless-0.1.3-near-4febfd48ddf8\",245208,\"model/gltf-binary\"],[\"builtin-storeexpress-61-818-91-2-black-min1160-0.1.2-near-848a3eb24633\",\"builtin:storeexpress-61-818-91-2-black-min1160-0.1.2-near-848a3eb24633\",138252,\"model/gltf-binary\"],[\"builtin-storeexpress-61-830-2-1-white-cutaway-h900-reference-0.1.0-near-5b91d0c30f76\",\"builtin:storeexpress-61-830-2-1-white-cutaway-h900-reference-0.1.0-near-5b91d0c30f76\",184804,\"model/gltf-binary\"],[\"builtin-storeexpress-lateral-showcase-90-180-0.1.2-near-4b867f20384e\",\"builtin:storeexpress-lateral-showcase-90-180-0.1.2-near-4b867f20384e\",299048,\"model/gltf-binary\"]]]"
+        },
+        "targetKind": "opening",
+        "targetIds": [
+          "opening-apparel-cutaway-room-east-trial-stock-east-door"
+        ]
+      }
+    },
+    {
+      "query": {
+        "sample": "APPAREL-ROOM-EAST",
+        "openingId": "opening-apparel-cutaway-room-east-trial-stock-east-door",
+        "hostWallId": "wall-apparel-cutaway-room-east-trial-stock-east",
+        "routeKey": "stock-outer",
+        "routeRectMm": [
+          3950,
+          1200,
+          900,
+          2850
+        ],
+        "relationship": "explicit exterior route key, projection subset of route rectangle; no leafCount in native archive",
+        "toward": "negative-normal",
+        "worldDirection": "+X",
+        "cutTangentMm": [
+          1200,
+          2100
+        ],
+        "wallFaceNormalMm": 3950,
+        "unreservedNormalGapMm": 0,
+        "missingTangentialCoverageMm": 0,
+        "derivedDepthMmIfConnected": 900,
+        "leafCountRaw": null,
+        "operation": "sliding",
+        "request": {
+          "levelId": "level_ground",
+          "openingId": "opening-apparel-cutaway-room-east-trial-stock-east-door",
+          "toward": "negative-normal",
+          "depthMm": 900,
+          "basis": "nominal-opening-cut-from-wall-face"
+        },
+        "status": "QUERY_NOMINAL_SOURCE_ONLY"
+      },
+      "result": {
+        "status": "not-assessed",
+        "reason": "unsupported-opening",
+        "scope": "authored-closed-rectangle-reference-only",
+        "actualOperation": "not-assessed",
+        "snapshot": {
+          "projectId": "business-sample-apparel-cutaway-room-east-trial",
+          "levelId": "level_ground",
+          "nativeVersion": 4,
+          "updatedAt": "2026-12-25T13:35:00.000Z",
+          "referenceGeometryKey": "[[[0,0],[10,0],[10,12],[0,12]],[[\"level_ground\",0,2.8]],[[\"wall-apparel-cutaway-room-east-trial-fit-south\",\"level_ground\",7.3,2.4,10,2.4,0.1,2.8,0,\"new\"],[\"wall-apparel-cutaway-room-east-trial-fit-west\",\"level_ground\",7.3,0,7.3,2.4,0.1,2.8,0,\"new\"],[\"wall-apparel-cutaway-room-east-trial-stock-east\",\"level_ground\",3.9,0,3.9,2.8,0.1,2.8,0,\"new\"],[\"wall-apparel-cutaway-room-east-trial-stock-south\",\"level_ground\",0,2.8,3.9,2.8,0.1,2.8,0,\"new\"]],[[\"opening-apparel-cutaway-room-east-trial-fit-south-door\",\"wall-apparel-cutaway-room-east-trial-fit-south\",\"door\",1.9,0.9,2.1,0,\"sliding\",\"left\",null,null],[\"opening-apparel-cutaway-room-east-trial-stock-east-door\",\"wall-apparel-cutaway-room-east-trial-stock-east\",\"door\",1.65,0.9,2.1,0,\"sliding\",\"left\",null,null]],[[\"fixture-apparel-cutaway-room-east-trial-cutaway-checkout\",\"level_ground\",5.2,1,1.2,0.6,0.9,0,\"new\",\"floor\",\"storeexpress-61-830-2-1-white-cutaway-h900-reference\",\"type-fixture-apparel-cutaway-room-east-trial-cutaway-checkout\",\"ストア・エキスプレス\",\"61-830-2-1\",\"checkout-cutaway-open-reference\",null,null,null,null,null],[\"fixture-apparel-cutaway-room-east-trial-fit1\",\"level_ground\",7.4,0.25,0.87,0.9,2.1,0,\"new\",\"floor\",\"storeexpress-61-427-34-1-white-curtainless\",\"type-fixture-apparel-cutaway-room-east-trial-fit1\",\"ストア・エキスプレス\",\"61-427-34-1\",\"fitting-room-curtainless-open-top\",null,null,null,null,null],[\"fixture-apparel-cutaway-room-east-trial-fit2\",\"level_ground\",8.87,0.25,0.87,0.9,2.1,0,\"new\",\"floor\",\"storeexpress-61-427-34-1-white-curtainless\",\"type-fixture-apparel-cutaway-room-east-trial-fit2\",\"ストア・エキスプレス\",\"61-427-34-1\",\"fitting-room-curtainless-open-top\",null,null,null,null,null],[\"fixture-apparel-cutaway-room-east-trial-kallax\",\"level_ground\",2.2,0.25,0.765,0.39,1.465,0,\"new\",\"floor\",\"ikea-kallax-20351884-white-upright\",\"type-fixture-apparel-cutaway-room-east-trial-kallax\",\"IKEA\",\"KALLAX 203.518.84\",\"shelf-cube-eight-open-upright\",null,null,null,null,null],[\"fixture-apparel-cutaway-room-east-trial-mirror\",\"level_ground\",9.1,5.1,0.76,0.355,0.4,0,\"new\",\"floor\",\"storeexpress-61-139-7-1-shoe-mirror-stool\",\"type-fixture-apparel-cutaway-room-east-trial-mirror\",\"ストア・エキスプレス\",\"61-139-7-1\",\"shoe-mirror-stool-dual-ended\",null,null,null,null,null],[\"fixture-apparel-cutaway-room-east-trial-rack0-0\",\"level_ground\",1.8,4.1,1.25,0.47,1.16,0,\"new\",\"floor\",\"storeexpress-61-818-91-2-black-min1160\",\"type-fixture-apparel-cutaway-room-east-trial-rack0-0\",\"ストア・エキスプレス\",\"61-818-91-2\",\"garment-rack-h-base-min1160\",null,null,null,null,null],[\"fixture-apparel-cutaway-room-east-trial-rack0-1\",\"level_ground\",1.8,5.95,1.25,0.47,1.16,0,\"new\",\"floor\",\"storeexpress-61-818-91-2-black-min1160\",\"type-fixture-apparel-cutaway-room-east-trial-rack0-1\",\"ストア・エキスプレス\",\"61-818-91-2\",\"garment-rack-h-base-min1160\",null,null,null,null,null],[\"fixture-apparel-cutaway-room-east-trial-rack0-2\",\"level_ground\",1.8,8.65,1.25,0.47,1.16,0,\"new\",\"floor\",\"storeexpress-61-818-91-2-black-min1160\",\"type-fixture-apparel-cutaway-room-east-trial-rack0-2\",\"ストア・エキスプレス\",\"61-818-91-2\",\"garment-rack-h-base-min1160\",null,null,null,null,null],[\"fixture-apparel-cutaway-room-east-trial-rack1-0\",\"level_ground\",4.65,4.1,1.25,0.47,1.16,0,\"new\",\"floor\",\"storeexpress-61-818-91-2-black-min1160\",\"type-fixture-apparel-cutaway-room-east-trial-rack1-0\",\"ストア・エキスプレス\",\"61-818-91-2\",\"garment-rack-h-base-min1160\",null,null,null,null,null],[\"fixture-apparel-cutaway-room-east-trial-rack1-1\",\"level_ground\",4.65,5.95,1.25,0.47,1.16,0,\"new\",\"floor\",\"storeexpress-61-818-91-2-black-min1160\",\"type-fixture-apparel-cutaway-room-east-trial-rack1-1\",\"ストア・エキスプレス\",\"61-818-91-2\",\"garment-rack-h-base-min1160\",null,null,null,null,null],[\"fixture-apparel-cutaway-room-east-trial-rack1-2\",\"level_ground\",4.65,8.65,1.25,0.47,1.16,0,\"new\",\"floor\",\"storeexpress-61-818-91-2-black-min1160\",\"type-fixture-apparel-cutaway-room-east-trial-rack1-2\",\"ストア・エキスプレス\",\"61-818-91-2\",\"garment-rack-h-base-min1160\",null,null,null,null,null],[\"fixture-apparel-cutaway-room-east-trial-rack2-0\",\"level_ground\",7.5,4.1,1.25,0.47,1.16,0,\"new\",\"floor\",\"storeexpress-61-818-91-2-black-min1160\",\"type-fixture-apparel-cutaway-room-east-trial-rack2-0\",\"ストア・エキスプレス\",\"61-818-91-2\",\"garment-rack-h-base-min1160\",null,null,null,null,null],[\"fixture-apparel-cutaway-room-east-trial-rack2-1\",\"level_ground\",7.5,5.95,1.25,0.47,1.16,0,\"new\",\"floor\",\"storeexpress-61-818-91-2-black-min1160\",\"type-fixture-apparel-cutaway-room-east-trial-rack2-1\",\"ストア・エキスプレス\",\"61-818-91-2\",\"garment-rack-h-base-min1160\",null,null,null,null,null],[\"fixture-apparel-cutaway-room-east-trial-rack2-2\",\"level_ground\",7.5,8.65,1.25,0.47,1.16,0,\"new\",\"floor\",\"storeexpress-61-818-91-2-black-min1160\",\"type-fixture-apparel-cutaway-room-east-trial-rack2-2\",\"ストア・エキスプレス\",\"61-818-91-2\",\"garment-rack-h-base-min1160\",null,null,null,null,null],[\"fixture-apparel-cutaway-room-east-trial-showcase\",\"level_ground\",0.4,10.1,0.954,0.419,1.8,0,\"new\",\"floor\",\"storeexpress-lateral-showcase-90-180\",\"type-fixture-apparel-cutaway-room-east-trial-showcase\",\"ストア・エキスプレス\",\"61-830-39-2\",\"lateral-glass-showcase-closed\",null,null,null,null,null],[\"fixture-apparel-cutaway-room-east-trial-sign\",\"level_ground\",2.15,10.1,0.33,0.38,0.887,0,\"new\",\"floor\",\"first-comabo-cm691-yellow-open\",\"type-fixture-apparel-cutaway-room-east-trial-sign\",\"FIRST / Comabo\",\"CM-691\",\"signage-digital-a-frame-open\",null,null,null,null,null],[\"fixture-apparel-cutaway-room-east-trial-stock\",\"level_ground\",0.25,0.25,1.2,0.45,2.1,0,\"new\",\"floor\",\"okamura-63y6am-za75\",\"type-fixture-apparel-cutaway-room-east-trial-stock\",\"オカムラ\",\"63Y6AM ZA75\",\"shelf-open\",null,null,null,null,null]],[[\"type-fixture-apparel-cutaway-room-east-trial-cutaway-checkout\",1.2,0.6,0.9,0.9,0.1,\"builtin-storeexpress-61-830-2-1-white-cutaway-h900-reference-0.1.0-near-5b91d0c30f76\",\"ストア・エキスプレス\",\"61-830-2-1\"],[\"type-fixture-apparel-cutaway-room-east-trial-fit1\",0.87,0.9,2.1,0.9,0.1,\"builtin-storeexpress-61-427-34-1-white-curtainless-0.1.3-near-4febfd48ddf8\",\"ストア・エキスプレス\",\"61-427-34-1\"],[\"type-fixture-apparel-cutaway-room-east-trial-fit2\",0.87,0.9,2.1,0.9,0.1,\"builtin-storeexpress-61-427-34-1-white-curtainless-0.1.3-near-4febfd48ddf8\",\"ストア・エキスプレス\",\"61-427-34-1\"],[\"type-fixture-apparel-cutaway-room-east-trial-kallax\",0.765,0.39,1.465,0.9,0.1,\"builtin-ikea-kallax-20351884-white-upright-0.1.0-near-60439b0b8e0f\",\"IKEA\",\"KALLAX 203.518.84\"],[\"type-fixture-apparel-cutaway-room-east-trial-mirror\",0.76,0.355,0.4,0.9,0.1,\"builtin-storeexpress-61-139-7-1-shoe-mirror-stool-0.1.1-near-5d3cf7f97c4f\",\"ストア・エキスプレス\",\"61-139-7-1\"],[\"type-fixture-apparel-cutaway-room-east-trial-rack0-0\",1.25,0.47,1.16,0.9,0.1,\"builtin-storeexpress-61-818-91-2-black-min1160-0.1.2-near-848a3eb24633\",\"ストア・エキスプレス\",\"61-818-91-2\"],[\"type-fixture-apparel-cutaway-room-east-trial-rack0-1\",1.25,0.47,1.16,0.9,0.1,\"builtin-storeexpress-61-818-91-2-black-min1160-0.1.2-near-848a3eb24633\",\"ストア・エキスプレス\",\"61-818-91-2\"],[\"type-fixture-apparel-cutaway-room-east-trial-rack0-2\",1.25,0.47,1.16,0.9,0.1,\"builtin-storeexpress-61-818-91-2-black-min1160-0.1.2-near-848a3eb24633\",\"ストア・エキスプレス\",\"61-818-91-2\"],[\"type-fixture-apparel-cutaway-room-east-trial-rack1-0\",1.25,0.47,1.16,0.9,0.1,\"builtin-storeexpress-61-818-91-2-black-min1160-0.1.2-near-848a3eb24633\",\"ストア・エキスプレス\",\"61-818-91-2\"],[\"type-fixture-apparel-cutaway-room-east-trial-rack1-1\",1.25,0.47,1.16,0.9,0.1,\"builtin-storeexpress-61-818-91-2-black-min1160-0.1.2-near-848a3eb24633\",\"ストア・エキスプレス\",\"61-818-91-2\"],[\"type-fixture-apparel-cutaway-room-east-trial-rack1-2\",1.25,0.47,1.16,0.9,0.1,\"builtin-storeexpress-61-818-91-2-black-min1160-0.1.2-near-848a3eb24633\",\"ストア・エキスプレス\",\"61-818-91-2\"],[\"type-fixture-apparel-cutaway-room-east-trial-rack2-0\",1.25,0.47,1.16,0.9,0.1,\"builtin-storeexpress-61-818-91-2-black-min1160-0.1.2-near-848a3eb24633\",\"ストア・エキスプレス\",\"61-818-91-2\"],[\"type-fixture-apparel-cutaway-room-east-trial-rack2-1\",1.25,0.47,1.16,0.9,0.1,\"builtin-storeexpress-61-818-91-2-black-min1160-0.1.2-near-848a3eb24633\",\"ストア・エキスプレス\",\"61-818-91-2\"],[\"type-fixture-apparel-cutaway-room-east-trial-rack2-2\",1.25,0.47,1.16,0.9,0.1,\"builtin-storeexpress-61-818-91-2-black-min1160-0.1.2-near-848a3eb24633\",\"ストア・エキスプレス\",\"61-818-91-2\"],[\"type-fixture-apparel-cutaway-room-east-trial-showcase\",0.954,0.419,1.8,0.9,0.1,\"builtin-storeexpress-lateral-showcase-90-180-0.1.2-near-4b867f20384e\",\"ストア・エキスプレス\",\"61-830-39-2\"],[\"type-fixture-apparel-cutaway-room-east-trial-sign\",0.33,0.38,0.887,0.9,0.1,\"builtin-first-comabo-cm691-yellow-open-0.1.2-near-0ad68a4830ea\",\"FIRST / Comabo\",\"CM-691\"],[\"type-fixture-apparel-cutaway-room-east-trial-stock\",1.2,0.45,2.1,0.9,0.1,\"builtin-okamura-63y6am-za75-0.1.2-near-563d2489ec9e\",\"オカムラ\",\"63Y6AM ZA75\"]],[[\"builtin-first-comabo-cm691-yellow-open-0.1.2-near-0ad68a4830ea\",\"builtin:first-comabo-cm691-yellow-open-0.1.2-near-0ad68a4830ea\",104400,\"model/gltf-binary\"],[\"builtin-ikea-kallax-20351884-white-upright-0.1.0-near-60439b0b8e0f\",\"builtin:ikea-kallax-20351884-white-upright-0.1.0-near-60439b0b8e0f\",76888,\"model/gltf-binary\"],[\"builtin-okamura-63y6am-za75-0.1.2-near-563d2489ec9e\",\"builtin:okamura-63y6am-za75-0.1.2-near-563d2489ec9e\",224940,\"model/gltf-binary\"],[\"builtin-storeexpress-61-139-7-1-shoe-mirror-stool-0.1.1-near-5d3cf7f97c4f\",\"builtin:storeexpress-61-139-7-1-shoe-mirror-stool-0.1.1-near-5d3cf7f97c4f\",121396,\"model/gltf-binary\"],[\"builtin-storeexpress-61-427-34-1-white-curtainless-0.1.3-near-4febfd48ddf8\",\"builtin:storeexpress-61-427-34-1-white-curtainless-0.1.3-near-4febfd48ddf8\",245208,\"model/gltf-binary\"],[\"builtin-storeexpress-61-818-91-2-black-min1160-0.1.2-near-848a3eb24633\",\"builtin:storeexpress-61-818-91-2-black-min1160-0.1.2-near-848a3eb24633\",138252,\"model/gltf-binary\"],[\"builtin-storeexpress-61-830-2-1-white-cutaway-h900-reference-0.1.0-near-5b91d0c30f76\",\"builtin:storeexpress-61-830-2-1-white-cutaway-h900-reference-0.1.0-near-5b91d0c30f76\",184804,\"model/gltf-binary\"],[\"builtin-storeexpress-lateral-showcase-90-180-0.1.2-near-4b867f20384e\",\"builtin:storeexpress-lateral-showcase-90-180-0.1.2-near-4b867f20384e\",299048,\"model/gltf-binary\"]]]"
+        },
+        "targetKind": "opening",
+        "targetIds": [
+          "opening-apparel-cutaway-room-east-trial-stock-east-door"
+        ]
+      }
+    }
+  ],
+  "frontResults": [
+    {
+      "query": {
+        "sample": "MUGI",
+        "sourceRole": "closed service-face reference HR-120BT/MBKH-4E; old rotations both0, no opposite front inferred",
+        "request": {
+          "levelId": "level_ground",
+          "first": {
+            "fixtureId": "fixture-fictional-bakery-mugi-20261227-fridge",
+            "presetId": "hoshizaki-hr120bt-handle683",
+            "revision": "0.1.0",
+            "basis": "registered-native-plan-negative-y-reference"
+          },
+          "second": {
+            "fixtureId": "fixture-fictional-bakery-mugi-20261227-proofer",
+            "presetId": "maruzen-mbkh4e-handle680-closed",
+            "revision": "0.1.2",
+            "basis": "registered-native-plan-negative-y-reference"
+          }
+        }
+      },
+      "result": {
+        "status": "not-assessed",
+        "reason": "not-opposing-faces",
+        "scope": "authored-closed-rectangle-reference-only",
+        "actualOperation": "not-assessed",
+        "snapshot": {
+          "projectId": "fictional-bakery-mugi-20261227",
+          "levelId": "level_ground",
+          "nativeVersion": 4,
+          "updatedAt": "2026-12-27T09:00:00.000Z",
+          "referenceGeometryKey": "[[[0,0],[9.6,0],[9.6,12.8],[0,12.8]],[[\"level_ground\",0,3]],[[\"wall-fictional-bakery-mugi-20261227-front\",\"level_ground\",0,12.8,9.6,12.8,0.16,3,0,\"new\"],[\"wall-fictional-bakery-mugi-20261227-left\",\"level_ground\",0,0,0,12.8,0.16,3,0,\"new\"],[\"wall-fictional-bakery-mugi-20261227-partition\",\"level_ground\",0,5.3,9.6,5.3,0.14,3,0,\"new\"],[\"wall-fictional-bakery-mugi-20261227-rear\",\"level_ground\",0,0,9.6,0,0.16,3,0,\"new\"],[\"wall-fictional-bakery-mugi-20261227-right\",\"level_ground\",9.6,0,9.6,12.8,0.16,3,0,\"new\"]],[[\"opening-fictional-bakery-mugi-20261227-entry\",\"wall-fictional-bakery-mugi-20261227-front\",\"door\",4.85,2.2,2.3,0,\"sliding\",\"left\",2,null],[\"opening-fictional-bakery-mugi-20261227-production-view\",\"wall-fictional-bakery-mugi-20261227-partition\",\"window\",2.6,3,1.4,0.95,\"fixed\",\"left\",1,null],[\"opening-fictional-bakery-mugi-20261227-replenish\",\"wall-fictional-bakery-mugi-20261227-partition\",\"passage\",7.95,1.4,2.2,0,\"none\",\"left\",1,null],[\"opening-fictional-bakery-mugi-20261227-show-left\",\"wall-fictional-bakery-mugi-20261227-front\",\"window\",1.7,2.5,2,0.45,\"fixed\",\"left\",1,null],[\"opening-fictional-bakery-mugi-20261227-show-right\",\"wall-fictional-bakery-mugi-20261227-front\",\"window\",7.9,2.5,2,0.45,\"fixed\",\"left\",1,null],[\"opening-fictional-bakery-mugi-20261227-staff-door\",\"wall-fictional-bakery-mugi-20261227-left\",\"door\",2.4,1.2,2.2,0,\"sliding\",\"left\",2,null]],[[\"fixture-fictional-bakery-mugi-20261227-blast\",\"level_ground\",0.4,0.35,0.84,0.88,1.95,0,\"new\",\"floor\",\"fujimak-frbc121eb-closed\",\"type-fixture-fictional-bakery-mugi-20261227-blast\",\"フジマック\",\"FRBC121EB\",\"blast-chiller-handleless-split-closed\",null,null,null,null,null],[\"fixture-fictional-bakery-mugi-20261227-bread-a\",\"level_ground\",0.5,7,1.2,0.6,1.5,0,\"new\",\"floor\",\"aichi-display-nkb120-back-open-box-shelf-reference\",\"type-fixture-fictional-bakery-mugi-20261227-bread-a\",\"愛知ディスプレイ製作所\",\"NKB-120\",\"shelf-back-open-two-box-sliding-storage-reference\",null,null,null,null,null],[\"fixture-fictional-bakery-mugi-20261227-bread-b\",\"level_ground\",3,7,1.2,0.6,1.5,0,\"new\",\"floor\",\"aichi-display-nkb120-back-open-box-shelf-reference\",\"type-fixture-fictional-bakery-mugi-20261227-bread-b\",\"愛知ディスプレイ製作所\",\"NKB-120\",\"shelf-back-open-two-box-sliding-storage-reference\",null,null,null,null,null],[\"fixture-fictional-bakery-mugi-20261227-bread-c\",\"level_ground\",5.5,7,1.2,0.6,1.5,0,\"new\",\"floor\",\"aichi-display-nkb120-back-open-box-shelf-reference\",\"type-fixture-fictional-bakery-mugi-20261227-bread-c\",\"愛知ディスプレイ製作所\",\"NKB-120\",\"shelf-back-open-two-box-sliding-storage-reference\",null,null,null,null,null],[\"fixture-fictional-bakery-mugi-20261227-cart-a\",\"level_ground\",0.4,3.65,0.495,0.62,1.705,0,\"new\",\"floor\",\"maruzen-mbrc620\",\"type-fixture-fictional-bakery-mugi-20261227-cart-a\",\"マルゼン\",\"MBRC-620\",\"bakery-rack-cart-empty\",null,null,null,null,null],[\"fixture-fictional-bakery-mugi-20261227-cart-b\",\"level_ground\",0.4,4.35,0.495,0.62,1.705,0,\"new\",\"floor\",\"maruzen-mbrc620\",\"type-fixture-fictional-bakery-mugi-20261227-cart-b\",\"マルゼン\",\"MBRC-620\",\"bakery-rack-cart-empty\",null,null,null,null,null],[\"fixture-fictional-bakery-mugi-20261227-cash\",\"level_ground\",7.05,10.7,1.2,0.6,1.1,180,\"new\",\"floor\",\"storeexpress-61-830-18-1-white-smalltop-open-h1100\",\"type-fixture-fictional-bakery-mugi-20261227-cash\",\"ストア・エキスプレス\",\"61-830-18-1\",\"checkout-smalltop-open-reference\",null,null,null,null,null],[\"fixture-fictional-bakery-mugi-20261227-cold\",\"level_ground\",0.5,9.4,1.2,0.45,0.8,0,\"new\",\"floor\",\"hoshizaki-rts120std\",\"type-fixture-fictional-bakery-mugi-20261227-cold\",\"ホシザキ\",\"RTS-120STD\",\"showcase-glass\",null,null,null,null,null],[\"fixture-fictional-bakery-mugi-20261227-fridge\",\"level_ground\",1.5,0.35,1.2,0.683,1.91,0,\"new\",\"floor\",\"hoshizaki-hr120bt-handle683\",\"type-fixture-fictional-bakery-mugi-20261227-fridge\",\"ホシザキ\",\"HR-120BT\",\"fridge-four-door-single-refrigerator-closed\",null,null,null,null,null],[\"fixture-fictional-bakery-mugi-20261227-ingredient-rack\",\"level_ground\",7.95,0.35,1.5,0.6,1.85,0,\"new\",\"floor\",\"tanico-tre-pr-150\",\"type-fixture-fictional-bakery-mugi-20261227-ingredient-rack\",\"タニコー\",\"TRE-PR-150\",\"shelf-open\",null,null,null,null,null],[\"fixture-fictional-bakery-mugi-20261227-mixer\",\"level_ground\",2.95,0.35,0.566,0.847,1.055,0,\"new\",\"floor\",\"aicohsha-as25c-closed\",\"type-fixture-fictional-bakery-mugi-20261227-mixer\",\"愛工舎\",\"AS25C\",\"spiral-mixer-closed-empty-reference\",null,null,null,null,null],[\"fixture-fictional-bakery-mugi-20261227-pack-aux\",\"level_ground\",8.5,10.7,0.9,0.45,0.92,180,\"new\",\"floor\",\"storeexpress-61-809-53-2-white\",\"type-fixture-fictional-bakery-mugi-20261227-pack-aux\",\"ストア・エキスプレス\",\"61-809-53-2\",\"cabinet-solid\",null,null,null,null,null],[\"fixture-fictional-bakery-mugi-20261227-prep-large\",\"level_ground\",1.65,3.65,1.8,0.6,0.85,180,\"new\",\"floor\",\"tanico-tre-wt180nb\",\"type-fixture-fictional-bakery-mugi-20261227-prep-large\",\"タニコー\",\"TRE-WT-180NB\",\"worktable-open\",null,null,null,null,null],[\"fixture-fictional-bakery-mugi-20261227-prep-mid\",\"level_ground\",4,3.65,1.5,0.6,0.85,180,\"new\",\"floor\",\"tanico-tre-wt150nb\",\"type-fixture-fictional-bakery-mugi-20261227-prep-mid\",\"タニコー\",\"TRE-WT-150NB\",\"worktable-no-backguard-removable-slat-reference\",null,null,null,null,null],[\"fixture-fictional-bakery-mugi-20261227-prep-small\",\"level_ground\",6.05,3.65,0.9,0.6,0.85,180,\"new\",\"floor\",\"tanico-tre-wt90nb\",\"type-fixture-fictional-bakery-mugi-20261227-prep-small\",\"タニコー\",\"TRE-WT-90NB\",\"worktable-no-backguard-removable-slat-reference\",null,null,null,null,null],[\"fixture-fictional-bakery-mugi-20261227-proofer\",\"level_ground\",3.8,0.35,0.77,0.68,1,0,\"new\",\"floor\",\"maruzen-mbkh4e-handle680-closed\",\"type-fixture-fictional-bakery-mugi-20261227-proofer\",\"マルゼン\",\"MBKH-4E\",\"proofer-ten-rail-closed-reference\",null,null,null,null,null],[\"fixture-fictional-bakery-mugi-20261227-sink\",\"level_ground\",6.45,0.35,1.2,0.6,0.8,0,\"new\",\"floor\",\"maruzen-bs2-126n\",\"type-fixture-fictional-bakery-mugi-20261227-sink\",\"マルゼン\",\"BS2-126N\",\"sink-double-no-backguard\",null,null,null,null,null]],[[\"type-fixture-fictional-bakery-mugi-20261227-blast\",0.84,0.88,1.95,0.9,0.1,\"builtin-fujimak-frbc121eb-closed-0.1.2-near-b723530521a9\",\"フジマック\",\"FRBC121EB\"],[\"type-fixture-fictional-bakery-mugi-20261227-bread-a\",1.2,0.6,1.5,0.9,0.1,\"builtin-aichi-display-nkb120-back-open-box-shelf-reference-0.1.1-near-a5844ca1e882\",\"愛知ディスプレイ製作所\",\"NKB-120\"],[\"type-fixture-fictional-bakery-mugi-20261227-bread-b\",1.2,0.6,1.5,0.9,0.1,\"builtin-aichi-display-nkb120-back-open-box-shelf-reference-0.1.1-near-a5844ca1e882\",\"愛知ディスプレイ製作所\",\"NKB-120\"],[\"type-fixture-fictional-bakery-mugi-20261227-bread-c\",1.2,0.6,1.5,0.9,0.1,\"builtin-aichi-display-nkb120-back-open-box-shelf-reference-0.1.1-near-a5844ca1e882\",\"愛知ディスプレイ製作所\",\"NKB-120\"],[\"type-fixture-fictional-bakery-mugi-20261227-cart-a\",0.495,0.62,1.705,0.9,0.1,\"builtin-maruzen-mbrc620-0.1.2-near-172f9c90985a\",\"マルゼン\",\"MBRC-620\"],[\"type-fixture-fictional-bakery-mugi-20261227-cart-b\",0.495,0.62,1.705,0.9,0.1,\"builtin-maruzen-mbrc620-0.1.2-near-172f9c90985a\",\"マルゼン\",\"MBRC-620\"],[\"type-fixture-fictional-bakery-mugi-20261227-cash\",1.2,0.6,1.1,0.9,0.1,\"builtin-storeexpress-61-830-18-1-white-smalltop-open-h1100-0.1.0-near-aa53d4ee1900\",\"ストア・エキスプレス\",\"61-830-18-1\"],[\"type-fixture-fictional-bakery-mugi-20261227-cold\",1.2,0.45,0.8,0.9,0.1,\"builtin-hoshizaki-rts120std-0.1.1-near-3bd7ec16ccb2\",\"ホシザキ\",\"RTS-120STD\"],[\"type-fixture-fictional-bakery-mugi-20261227-fridge\",1.2,0.683,1.91,0.9,0.1,\"builtin-hoshizaki-hr120bt-handle683-0.1.0-near-53735430e539\",\"ホシザキ\",\"HR-120BT\"],[\"type-fixture-fictional-bakery-mugi-20261227-ingredient-rack\",1.5,0.6,1.85,0.9,0.1,\"builtin-tanico-tre-pr-150-0.1.0-near-cd173f5ecf9c\",\"タニコー\",\"TRE-PR-150\"],[\"type-fixture-fictional-bakery-mugi-20261227-mixer\",0.566,0.847,1.055,0.9,0.1,\"builtin-aicohsha-as25c-closed-0.1.2-near-e14909a9c087\",\"愛工舎\",\"AS25C\"],[\"type-fixture-fictional-bakery-mugi-20261227-pack-aux\",0.9,0.45,0.92,0.9,0.1,\"builtin-storeexpress-61-809-53-2-white-0.1.0-near-0ac46a5af954\",\"ストア・エキスプレス\",\"61-809-53-2\"],[\"type-fixture-fictional-bakery-mugi-20261227-prep-large\",1.8,0.6,0.85,0.9,0.1,\"builtin-tanico-tre-wt180nb-0.1.0-near-6da7a17a2970\",\"タニコー\",\"TRE-WT-180NB\"],[\"type-fixture-fictional-bakery-mugi-20261227-prep-mid\",1.5,0.6,0.85,0.9,0.1,\"builtin-tanico-tre-wt150nb-0.1.0-near-3e21cdca239a\",\"タニコー\",\"TRE-WT-150NB\"],[\"type-fixture-fictional-bakery-mugi-20261227-prep-small\",0.9,0.6,0.85,0.9,0.1,\"builtin-tanico-tre-wt90nb-0.1.0-near-0d9cbbe8d6eb\",\"タニコー\",\"TRE-WT-90NB\"],[\"type-fixture-fictional-bakery-mugi-20261227-proofer\",0.77,0.68,1,0.9,0.1,\"builtin-maruzen-mbkh4e-handle680-closed-0.1.2-near-887f7805105d\",\"マルゼン\",\"MBKH-4E\"],[\"type-fixture-fictional-bakery-mugi-20261227-sink\",1.2,0.6,0.8,0.9,0.1,\"builtin-maruzen-bs2-126n-0.1.1-near-53d8110509d3\",\"マルゼン\",\"BS2-126N\"]],[[\"builtin-aichi-display-nkb120-back-open-box-shelf-reference-0.1.1-near-a5844ca1e882\",\"builtin:aichi-display-nkb120-back-open-box-shelf-reference-0.1.1-near-a5844ca1e882\",63396,\"model/gltf-binary\"],[\"builtin-aicohsha-as25c-closed-0.1.2-near-e14909a9c087\",\"builtin:aicohsha-as25c-closed-0.1.2-near-e14909a9c087\",110184,\"model/gltf-binary\"],[\"builtin-fujimak-frbc121eb-closed-0.1.2-near-b723530521a9\",\"builtin:fujimak-frbc121eb-closed-0.1.2-near-b723530521a9\",174120,\"model/gltf-binary\"],[\"builtin-hoshizaki-hr120bt-handle683-0.1.0-near-53735430e539\",\"builtin:hoshizaki-hr120bt-handle683-0.1.0-near-53735430e539\",118700,\"model/gltf-binary\"],[\"builtin-hoshizaki-rts120std-0.1.1-near-3bd7ec16ccb2\",\"builtin:hoshizaki-rts120std-0.1.1-near-3bd7ec16ccb2\",349308,\"model/gltf-binary\"],[\"builtin-maruzen-bs2-126n-0.1.1-near-53d8110509d3\",\"builtin:maruzen-bs2-126n-0.1.1-near-53d8110509d3\",173480,\"model/gltf-binary\"],[\"builtin-maruzen-mbkh4e-handle680-closed-0.1.2-near-887f7805105d\",\"builtin:maruzen-mbkh4e-handle680-closed-0.1.2-near-887f7805105d\",84432,\"model/gltf-binary\"],[\"builtin-maruzen-mbrc620-0.1.2-near-172f9c90985a\",\"builtin:maruzen-mbrc620-0.1.2-near-172f9c90985a\",169060,\"model/gltf-binary\"],[\"builtin-storeexpress-61-809-53-2-white-0.1.0-near-0ac46a5af954\",\"builtin:storeexpress-61-809-53-2-white-0.1.0-near-0ac46a5af954\",147636,\"model/gltf-binary\"],[\"builtin-storeexpress-61-830-18-1-white-smalltop-open-h1100-0.1.0-near-aa53d4ee1900\",\"builtin:storeexpress-61-830-18-1-white-smalltop-open-h1100-0.1.0-near-aa53d4ee1900\",85952,\"model/gltf-binary\"],[\"builtin-tanico-tre-pr-150-0.1.0-near-cd173f5ecf9c\",\"builtin:tanico-tre-pr-150-0.1.0-near-cd173f5ecf9c\",338364,\"model/gltf-binary\"],[\"builtin-tanico-tre-wt150nb-0.1.0-near-3e21cdca239a\",\"builtin:tanico-tre-wt150nb-0.1.0-near-3e21cdca239a\",70140,\"model/gltf-binary\"],[\"builtin-tanico-tre-wt180nb-0.1.0-near-6da7a17a2970\",\"builtin:tanico-tre-wt180nb-0.1.0-near-6da7a17a2970\",189684,\"model/gltf-binary\"],[\"builtin-tanico-tre-wt90nb-0.1.0-near-0d9cbbe8d6eb\",\"builtin:tanico-tre-wt90nb-0.1.0-near-0d9cbbe8d6eb\",63680,\"model/gltf-binary\"]]]"
+        },
+        "targetKind": "fixture",
+        "targetIds": [
+          "fixture-fictional-bakery-mugi-20261227-fridge",
+          "fixture-fictional-bakery-mugi-20261227-proofer"
+        ]
+      }
+    },
+    {
+      "query": {
+        "sample": "HIBIKI",
+        "sourceRole": "closed frost/cold merchandising front references MRS060/SAR350, old rotations both90; no opposed pair inferred",
+        "request": {
+          "levelId": "level_ground",
+          "first": {
+            "fixtureId": "fixture-fictional-mini-super-hibiki-20261227-freezer-shop",
+            "presetId": "galilei-mrs060fwsr2-15-closed-rear7435-reference",
+            "revision": "0.1.0",
+            "basis": "registered-native-plan-negative-y-reference"
+          },
+          "second": {
+            "fixtureId": "fixture-fictional-mini-super-hibiki-20261227-chilled-1",
+            "presetId": "panasonic-sar350tvc-open-three-shelf-glass-sides",
+            "revision": "0.1.0",
+            "basis": "registered-native-plan-negative-y-reference"
+          }
+        }
+      },
+      "result": {
+        "status": "not-assessed",
+        "reason": "not-opposing-faces",
+        "scope": "authored-closed-rectangle-reference-only",
+        "actualOperation": "not-assessed",
+        "snapshot": {
+          "projectId": "fictional-mini-super-hibiki-20261227",
+          "levelId": "level_ground",
+          "nativeVersion": 4,
+          "updatedAt": "2026-12-27T09:00:00.000Z",
+          "referenceGeometryKey": "[[[0,0],[12.8,0],[12.8,16.4],[0,16.4]],[[\"level_ground\",0,3.3]],[[\"wall-fictional-mini-super-hibiki-20261227-front\",\"level_ground\",0,16.4,12.8,16.4,0.16,3.3,0,\"new\"],[\"wall-fictional-mini-super-hibiki-20261227-left\",\"level_ground\",0,0,0,16.4,0.16,3.3,0,\"new\"],[\"wall-fictional-mini-super-hibiki-20261227-partition\",\"level_ground\",0,4.4,12.8,4.4,0.14,3.3,0,\"new\"],[\"wall-fictional-mini-super-hibiki-20261227-rear\",\"level_ground\",0,0,12.8,0,0.16,3.3,0,\"new\"],[\"wall-fictional-mini-super-hibiki-20261227-right\",\"level_ground\",12.8,0,12.8,16.4,0.16,3.3,0,\"new\"]],[[\"opening-fictional-mini-super-hibiki-20261227-cold-refill\",\"wall-fictional-mini-super-hibiki-20261227-partition\",\"passage\",10.8,1.4,2.3,0,\"none\",\"left\",1,null],[\"opening-fictional-mini-super-hibiki-20261227-entry\",\"wall-fictional-mini-super-hibiki-20261227-front\",\"door\",11.55,2,2.4,0,\"sliding\",\"left\",2,null],[\"opening-fictional-mini-super-hibiki-20261227-exit\",\"wall-fictional-mini-super-hibiki-20261227-front\",\"door\",4.6,1.8,2.3,0,\"sliding\",\"left\",2,null],[\"opening-fictional-mini-super-hibiki-20261227-receiving\",\"wall-fictional-mini-super-hibiki-20261227-left\",\"door\",2.25,1.6,2.3,0,\"sliding\",\"left\",2,null],[\"opening-fictional-mini-super-hibiki-20261227-refill\",\"wall-fictional-mini-super-hibiki-20261227-partition\",\"passage\",1.5,1.2,2.3,0,\"none\",\"left\",1,null],[\"opening-fictional-mini-super-hibiki-20261227-show-center\",\"wall-fictional-mini-super-hibiki-20261227-front\",\"window\",7.5,3.2,2,0.45,\"fixed\",\"left\",1,null],[\"opening-fictional-mini-super-hibiki-20261227-show-left\",\"wall-fictional-mini-super-hibiki-20261227-front\",\"window\",1.55,2.2,2,0.45,\"fixed\",\"left\",1,null]],[[\"fixture-fictional-mini-super-hibiki-20261227-bag-aux-1\",\"level_ground\",1.4,14.5,0.9,0.45,0.92,0,\"new\",\"floor\",\"storeexpress-61-809-53-2-white\",\"type-fixture-fictional-mini-super-hibiki-20261227-bag-aux-1\",\"ストア・エキスプレス\",\"61-809-53-2\",\"cabinet-solid\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-bag-aux-2\",\"level_ground\",2.5,14.5,0.9,0.45,0.92,0,\"new\",\"floor\",\"storeexpress-61-809-53-2-white\",\"type-fixture-fictional-mini-super-hibiki-20261227-bag-aux-2\",\"ストア・エキスプレス\",\"61-809-53-2\",\"cabinet-solid\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-cage-a\",\"level_ground\",0.4,0.35,0.857,0.656,1.7,0,\"new\",\"floor\",\"makitech-mpr3-c-cage-8576561700-reference\",\"type-fixture-fictional-mini-super-hibiki-20261227-cage-a\",\"株式会社マキテック\",\"MPR-3\",\"rollbox-cage-deployed-closed-bar-reference\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-cage-b\",\"level_ground\",4.3,3.1,0.857,0.656,1.7,0,\"new\",\"floor\",\"makitech-mpr3-c-cage-8576561700-reference\",\"type-fixture-fictional-mini-super-hibiki-20261227-cage-b\",\"株式会社マキテック\",\"MPR-3\",\"rollbox-cage-deployed-closed-bar-reference\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-cash-1\",\"level_ground\",7.2,14.2,1.2,0.6,0.91,180,\"new\",\"floor\",\"storeexpress-61-838-6-1-black-flat-open-h910-reference\",\"type-fixture-fictional-mini-super-hibiki-20261227-cash-1\",\"ストア・エキスプレス\",\"61-838-6-1\",\"checkout-flat-open-storage-reference\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-cash-2\",\"level_ground\",9.4,14.2,1.2,0.6,0.91,180,\"new\",\"floor\",\"storeexpress-61-838-6-1-black-flat-open-h910-reference\",\"type-fixture-fictional-mini-super-hibiki-20261227-cash-2\",\"ストア・エキスプレス\",\"61-838-6-1\",\"checkout-flat-open-storage-reference\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-chilled-1\",\"level_ground\",11.605,7.645,0.89,0.6,1.5,90,\"new\",\"floor\",\"panasonic-sar350tvc-open-three-shelf-glass-sides\",\"type-fixture-fictional-mini-super-hibiki-20261227-chilled-1\",\"パナソニック\",\"SAR-350TVC\",\"refrigerated-open-three-shelf-glass-sides-reference\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-chilled-2\",\"level_ground\",11.605,9.145,0.89,0.6,1.5,90,\"new\",\"floor\",\"panasonic-sar350tvc-open-three-shelf-glass-sides\",\"type-fixture-fictional-mini-super-hibiki-20261227-chilled-2\",\"パナソニック\",\"SAR-350TVC\",\"refrigerated-open-three-shelf-glass-sides-reference\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-freezer-back\",\"level_ground\",5.2,0.35,1.104,0.743,0.852,0,\"new\",\"floor\",\"jcm-jcmc310-closed\",\"type-fixture-fictional-mini-super-hibiki-20261227-freezer-back\",\"JCM\",\"JCMC-310\",\"chest-freezer-lid-closed\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-freezer-shop\",\"level_ground\",11.72075,6.22925,0.602,0.7435,1.5,90,\"new\",\"floor\",\"galilei-mrs060fwsr2-15-closed-rear7435-reference\",\"type-fixture-fictional-mini-super-hibiki-20261227-freezer-shop\",\"フクシマガリレイ株式会社\",\"MRS-060FWSR2-15\",\"freezer-single-glass-door-six-shelf-closed-reference\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-fridge-back\",\"level_ground\",6.65,0.35,1.2,0.683,1.91,0,\"new\",\"floor\",\"hoshizaki-hr120bt-handle683\",\"type-fixture-fictional-mini-super-hibiki-20261227-fridge-back\",\"ホシザキ\",\"HR-120BT\",\"fridge-four-door-single-refrigerator-closed\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-high-1\",\"level_ground\",6.875,6.125,0.926,0.876,1.65,90,\"new\",\"floor\",\"storeexpress-61-651-3-4-black-net-double\",\"type-fixture-fictional-mini-super-hibiki-20261227-high-1\",\"ストア・エキスプレス\",\"61-651-3-4\",\"gondola-double-net-empty-static\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-high-2\",\"level_ground\",6.875,7.375,0.926,0.876,1.65,90,\"new\",\"floor\",\"storeexpress-61-651-3-4-black-net-double\",\"type-fixture-fictional-mini-super-hibiki-20261227-high-2\",\"ストア・エキスプレス\",\"61-651-3-4\",\"gondola-double-net-empty-static\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-high-3\",\"level_ground\",6.875,8.625,0.926,0.876,1.65,90,\"new\",\"floor\",\"storeexpress-61-651-3-4-black-net-double\",\"type-fixture-fictional-mini-super-hibiki-20261227-high-3\",\"ストア・エキスプレス\",\"61-651-3-4\",\"gondola-double-net-empty-static\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-high-4\",\"level_ground\",6.875,9.875,0.926,0.876,1.65,90,\"new\",\"floor\",\"storeexpress-61-651-3-4-black-net-double\",\"type-fixture-fictional-mini-super-hibiki-20261227-high-4\",\"ストア・エキスプレス\",\"61-651-3-4\",\"gondola-double-net-empty-static\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-island-1\",\"level_ground\",9,8.1,1.17,0.87,0.83,0,\"new\",\"floor\",\"panasonic-sar-es120fu-open-glass\",\"type-fixture-fictional-mini-super-hibiki-20261227-island-1\",\"パナソニック\",\"SAR-ES120FU\",\"showcase-island-open-glass\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-island-2\",\"level_ground\",9,10,1.17,0.87,0.83,0,\"new\",\"floor\",\"panasonic-sar-es120fu-open-glass\",\"type-fixture-fictional-mini-super-hibiki-20261227-island-2\",\"パナソニック\",\"SAR-ES120FU\",\"showcase-island-open-glass\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-low-1\",\"level_ground\",3.075,6.275,1.226,0.876,1.2,90,\"new\",\"floor\",\"storeexpress-61-535-29-1-black-board-double\",\"type-fixture-fictional-mini-super-hibiki-20261227-low-1\",\"ストア・エキスプレス\",\"61-535-29-1\",\"gondola-double-board-empty-static\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-low-2\",\"level_ground\",3.075,7.725,1.226,0.876,1.2,90,\"new\",\"floor\",\"storeexpress-61-535-29-1-black-board-double\",\"type-fixture-fictional-mini-super-hibiki-20261227-low-2\",\"ストア・エキスプレス\",\"61-535-29-1\",\"gondola-double-board-empty-static\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-low-3\",\"level_ground\",3.075,9.175,1.226,0.876,1.2,90,\"new\",\"floor\",\"storeexpress-61-535-29-1-black-board-double\",\"type-fixture-fictional-mini-super-hibiki-20261227-low-3\",\"ストア・エキスプレス\",\"61-535-29-1\",\"gondola-double-board-empty-static\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-low-4\",\"level_ground\",3.075,10.625,1.226,0.876,1.2,90,\"new\",\"floor\",\"storeexpress-61-535-29-1-black-board-double\",\"type-fixture-fictional-mini-super-hibiki-20261227-low-4\",\"ストア・エキスプレス\",\"61-535-29-1\",\"gondola-double-board-empty-static\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-prep\",\"level_ground\",8.2,0.35,1.5,0.6,0.85,0,\"new\",\"floor\",\"tanico-tre-wt150nb\",\"type-fixture-fictional-mini-super-hibiki-20261227-prep\",\"タニコー\",\"TRE-WT-150NB\",\"worktable-no-backguard-removable-slat-reference\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-sink\",\"level_ground\",10.05,0.35,1.2,0.6,0.8,0,\"new\",\"floor\",\"maruzen-bs2-126n\",\"type-fixture-fictional-mini-super-hibiki-20261227-sink\",\"マルゼン\",\"BS2-126N\",\"sink-double-no-backguard\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-stock-a\",\"level_ground\",1.6,0.35,1.5,0.6,1.85,0,\"new\",\"floor\",\"tanico-tre-pr-150\",\"type-fixture-fictional-mini-super-hibiki-20261227-stock-a\",\"タニコー\",\"TRE-PR-150\",\"shelf-open\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-stock-b\",\"level_ground\",3.35,0.35,1.5,0.6,1.85,0,\"new\",\"floor\",\"tanico-tre-pr-150\",\"type-fixture-fictional-mini-super-hibiki-20261227-stock-b\",\"タニコー\",\"TRE-PR-150\",\"shelf-open\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-wood-1\",\"level_ground\",1.15,6.6,1.2,0.6,1.5,270,\"new\",\"floor\",\"aichi-display-nkb120-back-open-box-shelf-reference\",\"type-fixture-fictional-mini-super-hibiki-20261227-wood-1\",\"愛知ディスプレイ製作所\",\"NKB-120\",\"shelf-back-open-two-box-sliding-storage-reference\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-wood-2\",\"level_ground\",1.15,8.4,1.2,0.6,1.5,270,\"new\",\"floor\",\"aichi-display-nkb120-back-open-box-shelf-reference\",\"type-fixture-fictional-mini-super-hibiki-20261227-wood-2\",\"愛知ディスプレイ製作所\",\"NKB-120\",\"shelf-back-open-two-box-sliding-storage-reference\",null,null,null,null,null],[\"fixture-fictional-mini-super-hibiki-20261227-wood-3\",\"level_ground\",1.15,10.2,1.2,0.6,1.5,270,\"new\",\"floor\",\"aichi-display-nkb120-back-open-box-shelf-reference\",\"type-fixture-fictional-mini-super-hibiki-20261227-wood-3\",\"愛知ディスプレイ製作所\",\"NKB-120\",\"shelf-back-open-two-box-sliding-storage-reference\",null,null,null,null,null]],[[\"type-fixture-fictional-mini-super-hibiki-20261227-bag-aux-1\",0.9,0.45,0.92,0.9,0.1,\"builtin-storeexpress-61-809-53-2-white-0.1.0-near-0ac46a5af954\",\"ストア・エキスプレス\",\"61-809-53-2\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-bag-aux-2\",0.9,0.45,0.92,0.9,0.1,\"builtin-storeexpress-61-809-53-2-white-0.1.0-near-0ac46a5af954\",\"ストア・エキスプレス\",\"61-809-53-2\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-cage-a\",0.857,0.656,1.7,0.9,0.1,\"builtin-makitech-mpr3-c-cage-8576561700-reference-0.1.1-near-f58200791ab4\",\"株式会社マキテック\",\"MPR-3\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-cage-b\",0.857,0.656,1.7,0.9,0.1,\"builtin-makitech-mpr3-c-cage-8576561700-reference-0.1.1-near-f58200791ab4\",\"株式会社マキテック\",\"MPR-3\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-cash-1\",1.2,0.6,0.91,0.9,0.1,\"builtin-storeexpress-61-838-6-1-black-flat-open-h910-reference-0.1.2-near-dde04b95c22b\",\"ストア・エキスプレス\",\"61-838-6-1\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-cash-2\",1.2,0.6,0.91,0.9,0.1,\"builtin-storeexpress-61-838-6-1-black-flat-open-h910-reference-0.1.2-near-dde04b95c22b\",\"ストア・エキスプレス\",\"61-838-6-1\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-chilled-1\",0.89,0.6,1.5,0.9,0.1,\"builtin-panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c\",\"パナソニック\",\"SAR-350TVC\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-chilled-2\",0.89,0.6,1.5,0.9,0.1,\"builtin-panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c\",\"パナソニック\",\"SAR-350TVC\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-freezer-back\",1.104,0.743,0.852,0.9,0.1,\"builtin-jcm-jcmc310-closed-0.1.2-near-2cfcdfe81d7f\",\"JCM\",\"JCMC-310\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-freezer-shop\",0.602,0.7435,1.5,0.9,0.1,\"builtin-galilei-mrs060fwsr2-15-closed-rear7435-reference-0.1.0-near-c2494bf24e7d\",\"フクシマガリレイ株式会社\",\"MRS-060FWSR2-15\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-fridge-back\",1.2,0.683,1.91,0.9,0.1,\"builtin-hoshizaki-hr120bt-handle683-0.1.0-near-53735430e539\",\"ホシザキ\",\"HR-120BT\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-high-1\",0.926,0.876,1.65,0.9,0.1,\"builtin-storeexpress-61-651-3-4-black-net-double-0.1.0-near-efc53dee714c\",\"ストア・エキスプレス\",\"61-651-3-4\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-high-2\",0.926,0.876,1.65,0.9,0.1,\"builtin-storeexpress-61-651-3-4-black-net-double-0.1.0-near-efc53dee714c\",\"ストア・エキスプレス\",\"61-651-3-4\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-high-3\",0.926,0.876,1.65,0.9,0.1,\"builtin-storeexpress-61-651-3-4-black-net-double-0.1.0-near-efc53dee714c\",\"ストア・エキスプレス\",\"61-651-3-4\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-high-4\",0.926,0.876,1.65,0.9,0.1,\"builtin-storeexpress-61-651-3-4-black-net-double-0.1.0-near-efc53dee714c\",\"ストア・エキスプレス\",\"61-651-3-4\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-island-1\",1.17,0.87,0.83,0.9,0.1,\"builtin-panasonic-sar-es120fu-open-glass-0.1.2-near-f69eec6328e1\",\"パナソニック\",\"SAR-ES120FU\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-island-2\",1.17,0.87,0.83,0.9,0.1,\"builtin-panasonic-sar-es120fu-open-glass-0.1.2-near-f69eec6328e1\",\"パナソニック\",\"SAR-ES120FU\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-low-1\",1.226,0.876,1.2,0.9,0.1,\"builtin-storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc\",\"ストア・エキスプレス\",\"61-535-29-1\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-low-2\",1.226,0.876,1.2,0.9,0.1,\"builtin-storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc\",\"ストア・エキスプレス\",\"61-535-29-1\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-low-3\",1.226,0.876,1.2,0.9,0.1,\"builtin-storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc\",\"ストア・エキスプレス\",\"61-535-29-1\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-low-4\",1.226,0.876,1.2,0.9,0.1,\"builtin-storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc\",\"ストア・エキスプレス\",\"61-535-29-1\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-prep\",1.5,0.6,0.85,0.9,0.1,\"builtin-tanico-tre-wt150nb-0.1.0-near-3e21cdca239a\",\"タニコー\",\"TRE-WT-150NB\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-sink\",1.2,0.6,0.8,0.9,0.1,\"builtin-maruzen-bs2-126n-0.1.1-near-53d8110509d3\",\"マルゼン\",\"BS2-126N\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-stock-a\",1.5,0.6,1.85,0.9,0.1,\"builtin-tanico-tre-pr-150-0.1.0-near-cd173f5ecf9c\",\"タニコー\",\"TRE-PR-150\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-stock-b\",1.5,0.6,1.85,0.9,0.1,\"builtin-tanico-tre-pr-150-0.1.0-near-cd173f5ecf9c\",\"タニコー\",\"TRE-PR-150\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-wood-1\",1.2,0.6,1.5,0.9,0.1,\"builtin-aichi-display-nkb120-back-open-box-shelf-reference-0.1.1-near-a5844ca1e882\",\"愛知ディスプレイ製作所\",\"NKB-120\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-wood-2\",1.2,0.6,1.5,0.9,0.1,\"builtin-aichi-display-nkb120-back-open-box-shelf-reference-0.1.1-near-a5844ca1e882\",\"愛知ディスプレイ製作所\",\"NKB-120\"],[\"type-fixture-fictional-mini-super-hibiki-20261227-wood-3\",1.2,0.6,1.5,0.9,0.1,\"builtin-aichi-display-nkb120-back-open-box-shelf-reference-0.1.1-near-a5844ca1e882\",\"愛知ディスプレイ製作所\",\"NKB-120\"]],[[\"builtin-aichi-display-nkb120-back-open-box-shelf-reference-0.1.1-near-a5844ca1e882\",\"builtin:aichi-display-nkb120-back-open-box-shelf-reference-0.1.1-near-a5844ca1e882\",63396,\"model/gltf-binary\"],[\"builtin-galilei-mrs060fwsr2-15-closed-rear7435-reference-0.1.0-near-c2494bf24e7d\",\"builtin:galilei-mrs060fwsr2-15-closed-rear7435-reference-0.1.0-near-c2494bf24e7d\",41032,\"model/gltf-binary\"],[\"builtin-hoshizaki-hr120bt-handle683-0.1.0-near-53735430e539\",\"builtin:hoshizaki-hr120bt-handle683-0.1.0-near-53735430e539\",118700,\"model/gltf-binary\"],[\"builtin-jcm-jcmc310-closed-0.1.2-near-2cfcdfe81d7f\",\"builtin:jcm-jcmc310-closed-0.1.2-near-2cfcdfe81d7f\",71868,\"model/gltf-binary\"],[\"builtin-makitech-mpr3-c-cage-8576561700-reference-0.1.1-near-f58200791ab4\",\"builtin:makitech-mpr3-c-cage-8576561700-reference-0.1.1-near-f58200791ab4\",216688,\"model/gltf-binary\"],[\"builtin-maruzen-bs2-126n-0.1.1-near-53d8110509d3\",\"builtin:maruzen-bs2-126n-0.1.1-near-53d8110509d3\",173480,\"model/gltf-binary\"],[\"builtin-panasonic-sar-es120fu-open-glass-0.1.2-near-f69eec6328e1\",\"builtin:panasonic-sar-es120fu-open-glass-0.1.2-near-f69eec6328e1\",155608,\"model/gltf-binary\"],[\"builtin-panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c\",\"builtin:panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c\",66852,\"model/gltf-binary\"],[\"builtin-storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc\",\"builtin:storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc\",61876,\"model/gltf-binary\"],[\"builtin-storeexpress-61-651-3-4-black-net-double-0.1.0-near-efc53dee714c\",\"builtin:storeexpress-61-651-3-4-black-net-double-0.1.0-near-efc53dee714c\",81440,\"model/gltf-binary\"],[\"builtin-storeexpress-61-809-53-2-white-0.1.0-near-0ac46a5af954\",\"builtin:storeexpress-61-809-53-2-white-0.1.0-near-0ac46a5af954\",147636,\"model/gltf-binary\"],[\"builtin-storeexpress-61-838-6-1-black-flat-open-h910-reference-0.1.2-near-dde04b95c22b\",\"builtin:storeexpress-61-838-6-1-black-flat-open-h910-reference-0.1.2-near-dde04b95c22b\",43716,\"model/gltf-binary\"],[\"builtin-tanico-tre-pr-150-0.1.0-near-cd173f5ecf9c\",\"builtin:tanico-tre-pr-150-0.1.0-near-cd173f5ecf9c\",338364,\"model/gltf-binary\"],[\"builtin-tanico-tre-wt150nb-0.1.0-near-3e21cdca239a\",\"builtin:tanico-tre-wt150nb-0.1.0-near-3e21cdca239a\",70140,\"model/gltf-binary\"]]]"
+        },
+        "targetKind": "fixture",
+        "targetIds": [
+          "fixture-fictional-mini-super-hibiki-20261227-freezer-shop",
+          "fixture-fictional-mini-super-hibiki-20261227-chilled-1"
+        ]
+      }
+    }
+  ],
+  "projectionSummary": [
+    {
+      "sample": "MUGI",
+      "route": "kitchen-to-sales",
+      "status": "complete-reference",
+      "reason": null,
+      "unionM2": "0",
+      "hits": [],
+      "knownFixtures": 17
+    },
+    {
+      "sample": "HIBIKI",
+      "route": "back-to-floor",
+      "status": "complete-reference",
+      "reason": null,
+      "unionM2": "0",
+      "hits": [],
+      "knownFixtures": 28
+    },
+    {
+      "sample": "HIBIKI",
+      "route": "cold-back-to-floor",
+      "status": "complete-reference",
+      "reason": null,
+      "unionM2": "0",
+      "hits": [],
+      "knownFixtures": 28
+    },
+    {
+      "sample": "APPAREL-ROOM-EAST",
+      "route": "stock-inner",
+      "status": "not-assessed",
+      "reason": "unsupported-opening",
+      "unionM2": null,
+      "hits": null,
+      "knownFixtures": null
+    },
+    {
+      "sample": "APPAREL-ROOM-EAST",
+      "route": "stock-outer",
+      "status": "not-assessed",
+      "reason": "unsupported-opening",
+      "unionM2": null,
+      "hits": null,
+      "knownFixtures": null
+    }
+  ],
+  "frontSummary": [
+    {
+      "sample": "MUGI",
+      "status": "not-assessed",
+      "reason": "not-opposing-faces",
+      "overlapM2": null
+    },
+    {
+      "sample": "HIBIKI",
+      "status": "not-assessed",
+      "reason": "not-opposing-faces",
+      "overlapM2": null
+    }
+  ],
+  "holds": [
+    {
+      "sample": "MUGI",
+      "openingId": "opening-fictional-bakery-mugi-20261227-replenish",
+      "hostWallId": "wall-fictional-bakery-mugi-20261227-partition",
+      "routeKey": "stock-to-display",
+      "routeRectMm": [
+        450,
+        5550,
+        8200,
+        1200
+      ],
+      "relationship": "positive side refill band has unreserved gap from nominal face",
+      "toward": "positive-normal",
+      "worldDirection": "+Y",
+      "cutTangentMm": [
+        7250,
+        8650
+      ],
+      "wallFaceNormalMm": 5370,
+      "unreservedNormalGapMm": 180,
+      "missingTangentialCoverageMm": 0,
+      "derivedDepthMmIfConnected": 1380,
+      "leafCountRaw": 1,
+      "operation": "none",
+      "status": "HOLD_ROUTE_SOURCE_NOT_CONTIGUOUS_FULL_CUT"
+    },
+    {
+      "sample": "MUGI",
+      "openingId": "opening-fictional-bakery-mugi-20261227-staff-door",
+      "hostWallId": "wall-fictional-bakery-mugi-20261227-left",
+      "routeKey": "kitchen-cross",
+      "routeRectMm": [
+        250,
+        1800,
+        9100,
+        1200
+      ],
+      "relationship": "side staff receiving opening and matching tangent route but face-to-route gap unreserved",
+      "toward": "negative-normal",
+      "worldDirection": "+X",
+      "cutTangentMm": [
+        1800,
+        3000
+      ],
+      "wallFaceNormalMm": 80,
+      "unreservedNormalGapMm": 170,
+      "missingTangentialCoverageMm": 0,
+      "derivedDepthMmIfConnected": 9270,
+      "leafCountRaw": 2,
+      "operation": "sliding",
+      "status": "HOLD_ROUTE_SOURCE_NOT_CONTIGUOUS_FULL_CUT"
+    },
+    {
+      "sample": "HIBIKI",
+      "openingId": "opening-fictional-mini-super-hibiki-20261227-refill",
+      "hostWallId": "wall-fictional-mini-super-hibiki-20261227-partition",
+      "routeKey": "rear-shop-cross",
+      "routeRectMm": [
+        250,
+        4650,
+        12300,
+        1200
+      ],
+      "relationship": "sales side cross route separated by gap",
+      "toward": "positive-normal",
+      "worldDirection": "+Y",
+      "cutTangentMm": [
+        900,
+        2100
+      ],
+      "wallFaceNormalMm": 4470,
+      "unreservedNormalGapMm": 180,
+      "missingTangentialCoverageMm": 0,
+      "derivedDepthMmIfConnected": 1380,
+      "leafCountRaw": 1,
+      "operation": "none",
+      "status": "HOLD_ROUTE_SOURCE_NOT_CONTIGUOUS_FULL_CUT"
+    },
+    {
+      "sample": "HIBIKI",
+      "openingId": "opening-fictional-mini-super-hibiki-20261227-cold-refill",
+      "hostWallId": "wall-fictional-mini-super-hibiki-20261227-partition",
+      "routeKey": "rear-shop-cross",
+      "routeRectMm": [
+        250,
+        4650,
+        12300,
+        1200
+      ],
+      "relationship": "sales side cross route separated by gap",
+      "toward": "positive-normal",
+      "worldDirection": "+Y",
+      "cutTangentMm": [
+        10100,
+        11500
+      ],
+      "wallFaceNormalMm": 4470,
+      "unreservedNormalGapMm": 180,
+      "missingTangentialCoverageMm": 0,
+      "derivedDepthMmIfConnected": 1380,
+      "leafCountRaw": 1,
+      "operation": "none",
+      "status": "HOLD_ROUTE_SOURCE_NOT_CONTIGUOUS_FULL_CUT"
+    },
+    {
+      "sample": "HIBIKI",
+      "openingId": "opening-fictional-mini-super-hibiki-20261227-receiving",
+      "hostWallId": "wall-fictional-mini-super-hibiki-20261227-left",
+      "routeKey": "back-cross",
+      "routeRectMm": [
+        250,
+        1650,
+        12300,
+        1200
+      ],
+      "relationship": "side receiving route narrower than nominal cut and not touching face",
+      "toward": "negative-normal",
+      "worldDirection": "+X",
+      "cutTangentMm": [
+        1450,
+        3050
+      ],
+      "wallFaceNormalMm": 80,
+      "unreservedNormalGapMm": 170,
+      "missingTangentialCoverageMm": 400,
+      "derivedDepthMmIfConnected": 12470,
+      "leafCountRaw": 2,
+      "operation": "sliding",
+      "status": "HOLD_ROUTE_SOURCE_NOT_CONTIGUOUS_FULL_CUT"
+    },
+    {
+      "sample": "CAFE",
+      "sourcePath": "evidence/fictional-store-audit-20261227/cafe.floorplan.json",
+      "sourceSHA256": "e95789f17a4b1c99762decba0dc460683cb89130fa88758569343e4a370fd2b7",
+      "status": "HOLD_NO_AUTHORED_SERVICE_OR_RECEIVING_OPENING",
+      "sourceOpeningIds": [
+        "opening-fictional-cafe-morning-light-entry",
+        "opening-fictional-cafe-morning-light-left",
+        "opening-fictional-cafe-morning-light-right"
+      ]
+    },
+    {
+      "sample": "RAMEN",
+      "sourcePath": "evidence/fictional-store-audit-20261227/ramen.floorplan.json",
+      "sourceSHA256": "c40c6c344e23c54cff0207fbbe0b6d6fed4999a246d0d909848c86a699f62ad8",
+      "status": "HOLD_NO_AUTHORED_SERVICE_OR_RECEIVING_OPENING",
+      "sourceOpeningIds": [
+        "opening-fictional-ramen-yoru-entry",
+        "opening-fictional-ramen-yoru-left",
+        "opening-fictional-ramen-yoru-right"
+      ]
+    },
+    {
+      "sample": "ATELIER",
+      "sourcePath": "evidence/fictional-retail-tenant-convenience-20261227/atelier-v2.floorplan.json",
+      "sourceSHA256": "c7090c33818523224691d958ac35ee2972c59787b3f989f8af724aca05d6eb17",
+      "routeSource": "evidence/fictional-retail-tenant-convenience-20261227/static-design-audit-v2.json",
+      "routeSourceSHA256": "aa051e50e86c3750472e16d40db713ae49c67f893d27783da00be68147afcbb9",
+      "openingId": "opening-atelier-stock",
+      "wallFaceMm": 2560,
+      "routeRectMm": [
+        1100,
+        2600,
+        1100,
+        1100
+      ],
+      "unreservedNormalGapMm": 40,
+      "status": "HOLD_ROUTE_SOURCE_NOT_CONTIGUOUS_FULL_CUT"
+    },
+    {
+      "sample": "CURRENT_27_BUILTIN_BUSINESS_SAMPLE_DESCRIPTORS",
+      "sourceLibrarySHA256": "1f14f46599f719d8b1d64c7a2722840bdfb5325c739fa4c1a7f9217677bccf80",
+      "descriptorCount": 27,
+      "ids": [
+        "mini-super-sar-es90fu-island-trial",
+        "mini-super-rcs612n-bagging-trial",
+        "apparel-cutaway-checkout",
+        "bakery-nkb120-display-trial",
+        "ramen-vtb20-estimated-ticket-trial",
+        "mini-super-mpr3-receiving-trial",
+        "cafe-compact",
+        "ramen-quick",
+        "bakery",
+        "convenience",
+        "apparel",
+        "mini-super",
+        "cafe-espresso",
+        "bakery-workline-width-variants",
+        "bakery-mixer-line",
+        "ramen-fryer-extension",
+        "apparel-smalltop-checkout",
+        "ramen-bs096-width-trial",
+        "convenience-open-chilled-trial",
+        "convenience-board-gondola-trial",
+        "bakery-tre-nb-width-trial",
+        "ramen-hr120bt-cold-access-trial",
+        "ramen-mrycl06-fixed-trial",
+        "convenience-mrs060-closed-freezer-trial",
+        "ramen-mihl10-reference-trial",
+        "bakery-mbk4-stand-trial",
+        "bakery-equipment-line"
+      ],
+      "status": "HOLD_NO_AUTHORED_OPENING_SOURCE",
+      "note": "entryMm/route descriptors alone, do not invent native wall/opening."
+    },
+    {
+      "sample": "MUGI",
+      "status": "HOLD_NO_CONFIRMED_OPPOSING_SINGLE_FRONT_PAIR",
+      "note": "prep worktable vs NKB geometric directions may oppose across registered partition; worktable no single operating front basis, wall separation, do not select for area comparison"
+    },
+    {
+      "sample": "HIBIKI",
+      "status": "HOLD_OTHER_FRONT_BASIS",
+      "note": "double-sided KZ gondolas/island and NKB backing/merchandising reference do not define a unique opposing operational front. No invented pair."
+    },
+    {
+      "sample": "APPAREL-ROOM-EAST",
+      "status": "HOLD_NO_CONFIRMED_OPPOSING_SINGLE_FRONT_PAIR",
+      "note": "stock shelves original same direction and multi-sided storage items; no selected opposing front."
+    }
+  ],
+  "orientationReferences": [
+    {
+      "sample": "MUGI",
+      "fixtureId": "fixture-fictional-bakery-mugi-20261227-fridge",
+      "model": "HR-120BT",
+      "closedAabbMm": [
+        1500,
+        350,
+        2700,
+        1033
+      ],
+      "rotation": 0,
+      "sourceNativeFrontDirection": "-Y",
+      "frontToInnerWallMm": 270,
+      "genericFrontReferenceMm": 900,
+      "shortfallToGenericFrontMm": 630,
+      "scope": "independent authored reference orientation and box geometry, not real operation/installation. Not opposing module area result."
+    },
+    {
+      "sample": "MUGI",
+      "fixtureId": "fixture-fictional-bakery-mugi-20261227-proofer",
+      "model": "MBKH-4E",
+      "closedAabbMm": [
+        3800,
+        350,
+        4570,
+        1030
+      ],
+      "rotation": 0,
+      "sourceNativeFrontDirection": "-Y",
+      "frontToInnerWallMm": 270,
+      "genericFrontReferenceMm": 900,
+      "shortfallToGenericFrontMm": 630,
+      "scope": "independent authored reference orientation and box geometry, not real operation/installation. Not opposing module area result."
+    },
+    {
+      "sample": "HIBIKI",
+      "fixtureId": "fixture-fictional-mini-super-hibiki-20261227-freezer-shop",
+      "model": "MRS-060FWSR2-15",
+      "closedAabbMm": [
+        11650,
+        6300,
+        12393.5,
+        6902
+      ],
+      "rotation": 90,
+      "sourceNativeFrontDirection": "+X",
+      "frontToInnerWallMm": 326.5,
+      "genericFrontReferenceMm": 900,
+      "shortfallToGenericFrontMm": 573.5,
+      "scope": "independent authored reference orientation and box geometry, not real operation/installation. Not opposing module area result.",
+      "routeRectMm": [
+        10200,
+        6100,
+        1300,
+        5400
+      ],
+      "routeAtRearSideGapMm": 150,
+      "MRSOpenPoseSameRearDatumExtensionMm": 518.5,
+      "conditionalPenetrationPastInnerWallMm": 192,
+      "sourceReference": "official MRS-060FWSR2-15 2025-03-28 drawing closed50+600+93.5; open50+600+612, not actual swing; earlier LOCAL MART observation independent."
+    },
+    {
+      "sample": "HIBIKI",
+      "fixtureId": "fixture-fictional-mini-super-hibiki-20261227-chilled-1",
+      "model": "SAR-350TVC",
+      "closedAabbMm": [
+        11750,
+        7500,
+        12350,
+        8390
+      ],
+      "rotation": 90,
+      "sourceNativeFrontDirection": "+X",
+      "frontToInnerWallMm": 370,
+      "genericFrontReferenceMm": 900,
+      "shortfallToGenericFrontMm": 530,
+      "scope": "independent authored reference orientation and box geometry, not real operation/installation. Not opposing module area result.",
+      "routeRectMm": [
+        10200,
+        6100,
+        1300,
+        5400
+      ],
+      "routeAtRearSideGapMm": 250
+    },
+    {
+      "sample": "HIBIKI",
+      "fixtureId": "fixture-fictional-mini-super-hibiki-20261227-chilled-2",
+      "model": "SAR-350TVC",
+      "closedAabbMm": [
+        11750,
+        9000,
+        12350,
+        9890
+      ],
+      "rotation": 90,
+      "sourceNativeFrontDirection": "+X",
+      "frontToInnerWallMm": 370,
+      "genericFrontReferenceMm": 900,
+      "shortfallToGenericFrontMm": 530,
+      "scope": "independent authored reference orientation and box geometry, not real operation/installation. Not opposing module area result.",
+      "routeRectMm": [
+        10200,
+        6100,
+        1300,
+        5400
+      ],
+      "routeAtRearSideGapMm": 250
+    }
+  ],
+  "actualOperation": "not-assessed",
+  "scope": "offline current pure source function only; no source import/export/UI/CG/real operation, installation or law claims"
+}

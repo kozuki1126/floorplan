@@ -1,0 +1,402 @@
+{
+  "sourcePin": {
+    "count": 1196,
+    "digest": "4b9111c3cf807cc9ebc3b43975676c5876b478aa2d7f0203b61b482eb7aaa74a",
+    "moduleSHA256": "b6a3f43233cf37b0d151ef0d46e6c84f0a418b192fe824846aa50393cfaf1c3d"
+  },
+  "projectionSummary": [
+    {
+      "sample": "MUGI",
+      "route": "kitchen-to-sales",
+      "status": "complete-reference",
+      "reason": null,
+      "unionM2": "0",
+      "hits": [],
+      "knownFixtures": 17
+    },
+    {
+      "sample": "HIBIKI",
+      "route": "back-to-floor",
+      "status": "complete-reference",
+      "reason": null,
+      "unionM2": "0",
+      "hits": [],
+      "knownFixtures": 28
+    },
+    {
+      "sample": "HIBIKI",
+      "route": "cold-back-to-floor",
+      "status": "complete-reference",
+      "reason": null,
+      "unionM2": "0",
+      "hits": [],
+      "knownFixtures": 28
+    },
+    {
+      "sample": "APPAREL-ROOM-EAST",
+      "route": "stock-inner",
+      "status": "not-assessed",
+      "reason": "unsupported-opening",
+      "unionM2": null,
+      "hits": null,
+      "knownFixtures": null
+    },
+    {
+      "sample": "APPAREL-ROOM-EAST",
+      "route": "stock-outer",
+      "status": "not-assessed",
+      "reason": "unsupported-opening",
+      "unionM2": null,
+      "hits": null,
+      "knownFixtures": null
+    }
+  ],
+  "frontSummary": [
+    {
+      "sample": "MUGI",
+      "status": "not-assessed",
+      "reason": "not-opposing-faces",
+      "overlapM2": null
+    },
+    {
+      "sample": "HIBIKI",
+      "status": "not-assessed",
+      "reason": "not-opposing-faces",
+      "overlapM2": null
+    }
+  ],
+  "holds": [
+    {
+      "sample": "MUGI",
+      "openingId": "opening-fictional-bakery-mugi-20261227-replenish",
+      "hostWallId": "wall-fictional-bakery-mugi-20261227-partition",
+      "routeKey": "stock-to-display",
+      "routeRectMm": [
+        450,
+        5550,
+        8200,
+        1200
+      ],
+      "relationship": "positive side refill band has unreserved gap from nominal face",
+      "toward": "positive-normal",
+      "worldDirection": "+Y",
+      "cutTangentMm": [
+        7250,
+        8650
+      ],
+      "wallFaceNormalMm": 5370,
+      "unreservedNormalGapMm": 180,
+      "missingTangentialCoverageMm": 0,
+      "derivedDepthMmIfConnected": 1380,
+      "leafCountRaw": 1,
+      "operation": "none",
+      "status": "HOLD_ROUTE_SOURCE_NOT_CONTIGUOUS_FULL_CUT"
+    },
+    {
+      "sample": "MUGI",
+      "openingId": "opening-fictional-bakery-mugi-20261227-staff-door",
+      "hostWallId": "wall-fictional-bakery-mugi-20261227-left",
+      "routeKey": "kitchen-cross",
+      "routeRectMm": [
+        250,
+        1800,
+        9100,
+        1200
+      ],
+      "relationship": "side staff receiving opening and matching tangent route but face-to-route gap unreserved",
+      "toward": "negative-normal",
+      "worldDirection": "+X",
+      "cutTangentMm": [
+        1800,
+        3000
+      ],
+      "wallFaceNormalMm": 80,
+      "unreservedNormalGapMm": 170,
+      "missingTangentialCoverageMm": 0,
+      "derivedDepthMmIfConnected": 9270,
+      "leafCountRaw": 2,
+      "operation": "sliding",
+      "status": "HOLD_ROUTE_SOURCE_NOT_CONTIGUOUS_FULL_CUT"
+    },
+    {
+      "sample": "HIBIKI",
+      "openingId": "opening-fictional-mini-super-hibiki-20261227-refill",
+      "hostWallId": "wall-fictional-mini-super-hibiki-20261227-partition",
+      "routeKey": "rear-shop-cross",
+      "routeRectMm": [
+        250,
+        4650,
+        12300,
+        1200
+      ],
+      "relationship": "sales side cross route separated by gap",
+      "toward": "positive-normal",
+      "worldDirection": "+Y",
+      "cutTangentMm": [
+        900,
+        2100
+      ],
+      "wallFaceNormalMm": 4470,
+      "unreservedNormalGapMm": 180,
+      "missingTangentialCoverageMm": 0,
+      "derivedDepthMmIfConnected": 1380,
+      "leafCountRaw": 1,
+      "operation": "none",
+      "status": "HOLD_ROUTE_SOURCE_NOT_CONTIGUOUS_FULL_CUT"
+    },
+    {
+      "sample": "HIBIKI",
+      "openingId": "opening-fictional-mini-super-hibiki-20261227-cold-refill",
+      "hostWallId": "wall-fictional-mini-super-hibiki-20261227-partition",
+      "routeKey": "rear-shop-cross",
+      "routeRectMm": [
+        250,
+        4650,
+        12300,
+        1200
+      ],
+      "relationship": "sales side cross route separated by gap",
+      "toward": "positive-normal",
+      "worldDirection": "+Y",
+      "cutTangentMm": [
+        10100,
+        11500
+      ],
+      "wallFaceNormalMm": 4470,
+      "unreservedNormalGapMm": 180,
+      "missingTangentialCoverageMm": 0,
+      "derivedDepthMmIfConnected": 1380,
+      "leafCountRaw": 1,
+      "operation": "none",
+      "status": "HOLD_ROUTE_SOURCE_NOT_CONTIGUOUS_FULL_CUT"
+    },
+    {
+      "sample": "HIBIKI",
+      "openingId": "opening-fictional-mini-super-hibiki-20261227-receiving",
+      "hostWallId": "wall-fictional-mini-super-hibiki-20261227-left",
+      "routeKey": "back-cross",
+      "routeRectMm": [
+        250,
+        1650,
+        12300,
+        1200
+      ],
+      "relationship": "side receiving route narrower than nominal cut and not touching face",
+      "toward": "negative-normal",
+      "worldDirection": "+X",
+      "cutTangentMm": [
+        1450,
+        3050
+      ],
+      "wallFaceNormalMm": 80,
+      "unreservedNormalGapMm": 170,
+      "missingTangentialCoverageMm": 400,
+      "derivedDepthMmIfConnected": 12470,
+      "leafCountRaw": 2,
+      "operation": "sliding",
+      "status": "HOLD_ROUTE_SOURCE_NOT_CONTIGUOUS_FULL_CUT"
+    },
+    {
+      "sample": "CAFE",
+      "sourcePath": "evidence/fictional-store-audit-20261227/cafe.floorplan.json",
+      "sourceSHA256": "e95789f17a4b1c99762decba0dc460683cb89130fa88758569343e4a370fd2b7",
+      "status": "HOLD_NO_AUTHORED_SERVICE_OR_RECEIVING_OPENING",
+      "sourceOpeningIds": [
+        "opening-fictional-cafe-morning-light-entry",
+        "opening-fictional-cafe-morning-light-left",
+        "opening-fictional-cafe-morning-light-right"
+      ]
+    },
+    {
+      "sample": "RAMEN",
+      "sourcePath": "evidence/fictional-store-audit-20261227/ramen.floorplan.json",
+      "sourceSHA256": "c40c6c344e23c54cff0207fbbe0b6d6fed4999a246d0d909848c86a699f62ad8",
+      "status": "HOLD_NO_AUTHORED_SERVICE_OR_RECEIVING_OPENING",
+      "sourceOpeningIds": [
+        "opening-fictional-ramen-yoru-entry",
+        "opening-fictional-ramen-yoru-left",
+        "opening-fictional-ramen-yoru-right"
+      ]
+    },
+    {
+      "sample": "ATELIER",
+      "sourcePath": "evidence/fictional-retail-tenant-convenience-20261227/atelier-v2.floorplan.json",
+      "sourceSHA256": "c7090c33818523224691d958ac35ee2972c59787b3f989f8af724aca05d6eb17",
+      "routeSource": "evidence/fictional-retail-tenant-convenience-20261227/static-design-audit-v2.json",
+      "routeSourceSHA256": "aa051e50e86c3750472e16d40db713ae49c67f893d27783da00be68147afcbb9",
+      "openingId": "opening-atelier-stock",
+      "wallFaceMm": 2560,
+      "routeRectMm": [
+        1100,
+        2600,
+        1100,
+        1100
+      ],
+      "unreservedNormalGapMm": 40,
+      "status": "HOLD_ROUTE_SOURCE_NOT_CONTIGUOUS_FULL_CUT"
+    },
+    {
+      "sample": "CURRENT_27_BUILTIN_BUSINESS_SAMPLE_DESCRIPTORS",
+      "sourceLibrarySHA256": "1f14f46599f719d8b1d64c7a2722840bdfb5325c739fa4c1a7f9217677bccf80",
+      "descriptorCount": 27,
+      "ids": [
+        "mini-super-sar-es90fu-island-trial",
+        "mini-super-rcs612n-bagging-trial",
+        "apparel-cutaway-checkout",
+        "bakery-nkb120-display-trial",
+        "ramen-vtb20-estimated-ticket-trial",
+        "mini-super-mpr3-receiving-trial",
+        "cafe-compact",
+        "ramen-quick",
+        "bakery",
+        "convenience",
+        "apparel",
+        "mini-super",
+        "cafe-espresso",
+        "bakery-workline-width-variants",
+        "bakery-mixer-line",
+        "ramen-fryer-extension",
+        "apparel-smalltop-checkout",
+        "ramen-bs096-width-trial",
+        "convenience-open-chilled-trial",
+        "convenience-board-gondola-trial",
+        "bakery-tre-nb-width-trial",
+        "ramen-hr120bt-cold-access-trial",
+        "ramen-mrycl06-fixed-trial",
+        "convenience-mrs060-closed-freezer-trial",
+        "ramen-mihl10-reference-trial",
+        "bakery-mbk4-stand-trial",
+        "bakery-equipment-line"
+      ],
+      "status": "HOLD_NO_AUTHORED_OPENING_SOURCE",
+      "note": "entryMm/route descriptors alone, do not invent native wall/opening."
+    },
+    {
+      "sample": "MUGI",
+      "status": "HOLD_NO_CONFIRMED_OPPOSING_SINGLE_FRONT_PAIR",
+      "note": "prep worktable vs NKB geometric directions may oppose across registered partition; worktable no single operating front basis, wall separation, do not select for area comparison"
+    },
+    {
+      "sample": "HIBIKI",
+      "status": "HOLD_OTHER_FRONT_BASIS",
+      "note": "double-sided KZ gondolas/island and NKB backing/merchandising reference do not define a unique opposing operational front. No invented pair."
+    },
+    {
+      "sample": "APPAREL-ROOM-EAST",
+      "status": "HOLD_NO_CONFIRMED_OPPOSING_SINGLE_FRONT_PAIR",
+      "note": "stock shelves original same direction and multi-sided storage items; no selected opposing front."
+    }
+  ],
+  "orientationReferences": [
+    {
+      "sample": "MUGI",
+      "fixtureId": "fixture-fictional-bakery-mugi-20261227-fridge",
+      "model": "HR-120BT",
+      "closedAabbMm": [
+        1500,
+        350,
+        2700,
+        1033
+      ],
+      "rotation": 0,
+      "sourceNativeFrontDirection": "-Y",
+      "frontToInnerWallMm": 270,
+      "genericFrontReferenceMm": 900,
+      "shortfallToGenericFrontMm": 630,
+      "scope": "independent authored reference orientation and box geometry, not real operation/installation. Not opposing module area result."
+    },
+    {
+      "sample": "MUGI",
+      "fixtureId": "fixture-fictional-bakery-mugi-20261227-proofer",
+      "model": "MBKH-4E",
+      "closedAabbMm": [
+        3800,
+        350,
+        4570,
+        1030
+      ],
+      "rotation": 0,
+      "sourceNativeFrontDirection": "-Y",
+      "frontToInnerWallMm": 270,
+      "genericFrontReferenceMm": 900,
+      "shortfallToGenericFrontMm": 630,
+      "scope": "independent authored reference orientation and box geometry, not real operation/installation. Not opposing module area result."
+    },
+    {
+      "sample": "HIBIKI",
+      "fixtureId": "fixture-fictional-mini-super-hibiki-20261227-freezer-shop",
+      "model": "MRS-060FWSR2-15",
+      "closedAabbMm": [
+        11650,
+        6300,
+        12393.5,
+        6902
+      ],
+      "rotation": 90,
+      "sourceNativeFrontDirection": "+X",
+      "frontToInnerWallMm": 326.5,
+      "genericFrontReferenceMm": 900,
+      "shortfallToGenericFrontMm": 573.5,
+      "scope": "independent authored reference orientation and box geometry, not real operation/installation. Not opposing module area result.",
+      "routeRectMm": [
+        10200,
+        6100,
+        1300,
+        5400
+      ],
+      "routeAtRearSideGapMm": 150,
+      "MRSOpenPoseSameRearDatumExtensionMm": 518.5,
+      "conditionalPenetrationPastInnerWallMm": 192,
+      "sourceReference": "official MRS-060FWSR2-15 2025-03-28 drawing closed50+600+93.5; open50+600+612, not actual swing; earlier LOCAL MART observation independent."
+    },
+    {
+      "sample": "HIBIKI",
+      "fixtureId": "fixture-fictional-mini-super-hibiki-20261227-chilled-1",
+      "model": "SAR-350TVC",
+      "closedAabbMm": [
+        11750,
+        7500,
+        12350,
+        8390
+      ],
+      "rotation": 90,
+      "sourceNativeFrontDirection": "+X",
+      "frontToInnerWallMm": 370,
+      "genericFrontReferenceMm": 900,
+      "shortfallToGenericFrontMm": 530,
+      "scope": "independent authored reference orientation and box geometry, not real operation/installation. Not opposing module area result.",
+      "routeRectMm": [
+        10200,
+        6100,
+        1300,
+        5400
+      ],
+      "routeAtRearSideGapMm": 250
+    },
+    {
+      "sample": "HIBIKI",
+      "fixtureId": "fixture-fictional-mini-super-hibiki-20261227-chilled-2",
+      "model": "SAR-350TVC",
+      "closedAabbMm": [
+        11750,
+        9000,
+        12350,
+        9890
+      ],
+      "rotation": 90,
+      "sourceNativeFrontDirection": "+X",
+      "frontToInnerWallMm": 370,
+      "genericFrontReferenceMm": 900,
+      "shortfallToGenericFrontMm": 530,
+      "scope": "independent authored reference orientation and box geometry, not real operation/installation. Not opposing module area result.",
+      "routeRectMm": [
+        10200,
+        6100,
+        1300,
+        5400
+      ],
+      "routeAtRearSideGapMm": 250
+    }
+  ],
+  "actualOperation": "not-assessed"
+}
