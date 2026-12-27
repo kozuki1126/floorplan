@@ -1,0 +1,29 @@
+{
+  "status": "ACTUAL_GUIDE_DATA_VISUALIZATION_ONLY",
+  "sameFixedSourceRange": true,
+  "records": [
+    {
+      "sourceSHA": "ef855bc3f91aa32914537cab7ff9226ab9133489bc4e431ec89ec02d0364587f",
+      "range": [
+        0.03618805855512619,
+        1.5414259433746338
+      ],
+      "invalidRGBComponents": 371396,
+      "invalidPixels": 123993,
+      "map": "grayscale round(255*maxRGB) for maxRGB<=1; categorical magenta for >1 (data unchanged)"
+    },
+    {
+      "sourceSHA": "079e74ce94cbe909769a4b9109c46a568f71f2814906309983844c9b633c394f",
+      "range": [
+        0.03618805855512619,
+        0.9181050658226013
+      ],
+      "invalidRGBComponents": 0,
+      "invalidPixels": 0,
+      "map": "grayscale round(255*maxRGB) for maxRGB<=1; categorical magenta for >1 (data unchanged)"
+    }
+  ],
+  "imageSHA": "23913765a741141c4d983a8abf88c05b30745d80d26a2344cdea6cc657c9dc8c",
+  "sourceEXRUnchanged": true,
+  "noDenoiseNoRender": true
+}
