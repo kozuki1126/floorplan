@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import {
   Archive,
   Box,
@@ -10,7 +10,7 @@ import {
   FileType2,
   FolderInput,
 } from 'lucide-react';
-import type { FloorplanDocument, ValidationResult } from '../types';
+import type { Fixture, FloorplanDocument, ValidationResult } from '../types';
 import {
   downloadBlob,
   drawingPdfBlob,
@@ -42,6 +42,7 @@ import { ArchitecturalOpeningNativePdfDownload } from './ArchitecturalOpeningNat
 import { TenantOpeningCoordinationDownload } from './TenantOpeningCoordinationDownload';
 import { BUSINESS_SAMPLE_CHOICES,resolveBusinessSampleSelection,loadBusinessSample } from '../lib/businessSampleLibrary';
 import './ExportPanelStandardCompact.css';
+import './EquipmentDrawingOverview.css';
 import {useA3RecoveryOptin} from './useA3RecoveryOptin';
 
 type ExportFeedbackMessage={text:string;tone:'success'|'warning'|'error'|'neutral'};
@@ -156,6 +157,28 @@ export function resolveEquipmentExportSelection(doc:FloorplanDocument,levelId:st
   let error:string|null=null;
   if(equipment){try{buildEquipmentDrawingSvg(doc,equipment.id);}catch(cause){error=cause instanceof Error?cause.message:String(cause);}}
   return {options,equipment,error,enabled:!!equipment&&!error};
+}
+
+/** Native overview only. Keep the entire original equipment section mounted
+ * when closed so its selection, nested opt-in and feedback lifecycles are not
+ * replaced by an additional conditional mount or export action. */
+export function EquipmentDrawingOverview({levelName,optionCount,equipment,error,busy,children}:{
+  levelName:string;optionCount:number;equipment?:Pick<Fixture,'id'|'name'|'model'>;error:string|null;busy:string|null;children:ReactNode;
+}){
+  const selectedText=equipment?`選択: ${equipment.model||equipment.name}`:optionCount>0?'設備未選択':'現在階に設備なし';
+  const fullSelection=equipment?`選択設備: ${equipment.name} / ID ${equipment.id}`:selectedText;
+  const warning='非正本・規格／加工・施工未認証';
+  return <details className="panel-disclosure equipment-drawing-overview" data-role="equipment-drawing-overview" aria-busy={busy!==null}>
+    <summary aria-label={`単体機器外形図（試作）・対象階: ${levelName}・${fullSelection}・${warning}${error?`・出力不可: ${error}`:''}${busy?`・出力中: ${busy}`:''}`}
+      onKeyDown={event=>{if(event.code==='Space'||event.key===' '||event.key==='Enter')event.stopPropagation();}}>
+      <span>機器図面（試作）</span>
+      <span className="equipment-overview-meta"><span>{levelName} · {selectedText}</span><span>{warning}</span>
+        {error&&<span className="equipment-overview-error">出力不可: {error}</span>}
+        {busy&&<span>出力中: {busy}</span>}
+      </span>
+    </summary>
+    {children}
+  </details>;
 }
 
 export function ExportPanel({ readOnly = false, document: doc, activeLevelId, validation, requestGlb, requestThreePng, onImport }: ExportPanelProps) {
@@ -411,6 +434,7 @@ export function ExportPanel({ readOnly = false, document: doc, activeLevelId, va
         </div>
 
       </section>
+      <EquipmentDrawingOverview levelName={levelName} optionCount={equipmentOptions.length} equipment={equipment} error={equipmentError} busy={busy}>
       <section className="panel-block" aria-label="単体機器外形図（試作）">
         <h2>単体機器外形図（試作）</h2>
         <p className="hint">機械製図 JIS B 0001・正投影 Z 8315-2 の参照候補。建築平面図・全館什器台帳とは別の機器包絡図です。規格適合・加工/施工用途未認証。</p>
@@ -430,6 +454,7 @@ export function ExportPanel({ readOnly = false, document: doc, activeLevelId, va
         </div>
         <EquipmentTitleNativePdfDownload document={doc} activeLevelId={activeLevelId} selection={equipmentSelection} filenameStem={equipment?equipmentStem(equipment.id):''} busy={busy} run={run}/>
       </section>
+      </EquipmentDrawingOverview>
       <section className="panel-block grow">
         <h2>書き出し</h2>
         <p className="hint">単体図面の対象階: <strong>{levelName}</strong>（SVG / PNG / DXF / PDF / CSV）</p>
