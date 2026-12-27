@@ -1,0 +1,46 @@
+{
+  "format": "zip deterministic exact readback",
+  "scope": "oblique actual whole visual HOLD; raw separate PASS",
+  "bytes": 604060,
+  "sha256": "dc838aaaf10ba5f890ab0ad51dca12e8b6963563ba42b8ce2274e3c19e6a0ebf",
+  "files": [
+    {
+      "path": "visual/mbkh5me-actual-NEW-oblique.log",
+      "bytes": 5896,
+      "sha256": "b7776dc594899680106a3df95f53732ae26ac25dab6714477261ba4b6d006f03"
+    },
+    {
+      "path": "visual/oblique.json",
+      "bytes": 829,
+      "sha256": "3c8c439b59b67cf21dd5ea3eaa8afc61d421455c1250b37b38569239c383fa24"
+    },
+    {
+      "path": "visual/oblique.png",
+      "bytes": 602703,
+      "sha256": "c8b2381b1edf7bb05cbe033b7eecde23c105545af15d6051e14abb8955d6b143"
+    }
+  ],
+  "parts": [
+    {
+      "path": "part-00.bin",
+      "offset": 0,
+      "bytes": 300000,
+      "sha256": "fe3600b974d69741695decd931bdf98679d45e249e67a73ded1ec752d94a85b1",
+      "git": "8e24c0e2d6fe9f9587e2d0d650c757260534f6ff"
+    },
+    {
+      "path": "part-01.bin",
+      "offset": 300000,
+      "bytes": 300000,
+      "sha256": "ea4fce0d956b7985f9cd1d0c25c9a44247a7ac0660a9c63102ed0f81f33df34f",
+      "git": "306a89b94dbb5ecb46457c1b7a75c987aa4ff59d"
+    },
+    {
+      "path": "part-02.bin",
+      "offset": 600000,
+      "bytes": 4060,
+      "sha256": "deefc4ed429ed3485570f7b1028dd4cfb75a289558534a8d221a1b49f03bf681",
+      "git": "36f8ff245e2878c185ec63ed25dac4a008654086"
+    }
+  ]
+}
