@@ -1,0 +1,242 @@
+{
+  "terminal": "PREREG_H1_EQUAL_SAMPLING_ANALYTIC_A64_ONLY",
+  "S64ActualReceiptSHA": "381ba35b7f4d2c72b42e118406098aec805e60f8a8ffbe766a29eda87903ccd6",
+  "S64ActualComparisonSHA": "798db996eb00fb016d1988f6d850a208a5fb8679cdb423a03d75b2ff7501613f",
+  "H1B64": {
+    "pngSHA": "000cfddbb51998d9573db293d68e9c2230bd9836afa47a0feafed4db99a2e4e4",
+    "exrSHA": "0ccf282c00453bfb9c9488b2d13f7c2d44c4cdb07f27d06f3101344b1663821b",
+    "nativeDigest": "c04961999a51bc1c8de5e923da83628d63a99d545d4d8b5b1e43afc75d8f1954"
+  },
+  "H1ActualReceiptSHA": "517741972224b308ec695a7752a5accc6a95a1c64b2fbe9808720c635f37bccc",
+  "H1ActualComparisonSHA": "0f685265cae7d23e69e4339245b5df58c0e8cbc261b54e9d2b6baf181b3ffa7a",
+  "historicalAnalyticA16": {
+    "pngSHA": "3f1bfed4fd49ebf98651b3e1f2d7845278f300e2da7ef342bec09b2c3eb270e7",
+    "exrSHA": "9dd7218eeb57e3c2c45152221522fd96756cfa4fbfd1b0cb4cfb5c3217bbbf83",
+    "nativeDigest": "334eef9d01141e7f80a90db5386f2df4ecff6656d9126fa4290a80fb486bb7e5"
+  },
+  "sourceRayMasksSHA": {
+    "owners": "00b6b08d1a4916cb730e01b965a106c9e4151c42490fe34f93ec833f313f12bb",
+    "emitters": "423ffda9df2e878b3181eb045c7d530c84b79e78a1b92ccb734f79b6ce44e2ac",
+    "housing": "0d9b1c6ddfe010e4e2ac8987033424aeaca7ee66b4ce6e84087cc40fc98450f4"
+  },
+  "sourceGLBSHA": "b3ff51d1d05c8f04f1559daf1c99e697373e34ef67d6ab5007385090fbcf72b6",
+  "oldAnalyticOpticalThresholds": {
+    "directEmitterMinPixels": 30,
+    "directEmitterFixtureMin": 2,
+    "housingMinPixels": 10,
+    "emitterMedianGainMinDN": 40,
+    "emitterMedianMinDN": 220,
+    "emitter200FracMin": 0.7,
+    "housingClipMax": 0.01,
+    "roomMeanAbsMaxDN": 3,
+    "roomLinearMeanRatioMin": 0.8,
+    "roomLinearMeanRatioMax": 1.25,
+    "roomMADRatioMax": 1.2,
+    "roomClipMax": 0.01,
+    "glassMeanAbsMaxDN": 3,
+    "edgeRatioMin": 0.8,
+    "edgeShiftMaxPx": 1
+  },
+  "flatROIs": {
+    "ceiling": [
+      273,
+      30,
+      366,
+      60
+    ],
+    "partitionWall": [
+      300,
+      140,
+      366,
+      200
+    ],
+    "centerAisleFloor": [
+      280,
+      297,
+      366,
+      343
+    ]
+  },
+  "edgeROIs": {
+    "leftBreadDisplayRightUpright": [
+      243,
+      188,
+      254,
+      217
+    ],
+    "rightBreadDisplayLeftUpright": [
+      386,
+      188,
+      395,
+      217
+    ],
+    "productionWindowRightJamb": [
+      263,
+      121,
+      272,
+      164
+    ]
+  },
+  "glassROI": [
+    173,
+    109,
+    223,
+    118
+  ],
+  "mixedCeilingUnscored": [
+    273,
+    17,
+    366,
+    47
+  ],
+  "woodROI": [
+    120,
+    280,
+    210,
+    305
+  ],
+  "woodOwner": {
+    "label": 1095,
+    "name": "wood.001",
+    "pixels": 2250
+  },
+  "config16": {
+    "camera": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.05000000074505806
+      ],
+      [
+        0.0,
+        0.04117261990904808,
+        -0.9991520643234253,
+        -5.325454235076904
+      ],
+      [
+        0.0,
+        0.9991520643234253,
+        0.04117261990904808,
+        1.6200000047683716
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "lens": 26.0,
+    "sensorWidth": 36.0,
+    "resolution": [
+      640,
+      360,
+      100
+    ],
+    "samples": 16,
+    "seed": 17,
+    "cpu": "CPU",
+    "threads": 1,
+    "denoise": false,
+    "adaptive": false,
+    "guiding": false,
+    "minBounces": 0,
+    "maxBounces": 6,
+    "diffuse": 3,
+    "glossy": 3,
+    "transmission": 4,
+    "AgX": [
+      "sRGB",
+      "AgX",
+      "None",
+      0.0,
+      1.0,
+      false
+    ],
+    "PNG": [
+      "PNG",
+      "RGB",
+      "8"
+    ],
+    "world": [
+      [
+        0.6499999761581421,
+        0.6499999761581421,
+        0.6499999761581421,
+        1.0
+      ],
+      0.44999998807907104
+    ]
+  },
+  "config64": {
+    "camera": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.05000000074505806
+      ],
+      [
+        0.0,
+        0.04117261990904808,
+        -0.9991520643234253,
+        -5.325454235076904
+      ],
+      [
+        0.0,
+        0.9991520643234253,
+        0.04117261990904808,
+        1.6200000047683716
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "lens": 26.0,
+    "sensorWidth": 36.0,
+    "resolution": [
+      640,
+      360,
+      100
+    ],
+    "samples": 64,
+    "seed": 17,
+    "cpu": "CPU",
+    "threads": 1,
+    "denoise": false,
+    "adaptive": false,
+    "guiding": false,
+    "minBounces": 0,
+    "maxBounces": 6,
+    "diffuse": 3,
+    "glossy": 3,
+    "transmission": 4,
+    "AgX": [
+      "sRGB",
+      "AgX",
+      "None",
+      0.0,
+      1.0,
+      false
+    ],
+    "PNG": [
+      "PNG",
+      "RGB",
+      "8"
+    ],
+    "world": [
+      [
+        0.6499999761581421,
+        0.6499999761581421,
+        0.6499999761581421,
+        1.0
+      ],
+      0.44999998807907104
+    ]
+  },
+  "scope": "one independent fresh actual analytic A64 control, 36 W proxy only, native source OFF; exact same B64 historical image/EXR/receipt, no re-render or gain adjustment. Equal sample count64 same seed/camera/geometry/48props/world/AgX, old nine optical thresholds exactly unchanged, A16 vs A64 room/wood/glass/edge/spatial HDR distributions descriptive (not admission by sample-dependent image equality). Prior H1 and S64 HOLDs remain, no replacement or certification; no B64 controls recast. Actual A64 source masks byte0, original source fingerprint/mat/light graph exact, no hybrid material attach."
+}
